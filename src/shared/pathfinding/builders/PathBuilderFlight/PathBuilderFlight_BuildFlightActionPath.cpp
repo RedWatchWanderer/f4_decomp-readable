@@ -597,7 +597,7 @@ class TESIdleManager
 public:
     TESIdleForm* GetIdleToPlay(TESObjectREFR* apRef, TESObjectREFR* apTarget, const BGSAction* apAction);
 };
-extern TESIdleManager* BSTSingletonSDMBase_pinstanceS_30;
+extern TESIdleManager* BSTSingletonSDMBase_pinstanceS_TESIdleManager;
 
 inline const BGSAction* BGSDefaultObjectManager::GetDefaultObject(int aeObject)
 {
@@ -621,7 +621,7 @@ namespace BSRandom
 extern const float DEG_TO_RAD_PathBuilderFlight;                             // 0.0174532924
 static const float DEG_1_PathBuilderFlight = DEG_TO_RAD_PathBuilderFlight;             // degrees to radians
 static const float DEG_360_PathBuilderFlight = DEG_1_PathBuilderFlight * 360.0f;    // const float DEG_360
-extern float fFlightPathDefaultTurnSpeed_PathBuilderFlight;                                   // fFlightPathDefaultTurnSpeed
+extern float fFlightPathDefaultTurnSpeed;                                   // fFlightPathDefaultTurnSpeed
 extern unsigned char bFlightFavorXYCorrectionOnPathFailure_uValue_str;
 
 // Q14: a scrap-heap ring list with a lazily made head node, as this function uses it
@@ -876,7 +876,7 @@ unsigned int PathBuilderFlight::GetFlightPositions(const BSTSmartPointer<Pathing
         NiPoint3 targetDir;
         GetMaxSpeeds(aspRequest, fspeed, fmaxTurnSpeed);
         if (fmaxTurnSpeed == 0.0f)
-            fmaxTurnSpeed = fFlightPathDefaultTurnSpeed_PathBuilderFlight;
+            fmaxTurnSpeed = fFlightPathDefaultTurnSpeed;
         if (fspeed < fStep)
             fspeed = fStep;
         const float fTime = fStep / fspeed;
@@ -1083,7 +1083,7 @@ bool PathBuilderFlight::BuildFlightActionPath(const BSTSmartPointer<PathingReque
 
         if (bTargetReachable && uiProcessLevel <= 1)
         {
-            TESIdleForm* pIdle = BSTSingletonSDMBase_pinstanceS_30->GetIdleToPlay(spref, sptarget, BGSDefaultObjectManager::GetDefaultObject(aspRequest->eActionType));
+            TESIdleForm* pIdle = BSTSingletonSDMBase_pinstanceS_TESIdleManager->GetIdleToPlay(spref, sptarget, BGSDefaultObjectManager::GetDefaultObject(aspRequest->eActionType));
             if (pIdle && pIdle->GetChildCount() == 3)
             {
                 ActionPathData* pActionPathData = 0;

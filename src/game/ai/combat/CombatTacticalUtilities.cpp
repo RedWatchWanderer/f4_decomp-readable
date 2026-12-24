@@ -8,7 +8,7 @@
 #include "TESForm.h"
 
 // @f4 0x1409b4d80
-namespace ns_lambda_3917b636_operator_call_CombatTacticalUtilities {
+namespace ns_CombatTacticalUtilities_lambda_3917b636_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -22,24 +22,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_operator_call_CombatTacticalUtilities(const RegistryKey* key, RegistryItem* const& item)
+bool CombatTacticalUtilities_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_CombatTacticalUtilities
+}   // namespace ns_CombatTacticalUtilities_lambda_3917b636_operator_call
 
 // @f4 0x1409b4dd0
-namespace ns_lambda_4b841932_operator_call_CombatTacticalUtilities {
+namespace ns_CombatTacticalUtilities_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -47,23 +47,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_CombatTacticalUtilities(void* context, ManagedObject* const& object)
+bool CombatTacticalUtilities_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_CombatTacticalUtilities
+}   // namespace ns_CombatTacticalUtilities_lambda_4b841932_operator_call
 
 // @f4 0x1409b4e20
 namespace ns_CombatSuppressiveFireBehavior_ctor {
@@ -213,15 +213,15 @@ struct Actor {
     Controller* controller;
 };
 
-struct NiPointer_1409b4f20 {
+struct LocalNiPointer {
     Actor* m_pObject;
 };
 struct Pair {
-    NiPointer_1409b4f20 sp;
+    LocalNiPointer sp;
     void* extra;
 };
 
-struct CombatSuppressiveFireBehavior_1409b4f20 {
+struct LocalCombatSuppressiveFireBehavior {
     char pad00[0x1c];
     uint32_t handle;
 };
@@ -229,10 +229,10 @@ struct CombatSuppressiveFireBehavior_1409b4f20 {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern char CombatSuppressiveFireBehaviorKey[];
 
-bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t& handle, NiPointer_1409b4f20& out) throw();
+bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t& handle, LocalNiPointer& out) throw();
 void CombatBlackboard_Remove_CombatSuppressiveFireBehavior(Blackboard* bb, const void* key) throw();
 
-void CombatSuppressiveFireBehavior_ClearSuppressor(CombatSuppressiveFireBehavior_1409b4f20* self) {
+void CombatSuppressiveFireBehavior_ClearSuppressor(LocalCombatSuppressiveFireBehavior* self) {
     if (self->handle) {
         Pair pr;
         uint32_t h = self->handle;

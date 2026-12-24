@@ -21,13 +21,13 @@ public:
 
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 void ContainerItemExtra_dtor(uint8_t *);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // src: PC_PDB_2019 0x14014e890
@@ -68,8 +68,8 @@ void TESContainer::FreeObjectList()
 }   // namespace ns_TESContainer_FreeObjectList
 
 // @f4 0x14014e9d0
-namespace ns_TESContainer_AddObject_TESObject_int_ContainerItemExtra {
-extern __declspec(thread) uint32_t etMemContextS_2;
+namespace ns_TESContainer_AddObject_TESObject {
+extern __declspec(thread) uint32_t etMemContextS;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -85,8 +85,8 @@ inline void* AllocateFromHeap(size_t size)
 struct MemoryContextScope {
     uint32_t saved;
 
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 };
 
 struct ExtraData {
@@ -114,10 +114,10 @@ struct CountedList {
     uint32_t size;           // +0x10
 
     void TESContainer_AddToHead(CountedEntry* entry);
-    CountedEntry* TESContainer_AddObject_TESObject_int_ContainerItemExtra(const void* key, uint32_t amount, ExtraData* extra);
+    CountedEntry* TESContainer_AddObject_TESObject(const void* key, uint32_t amount, ExtraData* extra);
 };
 
-CountedEntry* CountedList::TESContainer_AddObject_TESObject_int_ContainerItemExtra(const void* key, uint32_t amount, ExtraData* extra)
+CountedEntry* CountedList::TESContainer_AddObject_TESObject(const void* key, uint32_t amount, ExtraData* extra)
 {
     MemoryContextScope scope(0x62);
     if (!key || !amount)
@@ -157,11 +157,11 @@ CountedEntry* CountedList::TESContainer_AddObject_TESObject_int_ContainerItemExt
     }
     return entry;
 }
-}   // namespace ns_TESContainer_AddObject_TESObject_int_ContainerItemExtra
+}   // namespace ns_TESContainer_AddObject_TESObject
 
 // @f4 0x14014ed70
 namespace ns_TESContainer_AddDuplicateObject {
-extern __declspec(thread) unsigned etMemContextS_2;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS_2){etMemContextS_2=v;}~Tag(){etMemContextS_2=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
+extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 // src: PC_PDB_2019 0x14014ed70
 class TESBoundObject;class ContainerItemExtra;class ContainerObject{public:int i_count;TESBoundObject*pObj;ContainerItemExtra*pItemExtra;ContainerObject():i_count(1),pObj(0),pItemExtra(0){}void Copy(ContainerObject*);};class TESContainer{public:virtual ~TESContainer();ContainerObject**pContainerObjectsA;unsigned uiNumContainerObjects;void AddDuplicateObject(ContainerObject*);protected:void AddToHead(ContainerObject*);};
 void TESContainer::AddDuplicateObject(ContainerObject*pCObj){if(pCObj){Tag tag(0x62);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void*memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(ContainerObject),0,false);ContainerObject*copy=memory?new(memory)ContainerObject:0;copy->Copy(pCObj);AddToHead(copy);}}

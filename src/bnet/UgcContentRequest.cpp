@@ -49,7 +49,7 @@ public:
     void bnet_BaseHttpRequest_AddLanguage();
     void bnet_BaseHttpRequest_AddBNETKey();
     void bnet_BaseHttpRequest_AddFingerprint();
-    void bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(const void* options, bool enabled);
+    void bnet_BaseHttpRequest_AddUserToken_User_bool(const void* options, bool enabled);
 };
 typedef HttpRequest<Callback<UgcContentCallbackValue,HttpResponseInfo> > UgcContentRequestBase;
 class UgcContentRequest : public UgcContentRequestBase {
@@ -63,7 +63,7 @@ UgcContentRequest::UgcContentRequest(const void* options, const void* service, c
 {
     bnet_BaseHttpRequest_AddBNETKey();
     bnet_BaseHttpRequest_AddFingerprint();
-    bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(options, true);
+    bnet_BaseHttpRequest_AddUserToken_User_bool(options, true);
     bnet_BaseHttpRequest_AddLanguage();
 }
 }
@@ -90,8 +90,8 @@ typedef bnet::UniquePtr<bnet::BaseCallback> BNetResultPtr;
 
 
 extern "C" void* (*bnet_impl_Memory_s_allocator)(size_t size);
-extern "C" const char string_2834[];   // "platform.response.content"
-extern "C" const char string_2835[];   // the not-found message
+extern "C" const char str_platform_response_content[];   // "platform.response.content"
+extern "C" const char str_platform_response_content_not_found_in_J[];   // the not-found message
 
 // The parsed content payload (0xbfe0 bytes) with its own constructor (0x142629670).
 struct BNetPayload {
@@ -149,7 +149,7 @@ struct BNetHandler {
 };
 
 extern "C" {
-void bnet_HttpRequest_SetResponseInfo_3(BNetHandler* self, BNetHttpResponse* resp);
+void bnet_HttpRequest_SetResponseInfo_UniquePtr_UgcContent(BNetHandler* self, BNetHttpResponse* resp);
 uint32_t bnet_HttpResponse_GetCode(BNetHttpResponse* resp);
 uint64_t bnet_StatusCodeToUslError(uint32_t status, uint32_t sub);
 bool bnet_HttpResponse_HasError(BNetHttpResponse* resp);
@@ -157,11 +157,11 @@ void* bnet_HttpResponse_GetData(BNetHttpResponse* resp);
 int bnet_ElementNode_GetNode(void* json, const char* key, void** outNode);
 __declspec(noalias) void bnet_impl_UniquePtrFactory_Create_bnet_UgcContent(BNetScopedData* self, void* ptr) throw(...);
 void bnet_UgcConverter_ConvertContent(void* node, bool flag, void* dst, uint64_t* errCode, BNetErrorBuf* errBuf);
-void bnet_impl_UniquePtrFactory_StaticCast_25(bnet::UniquePtr<bnet::BaseCallback>* out, BNetResponseData** src) throw(...);
+void bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcContent(bnet::UniquePtr<bnet::BaseCallback>* out, BNetResponseData** src) throw(...);
 }
 template <class T>
 inline bnet::UniquePtr<T>::UniquePtr(const bnet::UniquePtr<T>& other) {
-    bnet_impl_UniquePtrFactory_StaticCast_25(this, (BNetResponseData**)&other);
+    bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcContent(this, (BNetResponseData**)&other);
 }
 
 
@@ -172,7 +172,7 @@ inline BNetScopedData::BNetScopedData(BNetPayload* p) {
 // Parses a BNet JSON response payload, logs errors on failure, and stores the parsed object in the result holder.
 // src: reasoned name (0x142629dc0: the content-key sibling of 0x14263d7c0)
 bnet::UniquePtr<bnet::BaseCallback> BNetHandler::HandleResponse(BNetHttpResponse* resp) {
-    bnet_HttpRequest_SetResponseInfo_3(this, resp);
+    bnet_HttpRequest_SetResponseInfo_UniquePtr_UgcContent(this, resp);
     uint32_t status = resp->statusCode;
     uint32_t sub = bnet_HttpResponse_GetCode(resp);
     uint64_t errCode = bnet_StatusCodeToUslError(status, sub);
@@ -181,8 +181,8 @@ bnet::UniquePtr<bnet::BaseCallback> BNetHandler::HandleResponse(BNetHttpResponse
     }
 
     void* node;
-    if (bnet_ElementNode_GetNode(bnet_HttpResponse_GetData(resp), string_2834, &node) != 0) {
-        this->LogError(string_2835);
+    if (bnet_ElementNode_GetNode(bnet_HttpResponse_GetData(resp), str_platform_response_content, &node) != 0) {
+        this->LogError(str_platform_response_content_not_found_in_J);
         return this->MakeError(0x2000000000005ULL);
     }
 

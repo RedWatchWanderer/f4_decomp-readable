@@ -1,5 +1,6 @@
 // Functions of bsdevices/BSKeyboardDevice in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include <windows.h>
 #include <stdio.h>
 #include <string.h>
@@ -8,8 +9,8 @@
 namespace ns_BSKeyboardDevice_ctor {
 extern "C" __declspec(dllimport) long strtol(const char* str, char** endptr, int base);
 
-extern "C" uint32_t BSTScatterTableKernel_deadbeef_358;
-extern "C" uint32_t BSTScatterTableKernel_deadbeef_359;
+extern "C" uint32_t BSTScatterTableKernel_deadbeef_BSInputDevice;
+extern "C" uint32_t BSTScatterTableKernel_deadbeef_BSFixedStringCS_uint;
 extern "C" const char KeyboardMapString[];
 extern "C" const char KeyboardMapLocaleDiffs_DE[];
 extern "C" const char KeyboardMapLocaleDiffs_FR[];
@@ -51,7 +52,7 @@ struct LayoutData {
     uint64_t unk30;
 };
 
-void NiMemStream_ctor_void_u_int64(LayoutData* dest, const char* source, size_t length);
+void NiMemStream_ctor_uint64(LayoutData* dest, const char* source, size_t length);
 void BSInputDevice_LoadButtonInfoFromStream_NiBinaryStream(Device* device, LayoutData* data);
 void BSKeyboardDevice_LoadLocaleDiffsFromStream(Device* device, LayoutData* data);
 void NiMemStream_dtor(LayoutData* data);
@@ -60,7 +61,7 @@ Device* BSKeyboardDevice_ctor(Device* device)
 {
     device->unk08 = 0;
     device->unk0c = 0;
-    (&device->unk28)[0] = &BSTScatterTableKernel_deadbeef_358;
+    (&device->unk28)[0] = &BSTScatterTableKernel_deadbeef_BSInputDevice;
     device->unk1c = 0;
     device->unk20 = 0;
     device->unk24 = 0;
@@ -71,14 +72,14 @@ Device* BSKeyboardDevice_ctor(Device* device)
     device->unk54 = 0;
     (&device->unk68)[0] = 0;
     device->unk6c = 0;
-    device->unk58 = &BSTScatterTableKernel_deadbeef_359;
+    device->unk58 = &BSTScatterTableKernel_deadbeef_BSFixedStringCS_uint;
     device->vtbl = &BSKeyboardDevice_vftable;
 
     char buffer[16];
     LayoutData local30;
     LayoutData local68;
 
-    NiMemStream_ctor_void_u_int64(&local68, KeyboardMapString, 0x56c);
+    NiMemStream_ctor_uint64(&local68, KeyboardMapString, 0x56c);
     BSInputDevice_LoadButtonInfoFromStream_NiBinaryStream(device, &local68);
 
     char* end = buffer + 8;
@@ -92,7 +93,7 @@ Device* BSKeyboardDevice_ctor(Device* device)
         case 0x80a: name = KeyboardMapLocaleDiffs_ES; break;
         default: goto cleanup;
         }
-        NiMemStream_ctor_void_u_int64(&local30, name, strlen(name));
+        NiMemStream_ctor_uint64(&local30, name, strlen(name));
         BSKeyboardDevice_LoadLocaleDiffsFromStream(device, &local30);
         NiMemStream_dtor(&local30);
     }
@@ -213,8 +214,8 @@ extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
     void BSInputDevice_ClearButtonMap(void* p);
-    void BSTScatterTableBase_dtor_BSGamepadDevice_2(void* p);
-    void BSTScatterTableBase_dtor_BSGamepadDevice(void* p);
+    void BSTScatterTableBase_dtor_BSFixedStringCS_uint(void* p);
+    void BSTScatterTableBase_dtor_BSInputDevice(void* p);
     void MemoryManager_UpdateInitState(void* a, void* b);
     void MemoryManager_Deallocate(void* a, void* b, int c);
 }
@@ -229,8 +230,8 @@ struct Obj {
 Obj* BSKeyboardDevice_scalar_deleting_dtor(Obj* self, uint32_t flags) {
     self->vptr = BSInputDevice_vftable;
     BSInputDevice_ClearButtonMap(self);
-    BSTScatterTableBase_dtor_BSGamepadDevice_2(&self->m48);
-    BSTScatterTableBase_dtor_BSGamepadDevice(&self->m18);
+    BSTScatterTableBase_dtor_BSFixedStringCS_uint(&self->m48);
+    BSTScatterTableBase_dtor_BSInputDevice(&self->m18);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

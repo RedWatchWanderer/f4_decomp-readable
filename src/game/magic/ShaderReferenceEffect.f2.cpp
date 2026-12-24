@@ -178,12 +178,12 @@ public:
 private:
   bool CheckTextures() throw();
 };
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
   unsigned saved;
-  MemoryContext(unsigned next) : saved(etMemContextS_2) { etMemContextS_2 = next; }
-  ~MemoryContext() { etMemContextS_2 = saved; }
+  MemoryContext(unsigned next) : saved(etMemContextS) { etMemContextS = next; }
+  ~MemoryContext() { etMemContextS = saved; }
 };
 // src: PC_PDB_2019 0x140c80570
 bool ShaderReferenceEffect::Update(float afTimeDelta) throw() {

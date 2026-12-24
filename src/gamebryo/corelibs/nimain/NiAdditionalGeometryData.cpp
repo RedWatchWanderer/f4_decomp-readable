@@ -223,7 +223,7 @@ NiAdditionalGeometryData::~NiAdditionalGeometryData() throw()
 // @f4 0x141bd9360
 namespace ns_NiAdditionalGeometryData_SetDataBlock {
 void NiFree(void* memory);
-void* NiMalloc_u_int64(size_t size);
+void* NiMalloc_uint64(size_t size);
 
 struct DataBuffer {
     bool NiAdditionalGeometryData_SetDataBlock(const void* source, uint32_t length, bool copy);
@@ -252,7 +252,7 @@ bool DataBuffer::NiAdditionalGeometryData_SetDataBlock(const void* source, uint3
     if (!data) {
         if (copy) {
             unk31 = false;
-            void* buffer = NiMalloc_u_int64(length);
+            void* buffer = NiMalloc_uint64(length);
             if (source) {
                 memcpy(buffer, source, length);
             }
@@ -885,7 +885,7 @@ bool EqualSizedData(const SizedData *left, const SizedData *right) {
 
 // @f4 0x141bda0e0
 namespace ns_NiAdditionalGeometryData_NiAGDDataBlock_FreeBuffer {
-extern "C" void NiFree_void(void* ptr);
+extern "C" void NiFree_NiMemoryDefines(void* ptr);
 
 struct NiAdditionalGeometryData_NiAGDDataBlock_FreeBuffer_Struct {
     uint32_t unk00;
@@ -901,7 +901,7 @@ extern "C" void NiAdditionalGeometryData_NiAGDDataBlock_FreeBuffer(NiAdditionalG
 {
     void* ptr = self->unk08;
     if (ptr != nullptr && self->unk10 != 0) {
-        NiFree_void(ptr);
+        NiFree_NiMemoryDefines(ptr);
     }
     self->unk08 = nullptr;
     self->unk00 = 0;
@@ -912,7 +912,7 @@ extern "C" void NiAdditionalGeometryData_NiAGDDataBlock_FreeBuffer(NiAdditionalG
 }   // namespace ns_NiAdditionalGeometryData_NiAGDDataBlock_FreeBuffer
 
 // @f4 0x141bda130
-namespace ns_NiBinaryStreamLoad_NiAdditionalGeometryData {
+namespace ns_NiBinaryStreamLoad_NiTFlags {
 struct Stream
 {
 	virtual void F0();
@@ -924,14 +924,14 @@ struct Stream
 	__int64 iPos;
 };
 
-void NiBinaryStreamLoad_NiAdditionalGeometryData(Stream* apThis, void* apValue, unsigned int auiCount)
+void NiBinaryStreamLoad_NiTFlags(Stream* apThis, void* apValue, unsigned int auiCount)
 {
 	apThis->iPos += apThis->Op(apValue, auiCount);
 }
-}   // namespace ns_NiBinaryStreamLoad_NiAdditionalGeometryData
+}   // namespace ns_NiBinaryStreamLoad_NiTFlags
 
 // @f4 0x141bda150
-namespace ns_NiBinaryStreamSave_NiAdditionalGeometryData {
+namespace ns_NiBinaryStreamSave_NiTFlags {
 struct Stream
 {
 	virtual void F0();
@@ -944,11 +944,11 @@ struct Stream
 	__int64 iPos;
 };
 
-void NiBinaryStreamSave_NiAdditionalGeometryData(Stream* apThis, const void* apValue, unsigned int auiCount)
+void NiBinaryStreamSave_NiTFlags(Stream* apThis, const void* apValue, unsigned int auiCount)
 {
 	apThis->iPos += apThis->Op(apValue, auiCount);
 }
-}   // namespace ns_NiBinaryStreamSave_NiAdditionalGeometryData
+}   // namespace ns_NiBinaryStreamSave_NiTFlags
 
 // @f4 0x141bda170
 namespace ns_NiStreamLoadBinary {
@@ -968,11 +968,11 @@ struct Reader {
     char unknown000[0x398];
     Stream* stream;
 
-    void NiStreamLoadBinary_NiAdditionalGeometryData(void* buffer);
+    void NiStreamLoadBinary(void* buffer);
 };
 
 // Reads 1 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadBinary_NiAdditionalGeometryData(void* buffer)
+void Reader::NiStreamLoadBinary(void* buffer)
 {
     Stream* s = stream;
     s->position += s->Read(buffer, 1);
@@ -998,11 +998,11 @@ struct Reader {
     char unknown000[0x3a0];
     Stream* stream;
 
-    void NiStreamSaveBinary_NiAdditionalGeometryData(void* buffer);
+    void NiStreamSaveBinary(void* buffer);
 };
 
 // Reads 1 bytes and moves the stream on by what was read.
-void Reader::NiStreamSaveBinary_NiAdditionalGeometryData(void* buffer)
+void Reader::NiStreamSaveBinary(void* buffer)
 {
     Stream* s = stream;
     s->position += s->Read(buffer, 1);
@@ -1106,7 +1106,7 @@ void NiAdditionalGeometryData_IncRevisionID(UnknownRecord* record)
 }   // namespace ns_NiAdditionalGeometryData_IncRevisionID
 
 // @f4 0x141bda390
-namespace ns_NiBinaryStreamLoad_NiBinaryStream_void_u_int_u_int_u_int {
+namespace ns_NiBinaryStreamLoad_NiAdditionalGeometryData {
 struct Processor
 {
     virtual void unk00() = 0;
@@ -1119,7 +1119,7 @@ struct Processor
     uint64_t accumulated;
 };
 
-void NiBinaryStreamLoad_NiBinaryStream_void_u_int_u_int_u_int(Processor* processor, void* arg, uint32_t factor, uint32_t* values, uint32_t count)
+void NiBinaryStreamLoad_NiAdditionalGeometryData(Processor* processor, void* arg, uint32_t factor, uint32_t* values, uint32_t count)
 {
     uint64_t sum = 0;
     for (uint64_t i = 0; i < count; ++i)
@@ -1127,10 +1127,10 @@ void NiBinaryStreamLoad_NiBinaryStream_void_u_int_u_int_u_int(Processor* process
 
     processor->accumulated += processor->unk28(arg, sum * factor);
 }
-}   // namespace ns_NiBinaryStreamLoad_NiBinaryStream_void_u_int_u_int_u_int
+}   // namespace ns_NiBinaryStreamLoad_NiAdditionalGeometryData
 
 // @f4 0x141bda430
-namespace ns_NiBinaryStreamSave_NiBinaryStream_void_u_int_u_int_u_int {
+namespace ns_NiBinaryStreamSave_NiAdditionalGeometryData {
 struct Stream
 {
     virtual void unk00();
@@ -1144,7 +1144,7 @@ struct Stream
     uint64_t written;
 };
 
-void NiBinaryStreamSave_NiBinaryStream_void_u_int_u_int_u_int(Stream* stream, void* value, uint32_t elementCount, const uint32_t* componentSizes, uint32_t componentCount)
+void NiBinaryStreamSave_NiAdditionalGeometryData(Stream* stream, void* value, uint32_t elementCount, const uint32_t* componentSizes, uint32_t componentCount)
 {
     uint64_t totalSize = 0;
     for (uint64_t i = 0; i < componentCount; ++i)
@@ -1153,7 +1153,7 @@ void NiBinaryStreamSave_NiBinaryStream_void_u_int_u_int_u_int(Stream* stream, vo
     uint64_t byteCount = totalSize * elementCount;
     stream->written += stream->unk30(value, byteCount);
 }
-}   // namespace ns_NiBinaryStreamSave_NiBinaryStream_void_u_int_u_int_u_int
+}   // namespace ns_NiBinaryStreamSave_NiAdditionalGeometryData
 
 // @f4 0x142af02f0
 namespace ns_init_NiAdditionalGeometryData_ms_RTTI {

@@ -6,7 +6,7 @@
 
 // @f4 0x14286e580
 namespace ns_BSDynamicObjectQueryManager_InitSDM {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern __declspec(thread) void* BSDynamicObjectQueryManager_pJobDataTLS;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -23,8 +23,8 @@ inline void* operator new(size_t size, MemoryManager& manager)
 
 // Sets this thread's allocation context for its lifetime and puts the previous one back afterwards.
 struct Unknown_ContextScope {
-    Unknown_ContextScope(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~Unknown_ContextScope() { etMemContextS_2 = saved; }
+    Unknown_ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
+    ~Unknown_ContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -119,13 +119,13 @@ void BSDynamicObjectQueryManager_InitSDM()
 
 // @f4 0x14286f3e0
 namespace ns_BSDynamicObjectQueryManager_ExecuteQueries_Umbra_OcclusionBuffer {
-extern __declspec(thread) uint32_t etMemContextS_2;   // this thread's memory context
+extern __declspec(thread) uint32_t etMemContextS;   // this thread's memory context
 
 // Switches the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -170,7 +170,7 @@ public:
 }
 
 // The visibility data singleton (BSPrecomputedVisibility::MultiCellVisibilityData::pInstance).
-extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_31;
+extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 
 namespace BSDynamicObjectQueryManager
 {
@@ -239,7 +239,7 @@ void ExecuteQueries(JobData& arJobData, const T* apUmbraObject)
         rQuery.pJobData = &arJobData;
         rQuery.uiObjectStart = rObjectA.GetSize();
         rQuery.uiBoundsStart = BSDynamicObjectQueryManager_WantDynamicBounds == true ? rBoundsA.GetSize() : 0;
-        rQuery.bVisible = BSTSingletonSDMBase_pinstanceS_31->ExecuteDynamicObjectQuery(rQuery.pObject, BSDynamicObjectQueryManager_pCamera, apUmbraObject, BSDynamicObjectQueryManager_UpdateFadeNodes, false,
+        rQuery.bVisible = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->ExecuteDynamicObjectQuery(rQuery.pObject, BSDynamicObjectQueryManager_pCamera, apUmbraObject, BSDynamicObjectQueryManager_UpdateFadeNodes, false,
                                                                    &rObjectA, BSDynamicObjectQueryManager_WantDynamicBounds == true ? &rBoundsA : 0);
         rQuery.uiObjectCount = rObjectA.GetSize() - rQuery.uiObjectStart;
         rQuery.uiBoundsCount = BSDynamicObjectQueryManager_WantDynamicBounds == true ? rBoundsA.GetSize() - rQuery.uiBoundsStart : 0;
@@ -252,13 +252,13 @@ template void ExecuteQueries<Umbra::OcclusionBuffer>(JobData& arJobData, const U
 
 // @f4 0x14286f520
 namespace ns_BSDynamicObjectQueryManager_ExecuteQueries_Umbra_ShadowCullerExt {
-extern __declspec(thread) uint32_t etMemContextS_2;   // this thread's memory context
+extern __declspec(thread) uint32_t etMemContextS;   // this thread's memory context
 
 // Switches the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -299,7 +299,7 @@ public:
 }
 
 // The visibility data singleton (BSPrecomputedVisibility::MultiCellVisibilityData::pInstance).
-extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_31;
+extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 
 namespace BSDynamicObjectQueryManager
 {
@@ -368,7 +368,7 @@ void ExecuteQueries(JobData& arJobData, const T* apUmbraObject)
         rQuery.pJobData = &arJobData;
         rQuery.uiObjectStart = rObjectA.GetSize();
         rQuery.uiBoundsStart = BSDynamicObjectQueryManager_WantDynamicBounds == true ? rBoundsA.GetSize() : 0;
-        rQuery.bVisible = BSTSingletonSDMBase_pinstanceS_31->ExecuteDynamicObjectQuery(rQuery.pObject, BSDynamicObjectQueryManager_pCamera, apUmbraObject, BSDynamicObjectQueryManager_UpdateFadeNodes, false,
+        rQuery.bVisible = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->ExecuteDynamicObjectQuery(rQuery.pObject, BSDynamicObjectQueryManager_pCamera, apUmbraObject, BSDynamicObjectQueryManager_UpdateFadeNodes, false,
                                                                    &rObjectA, BSDynamicObjectQueryManager_WantDynamicBounds == true ? &rBoundsA : 0);
         rQuery.uiObjectCount = rObjectA.GetSize() - rQuery.uiObjectStart;
         rQuery.uiBoundsCount = BSDynamicObjectQueryManager_WantDynamicBounds == true ? rBoundsA.GetSize() - rQuery.uiBoundsStart : 0;

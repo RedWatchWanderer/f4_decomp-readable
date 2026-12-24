@@ -12,7 +12,7 @@
 #include <ctype.h>
 
 // @f4 0x1416540a0
-namespace ns_hkVector4f_setRotatedDir_hkMatrix3f_hkVector4f {
+namespace ns_hkVector4f_setRotatedDir_hkMatrix3f {
 struct Matrix
 {
     __m128 row0;
@@ -20,7 +20,7 @@ struct Matrix
     __m128 row2;
 };
 
-void hkVector4f_setRotatedDir_hkMatrix3f_hkVector4f(__m128* output, const Matrix* matrix, const __m128* vector)
+void hkVector4f_setRotatedDir_hkMatrix3f(__m128* output, const Matrix* matrix, const __m128* vector)
 {
     __m128 v = *vector;
     __m128 y = _mm_shuffle_ps(v, v, 0x55);
@@ -33,10 +33,10 @@ void hkVector4f_setRotatedDir_hkMatrix3f_hkVector4f(__m128* output, const Matrix
     y = _mm_add_ps(y, z);
     *output = y;
 }
-}   // namespace ns_hkVector4f_setRotatedDir_hkMatrix3f_hkVector4f
+}   // namespace ns_hkVector4f_setRotatedDir_hkMatrix3f
 
 // @f4 0x141654140
-namespace ns_hkVector4f_setTransformedPos_hkTransformf_hkVector4f {
+namespace ns_hkVector4f_setTransformedPos_hkTransformf {
 class hkTransformf;
 
 class hkVector4f
@@ -74,10 +74,10 @@ void hkVector4f::setTransformedPos(const hkTransformf& a, const hkVector4f& b)
             _mm_mul_ps(z, a.m_rotation.m_rows[2])),
         a.m_translation.m_quad);
 }
-}   // namespace ns_hkVector4f_setTransformedPos_hkTransformf_hkVector4f
+}   // namespace ns_hkVector4f_setTransformedPos_hkTransformf
 
 // @f4 0x1416541e0
-namespace ns_hkVector4f_setRotatedDir_hkVector4f {
+namespace ns_hkVector4f_setRotatedDir_hkQuaternionf {
 // g_vectorfConstants[HK_QUADREAL_INV_2]: (0.5, 0.5, 0.5, 0.5).
 extern const __m128 g_vectorfConstants_18_m128_f32_0;
 
@@ -145,10 +145,10 @@ void hkVector4f::setRotatedDir(const hkQuaternionf& quat, const hkVector4f& dire
 
     setAdd(ret, ret);
 }
-}   // namespace ns_hkVector4f_setRotatedDir_hkVector4f
+}   // namespace ns_hkVector4f_setRotatedDir_hkQuaternionf
 
 // @f4 0x141654260
-namespace ns_hkVector4f_setRotatedInverseDir_hkVector4f {
+namespace ns_hkVector4f_setRotatedInverseDir_hkQuaternionf {
 // (0.5, 0.5, 0.5, 0.5)
 extern const __m128 g_vectorfConstants_18_m128_f32_0;
 
@@ -216,10 +216,10 @@ void hkVector4f::setRotatedInverseDir(const hkQuaternionf& quat, const hkVector4
     result.addMul(cross, w);
     setAdd(result, result);
 }
-}   // namespace ns_hkVector4f_setRotatedInverseDir_hkVector4f
+}   // namespace ns_hkVector4f_setRotatedInverseDir_hkQuaternionf
 
 // @f4 0x141654640
-namespace ns_hkVector4f_setTransformedPos_hkVector4f_3 {
+namespace ns_hkVector4f_setTransformedPos_hkQTransformf_2 {
 // src: PC_PDB_2019 0x141654640
 
 extern const __m128 g_vectorfConstants_18_m128_f32_0;
@@ -326,10 +326,10 @@ void hkVector4f::_setTransformedPos(const hkQTransformf& a, const hkVector4f& b)
     v.m_quad = _mm_add_ps(v.m_quad, a.m_translation.m_quad);
     m_quad = v.m_quad;
 }
-}   // namespace ns_hkVector4f_setTransformedPos_hkVector4f_3
+}   // namespace ns_hkVector4f_setTransformedPos_hkQTransformf_2
 
 // @f4 0x1416546c0
-namespace ns_hkVector4f_setTransformedPos_hkVector4f_4 {
+namespace ns_hkVector4f_setTransformedPos_hkQsTransformf_2 {
 extern "C" const __m128 g_vectorfConstants_18_m128_f32_0;
 
 struct Vec4f
@@ -408,4 +408,4 @@ void Vec4f::_setTransformedPos(const QsTransformf& a, const Vec4f& b)
     temp._setRotatedDir(a.m_rotation, temp);
     setAdd(temp, a.m_translation);
 }
-}   // namespace ns_hkVector4f_setTransformedPos_hkVector4f_4
+}   // namespace ns_hkVector4f_setTransformedPos_hkQsTransformf_2

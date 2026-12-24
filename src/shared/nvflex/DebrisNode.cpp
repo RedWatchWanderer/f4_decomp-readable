@@ -58,15 +58,15 @@ struct RefCounted_265c40
     volatile int32_t refCount;
 };
 
-extern RefCounted_265c40* BSTSingletonSDMBase_pinstanceS_56;
+extern RefCounted_265c40* BSTSingletonSDMBase_pinstanceS_NVFlex;
 
-// Stand-in for the node base class; constructor is BSNiNode_ctor_NiNode_bool.
-class NodeBase_BSNiNode_ctor_NiNode_bool
+// Stand-in for the node base class; constructor is BSNiNode_ctor_NiNode.
+class NodeBase_BSNiNode_ctor_NiNode
 {
 public:
-    NodeBase_BSNiNode_ctor_NiNode_bool(void* unused, bool flag) throw();
-    virtual ~NodeBase_BSNiNode_ctor_NiNode_bool();
-    void NiObjectNET_SetName_NiObjectNET_2(const BSFixedString& name) throw();
+    NodeBase_BSNiNode_ctor_NiNode(void* unused, bool flag) throw();
+    virtual ~NodeBase_BSNiNode_ctor_NiNode();
+    void NiObjectNET_SetName_2(const BSFixedString& name) throw();
 
     char pad08[0x140 - 0x8];
     RefCounted_265c40* shared;      // 0x140
@@ -74,19 +74,19 @@ public:
 
 namespace NVFlex
 {
-    class DebrisNode : public NodeBase_BSNiNode_ctor_NiNode_bool
+    class DebrisNode : public NodeBase_BSNiNode_ctor_NiNode
     {
     public:
         DebrisNode(void* arg);
         virtual ~DebrisNode();
     };
 
-    DebrisNode::DebrisNode(void* arg) : NodeBase_BSNiNode_ctor_NiNode_bool(arg, true)
+    DebrisNode::DebrisNode(void* arg) : NodeBase_BSNiNode_ctor_NiNode(arg, true)
     {
-        shared = BSTSingletonSDMBase_pinstanceS_56;
+        shared = BSTSingletonSDMBase_pinstanceS_NVFlex;
         if (shared)
             _InterlockedIncrement((long*)&shared->refCount);
-        NiObjectNET_SetName_NiObjectNET_2(BSFixedString("FLEX"));
+        NiObjectNET_SetName_2(BSFixedString("FLEX"));
     }
 }
 }   // namespace ns_NVFlex_DebrisNode_ctor_NiNode
@@ -163,7 +163,7 @@ void NVFlex_DebrisNode_DetachRigidBody(uint64_t arg1, uint64_t arg2)
 }   // namespace ns_NVFlex_DebrisNode_DetachRigidBody
 
 // @f4 0x140265de0
-namespace ns_lambda_e306b361_operator_call {
+namespace ns_DebrisNode_lambda_e306b361_operator_call {
 struct Object;
 struct Type1_0;
 
@@ -180,15 +180,15 @@ struct Type1_0
 
 void NVFlex_DebrisInstanceManager_RemoveDebrisInstance(unsigned __int64);
 
-unsigned int lambda_e306b361_operator_call(Object* apThis)
+unsigned int DebrisNode_lambda_e306b361_operator_call(Object* apThis)
 {
 	NVFlex_DebrisInstanceManager_RemoveDebrisInstance(apThis->p0->u140);
 	return 1;
 }
-}   // namespace ns_lambda_e306b361_operator_call
+}   // namespace ns_DebrisNode_lambda_e306b361_operator_call
 
 // @f4 0x140265e10
-namespace ns_lambda_16cc9d12_operator_call {
+namespace ns_DebrisNode_lambda_16cc9d12_operator_call {
 // The RTTI descriptor the object's kind must match.  src: RTTI
 extern "C" char BSLightingShaderProperty_ms_RTTI;
 
@@ -215,7 +215,7 @@ struct Holder {
 };
 
 // Marks the referenced object when it is of the expected kind.  src: reasoned name
-int lambda_16cc9d12_operator_call(void* self, Holder* holder)
+int DebrisNode_lambda_16cc9d12_operator_call(void* self, Holder* holder)
 {
     Object* object = holder->object;
     if (object != NULL) {
@@ -225,10 +225,10 @@ int lambda_16cc9d12_operator_call(void* self, Holder* holder)
 
     return 0;
 }
-}   // namespace ns_lambda_16cc9d12_operator_call
+}   // namespace ns_DebrisNode_lambda_16cc9d12_operator_call
 
 // @f4 0x140265e60
-namespace ns_lambda_16cc9d12_helper_func_cdecl {
+namespace ns_DebrisNode_lambda_16cc9d12_helper_func_cdecl {
 class DispatchInterface_18 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -238,7 +238,7 @@ public:
 
 extern unsigned char BSLightingShaderProperty_ms_RTTI[];
 
-uint32_t lambda_16cc9d12_helper_func_cdecl(uint64_t arg1)
+uint32_t DebrisNode_lambda_16cc9d12_helper_func_cdecl(uint64_t arg1)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x138);
     if (value1 == 0) {
@@ -251,7 +251,7 @@ uint32_t lambda_16cc9d12_helper_func_cdecl(uint64_t arg1)
     *reinterpret_cast<uint16_t*>(value1 + 0xe2) = static_cast<uint16_t>(1);
     return 0;
 }
-}   // namespace ns_lambda_16cc9d12_helper_func_cdecl
+}   // namespace ns_DebrisNode_lambda_16cc9d12_helper_func_cdecl
 
 // @f4 0x140265f00
 namespace ns_NiNode_ForEachChild_lambda_e306b361 {
@@ -454,26 +454,26 @@ extern "C" const NiRTTI* NVFlex_DebrisNode_GetRTTI(const NiObject*)
 }   // namespace ns_NVFlex_DebrisNode_GetRTTI
 
 // @f4 0x140266120
-namespace ns_BSTSingletonSDM_QInstance_DebrisNode {
-extern void* BSTSingletonSDMBase_pinstanceS_56;
+namespace ns_BSTSingletonSDM_QInstance_NVFlex {
+extern void* BSTSingletonSDMBase_pinstanceS_NVFlex;
 
-void* BSTSingletonSDM_QInstance_DebrisNode()
+void* BSTSingletonSDM_QInstance_NVFlex()
 {
-    return BSTSingletonSDMBase_pinstanceS_56;
+    return BSTSingletonSDMBase_pinstanceS_NVFlex;
 }
-}   // namespace ns_BSTSingletonSDM_QInstance_DebrisNode
+}   // namespace ns_BSTSingletonSDM_QInstance_NVFlex
 
 // @f4 0x140266130
-namespace ns_BSTSingletonSDMBase_QInstance_DebrisNode {
+namespace ns_BSTSingletonSDMBase_QInstance_NVFlex {
 // A global singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_56;
+extern void* BSTSingletonSDMBase_pinstanceS_NVFlex;
 
-// Returns the singleton stored at BSTSingletonSDMBase_pinstanceS_56.
-void* BSTSingletonSDMBase_QInstance_DebrisNode()
+// Returns the singleton stored at BSTSingletonSDMBase_pinstanceS_NVFlex.
+void* BSTSingletonSDMBase_QInstance_NVFlex()
 {
-    return BSTSingletonSDMBase_pinstanceS_56;
+    return BSTSingletonSDMBase_pinstanceS_NVFlex;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstance_DebrisNode
+}   // namespace ns_BSTSingletonSDMBase_QInstance_NVFlex
 
 // @f4 0x140266140
 namespace ns_NiPointer_NVFlex_DebrisInstanceManager_Release {
@@ -503,24 +503,24 @@ void Object::NiPointer_NVFlex_DebrisInstanceManager_Release(Inner* a_object)
 }   // namespace ns_NiPointer_NVFlex_DebrisInstanceManager_Release
 
 // @f4 0x1429bd590
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DebrisNode {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_DebrisNode;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisNode {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisNode;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_DebrisNode(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_DebrisNode);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisNode(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisNode);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DebrisNode
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisNode
 
 // @f4 0x1429bd5a0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DebrisNode_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_DebrisNode_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisNode {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisNode;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_DebrisNode_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_DebrisNode_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisNode(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisNode);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DebrisNode_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisNode
 
 // @f4 0x1429bd5b0
 namespace ns_init_NVFlex_DebrisNode_ms_RTTI {
@@ -538,19 +538,19 @@ void RegisterType_DebrisNode()
 }   // namespace ns_init_NVFlex_DebrisNode_ms_RTTI
 
 // @f4 0x142b60cd0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DebrisNode {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisNode {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DebrisNode()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisNode()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DebrisNode
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisNode
 
 // @f4 0x142b60ce0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DebrisNode_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisNode {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DebrisNode_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisNode()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DebrisNode_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisNode

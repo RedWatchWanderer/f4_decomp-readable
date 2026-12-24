@@ -33,21 +33,21 @@ enum MEM_CONTEXT
 
 // the thread-local memory context at TLS offset 0x9c0, which the shared map does not name here
 // (src: PDB 1.10.155: the public ?etMemContextS@@3W4MEM_CONTEXT@@A, a MEM_CONTEXT)
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 // src: PDB 1.10.155 (class AutoMemContext, with its constructor's and destructor's parameters)
 class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT memContext, bool overridable, const char* apFile, int aiLine)
-        : iOldMemContext(etMemContextS_2)
+        : iOldMemContext(etMemContextS)
     {
-        etMemContextS_2 = memContext;
+        etMemContextS = memContext;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = iOldMemContext;
+        etMemContextS = iOldMemContext;
     }
 
     MEM_CONTEXT iOldMemContext;
@@ -103,7 +103,7 @@ public:
 };
 
 // the add queue's lock (AddQueueLock, src: PDB 1.10.155), a file-static the shared map does not name
-extern BSNonReentrantSpinLock AddQueueLock_2;
+extern BSNonReentrantSpinLock AddQueueLock;
 
 class NiAVObject;
 class BSValueNode;
@@ -235,7 +235,7 @@ void BSParticleSystemManager::QueueMPS(BSResource::RHandleType<BSResource::Entry
     if (aHandle.pEntry)
     {
         QueuedMPS* pQueuedMPS = new QueuedMPS(aHandle, apValueNode, auiParticleCap, auiIndex, abAlwaysLoaded);
-        BSAutoLock<BSNonReentrantSpinLock> autoLock(AddQueueLock_2);
+        BSAutoLock<BSNonReentrantSpinLock> autoLock(AddQueueLock);
         AddQueue.Add(pQueuedMPS);
     }
 }

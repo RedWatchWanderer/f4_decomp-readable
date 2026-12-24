@@ -1,9 +1,9 @@
 #include "f4_common.h"
 
-struct HINSTANCE_14296b710;
+struct HINSTANCE;
 
 extern "C" __declspec(dllimport) void __stdcall SetLastError(unsigned long dwErrCode);
-extern "C" __declspec(dllimport) HINSTANCE_14296b710* __stdcall LoadLibraryExW(const wchar_t* lpLibFileName, void* hFile, unsigned long dwFlags);
+extern "C" __declspec(dllimport) HINSTANCE* __stdcall LoadLibraryExW(const wchar_t* lpLibFileName, void* hFile, unsigned long dwFlags);
 
 // Checks that the module name is a full path
 int ContainsAbsolutePath(const wchar_t* pszFileName);
@@ -11,7 +11,7 @@ int ContainsAbsolutePath(const wchar_t* pszFileName);
 int IsTrustedLocation(const wchar_t* pszFileName);
 
 // src: PC_PDB_2019 0x14296b710 (loads a module only from a full path in a trusted location)
-extern "C" HINSTANCE_14296b710* __cdecl nvLoadLibraryFromTrustedLocationExW(const wchar_t* pszFileName, unsigned long dwFlags)
+extern "C" HINSTANCE* __cdecl nvLoadLibraryFromTrustedLocationExW(const wchar_t* pszFileName, unsigned long dwFlags)
 {
     SetLastError(0);
 

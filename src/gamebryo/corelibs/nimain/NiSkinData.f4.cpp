@@ -53,7 +53,7 @@ void NiTransform_LoadBinary(NiTransform*, NiStream&);
 void NiBound_LoadBinary(NiBound*, NiStream&);
 void NiStream_SetLastError(NiStream*, uint32_t);
 int FormatTextBuffer(char* out, size_t length, const char* format, ...);
-extern const char string_1938[], string_1939[], string_1940[], string_1941[];
+extern const char str_Meshes_Creatures_Rat_mange_NIF[], str_s_s_contains_old_skin_info_and_needs_to[], str_s_contains_old_skin_info_and_needs_to_be[], str_Old_Version[];
 extern void (*NiMessageBox_ms_pfnMessageBox)(const char* message, const char* caption, bool);
 
 struct BoneVertexWeight : NiAllocator {
@@ -94,15 +94,15 @@ void NiSkinData::LoadBinary(NiStream& stream)
     stream.input->Read(hasWeights);
 
     if (stream.userVersion < 11 && !stream.error && numBones &&
-        _stricmp(stream.sourceName, string_1938) != 0) {
+        _stricmp(stream.sourceName, str_Meshes_Creatures_Rat_mange_NIF) != 0) {
         NiStream_SetLastError(&stream, 3);
         char message[512];
         if (*stream.streamName)
-            FormatTextBuffer(message, sizeof(message), string_1939, stream.streamName, stream.sourceName);
+            FormatTextBuffer(message, sizeof(message), str_s_s_contains_old_skin_info_and_needs_to, stream.streamName, stream.sourceName);
         else
-            FormatTextBuffer(message, sizeof(message), string_1940, stream.sourceName);
+            FormatTextBuffer(message, sizeof(message), str_s_contains_old_skin_info_and_needs_to_be, stream.sourceName);
         if (NiMessageBox_ms_pfnMessageBox)
-            NiMessageBox_ms_pfnMessageBox(message, string_1941, false);
+            NiMessageBox_ms_pfnMessageBox(message, str_Old_Version, false);
     }
 
     for (uint32_t i = 0; i < numBones; ++i) {

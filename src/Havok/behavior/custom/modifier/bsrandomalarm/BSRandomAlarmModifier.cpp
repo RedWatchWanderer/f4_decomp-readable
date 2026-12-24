@@ -5,7 +5,7 @@
 #include <stdint.h>
 
 // @f4 0x141f72670
-namespace ns_BSRandomAlarmModifier_ctor_void {
+namespace ns_BSRandomAlarmModifier_ctor {
 struct Object;
 
 struct Object
@@ -29,7 +29,7 @@ struct Object
 extern unsigned char BSRandomAlarmModifier_vftable[];
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* BSRandomAlarmModifier_ctor_void(Object* apArg1)
+void* BSRandomAlarmModifier_ctor(Object* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x7b);
     apArg1->m50 = 1;
@@ -43,7 +43,7 @@ void* BSRandomAlarmModifier_ctor_void(Object* apArg1)
     apArg1->m74 = 0;
     return apArg1;
 }
-}   // namespace ns_BSRandomAlarmModifier_ctor_void
+}   // namespace ns_BSRandomAlarmModifier_ctor
 
 // @f4 0x141f726d0
 namespace ns_BSRandomAlarmModifier_ctor_hkFinishLoadedObjectFlag {
@@ -90,7 +90,7 @@ BSRandomAlarmModifier* BSRandomAlarmModifier_ctor_hkFinishLoadedObjectFlag(BSRan
 namespace ns_BSRandomAlarmModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSRandomAlarmModifier_ctor_BSRandomAlarmModifier(void* mem, void* arg);
+extern "C" void* BSRandomAlarmModifier_ctor_2(void* mem, void* arg);
 
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
@@ -107,7 +107,7 @@ struct hkMemoryRouter {
 void* AllocAndConstruct(void* arg) {
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* mem = router->m_heap->blockAlloc(0x78);
-    return mem ? BSRandomAlarmModifier_ctor_BSRandomAlarmModifier(mem, arg) : 0;
+    return mem ? BSRandomAlarmModifier_ctor_2(mem, arg) : 0;
 }
 }   // namespace ns_BSRandomAlarmModifier_cloneNode
 
@@ -126,7 +126,7 @@ void BSRandomAlarmModifier_activate(BSRandomAlarmModifier* object)
 }   // namespace ns_BSRandomAlarmModifier_activate
 
 // @f4 0x141f72910
-namespace ns_BSRandomAlarmModifier_ctor_BSRandomAlarmModifier {
+namespace ns_BSRandomAlarmModifier_ctor_2 {
 // Compares and exchanges when equal.  src: reasoned name
 extern "C" long _InterlockedCompareExchange(volatile long*, long, long);
 
@@ -136,7 +136,7 @@ extern "C" char hkbModifier_vftable[];
 extern "C" char BSRandomAlarmModifier_vftable[];
 
 // The base copy constructor.  src: reasoned name
-extern "C" void hkbNode_ctor_hkbNode(void* aSelf, const void* aOther);
+extern "C" void hkbNode_ctor(void* aSelf, const void* aOther);
 
 // The two 16-bit halves of the reference count.  src: reasoned name
 struct RefParts
@@ -223,9 +223,9 @@ struct BSRandomAlarmModifier
 
 // Copies the modifier.
 // src: reasoned name
-BSRandomAlarmModifier* BSRandomAlarmModifier_ctor_BSRandomAlarmModifier(BSRandomAlarmModifier* self, const BSRandomAlarmModifier* aOther, void* aUnused)
+BSRandomAlarmModifier* BSRandomAlarmModifier_ctor_2(BSRandomAlarmModifier* self, const BSRandomAlarmModifier* aOther, void* aUnused)
 {
-    hkbNode_ctor_hkbNode(self, aOther);
+    hkbNode_ctor(self, aOther);
     self->m_pVtable = hkbModifier_vftable;
     self->m_uc50 = aOther->m_uc50;
     self->m_pVtable = BSRandomAlarmModifier_vftable;
@@ -239,7 +239,7 @@ BSRandomAlarmModifier* BSRandomAlarmModifier_ctor_BSRandomAlarmModifier(BSRandom
     self->m_uiFlags30 |= 2;
     return self;
 }
-}   // namespace ns_BSRandomAlarmModifier_ctor_BSRandomAlarmModifier
+}   // namespace ns_BSRandomAlarmModifier_ctor_2
 
 // @f4 0x141f72a00
 namespace ns_BSRandomAlarmModifier_ChooseNewRandomNumber {

@@ -1,9 +1,28 @@
 // Functions of bsshader/BSShaderPropertyLightData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include <xmmintrin.h>
+#include <new>
 #include <emmintrin.h>
 #include "BSTArray.h"
-#include <new>
 #include <stdint.h>
+
+// @f4 0x1428b0b80
+namespace ns_Umbra_QueryState_ctor_caller {
+namespace Umbra_QueryState_ctor {
+struct BufferContext {
+    BufferContext(void* data, uint64_t size, void* context);
+};
+}
+
+void* Umbra_QueryState_ctor_caller(void* basePtr, uint64_t size, uint64_t unused, void* context)
+{
+    uintptr_t base = (uintptr_t)basePtr;
+    uintptr_t aligned = base ? (base + 7) & ~(uintptr_t)7 : 0;
+    uintptr_t dataEnd = (aligned + 0xef) & ~(uintptr_t)0xf;
+    uint64_t remaining = base - dataEnd + size;
+    return new ((void*)aligned) Umbra_QueryState_ctor::BufferContext((void*)dataEnd, remaining, context);
+}
+}   // namespace ns_Umbra_QueryState_ctor_caller
 
 // @f4 0x1428b9750
 namespace ns_BSShaderPropertyLightData_IsAttachedToLight {
@@ -131,13 +150,13 @@ extern "C" float BSShaderPropertyLightData_GetTotaledLuminanceAtPoint(Cls* self,
 
 // @f4 0x1428b9960
 namespace ns_BSShaderPropertyLightData_AttachLight {
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContextScope {
   unsigned previous;
-  explicit MemoryContextScope(unsigned context) throw() : previous(etMemContextS_2) {
-    etMemContextS_2 = context;
+  explicit MemoryContextScope(unsigned context) throw() : previous(etMemContextS) {
+    etMemContextS = context;
   }
-  ~MemoryContextScope() throw() { etMemContextS_2 = previous; }
+  ~MemoryContextScope() throw() { etMemContextS = previous; }
 };
 
 class BSLight;
@@ -420,7 +439,7 @@ unsigned BSShaderPropertyLightData::CreateActiveLightList(BSLight** const apLigh
 }   // namespace ns_BSShaderPropertyLightData_CreateActiveLightList
 
 // @f4 0x1428b9d80
-namespace ns_lambda_2ce9f3be_operator_call {
+namespace ns_BSShaderPropertyLightData_lambda_2ce9f3be_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -431,49 +450,49 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_23;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
-void BSResource_Streamer_RescheduleEntry_TES_2(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_2ce9f3be_operator_call(HandleOwner* owner, void** handle)
+bool BSShaderPropertyLightData_lambda_2ce9f3be_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_TES_2((char*)BSTSingletonSDMBase_pinstanceS_23 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_2ce9f3be_operator_call
+}   // namespace ns_BSShaderPropertyLightData_lambda_2ce9f3be_operator_call
 
 // @f4 0x1428b9e10
-namespace ns_lambda_c06ad7b4_operator_call {
+namespace ns_BSShaderPropertyLightData_lambda_c06ad7b4_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_c06ad7b4_operator_call(void*, void** handle)
+bool BSShaderPropertyLightData_lambda_c06ad7b4_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_c06ad7b4_operator_call
+}   // namespace ns_BSShaderPropertyLightData_lambda_c06ad7b4_operator_call
 
 // @f4 0x1428b9e30
-namespace ns_lambda_c06ad7b4_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSShaderPropertyLightData_lambda_c06ad7b4_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_c06ad7b4_helper_func_cdecl(void* apArg)
+bool BSShaderPropertyLightData_lambda_c06ad7b4_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_c06ad7b4_helper_func_cdecl
+}   // namespace ns_BSShaderPropertyLightData_lambda_c06ad7b4_helper_func_cdecl
 
 // @f4 0x1428b9e60
-namespace ns_RemoveFirstEqual_BSShaderPropertyLightData {
+namespace ns_RemoveFirstEqual_BSLight {
 // A pointer array laid out as the engine's arrays are.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -481,7 +500,7 @@ struct PointerArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqual_BSShaderPropertyLightData(PointerArray* array, void** target)
+bool RemoveFirstEqual_BSLight(PointerArray* array, void** target)
 {
     uint32_t index = 0xFFFFFFFF;
     for (int i = 0; static_cast<uint32_t>(i) < array->base.size && index == 0xFFFFFFFF; ++i) {
@@ -502,7 +521,7 @@ bool RemoveFirstEqual_BSShaderPropertyLightData(PointerArray* array, void** targ
     }
     return index != 0xFFFFFFFF;
 }
-}   // namespace ns_RemoveFirstEqual_BSShaderPropertyLightData
+}   // namespace ns_RemoveFirstEqual_BSLight
 
 // @f4 0x1428b9f00
 namespace ns_RemoveFirstEqual_BSLight_BSTArrayHeapAllocator_BSLight {

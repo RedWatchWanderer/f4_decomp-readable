@@ -112,7 +112,7 @@ struct hknpTyremarkPoint {
 };
 // The point constructor clears both endpoints and returns the point.
 // @f4-second-body 0x141f94670
-hknpTyremarkPoint *hknpTyremarkPoint_ctor_void(hknpTyremarkPoint *point) {
+hknpTyremarkPoint *hknpTyremarkPoint_ctor_hknpTyremarksInfo(hknpTyremarkPoint *point) {
   point->m_pointLeft.setZero();
   point->m_pointRight.setZero();
   return point;
@@ -137,7 +137,7 @@ void hknpTyremarksWheel_addTyremarkPoint(hknpTyremarksWheel *self, hknpTyremarkP
 }
 
 // The rotation writes its result into the first argument.
-extern void hkVector4f_setRotatedDir_hkMatrix3f_hkVector4f(hkVector4f *, const hkMatrix3f &, const hkVector4f &);
+extern void hkVector4f_setRotatedDir_hkMatrix3f(hkVector4f *, const hkMatrix3f &, const hkVector4f &);
 
 class hknpTyremarksInfo : public hkReferencedObject {
 public:
@@ -155,7 +155,7 @@ void hknpTyremarksInfo::updateTyremarksInfo(
   hkVector4f offset;
   offset.setMul(hkSimdFloat32::fromFloat(timestep), motion.m_linearVelocity);
   hkVector4f right_ws;
-  hkVector4f_setRotatedDir_hkMatrix3f_hkVector4f(&right_ws, transform.getRotation(),
+  hkVector4f_setRotatedDir_hkMatrix3f(&right_ws, transform.getRotation(),
                 vehicle->m_data->m_chassisOrientation.getColumn<2>());
   for (int i = 0; i < vehicle->m_data->m_numWheels; ++i) {
     const hknpVehicleInstance::WheelInfo &wheel = vehicle->m_wheelsInfo[i];
@@ -181,7 +181,7 @@ void hknpTyremarksInfo::updateTyremarksInfo(
                    -hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>() * width);
     left.add(offset);
     hknpTyremarkPoint new_point;
-    hknpTyremarkPoint_ctor_void(&new_point);
+    hknpTyremarkPoint_ctor_hknpTyremarksInfo(&new_point);
     hkVector4f right;
     right.setAddMul(contact, right_ws,
                     width * hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>());

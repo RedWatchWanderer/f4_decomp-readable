@@ -215,8 +215,8 @@ struct QuickContainerStackFilter {};
 // its body out of line at 0x140a96230, which the symbol map names only by the lambda's hash
 struct lambda_6e1e06659427c058fd2796349d0fbc26
 {
-    BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem) const { return lambda_6e1e0665_operator_call(arItem); }
-    BSContainer::ForEachResult lambda_6e1e0665_operator_call(const BGSInventoryItem& arItem) const;
+    BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem) const { return HUDQuickContainerDataModel_lambda_6e1e0665_operator_call(arItem); }
+    BSContainer::ForEachResult HUDQuickContainerDataModel_lambda_6e1e0665_operator_call(const BGSInventoryItem& arItem) const;
 
     const QuickContainerStackFilter& filter;
     InventoryUserUIInterface* pThis;

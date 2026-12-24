@@ -64,25 +64,25 @@ extern "C" void BSShaderProperty_CopyMembers(Cls* self, Cls_dst* dst)
 }   // namespace ns_BSShaderProperty_CopyMembers
 
 // @f4 0x1427bb7b0
-namespace ns_BSShaderProperty_LoadBinary_NiStream {
+namespace ns_BSShaderProperty_LoadBinary {
 struct Object;
 
-void BSShaderProperty_LoadBinary_NiStream_BSShaderMaterial(Object* object, void* argument, void* member);
+void BSShaderProperty_LoadBinary_BSShaderMaterial(Object* object, void* argument, void* member);
 
 struct Object
 {
-    void BSShaderProperty_LoadBinary_NiStream(void* argument);
+    void BSShaderProperty_LoadBinary(void* argument);
 
     uint8_t unk00[0x58];
     void* member; // 0x58
 };
 
 // Forwards with the member.
-void Object::BSShaderProperty_LoadBinary_NiStream(void* argument)
+void Object::BSShaderProperty_LoadBinary(void* argument)
 {
-    BSShaderProperty_LoadBinary_NiStream_BSShaderMaterial(this, argument, member);
+    BSShaderProperty_LoadBinary_BSShaderMaterial(this, argument, member);
 }
-}   // namespace ns_BSShaderProperty_LoadBinary_NiStream
+}   // namespace ns_BSShaderProperty_LoadBinary
 
 // @f4 0x1427bb7c0
 namespace ns_BSShaderProperty_LinkObject {
@@ -224,7 +224,7 @@ bool BSShaderProperty_IsEqual(const BSShaderProperty*)
 }   // namespace ns_BSShaderProperty_IsEqual
 
 // @f4 0x1427bb860
-namespace ns_BSShaderProperty_LoadBinary_NiStream_BSShaderMaterial {
+namespace ns_BSShaderProperty_LoadBinary_BSShaderMaterial {
 class NiStream;
 
 // Binary input stream; slot 5 reads raw bytes and returns how many were read.
@@ -271,7 +271,7 @@ struct ShaderTextureData {
 class ShaderProperty {
 public:
     void NiShadeProperty_LoadBinary(NiStream& stream, ShaderTextureData* data);
-    void BSShaderProperty_LoadBinary_NiStream_BSShaderMaterial(NiStream& stream, ShaderTextureData* data);
+    void BSShaderProperty_LoadBinary_BSShaderMaterial(NiStream& stream, ShaderTextureData* data);
 
     void* unk00;
     void* unk08;
@@ -284,7 +284,7 @@ public:
 };
 
 // Loads the shader flags (clearing two retired bits from old files) and the two points of the data block.
-void ShaderProperty::BSShaderProperty_LoadBinary_NiStream_BSShaderMaterial(NiStream& stream, ShaderTextureData* data) {
+void ShaderProperty::BSShaderProperty_LoadBinary_BSShaderMaterial(NiStream& stream, ShaderTextureData* data) {
     NiShadeProperty_LoadBinary(stream, data);
     stream.GetInput()->BinaryRead(&flags, sizeof(flags));
     if (stream.version < 0x6d) {
@@ -300,7 +300,7 @@ void ShaderProperty::BSShaderProperty_LoadBinary_NiStream_BSShaderMaterial(NiStr
     data->firstCopy = data->first;
     data->secondCopy = data->second;
 }
-}   // namespace ns_BSShaderProperty_LoadBinary_NiStream_BSShaderMaterial
+}   // namespace ns_BSShaderProperty_LoadBinary_BSShaderMaterial
 
 // @f4 0x1427bb940
 namespace ns_BSShaderProperty_PostLinkObject {
@@ -320,7 +320,7 @@ extern "C" void BSMaterialManager_UnregisterMaterial(void* a, void* b);
 extern "C" void BSEffectShaderData_scalar_deleting_dtor(void* self, int flag);
 extern "C" void BSShaderProperty_RenderPassArray_Clear(void* self);
 extern "C" void NiObjectNET_dtor(void* self);
-extern "C" void* BSTSingletonSDMBase_pinstanceS_74;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 extern "C" void* BSShaderProperty_vftable;
 
 struct RefCounted {
@@ -343,7 +343,7 @@ extern "C" void BSShaderProperty_dtor(Cls* self)
     void* p58 = self->unk58;
     self->unk58 = nullptr;
     if (p58 != nullptr) {
-        BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_74, p58);
+        BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, p58);
     }
     RefCounted* p50 = self->unk50;
     if (p50 != nullptr) {
@@ -548,12 +548,12 @@ int BSShaderProperty_GetRenderPasses_LocalMap(const BSShaderProperty*)
 
 // @f4 0x1427bc2c0
 namespace ns_BSShaderProperty_GetSilhouetteRenderPass {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 struct AllocContext
 {
-	AllocContext(int32_t a_context) : saved(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = saved; }
+	AllocContext(int32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = saved; }
 
 	int32_t saved;
 };
@@ -726,7 +726,7 @@ void BSShaderProperty::SetFlag(uint32_t flag, bool enable)
 namespace ns_BSShaderProperty_GetRootName {
 extern int S4_BSShaderProperty;
 extern unsigned char sNullRootName[];
-void BSFixedString_ctor_void(void*);
+void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
 void atexit_BSShaderProperty_GetRootName_sNullRootName();
 
@@ -735,7 +735,7 @@ void* BSShaderProperty_GetRootName()
     if ((S4_BSShaderProperty & 1) == 0)
     {
         S4_BSShaderProperty = S4_BSShaderProperty | 1;
-        BSFixedString_ctor_void(sNullRootName);
+        BSFixedString_ctor(sNullRootName);
         atexit_atonexit(atexit_BSShaderProperty_GetRootName_sNullRootName);
     }
     return sNullRootName;
@@ -913,7 +913,7 @@ public:
 };
 
 // src: PDB 1.10.155 (material bookkeeping singleton instance)
-extern BSMaterialManager* BSTSingletonSDMBase_pinstanceS_74;
+extern BSMaterialManager* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 
 extern unsigned int BSFixedString_QLength(BSFixedString* apName);
 extern BSShaderMaterial* BSMaterialManager_RegisterMaterial(BSMaterialManager* apManager, BSShaderMaterial* apMaterial, bool abUnique, bool abFlagged);
@@ -931,7 +931,7 @@ void BSShaderProperty_SetMaterial(BSShaderProperty* apThis, BSShaderMaterial* ap
 		if (BSFixedString_QLength(pRootName) != 0)
 			apMaterial->vtable->ReceiveValuesFromRootMaterial(apMaterial, apThis);
 
-		pNewMaterial = BSMaterialManager_RegisterMaterial(BSTSingletonSDMBase_pinstanceS_74, apMaterial,
+		pNewMaterial = BSMaterialManager_RegisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, apMaterial,
 			abUnique || apThis->m_spControllers != nullptr,
 			(apThis->ulFlags & 0x4000000000ULL) > 0);
 	}
@@ -943,14 +943,14 @@ void BSShaderProperty_SetMaterial(BSShaderProperty* apThis, BSShaderMaterial* ap
 	apThis->pMaterial = pNewMaterial;
 
 	if (pOldMaterial != nullptr)
-		BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_74, pOldMaterial);
+		BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, pOldMaterial);
 }
 }   // namespace ns_BSShaderProperty_SetMaterial
 
 // @f4 0x1427bc620
 namespace ns_BSShaderProperty_SetPreRegisteredMaterial {
 extern "C" void BSMaterialManager_UnregisterMaterial(void* self, void* ptr);
-extern "C" void* BSTSingletonSDMBase_pinstanceS_74;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 
 struct RefCounted {
     uint64_t unk00;
@@ -967,7 +967,7 @@ extern "C" void BSShaderProperty_SetPreRegisteredMaterial(Target* self, RefCount
     void* old = self->unk58;
     _InterlockedIncrement(&ptr->refCount);
     if (old != nullptr) {
-        BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_74, old);
+        BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, old);
     }
     self->unk58 = ptr;
 }
@@ -1211,7 +1211,7 @@ bool BSShaderProperty::SetFlagRecurse(NiAVObject* object, EShaderPropertyFlag fl
 }   // namespace ns_BSShaderProperty_SetFlagRecurse
 
 // @f4 0x1427bc940
-namespace ns_BSShaderProperty_ProcessFadingLODFeature_float_float_float_float_float_int {
+namespace ns_BSShaderProperty_ProcessFadingLODFeature_int {
 // src: PC_PDB_2019 (class name and member)
 class BSShaderProperty {
 protected:
@@ -1251,7 +1251,7 @@ bool BSShaderProperty::ProcessFadingLODFeature(float afCurrentLod, float afPrevi
     }
     return bVisible;
 }
-}   // namespace ns_BSShaderProperty_ProcessFadingLODFeature_float_float_float_float_float_int
+}   // namespace ns_BSShaderProperty_ProcessFadingLODFeature_int
 
 // @f4 0x1427bc9c0
 namespace ns_BSShaderProperty_ProcessLODFeature {
@@ -1288,17 +1288,17 @@ void BSShaderProperty_DoClearRenderPasses(BSShaderProperty*)
 }   // namespace ns_BSShaderProperty_DoClearRenderPasses
 
 // @f4 0x1427bca10
-namespace ns_lambda_dd3b4e01_ctor {
+namespace ns_BSShaderProperty_lambda_dd3b4e01_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_dd3b4e01_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSShaderProperty_lambda_dd3b4e01_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_dd3b4e01_ctor
+}   // namespace ns_BSShaderProperty_lambda_dd3b4e01_ctor
 
 // @f4 0x1427bca20
-namespace ns_lambda_dd3b4e01_operator_call {
+namespace ns_BSShaderProperty_lambda_dd3b4e01_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -1309,46 +1309,46 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_23;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
-void BSResource_Streamer_RescheduleEntry_TES_2(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_dd3b4e01_operator_call(HandleOwner* owner, void** handle)
+bool BSShaderProperty_lambda_dd3b4e01_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_TES_2((char*)BSTSingletonSDMBase_pinstanceS_23 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_dd3b4e01_operator_call
+}   // namespace ns_BSShaderProperty_lambda_dd3b4e01_operator_call
 
 // @f4 0x1427bcab0
-namespace ns_lambda_c204591f_operator_call {
+namespace ns_BSShaderProperty_lambda_c204591f_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_c204591f_operator_call(void*, void** handle)
+bool BSShaderProperty_lambda_c204591f_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_c204591f_operator_call
+}   // namespace ns_BSShaderProperty_lambda_c204591f_operator_call
 
 // @f4 0x1427bcad0
-namespace ns_lambda_c204591f_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSShaderProperty_lambda_c204591f_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_c204591f_helper_func_cdecl(void* apArg)
+bool BSShaderProperty_lambda_c204591f_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_c204591f_helper_func_cdecl
+}   // namespace ns_BSShaderProperty_lambda_c204591f_helper_func_cdecl
 
 // @f4 0x1427bcb20
 namespace ns_BSRenderPass_scalar_deleting_dtor {

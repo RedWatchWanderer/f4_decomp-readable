@@ -130,13 +130,13 @@ struct LooseInner { BGSObjectInstanceExtra** ppobjectInstanceExtra; };
 struct LooseOuter { bool* pbFound; LooseInner* pInner; };
 struct LooseWrap { LooseOuter* pOuter; };
 
-int lambda_7de3b4a7_operator_call(ModLambda* apThis, ModAndIndex* apEntry);
+int BuildABot_lambda_7de3b4a7_operator_call(ModLambda* apThis, ModAndIndex* apEntry);
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_878728b6(BGSObjectInstanceExtra* apThis, LooseWrap* apFunc);
 template<class It> __forceinline void ForEachIt(It first, uint32_t uiSize, ModAndIndex* pData, ModLambda& rFunc)
 {
     ModAndIndex* pEnd = !uiSize ? 0 : pData + (size_t)uiSize;
     for (; first != It(pEnd); ++first)
-        if (lambda_7de3b4a7_operator_call(&rFunc, &*first) != 1)
+        if (BuildABot_lambda_7de3b4a7_operator_call(&rFunc, &*first) != 1)
             break;
 }
 float Actor_GetMaxCarryWeight(Actor* apActor);

@@ -125,8 +125,8 @@ struct ModRecord
     bool hasCcStudioMods;
 };
 
-void bnet_Url_AppendQuery_char_char(JsonWriter* writer, const char* key, const char* value);
-void bnet_Url_AppendQuery_char_bnet_QueryArray(JsonWriter* writer, const char* key, JsonArrayBuilder* value);
+void bnet_Url_AppendQuery(JsonWriter* writer, const char* key, const char* value);
+void bnet_Url_AppendQuery_QueryArray(JsonWriter* writer, const char* key, JsonArrayBuilder* value);
 void bnet_QueryArray_Open(JsonArrayBuilder* builder);
 void bnet_QueryArray_Push_char(JsonArrayBuilder* builder, const char* value);
 void bnet_QueryArray_Close(JsonArrayBuilder* builder);
@@ -135,19 +135,19 @@ void bnet_QueryArray_Close(JsonArrayBuilder* builder);
 void bnet_UgcUtil_AppendFilterParameters(ModRecord* record, const UTFString* username, JsonWriter* writer)
 {
     if (username && username->size() > 0)
-        bnet_Url_AppendQuery_char_char(writer, "username", username->c_str());
+        bnet_Url_AppendQuery(writer, "username", username->c_str());
     if (!record)
         return;
     if (record->name.size() > 0)
-        bnet_Url_AppendQuery_char_char(writer, "name", record->name.c_str());
+        bnet_Url_AppendQuery(writer, "name", record->name.c_str());
     if (record->franchise.size() > 0)
-        bnet_Url_AppendQuery_char_char(writer, "franchise", record->franchise.c_str());
+        bnet_Url_AppendQuery(writer, "franchise", record->franchise.c_str());
     if (record->platform.size() > 0)
-        bnet_Url_AppendQuery_char_char(writer, "platform", record->platform.c_str());
+        bnet_Url_AppendQuery(writer, "platform", record->platform.c_str());
     if (record->product.size() > 0)
-        bnet_Url_AppendQuery_char_char(writer, "product", record->product.c_str());
+        bnet_Url_AppendQuery(writer, "product", record->product.c_str());
     if (record->text.size() > 0)
-        bnet_Url_AppendQuery_char_char(writer, "text", record->text.c_str());
+        bnet_Url_AppendQuery(writer, "text", record->text.c_str());
 
     if (record->categories.size() > 0)
     {
@@ -158,30 +158,30 @@ void bnet_UgcUtil_AppendFilterParameters(ModRecord* record, const UTFString* use
         for (; entry != last; ++entry)
             bnet_QueryArray_Push_char(&builder, entry->name.c_str());
         bnet_QueryArray_Close(&builder);
-        bnet_Url_AppendQuery_char_bnet_QueryArray(writer, "category", &builder);
+        bnet_Url_AppendQuery_QueryArray(writer, "category", &builder);
     }
 
     const char* trueText = "true";
     const char* falseText = "false";
     if (record->hasCcMod)
-        bnet_Url_AppendQuery_char_char(writer, "cc_mod", record->ccMod ? trueText : falseText);
+        bnet_Url_AppendQuery(writer, "cc_mod", record->ccMod ? trueText : falseText);
     if (record->hasCcStudioMods)
-        bnet_Url_AppendQuery_char_char(writer, "cc_studio_mods", record->ccStudioMods ? trueText : falseText);
+        bnet_Url_AppendQuery(writer, "cc_studio_mods", record->ccStudioMods ? trueText : falseText);
 }
 }   // namespace ns_bnet_UgcUtil_AppendFilterParameters
 
 // @f4 0x1426b4f20
 namespace ns_bnet_UgcUtil_GenerateBrowseUrl {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
-extern const char string_15[];
-extern const char string_3074[];
+extern const char str_d[];
+extern const char str_asc[];
 
 // bnet::Url, named after its destructor.
 class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
 
 void bnet_Url_ctor_char(Url* url, const char* text);
-void bnet_Url_AppendQuery_char_char(Url* url, const char* key, const char* value);
+void bnet_Url_AppendQuery(Url* url, const char* key, const char* value);
 
 class bnet_Url_dtor
 {
@@ -245,7 +245,7 @@ struct NumberText
         if (first)
             bnet_impl_detail_ToValue_ctor_helper(first);
     }
-    void bnet_impl_detail_FixedString_format_5(const char* format, ...);
+    void bnet_impl_detail_FixedString_format_128_1(const char* format, ...);
     const char* Data() const { return limit - first ? first : local; }
 };
 
@@ -257,18 +257,18 @@ Url bnet::UgcUtil::GenerateBrowseUrl(const char* basePath, const _detail::UgcPag
     if (pageFilter)
     {
         NumberText number;
-        number.bnet_impl_detail_FixedString_format_5(string_15, pageFilter->page);
-        bnet_Url_AppendQuery_char_char(&url, "page", number.Data());
+        number.bnet_impl_detail_FixedString_format_128_1(str_d, pageFilter->page);
+        bnet_Url_AppendQuery(&url, "page", number.Data());
         const char* sort = bnet_UgcUtil_GetBrowseSortString(pageFilter->sort);
         if (*sort)
-            bnet_Url_AppendQuery_char_char(&url, "sort", sort);
+            bnet_Url_AppendQuery(&url, "sort", sort);
         switch (pageFilter->order)
         {
-        case 1: bnet_Url_AppendQuery_char_char(&url, "order", string_3074); break;
-        case 2: bnet_Url_AppendQuery_char_char(&url, "order", "desc"); break;
+        case 1: bnet_Url_AppendQuery(&url, "order", str_asc); break;
+        case 2: bnet_Url_AppendQuery(&url, "order", "desc"); break;
         }
-        number.bnet_impl_detail_FixedString_format_5(string_15, pageFilter->numberResults);
-        bnet_Url_AppendQuery_char_char(&url, "number_results", number.Data());
+        number.bnet_impl_detail_FixedString_format_128_1(str_d, pageFilter->numberResults);
+        bnet_Url_AppendQuery(&url, "number_results", number.Data());
     }
     bnet_UgcUtil_AppendFilterParameters(filter, authorFilter, &url);
     return url;
@@ -278,7 +278,7 @@ Url bnet::UgcUtil::GenerateBrowseUrl(const char* basePath, const _detail::UgcPag
 // @f4 0x1426b50a0
 namespace ns_bnet_UgcUtil_GenerateBrowseUrlByAuthor {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
-extern const char string_15[];
+extern const char str_d[];
 
 // bnet::Url, named after its destructor.
 class bnet_Url_dtor;
@@ -286,7 +286,7 @@ typedef bnet_Url_dtor Url;
 
 void bnet_Url_ctor_char(Url* url, const char* text);
 void bnet_Url_AppendPath(Url* url, const char* segment);
-void bnet_Url_AppendQuery_char_char(Url* url, const char* key, const char* value);
+void bnet_Url_AppendQuery(Url* url, const char* key, const char* value);
 
 class bnet_Url_dtor
 {
@@ -341,7 +341,7 @@ struct NumberText
         if (first)
             bnet_impl_detail_ToValue_ctor_helper(first);
     }
-    void bnet_impl_detail_FixedString_format_5(const char* format, ...);
+    void bnet_impl_detail_FixedString_format_128_1(const char* format, ...);
     const char* Data() const { return limit - first ? first : local; }
 };
 
@@ -351,11 +351,11 @@ Url bnet::UgcUtil::GenerateBrowseUrlByAuthor(const char* basePath, const UgcBrow
     Url url(basePath);
     bnet_Url_AppendPath(&url, "author");
     NumberText number;
-    number.bnet_impl_detail_FixedString_format_5(string_15, info.page);
-    bnet_Url_AppendQuery_char_char(&url, "page", number.Data());
-    number.bnet_impl_detail_FixedString_format_5(string_15, info.numberResults);
-    bnet_Url_AppendQuery_char_char(&url, "number_results", number.Data());
-    bnet_Url_AppendQuery_char_char(&url, "author_id", authorId);
+    number.bnet_impl_detail_FixedString_format_128_1(str_d, info.page);
+    bnet_Url_AppendQuery(&url, "page", number.Data());
+    number.bnet_impl_detail_FixedString_format_128_1(str_d, info.numberResults);
+    bnet_Url_AppendQuery(&url, "number_results", number.Data());
+    bnet_Url_AppendQuery(&url, "author_id", authorId);
     bnet_UgcUtil_AppendFilterParameters(&info, &info.filterBlock, &url);
     return url;
 }

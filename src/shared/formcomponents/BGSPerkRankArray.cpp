@@ -137,13 +137,13 @@ void BGSPerkRankArray::CopyComponent(BaseFormComponent* apCopyFC)
 
 // @f4 0x140146500
 namespace ns_BGSPerkRankArray_Load {
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context (form type) of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context (form type) of this thread
 
 // Saves the thread's form type and sets a new one.  src: reasoned name
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -281,48 +281,48 @@ void EntryCollection::BGSPerkRankArray_ForEachPerk(EntryVisitor& visitor)
 }   // namespace ns_BGSPerkRankArray_ForEachPerk
 
 // @f4 0x140146ae0
-namespace ns_lambda_a4023ab0_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSPerkRankArray_lambda_a4023ab0_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_a4023ab0_operator_call(const uint32_t& key, void* const& item)
+bool BGSPerkRankArray_lambda_a4023ab0_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_a4023ab0_operator_call
+}   // namespace ns_BGSPerkRankArray_lambda_a4023ab0_operator_call
 
 // @f4 0x140146b70
-namespace ns_lambda_6666acb5_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSPerkRankArray_lambda_6666acb5_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool lambda_6666acb5_operator_call(void* context, void* const& item)
+bool BGSPerkRankArray_lambda_6666acb5_operator_call(void* context, void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_6666acb5_operator_call
+}   // namespace ns_BGSPerkRankArray_lambda_6666acb5_operator_call
 
 // @f4 0x140146b90
-namespace ns_lambda_6666acb5_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSPerkRankArray_lambda_6666acb5_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_6666acb5_helper_func_cdecl(void* const& item)
+bool BGSPerkRankArray_lambda_6666acb5_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_6666acb5_helper_func_cdecl
+}   // namespace ns_BGSPerkRankArray_lambda_6666acb5_helper_func_cdecl
 
 // @f4 0x140146bc0
 namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_Add_int {

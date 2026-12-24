@@ -118,15 +118,15 @@ extern BSInputEnableLayer* Workshop_spInputLayer;
 extern bool Workshop_bEnabled;
 extern bool Workshop_ExpandActiveEditRequested;
 extern BGSKeyword* Workshop_WorkshopLinkedBuildAreaEdgeKeyword_pForm;
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
-extern Setting fWorkshopShaderSolidBurstAmount_2;
-extern Setting fWorkshopShaderOutlineBurstAmount_2;
-extern Setting bWorkshopShaderOutlineByDefault_2;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern Setting fWorkshopShaderSolidBurstAmount;
+extern Setting fWorkshopShaderOutlineBurstAmount;
+extern Setting bWorkshopShaderOutlineByDefault;
 extern float ImageSpaceEffectVatsTarget_fBurstAmount;
-extern Setting bWorkshopForceGreenDefaultShader_2;
-extern Setting fWireConnectEffectColorR_2;
-extern Setting fWireConnectEffectColorG_2;
-extern Setting fWireConnectEffectColorB_2;
+extern Setting bWorkshopForceGreenDefaultShader;
+extern Setting fWireConnectEffectColorR;
+extern Setting fWireConnectEffectColorG;
+extern Setting fWireConnectEffectColorB;
 extern bool Workshop_bFirstPerson;
 extern BSTArray<void*, BSTArrayHeapAllocator> Workshop_MovingStackedItemsA;
 extern BSTArray<void*, BSTArrayHeapAllocator> Workshop_MovingStackedWiresA;
@@ -216,28 +216,28 @@ void Workshop::ProcessExitWorkshop(const ContextData& arContext, bool aAllowReen
         }
     }
 
-    BSTSingletonSDMBase_pinstanceS_6->SetAllowAutoVanityMode(true);
+    BSTSingletonSDMBase_pinstanceS_PlayerCamera->SetAllowAutoVanityMode(true);
     // highlight for the current workshop selection
     int32_t iMode = 6;
     if (pPlayer->hWorkshopTarget.iBits != BSUntypedPointerHandle_21_5_hNull.iBits) {
         iMode = 1;
     }
-    ImageSpaceEffectVatsTarget_fBurstAmount = bWorkshopShaderOutlineByDefault_2.uValue.b ? fWorkshopShaderOutlineBurstAmount_2.uValue.f : fWorkshopShaderSolidBurstAmount_2.uValue.f;
+    ImageSpaceEffectVatsTarget_fBurstAmount = bWorkshopShaderOutlineByDefault.uValue.b ? fWorkshopShaderOutlineBurstAmount.uValue.f : fWorkshopShaderSolidBurstAmount.uValue.f;
     switch (iMode) {
     case 1:
-        ImageSpaceEffectVatsTarget_fBurstAmount = bWorkshopShaderOutlineByDefault_2.uValue.b ? fWorkshopShaderSolidBurstAmount_2.uValue.f : fWorkshopShaderOutlineBurstAmount_2.uValue.f;
+        ImageSpaceEffectVatsTarget_fBurstAmount = bWorkshopShaderOutlineByDefault.uValue.b ? fWorkshopShaderSolidBurstAmount.uValue.f : fWorkshopShaderOutlineBurstAmount.uValue.f;
     case 0:
-        if (bWorkshopForceGreenDefaultShader_2.uValue.b) {
+        if (bWorkshopForceGreenDefaultShader.uValue.b) {
             ImageSpaceEffectVatsTarget::SetOverrideColor(0.49f, 0.99f, 0.42f);
             break;
         }
         ImageSpaceEffectVatsTarget_ClearOverrideColor_();
         break;
     case 2:
-        ImageSpaceEffectVatsTarget::SetOverrideColor(fWireConnectEffectColorR_2.Float(), fWireConnectEffectColorG_2.Float(), fWireConnectEffectColorB_2.Float());
+        ImageSpaceEffectVatsTarget::SetOverrideColor(fWireConnectEffectColorR.Float(), fWireConnectEffectColorG.Float(), fWireConnectEffectColorB.Float());
         break;
     case 4:
-        ImageSpaceEffectVatsTarget::SetOverrideColor(fWireConnectEffectColorR_2.Float() - 0.1f, fWireConnectEffectColorG_2.Float() - 0.1f, fWireConnectEffectColorB_2.Float() - 0.1f);
+        ImageSpaceEffectVatsTarget::SetOverrideColor(fWireConnectEffectColorR.Float() - 0.1f, fWireConnectEffectColorG.Float() - 0.1f, fWireConnectEffectColorB.Float() - 0.1f);
         break;
     case 3:
         ImageSpaceEffectVatsTarget::SetOverrideColor(0.93f, 0.337f, 0.2157f);
@@ -251,7 +251,7 @@ void Workshop::ProcessExitWorkshop(const ContextData& arContext, bool aAllowReen
     }
     DropUnsupportedItems(arContext);
     if (bWasThirdPerson && !Workshop_bFirstPerson) {
-        BSTSingletonSDMBase_pinstanceS_6->Force3rdPerson();
+        BSTSingletonSDMBase_pinstanceS_PlayerCamera->Force3rdPerson();
     }
 
     if (Workshop_MovingStackedItemsA.data) {

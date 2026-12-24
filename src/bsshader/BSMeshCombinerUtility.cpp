@@ -4,13 +4,15 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include <stdlib.h>
+#include <windows.h>
 
 // @f4 0x14285a090
 namespace ns_BSMeshCombinerUtility_TryScrapAlloc {
 void* MemoryManager_Allocate(void* pool, size_t size, size_t alignment, bool flag);
 void MemoryManager_UpdateInitState(void* pool, void* flag);
 void* MemoryManager_GetThreadScrapHeap(void* pool);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* allocator, size_t size, size_t alignment);
+void* ScrapHeap_Allocate(void* allocator, size_t size, size_t alignment);
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -22,7 +24,7 @@ void* BSMeshCombinerUtility_TryScrapAlloc(uint32_t size)
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), size, 16);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), size, 16);
     }
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -137,9 +139,9 @@ public:
 
 void BSGraphics_Renderer_Lock(BSGraphics::Renderer* apRenderer);   // pdb: BSGraphics::Renderer::Unlock (enters the renderer lock)
 void BSGraphics_Renderer_Unlock(BSGraphics::Renderer* apRenderer);   // pdb: BSGraphics::Renderer::Unlock
-void BSGraphics_Renderer_CSSetBufferUAV_u_int_BSGraphics_VertexBuffer(BSGraphics::Renderer* apRenderer, unsigned int auiSlot, BSGraphics::VertexBuffer* apBuffer);   // pdb: BSGraphics::Renderer::CSSetBufferSR
-void BSGraphics_Renderer_CSSetBufferSR_u_int_BSGraphics_VertexBuffer(BSGraphics::Renderer* apRenderer, unsigned int auiSlot, BSGraphics::VertexBuffer* apBuffer);   // pdb: BSGraphics::Renderer::CSSetBufferSR
-void BSGraphics_Renderer_CreateBufferSR_BSGraphics_VertexBuffer(BSGraphics::Renderer* apRenderer, BSGraphics::VertexBuffer* apBuffer);   // pdb: BSGraphics::Renderer::CreateBufferUAV
+void BSGraphics_Renderer_CSSetBufferUAV_VertexBuffer(BSGraphics::Renderer* apRenderer, unsigned int auiSlot, BSGraphics::VertexBuffer* apBuffer);   // pdb: BSGraphics::Renderer::CSSetBufferSR
+void BSGraphics_Renderer_CSSetBufferSR_VertexBuffer(BSGraphics::Renderer* apRenderer, unsigned int auiSlot, BSGraphics::VertexBuffer* apBuffer);   // pdb: BSGraphics::Renderer::CSSetBufferSR
+void BSGraphics_Renderer_CreateBufferSR_VertexBuffer(BSGraphics::Renderer* apRenderer, BSGraphics::VertexBuffer* apBuffer);   // pdb: BSGraphics::Renderer::CreateBufferUAV
 
 extern BSGraphics::Renderer BSGraphics_gRenderer;                    // the renderer
 extern __declspec(thread) BSGraphics::Context* BSGraphics_pCurContext; // this thread's render context
@@ -160,16 +162,16 @@ void BSMeshCombinerUtility::CopyVertexBuffer(BSGraphics::VertexBuffer* apSrc, BS
 	if (!bHasContext && !BSGraphics_pCurContext->pUnknown00)
 		BSGraphics_Renderer_Lock(&BSGraphics_gRenderer);
 
-	BSGraphics_Renderer_CreateBufferSR_BSGraphics_VertexBuffer(&BSGraphics_gRenderer, apSrc);
-	BSGraphics_Renderer_CSSetBufferSR_u_int_BSGraphics_VertexBuffer(&BSGraphics_gRenderer, 0, apSrc);
-	BSGraphics_Renderer_CSSetBufferUAV_u_int_BSGraphics_VertexBuffer(&BSGraphics_gRenderer, 0, apDst);
+	BSGraphics_Renderer_CreateBufferSR_VertexBuffer(&BSGraphics_gRenderer, apSrc);
+	BSGraphics_Renderer_CSSetBufferSR_VertexBuffer(&BSGraphics_gRenderer, 0, apSrc);
+	BSGraphics_Renderer_CSSetBufferUAV_VertexBuffer(&BSGraphics_gRenderer, 0, apDst);
 	if (apShapeIds)
 		BSGraphics_gRenderer.CSSetStructuredBufferUAV(1, apShapeIds);
 	BSGraphics_gRenderer.SetComputeConstants((unsigned char*)&arConstantBuffer, sizeof(VBCopyConstantBuffer));
 	BSMeshCombinerComputeShader_pVertexBufferCopyCS->Run(uiTechnique, uiGroups, 1, 1);
 
-	BSGraphics_Renderer_CSSetBufferSR_u_int_BSGraphics_VertexBuffer(&BSGraphics_gRenderer, 0, 0);
-	BSGraphics_Renderer_CSSetBufferUAV_u_int_BSGraphics_VertexBuffer(&BSGraphics_gRenderer, 0, 0);
+	BSGraphics_Renderer_CSSetBufferSR_VertexBuffer(&BSGraphics_gRenderer, 0, 0);
+	BSGraphics_Renderer_CSSetBufferUAV_VertexBuffer(&BSGraphics_gRenderer, 0, 0);
 	if (apShapeIds)
 		BSGraphics_gRenderer.CSSetStructuredBufferUAV(1, 0);
 	BSGraphics_gRenderer.ClearComputeShader();
@@ -276,7 +278,7 @@ public:
     void BSGraphics_Renderer_Lock(); // Enter the renderer critical section.
     void BSGraphics_Renderer_Unlock(); // Leave the renderer critical section.
     void CSSetStructuredBufferSR(unsigned int, StructuredBuffer*);
-    void BSGraphics_Renderer_CSSetBufferUAV_u_int_BSGraphics_VertexBuffer(unsigned int, VertexBuffer*); // Bind a vertex buffer as a compute UAV.
+    void BSGraphics_Renderer_CSSetBufferUAV_VertexBuffer(unsigned int, VertexBuffer*); // Bind a vertex buffer as a compute UAV.
     void CSSetStructuredBufferUAV(unsigned int, StructuredBuffer*);
     void SetComputeConstants(unsigned char*, unsigned int);
     void ClearComputeShader();
@@ -408,7 +410,7 @@ void BSMeshCombinerUtility::ProcessBuffers(VertexBufferCSData& data)
     }
     BSGraphics_gRenderer.CSSetStructuredBufferSR(0, transforms);
     BSGraphics_gRenderer.CSSetStructuredBufferSR(1, data.vertexTransformIndices);
-    BSGraphics_gRenderer.BSGraphics_Renderer_CSSetBufferUAV_u_int_BSGraphics_VertexBuffer(0, data.destination);
+    BSGraphics_gRenderer.BSGraphics_Renderer_CSSetBufferUAV_VertexBuffer(0, data.destination);
     BSGraphics_gRenderer.SetComputeConstants(reinterpret_cast<unsigned char*>(&constants), sizeof(constants));
     BSMeshCombinerComputeShader_pMeshCombinerCS->Run(technique, groupsX, 1, 1);
     BSGraphics_gRenderer.CSSetStructuredBufferSR(0, nullptr);
@@ -439,69 +441,80 @@ bool BSMeshCombinerUtility_QComputeShaderEnabledS()
 }   // namespace ns_BSMeshCombinerUtility_QComputeShaderEnabledS
 
 // @f4 0x14285a7a0
-namespace ns_lambda_9dda3d21_ctor {
+namespace ns_BSMeshCombinerUtility_lambda_9dda3d21_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_9dda3d21_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSMeshCombinerUtility_lambda_9dda3d21_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_9dda3d21_ctor
+}   // namespace ns_BSMeshCombinerUtility_lambda_9dda3d21_ctor
 
 // @f4 0x14285a7b0
-namespace ns_lambda_9dda3d21_operator_call {
+namespace ns_BSMeshCombinerUtility_lambda_9dda3d21_operator_call {
 struct Manager {
     char pad000[0x200];
     char handles[8];  // 200
 };
-extern Manager* BSTSingletonSDMBase_pinstanceS_2;
+extern Manager* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 // Register (id, object) in the manager's handle table.
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* handles, void* object, uint32_t id);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* handles, void* object, uint32_t id);
 
 // Visitor: register each object under the visitor's id; always continue (returns 0 = keep going).
-struct Visitor14285a7b0 {
+struct LocalVisitor {
     uint32_t id;
 
-    bool lambda_9dda3d21_operator_call(void* const* object);
+    bool BSMeshCombinerUtility_lambda_9dda3d21_operator_call(void* const* object);
 };
 
-bool Visitor14285a7b0::lambda_9dda3d21_operator_call(void* const* object)
+bool LocalVisitor::BSMeshCombinerUtility_lambda_9dda3d21_operator_call(void* const* object)
 {
     if (*object != NULL)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->handles, *object, id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->handles, *object, id);
     }
     return false;
 }
-}   // namespace ns_lambda_9dda3d21_operator_call
+}   // namespace ns_BSMeshCombinerUtility_lambda_9dda3d21_operator_call
 
 // @f4 0x14285a840
-namespace ns_lambda_46394764_operator_call {
+namespace ns_BSMeshCombinerUtility_lambda_46394764_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_46394764_operator_call(void*, void** handle)
+bool BSMeshCombinerUtility_lambda_46394764_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_46394764_operator_call
+}   // namespace ns_BSMeshCombinerUtility_lambda_46394764_operator_call
 
 // @f4 0x14285a860
-namespace ns_lambda_46394764_helper_func_cdecl {
+namespace ns_BSMeshCombinerUtility_lambda_46394764_helper_func_cdecl {
 // A global object pointer passed as the first argument to the helper below.
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 // Helper bound to its address in the shared symbol map.
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* a, void* b);
 
-bool lambda_46394764_helper_func_cdecl(void* arg)
+bool BSMeshCombinerUtility_lambda_46394764_helper_func_cdecl(void* arg)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, arg);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, arg);
     return true;
 }
-}   // namespace ns_lambda_46394764_helper_func_cdecl
+}   // namespace ns_BSMeshCombinerUtility_lambda_46394764_helper_func_cdecl
+
+// @f4 0x142b4ca10
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSMeshCombinerUtility {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSMeshCombinerUtility();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_BSMeshCombinerUtility()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSMeshCombinerUtility);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSMeshCombinerUtility
 
 // @f4 0x142c09d40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSMeshCombinerUtility {

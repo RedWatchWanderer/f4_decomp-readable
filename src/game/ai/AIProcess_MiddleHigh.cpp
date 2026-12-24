@@ -1,4 +1,7 @@
 // Functions of game/ai/AIProcess_MiddleHigh in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -10,31 +13,35 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "BSTArray_inst.h"
 #include <type_traits>
 #include "BSFaceGenAnimationData.h"
 #include <atomic>
 #include <emmintrin.h>
+#include <xmmintrin.h>
+#include "TESObjectREFR.h"
+#include "BSScrapArray.h"
+#include "Setting.h"
 #include <float.h>
 #include "BSSimpleList.h"
-#include "BSScrapArray.h"
 #include <cstdint>
 #include "BaseFormComponent.h"
 
 // @f4 0x140e6e770
-namespace ns_lambda_3917b636_operator_call_AIProcess_MiddleHigh {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_AIProcess_MiddleHigh_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_AIProcess_MiddleHigh(unsigned int* apValue, void** appObject)
+bool AIProcess_MiddleHigh_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_AIProcess_MiddleHigh
+}   // namespace ns_AIProcess_MiddleHigh_lambda_3917b636_operator_call
 
 // @f4 0x140e6e7c0
-namespace ns_lambda_4b841932_operator_call_AIProcess_MiddleHigh {
+namespace ns_AIProcess_MiddleHigh_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -42,23 +49,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_AIProcess_MiddleHigh(void* context, ManagedObject* const& object)
+bool AIProcess_MiddleHigh_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_AIProcess_MiddleHigh
+}   // namespace ns_AIProcess_MiddleHigh_lambda_4b841932_operator_call
 
 // @f4 0x140e6e810
 namespace ns_EquippedItem_SaveGame {
@@ -208,7 +215,7 @@ void EquippedItem::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 }   // namespace ns_EquippedItem_SaveGame
 
 // @f4 0x140e6ea10
-namespace ns_EquippedWeaponData_ctor_void {
+namespace ns_EquippedWeaponData_ctor_AIProcess_MiddleHigh {
 // src: PC_PDB_2019 0x140e6ea10 (EquippedWeaponData::EquippedWeaponData, Game/AI/AIProcess_MiddleHigh.cpp)
 
 extern volatile long NiRefObject_ms_uiObjects;   // NiRefObject live object count
@@ -255,9 +262,9 @@ struct BSSoundHandle
 };
 
 // src: PC_PDB_2019 (the BSTArray member's layout: allocator then base)
-struct FireLocationArray140e6ea10
+struct LocalFireLocationArray
 {
-    FireLocationArray140e6ea10()
+    LocalFireLocationArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -291,7 +298,7 @@ public:
     MuzzleFlash* pMuzzleFlash;                        // 28
     NiAVObject* pFireNode;                            // 30
     ATTACK_STATE_ENUM eAttackState;                   // 38
-    FireLocationArray140e6ea10 FireLocationArray;     // 40
+    LocalFireLocationArray FireLocationArray;     // 40
     NiPointer<QueuedFile> spWeaponPreload;            // 58
     NiPointer<QueuedFile> spProjectilePreload;        // 60
     NiPointer<BSCloneReserver> spReserveProjectileClones;   // 68
@@ -315,7 +322,7 @@ EquippedWeaponData::EquippedWeaponData() :
     bReverbSoundIsTail(false)
 {
 }
-}   // namespace ns_EquippedWeaponData_ctor_void
+}   // namespace ns_EquippedWeaponData_ctor_AIProcess_MiddleHigh
 
 // @f4 0x140e6ec90
 namespace ns_EquippedWeaponData_dtor {
@@ -366,10 +373,10 @@ extern unsigned char NiRefObject_vftable[];
 extern unsigned char EquippedWeaponData_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* AimModel_dtor(void*);
-void* DeferredDeleter_Add_NiPointer_QueuedFile(void*);
-void* DeferredDeleter_Add_NiPointer_BSCloneReserver(void*);
+void* DeferredDeleter_Add_QueuedFile(void*);
+void* DeferredDeleter_Add_BSCloneReserver(void*);
 void* EquippedWeaponData_StopLoopingFireSounds(Object*);
-void* BSTArray_dtor_AIProcess_MiddleHigh(void*);
+void* BSTArray_dtor_AnimationStanceFireLocationData_NiPoint3(void*);
 void* MuzzleFlash_dtor(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
@@ -401,15 +408,15 @@ void* EquippedWeaponData_dtor(Object* apArg1)
     }
     if (apArg1->m58 != 0)
     {
-        DeferredDeleter_Add_NiPointer_QueuedFile(&apArg1->m58);
+        DeferredDeleter_Add_QueuedFile(&apArg1->m58);
     }
     if (apArg1->m60 != 0)
     {
-        DeferredDeleter_Add_NiPointer_QueuedFile(&apArg1->m60);
+        DeferredDeleter_Add_QueuedFile(&apArg1->m60);
     }
     if (apArg1->m68 != 0)
     {
-        DeferredDeleter_Add_NiPointer_BSCloneReserver(&apArg1->m68);
+        DeferredDeleter_Add_BSCloneReserver(&apArg1->m68);
     }
     EquippedWeaponData_StopLoopingFireSounds(apArg1);
     if (apArg1->m68 != 0)
@@ -437,7 +444,7 @@ void* EquippedWeaponData_dtor(Object* apArg1)
             value18->vf0(1);
         }
     }
-    BSTArray_dtor_AIProcess_MiddleHigh(&apArg1->m40);
+    BSTArray_dtor_AnimationStanceFireLocationData_NiPoint3(&apArg1->m40);
     apArg1->m0 = NiRefObject_vftable;
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     return NiRefObject_vftable;
@@ -846,7 +853,7 @@ extern "C" BSAudioManager* BSAudioManager_QInstance();
 extern "C" bool BGSSoundDescriptorForm_GetIsLoop(const BGSSoundDescriptorForm* descriptor);
 extern "C" uint8_t BSSoundHandle_IsValid(const BSSoundHandle* handle);
 
-extern "C" VATS* BSTSingletonSDMBase_pinstanceS_57;
+extern "C" VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern "C" const float BSTimer_fGlobalTimeMultiplierTarget;
 
 namespace TESAudio {
@@ -905,7 +912,7 @@ void EquippedWeaponData::PlayFireSounds(const Actor& arFiringActor, const BGSObj
     const float updateScale = BSTimer_fGlobalTimeMultiplierTarget;
     bool baltSound = false;
     const BGSSoundDescriptorForm* pattackDesc = nullptr;
-    if (!TESAudio::GetAttackDescriptor(*pAttackSoundData, BSTSingletonSDMBase_pinstanceS_57->GetUpdateMult(&arFiringActor) * updateScale,
+    if (!TESAudio::GetAttackDescriptor(*pAttackSoundData, BSTSingletonSDMBase_pinstanceS_VATS->GetUpdateMult(&arFiringActor) * updateScale,
                                       pattackDesc, baltSound)) {
         return;
     }
@@ -1059,7 +1066,7 @@ inline void EquippedWeaponWrite(EquippedWeaponSaveBuffer* buffer, T value)
     buffer->size = size;
 }
 
-void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(EquippedWeaponSaveBuffer* buffer, void* form, int unk);  // writes a form reference
+void BGSSaveGameBuffer_SaveFormID_TESForm(EquippedWeaponSaveBuffer* buffer, void* form, int unk);  // writes a form reference
 void BGSSaveGameBuffer_SaveDataEndian(EquippedWeaponSaveBuffer* buffer, const void* data, uint32_t size, uint32_t writeSize, int unk);  // writes raw bytes
 
 // src: RTTI (.?AVEquippedWeaponData@@); fields from this function
@@ -1076,7 +1083,7 @@ struct EquippedWeaponDataSaveView {
 // value at +0x18 and the value at +0x38.
 void EquippedWeaponData_SaveGame(EquippedWeaponDataSaveView* data, EquippedWeaponSaveBuffer* buffer)
 {
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(buffer, data->form, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, data->form, 0);
     EquippedWeaponWrite(buffer, data->unk18);
     BGSSaveGameBuffer_SaveDataEndian(buffer, &data->unk38, 4, 4, 0);
 }
@@ -1086,21 +1093,21 @@ void EquippedWeaponData_SaveGame(EquippedWeaponDataSaveView* data, EquippedWeapo
 namespace ns_EquippedWeaponData_GetObjectType {
 extern unsigned int EquippedWeaponData_GetClassType_local_static_guard;
 extern unsigned int EquippedWeaponData_GetClassType_uitype;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(unsigned int* crc, const char* text, int mode, unsigned int seed);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int* crc, const char* text, int mode, unsigned int seed);
 
 // A EquippedWeaponData type object's CRC getter (it does not use the object).
-struct EquippedWeaponData_140e6f8b0 {
+struct LocalEquippedWeaponData {
     unsigned int GetTypeCRC() const;
 };
 
 // src: string (CRC32 of "EquippedWeaponData", cached in a function-local static)
-unsigned int EquippedWeaponData_140e6f8b0::GetTypeCRC() const
+unsigned int LocalEquippedWeaponData::GetTypeCRC() const
 {
     if (!(EquippedWeaponData_GetClassType_local_static_guard & 1))
     {
         EquippedWeaponData_GetClassType_local_static_guard |= 1;
         unsigned int crc;
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&crc, "EquippedWeaponData", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "EquippedWeaponData", 0, 0);
         EquippedWeaponData_GetClassType_uitype = crc;
     }
     return EquippedWeaponData_GetClassType_uitype;
@@ -1498,7 +1505,7 @@ public:
 	TESPackage* package;
 };
 
-TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess* process);
+TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* process);
 void TESObjectREFR_SetTargeted(TESObjectREFR* ref, bool update);
 
 // src: PC_PDB_2019 0x140e6fe70
@@ -1507,7 +1514,7 @@ bool AIProcess::SetTargetForPackage(Actor* actor)
 	if (middleHigh)
 	{
 		ClearTarget();
-		TESPackage* currentPackage = AIProcess_GetPackageThatIsRunning_AIProcess_2(this);
+		TESPackage* currentPackage = AIProcess_GetPackageThatIsRunning_2(this);
 		if (currentPackage && (currentPackage->packData || currentPackage->packageType == 12 || currentPackage->packageType == 13))
 		{
 			BSPointerHandle<TESObjectREFR> handle;
@@ -2090,8 +2097,8 @@ struct StackObj60
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-extern void* BSTSingletonSDMBase_pinstanceS_71;
-void* BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void*, void*, int);
+extern void* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
+void* BGSObjectInstance_ctor_TESForm(void*, void*, int);
 void* ActorEquipManager_EquipObject(void*, void*, void*, int, int, void*, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
@@ -2108,8 +2115,8 @@ void AIProcess_ForceEquipmentWornQueue(Object* apArg1, void* apArg2)
             value->m220 = cur->m0;
             if (cur->m38 != 0)
             {
-                BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&tmp, cur->m8, 0);
-                ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_71, apArg2, &tmp, cur->m10, cur->m14, cur->m18, 0, cur->m29, cur->m2a, cur->m2b, cur->m2c);
+                BGSObjectInstance_ctor_TESForm(&tmp, cur->m8, 0);
+                ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apArg2, &tmp, cur->m10, cur->m14, cur->m18, 0, cur->m29, cur->m2a, cur->m2b, cur->m2c);
                 if (tmp.m8 != 0)
                 {
                     Object4* value5 = tmp.m8;
@@ -2159,7 +2166,7 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
 void* MemoryManager_Allocate(HeapManager* heap, size_t size, uint32_t alignment, bool aligned);
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class TESForm;
 
@@ -2206,8 +2213,8 @@ struct Stand {
 void Stand::AIProcess_AddQueuedItem(void* target, uint8_t loaded, TESForm* form, const HandleKey& key)
 {
     if (owner) {
-        SavedContext saved = { etMemContextS_2 };
-        etMemContextS_2 = 0x6e;
+        SavedContext saved = { etMemContextS };
+        etMemContextS = 0x6e;
         QueuedNode** link = reinterpret_cast<QueuedNode**>(reinterpret_cast<uint8_t*>(owner) + 0x220);
         bool found = false;
         QueuedNode* node = *link;
@@ -2227,7 +2234,7 @@ void Stand::AIProcess_AddQueuedItem(void* target, uint8_t loaded, TESForm* form,
             created->QueuedItem_QueueFiles(target);
             *link = created;
         }
-        etMemContextS_2 = saved.value;
+        etMemContextS = saved.value;
     }
 }
 }   // namespace ns_AIProcess_AddQueuedItem
@@ -3082,7 +3089,7 @@ struct SubgraphIdentifier
     uint64_t ulIdentifier;
 };
 
-struct SubGraphIdleRootData_140e71390
+struct LocalSubGraphIdleRootData
 {
     BSFixedString root;             // 00
     SubgraphIdentifier identifier;  // 08
@@ -3091,15 +3098,15 @@ struct SubGraphIdleRootData_140e71390
 
 struct SubGraphIdleRootArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
-    SubGraphIdleRootData_140e71390* items() { return static_cast<SubGraphIdleRootData_140e71390*>(data); }
-    SubGraphIdleRootData_140e71390& operator[](uint32_t i) { return items()[i]; }
+    LocalSubGraphIdleRootData* items() { return static_cast<LocalSubGraphIdleRootData*>(data); }
+    LocalSubGraphIdleRootData& operator[](uint32_t i) { return items()[i]; }
 };
 
 // SubGraphIdleRootData identifier comparison
-bool CompareSubGraphIdleRootDataByID_SubGraphIdleRootData_SubgraphIdentifier(SubGraphIdleRootData_140e71390* apData, const SubgraphIdentifier& arIdentifier);
+bool CompareSubGraphIdleRootDataByID(LocalSubGraphIdleRootData* apData, const SubgraphIdentifier& arIdentifier);
 
 // BSTArray<SubGraphIdleRootData>::Add(identifier, root, forFirst)
-uint32_t BSTArray_Add_SubgraphIdentifier_BSFixedString_bool(SubGraphIdleRootArray* apArray, const SubgraphIdentifier& arIdentifier, const BSFixedString& arBehaviorRoot, bool abForFirst);
+uint32_t BSTArray_Add_SubGraphIdleRootData(SubGraphIdleRootArray* apArray, const SubgraphIdentifier& arIdentifier, const BSFixedString& arBehaviorRoot, bool abForFirst);
 
 struct MiddleHighProcessData
 {
@@ -3108,7 +3115,7 @@ struct MiddleHighProcessData
         uint32_t index = 0xFFFFFFFF;
         uint32_t n = SubGraphIdleRoots.size;
         for (uint32_t i = 0; i < n && index == 0xFFFFFFFF; i++) {
-            if (CompareSubGraphIdleRootDataByID_SubGraphIdleRootData_SubgraphIdentifier(&SubGraphIdleRoots[i], arIdentifier))
+            if (CompareSubGraphIdleRootDataByID(&SubGraphIdleRoots[i], arIdentifier))
                 index = i;
         }
         return index;
@@ -3118,7 +3125,7 @@ struct MiddleHighProcessData
     SubGraphIdleRootArray SubGraphIdleRoots;  // 268
 };
 
-struct AIProcess_140e71390
+struct LocalAIProcess
 {
     bool AIProcess_AddSubGraphIdleManagerRoot(const BSFixedString& arBehaviorRoot, bool abForFirst, const SubgraphIdentifier& arIdentifier);
 
@@ -3127,13 +3134,13 @@ struct AIProcess_140e71390
 };
 
 // AIProcess::AddSubGraphIdleManagerRoot
-bool AIProcess_140e71390::AIProcess_AddSubGraphIdleManagerRoot(const BSFixedString& arBehaviorRoot, bool abForFirst, const SubgraphIdentifier& arIdentifier)
+bool LocalAIProcess::AIProcess_AddSubGraphIdleManagerRoot(const BSFixedString& arBehaviorRoot, bool abForFirst, const SubgraphIdentifier& arIdentifier)
 {
     MiddleHighProcessData* pMH = pMiddleHigh;
     if (pMH) {
         uint32_t index = pMH->FindSubGraphIdleRoot(arIdentifier);
         if (index == 0xFFFFFFFF)
-            index = BSTArray_Add_SubgraphIdentifier_BSFixedString_bool(&pMH->SubGraphIdleRoots, arIdentifier, arBehaviorRoot, abForFirst);
+            index = BSTArray_Add_SubGraphIdleRootData(&pMH->SubGraphIdleRoots, arIdentifier, arBehaviorRoot, abForFirst);
         if (index < pMiddleHigh->SubGraphIdleRoots.size) {
             pMiddleHigh->SubGraphIdleRoots[index].count++;
             return true;
@@ -3163,7 +3170,7 @@ struct SubgraphData {
     unsigned int m_uiCount;
 };
 
-extern "C" bool CompareSubGraphIdleRootDataByID_SubGraphIdleRootData_SubgraphIdentifier(IdleRootData* p, SubgraphIdentifier const& id);
+extern "C" bool CompareSubGraphIdleRootDataByID(IdleRootData* p, SubgraphIdentifier const& id);
 extern "C" void AIProcess_SetupSubgraphData(void* p, Actor const& a, SubgraphIdentifier const& i);
 
 class AIProcess {
@@ -3187,7 +3194,7 @@ bool AIProcess::ActivateSubGraphIdleManagerRoot(Actor const& arActor, SubgraphId
         {
             IdleRootData* __restrict base = (&pData->m_pData)[0];
             IdleRootData* __restrict entry = &base[i];
-            if (CompareSubGraphIdleRootDataByID_SubGraphIdleRootData_SubgraphIdentifier(entry, arIdentifier))
+            if (CompareSubGraphIdleRootDataByID(entry, arIdentifier))
                 index = i;
             ++i;
         }
@@ -3207,6 +3214,222 @@ bool AIProcess::ActivateSubGraphIdleManagerRoot(Actor const& arActor, SubgraphId
     return result;
 }
 }   // namespace ns_AIProcess_ActivateSubGraphIdleManagerRoot
+
+// @f4 0x140e71580
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_AIProcess_DeactivateSubGraphIdleManagerRoot {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+// (layout from the 2019 PC symbols)
+struct SubgraphIdentifier
+{
+    SubgraphIdentifier();
+
+    unsigned __int64 ulIdentifier;   // 0x0
+};
+
+// SubgraphIdentifier::SubgraphIdentifier() (the default identifier; the shared map has no entry for the constructor).
+SubgraphIdentifier SubgraphIdentifier_ctor_BSSubGraphDataTypes();
+
+// One sub-graph idle manager root a middle-high process keeps; only the members used here are modelled.
+struct SubGraphIdleRootData
+{
+    SubgraphIdentifier Identifier;   // 0x00
+    void*              unk08;
+    unsigned char      ucRefCount;      // 0x10 (name reasoned)
+    unsigned char      ucActiveCount;   // 0x11 (name reasoned)
+};
+
+// The middle-high process data; only the array used here is modelled.
+class MiddleHighProcessData
+{
+public:
+    char unk000[0x268];
+    BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator> SubGraphIdleManagerRootsA;   // 0x268 (name reasoned)
+};
+
+// `anonymous namespace'::CompareSubGraphIdleRootDataByID: whether the root has the identifier. Its body is carried
+// under its address: DeactivateSubGraphIdleManagerRoot's code depends on it being known.
+bool CompareSubGraphIdleRootDataByID(const SubGraphIdleRootData& arData, const SubgraphIdentifier& arIdentifier)
+{
+    return arData.Identifier.ulIdentifier == arIdentifier.ulIdentifier;
+}
+
+// BSTArray<SubGraphIdleRootData>::Remove (the shared array template does not declare it yet).
+void BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_Remove(BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator>& arArray, unsigned int auiIndex, unsigned int auiCount);
+
+// Index of the first item the predicate accepts, or -1 (the array's inline search). The predicate is called through
+// the helper's own copy of the pointer.
+template <class T, class A, class K>
+inline unsigned int FindIndexInArray(BSTArray<T, A>& arArray, bool (*apFunc)(const T&, const K&), const K& arKey)
+{
+    bool (*pFunc)(const T&, const K&) = apFunc;
+    unsigned int uiIndex = 0xFFFFFFFF;
+    const unsigned int uiSize = arArray.size;
+    for (unsigned int i = 0; i < uiSize && uiIndex == 0xFFFFFFFF; ++i)
+    {
+        if (pFunc(static_cast<T*>(arArray.QBuffer())[i], arKey))
+            uiIndex = i;
+    }
+    return uiIndex;
+}
+
+// The item at an index (the array's inline accessor).
+template <class T, class A>
+inline T& ItemAt(BSTArray<T, A>& arArray, unsigned int auiIndex)
+{
+    return static_cast<T*>(arArray.QBuffer())[auiIndex];
+}
+
+class Actor;
+
+class AIProcess
+{
+public:
+    bool DeactivateSubGraphIdleManagerRoot(const Actor& arActor, const SubgraphIdentifier& arIdentifier);
+    void SetupSubgraphData(const Actor& arActor, const SubgraphIdentifier& arIdentifier);
+
+    void*                  pMiddleLow;    // 0x00
+    MiddleHighProcessData* pMiddleHigh;   // 0x08
+};
+
+
+// Index of the first item the predicate accepts, or -1 (the array's inline search with a functor).
+template <class T, class A, class P>
+inline unsigned int FindIndexIf(BSTArray<T, A>& arArray, const P& arPred)
+{
+    unsigned int uiIndex = 0xFFFFFFFF;
+    const unsigned int uiSize = arArray.size;
+    for (unsigned int i = 0; i < uiSize && uiIndex == 0xFFFFFFFF; ++i)
+    {
+        if (arPred(static_cast<T*>(arArray.QBuffer())[i]))
+            uiIndex = i;
+    }
+    return uiIndex;
+}
+
+// Whether a root is in use and active.
+struct IsActiveRoot
+{
+    bool operator()(const SubGraphIdleRootData& arData) const { return arData.ucRefCount && arData.ucActiveCount; }
+};
+
+// src: PC_PDB_2019 0x140e71580
+bool AIProcess::DeactivateSubGraphIdleManagerRoot(const Actor& arActor, const SubgraphIdentifier& arIdentifier)
+{
+    bool bResult = false;
+    if (pMiddleHigh)
+    {
+        const unsigned int uiIndex = FindIndexInArray(pMiddleHigh->SubGraphIdleManagerRootsA, &CompareSubGraphIdleRootDataByID, arIdentifier);
+        if (uiIndex < pMiddleHigh->SubGraphIdleManagerRootsA.size)
+        {
+            --ItemAt(pMiddleHigh->SubGraphIdleManagerRootsA, uiIndex).ucActiveCount;
+            if (!ItemAt(pMiddleHigh->SubGraphIdleManagerRootsA, uiIndex).ucActiveCount)
+            {
+                // Set the sub-graph data up for the first root still in use and active, or for the default identifier.
+                const unsigned int uiActive = FindIndexIf(pMiddleHigh->SubGraphIdleManagerRootsA, IsActiveRoot());
+                SetupSubgraphData(arActor, uiActive < 0xFFFFFFFF ? ItemAt(pMiddleHigh->SubGraphIdleManagerRootsA, uiActive).Identifier : SubgraphIdentifier_ctor_BSSubGraphDataTypes());
+            }
+            if (!ItemAt(pMiddleHigh->SubGraphIdleManagerRootsA, uiIndex).ucRefCount && !ItemAt(pMiddleHigh->SubGraphIdleManagerRootsA, uiIndex).ucActiveCount)
+                BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_Remove(pMiddleHigh->SubGraphIdleManagerRootsA, uiIndex, 1);
+            bResult = true;
+        }
+    }
+    return bResult;
+}
+}   // namespace ns_AIProcess_DeactivateSubGraphIdleManagerRoot
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+
+// @f4 0x140e71700
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_AIProcess_RemoveSubGraphIdleManagerRoot {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+// (layout from the 2019 PC symbols)
+struct SubgraphIdentifier
+{
+    unsigned __int64 ulIdentifier;   // 0x0
+};
+
+// One sub-graph idle manager root a middle-high process keeps; only the members used here are modelled.
+struct SubGraphIdleRootData
+{
+    SubgraphIdentifier Identifier;   // 0x00
+    void*              unk08;
+    unsigned char      ucRefCount;   // 0x10 (name reasoned)
+    bool               bKeep;        // 0x11 (name reasoned)
+};
+
+// The middle-high process data; only the array used here is modelled.
+class MiddleHighProcessData
+{
+public:
+    char unk000[0x268];
+    BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator> SubGraphIdleManagerRootsA;   // 0x268 (name reasoned)
+};
+
+// `anonymous namespace'::CompareSubGraphIdleRootDataByID: whether the root has the identifier. Its body is carried
+// under its address: RemoveSubGraphIdleManagerRoot's code depends on it being known.
+bool CompareSubGraphIdleRootDataByID(const SubGraphIdleRootData& arData, const SubgraphIdentifier& arIdentifier)
+{
+    return arData.Identifier.ulIdentifier == arIdentifier.ulIdentifier;
+}
+
+// BSTArray<SubGraphIdleRootData>::Remove (the shared array template does not declare it yet).
+void BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_Remove(BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator>& arArray, unsigned int auiIndex, unsigned int auiCount);
+
+// Index of the first item the predicate accepts, or -1 (the array's inline search). The predicate is called through
+// the helper's own copy of the pointer.
+template <class T, class A, class K>
+inline unsigned int FindIndexInArray(BSTArray<T, A>& arArray, bool (*apFunc)(const T&, const K&), const K& arKey)
+{
+    bool (*pFunc)(const T&, const K&) = apFunc;
+    unsigned int uiIndex = 0xFFFFFFFF;
+    const unsigned int uiSize = arArray.size;
+    for (unsigned int i = 0; i < uiSize && uiIndex == 0xFFFFFFFF; ++i)
+    {
+        if (pFunc(static_cast<T*>(arArray.QBuffer())[i], arKey))
+            uiIndex = i;
+    }
+    return uiIndex;
+}
+
+// The item at an index (the array's inline accessor).
+template <class T, class A>
+inline T& ItemAt(BSTArray<T, A>& arArray, unsigned int auiIndex)
+{
+    return static_cast<T*>(arArray.QBuffer())[auiIndex];
+}
+
+class AIProcess
+{
+public:
+    bool RemoveSubGraphIdleManagerRoot(const SubgraphIdentifier& arIdentifier);
+
+    void*                  pMiddleLow;    // 0x00
+    MiddleHighProcessData* pMiddleHigh;   // 0x08
+};
+
+// src: PC_PDB_2019 0x140e71700
+bool AIProcess::RemoveSubGraphIdleManagerRoot(const SubgraphIdentifier& arIdentifier)
+{
+    bool bRemoved = false;
+    if (pMiddleHigh)
+    {
+        const unsigned int uiIndex = FindIndexInArray(pMiddleHigh->SubGraphIdleManagerRootsA, &CompareSubGraphIdleRootDataByID, arIdentifier);
+        if (uiIndex < pMiddleHigh->SubGraphIdleManagerRootsA.size)
+        {
+            --ItemAt(pMiddleHigh->SubGraphIdleManagerRootsA, uiIndex).ucRefCount;
+            if (!ItemAt(pMiddleHigh->SubGraphIdleManagerRootsA, uiIndex).ucRefCount &&
+                !ItemAt(pMiddleHigh->SubGraphIdleManagerRootsA, uiIndex).bKeep)
+                BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_Remove(pMiddleHigh->SubGraphIdleManagerRootsA, uiIndex, 1);
+            bRemoved = true;
+        }
+    }
+    return bRemoved;
+}
+}   // namespace ns_AIProcess_RemoveSubGraphIdleManagerRoot
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
 // @f4 0x140e717f0
 namespace ns_AIProcess_ClearActiveButUnusedSubGraphIdleManagerRoot {
@@ -3236,7 +3459,7 @@ struct IdleRootPredicate {
   }
 };
 
-void BSTArray_ConditionalRemove_lambda_405b5eaf_bool(SubGraphIdleRootArray* arr, const IdleRootPredicate& pred, bool ordered)
+void BSTArray_ConditionalRemove_SubGraphIdleRootData(SubGraphIdleRootArray* arr, const IdleRootPredicate& pred, bool ordered)
 {
   uint32_t i = 0;
   while (i < arr->size) {
@@ -3304,13 +3527,13 @@ void AIProcess_ClearActiveButUnusedSubGraphIdleManagerRoot(AIProcessHolder* self
 {
   MiddleLowProcess* middleLow = self->middleLow;
   if (middleLow) {
-    BSTArray_ConditionalRemove_lambda_405b5eaf_bool(&middleLow->idleRoots, IdleRootPredicate(), true);
+    BSTArray_ConditionalRemove_SubGraphIdleRootData(&middleLow->idleRoots, IdleRootPredicate(), true);
   }
 }
 }   // namespace ns_AIProcess_ClearActiveButUnusedSubGraphIdleManagerRoot
 
 // @f4 0x140e71820
-namespace ns_AIProcess_GetSubGraphIdleManagerRoots_AIProcess_MiddleHigh {
+namespace ns_AIProcess_GetSubGraphIdleManagerRoots_BSTObjectArena {
 // src: PC_PDB_2019 0x140e71820 (Game/AI/AIProcess_MiddleHigh.cpp)
 // AIProcess::GetSubGraphIdleManagerRoots: collects (remapped) the idle manager roots of the active sub graphs for the
 // first or third person, newest first; returns whether any was found.
@@ -3400,7 +3623,7 @@ bool AIProcess::GetSubGraphIdleManagerRoots(bool abForFirst,
     }
     return bFound;
 }
-}   // namespace ns_AIProcess_GetSubGraphIdleManagerRoots_AIProcess_MiddleHigh
+}   // namespace ns_AIProcess_GetSubGraphIdleManagerRoots_BSTObjectArena
 
 // @f4 0x140e71fe0
 namespace ns_AIProcess_ApplyLoadedButToBeReplacedRootData {
@@ -3517,8 +3740,8 @@ struct MiddleHighProcessData {
 class Actor;
 class BSAnimationGraphManager;
 extern void BGSAnimationSystemUtils_SwapSubGraphContainers(void *, void *) throw();
-extern bool BGSAnimationSystemUtils_RequestAnimationSubGraph_BGSAnimationSystemUtils_5(const Actor &, const BSAnimationGraphManager &, const SubgraphArena &, const int &, SubgraphArray<SubgraphHandle> &) throw();
-extern bool BSTArray_CopyTo_BSTArray_SubgraphIdentifier_BSTSmallArrayHeapAllocator_16(void *, void *) throw();
+extern bool BGSAnimationSystemUtils_RequestAnimationSubGraph_SubGraphData(const Actor &, const BSAnimationGraphManager &, const SubgraphArena &, const int &, SubgraphArray<SubgraphHandle> &) throw();
+extern bool BSTArray_CopyTo_SubgraphIdentifier(void *, void *) throw();
 extern bool BSTArray_SubgraphIdentifier_BSTSmallArrayHeapAllocator_16_SetSize(void *, unsigned) throw();
 class AIProcess {
     void *pMiddleLow;
@@ -3540,8 +3763,8 @@ bool AIProcess::ApplyLoadedButToBeReplacedRootData(const Actor &arActor, const B
         }
         if (savedActiveButReleasedMTSubgraphDataA.size && pMiddleHigh->subGraphHandles[0].size) {
             BGSAnimationSystemUtils_SwapSubGraphContainers(&pMiddleHigh->subGraphHandles[1], &pMiddleHigh->subGraphHandles[0]);
-            if (BGSAnimationSystemUtils_RequestAnimationSubGraph_BGSAnimationSystemUtils_5(arActor, arAnimationGraphManagerC, savedActiveButReleasedMTSubgraphDataA, 0, pMiddleHigh->subGraphHandles[0])) {
-                BSTArray_CopyTo_BSTArray_SubgraphIdentifier_BSTSmallArrayHeapAllocator_16(&pMiddleHigh->currentDefaultSubGraphID, &pMiddleHigh->requestedDefaultSubGraphID);
+            if (BGSAnimationSystemUtils_RequestAnimationSubGraph_SubGraphData(arActor, arAnimationGraphManagerC, savedActiveButReleasedMTSubgraphDataA, 0, pMiddleHigh->subGraphHandles[0])) {
+                BSTArray_CopyTo_SubgraphIdentifier(&pMiddleHigh->currentDefaultSubGraphID, &pMiddleHigh->requestedDefaultSubGraphID);
                 BSTArray_SubgraphIdentifier_BSTSmallArrayHeapAllocator_16_SetSize(&pMiddleHigh->currentDefaultSubGraphID, pMiddleHigh->subGraphHandles[0].size);
                 for (unsigned i = 0; i < pMiddleHigh->currentDefaultSubGraphID.size; ++i)
                     pMiddleHigh->currentDefaultSubGraphID.data()[i] = SubgraphIdentifier(0);
@@ -3551,8 +3774,8 @@ bool AIProcess::ApplyLoadedButToBeReplacedRootData(const Actor &arActor, const B
         }
         if (savedActiveButReleasedWeaponSubgraphDataA.size && pMiddleHigh->subGraphHandles[2].size) {
             BGSAnimationSystemUtils_SwapSubGraphContainers(&pMiddleHigh->subGraphHandles[3], &pMiddleHigh->subGraphHandles[2]);
-            if (BGSAnimationSystemUtils_RequestAnimationSubGraph_BGSAnimationSystemUtils_5(arActor, arAnimationGraphManagerC, savedActiveButReleasedWeaponSubgraphDataA, 0, pMiddleHigh->subGraphHandles[2])) {
-                BSTArray_CopyTo_BSTArray_SubgraphIdentifier_BSTSmallArrayHeapAllocator_16(&pMiddleHigh->currentWeaponSubGraphID, &pMiddleHigh->requestedWeaponSubGraphID);
+            if (BGSAnimationSystemUtils_RequestAnimationSubGraph_SubGraphData(arActor, arAnimationGraphManagerC, savedActiveButReleasedWeaponSubgraphDataA, 0, pMiddleHigh->subGraphHandles[2])) {
+                BSTArray_CopyTo_SubgraphIdentifier(&pMiddleHigh->currentWeaponSubGraphID, &pMiddleHigh->requestedWeaponSubGraphID);
                 BSTArray_SubgraphIdentifier_BSTSmallArrayHeapAllocator_16_SetSize(&pMiddleHigh->currentWeaponSubGraphID, pMiddleHigh->subGraphHandles[2].size);
                 for (unsigned i = 0; i < pMiddleHigh->currentDefaultSubGraphID.size; ++i)
                     pMiddleHigh->currentWeaponSubGraphID.data()[i] = SubgraphIdentifier(0);
@@ -5287,7 +5510,7 @@ namespace ns_AIProcess_GetMovementRotation {
 struct Member {
     char unknown000[1];
 };
-extern Member NiPoint3_ZERO_2;
+extern Member NiPoint3_ZERO;
 
 // The part's member at +0xb8.  src: reasoned name
 struct Part {
@@ -5306,7 +5529,7 @@ struct Owner {
 // The part's member, or the default when there is no part.
 Member* Owner::AIProcess_GetMovementRotation() const
 {
-    return part ? &part->member : &NiPoint3_ZERO_2;
+    return part ? &part->member : &NiPoint3_ZERO;
 }
 }   // namespace ns_AIProcess_GetMovementRotation
 
@@ -6033,8 +6256,8 @@ struct KnockParalyzeEquippedItem;
 
 extern "C" {
 void AIProcess_ForEachEquippedItem_lambda_8f8fe562(AIProcess* process, unsigned char equipIndex, const KnockParalyzeEquippedItem& callback);
-bool IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(IAnimationGraphManagerHolder* holder, const BSFixedString& variable, int value);
-void DoKnockAction_Actor(Actor& actor);
+bool IAnimationGraphManagerHolder_SetGraphVariable_int(IAnimationGraphManagerHolder* holder, const BSFixedString& variable, int value);
+void DoKnockAction(Actor& actor);
 void hknpBSWorld_markForWrite(hknpBSWorld* world);
 void hknpBSWorld_unmarkForWrite(hknpBSWorld* world);
 void hknpBSWorld_unmarkForRead(hknpBSWorld* world);
@@ -6127,8 +6350,8 @@ void AIProcess::KnockParalyze(Actor& arActor) {
 
         bhkUtilFunctions::AttachCollisionObjects(arActor.GetRoot3D(),
                                                 bhkUtilFunctions::AttachCollisionObjectsMassMode::kRestoreMass);
-        IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(&arActor, FixedStrings_strGetUpType, 1);
-        DoKnockAction_Actor(arActor);
+        IAnimationGraphManagerHolder_SetGraphVariable_int(&arActor, FixedStrings_strGetUpType, 1);
+        DoKnockAction(arActor);
         lock.Unlock();
     }
 }
@@ -6166,8 +6389,8 @@ void Object::AIProcess_KnockExplosion(void* a, const Point* point, float w)
 
 // @f4 0x140e74710
 namespace ns_AIProcess_GetUpFromKnock {
-extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_HasRagdollFunctor(void* self, void* out);
-extern "C" void DoGetUp_Actor_bool(void* self, uint8_t flag);
+extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(void* self, void* out);
+extern "C" void DoGetUp(void* self, uint8_t flag);
 
 struct RefCounted {
     void* vtable;
@@ -6184,7 +6407,7 @@ extern "C" void AIProcess_GetUpFromKnock(void* self, uint8_t* obj)
     typedef bool (*Fn)(void*, void**);
     bool ok = reinterpret_cast<Fn>(vtbl[4])(obj + 0x48, &result);
     if (ok) {
-        BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_HasRagdollFunctor(result, &flag);
+        BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(result, &flag);
     }
     void* ptr = result;
     if (ptr != nullptr) {
@@ -6194,7 +6417,7 @@ extern "C" void AIProcess_GetUpFromKnock(void* self, uint8_t* obj)
             reinterpret_cast<void(*)(void*, int)>(v[0])(rc, 1);
         }
     }
-    DoGetUp_Actor_bool(obj, flag);
+    DoGetUp(obj, flag);
 }
 }   // namespace ns_AIProcess_GetUpFromKnock
 
@@ -6635,7 +6858,7 @@ namespace ns_AIProcess_GetFurnitureEntryPosition {
 struct Member {
     char unknown000[1];
 };
-extern Member NiPoint3_ZERO_2;
+extern Member NiPoint3_ZERO;
 
 // The part's member at +0xdc.  src: reasoned name
 struct Part {
@@ -6654,7 +6877,7 @@ struct Owner {
 // The part's member, or the default when there is no part.
 Member* Owner::AIProcess_GetFurnitureEntryPosition() const
 {
-    return part ? &part->member : &NiPoint3_ZERO_2;
+    return part ? &part->member : &NiPoint3_ZERO;
 }
 }   // namespace ns_AIProcess_GetFurnitureEntryPosition
 
@@ -7399,7 +7622,7 @@ struct OwnerData
     OwnerSettings settings;  // 0xd0
 };
 
-extern OwnerSettings NiPoint3_ZERO_2;
+extern OwnerSettings NiPoint3_ZERO;
 
 struct OwnerHandle
 {
@@ -7412,7 +7635,7 @@ struct OwnerHandle
 // Returns the owner's settings, or the shared defaults when there is no owner data.
 OwnerSettings* OwnerHandle::AIProcess_GetActorMountEntryPosition()
 {
-    return data ? &data->settings : &NiPoint3_ZERO_2;
+    return data ? &data->settings : &NiPoint3_ZERO;
 }
 }   // namespace ns_AIProcess_GetActorMountEntryPosition
 
@@ -8737,7 +8960,7 @@ struct SaveLoadManager {
   unsigned iGlobalFlags;
   bool GetFlag(unsigned bit) const { return ((iGlobalFlags >> bit) & 1) != 0; }
 };
-extern SaveLoadManager *pSaveLoadGame_2;
+extern SaveLoadManager *pSaveLoadGame;
 extern BSSpinLock CommandedActorDataSpinLock;
 class AIProcess {
 public:
@@ -8752,7 +8975,7 @@ private:
 void AIProcess::SetCommandingActor(ActorHandle ahCommandingActor, Actor *apProcessOwner, ActiveEffect *apCommandEffect) {
   if (pMiddleHigh) {
     BSAutoLock<BSSpinLock> lock(CommandedActorDataSpinLock);
-    if (pMiddleHigh->hCommandingActor.iBits != ahCommandingActor.iBits || pSaveLoadGame_2->GetFlag(1)) {
+    if (pMiddleHigh->hCommandingActor.iBits != ahCommandingActor.iBits || pSaveLoadGame->GetFlag(1)) {
       CommandedActorData cad(apCommandEffect);
       cad.hActor = apProcessOwner ? ActorHandle(apProcessOwner->GetHandle()) : *reinterpret_cast<const ActorHandle *>(&BSUntypedPointerHandle_21_5_hNull);
       NiPointer<Actor> spoldCommander;
@@ -8836,7 +9059,7 @@ public:
     CommandedActorDataArray CommandedActors;
 };
 
-class AIProcess_140e77d90 {
+class LocalAIProcess {
 public:
     unsigned char ucUnused[8];
     MiddleHighProcessData* pMiddleHigh;
@@ -8846,7 +9069,7 @@ public:
 
 extern BSSpinLock CommandedActorDataSpinLock;
 
-void AIProcess_140e77d90::AIProcess_InvalidateCommandedActorEffect(ActiveEffect* apCommandEffect)
+void LocalAIProcess::AIProcess_InvalidateCommandedActorEffect(ActiveEffect* apCommandEffect)
 {
     if (pMiddleHigh)
     {
@@ -10427,7 +10650,7 @@ extern "C" void BSFixedString_ctor_char(void* self, void* name);
 extern "C" void atexit_atonexit(void* self);
 extern "C" uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern "C" char BSFixedString_QEmptyString_empty;
-extern "C" char string_2;
+extern "C" char str_empty;
 extern "C" char atexit_BSFixedString_QEmptyString_empty;
 
 extern "C" void* AIProcess_GetCurrentEmotionalExpression()
@@ -10439,7 +10662,7 @@ extern "C" void* AIProcess_GetCurrentEmotionalExpression()
     uint32_t flags = BSFixedString_QEmptyString_local_static_guard;
     if ((flags & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard = flags | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
     return &BSFixedString_QEmptyString_empty;
@@ -12342,7 +12565,7 @@ struct ActionValue {
 
 // An event-name string handle: set up and released by out-of-line helpers.
 struct Name {
-    void BSFixedString_ctor_void();
+    void BSFixedString_ctor();
     void BSFixedString_dtor();
 
     void* data;
@@ -12392,8 +12615,8 @@ void Owner::AIProcess_AddDeferredKill(void* subject)
         void* action = AnimationSystemUtils_GetDefaultObjectForActionDeferredKill();
         ActionData data;
         data.ActionInput_ctor(2, subject, action, 0, value);
-        data.animEvent.BSFixedString_ctor_void();
-        data.targetEvent.BSFixedString_ctor_void();
+        data.animEvent.BSFixedString_ctor();
+        data.targetEvent.BSFixedString_ctor();
         data.unk38 = 0;
         data.unk40 = _mm_setzero_si128();
         data.unk50 = 0;
@@ -12684,6 +12907,726 @@ extern "C" void AIProcess_ClearNodes(Cls* self)
 }
 }   // namespace ns_AIProcess_ClearNodes
 
+// @f4 0x140e7a360
+namespace ns_AIProcess_LoadCharController {
+// src: PC_PDB_2019 0x140e7a360  AIProcess::LoadCharController (Game/AI/AIProcess_MiddleHigh.cpp)
+
+class NiPoint3 {
+public:
+    float x, y, z;
+    NiPoint3() {}
+    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    NiPoint3 operator*(float f) const { return NiPoint3(x * f, y * f, z * f); }
+};
+class CCVec4 {  // src: reasoned (stand-in for hkVector4f)
+public:
+    __m128 m_quad;
+    CCVec4() {}
+    CCVec4(const NiPoint3& p) { m_quad.m128_f32[0] = p.x; m_quad.m128_f32[1] = p.y; m_quad.m128_f32[2] = p.z; m_quad.m128_f32[3] = 0.0f; }
+    CCVec4(const NiPoint3& p, float scale_) {
+        const float scale = scale_;
+        m_quad.m128_f32[0] = scale * p.x;
+        m_quad.m128_f32[1] = scale * p.y;
+        m_quad.m128_f32[2] = p.z * scale;
+        m_quad.m128_f32[3] = 0.0f;
+    }
+};
+
+class hknpCharacterState {
+public:
+    enum hknpCharacterStateType { };
+};
+
+class bhkCharacterController {
+public:
+    virtual void VSlot0(); virtual void VSlot1(); virtual void VSlot2(); virtual void VSlot3();
+    virtual void VSlot4(); virtual void VSlot5(); virtual void VSlot6(); virtual void VSlot7();
+    virtual void VSlot8(); virtual void VSlot9(); virtual void VSlot10(); virtual void VSlot11();
+    virtual void VSlot12(); virtual void VSlot13(); virtual void VSlot14(); virtual void VSlot15();
+    virtual void VSlot16(); virtual void VSlot17(); virtual void VSlot18(); virtual void VSlot19();
+    virtual void VSlot20(); virtual void VSlot21(); virtual void VSlot22(); virtual void VSlot23();
+    virtual void VSlot24(); virtual void VSlot25(); virtual void VSlot26(); virtual void VSlot27();
+    virtual void VSlot28(); virtual void VSlot29(); virtual void VSlot30(); virtual void VSlot31();
+    virtual void VSlot32(); virtual void VSlot33(); virtual void VSlot34(); virtual void VSlot35();
+    virtual void VSlot36(); virtual void VSlot37(); virtual void VSlot38(); virtual void VSlot39();
+    virtual void VSlot40(); virtual void VSlot41(); virtual void VSlot42(); virtual void VSlot43();
+    virtual void VSlot44(); virtual void VSlot45(); virtual void VSlot46(); virtual void VSlot47();
+    virtual void VSlot48(); virtual void VSlot49(); virtual void VSlot50(); virtual void VSlot51();
+    virtual void VSlot52(); virtual void VSlot53(); virtual void VSlot54(); virtual void VSlot55();
+    virtual void VSlot56(); virtual void VSlot57();
+    virtual void SetLinearVelocityImpl(const CCVec4& v);   // slot 58 (+0x1d0)  // src: reasoned
+
+    void SetTrueState(hknpCharacterState::hknpCharacterStateType s);
+    void SetPosition(const NiPoint3& p);
+    void SetBumperEnabled(bool b);
+
+    char pad008[0x160 - 8];
+    char unk160[0x10];      // +0x160
+    char pad170[0x10];
+    char unk180[0x10];      // +0x180
+    char pad190[0x1e0 - 0x190];
+    CCVec4 unk1e0;      // +0x1e0
+    char pad1f0[0x250 - 0x1f0];
+    char unk250[0xc];       // +0x250
+    char pad25c[0x300 - 0x25c];
+    uint32_t flags;         // +0x300
+    uint32_t wantState;     // +0x304
+    char pad308[0x324 - 0x308];
+    float f324;
+    float f328;
+    float f32c;
+    float f330;
+    float f334;
+    float f338;
+    float f33c;
+};
+
+class MiddleHighProcessData {
+public:
+    char pad[0x3e0];
+    bhkCharacterController* pCharController;   // +0x3e0
+};
+
+class ActorStateSub {
+public:
+    virtual void VSlot0(); virtual void VSlot1(); virtual void VSlot2(); virtual void VSlot3();
+    virtual void VSlot4(); virtual void VSlot5(); virtual void VSlot6(); virtual void VSlot7();
+    virtual void VSlot8(); virtual void VSlot9(); virtual void VSlot10(); virtual void VSlot11();
+    virtual void VSlot12(); virtual void VSlot13(); virtual void VSlot14(); virtual void VSlot15();
+    virtual void VSlot16(); virtual void VSlot17(); virtual void VSlot18(); virtual void VSlot19();
+    virtual void VSlot20(); virtual void VSlot21(); virtual void VSlot22(); virtual void VSlot23();
+    virtual void VSlot24(); virtual void VSlot25(); virtual void VSlot26(); virtual void VSlot27();
+    virtual void VSlot28(); virtual void VSlot29(); virtual void VSlot30(); virtual void VSlot31();
+    virtual void VSlot32(); virtual void VSlot33(); virtual void VSlot34(); virtual void VSlot35();
+    virtual int GetKnockState();   // slot 36 (+0x120)  // src: reasoned
+};
+
+class Actor {
+public:
+    virtual void VSlot0();
+    void SetChaseBip(bool b);
+    char pad008[0x128 - 8];
+    ActorStateSub state;    // +0x128
+};
+
+class Actor_V {   // vtable view of Actor for slot 90 (+0x2d0)
+public:
+    virtual void VSlot0(); virtual void VSlot1(); virtual void VSlot2(); virtual void VSlot3();
+    virtual void VSlot4(); virtual void VSlot5(); virtual void VSlot6(); virtual void VSlot7();
+    virtual void VSlot8(); virtual void VSlot9(); virtual void VSlot10(); virtual void VSlot11();
+    virtual void VSlot12(); virtual void VSlot13(); virtual void VSlot14(); virtual void VSlot15();
+    virtual void VSlot16(); virtual void VSlot17(); virtual void VSlot18(); virtual void VSlot19();
+    virtual void VSlot20(); virtual void VSlot21(); virtual void VSlot22(); virtual void VSlot23();
+    virtual void VSlot24(); virtual void VSlot25(); virtual void VSlot26(); virtual void VSlot27();
+    virtual void VSlot28(); virtual void VSlot29(); virtual void VSlot30(); virtual void VSlot31();
+    virtual void VSlot32(); virtual void VSlot33(); virtual void VSlot34(); virtual void VSlot35();
+    virtual void VSlot36(); virtual void VSlot37(); virtual void VSlot38(); virtual void VSlot39();
+    virtual void VSlot40(); virtual void VSlot41(); virtual void VSlot42(); virtual void VSlot43();
+    virtual void VSlot44(); virtual void VSlot45(); virtual void VSlot46(); virtual void VSlot47();
+    virtual void VSlot48(); virtual void VSlot49(); virtual void VSlot50(); virtual void VSlot51();
+    virtual void VSlot52(); virtual void VSlot53(); virtual void VSlot54(); virtual void VSlot55();
+    virtual void VSlot56(); virtual void VSlot57(); virtual void VSlot58(); virtual void VSlot59();
+    virtual void VSlot60(); virtual void VSlot61(); virtual void VSlot62(); virtual void VSlot63();
+    virtual void VSlot64(); virtual void VSlot65(); virtual void VSlot66(); virtual void VSlot67();
+    virtual void VSlot68(); virtual void VSlot69(); virtual void VSlot70(); virtual void VSlot71();
+    virtual void VSlot72(); virtual void VSlot73(); virtual void VSlot74(); virtual void VSlot75();
+    virtual void VSlot76(); virtual void VSlot77(); virtual void VSlot78(); virtual void VSlot79();
+    virtual void VSlot80(); virtual void VSlot81(); virtual void VSlot82(); virtual void VSlot83();
+    virtual void VSlot84(); virtual void VSlot85(); virtual void VSlot86(); virtual void VSlot87();
+    virtual void VSlot88(); virtual void VSlot89();
+    virtual bool IsInAir();   // slot 90 (+0x2d0)  // src: reasoned
+};
+
+class BGSLoadGameBuffer {
+public:
+    void LoadDataEndian(void* apBuffer, unsigned int auiSize, unsigned int auiElemSize);
+    char pad[40];
+};
+
+class BGSLoadFormData {
+public:
+    Actor* GetActor();
+    char pad[40];
+};
+
+class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData {
+};
+
+class AIProcess {
+public:
+    void LoadCharController(BGSLoadFormBuffer* apLoadGameBuffer);
+    void* pMiddleLow;
+    MiddleHighProcessData* pMiddleHigh;
+};
+
+extern const float fBS2HkScaleSC_AIProcess_MiddleHigh;        // fBS2HkScaleSC
+extern const CCVec4 g_vectorfConstants_2_m128_f32_0;
+extern const __m128 xmm_000000003f8000000000000000000000;
+
+void AIProcess::LoadCharController(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    Actor* pActor = apLoadGameBuffer->GetActor();
+    if (pMiddleHigh) {
+        bhkCharacterController* pController = pMiddleHigh->pCharController;
+        if (pController) {
+            unsigned char cstate = 0;
+            apLoadGameBuffer->LoadDataEndian(&cstate, 1, 1);
+            pController->SetTrueState((hknpCharacterState::hknpCharacterStateType)cstate);
+
+            unsigned char cwantState = 0;
+            apLoadGameBuffer->LoadDataEndian(&cwantState, 1, 1);
+            pController->wantState = cwantState;
+
+            uint32_t iflags = 0;
+            apLoadGameBuffer->LoadDataEndian(&iflags, 4, 4);
+            pController->flags &= 0x40000000;
+            pController->flags |= iflags;
+            if (iflags & 0x800) {
+                NiPoint3 pos;
+                apLoadGameBuffer->LoadDataEndian(&pos, 12, 4);
+                pController->SetPosition(pos);
+            }
+
+            if (pActor && pActor->state.GetKnockState() == 0)
+                pActor->SetChaseBip(false);
+
+            apLoadGameBuffer->LoadDataEndian(pController->unk160, 16, 4);
+            apLoadGameBuffer->LoadDataEndian(pController->unk180, 16, 4);
+            apLoadGameBuffer->LoadDataEndian(pController->unk250, 12, 4);
+
+            NiPoint3 linearVelocity;
+            apLoadGameBuffer->LoadDataEndian(&linearVelocity, 12, 4);
+            pController->SetLinearVelocityImpl(CCVec4(linearVelocity, fBS2HkScaleSC_AIProcess_MiddleHigh));
+
+            float ftemp;
+            apLoadGameBuffer->LoadDataEndian(&ftemp, 4, 4);
+            if (pActor) {
+                pController->f324 = ftemp;
+                apLoadGameBuffer->LoadDataEndian(&ftemp, 4, 4);
+                pController->f328 = ftemp;
+            } else {
+                pController->f330 = ftemp;
+            }
+            apLoadGameBuffer->LoadDataEndian(&ftemp, 4, 4);
+            pController->f32c = ftemp;
+            apLoadGameBuffer->LoadDataEndian(&ftemp, 4, 4);
+            pController->f334 = ftemp;
+            apLoadGameBuffer->LoadDataEndian(&ftemp, 4, 4);
+            pController->f33c = ftemp;
+            apLoadGameBuffer->LoadDataEndian(&ftemp, 4, 4);
+            pController->f338 = ftemp;
+
+            bool btemp;
+            apLoadGameBuffer->LoadDataEndian(&btemp, 1, 1);
+            pController->SetBumperEnabled(btemp);
+
+            if (pActor) {
+                int knock = pActor->state.GetKnockState();
+                if (knock == 3 || knock == 7) {
+                    pController->SetTrueState((hknpCharacterState::hknpCharacterStateType)(((Actor_V*)pActor)->IsInAir() ? 6 : 0));
+                    pController->SetLinearVelocityImpl(g_vectorfConstants_2_m128_f32_0);
+                    pController->unk1e0.m_quad = xmm_000000003f8000000000000000000000;
+                }
+            }
+        }
+    }
+}
+}   // namespace ns_AIProcess_LoadCharController
+
+// @f4 0x140e7a7b0
+namespace ns_AIProcess_GetCurrentEquipmentArray {
+void MiddleHighUtil_AddActorWeaponsToTargetKeywords(void* object, void* argument);
+
+void AIProcess_GetCurrentEquipmentArray(void* unused, void* object, void* argument)
+{
+    if (object != NULL)
+    {
+        MiddleHighUtil_AddActorWeaponsToTargetKeywords(object, argument);
+    }
+}
+}   // namespace ns_AIProcess_GetCurrentEquipmentArray
+
+// @f4 0x140e7a7d0
+namespace ns_AIProcess_SetWeaponBonesCulled {
+unsigned __int64 AIProcess_CullWeapons(unsigned __int64, unsigned int);
+unsigned __int64 AIProcess_UncullWeapons(unsigned __int64, unsigned int);
+unsigned char SetWeaponBonesCulledHelper(unsigned __int64, unsigned int);
+
+unsigned char AIProcess_SetWeaponBonesCulled(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned char auiArg2, unsigned int auiArg3)
+{
+	unsigned __int64 v0;
+	if ((unsigned char)auiArg2)
+	{
+	unsigned __int64 r0 = AIProcess_CullWeapons(auiArg0, (unsigned int)auiArg3);
+	v0 = r0;
+	}
+	else
+	{
+	unsigned __int64 r1 = AIProcess_UncullWeapons(auiArg0, (unsigned int)auiArg3);
+	v0 = r1;
+	}
+	unsigned __int64 v1;
+	v1 = v0;
+	if ((unsigned char)v0)
+	{
+	unsigned char r2 = SetWeaponBonesCulledHelper(auiArg1, (unsigned char)((unsigned char)auiArg2));
+	if ((unsigned char)r2)
+	{
+	return 1;
+	}
+	v1 = r2;
+	}
+	return 0;
+}
+}   // namespace ns_AIProcess_SetWeaponBonesCulled
+
+// @f4 0x140e7a830
+namespace ns_AIProcess_UpdateWeaponCullState {
+extern "C" void SetWeaponBonesCulledHelper(void* self, uint8_t flag);
+
+struct AIProcess_UpdateWeaponCullState_Struct {
+    uint64_t unk00;
+    uint8_t* unk08;
+};
+
+extern "C" void AIProcess_UpdateWeaponCullState(AIProcess_UpdateWeaponCullState_Struct* self, void* param_rdx)
+{
+    uint8_t* ptr = self->unk08;
+    uint32_t flag;
+    if (ptr != nullptr && ptr[0x498] <= 0) {
+        flag = 0;
+    } else {
+        flag = 1;
+    }
+    SetWeaponBonesCulledHelper(param_rdx, (uint8_t)flag);
+}
+}   // namespace ns_AIProcess_UpdateWeaponCullState
+
+// @f4 0x140e7a870
+namespace ns_AIProcess_ResetCullWeapons {
+struct AIProcess_ResetCullWeapons_State
+{
+    uint8_t unk000[0x498];
+    uint8_t mode;  // 0x498
+    uint8_t unk499;
+    uint8_t ready; // 0x49a
+};
+
+// Reasoned: resets the state to mode 2.
+struct AIProcess_ResetCullWeapons_Owner
+{
+    void AIProcess_ResetCullWeapons();
+
+    uint64_t             unk00;
+    AIProcess_ResetCullWeapons_State* state; // 0x08
+};
+
+void AIProcess_ResetCullWeapons_Owner::AIProcess_ResetCullWeapons()
+{
+    if (state)
+    {
+        state->ready = 0;
+        state->mode = 2;
+    }
+}
+}   // namespace ns_AIProcess_ResetCullWeapons
+
+// @f4 0x140e7a8a0
+namespace ns_AIProcess_GetShouldWeaponsBeCulled {
+struct AIProcess_GetShouldWeaponsBeCulled_State
+{
+    uint8_t unk000[0x498];
+    uint8_t mode; // 0x498
+};
+
+// Reasoned: whether there is no state (0x08) or its mode is nonzero.
+struct AIProcess_GetShouldWeaponsBeCulled_Owner
+{
+    bool AIProcess_GetShouldWeaponsBeCulled() const;
+
+    uint64_t             unk00;
+    AIProcess_GetShouldWeaponsBeCulled_State* state; // 0x08
+};
+
+bool AIProcess_GetShouldWeaponsBeCulled_Owner::AIProcess_GetShouldWeaponsBeCulled() const
+{
+    if (!state || state->mode > 0)
+        return true;
+    return false;
+}
+}   // namespace ns_AIProcess_GetShouldWeaponsBeCulled
+
+// @f4 0x140e7a8c0
+namespace ns_AIProcess_QAnimWeaponCulled {
+struct TargetData
+{
+    uint8_t unk00[0x498];
+    uint8_t flag;
+};
+
+struct TargetStruct
+{
+    uint8_t unk00[0x8];
+    TargetData* data;
+};
+
+extern "C" bool AIProcess_QAnimWeaponCulled(TargetStruct* self)
+{
+    if (self->data != nullptr)
+    {
+        if (self->data->flag & 1)
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+}   // namespace ns_AIProcess_QAnimWeaponCulled
+
+// @f4 0x140e7a8e0
+namespace ns_AIProcess_QCodeWeaponCulled {
+struct ContainerStruct
+{
+    uint8_t unk00[8];
+    void* unk08;
+};
+
+struct DataStruct
+{
+    uint8_t unk00[0x498];
+    uint8_t unk498;
+};
+
+extern "C" uint8_t AIProcess_QCodeWeaponCulled(ContainerStruct* self)
+{
+    void* data_ptr = self->unk08;
+
+    if (data_ptr != nullptr)
+    {
+        DataStruct* data = (DataStruct*)data_ptr;
+        return data->unk498;
+    }
+
+    return 1;
+}
+}   // namespace ns_AIProcess_QCodeWeaponCulled
+
+// @f4 0x140e7a900
+namespace ns_AIProcess_InitiateCombatInterruptOverridePackage_MiddleHigh {
+// src: PC_PDB_2019 0x140e7a900
+
+class Actor;
+class TESPackage;
+class AIProcess;
+
+// The two interrupt slots of a package's interrupt data list.
+enum PACK_INTERRUPT_SLOT {
+    kInterruptSlot_Reference = 4
+};
+
+// A typed reference handle: the raw number handed out by the handle manager.
+struct BSPointerHandle {
+    unsigned int iBits;
+};
+
+class BGSPackageDataList {
+};
+
+struct BGSPackageData {
+    unsigned char m_pad00[8];
+    BGSPackageDataList m_interruptData;
+};
+
+struct PACKAGE_DATA {
+    unsigned char m_pad00[4];
+    unsigned char cPackType;
+};
+
+class TESPackage {
+public:
+    unsigned char m_pad00[0x20];
+    PACKAGE_DATA PackData;
+};
+
+class AIProcess {
+public:
+    unsigned char m_pad00[0x28];
+    BGSPackageData* m_packageData;
+
+    void InitiateCombatInterruptOverridePackage_MiddleHigh(Actor& arActor, TESPackage& arPackage,
+                                                           TESObjectREFR* apTarget);
+};
+
+class Actor {
+public:
+    unsigned char m_pad00[0x300];
+    AIProcess* pCurrentProcess;
+    unsigned char m_pad308[0x134];
+    unsigned int uiFlags;
+};
+
+extern "C" unsigned int TESPackage_QInterruptOverrideType(TESPackage* a_package);
+extern "C" void TESPackage_SetInterruptOverrideType(TESPackage* a_package, int a_type);
+extern "C" void Actor_EndInterruptPackage(Actor* a_actor, bool a_end);
+extern "C" void TESPackage_InitializeChosenPackage(TESPackage* a_package, Actor* a_actor);
+extern "C" void AIProcess_StartNewPackage(AIProcess* a_this, Actor* a_actor, TESPackage* a_package);
+extern "C" void AIProcess_SetCurrentPackage(AIProcess* a_this, TESPackage* a_package, Actor* a_actor);
+extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(BSPointerHandle* a_handle, TESObjectREFR* a_refr);
+extern "C" void BGSPackageDataList_RemapInterruptData(BGSPackageDataList* a_list, unsigned int a_target,
+                             unsigned int a_location, BSPointerHandle* a_handle);
+
+extern unsigned int BSUntypedPointerHandle_21_5_hNull;
+
+// AIProcess::InitiateCombatInterruptOverridePackage_MiddleHigh  // src: PC_PDB_2019 0x140e7a900
+void AIProcess::InitiateCombatInterruptOverridePackage_MiddleHigh(Actor& arActor, TESPackage& arPackage,
+                                                                 TESObjectREFR* apTarget)
+{
+    if (TESPackage_QInterruptOverrideType(&arPackage) != kInterruptSlot_Reference)
+        TESPackage_SetInterruptOverrideType(&arPackage, kInterruptSlot_Reference);
+    arActor.uiFlags &= ~1u;
+    Actor_EndInterruptPackage(&arActor, false);
+
+    if (TESPackage_QInterruptOverrideType(&arPackage) != kInterruptSlot_Reference)
+        TESPackage_SetInterruptOverrideType(&arPackage, kInterruptSlot_Reference);
+    arActor.uiFlags &= ~1u;
+    Actor_EndInterruptPackage(&arActor, false);
+
+    AIProcess* pCurrentProcess = arActor.pCurrentProcess;
+    if (pCurrentProcess != nullptr)
+    {
+        TESPackage_InitializeChosenPackage(&arPackage, &arActor);
+        AIProcess_StartNewPackage(this, &arActor, &arPackage);
+        AIProcess_SetCurrentPackage(this, &arPackage, &arActor);
+        if (arPackage.PackData.cPackType == 18)
+        {
+            BGSPackageData* pData = pCurrentProcess->m_packageData;
+            if (pData != nullptr)
+            {
+                BSPointerHandle htarget;
+                unsigned int iBits;
+                if (apTarget != nullptr && (apTarget->m_uiRefCount & 0x3FF) == 0)
+                    iBits = BSUntypedPointerHandle_21_5_hNull;
+                else
+                {
+                    BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&htarget, apTarget);
+                    iBits = htarget.iBits;
+                }
+                htarget.iBits = iBits;
+                BGSPackageDataList_RemapInterruptData(&pData->m_interruptData, kInterruptSlot_Reference,
+                              kInterruptSlot_Reference, &htarget);
+            }
+        }
+    }
+}
+}   // namespace ns_AIProcess_InitiateCombatInterruptOverridePackage_MiddleHigh
+
+// @f4 0x140e7aa10
+namespace ns_AIProcess_SetupCharacterControllerForSitSleep {
+class NiAVObject;
+class bhkWorld;
+class TESObjectCELL;
+class MiddleHighProcessData;
+
+enum COL_LAYER { COL_LAYER_30 = 30, COL_LAYER_33 = 33 };
+
+class CFilter {
+public:
+    CFilter() : uiFilter(0) {}
+    unsigned short GetSystemGroup() const { return static_cast<unsigned short>(uiFilter >> 16); }
+    COL_LAYER GetLayer() const { return static_cast<COL_LAYER>(uiFilter & 0x7f); }
+    unsigned int uiFilter;
+};
+
+class bhkNPCollisionObject {
+public:
+    CFilter GetCollisionFilterInfo() const throw();
+};
+
+struct hknpMotionPropertiesId {
+    enum Preset { STATIC, DYNAMIC, KEYFRAMED };
+};
+enum BIPED_PART { BIPED_PART_20 = 20 };
+
+class TaskQueueInterface {
+public:
+    void QueueHavokMotionChange(NiAVObject *__restrict ap3D, hknpMotionPropertiesId::Preset aeType, bool abForce) throw();
+    void QueueHavokCollisionFilterChange(bhkNPCollisionObject *apColObj, unsigned int auiFilter) throw();
+    void QueueHavokCollisionLayerGroupChange(NiAVObject *__restrict ap3D, COL_LAYER aeLayer, unsigned int aiGroup) throw();
+    void QueueHavokAdd(NiAVObject *__restrict ap3D, bhkWorld *apWorld, unsigned int auiGroup, BIPED_PART aIgnorePart) throw();
+};
+extern TaskQueueInterface *TaskQueueInterface_pInstance;
+
+class RagdollFurnitureModifier {
+public:
+    void SetRagdollInFurnitureForScene(NiAVObject &arObject, bool abInFurniture) throw();
+};
+extern RagdollFurnitureModifier *BSTSingletonSDMBase_pinstanceS_RagdollFurnitureModifier;
+
+namespace RagdollSystemUtils {
+struct SetPhysicsWorldFunctor {
+    bhkWorld *pWorld;
+    bool bAdd;
+};
+}
+
+class BSAnimationGraphManager {
+public:
+    virtual ~BSAnimationGraphManager() throw();
+    template <class F> void ForEachAnimationGraph(F &arFunctor) throw();
+    long refCount;
+};
+
+struct ManagerPtr {
+    BSAnimationGraphManager *ptr;
+    ManagerPtr() : ptr(0) {}
+    BSAnimationGraphManager *operator->() const { return ptr; }
+    ~ManagerPtr() {
+        BSAnimationGraphManager *object = ptr;
+        if (object) {
+            if (_InterlockedDecrement(&object->refCount) == 0)
+                delete object;
+        }
+    }
+};
+
+class IAnimationGraphManagerHolder {
+public:
+    virtual void vf00();
+    virtual void vf01();
+    virtual void vf02();
+    virtual void vf03();
+    virtual bool GetAnimationGraphManagerImpl(ManagerPtr &arManager) const;
+    bool GetAnimationGraphManager(ManagerPtr &arManager) const throw() {
+        bool bResult = GetAnimationGraphManagerImpl(arManager);
+        return bResult;
+    }
+};
+
+class TESObjectREFR;
+class Actor;
+extern NiAVObject *TESObjectREFR_Get3D(TESObjectREFR const *self) throw();
+extern bhkWorld *TESObjectCELL_GetbhkWorld(TESObjectCELL const *self) throw();
+
+class TESObjectREFR {
+public:
+    char pad00[0x1a];
+    unsigned char formType;
+    char pad1b[0x48 - 0x1b];
+    IAnimationGraphManagerHolder animHolder;
+    char pad50[0xb8 - 0x50];
+    TESObjectCELL *parentCell;
+};
+
+class Actor : public TESObjectREFR {
+public:
+    char padc0[0x43c - 0xc0];
+    unsigned int uiFlags43c;
+    bool GetFlag(unsigned int bit) const { return ((uiFlags43c >> bit) & 1) != 0; }
+    CFilter GetCollisionFilter() const throw();
+};
+
+static __forceinline Actor *AsActor(TESObjectREFR *p) { return p->formType == 0x41 ? static_cast<Actor *>(p) : 0; }
+
+class MiddleHighProcessData {
+public:
+    char pad[0x3e0];
+    bhkNPCollisionObject *pCharController;
+};
+
+class AIProcess {
+public:
+    void *pMiddleLow;
+    MiddleHighProcessData *pMiddleHigh;
+    bool ShouldDisableCharController(const TESObjectREFR *apFurnitureRef, unsigned int aiFurnitureNum) const throw();
+    void SetupCharacterControllerForSitSleep(Actor &arActor, TESObjectREFR *apFurniture, unsigned int aiFurnitureID);
+};
+
+// src: PC_PDB_2019 0x140e7aa10
+void AIProcess::SetupCharacterControllerForSitSleep(Actor &arActor, TESObjectREFR *apFurniture, unsigned int aiFurnitureID) {
+    if (pMiddleHigh) {
+        Actor *pFurnitureActor = apFurniture ? AsActor(apFurniture) : 0;
+        bool bActorFurniture = pFurnitureActor ? pFurnitureActor->GetFlag(1) : false;
+        NiAVObject *p3D = TESObjectREFR_Get3D(&arActor);
+        if (bActorFurniture || ShouldDisableCharController(apFurniture, aiFurnitureID)) {
+            bhkWorld *pWorld = arActor.parentCell ? TESObjectCELL_GetbhkWorld(arActor.parentCell) : 0;
+            unsigned int uiGroup = arActor.GetCollisionFilter().GetSystemGroup();
+            if (bActorFurniture)
+                uiGroup = AsActor(apFurniture)->GetCollisionFilter().GetSystemGroup();
+            if (p3D)
+                BSTSingletonSDMBase_pinstanceS_RagdollFurnitureModifier->SetRagdollInFurnitureForScene(*p3D, true);
+            RagdollSystemUtils::SetPhysicsWorldFunctor setWorldFunc;
+            setWorldFunc.pWorld = 0;
+            setWorldFunc.bAdd = false;
+            {
+                ManagerPtr spManager;
+                if (arActor.animHolder.GetAnimationGraphManager(spManager))
+                    spManager->ForEachAnimationGraph(setWorldFunc);
+            }
+            TaskQueueInterface_pInstance->QueueHavokMotionChange(p3D, hknpMotionPropertiesId::KEYFRAMED, false);
+            bhkNPCollisionObject *pColObj = pMiddleHigh ? pMiddleHigh->pCharController : 0;
+            if (pColObj) {
+                CFilter filter = pColObj->GetCollisionFilterInfo();
+                if (filter.GetLayer() == COL_LAYER_30)
+                    filter.uiFilter |= 0x8000;
+                TaskQueueInterface_pInstance->QueueHavokCollisionFilterChange(pColObj, filter.uiFilter);
+            }
+            TaskQueueInterface_pInstance->QueueHavokCollisionLayerGroupChange(p3D, COL_LAYER_33, uiGroup);
+            TaskQueueInterface_pInstance->QueueHavokAdd(p3D, pWorld, 0, BIPED_PART_20);
+        }
+    }
+}
+}   // namespace ns_AIProcess_SetupCharacterControllerForSitSleep
+
+// @f4 0x140e7ace0
+namespace ns_AIProcess_GetEquippedItemArrayLock {
+struct ContainerStruct
+{
+    uint8_t unk00[8];
+    void* unk08;
+};
+
+extern "C" void* AIProcess_GetEquippedItemArrayLock(ContainerStruct* self)
+{
+    void* data_ptr = self->unk08;
+
+    if (data_ptr != nullptr)
+    {
+        return (void*)((uintptr_t)data_ptr + 0x280);
+    }
+
+    return nullptr;
+}
+}   // namespace ns_AIProcess_GetEquippedItemArrayLock
+
+// @f4 0x140e7ad00
+namespace ns_AIProcess_GetEquippedItemArray {
+// src: reasoned name
+struct Member {
+    char unknown000[1];
+};
+
+// The part's member at +0x288.  src: reasoned name
+struct Part {
+    char unknown000[0x288];
+    Member member;
+};
+
+// An object with an optional part at +0x8.  src: reasoned name
+struct Owner {
+    char unknown000[0x8];
+    Part* part;
+
+    Member* AIProcess_GetEquippedItemArray() const;
+};
+
+// The part's member, or the default when there is no part.
+Member* Owner::AIProcess_GetEquippedItemArray() const
+{
+    return part ? &part->member : 0;
+}
+}   // namespace ns_AIProcess_GetEquippedItemArray
+
 // @f4 0x140e7b970
 namespace ns_AIProcess_SetAnimActionSuccess {
 struct AIProcess_SetAnimActionSuccess_Data
@@ -12886,6 +13829,285 @@ void AIProcess_UpdateAnimGraphEventTimeout(AIProcess* self, Actor& arActor, floa
     }
 }
 }   // namespace ns_AIProcess_UpdateAnimGraphEventTimeout
+
+// @f4 0x140e7ca70
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_AIProcess_FindBedChairs {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+class Actor;
+class TESObjectCELL;
+class TESBoundObject;
+class MiddleLowProcessData;
+
+// src: PC_PDB_2019 (the reference's base classes and object data).
+class BSHandleRefObject : public NiRefObject {};
+
+template <class Event>
+class BSTEventSink {
+public:
+    virtual ~BSTEventSink();
+};
+
+template <class Event>
+class BSTEventSource {
+public:
+    struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase {};
+
+    SinkArray sinks;
+    SinkArray pendingRegistrations;
+    SinkArray pendingRemovals;
+    BSSpinLock lock;
+    bool notifying;
+};
+
+class IAnimationGraphManagerHolder {
+public:
+    virtual ~IAnimationGraphManagerHolder();
+};
+
+class IKeywordFormBase {
+public:
+    virtual ~IKeywordFormBase();
+};
+
+class ActorValueOwner {
+public:
+    virtual ~ActorValueOwner();
+};
+
+struct BSActiveGraphIfInactiveEvent;
+struct BSAnimationGraphEvent;
+class BGSInventoryListEvent {
+public:
+    struct Event;
+};
+namespace ActorValueEvents {
+struct ActorValueChangedEvent;
+}
+
+struct __declspec(align(16)) OBJ_REFR {
+    __declspec(align(16)) NiPoint3 angle;
+    __declspec(align(16)) NiPoint3 location;
+    TESBoundObject* objectReference;
+};
+
+class TESObjectREFR :
+    public TESForm,
+    public BSHandleRefObject,
+    public BSTEventSink<BSActiveGraphIfInactiveEvent>,
+    public BSTEventSink<BSAnimationGraphEvent>,
+    public BSTEventSink<BGSInventoryListEvent::Event>,
+    public IAnimationGraphManagerHolder,
+    public IKeywordFormBase,
+    public ActorValueOwner,
+    public BSTEventSource<ActorValueEvents::ActorValueChangedEvent> {
+public:
+    TESForm* GetOwner() const;
+
+    TESObjectCELL* pParentCell;
+    OBJ_REFR data;
+};
+
+class Actor : public TESObjectREFR {};
+
+// src: PC_PDB_2019 (package query symbols).
+class PackageLocation {
+public:
+    TESObjectCELL* GetAsInteriorCell(Actor& actor) const;
+};
+
+// src: modding community (the package type and schedule records).
+enum PTYPE : unsigned char {
+    kEat = 3
+};
+
+struct PackageSchedule {
+    signed char month;
+    signed char dayOfWeek;
+    unsigned char date;
+    signed char hour;
+    int duration;
+    int reserved;
+};
+
+class TESPackage : public TESForm {
+public:
+    bool GetAcquireRadius(Actor* actor, float& radius);
+    unsigned int GetLocationRadius(Actor* actor);
+    const NiPoint3 GetLocationCoord(Actor* actor);
+
+    unsigned int packageFlags;
+    PTYPE packageType;
+    unsigned char interruptOverride;
+    unsigned char preferredSpeed;
+    unsigned short packageTypeFlags;
+    unsigned short interruptFlags;
+    PackageSchedule schedule;
+    PackageLocation* packageLocation;
+};
+
+// src: PC_PDB_2019 (reference enumeration signature).
+class TESDataHandler {
+public:
+    void EnumReferencesCloseToPoint(TESObjectCELL* cell, const NiPoint3& point, float radius,
+                                    const NiPoint3& secondPoint, float secondRadius,
+                                    bool (*callback)(TESObjectREFR*, __int64), __int64 context);
+};
+
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern SettingT<GameSettingCollection> fAIFindBedChairsDistance;
+extern const float real_7f7fffff;
+
+typedef BSSimpleList<TESObjectREFR*> FurnitureList;
+void BSSimpleList_TESObjectREFR_RemoveAll(FurnitureList* list, void (*callback)(FurnitureList*, void*), void* context);
+bool EvaluateReferenceforSitSleep(TESObjectREFR* reference, __int64 context);
+
+// src: PC_PDB_2019 (array and process class names).
+void BSTArrayBase_ctor(BSTArrayBase* array);
+void BSTArrayBase_dtor(BSTArrayBase* array);
+
+template <class T>
+class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
+public:
+    T& operator[](unsigned int index)
+    {
+        return static_cast<T*>(QBuffer())[index];
+    }
+};
+
+// src: reasoned name (the furniture search callback's context).
+struct BedChairSearchResults {
+    Actor* actor;
+    BSScrapArray<TESObjectREFR*> references;
+    bool sit;
+};
+
+struct MiddleHighProcessData {
+    // src: reasoned name (the process state preceding the furniture list).
+    std::aligned_storage<0xa8, 8>::type processState;
+    FurnitureList bedChairs;  // src: reasoned name (candidate furniture for the process).
+};
+
+class AIProcess {
+    TESPackage* GetPackageThatIsRunning();
+    void FindBedChairs(Actor* apActor, bool abSit, TESObjectREFR* apRefLoc);
+
+    MiddleLowProcessData* pMiddleLow;
+    MiddleHighProcessData* pMiddleHigh;
+};
+
+// src: reasoned name (a newly allocated furniture list entry).
+struct FurnitureListEntry : FurnitureList {
+    explicit FurnitureListEntry(TESObjectREFR* const& item)
+    {
+        TESObjectREFR* previous = item;
+        m_pkNext = 0;
+        m_item = previous;
+    }
+};
+
+// src: PC_PDB_2019 0x140e7ca70
+void AIProcess::FindBedChairs(Actor* apActor, bool abSit, TESObjectREFR* apRefLoc)
+{
+    const NiPoint3& actorPosition = apActor->data.location;
+    NiPoint3 pointB(actorPosition.x, actorPosition.y, actorPosition.z);
+    TESObjectCELL* cell = apActor->pParentCell;
+    TESPackage* package = GetPackageThatIsRunning();
+    if (!package)
+        return;
+
+    // Q14: Keep the package location lookup before the radius initialization.
+    PackageLocation* location = package->packageLocation;
+    float facquireDist = 0.0f;
+    if (package->packageType == kEat) {
+        if (location && location->GetAsInteriorCell(*apActor))
+            facquireDist = real_7f7fffff;
+        else
+            facquireDist = static_cast<float>(package->GetLocationRadius(apActor));
+    } else if (!package->GetAcquireRadius(apActor, facquireDist)) {
+        if (location && location->GetAsInteriorCell(*apActor))
+            facquireDist = real_7f7fffff;
+        else
+            facquireDist = fAIFindBedChairsDistance.uValue.f;
+    }
+
+    BedChairSearchResults results;
+    BSTArrayBase_ctor(&results.references);
+    results.actor = apActor;
+    results.sit = abSit;
+    if (apRefLoc) {
+        BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(apRefLoc->pParentCell, apRefLoc->data.location,
+            facquireDist, apRefLoc->data.location, facquireDist, EvaluateReferenceforSitSleep,
+            reinterpret_cast<__int64>(&results));
+    } else {
+        TESDataHandler* handler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+        handler->EnumReferencesCloseToPoint(cell, pointB, facquireDist,
+            package->GetLocationCoord(apActor), facquireDist, EvaluateReferenceforSitSleep,
+            reinterpret_cast<__int64>(&results));
+    }
+
+    MiddleHighProcessData* process = pMiddleHigh;
+    while (process->bedChairs.m_pkNext) {
+        FurnitureList* next = process->bedChairs.m_pkNext->m_pkNext;
+        process->bedChairs.m_pkNext->m_pkNext = 0;
+        FurnitureList* node = process->bedChairs.m_pkNext;
+        if (node) {
+            BSSimpleList_TESObjectREFR_RemoveAll(node, 0, 0);
+            MemoryManager::Instance().Deallocate(node, false);
+        }
+        process->bedChairs.m_pkNext = next;
+    }
+    process->bedChairs.m_item = 0;
+
+    for (unsigned int index = 0; index < results.references.size; ++index) {
+        TESObjectREFR*& reference = results.references[index];
+        FurnitureList* list = &pMiddleHigh->bedChairs;
+        TESObjectREFR* item = reference;
+        if (!item)
+            continue;
+
+        if (list->m_item) {
+            void* storage = MemoryManager::Instance().Allocate(sizeof(FurnitureList), 0, false);
+            FurnitureList* node = storage ? new (storage) FurnitureListEntry(list->m_item) : 0;
+            node->m_pkNext = list->m_pkNext;
+            list->m_pkNext = node;
+            list->m_item = reference;
+        } else {
+            list->m_item = item;
+        }
+    }
+
+    FurnitureList* head = &pMiddleHigh->bedChairs;
+    if (head) {
+        bool swapped = true;
+        for (; head && swapped; head = head->m_pkNext) {
+            swapped = false;
+            for (FurnitureList* node = head; node; node = node->m_pkNext) {
+                TESObjectREFR* first = head->m_item;
+                TESObjectREFR* second = node->m_item;
+                if (!first->GetOwner() && second->GetOwner()) {
+                    if (second)
+                        head->m_item = second;
+                    if (first)
+                        node->m_item = first;
+                    swapped = true;
+                }
+            }
+        }
+    }
+
+    if (results.references.data) {
+        results.references.Deallocate();
+        results.references.size = 0;
+    }
+    BSTArrayBase_dtor(&results.references);
+}
+}   // namespace ns_AIProcess_FindBedChairs
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140e7cdf0
 namespace ns_AIProcess_CullWeapons {
@@ -13156,6 +14378,469 @@ void AIProcess::UpdateMountDismountTimer(Actor& arActor, float afDelta)
 }
 }   // namespace ns_AIProcess_UpdateMountDismountTimer
 
+// @f4 0x140e7e530
+namespace ns_AIProcess_ProcessFollow_MiddleHigh {
+class __declspec(align(16)) NiPoint3A : public NiPoint3 {
+  public:
+    NiPoint3A(float xValue, float yValue, float zValue) {
+        x = xValue;
+        y = yValue;
+        z = zValue;
+    }
+    float SqrLength() const {
+        __m128 v = _mm_load_ps(&x);
+        v = _mm_mul_ps(v, v);
+        __m128 yz = _mm_shuffle_ps(v, v, 0x99);
+        v = _mm_add_ss(v, yz);
+        yz = _mm_shuffle_ps(yz, yz, 0x55);
+        return _mm_cvtss_f32(_mm_add_ss(v, yz));
+    }
+};
+struct OBJ_REFR {
+    NiPoint3A Angle;
+    NiPoint3A Location;
+    class TESBoundObject *pObjectReference;
+};
+class TESObjectCELL;
+class TESWorldSpace;
+class BSHandleRefObject : public NiRefObject {
+  public:
+    void ReleaseHandleRef() {
+        unsigned remaining = _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
+        if (!(remaining & 0x3ff))
+            DeleteThis();
+    }
+};
+template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
+  public:
+    unsigned handle;
+};
+template <class T, class Handle = BSUntypedPointerHandle<21, 5>> class BSPointerHandle : public Handle {};
+template <class T> class NiPointer {
+  public:
+    T *ptr;
+    NiPointer() : ptr(0) {}
+    ~NiPointer() {
+        if (ptr)
+            ptr->ReleaseHandleRef();
+    }
+    NiPointer &operator=(T *other) {
+        if (ptr != other) {
+            T *old = ptr;
+            if (other)
+                other->IncRefCount();
+            ptr = other;
+            if (old)
+                old->ReleaseHandleRef();
+        }
+        return *this;
+    }
+};
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+  public:
+    char refBases[0xb8 - 0x30];
+    TESObjectCELL *pParentCell;
+    OBJ_REFR data;
+    bool IsDeleted() const { return ((iFormFlags >> 5) & 1) != 0; }
+    float GetDistanceSqFromReference(const TESObjectREFR *, bool, bool, bool) const;
+    TESWorldSpace *GetWorldspace();
+};
+template <class T, class Manager> class BSPointerHandleManagerInterface {
+  public:
+    static bool GetSmartPointer(BSPointerHandle<T> &, NiPointer<T> &);
+};
+struct HandleEntry {
+    unsigned iHandleEntryBits;
+    BSHandleRefObject *pointer;
+};
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+template <class T, class Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T> &aHandle,
+                                                                  NiPointer<T> &spSmartPointerOut) {
+    unsigned bits = aHandle.handle;
+    if (bits) {
+        unsigned index = bits & 0x1fffff;
+        unsigned age = bits & 0x3e00000;
+        HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+        spSmartPointerOut = static_cast<T *>(entry.pointer);
+        if (!(entry.iHandleEntryBits & 0x4000000) || (entry.iHandleEntryBits & 0x3e00000) != age ||
+            (spSmartPointerOut.ptr->m_uiRefCount >> 11) != index) {
+            aHandle.handle = 0;
+            spSmartPointerOut = 0;
+        }
+    } else {
+        spSmartPointerOut = 0;
+    }
+    return spSmartPointerOut.ptr != 0;
+}
+class HandleManager;
+typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> ReferenceHandles;
+class ActorState {};
+extern bool ActorState_DoSetMoveMode(ActorState *, unsigned short);
+class Actor : public TESObjectREFR {
+  public:
+    char actorComponents[0x128 - sizeof(TESObjectREFR)];
+    ActorState actorState;
+};
+class PlayerCharacter : public Actor {
+  public:
+    bool IsPlayerFollower(Actor *);
+    int GetNumberOfFollowers();
+};
+extern PlayerCharacter *pPlayer_2;
+extern int iNumberActorsAllowedToFollowPlayer_uValue_str;
+extern float fAIMoveDistanceToRecalcFollowPath_uValue_str;
+enum PACK_LOC_TYPE {};
+class PackageLocation {
+  public:
+    PACK_LOC_TYPE GetLocType() const;
+};
+struct PACKAGE_DATA {
+    unsigned iPackFlags;
+    char cPackType, cInterruptOverrideType;
+    unsigned char ucMaxSpeed;
+    unsigned short iFOBehaviorFlags, iPackageSpecificFlags;
+};
+class TESPackage : public TESForm {
+  public:
+    virtual bool IsActorAtLocation(Actor *, bool, float, bool);
+    PACKAGE_DATA PackData;
+    class TESPackageData *pPackData;
+    PackageLocation *pPackLoc;
+    void SetWaiting(bool);
+    bool GetIsCreated() const;
+    float GetPackageRadiusActorToRefTarget(Actor *, bool);
+};
+class ActorPackage {
+  public:
+    BSSpinLock PackageLock;
+    TESPackage *pPackage;
+    void Clear(Actor &);
+};
+class MiddleHighProcessData {
+  public:
+    char packageState[0x60];
+    ActorPackage RunOncePackage;
+    char followState[0xe8 - 0x70];
+    NiPoint3 lastSeenPosition;
+};
+class AIProcess {
+  public:
+    class MiddleLowProcessData *pMiddleLow;
+    MiddleHighProcessData *pMiddleHigh;
+    char packageState[0xbc - 0x10];
+    BSPointerHandle<TESObjectREFR> hTarget;
+    TESPackage *GetPackageThatIsRunning();
+    bool SetTargetForPackage(Actor *);
+    void AddToProcedureIndexRunning(Actor *, int);
+    void SetEvalTimer(float);
+    void SetProcedureEvalTimer(float);
+    void SetupNewPackage();
+    bool CheckforNewPackage(Actor *, bool);
+    void ClearCurrentPackage(Actor &);
+
+  private:
+    bool SetupPathFinding(Actor *, const NiPoint3 &, TESObjectCELL *, TESWorldSpace *);
+    void ProcessFollow_MiddleHigh(Actor *apActor, bool abflag, int emovemode) throw();
+};
+extern bool Actor_IsPathingComplete(const Actor *);
+// src: PC_PDB_2019 0x140e7e530
+void AIProcess::ProcessFollow_MiddleHigh(Actor *apActor, bool abflag, int emovemode) throw() {
+    TESPackage *package = GetPackageThatIsRunning();
+    NiPointer<TESObjectREFR> sptarget;
+    ReferenceHandles::GetSmartPointer(hTarget, sptarget);
+    if (package && ((package->PackData.iPackFlags >> 16) & 1)) {
+        if (!pPlayer_2->IsPlayerFollower(apActor)) {
+            int limit = iNumberActorsAllowedToFollowPlayer_uValue_str;
+            if (pPlayer_2->GetNumberOfFollowers() < limit)
+                package->SetWaiting(false);
+            else
+                return;
+        } else
+            return;
+    }
+    if (!sptarget.ptr || sptarget.ptr->IsDeleted()) {
+        SetTargetForPackage(apActor);
+        ReferenceHandles::GetSmartPointer(hTarget, sptarget);
+        if (sptarget.ptr)
+            pMiddleHigh->lastSeenPosition = sptarget.ptr->data.Location;
+    }
+    if (sptarget.ptr) {
+        if (package && package->PackData.cPackType == 1 && package->pPackLoc &&
+            package->pPackLoc->GetLocType() < 2 && package->IsActorAtLocation(apActor, false, -1.0f, false)) {
+            if (abflag) {
+                AddToProcedureIndexRunning(apActor, 1);
+                if (package->GetIsCreated()) {
+                    if (pMiddleHigh && pMiddleHigh->RunOncePackage.pPackage) {
+                        TESPackage *previous = pMiddleHigh->RunOncePackage.pPackage;
+                        pMiddleHigh->RunOncePackage.Clear(*apActor);
+                        SetEvalTimer(0);
+                        SetProcedureEvalTimer(0);
+                        if (previous)
+                            SetupNewPackage();
+                    } else
+                        ClearCurrentPackage(*apActor);
+                    CheckforNewPackage(apActor, false);
+                } else
+                    Actor_IsPathingComplete(apActor);
+            }
+        } else {
+            float distance = apActor->GetDistanceSqFromReference(sptarget.ptr, false, false, true);
+            float radius = 0.0f;
+            if (package)
+                radius = package->GetPackageRadiusActorToRefTarget(apActor, false);
+            const NiPoint3 &from = pMiddleHigh->lastSeenPosition;
+            const NiPoint3 &to = sptarget.ptr->data.Location;
+            NiPoint3A delta(from.x - to.x, from.y - to.y, from.z - to.z);
+            if (delta.SqrLength() > fAIMoveDistanceToRecalcFollowPath_uValue_str * fAIMoveDistanceToRecalcFollowPath_uValue_str ||
+                (distance > radius * radius && Actor_IsPathingComplete(apActor))) {
+                ActorState_DoSetMoveMode(&apActor->actorState, static_cast<unsigned short>(emovemode));
+                TESObjectCELL *cell = sptarget.ptr->pParentCell;
+                TESWorldSpace *world = sptarget.ptr->GetWorldspace();
+                if (SetupPathFinding(apActor, sptarget.ptr->data.Location, cell, world))
+                    pMiddleHigh->lastSeenPosition = sptarget.ptr->data.Location;
+            }
+        }
+    } else if (abflag)
+        AddToProcedureIndexRunning(apActor, 1);
+}
+}   // namespace ns_AIProcess_ProcessFollow_MiddleHigh
+
+// @f4 0x140e7e8b0
+namespace ns_AIProcess_ProcessFollowOneHour_MiddleHigh {
+class __declspec(align(16)) NiPoint3A : public NiPoint3 {
+public:
+  NiPoint3A(float xValue, float yValue, float zValue) {
+    x = xValue;
+    y = yValue;
+    z = zValue;
+  }
+  float SqrLength() const {
+    __m128 v = _mm_load_ps(&x);
+    v = _mm_mul_ps(v, v);
+    __m128 yz = _mm_shuffle_ps(v, v, 0x99);
+    v = _mm_add_ss(v, yz);
+    yz = _mm_shuffle_ps(yz, yz, 0x55);
+    return _mm_cvtss_f32(_mm_add_ss(v, yz));
+  }
+};
+struct OBJ_REFR {
+  NiPoint3A Angle;
+  NiPoint3A Location;
+  class TESBoundObject *pObjectReference;
+};
+class TESObjectCELL;
+class TESWorldSpace;
+class BSHandleRefObject : public NiRefObject {
+public:
+  void ReleaseHandleRef() {
+    unsigned remaining =
+        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
+    if (!(remaining & 0x3ff))
+      DeleteThis();
+  }
+};
+template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
+public:
+  unsigned handle;
+};
+template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
+class BSPointerHandle : public Handle {};
+template <class T> class NiPointer {
+public:
+  T *ptr;
+  NiPointer() : ptr(0) {}
+  ~NiPointer() {
+    if (ptr)
+      ptr->ReleaseHandleRef();
+  }
+  NiPointer &operator=(T *other) {
+    if (ptr != other) {
+      T *old = ptr;
+      if (other)
+        other->IncRefCount();
+      ptr = other;
+      if (old)
+        old->ReleaseHandleRef();
+    }
+    return *this;
+  }
+};
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+public:
+  char refBases[0xb8 - 0x30];
+  TESObjectCELL *pParentCell;
+  OBJ_REFR data;
+  bool IsDeleted() const { return ((iFormFlags >> 5) & 1) != 0; }
+  float GetDistanceSqFromReference(const TESObjectREFR *, bool, bool,
+                                   bool) const;
+  TESWorldSpace *GetWorldspace();
+};
+template <class T, class Manager> class BSPointerHandleManagerInterface {
+public:
+  static bool GetSmartPointer(BSPointerHandle<T> &, NiPointer<T> &);
+};
+struct HandleEntry {
+  unsigned iHandleEntryBits;
+  BSHandleRefObject *pointer;
+};
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+template <class T, class Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
+    BSPointerHandle<T> &aHandle, NiPointer<T> &spSmartPointerOut) {
+  unsigned bits = aHandle.handle;
+  if (bits) {
+    unsigned index = bits & 0x1fffff;
+    unsigned age = bits & 0x3e00000;
+    HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+    spSmartPointerOut = static_cast<T *>(entry.pointer);
+    if (!(entry.iHandleEntryBits & 0x4000000) ||
+        (entry.iHandleEntryBits & 0x3e00000) != age ||
+        (spSmartPointerOut.ptr->m_uiRefCount >> 11) != index) {
+      aHandle.handle = 0;
+      spSmartPointerOut = 0;
+    }
+  } else {
+    spSmartPointerOut = 0;
+  }
+  return spSmartPointerOut.ptr != 0;
+}
+class HandleManager;
+typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
+    ReferenceHandles;
+class Actor : public TESObjectREFR {};
+class PlayerCharacter : public Actor {
+public:
+  bool IsPlayerFollower(Actor *);
+  int GetNumberOfFollowers();
+};
+extern PlayerCharacter *pPlayer_2;
+extern int iNumberActorsAllowedToFollowPlayer_uValue_str;
+extern float fAIMoveDistanceToRecalcFollowPath_uValue_str;
+enum PACK_LOC_TYPE {};
+class PackageLocation {
+public:
+  PACK_LOC_TYPE GetLocType() const;
+};
+struct PACKAGE_DATA {
+  unsigned iPackFlags;
+  char cPackType, cInterruptOverrideType;
+  unsigned char ucMaxSpeed;
+  unsigned short iFOBehaviorFlags, iPackageSpecificFlags;
+};
+class TESPackage : public TESForm {
+public:
+  virtual bool IsActorAtLocation(Actor *, bool, float, bool);
+  PACKAGE_DATA PackData;
+  class TESPackageData *pPackData;
+  PackageLocation *pPackLoc;
+  void SetWaiting(bool);
+  bool GetIsCreated() const;
+  float GetPackageRadiusActorToRefTarget(Actor *, bool);
+};
+class ActorPackage {
+public:
+  BSSpinLock PackageLock;
+  TESPackage *pPackage;
+  void Clear(Actor &);
+};
+class MiddleHighProcessData {
+public:
+  char packageState[0x60];
+  ActorPackage RunOncePackage;
+  char followState[0xe8 - 0x70];
+  NiPoint3 lastSeenPosition;
+};
+class AIProcess {
+public:
+  class MiddleLowProcessData *pMiddleLow;
+  MiddleHighProcessData *pMiddleHigh;
+  char packageState[0xbc - 0x10];
+  BSPointerHandle<TESObjectREFR> hTarget;
+  TESPackage *GetPackageThatIsRunning();
+  bool SetTargetForPackage(Actor *);
+  void AddToProcedureIndexRunning(Actor *, int);
+  void SetEvalTimer(float);
+  void SetProcedureEvalTimer(float);
+  void SetupNewPackage();
+  bool CheckforNewPackage(Actor *, bool);
+  void ClearCurrentPackage(Actor &);
+
+private:
+  bool SetupPathFinding(Actor *, const NiPoint3 &, TESObjectCELL *,
+                        TESWorldSpace *);
+  bool ProcessFollowOneHour_MiddleHigh(Actor *apActor,
+                                       bool abInterateIndex) throw();
+};
+extern bool Actor_IsPathingComplete(const Actor *);
+// src: PC_PDB_2019 0x140e7e8b0
+bool AIProcess::ProcessFollowOneHour_MiddleHigh(Actor *apActor,
+                                                bool abInterateIndex) throw() {
+  TESPackage *package = GetPackageThatIsRunning();
+  if (package && ((package->PackData.iPackFlags >> 16) & 1)) {
+    if (!pPlayer_2->IsPlayerFollower(apActor)) {
+      int limit = iNumberActorsAllowedToFollowPlayer_uValue_str;
+      if (pPlayer_2->GetNumberOfFollowers() < limit)
+        package->SetWaiting(false);
+      else
+        return false;
+    } else
+      return false;
+  }
+  NiPointer<TESObjectREFR> sptarget;
+  ReferenceHandles::GetSmartPointer(hTarget, sptarget);
+  if (!sptarget.ptr || sptarget.ptr->IsDeleted()) {
+    SetTargetForPackage(apActor);
+    ReferenceHandles::GetSmartPointer(hTarget, sptarget);
+    if (sptarget.ptr)
+      pMiddleHigh->lastSeenPosition = sptarget.ptr->data.Location;
+  }
+  if (sptarget.ptr) {
+    if (package) {
+      if (package->PackData.cPackType == 1 && package->pPackLoc &&
+          package->pPackLoc->GetLocType() < 2 &&
+          package->IsActorAtLocation(apActor, false, -1.0f, false)) {
+        if (abInterateIndex) {
+          AddToProcedureIndexRunning(apActor, 1);
+          if (package->GetIsCreated()) {
+            if (pMiddleHigh && pMiddleHigh->RunOncePackage.pPackage) {
+              TESPackage *previous = pMiddleHigh->RunOncePackage.pPackage;
+              pMiddleHigh->RunOncePackage.Clear(*apActor);
+              SetEvalTimer(0);
+              SetProcedureEvalTimer(0);
+              if (previous)
+                SetupNewPackage();
+            } else
+              ClearCurrentPackage(*apActor);
+            CheckforNewPackage(apActor, false);
+          } else
+            Actor_IsPathingComplete(apActor);
+        }
+      } else {
+        float distance = apActor->GetDistanceSqFromReference(
+            sptarget.ptr, false, false, true);
+        float radius =
+            package->GetPackageRadiusActorToRefTarget(apActor, false);
+        const NiPoint3 &from = pMiddleHigh->lastSeenPosition;
+        const NiPoint3 &to = sptarget.ptr->data.Location;
+        NiPoint3A delta(from.x - to.x, from.y - to.y, from.z - to.z);
+        if (delta.SqrLength() > fAIMoveDistanceToRecalcFollowPath_uValue_str * fAIMoveDistanceToRecalcFollowPath_uValue_str ||
+            (distance > radius * radius && Actor_IsPathingComplete(apActor))) {
+          TESObjectCELL *cell = sptarget.ptr->pParentCell;
+          TESWorldSpace *world = sptarget.ptr->GetWorldspace();
+          if (!SetupPathFinding(apActor, sptarget.ptr->data.Location, cell,
+                                world))
+            return true;
+          pMiddleHigh->lastSeenPosition = sptarget.ptr->data.Location;
+        }
+      }
+    }
+  } else if (abInterateIndex)
+    AddToProcedureIndexRunning(apActor, 1);
+  return false;
+}
+}   // namespace ns_AIProcess_ProcessFollowOneHour_MiddleHigh
+
 // @f4 0x140e80650
 namespace ns_AIProcess_CheckforNewPackage_MiddleHigh {
 class Actor;
@@ -13192,7 +14877,7 @@ public:
   void RememberPackageStartLocation();
 };
 class Calendar;
-extern Calendar *BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
 extern float Calendar_GetHour(const Calendar *);
 struct ObjectstoAcquire;
 extern void *ObjectstoAcquire_scalar_deleting_dtor(ObjectstoAcquire *, unsigned);
@@ -13302,7 +14987,7 @@ bool AIProcess::CheckforNewPackage_MiddleHigh(Actor *apActor, bool abFlag) {
     if (previous)
       SetupNewPackage();
   }
-  float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34);
+  float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
   TESPackage *package = apActor->GetCurrentPackage();
   ActorPackage *current = GetCurrentActorPackage();
   bool wasSleeping = package && (package->PackData.cPackType == 4 ||
@@ -13443,14 +15128,14 @@ private:
     bool SetupPathFinding(Actor*, const NiPoint3&, TESObjectCELL*, TESWorldSpace*);
     void ProcessFleeNonCombat_MiddleHigh(Actor* apActor) throw();
 };
-extern TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess*);
+extern TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess*);
 extern TESObjectCELL* TESPackage_GetLocationCell(TESPackage*, Actor*);
 extern bool Actor_IsPathingComplete(const Actor*);
 
 // src: PC_PDB_2019 0x140e80940
 void AIProcess::ProcessFleeNonCombat_MiddleHigh(Actor* apActor) throw()
 {
-    TESPackage* package = AIProcess_GetPackageThatIsRunning_AIProcess_2(this);
+    TESPackage* package = AIProcess_GetPackageThatIsRunning_2(this);
     NiPointer<TESObjectREFR> sptarget;
     ReferenceHandles::GetSmartPointer(hTarget, sptarget);
     if (!sptarget.ptr) {
@@ -13464,7 +15149,7 @@ void AIProcess::ProcessFleeNonCombat_MiddleHigh(Actor* apActor) throw()
         (!sptarget.ptr && !package->IsActorAtLocation(apActor, false, -1.0f, false))) {
         if (sptarget.ptr) {
             apActor->InitiateFlee(apActor, true, true, true, 0, 0, -1.0f, -1.0f);
-            FleePackage* flee = dynamic_cast<FleePackage*>(AIProcess_GetPackageThatIsRunning_AIProcess_2(this));
+            FleePackage* flee = dynamic_cast<FleePackage*>(AIProcess_GetPackageThatIsRunning_2(this));
             Actor* targetActor = sptarget.ptr->cFormType == 0x41 ? static_cast<Actor*>(sptarget.ptr) : 0;
             if (flee && targetActor)
                 flee->AddAvoidedRef(ReferenceHandles::GetHandle(targetActor));
@@ -13718,7 +15403,7 @@ public:
     void StopSneaking();
 };
 
-TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess* process);
+TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* process);
 bool Actor_DidPathingFail(const Actor* actor);
 
 namespace BSRandom
@@ -13750,7 +15435,7 @@ private:
 // src: PC_PDB_2019 0x140e82780
 void AIProcess::ProcessEat_MiddleHigh(Actor& arActor)
 {
-    AIProcess_GetPackageThatIsRunning_AIProcess_2(this);
+    AIProcess_GetPackageThatIsRunning_2(this);
     TESBoundObject* food = arActor.GetBestFoodItem();
     if (GetCurrentActionComplete())
     {
@@ -14028,7 +15713,7 @@ extern float fAISocialTimerToWaitForEvent_uValue_str;   // wait timer
 extern unsigned int BGSDialogueEvent_uiIndex;   // event index
 
 // Functions of the game that the shared map does not name yet
-TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess* apThis);   // AIProcess::GetPackageThatIsRunning
+TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* apThis);   // AIProcess::GetPackageThatIsRunning
 BSPointerHandle<Actor>* DialoguePackage_GetActorStartedConversation(const TESPackage* apThis, BSPointerHandle<Actor>* apTarget);   // DialoguePackage::GetTargetOfConversation
 
 // Hands the actor's current target to whoever started a conversation with it: a dialogue
@@ -14038,7 +15723,7 @@ bool AIProcess::ProcessDialogueActivate_MiddleHigh(Actor* apActor)
     BGSDialogueEvent actordialogueevent;
     NiPointer<TESObjectREFR> sptarget;
     NiPointer<Actor> pstartedconversation;
-    TESPackage* pRunningPackage = AIProcess_GetPackageThatIsRunning_AIProcess_2(this);
+    TESPackage* pRunningPackage = AIProcess_GetPackageThatIsRunning_2(this);
 
     sptarget._ptr = nullptr;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
@@ -14271,30 +15956,30 @@ extern "C" void* AIProcess_AccessClothExtraDataCache(Cls* self, void* arg)
 }   // namespace ns_AIProcess_AccessClothExtraDataCache
 
 // @f4 0x140e83f60
-namespace ns_lambda_18ba0da5_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_18ba0da5_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_18ba0da5_operator_call(Target** slot)
+int AIProcess_MiddleHigh_lambda_18ba0da5_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_18ba0da5_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_18ba0da5_operator_call
 
 // @f4 0x140e83f90
-namespace ns_lambda_a9325546_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_a9325546_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_a9325546_operator_call(Target** slot)
+int AIProcess_MiddleHigh_lambda_a9325546_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_a9325546_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_a9325546_operator_call
 
 // @f4 0x140e84950
 namespace ns_MiddleHighProcessData_dtor {
@@ -14334,7 +16019,7 @@ extern void BSTArray_BSTSmallArray_SubgraphHandle_2_BSTArrayHeapAllocator_dtor(v
 extern void BSTArray_EquippedItem_BSTArrayHeapAllocator_dtor(void *) throw();
 extern void BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_dtor(void *) throw();
 extern void ActiveEffectList_Revert(void *, void *) throw();
-extern void BSTArray_dtor_MagicTarget(void *) throw();
+extern void BSTArray_dtor_ActiveEffect(void *) throw();
 extern void BSTEventSource_ActorInventoryEvent_dtor(void *) throw();
 static inline void FreeStorage(void *p) throw() {
   if (MemoryManager_Instance_uiinitFence != 2)
@@ -14482,7 +16167,7 @@ struct ActiveEffectList {
   char data[0x20];
   ~ActiveEffectList() throw() {
     ActiveEffectList_Revert(this, 0);
-    BSTArray_dtor_MagicTarget(this);
+    BSTArray_dtor_ActiveEffect(this);
   }
 };
 struct EquippedArray {
@@ -14909,7 +16594,7 @@ template class BSTArray<Element*>;
 
 // @f4 0x140e85380
 namespace ns_MiddleHighUtil_SaveQueuedItems {
-extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(void* self, void* a, uint32_t b);
+extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(void* self, void* a, uint32_t b);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 extern "C" void ObjectEquipParams_SaveGame(void* self, void* writer);
 
@@ -14933,7 +16618,7 @@ extern "C" uint32_t MiddleHighUtil_SaveQueuedItems(Cls* self, Writer* writer)
     uint32_t count = 0;
     if (self != nullptr) {
         do {
-            BGSSaveGameBuffer_SaveFormID_TESForm_u_int(writer, self->unk08, 0);
+            BGSSaveGameBuffer_SaveFormID_TESForm(writer, self->unk08, 0);
             uint32_t edi = writer->unk14 + 4;
             uint32_t r15d = self->unk10;
             if (edi > writer->capacity) {
@@ -15128,12 +16813,12 @@ struct BSTArrayAllocatorFunctor {
     void* m_o8;
 };
 
-struct S1_140e85b00 {
+struct LocalS1 {
     void* m_o0;
     void* m_o8;
 };
 
-struct S2_140e85b00 {
+struct LocalS2 {
     uint8_t m_o0[8];
     void** m_o8;
     uint32_t m_o10;
@@ -15146,7 +16831,7 @@ extern void* BGSKeywordForm_GetFormAsKeywordForm(void*);
 extern void* BGSKeywordForm_GetInstanceKeywordData(void*, void*);
 extern uint32_t BSTArrayBase_AddUninitialized(void*, void*, uint32_t, uint32_t);
 
-void MiddleHighUtil_AddItemToTargetKeywords(S1_140e85b00* a1, S2_140e85b00* a2) {
+void MiddleHighUtil_AddItemToTargetKeywords(LocalS1* a1, LocalS2* a2) {
     void* v1 = BGSKeywordForm_GetFormAsKeywordForm(a1->m_o0);
     if (v1) {
         void* v2 = BGSKeywordForm_GetInstanceKeywordData(v1, a1->m_o8);
@@ -15170,22 +16855,22 @@ void MiddleHighUtil_AddItemToTargetKeywords(S1_140e85b00* a1, S2_140e85b00* a2) 
 }   // namespace ns_MiddleHighUtil_AddItemToTargetKeywords
 
 // @f4 0x140e85ba0
-namespace ns_lambda_9c73b281_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_9c73b281_operator_call {
 extern "C" void MiddleHighUtil_AddItemToTargetKeywords(void* self, void* obj, uint32_t val);
 
-struct lambda_9c73b281_operator_call_Param {
+struct AIProcess_MiddleHigh_lambda_9c73b281_operator_call_Param {
     uint8_t unk00[0x38];
     uint32_t flags;
 };
 
-struct lambda_9c73b281_operator_call_Obj {
+struct AIProcess_MiddleHigh_lambda_9c73b281_operator_call_Obj {
     uint8_t unk00[0x10];
-    lambda_9c73b281_operator_call_Param* param;
+    AIProcess_MiddleHigh_lambda_9c73b281_operator_call_Param* param;
 };
 
-extern "C" int lambda_9c73b281_operator_call(void* self, lambda_9c73b281_operator_call_Obj* obj)
+extern "C" int AIProcess_MiddleHigh_lambda_9c73b281_operator_call(void* self, AIProcess_MiddleHigh_lambda_9c73b281_operator_call_Obj* obj)
 {
-    lambda_9c73b281_operator_call_Param* param = obj->param;
+    AIProcess_MiddleHigh_lambda_9c73b281_operator_call_Param* param = obj->param;
     uint32_t val = param->flags >> 2;
     if ((val & 1) != 0) {
         void* rdx_val = *(void**)self;
@@ -15193,7 +16878,7 @@ extern "C" int lambda_9c73b281_operator_call(void* self, lambda_9c73b281_operato
     }
     return 1;
 }
-}   // namespace ns_lambda_9c73b281_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_9c73b281_operator_call
 
 // @f4 0x140e85c20
 namespace ns_QueuedItem_QueueFiles {
@@ -15353,7 +17038,7 @@ extern TBO_InstanceData *ExtraDataList_GetInstanceData(ExtraDataList const *) th
 extern bool TESObjectARMA_UseModel(TESObjectARMA *, TESRace *) throw();
 extern int Actor_GetSex(Actor const *) throw();
 extern TESModel *TESObjectARMA_GetBipedTESModel(TESObjectARMA *, int) throw();
-extern unsigned BGSObjectInstanceExtra_Queue_TESModelDB_TESQueuedHandles_BSModelDB_DBTraits_ArgsType_bool(BGSObjectInstanceExtra const *, TESModelDB::TESQueuedHandles &,
+extern unsigned BGSObjectInstanceExtra_Queue_TESModelDB_TESQueuedHandles(BGSObjectInstanceExtra const *, TESModelDB::TESQueuedHandles &,
                               BSModelDB::DBTraits::ArgsType &, bool) throw();
 class QueuedItem {
 public:
@@ -15418,7 +17103,7 @@ bool QueuedItem::QueueFiles(Actor *apActor) throw() {
     }
   }
   if (extra)
-    BGSObjectInstanceExtra_Queue_TESModelDB_TESQueuedHandles_BSModelDB_DBTraits_ArgsType_bool(extra, *queued, args, apActor == TESObjectREFR_pPlayerRefr);
+    BGSObjectInstanceExtra_Queue_TESModelDB_TESQueuedHandles(extra, *queued, args, apActor == TESObjectREFR_pPlayerRefr);
   return true;
 }
 }   // namespace ns_QueuedItem_QueueFiles
@@ -15454,7 +17139,7 @@ namespace ns_QueuedItem_SaveGame {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* writer, uint32_t size);
 
 // Begins the nested value written from the object's pointer at 0x08.  src: reasoned name
-extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(void* writer, void* value, void* unused);
+extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(void* writer, void* value, void* unused);
 
 // Finishes the value written from the object's dword at 0x10.  src: reasoned name
 extern "C" void ObjectEquipParams_SaveGame(void* value, void* writer);
@@ -15497,7 +17182,7 @@ struct SerializedObject {
 // Writes the object's nested value, its dword and its byte into the writer.  src: reasoned name
 void SerializeObject(SerializedObject* self, Writer* writer)
 {
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(writer, self->field08, NULL);
+    BGSSaveGameBuffer_SaveFormID_TESForm(writer, self->field08, NULL);
     writer->AppendU32(self->field10);
     writer->AppendU8(self->field38);
     ObjectEquipParams_SaveGame(&self->field10, writer);
@@ -15561,19 +17246,19 @@ void QueuedItem::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 namespace ns_CompareSubGraphIdleRootDataByID {
 class NiObject {
 public:
-    bool CompareSubGraphIdleRootDataByID_SubGraphIdleRootData_SubgraphIdentifier(const NiObject* other);
+    bool CompareSubGraphIdleRootDataByID(const NiObject* other);
 
     void* vtable;
 };
 
-bool NiObject::CompareSubGraphIdleRootDataByID_SubGraphIdleRootData_SubgraphIdentifier(const NiObject* other)
+bool NiObject::CompareSubGraphIdleRootDataByID(const NiObject* other)
 {
     return vtable == other->vtable;
 }
 }   // namespace ns_CompareSubGraphIdleRootDataByID
 
 // @f4 0x140e86170
-namespace ns_lambda_b16b6260_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_b16b6260_operator_call {
 struct TargetStruct
 {
     uint8_t unk00[0x10];
@@ -15581,7 +17266,7 @@ struct TargetStruct
     uint8_t unk11;
 };
 
-extern "C" bool lambda_b16b6260_operator_call(void* rcx, TargetStruct* rdx)
+extern "C" bool AIProcess_MiddleHigh_lambda_b16b6260_operator_call(void* rcx, TargetStruct* rdx)
 {
     if (rdx->unk10 != 0 && rdx->unk11 != 0)
     {
@@ -15590,10 +17275,10 @@ extern "C" bool lambda_b16b6260_operator_call(void* rcx, TargetStruct* rdx)
 
     return false;
 }
-}   // namespace ns_lambda_b16b6260_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_b16b6260_operator_call
 
 // @f4 0x140e86190
-namespace ns_lambda_b16b6260_helper_func_cdecl {
+namespace ns_AIProcess_MiddleHigh_lambda_b16b6260_helper_func_cdecl {
 struct TargetStruct
 {
     uint8_t unk00[0x10];
@@ -15601,7 +17286,7 @@ struct TargetStruct
     uint8_t unk11;
 };
 
-extern "C" bool lambda_b16b6260_helper_func_cdecl(TargetStruct* self)
+extern "C" bool AIProcess_MiddleHigh_lambda_b16b6260_helper_func_cdecl(TargetStruct* self)
 {
     if (self->unk10 != 0 && self->unk11 != 0)
     {
@@ -15610,51 +17295,51 @@ extern "C" bool lambda_b16b6260_helper_func_cdecl(TargetStruct* self)
 
     return false;
 }
-}   // namespace ns_lambda_b16b6260_helper_func_cdecl
+}   // namespace ns_AIProcess_MiddleHigh_lambda_b16b6260_helper_func_cdecl
 
 // @f4 0x140e861b0
-namespace ns_lambda_b16b6260_operator_cast_bool_cdecl_SubGraphIdleRootData_unsigned_int {
-extern "C" void lambda_b16b6260_helper_func_cdecl();
+namespace ns_AIProcess_MiddleHigh_lambda_b16b6260_operator_cast_bool_cdecl_SubGraphIdleRootData_unsigned_int {
+extern "C" void AIProcess_MiddleHigh_lambda_b16b6260_helper_func_cdecl();
 
-// src: reasoned - return the address bound at lambda_b16b6260_helper_func_cdecl
-void* lambda_b16b6260_operator_cast_bool_cdecl_SubGraphIdleRootData_unsigned_int()
+// src: reasoned - return the address bound at AIProcess_MiddleHigh_lambda_b16b6260_helper_func_cdecl
+void* AIProcess_MiddleHigh_lambda_b16b6260_operator_cast_bool_cdecl_SubGraphIdleRootData_unsigned_int()
 {
-    return (void*)&lambda_b16b6260_helper_func_cdecl;
+    return (void*)&AIProcess_MiddleHigh_lambda_b16b6260_helper_func_cdecl;
 }
-}   // namespace ns_lambda_b16b6260_operator_cast_bool_cdecl_SubGraphIdleRootData_unsigned_int
+}   // namespace ns_AIProcess_MiddleHigh_lambda_b16b6260_operator_cast_bool_cdecl_SubGraphIdleRootData_unsigned_int
 
 // @f4 0x140e861c0
-namespace ns_lambda_13756b5e_ctor {
+namespace ns_AIProcess_MiddleHigh_lambda_13756b5e_ctor {
 struct UnkObject {
     void* unk00;
 };
 
 // Stores a pointer in the object and returns the object.
-UnkObject* lambda_13756b5e_ctor(UnkObject* obj, void* value)
+UnkObject* AIProcess_MiddleHigh_lambda_13756b5e_ctor(UnkObject* obj, void* value)
 {
     obj->unk00 = value;
     return obj;
 }
-}   // namespace ns_lambda_13756b5e_ctor
+}   // namespace ns_AIProcess_MiddleHigh_lambda_13756b5e_ctor
 
 // @f4 0x140e861d0
-namespace ns_lambda_13756b5e_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_13756b5e_operator_call {
 extern "C" void* BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_Reserve(void* a);
 
-extern "C" int lambda_13756b5e_operator_call(void** a, void** b)
+extern "C" int AIProcess_MiddleHigh_lambda_13756b5e_operator_call(void** a, void** b)
 {
     void* result = BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_Reserve(*a);
     if (result)
         *(void**)result = *b;
     return 1;
 }
-}   // namespace ns_lambda_13756b5e_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_13756b5e_operator_call
 
 // @f4 0x140e86210
-namespace ns_lambda_78bb82ff_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_78bb82ff_operator_call {
 uint64_t BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_Reserve(uint64_t);
 
-uint32_t lambda_78bb82ff_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t AIProcess_MiddleHigh_lambda_78bb82ff_operator_call(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
     const uint64_t callResult1 = BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_Reserve(value1);
@@ -15665,23 +17350,23 @@ uint32_t lambda_78bb82ff_operator_call(uint64_t arg1, uint64_t arg2)
     }
     return 1;
 }
-}   // namespace ns_lambda_78bb82ff_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_78bb82ff_operator_call
 
 // @f4 0x140e86250
-namespace ns_lambda_c5ad06f0_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_c5ad06f0_operator_call {
 struct A { void* p0; };
 struct B { uint8_t unknown0[0x18]; uint32_t f18; void* f20; };
 void EquippedWeaponData_GenerateFireLocationData(void* a, void* b, B* c, uint32_t d);
 // Dispatches the pair through the resolver.
-int lambda_c5ad06f0_operator_call(A* a, B* b)
+int AIProcess_MiddleHigh_lambda_c5ad06f0_operator_call(A* a, B* b)
 {
     EquippedWeaponData_GenerateFireLocationData(b->f20, a->p0, b, b->f18);
     return 1;
 }
-}   // namespace ns_lambda_c5ad06f0_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_c5ad06f0_operator_call
 
 // @f4 0x140e86280
-namespace ns_lambda_282d8ff6_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_282d8ff6_operator_call {
 struct Object;
 struct Object2;
 struct Object3;
@@ -15709,7 +17394,7 @@ struct Object3
 void AnimationStanceFireLocationData_NiPoint3_dtor(void*);
 void BSTArrayHeapAllocator_Deallocate(void*);
 
-int lambda_282d8ff6_operator_call(void* apArg1, Object* apArg2)
+int AIProcess_MiddleHigh_lambda_282d8ff6_operator_call(void* apArg1, Object* apArg2)
 {
     void* value8 = apArg2->m20;
     void* value9 = apArg2->m20->m40;
@@ -15740,10 +17425,10 @@ int lambda_282d8ff6_operator_call(void* apArg1, Object* apArg2)
     }
     return 1;
 }
-}   // namespace ns_lambda_282d8ff6_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_282d8ff6_operator_call
 
 // @f4 0x140e862f0
-namespace ns_lambda_282d8ff6_helper_func_cdecl {
+namespace ns_AIProcess_MiddleHigh_lambda_282d8ff6_helper_func_cdecl {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
 struct Object;
@@ -15775,7 +17460,7 @@ void BSTArrayHeapAllocator_Deallocate(void*);
 
 // src: PC_PDB_2019 names this the helper_func_cdecl of a lambda in AIProcess_MiddleHigh.cpp (parameter
 // arEquippedWeapon), which has no name a source can spell, so the placeholder stays
-int lambda_282d8ff6_helper_func_cdecl(Object* apArg1)
+int AIProcess_MiddleHigh_lambda_282d8ff6_helper_func_cdecl(Object* apArg1)
 {
     void* value8 = apArg1->m20;
     void* value9 = apArg1->m20->m40;
@@ -15806,13 +17491,13 @@ int lambda_282d8ff6_helper_func_cdecl(Object* apArg1)
     }
     return 1;
 }
-}   // namespace ns_lambda_282d8ff6_helper_func_cdecl
+}   // namespace ns_AIProcess_MiddleHigh_lambda_282d8ff6_helper_func_cdecl
 
 // @f4 0x140e86510
-namespace ns_lambda_3eca36aa_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_3eca36aa_operator_call {
 uint64_t AIProcess_EnterCombat(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint32_t lambda_3eca36aa_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t AIProcess_MiddleHigh_lambda_3eca36aa_operator_call(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x300);
@@ -15826,12 +17511,12 @@ uint32_t lambda_3eca36aa_operator_call(uint64_t arg1, uint64_t arg2)
     AIProcess_EnterCombat(value2, value1, value5, value6);
     return 1;
 }
-}   // namespace ns_lambda_3eca36aa_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_3eca36aa_operator_call
 
 // @f4 0x140e86550
 namespace ns_DoKnockAction {
 extern void* TESObjectREFR_pPlayerRefr;
-extern void* BSTSingletonSDMBase_pinstanceS_6;
+extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern void* TESActionData_vftable[];
 extern void* BGSActionData_vftable[];
 
@@ -15861,16 +17546,16 @@ struct ActionData {
 extern "C" void PlayerCamera_StartBleedoutMode(void* obj);
 extern "C" GameState* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 extern "C" void ActionInput_ctor(void* action, uint32_t type, void* arg, void* field, uint64_t zero, uint32_t floatBits);
-extern "C" void BSFixedString_ctor_void(void* str);
+extern "C" void BSFixedString_ctor(void* str);
 extern "C" void TESActionData_DoIt(void* action);
 extern "C" void ActionInput_dtor(void* action);
 extern "C" void BSFixedString_dtor(void* str);
 
 // src: PC_PDB_2019 0x140e86550
-void DoKnockAction_Actor(void* arg)
+void DoKnockAction(void* arg)
 {
     if (arg == TESObjectREFR_pPlayerRefr)
-        PlayerCamera_StartBleedoutMode(BSTSingletonSDMBase_pinstanceS_6);
+        PlayerCamera_StartBleedoutMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
 
     GameState* state = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
@@ -15880,8 +17565,8 @@ void DoKnockAction_Actor(void* arg)
 
     ActionInput_ctor(&action, 2, arg, state->field358, 0, zeroBits.u);
 
-    BSFixedString_ctor_void(&action.string28);
-    BSFixedString_ctor_void(&action.string30);
+    BSFixedString_ctor(&action.string28);
+    BSFixedString_ctor(&action.string30);
 
     void* tesVtable = TESActionData_vftable;
     action.unk40 = _mm_castps_si128(_mm_setzero_ps());
@@ -15952,7 +17637,7 @@ extern "C" void SetupKnockOutCharController()
 }   // namespace ns_SetupKnockOutCharController
 
 // @f4 0x140e86f60
-namespace ns_lambda_2811bfb7_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_2811bfb7_operator_call {
 struct Local10;
 class Arg1;
 
@@ -16020,7 +17705,7 @@ public:
 void bhkNPCollisionObject_GetCollisionFilterInfo(Arg1*, void*);
 void bhkNPCollisionObject_SetMotionType(Arg1*, unsigned int);
 
-unsigned int lambda_2811bfb7_operator_call(void*, Arg1* apArg1)
+unsigned int AIProcess_MiddleHigh_lambda_2811bfb7_operator_call(void*, Arg1* apArg1)
 {
 	Local10 kLocal10;
 	bhkNPCollisionObject_GetCollisionFilterInfo(apArg1, &kLocal10);
@@ -16030,14 +17715,14 @@ unsigned int lambda_2811bfb7_operator_call(void*, Arg1* apArg1)
 	bhkNPCollisionObject_SetMotionType(apArg1, 2);
 	return 0;
 }
-}   // namespace ns_lambda_2811bfb7_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_2811bfb7_operator_call
 
 // @f4 0x140e86fb0
-namespace ns_lambda_2811bfb7_helper_func_cdecl {
+namespace ns_AIProcess_MiddleHigh_lambda_2811bfb7_helper_func_cdecl {
 extern "C" void bhkNPCollisionObject_GetCollisionFilterInfo(void* self, uint32_t* out);
 extern "C" void bhkNPCollisionObject_SetMotionType(void* self, uint32_t value);
 
-extern "C" int32_t lambda_2811bfb7_helper_func_cdecl(void* self)
+extern "C" int32_t AIProcess_MiddleHigh_lambda_2811bfb7_helper_func_cdecl(void* self)
 {
     uint32_t flags;
     bhkNPCollisionObject_GetCollisionFilterInfo(self, &flags);
@@ -16049,10 +17734,10 @@ extern "C" int32_t lambda_2811bfb7_helper_func_cdecl(void* self)
     bhkNPCollisionObject_SetMotionType(self, 2);
     return 0;
 }
-}   // namespace ns_lambda_2811bfb7_helper_func_cdecl
+}   // namespace ns_AIProcess_MiddleHigh_lambda_2811bfb7_helper_func_cdecl
 
 // @f4 0x140e87020
-namespace ns_lambda_de09f20b_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_de09f20b_operator_call {
 // Tuning constants shared by the movement sampler.  src: reasoned name
 extern "C" float fLightLevelMuzzleFlashTimeThreshold_uValue_str;
 extern "C" float fLightLevelMuzzleFlashRadiusMin_uValue_str;
@@ -16061,7 +17746,7 @@ extern "C" float fLightLevelMuzzleFlashRadiusMultMin_uValue_str;
 extern "C" float fLightLevelMuzzleFlashRadiusMultMax_uValue_str;
 extern "C" const float real_3ea8f5c3;
 
-float CombatAIFormulas_Interpolate_float_float_float_float_float(float a, float b, float c, float d, float e);
+float CombatAIFormulas_Interpolate_2(float a, float b, float c, float d, float e);
 
 // Four state floats sampled from the moving target.  src: reasoned name
 struct SampleSource {
@@ -16094,7 +17779,7 @@ struct ChainRoot {
 };
 
 // Adds one movement sample to the accumulated value.  src: reasoned name
-int lambda_de09f20b_operator_call(float** accum, ChainRoot* root)
+int AIProcess_MiddleHigh_lambda_de09f20b_operator_call(float** accum, ChainRoot* root)
 {
     SampleNode* node = root->link->node;
     if (!node)
@@ -16115,14 +17800,14 @@ int lambda_de09f20b_operator_call(float** accum, ChainRoot* root)
     float a = src->f12c;
     float b = src->f130;
     float c = src->f134;
-    *dst += CombatAIFormulas_Interpolate_float_float_float_float_float(src->f138, fLightLevelMuzzleFlashRadiusMin_uValue_str, fLightLevelMuzzleFlashRadiusMax_uValue_str, fLightLevelMuzzleFlashRadiusMultMin_uValue_str, fLightLevelMuzzleFlashRadiusMultMax_uValue_str)
+    *dst += CombatAIFormulas_Interpolate_2(src->f138, fLightLevelMuzzleFlashRadiusMin_uValue_str, fLightLevelMuzzleFlashRadiusMax_uValue_str, fLightLevelMuzzleFlashRadiusMultMin_uValue_str, fLightLevelMuzzleFlashRadiusMultMax_uValue_str)
             * ((b + a + c) * real_3ea8f5c3);
     return 1;
 }
-}   // namespace ns_lambda_de09f20b_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_de09f20b_operator_call
 
 // @f4 0x140e87420
-namespace ns_lambda_d9fb5679_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_d9fb5679_operator_call {
 struct Arg1;
 struct Object;
 struct Type2_0;
@@ -16145,7 +17830,7 @@ struct Type2_0
 unsigned __int64 ActiveEffect_QEffectSetting(unsigned __int64);
 unsigned int MagicSystem_CheckEffectFlares(unsigned __int64);
 
-unsigned int lambda_d9fb5679_operator_call(Object* apThis, Arg1* apArg1)
+unsigned int AIProcess_MiddleHigh_lambda_d9fb5679_operator_call(Object* apThis, Arg1* apArg1)
 {
 	unsigned __int64 r0 = ActiveEffect_QEffectSetting(apArg1->u0);
 	unsigned __int64 v0 = r0;
@@ -16153,7 +17838,7 @@ unsigned int lambda_d9fb5679_operator_call(Object* apThis, Arg1* apArg1)
 	apThis->p0->u0 = apThis->p0->u0 | (unsigned int)r1;
 	return 1;
 }
-}   // namespace ns_lambda_d9fb5679_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_d9fb5679_operator_call
 
 // @f4 0x140e87570
 namespace ns_EvaluateReferenceforSitSleep {
@@ -16277,7 +17962,7 @@ extern Node* MiddleHighProcessData_DoorRefListCrime_m_pkNext;
 
 void* TESObjectREFR_GetTeleport(Form* form);
 
-bool FindDoorsToSendYellAlarm_TESObjectREFR_int64(Form* form)
+bool FindDoorsToSendYellAlarm(Form* form)
 {
 	if (form && !((uint8_t)(form->flags >> 5) & 1) && !((uint8_t)(form->flags >> 14) & 1) &&
 	    form->data->type == 0x20 && TESObjectREFR_GetTeleport(form)) {
@@ -16296,7 +17981,7 @@ bool FindDoorsToSendYellAlarm_TESObjectREFR_int64(Form* form)
 }   // namespace ns_FindDoorsToSendYellAlarm
 
 // @f4 0x140e87960
-namespace ns_lambda_72b2000f_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_72b2000f_operator_call {
 // src: reasoned layout from this function: the object whose +0x28 value is released
 struct ReleasedValueHolder {
     uint8_t unk00[0x28];
@@ -16312,20 +17997,20 @@ struct ReleasedValueEvent {
 void DeferredDeleter_Add_MuzzleFlash(void* value);   // releases the value
 
 // src: the function's name is not known. Releases the holder's +0x28 value (DeferredDeleter_Add_MuzzleFlash), clears it and returns 1.
-uint32_t lambda_72b2000f_operator_call(void* owner, ReleasedValueEvent* event)
+uint32_t AIProcess_MiddleHigh_lambda_72b2000f_operator_call(void* owner, ReleasedValueEvent* event)
 {
     ReleasedValueHolder* holder = event->holder;
     DeferredDeleter_Add_MuzzleFlash(holder->value);
     holder->value = 0;
     return 1;
 }
-}   // namespace ns_lambda_72b2000f_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_72b2000f_operator_call
 
 // @f4 0x140e87990
-namespace ns_lambda_72b2000f_helper_func_cdecl {
+namespace ns_AIProcess_MiddleHigh_lambda_72b2000f_helper_func_cdecl {
 uint64_t DeferredDeleter_Add_MuzzleFlash(uint64_t);
 
-uint32_t lambda_72b2000f_helper_func_cdecl(uint64_t arg1)
+uint32_t AIProcess_MiddleHigh_lambda_72b2000f_helper_func_cdecl(uint64_t arg1)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x28);
@@ -16333,16 +18018,16 @@ uint32_t lambda_72b2000f_helper_func_cdecl(uint64_t arg1)
     *reinterpret_cast<uint64_t*>(value1 + 0x28) = 0;
     return 1;
 }
-}   // namespace ns_lambda_72b2000f_helper_func_cdecl
+}   // namespace ns_AIProcess_MiddleHigh_lambda_72b2000f_helper_func_cdecl
 
 // @f4 0x140e879f0
-namespace ns_lambda_c0f2f1cc_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_c0f2f1cc_operator_call {
 uint64_t NiObjectNET_GetExtraData(uint64_t, uint64_t);
 uint64_t BSTObjectArena_BSClothExtraData_BSTObjectArenaScrapAlloc_32_Reserve(uint64_t);
 
 extern unsigned char BSClothExtraData_ExtraDataStr[];
 
-uint32_t lambda_c0f2f1cc_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t AIProcess_MiddleHigh_lambda_c0f2f1cc_operator_call(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t callResult1 = NiObjectNET_GetExtraData(arg2, reinterpret_cast<uintptr_t>(BSClothExtraData_ExtraDataStr));
     if (callResult1 == 0) {
@@ -16356,10 +18041,10 @@ uint32_t lambda_c0f2f1cc_operator_call(uint64_t arg1, uint64_t arg2)
     *reinterpret_cast<uint64_t*>(callResult2) = callResult1;
     return 0;
 }
-}   // namespace ns_lambda_c0f2f1cc_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_c0f2f1cc_operator_call
 
 // @f4 0x140e87a50
-namespace ns_lambda_8fe55e6d_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_8fe55e6d_operator_call {
 // The third argument's record; only the pointer at +0x30 is used.
 // src: reasoned name
 struct TargetRecord {
@@ -16382,10 +18067,10 @@ bool ReportValue(ValueHolder* self, void* unused, TargetRecord* record)
     BSVisit_TraverseScenegraphAVObjects_lambda_6edc2712(record->target, &value);
     return true;
 }
-}   // namespace ns_lambda_8fe55e6d_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_8fe55e6d_operator_call
 
 // @f4 0x140e87a90
-namespace ns_lambda_6edc2712_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_6edc2712_operator_call {
 class NiExtraData;
 class BSClothExtraData;
 
@@ -16505,10 +18190,10 @@ BSVisitControl lambda_6edc271223f5d7331bb7f2dac675c051::operator()(NiAVObject* a
     }
     return BSVISIT_CONTINUE;
 }
-}   // namespace ns_lambda_6edc2712_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_6edc2712_operator_call
 
 // @f4 0x140e87bb0
-namespace ns_lambda_254947d6_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_254947d6_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -16519,50 +18204,50 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_254947d6_operator_call(HandleOwner* owner, void** handle)
+bool AIProcess_MiddleHigh_lambda_254947d6_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2((char*)BSTSingletonSDMBase_pinstanceS + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_254947d6_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_254947d6_operator_call
 
 // @f4 0x140e87c30
-namespace ns_lambda_a63e5e22_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_AIProcess_MiddleHigh_lambda_a63e5e22_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_a63e5e22_operator_call(unsigned int* apValue, void** appObject)
+bool AIProcess_MiddleHigh_lambda_a63e5e22_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_a63e5e22_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_a63e5e22_operator_call
 
 // @f4 0x140e87cb0
-namespace ns_lambda_0144167e_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_AIProcess_MiddleHigh_lambda_0144167e_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_0144167e_operator_call(unsigned int* apValue, void** appObject)
+bool AIProcess_MiddleHigh_lambda_0144167e_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_0144167e_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_0144167e_operator_call
 
 // @f4 0x140e87d60
-namespace ns_lambda_4cff9954_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_4cff9954_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -16570,26 +18255,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4cff9954_operator_call(void* context, ManagedObject* const& object)
+bool AIProcess_MiddleHigh_lambda_4cff9954_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4cff9954_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_4cff9954_operator_call
 
 // @f4 0x140e87db0
-namespace ns_lambda_4cff9954_helper_func_cdecl {
+namespace ns_AIProcess_MiddleHigh_lambda_4cff9954_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -16597,51 +18282,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4cff9954_helper_func_cdecl(ManagedObject* const& object)
+bool AIProcess_MiddleHigh_lambda_4cff9954_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4cff9954_helper_func_cdecl
+}   // namespace ns_AIProcess_MiddleHigh_lambda_4cff9954_helper_func_cdecl
 
 // @f4 0x140e87e30
-namespace ns_lambda_73d12bbc_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_73d12bbc_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_73d12bbc_operator_call(void*, void** handle)
+bool AIProcess_MiddleHigh_lambda_73d12bbc_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_73d12bbc_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_73d12bbc_operator_call
 
 // @f4 0x140e87e50
-namespace ns_lambda_73d12bbc_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_AIProcess_MiddleHigh_lambda_73d12bbc_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_73d12bbc_helper_func_cdecl(void* apArg)
+bool AIProcess_MiddleHigh_lambda_73d12bbc_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_73d12bbc_helper_func_cdecl
+}   // namespace ns_AIProcess_MiddleHigh_lambda_73d12bbc_helper_func_cdecl
 
 // @f4 0x140e87e80
-namespace ns_lambda_bef645e3_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_bef645e3_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -16649,26 +18334,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_bef645e3_operator_call(void* context, ManagedObject* const& object)
+bool AIProcess_MiddleHigh_lambda_bef645e3_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_bef645e3_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_bef645e3_operator_call
 
 // @f4 0x140e87ed0
-namespace ns_lambda_bef645e3_helper_func_cdecl {
+namespace ns_AIProcess_MiddleHigh_lambda_bef645e3_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -16676,26 +18361,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_bef645e3_helper_func_cdecl(ManagedObject* const& object)
+bool AIProcess_MiddleHigh_lambda_bef645e3_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_bef645e3_helper_func_cdecl
+}   // namespace ns_AIProcess_MiddleHigh_lambda_bef645e3_helper_func_cdecl
 
 // @f4 0x140e87f90
-namespace ns_lambda_75c03154_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_75c03154_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -16713,28 +18398,28 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_75c03154_operator_call(TypeMatcher* matcher, Form** slot)
+int AIProcess_MiddleHigh_lambda_75c03154_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_75c03154_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_75c03154_operator_call
 
 // @f4 0x140e87fd0
-namespace ns_lambda_ff7ce290_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_ff7ce290_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_ff7ce290_operator_call(void* apArg1)
+int AIProcess_MiddleHigh_lambda_ff7ce290_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_ff7ce290_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_ff7ce290_operator_call
 
 // @f4 0x140e88060
-namespace ns_lambda_b0ccfa3f_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_b0ccfa3f_operator_call {
 // src: PC_PDB_2019 0x140e88060
 // <lambda_b0ccfa3fc6b75fb6191ae534292a3eac>::operator()  (Game/AI/AIProcess_MiddleHigh.cpp)
 
@@ -16763,13 +18448,13 @@ extern uint8_t InventoryUserUIUtils_ItemChangeComparator_iAmmoValue[];
 void InventoryUserUIUtils_ItemChangeComparator_SetItemInfoHelper(StreamHeader* header, void* unused, void* a, void* b);
 
 struct StreamPair {
-    int32_t lambda_b0ccfa3f_operator_call(const StreamSource* source);
+    int32_t AIProcess_MiddleHigh_lambda_b0ccfa3f_operator_call(const StreamSource* source);
 
     StreamHeader* header;
     StreamMarker* marker;
 };
 
-int32_t StreamPair::lambda_b0ccfa3f_operator_call(const StreamSource* source) {
+int32_t StreamPair::AIProcess_MiddleHigh_lambda_b0ccfa3f_operator_call(const StreamSource* source) {
     int32_t result = 1;
     if (source) {
         StreamHeader* current = header;
@@ -16787,10 +18472,10 @@ int32_t StreamPair::lambda_b0ccfa3f_operator_call(const StreamSource* source) {
     }
     return result;
 }
-}   // namespace ns_lambda_b0ccfa3f_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_b0ccfa3f_operator_call
 
 // @f4 0x140e880e0
-namespace ns_lambda_88b1d2a3_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_88b1d2a3_operator_call {
 struct Object;
 struct Type1_0;
 struct Arg1;
@@ -16815,15 +18500,15 @@ struct Arg1
 
 void EquippedWeaponData_GenerateFireLocationData(unsigned __int64, unsigned __int64, Arg1*, unsigned int);
 
-unsigned int lambda_88b1d2a3_operator_call(Object* apThis, Arg1* apArg1)
+unsigned int AIProcess_MiddleHigh_lambda_88b1d2a3_operator_call(Object* apThis, Arg1* apArg1)
 {
 	EquippedWeaponData_GenerateFireLocationData(apArg1->u20, apThis->p0->u0, apArg1, apArg1->u18);
 	return 1;
 }
-}   // namespace ns_lambda_88b1d2a3_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_88b1d2a3_operator_call
 
 // @f4 0x140e88120
-namespace ns_lambda_92ca0823_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_92ca0823_operator_call {
 struct Object;
 struct Object2;
 struct Object3;
@@ -16851,7 +18536,7 @@ struct Object3
 void AnimationStanceFireLocationData_NiPoint3_dtor(void*);
 void BSTArrayHeapAllocator_Deallocate(void*);
 
-int lambda_92ca0823_operator_call(void* apArg1, Object* apArg2)
+int AIProcess_MiddleHigh_lambda_92ca0823_operator_call(void* apArg1, Object* apArg2)
 {
     void* value8 = apArg2->m20;
     void* value9 = apArg2->m20->m40;
@@ -16882,10 +18567,10 @@ int lambda_92ca0823_operator_call(void* apArg1, Object* apArg2)
     }
     return 1;
 }
-}   // namespace ns_lambda_92ca0823_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_92ca0823_operator_call
 
 // @f4 0x140e88270
-namespace ns_lambda_8f8fe562_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_8f8fe562_operator_call {
 // src: reasoned layout from this function: the object whose +0x28 value is released
 struct ReleasedValueHolder {
     uint8_t unk00[0x28];
@@ -16901,17 +18586,17 @@ struct ReleasedValueEvent {
 void DeferredDeleter_Add_MuzzleFlash(void* value);   // releases the value
 
 // src: the function's name is not known. Releases the holder's +0x28 value (DeferredDeleter_Add_MuzzleFlash), clears it and returns 1.
-uint32_t lambda_8f8fe562_operator_call(void* owner, ReleasedValueEvent* event)
+uint32_t AIProcess_MiddleHigh_lambda_8f8fe562_operator_call(void* owner, ReleasedValueEvent* event)
 {
     ReleasedValueHolder* holder = event->holder;
     DeferredDeleter_Add_MuzzleFlash(holder->value);
     holder->value = 0;
     return 1;
 }
-}   // namespace ns_lambda_8f8fe562_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_8f8fe562_operator_call
 
 // @f4 0x140e882c0
-namespace ns_lambda_67d2b150_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_67d2b150_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -16941,17 +18626,17 @@ struct Functor
     }
 };
 
-uint32_t lambda_67d2b150_operator_call(Functor* self, Form** form)
+uint32_t AIProcess_MiddleHigh_lambda_67d2b150_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_67d2b150_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_67d2b150_operator_call
 
 // @f4 0x140e88360
-namespace ns_lambda_f28200fb_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_f28200fb_operator_call {
 uint64_t EquippedWeaponData_GenerateFireLocationData(uint64_t, uint64_t, uint64_t, uint32_t);
 
-uint32_t lambda_f28200fb_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t AIProcess_MiddleHigh_lambda_f28200fb_operator_call(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
@@ -16968,13 +18653,13 @@ uint32_t lambda_f28200fb_operator_call(uint64_t arg1, uint64_t arg2)
     EquippedWeaponData_GenerateFireLocationData(value7, value9, arg2, value6);
     return 1;
 }
-}   // namespace ns_lambda_f28200fb_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_f28200fb_operator_call
 
 // @f4 0x140e88510
-namespace ns_lambda_9f6bf713_operator_call {
+namespace ns_AIProcess_MiddleHigh_lambda_9f6bf713_operator_call {
 extern "C" void DeferredDeleter_Add_MuzzleFlash(void* self);
 
-extern "C" int lambda_9f6bf713_operator_call(void** self, void** other)
+extern "C" int AIProcess_MiddleHigh_lambda_9f6bf713_operator_call(void** self, void** other)
 {
     uint8_t* a = reinterpret_cast<uint8_t*>(*self);
     uint8_t* b = reinterpret_cast<uint8_t*>(*other);
@@ -16985,10 +18670,10 @@ extern "C" int lambda_9f6bf713_operator_call(void** self, void** other)
     }
     return 1;
 }
-}   // namespace ns_lambda_9f6bf713_operator_call
+}   // namespace ns_AIProcess_MiddleHigh_lambda_9f6bf713_operator_call
 
 // @f4 0x140e886e0
-namespace ns_BSTObjectArena_Add_BSFixedString_BSFixedString_SubgraphIdentifier_bool {
+namespace ns_BSTObjectArena_Add_BGSBehaviorRootData {
 // A work item whose trailing count is returned after an optional lookup/merge step.
 struct WorkItem {
     void* unk00;
@@ -17002,16 +18687,16 @@ struct WorkItem {
 };
 
 extern "C" void* BSTObjectArena_BGSBehaviorRootData_BSTObjectArenaScrapAlloc_32_Reserve(WorkItem* item, void* a2, void* a3, void* a4);
-extern "C" void BGSBehaviorRootData_ctor_BSFixedString_BSFixedString_SubgraphIdentifier_bool(void* entry, void* a2, void* a3, void* a4, bool a5);
+extern "C" void BGSBehaviorRootData_ctor_BSFixedString(void* entry, void* a2, void* a3, void* a4, bool a5);
 
-uint32_t BSTObjectArena_Add_BSFixedString_BSFixedString_SubgraphIdentifier_bool(WorkItem* item, void* a2, void* a3, void* a4, bool a5) {
+uint32_t BSTObjectArena_Add_BGSBehaviorRootData(WorkItem* item, void* a2, void* a3, void* a4, bool a5) {
     void* entry = BSTObjectArena_BGSBehaviorRootData_BSTObjectArenaScrapAlloc_32_Reserve(item, a2, a3, a4);
     if (entry) {
-        BGSBehaviorRootData_ctor_BSFixedString_BSFixedString_SubgraphIdentifier_bool(entry, a2, a3, a4, a5);
+        BGSBehaviorRootData_ctor_BSFixedString(entry, a2, a3, a4, a5);
     }
     return item->count38 - 1;
 }
-}   // namespace ns_BSTObjectArena_Add_BSFixedString_BSFixedString_SubgraphIdentifier_bool
+}   // namespace ns_BSTObjectArena_Add_BGSBehaviorRootData
 
 // @f4 0x140e88750
 namespace ns_AllocateSufficient_IKeywordFormBase_BSScrapArrayAllocator {
@@ -17040,14 +18725,14 @@ void AllocateSufficient_IKeywordFormBase_BSScrapArrayAllocator(BGSHeadPartPtrArr
 }   // namespace ns_AllocateSufficient_IKeywordFormBase_BSScrapArrayAllocator
 
 // @f4 0x140e889b0
-namespace ns_BSTArray_ConstructItems_u_int_u_int_SubgraphIdentifier_BSFixedString_bool {
+namespace ns_BSTArray_ConstructItems_SubGraphIdleRootData {
 struct SubgraphIdentifier { size_t identifier; };
 class BSFixedString;
-extern void BSFixedString_ctor_BSFixedString(BSFixedString*, const BSFixedString&) throw();
+extern void BSFixedString_ctor_2(BSFixedString*, const BSFixedString&) throw();
 class BSFixedString {
     const char* data;
 public:
-    BSFixedString(const BSFixedString& other) { BSFixedString_ctor_BSFixedString(this, other); }
+    BSFixedString(const BSFixedString& other) { BSFixedString_ctor_2(this, other); }
 };
 
 struct SubGraphIdleRootData {
@@ -17074,10 +18759,10 @@ void BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator>::ConstructItems<const
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) SubGraphIdleRootData(aP0, aP1, aP2);
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_SubgraphIdentifier_BSFixedString_bool
+}   // namespace ns_BSTArray_ConstructItems_SubGraphIdleRootData
 
 // @f4 0x140e88a80
-namespace ns_BSTObjectArena_CopyTo_BSTArray_BSClothExtraData_BSTArrayHeapAllocator {
+namespace ns_BSTObjectArena_CopyTo_BSClothExtraData {
 class BSClothExtraData;
 class ScrapHeap;
 
@@ -17189,7 +18874,7 @@ public:
     }
 
     // Copies every object of the arena into arDestArray; false when arDestArray cannot grow.
-    bool BSTObjectArena_CopyTo_BSTArray_BSClothExtraData_BSTArrayHeapAllocator(Unknown_Array& arDestArray) const;
+    bool BSTObjectArena_CopyTo_BSClothExtraData(Unknown_Array& arDestArray) const;
 
     Page* pHead;
     Page** ppTail;
@@ -17200,7 +18885,7 @@ public:
     uint32_t Size;
 };
 
-bool Unknown_Arena::BSTObjectArena_CopyTo_BSTArray_BSClothExtraData_BSTArrayHeapAllocator(Unknown_Array& arDestArray) const
+bool Unknown_Arena::BSTObjectArena_CopyTo_BSClothExtraData(Unknown_Array& arDestArray) const
 {
     bool bResult = false;
     if (arDestArray.GetSize() >= Size) {
@@ -17224,13 +18909,13 @@ bool Unknown_Arena::BSTObjectArena_CopyTo_BSTArray_BSClothExtraData_BSTArrayHeap
     }
     return bResult;
 }
-}   // namespace ns_BSTObjectArena_CopyTo_BSTArray_BSClothExtraData_BSTArrayHeapAllocator
+}   // namespace ns_BSTObjectArena_CopyTo_BSClothExtraData
 
 // @f4 0x140e88d00
-namespace ns_Find_AIProcess_MiddleHigh {
+namespace ns_Find_ActorInventoryEvent_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_AIProcess_MiddleHigh(Arr* arr, void* key, uint32_t start)
+int Find_ActorInventoryEvent_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
 {
     int result = -1;
     uint32_t count = arr->count;
@@ -17240,17 +18925,17 @@ int Find_AIProcess_MiddleHigh(Arr* arr, void* key, uint32_t start)
     }
     return result;
 }
-}   // namespace ns_Find_AIProcess_MiddleHigh
+}   // namespace ns_Find_ActorInventoryEvent_ArrayEqualFunctor
 
 // @f4 0x140e88d50
-namespace ns_Find_AIProcess_MiddleHigh_2 {
+namespace ns_Find_BSTEventSink_ActorInventoryEvent {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_AIProcess_MiddleHigh_2(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_ActorInventoryEvent(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -17260,10 +18945,10 @@ int32_t Find_AIProcess_MiddleHigh_2(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_AIProcess_MiddleHigh_2
+}   // namespace ns_Find_BSTEventSink_ActorInventoryEvent
 
 // @f4 0x140e88da0
-namespace ns_Find_AIProcess_MiddleHigh_3 {
+namespace ns_Find_BSClothExtraData {
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
 // src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct PointerBlock {
@@ -17326,10 +19011,10 @@ int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* val
     }
     return -1;
 }
-}   // namespace ns_Find_AIProcess_MiddleHigh_3
+}   // namespace ns_Find_BSClothExtraData
 
 // @f4 0x140e88ec0
-namespace ns_Find_AIProcess_MiddleHigh_4 {
+namespace ns_Find_CommandedActorData {
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindDwordKeyAt0Stride10FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -17342,7 +19027,7 @@ uint32_t FindDwordKeyAt0Stride10FromIndex(const BSTArrayHeapAllocator* entries, 
     }
     return result;
 }
-}   // namespace ns_Find_AIProcess_MiddleHigh_4
+}   // namespace ns_Find_CommandedActorData
 
 // @f4 0x140e88f10
 namespace ns_Find_CommandedActorData_BSTArrayHeapAllocator_CommandedActorData {
@@ -17361,7 +19046,7 @@ uint32_t FindDwordKeyAt0Stride10(const BSTArrayHeapAllocator* entries, const uin
 }   // namespace ns_Find_CommandedActorData_BSTArrayHeapAllocator_CommandedActorData
 
 // @f4 0x140e88f60
-namespace ns_Find_AIProcess_MiddleHigh_5 {
+namespace ns_Find_SubGraphIdleRootData {
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 
@@ -17393,36 +19078,36 @@ unsigned Find(const BSTArray<T, Allocator>& arArray, const Value& arValue,
 typedef bool RootPredicate(const SubGraphIdleRootData&, const SubgraphIdentifier&);
 template unsigned Find<SubGraphIdleRootData, RootPredicate, BSTArrayHeapAllocator, SubgraphIdentifier>(
     const BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator>&, const SubgraphIdentifier&, unsigned, RootPredicate&);
-}   // namespace ns_Find_AIProcess_MiddleHigh_5
+}   // namespace ns_Find_SubGraphIdleRootData
 
 // @f4 0x140e89020
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_026f3c46 {
 // A 40-byte array entry; its fields are not known yet.
-struct Entry_140e89020 {
+struct Entry {
     uint64_t data[5];
 };
 
 // The owner: an array of entries after an 8-byte header.
-struct Owner_140e89020 {
+struct Owner {
     void* header;
     BSTArrayHeapAllocator entries;
     BSTArrayBase entryCount;
 };
 
-int lambda_026f3c46_operator_call(void* context, Entry_140e89020* entry);
+int AIProcess_MiddleHigh_lambda_026f3c46_operator_call(void* context, Entry* entry);
 
-int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_026f3c46(Owner_140e89020* owner, void* context) {
-    Entry_140e89020* last = 0;
-    Entry_140e89020* it = 0;
+int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_026f3c46(Owner* owner, void* context) {
+    Entry* last = 0;
+    Entry* it = 0;
     if (owner->entryCount.size) {
-        it = static_cast<Entry_140e89020*>(owner->entries.data);
+        it = static_cast<Entry*>(owner->entries.data);
     }
     if (owner->entryCount.size) {
-        last = static_cast<Entry_140e89020*>(owner->entries.data) + owner->entryCount.size;
+        last = static_cast<Entry*>(owner->entries.data) + owner->entryCount.size;
     }
     int result = 1;
     for (; it != last; ++it) {
-        result = lambda_026f3c46_operator_call(context, it);
+        result = AIProcess_MiddleHigh_lambda_026f3c46_operator_call(context, it);
         if (result != 1) {
             break;
         }
@@ -17692,7 +19377,7 @@ int BSTArray_NiPointer_Actor_BSScrapArrayAllocator_ForEach_lambda_3eca36aa(PartA
 
 // @f4 0x140e89230
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_64846c0f {
-// BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_64846c0f: hands each item of an array whose object has the filter's type to lambda_de09f20b_operator_call with the filter's
+// BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_64846c0f: hands each item of an array whose object has the filter's type to AIProcess_MiddleHigh_lambda_de09f20b_operator_call with the filter's
 // target, stopping with that result when it is anything but 1 (continue); 1 otherwise. The array, its items and the
 // filter are private stand-ins; BSTArray's begin/end are written as the shared header's fields allow.
 
@@ -17710,13 +19395,13 @@ struct Item
 
 class Target;
 
-uint32_t lambda_de09f20b_operator_call(Target* target, Item* item);
+uint32_t AIProcess_MiddleHigh_lambda_de09f20b_operator_call(Target* target, Item* item);
 
 struct TypeFilter
 {
     uint32_t operator()(Item& item) const
     {
-        return item.object->type == *type ? lambda_de09f20b_operator_call(*target, &item) : 1;
+        return item.object->type == *type ? AIProcess_MiddleHigh_lambda_de09f20b_operator_call(*target, &item) : 1;
     }
 
     const uint8_t* type;
@@ -18189,7 +19874,7 @@ struct Context {
 	Handler** handler;
 };
 
-int lambda_98c64b43_operator_call(Handler* handler, Entry* entry);
+int AIProcess_MiddleHigh_lambda_98c64b43_operator_call(Handler* handler, Entry* entry);
 
 struct Entries {
 	Entry* data;
@@ -18210,7 +19895,7 @@ int Entries::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_57b7808e
 	int result = 1;
 	for (; it != last; ++it) {
 		if (it->info->kind == *ctx->kind)
-			result = lambda_98c64b43_operator_call(*ctx->handler, it);
+			result = AIProcess_MiddleHigh_lambda_98c64b43_operator_call(*ctx->handler, it);
 		else
 			result = 1;
 		if (result != 1)
@@ -18425,7 +20110,7 @@ struct Item
 };
 
 struct Context;
-int lambda_fe7b3b38_operator_call(Context* context, Item* item);
+int AIProcess_MiddleHigh_lambda_fe7b3b38_operator_call(Context* context, Item* item);
 
 struct KindVisitor
 {
@@ -18436,7 +20121,7 @@ struct KindVisitor
     {
         int result = 1;
         if (item->target->kind == *kind)
-            result = lambda_fe7b3b38_operator_call(*context, item);
+            result = AIProcess_MiddleHigh_lambda_fe7b3b38_operator_call(*context, item);
         return result;
     }
 };
@@ -18460,7 +20145,7 @@ int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e094dfab(ItemArra
     for (; it != last; ++it)
     {
         if (it->target->kind == *visit.kind)
-            result = lambda_fe7b3b38_operator_call(*visit.context, it);
+            result = AIProcess_MiddleHigh_lambda_fe7b3b38_operator_call(*visit.context, it);
         else
             result = 1;
         if (result != 1)
@@ -18473,31 +20158,31 @@ int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e094dfab(ItemArra
 // @f4 0x140e898c0
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_e232aac2 {
 // A 40-byte array entry; its fields are not known yet.
-struct Entry_140e898c0 {
+struct Entry {
     uint64_t data[5];
 };
 
 // The owner: an array of entries after an 8-byte header.
-struct Owner_140e898c0 {
+struct Owner {
     void* header;
     BSTArrayHeapAllocator entries;
     BSTArrayBase entryCount;
 };
 
-int lambda_e232aac2_operator_call(void* context, Entry_140e898c0* entry);
+int AIProcess_MiddleHigh_lambda_e232aac2_operator_call(void* context, Entry* entry);
 
-int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_e232aac2(Owner_140e898c0* owner, void* context) {
-    Entry_140e898c0* last = 0;
-    Entry_140e898c0* it = 0;
+int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_e232aac2(Owner* owner, void* context) {
+    Entry* last = 0;
+    Entry* it = 0;
     if (owner->entryCount.size) {
-        it = static_cast<Entry_140e898c0*>(owner->entries.data);
+        it = static_cast<Entry*>(owner->entries.data);
     }
     if (owner->entryCount.size) {
-        last = static_cast<Entry_140e898c0*>(owner->entries.data) + owner->entryCount.size;
+        last = static_cast<Entry*>(owner->entries.data) + owner->entryCount.size;
     }
     int result = 1;
     for (; it != last; ++it) {
-        result = lambda_e232aac2_operator_call(context, it);
+        result = AIProcess_MiddleHigh_lambda_e232aac2_operator_call(context, it);
         if (result != 1) {
             break;
         }
@@ -18656,13 +20341,13 @@ struct EntryArray
 	uint32_t size;
 };
 
-uint32_t lambda_e7e5ec99_operator_call(void* visitor, NiPointer<RefCounted> entry);
+uint32_t AIProcess_MiddleHigh_lambda_e7e5ec99_operator_call(void* visitor, NiPointer<RefCounted> entry);
 
 uint32_t BSTArray_ForEach_lambda_e7e5ec99(EntryArray* entries, void* visitor)
 {
 	uint32_t result = 1;
 	for (EntryArray::iterator it = entries->begin(), last = entries->end(); it != last; ++it) {
-		result = [&it, visitor]() { return lambda_e7e5ec99_operator_call(visitor, NiPointer<RefCounted>(*it)); }();
+		result = [&it, visitor]() { return AIProcess_MiddleHigh_lambda_e7e5ec99_operator_call(visitor, NiPointer<RefCounted>(*it)); }();
 		if (result != 1)
 			break;
 	}
@@ -18778,7 +20463,7 @@ int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_f28200fb(EntryArr
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_f28200fb
 
 // @f4 0x140e89bc0
-namespace ns_BSTArray_ForEach_BGSInventoryList_CanUnequipObjectFunctor {
+namespace ns_BSTArray_ForEach_CanUnequipObjectFunctor {
 // A 16-byte element; its fields are not used by this function.
 struct Entry {
     uint64_t field_00;
@@ -18797,7 +20482,7 @@ struct EntryArray {
 uint32_t BGSInventoryList_CanUnequipObjectFunctor_operator_call(void* context, Entry* entry);
 
 // Calls the check for each entry in order and stops at the first result other than 1.
-uint32_t BSTArray_ForEach_BGSInventoryList_CanUnequipObjectFunctor(EntryArray* entries, void* context)
+uint32_t BSTArray_ForEach_CanUnequipObjectFunctor(EntryArray* entries, void* context)
 {
     uint32_t result = 1;
     for (Entry& entry : *entries) {
@@ -18807,7 +20492,7 @@ uint32_t BSTArray_ForEach_BGSInventoryList_CanUnequipObjectFunctor(EntryArray* e
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_BGSInventoryList_CanUnequipObjectFunctor
+}   // namespace ns_BSTArray_ForEach_CanUnequipObjectFunctor
 
 // @f4 0x140e89c30
 namespace ns_BGSInventoryList_ForEach_BGSInventoryList_CanUnequipObjectFunctor {
@@ -18834,13 +20519,13 @@ struct Collection {
     void BGSInventoryList_ForEach_BGSInventoryList_CanUnequipObjectFunctor(void* argument);
 };
 // Work on the items with `argument`.
-void BSTArray_ForEach_BGSInventoryList_CanUnequipObjectFunctor(void* items, void* argument) throw();
+void BSTArray_ForEach_CanUnequipObjectFunctor(void* items, void* argument) throw();
 
-// Run BSTArray_ForEach_BGSInventoryList_CanUnequipObjectFunctor on the items under the read lock.
+// Run BSTArray_ForEach_CanUnequipObjectFunctor on the items under the read lock.
 void Collection::BGSInventoryList_ForEach_BGSInventoryList_CanUnequipObjectFunctor(void* argument)
 {
     ReadLockGuard guard(&lock);
-    BSTArray_ForEach_BGSInventoryList_CanUnequipObjectFunctor(items, argument);
+    BSTArray_ForEach_CanUnequipObjectFunctor(items, argument);
 }
 }   // namespace ns_BGSInventoryList_ForEach_BGSInventoryList_CanUnequipObjectFunctor
 
@@ -19029,9 +20714,9 @@ void Collection::BGSInventoryList_ForEach_SetAmmoItemInfoFunctor(void* argument)
 }   // namespace ns_BGSInventoryList_ForEach_SetAmmoItemInfoFunctor
 
 // @f4 0x140e89fc0
-namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_RagdollSystemUtils_ResetRagdollFunctor {
-// IAnimationGraphManagerHolder_ForEachAnimationGraph_RagdollSystemUtils_ResetRagdollFunctor: asks the object for a reference-counted result (its virtual function 4 fills a pointer); when it
-// gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_ResetRagdollFunctor, then drops the reference (deleting the result at zero).
+namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_ResetRagdollFunctor {
+// IAnimationGraphManagerHolder_ForEachAnimationGraph_ResetRagdollFunctor: asks the object for a reference-counted result (its virtual function 4 fills a pointer); when it
+// gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_ResetRagdollFunctor, then drops the reference (deleting the result at zero).
 // src: reasoned (the shape of a smart pointer local; name unknown)
 
 class Result {
@@ -19041,7 +20726,7 @@ public:
     volatile long refCount;  // 08
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_ResetRagdollFunctor(Result* a_result, void* a_arg);
+void BSAnimationGraphManager_ForEachAnimationGraph_ResetRagdollFunctor(Result* a_result, void* a_arg);
 
 class Object {
 public:
@@ -19051,26 +20736,26 @@ public:
     virtual void Unk03();
     virtual bool Unk04(Result** a_result);  // 20
 
-    void IAnimationGraphManagerHolder_ForEachAnimationGraph_RagdollSystemUtils_ResetRagdollFunctor(void* a_arg);
+    void IAnimationGraphManagerHolder_ForEachAnimationGraph_ResetRagdollFunctor(void* a_arg);
 };
 
-void Object::IAnimationGraphManagerHolder_ForEachAnimationGraph_RagdollSystemUtils_ResetRagdollFunctor(void* a_arg)
+void Object::IAnimationGraphManagerHolder_ForEachAnimationGraph_ResetRagdollFunctor(void* a_arg)
 {
     Result* result = 0;
     if (Unk04(&result)) {
-        BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_ResetRagdollFunctor(result, a_arg);
+        BSAnimationGraphManager_ForEachAnimationGraph_ResetRagdollFunctor(result, a_arg);
     }
     Result* held = result;
     if (held && _InterlockedDecrement(&held->refCount) == 0) {
         delete held;
     }
 }
-}   // namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_RagdollSystemUtils_ResetRagdollFunctor
+}   // namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_ResetRagdollFunctor
 
 // @f4 0x140e8a0f0
-namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor {
-// IAnimationGraphManagerHolder_ForEachAnimationGraph_RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor: asks the object for a reference-counted result (its virtual function 4 fills a pointer); when it
-// gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor, then drops the reference (deleting the result at zero).
+namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor {
+// IAnimationGraphManagerHolder_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor: asks the object for a reference-counted result (its virtual function 4 fills a pointer); when it
+// gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor, then drops the reference (deleting the result at zero).
 // src: reasoned (the shape of a smart pointer local; name unknown)
 
 class Result {
@@ -19080,7 +20765,7 @@ public:
     volatile long refCount;  // 08
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor(Result* a_result, void* a_arg);
+void BSAnimationGraphManager_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor(Result* a_result, void* a_arg);
 
 class Object {
 public:
@@ -19090,21 +20775,21 @@ public:
     virtual void Unk03();
     virtual bool Unk04(Result** a_result);  // 20
 
-    void IAnimationGraphManagerHolder_ForEachAnimationGraph_RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor(void* a_arg);
+    void IAnimationGraphManagerHolder_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor(void* a_arg);
 };
 
-void Object::IAnimationGraphManagerHolder_ForEachAnimationGraph_RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor(void* a_arg)
+void Object::IAnimationGraphManagerHolder_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor(void* a_arg)
 {
     Result* result = 0;
     if (Unk04(&result)) {
-        BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor(result, a_arg);
+        BSAnimationGraphManager_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor(result, a_arg);
     }
     Result* held = result;
     if (held && _InterlockedDecrement(&held->refCount) == 0) {
         delete held;
     }
 }
-}   // namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor
+}   // namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor
 
 // @f4 0x140e8a140
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_ef5c1925_lambda_44942d81 {
@@ -19665,7 +21350,7 @@ void BGSBodyPartData_ForEachPart_DamageRootNodeSetter(BGSBodyPartData* thisPtr, 
 }   // namespace ns_BGSBodyPartData_ForEachPart_DamageRootNodeSetter
 
 // @f4 0x140e8adf0
-namespace ns_IsInArray_AIProcess_MiddleHigh {
+namespace ns_IsInArray_ActorInventoryEvent_ArrayEqualFunctor {
 struct BSTEventSinkActorInventoryEvent;  // BSTEventSink<ActorInventoryEvent>
 
 // BSTArray<BSTEventSink<ActorInventoryEvent>*, BSTArrayHeapAllocator>
@@ -19689,10 +21374,10 @@ bool IsInArray(BSTEventSinkActorInventoryEventPtrArray& array, BSTEventSinkActor
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_AIProcess_MiddleHigh
+}   // namespace ns_IsInArray_ActorInventoryEvent_ArrayEqualFunctor
 
 // @f4 0x140e8ae50
-namespace ns_IsInArray_AIProcess_MiddleHigh_2 {
+namespace ns_IsInArray_BSTEventSink_ActorInventoryEvent {
 struct BSTEventSinkActorInventoryEvent;  // BSTEventSink<ActorInventoryEvent>
 
 // BSTArray<BSTEventSink<ActorInventoryEvent>*, BSTArrayHeapAllocator>
@@ -19711,21 +21396,21 @@ bool IsInArray(BSTEventSinkActorInventoryEventPtrArray& array, BSTEventSinkActor
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_AIProcess_MiddleHigh_2
+}   // namespace ns_IsInArray_BSTEventSink_ActorInventoryEvent
 
 // @f4 0x140e8aeb0
-namespace ns_IsInArray_AIProcess_MiddleHigh_3 {
+namespace ns_IsInArray_TESObjectREFR_BSScrapArrayAllocator {
 // A holder with a pointer array at +0x08 (BSTArray<T*> layout).
 struct PointerArrayHolder {
     void* header;
     BSTArrayHeapAllocator items;
     BSTArrayBase count;
 
-    bool IsInArray_AIProcess_MiddleHigh(void* const& item);
+    bool IsInArray_TESObjectREFR_BSScrapArrayAllocator(void* const& item);
 };
 
 // src: reasoned name (linear search of the pointer array, true when found)
-bool PointerArrayHolder::IsInArray_AIProcess_MiddleHigh(void* const& item)
+bool PointerArrayHolder::IsInArray_TESObjectREFR_BSScrapArrayAllocator(void* const& item)
 {
     uint32_t size = count.size;
     int32_t index = -1;
@@ -19736,7 +21421,7 @@ bool PointerArrayHolder::IsInArray_AIProcess_MiddleHigh(void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_AIProcess_MiddleHigh_3
+}   // namespace ns_IsInArray_TESObjectREFR_BSScrapArrayAllocator
 
 // @f4 0x140e8af10
 namespace ns_IsInArray_TESObjectREFR_BSScrapArrayAllocator_TESObjectREFR {
@@ -19762,619 +21447,3 @@ bool PointerArrayHolder::IsInArray_TESObjectREFR_BSScrapArrayAllocator_TESObject
     return index != -1;
 }
 }   // namespace ns_IsInArray_TESObjectREFR_BSScrapArrayAllocator_TESObjectREFR
-
-// @f4 0x140e8af70
-namespace ns_IsInObjectArena_AIProcess_MiddleHigh {
-// Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
-// src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
-struct PointerBlock {
-    void* items[32];
-    PointerBlock* next;
-};
-
-struct SegmentIterator {
-    void** current;
-    PointerBlock* block;
-
-    SegmentIterator(void** position, PointerBlock* owner) : current(position), block(owner) {}
-    SegmentIterator(const SegmentIterator& other) : current(other.current), block(other.block) {}
-};
-
-struct SegmentedPointerArray {
-    void* unk00;
-    PointerBlock* readBlock;
-    void* unk10;
-    PointerBlock* lastBlock;
-    void* unk20;
-    void** writeCursor;
-    void** readCursor;
-
-    inline void** Normalize(void** position) const
-    {
-        PointerBlock* block = lastBlock;
-        if (block && position >= block->items + 32) {
-            if (block->next)
-                position = (void**)block->next;
-        }
-        return position;
-    }
-
-    inline SegmentIterator Begin() const
-    {
-        return readCursor == writeCursor ? SegmentIterator(Normalize(writeCursor), 0)
-                                         : SegmentIterator(readBlock ? readCursor : 0, readBlock);
-    }
-};
-
-// src: reasoned name (true when an element equal to *value is in the array)
-bool SegmentedPointerArray_Contains(SegmentedPointerArray* array, void* const* value)
-{
-    SegmentIterator it = array->Begin();
-    void** end = array->Normalize(array->writeCursor);
-    void** current = it.current;
-    PointerBlock* block = it.block;
-    while (current != end) {
-        if (*current == *value)
-            return true;
-        ++current;
-        if (current >= block->items + 32) {
-            block = block->next;
-            if (block)
-                current = (void**)block;
-        }
-    }
-    return false;
-}
-}   // namespace ns_IsInObjectArena_AIProcess_MiddleHigh
-
-// @f4 0x140e8b050
-namespace ns_BGSLoadGameBuffer_LoadFormID_TESAmmo {
-// src: RTTI
-class TESAmmo : public TESForm {
-};
-
-struct Reader;
-bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
-TESForm* TESForm_GetFormByNumericID(uint32_t formID);
-
-// Reads a form id and resolves it to a TESAmmo; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_TESAmmo(Reader* reader, TESAmmo** out)
-{
-    uint32_t formID = 0;
-    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
-    *out = dynamic_cast<TESAmmo*>(TESForm_GetFormByNumericID(formID));
-    return result;
-}
-}   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESAmmo
-
-// @f4 0x140e8b0b0
-namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_6edc2712 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
-struct TraversalVisitor;
-
-int lambda_6edc2712_operator_call(TraversalVisitor* visitor, TraversalNode* node);
-
-// Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_lambda_6edc2712(TraversalNode* node, TraversalVisitor* visitor)
-{
-    unsigned int index = 0;
-    int result = 0;
-    if (node) {
-        result = lambda_6edc2712_operator_call(visitor, node);
-        if (result == 2) {
-            result = 0;
-        } else {
-            TraversalChildren* group = node->GetChildren();
-            if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_6edc2712(child, visitor);
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_6edc2712
-
-// @f4 0x140e8b180
-namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_c0f2f1cc {
-class NiNode;
-class NiExtraData;
-class NiTimeController;
-class NiCollisionObject;
-class BSClothExtraData;
-struct NiRTTI;
-
-// src: RTTI and PC_PDB_2019 member names
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual const NiRTTI* GetStreamableRTTI() const;
-    virtual NiNode* IsNode();
-};
-
-// src: PC_PDB_2019 GetExtraData declaration and reasoned layout
-class NiObjectNET : public NiObject
-{
-public:
-    NiExtraData* GetExtraData(const BSFixedString& name) const;
-
-    BSFixedString m_kName;
-    NiTimeController* m_spControllers;
-    NiExtraData** m_ppkExtraData;
-};
-
-// src: Gamebryo transform and bound layouts
-struct NiTransform
-{
-    float m_kRotate[3][4];
-    NiPoint3 m_kTranslate;
-    float m_fScale;
-};
-
-struct NiBound
-{
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
-
-// src: PC_PDB_2019 NiAVObject layout
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiCollisionObject* m_spCollisionObject;
-    uint64_t m_uFlags;
-    uint64_t uiUserData;
-    float fFadeAmount;
-    uint8_t eMultType;
-    uint8_t cMeshLODFadingLevel;
-    uint8_t ucCurrentMeshLODLevel;
-    uint8_t ucPreviousMeshLODLevel;
-};
-
-// src: Gamebryo NiTArray layout and NiNode child storage
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-
-    T* m_pBase;
-    uint16_t m_usMaxSize;
-    uint16_t m_usSize;
-    uint16_t m_usEffectiveSize;
-    uint16_t m_usGrowBy;
-};
-
-class NiNode : public NiAVObject
-{
-public:
-    NiTObjectArray<NiAVObject*> m_kChildren;
-};
-
-// src: PC_PDB_2019 Reserve declaration and BSTObjectArena Add symbols
-struct BSTObjectArenaScrapAlloc;
-
-template <class T, class Allocator, unsigned int BlockSize>
-class BSTObjectArena
-{
-public:
-    void Add(const T& item)
-    {
-        if (void* storage = Reserve()) {
-            new (storage) T(item);
-        }
-    }
-
-private:
-    void* Reserve();
-};
-
-extern const BSFixedString BSClothExtraData_ExtraDataStr;
-
-namespace BSVisit
-{
-    // src: PC_PDB_2019 traversal declaration and reasoned control names
-    enum BSVisitControl
-    {
-        Continue,
-        Stop
-    };
-
-    // src: reasoned name for the visitor that collects cloth extra data
-    struct CollectClothExtraData
-    {
-        const void* context;
-        BSTObjectArena<BSClothExtraData*, BSTObjectArenaScrapAlloc, 32>& clothData;
-
-        BSVisitControl operator()(NiAVObject* object) const
-        {
-            BSClothExtraData* extraData = reinterpret_cast<BSClothExtraData*>(object->GetExtraData(BSClothExtraData_ExtraDataStr));
-            if (extraData) {
-                clothData.Add(extraData);
-            }
-            return Continue;
-        }
-    };
-
-    // src: PC_PDB_2019 0x140e8b180
-    template <class Visitor>
-    BSVisitControl TraverseScenegraphAVObjects(NiAVObject* apAVObject, const Visitor& visitor)
-    {
-        BSVisitControl result = Continue;
-        if (apAVObject) {
-            result = visitor(apAVObject);
-            if (result == Continue) {
-                if (NiNode* node = apAVObject->IsNode()) {
-                    const unsigned int childCount = node->m_kChildren.m_usSize;
-                    for (unsigned int child = 0; child < childCount; ++child) {
-                        if (result == Stop) {
-                            break;
-                        }
-                        NiAVObject* childObject = node->m_kChildren.m_pBase[child];
-                        result = TraverseScenegraphAVObjects(childObject, visitor);
-                    }
-                }
-            }
-        }
-        return result;
-    }
-
-    template BSVisitControl TraverseScenegraphAVObjects(NiAVObject*, const CollectClothExtraData&);
-}
-}   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_c0f2f1cc
-
-// @f4 0x140e8b240
-namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_2811bfb7 {
-struct Node;
-struct Context;
-
-struct NodeVtable {
-    void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
-    void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
-};
-
-struct Node {
-    NodeVtable* vtable;
-    char pad_08[0xf8];
-    Node* child;
-    char pad_108[0x20];
-    Node** items;
-    char pad_130[2];
-    unsigned short itemCount;
-};
-
-int lambda_2811bfb7_operator_call(Context* context, Node* node);
-
-// Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_2811bfb7(Node* node, Context* context)
-{
-    unsigned int index = 0;
-    int result = 0;
-    if (node) {
-        Node* child = node->child;
-        if (child && child->vtable->queryChild(child)) {
-            result = lambda_2811bfb7_operator_call(context, child);
-        }
-        if (result == 2) {
-            result = 0;
-        } else {
-            Node* owner = node->vtable->getOwner(node);
-            if (owner) {
-                unsigned int count = owner->itemCount;
-                for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_2811bfb7(item, context);
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_2811bfb7
-
-// @f4 0x140e8b320
-namespace ns_hkArrayUtil_construct_hknpMotionCinfo {
-// Resets the record.  src: reasoned name
-extern "C" void hknpMotionCinfo_ctor_void(void* aRecord);
-
-// The record, 0x70 bytes.  src: reasoned name
-struct Record
-{
-    char m_auData[0x70];
-};
-
-// Resets a run of records.
-// src: reasoned name
-void hkArrayUtil_construct_hknpMotionCinfo(Record* record, int count)
-{
-    for (int i = 0; i < count; ++i)
-    {
-        if (record != NULL)
-            hknpMotionCinfo_ctor_void(record);
-        record = (Record*)((char*)record + 0x70);
-    }
-}
-}   // namespace ns_hkArrayUtil_construct_hknpMotionCinfo
-
-// @f4 0x140e8b360
-namespace ns_BSBitField_BSBitFieldHeapAllocator_ctor_u_int_bool {
-struct BitArray {
-    void* data;
-    void* unk08;
-    uint32_t capacity;
-};
-
-void BSBitFieldHeapAllocator_Allocate(BitArray* array);
-
-BitArray* BSBitField_BSBitFieldHeapAllocator_ctor_u_int_bool(BitArray* array, uint32_t bitCount, uint8_t fill)
-{
-    uint32_t words = (bitCount + 0x1f) >> 5;
-    array->data = 0;
-    array->unk08 = 0;
-    array->capacity = words;
-
-    if (words > 1)
-    {
-        BSBitFieldHeapAllocator_Allocate(array);
-        array->unk08 = array->data;
-    }
-
-    uint32_t capacity = array->capacity;
-    int fillValue = fill ? -1 : 0;
-    if (capacity > 1)
-    {
-        memset(array->unk08, fillValue, (size_t)capacity << 2);
-    }
-    else
-    {
-        *reinterpret_cast<int*>(&array->unk08) = fillValue;
-    }
-
-    return array;
-}
-}   // namespace ns_BSBitField_BSBitFieldHeapAllocator_ctor_u_int_bool
-
-// @f4 0x140e8b3e0
-namespace ns_BSTArray_BSTEventSink_ActorInventoryEvent_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_ActorInventoryEvent_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ActorInventoryEvent_BSTArrayHeapAllocator_ctor
-
-// @f4 0x140e8b400
-namespace ns_BSTArray_BSClothExtraData_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSClothExtraData_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSClothExtraData_BSTArrayHeapAllocator_ctor
-
-// @f4 0x140e8b420
-namespace ns_BSTArray_ctor_AIProcess_MiddleHigh {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_AIProcess_MiddleHigh(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_AIProcess_MiddleHigh
-
-// @f4 0x140e8b440
-namespace ns_BSTArray_CommandedActorData_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_CommandedActorData_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_CommandedActorData_BSTArrayHeapAllocator_ctor
-
-// @f4 0x140e8b460
-namespace ns_BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_ctor
-
-// @f4 0x140e8b480
-namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_EquippedItem_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ctor
-
-// @f4 0x140e8b540
-namespace ns_BSTEventSource_ActorInventoryEvent_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct LockedLists140E8B540 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
-
-    LockedLists140E8B540();
-};
-
-// Starts unlocked with empty lists.
-LockedLists140E8B540::LockedLists140E8B540() : flag(false)
-{
-}
-}   // namespace ns_BSTEventSource_ActorInventoryEvent_ctor
-
-// @f4 0x140e8b5b0
-namespace ns_BSTObjectArena_BSClothExtraData_BSTObjectArenaScrapAlloc_32_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_BSClothExtraData_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_BSClothExtraData_BSTObjectArenaScrapAlloc_32_ctor
-
-// @f4 0x140e8b5f0
-namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_ctor
-
-// @f4 0x140e8b630
-namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_ctor

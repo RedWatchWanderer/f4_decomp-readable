@@ -1,6 +1,11 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <math.h>
+#include "NiPoint3.h"
+#include "SCRIPT_PARAMETER.h"
+#include "ScriptLocals.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1404f0f90
 namespace ns_Script_SetActorValueFunction {
@@ -60,7 +65,7 @@ public:
     void PrintLine(const char* format, ...);    // prints a line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;                   // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
@@ -78,7 +83,7 @@ bool Cmd_SetValue_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptD
     if (thisObj && info) {
         if (info->IsEnumeration() && (value != (float)(int)value || value >= (float)info->m_numEnumValues)) {
             if (Script_m_bSystemOutput) {
-                ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_54;
+                ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                 log->PrintLine("%s - attempt made to set illegal value (%.2f).", info->GetFormEditorID(), value);
             }
             return true;
@@ -276,7 +281,7 @@ public:
     void PrintLine(const char* format, ...);    // prints a line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;                   // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: AddFlames)
@@ -298,7 +303,7 @@ bool Cmd_AddFlames_Execute(const SCRIPT_PARAMETER* paramInfo, const char* script
             node->NiAVObject_Update(data);
         }
         if (Script_m_bSystemOutput)
-            BSTSingletonSDMBase_pinstanceS_54->PrintLine("AddFlames >> %0.2f", result);
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("AddFlames >> %0.2f", result);
     }
     return true;
 }
@@ -314,7 +319,7 @@ class ScriptLocals;
 // stand-in: what a condition function is evaluated on
 struct ConditionCheckParams {
     void ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subject);     // the constructor: subject reference, no target
-    void ConditionCheckParams_ctor_void();                           // the constructor: no subject or target
+    void ConditionCheckParams_ctor_TESCondition();                           // the constructor: no subject or target
 
     uint8_t data[0x70];
 };
@@ -329,7 +334,7 @@ public:
     void PrintLine(const char* format, ...);    // prints a line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;                   // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: GetIgnoreFriendlyHits)
@@ -340,7 +345,7 @@ bool Cmd_GetIgnoreFriendlyHits_Execute(const SCRIPT_PARAMETER* paramInfo, const 
     params.ConditionCheckParams_ctor_TESObjectREFR(thisObj);
     const bool ok = Script_GetIgnoreFriendlyHitsConditionFunction(params, 0, 0, result);
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("%s", result != 0.0f ? "Actor ignores friendly hits" : "Actor counts friendly hits");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%s", result != 0.0f ? "Actor ignores friendly hits" : "Actor counts friendly hits");
     return ok;
 }
 }   // namespace ns_Script_GetIgnoreFriendlyHitsFunction
@@ -663,7 +668,7 @@ public:
     void PrintLine(const char* format, ...);    // prints a line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;                   // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: SetActorRefraction)
@@ -696,7 +701,7 @@ bool Cmd_SetActorRefraction_Execute(const SCRIPT_PARAMETER* paramInfo, const cha
             actor->vf7d8();
         }
         if (Script_m_bSystemOutput) {
-            ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_54;
+            ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             log->PrintLine("%s refraction has been set to %f", thisObj->GetBaseFullName(), refraction);
         }
     }
@@ -724,7 +729,7 @@ public:
     void PrintLine(const char* format, ...);    // prints a line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;                   // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
@@ -745,12 +750,186 @@ bool Cmd_GetLeveledEncounterValue_Execute(const SCRIPT_PARAMETER* paramInfo, con
             if (result < 1.0f)
                 result = 1.0f;
             if (Script_m_bSystemOutput)
-                BSTSingletonSDMBase_pinstanceS_54->PrintLine("GetLeveledEncounterValue >> %0.2f", result);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("GetLeveledEncounterValue >> %0.2f", result);
         }
     }
     return parsed;
 }
 }   // namespace ns_Script_GetLeveledEncounterValueFunction
+
+// @f4 0x14050b6b0
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_Script_ApplyHavokImpulse {
+#define NIPOINT3_SPECIAL_MEMBERS
+
+extern unsigned tls_index;                              // _tls_index
+extern "C" __declspec(thread) unsigned char bhkAutoWorldMark_UseEmptyMarks;  // per-thread physics world lock state
+
+extern const float real_3f800000;   // 1.0f
+extern const float real_358637bd;   // 1e-06f, the unitize tolerance
+extern const float NiPoint3_ZERO;   // NiPoint3::ZERO.x
+extern const float NiPoint3_ZERO_y;   // NiPoint3::ZERO.y
+extern const float NiPoint3_ZERO_z;   // NiPoint3::ZERO.z
+
+class hknpBSWorld;
+class NiAVObject;
+
+// The physics world a cell keeps for its collision.  src: PDB 1.10.155
+struct bhkWorld
+{
+    unsigned char pad00[0x60];
+    hknpBSWorld* pWorldNP;   // 0x60
+};
+
+extern "C" bhkWorld* TESObjectCELL_GetbhkWorld(TESObjectCELL* apCell);   // TESObjectCELL::GetbhkWorld
+extern "C" void hknpBSWorld_markForWrite(hknpBSWorld* apWorld);         // hknpBSWorld::markForWrite
+extern "C" void hknpBSWorld_unmarkForWrite(hknpBSWorld* apWorld);         // hknpBSWorld::unmarkForWrite
+extern "C" void hknpBSWorld_unmarkForRead(hknpBSWorld* apWorld);         // hknpBSWorld::unmarkForRead
+
+extern "C" bool Script_ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
+                              unsigned int* auiOffset, void* apRefObject, void* apContainer, void* apScript,
+                              void* apScriptLocals, float* afImpulseMag, float* afx, float* afy, float* afz);
+
+// The lock the impulse holds on the physics world while it is being pushed.  src: PDB 1.10.155
+class hknpBSWorldLock
+{
+public:
+    enum LockType
+    {
+        kRead = 0,
+        kWrite = 1,
+        kNone = 2
+    };
+
+    hknpBSWorldLock(hknpBSWorld* apWorld, LockType aeType) : m_pWorld(apWorld), m_eType(aeType)
+    {
+        if (bhkAutoWorldMark_UseEmptyMarks == 0)
+        {
+            if (m_pWorld != nullptr)
+            {
+                if (m_eType == kRead)
+                    hknpBSWorld_unmarkForRead(m_pWorld);
+                else
+                    hknpBSWorld_markForWrite(m_pWorld);
+            }
+        }
+        else
+        {
+            m_pWorld = nullptr;
+            m_eType = kNone;
+        }
+    }
+
+    void UnlockRead() { hknpBSWorld_unmarkForRead(m_pWorld); }
+    void UnlockWrite() { hknpBSWorld_unmarkForWrite(m_pWorld); }
+    void Unlock()
+    {
+        if (m_eType == kRead) UnlockRead(); else UnlockWrite();
+    }
+    ~hknpBSWorldLock()
+    {
+        if (m_pWorld != nullptr)
+        {
+            if (m_eType == kRead)
+                hknpBSWorld_unmarkForRead(m_pWorld);
+            else
+                hknpBSWorld_unmarkForWrite(m_pWorld);
+        }
+    }
+
+    hknpBSWorld* m_pWorld;   // 0x00
+    LockType m_eType;        // 0x08
+};
+
+// What the traversal applies to every collision object of the reference.
+struct ApplyImpulseVisitor
+{
+    ApplyImpulseVisitor(float afX, float afY, float afZ, float afMagnitude, hknpBSWorld* apWorld)
+        : m_kDirection(afX, afY, afZ), m_fMagnitude(afMagnitude), m_pWorld(apWorld) {}
+
+    NiPoint3 m_kDirection;   // 0x00
+    float m_fMagnitude;      // 0x0c
+    hknpBSWorld* m_pWorld;   // 0x10
+};
+
+extern "C" void BSVisit_TraverseScenegraphNPCollision_lambda_059e7a10(NiAVObject* apObject, const ApplyImpulseVisitor& arVisitor);
+
+typedef NiAVObject* (__fastcall* Get3DFn)(void* pObject);
+
+class Script
+{
+public:
+    static bool ApplyHavokImpulse(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
+                                  TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
+                                  ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// Pushes the collision of the reference along the direction the parameters give.
+// src: PC_PDB_2019 0x14050b6b0
+bool Script::ApplyHavokImpulse(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
+                               TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
+                               ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+{
+    float fimpulseMag = 0.0f;
+    float fx = 0.0f;
+    float fy = 0.0f;
+    float fz = 0.0f;
+
+    if (Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript,
+                      apScriptLocals, &fimpulseMag, &fx, &fy, &fz))
+    {
+        NiAVObject* pObject3D = ((Get3DFn)(*(void***)apRefObject)[0x460 / 8])(apRefObject);
+        if (pObject3D != nullptr && (fx != NiPoint3_ZERO || fy != NiPoint3_ZERO_y || fz != NiPoint3_ZERO_z))
+        {
+        NiPoint3 kDirection(fx, fy, fz);
+        float fLength = sqrtf(kDirection.x * kDirection.x + kDirection.y * kDirection.y + kDirection.z * kDirection.z);
+        if (fLength > real_358637bd)
+        {
+            float fRecip = real_3f800000 / fLength;
+            kDirection.x *= fRecip;
+            kDirection.y *= fRecip;
+            kDirection.z *= fRecip;
+        }
+        else
+        {
+            kDirection.x = 0.0f;
+            kDirection.y = 0.0f;
+            kDirection.z = 0.0f;
+        }
+
+        TESObjectCELL* pParentCell = apRefObject->pParentCell;
+        hknpBSWorld* pWorldNP = pParentCell != nullptr ? TESObjectCELL_GetbhkWorld(pParentCell)->pWorldNP : nullptr;
+        hknpBSWorld* pLockWorld = pWorldNP;
+        hknpBSWorldLock::LockType eType = hknpBSWorldLock::kWrite;
+        if (bhkAutoWorldMark_UseEmptyMarks == 0)
+        {
+            if (pLockWorld != nullptr)
+                hknpBSWorld_markForWrite(pLockWorld);
+        }
+        else
+        {
+            pLockWorld = nullptr;
+            eType = hknpBSWorldLock::kNone;
+        }
+        BSVisit_TraverseScenegraphNPCollision_lambda_059e7a10(pObject3D, ApplyImpulseVisitor(kDirection.x, kDirection.y, kDirection.z, fimpulseMag, pWorldNP));
+        if (pLockWorld != nullptr)
+        {
+            if (eType == hknpBSWorldLock::kRead)
+            {
+                hknpBSWorld_unmarkForRead(pLockWorld);
+                return true;
+            }
+            hknpBSWorld_unmarkForWrite(pLockWorld);
+            return true;
+        }
+        return true;
+        }
+        return true;
+    }
+    return false;
+}
+}   // namespace ns_Script_ApplyHavokImpulse
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x14050d530
 namespace ns_Script_IsSmallBumpFunction {
@@ -785,7 +964,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // The IsSmallBump condition, evaluated into result.
@@ -806,7 +985,7 @@ bool Cmd_IsSmallBump_Execute(const SCRIPT_PARAMETER* parameters, const char* com
         if (result == 0.0f) {
             answer = "False";
         }
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("Small Bump is: %s", answer);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Small Bump is: %s", answer);
     }
     return evaluated;
 }
@@ -845,7 +1024,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // The IsRotating condition, evaluated into result.
@@ -866,7 +1045,7 @@ bool Cmd_IsRotating_Execute(const SCRIPT_PARAMETER* parameters, const char* comp
         if (result == 0.0f) {
             answer = "False";
         }
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("The actor is rotating: %s", answer);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("The actor is rotating: %s", answer);
     }
     return evaluated;
 }
@@ -905,7 +1084,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
 // The IsInWater condition: 1.0 when the subject is in water.
 bool Script_IsInWaterConditionFunction(ConditionCheckParams& params, void* param1, void* param2, float& result);
@@ -924,7 +1103,7 @@ bool Cmd_IsInWater_Execute(const SCRIPT_PARAMETER* parameters, const char* compi
     if (result != 0.0f) {
         answer = "true";
     }
-    BSTSingletonSDMBase_pinstanceS_54->PrintLine("IsInWater: %s", answer);
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsInWater: %s", answer);
     return evaluated;
 }
 }   // namespace ns_Script_IsInWaterFunction
@@ -962,7 +1141,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
 // The IsUnderWater condition: 1.0 when the subject is under water.
 bool Script_IsUnderWaterConditionFunction(ConditionCheckParams& params, void* param1, void* param2, float& result);
@@ -981,7 +1160,7 @@ bool Cmd_IsUnderWater_Execute(const SCRIPT_PARAMETER* parameters, const char* co
     if (result != 0.0f) {
         answer = "true";
     }
-    BSTSingletonSDMBase_pinstanceS_54->PrintLine("IsUnderWater: %s", answer);
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsUnderWater: %s", answer);
     return evaluated;
 }
 }   // namespace ns_Script_IsUnderWaterFunction
@@ -1200,7 +1379,7 @@ public:
 };
 
 // Sets the result to one when the form has the action flag in the script locals.
-struct CheckFlagFunctor_140514ac0
+struct LocalCheckFlagFunctor
 {
     void* pScript;          // 0x00
     ScriptLocals* pLocals;  // 0x08
@@ -1219,7 +1398,7 @@ struct CheckFlagFunctor_140514ac0
 };
 
 // A form holding a list of other forms.
-class BGSListForm_140514ac0
+class LocalBGSListForm
 {
 public:
     uint8_t pad00[0x20];
@@ -1247,10 +1426,10 @@ public:
     }
     Iter end() { return Iter(!uiSize ? 0 : pForms + uiSize); }
 
-    void BGSListForm_ForEachInList_CheckFlagFunctor(CheckFlagFunctor_140514ac0& arFunc);
+    void BGSListForm_ForEachInList_CheckFlagFunctor(LocalCheckFlagFunctor& arFunc);
 };
 
-void BGSListForm_140514ac0::BGSListForm_ForEachInList_CheckFlagFunctor(CheckFlagFunctor_140514ac0& arFunc)
+void LocalBGSListForm::BGSListForm_ForEachInList_CheckFlagFunctor(LocalCheckFlagFunctor& arFunc)
 {
     Iter kIter = begin();
     Iter kEnd = end();

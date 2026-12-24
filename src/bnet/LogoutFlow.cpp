@@ -14,11 +14,11 @@ namespace ns_bnet_LogoutFlow_ctor {
 // src: reasoned — bnet::LogoutFlow constructor.
 extern "C" void bnet_Composite_bnet_ta_NonThreadSafe_ctor(void* p) throw(...);
 extern "C" long _InterlockedExchange(volatile long* target, long value);
-extern "C" char bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable[];
-extern "C" char bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_2[];
+extern "C" char bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_Job[];
+extern "C" char bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_IJobCollection[];
+extern "C" char bnet_LogoutFlow_vftable_Job[];
+extern "C" char bnet_LogoutFlow_vftable_IJobCollection[];
 extern "C" char bnet_LogoutFlow_vftable[];
-extern "C" char bnet_LogoutFlow_vftable_2[];
-extern "C" char bnet_LogoutFlow_vftable_3[];
 typedef void (*Fn20)(void* self, void* out);
 
 namespace bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_ctor { struct Obj { Obj() throw(...); ~Obj(); }; }
@@ -30,8 +30,8 @@ struct Base {
     char pad20[0x100];
     Base() {
         bnet_Composite_bnet_ta_NonThreadSafe_ctor(this);
-        vptr_job = bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable;
-        vptr_collection = bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_2;
+        vptr_job = bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_Job;
+        vptr_collection = bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_IJobCollection;
     }
     ~Base();
 };
@@ -50,9 +50,9 @@ struct LogoutFlow : Base {
 
 LogoutFlow::LogoutFlow(void* arg2, void** arg3) : m_obs()
 {
-    vptr_job = bnet_LogoutFlow_vftable;
-    vptr_collection = bnet_LogoutFlow_vftable_2;
-    *(void**)&m_obs = bnet_LogoutFlow_vftable_3;
+    vptr_job = bnet_LogoutFlow_vftable_Job;
+    vptr_collection = bnet_LogoutFlow_vftable_IJobCollection;
+    *(void**)&m_obs = bnet_LogoutFlow_vftable;
     void** vtable = *(void***)arg3;
     ((Fn20)vtable[4])(arg3, &result_148);
     src_158 = *(void**)arg2;
@@ -65,7 +65,7 @@ LogoutFlow::LogoutFlow(void* arg2, void** arg3) : m_obs()
 }   // namespace ns_bnet_LogoutFlow_ctor
 
 // @f4 0x142614ae0
-namespace ns_bnet_LogoutFlow_ctor_2 {
+namespace ns_bnet_LogoutFlow_ctor_User {
 namespace bnet {
 
 enum BNetError { BNET_OK = 0 };
@@ -212,7 +212,7 @@ LogoutFlow::LogoutFlow(void* a, void* b, void* c, void** apValue, JobOwner* apOw
 }
 
 }
-}   // namespace ns_bnet_LogoutFlow_ctor_2
+}   // namespace ns_bnet_LogoutFlow_ctor_User
 
 // @f4 0x142614c30
 namespace ns_bnet_LogoutFlow_dtor {
@@ -356,7 +356,7 @@ struct LogoutHandler {
 };
 
 extern "C" void bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_DoPump(void* self);
-LogoutGuard bnet_impl_UniquePtrFactory_StaticCast_6(LogoutResult** ppResult);
+LogoutGuard bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(LogoutResult** ppResult);
 
 class LogoutFlow {
 public:
@@ -390,7 +390,7 @@ void LogoutFlow::Update() {
             m_logoutResult->m_status = 0x3000000000008ULL;
         }
         m_result = m_logoutResult->GetResult();
-        Dispatch(bnet_impl_UniquePtrFactory_StaticCast_6(&m_logoutResult));
+        Dispatch(bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(&m_logoutResult));
     }
 }
 

@@ -93,7 +93,6 @@ bool NiAlphaAccumulator_IsEqual()
 
 // @f4 0x141bcf900
 namespace ns_NiAlphaAccumulator_CreateObject {
-struct MemoryManager;
 struct AlphaAccumulatorDispatch;
 
 struct NiAlphaAccumulator {
@@ -104,7 +103,7 @@ struct NiAlphaAccumulator {
     bool interfaceSorting;
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern const AlphaAccumulatorDispatch NiAlphaAccumulator_vftable;
@@ -118,13 +117,13 @@ struct AllocationContext {
 
     void Enter(int32_t tag)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = tag;
+        previous = etMemContextS;
+        etMemContextS = tag;
     }
 
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -229,7 +228,6 @@ void CreateNS_NiAlphaAccumulator_Create(void)
 // @f4 0x141bcfa50
 namespace ns_NiAlphaAccumulator_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);

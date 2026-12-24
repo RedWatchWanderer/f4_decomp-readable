@@ -4,9 +4,9 @@
 #include <vector>
 #include <string.h>
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
-void fr2Assert_char_int(const char* __restrict file, int line);
+void fr2Assert(const char* __restrict file, int line);
 
 inline void operator delete(void* memory)
 {
@@ -18,12 +18,12 @@ struct FR2AllocTagScope {
     unsigned int prev;
     FR2AllocTagScope(unsigned int tag)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = tag;
+        prev = etMemContextS;
+        etMemContextS = tag;
     }
     ~FR2AllocTagScope()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -63,7 +63,7 @@ template <class T>
 FR2MatrixVTC<T> FR2MatrixVTC<T>::operator*(const FR2MatrixVTC<T>& m) const
 {
     if (numCols != m.numRows)
-        fr2Assert_char_int("g:\\_f4\\code\\gamesln\\facegen\\matrixVT.hpp", 0x11a);
+        fr2Assert("g:\\_f4\\code\\gamesln\\facegen\\matrixVT.hpp", 0x11a);
     FR2MatrixVTC<T> newMat(numRows, m.numCols);
     for (unsigned int ii = 0; ii < numRows; ++ii) {
         for (unsigned int jj = 0; jj < m.numCols; ++jj) {

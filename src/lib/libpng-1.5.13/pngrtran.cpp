@@ -4,7 +4,7 @@
 
 // @f4 0x14245fea0
 namespace ns_png_set_background_fixed {
-extern "C" void png_warning_2(void* self, const void* data);
+extern "C" void png_warning(void* self, const void* data);
 
 // Data copied into the record when it is activated.
 struct F4Source {
@@ -12,7 +12,7 @@ struct F4Source {
     uint16_t tail;
 };
 
-extern const F4Source string_2662;
+extern const F4Source str_Application_must_supply_a_known_backgrou;
 
 struct F4Record {
     uint64_t unk000;
@@ -112,7 +112,7 @@ void png_set_background_fixed(F4Record* self, const F4Source* source, uint32_t k
     if (!self)
         return;
     if (!kind) {
-        png_warning_2(self, &string_2662);
+        png_warning(self, &str_Application_must_supply_a_known_backgrou);
         return;
     }
     uint32_t flags = self->flags15c;
@@ -134,12 +134,12 @@ void png_set_background_fixed(F4Record* self, const F4Source* source, uint32_t k
 namespace ns_png_set_background {
 struct Tag {};
 
-int png_fixed_2(void*, double, const char*, int);
+int png_fixed(void*, double, const char*, int);
 void png_set_background_fixed(void*, void*, int, int, int);
 
-void png_set_background_2(void* apArg1, void* apArg2, int apArg3, int apArg4, double apArg5, Tag)
+void png_set_background(void* apArg1, void* apArg2, int apArg3, int apArg4, double apArg5, Tag)
 {
-    png_set_background_fixed(apArg1, apArg2, apArg3, apArg4, png_fixed_2(apArg1, apArg5, "png_set_background", apArg4));
+    png_set_background_fixed(apArg1, apArg2, apArg3, apArg4, png_fixed(apArg1, apArg5, "png_set_background", apArg4));
 }
 }   // namespace ns_png_set_background
 
@@ -157,14 +157,14 @@ void SetOptionalObjectFlag26(void* object) {
 
 // @f4 0x14245ffb0
 namespace ns_png_set_strip_16 {
-struct png_set_strip_16_2_Object
+struct png_set_strip_16_Object
 {
     uint8_t  unk000[0x15c];
     uint32_t flags; // 0x15c
 };
 
 // Reasoned: sets flag 0x400 on the object, if there is one.
-void png_set_strip_16_2(png_set_strip_16_2_Object* object)
+void png_set_strip_16(png_set_strip_16_Object* object)
 {
     if (object)
         object->flags |= 0x400;
@@ -173,14 +173,14 @@ void png_set_strip_16_2(png_set_strip_16_2_Object* object)
 
 // @f4 0x14245ffd0
 namespace ns_png_set_strip_alpha {
-struct png_set_strip_alpha_2_Object
+struct png_set_strip_alpha_Object
 {
     uint8_t  unk000[0x15c];
     uint32_t flags; // 0x15c
 };
 
 // Reasoned: sets flag 0x40000 on the object, if there is one.
-void png_set_strip_alpha_2(png_set_strip_alpha_2_Object* object)
+void png_set_strip_alpha(png_set_strip_alpha_Object* object)
 {
     if (object)
         object->flags |= 0x40000;
@@ -189,7 +189,7 @@ void png_set_strip_alpha_2(png_set_strip_alpha_2_Object* object)
 
 // @f4 0x14245fff0
 namespace ns_translate_gamma_flags {
-extern "C" uint32_t translate_gamma_flags_2(void* self, uint32_t value, uint32_t flag)
+extern "C" uint32_t translate_gamma_flags(void* self, uint32_t value, uint32_t flag)
 {
     if (value == 0xFFFFFFFF || value == 0xFFFE7960) {
         *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x158) |= 0x1000;
@@ -213,7 +213,7 @@ struct FunctionState
     uint32_t firstCode;
 };
 
-void png_set_gamma_fixed_2(FunctionState* obj, uint32_t first, uint32_t second)
+void png_set_gamma_fixed(FunctionState* obj, uint32_t first, uint32_t second)
 {
     if (!obj)
         return;
@@ -248,7 +248,7 @@ struct ObjectState
     uint32_t flagsB;
 };
 
-void png_set_expand_2(ObjectState* state)
+void png_set_expand(ObjectState* state)
 {
     if (state != 0) {
         state->flagsB |= 0x2001000;
@@ -266,7 +266,7 @@ struct ObjectState
     uint32_t flagsB;
 };
 
-void png_set_palette_to_rgb_2(ObjectState* state)
+void png_set_palette_to_rgb(ObjectState* state)
 {
     if (state != 0) {
         state->flagsB |= 0x2001000;
@@ -286,7 +286,7 @@ struct FlagObject
 };
 
 // src: reasoned name — sets the line flag and clears the other.
-void png_set_expand_gray_1_2_4_to_8_2(FlagObject* self)
+void png_set_expand_gray_1_2_4_to_8(FlagObject* self)
 {
     if (self)
     {
@@ -307,7 +307,7 @@ struct Object
 	unsigned int u15c;
 };
 
-void png_set_tRNS_to_alpha_2(Object* apThis)
+void png_set_tRNS_to_alpha(Object* apThis)
 {
 	apThis->u15c = apThis->u15c | 0x2001000;
 	apThis->u158 = apThis->u158 & 0xffffffbf;
@@ -316,7 +316,7 @@ void png_set_tRNS_to_alpha_2(Object* apThis)
 
 // @f4 0x142460e30
 namespace ns_png_set_expand_16 {
-void png_set_expand_16_2(uint64_t arg1)
+void png_set_expand_16(uint64_t arg1)
 {
     if (!(arg1 == 0)) {
         *reinterpret_cast<uint32_t*>(arg1 + 0x15c) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x15c) | 0x2001200);
@@ -336,7 +336,7 @@ struct FlaggedObject
 };
 
 // Sets bits 12 and 14 of the extra flags and clears bit 6 of the flags.
-void png_set_gray_to_rgb_2(FlaggedObject* object)
+void png_set_gray_to_rgb(FlaggedObject* object)
 {
     if (object)
     {
@@ -348,14 +348,14 @@ void png_set_gray_to_rgb_2(FlaggedObject* object)
 
 // @f4 0x142461020
 namespace ns_png_gamma_threshold {
-int png_muldiv_2(uint32_t* handle, uint32_t first, uint32_t second, uint32_t timeout);
-int png_gamma_significant_2(uint32_t handle);
+int png_muldiv(uint32_t* handle, uint32_t first, uint32_t second, uint32_t timeout);
+int png_gamma_significant(uint32_t handle);
 
 // Opens a handle for the two values with a 100000 timeout and starts it; returns nonzero on failure.
-int png_gamma_threshold_2(uint32_t first, uint32_t second)
+int png_gamma_threshold(uint32_t first, uint32_t second)
 {
     uint32_t handle;
-    if (png_muldiv_2(&handle, first, second, 100000) && !png_gamma_significant_2(handle))
+    if (png_muldiv(&handle, first, second, 100000) && !png_gamma_significant(handle))
         return 0;
     return 1;
 }
@@ -373,7 +373,7 @@ struct PngRowInfo
     uint8_t pixelDepth;
 };
 
-void png_do_expand_16_2(PngRowInfo* info, uint8_t* row)
+void png_do_expand_16(PngRowInfo* info, uint8_t* row)
 {
     const uint8_t paletteColorType = 3;
     if (info->bitDepth == 8 && info->colorType != paletteColorType) {

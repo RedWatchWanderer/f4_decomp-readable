@@ -249,13 +249,13 @@ extern void hknpBSWorld_markForRead(const hknpBSWorld *);
 extern void hknpBSWorld_unmarkForRead(const hknpBSWorld *);
 extern void hknpBSWorld_unmarkForWrite(const hknpBSWorld *);
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContextScope {
   unsigned previous;
-  explicit MemoryContextScope(unsigned context) : previous(etMemContextS_2) {
-    etMemContextS_2 = context;
+  explicit MemoryContextScope(unsigned context) : previous(etMemContextS) {
+    etMemContextS = context;
   }
-  ~MemoryContextScope() { etMemContextS_2 = previous; }
+  ~MemoryContextScope() { etMemContextS = previous; }
 };
 struct WorldReadLock {
   hknpBSWorld *world;
@@ -296,7 +296,7 @@ extern void GetCameraTargets(ObjectRefHandle &hrCameraTarget,
                              ObjectRefHandle &hrCameraTargetFurniture);
 // The cast result adds no fields. The hit loop passes the address of the
 // collector entry and the addresses of two handle copies made before the loop.
-extern bool IsValidCollision_CameraCaster(const hknpCollisionResult &arShapeCastResult, bhkWorld *apWorld,
+extern bool IsValidCollision(const hknpCollisionResult &arShapeCastResult, bhkWorld *apWorld,
                           NiAVObject *apAv, const ObjectRefHandle &ahCameraTarget,
                           const ObjectRefHandle &ahCameraTargetFurniture, Actor **apClosestActor,
                           NiAVObject **apClosestActorAV, NiPoint3 &aClosestActorCollisionPt);
@@ -351,7 +351,7 @@ bool Pick(bhkWorld *apWorld, const NiPoint3 &arFrom, NiPoint3 &arTo, Actor *&arC
         const hknpBody &body = apWorld->spWorldNP->getBody(hit.getHitBodyId());
         bhkNPCollisionObject *object = reinterpret_cast<bhkNPCollisionObject *>(body.m_userData);
         NiAVObject *av = object ? object->m_pkSceneObject : 0;
-        if (IsValidCollision_CameraCaster(hit, apWorld, av, target, furniture, &hitActor, &pclosestActorAV,
+        if (IsValidCollision(hit, apWorld, av, target, furniture, &hitActor, &pclosestActorAV,
                           hitPoint)) {
           float distance = length * hit.m_fraction;
           if (distance < closest) {

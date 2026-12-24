@@ -1,16 +1,18 @@
 // Functions of shared/tesforms/gameplay/TESScript in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "Setting.h"
+#include "BSSimpleList.h"
+#include <windows.h>
 
 // @f4 0x1404e29b0
 namespace ns_Script_CompileAndRun {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern __declspec(thread) uint8_t Script_m_bSystemOutput;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -86,10 +88,10 @@ private:
 enum MEM_CONTEXT { kScriptContext = 18 };
 class AutoMemContext {
 public:
-    AutoMemContext(MEM_CONTEXT context, bool, const char*, int) : previousContext(etMemContextS_2) {
-        etMemContextS_2 = context;
+    AutoMemContext(MEM_CONTEXT context, bool, const char*, int) : previousContext(etMemContextS) {
+        etMemContextS = context;
     }
-    ~AutoMemContext() { etMemContextS_2 = previousContext; }
+    ~AutoMemContext() { etMemContextS = previousContext; }
 
 private:
     uint32_t previousContext;
@@ -102,6 +104,125 @@ bool Script::CompilePartialScript(ScriptCompiler* compiler, COMPILER_NAME name, 
 }
 }   // namespace ns_Script_CompilePartialScript
 
+// @f4 0x1404e4420
+namespace ns_Script_AddPendingDisabledReference {
+class MemoryManager {
+public:
+    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
+    void Deallocate(void* apMemory, bool abAligned);
+
+    static MemoryManager& GetSingleton();
+protected:
+    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
+};
+
+extern char MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+inline MemoryManager& MemoryManager::GetSingleton()
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
+}
+
+class TESObjectREFR;
+
+void BSSimpleList_TESObjectREFR_RemoveAll(BSSimpleList<TESObjectREFR*>* apList, void (*apDeleter)(TESObjectREFR*, void*), void* apData);
+
+template <class T>
+__forceinline void DeleteListNode(BSSimpleList<T>* apNode)
+{
+    BSSimpleList_TESObjectREFR_RemoveAll(apNode, 0, 0);
+    MemoryManager::GetSingleton().Deallocate(apNode, false);
+}
+
+template <class T>
+__forceinline void ListRemove(BSSimpleList<T>& arList, const T& arItem)
+{
+    BSSimpleList<T>* pnext = arList.m_pkNext;
+    if (!pnext && !arList.m_item)
+        return;
+
+    BSSimpleList<T>* pcurrent = &arList;
+    BSSimpleList<T>* pprev = &arList;
+    while (pcurrent && pcurrent->m_item != arItem) {
+        pprev = pcurrent;
+        pcurrent = pcurrent->m_pkNext;
+    }
+    if (!pcurrent)
+        return;
+
+    if (pcurrent == &arList) {
+        if (pnext) {
+            arList.m_pkNext = pnext->m_pkNext;
+            arList.m_item = pnext->m_item;
+            pnext->m_pkNext = 0;
+            DeleteListNode(pnext);
+        } else {
+            arList.m_item = 0;
+        }
+    } else {
+        pprev->m_pkNext = pcurrent->m_pkNext;
+        pcurrent->m_pkNext = 0;
+        DeleteListNode(pcurrent);
+    }
+}
+
+template <class T>
+__forceinline void ListAddHead(BSSimpleList<T>& arList, const T& arItem)
+{
+    if (arList.m_item) {
+        BSSimpleList<T>* pnode = (BSSimpleList<T>*)MemoryManager::GetSingleton().Allocate(sizeof(BSSimpleList<T>), 0, false);
+        if (pnode) {
+            pnode->m_item = arList.m_item;
+            pnode->m_pkNext = 0;
+        } else {
+            pnode = 0;
+        }
+        pnode->m_pkNext = arList.m_pkNext;
+        arList.m_pkNext = pnode;
+    }
+    arList.m_item = arItem;
+}
+
+class BSCriticalSectionLock {
+public:
+    BSCriticalSectionLock(CRITICAL_SECTION* apSection) : pSection(apSection) { EnterCriticalSection(pSection); }
+    ~BSCriticalSectionLock() { LeaveCriticalSection(pSection); }
+
+    CRITICAL_SECTION* pSection;
+};
+
+extern CRITICAL_SECTION Script_ScriptRefListCrit;
+extern BSSimpleList<TESObjectREFR*> Script_ReferencesToDisable;
+extern BSSimpleList<TESObjectREFR*> Script_ReferencesToEnable;
+extern BSSimpleList<TESObjectREFR*> Script_ReferencesToFadeDisable;
+
+class Script {
+public:
+    static void AddPendingDisabledReference(TESObjectREFR* apRef, bool abFade);
+    static bool IsPendingDisabledReference(TESObjectREFR* apRef);
+    static bool IsPendingFadeDisabledReference(TESObjectREFR* apRef);
+};
+
+// src: PC_PDB_2019 0x1404e4420
+void Script::AddPendingDisabledReference(TESObjectREFR* apRef, bool abFade)
+{
+    BSCriticalSectionLock lock(&Script_ScriptRefListCrit);
+    if (apRef) {
+        ListRemove(Script_ReferencesToEnable, apRef);
+        if (!abFade) {
+            if (!IsPendingDisabledReference(apRef))
+                ListAddHead(Script_ReferencesToDisable, apRef);
+        } else {
+            if (!IsPendingFadeDisabledReference(apRef))
+                ListAddHead(Script_ReferencesToFadeDisable, apRef);
+        }
+    }
+}
+}   // namespace ns_Script_AddPendingDisabledReference
+
 // @f4 0x1404e5ae0
 namespace ns_ConcreteObjectFormFactory_Script_22_66_9_ctor {
 // The constructor of ConcreteObjectFormFactory<Script, 22, 66, 9>: its ConcreteFormFactory part stores the name
@@ -110,21 +231,21 @@ namespace ns_ConcreteObjectFormFactory_Script_22_66_9_ctor {
 class Script;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_1404e5ae0 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_1404e5ae0(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_1404e5ae0();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_1404e5ae0* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_1404e5ae0 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_1404e5ae0(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 

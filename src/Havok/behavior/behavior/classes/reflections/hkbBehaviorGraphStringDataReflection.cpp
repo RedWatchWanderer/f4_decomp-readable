@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <cstdint>
+#include <stdint.h>
 
 // @f4 0x141a6a500
 namespace ns_hkbBehaviorGraphStringData_staticClass {
@@ -72,10 +73,50 @@ Object* hkbBehaviorGraphStringData_ctor(Object* apArg1)
 }   // namespace ns_hkbBehaviorGraphStringData_ctor
 
 // @f4 0x141a6a560
-namespace ns_hkbBehaviorGraphStringData_operator_new_u_int64_void {
+namespace ns_hkbBehaviorGraphStringData_operator_new_hkbBehaviorGraphStringDataReflection {
 // src: PC_PDB_2019 0x141a6a560  static void* hkbBehaviorGraphStringData::operator new(unsigned __int64, void* p)
-void* hkbBehaviorGraphStringData_operator_new_u_int64_void(unsigned __int64 size, void* p)
+void* hkbBehaviorGraphStringData_operator_new_hkbBehaviorGraphStringDataReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbBehaviorGraphStringData_operator_new_u_int64_void
+}   // namespace ns_hkbBehaviorGraphStringData_operator_new_hkbBehaviorGraphStringDataReflection
+
+// @f4 0x142ae8240
+namespace ns_init_hkbBehaviorGraphStringDataClass {
+extern unsigned char hkbBehaviorGraphStringDataClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbBehaviorGraphStringDataClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
+
+void init_hkbBehaviorGraphStringDataClass()
+{
+    hkClass_ctor(hkbBehaviorGraphStringDataClass, "hkbBehaviorGraphStringData", hkReferencedObjectClass_2, 80, 0, 0, 0, 0, hkbBehaviorGraphStringDataClass_Members, 4, 0, 0, 0, 1);
+}
+}   // namespace ns_init_hkbBehaviorGraphStringDataClass
+
+// @f4 0x142ae82b0
+namespace ns_init_hkbBehaviorGraphStringDataTypeInfo {
+extern const void* hkbBehaviorGraphStringDataTypeInfo;
+extern const void* hkbBehaviorGraphStringDataTypeInfo_m_scopedName;
+extern void (*hkbBehaviorGraphStringDataTypeInfo_m_finishLoadedObjectFunction)();
+extern void (*hkbBehaviorGraphStringDataTypeInfo_m_cleanupLoadedObjectFunction)();
+extern void* hkbBehaviorGraphStringDataTypeInfo_m_vtable;
+extern unsigned __int64 hkbBehaviorGraphStringDataTypeInfo_m_size;
+extern char str_hkbBehaviorGraphStringData[];
+extern char str_hkbBehaviorGraphStringData_2[];
+void* getVtablehkbBehaviorGraphStringData();
+void finishLoadedObjecthkbBehaviorGraphStringData();
+void cleanupLoadedObjecthkbBehaviorGraphStringData();
+
+void init_hkbBehaviorGraphStringDataTypeInfo()
+{
+	void* pResult = getVtablehkbBehaviorGraphStringData();
+	hkbBehaviorGraphStringDataTypeInfo = str_hkbBehaviorGraphStringData;
+	hkbBehaviorGraphStringDataTypeInfo_m_scopedName = str_hkbBehaviorGraphStringData_2;
+	hkbBehaviorGraphStringDataTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbBehaviorGraphStringData;
+	hkbBehaviorGraphStringDataTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbBehaviorGraphStringData;
+	hkbBehaviorGraphStringDataTypeInfo_m_vtable = pResult;
+	hkbBehaviorGraphStringDataTypeInfo_m_size = 0x50;
+}
+}   // namespace ns_init_hkbBehaviorGraphStringDataTypeInfo

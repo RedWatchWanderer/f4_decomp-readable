@@ -1,14 +1,931 @@
 // Functions of shared/tempeffects/BSDismember in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINT3A_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
-#include <intrin.h>
-#include "BSFixedString.h"
 #include "BSSpinLock.h"
-#include "BSTArray.h"
-#include "NiRefObject.h"
-#include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include <Windows.h>
+#include <intrin.h>
 #include <new>
+#include "BSTArray.h"
+#include "BSTArray_inst.h"
+#include "NiPointer.h"
+#include <xmmintrin.h>
+#include "NiTransform.h"
+#include "NiRefObject.h"
+#include "BSFixedString.h"
+#include <stdint.h>
 #include <string.h>
+#include "NiExtraData.h"
+
+// @f4 0x1402adc00
+namespace ns_BGSDismembermentManager_ProcessQueuedDismemberments {
+class TESObjectREFR;
+class Actor;
+
+template <class T0, class T1>
+class BSPointerHandle : public T1 {
+public:
+    BSPointerHandle(const BSPointerHandle& other) : T1(other) {}
+    bool operator==(const BSPointerHandle& other) const { return this->iBits == other.iBits; }
+};
+
+struct FinalizeDismembermentData {
+    ~FinalizeDismembermentData();
+    static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
+};
+
+namespace {
+    void FinalizeDismembermentForActor(
+        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > actorHandle,
+        FinalizeDismembermentData* data);
+}
+
+class BSNonReentrantSpinLock {
+public:
+    struct SpinWait {
+        uint32_t count;
+        SpinWait() : count(0) {}
+        void Wait() {
+            if (count < 10000) {
+                ++count;
+                Sleep(0);
+            } else {
+                Sleep(1);
+            }
+        }
+    };
+
+    void Lock() {
+        SpinWait wait;
+        while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0) {
+            wait.Wait();
+        }
+        _mm_mfence();
+    }
+
+    void Unlock() {
+        _mm_mfence();
+        _InterlockedExchange(&uiLock, 0);
+    }
+
+    volatile long uiLock;
+};
+
+class BGSDismembermentManager {
+public:
+    typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
+
+    class DismemberState {
+    public:
+        char pad00[0x40];
+        BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > actorHandle;
+    };
+
+    struct DismemberStateRing {
+        char pad00[0x7a00];
+        DismemberState* states[256];
+        char pad8200[0x40];
+        volatile uint64_t headIndex;
+        char pad82c8[0x38];
+        uint64_t processIndex;
+        char pad8308[0x38];
+        volatile uint64_t tailIndex;
+        char pad8348[0xb8];
+
+        bool HasPending() const {
+            uint64_t process = processIndex;
+            return process != headIndex;
+        }
+        bool IsIdle() const { return tailIndex == headIndex; }
+        DismemberState* GetProcessState() const { return states[processIndex % 256]; }
+        DismemberState* GetState(uint64_t index) const { return states[index % 256]; }
+    };
+
+    struct FinalizeEntry {
+        ObjectRefHandle key;
+        uint32_t pad04;
+        FinalizeDismembermentData* value;
+        FinalizeEntry* next;
+    };
+
+    struct FinalizeMap {
+        char pad00[0x0c];
+        uint32_t size;
+        uint32_t freeCount;
+        uint32_t lastFree;
+        char pad20[0x10];
+        FinalizeEntry* entries;
+
+        uint32_t GetCount() const { return size - freeCount; }
+    };
+
+    void ProcessQueuedDismemberments();
+
+private:
+    void ApplyDismemberment(DismemberState& state);
+
+    char pad00[0x80];
+    DismemberStateRing StateRing;
+    BSNonReentrantSpinLock FinalizeDismembermentMapLock;
+    FinalizeMap FinalizeDismembermentMap;
+};
+
+// src: PC_PDB_2019 0x1402adc00
+void BGSDismembermentManager::ProcessQueuedDismemberments()
+{
+    if (StateRing.HasPending())
+    {
+        DismemberState* current = StateRing.GetProcessState();
+        bool bActorInProgress = false;
+        for (uint64_t i = StateRing.tailIndex; !bActorInProgress && i != StateRing.processIndex; ++i)
+        {
+            bActorInProgress = (StateRing.GetState(i)->actorHandle == current->actorHandle);
+        }
+        if (!bActorInProgress)
+        {
+            ApplyDismemberment(*current);
+            ++StateRing.processIndex;
+        }
+        return;
+    }
+
+    if (StateRing.IsIdle() && FinalizeDismembermentMap.GetCount() != 0)
+    {
+        BSAutoLock<BSNonReentrantSpinLock> lock(FinalizeDismembermentMapLock);
+        auto fn = [](ObjectRefHandle handle, FinalizeDismembermentData* data) {
+            FinalizeDismembermentForActor(handle, data);
+            delete data;
+        };
+        FinalizeEntry* entry = FinalizeDismembermentMap.entries;
+        if (entry)
+        {
+            uint32_t remaining = FinalizeDismembermentMap.size;
+            while (remaining-- != 0)
+            {
+                if (entry->next != 0)
+                {
+                    fn(entry->key, entry->value);
+                    entry->next = 0;
+                }
+                ++entry;
+            }
+        }
+        else
+        {
+            FinalizeDismembermentMap.size = 0;
+        }
+        FinalizeDismembermentMap.freeCount = FinalizeDismembermentMap.size;
+        FinalizeDismembermentMap.lastFree = FinalizeDismembermentMap.size;
+    }
+}
+}   // namespace ns_BGSDismembermentManager_ProcessQueuedDismemberments
+
+// @f4 0x1402af400
+namespace ns_BGSDismembermentManager_AddFinalizeDismembermentObject {
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
+struct SpinWait {
+  unsigned count;
+  SpinWait() : count(0) {}
+  void wait() {
+    if (count < 10000) {
+      ++count;
+      Sleep(0);
+    } else {
+      Sleep(1);
+    }
+  }
+};
+
+struct BSNonReentrantSpinLock {
+  long value;
+  void acquire() {
+    SpinWait spin;
+    while (_InterlockedCompareExchange(&value, 1, 0) != 0) {
+      spin.wait();
+    }
+    _mm_mfence();
+  }
+  void release() {
+    _mm_mfence();
+    _InterlockedExchange(&value, 0);
+  }
+};
+
+struct QueueGuard {
+  BSNonReentrantSpinLock *lock;
+  QueueGuard(BSNonReentrantSpinLock &mutex) : lock(&mutex) { lock->acquire(); }
+  ~QueueGuard() {
+    if (lock) {
+      lock->release();
+    }
+  }
+};
+
+class TESObjectREFR;
+template <unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
+public:
+  unsigned value;
+};
+template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
+class BSPointerHandle : public Handle {
+public:
+  BSPointerHandle(const BSPointerHandle &h) : Handle(h) {}
+  bool operator==(const BSPointerHandle &other) const {
+    return this->value == other.value;
+  }
+};
+typedef BSPointerHandle<TESObjectREFR> ActorHandle;
+class NiAVObject {
+public:
+  struct Dispatch {
+    void (*destructor)(NiAVObject *, unsigned);
+    void (*DeleteThis)(NiAVObject *);
+    void *other[43];
+    void (*setCulled)(NiAVObject *, bool);
+  } *vtable;
+  long refCount;
+  char sceneState[0xfc];
+  unsigned __int64 m_uFlags;
+  void IncRefCount() { _InterlockedIncrement(&refCount); }
+  void DecRefCount() {
+    if (!_InterlockedDecrement(&refCount))
+      vtable->DeleteThis(this);
+  }
+};
+template <class T> class NiPointer {
+public:
+  T *object;
+  NiPointer() : object(0) {}
+  NiPointer(T *value) : object(value) {
+    if (object)
+      object->IncRefCount();
+  }
+  NiPointer(const NiPointer &other) : object(other.object) {
+    T *incoming = other.object;
+    if (incoming)
+      incoming->IncRefCount();
+    object = incoming;
+  }
+  ~NiPointer() {
+    if (object)
+      object->DecRefCount();
+  }
+  NiPointer &operator=(T *value) {
+    if (value != object) {
+      if (value)
+        value->IncRefCount();
+      if (object)
+        object->DecRefCount();
+      object = value;
+    }
+    return *this;
+  }
+};
+template <class T, class U> struct BSTTuple {
+  T first;
+  U second;
+};
+typedef BSTTuple<NiPointer<NiAVObject>, bool> DetachObject;
+
+struct BSTObjectArenaHeapAlloc {};
+template <class T, class A = BSTObjectArenaHeapAlloc, unsigned Count = 16>
+class BSTObjectArena {
+  struct Page;
+  Page *pHead;
+  Page **ppTail;
+  Page *pCurr, *pAvail;
+  char *pCurrAddPos, *pCurrHeadPos;
+  unsigned Size;
+  void *Reserve();
+
+public:
+  BSTObjectArena()
+      : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0),
+        pCurrHeadPos(0), Size(0) {}
+  template <class Arg> void Add(const Arg &value) {
+    void *slot = Reserve();
+    if (slot)
+      new (slot) T(value);
+  }
+};
+struct HavokBodySaveLoad;
+struct FinalizeDismembermentData {
+  BSTObjectArena<DetachObject> DetachObjects;
+  BSTObjectArena<NiPointer<NiAVObject>> UncullObjects;
+  BSTObjectArena<HavokBodySaveLoad> CachedHavokPhysicsSaveLoadData;
+};
+extern void BSCRC32_GenerateCRC_2(unsigned &, unsigned, unsigned);
+struct BSTScatterTableDefaultKVStorage {};
+template <class K> struct BSTScatterTableDefaultHashPolicy {};
+template <class E> struct BSTScatterTableHeapAllocator {};
+template <class K, class V, class S> struct BSTScatterTableEntry {
+  K key;
+  V value;
+  BSTScatterTableEntry *next;
+  BSTScatterTableEntry(const K &k, const V &v, BSTScatterTableEntry *n)
+      : key(k), value(v), next(n) {}
+  void Init(const K &k, const V &value, BSTScatterTableEntry *n) {
+    new (this) BSTScatterTableEntry(k, value, n);
+  }
+};
+template <class K, class V, class S, class H, class A, unsigned N>
+struct BSTScatterTableTraits {
+  typedef K Key;
+  typedef V Value;
+  typedef BSTScatterTableEntry<K, V, S> Entry;
+};
+template <class Traits> class BSTScatterTableKernel {
+public:
+  typedef typename Traits::Entry Entry;
+  typedef typename Traits::Value V;
+  struct NoOpPreviousValueFunctor {};
+  unsigned traits, capacity, freeCount, lastFree;
+  Entry *sentinel;
+  void *allocator;
+  Entry *entries;
+  static unsigned Hash(const typename Traits::Key &key) {
+    unsigned hash;
+    BSCRC32_GenerateCRC_2(hash, key.value, 0);
+    return hash;
+  }
+  Entry *GetNewEntry(Entry *);
+  __forceinline Entry *FindEntry(const typename Traits::Key &key) const {
+    unsigned hash = Hash(key);
+    Entry *match = 0;
+    if (entries) {
+      Entry *entry = &entries[hash & (capacity - 1)];
+      if (entry && entry->next) {
+        do {
+          if (entry->key == key) {
+            match = entry;
+            break;
+          }
+          entry = entry->next;
+        } while (entry && entry != sentinel);
+      }
+    }
+    return match;
+  }
+  __forceinline bool get(const typename Traits::Key &key, V &value) const {
+    Entry *result = FindEntry(key);
+    if (result)
+      value = result->value;
+    return result != 0;
+  }
+  template <class Previous>
+  bool SetAt(Entry *table, unsigned hash, const typename Traits::Key &key,
+             const V &value, Previous &previous) {
+    if (!table)
+      return false;
+    Entry *target = &table[hash & (capacity - 1)];
+    if (!target->next) {
+      target->Init(key, value, sentinel);
+      --freeCount;
+      return true;
+    }
+    for (Entry *entry = target; entry != sentinel; entry = entry->next) {
+      if (entry->key == key) {
+        entry->value = value;
+        return true;
+      }
+    }
+    Entry *fresh = GetNewEntry(table);
+    if (!fresh)
+      return false;
+    Entry *home = &table[Hash(target->key) & (capacity - 1)];
+    if (home == target) {
+      fresh->Init(key, value, target->next);
+      target->next = fresh;
+    } else {
+      while (home->next != target)
+        home = home->next;
+      memcpy_s(fresh, sizeof(*fresh), target, sizeof(*target));
+      home->next = fresh;
+      target->Init(key, value, sentinel);
+    }
+    return true;
+  }
+};
+template <class Traits>
+class BSTScatterTableBase : public BSTScatterTableKernel<Traits> {
+  typedef BSTScatterTableKernel<Traits> Kernel;
+  void Rehash();
+
+protected:
+  bool QContainsKeyImpl(const typename Traits::Key &) const;
+
+public:
+  bool contains(const typename Traits::Key &key) const {
+    return QContainsKeyImpl(key);
+  }
+  __forceinline void set(const typename Traits::Key &key,
+                         const typename Traits::Value &value) {
+    unsigned hash = Kernel::Hash(key);
+    typename Kernel::NoOpPreviousValueFunctor previous;
+    while (!this->SetAt(this->entries, hash, key, value, previous))
+      Rehash();
+  }
+};
+typedef BSTScatterTableEntry<ActorHandle, FinalizeDismembermentData *,
+                             BSTScatterTableDefaultKVStorage>
+    MapEntry;
+typedef BSTScatterTableTraits<ActorHandle, FinalizeDismembermentData *,
+                              BSTScatterTableDefaultKVStorage,
+                              BSTScatterTableDefaultHashPolicy<ActorHandle>,
+                              BSTScatterTableHeapAllocator<MapEntry>, 8>
+    MapTraits;
+typedef BSTScatterTableBase<MapTraits> FinalizeTable;
+class BGSDismembermentManager {
+public:
+  char managerState[0x8400];
+  BSNonReentrantSpinLock FinalizeDismembermentMapLock;
+  struct FinalizeMap {
+    void *hashPolicy;
+    FinalizeTable table;
+  } FinalizeDismembermentMap;
+  void AddFinalizeDismembermentObject(ActorHandle, NiAVObject *, bool, bool);
+};
+class MemoryManager;
+extern char MemoryManager_Instance_cbuffer[];
+extern unsigned MemoryManager_Instance_uiinitFence;
+class BSGeometry : public NiAVObject {};
+struct MarkGeometry {
+  int operator()(BSGeometry *geometry) const {
+    geometry->m_uFlags |= 0x100000;
+    return 0;
+  }
+};
+extern int BSVisit_TraverseScenegraphGeometries_lambda_aac01282(NiAVObject *, const MarkGeometry &);
+
+extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
+extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
+                           unsigned int auiAlignment, bool abAlignmentRequired);
+
+// src: PC_PDB_2019 0x1402af400
+void BGSDismembermentManager::AddFinalizeDismembermentObject(
+    ActorHandle ahActor, NiAVObject *apObject, bool abRetarget3D,
+    bool abDetach) {
+  FinalizeDismembermentData *pfinalizeData = 0;
+  QueueGuard guard(FinalizeDismembermentMapLock);
+  FinalizeTable &map = FinalizeDismembermentMap.table;
+  if (map.contains(ahActor)) {
+    map.get(ahActor, pfinalizeData);
+  } else {
+    if (MemoryManager_Instance_uiinitFence != 2)
+      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    void *mem = MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer),
+                              sizeof(FinalizeDismembermentData), 0, false);
+    pfinalizeData = mem ? new (mem) FinalizeDismembermentData : 0;
+    map.set(ahActor, pfinalizeData);
+  }
+  if (abDetach) {
+    BSVisit_TraverseScenegraphGeometries_lambda_aac01282(apObject, MarkGeometry());
+    DetachObject detachObj;
+    detachObj.first = apObject;
+    detachObj.second = abRetarget3D;
+    pfinalizeData->DetachObjects.Add(detachObj);
+  } else {
+    apObject->vtable->setCulled(apObject, true);
+    pfinalizeData->UncullObjects.Add(apObject);
+  }
+}
+}   // namespace ns_BGSDismembermentManager_AddFinalizeDismembermentObject
+
+// @f4 0x1402af6d0
+namespace ns_BGSDismembermentManager_AddFinalizeDismembermentPhysicsLoad {
+class TESObjectREFR;
+
+struct HavokBodySaveLoad {
+    char data[0x38];
+};
+
+template <class T0, class T1>
+class BSPointerHandle : public T1 {
+public:
+    BSPointerHandle(const BSPointerHandle& other) : T1(other) {}
+    bool operator==(const BSPointerHandle& other) const { return this->iBits == other.iBits; }
+};
+
+namespace BSCRC32 {
+    void GenerateCRC(uint32_t& out, uint32_t val, uint32_t seed);
+}
+
+class BSNonReentrantSpinLock {
+public:
+    struct SpinWait {
+        uint32_t count;
+        SpinWait() : count(0) {}
+        void Wait() {
+            if (count < 10000) {
+                ++count;
+                Sleep(0);
+            } else {
+                Sleep(1);
+            }
+        }
+    };
+
+    void Lock() {
+        SpinWait wait;
+        while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0) {
+            wait.Wait();
+        }
+        _mm_mfence();
+    }
+
+    void Unlock() {
+        _mm_mfence();
+        _InterlockedExchange(&uiLock, 0);
+    }
+
+    volatile long uiLock;
+};
+
+struct BSTObjectArenaHeapAlloc {
+    void Deallocate(void* p) const;
+};
+
+struct BSTObjectArenaScrapAlloc {};
+
+template <class T, class Alloc, uint32_t PageSize>
+class BSTObjectArena : public Alloc {
+public:
+    struct Page {
+        T items[PageSize];
+        Page* next;
+    };
+
+    BSTObjectArena()
+        : head(0), nextPage(&head), current(0), freePages(0), currAlloc(0), currFront(0), count(0) {}
+
+    void RemoveHeadPage(bool bFreePages) {
+        Page* next = head->next;
+        if (head == current) {
+            currAlloc = 0;
+            currFront = 0;
+            nextPage = &head;
+            current = 0;
+        } else {
+            currFront = next->items;
+        }
+        if (bFreePages) {
+            Alloc::Deallocate(head);
+        } else {
+            head->next = freePages;
+            freePages = head;
+        }
+        head = next;
+    }
+
+    void ClearFront(bool bFreePages) {
+        ++currFront;
+        if (currFront >= &head->items[PageSize]) {
+            RemoveHeadPage(bFreePages);
+        }
+        --count;
+    }
+
+    void Clear(bool bFreePages) {
+        while (count != 0) {
+            ClearFront(bFreePages);
+        }
+        while (head != 0) {
+            RemoveHeadPage(bFreePages);
+        }
+        nextPage = &head;
+        current = 0;
+        currAlloc = 0;
+        currFront = 0;
+        if (bFreePages) {
+            while (freePages != 0) {
+                Page* next = freePages->next;
+                Alloc::Deallocate(freePages);
+                freePages = next;
+            }
+        }
+    }
+
+    template <class DstAlloc, uint32_t DstPageSize>
+    void CopyTo(BSTObjectArena<T, DstAlloc, DstPageSize>& dst) const;
+
+    Page* head;
+    Page** nextPage;
+    Page* current;
+    Page* freePages;
+    T* currAlloc;
+    T* currFront;
+    uint32_t count;
+};
+
+struct FinalizeObjectEntry {
+    char data[0x10];
+};
+
+struct FinalizePartEntry {
+    char data[0x08];
+};
+
+struct FinalizeDismembermentData {
+    static void* operator new(size_t sz) { return MemoryManager::Instance().Allocate(sz, 0, false); }
+    BSTObjectArena<FinalizeObjectEntry, BSTObjectArenaHeapAlloc, 16> objects;
+    BSTObjectArena<FinalizePartEntry, BSTObjectArenaHeapAlloc, 16> parts;
+    BSTObjectArena<HavokBodySaveLoad, BSTObjectArenaHeapAlloc, 16> havokBodies;
+};
+
+struct BSTScatterTableDefaultKVStorage {};
+
+template <class Key>
+struct BSTScatterTableDefaultHashPolicy {};
+
+template <class Key, class Value, class Storage>
+struct BSTScatterTableEntry {
+    Key key;
+    uint32_t pad04;
+    Value value;
+    BSTScatterTableEntry* next;
+};
+
+template <class Entry>
+struct BSTScatterTableHeapAllocator {};
+
+template <class Key, class Value, class Storage, class HashPolicy, class Allocator, uint32_t MinSize>
+struct BSTScatterTableTraits {
+    typedef Key KeyType;
+    typedef Value ValueType;
+    typedef BSTScatterTableEntry<Key, Value, Storage> EntryType;
+};
+
+template <class Traits>
+struct BSTScatterTableKernel {
+    struct NoOpPreviousValueFunctor {};
+
+    template <class Functor>
+    bool SetAt(
+        typename Traits::EntryType* table,
+        uint32_t hash,
+        const typename Traits::KeyType& key,
+        const typename Traits::ValueType& val,
+        Functor& prevFunctor);
+};
+
+template <class Traits>
+class BSTScatterTableBase : public BSTScatterTableKernel<Traits> {
+public:
+    typedef typename Traits::KeyType KeyType;
+    typedef typename Traits::ValueType ValueType;
+    typedef typename Traits::EntryType EntryType;
+
+    uint32_t pad00;
+    uint32_t size;
+    uint32_t freeCount;
+    uint32_t lastFree;
+    EntryType* sentinel;
+    uint64_t pad18;
+    EntryType* entries;
+
+    static uint32_t ComputeHash(const KeyType& key) {
+        uint32_t hash;
+        BSCRC32::GenerateCRC(hash, key.iBits, 0);
+        return hash;
+    }
+
+    EntryType* FindEntry(const KeyType& key, uint32_t hash) const {
+        EntryType* found = 0;
+        if (entries) {
+            EntryType* e = &entries[hash & (size - 1)];
+            if (e && e->next) {
+                do {
+                    if (e->key == key) {
+                        found = e;
+                        break;
+                    }
+                    e = e->next;
+                } while (e && e != sentinel);
+            }
+        }
+        return found;
+    }
+
+    bool GetAt(const KeyType& key, ValueType& outVal) const {
+        EntryType* e = FindEntry(key, ComputeHash(key));
+        if (e) {
+            outVal = e->value;
+            return true;
+        }
+        return false;
+    }
+
+    bool SetAt(const KeyType& key, const ValueType& val) {
+        uint32_t hash = ComputeHash(key);
+        typename BSTScatterTableKernel<Traits>::NoOpPreviousValueFunctor prevFunctor;
+        while (!BSTScatterTableKernel<Traits>::SetAt(entries, hash, key, val, prevFunctor)) {
+            Rehash();
+        }
+        return true;
+    }
+
+    bool Contains(const KeyType& key) const { return QContainsKeyImpl(key); }
+
+protected:
+    bool QContainsKeyImpl(const KeyType& key) const;
+
+private:
+    void Rehash();
+};
+
+class BGSDismembermentManager {
+public:
+    typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
+    typedef BSTScatterTableEntry<ObjectRefHandle, FinalizeDismembermentData*, BSTScatterTableDefaultKVStorage> FinalizeEntry;
+    typedef BSTScatterTableTraits<
+        ObjectRefHandle,
+        FinalizeDismembermentData*,
+        BSTScatterTableDefaultKVStorage,
+        BSTScatterTableDefaultHashPolicy<ObjectRefHandle>,
+        BSTScatterTableHeapAllocator<FinalizeEntry>,
+        8> FinalizeTraits;
+
+    struct FinalizeMap {
+        uint64_t pad00;
+        BSTScatterTableBase<FinalizeTraits> table;
+    };
+
+    void AddFinalizeDismembermentPhysicsLoad(
+        ObjectRefHandle actorHandle,
+        BSTObjectArena<HavokBodySaveLoad, BSTObjectArenaScrapAlloc, 32>& havokBodies);
+
+private:
+    char pad00[0x8400];
+    BSNonReentrantSpinLock FinalizeDismembermentMapLock;
+    FinalizeMap FinalizeDismembermentMap;
+};
+
+// src: PC_PDB_2019 0x1402af6d0
+void BGSDismembermentManager::AddFinalizeDismembermentPhysicsLoad(
+    ObjectRefHandle actorHandle,
+    BSTObjectArena<HavokBodySaveLoad, BSTObjectArenaScrapAlloc, 32>& havokBodies)
+{
+    FinalizeDismembermentData* found = 0;
+    FinalizeDismembermentData* data;
+    BSAutoLock<BSNonReentrantSpinLock> lock(FinalizeDismembermentMapLock);
+    if (FinalizeDismembermentMap.table.Contains(actorHandle))
+    {
+        FinalizeDismembermentMap.table.GetAt(actorHandle, found);
+        data = found;
+    }
+    else
+    {
+        data = new FinalizeDismembermentData();
+        found = data;
+        FinalizeDismembermentMap.table.SetAt(actorHandle, found);
+    }
+    BSTObjectArena<HavokBodySaveLoad, BSTObjectArenaHeapAlloc, 16>& dst = data->havokBodies;
+    dst.Clear(true);
+    havokBodies.CopyTo(dst);
+}
+}   // namespace ns_BGSDismembermentManager_AddFinalizeDismembermentPhysicsLoad
+
+// @f4 0x1402afc70
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BGSDismembermentManager_DismemberStateRing_TryPush {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long auiMilliseconds);
+
+// src: PC_PDB_2019 (DISMEMBERMENT_CREATION_DATA, 0xA0 bytes: the reference pose, the actor, the nodes and texture sets,
+// the cut and its flags; copied out of line)
+struct DISMEMBERMENT_CREATION_DATA
+{
+    DISMEMBERMENT_CREATION_DATA(const DISMEMBERMENT_CREATION_DATA& arData);
+    ~DISMEMBERMENT_CREATION_DATA();
+
+    char cData[0xA0];
+};
+
+// src: PC_PDB_2019 (BSTAtomicValue: a value changed with interlocked operations)
+template <class T>
+struct BSTAtomicValue
+{
+    T Value;
+};
+
+namespace BSTLocklessQueue
+{
+    // src: PC_PDB_2019 (PtrMultiProdCons: a lockless queue of pointers, many producers and consumers, 0xA00 bytes)
+    template <class T, int SIZE, int FLAGS>
+    class PtrMultiProdCons
+    {
+    public:
+        // Takes the next pointer, or null when the queue is empty.
+        T* Next();
+
+        char cData[0xA00];
+    };
+}
+
+class BGSDismembermentManager
+{
+public:
+    // src: PC_PDB_2019 (DismemberState: the creation data, then the cut's working arrays and nodes)
+    class DismemberState
+    {
+    public:
+        __forceinline explicit DismemberState(const DISMEMBERMENT_CREATION_DATA& arData) :
+            kData(arData),
+            pFirstNode(0),
+            pSecondNode(0)
+        {
+        }
+        ~DismemberState();
+
+        DISMEMBERMENT_CREATION_DATA kData;                    // 0x00
+        BSTArray<void*, BSTArrayHeapAllocator> kFirstArray;   // 0xA0
+        BSTArray<void*, BSTArrayHeapAllocator> kSecondArray;  // 0xB8
+        void* pFirstNode;                                     // 0xD0
+        void* pSecondNode;                                    // 0xD8
+    };
+
+    // src: PC_PDB_2019 (DismemberStateRing, 0x8380 bytes: the free states, their storage, a 256-slot ring of pending
+    // states and its cursors, each on its own cache line)
+    class DismemberStateRing
+    {
+    public:
+        bool TryPush(const DISMEMBERMENT_CREATION_DATA& aData);
+
+        BSTLocklessQueue::PtrMultiProdCons<DismemberState, 256, 0> Free;   // 0x0000
+        char BufferA[0x7000];                                             // 0x0A00
+        DismemberState* PendingA[256];                                    // 0x7A00
+        BSTAtomicValue<unsigned __int64> Claimed;                         // 0x8200
+        char cPad8208[0x38];
+        volatile unsigned __int64 Committed;                              // 0x8240
+        char cPad8248[0x38];
+        unsigned __int64 ProcessCursor;                                   // 0x8280
+        char cPad8288[0x38];
+        volatile unsigned __int64 PostProcessCursor;                      // 0x82C0
+        char cPad82C8[0x38];
+        BSTAtomicValue<unsigned __int64> ConsumptionBarrier;              // 0x8300
+        char cPad8308[0x78];
+    };
+};
+
+// Takes a free state, claims the next pending slot (unless the ring is full up to the post-process cursor), builds
+// the state there from the creation data and commits the slot in claim order. Returns whether a free state was taken.
+// src: PC_PDB_2019 0x1402afc70
+bool BGSDismembermentManager::DismemberStateRing::TryPush(const DISMEMBERMENT_CREATION_DATA& aData)
+{
+    DismemberState* pState = Free.Next();
+    const bool bHaveState = pState != 0;
+    if (bHaveState)
+    {
+        unsigned int uiSpins = 0;
+        unsigned __int64 uiSeen = Claimed.Value;
+        unsigned __int64 uiNext = uiSeen + 1;
+        unsigned __int64 uiSlot = uiSeen;
+        while (static_cast<unsigned char>(PostProcessCursor ^ uiNext) != 0)
+        {
+            uiSeen = static_cast<unsigned __int64>(_InterlockedCompareExchange64(reinterpret_cast<__int64*>(&Claimed.Value),
+                static_cast<__int64>(uiNext), static_cast<__int64>(uiSlot)));
+            if (uiSeen == uiSlot)
+            {
+                PendingA[static_cast<unsigned char>(uiSlot)] = new (pState) DismemberState(aData);
+                _mm_mfence();
+                while (Committed != uiSlot)
+                {
+                    if (uiSpins < 10000)
+                    {
+                        ++uiSpins;
+                        Sleep(0);
+                    }
+                    else
+                    {
+                        Sleep(1);
+                    }
+                }
+                Committed = uiNext;
+                break;
+            }
+            if (uiSpins < 10000)
+            {
+                ++uiSpins;
+                Sleep(0);
+            }
+            else
+            {
+                Sleep(1);
+            }
+            uiNext = uiSeen + 1;
+            uiSlot = uiSeen;
+        }
+    }
+    return bHaveState;
+}
+}   // namespace ns_BGSDismembermentManager_DismemberStateRing_TryPush
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1402b0280
 namespace ns_BGSDismembermentManager_HandleLimbReplacement {
@@ -364,6 +1281,197 @@ void BGSDismembermentManager::HandleLimbReplacement(const DISMEMBERMENT_CREATION
 }
 }   // namespace ns_BGSDismembermentManager_HandleLimbReplacement
 
+// @f4 0x1402b27c0
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
+namespace ns_FixRootBoneCollision {
+#define NIPOINT4_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+extern const float real_3f800000;
+extern __declspec(align(16)) const float DirectX_g_XMIdentityR3[4];
+extern const __m128 DirectX_g_XMOne;
+
+static __forceinline __m128 Rotate(const NiMatrix3 &rotation, __m128 v) {
+  __m128 y = _mm_mul_ps(_mm_load_ps(rotation.m_pEntry[1].m_pt), _mm_shuffle_ps(v, v, 0x55));
+  __m128 x = _mm_mul_ps(_mm_load_ps(rotation.m_pEntry[0].m_pt), _mm_shuffle_ps(v, v, 0));
+  __m128 z = _mm_mul_ps(_mm_load_ps(rotation.m_pEntry[2].m_pt), _mm_shuffle_ps(v, v, 0xaa));
+  return _mm_add_ps(_mm_add_ps(x, y), z);
+}
+
+// The last lane of the translation vector holds the uniform scale.
+static __forceinline void InvertTransform(NiTransform &dest, const NiTransform &world) {
+  struct TransposePairs {
+    __m128 abLow, abHigh, cdLow, cdHigh, translation;
+  } pairs;
+  const __m128 fourth = _mm_load_ps(DirectX_g_XMIdentityR3);
+  __m128 a = _mm_load_ps(world.m_Rotate.m_pEntry[0].m_pt);
+  __m128 b = _mm_load_ps(world.m_Rotate.m_pEntry[1].m_pt);
+  __m128 c = _mm_load_ps(world.m_Rotate.m_pEntry[2].m_pt);
+  pairs.abLow = _mm_shuffle_ps(a, b, 0x44);
+  pairs.abHigh = _mm_shuffle_ps(a, b, 0xee);
+  pairs.cdLow = _mm_shuffle_ps(c, fourth, 0x44);
+  pairs.translation = _mm_load_ps(&world.m_Translate.x);
+  pairs.cdHigh = _mm_shuffle_ps(c, fourth, 0xee);
+  NiMatrix3 &rotation = dest.m_Rotate;
+  __m128 negative = _mm_sub_ps(_mm_setzero_ps(), pairs.translation);
+  _mm_store_ps(rotation.m_pEntry[0].m_pt, _mm_shuffle_ps(pairs.abLow, pairs.cdLow, 0x88));
+  _mm_store_ps(rotation.m_pEntry[1].m_pt, _mm_shuffle_ps(pairs.abLow, pairs.cdLow, 0xdd));
+  _mm_store_ps(rotation.m_pEntry[2].m_pt, _mm_shuffle_ps(pairs.abHigh, pairs.cdHigh, 0x88));
+  __m128 reciprocal =
+      _mm_div_ps(DirectX_g_XMOne, _mm_shuffle_ps(pairs.translation, pairs.translation, 0xff));
+  __m128 offset = Rotate(rotation, negative);
+  offset = _mm_mul_ps(offset, reciprocal);
+  // Exchange x and w to insert the inverse scale in the low lane.
+  offset = _mm_shuffle_ps(offset, offset, 0x27);
+  offset = _mm_move_ss(offset, reciprocal);
+  _mm_store_ps(&dest.m_Translate.x, _mm_shuffle_ps(offset, offset, 0x27));
+}
+
+extern BSFixedString BSDismembermentLimbExtraData_sTag;
+
+class NiNode;
+class NiExtraData;
+class NiCamera;
+class NiUpdateData {
+public:
+  float fTime;
+  NiCamera *pCamera;
+  unsigned Flags, RenderObjects, FadeNodeDepth;
+  NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
+};
+
+class NiTimeController;
+class NiExtraDataContainer;
+class NiRTTI;
+class NiObjectNET : public NiRefObject {
+public:
+  virtual const NiRTTI *GetRTTI() const;
+  virtual NiNode *IsNode();
+  virtual const NiNode *IsNode() const;
+  BSFixedString m_kName;
+  NiPointer<NiTimeController> m_spControllers;
+  NiExtraDataContainer *pExtra;
+  NiExtraData *GetExtraData(const BSFixedString &kKey) const;
+  bool AddExtraData(NiExtraData *pkExtra);
+  bool RemoveExtraData(const BSFixedString &kKey);
+};
+
+class NiAVObject : public NiObjectNET {
+public:
+  NiNode *m_pkParent;
+  NiTransform m_kLocal, m_kWorld;
+  void Update(NiUpdateData &arData);
+};
+
+class NiNode : public NiAVObject {
+public:
+  // Unused inherited virtuals precede AttachChild at slot 58.
+  virtual void Slot5();
+  virtual void Slot6();
+  virtual void Slot7();
+  virtual void Slot8();
+  virtual void Slot9();
+  virtual void Slot10();
+  virtual void Slot11();
+  virtual void Slot12();
+  virtual void Slot13();
+  virtual void Slot14();
+  virtual void Slot15();
+  virtual void Slot16();
+  virtual void Slot17();
+  virtual void Slot18();
+  virtual void Slot19();
+  virtual void Slot20();
+  virtual void Slot21();
+  virtual void Slot22();
+  virtual void Slot23();
+  virtual void Slot24();
+  virtual void Slot25();
+  virtual void Slot26();
+  virtual void Slot27();
+  virtual void Slot28();
+  virtual void Slot29();
+  virtual void Slot30();
+  virtual void Slot31();
+  virtual void Slot32();
+  virtual void Slot33();
+  virtual void Slot34();
+  virtual void Slot35();
+  virtual void Slot36();
+  virtual void Slot37();
+  virtual void Slot38();
+  virtual void Slot39();
+  virtual void Slot40();
+  virtual void Slot41();
+  virtual void Slot42();
+  virtual void Slot43();
+  virtual void Slot44();
+  virtual void Slot45();
+  virtual void Slot46();
+  virtual void Slot47();
+  virtual void Slot48();
+  virtual void Slot49();
+  virtual void Slot50();
+  virtual void Slot51();
+  virtual void Slot52();
+  virtual void Slot53();
+  virtual void Slot54();
+  virtual void Slot55();
+  virtual void Slot56();
+  virtual void Slot57();
+  virtual void AttachChild(NiAVObject *pkChild, bool bFirstAvail);
+  virtual void InsertChildAt(unsigned i, NiAVObject *pkChild);
+  virtual void DetachChild(NiAVObject *pkChild);
+  virtual void DetachChild(NiAVObject *pkChild, NiPointer<NiAVObject> &aspAVObject);
+};
+
+class bhkNPCollisionObject : public NiRefObject {
+public:
+  NiAVObject *m_pkSceneObject;
+};
+namespace bhkUtilFunctions {
+bhkNPCollisionObject *FindFirstCollisionObject(NiAVObject *apObject);
+}
+
+namespace {
+// src: PC_PDB_2019 0x1402b27c0
+void FixRootBoneCollision(NiPointer<NiNode> &arspRootBone) {
+  bhkNPCollisionObject *collision = bhkUtilFunctions::FindFirstCollisionObject(arspRootBone);
+  NiPointer<NiNode> node(collision && collision->m_pkSceneObject
+                            ? collision->m_pkSceneObject->IsNode()
+                            : nullptr);
+  if (node != arspRootBone && node && node->m_pkParent) {
+    NiUpdateData updateData;
+    arspRootBone->Update(updateData);
+    node->m_pkParent->DetachChild(node);
+
+    NiTransform newRootTransfLS;
+    {
+      NiTransform colObjTransfInv;
+      colObjTransfInv.m_fScale = real_3f800000;
+      InvertTransform(colObjTransfInv, node->m_kWorld);
+      const NiTransform product = colObjTransfInv * arspRootBone->m_kWorld;
+      newRootTransfLS = product;
+    }
+    arspRootBone->m_kLocal = newRootTransfLS;
+    node->AttachChild(arspRootBone, true);
+
+    if (arspRootBone) {
+      NiExtraData *extra = arspRootBone->GetExtraData(BSDismembermentLimbExtraData_sTag);
+      if (extra) {
+        node->AddExtraData(extra);
+        arspRootBone->RemoveExtraData(BSDismembermentLimbExtraData_sTag);
+      }
+    }
+    arspRootBone = node;
+  }
+}
+}
+}   // namespace ns_FixRootBoneCollision
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
+
 // @f4 0x1402b2a70
 #pragma push_macro("VSLOT")
 namespace ns_ApplyCachedHavokPhysicsLoadData {
@@ -581,8 +1689,412 @@ namespace
 }   // namespace ns_ApplyCachedHavokPhysicsLoadData
 #pragma pop_macro("VSLOT")
 
+// @f4 0x1402b4200
+#pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
+namespace ns_BSDismember_lambda_b9bbc979_operator_call {
+#define NIPOINT3A_SPECIAL_MEMBERS
+
+struct NiAVObject : NiRefObject {
+  BSFixedString name;
+};
+
+class BSGeometrySegmentData {
+public:
+  unsigned int GetSubSegmentCount(unsigned int) const;
+  unsigned int GetStartIndex(unsigned int, unsigned int) const;
+  unsigned int GetNumPrimitives(unsigned int, unsigned int) const;
+  bool GetSegmentEmpty(unsigned int, unsigned int) const;
+  bool IsSubSegmentCuttable(unsigned int, unsigned int) const;
+};
+
+namespace BSGraphics {
+class VertexBuffer;
+class IndexBuffer;
+class StructuredBuffer;
+class Renderer {
+public:
+  void SetComputeConstants(unsigned char *apData, unsigned int auiBytes);
+  void CSSetStructuredBufferUAV(unsigned int auiSlot, StructuredBuffer *apBuffer);
+  void CSSetStructuredBufferSR(unsigned int auiSlot, StructuredBuffer *apBuffer);
+  void MarkStructuredBufferForReadBack(StructuredBuffer *apBuffer);
+  void ClearBufferUAVSRV(VertexBuffer *apBuffer);
+  void ClearBufferUAVSRV(IndexBuffer *apBuffer);
+  void ClearComputeShader();
+};
+} // namespace BSGraphics
+extern BSGraphics::Renderer BSGraphics_gRenderer;
+extern void BSGraphics_Renderer_CreateBufferSR_VertexBuffer(BSGraphics::Renderer *self, BSGraphics::VertexBuffer *apBuffer);
+extern void BSGraphics_Renderer_CreateBufferSR_IndexBuffer(BSGraphics::Renderer *self, BSGraphics::IndexBuffer *apBuffer);
+extern void BSGraphics_Renderer_CreateBufferUAV_IndexBuffer(BSGraphics::Renderer *self, BSGraphics::IndexBuffer *apBuffer);
+extern void BSGraphics_Renderer_CreateBufferUAV_VertexBuffer(BSGraphics::Renderer *self, BSGraphics::VertexBuffer *apBuffer);
+extern void BSGraphics_Renderer_Lock(BSGraphics::Renderer *self);
+extern void BSGraphics_Renderer_CSSetBufferSR_IndexBuffer(BSGraphics::Renderer *self, unsigned int aSlot, BSGraphics::IndexBuffer *apBuffer);
+extern void BSGraphics_Renderer_CSSetBufferSR_VertexBuffer(BSGraphics::Renderer *self, unsigned int aSlot, BSGraphics::VertexBuffer *apBuffer);
+extern void BSGraphics_Renderer_CSSetBufferUAV_VertexBuffer(BSGraphics::Renderer *self, unsigned int aSlot, BSGraphics::VertexBuffer *apBuffer);
+extern void BSGraphics_Renderer_CSSetBufferUAV_IndexBuffer(BSGraphics::Renderer *self, unsigned int aSlot, BSGraphics::IndexBuffer *apBuffer);
+extern void BSGraphics_Renderer_Unlock(BSGraphics::Renderer *self);
+
+class Dispatcher {
+public:
+  virtual void Slot0();
+  virtual void Slot1();
+  virtual void Dispatch(unsigned int, unsigned int, unsigned int, unsigned int);
+};
+extern Dispatcher *BSDismemberCompute_pDismemberCS;
+
+struct RendererData {
+  char state[8];
+  BSGraphics::VertexBuffer *vertexBuffer;
+  BSGraphics::IndexBuffer *indexBuffer;
+};
+
+class BSSubIndexTriShape {
+public:
+  struct Operations {
+    void (*baseOperations[59])();
+    BSGeometrySegmentData *(*getSegmentData)(BSSubIndexTriShape *);
+    void (*segmentOperation)();
+    BSGraphics::IndexBuffer *(*getCustomIndexBuffer)(BSSubIndexTriShape *);
+  };
+  const Operations *vtable;
+  char sceneObjectBoundsAndProperties[0x140 - sizeof(Operations *)];
+  void *pSkin;
+  RendererData *rendererData;
+  BSGeometrySegmentData *GetSegmentData() { return vtable->getSegmentData(this); }
+  BSGraphics::IndexBuffer *GetCustomIndexBuffer() { return vtable->getCustomIndexBuffer(this); }
+};
+
+struct BSTObjectArenaScrapAllocBase {
+  void *heap;
+  BSTObjectArenaScrapAllocBase();
+};
+
+struct Chunk {
+  unsigned int entries[32];
+  Chunk *next;
+};
+struct ChunkQueue {
+  BSTObjectArenaScrapAllocBase allocator;
+  Chunk *head, **tailLink, *tail, *freeList;
+  unsigned int *write, *read;
+  unsigned int count;
+  ChunkQueue() : head(0), tailLink(&head), tail(0), freeList(0), write(0), read(0), count(0) {}
+  ~ChunkQueue();
+};
+struct IndexList : ChunkQueue {};
+// The fourth argument receives the matching indices in the chunk queue.
+extern void BSGeometrySegmentData_GetSubSegmentIndicesForBoneName(const BSGeometrySegmentData *, unsigned int, const BSFixedString &, IndexList *,
+                          bool);
+
+struct ArenaIterator {
+  unsigned int *p;
+  Chunk *chunk;
+  unsigned int *end;
+  __forceinline ArenaIterator(IndexList &list) : p(list.read), chunk(list.head), end(chunk->entries + 32) {}
+  __forceinline unsigned int operator*() const { return *p; }
+  __forceinline void operator++() {
+    if (++p >= end) {
+      chunk = chunk->next;
+      if (chunk) {
+        p = chunk->entries;
+        end = chunk->entries + 32;
+      }
+    }
+  }
+};
+static __forceinline bool Contains(IndexList &list, unsigned int value) {
+  if (list.count == 0)
+    return false;
+  ArenaIterator it(list);
+  bool found = false;
+  unsigned int keepGoing = 1;
+  for (unsigned int remaining = list.count; remaining; ++it) {
+    --remaining;
+    if (keepGoing != 1)
+      break;
+    if (*it == value) {
+      found = true;
+      keepGoing = 0;
+    } else {
+      keepGoing = 1;
+    }
+  }
+  return found;
+}
+class BGSDismembermentManager;
+namespace BSDismember {
+struct ComputeSegmentData {
+  unsigned int range, whole, below, above;
+  __forceinline void Set(unsigned int start, unsigned int primitives, unsigned int aWhole,
+                         unsigned int aBelow, unsigned int aAbove) {
+    range = (start << 16) | (unsigned short)primitives;
+    whole = aWhole;
+    below = aBelow;
+    above = aAbove;
+  }
+};
+struct DismemberCSData {
+  NiPoint3A RefPoseBinormal;
+  NiPoint3A RefPoseTangent;
+  NiTransform RefPose;
+  char outputState[0x70];
+  unsigned int OriginalStride;
+  unsigned int NewStride;
+  unsigned __int64 OriginalVertexDesc;
+  unsigned __int64 NewVertexDesc;
+  unsigned int CreatedVertexBufferSize;
+  BSGraphics::VertexBuffer *pNewVertexBuffer;
+  unsigned int NewVertexBufferSize;
+  BSGraphics::StructuredBuffer *pOutputStructuredBuffer;
+  BSGraphics::IndexBuffer *pNewBodyIndexBuffer;
+  unsigned int NewBodyIndexBufferSize;
+  BSGraphics::IndexBuffer *pNewLimbIndexBuffer;
+  unsigned int NewLimbIndexBufferSize;
+  unsigned int NewSubsegmentBufferSize;
+  BSGraphics::IndexBuffer *pNewStumpIndexBuffer;
+  BSGraphics::IndexBuffer *pNewLimbStumpIndexBuffer;
+  BSGraphics::IndexBuffer *pNewBodyMeatCuffIndexBuffer;
+  BSGraphics::IndexBuffer *pNewLimbMeatCuffIndexBuffer;
+  NiTransform SharedXForm;
+  NiTransform OriginOffset;
+  __m128 CutPos;
+  __m128 CutNormal;
+  BSSubIndexTriShape *pOriginalTri;
+  unsigned int SegmentId;
+  // The two cut vectors arrive as aligned copies.
+  DismemberCSData(BSSubIndexTriShape *apTri, const __m128 &arCutPos, const __m128 &arCutNormal,
+                  const NiTransform &arSharedXForm, const NiTransform &arReferencePose,
+                  unsigned int aSegmentId);
+};
+} // namespace BSDismember
+
+struct DataArray : BSTArrayHeapAllocator, BSTArrayBase {
+  __forceinline void Add(BSDismember::DismemberCSData *const &value) {
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
+    unsigned int index = AddUninitialized(functor, capacity, sizeof(BSDismember::DismemberCSData *));
+    if (index != 0xffffffff) {
+      BSDismember::DismemberCSData **slot = static_cast<BSDismember::DismemberCSData **>(data) + index;
+      if (slot)
+        *slot = value;
+    }
+  }
+};
+struct DismemberInfo {
+  NiTransform referencePose;
+  char poseState[0x10];
+  NiAVObject *bone;
+  char boneState[0x3c];
+  unsigned int segmentId;
+  char idState[8];
+  DataArray dataA;
+};
+
+// The callback receives the captured state first and the shape by reference.
+struct Closure {
+  NiPoint3A &cutPos;
+  NiPoint3A &cutNormal;
+  NiTransform &sharedXForm;
+  DismemberInfo &info;
+  BGSDismembermentManager *manager;
+};
+
+template <class T> static inline void AddToBuffer(unsigned char *apBuffer, unsigned int &auiOffset, const T &aValue) {
+  *reinterpret_cast<T *>(apBuffer + auiOffset) = aValue;
+  auiOffset += sizeof(T);
+}
+
+static inline void AlignBuffer(unsigned int &auiOffset) { auiOffset = (auiOffset + 15) & ~15u; }
+
+// The manager arrives first, followed by the source and output arguments.
+// @f4-second-body 0x1402b00b0
+void BGSDismembermentManager_FillConstantBuffer(BGSDismembermentManager *manager, const BSDismember::DismemberCSData &arDismemberData,
+                   BSDismember::ComputeSegmentData *const apComputeSegmentData,
+                   const unsigned int &numSegments,
+                   const unsigned int &aConstantBufferSizeMax,
+                   unsigned char *apConstantBuffer) {
+  unsigned int uiOffset = 0;
+  const unsigned int normalOffset = (unsigned int)((arDismemberData.OriginalVertexDesc >> 14) & 0x3c);
+  const unsigned int tangentOffset = (unsigned int)((arDismemberData.OriginalVertexDesc >> 18) & 0x3c);
+  const unsigned int texCoordOffset = (unsigned int)((arDismemberData.OriginalVertexDesc >> 6) & 0x3c);
+  const unsigned int secondaryTexCoordOffset = (unsigned int)((arDismemberData.OriginalVertexDesc >> 10) & 0x3c);
+  const unsigned int colorOffset = (unsigned int)((arDismemberData.OriginalVertexDesc >> 22) & 0x3c);
+  const unsigned int skinOffset = (unsigned int)((arDismemberData.OriginalVertexDesc >> 26) & 0x3c);
+  const unsigned int newAttributeOffset = (unsigned int)((arDismemberData.NewVertexDesc >> 34) & 0x3c);
+  const unsigned int originalStride = arDismemberData.OriginalStride;
+
+  // Each rotation column occupies three floats and one unused lane.
+  NiPoint4 tmp;
+  tmp.m_pt[0] = arDismemberData.RefPose.m_Rotate.m_pEntry[0].v.x;
+  tmp.m_pt[1] = arDismemberData.RefPose.m_Rotate.m_pEntry[1].v.x;
+  tmp.m_pt[2] = arDismemberData.RefPose.m_Rotate.m_pEntry[2].v.x;
+  AddToBuffer(apConstantBuffer, uiOffset, _mm_load_ps(tmp.m_pt));
+  tmp.m_pt[0] = arDismemberData.RefPose.m_Rotate.m_pEntry[0].v.y;
+  tmp.m_pt[1] = arDismemberData.RefPose.m_Rotate.m_pEntry[1].v.y;
+  tmp.m_pt[2] = arDismemberData.RefPose.m_Rotate.m_pEntry[2].v.y;
+  AddToBuffer(apConstantBuffer, uiOffset, _mm_load_ps(tmp.m_pt));
+  tmp.m_pt[0] = arDismemberData.RefPose.m_Rotate.m_pEntry[0].v.z;
+  tmp.m_pt[1] = arDismemberData.RefPose.m_Rotate.m_pEntry[1].v.z;
+  tmp.m_pt[2] = arDismemberData.RefPose.m_Rotate.m_pEntry[2].v.z;
+  AddToBuffer(apConstantBuffer, uiOffset, _mm_load_ps(tmp.m_pt));
+  AddToBuffer(apConstantBuffer, uiOffset, arDismemberData.CutPos);
+  AddToBuffer(apConstantBuffer, uiOffset, arDismemberData.CutNormal);
+  AddToBuffer(apConstantBuffer, uiOffset, originalStride);
+  AddToBuffer(apConstantBuffer, uiOffset, normalOffset);
+  AddToBuffer(apConstantBuffer, uiOffset, tangentOffset);
+  AddToBuffer(apConstantBuffer, uiOffset, texCoordOffset);
+  AddToBuffer(apConstantBuffer, uiOffset, secondaryTexCoordOffset);
+  AddToBuffer(apConstantBuffer, uiOffset, colorOffset);
+  AddToBuffer(apConstantBuffer, uiOffset, skinOffset);
+  AddToBuffer(apConstantBuffer, uiOffset, newAttributeOffset);
+  AddToBuffer(apConstantBuffer, uiOffset, arDismemberData.NewStride);
+  AlignBuffer(uiOffset);
+  AddToBuffer(apConstantBuffer, uiOffset, 1u);
+  AddToBuffer(apConstantBuffer, uiOffset, numSegments);
+  AddToBuffer(apConstantBuffer, uiOffset, arDismemberData.NewBodyIndexBufferSize);
+  AlignBuffer(uiOffset);
+  for (unsigned int i = 0; i < 12; ++i) {
+    AddToBuffer(apConstantBuffer, uiOffset, apComputeSegmentData[i].range);
+    AddToBuffer(apConstantBuffer, uiOffset, apComputeSegmentData[i].whole);
+    AddToBuffer(apConstantBuffer, uiOffset, apComputeSegmentData[i].below);
+    AddToBuffer(apConstantBuffer, uiOffset, apComputeSegmentData[i].above);
+  }
+}
+
+// src: PC_PDB_2019 0x1402b4200
+int BSDismember_lambda_b9bbc979_operator_call(Closure *self, BSSubIndexTriShape *const &arShape) {
+  BSDismember::DismemberCSData *data;
+  void *memory = MemoryManager::Instance().Allocate(sizeof(BSDismember::DismemberCSData), 0, false);
+  if (memory) {
+    const DismemberInfo &info = self->info;
+    BSSubIndexTriShape *tri = arShape;
+    data = ::new (memory) BSDismember::DismemberCSData(tri, self->cutPos, self->cutNormal, self->sharedXForm,
+                                                       info.referencePose, info.segmentId);
+  } else
+    data = 0;
+  BSGeometrySegmentData *segments = arShape->GetSegmentData();
+  BSGraphics::IndexBuffer *indexBuffer = data->pOriginalTri->GetCustomIndexBuffer();
+  RendererData *rendererData = data->pOriginalTri->rendererData;
+  if (!indexBuffer)
+    indexBuffer = rendererData->indexBuffer;
+  BSGraphics_Renderer_CreateBufferSR_VertexBuffer(&BSGraphics_gRenderer, rendererData->vertexBuffer);
+  BSGraphics_Renderer_CreateBufferSR_IndexBuffer(&BSGraphics_gRenderer, indexBuffer);
+  BSGraphics_Renderer_CreateBufferUAV_IndexBuffer(&BSGraphics_gRenderer, data->pNewBodyIndexBuffer);
+  BSGraphics_Renderer_CreateBufferUAV_VertexBuffer(&BSGraphics_gRenderer, data->pNewVertexBuffer);
+  BSGraphics_Renderer_CreateBufferUAV_IndexBuffer(&BSGraphics_gRenderer, data->pNewStumpIndexBuffer);
+  BSGraphics_Renderer_CreateBufferUAV_IndexBuffer(&BSGraphics_gRenderer, data->pNewLimbIndexBuffer);
+  BSGraphics_Renderer_CreateBufferUAV_IndexBuffer(&BSGraphics_gRenderer, data->pNewLimbStumpIndexBuffer);
+  BSGraphics_Renderer_CreateBufferUAV_IndexBuffer(&BSGraphics_gRenderer, data->pNewBodyMeatCuffIndexBuffer);
+  BSGraphics_Renderer_CreateBufferUAV_IndexBuffer(&BSGraphics_gRenderer, data->pNewLimbMeatCuffIndexBuffer);
+
+  typedef BSDismember::ComputeSegmentData Segment;
+  enum { segmentLimit = 12, segmentBytes = segmentLimit * sizeof(Segment), constantBytes = 0x150 };
+
+  // The final probe can write a thirteenth record. The output reuses its space after the loop.
+  __declspec(align(16)) unsigned char scratch[segmentBytes + constantBytes];
+  Segment *computeSegmentData = ::new (scratch) Segment[segmentLimit + 1];
+  memset(computeSegmentData, 0, segmentBytes);
+  const unsigned int subSegmentCount = segments->GetSubSegmentCount(self->info.segmentId);
+  unsigned int numSegments;
+  const unsigned int limitedCount =
+      subSegmentCount < segmentLimit - 1 ? subSegmentCount : segmentLimit - 1;
+  if (limitedCount != 0) {
+    IndexList subSegsPerBipedPartA;
+    BSGeometrySegmentData_GetSubSegmentIndicesForBoneName(segments, self->info.segmentId, self->info.bone->name, &subSegsPerBipedPartA, true);
+    unsigned int minIndex = ~0u;
+    unsigned int maxIndex = ~0u;
+    {
+      Chunk *chunk = subSegsPerBipedPartA.head;
+      unsigned int *p = subSegsPerBipedPartA.read;
+      uintptr_t end = reinterpret_cast<uintptr_t>(chunk) + sizeof(chunk->entries);
+      unsigned int remaining = subSegsPerBipedPartA.count;
+      while (remaining) {
+        unsigned int value = *p;
+        --remaining;
+        if (minIndex == ~0u || value < minIndex)
+          minIndex = value;
+        if (maxIndex == ~0u || value > maxIndex)
+          maxIndex = value;
+        if (reinterpret_cast<uintptr_t>(++p) >= end) {
+          chunk = chunk->next;
+          if (chunk) {
+            p = chunk->entries;
+            end = reinterpret_cast<uintptr_t>(chunk) + sizeof(chunk->entries);
+          }
+        }
+      }
+    }
+    for (unsigned int i = 0; segmentLimit >= i; ++i) {
+      unsigned int start = segments->GetStartIndex(self->info.segmentId, i);
+      unsigned int primitives = segments->GetNumPrimitives(self->info.segmentId, i);
+      if (segments->GetSegmentEmpty(self->info.segmentId, i))
+        continue;
+      if (subSegsPerBipedPartA.count) {
+        bool found = Contains(subSegsPerBipedPartA, i);
+        if (found && segments->IsSubSegmentCuttable(self->info.segmentId, i)) {
+          computeSegmentData[i].Set(start, primitives, 0, 0, 0);
+          continue;
+        }
+        bool below = subSegsPerBipedPartA.count != 0 && i < minIndex;
+        bool above = subSegsPerBipedPartA.count != 0 && i > maxIndex;
+        if (below || above) {
+          computeSegmentData[i].Set(start, primitives, 0, below, above);
+        } else {
+          computeSegmentData[i].Set(start, primitives, 1, 0, 0);
+        }
+      } else {
+        computeSegmentData[i].Set(start, primitives, 1, 0, 0);
+      }
+    }
+    numSegments = limitedCount;
+  } else {
+    unsigned int start = segments->GetStartIndex(self->info.segmentId, 0xff);
+    unsigned int primitives = segments->GetNumPrimitives(self->info.segmentId, 0xff);
+    computeSegmentData[0].Set(start, primitives, 1, 0, 0);
+    numSegments = 1;
+  }
+  unsigned char *constantBuffer = scratch + segmentBytes;
+  {
+    const unsigned int constantBufferSizeC = constantBytes;
+    BGSDismembermentManager_FillConstantBuffer(self->manager, *data, computeSegmentData, numSegments, constantBufferSizeC,
+                  constantBuffer);
+  }
+  BSGraphics_Renderer_Lock(&BSGraphics_gRenderer);
+  BSGraphics_gRenderer.SetComputeConstants(constantBuffer, constantBytes);
+  BSGraphics_Renderer_CSSetBufferSR_IndexBuffer(&BSGraphics_gRenderer, 0, indexBuffer);
+  BSGraphics_Renderer_CSSetBufferSR_VertexBuffer(&BSGraphics_gRenderer, 1, rendererData->vertexBuffer);
+  BSGraphics_gRenderer.CSSetStructuredBufferUAV(0, data->pOutputStructuredBuffer);
+  BSGraphics_Renderer_CSSetBufferUAV_VertexBuffer(&BSGraphics_gRenderer, 1, data->pNewVertexBuffer);
+  BSGraphics_Renderer_CSSetBufferUAV_IndexBuffer(&BSGraphics_gRenderer, 2, data->pNewBodyIndexBuffer);
+  BSGraphics_Renderer_CSSetBufferUAV_IndexBuffer(&BSGraphics_gRenderer, 3, data->pNewStumpIndexBuffer);
+  BSGraphics_Renderer_CSSetBufferUAV_IndexBuffer(&BSGraphics_gRenderer, 4, data->pNewLimbIndexBuffer);
+  BSGraphics_Renderer_CSSetBufferUAV_IndexBuffer(&BSGraphics_gRenderer, 5, data->pNewLimbStumpIndexBuffer);
+  BSGraphics_Renderer_CSSetBufferUAV_IndexBuffer(&BSGraphics_gRenderer, 6, data->pNewBodyMeatCuffIndexBuffer);
+  BSGraphics_Renderer_CSSetBufferUAV_IndexBuffer(&BSGraphics_gRenderer, 7, data->pNewLimbMeatCuffIndexBuffer);
+  BSDismemberCompute_pDismemberCS->Dispatch(0, 1, 1, 1);
+  BSGraphics_gRenderer.MarkStructuredBufferForReadBack(data->pOutputStructuredBuffer);
+  BSGraphics_gRenderer.CSSetStructuredBufferSR(0, 0);
+  BSGraphics_gRenderer.CSSetStructuredBufferSR(1, 0);
+  BSGraphics_gRenderer.CSSetStructuredBufferUAV(0, 0);
+  BSGraphics_gRenderer.CSSetStructuredBufferUAV(1, 0);
+  BSGraphics_gRenderer.CSSetStructuredBufferUAV(2, 0);
+  BSGraphics_gRenderer.CSSetStructuredBufferUAV(3, 0);
+  BSGraphics_gRenderer.CSSetStructuredBufferUAV(4, 0);
+  BSGraphics_gRenderer.CSSetStructuredBufferUAV(5, 0);
+  BSGraphics_gRenderer.CSSetStructuredBufferUAV(6, 0);
+  BSGraphics_gRenderer.CSSetStructuredBufferUAV(7, 0);
+  BSGraphics_gRenderer.ClearBufferUAVSRV(rendererData->vertexBuffer);
+  BSGraphics_gRenderer.ClearBufferUAVSRV(indexBuffer);
+  BSGraphics_gRenderer.ClearComputeShader();
+  BSGraphics_Renderer_Unlock(&BSGraphics_gRenderer);
+
+  self->info.dataA.Add(data);
+  return 1;
+}
+}   // namespace ns_BSDismember_lambda_b9bbc979_operator_call
+#pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
+
 // @f4 0x1402b7290
-namespace ns_lambda_a925fb6c_operator_call {
+namespace ns_BSDismember_lambda_a925fb6c_operator_call {
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -615,17 +2127,17 @@ public:
     BSSpinLock kLock;  // +0x110
 };
 
-extern Unknown_Manager* BSTSingletonSDMBase_pinstanceS_15;
+extern Unknown_Manager* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
-struct Unknown1402b7380Lambda {
-    BSContainer::ForEachResult lambda_5a24c1c7_operator_call(Unknown_Element*& arElement) const;
+struct LocalUnknown_Lambda {
+    BSContainer::ForEachResult BSDismember_lambda_5a24c1c7_operator_call(Unknown_Element*& arElement) const;
 
     Unknown_Decal* pDecal;
     uint64_t uiCapture08;
     uint64_t uiCapture10;
 };
 
-struct Unknown1402b7290Lambda {
+struct Unknown_Lambda {
     BSContainer::ForEachResult operator()(Unknown_Decal& arDecal) const;
 
     uint64_t uiCapture00;
@@ -633,18 +2145,18 @@ struct Unknown1402b7290Lambda {
 };
 
 // src: PC_PDB_2019 0x1402b7290
-BSContainer::ForEachResult Unknown1402b7290Lambda::operator()(Unknown_Decal& arDecal) const
+BSContainer::ForEachResult Unknown_Lambda::operator()(Unknown_Decal& arDecal) const
 {
-    Unknown1402b7380Lambda kFunctor = { &arDecal, uiCapture00, uiCapture08 };
-    Unknown_Manager* pManager = BSTSingletonSDMBase_pinstanceS_15;
+    LocalUnknown_Lambda kFunctor = { &arDecal, uiCapture00, uiCapture08 };
+    Unknown_Manager* pManager = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     BSAutoLock<BSSpinLock> kAutoLock(pManager->kLock);
     for (Unknown_Element*& rElement : pManager->kArray) {
-        if (kFunctor.lambda_5a24c1c7_operator_call(rElement) != BSContainer::kContinue)
+        if (kFunctor.BSDismember_lambda_5a24c1c7_operator_call(rElement) != BSContainer::kContinue)
             break;
     }
     return BSContainer::kContinue;
 }
-}   // namespace ns_lambda_a925fb6c_operator_call
+}   // namespace ns_BSDismember_lambda_a925fb6c_operator_call
 
 // @f4 0x1402b92d0
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_d2df51ce {
@@ -813,7 +2325,7 @@ RegistryEntry* EntryRegistry::NiExtraDataContainer_GetOrCreate_lambda_fef31736(v
 }   // namespace ns_NiExtraDataContainer_GetOrCreate_lambda_fef31736
 
 // @f4 0x1402b98e0
-namespace ns_BSTBTreePolicy_InsertEntry_BSDismember {
+namespace ns_BSTBTreePolicy_InsertEntry_NiPointer_bhkNPCollisionObject_PreviousValueInvokedDetect {
 class bhkNPCollisionObject : public NiRefObject
 {
 };
@@ -975,10 +2487,10 @@ bool CollisionScrapTree::InsertEntry(Node* apNode, unsigned& aruiHeightModified,
     }
     return success;
 }
-}   // namespace ns_BSTBTreePolicy_InsertEntry_BSDismember
+}   // namespace ns_BSTBTreePolicy_InsertEntry_NiPointer_bhkNPCollisionObject_PreviousValueInvokedDetect
 
 // @f4 0x1402b9c50
-namespace ns_BSTBTreePolicy_InsertEntry_BSDismember_2 {
+namespace ns_BSTBTreePolicy_InsertEntry_BSFixedString_BSDismember_BoneMapEntry_PreviousValueInvokedDetect {
 class BSFixedString {
 public:
   const void *entry;
@@ -1126,10 +2638,10 @@ bool BoneMapTree::InsertEntry(
   }
   return ok;
 }
-}   // namespace ns_BSTBTreePolicy_InsertEntry_BSDismember_2
+}   // namespace ns_BSTBTreePolicy_InsertEntry_BSFixedString_BSDismember_BoneMapEntry_PreviousValueInvokedDetect
 
 // @f4 0x1402b9fc0
-namespace ns_BSTBTreePolicy_InsertEntry_BSDismember_3 {
+namespace ns_BSTBTreePolicy_InsertEntry_NiPointer_bhkNPCollisionObject_BSTScrapSet {
 // src: PC_PDB_2019 0x1402b9fc0
 
 // The engine's reference-counted base: vtable first, the count at +8, and
@@ -1283,10 +2795,10 @@ bool BSTBTreePolicy<T_Key, T_Value, T_Entry, T_Allocator, N, B>::InsertEntry(Nod
 }
 
 template bool BSTBTreePolicy<NiPointer<bhkNPCollisionObject>, NiPointer<bhkNPCollisionObject>, BSTScrapSet<NiPointer<bhkNPCollisionObject> >::Entry, BSTObjectArenaScrapAlloc, 128, false>::InsertEntry<BSTBTreePolicy<NiPointer<bhkNPCollisionObject>, NiPointer<bhkNPCollisionObject>, BSTScrapSet<NiPointer<bhkNPCollisionObject> >::Entry, BSTObjectArenaScrapAlloc, 128, false>::NoOpFunctor>(Node*& arpNode, const NiPointer<bhkNPCollisionObject>& arKey, const NiPointer<bhkNPCollisionObject>& arValue, NoOpFunctor& arFunctor, bool abRequireUnique);
-}   // namespace ns_BSTBTreePolicy_InsertEntry_BSDismember_3
+}   // namespace ns_BSTBTreePolicy_InsertEntry_NiPointer_bhkNPCollisionObject_BSTScrapSet
 
 // @f4 0x1402ba0d0
-namespace ns_BSTBTreePolicy_InsertEntry_BSDismember_4 {
+namespace ns_BSTBTreePolicy_InsertEntry_BSFixedString_uint_BSDismember_BoneMapEntry {
 
 // Inserts a key into a B-tree; when the root splits, a new root holding the promoted entry is made.
 
@@ -1405,10 +2917,10 @@ bool BSTBTreePolicy<Key, Value, Entry, Allocator, NodeSize, Flags>::InsertEntry(
 typedef BSTBTreePolicy<BSFixedString, uint32_t, BSDismember::BoneMapEntry, BSTObjectArenaScrapAlloc, 128, 0> BoneMapTreePolicy;
 
 template bool BoneMapTreePolicy::InsertEntry<BoneMapTreePolicy::NoOpFunctor>(BoneMapTreePolicy::Node*&, const BSFixedString&, const uint32_t&, BoneMapTreePolicy::NoOpFunctor&, bool);
-}   // namespace ns_BSTBTreePolicy_InsertEntry_BSDismember_4
+}   // namespace ns_BSTBTreePolicy_InsertEntry_BSFixedString_uint_BSDismember_BoneMapEntry
 
 // @f4 0x1402bc5c0
-namespace ns_BSTBTreePolicy_dtor_BSDismember {
+namespace ns_BSTBTreePolicy_dtor_NiPointer {
 // Reference-counted pointer to an engine object: releasing it deletes the object when the
 // count reaches zero through its virtual DeleteThis.
 class bhkNPCollisionObject
@@ -1534,7 +3046,7 @@ BSTBTreePolicy<Key, Value, Entry, Alloc, PageSize, Unique>::~BSTBTreePolicy()
 }
 
 template class BSTBTreePolicy<NiPointer<bhkNPCollisionObject>, NiPointer<bhkNPCollisionObject>, BSTScrapSet<NiPointer<bhkNPCollisionObject> >::Entry, BSTObjectArenaScrapAlloc, 128, 0>;
-}   // namespace ns_BSTBTreePolicy_dtor_BSDismember
+}   // namespace ns_BSTBTreePolicy_dtor_NiPointer
 
 // @f4 0x1402bce10
 namespace ns_FinalizeDismembermentData_dtor {
@@ -1657,144 +3169,108 @@ FinalizeDismembermentData::~FinalizeDismembermentData()
 }
 }   // namespace ns_FinalizeDismembermentData_dtor
 
-// @f4 0x1402bec40
-namespace ns_BSDismember_CloneBoneFunctor_DoClone {
-class BSFixedString {
-public:
-  const char *data;
-};
-extern const char *FixedStrings_strLimbNodeName;
-class BSCloningProcess;
-struct NodeMethods;
-class NiNode {
-public:
-  NodeMethods *methods;
-  long refs;
-  BSFixedString name;
-  char sceneData[232];
-  void *collision;
-  unsigned __int64 flags;
-  bool testFlag(unsigned bit) const {
-    return static_cast<unsigned char>(flags >> bit) & 1;
-  }
-};
-struct NodeMethods {
-  void *typeChecks[6];
-  NiNode *(*asFadeNode)(NiNode *);
-  void *sceneMethods[51];
-  void (*attachChild)(NiNode *, NiNode *, bool);
-};
-class BSScrapArrayAllocator {
-public:
-  void *heap;
-  NiNode **data;
-  unsigned capacity;
-};
-extern void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator *);
-extern void BSTArrayBase_ctor(BSTArrayBase *);
-extern void BSTArrayBase_dtor(BSTArrayBase *);
-struct CloneIterator {
-  NiNode **pos;
-  explicit CloneIterator(NiNode **p) : pos(p) {}
-  NiNode *operator*() const { return *pos; }
-  void operator++() { ++pos; }
-  bool operator!=(const CloneIterator &other) const { return pos != other.pos; }
-};
-struct ChildClones : BSScrapArrayAllocator, BSTArrayBase {
-  ChildClones() {
-    heap = 0;
-    data = 0;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-  }
-  ~ChildClones() {
-    if (data) {
-      BSScrapArrayAllocator_Deallocate(this);
-      size = 0;
-    }
-    BSTArrayBase_dtor(this);
-  }
-  CloneIterator begin() const {
-    NiNode **p = data;
-    if (!size)
-      p = 0;
-    return CloneIterator(p);
-  }
-  CloneIterator end() const { return CloneIterator(!size ? 0 : data + size); }
-};
-struct BoneMap {
-  char tree[16];
-  void *root;
-};
-struct DismemberInput {
-  char state[80];
-  NiNode *hitBone;
-};
-extern bool BSTBTreePolicy_Search_BSDismember(void *, const BSFixedString &, void *);
-extern NiNode *BSDismember_CloneBone(NiNode *, BSCloningProcess &, bool);
-namespace BSDismember {
-class CloneBoneFunctor {
-  BoneMap &rMap;
-  const DismemberInput &rInput;
-  BSCloningProcess &rProc;
-  NiNode *pRoot, *pHitBone;
-  bool bStopCloning, bFoundHavok;
+// @f4 0x1402be0a0
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_BSDismembermentExtraData_AnySeveredLimbObjectsForBodyPart {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-private:
-  NiNode *DoClone(NiNode *, bool, bool);
-};
-struct ChildVisitor {
-  CloneBoneFunctor &operation;
-  bool &cloneNeeded;
-  bool &parentNeedsClone;
-  bool &collisionNeeded;
-  ChildClones &out;
-};
-} // namespace BSDismember
-extern void NiNode_ForEachChild_lambda_cca81bb2(NiNode *, BSDismember::ChildVisitor &);
-namespace BSDismember {
-// src: PC_PDB_2019 0x1402bec40
-NiNode *CloneBoneFunctor::DoClone(NiNode *apNode, bool abParentNeedsClone,
-                                  bool abNeedCollision) {
-  NiNode *result = 0;
-  if (apNode && apNode->name.data != FixedStrings_strLimbNodeName) {
-    ChildClones childCloneA;
-    bool bcloneNeeded = false, bcollisionNeeded = false;
-    if (abNeedCollision || apNode->name.data == rInput.hitBone->name.data)
-      bcollisionNeeded = true;
-    struct NoOpFunctor {
-    } visitor;
-    if (rMap.root && BSTBTreePolicy_Search_BSDismember(rMap.root, apNode->name, &visitor))
-      bcloneNeeded = true;
-    ChildVisitor collect = {*this, bcloneNeeded, abParentNeedsClone,
-                            bcollisionNeeded, childCloneA};
-    NiNode_ForEachChild_lambda_cca81bb2(apNode, collect);
-    if (childCloneA.size &&
-        !(apNode->testFlag(14) && apNode->methods->asFadeNode(apNode))) {
-      if (!bStopCloning)
-        bcloneNeeded = true;
-      for (auto child : childCloneA) {
-        if (child->collision) {
-          bFoundHavok = true;
-          break;
-        }
-      }
-      if (!bFoundHavok)
-        bcloneNeeded = true;
-    }
-    if (apNode == pRoot)
-      bStopCloning = true;
-    if (bcloneNeeded || (abParentNeedsClone && childCloneA.size) ||
-        childCloneA.size > 1) {
-      result = BSDismember_CloneBone(apNode, rProc, bcollisionNeeded);
-      if (apNode->name.data == rInput.hitBone->name.data)
-        pHitBone = result;
-      for (auto child : childCloneA)
-        result->methods->attachChild(result, child, true);
-    } else if (childCloneA.size == 1)
-      result = childCloneA.data[0];
-  }
-  return result;
+namespace BGSBodyPartDefs {
+    // src: PC_PDB_2019 (name); values not needed here
+    enum LIMB_ENUM { LIMB_NONE = -1 };
 }
-} // namespace BSDismember
-}   // namespace ns_BSDismember_CloneBoneFunctor_DoClone
+
+extern BSFixedString BSDismembermentLimbExtraData_sTag;   // the limb extra data's name
+
+// src: PC_PDB_2019 (class key); only what this function needs
+class NiObjectNET : public NiRefObject {
+public:
+    NiExtraData* GetExtraData(const BSFixedString& arKey) const;   // 0x141b97a10
+};
+
+class NiAVObject : public NiObjectNET {
+};
+
+// src: RTTI (name); layout reasoned from its constructor's GEOMETRY_TYPE argument
+class BSDismembermentLimbExtraData : public NiExtraData {
+public:
+    enum GEOMETRY_TYPE { kSevered = 6 };   // reasoned: the one type that does not count
+
+    unsigned int uiPad18;
+    GEOMETRY_TYPE eGeometryType;           // 0x1c
+};
+
+// Gamebryo's intrusive smart pointer.  src: PC_PDB_2019 (layout)
+template <class T>
+class NiPointer {
+public:
+    NiPointer(T* pObject = 0) : m_pObject(pObject) { if (m_pObject) m_pObject->IncRefCount(); }
+    NiPointer(const NiPointer& ptr) : m_pObject(ptr.m_pObject) { if (m_pObject) m_pObject->IncRefCount(); }
+    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
+    T* operator->() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+typedef BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> LimbObjectArray;
+
+// The array's element iterator (BSTArray's own is not in the shared header).
+template <class T>
+class BSTArrayIterator {
+public:
+    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
+    BSTArrayIterator& operator++() { ++pEntry; return *this; }
+    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
+    T& operator*() const { return *pEntry; }
+
+    T* pEntry;
+};
+
+template <class T, class A>
+BSTArrayIterator<T> ArrayBegin(BSTArray<T, A>& arArray)
+{
+    T* pEntry = 0;
+    if (arArray.size)
+        pEntry = static_cast<T*>(arArray.QBuffer());
+    return BSTArrayIterator<T>(pEntry);
+}
+
+template <class T, class A>
+BSTArrayIterator<T> ArrayEnd(BSTArray<T, A>& arArray)
+{
+    T* pEntry = 0;
+    if (arArray.size)
+        pEntry = static_cast<T*>(arArray.QBuffer()) + arArray.size;
+    return BSTArrayIterator<T>(pEntry);
+}
+
+// src: PC_PDB_2019 (class key, layout); only what this function needs
+class BSDismembermentExtraData : public NiExtraData {
+public:
+    bool AnySeveredLimbObjectsForBodyPart(BGSBodyPartDefs::LIMB_ENUM aeBodyPart);
+
+    LimbObjectArray LimbObjectsA[16];      // 0x18
+};
+
+// Whether any object kept for the body part is a severed limb piece.  src: PC_PDB_2019 0x1402be0a0
+bool BSDismembermentExtraData::AnySeveredLimbObjectsForBodyPart(BGSBodyPartDefs::LIMB_ENUM aeBodyPart)
+{
+    bool bAny = false;
+    LimbObjectArray& rObjects = LimbObjectsA[aeBodyPart];
+    BSTArrayIterator<NiPointer<NiAVObject> > kIter = ArrayBegin(rObjects);
+    BSTArrayIterator<NiPointer<NiAVObject> >& rIter = kIter;   // Q14: the loop runs through a reference, which keeps the iterator in its stack slot as the original does
+    for (BSTArrayIterator<NiPointer<NiAVObject> > kEnd = ArrayEnd(rObjects); rIter != kEnd; ++rIter) {
+        NiPointer<NiAVObject> spObject = *rIter;
+        if (spObject) {
+            BSDismembermentLimbExtraData* pData = static_cast<BSDismembermentLimbExtraData*>(spObject->GetExtraData(BSDismembermentLimbExtraData_sTag));
+            if (pData) {
+                BSDismembermentLimbExtraData::GEOMETRY_TYPE eType = pData->eGeometryType;
+                if ((eType & ~6) == 0 && eType != BSDismembermentLimbExtraData::kSevered)
+                    bAny = true;
+            }
+        }
+    }
+    return bAny;
+}
+}   // namespace ns_BSDismembermentExtraData_AnySeveredLimbObjectsForBodyPart
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

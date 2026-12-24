@@ -6,7 +6,7 @@
 // Converts a merged bound script's saved property values into script variables for a game object.
 
 // The current thread's memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // src: PDB 1.10.155 (enumeration MEM_CONTEXT: the enumerator used here)
 enum MEM_CONTEXT {
@@ -22,10 +22,10 @@ public:
     }
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = (MEM_CONTEXT)etMemContextS_2;
-        etMemContextS_2 = (uint32_t)memContext;
+        iOldMemContext = (MEM_CONTEXT)etMemContextS;
+        etMemContextS = (uint32_t)memContext;
     }
-    void Leave() { etMemContextS_2 = (uint32_t)iOldMemContext; }
+    void Leave() { etMemContextS = (uint32_t)iOldMemContext; }
     ~AutoMemContext() { Leave(); }
 
     MEM_CONTEXT iOldMemContext;
@@ -64,7 +64,7 @@ void SwapValue(TSwapValue& a, TSwapValue& b)
 }
 
 // The scatter table's empty-chain sentinel.
-extern char BSTScatterTableKernel_deadbeef_288;
+extern char BSTScatterTableKernel_deadbeef_SimpleValue;
 
 // src: PC_PDB_2019 (class name)
 struct BSTScatterTableDefaultKVStorage {
@@ -118,7 +118,7 @@ public:
     entry_type* pTerminator;
 
 protected:
-    BSTScatterTableKernel() : uiSize(0), uiFree(0), uiLastFree(0), pTerminator((entry_type*)&BSTScatterTableKernel_deadbeef_288) {}
+    BSTScatterTableKernel() : uiSize(0), uiFree(0), uiLastFree(0), pTerminator((entry_type*)&BSTScatterTableKernel_deadbeef_SimpleValue) {}
     BSTScatterTableKernel(int) {}
 };
 

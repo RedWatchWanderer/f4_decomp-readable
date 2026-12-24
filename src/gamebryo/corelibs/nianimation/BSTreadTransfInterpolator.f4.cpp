@@ -125,12 +125,12 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -177,7 +177,7 @@ NiObject* BSTreadTransfInterpolator::CreateObject()
 
 // @f4 0x141c49e50
 namespace ns_BSTreadTransfInterpolator_CreateClone {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -198,8 +198,8 @@ protected:
 
 // Sets the thread's memory context for the lifetime of the scope.
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };

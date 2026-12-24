@@ -438,7 +438,7 @@ class ProcessLists {
 public:
     void AddToSyncQueue(const BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount>& arspQueueObj);
 };
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 enum INTERACTION_EXIT { INTERACTION_EXIT_0, INTERACTION_EXIT_1, INTERACTION_EXIT_CANCEL };
 
@@ -486,7 +486,7 @@ SyncQueueObj::SYNC_STATUS PassengerInteraction::BeginInteractionImpl(TESActionDa
             } else {
                 BeginMountState();
                 if (!GetTargetHas3D()) {
-                    BSTSingletonSDMBase_pinstanceS_15->AddToSyncQueue(BSTSmartPointer<SyncQueueObj>(this));
+                    BSTSingletonSDMBase_pinstanceS_ProcessLists->AddToSyncQueue(BSTSmartPointer<SyncQueueObj>(this));
                     eStatus = SYNC_WAITING;
                 } else {
                     eStatus = SYNC_DONE;
@@ -620,7 +620,7 @@ class PlayerCamera {
 public:
     void StopFurnitureMode(bool abOnFurnitureEnter);
 };
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 class VertibirdMenu {
 public:
     static void OnEndFastTravel();
@@ -692,7 +692,7 @@ bool PassengerInteraction::EndInteractionImpl(TESActionData& arActionData, bool 
                 spmount->QMovementControllerNPC().pObject->SetAIDriven();
             if (abInstant || !bResult) {
                 if (spactor == TESObjectREFR_pPlayerRefr)
-                    BSTSingletonSDMBase_pinstanceS_6->StopFurnitureMode(false);
+                    BSTSingletonSDMBase_pinstanceS_PlayerCamera->StopFurnitureMode(false);
                 if (spactor->pCurrentProcess)
                     spactor->pCurrentProcess->SetSitSleepState(spactor, SIT_SLEEP_STATE_NORMAL);
                 Slot15();
@@ -1485,7 +1485,7 @@ void PassengerInteraction::EndMountState()
 }   // namespace ns_PassengerInteraction_EndMountState
 
 // @f4 0x1409c6870
-namespace ns_lambda_1f95e83f_operator_call {
+namespace ns_PassengerInteraction_lambda_1f95e83f_operator_call {
 class NiNode;
 
 class NiAVObject {
@@ -1535,14 +1535,14 @@ public:
 };
 
 // The captureless callback lambda passed to FindOrCreateNode.
-void lambda_0511b069_helper_func_cdecl(NiAVObject* apObject, NiNode* apNode);
+void PassengerInteraction_lambda_0511b069_helper_func_cdecl(NiAVObject* apObject, NiNode* apNode);
 
 namespace BSVisit { enum BSVisitControl { kContinue = 0, kStop = 1 }; }
 
 // Closure of the lambda in PassengerInteraction.cpp (all captures by reference): a node visitor that creates the
 // passenger attach node under the first node it is given and stops.
 struct PassengerAttachLambda {
-    BSVisit::BSVisitControl lambda_1f95e83f_operator_call(NiNode* apNode) const;
+    BSVisit::BSVisitControl PassengerInteraction_lambda_1f95e83f_operator_call(NiNode* apNode) const;
 
     NiNode*& rpResult;
     PassengerNodeSource*& rpSource;
@@ -1550,18 +1550,18 @@ struct PassengerAttachLambda {
 };
 
 // src: PC_PDB_2019 0x1409c6870
-BSVisit::BSVisitControl PassengerAttachLambda::lambda_1f95e83f_operator_call(NiNode* apNode) const
+BSVisit::BSVisitControl PassengerAttachLambda::PassengerInteraction_lambda_1f95e83f_operator_call(NiNode* apNode) const
 {
     BSVisit::BSVisitControl eResult = BSVisit::kContinue;
     if (apNode) {
         NiNode* pAttach = rpAttach ? rpAttach->IsNode() : 0;
-        rpResult = BSConnectPoint::FindOrCreateNode(apNode, BSFixedString(rpSource->GetNodeName()), 0, pAttach, lambda_0511b069_helper_func_cdecl);
+        rpResult = BSConnectPoint::FindOrCreateNode(apNode, BSFixedString(rpSource->GetNodeName()), 0, pAttach, PassengerInteraction_lambda_0511b069_helper_func_cdecl);
         if (rpResult)
             eResult = BSVisit::kStop;
     }
     return eResult;
 }
-}   // namespace ns_lambda_1f95e83f_operator_call
+}   // namespace ns_PassengerInteraction_lambda_1f95e83f_operator_call
 
 // @f4 0x1409c7760
 namespace ns_PassengerInteraction_ForEachPassengerInteraction_lambda_e11a9f20 {

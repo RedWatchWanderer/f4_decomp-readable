@@ -7,7 +7,7 @@
 #include <type_traits>
 
 // @f4 0x1407990d0
-namespace ns_BSTArray_Add_PathBuilderClosePoint {
+namespace ns_BSTArray_Add_BSPathingNode {
 struct Tag {};
 
 struct Object;
@@ -44,11 +44,11 @@ struct StackObj30
 extern unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 int BSTArrayBase_AddUninitialized(void*, void*, int, int);
-void* BSPathingLocation_ctor_BSPathingLocation(void*, void*);
+void* BSPathingLocation_ctor_2(void*, void*);
 void* BSPathingLocation_dtor(void*);
 void* BSPathingNode_ctor_BSPathingLocation_NiPoint3(void*, void*, void*);
 
-int BSTArray_Add_PathBuilderClosePoint(Object* aP0, void* aP1, Object2* apArg1, Tag)
+int BSTArray_Add_BSPathingNode(Object* aP0, void* aP1, Object2* apArg1, Tag)
 {
     StackObj30 tmp;
     unsigned char tmp2[48];
@@ -66,7 +66,7 @@ int BSTArray_Add_PathBuilderClosePoint(Object* aP0, void* aP1, Object2* apArg1, 
         float value4 = apArg1->m8;
         tmp3.m4 = value3;
         tmp3.m8 = value4;
-        void* result2 = BSPathingLocation_ctor_BSPathingLocation(tmp2, aP1);
+        void* result2 = BSPathingLocation_ctor_2(tmp2, aP1);
         uint64_t idx = result;
         void* target = (uint8_t*)aP0->m0 + idx * 72;
         if (target != 0)
@@ -79,10 +79,10 @@ int BSTArray_Add_PathBuilderClosePoint(Object* aP0, void* aP1, Object2* apArg1, 
     BSPathingLocation_dtor(aP1);
     return result;
 }
-}   // namespace ns_BSTArray_Add_PathBuilderClosePoint
+}   // namespace ns_BSTArray_Add_BSPathingNode
 
 // @f4 0x1407991a0
-namespace ns_BSTArray_ConstructItems_PathBuilderClosePoint {
+namespace ns_BSTArray_ConstructItems_BSPathingNode_BSPathingLocation {
 extern "C" void BSPathingNode_ctor_BSPathingLocation_NiPoint3(void* self, void* a, void* b);
 extern "C" void BSPathingLocation_dtor(void* self);
 
@@ -90,7 +90,7 @@ struct Cls {
     void* data;
 };
 
-extern "C" void BSTArray_ConstructItems_PathBuilderClosePoint(Cls* self, uint32_t index, uint32_t count, void* a, void* b)
+extern "C" void BSTArray_ConstructItems_BSPathingNode_BSPathingLocation(Cls* self, uint32_t index, uint32_t count, void* a, void* b)
 {
     uint8_t* rbx = static_cast<uint8_t*>(self->data) + static_cast<uint64_t>(index) * 0x48;
     if (count != 0) {
@@ -105,41 +105,41 @@ extern "C" void BSTArray_ConstructItems_PathBuilderClosePoint(Cls* self, uint32_
     }
     BSPathingLocation_dtor(a);
 }
-}   // namespace ns_BSTArray_ConstructItems_PathBuilderClosePoint
+}   // namespace ns_BSTArray_ConstructItems_BSPathingNode_BSPathingLocation
 
 // @f4 0x140799210
-namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderClosePoint {
+namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestClosePoint {
 class PathingRequestClosePoint;
 namespace { class PathBuilderClosePointPath; }
 
-char* BSTSingletonImplicit_QInstance_QuestPathingRequest_2();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+char* BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase();
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 bool BSTScatterTableKernel_SetAt_QuestPathingRequest_2(char* registry, void* entries, unsigned int hash, unsigned int* key, void** factory, bool* inserted);
-void BSTScatterTableBase_Rehash_QuestPathingRequest_2(char* registry);
+void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(char* registry);
 
-extern const void* AutoRegisterPathBuilderFactory_vftable[];   // vtable of the close-point path builder factory
+extern const void* AutoRegisterPathBuilderFactory_vftable_PathingRequestClosePoint[];   // vtable of the close-point path builder factory
 
 // Registers a close-point path builder factory under its type id, growing the registry until the insert succeeds.
-void** AutoRegisterPathBuilderFactory_ctor_PathBuilderClosePoint(void** self, unsigned int typeId)
+void** AutoRegisterPathBuilderFactory_ctor_PathingRequestClosePoint(void** self, unsigned int typeId)
 {
-    *self = (void*)AutoRegisterPathBuilderFactory_vftable;
+    *self = (void*)AutoRegisterPathBuilderFactory_vftable_PathingRequestClosePoint;
     const unsigned int key = typeId;
     void* factory = self;
-    char* registry = BSTSingletonImplicit_QInstance_QuestPathingRequest_2() + 8;
+    char* registry = BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase() + 8;
     unsigned int hashOut;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hashOut, key, 0);
+    BSCRC32_GenerateCRC_2(&hashOut, key, 0);
     const unsigned int hash = hashOut;
     bool inserted;
     while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(registry, *(void**)(registry + 0x618), hash, &typeId, &factory, &inserted))
     {
-        BSTScatterTableBase_Rehash_QuestPathingRequest_2(registry);
+        BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(registry);
     }
     return self;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderClosePoint
+}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestClosePoint
 
 // @f4 0x1407992e0
-namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderClosePoint {
+namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestClosePoint {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -153,7 +153,7 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderClosePoint(PolymorphicObject* object, uint32_t flags)
+void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestClosePoint(PolymorphicObject* object, uint32_t flags)
 {
     object->vtable = &IPathBuilderFactoryBase_vftable;
 
@@ -169,7 +169,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderClosePoint(
 
     return object;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderClosePoint
+}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestClosePoint
 
 // @f4 0x140799330
 namespace ns_BSPathingSolution_AddPathingNode {
@@ -199,8 +199,8 @@ struct PositionedEntryArray {
 
 class PositionedEntryOwner;
 
-PositionedEntryValue* BSPathingLocation_ctor_BSPathingLocation(PositionedEntryValue* destination, const PositionedEntryValue* source);
-uint32_t BSTArray_Add_PathBuilderClosePoint(PositionedEntryArray* entries, PositionedEntryValue* value, const PositionVector* position);
+PositionedEntryValue* BSPathingLocation_ctor_2(PositionedEntryValue* destination, const PositionedEntryValue* source);
+uint32_t BSTArray_Add_BSPathingNode(PositionedEntryArray* entries, PositionedEntryValue* value, const PositionVector* position);
 
 // src: reasoned name from copying the value and appending it with its position.
 uint32_t AddPositionedEntry(PositionedEntryOwner* owner, const PositionedEntryValue* value,
@@ -212,10 +212,10 @@ uint32_t AddPositionedEntry(PositionedEntryOwner* owner, const PositionedEntryVa
     coordinates.z = position.z;
 
     PositionedEntryValue storage;
-    PositionedEntryValue* copy = BSPathingLocation_ctor_BSPathingLocation(&storage, value);
+    PositionedEntryValue* copy = BSPathingLocation_ctor_2(&storage, value);
     PositionedEntryArray* entries = reinterpret_cast<PositionedEntryArray*>(
         reinterpret_cast<unsigned char*>(owner) + 0x90);
-    return BSTArray_Add_PathBuilderClosePoint(entries, copy, &coordinates);
+    return BSTArray_Add_BSPathingNode(entries, copy, &coordinates);
 }
 }   // namespace ns_BSPathingSolution_AddPathingNode
 
@@ -237,7 +237,7 @@ uint32_t Array::BSTArray_BSPathingNode_BSTArrayHeapAllocator_AddUninitialized()
 }   // namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x1407993c0
-namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathBuilderClosePoint {
+namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosePoint {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* pool, int* initFlag) throw();
@@ -319,7 +319,7 @@ bool ClosePointPathBuilderFactory::BuildPath(const PathingRequestPtr& request, C
         result = false;
     return result;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathBuilderClosePoint
+}   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosePoint
 
 // @f4 0x142a66640
 namespace ns_init_DEG_15_PathBuilderClosePoint {
@@ -348,7 +348,7 @@ void init_DEG_1_PathBuilderClosePoint()
 namespace ns_init_autoRegisterPathBuilderClosePointPath {
 extern "C" {
 int PathingRequestClosePoint_GetClassType();
-void AutoRegisterPathBuilderFactory_ctor_PathBuilderClosePoint(void* factory, int typeId);
+void AutoRegisterPathBuilderFactory_ctor_PathingRequestClosePoint(void* factory, int typeId);
 int atexit_atonexit(void* obj);
 extern char autoRegisterPathBuilderClosePointPath[];
 extern char atexit_autoRegisterPathBuilderClosePointPath[];
@@ -356,7 +356,7 @@ extern char atexit_autoRegisterPathBuilderClosePointPath[];
 
 int init_autoRegisterPathBuilderClosePointPath() {
     int typeId = PathingRequestClosePoint_GetClassType();
-    AutoRegisterPathBuilderFactory_ctor_PathBuilderClosePoint(autoRegisterPathBuilderClosePointPath, typeId);
+    AutoRegisterPathBuilderFactory_ctor_PathingRequestClosePoint(autoRegisterPathBuilderClosePointPath, typeId);
     return atexit_atonexit(atexit_autoRegisterPathBuilderClosePointPath);
 }
 }   // namespace ns_init_autoRegisterPathBuilderClosePointPath

@@ -534,10 +534,10 @@ public:
     int iProcedureType;                   // 0xc0
 };
 class TESDataHandler { public: bool IsFormIDCreated(unsigned aiFormID); };
-extern "C" TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern "C" TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 namespace PackageNS { enum CRIME_TYPE {}; }
 class ProcessLists { public: Crime* GetCrimeinGlobalCrimeList(PackageNS::CRIME_TYPE aeType, unsigned aiNumber); };
-extern "C" ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern "C" ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 class BGSSaveLoadGame
 {
 public:
@@ -547,7 +547,7 @@ public:
     unsigned char unknown000[0x360];
     unsigned uiFlags;                     // 0x360
 };
-extern "C" BGSSaveLoadGame* pSaveLoadGame_2;
+extern "C" BGSSaveLoadGame* pSaveLoadGame;
 class BGSDestructibleObjectForm
 {
 public:
@@ -1410,11 +1410,11 @@ public:
     void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
     BGSAwakeSoundData Data;
 };
-extern "C" const unsigned BSTScatterTableKernel_deadbeef_14;       // the end marker of the sound map
+extern "C" const unsigned BSTScatterTableKernel_deadbeef_ExtraAnimSounds;       // the end marker of the sound map
 class SoundMap
 {
 public:
-    SoundMap() : uiCapacity(0), uiFree(0), uiLastFree(0), pEnd(&BSTScatterTableKernel_deadbeef_14), pEntries(nullptr) {}
+    SoundMap() : uiCapacity(0), uiFree(0), uiLastFree(0), pEnd(&BSTScatterTableKernel_deadbeef_ExtraAnimSounds), pEntries(nullptr) {}
     void* unknown000;
     unsigned unknown008;
     unsigned uiCapacity;
@@ -1532,12 +1532,12 @@ public:
 };
 
 // Tags the allocations of one scope with a memory context.
-extern "C" __declspec(thread) unsigned etMemContextS_2;
+extern "C" __declspec(thread) unsigned etMemContextS;
 class MemoryContextScope
 {
 public:
-    explicit MemoryContextScope(unsigned auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    explicit MemoryContextScope(unsigned auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 private:
     unsigned uiPrevious;
 };
@@ -1794,7 +1794,7 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
                 PackageNS::CRIME_TYPE ecrimeType = static_cast<PackageNS::CRIME_TYPE>(-1);
                 apLoadGameBuffer->LoadData(&icrimeNumber);
                 apLoadGameBuffer->LoadData(&ecrimeType);
-                if (Crime* const pcrime = BSTSingletonSDMBase_pinstanceS_15->GetCrimeinGlobalCrimeList(ecrimeType, icrimeNumber))
+                if (Crime* const pcrime = BSTSingletonSDMBase_pinstanceS_ProcessLists->GetCrimeinGlobalCrimeList(ecrimeType, icrimeNumber))
                     pcrimeList->pCrime->AddHead(pcrime);
                 else
                     SaveGameWarning("Could not find crime %u with crime type %i in the global crime list for ref %s (%08X)", icrimeNumber, ecrimeType, pref ? pref->GetFormEditorID() : "UNKNOWN", pref ? pref->iFormID : 0);
@@ -1894,7 +1894,7 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             apLoadGameBuffer->LoadFormID(itrespassPackID);
             if (itrespassPackID) {
                 ptrespass->pPack = TESPackage::CreatePackage(static_cast<PTYPE>(0x17));
-                pSaveLoadGame_2->AddChangedFormID(itrespassPackID, ptrespass->pPack->iFormID);
+                pSaveLoadGame->AddChangedFormID(itrespassPackID, ptrespass->pPack->iFormID);
                 ptrespass->pPack->LoadGame(apLoadGameBuffer);
             }
             break;
@@ -2052,7 +2052,7 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             unsigned iactorBaseChangeFlags = 0;
             apLoadGameBuffer->LoadData(&iactorBaseChangeFlags);
             const bool bchanged = memcmp(pcurrentTemplateA, ptemplateA, sizeof(pcurrentTemplateA)) != 0;
-            if ((pactor && pactor->QProcess() && bchanged) || !pSaveLoadGame_2->QFlag1())
+            if ((pactor && pactor->QProcess() && bchanged) || !pSaveLoadGame->QFlag1())
                 pactor->SetObjectChanged(0, true);
             TESActorBase* ptempData = nullptr;
             bool bdeleteBase = false;
@@ -2067,15 +2067,15 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             if (pactor && poriginalBase && bhasTemplate && poriginalBase->GetUsesLeveledTemplate(0xffffffff)) {
                 ptempData = TESActorBaseData::CreateTemplateActorBase(poriginalBase, ptemplateA);
                 if (uisavedID) {
-                    if (BSTSingletonSDMBase_pinstanceS_17->IsFormIDCreated(uisavedID)) {
-                        pSaveLoadGame_2->ClearFormID(uisavedID);
+                    if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(uisavedID)) {
+                        pSaveLoadGame->ClearFormID(uisavedID);
                         ptempData->SetFormID(uisavedID, true);
                     } else {
                         TESForm::ReserveUnloadedFormID(ptempData->iFormID);
                     }
                 }
                 TESActorBase* const pactorBase = pactor->GetActorBase();
-                if (BSTSingletonSDMBase_pinstanceS_17->IsFormIDCreated(pactorBase->iFormID))
+                if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(pactorBase->iFormID))
                     delete pactorBase;
                 pactor->SetObjectReference(ptempData);
             } else if (poldBase) {

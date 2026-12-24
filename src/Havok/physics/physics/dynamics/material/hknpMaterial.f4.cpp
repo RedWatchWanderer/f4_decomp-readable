@@ -7,7 +7,7 @@
 
 // @f4 0x1414b0880
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hknpMaterial_ctor_void {
+namespace ns_hknpMaterial_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -558,5 +558,5 @@ hknpMaterial::hknpMaterial()
     m_massChangerHeavyObjectFactor.setOne();
     m_disablingCollisionsBetweenCvxCvxDynamicObjectsDistance = 5.0f;
 }
-}   // namespace ns_hknpMaterial_ctor_void
+}   // namespace ns_hknpMaterial_ctor
 #pragma pop_macro("HK_FORCE_INLINE")

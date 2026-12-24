@@ -79,7 +79,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_LoadStates_ctor(ObjectSlot* slot, void* 
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_LoadStates_ctor
 
 // @f4 0x14212a3b0
-namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_ctor_Scaleform_GFx_MovieDataDef {
+namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_ctor_GFx_LoaderImpl {
 void Scaleform_GFx_Resource_AddRef(void* object);
 
 struct ObjectSlot
@@ -87,14 +87,14 @@ struct ObjectSlot
     void* object;
 };
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDataDef_ctor_Scaleform_GFx_MovieDataDef(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDataDef_ctor_GFx_LoaderImpl(ObjectSlot* slot, void* replacement)
 {
     if (replacement)
         Scaleform_GFx_Resource_AddRef(replacement);
     slot->object = replacement;
     return slot;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_ctor_Scaleform_GFx_MovieDataDef
+}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_ctor_GFx_LoaderImpl
 
 // @f4 0x14212a490
 namespace ns_Scaleform_GFx_ExporterInfoImpl_ctor {
@@ -118,12 +118,12 @@ struct Object
     void* m40; // +0x40
 };
 
-void Scaleform_String_ctor_void(void*);
+void Scaleform_String_ctor_SF_String_2(void*);
 
 void* Scaleform_GFx_ExporterInfoImpl_ctor(Object* apArg1)
 {
-    Scaleform_String_ctor_void(&apArg1->m20);
-    Scaleform_String_ctor_void(&apArg1->m28);
+    Scaleform_String_ctor_SF_String_2(&apArg1->m20);
+    Scaleform_String_ctor_SF_String_2(&apArg1->m28);
     apArg1->m30 = 0;
     apArg1->m38 = 0;
     apArg1->m40 = 0;
@@ -137,7 +137,7 @@ void* Scaleform_GFx_ExporterInfoImpl_ctor(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_ExporterInfoImpl_ctor
 
 // @f4 0x14212a500
-namespace ns_Scaleform_GFx_ImageResource_ctor_GFx_LoaderImpl {
+namespace ns_Scaleform_GFx_ImageResource_ctor_ImageSource {
 // src: PC_PDB_2019 0x14212a500
 // Scaleform::GFx::ImageResource::ImageResource(Render::ImageSource* pimageSrc, Resource::ResourceUse use)
 // (Scaleform/GFx/GFx_LoaderImpl.cpp): an image resource made from an image source; the source is kept and the
@@ -324,7 +324,7 @@ namespace GFx
     }
 }
 }
-}   // namespace ns_Scaleform_GFx_ImageResource_ctor_GFx_LoaderImpl
+}   // namespace ns_Scaleform_GFx_ImageResource_ctor_ImageSource
 
 // @f4 0x14212ab50
 namespace ns_Scaleform_GFx_LoaderTask_ctor {
@@ -402,7 +402,7 @@ struct Object
     void* m70; // +0x70
 };
 
-void Scaleform_String_ctor_void(void*);
+void Scaleform_String_ctor_SF_String_2(void*);
 
 Object* Scaleform_GFx_MovieHeaderData_ctor(Object* apArg1)
 {
@@ -412,8 +412,8 @@ Object* Scaleform_GFx_MovieHeaderData_ctor(Object* apArg1)
     apArg1->m18 = 0;
     (&apArg1->m20)[0] = 0x3f800000;
     apArg1->m28 = 0;
-    Scaleform_String_ctor_void(&apArg1->m50);
-    Scaleform_String_ctor_void(&apArg1->m58);
+    Scaleform_String_ctor_SF_String_2(&apArg1->m50);
+    Scaleform_String_ctor_SF_String_2(&apArg1->m58);
     apArg1->m60 = 0;
     apArg1->m68 = 0;
     apArg1->m70 = 0;
@@ -601,11 +601,11 @@ MovieImageLoadTask::MovieImageLoadTask(MovieDataDef* pdef, MovieDefImpl* pdefImp
 // @f4 0x14212ad20
 namespace ns_Scaleform_GFx_SWFProcessInfo_ctor {
 extern void Scaleform_GFx_MovieHeaderData_ctor(uint64_t);
-extern void Scaleform_GFx_Stream_ctor_GFx_Stream(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
+extern void Scaleform_GFx_Stream_ctor_File(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 int64_t Scaleform_GFx_SWFProcessInfo_ctor(int64_t argument1,uint64_t argument2)
 {
-  Scaleform_GFx_Stream_ctor_GFx_Stream((uint64_t)(argument1), (uint64_t)(0), (uint64_t)(argument2), (uint64_t)(0), (uint64_t)(0));
+  Scaleform_GFx_Stream_ctor_File((uint64_t)(argument1), (uint64_t)(0), (uint64_t)(argument2), (uint64_t)(0), (uint64_t)(0));
   Scaleform_GFx_MovieHeaderData_ctor((uint64_t)(argument1 + 0x280));
   *(uint16_t *)(argument1 + 0x300) = 0;
   return argument1;
@@ -613,7 +613,7 @@ int64_t Scaleform_GFx_SWFProcessInfo_ctor(int64_t argument1,uint64_t argument2)
 }   // namespace ns_Scaleform_GFx_SWFProcessInfo_ctor
 
 // @f4 0x14212ae30
-namespace ns_Scaleform_HashSetBase_dtor_GFx_LoaderImpl {
+namespace ns_Scaleform_HashSetBase_dtor_LoaderImpl {
 struct Object;
 
 class MemoryManager {
@@ -656,7 +656,7 @@ struct Table {
 
 void Scaleform_RefCountImpl_Release(void* ptr);
 
-void Scaleform_HashSetBase_dtor_GFx_LoaderImpl(Table** self)
+void Scaleform_HashSetBase_dtor_LoaderImpl(Table** self)
 {
     Table* table = *self;
     if (table) {
@@ -679,10 +679,10 @@ void Scaleform_HashSetBase_dtor_GFx_LoaderImpl(Table** self)
         *self = 0;
     }
 }
-}   // namespace ns_Scaleform_HashSetBase_dtor_GFx_LoaderImpl
+}   // namespace ns_Scaleform_HashSetBase_dtor_LoaderImpl
 
 // @f4 0x14212afa0
-namespace ns_Scaleform_StringLH_HashNode_dtor_GFx_LoaderImpl {
+namespace ns_Scaleform_StringLH_HashNode_dtor_LoaderImpl {
 struct Allocator
 {
     virtual void unk00();
@@ -716,7 +716,7 @@ struct Owner
     void* ptr;
 };
 
-void Scaleform_StringLH_HashNode_dtor_GFx_LoaderImpl(Owner* owner)
+void Scaleform_StringLH_HashNode_dtor_LoaderImpl(Owner* owner)
 {
     if (owner->ptr != 0)
         Scaleform_RefCountImpl_Release(owner->ptr);
@@ -725,11 +725,11 @@ void Scaleform_StringLH_HashNode_dtor_GFx_LoaderImpl(Owner* owner)
     if (_InterlockedDecrement(&block->refCount) == 0)
         Scaleform_Memory_pGlobalHeap->unk60(block);
 }
-}   // namespace ns_Scaleform_StringLH_HashNode_dtor_GFx_LoaderImpl
+}   // namespace ns_Scaleform_StringLH_HashNode_dtor_LoaderImpl
 
 // @f4 0x14212b000
 namespace ns_Scaleform_GFx_ExporterInfoImpl_dtor {
-struct Object_1421275e0;
+struct Object;
 
 struct Allocator {
     virtual void unk00();
@@ -747,7 +747,7 @@ struct Allocator {
     virtual void Free(void* block);
 };
 
-extern Object_1421275e0* Scaleform_Memory_pGlobalHeap;
+extern Object* Scaleform_Memory_pGlobalHeap;
 
 struct RefBlock {
     uint32_t unk00;
@@ -755,7 +755,7 @@ struct RefBlock {
     long refCount;
 };
 
-struct Object_14212b000 {
+struct LocalObject {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -765,7 +765,7 @@ struct Object_14212b000 {
     uint64_t unk30;
 };
 
-void Scaleform_GFx_ExporterInfoImpl_dtor(Object_14212b000* object)
+void Scaleform_GFx_ExporterInfoImpl_dtor(LocalObject* object)
 {
     if (object->unk30 != 0)
         (*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap))->Free((void*)object->unk30);
@@ -800,22 +800,22 @@ struct Object
 
 extern unsigned char Scaleform_GFx_StateBag_vftable[];
 extern unsigned char Scaleform_GFx_LogBase_Scaleform_GFx_LoaderImpl_vftable[];
-extern unsigned char Scaleform_GFx_LoaderImpl_vftable[];
-extern unsigned char Scaleform_GFx_LoaderImpl_vftable_2[];
-extern unsigned char Scaleform_GFx_LoaderImpl_vftable_3[];
+extern unsigned char Scaleform_GFx_LoaderImpl_vftable_RefCountBase[];
+extern unsigned char Scaleform_GFx_LoaderImpl_vftable_StateBag[];
+extern unsigned char Scaleform_GFx_LoaderImpl_vftable_LogBase[];
 void Scaleform_RefCountImplCore_dtor(void*);
 void Scaleform_RefCountImpl_Release(void*);
 void Scaleform_Lock_dtor(void*);
-void Scaleform_HashSetBase_dtor_GFx_LoaderImpl(void*);
+void Scaleform_HashSetBase_dtor_LoaderImpl(void*);
 void Scaleform_GFx_LoaderImpl_CancelLoading(Object*);
 
 void Scaleform_GFx_LoaderImpl_dtor(Object* apArg1)
 {
-    apArg1->m0 = Scaleform_GFx_LoaderImpl_vftable;
-    apArg1->m10 = Scaleform_GFx_LoaderImpl_vftable_2;
-    apArg1->m18 = Scaleform_GFx_LoaderImpl_vftable_3;
+    apArg1->m0 = Scaleform_GFx_LoaderImpl_vftable_RefCountBase;
+    apArg1->m10 = Scaleform_GFx_LoaderImpl_vftable_StateBag;
+    apArg1->m18 = Scaleform_GFx_LoaderImpl_vftable_LogBase;
     Scaleform_GFx_LoaderImpl_CancelLoading(apArg1);
-    Scaleform_HashSetBase_dtor_GFx_LoaderImpl(&apArg1->m70);
+    Scaleform_HashSetBase_dtor_LoaderImpl(&apArg1->m70);
     Scaleform_Lock_dtor(&apArg1->m40);
     if (apArg1->m28 != 0)
     {
@@ -1088,11 +1088,11 @@ struct IntArray {
     uint64_t size;
 };
 
-void Scaleform_ArrayData_Resize_GFx_LoaderImpl(IntArray* dest, uint64_t count);
+void Scaleform_ArrayData_Resize_ulong(IntArray* dest, uint64_t count);
 
 IntArray* Scaleform_Array_operator_assign(IntArray* dest, IntArray* source)
 {
-    Scaleform_ArrayData_Resize_GFx_LoaderImpl(dest, source->size);
+    Scaleform_ArrayData_Resize_ulong(dest, source->size);
 
     for (uint64_t i = 0; i < dest->size; ++i) {
         dest->data[i] = source->data[i];
@@ -1103,7 +1103,7 @@ IntArray* Scaleform_Array_operator_assign(IntArray* dest, IntArray* source)
 }   // namespace ns_Scaleform_Array_operator_assign
 
 // @f4 0x14212b310
-namespace ns_Scaleform_ArrayBase_operator_assign_GFx_LoaderImpl {
+namespace ns_Scaleform_ArrayBase_operator_assign_AllocatorGH {
 // src: PC_PDB_2019 0x14212b310
 
 namespace Scaleform {
@@ -1140,7 +1140,7 @@ ArrayBase<ArrayData<unsigned long, AllocatorGH<unsigned long, 2>, ArrayDefaultPo
     const ArrayBase<ArrayData<unsigned long, AllocatorGH<unsigned long, 2>, ArrayDefaultPolicy>>& a);
 
 } // namespace Scaleform
-}   // namespace ns_Scaleform_ArrayBase_operator_assign_GFx_LoaderImpl
+}   // namespace ns_Scaleform_ArrayBase_operator_assign_AllocatorGH
 
 // @f4 0x14212b370
 namespace ns_Scaleform_Ptr_Scaleform_File_operator_assign_GFx_LoaderImpl {
@@ -1381,14 +1381,14 @@ struct Object
 };
 
 extern unsigned char Scaleform_GFx_LogBase_Scaleform_GFx_LoaderImpl_vftable[];
-void operator_delete_void(Object*, unsigned char);
+void operator_delete_BGSAIWorldLocation(Object*, unsigned char);
 
 void* Scaleform_GFx_LogBase_Scaleform_GFx_LoaderImpl_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_GFx_LogBase_Scaleform_GFx_LoaderImpl_vftable;
     if ((apArg2 & 1) != 0)
     {
-        operator_delete_void(apArg1, apArg2);
+        operator_delete_BGSAIWorldLocation(apArg1, apArg2);
     }
     return apArg1;
 }
@@ -1465,7 +1465,7 @@ void* Scaleform_RefCountBase_Scaleform_GFx_Task_2_scalar_deleting_dtor(void* apA
 }   // namespace ns_Scaleform_RefCountBase_Scaleform_GFx_Task_2_scalar_deleting_dtor
 
 // @f4 0x14212b880
-namespace ns_Scaleform_StringLH_HashNode_scalar_deleting_dtor_GFx_LoaderImpl {
+namespace ns_Scaleform_StringLH_HashNode_scalar_deleting_dtor_LoaderImpl {
 struct Object;
 struct Object2;
 struct Object3;
@@ -1501,10 +1501,10 @@ struct Object3
 
 
 extern Object3* Scaleform_Memory_pGlobalHeap;
-void operator_delete_void(void*);
+void operator_delete_BGSAIWorldLocation(void*);
 void Scaleform_RefCountImpl_Release(void*, int);
 
-void* Scaleform_StringLH_HashNode_scalar_deleting_dtor_GFx_LoaderImpl(Object* apArg1, int apArg2)
+void* Scaleform_StringLH_HashNode_scalar_deleting_dtor_Ptr(Object* apArg1, int apArg2)
 {
     if (apArg1->m8 != 0)
     {
@@ -1517,11 +1517,11 @@ void* Scaleform_StringLH_HashNode_scalar_deleting_dtor_GFx_LoaderImpl(Object* ap
     }
     if ((apArg2 & 1) != 0)
     {
-        operator_delete_void(apArg1);
+        operator_delete_BGSAIWorldLocation(apArg1);
     }
     return apArg1;
 }
-}   // namespace ns_Scaleform_StringLH_HashNode_scalar_deleting_dtor_GFx_LoaderImpl
+}   // namespace ns_Scaleform_StringLH_HashNode_scalar_deleting_dtor_LoaderImpl
 
 // @f4 0x14212b8e0
 namespace ns_Scaleform_GFx_LoaderImpl_scalar_deleting_dtor {
@@ -1698,7 +1698,7 @@ void* Scaleform_GFx_Task_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_Scaleform_GFx_Task_scalar_deleting_dtor
 
 // @f4 0x14212ba30
-namespace ns_Scaleform_HashSetBase_Assign_GFx_LoaderImpl {
+namespace ns_Scaleform_HashSetBase_Assign_StateBagImpl {
 // src: PC_PDB_2019 0x14212ba30
 // Scaleform/GFx/GFx_LoaderImpl.cpp (template from Scaleform/Kernel/SF_Hash.h)
 
@@ -2103,10 +2103,10 @@ void HashSetType::Assign(void* pmemAddr, const SelfType& src)
         }
     }
 }
-}   // namespace ns_Scaleform_HashSetBase_Assign_GFx_LoaderImpl
+}   // namespace ns_Scaleform_HashSetBase_Assign_StateBagImpl
 
 // @f4 0x14212be30
-namespace ns_Scaleform_ArrayBase_Clear_GFx_LoaderImpl {
+namespace ns_Scaleform_ArrayBase_Clear_ulong_AllocatorGH {
 struct Manager
 {
     virtual void unknown000();
@@ -2133,7 +2133,7 @@ struct Object
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayBase_Clear_GFx_LoaderImpl(Object* object)
+void Scaleform_ArrayBase_Clear_ulong_AllocatorGH(Object* object)
 {
     if (object->unknown008 <= 0ull || (object->unknown010 & ~1ull) <= 0ull)
     {
@@ -2148,11 +2148,11 @@ void Scaleform_ArrayBase_Clear_GFx_LoaderImpl(Object* object)
     object->unknown010 = 0ull;
     object->unknown008 = 0ull;
 }
-}   // namespace ns_Scaleform_ArrayBase_Clear_GFx_LoaderImpl
+}   // namespace ns_Scaleform_ArrayBase_Clear_ulong_AllocatorGH
 
 // @f4 0x14212be90
-namespace ns_Scaleform_HashsetCachedNodeEntry_Clear_GFx_LoaderImpl {
-struct Object_1421275e0;
+namespace ns_Scaleform_HashsetCachedNodeEntry_Clear_LoaderImpl {
+struct Object;
 
 struct MemoryManagerVtbl;
 
@@ -2192,11 +2192,11 @@ struct Handle
     void* child;
 };
 
-extern Object_1421275e0* Scaleform_Memory_pGlobalHeap;
+extern Object* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountImpl_Release(void* ptr);
 
-void Scaleform_HashsetCachedNodeEntry_Clear_GFx_LoaderImpl(Handle* handle)
+void Scaleform_HashsetCachedNodeEntry_Clear_LoaderImpl(Handle* handle)
 {
     void* child = handle->child;
     if (child != 0)
@@ -2208,10 +2208,10 @@ void Scaleform_HashsetCachedNodeEntry_Clear_GFx_LoaderImpl(Handle* handle)
 
     handle->marker = 0xfffffffffffffffe;
 }
-}   // namespace ns_Scaleform_HashsetCachedNodeEntry_Clear_GFx_LoaderImpl
+}   // namespace ns_Scaleform_HashsetCachedNodeEntry_Clear_LoaderImpl
 
 // @f4 0x14212cff0
-namespace ns_Scaleform_GFx_LoaderImpl_CreateMovie_LoadState_GFx_LoaderImpl_3 {
+namespace ns_Scaleform_GFx_LoaderImpl_CreateMovie_LoadState_MovieDataDef {
 namespace Scaleform {
 class RefCountVImpl;
 namespace GFx {
@@ -2266,7 +2266,7 @@ uint8_t * Scaleform_GFx_LoaderImpl_CreateMovie_LoadState(uint8_t *a1,uint8_t *a2
     }
     return v3;
 }
-}   // namespace ns_Scaleform_GFx_LoaderImpl_CreateMovie_LoadState_GFx_LoaderImpl_3
+}   // namespace ns_Scaleform_GFx_LoaderImpl_CreateMovie_LoadState_MovieDataDef
 
 // @f4 0x14212d0b0
 namespace ns_Scaleform_GFx_LoaderImpl_DetectFileFormat {
@@ -2639,7 +2639,7 @@ const char* Scaleform::GFx::ResourceLib::BindHandle::GetResolveError() const
 }   // namespace ns_Scaleform_GFx_ResourceLib_BindHandle_GetResolveError
 
 // @f4 0x14212dc40
-namespace ns_Scaleform_ArrayBase_GetSize_GFx_LoaderImpl {
+namespace ns_Scaleform_ArrayBase_GetSize_ulong {
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -2650,19 +2650,19 @@ class ConcreteFormFactory
 {
 public:
     virtual ~ConcreteFormFactory();
-    virtual void *Scaleform_ArrayBase_GetSize_GFx_LoaderImpl();
+    virtual void *Scaleform_ArrayBase_GetSize_ulong();
 
     void *form;
 };
 
-void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_GFx_LoaderImpl()
+void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_ulong()
 {
     return form;
 }
-}   // namespace ns_Scaleform_ArrayBase_GetSize_GFx_LoaderImpl
+}   // namespace ns_Scaleform_ArrayBase_GetSize_ulong
 
 // @f4 0x14212dc50
-namespace ns_Scaleform_HashSetBase_GetSize_GFx_LoaderImpl {
+namespace ns_Scaleform_HashSetBase_GetSize_GFx {
 // src: PC_PDB_2019 0x14212dc50
 //
 // HashSetBase::GetSize: the hash table keeps its element count in the header the
@@ -2718,7 +2718,7 @@ template class HashSetBase<GFx::StateBagImpl::StatePtr, GFx::StateBagImpl::State
                            GFx::StateBagImpl::StatePtrHashOp, AllocatorGH<GFx::StateBagImpl::StatePtr, 2>,
                            HashsetCachedEntry<GFx::StateBagImpl::StatePtr, GFx::StateBagImpl::StatePtrHashOp> >;
 }
-}   // namespace ns_Scaleform_HashSetBase_GetSize_GFx_LoaderImpl
+}   // namespace ns_Scaleform_HashSetBase_GetSize_GFx
 
 // @f4 0x14212dc60
 namespace ns_Scaleform_GFx_LoaderImpl_GetStateBagImpl {
@@ -3245,7 +3245,7 @@ bool Translator::OnWordWrapping(LineFormatDesc* pdesc)
 }   // namespace ns_Scaleform_GFx_Translator_OnWordWrapping
 
 // @f4 0x14212ed30
-namespace ns_Scaleform_ArrayData_PushBack_GFx_LoaderImpl {
+namespace ns_Scaleform_ArrayData_PushBack_ulong_AllocatorGH {
 namespace Scaleform
 {
     typedef size_t UPInt;
@@ -3318,7 +3318,7 @@ namespace Scaleform
 
     template void ArrayData<unsigned long, AllocatorGH<unsigned long, 2>, ArrayDefaultPolicy>::PushBack(unsigned long const& val);
 }
-}   // namespace ns_Scaleform_ArrayData_PushBack_GFx_LoaderImpl
+}   // namespace ns_Scaleform_ArrayData_PushBack_ulong_AllocatorGH
 
 // @f4 0x14212f200
 namespace ns_Scaleform_GFx_Stream_ReadU16 {
@@ -3489,7 +3489,7 @@ unsigned long Scaleform::GFx::Stream::ReadU32()
 }   // namespace ns_Scaleform_GFx_Stream_ReadU32
 
 // @f4 0x14212f360
-namespace ns_Scaleform_ArrayDataBase_Reserve_GFx_LoaderImpl {
+namespace ns_Scaleform_ArrayDataBase_Reserve_ulong_AllocatorGH {
 namespace Scaleform {
 	typedef unsigned __int64 UPInt;
 
@@ -3584,10 +3584,10 @@ namespace Scaleform {
 		}
 	}
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_GFx_LoaderImpl
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_ulong_AllocatorGH
 
 // @f4 0x14212f410
-namespace ns_Scaleform_ArrayData_Resize_GFx_LoaderImpl {
+namespace ns_Scaleform_ArrayData_Resize_ulong_AllocatorGH {
 namespace Scaleform
 {
     typedef size_t UPInt;
@@ -3662,10 +3662,10 @@ namespace Scaleform
 
     template void ArrayData<unsigned long, AllocatorGH<unsigned long, 2>, ArrayDefaultPolicy>::Resize(UPInt newSize);
 }
-}   // namespace ns_Scaleform_ArrayData_Resize_GFx_LoaderImpl
+}   // namespace ns_Scaleform_ArrayData_Resize_ulong_AllocatorGH
 
 // @f4 0x14212f490
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_LoaderImpl {
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ulong_AllocatorGH {
 namespace Scaleform {
 template <int MinCapacity, int Granularity, bool NeverShrink>
 struct ArrayConstPolicy {
@@ -3707,7 +3707,7 @@ template <>
 void ArrayDataBase<unsigned long, AllocatorGH<unsigned long, 2>, ArrayDefaultPolicy>::ResizeNoConstruct(const void* pheapAddr, size_t newSize) {
     ResizeNoConstructImpl(pheapAddr, newSize);
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_LoaderImpl
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ulong_AllocatorGH
 
 // @f4 0x14212f5a0
 namespace ns_Scaleform_SFiswspace {
@@ -3929,12 +3929,12 @@ void ImageResource::SetImageSource(Render::ImageSource* pimageSrc)
 }   // namespace ns_Scaleform_GFx_ImageResource_SetImageSource
 
 // @f4 0x14212f7d0
-namespace ns_Scaleform_GFx_Translator_TranslateInfo_SetResult_char_u_int64 {
+namespace ns_Scaleform_GFx_Translator_TranslateInfo_SetResult_char {
 extern void Scaleform_UTF8Util_DecodeString(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_UTF8Util_GetLength(uint64_t, uint64_t);
 extern void Scaleform_WStringBuffer_Resize(uint64_t, uint64_t);
 
-void Scaleform_GFx_Translator_TranslateInfo_SetResult_char_u_int64(int64_t argument1,int64_t argument2,int64_t argument3)
+void Scaleform_GFx_Translator_TranslateInfo_SetResult_char(int64_t argument1,int64_t argument2,int64_t argument3)
 {
   int value1;
 
@@ -3952,15 +3952,15 @@ void Scaleform_GFx_Translator_TranslateInfo_SetResult_char_u_int64(int64_t argum
   }
   return;
 }
-}   // namespace ns_Scaleform_GFx_Translator_TranslateInfo_SetResult_char_u_int64
+}   // namespace ns_Scaleform_GFx_Translator_TranslateInfo_SetResult_char
 
 // @f4 0x14212f840
-namespace ns_Scaleform_GFx_Translator_TranslateInfo_SetResult_wchar_t_u_int64 {
+namespace ns_Scaleform_GFx_Translator_TranslateInfo_SetResult_wchar_t {
 extern uint64_t Scaleform_SFwcslen(uint64_t);
 extern void Scaleform_SFwcsncpy(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void Scaleform_WStringBuffer_Resize(uint64_t, uint64_t);
 
-void Scaleform_GFx_Translator_TranslateInfo_SetResult_wchar_t_u_int64(int64_t argument1,int64_t argument2,int64_t argument3)
+void Scaleform_GFx_Translator_TranslateInfo_SetResult_wchar_t(int64_t argument1,int64_t argument2,int64_t argument3)
 {
   if (argument2 != 0) {
     if (argument3 == -1) {
@@ -3972,7 +3972,7 @@ void Scaleform_GFx_Translator_TranslateInfo_SetResult_wchar_t_u_int64(int64_t ar
   }
   return;
 }
-}   // namespace ns_Scaleform_GFx_Translator_TranslateInfo_SetResult_wchar_t_u_int64
+}   // namespace ns_Scaleform_GFx_Translator_TranslateInfo_SetResult_wchar_t
 
 // @f4 0x142b15dc0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_LoaderImpl {

@@ -269,7 +269,7 @@ public:
 // The extra list is the receiver of the dismemberment query.
 extern ExtraDismemberedLimbs *ExtraDataList_GetDismembermentExtra(ExtraDataList *self);
 // The component query always requests the container and passes it directly to the visitor.
-extern TESContainer *TESForm_GetFormComponent_TESForm_2(TESForm *self, unsigned int auiComponentType);
+extern TESContainer *TESForm_GetFormComponent_2(TESForm *self, unsigned int auiComponentType);
 
 struct LOADED_REF_DATA {
   void *pHandleList;
@@ -316,7 +316,7 @@ static inline NiAVObject *Get3D(const TESObjectREFR *self) {
 }
 static inline TESContainer *HasContainer(const TESObjectREFR *self) {
   TESBoundObject *base = self->data.pObjectReference;
-  return base ? TESForm_GetFormComponent_TESForm_2(base, 'TNCC') : 0;
+  return base ? TESForm_GetFormComponent_2(base, 'TNCC') : 0;
 }
 template <class Functor> static __forceinline void ForEachInventoryItem(TESObjectREFR *self, Functor &arFunctor) {
   BGSInventoryList *pList = self->pInventoryList;

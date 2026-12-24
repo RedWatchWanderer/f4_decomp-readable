@@ -110,13 +110,13 @@ extern void* hknpPairCollisionFilterTypeInfo_m_finishLoadedObjectFunction;
 extern void* hknpPairCollisionFilterTypeInfo_m_cleanupLoadedObjectFunction;
 extern void* hknpPairCollisionFilterTypeInfo_m_vtable;
 extern unsigned __int64 hknpPairCollisionFilterTypeInfo_m_size;
-void* getVtablehknpPairCollisionFilter_hknpPairCollisionFilterReflection();
+void* getVtablehknpPairCollisionFilter();
 void finishLoadedObjecthknpPairCollisionFilter(void* apObject);
 void cleanupLoadedObjecthknpPairCollisionFilter(void* apObject);
 
 void init_hknpPairCollisionFilterTypeInfo()
 {
-	void* pType = getVtablehknpPairCollisionFilter_hknpPairCollisionFilterReflection();
+	void* pType = getVtablehknpPairCollisionFilter();
 	hknpPairCollisionFilterTypeInfo = "hknpPairCollisionFilter";
 	hknpPairCollisionFilterTypeInfo_m_scopedName = "!hknpPairCollisionFilter";
 	hknpPairCollisionFilterTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthknpPairCollisionFilter;

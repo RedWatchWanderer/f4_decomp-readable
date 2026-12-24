@@ -134,8 +134,8 @@ PNG_EXPORTA(94, png_voidp, png_malloc,
     PNG_ALLOCATED);
 PNG_EXPORT(97, void, png_free, (png_structp png_ptr, png_voidp ptr));
 
-// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error_2: the shared symbol map does not name it
-PNG_EXPORTA(102, void, png_error_2,
+// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error: the shared symbol map does not name it
+PNG_EXPORTA(102, void, png_error,
     (png_structp png_ptr, png_const_charp error_message),
     PNG_NORETURN);
 
@@ -458,15 +458,15 @@ typedef struct
    png_bytep *output_ptr;   /* Array of pointers to output */
 } compression_state;
 /* libpng declares png_zlib_claim static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
-// png_zlib_claim (src: libpng 1.5.13 pngwutil.c), declared and called through its placeholder png_zlib_claim_2: the shared symbol map does not name it
+// png_zlib_claim (src: libpng 1.5.13 pngwutil.c), declared and called through its placeholder png_zlib_claim: the shared symbol map does not name it
 void
-png_zlib_claim_2(png_structp png_ptr, png_uint_32 state);
+png_zlib_claim(png_structp png_ptr, png_uint_32 state);
 
-// png_text_compress (src: libpng 1.5.13 pngwutil.c): the shared symbol map does not name this function, so it is written under its placeholder png_text_compress_2
+// png_text_compress (src: libpng 1.5.13 pngwutil.c): the shared symbol map does not name this function, so it is written under its placeholder png_text_compress
 /* libpng declares this function static (file-local); it is written here with external linkage, because the checker cannot see a static function that nothing in this file calls. */
 /* Compress given text into storage in the png_ptr structure */
 int /* PRIVATE */
-png_text_compress_2(png_structp png_ptr,
+png_text_compress(png_structp png_ptr,
     png_const_charp text, png_size_t text_len, int compression,
     compression_state *comp)
 {
@@ -508,7 +508,7 @@ png_text_compress_2(png_structp png_ptr,
     * data, or if the input string is incredibly large (although this
     * wouldn't cause a failure, just a slowdown due to swapping).
     */
-   png_zlib_claim_2(png_ptr, PNG_ZLIB_FOR_TEXT);
+   png_zlib_claim(png_ptr, PNG_ZLIB_FOR_TEXT);
 
    /* Set up the compression buffers */
    /* TODO: the following cast hides a potential overflow problem. */
@@ -529,10 +529,10 @@ png_text_compress_2(png_structp png_ptr,
       {
          /* Error */
          if (png_ptr->zstream.msg != NULL)
-            png_error_2(png_ptr, png_ptr->zstream.msg);
+            png_error(png_ptr, png_ptr->zstream.msg);
 
          else
-            png_error_2(png_ptr, "zlib error");
+            png_error(png_ptr, "zlib error");
       }
 
       /* Check to see if we need more room */
@@ -643,10 +643,10 @@ png_text_compress_2(png_structp png_ptr,
       {
          /* We got an error */
          if (png_ptr->zstream.msg != NULL)
-            png_error_2(png_ptr, png_ptr->zstream.msg);
+            png_error(png_ptr, png_ptr->zstream.msg);
 
          else
-            png_error_2(png_ptr, "zlib error");
+            png_error(png_ptr, "zlib error");
       }
    } while (ret != Z_STREAM_END);
 

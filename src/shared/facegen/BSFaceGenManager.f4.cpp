@@ -1,4 +1,7 @@
 // Functions of shared/facegen/BSFaceGenManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -8,136 +11,14 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BaseFormComponent.h"
 #include "NiObject.h"
+#include "BSScrapArray.h"
+#include "MemoryManager.h"
+#include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
-#include "TESForm.h"
-
-// @f4 0x140678580
-namespace ns_BSFaceGenManager_ctor {
-class MemoryManager;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, size_t aSize, unsigned auiAlignment, bool abAlignmentRequired);
-extern unsigned BSFaceGenUtils_QCustomizationBufferSize();
-extern __declspec(thread) unsigned etMemContextS_2;
-struct MemoryContext {
-    unsigned previous;
-    MemoryContext(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
-};
-class PendingCustomizationPool {
-    char recordsAndQueues[0x3000];
-public:
-    PendingCustomizationPool();
-};
-template<class T, unsigned Capacity> struct BSTCommonStaticMessageQueue {
-    virtual ~BSTCommonStaticMessageQueue();
-    __declspec(align(128)) char poolStorage[sizeof(PendingCustomizationPool)];
-    PendingCustomizationPool *pool;
-    BSTCommonStaticMessageQueue() {
-        PendingCustomizationPool *storage = reinterpret_cast<PendingCustomizationPool*>(poolStorage);
-        pool = storage ? (new (storage) PendingCustomizationPool, storage) : 0;
-    }
-};
-struct PendingArena {
-    void *head;
-    void **tail;
-    void *currentPage, *end, *nextFree, *current;
-    unsigned count;
-    PendingArena() : head(0), tail(&head), currentPage(0), end(0), nextFree(0), current(0), count(0) {}
-};
-namespace BSFaceGenUtils {
-class FaceGenData {
-public:
-    long refCount;
-    char faceState[564];
-    FaceGenData();
-};
-}
-class BSFaceGenModelMap {
-    char modelCache[64];
-public:
-    BSFaceGenModelMap();
-};
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
-extern void BSTArrayBase_ctor(BSTArrayBase*);
-struct NPCArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase elements;
-    NPCArray() {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&elements);
-    }
-};
-extern bool BSFaceGenManager_bDisableCustomFaceGeneration_uValue_str;
-extern unsigned BSFaceGenManager_uiNumActorsAllowedToMorph_uValue_str;
-class BSFaceGenManager;
-extern BSFaceGenManager *BSTSingletonSDMBase_pinstanceS_24;
-class FaceGenSingleton {
-    char singletonState;
-protected:
-    FaceGenSingleton(BSFaceGenManager *manager) { BSTSingletonSDMBase_pinstanceS_24 = manager; }
-};
-struct BSNonReentrantSpinLock {
-    unsigned lock;
-    BSNonReentrantSpinLock() : lock(0) {}
-};
-struct TextureUpdateLock : BSSpinLock {
-    TextureUpdateLock() { owningThread = 0; lockCount = 0; }
-};
-class BSFaceGenManager : FaceGenSingleton {
-public:
-    struct PendingCustomizationData {
-        void *pNPC, *spGeom, *spPendingHeadData, *pOnFinish, *pOnFinishData;
-        bool bUpdateBodyTint, bInitialize, bBlocking;
-        BSFaceGenUtils::FaceGenData *spFaceGenData;
-        PendingCustomizationData() : pNPC(0), spGeom(0), spPendingHeadData(0),
-            pOnFinish(0), pOnFinishData(0), bUpdateBodyTint(false), bInitialize(false),
-            bBlocking(false), spFaceGenData(0) {}
-    };
-private:
-    bool bCustomFaceGenerationDisabled;
-    unsigned uiNumActorsToMorph;
-    BSNonReentrantSpinLock PendingCustomizationOverflowLock;
-    BSTCommonStaticMessageQueue<PendingCustomizationData, 128> PendingCustomizationQueue;
-    PendingArena PendingCustomizationOverflowA;
-    PendingCustomizationData CurrentPendingCustomization, NextPendingCustomization;
-    TextureUpdateLock PendingCustomizationTextureUpdateLock;
-    void *pCustomizationBuffer;
-    BSFaceGenUtils::FaceGenData OwnCustomizationData;
-    void *pCachedNPC;
-    BSFaceGenUtils::FaceGenData *spCachedFaceGenData;
-    NPCArray CachedNPCsA;
-    unsigned uiCurrentPresetPreloading, uiPresetPreloadingPivot, ePendingState;
-    bool bEmotions;
-    void *pWorldCamera;
-    BSFaceGenModelMap ModelMap;
-    bool bUseProceduralEyeBlinking;
-    unsigned iCycleCtrlID;
-    bool bCyclePositive, bPlayerIsGeneratingTextures;
-public:
-    BSFaceGenManager();
-};
-
-// src: PC_PDB_2019 0x140678580
-BSFaceGenManager::BSFaceGenManager()
-    : FaceGenSingleton(this), bCustomFaceGenerationDisabled(BSFaceGenManager_bDisableCustomFaceGeneration_uValue_str),
-      uiNumActorsToMorph(BSFaceGenManager_uiNumActorsAllowedToMorph_uValue_str), PendingCustomizationTextureUpdateLock(),
-      spCachedFaceGenData(0), uiCurrentPresetPreloading(-1), uiPresetPreloadingPivot(0),
-      ePendingState(0), bEmotions(true), pWorldCamera(0), bUseProceduralEyeBlinking(true),
-      iCycleCtrlID(0), bCyclePositive(false), bPlayerIsGeneratingTextures(false)
-{
-    _InterlockedIncrement(&OwnCustomizationData.refCount);
-    MemoryContext context(77);
-    size_t size = BSFaceGenUtils_QCustomizationBufferSize();
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    pCustomizationBuffer = MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), size, 16, true);
-}
-}   // namespace ns_BSFaceGenManager_ctor
 
 // @f4 0x1406788d0
 namespace ns_BSFaceGenManager_GetFaceGenModel {
@@ -148,11 +29,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -194,7 +75,7 @@ class BSNonReentrantSpinLock
 
 class BSFaceGenModelMeshData;
 class BSFaceGenModel;
-void NiPointer_BSFaceGenModel_operator_assign_BSFaceGenModel(NiPointer<BSFaceGenModel>*, BSFaceGenModel*);
+void NiPointer_BSFaceGenModel_operator_assign_BSFaceGenManager(NiPointer<BSFaceGenModel>*, BSFaceGenModel*);
 void* AllocateDefaultAlignedBytes(size_t size);
 
 class BSFaceGenModel : public NiRefObject
@@ -243,7 +124,7 @@ void BSFaceGenManager::GetFaceGenModel(const char* apNIFFilename, const char* ap
     } else if (abAllowCreate) {
         BSFaceGenModel model;
         if (model.LoadModel(apNIFFilename, apTRIFilename, abHair, abHasWrinkleData, apWrinkleMapPath)) {
-            NiPointer_BSFaceGenModel_operator_assign_BSFaceGenModel(&aspModel, new BSFaceGenModel(model));
+            NiPointer_BSFaceGenModel_operator_assign_BSFaceGenManager(&aspModel, new BSFaceGenModel(model));
             if (apTRIFilename && *apTRIFilename)
                 ModelMap.SetAt(apNIFFilename, aspModel.m_pObject);
         } else {
@@ -377,6 +258,593 @@ void BSFaceGenManager::RefreshMeshFromBaseMorphExtraData(BSTriShape* shape)
     }
 }
 }   // namespace ns_BSFaceGenManager_RefreshMeshFromBaseMorphExtraData
+
+// @f4 0x1406792d0
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+namespace ns_BSFaceGenManager_OverrideHeadPartTextures {
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+
+    // src: PC_PDB_2019 0x140106ae0
+    NiPointer& operator=(T* apObject)
+    {
+        T* pOld = m_pObject;
+        if (pOld != apObject)
+        {
+            if (apObject)
+                apObject->IncRefCount();
+            m_pObject = apObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+
+    NiPointer& operator=(const NiPointer& arOther)
+    {
+        T* pOld = m_pObject;
+        if (pOld != arOther.m_pObject)
+        {
+            T* pNew = arOther.m_pObject; // Q14: Keep the source pointer load on the assignment path.
+            if (pNew)
+                pNew->IncRefCount();
+            m_pObject = pNew;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+private:
+    T* m_pObject;
+};
+
+class NiTexture : public NiObject
+{
+public:
+    BSFixedString m_kName;
+};
+
+class NiTimeController;
+class NiExtraDataContainer;
+
+class NiObjectNET : public NiObject
+{
+public:
+    BSFixedString m_kName;
+    NiPointer<NiTimeController> m_spControllers;
+    NiExtraDataContainer* pExtra;
+};
+
+class NiProperty : public NiObjectNET {};
+class NiShadeProperty : public NiProperty {};
+class BSShaderMaterial;
+class BSFadeNode;
+class BSEffectShaderData;
+class BSRenderPass;
+
+class BSShaderProperty : public NiShadeProperty
+{
+public:
+    enum TextureTypeEnum : int {};
+
+    class RenderPassArray
+    {
+    public:
+        BSRenderPass* uiUnknown00; // meaning unknown
+    };
+
+    float fAlpha;
+    int iLastRenderPassState;
+    uint64_t ulFlags;
+    RenderPassArray kRenderPassList;
+    RenderPassArray kDebugRenderPassList;
+    BSFadeNode* pFadeNode;
+    BSEffectShaderData* pEffectData;
+    BSShaderMaterial* pMaterial;
+};
+
+class BSTextureSet : public NiObject
+{
+public:
+    virtual void UnknownVirtual28();
+    virtual void UnknownVirtual29();
+    virtual void UnknownVirtual2A();
+    virtual void UnknownVirtual2B();
+    virtual void SetTextureFilename(BSShaderProperty::TextureTypeEnum aeType, const char* apFilename);
+};
+
+// The base fields are established by BSShaderMaterial construction and copying.
+class BSShaderMaterial
+{
+public:
+    virtual ~BSShaderMaterial();
+    unsigned int uiUnknown08; // meaning unknown
+    unsigned int uiUnknown0C; // meaning unknown
+    unsigned int uiUnknown10; // meaning unknown
+    unsigned int uiUnknown14; // meaning unknown
+    unsigned int uiUnknown18; // meaning unknown
+    unsigned int uiUnknown1C; // meaning unknown
+    unsigned int uiUnknown20; // meaning unknown
+    unsigned int uiUnknown24; // meaning unknown
+    unsigned int uiUnknown28; // meaning unknown
+    unsigned int uiUnknown2C; // meaning unknown
+    unsigned int uiUnknown30; // meaning unknown
+};
+
+class NiColor
+{
+public:
+    float r;
+    float g;
+    float b;
+};
+
+class BSLightingShaderMaterialBase : public BSShaderMaterial
+{
+public:
+    NiColor kSpecularColor;
+
+    // The constructor and CopyMembers establish the texture-pointer fields.
+    NiPointer<NiTexture> spDiffuseTexture;
+    NiPointer<NiTexture> spNormalTexture;
+    NiPointer<NiTexture> spRimSoftLightingTexture;
+    NiPointer<NiTexture> spSmoothnessSpecMaskTexture;
+    NiPointer<NiTexture> spLookupTexture;
+    unsigned int eTextureClampMode;
+    NiPointer<BSTextureSet> spTextureSet;
+
+    // CopyMembers and SaveBinary establish the remaining material values.
+    float fMaterialAlpha;
+    float fRefractionPower;
+    float fSmoothness;
+    float fSpecularColorScale;
+    float fFresnelPower;
+    float fWetnessControl_SpecScale;
+    float fWetnessControl_SpecPowerScale;
+    float fWetnessControl_SpecMin;
+    float fWetnessControl_EnvMapScale;
+    float fWetnessControl_FresnelPower;
+    float fWetnessControl_Metalness;
+    float fSubSurfaceLightRolloff;
+    float fRimLightPower;
+    float fBackLightPower;
+    float fLookupScale;
+};
+
+class BSLightingShaderMaterialEnvmap : public BSLightingShaderMaterialBase
+{
+public:
+    NiPointer<NiTexture> spUnknownC0; // meaning unknown
+};
+
+class BSLightingShaderProperty : public BSShaderProperty {};
+
+class TESTexture : public BaseFormComponent
+{
+public:
+    BSFixedString kUnknown08; // meaning unknown
+};
+
+class BGSTextureSet
+{
+public:
+    enum TexType : int {};
+
+    TESTexture* GetTESTexture(TexType aeType);
+};
+
+class TES
+{
+public:
+    void CreateTextureImage(const char*, NiPointer<NiTexture>&, bool, bool, bool);
+};
+
+extern TES* tes;
+extern NiTexture* BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject;
+extern NiTexture* BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
+extern NiTexture* BSGraphics_gState_pDefaultTextureBlack_m_pObject;
+
+class BSFaceGenManager
+{
+public:
+    void OverrideHeadPartTextures(BGSTextureSet* apTexSet, BSLightingShaderProperty* apLightingShaderProp,
+                                  unsigned int auiWhich, bool abForceDefault);
+};
+
+// src: PC_PDB_2019 0x1406792d0
+void BSFaceGenManager::OverrideHeadPartTextures(BGSTextureSet* apTexSet, BSLightingShaderProperty* apLightingShaderProp,
+                                                unsigned int auiWhich, bool abForceDefault)
+{
+    BSLightingShaderMaterialBase* pMaterial = static_cast<BSLightingShaderMaterialBase*>(apLightingShaderProp->pMaterial);
+    NiPointer<NiTexture> sptex;
+
+    for (unsigned int uiIndex = 0; uiIndex < 8; ++uiIndex)
+    {
+        if (auiWhich != static_cast<unsigned int>(-1) && auiWhich != uiIndex)
+            continue;
+
+        bool bTextureCreated = false;
+        TESTexture* pSource = apTexSet->GetTESTexture(static_cast<BGSTextureSet::TexType>(uiIndex));
+        if (pSource)
+        {
+            const BSFixedString& rName = pSource->kUnknown08;
+            if (rName.QLength())
+            {
+                BSFixedString texname(rName.QString());
+                tes->CreateTextureImage(texname.QString(), sptex, true, true, false);
+                if (sptex)
+                {
+                    bTextureCreated = true;
+                    sptex->m_kName = texname;
+
+                    switch (uiIndex)
+                    {
+                    case 0:
+                    {
+                        BSTextureSet* pTextureSet = pMaterial->spTextureSet; // Q14: Load the texture set before the string call.
+                        const char* pFilename = rName.QString(); // Q14: Resolve the filename before loading the virtual dispatch pointer.
+                        pTextureSet->SetTextureFilename(static_cast<BSShaderProperty::TextureTypeEnum>(0), pFilename);
+                        pMaterial->spDiffuseTexture = sptex;
+                        break;
+                    }
+                    case 1:
+                    {
+                        BSTextureSet* pTextureSet = pMaterial->spTextureSet; // Q14: Load the texture set before the string call.
+                        const char* pFilename = rName.QString(); // Q14: Resolve the filename before loading the virtual dispatch pointer.
+                        pTextureSet->SetTextureFilename(static_cast<BSShaderProperty::TextureTypeEnum>(1), pFilename);
+                        pMaterial->spNormalTexture = sptex;
+                        break;
+                    }
+                    case 5:
+                    {
+                        BSTextureSet* pTextureSet = pMaterial->spTextureSet; // Q14: Load the texture set before the string call.
+                        const char* pFilename = rName.QString(); // Q14: Resolve the filename before loading the virtual dispatch pointer.
+                        pTextureSet->SetTextureFilename(static_cast<BSShaderProperty::TextureTypeEnum>(5), pFilename);
+                        static_cast<BSLightingShaderMaterialEnvmap*>(pMaterial)->spUnknownC0 = sptex;
+                        break;
+                    }
+                    case 7:
+                    {
+                        BSTextureSet* pTextureSet = pMaterial->spTextureSet; // Q14: Load the texture set before the string call.
+                        const char* pFilename = rName.QString(); // Q14: Resolve the filename before loading the virtual dispatch pointer.
+                        pTextureSet->SetTextureFilename(static_cast<BSShaderProperty::TextureTypeEnum>(7), pFilename);
+                        pMaterial->spSmoothnessSpecMaskTexture = sptex;
+                        break;
+                    }
+                    }
+                }
+            }
+        }
+
+        if (!bTextureCreated && abForceDefault)
+        {
+            switch (uiIndex)
+            {
+            case 0:
+                if (!pMaterial->spDiffuseTexture)
+                    pMaterial->spDiffuseTexture = BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject;
+                break;
+            case 1:
+                if (!pMaterial->spNormalTexture)
+                    pMaterial->spNormalTexture = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
+                break;
+            case 7:
+                if (!pMaterial->spSmoothnessSpecMaskTexture)
+                    pMaterial->spSmoothnessSpecMaskTexture = BSGraphics_gState_pDefaultTextureBlack_m_pObject;
+                break;
+            }
+        }
+    }
+}
+}   // namespace ns_BSFaceGenManager_OverrideHeadPartTextures
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+
+// @f4 0x1406795c0
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSFaceGenManager_QueueHeadParts {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+class QueuedFile {
+public:
+  virtual ~QueuedFile();
+  char taskState[7];
+  unsigned char priority;
+  char queueLinks[0x20];
+  long refCount;
+  void IncRefCount() { _InterlockedIncrement(&refCount); }
+  void DecRefCount() {
+    unsigned remaining = _InterlockedDecrement(&refCount);
+    if (!remaining)
+      delete this;
+  }
+};
+template <class T> struct BSTSmartPointerGamebryoRefCount;
+template <class T, template <class> class Policy = BSTSmartPointerGamebryoRefCount>
+class BSTSmartPointer {
+public:
+  T *ptr;
+  explicit BSTSmartPointer(T *value = 0) : ptr(value) {
+    if (value)
+      value->IncRefCount();
+  }
+  operator T *() const { return ptr; }
+  ~BSTSmartPointer() {
+    T *old = ptr;
+    if (old)
+      old->DecRefCount();
+  }
+  void Set(T *value) {
+    if (value != ptr) {
+      T *old = ptr;
+      if (value)
+        value->IncRefCount();
+      ptr = value;
+      if (old)
+        old->DecRefCount();
+    }
+  }
+};
+
+enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT };
+extern void QueuedFile_QueueMe(QueuedFile *self);
+extern __declspec(thread) unsigned ModelLoader_uiTextureLoadLevel;
+namespace BSTextureDB {
+class QueuedHandles : public QueuedFile {
+  char handles[0xd0 - sizeof(QueuedFile)];
+
+public:
+  QueuedHandles(IO_TASK_PRIORITY, QueuedFile *);
+  static void *operator new(size_t size) throw() {
+    return MemoryManager::Instance().Allocate(size, 0, false);
+  }
+};
+} // namespace BSTextureDB
+template <class T> class BSAutoQueuedResourceCollection {
+public:
+  BSTSmartPointer<T> spCollection;
+  QueuedFile *pParent;
+  IO_TASK_PRIORITY ePriority;
+  BSAutoQueuedResourceCollection(IO_TASK_PRIORITY priority, QueuedFile *parent)
+      : pParent(parent), ePriority(priority) {}
+  virtual ~BSAutoQueuedResourceCollection() {
+    if (spCollection.ptr)
+      QueuedFile_QueueMe(spCollection.ptr);
+  }
+  // The inline request uses the held pointer directly after lazy allocation.
+  T *operator->() {
+    if (!spCollection.ptr)
+      spCollection.Set(new T(ePriority, pParent));
+    return spCollection.ptr;
+  }
+};
+
+extern __declspec(thread) unsigned etMemContextS;
+struct MemoryContext {
+  unsigned previous;
+  MemoryContext(unsigned context) : previous(etMemContextS) {
+    etMemContextS = context;
+  }
+  ~MemoryContext() { etMemContextS = previous; }
+};
+namespace TESModelDB {
+class TESQueuedHandles : public QueuedFile {};
+} // namespace TESModelDB
+namespace BSFaceGenDB {
+namespace TRI {
+class QueuedHandles : public QueuedFile {};
+} // namespace TRI
+} // namespace BSFaceGenDB
+
+struct TESModel {
+  void *vtable;
+  BSFixedString model;
+  char modelData[0x20];
+};
+struct TESModelTri : TESModel {};
+struct BSTextureSet {
+  struct Dispatch {
+    void *inherited[40];
+    const BSFixedString &(*GetTextureFilename)(const BSTextureSet *, int);
+  } *vtable;
+  const BSFixedString &GetTextureFilename(int slot) const {
+    return vtable->GetTextureFilename(this, slot);
+  }
+};
+class TESBoundObject : public TESForm {
+  char boundObject[0x48];
+};
+struct BGSTextureSet : TESBoundObject, BSTextureSet {};
+struct BGSHeadPart : TESForm {
+  char fullName[16];
+  TESModel model;
+  char materialSwap[16];
+  signed char cFlags;
+  bool TestFlag(unsigned bit) const {
+    return (static_cast<unsigned>(cFlags) >> bit) & 1;
+  }
+  int eType;
+  char extraParts[24];
+  BGSTextureSet *pTextureSet;
+  TESModel ChargenModel;
+  TESModelTri MorphsA[3];
+};
+struct FaceRelatedData {
+  char morphData[0x60];
+  BSFixedString WrinkleMapPath;
+};
+struct TESRace {
+  char raceData[0x698];
+  FaceRelatedData *faceRelatedData[2];
+};
+struct HeadRelatedData {
+  void *hairColor, *facialHairColor;
+  BGSTextureSet *faceDetails;
+};
+class TESActorBase : public TESForm {
+  char actorBase[0x198];
+};
+class TESNPC : public TESActorBase {
+public:
+  TESRace *race;
+  char appearance[0x88];
+  HeadRelatedData *headRelatedData;
+  char combatStyleAndData[0x20];
+  TESNPC *faceNPC;
+};
+template <class T>
+class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
+public:
+  ~BSScrapArray() {
+    if (data) {
+      Deallocate();
+      size = 0;
+    }
+  }
+  T &operator[](unsigned i) { return static_cast<T *>(data)[i]; }
+};
+namespace BSFaceGenDB {
+namespace TRI {
+struct DBTraits {
+  struct ArgsType {
+    BSFixedString WrinkleMapPath;
+    unsigned uiBaseVertexCount;
+    bool bHair, bOverrideBaseVertexCount;
+    bool bHasWrinkleData;
+  };
+};
+} // namespace TRI
+} // namespace BSFaceGenDB
+typedef BSFaceGenDB::TRI::DBTraits::ArgsType TRIArgs;
+extern bool BSFaceGenManager_CheckNPCUsesPreCalcFace(TESNPC *);
+extern void BGSTextureSet_QueueTextureSet(const BGSTextureSet *, IO_TASK_PRIORITY, QueuedFile *,
+                          bool);
+extern void TESNPC_GenerateFlattenedHeadPartArray(const TESNPC *, BSScrapArray<BGSHeadPart *> &);
+extern void
+TESModel_QueueTextures(const TESModel *,
+              BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles> &,
+              unsigned);
+extern const BSTSmartPointer<TESModelDB::TESQueuedHandles> &
+BSAutoQueuedResourceCollection_operator_arrow_TESModelDB(BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles> *);
+namespace BSModelDB { struct DBTraits { struct ArgsType; }; }
+extern void TESModelDB_TESQueuedHandles_AddRequest(TESModelDB::TESQueuedHandles *, TESModel *,
+                          const BSModelDB::DBTraits::ArgsType &);
+extern BGSTextureSet *TESNPC_GetBodyTextureSet(const TESNPC *);
+extern const BSTSmartPointer<BSTextureDB::QueuedHandles> &
+BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow(BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles> *);
+extern void BSTextureDB_QueuedHandles_AddRequest_char(BSTextureDB::QueuedHandles *, const char *, bool,
+                          bool, unsigned, bool, bool, bool);
+enum SEX { SEX_MALE, SEX_FEMALE };
+extern SEX TESActorBase_GetSex(const TESActorBase *);
+extern const BSTSmartPointer<BSFaceGenDB::TRI::QueuedHandles> &
+BSAutoQueuedResourceCollection_operator_arrow_BSFaceGenDB(BSAutoQueuedResourceCollection<BSFaceGenDB::TRI::QueuedHandles> *);
+extern void BSFaceGenDB_TRI_QueuedHandles_AddRequest(BSFaceGenDB::TRI::QueuedHandles *, TESModelTri *,
+                          const TRIArgs &);
+extern int BSsprintf_char_uint64(char *, size_t, const char *, ...);
+extern bool BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str;
+extern const BSModelDB::DBTraits::ArgsType HeadModelArgs;
+extern const char *pprefix, *psuffixes[];
+class BSFaceGenManager {
+public:
+  void QueueHeadParts(TESNPC *, IO_TASK_PRIORITY, QueuedFile *);
+};
+
+// src: PC_PDB_2019 0x1406795c0
+void BSFaceGenManager::QueueHeadParts(TESNPC *apNPC,
+                                      IO_TASK_PRIORITY aePriority,
+                                      QueuedFile *apParent) {
+  MemoryContext context(0x4d);
+  BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles> queuedModels(
+      aePriority, apParent);
+  BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles> queuedTextures(
+      aePriority, apParent);
+  BSAutoQueuedResourceCollection<BSFaceGenDB::TRI::QueuedHandles> queuedTRI(
+      aePriority, apParent);
+  unsigned loadLevel = ModelLoader_uiTextureLoadLevel;
+  bool queueMeshes = !BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str || !BSFaceGenManager_CheckNPCUsesPreCalcFace(apNPC);
+  if (apNPC->headRelatedData && apNPC->headRelatedData->faceDetails)
+    BGSTextureSet_QueueTextureSet(apNPC->headRelatedData->faceDetails, aePriority, apParent,
+                  true);
+  BSScrapArray<BGSHeadPart *> headparts;
+  TESNPC_GenerateFlattenedHeadPartArray(apNPC, headparts);
+  for (unsigned i = 0; i < headparts.size; ++i) {
+    BGSHeadPart *part = headparts[i];
+    if (!part || !part->model.model.QLength())
+      continue;
+    TESModel_QueueTextures(&part->model, queuedTextures, loadLevel);
+    if (queueMeshes)
+      TESModelDB_TESQueuedHandles_AddRequest(BSAutoQueuedResourceCollection_operator_arrow_TESModelDB(&queuedModels), &part->model, HeadModelArgs);
+    BGSTextureSet *set = part->pTextureSet;
+    if (part->TestFlag(5))
+      set = TESNPC_GetBodyTextureSet(apNPC);
+    if (!set)
+      continue;
+    const BSFixedString *filename = &set->GetTextureFilename(0);
+    if (filename->QLength()) {
+      unsigned level = ModelLoader_uiTextureLoadLevel;
+      BSTextureDB::QueuedHandles *textures = BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow(&queuedTextures);
+      BSTextureDB_QueuedHandles_AddRequest_char(textures, filename->QString(), true, false, level,
+                    false, true, true);
+      filename = &set->GetTextureFilename(1);
+      if (filename->QLength()) {
+        level = ModelLoader_uiTextureLoadLevel;
+        textures = BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow(&queuedTextures);
+        BSTextureDB_QueuedHandles_AddRequest_char(textures, filename->QString(), true, false, level,
+                      false, false, true);
+      }
+    }
+    TRIArgs md;
+    // Q14: Read the texture dispatch table before initializing the request fields.
+    const BSTextureSet::Dispatch *dispatch = set->vtable;
+    md.uiBaseVertexCount = 0;
+    md.bHair = false;
+    md.bOverrideBaseVertexCount = false;
+    md.bHasWrinkleData = false;
+    if (dispatch->GetTextureFilename(set, 5).QLength() && part->eType == 1) {
+      md.bHasWrinkleData = true;
+      TESRace *race = apNPC->race;
+      if (race) {
+        FaceRelatedData *face = race->faceRelatedData[TESActorBase_GetSex(apNPC)];
+        md.WrinkleMapPath = face ? face->WrinkleMapPath.QString() : 0;
+      }
+    }
+    BSFaceGenDB_TRI_QueuedHandles_AddRequest(BSAutoQueuedResourceCollection_operator_arrow_BSFaceGenDB(&queuedTRI), &part->MorphsA[1], md);
+  }
+  if (!queueMeshes) {
+    TESNPC *faceNPC = apNPC;
+    for (TESNPC *next = faceNPC->faceNPC; next; next = next->faceNPC)
+      faceNPC = next;
+    for (unsigned i = 0; i < 3; ++i) {
+      char path[260];
+      BSsprintf_char_uint64(path, sizeof(path), "%s\\%08X%s", pprefix,
+                    faceNPC->iFormID, psuffixes[i]);
+      unsigned level = ModelLoader_uiTextureLoadLevel;
+      BSTextureDB_QueuedHandles_AddRequest_char(queuedTextures.operator->(), path, false, false, level,
+                    false, i == 0, true);
+    }
+  }
+}
+}   // namespace ns_BSFaceGenManager_QueueHeadParts
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x14067adc0
 namespace ns_BSFaceGenPendingHeadData_Attach_TESObjectREFR {
@@ -856,10 +1324,10 @@ typedef BSResource::EntryDB<BSModelDB::DBTraits> ModelDB;
 typedef BSResource::EntryDBTraits<BSModelDB::DBTraits,ModelDB>::CArgs ModelCArgs;
 typedef BSResource::Entry<NiPointer<NiNode>,ModelCArgs> ModelEntry;
 typedef BSResource::RHandleType<ModelEntry,ModelDB> FaceGeomHandle;
-extern ModelDB *BSTSingletonSDMBase_pinstanceS_4;
+extern ModelDB *BSTSingletonSDMBase_pinstanceS_BSModelDB;
 namespace BSResource
 {
-    template<> inline ModelDB *EntryDB<BSModelDB::DBTraits>::GetSingleton() { return BSTSingletonSDMBase_pinstanceS_4; }
+    template<> inline ModelDB *EntryDB<BSModelDB::DBTraits>::GetSingleton() { return BSTSingletonSDMBase_pinstanceS_BSModelDB; }
 }
 
 // src: PC_PDB_2019 Actor, full allocation extent with only the two accessed fields declared.
@@ -900,7 +1368,7 @@ void UpdateBodyTintHelper(TESNPC *,NiAVObject *);
 struct EmptyAttachVisitor {};
 namespace BSVisit { enum BSVisitControl : int {}; }
 BSVisit::BSVisitControl BSVisit_TraverseScenegraphAVObjects_lambda_b137e7bb(NiAVObject *,const EmptyAttachVisitor &);
-const TESNPC *TESNPC_GetRootFaceNPC_TESNPC(const TESNPC *); // TESNPC::GetRootFaceNPC, proper binding absent.
+const TESNPC *TESNPC_GetRootFaceNPC(const TESNPC *); // TESNPC::GetRootFaceNPC, proper binding absent.
 void BSShaderUtil_ClearRenderPasses(NiAVObject *); // BSShaderUtil::ClearRenderPasses, proper binding absent.
 extern bool BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str;
 namespace BSFaceGenUtils
@@ -977,7 +1445,7 @@ void BSFaceGenPendingHeadData::Attach(TESObjectREFR *apRef)
         pNPC->pFormRace && pNPC->pFormRace->Data.TestFlag2(18))
     {
         Actor *temp=new Actor(false);
-        temp->SetObjectReference(const_cast<TESNPC *>(TESNPC_GetRootFaceNPC_TESNPC(pNPC)));
+        temp->SetObjectReference(const_cast<TESNPC *>(TESNPC_GetRootFaceNPC(pNPC)));
         temp->SetHasChargenSkeleton(true,true);
         temp->pCurrentProcess->ClearAll3DUpdateFlags();
         temp->SetTemporary();
@@ -1456,7 +1924,7 @@ public:
 };
 
 // The face-gen manager singleton and the "use precalculated faces" setting (no symbols yet).
-extern BSFaceGenManager* BSTSingletonSDMBase_pinstanceS_24;
+extern BSFaceGenManager* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 extern bool BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str;
 
 class BSFaceGenNiNode;
@@ -1488,7 +1956,7 @@ void BSFaceGenPendingHeadData::DoOnQueueMe()
 	}
 	if (pNPC)
 	{
-		BSTSingletonSDMBase_pinstanceS_24->QueueHeadParts(pNPC, static_cast<IO_TASK_PRIORITY>(ePriority), this);
+		BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->QueueHeadParts(pNPC, static_cast<IO_TASK_PRIORITY>(ePriority), this);
 		char filename[260];
 		if (BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str && BSFaceGenManager::CheckNPCUsesPreCalcFace(pNPC) && pNPC->GetFaceGenGeomFileName(filename))
 		{
@@ -1502,6 +1970,87 @@ void BSFaceGenPendingHeadData::DoOnQueueMe()
 	}
 }
 }   // namespace ns_BSFaceGenPendingHeadData_DoOnQueueMe
+
+// @f4 0x14067c090
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSTArray_AppendTo_TESNPC {
+// src: PC_PDB_2019 0x14067c090
+#define BSTARRAY_SPECIAL_MEMBERS
+
+class TESNPC;
+
+template <class T>
+class BSTArrayConstIterator {
+public:
+    __forceinline BSTArrayConstIterator(const T* apElement) : pElement(apElement) {}
+    __forceinline bool operator!=(const BSTArrayConstIterator& arOther) const { return pElement != arOther.pElement; }
+    __forceinline BSTArrayConstIterator& operator++()
+    {
+        ++pElement;
+        return *this;
+    }
+    __forceinline const T& operator*() const { return *pElement; }
+
+    const T* pElement;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    template <class U, class A>
+    bool AppendTo(BSTArray<U, A>& arDestArray) const;
+
+    __forceinline bool Reserve(unsigned int auiCount)
+    {
+        if (this->capacity < auiCount)
+            return SetAllocSize(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, auiCount, sizeof(T));
+        return true;
+    }
+
+    __forceinline unsigned int Grow()
+    {
+        BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
+        return AddUninitialized(kFunctor, this->capacity, sizeof(T));
+    }
+
+    __forceinline void Add(const T& arValue)
+    {
+        unsigned int uiIndex = Grow();
+        if (uiIndex != 0xffffffff)
+            new (static_cast<T*>(this->Allocator::data) + uiIndex) T(arValue);
+    }
+
+    __forceinline const T* begin() const
+    {
+        if (!size)
+            return 0;
+        return static_cast<const T*>(this->Allocator::data);
+    }
+    __forceinline const T* end() const
+    {
+        if (!size)
+            return 0;
+        return static_cast<const T*>(this->Allocator::data) + size;
+    }
+};
+
+template <class T, class Allocator>
+template <class U, class A>
+bool BSTArray<T, Allocator>::AppendTo(BSTArray<U, A>& arDestArray) const
+{
+    bool bResult = false;
+    if (arDestArray.Reserve(size + arDestArray.size)) {
+        bResult = true;
+        for (BSTArrayConstIterator<T> it = begin(), itEnd = end(); it != itEnd; ++it)
+            arDestArray.Add(*it);
+    }
+    return bResult;
+}
+
+template bool BSTArray<TESNPC*, BSTArrayHeapAllocator>::AppendTo<TESNPC*, BSTArrayHeapAllocator>(
+    BSTArray<TESNPC*, BSTArrayHeapAllocator>&) const;
+}   // namespace ns_BSTArray_AppendTo_TESNPC
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x14067d160
 namespace ns_BSFaceGenUtils_FaceGenData_dtor {
@@ -1584,7 +2133,7 @@ namespace BSResource
     };
 }
 
-extern BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_23;   // the texture database
+extern BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSTextureDB;   // the texture database
 
 // A counted handle to a texture database entry.
 class TextureDBHandle
@@ -1595,7 +2144,7 @@ public:
         BSResource::TextureEntry* pEntry = pTextureEntry;
         if (pEntry)
         {
-            BSResource::EntryDB<BSTextureDB::DBTraits>* pDB = BSTSingletonSDMBase_pinstanceS_23;
+            BSResource::EntryDB<BSTextureDB::DBTraits>* pDB = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
             if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(pEntry))
                 { unsigned int uiQueue = pDB->uiCurrentQueue + 63; pDB->kReleaseQueues[uiQueue & 63].Push(pEntry); }
         }
@@ -1625,7 +2174,7 @@ namespace BSFaceGenUtils
 }   // namespace ns_BSFaceGenUtils_FaceGenData_dtor
 
 // @f4 0x14067dbc0
-namespace ns_BSTArray_Clear_BSFaceGenManager {
+namespace ns_BSTArray_Clear_BSFaceGenDB {
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class R> class BSTSmartPointer { public: T* pObject; };
 class BSFixedString {
@@ -1668,14 +2217,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>* BSTSingletonSDMBase_pinstanceS_27;
+extern "C" BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>* BSTSingletonSDMBase_pinstanceS_TRI;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_27;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_TRI;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -1734,10 +2283,10 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abDeallocat
         uiSize = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_BSFaceGenManager
+}   // namespace ns_BSTArray_Clear_BSFaceGenDB
 
 // @f4 0x14067de70
-namespace ns_BSTArray_DestructItems_BSFaceGenManager {
+namespace ns_BSTArray_DestructItems_BSFaceGenDB {
 namespace BSFaceGenDB { namespace TRI { struct DBTraits; }}
 class BSFixedString {
     const char* data;
@@ -1754,7 +2303,7 @@ struct FaceGenTRIReleaseQueue {
     BSResource::EntryBase* head;
     BSResource::EntryBase** tail;
 };
-void BSResource_EntryQueue_Push_ModelLoader_4(FaceGenTRIReleaseQueue* queue, BSResource::EntryBase* entry);
+void BSResource_EntryQueue_Push_TRI(FaceGenTRIReleaseQueue* queue, BSResource::EntryBase* entry);
 struct FaceGenTRIReleaseState {
     unsigned char precedingState[0x11700];
     struct {
@@ -1763,11 +2312,11 @@ struct FaceGenTRIReleaseState {
         void Push(BSResource::EntryBase* apEntry, unsigned int auiStepDelay) {
             auiStepDelay += uiStep;
             auiStepDelay &= 31;
-            BSResource_EntryQueue_Push_ModelLoader_4(&Buckets[auiStepDelay], apEntry);
+            BSResource_EntryQueue_Push_TRI(&Buckets[auiStepDelay], apEntry);
         }
     } ReleaseQueueData;
 };
-extern FaceGenTRIReleaseState* BSTSingletonSDMBase_pinstanceS_27;
+extern FaceGenTRIReleaseState* BSTSingletonSDMBase_pinstanceS_TRI;
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(BSResource::EntryBase* entry);
 
 template <class DB, unsigned int Count>
@@ -1782,7 +2331,7 @@ public:
             ~HandleType() {
                 if (entry) {
                     BSResource::EntryBase* released = entry;
-                    FaceGenTRIReleaseState* state = BSTSingletonSDMBase_pinstanceS_27;
+                    FaceGenTRIReleaseState* state = BSTSingletonSDMBase_pinstanceS_TRI;
                     if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(released))
                         state->ReleaseQueueData.Push(released, 31);
                 }
@@ -1824,7 +2373,7 @@ void BSTArray<FaceGenTRIHandleEntry, BSTSmallArrayHeapAllocator<48> >::DestructI
         } while (--remaining);
     }
 }
-}   // namespace ns_BSTArray_DestructItems_BSFaceGenManager
+}   // namespace ns_BSTArray_DestructItems_BSFaceGenDB
 
 // @f4 0x142a53840
 namespace ns_init_bDebugFaceGenCriticalSection {

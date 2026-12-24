@@ -39,7 +39,7 @@ public:
 #include "TESObjectREFR.h"
 TESObjectREFR* TESObjectREFR_FindReferenceFor3D(NiAVObject* object);
 
-void ComputeBodyTransf_NiAVObject_NiTransform_bhkNPCollisionObject_hkTransformf(NiAVObject* object, const NiTransform& localTransform,
+void ComputeBodyTransf_NiAVObject(NiAVObject* object, const NiTransform& localTransform,
                    const bhkNPCollisionObject& body, hkTransformf& bodyTransform);
 
 static_assert(offsetof(NiTransform, m_Translate) == 0x30, "translation offset");
@@ -1060,7 +1060,7 @@ static_assert(offsetof(Workshop::hknpWorkshopCastCollector, hitValid) == 0x80, "
 
 void hknpBSWorld_unmarkForRead(void* object);
 void hknpBSWorld_unmarkForWrite(void* object);
-NiPoint3 HK2NI_NiPoint3_hkVector4f(const hkVector4f& vector);
+NiPoint3 HK2NI_NiPoint3(const hkVector4f& vector);
 
 class bhkAutoWorldMark
 {
@@ -1394,7 +1394,7 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
                 if (pBodyRef)
                 {
                     NiAVObject* object = reinterpret_cast<const TESObjectREFRBounds*>(pBodyRef)->Get3D();
-                    ComputeBodyTransf_NiAVObject_NiTransform_bhkNPCollisionObject_hkTransformf(object, curTransf, collision, dropBodyTransf);
+                    ComputeBodyTransf_NiAVObject(object, curTransf, collision, dropBodyTransf);
                 }
 
                 hkVector4f itemCastNegHK, castDelta;
@@ -1642,7 +1642,7 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
                         }
                         else
                             object = 0;
-                        ComputeBodyTransf_NiAVObject_NiTransform_bhkNPCollisionObject_hkTransformf(object, transform, *pBody, bodyTransform);
+                        ComputeBodyTransf_NiAVObject(object, transform, *pBody, bodyTransform);
 
                         collector.Workshop::hknpWorkshopCastCollector::reset();
                         const hknpShape* shape = pBody->GetShape();
@@ -1685,7 +1685,7 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
                             hkVector4f castResultVec;
                             castResultVec.getQuad() = _mm_mul_ps(_mm_set1_ps(fractionScale), arCastVector.getQuad());
 
-                            const NiPoint3 niCastResult = HK2NI_NiPoint3_hkVector4f(castResultVec);
+                            const NiPoint3 niCastResult = HK2NI_NiPoint3(castResultVec);
                             arCurTransl.x += niCastResult.x;
                             arCurTransl.y += niCastResult.y;
                             arCurTransl.z += niCastResult.z;

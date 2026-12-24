@@ -106,9 +106,9 @@ enum {
     XML_TOK_PROLOG_S = 15
 };
 
-int declClose_2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* declClose */
+int declClose(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* declClose */
 int xmlrole_common(PROLOG_STATE *state, int tok);  /* common */
-int element2_2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* element2 */
+int element2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* element2 */
 
 /* src: Expat 2.1.0 xmlrole.c */
 int element1(PROLOG_STATE *state,
@@ -122,18 +122,18 @@ int element1(PROLOG_STATE *state,
     return XML_ROLE_ELEMENT_NONE;
   case XML_TOK_NAME:
     if (enc->nameMatchesAscii(enc, ptr, end, "EMPTY")) {
-      state->handler = declClose_2;
+      state->handler = declClose;
       state->role_none = XML_ROLE_ELEMENT_NONE;
       return XML_ROLE_CONTENT_EMPTY;
     }
     if (enc->nameMatchesAscii(enc, ptr, end, "ANY")) {
-      state->handler = declClose_2;
+      state->handler = declClose;
       state->role_none = XML_ROLE_ELEMENT_NONE;
       return XML_ROLE_CONTENT_ANY;
     }
     break;
   case XML_TOK_OPEN_PAREN:
-    state->handler = element2_2;
+    state->handler = element2;
     state->level = 1;
     return XML_ROLE_GROUP_OPEN;
   }

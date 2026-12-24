@@ -8,7 +8,7 @@ struct BSFixedString {
   const char *text;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned *result, const char *key, unsigned seed);
+extern void BSCRC32_GenerateCRC_uint64(unsigned *result, const char *key, unsigned seed);
 
 template <class Value> struct PropertyIndex {
   struct Entry {
@@ -27,7 +27,7 @@ template <class Value> struct PropertyIndex {
 
   Entry *locate(const BSFixedString &key) const {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key.text, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key.text, 0);
     Entry *found = 0;
     if (entries) {
       Entry *entry = entries + (hash & (capacity - 1));
@@ -141,21 +141,21 @@ public:
     unsigned int uiRadioStationId;
 };
 
-extern PipboyDataManager *BSTSingletonSDMBase_pinstanceS_40;
-extern RadioState *BSTSingletonSDMBase_pinstanceS_76;
+extern PipboyDataManager *BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
+extern RadioState *BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern PlayerCharacter *pPlayer_2;
 extern BSFixedString PipboyRadioData_StationFrequencyKeySC, PipboyRadioData_StationActiveKeySC;
 
 // src: PC_PDB_2019 0x1409fbb40
 const PipboyCommandResult *ToggleRadioStationCommand::DoExecute() {
-    const PipboyObject *station = BSTSingletonSDMBase_pinstanceS_40->RadioData.GetRadioStation(uiRadioStationId);
+    const PipboyObject *station = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->RadioData.GetRadioStation(uiRadioStationId);
     float frequency = station->get<PipboyScalar<float> >(PipboyRadioData_StationFrequencyKeySC)->value;
     bool active = station->get<PipboyScalar<bool> >(PipboyRadioData_StationActiveKeySC)->value;
     if (active) {
         RadioManager::EnablePlayerRadio(false, true);
     } else {
         RadioManager::EnablePlayerRadio(true, true);
-        BSTSingletonSDMBase_pinstanceS_76->fFrequency = frequency;
+        BSTSingletonSDMBase_pinstanceS_PipboyManager->fFrequency = frequency;
         pPlayer_2->StopHolotape(0);
     }
     return new PipboyCommandResult(uiCommandId, true, false);

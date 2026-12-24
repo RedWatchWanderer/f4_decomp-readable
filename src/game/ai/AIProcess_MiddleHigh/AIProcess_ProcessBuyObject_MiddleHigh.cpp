@@ -125,8 +125,8 @@ extern const NiPoint3 &TESObjectREFR_GetLinkedDoorTeleportPosition(TESObjectREFR
 
 class ProcessLists;
 // GetActorRefInHigh passes a result address and returns the same pointer.
-extern ActorHandle *ProcessLists_GetActorRefInHigh_TESNPC_bool(ProcessLists *, ActorHandle *, TESNPC *, bool);
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern ActorHandle *ProcessLists_GetActorRefInHigh_TESNPC(ProcessLists *, ActorHandle *, TESNPC *, bool);
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ObjectHandle &aHandle, NiPointer<TESObjectREFR> &spSmartPointerOut);
 extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const ActorHandle &aHandle, NiPointer<Actor> &spSmartPointerOut);
@@ -234,7 +234,7 @@ void ProcessBuyObject_MiddleHigh(AIProcess *self, Actor *apActor) {
           TESNPC *npc = dynamic_cast<TESNPC *>(TESObjectREFR_GetOwner(spref));
           if (npc) {
             ActorHandle h;
-            ActorHandle *ownerHandle = ProcessLists_GetActorRefInHigh_TESNPC_bool(BSTSingletonSDMBase_pinstanceS_15, &h, npc, false);
+            ActorHandle *ownerHandle = ProcessLists_GetActorRefInHigh_TESNPC(BSTSingletonSDMBase_pinstanceS_ProcessLists, &h, npc, false);
             NiPointer<Actor> spOwner;
             BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(*ownerHandle, spOwner);
             payee = spOwner;

@@ -31,19 +31,19 @@ enum MEM_CONTEXT : int
     kLighting = 0x1c
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:
@@ -170,7 +170,7 @@ BSLightingShaderProperty::~BSLightingShaderProperty()
 // @f4 0x1427cf290
 namespace ns_BSLightingShaderProperty_GetRenderPasses_LocalMap {
 // The allocation context of the current thread.  src: reasoned
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 extern const float real_3f800000;
 extern uint8_t BSGraphics_gRenderer;
@@ -178,8 +178,8 @@ extern void* BSUtilityShader_pInstance;
 
 // Switches the thread's allocation context for one scope.  src: reasoned
 struct MemoryContextScope {
-    MemoryContextScope(int32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(int32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     int32_t saved;
 };
@@ -314,10 +314,10 @@ public:
 
 extern uint8_t BSGraphics_gRenderer;
 extern uint8_t * BSUtilityShader_pInstance;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 void operator_delete_array(uint8_t *);
 
-uint64_t BSRenderPass_ctor_BSShader_BSShaderProperty_BSGeometry_u_int_u_char_BSLight(uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint32_t, uint8_t, uint8_t * *);
+uint64_t BSRenderPass_ctor_BSShader(uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint32_t, uint8_t, uint8_t * *);
 
 uint8_t * BSRenderPass_operator_new(uint64_t);
 
@@ -325,8 +325,8 @@ inline bool bit_9(uint32_t f) { return (f >> 9) & 1; }
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // src: PC_PDB_2019 0x1427cf430
@@ -374,7 +374,7 @@ BSRenderPass * BSLightingShaderProperty::GetRenderDepthPass(BSGeometry * apGeom)
         }
         if (*(uint8_t **)(self + 0xa8) == (uint8_t *)0x0) {
             this_00 = BSRenderPass_operator_new(0x58);
-            *(uint8_t **)(self + 0xa8) = (this_00 != (uint8_t *)0x0 ? (uint8_t *) BSRenderPass_ctor_BSShader_BSShaderProperty_BSGeometry_u_int_u_char_BSLight(this_00,BSUtilityShader_pInstance,(uint8_t *)self,a1,v5,'\0', (uint8_t **)0x0) : v3);
+            *(uint8_t **)(self + 0xa8) = (this_00 != (uint8_t *)0x0 ? (uint8_t *) BSRenderPass_ctor_BSShader(this_00,BSUtilityShader_pInstance,(uint8_t *)self,a1,v5,'\0', (uint8_t **)0x0) : v3);
         }
         else {
             ((BSRenderPass *)(*(uint8_t **)(self + 0xa8)))->Set((BSShader *)(BSUtilityShader_pInstance), (BSShaderProperty *)((uint8_t *)self), (BSGeometry *)(a1), v5, '\0', (BSLight **)((uint8_t **)0x0));
@@ -394,13 +394,13 @@ BSRenderPass * BSLightingShaderProperty::GetRenderDepthPass(BSGeometry * apGeom)
 // @f4 0x1427cf640
 namespace ns_BSLightingShaderProperty_CreateVatsMaskRenderPass {
 // Thread's memory-context id.
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 // Sets the thread's memory context for the scope.
 struct MemoryContextScope
 {
-    explicit MemoryContextScope(int32_t aiContext) : iPrevious(etMemContextS_2) { etMemContextS_2 = aiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = iPrevious; }
+    explicit MemoryContextScope(int32_t aiContext) : iPrevious(etMemContextS) { etMemContextS = aiContext; }
+    ~MemoryContextScope() { etMemContextS = iPrevious; }
     int32_t iPrevious;
 };
 

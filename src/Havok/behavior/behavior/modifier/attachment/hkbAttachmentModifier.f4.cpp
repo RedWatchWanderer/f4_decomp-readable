@@ -7,7 +7,7 @@
 #include <xmmintrin.h>
 
 // @f4 0x141ecaa70
-namespace ns_hkbAttachmentModifier_ctor_hkbAttachmentModifier {
+namespace ns_hkbAttachmentModifier_ctor_2 {
 class hkbContext;
 class hkbBindable : public hkReferencedObject {
     class hkbVariableBindingSet* m_variableBindingSet;
@@ -78,7 +78,7 @@ hkbAttachmentModifier::hkbAttachmentModifier(const hkbAttachmentModifier& mod) :
         m_attachmentSetup.setAndDontIncrementRefCount(new hkbAttachmentSetup(*mod.m_attachmentSetup));
     }
 }
-}   // namespace ns_hkbAttachmentModifier_ctor_hkbAttachmentModifier
+}   // namespace ns_hkbAttachmentModifier_ctor_2
 
 // @f4 0x141ecae00
 #pragma push_macro("HK_FORCE_INLINE")

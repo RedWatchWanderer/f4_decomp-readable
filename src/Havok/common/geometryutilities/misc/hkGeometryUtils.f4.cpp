@@ -1,9 +1,145 @@
 // Functions of Havok/common/geometryutilities/misc/hkGeometryUtils in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include <intrin.h>
+#include <new>
+#include <xmmintrin.h>
+
+// @f4 0x14182fb50
+namespace ns_hkGeometryUtils_createSphere {
+extern hkContainerTempAllocator::Allocator hkContainerTempAllocator_s_alloc;
+struct GeometryTempAllocator {
+    hkMemoryAllocator &get(const void *) const { return hkContainerTempAllocator_s_alloc; }
+};
+struct hkGeometry;
+struct hkStridedVertices {
+    const float *m_vertices;
+    int m_numVertices, m_striding;
+    hkStridedVertices(const hkVector4f *p, int n)
+        : m_vertices(reinterpret_cast<const float *>(p)), m_numVertices(n), m_striding(sizeof(*p)) {}
+};
+class hkgpConvexHull : public hkReferencedObject {
+public:
+    struct BuildConfig {
+        hkBool m_allowLowerDimensions, m_alwaysComputeProjectionPlane;
+        float m_minCosAngle;
+        hkBool m_setSourceIndices, m_buildIndices, m_buildMassProperties, m_sortInputs,
+            m_internalInputs, m_checkForDegeneratedMassProperties, m_ensurePlaneEnclosing;
+        BuildConfig();
+    };
+    enum Inputs { ORIGINAL };
+    hkgpConvexHull();
+    virtual ~hkgpConvexHull();
+    int build(const hkStridedVertices &, const BuildConfig &);
+    void generateGeometry(Inputs, hkGeometry &, int, bool) const;
+    void *m_data, *m_userData, *m_userObject;
+};
+class hkGeometryProcessing {
+public:
+    static void octahedronToNormal(const hkVector4f &, hkVector4f &);
+};
+class hkGeometryUtils {
+public:
+    static void createSphere(const hkVector4f &, float, int, hkGeometry *, int);
+};
+// src: PC_PDB_2019 0x14182fb50
+void hkGeometryUtils::createSphere(const hkVector4f &center, float radius, int numSteps, hkGeometry *geomOut, int material) {
+    hkArray<hkVector4f, GeometryTempAllocator> vertices;
+    vertices.reserve(numSteps * numSteps);
+    const hkSimdFloat32 scaledRadius = hkSimdFloat32::fromFloat(radius);
+    const float step = 1.0f / (numSteps - 1);
+    for (int i = 0; i < numSteps; ++i) {
+        for (int j = 0; j < numSteps; ++j) {
+            hkVector4f uv;
+            uv.set(i * step, j * step, 0.0f, 0.0f);
+            hkVector4f &normal = vertices.expandOne();
+            hkGeometryProcessing::octahedronToNormal(uv, normal);
+            normal.mul(scaledRadius);
+            normal.add(center);
+        }
+    }
+    hkgpConvexHull hull;
+    hull.build(hkStridedVertices(vertices.begin(), vertices.getSize()), hkgpConvexHull::BuildConfig());
+    hull.generateGeometry(hkgpConvexHull::ORIGINAL, *geomOut, material, true);
+}
+}   // namespace ns_hkGeometryUtils_createSphere
+
+// @f4 0x14182fe70
+namespace ns_hkGeometryUtils_weldVerticesVirtual {
+class hkGeometryUtils {
+public:
+  struct IVertices {
+    virtual ~IVertices();
+    virtual int getNumVertices() const = 0;
+    virtual void getVertex(int index, hkVector4f &out) const = 0;
+    virtual bool isWeldingAllowed(int a, int b) const = 0;
+  };
+};
+namespace weldVerticesVirtualNs {
+struct VertexRef {
+  hkSimdFloat32 x;
+  int index;
+};
+} // namespace weldVerticesVirtualNs
+namespace hkAlgorithm {
+template <class T> class less {};
+template <class T, class C> void quickSortRecursive(T *, int, int, C);
+template <class T, class C> inline void quickSort(T *items, int n, C cmp) {
+  if (n > 1)
+    quickSortRecursive(items, 0, n - 1, cmp);
+}
+} // namespace hkAlgorithm
+int hkGeometryUtils_weldVerticesVirtual(const hkGeometryUtils::IVertices *vertices,
+                  hkArray<int> &remap, float threshold) {
+  using weldVerticesVirtualNs::VertexRef;
+  hkSimdFloat32 tolerance;
+  tolerance.setFromFloat(threshold);
+  hkSimdFloat32 squared = tolerance * tolerance;
+  int count = vertices->getNumVertices();
+  hkArray<VertexRef> refs(count);
+  int unique = 0;
+  remap.setSize(count);
+  VertexRef *entries = refs.begin();
+  for (int i = 0; i < count; ++i) {
+    hkVector4f point;
+    vertices->getVertex(i, point);
+    entries[i].x = point.getComponent<0>();
+    entries[i].index = i;
+  }
+  hkAlgorithm::quickSort(refs.begin(), count, hkAlgorithm::less<VertexRef>());
+
+  for (int i = 0; i < count; ++i) {
+    VertexRef &base = refs[i];
+    if (base.index < 0)
+      continue;
+    remap[base.index] = base.index;
+    hkVector4f point;
+    vertices->getVertex(base.index, point);
+    for (int j = i + 1; j < count; ++j) {
+      VertexRef &other = refs[j];
+      if (other.index < 0)
+        continue;
+      if ((other.x - base.x).isGreater(tolerance))
+        break;
+      hkVector4f q;
+      vertices->getVertex(other.index, q);
+      if (point.distanceToSquared(q).isLessEqual(squared) &&
+          vertices->isWeldingAllowed(other.index, base.index)) {
+        remap[other.index] = base.index;
+        other.index = -1;
+      }
+    }
+    base.index = -1;
+    ++unique;
+  }
+  return unique;
+}
+}   // namespace ns_hkGeometryUtils_weldVerticesVirtual
 
 // @f4 0x141830140
-namespace ns_hkGeometryUtils_weldVertices_hkGeometry_float {
+namespace ns_hkGeometryUtils_weldVertices {
 struct hkGeometry : public hkReferencedObject
 {
     struct Triangle
@@ -93,10 +229,10 @@ void hkGeometryUtils::weldVertices(hkGeometry& geometry, float threshold)
     _weldVertices(geometry, threshold, false, vertexRemap, triangleRemap, weldedVertices, aabbs, sortData,
                   scratchAabbs);
 }
-}   // namespace ns_hkGeometryUtils_weldVertices_hkGeometry_float
+}   // namespace ns_hkGeometryUtils_weldVertices
 
 // @f4 0x141830430
-namespace ns_hkGeometryUtils_weldVertices_hkGeometryUtils {
+namespace ns_hkGeometryUtils_weldVertices_hkBool_hkArray {
 struct hkGeometry : public hkReferencedObject
 {
     struct Triangle
@@ -189,7 +325,140 @@ void hkGeometryUtils::weldVertices(hkGeometry& geometry, float tolerance, hkBool
             aabbs, sortData, sortScratch);
     }
 }
-}   // namespace ns_hkGeometryUtils_weldVertices_hkGeometryUtils
+}   // namespace ns_hkGeometryUtils_weldVertices_hkBool_hkArray
+
+// @f4 0x1418306b0
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hkGeometryUtils_weldVertices_hkVector4f {
+// src: Havok 2013.2 Common/GeometryUtilities/Misc/hkGeometryUtils.cpp:495 + PC_PDB_2019 0x1418306b0
+#ifndef HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
+#endif
+
+struct hkGeometry;
+class hkGeometryUtils;
+
+// src: Havok 2013.2 Common/Internal/Collide/Sweep/hk1AxisSweep.h + PC_PDB_2019
+class hk1AxisSweep
+{
+public:
+    struct AabbInt;
+};
+
+// src: Havok 2013.2 Common/Base/Algorithm/Sort/hkRadixSort.h + PC_PDB_2019
+class hkRadixSort
+{
+public:
+    struct SortData32;
+};
+
+// src: Havok 2013.2 Common/Base/Types/Geometry/hkGeometry.h:18 + PC_PDB_2019
+struct hkGeometry : public hkReferencedObject
+{
+    struct Triangle
+    {
+        hkBool::CompileTimeTrueType operator==(const hkTrait::TypeIsPod&) const; // HK_DECLARE_POD_TYPE()
+
+        int m_a;   // 0x0
+        int m_b;   // 0x4
+        int m_c;   // 0x8
+        int m_material;   // 0xc
+    };
+
+    virtual ~hkGeometry();   // slot 0 (+0x0)
+    hkArray<hkVector4f, hkContainerHeapAllocator> m_vertices;   // 0x10
+    hkArray<hkGeometry::Triangle, hkContainerHeapAllocator> m_triangles;   // 0x20
+};
+
+// src: Havok 2013.2 Common/GeometryUtilities/Misc/hkGeometryUtils.h:18 + PC_PDB_2019
+class hkGeometryUtils
+{
+public:
+    static void _weldVertices(struct hkGeometry& meshGeometry, hkReal threshold, hkBool keepVertexOrder, hkArray<int>& vertexRemapOut, hkArray<int>& triangleRemapOut, hkArray<hkVector4>& uniqueVerts, hkArrayBase<hk1AxisSweep::AabbInt>& sweepAabbs, hkArrayBase<hkRadixSort::SortData32>& sortData, hkArrayBase<hk1AxisSweep::AabbInt>& sortedAabbs);
+};
+
+// src: Havok 2013.2 hkGeometryUtils.cpp:257 (anonymous-namespace hkWeldVertices)
+void hkWeldVertices(const hkArray<hkVector4>& vertsIn, hkArray<hkVector4>& uniqueVerts, hkArray<int>& remap, hkArrayBase<hk1AxisSweep::AabbInt>& vertAabbs, hkArrayBase<hkRadixSort::SortData32>& sortData, hkArrayBase<hk1AxisSweep::AabbInt>& tempAabbs, hkReal tol);
+// src: Havok 2013.2 hkGeometryUtils.cpp:326 (anonymous-namespace hkTriangle_isDegenerate)
+bool hkTriangle_isDegenerate(const hkGeometry::Triangle& a);
+
+// src: Havok 2013.2 Common/GeometryUtilities/Misc/hkGeometryUtils.cpp:495-571
+void hkGeometryUtils::_weldVertices(struct hkGeometry& meshGeometry, hkReal threshold, hkBool keepVertexOrder, hkArray<int>& vertexRemapOut, hkArray<int>& triangleRemapOut, hkArray<hkVector4>& uniqueVerts, hkArrayBase<hk1AxisSweep::AabbInt>& sweepAabbs, hkArrayBase<hkRadixSort::SortData32>& sortData, hkArrayBase<hk1AxisSweep::AabbInt>& sortedAabbs)
+{
+    const int originalNumVertices = meshGeometry.m_vertices.getSize();
+    const int originalNumTriangles = meshGeometry.m_triangles.getSize();
+
+    // Delete any duplicate vertices, building the map from old to new indices
+    {
+        vertexRemapOut.setSize(originalNumVertices);
+        hkWeldVertices(meshGeometry.m_vertices, uniqueVerts, vertexRemapOut, sweepAabbs, sortData, sortedAabbs, threshold);
+
+        if (keepVertexOrder)
+        {
+            hkArray<hkVector4> orderedVerts; orderedVerts.reserve(uniqueVerts.getSize());
+            hkArray<int> extraMap;
+            extraMap.setSize(uniqueVerts.getSize(), -1);
+
+            for (int i = 0; i < vertexRemapOut.getSize(); ++i)
+            {
+                const int originalIndex = i;
+                const int remapedIndex = vertexRemapOut[i];
+                int newIndex = extraMap[remapedIndex];
+                if (newIndex == -1) // new vert
+                {
+                    newIndex = orderedVerts.getSize();
+                    extraMap[remapedIndex] = newIndex;
+                    orderedVerts.pushBack(uniqueVerts[remapedIndex]);
+                }
+                vertexRemapOut[originalIndex] = newIndex;
+            }
+
+            meshGeometry.m_vertices = orderedVerts;
+        }
+        else
+        {
+            meshGeometry.m_vertices = uniqueVerts;
+        }
+    }
+
+    // Remap each triangle's vertex indices
+    {
+        for (int i = 0; i < originalNumTriangles; ++i)
+        {
+            hkGeometry::Triangle& triangle = meshGeometry.m_triangles[i];
+            triangle.m_a = vertexRemapOut[triangle.m_a];
+            triangle.m_b = vertexRemapOut[triangle.m_b];
+            triangle.m_c = vertexRemapOut[triangle.m_c];
+        }
+    }
+
+    triangleRemapOut.setSize(originalNumTriangles);
+
+    // Copy down nondegenerate triangles in place
+    {
+        hkArray<hkGeometry::Triangle>& triangles = meshGeometry.m_triangles;
+        hkGeometry::Triangle* nonDegenerate = triangles.begin();
+        for (int i = 0; i < originalNumTriangles; ++i)
+        {
+            hkGeometry::Triangle* begin = triangles.begin();
+            const hkGeometry::Triangle& triangle = begin[i];
+
+            int remappedIndex = -1; // -1 implies the triangle is degenerate
+
+            if (!hkTriangle_isDegenerate(triangle))
+            {
+                // Copy if not degenerate
+                remappedIndex = (int)(nonDegenerate - begin);
+                *nonDegenerate++ = triangle;
+            }
+
+            triangleRemapOut[i] = remappedIndex;
+        }
+        triangles.setSize((int)(nonDegenerate - triangles.begin()));
+    }
+}
+}   // namespace ns_hkGeometryUtils_weldVertices_hkVector4f
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141830ba0
 namespace ns_hkGeometryUtils_removeDuplicateTriangles {
@@ -367,8 +636,537 @@ void __cdecl hkGeometryUtils::removeDuplicateTriangles(struct hkGeometry& meshGe
 }
 }   // namespace ns_hkGeometryUtils_removeDuplicateTriangles
 
+// @f4 0x1418319c0
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hkGeometryUtils_createCapsuleGeometry {
+// src: PC_PDB_2019 0x1418319c0
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+// src: Havok 2013.2 source, Common/Base/Types/Geometry/hkGeometry.h (Triangle is declared POD there)
+struct hkGeometry : public hkReferencedObject
+{
+	struct Triangle
+	{
+		hkBool::CompileTimeTrueType operator==(const hkTrait::TypeIsPod&) const;	// HK_DECLARE_POD_TYPE()
+
+		int m_a;
+		int m_b;
+		int m_c;
+		int m_material;
+	};
+
+	hkArray<hkVector4> m_vertices;
+	hkArray<Triangle> m_triangles;
+};
+
+// src: Havok 2013.2 source, Common/GeometryUtilities/Misc/hkGeometryUtils.h
+class hkGeometryUtils
+{
+	public:
+		static void __cdecl createCapsuleGeometry(const hkVector4& start, const hkVector4& end, hkReal radius, int heightSamples, int thetaSamples, const hkTransform& transform, hkGeometry& geometryOut);
+};
+
+// src: PC_PDB_2019 (hkArray<hkVector4f,hkContainerHeapAllocator>::swap, bound by address)
+extern "C" void hkArray_hkVector4f_hkContainerHeapAllocator_swap(hkArray<hkVector4>* self, hkArray<hkVector4>& other);
+// src: PC_PDB_2019 (hkArray<hkGeometry::Triangle,hkContainerHeapAllocator>::swap, bound by address)
+extern "C" void hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_swap(hkArray<hkGeometry::Triangle>* self, hkArray<hkGeometry::Triangle>& other);
+
+// src: Havok 2013.2 source, Common/GeometryUtilities/Misc/hkGeometryUtils.cpp:688
+void __cdecl hkGeometryUtils::createCapsuleGeometry(const hkVector4& start, const hkVector4& end, hkReal radius, int heightSamples, int thetaSamples, const hkTransform& transform, hkGeometry& geometryOut)
+{
+	const int phiSamples = thetaSamples >> 1;
+
+	hkArray<hkVector4> verts;
+
+	// Create "transform" from start, end.
+	hkTransform capsuleToLocal;
+
+	const hkVector4& zAxis = hkVector4::getConstant<HK_QUADREAL_0010>();
+	hkVector4 axis;
+	axis.setSub(end, start);
+	hkSimdReal height = axis.length<3>();
+	if (height.isGreaterZero())
+	{
+		axis.normalize<3>();
+
+		hkSimdReal axisDot; axisDot.setAbs(axis.dot<3>(zAxis));
+		if (axisDot < hkSimdReal::fromFloat(1.0f - 1e-5f))
+		{
+			hkRotation rotation;
+			hkVector4& col0 = rotation.getColumn(0);
+			hkVector4& col1 = rotation.getColumn(1);
+			hkVector4& col2 = rotation.getColumn(2);
+
+			col2 = axis;
+			col1.setCross(col2, zAxis);
+			col1.normalize<3>();
+			col0.setCross(col1, col2);
+			capsuleToLocal.setRotation(rotation);
+		}
+		else
+		{
+			capsuleToLocal.setIdentity();
+		}
+	}
+	else
+	{
+		capsuleToLocal.setIdentity();
+	}
+
+	// Now recenter
+	{
+		hkVector4 toCentre;
+		toCentre.setAdd(start, end);
+		toCentre.mul(hkSimdReal::getConstant<HK_QUADREAL_INV_2>());
+		capsuleToLocal.setTranslation(toCentre);
+	}
+
+	int i, j;
+
+	hkVector4 vert;
+
+	hkVector4 bottomInGeom; bottomInGeom.setMul(zAxis, -height * hkSimdReal::getConstant<HK_QUADREAL_INV_2>());
+	hkVector4 topInGeom; topInGeom.setNeg<4>(bottomInGeom);
+	hkVector4 axisInGeom;
+	axisInGeom.setSub(topInGeom, bottomInGeom);
+	hkVector4 axisNInGeom = zAxis;
+	// Q14: the game reads the 1000 constant from memory at each use (no stack copy); 2013.2 has a by-value hkVector4 normalInGeom
+	const hkVector4& normalInGeom = hkVector4::getConstant<HK_QUADREAL_1000>();
+	hkVector4 binormalInGeom; binormalInGeom.setMul(hkVector4::getConstant<HK_QUADREAL_0100>(), hkSimdReal::getConstant<HK_QUADREAL_MINUS1>());
+
+	verts.reserveExactly(2 * phiSamples * thetaSamples + 2 + (heightSamples - 1) * thetaSamples);
+
+	//
+	// GET TOP VERTICES
+	//
+	const hkSimdReal radiusSr = hkSimdReal::fromFloat(radius);
+
+	vert.setMul(zAxis, height * hkSimdReal::getConstant<HK_QUADREAL_INV_2>() + radiusSr);
+	vert._setTransformedPos(capsuleToLocal, vert);
+	verts.pushBack(vert);
+
+	const hkSimdReal invPhiSamples = hkSimdReal::fromInt32(phiSamples).reciprocal() * hkSimdReal::getConstant<HK_QUADREAL_PI_HALF>();
+	const hkSimdReal invThetaSamples = hkSimdReal::fromInt32(thetaSamples).reciprocal() * hkSimdReal::getConstant<HK_QUADREAL_TWO_PI>();
+	for (i = phiSamples - 1; i >= 0; i--)
+	{
+		hkQuaternion qTop; qTop.setAxisAngle(binormalInGeom, hkSimdReal::fromInt32(i) * invPhiSamples);
+		hkVector4 topElevation;
+		topElevation._setRotatedDir(qTop, normalInGeom);
+
+		for (j = 0; j < thetaSamples; j++)
+		{
+			hkQuaternion rotationTop; rotationTop.setAxisAngle(axisNInGeom, hkSimdReal::fromInt32(j) * invThetaSamples);
+			hkVector4 topDirection;
+			topDirection._setRotatedDir(rotationTop, topElevation);
+
+			vert.setAddMul(topInGeom, topDirection, radiusSr);
+
+			vert._setTransformedPos(capsuleToLocal, vert);
+
+			// push back the rest of the vertices
+			verts.pushBack(vert);
+		}
+	}
+
+	//
+	// GET MIDDLE VERTICES
+	//
+	const hkSimdReal invHeightSamples = hkSimdReal::fromInt32(heightSamples).reciprocal();
+	for (j = heightSamples - 1; j > 0; j--)
+	{
+		for (i = 0; i < thetaSamples; i++)
+		{
+			//
+			// Calculate direction vector for this angle
+			//
+			hkQuaternion q; q.setAxisAngle(axisNInGeom, hkSimdReal::fromInt32(i) * invThetaSamples);
+			hkVector4 direction;
+			direction._setRotatedDir(q, normalInGeom);
+
+			hkVector4 s;
+			s.setAddMul(bottomInGeom, axisInGeom, hkSimdReal::fromInt32(j) * invHeightSamples);
+
+			vert.setAddMul(s, direction, radiusSr);
+
+			vert._setTransformedPos(capsuleToLocal, vert);
+
+			verts.pushBack(vert);
+		}
+	}
+
+	//
+	// GET BOTTOM VERTICES
+	//
+	for (i = 0; i < phiSamples; i++)
+	{
+		hkQuaternion qBottom; qBottom.setAxisAngle(binormalInGeom, -hkSimdReal::fromInt32(i) * invPhiSamples);
+		hkVector4 bottomElevation;
+		bottomElevation._setRotatedDir(qBottom, normalInGeom);
+
+		for (j = 0; j < thetaSamples; j++)
+		{
+			hkQuaternion rotationBottom; rotationBottom.setAxisAngle(axisNInGeom, hkSimdReal::fromInt32(j) * invThetaSamples);
+			hkVector4 bottomDirection;
+			bottomDirection._setRotatedDir(rotationBottom, bottomElevation);
+
+			vert.setAddMul(bottomInGeom, bottomDirection, radiusSr);
+			vert._setTransformedPos(capsuleToLocal, vert);
+			verts.pushBack(vert);
+		}
+	}
+
+	vert.setMul(zAxis, -(height * hkSimdReal::getConstant<HK_QUADREAL_INV_2>() + radiusSr));
+	vert._setTransformedPos(capsuleToLocal, vert);
+
+	// Push back bottom vertex
+	verts.pushBack(vert);
+
+	// Transform all the points by m_transform.
+	{
+		for (int vi = 0; vi < verts.getSize(); ++vi)
+		{
+			verts[vi]._setTransformedPos(transform, verts[vi]);
+		}
+	}
+
+	//
+	// CONSTRUCT FACE DATA
+	//
+
+	// First off, we have thetaSamples worth of faces connected to the top
+	hkGeometry::Triangle tr;
+	hkArray<hkGeometry::Triangle> tris;
+	tr.m_material = -1;
+
+	int currentBaseIndex = 1;
+	for (i = 0; i < thetaSamples; i++)
+	{
+		tr.m_a = 0;
+		tr.m_b = currentBaseIndex + i;
+		tr.m_c = currentBaseIndex + (i + 1) % (thetaSamples);
+
+		tris.pushBack(tr);
+	}
+
+	// Next we have phi-1 + height + phi-1 lots of thetaSamples*2 worth of faces connected to the previous row
+	for (j = 0; j < 2 * (phiSamples - 1) + heightSamples; j++)
+	{
+		for (i = 0; i < thetaSamples; i++)
+		{
+			tr.m_a = currentBaseIndex + i;
+			tr.m_b = currentBaseIndex + thetaSamples + i;
+			tr.m_c = currentBaseIndex + thetaSamples + (i + 1) % (thetaSamples);
+
+			tris.pushBack(tr);
+
+			tr.m_b = currentBaseIndex + i;
+			tr.m_a = currentBaseIndex + (i + 1) % (thetaSamples);
+			tr.m_c = currentBaseIndex + thetaSamples + (i + 1) % (thetaSamples);
+
+			tris.pushBack(tr);
+		}
+		currentBaseIndex += thetaSamples;
+	}
+
+	// Finally, we have thetaSamples worth of faces connected to the bottom
+	for (i = 0; i < thetaSamples; i++)
+	{
+		tr.m_b = currentBaseIndex + i;
+		tr.m_a = currentBaseIndex + (i + 1) % (thetaSamples);
+		tr.m_c = currentBaseIndex + thetaSamples;
+
+		tris.pushBack(tr);
+	}
+
+	hkArray_hkVector4f_hkContainerHeapAllocator_swap(&geometryOut.m_vertices, verts);
+	hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_swap(&geometryOut.m_triangles, tris);
+}
+}   // namespace ns_hkGeometryUtils_createCapsuleGeometry
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x141832690
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hkGeometryUtils_createTaperedCapsuleGeometry {
+// src: PC_PDB_2019 0x141832690
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+// src: Havok 2013.2 source, Common/Base/Types/Geometry/hkGeometry.h (Triangle is declared POD there)
+struct hkGeometry : public hkReferencedObject
+{
+	struct Triangle
+	{
+		hkBool::CompileTimeTrueType operator==(const hkTrait::TypeIsPod&) const;	// HK_DECLARE_POD_TYPE()
+
+		int m_a;
+		int m_b;
+		int m_c;
+		int m_material;
+	};
+
+	hkArray<hkVector4> m_vertices;
+	hkArray<Triangle> m_triangles;
+};
+
+// src: Havok 2013.2 source, Common/GeometryUtilities/Misc/hkGeometryUtils.h
+class hkGeometryUtils
+{
+	public:
+		static void __cdecl createTaperedCapsuleGeometry(const hkVector4& start, const hkVector4& end, hkReal startRadius, hkReal endRadius, int heightSamples, int thetaSamples, const hkTransform& transform, hkGeometry& geometryOut);
+};
+
+// src: PC_PDB_2019 (hkRotationf::setAxisAngle, bound by address)
+extern "C" void hkRotationf_setAxisAngle_hkSimdFloat32(hkRotation* self, hkVector4Parameter axis, hkSimdRealParameter angle);
+// src: PC_PDB_2019 (hkArray<hkVector4f,hkContainerHeapAllocator>::swap, bound by address)
+extern "C" void hkArray_hkVector4f_hkContainerHeapAllocator_swap(hkArray<hkVector4>* self, hkArray<hkVector4>& other);
+// src: PC_PDB_2019 (hkArray<hkGeometry::Triangle,hkContainerHeapAllocator>::swap, bound by address)
+extern "C" void hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_swap(hkArray<hkGeometry::Triangle>* self, hkArray<hkGeometry::Triangle>& other);
+
+// src: Havok 2013.2 source, Common/GeometryUtilities/Misc/hkGeometryUtils.cpp:921
+void __cdecl hkGeometryUtils::createTaperedCapsuleGeometry(const hkVector4& start, const hkVector4& end, hkReal startRadius, hkReal endRadius, int heightSamples, int thetaSamples, const hkTransform& transform, hkGeometry& geometryOut)
+{
+	hkSimdReal bigRadius, smallRadius;
+	hkVector4 big, small;
+
+	if (startRadius > endRadius)
+	{
+		big = start;
+		small = end;
+		bigRadius.setFromFloat(startRadius);
+		smallRadius.setFromFloat(endRadius);
+	}
+	else
+	{
+		big = end;
+		small = start;
+		bigRadius.setFromFloat(endRadius);
+		smallRadius.setFromFloat(startRadius);
+	}
+	const int phiSamples = thetaSamples >> 1;
+	hkArray<hkVector4> verts;
+
+	hkVector4 axis;
+	axis.setSub(big, small);
+	hkSimdReal height = axis.normalizeWithLength<3>() + hkSimdReal::getConstant<HK_QUADREAL_EPS>();
+
+	const hkVector4& xAxis = hkVector4::getConstant<HK_QUADREAL_1000>();
+	const hkVector4& yAxis = hkVector4::getConstant<HK_QUADREAL_0100>();
+	const hkVector4& zAxis = hkVector4::getConstant<HK_QUADREAL_0010>();
+
+	// Create "transform" from start, end.
+	hkTransform capsuleToLocal;
+	{
+		if (height > (hkSimdReal::getConstant<HK_QUADREAL_EPS>() + hkSimdReal::getConstant<HK_QUADREAL_EPS>()))
+		{
+			axis.normalize<3>();
+
+			hkSimdReal axisDot; axisDot.setAbs(axis.dot<3>(zAxis));
+			if (axisDot < hkSimdReal::fromFloat(1.0f - 1e-5f))
+			{
+				hkRotation rotation;
+				hkVector4& col0 = rotation.getColumn(0);
+				hkVector4& col1 = rotation.getColumn(1);
+				hkVector4& col2 = rotation.getColumn(2);
+
+				col2 = axis;
+				col1.setCross(col2, zAxis);
+				col1.normalize<3>();
+				col0.setCross(col1, col2);
+				capsuleToLocal.setRotation(rotation);
+			}
+			else
+			{
+				if (axis.dot<3>(zAxis).isLessZero())
+				{
+					// Capsule oriented along -z
+					hkRotation rotation;
+					hkRotationf_setAxisAngle_hkSimdFloat32(&rotation, xAxis, hkSimdReal::getConstant<HK_QUADREAL_PI>());
+					capsuleToLocal.setRotation(rotation);
+				}
+				else
+				{
+					capsuleToLocal.setIdentity();
+				}
+			}
+		}
+		else
+		{
+			capsuleToLocal.setIdentity();
+		}
+
+		hkVector4 center;
+		center.setAdd(start, end);
+		center.mul(hkSimdReal::getConstant<HK_QUADREAL_INV_2>());
+		capsuleToLocal.setTranslation(center);
+	}
+
+	hkVector4 localBig;   localBig.setMul(zAxis, height * hkSimdReal::getConstant<HK_QUADREAL_INV_2>());
+	hkVector4 localSmall; localSmall.setNeg<4>(localBig);
+
+	verts.reserveExactly(2 * phiSamples * thetaSamples + 2 + (heightSamples - 1) * thetaSamples);
+
+	hkVector4 vert;
+
+	//
+	// GET BIG SPHERE VERTICES
+	//
+	vert.setMul(zAxis, height * hkSimdReal::getConstant<HK_QUADREAL_INV_2>() + bigRadius);
+	vert._setTransformedPos(capsuleToLocal, vert);
+	verts.pushBack(vert);
+
+	hkSimdReal sinTheta; sinTheta.setClamped((bigRadius - smallRadius) / height, hkSimdReal::getConstant<HK_QUADREAL_MINUS1>(), hkSimdReal::getConstant<HK_QUADREAL_1>());
+	hkSimdReal cosTheta = (hkSimdReal::getConstant<HK_QUADREAL_1>() - sinTheta * sinTheta).sqrt();
+	// Q14: the game computes asin on the SIMD value (no float round trip through memory); 2013.2 has theta.setFromFloat(hkMath::asin(sinTheta.getReal()))
+	hkSimdReal theta = hkVector4Util::aSin(sinTheta);
+
+	hkSimdReal invPhiSamples; invPhiSamples.setReciprocal(hkSimdReal::fromInt32(phiSamples));
+	hkSimdReal invThetaSamples; invThetaSamples.setReciprocal(hkSimdReal::fromInt32(thetaSamples)); invThetaSamples.mul(hkSimdReal::getConstant<HK_QUADREAL_TWO_PI>());
+	for (int i = phiSamples - 1; i >= 0; i--)
+	{
+		hkSimdReal frac = hkSimdReal::fromInt32(i) * invPhiSamples;
+		hkSimdReal angle = -theta * (hkSimdReal::getConstant<HK_QUADREAL_1>() - frac) + hkSimdReal::getConstant<HK_QUADREAL_PI_HALF>() * frac;
+
+		hkQuaternion qTop; qTop.setAxisAngle(yAxis, -angle);
+		hkVector4 topElevation;
+		topElevation._setRotatedDir(qTop, xAxis);
+
+		for (int j = 0; j < thetaSamples; j++)
+		{
+			hkQuaternion rotationTop; rotationTop.setAxisAngle(zAxis, hkSimdReal::fromInt32(j) * invThetaSamples);
+			hkVector4 topDirection;
+			topDirection._setRotatedDir(rotationTop, topElevation);
+
+			vert.setAddMul(localBig, topDirection, bigRadius);
+			vert._setTransformedPos(capsuleToLocal, vert);
+			verts.pushBack(vert);
+		}
+	}
+
+	//
+	// GET CONE VERTICES
+	//
+	hkSimdReal sMin = -smallRadius * sinTheta;
+	hkSimdReal sMax = height - bigRadius * sinTheta;
+
+	hkSimdReal rMin = smallRadius * cosTheta;
+	hkSimdReal rMax = bigRadius * cosTheta;
+
+	hkSimdReal invHeightSamples; invHeightSamples.setReciprocal(hkSimdReal::fromInt32(heightSamples));
+	for (int j = heightSamples - 1; j > 0; j--)
+	{
+		for (int i = 0; i < thetaSamples; i++)
+		{
+			//
+			// Calculate direction vector for this angle
+			//
+			hkQuaternion q; q.setAxisAngle(zAxis, hkSimdReal::fromInt32(i) * invThetaSamples);
+			hkVector4 direction;
+			direction._setRotatedDir(q, xAxis);
+
+			hkSimdReal axisFrac = hkSimdReal::fromInt32(j) * invHeightSamples;
+
+			hkSimdReal s = (hkSimdReal::getConstant<HK_QUADREAL_1>() - axisFrac) * sMin + axisFrac * sMax;
+
+			hkVector4 coneZ;
+			coneZ.setAddMul(localSmall, zAxis, s);
+
+			hkSimdReal rad = (hkSimdReal::getConstant<HK_QUADREAL_1>() - axisFrac) * rMin + axisFrac * rMax;
+
+			vert.setAddMul(coneZ, direction, rad);
+			vert._setTransformedPos(capsuleToLocal, vert);
+			verts.pushBack(vert);
+		}
+	}
+
+	//
+	// GET SMALL SPHERE VERTICES
+	//
+	for (int i = 0; i < phiSamples; i++)
+	{
+		hkSimdReal frac = hkSimdReal::fromInt32(i) * invPhiSamples;
+		hkSimdReal angle = theta * (hkSimdReal::getConstant<HK_QUADREAL_1>() - frac) + hkSimdReal::getConstant<HK_QUADREAL_PI_HALF>() * frac;
+
+		hkQuaternion qBottom; qBottom.setAxisAngle(yAxis, angle);
+		hkVector4 bottomElevation;
+		bottomElevation._setRotatedDir(qBottom, xAxis);
+
+		for (int j = 0; j < thetaSamples; j++)
+		{
+			hkQuaternion rotationBottom; rotationBottom.setAxisAngle(zAxis, hkSimdReal::fromInt32(j) * invThetaSamples);
+			hkVector4 bottomDirection;
+			bottomDirection._setRotatedDir(rotationBottom, bottomElevation);
+
+			vert.setAddMul(localSmall, bottomDirection, smallRadius);
+			vert._setTransformedPos(capsuleToLocal, vert);
+			verts.pushBack(vert);
+		}
+	}
+
+	vert.setMul(zAxis, -(height * hkSimdReal::getConstant<HK_QUADREAL_INV_2>() + smallRadius));
+	vert._setTransformedPos(capsuleToLocal, vert);
+
+	// Push back bottom vertex
+	verts.pushBack(vert);
+
+	{
+		for (int vi = 0; vi < verts.getSize(); ++vi)
+		{
+			verts[vi]._setTransformedPos(transform, verts[vi]);
+		}
+	}
+	//
+	// CONSTRUCT FACE DATA
+	//
+
+	// Num. samples AROUND axis is thetaSamples.
+	// First off, we have thetaSamples worth of faces connected to the top
+	hkGeometry::Triangle tr;
+	hkArray<hkGeometry::Triangle> tris;
+	tr.m_material = -1;
+
+	int currentBaseIndex = 1;
+	for (int i = 0; i < thetaSamples; i++)
+	{
+		tr.m_a = 0;
+		tr.m_b = currentBaseIndex + i;
+		tr.m_c = currentBaseIndex + (i + 1) % (thetaSamples);
+		tris.pushBack(tr);
+	}
+
+	// Next we have phi-1 + height + phi-1 lots of thetaSamples*2 worth of faces connected to the previous row
+	for (int j = 0; j < 2 * (phiSamples - 1) + heightSamples; j++)
+	{
+		for (int i = 0; i < thetaSamples; i++)
+		{
+			tr.m_a = currentBaseIndex + i;
+			tr.m_b = currentBaseIndex + thetaSamples + i;
+			tr.m_c = currentBaseIndex + thetaSamples + (i + 1) % (thetaSamples);
+			tris.pushBack(tr);
+
+			tr.m_b = currentBaseIndex + i;
+			tr.m_a = currentBaseIndex + (i + 1) % (thetaSamples);
+			tr.m_c = currentBaseIndex + thetaSamples + (i + 1) % (thetaSamples);
+			tris.pushBack(tr);
+		}
+		currentBaseIndex += thetaSamples;
+	}
+
+	// Finally, we have thetaSamples worth of faces connected to the bottom
+	for (int i = 0; i < thetaSamples; i++)
+	{
+		tr.m_b = currentBaseIndex + i;
+		tr.m_a = currentBaseIndex + (i + 1) % (thetaSamples);
+		tr.m_c = currentBaseIndex + thetaSamples;
+		tris.pushBack(tr);
+	}
+
+	hkArray_hkVector4f_hkContainerHeapAllocator_swap(&geometryOut.m_vertices, verts);
+	hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_swap(&geometryOut.m_triangles, tris);
+}
+}   // namespace ns_hkGeometryUtils_createTaperedCapsuleGeometry
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
 // @f4 0x141834580
-namespace ns_hkGeometryUtils_Node_ctor_hkGeometryUtils_Node {
+namespace ns_hkGeometryUtils_Node_ctor {
 // A node of the geometry graph: its vertex and its outgoing edges. The copy constructor starts with an empty edge
 // array and copies the vertex index and the edges (each edge with its own copy constructor and assignment).
 
@@ -422,7 +1220,7 @@ hkGeometryUtils::Node::Node(const Node& other)
     m_vertexIndex = other.m_vertexIndex;
     m_edges = other.m_edges;
 }
-}   // namespace ns_hkGeometryUtils_Node_ctor_hkGeometryUtils_Node
+}   // namespace ns_hkGeometryUtils_Node_ctor
 
 // @f4 0x141834740
 namespace ns_hkGeometryUtils_Node_operator_assign {
@@ -559,3 +1357,337 @@ void hkGeometryUtils::Node::addEdge(hkUint32 endpointIndex, const Triangle& tria
     }
 }
 }   // namespace ns_hkGeometryUtils_Node_addEdge
+
+// @f4 0x1418357d0
+namespace ns_hkArrayUtil_constructWithArray_hkGeometryUtils_Node_Edge {
+template <typename T, typename A>
+class hkArray {
+public:
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+struct hkContainerHeapAllocator;
+
+struct hkGeometryUtils {
+    struct Node {
+        struct Triangle;
+        struct Edge {
+            Edge(Edge const& other);
+            uint32_t m_endpointIndex;
+            hkArray<Triangle, hkContainerHeapAllocator> m_triangles;
+            hkArray<uint32_t, hkContainerHeapAllocator> m_triangleIndices;
+            int m_numIncoming;
+            int m_numOutgoing;
+            bool m_nonManifold;
+            bool m_inconsistentWinding;
+            bool m_processed;
+        };
+    };
+};
+
+namespace hkTrait {
+template <int V>
+struct TraitBool {};
+}
+
+struct hkArrayUtil {
+    template <typename T>
+    static void constructWithArray(T* t, int n, T const* tcopy, hkTrait::TraitBool<0> formal);
+};
+
+// src: PC_PDB_2019 0x1418357d0
+template <>
+void hkArrayUtil::constructWithArray<hkGeometryUtils::Node::Edge>(hkGeometryUtils::Node::Edge* t, int n,
+                                                                  hkGeometryUtils::Node::Edge const* tcopy,
+                                                                  hkTrait::TraitBool<0> formal)
+{
+    for (int i = 0; i < n; ++i) {
+        ::new (static_cast<void*>(&t[i])) hkGeometryUtils::Node::Edge(tcopy[i]);
+    }
+}
+}   // namespace ns_hkArrayUtil_constructWithArray_hkGeometryUtils_Node_Edge
+
+// @f4 0x141836c40
+namespace ns_hkArrayBase_hkGeometryUtils_Node_Edge_clearAndDeallocate {
+class hkMemoryAllocator {
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytes);
+    virtual void bufFree(void* p, int numBytes);
+};
+extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
+struct hkResult { hkResult() {} hkResult(int e) : m_enum(e) {} int m_enum; };
+struct hkArrayUtil {
+    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
+    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
+};
+struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
+struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
+template <typename T>
+class hkArrayBase {
+public:
+    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+    void clear() { m_size = 0; }
+    static __forceinline void destruct(T* p, int n) {
+        for (int64_t i = n - 1; i >= 0; --i)
+            p[i].~T();
+    }
+    void _clearAndDeallocate(hkMemoryAllocator& alloc);
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+template <typename T, typename Allocator>
+class hkArray : public hkArrayBase<T> {
+public:
+    hkResult reserve(int n) {
+        const int cap = this->getCapacity();
+        if (cap < n) {
+            int cc = (n < 2 * cap) ? 2 * cap : n;
+            return hkArrayUtil::_reserve(Allocator::get(), this, cc, sizeof(T));
+        }
+        return hkResult(0);
+    }
+    ~hkArray() {
+        this->m_size = 0;
+        releaseMemory();
+    }
+    void releaseMemory() {
+        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
+            Allocator::get().bufFree(this->m_data, this->getCapacity() * sizeof(T));
+        this->m_data = 0;
+        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
+    }
+};
+namespace hkGeometryUtils {
+struct Node {
+    struct Triangle { uint64_t a, b, c; };
+    struct Edge {
+        uint64_t m_key;                                            // 00
+        hkArray<Triangle, hkContainerHeapAllocator> m_triangles;   // 08
+        hkArray<int, hkContainerHeapAllocator> m_triangleIndices;  // 18
+        uint64_t m_unk28, m_unk30;
+    };
+};
+}
+typedef hkGeometryUtils::Node::Edge GEdge;
+
+// src: PC_PDB_2019 0x141836c40
+template <>
+void hkArrayBase<GEdge>::_clearAndDeallocate(hkMemoryAllocator& alloc) {
+    destruct(m_data, m_size);
+    m_size = 0;
+    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(GEdge));
+    m_data = 0;
+    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
+}
+}   // namespace ns_hkArrayBase_hkGeometryUtils_Node_Edge_clearAndDeallocate
+
+// @f4 0x1418372b0
+namespace ns_hkArrayBase_hkGeometryUtils_Node_Edge_clear {
+typedef uint16_t hkUint16;
+typedef uint32_t hkUint32;
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    virtual void __first_virtual_table_function__();
+    virtual const void* getClassType() const;
+    virtual void deleteThisReferencedObject() const;
+
+    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
+
+    // The low 16 bits are the reference count; objects without a memory size are not counted.
+    // (Havok declares this HK_FORCE_INLINE.)
+    __forceinline void removeReference() const
+    {
+        if (getMemorySizeAndFlags() != 0)
+        {
+            hkUint32 oldValue;
+            hkUint32 newValue;
+            do
+            {
+                oldValue = m_memSizeAndRefCount;
+                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
+            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
+                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
+            if ((newValue & 0xffff) == 0)
+            {
+                deleteThisReferencedObject();
+            }
+        }
+    }
+
+    mutable hkUint32 m_memSizeAndRefCount;
+};
+
+template<typename T>
+class hkRefPtr
+{
+public:
+    __forceinline ~hkRefPtr()
+    {
+        if (m_pntr)
+        {
+            m_pntr->removeReference();
+        }
+        m_pntr = 0;
+    }
+
+    T* m_pntr;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+namespace hkArrayUtil
+{
+    // (Havok declares this HK_FORCE_INLINE.)
+    template<typename T>
+    __forceinline void destruct(T* t, int n)
+    {
+        for (int i = n - 1; i >= 0; --i)
+        {
+            t[i].~T();
+        }
+    }
+}
+
+template<typename T>
+class hkArrayBase
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = 0x3FFFFFFF,
+        DONT_DEALLOCATE_FLAG = 0x80000000
+    };
+
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+
+    // Destroys the elements.
+    // src: PC_PDB_2019 0x1418372b0
+    void clear()
+    {
+        hkArrayUtil::destruct(m_data, m_size);
+        m_size = 0;
+    }
+
+    // Destroys the elements and frees the buffer (unless it is not owned).
+    // src: PC_PDB_2019 0x1418372b0
+    void _clearAndDeallocate(hkMemoryAllocator& alloc)
+    {
+        clear();
+        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+        {
+            alloc.bufFree(m_data, getCapacity() * static_cast<int>(sizeof(T)));
+        }
+        m_data = 0;
+        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
+    }
+
+    T*  m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+class hkVector4f
+{
+public:
+    __m128 m_quad;
+};
+
+struct hkBool
+{
+    char m_bool;
+};
+
+class hkbEventPayload : public hkReferencedObject
+{
+};
+
+class hkbEventBase
+{
+public:
+    int                       m_id;
+    hkRefPtr<hkbEventPayload> m_payload;
+};
+
+class hkbEventProperty : public hkbEventBase
+{
+};
+
+struct hkContainerHeapAllocator
+{
+    struct Allocator : public hkMemoryAllocator
+    {
+    };
+
+    static hkMemoryAllocator& get(const void*);
+};
+
+// hkContainerHeapAllocator::s_alloc
+extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
+
+inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
+{
+    return hkContainerHeapAllocator_s_alloc;
+}
+
+template<typename T, typename Allocator>
+class hkArray : public hkArrayBase<T>
+{
+public:
+    ~hkArray()
+    {
+        this->_clearAndDeallocate(Allocator::get(this));
+    }
+};
+
+class hkGeometryUtils
+{
+public:
+    struct Node
+    {
+        // A 24-byte record (its type does not appear in this function's name).
+        struct EdgeEntry
+        {
+            uint64_t unk00;
+            uint64_t unk08;
+            uint64_t unk10;
+        };
+
+        struct Edge
+        {
+            unsigned int                                m_a;
+            unsigned int                                m_b;
+            hkArray<EdgeEntry, hkContainerHeapAllocator> m_entries;
+            hkArray<int, hkContainerHeapAllocator>       m_indices;
+            uint64_t                                    unk28;
+            uint64_t                                    unk30;
+        };
+    };
+};
+
+template void hkArrayBase<hkGeometryUtils::Node::Edge>::clear();
+}   // namespace ns_hkArrayBase_hkGeometryUtils_Node_Edge_clear

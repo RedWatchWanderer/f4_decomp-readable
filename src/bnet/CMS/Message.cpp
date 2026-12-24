@@ -5,9 +5,9 @@
 #include <vector>
 
 // @f4 0x142693360
-namespace ns_bnet_CMS_Message_ctor_bnet_CMS_Message {
-extern void bnet_impl_detail_FixedString_Append_38(void *, const char *, size_t);
-extern void bnet_impl_detail_FixedString_Append_39(void *, const char *, size_t);
+namespace ns_bnet_CMS_Message_ctor {
+extern void bnet_impl_detail_FixedString_Append_500_uint64(void *, const char *, size_t);
+extern void bnet_impl_detail_FixedString_Append_33_uint64(void *, const char *, size_t);
 
 namespace bnet {
 namespace _impl {
@@ -50,11 +50,11 @@ public:
 };
 template <>
 inline void FixedString<char, 500>::Append(const char *src, size_t count) {
-  bnet_impl_detail_FixedString_Append_38(this, src, count);
+  bnet_impl_detail_FixedString_Append_500_uint64(this, src, count);
 }
 template <>
 inline void FixedString<char, 33>::Append(const char *src, size_t count) {
-  bnet_impl_detail_FixedString_Append_39(this, src, count);
+  bnet_impl_detail_FixedString_Append_33_uint64(this, src, count);
 }
 } // namespace _detail
 template <unsigned N, int Grow = 1, int Terminate = 1,
@@ -93,10 +93,10 @@ Message::Message(const Message &other)
       m_lastEditor(other.m_lastEditor), m_languageCode(other.m_languageCode) {}
 } // namespace CMS
 } // namespace bnet
-}   // namespace ns_bnet_CMS_Message_ctor_bnet_CMS_Message
+}   // namespace ns_bnet_CMS_Message_ctor
 
 // @f4 0x1426935f0
-namespace ns_bnet_CMS_Message_ctor_void {
+namespace ns_bnet_CMS_Message_ctor_2 {
 // src: reasoned
 struct RangeBuf {
     volatile uint64_t pBegin, pCur; uint64_t pEnd, pCap;
@@ -129,7 +129,7 @@ struct Holder {
     char pad8[0x38];
     RangeBuf m8;
 };
-Holder* bnet_CMS_Message_ctor_void(Holder* self) {
+Holder* bnet_CMS_Message_ctor_2(Holder* self) {
     self->m0.Init();
     self->m1.Init();
     self->m2.Init();
@@ -141,7 +141,7 @@ Holder* bnet_CMS_Message_ctor_void(Holder* self) {
     self->m8.Init();
     return self;
 }
-}   // namespace ns_bnet_CMS_Message_ctor_void
+}   // namespace ns_bnet_CMS_Message_ctor_2
 
 // @f4 0x142693960
 namespace ns_bnet_CMS_Message_dtor {

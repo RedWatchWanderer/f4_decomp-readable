@@ -8,7 +8,7 @@
 #include <string.h>
 
 // @f4 0x140309ab0
-namespace ns_BGSZoomData_ctor_void {
+namespace ns_BGSZoomData_ctor {
 extern "C" void TESForm_ctor(void* self);
 extern "C" void* BGSZoomData_vftable;
 
@@ -24,7 +24,7 @@ struct BGSZoomData {
     uint64_t unk38;
 };
 
-extern "C" BGSZoomData* BGSZoomData_ctor_void(BGSZoomData* self)
+extern "C" BGSZoomData* BGSZoomData_ctor(BGSZoomData* self)
 {
     TESForm_ctor(self);
     self->vtable = &BGSZoomData_vftable;
@@ -36,10 +36,10 @@ extern "C" BGSZoomData* BGSZoomData_ctor_void(BGSZoomData* self)
     self->unk1a = 0x92;
     return self;
 }
-}   // namespace ns_BGSZoomData_ctor_void
+}   // namespace ns_BGSZoomData_ctor
 
 // @f4 0x140309b00
-namespace ns_BGSZoomData_ctor_BGSZoomData {
+namespace ns_BGSZoomData_ctor_2 {
 struct Object;
 struct Arg1;
 
@@ -73,7 +73,7 @@ struct Arg1
 extern void* BGSZoomData_vftable[];
 void TESForm_ctor();
 
-Object* BGSZoomData_ctor_BGSZoomData(Object* apThis, Arg1* apArg1)
+Object* BGSZoomData_ctor_2(Object* apThis, Arg1* apArg1)
 {
 	TESForm_ctor();
 	apThis->pVtable = BGSZoomData_vftable;
@@ -87,7 +87,7 @@ Object* BGSZoomData_ctor_BGSZoomData(Object* apThis, Arg1* apArg1)
 	apThis->u1a = 0x92;
 	return apThis;
 }
-}   // namespace ns_BGSZoomData_ctor_BGSZoomData
+}   // namespace ns_BGSZoomData_ctor_2
 
 // @f4 0x140309b70
 namespace ns_BGSZoomData_InitializeData {
@@ -193,7 +193,7 @@ public:
     ChunkID GetTESChunk();                                      // type of the current chunk
     bool NextChunk();
     void TESFile_GetChunkData_char(char* buffer);                             // reads the chunk as a string
-    bool TESFile_GetChunkData_void_u_int(void* buffer, uint32_t size);             // reads the current chunk
+    bool TESFile_GetChunkData_uint(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
     uint16_t m_formVersion; // 2b0
@@ -209,18 +209,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size_t size, size_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -349,9 +349,9 @@ bool BGSZoomData::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->TESFile_GetChunkData_void_u_int(editorID, file->m_chunkSize);
+            file->TESFile_GetChunkData_uint(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -361,7 +361,7 @@ bool BGSZoomData::Load(TESFile* file)
             LoadVMData(file);
             break;
         case CHUNK_GNAM:
-            file->TESFile_GetChunkData_void_u_int(&ZoomData, sizeof(ZoomData));
+            file->TESFile_GetChunkData_uint(&ZoomData, sizeof(ZoomData));
             pISMod = (TESImageSpaceModifier*)(uintptr_t)ZoomData.iISModFormID;
             break;
         case CHUNK_OBTE:
@@ -421,7 +421,7 @@ extern "C" void BGSZoomData_Copy(BGSZoomData_Copy_Struct* self, BGSZoomData_Copy
 }   // namespace ns_BGSZoomData_Copy
 
 // @f4 0x140309e40
-namespace ns_BGSZoomData_Data_ctor_void {
+namespace ns_BGSZoomData_Data_ctor {
 // A scale of one followed by three cleared words.
 struct ScaleBlock {
     ScaleBlock();
@@ -435,10 +435,10 @@ struct ScaleBlock {
 ScaleBlock::ScaleBlock() : scale(1.0f), unk04(0), unk08(0), unk10(0)
 {
 }
-}   // namespace ns_BGSZoomData_Data_ctor_void
+}   // namespace ns_BGSZoomData_Data_ctor
 
 // @f4 0x140309e60
-namespace ns_BGSZoomData_Data_ctor_BGSZoomData_Data {
+namespace ns_BGSZoomData_Data_ctor_2 {
 struct DataBlock
 {
     uint32_t field00;
@@ -449,7 +449,7 @@ struct DataBlock
     uint32_t field14;
 };
 
-extern "C" DataBlock* BGSZoomData_Data_ctor_BGSZoomData_Data(DataBlock* dest, DataBlock* src)
+extern "C" DataBlock* BGSZoomData_Data_ctor_2(DataBlock* dest, DataBlock* src)
 {
     dest->field00 = src->field00;
     dest->field04 = src->field04;
@@ -460,7 +460,7 @@ extern "C" DataBlock* BGSZoomData_Data_ctor_BGSZoomData_Data(DataBlock* dest, Da
 
     return dest;
 }
-}   // namespace ns_BGSZoomData_Data_ctor_BGSZoomData_Data
+}   // namespace ns_BGSZoomData_Data_ctor_2
 
 // @f4 0x140309e90
 namespace ns_BGSZoomData_Data_operator_assign {
@@ -497,11 +497,11 @@ void BGSZoomData_Data_dtor()
 
 // @f4 0x140309ed0
 namespace ns_TESFile_GetChunkDataStruct_BGSZoomData_Data {
-void TESFile_GetChunkData_void_u_int(void*, void*, int);
+void TESFile_GetChunkData_uint(void*, void*, int);
 
 void TESFile_GetChunkDataStruct_BGSZoomData_Data(void* apArg1, void* apArg2)
 {
-    TESFile_GetChunkData_void_u_int(apArg1, apArg2, 0x18);
+    TESFile_GetChunkData_uint(apArg1, apArg2, 0x18);
 }
 }   // namespace ns_TESFile_GetChunkDataStruct_BGSZoomData_Data
 

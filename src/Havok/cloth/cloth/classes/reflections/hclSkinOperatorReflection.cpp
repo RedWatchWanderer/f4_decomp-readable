@@ -230,7 +230,7 @@ void Array::hkArrayBase_hclSkinOperator_BoneInfluence_clearAndDeallocate(Allocat
 }   // namespace ns_hkArrayBase_hclSkinOperator_BoneInfluence_clearAndDeallocate
 
 // @f4 0x141e017a0
-namespace ns_hkArray_clearAndDeallocate_hclSkinOperatorReflection {
+namespace ns_hkArray_clearAndDeallocate_hclSkinOperator {
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -246,7 +246,7 @@ struct hkArray48 {
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclSkinOperatorReflection(hkArray48* self) {
+void hkArray_clearAndDeallocate_hclSkinOperator(hkArray48* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -255,4 +255,58 @@ void hkArray_clearAndDeallocate_hclSkinOperatorReflection(hkArray48* self) {
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclSkinOperatorReflection
+}   // namespace ns_hkArray_clearAndDeallocate_hclSkinOperator
+
+// @f4 0x142b0e810
+namespace ns_init_hclSkinOperatorBoneInfluenceClass {
+extern unsigned char hclSkinOperator_BoneInfluenceClass_Members[];
+extern unsigned char hclSkinOperatorBoneInfluenceClass[];
+
+void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
+
+void init_hclSkinOperatorBoneInfluenceClass()
+{
+    hkClass_ctor(hclSkinOperatorBoneInfluenceClass, "hclSkinOperatorBoneInfluence", 0, 2, 0, 0, 0, 0, hclSkinOperator_BoneInfluenceClass_Members, 2, 0, 0, 0, 2);
+}
+}   // namespace ns_init_hclSkinOperatorBoneInfluenceClass
+
+// @f4 0x142b0e880
+namespace ns_init_hclSkinOperatorClass {
+extern unsigned char hclSkinOperatorEnums[];
+extern unsigned char hclSkinOperatorClass_Members[];
+extern unsigned char hclOperatorClass[];
+extern unsigned char hclSkinOperatorClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, void*, uint32_t, void*, uint32_t, int64_t, int64_t, int, uint32_t);
+
+void init_hclSkinOperatorClass()
+{
+    hkClass_ctor(hclSkinOperatorClass, "hclSkinOperator", hclOperatorClass, 120, 0, 0, hclSkinOperatorEnums, 1, hclSkinOperatorClass_Members, 16, 0, 0, 0, 4);
+}
+}   // namespace ns_init_hclSkinOperatorClass
+
+// @f4 0x142b0e8f0
+namespace ns_init_hclSkinOperatorTypeInfo {
+extern const void* hclSkinOperatorTypeInfo;
+extern const void* hclSkinOperatorTypeInfo_m_scopedName;
+extern void (*hclSkinOperatorTypeInfo_m_finishLoadedObjectFunction)();
+extern void (*hclSkinOperatorTypeInfo_m_cleanupLoadedObjectFunction)();
+extern void* hclSkinOperatorTypeInfo_m_vtable;
+extern unsigned __int64 hclSkinOperatorTypeInfo_m_size;
+extern char str_hclSkinOperator[];
+extern char str_hclSkinOperator_2[];
+void* getVtablehclSkinOperator();
+void finishLoadedObjecthclSkinOperator();
+void cleanupLoadedObjecthclSkinOperator();
+
+void init_hclSkinOperatorTypeInfo()
+{
+	void* pResult = getVtablehclSkinOperator();
+	hclSkinOperatorTypeInfo = str_hclSkinOperator;
+	hclSkinOperatorTypeInfo_m_scopedName = str_hclSkinOperator_2;
+	hclSkinOperatorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclSkinOperator;
+	hclSkinOperatorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclSkinOperator;
+	hclSkinOperatorTypeInfo_m_vtable = pResult;
+	hclSkinOperatorTypeInfo_m_size = 0x78;
+}
+}   // namespace ns_init_hclSkinOperatorTypeInfo

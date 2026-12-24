@@ -187,7 +187,7 @@ bool bnet_HttpResponse_HasError(HttpResp* pResponse);
 void* bnet_HttpResponse_GetData(HttpResp* pResponse);
 int bnet_ElementNode_GetBool(void* pJson, const char* pKey, bool* pValue);
 
-bnet::CallbackOwner bnet_impl_UniquePtrFactory_StaticCast_bnet_UniquePtr_bnet_Callback_bool_bnet_HttpResponseInfo(bnet::UniquePtr<bnet::Callback<bool, bnet::HttpResponseInfo> >& owner);
+bnet::CallbackOwner bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_bool(bnet::UniquePtr<bnet::Callback<bool, bnet::HttpResponseInfo> >& owner);
 
 // src: reasoned - twin of bnet::VerifyFingerprintRequest slot 3 (0x14265d1e0), reads the "accepted" flag; class name unknown.
 bnet::CallbackOwner bnet::AcceptRequest::bnet_AcceptLegalDocumentsRequest_ApplyResponse(HttpResp& response, void* pUnknown)
@@ -217,7 +217,7 @@ bnet::CallbackOwner bnet::AcceptRequest::bnet_AcceptLegalDocumentsRequest_ApplyR
     Callback<bool, HttpResponseInfo>* current = callbackOwner.pObject;
     current->hasData = true;
     current->added = accepted;
-    return bnet_impl_UniquePtrFactory_StaticCast_bnet_UniquePtr_bnet_Callback_bool_bnet_HttpResponseInfo(callbackOwner);
+    return bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_bool(callbackOwner);
 }
 }   // namespace ns_bnet_AcceptLegalDocumentsRequest_ApplyResponse
 
@@ -233,17 +233,17 @@ struct AcceptLegalDocRequest {
   const LegalDocResponse *response;
 };
 
-extern const char string_2911[];
-extern const char string_2912[];
+extern const char str_Possible_causes_Missing_request_paramete[];
+extern const char str_Possible_causes_Account_is_disabled_Pass[];
 extern const char *bnet_BaseHttpRequest_GetAdditionalInfo(const AcceptLegalDocRequest *, int, int);
 
 static const char *GetStatusInfo(int statusCode)
 {
   switch (statusCode) {
   case 400:
-    return string_2911;
+    return str_Possible_causes_Missing_request_paramete;
   case 401:
-    return string_2912;
+    return str_Possible_causes_Account_is_disabled_Pass;
   default:
     return 0;
   }

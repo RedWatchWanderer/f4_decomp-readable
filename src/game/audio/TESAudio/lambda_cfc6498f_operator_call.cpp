@@ -130,11 +130,11 @@ class BSAudio : public BSAudioManager {};
 struct UpdateRepeater {
   const float &frameTime;
 };
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 
 // src: PC_PDB_2019 0x140c929c0
-int lambda_cfc6498f_operator_call(UpdateRepeater *self, RefHandle &aRepeaterRefHndl, RepeaterPtr aspRepeaterData,
+int TESAudio_lambda_cfc6498f_operator_call(UpdateRepeater *self, RefHandle &aRepeaterRefHndl, RepeaterPtr aspRepeaterData,
                   bool &arShouldRemove) throw() {
   BSSoundHandle &sound = aspRepeaterData.p->sound;
   if (!BSSoundHandle_IsPaused(&sound)) {
@@ -152,12 +152,12 @@ int lambda_cfc6498f_operator_call(UpdateRepeater *self, RefHandle &aRepeaterRefH
         float distance = BSAudioManager_GetListenerDistance(&BSAudioManager_QInstance(), sprepeaterRef.ptr->data.Location);
         BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), sound, *descriptor, distance, 16, 0);
         NiPoint3A beamPos, offset;
-        beamPos.x = NiPoint3_ZERO_2.x;
-        beamPos.y = NiPoint3_ZERO_2.y;
-        beamPos.z = NiPoint3_ZERO_2.z;
-        offset.x = NiPoint3_ZERO_2.x;
-        offset.y = NiPoint3_ZERO_2.y;
-        offset.z = NiPoint3_ZERO_2.z;
+        beamPos.x = NiPoint3_ZERO.x;
+        beamPos.y = NiPoint3_ZERO.y;
+        beamPos.z = NiPoint3_ZERO.z;
+        offset.x = NiPoint3_ZERO.x;
+        offset.y = NiPoint3_ZERO.y;
+        offset.z = NiPoint3_ZERO.z;
         if (TESSound_CalcBeamData(*sprepeaterRef.ptr, beamPos, offset)) {
           BSSoundHandle_SetPosition(&sound, beamPos);
           BSSoundHandle_SetBeamEnd(&sound, offset);

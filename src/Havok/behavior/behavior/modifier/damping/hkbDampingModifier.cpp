@@ -7,7 +7,7 @@
 
 // @f4 0x141ece9d0
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbDampingModifier_ctor_void {
+namespace ns_hkbDampingModifier_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -321,11 +321,11 @@ hkbDampingModifier::hkbDampingModifier() :
 {
     m_userData |= 1;
 }
-}   // namespace ns_hkbDampingModifier_ctor_void
+}   // namespace ns_hkbDampingModifier_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x141ecea70
-namespace ns_hkbDampingModifier_ctor_hkbDampingModifier {
+namespace ns_hkbDampingModifier_ctor_2 {
 struct Object;
 struct Object2;
 
@@ -360,11 +360,11 @@ extern __m128 g_vectorfConstants_2_m128_f32_0;
 extern unsigned char hkbModifier_vftable[];
 extern unsigned char hkbDampingModifier_vftable[];
 void hkString_memCpy(void*, void*, int);
-void hkbNode_ctor_hkbNode(void*, void*);
+void hkbNode_ctor(void*, void*);
 
-void* hkbDampingModifier_ctor_hkbDampingModifier(Object2* apArg1, Object* apArg2)
+void* hkbDampingModifier_ctor(Object2* apArg1, Object* apArg2)
 {
-    hkbNode_ctor_hkbNode(apArg1, apArg2);
+    hkbNode_ctor(apArg1, apArg2);
     apArg1->m0 = hkbModifier_vftable;
     apArg1->m50 = apArg2->m50;
     apArg1->m0 = hkbDampingModifier_vftable;
@@ -377,7 +377,7 @@ void* hkbDampingModifier_ctor_hkbDampingModifier(Object2* apArg1, Object* apArg2
     apArg1->m6c = 0;
     return apArg1;
 }
-}   // namespace ns_hkbDampingModifier_ctor_hkbDampingModifier
+}   // namespace ns_hkbDampingModifier_ctor_2
 
 // @f4 0x141eceb10
 namespace ns_hkbDampingModifier_activate {
@@ -407,7 +407,7 @@ namespace ns_hkbDampingModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbDampingModifier_ctor_hkbDampingModifier(uint64_t, uint64_t);
+extern void hkbDampingModifier_ctor(uint64_t, uint64_t);
 
 void hkbDampingModifier_cloneNode(uint64_t argument1)
 {
@@ -418,7 +418,7 @@ void hkbDampingModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbDampingModifier_ctor_hkbDampingModifier((uint64_t)(value1), (uint64_t)(argument1));
+  hkbDampingModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
   return;
 }
 }   // namespace ns_hkbDampingModifier_cloneNode

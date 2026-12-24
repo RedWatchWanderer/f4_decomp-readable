@@ -823,7 +823,7 @@ class BSInputEventSingleUser : public BSInputEventReceiver, public BSInputEventU
 class MenuCursor;
 
 // The function-local static the shared map does not name (src: PDB 1.10.155 for its name)
-extern MenuCursor* BSTSingletonSDMBase_pinstanceS_254;   // QInstancePtr's pinstanceS, MenuCursor's singleton
+extern MenuCursor* BSTSingletonSDMBase_pinstanceS_MenuCursor;   // QInstancePtr's pinstanceS, MenuCursor's singleton
 
 // src: PDB 1.10.155 (struct template BSTSingletonSDMOpStaticBuffer)
 template <class T>
@@ -851,7 +851,7 @@ struct BSTSingletonSDMBase : public TTraits, private TTraits::OperationsType
     static ObjectType& QInstance() { return *QInstancePtr(); }
 
 private:
-    static ObjectType*& QInstancePtr() { return BSTSingletonSDMBase_pinstanceS_254; }
+    static ObjectType*& QInstancePtr() { return BSTSingletonSDMBase_pinstanceS_MenuCursor; }
 };
 
 // src: PDB 1.10.155 (struct template BSTSingletonSDM: the singleton base)

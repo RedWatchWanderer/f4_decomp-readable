@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x141994b40
-namespace ns_hkFreeListArray_scalar_deleting_dtor_hkFreeListArrayReflection_2 {
+namespace ns_hkFreeListArray_scalar_deleting_dtor_hknpMaterial {
 struct Object;
 struct Object2;
 struct Object4;
@@ -42,7 +42,7 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 extern "C" __declspec(dllimport) Object3* __stdcall TlsGetValue(int);
 void hkStringPtr_dtor(void*);
 
-Object* hkFreeListArray_scalar_deleting_dtor_hkFreeListArrayReflection_2(Object* apArg1, int apArg2)
+Object* hkFreeListArray_scalar_deleting_dtor_hknpMaterial(Object* apArg1, int apArg2)
 {
     int count = apArg1->m8;
     int i = 0;
@@ -74,4 +74,4 @@ Object* hkFreeListArray_scalar_deleting_dtor_hkFreeListArrayReflection_2(Object*
     }
     return apArg1;
 }
-}   // namespace ns_hkFreeListArray_scalar_deleting_dtor_hkFreeListArrayReflection_2
+}   // namespace ns_hkFreeListArray_scalar_deleting_dtor_hknpMaterial

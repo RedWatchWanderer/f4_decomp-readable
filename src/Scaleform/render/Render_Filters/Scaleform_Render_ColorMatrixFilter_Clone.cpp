@@ -6,7 +6,7 @@
 extern "C" void* memcpy(void*, const void*, size_t);
 inline void* operator new(size_t, void* where) { return where; }
 inline void operator delete(void*, void*) {}
-extern const __declspec(align(16)) float ColorMatrix_Identity_Render_Filters[20];   // ColorMatrix_Identity
+extern const __declspec(align(16)) float ColorMatrix_Identity[20];   // ColorMatrix_Identity
 
 namespace Scaleform { class GlobalHeap; }
 extern Scaleform::GlobalHeap* Scaleform_Memory_pGlobalHeap;
@@ -54,7 +54,7 @@ protected:
 class ColorMatrixFilter : public Filter
 {
 public:
-    ColorMatrixFilter() : Filter(8) { memcpy(MatrixData, ColorMatrix_Identity_Render_Filters, sizeof(MatrixData)); }
+    ColorMatrixFilter() : Filter(8) { memcpy(MatrixData, ColorMatrix_Identity, sizeof(MatrixData)); }
     virtual Filter* Clone(MemoryHeap* heap = 0) const;
     float MatrixData[20];
 };

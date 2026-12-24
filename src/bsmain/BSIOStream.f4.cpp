@@ -10,7 +10,7 @@
 #include <stdlib.h>
 
 // @f4 0x141cc5b30
-namespace ns_BSIStream_ctor_char_BSResource_Location_bool {
+namespace ns_BSIStream_ctor_char {
 extern void* BSTIOStream_TIStream_BSIOStreamTraits_vftable;
 extern void* BSIStream_vftable;
 
@@ -42,7 +42,7 @@ struct StreamPtr {
 };
 
 void BSFixedString_ctor_char(void* str);
-void BSFixedString_ctor_BSFixedString(void* dst, const void* src);
+void BSFixedString_ctor_2(void* dst, const void* src);
 void BSFixedString_dtor(void* str);
 int32_t BSResource_GetOrCreateStream(const char* name, StreamPtr* out, uint32_t unk, void* loc);
 
@@ -97,16 +97,16 @@ BSIStream* BSIStream::Ctor(const char* fileName, void* loc, bool flag)
             } while (cur != prev);
         }
         isOpen = init.openOk;
-        BSFixedString_ctor_BSFixedString(&name, &init.fs);
+        BSFixedString_ctor_2(&name, &init.fs);
         vtbl = &BSTIOStream_TIStream_BSIOStreamTraits_vftable;
     }
     vtbl = &BSIStream_vftable;
     return this;
 }
-}   // namespace ns_BSIStream_ctor_char_BSResource_Location_bool
+}   // namespace ns_BSIStream_ctor_char
 
 // @f4 0x141cc5c70
-namespace ns_BSIStream_ctor_BSIOStream {
+namespace ns_BSIStream_ctor_BSTSmartPointer {
 class BSFixedString
 {
 public:
@@ -263,7 +263,7 @@ BSIStream::BSIStream(const BSTSmartPointer<BSResource::Stream>& arspSream, bool 
     : BSTIOStream::TIStream<BSIOStreamTraits>(BSIOStreamTraits(arspSream, abFullReadHint))
 {
 }
-}   // namespace ns_BSIStream_ctor_BSIOStream
+}   // namespace ns_BSIStream_ctor_BSTSmartPointer
 
 // @f4 0x141cc5dc0
 namespace ns_BSIStream_dtor {
@@ -363,7 +363,7 @@ BSIStream::~BSIStream()
 }   // namespace ns_BSIStream_dtor
 
 // @f4 0x141cc5e60
-namespace ns_BSOStream_ctor_char_BSResource_Location {
+namespace ns_BSOStream_ctor_char {
 class BSFixedString {
 public:
     explicit BSFixedString(const char*);
@@ -458,11 +458,11 @@ public:
 // src: PC_PDB_2019 0x141cc5e60
 BSOStream::BSOStream(const char* path, BSResource::Location* location)
     : BSTIOStream::TOStream<BSIOStreamTraits>(BSIOStreamTraits(path, location)) {}
-}   // namespace ns_BSOStream_ctor_char_BSResource_Location
+}   // namespace ns_BSOStream_ctor_char
 
 // @f4 0x141cc5f80
-namespace ns_BSOStream_ctor_BSIOStream {
-extern "C" void BSFixedString_ctor_BSFixedString(void*, const void*);
+namespace ns_BSOStream_ctor_BSTSmartPointer {
+extern "C" void BSFixedString_ctor_2(void*, const void*);
 class BSFixedString {public:const char* pData;BSFixedString();BSFixedString(const BSFixedString&);~BSFixedString();};
 struct BSTSmartPointerIntrusiveRefCount{};
 template<class T,class Policy>class BSTSmartPointer {public:T* pPtr;__forceinline BSTSmartPointer(const BSTSmartPointer& other):pPtr(other.pPtr){if(other.pPtr)other.pPtr->IncRefCount();}__forceinline ~BSTSmartPointer(){if(pPtr)pPtr->DecRefCount();}};
@@ -488,13 +488,13 @@ struct BSIOStreamTraits {
   }else bValid=false;
   new(&FileNameStorage)BSFixedString();if(spStream.pPtr)spStream.pPtr->DoGetName(name());
  }
- __forceinline BSIOStreamTraits(const BSIOStreamTraits& other):spStream(other.spStream),bValid(other.bValid){BSFixedString_ctor_BSFixedString(&name(), &other.name());}
+ __forceinline BSIOStreamTraits(const BSIOStreamTraits& other):spStream(other.spStream),bValid(other.bValid){BSFixedString_ctor_2(&name(), &other.name());}
  __forceinline ~BSIOStreamTraits(){name().~BSFixedString();}};
 namespace BSTIOStream {template<class Traits>class TOStream:public Traits{public:__forceinline TOStream(Traits traits):Traits(traits){}virtual ~TOStream();};}
 class BSOStream:public BSTIOStream::TOStream<BSIOStreamTraits>{public:BSOStream(const BSTSmartPointer<BSResource::Stream,BSTSmartPointerIntrusiveRefCount>&);virtual ~BSOStream();};
 // src: PC_PDB_2019 0x141cc5f80
 BSOStream::BSOStream(const BSTSmartPointer<BSResource::Stream,BSTSmartPointerIntrusiveRefCount>& arspSream):BSTIOStream::TOStream<BSIOStreamTraits>(BSIOStreamTraits(arspSream)){}
-}   // namespace ns_BSOStream_ctor_BSIOStream
+}   // namespace ns_BSOStream_ctor_BSTSmartPointer
 
 // @f4 0x141cc62b0
 namespace ns_BSTIOStream_TIStream_BSIOStreamTraits_dtor {

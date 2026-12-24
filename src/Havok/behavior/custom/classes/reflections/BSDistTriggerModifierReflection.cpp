@@ -55,14 +55,14 @@ void* getVtableBSDistTriggerModifier()
 namespace ns_init_BSDistTriggerModifierClass {
 extern unsigned char BSDistTriggerModifierClass_Members[];
 extern unsigned char BSDistTriggerModifier_Default[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char BSDistTriggerModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, uint32_t);
 
 void init_BSDistTriggerModifierClass()
 {
-    hkClass_ctor(BSDistTriggerModifierClass, "BSDistTriggerModifier", hkbModifierClass_2, 144, 0, 0, 0, 0, BSDistTriggerModifierClass_Members, 4, BSDistTriggerModifier_Default, 0, 0, 1);
+    hkClass_ctor(BSDistTriggerModifierClass, "BSDistTriggerModifier", hkbModifierClass, 144, 0, 0, 0, 0, BSDistTriggerModifierClass_Members, 4, BSDistTriggerModifier_Default, 0, 0, 1);
 }
 }   // namespace ns_init_BSDistTriggerModifierClass
 
@@ -74,8 +74,8 @@ extern void (*BSDistTriggerModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*BSDistTriggerModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSDistTriggerModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSDistTriggerModifierTypeInfo_m_size;
-extern char string_2126[];
-extern char string_2127[];
+extern char str_BSDistTriggerModifier[];
+extern char str_BSDistTriggerModifier_2[];
 void* getVtableBSDistTriggerModifier();
 void finishLoadedObjectBSDistTriggerModifier();
 void cleanupLoadedObjectBSDistTriggerModifier();
@@ -83,8 +83,8 @@ void cleanupLoadedObjectBSDistTriggerModifier();
 void init_BSDistTriggerModifierTypeInfo()
 {
 	void* pResult = getVtableBSDistTriggerModifier();
-	BSDistTriggerModifierTypeInfo = string_2126;
-	BSDistTriggerModifierTypeInfo_m_scopedName = string_2127;
+	BSDistTriggerModifierTypeInfo = str_BSDistTriggerModifier;
+	BSDistTriggerModifierTypeInfo_m_scopedName = str_BSDistTriggerModifier_2;
 	BSDistTriggerModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSDistTriggerModifier;
 	BSDistTriggerModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSDistTriggerModifier;
 	BSDistTriggerModifierTypeInfo_m_vtable = pResult;

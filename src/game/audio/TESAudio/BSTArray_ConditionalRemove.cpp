@@ -229,7 +229,7 @@ public:
 
 
 // src: PDB 1.10.155 0x140c93000 (BSTArray<BSTSmartPointer<TESAudio::VoiceCategoryMgmt::SpeechEntry,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::ConditionalRemove over the lambda)
-void BSTArray_ConditionalRemove_lambda_26f296d4_bool(BSTArray<BSTSmartPointer<TESAudio::VoiceCategoryMgmt::SpeechEntry, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>* apArray,
+void BSTArray_ConditionalRemove_TESAudio(BSTArray<BSTSmartPointer<TESAudio::VoiceCategoryMgmt::SpeechEntry, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>* apArray,
                    const lambda_26f296d4447897fe0edbd042418c4ea5& aFunctor, bool abRemoveFast)
 {
     BSTArrayIterator<BSTSmartPointer<TESAudio::VoiceCategoryMgmt::SpeechEntry, BSTSmartPointerIntrusiveRefCount> > curr = apArray->begin();

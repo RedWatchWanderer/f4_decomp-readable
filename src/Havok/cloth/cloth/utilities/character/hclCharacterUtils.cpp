@@ -1,4 +1,5 @@
 // Functions of Havok/cloth/cloth/utilities/character/hclCharacterUtils in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
@@ -6,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include <stddef.h>
 
 // @f4 0x141dddfa0
 namespace ns_hclCharacterUtils_constructInstanceToDataCollidableMap {
@@ -20,7 +22,7 @@ namespace ns_hclCharacterUtils_constructInstanceToDataCollidableMap {
 
 
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
-unsigned hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(void* map, void* allocator, unsigned __int64 key, unsigned __int64 value);   // hkMapBase<uint64,uint64>::insert
+unsigned hkMapBase_insert_uint64(void* map, void* allocator, unsigned __int64 key, unsigned __int64 value);   // hkMapBase<uint64,uint64>::insert
 
 class hclCollidable;
 
@@ -83,14 +85,14 @@ void hclCharacterUtils::constructInstanceToDataCollidableMap(const hclClothInsta
         const hclSimClothInstance* simInstance = clothInstance->m_simClothInstances.m_data[i];
         for (int j = 0; j < simData->m_collidables.m_size; ++j)
         {
-            hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(&mapOut, hkContainerHeapAllocator_s_alloc, (unsigned __int64)simInstance->m_collidables[j], (unsigned __int64)simData->m_collidables.m_data[j]);
+            hkMapBase_insert_uint64(&mapOut, hkContainerHeapAllocator_s_alloc, (unsigned __int64)simInstance->m_collidables[j], (unsigned __int64)simData->m_collidables.m_data[j]);
         }
     }
 }
 }   // namespace ns_hclCharacterUtils_constructInstanceToDataCollidableMap
 
 // @f4 0x141dde070
-namespace ns_hclCharacterUtils_repositionPerInstanceCollidables_hclClothInstance {
+namespace ns_hclCharacterUtils_repositionPerInstanceCollidables {
 struct hkContainerHeapAllocator;
 
 template <typename T, typename A>
@@ -137,11 +139,11 @@ void hclCharacterUtils::repositionPerInstanceCollidables(hclClothInstance* cloth
         } while (index < clothInstance->m_simClothInstances.m_size);
     }
 }
-}   // namespace ns_hclCharacterUtils_repositionPerInstanceCollidables_hclClothInstance
+}   // namespace ns_hclCharacterUtils_repositionPerInstanceCollidables
 
 // @f4 0x141dde0d0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hclCharacterUtils_repositionPerInstanceCollidables_hclClothInstance_hclSimClothInstance {
+namespace ns_hclCharacterUtils_repositionPerInstanceCollidables_hclSimClothInstance {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // Partial Havok cloth types (only the members this function reads; layouts from the PDB / disassembly).
@@ -215,11 +217,11 @@ void hclCharacterUtils::repositionPerInstanceCollidables(hclClothInstance* cloth
         collidable->m_angularVelocity.setZero();
     }
 }
-}   // namespace ns_hclCharacterUtils_repositionPerInstanceCollidables_hclClothInstance_hclSimClothInstance
+}   // namespace ns_hclCharacterUtils_repositionPerInstanceCollidables_hclSimClothInstance
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141dde270
-namespace ns_hclCharacterUtils_transferMotion_hclClothInstance_hkQsTransformf_hkQsTransformf_float_float {
+namespace ns_hclCharacterUtils_transferMotion_hclClothInstance {
 struct ElementPair;
 
 struct Holder {
@@ -238,31 +240,31 @@ struct LocalObject {
 };
 
 void hclCharacterUtils_calculateWorldDelta(void* first, void* second, float value, float factor, LocalObject* out);
-void hclCharacterUtils_transferMotion_hclSimClothInstance_hkQsTransformf(ElementPair*, void*);
+void hclCharacterUtils_transferMotion_hclSimClothInstance(ElementPair*, void*);
 
-void hclCharacterUtils_transferMotion_hclClothInstance_hkQsTransformf_hkQsTransformf_float_float(Holder* holder, void* first, void* second, float value, float factor)
+void hclCharacterUtils_transferMotion_hclClothInstance(Holder* holder, void* first, void* second, float value, float factor)
 {
     LocalObject local;
     hclCharacterUtils_calculateWorldDelta(first, second, value, factor, &local);
     for (int i = 0; i < holder->count; ++i) {
-        hclCharacterUtils_transferMotion_hclSimClothInstance_hkQsTransformf(reinterpret_cast<ElementPair*>(holder->items[i]), &local);
+        hclCharacterUtils_transferMotion_hclSimClothInstance(reinterpret_cast<ElementPair*>(holder->items[i]), &local);
     }
 }
-}   // namespace ns_hclCharacterUtils_transferMotion_hclClothInstance_hkQsTransformf_hkQsTransformf_float_float
+}   // namespace ns_hclCharacterUtils_transferMotion_hclClothInstance
 
 // @f4 0x141dde2f0
-namespace ns_hclCharacterUtils_transferMotion_hclCharacterUtils {
+namespace ns_hclCharacterUtils_transferMotion_hclSimClothInstance_float {
 extern void hclCharacterUtils_calculateWorldDelta(void*, void*, float, float, void*);
-extern void hclCharacterUtils_transferMotion_hclSimClothInstance_hkQsTransformf(void*, void*);
+extern void hclCharacterUtils_transferMotion_hclSimClothInstance(void*, void*);
 
 // Address-taken staging local (Q5 debt-free: plain array).
-void hclCharacterUtils_transferMotion_hclCharacterUtils(void* p1, void* p2, void* p3, float f4, float f5)
+void hclCharacterUtils_transferMotion_hclSimClothInstance_float(void* p1, void* p2, void* p3, float f4, float f5)
 {
     uint64_t local[6];
     hclCharacterUtils_calculateWorldDelta(p2, p3, f4, f5, local);
-    hclCharacterUtils_transferMotion_hclSimClothInstance_hkQsTransformf(p1, local);
+    hclCharacterUtils_transferMotion_hclSimClothInstance(p1, local);
 }
-}   // namespace ns_hclCharacterUtils_transferMotion_hclCharacterUtils
+}   // namespace ns_hclCharacterUtils_transferMotion_hclSimClothInstance_float
 
 // @f4 0x141dde340
 namespace ns_hclCharacterUtils_transferMotionPrevBufferOnly {
@@ -293,7 +295,7 @@ struct Context {
 void hclCharacterUtils_calculateWorldDelta(void* a, void* b, float c, float d, Transform* out);
 
 // Applies a transform to one vector, writing the result to out.
-void hkVector4f_setTransformedPos_hkQsTransformf_hkVector4f(Vec4* out, const Transform* transform, const Vec4* in);
+void hkVector4f_setTransformedPos_hkQsTransformf(Vec4* out, const Transform* transform, const Vec4* in);
 
 // hclCharacterUtils_transferMotionPrevBufferOnly: builds a transform once, then applies it to every element.
 void hclCharacterUtils_transferMotionPrevBufferOnly(Context* context, void* arg2, void* arg3, float arg4, float arg5) {
@@ -303,13 +305,13 @@ void hclCharacterUtils_transferMotionPrevBufferOnly(Context* context, void* arg2
     uint32_t count = context->counts->count;
     for (int i = 0; (uint32_t)i < count; ++i) {
         Vec4* element = &context->elements[i];
-        hkVector4f_setTransformedPos_hkQsTransformf_hkVector4f(element, &local, element);
+        hkVector4f_setTransformedPos_hkQsTransformf(element, &local, element);
     }
 }
 }   // namespace ns_hclCharacterUtils_transferMotionPrevBufferOnly
 
 // @f4 0x141dde3d0
-namespace ns_hclCharacterUtils_resetPreviousTransferMotionTransform_hclSimClothInstance_hkTransformf {
+namespace ns_hclCharacterUtils_resetPreviousTransferMotionTransform_hkTransformf {
 struct SourceData {
     __m128 unk00;
     __m128 unk10;
@@ -335,15 +337,15 @@ struct ErrorContext {
     char message[0x200];
 };
 
-extern char string_2004[];
+extern char str_Did_not_set_the_previous_transfer_motion[];
 
 FlagResult* hclSimClothInstance_getSimulationInfo(Target* target);
 void hkErrStream_ctor(ErrorContext* context, char* message, uint32_t capacity);
-void hkOstream_operator_shl_hkOStream_2(ErrorContext* context, const char* text);
+void hkOstream_operator_shl_char_2(ErrorContext* context, const char* text);
 void hkError_messageWarning(uint32_t id, char* message, const char* file, uint32_t line);
 void hkErrStream_dtor(ErrorContext* context);
 
-void hclCharacterUtils_resetPreviousTransferMotionTransform_hclSimClothInstance_hkTransformf(Target* target, const SourceData* data)
+void hclCharacterUtils_resetPreviousTransferMotionTransform_hkTransformf(Target* target, const SourceData* data)
 {
     if (hclSimClothInstance_getSimulationInfo(target)->allowed) {
         target->data = *data;
@@ -352,25 +354,25 @@ void hclCharacterUtils_resetPreviousTransferMotionTransform_hclSimClothInstance_
 
     ErrorContext context;
     hkErrStream_ctor(&context, context.message, 0x200);
-    hkOstream_operator_shl_hkOStream_2(&context, string_2004);
+    hkOstream_operator_shl_char_2(&context, str_Did_not_set_the_previous_transfer_motion);
     hkError_messageWarning(0x763ab3b, context.message, "Utilities\\Character\\hclCharacterUtils.cpp", 0x122);
     hkErrStream_dtor(&context);
 }
-}   // namespace ns_hclCharacterUtils_resetPreviousTransferMotionTransform_hclSimClothInstance_hkTransformf
+}   // namespace ns_hclCharacterUtils_resetPreviousTransferMotionTransform_hkTransformf
 
 // @f4 0x141dde490
-namespace ns_hclCharacterUtils_resetPreviousTransferMotionTransform_hclClothInstance_hclSimClothInstance {
+namespace ns_hclCharacterUtils_resetPreviousTransferMotionTransform_hclClothInstance {
 struct hkOstream
 {
     char reserved[0x20];
 };
 
 void hkErrStream_ctor(hkOstream* stream, char* buffer, int size) throw();
-hkOstream* hkOstream_operator_shl_hkOStream_2(hkOstream* stream, const char* text) throw();
+hkOstream* hkOstream_operator_shl_char_2(hkOstream* stream, const char* text) throw();
 void hkError_messageWarning(uint32_t id, const char* message, const char* file, int line) throw();
 void hkErrStream_dtor(hkOstream* stream) throw();
 
-extern const char string_2004[];
+extern const char str_Did_not_set_the_previous_transfer_motion[];
 
 struct Info
 {
@@ -407,10 +409,10 @@ struct Owner
     char pad00[0x40];
     Entry** entries;      // 0x40
 
-    void hclCharacterUtils_resetPreviousTransferMotionTransform_hclClothInstance_hclSimClothInstance(Input* input);
+    void hclCharacterUtils_resetPreviousTransferMotionTransform_hclClothInstance(Input* input);
 };
 
-void Owner::hclCharacterUtils_resetPreviousTransferMotionTransform_hclClothInstance_hclSimClothInstance(Input* input)
+void Owner::hclCharacterUtils_resetPreviousTransferMotionTransform_hclClothInstance(Input* input)
 {
     if (hclSimClothInstance_getSimulationInfo(input)->flag)
     {
@@ -422,15 +424,15 @@ void Owner::hclCharacterUtils_resetPreviousTransferMotionTransform_hclClothInsta
         char buffer[0x200];
         hkOstream stream;
         hkErrStream_ctor(&stream, buffer, 0x200);
-        hkOstream_operator_shl_hkOStream_2(&stream, string_2004);
+        hkOstream_operator_shl_char_2(&stream, str_Did_not_set_the_previous_transfer_motion);
         hkError_messageWarning(0x763ab3b, buffer, "Utilities\\Character\\hclCharacterUtils.cpp", 0x134);
         hkErrStream_dtor(&stream);
     }
 }
-}   // namespace ns_hclCharacterUtils_resetPreviousTransferMotionTransform_hclClothInstance_hclSimClothInstance
+}   // namespace ns_hclCharacterUtils_resetPreviousTransferMotionTransform_hclClothInstance
 
 // @f4 0x141dde560
-namespace ns_hclCharacterUtils_teleport_hclCharacterUtils {
+namespace ns_hclCharacterUtils_teleport_hclClothInstance {
 // Minimal stand-ins at the layouts from the PDB declaration.
 class hkVector4f {
 public:
@@ -501,10 +503,10 @@ void hclCharacterUtils::teleport(hclClothInstance* clothInstance,
         _teleport(clothInstance->m_simClothInstances.m_data[i], worldDeltaOut, repositionCollidables);
     }
 }
-}   // namespace ns_hclCharacterUtils_teleport_hclCharacterUtils
+}   // namespace ns_hclCharacterUtils_teleport_hclClothInstance
 
 // @f4 0x141dde5e0
-namespace ns_hclCharacterUtils_teleport_hclSimClothInstance_hkQsTransformf_hkQsTransformf_hkBool {
+namespace ns_hclCharacterUtils_teleport_hclSimClothInstance {
 class hkVector4f
 {
 public:
@@ -558,12 +560,12 @@ void hclCharacterUtils::teleport(hclSimClothInstance* simClothInstance, hkQsTran
     _calculateWorldDelta(previousWorldFromModel, newWorldFromModel, worldDelta);
     _teleport(simClothInstance, worldDelta, repositionCollidables);
 }
-}   // namespace ns_hclCharacterUtils_teleport_hclSimClothInstance_hkQsTransformf_hkQsTransformf_hkBool
+}   // namespace ns_hclCharacterUtils_teleport_hclSimClothInstance
 
 // @f4 0x141dde630
-namespace ns_hclCharacterUtils_getTransformSetTransformUsage_hclClothInstance_u_int_hkBitField_hkBitField_hkBitField {
+namespace ns_hclCharacterUtils_getTransformSetTransformUsage_hclClothInstance {
 // Looks up the current element (index at +0x18 into the table at +0x58 of the object at +0x10) and returns, as a
-// Havok-style boolean, what hclCharacterUtils_getTransformSetTransformUsage_hclClothState_u_int_hkBitField_hkBitField_hkBitField answers for it with the other four arguments passed on.
+// Havok-style boolean, what hclCharacterUtils_getTransformSetTransformUsage_hclClothState answers for it with the other four arguments passed on.
 struct hkBool
 {
 	char m_bool;
@@ -599,17 +601,60 @@ struct Cursor
 	int32_t index;
 };
 
-hkBool hclCharacterUtils_getTransformSetTransformUsage_hclClothState_u_int_hkBitField_hkBitField_hkBitField(Element* a_element, void* a_first, void* a_second, void* a_third, void* a_fourth);
+hkBool hclCharacterUtils_getTransformSetTransformUsage_hclClothState(Element* a_element, void* a_first, void* a_second, void* a_third, void* a_fourth);
 
-hkBool hclCharacterUtils_getTransformSetTransformUsage_hclClothInstance_u_int_hkBitField_hkBitField_hkBitField(Cursor* a_cursor, void* a_first, void* a_second, void* a_third, void* a_fourth)
+hkBool hclCharacterUtils_getTransformSetTransformUsage_hclClothInstance(Cursor* a_cursor, void* a_first, void* a_second, void* a_third, void* a_fourth)
 {
-	bool result = hclCharacterUtils_getTransformSetTransformUsage_hclClothState_u_int_hkBitField_hkBitField_hkBitField(a_cursor->table->elements[a_cursor->index], a_first, a_second, a_third, a_fourth);
+	bool result = hclCharacterUtils_getTransformSetTransformUsage_hclClothState(a_cursor->table->elements[a_cursor->index], a_first, a_second, a_third, a_fourth);
 	return result;
 }
-}   // namespace ns_hclCharacterUtils_getTransformSetTransformUsage_hclClothInstance_u_int_hkBitField_hkBitField_hkBitField
+}   // namespace ns_hclCharacterUtils_getTransformSetTransformUsage_hclClothInstance
+
+// @f4 0x141dde820
+#pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hclCharacterUtils_calculateWorldDelta_float {
+#define HK_DISABLE_ALL_MATH_CONSTRUCTORS
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+class hclCharacterUtils {
+    static void _calculateWorldDelta(hkQsTransformf& worldFromOldModelTransform,
+        hkQsTransformf& worldFromNewModelTransform, float blendAmountTranslation,
+        float blendAmountRotation, hkQsTransformf& worldDeltaOut);
+};
+
+// src: PC_PDB_2019 0x141dde820
+void hclCharacterUtils::_calculateWorldDelta(hkQsTransformf& worldFromOldModelTransform,
+    hkQsTransformf& worldFromNewModelTransform, float blendAmountTranslation,
+    float blendAmountRotation, hkQsTransformf& worldDeltaOut)
+{
+    hkQsTransformf oldModelFromWorld;
+    oldModelFromWorld.setInverse(worldFromOldModelTransform);
+    hkQsTransformf delta;
+    delta.setMul(oldModelFromWorld, worldFromNewModelTransform);
+
+    hkQsTransformf blendDelta;
+    blendDelta.setIdentity();
+    blendDelta.m_translation.setMul(hkSimdFloat32(blendAmountTranslation), delta.m_translation);
+    if (delta.m_rotation.hasValidAxis()) {
+        hkVector4f axis;
+        delta.m_rotation.getAxis(axis);
+        hkQuaternionf newRotation;
+        newRotation.setAxisAngle(axis, blendAmountRotation * delta.m_rotation.getAngle());
+        blendDelta.m_rotation = newRotation;
+    }
+    __declspec(align(16)) float D[16];
+    blendDelta.get4x4ColumnMajor(D);
+    hkQsTransformf worldFromBlendedModel;
+    worldFromBlendedModel.setMul(worldFromOldModelTransform, blendDelta);
+    worldDeltaOut.setMul(worldFromBlendedModel, oldModelFromWorld);
+}
+}   // namespace ns_hclCharacterUtils_calculateWorldDelta_float
+#pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141ddecd0
-namespace ns_hclCharacterUtils_transferMotion_hclSimClothInstance_hkQsTransformf {
+namespace ns_hclCharacterUtils_transferMotion_hclSimClothInstance {
 struct Entry {
     uint64_t unk00;
     uint64_t unk08;
@@ -628,24 +673,55 @@ struct ElementPair {
     Entry* secondTable;
 };
 
-void hkVector4f_setTransformedPos_hkQsTransformf_hkVector4f(void* entry, void* context, void* entryAgain);
+void hkVector4f_setTransformedPos_hkQsTransformf(void* entry, void* context, void* entryAgain);
 
-void hclCharacterUtils_transferMotion_hclSimClothInstance_hkQsTransformf(ElementPair* self, void* context)
+void hclCharacterUtils_transferMotion_hclSimClothInstance(ElementPair* self, void* context)
 {
     uint32_t count = self->source->count;
     for (uint32_t i = 0; i < count; i++)
     {
         int index = (int)i;
         Entry* first = &self->firstTable[index];
-        hkVector4f_setTransformedPos_hkQsTransformf_hkVector4f(first, context, first);
+        hkVector4f_setTransformedPos_hkQsTransformf(first, context, first);
         Entry* second = &self->secondTable[index];
-        hkVector4f_setTransformedPos_hkQsTransformf_hkVector4f(second, context, second);
+        hkVector4f_setTransformedPos_hkQsTransformf(second, context, second);
     }
 }
-}   // namespace ns_hclCharacterUtils_transferMotion_hclSimClothInstance_hkQsTransformf
+}   // namespace ns_hclCharacterUtils_transferMotion_hclSimClothInstance
+
+// @f4 0x141dded60
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma push_macro("g_vectorfConstants")
+#pragma push_macro("hkSse_floatHalf")
+#pragma push_macro("hkSse_floatThree")
+namespace ns_hclCharacterUtils_calculateWorldDelta {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define hkSse_floatThree hkMath_hkSse_floatThree
+#define hkSse_floatHalf hkMath_hkSse_floatHalf
+#define g_vectorfConstants g_vectorfConstants_2
+
+class hclCharacterUtils {
+public:
+    static void _calculateWorldDelta(const hkQsTransformf& worldFromOldModelTransform,
+                                     const hkQsTransformf& worldFromNewModelTransform, hkQsTransformf& worldDeltaOut);
+};
+
+// src: PC_PDB_2019 0x141dded60
+void hclCharacterUtils::_calculateWorldDelta(const hkQsTransformf& worldFromOldModelTransform,
+                                             const hkQsTransformf& worldFromNewModelTransform,
+                                             hkQsTransformf& worldDeltaOut) {
+    hkQsTransformf oldModelFromWorld;
+    oldModelFromWorld.setInverse(worldFromOldModelTransform);
+    worldDeltaOut.setMul(worldFromNewModelTransform, oldModelFromWorld);
+}
+}   // namespace ns_hclCharacterUtils_calculateWorldDelta
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma pop_macro("g_vectorfConstants")
+#pragma pop_macro("hkSse_floatHalf")
+#pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x141ddef00
-namespace ns_hclCharacterUtils_teleport_hclSimClothInstance_hkQsTransformf_hkBool {
+namespace ns_hclCharacterUtils_teleport_hclSimClothInstance_2 {
 struct Collidable {
     char pad0[0x20];
     hkTransformf m_transform; // +0x20..+0x5f
@@ -695,10 +771,10 @@ public:
         return 0;
     }
 
-    void hclCharacterUtils_teleport_hclSimClothInstance_hkQsTransformf_hkBool(const hkQsTransformf& xform, hkBool transformCollidables);
+    void hclCharacterUtils_teleport_hclSimClothInstance(const hkQsTransformf& xform, hkBool transformCollidables);
 };
 
-void hclSimClothInstance::hclCharacterUtils_teleport_hclSimClothInstance_hkQsTransformf_hkBool(const hkQsTransformf& xform, hkBool transformCollidables) {
+void hclSimClothInstance::hclCharacterUtils_teleport_hclSimClothInstance(const hkQsTransformf& xform, hkBool transformCollidables) {
     hkUint32 numParticles = m_data->m_numParticles;
     for (hkUint32 i = 0; i < numParticles; ++i) {
         m_positions[i].setTransformedPos(xform, m_positions[i]);
@@ -735,4 +811,30 @@ void hclSimClothInstance::hclCharacterUtils_teleport_hclSimClothInstance_hkQsTra
         }
     }
 }
-}   // namespace ns_hclCharacterUtils_teleport_hclSimClothInstance_hkQsTransformf_hkBool
+}   // namespace ns_hclCharacterUtils_teleport_hclSimClothInstance_2
+
+// @f4 0x141ddf130
+namespace ns_hkBitFieldImpl_inplaceBitwiseOp_hclCharacterUtils {
+// src: reasoned name. Combines two int arrays element by element through a binary function, in place, last
+// element first: a[i] = op(a[i], b[i]) for every index of b (Havok-style array: data pointer, then int size).
+
+struct IntArray
+{
+    int* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+typedef int (*IntBinaryOp)(int lhs, int rhs);
+
+void CombineIntArrays(IntArray& a, const IntArray& b, IntBinaryOp op)
+{
+    int* dst = a.m_data;
+    const int* src = b.m_data;
+    int i = b.m_size;
+    while (i != 0) {
+        i--;
+        dst[i] = op(dst[i], src[i]);
+    }
+}
+}   // namespace ns_hkBitFieldImpl_inplaceBitwiseOp_hclCharacterUtils

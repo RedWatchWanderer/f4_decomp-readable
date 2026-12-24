@@ -144,14 +144,14 @@ namespace SendHUDMessage {
 }
 
 extern TES* tes_2;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
-extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_19;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 extern bool Main_bGameSystemsShouldUpdate;
 extern const char* sStartingCell_uValue_str;
 extern const char* sStartingWorld_uValue_str;
 extern const char* sStartingCellX_uValue_str;
 extern const char* sStartingCellY_uValue_str;
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern const float real_45000000;
@@ -179,7 +179,7 @@ bool Main_InitStartCell(TESObjectCELL*& apOutStartCell)
     tes_2->CancelMasterFileLoads();
     bool initGrid = true;
     apOutStartCell = nullptr;
-    NiPoint3 pos(NiPoint3_ZERO_2, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
+    NiPoint3 pos(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
 
     if (strlen(sStartingCell_uValue_str)) {
         apOutStartCell = static_cast<TESObjectCELL*>(TESForm_GetFormByEditorID_char(sStartingCell_uValue_str));
@@ -188,31 +188,31 @@ bool Main_InitStartCell(TESObjectCELL*& apOutStartCell)
             int ix;
             ix = 0;
             iy = 0;
-            TESWorldSpace* world = BSTSingletonSDMBase_pinstanceS_17->GetExtCellDataFromFileByEditorID(sStartingCell_uValue_str, ix, iy);
+            TESWorldSpace* world = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetExtCellDataFromFileByEditorID(sStartingCell_uValue_str, ix, iy);
             if (world) {
                 Main::DoBeforeNewOrLoad();
                 SendHUDMessage::ShowHUD();
                 Main_bGameSystemsShouldUpdate = true;
-                BSTSingletonSDMBase_pinstanceS_19->RunStartUpQuests();
+                BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->RunStartUpQuests();
                 TES_SetWorldSpace(tes_2, world, true);
                 pos.x = static_cast<float>(ix * 4096) + real_45000000;
                 pos.y = static_cast<float>(iy * 4096) + real_45000000;
                 pos.z = 0.0f;
                 tes_2->LeaveInterior(&pos);
-                apOutStartCell = BSTSingletonSDMBase_pinstanceS_17->GetCellFromCellCoord(ix, iy, world, false);
+                apOutStartCell = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetCellFromCellCoord(ix, iy, world, false);
                 goto finish;
             }
         }
     } else if (strlen(sStartingCellX_uValue_str) && strlen(sStartingCellY_uValue_str)) {
         int ix = atoi(sStartingCellX_uValue_str);
         int iy = atoi(sStartingCellY_uValue_str);
-        TESWorldSpace* world = static_cast<TESWorldSpace*>(BSTSingletonSDMBase_pinstanceS_17->GetFormOfTypeAtIndex(0x4a, 0));
+        TESWorldSpace* world = static_cast<TESWorldSpace*>(BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetFormOfTypeAtIndex(0x4a, 0));
         FindStartingWorld func = {world, sStartingWorld_uValue_str};
-        TESDataHandler_ForEachFormOfType_FindStartingWorld(BSTSingletonSDMBase_pinstanceS_17, 0x4a, func);
+        TESDataHandler_ForEachFormOfType_FindStartingWorld(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x4a, func);
         if (world) {
             apOutStartCell = world->LoadCell(ix, iy);
             if (!apOutStartCell) {
-                apOutStartCell = BSTSingletonSDMBase_pinstanceS_17->GetCellFromCellCoord(ix, iy, world, true);
+                apOutStartCell = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetCellFromCellCoord(ix, iy, world, true);
             }
         }
     }
@@ -234,7 +234,7 @@ bool Main_InitStartCell(TESObjectCELL*& apOutStartCell)
             }
             initGrid = false;
         }
-        BSTSingletonSDMBase_pinstanceS_17->SetMasterFileLargeBuffer(-1);
+        BSTSingletonSDMBase_pinstanceS_TESDataHandler->SetMasterFileLargeBuffer(-1);
         if (initGrid) {
             tes_2->InitGridCells(pos, true);
             tes_2->gridCells->AttachAllLand3D();

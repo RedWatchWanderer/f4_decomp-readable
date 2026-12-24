@@ -1,14 +1,97 @@
 // Functions of bspathfinding/MovementPlannerAgentNavmeshBounds in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint3.h"
+#include "NiPoint3A.h"
+#include "NiMatrix3.h"
+#include <DirectXMath.h>
 #include <intrin.h>
 #include <float.h>
 #include <type_traits>
-#include "NiPoint3.h"
 #include "BSTArray.h"
-#include "BSScrapArray.h"
 #include "BSTArray_inst.h"
-#include "NiPoint3A.h"
+#include "BSScrapArray.h"
 #include <new>
+
+// @f4 0x142548fc0
+namespace ns_MovementPlannerAgentNavmeshBounds_ctor {
+extern unsigned char MovementPlannerAgentNavmeshBounds_vftable_MovementAgent[];
+extern unsigned char MovementPlannerAgentNavmeshBounds_vftable_IMovementPlannerAgent[];
+extern unsigned char MovementPlannerAgentNavmeshBounds_vftable_IMovementPathManagerAgent[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern unsigned char MemoryManager_Instance_uiinitFence[];
+
+struct RefHandle {
+    volatile long refCount;
+};
+
+struct LinkHead {
+    volatile __int64 next;
+};
+
+struct Component {
+    void* vtable;
+    char pad08[0x10];
+    void* vtable2;
+    void* vtable3;
+    int count;
+    __int64 owner;
+    char link[8];
+    int index;
+    int flags;
+    float range;
+    RefHandle* handle;
+    int minValue;
+    char pad5c[0x2a4];
+    char list[8];
+    __int64 extra;
+    float scale;
+};
+
+__int64 MemoryManager_Allocate(__int64 pool, int size, int alignment, int flags);
+void MemoryManager_UpdateInitState(__int64 pool, __int64 state);
+LinkHead* BSReadWriteLock_ctor(void* link);
+void BSTArrayBase_ctor(void* list);
+void MovementAgent_ctor();
+void BSTSmartPointerIntrusiveRefCount_Release_NavmeshBoundsBuildObstacleOperation(RefHandle* handle);
+RefHandle* NavmeshBoundsBuildObstacleOperation_ctor(__int64 memory);
+
+Component* MovementPlannerAgentNavmeshBounds_ctor(Component* self)
+{
+    MovementAgent_ctor();
+    self->vtable = MovementPlannerAgentNavmeshBounds_vftable_MovementAgent;
+    RefHandle* handle = 0;
+    self->vtable2 = MovementPlannerAgentNavmeshBounds_vftable_IMovementPlannerAgent;
+    self->count = 0;
+    self->owner = 0;
+    self->vtable3 = MovementPlannerAgentNavmeshBounds_vftable_IMovementPathManagerAgent;
+    LinkHead* head = BSReadWriteLock_ctor(self->link);
+    char* list = self->list;
+    head->next;
+    self->index = -1;
+    self->flags = 0;
+    self->range = 3.402823466e+38F;
+    self->handle = 0;
+    self->minValue = (int)0x80000000;
+    BSTArrayBase_ctor(list);
+    self->extra = 0;
+    self->scale = 1.0f;
+    if (*(int*)MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState((__int64)MemoryManager_Instance_cbuffer, (__int64)MemoryManager_Instance_uiinitFence);
+    __int64 memory = MemoryManager_Allocate((__int64)MemoryManager_Instance_cbuffer, 760, 0, 0);
+    if (memory)
+        handle = NavmeshBoundsBuildObstacleOperation_ctor(memory);
+    RefHandle* old = self->handle;
+    if (handle != old) {
+        if (handle)
+            _InterlockedIncrement(&handle->refCount);
+        self->handle = handle;
+        BSTSmartPointerIntrusiveRefCount_Release_NavmeshBoundsBuildObstacleOperation(old);
+    }
+    return self;
+}
+}   // namespace ns_MovementPlannerAgentNavmeshBounds_ctor
 
 // @f4 0x1425490c0
 namespace ns_MovementPlannerAgentNavmeshBounds_dtor {
@@ -49,9 +132,9 @@ struct Object3
 
 
 extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MovementPlannerAgentNavmeshBounds_vftable[];
-extern unsigned char MovementPlannerAgentNavmeshBounds_vftable_2[];
-extern unsigned char MovementPlannerAgentNavmeshBounds_vftable_3[];
+extern unsigned char MovementPlannerAgentNavmeshBounds_vftable_MovementAgent[];
+extern unsigned char MovementPlannerAgentNavmeshBounds_vftable_IMovementPlannerAgent[];
+extern unsigned char MovementPlannerAgentNavmeshBounds_vftable_IMovementPathManagerAgent[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
@@ -59,14 +142,14 @@ void* BSPathingLocation_dtor(void*);
 void* BSPathingSolution_dtor(void*);
 void MovementAgent_dtor(MovementPlannerAgentNavmeshBounds*);
 void* IPipelineStageInterface_dtor(void*);
-void* BSTArray_dtor_MovementNavmeshBoundsManager_2(void*);
+void* BSTArray_dtor_VelocityObstacle(void*);
 
 // src: PC_PDB_2019 0x1425490c0
 MovementPlannerAgentNavmeshBounds::~MovementPlannerAgentNavmeshBounds()
 {
-    this->m0 = MovementPlannerAgentNavmeshBounds_vftable;
-    this->m18 = MovementPlannerAgentNavmeshBounds_vftable_2;
-    this->m20 = MovementPlannerAgentNavmeshBounds_vftable_3;
+    this->m0 = MovementPlannerAgentNavmeshBounds_vftable_MovementAgent;
+    this->m18 = MovementPlannerAgentNavmeshBounds_vftable_IMovementPlannerAgent;
+    this->m20 = MovementPlannerAgentNavmeshBounds_vftable_IMovementPathManagerAgent;
     if (this->m30 != 0)
     {
         this->m30 = 0;
@@ -86,7 +169,7 @@ MovementPlannerAgentNavmeshBounds::~MovementPlannerAgentNavmeshBounds()
         }
         value5 = value;
     }
-    BSTArray_dtor_MovementNavmeshBoundsManager_2(&this->m58);
+    BSTArray_dtor_VelocityObstacle(&this->m58);
     void* value12 = this->m50;
     if (this->m50 != 0)
     {
@@ -94,7 +177,7 @@ MovementPlannerAgentNavmeshBounds::~MovementPlannerAgentNavmeshBounds()
         if (_InterlockedDecrement((long*)&this->m50->m0) == 0)
         {
             BSPathingLocation_dtor(&value7->m2c0);
-            BSTArray_dtor_MovementNavmeshBoundsManager_2(&value7->m8);
+            BSTArray_dtor_VelocityObstacle(&value7->m8);
             if (MemoryManager_Instance_uiinitFence != 2)
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -244,7 +327,7 @@ void MovementPlannerAgentNavmeshBounds_GetPlannerAgentType(char* apThis)
 
 // @f4 0x142549390
 namespace ns_MovementPlannerAgentNavmeshBounds_GetPathManagerAgentType {
-struct BSTArray_142549390
+struct LocalBSTArray
 {
     void* vftable;
     uint64_t unk08;
@@ -253,10 +336,10 @@ struct BSTArray_142549390
     uint64_t unk20;
 };
 
-void MovementPlannerAgentNavmeshBounds_GetPathManagerAgentType(BSTArray_142549390* self)
+void MovementPlannerAgentNavmeshBounds_GetPathManagerAgentType(LocalBSTArray* self)
 {
-    BSTArray_142549390* other = (BSTArray_142549390*)((uint8_t*)self - 0x20);
-    ((void (**)(BSTArray_142549390*))other->vftable)[1](other);
+    LocalBSTArray* other = (LocalBSTArray*)((uint8_t*)self - 0x20);
+    ((void (**)(LocalBSTArray*))other->vftable)[1](other);
 }
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_GetPathManagerAgentType
 
@@ -288,7 +371,7 @@ struct Owner {
     virtual bool IsActive();
 };
 
-void BSTArray_AppendTo_MovementPlannerAgentNavmeshBounds(void* bounds, void* navmesh);
+void BSTArray_AppendTo_VelocityObstacle(void* bounds, void* navmesh);
 
 // src: RTTI (slot 2 of MovementPlannerAgentNavmeshBounds's vtable); the function's name is not known. While the owner
 // (the pointer just before this base) is active, adds the context's navmesh (+0x58) to the bounds at +0x40.
@@ -296,7 +379,7 @@ void MovementPlannerAgentNavmeshBounds_UpdateSmallDelta(char* base, void* unused
 {
     Owner* owner = *reinterpret_cast<Owner**>(base - 8);
     if (owner->IsActive()) {
-        BSTArray_AppendTo_MovementPlannerAgentNavmeshBounds(base + 0x40, *reinterpret_cast<void**>(context + 0x58));
+        BSTArray_AppendTo_VelocityObstacle(base + 0x40, *reinterpret_cast<void**>(context + 0x58));
     }
 }
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_UpdateSmallDelta
@@ -337,7 +420,7 @@ struct NavmeshBoundsPlannerView {
     float unk2F0;         // 2F0
 };
 
-void BSTSmartPointer_operator_assign_BGSDeferredPathHelper_2(void* target, void* source);  // copies the given value into the planner's member
+void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(void* target, void* source);  // copies the given value into the planner's member
 
 // src: RTTI (slot 2 of MovementPlannerAgentNavmeshBounds's vtable); the function's name is not known. Resets the
 // planner from the agent: two of the agent data's values, FLT_MAX, and the member at +0x2E8 from the argument.
@@ -346,7 +429,7 @@ void MovementPlannerAgentNavmeshBounds_SetNewPath(NavmeshBoundsPlannerView* plan
     float first = (*agent)->data->Slot03();
     planner->unk28 = FLT_MAX;
     planner->unk24 = first;
-    BSTSmartPointer_operator_assign_BGSDeferredPathHelper_2(planner->unk2E8, value);
+    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(planner->unk2E8, value);
     planner->unk2F0 = (*agent)->data->Slot01();
 }
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_SetNewPath
@@ -436,7 +519,7 @@ struct MovementPlannerAgentNavmeshBoundsView {
     float unk310;             // 310
 };
 
-void BSPathingStream_Trait_Write_MovementPlannerAgentNavmeshBounds(NavmeshBoundsSaveStream* stream, void* bounds);   // saves the bounds at +0x58
+void BSPathingStream_Trait_Write_VelocityObstacle(NavmeshBoundsSaveStream* stream, void* bounds);   // saves the bounds at +0x58
 
 // src: RTTI (slot 11 of MovementPlannerAgentNavmeshBounds's vtable); the function's name is not known. Saves the value
 // at +0x40, the floats at +0x44 and +0x48, the bounds at +0x58, the handle at +0x308 and the float at +0x310.
@@ -445,7 +528,7 @@ void MovementPlannerAgentNavmeshBounds_SaveGame(MovementPlannerAgentNavmeshBound
     stream->WriteUInt32(agent->unk40);
     stream->WriteFloat(agent->unk44);
     stream->WriteFloat(agent->unk48);
-    BSPathingStream_Trait_Write_MovementPlannerAgentNavmeshBounds(stream, agent->unk058);
+    BSPathingStream_Trait_Write_VelocityObstacle(stream, agent->unk058);
     stream->WriteHandle(agent->unk308);
     stream->WriteFloat(agent->unk310);
 }
@@ -486,7 +569,7 @@ struct MovementPlannerAgentNavmeshBoundsLoadView {
     float unk310;             // 310
 };
 
-void BSPathingStream_Trait_Read_MovementPlannerAgentNavmeshBounds(NavmeshBoundsLoadStream* stream, void* bounds);   // loads the bounds at +0x58
+void BSPathingStream_Trait_Read_VelocityObstacle(NavmeshBoundsLoadStream* stream, void* bounds);   // loads the bounds at +0x58
 
 // src: RTTI (slot 12 of MovementPlannerAgentNavmeshBounds's vtable); the function's name is not known. Loads what slot
 // 11 saves (a loaded 0 at +0x40 becomes -1).
@@ -499,7 +582,7 @@ void MovementPlannerAgentNavmeshBounds_LoadGame(MovementPlannerAgentNavmeshBound
     }
     stream->ReadFloat(&agent->unk44);
     stream->ReadFloat(&agent->unk48);
-    BSPathingStream_Trait_Read_MovementPlannerAgentNavmeshBounds(stream, agent->unk058);
+    BSPathingStream_Trait_Read_VelocityObstacle(stream, agent->unk058);
     stream->ReadHandle(agent->unk308);
     if (agent->unk40 == 0) {
         agent->unk40 = 0xFFFFFFFF;
@@ -604,7 +687,7 @@ struct BSTSmartPointer
 
 extern const float real_3f000000;    // src: PDB 1.10.155
 extern float fNavmeshBoundsActorRadiusMultiplierSC_uValue_str;          // src: PDB 1.10.155
-extern void* BSTSingletonSDMBase_pinstanceS_268;          // src: PDB 1.10.155
+extern void* BSTSingletonSDMBase_pinstanceS_MovementNavmeshBoundsManager;          // src: PDB 1.10.155
 
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);  // BSTSmallArrayHeapAllocatorCore::Deallocate  // src: PDB 1.10.155
 void BSPathingLocation_operator_assign(BSPathingLocation* dst, const BSPathingLocation* src);  // BSPathingLocation::operator=  // src: PDB 1.10.155
@@ -669,7 +752,7 @@ char MovementPlannerAgentNavmeshBounds::RequestObstacleSet(BSPathingLocation* ar
         polygons.size = 0;
     }
 
-    char result = MovementNavmeshBoundsManager_AddOperation(BSTSingletonSDMBase_pinstanceS_268, &spPendingObstacles);
+    char result = MovementNavmeshBoundsManager_AddOperation(BSTSingletonSDMBase_pinstanceS_MovementNavmeshBoundsManager, &spPendingObstacles);
     if (result != 0)
     {
         eState = OS_BUILDING;
@@ -867,7 +950,7 @@ void BSTSmallArrayHeapAllocator_672_Adopt_672(void* target, void* source, uint32
 }   // namespace ns_BSTSmallArrayHeapAllocator_672_Adopt_672
 
 // @f4 0x142549ee0
-namespace ns_BSTArray_AppendTo_MovementPlannerAgentNavmeshBounds {
+namespace ns_BSTArray_AppendTo_VelocityObstacle {
 struct Pool;
 
 struct Element
@@ -911,9 +994,9 @@ struct Array
 };
 
 void* PoolAlloc(Pool* pool);
-void VelocityObstacle_Polygon_ctor_VelocityObstacle_Polygon(void* dest, Element* src);
+void VelocityObstacle_Polygon_ctor_2(void* dest, Element* src);
 
-bool BSTArray_AppendTo_MovementPlannerAgentNavmeshBounds(Array* self, Pool* pool)
+bool BSTArray_AppendTo_VelocityObstacle(Array* self, Pool* pool)
 {
     Element* it = self->begin();
     Element* end = self->end();
@@ -922,16 +1005,170 @@ bool BSTArray_AppendTo_MovementPlannerAgentNavmeshBounds(Array* self, Pool* pool
         void* allocated = PoolAlloc(pool);
         if (allocated)
         {
-            VelocityObstacle_Polygon_ctor_VelocityObstacle_Polygon(allocated, it);
+            VelocityObstacle_Polygon_ctor_2(allocated, it);
             ((Element*)allocated)->unkA0 = it->unkA0;
         }
     }
     return true;
 }
-}   // namespace ns_BSTArray_AppendTo_MovementPlannerAgentNavmeshBounds
+}   // namespace ns_BSTArray_AppendTo_VelocityObstacle
+
+// @f4 0x142549f90
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_VelocityObstacle_ObstaclePolygon_ForEachEdge {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+class NiPoint2
+{
+public:
+    NiPoint2(float afX, float afY) : x(afX), y(afY) {}
+
+    float x;
+    float y;
+};
+
+class BSNavmeshMath
+{
+public:
+    static bool Find2DIntersection(const NiPoint2& arStartA, const NiPoint2& arEndA, const NiPoint2& arStartB,
+                                   const NiPoint2& arEndB);
+};
+
+namespace BSContainer
+{
+enum ForEachResult
+{
+    kStop = 0,
+    kContinue = 1
+};
+}
+
+template <int N>
+class BSTSmallArrayHeapAllocator
+{
+public:
+    const void* QBuffer() const { return bLocal ? kData.cLocalBuffer : kData.pHeapBuffer; }
+
+    unsigned int uiCapacity : 31;
+    unsigned int bLocal : 1;
+    union Data
+    {
+        void* pHeapBuffer;
+        char cLocalBuffer[N];
+    } kData;
+};
+
+template <class T, int N>
+class BSTSmallArray : public BSTSmallArrayHeapAllocator<sizeof(T) * N>
+{
+public:
+    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
+    unsigned int QSize() const { return uiSize; }
+
+    unsigned int uiSize;
+};
+
+namespace
+{
+struct CheckPathAgainstPolygonFunctor
+{
+    // @f4-second-body 0x14254a8b0
+    // src: PC_PDB_2019 0x14254a8b0
+    BSContainer::ForEachResult operator()(const NiPoint3A& aStart, const NiPoint3A& aEnd)
+    {
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (unsigned int i = 0; i < kPath.size - 1; ++i) {
+            if (eResult != BSContainer::kContinue)
+                break;
+
+            const NiPoint3A* pPoints = static_cast<const NiPoint3A*>(kPath.QBuffer());
+            const NiPoint3A& kNext = pPoints[i + 1];
+            const NiPoint3A& kCurrent = pPoints[i];
+            bIntersects = BSNavmeshMath::Find2DIntersection(NiPoint2(kCurrent.x, kCurrent.y), NiPoint2(kNext.x, kNext.y),
+                                                            NiPoint2(aStart.x, aStart.y), NiPoint2(aEnd.x, aEnd.y));
+            if (bIntersects)
+                eResult = BSContainer::kStop;
+        }
+        return eResult;
+    }
+
+    void* pUnknown00;
+    BSTArray<NiPoint3A, BSTArrayHeapAllocator> kPath;
+    void* pUnknown20;
+    bool bIntersects;
+};
+}
+
+namespace VelocityObstacle
+{
+class Polygon
+{
+public:
+    void* pUnknown00;
+    void* pUnknown08;
+    void* pUnknown10;
+    BSTSmallArray<NiPoint3, 10> Points;
+};
+
+class ObstaclePolygon
+{
+public:
+    enum VO_TYPE
+    {
+        VO_CLOSED = 0
+    };
+
+    template <class T>
+    void ForEachEdge(T& arFunctor) const;
+
+    Polygon PolygonData;
+    VO_TYPE eType;
+};
+
+// src: PC_PDB_2019 0x142549f90
+template <>
+void ObstaclePolygon::ForEachEdge<CheckPathAgainstPolygonFunctor>(CheckPathAgainstPolygonFunctor& arFunctor) const
+{
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    for (unsigned int i = 0; i < PolygonData.Points.QSize() - 1 && eResult == BSContainer::kContinue; ++i)
+    {
+        const NiPoint3& kEndPoint = PolygonData.Points[i + 1];
+        NiPoint3A kEnd;
+        kEnd.x = kEndPoint.x;
+        kEnd.y = kEndPoint.y;
+        kEnd.z = kEndPoint.z;
+        const NiPoint3& kStartPoint = PolygonData.Points[i];
+        NiPoint3A kStart;
+        kStart.x = kStartPoint.x;
+        kStart.y = kStartPoint.y;
+        kStart.z = kStartPoint.z;
+        eResult = arFunctor(kStart, kEnd);
+    }
+
+    if (eType == VO_CLOSED && eResult == BSContainer::kContinue)
+    {
+        const NiPoint3& kFirstPoint = PolygonData.Points[0];
+        NiPoint3A kFirst;
+        kFirst.x = kFirstPoint.x;
+        kFirst.y = kFirstPoint.y;
+        kFirst.z = kFirstPoint.z;
+        const NiPoint3& kLastPoint = PolygonData.Points[PolygonData.Points.QSize() - 1];
+        NiPoint3A kLast;
+        kLast.x = kLastPoint.x;
+        kLast.y = kLastPoint.y;
+        kLast.z = kLastPoint.z;
+        arFunctor(kLast, kFirst);
+    }
+}
+}
+}   // namespace ns_VelocityObstacle_ObstaclePolygon_ForEachEdge
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x14254a1e0
-namespace ns_BSPathingStreamRead_ReadEnum_MovementPlannerAgentNavmeshBounds_OBSTACLE_STATE {
+namespace ns_BSPathingStreamRead_ReadEnum_MovementPlannerAgentNavmeshBounds {
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct Source {
     virtual void Slot0();
@@ -942,14 +1179,14 @@ struct Source {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementPlannerAgentNavmeshBounds_OBSTACLE_STATE(Source* source, uint32_t* value)
+void* BSPathingStreamRead_ReadEnum_MovementPlannerAgentNavmeshBounds(Source* source, uint32_t* value)
 {
     uint32_t result;
     void* status = source->GetValue(&result);
     *value = result;
     return status;
 }
-}   // namespace ns_BSPathingStreamRead_ReadEnum_MovementPlannerAgentNavmeshBounds_OBSTACLE_STATE
+}   // namespace ns_BSPathingStreamRead_ReadEnum_MovementPlannerAgentNavmeshBounds
 
 // @f4 0x14254a220
 namespace ns_AutoRegisterCreator_ctor_MovementPlannerAgentNavmeshBounds {
@@ -976,7 +1213,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -986,7 +1223,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1001,7 +1238,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<MovementAgent>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(key, creator);
+        BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
     }
 };
 
@@ -1047,7 +1284,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1057,7 +1294,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1071,15 +1308,15 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<MovementPlannerAgentNavmeshBounds, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<MovementAgent>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(key, creator);
+    BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementPlannerAgentNavmeshBounds
 
 // @f4 0x14254a2c0
 namespace ns_AutoRegisterMovementAgentCreator_MovementPlannerAgentNavmeshBounds_ctor {
 // Vtables stored into the object during construction.
-extern void* AutoRegisterFactory_vftable_592;
-extern void* AutoRegisterMovementAgentCreator_vftable_22;
+extern void* AutoRegisterFactory_vftable_MovementPlannerAgentNavmeshBounds;
+extern void* AutoRegisterMovementAgentCreator_vftable_MovementPlannerAgentNavmeshBounds;
 
 struct FactoryBase {
     void* field_00;
@@ -1091,19 +1328,19 @@ struct CreatorObject {
     void* vtable;
 };
 
-FactoryBase* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(CreatorObject* object);
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
+FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
+void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
 CreatorObject* AutoRegisterMovementAgentCreator_MovementPlannerAgentNavmeshBounds_ctor(CreatorObject* object, void* manager, bool flag)
 {
-    object->vtable = &AutoRegisterFactory_vftable_592;
+    object->vtable = &AutoRegisterFactory_vftable_MovementPlannerAgentNavmeshBounds;
     CreatorObject* self = object;
-    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(object);
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(&base->field_08, manager, &self);
-    object->vtable = &AutoRegisterMovementAgentCreator_vftable_22;
+    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    object->vtable = &AutoRegisterMovementAgentCreator_vftable_MovementPlannerAgentNavmeshBounds;
     MovementAgent_RegisterSaveType(flag, manager);
     return object;
 }
@@ -1168,17 +1405,17 @@ NiPoint3AScrapBSTArray* NiPoint3AScrapBSTArray::BSTArray(uint32_t count)
 }   // namespace ns_BSTArray_NiPoint3A_BSScrapArrayAllocator_ctor
 
 // @f4 0x14254a410
-namespace ns_BSTArray_ctor_MovementPlannerAgentNavmeshBounds {
+namespace ns_BSTArray_ctor_VelocityObstacle {
 void BSTArrayBase_ctor(void* array);  // the array base's constructor
 
 // Sets the first field to 0x80000000 and constructs the array at +0x2A8; returns the object.
-char* BSTArray_ctor_MovementPlannerAgentNavmeshBounds(char* object)
+char* BSTArray_ctor_VelocityObstacle(char* object)
 {
     *reinterpret_cast<uint32_t*>(object) = 0x80000000;
     BSTArrayBase_ctor(object + 0x2A8);
     return object;
 }
-}   // namespace ns_BSTArray_ctor_MovementPlannerAgentNavmeshBounds
+}   // namespace ns_BSTArray_ctor_VelocityObstacle
 
 // @f4 0x14254a460
 namespace ns_BSTSmallArray_VelocityObstacle_ObstaclePolygon_4_ctor {
@@ -1196,7 +1433,7 @@ char* BSTSmallArray_VelocityObstacle_ObstaclePolygon_4_ctor(char* object)
 // @f4 0x14254a660
 namespace ns_NavmeshBoundsBuildObstacleOperation_ctor {
 void BSTArrayBase_ctor(void*);
-void BSPathingLocation_ctor_void(void*);
+void BSPathingLocation_ctor(void*);
 
 struct Object {
     int m0;
@@ -1220,7 +1457,7 @@ Object* NavmeshBoundsBuildObstacleOperation_ctor(Object* apArg1)
     (&apArg1->m8)[0] = 0x80000000;
     BSTArrayBase_ctor(p);
     apArg1->m2b8 = 4294967295;
-    BSPathingLocation_ctor_void(p + 0x10);
+    BSPathingLocation_ctor(p + 0x10);
     apArg1->m2f0 = 0;
     ((&apArg1->m2ea)[0]) |= 2;
     return (Object*)(apArg1);
@@ -1674,9 +1911,9 @@ uint32_t BSTArray_NiPoint3A_BSScrapArrayAllocator_Add(BSTTupleBGSKeywordUintArra
 }   // namespace ns_BSTArray_NiPoint3A_BSScrapArrayAllocator_Add
 
 // @f4 0x14254abb0
-namespace ns_BSTObjectArena_Add_VelocityObstacle_ObstaclePolygon {
-extern "C" void* BSTObjectArena_Reserve_MovementPlannerAgentNavmeshBounds(void* self);
-extern "C" void VelocityObstacle_Polygon_ctor_VelocityObstacle_Polygon(void* self, void* other);
+namespace ns_BSTObjectArena_Add_ObstaclePolygon {
+extern "C" void* BSTObjectArena_Reserve_ObstaclePolygon(void* self);
+extern "C" void VelocityObstacle_Polygon_ctor_2(void* self, void* other);
 
 struct Cls {
     uint8_t unk00[0x38];
@@ -1688,16 +1925,16 @@ struct Cls_arg {
     uint32_t unkA0;
 };
 
-extern "C" uint32_t BSTObjectArena_Add_VelocityObstacle_ObstaclePolygon(Cls* self, Cls_arg* other)
+extern "C" uint32_t BSTObjectArena_Add_ObstaclePolygon(Cls* self, Cls_arg* other)
 {
-    void* obj = BSTObjectArena_Reserve_MovementPlannerAgentNavmeshBounds(self);
+    void* obj = BSTObjectArena_Reserve_ObstaclePolygon(self);
     if (obj != nullptr) {
-        VelocityObstacle_Polygon_ctor_VelocityObstacle_Polygon(obj, other);
+        VelocityObstacle_Polygon_ctor_2(obj, other);
         *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 0xa0) = other->unkA0;
     }
     return self->unk38 - 1;
 }
-}   // namespace ns_BSTObjectArena_Add_VelocityObstacle_ObstaclePolygon
+}   // namespace ns_BSTObjectArena_Add_ObstaclePolygon
 
 // @f4 0x14254ac00
 namespace ns_BSTArray_NiPoint3A_BSScrapArrayAllocator_AddUninitialized {
@@ -1742,15 +1979,15 @@ void ScrapArray::BSTArray_NiPoint3A_BSScrapArrayAllocator_Clear(bool releaseStor
 }   // namespace ns_BSTArray_NiPoint3A_BSScrapArrayAllocator_Clear
 
 // @f4 0x14254ac90
-namespace ns_BSTArray_ConstructDefaultItems_MovementPlannerAgentNavmeshBounds {
+namespace ns_BSTArray_ConstructDefaultItems_VelocityObstacle_672 {
 struct Slot {
     uint8_t unk00[0xa8];
 };
 
-void VelocityObstacle_ObstaclePolygon_ctor_void(Slot* slot);
+void VelocityObstacle_ObstaclePolygon_ctor(Slot* slot);
 
 struct SlotSmallArray {
-    void BSTArray_ConstructDefaultItems_MovementPlannerAgentNavmeshBounds(uint32_t index, uint32_t count);
+    void BSTArray_ConstructDefaultItems_VelocityObstacle_672(uint32_t index, uint32_t count);
 
     uint32_t flags;
     uint32_t unk04;
@@ -1758,20 +1995,20 @@ struct SlotSmallArray {
 };
 
 // Default-constructs count slots starting at index.
-void SlotSmallArray::BSTArray_ConstructDefaultItems_MovementPlannerAgentNavmeshBounds(uint32_t index, uint32_t count) {
+void SlotSmallArray::BSTArray_ConstructDefaultItems_VelocityObstacle_672(uint32_t index, uint32_t count) {
     Slot* data = (flags & 0x80000000) ? reinterpret_cast<Slot*>(&heapData) : heapData;
     Slot* slot = &data[index];
     if (count) {
         uint64_t remaining = count;
         do {
             if (slot) {
-                VelocityObstacle_ObstaclePolygon_ctor_void(slot);
+                VelocityObstacle_ObstaclePolygon_ctor(slot);
             }
             ++slot;
         } while (--remaining);
     }
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_MovementPlannerAgentNavmeshBounds
+}   // namespace ns_BSTArray_ConstructDefaultItems_VelocityObstacle_672
 
 // @f4 0x14254acf0
 namespace ns_BSTDerivedCreator_MovementPlannerAgentNavmeshBounds_MovementAgent_Create {
@@ -1847,7 +2084,7 @@ void Array::BSTArray_NiPoint3A_BSScrapArrayAllocator_InitialReserve(uint32_t a_c
 }   // namespace ns_BSTArray_NiPoint3A_BSScrapArrayAllocator_InitialReserve
 
 // @f4 0x14254ae40
-namespace ns_BSPathingStream_Trait_Read_MovementPlannerAgentNavmeshBounds {
+namespace ns_BSPathingStream_Trait_Read_VelocityObstacle {
 struct Element {
     uint8_t unk00[0xa8];
 };
@@ -1866,14 +2103,14 @@ struct Source {
     virtual void unk20(uint32_t* outCount);
 };
 
-void BSTArray_SetSize_MovementPlannerAgentNavmeshBounds(Array* array, uint32_t count);
+void BSTArray_SetSize_VelocityObstacle(Array* array, uint32_t count);
 void VelocityObstacle_ObstaclePolygon_Read(Element* element, Source* source);
 
-bool BSPathingStream_Trait_Read_MovementPlannerAgentNavmeshBounds(Source* source, Array* array)
+bool BSPathingStream_Trait_Read_VelocityObstacle(Source* source, Array* array)
 {
     uint32_t count;
     source->unk20(&count);
-    BSTArray_SetSize_MovementPlannerAgentNavmeshBounds(array, count);
+    BSTArray_SetSize_VelocityObstacle(array, count);
 
     for (uint32_t i = 0; i < count; i++)
     {
@@ -1885,7 +2122,7 @@ bool BSPathingStream_Trait_Read_MovementPlannerAgentNavmeshBounds(Source* source
 
     return true;
 }
-}   // namespace ns_BSPathingStream_Trait_Read_MovementPlannerAgentNavmeshBounds
+}   // namespace ns_BSPathingStream_Trait_Read_VelocityObstacle
 
 // @f4 0x14254aee0
 namespace ns_BSPathingStream_Trait_VelocityObstacle_ObstaclePolygon_Read {
@@ -1901,7 +2138,7 @@ bool BSPathingStream_Trait_VelocityObstacle_ObstaclePolygon_Read(char* rcx, char
 }   // namespace ns_BSPathingStream_Trait_VelocityObstacle_ObstaclePolygon_Read
 
 // @f4 0x14254af30
-namespace ns_BSTObjectArena_Reserve_MovementPlannerAgentNavmeshBounds {
+namespace ns_BSTObjectArena_Reserve_ObstaclePolygon {
 struct Pool;
 
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(Pool* pool, unsigned int size);
@@ -1958,10 +2195,10 @@ void* PoolAlloc(Pool* pool)
     pool->cursor = result + 0xa8;
     return result;
 }
-}   // namespace ns_BSTObjectArena_Reserve_MovementPlannerAgentNavmeshBounds
+}   // namespace ns_BSTObjectArena_Reserve_ObstaclePolygon
 
 // @f4 0x14254afc0
-namespace ns_BSTArray_SetSize_MovementPlannerAgentNavmeshBounds {
+namespace ns_BSTArray_SetSize_VelocityObstacle {
 extern "C" {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* alloc, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* alloc, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
@@ -1974,8 +2211,8 @@ void BSTArrayBase_dtor(void* base);
 void operator_delete_array(void* ptr);
 }
 
-extern "C" void BSTArray_ConstructDefaultItems_MovementPlannerAgentNavmeshBounds(void* arr, uint32_t startIndex, uint32_t count);
-extern "C" void BSTArray_DestructItems_MovementNavmeshBoundsManager_2(void* arr, uint32_t startIndex, uint32_t count);
+extern "C" void BSTArray_ConstructDefaultItems_VelocityObstacle_672(void* arr, uint32_t startIndex, uint32_t count);
+extern "C" void BSTArray_DestructItems_VelocityObstacle(void* arr, uint32_t startIndex, uint32_t count);
 extern "C" void VelocityObstacle_ObstaclePolygon_dtor(void* p);
 
 class SmallAlloc {
@@ -2036,22 +2273,22 @@ bool BSTArraySetSize::SetSize(uint32_t newSize) {
             ok = Reallocate(newSize, size, 0, 0, sizeof(Elem));
         }
         if (ok) {
-            BSTArray_ConstructDefaultItems_MovementPlannerAgentNavmeshBounds(this, size, newSize - size);
+            BSTArray_ConstructDefaultItems_VelocityObstacle_672(this, size, newSize - size);
         }
     } else if (newSize < size) {
-        BSTArray_DestructItems_MovementNavmeshBoundsManager_2(this, newSize, size - newSize);
+        BSTArray_DestructItems_VelocityObstacle(this, newSize, size - newSize);
     } else {
-        BSTArray_ConstructDefaultItems_MovementPlannerAgentNavmeshBounds(this, size, newSize - size);
+        BSTArray_ConstructDefaultItems_VelocityObstacle_672(this, size, newSize - size);
     }
     if (ok) {
         size = newSize;
     }
     return ok;
 }
-}   // namespace ns_BSTArray_SetSize_MovementPlannerAgentNavmeshBounds
+}   // namespace ns_BSTArray_SetSize_VelocityObstacle
 
 // @f4 0x14254b0e0
-namespace ns_BSPathingStream_Trait_Write_MovementPlannerAgentNavmeshBounds {
+namespace ns_BSPathingStream_Trait_Write_VelocityObstacle {
 // src: reasoned 0x14254b0e0
 class BSPathingStreamWrite {
 public:
@@ -2071,7 +2308,7 @@ struct SmallArr_x {
     char pad2[0x2a8 - 0x10];
     unsigned int size;
 };
-bool BSPathingStream_Trait_Write_MovementPlannerAgentNavmeshBounds(BSPathingStreamWrite& arStream, SmallArr_x& arArray)
+bool BSPathingStream_Trait_Write_VelocityObstacle(BSPathingStreamWrite& arStream, SmallArr_x& arArray)
 {
     unsigned int n = arArray.size;
     arStream.WriteCount(n);
@@ -2083,7 +2320,7 @@ bool BSPathingStream_Trait_Write_MovementPlannerAgentNavmeshBounds(BSPathingStre
     }
     return true;
 }
-}   // namespace ns_BSPathingStream_Trait_Write_MovementPlannerAgentNavmeshBounds
+}   // namespace ns_BSPathingStream_Trait_Write_VelocityObstacle
 
 // @f4 0x14254b170
 namespace ns_BSPathingStream_Trait_VelocityObstacle_ObstaclePolygon_Write {

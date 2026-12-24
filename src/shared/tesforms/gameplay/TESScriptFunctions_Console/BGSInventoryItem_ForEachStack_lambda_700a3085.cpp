@@ -59,7 +59,7 @@ struct PrintStackHeader {
 struct HeaderReference {
   const PrintStackHeader *header;
 };
-extern void *std_Func_impl_vftable_26[];
+extern void *std_Func_impl_vftable_lambda_8698aa50[];
 extern void *PrintPapyrusObjectsOnAliasToConsole_vftable[];
 extern void *TESObjectREFRDef_IAliasFunctor_vftable[];
 template <class T> struct BSTThreadScrapSTLAllocator : public std::allocator<T> {
@@ -83,8 +83,8 @@ template <> struct BSTThreadScrapSTLAllocator<void> : public std::allocator<void
   template <class U> BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator<U> &) {}
   ~BSTThreadScrapSTLAllocator() {}
 };
-extern void lambda_8698aa50_operator_call(const PrintStackHeader *);
-inline void PrintStackHeader::operator()() const { lambda_8698aa50_operator_call(this); }
+extern void TESScriptFunctions_Console_lambda_8698aa50_operator_call(const PrintStackHeader *);
+inline void PrintStackHeader::operator()() const { TESScriptFunctions_Console_lambda_8698aa50_operator_call(this); }
 namespace std {
 template <>
 class __declspec(novtable)
@@ -97,7 +97,7 @@ _Func_impl<_Callable_obj<PrintStackHeader>, BSTThreadScrapSTLAllocator<void>, vo
 public:
   _Func_impl(const PrintStackHeader &capture, const Allocator &alloc = Allocator())
       : header(capture), allocator(alloc) {
-    *reinterpret_cast<void ***>(this) = std_Func_impl_vftable_26;
+    *reinterpret_cast<void ***>(this) = std_Func_impl_vftable_lambda_8698aa50;
   }
   _Func_base<void> *_Copy(void *);
   _Func_base<void> *_Move(void *);

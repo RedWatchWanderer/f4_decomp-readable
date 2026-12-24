@@ -32,9 +32,9 @@ struct ClipVolume {
   ClipPlane planes[6];
   unsigned active;
 };
-extern ClipPlane *NiPlane_ctor_NiPoint3_NiPoint3_NiPoint3(ClipPlane *, const ClipVector &,
+extern ClipPlane *NiPlane_ctor_NiPoint3_2(ClipPlane *, const ClipVector &,
                                 const ClipVector &, const ClipVector &);
-extern ClipPlane *NiPlane_ctor_NiPoint3_NiPoint3(ClipPlane *, const ClipVector &,
+extern ClipPlane *NiPlane_ctor_NiPoint3(ClipPlane *, const ClipVector &,
                                 const ClipVector &);
 
 static inline float edgeLength(__m128 difference) {
@@ -78,7 +78,7 @@ void BSShadowDirectionalLight_ComputeCullingPlanesFromHull(void *, ClipVolume &v
         shortest = slot;
 
       volume.planes[slot] =
-          *NiPlane_ctor_NiPoint3_NiPoint3_NiPoint3(&plane, vertices[indices[i]] + translation,
+          *NiPlane_ctor_NiPoint3_2(&plane, vertices[indices[i]] + translation,
                          vertices[indices[(i + 1) % count]] + translation,
                          vertices[indices[i]] + translation - direction);
       volume.active |= 1u << slot;
@@ -86,7 +86,7 @@ void BSShadowDirectionalLight_ComputeCullingPlanesFromHull(void *, ClipVolume &v
   }
   unsigned cap = i < 5 ? i : 5;
   volume.planes[cap] =
-      *NiPlane_ctor_NiPoint3_NiPoint3(&plane, -direction, vertices[faceVertex] + translation);
+      *NiPlane_ctor_NiPoint3(&plane, -direction, vertices[faceVertex] + translation);
   volume.active |= 1u << cap;
 }
 }   // namespace ns_BSShadowDirectionalLight_ComputeCullingPlanesFromHull

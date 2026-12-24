@@ -18,23 +18,23 @@
 #include <stddef.h>
 
 // @f4 0x14007fc10
-namespace ns_lambda_3917b636_operator_call_ExtraDataList {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_ExtraDataList_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_ExtraDataList(const uint32_t& key, void* const& item)
+bool ExtraDataList_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_ExtraDataList
+}   // namespace ns_ExtraDataList_lambda_3917b636_operator_call
 
 // @f4 0x14007fc60
-namespace ns_lambda_4b841932_operator_call_ExtraDataList {
+namespace ns_ExtraDataList_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -42,26 +42,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_ExtraDataList(void* context, ManagedObject* const& object)
+bool ExtraDataList_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_ExtraDataList
+}   // namespace ns_ExtraDataList_lambda_4b841932_operator_call
 
 // @f4 0x14007fcd0
-namespace ns_lambda_b4f61d57_operator_call_ExtraDataList {
+namespace ns_ExtraDataList_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -74,7 +74,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_ExtraDataList(FlagHolder14b5* self, void* unused, void* arg)
+int ExtraDataList_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -85,11 +85,11 @@ int lambda_b4f61d57_operator_call_ExtraDataList(FlagHolder14b5* self, void* unus
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_ExtraDataList
+}   // namespace ns_ExtraDataList_lambda_b4f61d57_operator_call
 
 // @f4 0x14007fd30
-namespace ns_lambda_8070c6ed_operator_call_ExtraDataList {
-// lambda_8070c6ed_operator_call_ExtraDataList: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
+namespace ns_ExtraDataList_lambda_8070c6ed_operator_call {
+// ExtraDataList_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
 
@@ -108,17 +108,17 @@ struct Callback {
     bool*              result;   // 00
     Checker* checker;  // 08
 
-    uint32_t lambda_8070c6ed_operator_call_ExtraDataList(void* a_key, Item* a_item);
+    uint32_t ExtraDataList_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::lambda_8070c6ed_operator_call_ExtraDataList(void* a_key, Item* a_item)
+uint32_t Callback::ExtraDataList_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
         *result &= checker->Unk04(a_item);
     }
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_ExtraDataList
+}   // namespace ns_ExtraDataList_lambda_8070c6ed_operator_call
 
 // @f4 0x14007fd70
 namespace ns_BSExtraData_Compare {
@@ -167,14 +167,14 @@ bool BSExtraData_CompareForUI(ExtraData* self, ExtraData* other)
 
 // @f4 0x14007fdc0
 namespace ns_BaseExtraList_SetHasExtra {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -393,11 +393,11 @@ ExtraData* BaseExtraList_AddExtra(ExtraDataRecords* records, ExtraData* record)
 }   // namespace ns_BaseExtraList_AddExtra
 
 // @f4 0x140080480
-namespace ns_BaseExtraList_RemoveExtra_BSExtraData_bool {
+namespace ns_BaseExtraList_RemoveExtra_BSExtraData {
 typedef void (*StoredCallback1)(uint64_t, uint64_t);
 uint64_t BaseExtraList_UnlinkExtra(uint64_t, uint64_t);
 
-void BaseExtraList_RemoveExtra_BSExtraData_bool(uint64_t argument1,int64_t argument2,char argument3)
+void BaseExtraList_RemoveExtra_BSExtraData(uint64_t argument1,int64_t argument2,char argument3)
 
 {
 
@@ -416,10 +416,10 @@ void BaseExtraList_RemoveExtra_BSExtraData_bool(uint64_t argument1,int64_t argum
   return;
 
 }
-}   // namespace ns_BaseExtraList_RemoveExtra_BSExtraData_bool
+}   // namespace ns_BaseExtraList_RemoveExtra_BSExtraData
 
 // @f4 0x1400804c0
-namespace ns_BaseExtraList_RemoveExtra_u_char {
+namespace ns_BaseExtraList_RemoveExtra_uchar {
 // A piece of extra data attached to an object.
 class BSExtraData {
 public:
@@ -466,11 +466,11 @@ bool BaseExtraList::RemoveExtra(unsigned char acType)
     }
     return bRemoved;
 }
-}   // namespace ns_BaseExtraList_RemoveExtra_u_char
+}   // namespace ns_BaseExtraList_RemoveExtra_uchar
 
 // @f4 0x140080530
 namespace ns_BaseExtraList_UnlinkExtra {
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct AllocationContext
 {
@@ -478,13 +478,13 @@ struct AllocationContext
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -908,11 +908,11 @@ static inline void* HeapAllocate(uint64_t size)
     return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
 }
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextSave {
-    explicit ContextSave(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSave(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
@@ -953,7 +953,7 @@ namespace ns_ExtraDataList_AddScriptedAnimDependentRefr {
 // ExtraScriptedAnimDependence entry and records the reference's handle in it.
 
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 extern char MemoryManager_Instance_cbuffer;            // the memory manager's storage (cbuffer)
 extern unsigned int MemoryManager_Instance_uiinitFence;    // its init fence
@@ -978,8 +978,8 @@ protected:
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t auiContext) : uiSaved(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiSaved; }
+    MemoryContextScope(uint32_t auiContext) : uiSaved(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiSaved; }
 
     uint32_t uiSaved;
 };
@@ -1062,14 +1062,14 @@ void ExtraDataList::AddScriptedAnimDependentRefr(TESObjectREFR& arRefr)
 
 // @f4 0x140085e90
 namespace ns_ExtraDataList_AddCulledBone {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -1092,7 +1092,7 @@ public:
 
 struct Param;
 
-BSExtraData* ExtraCulledBone_ctor_BSFixedString_BSFixedString(void* memory, void* a, Param* b) throw();
+BSExtraData* ExtraCulledBone_ctor_BSFixedString(void* memory, void* a, Param* b) throw();
 void ExtraCulledBone_AddCulledBone(BSExtraData* extra, void* a, Param* b) throw();
 void ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra) throw();
 
@@ -1109,7 +1109,7 @@ void ExtraDataList_AddCulledBone(ExtraDataList* list, void* a, Param* b)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x30, 0, false);
-        extra = memory ? ExtraCulledBone_ctor_BSFixedString_BSFixedString(memory, a, b) : 0;
+        extra = memory ? ExtraCulledBone_ctor_BSFixedString(memory, a, b) : 0;
         ExtraDataList_AddExtra(list, extra);
     }
 }
@@ -1117,7 +1117,7 @@ void ExtraDataList_AddCulledBone(ExtraDataList* list, void* a, Param* b)
 
 // @f4 0x140085f70
 namespace ns_ExtraDataList_RemoveCulledBone {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct SavedContext
 {
@@ -1185,8 +1185,8 @@ struct ItemRegistry
 
 void ItemRegistry::ExtraDataList_RemoveCulledBone(void* item)
 {
-    SavedContext saved = { etMemContextS_2 };
-    etMemContextS_2 = 0x5e;
+    SavedContext saved = { etMemContextS };
+    etMemContextS = 0x5e;
     ItemList* list = ExtraDataList_GetExtraData(0xc1);
     if (list)
     {
@@ -1201,7 +1201,7 @@ void ItemRegistry::ExtraDataList_RemoveCulledBone(void* item)
             scope.Unlock();
         }
     }
-    etMemContextS_2 = saved.value;
+    etMemContextS = saved.value;
 }
 }   // namespace ns_ExtraDataList_RemoveCulledBone
 
@@ -1262,14 +1262,14 @@ void ExtraDataList::RemoveCulledBonesForParent(BSFixedString const & arParentBon
 
 // @f4 0x1400861c0
 namespace ns_ExtraDataList_SetLight {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -1325,14 +1325,14 @@ ExtraLight* ExtraDataList::SetLight(const REFR_LIGHT& arLightData)
 
 // @f4 0x140086890
 namespace ns_ExtraDataList_SetOwnershipFormID {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -1440,12 +1440,12 @@ public:
     void SetGlobal(TESGlobal* apGlobal);
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
 ExtraGlobal* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t type);
-void ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, uint8_t type);
+void ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, uint8_t type);
 void ExtraDataList_AddExtra(ExtraDataList* list, ExtraGlobal* extra);
 ExtraGlobal* ExtraGlobal_ctor(void* memory, TESGlobal* global);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -1467,11 +1467,11 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 // src: PC_PDB_2019 0x1400869d0
@@ -1494,7 +1494,7 @@ void ExtraDataList::SetGlobal(TESGlobal* apGlobal)
     }
     else
     {
-        ExtraDataList_RemoveExtra_u_char(this, 0x22);
+        ExtraDataList_RemoveExtra_uchar(this, 0x22);
     }
     scope.Leave();
 }
@@ -1515,12 +1515,12 @@ struct ExtraValue
     int32_t value;
 };
 
-extern __declspec(thread) int32_t etMemContextS_2; // current allocation context of this thread
+extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
 
 ExtraValue* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t type);
-void ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, uint8_t type);
+void ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, uint8_t type);
 void ExtraDataList_AddExtra(ExtraDataList* list, ExtraValue* extra);
 ExtraValue* ExtraRank_ctor(void* memory, int32_t value);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -1542,10 +1542,10 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 // Stores the value in the list's type-0x23 record, creating the record when it is missing; -1 removes it.
@@ -1569,7 +1569,7 @@ void ExtraDataList_SetRank(ExtraDataList* list, int32_t value)
     }
     else
     {
-        ExtraDataList_RemoveExtra_u_char(list, 0x23);
+        ExtraDataList_RemoveExtra_uchar(list, 0x23);
     }
     scope.Leave();
 }
@@ -1612,7 +1612,7 @@ struct ExtraCharge
     float fCharge;
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -1637,13 +1637,13 @@ struct AllocationContextScope
 
     void Enter(int32_t aiContext)
     {
-        iPrevious = etMemContextS_2;
-        etMemContextS_2 = aiContext;
+        iPrevious = etMemContextS;
+        etMemContextS = aiContext;
     }
 
     void Leave()
     {
-        etMemContextS_2 = iPrevious;
+        etMemContextS = iPrevious;
     }
 };
 
@@ -1673,9 +1673,9 @@ void ExtraDataList::SetCurrentCharge(float afCharge)
 
 // @f4 0x140087510
 namespace ns_ExtraDataList_SetSound {
-struct TagEntry_14008d350;
+struct LocalTagEntry;
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -1692,16 +1692,16 @@ struct Pair {
 };
 
 // The 0x20-byte entry kept for the tag: its pair sits at 0x18.
-struct TagEntry_140087510 {
+struct TagEntry {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     Pair pair;
 };
 
-TagEntry_140087510* ExtraSound_ctor(void* memory, Pair pair);
-void ExtraDataList_AddExtra(void*,TagEntry_14008d350*);
-void ExtraDataList_RemoveExtra_u_char(void* owner, char tag);
+TagEntry* ExtraSound_ctor(void* memory, Pair pair);
+void ExtraDataList_AddExtra(void*,LocalTagEntry*);
+void ExtraDataList_RemoveExtra_uchar(void* owner, char tag);
 
 // Remembers the thread's allocation context while another one is in force.
 struct AllocationContext {
@@ -1709,11 +1709,11 @@ struct AllocationContext {
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 void ExtraDataList_SetSound(void* owner, const Pair* pair)
@@ -1721,18 +1721,18 @@ void ExtraDataList_SetSound(void* owner, const Pair* pair)
     AllocationContext scope;
     scope.Enter(0x5e);
     if (pair->first != 0xffffffff) {
-        TagEntry_140087510* entry = (TagEntry_140087510*)ExtraDataList_GetExtraData(owner, (char)0x4e);
+        TagEntry* entry = (TagEntry*)ExtraDataList_GetExtraData(owner, (char)0x4e);
         if (entry) {
             entry->pair = *pair;
         } else {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
-            TagEntry_140087510* created = memory ? ExtraSound_ctor(memory, *pair) : 0;
-            ExtraDataList_AddExtra(owner, (TagEntry_14008d350*)created);
+            TagEntry* created = memory ? ExtraSound_ctor(memory, *pair) : 0;
+            ExtraDataList_AddExtra(owner, (LocalTagEntry*)created);
         }
     } else {
-        ExtraDataList_RemoveExtra_u_char(owner, (char)0x4e);
+        ExtraDataList_RemoveExtra_uchar(owner, (char)0x4e);
     }
     scope.Leave();
 }
@@ -1762,12 +1762,12 @@ struct ExtraCreatureMovementSound : ExtraDataHeader
     SoundHandle sound;
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
 ExtraCreatureMovementSound* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t type);
-void ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, uint8_t type);
+void ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, uint8_t type);
 void ExtraDataList_AddExtra(ExtraDataList* list, ExtraCreatureMovementSound* extra);
 ExtraCreatureMovementSound* ExtraCreatureMovementSound_ctor(void* memory, SoundHandle sound);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -1786,13 +1786,13 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -1816,7 +1816,7 @@ void ExtraDataList_SetCreatureMovementSound(ExtraDataList* list, const SoundHand
     }
     else
     {
-        ExtraDataList_RemoveExtra_u_char(list, type);
+        ExtraDataList_RemoveExtra_uchar(list, type);
     }
     scope.Leave();
 }
@@ -1824,9 +1824,9 @@ void ExtraDataList_SetCreatureMovementSound(ExtraDataList* list, const SoundHand
 
 // @f4 0x1400878f0
 namespace ns_ExtraDataList_SetActivateLoopSound {
-struct TagEntry_14008d350;
+struct LocalTagEntry;
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -1843,16 +1843,16 @@ struct Pair {
 };
 
 // The 0x20-byte entry kept for the tag: its pair sits at 0x18.
-struct TagEntry_1400878f0 {
+struct TagEntry {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     Pair pair;
 };
 
-TagEntry_1400878f0* ExtraActivateLoopSound_ctor(void* memory, Pair pair);
-void ExtraDataList_AddExtra(void*,TagEntry_14008d350*);
-void ExtraDataList_RemoveExtra_u_char(void* owner, char tag);
+TagEntry* ExtraActivateLoopSound_ctor(void* memory, Pair pair);
+void ExtraDataList_AddExtra(void*,LocalTagEntry*);
+void ExtraDataList_RemoveExtra_uchar(void* owner, char tag);
 
 // Remembers the thread's allocation context while another one is in force.
 struct AllocationContext {
@@ -1860,11 +1860,11 @@ struct AllocationContext {
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 void ExtraDataList_SetActivateLoopSound(void* owner, const Pair* pair)
@@ -1872,18 +1872,18 @@ void ExtraDataList_SetActivateLoopSound(void* owner, const Pair* pair)
     AllocationContext scope;
     scope.Enter(0x5e);
     if (pair->first != 0xffffffff) {
-        TagEntry_1400878f0* entry = (TagEntry_1400878f0*)ExtraDataList_GetExtraData(owner, (char)0x83);
+        TagEntry* entry = (TagEntry*)ExtraDataList_GetExtraData(owner, (char)0x83);
         if (entry) {
             entry->pair = *pair;
         } else {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
-            TagEntry_1400878f0* created = memory ? ExtraActivateLoopSound_ctor(memory, *pair) : 0;
-            ExtraDataList_AddExtra(owner, (TagEntry_14008d350*)created);
+            TagEntry* created = memory ? ExtraActivateLoopSound_ctor(memory, *pair) : 0;
+            ExtraDataList_AddExtra(owner, (LocalTagEntry*)created);
         }
     } else {
-        ExtraDataList_RemoveExtra_u_char(owner, (char)0x83);
+        ExtraDataList_RemoveExtra_uchar(owner, (char)0x83);
     }
     scope.Leave();
 }
@@ -1891,14 +1891,14 @@ void ExtraDataList_SetActivateLoopSound(void* owner, const Pair* pair)
 
 // @f4 0x1400879d0
 namespace ns_ExtraDataList_SetSeedIndex {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -1925,7 +1925,7 @@ public:
 
 BSExtraData* ExtraSeed_ctor(void* memory, uint8_t value) throw();
 void ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra) throw();
-void ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, uint8_t type) throw();
+void ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, uint8_t type) throw();
 
 void ExtraDataList_SetSeedIndex(ExtraDataList* list, uint8_t value)
 {
@@ -1948,7 +1948,7 @@ void ExtraDataList_SetSeedIndex(ExtraDataList* list, uint8_t value)
     }
     else
     {
-        ExtraDataList_RemoveExtra_u_char(list, 0x30);
+        ExtraDataList_RemoveExtra_uchar(list, 0x30);
     }
 }
 }   // namespace ns_ExtraDataList_SetSeedIndex
@@ -1994,7 +1994,7 @@ public:
     ExtraReferenceHandles() : BSExtraData(0x1c), bothHandles(0) {}
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -2010,13 +2010,13 @@ struct AllocationContext
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -2098,7 +2098,7 @@ public:
     void SetContainerReferenceHandle(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahContRef);
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -2121,13 +2121,13 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -2183,7 +2183,7 @@ void ExtraDataList_SetPackageExtraIndex(void* a, uint32_t v)
 // @f4 0x140088300
 namespace ns_ExtraDataList_SetLevelItemExtra {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
@@ -2194,8 +2194,8 @@ void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, boo
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -2263,11 +2263,11 @@ static inline void* HeapAllocate(size_t size) {
     return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
 }
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextSave {
-    explicit ContextSave(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSave(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
@@ -2290,7 +2290,7 @@ public:
     static void operator delete(void*) {}
 };
 extern void ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra);
-extern void ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, uint8_t type);
+extern void ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, uint8_t type);
 
 void ExtraDataList_SetPersistentCell(ExtraDataList* list, void* owner)
 {
@@ -2304,7 +2304,7 @@ void ExtraDataList_SetPersistentCell(ExtraDataList* list, void* owner)
             existing->owner = owner;
         }
     } else {
-        ExtraDataList_RemoveExtra_u_char(list, 0xb);
+        ExtraDataList_RemoveExtra_uchar(list, 0xb);
     }
     context.Restore();
 }
@@ -2323,7 +2323,7 @@ extern void* ExtraDataList_GetExtraData(void* aList, unsigned char aType);
 // ExtraDataList::AddExtra  // src: PDB 1.10.155
 extern void ExtraDataList_AddExtra(void* aList, void* aExtra);
 // ExtraDataList::RemoveExtra  // src: PDB 1.10.155
-extern void ExtraDataList_RemoveExtra_u_char(void* aList, unsigned char aType);
+extern void ExtraDataList_RemoveExtra_uchar(void* aList, unsigned char aType);
 // ExtraRagDollData::ExtraRagDollData  // src: PDB 1.10.155
 extern void* ExtraRagDollData_ctor(void* aMemory);
 // RagDollData::RagDollData  // src: PDB 1.10.155
@@ -2345,7 +2345,7 @@ struct ExtraRagDollData
 struct Marker
 {
     int saved;
-    Marker() : saved(etMemContextS_2) { etMemContextS_2 = 0x5e; }
+    Marker() : saved(etMemContextS) { etMemContextS = 0x5e; }
 };
 
 // ExtraDataList_SetRagDollDataFromCopy - ExtraDataList::SetRagDollDataFromCopy  // src: PC_PDB_2019 0x140088830
@@ -2380,12 +2380,12 @@ void ExtraDataList_SetRagDollDataFromCopy(void* aList, void* apRagData)
             extra = (ExtraRagDollData*)found;
         }
         RagDollData_Copy(extra->pRagDollData, apRagData);
-        etMemContextS_2 = marker.saved;
+        etMemContextS = marker.saved;
     }
     else
     {
-        ExtraDataList_RemoveExtra_u_char(aList, 0x14);
-        etMemContextS_2 = marker.saved;
+        ExtraDataList_RemoveExtra_uchar(aList, 0x14);
+        etMemContextS = marker.saved;
     }
 }
 }   // namespace ns_ExtraDataList_SetRagDollDataFromCopy
@@ -2420,14 +2420,14 @@ void ExtraDataList_SetPackageExtraActionComplete(void* self, uint8_t value)
 
 // @f4 0x140088ab0
 namespace ns_ExtraDataList_SetDistantDataNormal {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -2490,16 +2490,16 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 extern unsigned tls_index;
 
 // Thread-local marker at .tls + 0x9c0: the extra-data type currently being authored.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // ExtraDataList::GetExtraData  // src: PDB 1.10.155
 extern void* ExtraDataList_GetExtraData(void* aList, unsigned char aType);
 // ExtraDataList::AddExtra  // src: PDB 1.10.155
 extern void ExtraDataList_AddExtra(void* aList, void* aExtra);
 // ExtraDataList::RemoveExtra  // src: PDB 1.10.155
-extern void ExtraDataList_RemoveExtra_u_char(void* aList, unsigned char aType);
+extern void ExtraDataList_RemoveExtra_uchar(void* aList, unsigned char aType);
 // ExtraDistantData::ExtraDistantData  // src: PDB 1.10.155
-extern void* ExtraDistantData_ctor_void(void* aMemory);
+extern void* ExtraDistantData_ctor_ExtraDataObjects(void* aMemory);
 // ExtraDistantData::UpdateFromLand  // src: PDB 1.10.155
 extern void ExtraDistantData_UpdateFromLand(void* aExtra, void* apLand, const void* aCoord);
 // MemoryManager::Allocate  // src: PDB 1.10.155
@@ -2511,7 +2511,7 @@ extern void MemoryManager_UpdateInitState(void* aBuffer, void* aFence);
 struct Marker
 {
     int saved;
-    Marker() : saved(etMemContextS_2) { etMemContextS_2 = 0x5e; }
+    Marker() : saved(etMemContextS) { etMemContextS = 0x5e; }
 };
 
 // ExtraDataList_UpdateDistantData - ExtraDataList::UpdateDistantData  // src: PDB 1.10.155
@@ -2528,7 +2528,7 @@ void ExtraDataList_UpdateDistantData(void* aList, void* apLand, const void* aCoo
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x28, 0, false);
             if (memory)
-                extra = ExtraDistantData_ctor_void(memory);
+                extra = ExtraDistantData_ctor_ExtraDataObjects(memory);
             else
                 extra = nullptr;
             ExtraDataList_AddExtra(aList, extra);
@@ -2537,23 +2537,23 @@ void ExtraDataList_UpdateDistantData(void* aList, void* apLand, const void* aCoo
     }
     else
     {
-        ExtraDataList_RemoveExtra_u_char(aList, 0x13);
+        ExtraDataList_RemoveExtra_uchar(aList, 0x13);
     }
 
-    etMemContextS_2 = marker.saved;
+    etMemContextS = marker.saved;
 }
 }   // namespace ns_ExtraDataList_UpdateDistantData
 
 // @f4 0x140088d60
 namespace ns_ExtraDataList_SetOutfitItemExtra {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -2741,13 +2741,13 @@ BSExtraData* GetFollowerExtraData(const ExtraDataList* list)
 namespace ns_ExtraDataList_RemoveFollowerExtra {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kFollower type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kFollower type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveFollowerExtraData(ExtraDataList* list)
 {
     const unsigned char followerType = 0x1d;
-    return ExtraDataList_RemoveExtra_u_char(list, followerType);
+    return ExtraDataList_RemoveExtra_uchar(list, followerType);
 }
 }   // namespace ns_ExtraDataList_RemoveFollowerExtra
 
@@ -2755,7 +2755,7 @@ bool RemoveFollowerExtraData(ExtraDataList* list)
 namespace ns_ExtraDataList_RemoveFollower {
 // src: PC_PDB_2019 0x1400891d0
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class BSIntrusiveRefCounted {
 public:
@@ -2819,8 +2819,8 @@ public:
 
 struct AutoAllocContext {
     uint32_t prev;
-    explicit AutoAllocContext(uint32_t ctx) : prev(etMemContextS_2) { etMemContextS_2 = ctx; }
-    ~AutoAllocContext() { etMemContextS_2 = prev; }
+    explicit AutoAllocContext(uint32_t ctx) : prev(etMemContextS) { etMemContextS = ctx; }
+    ~AutoAllocContext() { etMemContextS = prev; }
 };
 
 void ExtraDataList::RemoveFollower(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) throw()
@@ -2884,19 +2884,19 @@ namespace ns_ExtraDataList_SetTextData {
 // src: PC_PDB_2019 0x140089300
 // ExtraDataList::SetTextData
 
-extern "C" __declspec(thread) unsigned int etMemContextS_2;
+extern "C" __declspec(thread) unsigned int etMemContextS;
 extern "C" {
     extern char MemoryManager_Instance_cbuffer[];
     extern unsigned int MemoryManager_Instance_uiinitFence;
     extern unsigned int BSFixedStringCS_QEmptyString_local_static_guard;
-    extern char string_2[];
+    extern char str_empty[];
     void atexit_BSFixedStringCS_QEmptyString_empty();
     int atexit(void (*fn)());
     void MemoryManager_UpdateInitState(char* buffer, unsigned int* fence);
     void* MemoryManager_Allocate(void* self, size_t size, unsigned int align, bool debug);
     void* ExtraDataList_GetExtraData(void* self, unsigned char type);
     void* ExtraDataList_AddExtra(void* self, void* extra);
-    void* ExtraTextDisplayData_ctor_BGSMessage_TESQuest_u_int(void* mem, void* msg, void* quest, unsigned int inst);
+    void* ExtraTextDisplayData_ctor_BGSMessage(void* mem, void* msg, void* quest, unsigned int inst);
 }
 
 class BSFixedStringCS {
@@ -2932,8 +2932,8 @@ struct ExtraDataList {
 
 struct AutoAllocContext {
     unsigned int prev;
-    AutoAllocContext() { prev = etMemContextS_2; etMemContextS_2 = 0x5e; }
-    ~AutoAllocContext() { etMemContextS_2 = prev; }
+    AutoAllocContext() { prev = etMemContextS; etMemContextS = 0x5e; }
+    ~AutoAllocContext() { etMemContextS = prev; }
 };
 
 void ExtraDataList::SetTextData(BGSMessage* apDisplayNameText, TESQuest* apOwnerQuest, unsigned int auiOwnerInstance) throw()
@@ -2945,12 +2945,12 @@ void ExtraDataList::SetTextData(BGSMessage* apDisplayNameText, TESQuest* apOwner
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x48, 0, false);
-        void* data = mem ? ExtraTextDisplayData_ctor_BGSMessage_TESQuest_u_int(mem, apDisplayNameText, apOwnerQuest, auiOwnerInstance) : mem;
+        void* data = mem ? ExtraTextDisplayData_ctor_BGSMessage(mem, apDisplayNameText, apOwnerQuest, auiOwnerInstance) : mem;
         ExtraDataList_AddExtra(this, data);
     } else {
         if (!(BSFixedStringCS_QEmptyString_local_static_guard & 1)) {
             BSFixedStringCS_QEmptyString_local_static_guard |= 1;
-            BSFixedStringCS_QEmptyString_empty.BSFixedStringCS::BSFixedStringCS(string_2);
+            BSFixedStringCS_QEmptyString_empty.BSFixedStringCS::BSFixedStringCS(str_empty);
             atexit(atexit_BSFixedStringCS_QEmptyString_empty);
         }
         ExtraTextDisplayData* p = (ExtraTextDisplayData*)existing;
@@ -3053,7 +3053,7 @@ class ExtraDataList
 public:
     BSExtraData* GetByType(uint8_t type) throw();
     void ExtraDataList_AddExtra(BSExtraData* node) throw();
-    void ExtraDataList_RemoveExtra_u_char(uint8_t type) throw();
+    void ExtraDataList_RemoveExtra_uchar(uint8_t type) throw();
 
     void SetModRank(uint32_t value) throw();
 };
@@ -3062,7 +3062,7 @@ void ExtraDataList::SetModRank(uint32_t value) throw()
 {
     if (value == 0xffffffff)
     {
-        ExtraDataList_RemoveExtra_u_char(0xc9);
+        ExtraDataList_RemoveExtra_uchar(0xc9);
         return;
     }
     ExtraModRank* extra = (ExtraModRank*)GetByType(0xc9);
@@ -3153,18 +3153,18 @@ public:
 };
 
 // src: reasoned name for the active thread-local allocation context
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 // src: PC_PDB_2019 0x1400078e0
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(unsigned int context) throw() : previous(etMemContextS_2)
+    explicit AutoMemContext(unsigned int context) throw() : previous(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
-    ~AutoMemContext() throw() { etMemContextS_2 = previous; }
+    ~AutoMemContext() throw() { etMemContextS = previous; }
 
 private:
     unsigned int previous;
@@ -3240,7 +3240,7 @@ protected:
 
 extern "C" BSExtraData* ExtraDataList_AddExtra(ExtraDataList* pList, BSExtraData* apData);
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern char MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock ExtraLargeRefOwnerCells_Lock;
@@ -3257,8 +3257,8 @@ public:
 void ExtraDataList::AddLargeRefOwnerCell(TESObjectCELL* apCell)
 {
     struct Locals { uint32_t saved; } locals;
-    locals.saved = etMemContextS_2;
-    etMemContextS_2 = 0x5e;
+    locals.saved = etMemContextS;
+    etMemContextS = 0x5e;
     if (apCell) {
         BSExtraData* data = (BSExtraData*)GetByType(0xa5);
         if (!data) {
@@ -3274,12 +3274,12 @@ void ExtraDataList::AddLargeRefOwnerCell(TESObjectCELL* apCell)
         AddUnique<TESForm*, BSTArrayHeapAllocator>(((ExtraLargeRefOwnerCells*)data)->cells, cell);
         ExtraLargeRefOwnerCells_Lock.Unlock();
     }
-    etMemContextS_2 = locals.saved;
+    etMemContextS = locals.saved;
 }
 }   // namespace ns_ExtraDataList_AddLargeRefOwnerCell
 
 // @f4 0x140089d30
-namespace ns_ExtraDataList_ApplyKeywordOverrides_BSScrapArray_BGSKeyword {
+namespace ns_ExtraDataList_ApplyKeywordOverrides_BSScrapArray {
 class BGSKeyword;
 template <class T> class BSScrapArray { public: T* pData; unsigned uCount; unsigned uCapacity; };
 class BSReadWriteLock { public: void LockForRead() throw(); void UnlockRead() throw(); };
@@ -3339,7 +3339,7 @@ void ExtraDataList::ApplyKeywordOverrides(BSScrapArray<const BGSKeyword*>& arOut
     if (pKeywords)
         pKeywords->ApplyOverrides(arOutKeywords);
 }
-}   // namespace ns_ExtraDataList_ApplyKeywordOverrides_BSScrapArray_BGSKeyword
+}   // namespace ns_ExtraDataList_ApplyKeywordOverrides_BSScrapArray
 
 // @f4 0x140089f10
 namespace ns_ExtraDataList_GetLegendaryMod {
@@ -3474,10 +3474,10 @@ uint32_t ExtraDataList_GetTransCellCount(Object* self)
 
 // @f4 0x14008a180
 namespace ns_ExtraDataList_SetLockList {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 struct MemoryScope {
-    explicit MemoryScope(uint32_t value) throw() : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~MemoryScope() throw() { etMemContextS_2 = saved; }
+    explicit MemoryScope(uint32_t value) throw() : saved(etMemContextS) { etMemContextS = value; }
+    ~MemoryScope() throw() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -3503,7 +3503,7 @@ struct Owner;
 Child* ExtraDataList_GetExtraData(Owner* self, uint8_t kind) throw();
 Child* ExtraLockList_ctor(void* memory, void* value) throw();
 void ExtraDataList_AddExtra(Owner* self, Child* child) throw();
-void ExtraDataList_RemoveExtra_u_char(Owner* self, uint8_t kind) throw();
+void ExtraDataList_RemoveExtra_uchar(Owner* self, uint8_t kind) throw();
 
 void ExtraDataList_SetLockList(Owner* self, void* value)
 {
@@ -3521,7 +3521,7 @@ void ExtraDataList_SetLockList(Owner* self, void* value)
 			ExtraDataList_AddExtra(self, child);
 		}
 	} else {
-		ExtraDataList_RemoveExtra_u_char(self, 0xa3);
+		ExtraDataList_RemoveExtra_uchar(self, 0xa3);
 	}
 
 }
@@ -3650,13 +3650,13 @@ public:
     void SetFavorite(char acQuickkeyIndex);
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* ExtraFavorite_vftable;
 
 BSExtraData* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t type);
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, uint8_t type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, uint8_t type);
 BSExtraData* ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
@@ -3686,13 +3686,13 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -3705,7 +3705,7 @@ void ExtraDataList::SetFavorite(char acQuickkeyIndex)
     BSExtraData* extra = ExtraDataList_GetExtraData(this, 0x49);
     if (acQuickkeyIndex == -2)
     {
-        ExtraDataList_RemoveExtra_u_char(this, 0x49);
+        ExtraDataList_RemoveExtra_uchar(this, 0x49);
     }
     else if (!extra)
     {
@@ -3748,13 +3748,13 @@ uint8_t ExtraDataList_GetQuickkeyIndex(void* a)
 namespace ns_ExtraDataList_ClearFavorite {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kFavorite type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kFavorite type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveFavoriteExtraData(ExtraDataList* list)
 {
     const unsigned char favoriteType = 0x49;
-    return ExtraDataList_RemoveExtra_u_char(list, favoriteType);
+    return ExtraDataList_RemoveExtra_uchar(list, favoriteType);
 }
 }   // namespace ns_ExtraDataList_ClearFavorite
 
@@ -3774,12 +3774,12 @@ bool ContainsFromAliasExtraData(const ExtraDataList* list)
 
 // @f4 0x14008a750
 namespace ns_ExtraDataList_SetFromAlias {
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct AllocContext
 {
-	AllocContext(int32_t a_context) : saved(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = saved; }
+	AllocContext(int32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = saved; }
 
 	int32_t saved;
 };
@@ -3830,7 +3830,7 @@ class ExtraDataList  // src: RTTI
 public:
 	BSExtraData* GetByType(uint8_t a_type);
 	void ExtraDataList_AddExtra(BSExtraData* a_extra);  // add
-	void ExtraDataList_RemoveExtra_u_char(uint8_t a_type);  // remove by type
+	void ExtraDataList_RemoveExtra_uchar(uint8_t a_type);  // remove by type
 	void SetFromAlias(void* a_alias, uint32_t a_aliasID);
 };
 
@@ -3846,7 +3846,7 @@ void ExtraDataList::SetFromAlias(void* a_alias, uint32_t a_aliasID)
 		extra->alias = a_alias;
 		extra->aliasID = a_aliasID;
 	} else {
-		ExtraDataList_RemoveExtra_u_char(0x95);
+		ExtraDataList_RemoveExtra_uchar(0x95);
 	}
 	context.Restore();
 }
@@ -3854,14 +3854,14 @@ void ExtraDataList::SetFromAlias(void* a_alias, uint32_t a_aliasID)
 
 // @f4 0x14008a850
 namespace ns_ExtraDataList_AddFriendHit {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -3933,13 +3933,13 @@ unsigned int CountRecentFriendHits(const ExtraDataList* list)
 namespace ns_ExtraDataList_RemoveFriendHitsExtra {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kFriendHits type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kFriendHits type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveFriendHitsExtraData(ExtraDataList* list)
 {
     const unsigned char friendHitsType = 0x44;
-    return ExtraDataList_RemoveExtra_u_char(list, friendHitsType);
+    return ExtraDataList_RemoveExtra_uchar(list, friendHitsType);
 }
 }   // namespace ns_ExtraDataList_RemoveFriendHitsExtra
 
@@ -4009,14 +4009,14 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 
 // Thread-local marker at .tls + 0x9c0: the extra-data type currently being authored.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // ExtraDataList::GetExtraData  // src: PDB 1.10.155
 extern void* ExtraDataList_GetExtraData(void* aList, unsigned char aType);
 // ExtraDataList::AddExtra  // src: PDB 1.10.155
 extern void ExtraDataList_AddExtra(void* aList, void* aExtra);
 // ExtraDataList::RemoveExtra  // src: PDB 1.10.155
-extern void ExtraDataList_RemoveExtra_u_char(void* aList, unsigned char aType);
+extern void ExtraDataList_RemoveExtra_uchar(void* aList, unsigned char aType);
 // ExtraRefractionProperty::ExtraRefractionProperty  // src: PDB 1.10.155
 extern void* ExtraRefractionProperty_ctor(void* aMemory, float aRefractionPower);
 // MemoryManager::Allocate  // src: PDB 1.10.155
@@ -4034,7 +4034,7 @@ struct ExtraRefractionProperty
 struct Marker
 {
     int saved;
-    Marker() : saved(etMemContextS_2) { etMemContextS_2 = 0x5e; }
+    Marker() : saved(etMemContextS) { etMemContextS = 0x5e; }
 };
 
 // ExtraDataList_SetRefractionPropertyExtra - ExtraDataList::SetRefractionPropertyExtra  // src: PDB 1.10.155
@@ -4060,10 +4060,10 @@ void ExtraDataList_SetRefractionPropertyExtra(void* aList, bool abFlag, float af
     }
     else
     {
-        ExtraDataList_RemoveExtra_u_char(aList, 0x47);
+        ExtraDataList_RemoveExtra_uchar(aList, 0x47);
     }
 
-    etMemContextS_2 = marker.saved;
+    etMemContextS = marker.saved;
 }
 }   // namespace ns_ExtraDataList_SetRefractionPropertyExtra
 
@@ -5019,7 +5019,7 @@ void BGSLocalizedString_ctor_char(void* string, const char* text);
 int atexit_atonexit(void (*callback)());
 void atexit_BGSLocalizedString_QEmptyString_empty();
 
-extern const char string_2[];
+extern const char str_empty[];
 extern const char* BGSLocalizedString_QEmptyString_empty;
 extern uint32_t BGSLocalizedString_QEmptyString_local_static_guard;
 }
@@ -5038,7 +5038,7 @@ const char* const* GetFormStringOrDefault(void* form)
 
     if ((BGSLocalizedString_QEmptyString_local_static_guard & 1) == 0) {
         BGSLocalizedString_QEmptyString_local_static_guard |= 1;
-        BGSLocalizedString_ctor_char(&BGSLocalizedString_QEmptyString_empty, string_2);
+        BGSLocalizedString_ctor_char(&BGSLocalizedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BGSLocalizedString_QEmptyString_empty);
     }
     return &BGSLocalizedString_QEmptyString_empty;
@@ -5189,7 +5189,7 @@ inline void FreeMemory(void* memory)
     reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->MemoryManager_Deallocate(memory, false);
 }
 
-extern __declspec(thread) int32_t etMemContextS_2; // current allocation context of this thread
+extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
 
 // Remembers the thread's allocation context while another one is active.
 struct AllocationContextScope
@@ -5198,12 +5198,12 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -5726,7 +5726,7 @@ struct Object7
 };
 
 
-void* NiPointer_TESObjectREFR_operator_assign_TESObjectREFR(Object*, void*);
+void* NiPointer_TESObjectREFR_operator_assign_BGSAIWorldLocationPrimitive(Object*, void*);
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, Object*);
 unsigned char ExtraDataList_HasExtra(void*, unsigned char);
 Object4* ExtraDataList_GetExtraData(void*, unsigned char);
@@ -5768,7 +5768,7 @@ void ExtraDataList_GetAttachRef(void* apThis, Object* arspOutRef)
                     void* result8 = result7->vf51();
                     value10 = result8;
                 }
-                NiPointer_TESObjectREFR_operator_assign_TESObjectREFR(arspOutRef, value10);
+                NiPointer_TESObjectREFR_operator_assign_BGSAIWorldLocationPrimitive(arspOutRef, value10);
                 Object7* value14 = (Object7*)&result3->m18;
                 if (arspOutRef->m0 != 0)
                 {
@@ -5886,7 +5886,7 @@ namespace ns_ExtraDataList_RemoveAttachRefChild {
 extern unsigned tls_index;
 
 // Thread-local marker at .tls + 0x9c0: the extra-data type currently being authored.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // ExtraDataList::GetExtraData  // src: PDB 1.10.155
 extern void* ExtraDataList_GetExtraData(void* aList, unsigned char aType);
@@ -5906,7 +5906,7 @@ struct BSPointerHandle_TESObjectREFR : BSUntypedPointerHandle_21_5
 struct Marker
 {
     int saved;
-    Marker() : saved(etMemContextS_2) { etMemContextS_2 = 0x5e; }
+    Marker() : saved(etMemContextS) { etMemContextS = 0x5e; }
 };
 
 // ExtraDataList::RemoveAttachRefChild  // src: PC_PDB_2019 0x14008ca60
@@ -5921,7 +5921,7 @@ void ExtraDataList_RemoveAttachRefChild(void* aThis, BSPointerHandle_TESObjectRE
             BSSimpleList_Remove((char*)extra + 0x60, ahChild, nullptr, nullptr);
     }
 
-    etMemContextS_2 = marker.saved;
+    etMemContextS = marker.saved;
 }
 }   // namespace ns_ExtraDataList_RemoveAttachRefChild
 
@@ -5958,13 +5958,13 @@ void* ExtraDataList_GetDroppedItemList(void* a)
 namespace ns_ExtraDataList_RemoveDroppedItemList {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kDroppedItemList type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kDroppedItemList type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveDroppedItemListExtraData(ExtraDataList* list)
 {
     const unsigned char droppedItemListType = 0x39;
-    return ExtraDataList_RemoveExtra_u_char(list, droppedItemListType);
+    return ExtraDataList_RemoveExtra_uchar(list, droppedItemListType);
 }
 }   // namespace ns_ExtraDataList_RemoveDroppedItemList
 
@@ -5975,7 +5975,7 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 extern unsigned tls_index;
 
 // Thread-local marker at .tls + 0x9c0: the extra-data type currently being authored.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 struct BSUntypedPointerHandle {
     unsigned int iBits;
@@ -6018,9 +6018,9 @@ extern void MemoryManager_UpdateInitState(void* aBuffer, void* aFence);
 struct Marker {
     int saved;
     Marker()
-        : saved(etMemContextS_2)
+        : saved(etMemContextS)
     {
-        etMemContextS_2 = 0x5e;
+        etMemContextS = 0x5e;
     }
 };
 
@@ -6078,7 +6078,7 @@ void ExtraDataList_AddDroppedItem(void* aList, void* apItem)
     }
 
 done:
-    etMemContextS_2 = marker.saved;
+    etMemContextS = marker.saved;
 }
 }   // namespace ns_ExtraDataList_AddDroppedItem
 
@@ -6316,7 +6316,7 @@ void* ExtraDataList_GetWaterType(void* a)
 
 // @f4 0x14008d350
 namespace ns_ExtraDataList_SetWaterType {
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -6336,7 +6336,7 @@ struct TagEntry_14008d350 {
 
 TagEntry_14008d350* ExtraCellWaterType_ctor(void* memory);
 void ExtraDataList_AddExtra(void* owner, TagEntry_14008d350* entry);
-void ExtraDataList_RemoveExtra_u_char(void* owner, char tag);
+void ExtraDataList_RemoveExtra_uchar(void* owner, char tag);
 
 // Remembers the thread's allocation context while another one is in force.
 struct AllocationContext_14008d350 {
@@ -6344,11 +6344,11 @@ struct AllocationContext_14008d350 {
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 void ExtraDataList_SetWaterType(void* owner, void* payload)
@@ -6368,7 +6368,7 @@ void ExtraDataList_SetWaterType(void* owner, void* payload)
             ExtraDataList_AddExtra(owner, created);
         }
     } else {
-        ExtraDataList_RemoveExtra_u_char(owner, 3);
+        ExtraDataList_RemoveExtra_uchar(owner, 3);
     }
     scope.Leave();
 }
@@ -6391,7 +6391,7 @@ void* ExtraDataList_GetDecalGroup(void* a)
 namespace ns_ExtraDataList_AddLocationRefType {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-extern __declspec(thread) uint32_t etMemContextS_2; // allocation context of the current thread
+extern __declspec(thread) uint32_t etMemContextS; // allocation context of the current thread
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 
@@ -6399,10 +6399,10 @@ struct ContextSave
 {
     void Enter(uint32_t context)
     {
-        old = etMemContextS_2;
-        etMemContextS_2 = context;
+        old = etMemContextS;
+        etMemContextS = context;
     }
-    void Restore() { etMemContextS_2 = old; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
@@ -6509,7 +6509,7 @@ struct ExtraLocationRefType : BSExtraData
     BSTArray<BGSLocationRefType*, BSTArrayHeapAllocator> locRefTypes;
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct AllocationContextScope
 {
@@ -6517,18 +6517,18 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
 class ExtraDataList;
-void ExtraDataList_RemoveExtra_BSExtraData_bool(ExtraDataList* list, BSExtraData* extra, bool freeExtra);
+void ExtraDataList_RemoveExtra_BSExtraData(ExtraDataList* list, BSExtraData* extra, bool freeExtra);
 
 class ExtraDataList
 {
@@ -6557,7 +6557,7 @@ void ExtraDataList::RemoveLocationRefType(BGSLocationRefType const* apType)
             extra->locRefTypes.Remove(found, 1);
             if (extra->locRefTypes.GetSize() == 0)
             {
-                ExtraDataList_RemoveExtra_BSExtraData_bool(this, extra, true);
+                ExtraDataList_RemoveExtra_BSExtraData(this, extra, true);
             }
         }
     }
@@ -6583,7 +6583,7 @@ void* ExtraDataList_GetRandomTeleportMarker(void* a)
 namespace ns_ExtraDataList_SetRandomTeleportMarker {
 struct TagEntry_14008d350;
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -6603,7 +6603,7 @@ struct TagEntry_14008d840 {
 
 TagEntry_14008d840* ExtraRandomTeleportMarker_ctor(void* memory);
 void ExtraDataList_AddExtra(void*,TagEntry_14008d350*);
-void ExtraDataList_RemoveExtra_u_char(void* owner, char tag);
+void ExtraDataList_RemoveExtra_uchar(void* owner, char tag);
 
 // Remembers the thread's allocation context while another one is in force.
 struct AllocationContext_14008d840 {
@@ -6611,11 +6611,11 @@ struct AllocationContext_14008d840 {
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 void ExtraDataList_SetRandomTeleportMarker(void* owner, void* payload)
@@ -6635,7 +6635,7 @@ void ExtraDataList_SetRandomTeleportMarker(void* owner, void* payload)
             ExtraDataList_AddExtra(owner, (TagEntry_14008d350*)created);
         }
     } else {
-        ExtraDataList_RemoveExtra_u_char(owner, 0x3a);
+        ExtraDataList_RemoveExtra_uchar(owner, 0x3a);
     }
     scope.Leave();
 }
@@ -6658,7 +6658,7 @@ void* ExtraDataList_GetLeveledItemBase(void* a)
 namespace ns_ExtraDataList_SetLeveledItemBase {
 struct TagEntry_14008d350;
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -6678,7 +6678,7 @@ struct TagEntry_14008d950 {
 
 TagEntry_14008d950* ExtraLeveledItemBase_ctor(void* memory);
 void ExtraDataList_AddExtra(void*,TagEntry_14008d350*);
-void ExtraDataList_RemoveExtra_u_char(void* owner, char tag);
+void ExtraDataList_RemoveExtra_uchar(void* owner, char tag);
 
 // Remembers the thread's allocation context while another one is in force.
 struct AllocationContext_14008d950 {
@@ -6686,11 +6686,11 @@ struct AllocationContext_14008d950 {
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 void ExtraDataList_SetLeveledItemBase(void* owner, void* payload)
@@ -6710,7 +6710,7 @@ void ExtraDataList_SetLeveledItemBase(void* owner, void* payload)
             ExtraDataList_AddExtra(owner, (TagEntry_14008d350*)created);
         }
     } else {
-        ExtraDataList_RemoveExtra_u_char(owner, (char)0x90);
+        ExtraDataList_RemoveExtra_uchar(owner, (char)0x90);
     }
     scope.Leave();
 }
@@ -6720,7 +6720,7 @@ void ExtraDataList_SetLeveledItemBase(void* owner, void* payload)
 namespace ns_ExtraDataList_GetOrCreateMissingIDExtra {
 struct MemoryManager;
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* const ExtraMissingRefIDs_vftable[];
@@ -6744,12 +6744,12 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -6848,7 +6848,7 @@ extern "C" {
     bool   BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* handle, void* out);
     void*  ExtraDataList_GetExtraData(void* self, unsigned char type);
     void*  ExtraDataList_AddExtra(void* self, void* extra);
-    bool   ExtraDataList_RemoveExtra_u_char(void* self, unsigned char type);
+    bool   ExtraDataList_RemoveExtra_uchar(void* self, unsigned char type);
     void   MemoryManager_UpdateInitState(char* buffer, unsigned int* fence);
     void*  MemoryManager_Allocate(char* manager, size_t size, int align, bool init);
     void*  ExtraAshPileRef_ctor(void* extra);
@@ -6906,12 +6906,12 @@ public:
     void SetAshPileRef(BSPointerHandle<TESObjectREFR> ahRef) throw();
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 struct AutoAllocContext {
     unsigned int prev;
-    explicit AutoAllocContext(unsigned int ctx) : prev(etMemContextS_2) { etMemContextS_2 = ctx; }
-    ~AutoAllocContext() { etMemContextS_2 = prev; }
+    explicit AutoAllocContext(unsigned int ctx) : prev(etMemContextS) { etMemContextS = ctx; }
+    ~AutoAllocContext() { etMemContextS = prev; }
 };
 
 static inline void releaseRef(TESObjectREFR* p) throw() {
@@ -6944,7 +6944,7 @@ void ExtraDataList::SetAshPileRef(BSPointerHandle<TESObjectREFR> ahRef) throw() 
         ((ExtraAshPileRef*)extra)->ref = *(unsigned int*)&ahRef;
         releaseRef(refw.p);
     } else {
-        ExtraDataList_RemoveExtra_u_char(this, 0x85);
+        ExtraDataList_RemoveExtra_uchar(this, 0x85);
     }
 }
 }   // namespace ns_ExtraDataList_SetAshPileRef
@@ -7035,12 +7035,12 @@ uint32_t ExtraDataList_GetIsLinkedTo(uint64_t arg1, uint64_t arg2, uint64_t arg3
 
 // @f4 0x14008df50
 namespace ns_ExtraDataList_RemoveLinkedRefChild {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -7184,7 +7184,7 @@ void ExtraDataList::RemoveLinkedRefChild(ObjectRefHandle ahChild, BGSKeyword* ap
 // @f4 0x14008e0d0
 namespace ns_ExtraDataList_SetLinkedRefData {
 // The thread-local allocation tag.  src: reasoned name
-extern "C" __declspec(thread) int32_t etMemContextS_2;
+extern "C" __declspec(thread) int32_t etMemContextS;
 
 // The engine memory manager and its one-time-init state.  src: reasoned name
 extern "C" char MemoryManager_Instance_cbuffer[];
@@ -7217,8 +7217,8 @@ struct TagScope {
 void AttachLinkedReference(void* self, void* source, void* data, bool flag)
 {
     TagScope scope;
-    scope.savedTag = etMemContextS_2;
-    etMemContextS_2 = 0x5e;
+    scope.savedTag = etMemContextS;
+    etMemContextS = 0x5e;
 
     void* object = ExtraDataList_GetExtraData(self, 0x50);
 
@@ -7241,20 +7241,20 @@ void AttachLinkedReference(void* self, void* source, void* data, bool flag)
         ExtraLinkedRef_SetLinkedRef(object, data, NULL, flag);
     }
 
-    etMemContextS_2 = scope.savedTag;
+    etMemContextS = scope.savedTag;
 }
 }   // namespace ns_ExtraDataList_SetLinkedRefData
 
 // @f4 0x14008e1d0
 namespace ns_ExtraDataList_SetLinkedRefsTransient {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -7376,7 +7376,7 @@ struct RefArray
 extern "C" {
     RSSExtraData* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t type) throw();
     void BSTArray_ForEach_lambda_fd7f5e64(void* array, void* functor) throw();
-    uint32_t lambda_64c9473d_operator_call(void* context, void* element) throw();
+    uint32_t ExtraDataList_lambda_64c9473d_operator_call(void* context, void* element) throw();
     void* BaseExtraList_UnlinkExtra(RSSBaseExtraList* list, uint8_t type) throw();
     void BSReadWriteLock_LockForWrite(RSSReadWriteLock* lock) throw();
     void BSReadWriteLock_UnlockWrite(RSSReadWriteLock* lock) throw();
@@ -7427,7 +7427,7 @@ void ExtraDataList::CleanUpLinkedRefs(TESObjectREFR* apOwner, bool abRemoveFromC
             uint8_t* end = refs->last();
             while (begin != end)
             {
-                if (lambda_64c9473d_operator_call(&ctx, begin) != 1)
+                if (ExtraDataList_lambda_64c9473d_operator_call(&ctx, begin) != 1)
                     break;
                 begin += 0x10;
             }
@@ -7445,11 +7445,11 @@ void ExtraDataList::CleanUpLinkedRefs(TESObjectREFR* apOwner, bool abRemoveFromC
 }   // namespace ns_ExtraDataList_CleanUpLinkedRefs
 
 // @f4 0x14008e440
-namespace ns_ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef_ILinkedReferenceFunctor {
+namespace ns_ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef {
 extern "C" void* ExtraDataList_GetExtraData(void* self, uint8_t id);
 extern "C" void BSTArray_ForEach_ForEachLinkedRefChildFunctor(void* p, void* arg);
 
-void ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef_ILinkedReferenceFunctor(void* self, void* arg)
+void ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef(void* self, void* arg)
 {
     void* p = ExtraDataList_GetExtraData(self, 0x51);
     if (p) {
@@ -7457,7 +7457,7 @@ void ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef_ILinkedReferenceFuncto
         BSTArray_ForEach_ForEachLinkedRefChildFunctor((char*)p + 0x18, &copy);
     }
 }
-}   // namespace ns_ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef_ILinkedReferenceFunctor
+}   // namespace ns_ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef
 
 // @f4 0x14008e480
 namespace ns_ExtraDataList_GetLinkedRefChild {
@@ -7542,14 +7542,14 @@ void* ExtraDataList_GetActivateParentList(void* a1)
 
 // @f4 0x14008e820
 namespace ns_ExtraDataList_GetActivateData {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -7760,14 +7760,14 @@ void* ExtraDataList_GetActivateRefChildren(void* list)
 
 // @f4 0x14008f080
 namespace ns_ExtraDataList_AddActivateRefChild {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -7950,7 +7950,7 @@ extern char MemoryManager_Instance_cbuffer[];          // the memory manager's s
 extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
 
 // The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // src: PC_PDB_2019 (MemoryManager)
 class MemoryManager
@@ -7972,8 +7972,8 @@ protected:
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -8111,7 +8111,7 @@ BSExtraData* GetSayToTopicInfoExtraData(const ExtraDataList* list)
 namespace ns_ExtraDataList_GetLevCreaMultiplier {
 extern "C" {
 void* ExtraDataList_GetExtraData(void* owner, uint8_t type);
-float ExtraLevCreaModifier_GetMultiplier_void(void* entry);
+float ExtraLevCreaModifier_GetMultiplier_ExtraDataObjects(void* entry);
 uint32_t ExtraLevCreaModifier_GetAllBelowForce(void* entry);
 }
 
@@ -8122,7 +8122,7 @@ void GetType30EntryValues(void* owner, float* value, uint32_t* data)
     *data = 0;
     void* entry = ExtraDataList_GetExtraData(owner, 0x1e);
     if (entry) {
-        *value = ExtraLevCreaModifier_GetMultiplier_void(entry);
+        *value = ExtraLevCreaModifier_GetMultiplier_ExtraDataObjects(entry);
         *data = ExtraLevCreaModifier_GetAllBelowForce(entry);
     }
 }
@@ -8159,12 +8159,12 @@ struct ExtraLevCreaModifier
     int32_t iModifier;
 };
 
-extern __declspec(thread) int32_t etMemContextS_2; // current allocation context of this thread
+extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
 
 ExtraLevCreaModifier* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t type);   // ExtraDataList::GetByType
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, uint8_t type);                    // ExtraDataList::RemoveExtra
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, uint8_t type);                    // ExtraDataList::RemoveExtra
 void* ExtraDataList_AddExtra(ExtraDataList* list, ExtraLevCreaModifier* extra);    // ExtraDataList::AddExtra
 ExtraLevCreaModifier* ExtraLevCreaModifier_ctor(void* memory);                        // ExtraLevCreaModifier::ExtraLevCreaModifier
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -8186,10 +8186,10 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 enum { LEV_CREA_MODIFIER_NONE = 4 };
@@ -8216,7 +8216,7 @@ void ExtraDataList_SetLevCreaModifier(ExtraDataList* list, int32_t aiVal)
     }
     else
     {
-        ExtraDataList_RemoveExtra_u_char(list, 0x1e);
+        ExtraDataList_RemoveExtra_uchar(list, 0x1e);
     }
     scope.Leave();
 }
@@ -8243,13 +8243,13 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-extern __declspec(thread) uint32_t etMemContextS_2; // the calling thread's current memory context
+extern __declspec(thread) uint32_t etMemContextS; // the calling thread's current memory context
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    MemoryContextScope(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -8291,13 +8291,13 @@ void Owner::ExtraDataList_SetNoRumors(uint8_t value)
 namespace ns_ExtraDataList_ClearRumorsExtra {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kNoRumors type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kNoRumors type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveNoRumorsExtraData(ExtraDataList* list)
 {
     const unsigned char noRumorsType = 0x4d;
-    return ExtraDataList_RemoveExtra_u_char(list, noRumorsType);
+    return ExtraDataList_RemoveExtra_uchar(list, noRumorsType);
 }
 }   // namespace ns_ExtraDataList_ClearRumorsExtra
 
@@ -8350,7 +8350,7 @@ uint32_t ExtraDataList_GetDetachTime(void* a)
 
 // @f4 0x14008f9c0
 namespace ns_ExtraDataList_SetDetachTime {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -8359,8 +8359,8 @@ void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, boo
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -8376,7 +8376,7 @@ struct Table
 {
     Entry* ExtraDataList_GetExtraData(uint8_t key) throw();
     void ExtraDataList_AddExtra(Entry* entry) throw();
-    void ExtraDataList_RemoveExtra_u_char(uint8_t key) throw();
+    void ExtraDataList_RemoveExtra_uchar(uint8_t key) throw();
 
     void ExtraDataList_SetDetachTime(uint32_t value) throw();
 };
@@ -8405,7 +8405,7 @@ void Table::ExtraDataList_SetDetachTime(uint32_t value) throw()
     }
     else
     {
-        ExtraDataList_RemoveExtra_u_char(0xa);
+        ExtraDataList_RemoveExtra_uchar(0xa);
     }
 }
 }   // namespace ns_ExtraDataList_SetDetachTime
@@ -8423,7 +8423,7 @@ void* ExtraDataList_GetSceneExtra(void* a)
 
 // @f4 0x14008fbc0
 namespace ns_ExtraDataList_AddBadPositionExtra {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -8432,8 +8432,8 @@ void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, boo
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -8481,13 +8481,13 @@ void ExtraDataList::AddBadPositionExtra() throw()
 namespace ns_ExtraDataList_RemoveBadPositionExtra {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kBadPosition type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kBadPosition type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveBadPositionExtraData(ExtraDataList* list)
 {
     const unsigned char badPositionType = 0x93;
-    return ExtraDataList_RemoveExtra_u_char(list, badPositionType);
+    return ExtraDataList_RemoveExtra_uchar(list, badPositionType);
 }
 }   // namespace ns_ExtraDataList_RemoveBadPositionExtra
 
@@ -8568,14 +8568,14 @@ bool TryCopyType63Value(void* object, void* output)
 
 // @f4 0x14008fe60
 namespace ns_ExtraDataList_SetSpellEffectLight {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -8671,13 +8671,13 @@ struct ExtraReference
     uint32_t handle;
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern const uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
 ExtraReference* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t type);
-void ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, uint8_t type);
+void ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, uint8_t type);
 void ExtraDataList_AddExtra(ExtraDataList* list, ExtraReference* extra);
 ExtraReference* ExtraSpawnContainer_ctor(void* storage);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -8702,11 +8702,11 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 void ExtraDataList_SetSpawnContainer(ExtraDataList* list, const uint32_t& handle)
@@ -8729,7 +8729,7 @@ void ExtraDataList_SetSpawnContainer(ExtraDataList* list, const uint32_t& handle
     }
     else
     {
-        ExtraDataList_RemoveExtra_u_char(list, recordType);
+        ExtraDataList_RemoveExtra_uchar(list, recordType);
     }
     scope.Leave();
 }
@@ -8813,7 +8813,7 @@ void* ExtraDataList_GetEmittanceSource(void* arg)
 
 // @f4 0x140090600
 namespace ns_ExtraDataList_SetEmittanceSource {
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -8833,7 +8833,7 @@ struct TagEntry {
 
 TagEntry* ExtraEmittanceSource_ctor(void* memory);
 void ExtraDataList_AddExtra(void* owner, TagEntry* entry);
-void ExtraDataList_RemoveExtra_u_char(void* owner, char tag);
+void ExtraDataList_RemoveExtra_uchar(void* owner, char tag);
 
 // Remembers the thread's allocation context while another one is in force.
 struct AllocationContext {
@@ -8841,11 +8841,11 @@ struct AllocationContext {
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 void ExtraDataList_SetEmittanceSource(void* owner, void* payload)
@@ -8865,7 +8865,7 @@ void ExtraDataList_SetEmittanceSource(void* owner, void* payload)
             ExtraDataList_AddExtra(owner, created);
         }
     } else {
-        ExtraDataList_RemoveExtra_u_char(owner, 0x63);
+        ExtraDataList_RemoveExtra_uchar(owner, 0x63);
     }
     scope.Leave();
 }
@@ -8886,7 +8886,7 @@ void* ExtraDataList_GetMultiBoundRef(void* arg)
 
 // @f4 0x140090710
 namespace ns_ExtraDataList_SetMultiBoundRef {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -8923,7 +8923,7 @@ class ExtraDataList
 public:
     BSExtraData* ExtraDataList_GetExtraData(uint8_t type);
     void ExtraDataList_AddExtra(BSExtraData* data);
-    void ExtraDataList_RemoveExtra_u_char(uint8_t type);
+    void ExtraDataList_RemoveExtra_uchar(uint8_t type);
 
     void SetMultiBoundRef(TESObjectREFR* ref);
 };
@@ -8931,8 +8931,8 @@ public:
 // Sets the multibound reference extra data, creating it when missing; a null reference removes it.
 void ExtraDataList::SetMultiBoundRef(TESObjectREFR* ref)
 {
-    SavedContext saved = {etMemContextS_2};
-    etMemContextS_2 = 0x5e;
+    SavedContext saved = {etMemContextS};
+    etMemContextS = 0x5e;
     if (ref)
     {
         ExtraMultiBoundRef* extra = static_cast<ExtraMultiBoundRef*>(ExtraDataList_GetExtraData(0x60));
@@ -8952,9 +8952,9 @@ void ExtraDataList::SetMultiBoundRef(TESObjectREFR* ref)
     }
     else
     {
-        ExtraDataList_RemoveExtra_u_char(0x60);
+        ExtraDataList_RemoveExtra_uchar(0x60);
     }
-    etMemContextS_2 = saved.value;
+    etMemContextS = saved.value;
 }
 }   // namespace ns_ExtraDataList_SetMultiBoundRef
 
@@ -8973,7 +8973,7 @@ void* ExtraDataList_GetMultiBoundData(void* arg)
 
 // @f4 0x140090820
 namespace ns_ExtraDataList_SetMultiBoundData {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -8983,8 +8983,8 @@ void FreeDefaultAlignedAllocation(void* p) throw();
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -9000,7 +9000,7 @@ class ExtraDataList
 public:
     BSExtraData* GetByType(uint8_t type) throw();
     void ExtraDataList_AddExtra(BSExtraData* node) throw();
-    void ExtraDataList_RemoveExtra_u_char(uint8_t key) throw();
+    void ExtraDataList_RemoveExtra_uchar(uint8_t key) throw();
 
     void SetMultiBoundData(void* value) throw();
 };
@@ -9031,7 +9031,7 @@ void ExtraDataList::SetMultiBoundData(void* value) throw()
     }
     else
     {
-        ExtraDataList_RemoveExtra_u_char(0x5f);
+        ExtraDataList_RemoveExtra_uchar(0x5f);
     }
 }
 }   // namespace ns_ExtraDataList_SetMultiBoundData
@@ -9140,12 +9140,12 @@ void* ExtraDataList_GetRoomLinkedPortalRefList(void* arg)
 
 // @f4 0x1400917c0
 namespace ns_ExtraDataList_RemoveRoomLinkedPortalRef {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -9297,8 +9297,8 @@ public:
 extern ExtraRefChain* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t type);
 extern void BSTObjectArenaScrapAllocBase_ctor(ScrapHandleSet* set);
 extern ScrapBTreeNode* BSTObjectArenaScrapAlloc_Allocate(ScrapHandleSet* set, uint32_t bytes);
-extern ObjectRefHandle GetMasterRoomRecurse_ExtraDataList(ExtraDataList* list, ScrapHandleSet* visited);
-extern void BSTBTreePolicy_dtor_ExtraDataList(ScrapHandleSet* set);
+extern ObjectRefHandle GetMasterRoomRecurse(ExtraDataList* list, ScrapHandleSet* visited);
+extern void BSTBTreePolicy_dtor_BSPointerHandle(ScrapHandleSet* set);
 
 // Walks the extra-data 0x77 reference chain with a scrap-allocated visited set
 // and returns the first terminal reference handle, or an empty handle if none.
@@ -9319,8 +9319,8 @@ ObjectRefHandle ExtraDataList::FindTerminalRefHandle() {
             rootNode->keyCount = 0;
             rootNode->firstChild = nullptr;
             visited.root = rootNode;
-            result = GetMasterRoomRecurse_ExtraDataList(this, &visited);
-            BSTBTreePolicy_dtor_ExtraDataList(&visited);
+            result = GetMasterRoomRecurse(this, &visited);
+            BSTBTreePolicy_dtor_BSPointerHandle(&visited);
         }
     }
     return result;
@@ -9503,19 +9503,19 @@ void* ExtraDataList_GetReflectorRefs(void* a)
 
 // @f4 0x140093250
 namespace ns_ExtraDataList_RemoveAllReflectedByRefs {
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct MemoryContextGuard
 {
     int32_t previous;
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -9663,11 +9663,11 @@ struct ExtraDataList {
   void AddExtra(BSExtraData *item);
 };
 extern void BSSimpleList_TESObjectREFR_Remove(WaterLights *, TESObjectREFR *const &, bool, bool);
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  MemoryContext(unsigned n) : previous(etMemContextS_2) { etMemContextS_2 = n; }
-  void restore() { etMemContextS_2 = previous; }
+  MemoryContext(unsigned n) : previous(etMemContextS) { etMemContextS = n; }
+  void restore() { etMemContextS = previous; }
 };
 void ExtraDataList_SetWaterLightRef(ExtraDataList *list, TESObjectREFR *light, bool add) {
   TESObjectREFR *entry = light;
@@ -9736,7 +9736,7 @@ struct BSExtraData {
     WaterRefList refs;
 };
 
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
@@ -9751,8 +9751,8 @@ struct TlsSavedValue {
 void ExtraDataList::RemoveAllLitWaterRefs()
 {
     TlsSavedValue saved;
-    saved.value = etMemContextS_2;
-    etMemContextS_2 = 0x5e;
+    saved.value = etMemContextS;
+    etMemContextS = 0x5e;
 
     BSExtraData* const extra = GetByType(0x81);
     if (extra) {
@@ -9772,7 +9772,7 @@ void ExtraDataList::RemoveAllLitWaterRefs()
             list->m_item = 0;
         }
     }
-    etMemContextS_2 = saved.value;
+    etMemContextS = saved.value;
 }
 }   // namespace ns_ExtraDataList_RemoveAllLitWaterRefs
 
@@ -9800,14 +9800,14 @@ void* ExtraDataList_GetPatrolRefData(void* a)
 
 // @f4 0x140093b90
 namespace ns_ExtraDataList_SetActorPackageData {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -9879,26 +9879,26 @@ void* ExtraDataList_GetActorPackageData(void* a)
 namespace ns_ExtraDataList_RemoveActorPackageData {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kPackageData type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kPackageData type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemovePackageDataExtraData(ExtraDataList* list)
 {
     const unsigned char packageDataType = 0x6c;
-    return ExtraDataList_RemoveExtra_u_char(list, packageDataType);
+    return ExtraDataList_RemoveExtra_uchar(list, packageDataType);
 }
 }   // namespace ns_ExtraDataList_RemoveActorPackageData
 
 // @f4 0x140093f60
 namespace ns_ExtraDataList_SetExtraSayToTopicOnExtra {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -10025,13 +10025,13 @@ struct ExtraSayToTopicInfo {
     void* subtitle;
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
 ExtraSayToTopicInfo* ExtraDataList_GetExtraData(ExtraDataList*, uint8_t);
 void ExtraDataList_AddExtra(ExtraDataList*, ExtraSayToTopicInfo*);
-ExtraSayToTopicInfo* ExtraSayToTopicInfo_ctor_void(void*);
+ExtraSayToTopicInfo* ExtraSayToTopicInfo_ctor_ExtraDataObjects(void*);
 void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
 void* MemoryManager_Allocate(MemoryManager*, size_t, uint32_t, bool);
 
@@ -10048,11 +10048,11 @@ struct AllocationContextScope {
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
-    void Leave() const { etMemContextS_2 = previous; }
+    void Leave() const { etMemContextS = previous; }
 };
 
 void ExtraDataList_SetExtraSayToTopicSoundID(ExtraDataList* list, uint32_t state)
@@ -10062,7 +10062,7 @@ void ExtraDataList_SetExtraSayToTopicSoundID(ExtraDataList* list, uint32_t state
     ExtraSayToTopicInfo* extra = ExtraDataList_GetExtraData(list, 0x71);
     if (!extra) {
         void* memory = AllocateExtra(sizeof(ExtraSayToTopicInfo));
-        ExtraSayToTopicInfo* added = memory ? ExtraSayToTopicInfo_ctor_void(memory) : nullptr;
+        ExtraSayToTopicInfo* added = memory ? ExtraSayToTopicInfo_ctor_ExtraDataObjects(memory) : nullptr;
         ExtraDataList_AddExtra(list, added);
         added->playbackState = state;
     } else {
@@ -10074,7 +10074,7 @@ void ExtraDataList_SetExtraSayToTopicSoundID(ExtraDataList* list, uint32_t state
 
 // @f4 0x1400943f0
 namespace ns_ExtraDataList_GetOrCreateExtraFollowerSwimBreadcrumbs {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 
@@ -10095,8 +10095,8 @@ public:
 };
 
 struct ScopedMemoryContext {
-    ScopedMemoryContext(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() { etMemContextS_2 = saved; }
+    ScopedMemoryContext(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -10131,7 +10131,7 @@ class ExtraDataList;
 class BSExtraData;
 
 BSExtraData* ExtraDataList_GetExtraData(const ExtraDataList* list, unsigned char type);
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 follower record types and the conditional removal call.
 bool RemoveFollowerIfSwimBreadcrumbsPresent(ExtraDataList* list)
@@ -10139,7 +10139,7 @@ bool RemoveFollowerIfSwimBreadcrumbsPresent(ExtraDataList* list)
     const unsigned char swimBreadcrumbsType = 0x87;
     const unsigned char followerType = 0x1d;
     return ExtraDataList_GetExtraData(list, swimBreadcrumbsType)
-        ? ExtraDataList_RemoveExtra_u_char(list, followerType)
+        ? ExtraDataList_RemoveExtra_uchar(list, followerType)
         : false;
 }
 }   // namespace ns_ExtraDataList_RemoveFollowerSwimBreadcrumbs
@@ -10206,13 +10206,13 @@ void ExtraDataList_RemoveScriptedAnimDependentRefr(void* list, void* refr)
 namespace ns_ExtraDataList_RemoveLightPtr {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kLight type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kLight type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveLightExtraData(ExtraDataList* list)
 {
     const unsigned char lightType = 0x29;
-    return ExtraDataList_RemoveExtra_u_char(list, lightType);
+    return ExtraDataList_RemoveExtra_uchar(list, lightType);
 }
 }   // namespace ns_ExtraDataList_RemoveLightPtr
 
@@ -10220,13 +10220,13 @@ bool RemoveLightExtraData(ExtraDataList* list)
 namespace ns_ExtraDataList_RemoveSpellEffectLightPtr {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kMagicLight type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kMagicLight type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveMagicLightExtraData(ExtraDataList* list)
 {
     const unsigned char magicLightType = 0x3f;
-    return ExtraDataList_RemoveExtra_u_char(list, magicLightType);
+    return ExtraDataList_RemoveExtra_uchar(list, magicLightType);
 }
 }   // namespace ns_ExtraDataList_RemoveSpellEffectLightPtr
 
@@ -10234,13 +10234,13 @@ bool RemoveMagicLightExtraData(ExtraDataList* list)
 namespace ns_ExtraDataList_RemoveLockPtr {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kLock type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kLock type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveLockExtraData(ExtraDataList* list)
 {
     const unsigned char lockType = 0x2a;
-    return ExtraDataList_RemoveExtra_u_char(list, lockType);
+    return ExtraDataList_RemoveExtra_uchar(list, lockType);
 }
 }   // namespace ns_ExtraDataList_RemoveLockPtr
 
@@ -10248,13 +10248,13 @@ bool RemoveLockExtraData(ExtraDataList* list)
 namespace ns_ExtraDataList_RemoveTeleportPtr {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kTeleport type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kTeleport type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveTeleportExtraData(ExtraDataList* list)
 {
     const unsigned char teleportType = 0x2b;
-    return ExtraDataList_RemoveExtra_u_char(list, teleportType);
+    return ExtraDataList_RemoveExtra_uchar(list, teleportType);
 }
 }   // namespace ns_ExtraDataList_RemoveTeleportPtr
 
@@ -10262,13 +10262,13 @@ bool RemoveTeleportExtraData(ExtraDataList* list)
 namespace ns_ExtraDataList_RemoveActionPtr {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kAction type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kAction type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveActionExtraData(ExtraDataList* list)
 {
     const unsigned char actionType = 0xd;
-    return ExtraDataList_RemoveExtra_u_char(list, actionType);
+    return ExtraDataList_RemoveExtra_uchar(list, actionType);
 }
 }   // namespace ns_ExtraDataList_RemoveActionPtr
 
@@ -10276,13 +10276,13 @@ bool RemoveActionExtraData(ExtraDataList* list)
 namespace ns_ExtraDataList_RemoveOwnership {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 ownership type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 ownership type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveOwnershipExtraData(ExtraDataList* list)
 {
     const unsigned char ownershipType = 0x21;
-    return ExtraDataList_RemoveExtra_u_char(list, ownershipType);
+    return ExtraDataList_RemoveExtra_uchar(list, ownershipType);
 }
 }   // namespace ns_ExtraDataList_RemoveOwnership
 
@@ -10290,13 +10290,13 @@ bool RemoveOwnershipExtraData(ExtraDataList* list)
 namespace ns_ExtraDataList_RemoveGlobal {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 global type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 global type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveGlobalExtraData(ExtraDataList* list)
 {
     const unsigned char globalType = 0x22;
-    return ExtraDataList_RemoveExtra_u_char(list, globalType);
+    return ExtraDataList_RemoveExtra_uchar(list, globalType);
 }
 }   // namespace ns_ExtraDataList_RemoveGlobal
 
@@ -10304,13 +10304,13 @@ bool RemoveGlobalExtraData(ExtraDataList* list)
 namespace ns_ExtraDataList_RemoveRank {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 rank type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 rank type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveRankExtraData(ExtraDataList* list)
 {
     const unsigned char rankType = 0x23;
-    return ExtraDataList_RemoveExtra_u_char(list, rankType);
+    return ExtraDataList_RemoveExtra_uchar(list, rankType);
 }
 }   // namespace ns_ExtraDataList_RemoveRank
 
@@ -10318,13 +10318,13 @@ bool RemoveRankExtraData(ExtraDataList* list)
 namespace ns_ExtraDataList_RemoveGhost {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kGhost type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kGhost type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveGhostExtraData(ExtraDataList* list)
 {
     const unsigned char ghostType = 0x1f;
-    return ExtraDataList_RemoveExtra_u_char(list, ghostType);
+    return ExtraDataList_RemoveExtra_uchar(list, ghostType);
 }
 }   // namespace ns_ExtraDataList_RemoveGhost
 
@@ -10332,13 +10332,13 @@ bool RemoveGhostExtraData(ExtraDataList* list)
 namespace ns_ExtraDataList_RemoveHealth {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 health type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 health type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveHealthExtraData(ExtraDataList* list)
 {
     const unsigned char healthType = 0x25;
-    return ExtraDataList_RemoveExtra_u_char(list, healthType);
+    return ExtraDataList_RemoveExtra_uchar(list, healthType);
 }
 }   // namespace ns_ExtraDataList_RemoveHealth
 
@@ -10346,13 +10346,13 @@ bool RemoveHealthExtraData(ExtraDataList* list)
 namespace ns_ExtraDataList_RemoveCount {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kCount type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kCount type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveCountExtraData(ExtraDataList* list)
 {
     const unsigned char countType = 0x24;
-    return ExtraDataList_RemoveExtra_u_char(list, countType);
+    return ExtraDataList_RemoveExtra_uchar(list, countType);
 }
 }   // namespace ns_ExtraDataList_RemoveCount
 
@@ -10360,13 +10360,13 @@ bool RemoveCountExtraData(ExtraDataList* list)
 namespace ns_ExtraDataList_RemoveTimeLeft {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kTimeLeft type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kTimeLeft type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveTimeLeftExtraData(ExtraDataList* list)
 {
     const unsigned char timeLeftType = 0x27;
-    return ExtraDataList_RemoveExtra_u_char(list, timeLeftType);
+    return ExtraDataList_RemoveExtra_uchar(list, timeLeftType);
 }
 }   // namespace ns_ExtraDataList_RemoveTimeLeft
 
@@ -10374,13 +10374,13 @@ bool RemoveTimeLeftExtraData(ExtraDataList* list)
 namespace ns_ExtraDataList_RemoveCharge {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kCharge type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kCharge type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveChargeExtraData(ExtraDataList* list)
 {
     const unsigned char chargeType = 0x28;
-    return ExtraDataList_RemoveExtra_u_char(list, chargeType);
+    return ExtraDataList_RemoveExtra_uchar(list, chargeType);
 }
 }   // namespace ns_ExtraDataList_RemoveCharge
 
@@ -10431,7 +10431,7 @@ struct ExtraDataList
     ReadWriteLock lock;
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 CountedExtraData* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t type);
 ExtraData* BaseExtraList_UnlinkExtra(ExtraDataRecords* records, uint8_t type);
@@ -10461,13 +10461,13 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -10498,13 +10498,13 @@ void ExtraDataList_RemovePoison(ExtraDataList* list)
 namespace ns_ExtraDataList_RemovePackageStartLocation {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kPackagesStartLoc type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kPackagesStartLoc type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemovePackagesStartLocExtraData(ExtraDataList* list)
 {
     const unsigned char packagesStartLocType = 0x18;
-    return ExtraDataList_RemoveExtra_u_char(list, packagesStartLocType);
+    return ExtraDataList_RemoveExtra_uchar(list, packagesStartLocType);
 }
 }   // namespace ns_ExtraDataList_RemovePackageStartLocation
 
@@ -10512,13 +10512,13 @@ bool RemovePackagesStartLocExtraData(ExtraDataList* list)
 namespace ns_ExtraDataList_RemoveReferenceHandle {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kReferenceHandle type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kReferenceHandle type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveReferenceHandleExtraData(ExtraDataList* list)
 {
     const unsigned char referenceHandleType = 0x1c;
-    return ExtraDataList_RemoveExtra_u_char(list, referenceHandleType);
+    return ExtraDataList_RemoveExtra_uchar(list, referenceHandleType);
 }
 }   // namespace ns_ExtraDataList_RemoveReferenceHandle
 
@@ -10526,13 +10526,13 @@ bool RemoveReferenceHandleExtraData(ExtraDataList* list)
 namespace ns_ExtraDataList_RemovePackageExtra {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kPackage type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kPackage type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemovePackageExtraData(ExtraDataList* list)
 {
     const unsigned char packageType = 0x19;
-    return ExtraDataList_RemoveExtra_u_char(list, packageType);
+    return ExtraDataList_RemoveExtra_uchar(list, packageType);
 }
 }   // namespace ns_ExtraDataList_RemovePackageExtra
 
@@ -10576,7 +10576,7 @@ struct Owner;
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, void* object, bool aligned);
@@ -10609,10 +10609,10 @@ struct AllocationContextScope {
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 void* ExtraDataList_UnlinkExtra(Owner*, char);
 Crime* AIProcess_GetCrimeReaction(AIProcess* process);
@@ -10685,13 +10685,13 @@ void ExtraDataList_RemovePlayerCrimeListExtra(Object* list, Object2* actor)
 namespace ns_ExtraDataList_RemoveLevelItemExtra {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kLevelItem type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kLevelItem type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveLevelItemExtraData(ExtraDataList* list)
 {
     const unsigned char levelItemType = 0x2e;
-    return ExtraDataList_RemoveExtra_u_char(list, levelItemType);
+    return ExtraDataList_RemoveExtra_uchar(list, levelItemType);
 }
 }   // namespace ns_ExtraDataList_RemoveLevelItemExtra
 
@@ -10699,13 +10699,13 @@ bool RemoveLevelItemExtraData(ExtraDataList* list)
 namespace ns_ExtraDataList_RemoveOutfitItemExtra {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kOutfitItem type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kOutfitItem type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveOutfitItemExtraData(ExtraDataList* list)
 {
     const unsigned char outfitItemType = 0x8e;
-    return ExtraDataList_RemoveExtra_u_char(list, outfitItemType);
+    return ExtraDataList_RemoveExtra_uchar(list, outfitItemType);
 }
 }   // namespace ns_ExtraDataList_RemoveOutfitItemExtra
 
@@ -10713,13 +10713,13 @@ bool RemoveOutfitItemExtraData(ExtraDataList* list)
 namespace ns_ExtraDataList_RemoveExtraRunOncePackageList {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kRunOncePackages type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kRunOncePackages type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveRunOncePackagesExtraData(ExtraDataList* list)
 {
     const unsigned char runOncePackagesType = 0x1b;
-    return ExtraDataList_RemoveExtra_u_char(list, runOncePackagesType);
+    return ExtraDataList_RemoveExtra_uchar(list, runOncePackagesType);
 }
 }   // namespace ns_ExtraDataList_RemoveExtraRunOncePackageList
 
@@ -10727,13 +10727,13 @@ bool RemoveRunOncePackagesExtraData(ExtraDataList* list)
 namespace ns_ExtraDataList_RemoveCannotWearExtra {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kCannotWear type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kCannotWear type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveCannotWearExtraData(ExtraDataList* list)
 {
     const unsigned char cannotWearType = 0x3d;
-    return ExtraDataList_RemoveExtra_u_char(list, cannotWearType);
+    return ExtraDataList_RemoveExtra_uchar(list, cannotWearType);
 }
 }   // namespace ns_ExtraDataList_RemoveCannotWearExtra
 
@@ -10741,13 +10741,13 @@ bool RemoveCannotWearExtraData(ExtraDataList* list)
 namespace ns_ExtraDataList_RemoveLastFinishedSequence {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kLastFinishedSequence type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kLastFinishedSequence type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveLastFinishedSequenceExtraData(ExtraDataList* list)
 {
     const unsigned char lastFinishedSequenceType = 0x40;
-    return ExtraDataList_RemoveExtra_u_char(list, lastFinishedSequenceType);
+    return ExtraDataList_RemoveExtra_uchar(list, lastFinishedSequenceType);
 }
 }   // namespace ns_ExtraDataList_RemoveLastFinishedSequence
 
@@ -10755,13 +10755,13 @@ bool RemoveLastFinishedSequenceExtraData(ExtraDataList* list)
 namespace ns_ExtraDataList_RemoveSayToInfoExtra {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kSayToTopicInfo type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kSayToTopicInfo type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveSayToTopicInfoExtraData(ExtraDataList* list)
 {
     const unsigned char sayToTopicInfoType = 0x71;
-    return ExtraDataList_RemoveExtra_u_char(list, sayToTopicInfoType);
+    return ExtraDataList_RemoveExtra_uchar(list, sayToTopicInfoType);
 }
 }   // namespace ns_ExtraDataList_RemoveSayToInfoExtra
 
@@ -10792,14 +10792,14 @@ void* ExtraDataList_GetRegionList(void* a)
 
 // @f4 0x140095320
 namespace ns_ExtraDataList_SetMusicType {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -10894,12 +10894,12 @@ struct ExtraCellAcousticSpace
     BGSAcousticSpace* acousticSpace;
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
 ExtraCellAcousticSpace* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t type);
-void ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, uint8_t type);
+void ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, uint8_t type);
 void ExtraDataList_AddExtra(ExtraDataList* list, ExtraCellAcousticSpace* extra);
 ExtraCellAcousticSpace* ExtraCellAcousticSpace_ctor(void* storage, BGSAcousticSpace* acousticSpace);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -10920,13 +10920,13 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -10949,7 +10949,7 @@ void ExtraDataList_SetAcousticSpace(ExtraDataList* list, BGSAcousticSpace* acous
     }
     else
     {
-        ExtraDataList_RemoveExtra_u_char(list, 0x7d);
+        ExtraDataList_RemoveExtra_uchar(list, 0x7d);
     }
     scope.Leave();
 }
@@ -10983,14 +10983,14 @@ void* ExtraDataList_GetSkyRegion(void* a)
 
 // @f4 0x140095650
 namespace ns_ExtraDataList_SetImageSpace {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -11069,14 +11069,14 @@ void* ExtraDataList_GetImageSpace(void* self)
 
 // @f4 0x140095760
 namespace ns_ExtraDataList_SetGodRays {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -11105,7 +11105,7 @@ public:
 
 BSExtraData* ExtraCellGodRays_ctor(void* memory, Target* target) throw();
 void ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra) throw();
-void ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, uint8_t type) throw();
+void ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, uint8_t type) throw();
 
 void ExtraDataList_SetGodRays(ExtraDataList* list, Target* target)
 {
@@ -11128,7 +11128,7 @@ void ExtraDataList_SetGodRays(ExtraDataList* list, Target* target)
     }
     else
     {
-        ExtraDataList_RemoveExtra_u_char(list, 0x76);
+        ExtraDataList_RemoveExtra_uchar(list, 0x76);
     }
 }
 }   // namespace ns_ExtraDataList_SetGodRays
@@ -11172,7 +11172,7 @@ struct ExtraModelSwap
 };
 
 extern const ModelSwapVTable ExtraModelSwap_vftable;
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -11187,11 +11187,11 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 inline ExtraModelSwap* AllocateModelSwap()
@@ -11247,13 +11247,13 @@ void* ExtraDataList_GetModelSwap(void* self)
 namespace ns_ExtraDataList_RemoveModelSwap {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kModelSwap type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kModelSwap type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveModelSwapExtraData(ExtraDataList* list)
 {
     const unsigned char modelSwapType = 0x58;
-    return ExtraDataList_RemoveExtra_u_char(list, modelSwapType);
+    return ExtraDataList_RemoveExtra_uchar(list, modelSwapType);
 }
 }   // namespace ns_ExtraDataList_RemoveModelSwap
 
@@ -11276,13 +11276,13 @@ BSExtraData* GetNavmeshPortalExtraData(const ExtraDataList* list)
 namespace ns_ExtraDataList_RemoveNavMeshPortal {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kNavmeshPortal type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kNavmeshPortal type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveNavmeshPortalExtraData(ExtraDataList* list)
 {
     const unsigned char navmeshPortalType = 0x57;
-    return ExtraDataList_RemoveExtra_u_char(list, navmeshPortalType);
+    return ExtraDataList_RemoveExtra_uchar(list, navmeshPortalType);
 }
 }   // namespace ns_ExtraDataList_RemoveNavMeshPortal
 
@@ -11302,7 +11302,7 @@ void* ExtraDataList_GetSavedAnimation(void* self)
 
 // @f4 0x140095be0
 namespace ns_ExtraDataList_RestoreSavedAnimation {
-extern __declspec(thread) int32_t etMemContextS_2; // current allocation context of this thread
+extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
 
 class TESForm;
 class TESObjectREFR;
@@ -11332,7 +11332,7 @@ public:
 class ExtraDataList;
 
 BSExtraData* ExtraDataList_GetExtraData(ExtraDataList* pList, uint8_t ucType);
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* pList, uint8_t ucType);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* pList, uint8_t ucType);
 void BGSLoadGameSubBuffer_LoadAnimation(BGSLoadGameSubBuffer* pBuffer, TESObjectREFR* pRef);
 
 // Swaps the thread's allocation context while the extra list is edited.
@@ -11342,13 +11342,13 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -11370,7 +11370,7 @@ bool ExtraDataList::RestoreSavedAnimation(TESObjectREFR* apRef)
     if (bFound)
     {
         BGSLoadGameSubBuffer_LoadAnimation(&pPreload->kBuffer, apRef);
-        ExtraDataList_RemoveExtra_u_char(this, 0x41);
+        ExtraDataList_RemoveExtra_uchar(this, 0x41);
     }
     scope.Leave();
     return bFound;
@@ -11381,27 +11381,27 @@ bool ExtraDataList::RestoreSavedAnimation(TESObjectREFR* apRef)
 namespace ns_ExtraDataList_RemoveSavedAnimation {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kSavedAnimation type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kSavedAnimation type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveSavedAnimationExtraData(ExtraDataList* list)
 {
     const unsigned char savedAnimationType = 0x41;
-    return ExtraDataList_RemoveExtra_u_char(list, savedAnimationType);
+    return ExtraDataList_RemoveExtra_uchar(list, savedAnimationType);
 }
 }   // namespace ns_ExtraDataList_RemoveSavedAnimation
 
 // @f4 0x140095c90
 namespace ns_ExtraDataList_SetSavedHavokData {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern char string_29;
+extern char str_SetSavedHavokData_is_being_called_when_t;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -11433,7 +11433,7 @@ public:
 };
 
 void ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra) throw();
-void ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, uint8_t type) throw();
+void ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, uint8_t type) throw();
 void SaveGameWarning_char(void* arg) throw();
 void ExtraSavedHavokData_DeleteBuffer(BSExtraData* extra) throw();
 
@@ -11442,14 +11442,14 @@ void ExtraDataList_SetSavedHavokData(ExtraDataList* list, const uint64_t* value)
     ScopedMemoryContext scope(0x5e);
     if (*value == 0)
     {
-        ExtraDataList_RemoveExtra_u_char(list, 0x3c);
+        ExtraDataList_RemoveExtra_uchar(list, 0x3c);
     }
     else
     {
         BSExtraData* extra = list->GetByType(0x3c);
         if (extra)
         {
-            SaveGameWarning_char(&string_29);
+            SaveGameWarning_char(&str_SetSavedHavokData_is_being_called_when_t);
             ExtraSavedHavokData_DeleteBuffer(extra);
         }
         else
@@ -11521,7 +11521,7 @@ struct ExtraDataList
     bool RestoreSavedHavokData(Form* form);
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 FormBufferRecord* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t type);
 void BGSLoadGameSubBuffer_LoadHavokData(FormBuffer* buffer, Form* form);
@@ -11565,10 +11565,10 @@ struct AllocationContext
     int32_t previous;
     void Enter(int32_t tag)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = tag;
+        previous = etMemContextS;
+        etMemContextS = tag;
     }
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 bool ExtraDataList::RestoreSavedHavokData(Form* form)
@@ -11595,13 +11595,13 @@ bool ExtraDataList::RestoreSavedHavokData(Form* form)
 namespace ns_ExtraDataList_RemoveSavedHavokData {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kSavedHavokData type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kSavedHavokData type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveSavedHavokDataExtraData(ExtraDataList* list)
 {
     const unsigned char savedHavokDataType = 0x3c;
-    return ExtraDataList_RemoveExtra_u_char(list, savedHavokDataType);
+    return ExtraDataList_RemoveExtra_uchar(list, savedHavokDataType);
 }
 }   // namespace ns_ExtraDataList_RemoveSavedHavokData
 
@@ -11622,7 +11622,7 @@ extern "C" void* ExtraCanTalkToPlayer_ctor_bool(void* aMemory, unsigned char aVa
 extern "C" void ExtraDataList_AddExtra(void* aTarget, void* aValue);
 
 // The per-thread flag at .tls offset 0x9c0.  src: reasoned name
-extern "C" __declspec(thread) unsigned int etMemContextS_2;
+extern "C" __declspec(thread) unsigned int etMemContextS;
 
 // The looked-up object.
 // src: reasoned name
@@ -11644,8 +11644,8 @@ struct TlsState
 void ExtraDataList_SetTalkToPlayer(void* self, unsigned char aValue)
 {
     TlsState state;
-    state.m_saved = etMemContextS_2;
-    etMemContextS_2 = 0x5E;
+    state.m_saved = etMemContextS;
+    etMemContextS = 0x5E;
 
     FoundObject* found = (FoundObject*)ExtraDataList_GetExtraData(self, 0x54);
     if (found)
@@ -11663,7 +11663,7 @@ void ExtraDataList_SetTalkToPlayer(void* self, unsigned char aValue)
         ExtraDataList_AddExtra(self, memory);
     }
 
-    etMemContextS_2 = state.m_saved;
+    etMemContextS = state.m_saved;
 }
 }   // namespace ns_ExtraDataList_SetTalkToPlayer
 
@@ -11686,13 +11686,13 @@ BSExtraData* GetTalkToPlayerExtraData(const ExtraDataList* list)
 namespace ns_ExtraDataList_RemoveTalkToPlayer {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kTalkToPlayer type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kTalkToPlayer type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveTalkToPlayerExtraData(ExtraDataList* list)
 {
     const unsigned char talkToPlayerType = 0x54;
-    return ExtraDataList_RemoveExtra_u_char(list, talkToPlayerType);
+    return ExtraDataList_RemoveExtra_uchar(list, talkToPlayerType);
 }
 }   // namespace ns_ExtraDataList_RemoveTalkToPlayer
 
@@ -11700,13 +11700,13 @@ bool RemoveTalkToPlayerExtraData(ExtraDataList* list)
 namespace ns_ExtraDataList_RemoveEditorID {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kEditorID type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kEditorID type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveEditorIDExtraData(ExtraDataList* list)
 {
     const unsigned char editorIDType = 0x6;
-    return ExtraDataList_RemoveExtra_u_char(list, editorIDType);
+    return ExtraDataList_RemoveExtra_uchar(list, editorIDType);
 }
 }   // namespace ns_ExtraDataList_RemoveEditorID
 
@@ -11720,7 +11720,7 @@ struct BSFixedString
 {
     BSFixedString* BSFixedString_ctor_char(const char* text);
     void BSFixedString_dtor();
-    BSFixedString* BSFixedString_operator_assign_BSFixedString_2(const BSFixedString& other);
+    BSFixedString* BSFixedString_operator_assign_2(const BSFixedString& other);
 
     const char* data;
 };
@@ -11745,12 +11745,12 @@ struct ExtraEditorID : BSExtraData
     BSFixedString editorID;
 };
 
-extern __declspec(thread) int32_t etMemContextS_2; // current allocation context of this thread
+extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
 
 ExtraEditorID* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t type);
-void ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, uint8_t type);
+void ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, uint8_t type);
 void ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
@@ -11779,10 +11779,10 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 // Stores the editor identifier in the list's type-6 record, creating the record when missing; a null name removes it.
@@ -11796,7 +11796,7 @@ void ExtraDataList_SetEditorID(ExtraDataList* list, const char* name)
         if (extra)
         {
             BSFixedString newID;
-            extra->editorID.BSFixedString_operator_assign_BSFixedString_2(*newID.BSFixedString_ctor_char(name));
+            extra->editorID.BSFixedString_operator_assign_2(*newID.BSFixedString_ctor_char(name));
             newID.BSFixedString_dtor();
         }
         else
@@ -11808,7 +11808,7 @@ void ExtraDataList_SetEditorID(ExtraDataList* list, const char* name)
     }
     else
     {
-        ExtraDataList_RemoveExtra_u_char(list, 6);
+        ExtraDataList_RemoveExtra_uchar(list, 6);
     }
     scope.Leave();
 }
@@ -11888,7 +11888,7 @@ void* ExtraDataList_GetStartingLocationPtr()
 
 // @f4 0x140096250
 namespace ns_ExtraDataList_SetStartingWorldOrCell {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 
@@ -11896,7 +11896,7 @@ class TESForm;
 struct BSExtraData;
 class ExtraStartingWorldOrCell;
 
-extern bool ExtraDataList_RemoveExtra_u_char(void* list, uint8_t type) throw();
+extern bool ExtraDataList_RemoveExtra_uchar(void* list, uint8_t type) throw();
 extern BSExtraData* ExtraDataList_GetExtraData(void* list, uint8_t type) throw();
 extern BSExtraData* ExtraDataList_AddExtra(void* list, BSExtraData* extra) throw();
 extern void MemoryManager_UpdateInitState(void* pool, int* initFlag) throw();
@@ -11904,8 +11904,8 @@ extern void* MemoryManager_Allocate(void* pool, size_t size, uint32_t alignment,
 extern ExtraStartingWorldOrCell* ExtraStartingWorldOrCell_ctor(ExtraStartingWorldOrCell* extra) throw();
 
 struct ScopedMemoryContext {
-    ScopedMemoryContext(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() { etMemContextS_2 = saved; }
+    ScopedMemoryContext(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -11931,7 +11931,7 @@ void ExtraDataList::SetStartingWorldOrCell(TESForm* apWorldOrCell)
     ScopedMemoryContext context(0x5e);
 
     if (!apWorldOrCell) {
-        ExtraDataList_RemoveExtra_u_char(this, 0x48);
+        ExtraDataList_RemoveExtra_uchar(this, 0x48);
         return;
     }
 
@@ -12039,7 +12039,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" void* ExtraDataList_AddExtra(void*, void*);
 extern "C" Object* ExtraDataList_GetExtraData(void*, unsigned char);
 extern "C" Object3* BaseExtraList_UnlinkExtra(void*, int);
-extern "C" void* ExtraAction_ctor_u_char(void*, unsigned char);
+extern "C" void* ExtraAction_ctor_uchar(void*, unsigned char);
 extern "C" void* MemoryManager_Allocate(void*, int, int, int);
 extern "C" void* MemoryManager_UpdateInitState(void*, void*);
 extern "C" void* BSReadWriteLock_LockForWrite(void*);
@@ -12102,7 +12102,7 @@ void ExtraDataList_ToggleAction(ExtraDataList* apThis, int aeType)
         {
             goto L_12d;
         }
-        result7 = ExtraAction_ctor_u_char(result6, 0);
+        result7 = ExtraAction_ctor_uchar(result6, 0);
         value15 = result7;
     }
     else
@@ -12117,7 +12117,7 @@ void ExtraDataList_ToggleAction(ExtraDataList* apThis, int aeType)
         {
             unsigned char value13 = (unsigned char)aeType;
             value13 = (unsigned char)(value13 | 1);
-            result10 = ExtraAction_ctor_u_char(result9, value13);
+            result10 = ExtraAction_ctor_uchar(result9, value13);
             value14 = result10;
         }
         else
@@ -12174,7 +12174,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 
 // Thread-local marker at .tls + 0x9c0: the extra-data type currently being authored.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // ExtraDataList::GetExtraData  // src: PDB 1.10.155
 extern ExtraObjectHealth* ExtraDataList_GetExtraData(void* aList, unsigned char aType);
@@ -12190,7 +12190,7 @@ extern void MemoryManager_UpdateInitState(void* aBuffer, void* aFence);
 struct Marker
 {
     int saved;
-    Marker() : saved(etMemContextS_2) { etMemContextS_2 = 0x5e; }
+    Marker() : saved(etMemContextS) { etMemContextS = 0x5e; }
 };
 
 // ExtraDataList_SetObjectHealth - ExtraDataList::SetObjectHealth  // src: PC_PDB_2019 0x140096b20
@@ -12224,7 +12224,7 @@ void ExtraDataList_SetObjectHealth(void* aList, float afHealth)
         ExtraDataList_AddExtra(aList, extra);
     }
 
-    etMemContextS_2 = marker.saved;
+    etMemContextS = marker.saved;
 }
 }   // namespace ns_ExtraDataList_SetObjectHealth
 
@@ -12232,19 +12232,19 @@ void ExtraDataList_SetObjectHealth(void* aList, float afHealth)
 namespace ns_ExtraDataList_RemoveObjectHealth {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kObjectHealth type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kObjectHealth type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveObjectHealthExtraData(ExtraDataList* list)
 {
     const unsigned char objectHealthType = 0x55;
-    return ExtraDataList_RemoveExtra_u_char(list, objectHealthType);
+    return ExtraDataList_RemoveExtra_uchar(list, objectHealthType);
 }
 }   // namespace ns_ExtraDataList_RemoveObjectHealth
 
 // @f4 0x140096cc0
 namespace ns_ExtraDataList_AddFactionChangesExtra_ExtraFactionChanges {
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -12254,13 +12254,13 @@ struct MemoryContext
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -12312,7 +12312,7 @@ public:
 
 class ExtraDataList;
 BSExtraData* ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra);
-ExtraFactionChanges* ExtraFactionChanges_ctor_ExtraFactionChanges(void* memory, const ExtraFactionChanges& other);
+ExtraFactionChanges* ExtraFactionChanges_ctor_ExtraDataObjects_2(void* memory, const ExtraFactionChanges& other);
 
 class ExtraDataList
 {
@@ -12331,7 +12331,7 @@ void ExtraDataList::AddFactionChangesExtra(const ExtraFactionChanges& arCopyFrom
     if (!existing)
     {
         void* memory = AllocateExtra(sizeof(ExtraFactionChanges));
-        ExtraDataList_AddExtra(this, memory ? ExtraFactionChanges_ctor_ExtraFactionChanges(memory, arCopyFrom) : nullptr);
+        ExtraDataList_AddExtra(this, memory ? ExtraFactionChanges_ctor_ExtraDataObjects_2(memory, arCopyFrom) : nullptr);
     }
     else
     {
@@ -12362,13 +12362,13 @@ BSExtraData* GetFactionChangesExtraData(const ExtraDataList* list)
 namespace ns_ExtraDataList_RemoveFactionChangesExtra {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kFactionChanges type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kFactionChanges type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveFactionChangesExtraData(ExtraDataList* list)
 {
     const unsigned char factionChangesType = 0x5b;
-    return ExtraDataList_RemoveExtra_u_char(list, factionChangesType);
+    return ExtraDataList_RemoveExtra_uchar(list, factionChangesType);
 }
 }   // namespace ns_ExtraDataList_RemoveFactionChangesExtra
 
@@ -12532,13 +12532,13 @@ BSExtraData* GetDismemberedLimbsExtraData(const ExtraDataList* list)
 namespace ns_ExtraDataList_RemoveDismembermentExtra {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kDismemberedLimbs type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kDismemberedLimbs type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveDismemberedLimbsExtraData(ExtraDataList* list)
 {
     const unsigned char dismemberedLimbsType = 0x5c;
-    return ExtraDataList_RemoveExtra_u_char(list, dismemberedLimbsType);
+    return ExtraDataList_RemoveExtra_uchar(list, dismemberedLimbsType);
 }
 }   // namespace ns_ExtraDataList_RemoveDismembermentExtra
 
@@ -12583,14 +12583,14 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 
 // Thread-local marker at .tls + 0x9c0: the extra-data type currently being authored.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // ExtraDataList::GetExtraData  // src: PDB 1.10.155
 extern ExtraCombatStyle* ExtraDataList_GetExtraData(void* aList, unsigned char aType);
 // ExtraDataList::AddExtra  // src: PDB 1.10.155
 extern void ExtraDataList_AddExtra(void* aList, ExtraCombatStyle* aExtra);
 // ExtraDataList::RemoveExtra  // src: PDB 1.10.155
-extern void ExtraDataList_RemoveExtra_u_char(void* aList, unsigned char aType);
+extern void ExtraDataList_RemoveExtra_uchar(void* aList, unsigned char aType);
 // MemoryManager::Allocate  // src: PDB 1.10.155
 extern void* MemoryManager_Allocate(void* aPool, unsigned aSize, unsigned aAlign, bool aClear);
 // MemoryManager::UpdateInitState  // src: PDB 1.10.155
@@ -12601,7 +12601,7 @@ extern void MemoryManager_UpdateInitState(void* aBuffer, void* aFence);
 struct Marker
 {
     int saved;
-    Marker() : saved(etMemContextS_2) { etMemContextS_2 = 0x5e; }
+    Marker() : saved(etMemContextS) { etMemContextS = 0x5e; }
 };
 
 // ExtraDataList_SetCombatStyle - ExtraDataList::SetCombatStyle  // src: PDB 1.10.155
@@ -12611,7 +12611,7 @@ void ExtraDataList_SetCombatStyle(void* aList, void* apCombatStyle)
 
     if (apCombatStyle == nullptr)
     {
-        ExtraDataList_RemoveExtra_u_char(aList, 0x65);
+        ExtraDataList_RemoveExtra_uchar(aList, 0x65);
     }
     else
     {
@@ -12642,7 +12642,7 @@ void ExtraDataList_SetCombatStyle(void* aList, void* apCombatStyle)
         }
     }
 
-    etMemContextS_2 = marker.saved;
+    etMemContextS = marker.saved;
 }
 }   // namespace ns_ExtraDataList_SetCombatStyle
 
@@ -12750,7 +12750,7 @@ extern char MemoryManager_Instance_cbuffer[];          // the memory manager's s
 extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
 
 // The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // src: PC_PDB_2019 (MemoryManager)
 class MemoryManager
@@ -12772,8 +12772,8 @@ protected:
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -12944,7 +12944,7 @@ uint32_t* GetTypeA4ValueOrDefault(void* owner, uint32_t* result)
 namespace ns_ExtraDataList_SetForcedTarget {
 struct TagEntry;
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -12954,7 +12954,7 @@ void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bo
 
 struct TaggedRecord;
 TaggedRecord* ExtraDataList_GetExtraData(void* owner, char tag);
-void ExtraDataList_RemoveExtra_u_char(void* owner, char tag);
+void ExtraDataList_RemoveExtra_uchar(void* owner, char tag);
 
 // src: RTTI
 class BSExtraData {
@@ -12995,11 +12995,11 @@ struct AllocationContext {
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 // src: PC_PDB_2019 0x140098000
@@ -13008,7 +13008,7 @@ void ExtraDataList_SetForcedTarget(void* owner, const TargetHandle& ahRef)
     AllocationContext scope;
     scope.Enter(0x5e);
     if (ahRef.value == BSUntypedPointerHandle_21_5_hNull) {
-        ExtraDataList_RemoveExtra_u_char(owner, (char)0x9d);
+        ExtraDataList_RemoveExtra_uchar(owner, (char)0x9d);
     } else {
         ExtraForcedTarget* extra = (ExtraForcedTarget*)ExtraDataList_GetExtraData(owner, (char)0x9d);
         if (!extra) {
@@ -13047,7 +13047,7 @@ namespace ns_ExtraDataList_AddAttachedArrow3D {
 // kind 0x98, creating and adding a new one when it is missing, then passes
 // the key and value on to that entry.
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t iMaxAttachedArrows_uValue_str;
@@ -13068,8 +13068,8 @@ struct Owner_ExtraDataList_AddAttachedArrow3D
 
 struct ContextSave_ExtraDataList_AddAttachedArrow3D
 {
-    explicit ContextSave_ExtraDataList_AddAttachedArrow3D(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSave_ExtraDataList_AddAttachedArrow3D(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
@@ -13129,13 +13129,13 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-extern __declspec(thread) uint32_t etMemContextS_2; // the calling thread's current memory context
+extern __declspec(thread) uint32_t etMemContextS; // the calling thread's current memory context
 
 // Switches the thread's memory context for the scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    MemoryContextScope(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -13321,7 +13321,7 @@ struct Object3
 };
 
 extern __declspec(thread) unsigned int BGSSaveLoadGame_iThreadSpecificFlags;
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 Object* ExtraDataList_GetExtraData(void*, unsigned char);
 Object3* BaseExtraList_UnlinkExtra(void*, int);
 void* ExtraAliasInstanceArray_RemoveAlias(Object*, void*);
@@ -13330,8 +13330,8 @@ void* BSReadWriteLock_UnlockWrite(void*);
 
 void ExtraDataList_RemoveAliasFromExtraInstanceArray(ExtraDataList* apThis, void* apAlias)
 {
-    int value = etMemContextS_2;
-    etMemContextS_2 = 0x5e;
+    int value = etMemContextS;
+    etMemContextS = 0x5e;
     Object* result = (Object*)(ExtraDataList_GetExtraData(apThis, 0x88));
     void* value10 = apAlias;
     if (result != 0)
@@ -13359,7 +13359,7 @@ void ExtraDataList_RemoveAliasFromExtraInstanceArray(ExtraDataList* apThis, void
         }
         value10 = value9;
     }
-    etMemContextS_2 = value;
+    etMemContextS = value;
 }
 }   // namespace ns_ExtraDataList_RemoveAliasFromExtraInstanceArray
 
@@ -13663,14 +13663,14 @@ bool ContainsPromotedRefEntry(const ExtraDataList* list, const void* entry)
 
 // @f4 0x140098ec0
 namespace ns_ExtraDataList_SetEnchantmentData {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -13804,14 +13804,14 @@ const char* GetFormNameOrDefault(void* form)
 
 // @f4 0x1400990b0
 namespace ns_ExtraDataList_SetWaterEnvMap {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -13843,7 +13843,7 @@ public:
 
 NameExtra* ExtraCellWaterEnvMap_ctor(void* memory) throw();
 void ExtraDataList_AddExtra(ExtraDataList* list, NameExtra* extra) throw();
-void ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, uint8_t type) throw();
+void ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, uint8_t type) throw();
 
 void ExtraDataList_SetWaterEnvMap(ExtraDataList* list, const char* name)
 {
@@ -13863,7 +13863,7 @@ void ExtraDataList_SetWaterEnvMap(ExtraDataList* list, const char* name)
     }
     else
     {
-        ExtraDataList_RemoveExtra_u_char(list, 0xa6);
+        ExtraDataList_RemoveExtra_uchar(list, 0xa6);
     }
 }
 }   // namespace ns_ExtraDataList_SetWaterEnvMap
@@ -13906,13 +13906,13 @@ bool ExtraDataList_GetGIDBuffer(const ExtraDataList* list, SourceObject*& source
 namespace ns_ExtraDataList_FreeGIDBuffer {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kGIDBuffer type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kGIDBuffer type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemoveGIDBufferExtraData(ExtraDataList* list)
 {
     const unsigned char gIDBufferType = 0xb2;
-    return ExtraDataList_RemoveExtra_u_char(list, gIDBufferType);
+    return ExtraDataList_RemoveExtra_uchar(list, gIDBufferType);
 }
 }   // namespace ns_ExtraDataList_FreeGIDBuffer
 
@@ -14050,7 +14050,7 @@ public:
     BSExtraData* GetByType(uint8_t type) throw();
 };
 
-void BSTArray_Add_ExtraDataList(void* dst, Value* src) throw();
+void BSTArray_Add_RefrInteraction(void* dst, Value* src) throw();
 BSExtraData* ExtraInteraction_ctor(void* memory, Value* src) throw();
 void ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra) throw();
 
@@ -14062,7 +14062,7 @@ void ExtraDataList_AddInteraction(ExtraDataList* list, Value* value)
         BSExtraData* extra = list->GetByType(0xa9);
         if (extra)
         {
-            BSTArray_Add_ExtraDataList(extra->value, value);
+            BSTArray_Add_RefrInteraction(extra->value, value);
         }
         else
         {
@@ -14078,7 +14078,7 @@ void ExtraDataList_AddInteraction(ExtraDataList* list, Value* value)
 
 // @f4 0x140099a60
 namespace ns_ExtraDataList_CreatePowerArmorExtraData {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 struct ObjectRefHandle
@@ -14092,8 +14092,8 @@ extern const ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;      // the null
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -14158,13 +14158,13 @@ void ExtraDataList_CreatePowerArmorExtraData(ExtraDataList* list)
 namespace ns_ExtraDataList_DestroyPowerArmorExtraData {
 class ExtraDataList;
 
-bool ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, unsigned char type);
+bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
-// src: CommonLibF4 kPowerArmor type and the extra-data removal (ExtraDataList_RemoveExtra_u_char takes the write lock and unlinks the record).
+// src: CommonLibF4 kPowerArmor type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
 bool RemovePowerArmorExtraData(ExtraDataList* list)
 {
     const unsigned char powerArmorType = 0xbb;
-    return ExtraDataList_RemoveExtra_u_char(list, powerArmorType);
+    return ExtraDataList_RemoveExtra_uchar(list, powerArmorType);
 }
 }   // namespace ns_ExtraDataList_DestroyPowerArmorExtraData
 
@@ -14320,14 +14320,14 @@ void ExtraDataList_SetCanExitPowerArmor(void* a, uint8_t v)
 
 // @f4 0x140099d50
 namespace ns_ExtraDataList_SetWater {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };

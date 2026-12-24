@@ -8,7 +8,7 @@
 #include <xmmintrin.h>
 
 // @f4 0x140c02dc0
-namespace ns_lambda_ab131299_operator_call {
+namespace ns_Workshop_CaravanMenu_lambda_ab131299_operator_call {
 class TESWorldSpace {
 public:
     TESWorldSpace* GetParentWorldSimple() const;
@@ -148,10 +148,10 @@ bool lambda_ab131299b07137ee5991641e2f4c3c34::operator()(WorkshopPtr OwnedWorksh
         (CompareWorkshop.ptr->data.Location - OwnedWorkshop.ptr->data.Location).Length() < fPotentialVassalDistance_uValue_str;
 }
 
-}   // namespace ns_lambda_ab131299_operator_call
+}   // namespace ns_Workshop_CaravanMenu_lambda_ab131299_operator_call
 
 // @f4 0x140c03060
-namespace ns_lambda_cee154a6_operator_call {
+namespace ns_Workshop_CaravanMenu_lambda_cee154a6_operator_call {
 class TESWorldSpace {
 public:
     TESWorldSpace* GetParentWorldSimple() const;
@@ -290,4 +290,4 @@ bool lambda_cee154a69a2c89ef8887db0d52f61c00::operator()(WorkshopPtr OwnedWorksh
          GetWorkshopOwnership(CompareWorkshop.ptr) != 0.0f)) &&
         (CompareWorkshop.ptr->data.Location - OwnedWorkshop.ptr->data.Location).Length() < fPotentialVassalDistance_uValue_str;
 }
-}   // namespace ns_lambda_cee154a6_operator_call
+}   // namespace ns_Workshop_CaravanMenu_lambda_cee154a6_operator_call

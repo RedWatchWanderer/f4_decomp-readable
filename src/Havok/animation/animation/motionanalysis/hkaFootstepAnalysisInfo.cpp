@@ -166,7 +166,7 @@ hkaFootstepAnalysisInfoContainer::~hkaFootstepAnalysisInfoContainer() throw()
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x141fa0ab0
-namespace ns_hkArray_float_hkContainerHeapAllocator_ctor_int_float {
+namespace ns_hkArray_float_hkContainerHeapAllocator_ctor_hkaFootstepAnalysisInfo {
 class hkPlacementNewArg;
 inline void* operator new(size_t, hkPlacementNewArg* p) throw() { return p; }
 inline void operator delete(void*, hkPlacementNewArg*) throw() {}
@@ -260,7 +260,7 @@ public:
 };
 
 template hkArray<float, hkContainerHeapAllocator>::hkArray(int n, const float& t);
-}   // namespace ns_hkArray_float_hkContainerHeapAllocator_ctor_int_float
+}   // namespace ns_hkArray_float_hkContainerHeapAllocator_ctor_hkaFootstepAnalysisInfo
 
 // @f4 0x141fa0c80
 namespace ns_hkaFootstepAnalysisInfo_operator_new {
@@ -472,7 +472,7 @@ template class hkArrayBase<hkRefPtr<hkaFootstepAnalysisInfo>>;
 }   // namespace ns_hkArrayBase_hkRefPtr_hkaFootstepAnalysisInfo_pushBack
 
 // @f4 0x141fa0e30
-namespace ns_hkArray_pushBack_hkRefPtr_hkaFootstepAnalysisInfo {
+namespace ns_hkArray_pushBack_hkaFootstepAnalysisInfo {
 // src: PC_PDB_2019 0x141fa0e30
 class hkReferencedObject
 {
@@ -571,4 +571,4 @@ void hkArray<T, A>::pushBack(const T& t)
 }
 
 template class hkArray<hkRefPtr<hkaFootstepAnalysisInfo>, hkContainerHeapAllocator>;
-}   // namespace ns_hkArray_pushBack_hkRefPtr_hkaFootstepAnalysisInfo
+}   // namespace ns_hkArray_pushBack_hkaFootstepAnalysisInfo

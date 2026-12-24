@@ -21,15 +21,15 @@ struct hkTypeInfo
 	}
 };
 
-extern hkTypeInfo hkbBindableTypeInfo_2;
+extern hkTypeInfo hkbBindableTypeInfo;
 
 const void* getVtablehkbBindable();
-void finishLoadedObjecthkbBindable_hkbBindableReflection(void* a_object, int a_finishing);
+void finishLoadedObjecthkbBindable(void* a_object, int a_finishing);
 void cleanupLoadedObjecthkbBindable(void* a_object);
 
 // Dynamic initialiser of hkbBindable's type record (the global hkbBindableTypeInfo; src: the strings it stores).
 void init_hkbBindableTypeInfo()
 {
-	new (&hkbBindableTypeInfo_2) hkTypeInfo("hkbBindable", "!hkbBindable", finishLoadedObjecthkbBindable_hkbBindableReflection, cleanupLoadedObjecthkbBindable, getVtablehkbBindable(), 0x30);
+	new (&hkbBindableTypeInfo) hkTypeInfo("hkbBindable", "!hkbBindable", finishLoadedObjecthkbBindable, cleanupLoadedObjecthkbBindable, getVtablehkbBindable(), 0x30);
 }
 }   // namespace ns_init_hkbBindableTypeInfo

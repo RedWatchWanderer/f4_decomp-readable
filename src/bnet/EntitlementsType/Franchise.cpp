@@ -10,7 +10,7 @@
 #include <utility>
 
 // @f4 0x142672be0
-namespace ns_bnet_EntitlementsType_Franchise_ctor_void {
+namespace ns_bnet_EntitlementsType_Franchise_ctor {
 struct Object
 {
     uint8_t unknown000[8];
@@ -27,7 +27,7 @@ Object* bnet_EntitlementsType_Franchise_ctor(Object* object)
     object->unknown010 = object->unknown008;
     return object;
 }
-}   // namespace ns_bnet_EntitlementsType_Franchise_ctor_void
+}   // namespace ns_bnet_EntitlementsType_Franchise_ctor
 
 // @f4 0x142673110
 namespace ns_bnet_EntitlementsType_Franchise_dtor {
@@ -97,7 +97,7 @@ EntitlementData* EntitlementData::bnet_EntitlementsType_Franchise_operator_assig
 }   // namespace ns_bnet_EntitlementsType_Franchise_operator_assign
 
 // @f4 0x1426cf240
-namespace ns_bnet_EntitlementsType_Franchise_ctor_bnet_EntitlementsType_Franchise {
+namespace ns_bnet_EntitlementsType_Franchise_ctor_2 {
 
 // The growing part of the string. Only this has a destructor, so only this is undone when a
 // constructor fails.
@@ -146,4 +146,4 @@ StringRecord::StringRecord(const StringRecord& source)
 {
 }
 
-}   // namespace ns_bnet_EntitlementsType_Franchise_ctor_bnet_EntitlementsType_Franchise
+}   // namespace ns_bnet_EntitlementsType_Franchise_ctor_2

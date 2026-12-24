@@ -41,14 +41,14 @@ HttpRequest::~HttpRequest() {
 // @f4 0x14269b570
 namespace ns_bnet_CdpFileInfoRequest_ExtractChunkInfoFromChunkNode {
 extern "C" int bnet_ElementNode_GetString(void* json, const char* key, void* out);
-extern "C" void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(void* out, void* src);
+extern "C" void bnet_JsonSubString_CopyTo_64_1(void* out, void* src);
 extern "C" int bnet_ElementNode_GetInteger(void* json, const char* key, void* out);
-extern "C" const char string_2988[];
-extern "C" const char string_2989[];
-extern "C" const char string_2997[];
-extern "C" const char string_2998[];
-extern "C" const char string_2999[];
-extern "C" const char string_704[];
+extern "C" const char str_sha[];
+extern "C" const char str_sha_not_found_in_Json[];
+extern "C" const char str_chunk_size[];
+extern "C" const char str_chunk_size_not_found_in_Json[];
+extern "C" const char str_Negative_chunk_size_found_in_Json[];
+extern "C" const char str_index[];
 
 struct Cls {
     virtual void Unk00();
@@ -70,24 +70,24 @@ extern "C" uint64_t bnet_CdpFileInfoRequest_ExtractChunkInfoFromChunkNode(Cls* s
     uint64_t buf[2];
     buf[0] = 0;
     buf[1] = 0;
-    if (bnet_ElementNode_GetString(json, string_2988, buf) != 0) {
-        self->Unk30(string_2989);
+    if (bnet_ElementNode_GetString(json, str_sha, buf) != 0) {
+        self->Unk30(str_sha_not_found_in_Json);
         return 0x2000000000005ULL;
     }
-    bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(buf, reinterpret_cast<uint8_t*>(out) + 0x10);
+    bnet_JsonSubString_CopyTo_64_1(buf, reinterpret_cast<uint8_t*>(out) + 0x10);
     int chunkSize;
-    if (bnet_ElementNode_GetInteger(json, string_2997, &chunkSize) != 0) {
-        self->Unk30(string_2998);
+    if (bnet_ElementNode_GetInteger(json, str_chunk_size, &chunkSize) != 0) {
+        self->Unk30(str_chunk_size_not_found_in_Json);
         return 0x2000000000005ULL;
     }
     int cs = chunkSize;
     if (cs < 0) {
-        self->Unk30(string_2999);
+        self->Unk30(str_Negative_chunk_size_found_in_Json);
         return 0x2000000000006ULL;
     }
     out->unk00 = static_cast<uint64_t>(cs);
     int index;
-    if (bnet_ElementNode_GetInteger(json, string_704, &index) != 0) {
+    if (bnet_ElementNode_GetInteger(json, str_index, &index) != 0) {
         self->Unk30("\"index\" not found in Json");
         return 0x2000000000005ULL;
     }
@@ -154,24 +154,24 @@ public:
     {
         local[0] = 0;
         storage.clear();
-        bnet_impl_detail_FixedString_Append_BSModsManager_4(text, bnet_impl_StringUtil_CodePointLength_char(text));
+        bnet_impl_detail_FixedString_Append_256_uint64(text, bnet_impl_StringUtil_CodePointLength_char(text));
     }
     ~bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_dtor();
 
     bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_dtor& operator+=(const char* text)
     {
-        bnet_impl_detail_FixedString_Append_BSModsManager_4(text, bnet_impl_StringUtil_CodePointLength_char(text));
+        bnet_impl_detail_FixedString_Append_256_uint64(text, bnet_impl_StringUtil_CodePointLength_char(text));
         return *this;
     }
     bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_dtor& operator+=(const FixedString32& other)
     {
-        bnet_impl_detail_FixedString_Append_BSModsManager_4(other.c_str(), other.length());
+        bnet_impl_detail_FixedString_Append_256_uint64(other.c_str(), other.length());
         return *this;
     }
 
 private:
     // Appends a number of characters.
-    void bnet_impl_detail_FixedString_Append_BSModsManager_4(const char* text, size_t count);
+    void bnet_impl_detail_FixedString_Append_256_uint64(const char* text, size_t count);
 
     TextStorage storage;
     size_t count;

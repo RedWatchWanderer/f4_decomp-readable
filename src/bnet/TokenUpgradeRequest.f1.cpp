@@ -35,7 +35,7 @@ struct StringRef {
     StringRef() : pText(0), uiLength(0) {}
 
     // Decodes the token bytes.
-    FixedString bnet_JsonSubString_str_6() const;
+    FixedString bnet_JsonSubString_str_1100_1() const;
 
     const char* pText;
     size_t uiLength;
@@ -83,8 +83,8 @@ struct Unknown_Token {
 };
 
 // A token whose kind comes from an HTTP error code (the SDK's out-of-line constructor).
-struct Unknown_TokenTemp_bnet_AccessToken_ctor : Unknown_Token {
-    Unknown_TokenTemp_bnet_AccessToken_ctor(FixedString&& arBytes, int aiError);
+struct Unknown_TokenTemp_bnet_AccessToken_ctor_int : Unknown_Token {
+    Unknown_TokenTemp_bnet_AccessToken_ctor_int(FixedString&& arBytes, int aiError);
 };
 
 // The reply's data: the token, its kind and whether the account was upgraded.
@@ -108,7 +108,7 @@ bnet::UniquePtr<Unknown_Reply> bnet_impl_UniquePtrFactory_Create_bnet_UpgradeTok
 // Where a request's reply goes.
 struct Unknown_Callback {
     // Stores the reply's data.
-    void bnet_Callback_SetData_bnet_UniquePtr_bnet_UpgradeTokenResult(bnet::UniquePtr<Unknown_Reply>&& arReply);
+    void bnet_Callback_SetData_UpgradeTokenResult(bnet::UniquePtr<Unknown_Reply>&& arReply);
 
     char acHeader[0x28];
     uint64_t uiResult;      // 28
@@ -137,13 +137,13 @@ struct HttpResp {
 // The bnet result of an HTTP status.
 uint64_t bnet_StatusCodeToUslError(int aiStatus, int aiError);
 // The result of a finished request.
-Unknown_Result bnet_impl_UniquePtrFactory_StaticCast_93(Unknown_Callback** appCallback);
+Unknown_Result bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UpgradeTokenResult(Unknown_Callback** appCallback);
 
 // "access_token", "upgraded" and their "not found" messages.
-extern const char string_2915[];
-extern const char string_2916[];
-extern const char string_3080[];
-extern const char string_3081[];
+extern const char str_access_token[];
+extern const char str_access_token_not_found_in_Json[];
+extern const char str_upgraded[];
+extern const char str_upgraded_not_found_in_Json[];
 
 // A request handler.  src: f4decomp_symbols.json (ReqHandler::OnHttpError)
 class ReqHandler {
@@ -178,23 +178,23 @@ Unknown_Result ReqHandler::bnet_TokenUpgradeRequest_ApplyResponse(HttpResp* apRe
         return MakeResult(uiResult);
     }
     bnet::StringRef kAccessToken;
-    if (apResp->bnet_HttpResponse_GetData()->GetString(string_2915, &kAccessToken) != bnet::ElementNode::kOK) {
-        SetError(string_2916);
+    if (apResp->bnet_HttpResponse_GetData()->GetString(str_access_token, &kAccessToken) != bnet::ElementNode::kOK) {
+        SetError(str_access_token_not_found_in_Json);
         return MakeResult(0x0002000000000005ull);
     }
     bool bUpgraded = false;
-    if (apResp->bnet_HttpResponse_GetData()->GetBool(string_3080, &bUpgraded) != bnet::ElementNode::kOK) {
-        SetError(string_3081);
+    if (apResp->bnet_HttpResponse_GetData()->GetBool(str_upgraded, &bUpgraded) != bnet::ElementNode::kOK) {
+        SetError(str_upgraded_not_found_in_Json);
         return MakeResult(0x0002000000000005ull);
     }
     m_pCallback->uiResult = uiResult;
     if (bUpgraded) {
-        Unknown_Token kToken(kAccessToken.bnet_JsonSubString_str_6(), m_iTokenKind);
-        m_pCallback->bnet_Callback_SetData_bnet_UniquePtr_bnet_UpgradeTokenResult(bnet_impl_UniquePtrFactory_Create_bnet_UpgradeTokenResult(NewReply(static_cast<Unknown_Token&&>(kToken), bUpgraded)));
+        Unknown_Token kToken(kAccessToken.bnet_JsonSubString_str_1100_1(), m_iTokenKind);
+        m_pCallback->bnet_Callback_SetData_UpgradeTokenResult(bnet_impl_UniquePtrFactory_Create_bnet_UpgradeTokenResult(NewReply(static_cast<Unknown_Token&&>(kToken), bUpgraded)));
     } else {
-        Unknown_TokenTemp_bnet_AccessToken_ctor kToken(kAccessToken.bnet_JsonSubString_str_6(), apResp->bnet_HttpResponse_GetCode());
-        m_pCallback->bnet_Callback_SetData_bnet_UniquePtr_bnet_UpgradeTokenResult(bnet_impl_UniquePtrFactory_Create_bnet_UpgradeTokenResult(NewReply(static_cast<Unknown_Token&&>(kToken), bUpgraded)));
+        Unknown_TokenTemp_bnet_AccessToken_ctor_int kToken(kAccessToken.bnet_JsonSubString_str_1100_1(), apResp->bnet_HttpResponse_GetCode());
+        m_pCallback->bnet_Callback_SetData_UpgradeTokenResult(bnet_impl_UniquePtrFactory_Create_bnet_UpgradeTokenResult(NewReply(static_cast<Unknown_Token&&>(kToken), bUpgraded)));
     }
-    return bnet_impl_UniquePtrFactory_StaticCast_93(&m_pCallback);
+    return bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UpgradeTokenResult(&m_pCallback);
 }
 }   // namespace ns_bnet_TokenUpgradeRequest_ApplyResponse

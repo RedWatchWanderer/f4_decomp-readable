@@ -92,11 +92,11 @@ ImageSpaceShaderParam::ImageSpaceShaderParam() throw()
 // @f4 0x14282c290
 namespace ns_ImageSpaceShaderParam_dtor {
 uint64_t ImageSpaceShaderParam_ClearConstantGroup();
-uint64_t NiFree_void(uint64_t);
+uint64_t NiFree_NiMemoryDefines(uint64_t);
 uint64_t NiTNewInterface_NiPointer_NiTexture_Deallocate(uint64_t);
 
 extern unsigned char ImageSpaceShaderParam_vftable[];
-extern unsigned char NiTArray_vftable_10[];
+extern unsigned char NiTArray_vftable_BSGraphics[];
 extern unsigned char NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture_vftable[];
 extern unsigned char ImageSpaceEffectParam_vftable[];
 
@@ -105,8 +105,8 @@ uint64_t ImageSpaceShaderParam_dtor(uint64_t arg1)
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ImageSpaceShaderParam_vftable);
     ImageSpaceShaderParam_ClearConstantGroup();
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x70);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(NiTArray_vftable_10);
-    NiFree_void(value3);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(NiTArray_vftable_BSGraphics);
+    NiFree_NiMemoryDefines(value3);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
     *reinterpret_cast<uint64_t*>(arg1 + 0x50) = reinterpret_cast<uintptr_t>(NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture_vftable);
     NiTNewInterface_NiPointer_NiTexture_Deallocate(value6);
@@ -179,27 +179,27 @@ void ImageSpaceShaderParam_SetVertexConstant(ImageSpaceShaderParam_SetVertexCons
 }   // namespace ns_ImageSpaceShaderParam_SetVertexConstant
 
 // @f4 0x14282c420
-namespace ns_ImageSpaceShaderParam_SetPixelConstant_int_float {
+namespace ns_ImageSpaceShaderParam_SetPixelConstant {
 struct Record { uint32_t tag; float x; float y; float z; };
 struct Container { char header[0x40]; uint32_t* data; };
-void ImageSpaceShaderParam_SetPixelConstant_int_float(Container* container, int index, const Record* source)
+void ImageSpaceShaderParam_SetPixelConstant(Container* container, int index, const Record* source)
 {
  uint32_t* base = container->data;
  float fx=source->x; float fy=source->y; float fz=source->z; uint32_t tag=source->tag; index=index*4;
  Record* dst=(Record*)&base[index];
  dst->tag=tag; dst->x=fx; dst->y=fy; dst->z=fz;
 }
-}   // namespace ns_ImageSpaceShaderParam_SetPixelConstant_int_float
+}   // namespace ns_ImageSpaceShaderParam_SetPixelConstant
 
 // @f4 0x14282c460
-namespace ns_ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float {
-struct ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float_Object
+namespace ns_ImageSpaceShaderParam_SetPixelConstant_2 {
+struct ImageSpaceShaderParam_SetPixelConstant_2_Object
 {
     uint8_t unknown000[0x40];
     float* values;
 };
 
-void ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float_Object* object, int index, float first, float second, float third, float fourth)
+void ImageSpaceShaderParam_SetPixelConstant_2(ImageSpaceShaderParam_SetPixelConstant_2_Object* object, int index, float first, float second, float third, float fourth)
 {
     int64_t offset = index * 4;
     float* values = object->values;
@@ -208,21 +208,21 @@ void ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(ImageSpa
     values[offset + 2] = third;
     values[offset + 3] = fourth;
 }
-}   // namespace ns_ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float
+}   // namespace ns_ImageSpaceShaderParam_SetPixelConstant_2
 
 // @f4 0x14282c4a0
-namespace ns_ImageSpaceShaderParam_SetPixelConstant_int_float_int {
+namespace ns_ImageSpaceShaderParam_SetPixelConstant_3 {
 struct Object {
     char pad00[0x40];
     uint32_t* data;  // 40
 };
 
 // Copies size bytes into the data at row index (4 values per row).
-void ImageSpaceShaderParam_SetPixelConstant_int_float_int(Object* object, int32_t row, const void* source, int32_t size)
+void ImageSpaceShaderParam_SetPixelConstant_3(Object* object, int32_t row, const void* source, int32_t size)
 {
     memcpy(&object->data[row * 4], source, size);
 }
-}   // namespace ns_ImageSpaceShaderParam_SetPixelConstant_int_float_int
+}   // namespace ns_ImageSpaceShaderParam_SetPixelConstant_3
 
 // @f4 0x14282c4d0
 namespace ns_ImageSpaceShaderParam_SetBlurClearMode {
@@ -270,13 +270,13 @@ NiTArrayNiTexture* ConstructNiTArrayNiTexture(NiTArrayNiTexture* self, uint16_t 
 }   // namespace ns_NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture_ctor
 
 // @f4 0x14282c530
-namespace ns_NiTArray_ctor_ImageSpaceShaderParam {
+namespace ns_NiTArray_ctor_BSGraphics {
 // Allocation service used by the array's allocator interface (src: callee at 0x141b3d6c0).
-extern "C" void* NiMalloc_u_int64(size_t byteCount);
+extern "C" void* NiMalloc_uint64(size_t byteCount);
 
 // Virtual dispatch table of NiTArray<BSGraphics::TextureFilterMode,
 // NiTMallocInterface<BSGraphics::TextureFilterMode> > (src: RTTI/vtable name).
-extern "C" char NiTArray_vftable_10;
+extern "C" char NiTArray_vftable_BSGraphics;
 
 // Stand-in for the fixed-size portion of the typed array object.
 struct TypedArrayHeader {
@@ -289,21 +289,21 @@ struct TypedArrayHeader {
 };
 
 // Constructs a typed array with the given initial capacity and growth increment.
-TypedArrayHeader* NiTArray_ctor_ImageSpaceShaderParam(TypedArrayHeader* self, uint16_t capacity, uint16_t growth)
+TypedArrayHeader* NiTArray_ctor_BSGraphics(TypedArrayHeader* self, uint16_t capacity, uint16_t growth)
 {
     self->capacity = capacity;
-    self->vtable = (void*)&NiTArray_vftable_10;
+    self->vtable = (void*)&NiTArray_vftable_BSGraphics;
     self->growth = growth;
     self->zero1 = 0;
     self->zero2 = 0;
     if (capacity != 0) {
-        self->data = NiMalloc_u_int64((size_t)capacity * 4);
+        self->data = NiMalloc_uint64((size_t)capacity * 4);
     } else {
         self->data = 0;
     }
     return self;
 }
-}   // namespace ns_NiTArray_ctor_ImageSpaceShaderParam
+}   // namespace ns_NiTArray_ctor_BSGraphics
 
 // @f4 0x14282c580
 namespace ns_NiTObjectArray_NiPointer_NiTexture_ctor {
@@ -322,13 +322,13 @@ enum TextureFilterMode {
 };
 }
 
-void* NiMalloc_u_int64(size_t size);
+void* NiMalloc_uint64(size_t size);
 
 // Allocates NiTArray storage with NiMalloc.  src: RTTI
 template <class T>
 class NiTMallocInterface {
 public:
-    static T* Allocate(uint32_t count) { return static_cast<T*>(NiMalloc_u_int64(count * sizeof(T))); }
+    static T* Allocate(uint32_t count) { return static_cast<T*>(NiMalloc_uint64(count * sizeof(T))); }
 };
 
 // The engine's growable array.  src: RTTI
@@ -430,7 +430,7 @@ void* NiPointer_NiTexture_vector_deleting_dtor(NiPointer* self, unsigned int fla
 }   // namespace ns_NiPointer_NiTexture_vector_deleting_dtor
 
 // @f4 0x14282c7f0
-namespace ns_NiTArray_scalar_deleting_dtor_ImageSpaceShaderParam {
+namespace ns_NiTArray_scalar_deleting_dtor_NiTexture {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -446,7 +446,7 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
-void* NiTArray_scalar_deleting_dtor_ImageSpaceShaderParam(ArrayObject* self, uint32_t flags)
+void* NiTArray_scalar_deleting_dtor_NiTexture(ArrayObject* self, uint32_t flags)
 {
     self->vtable = &NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture_vftable;
     NiTNewInterface_NiPointer_NiTexture_Deallocate(self->items);
@@ -463,18 +463,18 @@ void* NiTArray_scalar_deleting_dtor_ImageSpaceShaderParam(ArrayObject* self, uin
 
     return self;
 }
-}   // namespace ns_NiTArray_scalar_deleting_dtor_ImageSpaceShaderParam
+}   // namespace ns_NiTArray_scalar_deleting_dtor_NiTexture
 
 // @f4 0x14282c860
-namespace ns_NiTArray_scalar_deleting_dtor_ImageSpaceShaderParam_2 {
+namespace ns_NiTArray_scalar_deleting_dtor_BSGraphics {
 struct MemoryManager;
 enum TextureFilterMode : uint32_t;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
-extern const void* const NiTArray_vftable_10[];
+extern const void* const NiTArray_vftable_BSGraphics[];
 
-void NiFree_void(TextureFilterMode* entries);
+void NiFree_NiMemoryDefines(TextureFilterMode* entries);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* buffer, bool aligned);
 
@@ -483,13 +483,13 @@ struct TextureFilterArray
     const void* dispatch;
     TextureFilterMode* entries;
 
-    TextureFilterArray* NiTArray_scalar_deleting_dtor_ImageSpaceShaderParam_2(uint32_t flags);
+    TextureFilterArray* NiTArray_scalar_deleting_dtor_BSGraphics(uint32_t flags);
 };
 
-TextureFilterArray* TextureFilterArray::NiTArray_scalar_deleting_dtor_ImageSpaceShaderParam_2(uint32_t flags)
+TextureFilterArray* TextureFilterArray::NiTArray_scalar_deleting_dtor_BSGraphics(uint32_t flags)
 {
-    dispatch = NiTArray_vftable_10;
-    NiFree_void(entries);
+    dispatch = NiTArray_vftable_BSGraphics;
+    NiFree_NiMemoryDefines(entries);
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -498,7 +498,7 @@ TextureFilterArray* TextureFilterArray::NiTArray_scalar_deleting_dtor_ImageSpace
     }
     return this;
 }
-}   // namespace ns_NiTArray_scalar_deleting_dtor_ImageSpaceShaderParam_2
+}   // namespace ns_NiTArray_scalar_deleting_dtor_BSGraphics
 
 // @f4 0x14282c8d0
 namespace ns_NiTObjectArray_NiPointer_NiTexture_scalar_deleting_dtor {
@@ -541,22 +541,22 @@ namespace ns_NiTPrimitiveArray_BSGraphics_TextureFilterMode_scalar_deleting_dtor
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern char NiTArray_vftable_10;
+extern char NiTArray_vftable_BSGraphics;
 
 struct ArrayObject {
     void* vtable;
     void* items;
 };
 
-void NiFree_void(void* memory);
+void NiFree_NiMemoryDefines(void* memory);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTPrimitiveArray_BSGraphics_TextureFilterMode_scalar_deleting_dtor(ArrayObject* self, uint32_t flags)
 {
-    self->vtable = &NiTArray_vftable_10;
-    NiFree_void(self->items);
+    self->vtable = &NiTArray_vftable_BSGraphics;
+    NiFree_NiMemoryDefines(self->items);
 
     if ((flags & 1) != 0)
     {

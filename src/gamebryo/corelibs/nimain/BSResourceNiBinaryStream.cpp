@@ -7,7 +7,7 @@
 #include <string.h>
 
 // @f4 0x141b93740
-namespace ns_BSResourceNiBinaryStream_ctor_char_bool_BSResource_Location_bool {
+namespace ns_BSResourceNiBinaryStream_ctor_char {
 namespace BSResource
 {
     class Location;
@@ -78,11 +78,11 @@ public:
     uint64_t unk20;
     uint32_t lastError;
 
-    BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_char_bool_BSResource_Location_bool(const char* fileName, bool writable, BSResource::Location* location, bool fullReadHint);
+    BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_char(const char* fileName, bool writable, BSResource::Location* location, bool fullReadHint);
 };
 
 // Opens the named resource stream; on failure the stream reference is dropped and the error kept.
-BSResourceNiBinaryStream* BSResourceNiBinaryStream::BSResourceNiBinaryStream_ctor_char_bool_BSResource_Location_bool(const char* fileName, bool writable, BSResource::Location* location, bool fullReadHint)
+BSResourceNiBinaryStream* BSResourceNiBinaryStream::BSResourceNiBinaryStream_ctor_char(const char* fileName, bool writable, BSResource::Location* location, bool fullReadHint)
 {
     NiBinaryStream_ctor(this);
     vtable = BSResourceNiBinaryStream_vftable;
@@ -105,7 +105,7 @@ BSResourceNiBinaryStream* BSResourceNiBinaryStream::BSResourceNiBinaryStream_cto
     }
     return this;
 }
-}   // namespace ns_BSResourceNiBinaryStream_ctor_char_bool_BSResource_Location_bool
+}   // namespace ns_BSResourceNiBinaryStream_ctor_char
 
 // @f4 0x141b93b20
 namespace ns_BSResourceNiBinaryStream_operator_cast_bool {
@@ -332,7 +332,7 @@ public:
 uint32_t BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTraits_ReadAt(void* stream, void* buffer, uint64_t position, uint64_t size, uint64_t* bytesRead) throw();
 
 // src: RTTI (BSResourceNiBinaryStream), virtual slot 5
-class BSResourceNiBinaryStream_141b93d00
+class LocalBSResourceNiBinaryStream
 {
 public:
     virtual void v0();
@@ -349,7 +349,7 @@ public:
     uint32_t status;            // 0x28
 };
 
-void BSResourceNiBinaryStream_141b93d00::BSResourceNiBinaryStream_DoRead(void* buffer, uint64_t size)
+void LocalBSResourceNiBinaryStream::BSResourceNiBinaryStream_DoRead(void* buffer, uint64_t size)
 {
     uint64_t bytesRead = 0;
     if (stream)

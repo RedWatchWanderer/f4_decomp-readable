@@ -89,16 +89,16 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 BSTGlobalEvent::EventSource<DisplayFatigueWarningEvent >* BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<DisplayFatigueWarningEvent >* BSTSingletonSDMBase_pinstanceS_157;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_57[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<DisplayFatigueWarningEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DisplayFatigueWarningEvent[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<DisplayFatigueWarningEvent >(BSTEventSink<DisplayFatigueWarningEvent >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_157) {
-        BSTSingletonSDMBase_pinstanceS_157 = BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_57, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent = BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DisplayFatigueWarningEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_157->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent->RegisterSink(sink);
 }

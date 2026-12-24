@@ -1,15 +1,24 @@
 // Functions of shared/animation/BGSFootIkRaycastInterfaceDB in the original source (src: PDB 1.10.155).
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <emmintrin.h>
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
+#include "BSPointerHandle.h"
+#include "BSTArray_inst.h"
+#include "BSTSingletonSDM.h"
 #include <string.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include "BSFixedString.h"
+#include "MemoryManager.h"
+#include <windows.h>
 #include <stdint.h>
 
 // @f4 0x140807640
-namespace ns_lambda_3917b636_operator_call_BGSFootIkRaycastInterfaceDB {
+namespace ns_BGSFootIkRaycastInterfaceDB_lambda_3917b636_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -23,24 +32,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_operator_call_BGSFootIkRaycastInterfaceDB(const RegistryKey* key, RegistryItem* const& item)
+bool BGSFootIkRaycastInterfaceDB_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSFootIkRaycastInterfaceDB
+}   // namespace ns_BGSFootIkRaycastInterfaceDB_lambda_3917b636_operator_call
 
 // @f4 0x140807690
-namespace ns_lambda_4b841932_operator_call_BGSFootIkRaycastInterfaceDB {
+namespace ns_BGSFootIkRaycastInterfaceDB_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -48,23 +57,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_BGSFootIkRaycastInterfaceDB(void* context, ManagedObject* const& object)
+bool BGSFootIkRaycastInterfaceDB_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSFootIkRaycastInterfaceDB
+}   // namespace ns_BGSFootIkRaycastInterfaceDB_lambda_4b841932_operator_call
 
 // @f4 0x1408076e0
 namespace ns_BGSFootIkRaycastInterfaceDB_ctor {
@@ -76,8 +85,8 @@ extern "C" void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_SetSize(void* s
 
 extern "C" uint8_t BSIFootIkRaycastInterfaceDB_vftable[];
 extern "C" uint8_t BGSFootIkRaycastInterfaceDB_vftable[];
-extern "C" void* BSTSingletonSDMBase_pinstanceS_72;
-extern "C" uint8_t BSTScatterTableKernel_deadbeef_169[];
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB;
+extern "C" uint8_t BSTScatterTableKernel_deadbeef_hkbCharacter[];
 extern "C" uint32_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -99,9 +108,9 @@ extern "C" Cls* BGSFootIkRaycastInterfaceDB_ctor(Cls* self)
     self->vtable = BSIFootIkRaycastInterfaceDB_vftable;
     void* p = &self->unk08;
     if (p != nullptr) {
-        BSTSingletonSDMBase_pinstanceS_72 = reinterpret_cast<uint8_t*>(p) - 8;
+        BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB = reinterpret_cast<uint8_t*>(p) - 8;
     } else {
-        BSTSingletonSDMBase_pinstanceS_72 = nullptr;
+        BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB = nullptr;
     }
     self->vtable = BGSFootIkRaycastInterfaceDB_vftable;
     uint32_t ebx = 1;
@@ -116,7 +125,7 @@ extern "C" Cls* BGSFootIkRaycastInterfaceDB_ctor(Cls* self)
     } while (ebx < 0x32);
     self->unk1c = ebx;
     self->unk20 = ebx;
-    self->unk28 = BSTScatterTableKernel_deadbeef_169;
+    self->unk28 = BSTScatterTableKernel_deadbeef_hkbCharacter;
     self->unk24 = ebx;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -222,13 +231,13 @@ struct TargetOwner
     void BGSFootIkRaycastInterfaceDB_RegisterFootIKData(Request* request);
 };
 
-extern RecursiveLock CachedCharacterMapLockS_2;
+extern RecursiveLock CachedCharacterMapLockS;
 void BSSpinLock_Lock(RecursiveLock* lock, uint32_t spinCount) throw();
-void BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_3(RefCounted* object, VisitContext* const& context) throw();
+void BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor(RefCounted* object, VisitContext* const& context) throw();
 
 void TargetOwner::BGSFootIkRaycastInterfaceDB_RegisterFootIKData(Request* request)
 {
-    BSSpinLock_Lock(&CachedCharacterMapLockS_2, 0);
+    BSSpinLock_Lock(&CachedCharacterMapLockS, 0);
     Provider& provider = request->GetProvider();
     const void* const* operations = provider.operations;
     ObjectPtr resolved;
@@ -237,18 +246,18 @@ void TargetOwner::BGSFootIkRaycastInterfaceDB_RegisterFootIKData(Request* reques
         RefCounted* object = resolved.object;
         VisitContext context = { Targets(), request };
         VisitContext* visitor = &context;
-        BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_3(object, visitor);
+        BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor(object, visitor);
     }
     resolved.Release();
-    CachedCharacterMapLockS_2.Leave();
+    CachedCharacterMapLockS.Leave();
 }
 }   // namespace ns_BGSFootIkRaycastInterfaceDB_RegisterFootIKData
 
 // @f4 0x1408078c0
 namespace ns_BGSFootIkRaycastInterfaceDB_ReleaseFootIKData {
-extern BSSpinLock CachedCharacterMapLockS_2;
+extern BSSpinLock CachedCharacterMapLockS;
 
-void BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_4(void* arg, void* context);
+void BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKDataFunctor(void* arg, void* context);
 
 struct Pair {
     void* first;
@@ -257,7 +266,7 @@ struct Pair {
 
 void BGSFootIkRaycastInterfaceDB_ReleaseFootIKData(uint8_t* target, void** source)
 {
-    CachedCharacterMapLockS_2.Lock(0);
+    CachedCharacterMapLockS.Lock(0);
 
     if (*source != 0)
     {
@@ -265,28 +274,28 @@ void BGSFootIkRaycastInterfaceDB_ReleaseFootIKData(uint8_t* target, void** sourc
         pair.first = target + 0x10;
         pair.second = target + 0x40;
         void* context = &pair;
-        BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_4(*source, &context);
+        BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKDataFunctor(*source, &context);
     }
 
-    CachedCharacterMapLockS_2.Unlock();
+    CachedCharacterMapLockS.Unlock();
 }
 }   // namespace ns_BGSFootIkRaycastInterfaceDB_ReleaseFootIKData
 
 // @f4 0x140807950
 namespace ns_BGSFootIkRaycastInterfaceDB_InitSDM {
-extern void* BSTSingletonSDMBase_pinstanceS_72;
-extern void* BSTSingletonSDMOpStaticBuffer_cBuffer_24;
+extern void* BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB;
+extern void* BSTSingletonSDMOpStaticBuffer_cBuffer_BGSFootIkRaycastInterfaceDB;
 extern void* BSIFootIkRaycastInterfaceDB_pInstanceS;
 
 void* BGSFootIkRaycastInterfaceDB_ctor(void* aManager);
 
 void BGSFootIkRaycastInterfaceDB_InitSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_72 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_72 = BGSFootIkRaycastInterfaceDB_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_24);
+        BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB = BGSFootIkRaycastInterfaceDB_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BGSFootIkRaycastInterfaceDB);
     }
-    BSIFootIkRaycastInterfaceDB_pInstanceS = BSTSingletonSDMBase_pinstanceS_72;
+    BSIFootIkRaycastInterfaceDB_pInstanceS = BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB;
 }
 }   // namespace ns_BGSFootIkRaycastInterfaceDB_InitSDM
 
@@ -300,18 +309,18 @@ struct VirtualDestructible {
     virtual ~VirtualDestructible();
 };
 
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_72;  // the cached result
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB;  // the cached result
 extern void* BSIFootIkRaycastInterfaceDB_pInstanceS;        // a pointer cleared with it
 
 // src: reasoned name (one instance of a lazy-static teardown, the partner of the initializer that fills
-// BSTSingletonSDMBase_pinstanceS_72). Clears the companion pointer, then destroys the cached result (without freeing it) and forgets it.
+// BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB). Clears the companion pointer, then destroys the cached result (without freeing it) and forgets it.
 void BGSFootIkRaycastInterfaceDB_KillSDM()
 {
-    LazyResult* result = BSTSingletonSDMBase_pinstanceS_72;
+    LazyResult* result = BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB;
     BSIFootIkRaycastInterfaceDB_pInstanceS = 0;
     if (result) {
         reinterpret_cast<VirtualDestructible*>(result)->~VirtualDestructible();
-        BSTSingletonSDMBase_pinstanceS_72 = 0;
+        BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB = 0;
     }
 }
 }   // namespace ns_BGSFootIkRaycastInterfaceDB_KillSDM
@@ -319,9 +328,9 @@ void BGSFootIkRaycastInterfaceDB_KillSDM()
 // @f4 0x1408079d0
 namespace ns_BGSFootIkRaycastInterfaceDB_ExtractFootIKGraphVar {
 extern "C" void BSSpinLock_Lock(void* lock, uint32_t flags);
-extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB(void* self, void* arg);
+extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_ExtractFootIKGraphVarFunctor(void* self, void* arg);
 
-extern "C" uint32_t CachedCharacterMapLockS_2;
+extern "C" uint32_t CachedCharacterMapLockS;
 extern "C" volatile long CachedCharacterMapLockS_uiLockCount;
 
 struct Cls {
@@ -342,7 +351,7 @@ struct VtblHolder {
 
 extern "C" void BGSFootIkRaycastInterfaceDB_ExtractFootIKGraphVar(Cls* self, VtblHolder* holder)
 {
-    BSSpinLock_Lock(&CachedCharacterMapLockS_2, 0);
+    BSSpinLock_Lock(&CachedCharacterMapLockS, 0);
 
     void* result = nullptr;
     void** vtbl = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(holder) + 0x48);
@@ -357,7 +366,7 @@ extern "C" void BGSFootIkRaycastInterfaceDB_ExtractFootIKGraphVar(Cls* self, Vtb
         args[1] = p2;
         args[2] = p3;
         void* arg = args;
-        BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB(result, &arg);
+        BSAnimationGraphManager_ForEachAnimationGraph_ExtractFootIKGraphVarFunctor(result, &arg);
     }
 
     void* rc = result;
@@ -371,7 +380,7 @@ extern "C" void BGSFootIkRaycastInterfaceDB_ExtractFootIKGraphVar(Cls* self, Vtb
 
     long count = CachedCharacterMapLockS_uiLockCount;
     if (count - 1 == 0) {
-        CachedCharacterMapLockS_2 = 0;
+        CachedCharacterMapLockS = 0;
         _mm_mfence();
         _InterlockedCompareExchange(&CachedCharacterMapLockS_uiLockCount, 0, count);
     } else {
@@ -558,6 +567,222 @@ bool BGSFootIkRaycastInterfaceDB::GetCastResults(TESObjectREFR& arRefr, bool& ar
 }
 }   // namespace ns_BGSFootIkRaycastInterfaceDB_GetCastResults
 
+// @f4 0x140807ca0
+#pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
+namespace ns_BGSFootIkRaycastInterfaceDB_RequestImpl {
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+
+class hkbCharacter;
+class TESObjectREFR;
+class bhkWorld;
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
+extern BSSpinLock CachedCharacterMapLockS;
+extern const ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
+
+class hkbSpatialQueryInterface {
+public:
+    void** methods;
+};
+
+class CachedRaycastData : public hkbSpatialQueryInterface {
+public:
+    ObjectRefHandle hRefr;
+    bhkWorld* pWorld;
+    unsigned uiGroup;
+    bool bUseWorldRaycast, bFree, bGraphSynced, bGraphCastResults, bGraphFootIKEnable;
+
+    void Reset() {
+        bUseWorldRaycast = true;
+        bFree = false;
+        hRefr = BSUntypedPointerHandle_21_5_hNull;
+        bhkWorld*& world = pWorld;
+        world = 0;
+        uiGroup = 0;
+    }
+};
+
+typedef BSTArray<CachedRaycastData, BSTArrayHeapAllocator> RaycastArray;
+extern bool BSTArray_CachedRaycastData_BSTArrayHeapAllocator_SetSize(RaycastArray* self, unsigned aiNewSize);
+// ExtractCastInfo takes the address of a distinct four-byte copy of the handle.
+extern void CachedRaycastData_ExtractCastInfo(CachedRaycastData* self, const ObjectRefHandle& ahRefr);
+
+namespace BSCRC32 {
+    void GenerateCRC(unsigned& aiCRC, unsigned __int64 auiData, unsigned aInitialValue);
+}
+
+template<class First, class Second>
+struct BSTTuple {
+    First first;
+    Second second;
+
+    BSTTuple& operator=(const BSTTuple& rhs) {
+        if (&rhs != this) {
+            first = rhs.first;
+            second = rhs.second;
+        }
+        return *this;
+    }
+};
+typedef BSTTuple<ObjectRefHandle, int> RaycastIndex;
+typedef const hkbCharacter* CharacterKey;
+
+struct CharacterCastTable {
+    struct Entry {
+        CharacterKey key;
+        RaycastIndex value;
+        Entry* next;
+
+        void Construct(const CharacterKey& aKey, const RaycastIndex& aValue, Entry* link) {
+            key = aKey;
+            RaycastIndex& target = value;
+            target.first = aValue.first;
+            target.second = aValue.second;
+            next = link;
+        }
+    };
+    struct NoOpPreviousValueFunctor {};
+    unsigned uiReserved, uiCapacity, uiFreeCount, uiFreeIndex;
+    Entry* pSentinel;
+    void* pAllocator;
+    Entry* pEntries;
+
+    bool BSTScatterTableKernel_SetAt_hkbCharacter(Entry* apTable, unsigned auiHashValue, const CharacterKey& aKey,
+                       const RaycastIndex& aValue, NoOpPreviousValueFunctor& arPreviousValueHandler);
+    void BSTScatterTableBase_Rehash_hkbCharacter();
+
+    static unsigned Hash(CharacterKey key) {
+        unsigned hash;
+        BSCRC32::GenerateCRC(hash, reinterpret_cast<unsigned __int64>(key), 0);
+        return hash;
+    }
+
+    __forceinline bool GetAt(const CharacterKey& key, RaycastIndex& value) const {
+        unsigned hash = Hash(key);
+        Entry* found = 0;
+        if (pEntries) {
+            Entry* entry = pEntries + (hash & (uiCapacity - 1));
+            if (entry && entry->next) {
+                do {
+                    if (entry->key == key) {
+                        found = entry;
+                        break;
+                    }
+                    entry = entry->next;
+                } while (entry && entry != pSentinel);
+            }
+        }
+        bool present = found != 0;
+        if (present)
+            value = found->value;
+        return present;
+    }
+
+    __forceinline void SetAt(const CharacterKey& key, const RaycastIndex& value) {
+        NoOpPreviousValueFunctor handler;
+        unsigned hash = Hash(key);
+        while (!BSTScatterTableKernel_SetAt_hkbCharacter(pEntries, hash, key, value, handler))
+            BSTScatterTableBase_Rehash_hkbCharacter();
+    }
+};
+
+extern CharacterCastTable::Entry* BSTScatterTableKernel_GetNewEntry_hkbCharacter(CharacterCastTable* self, CharacterCastTable::Entry* apTable);
+
+// @f4-second-body 0x140808dc0
+bool CharacterCastTable::BSTScatterTableKernel_SetAt_hkbCharacter(Entry* apTable, unsigned auiHashValue, const CharacterKey& aKey,
+                                        const RaycastIndex& aValue, NoOpPreviousValueFunctor& arPreviousValueHandler) {
+    bool inserted = false;
+    if (apTable) {
+        Entry* bucket = apTable + (auiHashValue & (uiCapacity - 1));
+        if (!bucket->next) {
+            bucket->Construct(aKey, aValue, pSentinel);
+            --uiFreeCount;
+            inserted = true;
+        } else {
+            Entry* entry = bucket;
+            do {
+                if (entry->key == aKey) {
+                    entry->value = aValue;
+                    inserted = true;
+                    break;
+                }
+                entry = entry->next;
+            } while (entry != pSentinel);
+            if (!inserted) {
+                Entry* freeEntry = BSTScatterTableKernel_GetNewEntry_hkbCharacter(this, apTable);
+                if (freeEntry) {
+                    unsigned hash = Hash(bucket->key);
+                    Entry* parent = apTable + (hash & (uiCapacity - 1));
+                    if (bucket == parent) {
+                        freeEntry->Construct(aKey, aValue, bucket->next);
+                        bucket->next = freeEntry;
+                    } else {
+                        while (parent->next != bucket)
+                            parent = parent->next;
+                        memcpy_s(freeEntry, sizeof(Entry), bucket, sizeof(Entry));
+                        parent->next = freeEntry;
+                        bucket->Construct(aKey, aValue, pSentinel);
+                    }
+                    inserted = true;
+                }
+            }
+        }
+    }
+    return inserted;
+}
+
+struct CharacterCastMap {
+    void* hashPolicy;
+    CharacterCastTable table;
+};
+
+class BSIFootIkRaycastInterfaceDB {
+    virtual hkbSpatialQueryInterface* RequestImpl(const hkbCharacter*) = 0;
+};
+class BGSFootIkRaycastInterfaceDB : public BSIFootIkRaycastInterfaceDB,
+                                  public BSTSingletonSDM<BGSFootIkRaycastInterfaceDB, BSTSingletonSDMOpStaticBuffer> {
+    CharacterCastMap CharacterCastM;
+    RaycastArray CachedRaycastA;
+
+    CachedRaycastData& Cached(unsigned index) {
+        return static_cast<CachedRaycastData*>(CachedRaycastA.data)[index];
+    }
+    virtual hkbSpatialQueryInterface* RequestImpl(const hkbCharacter* apCharacterC);
+};
+
+// src: PC_PDB_2019 0x140807ca0
+hkbSpatialQueryInterface* BGSFootIkRaycastInterfaceDB::RequestImpl(const hkbCharacter* apCharacterC) {
+    CachedCharacterMapLockS.Lock();
+    RaycastIndex refrAndCastInterfIdx;
+    hkbSpatialQueryInterface* result = 0;
+    if (CharacterCastM.table.GetAt(apCharacterC, refrAndCastInterfIdx)) {
+        if (refrAndCastInterfIdx.second != -1) {
+            result = &Cached(refrAndCastInterfIdx.second);
+        } else {
+            unsigned index = 0;
+            bool found = false;
+            for (unsigned i = 0; i < CachedRaycastA.size && !found; ++i) {
+                if (Cached(i).bFree) {
+                    found = true;
+                    index = i;
+                }
+            }
+            if (!found) {
+                index = CachedRaycastA.size;
+                BSTArray_CachedRaycastData_BSTArrayHeapAllocator_SetSize(&CachedRaycastA, index + 50);
+            }
+            Cached(index).Reset();
+            CachedRaycastData_ExtractCastInfo(&Cached(index), ObjectRefHandle(refrAndCastInterfIdx.first));
+            refrAndCastInterfIdx.second = index;
+            CharacterCastM.table.SetAt(apCharacterC, refrAndCastInterfIdx);
+            result = &Cached(index);
+        }
+    }
+    CachedCharacterMapLockS.Unlock();
+    return result;
+}
+}   // namespace ns_BGSFootIkRaycastInterfaceDB_RequestImpl
+#pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
+
 // @f4 0x140807f00
 namespace ns_BGSFootIkRaycastInterfaceDB_GetPhysicsToAnimConversionImpl {
 extern float real_3f800000;  // a float setting or constant
@@ -570,7 +795,7 @@ float BGSFootIkRaycastInterfaceDB_GetPhysicsToAnimConversionImpl()
 }   // namespace ns_BGSFootIkRaycastInterfaceDB_GetPhysicsToAnimConversionImpl
 
 // @f4 0x140808250
-namespace ns_CachedRaycastData_castRay_hkVector4f_hkVector4f_u_int_float_hkVector4f {
+namespace ns_CachedRaycastData_castRay_uint {
 class Object;
 
 class Object
@@ -587,10 +812,10 @@ unsigned __int64 CachedRaycastData_castRay(Object* apThis, unsigned __int64 auiA
 	apThis->V2(auiArg1, auiArg2, auiArg3, auiArg5, auiArg6);
 	return auiArg1;
 }
-}   // namespace ns_CachedRaycastData_castRay_hkVector4f_hkVector4f_u_int_float_hkVector4f
+}   // namespace ns_CachedRaycastData_castRay_uint
 
 // @f4 0x1408084a0
-namespace ns_lambda_206cf857_operator_call {
+namespace ns_BGSFootIkRaycastInterfaceDB_lambda_206cf857_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -604,24 +829,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_206cf857_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool BGSFootIkRaycastInterfaceDB_lambda_206cf857_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_206cf857_operator_call
+}   // namespace ns_BGSFootIkRaycastInterfaceDB_lambda_206cf857_operator_call
 
 // @f4 0x140808520
-namespace ns_lambda_439b5e83_operator_call {
+namespace ns_BGSFootIkRaycastInterfaceDB_lambda_439b5e83_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -635,24 +860,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_439b5e83_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool BGSFootIkRaycastInterfaceDB_lambda_439b5e83_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_439b5e83_operator_call
+}   // namespace ns_BGSFootIkRaycastInterfaceDB_lambda_439b5e83_operator_call
 
 // @f4 0x1408085b0
-namespace ns_lambda_0f24e8bd_operator_call {
+namespace ns_BGSFootIkRaycastInterfaceDB_lambda_0f24e8bd_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -660,26 +885,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0f24e8bd_operator_call(void* context, ManagedObject* const& object)
+bool BGSFootIkRaycastInterfaceDB_lambda_0f24e8bd_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_0f24e8bd_operator_call
+}   // namespace ns_BGSFootIkRaycastInterfaceDB_lambda_0f24e8bd_operator_call
 
 // @f4 0x140808600
-namespace ns_lambda_0f24e8bd_helper_func_cdecl {
+namespace ns_BGSFootIkRaycastInterfaceDB_lambda_0f24e8bd_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -687,79 +912,79 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0f24e8bd_helper_func_cdecl(ManagedObject* const& object)
+bool BGSFootIkRaycastInterfaceDB_lambda_0f24e8bd_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_0f24e8bd_helper_func_cdecl
+}   // namespace ns_BGSFootIkRaycastInterfaceDB_lambda_0f24e8bd_helper_func_cdecl
 
 // @f4 0x140808680
-namespace ns_lambda_0341bdb5_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSFootIkRaycastInterfaceDB_lambda_0341bdb5_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_0341bdb5_operator_call(void*, void* entry)
+bool BGSFootIkRaycastInterfaceDB_lambda_0341bdb5_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_0341bdb5_operator_call
+}   // namespace ns_BGSFootIkRaycastInterfaceDB_lambda_0341bdb5_operator_call
 
 // @f4 0x1408086a0
-namespace ns_lambda_0341bdb5_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSFootIkRaycastInterfaceDB_lambda_0341bdb5_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_0341bdb5_helper_func_cdecl(void* const& item)
+bool BGSFootIkRaycastInterfaceDB_lambda_0341bdb5_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_0341bdb5_helper_func_cdecl
+}   // namespace ns_BGSFootIkRaycastInterfaceDB_lambda_0341bdb5_helper_func_cdecl
 
 // @f4 0x1408086d0
-namespace ns_BSCRC32_CRC_hkbCharacter_hkbCharacter_u_int {
+namespace ns_BSCRC32_CRC_hkbCharacter_BGSFootIkRaycastInterfaceDB {
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
-// BSCRC32_CRC_hkbCharacter_hkbCharacter_u_int: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_hkbCharacter_hkbCharacter_u_int(uint64_t* value, uint32_t seed)
+// BSCRC32_CRC_hkbCharacter_BGSFootIkRaycastInterfaceDB: hash a 64-bit value with the supplied seed.
+uint32_t BSCRC32_CRC_hkbCharacter_BGSFootIkRaycastInterfaceDB(uint64_t* value, uint32_t seed)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_hkbCharacter_hkbCharacter_u_int
+}   // namespace ns_BSCRC32_CRC_hkbCharacter_BGSFootIkRaycastInterfaceDB
 
 // @f4 0x1408086f0
-namespace ns_BSCRC32_CRC_hkbCharacter_hkbCharacter_u_int_BSIntToType_8 {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t*, uint64_t, uint32_t);
+namespace ns_BSCRC32_CRC_hkbCharacter_BSIntToType {
+void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
-uint32_t BSCRC32_CRC_hkbCharacter_hkbCharacter_u_int_BSIntToType_8(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_hkbCharacter_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
 {
     uint32_t value;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&value, *source, scale);
+    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
     return value;
 }
-}   // namespace ns_BSCRC32_CRC_hkbCharacter_hkbCharacter_u_int_BSIntToType_8
+}   // namespace ns_BSCRC32_CRC_hkbCharacter_BSIntToType
 
 // @f4 0x140808710
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSFootIkRaycastInterfaceDB {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_hkbCharacter {
 // One slot of the table's entry array; free slots have a null next.
 struct Entry {
     const void* key;
@@ -784,7 +1009,7 @@ struct Table {
 };
 
 // Removes the entry for the key from the slot array and reports its value.
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSFootIkRaycastInterfaceDB(Table* table, Entry* slots, uint32_t hash, const void** key, Value** value)
+bool BSTScatterTableKernel_ConditionalRemoveAt_hkbCharacter(Table* table, Entry* slots, uint32_t hash, const void** key, Value** value)
 {
     bool found = false;
     if (slots)
@@ -832,31 +1057,31 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_BGSFootIkRaycastInterfaceDB(Table
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSFootIkRaycastInterfaceDB
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_hkbCharacter
 
 // @f4 0x140808800
-namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB {
+namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_ExtractFootIKGraphVarFunctor {
 // Under memory context 0x73 and the owner's lock: walks the owner's small
 // array and hands each element whose object has the wanted exact type to the
 // visitor, stopping once the visitor asks to stop.
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern void* BShkbAnimationGraph_GraphTypeName;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void** BShkbAnimationGraph_GetGraphTypeImpl(void* element);
 int ExtractFootIKGraphVarFunctor_operator_call(void* visitor, void* element);
 
-struct ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB
+struct ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_ExtractFootIKGraphVarFunctor
 {
-    explicit ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_ExtractFootIKGraphVarFunctor(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
-struct LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB
+struct LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_ExtractFootIKGraphVarFunctor
 {
-    explicit LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB(BSSpinLock* l) : lock(l) { BSSpinLock_Lock(lock, 0); }
+    explicit LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_ExtractFootIKGraphVarFunctor(BSSpinLock* l) : lock(l) { BSSpinLock_Lock(lock, 0); }
     void Release()
     {
         if (lock)
@@ -867,7 +1092,7 @@ struct LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastI
     BSSpinLock* lock;
 };
 
-struct Owner_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB
+struct Owner_BSAnimationGraphManager_ForEachAnimationGraph_ExtractFootIKGraphVarFunctor
 {
     char pad00[0x40];
     uint32_t arrayFlags;   // 40: high bit set = elements stored inline
@@ -877,10 +1102,10 @@ struct Owner_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInter
     BSSpinLock lock;       // c8
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB(Owner_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB* owner, void** visitor)
+void BSAnimationGraphManager_ForEachAnimationGraph_ExtractFootIKGraphVarFunctor(Owner_BSAnimationGraphManager_ForEachAnimationGraph_ExtractFootIKGraphVarFunctor* owner, void** visitor)
 {
-    ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB save(0x73);
-    LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB guard(&owner->lock);
+    ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_ExtractFootIKGraphVarFunctor save(0x73);
+    LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_ExtractFootIKGraphVarFunctor guard(&owner->lock);
     int result = 1;
     for (uint32_t i = 0; i < owner->arraySize; ++i)
     {
@@ -895,31 +1120,31 @@ void BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB(O
     guard.Release();
     save.Restore();
 }
-}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB
+}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_ExtractFootIKGraphVarFunctor
 
 // @f4 0x140808920
-namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_2 {
+namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_QueryFootIKGraphVarFunctor {
 // Under memory context 0x73 and the owner's lock: walks the owner's small
 // array and hands each element whose object has the wanted exact type to the
 // visitor, stopping once the visitor asks to stop.
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern void* BShkbAnimationGraph_GraphTypeName;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void** BShkbAnimationGraph_GetGraphTypeImpl(void* element);
 int QueryFootIKGraphVarFunctor_operator_call(void* visitor, void* element);
 
-struct ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_2
+struct ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_QueryFootIKGraphVarFunctor
 {
-    explicit ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_2(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_QueryFootIKGraphVarFunctor(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
-struct LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_2
+struct LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_QueryFootIKGraphVarFunctor
 {
-    explicit LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_2(BSSpinLock* l) : lock(l) { BSSpinLock_Lock(lock, 0); }
+    explicit LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_QueryFootIKGraphVarFunctor(BSSpinLock* l) : lock(l) { BSSpinLock_Lock(lock, 0); }
     void Release()
     {
         if (lock)
@@ -930,7 +1155,7 @@ struct LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastI
     BSSpinLock* lock;
 };
 
-struct Owner_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_2
+struct Owner_BSAnimationGraphManager_ForEachAnimationGraph_QueryFootIKGraphVarFunctor
 {
     char pad00[0x40];
     uint32_t arrayFlags;   // 40: high bit set = elements stored inline
@@ -940,10 +1165,10 @@ struct Owner_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInter
     BSSpinLock lock;       // c8
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_2(Owner_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_2* owner, void** visitor)
+void BSAnimationGraphManager_ForEachAnimationGraph_QueryFootIKGraphVarFunctor(Owner_BSAnimationGraphManager_ForEachAnimationGraph_QueryFootIKGraphVarFunctor* owner, void** visitor)
 {
-    ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_2 save(0x73);
-    LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_2 guard(&owner->lock);
+    ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_QueryFootIKGraphVarFunctor save(0x73);
+    LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_QueryFootIKGraphVarFunctor guard(&owner->lock);
     int result = 1;
     for (uint32_t i = 0; i < owner->arraySize; ++i)
     {
@@ -958,31 +1183,31 @@ void BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_2
     guard.Release();
     save.Restore();
 }
-}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_2
+}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_QueryFootIKGraphVarFunctor
 
 // @f4 0x140808a40
-namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_3 {
+namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor {
 // Under memory context 0x73 and the owner's lock: walks the owner's small
 // array and hands each element whose object has the wanted exact type to the
 // visitor, stopping once the visitor asks to stop.
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern void* BShkbAnimationGraph_GraphTypeName;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void** BShkbAnimationGraph_GetGraphTypeImpl(void* element);
 int RegisterFootIKDataFunctor_operator_call(void* visitor, void* element);
 
-struct ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_3
+struct ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor
 {
-    explicit ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_3(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
-struct LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_3
+struct LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor
 {
-    explicit LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_3(BSSpinLock* l) : lock(l) { BSSpinLock_Lock(lock, 0); }
+    explicit LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor(BSSpinLock* l) : lock(l) { BSSpinLock_Lock(lock, 0); }
     void Release()
     {
         if (lock)
@@ -993,7 +1218,7 @@ struct LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastI
     BSSpinLock* lock;
 };
 
-struct Owner_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_3
+struct Owner_BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor
 {
     char pad00[0x40];
     uint32_t arrayFlags;   // 40: high bit set = elements stored inline
@@ -1003,10 +1228,10 @@ struct Owner_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInter
     BSSpinLock lock;       // c8
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_3(Owner_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_3* owner, void** visitor)
+void BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor(Owner_BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor* owner, void** visitor)
 {
-    ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_3 save(0x73);
-    LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_3 guard(&owner->lock);
+    ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor save(0x73);
+    LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor guard(&owner->lock);
     int result = 1;
     for (uint32_t i = 0; i < owner->arraySize; ++i)
     {
@@ -1021,31 +1246,31 @@ void BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_3
     guard.Release();
     save.Restore();
 }
-}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_3
+}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor
 
 // @f4 0x140808b60
-namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_4 {
+namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKDataFunctor {
 // Under memory context 0x73 and the owner's lock: walks the owner's small
 // array and hands each element whose object has the wanted exact type to the
 // visitor, stopping once the visitor asks to stop.
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern void* BShkbAnimationGraph_GraphTypeName;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void** BShkbAnimationGraph_GetGraphTypeImpl(void* element);
 int ReleaseFootIKDataFunctor_operator_call(void* visitor, void* element);
 
-struct ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_4
+struct ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKDataFunctor
 {
-    explicit ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_4(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKDataFunctor(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
-struct LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_4
+struct LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKDataFunctor
 {
-    explicit LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_4(BSSpinLock* l) : lock(l) { BSSpinLock_Lock(lock, 0); }
+    explicit LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKDataFunctor(BSSpinLock* l) : lock(l) { BSSpinLock_Lock(lock, 0); }
     void Release()
     {
         if (lock)
@@ -1056,7 +1281,7 @@ struct LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastI
     BSSpinLock* lock;
 };
 
-struct Owner_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_4
+struct Owner_BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKDataFunctor
 {
     char pad00[0x40];
     uint32_t arrayFlags;   // 40: high bit set = elements stored inline
@@ -1066,10 +1291,10 @@ struct Owner_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInter
     BSSpinLock lock;       // c8
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_4(Owner_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_4* owner, void** visitor)
+void BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKDataFunctor(Owner_BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKDataFunctor* owner, void** visitor)
 {
-    ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_4 save(0x73);
-    LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_4 guard(&owner->lock);
+    ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKDataFunctor save(0x73);
+    LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKDataFunctor guard(&owner->lock);
     int result = 1;
     for (uint32_t i = 0; i < owner->arraySize; ++i)
     {
@@ -1084,10 +1309,10 @@ void BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_4
     guard.Release();
     save.Restore();
 }
-}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_BGSFootIkRaycastInterfaceDB_4
+}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKDataFunctor
 
 // @f4 0x140808c80
-namespace ns_BSTScatterTableKernel_GetAt_BGSFootIkRaycastInterfaceDB {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB {
 struct PairValue {
     uint32_t first;
     uint32_t second;
@@ -1106,7 +1331,7 @@ struct HashTable {
     HashEntry* sentinel;
 };
 
-bool BSTScatterTableKernel_GetAt_BGSFootIkRaycastInterfaceDB(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, PairValue* out)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, PairValue* out)
 {
     HashEntry* base = entries;
     HashEntry* found = 0;
@@ -1133,10 +1358,10 @@ bool BSTScatterTableKernel_GetAt_BGSFootIkRaycastInterfaceDB(HashTable* table, H
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSFootIkRaycastInterfaceDB
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB
 
 // @f4 0x140808d00
-namespace ns_BSTScatterTableBase_KillTable_BGSFootIkRaycastInterfaceDB {
+namespace ns_BSTScatterTableBase_KillTable_hkbCharacter {
 struct PoolEntry {
     char field_00[8];
     char payload[8];
@@ -1160,7 +1385,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_BGSFootIkRaycastInterfaceDB(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_hkbCharacter(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -1188,16 +1413,16 @@ void BSTScatterTableBase_KillTable_BGSFootIkRaycastInterfaceDB(PoolOwner* owner,
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSFootIkRaycastInterfaceDB
+}   // namespace ns_BSTScatterTableBase_KillTable_hkbCharacter
 
 // @f4 0x140808f50
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSFootIkRaycastInterfaceDB {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& crc, uint64_t data, uint32_t seed);    // CRC32 of a 64-bit value
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB {
+void BSCRC32_GenerateCRC_uint64(uint32_t& crc, uint64_t data, uint32_t seed);    // CRC32 of a 64-bit value
 
 inline uint32_t CalculateCRC(uint64_t data)
 {
     uint32_t crc;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(crc, data, 0);
+    BSCRC32_GenerateCRC_uint64(crc, data, 0);
     return crc;
 }
 
@@ -1207,23 +1432,23 @@ struct Entry;
 class ScatterTable
 {
 public:
-    void BSTScatterTableBase_SetAtImpl_BGSFootIkRaycastInterfaceDB(const uint64_t* key, void* first, void* second);
+    void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB(const uint64_t* key, void* first, void* second);
 
-    bool BSTScatterTableKernel_SetAt_BGSFootIkRaycastInterfaceDB(Entry* entries, uint32_t hash, const uint64_t* key, void* first, void* second);
-    void BSTScatterTableBase_Rehash_BGSFootIkRaycastInterfaceDB();       // grows the table
+    bool BSTScatterTableKernel_SetAt_hkbCharacter(Entry* entries, uint32_t hash, const uint64_t* key, void* first, void* second);
+    void BSTScatterTableBase_Rehash_hkbCharacter();       // grows the table
 
     char pad00[0x20];
     Entry* entries;   // 0x20
 };
 
 // Inserts the key, growing the table until the insert succeeds.
-void ScatterTable::BSTScatterTableBase_SetAtImpl_BGSFootIkRaycastInterfaceDB(const uint64_t* key, void* first, void* second)
+void ScatterTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB(const uint64_t* key, void* first, void* second)
 {
     uint32_t hash = CalculateCRC(*key);
-    while (!BSTScatterTableKernel_SetAt_BGSFootIkRaycastInterfaceDB(entries, hash, key, first, second))
-        BSTScatterTableBase_Rehash_BGSFootIkRaycastInterfaceDB();
+    while (!BSTScatterTableKernel_SetAt_hkbCharacter(entries, hash, key, first, second))
+        BSTScatterTableBase_Rehash_hkbCharacter();
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSFootIkRaycastInterfaceDB
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB
 
 // @f4 0x140808fe0
 namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ctor {
@@ -1239,8 +1464,1818 @@ Obj* BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ctor
 
+// @f4 0x140809020
+namespace ns_BSTDefaultScatterTable_ctor_hkbCharacter {
+void BSTScatterTableBase_ctor_hkbCharacter(void* apThis);
+
+void* BSTDefaultScatterTable_ctor_hkbCharacter(void* apThis)
+{
+	BSTScatterTableBase_ctor_hkbCharacter(apThis);
+	return apThis;
+}
+}   // namespace ns_BSTDefaultScatterTable_ctor_hkbCharacter
+
+// @f4 0x140809040
+namespace ns_BSTHashMap_ctor_hkbCharacter {
+void BSTScatterTableBase_ctor_hkbCharacter(void*);
+
+void* BSTHashMap_ctor_hkbCharacter(void* apArg1)
+{
+    void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
+    BSTScatterTableBase_ctor_hkbCharacter(ptr);
+    return apArg1;
+}
+}   // namespace ns_BSTHashMap_ctor_hkbCharacter
+
+// @f4 0x140809060
+namespace ns_BSTHashMapBase_ctor_hkbCharacter {
+void BSTScatterTableBase_ctor_hkbCharacter(void*);
+
+void* BSTHashMapBase_ctor_hkbCharacter(void* apArg1)
+{
+    void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
+    BSTScatterTableBase_ctor_hkbCharacter(ptr);
+    return apArg1;
+}
+}   // namespace ns_BSTHashMapBase_ctor_hkbCharacter
+
+// @f4 0x140809080
+namespace ns_BSTScatterTable_ctor_hkbCharacter {
+void BSTScatterTableBase_ctor_hkbCharacter(void* apThis);
+
+void* BSTScatterTable_ctor_hkbCharacter(void* apThis)
+{
+	BSTScatterTableBase_ctor_hkbCharacter(apThis);
+	return apThis;
+}
+}   // namespace ns_BSTScatterTable_ctor_hkbCharacter
+
+// @f4 0x1408090a0
+namespace ns_BSTScatterTableBase_ctor_hkbCharacter {
+extern char BSTScatterTableKernel_deadbeef_hkbCharacter;
+extern int MemoryManager_Instance_uiinitFence;
+extern char MemoryManager_Instance_cbuffer;
+void MemoryManager_UpdateInitState(void* manager, void* state);
+void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
+
+struct Entry {
+    uint64_t field_00;
+    uint64_t field_08;
+    void* field_10;
+};
+
+struct Table {
+    uint32_t field_00;
+    uint32_t count;
+    uint32_t capacity;
+    uint32_t mask;
+    void* field_10;
+    uint64_t field_18;
+    Entry* entries;
+};
+
+// Constructs a table with a power-of-two capacity and an entry array.
+Table* BSTScatterTableBase_ctor_hkbCharacter(Table* table, uint32_t requested)
+{
+    uint32_t capacity;
+    if (requested != 0) {
+        capacity = 1;
+        uint32_t steps = 31;
+        while (capacity < requested) {
+            if (steps-- == 0)
+                break;
+            capacity += capacity;
+        }
+    } else {
+        capacity = 0;
+    }
+    table->count = capacity;
+    table->capacity = capacity;
+    table->mask = capacity;
+    table->field_10 = &BSTScatterTableKernel_deadbeef_hkbCharacter;
+    Entry* entries;
+    if (requested != 0) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        entries = static_cast<Entry*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, capacity * sizeof(Entry), 0, false));
+    } else {
+        entries = 0;
+    }
+    table->entries = entries;
+    if (requested != 0 && entries != 0) {
+        uint32_t remaining = table->count;
+        if (remaining != 0) {
+            Entry* entry = entries;
+            do {
+                entry->field_10 = 0;
+                --remaining;
+                ++entry;
+            } while (remaining != 0);
+        }
+    }
+    return table;
+}
+}   // namespace ns_BSTScatterTableBase_ctor_hkbCharacter
+
+// @f4 0x1408093b0
+#pragma push_macro("g_vectorfConstants")
+#pragma push_macro("hkSse_floatTwo")
+namespace ns_bhkPickData_ctor_hkVector4f {
+#define g_vectorfConstants g_vectorfConstants_2
+#define hkSse_floatTwo hkMath_hkSse_floatTwo
+
+struct hkcdRay {
+    hkVector4f m_origin, m_direction, m_invDirection;
+    void setEndPoints(const hkVector4f& start, const hkVector4f& end) {
+
+        hkVector4f delta;
+        delta.setSub(end, start);
+        setOriginDirection(start,delta,hkSimdFloat32::getConstant<HK_QUADREAL_1>());
+    }
+    void setOriginDirection(const hkVector4f& start, const hkVector4f& direction, const hkSimdFloat32& fraction) {
+        hkVector4f dir;
+        dir.setXYZ_W(direction,fraction);
+        dir.zeroIfTrue(dir.equalZero());
+        hkVector4f inv;
+        inv.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_MAX>(dir);
+        inv.setInt24W(int(dir.greaterEqualZero().getMask<hkVector4ComparisonMask::MASK_XYZ>()));
+        m_direction = dir;
+        m_invDirection = inv;
+        m_origin = start;
+    }
+};
+class hknpCollisionFilter;
+struct hknpQueryFilterData {
+    hkHandle<unsigned short,0xffff,struct MaterialTag> m_materialId;
+    hkPadSpu<unsigned> m_collisionFilterInfo;
+    hkPadSpu<hkUlong> m_userData;
+    hknpQueryFilterData() : m_materialId(hkHandle<unsigned short,0xffff,struct MaterialTag>::invalid()), m_collisionFilterInfo(0), m_userData(0) {}
+};
+struct hknpCollisionQuery {
+    hkPadSpu<hknpCollisionFilter*> m_filter;
+    hknpQueryFilterData m_filterData;
+    hkUint8 m_levelOfDetail;
+    hknpCollisionQuery() { m_filter=0; m_levelOfDetail=0; }
+};
+struct hknpCollisionResult
+{
+    struct BodyInfo
+    {
+        hkHandle<unsigned, 0x7fffffff, struct BodyTag> m_bodyId;
+        hkHandle<unsigned short, 0xffff, struct MaterialTag> m_shapeMaterialId;
+        hkPadSpu<unsigned> m_shapeKey;
+        hkPadSpu<unsigned> m_shapeCollisionFilterInfo;
+        hkPadSpu<hkUlong> m_shapeUserData;
+        void reset() {
+            m_bodyId = m_bodyId.invalid(); m_shapeKey = ~0u; m_shapeMaterialId = m_shapeMaterialId.invalid();
+            m_shapeCollisionFilterInfo = 0; m_shapeUserData = 0;
+        }
+    };
+    hkVector4f m_position;
+    hkVector4f m_normal;
+    float m_fraction;
+    BodyInfo m_queryBodyInfo;
+    BodyInfo m_hitBodyInfo;
+    unsigned m_queryType;
+    unsigned m_hitResult;
+    hknpCollisionResult() { reset(); }
+    void reset() {
+        m_queryType = 0; m_hitResult = 0;
+        m_position.setZero(); m_normal.setZero();
+        m_fraction = 3.40282e38f;
+        m_queryBodyInfo.reset(); m_hitBodyInfo.reset();
+    }
+};
+
+struct hknpRayCastQueryResult : hknpCollisionResult {};
+struct hknpRayCastQuery : hknpCollisionQuery {
+    hkcdRay m_ray;
+    unsigned m_flags;
+    hknpRayCastQuery() : m_flags(0) {}
+};
+class hknpBSWorld : public hkReferencedObject {};
+class hknpCollisionQueryCollector;
+class CFilter {
+public:
+    unsigned uiFilter;
+};
+class bhkPickData {
+public:
+    hknpRayCastQuery npCastQuery;
+    hknpRayCastQueryResult npResult;
+    hkRefPtr<const hknpBSWorld> spCastWorld;
+    unsigned __int64 CustomCollideLayers;
+    hknpCollisionQueryCollector* pnpCollector;
+    unsigned eCollectorType;
+    bool IncrementPickTime, AllowFailedPicks, bPickFailed;
+    bhkPickData(CFilter aiFilter, const hkVector4f& arFrom, const hkVector4f& arTo);
+};
+
+// src: PC_PDB_2019 0x1408093b0
+bhkPickData::bhkPickData(CFilter aiFilter, const hkVector4f& arFrom, const hkVector4f& arTo) : CustomCollideLayers(0), pnpCollector(0), eCollectorType(3),
+        IncrementPickTime(true), AllowFailedPicks(true), bPickFailed(false) {
+        npCastQuery.m_filterData.m_collisionFilterInfo = aiFilter.uiFilter;
+        npCastQuery.m_ray.setEndPoints(arFrom, arTo);
+    }
+}   // namespace ns_bhkPickData_ctor_hkVector4f
+#pragma pop_macro("g_vectorfConstants")
+#pragma pop_macro("hkSse_floatTwo")
+
+// @f4 0x140809610
+namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_dtor {
+// src: reasoned name. A 0x28-byte polymorphic item stored in place in the array.
+class InPlaceArrayItem28 {
+public:
+    virtual ~InPlaceArrayItem28();
+
+    char unk08[0x20];  // 08
+};
+
+// A BSTArray of 0x28-byte polymorphic items on the engine heap.
+struct InPlaceItemArray28 : public BSTArrayHeapAllocator, public BSTArrayBase {
+};
+
+void BSTArrayBase_dtor(BSTArrayBase* base);                  // BSTArrayBase's destructor
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);  // BSTArrayHeapAllocator's destructor
+
+// src: reasoned name (the destructor of a BSTArray of in-place polymorphic items, one instance of the template, written out
+// as a free function). Destroys every item in place, frees the block, then runs the base destructors.
+void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_dtor(InPlaceItemArray28* array)
+{
+    InPlaceArrayItem28* items = static_cast<InPlaceArrayItem28*>(array->data);
+    if (items) {
+        uint32_t count = array->size;
+        for (uint32_t i = 0; i < count; ++i, ++items) {
+            items->~InPlaceArrayItem28();
+        }
+        array->Deallocate();
+        array->size = 0;
+    }
+    BSTArrayBase_dtor(array);
+    BSTArrayHeapAllocator_dtor(array);
+}
+}   // namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_dtor
+
+// @f4 0x1408096e0
+namespace ns_BSTScatterTableBase_dtor_hkbCharacter {
+struct Entry
+{
+    void* key;
+    void* value;
+    Entry* next;
+};
+
+struct TableSize
+{
+    uint32_t capacity;
+    uint32_t freeCount;
+};
+
+struct ScatterTable
+{
+    uint32_t allocatorFlags;
+    TableSize size;
+    uint32_t nextFree;
+    Entry* chainEnd;
+    void* allocator;
+    Entry* entries;
+};
+
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void BSTScatterTableKernel_NoOpFunctor_hkbCharacter(void** key, void** value);
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
+
+inline void FreeEntries(Entry* entries)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entries, false);
+}
+
+void BSTScatterTableBase_dtor_hkbCharacter(ScatterTable* table)
+{
+    Entry* entry = table->entries;
+    const uint64_t emptySize = 0;
+    if (entry)
+    {
+        uint32_t remaining = table->size.capacity;
+        while (remaining)
+        {
+            --remaining;
+            if (entry->next)
+            {
+                BSTScatterTableKernel_NoOpFunctor_hkbCharacter(&entry->key, &entry->value);
+                entry->next = 0;
+            }
+            ++entry;
+        }
+        FreeEntries(table->entries);
+        memcpy(&table->size, &emptySize, sizeof(table->size));
+        table->entries = 0;
+    }
+    else
+    {
+        memcpy(&table->size, &emptySize, sizeof(table->size));
+    }
+    table->nextFree = 0;
+}
+}   // namespace ns_BSTScatterTableBase_dtor_hkbCharacter
+
+// @f4 0x140809810
+namespace ns_BGSFootIkRaycastInterfaceDB_dtor {
+struct Object;
+
+struct Member18_Object
+{
+	char data[0x28];
+};
+
+struct Member40_Object
+{
+	char data[0x8];
+};
+
+struct Object
+{
+	void** pVtable;
+	char pad08[0x10];
+	Member18_Object k18;
+	Member40_Object k40;
+};
+
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB;
+extern void* BSIFootIkRaycastInterfaceDB_vftable[];
+void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_dtor(void*);
+void BSTScatterTableBase_dtor_hkbCharacter(void*);
+
+void BGSFootIkRaycastInterfaceDB_dtor(Object* apThis)
+{
+	BSTArray_CachedRaycastData_BSTArrayHeapAllocator_dtor(&apThis->k40);
+	BSTScatterTableBase_dtor_hkbCharacter(&apThis->k18);
+	BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB = 0;
+	apThis->pVtable = BSIFootIkRaycastInterfaceDB_vftable;
+}
+}   // namespace ns_BGSFootIkRaycastInterfaceDB_dtor
+
+// @f4 0x1408098b0
+namespace ns_CachedRaycastData_operator_delete {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void CachedRaycastData_operator_delete(void* p)
+{
+    if (p)
+    {
+        hkMemoryRouter::getInstance().heap().blockFree(p, 0x28);
+    }
+}
+}   // namespace ns_CachedRaycastData_operator_delete
+
+// @f4 0x1408098f0
+namespace ns_hkaRaycastInterface_operator_delete {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void hkaRaycastInterface_operator_delete(void* p)
+{
+    if (p)
+    {
+        hkMemoryRouter::getInstance().heap().blockFree(p, 8);
+    }
+}
+}   // namespace ns_hkaRaycastInterface_operator_delete
+
+// @f4 0x140809930
+namespace ns_hkbSpatialQueryInterface_operator_delete {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void hkbSpatialQueryInterface_operator_delete(void* p)
+{
+    if (p)
+    {
+        hkMemoryRouter::getInstance().heap().blockFree(p, 8);
+    }
+}
+}   // namespace ns_hkbSpatialQueryInterface_operator_delete
+
+// @f4 0x1408099f0
+namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_ExtractFootIKGraphVarFunctor {
+struct UnkTyped
+{
+    void* type;  // 00
+};
+
+struct UnkOwner
+{
+    void* handler;  // 00
+};
+
+extern void* BShkbAnimationGraph_GraphTypeName;
+
+UnkTyped* BShkbAnimationGraph_GetGraphTypeImpl(void* object);
+int ExtractFootIKGraphVarFunctor_operator_call(void* handler, void* object, UnkTyped* typed);
+int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_ExtractFootIKGraphVarFunctor(UnkOwner* owner, void** object)
+{
+    int result = 1;
+    if (*object)
+    {
+        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(*object);
+        if (typed->type == BShkbAnimationGraph_GraphTypeName)
+        {
+            result = ExtractFootIKGraphVarFunctor_operator_call(owner->handler, *object, typed);
+        }
+    }
+    return result;
+}
+}   // namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_ExtractFootIKGraphVarFunctor
+
+// @f4 0x140809a50
+namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_QueryFootIKGraphVarFunctor {
+struct UnkTyped
+{
+    void* type;  // 00
+};
+
+struct UnkOwner
+{
+    void* handler;  // 00
+};
+
+extern void* BShkbAnimationGraph_GraphTypeName;
+
+UnkTyped* BShkbAnimationGraph_GetGraphTypeImpl(void* object);
+int QueryFootIKGraphVarFunctor_operator_call(void* handler, void* object, UnkTyped* typed);
+int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_QueryFootIKGraphVarFunctor(UnkOwner* owner, void** object)
+{
+    int result = 1;
+    if (*object)
+    {
+        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(*object);
+        if (typed->type == BShkbAnimationGraph_GraphTypeName)
+        {
+            result = QueryFootIKGraphVarFunctor_operator_call(owner->handler, *object, typed);
+        }
+    }
+    return result;
+}
+}   // namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_QueryFootIKGraphVarFunctor
+
+// @f4 0x140809ab0
+namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_RegisterFootIKDataFunctor {
+struct UnkTyped
+{
+    void* type;  // 00
+};
+
+struct UnkOwner
+{
+    void* handler;  // 00
+};
+
+extern void* BShkbAnimationGraph_GraphTypeName;
+
+UnkTyped* BShkbAnimationGraph_GetGraphTypeImpl(void* object);
+int RegisterFootIKDataFunctor_operator_call(void* handler, void* object, UnkTyped* typed);
+int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_RegisterFootIKDataFunctor(UnkOwner* owner, void** object)
+{
+    int result = 1;
+    if (*object)
+    {
+        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(*object);
+        if (typed->type == BShkbAnimationGraph_GraphTypeName)
+        {
+            result = RegisterFootIKDataFunctor_operator_call(owner->handler, *object, typed);
+        }
+    }
+    return result;
+}
+}   // namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_RegisterFootIKDataFunctor
+
+// @f4 0x140809b10
+namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_ReleaseFootIKDataFunctor {
+struct Context;
+struct TargetObject;
+
+// Interned engine string (one pointer into the string pool); equal strings share the pointer.
+struct FixedString
+{
+    const char* data;
+
+    bool operator==(const FixedString& other) const { return data == other.data; }
+};
+
+extern FixedString BShkbAnimationGraph_GraphTypeName;
+
+const FixedString* BShkbAnimationGraph_GetGraphTypeImpl(TargetObject* object);
+int ReleaseFootIKDataFunctor_operator_call(Context* context, TargetObject* object);
+
+// Runs the check only for objects carrying the matching name; anything else passes.
+int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_ReleaseFootIKDataFunctor(Context** context, TargetObject** object)
+{
+    int result = 1;
+    if (*object && *BShkbAnimationGraph_GetGraphTypeImpl(*object) == BShkbAnimationGraph_GraphTypeName)
+        result = ReleaseFootIKDataFunctor_operator_call(*context, *object);
+    return result;
+}
+}   // namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_ReleaseFootIKDataFunctor
+
+// @f4 0x140809b90
+namespace ns_ExtractFootIKGraphVarFunctor_operator_call {
+// (anonymous namespace)::ExtractFootIKGraphVarFunctor::operator() (0x140809b90): copies a graph's foot IK variables
+// into the cast interface slot filed for its character.
+
+namespace BSCRC32
+{
+    void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
+    void GenerateCRC(unsigned int& uiCRC, unsigned int uiData, unsigned int uiSeed);
+}
+
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        kStop = 0,
+        kContinue = 1
+    };
+}
+
+template <class T1, class T2>
+struct BSTTuple
+{
+    BSTTuple& operator=(const BSTTuple& arRhs)
+    {
+        if (&arRhs != this)
+        {
+            first = arRhs.first;
+            second = arRhs.second;
+        }
+        return *this;
+    }
+
+    T1 first;
+    T2 second;
+};
+
+struct BSTScatterTableDefaultKVStorage
+{
+};
+
+template <class Key>
+struct BSTScatterTableDefaultHashPolicy
+{
+    unsigned int operator()(const Key& kKey) const
+    {
+        unsigned int uiHash;
+        BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey, 0);
+        return uiHash;
+    }
+};
+
+template <class Key, class Value, class Storage>
+struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+
+template <class Entry>
+struct BSTScatterTableHeapAllocator
+{
+};
+
+template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
+struct BSTScatterTableTraits
+{
+    typedef Key key_type;
+    typedef Value value_type;
+    typedef BSTScatterTableEntry<Key, Value, Storage> entry_type;
+    typedef HashPolicy hash_policy;
+};
+
+// src: modding community (layout)
+template <class Traits>
+class BSTScatterTableBase
+{
+public:
+    typedef typename Traits::key_type key_type;
+    typedef typename Traits::value_type value_type;
+    typedef typename Traits::entry_type entry_type;
+
+    bool QContainsKey(const key_type& kKey) const { return QContainsKeyImpl(kKey); }
+    template <class V>
+    bool GetValue(const key_type& kKey, V& rValue) const { return GetValueImpl(kKey, typename Traits::hash_policy()(kKey), rValue); }
+    entry_type* GetEntry(const key_type& kKey) const { return FindImpl(kKey); }
+
+    class const_iterator
+    {
+    public:
+        const_iterator(entry_type* apData, unsigned int auiCapacity) : pEntry(0), pEnd(0)
+        {
+            if (apData)
+            {
+                pEnd = apData + auiCapacity;
+                pEntry = apData;
+                while (!Done())
+                    ++pEntry;
+            }
+        }
+        // The end position.
+        explicit const_iterator(entry_type* apEntry) : pEntry(apEntry), pEnd(apEntry) {}
+        bool Done() const { return pEntry >= pEnd || pEntry->pNext; }
+        const_iterator& operator++()
+        {
+            do
+            {
+                ++pEntry;
+            } while (pEntry < pEnd && !pEntry->pNext);
+            return *this;
+        }
+        bool operator!=(const const_iterator& rhs) const { return pEntry != rhs.pEntry; }
+        entry_type& operator*() const { return *pEntry; }
+        entry_type* operator->() const { return pEntry; }
+        entry_type* pEntry;
+        entry_type* pEnd;
+    };
+    const_iterator begin() const { return const_iterator(pEntries, uiCapacity); }
+    const_iterator end() const { return const_iterator(pEntries ? pEntries + uiCapacity : 0); }
+    unsigned int QSize() const { return uiCapacity - uiFree; }
+
+protected:
+    template <class> friend class BSTScatterTableKernel;
+
+    entry_type* FindImpl(const key_type& kKey, unsigned int uiHash) const
+    {
+        entry_type* pFound = 0;
+        if (pEntries)
+        {
+            entry_type* pEntry = &pEntries[uiHash & (uiCapacity - 1)];
+            if (pEntry && pEntry->pNext)
+            {
+                do
+                {
+                    if (pEntry->kKey == kKey)
+                    {
+                        pFound = pEntry;
+                        break;
+                    }
+                    pEntry = pEntry->pNext;
+                    if (!pEntry)
+                        break;
+                } while (pEntry != pSentinel);
+            }
+        }
+        return pFound;
+    }
+
+    bool QContainsKeyImpl(const key_type& kKey) const;
+
+    // Visit every value until the functor stops.
+    template <class F>
+    void ForEachImpl(F& aFunctor) const
+    {
+        const_iterator it = begin();
+        const_iterator itEnd = end();
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+            eResult = aFunctor(it->kKey, it->kValue);
+    }
+
+    template <class V>
+    bool GetValueImpl(const key_type& kKey, unsigned int uiHash, V& rValue) const
+    {
+        entry_type* pEntry = FindImpl(kKey, uiHash);
+        bool bFound = pEntry ? true : false;
+        if (bFound)
+            rValue = pEntry->kValue;
+        return bFound;
+    }
+
+private:
+    void Rehash();
+
+protected:
+    unsigned int uiPad00;
+    unsigned int uiCapacity;
+    unsigned int uiFree;
+    unsigned int uiGood;
+    entry_type* pSentinel;
+    unsigned __int64 uiAllocatorPad;
+    entry_type* pEntries;
+};
+
+template <class Traits>
+inline bool BSTScatterTableBase<Traits>::QContainsKeyImpl(const key_type& kKey) const
+{
+    unsigned int uiHash = typename Traits::hash_policy()(kKey);
+    entry_type* pFound = 0;
+    if (pEntries)
+    {
+        entry_type* pEntry = &pEntries[uiHash & (uiCapacity - 1)];
+        if (pEntry && pEntry->pNext)
+        {
+            do
+            {
+                if (pEntry->kKey == kKey)
+                {
+                    pFound = pEntry;
+                    break;
+                }
+                pEntry = pEntry->pNext;
+                if (!pEntry)
+                    break;
+            } while (pEntry != pSentinel);
+        }
+    }
+    return pFound ? true : false;
+}
+
+
+template <class Traits>
+class BSTScatterTableKernel : public BSTScatterTableBase<Traits>
+{
+public:
+    typedef typename Traits::key_type key_type;
+    typedef typename Traits::value_type value_type;
+    typedef typename Traits::entry_type entry_type;
+
+    struct NoOpPreviousValueFunctor
+    {
+    };
+
+    entry_type* GetNewEntry(entry_type* apEntries);
+
+    template <class F>
+    bool SetAt(entry_type* apEntries, unsigned int auiHash, const key_type& akKey, const value_type& akValue, F& arFunctor);
+
+    __forceinline void SetAt(const key_type& akKey, const value_type& akValue)
+    {
+        unsigned int uiHash = typename Traits::hash_policy()(akKey);
+        NoOpPreviousValueFunctor kFunctor;
+        while (!SetAt(this->pEntries, uiHash, akKey, akValue, kFunctor))
+            this->Rehash();
+    }
+};
+
+
+// Stores the value under the key; false when the table must grow first.
+template <class Traits>
+template <class F>
+bool BSTScatterTableKernel<Traits>::SetAt(entry_type* apEntries, unsigned int auiHash, const key_type& akKey, const value_type& akValue, F& arFunctor)
+{
+    if (!apEntries)
+        return false;
+    entry_type* pBucket = &apEntries[auiHash & (this->uiCapacity - 1)];
+    if (!pBucket->pNext)
+    {
+        pBucket->kKey = akKey;
+        pBucket->kValue = akValue;
+        pBucket->pNext = this->pSentinel;
+        --this->uiFree;
+        return true;
+    }
+    entry_type* pEntry = pBucket;
+    do
+    {
+        if (pEntry->kKey == akKey)
+        {
+            pEntry->kValue = akValue;
+            return true;
+        }
+        pEntry = pEntry->pNext;
+    } while (pEntry != this->pSentinel);
+
+    entry_type* pFree = GetNewEntry(apEntries);
+    if (!pFree)
+        return false;
+    entry_type* pHome = &apEntries[typename Traits::hash_policy()(pBucket->kKey) & (this->uiCapacity - 1)];
+    if (pBucket == pHome)
+    {
+        pFree->kKey = akKey;
+        pFree->kValue = akValue;
+        pFree->pNext = pBucket->pNext;
+        pBucket->pNext = pFree;
+    }
+    else
+    {
+        entry_type* pPrev = pHome;
+        while (pPrev->pNext != pBucket)
+            pPrev = pPrev->pNext;
+        memcpy_s(pFree, sizeof(entry_type), pBucket, sizeof(entry_type));
+        pPrev->pNext = pFree;
+        pBucket->pNext = this->pSentinel;
+        pBucket->kKey = akKey;
+        pBucket->kValue = akValue;
+    }
+    return true;
+}
+
+template <class Key, class Value>
+class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatterTableDefaultKVStorage,
+                   public BSTScatterTableKernel<BSTScatterTableTraits<Key, Value, BSTScatterTableDefaultKVStorage,
+                                                                      BSTScatterTableDefaultHashPolicy<Key>,
+                                                                      BSTScatterTableHeapAllocator<BSTScatterTableEntry<Key, Value, BSTScatterTableDefaultKVStorage> >,
+                                                                      8> >
+{
+};
+
+template <unsigned int IndexBits, unsigned int AgeCountBits>
+class BSUntypedPointerHandle
+{
+public:
+    BSUntypedPointerHandle() : uiHandle(0) {}
+
+    unsigned int uiHandle;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Handle
+{
+};
+
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();
+    virtual void V08();
+    virtual void V10();
+    virtual void V18();
+    virtual void V20();
+    virtual void V28();
+    virtual void V30();
+    virtual void V38();
+    virtual void V40();
+    virtual void V48();
+    virtual void V50();
+    virtual void V58();
+    virtual void V60();
+    virtual void V68();
+    virtual void V70();
+    virtual void V78();
+    virtual void V80();
+    virtual void V88();
+    virtual void V90();
+    virtual void V98();
+    virtual void VA0();
+    virtual bool GetGraphVariableImplBool(const BSFixedString& arVariable, bool& arbValue) const;  // a8
+};
+
+class TESObjectREFR
+{
+public:
+    char cPad00[0x48];
+    IAnimationGraphManagerHolder AnimGraphHolder;   // 48
+};
+
+class hkbCharacter
+{
+public:
+    char cPad00[0x10];
+};
+
+class BShkbAnimationGraph
+{
+public:
+    char cPad000[0x1c8];
+    hkbCharacter CharacterInstance;     // 1c8
+    char cPad1d8[0x3c9 - 0x1d8];
+    bool bFootIKEnabled;                // 3c9
+};
+
+// One reference's foot IK cast interface.
+struct FootIKCastInterface
+{
+    char cPad00[0x1e];
+    void SetGraphVars(bool abFootIKEnabled, bool abLegCastResults, bool abIsSynced)
+    {
+        bFootIKEnabledInGraph = abFootIKEnabled;
+        bLegCastResults = abLegCastResults;
+        bIsSynced = abIsSynced;
+    }
+
+    bool bFootIKEnabledInGraph; // 1e
+    bool bLegCastResults;       // 1f
+    bool bIsSynced;             // 20
+    char cPad21[0x7];
+};
+
+template <class T>
+class CastInterfaceArray
+{
+public:
+    T& operator[](unsigned int auiIndex) { return pData[auiIndex]; }
+
+    T* pData;
+};
+
+// the graph variables read
+extern const BSFixedString IsSyncedNameSC;
+extern const BSFixedString FootIKEnabledNameSC;
+extern const BSFixedString LegCastResultsSC;
+
+namespace
+{
+    // Copies each graph's foot IK variables into the reference's cast interface.
+    class ExtractFootIKGraphVarFunctor
+    {
+    public:
+        BSContainer::ForEachResult operator()(BShkbAnimationGraph& arhkbGraph);
+
+        BSTHashMap<const hkbCharacter*, BSTTuple<BSPointerHandle<TESObjectREFR>, int> >* pFootIKData;  // 00
+        CastInterfaceArray<FootIKCastInterface>* pCastInterfaces;                                    // 08
+        TESObjectREFR* pRef;                                                                         // 10
+    };
+}
+
+// src: PC_PDB_2019 0x140809b90
+BSContainer::ForEachResult ExtractFootIKGraphVarFunctor::operator()(BShkbAnimationGraph& arhkbGraph)
+{
+    BSTTuple<BSPointerHandle<TESObjectREFR>, int> refrAndCastInterfIdx;
+    if (pFootIKData->GetValue(&arhkbGraph.CharacterInstance, refrAndCastInterfIdx) && refrAndCastInterfIdx.second != -1)
+    {
+        bool bfootIKEnabledInGraph = false;
+        bool blegCastResults = false;
+        bool bisSynced = false;
+        pRef->AnimGraphHolder.GetGraphVariableImplBool(IsSyncedNameSC, bfootIKEnabledInGraph);
+        if (arhkbGraph.bFootIKEnabled)
+            pRef->AnimGraphHolder.GetGraphVariableImplBool(FootIKEnabledNameSC, blegCastResults);
+        pRef->AnimGraphHolder.GetGraphVariableImplBool(LegCastResultsSC, bisSynced);
+        (*pCastInterfaces)[refrAndCastInterfIdx.second].SetGraphVars(bfootIKEnabledInGraph, blegCastResults, bisSynced);
+    }
+    return BSContainer::kContinue;
+}
+}   // namespace ns_ExtractFootIKGraphVarFunctor_operator_call
+
+// @f4 0x140809ce0
+namespace ns_QueryFootIKGraphVarFunctor_operator_call {
+class BShkbAnimationGraph {
+public:
+	char pad[0x1c8];
+	int characterInstance;
+};
+
+// BSCRC32::GenerateCRC  // src: PC_PDB_2019 0x141b10830
+void BSCRC32_GenerateCRC_uint64(unsigned int& out, unsigned __int64 key, unsigned int init);
+
+struct GraphVarValue {
+	int tag;
+	unsigned int index;
+	GraphVarValue& operator=(const GraphVarValue& other)
+	{
+		if (&other != this)
+			index = other.index;
+		return *this;
+	}
+};
+
+struct GraphVarEntry {
+	unsigned __int64 key;
+	GraphVarValue value;
+	GraphVarEntry* next;
+};
+
+struct GraphVarMap {
+	char p0[0xc];
+	unsigned int size;
+	char p1[8];
+	GraphVarEntry* sentinel;
+	char p2[8];
+	GraphVarEntry* table;
+	bool get(unsigned int hash, unsigned __int64 key, GraphVarValue& out)
+	{
+		GraphVarEntry* found = 0;
+		if (table) {
+			GraphVarEntry* e = &table[hash & (size - 1)];
+			if (e && e->next) {
+				do {
+					if (e->key == key) {
+						found = e;
+						break;
+					}
+					e = e->next;
+				} while (e && e != sentinel);
+			}
+		}
+		bool hit = found != 0;
+		if (hit)
+			out = found->value;
+		return hit;
+	}
+};
+
+struct RaycastInterface {
+	char p[0x1e];
+	unsigned char a, b, c;
+	char q[7];
+};
+
+struct RaycastInterfaceArray { RaycastInterface* data; };
+
+struct QueryFootIKGraphVarFunctor {
+	GraphVarMap& map;
+	RaycastInterfaceArray* array;
+	unsigned char& outA;
+	unsigned char& outC;
+	unsigned char& outB;
+	int operator()(BShkbAnimationGraph& graph);
+};
+
+// src: PC_PDB_2019 0x140809ce0  (anonymous namespace QueryFootIKGraphVarFunctor::operator())
+int QueryFootIKGraphVarFunctor::operator()(BShkbAnimationGraph& graph)
+{
+	GraphVarMap& table = map;
+	unsigned int hash;
+	BSCRC32_GenerateCRC_uint64(hash, (unsigned __int64)&graph.characterInstance, 0);
+	GraphVarValue refrAndCastInterfIdx;
+	if (table.get(hash, (unsigned __int64)&graph.characterInstance, refrAndCastInterfIdx)) {
+		unsigned int idx = refrAndCastInterfIdx.index;
+		if (idx != 0xFFFFFFFFu) {
+			unsigned char& dstC = outC;
+			unsigned char& dstB = outB;
+			RaycastInterface* r = &array->data[idx];
+			outA = r->a;
+			dstB = r->b;
+			dstC = r->c;
+		}
+	}
+	return 1;
+}
+}   // namespace ns_QueryFootIKGraphVarFunctor_operator_call
+
+// @f4 0x140809dc0
+namespace ns_RegisterFootIKDataFunctor_operator_call {
+// (anonymous namespace)::RegisterFootIKDataFunctor::operator() (0x140809dc0): files a graph's character under the
+// reference that owns it, unless it is filed already.
+
+namespace BSCRC32
+{
+    void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
+    void GenerateCRC(unsigned int& uiCRC, unsigned int uiData, unsigned int uiSeed);
+}
+
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        kStop = 0,
+        kContinue = 1
+    };
+}
+
+template <class T1, class T2>
+struct BSTTuple
+{
+    T1 first;
+    T2 second;
+};
+
+struct BSTScatterTableDefaultKVStorage
+{
+};
+
+template <class Key>
+struct BSTScatterTableDefaultHashPolicy
+{
+    unsigned int operator()(const Key& kKey) const
+    {
+        unsigned int uiHash;
+        BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey, 0);
+        return uiHash;
+    }
+};
+
+template <class Key, class Value, class Storage>
+struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+
+template <class Entry>
+struct BSTScatterTableHeapAllocator
+{
+};
+
+template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
+struct BSTScatterTableTraits
+{
+    typedef Key key_type;
+    typedef Value value_type;
+    typedef BSTScatterTableEntry<Key, Value, Storage> entry_type;
+    typedef HashPolicy hash_policy;
+};
+
+// src: modding community (layout)
+template <class Traits>
+class BSTScatterTableBase
+{
+public:
+    typedef typename Traits::key_type key_type;
+    typedef typename Traits::value_type value_type;
+    typedef typename Traits::entry_type entry_type;
+
+    bool QContainsKey(const key_type& kKey) const { return QContainsKeyImpl(kKey); }
+    template <class V>
+    bool GetValue(const key_type& kKey, V& rValue) const { return GetValueImpl(kKey, typename Traits::hash_policy()(kKey), rValue); }
+    entry_type* GetEntry(const key_type& kKey) const { return FindImpl(kKey); }
+
+    class const_iterator
+    {
+    public:
+        const_iterator(entry_type* apData, unsigned int auiCapacity) : pEntry(0), pEnd(0)
+        {
+            if (apData)
+            {
+                pEnd = apData + auiCapacity;
+                pEntry = apData;
+                while (!Done())
+                    ++pEntry;
+            }
+        }
+        // The end position.
+        explicit const_iterator(entry_type* apEntry) : pEntry(apEntry), pEnd(apEntry) {}
+        bool Done() const { return pEntry >= pEnd || pEntry->pNext; }
+        const_iterator& operator++()
+        {
+            do
+            {
+                ++pEntry;
+            } while (pEntry < pEnd && !pEntry->pNext);
+            return *this;
+        }
+        bool operator!=(const const_iterator& rhs) const { return pEntry != rhs.pEntry; }
+        entry_type& operator*() const { return *pEntry; }
+        entry_type* operator->() const { return pEntry; }
+        entry_type* pEntry;
+        entry_type* pEnd;
+    };
+    const_iterator begin() const { return const_iterator(pEntries, uiCapacity); }
+    const_iterator end() const { return const_iterator(pEntries ? pEntries + uiCapacity : 0); }
+    unsigned int QSize() const { return uiCapacity - uiFree; }
+
+protected:
+    template <class> friend class BSTScatterTableKernel;
+
+    entry_type* FindImpl(const key_type& kKey, unsigned int uiHash) const
+    {
+        entry_type* pFound = 0;
+        if (pEntries)
+        {
+            entry_type* pEntry = &pEntries[uiHash & (uiCapacity - 1)];
+            if (pEntry && pEntry->pNext)
+            {
+                do
+                {
+                    if (pEntry->kKey == kKey)
+                    {
+                        pFound = pEntry;
+                        break;
+                    }
+                    pEntry = pEntry->pNext;
+                    if (!pEntry)
+                        break;
+                } while (pEntry != pSentinel);
+            }
+        }
+        return pFound;
+    }
+
+    bool QContainsKeyImpl(const key_type& kKey) const;
+
+    // Visit every value until the functor stops.
+    template <class F>
+    void ForEachImpl(F& aFunctor) const
+    {
+        const_iterator it = begin();
+        const_iterator itEnd = end();
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+            eResult = aFunctor(it->kKey, it->kValue);
+    }
+
+    template <class V>
+    bool GetValueImpl(const key_type& kKey, unsigned int uiHash, V& rValue) const
+    {
+        entry_type* pEntry = FindImpl(kKey, uiHash);
+        bool bFound = pEntry ? true : false;
+        if (bFound)
+            rValue = pEntry->kValue;
+        return bFound;
+    }
+
+private:
+    void Rehash();
+
+protected:
+    unsigned int uiPad00;
+    unsigned int uiCapacity;
+    unsigned int uiFree;
+    unsigned int uiGood;
+    entry_type* pSentinel;
+    unsigned __int64 uiAllocatorPad;
+    entry_type* pEntries;
+};
+
+template <class Traits>
+inline bool BSTScatterTableBase<Traits>::QContainsKeyImpl(const key_type& kKey) const
+{
+    unsigned int uiHash = typename Traits::hash_policy()(kKey);
+    entry_type* pFound = 0;
+    if (pEntries)
+    {
+        entry_type* pEntry = &pEntries[uiHash & (uiCapacity - 1)];
+        if (pEntry && pEntry->pNext)
+        {
+            do
+            {
+                if (pEntry->kKey == kKey)
+                {
+                    pFound = pEntry;
+                    break;
+                }
+                pEntry = pEntry->pNext;
+                if (!pEntry)
+                    break;
+            } while (pEntry != pSentinel);
+        }
+    }
+    return pFound ? true : false;
+}
+
+
+template <class Traits>
+class BSTScatterTableKernel : public BSTScatterTableBase<Traits>
+{
+public:
+    typedef typename Traits::key_type key_type;
+    typedef typename Traits::value_type value_type;
+    typedef typename Traits::entry_type entry_type;
+
+    struct NoOpPreviousValueFunctor
+    {
+    };
+
+    entry_type* GetNewEntry(entry_type* apEntries);
+
+    template <class F>
+    bool SetAt(entry_type* apEntries, unsigned int auiHash, const key_type& akKey, const value_type& akValue, F& arFunctor);
+
+    __forceinline void SetAt(const key_type& akKey, const value_type& akValue)
+    {
+        unsigned int uiHash = typename Traits::hash_policy()(akKey);
+        NoOpPreviousValueFunctor kFunctor;
+        while (!SetAt(this->pEntries, uiHash, akKey, akValue, kFunctor))
+            this->Rehash();
+    }
+};
+
+
+// Stores the value under the key; false when the table must grow first.
+template <class Traits>
+template <class F>
+bool BSTScatterTableKernel<Traits>::SetAt(entry_type* apEntries, unsigned int auiHash, const key_type& akKey, const value_type& akValue, F& arFunctor)
+{
+    if (!apEntries)
+        return false;
+    entry_type* pBucket = &apEntries[auiHash & (this->uiCapacity - 1)];
+    if (!pBucket->pNext)
+    {
+        pBucket->kKey = akKey;
+        pBucket->kValue = akValue;
+        pBucket->pNext = this->pSentinel;
+        --this->uiFree;
+        return true;
+    }
+    entry_type* pEntry = pBucket;
+    do
+    {
+        if (pEntry->kKey == akKey)
+        {
+            pEntry->kValue = akValue;
+            return true;
+        }
+        pEntry = pEntry->pNext;
+    } while (pEntry != this->pSentinel);
+
+    entry_type* pFree = GetNewEntry(apEntries);
+    if (!pFree)
+        return false;
+    entry_type* pHome = &apEntries[typename Traits::hash_policy()(pBucket->kKey) & (this->uiCapacity - 1)];
+    if (pBucket == pHome)
+    {
+        pFree->kKey = akKey;
+        pFree->kValue = akValue;
+        pFree->pNext = pBucket->pNext;
+        pBucket->pNext = pFree;
+    }
+    else
+    {
+        entry_type* pPrev = pHome;
+        while (pPrev->pNext != pBucket)
+            pPrev = pPrev->pNext;
+        memcpy_s(pFree, sizeof(entry_type), pBucket, sizeof(entry_type));
+        pPrev->pNext = pFree;
+        pBucket->pNext = this->pSentinel;
+        pBucket->kKey = akKey;
+        pBucket->kValue = akValue;
+    }
+    return true;
+}
+
+template <class Key, class Value>
+class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatterTableDefaultKVStorage,
+                   public BSTScatterTableKernel<BSTScatterTableTraits<Key, Value, BSTScatterTableDefaultKVStorage,
+                                                                      BSTScatterTableDefaultHashPolicy<Key>,
+                                                                      BSTScatterTableHeapAllocator<BSTScatterTableEntry<Key, Value, BSTScatterTableDefaultKVStorage> >,
+                                                                      8> >
+{
+};
+
+template <unsigned int IndexBits, unsigned int AgeCountBits>
+class BSUntypedPointerHandle
+{
+public:
+    BSUntypedPointerHandle() : uiHandle(0) {}
+
+    unsigned int uiHandle;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Handle
+{
+};
+
+class TESObjectREFR
+{
+public:
+    BSPointerHandle<TESObjectREFR> GetHandle();
+};
+
+class hkbCharacter
+{
+public:
+    char cPad00[0x10];
+};
+
+class BShkbAnimationGraph
+{
+public:
+    char cPad000[0x1c8];
+    hkbCharacter Character;     // 1c8
+};
+
+namespace
+{
+    // Files each graph's character with its owner's handle, for the foot IK update.
+    class RegisterFootIKDataFunctor
+    {
+    public:
+        BSContainer::ForEachResult operator()(BShkbAnimationGraph& arhkbGraph);
+
+        BSTHashMap<const hkbCharacter*, BSTTuple<BSPointerHandle<TESObjectREFR>, int> >* pFootIKData;    // 00
+        TESObjectREFR* pOwner;                                                                          // 08
+    };
+}
+
+// src: PC_PDB_2019 0x140809dc0
+BSContainer::ForEachResult RegisterFootIKDataFunctor::operator()(BShkbAnimationGraph& arhkbGraph)
+{
+    const hkbCharacter* pCharacter = &arhkbGraph.Character;
+    BSTTuple<BSPointerHandle<TESObjectREFR>, int> kData;
+    if (!pFootIKData->GetValue(pCharacter, kData))
+    {
+        kData.first = pOwner->GetHandle();
+        kData.second = -1;
+        pFootIKData->SetAt(pCharacter, kData);
+    }
+    return BSContainer::kContinue;
+}
+}   // namespace ns_RegisterFootIKDataFunctor_operator_call
+
+// @f4 0x140809f00
+namespace ns_ReleaseFootIKDataFunctor_operator_call {
+extern uint32_t BSUntypedPointerHandle_21_5_hNull;
+void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
+
+struct AudioGraph
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    uint64_t unk78;
+    uint64_t unk80;
+    uint64_t unk88;
+    uint64_t unk90;
+    uint64_t unk98;
+    uint64_t unka0;
+    uint64_t unka8;
+    uint64_t unkb0;
+    uint64_t unkb8;
+    uint64_t unkc0;
+    uint64_t unkc8;
+    uint64_t unkd0;
+    uint64_t unkd8;
+    uint64_t unke0;
+    uint64_t unke8;
+    uint64_t unkf0;
+    uint64_t unkf8;
+    uint64_t unk100;
+    uint64_t unk108;
+    uint64_t unk110;
+    uint64_t unk118;
+    uint64_t unk120;
+    uint64_t unk128;
+    uint64_t unk130;
+    uint64_t unk138;
+    uint64_t unk140;
+    uint64_t unk148;
+    uint64_t unk150;
+    uint64_t unk158;
+    uint64_t unk160;
+    uint64_t unk168;
+    uint64_t unk170;
+    uint64_t unk178;
+    uint64_t unk180;
+    uint64_t unk188;
+    uint64_t unk190;
+    uint64_t unk198;
+    uint64_t unk1a0;
+    uint64_t unk1a8;
+    uint64_t unk1b0;
+    uint64_t unk1b8;
+    uint64_t unk1c0;
+    uint64_t hashKey;
+};
+
+struct RefAndCast
+{
+    uint32_t unk00;
+    uint32_t refrAndCastInterfIdx;
+
+    RefAndCast& operator=(const RefAndCast& other)
+    {
+        if (&other != this)
+        {
+            unk00 = other.unk00;
+            refrAndCastInterfIdx = other.refrAndCastInterfIdx;
+        }
+        return *this;
+    }
+};
+
+struct FootIKNode
+{
+    void* key;
+    RefAndCast pair;
+    FootIKNode* next;
+};
+
+struct FootIKManager
+{
+    uint64_t unk00;
+    uint32_t unk08;
+    uint32_t bucketCount;
+    uint32_t elementCount;
+    uint32_t unk14;
+    FootIKNode* sentinel;
+    uint64_t unk20;
+    FootIKNode* buckets;
+};
+
+struct CastInterfElement
+{
+    uint64_t unk00;
+    uint32_t field08;
+    uint32_t unk0c;
+    uint64_t field10;
+    uint32_t field18;
+    uint8_t field1c;
+    uint8_t field1d;
+    uint16_t unk1e;
+    uint64_t unk20;
+};
+
+struct CastInterfArray
+{
+    CastInterfElement* elements;
+};
+
+struct FootIKState
+{
+    FootIKManager* manager;
+    CastInterfArray* array;
+};
+
+// src: PC_PDB_2019 0x140809f00
+int ReleaseFootIKDataFunctor_operator_call(FootIKState* self, AudioGraph* graph)
+{
+    FootIKManager* manager = self->manager;
+    uint64_t key = (uint64_t)&graph->hashKey;
+    uint32_t crc;
+    BSCRC32_GenerateCRC_uint64(reinterpret_cast<uint32_t*>(&(crc)), key, 0);
+
+    FootIKNode* buckets = manager->buckets;
+    if (buckets == 0)
+        return 1;
+
+    uint32_t index = (manager->bucketCount - 1) & crc;
+    FootIKNode* node = &buckets[index];
+    if (node->next == 0)
+        return 1;
+
+    FootIKNode* previous = 0;
+    do
+    {
+        if (node->key == (void*)key)
+            goto found;
+        previous = node;
+        node = node->next;
+    } while (node != manager->sentinel);
+    goto done;
+
+found:
+    {
+        RefAndCast savedPair;
+        savedPair = node->pair;
+        uint32_t refrAndCastInterfIdx = savedPair.refrAndCastInterfIdx;
+
+        FootIKNode* next = node->next;
+        if (next == manager->sentinel)
+        {
+            if (previous != 0)
+                previous->next = manager->sentinel;
+            node->next = 0;
+        }
+        else
+        {
+            node->next = 0;
+            memcpy_s(node, sizeof(FootIKNode), next, sizeof(FootIKNode));
+            next->next = 0;
+        }
+        ++manager->elementCount;
+
+        if (refrAndCastInterfIdx == 0xFFFFFFFF)
+            goto done;
+
+        CastInterfElement* element = &self->array->elements[refrAndCastInterfIdx];
+        element->field1c = 1;
+        element->field1d = 1;
+        uint32_t interfId = BSUntypedPointerHandle_21_5_hNull;
+        (&element->field08)[0] = interfId;
+        element->field10 = 0;
+        element->field18 = 0;
+    }
+
+done:
+    return 1;
+}
+}   // namespace ns_ReleaseFootIKDataFunctor_operator_call
+
 // @f4 0x14080a010
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSFootIkRaycastInterfaceDB {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_hkbCharacter {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -1254,7 +3289,7 @@ struct OwnedObject
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSFootIkRaycastInterfaceDB(OwnedObject* object, uint32_t flags)
+void* BSTScatterTableEntry_scalar_deleting_dtor_hkbCharacter(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
@@ -1266,7 +3301,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSFootIkRaycastInterfaceDB(Owne
     }
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSFootIkRaycastInterfaceDB
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_hkbCharacter
 
 // @f4 0x14080a060
 namespace ns_BGSFootIkRaycastInterfaceDB_scalar_deleting_dtor {
@@ -1284,17 +3319,17 @@ struct Object
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSIFootIkRaycastInterfaceDB_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-extern void* BSTSingletonSDMBase_pinstanceS_72;
+extern void* BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB;
 void* BSTArray_CachedRaycastData_BSTArrayHeapAllocator_dtor(void*, int);
-void* BSTScatterTableBase_dtor_BGSFootIkRaycastInterfaceDB(void*);
+void* BSTScatterTableBase_dtor_hkbCharacter(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSFootIkRaycastInterfaceDB_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
     BSTArray_CachedRaycastData_BSTArrayHeapAllocator_dtor(&apArg1->m40, apArg2);
-    BSTScatterTableBase_dtor_BGSFootIkRaycastInterfaceDB(&apArg1->m18);
-    BSTSingletonSDMBase_pinstanceS_72 = 0;
+    BSTScatterTableBase_dtor_hkbCharacter(&apArg1->m18);
+    BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB = 0;
     apArg1->m0 = BSIFootIkRaycastInterfaceDB_vftable;
     if ((apArg2 & 1) != 0)
     {
@@ -1419,13 +3454,13 @@ uint64_t * hknpBSFootIKCollector_scalar_deleting_dtor(uint64_t *argument1,uint64
 }   // namespace ns_hknpBSFootIKCollector_scalar_deleting_dtor
 
 // @f4 0x14080a230
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSFootIkRaycastInterfaceDB {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_hkbCharacter {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 
-void BSTScatterTableHeapAllocator_Allocate_BGSFootIkRaycastInterfaceDB(uint64_t argument1,uint32_t argument2)
+void BSTScatterTableHeapAllocator_Allocate_hkbCharacter(uint64_t argument1,uint32_t argument2)
 {
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
@@ -1433,7 +3468,7 @@ void BSTScatterTableHeapAllocator_Allocate_BGSFootIkRaycastInterfaceDB(uint64_t 
   MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)((uint64_t)argument2 * 0x18), (uint64_t)(0), (uint64_t)(0));
   return;
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSFootIkRaycastInterfaceDB
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_hkbCharacter
 
 // @f4 0x14080a280
 namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_Clear {
@@ -1495,8 +3530,8 @@ void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ConstructDefaultItems(int6
 }   // namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ConstructDefaultItems
 
 // @f4 0x14080a340
-namespace ns_BSTScatterTableKernel_ConstructEntry_BGSFootIkRaycastInterfaceDB {
-void BSTScatterTableKernel_ConstructEntry_BGSFootIkRaycastInterfaceDB(uint64_t *argument1,uint64_t argument2,uint64_t *argument3,uint32_t *argument4)
+namespace ns_BSTScatterTableKernel_ConstructEntry_hkbCharacter {
+void BSTScatterTableKernel_ConstructEntry_hkbCharacter(uint64_t *argument1,uint64_t argument2,uint64_t *argument3,uint32_t *argument4)
 {
   if (argument1 != (uint64_t *)0x0) {
     *argument1 = *argument3;
@@ -1506,27 +3541,27 @@ void BSTScatterTableKernel_ConstructEntry_BGSFootIkRaycastInterfaceDB(uint64_t *
   }
   return;
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSFootIkRaycastInterfaceDB
+}   // namespace ns_BSTScatterTableKernel_ConstructEntry_hkbCharacter
 
 // @f4 0x14080a360
 namespace ns_BSTSingletonSDMOpStaticBuffer_BGSFootIkRaycastInterfaceDB_Create {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_24[];
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BGSFootIkRaycastInterfaceDB[];
 void BGSFootIkRaycastInterfaceDB_ctor(void*);
 
 void BSTSingletonSDMOpStaticBuffer_BGSFootIkRaycastInterfaceDB_Create()
 {
-    BGSFootIkRaycastInterfaceDB_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_24);
+    BGSFootIkRaycastInterfaceDB_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BGSFootIkRaycastInterfaceDB);
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_BGSFootIkRaycastInterfaceDB_Create
 
 // @f4 0x14080a370
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSFootIkRaycastInterfaceDB {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_hkbCharacter {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSFootIkRaycastInterfaceDB(void* apArg1, void* apArg2)
+void BSTScatterTableHeapAllocator_Deallocate_hkbCharacter(void* apArg1, void* apArg2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -1534,7 +3569,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSFootIkRaycastInterfaceDB(void* a
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg2, 0);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSFootIkRaycastInterfaceDB
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_hkbCharacter
 
 // @f4 0x14080a3d0
 namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_DestructItems {
@@ -1565,19 +3600,19 @@ void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_DestructItems(Owner* owner
 }   // namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x14080a410
-namespace ns_BSTHashMapBase_GetAt_BGSFootIkRaycastInterfaceDB {
+namespace ns_BSTHashMapBase_GetAt_hkbCharacter {
 struct HashTable;
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& hash, void* key, uint32_t seed);  // CalculateCRC32_64 (src: F4SE 0.6.23 GameUtilities.cpp)
-bool BSTScatterTableKernel_GetAt_BGSFootIkRaycastInterfaceDB(HashTable* table, void* entries, uint32_t hash, void* const& key, void*& value);
+void BSCRC32_GenerateCRC_uint64(uint32_t& hash, void* key, uint32_t seed);  // CalculateCRC32_64 (src: F4SE 0.6.23 GameUtilities.cpp)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB(HashTable* table, void* entries, uint32_t hash, void* const& key, void*& value);
 
 struct HashTable
 {
     bool Lookup(void* const& key, void*& value)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, key, 0);
-        return BSTScatterTableKernel_GetAt_BGSFootIkRaycastInterfaceDB(this, entries, hash, key, value);
+        BSCRC32_GenerateCRC_uint64(hash, key, 0);
+        return BSTScatterTableKernel_GetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB(this, entries, hash, key, value);
     }
 
     uint8_t unknown000[0x20];
@@ -1591,14 +3626,14 @@ struct TableOwner
 };
 
 // Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_BGSFootIkRaycastInterfaceDB(TableOwner* owner, void* const& key, void*& value)
+bool BSTHashMapBase_GetAt_hkbCharacter(TableOwner* owner, void* const& key, void*& value)
 {
     return owner->table.Lookup(key, value);
 }
-}   // namespace ns_BSTHashMapBase_GetAt_BGSFootIkRaycastInterfaceDB
+}   // namespace ns_BSTHashMapBase_GetAt_hkbCharacter
 
 // @f4 0x14080a470
-namespace ns_BSTScatterTableKernel_GetAt_BGSFootIkRaycastInterfaceDB_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB_2 {
 struct HashNode
 {
     void* key;
@@ -1619,7 +3654,7 @@ struct KeyReference
     void* pointer;
 };
 
-HashNode* BSTScatterTableKernel_GetAt_BGSFootIkRaycastInterfaceDB_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
+HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
 {
     HashNode* found = NULL;
     if (buckets != NULL)
@@ -1642,25 +3677,25 @@ HashNode* BSTScatterTableKernel_GetAt_BGSFootIkRaycastInterfaceDB_2(HashTable* t
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSFootIkRaycastInterfaceDB_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB_2
 
 // @f4 0x14080a4d0
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSFootIkRaycastInterfaceDB {
-extern void BSTScatterTableKernel_GetAt_BGSFootIkRaycastInterfaceDB(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint64_t, uint64_t, uint64_t);
+namespace ns_BSTScatterTableBase_GetAtImpl_hkbCharacter {
+extern void BSTScatterTableKernel_GetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
+extern void BSCRC32_GenerateCRC_uint64(uint64_t, uint64_t, uint64_t);
 
-void BSTScatterTableBase_GetAtImpl_BGSFootIkRaycastInterfaceDB(int64_t argument1,uint64_t *argument2,uint64_t argument3)
+void BSTScatterTableBase_GetAtImpl_hkbCharacter(int64_t argument1,uint64_t *argument2,uint64_t argument3)
 {
   uint32_t buffer8 [2];
 
-  BSCRC32_GenerateCRC_u_int_u_int64_u_int((uint64_t)(buffer8), (uint64_t)(*argument2), (uint64_t)(0));
-  BSTScatterTableKernel_GetAt_BGSFootIkRaycastInterfaceDB((uint64_t)(argument1), (uint64_t)(*(uint64_t *)(argument1 + 0x20)), (uint64_t)(buffer8[0]), (uint64_t)(argument2), (uint64_t)(argument3));
+  BSCRC32_GenerateCRC_uint64((uint64_t)(buffer8), (uint64_t)(*argument2), (uint64_t)(0));
+  BSTScatterTableKernel_GetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB((uint64_t)(argument1), (uint64_t)(*(uint64_t *)(argument1 + 0x20)), (uint64_t)(buffer8[0]), (uint64_t)(argument2), (uint64_t)(argument3));
   return;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSFootIkRaycastInterfaceDB
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_hkbCharacter
 
 // @f4 0x14080a540
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSFootIkRaycastInterfaceDB {
+namespace ns_BSTScatterTableKernel_GetNewEntry_hkbCharacter {
 // Takes a free entry from a scatter table: walks the free index down through the entry array until it reaches
 // an entry with no chain link, and counts it as used. Returns null when no entry is free.
 
@@ -1676,7 +3711,7 @@ public:
         Entry* next;
     };
 
-    Entry* BSTScatterTableKernel_GetNewEntry_BGSFootIkRaycastInterfaceDB(Entry* entries);
+    Entry* BSTScatterTableKernel_GetNewEntry_hkbCharacter(Entry* entries);
 
     unsigned char unknown000[4];
     uint32_t capacity;
@@ -1684,7 +3719,7 @@ public:
     uint32_t freeIndex;
 };
 
-ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BGSFootIkRaycastInterfaceDB(Entry* entries)
+ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_hkbCharacter(Entry* entries)
 {
     Entry* entry = 0;
     if (freeCount != 0)
@@ -1701,48 +3736,48 @@ ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BGSFootIkRa
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSFootIkRaycastInterfaceDB
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_hkbCharacter
 
 // @f4 0x14080a5b0
 namespace ns_BSTScatterTableDefaultHashPolicy_hkbCharacter_Hash {
 // Hashes one 64-bit value and stores the result through the first pointer.
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 // Hashes the value the caller points at, starting from a zero seed.
 uint32_t BSTScatterTableDefaultHashPolicy_hkbCharacter_Hash(void* unused, const uint64_t* value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
     return hash;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_hkbCharacter_Hash
 
 // @f4 0x14080a620
 namespace ns_BSTSingletonSDM_InitSDM_BGSFootIkRaycastInterfaceDB {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_24[];
-extern void* BSTSingletonSDMBase_pinstanceS_72;
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BGSFootIkRaycastInterfaceDB[];
+extern void* BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB;
 void* BGSFootIkRaycastInterfaceDB_ctor(void*);
 
 void BSTSingletonSDM_InitSDM_BGSFootIkRaycastInterfaceDB()
 {
-    if (BSTSingletonSDMBase_pinstanceS_72 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_72 = BGSFootIkRaycastInterfaceDB_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_24);
+        BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB = BGSFootIkRaycastInterfaceDB_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BGSFootIkRaycastInterfaceDB);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BGSFootIkRaycastInterfaceDB
 
 // @f4 0x14080a650
 namespace ns_BSTSingletonSDMBase_InitSDM_BGSFootIkRaycastInterfaceDB {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_24[];
-extern void* BSTSingletonSDMBase_pinstanceS_72;
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BGSFootIkRaycastInterfaceDB[];
+extern void* BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB;
 void* BGSFootIkRaycastInterfaceDB_ctor(void*);
 
 void BSTSingletonSDMBase_InitSDM_BGSFootIkRaycastInterfaceDB()
 {
-    if (BSTSingletonSDMBase_pinstanceS_72 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_72 = BGSFootIkRaycastInterfaceDB_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_24);
+        BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB = BGSFootIkRaycastInterfaceDB_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BGSFootIkRaycastInterfaceDB);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BGSFootIkRaycastInterfaceDB
@@ -1756,14 +3791,14 @@ struct Object
     virtual void vf0(int);
 };
 
-extern Object* BSTSingletonSDMBase_pinstanceS_72;
+extern Object* BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB;
 
 void BSTSingletonSDM_KillSDM_BGSFootIkRaycastInterfaceDB()
 {
-    if (BSTSingletonSDMBase_pinstanceS_72 != 0)
+    if (BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB != 0)
     {
-        BSTSingletonSDMBase_pinstanceS_72->vf0(0);
-        BSTSingletonSDMBase_pinstanceS_72 = 0;
+        BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB->vf0(0);
+        BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB = 0;
     }
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BGSFootIkRaycastInterfaceDB
@@ -1777,39 +3812,39 @@ struct Object
     virtual void vf0(int);
 };
 
-extern Object* BSTSingletonSDMBase_pinstanceS_72;
+extern Object* BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB;
 
 void BSTSingletonSDMBase_KillSDM_BGSFootIkRaycastInterfaceDB()
 {
-    if (BSTSingletonSDMBase_pinstanceS_72 != 0)
+    if (BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB != 0)
     {
-        BSTSingletonSDMBase_pinstanceS_72->vf0(0);
-        BSTSingletonSDMBase_pinstanceS_72 = 0;
+        BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB->vf0(0);
+        BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB = 0;
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BGSFootIkRaycastInterfaceDB
 
 // @f4 0x14080a700
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSFootIkRaycastInterfaceDB {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_hkbCharacter {
 class hkbCharacter;
 
 struct CharacterMapKernel
 {
-    static void BSTScatterTableKernel_NoOpFunctor_BGSFootIkRaycastInterfaceDB(const hkbCharacter* const& __formal, const void* __formal2);
+    static void BSTScatterTableKernel_NoOpFunctor_hkbCharacter(const hkbCharacter* const& __formal, const void* __formal2);
 };
 
-void CharacterMapKernel::BSTScatterTableKernel_NoOpFunctor_BGSFootIkRaycastInterfaceDB(const hkbCharacter* const&, const void*)
+void CharacterMapKernel::BSTScatterTableKernel_NoOpFunctor_hkbCharacter(const hkbCharacter* const&, const void*)
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSFootIkRaycastInterfaceDB
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_hkbCharacter
 
 // @f4 0x14080a710
 namespace ns_BSTSingletonSDMOpStaticBuffer_BGSFootIkRaycastInterfaceDB_QBuffer {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_24[];
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BGSFootIkRaycastInterfaceDB[];
 
 void* BSTSingletonSDMOpStaticBuffer_BGSFootIkRaycastInterfaceDB_QBuffer()
 {
-    return BSTSingletonSDMOpStaticBuffer_cBuffer_24;
+    return BSTSingletonSDMOpStaticBuffer_cBuffer_BGSFootIkRaycastInterfaceDB;
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_BGSFootIkRaycastInterfaceDB_QBuffer
 
@@ -1872,7 +3907,7 @@ bool CachedRaycastData::QGraphCastResults() const
 }   // namespace ns_CachedRaycastData_QGraphCastResults
 
 // @f4 0x14080a760
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSFootIkRaycastInterfaceDB {
+namespace ns_BSTScatterTableDefaultKVStorage_QKey_hkbCharacter {
 // src: PC_PDB_2019 0x14080a760  BSTScatterTableEntry::QKey
 struct hkbCharacter;
 
@@ -1885,10 +3920,10 @@ const hkbCharacter* const& BSTScatterTableEntry::QKey() const
 {
     return *(const hkbCharacter* const*)this;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSFootIkRaycastInterfaceDB
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_hkbCharacter
 
 // @f4 0x14080a770
-namespace ns_BSTScatterTableEntry_QKey_BGSFootIkRaycastInterfaceDB {
+namespace ns_BSTScatterTableEntry_QKey_hkbCharacter {
 // src: PC_PDB_2019 0x14080a770  BSTScatterTableEntry::QKey
 struct hkbCharacter;
 
@@ -1901,7 +3936,7 @@ hkbCharacter* const& BSTScatterTableEntry::QKey() const
 {
     return *(hkbCharacter* const*)this;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSFootIkRaycastInterfaceDB
+}   // namespace ns_BSTScatterTableEntry_QKey_hkbCharacter
 
 // @f4 0x14080a780
 namespace ns_CachedRaycastData_QRefr {
@@ -1951,17 +3986,17 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > CachedRaycastData
 }   // namespace ns_CachedRaycastData_QRefr
 
 // @f4 0x14080a790
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSFootIkRaycastInterfaceDB {
-extern unsigned char BSTScatterTableKernel_deadbeef_169[];
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_hkbCharacter {
+extern unsigned char BSTScatterTableKernel_deadbeef_hkbCharacter[];
 
-void* BSTScatterTableKernel_QTerminatorAddr_BGSFootIkRaycastInterfaceDB()
+void* BSTScatterTableKernel_QTerminatorAddr_hkbCharacter()
 {
-    return BSTScatterTableKernel_deadbeef_169;
+    return BSTScatterTableKernel_deadbeef_hkbCharacter;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSFootIkRaycastInterfaceDB
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_hkbCharacter
 
 // @f4 0x14080a7a0
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSFootIkRaycastInterfaceDB {
+namespace ns_BSTScatterTableDefaultKVStorage_QValue_hkbCharacter {
 // An object whose second word is handed out by address.
 struct Object
 {
@@ -1970,14 +4005,14 @@ struct Object
 };
 
 // Returns the address of the object's field at 0x08.
-uint64_t* BSTScatterTableDefaultKVStorage_QValue_BGSFootIkRaycastInterfaceDB(Object* object)
+uint64_t* BSTScatterTableDefaultKVStorage_QValue_hkbCharacter(Object* object)
 {
     return &object->unk08;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSFootIkRaycastInterfaceDB
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_hkbCharacter
 
 // @f4 0x14080a7b0
-namespace ns_BSTScatterTableEntry_QValue_BGSFootIkRaycastInterfaceDB {
+namespace ns_BSTScatterTableEntry_QValue_hkbCharacter {
 // An object whose second word is handed out by address.
 struct Object
 {
@@ -1986,14 +4021,14 @@ struct Object
 };
 
 // Returns the address of the object's field at 0x08.
-uint64_t* BSTScatterTableEntry_QValue_BGSFootIkRaycastInterfaceDB(Object* object)
+uint64_t* BSTScatterTableEntry_QValue_hkbCharacter(Object* object)
 {
     return &object->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_BGSFootIkRaycastInterfaceDB
+}   // namespace ns_BSTScatterTableEntry_QValue_hkbCharacter
 
 // @f4 0x14080a7c0
-namespace ns_BSTScatterTableBase_Rehash_BGSFootIkRaycastInterfaceDB {
+namespace ns_BSTScatterTableBase_Rehash_hkbCharacter {
 // Grows a heap-allocated scatter table to twice its size and moves every used entry into the new block.
 
 // The engine heap.  src: PC_PDB_2019
@@ -2169,15 +4204,15 @@ typedef BSTScatterTableTraits<const hkbCharacter*, BSTTuple<BSPointerHandle<TESO
 
 // src: PC_PDB_2019 0x14080a7c0
 template void BSTScatterTableBase<TableTraits>::Rehash();
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSFootIkRaycastInterfaceDB
+}   // namespace ns_BSTScatterTableBase_Rehash_hkbCharacter
 
 // @f4 0x14080a8d0
-namespace ns_BSTHashMapBase_RemoveAt_BGSFootIkRaycastInterfaceDB {
+namespace ns_BSTHashMapBase_RemoveAt_hkbCharacter {
 // addr: 0x14080a8d0
 // src: PC_PDB_2019 0x14080a8d0
 // src: public symbol name, PC_PDB_2019 0x14080a8d0
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 
 struct ScatterTable {
     char unknown000[0x20];
@@ -2188,7 +4223,7 @@ struct ExtractValueFunctor {
     void* value;
 };
 
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSFootIkRaycastInterfaceDB(ScatterTable* table, void* entries, uint32_t hash, void** key, ExtractValueFunctor* functor);
+bool BSTScatterTableKernel_ConditionalRemoveAt_hkbCharacter(ScatterTable* table, void* entries, uint32_t hash, void** key, ExtractValueFunctor* functor);
 
 struct HashMap {
     void** vtable;
@@ -2196,47 +4231,47 @@ struct HashMap {
 };
 
 // Removes the entry for the given key from the map.
-void BSTHashMapBase_RemoveAt_BGSFootIkRaycastInterfaceDB(HashMap* map, void** key, void* value)
+void BSTHashMapBase_RemoveAt_hkbCharacter(HashMap* map, void** key, void* value)
 {
     ScatterTable* table = &map->table;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     ExtractValueFunctor functor;
     functor.value = value;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSFootIkRaycastInterfaceDB(table, table->entries, hash, key, &functor);
+    BSTScatterTableKernel_ConditionalRemoveAt_hkbCharacter(table, table->entries, hash, key, &functor);
 }
-}   // namespace ns_BSTHashMapBase_RemoveAt_BGSFootIkRaycastInterfaceDB
+}   // namespace ns_BSTHashMapBase_RemoveAt_hkbCharacter
 
 // @f4 0x14080a930
-namespace ns_BSTScatterTableKernel_RemoveAt_BGSFootIkRaycastInterfaceDB {
-void BSTScatterTableKernel_ConditionalRemoveAt_BGSFootIkRaycastInterfaceDB(void* object, void* source, void* count, void* context, void*& value);
+namespace ns_BSTScatterTableKernel_RemoveAt_hkbCharacter {
+void BSTScatterTableKernel_ConditionalRemoveAt_hkbCharacter(void* object, void* source, void* count, void* context, void*& value);
 
-void BSTScatterTableKernel_RemoveAt_BGSFootIkRaycastInterfaceDB(void* object, void* source, void* count, void* context, void* value)
+void BSTScatterTableKernel_RemoveAt_hkbCharacter(void* object, void* source, void* count, void* context, void* value)
 {
     void* copy = value;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSFootIkRaycastInterfaceDB(object, source, count, context, copy);
+    BSTScatterTableKernel_ConditionalRemoveAt_hkbCharacter(object, source, count, context, copy);
 }
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_BGSFootIkRaycastInterfaceDB
+}   // namespace ns_BSTScatterTableKernel_RemoveAt_hkbCharacter
 
 // @f4 0x14080a960
-namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSFootIkRaycastInterfaceDB {
-extern void BSTScatterTableKernel_ConditionalRemoveAt_BGSFootIkRaycastInterfaceDB(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint64_t, uint64_t, uint64_t);
+namespace ns_BSTScatterTableBase_RemoveAtImpl_hkbCharacter {
+extern void BSTScatterTableKernel_ConditionalRemoveAt_hkbCharacter(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
+extern void BSCRC32_GenerateCRC_uint64(uint64_t, uint64_t, uint64_t);
 
-void BSTScatterTableBase_RemoveAtImpl_BGSFootIkRaycastInterfaceDB(int64_t argument1,uint64_t *argument2,uint64_t argument3)
+void BSTScatterTableBase_RemoveAtImpl_hkbCharacter(int64_t argument1,uint64_t *argument2,uint64_t argument3)
 {
   uint32_t buffer8 [2];
   uint64_t home18;
 
-  BSCRC32_GenerateCRC_u_int_u_int64_u_int((uint64_t)(buffer8), (uint64_t)(*argument2), (uint64_t)(0));
+  BSCRC32_GenerateCRC_uint64((uint64_t)(buffer8), (uint64_t)(*argument2), (uint64_t)(0));
   home18 = argument3;
-  BSTScatterTableKernel_ConditionalRemoveAt_BGSFootIkRaycastInterfaceDB((uint64_t)(argument1), (uint64_t)(*(uint64_t *)(argument1 + 0x20)), (uint64_t)(buffer8[0]), (uint64_t)(argument2), (uint64_t)(&home18));
+  BSTScatterTableKernel_ConditionalRemoveAt_hkbCharacter((uint64_t)(argument1), (uint64_t)(*(uint64_t *)(argument1 + 0x20)), (uint64_t)(buffer8[0]), (uint64_t)(argument2), (uint64_t)(&home18));
   return;
 }
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSFootIkRaycastInterfaceDB
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_hkbCharacter
 
 // @f4 0x14080aa10
-namespace ns_BSTScatterTableKernel_SetAt_BGSFootIkRaycastInterfaceDB_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB_2 {
 struct ScatterEntry {
     uint64_t key;
     uint8_t val[8];
@@ -2244,8 +4279,8 @@ struct ScatterEntry {
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSFootIkRaycastInterfaceDB(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_hkbCharacter(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -2268,9 +4303,9 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, ScatterEntry* src
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSFootIkRaycastInterfaceDB(this, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_hkbCharacter(this, entries);
             uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
             ScatterEntry* home = &entries[existingHash & (capacity - 1)];
             if (entry == home) {
                 memcpy_s(freeEntry, sizeof(ScatterEntry), srcEntry, sizeof(ScatterEntry));
@@ -2290,22 +4325,22 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, ScatterEntry* src
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSFootIkRaycastInterfaceDB_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB_2
 
 // @f4 0x14080ab60
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSFootIkRaycastInterfaceDB_2 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB_2 {
 // Inserts a key and its value into a scatter table keyed by 64-bit values, growing the table until the
 // insertion succeeds.
 
 typedef unsigned int uint32_t;
 typedef unsigned long long uint64_t;
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);  // the engine's hash of a 64-bit key
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);  // the engine's hash of a 64-bit key
 
 inline uint32_t HashKey(const uint64_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
     return hash;
 }
 
@@ -2323,22 +4358,22 @@ public:
 
     // Inserts into a table with room; false when it has none. The last argument is a one-byte out flag that
     // this callee leaves unset.
-    bool BSTScatterTableKernel_SetAt_BGSFootIkRaycastInterfaceDB(Entry* table, uint32_t hash, const uint64_t& key, const uint64_t& value, bool& flag);
-    void BSTScatterTableBase_Rehash_BGSFootIkRaycastInterfaceDB();  // grows the table
-    void BSTScatterTableBase_SetAtImpl_BGSFootIkRaycastInterfaceDB_2(const uint64_t& key, const uint64_t& value);
+    bool BSTScatterTableKernel_SetAt_hkbCharacter(Entry* table, uint32_t hash, const uint64_t& key, const uint64_t& value, bool& flag);
+    void BSTScatterTableBase_Rehash_hkbCharacter();  // grows the table
+    void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB_2(const uint64_t& key, const uint64_t& value);
 
     unsigned char unknown000[0x20];
     Entry* entries;
 };
 
-void ScatterTable::BSTScatterTableBase_SetAtImpl_BGSFootIkRaycastInterfaceDB_2(const uint64_t& key, const uint64_t& value)
+void ScatterTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB_2(const uint64_t& key, const uint64_t& value)
 {
     uint32_t hash = HashKey(key);
     bool flag;
-    while (!BSTScatterTableKernel_SetAt_BGSFootIkRaycastInterfaceDB(entries, hash, key, value, flag))
-        BSTScatterTableBase_Rehash_BGSFootIkRaycastInterfaceDB();
+    while (!BSTScatterTableKernel_SetAt_hkbCharacter(entries, hash, key, value, flag))
+        BSTScatterTableBase_Rehash_hkbCharacter();
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSFootIkRaycastInterfaceDB_2
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB_2
 
 // @f4 0x14080ac10
 namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_SetSize {
@@ -2605,34 +4640,34 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSFootIkRaycastInterfaceDB
 
 // @f4 0x142a6c360
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSFootIkRaycastInterfaceDB {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFootIkRaycastInterfaceDB;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSFootIkRaycastInterfaceDB {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSFootIkRaycastInterfaceDB;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSFootIkRaycastInterfaceDB(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFootIkRaycastInterfaceDB);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSFootIkRaycastInterfaceDB(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSFootIkRaycastInterfaceDB);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSFootIkRaycastInterfaceDB
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSFootIkRaycastInterfaceDB
 
 // @f4 0x142a6c370
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSFootIkRaycastInterfaceDB_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFootIkRaycastInterfaceDB_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSFootIkRaycastInterfaceDB {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSFootIkRaycastInterfaceDB;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSFootIkRaycastInterfaceDB_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFootIkRaycastInterfaceDB_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSFootIkRaycastInterfaceDB(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSFootIkRaycastInterfaceDB);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSFootIkRaycastInterfaceDB_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSFootIkRaycastInterfaceDB
 
 // @f4 0x142a6c380
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSFootIkRaycastInterfaceDB_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFootIkRaycastInterfaceDB_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInterfaceDB {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInterfaceDB;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSFootIkRaycastInterfaceDB_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFootIkRaycastInterfaceDB_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInterfaceDB(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInterfaceDB);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSFootIkRaycastInterfaceDB_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInterfaceDB
 
 // @f4 0x142a6c390
 namespace ns_init_CachedCharacterMapLockS {
@@ -2670,11 +4705,11 @@ void init_DEG_1_BGSFootIkRaycastInterfaceDB()
 // @f4 0x142a6c3e0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSFootIkRaycastInterfaceDB {
 extern unsigned char EmptyIdentifierSC_BGSFootIkRaycastInterfaceDB[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSFootIkRaycastInterfaceDB()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSFootIkRaycastInterfaceDB, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSFootIkRaycastInterfaceDB, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSFootIkRaycastInterfaceDB
 
@@ -2849,31 +4884,31 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSFootIkRaycastInterfaceDB
 
 // @f4 0x142bc27f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFootIkRaycastInterfaceDB {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSFootIkRaycastInterfaceDB {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFootIkRaycastInterfaceDB()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSFootIkRaycastInterfaceDB()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFootIkRaycastInterfaceDB
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSFootIkRaycastInterfaceDB
 
 // @f4 0x142bc2800
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFootIkRaycastInterfaceDB_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSFootIkRaycastInterfaceDB {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFootIkRaycastInterfaceDB_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSFootIkRaycastInterfaceDB()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFootIkRaycastInterfaceDB_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSFootIkRaycastInterfaceDB
 
 // @f4 0x142bc2810
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFootIkRaycastInterfaceDB_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInterfaceDB {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFootIkRaycastInterfaceDB_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInterfaceDB()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFootIkRaycastInterfaceDB_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInterfaceDB
 
 // @f4 0x142bc2820
 namespace ns_atexit_FootIKEnabledNameSC {

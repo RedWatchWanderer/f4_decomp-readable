@@ -118,7 +118,7 @@ struct TextureDBState {
     }
   } ReleaseQueueData;
 };
-extern TextureDBState *BSTSingletonSDMBase_pinstanceS_23;
+extern TextureDBState *BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 namespace BSResource {
 template <class E, class DB> class RHandleType {
@@ -128,7 +128,7 @@ public:
   ~RHandleType() {
     if (pEntry) {
       E *released = pEntry;
-      TextureDBState *state = BSTSingletonSDMBase_pinstanceS_23;
+      TextureDBState *state = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
       if (EntryDBBaseUtil::ReleaseEntryAction(released))
         state->ReleaseQueueData.Push(released, 63);
     }
@@ -220,12 +220,12 @@ void BSLightingShaderMaterialBase::LoadTextureSet(const char *apcFilename,
 
 // @f4 0x1428272e0
 namespace ns_BSLightingShaderMaterial_Create {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };

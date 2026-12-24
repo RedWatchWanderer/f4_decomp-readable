@@ -187,7 +187,7 @@ enum XML_ParamEntityParsing {
   XML_PARAM_ENTITY_PARSING_ALWAYS
 };
 void __cdecl
-XML_ParserFree_2(XML_Parser parser);
+XML_ParserFree(XML_Parser parser);
 typedef struct position {
   XML_Size lineNumber;
   XML_Size columnNumber;
@@ -250,8 +250,8 @@ typedef struct {
   ENCODING initEnc;
   const ENCODING **encPtr;
 } INIT_ENCODING;
-const ENCODING *XmlGetUtf8InternalEncoding_2(void);
-const ENCODING *XmlGetUtf8InternalEncodingNS_2(void);
+const ENCODING *XmlGetUtf8InternalEncoding(void);
+const ENCODING *XmlGetUtf8InternalEncodingNS(void);
 typedef struct prolog_state {
   int ( *handler) (struct prolog_state *state,
                           int tok,
@@ -397,16 +397,16 @@ typedef enum XML_Error  Processor(XML_Parser parser,
                                          const char *start,
                                          const char *end,
                                          const char **endPtr);
-DTD * dtdCreate_2(const XML_Memory_Handling_Suite *ms);
+DTD * dtdCreate(const XML_Memory_Handling_Suite *ms);
 static void 
 poolInit(STRING_POOL *, const XML_Memory_Handling_Suite *ms);
 XML_Parser
-parserCreate_2(const XML_Char *encodingName,
+parserCreate(const XML_Char *encodingName,
              const XML_Memory_Handling_Suite *memsuite,
              const XML_Char *nameSep,
              DTD *dtd);
 void
-parserInit_XML_ParserStruct_char(XML_Parser parser, const XML_Char *encodingName);
+parserInit(XML_Parser parser, const XML_Char *encodingName);
 struct XML_ParserStruct {
   void *m_userData;
   void *m_handlerArg;
@@ -500,13 +500,13 @@ struct XML_ParserStruct {
   unsigned long m_hash_secret_salt;
 };
 void
-parserInit_XML_ParserStruct_char(XML_Parser parser, const XML_Char *encodingName)
+parserInit(XML_Parser parser, const XML_Char *encodingName)
 ;
 void __cdecl
-XML_ParserFree_2(XML_Parser parser)
+XML_ParserFree(XML_Parser parser)
 ;
 DTD *
-dtdCreate_2(const XML_Memory_Handling_Suite *ms)
+dtdCreate(const XML_Memory_Handling_Suite *ms)
 ;
 static void 
 poolInit(STRING_POOL *pool, const XML_Memory_Handling_Suite *ms)
@@ -521,7 +521,7 @@ poolInit(STRING_POOL *pool, const XML_Memory_Handling_Suite *ms)
 
 /* src: expat 2.1.0, the library's own source (name bound in the shared map) */
 XML_Parser
-parserCreate_2(const XML_Char *encodingName,
+parserCreate(const XML_Char *encodingName,
              const XML_Memory_Handling_Suite *memsuite,
              const XML_Char *nameSep,
              DTD *dtd)
@@ -568,7 +568,7 @@ parserCreate_2(const XML_Char *encodingName,
   if (dtd)
     (parser->m_dtd) = dtd;
   else {
-    (parser->m_dtd) = dtdCreate_2(&parser->m_mem);
+    (parser->m_dtd) = dtdCreate(&parser->m_mem);
     if ((parser->m_dtd) == NULL) {
       (parser->m_mem.free_fcn(((parser->m_dataBuf))));
       (parser->m_mem.free_fcn(((parser->m_atts))));
@@ -591,18 +591,18 @@ parserCreate_2(const XML_Char *encodingName,
   (parser->m_nsAttsPower) = 0;
   poolInit(&(parser->m_tempPool), &(parser->m_mem));
   poolInit(&(parser->m_temp2Pool), &(parser->m_mem));
-  parserInit_XML_ParserStruct_char(parser, encodingName);
+  parserInit(parser, encodingName);
   if (encodingName && !(parser->m_protocolEncodingName)) {
-    XML_ParserFree_2(parser);
+    XML_ParserFree(parser);
     return NULL;
   }
   if (nameSep) {
     (parser->m_ns) = ((XML_Bool) 1);
-    (parser->m_internalEncoding) = XmlGetUtf8InternalEncodingNS_2();
+    (parser->m_internalEncoding) = XmlGetUtf8InternalEncodingNS();
     (parser->m_namespaceSeparator) = *nameSep;
   }
   else {
-    (parser->m_internalEncoding) = XmlGetUtf8InternalEncoding_2();
+    (parser->m_internalEncoding) = XmlGetUtf8InternalEncoding();
   }
   return parser;
 }

@@ -1,751 +1,460 @@
 // Functions of game/misc/Main in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
-#include <new>
-#include <windows.h>
-#include <string.h>
 #include <intrin.h>
-#include "BSTArray_inst.h"
-#include "MemoryManager.h"
-#include "Setting.h"
+#include "BSSpinLock.h"
 
-// @f4 0x140d35c10
-namespace ns_Main_ctor {
-// src: PC_PDB_2019 0x140d35c10
+// @f4 0x140d41170
+namespace ns_PreloadCellsOnPath {
+namespace {
 
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apAllocator);
-void BSTArrayBase_ctor(BSTArrayBase* apBase);
+struct CellList;
+BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
+void BSTArrayBase_dtor(BSTArrayBase* base);
+void BSScrapArrayAllocator_Deallocate(CellList* list);
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+struct RefObject {
+    virtual void Release(uint32_t flags);
 
-class MemoryContextScope {
-public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
-
-    uint32_t uiPrevious;
-};
-
-struct BSTArrayHeapAllocatorPart : BSTArrayHeapAllocator {
-    BSTArrayHeapAllocatorPart() { BSTArrayHeapAllocator_ctor(this); }
-};
-
-struct BSTArrayBasePart : BSTArrayBase {
-    BSTArrayBasePart() { BSTArrayBase_ctor(this); }
-};
-
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public BSTArrayHeapAllocatorPart, public BSTArrayBasePart {
-};
-
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual int ProcessEvent(const Event& arEvent, void* apSource) = 0;
-};
-
-template <class Event>
-class BSTEventSource {
-public:
-    void RegisterSink(BSTEventSink<Event>* apSink);
-};
-
-struct PositionPlayerEvent;
-struct BGSFootstepEvent;
-struct Actor;
-
-template <class A, class B>
-struct BSTTuple {
-    A first;
-    B second;
-};
-
-template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
-
-class ScrapHeap {
-public:
-    ScrapHeap(size_t auiMaxSize, size_t auiPageSize);
-    virtual ~ScrapHeap();
-    static uint32_t QMaxMemory();
-
-    char pad08[0x88];
-};
-
-struct BSPackedTask {
-    char data[0x80];
-};
-
-template <class T>
-class BSTMessageQueue {
-public:
-    virtual ~BSTMessageQueue();
-    virtual bool Push(const T& arMessage);
-    virtual bool TryPush(const T& arMessage);
-    virtual bool Pop(T& arMessage);
-    virtual bool TryPop(T& arMessage);
-};
-
-template <class T>
-class BSTCommonMessageQueue : public BSTMessageQueue<T> {
-public:
-    BSTCommonMessageQueue() : uiLock(0) {}
-
-    uint32_t uiLock;
-};
-
-template <class T>
-class BSTCommonScrapHeapMessageQueue : public BSTCommonMessageQueue<T> {
-public:
-    struct Node;
-
-    BSTCommonScrapHeapMessageQueue(ScrapHeap* apHeap) : pHeap(apHeap), pHead(0), ppTail(&pHead) {}
-    virtual ~BSTCommonScrapHeapMessageQueue();
-    virtual bool Push(const T& arMessage);
-    virtual bool TryPush(const T& arMessage);
-    virtual bool Pop(T& arMessage);
-    virtual bool TryPop(T& arMessage);
-
-    ScrapHeap* pHeap;
-    Node* pHead;
-    Node** ppTail;
-};
-
-class BSPackedTaskQueue {
-public:
-    typedef void (*UnpackFunc)(const BSPackedTask&);
-
-    BSPackedTaskQueue(ScrapHeap* apHeap, UnpackFunc apUnpackFunc) : kQueue(apHeap), pUnpackFunc(apUnpackFunc) {}
-
-    BSTCommonScrapHeapMessageQueue<BSPackedTask> kQueue;
-    UnpackFunc pUnpackFunc;
-};
-
-class TaskQueueInterface {
-public:
-    static void TaskUnpackFunc(const BSPackedTask& arTask);
-    static void Instantiate(BSPackedTaskQueue& arQueue, BSPackedTaskQueue& arSecondaryQueue);
-};
-
-namespace DrawWorld {
-    void Init();
-}
-
-namespace BSMusicManager {
-    void InitSDM();
-}
-
-namespace BGSAudioMonitors {
-    void InitSDM();
-}
-
-namespace RadioManager {
-    void InitSDM();
-}
-
-void SetThreadName(unsigned long auiThreadID, const char* const apName);
-
-class TESPageCache;
-
-class BGSImpactManager : public BSTEventSink<BGSFootstepEvent> {
-public:
-    BGSImpactManager();
-    virtual int ProcessEvent(const BGSFootstepEvent& arEvent, void* apSource);
-};
-
-class BGSFootstepManager {
-public:
-    BGSFootstepManager();
-    virtual ~BGSFootstepManager();
-
-    BSTEventSource<BGSFootstepEvent> FootstepEventSource;
-};
-
-extern BGSFootstepManager* BSTSingletonSDMBase_pinstanceS_288;
-extern BGSImpactManager* BSTSingletonSDMBase_pinstanceS_79;
-extern char BSTSingletonSDMOpStaticBuffer_BGSFootstepManager_QBuffer_cBuffer[];
-extern char BSTSingletonSDMOpStaticBuffer_BGSImpactManager_QBuffer_cBuffer[];
-
-struct BSSaveDataSystemUtilityImage {
-    BSSaveDataSystemUtilityImage() : pData(0), uiSize(0), pTexture(0) {}
-
-    void* pData;
-    uint32_t uiSize;
-    void* pTexture;
-};
-
-class Main : public BSTEventSink<PositionPlayerEvent> {
-public:
-    Main(HWND__* ahWnd, HINSTANCE__* ahInstance);
-    virtual ~Main();
-    virtual int ProcessEvent(const PositionPlayerEvent& arEvent, void* apSource);
-
-    void Main_AudioInit();
-
-    BSTArray<BSTTuple<float, BSPointerHandle<Actor> > > sortedVisibleHighActorsA;
-    uint32_t uiLocalMapRenderDelay;
-    bool bQuitGame;
-    bool bResetGame;
-    bool bFullReset;
-    bool bGameActive;
-    bool bOnIdle;
-    bool bReloadContent;
-    bool bFreezeTime;
-    bool bFreezeNextFrame;
-    HWND__* hWnd;
-    HINSTANCE__* hInstance;
-    uint32_t iThreadID;
-    ScrapHeap PackedTaskHeap;
-    BSPackedTaskQueue TaskQueue;
-    ScrapHeap SecondaryPackedTaskHeap;
-    BSPackedTaskQueue SecondaryTaskQueue;
-    TESPageCache* pPageCache;
-    bool bInMenuMode;
-    bool bInDialog;
-    bool bRenderingMenuBG;
-    bool bSignOutPending;
-    BSSaveDataSystemUtilityImage pSaveDataBackgroundImages[3];
-    BSSaveDataSystemUtilityImage pSaveDataIconImages[3];
-};
-
-Main::Main(HWND__* ahWnd, HINSTANCE__* ahInstance)
-    : PackedTaskHeap(ScrapHeap::QMaxMemory(), 0x10000),
-      TaskQueue(&PackedTaskHeap, TaskQueueInterface::TaskUnpackFunc),
-      SecondaryPackedTaskHeap(ScrapHeap::QMaxMemory(), 0x10000),
-      SecondaryTaskQueue(&SecondaryPackedTaskHeap, TaskQueueInterface::TaskUnpackFunc),
-      pPageCache(0),
-      bInMenuMode(false),
-      bInDialog(false),
-      bRenderingMenuBG(false),
-      bSignOutPending(false)
-{
-    uiLocalMapRenderDelay = 0;
-    bQuitGame = false;
-    bResetGame = false;
-    bFullReset = false;
-    bGameActive = false;
-    bOnIdle = false;
-    bReloadContent = false;
-    bFreezeTime = false;
-    bFreezeNextFrame = false;
-    DrawWorld::Init();
-    TaskQueueInterface::Instantiate(TaskQueue, SecondaryTaskQueue);
-    iThreadID = GetCurrentThreadId();
-    hWnd = ahWnd;
-    hInstance = ahInstance;
-    SetThreadName(iThreadID, "Main");
+    void DecRef()
     {
-        MemoryContextScope context(0x2f);
-        if (!BSTSingletonSDMBase_pinstanceS_288)
-            BSTSingletonSDMBase_pinstanceS_288 = new (BSTSingletonSDMOpStaticBuffer_BGSFootstepManager_QBuffer_cBuffer) BGSFootstepManager;
-        if (!BSTSingletonSDMBase_pinstanceS_79)
-            BSTSingletonSDMBase_pinstanceS_79 = new (BSTSingletonSDMOpStaticBuffer_BGSImpactManager_QBuffer_cBuffer) BGSImpactManager;
-        BSTSingletonSDMBase_pinstanceS_288->FootstepEventSource.RegisterSink(BSTSingletonSDMBase_pinstanceS_79);
+        uint32_t newRefCount = _InterlockedDecrement(&refCount);
+        if (newRefCount == 0) {
+            Release(1);
+        }
     }
+
+    uint64_t field_08;
+    uint64_t field_10;
+    uint64_t field_18;
+    uint64_t field_20;
+    uint64_t field_28;
+    long refCount;
+};
+
+struct RefHolder {
+    RefHolder() : object(0) {}
+    ~RefHolder()
     {
-        MemoryContextScope context(0x2e);
-        Main_AudioInit();
-        BSMusicManager::InitSDM();
-        BGSAudioMonitors::InitSDM();
-        RadioManager::InitSDM();
+        if (object) {
+            object->DecRef();
+        }
+    }
+
+    RefObject* object;
+};
+
+struct CellList {
+    CellList() : field_00(0)
+    {
+        allocator.data = 0;
+        allocator.capacity = 0;
+        BSTArrayBase_ctor(&base);
+    }
+    ~CellList()
+    {
+        if (allocator.data) {
+            BSScrapArrayAllocator_Deallocate(this);
+            base.size = 0;
+        }
+        BSTArrayBase_dtor(&base);
+    }
+
+    void* field_00;
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+struct Combo {
+    RefObject* file;
+    CellList cells;
+};
+
+struct CellKey {
+    uint32_t cellX;
+    uint32_t cellY;
+};
+
+struct RegionEntry {
+    float x;
+    float y;
+    char field_08[0x40];
+};
+
+struct RegionSet {
+    char field_00[0x90];
+    RegionEntry* entries;
+    uint32_t field_98;
+    uint32_t field_9c;
+    uint32_t entryCount;
+};
+
+class Shape {
+public:
+    virtual void vfunc00();
+    virtual uint32_t GetKind();
+
+    char field_08[0x98];
+    float firstPoint;
+    char field_a4[0xbc];
+    float secondPoint;
+    float thirdPoint;
+};
+
+class Walker {
+public:
+    virtual void vfunc00();
+    virtual void vfunc01();
+    virtual void vfunc02();
+    virtual void vfunc03();
+    virtual void vfunc04();
+    virtual void vfunc05();
+    virtual void vfunc06();
+    virtual void vfunc07();
+    virtual void vfunc08();
+    virtual void vfunc09();
+    virtual void vfunc10();
+    virtual void vfunc11();
+    virtual void vfunc12();
+    virtual void vfunc13();
+    virtual void vfunc14();
+    virtual void vfunc15();
+    virtual void vfunc16();
+    virtual void vfunc17();
+    virtual void vfunc18();
+    virtual void vfunc19();
+    virtual void vfunc20();
+    virtual void vfunc21();
+    virtual void vfunc22();
+    virtual void vfunc23();
+    virtual uint32_t GetStartIndex();
+};
+
+struct Context {
+    uint64_t field_00;
+    uint64_t field_08;
+    uint32_t field_10;
+    uint32_t id;
+};
+
+} // namespace
+
+extern uint32_t iPreloadPlayerFlyMountPathCellsMax_uValue_str;
+
+uint32_t PathingRequestFlyOrbit_GetClassType();
+uint32_t PathingRequestFlyHover_GetClassType();
+uint32_t PathingRequestFlyLand_GetClassType();
+void PreloadCellAtLocation(const float* point, CellList* list);
+void BGSCombinedCellGeometryDB_RequestPreload(uint32_t id, uint32_t cellX, uint32_t cellY, Context* context, RefObject** result, uint32_t flags);
+
+// src: PC_PDB_2019 0x140d41170
+void PreloadCellsOnPath(Walker* walker, RegionSet** regionsRef, Shape** shapeRef, Context* context)
+{
+    if (!walker) {
+        return;
+    }
+    if (!*regionsRef || !*shapeRef) {
+        return;
+    }
+    uint32_t limit = iPreloadPlayerFlyMountPathCellsMax_uValue_str;
+    Combo combo;
+    for (uint32_t index = walker->GetStartIndex(); index < (*regionsRef)->entryCount && combo.cells.base.size < limit; ++index) {
+        PreloadCellAtLocation(&(*regionsRef)->entries[index].x, &combo.cells);
+    }
+    if ((*shapeRef)->GetKind() == PathingRequestFlyOrbit_GetClassType()) {
+        PreloadCellAtLocation(&(*shapeRef)->firstPoint, &combo.cells);
+    } else if ((*shapeRef)->GetKind() == PathingRequestFlyHover_GetClassType()) {
+        PreloadCellAtLocation(&(*shapeRef)->secondPoint, &combo.cells);
+    } else if ((*shapeRef)->GetKind() == PathingRequestFlyLand_GetClassType()) {
+        PreloadCellAtLocation(&(*shapeRef)->thirdPoint, &combo.cells);
+    }
+    for (uint32_t index = 0; index < combo.cells.base.size; ++index) {
+        combo.file = 0;
+        const CellKey* keys = static_cast<const CellKey*>(combo.cells.allocator.data);
+        BGSCombinedCellGeometryDB_RequestPreload(context->id, keys[index].cellX, keys[index].cellY, context, &combo.file, 5);
+        if (combo.file) {
+            combo.file->DecRef();
+        }
     }
 }
-}   // namespace ns_Main_ctor
+}   // namespace ns_PreloadCellsOnPath
 
-// @f4 0x140d35e60
-namespace ns_Main_dtor {
-// src: PC_PDB_2019 0x140d35e60
-
-void BSTArrayBase_dtor(BSTArrayBase* apBase);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apAllocator);
-
-class MemoryManager {
+// @f4 0x140d41f30
+namespace ns_RegisterBSAsFromPluginFile {
+// src: PC_PDB_2019 0x141b41fe0 (QString)
+class BSFixedString {
 public:
-    void Deallocate(void* apMemory, bool abAligned);
-    static MemoryManager& GetSingleton();
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
+    ~BSFixedString();
+    const char* QString() const;
+
+    const char* data;
 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
+// The out-of-line constructors and destructors of the array bases (see BSTArray.h).
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
+void BSTArrayBase_ctor(BSTArrayBase* base);
+void BSTArrayBase_dtor(BSTArrayBase* base);
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+// BSTArrayBase::InitialReserve
+bool BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
 
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
-struct BSTArrayHeapAllocatorPart : BSTArrayHeapAllocator {
-    ~BSTArrayHeapAllocatorPart() { BSTArrayHeapAllocator_dtor(this); }
-};
-
-struct BSTArrayBasePart : BSTArrayBase {
-    ~BSTArrayBasePart() { BSTArrayBase_dtor(this); }
-};
-
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public BSTArrayHeapAllocatorPart, public BSTArrayBasePart {
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
 public:
+    explicit BSTArray(uint32_t reserve)
+    {
+        BSTArrayHeapAllocator_ctor(this);
+        BSTArrayBase_ctor(this);
+        BSTArrayAllocatorFunctor<Allocator> functor(this);
+        BSTArrayBase_InitialReserve(this, functor, reserve, sizeof(T));
+    }
+
     ~BSTArray()
     {
-        if (this->data) {
-            Deallocate();
+        T* items = static_cast<T*>(this->data);
+        if (items) {
+            uint32_t count = size;
+            for (uint32_t i = 0; i < count; ++i) {
+                items[i].~T();
+            }
+            this->Deallocate();
             size = 0;
         }
-    }
-};
-
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    uint32_t DecRefCount() {
-        uint32_t uiCount = _InterlockedDecrement(&uiRefCount);
-        if (uiCount == 0)
-            DeleteThis();
-        return uiCount;
+        BSTArrayBase_dtor(this);
+        BSTArrayHeapAllocator_dtor(this);
     }
 
-    long uiRefCount;
+    class iterator {
+    public:
+        explicit iterator(T* item) : item(item) {}
+        T& operator*() const { return *item; }
+        iterator& operator++() { ++item; return *this; }
+        bool operator!=(const iterator& other) const { return item != other.item; }
+
+    private:
+        T* item;
+    };
+
+    iterator begin() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data)); }
+    iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data) + size); }};
+
+// src: PC_PDB_2019 0x140046610
+namespace PluginsFile {
+    void CollectFiles(BSTArray<BSFixedString, BSTArrayHeapAllocator>& files, bool activeOnly);
+}
+
+// src: PC_PDB_2019 0x14011d180
+class TESDataHandler {
+public:
+    static void RegisterBaseArchivesForFile(const char* fileName);
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* apObject) {
-        if (pObject != apObject) {
-            T* pOld = pObject;
-            pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
+// Registers the base archives of every plugin file.
+void RegisterBSAsFromPluginFile()
+{
+    BSTArray<BSFixedString, BSTArrayHeapAllocator> files(32);
+    PluginsFile::CollectFiles(files, true);
+    for (BSFixedString& file : files) {
+        TESDataHandler::RegisterBaseArchivesForFile(file.QString());
     }
+}
+}   // namespace ns_RegisterBSAsFromPluginFile
 
-    T* pObject;
-};
-
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual int ProcessEvent(const Event& arEvent, void* apSource) = 0;
-};
-
-template <class Event>
-class BSTEventSource {
-public:
-    void UnregisterSink(BSTEventSink<Event>* apSink);
-};
-
-struct PositionPlayerEvent;
+// @f4 0x140d451c0
+namespace ns_BGSImpactManager_ctor {
 struct BGSFootstepEvent;
-struct Actor;
-
-template <class A, class B>
-struct BSTTuple {
-    A first;
-    B second;
-};
-
-template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
-class BSUntypedPointerHandle {
+struct BGSCombatImpactEvent;
+struct BGSCollisionSoundEvent;
+template<class Event> class BSTEventSink { public: BSTEventSink() {} virtual ~BSTEventSink(); };
+class BGSImpactManager;
+extern BGSImpactManager* BSTSingletonSDMBase_pinstanceS_BGSImpactManager;
+struct ImpactSingletonStorage { unsigned char storage; };
+class ImpactSingletonBase : public ImpactSingletonStorage {};
+class ImpactManagerSingleton : public ImpactSingletonBase
+{
 public:
-    uint32_t uiHandle;
+    ImpactManagerSingleton();
 };
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
-
-class ScrapHeap {
+extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
+extern void BSTArrayBase_ctor(BSTArrayBase*);
+struct ConstructedHeapAllocator : BSTArrayHeapAllocator { ConstructedHeapAllocator() { BSTArrayHeapAllocator_ctor(this); } };
+struct ConstructedArrayBase : BSTArrayBase { ConstructedArrayBase() { BSTArrayBase_ctor(this); } };
+struct ImpactDebugArray : ConstructedHeapAllocator, ConstructedArrayBase {};
+struct ConstructedSpinLock : BSSpinLock { ConstructedSpinLock() {owningThread=0;lockCount=0;} };
+class BGSImpactManager : public BSTEventSink<BGSFootstepEvent>, public BSTEventSink<BGSCombatImpactEvent>, public BSTEventSink<BGSCollisionSoundEvent>, public ImpactManagerSingleton
+{
+    struct CollisionSoundHistoryItem;
+    struct CollisionHistory { CollisionSoundHistoryItem* head; CollisionHistory() : head(0) {} };
+    struct ImpactDebugDataManager
+    {
+        ImpactDebugArray DebugData;
+        ConstructedSpinLock DebugDataLock;
+        unsigned int uiTrackerIndex;
+        int eCurrentLogLevel;
+        bool bDebugEnabled, bDataChanged;
+        ImpactDebugDataManager() : DebugDataLock(ConstructedSpinLock()), uiTrackerIndex(0), eCurrentLogLevel(1), bDebugEnabled(false), bDataChanged(false) {}
+    };
+    CollisionHistory CollisionSoundHistory;
+    ImpactDebugDataManager DebugManager;
 public:
-    virtual ~ScrapHeap();
-
-    char pad08[0x88];
-};
-
-struct BSPackedTask {
-    BSPackedTask() { memset(this, 0, sizeof(*this)); }
-
-    char data[0x80];
-};
-
-template <class T>
-class BSTCommonScrapHeapMessageQueue {
-public:
-    virtual ~BSTCommonScrapHeapMessageQueue();
-    virtual bool Push(const T& arMessage);
-    virtual bool TryPush(const T& arMessage);
-    virtual bool Pop(T& arMessage);
-    virtual bool TryPop(T& arMessage);
-
-    char pad08[0x28];
-};
-
-class BSPackedTaskQueue {
-public:
-    ~BSPackedTaskQueue() {
-        BSPackedTask task;
-        while (kQueue.TryPop(task)) {
-        }
-    }
-
-    BSTCommonScrapHeapMessageQueue<BSPackedTask> kQueue;
-};
-
-class TESPageCache {
-public:
-    ~TESPageCache();
-    void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
-};
-
-class BGSImpactManager : public BSTEventSink<BGSFootstepEvent> {
-public:
+    BGSImpactManager();
     virtual ~BGSImpactManager();
 };
+inline ImpactManagerSingleton::ImpactManagerSingleton() { BSTSingletonSDMBase_pinstanceS_BGSImpactManager = static_cast<BGSImpactManager*>(this); }
+// src: PC_PDB_2019 0x140d451c0
+BGSImpactManager::BGSImpactManager() {}
 
-class BGSFootstepManager {
-public:
-    virtual ~BGSFootstepManager();
 
-    BSTEventSource<BGSFootstepEvent> FootstepEventSource;
-};
+}   // namespace ns_BGSImpactManager_ctor
 
-extern BGSFootstepManager* BSTSingletonSDMBase_pinstanceS_288;
-extern BGSImpactManager* BSTSingletonSDMBase_pinstanceS_79;
-extern void* Main_pLandLOD;
-extern void* Main_pObjectLOD;
-extern void* Main_pWaterLOD;
-extern NiPointer<NiRefObject> Main_spWorldRoot;
-extern NiPointer<NiRefObject> Main_spSkyRoot;
-extern NiPointer<NiRefObject> Main_spWeatherRoot;
-extern NiPointer<NiRefObject> Main_spFog;
+// @f4 0x140d462b0
+namespace ns_BSTArray_dtor_MovementControllerActiveSetDescription_Description {
+// src: PC_PDB_2019 0x140d462b0
+// BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<256> >::~BSTArray()
+// (Game/Misc/Main.cpp): destroys the elements, frees the storage and the BSTArrayBase part.
 
-class ArchiveManager {
-public:
-    static void CloseAll();
-};
-
-namespace BGSAnimSoundStateManager {
-    void KillSDM();
-}
-
-class TaskQueueInterface {
-public:
-    static void Shutdown();
-};
-
-namespace DrawWorld {
-    void Shutdown();
-}
-
-struct BSSaveDataSystemUtilityImage {
-    char pad00[0x18];
-};
-
-struct HWND__;
-struct HINSTANCE__;
-
-class Main : public BSTEventSink<PositionPlayerEvent> {
-public:
-    virtual ~Main();
-    virtual int ProcessEvent(const PositionPlayerEvent& arEvent, void* apSource);
-
-    BSTArray<BSTTuple<float, BSPointerHandle<Actor> > > sortedVisibleHighActorsA;
-    uint32_t uiLocalMapRenderDelay;
-    bool bQuitGame;
-    bool bResetGame;
-    bool bFullReset;
-    bool bGameActive;
-    bool bOnIdle;
-    bool bReloadContent;
-    bool bFreezeTime;
-    bool bFreezeNextFrame;
-    HWND__* hWnd;
-    HINSTANCE__* hInstance;
-    uint32_t iThreadID;
-    ScrapHeap PackedTaskHeap;
-    BSPackedTaskQueue TaskQueue;
-    ScrapHeap SecondaryPackedTaskHeap;
-    BSPackedTaskQueue SecondaryTaskQueue;
-    TESPageCache* pPageCache;
-    bool bInMenuMode;
-    bool bInDialog;
-    bool bRenderingMenuBG;
-    bool bSignOutPending;
-    BSSaveDataSystemUtilityImage pSaveDataBackgroundImages[3];
-    BSSaveDataSystemUtilityImage pSaveDataIconImages[3];
-};
-
-Main::~Main()
-{
-    ArchiveManager::CloseAll();
-    Main_pLandLOD = 0;
-    Main_pObjectLOD = 0;
-    Main_pWaterLOD = 0;
-    BSTSingletonSDMBase_pinstanceS_288->FootstepEventSource.UnregisterSink(BSTSingletonSDMBase_pinstanceS_79);
-    if (BSTSingletonSDMBase_pinstanceS_288) {
-        BSTSingletonSDMBase_pinstanceS_288->~BGSFootstepManager();
-        BSTSingletonSDMBase_pinstanceS_288 = 0;
-    }
-    if (BSTSingletonSDMBase_pinstanceS_79) {
-        BSTSingletonSDMBase_pinstanceS_79->~BGSImpactManager();
-        BSTSingletonSDMBase_pinstanceS_79 = 0;
-    }
-    BGSAnimSoundStateManager::KillSDM();
-    Main_spWorldRoot = 0;
-    Main_spSkyRoot = 0;
-    Main_spWeatherRoot = 0;
-    Main_spFog = 0;
-    TaskQueueInterface::Shutdown();
-    DrawWorld::Shutdown();
-    delete pPageCache;
-}
-}   // namespace ns_Main_dtor
-
-// @f4 0x140d3f290
-namespace ns_Main_RegisterResourceArchives {
-
+// src: symbol map (~BSFixedString is bound)
 class BSFixedString
 {
 public:
-	const char* QString() const;
+    ~BSFixedString();
 
-	void* pData;   // 00
+    const char* data;
 };
 
-class FixedLengthMemoryManagementPol;
+// BSTArrayBase destructor (not declared by the shared header yet).
+void BSTArrayBase_dtor(BSTArrayBase* base);
 
-// A string in a fixed buffer of N characters.
-template <class T, unsigned int N, class Policy>
-class BSStringT
+class MovementControllerActiveSetDescription
 {
 public:
-	BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
-
-	bool Set(const T* apString, unsigned __int64 auiLength);
-	void MakeLowerCase()
-	{
-		if (pString)
-			_strlwr_s(pString, sLen + 1);
-	}
-	const T* c_str() const { return pString ? pString : ""; }
-
-	T cBuffer[N];             // 000
-	T* pString;               // 108
-	unsigned short sLen;      // 110
-	unsigned short sMaxLen;   // 112
+    // src: PC_PDB_2019 (MovementControllerActiveSetDescription::Description, 32 bytes, reduced)
+    struct Description
+    {
+        BSFixedString kFirst;    // 00
+        BSFixedString kSecond;   // 08
+        char unk10[0x10];
+    };
 };
 
-namespace BSResource
-{
-	class Location;
-	class ArchiveFoundStreamCB;
-
-	void RegisterArchive(const char* apName, Location* apLocation, ArchiveFoundStreamCB* apCallback);
-	void RegisterArchive2(const char* apName, Location* apLocation, ArchiveFoundStreamCB* apCallback);
-	bool Exists(const char* apName, Location* apLocation);
-	void RegisterPrefix(const char* apPrefix, const char* apPath, Location* apLocation);
-	void RegisterPrefixList(const char* apPrefixList, const char* apPath, Location* apLocation);
-}
-
-namespace BSStaticTriShapeDB
-{
-	void RegisterList(const char* apList);
-}
-
-namespace BGSCombinedCellGeometryDB
-{
-	void RegisterResourceIndexList(const char* apList, unsigned __int64 auiUnknown);
-}
-
-namespace NVFlex
-{
-	bool IsEnabled();
-}
-
-void RegisterBSAsFromPluginFile();
-
-class BSSystemUtility
+// src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
+class BSTSmallArrayHeapAllocatorCore
 {
 public:
-	static BSSystemUtility& QInstance();
+    void Deallocate();
+
+    unsigned int uiCapacity : 31;    // 00
+    unsigned int bLocal : 1;
 };
 
-class BSGameDataSystemUtility
+// src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>: N bytes of local storage, heap beyond that)
+template <unsigned int N>
+class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
 {
 public:
-	static BSGameDataSystemUtility& QInstance();
-	static unsigned int GetCCFileCount();
-	static const char* GetCCFile(unsigned int auiIndex);
+    void* GetBuffer() const { return bLocal ? (void*)Local : pHeap; }
 
-	unsigned char unk000[0x6b0];                                    // 000
-	BSTArray<BSFixedString, BSTArrayHeapAllocator> ArchiveNamesA;   // 6B0
+    union
+    {
+        void* pHeap;
+        char Local[N];
+    };                               // 08
 };
 
-class TESDataHandler
+// src: PC_PDB_2019 (BSTArray<T, Allocator>)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
-	static void RegisterBaseArchivesForFile(const char* apFileName);
-
-	// Listens for archives being registered while the game registers its archives.
-	struct ArchiveRegistrationListener
-	{
-		virtual int ProcessEvent(const void* apEvent, void* apSource);
-	};
+    ~BSTArray()
+    {
+        if (this->GetBuffer()) {
+            unsigned int count = this->size;
+            T* items = (T*)this->GetBuffer();
+            for (unsigned int i = 0; i < count; ++i)
+                items[i].~T();
+            this->Deallocate();
+            this->size = 0;
+        }
+        BSTArrayBase_dtor(this);
+    }
 };
 
-class BSThread
+template class BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<256> >;
+}   // namespace ns_BSTArray_dtor_MovementControllerActiveSetDescription_Description
+
+// @f4 0x140d46340
+namespace ns_BSTArray_dtor_MovementControllerActiveSetDescription_1024 {
+// src: PC_PDB_2019 0x140d46340
+// BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<1024> >::~BSTArray()
+// (Game/Misc/Main.cpp): destroys the elements, frees the storage and the BSTArrayBase part.
+
+// src: symbol map (~BSFixedString is bound)
+class BSFixedString
 {
 public:
-	enum StackSize : int
-	{
-	};
+    ~BSFixedString();
 
-	BSThread();
-	virtual ~BSThread();
-	virtual unsigned int ThreadProc();
-
-	bool Initialize(StackSize aeStackSize, const char* apName);
-
-	void* unk08;   // 08
-	void* unk10;   // 10
-	void* unk18;   // 18
-	void* unk20;   // 20
-	void* unk28;   // 28
-	void* unk30;   // 30
-	void* unk38;   // 38
-	void* unk40;   // 40
-	void* unk48;   // 48
+    const char* data;
 };
 
-namespace
+// BSTArrayBase destructor (not declared by the shared header yet).
+void BSTArrayBase_dtor(BSTArrayBase* base);
+
+class MovementControllerActiveSetDescription
 {
-	// The thread that starts the script virtual machine while the game loads.
-	class VMInitThread : public BSThread
-	{
-	public:
-		void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-		void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
+public:
+    // src: PC_PDB_2019 (MovementControllerActiveSetDescription::Description, 32 bytes, reduced)
+    struct Description
+    {
+        BSFixedString kFirst;    // 00
+        BSFixedString kSecond;   // 08
+        char unk10[0x10];
+    };
+};
 
-		VMInitThread() { hDoneEvent = CreateEventA(0, FALSE, FALSE, 0); }
-		virtual ~VMInitThread();
-		virtual unsigned int ThreadProc();
-
-		HANDLE hDoneEvent;   // 50
-	};
-}
-
-extern SettingT<INISettingCollection> bInvalidateOlderFiles;
-extern SettingT<INISettingCollection> sResourcePrefixList;
-
-// archive and file list settings whose names are not in the symbol map (their string values)
-extern const char* sResourceIndexFileList_uValue_str;
-extern const char* sResourceArchiveList_uValue_str;
-extern const char* sResourceArchive2List_uValue_str;
-extern const char* sResourceArchiveList2_uValue_str;
-extern const char* sResourceDataDirsFinal_uValue_str;
-extern const char* sGeometryPackageList_uValue_str;
-extern const char* sCellResourceIndexFileList_uValue_str;
-
-extern bool bfirstinit;              // the VM init thread still has to be started
-extern VMInitThread* VMInitThread_pInstance;     // the VM init thread
-
-
-inline BSFixedString* begin(BSTArray<BSFixedString, BSTArrayHeapAllocator>& arArray)
+// src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
+class BSTSmallArrayHeapAllocatorCore
 {
-	BSFixedString* pItem = 0;
-	if (arArray.size)
-		pItem = static_cast<BSFixedString*>(arArray.data);
-	return pItem;
-}
-inline BSFixedString* end(BSTArray<BSFixedString, BSTArrayHeapAllocator>& arArray)
+public:
+    void Deallocate();
+
+    unsigned int uiCapacity : 31;    // 00
+    unsigned int bLocal : 1;
+};
+
+// src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>: N bytes of local storage, heap beyond that)
+template <unsigned int N>
+class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
 {
-	if (!arArray.size)
-		return 0;
-	return static_cast<BSFixedString*>(arArray.data) + arArray.size;
-}
+public:
+    void* GetBuffer() const { return bLocal ? (void*)Local : pHeap; }
 
-void BSResource_RegisterArchiveList(const char* apList, void* apUnknown1, void* apUnknown2);
-void BSResource_RegisterArchive2List(const char* apList, void* apUnknown1, void* apUnknown2);
-void BSResource_RegisterArchive2RegisteredEvent(TESDataHandler::ArchiveRegistrationListener* apListener);
-void BSResource_UnregisterArchive2RegisteredEvent(TESDataHandler::ArchiveRegistrationListener* apListener);
-void MemoryManager_CleanCompactingStore(MemoryManager* apManager, bool abUnknown);   // MemoryManager::CleanCompactingStore
+    union
+    {
+        void* pHeap;
+        char Local[N];
+    };                               // 08
+};
 
-namespace
+// src: PC_PDB_2019 (BSTArray<T, Allocator>)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
 {
-	// src: PC_PDB_2019 0x140d3f290
-	void Main_RegisterResourceArchives()
-	{
-		BSResource_RegisterArchiveList(sResourceArchiveList_uValue_str, 0, 0);
-		BSResource_RegisterArchiveList(sResourceArchiveList2_uValue_str, 0, 0);
-		BSResource_RegisterArchive2List(sResourceIndexFileList_uValue_str, 0, 0);
-		BSResource_RegisterArchive2List(sResourceArchive2List_uValue_str, 0, 0);
+public:
+    ~BSTArray()
+    {
+        if (this->GetBuffer()) {
+            unsigned int count = this->size;
+            T* items = (T*)this->GetBuffer();
+            for (unsigned int i = 0; i < count; ++i)
+                items[i].~T();
+            this->Deallocate();
+            this->size = 0;
+        }
+        BSTArrayBase_dtor(this);
+    }
+};
 
-		{
-			TESDataHandler::ArchiveRegistrationListener registrationListener;
-			BSResource_RegisterArchive2RegisteredEvent(&registrationListener);
-
-			BSSystemUtility::QInstance();
-			BSGameDataSystemUtility& rUtility = BSGameDataSystemUtility::QInstance();
-			for (BSFixedString& rName : rUtility.ArchiveNamesA)
-				BSResource::RegisterArchive2(rName.QString(), 0, 0);
-
-			for (unsigned int i = 0; i < BSGameDataSystemUtility::GetCCFileCount(); ++i)
-			{
-				const char* pFile = BSGameDataSystemUtility::GetCCFile(i);
-				BSStringT<char, 260, FixedLengthMemoryManagementPol> dataName;
-				dataName.Set(pFile, 0);
-				dataName.MakeLowerCase();
-				if (BSResource::Exists(dataName.c_str(), 0))
-					TESDataHandler::RegisterBaseArchivesForFile(pFile);
-			}
-
-			BSResource_UnregisterArchive2RegisteredEvent(&registrationListener);
-		}
-
-		RegisterBSAsFromPluginFile();
-		BSStaticTriShapeDB::RegisterList(sGeometryPackageList_uValue_str);
-		BGSCombinedCellGeometryDB::RegisterResourceIndexList(sCellResourceIndexFileList_uValue_str, 0);
-		if (NVFlex::IsEnabled())
-			BSResource::RegisterArchive("Fallout4 - Nvflex.ba2", 0, 0);
-
-		if (bInvalidateOlderFiles.uValue.b)
-		{
-			const char* pPrefixList = sResourcePrefixList.uValue.str;
-			if (pPrefixList && *pPrefixList)
-				BSResource::RegisterPrefixList(pPrefixList, "data\\", 0);
-			else
-				BSResource::RegisterPrefix("data\\", "data\\", 0);
-		}
-		else
-		{
-			const char* pPrefixList = sResourceDataDirsFinal_uValue_str;
-			if (pPrefixList && *pPrefixList)
-				BSResource::RegisterPrefixList(pPrefixList, "data\\", 0);
-		}
-
-		if (bfirstinit)
-		{
-			VMInitThread_pInstance = new VMInitThread;
-			VMInitThread_pInstance->Initialize(static_cast<BSThread::StackSize>(0x10000), "VMInitThread");
-			bfirstinit = false;
-		}
-
-		MemoryManager_CleanCompactingStore(&MemoryManager::Instance(), false);
-
-	}
-}
-}   // namespace ns_Main_RegisterResourceArchives
+template class BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<1024> >;
+}   // namespace ns_BSTArray_dtor_MovementControllerActiveSetDescription_1024

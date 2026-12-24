@@ -3,17 +3,17 @@
 #include <xmmintrin.h>
 
 // @f4 0x142902bb0
-namespace ns_Umbra_TagManager_ctor_Umbra_TagManager {
+namespace ns_Umbra_TagManager_ctor {
 // src: REASONED copies the observed fields in order.
 uint32_t* CopyDword4To0And4To4(uint32_t* dest, const uint32_t* src) {
     dest[0] = src[1];
     dest[1] = src[1];
     return dest;
 }
-}   // namespace ns_Umbra_TagManager_ctor_Umbra_TagManager
+}   // namespace ns_Umbra_TagManager_ctor
 
 // @f4 0x142902bc0
-namespace ns_Umbra_TagManager_ctor_u_int {
+namespace ns_Umbra_TagManager_ctor_uint {
 // A pair of 32-bit values at +0x0 and +0x4.
 struct IntPair
 {
@@ -30,7 +30,7 @@ IntPair* IntPair::Umbra_TagManager_ctor(int a_value)
 	m_second = a_value;
 	return this;
 }
-}   // namespace ns_Umbra_TagManager_ctor_u_int
+}   // namespace ns_Umbra_TagManager_ctor_uint
 
 // @f4 0x142902d90
 namespace ns_Umbra_TagManager_dtor {

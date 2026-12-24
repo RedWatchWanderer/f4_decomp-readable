@@ -537,7 +537,7 @@ bool Deactivate(ControllerSequenceView* sequence, float easeOutTime, bool transi
 }   // namespace ns_NiControllerSequence_Deactivate
 
 // @f4 0x141c15900
-namespace ns_NiControllerSequence_StartBlend_NiControllerSequence_2 {
+namespace ns_NiControllerSequence_StartBlend {
 class NiControllerManager;
 class NiControllerSequence;
 extern void NiControllerSequence_AttachInterpolators(NiControllerSequence *self, char cPriority);
@@ -593,7 +593,7 @@ bool NiControllerSequence::StartBlend(NiControllerSequence *pkDestSequence, floa
   pkDestSequence->m_fDestFrame = fDestFrame / pkDestSequence->m_fFrequency;
   return true;
 }
-}   // namespace ns_NiControllerSequence_StartBlend_NiControllerSequence_2
+}   // namespace ns_NiControllerSequence_StartBlend
 
 // @f4 0x141c16020
 namespace ns_NiControllerSequence_FindCorrespondingMorphFrame {

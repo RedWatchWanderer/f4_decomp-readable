@@ -19,7 +19,7 @@ typedef png_struct *png_structp;
 
 extern int png_XYZ_from_xy(png_XYZ *XYZ, png_xy xy);
 extern void png_warning(png_structp, const char *);
-extern void png_error_2(png_structp, const char *);
+extern void png_error(png_structp, const char *);
 
 int png_XYZ_from_xy_checked(png_structp png_ptr, png_XYZ *XYZ, png_xy xy)
 {
@@ -34,7 +34,7 @@ int png_XYZ_from_xy_checked(png_structp png_ptr, png_XYZ *XYZ, png_xy xy)
          break;
 
       default:
-         png_error_2(png_ptr, "internal error in png_XYZ_from_xy");
+         png_error(png_ptr, "internal error in png_XYZ_from_xy");
          __assume(0);
    }
 

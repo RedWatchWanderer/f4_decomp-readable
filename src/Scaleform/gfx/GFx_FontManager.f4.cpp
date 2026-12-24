@@ -4,7 +4,7 @@
 #include <new>
 
 // @f4 0x1422de320
-namespace ns_Scaleform_GFx_FontManager_ctor_GFx_FontManager {
+namespace ns_Scaleform_GFx_FontManager_ctor_MovieImpl {
 // src: PC_PDB_2019 0x1422de320
 // Scaleform::GFx::FontManager::FontManager(MovieImpl* movie, MovieDefImpl* pdefImpl, FontManagerStates* pstate)
 // (Scaleform/GFx/GFx_FontManager.cpp)
@@ -111,7 +111,7 @@ namespace Scaleform {
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_FontManager_ctor_GFx_FontManager
+}   // namespace ns_Scaleform_GFx_FontManager_ctor_MovieImpl
 
 // @f4 0x1422df580
 namespace ns_Scaleform_GFx_AddSearchInfo_GFx_FontManager_5 {
@@ -234,9 +234,9 @@ extern void Scaleform_GFx_AddSearchInfo_GFx_FontManager_4(void *, const char *, 
 extern void Scaleform_GFx_AddSearchInfo_GFx_FontManager_3(void *, const char *, const char *, const char *,
                           unsigned, const char *, const char *, const char *,
                           unsigned);
-extern void Scaleform_HashSetBase_Add_void_Scaleform_GFx_FontHandle(void *, const void *, const void *);
+extern void Scaleform_HashSetBase_Add_FontHandle(void *, const void *, const void *);
 extern void Scaleform_RefCountImpl_Release(void *);
-extern const char string_2[], string_2553[], string_1357[];
+extern const char str_empty[], str_empty_72[], str_empty_42[];
 
 namespace Scaleform {
 class MemoryHeap {
@@ -328,7 +328,7 @@ FontManager::CreateFontHandleFromName(const char *pfontName,
   if (searchInfo) {
     indent = searchInfo->Indent;
     Scaleform_GFx_AddSearchInfo_GFx_FontManager_4(searchInfo, "Searching for font: \"", pfontName,
-                  string_2553, matchFontFlags, string_2);
+                  str_empty_72, matchFontFlags, str_empty);
   }
   FontResource *pfoundFont = 0;
   FontHandle *phandle =
@@ -338,7 +338,7 @@ FontManager::CreateFontHandleFromName(const char *pfontName,
     if (searchInfo) {
       ++searchInfo->Indent;
       Scaleform_GFx_AddSearchInfo_GFx_FontManager_4(searchInfo, "Searching for font: \"", pfontName,
-                    string_2553, plainFlags, string_2);
+                    str_empty_72, plainFlags, str_empty);
     }
     FontOwner owner(FindOrCreateHandle(pfontName, plainFlags, 0, searchInfo));
     FontHandle *plain = owner.ptr;
@@ -347,11 +347,11 @@ FontManager::CreateFontHandleFromName(const char *pfontName,
       phandle = key;
       phandle->OverridenFontFlags |= matchFontFlags & 3;
       if (!searchInfo)
-        Scaleform_HashSetBase_Add_void_Scaleform_GFx_FontHandle(&CreatedFonts, &CreatedFonts, &key);
+        Scaleform_HashSetBase_Add_FontHandle(&CreatedFonts, &CreatedFonts, &key);
       else
-        Scaleform_GFx_AddSearchInfo_GFx_FontManager_3(searchInfo, "Font \"", pfontName, string_2553,
+        Scaleform_GFx_AddSearchInfo_GFx_FontManager_3(searchInfo, "Font \"", pfontName, str_empty_72,
                       matchFontFlags, " will be generated from \"", pfontName,
-                      string_1357, plainFlags);
+                      str_empty_42, plainFlags);
     }
   }
   if (searchInfo)
@@ -365,7 +365,7 @@ FontManager::CreateFontHandleFromName(const char *pfontName,
       message.AppendString("Empty font: \"", -1);
       message.AppendString(pfontName, -1);
       message.AppendString("\" is created", -1);
-      AddSearchInfo(searchInfo, message.pData ? message.pData : string_2);
+      AddSearchInfo(searchInfo, message.pData ? message.pData : str_empty);
     }
     void *storage = Scaleform_Memory_pGlobalHeap->Alloc(sizeof(FontHandle));
     if (storage) {
@@ -376,7 +376,7 @@ FontManager::CreateFontHandleFromName(const char *pfontName,
       key = phandle = 0;
     }
     if (!searchInfo)
-      Scaleform_HashSetBase_Add_void_Scaleform_GFx_FontHandle(&CreatedFonts, &CreatedFonts, &key);
+      Scaleform_HashSetBase_Add_FontHandle(&CreatedFonts, &CreatedFonts, &key);
   }
   if (!phandle)
     AddSearchInfo(searchInfo, "Font not found.");

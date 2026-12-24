@@ -27,12 +27,12 @@ protected:
 };
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 // Sets the thread's memory context for its lifetime.  src: reasoned
 class MemoryContextScope {
 public:
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -51,16 +51,16 @@ struct BSTHashMap {
     void* entries;
 };
 // The end mark of the manager's map (0xDEADBEEF).  src: reasoned
-extern uint32_t BSTScatterTableKernel_deadbeef_165;
+extern uint32_t BSTScatterTableKernel_deadbeef_BGSRegisteredStoryEvent;
 
 class BGSStoryManager;
 // The one instance.  src: reasoned
-extern BGSStoryManager* BSTSingletonSDMBase_pinstanceS_43;
+extern BGSStoryManager* BSTSingletonSDMBase_pinstanceS_BGSStoryManager;
 // Sets the one instance when it is built.  src: PC_PDB_2019 (class name)
 template <class T>
 class BSTSingletonSDM {
 public:
-    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_43 = static_cast<T*>(this); }
+    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_BGSStoryManager = static_cast<T*>(this); }
     // src: reasoned
     bool bUnk00;
 };
@@ -85,7 +85,7 @@ public:
     BGSStoryManager();
     virtual ~BGSStoryManager();
     BGSStoryManagerBranchNode* pRoot;
-    BSTHashMap<&BSTScatterTableKernel_deadbeef_165> EventBranchMap;
+    BSTHashMap<&BSTScatterTableKernel_deadbeef_BGSRegisteredStoryEvent> EventBranchMap;
     BGSStoryManagerQuestFinder* pVisitor;
     unsigned int iNextQueryID;
     BSLog* pLog;

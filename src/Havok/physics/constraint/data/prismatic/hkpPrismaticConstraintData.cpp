@@ -1,16 +1,51 @@
 // Functions of Havok/physics/constraint/data/prismatic/hkpPrismaticConstraintData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <xmmintrin.h>
-#include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include <intrin.h>
 #include <stdint.h>
 #include "havok_base.h"
+
+// @f4 0x14192eff0
+namespace ns_hkpPrismaticConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag {
+// src: PDB 1.10.155 (names and layouts of this function and its classes)
+
+class hkFinishLoadedObjectFlag
+{
+public:
+    uint32_t value;
+};
+
+class hkpPrismaticConstraintData
+{
+public:
+    class Atoms
+    {
+    public:
+        uint8_t unknown000[0x94];
+        int16_t unknown094;
+        int16_t unknown096;
+    };
+};
+
+hkpPrismaticConstraintData::Atoms* hkpPrismaticConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(hkpPrismaticConstraintData::Atoms* object, hkFinishLoadedObjectFlag f)
+{
+    object->unknown094 = -1;
+    object->unknown096 = -1;
+    if (f.value != 0)
+    {
+        object->unknown094 = 0x50;
+        object->unknown096 = 0x54;
+    }
+    return object;
+}
+}   // namespace ns_hkpPrismaticConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x14192f020
 #pragma push_macro("HK_FORCE_INLINE")
 #pragma push_macro("HK_OFFSET_OF")
 #pragma push_macro("HK_REAL_MAX")
-namespace ns_hkpPrismaticConstraintData_ctor_void {
+namespace ns_hkpPrismaticConstraintData_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -206,7 +241,7 @@ hkpPrismaticConstraintData::hkpPrismaticConstraintData()
     m_atoms.m_lin0.m_axisIndex = 1;
     m_atoms.m_lin1.m_axisIndex = 2;
 }
-}   // namespace ns_hkpPrismaticConstraintData_ctor_void
+}   // namespace ns_hkpPrismaticConstraintData_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 #pragma pop_macro("HK_OFFSET_OF")
 #pragma pop_macro("HK_REAL_MAX")
@@ -533,7 +568,7 @@ void hkpPrismaticConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, Objec
 }   // namespace ns_hkpPrismaticConstraintData_getRuntimeInfo
 
 // @f4 0x14192f800
-namespace ns_hkpPrismaticConstraintData_Atoms_ctor_void {
+namespace ns_hkpPrismaticConstraintData_Atoms_ctor {
 struct SlotRecord {
 	uint16_t kind;
 	char gap0[0x8E];
@@ -555,7 +590,7 @@ struct SlotRecord {
 };
 
 // src: reasoned name
-SlotRecord* hkpPrismaticConstraintData_Atoms_ctor_void(SlotRecord* self)
+SlotRecord* hkpPrismaticConstraintData_Atoms_ctor(SlotRecord* self)
 {
 	self->kind = 2;
 	bool* flags = &self->flagA;
@@ -574,7 +609,7 @@ SlotRecord* hkpPrismaticConstraintData_Atoms_ctor_void(SlotRecord* self)
 	self->slotH = 9;
 	return self;
 }
-}   // namespace ns_hkpPrismaticConstraintData_Atoms_ctor_void
+}   // namespace ns_hkpPrismaticConstraintData_Atoms_ctor
 
 // @f4 0x14192f870
 namespace ns_hkpAngConstraintAtom_ctor_hkFinishLoadedObjectFlag {
@@ -590,7 +625,7 @@ hkpAngConstraintAtom_ctor_hkFinishLoadedObjectFlag::hkpAngConstraintAtom_ctor_hk
 }   // namespace ns_hkpAngConstraintAtom_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x14192f880
-namespace ns_hkpAngConstraintAtom_ctor_void {
+namespace ns_hkpAngConstraintAtom_ctor_hkpPrismaticConstraintData {
 struct Object;
 
 struct Object
@@ -599,12 +634,12 @@ struct Object
 };
 
 
-Object* hkpAngConstraintAtom_ctor_void(Object* apArg1)
+Object* hkpAngConstraintAtom_ctor_hkpPrismaticConstraintData(Object* apArg1)
 {
     apArg1->m0 = 0xd;
     return apArg1;
 }
-}   // namespace ns_hkpAngConstraintAtom_ctor_void
+}   // namespace ns_hkpAngConstraintAtom_ctor_hkpPrismaticConstraintData
 
 // @f4 0x14192f890
 namespace ns_hkpLinConstraintAtom_ctor_hkFinishLoadedObjectFlag {
@@ -633,7 +668,7 @@ hkpLinFrictionConstraintAtom_ctor_hkFinishLoadedObjectFlag::hkpLinFrictionConstr
 }   // namespace ns_hkpLinFrictionConstraintAtom_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x14192f8b0
-namespace ns_hkpLinFrictionConstraintAtom_ctor_void {
+namespace ns_hkpLinFrictionConstraintAtom_ctor_hkpPrismaticConstraintData {
 // addr: 0x14192f8b0
 // src: reasoned
 
@@ -643,7 +678,7 @@ struct Record
     unsigned char m_flag;    // 0x02
 };
 
-Record* hkpLinFrictionConstraintAtom_ctor_void(Record* self)
+Record* hkpLinFrictionConstraintAtom_ctor_hkpPrismaticConstraintData(Record* self)
 {
     unsigned short& value = self->m_value;
     unsigned char& flag = self->m_flag;
@@ -651,7 +686,7 @@ Record* hkpLinFrictionConstraintAtom_ctor_void(Record* self)
     flag = 1;
     return self;
 }
-}   // namespace ns_hkpLinFrictionConstraintAtom_ctor_void
+}   // namespace ns_hkpLinFrictionConstraintAtom_ctor_hkpPrismaticConstraintData
 
 // @f4 0x14192f8c0
 namespace ns_hkpLinLimitConstraintAtom_ctor_hkFinishLoadedObjectFlag {
@@ -694,7 +729,7 @@ hkpLinMotorConstraintAtom* hkpLinMotorConstraintAtom_ctor(hkpLinMotorConstraintA
 }   // namespace ns_hkpLinMotorConstraintAtom_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x14192f8e0
-namespace ns_hkpLinMotorConstraintAtom_ctor_void {
+namespace ns_hkpLinMotorConstraintAtom_ctor_hkpPrismaticConstraintData {
 class hkBool
 {
 public:
@@ -738,7 +773,7 @@ hkpLinMotorConstraintAtom::hkpLinMotorConstraintAtom()
     m_initializedOffset = -1;
     m_previousTargetPositionOffset = -1;
 }
-}   // namespace ns_hkpLinMotorConstraintAtom_ctor_void
+}   // namespace ns_hkpLinMotorConstraintAtom_ctor_hkpPrismaticConstraintData
 
 // @f4 0x14192f900
 namespace ns_hkpPrismaticConstraintData_operator_delete {

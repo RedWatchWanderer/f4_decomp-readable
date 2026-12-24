@@ -6,13 +6,13 @@
 // @f4 0x1401bbf60
 namespace ns_BGSPrimitive_CreateSphere {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

@@ -57,14 +57,14 @@ DispatchObject* BSIRagdollContactListenerModifierSingleton_ctor(DispatchObject* 
 
 // @f4 0x1417399c0
 namespace ns_BSIRagdollContactListenerModifierSingleton_dtor {
-struct C1417399c0 {
+struct LocalC {
     char* vptr;               // 0x00
 };
 
 // src: reasoned - constructor/destructor step that installs a vtable
 extern "C" char BSIRagdollContactListenerModifierSingleton_vftable;
 
-void BSIRagdollContactListenerModifierSingleton_dtor(C1417399c0* self)
+void BSIRagdollContactListenerModifierSingleton_dtor(LocalC* self)
 {
     self->vptr = &BSIRagdollContactListenerModifierSingleton_vftable;
 }

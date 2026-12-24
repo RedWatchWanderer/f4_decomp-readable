@@ -81,7 +81,7 @@ void* hkbTransformVectorModifierInternalState_dtor(Object* apArg1)
 }   // namespace ns_hkbTransformVectorModifierInternalState_dtor
 
 // @f4 0x141de88f0
-namespace ns_hkbTransformVectorModifierInternalState_operator_new_u_int64_void {
+namespace ns_hkbTransformVectorModifierInternalState_operator_new_hkbTransformVectorModifierInternalStateR {
 class hkbTransformVectorModifierInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -91,7 +91,7 @@ void * hkbTransformVectorModifierInternalState::operator new(unsigned __int64, v
 {
     return arg1;
 }
-}   // namespace ns_hkbTransformVectorModifierInternalState_operator_new_u_int64_void
+}   // namespace ns_hkbTransformVectorModifierInternalState_operator_new_hkbTransformVectorModifierInternalStateR
 
 // @f4 0x141de8900
 namespace ns_hkbTransformVectorModifierInternalState_operator_delete {

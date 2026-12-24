@@ -156,7 +156,7 @@ hkLocalBuffer<hkbGeneratorOutput const*>::hkLocalBuffer(int capacity, const char
 }   // namespace ns_hkLocalBuffer_hkbGeneratorOutput_ctor
 
 // @f4 0x141744430
-namespace ns_hkLocalPointerMap_ctor_hkbBehaviorGraph {
+namespace ns_hkLocalPointerMap_ctor_short {
 extern unsigned hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -230,7 +230,7 @@ hkLocalPointerMap<K, V, A>::hkLocalPointerMap(int numKeys)
 }
 
 template hkLocalPointerMap<short, const hkbNodeInternalStateInfo*, hkContainerHeapAllocator>::hkLocalPointerMap(int);
-}   // namespace ns_hkLocalPointerMap_ctor_hkbBehaviorGraph
+}   // namespace ns_hkLocalPointerMap_ctor_short
 
 // @f4 0x1417444b0
 namespace ns_hkLocalPointerMap_hkbGenerator_int_hkContainerHeapAllocator_ctor {
@@ -267,7 +267,7 @@ struct hkLocalPointerMap {
     hkLocalPointerMap* hkLocalPointerMap_hkbGenerator_int_hkContainerHeapAllocator_ctor(int numKeys);
 };
 int hkMapBase_getSizeInBytesFor(int numKeys);
-void hkMapBase_init_hkMap(void* self, void* buf, int bytes);
+void hkMapBase_init_uint64(void* self, void* buf, int bytes);
 
 hkLocalPointerMap* hkLocalPointerMap::hkLocalPointerMap_hkbGenerator_int_hkContainerHeapAllocator_ctor(int numKeys)
 {
@@ -275,7 +275,7 @@ hkLocalPointerMap* hkLocalPointerMap::hkLocalPointerMap_hkbGenerator_int_hkConta
     m_sizeInBytes = bytes;
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     m_storage = stack->fastBlockAlloc(bytes);
-    hkMapBase_init_hkMap(this, m_storage, m_sizeInBytes);
+    hkMapBase_init_uint64(this, m_storage, m_sizeInBytes);
     return this;
 }
 }   // namespace ns_hkLocalPointerMap_hkbGenerator_int_hkContainerHeapAllocator_ctor
@@ -314,20 +314,20 @@ Result* hkDisableError_ctor(Result* result, unsigned int id)
 }   // namespace ns_hkDisableError_ctor
 
 // @f4 0x1417449c0
-namespace ns_hkbNodeInternalStateInfo_ctor_void {
+namespace ns_hkbNodeInternalStateInfo_ctor_hkbBehaviorGraph {
 extern uint8_t hkbNodeInternalStateInfo_vftable[];
-extern void hkStringPtr_ctor_void(uint64_t);
+extern void hkStringPtr_ctor(uint64_t);
 
 uint64_t * hkbNodeInternalStateInfo_ctor(uint64_t *argument1)
 {
   *(uint32_t *)(argument1 + 1) = 0xffff0001;
   *argument1 = reinterpret_cast<uint64_t>(hkbNodeInternalStateInfo_vftable);
   argument1[2] = 0;
-  hkStringPtr_ctor_void((uint64_t)(argument1 + 3));
+  hkStringPtr_ctor((uint64_t)(argument1 + 3));
   argument1[4] = 0;
   return argument1;
 }
-}   // namespace ns_hkbNodeInternalStateInfo_ctor_void
+}   // namespace ns_hkbNodeInternalStateInfo_ctor_hkbBehaviorGraph
 
 // @f4 0x141744a50
 namespace ns_hkArray_hkbNodeInfo_hkContainerHeapAllocator_dtor {

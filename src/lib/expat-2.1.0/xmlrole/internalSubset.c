@@ -115,12 +115,12 @@ enum {
     XML_TOK_PROLOG_S = 15
 };
 
-int doctype5_2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* doctype5 */
+int doctype5(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* doctype5 */
 int xmlrole_common(PROLOG_STATE *state, int tok);  /* common */
-int entity0_2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* entity0 */
-int attlist0_2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* attlist0 */
-int element0_2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* element0 */
-int notation0_2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* notation0 */
+int entity0(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* entity0 */
+int attlist0(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* attlist0 */
+int element0(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* element0 */
+int notation0(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* notation0 */
 
 /* src: Expat 2.1.0 xmlrole.c */
 int internalSubset(PROLOG_STATE *state,
@@ -137,28 +137,28 @@ int internalSubset(PROLOG_STATE *state,
                             ptr + 2 * enc->minBytesPerChar,
                             end,
                             "ENTITY")) {
-      state->handler = entity0_2;
+      state->handler = entity0;
       return XML_ROLE_ENTITY_NONE;
     }
     if (enc->nameMatchesAscii(enc,
                             ptr + 2 * enc->minBytesPerChar,
                             end,
                             "ATTLIST")) {
-      state->handler = attlist0_2;
+      state->handler = attlist0;
       return XML_ROLE_ATTLIST_NONE;
     }
     if (enc->nameMatchesAscii(enc,
                             ptr + 2 * enc->minBytesPerChar,
                             end,
                             "ELEMENT")) {
-      state->handler = element0_2;
+      state->handler = element0;
       return XML_ROLE_ELEMENT_NONE;
     }
     if (enc->nameMatchesAscii(enc,
                             ptr + 2 * enc->minBytesPerChar,
                             end,
                             "NOTATION")) {
-      state->handler = notation0_2;
+      state->handler = notation0;
       return XML_ROLE_NOTATION_NONE;
     }
     break;
@@ -169,7 +169,7 @@ int internalSubset(PROLOG_STATE *state,
   case XML_TOK_PARAM_ENTITY_REF:
     return XML_ROLE_PARAM_ENTITY_REF;
   case XML_TOK_CLOSE_BRACKET:
-    state->handler = doctype5_2;
+    state->handler = doctype5;
     return XML_ROLE_DOCTYPE_NONE;
   case XML_TOK_NONE:
     return XML_ROLE_NONE;

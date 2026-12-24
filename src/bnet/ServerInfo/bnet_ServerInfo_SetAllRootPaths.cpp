@@ -1,6 +1,6 @@
 #include "f4_common.h"
 
-struct StringTable_1425ad560;
+struct StringTable;
 
 namespace bnet {
 
@@ -26,7 +26,7 @@ public:
     char pad[0x120];
 private:
     void Append(const C* str, size_t n);
-    friend struct ::StringTable_1425ad560;
+    friend struct ::StringTable;
 };
 
 } // namespace _detail
@@ -36,21 +36,21 @@ private:
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
-extern const char string_2710[];
+extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 
 const char* bnet_EndpointRootPath(unsigned int index, unsigned char flag);
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* s);
 
-typedef bnet::_impl::_detail::FixedString<char, 256, 0, 1, bnet::_impl::StdAllocator<char> > NameString_1425ad560;
+typedef bnet::_impl::_detail::FixedString<char, 256, 0, 1, bnet::_impl::StdAllocator<char> > NameString;
 
-struct StringTable_1425ad560 {
+struct StringTable {
     char pad[0x110];
-    NameString_1425ad560 names[20];
+    NameString names[20];
 
     void bnet_ServerInfo_SetAllRootPaths(unsigned char flag);
 };
 
-void StringTable_1425ad560::bnet_ServerInfo_SetAllRootPaths(unsigned char flag)
+void StringTable::bnet_ServerInfo_SetAllRootPaths(unsigned char flag)
 {
     for (size_t i = 0; i < 20; ++i)
     {
@@ -59,7 +59,7 @@ void StringTable_1425ad560::bnet_ServerInfo_SetAllRootPaths(unsigned char flag)
         if (!s)
         {
             if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-                bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::kSeverityError, string_2710, "Appending FixedString with nullptr");
+                bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::kSeverityError, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
         }
         else
             names[i].Append(s, bnet_impl_StringUtil_CodePointLength_char(s));

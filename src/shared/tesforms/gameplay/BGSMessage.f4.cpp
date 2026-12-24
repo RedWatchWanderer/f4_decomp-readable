@@ -55,7 +55,7 @@ protected:
 
 extern char MemoryManager_Instance_cbuffer; // src: PC_PDB_2019 cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence; // src: PC_PDB_2019 uiinitFence
-extern const char string_2; // src: reasoned empty string fallback
+extern const char str_empty; // src: reasoned empty string fallback
 
 inline MemoryManager* MemoryManager::GetSingleton() {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -88,7 +88,7 @@ public:
     }
 
     const Char* c_str() const {
-        return data ? data : &string_2;
+        return data ? data : &str_empty;
     }
 
     Char* data;
@@ -239,21 +239,21 @@ namespace ns_ConcreteObjectFormFactory_BGSMessage_108_62_4_ctor {
 class BGSMessage;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_1404b5fc0 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_1404b5fc0(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_1404b5fc0();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_1404b5fc0* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_1404b5fc0 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_1404b5fc0(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 

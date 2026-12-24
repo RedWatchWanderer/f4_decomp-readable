@@ -233,7 +233,7 @@ bool BSDynamicLines_IsEqual(const BSDynamicLines*)
 }   // namespace ns_BSDynamicLines_IsEqual
 
 // @f4 0x142976c50
-namespace ns_BSDynamicLines_ctor_u_int64_u_int_u_int_u_int {
+namespace ns_BSDynamicLines_ctor_uint64 {
 // src: PC_PDB_2019 0x142976c50
 // BSDynamicLines::BSDynamicLines (Gamebryo/CoreLibs/NiMain/BSDynamicLines.cpp): line geometry whose vertex data is
 // rewritten each frame from a CPU-side buffer guarded by a spin lock.
@@ -288,10 +288,10 @@ BSDynamicLines::BSDynamicLines(unsigned __int64 auiVertexDesc, unsigned int auiV
     uiDynamicDataSize = auiDynamicBufferSize;
     pDynamicData = NiMalloc(auiDynamicBufferSize);
 }
-}   // namespace ns_BSDynamicLines_ctor_u_int64_u_int_u_int_u_int
+}   // namespace ns_BSDynamicLines_ctor_uint64
 
 // @f4 0x142976d00
-namespace ns_BSDynamicLines_ctor_void {
+namespace ns_BSDynamicLines_ctor {
 // Stand-in for the BSLines base; only the fields this constructor touches are modelled.
 struct BSLines {
     BSLines();
@@ -323,7 +323,7 @@ BSDynamicLines::BSDynamicLines()
     pDynamicData = nullptr;
     lineType = 13;
 }
-}   // namespace ns_BSDynamicLines_ctor_void
+}   // namespace ns_BSDynamicLines_ctor
 
 // @f4 0x142976db0
 namespace ns_BSDynamicLines_LockDynamicData {
@@ -382,8 +382,8 @@ struct BSDynamicLines
     void* unknown180;
 };
 
-void* NiMalloc_u_int64(uint64_t);  // _NiMalloc (src: PDB 1.10.155)
-void NiFree_void(void*);  // NiFree (src: f4decomp symbol map)
+void* NiMalloc_uint64(uint64_t);  // _NiMalloc (src: PDB 1.10.155)
+void NiFree_NiMemoryDefines(void*);  // NiFree (src: f4decomp symbol map)
 
 // src: PDB 1.10.155 (function name, parameter names, class names, member names)
 void BSDynamicLines::SetDynamicDataSize(uint32_t dynamicDataSize)
@@ -392,8 +392,8 @@ void BSDynamicLines::SetDynamicDataSize(uint32_t dynamicDataSize)
 
     if (dynamicDataSize != this->uiDynamicDataSize)
     {
-        NiFree_void(this->unknown180);
-        object = NiMalloc_u_int64((uint64_t)dynamicDataSize);
+        NiFree_NiMemoryDefines(this->unknown180);
+        object = NiMalloc_uint64((uint64_t)dynamicDataSize);
         this->uiDynamicDataSize = dynamicDataSize;
         this->unknown180 = object;
         return;
@@ -582,7 +582,7 @@ class NiRTTI;
 class BSDynamicLines;
 extern const NiRTTI BSDynamicLines_ms_RTTI;
 
-// src: RTTI identifies the receiver of BSDynamicLines_GetRTTI_void. The modding community identifies slot 2 as GetRTTI.
+// src: RTTI identifies the receiver of BSDynamicLines_GetRTTI_2. The modding community identifies slot 2 as GetRTTI.
 const NiRTTI* BSDynamicLines_GetRTTI(const BSDynamicLines*)
 {
     return &BSDynamicLines_ms_RTTI;

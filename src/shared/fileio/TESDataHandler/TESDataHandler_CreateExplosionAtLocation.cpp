@@ -102,7 +102,7 @@ public:
 extern TES* tes_2;
 
 // a string literal with no name in the shared map: the empty cell name (src: PDB 1.10.155)
-extern const char string_2[];
+extern const char str_empty[];
 
 class BGSAddonNode;
 struct BGSHotloadCompletedEvent;

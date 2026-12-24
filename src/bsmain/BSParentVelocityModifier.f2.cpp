@@ -65,7 +65,7 @@ struct Point {
     return x == b.x && y == b.y && z == b.z;
   }
 };
-extern const Point NiPoint3_ZERO_2;
+extern const Point NiPoint3_ZERO;
 struct ParentNode {
   char sceneData[160];
   Point position;
@@ -106,8 +106,8 @@ bool BSParentVelocityModifier_Update(BSParentVelocityModifier *self, float time,
       self->methods->reset(self);
       return true;
     }
-    if (self->lastPosition == NiPoint3_ZERO_2) {
-      self->lastVelocity = NiPoint3_ZERO_2;
+    if (self->lastPosition == NiPoint3_ZERO) {
+      self->lastVelocity = NiPoint3_ZERO;
       self->lastTime = time;
       self->lastPosition = parent->position;
     }
@@ -118,7 +118,7 @@ bool BSParentVelocityModifier_Update(BSParentVelocityModifier *self, float time,
       Point offset = (position - self->lastPosition) * self->scale;
       Point velocity = offset / elapsed;
       Point change = velocity - self->lastVelocity;
-      if (!(change == NiPoint3_ZERO_2)) {
+      if (!(change == NiPoint3_ZERO)) {
         Particle *particle = particles->data;
         while (count--) {
           particle->velocity = particle->velocity + change;

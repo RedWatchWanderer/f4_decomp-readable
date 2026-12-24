@@ -8,7 +8,7 @@
 #include <stdint.h>
 
 // @f4 0x141f80440
-namespace ns_hclBufferDefinition_ctor_void {
+namespace ns_hclBufferDefinition_ctor {
 struct Object;
 
 struct Member10_Object
@@ -33,26 +33,26 @@ struct Object
 	Member28_Object k28;
 };
 
-extern char string_410[];
+extern char str_Unnamed[];
 extern void* hclBufferDefinition_vftable[];
 void hkStringPtr_ctor_char(void*, void*);
 void hclBufferLayout_ctor(void*);
 
-Object* hclBufferDefinition_ctor_void(Object* apThis)
+Object* hclBufferDefinition_ctor(Object* apThis)
 {
 	apThis->u8 = 0xffff0001;
 	apThis->pVtable = hclBufferDefinition_vftable;
-	hkStringPtr_ctor_char(&apThis->k10, string_410);
+	hkStringPtr_ctor_char(&apThis->k10, str_Unnamed);
 	apThis->u18 = 0;
 	apThis->u1c = 0xffffffff;
 	apThis->u20 = 0;
 	hclBufferLayout_ctor(&apThis->k28);
 	return apThis;
 }
-}   // namespace ns_hclBufferDefinition_ctor_void
+}   // namespace ns_hclBufferDefinition_ctor
 
 // @f4 0x141f804a0
-namespace ns_hclBufferDefinition_checkBufferValidity_hclBuffer {
+namespace ns_hclBufferDefinition_checkBufferValidity {
 struct Object;
 struct Object2;
 struct Object3;
@@ -142,7 +142,7 @@ Object2* hclBufferDefinition_checkBufferValidity(Object3* apArg1, Object2* __res
     }
     return apArg2;
 }
-}   // namespace ns_hclBufferDefinition_checkBufferValidity_hclBuffer
+}   // namespace ns_hclBufferDefinition_checkBufferValidity
 
 // @f4 0x141f80710
 namespace ns_getVectorBuffer {

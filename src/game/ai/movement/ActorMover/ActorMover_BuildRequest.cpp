@@ -354,7 +354,7 @@ public:
 };
 
 
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern const float DEG_TO_RAD_ActorMover;
 extern const float fSmallAngleS_ActorMover;
 extern float BSPathingRequest_fDefaultActorRadiusC;
@@ -394,7 +394,7 @@ public:
 };
 bool Actor_GetRider(const Actor* apActor, NiPointer<Actor>& arRider);
 void Actor_GetActorHandle(Actor* apActor, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >* aphOut);
-BSPathingLockData* PathingLockData_ctor_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_bool(void* apMemory, const unsigned int* aphRef, bool abAllActors);
+BSPathingLockData* PathingLockData_ctor_BSPointerHandle(void* apMemory, const unsigned int* aphRef, bool abAllActors);
 bool AIProcess_GetAvoidPlayer(AIProcess* apProcess);
 const unsigned int& AIProcess_GetOccupiedFurniture(AIProcess* apProcess, unsigned int& arOut);
 void ActorMover_AddFurnitureExitOptionalPathStarts(Actor* apActor, const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRequest, bool abWalkingExitsOnly);
@@ -414,7 +414,7 @@ void ActorMover::BuildRequest(Actor* apActor, const BSTSmartPointer<BSPathingReq
     AIProcess* pprocess = apActor->pCurrentProcess;
     ActorVirtuals* pvirt = reinterpret_cast<ActorVirtuals*>(apActor);
     aspRequest->ucTraversal = Actor_GetTraversalFlags(apActor);
-    aspRequest->SetStart(BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(apActor));
+    aspRequest->SetStart(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(apActor));
     aspRequest->SetEnd(arDestination);
     float& rfGoalRadius = aspRequest->fGoalRadius;
     if (!(afTargetRadius > 0.0f)) {

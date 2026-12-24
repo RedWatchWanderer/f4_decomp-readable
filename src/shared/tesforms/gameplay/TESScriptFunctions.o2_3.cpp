@@ -1,142 +1,101 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions in the original source (src: PDB 1.10.155).
-#define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSFixedString.h"
-#include "NiAVObject.h"
-#include "NiRefObject.h"
-#include "NiTransform.h"
-#include "SCRIPT_PARAMETER.h"
-#include "ScriptLocals.h"
+#include "NiPoint3.h"
+#include <intrin.h>
 #include "TESObjectREFR.h"
-#include <xmmintrin.h>
+#include "TESForm.h"
 
-// @f4 0x1404f3760
-#pragma push_macro("FOUR_SLOTS")
-#pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
-#pragma push_macro("SIXTEEN_SLOTS")
-namespace ns_Script_SetAtStartFunction {
-#define NIPOINT4_SPECIAL_MEMBERS
-namespace DirectX {
-void XMScalarSinCos(float *, float *, float);
-}
-extern const __m128 DirectX_g_XMIdentityR0, DirectX_g_XMIdentityR1, DirectX_g_XMIdentityR2;
-extern const __m128 DirectX_g_XMNegateY, DirectX_g_XMNegateZ, DirectX_g_XMNegateX;
+// @f4 0x14050e120
+namespace ns_Script_PlayImpactEffectFunction {
+class BGSImpactManager;
+class ConsoleLog;
+class NiPoint3A;
+class Script;
+class ScriptLocals;
+class TESObjectCELL;
+class TESObjectREFR;
+class bhkWorld;
+struct SCRIPT_PARAMETER;
 
-namespace RotationMatrix {
-static inline NiMatrix3 X(float angle) {
-  float sinAngle, cosAngle;
-  DirectX::XMScalarSinCos(&sinAngle, &cosAngle, angle);
-  NiMatrix3 rotation;
-  const __m128 row = _mm_shuffle_ps(_mm_set_ss(cosAngle), _mm_set_ss(sinAngle), 0xc3);
-  _mm_store_ps(rotation.m_pEntry[1].m_pt, row);
-  _mm_store_ps(rotation.m_pEntry[2].m_pt,
-               _mm_mul_ps(_mm_shuffle_ps(row, row, 0xd8), DirectX_g_XMNegateY));
-  _mm_store_ps(rotation.m_pEntry[0].m_pt, DirectX_g_XMIdentityR0);
-  return rotation;
-}
-static inline NiMatrix3 Y(float angle) {
-  float sinAngle, cosAngle;
-  DirectX::XMScalarSinCos(&sinAngle, &cosAngle, angle);
-  NiMatrix3 rotation;
-  const __m128 row = _mm_shuffle_ps(_mm_set_ss(sinAngle), _mm_set_ss(cosAngle), 0xcc);
-  _mm_store_ps(rotation.m_pEntry[2].m_pt, row);
-  _mm_store_ps(rotation.m_pEntry[0].m_pt,
-               _mm_mul_ps(_mm_shuffle_ps(row, row, 0xc6), DirectX_g_XMNegateZ));
-  _mm_store_ps(rotation.m_pEntry[1].m_pt, DirectX_g_XMIdentityR1);
-  return rotation;
-}
-static inline NiMatrix3 Z(float angle) {
-  float sinAngle, cosAngle;
-  DirectX::XMScalarSinCos(&sinAngle, &cosAngle, angle);
-  NiMatrix3 rotation;
-  const __m128 row = _mm_unpacklo_ps(_mm_set_ss(cosAngle), _mm_set_ss(sinAngle));
-  _mm_store_ps(rotation.m_pEntry[0].m_pt, row);
-  _mm_store_ps(rotation.m_pEntry[1].m_pt,
-               _mm_mul_ps(_mm_shuffle_ps(row, row, 0xe1), DirectX_g_XMNegateX));
-  _mm_store_ps(rotation.m_pEntry[2].m_pt, DirectX_g_XMIdentityR2);
-  return rotation;
-}
-}
-static inline NiMatrix3 multiply(const NiMatrix3 &lhs, const NiMatrix3 &rhs) {
-  NiMatrix3 result;
-  __m128 x = _mm_load_ps(lhs.m_pEntry[0].m_pt);
-  __m128 y = _mm_load_ps(lhs.m_pEntry[1].m_pt);
-  __m128 a = _mm_load_ps(rhs.m_pEntry[0].m_pt);
-  __m128 b = _mm_load_ps(rhs.m_pEntry[1].m_pt);
-  __m128 z = _mm_load_ps(lhs.m_pEntry[2].m_pt);
-  __m128 columns[3];
-  __m128 xWeights[3];
-  xWeights[0] = _mm_shuffle_ps(a, a, 0);
-  columns[0] = _mm_mul_ps(_mm_shuffle_ps(a, a, 85), y);
-  columns[0] = _mm_add_ps(_mm_mul_ps(xWeights[0], x), columns[0]);
-  columns[0] = _mm_add_ps(columns[0], _mm_mul_ps(_mm_shuffle_ps(a, a, 170), z));
-  __m128 c = _mm_load_ps(rhs.m_pEntry[2].m_pt);
-  xWeights[1] = _mm_shuffle_ps(b, b, 0);
-  columns[1] = _mm_mul_ps(_mm_shuffle_ps(b, b, 85), y);
-  columns[1] = _mm_add_ps(columns[1], _mm_mul_ps(xWeights[1], x));
-  columns[1] = _mm_add_ps(columns[1], _mm_mul_ps(_mm_shuffle_ps(b, b, 170), z));
-  xWeights[2] = _mm_shuffle_ps(c, c, 0);
-  columns[2] = _mm_mul_ps(_mm_shuffle_ps(c, c, 85), y);
-  columns[2] = _mm_add_ps(columns[2], _mm_mul_ps(xWeights[2], x));
-  columns[2] = _mm_add_ps(columns[2], _mm_mul_ps(_mm_shuffle_ps(c, c, 170), z));
-  _mm_store_ps(result.m_pEntry[0].m_pt, columns[0]);
-  _mm_store_ps(result.m_pEntry[1].m_pt, columns[1]);
-  _mm_store_ps(result.m_pEntry[2].m_pt, columns[2]);
-  return result;
-}
-
-class NiTimeController;
-class NiExtraDataContainer;
-class NiNode;
-// Only the pointer-sized controller handle is needed before the local transform.
-// These four calls share the primary reference vtable. The point getters return
-// their results in caller storage, and the scene getter returns a pointer.
-class ReferenceScene {
+class TESObjectCELL {
 public:
-#define FOUR_SLOTS(name) virtual void name##a(); virtual void name##b(); virtual void name##c(); virtual void name##d();
-#define SIXTEEN_SLOTS(name) FOUR_SLOTS(name##a) FOUR_SLOTS(name##b) FOUR_SLOTS(name##c) FOUR_SLOTS(name##d)
-    SIXTEEN_SLOTS(formA) SIXTEEN_SLOTS(formB) SIXTEEN_SLOTS(formC) SIXTEEN_SLOTS(formD)
-    SIXTEEN_SLOTS(refA) SIXTEEN_SLOTS(refB) FOUR_SLOTS(refC) FOUR_SLOTS(refD)
-    virtual void ReferenceMethod();
-    virtual NiPoint3 GetStartingAngle();
-    virtual NiPoint3 GetStartingLocation();
-    virtual void SetStartingPosition(const NiPoint3&);
-    SIXTEEN_SLOTS(sceneA) SIXTEEN_SLOTS(sceneB)
-    virtual NiAVObject* Get3D() const;
-#undef SIXTEEN_SLOTS
-#undef FOUR_SLOTS
+  bhkWorld *GetHavokWorld();
 };
-extern const NiMatrix3 NiMatrix3_IDENTITY;
+class BGSImpactManager {
+public:
+  bool PlayImpactEffect(class TESObjectREFR *apRefObject, char const *apString,
+                        char const *apNodeString,
+                        class NiPoint3A const &aPickDir, float afPickLength,
+                        bool abApplyNodeRotation, bool abUseNodeLocalRotation);
+};
+class ConsoleLog {
+public:
+  void PrintLine(const char *, ...);
+};
+class TESObjectREFR {
+public:
+  char formAndReferenceData[0xb8];
+  TESObjectCELL *parentCell;
+};
+class __declspec(align(16)) NiPoint3A {
+public:
+  float x, y, z;
+};
+extern NiPoint3 WorldUpS;
+extern float real_44000000;
+extern const char str_Unable_to_find_the_reference_or_the_refe[];
+extern BGSImpactManager *BSTSingletonSDMBase_pinstanceS_BGSImpactManager;
+extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
+extern __declspec(thread) bool Script_m_bSystemOutput;
 class Script {
 public:
-  static bool SetAtStartFunction(const SCRIPT_PARAMETER *, const char *, TESObjectREFR *,
-                                 TESObjectREFR *, Script *, ScriptLocals *, float &, unsigned &);
+  static bool ParseParameters(const SCRIPT_PARAMETER *params,
+                              const char *compiled, unsigned &offset,
+                              TESObjectREFR *reference,
+                              TESObjectREFR *container, Script *script,
+                              ScriptLocals *locals, ...);
+  static bool PlayImpactEffectFunction(
+      const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+      TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+      ScriptLocals *apScriptLocals, float &arReturnValue, unsigned &arOffset);
 };
 
-// src: PC_PDB_2019 0x1404f3760
-bool Script::SetAtStartFunction(const SCRIPT_PARAMETER *apParameters,
-                                const char *apCompiledParams, TESObjectREFR *apRefObject,
-                                TESObjectREFR *apContainer, Script *apScript,
-                                ScriptLocals *apScriptLocals, float &afReturnValue,
-                                unsigned &auiOffset) {
-  if (apRefObject) {
-    ReferenceScene *ref = reinterpret_cast<ReferenceScene *>(apRefObject);
-    NiAVObject *object = ref->Get3D();
-    if (object) {
-      NiMatrix3 rotMatrix;
-      rotMatrix = NiMatrix3_IDENTITY;
-      ref->SetStartingPosition(NiPoint3::ZERO);
-
-      rotMatrix = multiply(RotationMatrix::X(-ref->GetStartingAngle().x), rotMatrix);
-      rotMatrix = multiply(RotationMatrix::Y(-ref->GetStartingAngle().y), rotMatrix);
-      rotMatrix = multiply(RotationMatrix::Z(-ref->GetStartingAngle().z), rotMatrix);
-      object->m_kLocal.m_Translate = ref->GetStartingLocation();
-      object->m_kLocal.m_Rotate = rotMatrix;
+// src: PC_PDB_2019 0x14050e120
+bool Script::PlayImpactEffectFunction(
+    const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+    TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+    ScriptLocals *apScriptLocals, float &arReturnValue, unsigned &arOffset) {
+  char pstring[260];
+  char pnodeString[128] = "";
+  NiPoint3 pickDir = {-WorldUpS.x, -WorldUpS.y, -WorldUpS.z};
+  float fpickLength = real_44000000;
+  unsigned uiapplyNodeRotation = 0, uiuseNodeLocalRotation = 0;
+  bool result;
+  if (ParseParameters(apParameters, apCompiledParams, arOffset, apRefObject,
+                      apContainer, apScript, apScriptLocals, pstring,
+                      pnodeString, &pickDir.x, &pickDir.y, &pickDir.z,
+                      &fpickLength, &uiapplyNodeRotation,
+                      &uiuseNodeLocalRotation)) {
+    if (apRefObject && apRefObject->parentCell &&
+        apRefObject->parentCell->GetHavokWorld()) {
+      NiPoint3A dir = {pickDir.x, pickDir.y, pickDir.z};
+      const bool applyRotation = uiapplyNodeRotation != 0;
+      const bool localRotation = uiuseNodeLocalRotation != 0;
+      result = BSTSingletonSDMBase_pinstanceS_BGSImpactManager->PlayImpactEffect(apRefObject, pstring,
+                                               pnodeString, dir, fpickLength,
+                                               applyRotation, localRotation);
+      if (!result && Script_m_bSystemOutput)
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Unable to play the impact effect.");
+    } else {
+      result = false;
+      if (Script_m_bSystemOutput)
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Unable_to_find_the_reference_or_the_refe);
     }
+  } else {
+    result = false;
+    if (Script_m_bSystemOutput)
+      BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Failed to extract the parameters.");
   }
-  return true;
+  return result;
 }
-}   // namespace ns_Script_SetAtStartFunction
-#pragma pop_macro("FOUR_SLOTS")
-#pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
-#pragma pop_macro("SIXTEEN_SLOTS")
+}   // namespace ns_Script_PlayImpactEffectFunction

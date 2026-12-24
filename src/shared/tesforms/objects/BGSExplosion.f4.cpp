@@ -10,7 +10,7 @@ public:
     NiPoint3& operator=(const NiPoint3& arPoint) { x = arPoint.x; y = arPoint.y; z = arPoint.z; return *this; }
     float x, y, z;
 };
-extern const NiPoint3 NiPoint3_ZERO_2;   // NiPoint3::ZERO
+extern const NiPoint3 NiPoint3_ZERO;   // NiPoint3::ZERO
 
 class BaseFormComponent {
 public:
@@ -103,7 +103,7 @@ struct BGSExplosionData {
         uiFlags = 0;
         pSpawnProjectile = 0;
         eSoundLevel = 1;
-        ProjectileVector = NiPoint3_ZERO_2;
+        ProjectileVector = NiPoint3_ZERO;
         fProjectileSpread = 0;
         uiProjectileCount = 0;
         fPlacedObjectAutoFadeDelay = 0;
@@ -154,17 +154,17 @@ class TESObjectREFR;
 struct ModelArgs;
 template<class T> class NiPointer;
 
-extern unsigned char BSTScatterTableKernel_deadbeef_38[];
-extern unsigned char BSTScatterTableKernel_deadbeef_39[];
+extern unsigned char BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256[];
+extern unsigned char BSTScatterTableKernel_deadbeef_NiObject_bool_256[];
 extern unsigned char NiObjectNET_ms_cAppendCharacter;
 extern unsigned __int64 pWaterExplosion;
 extern unsigned NiObjectNET_ms_eCopyType;
 
-extern "C" void BSTScatterTableBase_dtor_BGSGrassManager(void* table);
-extern "C" void BSTScatterTableBase_dtor_BGSGrassManager_2(void* table);
-extern "C" void TESBoundObject_Clone3D_TESObjectREFR_NiPointer_NiAVObject_bool(void* self, TESObjectREFR* requester, NiPointer<NiAVObject>& result, bool deep);
+extern "C" void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(void* table);
+extern "C" void BSTScatterTableBase_dtor_NiObject_bool_256(void* table);
+extern "C" void TESBoundObject_Clone3D_bool(void* self, TESObjectREFR* requester, NiPointer<NiAVObject>& result, bool deep);
 extern "C" NiAVObject* NiObject_Clone_NiCloningProcess(NiAVObject* obj, NiCloningProcess& process);
-extern "C" int BSModelDB_Demand_char_NiPointer_NiNode_BSModelDB_DBTraits_ArgsType(const char* path, NiPointer<NiNode>& node, const ModelArgs& args);
+extern "C" int BSModelDB_Demand(const char* path, NiPointer<NiNode>& node, const ModelArgs& args);
 
 template<class T> class NiPointer
 {
@@ -264,9 +264,9 @@ struct NiCloningProcess
     {
         cloneMap.table.size = 0;
         cloneMap.table.freeSlots = 0;
-        cloneMap.table.terminator = (void*)BSTScatterTableKernel_deadbeef_38;
+        cloneMap.table.terminator = (void*)BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
         cloneMap.table.lastFree = 0;
-        processMap.table.terminator = (void*)BSTScatterTableKernel_deadbeef_39;
+        processMap.table.terminator = (void*)BSTScatterTableKernel_deadbeef_NiObject_bool_256;
         cloneMap.table.table = nullptr;
         copyType = NiObjectNET_ms_eCopyType;
         processMap.table.size = 0;
@@ -281,8 +281,8 @@ struct NiCloningProcess
 
     ~NiCloningProcess()
     {
-        BSTScatterTableBase_dtor_BGSGrassManager_2(&processMap.table);
-        BSTScatterTableBase_dtor_BGSGrassManager(&cloneMap.table);
+        BSTScatterTableBase_dtor_NiObject_bool_256(&processMap.table);
+        BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(&cloneMap.table);
     }
 };
 
@@ -343,7 +343,7 @@ void BGSExplosion::Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& ar
 
     if (!HasWaterFlag(apRequester))
     {
-        TESBoundObject_Clone3D_TESObjectREFR_NiPointer_NiAVObject_bool(this, apRequester, arsp3d, aDeepCopy);
+        TESBoundObject_Clone3D_bool(this, apRequester, arsp3d, aDeepCopy);
     }
     else
     {
@@ -360,7 +360,7 @@ void BGSExplosion::Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& ar
         arArgs.bCreateFadeNode = 0;
         arArgs.bLoadTextures = 1;
 
-        BSModelDB_Demand_char_NiPointer_NiNode_BSModelDB_DBTraits_ArgsType(modelPath, sploadedArt, arArgs);
+        BSModelDB_Demand(modelPath, sploadedArt, arArgs);
 
         if (sploadedArt.m_pObject)
         {
@@ -379,21 +379,21 @@ namespace ns_ConcreteObjectFormFactory_BGSExplosion_90_34_6_ctor {
 class BGSExplosion;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_1402ee090 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_1402ee090(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_1402ee090();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_1402ee090* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_1402ee090 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_1402ee090(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 

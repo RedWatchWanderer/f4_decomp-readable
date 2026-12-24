@@ -468,17 +468,17 @@ void Scaleform_HeapPT_AllocBitSet1_markFree(uint32_t* bits, uint64_t start, uint
 
 // @f4 0x14245b130
 namespace ns_png_create_info_struct {
-extern "C" void* png_create_struct_2_2(uint32_t type, void* a, void* b);
+extern "C" void* png_create_struct_2(uint32_t type, void* a, void* b);
 extern "C" void* memset_2(void* dst, int value, size_t size);
 
-extern "C" void* png_create_info_struct_2(uint8_t* self)
+extern "C" void* png_create_info_struct(uint8_t* self)
 {
     if (self == nullptr) {
         return nullptr;
     }
     void* r8 = *reinterpret_cast<void**>(self + 0x430);
     void* rdx = *reinterpret_cast<void**>(self + 0x438);
-    void* result = png_create_struct_2_2(2, rdx, r8);
+    void* result = png_create_struct_2(2, rdx, r8);
     if (result != nullptr) {
         memset_2(result, 0, 0x138);
     }
@@ -488,21 +488,21 @@ extern "C" void* png_create_info_struct_2(uint8_t* self)
 
 // @f4 0x14245cfc0
 namespace ns_png_create_read_struct {
-void png_create_read_struct_2_2(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
+void png_create_read_struct_2(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
 void png_create_read_struct(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
-	png_create_read_struct_2_2(auiArg0, auiArg1, auiArg2, auiArg3, 0, 0, 0);
+	png_create_read_struct_2(auiArg0, auiArg1, auiArg2, auiArg3, 0, 0, 0);
 }
 }   // namespace ns_png_create_read_struct
 
 // @f4 0x14245f320
 namespace ns_png_create_write_struct {
-void png_create_write_struct_2_2(void* a, void* b, void* c, void* d, void* e, void* f, void* g);
+void png_create_write_struct_2(void* a, void* b, void* c, void* d, void* e, void* f, void* g);
 
 void png_create_write_struct(void* a, void* b, void* c, void* d)
 {
-    png_create_write_struct_2_2(a, b, c, d, 0, 0, 0);
+    png_create_write_struct_2(a, b, c, d, 0, 0, 0);
 }
 }   // namespace ns_png_create_write_struct
 
@@ -550,7 +550,7 @@ struct PngContext
     void (*onError)(PngContext* context, const char* message);
 };
 
-void png_error_2(PngContext* context, const char* message)
+void png_error(PngContext* context, const char* message)
 {
     if (context && context->onError)
         context->onError(context, message);
@@ -567,21 +567,21 @@ void png_error_2(PngContext* context, const char* message)
 
 // @f4 0x14245fcf0
 namespace ns_png_chunk_error {
-__declspec(noreturn) void png_error_2(void* png_ptr, const char* message); // png_error
-void png_format_buffer_2(void* png_ptr, char* buffer, const char* message);          // png_format_buffer
+__declspec(noreturn) void png_error(void* png_ptr, const char* message); // png_error
+void png_format_buffer(void* png_ptr, char* buffer, const char* message);          // png_format_buffer
 
 // libpng png_chunk_error
-__declspec(noreturn) void png_chunk_error_2(void* png_ptr, const char* error_message)
+__declspec(noreturn) void png_chunk_error(void* png_ptr, const char* error_message)
 {
     char msg[18 + 64];
     if (png_ptr == NULL)
     {
-        png_error_2(png_ptr, error_message);
+        png_error(png_ptr, error_message);
     }
     else
     {
-        png_format_buffer_2(png_ptr, msg, error_message);
-        png_error_2(png_ptr, msg);
+        png_format_buffer(png_ptr, msg, error_message);
+        png_error(png_ptr, msg);
     }
 }
 }   // namespace ns_png_chunk_error

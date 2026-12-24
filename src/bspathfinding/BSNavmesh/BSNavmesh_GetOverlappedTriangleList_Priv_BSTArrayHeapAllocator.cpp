@@ -20,8 +20,8 @@ struct BSTObjectArenaScrapAlloc {
 // The base constructor receives the arena at the start of the tree.
 extern void BSTObjectArenaScrapAllocBase_ctor(BSTObjectArenaScrapAlloc *self);
 // Destruction and insertion both receive the same tree policy address.
-extern void BSTBTreePolicy_dtor_BSNavmesh(void *self);
-extern bool BSTBTreePolicy_SetAtImpl_u_short_u_short(void *self, unsigned short const &arKey,
+extern void BSTBTreePolicy_dtor_ushort_BSTScrapSet(void *self);
+extern bool BSTBTreePolicy_SetAtImpl_ushort_BSTScrapSet(void *self, unsigned short const &arKey,
                           unsigned short const &arValue);
 class BSNavmeshMath {
 public:
@@ -53,7 +53,7 @@ struct UShortScrapSet : BSTObjectArenaScrapAlloc {
     n->children[0] = 0;
     pRoot = n;
   }
-  ~UShortScrapSet() { BSTBTreePolicy_dtor_BSNavmesh(this); }
+  ~UShortScrapSet() { BSTBTreePolicy_dtor_ushort_BSTScrapSet(this); }
   bool Contains(unsigned short key) const {
     if (!pRoot) return false;
     Node *n = pRoot;
@@ -74,7 +74,7 @@ struct UShortScrapSet : BSTObjectArenaScrapAlloc {
     } while (n);
     return false;
   }
-  void Add(const unsigned short &key) { BSTBTreePolicy_SetAtImpl_u_short_u_short(this, key, key); }
+  void Add(const unsigned short &key) { BSTBTreePolicy_SetAtImpl_ushort_BSTScrapSet(this, key, key); }
 };
 
 struct BSNavmeshVertex {

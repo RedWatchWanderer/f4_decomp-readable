@@ -447,10 +447,10 @@ public:
     unsigned int GetHoursPassed() const;
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
-extern const char string_764[];
-extern const char string_765[];
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
+extern const char str_During_cleanup_form_08X_with_changeflags[];
+extern const char str_CleanupExpiredData_removed_havok_from_u[];
 
 TESForm* TESForm_GetFormByNumericID(unsigned int aiFormID);                         // TESForm::GetFormByNumericID
 bool TESObjectREFR_IsReferenceFormType(ENUM_FORM_ID aeFormType);                           // TESObjectREFR::IsReferenceFormType
@@ -515,10 +515,10 @@ public:
             if (count) {
                 ExpiredCellNode** pchild = proot->children;
                 do {
-                    BSTBTreePolicy_ClearNode_BGSSaveLoadGame(pchild, functor, true);
+                    BSTBTreePolicy_ClearNode_int64(pchild, functor, true);
                     ++pchild;
                 } while (--count);
-                BSTBTreePolicy_ClearNode_BGSSaveLoadGame(pchild, functor, true);
+                BSTBTreePolicy_ClearNode_int64(pchild, functor, true);
             }
             Deallocate(proot);
             uiNodeBytes -= 4;
@@ -555,9 +555,9 @@ public:
     }
 
     // SetAtImpl
-    bool BSTBTreePolicy_SetAtImpl_int64_int(const __int64& key, const int& value);
+    bool BSTBTreePolicy_SetAtImpl_int64_int_ExpiredCellMapEntry_BSTObjectArenaScrapAlloc(const __int64& key, const int& value);
     // ClearNode<NoOpFunctor>
-    void BSTBTreePolicy_ClearNode_BGSSaveLoadGame(ExpiredCellNode** apNode, NoOpFunctor& functor, bool abFree);
+    void BSTBTreePolicy_ClearNode_int64(ExpiredCellNode** apNode, NoOpFunctor& functor, bool abFree);
 
     uint32_t uiSize;
     uint32_t uiNodeBytes;
@@ -719,7 +719,7 @@ void BGSSaveLoadGame::CleanupExpiredData()
     pChangesMap->table.ForEachImpl(functor);
 
     ExpiredCellMap ExpiredCells;
-    unsigned int uiCurrentTime = BSTSingletonSDMBase_pinstanceS_34->GetHoursPassed();
+    unsigned int uiCurrentTime = BSTSingletonSDMBase_pinstanceS_Calendar->GetHoursPassed();
     unsigned int uiExpiredCells = 0;
     for (unsigned int i = 0; i < functor.kFormIDs.size; ++i) {
         unsigned int iformID = functor.kFormIDs[i].iFormID;
@@ -759,7 +759,7 @@ void BGSSaveLoadGame::CleanupExpiredData()
                 __int64 ilocationKey = uiLocationID;
                 if (icellX != 0x7fffffff)
                     ilocationKey |= ((__int64)((int)(short)icellX << 16) | (unsigned short)icellY) << 32;
-                ExpiredCells.BSTBTreePolicy_SetAtImpl_int64_int(ilocationKey, idetachTime);
+                ExpiredCells.BSTBTreePolicy_SetAtImpl_int64_int_ExpiredCellMapEntry_BSTObjectArenaScrapAlloc(ilocationKey, idetachTime);
                 ++uiExpiredCells;
             }
         }
@@ -773,7 +773,7 @@ void BGSSaveLoadGame::CleanupExpiredData()
             unsigned int iformID = functor.kFormIDs[i].iFormID;
             BGSFormChanges changes;
             pChangesMap->GetAt(iformID, changes);
-            if (BSTSingletonSDMBase_pinstanceS_17->IsFormIDCreated(iformID))
+            if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(iformID))
                 continue;
 
             int icellX = 0;
@@ -788,7 +788,7 @@ void BGSSaveLoadGame::CleanupExpiredData()
                     eformType = (ENUM_FORM_ID)pform->cFormType;
                     pref = pform->IsReference();
                 } else {
-                    SaveGameWarning(string_764, iformID, changes.changeFlags.iFlags);
+                    SaveGameWarning(str_During_cleanup_form_08X_with_changeflags, iformID, changes.changeFlags.iFlags);
                 }
             }
             if (!TESObjectREFR_IsReferenceFormType(eformType))
@@ -900,7 +900,7 @@ void BGSSaveLoadGame::CleanupExpiredData()
             }
         }
         if (uiProcessed)
-            History.AddNote(string_765, uiProcessed, uiRemoved, uiHavokRemoved);
+            History.AddNote(str_CleanupExpiredData_removed_havok_from_u, uiProcessed, uiRemoved, uiHavokRemoved);
     }
 
     if (!wasClear)

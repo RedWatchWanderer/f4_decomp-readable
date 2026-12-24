@@ -22,7 +22,7 @@ struct ExtractValueFunctor
 
 // BSTBTreePolicy<BSFixedString,Setting*,SettingCollectionMap<Setting>::Entry,BSTObjectArenaHeapAlloc,128,0>
 //     ::Search<ExtractValueFunctor> (its policy and entry types are not modelled in the shared headers)
-bool BSTBTreePolicy_Search_BGSProcedureRange(const void* apNode, const BSFixedString& arKey, ExtractValueFunctor<Setting>& arFunctor);
+bool BSTBTreePolicy_Search_Setting(const void* apNode, const BSFixedString& arKey, ExtractValueFunctor<Setting>& arFunctor);
 
 // BSTBTree::Search inlined: the functor copies the value of the entry with this key into arValue.
 // The shared header keeps the tree as raw bytes; its root node is at +0x10.
@@ -32,7 +32,7 @@ inline void SearchSettingTree(const uint8_t* apTree, const BSFixedString& arKey,
     ExtractValueFunctor<T> kFunctor(arValue);
     const void* pRoot = *(void* const*)(apTree + 0x10);
     if (pRoot)
-        BSTBTreePolicy_Search_BGSProcedureRange(pRoot, arKey, kFunctor);
+        BSTBTreePolicy_Search_Setting(pRoot, arKey, kFunctor);
 }
 
 // src: PC_PDB_2019 0x140254ff0

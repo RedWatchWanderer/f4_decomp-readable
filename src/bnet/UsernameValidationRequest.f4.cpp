@@ -55,19 +55,19 @@ namespace bnet
     };
 }
 
-void bnet_HttpRequest_SetResponseInfo_9(bnet::UsernameValidationRequest* request, bnet::HttpResponse& response,
+void bnet_HttpRequest_SetResponseInfo_bool(bnet::UsernameValidationRequest* request, bnet::HttpResponse& response,
     bnet::HttpResponse& source, bnet::RequestContext* context, unsigned int flags);
 int bnet_HttpResponse_GetCode(bnet::HttpResponse& response);
 bnet::ErrorCode bnet_StatusCodeToUslError(int httpStatus, int serviceStatus);
 bool bnet_HttpResponse_HasError(const bnet::HttpResponse& response);
 bnet::JsonObject& bnet_HttpResponse_GetData(bnet::HttpResponse& response);
 int bnet_ElementNode_GetBool(bnet::JsonObject& object, const char* key, bool& value);
-bnet::RequestContinuation bnet_impl_UniquePtrFactory_StaticCast_bnet_UniquePtr_bnet_Callback_bool_bnet_HttpResponseInfo(bnet::UsernameValidationResult*& result);
+bnet::RequestContinuation bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_bool(bnet::UsernameValidationResult*& result);
 
 // src: RTTI (class), response handling (method)
 bnet::RequestContinuation bnet::UsernameValidationRequest::OnResponse(HttpResponse& response, RequestContext* context)
 {
-    bnet_HttpRequest_SetResponseInfo_9(this, response, response, context, 0);
+    bnet_HttpRequest_SetResponseInfo_bool(this, response, response, context, 0);
 
     const int httpStatus = response.statusCode;
     const ErrorCode error = bnet_StatusCodeToUslError(httpStatus, bnet_HttpResponse_GetCode(response));
@@ -96,6 +96,6 @@ bnet::RequestContinuation bnet::UsernameValidationRequest::OnResponse(HttpRespon
     UsernameValidationResult* const callback = result;
     callback->validation.hasResult = true;
     callback->validation.valid = valid;
-    return bnet_impl_UniquePtrFactory_StaticCast_bnet_UniquePtr_bnet_Callback_bool_bnet_HttpResponseInfo(result);
+    return bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_bool(result);
 }
 }   // namespace ns_bnet_UsernameValidationRequest_ApplyResponse

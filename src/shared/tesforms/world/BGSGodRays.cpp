@@ -123,18 +123,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size_t size, size_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -257,7 +257,7 @@ bool BGSGodRays::Load(TESFile* file)
             case CHUNK_EDID: {
                 FormTypeScope scope(0x62);
                 ScrapBuffer buffer;
-                buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+                buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
                 char* editorID = buffer.m_data;
                 file->GetChunkData(editorID, file->m_chunkSize);
                 SetFormEditorID(editorID);

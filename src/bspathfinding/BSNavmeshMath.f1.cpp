@@ -5,7 +5,7 @@
 
 // @f4 0x1424c5390
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
-namespace ns_BSNavmeshMath_ProjectPointOntoSegment_NiPoint3_NiPoint3_NiPoint3 {
+namespace ns_BSNavmeshMath_ProjectPointOntoSegment {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 inline float Dot(const NiPoint3& a, const NiPoint3& b)
@@ -41,5 +41,5 @@ float BSNavmeshMath::ProjectPointOntoSegment(const NiPoint3& arPoint, const NiPo
     }
     return fT;
 }
-}   // namespace ns_BSNavmeshMath_ProjectPointOntoSegment_NiPoint3_NiPoint3_NiPoint3
+}   // namespace ns_BSNavmeshMath_ProjectPointOntoSegment
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

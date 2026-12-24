@@ -1,4 +1,5 @@
 // Functions of game/ai/movement/MovementPlannerAgentDirectControl in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <stdint.h>
@@ -20,17 +21,17 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
+extern unsigned char MovementPlannerAgentDirectControl_vftable_MovementAgent[];
+extern unsigned char MovementPlannerAgentDirectControl_vftable_IMovementPlannerAgent[];
 extern unsigned char MovementPlannerAgentDirectControl_vftable[];
-extern unsigned char MovementPlannerAgentDirectControl_vftable_2[];
-extern unsigned char MovementPlannerAgentDirectControl_vftable_3[];
 extern unsigned char IMovementQueryState_vftable[];
 extern unsigned char IMovementQueryState_TypeString[];
 
 uint64_t MovementPlannerAgentDirectControl_dtor(uint64_t arg1)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(MovementPlannerAgentDirectControl_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = reinterpret_cast<uintptr_t>(MovementPlannerAgentDirectControl_vftable_2);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(MovementPlannerAgentDirectControl_vftable_3);
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(MovementPlannerAgentDirectControl_vftable_MovementAgent);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = reinterpret_cast<uintptr_t>(MovementPlannerAgentDirectControl_vftable_IMovementPlannerAgent);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(MovementPlannerAgentDirectControl_vftable);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
     if (value4 == 0) {
         *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(IMovementQueryState_vftable);
@@ -292,7 +293,7 @@ struct ScopedWriteLock
     void* held;
 };
 
-struct Owner_140f3c1e0
+struct Owner
 {
     char pad00[0x30];
     void* unk30;
@@ -300,13 +301,98 @@ struct Owner_140f3c1e0
     float unk50;
 };
 
-void MovementPlannerAgentDirectControl_SetTargetSpeed(Owner_140f3c1e0* self, float value)
+void MovementPlannerAgentDirectControl_SetTargetSpeed(Owner* self, float value)
 {
     ScopedWriteLock lock((void*)&self->unk30);
 
     self->unk50 = value;
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_SetTargetSpeed
+
+// @f4 0x140f3c230
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+namespace ns_MovementPlannerAgentDirectControl_SetTargetAngle {
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+class BSReadWriteLock
+{
+public:
+    void LockForWrite();
+    void UnlockWrite();
+
+    unsigned int uiWriterThread;   // 0x0
+    unsigned int uiLock;           // 0x4
+};
+
+template <class T>
+struct BSAutoLockWriteLockPolicy
+{
+    static void Lock(T& arLock) { arLock.LockForWrite(); }
+    static void Unlock(T& arLock) { arLock.UnlockWrite(); }
+};
+
+// A point with all three components at the largest float: "no point".
+extern const NiPoint3 NiPoint3_INFINITY_POINT3;
+
+// const float fSmallAngleS, a constant of this file. The game fills it in at start-up from the float in
+// front of it, so it is defined here the same way.
+extern const float DEG_1_MovementPlannerAgentDirectControl;
+static const float fSmallAngleS_MovementPlannerAgentDirectControl = DEG_1_MovementPlannerAgentDirectControl;
+
+// What a pathing agent should face: nothing, an angle or a point, with two tolerances.
+struct BSPathingFaceTarget
+{
+    enum
+    {
+        FACE_ANGLE = 1
+    };
+
+    // Faces a fixed angle with the default tolerances.
+    void SetAngle(NiPoint3 aPoint, float afAngle)
+    {
+        eType = FACE_ANGLE;
+        fAngle = afAngle;
+        kPoint = aPoint;
+        fTolerance14 = fSmallAngleS_MovementPlannerAgentDirectControl;
+        fTolerance18 = fSmallAngleS_MovementPlannerAgentDirectControl;
+    }
+
+    int      eType;          // 0x00
+    NiPoint3 kPoint;         // 0x04
+    float    fAngle;         // 0x10
+    float    fTolerance14;   // 0x14
+    float    fTolerance18;   // 0x18
+};
+
+struct IMovementControllerRegisterInterface;
+
+struct MovementVector
+{
+    unsigned char pad_00[0x20];
+};
+
+class MovementPlannerAgentDirectControl
+{
+public:
+    void SetTargetAngle(const NiPoint3& arTargetAngle);
+
+    unsigned char                         pad_00[0x28];         // MovementPlannerAgent, IMovementQueryState
+    IMovementControllerRegisterInterface* pRegisterInterface;   // 0x28
+    BSReadWriteLock                       Lock;                 // 0x30
+    unsigned char                         pad_38[0x8];
+    MovementVector                        TargetVector;         // 0x40
+    BSPathingFaceTarget                   Target;               // 0x60
+};
+
+// src: PC_PDB_2019 0x140f3c230
+// Under the write lock, makes the face target the heading (z) of the given angles.
+void MovementPlannerAgentDirectControl::SetTargetAngle(const NiPoint3& arTargetAngle)
+{
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kLocker(Lock);
+    Target.SetAngle(NiPoint3_INFINITY_POINT3, arTargetAngle.z);
+}
+}   // namespace ns_MovementPlannerAgentDirectControl_SetTargetAngle
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
 // @f4 0x140f3c2c0
 namespace ns_MovementPlannerAgentDirectControl_ClearTargetMovement {
@@ -343,7 +429,7 @@ public:
     float x, y, z;
 };
 
-extern NiPoint3 NiPoint3_ZERO_2;  // NiPoint3::ZERO
+extern NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 extern NiPoint3 NiPoint3_INFINITY_POINT3;
 
 class BSPathingFaceTarget
@@ -388,7 +474,7 @@ void MovementPlannerAgentDirectControl::ClearTargetMovement()
     Target.Direction = kDir;
     Target.fMinAngle = 3.402823466e+38f;
     Target.fMaxAngle = 3.402823466e+38f;
-    TargetVector.Vector = NiPoint3_ZERO_2;
+    TargetVector.Vector = NiPoint3_ZERO;
     TargetVector.iType = 0;
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_ClearTargetMovement
@@ -456,7 +542,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -466,7 +552,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -481,7 +567,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<MovementAgent>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(key, creator);
+        BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
     }
 };
 
@@ -527,7 +613,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -537,7 +623,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -551,15 +637,15 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<MovementPlannerAgentDirectControl, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<MovementAgent>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(key, creator);
+    BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementPlannerAgentDirectControl
 
 // @f4 0x140f3c560
 namespace ns_AutoRegisterMovementAgentCreator_MovementPlannerAgentDirectControl_ctor {
 // Vtables stored into the object during construction.
-extern void* AutoRegisterFactory_vftable_153;
-extern void* AutoRegisterMovementAgentCreator_vftable_10;
+extern void* AutoRegisterFactory_vftable_MovementPlannerAgentDirectControl;
+extern void* AutoRegisterMovementAgentCreator_vftable_MovementPlannerAgentDirectControl;
 
 struct FactoryBase {
     void* field_00;
@@ -571,19 +657,19 @@ struct CreatorObject {
     void* vtable;
 };
 
-FactoryBase* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(CreatorObject* object);
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
+FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
+void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
 CreatorObject* AutoRegisterMovementAgentCreator_MovementPlannerAgentDirectControl_ctor(CreatorObject* object, void* manager, bool flag)
 {
-    object->vtable = &AutoRegisterFactory_vftable_153;
+    object->vtable = &AutoRegisterFactory_vftable_MovementPlannerAgentDirectControl;
     CreatorObject* self = object;
-    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(object);
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(&base->field_08, manager, &self);
-    object->vtable = &AutoRegisterMovementAgentCreator_vftable_10;
+    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    object->vtable = &AutoRegisterMovementAgentCreator_vftable_MovementPlannerAgentDirectControl;
     MovementAgent_RegisterSaveType(flag, manager);
     return object;
 }

@@ -38,7 +38,7 @@ class BSFixedStringCS {
     static const BSFixedStringCS &QEmptyString();
     void *data;
 };
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct BSInputEnableLayer {
     unsigned id;
@@ -60,7 +60,7 @@ struct LayerHandle {
 };
 // Each resize takes the corresponding array as its first argument.
 extern bool BSTArray_BSInputEnableManager_EnableLayer_BSTArrayHeapAllocator_SetSize(void *, unsigned);
-extern bool BSTArray_SetSize_BSInputEnableManager(void *, unsigned);
+extern bool BSTArray_SetSize_BSInputEnableLayer(void *, unsigned);
 extern bool BSTArray_BSFixedString_BSTArrayHeapAllocator_SetSize(void *, unsigned);
 
 // Only the cache lock inlines the recursive acquisition and spin loop.
@@ -123,8 +123,8 @@ struct LayerRange {
 };
 struct MemoryContextScope {
     unsigned previous;
-    MemoryContextScope() : previous(etMemContextS_2) { etMemContextS_2 = 0x56; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    MemoryContextScope() : previous(etMemContextS) { etMemContextS = 0x56; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 };
 
 struct UserEventEnabledEvent;
@@ -182,7 +182,7 @@ bool BSInputEnableManager::LoadGame(const BSStorage &akLoadBuffer) {
         if (uimaxLayerID >= oldSize) {
             unsigned newSize = uimaxLayerID + 1;
             BSTArray_BSInputEnableManager_EnableLayer_BSTArrayHeapAllocator_SetSize(&kLayers, newSize);
-            BSTArray_SetSize_BSInputEnableManager(&kLayerWrappers, newSize);
+            BSTArray_SetSize_BSInputEnableLayer(&kLayerWrappers, newSize);
             for (unsigned i = oldSize; i < newSize; ++i) {
                 void *memory = MemoryManager::Instance().Allocate(sizeof(BSInputEnableLayer), 0, false);
                 BSInputEnableLayer *layer = new (memory) BSInputEnableLayer(i);

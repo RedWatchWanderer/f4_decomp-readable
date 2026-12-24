@@ -81,13 +81,13 @@ void* hkbComputeRotationToTargetModifierInternalState_dtor(Object* apArg1)
 }   // namespace ns_hkbComputeRotationToTargetModifierInternalState_dtor
 
 // @f4 0x141de15e0
-namespace ns_hkbComputeRotationToTargetModifierInternalState_operator_new_u_int64_void {
+namespace ns_hkbComputeRotationToTargetModifierInternalState_operator_new {
 // src: PC_PDB_2019 0x141de15e0  static void* hkbComputeRotationToTargetModifierInternalState::operator new(unsigned __int64, void* p)
-void* hkbComputeRotationToTargetModifierInternalState_operator_new_u_int64_void(unsigned __int64 size, void* p)
+void* hkbComputeRotationToTargetModifierInternalState_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbComputeRotationToTargetModifierInternalState_operator_new_u_int64_void
+}   // namespace ns_hkbComputeRotationToTargetModifierInternalState_operator_new
 
 // @f4 0x141de15f0
 namespace ns_hkbComputeRotationToTargetModifierInternalState_operator_delete {

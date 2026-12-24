@@ -46,7 +46,7 @@ public:
 };
 
 extern "C" TESObject* TransitionCellBoundObject_pForm;
-extern "C" TESObjectREFR* FindTransitionCellDeltaTransform_NiTransform_TESObjectREFR(NiTransform&, const TESObjectREFR&);   // FindTransitionCellDeltaTransform
+extern "C" TESObjectREFR* FindTransitionCellDeltaTransform(NiTransform&, const TESObjectREFR&);   // FindTransitionCellDeltaTransform
 
 class TESObjectDOOR {
 public:
@@ -132,7 +132,7 @@ bool TESObjectDOOR::IsRefInTransitionCell(const TESObjectREFR& arRef, const TESO
 
         NiTransform deltatrans;
         deltatrans.m_fScale = 1.0f;
-        TESObjectREFR* destination = FindTransitionCellDeltaTransform_NiTransform_TESObjectREFR(deltatrans, arLinkedDoor);
+        TESObjectREFR* destination = FindTransitionCellDeltaTransform(deltatrans, arLinkedDoor);
         if (destination)
         {
             NiTransform inv;

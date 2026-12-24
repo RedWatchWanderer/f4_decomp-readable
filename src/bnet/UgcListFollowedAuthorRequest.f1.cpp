@@ -77,24 +77,24 @@ struct BNetHandler {
 
 extern "C" {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
-void bnet_HttpRequest_SetResponseInfo_6(BNetHandler* self, BNetHttpResponse* resp);
+void bnet_HttpRequest_SetResponseInfo_UgcAuthor(BNetHandler* self, BNetHttpResponse* resp);
 uint32_t bnet_HttpResponse_GetCode(BNetHttpResponse* resp);
 uint64_t bnet_StatusCodeToUslError(uint32_t status, uint32_t sub);
 bool bnet_HttpResponse_HasError(BNetHttpResponse* resp);
 void* bnet_HttpResponse_GetData(BNetHttpResponse* resp);
 int bnet_ElementNode_GetNode(void* json, const char* key, void** outNode);
-__declspec(noalias) void bnet_impl_UniquePtrFactory_Create_24(BNetScopedData* self, void* ptr) throw(...);
+__declspec(noalias) void bnet_impl_UniquePtrFactory_Create_UgcAuthor(BNetScopedData* self, void* ptr) throw(...);
 void bnet_UgcConverter_ConvertAuthorArray(void* node, void* dst, uint64_t* errCode, BNetErrorBuf* errBuf);
-void bnet_impl_UniquePtrFactory_StaticCast_33(bnet::UniquePtr<bnet::BaseCallback>* out, BNetResponseData** src) throw(...);
+void bnet_impl_UniquePtrFactory_StaticCast_UgcAuthor(bnet::UniquePtr<bnet::BaseCallback>* out, BNetResponseData** src) throw(...);
 }
 template <class T>
 inline bnet::UniquePtr<T>::UniquePtr(const bnet::UniquePtr<T>& other) {
-    bnet_impl_UniquePtrFactory_StaticCast_33(this, (BNetResponseData**)&other);
+    bnet_impl_UniquePtrFactory_StaticCast_UgcAuthor(this, (BNetResponseData**)&other);
 }
 
 
 inline BNetScopedData::BNetScopedData(BNetPayload* p) {
-    bnet_impl_UniquePtrFactory_Create_24(this, p);
+    bnet_impl_UniquePtrFactory_Create_UgcAuthor(this, p);
 }
 
 static inline BNetPayload* AllocPayload() {
@@ -113,7 +113,7 @@ static inline BNetPayload* AllocPayload() {
 // Parses a BNet JSON response payload, logs errors on failure, and stores the parsed object in the result holder.
 // src: reasoned name
 bnet::UniquePtr<bnet::BaseCallback> BNetHandler::HandleResponse(BNetHttpResponse* resp) {
-    bnet_HttpRequest_SetResponseInfo_6(this, resp);
+    bnet_HttpRequest_SetResponseInfo_UgcAuthor(this, resp);
     uint32_t status = resp->statusCode;
     uint32_t sub = bnet_HttpResponse_GetCode(resp);
     uint64_t errCode = bnet_StatusCodeToUslError(status, sub);

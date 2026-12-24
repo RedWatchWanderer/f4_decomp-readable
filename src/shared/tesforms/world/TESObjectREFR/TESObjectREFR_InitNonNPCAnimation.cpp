@@ -82,9 +82,9 @@ public:
   unsigned iGlobalFlags;
   bool GetChange(TESForm *, BGSChangeFlags) const;
 };
-extern BGSSaveLoadGame *pSaveLoadGame_2;
+extern BGSSaveLoadGame *pSaveLoadGame;
 extern const char *animGroupInfo, *animGroupInfo_2_pName;
-extern float fCellAppTime_2;
+extern float fCellAppTime;
 namespace BSRandom {
 unsigned UnsignedInt(unsigned);
 }
@@ -249,7 +249,7 @@ public:
   }
   bool HasOpenStateChange() {
     BGSChangeFlags changes = {0x800000};
-    return pSaveLoadGame_2->GetChange(this, changes) != 0;
+    return pSaveLoadGame->GetChange(this, changes) != 0;
   }
 
 protected:
@@ -272,7 +272,7 @@ bool TESObjectREFRAnimation::InitNonNPCAnimation(NiNode &arNodeForAnim) {
       bool handled = false;
       success = true;
       if (BGSOpenCloseForm::IsOpenCloseForm(data.pObjectReference) &&
-          !GetBit(pSaveLoadGame_2->iGlobalFlags, 1)) {
+          !GetBit(pSaveLoadGame->iGlobalFlags, 1)) {
         spExtraList.pPtr->GetAction(OPEN_BY_DEFAULT);
         bool originalOpen = TESObjectREFR_GetOriginalOpenByDefaultState(this);
         bool open = originalOpen != HasOpenStateChange();
@@ -318,7 +318,7 @@ bool TESObjectREFRAnimation::InitNonNPCAnimation(NiNode &arNodeForAnim) {
         }
         if (GetRandomAnim())
           time += (BSRandom::UnsignedInt(~0u) % 1000) * 0.01f;
-        UpdateData.Set(fCellAppTime_2 + time, 1);
+        UpdateData.Set(fCellAppTime + time, 1);
         arNodeForAnim.Update(UpdateData);
       }
     } else {

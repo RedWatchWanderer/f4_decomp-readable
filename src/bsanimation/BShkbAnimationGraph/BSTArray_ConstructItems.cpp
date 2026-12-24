@@ -36,7 +36,7 @@ struct PushedSpeedContourArray {
 inline void* operator new(size_t, void* p) { return p; }
 inline void operator delete(void*, void*) {}
 
-void BSTArray_ConstructItems_u_int_u_int_BShkbAnimationGraph_PushedSpeedContourInfo(PushedSpeedContourArray* self, unsigned int index, unsigned int count,
+void BSTArray_ConstructItems_PushedSpeedContourInfo(PushedSpeedContourArray* self, unsigned int index, unsigned int count,
                    const PushedSpeedContourInfo& value)
 {
     PushedSpeedContourInfo* dst = &self->data()[index];

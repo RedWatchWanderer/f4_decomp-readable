@@ -10,6 +10,7 @@
 #include <stdlib.h>
 #include <locale.h>
 #include <ctype.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141654760
 namespace ns_hkString_toUpper {
@@ -574,29 +575,29 @@ int hkString::lastIndexOf(const char* str, char c)
 }   // namespace ns_hkString_lastIndexOf
 
 // @f4 0x141654ea0
-namespace ns_hkString_strDup_char_hkMemoryAllocator {
+namespace ns_hkString_strDup_hkMemoryAllocator {
 uint32_t hkString_strLen();
 void* hkMemoryRouter_easyAlloc(void* array, uint32_t index);
 void hkString_strCpy(void* item, void* source);
 
-void* hkString_strDup_char_hkMemoryAllocator(void* source, void* array)
+void* hkString_strDup_hkMemoryAllocator(void* source, void* array)
 {
     uint32_t index = hkString_strLen();
     void* item = hkMemoryRouter_easyAlloc(array, index + 1);
     hkString_strCpy(item, source);
     return item;
 }
-}   // namespace ns_hkString_strDup_char_hkMemoryAllocator
+}   // namespace ns_hkString_strDup_hkMemoryAllocator
 
 // @f4 0x141654ef0
-namespace ns_hkString_strNdup_char_int_hkMemoryAllocator {
+namespace ns_hkString_strNdup_hkMemoryAllocator {
 // src: PC_PDB_2019 0x141654ef0 (declaration types; members are read and written at byte offsets)
 
 int32_t hkString_strLen(uint8_t*);
 uint8_t* hkMemoryRouter_easyAlloc(uint8_t*, int32_t);
 void hkString_strNcpy(uint8_t*, uint8_t*, int32_t);
 
-uint8_t* hkString_strNdup_char_int_hkMemoryAllocator(uint8_t* a0, int32_t a1, uint8_t* a2)
+uint8_t* hkString_strNdup_hkMemoryAllocator(uint8_t* a0, int32_t a1, uint8_t* a2)
 {
     int32_t r0;
     uint8_t* r1;
@@ -606,55 +607,55 @@ uint8_t* hkString_strNdup_char_int_hkMemoryAllocator(uint8_t* a0, int32_t a1, ui
     *(uint8_t*)(((uint8_t*)(uint8_t*)(int64_t)(int32_t)(((int32_t)r0 > (int32_t)a1) ? (uint32_t)a1 : (uint32_t)r0) + (int64_t)r1)) = (uint8_t)0x0;
     return r1;
 }
-}   // namespace ns_hkString_strNdup_char_int_hkMemoryAllocator
+}   // namespace ns_hkString_strNdup_hkMemoryAllocator
 
 // @f4 0x141654f60
-namespace ns_hkString_strFree_char_hkMemoryAllocator {
+namespace ns_hkString_strFree_hkMemoryAllocator {
 void hkMemoryRouter_easyFree(void*, void*);
 
-void hkString_strFree_char_hkMemoryAllocator(void* apArg1, void* apArg2)
+void hkString_strFree_hkMemoryAllocator(void* apArg1, void* apArg2)
 {
     hkMemoryRouter_easyFree(apArg2, apArg1);
 }
-}   // namespace ns_hkString_strFree_char_hkMemoryAllocator
+}   // namespace ns_hkString_strFree_hkMemoryAllocator
 
 // @f4 0x141654f80
-namespace ns_hkString_strFree_char {
+namespace ns_hkString_strFree {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkString_strFree_char_hkMemoryAllocator(uint64_t, uint64_t);
+extern void hkString_strFree_hkMemoryAllocator(uint64_t, uint64_t);
 
-void hkString_strFree_char(uint64_t argument1)
+void hkString_strFree(uint64_t argument1)
 {
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkString_strFree_char_hkMemoryAllocator((uint64_t)(argument1), (uint64_t)(*(uint64_t *)(value1 + 0x58)));
+  hkString_strFree_hkMemoryAllocator((uint64_t)(argument1), (uint64_t)(*(uint64_t *)(value1 + 0x58)));
   return;
 }
-}   // namespace ns_hkString_strFree_char
+}   // namespace ns_hkString_strFree
 
 // @f4 0x141654fb0
-namespace ns_hkString_strDup_char {
+namespace ns_hkString_strDup {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkString_strDup_char_hkMemoryAllocator(uint64_t, uint64_t);
+extern void hkString_strDup_hkMemoryAllocator(uint64_t, uint64_t);
 
-void hkString_strDup_char(uint64_t argument1)
+void hkString_strDup(uint64_t argument1)
 {
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkString_strDup_char_hkMemoryAllocator((uint64_t)(argument1), (uint64_t)(*(uint64_t *)(value1 + 0x58)));
+  hkString_strDup_hkMemoryAllocator((uint64_t)(argument1), (uint64_t)(*(uint64_t *)(value1 + 0x58)));
   return;
 }
-}   // namespace ns_hkString_strDup_char
+}   // namespace ns_hkString_strDup
 
 // @f4 0x141654fe0
-namespace ns_hkString_strNdup_char_int {
+namespace ns_hkString_strNdup {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-void hkString_strNdup_char_int_hkMemoryAllocator(void* self, uint32_t index, void* value);
+void hkString_strNdup_hkMemoryAllocator(void* self, uint32_t index, void* value);
 
 struct ThreadContext
 {
@@ -672,22 +673,128 @@ struct ThreadContext
     void* unk58;
 };
 
-void hkString_strNdup_char_int(void* self, uint32_t index, void* value)
+void hkString_strNdup(void* self, uint32_t index, void* value)
 {
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* slot = ((ThreadContext*)tls)->unk58;
-    return hkString_strNdup_char_int_hkMemoryAllocator(self, index, slot);
+    return hkString_strNdup_hkMemoryAllocator(self, index, slot);
 }
-}   // namespace ns_hkString_strNdup_char_int
+}   // namespace ns_hkString_strNdup
+
+// @f4 0x141655020
+namespace ns_hkString_strLwr {
+uint8_t hkString_toLower(uint8_t character);
+
+char* hkString_strLwr(char* text)
+{
+    char* original = text;
+    if (*text != 0)
+    {
+        char* current = text;
+        while (*current != 0)
+        {
+            *current++ = hkString_toLower((uint8_t)*current);
+        }
+    }
+    return original;
+}
+}   // namespace ns_hkString_strLwr
+
+// @f4 0x141655060
+namespace ns_hkString_strUpr {
+uint8_t hkString_toUpper(uint8_t character);
+
+char* hkString_strUpr(char* text)
+{
+    char* original = text;
+    if (*text != 0)
+    {
+        char* current = text;
+        while (*current != 0)
+        {
+            *current++ = hkString_toUpper((uint8_t)*current);
+        }
+    }
+    return original;
+}
+}   // namespace ns_hkString_strUpr
+
+// @f4 0x1416550a0
+namespace ns_hkString_memCpy {
+void memcpy_2(void*, void*, uint64_t) throw();
+void hkString_memCpy(void* apArg1, void* __restrict apArg2, uint32_t apArg3)
+{
+    memcpy_2(apArg1, apArg2, apArg3);
+}
+}   // namespace ns_hkString_memCpy
+
+// @f4 0x1416550b0
+namespace ns_hkString_memMove {
+// src: PC_PDB_2019 0x1416550b0
+
+namespace hkString
+{
+void memMove(void* dst, void const* src, int n)
+{
+    memmove(dst, src, (unsigned int)n);
+}
+}
+}   // namespace ns_hkString_memMove
+
+// @f4 0x1416550c0
+namespace ns_hkString_memSet {
+void memset_2(void*, void*, uint64_t) throw();
+void hkString_memSet(void* apArg1, void* apArg2, uint32_t apArg3)
+{
+    memset_2(apArg1, apArg2, apArg3);
+}
+}   // namespace ns_hkString_memSet
+
+// @f4 0x1416550d0
+namespace ns_hkString_memClear128 {
+extern __m128 g_vectorfConstants_2_m128_f32_0;
+
+void hkString_memClear128(uint8_t* dest, int byteCount)
+{
+    __m128 value = g_vectorfConstants_2_m128_f32_0;
+    int count = (byteCount >> 4) - 1;
+    if (count >= 0)
+    {
+        do
+        {
+            uint8_t* p = dest;
+            dest += 16;
+            --count;
+            _mm_store_ps((float*)p, value);
+        } while (count >= 0);
+    }
+}
+}   // namespace ns_hkString_memClear128
+
+// @f4 0x141655100
+namespace ns_hkString_memCmp {
+// src: PC_PDB_2019 (hkString, Havok string helpers)
+class hkString {
+public:
+    static int memCmp(const void* buf1, const void* buf2, int n);
+};
+
+// Compares the first n bytes of two buffers like memcmp.
+// src: PC_PDB_2019 0x141655100
+int hkString::memCmp(const void* buf1, const void* buf2, int n)
+{
+    return memcmp(buf1, buf2, (unsigned int)n);
+}
+}   // namespace ns_hkString_memCmp
 
 // @f4 0x142ae0940
 namespace ns_init_cLocale {
-extern const char string_1407[];
+extern const char str_C[];
 extern _locale_t cLocale;
 
 // Creates the "C" locale used for number formatting.
 void init_cLocale()
 {
-    cLocale = _create_locale(LC_ALL, string_1407);
+    cLocale = _create_locale(LC_ALL, str_C);
 }
 }   // namespace ns_init_cLocale

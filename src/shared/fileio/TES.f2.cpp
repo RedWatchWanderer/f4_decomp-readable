@@ -1,10 +1,441 @@
 // Functions of shared/fileio/TES in the original source (src: PDB 1.10.155).
+#define NIPOINT2_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSTArray.h"
+#include "NiPoint2.h"
+#include "NiPoint3.h"
+#include "Setting.h"
+#include <stdlib.h>
 #include <float.h>
 #include <math.h>
-#include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
+#include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSScrapArray.h"
+#include <xmmintrin.h>
+
+// @f4 0x1400f5d60
+#pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
+namespace ns_TES_HandleQueuedLoadedAreaShift {
+#define NIPOINT2_SPECIAL_MEMBERS
+
+extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
+
+class TESForm;
+class TESWorldSpace;
+class BGSLocation;
+
+// src: PC_PDB_2019 (TESObjectCELL: TESForm at 0, TESFullName at 0x20; the members used here)
+class TESObjectCELL {
+public:
+    // src: PC_PDB_2019 0x140008880 (kept copy)
+    TESWorldSpace* GetWorldSpace() const { return (sCellFlags & 1) ? 0 : pWorldSpace; }
+    // src: reasoned name (cell states 6 to 8: attach queued, attaching, attached)
+    bool IsAttached() const { int iState = cCellState; return iState >= 6 && iState <= 8; }
+    void GetDataXandY(int& arX, int& arY) const;
+    bool IsRefListLocked();
+
+    char pad00[0x40];               // TESForm, TESFullName, GrassCreateLock, GrassTaskLock
+    unsigned short sCellFlags;      // 0x40
+    unsigned short sCellGameFlags;  // 0x42
+    unsigned char cCellState;       // 0x44
+    char pad45[0xc8 - 0x45];
+    TESWorldSpace* pWorldSpace;     // 0xc8
+};
+
+// src: PC_PDB_2019 (GridArray: virtual table; slot 2 KillAll, slot 3 SetCenter from the map)
+class GridArray {
+public:
+    virtual ~GridArray();
+    virtual void Unk_01();
+    virtual void KillAll();
+    virtual bool SetCenter(int aiX, int aiY);
+};
+
+// src: PC_PDB_2019
+class GridCellArray : public GridArray {
+public:
+    bool HasPendingAttachDetach() const;
+    void PerformQueuedCellAttachDetach(bool abAll);
+};
+
+// src: PC_PDB_2019 (LoadedRectUpdateDelay at 0xd4)
+class BGSTerrainManager {
+public:
+    enum UPDATE_TYPE {};
+    void Update(const NiPoint3& aViewPos, const UPDATE_TYPE& aeUpdateType, bool abExteriorPreload);
+
+    char pad00[0xd4];
+    unsigned int LoadedRectUpdateDelay;   // 0xd4
+};
+
+class TESWorldSpace {
+public:
+    BGSTerrainManager* GetTerrainManager(bool abAllowCreate);
+    BGSLocation* GetLocationForWorldCoord(const NiPoint3& arCoord) const;
+};
+
+// src: PC_PDB_2019 (LoadedAreaBound: NiRefObject at 0, bRecomputeBounds at 0x40)
+class LoadedAreaBound {
+public:
+    char pad00[0x40];
+    bool bRecomputeBounds;   // 0x40
+};
+
+namespace BSPrecomputedVisibility {
+    // src: PC_PDB_2019 (bIsPaused at 0x104)
+    class MultiCellVisibilityData {
+    public:
+        void Update(bool abImmediate);
+        void Pause();
+        void Resume();
+
+        char pad00[0x104];
+        bool bIsPaused;   // 0x104
+    };
+}
+
+// src: PC_PDB_2019 (iIOManagerThreadID at 0x1420)
+class IOManager {
+public:
+    void Pause();
+    void Resume();
+
+    char pad00[0x1420];
+    unsigned int iIOManagerThreadID;   // 0x1420
+};
+
+// src: PC_PDB_2019 (iGlobalFlags at 0x360)
+class BGSSaveLoadGame {
+public:
+    char pad00[0x360];
+    unsigned int iGlobalFlags;   // 0x360
+};
+
+class TESDataHandler {
+public:
+    TESForm* GetFormOfTypeAtIndex(unsigned char aeType, unsigned int auiIndex);
+    void UnloadCell(TESObjectCELL* apCell);
+};
+
+class ExteriorCellLoader {
+public:
+    void PostProcessCompletedTasks();
+    unsigned int TryCancelTasks();
+    void WaitForTasks();
+};
+
+class BGSDynamicPersistenceManager {
+public:
+    void Pause();
+    void Resume();
+};
+
+class BGSGrassManager {
+public:
+    void RemoveCellGrass(TESObjectCELL& arCell);
+};
+
+// src: reasoned layout (the singleton's first member is tested before the grass pass)
+class ExteriorCellSingleton {
+public:
+    void* pFirst;
+};
+
+namespace BSTextureDB {
+    void PurgeUnusedTextures(bool abFullFlush);
+}
+
+enum MODEL_COUNT_TYPE {};
+
+// src: PC_PDB_2019 (BSTArray<T, Allocator>: the heap block, then the count)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+};
+
+extern bool bPreemptivelyUnloadCells_uValue_str;
+extern unsigned int iInteriorBufferSize_uValue_str;
+extern unsigned int uGridsToLoad_uValue_str;
+extern bool bMinimizeCachedExteriors_uValue_str;
+extern unsigned int iExteriorBufferSize_uValue_str;
+extern float QueuedGridShiftPosition_y;
+extern float BSShaderManager_St_kOldGridArrayCenter_y;
+extern float NiPoint2_ZERO_y;
+
+extern const float real_3f800000;   // 1.0f, the floor's step of one (a shared float constant)
+
+// Rounds down to a whole number.
+inline float FloorFloat(float afValue)
+{
+    float fResult = (float)(int)afValue;
+    if (afValue - fResult >= 0.0f)
+        return fResult;
+    return fResult - real_3f800000;
+}
+
+extern bool bQueuedGridShift;                                    // bQueuedGridShift
+extern NiPoint3 QueuedGridShiftPosition;                                // QueuedGridShiftPosition
+extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;   // pinstanceS
+extern BGSSaveLoadGame* pSaveLoadGame;                        // the save-load game singleton
+extern bool TES_bLODFadeInProgress;
+extern bool BSTaskThread_sDoUpdateSleep;
+extern NiPoint2 BSShaderManager_St_kOldGridArrayCenter_x;
+extern NiPoint2 BSShaderManager_St_kGridArrayCenter_x;
+extern NiPoint2 NiPoint2_ZERO;
+extern float BSShaderManager_St_fTimerValues_5;
+extern float BSShaderManager_St_kfGriddArrayLerpStart;
+extern bool BSShaderManager_St_bLODFadeInProgress;
+extern ExteriorCellLoader* pExteriorCellLoader;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;                         // pinstanceS
+extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;           // pInstanceS
+extern ExteriorCellSingleton* BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;                  // pInstanceS
+extern int BGSGrassManager_iGrassCellRadius;
+extern BGSGrassManager* BSTSingletonSDMBase_pinstanceS_BGSGrassManager;                        // pinstanceS
+extern IOManager* pIOManager_2;
+extern BSTArray<TESObjectCELL*, BSTArrayHeapAllocator> PreloadedExtCellA;   // PreloadedExtCellA
+
+// src: PC_PDB_2019 0x140104a90 (kept copy)
+template <class T, class Allocator, class Key>
+bool RemoveFirstEqualFast(BSTArray<T, Allocator>& arArray, const Key& arItem)
+{
+    unsigned int uiFound = 0xFFFFFFFF;
+    for (unsigned int i = 0; i < arArray.size && uiFound == 0xFFFFFFFF; ++i) {
+        // Q14: a sign-extended index gives the game's pointer walk in the inlined copy (an unsigned index keeps [base + i*8])
+        if (static_cast<T*>(arArray.data)[(int)i] == arItem)
+            uiFound = i;
+    }
+    if (uiFound != 0xFFFFFFFF) {
+        unsigned int uiTail = arArray.size - uiFound - 1;
+        unsigned int uiMove = uiTail < 1 ? uiTail : 1;
+        arArray.MoveItems(arArray.data, uiFound, arArray.size - uiMove, uiMove, sizeof(T));
+        --arArray.size;
+    }
+    return uiFound != 0xFFFFFFFF;
+}
+
+// src: PC_PDB_2019 (TES, 0x138 bytes)
+class TES {
+public:
+    void HandleQueuedLoadedAreaShift();
+    bool IsCellInLoadedArea(TESObjectCELL* apCell, bool abIncludeQueued);
+    void InitGridCells(const NiPoint3& arPos, bool abFullReload);
+    void ClearOldestBufferedExterior(bool abDownToQueued);
+    TESObjectCELL* GetGridCellCell(int aiX, int aiY);
+    void InitModelsToLoad(MODEL_COUNT_TYPE aeType);
+    void ShowLoadingMenu(BGSLocation* apLoadLocation, bool abLoadingToInterior, bool abSimpleView);
+    bool AllCellsInGridLoaded(TESWorldSpace* apWorldSpace, int aiX, int aiY);
+    void SetWorldSpace(TESForm* apWorldSpace, bool abFlag);
+protected:
+    void GridArrayLoad();
+    void UpdateEdgeCellVisibility();
+    void HideUnneededLandPasses();
+public:
+
+    void* pEventSinks[2];               // BSTEventSink<StreamOpenedEvent>, BSTEventSink<PositionPlayerEvent>
+    void* pGridDistantA;                // 0x10
+    GridCellArray* pGridCellA;          // 0x18
+    void* pObjRoot;                     // 0x20
+    void* pLODLandRoot;                 // 0x28
+    void* pObjLODWaterRoot;             // 0x30
+    void* pObjLight;                    // 0x38
+    void* pObjFog;                      // 0x40
+    int iCurrentGridX;                  // 0x48
+    int iCurrentGridY;                  // 0x4c
+    int iCurrentQueuedX;                // 0x50
+    int iCurrentQueuedY;                // 0x54
+    TESObjectCELL* pInteriorCell;       // 0x58
+    TESObjectCELL** pInteriorBuffer;    // 0x60
+    TESObjectCELL** pExteriorBuffer;    // 0x68
+    unsigned int iTempInteriorBufferSize;   // 0x70
+    unsigned int iTempExteriorBufferSize;   // 0x74
+    int iSaveGridX;                     // 0x78
+    int iSaveGridY;                     // 0x7c
+    char pad80[0xca - 0x80];
+    bool bAllowUnusedPurge;             // 0xca
+    float fCell_delta_x;                // 0xcc
+    float fCell_delta_y;                // 0xd0
+    TESWorldSpace* pWorldSpace;         // 0xd8
+    char padE0[0x130 - 0xe0];
+    LoadedAreaBound* spLoadedAreaBound; // 0x130 NiPointer<LoadedAreaBound>
+};
+extern TES* tes_2;
+
+ // Is a cell inside a square of cells.
+static inline bool SquareContains(int aiMinX, int aiMinY, int aiSize, int aiX, int aiY)
+{
+    return aiX >= aiMinX && aiX < aiMinX + aiSize && aiY >= aiMinY && aiY < aiMinY + aiSize;
+}
+
+ // src: PC_PDB_2019 0x1400f5d60
+void TES::HandleQueuedLoadedAreaShift()
+{
+    if (bQueuedGridShift || pGridCellA->HasPendingAttachDetach())
+        BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->Pause();
+    if (pGridCellA->HasPendingAttachDetach())
+        pGridCellA->PerformQueuedCellAttachDetach(false);
+    else
+        ClearOldestBufferedExterior(true);
+    if (bQueuedGridShift) {
+        bool bLoading = static_cast<bool>((pSaveLoadGame->iGlobalFlags >> 1) & 1);
+        pGridCellA->PerformQueuedCellAttachDetach(true);
+        if (iCurrentGridX == 0x7fffffff || iCurrentGridY == 0x7fffffff) {
+            float fOne = real_3f800000;
+            {
+                float fValue = QueuedGridShiftPosition.x;
+                float fTrunc = (float)(int)fValue;
+                if (!(fValue - fTrunc >= 0.0f))
+                    fTrunc -= fOne;
+                iCurrentGridX = (int)fTrunc >> 12;
+            }
+            {
+                float fValue = QueuedGridShiftPosition_y;
+                float fTrunc = (float)(int)fValue;
+                if (!(fValue - fTrunc >= 0.0f))
+                    fTrunc -= fOne;
+                iCurrentGridY = (int)fTrunc >> 12;
+            }
+            iCurrentQueuedX = iCurrentGridX;
+            iCurrentQueuedY = iCurrentGridY;
+            BGSLocation* pLocation = 0;
+            if (pWorldSpace)
+                pLocation = pWorldSpace->GetLocationForWorldCoord(QueuedGridShiftPosition);
+            ShowLoadingMenu(pLocation, false, false);
+            BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager->Pause();
+            IOManager* pIOManager = pIOManager_2;
+            bool bIOPaused;
+            if (GetCurrentThreadId() != pIOManager->iIOManagerThreadID) {
+                pIOManager->Pause();
+                bIOPaused = true;
+            } else {
+                bIOPaused = false;
+            }
+            InitGridCells(QueuedGridShiftPosition, false);
+            if (bIOPaused)
+                pIOManager_2->Resume();
+            BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager->Resume();
+        } else {
+            BSTaskThread_sDoUpdateSleep = false;
+            int iX = (int)FloorFloat(QueuedGridShiftPosition.x) >> 12;
+            int iY = (int)FloorFloat(QueuedGridShiftPosition_y) >> 12;
+            if (bLoading && static_cast<bool>((pSaveLoadGame->iGlobalFlags >> 5) & 1)) {
+                iX = iCurrentGridX;
+                iY = iCurrentGridY;
+            }
+            iCurrentQueuedX = iX;
+            iCurrentQueuedY = iY;
+            int iDeltaX = iX - iCurrentGridX;
+            iCurrentGridX = iX;
+            int iDeltaY = iY - iCurrentGridY;
+            iCurrentGridY = iY;
+            BSShaderManager_St_kOldGridArrayCenter_x = BSShaderManager_St_kGridArrayCenter_x;
+            BSShaderManager_St_kGridArrayCenter_x = NiPoint2((float(iCurrentGridX) + 0.5f) * 4096.0f, (float(iCurrentGridY) + 0.5f) * 4096.0f);
+            if ((BSShaderManager_St_kOldGridArrayCenter_x.x == NiPoint2_ZERO.x && BSShaderManager_St_kOldGridArrayCenter_y == NiPoint2_ZERO_y) || abs(iDeltaX) > 1 || abs(iDeltaY) > 1)
+                BSShaderManager_St_kOldGridArrayCenter_x = BSShaderManager_St_kGridArrayCenter_x;
+            TES_bLODFadeInProgress = true;
+            BSShaderManager_St_kfGriddArrayLerpStart = BSShaderManager_St_fTimerValues_5;
+            BSShaderManager_St_bLODFadeInProgress = true;
+            HideUnneededLandPasses();
+            if (!pInteriorCell) {
+                pExteriorCellLoader->PostProcessCompletedTasks();
+                if (pExteriorCellLoader->TryCancelTasks())
+                    pExteriorCellLoader->WaitForTasks();
+            }
+            if (!pInteriorCell || bLoading) {
+                if (bPreemptivelyUnloadCells_uValue_str) {
+                    unsigned int uiUnloaded = 0;
+                    for (unsigned int i = 0; i < iInteriorBufferSize_uValue_str; ++i) {
+                        if (pInteriorBuffer[i] && (!pInteriorCell || pInteriorBuffer[i] != pInteriorCell) &&
+                            !pInteriorBuffer[i]->IsRefListLocked()) {
+                            BSTSingletonSDMBase_pinstanceS_TESDataHandler->UnloadCell(pInteriorBuffer[i]);
+                            ++uiUnloaded;
+                            pInteriorBuffer[i] = 0;
+                        }
+                    }
+                    if (uiUnloaded && bAllowUnusedPurge)
+                        BSTextureDB::PurgeUnusedTextures(false);
+                }
+                if (!pWorldSpace)
+                    SetWorldSpace(BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetFormOfTypeAtIndex(0x4a, 0), true);
+                pGridCellA->SetCenter(iX, iY);
+                bool bPersistencePaused = false;
+                if (!AllCellsInGridLoaded(pWorldSpace, iCurrentGridX, iCurrentGridY)) {
+                    bPersistencePaused = true;
+                    BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager->Pause();
+                }
+                if (abs(iDeltaX) > 1 || abs(iDeltaY) > 1)
+                    InitModelsToLoad(MODEL_COUNT_TYPE(0));
+                GridArrayLoad();
+                if (BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS->pFirst) {
+                    int iOldY = iCurrentGridY - iDeltaY;
+                    int iOldX = iCurrentGridX - iDeltaX;
+                    int iRadius = BGSGrassManager_iGrassCellRadius;
+                    for (int iCellY = iOldY - iRadius; iCellY <= iRadius + iOldY; ++iCellY) {
+                        for (int iCellX = iOldX - iRadius; iCellX <= iRadius + iOldX; ++iCellX) {
+                            if (abs(iCellY - iCurrentGridY) > iRadius || abs(iCellX - iCurrentGridX) > iRadius) {
+                                TESObjectCELL* pCell = GetGridCellCell(iCellX, iCellY);
+                                if (pCell)
+                                    BSTSingletonSDMBase_pinstanceS_BGSGrassManager->RemoveCellGrass(*pCell);
+                            }
+                        }
+                    }
+                }
+                UpdateEdgeCellVisibility();
+                if (bPersistencePaused)
+                    BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager->Resume();
+            }
+            if (bAllowUnusedPurge)
+                BSTextureDB::PurgeUnusedTextures(false);
+            if (!pInteriorCell && pWorldSpace && !bLoading) {
+                pWorldSpace->GetTerrainManager(false)->LoadedRectUpdateDelay = 0xFFFFFFFF;
+                pWorldSpace->GetTerrainManager(false)->Update(QueuedGridShiftPosition, BGSTerrainManager::UPDATE_TYPE(3), false);
+            }
+            BSTaskThread_sDoUpdateSleep = true;
+        }
+        BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->Update(bLoading);
+        if (spLoadedAreaBound)
+            spLoadedAreaBound->bRecomputeBounds = true;
+        bQueuedGridShift = false;
+    }
+    // Q14: is the cell part of the current or the queued loaded area; the game has this test inline in the loop below
+    auto IsCellInLoadedArea = [](TESObjectCELL* apCell) -> bool {
+        TES* pTES = tes_2;
+        if (pTES->pInteriorCell)
+            return apCell == pTES->pInteriorCell;
+        TESWorldSpace* pWorldSpace = tes_2->pWorldSpace;
+        if (pWorldSpace == apCell->GetWorldSpace()) {
+             int iX, iY;
+            apCell->GetDataXandY(iX, iY);
+            const int iHalf = uGridsToLoad_uValue_str >> 1;
+            if (SquareContains(pTES->iCurrentGridX - iHalf, pTES->iCurrentGridY - iHalf, uGridsToLoad_uValue_str, iX, iY))
+                return true;
+            if (SquareContains(pTES->iCurrentQueuedX - iHalf, pTES->iCurrentQueuedY - iHalf, uGridsToLoad_uValue_str, iX, iY))
+                return true;
+         }
+        return false;
+    };
+    if (bMinimizeCachedExteriors_uValue_str) {
+        for (unsigned int i = 0; i < iExteriorBufferSize_uValue_str; ++i) {
+            TESObjectCELL* pCell = pExteriorBuffer[i];
+            if (pCell && !IsCellInLoadedArea(pCell) && !pCell->IsAttached()) {
+                for (; i < iExteriorBufferSize_uValue_str - 1; ++i)
+                    pExteriorBuffer[i] = pExteriorBuffer[i + 1];
+                pExteriorBuffer[iExteriorBufferSize_uValue_str - 1] = 0;
+                BSTSingletonSDMBase_pinstanceS_TESDataHandler->UnloadCell(pCell);
+                RemoveFirstEqualFast(PreloadedExtCellA, pCell);
+                i = iExteriorBufferSize_uValue_str;
+            }
+        }
+    }
+    if (!bQueuedGridShift && BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->bIsPaused && !pGridCellA->HasPendingAttachDetach()) {
+        BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->Resume();
+        if (pWorldSpace)
+            pWorldSpace->GetTerrainManager(false)->LoadedRectUpdateDelay = 3;
+    }
+}
+}   // namespace ns_TES_HandleQueuedLoadedAreaShift
+#pragma pop_macro("NIPOINT2_SPECIAL_MEMBERS")
 
 // @f4 0x1400f75a0
 namespace ns_TES_LineVsRect {
@@ -191,7 +622,7 @@ struct LandTextureCache {
     int y; // +0x14
 };
 
-LandTextureCache* GetOptimizationData_void();
+LandTextureCache* GetOptimizationData();
 
 // src: PC_PDB_2019 0x1400fa2e0
 class TESObjectLAND {
@@ -223,7 +654,7 @@ static int FloorFloat(float afVal)
 // src: PC_PDB_2019 0x1400fa2e0
 TESLandTexture* TES::GetLandTexture(const NiPoint3& arPos)
 {
-    LandTextureCache* pCache = GetOptimizationData_void();
+    LandTextureCache* pCache = GetOptimizationData();
     int gridX = FloorFloat(arPos.x);
     int gridY = FloorFloat(arPos.y);
     int cacheX = gridX - (gridX % 128);
@@ -306,11 +737,11 @@ static unsigned getState(const Cell *c) { return c->state; }
 struct CellGrid;
 struct DataHandler;
 extern unsigned uGridsToLoad_uValue_str;
-extern DataHandler *BSTSingletonSDMBase_pinstanceS_17;
+extern DataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern Cell **GridCellArray_Get(CellGrid *, int, int);
 extern Cell *TESDataHandler_GetCellFromCellCoord(DataHandler *, int, int, WorldSpace *, bool);
 extern TerrainLand *TESObjectCELL_GetLand(Cell *);
-extern bool TESObjectLAND_GetLandHeight_NiPoint3_float(TerrainLand *, const NiPoint3 &, float &);
+extern bool TESObjectLAND_GetLandHeight_NiPoint3(TerrainLand *, const NiPoint3 &, float &);
 struct World {
   char worldState[0x18];
   CellGrid *grid;
@@ -331,7 +762,7 @@ struct World {
       cell = *GridCellArray_Get(grid, ix, iy);
     if (!cell && worldSpace)
       cell =
-          TESDataHandler_GetCellFromCellCoord(BSTSingletonSDMBase_pinstanceS_17, short(x), short(y), worldSpace, false);
+          TESDataHandler_GetCellFromCellCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, short(x), short(y), worldSpace, false);
     return cell;
   }
 };
@@ -360,7 +791,7 @@ bool TES_LineVsLand(const World &world, const NiPoint3 &start,
     case AttachQueued:
     case Attaching:
     case Attached:
-      found = TESObjectLAND_GetLandHeight_NiPoint3_float(TESObjectCELL_GetLand(cell), point, elevation);
+      found = TESObjectLAND_GetLandHeight_NiPoint3(TESObjectCELL_GetLand(cell), point, elevation);
       break;
     }
     if (!found)
@@ -385,7 +816,7 @@ bool TES_LineVsLand(const World &world, const NiPoint3 &start,
     case AttachQueued:
     case Attaching:
     case Attached:
-      found = TESObjectLAND_GetLandHeight_NiPoint3_float(TESObjectCELL_GetLand(cell), end, elevation);
+      found = TESObjectLAND_GetLandHeight_NiPoint3(TESObjectCELL_GetLand(cell), end, elevation);
       break;
     }
   }
@@ -412,7 +843,7 @@ extern float BSFadeNode_pfFadeOutMultiplierA_5;
 extern float BSFadeNode_pfFadeOutMultiplierA_8;
 extern float BSFadeNode_pfFadeOutMultiplierA_10;
 extern void* pPlayer_2;
-extern void* BSTSingletonSDMBase_pinstanceS_29;
+extern void* BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
 
 class BGSGrassManager
 {
@@ -463,12 +894,12 @@ void TES::InitFadeOutMultipliers()
     BSFadeNode_pfFadeOutMultiplierA_5 = common;
     BSFadeNode_pfFadeOutMultiplierA_8 = common;
     BSFadeNode_pfFadeOutMultiplierA_10 = fLODFadeOutMultSkyCell_uValue_str;
-    ((BGSGrassManager*)BSTSingletonSDMBase_pinstanceS_29)->UpdateGrassRadius();
+    ((BGSGrassManager*)BSTSingletonSDMBase_pinstanceS_BGSGrassManager)->UpdateGrassRadius();
 }
 }   // namespace ns_TES_InitFadeOutMultipliers
 
 // @f4 0x140102f80
-namespace ns_TES_ForEachLoadedCellOverlappingAABB_TES {
+namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesForAllKeywordsOfSet_CollectReferences {
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
 }
@@ -666,14 +1097,14 @@ typedef ForEachReferenceFunc<CollectByRadiusFilter> CollectByRadiusFunc;
 
 // TESObjectCELL::ForEachReference<CollectByRadiusFilter> (its name has an anonymous-namespace type, so the
 // symbol map cannot bind it; called by its address name).
-BSContainer::ForEachResult TESObjectCELL_ForEachReference_TES(TESObjectCELL* pCell, const CollectByRadiusFilter& arFunc);
+BSContainer::ForEachResult TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_CollectReferences(TESObjectCELL* pCell, const CollectByRadiusFilter& arFunc);
 
 template <>
 inline BSContainer::ForEachResult CollectByRadiusFunc::operator()(TESObjectCELL* pCell) const
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
     if (pCell)
-        result = TESObjectCELL_ForEachReference_TES(pCell, rFunc);
+        result = TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_CollectReferences(pCell, rFunc);
     return result;
 }
 
@@ -729,10 +1160,10 @@ BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc
 
 template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const CollectByRadiusFunc&, const NiPoint3&,
                                                                           float) const;
-}   // namespace ns_TES_ForEachLoadedCellOverlappingAABB_TES
+}   // namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesForAllKeywordsOfSet_CollectReferences
 
 // @f4 0x140103170
-namespace ns_TES_ForEachLoadedCellOverlappingAABB_TES_2 {
+namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesForAllKeywordsOfSet_FindClosestReference {
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
 }
@@ -930,14 +1361,14 @@ typedef ForEachReferenceFunc<CollectByRadiusFilter> CollectByRadiusFunc;
 
 // TESObjectCELL::ForEachReference<CollectByRadiusFilter> (its name has an anonymous-namespace type, so the
 // symbol map cannot bind it; called by its address name).
-BSContainer::ForEachResult TESObjectCELL_ForEachReference_TES_2(TESObjectCELL* pCell, const CollectByRadiusFilter& arFunc);
+BSContainer::ForEachResult TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_FindClosestReference(TESObjectCELL* pCell, const CollectByRadiusFilter& arFunc);
 
 template <>
 inline BSContainer::ForEachResult CollectByRadiusFunc::operator()(TESObjectCELL* pCell) const
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
     if (pCell)
-        result = TESObjectCELL_ForEachReference_TES_2(pCell, rFunc);
+        result = TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_FindClosestReference(pCell, rFunc);
     return result;
 }
 
@@ -993,10 +1424,10 @@ BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc
 
 template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const CollectByRadiusFunc&, const NiPoint3&,
                                                                           float) const;
-}   // namespace ns_TES_ForEachLoadedCellOverlappingAABB_TES_2
+}   // namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesForAllKeywordsOfSet_FindClosestReference
 
 // @f4 0x140103360
-namespace ns_TES_ForEachLoadedCellOverlappingAABB_TES_3 {
+namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences {
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
 }
@@ -1194,14 +1625,14 @@ typedef ForEachReferenceFunc<CollectByRadiusFilter> CollectByRadiusFunc;
 
 // TESObjectCELL::ForEachReference<CollectByRadiusFilter> (its name has an anonymous-namespace type, so the
 // symbol map cannot bind it; called by its address name).
-BSContainer::ForEachResult TESObjectCELL_ForEachReference_TES_3(TESObjectCELL* pCell, const CollectByRadiusFilter& arFunc);
+BSContainer::ForEachResult TESObjectCELL_ForEachReference_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences(TESObjectCELL* pCell, const CollectByRadiusFilter& arFunc);
 
 template <>
 inline BSContainer::ForEachResult CollectByRadiusFunc::operator()(TESObjectCELL* pCell) const
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
     if (pCell)
-        result = TESObjectCELL_ForEachReference_TES_3(pCell, rFunc);
+        result = TESObjectCELL_ForEachReference_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences(pCell, rFunc);
     return result;
 }
 
@@ -1257,10 +1688,10 @@ BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc
 
 template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const CollectByRadiusFunc&, const NiPoint3&,
                                                                           float) const;
-}   // namespace ns_TES_ForEachLoadedCellOverlappingAABB_TES_3
+}   // namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences
 
 // @f4 0x140103550
-namespace ns_TES_ForEachLoadedCellOverlappingAABB_TES_4 {
+namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference {
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
 }
@@ -1458,14 +1889,14 @@ typedef ForEachReferenceFunc<ClosestByRadiusFilter> ClosestByRadiusFunc;
 
 // TESObjectCELL::ForEachReference<ClosestByRadiusFilter> (its name has an anonymous-namespace type, so the
 // symbol map cannot bind it; called by its address name).
-BSContainer::ForEachResult TESObjectCELL_ForEachReference_TES_4(TESObjectCELL* pCell, const ClosestByRadiusFilter& arFunc);
+BSContainer::ForEachResult TESObjectCELL_ForEachReference_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference(TESObjectCELL* pCell, const ClosestByRadiusFilter& arFunc);
 
 template <>
 inline BSContainer::ForEachResult ClosestByRadiusFunc::operator()(TESObjectCELL* pCell) const
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
     if (pCell)
-        result = TESObjectCELL_ForEachReference_TES_4(pCell, rFunc);
+        result = TESObjectCELL_ForEachReference_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference(pCell, rFunc);
     return result;
 }
 
@@ -1521,10 +1952,10 @@ BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc
 
 template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const ClosestByRadiusFunc&, const NiPoint3&,
                                                                           float) const;
-}   // namespace ns_TES_ForEachLoadedCellOverlappingAABB_TES_4
+}   // namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference
 
 // @f4 0x140103740
-namespace ns_TES_ForEachLoadedCellOverlappingAABB_TES_5 {
+namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfBaseObject_CollectReferences {
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
 }
@@ -1722,14 +2153,14 @@ typedef ForEachReferenceFunc<CollectByRadiusFilter> CollectByRadiusFunc;
 
 // TESObjectCELL::ForEachReference<CollectByRadiusFilter> (its name has an anonymous-namespace type, so the
 // symbol map cannot bind it; called by its address name).
-BSContainer::ForEachResult TESObjectCELL_ForEachReference_TES_5(TESObjectCELL* pCell, const CollectByRadiusFilter& arFunc);
+BSContainer::ForEachResult TESObjectCELL_ForEachReference_FilterReferencesOfBaseObject_CollectReferences(TESObjectCELL* pCell, const CollectByRadiusFilter& arFunc);
 
 template <>
 inline BSContainer::ForEachResult CollectByRadiusFunc::operator()(TESObjectCELL* pCell) const
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
     if (pCell)
-        result = TESObjectCELL_ForEachReference_TES_5(pCell, rFunc);
+        result = TESObjectCELL_ForEachReference_FilterReferencesOfBaseObject_CollectReferences(pCell, rFunc);
     return result;
 }
 
@@ -1785,10 +2216,10 @@ BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc
 
 template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const CollectByRadiusFunc&, const NiPoint3&,
                                                                           float) const;
-}   // namespace ns_TES_ForEachLoadedCellOverlappingAABB_TES_5
+}   // namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfBaseObject_CollectReferences
 
 // @f4 0x140103930
-namespace ns_TES_ForEachLoadedCellOverlappingAABB_TES_6 {
+namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfBaseObject_FindClosestReference {
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
 }
@@ -1986,14 +2417,14 @@ typedef ForEachReferenceFunc<CollectByRadiusFilter> CollectByRadiusFunc;
 
 // TESObjectCELL::ForEachReference<CollectByRadiusFilter> (its name has an anonymous-namespace type, so the
 // symbol map cannot bind it; called by its address name).
-BSContainer::ForEachResult TESObjectCELL_ForEachReference_TES_6(TESObjectCELL* pCell, const CollectByRadiusFilter& arFunc);
+BSContainer::ForEachResult TESObjectCELL_ForEachReference_FilterReferencesOfBaseObject_FindClosestReference(TESObjectCELL* pCell, const CollectByRadiusFilter& arFunc);
 
 template <>
 inline BSContainer::ForEachResult CollectByRadiusFunc::operator()(TESObjectCELL* pCell) const
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
     if (pCell)
-        result = TESObjectCELL_ForEachReference_TES_6(pCell, rFunc);
+        result = TESObjectCELL_ForEachReference_FilterReferencesOfBaseObject_FindClosestReference(pCell, rFunc);
     return result;
 }
 
@@ -2049,7 +2480,971 @@ BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc
 
 template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const CollectByRadiusFunc&, const NiPoint3&,
                                                                           float) const;
-}   // namespace ns_TES_ForEachLoadedCellOverlappingAABB_TES_6
+}   // namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfBaseObject_FindClosestReference
+
+// @f4 0x140107450
+namespace ns_FilterReferencesForAllKeywordsOfSet_FindClosestReference_operator_call {
+class __declspec(align(16)) NiPoint3A : public NiPoint3 {
+public:
+    NiPoint3A(const NiPoint3& point) { x = point.x; y = point.y; z = point.z; }
+    NiPoint3A(__m128 value) { _mm_store_ps(&x, value); }
+    operator __m128() const { return _mm_load_ps(&x); }
+    NiPoint3A operator-(const NiPoint3A& other) const {
+        return _mm_sub_ps(*this, other);
+    }
+    float SqrLength() const {
+        __m128 sum = _mm_mul_ps(*this, *this);
+        __m128 yz = _mm_shuffle_ps(sum, sum, _MM_SHUFFLE(2, 1, 2, 1));
+        sum = _mm_add_ss(sum, yz);
+        yz = _mm_shuffle_ps(yz, yz, _MM_SHUFFLE(1, 1, 1, 1));
+        sum = _mm_add_ss(sum, yz);
+        return _mm_cvtss_f32(_mm_shuffle_ps(sum, sum, 0));
+    }
+};
+static inline float SqrXYLength(const NiPoint3& point) {
+    return point.x * point.x + point.y * point.y;
+}
+class BSHandleRefObject : public NiRefObject {
+public:
+    void DecRefCount() {
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
+            DeleteThis();
+    }
+};
+template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
+struct BSActiveGraphIfInactiveEvent;
+struct BSAnimationGraphEvent;
+namespace BGSInventoryListEvent { struct Event; }
+namespace ActorValueEvents { struct ActorValueChangedEvent; }
+class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
+class BGSKeyword;
+class TBO_InstanceData;
+class IKeywordFormBase { public: virtual ~IKeywordFormBase(); virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const; };
+class ActorValueOwner { public: virtual ~ActorValueOwner(); };
+// The engine array: the count lives in the base, the elements are read through the allocator buffer.
+template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    unsigned int QSize() const { return size; }
+    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
+};
+template<class Event> class BSTEventSource {
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pSinksA, pPendingRegistersA, pPendingUnregistersA;
+    unsigned char cNotifying;
+};
+struct OBJ_REFR {
+    NiPoint3A Angle, Location;
+    TESBoundObject* pObjectReference;
+};
+class TESObjectCELL;
+class TESObjectREFR : public TESForm, public BSHandleRefObject,
+    public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
+    public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder,
+    public IKeywordFormBase, public ActorValueOwner,
+    public BSTEventSource<ActorValueEvents::ActorValueChangedEvent> {
+public:
+    TESObjectCELL* pParentCell;
+    OBJ_REFR data;
+};
+template<class T> class NiPointer {
+public:
+    T* operator->() const { return m_pObject; }
+    T* m_pObject;
+    NiPointer& operator=(const NiPointer& rhs) {
+        T* old = m_pObject;
+        T* p = rhs.m_pObject;
+        if (old != p) {
+            if (p) p->IncRefCount();
+            m_pObject = p;
+            if (old) old->DecRefCount();
+        }
+        return *this;
+    }
+};
+namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace {
+struct FindClosestReference {
+    NiPoint3 Center;
+    float fClosestDistSqr;
+    NiPointer<TESObjectREFR>* pClosest;
+    BSContainer::ForEachResult operator()(const NiPointer<TESObjectREFR>& aspRef) const {
+        float distance = (aspRef.m_pObject->data.Location - Center).SqrLength();
+        if (distance < fClosestDistSqr) {
+            const_cast<FindClosestReference*>(this)->fClosestDistSqr = distance;
+            *pClosest = aspRef;
+        }
+        return BSContainer::kContinue;
+    }
+};
+template<class T> struct FilterReferencesForAllKeywordsOfSet {
+    // every keyword of this set must be on a reference before the wrapped functor sees it
+    BSTArray<BGSKeyword*, BSScrapArrayAllocator>& rKeywords;
+    T& rFunc;
+    BSContainer::ForEachResult operator()(NiPointer<TESObjectREFR>& aspRef) const;
+};
+}
+// src: PC_PDB_2019 0x140107450
+template<> BSContainer::ForEachResult FilterReferencesForAllKeywordsOfSet<FindClosestReference>::operator()(NiPointer<TESObjectREFR>& aspRef) const
+{
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    if (aspRef.m_pObject)
+    {
+        bool hasAll = true;
+        for (unsigned int i = 0; i < rKeywords.QSize() && hasAll; ++i)
+            hasAll = aspRef->HasKeyword(rKeywords[i], 0);
+        if (hasAll)
+            eResult = rFunc(aspRef);
+    }
+    return eResult;
+}
+}   // namespace ns_FilterReferencesForAllKeywordsOfSet_FindClosestReference_operator_call
+
+// @f4 0x1401077c0
+namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesForAllKeywordsOfSet_CollectReferences {
+class __declspec(align(16)) NiPoint3A : public NiPoint3 {
+public:
+    NiPoint3A(const NiPoint3& point) { x = point.x; y = point.y; z = point.z; }
+    NiPoint3A(__m128 value) { _mm_store_ps(&x, value); }
+    operator __m128() const { return _mm_load_ps(&x); }
+    NiPoint3A operator-(const NiPoint3A& other) const {
+        return _mm_sub_ps(*this, other);
+    }
+    float SqrLength() const {
+        __m128 sum = _mm_mul_ps(*this, *this);
+        __m128 yz = _mm_shuffle_ps(sum, sum, _MM_SHUFFLE(2, 1, 2, 1));
+        sum = _mm_add_ss(sum, yz);
+        yz = _mm_shuffle_ps(yz, yz, _MM_SHUFFLE(1, 1, 1, 1));
+        sum = _mm_add_ss(sum, yz);
+        return _mm_cvtss_f32(_mm_shuffle_ps(sum, sum, 0));
+    }
+};
+
+static inline float SqrXYLength(const NiPoint3& point) {
+    return point.x * point.x + point.y * point.y;
+}
+
+class BSHandleRefObject : public NiRefObject {
+public:
+    void DecRefCount() {
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
+            DeleteThis();
+    }
+};
+template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
+struct BSActiveGraphIfInactiveEvent;
+struct BSAnimationGraphEvent;
+namespace BGSInventoryListEvent { struct Event; }
+namespace ActorValueEvents { struct ActorValueChangedEvent; }
+class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
+class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
+class ActorValueOwner { public: virtual ~ActorValueOwner(); };
+template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
+template<class Event> class BSTEventSource {
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pSinksA, pPendingRegistersA, pPendingUnregistersA;
+    unsigned char cNotifying;
+};
+struct OBJ_REFR {
+    NiPoint3A Angle, Location;
+    TESBoundObject* pObjectReference;
+};
+class TESObjectCELL;
+class TESObjectREFR : public TESForm, public BSHandleRefObject,
+    public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
+    public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder,
+    public IKeywordFormBase, public ActorValueOwner,
+    public BSTEventSource<ActorValueEvents::ActorValueChangedEvent> {
+public:
+    TESObjectCELL* pParentCell;
+    OBJ_REFR data;
+};
+
+template<class T> class NiPointer { public: T* m_pObject; };
+
+namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace {
+struct CollectReferences;
+template<class T> struct FilterReferencesForAllKeywordsOfSet;
+typedef FilterReferencesForAllKeywordsOfSet<CollectReferences> KeywordFilter;
+}
+class TES {
+public:
+    template<class T> struct FilterRefsByRadius {
+        const T& rFunc;
+        const NiPoint3& rCenter;
+        float fRadius, fRadiusSqr;
+        bool bOriginOnly, bXYOnly;
+        BSContainer::ForEachResult operator()(TESObjectREFR* apRef) const;
+    };
+};
+
+extern float TESObjectREFR_GetModelBoundSize(TESObjectREFR*);
+extern BSContainer::ForEachResult FilterReferencesForAllKeywordsOfSet_CollectReferences_operator_call(const KeywordFilter*, NiPointer<TESObjectREFR>&);
+
+// src: PC_PDB_2019 0x1401077c0
+template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::operator()(TESObjectREFR* apRef) const
+{
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    float distance = FLT_MAX;
+    if (apRef)
+        distance = bXYOnly ? SqrXYLength(apRef->data.Location - rCenter)
+                           : (apRef->data.Location - rCenter).SqrLength();
+
+    if (bOriginOnly) {
+        if (distance <= fRadiusSqr) {
+            NiPointer<TESObjectREFR> spref = { apRef };
+            if (apRef) apRef->IncRefCount();
+            result = FilterReferencesForAllKeywordsOfSet_CollectReferences_operator_call(&rFunc, spref);
+            if (apRef) apRef->DecRefCount();
+        }
+    } else if (apRef) {
+        float radius = fRadius + TESObjectREFR_GetModelBoundSize(apRef);
+        radius *= radius;
+        if (distance <= radius) {
+            NiPointer<TESObjectREFR> spref = { apRef };
+            if (apRef) apRef->IncRefCount();
+            result = FilterReferencesForAllKeywordsOfSet_CollectReferences_operator_call(&rFunc, spref);
+            if (apRef) apRef->DecRefCount();
+        }
+    }
+    return result;
+}
+}   // namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesForAllKeywordsOfSet_CollectReferences
+
+// @f4 0x140107970
+namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesForAllKeywordsOfSet_FindClosestReference {
+class __declspec(align(16)) NiPoint3A : public NiPoint3 {
+
+public:
+
+    NiPoint3A(const NiPoint3& point) { x = point.x; y = point.y; z = point.z; }
+
+    NiPoint3A(__m128 value) { _mm_store_ps(&x, value); }
+
+    operator __m128() const { return _mm_load_ps(&x); }
+
+    NiPoint3A operator-(const NiPoint3A& other) const {
+
+        return _mm_sub_ps(*this, other);
+
+    }
+
+    float SqrLength() const {
+
+        __m128 sum = _mm_mul_ps(*this, *this);
+
+        __m128 yz = _mm_shuffle_ps(sum, sum, _MM_SHUFFLE(2, 1, 2, 1));
+
+        sum = _mm_add_ss(sum, yz);
+
+        yz = _mm_shuffle_ps(yz, yz, _MM_SHUFFLE(1, 1, 1, 1));
+
+        sum = _mm_add_ss(sum, yz);
+
+        return _mm_cvtss_f32(_mm_shuffle_ps(sum, sum, 0));
+
+    }
+
+};
+
+static inline float SqrXYLength(const NiPoint3& point) {
+
+    return point.x * point.x + point.y * point.y;
+
+}
+
+class BSHandleRefObject : public NiRefObject {
+
+public:
+
+    void DecRefCount() {
+
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
+
+            DeleteThis();
+
+    }
+
+};
+
+template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
+
+struct BSActiveGraphIfInactiveEvent;
+
+struct BSAnimationGraphEvent;
+
+namespace BGSInventoryListEvent { struct Event; }
+
+namespace ActorValueEvents { struct ActorValueChangedEvent; }
+
+class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
+
+class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
+
+class ActorValueOwner { public: virtual ~ActorValueOwner(); };
+
+template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
+
+template<class Event> class BSTEventSource {
+
+    BSSpinLock mLock;
+
+    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pSinksA, pPendingRegistersA, pPendingUnregistersA;
+
+    unsigned char cNotifying;
+
+};
+
+struct OBJ_REFR {
+
+    NiPoint3A Angle, Location;
+
+    TESBoundObject* pObjectReference;
+
+};
+
+class TESObjectCELL;
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject,
+
+    public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
+
+    public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder,
+
+    public IKeywordFormBase, public ActorValueOwner,
+
+    public BSTEventSource<ActorValueEvents::ActorValueChangedEvent> {
+
+public:
+
+    TESObjectCELL* pParentCell;
+
+    OBJ_REFR data;
+
+};
+
+template<class T> class NiPointer { public: T* m_pObject; };
+
+namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+
+namespace {
+
+struct FindClosestReference;
+
+template<class T> struct FilterReferencesForAllKeywordsOfSet;
+
+typedef FilterReferencesForAllKeywordsOfSet<FindClosestReference> KeywordFilter;
+
+}
+
+class TES {
+
+public:
+
+    template<class T> struct FilterRefsByRadius {
+
+        const T& rFunc;
+
+        const NiPoint3& rCenter;
+
+        float fRadius, fRadiusSqr;
+
+        bool bOriginOnly, bXYOnly;
+
+        BSContainer::ForEachResult operator()(TESObjectREFR* apRef) const;
+
+    };
+
+};
+
+extern float TESObjectREFR_GetModelBoundSize(TESObjectREFR*);
+
+extern BSContainer::ForEachResult FilterReferencesForAllKeywordsOfSet_FindClosestReference_operator_call(const KeywordFilter*, NiPointer<TESObjectREFR>&);
+
+// src: PC_PDB_2019 0x140107970
+
+template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::operator()(TESObjectREFR* apRef) const
+
+{
+
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+
+    float distance = FLT_MAX;
+
+    if (apRef)
+
+        distance = bXYOnly ? SqrXYLength(apRef->data.Location - rCenter)
+
+                           : (apRef->data.Location - rCenter).SqrLength();
+
+    if (bOriginOnly) {
+
+        if (distance <= fRadiusSqr) {
+
+            NiPointer<TESObjectREFR> spref = { apRef };
+
+            if (apRef) apRef->IncRefCount();
+
+            result = FilterReferencesForAllKeywordsOfSet_FindClosestReference_operator_call(&rFunc, spref);
+
+            if (apRef) apRef->DecRefCount();
+
+        }
+
+    } else if (apRef) {
+
+        float radius = fRadius + TESObjectREFR_GetModelBoundSize(apRef);
+
+        radius *= radius;
+
+        if (distance <= radius) {
+
+            NiPointer<TESObjectREFR> spref = { apRef };
+
+            if (apRef) apRef->IncRefCount();
+
+            result = FilterReferencesForAllKeywordsOfSet_FindClosestReference_operator_call(&rFunc, spref);
+
+            if (apRef) apRef->DecRefCount();
+
+        }
+
+    }
+
+    return result;
+
+}
+}   // namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesForAllKeywordsOfSet_FindClosestReference
+
+// @f4 0x140107da0
+namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference {
+class __declspec(align(16)) NiPoint3A : public NiPoint3 {
+
+public:
+
+    NiPoint3A(const NiPoint3& point) { x = point.x; y = point.y; z = point.z; }
+
+    NiPoint3A(__m128 value) { _mm_store_ps(&x, value); }
+
+    operator __m128() const { return _mm_load_ps(&x); }
+
+    NiPoint3A operator-(const NiPoint3A& other) const {
+
+        return _mm_sub_ps(*this, other);
+
+    }
+
+    float SqrLength() const {
+
+        __m128 sum = _mm_mul_ps(*this, *this);
+
+        __m128 yz = _mm_shuffle_ps(sum, sum, _MM_SHUFFLE(2, 1, 2, 1));
+
+        sum = _mm_add_ss(sum, yz);
+
+        yz = _mm_shuffle_ps(yz, yz, _MM_SHUFFLE(1, 1, 1, 1));
+
+        sum = _mm_add_ss(sum, yz);
+
+        return _mm_cvtss_f32(_mm_shuffle_ps(sum, sum, 0));
+
+    }
+
+};
+
+static inline float SqrXYLength(const NiPoint3& point) {
+
+    return point.x * point.x + point.y * point.y;
+
+}
+
+class BSHandleRefObject : public NiRefObject {
+
+public:
+
+    void DecRefCount() {
+
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
+
+            DeleteThis();
+
+    }
+
+};
+
+template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
+
+struct BSActiveGraphIfInactiveEvent;
+
+struct BSAnimationGraphEvent;
+
+namespace BGSInventoryListEvent { struct Event; }
+
+namespace ActorValueEvents { struct ActorValueChangedEvent; }
+
+class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
+
+class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
+
+class ActorValueOwner { public: virtual ~ActorValueOwner(); };
+
+template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
+
+template<class Event> class BSTEventSource {
+
+    BSSpinLock mLock;
+
+    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pSinksA, pPendingRegistersA, pPendingUnregistersA;
+
+    unsigned char cNotifying;
+
+};
+
+struct OBJ_REFR {
+
+    NiPoint3A Angle, Location;
+
+    TESBoundObject* pObjectReference;
+
+};
+
+class TESObjectCELL;
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject,
+
+    public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
+
+    public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder,
+
+    public IKeywordFormBase, public ActorValueOwner,
+
+    public BSTEventSource<ActorValueEvents::ActorValueChangedEvent> {
+
+public:
+
+    TESObjectCELL* pParentCell;
+
+    OBJ_REFR data;
+
+};
+
+template<class T> class NiPointer { public: T* m_pObject; };
+
+namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+
+namespace {
+
+struct FindClosestReference;
+
+template<class T> struct FilterReferencesOfAnyBaseObjectOfSet;
+
+typedef FilterReferencesOfAnyBaseObjectOfSet<FindClosestReference> KeywordFilter;
+
+}
+
+class TES {
+
+public:
+
+    template<class T> struct FilterRefsByRadius {
+
+        const T& rFunc;
+
+        const NiPoint3& rCenter;
+
+        float fRadius, fRadiusSqr;
+
+        bool bOriginOnly, bXYOnly;
+
+        BSContainer::ForEachResult operator()(TESObjectREFR* apRef) const;
+
+    };
+
+};
+
+extern float TESObjectREFR_GetModelBoundSize(TESObjectREFR*);
+
+extern BSContainer::ForEachResult FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference_operator_call(const KeywordFilter*, NiPointer<TESObjectREFR>&);
+
+// src: PC_PDB_2019 0x140107da0
+
+template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::operator()(TESObjectREFR* apRef) const
+
+{
+
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+
+    float distance = FLT_MAX;
+
+    if (apRef)
+
+        distance = bXYOnly ? SqrXYLength(apRef->data.Location - rCenter)
+
+                           : (apRef->data.Location - rCenter).SqrLength();
+
+    if (bOriginOnly) {
+
+        if (distance <= fRadiusSqr) {
+
+            NiPointer<TESObjectREFR> spref = { apRef };
+
+            if (apRef) apRef->IncRefCount();
+
+            result = FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference_operator_call(&rFunc, spref);
+
+            if (apRef) apRef->DecRefCount();
+
+        }
+
+    } else if (apRef) {
+
+        float radius = fRadius + TESObjectREFR_GetModelBoundSize(apRef);
+
+        radius *= radius;
+
+        if (distance <= radius) {
+
+            NiPointer<TESObjectREFR> spref = { apRef };
+
+            if (apRef) apRef->IncRefCount();
+
+            result = FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference_operator_call(&rFunc, spref);
+
+            if (apRef) apRef->DecRefCount();
+
+        }
+
+    }
+
+    return result;
+
+}
+}   // namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference
+
+// @f4 0x140107f50
+namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesOfBaseObject_CollectReferences {
+class __declspec(align(16)) NiPoint3A : public NiPoint3 {
+
+public:
+
+    NiPoint3A(const NiPoint3& point) { x = point.x; y = point.y; z = point.z; }
+
+    NiPoint3A(__m128 value) { _mm_store_ps(&x, value); }
+
+    operator __m128() const { return _mm_load_ps(&x); }
+
+    NiPoint3A operator-(const NiPoint3A& other) const {
+
+        return _mm_sub_ps(*this, other);
+
+    }
+
+    float SqrLength() const {
+
+        __m128 sum = _mm_mul_ps(*this, *this);
+
+        __m128 yz = _mm_shuffle_ps(sum, sum, _MM_SHUFFLE(2, 1, 2, 1));
+
+        sum = _mm_add_ss(sum, yz);
+
+        yz = _mm_shuffle_ps(yz, yz, _MM_SHUFFLE(1, 1, 1, 1));
+
+        sum = _mm_add_ss(sum, yz);
+
+        return _mm_cvtss_f32(_mm_shuffle_ps(sum, sum, 0));
+
+    }
+
+};
+
+static inline float SqrXYLength(const NiPoint3& point) {
+
+    return point.x * point.x + point.y * point.y;
+
+}
+
+class BSHandleRefObject : public NiRefObject {
+
+public:
+
+    void DecRefCount() {
+
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
+
+            DeleteThis();
+
+    }
+
+};
+
+template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
+
+struct BSActiveGraphIfInactiveEvent;
+
+struct BSAnimationGraphEvent;
+
+namespace BGSInventoryListEvent { struct Event; }
+
+namespace ActorValueEvents { struct ActorValueChangedEvent; }
+
+class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
+
+class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
+
+class ActorValueOwner { public: virtual ~ActorValueOwner(); };
+
+template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
+
+template<class Event> class BSTEventSource {
+
+    BSSpinLock mLock;
+
+    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pSinksA, pPendingRegistersA, pPendingUnregistersA;
+
+    unsigned char cNotifying;
+
+};
+
+struct OBJ_REFR {
+
+    NiPoint3A Angle, Location;
+
+    TESBoundObject* pObjectReference;
+
+};
+
+class TESObjectCELL;
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject,
+
+    public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
+
+    public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder,
+
+    public IKeywordFormBase, public ActorValueOwner,
+
+    public BSTEventSource<ActorValueEvents::ActorValueChangedEvent> {
+
+public:
+
+    TESObjectCELL* pParentCell;
+
+    OBJ_REFR data;
+
+};
+
+template<class T> class NiPointer { public: T* m_pObject; };
+
+namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+
+namespace {
+
+struct CollectReferences;
+
+template<class T> struct FilterReferencesOfBaseObject;
+
+typedef FilterReferencesOfBaseObject<CollectReferences> KeywordFilter;
+
+}
+
+class TES {
+
+public:
+
+    template<class T> struct FilterRefsByRadius {
+
+        const T& rFunc;
+
+        const NiPoint3& rCenter;
+
+        float fRadius, fRadiusSqr;
+
+        bool bOriginOnly, bXYOnly;
+
+        BSContainer::ForEachResult operator()(TESObjectREFR* apRef) const;
+
+    };
+
+};
+
+extern float TESObjectREFR_GetModelBoundSize(TESObjectREFR*);
+
+extern BSContainer::ForEachResult FilterReferencesOfBaseObject_CollectReferences_operator_call(const KeywordFilter*, NiPointer<TESObjectREFR>);
+
+// src: PC_PDB_2019 0x140107f50
+
+template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::operator()(TESObjectREFR* apRef) const
+
+{
+
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+
+    float distance = FLT_MAX;
+
+    if (apRef)
+
+        distance = bXYOnly ? SqrXYLength(apRef->data.Location - rCenter)
+
+                           : (apRef->data.Location - rCenter).SqrLength();
+
+    if (bOriginOnly) {
+
+        if (distance <= fRadiusSqr) {
+
+            NiPointer<TESObjectREFR> spref = { apRef };
+
+            if (apRef) apRef->IncRefCount();
+
+            result = FilterReferencesOfBaseObject_CollectReferences_operator_call(&rFunc, spref);
+
+            if (apRef) apRef->DecRefCount();
+
+        }
+
+    } else if (apRef) {
+
+        float radius = fRadius + TESObjectREFR_GetModelBoundSize(apRef);
+
+        radius *= radius;
+
+        if (distance <= radius) {
+
+            NiPointer<TESObjectREFR> spref = { apRef };
+
+            if (apRef) apRef->IncRefCount();
+
+            result = FilterReferencesOfBaseObject_CollectReferences_operator_call(&rFunc, spref);
+
+            if (apRef) apRef->DecRefCount();
+
+        }
+
+    }
+
+    return result;
+
+}
+}   // namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesOfBaseObject_CollectReferences
+
+// @f4 0x1401080e0
+namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesOfBaseObject_FindClosestReference {
+class __declspec(align(16)) NiPoint3A : public NiPoint3 {
+public:
+    NiPoint3A(const NiPoint3& point) { x = point.x; y = point.y; z = point.z; }
+    NiPoint3A(__m128 value) { _mm_store_ps(&x, value); }
+    operator __m128() const { return _mm_load_ps(&x); }
+    NiPoint3A operator-(const NiPoint3A& other) const {
+        return _mm_sub_ps(*this, other);
+    }
+    float SqrLength() const {
+        __m128 sum = _mm_mul_ps(*this, *this);
+        __m128 yz = _mm_shuffle_ps(sum, sum, _MM_SHUFFLE(2, 1, 2, 1));
+        sum = _mm_add_ss(sum, yz);
+        yz = _mm_shuffle_ps(yz, yz, _MM_SHUFFLE(1, 1, 1, 1));
+        sum = _mm_add_ss(sum, yz);
+        return _mm_cvtss_f32(_mm_shuffle_ps(sum, sum, 0));
+    }
+};
+static inline float SqrXYLength(const NiPoint3& point) {
+    return point.x * point.x + point.y * point.y;
+}
+class BSHandleRefObject : public NiRefObject {
+public:
+    void DecRefCount() {
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
+            DeleteThis();
+    }
+};
+template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
+struct BSActiveGraphIfInactiveEvent;
+struct BSAnimationGraphEvent;
+namespace BGSInventoryListEvent { struct Event; }
+namespace ActorValueEvents { struct ActorValueChangedEvent; }
+class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
+class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
+class ActorValueOwner { public: virtual ~ActorValueOwner(); };
+template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
+template<class Event> class BSTEventSource {
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pSinksA, pPendingRegistersA, pPendingUnregistersA;
+    unsigned char cNotifying;
+};
+struct OBJ_REFR {
+    NiPoint3A Angle, Location;
+    TESBoundObject* pObjectReference;
+};
+class TESObjectCELL;
+class TESObjectREFR : public TESForm, public BSHandleRefObject,
+    public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
+    public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder,
+    public IKeywordFormBase, public ActorValueOwner,
+    public BSTEventSource<ActorValueEvents::ActorValueChangedEvent> {
+public:
+    TESObjectCELL* pParentCell;
+    OBJ_REFR data;
+};
+template<class T> class NiPointer { public: T* m_pObject; };
+namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace {
+struct FindClosestReference;
+template<class T> struct FilterReferencesOfBaseObject {
+    const TESBoundObject* pBase;
+    T& rFunc;
+    BSContainer::ForEachResult operator()(NiPointer<TESObjectREFR> spref) const;
+};
+typedef FilterReferencesOfBaseObject<FindClosestReference> KeywordFilter;
+}
+class TES {
+public:
+    template<class T> struct FilterRefsByRadius {
+        const T& rFunc;
+        const NiPoint3& rCenter;
+        float fRadius, fRadiusSqr;
+        bool bOriginOnly, bXYOnly;
+        BSContainer::ForEachResult operator()(TESObjectREFR* apRef) const;
+    };
+};
+extern float TESObjectREFR_GetModelBoundSize(TESObjectREFR*);
+extern BSContainer::ForEachResult FindClosestReference_operator_call(const FindClosestReference*, NiPointer<TESObjectREFR>&);
+template<> __forceinline BSContainer::ForEachResult KeywordFilter::operator()(NiPointer<TESObjectREFR> spref) const
+{
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    TESObjectREFR* ref = spref.m_pObject;
+    NiPointer<TESObjectREFR> copy = { ref };
+    if (ref) ref->IncRefCount();
+    if (ref && ref->data.pObjectReference == pBase)
+        result = FindClosestReference_operator_call(&rFunc, copy);
+    if (ref) ref->DecRefCount();
+    return result;
+}
+// src: PC_PDB_2019 0x1401080e0
+template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::operator()(TESObjectREFR* apRef) const
+{
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    float distance = FLT_MAX;
+    if (apRef)
+        distance = bXYOnly ? SqrXYLength(apRef->data.Location - rCenter)
+                           : (apRef->data.Location - rCenter).SqrLength();
+    if (bOriginOnly) {
+        if (distance <= fRadiusSqr) {
+            NiPointer<TESObjectREFR> spref = { apRef };
+            if (apRef) apRef->IncRefCount();
+            result = rFunc(spref);
+            if (apRef) apRef->DecRefCount();
+        }
+    } else if (apRef) {
+        float radius = fRadius + TESObjectREFR_GetModelBoundSize(apRef);
+        radius *= radius;
+        if (distance <= radius) {
+            NiPointer<TESObjectREFR> spref = { apRef };
+            if (apRef) apRef->IncRefCount();
+            result = rFunc(spref);
+            if (apRef) apRef->DecRefCount();
+        }
+    }
+    return result;
+}
+}   // namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesOfBaseObject_FindClosestReference
 
 // @f4 0x14010d960
 namespace ns_NiPoint3_UnitizeGetLength {

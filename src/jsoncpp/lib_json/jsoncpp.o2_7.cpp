@@ -15,18 +15,18 @@ unsigned __int64 Json_valueToString_int(unsigned __int64 auiArg0, unsigned int a
 }   // namespace ns_Json_valueToString_int
 
 // @f4 0x1414a2440
-namespace ns_Json_valueToString_u_int {
+namespace ns_Json_valueToString_uint {
 struct Object1414a2440 {
-    Object1414a2440* Json_valueToString_u_int(uint32_t value, void* c, void* d);
+    Object1414a2440* Json_valueToString_uint(uint32_t value, void* c, void* d);
 };
-void Json_valueToString_u_int64(Object1414a2440* object, uint64_t value, void* c, void* d, uint32_t e);
+void Json_valueToString_uint64(Object1414a2440* object, uint64_t value, void* c, void* d, uint32_t e);
 
-Object1414a2440* Object1414a2440::Json_valueToString_u_int(uint32_t value, void* c, void* d)
+Object1414a2440* Object1414a2440::Json_valueToString_uint(uint32_t value, void* c, void* d)
 {
-    Json_valueToString_u_int64(this, value, c, d, 0);
+    Json_valueToString_uint64(this, value, c, d, 0);
     return this;
 }
-}   // namespace ns_Json_valueToString_u_int
+}   // namespace ns_Json_valueToString_uint
 
 // @f4 0x1414a2740
 namespace ns_Json_valueToString_bool {
@@ -83,8 +83,8 @@ struct Object
 	unsigned char ud8;
 };
 
-extern char string_2[];
-void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(void*, void*, unsigned int);
+extern char str_empty[];
+void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(void*, void*, unsigned int);
 void Json_BuiltStyledStreamWriter_writeCommentBeforeValue(Object*, unsigned __int64);
 unsigned __int64 std_operator_cast_std_char_traits_char_jsoncpp(unsigned __int64, unsigned char);
 void std_operator_cast_char_std_char_traits_char_std_allocator_char(unsigned __int64, void*);
@@ -96,7 +96,7 @@ unsigned int Json_BuiltStyledStreamWriter_write(Object* apThis, unsigned __int64
 	apThis->ud8 = apThis->ud8 & 0xfe;
 	apThis->ud8 = apThis->ud8 | 2;
 	apThis->u8 = auiArg2;
-	std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(&apThis->k28, string_2, 0);
+	std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&apThis->k28, str_empty, 0);
 	Json_BuiltStyledStreamWriter_writeCommentBeforeValue(apThis, auiArg1);
 	if (!(apThis->ud8 & 2))
 	{
@@ -124,9 +124,9 @@ struct String_1414a2870
     uint64_t cap;
 };
 
-void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(String_1414a2870* self, const char* s, uint64_t n, uint64_t extra, int zero);
-void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(String_1414a2870* self, const String_1414a2870* src, uint64_t pos, uint64_t n);
-void std_basic_string_char_std_char_traits_char_std_allocator_char_append_char_u_int64(String_1414a2870* self, const char* s, int flag);
+void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(String_1414a2870* self, const char* s, uint64_t n, uint64_t extra, int zero);
+void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(String_1414a2870* self, const String_1414a2870* src, uint64_t pos, uint64_t n);
+void std_basic_string_char_std_char_traits_char_std_allocator_char_append_jsoncpp(String_1414a2870* self, const char* s, int flag);
 
 class FastWriter_1414a2870
 {
@@ -141,19 +141,19 @@ public:
     bool omitEndingLineFeed;        // 0x2a
 };
 
-extern const char string_2[];
-extern const char string_35[];
+extern const char str_empty[];
+extern const char str_empty_12[];
 
 String_1414a2870* FastWriter_1414a2870::Json_FastWriter_write(String_1414a2870* result, void* root, uint64_t extra)
 {
-    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(&document, string_2, 0, extra, 0);
+    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&document, str_empty, 0, extra, 0);
     Json_FastWriter_writeValue(root);
     if (!omitEndingLineFeed)
-        std_basic_string_char_std_char_traits_char_std_allocator_char_append_char_u_int64(&document, string_35, 1);
+        std_basic_string_char_std_char_traits_char_std_allocator_char_append_jsoncpp(&document, str_empty_12, 1);
     result->cap = 15;
     result->size = 0;
     result->buf[0] = 0;
-    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(result, &document, 0, (uint64_t)-1);
+    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(result, &document, 0, (uint64_t)-1);
     return result;
 }
 }   // namespace ns_Json_FastWriter_write
@@ -175,9 +175,9 @@ struct Object
 	unsigned char u68;
 };
 
-extern char string_2[];
-extern char string_35[];
-void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(void*, void*, unsigned int);
+extern char str_empty[];
+extern char str_empty_12[];
+void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(void*, void*, unsigned int);
 void Json_StyledStreamWriter_writeCommentBeforeValue(Object*, unsigned __int64);
 unsigned __int64 std_operator_cast_std_char_traits_char_jsoncpp(unsigned __int64, unsigned char);
 void std_operator_cast_char_std_char_traits_char_std_allocator_char(unsigned __int64, void*);
@@ -189,7 +189,7 @@ void Json_StyledStreamWriter_write(Object* apThis, unsigned __int64 auiArg1, uns
 {
 	apThis->u68 = apThis->u68 & 0xfe;
 	apThis->u18 = auiArg1;
-	std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(&apThis->k20, string_2, 0);
+	std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&apThis->k20, str_empty, 0);
 	apThis->u68 = apThis->u68 | 2;
 	Json_StyledStreamWriter_writeCommentBeforeValue(apThis, auiArg2);
 	if (!(apThis->u68 & 2))
@@ -200,7 +200,7 @@ void Json_StyledStreamWriter_write(Object* apThis, unsigned __int64 auiArg1, uns
 	apThis->u68 = apThis->u68 | 2;
 	Json_StyledStreamWriter_writeValue(apThis, auiArg2);
 	Json_StyledStreamWriter_writeCommentAfterValueOnSameLine(apThis, auiArg2);
-	unsigned __int64 r6 = std_operator_cast_std_char_traits_char_Debris(apThis->u18, string_35);
+	unsigned __int64 r6 = std_operator_cast_std_char_traits_char_Debris(apThis->u18, str_empty_12);
 	unsigned __int64 v0 = r6;
 	apThis->u18 = 0;
 }

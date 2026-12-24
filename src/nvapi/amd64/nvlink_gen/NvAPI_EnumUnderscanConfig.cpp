@@ -8,13 +8,13 @@ extern NvFunc (*g_nvapi_lpNvAPI_gpuQueryInterface)(int);
 extern void (*g_nvapi_callStart)(int, uint64_t*);
 extern void (*g_nvapi_callReturn)(int, uint64_t, int);
 
-int ValidateModuleHandle_NVAPI_MODULE_ID(int);
+int ValidateModuleHandle(int);
 
 int NvAPI_EnumUnderscanConfig(uint64_t a1, uint32_t a2, uint32_t a3, uint64_t a4)
 {
     int s14 = 0;
     g_module_numApiInUse[s14] = g_module_numApiInUse[s14] + 1;
-    int s18 = ValidateModuleHandle_NVAPI_MODULE_ID(s14);
+    int s18 = ValidateModuleHandle(s14);
     if (s18 != 0) {
         g_module_numApiInUse[s14] = g_module_numApiInUse[s14] - 1;
         return s18;

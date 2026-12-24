@@ -1,6 +1,6 @@
 #include "f4_common.h"
 
-// bnet_BeamAuthResult_scalar_deleting_dtor: scalar deleting destructor for Callback_142652ef0
+// bnet_BeamAuthResult_scalar_deleting_dtor: scalar deleting destructor for Callback
 // src: reasoned
 
 void __cdecl FreeDefaultAlignedAllocation(void* p);
@@ -19,7 +19,7 @@ struct CallbackOwnedPointer {
     }
 };
 
-class Callback_142652ef0 {
+class Callback {
     CallbackOwnedPointer m_ptr0;
     CallbackOwnedPointer m_ptr1;
 
@@ -33,6 +33,6 @@ template<class T> void trigger(T* p) {
     delete p;
 }
 
-template void trigger<Callback_142652ef0>(Callback_142652ef0*);
+template void trigger<Callback>(Callback*);
 
 } // namespace bnet

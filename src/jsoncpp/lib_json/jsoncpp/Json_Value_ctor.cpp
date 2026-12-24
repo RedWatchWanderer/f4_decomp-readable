@@ -729,8 +729,8 @@ std::ostream& operator<<(std::ostream&, const Value& root);
 #if defined(JSONCPP_DISABLE_DLL_INTERFACE_WARNING)
 #endif
 #endif
-extern "C" const wchar_t string_1352[];
-extern "C" const wchar_t string_1345[];
+extern "C" const wchar_t str_false_2[];
+extern "C" const wchar_t str_src_lib_json_jsoncpp_cpp[];
 namespace Json {
 inline void Value::initBasic(ValueType type, bool allocated) {
   type_ = type;
@@ -763,7 +763,7 @@ Value::Value(ValueType type) {
     value_.bool_ = false;
     break;
   default:
-    (void)((!!(false)) || (_wassert(string_1352, string_1345, 0xaa4), 0));
+    (void)((!!(false)) || (_wassert(str_false_2, str_src_lib_json_jsoncpp_cpp, 0xaa4), 0));
     break;
   }
 }

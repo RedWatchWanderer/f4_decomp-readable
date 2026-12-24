@@ -12,13 +12,13 @@ extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[]; // 
 extern const void* BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[]; // BSTAlignedHeapArrayAllocator<16>::AllocatorFunctor
                                     // vtable
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[]; // BSTArrayBase::IAllocatorFunctor vtable
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext
 {
     unsigned previous;
-    __forceinline MemoryContext(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    __forceinline ~MemoryContext() { etMemContextS_2 = previous; }
+    __forceinline MemoryContext(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+    __forceinline ~MemoryContext() { etMemContextS = previous; }
 };
 
 struct ArrayFunctor
@@ -29,10 +29,10 @@ struct ArrayFunctor
 
 extern void BSTArrayBase_ctor(BSTArrayBase* self);
 extern void BSTAlignedHeapArrayAllocatorBase_ctor(void* self);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
+extern void BSCRC32_GenerateCRC_uint64(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 // Both calls pass the scatter table inside the map, eight bytes past the start of the map.
-extern void BSTScatterTableBase_ReserveImpl_BSPackedCombinedGeomDataExtra(void* self, unsigned int auiSize);
-extern void BSTScatterTableBase_Rehash_BSPackedCombinedGeomDataExtra(void* self);
+extern void BSTScatterTableBase_ReserveImpl_BSStaticTriShapeDB(void* self, unsigned int auiSize);
+extern void BSTScatterTableBase_Rehash_BSStaticTriShapeDB(void* self);
 
 struct NiBinaryStream
 {
@@ -214,7 +214,7 @@ struct BufferTable
         } while (!slot);
         freeCount = freeEntries - 1;
         unsigned crc;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(crc, (unsigned __int64)home->key, 0);
+        BSCRC32_GenerateCRC_uint64(crc, (unsigned __int64)home->key, 0);
         Entry* prev = cells + (size_t(crc) & (capacity - 1));
         if (home == prev)
         {
@@ -234,10 +234,10 @@ struct BufferTable
     __forceinline void SetAt(BSStaticTriShapeDB::CpuBuffer* const& key, const unsigned& value)
     {
         unsigned crc;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(crc, (unsigned __int64)key, 0);
+        BSCRC32_GenerateCRC_uint64(crc, (unsigned __int64)key, 0);
         unsigned h = crc;
         while (!Insert(entries, h, key, value))
-            BSTScatterTableBase_Rehash_BSPackedCombinedGeomDataExtra(this);
+            BSTScatterTableBase_Rehash_BSStaticTriShapeDB(this);
     }
 };
 
@@ -278,7 +278,7 @@ void BSPackedCombinedGeomDataExtra::LoadBinary(NiStream& arStream)
     }
     unsigned uigeomdatacount = 0;
     arStream.read(uigeomdatacount);
-    BSTScatterTableBase_ReserveImpl_BSPackedCombinedGeomDataExtra(&DataMap.table, uigeomdatacount);
+    BSTScatterTableBase_ReserveImpl_BSStaticTriShapeDB(&DataMap.table, uigeomdatacount);
     ShapeDataA.Reserve(uigeomdatacount);
     for (unsigned shapecount = 0; shapecount < uigeomdatacount; ++shapecount)
     {

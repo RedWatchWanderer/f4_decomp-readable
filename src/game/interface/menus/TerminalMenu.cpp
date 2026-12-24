@@ -14,20 +14,20 @@
 #include <wchar.h>
 
 // @f4 0x140bc6cd0
-namespace ns_lambda_3917b636_operator_call_TerminalMenu {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_TerminalMenu_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_TerminalMenu(unsigned int* apValue, void** appObject)
+bool TerminalMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_TerminalMenu
+}   // namespace ns_TerminalMenu_lambda_3917b636_operator_call
 
 // @f4 0x140bc6d20
-namespace ns_lambda_4b841932_operator_call_TerminalMenu {
+namespace ns_TerminalMenu_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -39,27 +39,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_TerminalMenu(void* context, Entry** item)
+bool TerminalMenu_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_TerminalMenu
+}   // namespace ns_TerminalMenu_lambda_4b841932_operator_call
 
 // @f4 0x140bc6d70
-namespace ns_lambda_c8d06e01_operator_call {
+namespace ns_TerminalMenu_lambda_c8d06e01_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -70,16 +70,16 @@ struct Owner6 {
     virtual void Notify() = 0;
 };
 
-// lambda_c8d06e01_operator_call: notify the optional object, then report success.
-int lambda_c8d06e01_operator_call(void* self, Owner6* obj)
+// TerminalMenu_lambda_c8d06e01_operator_call: notify the optional object, then report success.
+int TerminalMenu_lambda_c8d06e01_operator_call(void* self, Owner6* obj)
 {
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_lambda_c8d06e01_operator_call
+}   // namespace ns_TerminalMenu_lambda_c8d06e01_operator_call
 
 // @f4 0x140bc6da0
-namespace ns_lambda_c8d06e01_helper_func_cdecl {
+namespace ns_TerminalMenu_lambda_c8d06e01_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -92,14 +92,14 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_c8d06e01_helper_func_cdecl(Closable221* self)
+int TerminalMenu_lambda_c8d06e01_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_c8d06e01_helper_func_cdecl
+}   // namespace ns_TerminalMenu_lambda_c8d06e01_helper_func_cdecl
 
 // @f4 0x140bc70c0
 namespace ns_TerminalMenu_dtor {
@@ -176,7 +176,7 @@ public:
     uint8_t display220[8];
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_84;
+extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern GlobalHolder* TerminalMenuUtils_spTerminalRef;
 extern void* TerminalMenuUtils_pDefaultTerminalObj;
 extern void* TerminalMenuUtils_pTerminalObj;
@@ -184,7 +184,7 @@ extern uint32_t HackingGame_TerminalMenuObj_Type;
 extern void* HackingGame_TerminalMenuObj_mValue_IValue;
 extern ScaleformValue HackingGame_TerminalMenuObj;
 extern void* TerminalMenuUtils_pHolotapeMovie;
-extern void* BSTSingletonSDMBase_pinstanceS_35;
+extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 extern "C" void ControlMap_PopInputContext(void*, uint32_t);
 extern "C" void* HUDMode_QTerminalMode();
@@ -247,7 +247,7 @@ TerminalMenu::~TerminalMenu()
             handle->release((int)(negativeOne + 2));
     }
 
-    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_84, 3);
+    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 3);
     SendHUDMessage_PopHudMode(HUDMode_QTerminalMode());
 
     GlobalHolder* holder = TerminalMenuUtils_spTerminalRef;
@@ -283,7 +283,7 @@ TerminalMenu::~TerminalMenu()
         Scaleform_GFx_Movie_Release(pending);
     TerminalMenuUtils_pHolotapeMovie = 0;
 
-    void* queue = BSTSingletonSDMBase_pinstanceS_35;
+    void* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     BSFixedString buttons;
     BSFixedString* result = BSFixedString_ctor_char(&buttons, "TerminalMenuButtons");
     UIMessageQueue_AddMessage(queue, *result, 3);
@@ -648,11 +648,11 @@ struct GlobalRef
 };
 extern GlobalRef TerminalMenuUtils_spTerminalRef;
 extern DataHolder* pPlayer_2;
-extern const char string_2[];
+extern const char str_empty[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(AutoScrapBuffer*, uint64_t, uint64_t);
+void MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer*, uint64_t, uint64_t);
 void MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer*);
 void MemoryManager_UpdateInitState(void*, unsigned int*);
 void MemoryManager_Deallocate(void*, void*, bool);
@@ -709,9 +709,9 @@ void TerminalMenu::SetWelcomeText() // src: PC_PDB_2019 0x140bc95b0
         v = welcomeText.sLen;
 
     AutoScrapBuffer buffer;
-    MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&buffer, (uint64_t)(uint32_t)v + 1, 8);
+    MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, (uint64_t)(uint32_t)v + 1, 8);
 
-    const char* fallbackString = string_2;
+    const char* fallbackString = str_empty;
     const char* string = fallbackString;
     if (welcomeText.pString != nullptr)
         string = welcomeText.pString;
@@ -802,8 +802,8 @@ struct TerminalReference {
 };
 extern TerminalReference TerminalMenuUtils_spTerminalRef;
 extern TESObjectREFR* pPlayer_2;
-extern const char string_2[];
-extern const char string_724[]; // disableInput
+extern const char str_empty[];
+extern const char str_disableInput[]; // disableInput
 extern ExtraTextDisplayData* ExtraDataList_GetTextData(const ExtraDataList*);
 class DynamicMemoryManagementPol;
 template<class Char, int Limit, class Policy>
@@ -812,7 +812,7 @@ public:
     Char* pString;
     unsigned short sLen, sMaxLen;
     bool Set(const Char*, size_t);
-    const Char* c_str() const { return pString ? pString : string_2; }
+    const Char* c_str() const { return pString ? pString : str_empty; }
     unsigned int length() const { return sLen == 0xffff ? static_cast<unsigned int>(strlen(pString)) : sLen; }
 };
 typedef BSStringT<char,-1,DynamicMemoryManagementPol> DisplayString;
@@ -892,7 +892,7 @@ display:
     value.pObjectInterface = 0;
     value.Type = 2;
     value.mValue.boolean = true;
-    element.pObjectInterface->SetMember(element.mValue.object, string_724, value, (element.Type & 0x8f) == 10);
+    element.pObjectInterface->SetMember(element.mValue.object, str_disableInput, value, (element.Type & 0x8f) == 10);
     if (value.IsManagedValue())
         value.pObjectInterface->ObjectRelease(&value, value.mValue.object);
     SetDisplayText(strdisplayText.c_str());
@@ -916,7 +916,7 @@ struct GFxValue {
     const char* pString;
 };
 
-struct TerminalMenu_140bca1e0 {
+struct LocalTerminalMenu {
     uint8_t unk00[0x20];
     GFxValue kResponseRoot;
     uint64_t unk38;
@@ -925,24 +925,24 @@ struct TerminalMenu_140bca1e0 {
     uint64_t uiResponseEndTime;
 };
 
-extern char string_2;
-extern char string_725;
+extern char str_empty;
+extern char str_responseText;
 extern uint64_t appTimer_uiLastTime;
 
 void UIUtils_CreateManagedString(void* apMovie, GFxValue* apValue, const char* apText);
 void Scaleform_GFx_Value_ObjectInterface_SetMember(void* apObjectInterface, const char* apData, const char* apName, GFxValue* apValue, bool abIsDisplayObject);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* apObjectInterface, GFxValue* apValue, const char* apData);
 
-void TerminalMenu_SetResponseText(TerminalMenu_140bca1e0* apThis, const char* apText, uint32_t auiHowLongMS)
+void TerminalMenu_SetResponseText(LocalTerminalMenu* apThis, const char* apText, uint32_t auiHowLongMS)
 {
-    const char* text = (apText != 0) ? apText : &string_2;
+    const char* text = (apText != 0) ? apText : &str_empty;
 
     GFxValue value;
     value.pObjectInterface = 0;
     value.uiType = 0;
     UIUtils_CreateManagedString(apThis->pMovie, &value, text);
 
-    Scaleform_GFx_Value_ObjectInterface_SetMember(apThis->kResponseRoot.pObjectInterface, apThis->kResponseRoot.pString, &string_725, &value, (apThis->kResponseRoot.uiType & 0x8F) == 0xA);
+    Scaleform_GFx_Value_ObjectInterface_SetMember(apThis->kResponseRoot.pObjectInterface, apThis->kResponseRoot.pString, &str_responseText, &value, (apThis->kResponseRoot.uiType & 0x8F) == 0xA);
     if ((uint8_t)(value.uiType >> 6) & 1)
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.pObjectInterface, &value, value.pString);
 
@@ -1098,7 +1098,7 @@ void TESObjectREFR_Events_SendTerminalMenuItemRun(uint32_t a_formID, uint16_t a_
 void UIUtils_PlayMenuSound_char(const char* a_sound);
 bool BGSLocalizedString_QEmpty(const detail::BSFixedString<char, true>& a_string);
 void TerminalMenu_SetResponseText(TerminalMenu* a_menu, const char* a_text, uint32_t a_time);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_hash, uint64_t a_key, uint32_t a_seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, uint64_t a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_SetAt_TerminalMenu(TerminalTextMap* a_map, uint64_t a_key, uint32_t a_hash, TerminalOwner** a_owner, uint32_t* a_index, TerminalTextInserter* a_out);
 void BSTScatterTableBase_Rehash_TerminalMenu(TerminalTextMap* a_map);
 void TerminalMenu_ActivateList(TerminalMenu* a_menu, uint32_t a_arg);
@@ -1127,7 +1127,7 @@ void TerminalMenu_OnMenuItemPress(TerminalMenu* a_menu)
             TerminalMenu_SetResponseText(a_menu, GetTextAfterLocalizationId(entry->text), 5000);
         }
         key = TerminalMenuUtils_pTerminalObj;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, reinterpret_cast<uint64_t>(key), 0);
+        BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(key), 0);
         uint32_t keyHash = hash;
         while (!BSTScatterTableKernel_SetAt_TerminalMenu(&a_menu->textMap, a_menu->textMapKey, keyHash, &key, &index, &result)) {
             BSTScatterTableBase_Rehash_TerminalMenu(&a_menu->textMap);
@@ -1149,7 +1149,7 @@ public:
     bool GetMenuOpen(const BSFixedString& menu);
 };
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;  // the UI singleton (modding community: UI::GetSingleton)
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;  // the UI singleton (modding community: UI::GetSingleton)
 
 // src: reasoned layout from this function: the Pipboy manager (flags at +0x1C6, +0x1C7, a count at +0x1A8)
 struct TerminalPipboyState {
@@ -1167,7 +1167,7 @@ struct TerminalInputEvent {
 };
 
 class TerminalMenu;
-extern TerminalPipboyState* BSTSingletonSDMBase_pinstanceS_76;                                      // the Pipboy manager
+extern TerminalPipboyState* BSTSingletonSDMBase_pinstanceS_PipboyManager;                                      // the Pipboy manager
 const BSFixedString& InterfaceStrings_QTerminalHolotapeMenu();                                          // the menu that blocks input
 bool IMenu_ShouldHandleEvent(TerminalMenu* menu, TerminalInputEvent* event);             // the base menu's check
 bool TerminalMenuUtils_IsCloseMenuButtonEvent(TerminalInputEvent* event);                                 // the terminal's own check
@@ -1177,11 +1177,11 @@ bool TerminalMenuUtils_IsCloseMenuButtonEvent(TerminalInputEvent* event);       
 // terminal's own check.
 bool TerminalMenu_ShouldHandleEvent(TerminalMenu* menu, TerminalInputEvent* event)
 {
-    TerminalPipboyState* state = BSTSingletonSDMBase_pinstanceS_76;
+    TerminalPipboyState* state = BSTSingletonSDMBase_pinstanceS_PipboyManager;
     if (state->unk1C6 || state->unk1C7 || state->unk1A8) {
         return false;
     }
-    UI* ui = BSTSingletonSDMBase_pinstanceS_26;
+    UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (ui->GetMenuOpen(InterfaceStrings_QTerminalHolotapeMenu())) {
         return false;
     }
@@ -1237,7 +1237,7 @@ struct ObjectRefHandle
     uint32_t iBits;
 };
 
-extern BGSNote* TerminalMenuUtils_GetCurrentHolotape_TerminalMenu(ObjectRefHandle& arhHolotapeOriginalRef, unsigned int& aruiCurrentHolotapeBaseID, unsigned short& arusCurrentHolotapeRefID) throw();
+extern BGSNote* TerminalMenuUtils_GetCurrentHolotape_BSPointerHandle(ObjectRefHandle& arhHolotapeOriginalRef, unsigned int& aruiCurrentHolotapeBaseID, unsigned short& arusCurrentHolotapeRefID) throw();
 
 namespace SendHUDMessage
 {
@@ -1259,12 +1259,12 @@ struct ButtonArray : BSScrapArrayAllocator
     ButtonArray() throw() { BSTArrayBase_ctor(&base); }
     ~ButtonArray() throw();
 };
-extern void BSTArray_dtor_InventoryUserUIInterface_2(ButtonArray* self) throw();
-inline ButtonArray::~ButtonArray() throw() { BSTArray_dtor_InventoryUserUIInterface_2(this); }
+extern void BSTArray_dtor_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator(ButtonArray* self) throw();
+inline ButtonArray::~ButtonArray() throw() { BSTArray_dtor_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator(this); }
 
 class IMessageBoxCallback;
 extern void MessageMenuManager_Create_VariableButtons(MessageMenuManager* self, const char* apHeaderText, const char* apBodyText, IMessageBoxCallback* apCallback, int aWarningContext, const ButtonArray& arButtonNamesA, bool abModal, bool aEnsureUnique) throw();
-extern const char string_2[];
+extern const char str_empty[];
 
 class __declspec(novtable) IMessageBoxCallback
 {
@@ -1321,7 +1321,7 @@ struct HolotapeFunctor
     ButtonArray& ButtonA;
     TerminalMenuUtils::HolotapeSelectionCallback*& pholotapeSelectionPostProcessor;
 };
-extern int lambda_3b6d3d39_operator_call(HolotapeFunctor* self, BGSNote* apNote) throw();
+extern int TerminalMenu_lambda_3b6d3d39_operator_call(HolotapeFunctor* self, BGSNote* apNote) throw();
 
 template <class T>
 struct BSTArrayIterator
@@ -1351,8 +1351,8 @@ struct NoteOwner
     PtrArray<BGSNote*> NoteA;
 };
 
-extern NoteOwner* BSTSingletonSDMBase_pinstanceS_40;
-extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_39;
+extern NoteOwner* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
+extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 extern const char* sTerminalNoHolotapes_uValue_str;
 extern const char* sTerminalChooseHolotape_uValue_str;
 
@@ -1370,7 +1370,7 @@ bool TerminalMenu::OnHolotapeActivate()
     unsigned short usRefID;
     ObjectRefHandle hHolotape;
     unsigned int uiBaseID;
-    if (TerminalMenuUtils_GetCurrentHolotape_TerminalMenu(hHolotape, uiBaseID, usRefID)) {
+    if (TerminalMenuUtils_GetCurrentHolotape_BSPointerHandle(hHolotape, uiBaseID, usRefID)) {
         RemoveHolotape();
         PopulateList();
         return true;
@@ -1380,14 +1380,14 @@ bool TerminalMenu::OnHolotapeActivate()
     TerminalMenuUtils::HolotapeSelectionCallback* pholotapeSelectionPostProcessor = new TerminalMenuUtils::HolotapeSelectionCallback;
     BSTSmartPointer<IMessageBoxCallback> spCallback(pholotapeSelectionPostProcessor);
     HolotapeFunctor functor = { ButtonA, pholotapeSelectionPostProcessor };
-    for (BGSNote* pNote : BSTSingletonSDMBase_pinstanceS_40->NoteA) {
-        if (lambda_3b6d3d39_operator_call(&functor, pNote) != 1)
+    for (BGSNote* pNote : BSTSingletonSDMBase_pinstanceS_PipboyDataManager->NoteA) {
+        if (TerminalMenu_lambda_3b6d3d39_operator_call(&functor, pNote) != 1)
             break;
     }
     if (!ButtonA.base.size)
         SendHUDMessage::ShowHUDMessage(sTerminalNoHolotapes_uValue_str, 0, true, true);
     else
-        MessageMenuManager_Create_VariableButtons(BSTSingletonSDMBase_pinstanceS_39, string_2, sTerminalChooseHolotape_uValue_str, pholotapeSelectionPostProcessor, 0x1a, ButtonA, false, false);
+        MessageMenuManager_Create_VariableButtons(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, sTerminalChooseHolotape_uValue_str, pholotapeSelectionPostProcessor, 0x1a, ButtonA, false, false);
     return true;
 }
 }   // namespace ns_TerminalMenu_OnHolotapeActivate
@@ -1469,30 +1469,30 @@ void TerminalMenuButtons_Call(char* arg0, char* arg1)
 }   // namespace ns_TerminalMenuButtons_Call
 
 // @f4 0x140bcb4e0
-namespace ns_lambda_d6076be8_operator_call {
+namespace ns_TerminalMenu_lambda_d6076be8_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_d6076be8_operator_call(Target** slot)
+int TerminalMenu_lambda_d6076be8_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_d6076be8_operator_call
+}   // namespace ns_TerminalMenu_lambda_d6076be8_operator_call
 
 // @f4 0x140bcb510
-namespace ns_lambda_7c64538a_operator_call {
+namespace ns_TerminalMenu_lambda_7c64538a_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_7c64538a_operator_call(Target** slot)
+int TerminalMenu_lambda_7c64538a_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_7c64538a_operator_call
+}   // namespace ns_TerminalMenu_lambda_7c64538a_operator_call
 
 // @f4 0x140bcb530
 namespace ns_TerminalMenuUtils_GetTopLevel {
@@ -1536,7 +1536,7 @@ struct Pair0bcb {
 
 extern Pair0bcb pTerminalFlagMapA[4];
 
-int __fastcall fn_140bcb580(int x) {
+int __fastcall LocalFn(int x) {
     if (!(S20_TerminalMenu & 1)) {
         S20_TerminalMenu |= 1;
         pTerminalFlagMapA[0].k = 2;
@@ -1620,7 +1620,7 @@ uint32_t TerminalMenuUtils_GetPasswordLength()
 // @f4 0x140bcb740
 namespace ns_TerminalMenuUtils_GetLoginScreenText {
 extern char TerminalMenuUtils_pcLoginScreenTextA[0x104];
-extern char string_723[];
+extern char str_s_s_8[];
 extern char* sTerminalPasswordRequired_uValue_str;
 extern char* sTerminalLogin_uValue_str;
 extern unsigned __int64 uipwdpos;
@@ -1669,7 +1669,7 @@ char const* TerminalMenuUtils::GetLoginScreenText()
 {
     char* text = TerminalMenuUtils_pcLoginScreenTextA;
     if (!TerminalMenuUtils_pcLoginScreenTextA[0]) {
-        BSsprintf(text, 0x104, string_723, sTerminalLogin_uValue_str, sTerminalPasswordRequired_uValue_str);
+        BSsprintf(text, 0x104, str_s_s_8, sTerminalLogin_uValue_str, sTerminalPasswordRequired_uValue_str);
         _strupr_s(text, 0x104);
         uipwdpos = strlen(text) - 1;
     }
@@ -1685,12 +1685,12 @@ char const* TerminalMenuUtils::GetLoginScreenText()
 }   // namespace ns_TerminalMenuUtils_GetLoginScreenText
 
 // @f4 0x140bcb980
-namespace ns_lambda_0be2aa1e_operator_call {
+namespace ns_TerminalMenu_lambda_0be2aa1e_operator_call {
 void ExtraDataList_GetUniqueID(char*, char*, char*);
 char* ExtraDataList_GetOriginalReference(char*, uint64_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t lambda_0be2aa1e_operator_call(char* arg0, char* arg1)
+uint32_t TerminalMenu_lambda_0be2aa1e_operator_call(char* arg0, char* arg1)
 {
     uint64_t out1;
     char* value1 = *reinterpret_cast<char**>(arg1);
@@ -1714,21 +1714,21 @@ uint32_t lambda_0be2aa1e_operator_call(char* arg0, char* arg1)
     }
     return 0;
 }
-}   // namespace ns_lambda_0be2aa1e_operator_call
+}   // namespace ns_TerminalMenu_lambda_0be2aa1e_operator_call
 
 // @f4 0x140bcb9f0
-namespace ns_TerminalMenuUtils_GetCurrentHolotape_void {
-void TerminalMenuUtils_GetCurrentHolotape_TerminalMenu(uint32_t* first, uint32_t* second, uint8_t* third);
+namespace ns_TerminalMenuUtils_GetCurrentHolotape {
+void TerminalMenuUtils_GetCurrentHolotape_BSPointerHandle(uint32_t* first, uint32_t* second, uint8_t* third);
 
 // Calls the worker with three scratch values, the first zeroed.
-void TerminalMenuUtils_GetCurrentHolotape_void()
+void TerminalMenuUtils_GetCurrentHolotape()
 {
     uint32_t first = 0;
     uint32_t second;
     uint8_t third;
-    TerminalMenuUtils_GetCurrentHolotape_TerminalMenu(&first, &second, &third);
+    TerminalMenuUtils_GetCurrentHolotape_BSPointerHandle(&first, &second, &third);
 }
-}   // namespace ns_TerminalMenuUtils_GetCurrentHolotape_void
+}   // namespace ns_TerminalMenuUtils_GetCurrentHolotape
 
 // @f4 0x140bcba20
 namespace ns_TerminalMenuUtils_HasHolotapeSlot {
@@ -1777,7 +1777,7 @@ bool TerminalMenuUtils::HasHolotapeSlot()
 
 // @f4 0x140bcba60
 namespace ns_TerminalMenuUtils_PlayHolotapeMovie {
-extern void* BSTSingletonSDMBase_pinstanceS_35;
+extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern void* TerminalMenuUtils_pHolotapeMovie;
 
 void* InterfaceStrings_QTerminalMenu();
@@ -1794,7 +1794,7 @@ void TerminalMenuUtils_PlayHolotapeMovie(void* object)
         Scaleform_GFx_Movie_Release(TerminalMenuUtils_pHolotapeMovie);
     }
     TerminalMenuUtils_pHolotapeMovie = object;
-    void* value = BSTSingletonSDMBase_pinstanceS_35;
+    void* value = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     UIMessageQueue_AddMessage(value, InterfaceStrings_QTerminalMenu(), 3);
 }
 }   // namespace ns_TerminalMenuUtils_PlayHolotapeMovie
@@ -1802,14 +1802,14 @@ void TerminalMenuUtils_PlayHolotapeMovie(void* object)
 // @f4 0x140bcbac0
 namespace ns_TerminalMenuUtils_StopHolotapeMovie {
 extern "C" void* TerminalMenuUtils_pHolotapeMovie;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_35;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern "C" void* InterfaceStrings_QTerminalMenu();
 extern "C" void UIMessageQueue_AddMessage(void* self, void* arg, int flag);
 
 extern "C" void TerminalMenuUtils_StopHolotapeMovie(void* param)
 {
     if (TerminalMenuUtils_pHolotapeMovie == param) {
-        void* rbx = BSTSingletonSDMBase_pinstanceS_35;
+        void* rbx = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         void* rax = InterfaceStrings_QTerminalMenu();
         UIMessageQueue_AddMessage(rbx, rax, 1);
     }
@@ -1818,7 +1818,7 @@ extern "C" void TerminalMenuUtils_StopHolotapeMovie(void* param)
 
 // @f4 0x140bcbb10
 namespace ns_HackingGame_WordBucket_Shuffle {
-uint32_t BSRandom_UnsignedInt_u_int(uint32_t limit);
+uint32_t BSRandom_UnsignedInt_uint(uint32_t limit);
 
 // An array of pointers, laid out as the engine's dynamic array.
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -1836,7 +1836,7 @@ struct Owner {
 void Owner::HackingGame_WordBucket_Shuffle()
 {
     for (uint32_t i = 0; i < items.size; ++i) {
-        uint32_t other = BSRandom_UnsignedInt_u_int(items.size);
+        uint32_t other = BSRandom_UnsignedInt_uint(items.size);
         if (i != other) {
             void*& first = items[i];
             void*& second = items[other];
@@ -2145,7 +2145,7 @@ namespace ns_HackingGame_ConvertCharIndex {
 extern "C" float real_3b2aaaab, real_40000000, real_3baaaaab, real_41800000;
 
 // HackingGame
-struct HackingGame_140bcddc0
+struct LocalHackingGame
 {
     // column of a character index, or -1 when out of range
     static uint32_t GetColumn(uint32_t auiIndex)
@@ -2169,7 +2169,7 @@ struct HackingGame_140bcddc0
     static uint32_t HackingGame_ConvertCharIndex(uint32_t auiIndex);
 };
 
-uint32_t HackingGame_140bcddc0::HackingGame_ConvertCharIndex(uint32_t auiIndex)
+uint32_t LocalHackingGame::HackingGame_ConvertCharIndex(uint32_t auiIndex)
 {
     uint32_t uiColumn = GetColumn(auiIndex);
     uint32_t uiRow = GetRow(auiIndex);
@@ -2258,66 +2258,66 @@ extern "C" int HackingGame_CommonPositions(const char* str1, const char* str2)
 }   // namespace ns_HackingGame_CommonPositions
 
 // @f4 0x140bcdfa0
-namespace ns_lambda_2ad3bb42_operator_call {
-// lambda_2ad3bb42_operator_call: 8 bytes.
+namespace ns_TerminalMenu_lambda_2ad3bb42_operator_call {
+// TerminalMenu_lambda_2ad3bb42_operator_call: 8 bytes.
 // Difference of two 32-bit fields (byte offset 8) held in two pointers;
 // the first argument is not read by the body.
-int lambda_2ad3bb42_operator_call(void* a, int* b, int* c)
+int TerminalMenu_lambda_2ad3bb42_operator_call(void* a, int* b, int* c)
 {
     return b[2] - c[2];
 }
-}   // namespace ns_lambda_2ad3bb42_operator_call
+}   // namespace ns_TerminalMenu_lambda_2ad3bb42_operator_call
 
 // @f4 0x140bcdfb0
-namespace ns_lambda_2ad3bb42_helper_func_cdecl {
-// lambda_2ad3bb42_helper_func_cdecl: compares two objects by the value at +0x08 (difference of the two).
+namespace ns_TerminalMenu_lambda_2ad3bb42_helper_func_cdecl {
+// TerminalMenu_lambda_2ad3bb42_helper_func_cdecl: compares two objects by the value at +0x08 (difference of the two).
 // src: reasoned (name unknown)
 struct Object {
     uint64_t unk00;  // 00
     int32_t  key;    // 08
 };
 
-int32_t lambda_2ad3bb42_helper_func_cdecl(const Object* a_lhs, const Object* a_rhs)
+int32_t TerminalMenu_lambda_2ad3bb42_helper_func_cdecl(const Object* a_lhs, const Object* a_rhs)
 {
     return a_lhs->key - a_rhs->key;
 }
-}   // namespace ns_lambda_2ad3bb42_helper_func_cdecl
+}   // namespace ns_TerminalMenu_lambda_2ad3bb42_helper_func_cdecl
 
 // @f4 0x140bcdfc0
-namespace ns_lambda_2ad3bb42_operator_int_cdecl_HackingGame_WordMapping_const_ptr64_HackingGame_WordMapping_const_ptr64 {
-void lambda_2ad3bb42_helper_func_cdecl();
+namespace ns_TerminalMenu_lambda_2ad3bb42_operator_int_cdecl_HackingGame_WordMapping_const_ptr64_HackingGame_WordMapping_const_ptr64 {
+void TerminalMenu_lambda_2ad3bb42_helper_func_cdecl();
 
 // Returns the callback.
-void (*lambda_2ad3bb42_operator_int_cdecl_HackingGame_WordMapping_const_ptr64_HackingGame_WordMapping_const_ptr64())()
+void (*TerminalMenu_lambda_2ad3bb42_operator_int_cdecl_HackingGame_WordMapping_const_ptr64_HackingGame_WordMapping_const_ptr64())()
 {
-    return lambda_2ad3bb42_helper_func_cdecl;
+    return TerminalMenu_lambda_2ad3bb42_helper_func_cdecl;
 }
-}   // namespace ns_lambda_2ad3bb42_operator_int_cdecl_HackingGame_WordMapping_const_ptr64_HackingGame_WordMapping_const_ptr64
+}   // namespace ns_TerminalMenu_lambda_2ad3bb42_operator_int_cdecl_HackingGame_WordMapping_const_ptr64_HackingGame_WordMapping_const_ptr64
 
 // @f4 0x140bcdfd0
-namespace ns_lambda_1c934802_operator_call {
+namespace ns_TerminalMenu_lambda_1c934802_operator_call {
 uint32_t BSFixedStringCS_QLength(void*);
 
-uint32_t lambda_1c934802_operator_call(void*, void* object, void* object2)
+uint32_t TerminalMenu_lambda_1c934802_operator_call(void*, void* object, void* object2)
 {
     uint32_t result = BSFixedStringCS_QLength(object);
     return result - BSFixedStringCS_QLength(object2);
 }
-}   // namespace ns_lambda_1c934802_operator_call
+}   // namespace ns_TerminalMenu_lambda_1c934802_operator_call
 
 // @f4 0x140bce010
-namespace ns_lambda_1c934802_helper_func_cdecl {
+namespace ns_TerminalMenu_lambda_1c934802_helper_func_cdecl {
 extern "C" int BSFixedStringCS_QLength(void* string);
 
 // src: reasoned name — the difference of the two hashes.
-int lambda_1c934802_helper_func_cdecl(void* a, void* b)
+int TerminalMenu_lambda_1c934802_helper_func_cdecl(void* a, void* b)
 {
     return BSFixedStringCS_QLength(a) - BSFixedStringCS_QLength(b);
 }
-}   // namespace ns_lambda_1c934802_helper_func_cdecl
+}   // namespace ns_TerminalMenu_lambda_1c934802_helper_func_cdecl
 
 // @f4 0x140bce130
-namespace ns_lambda_bab6dcab_operator_call {
+namespace ns_TerminalMenu_lambda_bab6dcab_operator_call {
 extern "C" bool BGSInventoryItem_IsQuestObject(void* self, uint32_t flags);
 
 struct Obj {
@@ -2329,7 +2329,7 @@ struct Param {
     void* unk00;
 };
 
-extern "C" int32_t lambda_bab6dcab_operator_call(Obj** self, Param* param)
+extern "C" int32_t TerminalMenu_lambda_bab6dcab_operator_call(Obj** self, Param* param)
 {
     void* p = param->unk00;
     if (p != nullptr && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(p) + 0x1A) == 0x32) {
@@ -2340,10 +2340,10 @@ extern "C" int32_t lambda_bab6dcab_operator_call(Obj** self, Param* param)
     }
     return 1;
 }
-}   // namespace ns_lambda_bab6dcab_operator_call
+}   // namespace ns_TerminalMenu_lambda_bab6dcab_operator_call
 
 // @f4 0x140bce1a0
-namespace ns_lambda_2b4f0ff9_operator_call {
+namespace ns_TerminalMenu_lambda_2b4f0ff9_operator_call {
 struct TESForm
 {
     void* vtable;
@@ -2404,7 +2404,7 @@ struct FormMap;
 
 extern char PipboyInventoryData_HandleIDKeySC;
 extern char PipboyInventoryData_StackIDKeySC;
-extern FormMap* BSTSingletonSDMBase_pinstanceS_49;
+extern FormMap* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern void* TerminalMenuUtils_spTerminalRef;
 
 int32_t PipboyValue_GetId(Element* element);
@@ -2418,10 +2418,10 @@ struct FindFormVisitor
     SearchContext** context;
     SearchResult* result;
 
-    int lambda_2b4f0ff9_operator_call(Element* element);
+    int TerminalMenu_lambda_2b4f0ff9_operator_call(Element* element);
 };
 
-int FindFormVisitor::lambda_2b4f0ff9_operator_call(Element* element)
+int FindFormVisitor::TerminalMenu_lambda_2b4f0ff9_operator_call(Element* element)
 {
     int visit = 1;
     if (element && PipboyValue_GetId(element) == (*context)->id)
@@ -2430,7 +2430,7 @@ int FindFormVisitor::lambda_2b4f0ff9_operator_call(Element* element)
         NamedEntry* entry = PipboyObject_GetMember_PipboyArray_PipboyLogMenu(element, &PipboyInventoryData_StackIDKeySC);
         if (entry)
         {
-            TESForm** found = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_49, &key);
+            TESForm** found = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &key);
             uint32_t value = entry->holder->node->value;
             if (found && (*found)->formType == 0x32)
             {
@@ -2445,10 +2445,10 @@ int FindFormVisitor::lambda_2b4f0ff9_operator_call(Element* element)
     }
     return visit;
 }
-}   // namespace ns_lambda_2b4f0ff9_operator_call
+}   // namespace ns_TerminalMenu_lambda_2b4f0ff9_operator_call
 
 // @f4 0x140bce2b0
-namespace ns_lambda_a6a7630a_operator_call {
+namespace ns_TerminalMenu_lambda_a6a7630a_operator_call {
 extern const char* TerminalMenuUtils_pTerminalCullObjNames[2];
 
 // src: PC_PDB_2019 0x140bce2b0 -- callees bound by the shared symbol map
@@ -2581,7 +2581,7 @@ struct Registry {
     EntryObject** screen;
 };
 
-int lambda_a6a7630a_operator_call(Registry* self, EntryObject* object)
+int TerminalMenu_lambda_a6a7630a_operator_call(Registry* self, EntryObject* object)
 {
     int status = 0;
     bool found = false;
@@ -2613,10 +2613,10 @@ int lambda_a6a7630a_operator_call(Registry* self, EntryObject* object)
         *self->screen = object;
     return status;
 }
-}   // namespace ns_lambda_a6a7630a_operator_call
+}   // namespace ns_TerminalMenu_lambda_a6a7630a_operator_call
 
 // @f4 0x140bce3e0
-namespace ns_lambda_de62e156_operator_call {
+namespace ns_TerminalMenu_lambda_de62e156_operator_call {
 struct ConditionList;
 struct ConditionReference;
 struct PlayerCharacter;
@@ -2630,26 +2630,26 @@ struct NamedEntry
 extern PlayerCharacter* pPlayer_2;
 extern ConditionReference* TerminalMenuUtils_spTerminalRef;
 
-bool TESCondition_IsTrue_TESObjectREFR_TESObjectREFR(ConditionList** conditions, ConditionReference* reference, PlayerCharacter* player);
+bool TESCondition_IsTrue_TESObjectREFR(ConditionList** conditions, ConditionReference* reference, PlayerCharacter* player);
 const char* BGSLocalizedString_QString(NamedEntry* entry);
 
 struct EligibleNameVisitor
 {
     const char** name;
 
-    uint32_t lambda_de62e156_operator_call(NamedEntry* entry);
+    uint32_t TerminalMenu_lambda_de62e156_operator_call(NamedEntry* entry);
 };
 
-uint32_t EligibleNameVisitor::lambda_de62e156_operator_call(NamedEntry* entry)
+uint32_t EligibleNameVisitor::TerminalMenu_lambda_de62e156_operator_call(NamedEntry* entry)
 {
-    if (TESCondition_IsTrue_TESObjectREFR_TESObjectREFR(&entry->conditions, TerminalMenuUtils_spTerminalRef, pPlayer_2))
+    if (TESCondition_IsTrue_TESObjectREFR(&entry->conditions, TerminalMenuUtils_spTerminalRef, pPlayer_2))
         *name = BGSLocalizedString_QString(entry);
     return *name == 0;
 }
-}   // namespace ns_lambda_de62e156_operator_call
+}   // namespace ns_TerminalMenu_lambda_de62e156_operator_call
 
 // @f4 0x140bce770
-namespace ns_lambda_8a3e806b_operator_call {
+namespace ns_TerminalMenu_lambda_8a3e806b_operator_call {
 // src: reasoned (ForEach lambda body as free function)
 struct Entry16 { void* pad; void* key; };
 
@@ -2677,12 +2677,12 @@ struct LambdaClosure {
     void* pInner;
 };
 
-CompStub* TESForm_GetFormComponent_TESForm_2(void* components, unsigned int type);
+CompStub* TESForm_GetFormComponent_2(void* components, unsigned int type);
 void BSTArray_ForEach_lambda_592d46bb(void* array, void* inner);
 
-int lambda_8a3e806b_operator_call(LambdaClosure* self, void* unusedArg, FormStub* form) {
+int TerminalMenu_lambda_8a3e806b_operator_call(LambdaClosure* self, void* unusedArg, FormStub* form) {
     if (form && !((unsigned char)(form->flags >> 11) & 1)) {
-        CompStub* comp = TESForm_GetFormComponent_TESForm_2(form->pComponents, 0x52544e43);
+        CompStub* comp = TESForm_GetFormComponent_2(form->pComponents, 0x52544e43);
         if (comp) {
             void* p = comp->target;
             if (p) {
@@ -2701,10 +2701,10 @@ int lambda_8a3e806b_operator_call(LambdaClosure* self, void* unusedArg, FormStub
     }
     return 1;
 }
-}   // namespace ns_lambda_8a3e806b_operator_call
+}   // namespace ns_TerminalMenu_lambda_8a3e806b_operator_call
 
 // @f4 0x140bce840
-namespace ns_lambda_3b6d3d39_operator_call {
+namespace ns_TerminalMenu_lambda_3b6d3d39_operator_call {
 // src: PC_PDB_2019 (callee signatures)
 class BSFixedString;
 class DynamicMemoryManagementPol;
@@ -2825,7 +2825,7 @@ struct lambda_3b6d3d398dc710432da1801cf3e1cafb
 
 extern "C" const BSFixedString PipboyInventoryData_HandleIDKeySC; // Inventory handle member
 extern "C" const BSFixedString PipboyInventoryData_StackIDKeySC; // Stack index array member
-extern "C" BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49; // Inventory interface singleton
+extern "C" BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface; // Inventory interface singleton
 
 // src: PC_PDB_2019 0x140bce840
 int lambda_3b6d3d398dc710432da1801cf3e1cafb::operator()(PipboyObject* apEntry) const
@@ -2836,7 +2836,7 @@ int lambda_3b6d3d398dc710432da1801cf3e1cafb::operator()(PipboyObject* apEntry) c
         if (stackIndices) {
             const uint32_t stackIndex =
                 static_cast<const PipboyPrimitiveValue<uint32_t>*>(stackIndices->elements[0])->value;
-            const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(handleID);
+            const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(handleID);
             if (item && item->form->formType == kFormTypeHolotape) {
                 const BGSInventoryItem::Stack* stack = item->GetStackAt(stackIndex);
                 if (stack) {
@@ -2855,75 +2855,75 @@ int lambda_3b6d3d398dc710432da1801cf3e1cafb::operator()(PipboyObject* apEntry) c
     }
     return 1;
 }
-}   // namespace ns_lambda_3b6d3d39_operator_call
+}   // namespace ns_TerminalMenu_lambda_3b6d3d39_operator_call
 
 // @f4 0x140bce990
-namespace ns_lambda_945222f2_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_TerminalMenu_lambda_945222f2_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_945222f2_operator_call(unsigned int* apValue, void** appObject)
+bool TerminalMenu_lambda_945222f2_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_945222f2_operator_call
+}   // namespace ns_TerminalMenu_lambda_945222f2_operator_call
 
 // @f4 0x140bcea10
-namespace ns_lambda_d9eb3889_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_TerminalMenu_lambda_d9eb3889_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_d9eb3889_operator_call(unsigned int* apValue, void** appObject)
+bool TerminalMenu_lambda_d9eb3889_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_d9eb3889_operator_call
+}   // namespace ns_TerminalMenu_lambda_d9eb3889_operator_call
 
 // @f4 0x140bcea90
-namespace ns_lambda_4fb03977_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_TerminalMenu_lambda_4fb03977_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_4fb03977_operator_call(unsigned int* apValue, void** appObject)
+bool TerminalMenu_lambda_4fb03977_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_4fb03977_operator_call
+}   // namespace ns_TerminalMenu_lambda_4fb03977_operator_call
 
 // @f4 0x140bceb10
-namespace ns_lambda_71be0456_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_TerminalMenu_lambda_71be0456_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_71be0456_operator_call(unsigned int* apValue, void** appObject)
+bool TerminalMenu_lambda_71be0456_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_71be0456_operator_call
+}   // namespace ns_TerminalMenu_lambda_71be0456_operator_call
 
 // @f4 0x140bceb90
-namespace ns_lambda_58351bc3_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
-void BSResource_Streamer_RescheduleEntry_TES(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_TerminalMenu_lambda_58351bc3_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_58351bc3_operator_call(unsigned int* apValue, void** appObject)
+bool TerminalMenu_lambda_58351bc3_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES(BSTSingletonSDMBase_pinstanceS_16 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_58351bc3_operator_call
+}   // namespace ns_TerminalMenu_lambda_58351bc3_operator_call
 
 // @f4 0x140bcec20
-namespace ns_lambda_8d316100_operator_call {
+namespace ns_TerminalMenu_lambda_8d316100_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -2935,27 +2935,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_8d316100_operator_call(void* context, Entry** item)
+bool TerminalMenu_lambda_8d316100_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_8d316100_operator_call
+}   // namespace ns_TerminalMenu_lambda_8d316100_operator_call
 
 // @f4 0x140bcec70
-namespace ns_lambda_8d316100_helper_func_cdecl {
+namespace ns_TerminalMenu_lambda_8d316100_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2963,55 +2963,55 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_8d316100_helper_func_cdecl(ManagedObject* const& object)
+bool TerminalMenu_lambda_8d316100_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_8d316100_helper_func_cdecl
+}   // namespace ns_TerminalMenu_lambda_8d316100_helper_func_cdecl
 
 // @f4 0x140bcecf0
-namespace ns_lambda_df75aa3a_operator_call {
+namespace ns_TerminalMenu_lambda_df75aa3a_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_df75aa3a_operator_call(void*, void** handle)
+bool TerminalMenu_lambda_df75aa3a_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_df75aa3a_operator_call
+}   // namespace ns_TerminalMenu_lambda_df75aa3a_operator_call
 
 // @f4 0x140bced10
-namespace ns_lambda_df75aa3a_helper_func_cdecl {
+namespace ns_TerminalMenu_lambda_df75aa3a_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_df75aa3a_helper_func_cdecl(EventSink* sink)
+bool TerminalMenu_lambda_df75aa3a_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_df75aa3a_helper_func_cdecl
+}   // namespace ns_TerminalMenu_lambda_df75aa3a_helper_func_cdecl
 
 // @f4 0x140bced60
-namespace ns_lambda_46893360_operator_call {
+namespace ns_TerminalMenu_lambda_46893360_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3019,26 +3019,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_46893360_operator_call(void* context, ManagedObject* const& object)
+bool TerminalMenu_lambda_46893360_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_46893360_operator_call
+}   // namespace ns_TerminalMenu_lambda_46893360_operator_call
 
 // @f4 0x140bcedb0
-namespace ns_lambda_46893360_helper_func_cdecl {
+namespace ns_TerminalMenu_lambda_46893360_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3046,84 +3046,84 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_46893360_helper_func_cdecl(ManagedObject* const& object)
+bool TerminalMenu_lambda_46893360_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_46893360_helper_func_cdecl
+}   // namespace ns_TerminalMenu_lambda_46893360_helper_func_cdecl
 
 // @f4 0x140bcee10
-namespace ns_lambda_8f876edf_operator_call {
+namespace ns_TerminalMenu_lambda_8f876edf_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_8f876edf_operator_call(void*, void** handle)
+bool TerminalMenu_lambda_8f876edf_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_8f876edf_operator_call
+}   // namespace ns_TerminalMenu_lambda_8f876edf_operator_call
 
 // @f4 0x140bcee30
-namespace ns_lambda_8f876edf_helper_func_cdecl {
+namespace ns_TerminalMenu_lambda_8f876edf_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_23;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_8f876edf_helper_func_cdecl(EventSink* sink)
+bool TerminalMenu_lambda_8f876edf_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, sink);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, sink);
     return true;
 }
-}   // namespace ns_lambda_8f876edf_helper_func_cdecl
+}   // namespace ns_TerminalMenu_lambda_8f876edf_helper_func_cdecl
 
 // @f4 0x140bcee60
-namespace ns_lambda_6ff1789e_operator_call {
+namespace ns_TerminalMenu_lambda_6ff1789e_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_6ff1789e_operator_call(void*, void** handle)
+bool TerminalMenu_lambda_6ff1789e_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_lambda_6ff1789e_operator_call
+}   // namespace ns_TerminalMenu_lambda_6ff1789e_operator_call
 
 // @f4 0x140bcee80
-namespace ns_lambda_6ff1789e_helper_func_cdecl {
+namespace ns_TerminalMenu_lambda_6ff1789e_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_16;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_6ff1789e_helper_func_cdecl(EventSink* sink)
+bool TerminalMenu_lambda_6ff1789e_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, sink);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, sink);
     return true;
 }
-}   // namespace ns_lambda_6ff1789e_helper_func_cdecl
+}   // namespace ns_TerminalMenu_lambda_6ff1789e_helper_func_cdecl
 
 // @f4 0x140bceed0
-namespace ns_lambda_b5de0529_operator_call {
+namespace ns_TerminalMenu_lambda_b5de0529_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -3141,28 +3141,28 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_b5de0529_operator_call(TypeMatcher* matcher, Form** slot)
+int TerminalMenu_lambda_b5de0529_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_b5de0529_operator_call
+}   // namespace ns_TerminalMenu_lambda_b5de0529_operator_call
 
 // @f4 0x140bcef10
-namespace ns_lambda_515cab96_operator_call {
+namespace ns_TerminalMenu_lambda_515cab96_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_515cab96_operator_call(void* apArg1)
+int TerminalMenu_lambda_515cab96_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_515cab96_operator_call
+}   // namespace ns_TerminalMenu_lambda_515cab96_operator_call
 
 // @f4 0x140bcef50
-namespace ns_lambda_8ca1b96e_operator_call {
+namespace ns_TerminalMenu_lambda_8ca1b96e_operator_call {
 class TESFile;
 class TESObjectREFR;
 class ContainerItemExtra;
@@ -3255,11 +3255,11 @@ struct TerminalNoteVisitor
     BGSInventoryItem* item;
     TerminalNoteResult* output;
 
-    BSContainer::ForEachResult lambda_8ca1b96e_operator_call(const ContainerObject* containerObject) const;
+    BSContainer::ForEachResult TerminalMenu_lambda_8ca1b96e_operator_call(const ContainerObject* containerObject) const;
 };
 
 // src: PC_PDB_2019 0x140bcef50
-BSContainer::ForEachResult TerminalNoteVisitor::lambda_8ca1b96e_operator_call(const ContainerObject* containerObject) const
+BSContainer::ForEachResult TerminalNoteVisitor::TerminalMenu_lambda_8ca1b96e_operator_call(const ContainerObject* containerObject) const
 {
     BSContainer::ForEachResult status = BSContainer::kContinue;
     if (containerObject)
@@ -3282,10 +3282,10 @@ BSContainer::ForEachResult TerminalNoteVisitor::lambda_8ca1b96e_operator_call(co
     }
     return status;
 }
-}   // namespace ns_lambda_8ca1b96e_operator_call
+}   // namespace ns_TerminalMenu_lambda_8ca1b96e_operator_call
 
 // @f4 0x140bcf0a0
-namespace ns_lambda_4ef44d26_operator_call {
+namespace ns_TerminalMenu_lambda_4ef44d26_operator_call {
 struct Object;
 struct Object2;
 struct Object3;
@@ -3338,7 +3338,7 @@ struct Object7
 
 unsigned char BGSInventoryItem_IsQuestObject(void*, unsigned int);
 
-int lambda_4ef44d26_operator_call(Object* apArg1, Object2* apArg2)
+int TerminalMenu_lambda_4ef44d26_operator_call(Object* apArg1, Object2* apArg2)
 {
     int value9 = 1;
     if (apArg2 != 0)
@@ -3365,10 +3365,10 @@ int lambda_4ef44d26_operator_call(Object* apArg1, Object2* apArg2)
     }
     return value9;
 }
-}   // namespace ns_lambda_4ef44d26_operator_call
+}   // namespace ns_TerminalMenu_lambda_4ef44d26_operator_call
 
 // @f4 0x140bcf180
-namespace ns_lambda_e902a6b3_operator_call {
+namespace ns_TerminalMenu_lambda_e902a6b3_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -3386,21 +3386,21 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_e902a6b3_operator_call(TypeMatcher* matcher, Form** slot)
+int TerminalMenu_lambda_e902a6b3_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_e902a6b3_operator_call
+}   // namespace ns_TerminalMenu_lambda_e902a6b3_operator_call
 
 // @f4 0x140bcf1e0
-namespace ns_lambda_9adff059_operator_call {
+namespace ns_TerminalMenu_lambda_9adff059_operator_call {
 char* ExtraLinkedRef_GetReferenceFromData(char*, char*, uint8_t);
-void lambda_8a3e806b_operator_call(char*, char*, char*);
+void TerminalMenu_lambda_8a3e806b_operator_call(char*, char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void lambda_9adff059_operator_call(char* arg0, char* arg1)
+void TerminalMenu_lambda_9adff059_operator_call(char* arg0, char* arg1)
 {
     char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
     char* value2 = *reinterpret_cast<char**>((arg0 + 0x8));
@@ -3408,12 +3408,12 @@ void lambda_9adff059_operator_call(char* arg0, char* arg1)
     char* result4 = ExtraLinkedRef_GetReferenceFromData(value2, arg1, value3);
     char* value5 = *reinterpret_cast<char**>(arg1);
     char* value6 = *reinterpret_cast<char**>(arg0);
-    lambda_8a3e806b_operator_call(value6, value5, result4);
+    TerminalMenu_lambda_8a3e806b_operator_call(value6, value5, result4);
 }
-}   // namespace ns_lambda_9adff059_operator_call
+}   // namespace ns_TerminalMenu_lambda_9adff059_operator_call
 
 // @f4 0x140bcf260
-namespace ns_BSTArray_Add_BGSTerminal_MenuItem_BGSTerminal {
+namespace ns_BSTArray_Add_TerminalMenu {
 // A pair of pointers, the item type of the array below.
 struct PointerPair {
     void* first;
@@ -3433,18 +3433,18 @@ struct PointerPairArray : BSTArrayHeapAllocator {
         return index;
     }
 
-    uint32_t BSTArray_Add_BGSTerminal_MenuItem_BGSTerminal(void* a_first, void* a_second);
+    uint32_t BSTArray_Add_TerminalMenu(void* a_first, void* a_second);
 };
 
 // Appends the pair (a_first, a_second); returns its index, or -1 when the array could not grow.
-uint32_t PointerPairArray::BSTArray_Add_BGSTerminal_MenuItem_BGSTerminal(void* a_first, void* a_second)
+uint32_t PointerPairArray::BSTArray_Add_TerminalMenu(void* a_first, void* a_second)
 {
     PointerPair item;
     item.second = a_second;
     item.first = a_first;
     return Add(item);
 }
-}   // namespace ns_BSTArray_Add_BGSTerminal_MenuItem_BGSTerminal
+}   // namespace ns_BSTArray_Add_TerminalMenu
 
 // @f4 0x140bcf2d0
 namespace ns_BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Add_unsigned_int64 {
@@ -3505,16 +3505,16 @@ struct BSTArray
 
 struct Lambda {};
 
-extern "C" void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS* dest, const BSFixedStringCS* src);
+extern "C" void BSFixedStringCS_ctor_2(BSFixedStringCS* dest, const BSFixedStringCS* src);
 extern "C" uint32_t BSFixedStringCS_QLength(const BSFixedStringCS* self);
-extern "C" void BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS* dest, const BSFixedStringCS* src);
+extern "C" void BSFixedStringCS_operator_assign(BSFixedStringCS* dest, const BSFixedStringCS* src);
 extern "C" void BSFixedStringCS_dtor(const BSFixedStringCS* self);
 
 void ArrayBuildHeap_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocator(BSTArray& arArray, unsigned int auiStart, unsigned int auiEnd, const Lambda& arFunctor)
 {
     unsigned int start = auiStart * 2 + 1;
     BSFixedStringCS temp;
-    BSFixedStringCS_ctor_BSFixedString(&temp, &arArray.data[auiStart]);
+    BSFixedStringCS_ctor_2(&temp, &arArray.data[auiStart]);
 
     while (start < auiEnd)
     {
@@ -3527,50 +3527,50 @@ void ArrayBuildHeap_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocator(BSTArr
         uint32_t childLength = BSFixedStringCS_QLength(&arArray.data[start]);
         if ((int)(childLength - BSFixedStringCS_QLength(&temp)) < 0)
             break;
-        BSFixedStringCS_operator_assign_BSFixedString(&arArray.data[auiStart], &arArray.data[start]);
+        BSFixedStringCS_operator_assign(&arArray.data[auiStart], &arArray.data[start]);
         auiStart = start;
         start = start * 2 + 1;
     }
-    BSFixedStringCS_operator_assign_BSFixedString(&arArray.data[auiStart], &temp);
+    BSFixedStringCS_operator_assign(&arArray.data[auiStart], &temp);
     BSFixedStringCS_dtor(&temp);
 }
 }   // namespace ns_ArrayBuildHeap_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocator
 
 // @f4 0x140bcf580
-namespace ns_BSCRC32_CRC_void_void_u_int_TerminalMenu {
+namespace ns_BSCRC32_CRC_void_TerminalMenu {
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
-// BSCRC32_CRC_void_void_u_int_TerminalMenu: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_void_void_u_int_TerminalMenu(uint64_t* value, uint32_t seed)
+// BSCRC32_CRC_void_TerminalMenu: hash a 64-bit value with the supplied seed.
+uint32_t BSCRC32_CRC_void_TerminalMenu(uint64_t* value, uint32_t seed)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_void_void_u_int_TerminalMenu
+}   // namespace ns_BSCRC32_CRC_void_TerminalMenu
 
 // @f4 0x140bcf5a0
-namespace ns_BSCRC32_CRC_void_void_u_int_BSIntToType_8_TerminalMenu {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t value, uint32_t seed);
+namespace ns_BSCRC32_CRC_void_BSIntToType_TerminalMenu {
+void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 // Runs the 64-bit value behind `source` through the shared 32-bit mixing routine with the given seed and returns
 // the result. The third parameter is not used; the stack layout shows the function takes one.
-uint32_t BSCRC32_CRC_void_void_u_int_BSIntToType_8_TerminalMenu(uint64_t* source, uint32_t seed, void* unused)
+uint32_t BSCRC32_CRC_void_BSIntToType_TerminalMenu(uint64_t* source, uint32_t seed, void* unused)
 {
     uint32_t result;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&result, *source, seed);
+    BSCRC32_GenerateCRC_uint64(&result, *source, seed);
     return result;
 }
-}   // namespace ns_BSCRC32_CRC_void_void_u_int_BSIntToType_8_TerminalMenu
+}   // namespace ns_BSCRC32_CRC_void_BSIntToType_TerminalMenu
 
 // @f4 0x140bcf5f0
-namespace ns_BSTArray_ConstructItems_u_int_u_int_BSFixedStringCS {
+namespace ns_BSTArray_ConstructItems_BSFixedStringCS {
 class BSFixedStringCS {
     const char* data;
 };
-extern BSFixedStringCS* BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS*, const BSFixedStringCS&);
+extern BSFixedStringCS* BSFixedStringCS_ctor_2(BSFixedStringCS*, const BSFixedStringCS&);
 
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -3585,13 +3585,13 @@ void BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>::ConstructItems<const BSFi
     BSFixedStringCS* next = static_cast<BSFixedStringCS*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++next) {
         if (next)
-            BSFixedStringCS_ctor_BSFixedString(next, aP0);
+            BSFixedStringCS_ctor_2(next, aP0);
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_BSFixedStringCS
+}   // namespace ns_BSTArray_ConstructItems_BSFixedStringCS
 
 // @f4 0x140bcf670
-namespace ns_BSTArray_ConstructItems_u_int_u_int_u_int64 {
+namespace ns_BSTArray_ConstructItems_HackingGame {
 void BSTArrayHeapAllocator_ctor(void* object);
 void BSTArrayBase_ctor(void* object);
 
@@ -3607,7 +3607,7 @@ struct Owner32
     Entry32* entries;
 };
 
-void BSTArray_ConstructItems_u_int_u_int_u_int64(Owner32* owner, uint32_t index, uint32_t count, void* value)
+void BSTArray_ConstructItems_HackingGame(Owner32* owner, uint32_t index, uint32_t count, void* value)
 {
     Entry32* entry = &owner->entries[index];
     for (uint32_t i = 0; i < count; ++i)
@@ -3621,7 +3621,7 @@ void BSTArray_ConstructItems_u_int_u_int_u_int64(Owner32* owner, uint32_t index,
         ++entry;
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_u_int64
+}   // namespace ns_BSTArray_ConstructItems_HackingGame
 
 // @f4 0x140bcf6d0
 namespace ns_Find_TerminalMenu {
@@ -3660,7 +3660,7 @@ int Find_TerminalMenu(Object* object, SearchValue* target, uint32_t startIndex)
 }   // namespace ns_Find_TerminalMenu
 
 // @f4 0x140bcf720
-namespace ns_Find_TerminalMenu_2 {
+namespace ns_Find_HackingGame {
 struct Entry
 {
     uint64_t first;
@@ -3674,7 +3674,7 @@ struct Object
     uint32_t count;
 };
 
-int Find_TerminalMenu_2(Object* object, const uint32_t& key, uint32_t startIndex)
+int Find_HackingGame(Object* object, const uint32_t& key, uint32_t startIndex)
 {
     uint32_t count = object->count;
     int result = -1;
@@ -3691,7 +3691,7 @@ int Find_TerminalMenu_2(Object* object, const uint32_t& key, uint32_t startIndex
     }
     return result;
 }
-}   // namespace ns_Find_TerminalMenu_2
+}   // namespace ns_Find_HackingGame
 
 // @f4 0x140bcf770
 namespace ns_Find_HackingGame_WordBucket_BSTArrayHeapAllocator_unsigned_int {
@@ -3727,7 +3727,7 @@ extern "C" uint32_t Find_HackingGame_WordBucket_BSTArrayHeapAllocator_unsigned_i
 }   // namespace ns_Find_HackingGame_WordBucket_BSTArrayHeapAllocator_unsigned_int
 
 // @f4 0x140bcf7c0
-namespace ns_FindFirstGreaterEqualSorted_TerminalMenu {
+namespace ns_FindFirstGreaterEqualSorted_HackingGame {
 extern unsigned int HackingGame_uiWordSize;
 
 namespace HackingGame
@@ -3800,7 +3800,7 @@ unsigned int FindFirstGreaterEqualSorted<HackingGame::WordMapping, lambda_c34bb0
     }
     return iResult;
 }
-}   // namespace ns_FindFirstGreaterEqualSorted_TerminalMenu
+}   // namespace ns_FindFirstGreaterEqualSorted_HackingGame
 
 // @f4 0x140bcf920
 namespace ns_BGSInventoryList_ForEach_lambda_0be2aa1e {
@@ -3840,7 +3840,7 @@ void Collection::BGSInventoryList_ForEach_lambda_0be2aa1e(void* argument)
 // @f4 0x140bcf970
 namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_ForEach_lambda_3d391417 {
 // The callback tested for each element; returns 1 when the element passes.
-int lambda_3b6d3d39_operator_call(void* value, void* element);
+int TerminalMenu_lambda_3b6d3d39_operator_call(void* value, void* element);
 
 // An array of pointers with the engine's begin()/end() accessors.
 struct PointerArray {
@@ -3854,7 +3854,7 @@ struct PointerArray {
 int BSTArray_PipboyObject_BSTArrayHeapAllocator_ForEach_lambda_3d391417(PointerArray* array, void** value) {
     int result = 1;
     for (void* element : *array) {
-        result = lambda_3b6d3d39_operator_call(*value, element);
+        result = TerminalMenu_lambda_3b6d3d39_operator_call(*value, element);
         if (result != 1) {
             break;
         }
@@ -3873,7 +3873,7 @@ struct Element
 class Visitor
 {
 public:
-    uint32_t lambda_592d46bb_operator_call(Element* element);
+    uint32_t TerminalMenu_lambda_592d46bb_operator_call(Element* element);
 };
 
 class ElementArray
@@ -3893,7 +3893,7 @@ uint32_t ElementArray::BSTArray_ForEach_lambda_592d46bb(Visitor* visitor)
     Element* end = count == 0 ? 0 : data + count;
     for (Element* element = begin; element != end; ++element)
     {
-        result = visitor->lambda_592d46bb_operator_call(element);
+        result = visitor->TerminalMenu_lambda_592d46bb_operator_call(element);
         if (result != 1)
             break;
     }
@@ -3904,7 +3904,7 @@ uint32_t ElementArray::BSTArray_ForEach_lambda_592d46bb(Visitor* visitor)
 // @f4 0x140bcfa60
 namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_ForEach_lambda_87f64408 {
 // The callback tested for each element; returns 1 when the element passes.
-int lambda_2b4f0ff9_operator_call(void* value, void* element);
+int TerminalMenu_lambda_2b4f0ff9_operator_call(void* value, void* element);
 
 // An array of pointers with the engine's begin()/end() accessors.
 struct PointerArray {
@@ -3918,7 +3918,7 @@ struct PointerArray {
 int BSTArray_PipboyObject_BSTArrayHeapAllocator_ForEach_lambda_87f64408(PointerArray* array, void** value) {
     int result = 1;
     for (void* element : *array) {
-        result = lambda_2b4f0ff9_operator_call(*value, element);
+        result = TerminalMenu_lambda_2b4f0ff9_operator_call(*value, element);
         if (result != 1) {
             break;
         }
@@ -3951,7 +3951,7 @@ protected:
 
 struct InnerFunctor
 {
-    BSContainer::ForEachResult lambda_8a3e806b_operator_call(BGSKeyword* apKeyword, TESObjectREFR* apRef) const; // <lambda_8a3e806b19528292376bd8bea3d0ed45>::operator()
+    BSContainer::ForEachResult TerminalMenu_lambda_8a3e806b_operator_call(BGSKeyword* apKeyword, TESObjectREFR* apRef) const; // <lambda_8a3e806b19528292376bd8bea3d0ed45>::operator()
 };
 
 struct Functor
@@ -3961,7 +3961,7 @@ struct Functor
     const bool* pbLoad;
     BSContainer::ForEachResult operator()(const ExtraLinkedRef::LinkedRef& arRef) const
     {
-        return pInner->lambda_8a3e806b_operator_call(arRef.pKeyword, pExtra->GetReferenceFromData(arRef, *pbLoad));
+        return pInner->TerminalMenu_lambda_8a3e806b_operator_call(arRef.pKeyword, pExtra->GetReferenceFromData(arRef, *pbLoad));
     }
 };
 
@@ -4595,7 +4595,7 @@ class Item;
 class ItemVisitor
 {
 public:
-    uint32_t lambda_2b4f0ff9_operator_call(Item* item);
+    uint32_t TerminalMenu_lambda_2b4f0ff9_operator_call(Item* item);
 };
 
 class ItemArray
@@ -4615,7 +4615,7 @@ void ItemArray::PipboyInventoryData_ForEachItem_lambda_2b4f0ff9(ItemVisitor* vis
     Item** end = count == 0 ? 0 : items + count;
     for (Item** element = begin; element != end; ++element)
     {
-        uint32_t result = visitor->lambda_2b4f0ff9_operator_call(*element);
+        uint32_t result = visitor->TerminalMenu_lambda_2b4f0ff9_operator_call(*element);
         if (result != 1)
             break;
     }
@@ -4629,7 +4629,7 @@ class Item;
 class ItemVisitor
 {
 public:
-    uint32_t lambda_3b6d3d39_operator_call(Item* item);
+    uint32_t TerminalMenu_lambda_3b6d3d39_operator_call(Item* item);
 };
 
 class ItemArray
@@ -4649,7 +4649,7 @@ void ItemArray::PipboyInventoryData_ForEachItem_lambda_3b6d3d39(ItemVisitor* vis
     Item** end = count == 0 ? 0 : items + count;
     for (Item** element = begin; element != end; ++element)
     {
-        uint32_t result = visitor->lambda_3b6d3d39_operator_call(*element);
+        uint32_t result = visitor->TerminalMenu_lambda_3b6d3d39_operator_call(*element);
         if (result != 1)
             break;
     }
@@ -4736,7 +4736,7 @@ struct SortArray
     uint32_t count;
 };
 
-void ArrayBuildHeap_TerminalMenu(SortArray* array, int index, uint32_t count, void* compare);
+void ArrayBuildHeap_HackingGame(SortArray* array, int index, uint32_t count, void* compare);
 void BSTArrayInternal_SwapElements(void* first, void* second, void* scratch, uint32_t size);
 
 // Heap sort: builds the heap, then moves the largest entry to the end one at a time.
@@ -4745,13 +4745,13 @@ void HeapSort_HackingGame_WordMapping_lambda_2ad3bb42_BSTArrayHeapAllocator(Sort
     if (array->count > 1)
     {
         for (int index = static_cast<int>(array->count / 2) - 1; index >= 0; --index)
-            ArrayBuildHeap_TerminalMenu(array, index, array->count, compare);
+            ArrayBuildHeap_HackingGame(array, index, array->count, compare);
 
         for (int last = array->count - 1; last > 0; --last)
         {
             SortEntry scratch;
             BSTArrayInternal_SwapElements(&(*array)[0], &(*array)[last], &scratch, sizeof(SortEntry));
-            ArrayBuildHeap_TerminalMenu(array, 0, last, compare);
+            ArrayBuildHeap_HackingGame(array, 0, last, compare);
         }
     }
 }
@@ -4813,7 +4813,7 @@ bool IsInArray_TerminalMenu(const void* arr, const uint64_t* key)
 }   // namespace ns_IsInArray_TerminalMenu
 
 // @f4 0x140bd05e0
-namespace ns_BSTScatterTableBase_KillTable_void_void_u_int_bool {
+namespace ns_BSTScatterTableBase_KillTable_TerminalMenu {
 struct PoolEntry {
     char field_00[8];
     char payload[8];
@@ -4837,7 +4837,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_void_void_u_int_bool(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_TerminalMenu(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -4865,7 +4865,7 @@ void BSTScatterTableBase_KillTable_void_void_u_int_bool(PoolOwner* owner, void (
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_void_u_int_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_TerminalMenu
 
 // @f4 0x140bd0820
 namespace ns_BSTScatterTableKernel_SetAt_TerminalMenu {
@@ -4886,7 +4886,7 @@ struct HashTable
 };
 
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TerminalMenu(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 inline void Construct(HashEntry* entry, const uint64_t* key, const uint32_t* value, HashEntry* next)
 {
@@ -4926,7 +4926,7 @@ bool BSTScatterTableKernel_SetAt_TerminalMenu(HashTable* table, HashEntry* entri
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TerminalMenu(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
                         Construct(freeEntry, key, value, bucket->next);
@@ -4959,14 +4959,14 @@ struct ScatterTable {
 };
 
 void BSTScatterTableBase_Rehash_TerminalMenu(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TerminalMenu(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
 void BSTScatterTableBase_SetAtImpl_TerminalMenu(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
     while (!BSTScatterTableKernel_SetAt_TerminalMenu(table, table->entries, keyHash, key, value, extra)) {
         BSTScatterTableBase_Rehash_TerminalMenu(table);
@@ -4975,21 +4975,21 @@ void BSTScatterTableBase_SetAtImpl_TerminalMenu(ScatterTable* table, const uint6
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TerminalMenu
 
 // @f4 0x140bd0a20
-namespace ns_SortedFind_TerminalMenu {
-uint32_t FindFirstGreaterEqualSorted_TerminalMenu(uint32_t, char*, char*, uint8_t*);
+namespace ns_SortedFind_HackingGame {
+uint32_t FindFirstGreaterEqualSorted_HackingGame(uint32_t, char*, char*, uint8_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t SortedFind_TerminalMenu(uint32_t arg0, char* arg1, char* arg2)
+uint32_t SortedFind_HackingGame(uint32_t arg0, char* arg1, char* arg2)
 {
     uint8_t out1;
     out1 = 0x0;
-    uint32_t result1 = FindFirstGreaterEqualSorted_TerminalMenu(arg0, arg1, arg2, &out1);
+    uint32_t result1 = FindFirstGreaterEqualSorted_HackingGame(arg0, arg1, arg2, &out1);
     uint32_t value2 = arg0 | 0xffffffff;
     uint8_t value3 = out1;
     uint32_t value4 = value3 != 0 ? result1 : value2;
     return value4;
 }
-}   // namespace ns_SortedFind_TerminalMenu
+}   // namespace ns_SortedFind_HackingGame
 
 // @f4 0x140bd0a50
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_a6a7630a {
@@ -5010,7 +5010,7 @@ struct TraversalNode {
 
 struct TraversalVisitor;
 
-int lambda_a6a7630a_operator_call(TraversalVisitor* visitor, TraversalNode* node);
+int TerminalMenu_lambda_a6a7630a_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_lambda_a6a7630a(TraversalNode* node, TraversalVisitor* visitor)
@@ -5018,7 +5018,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_a6a7630a(TraversalNode* node, Tra
     unsigned int index = 0;
     int result = 0;
     if (node) {
-        result = lambda_a6a7630a_operator_call(visitor, node);
+        result = TerminalMenu_lambda_a6a7630a_operator_call(visitor, node);
         if (result == 2) {
             result = 0;
         } else {
@@ -5037,7 +5037,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_a6a7630a(TraversalNode* node, Tra
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_a6a7630a
 
 // @f4 0x140bd0b30
-namespace ns_BSScrapArray_BSFixedStringCS_ctor_void {
+namespace ns_BSScrapArray_BSFixedStringCS_ctor_TerminalMenu {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
 public:
@@ -5060,7 +5060,7 @@ Cls* Cls::BSScrapArray_BSFixedStringCS_ctor()
     BSTArrayBase_ctor(&f18);
     return this;
 }
-}   // namespace ns_BSScrapArray_BSFixedStringCS_ctor_void
+}   // namespace ns_BSScrapArray_BSFixedStringCS_ctor_TerminalMenu
 
 // @f4 0x140bd0b80
 namespace ns_BSTArray_BGSTerminal_BSTArrayHeapAllocator_ctor {
@@ -5105,7 +5105,7 @@ Obj* BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_ctor(Obj* self)
 }   // namespace ns_BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140bd0be0
-namespace ns_BSTArray_BSFixedStringCS_BSScrapArrayAllocator_ctor_void {
+namespace ns_BSTArray_BSFixedStringCS_BSScrapArrayAllocator_ctor_TerminalMenu {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
 public:
@@ -5128,7 +5128,7 @@ Cls* Cls::BSTArray_BSFixedStringCS_BSScrapArrayAllocator_ctor()
     BSTArrayBase_ctor(&f18);
     return this;
 }
-}   // namespace ns_BSTArray_BSFixedStringCS_BSScrapArrayAllocator_ctor_void
+}   // namespace ns_BSTArray_BSFixedStringCS_BSScrapArrayAllocator_ctor_TerminalMenu
 
 // @f4 0x140bd0c10
 namespace ns_BSTArray_BSFixedStringCS_BSTArrayHeapAllocator_ctor {
@@ -5190,20 +5190,20 @@ void* BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_ctor(void* apAr
 }   // namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_ctor
 
 // @f4 0x140bd0db0
-namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_ctor_TerminalMenu {
+namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_ctor_TerminalRunResultsCallback {
 uint64_t REFREventCallbacks_IEventCallbackFactory_RegisterFactory(uint64_t);
 
-extern unsigned char REFREventCallbacks_ConcreteEventCallbackFactory_vftable_6[];
+extern unsigned char REFREventCallbacks_ConcreteEventCallbackFactory_vftable_TerminalRunResultsCallback[];
 
-uint64_t REFREventCallbacks_ConcreteEventCallbackFactory_ctor_TerminalMenu(uint64_t arg1, uint64_t arg2)
+uint64_t REFREventCallbacks_ConcreteEventCallbackFactory_ctor_TerminalRunResultsCallback(uint64_t arg1, uint64_t arg2)
 {
     *reinterpret_cast<uint64_t*>(arg1 + 0x58) = 0;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(REFREventCallbacks_ConcreteEventCallbackFactory_vftable_6);
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(REFREventCallbacks_ConcreteEventCallbackFactory_vftable_TerminalRunResultsCallback);
     static_cast<uint32_t>(strncpy_s(reinterpret_cast<char*>((arg1 + 8)), static_cast<size_t>(static_cast<uint32_t>(static_cast<uint64_t>(0x4f) + 0x1)), reinterpret_cast<const char*>(arg2), static_cast<size_t>(0x4f)));
     REFREventCallbacks_IEventCallbackFactory_RegisterFactory(arg1);
     return arg1;
 }
-}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_ctor_TerminalMenu
+}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_ctor_TerminalRunResultsCallback
 
 // @f4 0x140bd0e30
 namespace ns_TMenuFactory_TerminalMenu_g_pTerminalMenuNameA_ctor {
@@ -5214,7 +5214,7 @@ struct MenuOpenContext;
 struct Menu;
 struct MenuContext;
 
-extern UIRegistry* BSTSingletonSDMBase_pinstanceS_26;
+extern UIRegistry* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern UIRegistryStorage BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 UIRegistry* UI_ctor(UIRegistryStorage* storage);
 Menu* TMenuFactory_TerminalMenu_g_pTerminalMenuNameA_CreateMenu(const MenuContext& context);
@@ -5222,11 +5222,11 @@ void UI_RegisterMenu(UIRegistry* registry, const char* name, Menu* (*create)(con
 
 inline UIRegistry* GetMenuRegistry()
 {
-    UIRegistry* registry = BSTSingletonSDMBase_pinstanceS_26;
+    UIRegistry* registry = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (!registry)
     {
         registry = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-        BSTSingletonSDMBase_pinstanceS_26 = registry;
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = registry;
     }
     return registry;
 }
@@ -5246,7 +5246,7 @@ struct Menu;
 struct Registration;
 struct Argument;
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern UIPool BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 UI* UI_ctor(UIPool* pool);
 Menu* TMenuFactory_TerminalMenuButtons_g_pTerminalMenuButtonsNameA_CreateMenu(Argument* argument);
@@ -5255,9 +5255,9 @@ void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argum
 // Registers the TerminalMenuButtons creator with the UI, creating the UI on first use.  src: STRING "TerminalMenuButtons"
 Registration* TMenuFactory_TerminalMenuButtons_g_pTerminalMenuButtonsNameA_ctor(Registration* registration, Argument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "TerminalMenuButtons", TMenuFactory_TerminalMenuButtons_g_pTerminalMenuButtonsNameA_CreateMenu, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "TerminalMenuButtons", TMenuFactory_TerminalMenuButtons_g_pTerminalMenuButtonsNameA_CreateMenu, argument);
     return registration;
 }
 }   // namespace ns_TMenuFactory_TerminalMenuButtons_g_pTerminalMenuButtonsNameA_ctor
@@ -5340,23 +5340,23 @@ Object* HackingGame_WordBucket_ctor(Object* object, void* source)
 }   // namespace ns_HackingGame_WordBucket_ctor
 
 // @f4 0x140bd1000
-namespace ns_HackingGame_WordMapping_ctor_HackingGame_WordMapping {
-void BSFixedStringCS_ctor_BSFixedString(char*);
+namespace ns_HackingGame_WordMapping_ctor_TerminalMenu {
+void BSFixedStringCS_ctor_2(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* HackingGame_WordMapping_ctor_HackingGame_WordMapping(char* arg0, char* arg1)
+char* HackingGame_WordMapping_ctor_TerminalMenu(char* arg0, char* arg1)
 {
-    BSFixedStringCS_ctor_BSFixedString(arg0);
+    BSFixedStringCS_ctor_2(arg0);
     uint32_t value2 = *reinterpret_cast<uint32_t*>((arg1 + 0x8));
     *reinterpret_cast<uint32_t*>((arg0 + 0x8)) = value2;
     uint8_t value3 = *reinterpret_cast<uint8_t*>((arg1 + 0xC));
     *reinterpret_cast<uint8_t*>((arg0 + 0xC)) = value3;
     return arg0;
 }
-}   // namespace ns_HackingGame_WordMapping_ctor_HackingGame_WordMapping
+}   // namespace ns_HackingGame_WordMapping_ctor_TerminalMenu
 
 // @f4 0x140bd1030
-namespace ns_HackingGame_WordMapping_ctor_BSFixedStringCS_u_int {
+namespace ns_HackingGame_WordMapping_ctor_BSFixedStringCS {
 struct FixedString
 {
     const void* entry;
@@ -5369,16 +5369,16 @@ struct NamedEntry
     bool initialized;
 };
 
-FixedString* BSFixedStringCS_ctor_BSFixedString(FixedString* destination, const FixedString& source);
+FixedString* BSFixedStringCS_ctor_2(FixedString* destination, const FixedString& source);
 
-NamedEntry* HackingGame_WordMapping_ctor_BSFixedStringCS_u_int(NamedEntry* entry, const FixedString& name, uint32_t index)
+NamedEntry* HackingGame_WordMapping_ctor_BSFixedStringCS(NamedEntry* entry, const FixedString& name, uint32_t index)
 {
-    BSFixedStringCS_ctor_BSFixedString(&entry->name, name);
+    BSFixedStringCS_ctor_2(&entry->name, name);
     entry->index = index;
     entry->initialized = false;
     return entry;
 }
-}   // namespace ns_HackingGame_WordMapping_ctor_BSFixedStringCS_u_int
+}   // namespace ns_HackingGame_WordMapping_ctor_BSFixedStringCS
 
 // @f4 0x140bd10a0
 namespace ns_BSTArray_BGSTerminal_BSTArrayHeapAllocator_dtor {
@@ -5516,7 +5516,7 @@ struct Collection {
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_void_u_int(Entry* entry, void** owner);
+void BSTScatterTableKernel_NoOpFunctor_TerminalMenu(Entry* entry, void** owner);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
@@ -5530,7 +5530,7 @@ void BSTScatterTableBase_dtor_TerminalMenu(Collection* object)
         uint32_t count = object->size;
         while (count-- != 0) {
             if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_void_u_int(entry, &entry->owner);
+                BSTScatterTableKernel_NoOpFunctor_TerminalMenu(entry, &entry->owner);
                 entry->data = 0;
             }
             ++entry;
@@ -5552,18 +5552,18 @@ void BSTScatterTableBase_dtor_TerminalMenu(Collection* object)
 }   // namespace ns_BSTScatterTableBase_dtor_TerminalMenu
 
 // @f4 0x140bd14b0
-namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_dtor_TerminalMenu {
-extern void* REFREventCallbacks_ConcreteEventCallbackFactory_vftable_6[];
+namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_dtor_TerminalRunResultsCallback {
+extern void* REFREventCallbacks_ConcreteEventCallbackFactory_vftable_TerminalRunResultsCallback[];
 void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(void* apThis);
 void REFREventCallbacks_IEventCallbackFactory_dtor(void* apThis);
 
-void REFREventCallbacks_ConcreteEventCallbackFactory_dtor_TerminalMenu(void** apThis)
+void REFREventCallbacks_ConcreteEventCallbackFactory_dtor_TerminalRunResultsCallback(void** apThis)
 {
-	*apThis = REFREventCallbacks_ConcreteEventCallbackFactory_vftable_6;
+	*apThis = REFREventCallbacks_ConcreteEventCallbackFactory_vftable_TerminalRunResultsCallback;
 	REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(apThis);
 	REFREventCallbacks_IEventCallbackFactory_dtor(apThis);
 }
-}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_dtor_TerminalMenu
+}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_dtor_TerminalRunResultsCallback
 
 // @f4 0x140bd1510
 namespace ns_TerminalMenuUtils_HolotapeSelectionCallback_dtor {
@@ -5573,7 +5573,7 @@ extern "C" void* IMessageBoxCallback_vftable[];
 extern "C" void BSTArrayBase_dtor(void* p);
 extern "C" void BSTArrayHeapAllocator_dtor(void* p);
 
-struct _140bb4e30_Arr {
+struct Arr {
     BSTArrayHeapAllocator alloc;
     BSTArrayBase base;
     uint32_t pad14;
@@ -5586,17 +5586,17 @@ struct _140bb4e30_Arr {
     }
 };
 
-struct _140bb4e30_ExtraObj_140bd1510 {
+struct ExtraObj {
     void* vtbl;
     uint64_t pad08[1];
-    _140bb4e30_Arr arr;
+    Arr arr;
 
     // Releases array storage and restores the base vtable.
     // src: reasoned name
-    ~_140bb4e30_ExtraObj_140bd1510();
+    ~ExtraObj();
 };
 
-_140bb4e30_ExtraObj_140bd1510::~_140bb4e30_ExtraObj_140bd1510() {
+ExtraObj::~ExtraObj() {
     arr.Clear();
     BSTArrayBase_dtor(&arr.base);
     BSTArrayHeapAllocator_dtor(&arr.alloc);
@@ -5662,12 +5662,12 @@ HackingGame::WordBucket::~WordBucket()
 
 // @f4 0x140bd1610
 namespace ns_HackingGame_WordMapping_operator_assign {
-void BSFixedStringCS_operator_assign_BSFixedString(char*);
+void BSFixedStringCS_operator_assign(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* HackingGame_WordMapping_operator_assign(char* arg0, char* arg1)
 {
-    BSFixedStringCS_operator_assign_BSFixedString(arg0);
+    BSFixedStringCS_operator_assign(arg0);
     uint32_t value2 = *reinterpret_cast<uint32_t*>((arg1 + 0x8));
     *reinterpret_cast<uint32_t*>((arg0 + 0x8)) = value2;
     uint8_t value3 = *reinterpret_cast<uint8_t*>((arg1 + 0xC));
@@ -5679,7 +5679,7 @@ char* HackingGame_WordMapping_operator_assign(char* arg0, char* arg1)
 // @f4 0x140bd1780
 namespace ns_TESObjectREFRDef_NativeLinkFunctor_lambda_8a3e806b_operator_call {
 class PinnedArrayAllocator;
-void lambda_8a3e806b_operator_call(PinnedArrayAllocator* allocator);
+void TerminalMenu_lambda_8a3e806b_operator_call(PinnedArrayAllocator* allocator);
 
 class PinnedArrayAllocatorFunctor
 {
@@ -5693,7 +5693,7 @@ private:
 
 void PinnedArrayAllocatorFunctor::TESObjectREFRDef_NativeLinkFunctor_lambda_8a3e806b_operator_call()
 {
-    lambda_8a3e806b_operator_call(allocator);
+    TerminalMenu_lambda_8a3e806b_operator_call(allocator);
 }
 }   // namespace ns_TESObjectREFRDef_NativeLinkFunctor_lambda_8a3e806b_operator_call
 
@@ -5769,7 +5769,7 @@ extern "C" {
 bool __fastcall BSStringT_char_21_FixedLengthMemoryManagementPol_Set(void* self, const char* str, size_t minSize);
 }
 
-struct BSStringT_140bd1820 {
+struct LocalBSStringT {
     uint8_t kBuf[0x18];
     char* pData;
     uint16_t usLen;
@@ -5782,12 +5782,12 @@ struct BSStringT_140bd1820 {
         return usLen;
     }
 
-    BSStringT_140bd1820& Append(const char* apStr);
+    LocalBSStringT& Append(const char* apStr);
 };
 
 // Appends a null-terminated string to a BSStringT buffer, resizing if necessary.
 // src: PC_PDB_2019 0x140bd1820
-BSStringT_140bd1820& BSStringT_140bd1820::Append(const char* apStr) {
+LocalBSStringT& LocalBSStringT::Append(const char* apStr) {
     if (apStr) {
         size_t addLen = strlen(apStr);
         size_t newLen = static_cast<size_t>(Length()) + addLen;
@@ -5849,9 +5849,9 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TerminalMenu(OwnedObject* object
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TerminalMenu
 
 // @f4 0x140bd1a00
-namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_scalar_deleting_dtor_TerminalMenu {
+namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_scalar_deleting_dtor_TerminalRunResultsCallback {
 void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(void* object);
-extern const void* const REFREventCallbacks_ConcreteEventCallbackFactory_vftable_6[];
+extern const void* const REFREventCallbacks_ConcreteEventCallbackFactory_vftable_TerminalRunResultsCallback[];
 void REFREventCallbacks_IEventCallbackFactory_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern int MemoryManager_Instance_uiinitFence;
@@ -5860,7 +5860,7 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteEventCallbackFactoryOfTerminalRunResultsCallback; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteEventCallbackFactoryOfTerminalRunResultsCallback(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = REFREventCallbacks_ConcreteEventCallbackFactory_vftable_6;
+    *static_cast<const void* const**>(object) = REFREventCallbacks_ConcreteEventCallbackFactory_vftable_TerminalRunResultsCallback;
     REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(object);
     REFREventCallbacks_IEventCallbackFactory_dtor(object);
     if (flags & 1) {
@@ -5871,7 +5871,7 @@ void* DeleteConcreteEventCallbackFactoryOfTerminalRunResultsCallback(void* objec
     }
     return object;
 }
-}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_scalar_deleting_dtor_TerminalMenu
+}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_scalar_deleting_dtor_TerminalRunResultsCallback
 
 // @f4 0x140bd1a70
 namespace ns_TESObjectREFRDef_NativeLinkFunctor_lambda_8a3e806b_scalar_deleting_dtor {
@@ -6123,7 +6123,7 @@ namespace ns_BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_Add {
 extern void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern void* BSTArrayBase_IAllocatorFunctor_vftable;
 extern unsigned int BSTArrayBase_AddUninitialized(void* pThis, void* pFunctor, unsigned int uiCapacity, unsigned int uiElementSize);
-extern void BSFixedStringCS_ctor_BSFixedString(void* pDst, void* pSrc);
+extern void BSFixedStringCS_ctor_2(void* pDst, void* pSrc);
 
 struct Elem {
     void* m_o00;
@@ -6151,7 +6151,7 @@ unsigned int BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_Add(Struct* 
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
     Elem* elem = pThis->m_o00 + idx;
     if (elem) {
-        BSFixedStringCS_ctor_BSFixedString(elem, pSrc);
+        BSFixedStringCS_ctor_2(elem, pSrc);
         elem->m_o08 = pSrc->m_o08;
         elem->m_o0c = pSrc->m_o0c;
     }
@@ -6163,7 +6163,7 @@ unsigned int BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_Add(Struct* 
 namespace ns_BSTArray_BSFixedStringCS_BSTArrayHeapAllocator_Add {
 extern "C" void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern "C" void* BSTArrayBase_IAllocatorFunctor_vftable;
-extern "C" void BSFixedStringCS_ctor_BSFixedString(void* dst, void* src);
+extern "C" void BSFixedStringCS_ctor_2(void* dst, void* src);
 
 struct Cls {
     void* data;
@@ -6183,7 +6183,7 @@ extern "C" uint32_t BSTArray_BSFixedStringCS_BSTArrayHeapAllocator_Add(Cls* self
     if (index != 0xFFFFFFFFU) {
         void* slot = reinterpret_cast<uint8_t*>(self->data) + static_cast<uint64_t>(index) * 8;
         if (slot != nullptr) {
-            BSFixedStringCS_ctor_BSFixedString(slot, item);
+            BSFixedStringCS_ctor_2(slot, item);
         }
     }
     return index;
@@ -6193,7 +6193,7 @@ extern "C" uint32_t BSTArray_BSFixedStringCS_BSTArrayHeapAllocator_Add(Cls* self
 // @f4 0x140bd1ea0
 namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Add {
 uint64_t BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Reserve();
-uint64_t BSFixedStringCS_ctor_BSFixedString(uint64_t, uint64_t);
+uint64_t BSFixedStringCS_ctor_2(uint64_t, uint64_t);
 
 uint32_t BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Add(uint64_t arg1, uint64_t arg2)
 {
@@ -6202,7 +6202,7 @@ uint32_t BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Add(uint64_t
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
         return (value2 - 1);
     }
-    BSFixedStringCS_ctor_BSFixedString(callResult1, arg2);
+    BSFixedStringCS_ctor_2(callResult1, arg2);
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
     return (value3 - 1);
 }
@@ -6320,7 +6320,7 @@ void* BSTScatterTableHeapAllocator_Allocate_TerminalMenu(ArrayAllocator*, uint32
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TerminalMenu
 
 // @f4 0x140bd2090
-namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Begin_void {
+namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Begin {
 struct Cursor {
     char* position;
     void* owner;
@@ -6361,12 +6361,12 @@ inline Cursor FilledCursor(Container* container)
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Begin_void(Container* container, Cursor* result)
+Cursor* BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
 {
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Begin_void
+}   // namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Begin
 
 // @f4 0x140bd2100
 namespace ns_HolotapeMenuItemHandler_CheckActivateOptionText {
@@ -6624,7 +6624,7 @@ void ChunkQueue::Clear(bool freePages) {
 // @f4 0x140bd2490
 namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_ClearFront {
 extern "C" void BSFixedStringCS_dtor(void* self);
-extern "C" void BSTObjectArena_RemoveHeadPage_TerminalMenu(void* self, uint8_t flag);
+extern "C" void BSTObjectArena_RemoveHeadPage_BSFixedStringCS(void* self, uint8_t flag);
 
 struct BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_ClearFront_Struct
 {
@@ -6645,19 +6645,19 @@ extern "C" void BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Clear
     uint64_t limit = self->unk08 + 0x100;
     self->unk30 += 8;
     if (self->unk30 >= limit) {
-        BSTObjectArena_RemoveHeadPage_TerminalMenu(self, flag);
+        BSTObjectArena_RemoveHeadPage_BSFixedStringCS(self, flag);
     }
     --self->unk38;
 }
 }   // namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_ClearFront
 
 // @f4 0x140bd2540
-#pragma push_macro("TerminalRunResultsCallback_140bd2540")
-namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_Create_TerminalMenu {
+#pragma push_macro("LocalTerminalRunResultsCallback")
+namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_Create_TerminalRunResultsCallback {
 // addr: 0x140bd2540
 // src: Fallout REFREventCallbacks::ConcreteEventCallbackFactory<TerminalRunResultsCallback>::Create (PC_PDB_2019 0x140bd2540)
 
-#define TerminalRunResultsCallback_140bd2540 TerminalRunResultsCallback
+#define LocalTerminalRunResultsCallback TerminalRunResultsCallback
 
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -6704,12 +6704,12 @@ public:
     IEventCallback* pPtr;
 };
 
-class TerminalRunResultsCallback_140bd2540 : public IEventCallback {
+class LocalTerminalRunResultsCallback : public IEventCallback {
 public:
-    TerminalRunResultsCallback_140bd2540() : field10(0xFFFFFFFF), field18(0) // no handle, no data
+    LocalTerminalRunResultsCallback() : field10(0xFFFFFFFF), field18(0) // no handle, no data
     {
     }
-    virtual ~TerminalRunResultsCallback_140bd2540();
+    virtual ~LocalTerminalRunResultsCallback();
 
     static void* operator new(size_t size) // from the game heap
     {
@@ -6725,12 +6725,12 @@ public:
     void* field18;
 };
 
-void REFREventCallbacks_ConcreteEventCallbackFactory_Create_TerminalMenu(void* self, BSTSmartPointer& apNewObj)
+void REFREventCallbacks_ConcreteEventCallbackFactory_Create_TerminalRunResultsCallback(void* self, BSTSmartPointer& apNewObj)
 {
-    apNewObj = new TerminalRunResultsCallback_140bd2540();
+    apNewObj = new LocalTerminalRunResultsCallback();
 }
-}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_Create_TerminalMenu
-#pragma pop_macro("TerminalRunResultsCallback_140bd2540")
+}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_Create_TerminalRunResultsCallback
+#pragma pop_macro("LocalTerminalRunResultsCallback")
 
 // @f4 0x140bd26f0
 namespace ns_TerminalMenuUtils_CurrentlyAtTopLevel {
@@ -6809,7 +6809,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_TerminalMenu(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_uint_BSTScatterTableDefaultKVStorage(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6956,14 +6956,14 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_TerminalMenu_2(TableEntry* ta
 }   // namespace ns_BSTScatterTableKernel_GetAt_TerminalMenu_2
 
 // @f4 0x140bd29d0
-namespace ns_BSTScatterTableBase_GetAtImpl_void_u_int {
+namespace ns_BSTScatterTableBase_GetAtImpl_TerminalMenu {
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-bool BSTScatterTableBase_GetAtImpl_void_u_int(uint8_t* self, const uint64_t* keyPtr, uint32_t* outVal) {
+bool BSTScatterTableBase_GetAtImpl_TerminalMenu(uint8_t* self, const uint64_t* keyPtr, uint32_t* outVal) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *keyPtr, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *keyPtr, 0);
     uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
     uint8_t* found = nullptr;
     if (table != nullptr) {
@@ -6986,19 +6986,19 @@ bool BSTScatterTableBase_GetAtImpl_void_u_int(uint8_t* self, const uint64_t* key
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_void_u_int
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_TerminalMenu
 
 // @f4 0x140bd2a80
-namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_TerminalMenu {
+namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_TerminalRunResultsCallback {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_TerminalMenu(UnkObject* self) {
+void* REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_TerminalRunResultsCallback(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_TerminalMenu
+}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_TerminalRunResultsCallback
 
 // @f4 0x140bd2a90
 namespace ns_Scaleform_GFx_Value_GetDisplayInfo {
@@ -7097,7 +7097,7 @@ VoidUintEntry* VoidUintEntryKernel::GetNewEntry(VoidUintEntry* entries)
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TerminalMenu
 
 // @f4 0x140bd2b40
-namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_TerminalMenu {
+namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_TerminalRunResultsCallback {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -7113,10 +7113,10 @@ struct UnkObject {
     void* unk58;
 };
 
-void* REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_TerminalMenu(UnkObject* self) {
+void* REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_TerminalRunResultsCallback(UnkObject* self) {
     return self->unk58;
 }
-}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_TerminalMenu
+}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_TerminalRunResultsCallback
 
 // @f4 0x140bd2b50
 namespace ns_HackingGame_GetNumCharsPerColumn {
@@ -7151,17 +7151,17 @@ uint32_t HackingGame_GetPositionDirty()
 }   // namespace ns_HackingGame_GetPositionDirty
 
 // @f4 0x140bd2b80
-namespace ns_BSTSmartPointer_GetPtr_TerminalMenu {
+namespace ns_BSTSmartPointer_GetPtr_REFREventCallbacks {
 // Stand-in for the object whose first pointer field at 0x00 is read.
 struct UnkObject {
     void* unk00;
 };
 
-void* BSTSmartPointer_GetPtr_TerminalMenu(UnkObject* self)
+void* BSTSmartPointer_GetPtr_REFREventCallbacks(UnkObject* self)
 {
     return self->unk00;
 }
-}   // namespace ns_BSTSmartPointer_GetPtr_TerminalMenu
+}   // namespace ns_BSTSmartPointer_GetPtr_REFREventCallbacks
 
 // @f4 0x140bd2b90
 namespace ns_HackingGame_GetReplenishUsed {
@@ -7211,12 +7211,12 @@ const void* BGSProcedureRangeExecState::TerminalRunResultsCallback_GetType() con
 
 // @f4 0x140bd2bc0
 namespace ns_BSTScatterTableDefaultHashPolicy_void_Hash_TerminalMenu {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 uint32_t BSTScatterTableDefaultHashPolicy_void_Hash_TerminalMenu(void* unused, const uint64_t* value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
     return hash;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_void_Hash_TerminalMenu
@@ -7235,12 +7235,12 @@ void TerminalRunResultsCallback_Load(char* arg0)
 }   // namespace ns_TerminalRunResultsCallback_Load
 
 // @f4 0x140bd2d10
-namespace ns_BSTScatterTableKernel_NoOpFunctor_void_u_int {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_TerminalMenu {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_void_u_int()
+void BSTScatterTableKernel_NoOpFunctor_TerminalMenu()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_void_u_int
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TerminalMenu
 
 // @f4 0x140bd2d20
 namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_PageEnd {
@@ -7494,20 +7494,20 @@ uint32_t BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_QSize(UnkObj
 
 // @f4 0x140bd2e90
 namespace ns_BSStringT_char_21_FixedLengthMemoryManagementPol_QString {
-extern char string_2[];
+extern char str_empty[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* BSStringT_char_21_FixedLengthMemoryManagementPol_QString(char* arg0)
 {
     char* value1 = *reinterpret_cast<char**>((arg0 + 0x18));
-    char* value2 = value1 != 0 ? value1 : string_2;
+    char* value2 = value1 != 0 ? value1 : str_empty;
     return value2;
 }
 }   // namespace ns_BSStringT_char_21_FixedLengthMemoryManagementPol_QString
 
 // @f4 0x140bd2eb0
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_TerminalMenu {
-extern char BSTScatterTableKernel_deadbeef_188;
+extern char BSTScatterTableKernel_deadbeef_4;
 
 class BGSProcedureRangeExecState
 {
@@ -7517,7 +7517,7 @@ public:
 
 const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_TerminalMenu() const
 {
-    return &BSTScatterTableKernel_deadbeef_188;
+    return &BSTScatterTableKernel_deadbeef_4;
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TerminalMenu
 
@@ -7607,7 +7607,7 @@ extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uin
 // src: reasoned
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 // src: reasoned
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -7685,7 +7685,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_TerminalMenu() {
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
+                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
                 BSTScatterTableKernel_SetAt_TerminalMenu_2(this, entries, hash, entry);
             }
             ++entry;

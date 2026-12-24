@@ -98,13 +98,13 @@ void* hkbAttachmentSetup_dtor(Object* apArg1)
 }   // namespace ns_hkbAttachmentSetup_dtor
 
 // @f4 0x141ddfc10
-namespace ns_hkbAttachmentSetup_operator_new_u_int64_void {
+namespace ns_hkbAttachmentSetup_operator_new_hkbAttachmentSetupReflection {
 // src: PC_PDB_2019 0x141ddfc10  static void* hkbAttachmentSetup::operator new(unsigned __int64, void* p)
-void* hkbAttachmentSetup_operator_new_u_int64_void(unsigned __int64 size, void* p)
+void* hkbAttachmentSetup_operator_new_hkbAttachmentSetupReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbAttachmentSetup_operator_new_u_int64_void
+}   // namespace ns_hkbAttachmentSetup_operator_new_hkbAttachmentSetupReflection
 
 // @f4 0x141ddfc20
 namespace ns_hkbAttachmentSetup_operator_delete {

@@ -62,22 +62,22 @@ struct FixedStringBuffer
 };
 
 // src: reasoned name for the common inline and heap storage.
-struct DynFixedString_1426715f0;
-void bnet_impl_detail_FixedString_Append_52(DynFixedString_1426715f0* string, const char* text, size_t length);
+struct DynFixedString;
+void bnet_impl_detail_FixedString_Append_200_uint64(DynFixedString* string, const char* text, size_t length);
 
-struct DynFixedString_1426715f0
+struct DynFixedString
 {
     FixedStringBuffer dynamicBuffer;
     size_t length;
     char buffer[200];
 
-    DynFixedString_1426715f0(const DynFixedString_1426715f0& other) : length(0)
+    DynFixedString(const DynFixedString& other) : length(0)
     {
         buffer[0] = '\0';
         dynamicBuffer.Clear();
-        bnet_impl_detail_FixedString_Append_52(this, other.Data(), other.length);
+        bnet_impl_detail_FixedString_Append_200_uint64(this, other.Data(), other.length);
     }
-    ~DynFixedString_1426715f0();
+    ~DynFixedString();
 
     const char* Data() const
     {
@@ -88,13 +88,13 @@ struct DynFixedString_1426715f0
     }
 };
 
-struct DynFixedString_142691140
+struct LocalDynFixedString
 {
     FixedStringBuffer dynamicBuffer;
     size_t length;
     char buffer[1000];
 
-    DynFixedString_142691140(const DynFixedString_142691140& other) : length(0)
+    LocalDynFixedString(const LocalDynFixedString& other) : length(0)
     {
         buffer[0] = '\0';
         dynamicBuffer.Clear();
@@ -105,7 +105,7 @@ struct DynFixedString_142691140
         else
             Append(other.buffer, count);
     }
-    ~DynFixedString_142691140();
+    ~LocalDynFixedString();
     // src: reasoned name for appending a range of characters.
     void Append(const char* text, size_t count);
 };
@@ -118,8 +118,8 @@ namespace VCCS
 struct AssociatedMedia
 {
     int id;
-    DynFixedString_1426715f0 tag;
-    DynFixedString_142691140 url;
+    DynFixedString tag;
+    LocalDynFixedString url;
 
     AssociatedMedia(AssociatedMedia& other);
 };
@@ -158,8 +158,8 @@ struct AssociatedMedia
     FixedString<1000> m_url;
 };
 
-extern "C" void bnet_impl_detail_FixedString_Append_52(FixedString<200>* aString, const char* aData, unsigned __int64 aLength);
-extern "C" void bnet_impl_detail_FixedString_Append_68(FixedString<1000>* aString, const char* aData, unsigned __int64 aLength);
+extern "C" void bnet_impl_detail_FixedString_Append_200_uint64(FixedString<200>* aString, const char* aData, unsigned __int64 aLength);
+extern "C" void bnet_impl_detail_FixedString_Append_1000_0(FixedString<1000>* aString, const char* aData, unsigned __int64 aLength);
 
 template <int N, void (*Append)(FixedString<N>*, const char*, unsigned __int64)>
 __forceinline void AssignString(FixedString<N>& aDst, const FixedString<N>& aSrc)
@@ -188,8 +188,8 @@ __forceinline void AssignStringWithLength(FixedString<N>& aDst, const FixedStrin
 AssociatedMedia* bnet_VCCS_AssociatedMedia_operator_assign(AssociatedMedia* aThis, const AssociatedMedia* aOther)
 {
     aThis->m_id = aOther->m_id;
-    AssignString<200, bnet_impl_detail_FixedString_Append_52>(aThis->m_tag, aOther->m_tag);
-    AssignStringWithLength<1000, bnet_impl_detail_FixedString_Append_68>(aThis->m_url, aOther->m_url);
+    AssignString<200, bnet_impl_detail_FixedString_Append_200_uint64>(aThis->m_tag, aOther->m_tag);
+    AssignStringWithLength<1000, bnet_impl_detail_FixedString_Append_1000_0>(aThis->m_url, aOther->m_url);
     return aThis;
 }
 }   // namespace ns_bnet_VCCS_AssociatedMedia_operator_assign

@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 
 // @f4 0x140796c60
-namespace ns_PathingRequestLOS_ctor_void {
+namespace ns_PathingRequestLOS_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apAllocator);
 void BSTArrayBase_ctor(BSTArrayBase* apBase);
 
@@ -57,4 +57,4 @@ public:
 PathingRequestLOS::PathingRequestLOS() : fIgnoreLocationRadius(500.0f), fSearchCenterRadius(0.0f)
 {
 }
-}   // namespace ns_PathingRequestLOS_ctor_void
+}   // namespace ns_PathingRequestLOS_ctor

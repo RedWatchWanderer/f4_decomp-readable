@@ -1,10 +1,11 @@
 // Functions of game/script/eventhandlers/BGSGameScriptBroadcastEventMgr in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSSpinLock.h"
 #include <new>
 #include "BSIntrusiveRefCounted.h"
-#include "BSSpinLock.h"
 #include <atomic>
 #include <stdint.h>
 
@@ -147,6 +148,145 @@ bool WriteAndRelease(ThreadRefObject* self, void* arg, Stream* stream)
 }
 }   // namespace ns_GameScript_Internal_BroadcastEventManager_SaveGame
 
+// @f4 0x1412e9030
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+class BSFixedString
+{
+public:
+    BSFixedString();
+    ~BSFixedString();
+
+    uint32_t QLength() const;
+
+    void* pData;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    const T* begin() const { const T* p = 0; if (size) p = (const T*)QBuffer(); return p; }
+    const T* end() const { if (!size) return 0; return (const T*)QBuffer() + size; }
+};
+
+struct BSTSmartPointerIntrusiveRefCount;
+
+template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer
+{
+public:
+    T* operator->() const { return pObject; }
+    T& operator*() const { return *pObject; }
+
+    T* pObject;
+};
+
+namespace BSScript
+{
+    class Object
+    {
+    public:
+        uint64_t GetHandle() const;
+    };
+
+    bool IsTypeOrParentType(const BSFixedString& arTypeName, const Object& arObject);
+
+    // an error message built only when it is shown
+    class ICachedErrorMessage
+    {
+    public:
+        ICachedErrorMessage();
+        virtual ~ICachedErrorMessage();
+        virtual void GetErrorMsg(BSFixedString& arMessage) const = 0;
+    };
+
+    class ErrorLogger
+    {
+    public:
+        enum Severity
+        {
+            kInfo = 0,
+            kWarning = 1,
+            kError = 2,
+            kFatal = 3
+        };
+
+        void PostError(const ICachedErrorMessage& arMessage, Severity aeSeverity) { PostCachedError(arMessage, aeSeverity); }
+
+    private:
+        void PostCachedError(const ICachedErrorMessage& arMessage, Severity aeSeverity);
+    };
+}
+
+// vftable of the CachedErrorMessageImpl holding the dump lambda
+extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_vftable[];
+
+// the dump lambda: captures the registered object and the line's texts
+struct DumpEventLambda
+{
+    DumpEventLambda(const BSTSmartPointer<BSScript::Object>& arspObject, const char* apLinePrefix, const char* apEventName) : rspObject(arspObject), pLinePrefix(apLinePrefix), pEventName(apEventName) {}
+
+    const BSTSmartPointer<BSScript::Object>& rspObject;
+    const char* pLinePrefix;
+    const char* pEventName;
+};
+
+namespace BSScript
+{
+    namespace Internal
+    {
+        // the ICachedErrorMessage whose vftable is set by hand
+        class __declspec(novtable) CachedErrorMessageBase : public ICachedErrorMessage
+        {
+        protected:
+            explicit CachedErrorMessageBase(const void* const* apVftable) { *(const void* const**)this = apVftable; }
+        };
+
+        // CachedErrorMessageImpl<lambda>: builds the message with the lambda
+        class __declspec(novtable) DumpEventMessage : public CachedErrorMessageBase
+        {
+        public:
+            explicit DumpEventMessage(const DumpEventLambda& arFunctor) : CachedErrorMessageBase(BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_vftable), rFunctor(arFunctor) {}
+
+            virtual void GetErrorMsg(BSFixedString& arMessage) const;
+
+            const DumpEventLambda& rFunctor;    // +0x08
+            BSFixedString sMessage;             // +0x10
+        };
+    }
+}
+
+namespace GameScript
+{
+    namespace Internal
+    {
+        class BroadcastEventManager
+        {
+        public:
+            void DumpEventInformationToLog(const char* apLinePrefix, const char* apEventName, uint64_t aObject, const BSFixedString& aScriptName, BSScript::ErrorLogger& arLogger) const throw();
+
+            mutable BSSpinLock EventLock;                                                                    // +0x00
+            BSTArray<BSTSmartPointer<BSScript::Object>, BSTArrayHeapAllocator> WantsEvents;                  // +0x08
+        };
+    }
+}
+
+// src: PC_PDB_2019 0x1412e9030
+void GameScript::Internal::BroadcastEventManager::DumpEventInformationToLog(const char* apLinePrefix, const char* apEventName, uint64_t aObject, const BSFixedString& aScriptName, BSScript::ErrorLogger& arLogger) const throw()
+{
+    BSAutoLock<BSSpinLock> kLock(EventLock);
+    for (const BSTSmartPointer<BSScript::Object>& spObject : WantsEvents)
+    {
+        if (spObject.pObject && spObject->GetHandle() == aObject && (aScriptName.QLength() == 0 || BSScript::IsTypeOrParentType(aScriptName, *spObject)))
+            arLogger.PostError(BSScript::Internal::DumpEventMessage(DumpEventLambda(spObject, apLinePrefix, apEventName)), BSScript::ErrorLogger::kInfo);
+    }
+}
+}   // namespace ns_GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+
 // @f4 0x1412e91b0
 namespace ns_GameScript_Internal_BroadcastEventManager_RegisterImpl {
 // The engine's dynamic array (only what this unit uses).
@@ -232,7 +372,7 @@ struct ObjectArray
     }
 };
 
-void BSTArray_RemoveFast_BGSGameScriptBroadcastEventMgr(ObjectArray* apArray, uint32_t auiIndex, uint32_t auiCount);
+void BSTArray_RemoveFast_BSScript_Object(ObjectArray* apArray, uint32_t auiIndex, uint32_t auiCount);
 
 namespace GameScript { namespace Internal {
 class BroadcastEventManager
@@ -249,13 +389,13 @@ void BroadcastEventManager::UnregisterImpl(const ObjectSmartPtr& apObject)
 {
     uint32_t uiIndex = kObjects.Find(apObject);
     if (uiIndex != 0xFFFFFFFF)
-        BSTArray_RemoveFast_BGSGameScriptBroadcastEventMgr(&kObjects, uiIndex, 1);
+        BSTArray_RemoveFast_BSScript_Object(&kObjects, uiIndex, 1);
 }
 }}
 }   // namespace ns_GameScript_Internal_BroadcastEventManager_UnregisterImpl
 
 // @f4 0x1412e9290
-namespace ns_lambda_54439b4d_operator_call {
+namespace ns_BGSGameScriptBroadcastEventMgr_lambda_54439b4d_operator_call {
 extern "C" int BSStorage_PrepareStreamBuffer(void* self, int a);
 
 struct Cls {
@@ -270,7 +410,7 @@ struct Sub {
     uint8_t unk18;
 };
 
-extern "C" bool lambda_54439b4d_operator_call(Cls* self, void** value)
+extern "C" bool BGSGameScriptBroadcastEventMgr_lambda_54439b4d_operator_call(Cls* self, void** value)
 {
     void* rdx = *value;
     void** vtbl = *reinterpret_cast<void***>(self->unk10);
@@ -297,14 +437,14 @@ extern "C" bool lambda_54439b4d_operator_call(Cls* self, void** value)
     uint8_t* rcx2 = self->unk00;
     return *rcx2 != 0;
 }
-}   // namespace ns_lambda_54439b4d_operator_call
+}   // namespace ns_BGSGameScriptBroadcastEventMgr_lambda_54439b4d_operator_call
 
 // @f4 0x1412e9340
-namespace ns_lambda_b9860220_operator_call {
+namespace ns_BGSGameScriptBroadcastEventMgr_lambda_b9860220_operator_call {
 int BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(uint8_t *, char *, uint64_t, uint64_t, ...);
 uint8_t * BSFixedString_operator_shl(uint8_t *, char *);
 
-void lambda_b9860220_operator_call(uint64_t *a1,uint8_t *a2)
+void BGSGameScriptBroadcastEventMgr_lambda_b9860220_operator_call(uint64_t *a1,uint8_t *a2)
 {
     char *v1;
     struct { uint8_t f0[1024]; char *f1; uint32_t f2; } m_s418;
@@ -319,36 +459,36 @@ void lambda_b9860220_operator_call(uint64_t *a1,uint8_t *a2)
     BSFixedString_operator_shl(a2,v1);
     return;
 }
-}   // namespace ns_lambda_b9860220_operator_call
+}   // namespace ns_BGSGameScriptBroadcastEventMgr_lambda_b9860220_operator_call
 
 // @f4 0x1412e93d0
-namespace ns_lambda_0f4e478a_operator_call {
-extern __declspec(thread) uint32_t etMemContextS_2;
+namespace ns_BGSGameScriptBroadcastEventMgr_lambda_0f4e478a_operator_call {
+extern __declspec(thread) uint32_t etMemContextS;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t lambda_0f4e478a_operator_call(char* arg0, char* arg1)
+uint32_t BGSGameScriptBroadcastEventMgr_lambda_0f4e478a_operator_call(char* arg0, char* arg1)
 {
-    uint32_t value1 = etMemContextS_2;
-    etMemContextS_2 = 0x12;
+    uint32_t value1 = etMemContextS;
+    etMemContextS = 0x12;
     char* value2 = *reinterpret_cast<char**>(arg0);
     char* value3 = *reinterpret_cast<char**>((arg0 + 0x18));
     char* value4 = *reinterpret_cast<char**>(value2);
     char* value5 = *reinterpret_cast<char**>((arg0 + 0x10));
     char* value6 = *reinterpret_cast<char**>((arg0 + 0x8));
     (*reinterpret_cast<void (***)(char*, char*, char*, char*, char*)>(value2))[45](value2, arg1, value6, value5, value3);
-    etMemContextS_2 = value1;
+    etMemContextS = value1;
     return 1;
 }
-}   // namespace ns_lambda_0f4e478a_operator_call
+}   // namespace ns_BGSGameScriptBroadcastEventMgr_lambda_0f4e478a_operator_call
 
 // @f4 0x1412e9470
-namespace ns_lambda_e39e3f7f_operator_call {
+namespace ns_BGSGameScriptBroadcastEventMgr_lambda_e39e3f7f_operator_call {
 extern "C" void* BSScript_Object_GetHandle(void* object);
 extern "C" int32_t BSFixedString_QLength(void* object);
 extern "C" bool BSScript_IsTypeOrParentType(void* object, void* value);
 extern "C" void BSScript_ICachedErrorMessage_ctor(void* builder);
-extern "C" void BSFixedString_ctor_void(void* message);
-extern "C" void BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(void* target, void* builder, bool flag);
+extern "C" void BSFixedString_ctor(void* message);
+extern "C" void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(void* target, void* builder, bool flag);
 extern "C" void BSFixedString_dtor(void* message);
 extern "C" void BSScript_ICachedErrorMessage_dtor(void* builder);
 
@@ -388,7 +528,7 @@ struct ErrorBuilder
 };
 
 // src: reasoned name — reports the error if the object check fails.
-int32_t lambda_e39e3f7f_operator_call(ErrorObject* self, ErrorArgument* argument)
+int32_t BGSGameScriptBroadcastEventMgr_lambda_e39e3f7f_operator_call(ErrorObject* self, ErrorArgument* argument)
 {
     if (!argument->m_pField00)
         return 1;
@@ -412,17 +552,17 @@ int32_t lambda_e39e3f7f_operator_call(ErrorObject* self, ErrorArgument* argument
     builder.m_pVtable = BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_vftable;
     builder.m_pCapture = &builder.m_kCapture;
 
-    BSFixedString_ctor_void(&builder.m_kMessage);
-    BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(target, &builder, false);
+    BSFixedString_ctor(&builder.m_kMessage);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(target, &builder, false);
 
     BSFixedString_dtor(&builder.m_kMessage);
     BSScript_ICachedErrorMessage_dtor(&builder);
     return 1;
 }
-}   // namespace ns_lambda_e39e3f7f_operator_call
+}   // namespace ns_BGSGameScriptBroadcastEventMgr_lambda_e39e3f7f_operator_call
 
 // @f4 0x1412e9560
-namespace ns_lambda_c45d90f3_operator_call {
+namespace ns_BGSGameScriptBroadcastEventMgr_lambda_c45d90f3_operator_call {
 // src: modding community (shared symbol map)
 class BSFixedString
 {
@@ -451,12 +591,12 @@ struct Text
     int length;
 };
 
-extern const char string_2[];
+extern const char str_empty[];
 
 void BSScript_Object_CastToString(void* a, char* buf, uint32_t size, uint32_t flags);
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(Text* out, const char* fmt, const char* a, const char* b, const char* c);
 
-void lambda_c45d90f3_operator_call(Event* ev, BSFixedString* out)
+void BGSGameScriptBroadcastEventMgr_lambda_c45d90f3_operator_call(Event* ev, BSFixedString* out)
 {
     char name[0x400];
     BSScript_Object_CastToString(*(void**)ev->source, name, 0x400, 0);
@@ -464,9 +604,9 @@ void lambda_c45d90f3_operator_call(Event* ev, BSFixedString* out)
     text.result = 0;
     text.length = 0;
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&text, "%s%s is registered for %s events", ev->name, name, ev->type);
-    *out = text.result ? text.result : string_2;
+    *out = text.result ? text.result : str_empty;
 }
-}   // namespace ns_lambda_c45d90f3_operator_call
+}   // namespace ns_BGSGameScriptBroadcastEventMgr_lambda_c45d90f3_operator_call
 
 // @f4 0x1412e9610
 namespace ns_BSTArray_ConstructItems_BGSGameScriptBroadcastEventMgr {
@@ -508,13 +648,13 @@ template void BSTArray<ObjectPtr, BSTArrayHeapAllocator>::ConstructItems<const O
 }   // namespace ns_BSTArray_ConstructItems_BGSGameScriptBroadcastEventMgr
 
 // @f4 0x1412e9670
-namespace ns_Find_BGSGameScriptBroadcastEventMgr {
+namespace ns_Find_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_BGSGameScriptBroadcastEventMgr(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -523,17 +663,17 @@ int32_t Find_BGSGameScriptBroadcastEventMgr(BSTPointerArray* array, void* const*
     }
     return index;
 }
-}   // namespace ns_Find_BGSGameScriptBroadcastEventMgr
+}   // namespace ns_Find_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor
 
 // @f4 0x1412e96c0
-namespace ns_Find_BGSGameScriptBroadcastEventMgr_2 {
+namespace ns_Find_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_BSTArray {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BGSGameScriptBroadcastEventMgr_2(PointerArray* array, void* const& item)
+int32_t Find_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_BSTArray(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -543,7 +683,7 @@ int32_t Find_BGSGameScriptBroadcastEventMgr_2(PointerArray* array, void* const& 
     }
     return index;
 }
-}   // namespace ns_Find_BGSGameScriptBroadcastEventMgr_2
+}   // namespace ns_Find_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_BSTArray
 
 // @f4 0x1412e97d0
 namespace ns_BSTArray_ForEach_lambda_54439b4d {
@@ -763,14 +903,14 @@ struct ElementList {
     void** end() const { return base.size == 0 ? 0 : static_cast<void**>(allocator.data) + base.size; }
 };
 
-int lambda_e39e3f7f_operator_call(void* context, void** element);
+int BGSGameScriptBroadcastEventMgr_lambda_e39e3f7f_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
 int BSTArray_ForEach_lambda_e39e3f7f(ElementList* list, void* context)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = lambda_e39e3f7f_operator_call(context, &element);
+        result = BGSGameScriptBroadcastEventMgr_lambda_e39e3f7f_operator_call(context, &element);
         if (result != 1)
             break;
     }
@@ -784,9 +924,9 @@ extern char BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_vftable;
 
 void BSScript_ICachedErrorMessage_ctor(void* object);
 void BSScript_ICachedErrorMessage_dtor(void* object);
-void BSFixedString_ctor_void(void* object);
+void BSFixedString_ctor(void* object);
 void BSFixedString_dtor(void* object);
-void BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(void* logger, void* message, uint32_t severity);
+void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(void* logger, void* message, uint32_t severity);
 
 struct CachedErrorMessageImpl {
     void* vtable;
@@ -800,8 +940,8 @@ void BSScript_ErrorLogger_PostError_lambda_c45d90f3(void* logger, void* lambda, 
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_vftable;
     message.lambda = lambda;
-    BSFixedString_ctor_void(&message.cachedMessage);
-    BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(logger, &message, severity);
+    BSFixedString_ctor(&message.cachedMessage);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &message, severity);
     BSFixedString_dtor(&message.cachedMessage);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -886,7 +1026,7 @@ public:
 
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_b9860220_vftable;
 void BSScript_ICachedErrorMessage_ctor(MessageObject* object);
-void BSFixedString_ctor_void(StringHandle* handle);
+void BSFixedString_ctor(StringHandle* handle);
 void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
@@ -897,7 +1037,7 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_b9860220(Target* target, 
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_b9860220_vftable;
     message.text = text;
-    BSFixedString_ctor_void(&message.name);
+    BSFixedString_ctor(&message.name);
     target->Report(&message, flags);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
@@ -905,27 +1045,27 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_b9860220(Target* target, 
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_b9860220
 
 // @f4 0x1412e9aa0
-namespace ns_BSTArray_ctor_BGSGameScriptBroadcastEventMgr {
+namespace ns_BSTArray_ctor_BSScript_Object {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
 }
 
-// BSTArray_ctor_BGSGameScriptBroadcastEventMgr: construct the array allocator and base, then return it.
-void* BSTArray_ctor_BGSGameScriptBroadcastEventMgr(void* array)
+// BSTArray_ctor_BSScript_Object: construct the array allocator and base, then return it.
+void* BSTArray_ctor_BSScript_Object(void* array)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ctor_BGSGameScriptBroadcastEventMgr
+}   // namespace ns_BSTArray_ctor_BSScript_Object
 
 // @f4 0x1412e9af0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b9860220_ctor {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_b9860220_vftable;
 
 void BSScript_ICachedErrorMessage_ctor(void* object);
-void BSFixedString_ctor_void(void* object);
+void BSFixedString_ctor(void* object);
 
 struct CachedErrorMessageImpl {
     void* vtable;
@@ -938,7 +1078,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_b9860220_ctor(CachedErrorM
     BSScript_ICachedErrorMessage_ctor(object);
     object->lambda = lambda;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_b9860220_vftable;
-    BSFixedString_ctor_void(&object->cachedMessage);
+    BSFixedString_ctor(&object->cachedMessage);
     return object;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b9860220_ctor
@@ -948,7 +1088,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_ctor {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_vftable;
 
 void BSScript_ICachedErrorMessage_ctor(void* object);
-void BSFixedString_ctor_void(void* object);
+void BSFixedString_ctor(void* object);
 
 struct CachedErrorMessageImpl {
     void* vtable;
@@ -961,7 +1101,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_ctor(CachedErrorM
     BSScript_ICachedErrorMessage_ctor(object);
     object->lambda = lambda;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_vftable;
-    BSFixedString_ctor_void(&object->cachedMessage);
+    BSFixedString_ctor(&object->cachedMessage);
     return object;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_ctor
@@ -987,18 +1127,18 @@ char* BSScript_AutoMultiDispatchCallback_ctor(char* arg0, char* arg1)
 }   // namespace ns_BSScript_AutoMultiDispatchCallback_ctor
 
 // @f4 0x1412e9bb0
-namespace ns_BSTArray_dtor_BGSGameScriptBroadcastEventMgr {
-void BSTArray_Clear_BGSGameScriptBroadcastEventMgr(void*, unsigned char);
+namespace ns_BSTArray_dtor_BSScript_Object {
+void BSTArray_Clear_BSScript_Object(void*, unsigned char);
 void BSTArrayBase_dtor(unsigned char*);
 void BSTArrayHeapAllocator_dtor(void*);
 
-void BSTArray_dtor_BGSGameScriptBroadcastEventMgr(void* apArg1)
+void BSTArray_dtor_BSScript_Object(void* apArg1)
 {
-    BSTArray_Clear_BGSGameScriptBroadcastEventMgr(apArg1, 1);
+    BSTArray_Clear_BSScript_Object(apArg1, 1);
     BSTArrayBase_dtor(reinterpret_cast<unsigned char*>(apArg1) + 0x10);
     BSTArrayHeapAllocator_dtor(apArg1);
 }
-}   // namespace ns_BSTArray_dtor_BGSGameScriptBroadcastEventMgr
+}   // namespace ns_BSTArray_dtor_BSScript_Object
 
 // @f4 0x1412e9bf0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b9860220_dtor {
@@ -1073,7 +1213,7 @@ void BSScript_AutoMultiDispatchCallback_dtor(char* arg0)
 }   // namespace ns_BSScript_AutoMultiDispatchCallback_dtor
 
 // @f4 0x1412e9d00
-namespace ns_BSTSmartPointer_scalar_deleting_dtor_BGSGameScriptBroadcastEventMgr {
+namespace ns_BSTSmartPointer_scalar_deleting_dtor_Object {
 extern "C" int BSScript_Object_DecRef(void* self);
 extern "C" void BSScript_Object_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -1085,7 +1225,7 @@ struct Cls {
     void* ptr;
 };
 
-extern "C" Cls* BSTSmartPointer_scalar_deleting_dtor_BGSGameScriptBroadcastEventMgr(Cls* self, uint32_t flags)
+extern "C" Cls* BSTSmartPointer_scalar_deleting_dtor_Object(Cls* self, uint32_t flags)
 {
     void* p = self->ptr;
     if (p != nullptr) {
@@ -1105,10 +1245,10 @@ extern "C" Cls* BSTSmartPointer_scalar_deleting_dtor_BGSGameScriptBroadcastEvent
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_scalar_deleting_dtor_BGSGameScriptBroadcastEventMgr
+}   // namespace ns_BSTSmartPointer_scalar_deleting_dtor_Object
 
 // @f4 0x1412e9db0
-namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_BGSGameScriptBroadcastEventMgr {
+namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_b9860220 {
 extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
 
@@ -1116,19 +1256,19 @@ void MemoryManager_UpdateInitState(void* manager, int* initState);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
-struct CachedErrorMessageImpl1412e9db0 {
+struct LocalCachedErrorMessageImpl {
     const void* const* vtable;
     void* capture;
     void* message;
 
-    CachedErrorMessageImpl1412e9db0* ScalarDeletingDestructor(uint32_t flags);
+    LocalCachedErrorMessageImpl* ScalarDeletingDestructor(uint32_t flags);
 };
 
 void BSFixedString_dtor(void** str);                            // BSFixedString destructor
-void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageImpl1412e9db0* error); // ErrorMessage base destructor
+void BSScript_ICachedErrorMessage_dtor(LocalCachedErrorMessageImpl* error); // ErrorMessage base destructor
 
 // src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda>, virtual slot 0 (scalar deleting destructor)
-CachedErrorMessageImpl1412e9db0* CachedErrorMessageImpl1412e9db0::ScalarDeletingDestructor(uint32_t flags)
+LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestructor(uint32_t flags)
 {
     BSFixedString_dtor(&message);
     BSScript_ICachedErrorMessage_dtor(this);
@@ -1140,10 +1280,10 @@ CachedErrorMessageImpl1412e9db0* CachedErrorMessageImpl1412e9db0::ScalarDeleting
     }
     return this;
 }
-}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_BGSGameScriptBroadcastEventMgr
+}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_b9860220
 
 // @f4 0x1412e9e20
-namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_BGSGameScriptBroadcastEventMgr_2 {
+namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_c45d90f3 {
 extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
 
@@ -1151,19 +1291,19 @@ void MemoryManager_UpdateInitState(void* manager, int* initState);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
-struct CachedErrorMessageImpl1412e9e20 {
+struct LocalCachedErrorMessageImpl {
     const void* const* vtable;
     void* capture;
     void* message;
 
-    CachedErrorMessageImpl1412e9e20* ScalarDeletingDestructor(uint32_t flags);
+    LocalCachedErrorMessageImpl* ScalarDeletingDestructor(uint32_t flags);
 };
 
 void BSFixedString_dtor(void** str);                            // BSFixedString destructor
-void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageImpl1412e9e20* error); // ErrorMessage base destructor
+void BSScript_ICachedErrorMessage_dtor(LocalCachedErrorMessageImpl* error); // ErrorMessage base destructor
 
 // src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda>, virtual slot 0 (scalar deleting destructor)
-CachedErrorMessageImpl1412e9e20* CachedErrorMessageImpl1412e9e20::ScalarDeletingDestructor(uint32_t flags)
+LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestructor(uint32_t flags)
 {
     BSFixedString_dtor(&message);
     BSScript_ICachedErrorMessage_dtor(this);
@@ -1175,7 +1315,7 @@ CachedErrorMessageImpl1412e9e20* CachedErrorMessageImpl1412e9e20::ScalarDeleting
     }
     return this;
 }
-}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_BGSGameScriptBroadcastEventMgr_2
+}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_c45d90f3
 
 // @f4 0x1412e9e90
 namespace ns_BSTArray_Add_BGSGameScriptBroadcastEventMgr {
@@ -1216,7 +1356,7 @@ uint32_t BSTArray_Add_BGSGameScriptBroadcastEventMgr(PtrArray* self, const RefPt
 }   // namespace ns_BSTArray_Add_BGSGameScriptBroadcastEventMgr
 
 // @f4 0x1412e9f10
-namespace ns_BSTArray_AddUninitialized_BGSGameScriptBroadcastEventMgr {
+namespace ns_BSTArray_AddUninitialized_BSScript_Object {
 struct BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount>
 
 // BSTArray<BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>
@@ -1231,10 +1371,10 @@ uint32_t BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountArray::Ad
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount>) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BGSGameScriptBroadcastEventMgr
+}   // namespace ns_BSTArray_AddUninitialized_BSScript_Object
 
 // @f4 0x1412e9f50
-namespace ns_BSTArray_Clear_BGSGameScriptBroadcastEventMgr {
+namespace ns_BSTArray_Clear_BSScript_Object {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
@@ -1243,7 +1383,7 @@ extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
 extern void BSScript_Object_dtor(uint64_t);
 extern uint64_t BSScript_Object_DecRef(uint64_t);
 
-void BSTArray_Clear_BGSGameScriptBroadcastEventMgr(int64_t *argument1,char argument2)
+void BSTArray_Clear_BSScript_Object(int64_t *argument1,char argument2)
 {
   int64_t value1;
   int value2;
@@ -1274,10 +1414,10 @@ void BSTArray_Clear_BGSGameScriptBroadcastEventMgr(int64_t *argument1,char argum
   }
   return;
 }
-}   // namespace ns_BSTArray_Clear_BGSGameScriptBroadcastEventMgr
+}   // namespace ns_BSTArray_Clear_BSScript_Object
 
 // @f4 0x1412ea010
-namespace ns_BSTArray_DestructItems_BGSGameScriptBroadcastEventMgr {
+namespace ns_BSTArray_DestructItems_BSScript_Object {
 class MemoryManager {
 public:
     void UpdateInitState(unsigned*);
@@ -1331,7 +1471,7 @@ void BSTArray<ObjectPtr, BSTArrayHeapAllocator>::DestructItems(
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         next->~ObjectPtr();
 }
-}   // namespace ns_BSTArray_DestructItems_BGSGameScriptBroadcastEventMgr
+}   // namespace ns_BSTArray_DestructItems_BSScript_Object
 
 // @f4 0x1412ea0a0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b9860220_GetErrorMsg {
@@ -1343,14 +1483,14 @@ struct BSFixedString {
 extern "C" {
     extern uint32_t BSFixedString_QEmptyString_local_static_guard;
     extern BSFixedString BSFixedString_QEmptyString_empty;
-    extern const char string_2[];
-    extern const char string_1050[];
+    extern const char str_empty[];
+    extern const char str_Object_with_save_ID_0x_016I64X_is_missin_2[];
     void atexit_BSFixedString_QEmptyString_empty();
     int atexit(void (*fn)());
     BSFixedString* BSFixedString_ctor_char(BSFixedString* self, const char* s);
     void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(void* buf, const char* fmt, const char* a, const char* b);
     BSFixedString* BSFixedString_operator_shl(BSFixedString* self, const char* s);
-    BSFixedString* BSFixedString_operator_assign_BSFixedString(BSFixedString* self, const BSFixedString& rhs);
+    BSFixedString* BSFixedString_operator_assign(BSFixedString* self, const BSFixedString& rhs);
 }
 
 struct BSStringT {
@@ -1358,7 +1498,7 @@ struct BSStringT {
     const char* pData;
     uint32_t size;
     BSStringT() : pData(0), size(0) {}
-    const char* CStr() const { return pData ? pData : string_2; }
+    const char* CStr() const { return pData ? pData : str_empty; }
 };
 
 struct Pair {
@@ -1378,19 +1518,19 @@ struct CachedErrorMessageImpl {
 void CachedErrorMessageImpl::GetErrorMsg(BSFixedString* arMessage) const {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (cachedMsg == BSFixedString_QEmptyString_empty) {
         Pair* s = pPair;
         {
             BSStringT b;
-            BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&b, string_1050, *s->a, *s->b);
+            BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&b, str_Object_with_save_ID_0x_016I64X_is_missin_2, *s->a, *s->b);
             const char* c = b.CStr();
             BSFixedString_operator_shl(const_cast<BSFixedString*>(&cachedMsg), c);
         }
     }
-    BSFixedString_operator_assign_BSFixedString(arMessage, cachedMsg);
+    BSFixedString_operator_assign(arMessage, cachedMsg);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b9860220_GetErrorMsg
 
@@ -1408,31 +1548,31 @@ struct MessageObject {
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char string_2;
+extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
 void atexit_atonexit(void (*function)());
-void lambda_c45d90f3_operator_call(void* owner, StringHandle* name);
-void* BSFixedString_operator_assign_BSFixedString(void* destination, StringHandle* name);
+void BGSGameScriptBroadcastEventMgr_lambda_c45d90f3_operator_call(void* owner, StringHandle* name);
+void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_GetErrorMsg(MessageObject* object, void* destination)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
-        lambda_c45d90f3_operator_call(object->owner, &object->name);
+        BGSGameScriptBroadcastEventMgr_lambda_c45d90f3_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign_BSFixedString(destination, &object->name);
+    return BSFixedString_operator_assign(destination, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_GetErrorMsg
 
 // @f4 0x1412ea200
-namespace ns_BSTArray_MoveItems_BGSGameScriptBroadcastEventMgr {
+namespace ns_BSTArray_MoveItems_BSScript_Object {
 struct BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount>
 
 // BSTArray<BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>
@@ -1445,23 +1585,23 @@ void BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountArray::MoveIt
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount>) */);
 }
-}   // namespace ns_BSTArray_MoveItems_BGSGameScriptBroadcastEventMgr
+}   // namespace ns_BSTArray_MoveItems_BSScript_Object
 
 // @f4 0x1412ea230
-namespace ns_BSTArray_RemoveFast_BGSGameScriptBroadcastEventMgr {
-extern void BSTArray_DestructItems_BGSGameScriptBroadcastEventMgr(void* self, uint32_t index, uint32_t count);
+namespace ns_BSTArray_RemoveFast_BSScript_Object {
+extern void BSTArray_DestructItems_BSScript_Object(void* self, uint32_t index, uint32_t count);
 
-void BSTArray_RemoveFast_BGSGameScriptBroadcastEventMgr(void* self, uint32_t index, uint32_t count)
+void BSTArray_RemoveFast_BSScript_Object(void* self, uint32_t index, uint32_t count)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
     BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x10);
     uint32_t tail = base->size - index - count;
     uint32_t moveCount = (tail < count) ? tail : count;
-    BSTArray_DestructItems_BGSGameScriptBroadcastEventMgr(self, index, count);
+    BSTArray_DestructItems_BSScript_Object(self, index, count);
     base->MoveItems(*reinterpret_cast<void**>(raw), index, base->size - moveCount, moveCount, 0x8);
     base->size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BGSGameScriptBroadcastEventMgr
+}   // namespace ns_BSTArray_RemoveFast_BSScript_Object
 
 // @f4 0x142ad29b0
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptBroadcastEventMgr {
@@ -1481,7 +1621,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptBroadcastEventMgr()
 
 // @f4 0x142ad29e0
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBroadcastEventMgr {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptBroadcastEventMgr[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1489,7 +1629,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBroadcastEventMgr()
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBroadcastEventMgr()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptBroadcastEventMgr, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptBroadcastEventMgr, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBroadcastEventMgr);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBroadcastEventMgr
@@ -1528,7 +1668,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptBroadcastEventMgr()
 
 // @f4 0x142ad2a70
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptBroadcastEventMgr {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptBroadcastEventMgr[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1536,7 +1676,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptBroadca
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptBroadcastEventMgr()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptBroadcastEventMgr, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptBroadcastEventMgr, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptBroadcastEventMgr);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptBroadcastEventMgr

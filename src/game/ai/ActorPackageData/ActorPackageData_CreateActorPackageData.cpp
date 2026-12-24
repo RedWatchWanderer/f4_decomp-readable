@@ -1,13 +1,13 @@
 #include "f4_common.h"
 
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-struct ScopedMemoryContext_140e228f0
+struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext_140e228f0(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext_140e228f0() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -49,7 +49,7 @@ inline void* operator new(size_t, void* p, int) throw() { return p; }
 // src: PC_PDB_2019 0x140e228f0
 ActorPackageData* ActorPackageData::CreateActorPackageData(TESPackage* apPack)
 {
-    ScopedMemoryContext_140e228f0 scope(0x65);
+    ScopedMemoryContext scope(0x65);
     if (apPack->type != 0x12)
         return CreateActorPackageDataFromType((PTYPE)apPack->type);
     if (MemoryManager_Instance_uiinitFence != 2)

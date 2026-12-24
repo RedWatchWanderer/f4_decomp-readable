@@ -1,7 +1,400 @@
 // Functions of Havok/physics/physics/dynamics/constraint/hknpConstraint in the original source (src: PDB 1.10.155).
+#define HKVOLATILE_SPECIAL_MEMBERS
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include <cstdint>
+#include <new>
 #include <windows.h>
+
+// @f4 0x141760e00
+#pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
+namespace ns_hknpConstraint_init {
+#define HKVOLATILE_SPECIAL_MEMBERS
+
+struct hknpBodyId
+    : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
+typedef hkHandle<unsigned, 0x7fffffff, struct hknpConstraintIdDiscriminant>
+    hknpConstraintId;
+struct hknpImmediateConstraintIdDiscriminant;
+class hkpConstraintAtom {
+public:
+  enum SolvingMethod { METHOD_STABILIZED, METHOD_OLD };
+};
+class hkpSolverResults;
+class hkpConstraintRuntime;
+class hkpConstraintData : public hkReferencedObject {
+public:
+  struct ConstraintInfo {
+    int m_maxSizeOfSchema, m_sizeOfSchemas, m_numSolverResults,
+        m_numSolverElemTemps;
+    hkpConstraintAtom *m_atoms;
+    unsigned m_sizeOfAllAtoms, m_extraSchemaSize;
+    ConstraintInfo() : m_extraSchemaSize(0) {}
+  };
+  struct RuntimeInfo {
+    int m_sizeOfExternalRuntime, m_numSolverResults;
+  };
+  enum { BREAKABLE = 12, MALLEABLE = 13 };
+  virtual int getType() const;
+  virtual void getConstraintInfo(ConstraintInfo &) const;
+  virtual hkBool isValid() const;
+  virtual void setMaximumLinearImpulse(float);
+  virtual void setMaximumAngularImpulse(float);
+  virtual void setBreachImpulse(float);
+  virtual float getMaximumLinearImpulse() const;
+  virtual float getMaximumAngularImpulse() const;
+  virtual float getBreachImpulse() const;
+  virtual void setBodyToNotify(int);
+  virtual hkUint8 getNotifiedBodyIndex() const;
+  virtual void setSolvingMethod(hkpConstraintAtom::SolvingMethod);
+  virtual hkResult setInertiaStabilizationFactor(float);
+  virtual hkResult getInertiaStabilizationFactor(float &) const;
+  virtual void getRuntimeInfo(hkBool, RuntimeInfo &) const;
+  virtual hkpSolverResults *getSolverResults(hkpConstraintRuntime *) const;
+  virtual void addInstance(hkpConstraintRuntime *, int) const;
+  virtual void buildJacobian(const class hkpConstraintQueryIn &,
+                             class hkpConstraintQueryOut &);
+  virtual hkBool isBuildJacobianCallbackRequired() const;
+  virtual void buildJacobianCallback(const hkpConstraintQueryIn &,
+                                     const hkpConstraintQueryOut &);
+};
+class hkpWrappedConstraintData : public hkpConstraintData {
+public:
+  virtual const hkpConstraintData *getWrappedConstraintData() const;
+};
+class hknpConstraintCinfo;
+class hknpConstraint {
+public:
+  hknpBodyId m_bodyIdA, m_bodyIdB;
+  hkRefPtr<hkpConstraintData> m_data;
+  hknpConstraintId m_id;
+  typedef hkHandle<hkUint16, 0xffff, hknpImmediateConstraintIdDiscriminant>
+      ImmediateId;
+  ImmediateId m_immediateId;
+  enum FlagsEnum { WANT_RUNTIME = 1, IS_IMMEDIATE = 2, IS_BREAKABLE = 0x80 };
+  typedef hkFlags<FlagsEnum, hkUint8> Flags;
+  Flags m_flags;
+  hkUint8 m_type;
+  hkpConstraintAtom *m_atoms;
+  hkUint16 m_sizeOfAtoms, m_sizeOfSchemas;
+  hkUint8 m_numSolverResults, m_numSolverElemTemps;
+  hkUint16 m_runtimeSize;
+  void *m_runtime;
+  __forceinline void _initPermanent(hknpBodyId bodyA, hknpBodyId bodyB,
+                                    hkpConstraintData *data,
+                                    hknpConstraintId id, Flags flags) {
+    m_data = data;
+    m_bodyIdA = bodyA;
+    m_bodyIdB = bodyB;
+    hkpConstraintData::ConstraintInfo info;
+    data->getConstraintInfo(info);
+    m_atoms = info.m_atoms;
+    if (data->getType() == hkpConstraintData::BREAKABLE ||
+        data->getType() == hkpConstraintData::MALLEABLE)
+      m_type =
+          static_cast<hkUint8>(static_cast<hkpWrappedConstraintData *>(data)
+                                   ->getWrappedConstraintData()
+                                   ->getType());
+    else
+      m_type = static_cast<hkUint8>(data->getType());
+    m_sizeOfAtoms = static_cast<hkUint16>(info.m_sizeOfAllAtoms);
+    m_sizeOfSchemas =
+        static_cast<hkUint16>(info.m_sizeOfSchemas + info.m_extraSchemaSize);
+    m_numSolverElemTemps = static_cast<hkUint8>(info.m_numSolverElemTemps);
+    m_id = id;
+    m_immediateId = ImmediateId::invalid();
+    m_flags = flags;
+    m_flags.clear(IS_IMMEDIATE);
+    if (data->getType() == hkpConstraintData::BREAKABLE)
+      m_flags.orWith(IS_BREAKABLE | WANT_RUNTIME);
+    hkpConstraintData::RuntimeInfo runtime;
+    data->getRuntimeInfo(m_flags.get(WANT_RUNTIME), runtime);
+    m_numSolverResults = static_cast<hkUint8>(runtime.m_numSolverResults);
+    m_runtime = 0;
+    unsigned runtimeSize = runtime.m_sizeOfExternalRuntime;
+    if (runtimeSize) {
+      m_runtime = hkMemoryRouter::getInstance().heap().blockAlloc(runtimeSize);
+      hkString::memSet4(m_runtime, 0, runtimeSize / 4);
+    }
+    m_runtimeSize = static_cast<hkUint16>(runtimeSize);
+  }
+  void init(const hknpConstraintCinfo &, hknpConstraintId);
+};
+class hknpConstraintCinfo {
+public:
+  hkRefPtr<hkpConstraintData> m_constraintData;
+  hknpBodyId m_bodyIdA, m_bodyIdB;
+  hknpConstraint::Flags m_flags;
+};
+
+// src: shared symbol map 0x141760e00
+void hknpConstraint::init(const hknpConstraintCinfo &cinfo,
+                          hknpConstraintId id) {
+  _initPermanent(cinfo.m_bodyIdA, cinfo.m_bodyIdB, cinfo.m_constraintData, id,
+                 cinfo.m_flags);
+}
+}   // namespace ns_hknpConstraint_init
+#pragma pop_macro("HKVOLATILE_SPECIAL_MEMBERS")
+
+// @f4 0x141760fd0
+namespace ns_hknpConstraint_initImmediate {
+class hkpConstraintAtom;
+class hkpConstraintRuntime;
+
+struct hknpBodyIdBaseDiscriminant;
+struct hknpConstraintIdDiscriminant;
+struct hknpImmediateConstraintIdDiscriminant;
+
+struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>
+{
+};
+
+class hkpConstraintInfo
+{
+public:
+    int m_maxSizeOfSchema;    // 00
+    int m_sizeOfSchemas;      // 04
+    int m_numSolverResults;   // 08
+    int m_numSolverElemTemps; // 0c
+};
+
+class hkpConstraintData : public hkReferencedObject
+{
+public:
+    enum ConstraintType
+    {
+        CONSTRAINT_TYPE_BREAKABLE = 12,
+        CONSTRAINT_TYPE_MALLEABLE = 13
+    };
+
+    struct ConstraintInfo : public hkpConstraintInfo
+    {
+        ConstraintInfo() { m_extraSchemaSize = 0; }
+
+        hkpConstraintAtom* m_atoms; // 10
+        hkUint32 m_sizeOfAllAtoms;  // 18
+        hkUint32 m_extraSchemaSize; // 1c
+    };
+
+    virtual int getType() const;                                  // 20
+    virtual void getConstraintInfo(ConstraintInfo& infoOut) const; // 28
+    virtual hkBool isValid() const;                               // 30
+    virtual void getRuntimeInfo(hkBool wantRuntime, void* infoOut) const; // 38
+    virtual void addInstance(void* constraint, void* runtime, int sizeOfRuntime) const; // 40
+    virtual void removeInstance(void* constraint, void* runtime, int sizeOfRuntime) const; // 48
+    virtual void buildJacobian(const void* in, void* out);        // 50
+    virtual hkBool isBuildJacobianCallbackRequired() const;       // 58
+    virtual void buildJacobianCallback(const void* in, const void* out); // 60
+    virtual void setSolvingMethod(int method);                    // 68
+    virtual int setInertiaStabilizationFactor(float factor);      // 70
+    virtual int getInertiaStabilizationFactor(float& factorOut) const; // 78
+    virtual void setMaximumLinearImpulse(float maxImpulse);       // 80
+    virtual void setMaximumAngularImpulse(float maxImpulse);      // 88
+    virtual void setBreachImpulse(float breachImpulse);           // 90
+    virtual float getMaximumLinearImpulse() const;                // 98
+    virtual float getMaximumAngularImpulse() const;               // a0
+    virtual float getBreachImpulse() const;                       // a8
+    virtual void setBodyToNotify(int bodyIdx);                    // b0
+    virtual unsigned char getNotifiedBodyIndex() const;           // b8
+    virtual hkpConstraintData* getWrappedConstraintData() const;  // c0
+
+    hkUlong m_userData; // 10
+};
+
+class hknpConstraint
+{
+public:
+    enum FlagsEnum
+    {
+        IS_IMMEDIATE = 2
+    };
+
+    void initImmediate(hknpBodyId bodyIdA, hknpBodyId bodyIdB, hkpConstraintData* data);
+
+    hknpBodyId m_bodyIdA;                  // 00
+    hknpBodyId m_bodyIdB;                  // 04
+    hkRefPtr<hkpConstraintData> m_data;    // 08
+    hkHandle<hkUint32, 0x7fffffff, hknpConstraintIdDiscriminant> m_id;                        // 10
+    hkHandle<unsigned short, 0xffff, hknpImmediateConstraintIdDiscriminant> m_immediateId;    // 14
+    hkFlags<FlagsEnum, unsigned char> m_flags;                                                // 16
+    hkEnum<hkpConstraintData::ConstraintType, unsigned char> m_type;                          // 17
+    const hkpConstraintAtom* m_atoms;      // 18
+    unsigned short m_sizeOfAtoms;          // 20
+    unsigned short m_sizeOfSchemas;        // 22
+    unsigned char m_numSolverResults;      // 24
+    unsigned char m_numSolverElemTemps;    // 25
+    unsigned short m_runtimeSize;          // 26
+    hkpConstraintRuntime* m_runtime;       // 28
+    hkUint64 m_userData;                   // 30
+};
+
+// src: PC_PDB_2019 0x141760fd0
+void hknpConstraint::initImmediate(hknpBodyId bodyIdA, hknpBodyId bodyIdB, hkpConstraintData* data)
+{
+    hknpBodyId idB = bodyIdB;
+    hknpBodyId idA = bodyIdA;
+    m_data = data;
+    m_bodyIdA = idA;
+    m_bodyIdB = idB;
+
+    hkpConstraintData::ConstraintInfo info;
+    data->getConstraintInfo(info);
+    m_atoms = info.m_atoms;
+
+    if (data->getType() == hkpConstraintData::CONSTRAINT_TYPE_BREAKABLE ||
+        data->getType() == hkpConstraintData::CONSTRAINT_TYPE_MALLEABLE)
+    {
+        m_type = static_cast<hkpConstraintData::ConstraintType>(data->getWrappedConstraintData()->getType());
+    }
+    else
+    {
+        m_type = static_cast<hkpConstraintData::ConstraintType>(data->getType());
+    }
+
+    m_sizeOfAtoms = static_cast<unsigned short>(info.m_sizeOfAllAtoms);
+    m_sizeOfSchemas = static_cast<unsigned short>(info.m_sizeOfSchemas + info.m_extraSchemaSize);
+    m_numSolverElemTemps = static_cast<unsigned char>(info.m_numSolverElemTemps);
+    m_id = m_id.invalid();
+    m_immediateId = m_immediateId.invalid();
+    m_numSolverResults = 0;
+    m_runtimeSize = 0;
+    m_runtime = 0;
+    m_flags.setAll(IS_IMMEDIATE);
+}
+}   // namespace ns_hknpConstraint_initImmediate
+
+// @f4 0x141761120
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hknpConstraint_initImmediateExportable {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+struct hknpBodyIdBaseDiscriminant;
+struct hknpConstraintIdDiscriminant;
+struct hknpImmediateConstraintIdDiscriminant;
+
+struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>
+{
+};
+
+typedef hkHandle<hkUint32, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
+typedef hkHandle<hkUint16, 0xffff, hknpImmediateConstraintIdDiscriminant> hknpImmediateConstraintId;
+
+struct hkpConstraintAtom;
+class hkpConstraintRuntime;
+
+struct hkpConstraintInfo
+{
+    int m_maxSizeOfSchema;
+    int m_sizeOfSchemas;
+    int m_numSolverResults;
+    int m_numSolverElemTemps;
+};
+
+class hkpConstraintData : public hkReferencedObject
+{
+public:
+    enum ConstraintType { CONSTRAINT_TYPE_BREAKABLE = 12, CONSTRAINT_TYPE_MALLEABLE = 13 };
+
+    struct ConstraintInfo : public hkpConstraintInfo
+    {
+        ConstraintInfo() : m_extraSchemaSize(0) {}
+        const hkpConstraintAtom* m_atoms;
+        hkUint32 m_sizeOfAllAtoms;
+        hkUint32 m_extraSchemaSize;
+    };
+
+    virtual int getType() const = 0;
+    virtual void getConstraintInfo(ConstraintInfo& infoOut) const = 0;
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual hkpConstraintData* getWrappedConstraintData() const;
+
+    hkUint64 m_userData;
+};
+
+class hknpConstraint
+{
+public:
+    void initImmediateExportable(hknpBodyId bodyIdA, hknpBodyId bodyIdB, hkpConstraintData* data,
+        hknpImmediateConstraintId immId);
+    void _initImmediate(hknpBodyId bodyIdA, hknpBodyId bodyIdB, hkpConstraintData* data,
+        hknpImmediateConstraintId immId);
+    __forceinline void initCommon(hknpBodyId bodyIdA, hknpBodyId bodyIdB, hkpConstraintData* data);
+
+    hknpBodyId m_bodyIdA;
+    hknpBodyId m_bodyIdB;
+    hkRefPtr<hkpConstraintData> m_data;
+    hknpConstraintId m_id;
+    hknpImmediateConstraintId m_immediateId;
+    hkFlags<hkUint8, hkUint8> m_flags;
+    hkEnum<hkpConstraintData::ConstraintType, hkUint8> m_type;
+    const hkpConstraintAtom* m_atoms;
+    hkUint16 m_sizeOfAtoms;
+    hkUint16 m_sizeOfSchemas;
+    hkUint8 m_numSolverResults;
+    hkUint8 m_numSolverElemTemps;
+    hkUint16 m_runtimeSize;
+    hkpConstraintRuntime* m_runtime;
+    hkUint64 m_userData;
+};
+
+__forceinline void hknpConstraint::initCommon(hknpBodyId bodyIdA, hknpBodyId bodyIdB, hkpConstraintData* data)
+{
+    m_data = data;
+    m_bodyIdA = bodyIdA;
+    m_bodyIdB = bodyIdB;
+
+    hkpConstraintData::ConstraintInfo info;
+    data->getConstraintInfo(info);
+    m_atoms = info.m_atoms;
+
+    int type;
+    if (data->getType() == hkpConstraintData::CONSTRAINT_TYPE_BREAKABLE ||
+        data->getType() == hkpConstraintData::CONSTRAINT_TYPE_MALLEABLE)
+    {
+        type = data->getWrappedConstraintData()->getType();
+    }
+    else
+    {
+        type = data->getType();
+    }
+    m_type = hkpConstraintData::ConstraintType(type);
+    m_sizeOfAtoms = hkUint16(info.m_sizeOfAllAtoms);
+    m_sizeOfSchemas = hkUint16(info.m_extraSchemaSize + info.m_sizeOfSchemas);
+    m_numSolverElemTemps = hkUint8(info.m_numSolverElemTemps);
+}
+
+// src: PC_PDB_2019 0x141761120
+void hknpConstraint::initImmediateExportable(hknpBodyId bodyIdA, hknpBodyId bodyIdB, hkpConstraintData* data,
+    hknpImmediateConstraintId immId)
+{
+    initCommon(bodyIdA, bodyIdB, data);
+    m_id = hknpConstraintId::invalid();
+    m_immediateId = immId;
+    m_numSolverResults = 0;
+    m_runtimeSize = 0;
+    m_flags = 3;
+    m_runtime = reinterpret_cast<hkpConstraintRuntime*>(1);
+}
+}   // namespace ns_hknpConstraint_initImmediateExportable
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141761270
 namespace ns_hkAllocateChunk_char {
@@ -144,6 +537,132 @@ void hknpConstraint::_initCommon(hknpBodyId bodyIdA, hknpBodyId bodyIdB, hkpCons
     m_numSolverElemTemps = (unsigned char)constraintInfo.m_numSolverElemTemps;
 }
 }   // namespace ns_hknpConstraint_initCommon
+
+// @f4 0x141761400
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hknpConstraint_initImmediate_hkHandle {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+struct hknpBodyIdBaseDiscriminant;
+struct hknpConstraintIdDiscriminant;
+struct hknpImmediateConstraintIdDiscriminant;
+
+struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>
+{
+};
+
+typedef hkHandle<hkUint32, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
+typedef hkHandle<hkUint16, 0xffff, hknpImmediateConstraintIdDiscriminant> hknpImmediateConstraintId;
+
+struct hkpConstraintAtom;
+class hkpConstraintRuntime;
+
+struct hkpConstraintInfo
+{
+    int m_maxSizeOfSchema;
+    int m_sizeOfSchemas;
+    int m_numSolverResults;
+    int m_numSolverElemTemps;
+};
+
+class hkpConstraintData : public hkReferencedObject
+{
+public:
+    enum ConstraintType { CONSTRAINT_TYPE_BREAKABLE = 12, CONSTRAINT_TYPE_MALLEABLE = 13 };
+
+    struct ConstraintInfo : public hkpConstraintInfo
+    {
+        ConstraintInfo() : m_extraSchemaSize(0) {}
+        const hkpConstraintAtom* m_atoms;
+        hkUint32 m_sizeOfAllAtoms;
+        hkUint32 m_extraSchemaSize;
+    };
+
+    virtual int getType() const = 0;
+    virtual void getConstraintInfo(ConstraintInfo& infoOut) const = 0;
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual hkpConstraintData* getWrappedConstraintData() const;
+
+    hkUint64 m_userData;
+};
+
+class hknpConstraint
+{
+public:
+    void _initImmediate(hknpBodyId bodyIdA, hknpBodyId bodyIdB, hkpConstraintData* data,
+        hknpImmediateConstraintId immId);
+    __forceinline void initCommon(hknpBodyId bodyIdA, hknpBodyId bodyIdB, hkpConstraintData* data);
+
+    hknpBodyId m_bodyIdA;
+    hknpBodyId m_bodyIdB;
+    hkRefPtr<hkpConstraintData> m_data;
+    hknpConstraintId m_id;
+    hknpImmediateConstraintId m_immediateId;
+    hkFlags<hkUint8, hkUint8> m_flags;
+    hkEnum<hkpConstraintData::ConstraintType, hkUint8> m_type;
+    const hkpConstraintAtom* m_atoms;
+    hkUint16 m_sizeOfAtoms;
+    hkUint16 m_sizeOfSchemas;
+    hkUint8 m_numSolverResults;
+    hkUint8 m_numSolverElemTemps;
+    hkUint16 m_runtimeSize;
+    hkpConstraintRuntime* m_runtime;
+    hkUint64 m_userData;
+};
+
+__forceinline void hknpConstraint::initCommon(hknpBodyId bodyIdA, hknpBodyId bodyIdB, hkpConstraintData* data)
+{
+    m_data = data;
+    m_bodyIdA = bodyIdA;
+    m_bodyIdB = bodyIdB;
+
+    hkpConstraintData::ConstraintInfo info;
+    data->getConstraintInfo(info);
+    m_atoms = info.m_atoms;
+
+    int type;
+    if (data->getType() == hkpConstraintData::CONSTRAINT_TYPE_BREAKABLE ||
+        data->getType() == hkpConstraintData::CONSTRAINT_TYPE_MALLEABLE)
+    {
+        type = data->getWrappedConstraintData()->getType();
+    }
+    else
+    {
+        type = data->getType();
+    }
+    m_type = hkpConstraintData::ConstraintType(type);
+    m_sizeOfAtoms = hkUint16(info.m_sizeOfAllAtoms);
+    m_sizeOfSchemas = hkUint16(info.m_extraSchemaSize + info.m_sizeOfSchemas);
+    m_numSolverElemTemps = hkUint8(info.m_numSolverElemTemps);
+}
+
+// src: PC_PDB_2019 0x141761400
+void hknpConstraint::_initImmediate(hknpBodyId bodyIdA, hknpBodyId bodyIdB, hkpConstraintData* data,
+    hknpImmediateConstraintId immId)
+{
+    initCommon(bodyIdA, bodyIdB, data);
+    m_id = hknpConstraintId::invalid();
+    m_immediateId = immId;
+}
+}   // namespace ns_hknpConstraint_initImmediate_hkHandle
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141761540
 namespace ns_hknpConstraint_initPermanent {

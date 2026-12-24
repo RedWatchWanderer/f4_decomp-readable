@@ -245,7 +245,7 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
 extern void *MemoryManager_Allocate(MemoryManager *self, size_t aSize, unsigned auiAlignment, bool abAlignmentRequired);
-extern void *NiMalloc_u_int64(size_t stSizeInBytes);
+extern void *NiMalloc_uint64(size_t stSizeInBytes);
 class NiMemObject {
 public:
     static void *operator new[](size_t size) throw() {
@@ -313,7 +313,7 @@ void NiPSysData::LoadBinary(NiStream &kStream)
 {
     NiParticlesData_LoadBinary(this, kStream);
     if (kStream.m_uiNifFileVersion < 0x0a030005 && m_pkRotations) {
-        m_pfRotationAngles = static_cast<float*>(NiMalloc_u_int64(m_usVertices * sizeof(float)));
+        m_pfRotationAngles = static_cast<float*>(NiMalloc_uint64(m_usVertices * sizeof(float)));
         m_pkRotationAxes = new NiPoint3[m_usVertices];
         for (unsigned short i = 0; i < m_usVertices; ++i)
             NiQuaternion_ToAngleAxis(&m_pkRotations[i], m_pfRotationAngles[i], m_pkRotationAxes[i]);
@@ -324,16 +324,16 @@ void NiPSysData::LoadBinary(NiStream &kStream)
         bool bHasRotationSpeeds;
         kStream.m_pkIstr->Read(&bHasRotationSpeeds, sizeof(bHasRotationSpeeds));
         if (bHasRotationSpeeds)
-            m_pfRotationSpeeds = static_cast<float*>(NiMalloc_u_int64(m_usVertices * sizeof(float)));
+            m_pfRotationSpeeds = static_cast<float*>(NiMalloc_uint64(m_usVertices * sizeof(float)));
     } else if (m_pfRotationAngles) {
-        m_pfRotationSpeeds = static_cast<float*>(NiMalloc_u_int64(m_usVertices * sizeof(float)));
+        m_pfRotationSpeeds = static_cast<float*>(NiMalloc_uint64(m_usVertices * sizeof(float)));
         memset(m_pfRotationSpeeds, 0, m_usVertices * sizeof(float));
     }
 }
 }   // namespace ns_NiPSysData_LoadBinary
 
 // @f4 0x141c64180
-namespace ns_NiPSysData_ctor_u_short_bool_bool {
+namespace ns_NiPSysData_ctor_ushort {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 
@@ -420,4 +420,4 @@ NiPSysData::NiPSysData(unsigned short usMaxNumParticles, bool, bool bHasRotation
     m_pkParticleInfo = new NiParticleInfo[usMaxNumParticles];
     m_usActive = 0;
 }
-}   // namespace ns_NiPSysData_ctor_u_short_bool_bool
+}   // namespace ns_NiPSysData_ctor_ushort

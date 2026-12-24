@@ -1,13 +1,160 @@
 // Functions of shared/formcomponents/BGSIdleCollection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include <DirectXMath.h>
+#include <xmmintrin.h>
+#include <stdint.h>
+#include "BSTArray.h"
+#include <stddef.h>
 #include "TESObjectREFR.h"
 #include <new>
-#include "BSTArray.h"
 #include "MemoryManager.h"
 #include "BaseFormComponent.h"
 #include "IKeywordFormBase.h"
 #include <intrin.h>
-#include <stdint.h>
+
+// @f4 0x14013fdb0
+namespace ns_BGSIdleCollection_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool BGSIdleCollection_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_BGSIdleCollection_lambda_3917b636_operator_call
+
+// @f4 0x14013fe00
+namespace ns_BGSIdleCollection_lambda_4b841932_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool BGSIdleCollection_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_BGSIdleCollection_lambda_4b841932_operator_call
+
+// @f4 0x14013fe50
+namespace ns_BGSIdleCollection_ctor {
+// Constructs an empty idle collection.
+// Written after the matched Skyrim SE source of the same constructor (skyrim_decomp, CC0).
+
+
+// Private stand-ins until include/ has the types.
+
+class TESForm;
+class TESIdleForm;
+
+// src: CommonLibF4 FormComponents.h (BaseFormComponent slots 00-06)
+class BaseFormComponent
+{
+public:
+    virtual ~BaseFormComponent();                                                  // 00
+    virtual uint32_t GetFormComponentType() const;                                 // 01
+    virtual void InitializeDataComponent() = 0;                                    // 02
+    virtual void ClearDataComponent() = 0;                                         // 03
+    virtual void InitComponent();                                                  // 04
+    virtual void CopyComponent(BaseFormComponent* copy);                           // 06
+    virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);           // 05
+};
+
+// src: RTTI (BGSIdleCollection), members after CommonLibF4 FormComponents.h
+class BGSIdleCollection : public BaseFormComponent
+{
+public:
+    BGSIdleCollection();
+
+    void InitializeDataComponent();
+    void ClearDataComponent();
+
+    int8_t idleFlags;             // 08
+    int8_t idleCount;             // 09
+    TESIdleForm** idleArray;      // 10
+    float timerCheckForIdle;      // 18
+};
+
+BGSIdleCollection::BGSIdleCollection() :
+    idleFlags(0),
+    idleCount(0),
+    idleArray(NULL),
+    timerCheckForIdle(0.0f)
+{
+}
+}   // namespace ns_BGSIdleCollection_ctor
+
+// @f4 0x14013fe80
+namespace ns_BGSIdleCollection_dtor {
+// BGSIdleCollection destructor: 40 bytes.
+// Class and base names are the game's own (src: RTTI): the destructor
+// installs this class's vtable, runs its cleanup call, and the base
+// destructor then installs BaseFormComponent's vtable. The shared
+// headers do not define either class yet, so only what this function
+// needs is declared here.
+
+struct BGSIdleCollection;
+
+void BGSIdleCollection_ClearDataComponent(BGSIdleCollection* self) throw();
+
+struct BaseFormComponent
+{
+    virtual ~BaseFormComponent() {}
+};
+
+struct BGSIdleCollection : BaseFormComponent
+{
+    ~BGSIdleCollection();
+};
+
+BGSIdleCollection::~BGSIdleCollection()
+{
+    BGSIdleCollection_ClearDataComponent(this);
+}
+}   // namespace ns_BGSIdleCollection_dtor
+
+// @f4 0x14013feb0
+namespace ns_BGSIdleCollection_InitializeDataComponent {
+// BGSIdleCollection virtual slot 2: resets the collection to empty. // src: RTTI
+
+struct BGSIdleCollection {
+    virtual void Unk00();
+    virtual void Unk08();
+    virtual void Unk10();
+
+    unsigned short unk08 : 8;
+    unsigned short unk09 : 8;
+    void* entries;
+    unsigned int extra;
+};
+
+void BGSIdleCollection::Unk10()
+{
+    unk08 = 0;
+    unk09 = 0;
+    entries = 0;
+    extra = 0;
+}
+}   // namespace ns_BGSIdleCollection_InitializeDataComponent
 
 // @f4 0x140140520
 namespace ns_BGSIdleCollection_GetPickType {
@@ -114,7 +261,7 @@ struct TESIdleForm {
     char dummy;
 };
 
-struct Actor_140140990 {
+struct LocalActor {
     char dummy;
 };
 
@@ -236,67 +383,67 @@ void LoadBGSIdleCollectionHelper::LoadIdleArray(TESFile* apFile, unsigned char a
 }   // namespace ns_LoadBGSIdleCollectionHelper_LoadIdleArray
 
 // @f4 0x140140b70
-namespace ns_lambda_65e6845d_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSIdleCollection_lambda_65e6845d_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_65e6845d_operator_call(const uint32_t& key, void* const& item)
+bool BGSIdleCollection_lambda_65e6845d_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_65e6845d_operator_call
+}   // namespace ns_BGSIdleCollection_lambda_65e6845d_operator_call
 
 // @f4 0x140140bf0
-namespace ns_lambda_de11cc67_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_BGSIdleCollection_lambda_de11cc67_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_de11cc67_operator_call(const uint32_t& key, void* const& item)
+bool BGSIdleCollection_lambda_de11cc67_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_de11cc67_operator_call
+}   // namespace ns_BGSIdleCollection_lambda_de11cc67_operator_call
 
 // @f4 0x140140c80
-namespace ns_lambda_63b9d3bb_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSIdleCollection_lambda_63b9d3bb_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool lambda_63b9d3bb_operator_call(void* context, void* const& item)
+bool BGSIdleCollection_lambda_63b9d3bb_operator_call(void* context, void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_63b9d3bb_operator_call
+}   // namespace ns_BGSIdleCollection_lambda_63b9d3bb_operator_call
 
 // @f4 0x140140ca0
-namespace ns_lambda_63b9d3bb_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSIdleCollection_lambda_63b9d3bb_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_63b9d3bb_helper_func_cdecl(void* const& item)
+bool BGSIdleCollection_lambda_63b9d3bb_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_63b9d3bb_helper_func_cdecl
+}   // namespace ns_BGSIdleCollection_lambda_63b9d3bb_helper_func_cdecl
 
 // @f4 0x140140cf0
-namespace ns_lambda_b04e91e7_operator_call {
+namespace ns_BGSIdleCollection_lambda_b04e91e7_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -304,26 +451,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b04e91e7_operator_call(void* context, ManagedObject* const& object)
+bool BGSIdleCollection_lambda_b04e91e7_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_b04e91e7_operator_call
+}   // namespace ns_BGSIdleCollection_lambda_b04e91e7_operator_call
 
 // @f4 0x140140d40
-namespace ns_lambda_b04e91e7_helper_func_cdecl {
+namespace ns_BGSIdleCollection_lambda_b04e91e7_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -331,23 +478,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b04e91e7_helper_func_cdecl(ManagedObject* const& object)
+bool BGSIdleCollection_lambda_b04e91e7_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_b04e91e7_helper_func_cdecl
+}   // namespace ns_BGSIdleCollection_lambda_b04e91e7_helper_func_cdecl
 
 // @f4 0x140140dd0
 namespace ns_BGSIdleCollection_scalar_deleting_dtor {
@@ -471,34 +618,34 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSIdleCollection
 
 // @f4 0x1429aabb0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSIdleCollection {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSIdleCollection;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSIdleCollection {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSIdleCollection;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSIdleCollection(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSIdleCollection);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSIdleCollection(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSIdleCollection);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSIdleCollection
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSIdleCollection
 
 // @f4 0x1429aabc0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSIdleCollection_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSIdleCollection_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSIdleCollection {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSIdleCollection;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSIdleCollection_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSIdleCollection_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSIdleCollection(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSIdleCollection);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSIdleCollection_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSIdleCollection
 
 // @f4 0x1429aabd0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSIdleCollection_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSIdleCollection_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSIdleCollection {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSIdleCollection;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSIdleCollection_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSIdleCollection_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSIdleCollection(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSIdleCollection);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSIdleCollection_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSIdleCollection
 
 // @f4 0x1429aabe0
 namespace ns_init_DEG_15_BGSIdleCollection {
@@ -526,11 +673,11 @@ void init_DEG_1_BGSIdleCollection()
 // @f4 0x1429aac20
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSIdleCollection {
 extern unsigned char EmptyIdentifierSC_BGSIdleCollection[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSIdleCollection()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSIdleCollection, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSIdleCollection, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSIdleCollection
 
@@ -647,28 +794,28 @@ void ReleaseObjectHandleTable()
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSIdleCollection
 
 // @f4 0x142b57330
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSIdleCollection {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSIdleCollection {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSIdleCollection()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSIdleCollection()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSIdleCollection
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSIdleCollection
 
 // @f4 0x142b57340
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSIdleCollection_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSIdleCollection {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSIdleCollection_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSIdleCollection()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSIdleCollection_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSIdleCollection
 
 // @f4 0x142b57350
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSIdleCollection_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSIdleCollection {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSIdleCollection_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSIdleCollection()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSIdleCollection_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSIdleCollection

@@ -24,24 +24,24 @@ struct Output {
     uint64_t unk18;
 };
 
-extern OwnerData* BSTSingletonSDMBase_pinstanceS_8;
+extern OwnerData* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern "C" {
-    extern uint8_t* BSTSingletonSDMBase_pinstanceS_171;
-    extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_71;
+    extern uint8_t* BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent;
+    extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_ShowHUDMessageEvent;
 }
 
-void* ShowHUDMessageEvent_ctor_char_char_bool_bool_bool(Output* output, void* arg1, void* arg2, uint8_t arg3, uint8_t arg4, uint8_t zero);
+void* ShowHUDMessageEvent_ctor_char(Output* output, void* arg1, void* arg2, uint8_t arg3, uint8_t arg4, uint8_t zero);
 uint8_t* BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(uint8_t* context, uint8_t* source);
 void BSTEventSource_ShowHUDMessageEvent_Notify(uint8_t* target, void* value);
 
 void SendHUDMessage_ShowHUDMessage(void* arg1, void* arg2, uint8_t arg3, uint8_t arg4)
 {
     Output output;
-    void* value = ShowHUDMessageEvent_ctor_char_char_bool_bool_bool(&output, arg1, arg2, arg3, arg4, 0);
-    uint8_t* instance = BSTSingletonSDMBase_pinstanceS_171;
+    void* value = ShowHUDMessageEvent_ctor_char(&output, arg1, arg2, arg3, arg4, 0);
+    uint8_t* instance = BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent;
     if (!instance) {
-        instance = BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_71, (*reinterpret_cast<uint8_t**>(&BSTSingletonSDMBase_pinstanceS_8)) + 0x10);
-        BSTSingletonSDMBase_pinstanceS_171 = instance;
+        instance = BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_ShowHUDMessageEvent, (*reinterpret_cast<uint8_t**>(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer)) + 0x10);
+        BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent = instance;
     }
     BSTEventSource_ShowHUDMessageEvent_Notify(instance + 0x10, value);
 }
@@ -69,7 +69,7 @@ public:
 };
 
 // The UIMessageQueue singleton.  src: reasoned
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The menus' names.  src: modding community (Buffout 4 PDB)
 namespace InterfaceStrings {
@@ -78,12 +78,12 @@ namespace InterfaceStrings {
 }
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -93,7 +93,7 @@ namespace SendHUDMessage {
 void ShowHUD()
 {
     MemoryContextScope context(66);
-    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     queue->AddMessage(InterfaceStrings::QHUDMenu(), kShow);
 }
 }
@@ -121,7 +121,7 @@ public:
 };
 
 // The UIMessageQueue singleton.  src: reasoned
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The menus' names.  src: modding community (Buffout 4 PDB)
 namespace InterfaceStrings {
@@ -130,12 +130,12 @@ namespace InterfaceStrings {
 }
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -145,7 +145,7 @@ namespace SendHUDMessage {
 void CloseHUD()
 {
     MemoryContextScope context(66);
-    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     queue->AddMessage(InterfaceStrings::QHUDMenu(), kHide);
 }
 }
@@ -163,7 +163,7 @@ public:
 };
 
 // BSFixedString's default constructor (the empty string), not bound by name in the symbol map.
-void* BSFixedString_ctor_void(BSFixedString* a_string);
+void* BSFixedString_ctor(BSFixedString* a_string);
 
 // The event sent below: a name and two flags after a pointer.
 struct Event
@@ -190,9 +190,9 @@ struct SourceOwner
 	void* unk10;  // 10
 };
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_208;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_107;
-extern SourceOwner* BSTSingletonSDMBase_pinstanceS_8;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_HUDPerkVaultBoyData;
+extern SourceOwner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 EventSource* BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(void* a_storage, void* a_owner);
 void BSTEventSource_HUDPerkVaultBoyData_Notify(void* a_sinks, Event* a_event);
 
@@ -200,15 +200,15 @@ void BSTEventSource_HUDPerkVaultBoyData_Notify(void* a_sinks, Event* a_event);
 void SendHUDMessage_ShowVATSCritAppliedAnimation()
 {
 	Event event;
-	BSFixedString_ctor_void(&event.name);
+	BSFixedString_ctor(&event.name);
 	event.unk08 = 0;
 	event.flag11 = false;
 	event.flag12 = false;
 	event.flag10 = true;
-	EventSource* source = BSTSingletonSDMBase_pinstanceS_208;
+	EventSource* source = BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
 	if (!source) {
-		source = BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_107, &BSTSingletonSDMBase_pinstanceS_8->unk10);
-		BSTSingletonSDMBase_pinstanceS_208 = source;
+		source = BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDPerkVaultBoyData, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unk10);
+		BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData = source;
 	}
 	BSTEventSource_HUDPerkVaultBoyData_Notify(&source->sinks, &event);
 }
@@ -226,7 +226,7 @@ public:
 };
 
 // BSFixedString's default constructor (the empty string), not bound by name in the symbol map.
-void* BSFixedString_ctor_void(BSFixedString* a_string);
+void* BSFixedString_ctor(BSFixedString* a_string);
 
 // The event sent below: a name and two flags after a pointer.
 struct Event
@@ -253,9 +253,9 @@ struct SourceOwner
 	void* unk10;  // 10
 };
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_208;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_107;
-extern SourceOwner* BSTSingletonSDMBase_pinstanceS_8;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_HUDPerkVaultBoyData;
+extern SourceOwner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 EventSource* BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(void* a_storage, void* a_owner);
 void BSTEventSource_HUDPerkVaultBoyData_Notify(void* a_sinks, Event* a_event);
 
@@ -263,28 +263,28 @@ void BSTEventSource_HUDPerkVaultBoyData_Notify(void* a_sinks, Event* a_event);
 void SendHUDMessage_ShowVATSCritBarFilledAnimation()
 {
 	Event event;
-	BSFixedString_ctor_void(&event.name);
+	BSFixedString_ctor(&event.name);
 	event.unk08 = 0;
 	event.flag10 = false;
 	event.flag11 = true;
 	event.flag12 = false;
-	EventSource* source = BSTSingletonSDMBase_pinstanceS_208;
+	EventSource* source = BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
 	if (!source) {
-		source = BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_107, &BSTSingletonSDMBase_pinstanceS_8->unk10);
-		BSTSingletonSDMBase_pinstanceS_208 = source;
+		source = BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDPerkVaultBoyData, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unk10);
+		BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData = source;
 	}
 	BSTEventSource_HUDPerkVaultBoyData_Notify(&source->sinks, &event);
 }
 }   // namespace ns_SendHUDMessage_ShowVATSCritBarFilledAnimation
 
 // @f4 0x140ae3120
-namespace ns_GenerateHUDMessage_BSFixedString_bool_u_int_u_int {
+namespace ns_GenerateHUDMessage_uint {
 // src: PC_PDB_2019 0x140ae3120
 
 struct TlsScopeGuard {
     uint32_t saved;
-    TlsScopeGuard(uint32_t val) : saved(etMemContextS_2) { etMemContextS_2 = val; }
-    ~TlsScopeGuard() { etMemContextS_2 = saved; }
+    TlsScopeGuard(uint32_t val) : saved(etMemContextS) { etMemContextS = val; }
+    ~TlsScopeGuard() { etMemContextS = saved; }
 };
 
 class MemoryManager {
@@ -344,7 +344,7 @@ public:
     void AddMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeType, std::unique_ptr<T>& apData);
 };
 
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 namespace {
 
@@ -356,7 +356,7 @@ void GenerateHUDMessage(
     unsigned int auiValue2)
 {
     TlsScopeGuard guard(0x42);
-    if (BSTSingletonSDMBase_pinstanceS_35) {
+    if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue) {
         void* pMem = MemoryManager::GetSingleton()->Allocate(sizeof(HUDData), 0, false);
         HUDData* pRaw = pMem ? new (pMem) HUDData() : 0;
         std::unique_ptr<HUDData> phudData(pRaw);
@@ -364,13 +364,13 @@ void GenerateHUDMessage(
         pRaw->bFlag = abFlag;
         pRaw->uiValue = auiValue;
         pRaw->uiValue2 = auiValue2;
-        UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_35;
+        UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         pQueue->AddMessage(InterfaceStrings::QHUDMenu(), kUIMessage_0, phudData);
     }
 }
 
 } // namespace
-}   // namespace ns_GenerateHUDMessage_BSFixedString_bool_u_int_u_int
+}   // namespace ns_GenerateHUDMessage_uint
 
 // @f4 0x140ae3520
 namespace ns_UIMessageQueue_AddMessage_HUDData {

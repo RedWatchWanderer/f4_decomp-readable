@@ -1,13 +1,14 @@
 // Functions of shared/tesforms/character/TESTopicInfo in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "BSTArray.h"
+#include <string.h>
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
-#include "BSTArray.h"
-#include <string.h>
 #include <new>
 #include "Setting.h"
 
@@ -36,12 +37,12 @@ static inline void* HeapAllocate(size_t size)
     return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
 }
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextSave
 {
-    explicit ContextSave(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSave(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
@@ -86,16 +87,16 @@ class TopicInfo;
 struct TextTable;
 
 struct VoiceTable;
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_TESTopicInfo_8(TextTable* table, void* entries, uint32_t hash, TopicInfo* const* key, const LocalString* value, uint32_t* slot);
-void BSTScatterTableBase_Rehash_TESTopicInfo_8(TextTable* table);
-bool BSTScatterTableKernel_SetAt_TESTopicInfo_9(VoiceTable* table, void* entries, uint32_t hash, TopicInfo* const* key, const BSFixedString* value, uint32_t* slot);
-void BSTScatterTableBase_Rehash_TESTopicInfo_9(VoiceTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_TESTopicInfo_BGSLocalizedString_NoOpPreviousValueFunctor(TextTable* table, void* entries, uint32_t hash, TopicInfo* const* key, const LocalString* value, uint32_t* slot);
+void BSTScatterTableBase_Rehash_TESTopicInfo_BGSLocalizedString(TextTable* table);
+bool BSTScatterTableKernel_SetAt_TESTopicInfo_BSFixedString_NoOpPreviousValueFunctor(VoiceTable* table, void* entries, uint32_t hash, TopicInfo* const* key, const BSFixedString* value, uint32_t* slot);
+void BSTScatterTableBase_Rehash_TESTopicInfo_BSFixedString(VoiceTable* table);
 
 static inline uint32_t HashPointer(void* key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
     return hash;
 }
 
@@ -107,8 +108,8 @@ struct TextTable
     void Insert(TopicInfo* key, const LocalString& value, uint32_t& slot)
     {
         uint32_t hash = HashPointer(key);
-        while (!BSTScatterTableKernel_SetAt_TESTopicInfo_8(this, entries, hash, &key, &value, &slot))
-            BSTScatterTableBase_Rehash_TESTopicInfo_8(this);
+        while (!BSTScatterTableKernel_SetAt_TESTopicInfo_BGSLocalizedString_NoOpPreviousValueFunctor(this, entries, hash, &key, &value, &slot))
+            BSTScatterTableBase_Rehash_TESTopicInfo_BGSLocalizedString(this);
     }
 };
 
@@ -120,8 +121,8 @@ struct VoiceTable
     void Insert(TopicInfo* key, const BSFixedString& value, uint32_t& slot)
     {
         uint32_t hash = HashPointer(key);
-        while (!BSTScatterTableKernel_SetAt_TESTopicInfo_9(this, entries, hash, &key, &value, &slot))
-            BSTScatterTableBase_Rehash_TESTopicInfo_9(this);
+        while (!BSTScatterTableKernel_SetAt_TESTopicInfo_BSFixedString_NoOpPreviousValueFunctor(this, entries, hash, &key, &value, &slot))
+            BSTScatterTableBase_Rehash_TESTopicInfo_BSFixedString(this);
     }
 };
 class TESForm
@@ -176,10 +177,10 @@ uint8_t TESFile_GetTESForm(TESFile* file);
 void    TESForm_LoadForm(TopicInfo* form, TESFile* file);
 int32_t TESFile_GetTESChunk(TESFile* file);
 bool    TESFile_NextChunk(TESFile* file);
-bool    TESFile_GetChunkData_void_u_int(TESFile* file, void* buffer, uint32_t size);
+bool    TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
 void    TESForm_LoadVMData(TopicInfo* form, TESFile* file);
 void    TESForm_LoadSoundTagComponent(TopicInfo* form, TESFile* file);
-void    MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
+void    MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
 void    MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
 void    BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
 void    TESTopicInfo_SetForcedAlias(TopicInfo* info, uint32_t value);
@@ -194,11 +195,11 @@ void    TESTopicInfo_SetSpeaker(TopicInfo* info, uint32_t value);
 void    TESTopicInfo_SetParentInfoGroup(TopicInfo* info, uint32_t value);
 void    TESResponse_SetSpeakerIdle(TopicResponse* response, uint32_t value);
 void    TESResponse_SetListenerIdle(TopicResponse* response, uint32_t value);
-void    BGSLocalizedString_ctor_void(LocalString* text);
+void    BGSLocalizedString_ctor(LocalString* text);
 void    BGSLocalizedString_LoadChunk(LocalString* text, TESFile* file);
 void    BSFixedStringCS_dtor(LocalString* text);
 void    TESTopicInfo_SetSoundOutputModel(TopicInfo* info, uint32_t value);
-void    BSFixedString_ctor_void(BSFixedString* text);
+void    BSFixedString_ctor(BSFixedString* text);
 void    TESFile_GetChunkString(TESFile* file, BSFixedString* text);
 int32_t BSFixedString_QLength(BSFixedString* text);
 void    TESTopicInfo_SetQuestStages(TopicInfo* info, uint16_t first, uint16_t second);
@@ -224,7 +225,7 @@ bool TopicInfo::TESTopicInfo_Load(TESFile* file)
         case 0x41464c41:
             {
                 value = 0xFFFFFFFF;
-                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                TESFile_GetChunkData_uint(file, &value, 4);
                 TESTopicInfo_SetForcedAlias(this, value);
             }
             break;
@@ -238,7 +239,7 @@ bool TopicInfo::TESTopicInfo_Load(TESFile* file)
         case 0x41544144:
             {
                 InfoData data;
-                if (TESFile_GetChunkData_void_u_int(file, &data, 8)) {
+                if (TESFile_GetChunkData_uint(file, &data, 8)) {
                     infoFlags = data.flags;
                     resetHours = (uint16_t)(uint32_t)(data.resetHours * 65535.0f);
                 }
@@ -248,9 +249,9 @@ bool TopicInfo::TESTopicInfo_Load(TESFile* file)
             {
                 ContextSave context(0x62);
                 ScrapBuffer buffer;
-                MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&buffer, file->chunkSize, 8);
+                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
                 char* text = buffer.data;
-                TESFile_GetChunkData_void_u_int(file, text, file->chunkSize);
+                TESFile_GetChunkData_uint(file, text, file->chunkSize);
                 SetFormEditorID(text);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
                 context.Restore();
@@ -262,7 +263,7 @@ bool TopicInfo::TESTopicInfo_Load(TESFile* file)
         case 0x43434e49:
             {
                 value = 0;
-                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                TESFile_GetChunkData_uint(file, &value, 4);
                 TESTopicInfo_SetChallengeLevel(this, value);
             }
             break;
@@ -273,14 +274,14 @@ bool TopicInfo::TESTopicInfo_Load(TESFile* file)
         case 0x45455247:
             {
                 value = 0;
-                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                TESFile_GetChunkData_uint(file, &value, 4);
                 TESTopicInfo_SetGreetDistance(this, value);
             }
             break;
         case 0x45435354:
             {
                 value = 0;
-                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                TESFile_GetChunkData_uint(file, &value, 4);
                 TESTopicInfo_SetScene(this, value);
             }
             break;
@@ -297,70 +298,70 @@ bool TopicInfo::TESTopicInfo_Load(TESFile* file)
             }
             break;
         case 0x49545351:
-            TESFile_GetChunkData_void_u_int(file, &quest, 4);
+            TESFile_GetChunkData_uint(file, &quest, 4);
             TESForm::AddCompileIndex(quest, file);
             break;
         case 0x46415253:
             if (current) {
                 value = 0;
-                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                TESFile_GetChunkData_uint(file, &value, 4);
                 TESResponse_SetCameraPath(current, value);
             }
             break;
         case 0x4d414e41:
             {
                 value = 0;
-                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                TESFile_GetChunkData_uint(file, &value, 4);
                 TESTopicInfo_SetSpeaker(this, value);
             }
             break;
         case 0x4d414e50:
-            TESFile_GetChunkData_void_u_int(file, &previous, 4);
+            TESFile_GetChunkData_uint(file, &previous, 4);
             if (previous)
                 TESForm::AddCompileIndex(previous, file);
             break;
         case 0x4d414e45:
-            TESFile_GetChunkData_void_u_int(file, &infoFlags, 4);
+            TESFile_GetChunkData_uint(file, &infoFlags, 4);
             break;
         case 0x4d414e44:
             {
                 value = 0;
-                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                TESFile_GetChunkData_uint(file, &value, 4);
                 unk30 = value;
             }
             break;
         case 0x4d414e47:
             {
                 value = 0;
-                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                TESFile_GetChunkData_uint(file, &value, 4);
                 TESTopicInfo_SetParentInfoGroup(this, value);
             }
             break;
         case 0x4d414e53:
             if (current) {
                 value = 0;
-                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                TESFile_GetChunkData_uint(file, &value, 4);
                 TESResponse_SetSpeakerIdle(current, value);
             }
             break;
         case 0x4d414e4c:
             if (current) {
                 value = 0;
-                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                TESFile_GetChunkData_uint(file, &value, 4);
                 TESResponse_SetListenerIdle(current, value);
             }
             break;
         case 0x4d414e54:
             if (current) {
                 shortValue = 0;
-                TESFile_GetChunkData_void_u_int(file, &shortValue, 2);
+                TESFile_GetChunkData_uint(file, &shortValue, 2);
                 current->unk10 = shortValue;
             }
             break;
         case 0x4d414e52:
             {
                 LocalString text;
-                BGSLocalizedString_ctor_void(&text);
+                BGSLocalizedString_ctor(&text);
                 BGSLocalizedString_LoadChunk(&text, file);
                 AllPromptMap_at_8.Insert(this, text, value);
                 BSFixedStringCS_dtor(&text);
@@ -369,14 +370,14 @@ bool TopicInfo::TESTopicInfo_Load(TESFile* file)
         case 0x4d414e4f:
             {
                 value = 0;
-                if (TESFile_GetChunkData_void_u_int(file, &value, 4))
+                if (TESFile_GetChunkData_uint(file, &value, 4))
                     TESTopicInfo_SetSoundOutputModel(this, value);
             }
             break;
         case 0x4d414e49:
             {
                 value = 0;
-                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                TESFile_GetChunkData_uint(file, &value, 4);
                 favorLevel = (uint8_t)value;
             }
             break;
@@ -386,7 +387,7 @@ bool TopicInfo::TESTopicInfo_Load(TESFile* file)
         case 0x52564f49:
             {
                 BSFixedString text;
-                BSFixedString_ctor_void(&text);
+                BSFixedString_ctor(&text);
                 TESFile_GetChunkString(file, &text);
                 if (BSFixedString_QLength(&text)) {
                     AllOverrideFilenameMap_at_8.Insert(this, text, value);
@@ -396,7 +397,7 @@ bool TopicInfo::TESTopicInfo_Load(TESFile* file)
         case 0x51444f4d:
             {
                 value = 0;
-                if (TESFile_GetChunkData_void_u_int(file, &value, 4))
+                if (TESFile_GetChunkData_uint(file, &value, 4))
                     unk28 = value;
             }
             break;
@@ -408,14 +409,14 @@ bool TopicInfo::TESTopicInfo_Load(TESFile* file)
                 IndexPair pair;
                 pair.first = TESQuestStage_usInvalidStageIndexC;
                 pair.second = TESQuestStage_usInvalidStageIndexC;
-                TESFile_GetChunkData_void_u_int(file, &pair, 4);
+                TESFile_GetChunkData_uint(file, &pair, 4);
                 TESTopicInfo_SetQuestStages(this, pair.first, pair.second);
             }
             break;
         case 0x56544e49:
             {
                 value = 0;
-                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                TESFile_GetChunkData_uint(file, &value, 4);
                 TESTopicInfo_SetScenePhaseIndex(this, value);
             }
             break;
@@ -456,6 +457,387 @@ bool TopicInfo::TESTopicInfo_Load(TESFile* file)
     return true;
 }
 }   // namespace ns_TESTopicInfo_Load
+
+// @f4 0x140621040
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_TESTopicInfo_SetChildInfoSaid {
+// TESTopicInfo::SetChildInfoSaid (0x140621040): records that one of this info's child infos was said.
+#define BSTARRAY_SPECIAL_MEMBERS
+
+namespace BSCRC32
+{
+    void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
+    void GenerateCRC(unsigned int& uiCRC, unsigned int uiData, unsigned int uiSeed);
+}
+
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        kStop = 0,
+        kContinue = 1
+    };
+}
+
+template <class T1, class T2>
+struct BSTTuple
+{
+    T1 first;
+    T2 second;
+};
+
+struct BSTScatterTableDefaultKVStorage
+{
+};
+
+template <class Key>
+struct BSTScatterTableDefaultHashPolicy
+{
+    unsigned int operator()(const Key& kKey) const
+    {
+        unsigned int uiHash;
+        BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey, 0);
+        return uiHash;
+    }
+};
+
+template <class Key, class Value, class Storage>
+struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+
+template <class Entry>
+struct BSTScatterTableHeapAllocator
+{
+};
+
+template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
+struct BSTScatterTableTraits
+{
+    typedef Key key_type;
+    typedef Value value_type;
+    typedef BSTScatterTableEntry<Key, Value, Storage> entry_type;
+    typedef HashPolicy hash_policy;
+};
+
+// src: modding community (layout)
+template <class Traits>
+class BSTScatterTableBase
+{
+public:
+    typedef typename Traits::key_type key_type;
+    typedef typename Traits::value_type value_type;
+    typedef typename Traits::entry_type entry_type;
+
+    bool QContainsKey(const key_type& kKey) const { return QContainsKeyImpl(kKey); }
+    template <class V>
+    bool GetValue(const key_type& kKey, V& rValue) const { return GetValueImpl(kKey, typename Traits::hash_policy()(kKey), rValue); }
+    entry_type* GetEntry(const key_type& kKey) const { return FindImpl(kKey); }
+
+    class const_iterator
+    {
+    public:
+        const_iterator(entry_type* apData, unsigned int auiCapacity) : pEntry(0), pEnd(0)
+        {
+            if (apData)
+            {
+                pEnd = apData + auiCapacity;
+                pEntry = apData;
+                while (!Done())
+                    ++pEntry;
+            }
+        }
+        // The end position.
+        explicit const_iterator(entry_type* apEntry) : pEntry(apEntry), pEnd(apEntry) {}
+        bool Done() const { return pEntry >= pEnd || pEntry->pNext; }
+        const_iterator& operator++()
+        {
+            do
+            {
+                ++pEntry;
+            } while (pEntry < pEnd && !pEntry->pNext);
+            return *this;
+        }
+        bool operator!=(const const_iterator& rhs) const { return pEntry != rhs.pEntry; }
+        entry_type& operator*() const { return *pEntry; }
+        entry_type* operator->() const { return pEntry; }
+        entry_type* pEntry;
+        entry_type* pEnd;
+    };
+    const_iterator begin() const { return const_iterator(pEntries, uiCapacity); }
+    const_iterator end() const { return const_iterator(pEntries ? pEntries + uiCapacity : 0); }
+    unsigned int QSize() const { return uiCapacity - uiFree; }
+
+protected:
+    template <class> friend class BSTScatterTableKernel;
+
+    entry_type* FindImpl(const key_type& kKey, unsigned int uiHash) const
+    {
+        entry_type* pFound = 0;
+        if (pEntries)
+        {
+            entry_type* pEntry = &pEntries[uiHash & (uiCapacity - 1)];
+            if (pEntry && pEntry->pNext)
+            {
+                do
+                {
+                    if (pEntry->kKey == kKey)
+                    {
+                        pFound = pEntry;
+                        break;
+                    }
+                    pEntry = pEntry->pNext;
+                    if (!pEntry)
+                        break;
+                } while (pEntry != pSentinel);
+            }
+        }
+        return pFound;
+    }
+
+    bool QContainsKeyImpl(const key_type& kKey) const;
+
+    // Visit every value until the functor stops.
+    template <class F>
+    void ForEachImpl(F& aFunctor) const
+    {
+        const_iterator it = begin();
+        const_iterator itEnd = end();
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+            eResult = aFunctor(it->kKey, it->kValue);
+    }
+
+    template <class V>
+    bool GetValueImpl(const key_type& kKey, unsigned int uiHash, V& rValue) const
+    {
+        entry_type* pEntry = FindImpl(kKey, uiHash);
+        bool bFound = pEntry ? true : false;
+        if (bFound)
+            rValue = pEntry->kValue;
+        return bFound;
+    }
+
+private:
+    void Rehash();
+
+protected:
+    unsigned int uiPad00;
+    unsigned int uiCapacity;
+    unsigned int uiFree;
+    unsigned int uiGood;
+    entry_type* pSentinel;
+    unsigned __int64 uiAllocatorPad;
+    entry_type* pEntries;
+};
+
+template <class Traits>
+inline bool BSTScatterTableBase<Traits>::QContainsKeyImpl(const key_type& kKey) const
+{
+    unsigned int uiHash = typename Traits::hash_policy()(kKey);
+    entry_type* pFound = 0;
+    if (pEntries)
+    {
+        entry_type* pEntry = &pEntries[uiHash & (uiCapacity - 1)];
+        if (pEntry && pEntry->pNext)
+        {
+            do
+            {
+                if (pEntry->kKey == kKey)
+                {
+                    pFound = pEntry;
+                    break;
+                }
+                pEntry = pEntry->pNext;
+                if (!pEntry)
+                    break;
+            } while (pEntry != pSentinel);
+        }
+    }
+    return pFound ? true : false;
+}
+
+
+template <class Traits>
+class BSTScatterTableKernel : public BSTScatterTableBase<Traits>
+{
+public:
+    typedef typename Traits::key_type key_type;
+    typedef typename Traits::value_type value_type;
+    typedef typename Traits::entry_type entry_type;
+
+    struct NoOpPreviousValueFunctor
+    {
+    };
+
+    entry_type* GetNewEntry(entry_type* apEntries);
+
+    template <class F>
+    bool SetAt(entry_type* apEntries, unsigned int auiHash, const key_type& akKey, const value_type& akValue, F& arFunctor);
+
+    __forceinline void SetAt(const key_type& akKey, const value_type& akValue)
+    {
+        unsigned int uiHash = typename Traits::hash_policy()(akKey);
+        NoOpPreviousValueFunctor kFunctor;
+        while (!SetAt(this->pEntries, uiHash, akKey, akValue, kFunctor))
+            this->Rehash();
+    }
+};
+
+
+// Stores the value under the key; false when the table must grow first.
+template <class Traits>
+template <class F>
+bool BSTScatterTableKernel<Traits>::SetAt(entry_type* apEntries, unsigned int auiHash, const key_type& akKey, const value_type& akValue, F& arFunctor)
+{
+    if (!apEntries)
+        return false;
+    entry_type* pBucket = &apEntries[auiHash & (this->uiCapacity - 1)];
+    if (!pBucket->pNext)
+    {
+        pBucket->kKey = akKey;
+        pBucket->kValue = akValue;
+        pBucket->pNext = this->pSentinel;
+        --this->uiFree;
+        return true;
+    }
+    entry_type* pEntry = pBucket;
+    do
+    {
+        if (pEntry->kKey == akKey)
+        {
+            pEntry->kValue = akValue;
+            return true;
+        }
+        pEntry = pEntry->pNext;
+    } while (pEntry != this->pSentinel);
+
+    entry_type* pFree = GetNewEntry(apEntries);
+    if (!pFree)
+        return false;
+    entry_type* pHome = &apEntries[typename Traits::hash_policy()(pBucket->kKey) & (this->uiCapacity - 1)];
+    if (pBucket == pHome)
+    {
+        pFree->kKey = akKey;
+        pFree->kValue = akValue;
+        pFree->pNext = pBucket->pNext;
+        pBucket->pNext = pFree;
+    }
+    else
+    {
+        entry_type* pPrev = pHome;
+        while (pPrev->pNext != pBucket)
+            pPrev = pPrev->pNext;
+        memcpy_s(pFree, sizeof(entry_type), pBucket, sizeof(entry_type));
+        pPrev->pNext = pFree;
+        pBucket->pNext = this->pSentinel;
+        pBucket->kKey = akKey;
+        pBucket->kValue = akValue;
+    }
+    return true;
+}
+
+template <class Key, class Value>
+struct BSTDefaultScatterTable : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatterTableDefaultKVStorage,
+                                public BSTScatterTableKernel<BSTScatterTableTraits<Key, Value, BSTScatterTableDefaultKVStorage,
+                                                                                   BSTScatterTableDefaultHashPolicy<Key>,
+                                                                                   BSTScatterTableHeapAllocator<BSTScatterTableEntry<Key, Value, BSTScatterTableDefaultKVStorage> >,
+                                                                                   8> >
+{
+};
+
+template <class Key, class Value, template <class, class> class Table>
+class BSTHashMap : public Table<Key, Value>
+{
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    BSTArray() {}
+
+    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
+};
+
+template <class T, class Allocator>
+unsigned int AddUnique(BSTArray<T, Allocator>& arArray, const T& arItem);
+
+class BSReadWriteLock
+{
+public:
+    void LockForWrite();
+    void UnlockWrite();
+
+    unsigned int uiWriterThread;    // 00
+    unsigned int uiLock;            // 04
+};
+
+class BSAutoWriteLock
+{
+public:
+    explicit BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
+    ~BSAutoWriteLock()
+    {
+        if (pLock)
+            pLock->UnlockWrite();
+    }
+
+    BSReadWriteLock* pLock;
+};
+
+// guards the said child infos
+extern BSReadWriteLock InfoMapLock;
+
+struct TOPIC_INFO_DATA
+{
+    unsigned short usFlags;     // 00
+};
+
+class TESTopicInfo
+{
+public:
+    void SetChildInfoSaid(const TESTopicInfo& arInfo);
+
+    unsigned int GetFormID() const { return iFormID; }
+    bool GetInitialized() const { return (iFormFlags >> 6) & 1; }
+    bool GetSayOnce() const { return (m_Data.usFlags >> 11) & 1; }
+    bool CanBeSaidAgain() const { return !GetSayOnce(); }
+
+    char cPad00[0x10];
+    unsigned int iFormFlags;    // 10
+    unsigned int iFormID;       // 14
+    char cPad18[0x44 - 0x18];
+    TOPIC_INFO_DATA m_Data;     // 44
+};
+
+// the IDs of the child infos said for each info
+extern BSTHashMap<const TESTopicInfo*, BSTArray<unsigned int>*, BSTDefaultScatterTable> AllGroupSaidMap;
+
+// src: PC_PDB_2019 0x140621040
+void TESTopicInfo::SetChildInfoSaid(const TESTopicInfo& arInfo)
+{
+    if (GetInitialized())
+    {
+        if (CanBeSaidAgain())
+        {
+            BSAutoWriteLock kLock(&InfoMapLock);
+            BSTArray<unsigned int>* parray = 0;
+            if (!AllGroupSaidMap.GetValue(this, parray) || !parray)
+            {
+                parray = new BSTArray<unsigned int>;
+                AllGroupSaidMap.SetAt(this, parray);
+            }
+            AddUnique(*parray, arInfo.GetFormID());
+        }
+    }
+}
+}   // namespace ns_TESTopicInfo_SetChildInfoSaid
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140621840
 namespace ns_TESTopicInfo_GetForcedAlias {
@@ -1829,7 +2211,7 @@ public:
     bool bSceneStarting;
 };
 
-extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_7;
+extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 
 class TESTopicInfo : public TESForm
 {
@@ -1853,7 +2235,7 @@ void TESTopicInfo::StartScene(TESObjectREFR* apRef)
         if (pTopicSubtypeData_0_eType[pParentTopic->usSubtype].iCategory == 2 || (!pCurrent->QFlag6() && pCurrent->QFlag5()) || !pCurrent->ComputeSceneActorFlagValue(apRef, SCENE_ACTOR_FLAG_1))
         {
             if (pCurrent->QFlag5() && pScene->QFlag5())
-                BSTSingletonSDMBase_pinstanceS_7->bSceneStarting = true;
+                BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bSceneStarting = true;
             BGSScene* pSceneTemplate = pScene->pTemplateScene;
             if (BGSScene::Flag5Of(pScene, pSceneTemplate) && !(pCurrent->QFlag5() && BGSScene::Flag5Of(pScene, pSceneTemplate)))
             {
@@ -1900,65 +2282,6 @@ void TESTopicInfo::StartScene(TESObjectREFR* apRef)
 }
 }   // namespace ns_TESTopicInfo_StartScene
 
-// @f4 0x140623f50
-namespace ns_FindPlayerAddressData {
-class BSFixedString
-{
-public:
-    ~BSFixedString() throw();
-    void* pData;
-};
-
-class BSFixedStringCS
-{
-public:
-    void* pData;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase*) throw();
-
-struct PAFinder_ctor_
-{
-    PAFinder_ctor_(const BSFixedString& arPlayerName, BSFixedStringCS& arOutDisplayName, BSFixedString& arOutFileName);
-    ~PAFinder_ctor_() throw()
-    {
-        if (entries.data)
-        {
-            BSFixedString* it = (BSFixedString*)entries.data;
-            if (count.size)
-            {
-                size_t remaining = count.size;
-                do
-                {
-                    it->~BSFixedString();
-                    ++it;
-                    --remaining;
-                } while (remaining);
-            }
-            entries.Deallocate();
-            count.size = 0;
-        }
-        BSTArrayBase_dtor(&count);
-    }
-    void PADataVisitor_VisitEachPlayerAddress();
-
-    void* pad00;
-    BSScrapArrayAllocator entries;      // 0x08
-    BSTArrayBase count;                 // 0x20
-    char pad24[0x3c - 0x24];
-    bool found;                         // 0x3c
-    char pad3d[3];
-};
-
-// src: PC_PDB_2019 0x140623f50
-bool FindPlayerAddressData(const BSFixedString& arPlayerName, BSFixedStringCS& arOutDisplayName, BSFixedString& arOutFileName)
-{
-    PAFinder_ctor_ finder(arPlayerName, arOutDisplayName, arOutFileName);
-    finder.PADataVisitor_VisitEachPlayerAddress();
-    return finder.found;
-}
-}   // namespace ns_FindPlayerAddressData
-
 // @f4 0x1406273e0
 namespace ns_BSStringUtilities_Split_BSFixedStringCS_BSScrapArrayAllocator {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -1972,21 +2295,9 @@ struct Unknown_Functor {
 };
 
 // The empty string.
-extern const char string_2[];
+extern const char str_empty[];
 
 // The engine heap.  src: f4decomp_symbols.json (MemoryManager::AutoScrapBuffer members)
-class MemoryManager {
-public:
-    // A block of scrap memory freed when it goes out of scope.
-    class AutoScrapBuffer {
-    public:
-        AutoScrapBuffer(size_t auiSize, size_t auiAlignment);
-        ~AutoScrapBuffer();
-
-        void* pPtr;
-    };
-};
-
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedStringCS members)
 class BSFixedStringCS {
 public:
@@ -2044,7 +2355,7 @@ void BSStringUtilities_Split_BSFixedStringCS_BSScrapArrayAllocator(const char* a
     strcpy_s(text, length, apString);
     arSplitStrings.Clear();
     if (abAllowEmptyFields && length > 1 && apSplitOn && *apString == *apSplitOn) {
-        arSplitStrings.BSTArray_BSFixedStringCS_BSScrapArrayAllocator_Add(BSFixedStringCS(string_2));
+        arSplitStrings.BSTArray_BSFixedStringCS_BSScrapArrayAllocator_Add(BSFixedStringCS(str_empty));
     }
     char* ptokContext = nullptr;
     for (char* token = strtok_s(text, apSplitOn, &ptokContext); token; token = strtok_s(nullptr, apSplitOn, &ptokContext)) {
@@ -2058,7 +2369,7 @@ void BSStringUtilities_Split_BSFixedStringCS_BSScrapArrayAllocator(const char* a
         }
     }
     if (abAllowEmptyFields && length > 1 && strchr(apSplitOn, apString[length - 2])) {
-        arSplitStrings.BSTArray_BSFixedStringCS_BSScrapArrayAllocator_Add(BSFixedStringCS(string_2));
+        arSplitStrings.BSTArray_BSFixedStringCS_BSScrapArrayAllocator_Add(BSFixedStringCS(str_empty));
     }
 }
 }   // namespace ns_BSStringUtilities_Split_BSFixedStringCS_BSScrapArrayAllocator

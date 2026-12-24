@@ -9,7 +9,7 @@
 #include <stdarg.h>
 
 // @f4 0x140b99a10
-namespace ns_lambda_28924bb7_operator_call {
+namespace ns_PipboyQuestMenu_lambda_28924bb7_operator_call {
 struct GFxValue;
 
 class BSFixedString {
@@ -21,14 +21,14 @@ public:
 };
 
 struct LocalString;
-void BSFixedStringCS_ctor_BSFixedString(LocalString* self, const LocalString* other);
+void BSFixedStringCS_ctor_2(LocalString* self, const LocalString* other);
 void BSFixedStringCS_dtor(LocalString* self);
 
 struct LocalString {
     void* data;
 
     LocalString(const LocalString& other) {
-        BSFixedStringCS_ctor_BSFixedString(this, &other);
+        BSFixedStringCS_ctor_2(this, &other);
     }
 
     ~LocalString() {
@@ -46,14 +46,14 @@ extern BSFixedString PipboyQuestData_TypeKeySC;
 extern BSFixedString PipboyQuestData_SortValKeySC;
 extern BSFixedString PipboyQuestData_DescriptionKeySC;
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 void Scaleform_GFx_Movie_CreateObject(void* movie, GFxValue* result, const char* className, const GFxValue* args, uint32_t argCount);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, GFxValue* val, void* data);
 bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* objInterface, void* data, const char* name, const GFxValue* val, bool isDisplayObject);
 bool Scaleform_GFx_Value_ObjectInterface_PushBack(void* objInterface, void* data, const GFxValue* val);
-LocalString BSFixedStringCS_ctor_BSFixedString_2(const LocalString& source);
+LocalString BSFixedStringCS_ctor_3(const LocalString& source);
 const char* BSFixedStringCS_QString(const LocalString& self);
-BSFixedString BSFixedString_ctor_BSFixedString_2(const BSFixedString& source);
+BSFixedString BSFixedString_ctor_3(const BSFixedString& source);
 const char* BSFixedString_QString(const BSFixedString& self);
 
 struct GFxValue {
@@ -151,7 +151,7 @@ struct ValueMap {
     template <class T>
     bool Lookup(const BSFixedString& key, T*& value) const {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key.data, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, key.data, 0);
         ValueEntry* result = 0;
         if (entries) {
             ValueEntry* e = &entries[(size_t)hash & (capacity - 1)];
@@ -198,17 +198,17 @@ struct EntryBuilder {
     GFxValue* list;
 };
 // src: STRING "swfFile"
-uint32_t lambda_28924bb7_operator_call(EntryBuilder* self, ValueMap* map) {
+uint32_t PipboyQuestMenu_lambda_28924bb7_operator_call(EntryBuilder* self, ValueMap* map) {
     GFxValue entry;
     self->holder->CreateObject(&entry);
 
     {
         LocalStringValue* v = map->Get<LocalStringValue>(PipboyQuestData_TextKeySC);
-        entry.SetMember("text", GFxValue(BSFixedStringCS_QString(BSFixedStringCS_ctor_BSFixedString_2(LocalString(v->value)))));
+        entry.SetMember("text", GFxValue(BSFixedStringCS_QString(BSFixedStringCS_ctor_3(LocalString(v->value)))));
     }
     {
         FixedStringValue* v = map->Get<FixedStringValue>(PipboyQuestData_SWFFileKeySC);
-        entry.SetMember("swfFile", GFxValue(BSFixedString_QString(BSFixedString_ctor_BSFixedString_2(v->GetValue()))));
+        entry.SetMember("swfFile", GFxValue(BSFixedString_QString(BSFixedString_ctor_3(v->GetValue()))));
     }
     {
         UIntValue* v = map->Get<UIntValue>(PipboyQuestData_FormIDKeySC);
@@ -237,17 +237,17 @@ uint32_t lambda_28924bb7_operator_call(EntryBuilder* self, ValueMap* map) {
     {
         LocalStringValue* v = map->Get<LocalStringValue>(PipboyQuestData_DescriptionKeySC);
         if (v) {
-            entry.SetMember("description", GFxValue(BSFixedStringCS_QString(BSFixedStringCS_ctor_BSFixedString_2(LocalString(v->value)))));
+            entry.SetMember("description", GFxValue(BSFixedStringCS_QString(BSFixedStringCS_ctor_3(LocalString(v->value)))));
         }
     }
 
     self->list->PushBack(entry);
     return 1;
 }
-}   // namespace ns_lambda_28924bb7_operator_call
+}   // namespace ns_PipboyQuestMenu_lambda_28924bb7_operator_call
 
 // @f4 0x140b9a210
-namespace ns_lambda_bc6a57aa_operator_call {
+namespace ns_PipboyQuestMenu_lambda_bc6a57aa_operator_call {
 using Scaleform::GFx::Movie;
 using Scaleform::GFx::Value;
 
@@ -383,10 +383,10 @@ BSString &BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(BSStri
 }
 
 
-extern const char string_2[];
+extern const char str_empty[];
 extern const char *sHUDFailed_UpperCase_uValue_str, *sOr_uValue_str;
 
-static inline const char *text(const BSString &s) { return s.pString ? s.pString : string_2; }
+static inline const char *text(const BSString &s) { return s.pString ? s.pString : str_empty; }
 
 static __forceinline void clearText(BSString &s) {
   char *old = s.pString;
@@ -418,7 +418,7 @@ template <class T> struct Primitive : PipboyValue {
   T value;
   T GetValue() const { return value; }
 };
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &, unsigned __int64, unsigned);
+extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
 struct MemberMapStorage {
   struct Entry {
     BSFixedString key;
@@ -432,7 +432,7 @@ struct MemberMapStorage {
   Entry *entries;
   Entry *Find(const BSFixedString &key) const {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, (unsigned __int64)key.pData, 0);
+    BSCRC32_GenerateCRC_uint64(hash, (unsigned __int64)key.pData, 0);
     Entry *match = 0;
     Entry *e = 0;
     if (entries) {
@@ -556,4 +556,4 @@ unsigned ObjectiveClosure::operator()(PipboyObject &arObjective) const {
 
   return 1;
 }
-}   // namespace ns_lambda_bc6a57aa_operator_call
+}   // namespace ns_PipboyQuestMenu_lambda_bc6a57aa_operator_call

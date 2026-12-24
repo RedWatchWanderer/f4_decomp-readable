@@ -38,7 +38,7 @@ namespace {
     };
 }
 
-extern BSTSmallArray<MonitorEntry, 8> ActiveMonitorsA_2; // ActiveMonitorsA
+extern BSTSmallArray<MonitorEntry, 8> ActiveMonitorsA; // ActiveMonitorsA
 
 namespace {
     struct ReverbEntry {
@@ -67,13 +67,13 @@ namespace {
     // src: PC_PDB_2019 0x141af4990
     void BSXAudio2Graph::SetMonitorSendOnVoice(IXAudio2SourceVoice* apVoice, unsigned int auiInChannels,
                                                unsigned int auiMonitorID, float afSendLevel) {
-        if (monitorEnabled && apVoice && ActiveMonitorsA_2[auiMonitorID].effect && ActiveMonitorsA_2[auiMonitorID].voice) {
+        if (monitorEnabled && apVoice && ActiveMonitorsA[auiMonitorID].effect && ActiveMonitorsA[auiMonitorID].voice) {
             if (auiInChannels == 1) {
-                IXAudio2SubmixVoice* pMonitorVoice = ActiveMonitorsA_2[auiMonitorID].effect && ActiveMonitorsA_2[auiMonitorID].voice ? ActiveMonitorsA_2[auiMonitorID].voice : NULL;
+                IXAudio2SubmixVoice* pMonitorVoice = ActiveMonitorsA[auiMonitorID].effect && ActiveMonitorsA[auiMonitorID].voice ? ActiveMonitorsA[auiMonitorID].voice : NULL;
                 apVoice->SetOutputMatrix(pMonitorVoice, 1, 1, &afSendLevel);
             } else if (auiInChannels == 2) {
                 float fmonLevelA[2] = {afSendLevel * 0.5011872f, afSendLevel * 0.5011872f};
-                IXAudio2SubmixVoice* pMonitorVoice = ActiveMonitorsA_2[auiMonitorID].effect && ActiveMonitorsA_2[auiMonitorID].voice ? ActiveMonitorsA_2[auiMonitorID].voice : NULL;
+                IXAudio2SubmixVoice* pMonitorVoice = ActiveMonitorsA[auiMonitorID].effect && ActiveMonitorsA[auiMonitorID].voice ? ActiveMonitorsA[auiMonitorID].voice : NULL;
                 apVoice->SetOutputMatrix(pMonitorVoice, 2, 1, fmonLevelA);
             }
         }

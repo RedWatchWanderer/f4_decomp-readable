@@ -17,9 +17,9 @@
 #include <ctype.h>
 
 // @f4 0x142624d90
-namespace ns_bnet_ElementNode_GetElementNodeArray {
-extern void std_vector_Reallocate_8(void* self, size_t newCap);
-extern void std_vector_Reserve_9(void* self, size_t count);
+namespace ns_bnet_ElementNode_GetElementNodeArray_64 {
+extern void std_vector_Reallocate_ElementNode(void* self, size_t newCap);
+extern void std_vector_Reserve_ElementNode(void* self, size_t count);
 
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char*);
@@ -45,7 +45,7 @@ namespace std {
                 if (count > static_cast<size_t>(0x1fffffffffffffffULL)) {
                     _Xlength_error("vector<T> too long");
                 }
-                std_vector_Reallocate_8(this, count);
+                std_vector_Reallocate_ElementNode(this, count);
             }
         }
 
@@ -53,13 +53,13 @@ namespace std {
             if (&val < _Mylast && _Myfirst <= &val) {
                 size_t idx = static_cast<size_t>(&val - _Myfirst);
                 if (_Mylast == _Myend) {
-                    std_vector_Reserve_9(this, 1);
+                    std_vector_Reserve_ElementNode(this, 1);
                 }
                 new (_Mylast) T(_Myfirst[idx]);
                 ++_Mylast;
             } else {
                 if (_Mylast == _Myend) {
-                    std_vector_Reserve_9(this, 1);
+                    std_vector_Reserve_ElementNode(this, 1);
                 }
                 new (_Mylast) T(val);
                 ++_Mylast;
@@ -74,7 +74,7 @@ namespace bnet {
 }
 
 extern int bnet_ElementNode_GetNodeReference(const bnet::ElementNode* self, const char* path, const bnet::ElementNode** outNode, int expectedType);
-struct _142626480_Holder {
+struct Holder {
     void ReserveAndCopy(size_t newCap);
 };
 
@@ -127,7 +127,7 @@ namespace bnet {
             } else {
                 size_t newSize = m_size + 1;
                 if (newSize > 64) {
-                    reinterpret_cast<_142626480_Holder*>(this)->ReserveAndCopy(newSize);
+                    reinterpret_cast<Holder*>(this)->ReserveAndCopy(newSize);
                     m_vec.push_back(val);
                     m_size = m_vec.size();
                 } else {
@@ -174,7 +174,7 @@ namespace bnet {
         return err;
     }
 }
-}   // namespace ns_bnet_ElementNode_GetElementNodeArray
+}   // namespace ns_bnet_ElementNode_GetElementNodeArray_64
 
 // @f4 0x1426266b0
 namespace ns_bnet_ElementNode_GetChildren {
@@ -193,7 +193,7 @@ void* bnet_ElementNode_GetChildren(UnkObject* self) {
 }   // namespace ns_bnet_ElementNode_GetChildren
 
 // @f4 0x14262ee50
-namespace ns_bnet_ElementNode_GetSubStringArray {
+namespace ns_bnet_ElementNode_GetSubStringArray_40 {
 struct StringView {
   const char *text;
   size_t length;
@@ -221,28 +221,28 @@ struct ResponseStrings {
   StringView *first, *last, *limit;
   size_t count;
   StringView fixed[40];
-  void std_vector_Reallocate_10(size_t capacity);
-  void std_vector_Reserve_11(size_t additional);
-  void bnet_impl_FixedVector_CopyStaticToDynamic_12(size_t needed);
+  void std_vector_Reallocate_JsonSubString(size_t capacity);
+  void std_vector_Reserve_JsonSubString(size_t additional);
+  void bnet_impl_FixedVector_CopyStaticToDynamic_JsonSubString_40(size_t needed);
 
   void reserve(size_t size) {
     if (size > (first != last ? size_t(limit - first) : 40) &&
         size_t(limit - first) < size) {
       if (size > size_t(-1) / sizeof(StringView))
         std::_Xlength_error("vector<T> too long");
-      std_vector_Reallocate_10(size);
+      std_vector_Reallocate_JsonSubString(size);
     }
   }
   void appendDynamic(const StringView &value) {
     if (&value < last && first <= &value) {
       const size_t index = &value - first;
       if (last == limit)
-        std_vector_Reserve_11(1);
+        std_vector_Reserve_JsonSubString(1);
       const StringView &existing = first[index];
       new (last) StringView(existing);
     } else {
       if (last == limit)
-        std_vector_Reserve_11(1);
+        std_vector_Reserve_JsonSubString(1);
       new (last) StringView(value);
     }
     ++last;
@@ -254,7 +254,7 @@ struct ResponseStrings {
     } else {
       const size_t next = count + 1;
       if (next > 40) {
-        bnet_impl_FixedVector_CopyStaticToDynamic_12(next);
+        bnet_impl_FixedVector_CopyStaticToDynamic_JsonSubString_40(next);
         appendDynamic(value);
       } else {
         new (fixed + (next - 1)) StringView(value);
@@ -263,7 +263,7 @@ struct ResponseStrings {
     }
   }
 };
-int bnet_ElementNode_GetSubStringArray(const ResponseNode *root, const char *key,
+int bnet_ElementNode_GetSubStringArray_40(const ResponseNode *root, const char *key,
                   ResponseStrings *output) {
   if (output->first != output->last)
     output->last = output->first;
@@ -282,7 +282,7 @@ int bnet_ElementNode_GetSubStringArray(const ResponseNode *root, const char *key
   }
   return result;
 }
-}   // namespace ns_bnet_ElementNode_GetSubStringArray
+}   // namespace ns_bnet_ElementNode_GetSubStringArray_40
 
 // @f4 0x142630350
 namespace ns_bnet_ElementNode_GetType {
@@ -310,7 +310,7 @@ void* bnet_ElementNode_GetValue(UnkObject* self) {
 }   // namespace ns_bnet_ElementNode_GetValue
 
 // @f4 0x1426310c0
-namespace ns_bnet_ElementNode_GetSubStringArray_2 {
+namespace ns_bnet_ElementNode_GetSubStringArray_16 {
 struct StringView {
   const char *text;
   size_t length;
@@ -338,28 +338,28 @@ struct ShortResponseStrings {
   StringView *first, *last, *limit;
   size_t count;
   StringView fixed[16];
-  void std_vector_Reallocate_10(size_t capacity);
-  void std_vector_Reserve_11(size_t additional);
-  void bnet_impl_FixedVector_CopyStaticToDynamic_14(size_t needed);
+  void std_vector_Reallocate_JsonSubString(size_t capacity);
+  void std_vector_Reserve_JsonSubString(size_t additional);
+  void bnet_impl_FixedVector_CopyStaticToDynamic_JsonSubString_16(size_t needed);
 
   void reserve(size_t size) {
     if (size > (first != last ? size_t(limit - first) : 16) &&
         size_t(limit - first) < size) {
       if (size > size_t(-1) / sizeof(StringView))
         std::_Xlength_error("vector<T> too long");
-      std_vector_Reallocate_10(size);
+      std_vector_Reallocate_JsonSubString(size);
     }
   }
   void appendDynamic(const StringView &value) {
     if (&value < last && first <= &value) {
       const size_t index = &value - first;
       if (last == limit)
-        std_vector_Reserve_11(1);
+        std_vector_Reserve_JsonSubString(1);
       const StringView &existing = first[index];
       new (last) StringView(existing);
     } else {
       if (last == limit)
-        std_vector_Reserve_11(1);
+        std_vector_Reserve_JsonSubString(1);
       new (last) StringView(value);
     }
     ++last;
@@ -371,7 +371,7 @@ struct ShortResponseStrings {
     } else {
       const size_t next = count + 1;
       if (next > 16) {
-        bnet_impl_FixedVector_CopyStaticToDynamic_14(next);
+        bnet_impl_FixedVector_CopyStaticToDynamic_JsonSubString_16(next);
         appendDynamic(value);
       } else {
         new (fixed + (next - 1)) StringView(value);
@@ -380,7 +380,7 @@ struct ShortResponseStrings {
     }
   }
 };
-int bnet_ElementNode_GetSubStringArray_2(const ResponseNode *root, const char *key,
+int bnet_ElementNode_GetSubStringArray_16(const ResponseNode *root, const char *key,
                   ShortResponseStrings *output) {
   if (output->first != output->last)
     output->last = output->first;
@@ -399,10 +399,10 @@ int bnet_ElementNode_GetSubStringArray_2(const ResponseNode *root, const char *k
   }
   return result;
 }
-}   // namespace ns_bnet_ElementNode_GetSubStringArray_2
+}   // namespace ns_bnet_ElementNode_GetSubStringArray_16
 
 // @f4 0x1426333f0
-namespace ns_bnet_ElementNode_GetSubStringArray_3 {
+namespace ns_bnet_ElementNode_GetSubStringArray_8 {
 struct StringView {
   const char *text;
   size_t length;
@@ -430,28 +430,28 @@ struct SmallResponseStrings {
   StringView *first, *last, *limit;
   size_t count;
   StringView fixed[8];
-  void std_vector_Reallocate_10(size_t capacity);
-  void std_vector_Reserve_11(size_t additional);
-  void bnet_impl_FixedVector_CopyStaticToDynamic_15(size_t needed);
+  void std_vector_Reallocate_JsonSubString(size_t capacity);
+  void std_vector_Reserve_JsonSubString(size_t additional);
+  void bnet_impl_FixedVector_CopyStaticToDynamic_JsonSubString_8(size_t needed);
 
   void reserve(size_t size) {
     if (size > (first != last ? size_t(limit - first) : 8) &&
         size_t(limit - first) < size) {
       if (size > size_t(-1) / sizeof(StringView))
         std::_Xlength_error("vector<T> too long");
-      std_vector_Reallocate_10(size);
+      std_vector_Reallocate_JsonSubString(size);
     }
   }
   void appendDynamic(const StringView &value) {
     if (&value < last && first <= &value) {
       const size_t index = &value - first;
       if (last == limit)
-        std_vector_Reserve_11(1);
+        std_vector_Reserve_JsonSubString(1);
       const StringView &existing = first[index];
       new (last) StringView(existing);
     } else {
       if (last == limit)
-        std_vector_Reserve_11(1);
+        std_vector_Reserve_JsonSubString(1);
       new (last) StringView(value);
     }
     ++last;
@@ -463,7 +463,7 @@ struct SmallResponseStrings {
     } else {
       const size_t next = count + 1;
       if (next > 8) {
-        bnet_impl_FixedVector_CopyStaticToDynamic_15(next);
+        bnet_impl_FixedVector_CopyStaticToDynamic_JsonSubString_8(next);
         appendDynamic(value);
       } else {
         new (fixed + (next - 1)) StringView(value);
@@ -472,7 +472,7 @@ struct SmallResponseStrings {
     }
   }
 };
-int bnet_ElementNode_GetSubStringArray_3(const ResponseNode *root, const char *key,
+int bnet_ElementNode_GetSubStringArray_8(const ResponseNode *root, const char *key,
                   SmallResponseStrings *output) {
   if (output->first != output->last)
     output->last = output->first;
@@ -491,12 +491,12 @@ int bnet_ElementNode_GetSubStringArray_3(const ResponseNode *root, const char *k
   }
   return result;
 }
-}   // namespace ns_bnet_ElementNode_GetSubStringArray_3
+}   // namespace ns_bnet_ElementNode_GetSubStringArray_8
 
 // @f4 0x142662bd0
-namespace ns_bnet_ElementNode_GetElementNodeArray_2 {
-extern void std_vector_Reallocate_8(void* self, size_t newCap);
-extern void std_vector_Reserve_9(void* self, size_t count);
+namespace ns_bnet_ElementNode_GetElementNodeArray_32 {
+extern void std_vector_Reallocate_ElementNode(void* self, size_t newCap);
+extern void std_vector_Reserve_ElementNode(void* self, size_t count);
 
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char*);
@@ -522,7 +522,7 @@ namespace std {
                 if (count > static_cast<size_t>(0x1fffffffffffffffULL)) {
                     _Xlength_error("vector<T> too long");
                 }
-                std_vector_Reallocate_8(this, count);
+                std_vector_Reallocate_ElementNode(this, count);
             }
         }
 
@@ -530,13 +530,13 @@ namespace std {
             if (&val < _Mylast && _Myfirst <= &val) {
                 size_t idx = static_cast<size_t>(&val - _Myfirst);
                 if (_Mylast == _Myend) {
-                    std_vector_Reserve_9(this, 1);
+                    std_vector_Reserve_ElementNode(this, 1);
                 }
                 new (_Mylast) T(_Myfirst[idx]);
                 ++_Mylast;
             } else {
                 if (_Mylast == _Myend) {
-                    std_vector_Reserve_9(this, 1);
+                    std_vector_Reserve_ElementNode(this, 1);
                 }
                 new (_Mylast) T(val);
                 ++_Mylast;
@@ -551,7 +551,7 @@ namespace bnet {
 }
 
 extern int bnet_ElementNode_GetNodeReference(const bnet::ElementNode* self, const char* path, const bnet::ElementNode** outNode, int expectedType);
-struct _142666220_Holder {
+struct Holder {
     void ReserveAndCopy(size_t newCap);
 };
 
@@ -604,7 +604,7 @@ namespace bnet {
             } else {
                 size_t newSize = m_size + 1;
                 if (newSize > 32) {
-                    reinterpret_cast<_142666220_Holder*>(this)->ReserveAndCopy(newSize);
+                    reinterpret_cast<Holder*>(this)->ReserveAndCopy(newSize);
                     m_vec.push_back(val);
                     m_size = m_vec.size();
                 } else {
@@ -651,7 +651,7 @@ namespace bnet {
         return err;
     }
 }
-}   // namespace ns_bnet_ElementNode_GetElementNodeArray_2
+}   // namespace ns_bnet_ElementNode_GetElementNodeArray_32
 
 // @f4 0x142681ee0
 namespace ns_bnet_ElementNode_dtor {
@@ -663,11 +663,11 @@ struct Object
     unsigned char m28; // +0x28
 };
 
-void bnet_impl_Array_dtor_2(void*);
+void bnet_impl_Array_dtor_ElementNode(void*);
 
 void bnet_ElementNode_dtor(Object* apArg1)
 {
-    bnet_impl_Array_dtor_2(&apArg1->m28);
+    bnet_impl_Array_dtor_ElementNode(&apArg1->m28);
 }
 }   // namespace ns_bnet_ElementNode_dtor
 
@@ -694,7 +694,7 @@ public:
             if (max_size() < auiCount) {
                 std::_Xlength_error("vector<T> too long");
             }
-            std_vector_Reallocate_8(auiCount);
+            std_vector_Reallocate_ElementNode(auiCount);
         }
     }
 
@@ -705,13 +705,13 @@ public:
         if (_Inside(&arValue)) {
             size_t uiIndex = &arValue - m_pFirst;
             if (m_pLast == m_pEnd) {
-                std_vector_Reserve_9(1);
+                std_vector_Reserve_ElementNode(1);
             }
             ::new (static_cast<void*>(m_pLast)) T(m_pFirst[uiIndex]);
             ++m_pLast;
         } else {
             if (m_pLast == m_pEnd) {
-                std_vector_Reserve_9(1);
+                std_vector_Reserve_ElementNode(1);
             }
             ::new (static_cast<void*>(m_pLast)) T(arValue);
             ++m_pLast;
@@ -719,9 +719,9 @@ public:
     }
 
     // vector::_Reallocate.
-    void std_vector_Reallocate_8(size_t auiCount);
+    void std_vector_Reallocate_ElementNode(size_t auiCount);
     // vector::_Reserve.
-    void std_vector_Reserve_9(size_t auiCount);
+    void std_vector_Reserve_ElementNode(size_t auiCount);
 
     T* m_pFirst;
     T* m_pLast;
@@ -779,9 +779,9 @@ ElementNode::ErrorCode ElementNode::GetElementNodeArray(const char* apName, Unkn
 }   // namespace ns_bnet_ElementNode_GetElementNodeArray_bnet_impl_Vector_bnet_ElementNode
 
 // @f4 0x142692a70
-namespace ns_bnet_ElementNode_GetElementNodeArray_3 {
-extern void std_vector_Reallocate_8(void* self, size_t newCap);
-extern void std_vector_Reserve_9(void* self, size_t count);
+namespace ns_bnet_ElementNode_GetElementNodeArray_5 {
+extern void std_vector_Reallocate_ElementNode(void* self, size_t newCap);
+extern void std_vector_Reserve_ElementNode(void* self, size_t count);
 
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char*);
@@ -807,7 +807,7 @@ namespace std {
                 if (count > static_cast<size_t>(0x1fffffffffffffffULL)) {
                     _Xlength_error("vector<T> too long");
                 }
-                std_vector_Reallocate_8(this, count);
+                std_vector_Reallocate_ElementNode(this, count);
             }
         }
 
@@ -815,13 +815,13 @@ namespace std {
             if (&val < _Mylast && _Myfirst <= &val) {
                 size_t idx = static_cast<size_t>(&val - _Myfirst);
                 if (_Mylast == _Myend) {
-                    std_vector_Reserve_9(this, 1);
+                    std_vector_Reserve_ElementNode(this, 1);
                 }
                 new (_Mylast) T(_Myfirst[idx]);
                 ++_Mylast;
             } else {
                 if (_Mylast == _Myend) {
-                    std_vector_Reserve_9(this, 1);
+                    std_vector_Reserve_ElementNode(this, 1);
                 }
                 new (_Mylast) T(val);
                 ++_Mylast;
@@ -836,7 +836,7 @@ namespace bnet {
 }
 
 extern int bnet_ElementNode_GetNodeReference(const bnet::ElementNode* self, const char* path, const bnet::ElementNode** outNode, int expectedType);
-extern void bnet_impl_FixedVector_CopyStaticToDynamic_20(void* self, size_t newCap);
+extern void bnet_impl_FixedVector_CopyStaticToDynamic_ElementNode_5(void* self, size_t newCap);
 
 namespace bnet {
     namespace _impl {
@@ -887,7 +887,7 @@ namespace bnet {
             } else {
                 size_t newSize = m_size + 1;
                 if (newSize > 5) {
-                    bnet_impl_FixedVector_CopyStaticToDynamic_20(this, newSize);
+                    bnet_impl_FixedVector_CopyStaticToDynamic_ElementNode_5(this, newSize);
                     m_vec.push_back(val);
                     m_size = m_vec.size();
                 } else {
@@ -934,7 +934,7 @@ namespace bnet {
         return err;
     }
 }
-}   // namespace ns_bnet_ElementNode_GetElementNodeArray_3
+}   // namespace ns_bnet_ElementNode_GetElementNodeArray_5
 
 // @f4 0x142696580
 namespace ns_bnet_ElementNode_GetKey {
@@ -949,9 +949,9 @@ void* bnet_ElementNode_GetKey(UnkObject* self) {
 }   // namespace ns_bnet_ElementNode_GetKey
 
 // @f4 0x142699870
-namespace ns_bnet_ElementNode_GetElementNodeArray_4 {
-extern void std_vector_Reallocate_8(void* self, size_t newCap);
-extern void std_vector_Reserve_9(void* self, size_t count);
+namespace ns_bnet_ElementNode_GetElementNodeArray {
+extern void std_vector_Reallocate_ElementNode(void* self, size_t newCap);
+extern void std_vector_Reserve_ElementNode(void* self, size_t count);
 
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char*);
@@ -977,7 +977,7 @@ namespace std {
                 if (count > static_cast<size_t>(0x1fffffffffffffffULL)) {
                     _Xlength_error("vector<T> too long");
                 }
-                std_vector_Reallocate_8(this, count);
+                std_vector_Reallocate_ElementNode(this, count);
             }
         }
 
@@ -985,13 +985,13 @@ namespace std {
             if (&val < _Mylast && _Myfirst <= &val) {
                 size_t idx = static_cast<size_t>(&val - _Myfirst);
                 if (_Mylast == _Myend) {
-                    std_vector_Reserve_9(this, 1);
+                    std_vector_Reserve_ElementNode(this, 1);
                 }
                 new (_Mylast) T(_Myfirst[idx]);
                 ++_Mylast;
             } else {
                 if (_Mylast == _Myend) {
-                    std_vector_Reserve_9(this, 1);
+                    std_vector_Reserve_ElementNode(this, 1);
                 }
                 new (_Mylast) T(val);
                 ++_Mylast;
@@ -1006,7 +1006,7 @@ namespace bnet {
 }
 
 extern int bnet_ElementNode_GetNodeReference(const bnet::ElementNode* self, const char* path, const bnet::ElementNode** outNode, int expectedType);
-struct _14269b3a0_Holder {
+struct Holder {
     void ReserveAndCopy(size_t newCap);
 };
 
@@ -1059,7 +1059,7 @@ namespace bnet {
             } else {
                 size_t newSize = m_size + 1;
                 if (newSize > 1) {
-                    reinterpret_cast<_14269b3a0_Holder*>(this)->ReserveAndCopy(newSize);
+                    reinterpret_cast<Holder*>(this)->ReserveAndCopy(newSize);
                     m_vec.push_back(val);
                     m_size = m_vec.size();
                 } else {
@@ -1106,7 +1106,7 @@ namespace bnet {
         return err;
     }
 }
-}   // namespace ns_bnet_ElementNode_GetElementNodeArray_4
+}   // namespace ns_bnet_ElementNode_GetElementNodeArray
 
 // @f4 0x14269f290
 namespace ns_bnet_ElementNode_AllocateChildren {
@@ -1127,7 +1127,7 @@ struct UnkTable1426
     UnkEntry1426* begin() { return pEntries; }
     UnkEntry1426* end() { return pEntries + uiCount; }
 
-    void bnet_impl_Array_clear_bnet_CustomArrayAllocator_bnet_ElementNode_u_int64(void* const* appShared, void* apArg);
+    void bnet_impl_Array_clear_ElementNode_CustomArrayAllocator_2(void* const* appShared, void* apArg);
 };
 
 class UnkOwner1426
@@ -1143,7 +1143,7 @@ public:
 // src: PC_PDB_2019 0x14269f290
 void UnkOwner1426::bnet_ElementNode_AllocateChildren(void* apArg)
 {
-    kTable.bnet_impl_Array_clear_bnet_CustomArrayAllocator_bnet_ElementNode_u_int64(&pShared, apArg);
+    kTable.bnet_impl_Array_clear_ElementNode_CustomArrayAllocator_2(&pShared, apArg);
     for (UnkEntry1426* pIter = kTable.begin(), *pEnd = kTable.end(); pIter != pEnd; ++pIter)
         pIter->pShared = pShared;
 }
@@ -1162,10 +1162,10 @@ struct StackObj20
     void* m8; // +0x8
 };
 
-extern const char string_183[];
+extern const char str_true[];
 
 extern "C" void* bnet_impl_StringUtil_CodePointLength_char(const char*);
-extern "C" int bnet_impl_StringUtil_Compare_char_char_u_int64(void*, const char*, void*);
+extern "C" int bnet_impl_StringUtil_Compare_char_uint64(void*, const char*, void*);
 extern "C" int bnet_ElementNode_GetNodeValue(void*, void*, void*, int);
 
 int bnet_ElementNode_GetBool(void* apArg1, void* apArg2, Object* apArg3)
@@ -1176,7 +1176,7 @@ int bnet_ElementNode_GetBool(void* apArg1, void* apArg2, Object* apArg3)
     int result = bnet_ElementNode_GetNodeValue(apArg1, apArg2, &tmp, 5);
     if (result == 0)
     {
-        apArg3->m0 = (tmp.m8 == bnet_impl_StringUtil_CodePointLength_char(string_183) && bnet_impl_StringUtil_Compare_char_char_u_int64(tmp.m0, string_183, tmp.m8) == 0) ? 1 : 0;
+        apArg3->m0 = (tmp.m8 == bnet_impl_StringUtil_CodePointLength_char(str_true) && bnet_impl_StringUtil_Compare_char_uint64(tmp.m0, str_true, tmp.m8) == 0) ? 1 : 0;
     }
     return result;
 }
@@ -1230,7 +1230,7 @@ struct LookupResult {
 };
 
 int32_t bnet_ElementNode_GetNodeValue(void* source, void* key, Range* range, uint32_t count);
-void bnet_impl_detail_FixedString_Append_73(LookupResult* result, void* first, void* last);
+void bnet_impl_detail_FixedString_Append_1000_uint64(LookupResult* result, void* first, void* last);
 
 // Finds the range for key and resets result to walk it; returns the lookup's error code.
 int32_t bnet_ElementNode_GetObjectAsString(void* source, void* key, LookupResult* result)
@@ -1242,7 +1242,7 @@ int32_t bnet_ElementNode_GetObjectAsString(void* source, void* key, LookupResult
         result->done = false;
         void** start = &result->begin;
         result->current = *start;
-        bnet_impl_detail_FixedString_Append_73(result, range.first, range.last);
+        bnet_impl_detail_FixedString_Append_1000_uint64(result, range.first, range.last);
     }
     return error;
 }
@@ -1274,8 +1274,8 @@ struct StringSlice {
 };
 struct TokenList;
 extern size_t bnet_impl_StringUtil_CodePointLength_char(const char *);
-extern void bnet_impl_FixedVector_CopyStaticToDynamic_26(TokenList *, size_t);
-extern void std_vector_Reserve_28(TokenList *, size_t);
+extern void bnet_impl_FixedVector_CopyStaticToDynamic_BasicSubString(TokenList *, size_t);
+extern void std_vector_Reserve_BasicSubString_char(TokenList *, size_t);
 
 struct TokenList {
   StringSlice *first, *last, *limit;
@@ -1286,12 +1286,12 @@ struct TokenList {
     if (&value < last && first <= &value) {
       size_t index = &value - first;
       if (last == limit)
-        std_vector_Reserve_28(this, 1);
+        std_vector_Reserve_BasicSubString_char(this, 1);
       const StringSlice &item = first[index];
       ::new (last) StringSlice(item);
     } else {
       if (last == limit)
-        std_vector_Reserve_28(this, 1);
+        std_vector_Reserve_BasicSubString_char(this, 1);
       ::new (last) StringSlice(value);
     }
     ++last;
@@ -1304,7 +1304,7 @@ struct TokenList {
     } else {
       size_t required = count + 1;
       if (required > 10) {
-        bnet_impl_FixedVector_CopyStaticToDynamic_26(this, required);
+        bnet_impl_FixedVector_CopyStaticToDynamic_BasicSubString(this, required);
         appendHeap(value);
         count = last - first;
       } else {
@@ -1335,9 +1335,9 @@ void bnet_ElementNode_TokenizeString(const char *text, char delimiter, TokenList
 }   // namespace ns_bnet_ElementNode_TokenizeString
 
 // @f4 0x1426a1330
-namespace ns_bnet_ElementNode_GetElementNodeArray_5 {
-extern void std_vector_Reallocate_8(void* self, size_t newCap);
-extern void std_vector_Reserve_9(void* self, size_t count);
+namespace ns_bnet_ElementNode_GetElementNodeArray_10 {
+extern void std_vector_Reallocate_ElementNode(void* self, size_t newCap);
+extern void std_vector_Reserve_ElementNode(void* self, size_t count);
 
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char*);
@@ -1363,7 +1363,7 @@ namespace std {
                 if (count > static_cast<size_t>(0x1fffffffffffffffULL)) {
                     _Xlength_error("vector<T> too long");
                 }
-                std_vector_Reallocate_8(this, count);
+                std_vector_Reallocate_ElementNode(this, count);
             }
         }
 
@@ -1371,13 +1371,13 @@ namespace std {
             if (&val < _Mylast && _Myfirst <= &val) {
                 size_t idx = static_cast<size_t>(&val - _Myfirst);
                 if (_Mylast == _Myend) {
-                    std_vector_Reserve_9(this, 1);
+                    std_vector_Reserve_ElementNode(this, 1);
                 }
                 new (_Mylast) T(_Myfirst[idx]);
                 ++_Mylast;
             } else {
                 if (_Mylast == _Myend) {
-                    std_vector_Reserve_9(this, 1);
+                    std_vector_Reserve_ElementNode(this, 1);
                 }
                 new (_Mylast) T(val);
                 ++_Mylast;
@@ -1392,7 +1392,7 @@ namespace bnet {
 }
 
 extern int bnet_ElementNode_GetNodeReference(const bnet::ElementNode* self, const char* path, const bnet::ElementNode** outNode, int expectedType);
-extern void bnet_impl_FixedVector_CopyStaticToDynamic_27(void* self, size_t newCap);
+extern void bnet_impl_FixedVector_CopyStaticToDynamic_ElementNode_10(void* self, size_t newCap);
 
 namespace bnet {
     namespace _impl {
@@ -1443,7 +1443,7 @@ namespace bnet {
             } else {
                 size_t newSize = m_size + 1;
                 if (newSize > 10) {
-                    bnet_impl_FixedVector_CopyStaticToDynamic_27(this, newSize);
+                    bnet_impl_FixedVector_CopyStaticToDynamic_ElementNode_10(this, newSize);
                     m_vec.push_back(val);
                     m_size = m_vec.size();
                 } else {
@@ -1490,12 +1490,12 @@ namespace bnet {
         return err;
     }
 }
-}   // namespace ns_bnet_ElementNode_GetElementNodeArray_5
+}   // namespace ns_bnet_ElementNode_GetElementNodeArray_10
 
 // @f4 0x1426a1500
-namespace ns_bnet_ElementNode_GetElementNodeArray_6 {
-extern void std_vector_Reallocate_8(void* self, size_t newCap);
-extern void std_vector_Reserve_9(void* self, size_t count);
+namespace ns_bnet_ElementNode_GetElementNodeArray_16 {
+extern void std_vector_Reallocate_ElementNode(void* self, size_t newCap);
+extern void std_vector_Reserve_ElementNode(void* self, size_t count);
 
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char*);
@@ -1521,7 +1521,7 @@ namespace std {
                 if (count > static_cast<size_t>(0x1fffffffffffffffULL)) {
                     _Xlength_error("vector<T> too long");
                 }
-                std_vector_Reallocate_8(this, count);
+                std_vector_Reallocate_ElementNode(this, count);
             }
         }
 
@@ -1529,13 +1529,13 @@ namespace std {
             if (&val < _Mylast && _Myfirst <= &val) {
                 size_t idx = static_cast<size_t>(&val - _Myfirst);
                 if (_Mylast == _Myend) {
-                    std_vector_Reserve_9(this, 1);
+                    std_vector_Reserve_ElementNode(this, 1);
                 }
                 new (_Mylast) T(_Myfirst[idx]);
                 ++_Mylast;
             } else {
                 if (_Mylast == _Myend) {
-                    std_vector_Reserve_9(this, 1);
+                    std_vector_Reserve_ElementNode(this, 1);
                 }
                 new (_Mylast) T(val);
                 ++_Mylast;
@@ -1550,7 +1550,7 @@ namespace bnet {
 }
 
 extern int bnet_ElementNode_GetNodeReference(const bnet::ElementNode* self, const char* path, const bnet::ElementNode** outNode, int expectedType);
-struct _1426afcd0_Holder {
+struct Holder {
     void ReserveAndCopy(size_t newCap);
 };
 
@@ -1603,7 +1603,7 @@ namespace bnet {
             } else {
                 size_t newSize = m_size + 1;
                 if (newSize > 16) {
-                    reinterpret_cast<_1426afcd0_Holder*>(this)->ReserveAndCopy(newSize);
+                    reinterpret_cast<Holder*>(this)->ReserveAndCopy(newSize);
                     m_vec.push_back(val);
                     m_size = m_vec.size();
                 } else {
@@ -1650,12 +1650,12 @@ namespace bnet {
         return err;
     }
 }
-}   // namespace ns_bnet_ElementNode_GetElementNodeArray_6
+}   // namespace ns_bnet_ElementNode_GetElementNodeArray_16
 
 // @f4 0x1426a16d0
-namespace ns_bnet_ElementNode_GetElementNodeArray_7 {
-extern void std_vector_Reallocate_8(void* self, size_t newCap);
-extern void std_vector_Reserve_9(void* self, size_t count);
+namespace ns_bnet_ElementNode_GetElementNodeArray_20 {
+extern void std_vector_Reallocate_ElementNode(void* self, size_t newCap);
+extern void std_vector_Reserve_ElementNode(void* self, size_t count);
 
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char*);
@@ -1681,7 +1681,7 @@ namespace std {
                 if (count > static_cast<size_t>(0x1fffffffffffffffULL)) {
                     _Xlength_error("vector<T> too long");
                 }
-                std_vector_Reallocate_8(this, count);
+                std_vector_Reallocate_ElementNode(this, count);
             }
         }
 
@@ -1689,13 +1689,13 @@ namespace std {
             if (&val < _Mylast && _Myfirst <= &val) {
                 size_t idx = static_cast<size_t>(&val - _Myfirst);
                 if (_Mylast == _Myend) {
-                    std_vector_Reserve_9(this, 1);
+                    std_vector_Reserve_ElementNode(this, 1);
                 }
                 new (_Mylast) T(_Myfirst[idx]);
                 ++_Mylast;
             } else {
                 if (_Mylast == _Myend) {
-                    std_vector_Reserve_9(this, 1);
+                    std_vector_Reserve_ElementNode(this, 1);
                 }
                 new (_Mylast) T(val);
                 ++_Mylast;
@@ -1710,7 +1710,7 @@ namespace bnet {
 }
 
 extern int bnet_ElementNode_GetNodeReference(const bnet::ElementNode* self, const char* path, const bnet::ElementNode** outNode, int expectedType);
-struct _1426afdc0_Holder {
+struct Holder {
     void ReserveAndCopy(size_t newCap);
 };
 
@@ -1763,7 +1763,7 @@ namespace bnet {
             } else {
                 size_t newSize = m_size + 1;
                 if (newSize > 20) {
-                    reinterpret_cast<_1426afdc0_Holder*>(this)->ReserveAndCopy(newSize);
+                    reinterpret_cast<Holder*>(this)->ReserveAndCopy(newSize);
                     m_vec.push_back(val);
                     m_size = m_vec.size();
                 } else {
@@ -1810,12 +1810,12 @@ namespace bnet {
         return err;
     }
 }
-}   // namespace ns_bnet_ElementNode_GetElementNodeArray_7
+}   // namespace ns_bnet_ElementNode_GetElementNodeArray_20
 
 // @f4 0x1426a18a0
-namespace ns_bnet_ElementNode_GetElementNodeArray_8 {
-extern void std_vector_Reallocate_8(void* self, size_t newCap);
-extern void std_vector_Reserve_9(void* self, size_t count);
+namespace ns_bnet_ElementNode_GetElementNodeArray_25 {
+extern void std_vector_Reallocate_ElementNode(void* self, size_t newCap);
+extern void std_vector_Reserve_ElementNode(void* self, size_t count);
 
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char*);
@@ -1841,7 +1841,7 @@ namespace std {
                 if (count > static_cast<size_t>(0x1fffffffffffffffULL)) {
                     _Xlength_error("vector<T> too long");
                 }
-                std_vector_Reallocate_8(this, count);
+                std_vector_Reallocate_ElementNode(this, count);
             }
         }
 
@@ -1849,13 +1849,13 @@ namespace std {
             if (&val < _Mylast && _Myfirst <= &val) {
                 size_t idx = static_cast<size_t>(&val - _Myfirst);
                 if (_Mylast == _Myend) {
-                    std_vector_Reserve_9(this, 1);
+                    std_vector_Reserve_ElementNode(this, 1);
                 }
                 new (_Mylast) T(_Myfirst[idx]);
                 ++_Mylast;
             } else {
                 if (_Mylast == _Myend) {
-                    std_vector_Reserve_9(this, 1);
+                    std_vector_Reserve_ElementNode(this, 1);
                 }
                 new (_Mylast) T(val);
                 ++_Mylast;
@@ -1870,7 +1870,7 @@ namespace bnet {
 }
 
 extern int bnet_ElementNode_GetNodeReference(const bnet::ElementNode* self, const char* path, const bnet::ElementNode** outNode, int expectedType);
-struct _1426afeb0_Holder {
+struct Holder {
     void ReserveAndCopy(size_t newCap);
 };
 
@@ -1923,7 +1923,7 @@ namespace bnet {
             } else {
                 size_t newSize = m_size + 1;
                 if (newSize > 25) {
-                    reinterpret_cast<_1426afeb0_Holder*>(this)->ReserveAndCopy(newSize);
+                    reinterpret_cast<Holder*>(this)->ReserveAndCopy(newSize);
                     m_vec.push_back(val);
                     m_size = m_vec.size();
                 } else {
@@ -1970,10 +1970,10 @@ namespace bnet {
         return err;
     }
 }
-}   // namespace ns_bnet_ElementNode_GetElementNodeArray_8
+}   // namespace ns_bnet_ElementNode_GetElementNodeArray_25
 
 // @f4 0x1426a1a70
-namespace ns_bnet_ElementNode_GetSubStringArray_4 {
+namespace ns_bnet_ElementNode_GetSubStringArray_10 {
 struct StringView {
   const char *text;
   size_t length;
@@ -2001,28 +2001,28 @@ struct TenResponseStrings {
   StringView *first, *last, *limit;
   size_t count;
   StringView fixed[10];
-  void std_vector_Reallocate_10(size_t capacity);
-  void std_vector_Reserve_11(size_t additional);
-  void bnet_impl_FixedVector_CopyStaticToDynamic_31(size_t needed);
+  void std_vector_Reallocate_JsonSubString(size_t capacity);
+  void std_vector_Reserve_JsonSubString(size_t additional);
+  void bnet_impl_FixedVector_CopyStaticToDynamic_JsonSubString_10(size_t needed);
 
   void reserve(size_t size) {
     if (size > (first != last ? size_t(limit - first) : 10) &&
         size_t(limit - first) < size) {
       if (size > size_t(-1) / sizeof(StringView))
         std::_Xlength_error("vector<T> too long");
-      std_vector_Reallocate_10(size);
+      std_vector_Reallocate_JsonSubString(size);
     }
   }
   void appendDynamic(const StringView &value) {
     if (&value < last && first <= &value) {
       const size_t index = &value - first;
       if (last == limit)
-        std_vector_Reserve_11(1);
+        std_vector_Reserve_JsonSubString(1);
       const StringView &existing = first[index];
       new (last) StringView(existing);
     } else {
       if (last == limit)
-        std_vector_Reserve_11(1);
+        std_vector_Reserve_JsonSubString(1);
       new (last) StringView(value);
     }
     ++last;
@@ -2034,7 +2034,7 @@ struct TenResponseStrings {
     } else {
       const size_t next = count + 1;
       if (next > 10) {
-        bnet_impl_FixedVector_CopyStaticToDynamic_31(next);
+        bnet_impl_FixedVector_CopyStaticToDynamic_JsonSubString_10(next);
         appendDynamic(value);
       } else {
         new (fixed + (next - 1)) StringView(value);
@@ -2043,7 +2043,7 @@ struct TenResponseStrings {
     }
   }
 };
-int bnet_ElementNode_GetSubStringArray_4(const ResponseNode *root, const char *key,
+int bnet_ElementNode_GetSubStringArray_10(const ResponseNode *root, const char *key,
                   TenResponseStrings *output) {
   if (output->first != output->last)
     output->last = output->first;
@@ -2062,12 +2062,12 @@ int bnet_ElementNode_GetSubStringArray_4(const ResponseNode *root, const char *k
   }
   return result;
 }
-}   // namespace ns_bnet_ElementNode_GetSubStringArray_4
+}   // namespace ns_bnet_ElementNode_GetSubStringArray_10
 
 // @f4 0x1426c9870
-namespace ns_bnet_ElementNode_GetElementNodeArray_9 {
-extern void std_vector_Reallocate_8(void* self, size_t newCap);
-extern void std_vector_Reserve_9(void* self, size_t count);
+namespace ns_bnet_ElementNode_GetElementNodeArray_8 {
+extern void std_vector_Reallocate_ElementNode(void* self, size_t newCap);
+extern void std_vector_Reserve_ElementNode(void* self, size_t count);
 
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char*);
@@ -2093,7 +2093,7 @@ namespace std {
                 if (count > static_cast<size_t>(0x1fffffffffffffffULL)) {
                     _Xlength_error("vector<T> too long");
                 }
-                std_vector_Reallocate_8(this, count);
+                std_vector_Reallocate_ElementNode(this, count);
             }
         }
 
@@ -2101,13 +2101,13 @@ namespace std {
             if (&val < _Mylast && _Myfirst <= &val) {
                 size_t idx = static_cast<size_t>(&val - _Myfirst);
                 if (_Mylast == _Myend) {
-                    std_vector_Reserve_9(this, 1);
+                    std_vector_Reserve_ElementNode(this, 1);
                 }
                 new (_Mylast) T(_Myfirst[idx]);
                 ++_Mylast;
             } else {
                 if (_Mylast == _Myend) {
-                    std_vector_Reserve_9(this, 1);
+                    std_vector_Reserve_ElementNode(this, 1);
                 }
                 new (_Mylast) T(val);
                 ++_Mylast;
@@ -2122,7 +2122,7 @@ namespace bnet {
 }
 
 extern int bnet_ElementNode_GetNodeReference(const bnet::ElementNode* self, const char* path, const bnet::ElementNode** outNode, int expectedType);
-struct _1426cbfa0_Holder {
+struct Holder {
     void ReserveAndCopy(size_t newCap);
 };
 
@@ -2175,7 +2175,7 @@ namespace bnet {
             } else {
                 size_t newSize = m_size + 1;
                 if (newSize > 8) {
-                    reinterpret_cast<_1426cbfa0_Holder*>(this)->ReserveAndCopy(newSize);
+                    reinterpret_cast<Holder*>(this)->ReserveAndCopy(newSize);
                     m_vec.push_back(val);
                     m_size = m_vec.size();
                 } else {
@@ -2222,4 +2222,4 @@ namespace bnet {
         return err;
     }
 }
-}   // namespace ns_bnet_ElementNode_GetElementNodeArray_9
+}   // namespace ns_bnet_ElementNode_GetElementNodeArray_8

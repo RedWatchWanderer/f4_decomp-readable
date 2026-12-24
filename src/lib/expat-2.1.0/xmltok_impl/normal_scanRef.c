@@ -133,7 +133,7 @@ enum {
 #define XML_TOK_INVALID 0
 #define XML_TOK_ENTITY_REF 9
 
-int normal_scanCharRef_2(const ENCODING *enc, const char *ptr,
+int normal_scanCharRef(const ENCODING *enc, const char *ptr,
                     const char *end, const char **nextTokPtr); /* normal_scanCharRef */
 /* src: Expat 2.1.0 xmltok_impl.c */
 int normal_scanRef(const ENCODING *enc, const char *ptr, const char *end,
@@ -178,7 +178,7 @@ int normal_scanRef(const ENCODING *enc, const char *ptr, const char *end,
     ptr += 4;
     break;
   case BT_NUM:
-    return normal_scanCharRef_2(enc, ptr + 1, end, nextTokPtr);
+    return normal_scanCharRef(enc, ptr + 1, end, nextTokPtr);
   default:
     *nextTokPtr = ptr;
     return XML_TOK_INVALID;

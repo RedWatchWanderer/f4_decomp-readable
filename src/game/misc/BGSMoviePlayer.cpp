@@ -3,23 +3,24 @@
 #include "BSTArray.h"
 #include <xmmintrin.h>
 #include <math.h>
+#include <intrin.h>
 
 // @f4 0x140d1d3f0
 namespace ns_BGSMoviePlayer_Destroy {
 void MoviePlayer_StopCurrentMovie(char*);
-extern char* pMoviePlayer_2;
+extern char* pMoviePlayer;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BGSMoviePlayer_Destroy()
 {
-    char* value1 = pMoviePlayer_2;
+    char* value1 = pMoviePlayer;
     MoviePlayer_StopCurrentMovie(value1);
-    char* value3 = pMoviePlayer_2;
+    char* value3 = pMoviePlayer;
     if (value3 != 0) {
         char* value4 = *reinterpret_cast<char**>(value3);
         (*reinterpret_cast<void (***)(char*, uint32_t)>(value3))[0](value3, 1);
     }
-    pMoviePlayer_2 = 0;
+    pMoviePlayer = 0;
 }
 }   // namespace ns_BGSMoviePlayer_Destroy
 
@@ -83,7 +84,7 @@ void BGSMoviePlayer_UnmuteAudio()
 // @f4 0x140d1d4e0
 namespace ns_BGSMoviePlayer_PauseMusic {
 void BSMusicEvent_ProcessEvent(void*);
-extern char string_2[];
+extern char str_empty[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BGSMoviePlayer_PauseMusic()
@@ -96,7 +97,7 @@ void BGSMoviePlayer_PauseMusic()
     };
     Local20 out1;
     out1.f0 = 0x0;
-    out1.f10 = string_2;
+    out1.f10 = str_empty;
     out1.f8 = 0x3;
     BSMusicEvent_ProcessEvent(&out1);
 }
@@ -105,7 +106,7 @@ void BGSMoviePlayer_PauseMusic()
 // @f4 0x140d1d520
 namespace ns_BGSMoviePlayer_UnPauseMusic {
 void BSMusicEvent_ProcessEvent(void*);
-extern char string_2[];
+extern char str_empty[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BGSMoviePlayer_UnPauseMusic()
@@ -118,7 +119,7 @@ void BGSMoviePlayer_UnPauseMusic()
     };
     Local20 out1;
     out1.f0 = 0x0;
-    out1.f10 = string_2;
+    out1.f10 = str_empty;
     out1.f8 = 0x4;
     BSMusicEvent_ProcessEvent(&out1);
 }
@@ -210,12 +211,12 @@ struct BGSMoviePlayer_GetMainThreadID_State
     uint32_t value; // 0x40
 };
 
-extern BGSMoviePlayer_GetMainThreadID_State* appMain_2;
+extern BGSMoviePlayer_GetMainThreadID_State* appMain;
 
 // Reasoned: the global state's value, or 0 without a state.
 uint32_t BGSMoviePlayer_GetMainThreadID()
 {
-    BGSMoviePlayer_GetMainThreadID_State* state = appMain_2;
+    BGSMoviePlayer_GetMainThreadID_State* state = appMain;
     if (state)
         return state->value;
     return 0;
@@ -285,3 +286,154 @@ void BGSMoviePlayer_SuspendAudioThread(BGSMoviePlayer* object)
 {
 }
 }   // namespace ns_BGSMoviePlayer_SuspendAudioThread
+
+// @f4 0x142a9e870
+namespace ns_init_BGSMoviePlayer_sIntroMovie {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
+extern Setting BGSMoviePlayer_sIntroMovie;   // INISetting "sIntroMovie:General"
+void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
+void atexit_BGSMoviePlayer_sIntroMovie();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the INISetting "sIntroMovie:General": registers it with the INISettingCollection.
+// src: STRING "sIntroMovie:General" (the key of the setting at BGSMoviePlayer_sIntroMovie)
+void InitINISetting_sIntroMovie_General()
+{
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(&BGSMoviePlayer_sIntroMovie);
+    etMemContextS = uiSaved;
+    atexit_atonexit(atexit_BGSMoviePlayer_sIntroMovie);
+}
+}   // namespace ns_init_BGSMoviePlayer_sIntroMovie
+
+// @f4 0x142a9e8d0
+namespace ns_init_BGSMoviePlayer_sIntroSequence {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
+extern Setting BGSMoviePlayer_sIntroSequence;   // INISetting "sIntroSequence:General"
+void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
+void atexit_BGSMoviePlayer_sIntroSequence();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the INISetting "sIntroSequence:General": registers it with the INISettingCollection.
+// src: STRING "sIntroSequence:General" (the key of the setting at BGSMoviePlayer_sIntroSequence)
+void InitINISetting_sIntroSequence_General()
+{
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(&BGSMoviePlayer_sIntroSequence);
+    etMemContextS = uiSaved;
+    atexit_atonexit(atexit_BGSMoviePlayer_sIntroSequence);
+}
+}   // namespace ns_init_BGSMoviePlayer_sIntroSequence
+
+// @f4 0x142bd9080
+namespace ns_atexit_BGSMoviePlayer_fChancesToPlayAlternateIntro {
+extern "C" void SettingT_INISettingCollection_InitCollection();
+extern "C" void Setting_dtor(void *setting);
+extern "C" char SettingT_INISettingCollection_vftable;
+
+struct SettingCollection
+{
+    virtual void v0();
+    virtual void v1();
+    virtual void Remove(void *setting);
+};
+extern "C" SettingCollection *SettingT_INISettingCollection_pCollection;
+
+// src: STRING "fChancesToPlayAlternateIntro:General" - the setting object's key; resets its vptr, removes it from its collection
+// and tail-calls the setting destructor.
+extern "C" void *BGSMoviePlayer_fChancesToPlayAlternateIntro;
+
+void SettingDestructor_fChancesToPlayAlternateIntro_General()
+{
+    BGSMoviePlayer_fChancesToPlayAlternateIntro = &SettingT_INISettingCollection_vftable;
+
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Remove(&BGSMoviePlayer_fChancesToPlayAlternateIntro);
+
+    Setting_dtor(&BGSMoviePlayer_fChancesToPlayAlternateIntro);
+}
+}   // namespace ns_atexit_BGSMoviePlayer_fChancesToPlayAlternateIntro
+
+// @f4 0x142bd90c0
+namespace ns_atexit_BGSMoviePlayer_sIntroMovie {
+extern "C" void SettingT_INISettingCollection_InitCollection();
+extern "C" void Setting_dtor(void *setting);
+extern "C" char SettingT_INISettingCollection_vftable;
+
+struct SettingCollection
+{
+    virtual void v0();
+    virtual void v1();
+    virtual void Remove(void *setting);
+};
+extern "C" SettingCollection *SettingT_INISettingCollection_pCollection;
+
+// src: STRING "sIntroMovie:General" - the setting object's key; resets its vptr, removes it from its collection
+// and tail-calls the setting destructor.
+extern "C" void *BGSMoviePlayer_sIntroMovie;
+
+void SettingDestructor_sIntroMovie_General()
+{
+    BGSMoviePlayer_sIntroMovie = &SettingT_INISettingCollection_vftable;
+
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Remove(&BGSMoviePlayer_sIntroMovie);
+
+    Setting_dtor(&BGSMoviePlayer_sIntroMovie);
+}
+}   // namespace ns_atexit_BGSMoviePlayer_sIntroMovie
+
+// @f4 0x142bd9100
+namespace ns_atexit_BGSMoviePlayer_sIntroSequence {
+extern "C" void SettingT_INISettingCollection_InitCollection();
+extern "C" void Setting_dtor(void *setting);
+extern "C" char SettingT_INISettingCollection_vftable;
+
+struct SettingCollection
+{
+    virtual void v0();
+    virtual void v1();
+    virtual void Remove(void *setting);
+};
+extern "C" SettingCollection *SettingT_INISettingCollection_pCollection;
+
+// src: STRING "sIntroSequence:General" - the setting object's key; resets its vptr, removes it from its collection
+// and tail-calls the setting destructor.
+extern "C" void *BGSMoviePlayer_sIntroSequence;
+
+void SettingDestructor_sIntroSequence_General()
+{
+    BGSMoviePlayer_sIntroSequence = &SettingT_INISettingCollection_vftable;
+
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Remove(&BGSMoviePlayer_sIntroSequence);
+
+    Setting_dtor(&BGSMoviePlayer_sIntroSequence);
+}
+}   // namespace ns_atexit_BGSMoviePlayer_sIntroSequence

@@ -5,22 +5,27 @@
 #include "BSTArray.h"
 #include <stdlib.h>
 #include <string.h>
+#include "MemoryManager.h"
 #include <float.h>
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
+#include <xmmintrin.h>
+#include <locale.h>
+#include <windows.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1416e8770
 namespace ns_AnimationFileLookupSingleton_InitSDM {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_203[];
-extern void* BSTSingletonSDMBase_pinstanceS_327;
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationFileLookupSingletonHelper[];
+extern void* BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper;
 void* AnimationFileLookupSingletonHelper_ctor(void*);
 
 void AnimationFileLookupSingleton_InitSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_327 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_327 = AnimationFileLookupSingletonHelper_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_203);
+        BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper = AnimationFileLookupSingletonHelper_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationFileLookupSingletonHelper);
     }
 }
 }   // namespace ns_AnimationFileLookupSingleton_InitSDM
@@ -31,13 +36,13 @@ class SharedObjectForShutdown {
 public:
     virtual void Destroy(bool releaseStorage);
 };
-extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_327;
+extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void AnimationFileLookupSingleton_KillSDM() {
-    if (BSTSingletonSDMBase_pinstanceS_327) {
-        BSTSingletonSDMBase_pinstanceS_327->Destroy(false);
-        BSTSingletonSDMBase_pinstanceS_327 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper) {
+        BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper->Destroy(false);
+        BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper = nullptr;
     }
 }
 }   // namespace ns_AnimationFileLookupSingleton_KillSDM
@@ -46,36 +51,36 @@ void AnimationFileLookupSingleton_KillSDM() {
 namespace ns_AnimationFileLookupSingleton_GetProjectRootBehavior {
 struct Manager;
 
-extern Manager* BSTSingletonSDMBase_pinstanceS_327;
+extern Manager* BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper;
 
 void AnimationFileLookupSingletonHelper_GetProjectRootBehavior(Manager* manager, void* first, void* second);
 
 // Forwards both arguments to the global manager.
 void AnimationFileLookupSingleton_GetProjectRootBehavior(void* first, void* second)
 {
-    AnimationFileLookupSingletonHelper_GetProjectRootBehavior(BSTSingletonSDMBase_pinstanceS_327, first, second);
+    AnimationFileLookupSingletonHelper_GetProjectRootBehavior(BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper, first, second);
 }
 }   // namespace ns_AnimationFileLookupSingleton_GetProjectRootBehavior
 
 // @f4 0x1416e87f0
 namespace ns_AnimationFileLookupSingleton_GetBehaviorProjectFilenames {
-extern void* BSTSingletonSDMBase_pinstanceS_327;
+extern void* BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper;
 void AnimationFileLookupSingletonHelper_GetBehaviorProjectFilenames(void*, void*);
 
 void AnimationFileLookupSingleton_GetBehaviorProjectFilenames(void* apArg1)
 {
-    AnimationFileLookupSingletonHelper_GetBehaviorProjectFilenames(BSTSingletonSDMBase_pinstanceS_327, apArg1);
+    AnimationFileLookupSingletonHelper_GetBehaviorProjectFilenames(BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper, apArg1);
 }
 }   // namespace ns_AnimationFileLookupSingleton_GetBehaviorProjectFilenames
 
 // @f4 0x1416e8810
 namespace ns_AnimationFileLookupSingleton_GetSubgraphFilenames {
-extern void* BSTSingletonSDMBase_pinstanceS_327;
+extern void* BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper;
 void AnimationFileLookupSingletonHelper_GetSubgraphFilenames(void*, void*);
 
 void AnimationFileLookupSingleton_GetSubgraphFilenames(void* apArg1)
 {
-    AnimationFileLookupSingletonHelper_GetSubgraphFilenames(BSTSingletonSDMBase_pinstanceS_327, apArg1);
+    AnimationFileLookupSingletonHelper_GetSubgraphFilenames(BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper, apArg1);
 }
 }   // namespace ns_AnimationFileLookupSingleton_GetSubgraphFilenames
 
@@ -117,16 +122,16 @@ static inline void zeroEight(EightBytes* field)
     *(uint64_t*)field = 0;
 }
 
-extern uint64_t AnimationFileLookupSingletonHelper_vftable;
-extern uint64_t AnimationFileLookupSingletonHelper_vftable_2;
-extern uint64_t BSTScatterTableKernel_deadbeef_338;
-extern uint64_t BSTScatterTableKernel_deadbeef_339;
-extern void* BSTSingletonSDMBase_pinstanceS_327;
-extern uint8_t* BSTSingletonSDMBase_pinstanceS_8;
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_2;
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_3;
-extern SinkManager* BSTSingletonSDMBase_pinstanceS_10;
-extern SinkManager* BSTSingletonSDMBase_pinstanceS_11;
+extern uint64_t AnimationFileLookupSingletonHelper_vftable_AnimationDataSetupEvent;
+extern uint64_t AnimationFileLookupSingletonHelper_vftable_AnimationDataCleanupEvent;
+extern uint64_t BSTScatterTableKernel_deadbeef_BSFixedString_BSTArray;
+extern uint64_t BSTScatterTableKernel_deadbeef_SubgraphIdentifier_BSTArray;
+extern void* BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper;
+extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationDataSetupEvent;
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationDataCleanupEvent;
+extern SinkManager* BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent;
+extern SinkManager* BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent;
 
 extern "C" SinkManager* BSTGlobalEvent_EventSource_AnimationDataSetupEvent_ctor(void* type, void* context);
 extern "C" SinkManager* BSTGlobalEvent_EventSource_AnimationDataCleanupEvent_ctor(void* type, void* context);
@@ -137,32 +142,32 @@ HelperObject* AnimationFileLookupSingletonHelper_ctor(HelperObject* self)
 {
     void* base = &self->unk10;
     if (base != 0)
-        BSTSingletonSDMBase_pinstanceS_327 = (char*)base - 0x10;
+        BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper = (char*)base - 0x10;
     else
-        BSTSingletonSDMBase_pinstanceS_327 = 0;
+        BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper = 0;
 
-    self->setupSinkVtable = &AnimationFileLookupSingletonHelper_vftable;
-    (&self->cleanupSinkVtable)[0] = &AnimationFileLookupSingletonHelper_vftable_2;
+    self->setupSinkVtable = &AnimationFileLookupSingletonHelper_vftable_AnimationDataSetupEvent;
+    (&self->cleanupSinkVtable)[0] = &AnimationFileLookupSingletonHelper_vftable_AnimationDataCleanupEvent;
     zeroEight(&self->unk24);
     self->unk2c = 0;
     zeroEight(&self->unk40);
-    (&self->dataPtr30)[0] = &BSTScatterTableKernel_deadbeef_338;
+    (&self->dataPtr30)[0] = &BSTScatterTableKernel_deadbeef_BSFixedString_BSTArray;
     zeroEight(&self->unk54);
     self->unk5c = 0;
     zeroEight(&self->unk70);
-    (&self->dataPtr60)[0] = &BSTScatterTableKernel_deadbeef_339;
+    (&self->dataPtr60)[0] = &BSTScatterTableKernel_deadbeef_SubgraphIdentifier_BSTArray;
 
-    SinkManager* manager = BSTSingletonSDMBase_pinstanceS_10;
+    SinkManager* manager = BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent;
     if (manager == 0) {
-        manager = BSTGlobalEvent_EventSource_AnimationDataSetupEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_2, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_10 = manager;
+        manager = BSTGlobalEvent_EventSource_AnimationDataSetupEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationDataSetupEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent = manager;
     }
     BSTEventSource_AnimationDataSetupEvent_RegisterSink(&manager->dispatcher, self);
 
-    SinkManager* manager2 = BSTSingletonSDMBase_pinstanceS_11;
+    SinkManager* manager2 = BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent;
     if (manager2 == 0) {
-        manager2 = BSTGlobalEvent_EventSource_AnimationDataCleanupEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_3, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_11 = manager2;
+        manager2 = BSTGlobalEvent_EventSource_AnimationDataCleanupEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationDataCleanupEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent = manager2;
     }
     BSTEventSource_AnimationDataCleanupEvent_RegisterSink(&manager2->dispatcher, &self->cleanupSinkVtable);
 
@@ -171,7 +176,7 @@ HelperObject* AnimationFileLookupSingletonHelper_ctor(HelperObject* self)
 }   // namespace ns_AnimationFileLookupSingletonHelper_ctor
 
 // @f4 0x1416e8a80
-namespace ns_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationFileLookupSingleton {
+namespace ns_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationDataSetupEvent {
 struct EventSource;
 struct EventListener;
 struct FixedString;
@@ -210,29 +215,29 @@ struct EventManager
 };
 
 extern FixedString ProjectFileInfoRootPathSC;
-extern EventManager* BSTSingletonSDMBase_pinstanceS;
+extern EventManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 EventSource* AnimationSystemUtils_GetDirectoryFileID();
 const char* BSFixedString_QString(const FixedString* string);
-StringView* BSResource_ID_ctor_char(StringView* view, const char* text);
-void BSResource_EntryDBBase_DirectoryForEachStream_u_int_lambda_4e87f40f(EventRegistry* registry, uint32_t key, const EventBinding& binding);
+StringView* BSResource_ID_ctor_char_BSResourceID(StringView* view, const char* text);
+void BSResource_EntryDBBase_DirectoryForEachStream_lambda_4e87f40f(EventRegistry* registry, uint32_t key, const EventBinding& binding);
 
-uint32_t AnimationFileLookupSingletonHelper_ProcessEvent_AnimationFileLookupSingleton(EventListener* listener)
+uint32_t AnimationFileLookupSingletonHelper_ProcessEvent_AnimationDataSetupEvent(EventListener* listener)
 {
     Registration registration(AnimationSystemUtils_GetDirectoryFileID(), listener);
     const char* text = BSFixedString_QString(&ProjectFileInfoRootPathSC);
-    StringView* key = BSResource_ID_ctor_char(&registration.key, text);
-    BSResource_EntryDBBase_DirectoryForEachStream_u_int_lambda_4e87f40f(&BSTSingletonSDMBase_pinstanceS->registry, key->length, registration.binding);
+    StringView* key = BSResource_ID_ctor_char_BSResourceID(&registration.key, text);
+    BSResource_EntryDBBase_DirectoryForEachStream_lambda_4e87f40f(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->registry, key->length, registration.binding);
     return 0;
 }
-}   // namespace ns_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationFileLookupSingleton
+}   // namespace ns_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationDataSetupEvent
 
 // @f4 0x1416e8ae0
-namespace ns_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationFileLookupSingleton_2 {
+namespace ns_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationDataCleanupEvent {
 uint8_t * BSTArray_BSFixedString_BSTArrayHeapAllocator_scalar_deleting_dtor(uint8_t *, uint32_t);
 void BSFixedString_dtor(uint8_t *);
 
-struct Pool_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationFileLookupSingleton_2 {
+struct Pool_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationDataCleanupEvent {
     uint32_t unk00;
     uint32_t count;
     uint32_t used;
@@ -241,7 +246,7 @@ struct Pool_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationFileLookupS
     uint8_t *data;
 };
 
-static __forceinline void ClearA(Pool_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationFileLookupSingleton_2 *pool)
+static __forceinline void ClearA(Pool_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationDataCleanupEvent *pool)
 {
     uint8_t *item = pool->data;
     if (item != 0) {
@@ -265,7 +270,7 @@ static __forceinline void ClearA(Pool_AnimationFileLookupSingletonHelper_Process
     pool->free = pool->count;
 }
 
-static __forceinline void ClearB(Pool_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationFileLookupSingleton_2 *pool)
+static __forceinline void ClearB(Pool_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationDataCleanupEvent *pool)
 {
     if (pool->data != 0) {
         int n = pool->count;
@@ -290,13 +295,13 @@ static __forceinline void ClearB(Pool_AnimationFileLookupSingletonHelper_Process
     pool->free = pool->count;
 }
 
-uint64_t AnimationFileLookupSingletonHelper_ProcessEvent_AnimationFileLookupSingleton_2(int64_t a1)
+uint64_t AnimationFileLookupSingletonHelper_ProcessEvent_AnimationDataCleanupEvent(int64_t a1)
 {
-    ClearA((Pool_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationFileLookupSingleton_2 *)(a1 + 0x18));
-    ClearB((Pool_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationFileLookupSingleton_2 *)(a1 + 0x48));
+    ClearA((Pool_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationDataCleanupEvent *)(a1 + 0x18));
+    ClearB((Pool_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationDataCleanupEvent *)(a1 + 0x48));
     return 0;
 }
-}   // namespace ns_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationFileLookupSingleton_2
+}   // namespace ns_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationDataCleanupEvent
 
 // @f4 0x1416e8bc0
 namespace ns_AnimationFileLookupSingletonHelper_GetProjectRootBehavior {
@@ -417,7 +422,7 @@ namespace ns_AnimationFileLookupSingletonHelper_GetBehaviorProjectFilenames {
 struct Arg1;
 struct Object;
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int*, unsigned __int64, unsigned int);
+void BSCRC32_GenerateCRC_uint64(unsigned int*, unsigned __int64, unsigned int);
 
 struct HashEntry0
 {
@@ -446,7 +451,7 @@ struct HashIter0
 __forceinline HashIter0 Find(HashTable0& aTable, const unsigned __int64& arKey)
 {
 	unsigned int hash;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, arKey, 0);
+	BSCRC32_GenerateCRC_uint64(&hash, arKey, 0);
 	HashEntry0* result = 0;
 	if (aTable.entries)
 	{
@@ -513,7 +518,7 @@ struct Entry
 
 extern char EmptyAS[];
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, int arg) throw();
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, int arg) throw();
 
 struct Table
 {
@@ -551,7 +556,7 @@ inline Entry* Find(Table* table, Entry* entries, uint32_t hash, const uint64_t* 
 inline bool Get(Table* table, const uint64_t& key, void*& out)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
     Entry* found = Find(table, table->entries, hash, &key);
     if (found)
     {
@@ -626,7 +631,7 @@ struct HeapAllocatorFunctor
 };
 
 // 'anonymous namespace'::ReadAnimiationFileData  // src: PDB 1.10.155
-bool ReadAnimiationFileData_AnimationFileLookupSingleton(BSResourceNiBinaryStream* arGeneratorDataFile, uint32_t* arVersion,
+bool ReadAnimiationFileData(BSResourceNiBinaryStream* arGeneratorDataFile, uint32_t* arVersion,
                    FixedStringArray* arFilesInProjectA, bool* arbForSubgraph, char* aReadFilename)
 {
     if (arGeneratorDataFile->operator bool())
@@ -685,7 +690,7 @@ bool ReadAnimiationFileData_AnimationFileLookupSingleton(BSResourceNiBinaryStrea
 }   // namespace ns_ReadAnimiationFileData
 
 // @f4 0x1416e93c0
-namespace ns_lambda_bbdb6974_operator_call {
+namespace ns_AnimationFileLookupSingleton_lambda_bbdb6974_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -696,24 +701,24 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_bbdb6974_operator_call(HandleOwner* owner, void** handle)
+bool AnimationFileLookupSingleton_lambda_bbdb6974_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2((char*)BSTSingletonSDMBase_pinstanceS + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_bbdb6974_operator_call
+}   // namespace ns_AnimationFileLookupSingleton_lambda_bbdb6974_operator_call
 
 // @f4 0x1416e9450
-namespace ns_lambda_5da2a4ec_operator_call {
+namespace ns_AnimationFileLookupSingleton_lambda_5da2a4ec_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -721,26 +726,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_5da2a4ec_operator_call(void* context, ManagedObject* const& object)
+bool AnimationFileLookupSingleton_lambda_5da2a4ec_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_5da2a4ec_operator_call
+}   // namespace ns_AnimationFileLookupSingleton_lambda_5da2a4ec_operator_call
 
 // @f4 0x1416e94a0
-namespace ns_lambda_5da2a4ec_helper_func_cdecl {
+namespace ns_AnimationFileLookupSingleton_lambda_5da2a4ec_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -748,23 +753,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_5da2a4ec_helper_func_cdecl(ManagedObject* const& object)
+bool AnimationFileLookupSingleton_lambda_5da2a4ec_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_5da2a4ec_helper_func_cdecl
+}   // namespace ns_AnimationFileLookupSingleton_lambda_5da2a4ec_helper_func_cdecl
 
 // @f4 0x1416e9500
 namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_char_AnimationFileLookupSingleton {
@@ -818,7 +823,7 @@ uint32_t BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_char_AnimationFileLook
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_char_AnimationFileLookupSingleton
 
 // @f4 0x1416e9750
-namespace ns_BSTScatterTableKernel_GetAt_AnimationFileLookupSingleton {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphIdentifier_BSTArray_AnimationFileLookupSingleton {
 struct Node {
     uint64_t key;
     uint64_t val;
@@ -831,10 +836,10 @@ struct Map {
     uint64_t unk08;
     Node* end;
 
-    bool BSTScatterTableKernel_GetAt_AnimationFileLookupSingleton(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
+    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphIdentifier_BSTArray_AnimationFileLookupSingleton(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
 };
 
-bool Map::BSTScatterTableKernel_GetAt_AnimationFileLookupSingleton(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal) {
+bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphIdentifier_BSTArray_AnimationFileLookupSingleton(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal) {
     Node* found = 0;
     if (buckets) {
         Node* nd = &buckets[(capacity - 1) & hash];
@@ -854,10 +859,10 @@ bool Map::BSTScatterTableKernel_GetAt_AnimationFileLookupSingleton(Node* buckets
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_AnimationFileLookupSingleton
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphIdentifier_BSTArray_AnimationFileLookupSingleton
 
 // @f4 0x1416e97c0
-namespace ns_BSTScatterTableKernel_GetAt_AnimationFileLookupSingleton_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSTArray_AnimationFileLookupSingleton {
 struct Node {
     uint64_t key;
     uint64_t val;
@@ -870,10 +875,10 @@ struct Map {
     uint64_t unk08;
     Node* end;
 
-    bool BSTScatterTableKernel_GetAt_AnimationFileLookupSingleton_2(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
+    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSTArray_AnimationFileLookupSingleton(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
 };
 
-bool Map::BSTScatterTableKernel_GetAt_AnimationFileLookupSingleton_2(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal) {
+bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSTArray_AnimationFileLookupSingleton(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal) {
     Node* found = 0;
     if (buckets) {
         Node* nd = &buckets[(capacity - 1) & hash];
@@ -893,10 +898,10 @@ bool Map::BSTScatterTableKernel_GetAt_AnimationFileLookupSingleton_2(Node* bucke
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_AnimationFileLookupSingleton_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSTArray_AnimationFileLookupSingleton
 
 // @f4 0x1416e9830
-namespace ns_BSTScatterTableBase_KillTable_AnimationFileLookupSingleton {
+namespace ns_BSTScatterTableBase_KillTable_SubgraphIdentifier_BSTArray_BSFixedString {
 struct PoolEntry {
     char field_00[8];
     char payload[8];
@@ -920,7 +925,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_AnimationFileLookupSingleton(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_SubgraphIdentifier_BSTArray_BSFixedString(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -948,10 +953,10 @@ void BSTScatterTableBase_KillTable_AnimationFileLookupSingleton(PoolOwner* owner
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_AnimationFileLookupSingleton
+}   // namespace ns_BSTScatterTableBase_KillTable_SubgraphIdentifier_BSTArray_BSFixedString
 
 // @f4 0x1416e98f0
-namespace ns_BSTScatterTableBase_KillTable_AnimationFileLookupSingleton_2 {
+namespace ns_BSTScatterTableBase_KillTable_BSFixedString_BSTArray {
 struct Slot {
     void* field_00;
     void* field_08;
@@ -975,7 +980,7 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_AnimationFileLookupSingleton_2(Container* container, void (*callback)(Slot*, void**), bool release)
+void BSTScatterTableBase_KillTable_BSFixedString_BSTArray(Container* container, void (*callback)(Slot*, void**), bool release)
 {
     Slot* slot = container->data;
     if (slot) {
@@ -1005,10 +1010,10 @@ void BSTScatterTableBase_KillTable_AnimationFileLookupSingleton_2(Container* con
     container->field_08 = container->count;
     container->field_0c = container->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_AnimationFileLookupSingleton_2
+}   // namespace ns_BSTScatterTableBase_KillTable_BSFixedString_BSTArray
 
 // @f4 0x1416e99b0
-namespace ns_BSTScatterTableBase_KillTable_AnimationFileLookupSingleton_3 {
+namespace ns_BSTScatterTableBase_KillTable_SubgraphIdentifier_BSTArray_BSContainer {
 struct HeldObject;
 struct OwnedObject;
 
@@ -1040,7 +1045,7 @@ void MemoryManager_UpdateInitState(uint64_t*,int*);
 void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
 // Releases every node of the table and optionally frees its bucket array.
-void BSTScatterTableBase_KillTable_AnimationFileLookupSingleton_3(HashTable* table, void* unused, bool freeBuckets)
+void BSTScatterTableBase_KillTable_SubgraphIdentifier_BSTArray_BSContainer(HashTable* table, void* unused, bool freeBuckets)
 {
     HashEntry* entry = table->buckets;
     if (entry != 0)
@@ -1074,10 +1079,10 @@ void BSTScatterTableBase_KillTable_AnimationFileLookupSingleton_3(HashTable* tab
     table->limit = table->count;
     table->unk0C = table->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_AnimationFileLookupSingleton_3
+}   // namespace ns_BSTScatterTableBase_KillTable_SubgraphIdentifier_BSTArray_BSContainer
 
 // @f4 0x1416e9a80
-namespace ns_BSTScatterTableBase_KillTable_AnimationFileLookupSingleton_4 {
+namespace ns_BSTScatterTableBase_KillTable_BSFixedString_BSTArray_BSContainer_HashMapDeleter {
 struct MemoryManager;
 struct StringData;
 struct StringArray;
@@ -1112,7 +1117,7 @@ struct StringTable {
     void* allocator;
     StringBucket* buckets;
 
-    void BSTScatterTableBase_KillTable_AnimationFileLookupSingleton_4(void*, bool releaseBuckets);
+    void BSTScatterTableBase_KillTable_BSFixedString_BSTArray_BSContainer_HashMapDeleter(void*, bool releaseBuckets);
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1128,7 +1133,7 @@ inline void ReleaseBuckets(StringBucket* buckets)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buckets, false);
 }
 
-void StringTable::BSTScatterTableBase_KillTable_AnimationFileLookupSingleton_4(void*, bool releaseBuckets)
+void StringTable::BSTScatterTableBase_KillTable_BSFixedString_BSTArray_BSContainer_HashMapDeleter(void*, bool releaseBuckets)
 {
     StringBucket* bucket = buckets;
     if (bucket)
@@ -1153,10 +1158,10 @@ void StringTable::BSTScatterTableBase_KillTable_AnimationFileLookupSingleton_4(v
     freeCount = capacity;
     freeHint = capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_AnimationFileLookupSingleton_4
+}   // namespace ns_BSTScatterTableBase_KillTable_BSFixedString_BSTArray_BSContainer_HashMapDeleter
 
 // @f4 0x1416e9b50
-namespace ns_BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton {
+namespace ns_BSTScatterTableKernel_SetAt_SubgraphIdentifier_BSTArray_BSFixedString_NoOpPreviousValueFunctor {
 // BSTScatterTable<uint64_t, uint64_t>  // src: modding community
 struct ScatterTableEntry {
     uint64_t key;
@@ -1172,8 +1177,8 @@ struct ScatterTableEntry {
 
 struct BSTScatterTable;
 
-extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_AnimationFileLookupSingleton(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_SubgraphIdentifier_BSTArray(BSTScatterTable* table, ScatterTableEntry* entries);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct BSTScatterTable {
     uint32_t flagsOrReserved;
@@ -1214,10 +1219,10 @@ bool BSTScatterTable::InsertEntry(
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_AnimationFileLookupSingleton(this, entries);
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_SubgraphIdentifier_BSTArray(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         freeEntry->Set(*key, *value, entry->next);
@@ -1237,10 +1242,10 @@ bool BSTScatterTable::InsertEntry(
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton
+}   // namespace ns_BSTScatterTableKernel_SetAt_SubgraphIdentifier_BSTArray_BSFixedString_NoOpPreviousValueFunctor
 
 // @f4 0x1416e9cc0
-namespace ns_BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BSTArray_NoOpPreviousValueFunctor {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
 {
@@ -1265,10 +1270,10 @@ struct ScatterEntry
 };
 
 // CRC-32 of a 64-bit value into a_result.
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
+void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
 
 // Builds an entry in place (null-tested) from its next link, key and value.
-void BSTScatterTableKernel_ConstructEntry_AnimationFileLookupSingleton(ScatterEntry* a_entry, ScatterEntry* a_next, const BSFixedString& a_key, void* const& a_value);
+void BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTArray(ScatterEntry* a_entry, ScatterEntry* a_next, const BSFixedString& a_key, void* const& a_value);
 
 struct ScatterTable
 {
@@ -1278,7 +1283,7 @@ struct ScatterTable
 	uint32_t m_lastFree;           // 0C
 	ScatterEntry* m_eolPtr;   // 10
 
-	ScatterEntry* BSTScatterTableKernel_GetNewEntry_AnimationFileLookupSingleton_2(ScatterEntry* a_entries);
+	ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTArray(ScatterEntry* a_entries);
 
 	// The entry holding the key in the chain that starts at a_start, or null.
 	ScatterEntry* Find(ScatterEntry* a_start, const BSFixedString& a_key) const
@@ -1292,11 +1297,11 @@ struct ScatterTable
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton_2(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSFixedString_BSTArray_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton_2(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BSTArray_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value)
 {
 	bool inserted = false;
 	if (a_entries) {
@@ -1311,13 +1316,13 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton_2(Sc
 				found->m_value = a_value;
 				inserted = true;
 			} else {
-				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_AnimationFileLookupSingleton_2(a_entries);
+				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTArray(a_entries);
 				if (freeEntry) {
 					unsigned int hash;
-					BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, (unsigned long long)entry->m_key.m_data, 0);
+					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
 					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_AnimationFileLookupSingleton(freeEntry, entry->m_next, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTArray(freeEntry, entry->m_next, a_key, a_value);
 						entry->m_next = freeEntry;
 					} else {
 						ScatterEntry* prev = home;
@@ -1326,7 +1331,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton_2(Sc
 						}
 						memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
 						prev->m_next = freeEntry;
-						BSTScatterTableKernel_ConstructEntry_AnimationFileLookupSingleton(entry, m_eolPtr, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTArray(entry, m_eolPtr, a_key, a_value);
 					}
 					inserted = true;
 				}
@@ -1335,39 +1340,39 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton_2(Sc
 	}
 	return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BSTArray_NoOpPreviousValueFunctor
 
 // @f4 0x1416e9e30
-namespace ns_BSTScatterTableBase_SetAtImpl_AnimationFileLookupSingleton {
+namespace ns_BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_BSTArray_BSFixedString_BSTScatterTableKernel {
 struct ScatterTableEntry;
 
-struct BSTScatterTableBase_SetAtImpl_AnimationFileLookupSingleton_Table {
+struct BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_BSTArray_BSFixedString_BSTScatterTableKernel_Table {
     uint8_t base[0x20];
     ScatterTableEntry* entries;
 };
 
-struct BSTScatterTableBase_SetAtImpl_AnimationFileLookupSingleton_Hash {
+struct BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_BSTArray_BSFixedString_BSTScatterTableKernel_Hash {
     uint32_t value;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(BSTScatterTableBase_SetAtImpl_AnimationFileLookupSingleton_Hash* result, uint64_t key, int seed);
-bool BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton(BSTScatterTableBase_SetAtImpl_AnimationFileLookupSingleton_Table* table, ScatterTableEntry* entries, uint32_t hash, const uint64_t* key, const uint64_t* value, const uint64_t* extra);
-void BSTScatterTableBase_Rehash_AnimationFileLookupSingleton(BSTScatterTableBase_SetAtImpl_AnimationFileLookupSingleton_Table* table);
+void BSCRC32_GenerateCRC_uint64(BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_BSTArray_BSFixedString_BSTScatterTableKernel_Hash* result, uint64_t key, int seed);
+bool BSTScatterTableKernel_SetAt_SubgraphIdentifier_BSTArray_BSFixedString_NoOpPreviousValueFunctor(BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_BSTArray_BSFixedString_BSTScatterTableKernel_Table* table, ScatterTableEntry* entries, uint32_t hash, const uint64_t* key, const uint64_t* value, const uint64_t* extra);
+void BSTScatterTableBase_Rehash_SubgraphIdentifier_BSTArray(BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_BSTArray_BSFixedString_BSTScatterTableKernel_Table* table);
 
 // Hashes the key and inserts it into the scatter table, growing the table until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_AnimationFileLookupSingleton(BSTScatterTableBase_SetAtImpl_AnimationFileLookupSingleton_Table* table, const uint64_t* key, const uint64_t* value, const uint64_t* extra)
+void BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_BSTArray_BSFixedString_BSTScatterTableKernel(BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_BSTArray_BSFixedString_BSTScatterTableKernel_Table* table, const uint64_t* key, const uint64_t* value, const uint64_t* extra)
 {
-    BSTScatterTableBase_SetAtImpl_AnimationFileLookupSingleton_Hash result;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&result, *key, 0);
+    BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_BSTArray_BSFixedString_BSTScatterTableKernel_Hash result;
+    BSCRC32_GenerateCRC_uint64(&result, *key, 0);
     uint32_t hash = result.value;
-    while (!BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton(table, table->entries, hash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_AnimationFileLookupSingleton(table);
+    while (!BSTScatterTableKernel_SetAt_SubgraphIdentifier_BSTArray_BSFixedString_NoOpPreviousValueFunctor(table, table->entries, hash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_SubgraphIdentifier_BSTArray(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_AnimationFileLookupSingleton
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_BSTArray_BSFixedString_BSTScatterTableKernel
 
 // @f4 0x1416e9ec0
-namespace ns_BSTScatterTableBase_SetAtImpl_AnimationFileLookupSingleton_2 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSTArray_BSTScatterTableKernel {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -1376,38 +1381,38 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_AnimationFileLookupSingleton_2(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton_2(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSTScatterTableBase_Rehash_BSFixedString_BSTArray(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_BSFixedString_BSTArray_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_AnimationFileLookupSingleton_2(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSFixedString_BSTArray_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton_2(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_AnimationFileLookupSingleton_2(table);
+    while (!BSTScatterTableKernel_SetAt_BSFixedString_BSTArray_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_BSFixedString_BSTArray(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_AnimationFileLookupSingleton_2
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSTArray_BSTScatterTableKernel
 
 // @f4 0x1416ea0b0
-namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSFixedString_BSTArray_BSFixedString_BSTArrayHeapAllocator {
-void BSFixedString_ctor_BSFixedString(void*, void*, void*);
+namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSTArray {
+void BSFixedString_ctor_2(void*, void*, void*);
 
-void* BSTScatterTableDefaultKVStorage_ctor_BSFixedString_BSTArray_BSFixedString_BSTArrayHeapAllocator(void* apArg1, void* apArg2, void* apArg3)
+void* BSTScatterTableDefaultKVStorage_ctor_BSTArray(void* apArg1, void* apArg2, void* apArg3)
 {
-    BSFixedString_ctor_BSFixedString(apArg1, apArg2, apArg3);
+    BSFixedString_ctor_2(apArg1, apArg2, apArg3);
     *(void**)((uint8_t*)apArg1 + 8) = *(void**)(apArg3);
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSFixedString_BSTArray_BSFixedString_BSTArrayHeapAllocator
+}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSTArray
 
 // @f4 0x1416ea100
-namespace ns_BSTScatterTableEntry_ctor_AnimationFileLookupSingleton {
+namespace ns_BSTScatterTableEntry_ctor_BSTArray {
 extern "C" {
-void BSFixedString_ctor_BSFixedString(void* dst, const void* src);
+void BSFixedString_ctor_2(void* dst, const void* src);
 }
 
 struct PairItem {
@@ -1415,19 +1420,19 @@ struct PairItem {
     uint64_t val;
     uint64_t unk10;
 
-    PairItem* BSTScatterTableEntry_ctor_AnimationFileLookupSingleton(uint64_t a, const void* s, const uint64_t& v);
+    PairItem* BSTScatterTableEntry_ctor_BSTArray(uint64_t a, const void* s, const uint64_t& v);
 };
 
-PairItem* PairItem::BSTScatterTableEntry_ctor_AnimationFileLookupSingleton(uint64_t a, const void* s, const uint64_t& v) {
-    BSFixedString_ctor_BSFixedString(&name, s);
+PairItem* PairItem::BSTScatterTableEntry_ctor_BSTArray(uint64_t a, const void* s, const uint64_t& v) {
+    BSFixedString_ctor_2(&name, s);
     val = v;
     unk10 = a;
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_AnimationFileLookupSingleton
+}   // namespace ns_BSTScatterTableEntry_ctor_BSTArray
 
 // @f4 0x1416ea290
-namespace ns_BSTScatterTableBase_dtor_AnimationFileLookupSingleton {
+namespace ns_BSTScatterTableBase_dtor_SubgraphIdentifier_BSTArray {
 struct Entry {
     void* value;
     void* owner;
@@ -1444,21 +1449,21 @@ struct Collection {
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_AnimationFileLookupSingleton(Entry* entry, void** owner);
+void BSTScatterTableKernel_NoOpFunctor_SubgraphIdentifier_BSTArray(Entry* entry, void** owner);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_AnimationFileLookupSingleton(Collection* object)
+void BSTScatterTableBase_dtor_SubgraphIdentifier_BSTArray(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
         uint32_t count = object->size;
         while (count-- != 0) {
             if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_AnimationFileLookupSingleton(entry, &entry->owner);
+                BSTScatterTableKernel_NoOpFunctor_SubgraphIdentifier_BSTArray(entry, &entry->owner);
                 entry->data = 0;
             }
             ++entry;
@@ -1477,10 +1482,10 @@ void BSTScatterTableBase_dtor_AnimationFileLookupSingleton(Collection* object)
     object->capacity = 0;
     object->flags = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_AnimationFileLookupSingleton
+}   // namespace ns_BSTScatterTableBase_dtor_SubgraphIdentifier_BSTArray
 
 // @f4 0x1416ea350
-namespace ns_BSTScatterTableBase_dtor_AnimationFileLookupSingleton_2 {
+namespace ns_BSTScatterTableBase_dtor_BSFixedString_BSTArray {
 struct TableEntry
 {
     void* key;
@@ -1500,7 +1505,7 @@ struct EntryTable
 
 struct MemoryPool;
 
-void BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTArray_BSFixedString_BSTArrayHeapAllocator(TableEntry* entry, void** value);
+void BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTArray(TableEntry* entry, void** value);
 void BSFixedString_dtor(TableEntry* entry);
 void MemoryManager_UpdateInitState(MemoryPool* pool, int* initState);
 void MemoryManager_Deallocate(MemoryPool* pool, void* memory, int flags);  // MemoryManager::Deallocate (src: CommonLibF4 id 1582181)
@@ -1516,7 +1521,7 @@ inline void FreeMemory(void* memory)
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
-void BSTScatterTableBase_dtor_AnimationFileLookupSingleton_2(EntryTable* table)
+void BSTScatterTableBase_dtor_BSFixedString_BSTArray(EntryTable* table)
 {
     TableEntry* entry = table->entries;
     if (entry != NULL)
@@ -1526,7 +1531,7 @@ void BSTScatterTableBase_dtor_AnimationFileLookupSingleton_2(EntryTable* table)
         {
             if (entry->next != NULL)
             {
-                BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTArray_BSFixedString_BSTArrayHeapAllocator(entry, &entry->value);
+                BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTArray(entry, &entry->value);
                 entry->next = NULL;
                 BSFixedString_dtor(entry);
             }
@@ -1546,13 +1551,13 @@ void BSTScatterTableBase_dtor_AnimationFileLookupSingleton_2(EntryTable* table)
         table->lastFree = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_AnimationFileLookupSingleton_2
+}   // namespace ns_BSTScatterTableBase_dtor_BSFixedString_BSTArray
 
 // @f4 0x1416ea4e0
-namespace ns_BSContainer_HashMapDeleter_operator_call_AnimationFileLookupSingleton {
+namespace ns_BSContainer_HashMapDeleter_operator_call_SubgraphIdentifier_BSFixedString {
 void BSTArray_BSFixedString_BSTArrayHeapAllocator_scalar_deleting_dtor(void*, int, void*);
 
-int BSContainer_HashMapDeleter_operator_call_AnimationFileLookupSingleton(void* apArg1, void* apArg2, void* apArg3)
+int BSContainer_HashMapDeleter_operator_call_SubgraphIdentifier_BSFixedString(void* apArg1, void* apArg2, void* apArg3)
 {
     if (apArg3 != 0)
     {
@@ -1560,13 +1565,13 @@ int BSContainer_HashMapDeleter_operator_call_AnimationFileLookupSingleton(void* 
     }
     return 1;
 }
-}   // namespace ns_BSContainer_HashMapDeleter_operator_call_AnimationFileLookupSingleton
+}   // namespace ns_BSContainer_HashMapDeleter_operator_call_SubgraphIdentifier_BSFixedString
 
 // @f4 0x1416ea500
-namespace ns_BSContainer_HashMapDeleter_operator_call_BSFixedString_BSTArray_BSFixedString_BSTArrayHeapAllocator {
+namespace ns_BSContainer_HashMapDeleter_operator_call_BSFixedString_BSTArray {
 void BSTArray_BSFixedString_BSTArrayHeapAllocator_scalar_deleting_dtor(void*, int, void*);
 
-int BSContainer_HashMapDeleter_operator_call_BSFixedString_BSTArray_BSFixedString_BSTArrayHeapAllocator(void* apArg1, void* apArg2, void* apArg3)
+int BSContainer_HashMapDeleter_operator_call_BSFixedString_BSTArray(void* apArg1, void* apArg2, void* apArg3)
 {
     if (apArg3 != 0)
     {
@@ -1574,7 +1579,7 @@ int BSContainer_HashMapDeleter_operator_call_BSFixedString_BSTArray_BSFixedStrin
     }
     return 1;
 }
-}   // namespace ns_BSContainer_HashMapDeleter_operator_call_BSFixedString_BSTArray_BSFixedString_BSTArrayHeapAllocator
+}   // namespace ns_BSContainer_HashMapDeleter_operator_call_BSFixedString_BSTArray
 
 // @f4 0x1416ea520
 namespace ns_AnimationFileLookupSingletonHelper_vector_deleting_dtor {
@@ -1662,7 +1667,7 @@ Object* BSTArray_BSFixedString_BSTArrayHeapAllocator_scalar_deleting_dtor(Object
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_scalar_deleting_dtor
 
 // @f4 0x1416ea5e0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_AnimationFileLookupSingleton {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_SubgraphIdentifier_BSTArray {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1677,24 +1682,24 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_AnimationFileLookupSingleton(void** self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_SubgraphIdentifier_BSTArray(void** self, uint32_t flags) {
     self[2] = nullptr;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_AnimationFileLookupSingleton
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_SubgraphIdentifier_BSTArray
 
 // @f4 0x1416ea630
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_AnimationFileLookupSingleton_2 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BSTArray {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_AnimationFileLookupSingleton_2(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BSTArray(void* apArg1, int apArg2)
 {
     *(void**)((char*)apArg1 + 0x10) = 0;
     BSFixedString_dtor(apArg1, apArg2);
@@ -1708,7 +1713,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_AnimationFileLookupSingleton_2(v
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_AnimationFileLookupSingleton_2
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BSTArray
 
 // @f4 0x1416ea690
 namespace ns_AnimationFileLookupSingletonHelper_scalar_deleting_dtor {
@@ -1734,8 +1739,7 @@ void* AnimationFileLookupSingletonHelper_scalar_deleting_dtor(void* apArg1, int 
 }   // namespace ns_AnimationFileLookupSingletonHelper_scalar_deleting_dtor
 
 // @f4 0x1416ea6f0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_AnimationFileLookupSingleton {
-class MemoryManager;
+namespace ns_BSTScatterTableHeapAllocator_Allocate_SubgraphIdentifier_BSTArray {
 class ArrayAllocator;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1744,7 +1748,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_AnimationFileLookupSingleton(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_SubgraphIdentifier_BSTArray(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1752,11 +1756,10 @@ void* BSTScatterTableHeapAllocator_Allocate_AnimationFileLookupSingleton(ArrayAl
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_AnimationFileLookupSingleton
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_SubgraphIdentifier_BSTArray
 
 // @f4 0x1416ea740
-namespace ns_BSTScatterTableHeapAllocator_Allocate_AnimationFileLookupSingleton_2 {
-class MemoryManager;
+namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedString_BSTArray {
 class ArrayAllocator;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1765,7 +1768,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_AnimationFileLookupSingleton_2(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BSFixedString_BSTArray(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1773,10 +1776,10 @@ void* BSTScatterTableHeapAllocator_Allocate_AnimationFileLookupSingleton_2(Array
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_AnimationFileLookupSingleton_2
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedString_BSTArray
 
 // @f4 0x1416ea7b0
-namespace ns_BSTScatterTableKernel_ConstructEntry_AnimationFileLookupSingleton {
+namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTArray {
 // Stand-in for the object being set up: a link and a payload pointer after the two leading
 // dwords.
 struct ChainTarget
@@ -1787,22 +1790,21 @@ struct ChainTarget
     void* unk10;
 };
 
-void BSFixedString_ctor_BSFixedString(ChainTarget* target, void* key);
+void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
-void BSTScatterTableKernel_ConstructEntry_AnimationFileLookupSingleton(ChainTarget* target, void* payload, void* key, void** link)
+void BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTArray(ChainTarget* target, void* payload, void* key, void** link)
 {
     if (target == 0)
         return;
-    BSFixedString_ctor_BSFixedString(target, key);
+    BSFixedString_ctor_2(target, key);
     target->unk08 = *link;
     target->unk10 = payload;
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_AnimationFileLookupSingleton
+}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTArray
 
 // @f4 0x1416ea810
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_AnimationFileLookupSingleton {
-class MemoryManager;
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_SubgraphIdentifier_BSTArray {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1810,18 +1812,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_AnimationFileLookupSingleton(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_SubgraphIdentifier_BSTArray(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_AnimationFileLookupSingleton
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_SubgraphIdentifier_BSTArray
 
 // @f4 0x1416ea850
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_AnimationFileLookupSingleton_2 {
-class MemoryManager;
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedString_BSTArray {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1829,17 +1830,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_AnimationFileLookupSingleton_2(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSFixedString_BSTArray(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_AnimationFileLookupSingleton_2
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedString_BSTArray
 
 // @f4 0x1416ea8e0
-namespace ns_BSTScatterTableKernel_GetAt_AnimationFileLookupSingleton_3 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphIdentifier_BSTArray_AnimationFileLookupSingleton_2 {
 struct Bucket
 {
     const void* key;
@@ -1855,7 +1856,7 @@ struct HashTable
     Bucket* end;
 };
 
-Bucket* BSTScatterTableKernel_GetAt_AnimationFileLookupSingleton_3(const HashTable* table, Bucket* buckets, uint32_t hash, const void* const& key)
+Bucket* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphIdentifier_BSTArray_AnimationFileLookupSingleton_2(const HashTable* table, Bucket* buckets, uint32_t hash, const void* const& key)
 {
     Bucket* found = 0;
     if (buckets)
@@ -1877,10 +1878,10 @@ Bucket* BSTScatterTableKernel_GetAt_AnimationFileLookupSingleton_3(const HashTab
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_AnimationFileLookupSingleton_3
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphIdentifier_BSTArray_AnimationFileLookupSingleton_2
 
 // @f4 0x1416ea940
-namespace ns_BSTScatterTableKernel_GetAt_AnimationFileLookupSingleton_4 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSTArray_AnimationFileLookupSingleton_2 {
 struct TableEntry {
     uint64_t key;
     uint64_t value;
@@ -1893,10 +1894,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_AnimationFileLookupSingleton_4(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSTArray_AnimationFileLookupSingleton_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_AnimationFileLookupSingleton_4(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSTArray_AnimationFileLookupSingleton_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -1913,11 +1914,11 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_AnimationFileLookupSingleton_
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_AnimationFileLookupSingleton_4
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSTArray_AnimationFileLookupSingleton_2
 
 // @f4 0x1416ea9a0
-namespace ns_BSTScatterTableBase_GetAtImpl_AnimationFileLookupSingleton {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+namespace ns_BSTScatterTableBase_GetAtImpl_SubgraphIdentifier_BSTArray {
+void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 struct HashEntry
 {
@@ -1937,10 +1938,10 @@ struct HashMap
     HashEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_AnimationFileLookupSingleton(HashMap* map, const uint64_t* key, uint64_t* value)
+bool BSTScatterTableBase_GetAtImpl_SubgraphIdentifier_BSTArray(HashMap* map, const uint64_t* key, uint64_t* value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     HashEntry* found = nullptr;
     if (map->entries) {
         HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
@@ -1960,11 +1961,11 @@ bool BSTScatterTableBase_GetAtImpl_AnimationFileLookupSingleton(HashMap* map, co
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_AnimationFileLookupSingleton
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_SubgraphIdentifier_BSTArray
 
 // @f4 0x1416eaa40
-namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_BSTArray_BSFixedString_BSTArrayHeapAllocator {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_BSTArray {
+void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 struct HashEntry
 {
@@ -1984,10 +1985,10 @@ struct HashMap
     HashEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BSFixedString_BSTArray_BSFixedString_BSTArrayHeapAllocator(HashMap* map, const uint64_t* key, uint64_t* value)
+bool BSTScatterTableBase_GetAtImpl_BSFixedString_BSTArray(HashMap* map, const uint64_t* key, uint64_t* value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     HashEntry* found = nullptr;
     if (map->entries) {
         HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
@@ -2007,10 +2008,10 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_BSTArray_BSFixedString_BSTArray
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_BSTArray_BSFixedString_BSTArrayHeapAllocator
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_BSTArray
 
 // @f4 0x1416eaae0
-namespace ns_BSTScatterTableKernel_GetNewEntry_AnimationFileLookupSingleton {
+namespace ns_BSTScatterTableKernel_GetNewEntry_SubgraphIdentifier_BSTArray {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
 
 // BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure>*>: one slot of the hash table.
@@ -2028,11 +2029,11 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel_GetNewEntry_AnimationFileLookupSingleton(BSFixedStringIBSTCreatorIProcedureEntry* entries);
+    BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel_GetNewEntry_SubgraphIdentifier_BSTArray(BSFixedStringIBSTCreatorIProcedureEntry* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_AnimationFileLookupSingleton(BSFixedStringIBSTCreatorIProcedureEntry* entries)
+BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_SubgraphIdentifier_BSTArray(BSFixedStringIBSTCreatorIProcedureEntry* entries)
 {
     BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
     if (freeCount) {
@@ -2047,10 +2048,10 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_AnimationFileLookupSingleton
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_SubgraphIdentifier_BSTArray
 
 // @f4 0x1416eab40
-namespace ns_BSTScatterTableKernel_GetNewEntry_AnimationFileLookupSingleton_2 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTArray {
 // One entry of the animation file lookup scatter table: the interned file name, the
 // file's animation list and the chain link used by the free-entry search.
 // src: PDB 1.10.155 BSTScatterTableEntry<BSFixedString, BSTArray<BSFixedString, BSTArrayHeapAllocator> const *, BSTScatterTableDefaultKVStorage>
@@ -2073,7 +2074,7 @@ struct AnimationFileLookupScatterTable {
 
 // Hands out the next free bucket, stepping backwards over the buckets that are taken.
 // src: PDB 1.10.155 BSTScatterTableKernel<...>::GetNewEntry
-AnimationFileLookupEntry* BSTScatterTableKernel_GetNewEntry_AnimationFileLookupSingleton_2(AnimationFileLookupScatterTable* thisptr, AnimationFileLookupEntry* apTable)
+AnimationFileLookupEntry* BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTArray(AnimationFileLookupScatterTable* thisptr, AnimationFileLookupEntry* apTable)
 {
     unsigned int uiFree = thisptr->uiFree;
     AnimationFileLookupEntry* result = nullptr;
@@ -2090,66 +2091,66 @@ AnimationFileLookupEntry* BSTScatterTableKernel_GetNewEntry_AnimationFileLookupS
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_AnimationFileLookupSingleton_2
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTArray
 
 // @f4 0x1416eac40
-namespace ns_BSTSingletonSDM_InitSDM_AnimationFileLookupSingleton {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_203[];
-extern void* BSTSingletonSDMBase_pinstanceS_327;
+namespace ns_BSTSingletonSDM_InitSDM_AnimationFileLookupSingletonHelper {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationFileLookupSingletonHelper[];
+extern void* BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper;
 void* AnimationFileLookupSingletonHelper_ctor(void*);
 
-void BSTSingletonSDM_InitSDM_AnimationFileLookupSingleton()
+void BSTSingletonSDM_InitSDM_AnimationFileLookupSingletonHelper()
 {
-    if (BSTSingletonSDMBase_pinstanceS_327 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_327 = AnimationFileLookupSingletonHelper_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_203);
+        BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper = AnimationFileLookupSingletonHelper_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationFileLookupSingletonHelper);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_AnimationFileLookupSingleton
+}   // namespace ns_BSTSingletonSDM_InitSDM_AnimationFileLookupSingletonHelper
 
 // @f4 0x1416eac70
-namespace ns_BSTSingletonSDMBase_InitSDM_AnimationFileLookupSingleton {
+namespace ns_BSTSingletonSDMBase_InitSDM_AnimationFileLookupSingletonHelper {
 // Creates the animation file lookup singleton helper in its static storage on first use.
 struct AnimationFileLookupSingletonHelper;
 
 AnimationFileLookupSingletonHelper* AnimationFileLookupSingletonHelper_ctor(void* storage);
 
-extern AnimationFileLookupSingletonHelper* BSTSingletonSDMBase_pinstanceS_327;
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_203;
+extern AnimationFileLookupSingletonHelper* BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper;
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationFileLookupSingletonHelper;
 
-void BSTSingletonSDMBase_InitSDM_AnimationFileLookupSingleton()
+void BSTSingletonSDMBase_InitSDM_AnimationFileLookupSingletonHelper()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_327)
-        BSTSingletonSDMBase_pinstanceS_327 = AnimationFileLookupSingletonHelper_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_203);
+    if (!BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper)
+        BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper = AnimationFileLookupSingletonHelper_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationFileLookupSingletonHelper);
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_AnimationFileLookupSingleton
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_AnimationFileLookupSingletonHelper
 
 // @f4 0x1416eace0
-namespace ns_BSTSingletonSDM_KillSDM_AnimationFileLookupSingleton {
+namespace ns_BSTSingletonSDM_KillSDM_AnimationFileLookupSingletonHelper {
 class SharedObjectForShutdown {
 public:
     virtual void Destroy(bool releaseStorage);
 };
-extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_327;
+extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
-void BSTSingletonSDM_KillSDM_AnimationFileLookupSingleton() {
-    if (BSTSingletonSDMBase_pinstanceS_327) {
-        BSTSingletonSDMBase_pinstanceS_327->Destroy(false);
-        BSTSingletonSDMBase_pinstanceS_327 = nullptr;
+void BSTSingletonSDM_KillSDM_AnimationFileLookupSingletonHelper() {
+    if (BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper) {
+        BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper->Destroy(false);
+        BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_AnimationFileLookupSingleton
+}   // namespace ns_BSTSingletonSDM_KillSDM_AnimationFileLookupSingletonHelper
 
 // @f4 0x1416ead10
-namespace ns_BSTSingletonSDMBase_KillSDM_AnimationFileLookupSingleton {
+namespace ns_BSTSingletonSDMBase_KillSDM_AnimationFileLookupSingletonHelper {
 // `anonymous_namespace'::AnimationFileLookupSingletonHelper: the singleton object (destroyed through its virtual destructor).
 class Anonymous_namespace_AnimationFileLookupSingletonHelper {
 public:
     virtual ~Anonymous_namespace_AnimationFileLookupSingletonHelper();
 };
 
-extern Anonymous_namespace_AnimationFileLookupSingletonHelper* BSTSingletonSDMBase_pinstanceS_327_global;  // the singleton, constructed in a static buffer
+extern Anonymous_namespace_AnimationFileLookupSingletonHelper* BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<`anonymous_namespace'::AnimationFileLookupSingletonHelper,BSTSingletonSDMOpStaticBuffer<`anonymous_namespace'::AnimationFileLookupSingletonHelper>>>
 struct Anonymous_namespace_AnimationFileLookupSingletonHelperSDMBase {
@@ -2160,32 +2161,32 @@ struct Anonymous_namespace_AnimationFileLookupSingletonHelperSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void Anonymous_namespace_AnimationFileLookupSingletonHelperSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_327_global) {
-        BSTSingletonSDMBase_pinstanceS_327_global->~Anonymous_namespace_AnimationFileLookupSingletonHelper();
-        BSTSingletonSDMBase_pinstanceS_327_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper_global) {
+        BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper_global->~Anonymous_namespace_AnimationFileLookupSingletonHelper();
+        BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_AnimationFileLookupSingleton
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_AnimationFileLookupSingletonHelper
 
 // @f4 0x1416ead40
-namespace ns_BSTScatterTableKernel_NoOpFunctor_AnimationFileLookupSingleton {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_SubgraphIdentifier_BSTArray {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_AnimationFileLookupSingleton()
+void BSTScatterTableKernel_NoOpFunctor_SubgraphIdentifier_BSTArray()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_AnimationFileLookupSingleton
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_SubgraphIdentifier_BSTArray
 
 // @f4 0x1416ead50
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTArray_BSFixedString_BSTArrayHeapAllocator {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTArray {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTArray_BSFixedString_BSTArrayHeapAllocator()
+void BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTArray()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTArray_BSFixedString_BSTArrayHeapAllocator
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTArray
 
 // @f4 0x1416ead60
 namespace ns_BSTSingletonSDMOpStaticBuffer_AnimationFileLookupSingletonHelper_QBuffer {
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_203;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationFileLookupSingletonHelper;
 
 class BGSProcedureRangeExecState
 {
@@ -2195,165 +2196,160 @@ public:
 
 const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_AnimationFileLookupSingletonHelper_QBuffer() const
 {
-    return &BSTSingletonSDMOpStaticBuffer_cBuffer_203;
+    return &BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationFileLookupSingletonHelper;
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_AnimationFileLookupSingletonHelper_QBuffer
 
 // @f4 0x1416ead70
-namespace ns_BSTSingletonSDM_QInstance_AnimationFileLookupSingleton {
-extern void* BSTSingletonSDMBase_pinstanceS_327;
+namespace ns_BSTSingletonSDM_QInstance_AnimationFileLookupSingletonHelper {
+extern void* BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper;
 
-void* BSTSingletonSDM_QInstance_AnimationFileLookupSingleton()
+void* BSTSingletonSDM_QInstance_AnimationFileLookupSingletonHelper()
 {
-    return BSTSingletonSDMBase_pinstanceS_327;
+    return BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper;
 }
-}   // namespace ns_BSTSingletonSDM_QInstance_AnimationFileLookupSingleton
+}   // namespace ns_BSTSingletonSDM_QInstance_AnimationFileLookupSingletonHelper
 
 // @f4 0x1416ead80
-namespace ns_BSTSingletonSDMBase_QInstance_AnimationFileLookupSingleton {
-extern void* BSTSingletonSDMBase_pinstanceS_327;
+namespace ns_BSTSingletonSDMBase_QInstance_AnimationFileLookupSingletonHelper {
+extern void* BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper;
 
-void* BSTSingletonSDMBase_QInstance_AnimationFileLookupSingleton()
+void* BSTSingletonSDMBase_QInstance_AnimationFileLookupSingletonHelper()
 {
-    return BSTSingletonSDMBase_pinstanceS_327;
+    return BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstance_AnimationFileLookupSingleton
+}   // namespace ns_BSTSingletonSDMBase_QInstance_AnimationFileLookupSingletonHelper
 
 // @f4 0x1416ead90
-namespace ns_BSTSingletonSDMBase_QInstancePtr_AnimationFileLookupSingleton {
-extern char BSTSingletonSDMBase_pinstanceS_327;
+namespace ns_BSTSingletonSDMBase_QInstancePtr_AnimationFileLookupSingletonHelper {
+extern char BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* BSTSingletonSDMBase_QInstancePtr_AnimationFileLookupSingleton() const;
+    const void* BSTSingletonSDMBase_QInstancePtr_AnimationFileLookupSingletonHelper() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_AnimationFileLookupSingleton() const
+const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_AnimationFileLookupSingletonHelper() const
 {
-    return &BSTSingletonSDMBase_pinstanceS_327;
+    return &BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_AnimationFileLookupSingleton
+}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_AnimationFileLookupSingletonHelper
 
 // @f4 0x1416eada0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_AnimationFileLookupSingleton {
-void* BSTScatterTableDefaultKVStorage_QKey_AnimationFileLookupSingleton(void* value)
+namespace ns_BSTScatterTableDefaultKVStorage_QKey_SubgraphIdentifier {
+void* BSTScatterTableDefaultKVStorage_QKey_SubgraphIdentifier(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_AnimationFileLookupSingleton
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_SubgraphIdentifier
 
 // @f4 0x1416eadb0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_AnimationFileLookupSingleton_2 {
-void* BSTScatterTableDefaultKVStorage_QKey_AnimationFileLookupSingleton_2(void* value)
+namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSFixedString_BSTArray {
+void* BSTScatterTableDefaultKVStorage_QKey_BSFixedString_BSTArray(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_AnimationFileLookupSingleton_2
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSFixedString_BSTArray
 
 // @f4 0x1416eadc0
-namespace ns_BSTScatterTableEntry_QKey_AnimationFileLookupSingleton {
-void* BSTScatterTableEntry_QKey_AnimationFileLookupSingleton(void* value)
+namespace ns_BSTScatterTableEntry_QKey_SubgraphIdentifier {
+void* BSTScatterTableEntry_QKey_SubgraphIdentifier(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_AnimationFileLookupSingleton
+}   // namespace ns_BSTScatterTableEntry_QKey_SubgraphIdentifier
 
 // @f4 0x1416eadd0
-namespace ns_BSTScatterTableEntry_QKey_AnimationFileLookupSingleton_2 {
-void* BSTScatterTableEntry_QKey_AnimationFileLookupSingleton_2(void* value)
+namespace ns_BSTScatterTableEntry_QKey_BSFixedString_BSTArray {
+void* BSTScatterTableEntry_QKey_BSFixedString_BSTArray(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_AnimationFileLookupSingleton_2
+}   // namespace ns_BSTScatterTableEntry_QKey_BSFixedString_BSTArray
 
 // @f4 0x1416eade0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_AnimationFileLookupSingleton {
-extern char BSTScatterTableKernel_deadbeef_339;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_SubgraphIdentifier {
+extern char BSTScatterTableKernel_deadbeef_SubgraphIdentifier_BSTArray;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_AnimationFileLookupSingleton() const;
+    const void* BSTScatterTableKernel_QTerminatorAddr_SubgraphIdentifier() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_AnimationFileLookupSingleton() const
+const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_SubgraphIdentifier() const
 {
-    return &BSTScatterTableKernel_deadbeef_339;
+    return &BSTScatterTableKernel_deadbeef_SubgraphIdentifier_BSTArray;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_AnimationFileLookupSingleton
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_SubgraphIdentifier
 
 // @f4 0x1416eadf0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_AnimationFileLookupSingleton_2 {
-extern char BSTScatterTableKernel_deadbeef_338;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSFixedString_BSTArray {
+extern char BSTScatterTableKernel_deadbeef_BSFixedString_BSTArray;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_AnimationFileLookupSingleton_2() const;
+    const void* BSTScatterTableKernel_QTerminatorAddr_BSFixedString_BSTArray() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_AnimationFileLookupSingleton_2() const
+const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BSFixedString_BSTArray() const
 {
-    return &BSTScatterTableKernel_deadbeef_338;
+    return &BSTScatterTableKernel_deadbeef_BSFixedString_BSTArray;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_AnimationFileLookupSingleton_2
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSFixedString_BSTArray
 
 // @f4 0x1416eae00
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_AnimationFileLookupSingleton {
+namespace ns_BSTScatterTableDefaultKVStorage_QValue_SubgraphIdentifier {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableDefaultKVStorage_QValue_AnimationFileLookupSingleton(UnkObject* self) {
+void* BSTScatterTableDefaultKVStorage_QValue_SubgraphIdentifier(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_AnimationFileLookupSingleton
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_SubgraphIdentifier
 
 // @f4 0x1416eae10
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_AnimationFileLookupSingleton_2 {
+namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSFixedString_BSTArray {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableDefaultKVStorage_QValue_AnimationFileLookupSingleton_2(UnkObject* self) {
+void* BSTScatterTableDefaultKVStorage_QValue_BSFixedString_BSTArray(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_AnimationFileLookupSingleton_2
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSFixedString_BSTArray
 
 // @f4 0x1416eae20
-namespace ns_BSTScatterTableEntry_QValue_AnimationFileLookupSingleton {
+namespace ns_BSTScatterTableEntry_QValue_SubgraphIdentifier {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_AnimationFileLookupSingleton(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_SubgraphIdentifier(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_AnimationFileLookupSingleton
+}   // namespace ns_BSTScatterTableEntry_QValue_SubgraphIdentifier
 
 // @f4 0x1416eae30
-namespace ns_BSTScatterTableEntry_QValue_AnimationFileLookupSingleton_2 {
+namespace ns_BSTScatterTableEntry_QValue_BSFixedString_BSTArray {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_AnimationFileLookupSingleton_2(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_BSFixedString_BSTArray(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_AnimationFileLookupSingleton_2
+}   // namespace ns_BSTScatterTableEntry_QValue_BSFixedString_BSTArray
 
 // @f4 0x1416eae40
-namespace ns_BSTScatterTableBase_Rehash_AnimationFileLookupSingleton {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
+namespace ns_BSTScatterTableBase_Rehash_SubgraphIdentifier_BSTArray {
 struct ScatterEntry
 {
 	void* key;
@@ -2378,11 +2374,11 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton_3(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+void BSTScatterTableKernel_SetAt_SubgraphIdentifier_BSTArray_BSFixedString_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_AnimationFileLookupSingleton(ScatterTable* table)
+void BSTScatterTableBase_Rehash_SubgraphIdentifier_BSTArray(ScatterTable* table)
 {
 	uint32_t oldCapacity = table->capacity;
 	ScatterEntry* oldEntries = table->entries;
@@ -2414,8 +2410,8 @@ void BSTScatterTableBase_Rehash_AnimationFileLookupSingleton(ScatterTable* table
 		if (entry->next)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
-			BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton_3(table, table->entries, hash, entry);
+			BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+			BSTScatterTableKernel_SetAt_SubgraphIdentifier_BSTArray_BSFixedString_BSTScatterTableHeapAllocator(table, table->entries, hash, entry);
 		}
 		++entry;
 	}
@@ -2423,15 +2419,10 @@ void BSTScatterTableBase_Rehash_AnimationFileLookupSingleton(ScatterTable* table
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_AnimationFileLookupSingleton
+}   // namespace ns_BSTScatterTableBase_Rehash_SubgraphIdentifier_BSTArray
 
 // @f4 0x1416eaf50
-namespace ns_BSTScatterTableBase_Rehash_AnimationFileLookupSingleton_2 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
+namespace ns_BSTScatterTableBase_Rehash_BSFixedString_BSTArray {
 struct ScatterEntry
 {
 	void* key;
@@ -2456,11 +2447,11 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton_4(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+void BSTScatterTableKernel_SetAt_BSFixedString_BSTArray_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_AnimationFileLookupSingleton_2(ScatterTable* table)
+void BSTScatterTableBase_Rehash_BSFixedString_BSTArray(ScatterTable* table)
 {
 	uint32_t oldCapacity = table->capacity;
 	ScatterEntry* oldEntries = table->entries;
@@ -2492,8 +2483,8 @@ void BSTScatterTableBase_Rehash_AnimationFileLookupSingleton_2(ScatterTable* tab
 		if (entry->next)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
-			BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton_4(table, table->entries, hash, entry);
+			BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+			BSTScatterTableKernel_SetAt_BSFixedString_BSTArray_BSTScatterTableHeapAllocator(table, table->entries, hash, entry);
 		}
 		++entry;
 	}
@@ -2501,10 +2492,10 @@ void BSTScatterTableBase_Rehash_AnimationFileLookupSingleton_2(ScatterTable* tab
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_AnimationFileLookupSingleton_2
+}   // namespace ns_BSTScatterTableBase_Rehash_BSFixedString_BSTArray
 
 // @f4 0x1416eb080
-namespace ns_BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton_3 {
+namespace ns_BSTScatterTableKernel_SetAt_SubgraphIdentifier_BSTArray_BSFixedString_BSTScatterTableHeapAllocator {
 struct ScatterEntry
 {
     uint64_t key;
@@ -2521,11 +2512,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_AnimationFileLookupSingleton(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_SubgraphIdentifier_BSTArray(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton_3(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_SubgraphIdentifier_BSTArray_BSFixedString_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -2536,9 +2527,9 @@ bool BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton_3(ScatterTable* ta
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_AnimationFileLookupSingleton(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_SubgraphIdentifier_BSTArray(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -2558,10 +2549,10 @@ bool BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton_3(ScatterTable* ta
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton_3
+}   // namespace ns_BSTScatterTableKernel_SetAt_SubgraphIdentifier_BSTArray_BSFixedString_BSTScatterTableHeapAllocator
 
 // @f4 0x1416eb1d0
-namespace ns_BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton_4 {
+namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BSTArray_BSTScatterTableHeapAllocator {
 struct ScatterEntry
 {
     uint64_t key;
@@ -2578,11 +2569,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_AnimationFileLookupSingleton_2(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTArray(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton_4(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSFixedString_BSTArray_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -2593,9 +2584,9 @@ bool BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton_4(ScatterTable* ta
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_AnimationFileLookupSingleton_2(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTArray(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -2615,10 +2606,10 @@ bool BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton_4(ScatterTable* ta
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton_4
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BSTArray_BSTScatterTableHeapAllocator
 
 // @f4 0x1416eb320
-namespace ns_BSTScatterTableBase_SetAtImpl_AnimationFileLookupSingleton_3 {
+namespace ns_BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_BSTArray_BSFixedString_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -2628,23 +2619,23 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_AnimationFileLookupSingleton(HashMap* map);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_SubgraphIdentifier_BSTArray_BSFixedString_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_SubgraphIdentifier_BSTArray(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_AnimationFileLookupSingleton_3(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_BSTArray_BSFixedString_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_AnimationFileLookupSingleton(map);
+    while (!BSTScatterTableKernel_SetAt_SubgraphIdentifier_BSTArray_BSFixedString_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_SubgraphIdentifier_BSTArray(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_AnimationFileLookupSingleton_3
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_BSTArray_BSFixedString_BSTScatterTableHeapAllocator
 
 // @f4 0x1416eb3b0
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSTArray_BSFixedString_BSTArrayHeapAllocator {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSTArray_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -2654,17 +2645,124 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton_2(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_AnimationFileLookupSingleton_2(HashMap* map);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSFixedString_BSTArray_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_BSFixedString_BSTArray(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSFixedString_BSTArray_BSFixedString_BSTArrayHeapAllocator(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSFixedString_BSTArray_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_AnimationFileLookupSingleton_2(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_AnimationFileLookupSingleton_2(map);
+    while (!BSTScatterTableKernel_SetAt_BSFixedString_BSTArray_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_BSFixedString_BSTArray(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSTArray_BSFixedString_BSTArrayHeapAllocator
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSTArray_BSTScatterTableHeapAllocator
+
+// @f4 0x142ae0c80
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AnimationFileLookupSingleton {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationFileLookupSingleton();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_AnimationFileLookupSingleton()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationFileLookupSingleton);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AnimationFileLookupSingleton
+
+// @f4 0x142ae0c90
+namespace ns_init_EmptyAS {
+extern unsigned char EmptyAS[];
+extern unsigned char EmptyAS_iSize[];
+void BSTArrayBase_ctor(void*);
+void BSTArrayHeapAllocator_ctor(void*);
+void atexit_atonexit(void (*)());
+void atexit_EmptyAS();
+
+void init_EmptyAS()
+{
+    BSTArrayHeapAllocator_ctor(EmptyAS);
+    BSTArrayBase_ctor(EmptyAS_iSize);
+    atexit_atonexit(atexit_EmptyAS);
+}
+}   // namespace ns_init_EmptyAS
+
+// @f4 0x142ae0cc0
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationFileLookupSingleton {
+struct StaticObject;
+extern StaticObject EmptyIdentifierSC_AnimationFileLookupSingleton;
+
+void SubgraphIdentifier_ctor_uint64(StaticObject* object, void* argument);
+
+// Start-up initialiser: constructs a static object with a null argument.
+void init_SubgraphDataUtils_EmptyIdentifierSC_AnimationFileLookupSingleton()
+{
+    SubgraphIdentifier_ctor_uint64(&EmptyIdentifierSC_AnimationFileLookupSingleton, NULL);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationFileLookupSingleton
+
+// @f4 0x142ae0cd0
+namespace ns_init_ProjectFileInfoRootPathSC {
+class BSFixedString;
+
+extern BSFixedString ProjectFileInfoRootPathSC;
+extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
+extern void atexit_ProjectFileInfoRootPathSC();
+extern int atexit_atonexit(void (*cleanup)());
+
+void init_ProjectFileInfoRootPathSC()
+{
+    BSFixedString_ctor_char(&ProjectFileInfoRootPathSC, "Meshes/AnimTextData/AnimationFileData/");
+    atexit_atonexit(atexit_ProjectFileInfoRootPathSC);
+}
+}   // namespace ns_init_ProjectFileInfoRootPathSC
+
+// @f4 0x142bfc6f0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationFileLookupSingleton {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationFileLookupSingleton()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationFileLookupSingleton
+
+// @f4 0x142bfc700
+namespace ns_atexit_EmptyAS {
+extern "C" void BSFixedString_dtor(void* self);
+extern "C" void BSTArrayBase_dtor(void* self);
+extern "C" void BSTArrayHeapAllocator_dtor(void* self);
+
+extern "C" void* EmptyAS;
+extern "C" uint32_t EmptyAS_iSize;
+
+extern "C" void atexit_EmptyAS()
+{
+    void* data = EmptyAS;
+    if (data != nullptr) {
+        uint32_t size = EmptyAS_iSize;
+        if (size != 0) {
+            uint8_t* p = static_cast<uint8_t*>(data);
+            for (uint32_t i = 0; i < size; ++i) {
+                BSFixedString_dtor(p);
+                p += 8;
+            }
+        }
+        reinterpret_cast<BSTArrayHeapAllocator*>(&EmptyAS)->Deallocate();
+        EmptyAS_iSize = 0;
+    }
+    BSTArrayBase_dtor(&EmptyAS_iSize);
+    BSTArrayHeapAllocator_dtor(&EmptyAS);
+}
+}   // namespace ns_atexit_EmptyAS
+
+// @f4 0x142bfc770
+namespace ns_atexit_ProjectFileInfoRootPathSC {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char ProjectFileInfoRootPathSC;
+void BSFixedString_dtor(void *object);
+
+void atexit_ProjectFileInfoRootPathSC() { BSFixedString_dtor(&ProjectFileInfoRootPathSC); }
+}   // namespace ns_atexit_ProjectFileInfoRootPathSC

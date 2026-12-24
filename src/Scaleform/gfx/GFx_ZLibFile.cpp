@@ -100,7 +100,7 @@ struct z_stream {
 int32_t inflateInit_2(z_stream* stream, const char* version, int32_t streamSize);
 
 // The zlib version string the stream is checked against ("1.2.7").
-extern const char string_51[];
+extern const char str_1_2_7[];
 
 void* Scaleform_GFx_ZLibAllocFunc(void* opaque, uint32_t items, uint32_t size);
 void Scaleform_GFx_ZLibFreeFunc(void* opaque, void* address);
@@ -175,7 +175,7 @@ InflateReader::InflateReader(SourceStream* newSource) {
     zs->data_type = 0;
     zs->adler = 0;
     zs->reserved = 0;
-    if (inflateInit_2(zs, string_51, sizeof(z_stream)) != 0) {
+    if (inflateInit_2(zs, str_1_2_7, sizeof(z_stream)) != 0) {
         failed = 1;
     } else {
         range.offset = 0;
@@ -624,7 +624,7 @@ struct ZStream
     uint32_t avail_out;
 };
 
-int inflate_2(ZStream* stream, int flush);
+int inflate(ZStream* stream, int flush);
 
 class Source
 {
@@ -673,7 +673,7 @@ uint32_t Reader::Scaleform_GFx_ZLibFileImpl_InflateFromStream(uint8_t* buffer, u
             stream.next_in = input;
             stream.avail_in = read;
         }
-        int result = inflate_2(&stream, 2);
+        int result = inflate(&stream, 2);
         if (result == 1)
         {
             atEnd = 1;

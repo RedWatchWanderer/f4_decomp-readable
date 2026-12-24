@@ -74,7 +74,7 @@ bool* hkSubString_operator_eq_char(StringRange* range, bool* result, const uint8
 }   // namespace ns_hkSubString_operator_eq_char
 
 // @f4 0x141941820
-namespace ns_hkSubString_operator_eq_hkSubString {
+namespace ns_hkSubString_operator_eq {
 struct hkSubString
 {
     hkBool operator==(const hkSubString& rhs) const;
@@ -100,7 +100,7 @@ hkBool hkSubString::operator==(const hkSubString& rhs) const
     }
     return hkBool(true);
 }
-}   // namespace ns_hkSubString_operator_eq_hkSubString
+}   // namespace ns_hkSubString_operator_eq
 
 // @f4 0x141941890
 namespace ns_operator_shl {

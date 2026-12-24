@@ -45,12 +45,12 @@ private:
 
 // src: reasoned name, a member initialized separately within each morph target
 class MorphTargetName;
-void BSFixedString_ctor_void(MorphTargetName* name) throw();
+void BSFixedString_ctor(MorphTargetName* name) throw();
 
 class MorphTargetName
 {
 public:
-    MorphTargetName() throw() { BSFixedString_ctor_void(this); }
+    MorphTargetName() throw() { BSFixedString_ctor(this); }
 
 private:
     const char* string;

@@ -9,7 +9,7 @@ class TESDataHandler;
 class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void *MemoryManager_Allocate(MemoryManager *, unsigned __int64, unsigned, bool);
 
@@ -76,7 +76,7 @@ EffectSetting *EffectSettingCollection::CreateDefaultEffect(unsigned aiFormID, c
     EffectSetting_SetEffectArchetype(effect, aiEffectArchetype);
     effect->castingType = aeCastingType;
     effect->delivery = aeDelivery;
-    TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_17, effect);
+    TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_TESDataHandler, effect);
     return effect;
 }
 }   // namespace ns_EffectSettingCollection_CreateDefaultEffect

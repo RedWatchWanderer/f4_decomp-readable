@@ -1,6 +1,8 @@
 // Functions of Scaleform/gfx/GFx_PlayerImpl in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include <xmmintrin.h>
+#include <windows.h>
 #include <intrin.h>
 
 // @f4 0x1420f7330
@@ -123,9 +125,9 @@ namespace Scaleform
 
 // @f4 0x1420f8090
 namespace ns_Scaleform_GFx_StateBagImpl_ctor {
-extern const void* const Scaleform_GFx_StateBagImpl_vftable[];   // Scaleform::GFx::StateBagImpl vtable
-extern const void* const Scaleform_GFx_StateBagImpl_vftable_2[];   // Scaleform::GFx::StateBagImpl vtable for StateBag
-extern const void* const Scaleform_GFx_StateBagImpl_vftable_3[];   // Scaleform::GFx::StateBagImpl vtable for LogBase
+extern const void* const Scaleform_GFx_StateBagImpl_vftable_RefCountBase[];   // Scaleform::GFx::StateBagImpl vtable
+extern const void* const Scaleform_GFx_StateBagImpl_vftable_StateBag[];   // Scaleform::GFx::StateBagImpl vtable for StateBag
+extern const void* const Scaleform_GFx_StateBagImpl_vftable_LogBase[];   // Scaleform::GFx::StateBagImpl vtable for LogBase
 
 namespace Scaleform
 {
@@ -191,14 +193,14 @@ namespace GFx
     class __declspec(novtable) RefCountBase : public RefCountVImpl
     {
     public:
-        RefCountBase() { *reinterpret_cast<const void* const**>(this) = Scaleform_GFx_StateBagImpl_vftable; }
+        RefCountBase() { *reinterpret_cast<const void* const**>(this) = Scaleform_GFx_StateBagImpl_vftable_RefCountBase; }
     };
 
     // src: Scaleform GFx SDK (GFx/GFx_Loader.h)
     class __declspec(novtable) StateBag
     {
     public:
-        StateBag() { *reinterpret_cast<const void* const**>(this) = Scaleform_GFx_StateBagImpl_vftable_2; }
+        StateBag() { *reinterpret_cast<const void* const**>(this) = Scaleform_GFx_StateBagImpl_vftable_StateBag; }
         virtual StateBag* GetStateBagImpl() const;
     };
 
@@ -207,7 +209,7 @@ namespace GFx
     class __declspec(novtable) LogBase
     {
     public:
-        LogBase() { *reinterpret_cast<const void* const**>(this) = Scaleform_GFx_StateBagImpl_vftable_3; }
+        LogBase() { *reinterpret_cast<const void* const**>(this) = Scaleform_GFx_StateBagImpl_vftable_LogBase; }
         virtual Log* GetLog() const;
     };
 
@@ -2125,6 +2127,1765 @@ void MovieImpl::AddMovieDefToKillList(MovieDefImpl* movieDef)
 }
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_AddMovieDefToKillList
+
+// @f4 0x1420fd480
+namespace ns_Scaleform_GFx_MovieImpl_AdvanceFrame {
+// src: PC_PDB_2019 0x1420fd480 (function name, parameter and local names)
+// src: PDB 1.10.155 (class, struct, member, method, enumerator and parameter names, layouts, virtual slots, template
+// arguments)
+namespace Scaleform
+{
+    namespace SIMD
+    {
+        namespace SSE
+        {
+            // src: PDB 1.10.155 (Prefetch, PrefetchObj)
+            class InstructionSet
+            {
+            public:
+                // into the second-level cache only
+                static void Prefetch(const void* p, int offset) { _mm_prefetch((const char*)p + offset, _MM_HINT_T1); }
+
+                // every 32-byte line of the object, for objects up to 256 bytes
+                template <class Fetched>
+                static void PrefetchObj(const Fetched* obj)
+                {
+                    static const int lineSize = 32;
+                    switch ((sizeof(Fetched) - 1) / lineSize)
+                    {
+                    default:
+                    case 7:
+                        Prefetch(obj, 7 * lineSize);
+                    case 6:
+                        Prefetch(obj, 6 * lineSize);
+                    case 5:
+                        Prefetch(obj, 5 * lineSize);
+                    case 4:
+                        Prefetch(obj, 4 * lineSize);
+                    case 3:
+                        Prefetch(obj, 3 * lineSize);
+                    case 2:
+                        Prefetch(obj, 2 * lineSize);
+                    case 1:
+                        Prefetch(obj, 1 * lineSize);
+                    case 0:
+                        Prefetch(obj, 0 * lineSize);
+                    }
+                }
+            };
+        }
+
+        typedef SSE::InstructionSet IS;
+    }
+
+    // src: PDB 1.10.155 (member, constructor)
+    struct AllocInfo
+    {
+        AllocInfo(unsigned int statId, const char*, unsigned int) : StatId(statId) {}
+
+        unsigned int StatId;
+    };
+
+    // src: PDB 1.10.155 (slots 10, 11 and 12: Alloc, Realloc and Free with their parameters); the slots this function
+    // does not call are named by their vtable offsets
+    class MemoryHeap
+    {
+    public:
+        virtual void unknownVirtual000();
+        virtual void unknownVirtual008();
+        virtual void unknownVirtual010();
+        virtual void unknownVirtual018();
+        virtual void unknownVirtual020();
+        virtual void unknownVirtual028();
+        virtual void unknownVirtual030();
+        virtual void unknownVirtual038();
+        virtual void unknownVirtual040();
+        virtual void unknownVirtual048();
+        virtual void* Alloc(unsigned __int64 size, const AllocInfo* info = 0) = 0;
+        virtual void* Realloc(void* old, unsigned __int64 newSize) = 0;
+        virtual void Free(void* memory) = 0;
+    };
+
+    extern MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap (src: PDB 1.10.155)
+
+    // src: PDB 1.10.155 (Alloc, Realloc, Free)
+    class Memory
+    {
+    public:
+        static void* Alloc(unsigned __int64 size, const AllocInfo& info) { return Scaleform_Memory_pGlobalHeap->Alloc(size, &info); }
+        static void* Realloc(void* old, unsigned __int64 newSize) { return Scaleform_Memory_pGlobalHeap->Realloc(old, newSize); }
+        static void Free(void* memory) { Scaleform_Memory_pGlobalHeap->Free(memory); }
+    };
+
+    // src: PDB 1.10.155 (member, AddRef, Release)
+    class RefCountNTSImpl
+    {
+    public:
+        virtual ~RefCountNTSImpl();
+
+        void AddRef() const { ++RefCount; }
+        void Release() const;
+
+    private:
+        mutable int RefCount;
+    };
+
+    // src: PDB 1.10.155 (member, constructors, destructor, the conversion to a pointer)
+    template <class Pointee>
+    class Ptr
+    {
+    public:
+        Ptr(Pointee* pobj)
+        {
+            if (pobj)
+                pobj->AddRef();
+            pObject = pobj;
+        }
+        Ptr(const Ptr& src)
+        {
+            if (src.pObject)
+                src.pObject->AddRef();
+            pObject = src.pObject;
+        }
+        ~Ptr()
+        {
+            if (pObject)
+                pObject->Release();
+        }
+
+        operator Pointee*() const { return pObject; }
+
+    private:
+        Pointee* pObject;
+    };
+
+    // src: PDB 1.10.155 (StatId, Alloc, Realloc, Free): the global heap's allocator lets an empty block through
+    template <int Id>
+    class AllocatorBaseGH
+    {
+    public:
+        enum
+        {
+            StatId = Id
+        };
+
+        static void* Alloc(const void*, unsigned __int64 size, const char*, unsigned int)
+        {
+            return Memory::Alloc(size, AllocInfo(StatId, 0, 0));
+        }
+        static void* Realloc(void* old, unsigned __int64 newSize, const char*, unsigned int)
+        {
+            return Memory::Realloc(old, newSize);
+        }
+        static void Free(void* memory)
+        {
+            if (memory)
+                Memory::Free(memory);
+        }
+    };
+
+    // src: PDB 1.10.155 (Construct, Destruct, DestructArray, IsMovable)
+    template <class Element>
+    class ConstructorMov
+    {
+    public:
+        static void Construct(void* p, const Element& source) { ::new (p) Element(source); }
+        static void Destruct(Element* p) { p->~Element(); }
+        static bool IsMovable() { return true; }
+
+        static void DestructArray(Element* p, unsigned __int64 count)
+        {
+            p += count - 1;
+            for (unsigned __int64 n = 0; n < count; ++n, --p)
+                p->~Element();
+        }
+    };
+
+    // src: PDB 1.10.155 (bases)
+    template <class Element, int Id>
+    struct AllocatorGH : AllocatorBaseGH<Id>, ConstructorMov<Element>
+    {
+    };
+
+    // src: PDB 1.10.155 (member, constructor, the capacity rules)
+    struct ArrayDefaultPolicy
+    {
+        ArrayDefaultPolicy() : Capacity(0) {}
+
+        unsigned __int64 GetMinCapacity() const { return 0; }
+        unsigned __int64 GetGranularity() const { return 4; }
+        bool NeverShrinking() const { return 0; }
+
+        unsigned __int64 GetCapacity() const { return Capacity; }
+        void SetCapacity(unsigned __int64 capacity) { Capacity = capacity; }
+
+    private:
+        unsigned __int64 Capacity;
+    };
+
+    // src: PDB 1.10.155 (members, constructor, destructor, ResizeNoConstruct and its parameters)
+    template <class Element, class Allocation, class Sizing>
+    struct ArrayDataBase
+    {
+        ArrayDataBase() : Data(0), Size(0) {}
+        ~ArrayDataBase()
+        {
+            Allocation::DestructArray(Data, Size);
+            Allocation::Free(Data);
+        }
+
+        unsigned __int64 GetCapacity() const { return Policy.GetCapacity(); }
+
+        void Reserve(const void* pheapAddr, unsigned __int64 newCapacity)
+        {
+            if (Policy.NeverShrinking() && newCapacity < GetCapacity())
+                return;
+
+            if (newCapacity < Policy.GetMinCapacity())
+                newCapacity = Policy.GetMinCapacity();
+
+            if (newCapacity == 0)
+            {
+                if (Data)
+                {
+                    Allocation::Free(Data);
+                    Data = 0;
+                }
+                Policy.SetCapacity(0);
+            }
+            else
+            {
+                unsigned __int64 granularity = Policy.GetGranularity();
+                newCapacity = (newCapacity + granularity - 1) / granularity * granularity;
+                if (Data)
+                {
+                    if (Allocation::IsMovable())
+                    {
+                        Data = (Element*)Allocation::Realloc(Data, sizeof(Element) * newCapacity, __FILE__, __LINE__);
+                    }
+                    else
+                    {
+                        Element* moved = (Element*)Allocation::Alloc(pheapAddr, sizeof(Element) * newCapacity, __FILE__,
+                                                                    __LINE__);
+                        unsigned __int64 n, kept;
+                        kept = (Size < newCapacity) ? Size : newCapacity;
+                        for (n = 0; n < kept; ++n)
+                        {
+                            Allocation::Construct(&moved[n], Data[n]);
+                            Allocation::Destruct(&Data[n]);
+                        }
+                        for (n = kept; n < Size; ++n)
+                        {
+                            Allocation::Destruct(&Data[n]);
+                        }
+                        Allocation::Free(Data);
+                        Data = moved;
+                    }
+                }
+                else
+                {
+                    Data = (Element*)Allocation::Alloc(pheapAddr, sizeof(Element) * newCapacity, __FILE__, __LINE__);
+                }
+                Policy.SetCapacity(newCapacity);
+            }
+        }
+
+        void ResizeNoConstruct(const void* pheapAddr, unsigned __int64 newSize)
+        {
+            unsigned __int64 previousSize = Size;
+
+            if (newSize < previousSize)
+            {
+                Allocation::DestructArray(Data + newSize, previousSize - newSize);
+                if (newSize < (Policy.GetCapacity() >> 1))
+                {
+                    Reserve(pheapAddr, newSize);
+                }
+            }
+            else if (newSize > Policy.GetCapacity())
+            {
+                Reserve(pheapAddr, newSize + (newSize >> 2));
+            }
+            // the size changes only once the storage is in place
+            Size = newSize;
+        }
+
+        Element* Data;
+        unsigned __int64 Size;
+        Sizing Policy;
+    };
+
+    // src: PDB 1.10.155 (base, PushBack)
+    template <class Element, class Allocation, class Sizing>
+    struct ArrayData : ArrayDataBase<Element, Allocation, Sizing>
+    {
+        void PushBack(const Element& val)
+        {
+            this->ResizeNoConstruct(this, this->Size + 1);
+            Allocation::Construct(this->Data + this->Size - 1, val);
+        }
+    };
+
+    // src: PDB 1.10.155 (member, GetSize, operator[], PushBack)
+    template <class Storage>
+    class ArrayBase;
+
+    template <class Element, class Allocation, class Sizing>
+    class ArrayBase<ArrayData<Element, Allocation, Sizing> >
+    {
+    public:
+        unsigned __int64 GetSize() const { return Data.Size; }
+        Element& operator[](unsigned __int64 index) { return Data.Data[index]; }
+        void PushBack(const Element& val) { Data.PushBack(val); }
+
+    private:
+        ArrayData<Element, Allocation, Sizing> Data;
+    };
+
+    // src: PDB 1.10.155 (base)
+    template <class Element, int Id, class Sizing>
+    class Array : public ArrayBase<ArrayData<Element, AllocatorGH<Element, Id>, Sizing> >
+    {
+    };
+
+    namespace GFx
+    {
+        class MovieImpl;
+
+        // src: PDB 1.10.155 (G_SetFlag, G_IsFlagSet)
+        template <unsigned long Mask>
+        inline void G_SetFlag(unsigned long& flags, bool state)
+        {
+            (state) ? (flags |= Mask) : (flags &= (~Mask));
+        }
+
+        template <unsigned long Mask>
+        inline bool G_IsFlagSet(unsigned long flags)
+        {
+            return (flags & Mask) != 0;
+        }
+
+        // src: PDB 1.10.155 (base, member, the flag mask, virtual slot 71, CanAdvanceChar); the slots this function does
+        // not call are named by their vtable offsets
+        class DisplayObjectBase : public RefCountNTSImpl
+        {
+        public:
+            enum FlagMasks
+            {
+                Mask_MarkedForRemove = 0x40
+            };
+
+            virtual void unknownVirtual008();
+            virtual void unknownVirtual010();
+            virtual void unknownVirtual018();
+            virtual void unknownVirtual020();
+            virtual void unknownVirtual028();
+            virtual void unknownVirtual030();
+            virtual void unknownVirtual038();
+            virtual void unknownVirtual040();
+            virtual void unknownVirtual048();
+            virtual void unknownVirtual050();
+            virtual void unknownVirtual058();
+            virtual void unknownVirtual060();
+            virtual void unknownVirtual068();
+            virtual void unknownVirtual070();
+            virtual void unknownVirtual078();
+            virtual void unknownVirtual080();
+            virtual void unknownVirtual088();
+            virtual void unknownVirtual090();
+            virtual void unknownVirtual098();
+            virtual void unknownVirtual0a0();
+            virtual void unknownVirtual0a8();
+            virtual void unknownVirtual0b0();
+            virtual void unknownVirtual0b8();
+            virtual void unknownVirtual0c0();
+            virtual void unknownVirtual0c8();
+            virtual void unknownVirtual0d0();
+            virtual void unknownVirtual0d8();
+            virtual void unknownVirtual0e0();
+            virtual void unknownVirtual0e8();
+            virtual void unknownVirtual0f0();
+            virtual void unknownVirtual0f8();
+            virtual void unknownVirtual100();
+            virtual void unknownVirtual108();
+            virtual void unknownVirtual110();
+            virtual void unknownVirtual118();
+            virtual void unknownVirtual120();
+            virtual void unknownVirtual128();
+            virtual void unknownVirtual130();
+            virtual void unknownVirtual138();
+            virtual void unknownVirtual140();
+            virtual void unknownVirtual148();
+            virtual void unknownVirtual150();
+            virtual void unknownVirtual158();
+            virtual void unknownVirtual160();
+            virtual void unknownVirtual168();
+            virtual void unknownVirtual170();
+            virtual void unknownVirtual178();
+            virtual void unknownVirtual180();
+            virtual void unknownVirtual188();
+            virtual void unknownVirtual190();
+            virtual void unknownVirtual198();
+            virtual void unknownVirtual1a0();
+            virtual void unknownVirtual1a8();
+            virtual void unknownVirtual1b0();
+            virtual void unknownVirtual1b8();
+            virtual void unknownVirtual1c0();
+            virtual void unknownVirtual1c8();
+            virtual void unknownVirtual1d0();
+            virtual void unknownVirtual1d8();
+            virtual void unknownVirtual1e0();
+            virtual void unknownVirtual1e8();
+            virtual void unknownVirtual1f0();
+            virtual void unknownVirtual1f8();
+            virtual void unknownVirtual200();
+            virtual void unknownVirtual208();
+            virtual void unknownVirtual210();
+            virtual void unknownVirtual218();
+            virtual void unknownVirtual220();
+            virtual void unknownVirtual228();
+            virtual void unknownVirtual230();
+            virtual void AdvanceFrame(bool nextFrame, float framePos);
+
+            // only an object not marked for removal advances
+            bool CanAdvanceChar() const { return !(Flags & Mask_MarkedForRemove); }
+
+        private:
+            uint8_t unknown010[0x5a];
+            unsigned short Flags;
+            uint8_t unknown06c[0x4];
+        };
+
+        // src: PDB 1.10.155 (base, member, the flag mask, IsExecutionAborted)
+        class DisplayObject : public DisplayObjectBase
+        {
+        public:
+            enum FlagMasks
+            {
+                Mask_ExecutionAborted = 0x20
+            };
+
+            bool IsExecutionAborted() const { return (Flags & Mask_ExecutionAborted) != 0; }
+
+        private:
+            uint8_t unknown070[0x18];
+            unsigned short Flags;
+        };
+
+        // src: PDB 1.10.155 (base, members, the flag masks, virtual slot 103, the playlist and flag helpers); the slots
+        // this function does not call are named by their vtable offsets
+        class InteractiveObject : public DisplayObject
+        {
+        public:
+            enum FlagMasks
+            {
+                Mask_ReqPartialAdvance = 0x100000,
+                Mask_OptAdvList = 0x200000,
+                Mask_MarkedToRemoveFromOptAdvList = 0x400000,
+                Mask_OptAdvListMarker = 0x800000
+            };
+
+            virtual void unknownVirtual240();
+            virtual void unknownVirtual248();
+            virtual void unknownVirtual250();
+            virtual void unknownVirtual258();
+            virtual void unknownVirtual260();
+            virtual void unknownVirtual268();
+            virtual void unknownVirtual270();
+            virtual void unknownVirtual278();
+            virtual void unknownVirtual280();
+            virtual void unknownVirtual288();
+            virtual void unknownVirtual290();
+            virtual void unknownVirtual298();
+            virtual void unknownVirtual2a0();
+            virtual void unknownVirtual2a8();
+            virtual void unknownVirtual2b0();
+            virtual void unknownVirtual2b8();
+            virtual void unknownVirtual2c0();
+            virtual void unknownVirtual2c8();
+            virtual void unknownVirtual2d0();
+            virtual void unknownVirtual2d8();
+            virtual void unknownVirtual2e0();
+            virtual void unknownVirtual2e8();
+            virtual void unknownVirtual2f0();
+            virtual void unknownVirtual2f8();
+            virtual void unknownVirtual300();
+            virtual void unknownVirtual308();
+            virtual void unknownVirtual310();
+            virtual void unknownVirtual318();
+            virtual void unknownVirtual320();
+            virtual void unknownVirtual328();
+            virtual void unknownVirtual330();
+            virtual int CheckAdvanceStatus(bool checkChildren);
+
+            void SetOptAdvListFlag(bool v = true) { (v) ? Flags |= Mask_OptAdvList : Flags &= (~Mask_OptAdvList); }
+            void ClearOptAdvListFlag() { SetOptAdvListFlag(false); }
+            bool IsReqPartialAdvanceFlagSet() const { return (Flags & Mask_ReqPartialAdvance) != 0; }
+            bool IsMarkedToRemoveFromOptimizedPlayList() const { return (Flags & Mask_MarkedToRemoveFromOptAdvList) != 0; }
+            void SetOptAdvListMarker(bool v)
+            {
+                (v) ? Flags |= Mask_OptAdvListMarker : Flags &= (~Mask_OptAdvListMarker);
+            }
+            bool IsValidOptAdvListMember(MovieImpl* proot) const;
+            void AddToOptimizedPlayList();
+            void RemoveFromOptimizedPlayList();
+
+            InteractiveObject* pPlayNext;
+            uint8_t unknown098[0x8];
+            InteractiveObject* pPlayNextOpt;
+            InteractiveObject* pPlayPrevOpt;
+            uint8_t unknown0b0[0x8];
+            unsigned long Flags;
+            uint8_t unknown0bc[0x1c];
+        };
+
+        // src: PDB 1.10.155 (virtual slot 28); the slots this function does not call are named by their vtable offsets
+        class ASMovieRootBase
+        {
+        public:
+            virtual void unknownVirtual000();
+            virtual void unknownVirtual008();
+            virtual void unknownVirtual010();
+            virtual void unknownVirtual018();
+            virtual void unknownVirtual020();
+            virtual void unknownVirtual028();
+            virtual void unknownVirtual030();
+            virtual void unknownVirtual038();
+            virtual void unknownVirtual040();
+            virtual void unknownVirtual048();
+            virtual void unknownVirtual050();
+            virtual void unknownVirtual058();
+            virtual void unknownVirtual060();
+            virtual void unknownVirtual068();
+            virtual void unknownVirtual070();
+            virtual void unknownVirtual078();
+            virtual void unknownVirtual080();
+            virtual void unknownVirtual088();
+            virtual void unknownVirtual090();
+            virtual void unknownVirtual098();
+            virtual void unknownVirtual0a0();
+            virtual void unknownVirtual0a8();
+            virtual void unknownVirtual0b0();
+            virtual void unknownVirtual0b8();
+            virtual void unknownVirtual0c0();
+            virtual void unknownVirtual0c8();
+            virtual void unknownVirtual0d0();
+            virtual void unknownVirtual0d8();
+            virtual void OnNextFrame() = 0;
+        };
+
+        // src: PDB 1.10.155 (members, the flag enumerators, IsOptAdvanceListInvalid, SetRegisteredFontsChanged,
+        // AdvanceFrame and its parameters)
+        class MovieImpl
+        {
+        public:
+            enum FlagsType
+            {
+                Flag_OptimizedAdvanceListInvalid = 0x80000
+            };
+
+            enum Flags2Type
+            {
+                Flag2_RegisteredFontsChanged = 2,
+                Flag2_OptAdvListMarker = 8
+            };
+
+            bool IsOptAdvanceListInvalid() const { return G_IsFlagSet<Flag_OptimizedAdvanceListInvalid>(Flags); }
+            void SetRegisteredFontsChanged(bool changed) { G_SetFlag<Flag2_RegisteredFontsChanged>(Flags2, changed); }
+
+            void AdvanceFrame(bool nextFrame, float framePos);
+
+        private:
+            uint8_t unknown000[0x18];
+            ASMovieRootBase* pASMovieRoot;
+            uint8_t unknown020[0x2f48];
+            InteractiveObject* pPlayListHead;
+            InteractiveObject* pPlayListOptHead;
+            uint8_t unknown2f78[0x8];
+            unsigned long Flags;
+            unsigned long Flags2;
+        };
+
+        // Advances every object on the movie's playlist by a frame (or part of one when nextFrame is false). When the
+        // optimized playlist is out of date it is rebuilt on the way from the full playlist; otherwise only the
+        // objects on the optimized playlist advance. The objects are held in an array first, as advancing one may
+        // change the lists.
+        void MovieImpl::AdvanceFrame(bool nextFrame, float framePos)
+        {
+            if (nextFrame)
+                pASMovieRoot->OnNextFrame();
+
+            if (IsOptAdvanceListInvalid())
+            {
+                SIMD::IS::PrefetchObj(pPlayListHead);
+                pPlayListOptHead = 0;
+                G_SetFlag<Flag_OptimizedAdvanceListInvalid>(Flags, false);
+
+                // flip the marker: the objects that join the optimized playlist from now on carry the new one
+                bool newMarker = !G_IsFlagSet<Flag2_OptAdvListMarker>(Flags2);
+                G_SetFlag<Flag2_OptAdvListMarker>(Flags2, newMarker);
+
+                Array<Ptr<InteractiveObject>, 2, ArrayDefaultPolicy> playList;
+                for (InteractiveObject* object = pPlayListHead; object != 0; object = object->pPlayNext)
+                {
+                    playList.PushBack(object);
+                }
+                for (unsigned __int64 index = 0; index < playList.GetSize(); ++index)
+                {
+                    InteractiveObject* object = playList[index];
+                    InteractiveObject* next = object->pPlayNext;
+                    SIMD::IS::PrefetchObj(next);
+
+                    if (!object->IsValidOptAdvListMember(this))
+                    {
+                        object->ClearOptAdvListFlag();
+                        object->SetOptAdvListMarker(newMarker);
+                        object->pPlayNextOpt = object->pPlayPrevOpt = 0;
+                    }
+
+                    if (object->CanAdvanceChar() && !object->IsExecutionAborted())
+                    {
+                        if (!object->IsValidOptAdvListMember(this) && object->CheckAdvanceStatus(false) == 1)
+                            object->AddToOptimizedPlayList();
+                        if (nextFrame || object->IsReqPartialAdvanceFlagSet())
+                        {
+                            object->AdvanceFrame(nextFrame, framePos);
+                        }
+                    }
+                }
+            }
+            else
+            {
+                SIMD::IS::PrefetchObj(pPlayListOptHead);
+                Array<Ptr<InteractiveObject>, 2, ArrayDefaultPolicy> playList;
+                for (InteractiveObject* object = pPlayListOptHead; object != 0; object = object->pPlayNextOpt)
+                {
+                    playList.PushBack(object);
+                }
+                for (unsigned __int64 index = 0; index < playList.GetSize(); ++index)
+                {
+                    InteractiveObject* object = playList[index];
+
+                    InteractiveObject* next = object->pPlayNextOpt;
+                    SIMD::IS::PrefetchObj(next);
+
+                    if (object->IsMarkedToRemoveFromOptimizedPlayList())
+                    {
+                        object->RemoveFromOptimizedPlayList();
+                        continue;
+                    }
+
+                    if (object->CanAdvanceChar() && (nextFrame || object->IsReqPartialAdvanceFlagSet()) &&
+                        !object->IsExecutionAborted())
+                    {
+                        object->AdvanceFrame(nextFrame, framePos);
+                    }
+                }
+            }
+            SetRegisteredFontsChanged(false);
+        }
+    }
+}
+}   // namespace ns_Scaleform_GFx_MovieImpl_AdvanceFrame
+
+// @f4 0x142100960
+namespace ns_Scaleform_GFx_MovieImpl_GetImageResourceByLinkageId {
+// src: Scaleform GFx 4.3.28, Src/GFx/GFx_PlayerImpl.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
+//      this one function needs)
+// src: PC_PDB_2019 0x142100960
+namespace Scaleform {
+typedef size_t              UPInt;
+}
+namespace Scaleform {
+typedef long                SInt32;
+typedef unsigned long       UInt32;
+}
+namespace Scaleform {
+struct AtomicOpsRawBase
+{
+};
+struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
+{
+    typedef LONG T;
+    typedef T* InterlockTPtr;
+    inline static T     ExchangeAdd_NoSync(T* p, T val)         { return _InterlockedExchangeAdd((InterlockTPtr)p, val); }
+};
+template<class O>
+struct AtomicOpsRaw_DefImpl : public O
+{
+};
+template<int size>
+struct AtomicOpsRaw : public AtomicOpsRawBase { };
+template<>
+struct AtomicOpsRaw<4> : public AtomicOpsRaw_DefImpl<AtomicOpsRaw_4ByteImpl>
+{
+};
+template<class C>
+class AtomicOps
+{
+    typedef AtomicOpsRaw<sizeof(C)>       Ops;
+    typedef typename Ops::T               T;
+    typedef typename Ops::T*     PT;
+    union C2T_union { C c; T t; };
+public:
+    inline static C     ExchangeAdd_NoSync(C* p, C val)        { C2T_union u; u.c = val; u.t = Ops::ExchangeAdd_NoSync((PT)p, u.t); return u.c; }
+};
+template<class T>
+class AtomicValueBase
+{
+};
+template<class T>
+class AtomicPtr : public AtomicValueBase<T*>
+{
+};
+template<class T>
+class AtomicInt : public AtomicValueBase<T>
+{
+};
+}
+namespace Scaleform {
+enum StatBasicValues
+{
+    StatGroup_Default              = 0,
+    StatGroup_Core                 = 16,
+    Stat_Mem                       = StatGroup_Default + 1,
+    Stat_Default_Mem               = Stat_Mem + 1,
+    StatHeap_Start                 =  StatGroup_Core,
+    Stat_MaxId         = 64 << 6,
+    Stat_EntryCount    = 512,
+    HeapId_Default     = 1
+};
+enum StatGroup
+{
+    StatGroup_Renderer             = 1 << 6,
+    StatGroup_RenderGen            = 2 << 6,
+    StatGroup_GFxFontCache         = 3 << 6,
+    StatGroup_GFxMovieData         = 4 << 6,
+    StatGroup_GFxMovieView         = 5 << 6,
+    StatGroup_GFxRenderCache       = 6 << 6,
+    StatGroup_GFxPlayer            = 7 << 6,
+    StatGroup_GFxIME               = 8 << 6,
+    StatGroup_GFxAmp               = 9 << 6,
+    Stat_Image_Mem = Stat_Default_Mem + 1,
+    Stat_String_Mem,
+    Stat_Debug_Mem,
+        Stat_DebugHUD_Mem,
+        Stat_DebugTracker_Mem,
+        Stat_StatBag_Mem,
+};
+}
+namespace Scaleform {
+template<class T>
+struct ListNode
+{
+    union {
+        T*    pPrev;
+        void* pVoidPrev;
+    };
+    union {
+        T*    pNext;
+        void* pVoidNext;
+    };
+};
+template<class T, class B = T> class List
+{
+public:
+    typedef T ValueType;
+          ValueType* GetFirst()       { return (ValueType*)Root.pNext; }
+    bool IsNull (const ValueType* p) const { return p == (const T*)(const B*)&Root; }
+private:
+    ListNode<B> Root;
+};
+}
+namespace Scaleform {
+class SysAllocBase
+{
+};
+class SysAllocPaged : public SysAllocBase
+{
+};
+}
+namespace Scaleform {
+struct AllocInfo
+{
+};
+}
+namespace Scaleform {
+class MemoryHeap : public ListNode<MemoryHeap>
+{
+public:
+    struct HeapDesc
+    {
+    };
+    struct LimitHandler
+    {
+    };
+protected:
+    virtual ~MemoryHeap() ;
+public:
+    virtual void CreateArena(UPInt arena, SysAllocPaged* sysAlloc) = 0;
+    virtual void DestroyArena(UPInt arena) = 0;
+    virtual bool ArenaIsEmpty(UPInt arena) = 0;
+    virtual MemoryHeap* CreateHeap(const char* name,
+                                   const HeapDesc& desc) = 0;
+    virtual void    SetLimitHandler(LimitHandler* handler) = 0;
+    virtual void    SetLimit(UPInt newLimit) = 0;
+    virtual void    AddRef() = 0;
+    virtual void    Release() = 0;
+    virtual void*   Alloc(UPInt size, const AllocInfo* info = 0) = 0;
+    virtual void*   Alloc(UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
+    virtual void*   Realloc(void* oldPtr, UPInt newSize) = 0;
+    virtual void    Free(void* ptr) = 0;
+};
+}
+namespace Scaleform {
+class Memory
+{
+public:
+    static MemoryHeap *Scaleform_Memory_pGlobalHeap;
+    static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
+    static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
+};
+struct MemAddressStub { };
+typedef MemAddressStub* MemAddressPtr;
+template<int Stat>
+class NewOverrideBase
+{
+public:
+     void* operator new(UPInt sz, Scaleform::MemoryHeap* heap) { void *p = Scaleform::Memory::AllocInHeap((heap),(sz)); return p; }            void operator delete(void *p, Scaleform::MemoryHeap*) ;
+};
+}
+namespace Scaleform {
+class RefCountImplCore
+{
+protected:
+    int    RefCount;
+public:
+     virtual ~RefCountImplCore();
+};
+class RefCountNTSImplCore
+{
+};
+class RefCountImpl : public RefCountImplCore
+{
+public:
+     void    Release();
+};
+class RefCountVImpl : public RefCountImplCore
+{
+public:
+    virtual void      AddRef();
+    virtual void      Release();
+};
+class RefCountNTSImpl : public RefCountNTSImplCore
+{
+};
+class RefCountWeakSupportImpl : public RefCountNTSImpl
+{
+};
+template<class Base, int StatType>
+class RefCountBaseStatImpl : public Base
+{
+};
+template<class C, int Stat>
+class RefCountBase : public RefCountBaseStatImpl<RefCountImpl, Stat>
+{
+};
+template<class C, int Stat>
+class RefCountBaseV : public RefCountBaseStatImpl<RefCountVImpl, Stat>
+{
+};
+template<class C, int Stat>
+class RefCountBaseWeakSupport : public RefCountBaseStatImpl<RefCountWeakSupportImpl, Stat>
+{
+};
+template<class C>
+class Ptr
+{
+protected:
+    C   *pObject;
+public:
+    inline Ptr() : pObject(0)
+    { }
+    inline Ptr(C &robj) : pObject(&robj)
+    { }
+    inline Ptr(C *pobj)
+    {
+        if (pobj) pobj->AddRef();
+        pObject = pobj;
+    }
+    template<class R>
+    inline Ptr(Ptr<R> &src)
+    {
+        if (src) src->AddRef();
+        pObject = src;
+    }
+    inline ~Ptr()
+    {
+        if (pObject) pObject->Release();
+    }
+    inline const Ptr<C>& operator = (C *psrc)
+    {
+        if (psrc) psrc->AddRef();
+        if (pObject) pObject->Release();
+        pObject = psrc;
+        return *this;
+    }
+    inline const Ptr<C>& operator = (C &src)
+    {
+        if (pObject) pObject->Release();
+        pObject = &src;
+        return *this;
+    }
+    inline C* GetPtr() const               { return pObject; }
+    inline C* operator -> ()  const        { return pObject; }
+    inline operator C* () const            { return pObject; }
+};
+}
+namespace Scaleform {
+template<int SID = Stat_Default_Mem>
+class AllocatorBaseLH
+{
+};
+template<int SID = Stat_Default_Mem>
+class AllocatorBaseDH
+{
+};
+template<int SID = Stat_Default_Mem>
+class AllocatorBaseGH
+{
+};
+template<class T>
+class ConstructorPOD
+{
+};
+template<class T>
+class ConstructorMov
+{
+};
+template<class T, int SID = Stat_Default_Mem> struct AllocatorGH_POD : AllocatorBaseGH<SID>, ConstructorPOD<T> {};
+template<class T, int SID = Stat_Default_Mem> struct AllocatorGH     : AllocatorBaseGH<SID>, ConstructorMov<T> {};
+template<class T, int SID = Stat_Default_Mem> struct AllocatorLH     : AllocatorBaseLH<SID>, ConstructorMov<T> {};
+template<class T, int SID = Stat_Default_Mem> struct AllocatorDH     : AllocatorBaseDH<SID>, ConstructorMov<T> {};
+}
+namespace Scaleform {
+struct ArrayDefaultPolicy
+{
+};
+template<class T, class Allocator, class SizePolicy> struct ArrayDataBase
+{
+    typedef T                                           ValueType;
+    ValueType*  Data;
+    UPInt       Size;
+    SizePolicy  Policy;
+};
+template<class T, class Allocator, class SizePolicy> struct ArrayData :
+ArrayDataBase<T, Allocator, SizePolicy>
+{
+};
+template<class T, class Allocator, class SizePolicy> struct ArrayDataDH :
+ArrayDataBase<T, Allocator, SizePolicy>
+{
+};
+template<class ArrayData> class ArrayBase
+{
+protected:
+    ArrayData   Data;
+};
+template<class T, int SID=Stat_Default_Mem, class SizePolicy=ArrayDefaultPolicy>
+class ArrayLH : public ArrayBase<ArrayData<T, AllocatorLH<T, SID>, SizePolicy> >
+{
+};
+}
+namespace Scaleform {
+class String
+{
+protected:
+    struct DataDesc
+    {
+        UPInt   Size;
+        SInt32 RefCount;
+        void    Release()
+        {
+            if ((AtomicOps<SInt32>::ExchangeAdd_NoSync(&RefCount, -1) - 1) == 0)
+                Scaleform::Memory::Free((this));
+        }
+    };
+    enum HeapType
+    {
+        HT_Global   = 0,
+        HT_Local    = 1,
+        HT_Dynamic  = 2,
+        HT_Mask     = 3
+    };
+    union {
+        DataDesc* pData;
+        UPInt     HeapTypeBits;
+    };
+    typedef union {
+        DataDesc* pData;
+        UPInt     HeapTypeBits;
+    } DataDescUnion;
+    inline DataDesc*   GetData() const
+    {
+        DataDescUnion u;
+        u.pData    = pData;
+        u.HeapTypeBits = (u.HeapTypeBits & ~(UPInt)HT_Mask);
+        return u.pData;
+    }
+public:
+    String(const char* data);
+    ~String()
+    {
+        GetData()->Release();
+    }
+};
+}
+namespace Scaleform { namespace Render {
+template <class T>
+class RectData
+{
+};
+template <class T>
+class Rect : public RectData<T>
+{
+};
+}}
+namespace Scaleform { namespace Render {
+template <typename T>
+class Matrix2x4Data
+{
+};
+template <typename T>
+class Matrix2x4 : public Matrix2x4Data<T>
+{
+};
+typedef Matrix2x4<float> Matrix2F;
+}}
+namespace Scaleform {
+enum GStatRenderer
+{
+    StatRender_Default = StatGroup_Renderer,
+    StatRender_Mem,
+        StatRender_MeshStaging_Mem,
+        StatRender_RenderPipeline_Mem,
+        StatRender_MeshCacheMgmt_Mem,
+        StatRender_Context_Mem,
+        StatRender_NodeData_Mem,
+        StatRender_TreeCache_Mem,
+        StatRender_TextureManager_Mem,
+        StatRender_MatrixPool_Mem,
+        StatRender_Text_Mem,
+        StatRender_Font_Mem
+};
+}
+namespace Scaleform {
+class Log : public RefCountBase<Log, Stat_Default_Mem>
+{
+};
+}
+namespace Scaleform {
+namespace GFx {
+    class LoadProcess;
+}
+class AmpStats;
+}
+namespace Scaleform { namespace Render {
+enum ImageUse
+{
+    ImageUse_Wrap            = 0x0001,
+    ImageUse_GenMipmaps      = 0x0002,
+    ImageUse_Update          = 0x0010,
+    ImageUse_PartialUpdate   = 0x0020,
+    ImageUse_MapSimThread    = 0x0040,
+    ImageUse_MapRenderThread = 0x0080,
+    ImageUse_Map_Mask        = ImageUse_MapSimThread | ImageUse_MapRenderThread,
+    ImageUse_ReadOnly_Mask   = (ImageUse_Update|ImageUse_PartialUpdate|ImageUse_Map_Mask),
+    ImageUse_InitOnly       = 0x0100,
+    ImageUse_NoDataLoss     = ImageUse_InitOnly,
+    ImageUse_RenderTarget    = 0x0400
+};
+class Image;
+class Texture : public RefCountBase<Texture, StatRender_TextureManager_Mem>, public ListNode<Texture>
+{
+};
+class ImageUpdateSync
+{
+};
+class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
+{
+};
+class Image : public ImageBase
+{
+protected:
+    AtomicPtr<Texture> pTexture;
+    ImageUpdateSync*   pUpdateSync;
+    Matrix2F*          pInverseMatrix;
+};
+class ImageDelegate : public Image
+{
+public:
+    Ptr<Image>  pImage;
+};
+}}
+namespace Scaleform { namespace GFx {
+enum StatMovieView
+{
+    StatMV_Default = StatGroup_GFxMovieView,
+    StatMV_Mem,
+      StatMV_MovieClip_Mem,
+      StatMV_ActionScript_Mem,
+          StatMV_ASString_Mem,
+      StatMV_Text_Mem,
+      StatMV_XML_Mem,
+      StatMV_Other_Mem,
+      StatMV_VM,
+        StatMV_VM_VM_Mem,
+        StatMV_VM_CallFrame_Mem,
+        StatMV_VM_VTable_Mem,
+        StatMV_VM_SlotInfo_Mem,
+            StatMV_VM_SlotInfoHash_Mem,
+        StatMV_VM_CTraits_Mem,
+        StatMV_VM_Class_Mem,
+        StatMV_VM_ITraits_Mem,
+        StatMV_VM_Instance_Mem,
+        StatMV_VM_AbcFile_Mem,
+        StatMV_VM_AbcConstPool_Mem,
+        StatMV_VM_VMAbcFile_Mem,
+        StatMV_VM_Tracer_Mem,
+    StatMV_Tks,
+      StatMV_Advance_Tks,
+        StatMV_Action_Tks,
+          StatMV_Seek_Tks,
+        StatMV_Timeline_Tks,
+        StatMV_Input_Tks,
+            StatMV_Mouse_Tks,
+      StatMV_ScriptCommunication_Tks,
+        StatMV_GetVariable_Tks,
+        StatMV_SetVariable_Tks,
+        StatMV_Invoke_Tks,
+          StatMV_InvokeAction_Tks,
+      StatMV_Display_Tks,
+        StatMV_FontThrash_Tks,
+        StatMV_GradientGen_Tks,
+        StatMV_FontMiss_Tks,
+    StatMV_Counters,
+      StatMV_Invoke_Cnt,
+      StatMV_MCAdvance_Cnt,
+      StatMV_Tessellate_Cnt
+};
+}}
+namespace Scaleform { namespace GFx {
+class FileTypeConstants
+{
+};
+class ResourceKey
+{
+public:
+    typedef void*   KeyHandle;
+    class KeyInterface
+    {
+    };
+protected:
+    KeyInterface* pKeyInterface;
+    KeyHandle     hKeyData;
+};
+class ResourceLibBase : public RefCountBase<ResourceLibBase, Stat_Default_Mem>
+{
+};
+class Resource : public NewOverrideBase<Stat_Default_Mem>
+{
+private:
+    AtomicInt<SInt32>  RefCount;
+    ResourceLibBase* pLib;
+public:
+    void        AddRef();
+    void        Release();
+    virtual ~Resource();
+    enum ResourceType
+    {
+        RT_CharacterDef_Bit = 0x0080,
+        RT_None             = 0,
+        RT_Image,
+        RT_Font,
+        RT_MovieDef,
+        RT_SoundSample,
+        RT_MovieDataDef     = RT_CharacterDef_Bit | 0,
+        RT_ButtonDef,
+        RT_TextDef,
+        RT_EditTextDef,
+        RT_SpriteDef,
+        RT_ShapeDef,
+        RT_VideoDef,
+        RT_TypeCode_Mask    = 0xFF00,
+        RT_TypeCode_Shift   = 8
+    };
+    enum ResourceUse
+    {
+        Use_None        = 0,
+        Use_Bitmap      = 1,
+        Use_Gradient    = 2,
+        Use_FontTexture = 3,
+        Use_SoundSample = 4,
+        Use_TypeCode_Mask = 0xFF
+    };
+    virtual ResourceKey  GetKey()                        ;
+    virtual unsigned        GetResourceTypeCode() const  ;
+    inline ResourceType    GetResourceType() const
+    {
+        return (ResourceType)
+            ((GetResourceTypeCode() & RT_TypeCode_Mask) >> RT_TypeCode_Shift);
+    }
+};
+}}
+namespace Scaleform {
+namespace GFx {
+struct  TagInfo;
+class   ImageCreator;
+class   ImageFileHandlerRegistry;
+class State :  public RefCountBase<State, Stat_Default_Mem>
+{
+public:
+    enum StateType
+    {
+        State_None,
+        State_Translator,
+        State_Log,
+        State_ActionControl,
+        State_UserEventHandler,
+        State_FSCommandHandler,
+        State_ExternalInterface,
+		State_MultitouchInterface,
+		State_ExtensionContextInterface,
+        State_VirtualKeyboardInterface,
+		State_AccelerometerInterface,
+		State_GeolocationInterface,
+        State_FileOpener,
+        State_URLBuilder,
+        State_ImageCreator,
+        State_ImageFileHandlerRegistry,
+        State_ParseControl,
+        State_ProgressHandler,
+        State_ImportVisitor,
+        State_FontPackParams,
+        State_FontLib,
+        State_DefaultFontLibName,
+        State_FontProvider,
+        State_FontMap,
+        State_TaskManager,
+        State_Clipboard,
+        State_TextKeyMap,
+        State_IMEManager,
+        State_XMLSupport,
+        State_ZlibSupport,
+        State_FontCompactorParams,
+        State_ImagePackerParams,
+        State_Audio,
+        State_Video,
+        State_TestStream,
+        State_SharedObject,
+        State_UrlNavigator,
+        State_LocSupport,
+        State_AS2Support,
+        State_AS3Support
+    };
+};
+class FileOpenerBase : public State
+{
+};
+class FileOpener : public FileOpenerBase
+{
+};
+class StateBag : public FileTypeConstants
+{
+protected:
+    virtual StateBag* GetStateBagImpl() const ;
+public:
+    virtual ~StateBag () ;
+    virtual void        SetState(State::StateType state, State* pstate);
+    virtual State*      GetStateAddRef(State::StateType state) const;
+    Ptr<Log>                    GetLog() const;
+    inline Ptr<ImageFileHandlerRegistry> GetImageFileHandlerRegistry() const;
+    inline  Ptr<FileOpenerBase> GetFileOpener() const              { return *(FileOpenerBase*)GetStateAddRef(State::State_FileOpener); }
+    inline Ptr<ImageCreator>    GetImageCreator() const;
+};
+}}
+namespace Scaleform { namespace GFx {
+template<class Derived>
+class LogBase
+{
+};
+}}
+namespace Scaleform { namespace Render {
+namespace ContextImpl {
+    class Context;
+    template <class C, class B> class ContextData_ImplMixin;
+    template <class C> class DisplayHandle;
+}
+    using ContextImpl::Context;
+    using ContextImpl::DisplayHandle;
+}}
+namespace Scaleform { namespace Render { namespace ContextImpl {
+class Entry
+{
+};
+class Context
+{
+public:
+    typedef ContextImpl::Entry          Entry;
+};
+}}}
+namespace Scaleform { namespace Render {
+class TreeNode : public Context::Entry
+{
+};
+class TreeContainer : public TreeNode
+{
+};
+class TreeRoot : public TreeContainer
+{
+};
+}}
+namespace Scaleform {
+namespace GFx {
+class ASMovieRootBase;
+class MovieDef : public Resource, public StateBag
+{
+};
+class Value : public ListNode<Value>
+{
+    friend class MovieImpl;
+protected:
+    class ObjectInterface : public NewOverrideBase<StatMV_Other_Mem>
+    {
+    };
+};
+class Movie : public RefCountBase<Movie, StatMV_Other_Mem>, public StateBag
+{
+public:
+    Ptr<ASMovieRootBase> pASMovieRoot;
+};
+}}
+namespace Scaleform {
+namespace GFx {
+class LoadQueueEntry;
+}}
+namespace Scaleform {
+namespace GFx {
+class ResourceBinding;
+class DisplayObjectBase : public RefCountBaseWeakSupport<DisplayObjectBase, StatMV_MovieClip_Mem>,
+                          public LogBase<DisplayObjectBase>
+{
+};
+class DisplayObject : public DisplayObjectBase
+{
+};
+}}
+namespace Scaleform { namespace GFx {
+struct ResourceBindData
+{
+    Ptr<Resource>       pResource;
+    ResourceBinding*    pBinding;
+    ResourceBindData()
+    {
+        pBinding = 0;
+    }
+};
+}}
+namespace Scaleform { namespace Render {
+class ImageFileHandlerRegistry
+{
+};
+}}
+namespace Scaleform {
+namespace GFx {
+class StateBagImpl : public RefCountBase<StateBagImpl, Stat_Default_Mem>,
+    public StateBag,
+    public LogBase<StateBagImpl>
+{
+};
+class LoaderImpl : public RefCountBase<LoaderImpl, Stat_Default_Mem>, public StateBag, public LogBase<LoaderImpl>
+{
+public:
+    static bool IsProtocolImage(const String& url, bool *bilinear = 0, bool* sync = 0);
+};
+}}
+namespace Scaleform { namespace GFx {
+class ImageResource : public Resource
+{
+protected:
+    Render::ImageBase*  pImage;
+    class ImageDelegate : public Render::ImageDelegate
+    {
+    public:
+    }                       Delegate;
+    ResourceKey             Key;
+    ResourceUse             UseType;
+public:
+    ImageResource(Render::Image* pimage, ResourceUse use = Use_Bitmap);
+};
+}}
+namespace Scaleform { namespace GFx {
+using Render::Image;
+class ImageCreateInfo
+{
+public:
+    enum CreateType
+    {
+        Create_Protocol,
+        Create_FileImage,
+        Create_ExportImage,
+        Create_SourceImage
+    };
+    CreateType      Type;
+    MemoryHeap*     pHeap;
+    unsigned        Use;
+    Resource::ResourceUse RUse;
+    Log*            pLog;
+    FileOpener*     pFileOpener;
+    ImageFileHandlerRegistry* pIFHRegistry;
+    Movie*          pMovie;
+    ImageCreateInfo(CreateType type, MemoryHeap* heap = 0, unsigned imageUse = Render::ImageUse_Wrap,
+                    Resource::ResourceUse resourceUse = Resource::Use_Bitmap)
+    : Type(type), pHeap(heap), Use(imageUse), RUse(resourceUse),
+      pLog(0), pFileOpener(0), pIFHRegistry(0), pMovie(0)
+    {
+    }
+    void    SetStates(Log* log, FileOpener* opener,
+                      ImageFileHandlerRegistry* registry)
+    {
+        pFileOpener     = opener;
+        pLog            = log;
+        pIFHRegistry    = registry;
+    }
+};
+class ImageCreator : public State
+{
+public:
+    virtual Image*  LoadProtocolImage(const ImageCreateInfo& info, const String& url);
+};
+class ImageFileHandlerRegistry : public State, public Render::ImageFileHandlerRegistry
+{
+};
+inline Ptr<ImageCreator> StateBag::GetImageCreator() const
+{
+    return *(ImageCreator*)GetStateAddRef(State::State_ImageCreator);
+}
+inline Ptr<ImageFileHandlerRegistry> StateBag::GetImageFileHandlerRegistry() const
+{
+    return *(ImageFileHandlerRegistry*)GetStateAddRef(State::State_ImageFileHandlerRegistry);
+}
+}}
+namespace Scaleform {
+namespace GFx {
+class MovieDefImpl : public MovieDef
+{
+public:
+    bool                    GetExportedResource(ResourceBindData *pdata, const String& symbol, MovieDefImpl* ignoreDef = 0);
+    bool                    DoesDirectlyImport(const MovieDefImpl* import);
+};
+}}
+namespace Scaleform { namespace GFx {
+class InteractiveObject : public DisplayObject
+{
+};
+}}
+namespace Scaleform { namespace GFx {
+class MouseState
+{
+};
+}}
+namespace Scaleform {
+namespace GFx {
+class MovieDefRootNode : public ListNode<MovieDefRootNode>, public NewOverrideBase<StatMV_Other_Mem>
+{
+public:
+    virtual ~MovieDefRootNode() ;
+    unsigned        SpriteRefCount;
+    MovieDefImpl*   pDefImpl;
+};
+class MovieImpl : public Movie
+{
+public:
+    struct LevelInfo
+    {
+    };
+    MemoryHeap*             GetMovieHeap() const { return pHeap; }
+    LoadQueueEntry*     pLoadQueueHead;
+    UInt32              LastLoadQueueEntryCnt;
+    Ptr<ImageResource>  GetImageResourceByLinkageId(MovieDefImpl* md, const char* linkageId);
+    Ptr<AmpStats> AdvanceStats;
+public:
+    bool                FindExportedResource(MovieDefImpl* localDef, ResourceBindData *pdata, const String& symbol);
+public:
+    Value::ObjectInterface*     pObjectInterface;
+    MemoryHeap*                 pHeap;
+    Ptr<MovieDefImpl>           pMainMovieDef;
+    InteractiveObject*          pMainMovie;
+    ArrayLH<LevelInfo, StatMV_Other_Mem>  MovieLevels;
+    List<MovieDefRootNode>      RootMovieDefNodes;
+    Ptr<StateBagImpl>           pStateBag;
+};
+}}
+namespace Scaleform {
+struct MemPoolImmediateFree
+{
+};
+template <UPInt N = 512, UPInt A = sizeof(void*), class AFP = MemPoolImmediateFree>
+class StackMemPool : AFP
+{
+};
+}
+namespace Scaleform { namespace GFx {
+Ptr<ImageResource> MovieImpl::GetImageResourceByLinkageId(MovieDefImpl* md, const char* linkageId)
+{
+    Ptr<ImageResource> pimageRes;
+    if (md)
+    {
+        bool    userImageProtocol = LoaderImpl::IsProtocolImage(String(linkageId));
+        if (userImageProtocol)
+        {
+            StateBag* pss       = pStateBag;
+            MemoryHeap* pheap   = GetMovieHeap();
+            ImageCreator* pimageCreator = pss->GetImageCreator();
+            if (pimageCreator)
+            {
+                ImageCreateInfo icinfo(ImageCreateInfo::Create_Protocol, pheap);
+                icinfo.SetStates(pss->GetLog(), static_cast<FileOpener*>(pss->GetFileOpener().GetPtr()),
+                                 pss->GetImageFileHandlerRegistry());
+                icinfo.pMovie = this;
+                Ptr<Image> pimg = *pimageCreator->LoadProtocolImage(icinfo, linkageId);
+                if (pimg)
+                {
+                    pimageRes =
+                        *new(pheap) ImageResource(pimg, Resource::Use_Bitmap);
+                }
+            }
+        }
+        else
+        {
+            ResourceBindData resBindData;
+            if (!FindExportedResource(md, &resBindData, linkageId))
+                return 0;
+            if (resBindData.pResource->GetResourceType() == Resource::RT_Image)
+            {
+                pimageRes = (ImageResource*)resBindData.pResource.GetPtr();
+            }
+        }
+    }
+    return pimageRes;
+}
+// @f4-second-body 0x1420fff00
+bool MovieImpl::FindExportedResource(MovieDefImpl* localDef, ResourceBindData *presBindData, const String& symbol)
+{
+    if (localDef->GetExportedResource(presBindData, symbol))
+        return true;
+    MovieDefImpl* curDef = localDef;
+    MovieDefRootNode *pdefNode = RootMovieDefNodes.GetFirst();
+    while(!RootMovieDefNodes.IsNull(pdefNode))
+    {
+        if (pdefNode->pDefImpl != localDef && pdefNode->pDefImpl->DoesDirectlyImport(curDef))
+        {
+            if (pdefNode->pDefImpl->GetExportedResource(presBindData, symbol))
+                return true;
+            curDef = pdefNode->pDefImpl;
+        }
+        pdefNode = pdefNode->pNext;
+    }
+    return false;
+}
+}}
+}   // namespace ns_Scaleform_GFx_MovieImpl_GetImageResourceByLinkageId
+
+// @f4 0x142101290
+namespace ns_Scaleform_GFx_MovieImpl_GetMaxTouchPoints {
+void Scaleform_RefCountImpl_Release(void* object);
+
+namespace Scaleform {
+namespace GFx {
+
+class MultitouchInterface {
+public:
+    virtual ~MultitouchInterface() = 0;
+    virtual unsigned int GetMaxTouchPoints() const = 0;
+};
+
+class MovieBase {
+    unsigned __int64 movieBaseData;
+public:
+    virtual ~MovieBase() = 0;
+};
+
+class MovieDefInterface {
+public:
+    virtual ~MovieDefInterface() = 0;
+    virtual void* ReservedSlot1() = 0;
+    virtual void* ReservedSlot2() = 0;
+    virtual MultitouchInterface* GetMultitouch(unsigned int index) const = 0;
+};
+
+class AutoPtr {
+public:
+    MultitouchInterface* ptr;
+    AutoPtr(MultitouchInterface* p) : ptr(p) {}
+    ~AutoPtr() { if (ptr) Scaleform_RefCountImpl_Release(ptr); }
+};
+
+class MovieImpl : public MovieBase, public MovieDefInterface {
+public:
+    unsigned int GetMaxTouchPoints() const;
+};
+
+} // namespace GFx
+} // namespace Scaleform
+
+// src: PC_PDB_2019 0x142101290
+unsigned int Scaleform::GFx::MovieImpl::GetMaxTouchPoints() const
+{
+    unsigned int points = 0;
+    AutoPtr multi(GetMultitouch(7));
+    if (multi.ptr)
+        points = multi.ptr->GetMaxTouchPoints();
+    return points;
+}
+}   // namespace ns_Scaleform_GFx_MovieImpl_GetMaxTouchPoints
+
+// @f4 0x1421017d0
+namespace ns_Scaleform_GFx_StateBagImpl_GetStatesAddRef {
+namespace Scaleform {
+
+class RefCountImplCore {
+public:
+    virtual ~RefCountImplCore();
+    long refCount;
+};
+
+class RefCountVImpl : public RefCountImplCore {
+public:
+    void AddRef();
+};
+
+template<class T, int Stat> class RefCountBase : public RefCountVImpl {};
+template<class T> class Ptr {
+public:
+    T* pObject;
+};
+
+class Lock {
+public:
+    class Locker {
+    public:
+        explicit Locker(Lock& lock) : held(lock) { EnterCriticalSection(&held.section); }
+        ~Locker() { LeaveCriticalSection(&held.section); }
+    private:
+        Lock& held;
+    };
+private:
+    CRITICAL_SECTION section;
+};
+
+template<class T, int Stat> struct AllocatorGH;
+template<class T, class Hash> class HashsetCachedEntry {
+public:
+    intptr_t next;
+    size_t bucket;
+    T value;
+};
+
+template<class T, class Hash, class AltHash, class Allocator, class Entry>
+class HashSet {
+    struct Table {
+        size_t count;
+        size_t mask;
+        Entry entries[1]; // Variable-length bucket storage follows the table header.
+    };
+    Table* table;
+
+public:
+    template<class Key>
+    const T* GetAlt(const Key& key) const
+    {
+        if (!table)
+            return 0;
+
+        const size_t bucket = table->mask & static_cast<size_t>(key);
+        intptr_t index = bucket;
+        const Entry* entry = &table->entries[index];
+        if (entry->next == -2 || entry->bucket != bucket)
+            return 0;
+
+        for (;;) {
+            if (entry->bucket == bucket && entry->value.state->SType == key)
+                break;
+            index = entry->next;
+            if (index == -1)
+                return 0;
+            entry = &table->entries[index];
+        }
+        return index >= 0 ? &table->entries[index].value : 0;
+    }
+};
+
+namespace GFx {
+
+class State : public RefCountBase<State, 2> {
+public:
+    enum StateType : int;
+    StateType SType;
+};
+
+class StateBag {
+public:
+    virtual void UnknownVirtual00(); // unidentified slot, keeps offsets
+    virtual ~StateBag();
+    virtual void SetState(State::StateType, State*);
+    virtual State* GetStateAddRef(State::StateType) const;
+    virtual void GetStatesAddRef(State**, const State::StateType*, unsigned) const;
+};
+
+template<class T> class LogBase {
+public:
+    virtual ~LogBase();
+};
+
+class StateBagImpl : public RefCountBase<StateBagImpl, 2>, public StateBag,
+                     public LogBase<StateBagImpl> {
+    struct StatePtr { State* state; };
+    struct StatePtrHashOp;
+    Ptr<StateBagImpl> pDelegate;
+    HashSet<StatePtr, StatePtrHashOp, StatePtrHashOp, AllocatorGH<StatePtr, 2>,
+            HashsetCachedEntry<StatePtr, StatePtrHashOp> > States;
+    mutable Lock StateLock;
+
+public:
+    virtual void GetStatesAddRef(State**, const State::StateType*, unsigned) const;
+};
+
+// src: PC_PDB_2019 0x1421017d0
+void StateBagImpl::GetStatesAddRef(State** pstateList, const State::StateType* pstates,
+                                   unsigned int count) const
+{
+    bool missing = false;
+    {
+        Lock::Locker guard(StateLock);
+        for (unsigned i = 0; i < count; ++i) {
+            if (!pstateList[i]) {
+                const StatePtr* found = States.GetAlt(pstates[i]);
+                if (found) {
+                    found->state->AddRef();
+                    pstateList[i] = found->state;
+                } else {
+                    missing = true;
+                }
+            }
+        }
+    }
+    if (missing && pDelegate.pObject)
+        pDelegate.pObject->GetStatesAddRef(pstateList, pstates, count);
+}
+
+} }
+}   // namespace ns_Scaleform_GFx_StateBagImpl_GetStatesAddRef
 
 // @f4 0x142102110
 namespace ns_Scaleform_GFx_MovieImpl_HandleEvent {
@@ -8799,7 +10560,7 @@ bool Scaleform::MovieImpl::UnregisterAccelerometer(int accelerometerId)
 }   // namespace ns_Scaleform_GFx_MovieImpl_UnregisterAccelerometer
 
 // @f4 0x14210cc50
-namespace ns_Scaleform_HashSetBase_setRawCapacity_GFx_PlayerImpl {
+namespace ns_Scaleform_HashSetBase_setRawCapacity_StateBagImpl {
 // src: PC_PDB_2019 0x14210cc50
 // Scaleform::HashSetBase<StatePtr,...>::setRawCapacity (Scaleform/GFx/GFx_PlayerImpl.cpp, Scaleform Hash.h): resizes
 // the state bag's hash set to a power of two (at least 8), moving every entry into the new table; a size of 0 clears it.
@@ -9010,10 +10771,10 @@ namespace Scaleform
         newHash.pTable = 0;
     }
 }
-}   // namespace ns_Scaleform_HashSetBase_setRawCapacity_GFx_PlayerImpl
+}   // namespace ns_Scaleform_HashSetBase_setRawCapacity_StateBagImpl
 
 // @f4 0x14210cda0
-namespace ns_Scaleform_HashSetBase_setRawCapacity_GFx_PlayerImpl_2 {
+namespace ns_Scaleform_HashSetBase_setRawCapacity_Font {
 // src: PC_PDB_2019 0x14210cda0
 // Scaleform::HashSetBase<Ptr<Render::Font>,...>::setRawCapacity (Scaleform/GFx/GFx_PlayerImpl.cpp, Scaleform Hash.h): resizes
 // a font hash set to a power of two (at least 8), moving every entry into the new table; a size of 0 clears it.
@@ -9236,4 +10997,4 @@ namespace Scaleform
         newHash.pTable = 0;
     }
 }
-}   // namespace ns_Scaleform_HashSetBase_setRawCapacity_GFx_PlayerImpl_2
+}   // namespace ns_Scaleform_HashSetBase_setRawCapacity_Font

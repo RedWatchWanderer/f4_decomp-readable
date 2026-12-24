@@ -7,7 +7,7 @@
 #include "MemoryManager.h"
 
 // @f4 0x140f40360
-namespace ns_BSTArray_Add_PathingStreamSaveLoadGame {
+namespace ns_BSTArray_Add_BSPathingRequest {
 // src: PC_PDB_2019 0x140f40360
 
 class BSIntrusiveRefCounted
@@ -78,10 +78,10 @@ public:
 typedef BSTArray<BSTTuple<BSPathingRequest*, BSTSmartPointer<BSPathingRequest> >, BSScrapArrayAllocator> RequestPairArray;
 
 template unsigned int RequestPairArray::Add<BSPathingRequest*, BSTSmartPointer<BSPathingRequest> >(BSPathingRequest*, BSTSmartPointer<BSPathingRequest>);
-}   // namespace ns_BSTArray_Add_PathingStreamSaveLoadGame
+}   // namespace ns_BSTArray_Add_BSPathingRequest
 
 // @f4 0x140f40430
-namespace ns_BSTArray_Add_PathingStreamSaveLoadGame_2 {
+namespace ns_BSTArray_Add_BSPathingSolution {
 // src: PC_PDB_2019 0x140f40430
 
 extern char MemoryManager_Instance_cbuffer[];
@@ -167,10 +167,10 @@ unsigned int BSTArray<BSTTuple<BSPathingSolution*, BSTSmartPointer<BSPathingSolu
     }
     return uiIndex;
 }
-}   // namespace ns_BSTArray_Add_PathingStreamSaveLoadGame_2
+}   // namespace ns_BSTArray_Add_BSPathingSolution
 
 // @f4 0x140f40730
-namespace ns_BSTArray_ConstructItems_PathingStreamSaveLoadGame_2 {
+namespace ns_BSTArray_ConstructItems_IMovementPlayIdleResult {
 class IMovementPlayIdleResult {
 public:
     virtual ~IMovementPlayIdleResult();
@@ -220,10 +220,10 @@ void BSTArray<IdleEntry, BSScrapArrayAllocator>::ConstructItems<IMovementPlayIdl
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) IdleEntry(aP0, aP1);
 }
-}   // namespace ns_BSTArray_ConstructItems_PathingStreamSaveLoadGame_2
+}   // namespace ns_BSTArray_ConstructItems_IMovementPlayIdleResult
 
 // @f4 0x140f41740
-namespace ns_BSTPathingSmartPointerMap_Read_PathingStreamSaveLoadGame {
+namespace ns_BSTPathingSmartPointerMap_Read_BSPathingRequest {
 // src: PC_PDB_2019 (BSIntrusiveRefCounted)
 class BSIntrusiveRefCounted
 {
@@ -386,10 +386,10 @@ bool BSTPathingSmartPointerMap<BSPathingRequest, BSTSmartPointerPathingFactoryMa
     }
     return bResult;
 }
-}   // namespace ns_BSTPathingSmartPointerMap_Read_PathingStreamSaveLoadGame
+}   // namespace ns_BSTPathingSmartPointerMap_Read_BSPathingRequest
 
 // @f4 0x140f41850
-namespace ns_BSTPathingSmartPointerMap_Read_PathingStreamSaveLoadGame_2 {
+namespace ns_BSTPathingSmartPointerMap_Read_BSPathingSolution {
 // src: PC_PDB_2019 (BSIntrusiveRefCounted)
 class BSIntrusiveRefCounted
 {
@@ -556,10 +556,10 @@ bool BSTPathingSmartPointerMap<BSPathingSolution, BSTSmartPointerPathingFactoryM
     }
     return bResult;
 }
-}   // namespace ns_BSTPathingSmartPointerMap_Read_PathingStreamSaveLoadGame_2
+}   // namespace ns_BSTPathingSmartPointerMap_Read_BSPathingSolution
 
 // @f4 0x140f41a10
-namespace ns_BSTPathingSmartPointerMap_Read_PathingStreamSaveLoadGame_3 {
+namespace ns_BSTPathingSmartPointerMap_Read_IMovementPlayIdleResult {
 // src: PC_PDB_2019 (IMovementPlayIdleResult, vtable 0x14302f208); reasoned: it counts its own references through virtuals
 class IMovementPlayIdleResult
 {
@@ -717,10 +717,10 @@ bool BSTPathingSmartPointerMap<IMovementPlayIdleResult, IMovementPlayIdleResultD
     }
     return bResult;
 }
-}   // namespace ns_BSTPathingSmartPointerMap_Read_PathingStreamSaveLoadGame_3
+}   // namespace ns_BSTPathingSmartPointerMap_Read_IMovementPlayIdleResult
 
 // @f4 0x140f41e20
-namespace ns_BSTPathingSmartPointerMap_Write_PathingStreamSaveLoadGame {
+namespace ns_BSTPathingSmartPointerMap_Write_BSPathingRequest {
 // src: PC_PDB_2019 (BSIntrusiveRefCounted: the count sits behind the vtable of a polymorphic derived class)
 class BSIntrusiveRefCounted
 {
@@ -867,10 +867,10 @@ bool BSTPathingSmartPointerMap<BSPathingRequest, BSTSmartPointerPathingFactoryMa
     }
     return bResult;
 }
-}   // namespace ns_BSTPathingSmartPointerMap_Write_PathingStreamSaveLoadGame
+}   // namespace ns_BSTPathingSmartPointerMap_Write_BSPathingRequest
 
 // @f4 0x140f41f00
-namespace ns_BSTPathingSmartPointerMap_Write_PathingStreamSaveLoadGame_2 {
+namespace ns_BSTPathingSmartPointerMap_Write_BSPathingSolution {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
 extern char MemoryManager_Instance_cbuffer;        // MemoryManager cbuffer (the singleton's storage)
@@ -1052,10 +1052,10 @@ bool BSTPathingSmartPointerMap<BSPathingSolution, BSTSmartPointerPathingFactoryM
     }
     return bResult;
 }
-}   // namespace ns_BSTPathingSmartPointerMap_Write_PathingStreamSaveLoadGame_2
+}   // namespace ns_BSTPathingSmartPointerMap_Write_BSPathingSolution
 
 // @f4 0x140f42080
-namespace ns_BSTPathingSmartPointerMap_Write_PathingStreamSaveLoadGame_3 {
+namespace ns_BSTPathingSmartPointerMap_Write_IMovementPlayIdleResult {
 class IMovementPlayIdleResult
 {
 public:
@@ -1165,4 +1165,4 @@ bool BSTPathingSmartPointerMap<T, Factory, Allocator>::Write(BSPathingStreamWrit
 }
 
 template bool BSTPathingSmartPointerMap<IMovementPlayIdleResult, IMovementPlayIdleResultDummyFactory, BSScrapArrayAllocator>::Write(BSPathingStreamWrite&, const SP&);
-}   // namespace ns_BSTPathingSmartPointerMap_Write_PathingStreamSaveLoadGame_3
+}   // namespace ns_BSTPathingSmartPointerMap_Write_IMovementPlayIdleResult

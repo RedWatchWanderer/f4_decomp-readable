@@ -25,15 +25,15 @@ public:
 };
 }
 
-struct _bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor {
+struct _bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job {
     uint8_t pad[0x40];
-    ~_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor();
+    ~_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job();
 };
 
 class JobQueueImpl : public bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job>> {
 public:
     uint64_t pad_08;
-    _bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor m_buffers[2];
+    _bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job m_buffers[2];
 };
 
 class _bnet_detail_Composite_dtor {
@@ -62,15 +62,15 @@ JobQueueHolder::~JobQueueHolder()
 
 // @f4 0x1425f9a90
 namespace ns_bnet_JobProcessorCollection_ctor {
-extern void* bnet_JobProcessorCollection_vftable[];
-extern void* bnet_JobProcessorCollection_vftable_2[];
+extern void* bnet_JobProcessorCollection_vftable_Job[];
+extern void* bnet_JobProcessorCollection_vftable_IJobCollection[];
 void bnet_Composite_bnet_ta_ThreadSafe_ctor(void* apThis);
 
 void** bnet_JobProcessorCollection_ctor(void** apThis)
 {
 	bnet_Composite_bnet_ta_ThreadSafe_ctor(apThis);
-	apThis[0] = bnet_JobProcessorCollection_vftable;
-	apThis[3] = bnet_JobProcessorCollection_vftable_2;
+	apThis[0] = bnet_JobProcessorCollection_vftable_Job;
+	apThis[3] = bnet_JobProcessorCollection_vftable_IJobCollection;
 	return apThis;
 }
 }   // namespace ns_bnet_JobProcessorCollection_ctor

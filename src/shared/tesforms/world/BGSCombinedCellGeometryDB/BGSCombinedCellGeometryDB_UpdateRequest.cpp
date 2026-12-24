@@ -169,10 +169,10 @@ struct DBTraits;
 typedef BSResource::EntryDB<DBTraits> Database;
 typedef BSResource::Entry<Data *, BSResource::EntryDBTraits<DBTraits, Database>::CArgs> CellEntry;
 typedef BSResource::RHandleType<CellEntry, Database> Handle;
-extern Database *BSTSingletonSDMBase_pinstanceS_61;
-extern void BSResource_REntryCache_NoOpFunctor_BGSCombinedCellGeometryDB(const CellEntry &);
+extern Database *BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB;
+extern void BSResource_REntryCache_NoOpFunctor_Data(const CellEntry &);
 // The cache receives the entry initializer by function reference.
-extern CellEntry *BSResource_REntryCache_Acquire_BGSCombinedCellGeometryDB(void *, const BSResource::ID &, void (&)(const CellEntry &));
+extern CellEntry *BSResource_REntryCache_Acquire_BGSCombinedCellGeometryDB_Data(void *, const BSResource::ID &, void (&)(const CellEntry &));
 }
 namespace BSResource {
 template <> class EntryDB<BGSCombinedCellGeometryDB::DBTraits> {
@@ -188,7 +188,7 @@ template <> class EntryDB<BGSCombinedCellGeometryDB::DBTraits> {
             Buckets[delay].Push(entry);
         }
     } ReleaseQueueData;
-    static EntryDB *Get() { return BGSCombinedCellGeometryDB::BSTSingletonSDMBase_pinstanceS_61; }
+    static EntryDB *Get() { return BGSCombinedCellGeometryDB::BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB; }
 };
 }
 namespace BGSCombinedCellGeometryDB {
@@ -220,12 +220,12 @@ class CDX {
   public:
     bool BatchRequest(const CDXInfoKey &, IO_TASK_PRIORITY, LoadTask *);
 };
-extern CDX *BSTSingletonSDMBase_pinstanceS_62;
+extern CDX *BSTSingletonSDMBase_pinstanceS_CDX;
 
 static __forceinline BSResource::ErrorCode request(Handle &arHandle, const BSResource::ID &id) {
     using namespace BSResource;
     ErrorCode result = Unsupported;
-    CellEntry *entry = BSResource_REntryCache_Acquire_BGSCombinedCellGeometryDB(Database::Get()->cache, id, BSResource_REntryCache_NoOpFunctor_BGSCombinedCellGeometryDB);
+    CellEntry *entry = BSResource_REntryCache_Acquire_BGSCombinedCellGeometryDB_Data(Database::Get()->cache, id, BSResource_REntryCache_NoOpFunctor_Data);
     if (entry) {
         if (arHandle.pEntry == entry)
             arHandle = 0;
@@ -258,7 +258,7 @@ BSResource::ErrorCode UpdateRequest(Handle &arHandle, NiPointer<QueuedFile> &ars
             if (result == NotExist) {
                 arspTask = new LoadTask(Handle(arHandle), apCell->GetFormID(), refs, aePriority);
                 QueuedFile *task = arspTask;
-                if (!BSTSingletonSDMBase_pinstanceS_62->BatchRequest(cellKey, aePriority, static_cast<LoadTask *>(task))) {
+                if (!BSTSingletonSDMBase_pinstanceS_CDX->BatchRequest(cellKey, aePriority, static_cast<LoadTask *>(task))) {
                     BSTScrapSet<TESBoundObject *> queuedset;
                     QueueModels queueModels = {&arspTask, &queuedset, 2};
                     BSTScatterTableBase_ForEachImpl_lambda_c1dcb444(refs->CombinedRefIDMap.table, queueModels);

@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include <new>
+#include "Setting.h"
 
 // @f4 0x1424cd1e0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -292,3 +293,10 @@ void BSPathSmootherPOVSearch::AddPOVsFromTrianglePath()
 }   // namespace ns_BSPathSmootherPOVSearch_AddPOVsFromTrianglePath
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x142c021e0
+namespace ns_atexit_fPOVSmootherAvoidNodeCost {
+// src: PC_PDB_2019 0x142b392c0: fPOVSmootherAvoidNodeCost. One definition, two functions: its dynamic initializer 0x142b392c0 and its atexit
+// destructor 0x142c021e0.
+SettingT<INISettingCollection> fPOVSmootherAvoidNodeCost("fPOVSmootherAvoidNodeCost:Pathfinding", 7.0f);
+}   // namespace ns_atexit_fPOVSmootherAvoidNodeCost

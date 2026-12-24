@@ -36,12 +36,12 @@ struct ModelQueue {
   ModelEntry **tail;
 };
 // The queue receives the bucket as its object and the entry as its sole argument.
-extern void BSResource_EntryQueue_Push_BGSDeferredPathHelper(ModelQueue *, ModelEntry *);
+extern void BSResource_EntryQueue_Push_NiNode(ModelQueue *, ModelEntry *);
 struct ReleaseQueue {
   ModelQueue buckets[512];
   volatile unsigned step;
   void PushAbsolute(ModelEntry *entry, unsigned n) {
-    BSResource_EntryQueue_Push_BGSDeferredPathHelper(&buckets[n % 512], entry);
+    BSResource_EntryQueue_Push_NiNode(&buckets[n % 512], entry);
   }
   void Push(ModelEntry *entry, unsigned delay) {
     PushAbsolute(entry, step + delay);
@@ -51,7 +51,7 @@ struct ModelDatabase {
   char cacheAndStreamer[0x88700];
   ReleaseQueue queue;
 };
-extern ModelDatabase *BSTSingletonSDMBase_pinstanceS_4;
+extern ModelDatabase *BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Release takes the entry at its base address and returns a single flag.
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(ModelEntry *);
 
@@ -66,7 +66,7 @@ struct ModelHandle {
   ~ModelHandle() {
     ModelEntry *current = entry;
     if (current) {
-      ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_4;
+      ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
       if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(current))
         db->queue.Push(current, 511);
     }
@@ -90,14 +90,14 @@ struct ModelArgs {
   }
 };
 // The request compares the 32-bit result with 1 and passes both records by address.
-extern int BSModelDB_Demand_BSModelDB(const char *, ModelHandle &, const ModelArgs &);
+extern int BSModelDB_Demand_BSResource(const char *, ModelHandle &, const ModelArgs &);
 
-extern const unsigned char BSTScatterTableKernel_deadbeef_38[];
-extern const unsigned char BSTScatterTableKernel_deadbeef_39[];
+extern const unsigned char BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256[];
+extern const unsigned char BSTScatterTableKernel_deadbeef_NiObject_bool_256[];
 extern unsigned NiObjectNET_ms_eCopyType;
 extern unsigned char NiObjectNET_ms_cAppendCharacter;
-extern void BSTScatterTableBase_dtor_BGSGrassManager_2(void *table);
-extern void BSTScatterTableBase_dtor_BGSGrassManager(void *table);
+extern void BSTScatterTableBase_dtor_NiObject_bool_256(void *table);
+extern void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(void *table);
 
 template <class Value> class CloneTable {
 public:
@@ -114,10 +114,10 @@ public:
   explicit CloneTable(const void *end) : base(end) {}
 };
 template <> inline CloneTable<NiObject *>::TableBase::~TableBase() {
-  BSTScatterTableBase_dtor_BGSGrassManager(this);
+  BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(this);
 }
 template <> inline CloneTable<bool>::TableBase::~TableBase() {
-  BSTScatterTableBase_dtor_BGSGrassManager_2(this);
+  BSTScatterTableBase_dtor_NiObject_bool_256(this);
 }
 
 class NiCloningProcess {
@@ -128,7 +128,7 @@ public:
   char m_cAppendChar;
   NiPoint3 Scale;
   NiCloningProcess(float scaleFactor)
-      : m_kCloneMap(BSTScatterTableKernel_deadbeef_38), m_kProcessMap(BSTScatterTableKernel_deadbeef_39),
+      : m_kCloneMap(BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256), m_kProcessMap(BSTScatterTableKernel_deadbeef_NiObject_bool_256),
         m_eCopyType(NiObjectNET_ms_eCopyType), m_cAppendChar(NiObjectNET_ms_cAppendCharacter) {
     Scale.z = scaleFactor;
     Scale.y = scaleFactor;
@@ -190,7 +190,7 @@ void BGSStaticCollection::Clone3D(TESObjectREFR *apRequester,
   ModelHandle hmodel;
   float scale = TESObjectREFR_GetScale(apRequester);
   if ((!bUsePreCreatedSCOL_uValue_str ||
-       BSModelDB_Demand_BSModelDB(BGSModelMaterialSwap::GetModel(), hmodel,
+       BSModelDB_Demand_BSResource(BGSModelMaterialSwap::GetModel(), hmodel,
                      ModelArgs(TES_GetLODMult(this))) == 1) &&
       BGSStaticCollection_GetOrCreateBaseModel(this, hmodel, bCombineStaticCollectionArtOnClone_uValue_str, false) && scale == 1.0f &&
       !pSwapForm && !ExtraDataList_GetMaterialSwap(apRequester->spExtraList.pPtr)) {
@@ -211,13 +211,13 @@ void BGSStaticCollection::Clone3D(TESObjectREFR *apRequester,
         if (entry != old) {
           node->modelEntry = entry;
           if (old) {
-            ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_4;
+            ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
             if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(old))
               db->queue.Push(old, 511);
           }
         } else {
           if (entry) {
-            ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_4;
+            ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
             if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry))
               db->queue.Push(entry, 511);
           }

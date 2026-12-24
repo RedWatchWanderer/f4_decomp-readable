@@ -74,7 +74,7 @@ static inline void InvertTransform(NiTransform &dest, const TransposePairs &pair
 class TESWorldSpace;
 
 extern const unsigned BSUntypedPointerHandle_21_5_hNull;
-extern NiPoint3 const NiPoint3_ZERO_2;
+extern NiPoint3 const NiPoint3_ZERO;
 struct ObjectRefHandle {
   unsigned value;
   ObjectRefHandle &operator=(const unsigned &id) {
@@ -98,8 +98,8 @@ struct PLAYER_TARGET_LOC {
     pWorld = 0;
     pInterior = 0;
     pTransitionTel = 0;
-    Location = NiPoint3_ZERO_2;
-    Angle = NiPoint3_ZERO_2;
+    Location = NiPoint3_ZERO;
+    Angle = NiPoint3_ZERO;
     pWalkThroughDoor = 0;
     pfnArrivalFunc = 0;
     iArrivalFuncData = 0;
@@ -141,11 +141,11 @@ public:
   void RequestPositionPlayer(const PLAYER_TARGET_LOC &);
 };
 extern PlayerCharacter *pPlayer_2;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 102; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  MemoryContext() : previous(etMemContextS) { etMemContextS = 102; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 class TESObjectDOOR {
 public:
@@ -153,8 +153,8 @@ public:
   static bool IsRefInTransitionCell(const TESObjectREFR &, const TESObjectREFR &);
   static void RequestTransitionCell(TESObjectCELL &);
 };
-extern TESObjectREFR *FindTransitionCellDeltaTransform_NiTransform_TESObjectREFR(NiTransform &, const TESObjectREFR &);
-extern void DetachTransitionCell_TESObjectREFR(TESObjectREFR &);
+extern TESObjectREFR *FindTransitionCellDeltaTransform(NiTransform &, const TESObjectREFR &);
+extern void DetachTransitionCell(TESObjectREFR &);
 extern void BSPrecomputedVisibility_DoorStateData_SetDoorIDOpen(unsigned, bool);
 struct TransitionContext {
   TESObjectREFR **linkedDoor;
@@ -178,7 +178,7 @@ void TESObjectDOOR::HandleCloseFinish(TESObjectREFR *apItemActivated, TESObjectR
         {
           NiTransform deltatrans;
           deltatrans.m_fScale = 1.0f;
-          ptransdoor = FindTransitionCellDeltaTransform_NiTransform_TESObjectREFR(deltatrans, *apItemActivated);
+          ptransdoor = FindTransitionCellDeltaTransform(deltatrans, *apItemActivated);
           if (ptransdoor) {
             inv.m_fScale = 1.0f;
             InvertTransform(inv, TransposePairs::Load(deltatrans));
@@ -231,7 +231,7 @@ void TESObjectDOOR::HandleCloseFinish(TESObjectREFR *apItemActivated, TESObjectR
             TESObjectCELL_ForEachReference_lambda_789b5c97(linked->pParentCell, TransitionContext(apItemActivated, inv, ptransdoor));
           }
         }
-        DetachTransitionCell_TESObjectREFR(*apItemActivated);
+        DetachTransitionCell(*apItemActivated);
       }
     } else if (Get3D(apItemActivated) && !HasFlag(apItemActivated->data.pObjectReference, 4)) {
       BSPrecomputedVisibility_DoorStateData_SetDoorIDOpen(apItemActivated->iFormID, false);

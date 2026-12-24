@@ -26,17 +26,17 @@ Object* Object::Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_c
 }   // namespace ns_Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_ctor
 
 // @f4 0x14211e380
-namespace ns_Scaleform_RadixTree_ctor_HeapMH_Root {
+namespace ns_Scaleform_RadixTree_ctor_HeapMH {
 struct Pointer {
     void* ptr;
 };
 
-Pointer* Scaleform_RadixTree_ctor_HeapMH_Root(Pointer* ptr)
+Pointer* Scaleform_RadixTree_ctor_HeapMH(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_Scaleform_RadixTree_ctor_HeapMH_Root
+}   // namespace ns_Scaleform_RadixTree_ctor_HeapMH
 
 // @f4 0x14211e390
 namespace ns_Scaleform_LockSafe_ctor {

@@ -6,7 +6,7 @@
 
 // @f4 0x141ee5690
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbJigglerGroup_ctor_hkbJigglerGroup {
+namespace ns_hkbJigglerGroup_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -513,12 +513,12 @@ hkbJigglerGroup::hkbJigglerGroup(const hkbJigglerGroup& group) : hkbBindable(gro
         }
     }
 }
-}   // namespace ns_hkbJigglerGroup_ctor_hkbJigglerGroup
+}   // namespace ns_hkbJigglerGroup_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x141ee5910
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbBoneIndexArray_ctor_hkbBoneIndexArray {
+namespace ns_hkbBoneIndexArray_ctor_hkbJigglerGroup {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -800,5 +800,5 @@ hkbBoneIndexArray::hkbBoneIndexArray(const hkbBoneIndexArray& other) : hkbBindab
 {
     m_boneIndices = other.m_boneIndices;
 }
-}   // namespace ns_hkbBoneIndexArray_ctor_hkbBoneIndexArray
+}   // namespace ns_hkbBoneIndexArray_ctor_hkbJigglerGroup
 #pragma pop_macro("HK_FORCE_INLINE")

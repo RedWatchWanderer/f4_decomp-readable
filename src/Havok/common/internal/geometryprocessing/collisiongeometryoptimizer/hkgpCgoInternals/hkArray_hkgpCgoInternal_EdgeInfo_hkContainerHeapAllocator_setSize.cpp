@@ -1,6 +1,5 @@
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
 #define s_alloc hkContainerHeapAllocator_s_alloc
-#define setSize setSize
 #include "hkPlanarPrelude.h"
 
 namespace hkgpCgoInternal

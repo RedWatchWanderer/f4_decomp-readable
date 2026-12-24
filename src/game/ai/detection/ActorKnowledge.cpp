@@ -14,20 +14,20 @@
 #include "NiPointer.h"
 
 // @f4 0x140f5d120
-namespace ns_lambda_3917b636_operator_call_ActorKnowledge {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ActorKnowledge_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_ActorKnowledge(unsigned int* apValue, void** appObject)
+bool ActorKnowledge_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_ActorKnowledge
+}   // namespace ns_ActorKnowledge_lambda_3917b636_operator_call
 
 // @f4 0x140f5d170
-namespace ns_lambda_4b841932_operator_call_ActorKnowledge {
+namespace ns_ActorKnowledge_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -35,49 +35,49 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_ActorKnowledge(void* context, ManagedObject* const& object)
+bool ActorKnowledge_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_ActorKnowledge
+}   // namespace ns_ActorKnowledge_lambda_4b841932_operator_call
 
 // @f4 0x140f5d1d0
-namespace ns_lambda_22f64589_operator_call {
+namespace ns_ActorKnowledge_lambda_22f64589_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_22f64589_operator_call(Target** slot)
+int ActorKnowledge_lambda_22f64589_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_22f64589_operator_call
+}   // namespace ns_ActorKnowledge_lambda_22f64589_operator_call
 
 // @f4 0x140f5d200
-namespace ns_lambda_76f81561_operator_call {
+namespace ns_ActorKnowledge_lambda_76f81561_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_76f81561_operator_call(Target** slot)
+int ActorKnowledge_lambda_76f81561_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_76f81561_operator_call
+}   // namespace ns_ActorKnowledge_lambda_76f81561_operator_call
 
 // @f4 0x140f5d560
 namespace ns_ActorKnowledge_RemoveDetectionListener {
@@ -111,7 +111,7 @@ struct Owner
 };
 
 extern "C" void BSSpinLock_Lock(BSSpinLock* pLock, uint32_t uiFlags);
-extern "C" void BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_u_int_u_int(RefArray* pArray, uint32_t uiIndex, uint32_t uiCount);
+extern "C" void BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_uint(RefArray* pArray, uint32_t uiIndex, uint32_t uiCount);
 
 static __forceinline void Unlock(BSSpinLock* pLock)
 {
@@ -149,7 +149,7 @@ void ActorKnowledge_RemoveDetectionListener(Owner* pOwner, RefObject* pObject)
         if (uiIndex != 0xFFFFFFFF)
         {
             pObject->OnRemoved(pOwner);
-            BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_u_int_u_int(pArray, uiIndex, 1);
+            BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_uint(pArray, uiIndex, 1);
         }
         if (kLock.m_pLock != NULL)
             Unlock(kLock.m_pLock);
@@ -489,7 +489,7 @@ unlock:
 }   // namespace ns_ActorKnowledge_QueueDetectionListenerUpdate
 
 // @f4 0x140f5e140
-namespace ns_lambda_9a28fc3d_operator_call {
+namespace ns_ActorKnowledge_lambda_9a28fc3d_operator_call {
 struct Cls {
     void* unk00;
     uint8_t* unk08;
@@ -497,7 +497,7 @@ struct Cls {
     int* unk18;
 };
 
-extern "C" int lambda_9a28fc3d_operator_call(Cls* self, void** a2, uint8_t* a3)
+extern "C" int ActorKnowledge_lambda_9a28fc3d_operator_call(Cls* self, void** a2, uint8_t* a3)
 {
     void* rcx = *a2;
     void* rax = self->unk00;
@@ -518,61 +518,61 @@ extern "C" int lambda_9a28fc3d_operator_call(Cls* self, void** a2, uint8_t* a3)
     }
     return 1;
 }
-}   // namespace ns_lambda_9a28fc3d_operator_call
+}   // namespace ns_ActorKnowledge_lambda_9a28fc3d_operator_call
 
 // @f4 0x140f5e1c0
-namespace ns_lambda_d59aa836_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ActorKnowledge_lambda_d59aa836_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_d59aa836_operator_call(unsigned int* apValue, void** appObject)
+bool ActorKnowledge_lambda_d59aa836_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_d59aa836_operator_call
+}   // namespace ns_ActorKnowledge_lambda_d59aa836_operator_call
 
 // @f4 0x140f5e240
-namespace ns_lambda_17705738_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ActorKnowledge_lambda_17705738_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_17705738_operator_call(unsigned int* apValue, void** appObject)
+bool ActorKnowledge_lambda_17705738_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_17705738_operator_call
+}   // namespace ns_ActorKnowledge_lambda_17705738_operator_call
 
 // @f4 0x140f5e2d0
-namespace ns_lambda_583890d7_operator_call {
+namespace ns_ActorKnowledge_lambda_583890d7_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_583890d7_operator_call(void*, void** handle)
+bool ActorKnowledge_lambda_583890d7_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_583890d7_operator_call
+}   // namespace ns_ActorKnowledge_lambda_583890d7_operator_call
 
 // @f4 0x140f5e2f0
-namespace ns_lambda_583890d7_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_ActorKnowledge_lambda_583890d7_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_583890d7_helper_func_cdecl(void* entry)
+bool ActorKnowledge_lambda_583890d7_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_583890d7_helper_func_cdecl
+}   // namespace ns_ActorKnowledge_lambda_583890d7_helper_func_cdecl
 
 // @f4 0x140f5e340
-namespace ns_lambda_0271a65b_operator_call {
+namespace ns_ActorKnowledge_lambda_0271a65b_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -580,26 +580,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0271a65b_operator_call(void* context, ManagedObject* const& object)
+bool ActorKnowledge_lambda_0271a65b_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_0271a65b_operator_call
+}   // namespace ns_ActorKnowledge_lambda_0271a65b_operator_call
 
 // @f4 0x140f5e390
-namespace ns_lambda_0271a65b_helper_func_cdecl {
+namespace ns_ActorKnowledge_lambda_0271a65b_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -607,26 +607,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0271a65b_helper_func_cdecl(ManagedObject* const& object)
+bool ActorKnowledge_lambda_0271a65b_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_0271a65b_helper_func_cdecl
+}   // namespace ns_ActorKnowledge_lambda_0271a65b_helper_func_cdecl
 
 // @f4 0x140f5e430
-namespace ns_lambda_1bc1e0fb_operator_call {
+namespace ns_ActorKnowledge_lambda_1bc1e0fb_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -644,28 +644,28 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_1bc1e0fb_operator_call(TypeMatcher* matcher, Form** slot)
+int ActorKnowledge_lambda_1bc1e0fb_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_1bc1e0fb_operator_call
+}   // namespace ns_ActorKnowledge_lambda_1bc1e0fb_operator_call
 
 // @f4 0x140f5e470
-namespace ns_lambda_a1a85ba5_operator_call {
+namespace ns_ActorKnowledge_lambda_a1a85ba5_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_a1a85ba5_operator_call(void* apArg1)
+int ActorKnowledge_lambda_a1a85ba5_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_a1a85ba5_operator_call
+}   // namespace ns_ActorKnowledge_lambda_a1a85ba5_operator_call
 
 // @f4 0x140f5e4b0
-namespace ns_lambda_d55cf89d_operator_call {
+namespace ns_ActorKnowledge_lambda_d55cf89d_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -695,11 +695,11 @@ struct Functor
     }
 };
 
-uint32_t lambda_d55cf89d_operator_call(Functor* self, Form** form)
+uint32_t ActorKnowledge_lambda_d55cf89d_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_d55cf89d_operator_call
+}   // namespace ns_ActorKnowledge_lambda_d55cf89d_operator_call
 
 // @f4 0x140f5e4e0
 namespace ns_BSTArray_Add_ActorKnowledge {
@@ -797,10 +797,10 @@ int Find_ActorKnowledge(Arr* arr, void* key, uint32_t start)
 }   // namespace ns_Find_ActorKnowledge
 
 // @f4 0x140f5e800
-namespace ns_Find_ActorKnowledge_2 {
+namespace ns_Find_DetectionListener {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_ActorKnowledge_2(Arr* arr, void* key, uint32_t start)
+int Find_DetectionListener(Arr* arr, void* key, uint32_t start)
 {
     int result = -1;
     uint32_t count = arr->count;
@@ -810,7 +810,7 @@ int Find_ActorKnowledge_2(Arr* arr, void* key, uint32_t start)
     }
     return result;
 }
-}   // namespace ns_Find_ActorKnowledge_2
+}   // namespace ns_Find_DetectionListener
 
 // @f4 0x140f5e850
 namespace ns_Find_NiPointer_DetectionListener_BSTArrayHeapAllocator_DetectionListener {
@@ -895,7 +895,7 @@ bool IsInArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_ActorKnowledge(Poi
 }   // namespace ns_IsInArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_ActorKnowledge
 
 // @f4 0x140f5e960
-namespace ns_IsInArray_ActorKnowledge_2 {
+namespace ns_IsInArray_NiPointer_DetectionListener_ArrayEqualFunctor {
 // The same machine code as IsInArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*,ArrayEqualFunctor<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTEventSink<MovementMessageUpdateRequestImmediate>*>,BSTArrayHeapAllocator,BSTEventSink<MovementMessageUpdateRequestImmediate>*>(BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTArrayHeapAllocator>&,BSTEventSink<MovementMessageUpdateRequestImmediate>*&,ArrayEqualFunctor<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTEventSink<MovementMessageUpdateRequestImmediate>*>&) (0x14001d910); the declarations below are named after that copy's types.
 
 struct BSTEventSinkMovementMessageUpdateRequestImmediate;  // BSTEventSink<MovementMessageUpdateRequestImmediate>
@@ -911,7 +911,7 @@ struct BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_ActorKnowledge_2(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& array, BSTEventSinkMovementMessageUpdateRequestImmediate*& key, BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor& equal)
+bool IsInArray_NiPointer_DetectionListener_ArrayEqualFunctor(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& array, BSTEventSinkMovementMessageUpdateRequestImmediate*& key, BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -921,10 +921,10 @@ bool IsInArray_ActorKnowledge_2(BSTEventSinkMovementMessageUpdateRequestImmediat
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_ActorKnowledge_2
+}   // namespace ns_IsInArray_NiPointer_DetectionListener_ArrayEqualFunctor
 
 // @f4 0x140f5e9c0
-namespace ns_IsInArray_ActorKnowledge_3 {
+namespace ns_IsInArray_NiPointer_DetectionListener {
 // The same machine code as IsInArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*,ArrayEqualFunctor<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTEventSink<MovementMessageUpdateRequestImmediate>*>,BSTArrayHeapAllocator,BSTEventSink<MovementMessageUpdateRequestImmediate>*>(BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTArrayHeapAllocator>&,BSTEventSink<MovementMessageUpdateRequestImmediate>*&,ArrayEqualFunctor<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTEventSink<MovementMessageUpdateRequestImmediate>*>&) (0x14001d910); the declarations below are named after that copy's types.
 
 struct BSTEventSinkMovementMessageUpdateRequestImmediate;  // BSTEventSink<MovementMessageUpdateRequestImmediate>
@@ -940,7 +940,7 @@ struct BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_ActorKnowledge_3(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& array, BSTEventSinkMovementMessageUpdateRequestImmediate*& key, BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor& equal)
+bool IsInArray_NiPointer_DetectionListener(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& array, BSTEventSinkMovementMessageUpdateRequestImmediate*& key, BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -950,21 +950,21 @@ bool IsInArray_ActorKnowledge_3(BSTEventSinkMovementMessageUpdateRequestImmediat
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_ActorKnowledge_3
+}   // namespace ns_IsInArray_NiPointer_DetectionListener
 
 // @f4 0x140f5ea20
-namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_ctor_void {
+namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_ctor_void(Obj* self)
+Obj* BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_ctor(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_ctor_void
+}   // namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140f5ea40
 namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_ctor {
@@ -1116,7 +1116,7 @@ extern "C" void ActorKnowledge_dtor(Cls* self)
 }   // namespace ns_ActorKnowledge_dtor
 
 // @f4 0x140f5ec40
-namespace ns_NiPointer_DetectionState_operator_assign_DetectionState {
+namespace ns_NiPointer_DetectionState_operator_assign_ActorKnowledge {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1132,7 +1132,7 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_DetectionState_operator_assign_DetectionState(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_DetectionState_operator_assign_ActorKnowledge(RefCell42a* self, RefCounted42a* next)
 {
     RefCounted42a* prev = self->held;
 
@@ -1150,7 +1150,7 @@ RefCell42a* NiPointer_DetectionState_operator_assign_DetectionState(RefCell42a* 
 
     return self;
 }
-}   // namespace ns_NiPointer_DetectionState_operator_assign_DetectionState
+}   // namespace ns_NiPointer_DetectionState_operator_assign_ActorKnowledge
 
 // @f4 0x140f5ed30
 namespace ns_NiPointer_ActorKnowledge_scalar_deleting_dtor {
@@ -1285,7 +1285,7 @@ uint32_t BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_AddUninitialize
 }   // namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x140f5eee0
-namespace ns_BSTArray_AddUninitialized_ActorKnowledge {
+namespace ns_BSTArray_AddUninitialized_DetectionListener {
 struct NiPointerDetectionListener;  // NiPointer<DetectionListener>
 
 // BSTArray<NiPointer<DetectionListener>, BSTArrayHeapAllocator>
@@ -1300,7 +1300,7 @@ uint32_t NiPointerDetectionListenerArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<DetectionListener>) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_ActorKnowledge
+}   // namespace ns_BSTArray_AddUninitialized_DetectionListener
 
 // @f4 0x140f5ef20
 namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_Clear {
@@ -1598,7 +1598,7 @@ template BSTArrayIterator<NiPointer<DetectionListener> > BSTArray<NiPointer<Dete
 }   // namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveAt
 
 // @f4 0x140f5f290
-namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_NiPointer_DetectionListener {
+namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 class BSIntrusiveRefCounted {
 public:
     virtual ~BSIntrusiveRefCounted();
@@ -1628,7 +1628,7 @@ struct Iterator {
 };
 
 struct SmartPtrArray {
-    Iterator BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_NiPointer_DetectionListener(Iterator pos);
+    Iterator BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator pos);
 
     uint32_t IndexOf(Iterator it) { return (uint32_t)(it.ptr - Data()); }
     SmartPtr* Data() { return static_cast<SmartPtr*>(allocator.data); }
@@ -1637,7 +1637,7 @@ struct SmartPtrArray {
     BSTArrayBase base;
 };
 
-Iterator SmartPtrArray::BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_NiPointer_DetectionListener(Iterator pos)
+Iterator SmartPtrArray::BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator pos)
 {
     uint32_t index = IndexOf(pos);
     uint32_t count = base.size - index - 1;
@@ -1652,10 +1652,10 @@ Iterator SmartPtrArray::BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocat
     }
     return Iterator(Data() + index);
 }
-}   // namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_NiPointer_DetectionListener
+}   // namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x140f5f350
-namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_u_int_u_int {
+namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_uint {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -1692,11 +1692,11 @@ public:
 // A BSTArray of counted pointers.
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
-	void BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_u_int_u_int(uint32_t a_index, uint32_t a_count);
+	void BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t a_index, uint32_t a_count);
 };
 
 // Removes a_count elements from a_index: releases them, then moves the last elements of the array into the gap.
-void PointerArray::BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_u_int_u_int(uint32_t a_index, uint32_t a_count)
+void PointerArray::BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t a_index, uint32_t a_count)
 {
 	uint32_t tail = size - a_index - a_count;
 	uint32_t moveCount = tail < a_count ? tail : a_count;
@@ -1706,7 +1706,7 @@ void PointerArray::BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_Re
 	MoveItems(data, a_index, size - moveCount, moveCount, sizeof(NiPointer<NiRefObject>));
 	size -= a_count;
 }
-}   // namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_u_int_u_int
+}   // namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_uint
 
 // @f4 0x142ab2680
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorKnowledge {
@@ -1740,48 +1740,48 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorKnowledge
 
 // @f4 0x142ab26c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorKnowledge {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorKnowledge();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorKnowledge()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorKnowledge);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorKnowledge
 
 // @f4 0x142ab26d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorKnowledge {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorKnowledge();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorKnowledge()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorKnowledge);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorKnowledge
 
 // @f4 0x142ab26e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorKnowledge {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorKnowledge();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorKnowledge()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorKnowledge);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorKnowledge
 
 // @f4 0x142ab26f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge_4 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorKnowledge {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge_4();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorKnowledge();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorKnowledge()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorKnowledge);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorKnowledge
 
 // @f4 0x142ab2700
 namespace ns_init_ActorKnowledge_QueuedDetectionListenerArray {
@@ -1836,11 +1836,11 @@ void init_DEG_1_ActorKnowledge()
 // @f4 0x142ab2780
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorKnowledge {
 extern unsigned char EmptyIdentifierSC_ActorKnowledge[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_ActorKnowledge()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_ActorKnowledge, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ActorKnowledge, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorKnowledge
 
@@ -1968,40 +1968,40 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorKnowledge
 
 // @f4 0x142be6c80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorKnowledge {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorKnowledge()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorKnowledge
 
 // @f4 0x142be6c90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorKnowledge {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorKnowledge()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorKnowledge
 
 // @f4 0x142be6ca0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorKnowledge {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorKnowledge()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorKnowledge
 
 // @f4 0x142be6cb0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorKnowledge {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorKnowledge()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorKnowledge_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorKnowledge
 
 // @f4 0x142be6cc0
 namespace ns_atexit_ActorKnowledge_QueuedDetectionListenerArray {

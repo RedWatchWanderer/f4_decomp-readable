@@ -1281,9 +1281,9 @@ public:
 };
 
 // the functor the game passes to the equipped item walk (its lambda type is named by the shared map)
-struct Unknown140dd7b00Lambda
+struct Unknown_Lambda
 {
-    Unknown140dd7b00Lambda(Actor*& arpActor) : rpActor(arpActor) {}
+    Unknown_Lambda(Actor*& arpActor) : rpActor(arpActor) {}
 
     Actor*& rpActor;
 };
@@ -1293,7 +1293,7 @@ class AnimationFileManagerSingleton
 public:
     void CancelAllLoadingIdlesForGraphManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arspManager);
 };
-extern AnimationFileManagerSingleton* BSTSingletonSDMBase_pinstanceS_89;
+extern AnimationFileManagerSingleton* BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton;
 
 namespace PowerArmor
 {
@@ -1392,7 +1392,7 @@ void Actor::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
     {
         pCurrentProcess->OpenEyes(this);
         Actor* pactor = this;
-        pCurrentProcess->ForEachEquippedItem(FORM_TYPE_WEAP, Unknown140dd7b00Lambda(pactor));
+        pCurrentProcess->ForEachEquippedItem(FORM_TYPE_WEAP, Unknown_Lambda(pactor));
 
         if ((apLoadGameBuffer->iChangeFlags & 0x8000020) || (apLoadGameBuffer->iLoadedChangeFlags & 0x8000020))
         {
@@ -1421,7 +1421,7 @@ void Actor::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 
         BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spmanager;
         if (GetAnimationGraphManagerImpl(spmanager))
-            BSTSingletonSDMBase_pinstanceS_89->CancelAllLoadingIdlesForGraphManager(spmanager);
+            BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton->CancelAllLoadingIdlesForGraphManager(spmanager);
         if (GetProcessLevel() <= PROCESS_TYPE_MIDDLE_HIGH && PowerArmor::QActorInPowerArmor(*this))
             pCurrentProcess->Set3DUpdateFlag(RESET_3D_FLAGS_POWER_ARMOR);
     }

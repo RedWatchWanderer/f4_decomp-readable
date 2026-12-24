@@ -198,7 +198,7 @@ extern BGSMaterialType *TESRace_GetBloodImpactMaterial(const TESRace *, BGSBodyP
 extern BGSImpactData *BGSImpactDataSet_GetImpactData_BGSMaterialType(BGSImpactDataSet *, const BGSMaterialType *);
 extern BGSImpactData *TESObjectWEAP_GetImpactData(const TESObjectWEAP *, unsigned,
                                     const TESObjectWEAP::InstanceData *);
-extern BGSImpactData *BGSImpactDataSet_GetImpactData_u_int(BGSImpactDataSet *, unsigned);
+extern BGSImpactData *BGSImpactDataSet_GetImpactData_uint(BGSImpactDataSet *, unsigned);
 extern BGSImpactDataSet *BGSImpactDataSet_pDefaultImpactDataSet;
 extern void BSUtilities_GetRotationZToVector(const NiPoint3A &, NiMatrix3 &);
 extern float BSRandom_FloatTwoPi();
@@ -254,7 +254,7 @@ bool Script::AddDecal(const SCRIPT_PARAMETER *apParameters, const char *apCompil
       Actor_GetCurrentWeapon(pPlayer_2, weapon, BGSEquipIndex_DEFAULT);
       DecalSelection decal(GetImpact(apRefObject, weapon));
       if (!decal.texture) {
-        decal.impact = BGSImpactDataSet_GetImpactData_u_int(BGSImpactDataSet_pDefaultImpactDataSet, 0);
+        decal.impact = BGSImpactDataSet_GetImpactData_uint(BGSImpactDataSet_pDefaultImpactDataSet, 0);
         decal.texture = DecalTexture(decal.impact);
       }
       BGSImpactData *impact = decal.impact;

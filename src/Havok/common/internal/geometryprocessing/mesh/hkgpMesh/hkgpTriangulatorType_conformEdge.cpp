@@ -2,7 +2,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-union GlobalPair_141967bf0
+union GlobalPair
 {
     hkUlong value;
     struct
@@ -11,13 +11,13 @@ union GlobalPair_141967bf0
         hkUint32 high;
     } parts;
 };
-struct NullStorage_141967bf0
+struct NullStorage
 {
     hkUlong m_triangle;
-    GlobalPair_141967bf0 m_index;
+    GlobalPair m_index;
     hkUint32 m_guard;
 };
-extern NullStorage_141967bf0 hkgpTopology_Edge_e_3;
+extern NullStorage hkgpTopology_Edge_e_hkgpTriangulatorType;
 
 class hkgpTopology
 {
@@ -56,14 +56,14 @@ public:
 
         __forceinline static const EDGE& null()
         {
-            hkUint32 guard = hkgpTopology_Edge_e_3.m_guard;
+            hkUint32 guard = hkgpTopology_Edge_e_hkgpTriangulatorType.m_guard;
             if ((guard & 1) == 0)
             {
-                hkgpTopology_Edge_e_3.m_index.parts.low = 0;
-                hkgpTopology_Edge_e_3.m_guard = guard | 1;
-                hkgpTopology_Edge_e_3.m_triangle = 0;
+                hkgpTopology_Edge_e_hkgpTriangulatorType.m_index.parts.low = 0;
+                hkgpTopology_Edge_e_hkgpTriangulatorType.m_guard = guard | 1;
+                hkgpTopology_Edge_e_hkgpTriangulatorType.m_triangle = 0;
             }
-            return *reinterpret_cast<const EDGE*>(&hkgpTopology_Edge_e_3);
+            return *reinterpret_cast<const EDGE*>(&hkgpTopology_Edge_e_hkgpTriangulatorType);
         }
 
         __forceinline Edge() {}
@@ -234,14 +234,14 @@ hkgpTriangulatorType<hkContainerHeapAllocator, hkgpTriangulatorBase::VertexBase,
     if (expandRes == HK_FAILURE)
     {
         m_status = STATUS_OUT_OF_MEMORY;
-        hkUint32 globalFlags = hkgpTopology_Edge_e_3.m_guard;
+        hkUint32 globalFlags = hkgpTopology_Edge_e_hkgpTriangulatorType.m_guard;
         if ((globalFlags & 1) == 0)
         {
-            hkgpTopology_Edge_e_3.m_index.parts.low = 0;
-            hkgpTopology_Edge_e_3.m_guard = globalFlags | 1;
-            hkgpTopology_Edge_e_3.m_triangle = 0;
+            hkgpTopology_Edge_e_hkgpTriangulatorType.m_index.parts.low = 0;
+            hkgpTopology_Edge_e_hkgpTriangulatorType.m_guard = globalFlags | 1;
+            hkgpTopology_Edge_e_hkgpTriangulatorType.m_triangle = 0;
         }
-        return *reinterpret_cast<const Edge*>(&hkgpTopology_Edge_e_3);
+        return *reinterpret_cast<const Edge*>(&hkgpTopology_Edge_e_hkgpTriangulatorType);
     }
 
     Edge* stackEnd = m_stack.expandByUnchecked(expandSize);

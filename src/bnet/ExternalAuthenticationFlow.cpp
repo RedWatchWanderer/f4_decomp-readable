@@ -149,9 +149,9 @@ public:
 
 typedef Callback<SessionAuthResult, HttpResponseInfo> SessionCallback;
 // The session callback's bound form is built out of line; the class name carries the constructor's address.
-struct BoundSessionCallback_bnet_MakeCallback_4 : SessionCallback {
+struct BoundSessionCallback_bnet_MakeCallback_SessionAuthResult_ExternalAuthenticationFlow : SessionCallback {
     typedef void (ExternalAuthenticationFlow::*Method)();
-    BoundSessionCallback_bnet_MakeCallback_4(ExternalAuthenticationFlow *, Method);
+    BoundSessionCallback_bnet_MakeCallback_SessionAuthResult_ExternalAuthenticationFlow(ExternalAuthenticationFlow *, Method);
     ExternalAuthenticationFlow *flow;
     Method method;
 };
@@ -219,7 +219,7 @@ extern void bnet_detail_Composite_Push(IJobCollection *, const JobHandle_bnet_im
 
 typedef bnet_BeamExternalAuthenticationRequest_ctor_ BeamRequest;
 typedef bnet_SessionExternalAuthRequest_ctor_ SessionRequest;
-typedef BoundSessionCallback_bnet_MakeCallback_4 BoundSessionCallback;
+typedef BoundSessionCallback_bnet_MakeCallback_SessionAuthResult_ExternalAuthenticationFlow BoundSessionCallback;
 typedef JobHandle_bnet_impl_UniquePtrFactory_StaticCast_bnet_Job_bnet_HttpTransport JobHandle;
 
 // Q14: request factories (inline, nothing is emitted for them, no game function sits behind them). The listing builds the
@@ -265,7 +265,7 @@ ExternalAuthenticationFlow::ExternalAuthenticationFlow(Session *session, Credent
 #pragma pop_macro("externalFlowObserverTable")
 
 // @f4 0x142659380
-namespace ns_bnet_ExternalAuthenticationFlow_ctor_2 {
+namespace ns_bnet_ExternalAuthenticationFlow_ctor_bool {
 // Stand-ins for the Bethesda.net SDK types this function uses (not in the shared headers).
 extern void* (*bnet_impl_Memory_s_allocator)(unsigned int size);   // SDK alloc
 
@@ -648,7 +648,7 @@ bnet::ExternalAuthenticationFlow::ExternalAuthenticationFlow(Context* context, L
     if (count + jobs->Count() == 0)
         job->Finish(0x1000000000001);
 }
-}   // namespace ns_bnet_ExternalAuthenticationFlow_ctor_2
+}   // namespace ns_bnet_ExternalAuthenticationFlow_ctor_bool
 
 // @f4 0x142659e90
 namespace ns_bnet_ExternalAuthenticationFlow_OnSessionAuthenticated {

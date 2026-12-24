@@ -9,7 +9,7 @@
 #include <new>
 
 // @f4 0x140c3beb0
-namespace ns_PipboyPlayerInfoData_ProcessEvent_PipboyPlayerInfoData {
+namespace ns_PipboyPlayerInfoData_ProcessEvent_ActorValueEvents {
 enum BSEventNotifyControl { kContinue, kStop };
 
 template <class T> class BSTEventSource;
@@ -166,10 +166,10 @@ BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(
   }
   return kContinue;
 }
-}   // namespace ns_PipboyPlayerInfoData_ProcessEvent_PipboyPlayerInfoData
+}   // namespace ns_PipboyPlayerInfoData_ProcessEvent_ActorValueEvents
 
 // @f4 0x140c3c330
-namespace ns_PipboyPlayerInfoData_ProcessEvent_HourPassed_Event_BSTEventSource_HourPassed_Event {
+namespace ns_PipboyPlayerInfoData_ProcessEvent_HourPassed {
 enum BSEventNotifyControl { kContinue, kStop };
 namespace HourPassed { struct Event; }
 template<class T> class BSTEventSource;
@@ -252,7 +252,7 @@ public:
 };
 extern float Calendar_GetHour(const Calendar*);
 extern char Calendar_GetDay(const Calendar*);
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern BSFixedString PipboyPlayerInfoData_DateMonthKeySC, PipboyPlayerInfoData_DateDayKeySC, PipboyPlayerInfoData_DateYearKeySC, PipboyPlayerInfoData_TimeHourKeySC;
 class PipboyDataGroup {
 public:
@@ -290,23 +290,23 @@ static inline int MinuteOfHour(float hour) {
 BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(const HourPassed::Event&, BSTEventSource<HourPassed::Event>*)
 {
     PipboyDataGroup_LockDataGroup(this);
-    float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34);
+    float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
     float storedHour = rPlayerInfoObject.FindHour(PipboyPlayerInfoData_TimeHourKeySC)->value;
     int minute = MinuteOfHour(hour);
     int previousMinute = MinuteOfHour(storedHour);
     if (minute != previousMinute) {
-        unsigned month = BSTSingletonSDMBase_pinstanceS_34->GetMonth();
+        unsigned month = BSTSingletonSDMBase_pinstanceS_Calendar->GetMonth();
         rPlayerInfoObject.GetMember<PipboyPrimitiveValue<unsigned> >(PipboyPlayerInfoData_DateMonthKeySC)->Set(month);
-        char day = Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_34);
+        char day = Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar);
         rPlayerInfoObject.GetMember<PipboyPrimitiveValue<char> >(PipboyPlayerInfoData_DateDayKeySC)->Set(day);
-        unsigned year = BSTSingletonSDMBase_pinstanceS_34->GetYear();
+        unsigned year = BSTSingletonSDMBase_pinstanceS_Calendar->GetYear();
         rPlayerInfoObject.GetMember<PipboyPrimitiveValue<unsigned> >(PipboyPlayerInfoData_DateYearKeySC)->Set(year);
         rPlayerInfoObject.GetMember<PipboyPrimitiveValue<float> >(PipboyPlayerInfoData_TimeHourKeySC)->Set(hour);
     }
     PipboyDataGroup_UnlockDataGroup(this);
     return kContinue;
 }
-}   // namespace ns_PipboyPlayerInfoData_ProcessEvent_HourPassed_Event_BSTEventSource_HourPassed_Event
+}   // namespace ns_PipboyPlayerInfoData_ProcessEvent_HourPassed
 
 // @f4 0x140c3d520
 namespace ns_PipboyPlayerInfoData_UpdateHPGain {
@@ -502,7 +502,7 @@ checkMagnitude:
 }   // namespace ns_PipboyPlayerInfoData_UpdateHPGain
 
 // @f4 0x140c3d700
-namespace ns_lambda_bb1b755a_operator_call {
+namespace ns_PipboyPlayerInfoData_lambda_bb1b755a_operator_call {
 // src: RTTI and the ActorValueOwner base used by the callback.
 class PlayerCharacter : public Actor {};
 
@@ -600,4 +600,4 @@ BSContainer::ForEachResult lambda_bb1b755a867d9392595fdaf7942e5cdd::operator()(c
 
     return BSContainer::Continue;
 }
-}   // namespace ns_lambda_bb1b755a_operator_call
+}   // namespace ns_PipboyPlayerInfoData_lambda_bb1b755a_operator_call

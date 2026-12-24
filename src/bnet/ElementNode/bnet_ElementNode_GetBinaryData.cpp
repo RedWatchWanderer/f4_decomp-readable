@@ -40,32 +40,32 @@ bool operator!=(const StdAllocator<T>&, const StdAllocator<U>&) { return false; 
 }  // namespace _impl
 }  // namespace bnet
 
-typedef std::vector<char, bnet::_impl::StdAllocator<char> > CharVector_14269f660;
+typedef std::vector<char, bnet::_impl::StdAllocator<char> > CharVector;
 
-struct FixedString128_14269f660 {
+struct FixedString128 {
     const char* c_str() const { return kHeap.capacity() ? &*kHeap.begin() : acInline; }
 
-    CharVector_14269f660 kHeap;
+    CharVector kHeap;
     unsigned __int64 uiLength;
     char acInline[128];
 };
 
 namespace bnet {
 
-enum JsonError_14269fcc0 {
+enum JsonError {
     kJsonErrorOk = 0,
     kJsonErrorDecodeFailed = 0x1d
 };
 
-enum JsonElementType_14269fcc0 {
+enum JsonElementType {
     kJsonElementString = 3
 };
 
-struct JsonElement_14269fcc0;
+struct JsonElement;
 
-struct StringRef_14269fcc0 {
-    StringRef_14269fcc0() : pData(0), uiLength(0) {}
-    FixedString128_14269f660 bnet_BasicSubString_char_str() const;
+struct StringRef {
+    StringRef() : pData(0), uiLength(0) {}
+    FixedString128 bnet_BasicSubString_char_str() const;
 
     const char* pData;
     unsigned __int64 uiLength;
@@ -73,7 +73,7 @@ struct StringRef_14269fcc0 {
 
 }  // namespace bnet
 
-void std_vector_unsigned_char_bnet_impl_StdAllocator_unsigned_char_Reallocate(CharVector_14269f660* apVector, unsigned __int64 auiCount);
+void std_vector_unsigned_char_bnet_impl_StdAllocator_unsigned_char_Reallocate(CharVector* apVector, unsigned __int64 auiCount);
 
 namespace std {
 // Q14: out-of-line vector::_Reallocate bound to std_vector_unsigned_char_bnet_impl_StdAllocator_unsigned_char_Reallocate.
@@ -83,33 +83,33 @@ inline void vector<char, bnet::_impl::StdAllocator<char> >::_Reallocate(size_typ
 }
 }  // namespace std
 
-class FixedByteVector1000_14269f660 : public CharVector_14269f660 {
+class FixedByteVector1000 : public CharVector {
 public:
-    unsigned __int64 capacity() const { return !empty() ? CharVector_14269f660::capacity() : 1000; }
+    unsigned __int64 capacity() const { return !empty() ? CharVector::capacity() : 1000; }
     void reserve(unsigned __int64 auiCount) {
         if (auiCount > capacity())
-            CharVector_14269f660::reserve(auiCount);
+            CharVector::reserve(auiCount);
     }
 
     unsigned __int64 uiStaticCount;
     char acInline[1000];
 };
 
-bnet::JsonError_14269fcc0 GetJsonElementValue(
-    const bnet::JsonElement_14269fcc0* apNode,
+bnet::JsonError GetJsonElementValue(
+    const bnet::JsonElement* apNode,
     const char* apPath,
-    bnet::StringRef_14269fcc0& arValue,
-    bnet::JsonElementType_14269fcc0 aeExpectedType);
+    bnet::StringRef& arValue,
+    bnet::JsonElementType aeExpectedType);
 bool LookupFoundSlot(void* apText, void* apLength, void* apOut);
 
 // src: reasoned name 0x14269f660: sibling of ReadDoubleElement/ReadInt64Element; reads a base64 JSON string element and decodes it into bytes.
-bnet::JsonError_14269fcc0 ReadBase64Element(
-    const bnet::JsonElement_14269fcc0* apNode,
+bnet::JsonError ReadBase64Element(
+    const bnet::JsonElement* apNode,
     const char* apPath,
-    FixedByteVector1000_14269f660* apOut)
+    FixedByteVector1000* apOut)
 {
-    bnet::StringRef_14269fcc0 kValue;
-    bnet::JsonError_14269fcc0 aeResult[1];   // Q14: 1-element array SROA keeps result in ebx and apOut in rdi
+    bnet::StringRef kValue;
+    bnet::JsonError aeResult[1];   // Q14: 1-element array SROA keeps result in ebx and apOut in rdi
     aeResult[0] = GetJsonElementValue(apNode, apPath, kValue, bnet::kJsonElementString);
     if (aeResult[0] == bnet::kJsonErrorOk) {
         unsigned __int64 auiBlocks[1] = { kValue.uiLength / 4 };   // Q14: 1-element array SROA keeps block count in rcx

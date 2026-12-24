@@ -132,12 +132,12 @@ extern void TESObjectREFR_SetTorchTimer(TESObjectREFR const *self, float afTime)
 extern int Actor_GetProcessLevel(Actor const *self);
 // The default action is passed as a 32-bit enum value.
 extern bool AIProcess_FindSpecialIdletoPlay(AIProcess *self, class Actor & arActor, int aeDefaultAction, class TESBoundObject * apObject, class TESObjectREFR * apRef);
-extern int BSsprintf_char_u_int64_char(char * apDest, unsigned __int64 auiSize, char const * apFormat, ...);
+extern int BSsprintf_char_uint64(char * apDest, unsigned __int64 auiSize, char const * apFormat, ...);
 // The handle copy is passed by address in a parameter home.
-extern void ProcessLists_SuspendReferenceTempEffects_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(ProcessLists *, const ObjectRefHandle &);
-extern const char string_69[];  // Torch name format
+extern void ProcessLists_SuspendReferenceTempEffects_BSPointerHandle(ProcessLists *, const ObjectRefHandle &);
+extern const char str_Torch_s_08X[];  // Torch name format
 extern int weaponToBipedObject[];
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
 extern PlayerCharacter *pPlayer_2;
 extern ShadowSceneNode *BSShaderManager_St;
@@ -146,7 +146,7 @@ struct GameState {
     unsigned flags;
     bool HasFlag(unsigned bit) const { return (flags >> bit) & 1; }
 };
-extern GameState *pSaveLoadGame_2;
+extern GameState *pSaveLoadGame;
 // src: PC_PDB_2019 0x1401c0e60
 void BipedAnim::AttachBipedTorch(TESObjectLIGH *apTorch, BGSEquipIndex aEquipIndex) {
     if (!apTorch || apTorch->cFormType != 34)
@@ -175,7 +175,7 @@ void BipedAnim::AttachBipedTorch(TESObjectLIGH *apTorch, BGSEquipIndex aEquipInd
         return;
 
     ObjectRefHandle handle = hActorRef;
-    ProcessLists_SuspendReferenceTempEffects_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(BSTSingletonSDMBase_pinstanceS_15, handle);
+    ProcessLists_SuspendReferenceTempEffects_BSPointerHandle(BSTSingletonSDMBase_pinstanceS_ProcessLists, handle);
     if (spactorRef == TESObjectREFR_pPlayerRefr) {
         PlayerCharacter *player = pPlayer_2;
         object[slot].spPartClone = BipedAnim_LoadAndAttachAddOn(object[slot].pPart, slot, spactorRef, spthis,
@@ -199,7 +199,7 @@ void BipedAnim::AttachBipedTorch(TESObjectLIGH *apTorch, BGSEquipIndex aEquipInd
     if (actor && static_cast<WEAPON_STATE>(actor->nWeaponState) < 3) {
         AIProcess *process = actor->pCurrentProcess;
         if (process && Actor_GetProcessLevel(actor) == 0 && Methods(actor)->GetBiped(actor).pPtr == this &&
-            (!pSaveLoadGame_2 || !pSaveLoadGame_2->HasFlag(1)))
+            (!pSaveLoadGame || !pSaveLoadGame->HasFlag(1)))
             AIProcess_FindSpecialIdletoPlay(process, *actor, 43, apTorch, 0);
     }
 
@@ -208,7 +208,7 @@ void BipedAnim::AttachBipedTorch(TESObjectLIGH *apTorch, BGSEquipIndex aEquipInd
         // Q14: Capture the numeric ID before the virtual editor name lookup.
         struct FormID { unsigned value; };
         const FormID formID = { object[slot].Parent.pObject->GetFormID() };
-        BSsprintf_char_u_int64_char(torchName, sizeof(torchName), string_69,
+        BSsprintf_char_uint64(torchName, sizeof(torchName), str_Torch_s_08X,
                       object[slot].Parent.pObject->GetFormEditorID(), formID.value);
         NiAVObject *partClone = object[slot].spPartClone;
         partClone->SetName(BSFixedString(torchName));

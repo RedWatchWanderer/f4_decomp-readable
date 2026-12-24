@@ -1,7 +1,11 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysBoxEmitter in the original source (src: PDB 1.10.155).
+#define NIPOINT3A_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stddef.h>
 #include "NiPoint3.h"
+#include "NiTransform.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
@@ -72,7 +76,7 @@ inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
-void NiPoint3_LoadBinary_NiStream(NiPoint3* point, NiStream* stream);
+void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysBoxEmitter
 {
 	char pad00[0x78];
@@ -188,7 +192,7 @@ void SaveBinary(NiPSysBoxEmitterStreamView* object, PairStream& stream)
 }   // namespace ns_NiPSysBoxEmitter_SaveBinary
 
 // @f4 0x141c6cd10
-namespace ns_NiPSysBoxEmitter_ctor_NiPSysBoxEmitter {
+namespace ns_NiPSysBoxEmitter_ctor_char {
 class NiAVObject;
 
 class NiColorA
@@ -253,7 +257,7 @@ NiPSysBoxEmitter::NiPSysBoxEmitter(char const* pcName, NiAVObject* pkEmitterObj,
       m_fEmitterDepth(fEmitterDepth)
 {
 }
-}   // namespace ns_NiPSysBoxEmitter_ctor_NiPSysBoxEmitter
+}   // namespace ns_NiPSysBoxEmitter_ctor_char
 
 // @f4 0x141c6ce20
 namespace ns_NiPSysBoxEmitter_ProcessClone {
@@ -267,7 +271,7 @@ void NiPSysBoxEmitter_ProcessClone(void)
 }   // namespace ns_NiPSysBoxEmitter_ProcessClone
 
 // @f4 0x141c6ce30
-namespace ns_NiPSysBoxEmitter_ctor_void {
+namespace ns_NiPSysBoxEmitter_ctor {
 struct Object
 {
 	void** pVtable;
@@ -276,17 +280,91 @@ struct Object
 	unsigned int u80;
 };
 extern void* NiPSysBoxEmitter_vftable[];
-void NiPSysVolumeEmitter_ctor_void(Object* apThis);
+void NiPSysVolumeEmitter_ctor(Object* apThis);
 
 Object* NiPSysBoxEmitter_ctor(Object* apThis)
 {
-	NiPSysVolumeEmitter_ctor_void(apThis);
+	NiPSysVolumeEmitter_ctor(apThis);
 	apThis->pVtable = NiPSysBoxEmitter_vftable;
 	apThis->u78 = 0;
 	apThis->u80 = 0;
 	return apThis;
 }
-}   // namespace ns_NiPSysBoxEmitter_ctor_void
+}   // namespace ns_NiPSysBoxEmitter_ctor
+
+// @f4 0x141c6ce70
+#pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_NiPSysBoxEmitter_ComputeVolumeInitialPositionAndVelocity {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3A_SPECIAL_MEMBERS
+
+namespace BSRandom {
+float Float0To1();
+}
+
+class NiPSysVolumeEmitter {
+protected:
+  virtual ~NiPSysVolumeEmitter();
+  unsigned char emitterData[112];
+};
+
+class NiPSysBoxEmitter : public NiPSysVolumeEmitter {
+protected:
+  virtual void ComputeVolumeInitialPositionAndVelocity(NiTransform &kEmitterToPSys, NiPoint3 &kPosition,
+                                                       NiPoint3 &kVelocity);
+  float m_fEmitterWidth, m_fEmitterHeight, m_fEmitterDepth;
+};
+
+// src: PC_PDB_2019 0x141c6ce70
+void NiPSysBoxEmitter::ComputeVolumeInitialPositionAndVelocity(NiTransform &kEmitterToPSys, NiPoint3 &kPosition,
+                                                               NiPoint3 &kVelocity) {
+  const float depth = BSRandom::Float0To1();
+  const float height = BSRandom::Float0To1();
+  const float width = BSRandom::Float0To1();
+  const float y = m_fEmitterHeight * (height - 0.5f);
+  const float x = m_fEmitterWidth * (width - 0.5f);
+  const float z = m_fEmitterDepth * (depth - 0.5f);
+  kPosition.y = y;
+  kPosition.x = x;
+  kPosition.z = z;
+  __declspec(align(16)) NiPoint3A translation(kEmitterToPSys.m_Translate);
+  const NiPoint3 position(kPosition);
+  const float rotatedX = position.x * kEmitterToPSys.m_Rotate.m_pEntry[0].v.x +
+                         position.y * kEmitterToPSys.m_Rotate.m_pEntry[1].v.x +
+                         position.z * kEmitterToPSys.m_Rotate.m_pEntry[2].v.x;
+  const float rotatedY = position.x * kEmitterToPSys.m_Rotate.m_pEntry[0].v.y +
+                         position.y * kEmitterToPSys.m_Rotate.m_pEntry[1].v.y +
+                         position.z * kEmitterToPSys.m_Rotate.m_pEntry[2].v.y;
+  const float rotatedZ = position.x * kEmitterToPSys.m_Rotate.m_pEntry[0].v.z +
+                         position.y * kEmitterToPSys.m_Rotate.m_pEntry[1].v.z +
+                         position.z * kEmitterToPSys.m_Rotate.m_pEntry[2].v.z;
+  __declspec(align(16)) NiPoint3A rotated;
+  rotated.x = rotatedX;
+  rotated.y = rotatedY;
+  rotated.z = rotatedZ;
+  const __m128 scaled = _mm_mul_ps(_mm_set1_ps(kEmitterToPSys.m_fScale), _mm_load_ps(&rotated.x));
+  translation += scaled;
+  kPosition = translation;
+  const NiPoint3 &velocity = kVelocity;
+  NiPoint3 result;
+  result.x = velocity.x * kEmitterToPSys.m_Rotate.m_pEntry[0].v.x +
+             velocity.y * kEmitterToPSys.m_Rotate.m_pEntry[1].v.x +
+             velocity.z * kEmitterToPSys.m_Rotate.m_pEntry[2].v.x;
+  result.y = velocity.y * kEmitterToPSys.m_Rotate.m_pEntry[1].v.y;
+  result.y += velocity.x * kEmitterToPSys.m_Rotate.m_pEntry[0].v.y;
+  result.y += velocity.z * kEmitterToPSys.m_Rotate.m_pEntry[2].v.y;
+  result.z = velocity.x * kEmitterToPSys.m_Rotate.m_pEntry[0].v.z +
+             velocity.y * kEmitterToPSys.m_Rotate.m_pEntry[1].v.z +
+             velocity.z * kEmitterToPSys.m_Rotate.m_pEntry[2].v.z;
+  kVelocity = result;
+}
+}   // namespace ns_NiPSysBoxEmitter_ComputeVolumeInitialPositionAndVelocity
+#pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x141c6d040
 namespace ns_CreateNS_NiPSysBoxEmitter_Create {

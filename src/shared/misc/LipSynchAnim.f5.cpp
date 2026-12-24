@@ -10,7 +10,7 @@ struct SettingMgr {
 };
 
 extern "C" {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern SettingMgr* SettingT_INISettingCollection_pCollection;
 extern uint8_t fDialogueHeadRollExaggeration;
 void SettingT_INISettingCollection_InitCollection();
@@ -21,11 +21,11 @@ int atexit_atonexit(void (*fn)());
 // Initializes and registers an INI setting under TLS context 0x63.
 // src: reasoned name
 int init_fDialogueHeadRollExaggeration() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Register(&fDialogueHeadRollExaggeration);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     return atexit_atonexit(atexit_fDialogueHeadRollExaggeration);
 }
 }   // namespace ns_init_fDialogueHeadRollExaggeration

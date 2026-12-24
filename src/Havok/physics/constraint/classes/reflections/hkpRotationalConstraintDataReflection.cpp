@@ -207,8 +207,8 @@ extern void (*hkpRotationalConstraintDataTypeInfo_m_finishLoadedObjectFunction)(
 extern void (*hkpRotationalConstraintDataTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkpRotationalConstraintDataTypeInfo_m_vtable;
 extern unsigned __int64 hkpRotationalConstraintDataTypeInfo_m_size;
-extern char string_2184[];
-extern char string_2185[];
+extern char str_hkpRotationalConstraintData[];
+extern char str_hkpRotationalConstraintData_2[];
 void* getVtablehkpRotationalConstraintData();
 void finishLoadedObjecthkpRotationalConstraintData();
 void cleanupLoadedObjecthkpRotationalConstraintData();
@@ -216,8 +216,8 @@ void cleanupLoadedObjecthkpRotationalConstraintData();
 void init_hkpRotationalConstraintDataTypeInfo()
 {
 	void* pResult = getVtablehkpRotationalConstraintData();
-	hkpRotationalConstraintDataTypeInfo = string_2184;
-	hkpRotationalConstraintDataTypeInfo_m_scopedName = string_2185;
+	hkpRotationalConstraintDataTypeInfo = str_hkpRotationalConstraintData;
+	hkpRotationalConstraintDataTypeInfo_m_scopedName = str_hkpRotationalConstraintData_2;
 	hkpRotationalConstraintDataTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkpRotationalConstraintData;
 	hkpRotationalConstraintDataTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkpRotationalConstraintData;
 	hkpRotationalConstraintDataTypeInfo_m_vtable = pResult;

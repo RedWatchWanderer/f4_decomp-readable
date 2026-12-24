@@ -36,7 +36,7 @@ struct ENCOUNTER_ZONE_GAME_DATA {
     uint16_t sZoneLevel;
 };
 
-extern const char string_168[];
+extern const char str_NoZoneZone[];
 class BGSEncounterZone : public TESForm {
 public:
     static void CreateNoZone();
@@ -55,7 +55,7 @@ class TESDataHandler {
 public:
     bool AddFormToDataHandler(TESForm*);
 };
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern BGSEncounterZone* BGSEncounterZone_pNoZone;
 
 // src: PC_PDB_2019 0x140373020
@@ -64,8 +64,8 @@ void BGSEncounterZone::CreateNoZone()
     if (!BGSEncounterZone_pNoZone) {
         BGSEncounterZone_pNoZone = new BGSEncounterZone;
         BGSEncounterZone_pNoZone->Methods()->SetFormID(BGSEncounterZone_pNoZone, 0x1e, true);
-        BGSEncounterZone_pNoZone->Methods()->SetFormEditorID(BGSEncounterZone_pNoZone, string_168);
-        BSTSingletonSDMBase_pinstanceS_17->AddFormToDataHandler(BGSEncounterZone_pNoZone);
+        BGSEncounterZone_pNoZone->Methods()->SetFormEditorID(BGSEncounterZone_pNoZone, str_NoZoneZone);
+        BSTSingletonSDMBase_pinstanceS_TESDataHandler->AddFormToDataHandler(BGSEncounterZone_pNoZone);
     }
 }
 }   // namespace ns_BGSEncounterZone_CreateNoZone
@@ -105,7 +105,7 @@ struct SavedRecord
 
 struct RecordOwner
 {
-    bool TESFile_GetChunkData_void_u_int(void* a_data, uint32_t a_size);
+    bool TESFile_GetChunkData_uint(void* a_data, uint32_t a_size);
 
     uint64_t unk000;
     uint64_t unk008;
@@ -204,7 +204,7 @@ bool TESFile_GetChunkDataStructStream_ENCOUNTER_ZONE_DATA(RecordOwner* a_owner, 
     ScrapBuffer buffer(a_owner->dataSize);
     buffer.cursor = static_cast<const uint8_t*>(buffer.data);
     buffer.version = a_owner->version;
-    const bool result = a_owner->TESFile_GetChunkData_void_u_int(buffer.data, buffer.size);
+    const bool result = a_owner->TESFile_GetChunkData_uint(buffer.data, buffer.size);
     if (result) {
         uint32_t first = 0;
         uint32_t second = 0;
@@ -226,21 +226,21 @@ namespace ns_ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_ctor {
 class BGSEncounterZone;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_1403735d0 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_1403735d0(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_1403735d0();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_1403735d0* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_1403735d0 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_1403735d0(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 

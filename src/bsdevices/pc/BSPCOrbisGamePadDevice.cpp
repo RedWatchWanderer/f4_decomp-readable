@@ -12,6 +12,7 @@
 #include <stdlib.h>
 #include <wchar.h>
 #include <stddef.h>
+#include <windows.h>
 
 // @f4 0x141b33130
 namespace ns_scePadReadState {
@@ -494,19 +495,19 @@ void scePadTerminate()
 
 // @f4 0x141b33830
 namespace ns_BSPCOrbisGamepadDevice_Initialize {
-extern "C" void NiMemStream_ctor_void_u_int64(void* self, void* src, uint32_t size);
+extern "C" void NiMemStream_ctor_uint64(void* self, void* src, uint32_t size);
 extern "C" void BSInputDevice_LoadButtonInfoFromStream_NiBinaryStream(void* self, void* src);
 extern "C" void ControlMap_SwitchGamepadBindings(void* self, uint32_t flag);
 extern "C" void NiMemStream_dtor(void* self);
 extern "C" char OrbisGamepadString;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_84;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
 extern "C" void BSPCOrbisGamepadDevice_Initialize(void* self)
 {
     uint8_t buf[0x40];
-    NiMemStream_ctor_void_u_int64(buf, &OrbisGamepadString, 0x10F);
+    NiMemStream_ctor_uint64(buf, &OrbisGamepadString, 0x10F);
     BSInputDevice_LoadButtonInfoFromStream_NiBinaryStream(self, buf);
-    ControlMap_SwitchGamepadBindings(BSTSingletonSDMBase_pinstanceS_84, 1);
+    ControlMap_SwitchGamepadBindings(BSTSingletonSDMBase_pinstanceS_ControlMap, 1);
     NiMemStream_dtor(buf);
 }
 }   // namespace ns_BSPCOrbisGamepadDevice_Initialize
@@ -778,7 +779,7 @@ extern "C" int libpadRumbleStartDualShockEffect2(int aHandle, unsigned char aLar
 
 // @f4 0x141b34340
 namespace ns_libpadSetLightBar2 {
-struct Command_141b34340
+struct LocalCommand
 {
     uint8_t type;
     uint8_t flags;
@@ -798,7 +799,7 @@ struct Command_141b34340
 
 struct Device
 {
-    typedef Command_141b34340 Command;
+    typedef LocalCommand Command;
 
     Command* AcquireCommand(bool& isNew)
     {
@@ -1966,7 +1967,7 @@ struct Device
 };
 
 Device* getDeviceByHandle(void* owner, uint32_t index);
-uint32_t libpadSendOutputReportAsync(uint32_t handle, Command_141b34340* command, uint32_t size, void* callback);
+uint32_t libpadSendOutputReportAsync(uint32_t handle, LocalCommand* command, uint32_t size, void* callback);
 void libpadSetLightBar2_helper();
 
 uint32_t libpadSetLightBar2(void* owner, const uint8_t* color)
@@ -1977,17 +1978,17 @@ uint32_t libpadSetLightBar2(void* owner, const uint8_t* color)
         return 0x8001002D;
     if (device->active) {
         bool isNew;
-        Command_141b34340* command = device->AcquireCommand(isNew);
+        LocalCommand* command = device->AcquireCommand(isNew);
         if (!command)
             return 0x80010004;
         if (isNew) {
-            memset(command, 0, sizeof(Command_141b34340));
+            memset(command, 0, sizeof(LocalCommand));
             command->type = 5;
             command->flags = 2;
             command->red = color[0];
             command->green = color[1];
             command->blue = color[2];
-            result = libpadSendOutputReportAsync(device->handle, command, sizeof(Command_141b34340), (void*)libpadSetLightBar2_helper);
+            result = libpadSendOutputReportAsync(device->handle, command, sizeof(LocalCommand), (void*)libpadSetLightBar2_helper);
         } else {
             command->flags |= 2;
             command->type = 5;
@@ -2809,7 +2810,7 @@ int GetPlayerLightBarColor(int kind, unsigned char* r, unsigned char* g, unsigne
 
 // @f4 0x141b35540
 namespace ns_isClone {
-extern "C" uint8_t isClone_u_short_u_short(uint16_t a, uint16_t b)
+extern "C" uint8_t isClone(uint16_t a, uint16_t b)
 {
     uint16_t v = 0x54c;
     uint8_t result = 0;
@@ -2848,7 +2849,7 @@ bool libpadIsDeviceIdOpen(int32_t id)
 
 // @f4 0x141b355a0
 namespace ns_isJedi {
-bool isJedi_u_short_u_short_int(uint16_t a, uint16_t b, int32_t c)
+bool isJedi(uint16_t a, uint16_t b, int32_t c)
 {
     bool result = false;
     if (0x54c == a)
@@ -2891,7 +2892,7 @@ bool isJediPlus(unsigned short marker1, unsigned short marker2, unsigned short t
 
 // @f4 0x141b35640
 namespace ns_scale {
-int32_t scale_int_int_int_int_int(int32_t value, int32_t lowerBound, int32_t upperBound, int32_t startValue, int32_t endValue)
+int32_t scale_int(int32_t value, int32_t lowerBound, int32_t upperBound, int32_t startValue, int32_t endValue)
 {
     int32_t span = upperBound;
     int32_t one = 1;
@@ -3105,7 +3106,7 @@ unsigned int getCrc32OnBtHid(uint8_t seed, const uint8_t* data, int size)
 namespace ns_hasCrcErrorOnBtHid {
 extern uint32_t myCrc32_data[256];
 
-bool hasCrcErrorOnBtHid_2(uint8_t seed, const uint8_t* data, int size)
+bool hasCrcErrorOnBtHid(uint8_t seed, const uint8_t* data, int size)
 {
     const uint32_t* table = myCrc32_data;
     uint32_t expected = *(const uint32_t*)(data + size - 4);
@@ -3326,7 +3327,7 @@ bool std_operator_wchar_t_std_char_traits_wchar_t_myallocator_wchar_t(const Valu
 }   // namespace ns_std_operator_wchar_t_std_char_traits_wchar_t_myallocator_wchar_t
 
 // @f4 0x141b36080
-namespace ns_std_Tree_Buynode_if_nil {
+namespace ns_std_Tree_Buynode_if_nil_wchar_t {
 // Nothing in the executable names this function, the helper it reaches, or the values that pass through
 // them, so all three keep the placeholder names built from their addresses.  The helper is declared and not
 // defined: this file is the routine that calls it, not the routine that does the work.
@@ -3340,7 +3341,7 @@ struct Reference
     void *value;
 };
 
-void std_Tree_buy_Buynode_basic_string_wchar_t_char_traits_wchar_t_myallocator_wchar_t(void *subject, Reference reference);
+void std_Tree_buy_Buynode_wchar_t(void *subject, Reference reference);
 
 // Hands one reference to the helper and keeps nothing for itself: whatever the helper produces is not looked
 // at on the way out, so there is no answer to give and the call is the whole of the work.
@@ -3353,14 +3354,14 @@ void std_Tree_buy_Buynode_basic_string_wchar_t_char_traits_wchar_t_myallocator_w
 // Passing the reference on as the small structure it is, rather than as a number of the same width, is what
 // makes this an ordinary call with a frame of its own: the value stays in its register either way, but a
 // structure handed over by value is why the call is a call rather than a jump into the helper.
-void std_Tree_Buynode_if_nil(void *subject, void *unused, Reference reference)
+void std_Tree_Buynode_if_nil_wchar_t(void *subject, void *unused, Reference reference)
 {
-    std_Tree_buy_Buynode_basic_string_wchar_t_char_traits_wchar_t_myallocator_wchar_t(subject, reference);
+    std_Tree_buy_Buynode_wchar_t(subject, reference);
 }
-}   // namespace ns_std_Tree_Buynode_if_nil
+}   // namespace ns_std_Tree_Buynode_if_nil_wchar_t
 
 // @f4 0x141b360d0
-namespace ns_std_Alloc_destroy_Fn {
+namespace ns_std_Alloc_destroy_Fn_myallocator {
 extern "C" void* std_Alloc_destroy_Fn_data;
 extern "C" void* imp_free;
 
@@ -3373,7 +3374,7 @@ struct String {
     uint64_t capacity;
 };
 
-extern "C" void std_Alloc_destroy_Fn(String* self, void* unused, String* r8)
+extern "C" void std_Alloc_destroy_Fn_myallocator(String* self, void* unused, String* r8)
 {
     uint64_t* obj = reinterpret_cast<uint64_t*>(r8);
     if (obj[3] >= 8) {
@@ -3389,10 +3390,10 @@ extern "C" void std_Alloc_destroy_Fn(String* self, void* unused, String* r8)
     obj[2] = 0;
     *reinterpret_cast<uint16_t*>(obj) = 0;
 }
-}   // namespace ns_std_Alloc_destroy_Fn
+}   // namespace ns_std_Alloc_destroy_Fn_myallocator
 
 // @f4 0x141b36110
-namespace ns_std_Alloc_construct_Fn {
+namespace ns_std_Alloc_construct_Fn_myallocator {
 struct WStr;
 void std_basic_string_Assign_rv(WStr* self, const WStr* src);
 struct WStr
@@ -3408,25 +3409,25 @@ struct WStr
         std_basic_string_Assign_rv(this, &r);
     }
 };
-void std_Alloc_construct_Fn(void* unused0, void* unused1, WStr* pDest, const WStr* pSrc)
+void std_Alloc_construct_Fn_myallocator(void* unused0, void* unused1, WStr* pDest, const WStr* pSrc)
 {
     new (pDest) WStr(*pSrc);
 }
-}   // namespace ns_std_Alloc_construct_Fn
+}   // namespace ns_std_Alloc_construct_Fn_myallocator
 
 // @f4 0x141b36180
-namespace ns_std_Tree_Insert_at {
+namespace ns_std_Tree_Insert_at_wchar_t {
 // src: FNV red-black insertion reference. FO4 node flags18/19, 64-byte node maximum, external allocation and one-pointer iterator recovered from target.
 struct Value{void* field0;void* field8;void* field10;void* field18;};struct Node{Node* left;Node* parent;Node* right;unsigned char color,isnil;unsigned short field1a;unsigned field1c;Value value;};struct TreeIterator{Node* node;TreeIterator(Node* n,const void*):node(n){}TreeIterator(const TreeIterator& other):node(other.node){}};
-struct Tree{Node* head;size_t count;size_t max_size()const{return (size_t)-1/sizeof(Node);}Node*& _Root(){return head->parent;}Node*& _Lmost(){return head->left;}Node*& _Rmost(){return head->right;}static Node*& _Left(Node* n){return n->left;}static Node*& _Right(Node* n){return n->right;}static Node*& _Parent(Node* n){return n->parent;}static unsigned char& _Color(Node* n){return n->color;}Node* std_Tree_buy_Buynode_basic_string_wchar_t_char_traits_wchar_t_myallocator_wchar_t(const Value&);
+struct Tree{Node* head;size_t count;size_t max_size()const{return (size_t)-1/sizeof(Node);}Node*& _Root(){return head->parent;}Node*& _Lmost(){return head->left;}Node*& _Rmost(){return head->right;}static Node*& _Left(Node* n){return n->left;}static Node*& _Right(Node* n){return n->right;}static Node*& _Parent(Node* n){return n->parent;}static unsigned char& _Color(Node* n){return n->color;}Node* std_Tree_buy_Buynode_wchar_t(const Value&);
 void RotateLeft(Node* n){Node* p=n->right;n->right=p->left;if(!p->left->isnil)p->left->parent=n;p->parent=n->parent;if(n==head->parent)head->parent=p;else if(n==n->parent->left)n->parent->left=p;else n->parent->right=p;p->left=n;n->parent=p;}
 void RotateRight(Node* n){Node* p=n->left;n->left=p->right;if(!p->right->isnil)p->right->parent=n;p->parent=n->parent;if(n==head->parent)head->parent=p;else if(n==n->parent->right)n->parent->right=p;else n->parent->left=p;p->right=n;n->parent=p;}
-TreeIterator std_Tree_Insert_at(bool,Node*,const Value&);};
-TreeIterator Tree::std_Tree_Insert_at(bool addLeft, Node* parent, const Value& value)
+TreeIterator std_Tree_Insert_at_Tset_traits(bool,Node*,const Value&);};
+TreeIterator Tree::std_Tree_Insert_at_Tset_traits(bool addLeft, Node* parent, const Value& value)
 {
     if (max_size() - 1 <= count)
         std::_Xlength_error("map/set<T> too long");
-    Node* added = std_Tree_buy_Buynode_basic_string_wchar_t_char_traits_wchar_t_myallocator_wchar_t(value);
+    Node* added = std_Tree_buy_Buynode_wchar_t(value);
     ++count;added->parent=parent;
     if (parent == head)
     {
@@ -3496,10 +3497,10 @@ TreeIterator Tree::std_Tree_Insert_at(bool addLeft, Node* parent, const Value& v
     _Color(_Root()) = 1;
     return TreeIterator(added, this);
 }
-}   // namespace ns_std_Tree_Insert_at
+}   // namespace ns_std_Tree_Insert_at_wchar_t
 
 // @f4 0x141b36450
-namespace ns_std_Tree_Insert_nohint {
+namespace ns_std_Tree_Insert_nohint_wchar_t {
 // src: the shared symbol map (std::basic_string<wchar_t, std::char_traits<wchar_t>, myallocator<wchar_t> >)
 template <class T>
 class myallocator : public std::allocator<T>
@@ -3584,7 +3585,7 @@ public:
     InsertResult InsertNoHint(bool abLeftish, const WString& arValue, NoNode aNewNode);
 
     // Links a new node holding the value next to the found place.
-    iterator std_Tree_Insert_at(bool abAddLeft, Node* apWhere, const WString& arValue, NoNode aNewNode);
+    iterator std_Tree_Insert_at_Tset_traits(bool abAddLeft, Node* apWhere, const WString& arValue, NoNode aNewNode);
 
     Node* pHead;          // 0x00
     std::size_t uiSize;   // 0x08
@@ -3616,12 +3617,12 @@ WStringSet::InsertResult WStringSet::InsertNoHint(bool abLeftish, const WString&
         if (bAddLeft)
         {
             if (kWhere == begin())
-                return InsertResult(std_Tree_Insert_at(true, pWhere, arValue, aNewNode), true);
+                return InsertResult(std_Tree_Insert_at_Tset_traits(true, pWhere, arValue, aNewNode), true);
             --kWhere;
         }
 
         if (kLess(kWhere.pNode->kValue, arValue))
-            return InsertResult(std_Tree_Insert_at(bAddLeft, pWhere, arValue, aNewNode), true);
+            return InsertResult(std_Tree_Insert_at_Tset_traits(bAddLeft, pWhere, arValue, aNewNode), true);
         return InsertResult(kWhere, false);
     }
     catch (...)
@@ -3630,10 +3631,10 @@ WStringSet::InsertResult WStringSet::InsertNoHint(bool abLeftish, const WString&
         throw;
     }
 }
-}   // namespace ns_std_Tree_Insert_nohint
+}   // namespace ns_std_Tree_Insert_nohint_wchar_t
 
 // @f4 0x141b36770
-namespace ns_std_Wrap_alloc_construct {
+namespace ns_std_Wrap_alloc_construct_myallocator {
 struct WStr
 {
     wchar_t buf[8];
@@ -3649,15 +3650,15 @@ WStr::WStr(WStr&& o)
     buf[0] = 0;
     std_basic_string_Assign_rv(this, &o);
 }
-struct Alloc { void std_Wrap_alloc_construct(WStr* p, WStr&& v); };
-void Alloc::std_Wrap_alloc_construct(WStr* p, WStr&& v)
+struct Alloc { void std_Wrap_alloc_construct_myallocator(WStr* p, WStr&& v); };
+void Alloc::std_Wrap_alloc_construct_myallocator(WStr* p, WStr&& v)
 {
     ::new ((void*)p) WStr((WStr&&)v);
 }
-}   // namespace ns_std_Wrap_alloc_construct
+}   // namespace ns_std_Wrap_alloc_construct_myallocator
 
 // @f4 0x141b367f0
-namespace ns_std_allocator_traits_construct {
+namespace ns_std_allocator_traits_construct_myallocator {
 struct WorkItem
 {
     uint16_t unk00;
@@ -3680,14 +3681,14 @@ inline WorkItem::WorkItem(void* context)
     std_basic_string_Assign_rv(this, context);
 }
 
-void std_allocator_traits_construct(void* owner, WorkItem* item, void* context)
+void std_allocator_traits_construct_myallocator(void* owner, WorkItem* item, void* context)
 {
     ::new (item) WorkItem(context);
 }
-}   // namespace ns_std_allocator_traits_construct
+}   // namespace ns_std_allocator_traits_construct_myallocator
 
 // @f4 0x141b368a0
-namespace ns_std_Wrap_alloc_destroy_basic_string_wchar_t_char_traits_wchar_t_myallocator_wchar_t {
+namespace ns_std_Wrap_alloc_destroy_myallocator {
 // Optional replacement for free used by the wide-string allocator.
 extern void (*std_Alloc_destroy_Fn_data)(void* memory);
 
@@ -3706,11 +3707,11 @@ struct WideStringData
 // Allocator side of the wide string.
 struct WideStringAllocator
 {
-    void std_Wrap_alloc_destroy_basic_string_wchar_t_char_traits_wchar_t_myallocator_wchar_t(WideStringData* string);
+    void std_Wrap_alloc_destroy_myallocator(WideStringData* string);
 };
 
 // Frees the string's heap buffer (if any) and resets it to an empty inline string.
-void WideStringAllocator::std_Wrap_alloc_destroy_basic_string_wchar_t_char_traits_wchar_t_myallocator_wchar_t(WideStringData* string)
+void WideStringAllocator::std_Wrap_alloc_destroy_myallocator(WideStringData* string)
 {
     if (string->capacity >= 8)
     {
@@ -3723,10 +3724,10 @@ void WideStringAllocator::std_Wrap_alloc_destroy_basic_string_wchar_t_char_trait
     string->size = 0;
     string->buffer[0] = 0;
 }
-}   // namespace ns_std_Wrap_alloc_destroy_basic_string_wchar_t_char_traits_wchar_t_myallocator_wchar_t
+}   // namespace ns_std_Wrap_alloc_destroy_myallocator
 
 // @f4 0x141b368e0
-namespace ns_std_allocator_destroy_basic_string_wchar_t_char_traits_wchar_t_myallocator_wchar_t {
+namespace ns_std_allocator_destroy_wchar_t {
 extern "C" void* std_Alloc_destroy_Fn_data;
 extern "C" void* imp_free;
 
@@ -3737,7 +3738,7 @@ struct Cls {
     uint64_t unk18;
 };
 
-extern "C" void std_allocator_destroy_basic_string_wchar_t_char_traits_wchar_t_myallocator_wchar_t(void* a, Cls* self)
+extern "C" void std_allocator_destroy_wchar_t(void* a, Cls* self)
 {
     if (self->unk18 >= 8) {
         void* p = reinterpret_cast<void*>(self->unk00);
@@ -3752,10 +3753,10 @@ extern "C" void std_allocator_destroy_basic_string_wchar_t_char_traits_wchar_t_m
     self->unk10 = 0;
     *reinterpret_cast<uint16_t*>(self) = 0;
 }
-}   // namespace ns_std_allocator_destroy_basic_string_wchar_t_char_traits_wchar_t_myallocator_wchar_t
+}   // namespace ns_std_allocator_destroy_wchar_t
 
 // @f4 0x141b36920
-namespace ns_std_allocator_traits_destroy {
+namespace ns_std_allocator_traits_destroy_myallocator {
 extern void (*std_Alloc_destroy_Fn_data)(void*);
 
 struct WString
@@ -3769,7 +3770,7 @@ struct WString
     uint64_t capacity;    // 0x18
 };
 
-void std_allocator_traits_destroy(void* unused, WString* s)
+void std_allocator_traits_destroy_myallocator(void* unused, WString* s)
 {
     if (s->capacity >= 8)
     {
@@ -3783,66 +3784,66 @@ void std_allocator_traits_destroy(void* unused, WString* s)
     s->size = 0;
     s->buf[0] = 0;
 }
-}   // namespace ns_std_allocator_traits_destroy
+}   // namespace ns_std_allocator_traits_destroy_myallocator
 
 // @f4 0x141b369d0
-namespace ns_std_Tree_ctor {
-void* std_Tree_alloc_Buyheadnode_void(void*);
+namespace ns_std_Tree_ctor_wchar_t {
+void* std_Tree_alloc_Buyheadnode_wchar_t(void*);
 
-void* std_Tree_ctor(void* apArg1)
+void* std_Tree_ctor_wchar_t(void* apArg1)
 {
     *(void**)((uint8_t*)apArg1 + 0) = nullptr;
     *(void**)((uint8_t*)apArg1 + 8) = nullptr;
-    void* result = std_Tree_alloc_Buyheadnode_void(apArg1);
+    void* result = std_Tree_alloc_Buyheadnode_wchar_t(apArg1);
     *(void**)apArg1 = result;
     return apArg1;
 }
-}   // namespace ns_std_Tree_ctor
+}   // namespace ns_std_Tree_ctor_wchar_t
 
 // @f4 0x141b36a00
-namespace ns_std_Tree_alloc_ctor {
-void* std_Tree_alloc_Buyheadnode_void(void*);
+namespace ns_std_Tree_alloc_ctor_wchar_t {
+void* std_Tree_alloc_Buyheadnode_wchar_t(void*);
 
-void* std_Tree_alloc_ctor(void* apArg1)
+void* std_Tree_alloc_ctor_wchar_t(void* apArg1)
 {
     *(void**)((uint8_t*)apArg1 + 0) = nullptr;
     *(void**)((uint8_t*)apArg1 + 8) = nullptr;
-    void* result = std_Tree_alloc_Buyheadnode_void(apArg1);
+    void* result = std_Tree_alloc_Buyheadnode_wchar_t(apArg1);
     *(void**)apArg1 = result;
     return apArg1;
 }
-}   // namespace ns_std_Tree_alloc_ctor
+}   // namespace ns_std_Tree_alloc_ctor_wchar_t
 
 // @f4 0x141b36a30
-namespace ns_std_Tree_buy_ctor {
-void* std_Tree_alloc_Buyheadnode_void(void*);
+namespace ns_std_Tree_buy_ctor_wchar_t {
+void* std_Tree_alloc_Buyheadnode_wchar_t(void*);
 
-void* std_Tree_buy_ctor(void* apArg1)
+void* std_Tree_buy_ctor_wchar_t(void* apArg1)
 {
     *(void**)((uint8_t*)apArg1 + 0) = nullptr;
     *(void**)((uint8_t*)apArg1 + 8) = nullptr;
-    void* result = std_Tree_alloc_Buyheadnode_void(apArg1);
+    void* result = std_Tree_alloc_Buyheadnode_wchar_t(apArg1);
     *(void**)apArg1 = result;
     return apArg1;
 }
-}   // namespace ns_std_Tree_buy_ctor
+}   // namespace ns_std_Tree_buy_ctor_wchar_t
 
 // @f4 0x141b36a60
-namespace ns_std_Tree_comp_ctor {
-void* std_Tree_alloc_Buyheadnode_void(void*);
+namespace ns_std_Tree_comp_ctor_wchar_t {
+void* std_Tree_alloc_Buyheadnode_wchar_t(void*);
 
-void* std_Tree_comp_ctor(void* apArg1)
+void* std_Tree_comp_ctor_wchar_t(void* apArg1)
 {
     *(void**)((uint8_t*)apArg1 + 0) = nullptr;
     *(void**)((uint8_t*)apArg1 + 8) = nullptr;
-    void* result = std_Tree_alloc_Buyheadnode_void(apArg1);
+    void* result = std_Tree_alloc_Buyheadnode_wchar_t(apArg1);
     *(void**)apArg1 = result;
     return apArg1;
 }
-}   // namespace ns_std_Tree_comp_ctor
+}   // namespace ns_std_Tree_comp_ctor_wchar_t
 
 // @f4 0x141b36b10
-namespace ns_std_basic_string_ctor_basic_string_wchar_t_char_traits_wchar_t_myallocator_wchar_t {
+namespace ns_std_basic_string_ctor_basic_string {
 struct Object
 {
 	volatile unsigned short u0;
@@ -3852,7 +3853,7 @@ struct Object
 };
 void std_basic_string_Assign_rv(Object* apThis);
 
-Object* std_basic_string_ctor_basic_string_wchar_t_char_traits_wchar_t_myallocator_wchar_t(Object* apThis)
+Object* std_basic_string_ctor_basic_string(Object* apThis)
 {
 	apThis->u18 = 7;
 	apThis->u10 = 0;
@@ -3860,11 +3861,11 @@ Object* std_basic_string_ctor_basic_string_wchar_t_char_traits_wchar_t_myallocat
 	std_basic_string_Assign_rv(apThis);
 	return apThis;
 }
-}   // namespace ns_std_basic_string_ctor_basic_string_wchar_t_char_traits_wchar_t_myallocator_wchar_t
+}   // namespace ns_std_basic_string_ctor_basic_string
 
 // @f4 0x141b36b40
-namespace ns_std_basic_string_ctor_wchar_t {
-extern "C" void std_basic_string_assign_wchar_t_u_int64(void* self, const uint16_t* str, uint64_t len);
+namespace ns_std_basic_string_ctor {
+extern "C" void std_basic_string_assign(void* self, const uint16_t* str, uint64_t len);
 
 struct Str {
     uint16_t unk00;
@@ -3874,7 +3875,7 @@ struct Str {
     uint64_t unk18;
 };
 
-extern "C" Str* std_basic_string_ctor_wchar_t(Str* self, const uint16_t* str)
+extern "C" Str* std_basic_string_ctor(Str* self, const uint16_t* str)
 {
     uint64_t len = 0;
     self->unk18 = 7;
@@ -3886,27 +3887,27 @@ extern "C" Str* std_basic_string_ctor_wchar_t(Str* self, const uint16_t* str)
             ++len;
         } while (str[len] != 0);
     }
-    std_basic_string_assign_wchar_t_u_int64(self, str, len);
+    std_basic_string_assign(self, str, len);
     return self;
 }
-}   // namespace ns_std_basic_string_ctor_wchar_t
+}   // namespace ns_std_basic_string_ctor
 
 // @f4 0x141b36bc0
-namespace ns_std_set_ctor_void {
-void* std_Tree_alloc_Buyheadnode_void(void*);
+namespace ns_std_set_ctor_wchar_t {
+void* std_Tree_alloc_Buyheadnode_wchar_t(void*);
 
-void* std_set_ctor_void(void* apArg1)
+void* std_set_ctor_wchar_t(void* apArg1)
 {
     *(void**)((uint8_t*)apArg1 + 0) = nullptr;
     *(void**)((uint8_t*)apArg1 + 8) = nullptr;
-    void* result = std_Tree_alloc_Buyheadnode_void(apArg1);
+    void* result = std_Tree_alloc_Buyheadnode_wchar_t(apArg1);
     *(void**)apArg1 = result;
     return apArg1;
 }
-}   // namespace ns_std_set_ctor_void
+}   // namespace ns_std_set_ctor_wchar_t
 
 // @f4 0x141b36bf0
-namespace ns_std_Tree_dtor_void {
+namespace ns_std_Tree_dtor_wchar_t {
 // The iterator the erase writes.  src: reasoned name
 struct Iterator
 {
@@ -3915,7 +3916,7 @@ struct Iterator
 };
 
 // Erases a range and writes the resulting iterator.  src: reasoned name
-extern "C" void* std_Tree_erase_2(void* aTree, Iterator&& aOut, void* aFirst, void* aLast);
+extern "C" void* std_Tree_erase_Tset_traits_basic_string_wchar_t(void* aTree, Iterator&& aOut, void* aFirst, void* aLast);
 
 // The engine's deallocator hook.  src: reasoned name
 extern "C" void (*std_Alloc_destroy_Fn_data)(void* aObj);
@@ -3931,9 +3932,9 @@ struct Self
 
 // Erases every node and frees the head.
 // src: reasoned name
-void std_Tree_dtor_void(Self* self)
+void std_Tree_dtor_wchar_t(Self* self)
 {
-    std_Tree_erase_2(self, Iterator(), *(void**)self->m_pHead, self->m_pHead);
+    std_Tree_erase_Tset_traits_basic_string_wchar_t(self, Iterator(), *(void**)self->m_pHead, self->m_pHead);
 
     void (*dealloc)(void*) = std_Alloc_destroy_Fn_data;
     if (dealloc)
@@ -3941,7 +3942,7 @@ void std_Tree_dtor_void(Self* self)
     else
         free(self->m_pHead);
 }
-}   // namespace ns_std_Tree_dtor_void
+}   // namespace ns_std_Tree_dtor_wchar_t
 
 // @f4 0x141b36c90
 namespace ns_std_basic_string_dtor {
@@ -3964,7 +3965,7 @@ void std_basic_string_dtor(void *object) {
 }   // namespace ns_std_basic_string_dtor
 
 // @f4 0x141b36cd0
-namespace ns_std_set_dtor_void {
+namespace ns_std_set_dtor_wchar_t {
 struct TreeNode
 {
     TreeNode* left;
@@ -3977,8 +3978,8 @@ struct Tree
     TreeNode* sentinel;
     size_t size;
 
-    void std_Tree_erase_2(TreeNode** next, TreeNode* first, TreeNode* last);
-    void std_set_dtor_void();
+    void std_Tree_erase_Tset_traits_basic_string_wchar_t(TreeNode** next, TreeNode* first, TreeNode* last);
+    void std_set_dtor_wchar_t();
 };
 
 extern void (*std_Alloc_destroy_Fn_data)(void* block);
@@ -3990,29 +3991,29 @@ inline void ReleaseTreeNode(TreeNode* node)
     return free(node);
 }
 
-void Tree::std_set_dtor_void()
+void Tree::std_set_dtor_wchar_t()
 {
     {
         TreeNode* next;
         TreeNode* last = sentinel;
-        std_Tree_erase_2(&next, last->left, last);
+        std_Tree_erase_Tset_traits_basic_string_wchar_t(&next, last->left, last);
     }
     return ReleaseTreeNode(sentinel);
 }
-}   // namespace ns_std_set_dtor_void
+}   // namespace ns_std_set_dtor_wchar_t
 
 // @f4 0x141b36e50
-namespace ns_std_Tree_const_iterator_operator_dec_void {
-void std_Tree_unchecked_const_iterator_operator_dec_void();
+namespace ns_std_Tree_const_iterator_operator_dec_wchar_t {
+void std_Tree_unchecked_const_iterator_operator_dec_wchar_t();
 
-void *std_Tree_const_iterator_operator_dec_void(void *object) {
-  std_Tree_unchecked_const_iterator_operator_dec_void();
+void *std_Tree_const_iterator_operator_dec_wchar_t(void *object) {
+  std_Tree_unchecked_const_iterator_operator_dec_wchar_t();
   return object;
 }
-}   // namespace ns_std_Tree_const_iterator_operator_dec_void
+}   // namespace ns_std_Tree_const_iterator_operator_dec_wchar_t
 
 // @f4 0x141b36e70
-namespace ns_std_Tree_unchecked_const_iterator_operator_dec_void {
+namespace ns_std_Tree_unchecked_const_iterator_operator_dec_wchar_t {
 // A red-black tree node of a std::map (VS2012 layout).
 struct TreeNode {
     TreeNode* left;
@@ -4047,21 +4048,21 @@ TreeIterator& TreeIterator::operator--()
     }
     return *this;
 }
-}   // namespace ns_std_Tree_unchecked_const_iterator_operator_dec_void
+}   // namespace ns_std_Tree_unchecked_const_iterator_operator_dec_wchar_t
 
 // @f4 0x141b36ef0
-namespace ns_std_less_operator_call {
+namespace ns_std_less_operator_call_wchar_t {
 int std_basic_string_compare(void* a, void* b);
 
 // src: reasoned; true when std_basic_string_compare on the last two arguments is negative (a less-than functor). Name unknown.
-bool std_less_operator_call(void* unused, void* a, void* b)
+bool std_less_operator_call_wchar_t(void* unused, void* a, void* b)
 {
     return std_basic_string_compare(a, b) < 0;
 }
-}   // namespace ns_std_less_operator_call
+}   // namespace ns_std_less_operator_call_wchar_t
 
 // @f4 0x141b36f10
-namespace ns_std_basic_string_scalar_deleting_dtor_u_int {
+namespace ns_std_basic_string_scalar_deleting_dtor_wchar_t {
 struct WideString
 {
     union
@@ -4072,11 +4073,11 @@ struct WideString
     size_t length;
     size_t capacity;
 
-    WideString* std_basic_string_scalar_deleting_dtor_u_int(uint32_t deletionFlags);
+    WideString* std_basic_string_scalar_deleting_dtor_wchar_t(uint32_t deletionFlags);
 };
 
 extern void (*std_Alloc_destroy_Fn_data)(void*);
-void operator_delete_void(void* storage);
+void operator_delete_BGSAIWorldLocation(void* storage);
 
 inline void ReleaseStringBuffer(void* buffer)
 {
@@ -4086,7 +4087,7 @@ inline void ReleaseStringBuffer(void* buffer)
         free(buffer);
 }
 
-WideString* WideString::std_basic_string_scalar_deleting_dtor_u_int(uint32_t deletionFlags)
+WideString* WideString::std_basic_string_scalar_deleting_dtor_wchar_t(uint32_t deletionFlags)
 {
     if (capacity >= 8)
         ReleaseStringBuffer(heap);
@@ -4094,13 +4095,13 @@ WideString* WideString::std_basic_string_scalar_deleting_dtor_u_int(uint32_t del
     length = 0;
     inlineText[0] = L'\0';
     if (deletionFlags & 1)
-        operator_delete_void(this);
+        operator_delete_BGSAIWorldLocation(this);
     return this;
 }
-}   // namespace ns_std_basic_string_scalar_deleting_dtor_u_int
+}   // namespace ns_std_basic_string_scalar_deleting_dtor_wchar_t
 
 // @f4 0x141b36fe0
-namespace ns_std_Tree_alloc_Buyheadnode_void {
+namespace ns_std_Tree_alloc_Buyheadnode_wchar_t {
 extern "C" __declspec(dllimport) void* __cdecl malloc(size_t size);
 extern "C" __declspec(dllimport) void __cdecl free(void* ptr);
 
@@ -4119,10 +4120,10 @@ struct TreeNode
 struct TreeAllocator
 {
     // std::_Tree_alloc::_Buyheadnode // src: PDB 1.10.155
-    TreeNode* std_Tree_alloc_Buyheadnode_void();
+    TreeNode* std_Tree_alloc_Buyheadnode_wchar_t();
 };
 
-TreeNode* TreeAllocator::std_Tree_alloc_Buyheadnode_void()
+TreeNode* TreeAllocator::std_Tree_alloc_Buyheadnode_wchar_t()
 {
     TreeNode* node;
     if (libpadDisconnect_data_3 != 0)
@@ -4152,10 +4153,10 @@ TreeNode* TreeAllocator::std_Tree_alloc_Buyheadnode_void()
     node->isNil = 1;
     return node;
 }
-}   // namespace ns_std_Tree_alloc_Buyheadnode_void
+}   // namespace ns_std_Tree_alloc_Buyheadnode_wchar_t
 
 // @f4 0x141b37040
-namespace ns_std_Tree_buy_Buynode0_void {
+namespace ns_std_Tree_buy_Buynode0_wchar_t {
 extern unsigned __int64 libpadDisconnect_data_3;
 extern unsigned __int64 std_Alloc_destroy_Fn_data;
 
@@ -4168,7 +4169,7 @@ struct TreeNode {
 
 // std::_Tree_buy<std::basic_string<wchar_t,std::char_traits<wchar_t>,myallocator<wchar_t>>,
 // myallocator<std::basic_string<wchar_t,std::char_traits<wchar_t>,myallocator<wchar_t>>>>::_Buynode0()  // src: PDB 1.10.155
-void* std_Tree_buy_Buynode0_void(void* a1)
+void* std_Tree_buy_Buynode0_basic_string(void* a1)
 {
     void* pnode = libpadDisconnect_data_3
         ? ((void* (*)(size_t))libpadDisconnect_data_3)(0x40)
@@ -4199,16 +4200,16 @@ void* std_Tree_buy_Buynode0_void(void* a1)
     }
     return pnode;
 }
-}   // namespace ns_std_Tree_buy_Buynode0_void
+}   // namespace ns_std_Tree_buy_Buynode0_wchar_t
 
 // @f4 0x141b37210
-namespace ns_std_Tree_Erase {
+namespace ns_std_Tree_Erase_wchar_t {
 typedef void (*Callback)(__int64);
 extern __int64 imp_free;
 extern __int64 std_Alloc_destroy_Fn_data;
-void std_Tree_Erase(__int64, __int64);
+void std_Tree_Erase_wchar_t(__int64, __int64);
 
-void std_Tree_Erase(__int64 value, __int64 obj)
+void std_Tree_Erase_wchar_t(__int64 value, __int64 obj)
 {
     __int64 ptr;
     __int64 ptr2;
@@ -4219,7 +4220,7 @@ void std_Tree_Erase(__int64 value, __int64 obj)
     ptr2 = obj;
     if (*(unsigned char*)((char*)obj + 0x19) == 0) {
         do {
-            std_Tree_Erase(value, *(__int64*)((char*)ptr2 + 0x10));
+            std_Tree_Erase_wchar_t(value, *(__int64*)((char*)ptr2 + 0x10));
             ptr2 = *(__int64*)ptr2;
             value2 = std_Alloc_destroy_Fn_data;
             if ((unsigned __int64)*(__int64*)((char*)ptr + 0x38) >= 8) {
@@ -4245,7 +4246,7 @@ void std_Tree_Erase(__int64 value, __int64 obj)
         } while (*(unsigned char*)((char*)ptr2 + 0x19) == 0);
     }
 }
-}   // namespace ns_std_Tree_Erase
+}   // namespace ns_std_Tree_Erase_wchar_t
 
 // @f4 0x141b37320
 namespace ns_std_basic_string_Grow {
@@ -4287,7 +4288,7 @@ bool WideString::std_basic_string_Grow(size_t newSize, bool trim)
 }   // namespace ns_std_basic_string_Grow
 
 // @f4 0x141b37450
-namespace ns_std_Tree_Lbound_basic_string_wchar_t_char_traits_wchar_t_myallocator_wchar_t {
+namespace ns_std_Tree_Lbound_wchar_t {
 struct WStringTreeNode {
     WStringTreeNode* left;
     WStringTreeNode* parent;
@@ -4301,10 +4302,10 @@ struct WStringTreeNode {
 struct WStringTree {
     WStringTreeNode* head;
 
-    WStringTreeNode* std_Tree_Lbound_basic_string_wchar_t_char_traits_wchar_t_myallocator_wchar_t(const std::wstring& keyVal) const;
+    WStringTreeNode* std_Tree_Lbound_wchar_t(const std::wstring& keyVal) const;
 };
 
-WStringTreeNode* WStringTree::std_Tree_Lbound_basic_string_wchar_t_char_traits_wchar_t_myallocator_wchar_t(const std::wstring& keyVal) const
+WStringTreeNode* WStringTree::std_Tree_Lbound_wchar_t(const std::wstring& keyVal) const
 {
     WStringTreeNode* pNode = head->parent;
     WStringTreeNode* where = head;
@@ -4320,10 +4321,10 @@ WStringTreeNode* WStringTree::std_Tree_Lbound_basic_string_wchar_t_char_traits_w
 
     return where;
 }
-}   // namespace ns_std_Tree_Lbound_basic_string_wchar_t_char_traits_wchar_t_myallocator_wchar_t
+}   // namespace ns_std_Tree_Lbound_wchar_t
 
 // @f4 0x141b37540
-namespace ns_std_Tree_Lrotate {
+namespace ns_std_Tree_Lrotate_wchar_t {
 struct TreeNode
 {
     TreeNode* left;
@@ -4338,7 +4339,7 @@ struct OrderedTree
     TreeNode* head;
 };
 
-void std_Tree_Lrotate(OrderedTree* tree, TreeNode* node)
+void std_Tree_Lrotate_wchar_t(OrderedTree* tree, TreeNode* node)
 {
     TreeNode* pivot = node->right;
     node->right = pivot->left;
@@ -4356,10 +4357,10 @@ void std_Tree_Lrotate(OrderedTree* tree, TreeNode* node)
     pivot->left = node;
     node->parent = pivot;
 }
-}   // namespace ns_std_Tree_Lrotate
+}   // namespace ns_std_Tree_Lrotate_wchar_t
 
 // @f4 0x141b375a0
-namespace ns_std_Tree_val_Max {
+namespace ns_std_Tree_val_Max_basic_string {
 // src: reasoned (std::_Tree node: left, parent, right, colour, isnil at +0x19)
 struct Node {
     Node* left;    // 00
@@ -4370,17 +4371,17 @@ struct Node {
 };
 
 // src: reasoned (std::_Tree::_Max); the rightmost node below the given one. Name unknown.
-Node* std_Tree_val_Max(Node* node)
+Node* std_Tree_val_Max_basic_string(Node* node)
 {
     while (!node->right->isnil) {
         node = node->right;
     }
     return node;
 }
-}   // namespace ns_std_Tree_val_Max
+}   // namespace ns_std_Tree_val_Max_basic_string
 
 // @f4 0x141b375d0
-namespace ns_std_Tree_val_Min {
+namespace ns_std_Tree_val_Min_basic_string {
 // src: reasoned (std::_Tree node: left, parent, right, colour, isnil at +0x19)
 struct Node {
     Node* left;    // 00
@@ -4391,22 +4392,22 @@ struct Node {
 };
 
 // src: reasoned (std::_Tree::_Min); the leftmost node below the given one. Name unknown.
-Node* std_Tree_val_Min(Node* node)
+Node* std_Tree_val_Min_basic_string(Node* node)
 {
     while (!node->left->isnil) {
         node = node->left;
     }
     return node;
 }
-}   // namespace ns_std_Tree_val_Min
+}   // namespace ns_std_Tree_val_Min_basic_string
 
 // @f4 0x141b375f0
-namespace ns_std_Tree_unchecked_const_iterator_Mynode_void {
-__int64 std_Tree_unchecked_const_iterator_Mynode_void(const __int64* value)
+namespace ns_std_Tree_unchecked_const_iterator_Mynode_basic_string {
+__int64 std_Tree_unchecked_const_iterator_Mynode_basic_string(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_std_Tree_unchecked_const_iterator_Mynode_void
+}   // namespace ns_std_Tree_unchecked_const_iterator_Mynode_basic_string
 
 // @f4 0x141b37600
 namespace ns_std_String_val_std_Simple_types_wchar_t_Myptr {
@@ -4447,7 +4448,7 @@ const wchar_t* std_String_val_std_Simple_types_wchar_t_Myptr_2(const WString* te
 }   // namespace ns_std_String_val_std_Simple_types_wchar_t_Myptr_2
 
 // @f4 0x141b37620
-namespace ns_std_Tree_val_Myval {
+namespace ns_std_Tree_val_Myval_basic_string {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -4456,38 +4457,38 @@ struct UnkObject {
     uint8_t unk20;
 };
 
-void* std_Tree_val_Myval(UnkObject* self) {
+void* std_Tree_val_Myval_basic_string(UnkObject* self) {
     return &self->unk20;
 }
-}   // namespace ns_std_Tree_val_Myval
+}   // namespace ns_std_Tree_val_Myval_basic_string
 
 // @f4 0x141b37630
-namespace ns_std_Tree_val_Parent {
+namespace ns_std_Tree_val_Parent_basic_string {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* std_Tree_val_Parent(UnkObject* self) {
+void* std_Tree_val_Parent_basic_string(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Tree_val_Parent
+}   // namespace ns_std_Tree_val_Parent_basic_string
 
 // @f4 0x141b37640
-namespace ns_std_Tree_val_Right {
+namespace ns_std_Tree_val_Right_basic_string {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
 };
 
-void* std_Tree_val_Right(UnkObject* self) {
+void* std_Tree_val_Right_basic_string(UnkObject* self) {
     return &self->unk10;
 }
-}   // namespace ns_std_Tree_val_Right
+}   // namespace ns_std_Tree_val_Right_basic_string
 
 // @f4 0x141b37650
-namespace ns_std_Tree_Rmost_void {
+namespace ns_std_Tree_Rmost_Tset_traits {
 struct Target
 {
     uint8_t unk00[0x10];
@@ -4496,20 +4497,20 @@ struct Target
 
 struct Object
 {
-    uint8_t* std_Tree_Rmost_void() const;
+    uint8_t* std_Tree_Rmost_Tset_traits() const;
 
     Target* target; // 0x00
 };
 
 // The address of the target's member at 0x10.
-uint8_t* Object::std_Tree_Rmost_void() const
+uint8_t* Object::std_Tree_Rmost_Tset_traits() const
 {
     return &target->member;
 }
-}   // namespace ns_std_Tree_Rmost_void
+}   // namespace ns_std_Tree_Rmost_Tset_traits
 
 // @f4 0x141b37660
-namespace ns_std_Tree_Root_void {
+namespace ns_std_Tree_Root_Tset_traits {
 struct Target
 {
     uint8_t unk00[0x8];
@@ -4518,20 +4519,20 @@ struct Target
 
 struct Object
 {
-    uint8_t* std_Tree_Root_void() const;
+    uint8_t* std_Tree_Root_Tset_traits() const;
 
     Target* target; // 0x00
 };
 
 // The address of the target's member at 0x8.
-uint8_t* Object::std_Tree_Root_void() const
+uint8_t* Object::std_Tree_Root_Tset_traits() const
 {
     return &target->member;
 }
-}   // namespace ns_std_Tree_Root_void
+}   // namespace ns_std_Tree_Root_Tset_traits
 
 // @f4 0x141b37670
-namespace ns_std_Tree_Rrotate {
+namespace ns_std_Tree_Rrotate_wchar_t {
 struct Node
 {
     Node* unknown000;
@@ -4546,7 +4547,7 @@ struct List
     Node* unknown000;
 };
 
-void std_Tree_Rrotate(List* list, Node* entry)
+void std_Tree_Rrotate_wchar_t(List* list, Node* entry)
 {
     Node* node = entry->unknown000;
     entry->unknown000 = node->unknown010;
@@ -4572,10 +4573,10 @@ void std_Tree_Rrotate(List* list, Node* entry)
     node->unknown010 = entry;
     entry->unknown008 = node;
 }
-}   // namespace ns_std_Tree_Rrotate
+}   // namespace ns_std_Tree_Rrotate_wchar_t
 
 // @f4 0x141b376d0
-namespace ns_std_Tree_Tidy_void {
+namespace ns_std_Tree_Tidy_wchar_t {
 // src: reasoned layout: a list whose head node starts with its first-node pointer
 struct Node {
     Node* next;  // 00
@@ -4585,15 +4586,15 @@ struct List {
     Node* head;  // 00
 };
 
-void std_Tree_erase_2(List* list, void** result, Node* first, Node* last);
+void std_Tree_erase_Tset_traits_basic_string_wchar_t(List* list, void** result, Node* first, Node* last);
 
-// src: reasoned; std_Tree_erase_2 over [head->next, head) into a discarded result (clear via erase(begin, end)). Name unknown.
-void std_Tree_Tidy_void(List* list)
+// src: reasoned; std_Tree_erase_Tset_traits_basic_string_wchar_t over [head->next, head) into a discarded result (clear via erase(begin, end)). Name unknown.
+void std_Tree_Tidy_wchar_t(List* list)
 {
     void* result;
-    std_Tree_erase_2(list, &result, list->head->next, list->head);
+    std_Tree_erase_Tset_traits_basic_string_wchar_t(list, &result, list->head->next, list->head);
 }
-}   // namespace ns_std_Tree_Tidy_void
+}   // namespace ns_std_Tree_Tidy_wchar_t
 
 // @f4 0x141b376f0
 namespace ns_std_basic_string_Tidy {
@@ -4675,8 +4676,8 @@ struct Entry
 extern Entry libpadDisconnect_data[];
 extern void* (*libpadDisconnect_data_3)(size_t);
 
-bool isClone_u_short_u_short(unsigned short, unsigned short); // isClone (src: PDB 1.10.155)
-bool isJedi_u_short_u_short_int(unsigned short, unsigned short, int); // isJedi (src: PDB 1.10.155)
+bool isClone(unsigned short, unsigned short); // isClone (src: PDB 1.10.155)
+bool isJedi(unsigned short, unsigned short, int); // isJedi (src: PDB 1.10.155)
 
 Entry* StartAddress_helper(const wchar_t* name, unsigned char mode)
 {
@@ -4688,11 +4689,11 @@ Entry* StartAddress_helper(const wchar_t* name, unsigned char mode)
         Entry& entry = libpadDisconnect_data[index];   // counting loop entry
         if (entry.buffer != 0)
         {
-            if (isClone_u_short_u_short(entry.field020, entry.field022))
+            if (isClone(entry.field020, entry.field022))
             {
                 ++cloneCount;
             }
-            else if (isJedi_u_short_u_short_int(entry.field020, entry.field022, entry.field024))
+            else if (isJedi(entry.field020, entry.field022, entry.field024))
             {
                 ++jediCount;
             }
@@ -4809,7 +4810,7 @@ extern "C" unsigned long long initPadLibrary_data_3;
 void libpadInitializeUtility();
 void libpadInitializeAllDevice();
 void StartAddress_2(void* arg);
-void ProcessPadWriteQueue_2(void* arg);
+void ProcessPadWriteQueue(void* arg);
 
 bool initPadLibrary()
 {
@@ -4828,7 +4829,7 @@ bool initPadLibrary()
         if (first == (unsigned long long)-1)
             return false;
 
-        unsigned long long second = _beginthread(ProcessPadWriteQueue_2, 0, 0);
+        unsigned long long second = _beginthread(ProcessPadWriteQueue, 0, 0);
         initPadLibrary_data_3 = second;
         if (second == (unsigned long long)-1)
             return false;
@@ -4911,3 +4912,230 @@ int libpadGetProductId(int deviceId, unsigned short* productId)
     }
 }
 }   // namespace ns_libpadGetProductId
+
+// @f4 0x141b384c0
+namespace ns_libpadSendOutputReportAsync {
+struct _RTL_CRITICAL_SECTION;
+typedef _RTL_CRITICAL_SECTION CRITICAL_SECTION;
+typedef void* HANDLE;
+
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* apSection);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* apSection);
+extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(HANDLE ahSemaphore, long aiReleaseCount, long* apPreviousCount);
+
+
+extern CRITICAL_SECTION libpadSendOutputReportAsync_data; // guards both lists
+extern HANDLE hObject_2;
+extern void* (*libpadDisconnect_data_3)(size_t size);
+extern void (*std_Alloc_destroy_Fn_data)(void* memory);
+
+// A message waiting for the worker thread; free nodes are recycled through a separate list.
+struct QueuedMessage
+{
+    uint32_t id;         // 00
+    void* data;          // 08
+    uint16_t length;     // 10
+    void* callback;      // 18
+    QueuedMessage* next; // 20
+};
+
+extern QueuedMessage* libpadSendOutputReportAsync_data_2; // pending messages, oldest first
+extern QueuedMessage* libpadSendOutputReportAsync_data_3; // free nodes
+
+// Copies the message into a new block and appends it to the pending list, then wakes the worker.
+uint32_t libpadSendOutputReportAsync(uint32_t id, const void* data, uint16_t length, void* callback)
+{
+    uint16_t storedLength = length;
+    uint32_t storedId = id;
+    size_t allocationSize = storedLength;
+    void* storedCallback = callback;
+    const void* storedData = data;
+
+    void* memory = libpadDisconnect_data_3 != 0 ? libpadDisconnect_data_3(allocationSize) : malloc(allocationSize);
+    if (memory == 0)
+        return 0x80010004;
+
+    memcpy(memory, storedData, allocationSize);
+
+    EnterCriticalSection(&libpadSendOutputReportAsync_data);
+    QueuedMessage* node = 0;
+    QueuedMessage* freeHead = libpadSendOutputReportAsync_data_3;
+    if (freeHead != 0) {
+        node = freeHead;
+        libpadSendOutputReportAsync_data_3 = freeHead->next;
+        freeHead->next = 0;
+    }
+    LeaveCriticalSection(&libpadSendOutputReportAsync_data);
+
+    if (node == 0) {
+        if (std_Alloc_destroy_Fn_data != 0)
+            std_Alloc_destroy_Fn_data(memory);
+        else
+            free(memory);
+        return 0x80010004;
+    }
+
+    node->id = storedId;
+    node->data = memory;
+    node->length = storedLength;
+    node->next = 0;
+    node->callback = storedCallback;
+
+    EnterCriticalSection(&libpadSendOutputReportAsync_data);
+    node->next = 0;
+    if (libpadSendOutputReportAsync_data_2 == 0) {
+        libpadSendOutputReportAsync_data_2 = node;
+    } else {
+        QueuedMessage* tail = libpadSendOutputReportAsync_data_2;
+        while (tail->next != 0)
+            tail = tail->next;
+        tail->next = node;
+    }
+    LeaveCriticalSection(&libpadSendOutputReportAsync_data);
+
+    ReleaseSemaphore(hObject_2, 1, 0);
+    return 0;
+}
+}   // namespace ns_libpadSendOutputReportAsync
+
+// @f4 0x141b38620
+namespace ns_termPadLibrary {
+// src: PDB 1.10.155 (_termPadLibrary)
+
+extern uint8_t initPadLibrary_data;
+extern uint8_t StartAddress_data;
+extern uint8_t StartAddress_data_2;
+extern uint8_t initPadLibrary_data_2;
+extern HANDLE hThread_2;
+extern HANDLE initPadLibrary_data_3;
+extern HANDLE libpadDisconnect_data_2[];
+extern HANDLE StartAddress_data_4[];
+extern HANDLE hObject_2;
+extern uint64_t std_Alloc_destroy_Fn_data;
+extern uint64_t libpadDisconnect_data_3;
+
+uint64_t libpadGetSystemTime();
+void libpadTerminateAllDevice();
+void libpadTerminateUtility();
+
+bool TerminatePadLibrary()
+{
+    if (initPadLibrary_data == 1)
+    {
+        libpadTerminateAllDevice();
+        StartAddress_data_2 = 0;
+        DWORD exitCode = 0x103;
+        if (hThread_2 != 0)
+        {
+            uint64_t start = libpadGetSystemTime();
+            uint64_t now;
+            do {
+                GetExitCodeThread(hThread_2, &exitCode);
+                Sleep(100);
+                now = libpadGetSystemTime();
+            } while (exitCode == 0x103 && now - start < 5000000);
+            if (exitCode == 0x103)
+                TerminateThread(hThread_2, 0);
+            hThread_2 = 0;
+        }
+        StartAddress_data = 0;
+
+        HANDLE* thread = libpadDisconnect_data_2;
+        HANDLE* end = StartAddress_data_4;
+        do
+        {
+            exitCode = 0x103;
+            if (*thread != 0)
+            {
+                uint64_t start = libpadGetSystemTime();
+                uint64_t now;
+                do {
+                    GetExitCodeThread(*thread, &exitCode);
+                    Sleep(100);
+                    now = libpadGetSystemTime();
+                } while (exitCode == 0x103 && now - start < 5000000);
+                if (exitCode == 0x103)
+                    TerminateThread(*thread, 0);
+                *thread = 0;
+            }
+            ++thread;
+        } while ((int64_t)thread < (int64_t)end);
+
+        initPadLibrary_data_2 = 0;
+        ReleaseSemaphore(hObject_2, 1, 0);
+
+        exitCode = 0x103;
+        if (initPadLibrary_data_3 != 0)
+        {
+            uint64_t start = libpadGetSystemTime();
+            uint64_t now;
+            do {
+                GetExitCodeThread(initPadLibrary_data_3, &exitCode);
+                Sleep(100);
+                now = libpadGetSystemTime();
+            } while (exitCode == 0x103 && now - start < 5000000);
+            if (exitCode == 0x103)
+                TerminateThread(initPadLibrary_data_3, 0);
+            initPadLibrary_data_3 = 0;
+        }
+        libpadTerminateUtility();
+        initPadLibrary_data = 0;
+    }
+    libpadDisconnect_data_3 = 0;
+    std_Alloc_destroy_Fn_data = 0;
+    return true;
+}
+}   // namespace ns_termPadLibrary
+
+// @f4 0x141b38a20
+namespace ns_std_basic_string_assign_wchar_t_myallocator {
+struct WString;
+extern WString* std_basic_string_assign_basic_string(WString* self, const WString* rhs, size_t off, size_t count);
+extern void std_basic_string_Copy(WString* self, size_t newCapacity, size_t oldSize);
+
+struct WString {
+    union {
+        wchar_t buf[8];
+        wchar_t* ptr;
+    } u;
+    size_t size;
+    size_t reserved;
+
+    wchar_t* data() { return reserved >= 8 ? u.ptr : u.buf; }
+    __forceinline void eos(size_t n)
+    {
+        size = n;
+        data()[n] = 0;
+    }
+    static __forceinline void copy(wchar_t* dest, const wchar_t* src, size_t n)
+    {
+        if (n)
+            memcpy(dest, src, n * sizeof(wchar_t));
+    }
+    __forceinline bool grow(size_t n)
+    {
+        if (n > 0x7ffffffffffffffeULL)
+            std::_Xlength_error("string too long");
+        if (reserved < n) {
+            std_basic_string_Copy(this, n, size);
+        } else if (n == 0) {
+            eos(0);
+        }
+        return 0 < n;
+    }
+    WString& assign(const wchar_t* str, size_t count);
+};
+
+// src: reasoned name (basic_string<wchar_t>::assign)
+WString& WString::assign(const wchar_t* str, size_t count)
+{
+    if (str && str >= data() && data() + size > str) {
+        return *std_basic_string_assign_basic_string(this, this, str - data(), count);
+    }
+    if (grow(count)) {
+        copy(data(), str, count);
+        eos(count);
+    }
+    return *this;
+}
+}   // namespace ns_std_basic_string_assign_wchar_t_myallocator

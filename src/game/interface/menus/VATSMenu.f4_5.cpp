@@ -108,11 +108,11 @@ extern NiPointer<PlayerCharacter> pPlayer_2;
 
 extern bool BSTArray_VATSMenuPrivate_TargetHeading_BSTArrayHeapAllocator_SetSize(void *self, unsigned aiNewSize);
 extern float MovementUtils_ComputeHeadingFromVector(const NiPoint3 &aVector);
-extern unsigned ArrayPartitionRecursive_VATSMenu_2(void *arArray, void *arFunctor, unsigned aiLowIndex,
+extern unsigned ArrayPartitionRecursive_VATSMenuPrivate(void *arArray, void *arFunctor, unsigned aiLowIndex,
                               unsigned aiHighIndex);
-extern void ArrayQuickSortRecursive_VATSMenu_2(void *arArray, void *arFunctor, unsigned aiLowIndex,
+extern void ArrayQuickSortRecursive_VATSMenuPrivate(void *arArray, void *arFunctor, unsigned aiLowIndex,
                           unsigned aiHighIndex);
-extern int lambda_60c89b6a_operator_call(void *functor, void *element);
+extern int VATSMenu_lambda_60c89b6a_operator_call(void *functor, void *element);
 // The partition and sort calls take the address of the same heading comparator.
 extern int VATSMenuPrivate_TargetHeadingComparator;
 extern const float real_40490fdb;
@@ -197,7 +197,7 @@ void VATSMenuPrivate::VatsMenuObj::CollectTargets() {
     VATSMenuPrivate::PotentialVATSTarget *end =
         !VATSMenuPrivate_PotentialTargets.size ? 0 : ArrayData(VATSMenuPrivate_PotentialTargets) + VATSMenuPrivate_PotentialTargets.size;
     while (it.current != end) {
-      if (lambda_60c89b6a_operator_call(&isREFRTargeted, it.current) != 1)
+      if (VATSMenu_lambda_60c89b6a_operator_call(&isREFRTargeted, it.current) != 1)
         break;
       ++it;
     }
@@ -236,11 +236,11 @@ void VATSMenuPrivate::VatsMenuObj::CollectTargets() {
   if (count > 1) {
     unsigned high = count - 1;
     if (high) {
-      unsigned pivot = ArrayPartitionRecursive_VATSMenu_2(&byHeading, &VATSMenuPrivate_TargetHeadingComparator, 0, high);
+      unsigned pivot = ArrayPartitionRecursive_VATSMenuPrivate(&byHeading, &VATSMenuPrivate_TargetHeadingComparator, 0, high);
       if (pivot)
-        ArrayQuickSortRecursive_VATSMenu_2(&byHeading, &VATSMenuPrivate_TargetHeadingComparator, 0, pivot - 1);
+        ArrayQuickSortRecursive_VATSMenuPrivate(&byHeading, &VATSMenuPrivate_TargetHeadingComparator, 0, pivot - 1);
       if (pivot < byHeading.size - 1)
-        ArrayQuickSortRecursive_VATSMenu_2(&byHeading, &VATSMenuPrivate_TargetHeadingComparator, pivot + 1, high);
+        ArrayQuickSortRecursive_VATSMenuPrivate(&byHeading, &VATSMenuPrivate_TargetHeadingComparator, pivot + 1, high);
     }
   }
 }

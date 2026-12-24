@@ -6,8 +6,8 @@
 namespace ns_BSScaleformTranslator_dtor {
 extern "C" void* BSScaleformTranslator_vftable;
 extern "C" void* Scaleform_GFx_State_vftable;
-extern "C" void* BSTScatterTableKernel_NoOpFunctor_BSFixedStringWCS_BSFixedStringWCS;
-extern "C" void BSTScatterTableBase_KillTable_void_BSFixedStringWCS_BSFixedStringWCS_bool(void* self, void* a, bool b);
+extern "C" void* BSTScatterTableKernel_NoOpFunctor_BSFixedStringWCS;
+extern "C" void BSTScatterTableBase_KillTable_BSFixedStringWCS(void* self, void* a, bool b);
 extern "C" void Scaleform_RefCountImplCore_dtor(void* self);
 
 struct BSScaleformTranslator {
@@ -18,7 +18,7 @@ struct BSScaleformTranslator {
 extern "C" void BSScaleformTranslator_dtor(BSScaleformTranslator* self)
 {
     self->vtable = &BSScaleformTranslator_vftable;
-    BSTScatterTableBase_KillTable_void_BSFixedStringWCS_BSFixedStringWCS_bool(reinterpret_cast<uint8_t*>(self) + 0x28, &BSTScatterTableKernel_NoOpFunctor_BSFixedStringWCS_BSFixedStringWCS, true);
+    BSTScatterTableBase_KillTable_BSFixedStringWCS(reinterpret_cast<uint8_t*>(self) + 0x28, &BSTScatterTableKernel_NoOpFunctor_BSFixedStringWCS, true);
     self->vtable = &Scaleform_GFx_State_vftable;
     Scaleform_RefCountImplCore_dtor(self);
 }
@@ -138,7 +138,7 @@ namespace ns_BSStreamParser_wchar_t_GetToken {
 
 // The parsers' thread-local delimiter bit table (the PDB's uiMatchTableG, src: PDB 1.10.155): one bit per character
 // value, at offset 0x1570 of the thread's TLS block. The shared map does not name it, so it is bound by its address.
-extern __declspec(thread) unsigned int uiMatchTableG_2[2048];
+extern __declspec(thread) unsigned int uiMatchTableG[2048];
 
 class BSStreamParserData;
 
@@ -180,15 +180,15 @@ private:
 
     unsigned int GetDelimiterBit(unsigned int auiCharValue)
     {
-        return uiMatchTableG_2[(auiCharValue >> 5) & uiMatchIndexMaskC] & (1 << (auiCharValue & 31));
+        return uiMatchTableG[(auiCharValue >> 5) & uiMatchIndexMaskC] & (1 << (auiCharValue & 31));
     }
     void ClearDelimiterBit(unsigned int auiCharValue)
     {
-        uiMatchTableG_2[(auiCharValue >> 5) & uiMatchIndexMaskC] &= ~(1 << (auiCharValue & 31));
+        uiMatchTableG[(auiCharValue >> 5) & uiMatchIndexMaskC] &= ~(1 << (auiCharValue & 31));
     }
     void SetDelimiterBit(unsigned int auiCharValue)
     {
-        uiMatchTableG_2[(auiCharValue >> 5) & uiMatchIndexMaskC] |= 1 << (auiCharValue & 31);
+        uiMatchTableG[(auiCharValue >> 5) & uiMatchIndexMaskC] |= 1 << (auiCharValue & 31);
     }
 
 public:

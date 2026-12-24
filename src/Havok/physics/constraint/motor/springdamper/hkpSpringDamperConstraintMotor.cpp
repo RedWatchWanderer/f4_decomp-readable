@@ -70,7 +70,7 @@ hkpConstraintMotor* hkpSpringDamperConstraintMotor_clone(const hkpSpringDamperCo
 }   // namespace ns_hkpSpringDamperConstraintMotor_clone
 
 // @f4 0x141ed3d50
-namespace ns_hkpSpringDamperConstraintMotor_operator_new_u_int64 {
+namespace ns_hkpSpringDamperConstraintMotor_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
@@ -97,4 +97,4 @@ void hkpSpringDamperConstraintMotor_operator_new(unsigned long long value)
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     data->handler->Handle(static_cast<uint32_t>(value));
 }
-}   // namespace ns_hkpSpringDamperConstraintMotor_operator_new_u_int64
+}   // namespace ns_hkpSpringDamperConstraintMotor_operator_new

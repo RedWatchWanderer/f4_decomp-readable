@@ -18,11 +18,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };

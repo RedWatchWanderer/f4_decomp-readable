@@ -54,7 +54,7 @@ public:
 };
 
 // NiPoint3::ZERO, UNIT_X, UNIT_Y, UNIT_Z and UNIT_ALL (src: PDB 1.10.155), static members the shared map does not name
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern const NiPoint3 NiPoint3_UNIT_Y;
 extern const NiPoint3 NiPoint3_UNIT_Z;
@@ -66,7 +66,7 @@ class NiBox
 public:
     // the zero box at the origin. The memset destinations are untyped, as the game's code shows: each block is zeroed
     // on its own.
-    NiBox() : m_kCenter(NiPoint3_ZERO_2)
+    NiBox() : m_kCenter(NiPoint3_ZERO)
     {
         memset((void*)m_akAxis, 0, sizeof(m_akAxis));
         memset((void*)m_afExtent, 0, sizeof(m_afExtent));
@@ -100,7 +100,7 @@ public:
 class NiBoxBV : public NiBoundingVolume
 {
 public:
-    NiBoxBV(const NiPoint3& kExtent = NiPoint3_UNIT_ALL, const NiPoint3& kCenter = NiPoint3_ZERO_2,
+    NiBoxBV(const NiPoint3& kExtent = NiPoint3_UNIT_ALL, const NiPoint3& kCenter = NiPoint3_ZERO,
             const NiPoint3& kXAvis = NiPoint3_UNIT_X, const NiPoint3& kYAvis = NiPoint3_UNIT_Y,
             const NiPoint3& kZAxis = NiPoint3_UNIT_Z);
 

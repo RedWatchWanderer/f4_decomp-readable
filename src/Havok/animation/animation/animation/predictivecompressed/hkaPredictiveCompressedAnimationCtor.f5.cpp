@@ -13,11 +13,11 @@ namespace ns_hkaPredictiveCompressedAnimation_build {
 // Animation/Internal/Compression/Predictive/hkaPredictiveBlockCompression.h,
 // Animation/Animation/Animation/hkaAnimation.h and the layouts recorded for this function.
 
-extern const char string_2389[]; // warning text (no PDB name)
-extern const char string_2390[]; // source file string (no PDB name)
-extern const char string_1624[]; // ratio separator string (no PDB name)
-extern const char string_2391[]; // ratio closing string (no PDB name)
-extern const char string_797[]; // animated count separator string (no PDB name)
+extern const char str_Your_skeleton_does_not_have_reference_fl[]; // warning text (no PDB name)
+extern const char str_Animation_PredictiveCompressed_hkaPredic[]; // source file string (no PDB name)
+extern const char str_empty_60[]; // ratio separator string (no PDB name)
+extern const char str_1[]; // ratio closing string (no PDB name)
+extern const char str_empty_39[]; // animated count separator string (no PDB name)
 
 extern hkError* hkSingleton_hkError_s_instance; // hkSingleton<hkError>::s_instance
 int hkError_messageWarning(int id, const char* description, const char* file, int line); // hkError::messageWarning
@@ -688,8 +688,8 @@ void hkaPredictiveCompressedAnimation::build(const hkaAnimationBinding& binding,
     {
         char assertBuf[512];
         hkErrStream ostr(assertBuf, sizeof(assertBuf));
-        ostr << string_2389;
-        hkError_messageWarning(0xabbad892, assertBuf, string_2390, 0x15b);
+        ostr << str_Your_skeleton_does_not_have_reference_fl;
+        hkError_messageWarning(0xabbad892, assertBuf, str_Animation_PredictiveCompressed_hkaPredic, 0x15b);
     }
 
     for (int frame = 0; frame < map.m_anim.getNumOriginalFrames(); frame++)
@@ -942,29 +942,29 @@ void hkaPredictiveCompressedAnimation::build(const hkaAnimationBinding& binding,
     {
         char reportBuf[512];
         hkErrStream ostr(reportBuf, sizeof(reportBuf));
-        ostr << "Compression: " << uncompressedSize << " -> " << compressedSize << string_1624 << (float)uncompressedSize / (float)compressedSize << string_2391;
-        hkError::messageReport(-1, reportBuf, string_2390, 0x2b2);
+        ostr << "Compression: " << uncompressedSize << " -> " << compressedSize << str_empty_60 << (float)uncompressedSize / (float)compressedSize << str_1;
+        hkError::messageReport(-1, reportBuf, str_Animation_PredictiveCompressed_hkaPredic, 0x2b2);
     }
 
     {
         char reportBuf[512];
         hkErrStream ostr(reportBuf, sizeof(reportBuf));
-        ostr << map.countBones() << " bones, " << map.countFloats() << " floats, " << numAnimatedChannels << string_797 << map.countChannels() << " animated channels";
-        hkError::messageReport(-1, reportBuf, string_2390, 0x2b4);
+        ostr << map.countBones() << " bones, " << map.countFloats() << " floats, " << numAnimatedChannels << str_empty_39 << map.countChannels() << " animated channels";
+        hkError::messageReport(-1, reportBuf, str_Animation_PredictiveCompressed_hkaPredic, 0x2b4);
     }
 
     {
         char reportBuf[512];
         hkErrStream ostr(reportBuf, sizeof(reportBuf));
         ostr << map.m_anim.getNumOriginalFrames() << " frames";
-        hkError::messageReport(-1, reportBuf, string_2390, 0x2b5);
+        hkError::messageReport(-1, reportBuf, str_Animation_PredictiveCompressed_hkaPredic, 0x2b5);
     }
 
     {
         char reportBuf[512];
         hkErrStream ostr(reportBuf, sizeof(reportBuf));
         ostr << cls[STORAGE_STATIC] << " static, " << cls[STORAGE_REFERENCE] << " reference, " << cls[STORAGE_DYNAMIC_RANGE] << " ranged, " << cls[STORAGE_DYNAMIC_FIXED] << " fixed channels";
-        hkError::messageReport(-1, reportBuf, string_2390, 0x2b6);
+        hkError::messageReport(-1, reportBuf, str_Animation_PredictiveCompressed_hkaPredic, 0x2b6);
     }
 
     hkSingleton_hkError_s_instance->sectionEnd();

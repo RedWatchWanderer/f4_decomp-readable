@@ -75,7 +75,7 @@ extern void *hkMemoryRouter_alignedAlloc(hkMemoryAllocator &, int, int);
 extern void hkMemoryRouter_alignedFree(hkMemoryAllocator &, void *);
 extern void hkString_memCpy(void *, const void *, int);
 extern void hkString_memMove(void *, const void *, int);
-extern void hkSignal2_hknpWorld_hknpMotionManager_fire_hknpWorld_2(void *, hknpWorld *, hknpMotionManager *);
+extern void hkSignal2_hknpWorld_hknpMotionManager_fire_2(void *, hknpWorld *, hknpMotionManager *);
 class hknpWorld {
 public:
   char worldData[0x4f8];
@@ -146,7 +146,7 @@ hkBool hknpMotionManager::relocateMotionBuffer(hknpMotion *buffer,
   }
   hknpWorld *world = m_bodyManager->m_world;
   if (world)
-    hkSignal2_hknpWorld_hknpMotionManager_fire_hknpWorld_2(&world->motionBufferChanged, world, this);
+    hkSignal2_hknpWorld_hknpMotionManager_fire_2(&world->motionBufferChanged, world, this);
   return true;
 }
 

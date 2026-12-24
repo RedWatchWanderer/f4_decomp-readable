@@ -134,7 +134,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_Color_ConvertRGBToHSI
 
 // @f4 0x142365f40
-namespace ns_Scaleform_Render_Color_GetHSI_int_int_int {
+namespace ns_Scaleform_Render_Color_GetHSI_int {
 struct Local20;
 struct Local18;
 struct Local10;
@@ -175,14 +175,14 @@ struct Arg3
 	unsigned int u0;
 };
 
-void Scaleform_Render_Color_GetHSI_float_float_float(unsigned __int64, void*, void*, void*);
+void Scaleform_Render_Color_GetHSI_float(unsigned __int64, void*, void*, void*);
 
-void Scaleform_Render_Color_GetHSI_int_int_int(unsigned __int64 auiArg0, Arg1* apArg1, Arg2* apArg2, Arg3* apArg3)
+void Scaleform_Render_Color_GetHSI_int(unsigned __int64 auiArg0, Arg1* apArg1, Arg2* apArg2, Arg3* apArg3)
 {
 	Local10 kLocal10;
 	Local18 kLocal18;
 	Local20 kLocal20;
-	Scaleform_Render_Color_GetHSI_float_float_float(auiArg0, &kLocal10, &kLocal18, &kLocal20);
+	Scaleform_Render_Color_GetHSI_float(auiArg0, &kLocal10, &kLocal18, &kLocal20);
 	unsigned int v0 = (int)(kLocal10.f0 * 360.0f);
 	float v1 = kLocal20.f0 * 255.0f;
 	float v2 = kLocal18.f0 * 255.0f;
@@ -190,10 +190,10 @@ void Scaleform_Render_Color_GetHSI_int_int_int(unsigned __int64 auiArg0, Arg1* a
 	apArg2->u0 = (int)v2;
 	apArg3->u0 = (int)v1;
 }
-}   // namespace ns_Scaleform_Render_Color_GetHSI_int_int_int
+}   // namespace ns_Scaleform_Render_Color_GetHSI_int
 
 // @f4 0x142365fb0
-namespace ns_Scaleform_Render_Color_GetHSI_float_float_float {
+namespace ns_Scaleform_Render_Color_GetHSI_float {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Color.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x142365fb0
@@ -270,10 +270,10 @@ void    Color::ConvertRGBToHSI(Double r, Double g, Double b,
     *pi = i;
 }
 }}
-}   // namespace ns_Scaleform_Render_Color_GetHSI_float_float_float
+}   // namespace ns_Scaleform_Render_Color_GetHSI_float
 
 // @f4 0x142366160
-namespace ns_Scaleform_Render_Color_GetHSV_int_int_int {
+namespace ns_Scaleform_Render_Color_GetHSV_int {
 // src: PC_PDB_2019 0x142366160 (function name, class names)
 // src: PDB 1.10.155 (member and parameter names, layouts, the local enum, helpers)
 namespace Scaleform
@@ -396,10 +396,10 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Render_Color_GetHSV_int_int_int
+}   // namespace ns_Scaleform_Render_Color_GetHSV_int
 
 // @f4 0x1423662b0
-namespace ns_Scaleform_Render_Color_GetHSV_float_float_float {
+namespace ns_Scaleform_Render_Color_GetHSV_float {
 // src: PC_PDB_2019 0x1423662b0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and helper names, layouts)
 namespace Scaleform
@@ -508,7 +508,7 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Render_Color_GetHSV_float_float_float
+}   // namespace ns_Scaleform_Render_Color_GetHSV_float
 
 // @f4 0x142366480
 namespace ns_Scaleform_Render_Color_SetHSI {
@@ -525,7 +525,7 @@ void Scaleform_Render_Color_SetHSI(ColorByte* self, float h, float s, float v)
 }   // namespace ns_Scaleform_Render_Color_SetHSI
 
 // @f4 0x142366520
-namespace ns_Scaleform_Render_Color_SetHSV_int_int_int {
+namespace ns_Scaleform_Render_Color_SetHSV_int {
 // src: PC_PDB_2019 0x142366520 (function name, class name)
 // src: PDB 1.10.155 (members, parameter and helper names, layouts)
 namespace Scaleform
@@ -634,10 +634,10 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Render_Color_SetHSV_int_int_int
+}   // namespace ns_Scaleform_Render_Color_SetHSV_int
 
 // @f4 0x142366670
-namespace ns_Scaleform_Render_Color_SetHSV_float_float_float {
+namespace ns_Scaleform_Render_Color_SetHSV_float {
 namespace Scaleform {
 namespace Render {
 
@@ -729,4 +729,4 @@ convert_rgb:
 
 } // namespace Render
 } // namespace Scaleform
-}   // namespace ns_Scaleform_Render_Color_SetHSV_float_float_float
+}   // namespace ns_Scaleform_Render_Color_SetHSV_float

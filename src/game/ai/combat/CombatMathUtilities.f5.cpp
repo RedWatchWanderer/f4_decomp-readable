@@ -9,7 +9,7 @@
 
 // @f4 0x140959300
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_153 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_6 {
 // CombatMathUtilities::CheckIntersection<SweptShape<AABB>,Capsule>: GJK intersection test.
 // Builds on an earlier contributor's SweptShape<AABB>,Box CheckIntersection near miss of 2026-12-04 (port with the Capsule
 // support of the matched Cone/Capsule distance): CalculateSupport(Capsule) 0x1408cb860 is called out of line at the first
@@ -232,12 +232,12 @@ bool CheckIntersection(const SweptShape<AABB> &arShape1, const Capsule &arShape2
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_153
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1409603d0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_194 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_6 {
 // CombatMathUtilities::CheckIntersection<SweptShape<Capsule>,Point>: GJK intersection test of a swept capsule and a point.
 // Port of the matched CalculateDistance<SweptShape<Capsule>,Point> (0x1408f8170) support code and the matched
 // CheckIntersection<SweptShape<AABB>,Capsule> (0x140959300) loop, both by earlier contributors. Unitize constants are
@@ -432,12 +432,12 @@ bool CheckIntersection(const SweptShape<Capsule> &arShape1, const Point &arShape
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_194
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140970da0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_279 {
+namespace ns_CombatMathUtilities_CheckIntersection_Capsule_2 {
 // CombatMathUtilities::CheckIntersection<Capsule,Capsule>: GJK intersection test of two capsules.
 // Builds on an earlier contributor's exact-size CheckIntersection<Capsule,Sphere> attempt of 2026-11-27 (small-array
 // stand-in and loop shape) and the matched CalculateDistance<Cone,Capsule> (out-of-line first supports, inlined loop
@@ -599,5 +599,5 @@ bool CheckIntersection<Capsule, Capsule>(const Capsule &arShape1,
   return result == 1;
 }
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_279
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Capsule_2
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

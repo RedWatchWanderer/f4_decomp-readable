@@ -4,12 +4,12 @@
 #include "TESObjectREFR.h"
 
 // @f4 0x14115cc40
-namespace ns_CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat {
+namespace ns_CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorFunc2 {
 typedef float (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(uint64_t);
 extern uint64_t CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor(uint64_t);
 
-unsigned int CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat(uint64_t *argument1)
+unsigned int CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorFunc2(uint64_t *argument1)
 {
   uint64_t value1;
   uint64_t value2;
@@ -20,10 +20,10 @@ unsigned int CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_
   value3 = ((Callback2R)(*argument1))((uint64_t)(value2), (uint64_t)(value1));
   return value3 < *(float *)(argument1 + 2);
 }
-}   // namespace ns_CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat
+}   // namespace ns_CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorFunc2
 
 // @f4 0x14115cc80
-namespace ns_CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat_2 {
+namespace ns_CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorUnaryExpression {
 // src: PC_PDB_2019 0x14115cc80
 
 class Actor;
@@ -169,17 +169,17 @@ typedef CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorFu
 class LowDistanceOutOfStateCheck : public CombatBehaviorBinaryExpression<NotInState, DistanceBelow, OpAnd>
 {
 public:
-    unsigned int CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat_2() const;
+    unsigned int CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorUnaryExpression() const;
 };
 
-unsigned int LowDistanceOutOfStateCheck::CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat_2() const
+unsigned int LowDistanceOutOfStateCheck::CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorUnaryExpression() const
 {
     return *this;
 }
-}   // namespace ns_CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat_2
+}   // namespace ns_CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorUnaryExpression
 
 // @f4 0x14115cd20
-namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat_2 {
+namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_OpAnd {
 class CombatState { public: char pad; };
 
 namespace CombatBehaviorTree
@@ -222,18 +222,18 @@ struct LowCombatExpression
     bool EvaluateLess() const { return EvaluateFunc() < fValue; }
     bool Evaluate() const { return EvaluateNot() && EvaluateLess(); }
 
-    unsigned int CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat_2() const;
+    unsigned int CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_OpAnd() const;
 };
 
 // src: PC_PDB_2019 0x14115cd20 (CombatBehaviorExpression<...OpAnd>::operator unsigned int)
-unsigned int LowCombatExpression::CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat_2() const
+unsigned int LowCombatExpression::CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_OpAnd() const
 {
     return Evaluate();
 }
-}   // namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat_2
+}   // namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_OpAnd
 
 // @f4 0x14115d5e0
-namespace ns_OpLessThan_Apply_CombatBehaviorLowCombat {
+namespace ns_OpLessThan_Apply_uint {
 extern "C" void* CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor(void* self);
 extern "C" void* CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(void* self);
 
@@ -249,7 +249,7 @@ extern "C" bool OpLessThan_Apply(Cls* self, float* value)
     float result = reinterpret_cast<float (*)(void*, void*)>(self->vtable)(b, a);
     return result < *value;
 }
-}   // namespace ns_OpLessThan_Apply_CombatBehaviorLowCombat
+}   // namespace ns_OpLessThan_Apply_uint
 
 // @f4 0x14115d630
 namespace ns_OpAnd_Apply {

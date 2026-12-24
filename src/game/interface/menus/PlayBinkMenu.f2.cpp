@@ -29,7 +29,7 @@ struct BinkUIView {
     }
 };
 
-extern BinkUIView* pMoviePlayer_2;
+extern BinkUIView* pMoviePlayer;
 
 struct BinkMenuValue;
 
@@ -118,7 +118,7 @@ void OnButtonEvent(PlayBinkMenuButtonView* menu, BinkButtonEvent* event)
             menu->menuObject.SetMember("allowConfirm", BinkMenuValue(true));
             menu->unkE0 = menu->unkD8;
         } else {
-            MoviePlayer_StopSequence(pMoviePlayer_2);
+            MoviePlayer_StopSequence(pMoviePlayer);
         }
     }
 }

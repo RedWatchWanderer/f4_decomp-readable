@@ -18,14 +18,14 @@ DispatchObject* BSIPassByTargetTriggerModifierSingleton_ctor(DispatchObject* sel
 
 // @f4 0x1417398f0
 namespace ns_BSIPassByTargetTriggerModifierSingleton_dtor {
-struct C1417398f0 {
+struct LocalC {
     char* vptr;               // 0x00
 };
 
 // src: reasoned - constructor/destructor step that installs a vtable
 extern "C" char BSIPassByTargetTriggerModifierSingleton_vftable;
 
-void BSIPassByTargetTriggerModifierSingleton_dtor(C1417398f0* self)
+void BSIPassByTargetTriggerModifierSingleton_dtor(LocalC* self)
 {
     self->vptr = &BSIPassByTargetTriggerModifierSingleton_vftable;
 }

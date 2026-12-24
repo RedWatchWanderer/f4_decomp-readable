@@ -147,7 +147,7 @@ void* InterfaceStrings_QClosingAllMenus()
 // @f4 0x14204aad0
 namespace ns_InterfaceStrings_QConsole {
 extern int S8_InterfaceStrings;
-extern unsigned char ConsoleStr_InterfaceStrings[];
+extern unsigned char ConsoleStr[];
 void BSFixedString_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
 void atexit_InterfaceStrings_QConsole_ConsoleStr();
@@ -157,10 +157,10 @@ void* InterfaceStrings_QConsole()
     if ((S8_InterfaceStrings & 1) == 0)
     {
         S8_InterfaceStrings = S8_InterfaceStrings | 1;
-        BSFixedString_ctor_char(ConsoleStr_InterfaceStrings, "Console");
+        BSFixedString_ctor_char(ConsoleStr, "Console");
         atexit_atonexit(atexit_InterfaceStrings_QConsole_ConsoleStr);
     }
-    return ConsoleStr_InterfaceStrings;
+    return ConsoleStr;
 }
 }   // namespace ns_InterfaceStrings_QConsole
 
@@ -662,7 +662,7 @@ void* InterfaceStrings_QGraphWidget()
 
 // @f4 0x14204b430
 namespace ns_InterfaceStrings_QHUDCamData {
-extern const char string_2408[];     // "HUDCamData"
+extern const char str_HUDCamData[];     // "HUDCamData"
 extern unsigned char HUDCamDataStr[]; // the lazily constructed HUDCamData string
 extern unsigned S33_InterfaceStrings;        // one-bit initialization guard
 
@@ -679,7 +679,7 @@ extern "C" unsigned char* InterfaceStrings_QHUDCamData()
     if ((guard & 1) == 0)
     {
         S33_InterfaceStrings = guard | 1;
-        BSFixedString_ctor_char(HUDCamDataStr, string_2408);
+        BSFixedString_ctor_char(HUDCamDataStr, str_HUDCamData);
         atexit_atonexit(atexit_InterfaceStrings_QHUDCamData_HUDCamDataStr);
     }
     return HUDCamDataStr;
@@ -2001,10 +2001,10 @@ void atexit_InterfaceStrings_QConsoleNativeUIMenu_ConsoleNativeUIMenuStr() { BSF
 namespace ns_atexit_InterfaceStrings_QConsole_ConsoleStr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char ConsoleStr_InterfaceStrings;
+extern char ConsoleStr;
 void BSFixedString_dtor(void *object);
 
-void atexit_InterfaceStrings_QConsole_ConsoleStr() { BSFixedString_dtor(&ConsoleStr_InterfaceStrings); }
+void atexit_InterfaceStrings_QConsole_ConsoleStr() { BSFixedString_dtor(&ConsoleStr); }
 }   // namespace ns_atexit_InterfaceStrings_QConsole_ConsoleStr
 
 // @f4 0x142c00b70

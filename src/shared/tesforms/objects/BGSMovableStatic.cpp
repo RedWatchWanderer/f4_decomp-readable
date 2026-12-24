@@ -16,13 +16,13 @@
 
 // @f4 0x1402f0c20
 namespace ns_BGSMovableStatic_ctor {
+extern uint8_t BGSMovableStatic_vftable_TESBoundObject[];
+extern uint8_t BGSMovableStatic_vftable_BGSModelMaterialSwap[];
+extern uint8_t BGSMovableStatic_vftable_BGSPropertySheet[];
+extern uint8_t BGSMovableStatic_vftable_BGSForcedLocRefType[];
 extern uint8_t BGSMovableStatic_vftable[];
-extern uint8_t BGSMovableStatic_vftable_2[];
-extern uint8_t BGSMovableStatic_vftable_3[];
-extern uint8_t BGSMovableStatic_vftable_4[];
-extern uint8_t BGSMovableStatic_vftable_5[];
-extern uint8_t BGSMovableStatic_vftable_6[];
-extern uint8_t BGSMovableStatic_vftable_7[];
+extern uint8_t BGSMovableStatic_vftable_BaseFormComponent[];
+extern uint8_t BGSMovableStatic_vftable_IKeywordFormBase[];
 void TESObjectSTAT_ctor();
 void BGSDestructibleObjectForm_ctor(uint64_t);
 void BGSKeywordForm_ctor(uint64_t);
@@ -33,13 +33,13 @@ uint64_t * BGSMovableStatic_ctor(uint64_t *argument1)
   TESObjectSTAT_ctor();
   BGSDestructibleObjectForm_ctor((uint64_t)(argument1 + 0x1d));
   BGSKeywordForm_ctor((uint64_t)(argument1 + 0x1f));
-  *argument1 = (uint64_t)BGSMovableStatic_vftable;
-  argument1[0xd] = (uint64_t)BGSMovableStatic_vftable_2;
-  argument1[0x15] = (uint64_t)BGSMovableStatic_vftable_3;
-  argument1[0x17] = (uint64_t)BGSMovableStatic_vftable_4;
-  argument1[0x1d] = (uint64_t)BGSMovableStatic_vftable_5;
-  argument1[0x1f] = (uint64_t)BGSMovableStatic_vftable_6;
-  argument1[0x20] = (uint64_t)BGSMovableStatic_vftable_7;
+  *argument1 = (uint64_t)BGSMovableStatic_vftable_TESBoundObject;
+  argument1[0xd] = (uint64_t)BGSMovableStatic_vftable_BGSModelMaterialSwap;
+  argument1[0x15] = (uint64_t)BGSMovableStatic_vftable_BGSPropertySheet;
+  argument1[0x17] = (uint64_t)BGSMovableStatic_vftable_BGSForcedLocRefType;
+  argument1[0x1d] = (uint64_t)BGSMovableStatic_vftable;
+  argument1[0x1f] = (uint64_t)BGSMovableStatic_vftable_BaseFormComponent;
+  argument1[0x20] = (uint64_t)BGSMovableStatic_vftable_IKeywordFormBase;
   *(uint8_t *)(argument1 + 0x24) = 0;
   *(uint8_t *)((int64_t)argument1 + 0x1a) = 0x26;
   argument1[0x23] = 0;
@@ -66,19 +66,19 @@ struct BGSMovableStatic {
 };
 
 // src: RTTI vtable ??_7BGSMovableStatic@@6B@
-extern const void* const BGSMovableStatic_vftable[];
+extern const void* const BGSMovableStatic_vftable_TESBoundObject[];
 // src: RTTI vtable ??_7BGSMovableStatic@@6BBGSModelMaterialSwap@@@
-extern const void* const BGSMovableStatic_vftable_2[];
+extern const void* const BGSMovableStatic_vftable_BGSModelMaterialSwap[];
 // src: RTTI vtable ??_7BGSMovableStatic@@6BBGSPropertySheet@@@
-extern const void* const BGSMovableStatic_vftable_3[];
+extern const void* const BGSMovableStatic_vftable_BGSPropertySheet[];
 // src: RTTI vtable ??_7BGSMovableStatic@@6BBGSForcedLocRefType@@@
-extern const void* const BGSMovableStatic_vftable_4[];
+extern const void* const BGSMovableStatic_vftable_BGSForcedLocRefType[];
 // src: RTTI vtable ??_7BGSMovableStatic@@6BBGSDestructibleObjectForm@@@
-extern const void* const BGSMovableStatic_vftable_5[];
+extern const void* const BGSMovableStatic_vftable[];
 // src: RTTI vtable ??_7BGSMovableStatic@@6BBGSKeywordForm@@@
-extern const void* const BGSMovableStatic_vftable_6[];
+extern const void* const BGSMovableStatic_vftable_BaseFormComponent[];
 // src: RTTI vtable ??_7BGSMovableStatic@@6BIKeywordFormBase@@@
-extern const void* const BGSMovableStatic_vftable_7[];
+extern const void* const BGSMovableStatic_vftable_IKeywordFormBase[];
 void BGSDestructibleObjectForm_dtor(void* object);
 void BGSKeywordForm_dtor(void* object);
 void TESObjectSTAT_dtor(void* object);
@@ -86,13 +86,13 @@ void TESObjectSTAT_dtor(void* object);
 // src: RTTI (destructor of BGSMovableStatic; the scalar deleting destructor in vtable slot 0 calls it)
 void BGSMovableStatic_Destructor(BGSMovableStatic* object)
 {
-    object->vtable = BGSMovableStatic_vftable;
-    object->vtableBGSModelMaterialSwap = BGSMovableStatic_vftable_2;
-    object->vtableBGSPropertySheet = BGSMovableStatic_vftable_3;
-    object->vtableBGSForcedLocRefType = BGSMovableStatic_vftable_4;
-    object->vtableBGSDestructibleObjectForm = BGSMovableStatic_vftable_5;
-    object->vtableBGSKeywordForm = BGSMovableStatic_vftable_6;
-    object->vtableIKeywordFormBase = BGSMovableStatic_vftable_7;
+    object->vtable = BGSMovableStatic_vftable_TESBoundObject;
+    object->vtableBGSModelMaterialSwap = BGSMovableStatic_vftable_BGSModelMaterialSwap;
+    object->vtableBGSPropertySheet = BGSMovableStatic_vftable_BGSPropertySheet;
+    object->vtableBGSForcedLocRefType = BGSMovableStatic_vftable_BGSForcedLocRefType;
+    object->vtableBGSDestructibleObjectForm = BGSMovableStatic_vftable;
+    object->vtableBGSKeywordForm = BGSMovableStatic_vftable_BaseFormComponent;
+    object->vtableIKeywordFormBase = BGSMovableStatic_vftable_IKeywordFormBase;
     BGSKeywordForm_dtor(&object->vtableBGSKeywordForm);
     BGSDestructibleObjectForm_dtor(&object->vtableBGSDestructibleObjectForm);
     TESObjectSTAT_dtor(object);
@@ -155,7 +155,7 @@ namespace ns_BGSMovableStatic_InitItemImpl {
 uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
-uint64_t BGSAudio_GetSoundDescriptor_u_int(uint32_t);
+uint64_t BGSAudio_GetSoundDescriptor_uint(uint32_t);
 
 void BGSMovableStatic_InitItemImpl(uint64_t arg1, uint64_t arg2)
 {
@@ -168,7 +168,7 @@ void BGSMovableStatic_InitItemImpl(uint64_t arg1, uint64_t arg2)
             const uint64_t callResult361 = TESForm_GetFile(arg1, (static_cast<uint32_t>(arg2) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult361);
             const uint32_t value541 = outputValue1;
-            const uint64_t callResult581 = BGSAudio_GetSoundDescriptor_u_int(value541);
+            const uint64_t callResult581 = BGSAudio_GetSoundDescriptor_uint(value541);
             *reinterpret_cast<uint64_t*>(arg1 + 0x118) = callResult581;
         }
         TESForm_SetInitialized(arg1, 1);
@@ -241,7 +241,7 @@ enum COMPONENT_ID
 };
 
 // The components of a static.
-BaseFormComponent* GetComponentsTESObjectSTAT_TESForm_u_int(TESForm* form, unsigned int componentID);
+BaseFormComponent* GetComponentsTESObjectSTAT(TESForm* form, unsigned int componentID);
 
 // src: reasoned name (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
 // Returns the component with the given id of a movable static, or null.
@@ -254,7 +254,7 @@ BaseFormComponent* GetComponentsMSTT(TESForm* form, unsigned int componentID)
     else if (componentID == COMPONENT_ID_CKWD)
         component = static_cast<BGSKeywordForm*>(item);
     else
-        component = GetComponentsTESObjectSTAT_TESForm_u_int(form, componentID);
+        component = GetComponentsTESObjectSTAT(form, componentID);
     return component;
 }
 }   // namespace ns_GetComponentsBGSMovableStatic
@@ -648,14 +648,14 @@ void init_BGSMovableStaticRegister()
 
 // @f4 0x1429c1810
 namespace ns_init_ExplodableCar_DO {
-extern unsigned char ExplodableCar_DO_2[];
+extern unsigned char ExplodableCar_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_ExplodableCar_DO();
 
 void init_ExplodableCar_DO()
 {
-    BGSDefaultObject_ctor(ExplodableCar_DO_2, "ExplodableCar_DO", 4, "Keyword indicating explodable cars.");
+    BGSDefaultObject_ctor(ExplodableCar_DO, "ExplodableCar_DO", 4, "Keyword indicating explodable cars.");
     atexit_atonexit(atexit_ExplodableCar_DO);
 }
 }   // namespace ns_init_ExplodableCar_DO
@@ -680,8 +680,8 @@ void init_sMovableStaticFactory()
 namespace ns_atexit_ExplodableCar_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char ExplodableCar_DO_2;
+extern char ExplodableCar_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_ExplodableCar_DO() { BGSDefaultObject_dtor(&ExplodableCar_DO_2); }
+void atexit_ExplodableCar_DO() { BGSDefaultObject_dtor(&ExplodableCar_DO); }
 }   // namespace ns_atexit_ExplodableCar_DO

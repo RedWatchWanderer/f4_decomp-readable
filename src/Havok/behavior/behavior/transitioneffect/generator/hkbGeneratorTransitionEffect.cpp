@@ -7,7 +7,7 @@
 #include "havok_base.h"
 
 // @f4 0x1418d3000
-namespace ns_hkbGeneratorTransitionEffect_ctor_void {
+namespace ns_hkbGeneratorTransitionEffect_ctor {
 // src: PC_PDB_2019 0x1418d3000 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -104,11 +104,11 @@ hkbGeneratorTransitionEffect::hkbGeneratorTransitionEffect()
     : hkbTransitionEffect((hkbNodeType)0x31), m_transitionGenerator(), m_blendInDuration(0.0f), m_blendOutDuration(0.0f), m_syncToGeneratorStartTime(), m_timeInTransition(0.0f), m_duration(0.0f), m_effectiveBlendInDuration(0.0f), m_effectiveBlendOutDuration(0.0f), m_toGeneratorState(), m_echoTransitionGenerator(), m_toGeneratorSelfTransitionMode(), m_justActivated(), m_updateActiveNodes(), m_stage()
 {
 }
-}   // namespace ns_hkbGeneratorTransitionEffect_ctor_void
+}   // namespace ns_hkbGeneratorTransitionEffect_ctor
 
 // @f4 0x1418d3070
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbGeneratorTransitionEffect_ctor_hkbGeneratorTransitionEffect {
+namespace ns_hkbGeneratorTransitionEffect_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -444,7 +444,7 @@ hkbGeneratorTransitionEffect::hkbGeneratorTransitionEffect(const hkbGeneratorTra
     m_updateActiveNodes(false), m_stage(STAGE_BLENDING_IN)
 {
 }
-}   // namespace ns_hkbGeneratorTransitionEffect_ctor_hkbGeneratorTransitionEffect
+}   // namespace ns_hkbGeneratorTransitionEffect_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x1418d3130
@@ -757,7 +757,7 @@ namespace ns_hkbGeneratorTransitionEffect_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbGeneratorTransitionEffect_ctor_hkbGeneratorTransitionEffect(uint64_t, uint64_t);
+extern void hkbGeneratorTransitionEffect_ctor(uint64_t, uint64_t);
 
 void hkbGeneratorTransitionEffect_cloneNode(uint64_t argument1)
 {
@@ -768,7 +768,7 @@ void hkbGeneratorTransitionEffect_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbGeneratorTransitionEffect_ctor_hkbGeneratorTransitionEffect((uint64_t)(value1), (uint64_t)(argument1));
+  hkbGeneratorTransitionEffect_ctor((uint64_t)(value1), (uint64_t)(argument1));
   return;
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_cloneNode
@@ -964,13 +964,13 @@ extern "C" {
 }
 
 void hkbNode_ctor_hkFinishLoadedObjectFlag(HkbTransitionEffect* object);
-void hkbGeneratorPartitionInfo_ctor_void(HkbGeneratorSub* sub);
+void hkbGeneratorPartitionInfo_ctor(HkbGeneratorSub* sub);
 
 HkbTransitionEffect* hkbTransitionEffect_ctor_hkFinishLoadedObjectFlag(HkbTransitionEffect* object)
 {
     hkbNode_ctor_hkFinishLoadedObjectFlag(object);
     object->vtable = hkbGenerator_vftable;
-    hkbGeneratorPartitionInfo_ctor_void(&object->generatorSub);
+    hkbGeneratorPartitionInfo_ctor(&object->generatorSub);
     const void*& vtableSlot = object->vtable;
     vtableSlot = hkbTransitionEffect_vftable;
     object->unk90 = 0;
@@ -1170,3 +1170,52 @@ hkObj* target(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_scalar_deleting_dtor
+
+// @f4 0x1418d41a0
+namespace ns_hkbBehaviorGraph_getSyncInfoIsCloneIffIsTransitionEffect {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    uint8_t pad0[0x43];
+    unsigned char m43; // +0x43
+    uint8_t pad44[0x34];
+    void* m78; // +0x78
+};
+
+struct Object2
+{
+    uint8_t pad0[0x78];
+    void* m78; // +0x78
+};
+
+Object2* hkbBehaviorGraph_getNodeClone(void*, Object*);
+
+void* hkbBehaviorGraph_getSyncInfoIsCloneIffIsTransitionEffect(void* apArg1, Object* apArg2)
+{
+    if (((unsigned char)(apArg2->m43 - 0x30)) <= 0xf)
+    {
+        return apArg2->m78;
+    }
+    return (hkbBehaviorGraph_getNodeClone(apArg1, apArg2))->m78;
+}
+}   // namespace ns_hkbBehaviorGraph_getSyncInfoIsCloneIffIsTransitionEffect
+
+// @f4 0x1418d41d0
+namespace ns_hkbTransitionEffect_setParentStateMachine {
+class hkbContext;
+class hkbStateMachine;
+
+// src: PC_PDB_2019 (hkbTransitionEffect), 168 bytes
+class hkbTransitionEffect {
+public:
+    virtual void setParentStateMachine(const hkbContext& context, const hkbStateMachine& parentStateMachine);
+};
+
+// The base transition effect has no parent state machine to register with.
+// src: PC_PDB_2019 0x1418d41d0
+void hkbTransitionEffect::setParentStateMachine(const hkbContext& context, const hkbStateMachine& parentStateMachine)
+{
+}
+}   // namespace ns_hkbTransitionEffect_setParentStateMachine

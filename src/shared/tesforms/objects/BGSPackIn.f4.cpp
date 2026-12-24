@@ -5,7 +5,7 @@
 
 // @f4 0x1402f8e60
 namespace ns_BGSPackIn_Load {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct TESFile {
     int64_t field_0000;
@@ -104,8 +104,8 @@ struct ScrapBufferHolder {
 
 struct ScopedTag {
     uint32_t saved;
-    ScopedTag() : saved(etMemContextS_2) { etMemContextS_2 = 0x62; }
-    ~ScopedTag() { etMemContextS_2 = saved; }
+    ScopedTag() : saved(etMemContextS) { etMemContextS = 0x62; }
+    ~ScopedTag() { etMemContextS = saved; }
 };
 
 struct ChunkHandler {
@@ -184,9 +184,9 @@ void TESForm_LoadForm(ChunkHandler* object, TESFile* file);
 void TESForm_SetInitialized(ChunkHandler* object, uint32_t flags);
 int32_t TESFile_GetTESChunk(TESFile* file);
 bool TESFile_NextChunk(TESFile* file);
-void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(ScrapBufferHolder* holder, uint32_t size, uint32_t alignment);
+void MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBufferHolder* holder, uint32_t size, uint32_t alignment);
 void MemoryManager_AutoScrapBuffer_dtor(ScrapBufferHolder* holder);
-void TESFile_GetChunkData_void_u_int(TESFile* file, void* buffer, uint32_t size);
+void TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
 void TESForm_LoadVMData(ChunkHandler* object, TESFile* file);
 void TESForm_LoadSoundTagComponent(ChunkHandler* object, TESFile* file);
 void BGSMod_Template_Items_Load(void* result, TESFile* file);
@@ -214,9 +214,9 @@ bool BGSPackIn_Load(ChunkHandler* object, TESFile* file)
         case 0x44494445: {
             ScopedTag tag;
             ScrapBufferHolder holder;
-            MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&holder, file->field_02b8, 8);
+            MemoryManager_AutoScrapBuffer_ctor_uint64(&holder, file->field_02b8, 8);
             void* buffer = holder.buffer;
-            TESFile_GetChunkData_void_u_int(file, buffer, file->field_02b8);
+            TESFile_GetChunkData_uint(file, buffer, file->field_02b8);
             object->Slot59(buffer);
             MemoryManager_AutoScrapBuffer_dtor(&holder);
             break;
@@ -250,21 +250,21 @@ namespace ns_ConcreteObjectFormFactory_BGSPackIn_139_103_4_ctor {
 class BGSPackIn;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_1402f92e0 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_1402f92e0(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_1402f92e0();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_1402f92e0* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_1402f92e0 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_1402f92e0(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 

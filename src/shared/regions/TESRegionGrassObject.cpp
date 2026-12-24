@@ -38,7 +38,7 @@ struct DataHandler
     FileLoader* loader;
 };
 
-extern DataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern DataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 void* TESForm_GetFile(SourceFile* file, int32_t index);
 void TESForm_AddCompileIndex(uint32_t* formID, void* fileInfo);
@@ -71,9 +71,9 @@ TESRegionGrassObject* TESRegionGrassObject::TESRegionGrassObject_ctor(const Regi
     this->TESRegionGrassObject::TESRegionGrassObject(); // installs the vtable
     Form* grassForm;
     Form* modelForm;
-    if (BSTSingletonSDMBase_pinstanceS_17 && BSTSingletonSDMBase_pinstanceS_17->loader && BSTSingletonSDMBase_pinstanceS_17->loader->GetCurrentFile())
+    if (BSTSingletonSDMBase_pinstanceS_TESDataHandler && BSTSingletonSDMBase_pinstanceS_TESDataHandler->loader && BSTSingletonSDMBase_pinstanceS_TESDataHandler->loader->GetCurrentFile())
     {
-        SourceFile* file = BSTSingletonSDMBase_pinstanceS_17->loader->GetCurrentFile();
+        SourceFile* file = BSTSingletonSDMBase_pinstanceS_TESDataHandler->loader->GetCurrentFile();
         uint32_t formID = data->grassID;
         void* fileInfo = TESForm_GetFile(file, -1);
         TESForm_AddCompileIndex(&formID, fileInfo);
@@ -91,7 +91,7 @@ TESRegionGrassObject* TESRegionGrassObject::TESRegionGrassObject_ctor(const Regi
     if (grassForm && grassForm->formType == 0x27)
         grass = grassForm;
     else
-        BSTSingletonSDMBase_pinstanceS_17->loader->GetCurrentFile(); // only the file lookup of the warning remains
+        BSTSingletonSDMBase_pinstanceS_TESDataHandler->loader->GetCurrentFile(); // only the file lookup of the warning remains
     model = 0;
     if (grass && modelForm && modelForm->formType == 0x17)
         model = modelForm;
@@ -164,45 +164,45 @@ uint32_t TESRegionGrassObject_ValidObject(uint64_t arg1)
 }   // namespace ns_TESRegionGrassObject_ValidObject
 
 // @f4 0x140291310
-namespace ns_lambda_8042af94_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESRegionGrassObject_lambda_8042af94_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_8042af94_operator_call(const uint32_t& key, void* const& item)
+bool TESRegionGrassObject_lambda_8042af94_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_8042af94_operator_call
+}   // namespace ns_TESRegionGrassObject_lambda_8042af94_operator_call
 
 // @f4 0x1402913a0
-namespace ns_lambda_ce8513ff_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESRegionGrassObject_lambda_ce8513ff_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_ce8513ff_operator_call(void*, void* entry)
+bool TESRegionGrassObject_lambda_ce8513ff_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_ce8513ff_operator_call
+}   // namespace ns_TESRegionGrassObject_lambda_ce8513ff_operator_call
 
 // @f4 0x1402913c0
-namespace ns_lambda_ce8513ff_helper_func_cdecl {
+namespace ns_TESRegionGrassObject_lambda_ce8513ff_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_ce8513ff_helper_func_cdecl(void** handle)
+bool TESRegionGrassObject_lambda_ce8513ff_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_ce8513ff_helper_func_cdecl
+}   // namespace ns_TESRegionGrassObject_lambda_ce8513ff_helper_func_cdecl
 
 // @f4 0x140291450
 namespace ns_TESRegionGrassObject_scalar_deleting_dtor {

@@ -1,4 +1,5 @@
 // Functions of bshavok/bhkMemory in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
@@ -6,12 +7,16 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <math.h>
+#include "havok_base.h"
+#include <windows.h>
+#include "BSTArray.h"
+#include <intrin.h>
 
 // @f4 0x141dd62b0
 namespace ns_bhkThreadMemoryRouter_ctor {
-void hkThreadMemory_ctor_void(uint64_t);
+void hkThreadMemory_ctor(uint64_t);
 void hkMemoryRouter_ctor(uint64_t);
-void BSFixedString_ctor_BSFixedString(uint64_t, uint64_t);
+void BSFixedString_ctor_2(uint64_t, uint64_t);
 void bhkThreadMemoryRouter_Init(uint64_t);
 
 uint32_t *
@@ -20,10 +25,10 @@ bhkThreadMemoryRouter_ctor(uint32_t *argument1,uint64_t argument2,uint32_t argum
 
 {
   *argument1 = 0;
-  hkThreadMemory_ctor_void((uint64_t)(argument1 + 2));
+  hkThreadMemory_ctor((uint64_t)(argument1 + 2));
   hkMemoryRouter_ctor((uint64_t)(argument1 + 0x70));
   argument1[0x90] = argument5;
-  BSFixedString_ctor_BSFixedString((uint64_t)(argument1 + 0x92),(uint64_t)(argument2));
+  BSFixedString_ctor_2((uint64_t)(argument1 + 0x92),(uint64_t)(argument2));
   argument1[0x94] = argument3;
   argument1[0x95] = 0;
   *(uint8_t *)(argument1 + 0x96) = 0;
@@ -60,6 +65,94 @@ extern "C" void bhkThreadMemoryRouter_dtor(hkThreadMemory* self)
     hkMemoryAllocator_dtor(&self->vtable);
 }
 }   // namespace ns_bhkThreadMemoryRouter_dtor
+
+// @f4 0x141dd63a0
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_bhkThreadMemoryRouter_Init {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+class BSFixedString
+{
+public:
+    const char* QString() const;
+    operator const char*() const { return QString(); }
+
+    void* pData;
+};
+
+class hkMemorySystem
+{
+public:
+    enum FlagBits
+    {
+        FLAG_PERSISTENT = 1,
+        FLAG_TEMPORARY = 2
+    };
+
+    static hkMemorySystem& getInstance();
+
+    virtual ~hkMemorySystem();
+    virtual hkMemoryRouter* mainInit(void* a, void* b);
+    virtual hkResult mainQuit(hkFlags<FlagBits, int> aFlags) = 0;
+    virtual void threadInit(hkMemoryRouter& r, const char* name, hkFlags<FlagBits, int> f);
+    virtual void threadQuit(hkMemoryRouter& r, hkFlags<FlagBits, int> f);
+};
+
+namespace hkBaseSystem
+{
+    hkResult initThread(hkMemoryRouter* memoryRouter);
+}
+
+class hkThreadMemoryLocal
+{
+public:
+    char m_pad[0x1b8];
+};
+
+class bhkMemoryRouterAccess : public hkMemoryRouter
+{
+public:
+    void setUserData(void* p) { m_userData = p; }
+};
+
+class bhkThreadMemoryRouter
+{
+public:
+    void Init();
+
+    void* m_refCount;
+    hkThreadMemoryLocal ThreadMemory;
+    hkMemoryRouter Router;
+    hkMemorySystem::FlagBits eMemFlags;
+    BSFixedString Name;
+    unsigned int uiStackSize;
+    unsigned int iThreadID;
+    bool bInit;
+};
+
+extern unsigned int uibhkSystemMainThreadInitCalled;
+extern BSSpinLock bhkThreadMemoryRouter_LockS;
+
+// src: PC_PDB_2019 0x141dd63a0
+void bhkThreadMemoryRouter::Init()
+{
+    while (!uibhkSystemMainThreadInitCalled)
+        Sleep(1);
+    if (!bInit && !hkMemoryRouter::getInstancePtr())
+    {
+        bhkThreadMemoryRouter_LockS.Lock();
+        if (eMemFlags & hkMemorySystem::FLAG_PERSISTENT)
+            static_cast<bhkMemoryRouterAccess&>(Router).setUserData(&ThreadMemory);
+        hkMemorySystem& system = hkMemorySystem::getInstance();
+        system.threadInit(Router, Name, eMemFlags);
+        hkBaseSystem::initThread(&Router);
+        bhkThreadMemoryRouter_LockS.Unlock();
+        iThreadID = GetCurrentThreadId();
+        bInit = true;
+    }
+}
+}   // namespace ns_bhkThreadMemoryRouter_Init
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141dd64c0
 namespace ns_bhkThreadMemoryRouter_Quit {
@@ -409,7 +502,7 @@ struct Object
 extern void* bhkMemorySystem_vftable[];
 void bhkThreadMemorySource_ctor(void*, unsigned int);
 void hkSolverAllocator_ctor(void*);
-void hkThreadMemory_ctor_void(void*);
+void hkThreadMemory_ctor(void*);
 void hkMemoryRouter_ctor(void*);
 void hkMemorySystem_FrameInfo_ctor(void*, unsigned int);
 
@@ -418,7 +511,7 @@ Object* bhkMemorySystem_ctor(Object* apThis)
 	apThis->pVtable = bhkMemorySystem_vftable;
 	bhkThreadMemorySource_ctor(&apThis->k10, 0x20000000);
 	hkSolverAllocator_ctor(&apThis->kf0);
-	hkThreadMemory_ctor_void(&apThis->k560);
+	hkThreadMemory_ctor(&apThis->k560);
 	hkMemoryRouter_ctor(&apThis->k720);
 	hkMemorySystem_FrameInfo_ctor(&apThis->k7a0, 0);
 	return apThis;
@@ -571,6 +664,69 @@ hkMemoryRouter* bhkMemorySystem::mainInit(const FrameInfo& arInfo, hkFlags<FlagB
     return &MainRouter;
 }
 }   // namespace ns_bhkMemorySystem_mainInit
+
+// @f4 0x141dd69b0
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_bhkMemorySystem_mainQuit {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+
+class hkMemorySystem
+{
+public:
+    enum FlagBits
+    {
+        FLAG_PERSISTENT = 1,
+        FLAG_TEMPORARY = 2
+    };
+
+    virtual ~hkMemorySystem();
+    virtual hkMemoryRouter* mainInit(void* a, void* b);
+    virtual hkResult mainQuit(hkFlags<FlagBits, int> aFlags) = 0;
+    virtual void threadInit(hkMemoryRouter& r, const char* name, hkFlags<FlagBits, int> f);
+    virtual void threadQuit(hkMemoryRouter& r, hkFlags<FlagBits, int> f);
+
+    char m_pad8[0x10 - 0x8];
+};
+
+class hkSolverAllocator
+{
+public:
+    void setBuffer(void* apBuffer, int aiSize);
+    __forceinline int getBufferSize() const { return int(m_bufferEnd - m_bufferStart); }
+
+    void* m_vtable;
+    char* m_bufferStart;
+    char* m_bufferEnd;
+};
+
+class bhkMemorySystem : public hkMemorySystem
+{
+public:
+    virtual hkResult mainQuit(hkFlags<hkMemorySystem::FlagBits, int> aFlags);
+
+    char ThreadMemorySource[0xf0 - 0x10];
+    hkSolverAllocator SolverAllocator;
+    char m_pad108[0x720 - 0x108];
+    hkMemoryRouter MainRouter;
+};
+
+// src: PC_PDB_2019 0x141dd69b0
+hkResult bhkMemorySystem::mainQuit(hkFlags<hkMemorySystem::FlagBits, int> aFlags)
+{
+    threadQuit(MainRouter, aFlags);
+    if (aFlags.anyIsSet(FLAG_TEMPORARY))
+    {
+        if (SolverAllocator.getBufferSize())
+        {
+            VirtualFree(SolverAllocator.m_bufferStart, 0, MEM_RELEASE);
+            SolverAllocator.setBuffer(0, 0);
+        }
+    }
+    return HK_SUCCESS;
+}
+}   // namespace ns_bhkMemorySystem_mainQuit
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141dd6a50
 namespace ns_bhkMemorySystem_threadInit {
@@ -944,14 +1100,14 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
-void ScrapHeap_Allocate_u_int64_u_int64(void*, uint64_t, uint32_t);
+void ScrapHeap_Allocate(void*, uint64_t, uint32_t);
 
 void bhkLifoAllocator_blockAlloc(void*, int32_t value2)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), value2, 16);
+    ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), value2, 16);
 }
 }   // namespace ns_bhkLifoAllocator_blockAlloc
 
@@ -1098,3 +1254,68 @@ void hkMemoryRouter_setUserData(C* self, void* value)
     self->unk70 = value;
 }
 }   // namespace ns_hkMemoryRouter_setUserData
+
+// @f4 0x142af9330
+namespace ns_init_bhkThreadMemoryRouter_LockS {
+extern uint32_t bhkThreadMemoryRouter_LockS_uiLockCount;
+
+// Static initialiser: clears the value.
+void init_bhkThreadMemoryRouter_LockS()
+{
+    bhkThreadMemoryRouter_LockS_uiLockCount = 0;
+}
+}   // namespace ns_init_bhkThreadMemoryRouter_LockS
+
+// @f4 0x142af9340
+namespace ns_init_AllocNameC_bhkMemory {
+class BSFixedString;
+
+extern BSFixedString AllocNameC_bhkMemory;
+extern BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
+extern int atexit_atonexit(void (*callback)());
+extern void atexit_AllocNameC_bhkMemory();
+
+// src: The initializer's string literal supplies the name.
+void InitializeBhkMemorySystemFixedString()
+{
+    BSFixedString_ctor_char(&AllocNameC_bhkMemory, "bhkMemorySystem");
+    atexit_atonexit(atexit_AllocNameC_bhkMemory);
+}
+}   // namespace ns_init_AllocNameC_bhkMemory
+
+// @f4 0x142af9370
+namespace ns_init_tempAlloc {
+void atexit_tempAlloc();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_tempAlloc()
+{
+    atexit_atonexit(atexit_tempAlloc);
+}
+}   // namespace ns_init_tempAlloc
+
+// @f4 0x142c008f0
+namespace ns_atexit_AllocNameC_bhkMemory {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char AllocNameC_bhkMemory;
+void BSFixedString_dtor(void *object);
+
+void atexit_AllocNameC_bhkMemory() { BSFixedString_dtor(&AllocNameC_bhkMemory); }
+}   // namespace ns_atexit_AllocNameC_bhkMemory
+
+// @f4 0x142c00900
+namespace ns_atexit_tempAlloc {
+// generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
+
+extern unsigned char bhkLifoAllocator_vftable[];
+extern void* tempAlloc;
+void hkMemoryAllocator_dtor(void*);
+
+void atexit_tempAlloc()
+{
+    tempAlloc = bhkLifoAllocator_vftable;
+    hkMemoryAllocator_dtor(&tempAlloc);
+}
+}   // namespace ns_atexit_tempAlloc

@@ -51,12 +51,12 @@ struct GlobalContext
 
 extern GlobalContext* bnet_g_bnet;
 
-OwnedResult bnet_TransportFactory_Create_2(void* apSource, ValueArg aValue, const OptionalStorage& arOptional);
+OwnedResult bnet_TransportFactory_Create_Optional(void* apSource, ValueArg aValue, const OptionalStorage& arOptional);
 
 // src: reasoned (bnet wrapper forwarding optional context value to factory)
 OwnedResult bnet_TransportFactory_Create(void* apSource, ValueArg aValue)
 {
     OptionalStorage kOpt = bnet_g_bnet->bnet_Network_GetHttpRequestTimeout();
-    return bnet_TransportFactory_Create_2(apSource, aValue, kOpt);
+    return bnet_TransportFactory_Create_Optional(apSource, aValue, kOpt);
 }
 }   // namespace ns_bnet_TransportFactory_Create

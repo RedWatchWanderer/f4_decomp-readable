@@ -1,520 +1,635 @@
 // Functions of shared/tesforms/world/TESObjectREFR in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "NiPoint3A.h"
-#include "BSHandleRefObject.h"
-#include "BSTEventSink.h"
-#include "IAnimationGraphManagerHolder.h"
-#include "IKeywordFormBase.h"
-#include "ActorValueOwner.h"
-#include <intrin.h>
-#include <float.h>
-#include <math.h>
+#include "BSTArray.h"
+#include "BSScrapArray.h"
+#include "NiRefObject.h"
+#include "NiPoint3.h"
+#include "NiMatrix3.h"
+#include "NiTransform.h"
+#include "NiPointer.h"
+#include <xmmintrin.h>
 
-// @f4 0x1403ed0f0
+// @f4 0x1404076a0
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-#pragma push_macro("V1")
-#pragma push_macro("V10")
-namespace ns_TESObjectREFR_InitItemImpl {
-#define NIPOINT3_SPECIAL_MEMBERS
-#define NIPOINT3COPY_SPECIAL_MEMBERS
-#define NIPOINT3OPS_SPECIAL_MEMBERS
+namespace ns_TESObjectREFR_InitHavokForWaterfall {
+#define NIPOINT3COPY_SPECIAL_MEMBERS 1
+// src: PC_PDB_2019 0x1404076a0
+#define BSTARRAY_SPECIAL_MEMBERS 1
+#define BSSCRAPARRAY_SPECIAL_MEMBERS 1
+#define NIPOINT3_SPECIAL_MEMBERS 1
+#define NIPOINT3OPS_SPECIAL_MEMBERS 1
 
-#define V1(n) virtual void vf##n();
-#define V10(n) V1(n##0) V1(n##1) V1(n##2) V1(n##3) V1(n##4) V1(n##5) V1(n##6) V1(n##7) V1(n##8) V1(n##9)
+extern float fBS2HkScaleSC_TESObjectREFR;
+extern float fDefaultWaterfallCurrentVelocity_uValue_str;
+extern float real_3f800000;
+extern float real_3f000000;
 
-class Actor;
-class TESFile;
-class TESRace;
-class TESNPC;
-class TESObjectCELL;
-class TESObjectREFR;
-class TESWorldSpace;
-class TESActorBase;
-class BGSLocation;
-class BGSLocationRefType;
-class MapMarkerData;
-struct REFR_LOCK;
-struct INSTANCE_FILTER;
+class bhkWorld;
+class bhkNPCollisionObject;
+class hknpBSWorld;
+class NiAVObject;
+class NiCamera;
 
-void *AllocateDefaultAlignedBytes(size_t size);
+void hknpBSWorld_markForWrite(const hknpBSWorld* pWorld); // hknpBSWorld::markForWrite
+void hknpBSWorld_unmarkForWrite(const hknpBSWorld* pWorld); // hknpBSWorld::unmarkForWrite
+void hknpBSWorld_unmarkForRead(const hknpBSWorld* pWorld); // hknpBSWorld::unmarkForRead
 
-static __forceinline bool IsValid(const NiPoint3 &arPoint) {
-    return _finite(arPoint.x) && _finite(arPoint.y) && _finite(arPoint.z) && !_isnan(arPoint.x) && !_isnan(arPoint.y) &&
-           !_isnan(arPoint.z);
-}
-
-template <int I, int J> class BSUntypedPointerHandle {
+// src: PDB 1.10.155 (size 0x4, member uiFilter, constructors)
+class CFilter
+{
 public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
-    unsigned int iBits;
+    CFilter(unsigned int uiFilter);
+    unsigned int GetLowerBits() const { return uiFilter & 0xffffu; }
+    void SetSystemGroup(unsigned short usGroup) { uiFilter = GetLowerBits() | (static_cast<unsigned int>(usGroup) << 16); }
+    void SetSubSystemFlag(unsigned int uiBit) { uiFilter |= (1u << uiBit); }
+    unsigned int uiFilter;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
-typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
-typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
-
-class TESForm {
+// src: PDB 1.10.155 (members, the two-argument constructor)
+class NiUpdateData
+{
 public:
-    V10(0) V10(1)
-    V1(20) V1(21)
-    virtual void InitItemImpl();
-    V1(23) V1(24) V1(25) V1(26) V1(27) V1(28) V1(29)
-    V10(3)
-    virtual void SetDelete(bool abDelete);
-    V1(41) V1(42) V1(43) V1(44) V1(45) V1(46) V1(47) V1(48) V1(49)
-    V10(5) V10(6) V10(7)
-    virtual bool GetIgnoresDestructible();
-    V1(81) V1(82) V1(83) V1(84) V1(85) V1(86) V1(87) V1(88) V1(89)
-    V10(9) V10(10) V10(11) V10(12) V10(13)
-    V1(140) V1(141) V1(142) V1(143) V1(144)
-    virtual TESRace *GetVisualsRace();
-    V1(146) V1(147) V1(148) V1(149)
-    V10(15) V10(16) V10(17) V10(18)
-    virtual TESObjectCELL *GetSaveParentCell();
-    V1(191) V1(192) V1(193) V1(194) V1(195) V1(196) V1(197) V1(198) V1(199)
-    V10(20) V10(21) V10(22) V10(23) V10(24) V10(25)
-    virtual void InitEditorLocation();
-    virtual void SetLifeState(int aState);
-
-    TESFile *GetFile(int aiIndex);
-    void SetDisabled(bool abDisabled);
-    void SetDestructible(bool abVal);
-    static TESForm *GetFormByNumericID(unsigned aiSearchID);
-    bool IsInitialized() const { return (iFormFlags >> 3) & 1; }
-    bool IsDeleted() const { return (iFormFlags >> 5) & 1; }
-    bool IsFlag9() const { return (iFormFlags >> 9) & 1; }
-    bool IsFlag23() const { return (iFormFlags >> 23) & 1; }
-    bool IsDisabled() const { return (iFormFlags >> 11) & 1; }
-
-    void *pad08;
-    unsigned iFormFlags;
-    unsigned iFormID;
-    char pad18[2];
-    unsigned char cFormType;
-    char pad1b[5];
+    float fTime;
+    uint32_t unk004;
+    NiCamera* pCamera;
+    unsigned int Flags;
+    unsigned int RenderObjects;
+    unsigned int FadeNodeDepth;
+    uint32_t unk01c;
 };
 
-extern bool TESFile_GetMaster(const TESFile *self);
-extern void TESForm_SetInitialized(TESForm *self, bool abInit);
-extern void Actor_CalculateMount(Actor *self);
-extern void Actor_SetNotShowOnStealthMeter(Actor *self, bool abShow);
-extern bool TESObjectREFR_GetEnableStateInverse(TESObjectREFR *self);
-
-class TESFile {
-public:
-    unsigned char GetCompileIndex();
-};
-
-class TESObjectDOOR : public TESForm {
-public:
-    char pad20[0x110];
-    unsigned char flags;
-};
-
-class TESFullName {
-public:
-    V1(0) V1(1) V1(2) V1(3) V1(4) V1(5) V1(6) V1(7)
-    virtual char *GetFullName();
-};
-
-class BGSLocation : public TESForm, public TESFullName {
-public:
-    static unsigned GetPluginLocData(ObjectRefHandle ahRef);
-    void AddSpecialRef(TESObjectREFR *apRef);
-};
-
-class TESActorBaseData {
-public:
-    virtual ~TESActorBaseData();
-    bool GetUsesLeveledTemplate(unsigned aCheckFlags) const;
-    void CalcTemplateForRef(TESObjectREFR *apRef, bool abSkipInit);
-    bool GetFlag6() const { return (actorBaseFlags >> 6) & 1; }
-    unsigned actorBaseFlags;
-};
-
-class TESBoundAnimObject : public TESForm {
-public:
-    char pad20[0x48];
-};
-
-class TESActorBase : public TESBoundAnimObject, public TESActorBaseData {
-};
-
-class TESNPC : public TESActorBase {
-public:
-    float GetHeight(const TESObjectREFR *apRef, TESRace *apOverrideRace);
-};
-
-class BGSDestructibleObjectForm {
-public:
-    static bool IsDestructible(TESForm *apForm);
-};
-
-class BGSLargeRefData {
-public:
-    static bool IsLargeRef(TESObjectREFR *apRef);
-    void RemoveOverlapDataForRef(unsigned auiRefID);
-    void AddOverlapDataForRef(TESObjectREFR *apRef);
-};
-
-class TESWorldSpace : public TESForm {
-public:
-    void AddMultiBoundRef(TESObjectREFR *apRef);
-    char pad20[0x238];
-    BGSLargeRefData largeRefData;
-};
-
-class TESObjectCELL : public TESForm {
-public:
-    bool GetHasLockList() const;
-    bool IsInterior() const { return (cellFlags & 1) != 0; }
-    char pad20[0x20];
-    unsigned short cellFlags;
-    char pad42[0x86];
-    TESWorldSpace *pWorldSpace;
-};
-
-class MultiBoundMarkerData {
-public:
-    MultiBoundMarkerData();
-    static void *operator new(size_t bytes) { return AllocateDefaultAlignedBytes(bytes); }
-    NiPoint3 halfExtents;
-};
-
-class MapMarkerData {
-public:
-    void SetLocationName(char *apName);
-    char pad00[0x10];
-    unsigned char flags;
-};
-
-struct REFR_LOCK {
-    void SetLocked(bool abLocked);
-};
-
-class ExtraDataList {
-public:
-    void InitItem(TESForm *apOwner);
-    void SetMultiBoundData(MultiBoundMarkerData *apData);
-};
-
-struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
-struct BGSInventoryListEvent;
-
-struct __declspec(align(16)) OBJ_REFR {
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    TESForm *pObjectReference;
-};
-
-class TESObjectREFR : public TESForm,
-                      public BSHandleRefObject,
-                      public BSTEventSink<BSActiveGraphIfInactiveEvent>,
-                      public BSTEventSink<BSAnimationGraphEvent>,
-                      public BSTEventSink<BGSInventoryListEvent>,
-                      public IAnimationGraphManagerHolder,
-                      public IKeywordFormBase,
-                      public ActorValueOwner {
-public:
-    virtual void InitItemImpl();
-
-    ObjectRefHandle GetSpawnContainer() const;
-    ObjectRefHandle GetEnableStateParent() const;
-    ObjectRefHandle GetHandle();
-    void AddReferenceItem(TESObjectREFR *apObject, int aiNumber);
-    void MarkAsPickedUp();
-    MultiBoundMarkerData *GetMultiBoundData();
-    float GetScale() const;
-    void SetScale(float afNewscale);
-    REFR_LOCK *GetLock() const;
-    void RemoveLock();
-    bool HasLeveledCreatureCalced() const;
-    bool HasLocationRefType(BGSLocationRefType *apType) const;
-    void UpdateEnableStateChildrenFlagsRecursive();
-    MapMarkerData *GetMapMarkerData();
-    BGSLocation *GetCurrentLocation() const;
-    TESWorldSpace *GetWorldspace();
-    void UpdateCachedAttractFormFlag();
-    void InitScripts();
-
-    TESObjectCELL *GetParentCell() { return pParentCell ? pParentCell : GetSaveParentCell(); }
-    bool GetStartsDead() const;
-
-    char pad60[0x58];
-    TESObjectCELL *pParentCell;
-    OBJ_REFR data;
-    char padF0[0x10];
-    ExtraDataList *spExtraList;
-    unsigned short usRefScale;
-};
-
-class Actor : public TESObjectREFR {
-public:
-    bool HasEditorLocation();
-    ActorHandle GetActorHandle();
-    void CalculateGuard();
-    TESNPC *GetNPC() const;
-    TESActorBase *GetActorBase() const;
-};
-
-inline bool TESObjectREFR::GetStartsDead() const {
-    const Actor *pActor = cFormType == 0x41 ? static_cast<const Actor *>(this) : 0;
-    if (pActor && iFormID != 7)
-        return IsFlag9();
-    if (IsFlag23())
-        return true;
-    return false;
-}
-
-enum PROCESS_TYPE {};
-
-class ProcessLists {
-public:
-    void RemoveReference(ActorHandle ahActor, PROCESS_TYPE aWhichList);
-};
-
-class BGSSaveLoadGame {
-public:
-    bool IsFormUnloaded(unsigned aiFormID) const;
-};
-
-class VATS {
-public:
-    void InitVATSActor(Actor *apActor);
-};
-
-namespace BGSMod {
-namespace Template {
-class Items {
-public:
-    static bool CreateInstanceDataForReference(TESObjectREFR *apRef, const INSTANCE_FILTER *apInstanceFilter, bool abUseDefault);
-};
-}
-}
-
-namespace GamePlayFormulas {
-float GetActorRunSpeed(ActorValueOwner *apActor, float afEquippedWeight, bool abSneaking, bool abSprinting);
-}
-
-namespace Workshop {
-void InitWorkshopItem(TESObjectREFR &arRefr);
-}
-
-template <class T> class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer &aRhs) : m_pObject(aRhs.m_pObject) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer &operator=(T *apObject) {
-        T *pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T *() const { return m_pObject; }
-    T *operator->() const { return m_pObject; }
-    T *m_pObject;
-};
-
-template <class Handle> class BSPointerHandleManager {
-public:
-    struct Entry {
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
+namespace BSCurrent
+{
+    class Action
+    {
+    public:
+        enum TYPE
+        {
+            kType3 = 3
+        };
     };
-};
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
-extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-template <class T, class Manager> class BSPointerHandleManagerInterface {
+    // src: PDB 1.10.155 (members, Add)
+    class ActionArray
+    {
+    public:
+        Action* Add(const __m128& kLinear, const __m128& kAngular, const __m128& kPosition, const __m128& kDirection, Action::TYPE eType);
+        __m128* pBuffer;
+        unsigned int uiBufferSize;
+        unsigned int uiEffectiveSize;
+        unsigned int GetCount() const { return uiCount; }
+        unsigned int uiCount;
+    };
+}
+
+namespace BGSWaterCollisionManager
+{
+    class BGSWaterUpdateI
+    {
+    public:
+        void SetCurrent(BSCurrent::ActionArray* pCurrent);
+        uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068, unk070;
+    };
+
+    // src: PDB 1.10.155 (constructor taking the collision object)
+    class bhkWaterfall : public BGSWaterUpdateI
+    {
+    public:
+        bhkWaterfall(bhkNPCollisionObject* pCollisionObject);
+    };
+}
+
+// src: PDB 1.10.155 (the spWorldNP member at 0x60)
+class bhkWorld
+{
 public:
-    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut);
+    uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058;
+    hknpBSWorld* GetWorldNP() const { return spWorldNP; }
+    hknpBSWorld* spWorldNP;
 };
-template <class T, class Manager>
-bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle,
-                                                                  NiPointer<T> &spSmartPointerOut) {
-    const unsigned int iBits = aHandle.iBits;
-    if (iBits) {
-        const unsigned int iIndex = iBits & 0x1fffff;
-        const unsigned int iAge = iBits & 0x3e00000;
-        BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
-        if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-            (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
-            spSmartPointerOut = 0;
+
+class ExtraDataList
+{
+public:
+    void SetWater(BGSWaterCollisionManager::BGSWaterUpdateI* pWater);
+    void GetWaterCurrentZoneLinearVelocity(NiPoint3& kLinearVelocity) const;
+    void GetWaterCurrentZoneAngularVelocity(NiPoint3& kAngularVelocity) const;
+    BSCurrent::ActionArray* GetWaterCurrentActionArray(bool bCreate, unsigned int uiSize);
+    void ClearWaterCurrentActionArray();
+};
+
+template <class TSmartObject, template <class> class TSmartPolicy>
+class BSTSmartPointer
+{
+public:
+    TSmartObject* get() const { return pPtr; }
+    TSmartObject* operator->() const { return get(); }
+    TSmartObject* pPtr;
+};
+
+template <class TSmartObject>
+struct BSTSmartPointerIntrusiveRefCount;
+
+class TESObjectCELL
+{
+public:
+    bhkWorld* GetbhkWorld() const;
+    void AddWaterObject(BGSWaterCollisionManager::BGSWaterUpdateI& rWater);
+};
+
+// src: PDB 1.10.155 (object base with IsNode in slot 4 and IsTriShape in slot 10; the other slots by their offset)
+class NiObject : public NiRefObject
+{
+public:
+    virtual void unknown010();
+    virtual void unknown018();
+    virtual class NiNode* IsNode();
+    virtual void unknown028();
+    virtual void unknown030();
+    virtual void unknown038();
+    virtual void unknown040();
+    virtual void unknown048();
+    virtual class BSTriShape* IsTriShape();
+    virtual void unknown058();
+    virtual void unknown060();
+    virtual void unknown068();
+    virtual void unknown070();
+    virtual void unknown078();
+    virtual void unknown080();
+    virtual void unknown088();
+    virtual void unknown090();
+    virtual void unknown098();
+    virtual void unknown0a0();
+    virtual void unknown0a8();
+    virtual void unknown0b0();
+    virtual void unknown0b8();
+    virtual void unknown0c0();
+    virtual void unknown0c8();
+    virtual void unknown0d0();
+    virtual void unknown0d8();
+    virtual void unknown0e0();
+    virtual void unknown0e8();
+    virtual void unknown0f0();
+    virtual void unknown0f8();
+    virtual void unknown100();
+    virtual void unknown108();
+    virtual void unknown110();
+    virtual void unknown118();
+    virtual void unknown120();
+    virtual void unknown128();
+    virtual void unknown130();
+    virtual void unknown138();
+};
+
+// src: PDB 1.10.155 (members m_kWorld and m_kWorldBound, SetAppCulled in slot 45, Update)
+struct NiBound
+{
+    NiPoint3 m_kCenter;
+    float GetRadius() const { return m_fRadius; }
+    float m_fRadius;
+};
+
+class NiAVObject : public NiObject
+{
+public:
+    virtual void unknown140();
+    virtual void unknown148();
+    virtual void unknown150();
+    virtual void unknown158();
+    virtual void unknown160();
+    virtual void SetAppCulled(bool bAppCulled);
+    void Update(NiUpdateData& kUpdateData);
+    uint64_t unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068;
+    NiTransform m_kWorld;
+    const NiTransform& GetWorldTransform() const { return m_kWorld; }
+    const NiPoint3& GetWorldTranslate() const { return GetWorldTransform().m_Translate; }
+    const NiMatrix3& GetWorldRotate() const { return GetWorldTransform().m_Rotate; }
+    const NiBound& GetWorldBound() const { return m_kWorldBound; }
+    NiBound m_kWorldBound;
+    uint64_t unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118;
+};
+
+class BSTriShape : public NiAVObject
+{
+};
+
+class NiNode : public NiAVObject
+{
+public:
+    uint64_t unk120;
+    NiAVObject** pChildren;
+    uint16_t unk130;
+    unsigned short usChildCount;
+    unsigned int GetArrayCount() const { return usChildCount; }
+    NiAVObject* GetChildUnchecked(unsigned int uiIndex) const { return pChildren[uiIndex]; }
+    NiAVObject* GetAt(unsigned int uiIndex) const { if (GetArrayCount() > uiIndex) return GetChildUnchecked(uiIndex); return 0; }
+};
+
+// src: PDB 1.10.155 (AddToWorld in slot 46, SetCollisionFilterInfo in slot 48, GetCollisionFilterInfo)
+class bhkNPCollisionObject : public NiObject
+{
+public:
+    virtual void unknown140();
+    virtual void unknown148();
+    virtual void unknown150();
+    virtual void unknown158();
+    virtual void unknown160();
+    virtual void unknown168();
+    virtual void AddToWorld(bhkWorld& rWorld);
+    virtual void unknown178();
+    virtual bool SetCollisionFilterInfo(CFilter kFilter);
+    CFilter GetCollisionFilterInfo() const;
+};
+
+// src: PDB 1.10.155 (Get3D in slot 140, pParentCell at 0xb8, spExtraList at 0x100; the other slots by their offset)
+class TESObjectREFR
+{
+public:
+    virtual ~TESObjectREFR();
+    virtual void unknownVirtual008();
+    virtual void unknown010();
+    virtual void unknown018();
+    virtual void unknown020();
+    virtual void unknown028();
+    virtual void unknown030();
+    virtual void unknown038();
+    virtual void unknown040();
+    virtual void unknown048();
+    virtual void unknown050();
+    virtual void unknown058();
+    virtual void unknown060();
+    virtual void unknown068();
+    virtual void unknown070();
+    virtual void unknown078();
+    virtual void unknown080();
+    virtual void unknown088();
+    virtual void unknown090();
+    virtual void unknown098();
+    virtual void unknown0a0();
+    virtual void unknown0a8();
+    virtual void unknown0b0();
+    virtual void unknown0b8();
+    virtual void unknownVirtual0c0();
+    virtual void unknown0c8();
+    virtual void unknown0d0();
+    virtual void unknown0d8();
+    virtual void unknown0e0();
+    virtual void unknown0e8();
+    virtual void unknown0f0();
+    virtual void unknown0f8();
+    virtual void unknown100();
+    virtual void unknownVirtual108();
+    virtual void unknown110();
+    virtual void unknown118();
+    virtual void unknown120();
+    virtual void unknown128();
+    virtual void unknown130();
+    virtual void unknown138();
+    virtual void unknown140();
+    virtual void unknown148();
+    virtual void unknown150();
+    virtual void unknown158();
+    virtual void unknown160();
+    virtual void unknown168();
+    virtual void unknown170();
+    virtual void unknown178();
+    virtual void unknown180();
+    virtual void unknown188();
+    virtual void unknown190();
+    virtual void unknown198();
+    virtual void unknown1a0();
+    virtual void unknown1a8();
+    virtual void unknown1b0();
+    virtual void unknown1b8();
+    virtual void unknown1c0();
+    virtual void unknown1c8();
+    virtual void unknown1d0();
+    virtual void unknown1d8();
+    virtual void unknown1e0();
+    virtual void unknown1e8();
+    virtual void unknown1f0();
+    virtual void unknown1f8();
+    virtual void unknown200();
+    virtual void unknown208();
+    virtual void unknown210();
+    virtual void unknown218();
+    virtual void unknown220();
+    virtual void unknown228();
+    virtual void unknown230();
+    virtual void unknown238();
+    virtual void unknown240();
+    virtual void unknown248();
+    virtual void unknown250();
+    virtual void unknown258();
+    virtual void unknown260();
+    virtual void unknown268();
+    virtual void unknown270();
+    virtual void unknown278();
+    virtual void unknown280();
+    virtual void unknown288();
+    virtual void unknown290();
+    virtual void unknown298();
+    virtual void unknown2a0();
+    virtual void unknown2a8();
+    virtual void unknown2b0();
+    virtual void unknown2b8();
+    virtual void unknown2c0();
+    virtual void unknown2c8();
+    virtual void unknown2d0();
+    virtual void unknown2d8();
+    virtual void unknown2e0();
+    virtual void unknown2e8();
+    virtual void unknown2f0();
+    virtual void unknown2f8();
+    virtual void unknown300();
+    virtual void unknown308();
+    virtual void unknown310();
+    virtual void unknown318();
+    virtual void unknown320();
+    virtual void unknown328();
+    virtual void unknown330();
+    virtual void unknown338();
+    virtual void unknown340();
+    virtual void unknown348();
+    virtual void unknown350();
+    virtual void unknown358();
+    virtual void unknown360();
+    virtual void unknown368();
+    virtual void unknown370();
+    virtual void unknown378();
+    virtual void unknown380();
+    virtual void unknown388();
+    virtual void unknown390();
+    virtual void unknown398();
+    virtual void unknown3a0();
+    virtual void unknown3a8();
+    virtual void unknown3b0();
+    virtual void unknown3b8();
+    virtual void unknown3c0();
+    virtual void unknown3c8();
+    virtual void unknown3d0();
+    virtual void unknown3d8();
+    virtual void unknown3e0();
+    virtual void unknown3e8();
+    virtual void unknown3f0();
+    virtual void unknown3f8();
+    virtual void unknown400();
+    virtual void unknown408();
+    virtual void unknown410();
+    virtual void unknown418();
+    virtual void unknown420();
+    virtual void unknown428();
+    virtual void unknown430();
+    virtual void unknown438();
+    virtual void unknown440();
+    virtual void unknown448();
+    virtual void unknown450();
+    virtual void unknown458();
+    virtual NiAVObject* Get3D() const;
+    TESObjectCELL* GetParentCell() const { return pParentCell; }
+    ExtraDataList* GetExtraList() const { return spExtraList.get(); }
+    void InitHavokForWaterfall();
+
+    uint64_t unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0;
+    TESObjectCELL* pParentCell;
+    uint64_t unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8;
+    BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;
+    unsigned short usRefScale;
+    unsigned char eModelState;
+    bool bPredestroyed;
+    uint32_t unk10c;
+};
+
+template <class TArrayItem, class TArrayAllocator>
+class BSTArray : public TArrayAllocator, public BSTArrayBase
+{
+public:
+    ~BSTArray() { Clear(); }
+    void Clear()
+    {
+        if (QBuffer())
+        {
+            ReleaseBuffer();
+            this->size = 0;
         }
-    } else {
-        spSmartPointerOut = 0;
     }
-    return spSmartPointerOut.m_pObject != 0;
-}
-typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefrHandleInterface;
+    void ReleaseBuffer() { TArrayAllocator::Deallocate(); }
+    unsigned int QSize() const { return this->size; }
+    bool empty() const { return QSize() == 0; }
+    TArrayItem& operator[](unsigned int uiIndex) { return static_cast<TArrayItem*>(QBuffer())[uiIndex]; }
+};
 
-static __forceinline NiPointer<TESObjectREFR> LookupRefr(const ObjectRefHandle &ahHandle) {
-    NiPointer<TESObjectREFR> spRefr;
-    RefrHandleInterface::GetSmartPointer(ahHandle, spRefr);
-    return spRefr;
-}
+namespace
+{
+    static inline float ScaleToHavok(float fGameUnits) { return fBS2HkScaleSC_TESObjectREFR * fGameUnits; }
+    static inline void ScaleToHavok(NiPoint3& rPoint) { rPoint *= fBS2HkScaleSC_TESObjectREFR; }
 
-extern __declspec(thread) unsigned BGSSaveLoadGame_iThreadSpecificFlags;
-extern NiPoint3 NiPoint3_ZERO_2;
-extern TESForm *pBoundMarker_2;
-extern TESForm *pRoomMarker_2;
-extern TESForm *pMapMarker_2;
-extern Actor *TESObjectREFR_pPlayerRefr;
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
-extern BGSSaveLoadGame *pSaveLoadGame_2;
-extern Actor *pPlayer_2;
-extern VATS *BSTSingletonSDMBase_pinstanceS_57;
-extern float bhkCharacterController_fGravFrictionDampSpeed;
-extern float DEG_360_TESObjectREFR;
-
-// src: PC_PDB_2019 0x1403ed0f0
-void TESObjectREFR::InitItemImpl() {
-    if (IsInitialized())
-        return;
-    if (data.pObjectReference && data.pObjectReference->IsDeleted())
-        SetDelete(true);
-    if (!IsValid(data.Location))
-        static_cast<NiPoint3 &>(data.Location) = NiPoint3_ZERO_2;
-    if (!IsValid(data.Angle))
-        static_cast<NiPoint3 &>(data.Angle) = NiPoint3_ZERO_2;
-    spExtraList->InitItem(this);
-    NiPointer<TESObjectREFR> spspawncontref = LookupRefr(GetSpawnContainer());
-    if (spspawncontref) {
-        spspawncontref->AddReferenceItem(this, 1);
-        MarkAsPickedUp();
+    static inline const NiPoint4& GetMatrixCol(const NiMatrix3& rMat, unsigned int uiCol)
+    {
+        return rMat.m_pEntry[uiCol];
     }
-    TESForm *pBase = data.pObjectReference;
-    if (pBase == pBoundMarker_2 || pBase == pRoomMarker_2) {
-        float fScale = (float)usRefScale / 100.0f;
-        if (pBase && pBase->cFormType == 0x2d)
-            fScale *= static_cast<TESNPC *>(pBase)->GetHeight(this, GetVisualsRace());
-        if (fScale != 1.0f) {
-            MultiBoundMarkerData *pData = GetMultiBoundData();
-            if (!pData) {
-                pData = new MultiBoundMarkerData;
-                spExtraList->SetMultiBoundData(pData);
+    static inline float GetMatrixEntry(const NiMatrix3& rMat, unsigned int uiCol, unsigned int uiRow)
+    {
+        return GetMatrixCol(rMat, uiCol).m_pt[uiRow];
+    }
+
+    template <unsigned int UILane>
+    static inline void SetQuadComponent(__m128& rQuad, float fValue)
+    {
+        rQuad.m128_f32[UILane] = fValue;
+    }
+    static inline void SetQuadXYZ(__m128& rQuad, float fX, float fY, float fZ)
+    {
+        SetQuadComponent<0>(rQuad, fX);
+        SetQuadComponent<1>(rQuad, fY);
+        SetQuadComponent<2>(rQuad, fZ);
+    }
+    static inline void SetQuadW(__m128& rQuad, float fW)
+    {
+        SetQuadComponent<3>(rQuad, fW);
+    }
+
+    // src: PDB 1.10.155 (the collector holding the current planes and the 3D root)
+    class CurrentPlaneCollector : public BSTArray<NiAVObject*, BSScrapArrayAllocator>
+    {
+    public:
+        explicit CurrentPlaneCollector(NiAVObject* p3D) : sp3D(p3D) {}
+        NiAVObject* GetRoot() const { return sp3D; }
+        NiPointer<NiAVObject> sp3D;
+    };
+
+    // Closure capture for the collision object traversal callback.
+    struct CollisionObjectCapture
+    {
+        explicit CollisionObjectCapture(bhkNPCollisionObject*& rpCollisionObject) : rpCollisionObject(rpCollisionObject) {}
+        bhkNPCollisionObject*& rpCollisionObject;
+    };
+
+    // Byte at 0x1539 in the thread-local block (stand-in until a shared header names it).
+    extern __declspec(thread) uint8_t bhkAutoWorldMark_UseEmptyMarks;
+
+    // src: PDB 1.10.155 (the world write access taken for the waterfall registration; layout read from the bytes)
+    class WorldAccessGuard
+    {
+    public:
+        explicit WorldAccessGuard(bhkWorld* pWorld) : iMode(1)
+        {
+            Acquire(pWorld);
+        }
+        ~WorldAccessGuard()
+        {
+            Release();
+        }
+        void Acquire(bhkWorld* pWorld)
+        {
+            if (!bhkAutoWorldMark_UseEmptyMarks)
+            {
+                this->pWorldNP = pWorld->GetWorldNP();
+                if (this->pWorldNP)
+                    MarkForWrite();
             }
-            pData->halfExtents = NiPoint3(pData->halfExtents) * GetScale();
-            SetScale(1.0f);
+            else
+            {
+                this->pWorldNP = 0;
+                iMode = 2;
+            }
         }
-        TESObjectCELL *pCell = GetParentCell();
-        if (pCell && !pCell->IsInterior()) {
-            TESWorldSpace *pWorld = pCell->pWorldSpace;
-            if (pWorld)
-                pWorld->AddMultiBoundRef(this);
+        void Release()
+        {
+            if (pWorldNP)
+            {
+                if (!iMode)
+                    UnmarkForRead();
+                else
+                    UnmarkForWrite();
+            }
         }
-    }
-    TESForm *pDoor = data.pObjectReference;
-    if (pDoor && pDoor->cFormType == 0x20 && (static_cast<TESObjectDOOR *>(pDoor)->flags & 2) && GetLock())
-        RemoveLock();
-    BGSMod::Template::Items::CreateInstanceDataForReference(this, 0, true);
-    Actor *pActor = cFormType == 0x41 ? static_cast<Actor *>(this) : 0;
-    if (pActor) {
-        if (!pActor->HasEditorLocation())
-            pActor->InitEditorLocation();
-        if (pActor != TESObjectREFR_pPlayerRefr && GetStartsDead()) {
-            pActor->SetLifeState(2);
-            ProcessLists *pLists = BSTSingletonSDMBase_pinstanceS_15;
-            pLists->RemoveReference(pActor->GetActorHandle(), static_cast<PROCESS_TYPE>(3));
-        }
-        pActor->CalculateGuard();
-        Actor_CalculateMount(pActor);
-        Actor_SetNotShowOnStealthMeter(pActor, pActor->GetNPC() && pActor->GetNPC()->GetFlag6());
-        TESActorBase *pActorBase = pActor->GetActorBase();
-        if (pActorBase->GetUsesLeveledTemplate(0xffffffff) && !HasLeveledCreatureCalced() &&
-            !pSaveLoadGame_2->IsFormUnloaded(iFormID))
-            pActorBase->CalcTemplateForRef(this, true);
-        Actor *pPlayer = pPlayer_2;
-        if (pActor == pPlayer) {
-            float fSpeed = GamePlayFormulas::GetActorRunSpeed(pPlayer, 0.0f, false, false);
-            if (fSpeed > 0.0f)
-                bhkCharacterController_fGravFrictionDampSpeed = fSpeed;
-        }
-        BSTSingletonSDMBase_pinstanceS_57->InitVATSActor(pActor);
-    }
-    TESFile *pFile = GetFile(-1);
-    if (pFile && !TESFile_GetMaster(pFile)) {
-        unsigned uiFormID = iFormID;
-        if ((unsigned char)(uiFormID >> 24) != pFile->GetCompileIndex() || HasLocationRefType(0)) {
-            TESForm *pForm = TESForm::GetFormByNumericID(BGSLocation::GetPluginLocData(GetHandle()));
-            BGSLocation *pLocation = pForm && pForm->cFormType == 0x6b ? static_cast<BGSLocation *>(pForm) : 0;
-            if (pLocation)
-                pLocation->AddSpecialRef(this);
-        }
-    }
-    bool bWasClear = (BGSSaveLoadGame_iThreadSpecificFlags & 1) == 0;
-    BGSSaveLoadGame_iThreadSpecificFlags &= ~1u;
-    NiPointer<TESObjectREFR> spenableParent = LookupRefr(GetEnableStateParent());
-    if (spenableParent) {
-        bool bInverse = TESObjectREFR_GetEnableStateInverse(this);
-        if (bInverse)
-            SetDisabled(!spenableParent->IsDisabled());
-        else
-            SetDisabled(spenableParent->IsDisabled());
-    }
-    UpdateEnableStateChildrenFlagsRecursive();
-    if (!bWasClear)
-        BGSSaveLoadGame_iThreadSpecificFlags |= 1;
-    else
-        BGSSaveLoadGame_iThreadSpecificFlags &= ~1u;
-    if (!data.pObjectReference || !data.pObjectReference->GetIgnoresDestructible())
-        SetDestructible(BGSDestructibleObjectForm::IsDestructible(data.pObjectReference));
-    float fTwoPi = DEG_360_TESObjectREFR;
-    float fAngle = fmodf(data.Angle.z, fTwoPi);
-    if (fAngle < 0.0f)
-        fAngle += fTwoPi;
-    data.Angle.z = fAngle;
-    TESForm_SetInitialized(this, true);
-    if (data.pObjectReference == pMapMarker_2) {
-        MapMarkerData *pMarker = GetMapMarkerData();
-        if (pMarker && (pMarker->flags & 8)) {
-            BGSLocation *pLocation = GetCurrentLocation();
-            if (pLocation)
-                pMarker->SetLocationName(pLocation->GetFullName());
-        }
-    }
-    if (this == pPlayer_2)
-        iFormFlags &= 0xffdfffff;
-    if (BGSLargeRefData::IsLargeRef(this) && GetFile(-1) && !TESFile_GetMaster(GetFile(-1))) {
-        TESWorldSpace *pWorld = GetWorldspace();
-        if (pWorld) {
-            pWorld->largeRefData.RemoveOverlapDataForRef(iFormID);
-            pWorld->largeRefData.AddOverlapDataForRef(this);
-        }
-    }
-    REFR_LOCK *pLock = GetLock();
-    if (pLock) {
-        TESObjectCELL *pCell = pParentCell;
-        if (pCell && pCell->IsInterior() && pCell->GetHasLockList())
-            pLock->SetLocked(true);
-    }
-    Workshop::InitWorkshopItem(*this);
-    UpdateCachedAttractFormFlag();
-    InitScripts();
+        void MarkForWrite() { hknpBSWorld_markForWrite(pWorldNP); }
+        void UnmarkForRead() { hknpBSWorld_unmarkForRead(pWorldNP); }
+        void UnmarkForWrite() { hknpBSWorld_unmarkForWrite(pWorldNP); }
+    private:
+        hknpBSWorld* pWorldNP;
+        int iMode;
+    };
 }
-}   // namespace ns_TESObjectREFR_InitItemImpl
+
+int BSVisit_TraverseScenegraphAVObjects_CurrentPlaneCollector(NiAVObject* pObject, CurrentPlaneCollector& rVisitor); // BSVisit::TraverseScenegraphAVObjects<CurrentPlaneCollector>
+int BSVisit_TraverseScenegraphNPCollision_lambda_cdd2bb87(NiAVObject* pObject, const CollisionObjectCapture& rCapture); // BSVisit::TraverseScenegraphNPCollision<lambda>
+
+// src: PC_PDB_2019 0x1404076a0
+void TESObjectREFR::InitHavokForWaterfall()
+{
+    if (!GetParentCell())
+        return;
+    NiAVObject* p3D = Get3D();
+    if (!p3D)
+        return;
+    CurrentPlaneCollector visitor(p3D);
+    BSVisit_TraverseScenegraphAVObjects_CurrentPlaneCollector(visitor.GetRoot(), visitor);
+    if (visitor.empty())
+        return;
+    NiUpdateData update;
+    update.fTime = 0.0f;
+    update.pCamera = 0;
+    update.Flags = 0;
+    update.RenderObjects = 0;
+    update.FadeNodeDepth = 0;
+    Get3D()->Update(update);
+    bhkWorld* pWorld = GetParentCell()->GetbhkWorld();
+    if (!pWorld)
+        return;
+    bhkNPCollisionObject* pcolObj = 0;
+    BSVisit_TraverseScenegraphNPCollision_lambda_cdd2bb87(Get3D(), CollisionObjectCapture(pcolObj));
+    if (!pcolObj)
+        return;
+    BGSWaterCollisionManager::bhkWaterfall* pWaterfall;
+    {
+        WorldAccessGuard guard(pWorld);
+        pcolObj->AddToWorld(*pWorld);
+        CFilter bodyFilter = pcolObj->GetCollisionFilterInfo();
+        bodyFilter.SetSystemGroup(0);
+        bodyFilter.SetSubSystemFlag(17);
+        pcolObj->SetCollisionFilterInfo(bodyFilter);
+        pWaterfall = new BGSWaterCollisionManager::bhkWaterfall(pcolObj);
+        GetExtraList()->SetWater(pWaterfall);
+        GetParentCell()->AddWaterObject(*pWaterfall);
+    }
+    __m128 angular4;
+    NiPoint3 linear3 = NiPoint3::ZERO;
+    GetExtraList()->GetWaterCurrentZoneLinearVelocity(linear3);
+    if (linear3 == NiPoint3::ZERO)
+        linear3.y = fDefaultWaterfallCurrentVelocity_uValue_str;
+    NiPoint3 angular3 = NiPoint3::ZERO;
+    GetExtraList()->GetWaterCurrentZoneAngularVelocity(angular3);
+    SetQuadXYZ(angular4, angular3.x, angular3.y, angular3.z);
+    SetQuadW(angular4, real_3f800000);
+    BSCurrent::ActionArray* pActionArray = GetExtraList()->GetWaterCurrentActionArray(false, 0x400);
+    if (!pActionArray || pActionArray->GetCount() != visitor.QSize())
+    {
+        if (pActionArray)
+            GetExtraList()->ClearWaterCurrentActionArray();
+        pActionArray = GetExtraList()->GetWaterCurrentActionArray(true, visitor.QSize() * 4);
+        for (unsigned int uiIndex = 0; uiIndex < visitor.QSize(); ++uiIndex)
+        {
+            NiAVObject* pPlane = visitor[uiIndex];
+            pPlane->SetAppCulled(true);
+            BSTriShape* pTriShape = pPlane->IsTriShape();
+            if (!pTriShape)
+            {
+                NiNode* pNode = pPlane->IsNode();
+                NiAVObject* pChild = pNode ? pNode->GetAt(0) : 0;
+                pTriShape = pChild ? pChild->IsTriShape() : 0;
+            }
+            if (pTriShape)
+            {
+                __m128 v0;
+                __m128 linear4;
+                __m128 v1;
+                NiPoint3 kPosition;
+                kPosition.x = pTriShape->GetWorldTranslate().x;
+                kPosition.y = pTriShape->GetWorldTranslate().y;
+                // Constant lane defaults for linear velocity w and position type.
+                linear4.m128_f32[3] = 0.0f;
+                v0.m128_f32[3] = 3.0f;
+                kPosition.z = pTriShape->GetWorldTranslate().z;
+                ScaleToHavok(kPosition);
+                const NiMatrix3& kRotate = pTriShape->GetWorldRotate();
+                NiPoint4 kDirection;
+                kDirection.v.x = GetMatrixEntry(kRotate, 0, 0) * NiPoint3::UNIT_Z.x + GetMatrixEntry(kRotate, 1, 0) * NiPoint3::UNIT_Z.y + GetMatrixEntry(kRotate, 2, 0) * NiPoint3::UNIT_Z.z;
+                kDirection.v.y = GetMatrixEntry(kRotate, 0, 1) * NiPoint3::UNIT_Z.x + GetMatrixEntry(kRotate, 1, 1) * NiPoint3::UNIT_Z.y + GetMatrixEntry(kRotate, 2, 1) * NiPoint3::UNIT_Z.z;
+                kDirection.v.z = GetMatrixEntry(kRotate, 0, 2) * NiPoint3::UNIT_Z.x + GetMatrixEntry(kRotate, 1, 2) * NiPoint3::UNIT_Z.y + GetMatrixEntry(kRotate, 2, 2) * NiPoint3::UNIT_Z.z;
+                NiPoint3 kLinear;
+                kLinear.x = GetMatrixEntry(kRotate, 0, 0) * linear3.x + GetMatrixEntry(kRotate, 1, 0) * linear3.y + GetMatrixEntry(kRotate, 2, 0) * linear3.z;
+                kLinear.y = GetMatrixEntry(kRotate, 0, 1) * linear3.x + GetMatrixEntry(kRotate, 1, 1) * linear3.y + GetMatrixEntry(kRotate, 2, 1) * linear3.z;
+                kLinear.z = GetMatrixEntry(kRotate, 0, 2) * linear3.x + GetMatrixEntry(kRotate, 1, 2) * linear3.y + GetMatrixEntry(kRotate, 2, 2) * linear3.z;
+                linear4.m128_f32[0] = kLinear.x;
+                linear4.m128_f32[1] = kLinear.y;
+                linear4.m128_f32[2] = kLinear.z;
+                v0.m128_f32[0] = kPosition.x;
+                v0.m128_f32[1] = kPosition.y;
+                v0.m128_f32[2] = kPosition.z + real_3f000000;
+                v1.m128_f32[0] = kDirection.v.x;
+                v1.m128_f32[1] = kDirection.v.y;
+                v1.m128_f32[2] = kDirection.v.z;
+                v1.m128_f32[3] = ScaleToHavok(pTriShape->GetWorldBound().GetRadius());
+                pActionArray->Add(linear4, angular4, v0, v1, BSCurrent::Action::kType3);
+            }
+        }
+    }
+    pWaterfall->SetCurrent(pActionArray);
+}
+}   // namespace ns_TESObjectREFR_InitHavokForWaterfall
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
-#pragma pop_macro("V1")
-#pragma pop_macro("V10")

@@ -174,7 +174,7 @@ hkbPoseStoringGeneratorOutputListener::hkbPoseStoringGeneratorOutputListener(hkF
 }   // namespace ns_hkbPoseStoringGeneratorOutputListener_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141deec10
-namespace ns_hkArray_dtor_hkbPoseStoringGeneratorOutputListenerRef {
+namespace ns_hkArray_dtor_hkbPoseStoringGeneratorOutputListener {
 // src: PC_PDB_2019 0x140060630 (twin 0x141deec10)
 
 struct hkMemoryAllocator {
@@ -209,7 +209,7 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_dtor_hkbPoseStoringGeneratorOutputListenerRef
+}   // namespace ns_hkArray_dtor_hkbPoseStoringGeneratorOutputListener
 
 // @f4 0x141deec80
 namespace ns_hkbPoseStoringGeneratorOutputListener_StoredPose_dtor {
@@ -563,7 +563,7 @@ void* hkbPoseStoringGeneratorOutputListener_scalar_deleting_dtor(hkbPoseStoringG
 }   // namespace ns_hkbPoseStoringGeneratorOutputListener_scalar_deleting_dtor
 
 // @f4 0x141deef90
-namespace ns_hkArrayBase_clearAndDeallocate_hkbPoseStoringGeneratorOutputListenerRef {
+namespace ns_hkArrayBase_clearAndDeallocate_hkbPoseStoringGeneratorOutputListener {
 // addr: 0x141505ed0
 // src: reasoned name
 
@@ -582,7 +582,7 @@ struct ValueBuffer {
     int32_t count;
 };
 
-void hkArrayBase_clearAndDeallocate_hkbPoseStoringGeneratorOutputListenerRef(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_clearAndDeallocate_hkbPoseStoringGeneratorOutputListener(ValueBuffer* buffer, Allocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -594,10 +594,10 @@ void hkArrayBase_clearAndDeallocate_hkbPoseStoringGeneratorOutputListenerRef(Val
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
 }
-}   // namespace ns_hkArrayBase_clearAndDeallocate_hkbPoseStoringGeneratorOutputListenerRef
+}   // namespace ns_hkArrayBase_clearAndDeallocate_hkbPoseStoringGeneratorOutputListener
 
 // @f4 0x141def000
-namespace ns_hkArray_clearAndDeallocate_hkbPoseStoringGeneratorOutputListenerRef {
+namespace ns_hkArray_clearAndDeallocate_hkbPoseStoringGeneratorOutputListener {
 // src: PC_PDB_2019 0x140060630 (twin 0x141def000)
 
 struct hkMemoryAllocator {
@@ -632,4 +632,90 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hkbPoseStoringGeneratorOutputListenerRef
+}   // namespace ns_hkArray_clearAndDeallocate_hkbPoseStoringGeneratorOutputListener
+
+// @f4 0x142b04ea0
+namespace ns_init_hkbPoseStoringGeneratorOutputListenerClass {
+extern unsigned char hkbPoseStoringGeneratorOutputListener_Members[];
+extern unsigned char hkbGeneratorOutputListenerClass[];
+extern unsigned char hkbPoseStoringGeneratorOutputListenerClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkbPoseStoringGeneratorOutputListenerClass()
+{
+    hkClass_ctor(hkbPoseStoringGeneratorOutputListenerClass, "hkbPoseStoringGeneratorOutputListener", hkbGeneratorOutputListenerClass, 48, 0, 0, 0, 0, hkbPoseStoringGeneratorOutputListener_Members, 3, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkbPoseStoringGeneratorOutputListenerClass
+
+// @f4 0x142b04f10
+namespace ns_init_hkbPoseStoringGeneratorOutputListenerStoredPoseClass {
+extern unsigned char hkbPoseStoringGeneratorOutputListener_StoredPoseClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbPoseStoringGeneratorOutputListenerStoredPoseClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkbPoseStoringGeneratorOutputListenerStoredPoseClass()
+{
+    hkClass_ctor(hkbPoseStoringGeneratorOutputListenerStoredPoseClass, "hkbPoseStoringGeneratorOutputListenerStoredPose", hkReferencedObjectClass_2, 112, 0, 0, 0, 0, hkbPoseStoringGeneratorOutputListener_StoredPoseClass_Members, 4, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkbPoseStoringGeneratorOutputListenerStoredPoseClass
+
+// @f4 0x142b04f80
+namespace ns_init_hkbPoseStoringGeneratorOutputListenerStoredPoseTypeInfo {
+extern const void* hkbPoseStoringGeneratorOutputListenerStoredPoseTypeInfo;
+extern const void* hkbPoseStoringGeneratorOutputListenerStoredPoseTypeInfo_m_scopedName;
+extern void (*hkbPoseStoringGeneratorOutputListenerStoredPoseTypeInfo_m_finishLoadedObjectFunction)();
+extern void (*hkbPoseStoringGeneratorOutputListenerStoredPoseTypeInfo_m_cleanupLoadedObjectFunction)();
+extern void* hkbPoseStoringGeneratorOutputListenerStoredPoseTypeInfo_m_vtable;
+extern unsigned __int64 hkbPoseStoringGeneratorOutputListenerStoredPoseTypeInfo_m_size;
+extern char str_hkbPoseStoringGeneratorOutputListenerSto[];
+extern char str_hkbPoseStoringGeneratorOutputListener_St[];
+void* getVtablehkbPoseStoringGeneratorOutputListenerStoredPose();
+void finishLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose();
+void cleanupLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose();
+
+void init_hkbPoseStoringGeneratorOutputListenerStoredPoseTypeInfo()
+{
+	void* pResult = getVtablehkbPoseStoringGeneratorOutputListenerStoredPose();
+	hkbPoseStoringGeneratorOutputListenerStoredPoseTypeInfo = str_hkbPoseStoringGeneratorOutputListenerSto;
+	hkbPoseStoringGeneratorOutputListenerStoredPoseTypeInfo_m_scopedName = str_hkbPoseStoringGeneratorOutputListener_St;
+	hkbPoseStoringGeneratorOutputListenerStoredPoseTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose;
+	hkbPoseStoringGeneratorOutputListenerStoredPoseTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose;
+	hkbPoseStoringGeneratorOutputListenerStoredPoseTypeInfo_m_vtable = pResult;
+	hkbPoseStoringGeneratorOutputListenerStoredPoseTypeInfo_m_size = 0x70;
+}
+}   // namespace ns_init_hkbPoseStoringGeneratorOutputListenerStoredPoseTypeInfo
+
+// @f4 0x142b04fe0
+namespace ns_init_hkbPoseStoringGeneratorOutputListenerTypeInfo {
+// src: modding community (Havok hkTypeInfo)
+struct LocalHkTypeInfo
+{
+    const char* typeName;       // 0x00
+    const char* scopedName;     // 0x08
+    void (*finishLoaded)();     // 0x10
+    void (*cleanupLoaded)();    // 0x18
+    const void* vtable;         // 0x20
+    uint64_t    size;           // 0x28
+};
+
+extern LocalHkTypeInfo hkbPoseStoringGeneratorOutputListenerTypeInfo;
+
+const void* getVtablehkbPoseStoringGeneratorOutputListener(); // the class's vtable
+void        finishLoadedObjecthkbPoseStoringGeneratorOutputListener(); // finishes a loaded object
+void        cleanupLoadedObjecthkbPoseStoringGeneratorOutputListener(); // cleans up a loaded object
+
+// Static initialiser: the type info of hkbPoseStoringGeneratorOutputListener.
+void init_hkbPoseStoringGeneratorOutputListenerTypeInfo()
+{
+    const void* vtable = getVtablehkbPoseStoringGeneratorOutputListener();
+    hkbPoseStoringGeneratorOutputListenerTypeInfo.typeName = "hkbPoseStoringGeneratorOutputListener";
+    hkbPoseStoringGeneratorOutputListenerTypeInfo.scopedName = "!hkbPoseStoringGeneratorOutputListener";
+    hkbPoseStoringGeneratorOutputListenerTypeInfo.finishLoaded = finishLoadedObjecthkbPoseStoringGeneratorOutputListener;
+    hkbPoseStoringGeneratorOutputListenerTypeInfo.cleanupLoaded = cleanupLoadedObjecthkbPoseStoringGeneratorOutputListener;
+    hkbPoseStoringGeneratorOutputListenerTypeInfo.vtable = vtable;
+    hkbPoseStoringGeneratorOutputListenerTypeInfo.size = 0x30;
+}
+}   // namespace ns_init_hkbPoseStoringGeneratorOutputListenerTypeInfo

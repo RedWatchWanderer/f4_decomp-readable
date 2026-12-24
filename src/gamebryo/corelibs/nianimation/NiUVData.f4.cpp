@@ -26,11 +26,11 @@ protected:
 class MemoryContextScope
 {
 public:
-    explicit MemoryContextScope(uint32_t context) : previous(etMemContextS_2)
+    explicit MemoryContextScope(uint32_t context) : previous(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 private:
     uint32_t previous;
 };

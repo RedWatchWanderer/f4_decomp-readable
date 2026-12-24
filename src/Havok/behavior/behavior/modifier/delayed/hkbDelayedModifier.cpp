@@ -6,7 +6,7 @@
 #include <new>
 
 // @f4 0x141ececd0
-namespace ns_hkbDelayedModifier_ctor_void {
+namespace ns_hkbDelayedModifier_ctor {
 struct Object;
 
 struct Object
@@ -21,7 +21,7 @@ struct Object
 extern unsigned char hkbDelayedModifier_vftable[];
 void hkbModifierWrapper_ctor_hkbNodeType(void*, int);
 
-void* hkbDelayedModifier_ctor_void(Object* apArg1)
+void* hkbDelayedModifier_ctor(Object* apArg1)
 {
     hkbModifierWrapper_ctor_hkbNodeType(apArg1, 0x48);
     apArg1->m0 = hkbDelayedModifier_vftable;
@@ -30,10 +30,10 @@ void* hkbDelayedModifier_ctor_void(Object* apArg1)
     apArg1->m6c = 0;
     return apArg1;
 }
-}   // namespace ns_hkbDelayedModifier_ctor_void
+}   // namespace ns_hkbDelayedModifier_ctor
 
 // @f4 0x141eced10
-namespace ns_hkbDelayedModifier_ctor_hkbDelayedModifier {
+namespace ns_hkbDelayedModifier_ctor_2 {
 struct Object;
 struct Object2;
 
@@ -55,11 +55,11 @@ struct Object2
 };
 
 extern unsigned char hkbDelayedModifier_vftable[];
-void hkbModifierWrapper_ctor_hkbModifierWrapper(void*, void*);
+void hkbModifierWrapper_ctor(void*, void*);
 
-void* hkbDelayedModifier_ctor_hkbDelayedModifier(Object* apArg1, Object2* apArg2)
+void* hkbDelayedModifier_ctor_2(Object* apArg1, Object2* apArg2)
 {
-    hkbModifierWrapper_ctor_hkbModifierWrapper(apArg1, apArg2);
+    hkbModifierWrapper_ctor(apArg1, apArg2);
     apArg1->m0 = hkbDelayedModifier_vftable;
     apArg1->m60 = apArg2->m60;
     apArg1->m64 = apArg2->m64;
@@ -67,7 +67,7 @@ void* hkbDelayedModifier_ctor_hkbDelayedModifier(Object* apArg1, Object2* apArg2
     apArg1->m6c = 0;
     return apArg1;
 }
-}   // namespace ns_hkbDelayedModifier_ctor_hkbDelayedModifier
+}   // namespace ns_hkbDelayedModifier_ctor_2
 
 // @f4 0x141eced60
 namespace ns_hkbDelayedModifier_activate {
@@ -254,7 +254,7 @@ namespace ns_hkbDelayedModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbDelayedModifier_ctor_hkbDelayedModifier(uint64_t, uint64_t);
+extern void hkbDelayedModifier_ctor_2(uint64_t, uint64_t);
 
 void hkbDelayedModifier_cloneNode(uint64_t argument1)
 {
@@ -265,7 +265,7 @@ void hkbDelayedModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbDelayedModifier_ctor_hkbDelayedModifier((uint64_t)(value1), (uint64_t)(argument1));
+  hkbDelayedModifier_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
   return;
 }
 }   // namespace ns_hkbDelayedModifier_cloneNode
@@ -387,7 +387,7 @@ struct Object6
     virtual void* vf25(void*, void*);
 };
 
-void* hkStringPtr_ctor_void(void*);
+void* hkStringPtr_ctor(void*);
 void* hkStringPtr_dtor(void*);
 Object6* hkbBehaviorGraph_getNodeClone(void*, void*, void*);
 
@@ -404,7 +404,7 @@ void hkbDelayedModifier_modifySyncInfo(Object* apArg1, Object3* __restrict apArg
     {
         auto t2 = apArg1->m58;
         result = (Object6*)(hkbBehaviorGraph_getNodeClone(0 != apArg2->m8 ? (apArg2->m8) : (apArg2->m0->m80), t2, apArg3));
-        result2 = hkStringPtr_ctor_void(&tmp);
+        result2 = hkStringPtr_ctor(&tmp);
         auto t3 = (Object5*)apArg2->m0->m80;
         value4 = apArg2->m8 != 0 ? apArg2->m8 : t3;
         if (value4->m1ae != 0)
@@ -422,3 +422,146 @@ void hkbDelayedModifier_modifySyncInfo(Object* apArg1, Object3* __restrict apArg
     }
 }
 }   // namespace ns_hkbDelayedModifier_modifySyncInfo
+
+// @f4 0x141ecf090
+namespace ns_hkbDelayedModifier_ctor_hkFinishLoadedObjectFlag {
+// src: PC_PDB_2019 0x141ecf090
+
+class hkFinishLoadedObjectFlag
+{
+public:
+    int m_finishing;
+};
+
+class hkbNode
+{
+public:
+    hkbNode(hkFinishLoadedObjectFlag flag);
+    virtual void nodeUpdate();
+
+protected:
+    char m_reserved[0x3B];
+    unsigned char m_nodeType;   // +0x43
+};
+
+class hkbDelayedModifier : public hkbNode
+{
+public:
+    hkbDelayedModifier(hkFinishLoadedObjectFlag flag);
+    virtual void nodeUpdate();
+
+private:
+    char m_body[0x2C];
+};
+
+hkbDelayedModifier::hkbDelayedModifier(hkFinishLoadedObjectFlag flag) : hkbNode(flag)
+{
+    if (flag.m_finishing)
+    {
+        m_nodeType = 0x48;
+    }
+}
+}   // namespace ns_hkbDelayedModifier_ctor_hkFinishLoadedObjectFlag
+
+// @f4 0x141ecf0d0
+namespace ns_hkbDelayedModifier_operator_new {
+// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+
+typedef unsigned int uint32_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
+
+class Handler
+{
+public:
+    virtual void FirstFunction();  // slot 0, not used here
+    virtual void Handle(uint32_t value);
+};
+
+struct ThreadData
+{
+    unsigned char unknown000[0x58];
+    Handler* handler;
+};
+
+void hkbDelayedModifier_operator_new(unsigned long long value)
+{
+    ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    data->handler->Handle(static_cast<uint32_t>(value));
+}
+}   // namespace ns_hkbDelayedModifier_operator_new
+
+// @f4 0x141ecf100
+namespace ns_hkbDelayedModifier_operator_delete {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+struct GameObject
+{
+    uint8_t unknown000[0xa];
+    uint16_t storedIndex;
+};
+
+struct Handler;
+
+struct ThreadData
+{
+    uint8_t unknown000[0x58];
+    Handler* handler;
+};
+
+struct Handler
+{
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual void unknown010(GameObject* object, unsigned int index);
+};
+
+void hkbDelayedModifier_operator_delete(GameObject* object, uint64_t index)
+{
+    uint16_t stored = object->storedIndex;
+    if (stored != 0xffff)
+        index = stored;
+    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Handler* handler = data->handler;
+    handler->unknown010(object, (unsigned int)index);
+}
+}   // namespace ns_hkbDelayedModifier_operator_delete
+
+// @f4 0x141ecf160
+namespace ns_hkbDelayedModifier_scalar_deleting_dtor {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" void hkbModifierWrapper_dtor(void* self);
+
+struct Allocator {
+    virtual void v0();
+    virtual void v1();
+    virtual void Free(void* p, uint32_t size);
+};
+
+struct TlsBlock {
+    uint8_t unk00[0x58];
+    Allocator* alloc58;
+};
+
+struct hkObj {
+    void* vtbl;
+    uint16_t unk08;
+    uint16_t memSizeAndFlags;
+};
+
+hkObj* target(hkObj* self, uint32_t flags) {
+    hkbModifierWrapper_dtor(self);
+    if (flags & 1) {
+        uint16_t sz = self->memSizeAndFlags;
+        uint32_t allocSize = (sz == 0xffff) ? 0x70 : sz;
+        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        tls->alloc58->Free(self, allocSize);
+    }
+    return self;
+}
+}   // namespace ns_hkbDelayedModifier_scalar_deleting_dtor

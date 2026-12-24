@@ -123,7 +123,7 @@ extern BodyIdSet BGSWaterCollisionManager_UnderwaterBodySet;
 
 using namespace BGSWaterCollisionManager;
 
-extern TESWaterSystem* BSTSingletonSDMBase_pinstanceS_32;      // TESWaterSystem::pinstanceS
+extern TESWaterSystem* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;      // TESWaterSystem::pinstanceS
 extern TESObjectREFR* pPlayer_2;        // the player
 extern TaskQueueInterface* TaskQueueInterface_pInstance;   // the task queue
 
@@ -236,7 +236,7 @@ bool BGSWaterCollisionManager::BGSWaterUpdateI::Remove(hknpBodyId aBodyId, hknpB
             if (GetIsSwimmable() && bCamera)
             {
                 bPlayer = true;
-                BSTSingletonSDMBase_pinstanceS_32->SetUnderwaterVariables(false, FLT_MAX);
+                BSTSingletonSDMBase_pinstanceS_TESWaterSystem->SetUnderwaterVariables(false, FLT_MAX);
                 TESObjectREFR* pPlayer = pPlayer_2;
                 if (pPlayer->pLoadedData)
                 {

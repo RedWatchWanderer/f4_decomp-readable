@@ -174,7 +174,7 @@ public:
   __forceinline FormIterator end() { return FormIterator(!size ? 0 : forms + size); }
   unsigned capacity, reserved, size;
 };
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern void *operator_new(size_t);
 class Crime {
 public:
@@ -202,7 +202,7 @@ public:
   BSReadWriteLock Lock;
 };
 // The constructor receives storage first, then the crime type and two indirect handle copies.
-extern Crime *Crime_ctor_AlarmPackage(Crime *, PackageNS::CRIME_TYPE, ObjectRefHandle, ActorHandle,
+extern Crime *Crime_ctor_PackageNS(Crime *, PackageNS::CRIME_TYPE, ObjectRefHandle, ActorHandle,
                             BGSObjectInstance *, int, TESForm *);
 // The method consumes an indirect copy of the actor handle.
 extern void Crime_AddtoActorKnowList(Crime *, ActorHandle);
@@ -229,7 +229,7 @@ public:
   BGSTrespassEvent(TESObjectREFR *, TESObjectREFR *, BGSLocation *, bool);
   char eventData[0x18];
 };
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern unsigned BGSTrespassEvent_uiIndex;
 extern void ProcessLists_AddtoGlobalCrimeList(ProcessLists *self, class Crime *apCrime);
 extern class TrespassPackage *ExtraDataList_GetTrespassPackage(ExtraDataList *self);
@@ -253,7 +253,7 @@ extern unsigned int BGSStoryEventManager_AddEvent(BGSStoryEventManager *self, un
 static __forceinline Actor *FindWitness(TESFaction *faction) {
   Actor *found = 0;
   TESNPC *ownerNPC = 0;
-  for (TESForm *form : *BSTSingletonSDMBase_pinstanceS_17) {
+  for (TESForm *form : *BSTSingletonSDMBase_pinstanceS_TESDataHandler) {
     if (!form)
       continue;
     TESNPC *npc = form->cFormType == 45 ? static_cast<TESNPC *>(form) : 0;
@@ -282,15 +282,15 @@ void TrespassAlarm(Actor *self, TESObjectREFR *apRef, TESForm *apOwnership, int 
     Crime *crime;
     if (aiCrime == -1) {
       Crime *storage = static_cast<Crime *>(operator_new(sizeof(Crime)));
-      crime = storage ? Crime_ctor_AlarmPackage(storage, PackageNS::CRIME_TRESPASS, BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_GetHandle(apRef),
+      crime = storage ? Crime_ctor_PackageNS(storage, PackageNS::CRIME_TRESPASS, BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_GetHandle(apRef),
                                       BSPointerHandleManagerInterface_Actor_HandleManager_GetHandle(trespasser), 0, 0, 0)
                       : 0;
-      ProcessLists_AddtoGlobalCrimeList(BSTSingletonSDMBase_pinstanceS_15, crime);
+      ProcessLists_AddtoGlobalCrimeList(BSTSingletonSDMBase_pinstanceS_ProcessLists, crime);
       TrespassPackage *package = ExtraDataList_GetTrespassPackage(trespasser->spExtraList.pPtr);
       if (package)
         package->iCrimeNumber = crime->iCrimeNumber;
     } else {
-      crime = ProcessLists_GetCrimeinGlobalCrimeList(BSTSingletonSDMBase_pinstanceS_15, PackageNS::CRIME_TRESPASS, aiCrime);
+      crime = ProcessLists_GetCrimeinGlobalCrimeList(BSTSingletonSDMBase_pinstanceS_ProcessLists, PackageNS::CRIME_TRESPASS, aiCrime);
     }
     if (!crime)
       return;
@@ -301,14 +301,14 @@ void TrespassAlarm(Actor *self, TESObjectREFR *apRef, TESForm *apOwnership, int 
 
       if (apOwnership->cFormType == 14) {
         TESFaction *faction = static_cast<TESFaction *>(apOwnership);
-        witness = ActorSmartPointer(BSTSingletonSDMBase_pinstanceS_15->GetActorRefInHigh(faction, false, true));
+        witness = ActorSmartPointer(BSTSingletonSDMBase_pinstanceS_ProcessLists->GetActorRefInHigh(faction, false, true));
         if (!witness) {
           witness = FindWitness(faction);
         }
       } else {
         TESNPC *npc = static_cast<TESNPC *>(apOwnership);
         // A resolved owner goes straight to the report after releasing the temporary.
-        if ((witness = ActorSmartPointer(BSTSingletonSDMBase_pinstanceS_15->GetActorRefInHigh(npc, false))))
+        if ((witness = ActorSmartPointer(BSTSingletonSDMBase_pinstanceS_ProcessLists->GetActorRefInHigh(npc, false))))
           goto report;
         TESFaction *faction = npc->pCrimeFaction;
         if (faction) {
@@ -333,7 +333,7 @@ void TrespassAlarm(Actor *self, TESObjectREFR *apRef, TESForm *apOwnership, int 
                                    Methods(criminal).IsDead(criminal, true)))) {
       ActorHandleScrapArray actorarray;
       FindActorsToRespondToCrimeinHighListVisitor CrimeVisitor(actorarray, crime);
-      ProcessLists_ForHighProcessArray_FindActorsToRespondToCrimeinHighListVisitor(BSTSingletonSDMBase_pinstanceS_15, &CrimeVisitor);
+      ProcessLists_ForHighProcessArray_FindActorsToRespondToCrimeinHighListVisitor(BSTSingletonSDMBase_pinstanceS_ProcessLists, &CrimeVisitor);
       for (unsigned i = 0; i < actorarray.size; ++i) {
         NiPointer<Actor> spactor;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(actorarray[i], spactor);
@@ -752,7 +752,7 @@ public:
                        unsigned int auiStackID, bool abQueue, bool abForce, bool abPlaySounds, bool abApplyNow,
                        const BGSEquipSlot* apSlotBeingReplaced);
 };
-extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_71;
+extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern Actor* TESObjectREFR_pPlayerRefr;            // the player
 extern const char* sPlayerDisarmedMessage_uValue_str;       // the "you have been disarmed" message
 
@@ -790,8 +790,8 @@ BSTEventSource<Event>& QEventSource();
 struct lambda_31ff2ca609117dfbcd029adba8696161
 {
     // The game keeps the body out of line at 0x140dc74e0; the symbol map has no name for it.
-    BSContainer::ForEachResult operator()(EquippedItem& arItem) const { return lambda_31ff2ca6_operator_call(arItem); }
-    BSContainer::ForEachResult lambda_31ff2ca6_operator_call(EquippedItem& arItem) const;
+    BSContainer::ForEachResult operator()(EquippedItem& arItem) const { return Actor_lambda_31ff2ca6_operator_call(arItem); }
+    BSContainer::ForEachResult Actor_lambda_31ff2ca6_operator_call(EquippedItem& arItem) const;
 
     Actor* const pthis;
     bool& bresult;
@@ -823,7 +823,7 @@ bool Actor::Disarm(Actor* apAttacker)
                 if (pObject->ucFormType == 0x22 || pObject->ucFormType == 0x1d)
                 {
                     BGSObjectInstance instance(pObject, 0);
-                    BSTSingletonSDMBase_pinstanceS_71->UnequipObject(this, instance, 1, (*it).pEquipSlot, 0xffffffff, false, false, true, false, 0);
+                    BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipObject(this, instance, 1, (*it).pEquipSlot, 0xffffffff, false, false, true, false, 0);
                 }
             }
             if (this == TESObjectREFR_pPlayerRefr)
@@ -1001,7 +1001,7 @@ struct lambda_8485bb643c65a7f99d9bba635dceec35
 // Find<BSTTuple<float,RequestedSpeed>, <lambda_8485bb643c65a7f99d9bba635dceec35>, BSTArrayHeapAllocator, float>: the
 // first entry from auiStart the predicate accepts. Carried under its address: the caller's code depends on its body
 // being known (the speed array's buffer stays in a register across the calls).
-uint32_t Find_Actor_28(const BSTArray<AngleSpeed, BSTArrayHeapAllocator>& arArray, const float& afKey, uint32_t auiStart, const lambda_8485bb643c65a7f99d9bba635dceec35& arFunc)
+uint32_t Find_lambda_8485bb64(const BSTArray<AngleSpeed, BSTArrayHeapAllocator>& arArray, const float& afKey, uint32_t auiStart, const lambda_8485bb643c65a7f99d9bba635dceec35& arFunc)
 {
     uint32_t uiIndex = 0xFFFFFFFF;
     const uint32_t uiSize = arArray.size;
@@ -1036,9 +1036,9 @@ void Actor::ModifyMovementTypeBasedOnAnimationState(Movement::TypeData& arInOutM
             }
             else
             {
-                uint32_t uiIndex = Find_Actor_28(spcontour->WalkSpeeds, fangleC, 0, directionFindFunctor);
+                uint32_t uiIndex = Find_lambda_8485bb64(spcontour->WalkSpeeds, fangleC, 0, directionFindFunctor);
                 pfSpeeds[1] = uiIndex != 0xFFFFFFFF ? (!(spcontour->WalkSpeeds[uiIndex].second.fSpeed >= pfSpeeds[1]) ? spcontour->WalkSpeeds[uiIndex].second.fSpeed : pfSpeeds[1]) : 0.0f;
-                uiIndex = Find_Actor_28(spcontour->RunSpeeds, fangleC, 0, directionFindFunctor);
+                uiIndex = Find_lambda_8485bb64(spcontour->RunSpeeds, fangleC, 0, directionFindFunctor);
                 pfSpeeds[2] = uiIndex != 0xFFFFFFFF ? (!(spcontour->RunSpeeds[uiIndex].second.fSpeed >= pfSpeeds[2]) ? spcontour->RunSpeeds[uiIndex].second.fSpeed : pfSpeeds[2]) : 0.0f;
             }
         }
@@ -1051,7 +1051,7 @@ void Actor::ModifyMovementTypeBasedOnAnimationState(Movement::TypeData& arInOutM
 // @f4 0x140db8a90
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_Actor_SetupTweenerForNextIdleTargetLocAndOrient_TESIdleForm_NiPoint3_NiPoint3 {
+namespace ns_Actor_SetupTweenerForNextIdleTargetLocAndOrient_TESIdleForm {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
@@ -1068,7 +1068,7 @@ public:
 
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;      // guard of the shared empty string
 extern BSFixedString BSFixedString_QEmptyString_empty;     // the shared empty string
-extern const char string_2[];      // ""
+extern const char str_empty[];      // ""
 void atexit_BSFixedString_QEmptyString_empty();                   // destroys the shared empty string at exit
 
 // The shared empty string, made on first use.
@@ -1077,7 +1077,7 @@ inline const BSFixedString& QEmptyString()
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -1193,6 +1193,6 @@ bool Actor::SetupTweenerForNextIdleTargetLocAndOrient(const TESIdleForm& arIdle,
         && MovementTweenerAnimationUtils::GetAnimationMovementData(*this, arIdle.iFormID, arIdle.AnimFileName, interactionDataA[0].kClips, idleData, true)
         && SetupTweenerForNextIdleTargetLocAndOrient(&idleData, arTargetLocation, arTargetOrient);
 }
-}   // namespace ns_Actor_SetupTweenerForNextIdleTargetLocAndOrient_TESIdleForm_NiPoint3_NiPoint3
+}   // namespace ns_Actor_SetupTweenerForNextIdleTargetLocAndOrient_TESIdleForm
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

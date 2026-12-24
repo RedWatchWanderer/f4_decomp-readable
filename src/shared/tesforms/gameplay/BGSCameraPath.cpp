@@ -170,7 +170,7 @@ class TESFile;
 class BGSCameraShot;
 struct BSTDefaultScatterTable;
 extern class TESForm * TESForm_CreateDuplicateForm(TESForm *self, bool abCreateEditorID, void * apCopyMap);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int & aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
+extern void BSCRC32_GenerateCRC_uint64(unsigned int & aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 extern void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(void *self);
 extern class NiFormArray * BGSCameraPath_CreateChildArray(BGSCameraPath *self);
 extern void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(void *self, unsigned int uiMaxSize);
@@ -184,7 +184,7 @@ template<class K, class V, class Traits> class BSTHashMap {
 public:
     bool GetAt(K key, V& value) const {
         unsigned hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<uintptr_t>(key), 0);
+        BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<uintptr_t>(key), 0);
         Entry* found = 0;
         if (entries) {
             Entry* entry = entries + (hash & (capacity - 1));
@@ -323,18 +323,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size_t size, size_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -616,7 +616,7 @@ bool BGSCameraPath::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
             file->GetChunkData(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
@@ -906,12 +906,12 @@ bool BGSCameraPath::CheckParents(NiFormArray *apParentArray) {
 
 // @f4 0x1404a0280
 namespace ns_BGSCameraPath_CreateChildArray {
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct AllocContext
 {
-	AllocContext(int32_t a_context) : saved(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = saved; }
+	AllocContext(int32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = saved; }
 
 	int32_t saved;
 };
@@ -1655,7 +1655,7 @@ void BGSCameraPath_InsertShotAfter(Collection *collection, Entry *item, Entry *a
 
 // @f4 0x1404a0ea0
 namespace ns_BGSCameraPath_CheckShotConditions {
-extern "C" bool TESCondition_IsTrue_TESObjectREFR_TESObjectREFR(void* self, void* a, void* b);
+extern "C" bool TESCondition_IsTrue_TESObjectREFR(void* self, void* a, void* b);
 
 struct Node {
     void* unk00;
@@ -1671,7 +1671,7 @@ extern "C" bool BGSCameraPath_CheckShotConditions(void* a, void* b, void* c, Nod
             }
             void* p = node->unk00;
             if (p != nullptr) {
-                if (TESCondition_IsTrue_TESObjectREFR_TESObjectREFR(static_cast<uint8_t*>(p) + 0xa0, b, c)) {
+                if (TESCondition_IsTrue_TESObjectREFR(static_cast<uint8_t*>(p) + 0xa0, b, c)) {
                     break;
                 }
             }
@@ -1686,46 +1686,46 @@ extern "C" bool BGSCameraPath_CheckShotConditions(void* a, void* b, void* c, Nod
 }   // namespace ns_BGSCameraPath_CheckShotConditions
 
 // @f4 0x1404a0f40
-namespace ns_lambda_ff519182_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSCameraPath_lambda_ff519182_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_ff519182_operator_call(const uint32_t& key, void* const& item)
+bool BGSCameraPath_lambda_ff519182_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_ff519182_operator_call
+}   // namespace ns_BGSCameraPath_lambda_ff519182_operator_call
 
 // @f4 0x1404a0fd0
-namespace ns_lambda_7a185656_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSCameraPath_lambda_7a185656_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_7a185656_operator_call(void*, void* entry)
+bool BGSCameraPath_lambda_7a185656_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_7a185656_operator_call
+}   // namespace ns_BGSCameraPath_lambda_7a185656_operator_call
 
 // @f4 0x1404a0ff0
-namespace ns_lambda_7a185656_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSCameraPath_lambda_7a185656_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_7a185656_helper_func_cdecl(void* const& item)
+bool BGSCameraPath_lambda_7a185656_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_7a185656_helper_func_cdecl
+}   // namespace ns_BGSCameraPath_lambda_7a185656_helper_func_cdecl
 
 // @f4 0x1404a1020
 namespace ns_BSTScatterTableKernel_GetAt_BGSCameraPath {
@@ -1819,7 +1819,7 @@ namespace ns_NiTLargeArray_TESForm_NiTMallocInterface_TESForm_ctor {
 class TESForm;
 template<class T> class NiTMallocInterface;
 
-extern void* NiMalloc_u_int64(size_t bytes);
+extern void* NiMalloc_uint64(size_t bytes);
 
 template<class T, class Allocator>
 class NiTLargeArray {
@@ -1841,7 +1841,7 @@ NiTLargeArray<TESForm*, NiTMallocInterface<TESForm*> >::NiTLargeArray(
     uint32_t initialCapacity, uint32_t growBy)
     : capacity(initialCapacity), size(0), occupied(0), growth(growBy) {
     if (initialCapacity)
-        entries = static_cast<TESForm**>(NiMalloc_u_int64(sizeof(*entries) * initialCapacity));
+        entries = static_cast<TESForm**>(NiMalloc_uint64(sizeof(*entries) * initialCapacity));
     else
         entries = 0;
 }
@@ -1851,7 +1851,7 @@ NiTLargeArray<TESForm*, NiTMallocInterface<TESForm*> >::NiTLargeArray(
 namespace ns_NiTLargePrimitiveArray_TESForm_ctor {
 extern "C" void* NiTLargeArray_TESForm_NiTMallocInterface_TESForm_vftable;
 extern "C" void* NiTLargePrimitiveArray_TESForm_vftable;
-extern "C" void* NiMalloc_u_int64(uint64_t size);
+extern "C" void* NiMalloc_uint64(uint64_t size);
 
 struct NiTLargePrimitiveArray {
     void* vtable;
@@ -1870,7 +1870,7 @@ extern "C" NiTLargePrimitiveArray* NiTLargePrimitiveArray_TESForm_ctor(NiTLargeP
     self->unk18 = 0;
     self->pad14 = 0;
     if (count != 0) {
-        self->data = NiMalloc_u_int64(static_cast<uint64_t>(count) << 3);
+        self->data = NiMalloc_uint64(static_cast<uint64_t>(count) << 3);
     } else {
         self->data = nullptr;
     }
@@ -2027,7 +2027,7 @@ extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t NiTLargeArray_TESForm_NiTMallocInterface_TESForm_vftable[];
-void NiFree_void(void* ptr);
+void NiFree_NiMemoryDefines(void* ptr);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -2041,7 +2041,7 @@ static inline void HeapFree(void* ptr) {
 
 void* NiTLargeArray_TESForm_NiTMallocInterface_TESForm_scalar_deleting_dtor(void** self, uint32_t flags) {
     self[0] = NiTLargeArray_TESForm_NiTMallocInterface_TESForm_vftable;
-    NiFree_void(self[1]);
+    NiFree_NiMemoryDefines(self[1]);
     if (flags & 1) {
         HeapFree(self);
     }
@@ -2055,7 +2055,7 @@ extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t NiTLargeArray_TESForm_NiTMallocInterface_TESForm_vftable[];
-void NiFree_void(void* ptr);
+void NiFree_NiMemoryDefines(void* ptr);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -2069,7 +2069,7 @@ static inline void HeapFree(void* ptr) {
 
 void* NiTLargePrimitiveArray_TESForm_scalar_deleting_dtor(void** self, uint32_t flags) {
     self[0] = NiTLargeArray_TESForm_NiTMallocInterface_TESForm_vftable;
-    NiFree_void(self[1]);
+    NiFree_NiMemoryDefines(self[1]);
     if (flags & 1) {
         HeapFree(self);
     }
@@ -2107,7 +2107,7 @@ extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t NiTLargeArray_TESForm_NiTMallocInterface_TESForm_vftable[];
-void NiFree_void(void* ptr);
+void NiFree_NiMemoryDefines(void* ptr);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -2121,7 +2121,7 @@ static inline void HeapFree(void* ptr) {
 
 void* NiFormArray_scalar_deleting_dtor(void** self, uint32_t flags) {
     self[0] = NiTLargeArray_TESForm_NiTMallocInterface_TESForm_vftable;
-    NiFree_void(self[1]);
+    NiFree_NiMemoryDefines(self[1]);
     if (flags & 1) {
         HeapFree(self);
     }
@@ -2346,8 +2346,8 @@ HashNode* BSTScatterTableKernel_GetAt_BGSCameraPath_2(HashTable* table, HashNode
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSCameraPath_2
 
 // @f4 0x1404a17f0
-namespace ns_BSTScatterTableBase_GetAtImpl_TESForm_TESForm {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t *hash, const void *key, uint32_t unk);
+namespace ns_BSTScatterTableBase_GetAtImpl_TESForm_BSTScatterTableHeapAllocator {
+void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
 // One chained entry of the map: the key, the value and the next entry.
 struct HashEntry {
@@ -2367,10 +2367,10 @@ struct HashTable {
     HashEntry *buckets;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_TESForm_TESForm(HashTable *table, const void **key, uint64_t *out)
+bool BSTScatterTableBase_GetAtImpl_TESForm_BSTScatterTableHeapAllocator(HashTable *table, const void **key, uint64_t *out)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
 
     HashEntry *found = 0;
     HashEntry *buckets = table->buckets;
@@ -2396,7 +2396,7 @@ bool BSTScatterTableBase_GetAtImpl_TESForm_TESForm(HashTable *table, const void 
 
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_TESForm_TESForm
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_TESForm_BSTScatterTableHeapAllocator
 
 // @f4 0x1404a18c0
 namespace ns_ConcreteFormFactory_BGSCameraPath_100_GetFormID {

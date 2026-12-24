@@ -218,8 +218,8 @@ extern void (*hkpCogWheelConstraintDataTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkpCogWheelConstraintDataTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkpCogWheelConstraintDataTypeInfo_m_vtable;
 extern unsigned __int64 hkpCogWheelConstraintDataTypeInfo_m_size;
-extern char string_2149[];
-extern char string_2150[];
+extern char str_hkpCogWheelConstraintData[];
+extern char str_hkpCogWheelConstraintData_2[];
 void* getVtablehkpCogWheelConstraintData();
 void finishLoadedObjecthkpCogWheelConstraintData();
 void cleanupLoadedObjecthkpCogWheelConstraintData();
@@ -227,8 +227,8 @@ void cleanupLoadedObjecthkpCogWheelConstraintData();
 void init_hkpCogWheelConstraintDataTypeInfo()
 {
 	void* pResult = getVtablehkpCogWheelConstraintData();
-	hkpCogWheelConstraintDataTypeInfo = string_2149;
-	hkpCogWheelConstraintDataTypeInfo_m_scopedName = string_2150;
+	hkpCogWheelConstraintDataTypeInfo = str_hkpCogWheelConstraintData;
+	hkpCogWheelConstraintDataTypeInfo_m_scopedName = str_hkpCogWheelConstraintData_2;
 	hkpCogWheelConstraintDataTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkpCogWheelConstraintData;
 	hkpCogWheelConstraintDataTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkpCogWheelConstraintData;
 	hkpCogWheelConstraintDataTypeInfo_m_vtable = pResult;

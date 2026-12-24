@@ -87,24 +87,24 @@ public:
     {
         local[0] = 0;
         storage.clear();
-        bnet_impl_detail_FixedString_Append_BSModsManager_4(text, bnet_impl_StringUtil_CodePointLength_char(text));
+        bnet_impl_detail_FixedString_Append_256_uint64(text, bnet_impl_StringUtil_CodePointLength_char(text));
     }
     ~bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_dtor();
 
     bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_dtor& operator+=(const char* text)
     {
-        bnet_impl_detail_FixedString_Append_BSModsManager_4(text, bnet_impl_StringUtil_CodePointLength_char(text));
+        bnet_impl_detail_FixedString_Append_256_uint64(text, bnet_impl_StringUtil_CodePointLength_char(text));
         return *this;
     }
     bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_dtor& operator+=(const FixedString32& other)
     {
-        bnet_impl_detail_FixedString_Append_BSModsManager_4(other.c_str(), other.length());
+        bnet_impl_detail_FixedString_Append_256_uint64(other.c_str(), other.length());
         return *this;
     }
 
 private:
     // Appends a number of characters.
-    void bnet_impl_detail_FixedString_Append_BSModsManager_4(const char* text, size_t count);
+    void bnet_impl_detail_FixedString_Append_256_uint64(const char* text, size_t count);
 
     TextStorage storage;
     size_t count;

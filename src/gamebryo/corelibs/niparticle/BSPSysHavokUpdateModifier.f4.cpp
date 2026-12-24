@@ -33,19 +33,19 @@ enum MEM_CONTEXT : int
     kPSysMeshUpdateModifier = 0x3e
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:
@@ -261,19 +261,19 @@ enum MEM_CONTEXT : int
     kPSysMeshUpdateModifier = 0x3e
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:
@@ -514,9 +514,9 @@ public:
 
 typedef NiPointer<NiAVObject> MeshPointer;
 typedef NiTArray<MeshPointer, NiTNewInterface<MeshPointer>> MeshArray;
-extern unsigned NiTArray_local_static_guard;
-extern MeshPointer NiTArray_tcmp;
-extern void atexit_NiTArray_tcmp_NiNode();
+extern unsigned NiTArray_local_static_guard_NiAVObject_NiTNewInterface;
+extern MeshPointer NiTArray_tcmp_NiAVObject_NiTNewInterface;
+extern void atexit_NiTArray_tcmp_NiAVObject_NiTNewInterface();
 extern "C" int __cdecl atexit(void(__cdecl *)());
 
 // The array uses one shared empty element and registers its destructor on first
@@ -524,19 +524,19 @@ extern "C" int __cdecl atexit(void(__cdecl *)());
 // @f4-second-body 0x141b9a460
 void NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(MeshArray *array, unsigned uiIndex,
                    const MeshPointer &element) {
-  if (!(NiTArray_local_static_guard & 1)) {
-    NiTArray_local_static_guard |= 1;
-    NiTArray_tcmp.m_pObject = 0;
-    atexit(atexit_NiTArray_tcmp_NiNode);
+  if (!(NiTArray_local_static_guard_NiAVObject_NiTNewInterface & 1)) {
+    NiTArray_local_static_guard_NiAVObject_NiTNewInterface |= 1;
+    NiTArray_tcmp_NiAVObject_NiTNewInterface.m_pObject = 0;
+    atexit(atexit_NiTArray_tcmp_NiAVObject_NiTNewInterface);
   }
   if (uiIndex >= array->m_usSize) {
     array->m_usSize = static_cast<unsigned short>(uiIndex + 1);
-    if (element.m_pObject != NiTArray_tcmp.m_pObject)
+    if (element.m_pObject != NiTArray_tcmp_NiAVObject_NiTNewInterface.m_pObject)
       ++array->m_usESize;
-  } else if (element.m_pObject != NiTArray_tcmp.m_pObject) {
-    if (array->m_pBase[uiIndex].m_pObject == NiTArray_tcmp.m_pObject)
+  } else if (element.m_pObject != NiTArray_tcmp_NiAVObject_NiTNewInterface.m_pObject) {
+    if (array->m_pBase[uiIndex].m_pObject == NiTArray_tcmp_NiAVObject_NiTNewInterface.m_pObject)
       ++array->m_usESize;
-  } else if (array->m_pBase[uiIndex].m_pObject != NiTArray_tcmp.m_pObject) {
+  } else if (array->m_pBase[uiIndex].m_pObject != NiTArray_tcmp_NiAVObject_NiTNewInterface.m_pObject) {
     --array->m_usESize;
   }
   array->m_pBase[uiIndex] = element;

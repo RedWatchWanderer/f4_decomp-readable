@@ -217,19 +217,19 @@ enum MEM_CONTEXT : int
     kLightColorController = 0x74
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:
@@ -341,16 +341,16 @@ void NiLightColorController_dtor(Object* apThis)
 
 // @f4 0x141c3c610
 namespace ns_NiLightColorController_GetCtlrID {
-extern unsigned char string_1946[];
-extern unsigned char string_1947[];
+extern unsigned char str_Ambient[];
+extern unsigned char str_Diffuse[];
 
 uint64_t NiLightColorController_GetCtlrID(uint64_t arg1)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x50);
     if ((value1 & 1) != 0) {
-        return reinterpret_cast<uintptr_t>(string_1946);
+        return reinterpret_cast<uintptr_t>(str_Ambient);
     }
-    return reinterpret_cast<uintptr_t>(string_1947);
+    return reinterpret_cast<uintptr_t>(str_Diffuse);
 }
 }   // namespace ns_NiLightColorController_GetCtlrID
 

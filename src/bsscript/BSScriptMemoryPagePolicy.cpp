@@ -114,13 +114,13 @@ int BSScript_SimpleAllocMemoryPagePolicy_MaximumStackDepth(const Obj* self)
 namespace ns_BSScript_SimpleAllocMemoryPagePolicy_DisposePage {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw(); // lock
 
-extern __declspec(thread) uint32_t etMemContextS_2; // the calling thread's current memory context
+extern __declspec(thread) uint32_t etMemContextS; // the calling thread's current memory context
 
 // Switches the thread's memory context for the scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    MemoryContextScope(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -243,14 +243,14 @@ void* BSScript_MemoryPage_operator_new(size_t base, uint32_t extra)
 }   // namespace ns_BSScript_MemoryPage_operator_new
 
 // @f4 0x14271d720
-namespace ns_BSTSmartPointer_operator_assign_BSScript_MemoryPage {
+namespace ns_BSTSmartPointer_operator_assign_MemoryPage {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // Replaces the held block, freeing the old one on the engine heap.
-void** BSTSmartPointer_operator_assign_BSScript_MemoryPage(void** holder, void* block)
+void** BSTSmartPointer_operator_assign_MemoryPage(void** holder, void* block)
 {
     void* old = *holder;
     if (block != old) {
@@ -264,7 +264,7 @@ void** BSTSmartPointer_operator_assign_BSScript_MemoryPage(void** holder, void* 
     }
     return holder;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BSScript_MemoryPage
+}   // namespace ns_BSTSmartPointer_operator_assign_MemoryPage
 
 // @f4 0x14271d7d0
 namespace ns_BSScript_IMemoryPagePolicy_scalar_deleting_dtor {
@@ -325,7 +325,7 @@ void* BSScript_SimpleAllocMemoryPagePolicy_scalar_deleting_dtor(void** self, uin
 
 // @f4 0x14271d880
 namespace ns_BSScript_IMemoryPagePolicy_CreatePage {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -335,8 +335,8 @@ void MemoryManager_Deallocate(void* manager, void* mem, bool aligned) throw();
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -397,7 +397,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptMemoryPagePolicy()
 
 // @f4 0x142b488e0
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptMemoryPagePolicy {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptMemoryPagePolicy[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -405,7 +405,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptMemoryPagePolicy();
 
 void init_BSScript_Constants_sEmptyStateNameC_BSScriptMemoryPagePolicy()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptMemoryPagePolicy, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptMemoryPagePolicy, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptMemoryPagePolicy);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptMemoryPagePolicy
@@ -444,7 +444,7 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptMemoryPagePolicy()
 
 // @f4 0x142b48970
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptMemoryPagePolicy {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptMemoryPagePolicy[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -452,7 +452,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptMemoryPagePo
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptMemoryPagePolicy()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptMemoryPagePolicy, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptMemoryPagePolicy, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptMemoryPagePolicy);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptMemoryPagePolicy

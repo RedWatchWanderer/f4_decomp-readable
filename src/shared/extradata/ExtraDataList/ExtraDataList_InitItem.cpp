@@ -13,7 +13,7 @@
 // Turns the form IDs that the list's extra data read from the file into pointers and handles, and removes the
 // extra data whose forms do not exist.
 
-extern "C" __declspec(thread) unsigned etMemContextS_2;
+extern "C" __declspec(thread) unsigned etMemContextS;
 extern "C" unsigned BSUntypedPointerHandle_21_5_hNull;   // the null handle
 extern "C" void TESForm_AddCompileIndex(unsigned&, TESFile*);        // TESForm::AddCompileIndex
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned);               // TESForm::GetFormByNumericID
@@ -221,7 +221,7 @@ public:
 class ExtraLocationRefType : public BSExtraData { public: FormArray<BGSLocationRefType*> LocRefTypes; };
 class ExtraEnableStateParent : public BSExtraData { public: unsigned long long storage; RefHandle& Parent() { return reinterpret_cast<RefHandle*>(&storage)[1]; } };
 
-struct ActivateParentList { void BSTArray_Add_u_int_float_ExtraDataList(unsigned, float); unsigned long long storage[3]; };
+struct ActivateParentList { void BSTArray_Add_ExtraMissingRefIDs(unsigned, float); unsigned long long storage[3]; };
 class ExtraMissingRefIDs : public BSExtraData
 {
 public:
@@ -326,8 +326,8 @@ private:
 class MemoryContextScope
 {
 public:
-    explicit MemoryContextScope(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    explicit MemoryContextScope(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 private:
     unsigned previous;
 };
@@ -708,7 +708,7 @@ void ExtraDataList::InitItem(TESForm* apOwner)
                     previous = node;
                     node = node->m_pkNext;
                 } else {
-                    GetOrCreateMissingIDExtra()->ActivateParents.BSTArray_Add_u_int_float_ExtraDataList(tempID, pdata->fDelay);
+                    GetOrCreateMissingIDExtra()->ActivateParents.BSTArray_Add_ExtraMissingRefIDs(tempID, pdata->fDelay);
                     if (previous) {
                         previous->BSSimpleList_REF_ACTIVATE_DATA_Remove(removed, nullptr, nullptr);
                         node = previous->m_pkNext;

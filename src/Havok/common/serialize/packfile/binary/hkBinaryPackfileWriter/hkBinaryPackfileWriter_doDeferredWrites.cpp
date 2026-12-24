@@ -145,7 +145,7 @@ private:
 
 extern "C" void hkOArchive_writeArray32u(hkOArchive* archive, const hkUint32* values, int count); // hkOArchive::writeArray32u
 extern "C" void hkOArchive_write32(hkOArchive* archive, int value); // hkOArchive::write32
-extern "C" const hkClass hkPackfileSectionHeaderClass_2; // hkPackfileSectionHeaderClass
+extern "C" const hkClass hkPackfileSectionHeaderClass; // hkPackfileSectionHeaderClass
 
 template<class K, class V, class M>
 class hkSerializeMultiMap
@@ -275,7 +275,7 @@ void hkBinaryPackfileWriter::doDeferredWrites(SaveContext& context, int sectionH
     for (int shi = 0; shi < context.m_sectionHeaders.getSize(); ++shi)
     {
         hkRelocationInfo dummyReloc;
-        context.m_writer.writeObject(context.m_stream, &context.m_sectionHeaders[shi], hkPackfileSectionHeaderClass_2, dummyReloc);
+        context.m_writer.writeObject(context.m_stream, &context.m_sectionHeaders[shi], hkPackfileSectionHeaderClass, dummyReloc);
     }
 
     context.m_stream->seek(CONTENTS_SECTION_INDEX_OFFSET, hkStreamWriter::STREAM_SET);

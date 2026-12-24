@@ -3,6 +3,110 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
+// @f4 0x141934e50
+namespace ns_hkPlatformObjectWriter_Cache_dtor {
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytes);
+    virtual void bufFree(void* p, int numBytes);   // 0x20
+};
+
+struct hkContainerHeapAllocator
+{
+    static hkMemoryAllocator& get();
+};
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+inline hkMemoryAllocator& hkContainerHeapAllocator::get() { return hkContainerHeapAllocator_s_alloc; }
+
+template <class T, class A>
+class hkArray
+{
+public:
+    ~hkArray()
+    {
+        m_size = 0;
+        if (m_capacityAndFlags >= 0)
+            A::get().bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * (int)sizeof(T));
+        m_data = 0;
+        m_capacityAndFlags = 0x80000000;
+    }
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template <class K>
+struct hkMapOperations
+{
+};
+
+template <class K, class V, class Ops>
+class hkMapBase
+{
+public:
+    ~hkMapBase();
+    void clearAndDeallocate(hkMemoryAllocator& alloc);
+
+    void* m_elem;
+    int m_numElems;
+    int m_hashMod;
+};
+
+template <class K, class V, class A>
+class hkPointerMap : public hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> >
+{
+public:
+    ~hkPointerMap() { clearAndDeallocate(hkContainerHeapAllocator_s_alloc); }
+};
+
+struct hkResult { hkResult(int e) : m_enum(e) {} int m_enum; };
+namespace hkDeepCopier
+{
+    hkResult freeDeepCopy(void* p);
+}
+
+// src: RTTI (vtable ??_7hkBaseObject@@6B@)
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    uint16_t m_memSizeAndFlags;
+    uint16_t m_referenceCount;
+};
+
+class hkClass;
+
+class hkPlatformObjectWriter
+{
+public:
+    class Cache : public hkReferencedObject
+    {
+    public:
+        virtual ~Cache();
+
+        hkPointerMap<const void*, void*, hkContainerHeapAllocator> m_platformClassFromHostClass;
+        hkPointerMap<const hkClass*, int, hkContainerHeapAllocator> m_platformClassComputed;
+        hkArray<void*, hkContainerHeapAllocator> m_allocations;
+    };
+};
+
+// src: PC_PDB_2019 0x141934e50
+hkPlatformObjectWriter::Cache::~Cache()
+{
+    for (int i = 0; i < m_allocations.m_size; ++i)
+        hkDeepCopier::freeDeepCopy(m_allocations.m_data[i]);
+}
+}   // namespace ns_hkPlatformObjectWriter_Cache_dtor
+
 // @f4 0x141935000
 namespace ns_hkPlatformObjectWriter_ctor {
 // src: PC_PDB_2019 0x141935000
@@ -116,7 +220,7 @@ hkPlatformObjectWriter::hkPlatformObjectWriter(hkStructureLayout const& layout, 
 namespace ns_hkPlatformObjectWriter_writeObject {
 class hkClass { public: const char* getName() const; };
 namespace hkString { int strCmp(const char*,const char*); }
-extern hkClass hkClassClass_2;
+extern hkClass hkClassClass;
 class hkStructureLayout;
 class hkRelocationInfo {
     struct Local { int from, to; };
@@ -146,7 +250,7 @@ hkResult hkPlatformObjectWriter::writeObject(hkStreamWriter* writer, const void*
     const hkClass* target=cache?cache->get(&klass,getLayout()):&klass;
     hkOffsetOnlyStreamWriter dummyWriter;
     if (m_cache && !hkString::strCmp(target->getName(),"hkClass")) {
-        target=m_cache->get(&hkClassClass_2,getLayout());
+        target=m_cache->get(&hkClassClass,getLayout());
         const hkClass* converted=m_cache->get(static_cast<const hkClass*>(dataIn),getLayout());
         dummyWriter.seek(writer->tell(), hkStreamWriter::STREAM_SET);
         hkRelocationInfo dummyReloc;

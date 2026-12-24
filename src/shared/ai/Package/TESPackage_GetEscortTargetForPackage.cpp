@@ -61,7 +61,7 @@ public:
 };
 
 TESObjectREFR* TESObjectREFR_GetLinkedRef(TESObjectREFR* apRef, BGSKeyword* apKeyword);   // TESObjectREFR::GetLinkedRef
-bool Actor_IsFollowing_void(Actor* apActor);                                         // Actor::IsFollowing
+bool Actor_IsFollowing(Actor* apActor);                                         // Actor::IsFollowing
 void Actor_AddFollower(Actor* apLeader, Actor* apFollower, float afRadius);      // Actor::AddFollower
 
 // src: PC_PDB_2019 (PlayerCharacter)
@@ -151,7 +151,7 @@ public:
 
 extern NiPointer<PlayerCharacter> pPlayer;
 extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer_2;   // the player's handle
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;                                         // the data handler
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;                                         // the data handler
 extern TESObjectREFR* pTempTarget;                                          // the escort search's result
 extern SettingT<GameSettingCollection> fTargetSearchRadius;
 extern SettingT<GameSettingCollection> iNumberActorsAllowedToFollowPlayer;
@@ -189,7 +189,7 @@ TESObjectREFR* TESPackage::GetEscortTargetForPackage(Actor* apActor, bool abSkip
             }
             else
             {
-                BSTSingletonSDMBase_pinstanceS_17->EnumReferencesCloseToPoint(apActor->pParentCell, apActor->data.Location, fTargetSearchRadius.uValue.f,
+                BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(apActor->pParentCell, apActor->data.Location, fTargetSearchRadius.uValue.f,
                                                           apActor->data.Location, fTargetSearchRadius.uValue.f, EvaluateEscortReference,
                                                           reinterpret_cast<__int64>(&escortContext));
                 spTarget = pTempTarget;
@@ -200,7 +200,7 @@ TESObjectREFR* TESPackage::GetEscortTargetForPackage(Actor* apActor, bool abSkip
     case PACK_TARG_TYPE_ID:
         {
             EscortContext escortContext(apActor, abSkipExistingFollowers);
-            BSTSingletonSDMBase_pinstanceS_17->EnumReferencesCloseToPoint(apActor->pParentCell, apActor->data.Location, fTargetSearchRadius.uValue.f,
+            BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(apActor->pParentCell, apActor->data.Location, fTargetSearchRadius.uValue.f,
                                                       apActor->data.Location, fTargetSearchRadius.uValue.f, EvaluateEscortReference,
                                                       reinterpret_cast<__int64>(&escortContext));
             spTarget = pTempTarget;
@@ -225,7 +225,7 @@ TESObjectREFR* TESPackage::GetEscortTargetForPackage(Actor* apActor, bool abSkip
         Actor* pTargetActor = spTarget->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spTarget)) : 0;
         if (pTargetActor && !(PackData.iPackFlags & 0x800))
         {
-            if (Actor_IsFollowing_void(apActor))
+            if (Actor_IsFollowing(apActor))
             {
                 bool bAddFollower = true;
                 if (spTarget == pPlayer && !(apActor->pCurrentProcess->GetCommandingActor() == hPlayer_2) && !pPlayer->IsPlayerFollower(apActor))

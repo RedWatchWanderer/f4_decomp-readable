@@ -8,6 +8,7 @@
 #include <new>
 #include <cstddef>
 #include <cstdint>
+#include <xmmintrin.h>
 
 // @f4 0x141bd0e80
 namespace ns_NiColorExtraData_CopyMembers {
@@ -49,7 +50,7 @@ void NiColorExtraData_CopyMembers(Object* apThis, Arg1* apArg1)
 namespace ns_NiColorExtraData_LoadBinary {
 extern "C" {
     void NiExtraData_LoadBinary(void* self, void* stream);
-    void NiColorA_LoadBinary_NiStream(void* param1, void* param2);
+    void NiColorA_LoadBinary(void* param1, void* param2);
 }
 
 struct NiExtraData {
@@ -61,7 +62,7 @@ struct NiExtraData {
 
 void NiColorExtraData_LoadBinary(NiExtraData* self, void* stream) {
     NiExtraData_LoadBinary(self, stream);
-    NiColorA_LoadBinary_NiStream((uint8_t*)self + 0x18, stream);
+    NiColorA_LoadBinary((uint8_t*)self + 0x18, stream);
 }
 }   // namespace ns_NiColorExtraData_LoadBinary
 
@@ -105,13 +106,13 @@ struct Owner {
 };
 
 void NiExtraData_SaveBinary(Owner* owner, Arg* arg);
-void NiColorA_SaveBinary_NiStream(Member* member, Arg* arg);
+void NiColorA_SaveBinary(Member* member, Arg* arg);
 
 // Lets the object and then its member handle the argument.
 void Owner::NiColorExtraData_SaveBinary(Arg* arg)
 {
     NiExtraData_SaveBinary(this, arg);
-    NiColorA_SaveBinary_NiStream(&member, arg);
+    NiColorA_SaveBinary(&member, arg);
 }
 }   // namespace ns_NiColorExtraData_SaveBinary
 
@@ -136,13 +137,13 @@ struct NiColorExtraData {
 extern "C" char NiColorExtraData_vftable[];
 
 // Initialises the base extra-data part.  src: traced callee
-extern "C" void NiExtraData_ctor_void(void* self);
+extern "C" void NiExtraData_ctor(void* self);
 
 // Builds the colour extra data from the source colour.
 // src: reasoned name
 NiColorExtraData* NiColorExtraData_Construct(NiColorExtraData* self, const NiColor* source)
 {
-    NiExtraData_ctor_void(self);
+    NiExtraData_ctor(self);
     self->vtable = NiColorExtraData_vftable;
 
     memset(&self->color, 0, sizeof(self->color));
@@ -272,8 +273,8 @@ void CreateNS_NiColorExtraData_Create(void)
 }   // namespace ns_CreateNS_NiColorExtraData_Create
 
 // @f4 0x141bd11a0
-namespace ns_NiColorExtraData_ctor_void {
-uint64_t NiExtraData_ctor_void();
+namespace ns_NiColorExtraData_ctor {
+uint64_t NiExtraData_ctor();
 
 extern unsigned char NiColorExtraData_vftable[];
 extern uint32_t NiColorA_BLACK;
@@ -283,7 +284,7 @@ extern uint32_t NiColorA_BLACK_a;
 
 uint64_t NiColorExtraData_ctor(uint64_t arg1)
 {
-    NiExtraData_ctor_void();
+    NiExtraData_ctor();
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiColorExtraData_vftable);
     *reinterpret_cast<uint64_t*>(arg1 + 0x18) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(arg1 + 0x20) = static_cast<uint64_t>(0);
@@ -297,7 +298,7 @@ uint64_t NiColorExtraData_ctor(uint64_t arg1)
     *reinterpret_cast<uint32_t*>(arg1 + 0x24) = value11;
     return arg1;
 }
-}   // namespace ns_NiColorExtraData_ctor_void
+}   // namespace ns_NiColorExtraData_ctor
 
 // @f4 0x141bd1200
 namespace ns_NiColorExtraData_scalar_deleting_dtor {
@@ -348,3 +349,18 @@ const NiRTTI* NiColorExtraData::GetRTTI() const
     return &NiColorExtraData_ms_RTTI;
 }
 }   // namespace ns_NiColorExtraData_GetRTTI
+
+// @f4 0x142aefee0
+namespace ns_init_NiColorExtraData_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiColorExtraData_ms_RTTI;
+extern TypeInfo NiExtraData_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiColorExtraData type by name.  src: STRING "NiColorExtraData"
+void init_NiColorExtraData_ms_RTTI()
+{
+    NiRTTI_ctor(&NiColorExtraData_ms_RTTI, "NiColorExtraData", &NiExtraData_ms_RTTI);
+}
+}   // namespace ns_init_NiColorExtraData_ms_RTTI

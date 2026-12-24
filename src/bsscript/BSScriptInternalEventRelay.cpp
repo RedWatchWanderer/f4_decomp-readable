@@ -17,7 +17,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_Object_dtor(void*);
 void BSScript_Object_IncRef(void*);
 int BSScript_Object_DecRef(void*);
-__declspec(noalias) void BSTScatterTableBase_ConditionalRemoveImpl_BSScript_Internal_EventRelay_RemoveObjectFunctor(void*, void*);
+__declspec(noalias) void BSTScatterTableBase_ConditionalRemoveImpl_TargetList(void*, void*);
 
 void BSScript_Internal_EventRelay_RemoveAllRelays(void* a, void* b)
 {
@@ -26,7 +26,7 @@ void BSScript_Internal_EventRelay_RemoveAllRelays(void* a, void* b)
     {
         BSScript_Object_IncRef(p);
     }
-    BSTScatterTableBase_ConditionalRemoveImpl_BSScript_Internal_EventRelay_RemoveObjectFunctor((uint8_t*)a + 0x10, &p);
+    BSTScatterTableBase_ConditionalRemoveImpl_TargetList((uint8_t*)a + 0x10, &p);
     void* q = p;
     if (q != 0)
     {
@@ -296,7 +296,7 @@ struct Params {
     uint64_t e;
 };
 
-int lambda_035a5b9a_operator_call(Params* p, uint64_t* key, uint64_t* value);
+int BSScriptInternalEventRelay_lambda_035a5b9a_operator_call(Params* p, uint64_t* key, uint64_t* value);
 
 struct Entry {
     uint64_t key;
@@ -362,7 +362,7 @@ int BSScript_Internal_EventRelay_DumpEventsSentToObj(Table* table, uint64_t a, u
     TableIterator last = table->end();
     int result = 1;
     while (it != last && result == 1) {
-        result = lambda_035a5b9a_operator_call(&p, &it.cur->key, &it.cur->value);
+        result = BSScriptInternalEventRelay_lambda_035a5b9a_operator_call(&p, &it.cur->key, &it.cur->value);
         ++it;
     }
     return result;
@@ -381,7 +381,7 @@ struct SetEntry
     SetEntry* next;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& crc, const void* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t& crc, const void* key, uint32_t seed);
 
 // Scatter-table set of 8-byte keys.
 struct KeySet
@@ -394,7 +394,7 @@ struct KeySet
     uint64_t unk18;
     SetEntry* entries;
 
-    bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler(SetEntry* table, uint32_t hash, const void* const& key, RemoveHint& hint);
+    bool BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(SetEntry* table, uint32_t hash, const void* const& key, RemoveHint& hint);
     uint32_t size() const { return capacity - free; }
 };
 
@@ -411,9 +411,9 @@ int BSScript_Internal_EventRelay_RemoveObjectFunctor_operator_call(const void* c
     {
         KeySetOwner* current = owner;
         uint32_t crc;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(crc, key, 0);
+        BSCRC32_GenerateCRC_uint64(crc, key, 0);
         RemoveHint hint;
-        current->keys.BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler(current->keys.entries, crc, key, hint);
+        current->keys.BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(current->keys.entries, crc, key, hint);
         empty = owner->keys.size() == 0;
     }
     return 1;
@@ -666,7 +666,7 @@ BSContainer::ForEachResult BSScript::Internal::EventRelay::SaveRelayFunctor::ope
 }   // namespace ns_BSScript_Internal_EventRelay_SaveRelayFunctor_operator_call
 
 // @f4 0x1427966f0
-namespace ns_lambda_52f4adbe_operator_call {
+namespace ns_BSScriptInternalEventRelay_lambda_52f4adbe_operator_call {
 struct SmartPtr {
     void* object; // +0x0
 };
@@ -810,11 +810,11 @@ void BSTArrayBase_dtor(__int64);
 void BSScrapArrayAllocator_Deallocate(__int64);
 __int64 BSFixedString_QString(__int64);
 void BSScript_ObjectBindPolicy_BindObject(__int64, __int64, __int64);
-void BSScript_Variable_FromObject_BSScriptVariable_2(__int64, __int64, __int64);
+void BSScript_Variable_FromObject_ObjectTypeInfo(__int64, __int64, __int64);
 void BSScript_Variable_Cleanup(__int64);
 void BSScript_Variable_Assign(__int64, __int64);
 
-uint8_t lambda_52f4adbe_operator_call(__int64 a0, __int64 a1)
+uint8_t BSScriptInternalEventRelay_lambda_52f4adbe_operator_call(__int64 a0, __int64 a1)
 {
     struct { __int64 q[6]; } lframe;
     __int64 v1006;
@@ -907,7 +907,7 @@ uint8_t lambda_52f4adbe_operator_call(__int64 a0, __int64 a1)
         v1037 = (unsigned char)DoPolicyCall((vc0*)(v1026), (SmartPtr*)(v1027), (void*)(v1030), (int)(v1032), (SmartPtr*)(v1009), (unsigned char)(v1007));
         if (v1037 != (unsigned char)0) {
             v1046 = (__int64)(*(__int64*)((char*)(v1009)));
-            if ((__int64)*(__int64*)((char*)(v1046)) != 0) goto L1427967ac;
+            if ((__int64)*(__int64*)((char*)(v1046)) != 0) goto LocalL;
         }
         v1047 = (__int64)(*(__int64*)((char*)(v1009) + 24));
         v1048 = (__int64)(*(__int64*)((char*)(v1009) + 8));
@@ -930,7 +930,7 @@ uint8_t lambda_52f4adbe_operator_call(__int64 a0, __int64 a1)
             }
         }
     }
-L1427967ac:;
+LocalL:;
     v1099 = (__int64)(*(__int64*)((char*)(v1009)));
     if ((__int64)*(__int64*)((char*)(v1099)) != 0) {
         v1100 = (__int64)0;
@@ -959,7 +959,7 @@ L1427967ac:;
             v1162 = (__int64)((__int64)&lframe);
             *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1100);
             *(int*)((char*)((__int64)&lframe)) = (int)((unsigned int)(v1100));
-            BSScript_Variable_FromObject_BSScriptVariable_2((__int64)(v1162), (__int64)(v1161), (__int64)(v1160));
+            BSScript_Variable_FromObject_ObjectTypeInfo((__int64)(v1162), (__int64)(v1161), (__int64)(v1160));
             v1176 = (__int64)(*(__int64*)((char*)(v1008) + 8));
             v1177 = (__int64)((__int64)&lframe);
             BSScript_Variable_Assign((__int64)(v1176), (__int64)(v1177));
@@ -1008,10 +1008,10 @@ L1427967ac:;
     v_w_rsp = (__int64)(v1271);
     return (uint8_t)(v1272);
 }
-}   // namespace ns_lambda_52f4adbe_operator_call
+}   // namespace ns_BSScriptInternalEventRelay_lambda_52f4adbe_operator_call
 
 // @f4 0x142796910
-namespace ns_lambda_035a5b9a_operator_call {
+namespace ns_BSScriptInternalEventRelay_lambda_035a5b9a_operator_call {
 enum ForEachResult {
     kAbort = 0,
     kContinue = 1
@@ -1099,13 +1099,13 @@ struct InnerEventFunctor {
     ForEachResult operator()(ScatterEntry& arEntry) const;
 };
 
-extern "C" ForEachResult lambda_42d55911_operator_call(const InnerEventFunctor* apFunctor, ScatterEntry* apEntry);
+extern "C" ForEachResult BSScriptInternalEventRelay_lambda_42d55911_operator_call(const InnerEventFunctor* apFunctor, ScatterEntry* apEntry);
 
 inline ForEachResult InnerEventFunctor::operator()(ScatterEntry& arEntry) const {
-    return lambda_42d55911_operator_call(this, &arEntry);
+    return BSScriptInternalEventRelay_lambda_42d55911_operator_call(this, &arEntry);
 }
 
-struct lambda_035a5b9a_operator_call {
+struct BSScriptInternalEventRelay_lambda_035a5b9a_operator_call {
     void* capture00;
     void* capture08;
     void* capture10;
@@ -1116,7 +1116,7 @@ struct lambda_035a5b9a_operator_call {
 };
 
 // src: PC_PDB_2019 0x142796910
-ForEachResult lambda_035a5b9a_operator_call::operator()(void* aEventName, TargetScatterTable** aspTargets) const {
+ForEachResult BSScriptInternalEventRelay_lambda_035a5b9a_operator_call::operator()(void* aEventName, TargetScatterTable** aspTargets) const {
     TargetScatterTable* pTargets = *aspTargets;
     if (pTargets) {
         InnerEventFunctor functor(capture00, capture08, capture10, capture18, capture20, aEventName);
@@ -1129,10 +1129,10 @@ ForEachResult lambda_035a5b9a_operator_call::operator()(void* aEventName, Target
     }
     return kContinue;
 }
-}   // namespace ns_lambda_035a5b9a_operator_call
+}   // namespace ns_BSScriptInternalEventRelay_lambda_035a5b9a_operator_call
 
 // @f4 0x142796a40
-namespace ns_lambda_42d55911_operator_call {
+namespace ns_BSScriptInternalEventRelay_lambda_42d55911_operator_call {
 extern "C" const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_vftable[];
 
 struct VirtualTarget {
@@ -1229,12 +1229,12 @@ extern "C" void* BSScript_Object_GetHandle(void* value);
 extern "C" int BSFixedString_QLength(void* checker);
 extern "C" bool BSScript_IsTypeOrParentType(void* checker, void* value);
 extern "C" void BSScript_ICachedErrorMessage_ctor(Error* error);
-extern "C" void BSFixedString_ctor_void(String* str);
-extern "C" void BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(void* target, Error* error, int mode);
+extern "C" void BSFixedString_ctor(String* str);
+extern "C" void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(void* target, Error* error, int mode);
 extern "C" void BSScript_ICachedErrorMessage_dtor(Error* error);
 extern "C" void BSFixedString_dtor(String* str);
 
-int lambda_42d55911_operator_call(Worker* worker, Param* param)
+int BSScriptInternalEventRelay_lambda_42d55911_operator_call(Worker* worker, Param* param)
 {
     void* first = param->unk00;
     if (first == 0)
@@ -1264,14 +1264,14 @@ int lambda_42d55911_operator_call(Worker* worker, Param* param)
     BSScript_ICachedErrorMessage_ctor(&frame.error);
     frame.error.vtable = BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_vftable;
     frame.error.captured = &frame.captured;
-    BSFixedString_ctor_void(&frame.str);
-    BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(target, &frame.error, 0);
+    BSFixedString_ctor(&frame.str);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(target, &frame.error, 0);
     BSFixedString_dtor(&frame.str);
     BSScript_ICachedErrorMessage_dtor(&frame.error);
 
     return 1;
 }
-}   // namespace ns_lambda_42d55911_operator_call
+}   // namespace ns_BSScriptInternalEventRelay_lambda_42d55911_operator_call
 
 // @f4 0x142796d90
 namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lambda_52f4adbe {
@@ -1285,26 +1285,26 @@ void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lamb
 }   // namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lambda_52f4adbe
 
 // @f4 0x142796de0
-namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BSScriptInternalEventRelay {
-void std_Func_class_Do_alloc_lambda_52f4adbe_BSTThreadScrapSTLAllocator_void(void* result, void* source, void* extra);
+namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lambda_52f4adbe {
+void std_Func_class_Do_alloc_lambda_52f4adbe(void* result, void* source, void* extra);
 
 // Builds the result from the fourth argument and a scratch value in the third argument's slot.
-void* std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BSScriptInternalEventRelay(void* result, void* unused1, void* unused2, void* source)
+void* std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lambda_52f4adbe(void* result, void* unused1, void* unused2, void* source)
 {
     char scratch;
-    std_Func_class_Do_alloc_lambda_52f4adbe_BSTThreadScrapSTLAllocator_void(result, source, &scratch);
+    std_Func_class_Do_alloc_lambda_52f4adbe(result, source, &scratch);
     return result;
 }
-}   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BSScriptInternalEventRelay
+}   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lambda_52f4adbe
 
 // @f4 0x142796e30
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSScriptInternalEventRelay {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TargetList {
 // Pooled key handle: equality compares the pointers; destroyed out of line.  src: reasoned (layout from use)
 struct ScatterTableKey {
     bool operator==(const ScatterTableKey& other) const { return data == other.data; }
     const void* data;
 };
-extern void BSTScatterTableDefaultKVStorage_dtor_BSScriptInternalVirtualMachine_3(ScatterTableKey* key);
+extern void BSTScatterTableDefaultKVStorage_dtor_EventRelay(ScatterTableKey* key);
 
 struct ScatterTableEntry
 {
@@ -1338,10 +1338,10 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
                         if (previous)
                             previous->next = table->sentinel;
                         entry->next = 0;
-                        BSTScatterTableDefaultKVStorage_dtor_BSScriptInternalVirtualMachine_3(&entry->key);
+                        BSTScatterTableDefaultKVStorage_dtor_EventRelay(&entry->key);
                     } else {
                         entry->next = 0;
-                        BSTScatterTableDefaultKVStorage_dtor_BSScriptInternalVirtualMachine_3(&entry->key);
+                        BSTScatterTableDefaultKVStorage_dtor_EventRelay(&entry->key);
                         memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
                         next->next = 0;
                     }
@@ -1355,7 +1355,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSScriptInternalEventRelay
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TargetList
 
 // @f4 0x1427971b0
 namespace ns_BSTSetBase_ForEach_lambda_42d55911 {
@@ -1376,7 +1376,7 @@ struct Table {
     Slot* slots;
 };
 
-extern int lambda_42d55911_operator_call(void* context, Slot* slot);
+extern int BSScriptInternalEventRelay_lambda_42d55911_operator_call(void* context, Slot* slot);
 int BSTSetBase_ForEach_lambda_42d55911(Table* table, void* context) {
     Slot* begin = table->slots;
     Slot* current = nullptr;
@@ -1393,7 +1393,7 @@ int BSTSetBase_ForEach_lambda_42d55911(Table* table, void* context) {
     }
     int result = 1;
     while (current != last && result == 1) {
-        result = lambda_42d55911_operator_call(context, current);
+        result = BSScriptInternalEventRelay_lambda_42d55911_operator_call(context, current);
         do {
             ++current;
         } while (current < end && current->key == 0);
@@ -1418,7 +1418,7 @@ struct ScriptObjectSet {
     ScriptObjectSetEntry* pTable;
 };
 
-int lambda_abf463d3_operator_call(void* functor, ScriptObjectSetEntry* element);
+int BSScriptInternalEventRelay_lambda_abf463d3_operator_call(void* functor, ScriptObjectSetEntry* element);
 
 // BSTSetBase<...>::ForEach<lambda> // src: PDB 1.10.155
 void BSTSetBase_ForEach_lambda_abf463d3(ScriptObjectSet* aSet, void* aFunctor) {
@@ -1438,7 +1438,7 @@ void BSTSetBase_ForEach_lambda_abf463d3(ScriptObjectSet* aSet, void* aFunctor) {
     while (it != last) {
         if (keepGoing != 1)
             break;
-        keepGoing = lambda_abf463d3_operator_call(aFunctor, it);
+        keepGoing = BSScriptInternalEventRelay_lambda_abf463d3_operator_call(aFunctor, it);
         do
             ++it;
         while (it < end && it->pNext == nullptr);
@@ -1447,7 +1447,7 @@ void BSTSetBase_ForEach_lambda_abf463d3(ScriptObjectSet* aSet, void* aFunctor) {
 }   // namespace ns_BSTSetBase_ForEach_lambda_abf463d3
 
 // @f4 0x142797310
-namespace ns_BSTSetBase_ForEach_BSScript_Internal_SaveTargetFunctor {
+namespace ns_BSTSetBase_ForEach_SaveTargetFunctor {
 struct Slot {
     uint64_t field_00;
     void* key;
@@ -1466,7 +1466,7 @@ struct Table {
 };
 
 extern int BSScript_Internal_SaveTargetFunctor_operator_call(void* context, Slot* slot);
-int BSTSetBase_ForEach_BSScript_Internal_SaveTargetFunctor(Table* table, void* context) {
+int BSTSetBase_ForEach_Internal(Table* table, void* context) {
     Slot* begin = table->slots;
     Slot* current = nullptr;
     Slot* end = nullptr;
@@ -1489,11 +1489,11 @@ int BSTSetBase_ForEach_BSScript_Internal_SaveTargetFunctor(Table* table, void* c
     }
     return result;
 }
-}   // namespace ns_BSTSetBase_ForEach_BSScript_Internal_SaveTargetFunctor
+}   // namespace ns_BSTSetBase_ForEach_SaveTargetFunctor
 
 // @f4 0x1427973b0
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_035a5b9a {
-int lambda_035a5b9a_operator_call(void* context, void* key, void* value);
+int BSScriptInternalEventRelay_lambda_035a5b9a_operator_call(void* context, void* key, void* value);
 
 struct Entry {
     uint64_t field_00;
@@ -1532,7 +1532,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_035a5b9a(Table* table, void* context
     Entry* end = table->end();
     int result = 1;
     while (current != end && result == 1) {
-        result = lambda_035a5b9a_operator_call(context, current, &current->field_08);
+        result = BSScriptInternalEventRelay_lambda_035a5b9a_operator_call(context, current, &current->field_08);
         do {
             ++current;
         } while (current < limit && current->field_10 == 0);
@@ -1541,7 +1541,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_035a5b9a(Table* table, void* context
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_035a5b9a
 
 // @f4 0x142797450
-namespace ns_BSTScatterTableBase_ForEachImpl_BSScriptInternalEventRelay {
+namespace ns_BSTScatterTableBase_ForEachImpl_lambda_42d55911 {
 struct Slot {
     void* key;
     void* next;
@@ -1580,10 +1580,10 @@ struct SlotIterator {
     }
 };
 
-extern int lambda_42d55911_operator_call(void* context, Slot* slot);
+extern int BSScriptInternalEventRelay_lambda_42d55911_operator_call(void* context, Slot* slot);
 
 // Calls a function on each occupied slot of a table until one returns something other than 1.
-void BSTScatterTableBase_ForEachImpl_BSScriptInternalEventRelay(SlotTable* table, void** context)
+void BSTScatterTableBase_ForEachImpl_lambda_42d55911(SlotTable* table, void** context)
 {
     SlotIterator iterator(table);
     Slot* end = 0;
@@ -1592,13 +1592,13 @@ void BSTScatterTableBase_ForEachImpl_BSScriptInternalEventRelay(SlotTable* table
     }
     int result = 1;
     for (; iterator.current != end && result == 1; iterator.advance()) {
-        result = lambda_42d55911_operator_call(*context, iterator.current);
+        result = BSScriptInternalEventRelay_lambda_42d55911_operator_call(*context, iterator.current);
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_BSScriptInternalEventRelay
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_42d55911
 
 // @f4 0x1427974f0
-namespace ns_BSTScatterTableBase_ForEachImpl_BSScriptInternalEventRelay_2 {
+namespace ns_BSTScatterTableBase_ForEachImpl_lambda_abf463d3 {
 struct Slot {
     void* key;
     void* next;
@@ -1637,10 +1637,10 @@ struct SlotIterator {
     }
 };
 
-extern int lambda_abf463d3_operator_call(void* context, Slot* slot);
+extern int BSScriptInternalEventRelay_lambda_abf463d3_operator_call(void* context, Slot* slot);
 
 // Calls a function on each occupied slot of a table until one returns something other than 1.
-void BSTScatterTableBase_ForEachImpl_BSScriptInternalEventRelay_2(SlotTable* table, void** context)
+void BSTScatterTableBase_ForEachImpl_lambda_abf463d3(SlotTable* table, void** context)
 {
     SlotIterator iterator(table);
     Slot* end = 0;
@@ -1649,13 +1649,13 @@ void BSTScatterTableBase_ForEachImpl_BSScriptInternalEventRelay_2(SlotTable* tab
     }
     int result = 1;
     for (; iterator.current != end && result == 1; iterator.advance()) {
-        result = lambda_abf463d3_operator_call(*context, iterator.current);
+        result = BSScriptInternalEventRelay_lambda_abf463d3_operator_call(*context, iterator.current);
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_BSScriptInternalEventRelay_2
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_abf463d3
 
 // @f4 0x142797590
-namespace ns_BSTScatterTableBase_ForEachImpl_BSScriptInternalEventRelay_3 {
+namespace ns_BSTScatterTableBase_ForEachImpl_SaveTargetFunctor {
 struct Slot {
     void* key;
     void* next;
@@ -1697,7 +1697,7 @@ struct SlotIterator {
 extern int BSScript_Internal_SaveTargetFunctor_operator_call(void* context, Slot* slot);
 
 // Calls a function on each occupied slot of a table until one returns something other than 1.
-void BSTScatterTableBase_ForEachImpl_BSScriptInternalEventRelay_3(SlotTable* table, void** context)
+void BSTScatterTableBase_ForEachImpl_SaveTargetFunctor(SlotTable* table, void** context)
 {
     SlotIterator iterator(table);
     Slot* end = 0;
@@ -1709,10 +1709,10 @@ void BSTScatterTableBase_ForEachImpl_BSScriptInternalEventRelay_3(SlotTable* tab
         result = BSScript_Internal_SaveTargetFunctor_operator_call(*context, iterator.current);
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_BSScriptInternalEventRelay_3
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_SaveTargetFunctor
 
 // @f4 0x142797630
-namespace ns_BSTScatterTableBase_ForEachImpl_BSScript_Internal_EventRelay_PreSaveRelayFunctor {
+namespace ns_BSTScatterTableBase_ForEachImpl_PreSaveRelayFunctor {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
 // One entry of the array: a value plus the object it publishes.  src: reasoned name
@@ -1777,10 +1777,10 @@ void EntryArray_Publish(EntryArray* self, EntryVisitor* apVisitor)
             ++it;
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_BSScript_Internal_EventRelay_PreSaveRelayFunctor
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_PreSaveRelayFunctor
 
 // @f4 0x1427976e0
-namespace ns_BSTScatterTableBase_ForEachImpl_BSScript_Internal_EventRelay_SaveRelayFunctor {
+namespace ns_BSTScatterTableBase_ForEachImpl_SaveRelayFunctor {
 int BSScript_Internal_EventRelay_SaveRelayFunctor_operator_call(void* context, void* key, void* value);
 
 struct Entry {
@@ -1807,7 +1807,7 @@ struct Table {
 };
 
 // Calls a function on each occupied entry until it returns something other than one.
-void BSTScatterTableBase_ForEachImpl_BSScript_Internal_EventRelay_SaveRelayFunctor(Table* table, void* context)
+void BSTScatterTableBase_ForEachImpl_SaveRelayFunctor(Table* table, void* context)
 {
     Entry* current = 0;
     Entry* limit = 0;
@@ -1826,12 +1826,12 @@ void BSTScatterTableBase_ForEachImpl_BSScript_Internal_EventRelay_SaveRelayFunct
         } while (current < limit && current->field_10 == 0);
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_BSScript_Internal_EventRelay_SaveRelayFunctor
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_SaveRelayFunctor
 
 // @f4 0x142797780
 namespace ns_BSTScatterTableKernel_GetAt_BSScriptInternalEventRelay {
 struct Value { void* object; };
-void BSTSmartPointer_operator_assign_BSScriptInternalEventRelay(Value* destination, Value* source);
+void BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay(Value* destination, Value* source);
 
 struct Entry
 {
@@ -1878,7 +1878,7 @@ bool ScatterTable::BSTScatterTableKernel_GetAt_BSScriptInternalEventRelay(Entry*
     Entry* entry = Find(entries, hash, key);
     bool found = entry != 0;
     if (found)
-        BSTSmartPointer_operator_assign_BSScriptInternalEventRelay(result, &entry->value);
+        BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay(result, &entry->value);
     return found;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSScriptInternalEventRelay
@@ -1889,9 +1889,9 @@ extern char BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_vftable;
 
 void BSScript_ICachedErrorMessage_ctor(void* object);
 void BSScript_ICachedErrorMessage_dtor(void* object);
-void BSFixedString_ctor_void(void* object);
+void BSFixedString_ctor(void* object);
 void BSFixedString_dtor(void* object);
-void BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(void* logger, void* message, uint32_t severity);
+void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(void* logger, void* message, uint32_t severity);
 
 struct CachedErrorMessageImpl {
     void* vtable;
@@ -1905,8 +1905,8 @@ void BSScript_ErrorLogger_PostError_lambda_3a5d9d4f(void* logger, void* lambda, 
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_vftable;
     message.lambda = lambda;
-    BSFixedString_ctor_void(&message.cachedMessage);
-    BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(logger, &message, severity);
+    BSFixedString_ctor(&message.cachedMessage);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &message, severity);
     BSFixedString_dtor(&message.cachedMessage);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -1932,12 +1932,12 @@ struct SmartPtr {
 };
 
 extern "C" {
-void BSFixedString_ctor_BSFixedString(FixedStr* dst, const FixedStr* src);
-void BSTSmartPointer_operator_assign_BSScriptInternalEventRelay(SmartPtr* dst, const SmartPtr* src);
+void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
+void BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay(SmartPtr* dst, const SmartPtr* src);
 }
 
 struct ScatterEntry;
-extern "C" void BSTScatterTableKernel_ConstructEntry_BSScriptInternalEventRelay(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const SmartPtr* value);
+extern "C" void BSTScatterTableKernel_ConstructEntry_EventRelay(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const SmartPtr* value);
 
 struct ScatterEntry {
     FixedStr key;
@@ -1946,7 +1946,7 @@ struct ScatterEntry {
 
     __forceinline ScatterEntry(ScatterEntry* nextEntry, const FixedStr& newKey, const SmartPtr& newValue)
         : value(newValue) {
-        BSFixedString_ctor_BSFixedString(&key, &newKey);
+        BSFixedString_ctor_2(&key, &newKey);
         next = nextEntry;
     }
 };
@@ -1954,7 +1954,7 @@ struct ScatterEntry {
 struct FixedStrWrap {
     void* pData;
     __forceinline FixedStrWrap(const FixedStrWrap& o) {
-        BSFixedString_ctor_BSFixedString((FixedStr*)this, (const FixedStr*)&o);
+        BSFixedString_ctor_2((FixedStr*)this, (const FixedStr*)&o);
     }
 };
 
@@ -1968,8 +1968,8 @@ struct ScatterEntryB {
 };
 
 struct ScatterTable;
-extern ScatterEntryB* BSTScatterTableKernel_GetNewEntry_BSScriptInternalEventRelay(ScatterTable* table, ScatterEntryB* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, void* key, uint32_t seed);
+extern ScatterEntryB* BSTScatterTableKernel_GetNewEntry_TargetList(ScatterTable* table, ScatterEntryB* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, void* key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -1993,20 +1993,20 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay(Scatte
             ScatterEntryB* cur = entry;
             do {
                 if (cur->key.pData == key->pData) {
-                    BSTSmartPointer_operator_assign_BSScriptInternalEventRelay(&cur->value, value);
+                    BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay(&cur->value, value);
                     result = true;
                     break;
                 }
                 cur = cur->next;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntryB* freeEntry = BSTScatterTableKernel_GetNewEntry_BSScriptInternalEventRelay(this, entries);
+                ScatterEntryB* freeEntry = BSTScatterTableKernel_GetNewEntry_TargetList(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key.pData, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.pData, 0);
                     ScatterEntryB* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_BSScriptInternalEventRelay((ScatterEntry*)freeEntry, (ScatterEntry*)entry->next, (const FixedStr*)key, value);
+                        BSTScatterTableKernel_ConstructEntry_EventRelay((ScatterEntry*)freeEntry, (ScatterEntry*)entry->next, (const FixedStr*)key, value);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -2014,7 +2014,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay(Scatte
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntryB), entry, sizeof(ScatterEntryB));
                         home->next = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry_BSScriptInternalEventRelay((ScatterEntry*)entry, (ScatterEntry*)sentinel, (const FixedStr*)key, value);
+                        BSTScatterTableKernel_ConstructEntry_EventRelay((ScatterEntry*)entry, (ScatterEntry*)sentinel, (const FixedStr*)key, value);
                     }
                     result = true;
                 }
@@ -2035,71 +2035,71 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_BSScriptInternalEventRelay(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
+void BSTScatterTableBase_Rehash_TargetList(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSScriptInternalEventRelay(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_TargetList(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
     while (!BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_BSScriptInternalEventRelay(table);
+        BSTScatterTableBase_Rehash_TargetList(table);
     }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSScriptInternalEventRelay
 
 // @f4 0x142797bb0
-namespace ns_BSTDefaultScatterTable_ctor_BSScriptInternalEventRelay {
-void BSTScatterTableBase_ctor_BSScriptInternalEventRelay(void* apThis);
+namespace ns_BSTDefaultScatterTable_ctor_BSScript {
+void BSTScatterTableBase_ctor_EventRelay(void* apThis);
 
-void* BSTDefaultScatterTable_ctor_BSScriptInternalEventRelay(void* apThis)
+void* BSTDefaultScatterTable_ctor_BSScript(void* apThis)
 {
-	BSTScatterTableBase_ctor_BSScriptInternalEventRelay(apThis);
+	BSTScatterTableBase_ctor_EventRelay(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTDefaultScatterTable_ctor_BSScriptInternalEventRelay
+}   // namespace ns_BSTDefaultScatterTable_ctor_BSScript
 
 // @f4 0x142797bd0
-namespace ns_BSTHashMap_ctor_BSScriptInternalEventRelay {
-void BSTScatterTableBase_ctor_BSScriptInternalEventRelay(void*);
+namespace ns_BSTHashMap_ctor_BSScript {
+void BSTScatterTableBase_ctor_EventRelay(void*);
 
-void* BSTHashMap_ctor_BSScriptInternalEventRelay(void* apArg1)
+void* BSTHashMap_ctor_BSScript(void* apArg1)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSScriptInternalEventRelay(ptr);
+    BSTScatterTableBase_ctor_EventRelay(ptr);
     return apArg1;
 }
-}   // namespace ns_BSTHashMap_ctor_BSScriptInternalEventRelay
+}   // namespace ns_BSTHashMap_ctor_BSScript
 
 // @f4 0x142797bf0
-namespace ns_BSTHashMapBase_ctor_BSScriptInternalEventRelay {
-void BSTScatterTableBase_ctor_BSScriptInternalEventRelay(void*);
+namespace ns_BSTHashMapBase_ctor_EventRelay {
+void BSTScatterTableBase_ctor_EventRelay(void*);
 
-void* BSTHashMapBase_ctor_BSScriptInternalEventRelay(void* apArg1)
+void* BSTHashMapBase_ctor_EventRelay(void* apArg1)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSScriptInternalEventRelay(ptr);
+    BSTScatterTableBase_ctor_EventRelay(ptr);
     return apArg1;
 }
-}   // namespace ns_BSTHashMapBase_ctor_BSScriptInternalEventRelay
+}   // namespace ns_BSTHashMapBase_ctor_EventRelay
 
 // @f4 0x142797c10
-namespace ns_BSTScatterTable_ctor_BSScriptInternalEventRelay {
-void BSTScatterTableBase_ctor_BSScriptInternalEventRelay(void* apThis);
+namespace ns_BSTScatterTable_ctor_Internal {
+void BSTScatterTableBase_ctor_EventRelay(void* apThis);
 
-void* BSTScatterTable_ctor_BSScriptInternalEventRelay(void* apThis)
+void* BSTScatterTable_ctor_Internal(void* apThis)
 {
-	BSTScatterTableBase_ctor_BSScriptInternalEventRelay(apThis);
+	BSTScatterTableBase_ctor_EventRelay(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTScatterTable_ctor_BSScriptInternalEventRelay
+}   // namespace ns_BSTScatterTable_ctor_Internal
 
 // @f4 0x142797c30
-namespace ns_BSTScatterTableBase_ctor_BSScriptInternalEventRelay {
-extern char BSTScatterTableKernel_deadbeef_413;
+namespace ns_BSTScatterTableBase_ctor_EventRelay {
+extern char BSTScatterTableKernel_deadbeef_TargetList;
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* manager, void* state);
@@ -2122,7 +2122,7 @@ struct Table {
 };
 
 // Constructs a table with a power-of-two capacity and an entry array.
-Table* BSTScatterTableBase_ctor_BSScriptInternalEventRelay(Table* table, uint32_t requested)
+Table* BSTScatterTableBase_ctor_EventRelay(Table* table, uint32_t requested)
 {
     uint32_t capacity;
     if (requested != 0) {
@@ -2139,7 +2139,7 @@ Table* BSTScatterTableBase_ctor_BSScriptInternalEventRelay(Table* table, uint32_
     table->count = capacity;
     table->capacity = capacity;
     table->mask = capacity;
-    table->field_10 = &BSTScatterTableKernel_deadbeef_413;
+    table->field_10 = &BSTScatterTableKernel_deadbeef_TargetList;
     Entry* entries;
     if (requested != 0) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -2162,38 +2162,38 @@ Table* BSTScatterTableBase_ctor_BSScriptInternalEventRelay(Table* table, uint32_
     }
     return table;
 }
-}   // namespace ns_BSTScatterTableBase_ctor_BSScriptInternalEventRelay
+}   // namespace ns_BSTScatterTableBase_ctor_EventRelay
 
 // @f4 0x142797d10
-namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSScriptInternalEventRelay {
+namespace ns_BSTScatterTableDefaultKVStorage_ctor_EventRelay {
 struct TargetObject
 {
     uint8_t unknown000[0x8];
     void* unknown008;
 };
 
-void BSFixedString_ctor_BSFixedString(TargetObject* object, void* context);
+void BSFixedString_ctor_2(TargetObject* object, void* context);
 
 extern "C" long _InterlockedIncrement(long* addend);
 
-TargetObject* BSTScatterTableDefaultKVStorage_ctor_BSScriptInternalEventRelay(TargetObject* object, void* context, void** source)
+TargetObject* BSTScatterTableDefaultKVStorage_ctor_EventRelay(TargetObject* object, void* context, void** source)
 {
-    BSFixedString_ctor_BSFixedString(object, context);
+    BSFixedString_ctor_2(object, context);
     object->unknown008 = *source;
     if (*source != NULL)
         _InterlockedIncrement((long*)*source);
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSScriptInternalEventRelay
+}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_EventRelay
 
 // @f4 0x142797d50
-namespace ns_BSTScatterTableEntry_ctor_BSScriptInternalEventRelay {
-void BSFixedString_ctor_BSFixedString(char*, char*);
+namespace ns_BSTScatterTableEntry_ctor_EventRelay {
+void BSFixedString_ctor_2(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTScatterTableEntry_ctor_BSScriptInternalEventRelay(char* arg0, char* arg1, char* arg2, char* arg3)
+char* BSTScatterTableEntry_ctor_EventRelay(char* arg0, char* arg1, char* arg2, char* arg3)
 {
-    BSFixedString_ctor_BSFixedString(arg0, arg2);
+    BSFixedString_ctor_2(arg0, arg2);
     char* value2 = *reinterpret_cast<char**>(arg3);
     *reinterpret_cast<char**>((arg0 + 0x8)) = value2;
     char* value3 = *reinterpret_cast<char**>(arg3);
@@ -2203,20 +2203,20 @@ char* BSTScatterTableEntry_ctor_BSScriptInternalEventRelay(char* arg0, char* arg
     *reinterpret_cast<char**>((arg0 + 0x10)) = arg1;
     return arg0;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_BSScriptInternalEventRelay
+}   // namespace ns_BSTScatterTableEntry_ctor_EventRelay
 
 // @f4 0x142797e50
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
-void BSFixedString_ctor_void(void* apMember);
+void BSFixedString_ctor(void* apMember);
 
 void** BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_ctor(void** apThis, void* apValue)
 {
 	BSScript_ICachedErrorMessage_ctor(apThis);
 	apThis[1] = apValue;
 	*apThis = BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_vftable;
-	BSFixedString_ctor_void(apThis + 2);
+	BSFixedString_ctor(apThis + 2);
 	return apThis;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_ctor
@@ -2288,18 +2288,18 @@ void BSScript_Internal_EventRelay_RemoveObjectFunctor_dtor(void** holder)
 }   // namespace ns_BSScript_Internal_EventRelay_RemoveObjectFunctor_dtor
 
 // @f4 0x1427980a0
-namespace ns_BSTScatterTableEntry_operator_assign_BSScriptInternalEventRelay {
-// BSTScatterTableEntry_operator_assign_BSScriptInternalEventRelay: copy-assign a 24-byte record.  The first member is assigned through its
+namespace ns_BSTScatterTableEntry_operator_assign_TargetList {
+// BSTScatterTableEntry_operator_assign_TargetList: copy-assign a 24-byte record.  The first member is assigned through its
 // ref-counted string operator=, the second through its shared-pointer assignment, and the
 // trailing 64-bit value is copied directly.
 
 struct RefStringField {
-    void BSFixedString_operator_assign_BSFixedString(const RefStringField& other);
+    void BSFixedString_operator_assign(const RefStringField& other);
     void* data;
 };
 
 struct SharedPtrField {
-    void BSTSmartPointer_operator_assign_BSScriptInternalEventRelay(const SharedPtrField& other);
+    void BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay(const SharedPtrField& other);
     void* ptr;
 };
 
@@ -2309,20 +2309,20 @@ struct Record {
     uint64_t third;          // 0x10
 };
 
-Record* BSTScatterTableEntry_operator_assign_BSScriptInternalEventRelay(Record* self, const Record* src) {
-    self->first.BSFixedString_operator_assign_BSFixedString(src->first);
-    self->second.BSTSmartPointer_operator_assign_BSScriptInternalEventRelay(src->second);
+Record* BSTScatterTableEntry_operator_assign_TargetList(Record* self, const Record* src) {
+    self->first.BSFixedString_operator_assign(src->first);
+    self->second.BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay(src->second);
     self->third = src->third;
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_operator_assign_BSScriptInternalEventRelay
+}   // namespace ns_BSTScatterTableEntry_operator_assign_TargetList
 
 // @f4 0x1427980e0
-namespace ns_BSTSmartPointer_operator_assign_BSScriptInternalEventRelay {
+namespace ns_BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint8_t BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler;
+extern uint8_t BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy;
 
 struct SharedBlock {
     int32_t refCount;
@@ -2332,12 +2332,12 @@ struct SharedBlock {
     uint8_t payload[1];
 };
 
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(void* payload, void* info, bool flag);
+void BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(void* payload, void* info, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Assigns a counted reference, releasing the previous target and freeing it when its count reaches zero.
-SharedBlock** BSTSmartPointer_operator_assign_BSScriptInternalEventRelay(SharedBlock** self, SharedBlock** source)
+SharedBlock** BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay(SharedBlock** self, SharedBlock** source)
 {
     SharedBlock* block = *source;
     SharedBlock* previous = *self;
@@ -2346,7 +2346,7 @@ SharedBlock** BSTSmartPointer_operator_assign_BSScriptInternalEventRelay(SharedB
             _InterlockedIncrement(reinterpret_cast<long*>(&block->refCount));
         *self = block;
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount)) == 0) {
-            BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(previous->payload, &BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler, true);
+            BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(previous->payload, &BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, previous, 0);
@@ -2354,12 +2354,12 @@ SharedBlock** BSTSmartPointer_operator_assign_BSScriptInternalEventRelay(SharedB
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BSScriptInternalEventRelay
+}   // namespace ns_BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay
 
 // @f4 0x142798160
-namespace ns_BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_TargetList {
-// BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_TargetList: assigns a raw pointer to a counted pointer: the new object gains a reference first; when the old one
-// loses its last reference it is deleted (its destructor empties its table, handing each entry to BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler and
+namespace ns_BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay_2 {
+// BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay_2: assigns a raw pointer to a counted pointer: the new object gains a reference first; when the old one
+// loses its last reference it is deleted (its destructor empties its table, handing each entry to BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy and
 // releasing the entry block; the memory goes back to the heap). The pointer, the object and its table are private
 // stand-ins (the count at +0); MemoryManager::Deallocate is bound by name.
 
@@ -2376,18 +2376,18 @@ static inline MemoryManager& GetMemoryManager()
 
 typedef void (*EntryCallback)(void* key, void* value);
 
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler(void* key, void* value);   // destroys one entry
+void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy(void* key, void* value);   // destroys one entry
 
 struct EntryTable
 {
-    void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(EntryCallback callback, bool release);   // empties the table
+    void BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(EntryCallback callback, bool release);   // empties the table
 
     uint8_t unknown000[0x8];
 };
 
 struct CountedObject
 {
-    ~CountedObject() { table.BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler, true); }
+    ~CountedObject() { table.BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true); }
 
     static void operator delete(void* pointer) { GetMemoryManager().Deallocate(pointer, false); }
 
@@ -2399,12 +2399,12 @@ struct CountedObject
 class CountedPointer
 {
 public:
-    CountedPointer& BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_TargetList(CountedObject* ptr);
+    CountedPointer& BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay_2(CountedObject* ptr);
 
     CountedObject* _ptr;
 };
 
-CountedPointer& CountedPointer::BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_TargetList(CountedObject* ptr)
+CountedPointer& CountedPointer::BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay_2(CountedObject* ptr)
 {
     CountedObject* old = _ptr;
     if (ptr != old)
@@ -2417,7 +2417,7 @@ CountedPointer& CountedPointer::BSTSmartPointer_operator_assign_BSScript_Interna
     }
     return *this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_TargetList
+}   // namespace ns_BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay_2
 
 // @f4 0x142798300
 namespace ns_BSScript_Internal_SaveTargetFunctor_operator_call {
@@ -2520,7 +2520,7 @@ unsigned int Object::BSScript_Internal_SaveTargetFunctor_operator_call(Object2* 
 }   // namespace ns_BSScript_Internal_SaveTargetFunctor_operator_call
 
 // @f4 0x1427983a0
-namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_BSScriptInternalEventRelay {
+namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_3a5d9d4f {
 extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
 
@@ -2570,14 +2570,14 @@ CachedErrorMessageImpl_3a5d9d4f* CachedErrorMessageImpl_3a5d9d4f::ScalarDeleting
         operator delete(this);
     return this;
 }
-}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_BSScriptInternalEventRelay
+}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_3a5d9d4f
 
 // @f4 0x142798410
-namespace ns_std_Func_impl_scalar_deleting_dtor_BSScriptInternalEventRelay {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_52f4adbe {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_9[];
+extern uint8_t std_Func_base_vftable_BSScrapArray[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -2589,17 +2589,17 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_impl_scalar_deleting_dtor_BSScriptInternalEventRelay(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_9;
+void* std_Func_impl_scalar_deleting_dtor_lambda_52f4adbe(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_BSScrapArray;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_BSScriptInternalEventRelay
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_52f4adbe
 
 // @f4 0x142798470
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BSScriptInternalEventRelay {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_TargetList {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -2609,7 +2609,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BSScriptInternalEventRelay(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_TargetList(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2617,10 +2617,10 @@ void* BSTScatterTableHeapAllocator_Allocate_BSScriptInternalEventRelay(ArrayAllo
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSScriptInternalEventRelay
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TargetList
 
 // @f4 0x142798540
-namespace ns_BSTScatterTableKernel_ConstructEntry_BSScriptInternalEventRelay {
+namespace ns_BSTScatterTableKernel_ConstructEntry_EventRelay {
 struct TargetObject
 {
     uint8_t unknown000[0x8];
@@ -2628,21 +2628,21 @@ struct TargetObject
     void* unknown010;
 };
 
-void BSFixedString_ctor_BSFixedString(TargetObject* object, void* context);
+void BSFixedString_ctor_2(TargetObject* object, void* context);
 
 extern "C" long _InterlockedIncrement(long* addend);
 
-void BSTScatterTableKernel_ConstructEntry_BSScriptInternalEventRelay(TargetObject* object, void* value, void* context, void** source)
+void BSTScatterTableKernel_ConstructEntry_EventRelay(TargetObject* object, void* value, void* context, void** source)
 {
     if (object == NULL)
         return;
-    BSFixedString_ctor_BSFixedString(object, context);
+    BSFixedString_ctor_2(object, context);
     object->unknown008 = *source;
     if (*source != NULL)
         _InterlockedIncrement((long*)*source);
     object->unknown010 = value;
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSScriptInternalEventRelay
+}   // namespace ns_BSTScatterTableKernel_ConstructEntry_EventRelay
 
 // @f4 0x142798600
 namespace ns_BSTScatterTableKernel_GetAt_BSScriptInternalEventRelay_2 {
@@ -2681,7 +2681,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSScriptInternalEventRelay_2(
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSScriptInternalEventRelay_2
 
 // @f4 0x142798660
-namespace ns_BSTScatterTableBase_GetAtImpl_BSScriptInternalEventRelay {
+namespace ns_BSTScatterTableBase_GetAtImpl_TargetList {
 struct HashEntry {
     uint64_t key;
     uint64_t value;
@@ -2697,14 +2697,14 @@ struct HashTable {
     HashEntry* entries;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTSmartPointer_operator_assign_BSScriptInternalEventRelay(void* destination, void* source);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay(void* destination, void* source);
 
 // Looks up a key in a chained hash table and copies the found value to the destination.
-bool BSTScatterTableBase_GetAtImpl_BSScriptInternalEventRelay(HashTable* table, uint64_t* key, void* destination)
+bool BSTScatterTableBase_GetAtImpl_TargetList(HashTable* table, uint64_t* key, void* destination)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
 
     HashEntry* found = 0;
     if (table->entries) {
@@ -2722,10 +2722,10 @@ bool BSTScatterTableBase_GetAtImpl_BSScriptInternalEventRelay(HashTable* table, 
 
     bool result = found != 0;
     if (result)
-        BSTSmartPointer_operator_assign_BSScriptInternalEventRelay(destination, &found->value);
+        BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay(destination, &found->value);
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSScriptInternalEventRelay
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_TargetList
 
 // @f4 0x142798700
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_GetErrorMsg {
@@ -2741,31 +2741,31 @@ struct MessageObject {
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char string_2;
+extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
 void atexit_atonexit(void (*function)());
-void lambda_3a5d9d4f_operator_call(void* owner, StringHandle* name);
-void* BSFixedString_operator_assign_BSFixedString(void* destination, StringHandle* name);
+void BSScriptInternalEventRelay_lambda_3a5d9d4f_operator_call(void* owner, StringHandle* name);
+void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_GetErrorMsg(MessageObject* object, void* destination)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
-        lambda_3a5d9d4f_operator_call(object->owner, &object->name);
+        BSScriptInternalEventRelay_lambda_3a5d9d4f_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign_BSFixedString(destination, &object->name);
+    return BSFixedString_operator_assign(destination, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_GetErrorMsg
 
 // @f4 0x142798780
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSScriptInternalEventRelay {
+namespace ns_BSTScatterTableKernel_GetNewEntry_TargetList {
 // BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSScript::Internal::EventRelay::TargetList,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct BSFixedStringBSTSmartPointerBSScript_Internal_EventRelay_TargetListBSTSmartPointerIntrusiveRefCountEntry {
     void* key;
@@ -2800,10 +2800,10 @@ BSFixedStringBSTSmartPointerBSScript_Internal_EventRelay_TargetListBSTSmartPoint
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSScriptInternalEventRelay
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_TargetList
 
 // @f4 0x142798880
-namespace ns_BSTScatterTableBase_Rehash_BSScriptInternalEventRelay {
+namespace ns_BSTScatterTableBase_Rehash_TargetList {
 struct MemoryManager
 {
 	uint8_t unk00[0x10];
@@ -2833,11 +2833,11 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 void BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_BSScriptInternalEventRelay(ScatterTable* table)
+void BSTScatterTableBase_Rehash_TargetList(ScatterTable* table)
 {
 	uint32_t oldCapacity = table->capacity;
 	ScatterEntry* oldEntries = table->entries;
@@ -2869,7 +2869,7 @@ void BSTScatterTableBase_Rehash_BSScriptInternalEventRelay(ScatterTable* table)
 		if (entry->next)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
+			BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
 			BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay_2(table, table->entries, hash, entry);
 		}
 		++entry;
@@ -2878,10 +2878,10 @@ void BSTScatterTableBase_Rehash_BSScriptInternalEventRelay(ScatterTable* table)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BSScriptInternalEventRelay
+}   // namespace ns_BSTScatterTableBase_Rehash_TargetList
 
 // @f4 0x142798990
-namespace ns_BSTHashMapBase_Remove_BSScriptInternalEventRelay {
+namespace ns_BSTHashMapBase_Remove_TargetList {
 struct UnkTable
 {
     uint64_t unk00;
@@ -2897,21 +2897,21 @@ struct UnkOwner
     UnkTable table;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_BSScriptInternalEventRelay(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSTScatterTableKernel_ConditionalRemoveAt_TargetList(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_BSScriptInternalEventRelay(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_TargetList(UnkOwner* owner, uint64_t* key)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BSScriptInternalEventRelay(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_TargetList(table, table->unk20, hash, key, &result);
 }
-}   // namespace ns_BSTHashMapBase_Remove_BSScriptInternalEventRelay
+}   // namespace ns_BSTHashMapBase_Remove_TargetList
 
 // @f4 0x1427989e0
-namespace ns_BSTScatterTableKernel_Remove_BSScriptInternalEventRelay {
+namespace ns_BSTScatterTableKernel_Remove_TargetList {
 // Removes a key from the chain of its bucket in a scatter table, for callers that do not want the removed key and
 // value back; returns whether the key was there.
 
@@ -2935,24 +2935,24 @@ public:
     };
 
     // The last argument receives the removed key and value (this callee does not fill it).
-    bool BSTScatterTableKernel_ConditionalRemoveAt_BSScriptInternalEventRelay(Entry* table, uint32_t hash, const uint32_t& key, Pair& removed);
-    bool BSTScatterTableKernel_Remove_BSScriptInternalEventRelay(Entry* table, uint32_t hash, const uint32_t& key);
+    bool BSTScatterTableKernel_ConditionalRemoveAt_TargetList(Entry* table, uint32_t hash, const uint32_t& key, Pair& removed);
+    bool BSTScatterTableKernel_Remove_TargetList(Entry* table, uint32_t hash, const uint32_t& key);
 };
 
-bool ScatterTable::BSTScatterTableKernel_Remove_BSScriptInternalEventRelay(Entry* table, uint32_t hash, const uint32_t& key)
+bool ScatterTable::BSTScatterTableKernel_Remove_TargetList(Entry* table, uint32_t hash, const uint32_t& key)
 {
     Pair removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSScriptInternalEventRelay(table, hash, key, removed);
+    return BSTScatterTableKernel_ConditionalRemoveAt_TargetList(table, hash, key, removed);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_BSScriptInternalEventRelay
+}   // namespace ns_BSTScatterTableKernel_Remove_TargetList
 
 // @f4 0x142798a00
-namespace ns_BSTScatterTableBase_RemoveAtImpl_BSScriptInternalEventRelay {
+namespace ns_BSTScatterTableBase_RemoveAtImpl_TargetList {
 extern "C" {
-    void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, int seed);
-    void BSFixedString_operator_assign_BSFixedString(void* dst, const void* src);
-    void BSTSmartPointer_operator_assign_BSScriptInternalEventRelay(void* dst, const void* src);
-    void BSTScatterTableDefaultKVStorage_dtor_BSScriptInternalVirtualMachine_3(void* slot);
+    void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, int seed);
+    void BSFixedString_operator_assign(void* dst, const void* src);
+    void BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay(void* dst, const void* src);
+    void BSTScatterTableDefaultKVStorage_dtor_EventRelay(void* slot);
 }
 
 struct Entry {
@@ -2991,7 +2991,7 @@ Iter Table::ScatterTable_Erase(Iter pos)
             Entry* toFree;
             if (next == sentinel) {
                 uint32_t h;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&h, cur->key, 0);
+                BSCRC32_GenerateCRC_uint64(&h, cur->key, 0);
                 Entry* bucket = &entries[h & (capacity - 1)];
                 if (bucket != cur) {
                     if (bucket->next != cur) {
@@ -3004,8 +3004,8 @@ Iter Table::ScatterTable_Erase(Iter pos)
                 toFree = cur;
                 ++cur;
             } else {
-                BSFixedString_operator_assign_BSFixedString(cur, next);
-                BSTSmartPointer_operator_assign_BSScriptInternalEventRelay(&cur->val, &next->val);
+                BSFixedString_operator_assign(cur, next);
+                BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay(&cur->val, &next->val);
                 cur->next = next->next;
                 if (next < cur) {
                     ++cur;
@@ -3013,7 +3013,7 @@ Iter Table::ScatterTable_Erase(Iter pos)
                 toFree = next;
             }
             toFree->next = NULL;
-            BSTScatterTableDefaultKVStorage_dtor_BSScriptInternalVirtualMachine_3(toFree);
+            BSTScatterTableDefaultKVStorage_dtor_EventRelay(toFree);
             ++freeCount;
         }
         bool go = true;
@@ -3031,10 +3031,10 @@ Iter Table::ScatterTable_Erase(Iter pos)
     ret.end = pos.end;
     return ret;
 }
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSScriptInternalEventRelay
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_TargetList
 
 // @f4 0x142798b00
-namespace ns_BSTScatterTableBase_RemoveImpl_BSScriptInternalEventRelay {
+namespace ns_BSTScatterTableBase_RemoveImpl_TargetList {
 struct HashMap
 {
 	uint64_t unk00;  // 00
@@ -3044,41 +3044,41 @@ struct HashMap
 	void* entries;   // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BSScriptInternalEventRelay(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_TargetList(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
-bool BSTScatterTableBase_RemoveImpl_BSScriptInternalEventRelay(HashMap* a_map, void** a_key)
+bool BSTScatterTableBase_RemoveImpl_TargetList(HashMap* a_map, void** a_key)
 {
 	uint32_t hash;
 	bool result;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_BSScriptInternalEventRelay(a_map, a_map->entries, hash, a_key, &result);
+	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
+	return BSTScatterTableKernel_ConditionalRemoveAt_TargetList(a_map, a_map->entries, hash, a_key, &result);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BSScriptInternalEventRelay
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_TargetList
 
 // @f4 0x142798b80
-namespace ns_BSTScatterTableDefaultKVStorage_Set_BSScriptInternalEventRelay {
-void BSFixedString_operator_assign_BSFixedString(void* apThis, void* apOther);
-void BSTSmartPointer_operator_assign_BSScriptInternalEventRelay(void* apThis, void* apOther);
+namespace ns_BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_BSScript_BSScriptInternalEventRelay {
+void BSFixedString_operator_assign(void* apThis, void* apOther);
+void BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay(void* apThis, void* apOther);
 
-void BSTScatterTableDefaultKVStorage_Set_BSScriptInternalEventRelay(char* apThis, char* apOther)
+void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_BSScript_BSScriptInternalEventRelay(char* apThis, char* apOther)
 {
-	BSFixedString_operator_assign_BSFixedString(apThis, apOther);
-	BSTSmartPointer_operator_assign_BSScriptInternalEventRelay(apThis + 8, apOther + 8);
+	BSFixedString_operator_assign(apThis, apOther);
+	BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay(apThis + 8, apOther + 8);
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_Set_BSScriptInternalEventRelay
+}   // namespace ns_BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_BSScript_BSScriptInternalEventRelay
 
 // @f4 0x142798bb0
-namespace ns_BSTScatterTableDefaultKVStorage_Set_BSScriptInternalEventRelay_2 {
-void BSFixedString_operator_assign_BSFixedString(void* apThis, void* apOther);
-void BSTSmartPointer_operator_assign_BSScriptInternalEventRelay(void* apThis, void* apOther);
+namespace ns_BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_BSScript_BSScriptInternalEventRelay_2 {
+void BSFixedString_operator_assign(void* apThis, void* apOther);
+void BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay(void* apThis, void* apOther);
 
-void BSTScatterTableDefaultKVStorage_Set_BSScriptInternalEventRelay_2(char* apThis, void* apA, void* apB)
+void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_BSScript_BSScriptInternalEventRelay_2(char* apThis, void* apA, void* apB)
 {
-	BSFixedString_operator_assign_BSFixedString(apThis, apA);
-	BSTSmartPointer_operator_assign_BSScriptInternalEventRelay(apThis + 8, apB);
+	BSFixedString_operator_assign(apThis, apA);
+	BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay(apThis + 8, apB);
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_Set_BSScriptInternalEventRelay_2
+}   // namespace ns_BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_BSScript_BSScriptInternalEventRelay_2
 
 // @f4 0x142798bf0
 namespace ns_BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay_2 {
@@ -3098,8 +3098,8 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSScriptInternalEventRelay(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_TargetList(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
 bool BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
@@ -3113,9 +3113,9 @@ bool BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay_2(ScatterTable* tabl
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSScriptInternalEventRelay(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TargetList(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -3141,10 +3141,10 @@ bool BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay_2(ScatterTable* tabl
 namespace ns_BSTScatterTableBase_SetAtImpl_BSScriptInternalEventRelay_2 {
 struct ScatterTable;
 
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* hash, const void* key, unsigned int seed);
+extern void BSCRC32_GenerateCRC_uint64(unsigned int* hash, const void* key, unsigned int seed);
 extern bool BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay(ScatterTable* table, void* entries, unsigned int hash, const void** key,
                           void* value, bool* existed);
-extern void BSTScatterTableBase_Rehash_BSScriptInternalEventRelay(ScatterTable* table);
+extern void BSTScatterTableBase_Rehash_TargetList(ScatterTable* table);
 
 struct ScatterTable {
     char header[0x20];
@@ -3155,26 +3155,26 @@ struct ScatterTable {
 void ScatterTable_Insert(ScatterTable* table, const void** key, void* value)
 {
     unsigned int hashOut;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hashOut, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hashOut, *key, 0);
     unsigned int hash = hashOut;
     bool existed;
     while (!BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay(table, table->entries, hash, key, value, &existed)) {
-        BSTScatterTableBase_Rehash_BSScriptInternalEventRelay(table);
+        BSTScatterTableBase_Rehash_TargetList(table);
     }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSScriptInternalEventRelay_2
 
 // @f4 0x142798ef0
-namespace ns_std_Func_impl_Copy_BSScriptInternalEventRelay {
+namespace ns_std_Func_impl_Copy_lambda_52f4adbe {
 // vtable of the _Func_impl for this lambda
-extern const void* const std_Func_impl_vftable_207;
+extern const void* const std_Func_impl_vftable_lambda_52f4adbe;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void* MemoryManager_GetThreadScrapHeap(void* pool);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* scrapHeap, size_t size, size_t alignment);
+void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object was built with.
 struct ThreadScrapSTLAllocator {
@@ -3184,7 +3184,7 @@ struct ThreadScrapSTLAllocator {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -3211,7 +3211,7 @@ ScriptArrayCallbackImpl5* ThreadScrapFunction_52f4adbe_Copy(const ScriptArrayCal
         copy = static_cast<ScriptArrayCallbackImpl5*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl5)));
     }
     if (copy) {
-        copy->vtable = &std_Func_impl_vftable_207;
+        copy->vtable = &std_Func_impl_vftable_lambda_52f4adbe;
         copy->capture0 = impl->capture0;
         copy->capture1 = impl->capture1;
         copy->capture2 = impl->capture2;
@@ -3220,10 +3220,10 @@ ScriptArrayCallbackImpl5* ThreadScrapFunction_52f4adbe_Copy(const ScriptArrayCal
     }
     return copy;
 }
-}   // namespace ns_std_Func_impl_Copy_BSScriptInternalEventRelay
+}   // namespace ns_std_Func_impl_Copy_lambda_52f4adbe
 
 // @f4 0x142798f90
-namespace ns_std_Func_impl_Delete_this_BSScriptInternalEventRelay {
+namespace ns_std_Func_impl_Delete_this_lambda_52f4adbe {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_52f4adbe...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
@@ -3270,10 +3270,10 @@ void Lambda52f4adbeFuncImpl::_Delete_this(bool deallocate)
     if (deallocate)
         al.deallocate(this, 1);
 }
-}   // namespace ns_std_Func_impl_Delete_this_BSScriptInternalEventRelay
+}   // namespace ns_std_Func_impl_Delete_this_lambda_52f4adbe
 
 // @f4 0x142798ff0
-namespace ns_std_Func_impl_Do_call_BSScriptInternalEventRelay {
+namespace ns_std_Func_impl_Do_call_lambda_52f4adbe {
 struct Object;
 
 struct Object
@@ -3282,13 +3282,13 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void lambda_52f4adbe_operator_call(void*);
+void BSScriptInternalEventRelay_lambda_52f4adbe_operator_call(void*);
 
-void std_Func_impl_Do_call_BSScriptInternalEventRelay(Object* apArg1)
+void std_Func_impl_Do_call_lambda_52f4adbe(Object* apArg1)
 {
-    lambda_52f4adbe_operator_call(&apArg1->m8);
+    BSScriptInternalEventRelay_lambda_52f4adbe_operator_call(&apArg1->m8);
 }
-}   // namespace ns_std_Func_impl_Do_call_BSScriptInternalEventRelay
+}   // namespace ns_std_Func_impl_Do_call_lambda_52f4adbe
 
 // @f4 0x142799000
 namespace ns_std_Callable_base_lambda_52f4adbe_0_Get_BSScriptInternalEventRelay {
@@ -3308,28 +3308,28 @@ void* std_Callable_base_lambda_52f4adbe_0_Get_BSScriptInternalEventRelay_2(void*
 }   // namespace ns_std_Callable_base_lambda_52f4adbe_0_Get_BSScriptInternalEventRelay_2
 
 // @f4 0x142799020
-namespace ns_std_Func_impl_Get_BSScriptInternalEventRelay {
+namespace ns_std_Func_impl_Get_lambda_52f4adbe {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* std_Func_impl_Get_BSScriptInternalEventRelay(UnkObject* self) {
+void* std_Func_impl_Get_lambda_52f4adbe(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_BSScriptInternalEventRelay
+}   // namespace ns_std_Func_impl_Get_lambda_52f4adbe
 
 // @f4 0x142799030
-namespace ns_std_Func_impl_Move_BSScriptInternalEventRelay {
+namespace ns_std_Func_impl_Move_lambda_52f4adbe {
 // vtable of the _Func_impl for this lambda
-extern const void* const std_Func_impl_vftable_207;
+extern const void* const std_Func_impl_vftable_lambda_52f4adbe;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void* MemoryManager_GetThreadScrapHeap(void* pool);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* scrapHeap, size_t size, size_t alignment);
+void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object was built with.
 struct ThreadScrapSTLAllocator {
@@ -3339,7 +3339,7 @@ struct ThreadScrapSTLAllocator {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -3366,7 +3366,7 @@ ScriptArrayCallbackImpl5* ThreadScrapFunction_52f4adbe_Move(const ScriptArrayCal
         copy = static_cast<ScriptArrayCallbackImpl5*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl5)));
     }
     if (copy) {
-        copy->vtable = &std_Func_impl_vftable_207;
+        copy->vtable = &std_Func_impl_vftable_lambda_52f4adbe;
         copy->capture0 = impl->capture0;
         copy->capture1 = impl->capture1;
         copy->capture2 = impl->capture2;
@@ -3375,22 +3375,22 @@ ScriptArrayCallbackImpl5* ThreadScrapFunction_52f4adbe_Move(const ScriptArrayCal
     }
     return copy;
 }
-}   // namespace ns_std_Func_impl_Move_BSScriptInternalEventRelay
+}   // namespace ns_std_Func_impl_Move_lambda_52f4adbe
 
 // @f4 0x1427990d0
-namespace ns_std_Func_impl_Target_type_BSScriptInternalEventRelay {
+namespace ns_std_Func_impl_Target_type_lambda_52f4adbe {
 // src: reasoned name
 
 extern unsigned char lambda_52f4adbe_RTTI_Type_Descriptor[];
 
-void* std_Func_impl_Target_type_BSScriptInternalEventRelay()
+void* std_Func_impl_Target_type_lambda_52f4adbe()
 {
     return lambda_52f4adbe_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_BSScriptInternalEventRelay
+}   // namespace ns_std_Func_impl_Target_type_lambda_52f4adbe
 
 // @f4 0x1427990e0
-namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptInternalEventRelay {
+namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_52f4adbe {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3401,21 +3401,21 @@ class ScrapHeap;
 class ScrapAllocator;
 
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
-extern void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, size_t bytes, uint32_t alignment);
+extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_BSScriptInternalEventRelay(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_52f4adbe(ScrapAllocator*, size_t count)
 {
     const size_t bytes = count * 56;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate_u_int64_u_int64(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, bytes, 8);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptInternalEventRelay
+}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_52f4adbe
 
 // @f4 0x142799130
-namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalEventRelay {
+namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_52f4adbe {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3428,7 +3428,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalEventRelay(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_52f4adbe(ScrapAllocator*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3436,7 +3436,7 @@ void BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalEventRelay(ScrapAlloc
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     ScrapHeap_Deallocate(heap, block);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalEventRelay
+}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_52f4adbe
 
 // @f4 0x142b494c0
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptInternalEventRelay {
@@ -3456,7 +3456,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptInternalEventRelay()
 
 // @f4 0x142b494f0
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalEventRelay {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptInternalEventRelay[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -3464,7 +3464,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalEventRelay();
 
 void init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalEventRelay()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptInternalEventRelay, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptInternalEventRelay, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalEventRelay);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalEventRelay
@@ -3503,7 +3503,7 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptInternalEventRelay()
 
 // @f4 0x142b49580
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalEventRelay {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptInternalEventRelay[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -3511,7 +3511,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalEven
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalEventRelay()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptInternalEventRelay, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptInternalEventRelay, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalEventRelay);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalEventRelay

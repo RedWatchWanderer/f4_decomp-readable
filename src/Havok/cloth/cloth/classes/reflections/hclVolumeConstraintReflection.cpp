@@ -318,7 +318,7 @@ void Array::hkArrayBase_hclVolumeConstraint_FrameData_clearAndDeallocate(Allocat
 }   // namespace ns_hkArrayBase_hclVolumeConstraint_FrameData_clearAndDeallocate
 
 // @f4 0x141e04f30
-namespace ns_hkArray_clearAndDeallocate_hclVolumeConstraintReflection {
+namespace ns_hkArray_clearAndDeallocate_ApplyData {
 struct PhysicsArrayStorage {
     void* data;
     int32_t size;
@@ -328,7 +328,7 @@ typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hclVolumeConstraintReflection(PhysicsArrayStorage* array) {
+void hkArray_clearAndDeallocate_ApplyData(PhysicsArrayStorage* array) {
     const int32_t capacityAndFlags = array->capacityAndFlags;
     array->size = 0;
     if (capacityAndFlags >= 0) {
@@ -337,10 +337,10 @@ void hkArray_clearAndDeallocate_hclVolumeConstraintReflection(PhysicsArrayStorag
     array->data = nullptr;
     array->capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclVolumeConstraintReflection
+}   // namespace ns_hkArray_clearAndDeallocate_ApplyData
 
 // @f4 0x141e04f90
-namespace ns_hkArray_clearAndDeallocate_hclVolumeConstraintReflection_2 {
+namespace ns_hkArray_clearAndDeallocate_FrameData {
 struct PhysicsArrayStorage {
     void* data;
     int32_t size;
@@ -350,7 +350,7 @@ typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hclVolumeConstraintReflection_2(PhysicsArrayStorage* array) {
+void hkArray_clearAndDeallocate_FrameData(PhysicsArrayStorage* array) {
     const int32_t capacityAndFlags = array->capacityAndFlags;
     array->size = 0;
     if (capacityAndFlags >= 0) {
@@ -359,7 +359,7 @@ void hkArray_clearAndDeallocate_hclVolumeConstraintReflection_2(PhysicsArrayStor
     array->data = nullptr;
     array->capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclVolumeConstraintReflection_2
+}   // namespace ns_hkArray_clearAndDeallocate_FrameData
 
 // @f4 0x142b0feb0
 namespace ns_init_hclVolumeConstraintApplyDataClass {

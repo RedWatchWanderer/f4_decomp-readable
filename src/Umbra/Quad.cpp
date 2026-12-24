@@ -4,8 +4,8 @@
 #include <xmmintrin.h>
 
 // @f4 0x1428fbbf0
-namespace ns_Umbra_Quad_ctor_Umbra_Quad {
-struct Umbra_Quad_ctor_Umbra_Quad_Struct {
+namespace ns_Umbra_Quad_ctor {
+struct Umbra_Quad_ctor_Struct {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t unk08;
@@ -20,7 +20,7 @@ struct Umbra_Quad_ctor_Umbra_Quad_Struct {
     uint32_t unk2c;
 };
 
-extern "C" Umbra_Quad_ctor_Umbra_Quad_Struct* Umbra_Quad_ctor_Umbra_Quad(Umbra_Quad_ctor_Umbra_Quad_Struct* self, const Umbra_Quad_ctor_Umbra_Quad_Struct* src)
+extern "C" Umbra_Quad_ctor_Struct* Umbra_Quad_ctor(Umbra_Quad_ctor_Struct* self, const Umbra_Quad_ctor_Struct* src)
 {
     self->unk00 = src->unk00;
     self->unk04 = src->unk04;
@@ -36,10 +36,10 @@ extern "C" Umbra_Quad_ctor_Umbra_Quad_Struct* Umbra_Quad_ctor_Umbra_Quad(Umbra_Q
     self->unk2c = src->unk2c;
     return self;
 }
-}   // namespace ns_Umbra_Quad_ctor_Umbra_Quad
+}   // namespace ns_Umbra_Quad_ctor
 
 // @f4 0x1428fbc40
-namespace ns_Umbra_Quad_ctor_void {
+namespace ns_Umbra_Quad_ctor_2 {
 struct TargetStruct
 {
     uint64_t unk00;
@@ -50,7 +50,7 @@ struct TargetStruct
     uint64_t unk28;
 };
 
-extern "C" TargetStruct* Umbra_Quad_ctor_void(TargetStruct* self)
+extern "C" TargetStruct* Umbra_Quad_ctor_2(TargetStruct* self)
 {
     self->unk00 = 0;
     self->unk08 = 0;
@@ -61,4 +61,4 @@ extern "C" TargetStruct* Umbra_Quad_ctor_void(TargetStruct* self)
 
     return self;
 }
-}   // namespace ns_Umbra_Quad_ctor_void
+}   // namespace ns_Umbra_Quad_ctor_2

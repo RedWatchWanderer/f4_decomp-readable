@@ -56,14 +56,14 @@ void* getVtableBSComputeAddBoneAnimModifier()
 namespace ns_init_BSComputeAddBoneAnimModifierClass {
 extern unsigned char BSComputeAddBoneAnimModifier_Members[];
 extern unsigned char BSComputeAddBoneAnimModifier_Default[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char BSComputeAddBoneAnimModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, uint32_t);
 
 void init_BSComputeAddBoneAnimModifierClass()
 {
-    hkClass_ctor(BSComputeAddBoneAnimModifierClass, "BSComputeAddBoneAnimModifier", hkbModifierClass_2, 160, 0, 0, 0, 0, BSComputeAddBoneAnimModifier_Members, 5, BSComputeAddBoneAnimModifier_Default, 0, 0, 1);
+    hkClass_ctor(BSComputeAddBoneAnimModifierClass, "BSComputeAddBoneAnimModifier", hkbModifierClass, 160, 0, 0, 0, 0, BSComputeAddBoneAnimModifier_Members, 5, BSComputeAddBoneAnimModifier_Default, 0, 0, 1);
 }
 }   // namespace ns_init_BSComputeAddBoneAnimModifierClass
 
@@ -75,8 +75,8 @@ extern void (*BSComputeAddBoneAnimModifierTypeInfo_m_finishLoadedObjectFunction)
 extern void (*BSComputeAddBoneAnimModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSComputeAddBoneAnimModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSComputeAddBoneAnimModifierTypeInfo_m_size;
-extern char string_2120[];
-extern char string_2121[];
+extern char str_BSComputeAddBoneAnimModifier[];
+extern char str_BSComputeAddBoneAnimModifier_2[];
 void* getVtableBSComputeAddBoneAnimModifier();
 void finishLoadedObjectBSComputeAddBoneAnimModifier();
 void cleanupLoadedObjectBSComputeAddBoneAnimModifier();
@@ -84,8 +84,8 @@ void cleanupLoadedObjectBSComputeAddBoneAnimModifier();
 void init_BSComputeAddBoneAnimModifierTypeInfo()
 {
 	void* pResult = getVtableBSComputeAddBoneAnimModifier();
-	BSComputeAddBoneAnimModifierTypeInfo = string_2120;
-	BSComputeAddBoneAnimModifierTypeInfo_m_scopedName = string_2121;
+	BSComputeAddBoneAnimModifierTypeInfo = str_BSComputeAddBoneAnimModifier;
+	BSComputeAddBoneAnimModifierTypeInfo_m_scopedName = str_BSComputeAddBoneAnimModifier_2;
 	BSComputeAddBoneAnimModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSComputeAddBoneAnimModifier;
 	BSComputeAddBoneAnimModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSComputeAddBoneAnimModifier;
 	BSComputeAddBoneAnimModifierTypeInfo_m_vtable = pResult;

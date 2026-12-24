@@ -239,7 +239,7 @@ public:
   void RemoveReference(ActorHandle ahActor, PROCESS_TYPE aWhichList) throw();
   void AddActorToTempChangeList(Actor *apActor) throw();
 };
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 struct ConstructFormData {
   TESForm *pForm;
@@ -265,7 +265,7 @@ void BGSConstructFormsInAllFilesMap::InitConstructedForm(const ConstructFormData
     Actor *pActor = pRef->formType == 0x41 ? static_cast<Actor *>(pRef) : 0;
     if (pActor) {
       if (pActor->GetFlag(11) || pActor->GetFlag(5)) {
-        ProcessLists *pLists = BSTSingletonSDMBase_pinstanceS_15;
+        ProcessLists *pLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
         pLists->RemoveReference(pActor->GetActorHandle(), pActor->GetCurrentProcessType());
         pActor->ResetProcess(false, true);
         AIProcess *pProcess = pActor->currentProcess;
@@ -273,7 +273,7 @@ void BGSConstructFormsInAllFilesMap::InitConstructedForm(const ConstructFormData
         delete pProcess;
       } else if (!pActor->currentProcess) {
         pActor->currentProcess = new AIProcess;
-        BSTSingletonSDMBase_pinstanceS_15->AddActorToTempChangeList(pActor);
+        BSTSingletonSDMBase_pinstanceS_ProcessLists->AddActorToTempChangeList(pActor);
       }
     }
   } else {

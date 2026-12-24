@@ -3,7 +3,7 @@
 #include <windows.h>
 
 // @f4 0x14211ed40
-namespace ns_Scaleform_HeapMH_AllocEngineMH_Alloc_u_int64_u_int64_Scaleform_HeapMH_PageInfoMH_bool {
+namespace ns_Scaleform_HeapMH_AllocEngineMH_Alloc {
 // src: PC_PDB_2019 0x14211ed40 (function name, class names)
 // src: PDB 1.10.155 (member and parameter names, layouts, helpers)
 namespace Scaleform
@@ -125,10 +125,10 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_HeapMH_AllocEngineMH_Alloc_u_int64_u_int64_Scaleform_HeapMH_PageInfoMH_bool
+}   // namespace ns_Scaleform_HeapMH_AllocEngineMH_Alloc
 
 // @f4 0x14211ee60
-namespace ns_Scaleform_HeapMH_AllocEngineMH_Alloc_u_int64_Scaleform_HeapMH_PageInfoMH_bool {
+namespace ns_Scaleform_HeapMH_AllocEngineMH_Alloc_2 {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_AllocEngine.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x14211ee60
@@ -290,7 +290,7 @@ void* AllocEngineMH::Alloc(UPInt size, PageInfoMH* info, bool globalLocked)
     return ptr;
 }
 }}
-}   // namespace ns_Scaleform_HeapMH_AllocEngineMH_Alloc_u_int64_Scaleform_HeapMH_PageInfoMH_bool
+}   // namespace ns_Scaleform_HeapMH_AllocEngineMH_Alloc_2
 
 // @f4 0x14211f2b0
 namespace ns_Scaleform_HeapMH_AllocEngineMH_GetUsableSize {

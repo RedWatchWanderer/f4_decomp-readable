@@ -66,14 +66,14 @@ void* getVtableBSRandomAlarmModifier()
 namespace ns_init_BSRandomAlarmModifierClass {
 extern unsigned char BSRandomAlarmModifier_Members[];
 extern unsigned char BSRandomAlarmModifier_Default[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char BSRandomAlarmModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, int);
 
 void init_BSRandomAlarmModifierClass()
 {
-    hkClass_ctor(BSRandomAlarmModifierClass, "BSRandomAlarmModifier", hkbModifierClass_2, 120, 0, 0, 0, 0, BSRandomAlarmModifier_Members, 5, BSRandomAlarmModifier_Default, 0, 0, 0);
+    hkClass_ctor(BSRandomAlarmModifierClass, "BSRandomAlarmModifier", hkbModifierClass, 120, 0, 0, 0, 0, BSRandomAlarmModifier_Members, 5, BSRandomAlarmModifier_Default, 0, 0, 0);
 }
 }   // namespace ns_init_BSRandomAlarmModifierClass
 
@@ -85,17 +85,17 @@ extern void (*BSRandomAlarmModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*BSRandomAlarmModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSRandomAlarmModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSRandomAlarmModifierTypeInfo_m_size;
-extern char string_2155[];
-extern char string_2156[];
-void* getVtableBSRandomAlarmModifier_BSRandomAlarmModifierReflection();
+extern char str_BSRandomAlarmModifier[];
+extern char str_BSRandomAlarmModifier_2[];
+void* getVtableBSRandomAlarmModifier();
 void finishLoadedObjectBSRandomAlarmModifier();
 void cleanupLoadedObjectBSRandomAlarmModifier();
 
 void init_BSRandomAlarmModifierTypeInfo()
 {
-	void* pResult = getVtableBSRandomAlarmModifier_BSRandomAlarmModifierReflection();
-	BSRandomAlarmModifierTypeInfo = string_2155;
-	BSRandomAlarmModifierTypeInfo_m_scopedName = string_2156;
+	void* pResult = getVtableBSRandomAlarmModifier();
+	BSRandomAlarmModifierTypeInfo = str_BSRandomAlarmModifier;
+	BSRandomAlarmModifierTypeInfo_m_scopedName = str_BSRandomAlarmModifier_2;
 	BSRandomAlarmModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSRandomAlarmModifier;
 	BSRandomAlarmModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSRandomAlarmModifier;
 	BSRandomAlarmModifierTypeInfo_m_vtable = pResult;

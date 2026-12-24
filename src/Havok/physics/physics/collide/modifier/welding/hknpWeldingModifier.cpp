@@ -1,7 +1,11 @@
 // Functions of Havok/physics/physics/collide/modifier/welding/hknpWeldingModifier in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpSolverInfo.h"
+#include <windows.h>
+#include <Windows.h>
 
 // @f4 0x14177ff80
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -1196,7 +1200,7 @@ struct hkMonitorStreamHolder
 };
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 inline void hkTimerRecord(hkMonitorStreamHolder* stream, const char* label)
 {
 	if (stream->m_cursor < stream->m_end)
@@ -1261,10 +1265,822 @@ void hknpTriangleWeldingModifier::postMeshCollideCallback(const hknpSimulationTh
 		mn.store<1>(&m.m_minimumDistance);
 		m.m_normal = wn;
 	}
-	hkTimerRecord(ms, string_92);
+	hkTimerRecord(ms, str_Et);
 }
 }   // namespace ns_hknpTriangleWeldingModifier_postMeshCollideCallback
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x141780bc0
+#pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_setupMotionWeldConfigBodyA {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
+
+// src: Havok hkLocalBuffer and PC_PDB_2019 0x141780bc0
+template <typename TVertex>
+class hkFixedArray
+{
+public:
+    TVertex* begin() { return m_data; }
+    const TVertex* begin() const { return m_data; }
+protected:
+    TVertex* m_data;
+    int m_size;
+};
+
+template <typename TVertex>
+class hkLocalBuffer : public hkFixedArray<TVertex>
+{
+public:
+    int getSize() const { return this->m_size; }
+};
+
+struct hknpBody;
+struct hknpBodyQuality;
+struct hknpMaterial;
+class hknpShape;
+
+// src: PC_PDB_2019 0x141751e70. Unused identifier fields use their storage widths.
+class hknpMotion
+{
+public:
+    hkVector4f m_centerOfMassAndMassFactor;
+    hkQuaternionf m_orientation;
+    hkHalf m_inverseInertia[4];
+    hkUint32 m_firstAttachedBodyId;
+    hkUint32 m_solverId;
+    hkHalf m_linearVelocityCage[3];
+    hkHalf m_integrationFactor;
+    hkUint16 m_motionPropertiesId;
+    hkHalf m_maxLinearAccelerationDistancePerStep;
+    hkHalf m_maxRotationToPreventTunneling;
+    hkUint8 m_cellIndex;
+    hkUint8 m_spaceSplitterWeight;
+    hkVector4f m_linearVelocity;
+    hkVector4f m_angularVelocity;
+    hkVector4f m_previousStepLinearVelocity;
+    hkVector4f m_previousStepAngularVelocity;
+};
+
+// src: PC_PDB_2019 0x141780bc0
+struct hknpCdBodyBase
+{
+    const hknpBody* m_body;
+    const hknpBodyQuality* m_quality;
+    const hknpMotion* m_motion;
+    const hknpShape* m_rootShape;
+    const hknpMaterial* m_material;
+    unsigned int m_shapeKey;
+};
+
+class hkcdVertex : public hkVector4f
+{
+};
+
+class hknpShapeSignals;
+class hkRefCountedProperties;
+namespace hknpShapeType { enum Enum : int; }
+
+// src: PC_PDB_2019 0x141751e70 and hknpShape virtual methods
+class __declspec(align(16)) hknpShape : public hkReferencedObject
+{
+public:
+    virtual hknpShapeType::Enum getType() const;
+    virtual int calcSize() const;
+    virtual void calcAabb(const hkTransformf& transform, hkAabb& bounds) const;
+    virtual hknpShapeSignals* getMutationSignals();
+    virtual int getNumberOfSupportVertices() const;
+    virtual const hkcdVertex* getSupportVertices(hkcdVertex* vertices, int numVertices) const;
+
+    hkUint16 m_flags;
+    hkUint8 m_numShapeKeyBits;
+    hkUint8 m_dispatchType;
+    float m_convexRadius;
+    hkUint64 m_userData;
+    hkRefCountedProperties* m_properties;
+};
+
+// src: PC_PDB_2019 0x141780bc0
+struct hknpCdBody : hknpCdBodyBase
+{
+    const hknpShape* m_leafShape;
+    const hkTransformf* m_transform;
+};
+
+// src: PC_PDB_2019 0x141780bc0
+struct hkcdWeldingUtil
+{
+    struct MotionWeldConfig
+    {
+        hkTransformf m_transformA;
+        const hkcdVertex* m_verticesA;
+        int m_numVerticesA;
+        const void* m_shapeA;
+        hkVector4f m_velocityDirection;
+        hkVector4f m_velocityDirectionA;
+        hkSimdFloat32 m_relLinearVelocity;
+        hkSimdFloat32 m_maxAllowedTotalCastDistance;
+        hkSimdFloat32 m_gskDistance;
+        hkSimdFloat32 m_extraConvexRadius;
+        hkSimdFloat32 m_allowedApproachingVelocity;
+        hkTransformf m_aTb;
+        const hkcdVertex* m_verticesB;
+        int m_numVerticesB;
+        const void* m_shapeB;
+        hkSimdFloat32 m_allowedPenetration;
+    };
+};
+
+static_assert(sizeof(hknpMotion) == 128, "Motion layout");
+static_assert(sizeof(hknpShape) == 48, "Shape layout");
+static_assert(sizeof(hkcdVertex) == 16, "Vertex layout");
+static_assert(sizeof(hknpCdBodyBase) == 48, "Body base layout");
+static_assert(sizeof(hknpCdBody) == 64, "Body layout");
+static_assert(sizeof(hkLocalBuffer<hkcdVertex>) == 16, "Local buffer layout");
+static_assert(sizeof(hkcdWeldingUtil::MotionWeldConfig) == 320, "Weld configuration layout");
+
+namespace
+{
+// src: PC_PDB_2019 0x141780bc0
+hkResult setupMotionWeldConfigBodyA(const hknpSolverInfo* __restrict solverInfo,
+                                    const hknpCdBody& cdBodyA, const hknpCdBodyBase& cdBodyB,
+                                    const hkSimdFloat32& accuracy, hkLocalBuffer<hkcdVertex>* vertexBufferA,
+                                    hkcdWeldingUtil::MotionWeldConfig& configOut)
+{
+    configOut.m_transformA = *cdBodyA.m_transform;
+    configOut.m_allowedApproachingVelocity.setMul(solverInfo->m_unitScale, hkSimdFloat32::getConstant<HK_QUADREAL_INV_15>());
+
+    hkVector4f velocityDifference;
+    velocityDifference.setSub(cdBodyA.m_motion->m_linearVelocity, cdBodyB.m_motion->m_linearVelocity);
+
+    hkSimdFloat32 velocityDifferenceLengthSquared = velocityDifference.lengthSquared<3>();
+    hkSimdFloat32 minimumVelocityDifferenceSquared;
+    minimumVelocityDifferenceSquared.setMul(configOut.m_allowedApproachingVelocity, configOut.m_allowedApproachingVelocity);
+    if (velocityDifferenceLengthSquared < minimumVelocityDifferenceSquared)
+    {
+        return HK_FAILURE;
+    }
+
+    // Q14: Keep the inverse length by reference and use one packed multiply for the world direction.
+    const hkSimdFloat32& inverseLength = velocityDifferenceLengthSquared.sqrtInverse<HK_ACC_MID, HK_SQRT_IGNORE>();
+    configOut.m_velocityDirectionA._setRotatedInverseDir(configOut.m_transformA.getRotation(), velocityDifference);
+    configOut.m_velocityDirection.m_quad = _mm_mul_ps(inverseLength.m_real, velocityDifference.m_quad);
+    configOut.m_velocityDirectionA.mul(inverseLength);
+    configOut.m_relLinearVelocity = inverseLength * velocityDifferenceLengthSquared;
+
+    int numVerticesA = cdBodyA.m_leafShape->getNumberOfSupportVertices();
+    configOut.m_verticesA = cdBodyA.m_leafShape->getSupportVertices(vertexBufferA->begin(), numVerticesA);
+    configOut.m_numVerticesA = numVerticesA;
+
+    const hkSimdFloat32 castAllowance = solverInfo->m_deltaTime * configOut.m_relLinearVelocity + accuracy;
+
+    hkVector4f oppositeDirectionA;
+    oppositeDirectionA.setNeg<4>(configOut.m_velocityDirectionA);
+
+    // Search the same support vertices in the forward and reverse directions.
+    const hkVector4f* supportVertices = configOut.m_verticesA;
+    hk4xVector4 furthestAlongVerts; furthestAlongVerts.moveLoad(supportVertices);
+    hk4xVector4 furthestAgainstVerts; furthestAgainstVerts.moveLoad(supportVertices);
+
+    hk4xSingle alongSingle; alongSingle.setVector(configOut.m_velocityDirectionA);
+    hk4xSingle againstSingle; againstSingle.setVector(oppositeDirectionA);
+
+    hk4xReal bestAlongDots; bestAlongDots.setDot<3>(alongSingle, furthestAlongVerts);
+    hk4xReal bestAgainstDots; bestAgainstDots.setDot<3>(againstSingle, furthestAgainstVerts);
+
+    // Q14: The paired scan updates both cursors and both counts before the individual tails.
+    int remainingAlong;
+    const hkVector4f* scanAlong = supportVertices + 4;
+    int remainingAgainst;
+    remainingAgainst = remainingAlong = numVerticesA - 4;
+    const hkVector4f* scanAgainst = supportVertices + 4;
+    int jointRemaining = numVerticesA - 4;
+
+    while (jointRemaining > 0)
+    {
+        hk4xVector4 groupAlongVerts; groupAlongVerts.moveLoad(scanAlong);
+        hk4xVector4 groupAgainstVerts; groupAgainstVerts.moveLoad(scanAgainst);
+
+        hk4xReal groupAlongDots; groupAlongDots.setDot<3>(alongSingle, groupAlongVerts);
+        hk4xReal groupAgainstDots; groupAgainstDots.setDot<3>(againstSingle, groupAgainstVerts);
+
+        hk4xVector4 broadcastAlong; broadcastAlong.setBroadcast(bestAlongDots);
+        hk4xVector4 broadcastAgainst; broadcastAgainst.setBroadcast(bestAgainstDots);
+
+        hk4xMask alongWins; groupAlongDots.greater(broadcastAlong, alongWins);
+        hk4xMask againstWins; groupAgainstDots.greater(broadcastAgainst, againstWins);
+
+        bestAlongDots.setSelect(alongWins, groupAlongDots, bestAlongDots);
+        furthestAlongVerts.setSelect(alongWins, groupAlongVerts, furthestAlongVerts);
+        bestAgainstDots.setSelect(againstWins, groupAgainstDots, bestAgainstDots);
+        furthestAgainstVerts.setSelect(againstWins, groupAgainstVerts, furthestAgainstVerts);
+
+        scanAlong += 4;
+        scanAgainst += 4;
+        remainingAlong -= 4;
+        remainingAgainst -= 4;
+        jointRemaining -= 4;
+    }
+
+    while (remainingAlong > 0)
+    {
+        hk4xVector4 groupAlongVerts; groupAlongVerts.moveLoad(scanAlong);
+        hk4xReal groupAlongDots; groupAlongDots.setDot<3>(alongSingle, groupAlongVerts);
+
+        hk4xVector4 broadcastAlong; broadcastAlong.setBroadcast(bestAlongDots);
+
+        hk4xMask alongWins; groupAlongDots.greater(broadcastAlong, alongWins);
+
+        bestAlongDots.setSelect(alongWins, groupAlongDots, bestAlongDots);
+        furthestAlongVerts.setSelect(alongWins, groupAlongVerts, furthestAlongVerts);
+
+        scanAlong += 4;
+        remainingAlong -= 4;
+    }
+
+    while (remainingAgainst > 0)
+    {
+        hk4xVector4 groupAgainstVerts; groupAgainstVerts.moveLoad(scanAgainst);
+        hk4xReal groupAgainstDots; groupAgainstDots.setDot<3>(againstSingle, groupAgainstVerts);
+
+        hk4xVector4 broadcastAgainst; broadcastAgainst.setBroadcast(bestAgainstDots);
+
+        hk4xMask againstWins; groupAgainstDots.greater(broadcastAgainst, againstWins);
+
+        bestAgainstDots.setSelect(againstWins, groupAgainstDots, bestAgainstDots);
+        furthestAgainstVerts.setSelect(againstWins, groupAgainstVerts, furthestAgainstVerts);
+
+        scanAgainst += 4;
+        remainingAgainst -= 4;
+    }
+
+    // Reduce the four winning lanes in pairs, retaining the original tie order.
+    hkVector4f furthestVertex;
+    {
+        hkVector4fComparison lane1Wins = bestAlongDots.getReal<1>().greater(bestAlongDots.getReal<0>());
+        hkVector4fComparison lane3Wins = bestAlongDots.getReal<3>().greater(bestAlongDots.getReal<2>());
+
+        hkSimdFloat32 alongDots01; alongDots01.setSelect(lane1Wins, bestAlongDots.getReal<1>(), bestAlongDots.getReal<0>());
+        hkVector4f alongVert01; alongVert01.setSelect(lane1Wins, furthestAlongVerts.getVector<1>(), furthestAlongVerts.getVector<0>());
+
+        hkSimdFloat32 alongDots23; alongDots23.setSelect(lane3Wins, bestAlongDots.getReal<3>(), bestAlongDots.getReal<2>());
+        hkVector4f alongVert23; alongVert23.setSelect(lane3Wins, furthestAlongVerts.getVector<3>(), furthestAlongVerts.getVector<2>());
+
+        hkVector4fComparison along01Wins = alongDots01.greater(alongDots23);
+        furthestVertex.setSelect(along01Wins, alongVert01, alongVert23);
+    }
+    hkVector4f nearestVertex;
+    {
+        hkVector4fComparison lane1Wins = bestAgainstDots.getReal<1>().greater(bestAgainstDots.getReal<0>());
+        hkVector4fComparison lane3Wins = bestAgainstDots.getReal<3>().greater(bestAgainstDots.getReal<2>());
+
+        hkSimdFloat32 againstDots01; againstDots01.setSelect(lane1Wins, bestAgainstDots.getReal<1>(), bestAgainstDots.getReal<0>());
+        hkVector4f againstVert01; againstVert01.setSelect(lane1Wins, furthestAgainstVerts.getVector<1>(), furthestAgainstVerts.getVector<0>());
+
+        hkSimdFloat32 againstDots23; againstDots23.setSelect(lane3Wins, bestAgainstDots.getReal<3>(), bestAgainstDots.getReal<2>());
+        hkVector4f againstVert23; againstVert23.setSelect(lane3Wins, furthestAgainstVerts.getVector<3>(), furthestAgainstVerts.getVector<2>());
+
+        hkVector4fComparison against01Wins = againstDots01.greater(againstDots23);
+        nearestVertex.setSelect(against01Wins, againstVert01, againstVert23);
+    }
+
+    hkVector4f vertexExtent;
+    vertexExtent.setSub(furthestVertex, nearestVertex);
+
+    hkSimdFloat32 halfExtent;
+    halfExtent.setMul(vertexExtent.dot<3>(configOut.m_velocityDirectionA), hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>());
+
+    configOut.m_maxAllowedTotalCastDistance.setAdd(
+        halfExtent + castAllowance, hkSimdFloat32::fromFloat(cdBodyA.m_leafShape->m_convexRadius));
+
+    return HK_SUCCESS;
+}
+
+}
+}   // namespace ns_setupMotionWeldConfigBodyA
+#pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x141781860
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_triNormalWeld {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+struct MotionData
+{
+    hkVector4f m_pad00;
+    hkVector4f m_pad10;
+    hkVector4f m_pad20;
+    hkVector4f m_pad30;
+    hkVector4f m_linearVelocity;
+};
+
+struct ShapeData
+{
+    int32_t m_pad00;
+    int32_t m_pad04;
+    int32_t m_pad08;
+    int32_t m_pad0c;
+    int32_t m_pad10;
+    float m_convexRadius;
+};
+
+struct CdBody
+{
+    void* m_pad00;
+    void* m_pad08;
+    MotionData* m_motion;
+    void* m_pad18;
+    void* m_pad20;
+    void* m_pad28;
+    ShapeData* m_shape;
+};
+
+struct Manifold
+{
+    int32_t m_numPoints;
+    float m_minDistance;
+    int32_t m_pad08;
+    int32_t m_pad0c;
+    hkVector4f m_normal;
+    hkVector4f m_triangleNormal;
+    float m_distances[4];
+    hkVector4f m_positions[4];
+    hkVector4f m_pad80;
+    int32_t m_pad90;
+    int32_t m_weldingFlag;
+    int32_t m_pad98;
+    int32_t m_pad9c;
+    hkVector4f m_padA0;
+    hkVector4f m_padB0;
+    hkVector4f m_padC0;
+    hkVector4f m_padD0;
+    hkVector4f m_padE0;
+    hkVector4f m_padF0;
+};
+
+extern const hkSimdFloat32 g_vectorfConstants_28_m128_f32_0;
+extern const hkSimdFloat32 g_vectorfConstants_18_m128_f32_0;
+extern const hkSimdFloat32 g_vectorfConstants_33_m128_f32_0;
+
+namespace {
+
+// src: PC_PDB_2019 0x141781860
+void _triNormalWeld(
+    void* tl,
+    CdBody* cdBodyA,
+    CdBody* cdBodyB,
+    Manifold* __restrict manifolds,
+    int numManifolds,
+    float accuracy,
+    float deltaTime)
+{
+    (void)tl;
+    (void)accuracy;
+    (void)deltaTime;
+
+    hkVector4f relVel;
+    relVel.setSub(cdBodyA->m_motion->m_linearVelocity, cdBodyB->m_motion->m_linearVelocity);
+
+    for (int i = 0; i < numManifolds; ++i)
+    {
+        Manifold& m = manifolds[i];
+        if (m.m_weldingFlag != 0)
+        {
+            hkVector4f normal = m.m_normal;
+            hkSimdFloat32 cosThresh = hkSimdFloat32::fromFloat(0.99f);
+            if (m.m_normal.dot<3>(m.m_triangleNormal).isLess(cosThresh))
+            {
+                if (normal.dot<3>(relVel).isLess(-g_vectorfConstants_28_m128_f32_0))
+                {
+                    hkVector4f triNormal = m.m_triangleNormal;
+                    hkSimdFloat32 dotTriVel = triNormal.dot<3>(relVel);
+                    hkSimdFloat32 velLenSq = relVel.lengthSquared<3>();
+                    if ((dotTriVel * dotTriVel).isLessEqual(velLenSq * g_vectorfConstants_18_m128_f32_0))
+                    {
+                        hkSimdFloat32 radius = hkSimdFloat32::fromFloat(cdBodyA->m_shape->m_convexRadius);
+                        hkSimdFloat32 dotTN = triNormal.dot<3>(normal);
+                        hkSimdFloat32 negDotTN = -dotTN;
+
+                        hkVector4f ortho;
+                        ortho.setAddMul(normal, triNormal, negDotTN);
+
+                        dotTN.setAbs(dotTN);
+
+                        hkVector4f minDist;
+                        minDist.setAll(g_vectorfConstants_33_m128_f32_0);
+
+                        int numPoints = m.m_numPoints;
+                        hkVector4f* pos = m.m_positions;
+                        for (int j = 0; j < numPoints; j += 4)
+                        {
+                            hkVector4f d;
+                            d.load<4>(&m.m_distances[j]);
+                            d.setAdd(d, radius);
+                            pos[0].setAddMul(pos[0], ortho, d.getComponent<0>());
+                            pos[1].setAddMul(pos[1], ortho, d.getComponent<1>());
+                            pos[2].setAddMul(pos[2], ortho, d.getComponent<2>());
+                            pos[3].setAddMul(pos[3], ortho, d.getComponent<3>());
+                            d.m_quad = _mm_sub_ps(_mm_mul_ps(d.m_quad, dotTN.m_real), radius.m_real);
+                            minDist.setMin(minDist, d);
+                            _mm_store_ps(&m.m_distances[j], d.m_quad);
+                        }
+
+                        minDist.horizontalMin<4>().store<1>(&m.m_minDistance);
+                        m.m_normal = triNormal;
+                    }
+                }
+            }
+        }
+    }
+}
+
+} // namespace
+}   // namespace ns_triNormalWeld
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x141781ab0
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma push_macro("g_vectorfConstants")
+namespace ns_neighborWeld {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define g_vectorfConstants g_vectorfConstants_2
+
+struct hknpBody;
+struct hknpBodyQuality {
+    enum FlagsEnum { ENABLE_MOTION_WELDING = 0x100 };
+};
+struct hknpMotion;
+class hknpMaterial;
+struct hknpShape {
+    char m_referenceAndFlags[20];
+    float m_convexRadius;
+};
+struct hknpTriangleShape;
+struct hknpCdBodyBase {
+    const hknpBody *m_body;
+    const hknpBodyQuality *m_quality;
+    const hknpMotion *m_motion;
+    const hknpShape *m_rootShape;
+    const hknpMaterial *m_material;
+    unsigned m_shapeKey;
+};
+struct hknpCdBody : hknpCdBodyBase {
+    const hknpShape *m_leafShape;
+};
+class hknpSimulationThreadContext {
+  public:
+    char m_threadState[560];
+    hkPadSpu<hknpTriangleShape *> m_triangleShapePrototypes[2];
+};
+struct hknpShapeKeyPath {
+    unsigned m_key;
+    int m_size;
+    hknpShapeKeyPath() : m_key(~0u), m_size(0) {}
+};
+struct hknpShapeCollector {
+    hkTransformf m_transformOut;
+    hkVector4f m_scaleOut;
+    unsigned m_flags;
+    const hknpShape *m_shapeOut;
+    unsigned short m_shapeTagOut;
+    hknpTriangleShape *m_triangleShapePrototype;
+    const hknpShape *m_parentShape;
+    hknpShapeKeyPath m_parentShapeKeyPath;
+    char m_shapeTagPath[256];
+    int m_numShapeTags;
+    hkVector4f m_vertices[40];
+    unsigned short m_shapeTags[10], m_trianglesFlags[10];
+    float m_convexRadius;
+    __declspec(align(16)) unsigned char m_shapeBuffer[2048];
+    int m_debugNumShapesStored;
+    hknpShapeCollector(hknpTriangleShape *prototype) : m_numShapeTags(0) { m_triangleShapePrototype = prototype; }
+};
+namespace hkcdGsk {
+struct Cache {
+    unsigned char m_vertexIds[4], m_dimAb;
+    int getDimB() const { return m_dimAb & 3; }
+    const unsigned char *idsB() const { return m_vertexIds + (m_dimAb >> 6); }
+};
+}
+struct hknpManifoldCollisionCache {
+    unsigned m_bodies[2];
+    unsigned char m_type, m_sizeDiv16, m_scratch, m_properties;
+    unsigned short m_linearTim, m_qualityFlagsOrTriggerFlags;
+    hkcdGsk::Cache m_gskCache;
+};
+struct hkcdManifold4 {
+    int m_numPoints;
+    float m_minimumDistance;
+    hkVector4f m_normal, m_weldNormal;
+    float m_distances[4];
+    hkVector4f m_positions[4];
+};
+struct hknpManifold : hkcdManifold4 {
+    hkVector4f m_gskPosition;
+    unsigned char m_manifoldType, m_useIncreasedIterations, m_isNewSurface, m_isNewManifold;
+    int m_numVerticesOfQuad;
+    const hknpMaterial *m_materialB;
+    unsigned m_shapeKeyA, m_shapeKeyB;
+    hknpManifoldCollisionCache *m_collisionCache, *m_collisionCacheInMainMemory;
+    hkVector4f m_comAOffset, m_comBOffset, m_invInertiaAndMassFactorA, m_invInertiaAndMassFactorB;
+};
+class hkcdVertex : public hkVector4f {};
+namespace hknpWeldingUtil {
+struct ManifoldData {
+    hkVector4f m_triangleNormal, m_normal, m_gskPosition;
+    float m_distance;
+    unsigned char m_dimB;
+    hkBool m_isTriangleOrQuad;
+    hknpManifold *m_manifold;
+    unsigned short m_weldedBy;
+};
+}
+extern const float real_3d4ccccd;
+class hkcdWeldingUtil {
+  public:
+    struct MotionWeldConfig {
+        hkTransformf m_transformA;
+        const hkcdVertex *m_verticesA;
+        int m_numVerticesA;
+        const void *m_shapeA;
+        hkVector4f m_velocityDirection, m_velocityDirectionA;
+        hkSimdFloat32 m_relLinearVelocity, m_maxAllowedTotalCastDistance, m_gskDistance, m_extraConvexRadius,
+            m_allowedApproachingVelocity;
+        hkTransformf m_aTb;
+        const hkcdVertex *m_verticesB;
+        int m_numVerticesB;
+        const void *m_shapeB;
+        hkSimdFloat32 m_allowedPenetration;
+    };
+    struct Config {
+        float m_radiusA, m_tolerance;
+        Config(float radius) : m_radiusA(radius), m_tolerance(real_3d4ccccd) {}
+    };
+};
+template <class T> class hkFixedArray {
+  public:
+    hkPadSpu<T *> m_data;
+    hkPadSpu<int> m_size;
+    hkFixedArray(T *data, int size) : m_data(data), m_size(size) {}
+};
+template <class T> class hkLocalBuffer : public hkFixedArray<T> {
+  public:
+    hkLocalBuffer(T *storage, int size) : hkFixedArray<T>(storage, size) {}
+};
+extern const unsigned char LOOKUP_EDGE_BITS_FROM_TWO_VERTICES[2][4][4], LOOKUP_EDGE_BITS_FROM_SINGLE_VERTEX[2][4];
+extern hkResult setupMotionWeldConfigBodyA(const hknpSolverInfo *__restrict solverInfo, const hknpCdBody &cdBodyA,
+                              const hknpCdBodyBase &cdBodyB, const hkSimdFloat32 &accuracy,
+                              hkLocalBuffer<hkcdVertex> *vertexBufferA,
+                              hkcdWeldingUtil::MotionWeldConfig &configOut);
+extern void hknpWeldingUtil_neighborWeld(hknpManifold *manifolds, hknpWeldingUtil::ManifoldData *extraDatas,
+                          int manifoldStriding, int numManifolds, const hknpCdBody &cdBodyA,
+                          const hknpCdBodyBase &cdBodyB, hknpShapeCollector *leafShapeCollector,
+                          const hkcdWeldingUtil::Config &config, hkcdWeldingUtil::MotionWeldConfig *motionConfig);
+
+struct hknpWeldingModifier {
+    struct WeldingInfo {
+        hkFlags<hknpBodyQuality::FlagsEnum, unsigned> m_qualityFlags;
+    };
+};
+namespace {
+// src: PC_PDB_2019 0x141781ab0
+void _neighborWeld(const hknpSimulationThreadContext &tl, const hknpSolverInfo *solverInfo,
+                   const hknpWeldingModifier::WeldingInfo &wInfo, const hknpCdBody &cdBodyA,
+                   const hknpCdBodyBase &cdBodyB, hknpManifold *manifolds, int numManifolds,
+                   const hkSimdFloat32 &accuracy) {
+    // The fresh stack allocation cannot overlap the input manifolds or their caches.
+    hknpWeldingUtil::ManifoldData *__restrict extraDatas = hkAllocateStack<hknpWeldingUtil::ManifoldData>(128);
+    hknpShapeCollector leafShapeCollector(tl.m_triangleShapePrototypes[0]);
+    const hknpManifold *manifoldIt = manifolds;
+    hknpWeldingUtil::ManifoldData *dataIt = extraDatas;
+    hkLong remaining = numManifolds;
+    if (remaining > 0) {
+        const hkSimdFloat32 scale = accuracy * hkSimdFloat32::getConstant<HK_QUADREAL_INV_7>();
+        const hkSimdFloat32 threshold =
+            hkSimdFloat32::getConstant<HK_QUADREAL_1>() - hkSimdFloat32::getConstant<HK_QUADREAL_INV_255>();
+        const hkSimdFloat32 zero = hkSimdFloat32::getConstant<HK_QUADREAL_0>();
+        do {
+            const hknpManifold &manifold = *manifoldIt;
+            hknpWeldingUtil::ManifoldData &data = *dataIt;
+            const hkVector4f contactNormal = manifold.m_normal;
+            const hknpManifoldCollisionCache &cache = *manifold.m_collisionCache;
+            const int vertices = manifold.m_numVerticesOfQuad;
+            const hkVector4f position = manifold.m_gskPosition;
+            data.m_normal = contactNormal;
+            const int dimB = cache.m_gskCache.getDimB();
+            data.m_dimB = dimB;
+            data.m_gskPosition = position;
+            if (!vertices) {
+                data.m_triangleNormal.setZero();
+                data.m_isTriangleOrQuad = 0;
+            } else {
+                data.m_triangleNormal = manifold.m_weldNormal;
+                const int edgeFlags = cache.m_scratch;
+                data.m_isTriangleOrQuad = 1;
+                if (edgeFlags && dimB < 3) {
+                    const int quad = vertices == 4;
+                    if (dimB == 2) {
+                        const unsigned char *ids = cache.m_gskCache.idsB();
+                        if (edgeFlags & LOOKUP_EDGE_BITS_FROM_TWO_VERTICES[quad][ids[0]][ids[1]])
+                            data.m_normal = data.m_triangleNormal;
+                    } else {
+                        const int id = cache.m_gskCache.idsB()[0];
+                        if (edgeFlags & LOOKUP_EDGE_BITS_FROM_SINGLE_VERTEX[quad][id])
+                            data.m_normal = data.m_triangleNormal;
+                    }
+                }
+            }
+            hkSimdFloat32 alignment = data.m_normal.dot<3>(data.m_triangleNormal);
+            if (alignment.isGreater(threshold)) {
+                data.m_dimB = 3;
+                data.m_normal = data.m_triangleNormal;
+            } else if (data.m_dimB == 3 && alignment.isLess(zero)) {
+                data.m_dimB = 0;
+            }
+            (position.getComponent<3>() - alignment * scale).store<1>(&data.m_distance);
+            ++dataIt;
+            ++manifoldIt;
+        } while (--remaining);
+    }
+    // Keep the allocation and its size independent of the descriptor passed to motion setup.
+    hkcdVertex *verticesA = hkAllocateStack<hkcdVertex>(256);
+    hkLocalBuffer<hkcdVertex> vertexBufferA(verticesA, 256);
+    hkcdWeldingUtil::MotionWeldConfig motionWeldConfig;
+    unsigned useMotionWelding = wInfo.m_qualityFlags.get(hknpBodyQuality::ENABLE_MOTION_WELDING);
+    if (useMotionWelding) {
+        hkResult result = setupMotionWeldConfigBodyA(solverInfo, cdBodyA, cdBodyB, accuracy, &vertexBufferA, motionWeldConfig);
+        if (result == HK_FAILURE)
+            useMotionWelding = 0;
+    }
+    hkcdWeldingUtil::Config config(cdBodyA.m_leafShape->m_convexRadius);
+    accuracy.store<1>(&config.m_tolerance);
+    hknpWeldingUtil_neighborWeld(manifolds, extraDatas, sizeof(hknpManifold), numManifolds, cdBodyA, cdBodyB,
+                  &leafShapeCollector, config, useMotionWelding ? &motionWeldConfig : 0);
+    hkDeallocateStack(verticesA, 256);
+    hkDeallocateStack(extraDatas, 128);
+}
+} // namespace
+}   // namespace ns_neighborWeld
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma pop_macro("g_vectorfConstants")
+
+// @f4 0x141781f80
+namespace ns_hkDeallocateStack_hknpWeldingUtil_ManifoldData {
+struct hkLifoAllocator;
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int numBytes);
+
+struct hkLifoAllocator {
+    void* vtable;
+    void* m_impl;
+    int m_slabSize;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
+
+
+    void fastBlockFree(char* p, int numBytes) {
+        int rounded = (numBytes + 15) & ~15;
+        if (numBytes <= m_slabSize && p + rounded == m_cur && m_firstNonLifoEnd != p) {
+            m_cur = p;
+            return;
+        }
+        hkLifoAllocator_slowBlockFree(this, p, rounded);
+    }
+};
+
+struct hkLifoAllocator;
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int numBytes);  // src: reasoned
+
+extern DWORD hkMemoryRouter_s_memoryRouter;  // src: reasoned
+
+struct hkbGeneratorOutput { char d[80]; };
+
+// src: PC_PDB_2019 0x141781f80
+void hkDeallocateStack_hknpWeldingUtil_ManifoldData(hkbGeneratorOutput* ptr, int n) {
+    int bytes = (n * 80 + 127) & ~127;
+    hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    stack->fastBlockFree((char*)ptr, bytes);
+}
+}   // namespace ns_hkDeallocateStack_hknpWeldingUtil_ManifoldData
+
+// @f4 0x141782000
+namespace ns_hkLocalBuffer_hknpWeldingUtil_ManifoldData_ctor {
+// src: PC_PDB_2019 0x141782000
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+extern int hkMemoryRouter_s_memoryRouter;
+
+class ManifoldData {
+public:
+    char m_pad[80];
+};
+
+class LocalBuffer;
+
+class hkLifoAllocator {
+public:
+    char m_pad[0x10];
+    int m_maxSize;
+    char* m_current;
+    char* m_end;
+
+protected:
+    void* allocateFromNewSlab(int nbytes);
+
+    friend void* hkLocalBuffer_hknpWeldingUtil_ManifoldData_ctor(LocalBuffer* self, int capacity, char const* what);
+};
+
+class LocalBuffer {
+public:
+    ManifoldData* m_data;
+    int m_size;
+};
+
+void* hkLocalBuffer_hknpWeldingUtil_ManifoldData_ctor(LocalBuffer* self, int capacity, char const* what) {
+    hkLifoAllocator* allocator = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    int bytes = capacity * static_cast<int>(sizeof(ManifoldData));
+    int aligned = (bytes + 0x7f) & ~0x7f;
+    char* pointer = allocator->m_current;
+    char* newPointer = pointer + aligned;
+    ManifoldData* data;
+    if (aligned > allocator->m_maxSize || newPointer > allocator->m_end) {
+        data = static_cast<ManifoldData*>(allocator->allocateFromNewSlab(aligned));
+    } else {
+        allocator->m_current = newPointer;
+        data = reinterpret_cast<ManifoldData*>(pointer);
+    }
+    self->m_data = data;
+    self->m_size = capacity;
+    return self;
+}
+}   // namespace ns_hkLocalBuffer_hknpWeldingUtil_ManifoldData_ctor
+
+// @f4 0x141782090
+namespace ns_hkLocalBuffer_hknpWeldingUtil_ManifoldData_dtor {
+extern DWORD hkMemoryRouter_s_memoryRouter;
+
+class hkLifoAllocator
+{
+public:
+    class Implementation;
+    Implementation* m_impl;
+    void* m_slabAllocator;
+    int m_slabSize;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
+
+protected:
+    void slowBlockFree(void* p, int numBytes);
+
+public:
+    void blockFree(void* p, int numBytes)
+    {
+        int alignedSize = (numBytes + 15) & ~15;
+        if (numBytes <= m_slabSize &&
+            static_cast<char*>(p) + alignedSize == m_cur &&
+            m_firstNonLifoEnd != p)
+            m_cur = static_cast<char*>(p);
+        else
+            slowBlockFree(p, alignedSize);
+    }
+};
+
+template <typename T>
+class hkFixedArray
+{
+protected:
+    T* m_data;
+    int m_size;
+};
+
+template <typename T>
+class hkLocalBuffer : public hkFixedArray<T>
+{
+public:
+    ~hkLocalBuffer();
+};
+
+namespace hknpWeldingUtil
+{
+    class ManifoldData
+    {
+        char data[80];
+    };
+}
+
+// src: PC_PDB_2019 0x141782090
+template <>
+hkLocalBuffer<hknpWeldingUtil::ManifoldData>::~hkLocalBuffer()
+{
+    int numBytes = (m_size * static_cast<int>(sizeof(hknpWeldingUtil::ManifoldData)) + 127) & ~127;
+    hknpWeldingUtil::ManifoldData* p = m_data;
+    hkLifoAllocator* allocator = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    allocator->blockFree(p, numBytes);
+}
+}   // namespace ns_hkLocalBuffer_hknpWeldingUtil_ManifoldData_dtor
 
 // @f4 0x141782130
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -1343,3 +2159,155 @@ void hkcdWeldingUtil::_applyModifiedNormal(hkVector4f const & newNormal, hkSimdF
 }
 }   // namespace ns_hkcdWeldingUtil_applyModifiedNormal_hknpWeldingModifier
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x141782280
+#pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
+namespace ns_hknpConvexShapeUtil_getSupportingVertices2 {
+#define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
+#define HK_DISABLE_OLD_VECTOR4_INTERFACE
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+// The class and parameters come from the PDB. The local names are ours.
+class hknpConvexShapeUtil
+{
+public:
+    static void getSupportingVertices2(
+        const hkVector4f* fvA, int numA, const hkVector4f* fvB, int numB,
+        const hkVector4f& directionA, const hkVector4f& directionB,
+        hkVector4f* bestAOut, hkVector4f* bestBOut);
+};
+
+// src: PC_PDB_2019 0x141782280
+void hknpConvexShapeUtil::getSupportingVertices2(
+        const hkVector4f* fvA, int numA, const hkVector4f* fvB, int numB,
+        const hkVector4f& directionA, const hkVector4f& directionB,
+        hkVector4f* bestAOut, hkVector4f* bestBOut)
+{
+    // Q14: Load A before B here and load both groups before projecting in the paired loop.
+    hkMxVectorf<4> bestA;
+    bestA.moveLoad(fvA);
+    hkMxVectorf<4> bestB;
+    bestB.moveLoad(fvB);
+    hkMxSinglef<4> axisA;
+    axisA.setVector(directionA);
+    hkMxSinglef<4> axisB;
+    axisB.setVector(directionB);
+    hkMxRealf<4> bestDotsA;
+    bestDotsA.setDot<3>(axisA, bestA);
+    hkMxRealf<4> bestDotsB;
+    bestDotsB.setDot<3>(axisB, bestB);
+
+    // Q14: Count down the input sizes and take their minimum directly.
+    numA -= 4;
+    numB -= 4;
+    fvA += 4;
+    fvB += 4;
+
+    for (int remainingCommon = numA < numB ? numA : numB; remainingCommon > 0; remainingCommon -= 4)
+    {
+        hkMxVectorf<4> verticesA;
+        verticesA.moveLoad(fvA);
+        hkMxVectorf<4> verticesB;
+        verticesB.moveLoad(fvB);
+        hkMxRealf<4> dotsA;
+        dotsA.setDot<3>(axisA, verticesA);
+        hkMxRealf<4> dotsB;
+        dotsB.setDot<3>(axisB, verticesB);
+
+        // Q14: In all three loops, broadcast the winning dots and update the vertices in place.
+        hkMxVectorf<4> broadcastA;
+        broadcastA.setBroadcast(bestDotsA);
+        hkMxMaskf<4> closerA;
+        dotsA.greater(broadcastA, closerA);
+        hkMxVectorf<4> broadcastB;
+        broadcastB.setBroadcast(bestDotsB);
+        hkMxMaskf<4> closerB;
+        dotsB.greater(broadcastB, closerB);
+
+        bestDotsA.setSelect(closerA, dotsA, bestDotsA);
+        bestA.setSelect(closerA, verticesA, bestA);
+        bestDotsB.setSelect(closerB, dotsB, bestDotsB);
+        bestB.setSelect(closerB, verticesB, bestB);
+        fvA += 4;
+        fvB += 4;
+        numA -= 4;
+        numB -= 4;
+    }
+
+    for (; numA > 0; numA -= 4)
+    {
+        hkMxVectorf<4> vertices;
+        vertices.moveLoad(fvA);
+        hkMxRealf<4> dots;
+        dots.setDot<3>(axisA, vertices);
+        hkMxVectorf<4> broadcastA;
+        broadcastA.setBroadcast(bestDotsA);
+        hkMxMaskf<4> closer;
+        dots.greater(broadcastA, closer);
+        bestDotsA.setSelect(closer, dots, bestDotsA);
+        bestA.setSelect(closer, vertices, bestA);
+        fvA += 4;
+    }
+
+    for (; numB > 0; numB -= 4)
+    {
+        hkMxVectorf<4> vertices;
+        vertices.moveLoad(fvB);
+        hkMxRealf<4> dots;
+        dots.setDot<3>(axisB, vertices);
+        hkMxVectorf<4> broadcastB;
+        broadcastB.setBroadcast(bestDotsB);
+        hkMxMaskf<4> closer;
+        dots.greater(broadcastB, closer);
+        bestDotsB.setSelect(closer, dots, bestDotsB);
+        bestB.setSelect(closer, vertices, bestB);
+        fvB += 4;
+    }
+
+    // Q14: Keep the pair masks and winners in locals and store both final results together.
+    // On a tie the lower lane wins each pair, then the second pair wins.
+    hkVector4 bestSelectA;
+    {
+        hkVector4Comparison cmp1gt0 = bestDotsA.getReal<1>().greater(bestDotsA.getReal<0>());
+        hkVector4Comparison cmp3gt2 = bestDotsA.getReal<3>().greater(bestDotsA.getReal<2>());
+
+        hkSimdReal bestDotA01;
+        bestDotA01.setSelect(cmp1gt0, bestDotsA.getReal<1>(), bestDotsA.getReal<0>());
+        hkVector4 bestVertA01;
+        bestVertA01.setSelect(cmp1gt0, bestA.getVector<1>(), bestA.getVector<0>());
+        hkSimdReal bestDotA23;
+        bestDotA23.setSelect(cmp3gt2, bestDotsA.getReal<3>(), bestDotsA.getReal<2>());
+        hkVector4 bestVertA23;
+        bestVertA23.setSelect(cmp3gt2, bestA.getVector<3>(), bestA.getVector<2>());
+
+        hkVector4Comparison a01GTa23 = bestDotA01.greater(bestDotA23);
+        bestSelectA.setSelect(a01GTa23, bestVertA01, bestVertA23);
+    }
+
+    hkVector4 bestSelectB;
+    {
+        hkVector4Comparison cmp1gt0 = bestDotsB.getReal<1>().greater(bestDotsB.getReal<0>());
+        hkVector4Comparison cmp3gt2 = bestDotsB.getReal<3>().greater(bestDotsB.getReal<2>());
+
+        hkSimdReal bestDotB01;
+        bestDotB01.setSelect(cmp1gt0, bestDotsB.getReal<1>(), bestDotsB.getReal<0>());
+        hkVector4 bestVertB01;
+        bestVertB01.setSelect(cmp1gt0, bestB.getVector<1>(), bestB.getVector<0>());
+        hkSimdReal bestDotB23;
+        bestDotB23.setSelect(cmp3gt2, bestDotsB.getReal<3>(), bestDotsB.getReal<2>());
+        hkVector4 bestVertB23;
+        bestVertB23.setSelect(cmp3gt2, bestB.getVector<3>(), bestB.getVector<2>());
+
+        hkVector4Comparison b01GTb23 = bestDotB01.greater(bestDotB23);
+        bestSelectB.setSelect(b01GTb23, bestVertB01, bestVertB23);
+    }
+
+    *bestAOut = bestSelectA;
+    *bestBOut = bestSelectB;
+}
+}   // namespace ns_hknpConvexShapeUtil_getSupportingVertices2
+#pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")

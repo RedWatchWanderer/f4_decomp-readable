@@ -30,7 +30,7 @@ extern class BGSInventoryItem const *
 TESObjectREFR_GetInventoryItem(TESObjectREFR const *self, class TESBoundObject const *apObject);
 extern int BGSInventoryItem_ForEachExtraList_GameScript_FindUniqueIDVisitor(void *self, void *arFunctor);
 extern unsigned short TESObjectREFR_FindNextUniqueID(TESObjectREFR const *self);
-extern void TESObjectREFR_FindAndWriteStackDataForInventoryItem_TESObjectREFR(TESObjectREFR *self, class TESBoundObject *apObject,
+extern void TESObjectREFR_FindAndWriteStackDataForInventoryItem_TESBoundObject(TESObjectREFR *self, class TESBoundObject *apObject,
                           void *arCompareFunc, void *arWriteFunc,
                           void *apfObjCompFn, bool abAlwaysContinue);
 extern void TESForm_SetFormRetainsID(TESForm *self, bool aVal);
@@ -178,7 +178,7 @@ class ExtraDataList {
 public:
   ObjectRefHandle GetContainerReferenceHandle() const;
 };
-extern char GameScript_AddUniqueIDVisitor_vftable[], GameScript_AddUniqueIDVisitor_vftable_2[];
+extern char GameScript_AddUniqueIDVisitor_vftable_StackDataCompareFunctor[], GameScript_AddUniqueIDVisitor_vftable_StackDataWriteFunctor[];
 class BGSInventoryList {
 public:
   static bool StandardObjectCompareCallbackFn(TESBoundObject *,
@@ -283,15 +283,15 @@ unsigned __int64 HandlePolicy::GetHandleForObject(unsigned auiType,
                   unsigned short id = TESObjectREFR_FindNextUniqueID(container);
                   unsigned containerID = container->formID;
                   AddUniqueIDVisitor kcompareAndWriteFunc;
-                  kcompareAndWriteFunc.StackCompare::methods = GameScript_AddUniqueIDVisitor_vftable;
-                  kcompareAndWriteFunc.StackWrite::methods = GameScript_AddUniqueIDVisitor_vftable_2;
+                  kcompareAndWriteFunc.StackCompare::methods = GameScript_AddUniqueIDVisitor_vftable_StackDataCompareFunctor;
+                  kcompareAndWriteFunc.StackWrite::methods = GameScript_AddUniqueIDVisitor_vftable_StackDataWriteFunctor;
                   kcompareAndWriteFunc.bShouldSplitStack = true;
                   kcompareAndWriteFunc.bTransferEquippedToSplitStack = false;
                   kcompareAndWriteFunc.reference = reference;
                   kcompareAndWriteFunc.containerID = containerID;
                   kcompareAndWriteFunc.id = id;
                   kcompareAndWriteFunc.wrote = false;
-                  TESObjectREFR_FindAndWriteStackDataForInventoryItem_TESObjectREFR(
+                  TESObjectREFR_FindAndWriteStackDataForInventoryItem_TESBoundObject(
                       container, reference->pObjectReference,
                       &kcompareAndWriteFunc,
                       static_cast<StackWrite *>(&kcompareAndWriteFunc),
@@ -652,8 +652,8 @@ public:
     bool GetLayer(unsigned int auiLayerID, BSTSmartPointer<BSInputEnableLayer>& arpLayer);   // 0x141b20b70
 };
 
-extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_20;   // BSInputEnableManager::pinstanceS
-inline BSInputEnableManager* BSInputEnableManager::GetSingleton() { return BSTSingletonSDMBase_pinstanceS_20; }
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;   // BSInputEnableManager::pinstanceS
+inline BSInputEnableManager* BSInputEnableManager::GetSingleton() { return BSTSingletonSDMBase_pinstanceS_BSInputEnableManager; }
 
 namespace GameScript
 {
@@ -743,8 +743,8 @@ void* GameScript::HandlePolicy::GetObjectForHandle(unsigned int auiType, unsigne
 namespace ns_GameScript_HandlePolicy_PersistHandle {
 struct MemoryContextScope
 {
-    explicit MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    explicit MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 
@@ -1553,8 +1553,8 @@ namespace GameScript
 namespace ns_GameScript_HandlePolicy_TemporaryPersistHandle {
 typedef unsigned __int64 Handle;
 struct Overwrite {};
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned *, Handle, unsigned);
-extern __declspec(thread) unsigned etMemContextS_2;
+extern void BSCRC32_GenerateCRC_uint64(unsigned *, Handle, unsigned);
+extern __declspec(thread) unsigned etMemContextS;
 template <class V> struct Record {
   Handle key;
   V value;
@@ -1569,7 +1569,7 @@ template <class V> struct RegistryMap {
 
   unsigned hash(Handle key) const {
     unsigned code;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&code, key, 0);
+    BSCRC32_GenerateCRC_uint64(&code, key, 0);
     return code;
   }
   bool lookup(Handle key, V &value) const {
@@ -1596,13 +1596,13 @@ typedef RegistryMap<unsigned> Counts;
 typedef RegistryMap<bool> Flags;
 extern bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy(Counts *, Counts::Entry *, unsigned, const Handle &,
                           const unsigned &, const Overwrite &);
-extern void BSTScatterTableBase_Rehash_BGSGameScriptHandlePolicy(Counts *);
+extern void BSTScatterTableBase_Rehash_uint64_uint(Counts *);
 struct MemoryContext {
   unsigned previous;
-  explicit MemoryContext(unsigned category) : previous(etMemContextS_2) {
-    etMemContextS_2 = category;
+  explicit MemoryContext(unsigned category) : previous(etMemContextS) {
+    etMemContextS = category;
   }
-  void restore() { etMemContextS_2 = previous; }
+  void restore() { etMemContextS = previous; }
 };
 struct ScopedLock {
   BSSpinLock *guard;
@@ -1676,7 +1676,7 @@ void GameScript::HandlePolicy::TemporaryPersistHandle(Handle auiHandle) {
       Overwrite overwrite;
       while (!BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy(&counts, counts.entries, hash, auiHandle,
                             uirefCount, overwrite))
-        BSTScatterTableBase_Rehash_BGSGameScriptHandlePolicy(&counts);
+        BSTScatterTableBase_Rehash_uint64_uint(&counts);
       GameScript_PersistObject(handle);
     }
   }
@@ -1686,13 +1686,13 @@ void GameScript::HandlePolicy::TemporaryPersistHandle(Handle auiHandle) {
 
 // @f4 0x1412e3de0
 namespace ns_GameScript_HandlePolicy_UpdatePersistence {
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 // src: PC_PDB_2019 (the thread's memory context, saved and set for the scope)
 class AutoMemContext {
 public:
-    AutoMemContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    AutoMemContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -1702,7 +1702,7 @@ namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
-extern char BSTScatterTableKernel_deadbeef_278;   // the end-of-chain marker of an empty scatter table
+extern char BSTScatterTableKernel_deadbeef_uint64_bool;   // the end-of-chain marker of an empty scatter table
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned __int64 value, unsigned int seed);
@@ -1742,7 +1742,7 @@ class BSTScatterTableKernel {
 public:
     typedef typename Traits::Entry Entry;
 
-    BSTScatterTableKernel() : size(0), freeCount(0), lastFree(0), sentinel(reinterpret_cast<Entry*>(&BSTScatterTableKernel_deadbeef_278)) {}
+    BSTScatterTableKernel() : size(0), freeCount(0), lastFree(0), sentinel(reinterpret_cast<Entry*>(&BSTScatterTableKernel_deadbeef_uint64_bool)) {}
 
     uint32_t unk00;
     uint32_t size;
@@ -1851,7 +1851,7 @@ public:
 }
 
 
-void BSTScatterTableKernel_NoOpFunctor_u_int64_bool(unsigned __int64* apKey, bool* apValue);   // unnamed: destroys one key/value pair
+void BSTScatterTableKernel_NoOpFunctor_uint64_bool(unsigned __int64* apKey, bool* apValue);   // unnamed: destroys one key/value pair
 
 // @f4-second-body 0x1412e6d20
 template <class Traits>
@@ -1863,7 +1863,7 @@ BSTScatterTableBase<Traits>::~BSTScatterTableBase()
         while (uiCount) {
             --uiCount;
             if (pentry->next) {
-                BSTScatterTableKernel_NoOpFunctor_u_int64_bool(&pentry->first, &pentry->second);
+                BSTScatterTableKernel_NoOpFunctor_uint64_bool(&pentry->first, &pentry->second);
                 pentry->next = 0;
             }
             ++pentry;
@@ -1976,7 +1976,7 @@ void GameScript::HandlePolicy::UpdatePersistence()
 // @f4 0x1412e3fc0
 namespace ns_GameScript_HandlePolicy_DropAllPersistenceData {
 typedef unsigned __int64 Handle;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 class BSInputEnableLayer;
 extern unsigned int BSInputEnableLayer_DecRef(BSInputEnableLayer *self) throw();
@@ -2017,8 +2017,8 @@ template <class V> struct RegistryMap {
     lastFree = capacity;
   }
 };
-extern void BSTScatterTableKernel_NoOpFunctor_u_int64_bool(const Handle &, const bool &) throw();
-extern void BSTScatterTableKernel_NoOpFunctor_u_int64_u_int(const Handle &, const unsigned &) throw();
+extern void BSTScatterTableKernel_NoOpFunctor_uint64_bool(const Handle &, const bool &) throw();
+extern void BSTScatterTableKernel_NoOpFunctor_uint64_uint(const Handle &, const unsigned &) throw();
 
 template <class T> struct HandleMap {
   void *policy;
@@ -2026,10 +2026,10 @@ template <class T> struct HandleMap {
 };
 struct MemoryContext {
   unsigned previous;
-  explicit MemoryContext(unsigned category) : previous(etMemContextS_2) {
-    etMemContextS_2 = category;
+  explicit MemoryContext(unsigned category) : previous(etMemContextS) {
+    etMemContextS = category;
   }
-  void restore() { etMemContextS_2 = previous; }
+  void restore() { etMemContextS = previous; }
 };
 template <class T> struct BSTSmartPointer {
   T *ptr;
@@ -2072,8 +2072,8 @@ void GameScript::HandlePolicy::DropAllPersistenceData() {
   MemoryContext context(18);
   {
     BSAutoLock<BSSpinLock> lock(kPersistLock);
-    kPersistRefCount.table.Clear(BSTScatterTableKernel_NoOpFunctor_u_int64_u_int);
-    kQueuedPromotes.table.Clear(BSTScatterTableKernel_NoOpFunctor_u_int64_bool);
+    kPersistRefCount.table.Clear(BSTScatterTableKernel_NoOpFunctor_uint64_uint);
+    kQueuedPromotes.table.Clear(BSTScatterTableKernel_NoOpFunctor_uint64_bool);
     GameScript_kPersistedInputLayers.Clear();
   }
   context.restore();
@@ -2084,13 +2084,13 @@ void GameScript::HandlePolicy::DropAllPersistenceData() {
 namespace ns_GameScript_HandlePolicy_HandleSaveLoadRemap {
 // GameScript::HandlePolicy::HandleSaveLoadRemap: records that a form ID saved in the game maps to a new one on load.
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // the thread's memory context id
+extern __declspec(thread) unsigned int etMemContextS;   // the thread's memory context id
 
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope
 {
-    MemoryContextScope(unsigned int auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(unsigned int auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     unsigned int uiPrevious;
 };
@@ -2818,7 +2818,7 @@ struct GameVM {
     char eventSinks[0xb0];
     BSScript::IVirtualMachine *impl;
 };
-extern GameVM *BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM *BSTSingletonSDMBase_pinstanceS_GameVM;
 class BSInputEnableLayer {
   public:
     unsigned uiLayerID;
@@ -2847,8 +2847,8 @@ class BGSDynamicPersistenceManager {
   public:
     bool PromoteReference(TESObjectREFR *, TESForm *);
 };
-extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_20;
-extern BGSDynamicPersistenceManager *BSTSingletonExplicit_pInstanceS;
+extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern BGSDynamicPersistenceManager *BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 typedef BSTSmartPointer<BSInputEnableLayer> LayerPtr;
 extern bool GameScript_FindInputLayerByID(const LayerPtr &, unsigned);
 extern TESForm *TESForm_GetFormByNumericID(unsigned);
@@ -2875,17 +2875,17 @@ static inline void AppendLayer(LayerPtr &pinputLayer) {
 }
 static inline BSInputEnableLayer *LookupLayer(uint64_t auiHandle, LayerPtr &pinputLayer) {
     unsigned layerID = static_cast<unsigned>(auiHandle >> 48) == 3 ? static_cast<unsigned>(auiHandle) : -1;
-    return BSTSingletonSDMBase_pinstanceS_20->GetLayerFromIDAlways(layerID, pinputLayer) ? pinputLayer.ptr : 0;
+    return BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->GetLayerFromIDAlways(layerID, pinputLayer) ? pinputLayer.ptr : 0;
 }
 namespace GameScript {
 // src: PC_PDB_2019 0x1412e4f60
 bool PersistObject(uint64_t auiHandle) {
-    VMRef vm(BSTSingletonSDMBase_pinstanceS_45->impl);
+    VMRef vm(BSTSingletonSDMBase_pinstanceS_GameVM->impl);
     TESObjectREFR *ref = vm->GetObjectHandlePolicy()->GetObjectForHandle(0x40, auiHandle);
     bool persisted = ref != 0;
     if (persisted) {
         if (!ref->IsFlagSet(21))
-            BSTSingletonExplicit_pInstanceS->PromoteReference(ref, TESForm_GetFormByNumericID(0x28a));
+            BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager->PromoteReference(ref, TESForm_GetFormByNumericID(0x28a));
         else
             persisted = false;
     } else {
@@ -2906,7 +2906,7 @@ bool PersistObject(uint64_t auiHandle) {
 }   // namespace ns_GameScript_PersistObject
 
 // @f4 0x1412e5b40
-namespace ns_BSTArray_ForEach_GameScript_FindActiveEffectFunctor {
+namespace ns_BSTArray_ForEach_FindActiveEffectFunctor {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
 class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 class ActiveEffect:public BSIntrusiveRefCounted {public:virtual ~ActiveEffect();unsigned char omittedMembers[128];unsigned short usUniqueID;};struct BSTSmartPointerIntrusiveRefCount;
@@ -2968,7 +2968,7 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAl
 }
 
 
-}   // namespace ns_BSTArray_ForEach_GameScript_FindActiveEffectFunctor
+}   // namespace ns_BSTArray_ForEach_FindActiveEffectFunctor
 
 // @f4 0x1412e6140
 namespace ns_BGSInventoryItem_ForEachExtraList_GameScript_FindUniqueIDVisitor {
@@ -3151,7 +3151,7 @@ struct Holder {
 
 void BSReadWriteLock_LockForRead(Lock* lock);
 void BSReadWriteLock_UnlockRead(Lock* lock);
-void BSTArray_ForEach_GameScript_FindBaseObjVisitor(Inner* target, void* value);
+void BSTArray_ForEach_FindBaseObjVisitor(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
 void TESContainer_ForEachContainerObject_lambda_2cbcd039(Manager* manager, Pair* pair);
@@ -3173,7 +3173,7 @@ void TESObjectREFR_ForEachInventoryItem_GameScript_FindBaseObjVisitor(Holder* ho
     Owner* owner = holder->owner;
     if (owner) {
         LockHold hold(&owner->lock);
-        BSTArray_ForEach_GameScript_FindBaseObjVisitor(&owner->inner, value);
+        BSTArray_ForEach_FindBaseObjVisitor(&owner->inner, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -3212,7 +3212,7 @@ struct Holder {
 
 void BSReadWriteLock_LockForRead(Lock* lock);
 void BSReadWriteLock_UnlockRead(Lock* lock);
-void BSTArray_ForEach_GameScript_FindRefrObjVisitor(Inner* target, void* value);
+void BSTArray_ForEach_FindRefrObjVisitor(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
 void TESContainer_ForEachContainerObject_lambda_3c69f32d(Manager* manager, Pair* pair);
@@ -3234,7 +3234,7 @@ void TESObjectREFR_ForEachInventoryItem_GameScript_FindRefrObjVisitor(Holder* ho
     Owner* owner = holder->owner;
     if (owner) {
         LockHold hold(&owner->lock);
-        BSTArray_ForEach_GameScript_FindRefrObjVisitor(&owner->inner, value);
+        BSTArray_ForEach_FindRefrObjVisitor(&owner->inner, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {

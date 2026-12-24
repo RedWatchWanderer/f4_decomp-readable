@@ -5,20 +5,20 @@
 // @f4 0x1413e5ea0
 namespace ns_GameScript_BindScrollItemToScript {
 extern "C" {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 void* MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
 void GameScript_latentMem_Scroll_Cast();
-void* BSScript_NativeFunction2_ctor_BGSScrollItemBindings(void* obj, const char* fnName, const char* clsName, void (*cb)(), void* vmHolder);
-extern void* BSScript_NativeLatentFunction2_vftable_3[];
+void* BSScript_NativeFunction2_ctor_ScrollItem(void* obj, const char* fnName, const char* clsName, void (*cb)(), void* vmHolder);
+extern void* BSScript_NativeLatentFunction2_vftable_ScrollItem[];
 }
 
 struct AutoTag {
     uint32_t prev;
-    AutoTag(uint32_t v) : prev(etMemContextS_2) { etMemContextS_2 = v; }
-    ~AutoTag() { etMemContextS_2 = prev; }
+    AutoTag(uint32_t v) : prev(etMemContextS) { etMemContextS = v; }
+    ~AutoTag() { etMemContextS = prev; }
 };
 
 struct TypeInfo {
@@ -71,8 +71,8 @@ void BindScrollItemToScript(VMHolder* holder) {
     }
     NativeFn* obj0 = reinterpret_cast<NativeFn*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x58, 0, false));
     if (obj0) {
-        BSScript_NativeFunction2_ctor_BGSScrollItemBindings(obj0, "Cast", "Scroll", &GameScript_latentMem_Scroll_Cast, holder);
-        obj0->vtbl = BSScript_NativeLatentFunction2_vftable_3;
+        BSScript_NativeFunction2_ctor_ScrollItem(obj0, "Cast", "Scroll", &GameScript_latentMem_Scroll_Cast, holder);
+        obj0->vtbl = BSScript_NativeLatentFunction2_vftable_ScrollItem;
         obj0->retType = TypeInfo(0);
         obj0->isLatent = 1;
     } else {
@@ -84,9 +84,9 @@ void BindScrollItemToScript(VMHolder* holder) {
 }   // namespace ns_GameScript_BindScrollItemToScript
 
 // @f4 0x1413e6370
-namespace ns_BSScript_NativeFunction2_ctor_BGSScrollItemBindings {
+namespace ns_BSScript_NativeFunction2_ctor_ScrollItem {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 struct ScriptStateScope
 {
@@ -94,10 +94,10 @@ struct ScriptStateScope
 
 	ScriptStateScope()
 	{
-		m_savedState = etMemContextS_2;
-		etMemContextS_2 = 0x12;
+		m_savedState = etMemContextS;
+		etMemContextS = 0x12;
 	}
-	void Restore() { etMemContextS_2 = m_savedState; }
+	void Restore() { etMemContextS = m_savedState; }
 };
 
 // A script value type: the raw type code in the low dword of one pointer-sized word.
@@ -119,7 +119,7 @@ struct ScriptTypeInfo
 
 };
 
-ScriptTypeInfo BSScript_TypeInfo_ctor_BSScriptTypeInfo(void* a_objectType, bool a_isArray);
+ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
 
 // Reference-counted script object type information.
 struct ScriptObjectTypeInfo
@@ -179,10 +179,10 @@ struct ScriptNativeFunctionBase
 	bool m_isStatic;
 	void* m_docString;
 
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
+	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
 };
 
-extern const void* BSScript_NativeFunction2_vftable_13;
+extern const void* BSScript_NativeFunction2_vftable_ScrollItem;
 
 static ScriptTypeInfo RawParameterType(int a_rawType, bool a_isArray)
 {
@@ -192,7 +192,7 @@ static ScriptTypeInfo RawParameterType(int a_rawType, bool a_isArray)
 static ScriptTypeInfo ObjectParameterType(ScriptVirtualMachine* a_vm, unsigned int a_formType)
 {
 	ScriptObjectTypePtr objectType;
-	return a_vm->GetScriptObjectType(a_formType, objectType) ? BSScript_TypeInfo_ctor_BSScriptTypeInfo(&objectType, false) : ScriptTypeInfo(1);
+	return a_vm->GetScriptObjectType(a_formType, objectType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&objectType, false) : ScriptTypeInfo(1);
 }
 
 // A native function of two parameters on a scroll item returning bool (TESObjectREFR*, TESObjectREFR*).
@@ -200,14 +200,14 @@ struct ScriptNativeFunction2 : ScriptNativeFunctionBase
 {
 	void* m_callback;
 
-	ScriptNativeFunction2* BSScript_NativeFunction2_ctor_BGSScrollItemBindings(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
+	ScriptNativeFunction2* BSScript_NativeFunction2_ctor_ScrollItem(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction2* ScriptNativeFunction2::BSScript_NativeFunction2_ctor_BGSScrollItemBindings(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm)
+ScriptNativeFunction2* ScriptNativeFunction2::BSScript_NativeFunction2_ctor_ScrollItem(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(a_name, a_objectName, false, 2);
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 2);
 	m_callback = a_callback;
-	m_vtable = &BSScript_NativeFunction2_vftable_13;
+	m_vtable = &BSScript_NativeFunction2_vftable_ScrollItem;
 	ScriptStateScope stateScope;
 	m_returnType = RawParameterType(5, false);
 	m_parameters[0].m_type = ObjectParameterType(*a_vm, 0x40);
@@ -215,4 +215,4 @@ ScriptNativeFunction2* ScriptNativeFunction2::BSScript_NativeFunction2_ctor_BGSS
 	stateScope.Restore();
 	return this;
 }
-}   // namespace ns_BSScript_NativeFunction2_ctor_BGSScrollItemBindings
+}   // namespace ns_BSScript_NativeFunction2_ctor_ScrollItem

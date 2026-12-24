@@ -1,9 +1,251 @@
 // Functions of game/savegame/BGSSaveLoadReferencesMap in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "MemoryManager.h"
+#include <new>
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
 #include <cstdint>
+
+// @f4 0x140cfc9f0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BGSCellNumericIDArrayMap_AddReference {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+template <class T0, class T1, template <class, class> class T2>
+class BSTHashMap;
+template <class T0, class T1>
+struct BSTDefaultScatterTable;
+
+namespace BSCRC32 {
+void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
+}
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    BSTArray() {}
+
+    static void* operator new(size_t, void* memory) { return memory; }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
+
+    uint32_t Add(const T& item)
+    {
+        uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, sizeof(T));
+        if (index != 0xffffffff)
+            new (static_cast<T*>(this->data) + index) T(item);
+        return index;
+    }
+};
+
+struct BSTScatterTableDefaultKVStorage {
+    template <class E>
+    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
+    template <class E>
+    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
+    template <class E, class K, class V>
+    static void Construct(E& entry, const K& key, const V& value)
+    {
+        entry.first = key;
+        entry.second = value;
+    }
+};
+
+template <class K, class V, class Storage>
+struct BSTScatterTableEntry {
+    bool IsEmpty() const { return !next; }
+    const K& GetKey() const { return Storage::GetKey(*this); }
+    V& GetValue() { return Storage::GetValue(*this); }
+    BSTScatterTableEntry* GetNext() const { return next; }
+    void SetNext(BSTScatterTableEntry* entry) { next = entry; }
+    void Construct(const K& key, const V& value, BSTScatterTableEntry* nextEntry)
+    {
+        Storage::Construct(*this, key, value);
+        next = nextEntry;
+    }
+    void Relocate(const BSTScatterTableEntry& other) { memcpy_s(this, sizeof(BSTScatterTableEntry), &other, sizeof(other)); }
+
+    K first;
+    V second;
+    BSTScatterTableEntry* next;
+};
+
+template <class K>
+struct BSTScatterTableDefaultHashPolicy {
+    static bool Equal(const K& left, const K& right) { return left == right; }
+    static unsigned int Hash(const K& key)
+    {
+        unsigned int hash;
+        BSCRC32::GenerateCRC(hash, key, 0);
+        return hash;
+    }
+};
+
+template <class E>
+struct BSTScatterTableHeapAllocator {
+    uint64_t unk00;
+    E* entries;
+};
+
+template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int MinSize>
+struct BSTScatterTableTraits {
+    typedef K Key;
+    typedef V Value;
+    typedef Allocator AllocatorType;
+    typedef HashPolicy Hasher;
+    typedef BSTScatterTableEntry<K, V, Storage> Entry;
+};
+
+template <class Traits>
+class BSTScatterTableKernel {
+public:
+    typedef typename Traits::Key Key;
+    typedef typename Traits::Value Value;
+    typedef typename Traits::Entry Entry;
+
+    struct NoOpPreviousValueFunctor {
+        void operator()(const Value&) const {}
+    };
+
+    Entry* GetEntry(Entry* table, unsigned int hash) const { return table + (hash & (size - 1)); }
+
+    Entry* GetAt(Entry* table, unsigned int hash, const Key& key) const
+    {
+        Entry* found = 0;
+        if (table) {
+            Entry* entry = GetEntry(table, hash);
+            if (entry && entry->next) {
+                do {
+                    if (entry->first == key) {
+                        found = entry;
+                        break;
+                    }
+                    entry = entry->next;
+                } while (entry && entry != sentinel);
+            }
+        }
+        return found;
+    }
+
+    template <class T>
+    bool GetAt(Entry* table, unsigned int hash, const Key& key, T& value) const
+    {
+        Entry* entry = GetAt(table, hash, key);
+        bool found = entry != 0;
+        if (found)
+            value = entry->second;
+        return found;
+    }
+
+    Entry* GetNewEntry();
+
+    template <class F>
+    bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
+
+    uint32_t unk00;
+    uint32_t size;
+    uint32_t freeCount;
+    uint32_t lastFree;
+    Entry* sentinel;
+};
+
+// @f4-second-body 0x140cfdbd0
+template <class Traits>
+template <class F>
+bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
+{
+    if (table) {
+        Entry* entry = GetEntry(table, hash);
+        if (entry->IsEmpty()) {
+            entry->Construct(key, value, sentinel);
+            --freeCount;
+            return true;
+        }
+
+        Entry* current = entry;
+        do {
+            if (Traits::Hasher::Equal(current->GetKey(), key)) {
+                functor(current->GetValue());
+                current->GetValue() = value;
+                return true;
+            }
+            current = current->GetNext();
+        } while (current != sentinel);
+
+        Entry* fresh = GetNewEntry();
+        if (fresh) {
+            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
+            if (entry == home) {
+                fresh->Construct(key, value, entry->GetNext());
+                entry->SetNext(fresh);
+            } else {
+                while (home->GetNext() != entry)
+                    home = home->GetNext();
+                fresh->Relocate(*entry);
+                home->SetNext(fresh);
+                entry->Construct(key, value, sentinel);
+            }
+            return true;
+        }
+        return false;
+    }
+    return false;
+}
+
+template <class Traits>
+class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::AllocatorType {
+public:
+    typedef BSTScatterTableKernel<Traits> Kernel;
+
+    bool GetAtImpl(const typename Kernel::Key& key, typename Kernel::Value& value) const
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        return Kernel::GetAt(this->entries, hash, key, value);
+    }
+
+    __forceinline void SetAt(const typename Kernel::Key& key, const typename Kernel::Value& value)
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        typename Kernel::NoOpPreviousValueFunctor functor;
+        while (!Kernel::SetAt(this->entries, hash, key, value, functor))
+            Rehash();
+    }
+
+private:
+    void Rehash();
+};
+
+template <class K, class V, template <class, class> class Table>
+class BSTHashMap {
+public:
+    bool GetAt(const K& key, V& value) const { return table.GetAtImpl(key, value); }
+
+    uint64_t unk00;
+    BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<K>,
+        BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
+};
+
+typedef BSTArray<unsigned int, BSTArrayHeapAllocator> NumericIDArray;
+
+class BGSCellNumericIDArrayMap : public BSTHashMap<unsigned int, NumericIDArray*, BSTDefaultScatterTable> {
+public:
+    void AddReference(unsigned int aiCellID, unsigned int aiReferenceID);
+};
+
+// src: PC_PDB_2019 0x140cfc9f0
+void BGSCellNumericIDArrayMap::AddReference(unsigned int aiCellID, unsigned int aiReferenceID)
+{
+    NumericIDArray* pnumericIDArray;
+    if (!GetAt(aiCellID, pnumericIDArray)) {
+        pnumericIDArray = new NumericIDArray;
+        table.SetAt(aiCellID, pnumericIDArray);
+    }
+    pnumericIDArray->Add(aiReferenceID);
+}
+}   // namespace ns_BGSCellNumericIDArrayMap_AddReference
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140cfcd00
 namespace ns_BGSSaveLoadReferencesMap_dtor {
@@ -103,8 +345,278 @@ BGSSaveLoadReferencesMap::~BGSSaveLoadReferencesMap()
 }
 }   // namespace ns_BGSSaveLoadReferencesMap_dtor
 
+// @f4 0x140cfce60
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BGSSaveLoadReferencesMap_AddReference_NiPoint3 {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+extern char BSTScatterTableKernel_deadbeef_uint_BSTArray[];
+
+template <class T0, class T1, template <class, class> class T2>
+class BSTHashMap;
+template <class T0, class T1>
+struct BSTDefaultScatterTable;
+
+namespace BSCRC32 {
+void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
+}
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    BSTArray() {}
+
+    static void* operator new(size_t, void* memory) { return memory; }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
+
+    uint32_t Add(const T& item)
+    {
+        uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, sizeof(T));
+        if (index != 0xffffffff)
+            new (static_cast<T*>(this->data) + index) T(item);
+        return index;
+    }
+};
+
+struct BSTScatterTableDefaultKVStorage {
+    template <class E>
+    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
+    template <class E>
+    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
+    template <class E, class K, class V>
+    static void Construct(E& entry, const K& key, const V& value)
+    {
+        entry.first = key;
+        entry.second = value;
+    }
+};
+
+template <class K, class V, class Storage>
+struct BSTScatterTableEntry {
+    bool IsEmpty() const { return !next; }
+    const K& GetKey() const { return Storage::GetKey(*this); }
+    V& GetValue() { return Storage::GetValue(*this); }
+    BSTScatterTableEntry* GetNext() const { return next; }
+    void SetNext(BSTScatterTableEntry* entry) { next = entry; }
+    void Construct(const K& key, const V& value, BSTScatterTableEntry* nextEntry)
+    {
+        Storage::Construct(*this, key, value);
+        next = nextEntry;
+    }
+    void Relocate(const BSTScatterTableEntry& other) { memcpy_s(this, sizeof(BSTScatterTableEntry), &other, sizeof(other)); }
+
+    K first;
+    V second;
+    BSTScatterTableEntry* next;
+};
+
+template <class K>
+struct BSTScatterTableDefaultHashPolicy {
+    static bool Equal(const K& left, const K& right) { return left == right; }
+    static unsigned int Hash(const K& key)
+    {
+        unsigned int hash;
+        BSCRC32::GenerateCRC(hash, key, 0);
+        return hash;
+    }
+};
+
+template <class E>
+struct BSTScatterTableHeapAllocator {
+    BSTScatterTableHeapAllocator() {}
+
+    uint64_t unk00;
+    E* entries;
+};
+
+template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int MinSize>
+struct BSTScatterTableTraits {
+    typedef K Key;
+    typedef V Value;
+    typedef Allocator AllocatorType;
+    typedef HashPolicy Hasher;
+    typedef BSTScatterTableEntry<K, V, Storage> Entry;
+};
+
+template <class Traits>
+class BSTScatterTableKernel {
+public:
+    typedef typename Traits::Key Key;
+    typedef typename Traits::Value Value;
+    typedef typename Traits::Entry Entry;
+
+    struct NoOpPreviousValueFunctor {
+        void operator()(const Value&) const {}
+    };
+
+    BSTScatterTableKernel(Entry* marker) : size(0), freeCount(0), lastFree(0), sentinel(marker) {}
+
+    bool IsValid(const Entry* entry) const { return entry && entry != sentinel; }
+
+
+    Entry* GetEntry(Entry* table, unsigned int hash) const { return table + (hash & (size - 1)); }
+
+    Entry* GetAt(Entry* table, unsigned int hash, const Key& key) const
+    {
+        Entry* found = 0;
+        if (table) {
+            Entry* entry = GetEntry(table, hash);
+            if (entry && entry->next) {
+                do {
+                    if (entry->first == key) {
+                        found = entry;
+                        break;
+                    }
+                    entry = entry->next;
+                    if (!entry)
+                        break;
+                } while (entry != sentinel);
+            }
+        }
+        return found;
+    }
+
+    template <class T>
+    bool GetAt(Entry* table, unsigned int hash, const Key& key, T& value) const
+    {
+        Entry* entry = GetAt(table, hash, key);
+        bool found = entry != 0;
+        if (found)
+            value = entry->second;
+        return found;
+    }
+
+    Entry* GetNewEntry();
+
+    template <class F>
+    bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
+
+    uint32_t unk00;
+    uint32_t size;
+    uint32_t freeCount;
+    uint32_t lastFree;
+    Entry* sentinel;
+};
+
+// @f4-second-body 0x140cfdd40
+template <class Traits>
+template <class F>
+bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
+{
+    if (table) {
+        Entry* entry = GetEntry(table, hash);
+        if (entry->IsEmpty()) {
+            entry->Construct(key, value, sentinel);
+            --freeCount;
+            return true;
+        }
+
+        Entry* current = entry;
+        do {
+            if (Traits::Hasher::Equal(current->GetKey(), key)) {
+                functor(current->GetValue());
+                current->GetValue() = value;
+                return true;
+            }
+            current = current->GetNext();
+        } while (current != sentinel);
+
+        Entry* fresh = GetNewEntry();
+        if (fresh) {
+            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
+            if (entry == home) {
+                fresh->Construct(key, value, entry->GetNext());
+                entry->SetNext(fresh);
+            } else {
+                while (home->GetNext() != entry)
+                    home = home->GetNext();
+                fresh->Relocate(*entry);
+                home->SetNext(fresh);
+                entry->Construct(key, value, sentinel);
+            }
+            return true;
+        }
+        return false;
+    }
+    return false;
+}
+
+template <class Traits>
+class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::AllocatorType {
+public:
+    typedef BSTScatterTableKernel<Traits> Kernel;
+
+    BSTScatterTableBase() : BSTScatterTableKernel<Traits>(reinterpret_cast<typename Kernel::Entry*>(BSTScatterTableKernel_deadbeef_uint_BSTArray)) { this->entries = 0; }
+
+    bool GetAtImpl(const typename Kernel::Key& key, typename Kernel::Value& value) const
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        return Kernel::GetAt(this->entries, hash, key, value);
+    }
+
+    __forceinline void SetAt(const typename Kernel::Key& key, const typename Kernel::Value& value)
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        typename Kernel::NoOpPreviousValueFunctor functor;
+        while (!Kernel::SetAt(this->entries, hash, key, value, functor))
+            Rehash();
+    }
+
+private:
+    void Rehash();
+};
+
+template <class K, class V, template <class, class> class Table>
+class BSTHashMap {
+public:
+    bool GetAt(const K& key, V& value) const { return table.GetAtImpl(key, value); }
+
+    uint64_t unk00;
+    BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<K>,
+        BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
+};
+
+class TESWorldSpace {
+public:
+    static int GetKeyForWorldCoord(const NiPoint3& arLocation);
+};
+
+class BGSCellNumericIDArrayMap : public BSTHashMap<unsigned int, BSTArray<unsigned int, BSTArrayHeapAllocator>*, BSTDefaultScatterTable> {
+public:
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
+
+    void AddReference(unsigned int aiCellID, unsigned int aiReferenceID);
+};
+
+class BGSSaveLoadReferencesMap {
+public:
+    void AddReference(unsigned int aiWorldSpaceID, unsigned int aiReferenceID, const NiPoint3& arReferenceLocation);
+
+    BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> MovedReferencesMap;
+    BGSCellNumericIDArrayMap InteriorReferencesMap;
+    BSTHashMap<unsigned int, BGSCellNumericIDArrayMap*, BSTDefaultScatterTable> WorldspaceReferencesMap;
+    BSSpinLock Lock;
+};
+
+// src: PC_PDB_2019 0x140cfce60
+void BGSSaveLoadReferencesMap::AddReference(unsigned int aiWorldSpaceID, unsigned int aiReferenceID, const NiPoint3& arReferenceLocation)
+{
+    BSAutoLock<BSSpinLock> lock(Lock);
+
+    BGSCellNumericIDArrayMap* pcellNumericIDArrayMap;
+    if (!WorldspaceReferencesMap.GetAt(aiWorldSpaceID, pcellNumericIDArrayMap)) {
+        pcellNumericIDArrayMap = new BGSCellNumericIDArrayMap;
+        WorldspaceReferencesMap.table.SetAt(aiWorldSpaceID, pcellNumericIDArrayMap);
+    }
+    pcellNumericIDArrayMap->AddReference(TESWorldSpace::GetKeyForWorldCoord(arReferenceLocation), aiReferenceID);
+}
+}   // namespace ns_BGSSaveLoadReferencesMap_AddReference_NiPoint3
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x140cfd030
-namespace ns_BGSSaveLoadReferencesMap_RemoveReference_u_int_u_int_NiPoint3 {
+namespace ns_BGSSaveLoadReferencesMap_RemoveReference_NiPoint3 {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }
     ~LockGuard() { if (target) target->Unlock(); }
@@ -182,237 +694,4 @@ void Target::Remove(uint32_t a_key, uint32_t a_refId, const NiPoint3& a_coord) {
         map->RemoveReference(TESWorldSpace::GetKeyForWorldCoord(a_coord), a_refId);
     }
 }
-}   // namespace ns_BGSSaveLoadReferencesMap_RemoveReference_u_int_u_int_NiPoint3
-
-// @f4 0x140cfd120
-namespace ns_BGSSaveLoadReferencesMap_LoadReferencesForCell {
-void BSTArrayBase_dtor(BSTArrayBase* apBase);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apAllocator);
-
-class MemoryManager {
-public:
-    void Deallocate(void* apMemory, bool abAligned);
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* fence);
-public:
-    static MemoryManager& GetSingleton();
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
-namespace BSCRC32 {
-    void GenerateCRC(uint32_t& arCRC, uint32_t auiData, uint32_t auiSeed);
-}
-
-// The allocator part of a BSTArray, released by its out-of-line destructor.
-struct BSTArrayHeapAllocatorPart : BSTArrayHeapAllocator {
-    ~BSTArrayHeapAllocatorPart() { BSTArrayHeapAllocator_dtor(this); }
-};
-
-// The count part of a BSTArray, released by its out-of-line destructor.
-struct BSTArrayBasePart : BSTArrayBase {
-    ~BSTArrayBasePart() { BSTArrayBase_dtor(this); }
-};
-
-template <class T>
-struct BSTArray : BSTArrayHeapAllocatorPart, BSTArrayBasePart {
-    ~BSTArray()
-    {
-        if (data) {
-            Deallocate();
-            size = 0;
-        }
-    }
-
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(data)[auiIndex]; }
-
-    static void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
-};
-
-template <class Key, class Value>
-struct BSTScatterTableEntry {
-    Key key;                        // 00
-    Value value;                    // 08
-    BSTScatterTableEntry* pNext;    // 10
-};
-
-template <class Key, class Value>
-class BSTScatterTableKernel {
-public:
-    typedef BSTScatterTableEntry<Key, Value> Entry;
-
-    const Entry* GetAt(const Entry* apTable, unsigned int aHashValue, const Key& aKey) const
-    {
-        const Entry* result = 0;
-        if (apTable) {
-            const Entry* entry = &apTable[aHashValue & (uiSize - 1)];
-            if (entry && entry->pNext) {
-                do {
-                    if (entry->key == aKey) {
-                        result = entry;
-                        break;
-                    }
-                    entry = entry->pNext;
-                } while (entry && entry != pTerminator);
-            }
-        }
-        return result;
-    }
-
-    bool RemoveAt(Entry* apTable, unsigned int aHashValue, const Key& aKey, Value& arValue)
-    {
-        if (!apTable)
-            return false;
-        Entry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (!entry->pNext)
-            return false;
-        Entry* prev = 0;
-        do {
-            if (entry->key == aKey) {
-                Entry* next = entry->pNext;
-                arValue = entry->value;
-                if (next == pTerminator) {
-                    if (prev)
-                        prev->pNext = pTerminator;
-                    entry->pNext = 0;
-                } else {
-                    entry->pNext = 0;
-                    memcpy_s(entry, sizeof(Entry), next, sizeof(Entry));
-                    next->pNext = 0;
-                }
-                ++uiFree;
-                return true;
-            }
-            prev = entry;
-            entry = entry->pNext;
-        } while (entry != pTerminator);
-        return false;
-    }
-
-    uint32_t unk00;        // 00
-    uint32_t uiSize;       // 04
-    uint32_t uiFree;       // 08
-    uint32_t uiLastFree;   // 0C
-    Entry* pTerminator;    // 10
-    uint64_t unk18;        // 18
-    Entry* pTable;         // 20
-};
-
-// The value-level operations of a scatter table.
-template <class Key, class Value>
-class BSTScatterTable : public BSTScatterTableKernel<Key, Value> {
-public:
-    typedef BSTScatterTableKernel<Key, Value> Kernel;
-
-    static unsigned int CalculateHash(const Key& aKey)
-    {
-        unsigned int hash;
-        BSCRC32::GenerateCRC(hash, aKey, 0);
-        return hash;
-    }
-    static void CalculateHashOut(unsigned int& arHash, const Key& aKey)
-    {
-        BSCRC32::GenerateCRC(arHash, aKey, 0);
-    }
-    __forceinline bool GetAt(const Key& aKey, Value& arValue) const
-    {
-        unsigned int hash;
-        BSCRC32::GenerateCRC(hash, aKey, 0);
-        const typename Kernel::Entry* entry = Kernel::GetAt(this->pTable, hash, aKey);
-        if (entry) {
-            arValue = entry->value;
-            return true;
-        }
-        return false;
-    }
-    __forceinline bool RemoveAt(const Key& aKey, Value& arValue)
-    {
-        unsigned int hash = CalculateHash(aKey);
-        return Kernel::RemoveAt(this->pTable, hash, aKey, arValue);
-    }
-};
-
-struct BSTHashMapHeader {
-    uint64_t unk00;
-};
-
-template <class Key, class Value>
-class BSTHashMap : public BSTHashMapHeader, public BSTScatterTable<Key, Value> {
-};
-
-class BGSCellNumericIDArrayMap : public BSTHashMap<uint32_t, BSTArray<uint32_t>*> {
-};
-
-class TESForm {
-public:
-    void* vtable;          // 00
-    void* pSourceFiles;    // 08
-    uint32_t iFormFlags;   // 10
-    uint32_t iFormID;      // 14
-    char pad18[0x18];      // 18
-};
-
-class TESWorldSpace : public TESForm {
-};
-
-class TESObjectCELL : public TESForm {
-public:
-    int GetDataX() const;
-    int GetDataY() const;
-
-    bool IsInterior() const { return (sCellFlags & 1) != 0; }
-    bool IsCellFlag13() const { return (iFormFlags >> 13) & 1; }
-    TESWorldSpace* GetWorldSpace() const { return IsInterior() ? 0 : pWorldSpace; }
-
-    char pad30[0x10];               // 30
-    uint16_t sCellFlags;            // 40
-    char pad42[0x86];               // 42
-    TESWorldSpace* pWorldSpace;     // c8
-};
-
-class BGSReconstructFormsInAllFilesMap;
-
-class BGSSaveLoadReferencesMap {
-public:
-    void LoadReferencesForCell(TESObjectCELL* apCell, BGSReconstructFormsInAllFilesMap* apReconstructForms);
-    void LoadChangedReference(uint32_t auiFormID, BGSReconstructFormsInAllFilesMap* apReconstructForms);
-
-    static uint32_t MakeCellID(int aiX, int aiY) { return (uint32_t)(aiX << 16) | (uint16_t)aiY; }
-
-    BSTHashMap<uint32_t, uint32_t> MovedReferencesMap;                           // 00
-    BGSCellNumericIDArrayMap InteriorReferencesMap;                             // 30
-    BSTHashMap<uint32_t, BGSCellNumericIDArrayMap*> WorldspaceReferencesMap;    // 60
-    uint64_t Lock;                                                              // 90
-};
-
-// src: PC_PDB_2019 0x140cfd120
-void BGSSaveLoadReferencesMap::LoadReferencesForCell(TESObjectCELL* apCell, BGSReconstructFormsInAllFilesMap* apReconstructForms)
-{
-    BGSCellNumericIDArrayMap* pMap = 0;
-    uint32_t uiID;
-    if (apCell->IsInterior() || apCell->IsCellFlag13()) {
-        uiID = apCell->iFormID;
-        pMap = &InteriorReferencesMap;
-    } else {
-        uiID = MakeCellID((int16_t)apCell->GetDataX(), (int16_t)apCell->GetDataY());
-        uint32_t uiWorldSpaceID = apCell->GetWorldSpace()->iFormID;
-        WorldspaceReferencesMap.GetAt(uiWorldSpaceID, pMap);
-    }
-    if (pMap) {
-        BSTArray<uint32_t>* pArray = 0;
-        if (pMap->RemoveAt(uiID, pArray) && pArray) {
-            for (uint32_t i = 0; i < pArray->size; ++i)
-                LoadChangedReference((*pArray)[i], apReconstructForms);
-            delete pArray;
-        }
-    }
-}
-}   // namespace ns_BGSSaveLoadReferencesMap_LoadReferencesForCell
+}   // namespace ns_BGSSaveLoadReferencesMap_RemoveReference_NiPoint3

@@ -40,11 +40,11 @@ struct ErrorMessage {
 extern int bnet_ElementNode_GetNode(const bnet::ElementNode* json, const char* key, const bnet::ElementNode** out);
 extern AccountData* bnet_impl_Memory_New_bnet_TwitchAccountInfoResult();
 extern int bnet_ElementNode_GetString(const bnet::ElementNode* json, const char* key, JsonStringView* out);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(const JsonStringView* value, AccountData* account);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(const JsonStringView* value, JsonStringView* dest);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_96_1_1_bnet_impl_StdAllocator_char(const JsonStringView* value, JsonStringView* dest);
+extern void bnet_JsonSubString_CopyTo_40_1(const JsonStringView* value, AccountData* account);
+extern void bnet_JsonSubString_CopyTo_64_1(const JsonStringView* value, JsonStringView* dest);
+extern void bnet_JsonSubString_CopyTo_96_1(const JsonStringView* value, JsonStringView* dest);
 extern size_t bnet_impl_StringUtil_CodePointLength_char(const char* text);
-extern void bnet_impl_detail_FixedString_Append_14(ErrorMessage* error, const char* text, size_t length);
+extern void bnet_impl_detail_FixedString_Append_char_512_0_uint64(ErrorMessage* error, const char* text, size_t length);
 
 struct AccountHandle {
     AccountData* account;
@@ -91,7 +91,7 @@ TwitchAccountPtr bnet::TwitchConverter::CreateTwitchAccountData(const ElementNod
         error.length = 0;
         error.firstChar = 0;
         size_t len = bnet_impl_StringUtil_CodePointLength_char("\"account\" not found in Json");
-        bnet_impl_detail_FixedString_Append_14(&error, "\"account\" not found in Json", len);
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(&error, "\"account\" not found in Json", len);
         return TwitchAccountPtr();
     }
 
@@ -134,9 +134,9 @@ TwitchAccountPtr bnet::TwitchConverter::CreateTwitchAccountData(const ElementNod
         return TwitchAccountPtr(account, handle.deleter);
     }
 
-    bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(&accountId, account);
-    bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(&username, &account->username);
-    bnet_JsonSubString_CopyTo_bnet_impl_FixedString_96_1_1_bnet_impl_StdAllocator_char(&email, &account->email);
+    bnet_JsonSubString_CopyTo_40_1(&accountId, account);
+    bnet_JsonSubString_CopyTo_64_1(&username, &account->username);
+    bnet_JsonSubString_CopyTo_96_1(&email, &account->email);
 
     handle.account = 0;
     return TwitchAccountPtr(account, handle.deleter);

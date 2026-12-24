@@ -6,11 +6,11 @@ namespace ns_NiPSysEmitterPlanarAngleCtlr_CreateClone {
 // NiPSysEmitterPlanarAngleCtlr::CreateClone (vtable slot 26): makes a new controller on the game
 // heap (memory context 0x3E) and copies the float-controller members into it.
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-void NiPSysModifierFloatCtlr_ctor_void(void* self);
+void NiPSysModifierFloatCtlr_ctor(void* self);
 void NiPSysModifierFloatCtlr_CopyMembers(void* self, void* clone, void* cloning);
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -22,8 +22,8 @@ struct NiCloningProcess;
 
 struct ContextSave_NiPSysEmitterPlanarAngleCtlr_CreateClone
 {
-	explicit ContextSave_NiPSysEmitterPlanarAngleCtlr_CreateClone(uint32_t a_context) : old(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = old; }
+	explicit ContextSave_NiPSysEmitterPlanarAngleCtlr_CreateClone(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = old; }
 	uint32_t old;
 };
 
@@ -41,7 +41,7 @@ NiObject* NiPSysEmitterPlanarAngleCtlr_CreateClone(NiPSysEmitterPlanarAngleCtlr*
 	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysEmitterPlanarAngleCtlr), 0, false);
 	NiPSysEmitterPlanarAngleCtlr* clone;
 	if (memory) {
-		NiPSysModifierFloatCtlr_ctor_void(memory);
+		NiPSysModifierFloatCtlr_ctor(memory);
 		clone = (NiPSysEmitterPlanarAngleCtlr*)memory;
 		clone->vtbl = &NiPSysEmitterPlanarAngleCtlr_vftable;
 	} else
@@ -130,26 +130,26 @@ CombatInventoryItem* CombatInventoryItem::NiPSysEmitterPlanarAngleCtlr_ctor_char
 }   // namespace ns_NiPSysEmitterPlanarAngleCtlr_ctor_char
 
 // @f4 0x141c71340
-namespace ns_NiPSysEmitterPlanarAngleCtlr_ctor_void {
+namespace ns_NiPSysEmitterPlanarAngleCtlr_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiPSysEmitterPlanarAngleCtlr_vftable[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysEmitterPlanarAngleCtlr_ctor_void();
+    CombatInventoryItem* NiPSysEmitterPlanarAngleCtlr_ctor();
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor_void(CombatInventoryItem* item);
+void NiPSysModifierFloatCtlr_ctor(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysEmitterPlanarAngleCtlr_ctor_void()
+CombatInventoryItem* CombatInventoryItem::NiPSysEmitterPlanarAngleCtlr_ctor()
 {
-    NiPSysModifierFloatCtlr_ctor_void(this);
+    NiPSysModifierFloatCtlr_ctor(this);
     vftable = NiPSysEmitterPlanarAngleCtlr_vftable;
     return this;
 }
-}   // namespace ns_NiPSysEmitterPlanarAngleCtlr_ctor_void
+}   // namespace ns_NiPSysEmitterPlanarAngleCtlr_ctor
 
 // @f4 0x141c71370
 namespace ns_NiPSysEmitterPlanarAngleCtlr_InterpTargetIsCorrectType {

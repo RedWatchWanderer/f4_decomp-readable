@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x142016390
-namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_ctor_float_float_float_float_float_float_float_float {
+namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_ctor_float {
 class hkaPredictiveCompressedAnimation {
 public:
     struct TrackCompressionParams {
@@ -33,7 +33,7 @@ hkaPredictiveCompressedAnimation::CompressionParams::CompressionParams(float afS
     TrackCompressionParams kDefault;
     m_parameterPalette.pushBack(TrackCompressionParams(afST, afSR, afSS, afSF, afDT, afDR, afDS, afDF));
 }
-}   // namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_ctor_float_float_float_float_float_float_float_float
+}   // namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_ctor_float
 
 // @f4 0x1420164e0
 #pragma push_macro("g_vectorfConstants")

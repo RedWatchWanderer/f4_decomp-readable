@@ -4,7 +4,7 @@
 
 // @f4 0x140b42800
 namespace ns_LooksMenu_MoveAroundBody {
-extern BSFixedString BodyCameraRotationSC_LooksMenu;     // BodyCameraRotationSC
+extern BSFixedString BodyCameraRotationSC;     // BodyCameraRotationSC
 extern const float real_3f800000;       // 1.0f
 
 class IAnimationGraphManagerHolder
@@ -41,13 +41,13 @@ void LooksMenu::MoveAroundBody(float aDelta)
 {
     PlayerCharacter* player = LooksMenuUtils_pTarget1->formType == 0x41 ? LooksMenuUtils_pTarget1 : 0;
     float frotation;
-    player->animGraphHolder.GetGraphVariableFloat(BodyCameraRotationSC_LooksMenu, frotation);
+    player->animGraphHolder.GetGraphVariableFloat(BodyCameraRotationSC, frotation);
     frotation += aDelta;
     if (frotation > real_3f800000)
         frotation = real_3f800000;
     else if (frotation < 0.0f)
         frotation = 0.0f;
-    player->animGraphHolder.SetGraphVariable(BodyCameraRotationSC_LooksMenu, frotation);
+    player->animGraphHolder.SetGraphVariable(BodyCameraRotationSC, frotation);
 }
 }   // namespace ns_LooksMenu_MoveAroundBody
 

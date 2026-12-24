@@ -20,7 +20,7 @@
 #include "MemoryManager.h"
 
 // @f4 0x1401bd4e0
-namespace ns_lambda_3763db3e_ctor_BipedAnim {
+namespace ns_BipedAnim_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -28,16 +28,16 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor_BipedAnim(PairB220* self, void* first, void* second)
+PairB220* BipedAnim_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
 {
     self->first = first;
     self->second = second;
     return self;
 }
-}   // namespace ns_lambda_3763db3e_ctor_BipedAnim
+}   // namespace ns_BipedAnim_lambda_3763db3e_ctor
 
 // @f4 0x1401bd500
-namespace ns_lambda_3763db3e_operator_call_BipedAnim {
+namespace ns_BipedAnim_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -47,10 +47,10 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_operator_call_BipedAnim(void **item);
+    bool BipedAnim_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::lambda_3763db3e_operator_call_BipedAnim(void **item)
+bool HolderStub::BipedAnim_lambda_3763db3e_operator_call(void **item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
     void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
@@ -60,20 +60,20 @@ bool HolderStub::lambda_3763db3e_operator_call_BipedAnim(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_BipedAnim
+}   // namespace ns_BipedAnim_lambda_3763db3e_operator_call
 
 // @f4 0x1401bd540
-namespace ns_lambda_3917b636_ctor_BipedAnim {
+namespace ns_BipedAnim_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor_BipedAnim(unsigned int* self, const unsigned int* source)
+unsigned int* BipedAnim_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_3917b636_ctor_BipedAnim
+}   // namespace ns_BipedAnim_lambda_3917b636_ctor
 
 // @f4 0x1401bd550
-namespace ns_lambda_3917b636_operator_call_BipedAnim {
+namespace ns_BipedAnim_lambda_3917b636_operator_call {
 struct Form;
 struct FormIndex;
 
@@ -90,21 +90,21 @@ struct FormVisitor
     uint32_t mode;
 };
 
-extern FormRegistry* BSTSingletonSDMBase_pinstanceS_4;
+extern FormRegistry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(FormIndex* index, Form* form, uint32_t mode);
+void BSResource_Streamer_RescheduleEntry_NiNode(FormIndex* index, Form* form, uint32_t mode);
 
-bool lambda_3917b636_operator_call_BipedAnim(const FormVisitor* visitor, Form* const& entry)
+bool BipedAnim_lambda_3917b636_operator_call(const FormVisitor* visitor, Form* const& entry)
 {
     Form* form = entry;
     if (form)
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->GetFormIndex(), form, visitor->mode);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->GetFormIndex(), form, visitor->mode);
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BipedAnim
+}   // namespace ns_BipedAnim_lambda_3917b636_operator_call
 
 // @f4 0x1401bd5a0
-namespace ns_lambda_4b841932_operator_call_BipedAnim {
+namespace ns_BipedAnim_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -112,26 +112,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_BipedAnim(void* context, ManagedObject* const& object)
+bool BipedAnim_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BipedAnim
+}   // namespace ns_BipedAnim_lambda_4b841932_operator_call
 
 // @f4 0x1401bd610
-namespace ns_lambda_b4f61d57_operator_call_BipedAnim {
+namespace ns_BipedAnim_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -144,7 +144,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_BipedAnim(FlagHolder14b5* self, void* unused, void* arg)
+int BipedAnim_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -155,11 +155,11 @@ int lambda_b4f61d57_operator_call_BipedAnim(FlagHolder14b5* self, void* unused, 
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_BipedAnim
+}   // namespace ns_BipedAnim_lambda_b4f61d57_operator_call
 
 // @f4 0x1401bd670
-namespace ns_lambda_8070c6ed_operator_call_BipedAnim {
-// lambda_8070c6ed_operator_call_BipedAnim: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
+namespace ns_BipedAnim_lambda_8070c6ed_operator_call {
+// BipedAnim_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
 
@@ -178,21 +178,21 @@ struct Callback {
     bool*              result;   // 00
     Checker* checker;  // 08
 
-    uint32_t lambda_8070c6ed_operator_call_BipedAnim(void* a_key, Item* a_item);
+    uint32_t BipedAnim_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::lambda_8070c6ed_operator_call_BipedAnim(void* a_key, Item* a_item)
+uint32_t Callback::BipedAnim_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
         *result &= checker->Unk04(a_item);
     }
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_BipedAnim
+}   // namespace ns_BipedAnim_lambda_8070c6ed_operator_call
 
 // @f4 0x1401bd6b0
 namespace ns_BIPOBJECT_ctor {
-extern "C" void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* self, uint32_t a, uint32_t b);
+extern "C" void BGSObjectInstance_ctor_TESForm(void* self, uint32_t a, uint32_t b);
 
 struct Cls {
     uint64_t unk00;
@@ -210,7 +210,7 @@ struct Cls {
 
 extern "C" Cls* BIPOBJECT_ctor(Cls* self)
 {
-    BGSObjectInstance_ctor_TESForm_TBO_InstanceData(self, 0, 0);
+    BGSObjectInstance_ctor_TESForm(self, 0, 0);
     self->unk10 = 0;
     self->unk18 = 0;
     self->unk20 = 0;
@@ -557,7 +557,7 @@ enum LIMB_ENUM : int
     LIMB_BODY = 18
 };
 
-NiAVObject* ActorUtils_GetBodyPart3D_Actor_NiAVObject_BGSBodyPartDefs_LIMB_ENUM_bool(const Actor* apActor, NiAVObject* apRoot, const LIMB_ENUM* apLimb, bool abSkip);
+NiAVObject* ActorUtils_GetBodyPart3D_Actor_NiAVObject(const Actor* apActor, NiAVObject* apRoot, const LIMB_ENUM* apLimb, bool abSkip);
 
 struct BipedAnim
 {
@@ -576,7 +576,7 @@ void BipedAnim::InitRoot(const Actor* apRefr, NiAVObject* apRoot)
         return;
 
     LIMB_ENUM limb = LIMB_BODY;
-    NiAVObject* bodyPart = ActorUtils_GetBodyPart3D_Actor_NiAVObject_BGSBodyPartDefs_LIMB_ENUM_bool(actor, apRoot, &limb, false);
+    NiAVObject* bodyPart = ActorUtils_GetBodyPart3D_Actor_NiAVObject(actor, apRoot, &limb, false);
     if (bodyPart == nullptr)
         return;
 
@@ -614,17 +614,17 @@ struct BipedAnim  // src: PDB 1.10.155
     BIPOBJECT object[44];
 };
 
-extern unsigned char bSkipRemovePart_2;  // bSkipRemovePart // src: PDB 1.10.155
+extern unsigned char bSkipRemovePart;  // bSkipRemovePart // src: PDB 1.10.155
 
-void BipedAnim_RemovePart_BIPOBJECT_bool(BipedAnim* pAnim, BIPOBJECT* pObject, bool bRemove);  // BipedAnim::RemovePart // src: PDB 1.10.155
+void BipedAnim_RemovePart_BIPOBJECT(BipedAnim* pAnim, BIPOBJECT* pObject, bool bRemove);  // BipedAnim::RemovePart // src: PDB 1.10.155
 
 void BipedAnim_RemoveClothingAndArmor(BipedAnim* pAnim)
 {
     BIPOBJECT* object = pAnim->object;
     for (__int64 i = 44; i != 0; --i)
     {
-        if (!bSkipRemovePart_2)
-            BipedAnim_RemovePart_BIPOBJECT_bool(pAnim, object, true);
+        if (!bSkipRemovePart)
+            BipedAnim_RemovePart_BIPOBJECT(pAnim, object, true);
         ++object;
     }
 }
@@ -684,10 +684,10 @@ struct EquipmentLock
 };
 
 extern EquipmentLock sPartsCriticalSection;
-extern bool bSkipRemovePart_2;
+extern bool bSkipRemovePart;
 
 void BSSpinLock_Lock(EquipmentLock* lock, uint32_t retries);
-void BipedAnim_RemovePart_BIPOBJECT_bool(EquipmentModel* model, EquipmentSlot* slot, bool reset);
+void BipedAnim_RemovePart_BIPOBJECT(EquipmentModel* model, EquipmentSlot* slot, bool reset);
 
 void BipedAnim_RemoveAllParts(EquipmentModel* model)
 {
@@ -697,9 +697,9 @@ void BipedAnim_RemoveAllParts(EquipmentModel* model)
     size_t remaining = EquipmentModel::SlotCount;
     do
     {
-        if (!bSkipRemovePart_2)
-            BipedAnim_RemovePart_BIPOBJECT_bool(model, slot - EquipmentModel::SlotCount, true);
-        BipedAnim_RemovePart_BIPOBJECT_bool(model, slot, true);
+        if (!bSkipRemovePart)
+            BipedAnim_RemovePart_BIPOBJECT(model, slot - EquipmentModel::SlotCount, true);
+        BipedAnim_RemovePart_BIPOBJECT(model, slot, true);
         ++slot;
     } while (--remaining);
 
@@ -708,22 +708,22 @@ void BipedAnim_RemoveAllParts(EquipmentModel* model)
 }   // namespace ns_BipedAnim_RemoveAllParts
 
 // @f4 0x1401be4f0
-namespace ns_BipedAnim_RemovePart_BIPED_OBJECT_bool {
-extern bool bSkipRemovePart_2;
-extern void BipedAnim_RemovePart_BIPOBJECT_bool(void *owner, void *record);
+namespace ns_BipedAnim_RemovePart_BIPED_OBJECT {
+extern bool bSkipRemovePart;
+extern void BipedAnim_RemovePart_BIPOBJECT(void *owner, void *record);
 // src: reasoned — processes an indexed record unless the global bypass is
 // enabled.
 void ProcessIndexedRecordUnlessBypassed(void *owner, int32_t index) {
-  if (!bSkipRemovePart_2) {
-    BipedAnim_RemovePart_BIPOBJECT_bool(owner, static_cast<uint8_t *>(owner) + 0x10 +
+  if (!bSkipRemovePart) {
+    BipedAnim_RemovePart_BIPOBJECT(owner, static_cast<uint8_t *>(owner) + 0x10 +
                              static_cast<int64_t>(index) * 0x58);
   }
 }
-}   // namespace ns_BipedAnim_RemovePart_BIPED_OBJECT_bool
+}   // namespace ns_BipedAnim_RemovePart_BIPED_OBJECT
 
 // @f4 0x1401be520
-namespace ns_BipedAnim_RemovePart_TESModel_bool {
-extern bool bSkipRemovePart_2;
+namespace ns_BipedAnim_RemovePart_TESModel {
+extern bool bSkipRemovePart;
 
 struct Entry
 {
@@ -735,29 +735,29 @@ struct Entry
 class Owner
 {
 public:
-    void BipedAnim_RemovePart_BIPOBJECT_bool(void* entry, bool flag);
-    void BipedAnim_RemovePart_TESModel_bool(void* key, bool flag);
+    void BipedAnim_RemovePart_BIPOBJECT(void* entry, bool flag);
+    void BipedAnim_RemovePart_TESModel(void* key, bool flag);
 
     char pad00[0x10];
     Entry entries[0x2c];  // 0x10
 };
 
-void Owner::BipedAnim_RemovePart_TESModel_bool(void* target, bool flag)
+void Owner::BipedAnim_RemovePart_TESModel(void* target, bool flag)
 {
-    if (!bSkipRemovePart_2 && target)
+    if (!bSkipRemovePart && target)
     {
         for (int i = 0; i < 0x2c; ++i)
         {
-            if (entries[i].key == target && !bSkipRemovePart_2)
-                BipedAnim_RemovePart_BIPOBJECT_bool(&entries[i], flag);
+            if (entries[i].key == target && !bSkipRemovePart)
+                BipedAnim_RemovePart_BIPOBJECT(&entries[i], flag);
         }
     }
 }
-}   // namespace ns_BipedAnim_RemovePart_TESModel_bool
+}   // namespace ns_BipedAnim_RemovePart_TESModel
 
 // @f4 0x1401be5b0
 namespace ns_BipedAnim_Revert {
-extern void* BSTSingletonSDMBase_pinstanceS_15;
+extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 class BSTempEffect;
 
@@ -801,7 +801,7 @@ void BipedAnim::Revert()
         BIPOBJECT* pEntry = &object[i];
         BSTempEffect* pEffect = pEntry->m_pTempEffect;
         if (pEffect) {
-            ProcessLists_RemoveTempEffect(BSTSingletonSDMBase_pinstanceS_15, pEffect);
+            ProcessLists_RemoveTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, pEffect);
             pEffect = pEntry->m_pTempEffect;
             if (pEffect) {
                 pEntry->m_pTempEffect = 0;
@@ -945,16 +945,16 @@ uint8_t BipedAnim_GetGearedUpWeaponCount(SlotHolder* holder)
 // @f4 0x1401c0ce0
 namespace ns_BipedAnim_RemoveBipedAmmo {
 extern "C" {
-    extern uint8_t bSkipRemovePart_2;
-    extern void BipedAnim_RemovePart_BIPOBJECT_bool(void* rcx, void* rdx, uint8_t r8);
+    extern uint8_t bSkipRemovePart;
+    extern void BipedAnim_RemovePart_BIPOBJECT(void* rcx, void* rdx, uint8_t r8);
 }
 
 extern "C" void BipedAnim_RemoveBipedAmmo(void* rcx)
 {
-    if (bSkipRemovePart_2 == 0)
+    if (bSkipRemovePart == 0)
     {
         uint8_t* arg_rdx = (uint8_t*)rcx + 0xdd0;
-        BipedAnim_RemovePart_BIPOBJECT_bool(rcx, arg_rdx, 1);
+        BipedAnim_RemovePart_BIPOBJECT(rcx, arg_rdx, 1);
     }
 }
 }   // namespace ns_BipedAnim_RemoveBipedAmmo
@@ -970,16 +970,16 @@ struct BSHandleRefObject {
     volatile long m_uiRefCount;
 };
 
-struct TESObjectREFR_1401c1650 {
+struct LocalTESObjectREFR {
     char pad00[0x20];
     BSHandleRefObject handleRef;
 };
 
 template <class T>
-struct NiPointer_1401c1650 {
+struct LocalNiPointer {
     T* m_pObject;
 
-    ~NiPointer_1401c1650() throw() {
+    ~LocalNiPointer() throw() {
         if (m_pObject) {
             BSHandleRefObject* ref = &m_pObject->handleRef;
             if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0) {
@@ -999,7 +999,7 @@ struct BIPOBJECT {
     char pad08[0x50];
 };
 
-struct BipedAnim_1401c1650 {
+struct LocalBipedAnim {
     char pad00[0x10];
     BIPOBJECT object[44];
     char pad1e50[0x1e50 - 0x10 - 44 * 0x58];
@@ -1007,15 +1007,15 @@ struct BipedAnim_1401c1650 {
 };
 
 // BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t& handle, TESObjectREFR_1401c1650*& out) throw();
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t& handle, LocalTESObjectREFR*& out) throw();
 // TESObjectREFR::GetBodyObject
-int TESObjectREFR_GetShieldObject(TESObjectREFR_1401c1650* ref) throw();
+int TESObjectREFR_GetShieldObject(LocalTESObjectREFR* ref) throw();
 
-BIPOBJECT* BipedAnim_GetShieldObject(BipedAnim_1401c1650* self) {
+BIPOBJECT* BipedAnim_GetShieldObject(LocalBipedAnim* self) {
     BIPOBJECT* result = 0;
-    TESObjectREFR_1401c1650* pRef = 0;
+    LocalTESObjectREFR* pRef = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->actorRef, pRef);
-    NiPointer_1401c1650<TESObjectREFR_1401c1650> spactorRef;
+    LocalNiPointer<LocalTESObjectREFR> spactorRef;
     spactorRef.m_pObject = pRef;
     int index = spactorRef.m_pObject ? TESObjectREFR_GetShieldObject(spactorRef.m_pObject) : -1;
     BIPOBJECT* body = index != -1 ? &self->object[index] : 0;
@@ -1039,16 +1039,16 @@ struct BSHandleRefObject {
     volatile long m_uiRefCount;
 };
 
-struct TESObjectREFR_1401c1650 {
+struct LocalTESObjectREFR {
     char pad00[0x20];
     BSHandleRefObject handleRef;
 };
 
 template <class T>
-struct NiPointer_1401c1650 {
+struct LocalNiPointer {
     T* m_pObject;
 
-    ~NiPointer_1401c1650() throw() {
+    ~LocalNiPointer() throw() {
         if (m_pObject) {
             BSHandleRefObject* ref = &m_pObject->handleRef;
             if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0) {
@@ -1068,7 +1068,7 @@ struct BIPOBJECT {
     char pad08[0x50];
 };
 
-struct BipedAnim_1401c1650 {
+struct LocalBipedAnim {
     char pad00[0x10];
     BIPOBJECT object[44];
     char pad1e50[0x1e50 - 0x10 - 44 * 0x58];
@@ -1076,15 +1076,15 @@ struct BipedAnim_1401c1650 {
 };
 
 // BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t& handle, TESObjectREFR_1401c1650*& out) throw();
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t& handle, LocalTESObjectREFR*& out) throw();
 // TESObjectREFR::GetBodyObject
-int TESObjectREFR_GetBodyObject(TESObjectREFR_1401c1650* ref) throw();
+int TESObjectREFR_GetBodyObject(LocalTESObjectREFR* ref) throw();
 
-BIPOBJECT* BipedAnim_GetBodyObject(BipedAnim_1401c1650* self) {
+BIPOBJECT* BipedAnim_GetBodyObject(LocalBipedAnim* self) {
     BIPOBJECT* result = 0;
-    TESObjectREFR_1401c1650* pRef = 0;
+    LocalTESObjectREFR* pRef = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->actorRef, pRef);
-    NiPointer_1401c1650<TESObjectREFR_1401c1650> spactorRef;
+    LocalNiPointer<LocalTESObjectREFR> spactorRef;
     spactorRef.m_pObject = pRef;
     int index = spactorRef.m_pObject ? TESObjectREFR_GetBodyObject(spactorRef.m_pObject) : -1;
     BIPOBJECT* body = index != -1 ? &self->object[index] : 0;
@@ -1134,12 +1134,12 @@ struct ModelQueue {
   unsigned lock;
   ModelEntry *head, **tail;
 };
-extern void BSResource_EntryQueue_Push_BGSDeferredPathHelper(void *, void *) throw();
+extern void BSResource_EntryQueue_Push_NiNode(void *, void *) throw();
 struct ReleaseQueue {
   ModelQueue buckets[512];
   volatile unsigned step;
   void PushAbsolute(ModelEntry *entry, unsigned n) {
-    BSResource_EntryQueue_Push_BGSDeferredPathHelper(&buckets[n % 512], entry);
+    BSResource_EntryQueue_Push_NiNode(&buckets[n % 512], entry);
   }
   void Push(ModelEntry *entry, unsigned delay) {
     PushAbsolute(entry, step + delay);
@@ -1149,7 +1149,7 @@ struct ModelDatabase {
   char cacheAndStreamer[0x88700];
   ReleaseQueue queue;
 };
-extern ModelDatabase *BSTSingletonSDMBase_pinstanceS_4;
+extern ModelDatabase *BSTSingletonSDMBase_pinstanceS_BSModelDB;
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void *) throw();
 
 struct ModelHandle {
@@ -1158,7 +1158,7 @@ struct ModelHandle {
   ~ModelHandle() throw() {
     ModelEntry *current = entry;
     if (current) {
-      ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_4;
+      ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
       if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(current))
         db->queue.Push(current, 511);
     }
@@ -1177,11 +1177,11 @@ struct ModelArgs {
     postProcess = 1;
   }
 };
-extern int BSModelDB_Demand_BSModelDB(const char *, void *, void *) throw();
+extern int BSModelDB_Demand_BSResource(const char *, void *, void *) throw();
 
 
 extern BSSpinLock sPartsCriticalSection;
-extern const char string_2[];
+extern const char str_empty[];
 class TESObjectARMA;
 struct ModelHandleList { ModelHandle* head; };
 struct BIPOBJECT {
@@ -1240,7 +1240,7 @@ extern int Actor_GetSex(Actor const*) throw();
 extern TESModel* TESObjectARMA_GetFacebonesTESModel(TESObjectARMA*, int) throw();
 extern bool BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void*, const char*, size_t) throw();
 extern void* BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(void*, const char*) throw();
-extern void* NiPointer_NiNode_operator_assign_NiPointer_NiNode(void*, void*) throw();
+extern void* NiPointer_NiNode_operator_assign_BipedAnim(void*, void*) throw();
 extern void BSModelDB_HandleListHead_Add(void*, void*) throw();
 
 // src: PC_PDB_2019 0x1401c1720
@@ -1264,8 +1264,8 @@ void BipedAnim::LoadFaceBonesModel(BIPED_OBJECT aBipedObject, NiPointer<NiNode>&
                     BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&fullFaceBonesPath, model->GetModel());
                     ModelHandle hres;
                     ModelArgs args;
-                    if (!BSModelDB_Demand_BSModelDB(fullFaceBonesPath.text ? fullFaceBonesPath.text : string_2, &hres, &args)) {
-                        NiPointer_NiNode_operator_assign_NiPointer_NiNode(&aspModel, &hres.entry->model);
+                    if (!BSModelDB_Demand_BSResource(fullFaceBonesPath.text ? fullFaceBonesPath.text : str_empty, &hres, &args)) {
+                        NiPointer_NiNode_operator_assign_BipedAnim(&aspModel, &hres.entry->model);
                         BSModelDB_HandleListHead_Add(&part.modelHandles, &hres);
                     }
                 }
@@ -1277,10 +1277,10 @@ void BipedAnim::LoadFaceBonesModel(BIPED_OBJECT aBipedObject, NiPointer<NiNode>&
 }   // namespace ns_BipedAnim_LoadFaceBonesModel
 
 // @f4 0x1401c1980
-namespace ns_BipedAnim_SetBipObjectGraphVar_BIPED_OBJECT_BSFixedString_int {
+namespace ns_BipedAnim_SetBipObjectGraphVar_int {
 struct Target;
 // Apply (argument, flags) to the slot's target.
-bool IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(Target* target, void* argument, uint32_t flags);
+bool IAnimationGraphManagerHolder_SetGraphVariable_int(Target* target, void* argument, uint32_t flags);
 
 // One 0x58-byte slot; its target at +0x40.
 struct Slot {
@@ -1293,23 +1293,23 @@ struct Slots {
     char pad00[0x10];
     Slot slots[1];  // 10
 
-    bool BipedAnim_SetBipObjectGraphVar_BIPED_OBJECT_BSFixedString_int(int32_t index, void* argument, uint32_t flags);
+    bool BipedAnim_SetBipObjectGraphVar_int(int32_t index, void* argument, uint32_t flags);
 };
 
 // Forward to slot `index`'s target, or false when it has none.
-bool Slots::BipedAnim_SetBipObjectGraphVar_BIPED_OBJECT_BSFixedString_int(int32_t index, void* argument, uint32_t flags)
+bool Slots::BipedAnim_SetBipObjectGraphVar_int(int32_t index, void* argument, uint32_t flags)
 {
     Slot* slot = &slots[index];
     if (slot != NULL && slot->target != NULL)
     {
-        return IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(slot->target, argument, flags);
+        return IAnimationGraphManagerHolder_SetGraphVariable_int(slot->target, argument, flags);
     }
     return false;
 }
-}   // namespace ns_BipedAnim_SetBipObjectGraphVar_BIPED_OBJECT_BSFixedString_int
+}   // namespace ns_BipedAnim_SetBipObjectGraphVar_int
 
 // @f4 0x1401c19b0
-namespace ns_BipedAnim_SetBipObjectGraphVar_BIPED_OBJECT_BSFixedString_float {
+namespace ns_BipedAnim_SetBipObjectGraphVar_float {
 // An 0x58-byte entry with a target at +0x40.
 struct Entry {
     uint64_t unk00;
@@ -1331,17 +1331,17 @@ struct EntryTable {
     Entry entries[1];
 };
 
-bool IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_float(void* target, void* argument, float value);
+bool IAnimationGraphManagerHolder_SetGraphVariable_float(void* target, void* argument, float value);
 
-// BipedAnim_SetBipObjectGraphVar_BIPED_OBJECT_BSFixedString_float: forwards to the target of an indexed entry, or fails when there is none.  src: reasoned name (placeholder kept)
-bool BipedAnim_SetBipObjectGraphVar_BIPED_OBJECT_BSFixedString_float(EntryTable* table, int index, void* argument, float value)
+// BipedAnim_SetBipObjectGraphVar_float: forwards to the target of an indexed entry, or fails when there is none.  src: reasoned name (placeholder kept)
+bool BipedAnim_SetBipObjectGraphVar_float(EntryTable* table, int index, void* argument, float value)
 {
     Entry* entry = &table->entries[index];
     if (entry && entry->target)
-        return IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_float(entry->target, argument, value);
+        return IAnimationGraphManagerHolder_SetGraphVariable_float(entry->target, argument, value);
     return false;
 }
-}   // namespace ns_BipedAnim_SetBipObjectGraphVar_BIPED_OBJECT_BSFixedString_float
+}   // namespace ns_BipedAnim_SetBipObjectGraphVar_float
 
 // @f4 0x1401c19e0
 namespace ns_BipedAnim_AttachToSkeleton {
@@ -1518,7 +1518,7 @@ struct BoneVisitor {
   SkinInstance *&skin;
   unsigned &index;
 };
-extern int lambda_85d514ab_operator_call(BoneVisitor *, NiAVObject **);
+extern int BipedAnim_lambda_85d514ab_operator_call(BoneVisitor *, NiAVObject **);
 extern void BSTArrayBase_ctor(BSTArrayBase *);
 extern void BSTArrayBase_dtor(BSTArrayBase *);
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase *, BSTArrayBase::IAllocatorFunctor &,
@@ -1549,7 +1549,7 @@ void BipedAnim::AttachToSkeleton(NiNode *apSkeleton, NiAVObject *apSkin,
       NiAVObject **first = pskin->begin();
       NiAVObject **end = pskin->end();
       for (; first != end; ++first)
-        if (lambda_85d514ab_operator_call(&visitor, first) != 1)
+        if (BipedAnim_lambda_85d514ab_operator_call(&visitor, first) != 1)
           break;
       if (apParentNode) {
         pskin->rootParent = apParentNode;
@@ -1750,7 +1750,7 @@ public:
 struct AddMissingBoneClosure;
 
 // Inner lambda body (0x1401c5350): adds a bone missing from apSkeleton using apParentNode and increments m.
-BSContainer::ForEachResult lambda_91cfe80c_operator_call(const AddMissingBoneClosure* apClosure, NiAVObject* const& arBone);
+BSContainer::ForEachResult BipedAnim_lambda_91cfe80c_operator_call(const AddMissingBoneClosure* apClosure, NiAVObject* const& arBone);
 
 struct AddMissingBoneClosure {
     NiNode*& rpSkeleton;
@@ -1761,7 +1761,7 @@ struct AddMissingBoneClosure {
         : rpSkeleton(arpSkeleton), rpParentNode(arpParentNode), rm(arm) {}
 
     BSContainer::ForEachResult operator()(NiAVObject* const& arBone) const {
-        return lambda_91cfe80c_operator_call(this, arBone);
+        return BipedAnim_lambda_91cfe80c_operator_call(this, arBone);
     }
 };
 
@@ -2522,30 +2522,30 @@ void BipedAnim::AdjustSkinComplexion(NiAVObject* apObj, BIPED_OBJECT aeBipedObje
 }   // namespace ns_BipedAnim_AdjustSkinComplexion
 
 // @f4 0x1401c46f0
-namespace ns_lambda_2b709dc2_operator_call {
+namespace ns_BipedAnim_lambda_2b709dc2_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_2b709dc2_operator_call(Target** slot)
+int BipedAnim_lambda_2b709dc2_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_2b709dc2_operator_call
+}   // namespace ns_BipedAnim_lambda_2b709dc2_operator_call
 
 // @f4 0x1401c4720
-namespace ns_lambda_b43830f0_operator_call {
+namespace ns_BipedAnim_lambda_b43830f0_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_b43830f0_operator_call(Target** slot)
+int BipedAnim_lambda_b43830f0_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_b43830f0_operator_call
+}   // namespace ns_BipedAnim_lambda_b43830f0_operator_call
 
 // @f4 0x1401c4740
 namespace ns_StripFaceBonesName {
@@ -2561,24 +2561,24 @@ struct ScratchBuffer
 
 extern size_t FaceBonesSuffixLenC;
 
-void BSFixedString_ctor_BSFixedString(FixedString* destination, const FixedString* source);
+void BSFixedString_ctor_2(FixedString* destination, const FixedString* source);
 const char* BSFixedString_QString(const FixedString* text);
 uint32_t BSFixedString_QLength(const FixedString* text);
 void BSFixedString_operator_shl(FixedString* text, const char* replacement);
-void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(ScratchBuffer* buffer, size_t size, size_t alignment);
+void MemoryManager_AutoScrapBuffer_ctor_uint64(ScratchBuffer* buffer, size_t size, size_t alignment);
 void MemoryManager_AutoScrapBuffer_dtor(ScratchBuffer* buffer);
 const char* BSstristr_BGSModelMaterialSwap(const char* text, const char* substring);
 
 FixedString* StripFaceBonesName(FixedString* result, const FixedString* name)
 {
-    BSFixedString_ctor_BSFixedString(result, name);
+    BSFixedString_ctor_2(result, name);
     const char* marker = BSstristr_BGSModelMaterialSwap(BSFixedString_QString(name), "_faceBones");
     if (marker)
     {
         const size_t markerOffset = marker - BSFixedString_QString(name);
         const uint32_t bufferSize = BSFixedString_QLength(name) + 1;
         ScratchBuffer scratch;
-        MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&scratch, bufferSize, 8);
+        MemoryManager_AutoScrapBuffer_ctor_uint64(&scratch, bufferSize, 8);
         char* buffer = scratch.data;
         memcpy_s(buffer, bufferSize, BSFixedString_QString(name), bufferSize);
 
@@ -2617,7 +2617,7 @@ struct Pair {
 };
 void BSVisit_TraverseScenegraphGeometries_lambda_08be9c43(void* b, const Pair* pair);
 
-void ScaleSkinBones_BipedAnim(void* a, void* b, void* c)
+void ScaleSkinBones(void* a, void* b, void* c)
 {
     Pair pair;
     pair.first = a;
@@ -2627,10 +2627,10 @@ void ScaleSkinBones_BipedAnim(void* a, void* b, void* c)
 }   // namespace ns_ScaleSkinBones
 
 // @f4 0x1401c4940
-namespace ns_lambda_08be9c43_operator_call {
-uint64_t TESNPC_ScaleSkinBones_TESNPC_2(uint64_t, uint64_t, uint32_t, uint32_t);
+namespace ns_BipedAnim_lambda_08be9c43_operator_call {
+uint64_t TESNPC_ScaleSkinBones_BSSkin(uint64_t, uint64_t, uint32_t, uint32_t);
 
-uint32_t lambda_08be9c43_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BipedAnim_lambda_08be9c43_operator_call(uint64_t arg1, uint64_t arg2)
 {
     if (arg2 == 0) {
         return 0;
@@ -2640,13 +2640,13 @@ uint32_t lambda_08be9c43_operator_call(uint64_t arg1, uint64_t arg2)
         return 0;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    TESNPC_ScaleSkinBones_TESNPC_2(value1, value2, 0, 0);
+    TESNPC_ScaleSkinBones_BSSkin(value1, value2, 0, 0);
     return 0;
 }
-}   // namespace ns_lambda_08be9c43_operator_call
+}   // namespace ns_BipedAnim_lambda_08be9c43_operator_call
 
 // @f4 0x1401c49c0
-namespace ns_lambda_48165cac_operator_call {
+namespace ns_BipedAnim_lambda_48165cac_operator_call {
 struct Object;
 struct Object2;
 
@@ -2675,7 +2675,7 @@ struct StackObj20
 
 __declspec(noalias) void NiNode_ForEachChild_lambda_ef41a04c(void*, void*, unsigned char);
 
-int lambda_48165cac_operator_call(Object* apArg1, void* apArg2, unsigned char apArg3)
+int BipedAnim_lambda_48165cac_operator_call(Object* apArg1, void* apArg2, unsigned char apArg3)
 {
     StackObj20 tmp;
     tmp.m0 = apArg2;
@@ -2687,10 +2687,10 @@ int lambda_48165cac_operator_call(Object* apArg1, void* apArg2, unsigned char ap
     NiNode_ForEachChild_lambda_ef41a04c(target, arg, apArg3);
     return 1;
 }
-}   // namespace ns_lambda_48165cac_operator_call
+}   // namespace ns_BipedAnim_lambda_48165cac_operator_call
 
 // @f4 0x1401c4a30
-namespace ns_lambda_ef41a04c_operator_call {
+namespace ns_BipedAnim_lambda_ef41a04c_operator_call {
 struct Target
 {
     char pad00[0x14];
@@ -2726,10 +2726,10 @@ struct Visitor
     Context** context;   // 0x10
     uint8_t* flag;                  // 0x18
 
-    int lambda_ef41a04c_operator_call(Object* object);
+    int BipedAnim_lambda_ef41a04c_operator_call(Object* object);
 };
 
-int Visitor::lambda_ef41a04c_operator_call(Object* object)
+int Visitor::BipedAnim_lambda_ef41a04c_operator_call(Object* object)
 {
     Match* match = NiObjectNET_GetExtraData(object, &BSConnectPoint_ChildOrigin_TagS);
     if (match && match->key == target->key && match->kind == *kind)
@@ -2739,10 +2739,10 @@ int Visitor::lambda_ef41a04c_operator_call(Object* object)
     }
     return 1;
 }
-}   // namespace ns_lambda_ef41a04c_operator_call
+}   // namespace ns_BipedAnim_lambda_ef41a04c_operator_call
 
 // @f4 0x1401c4ad0
-namespace ns_lambda_bb9b499b_operator_call {
+namespace ns_BipedAnim_lambda_bb9b499b_operator_call {
 class DispatchInterface_19 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -2782,7 +2782,7 @@ public:
 extern uint64_t TESObjectREFR_pPlayerRefr;
 extern uint64_t pPlayer_2;
 
-uint32_t lambda_bb9b499b_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BipedAnim_lambda_bb9b499b_operator_call(uint64_t arg1, uint64_t arg2)
 {
     uint64_t outputValue1;
     if (!(arg2 == 0)) {
@@ -2815,29 +2815,29 @@ uint32_t lambda_bb9b499b_operator_call(uint64_t arg1, uint64_t arg2)
     }
     return 0;
 }
-}   // namespace ns_lambda_bb9b499b_operator_call
+}   // namespace ns_BipedAnim_lambda_bb9b499b_operator_call
 
 // @f4 0x1401c4ee0
-namespace ns_lambda_ba6f0b0c_operator_call {
+namespace ns_BipedAnim_lambda_ba6f0b0c_operator_call {
 extern "C" void* NiObjectNET_GetExtraData(void* self, void* arg);
 extern "C" void* BSClothExtraData_ExtraDataStr;
 
-struct lambda_ba6f0b0c_operator_call_Struct {
+struct BipedAnim_lambda_ba6f0b0c_operator_call_Struct {
     uint64_t unk00;
     uint8_t* unk08;
 };
 
-extern "C" bool lambda_ba6f0b0c_operator_call(lambda_ba6f0b0c_operator_call_Struct* self, void* arg)
+extern "C" bool BipedAnim_lambda_ba6f0b0c_operator_call(BipedAnim_lambda_ba6f0b0c_operator_call_Struct* self, void* arg)
 {
     void* result = NiObjectNET_GetExtraData(arg, &BSClothExtraData_ExtraDataStr);
     uint8_t* flag = self->unk08;
     *flag = (result != nullptr) ? 1 : 0;
     return *self->unk08 != 0;
 }
-}   // namespace ns_lambda_ba6f0b0c_operator_call
+}   // namespace ns_BipedAnim_lambda_ba6f0b0c_operator_call
 
 // @f4 0x1401c4f40
-namespace ns_lambda_8a2b0c07_operator_call {
+namespace ns_BipedAnim_lambda_8a2b0c07_operator_call {
 class Arg1;
 struct Object;
 struct Type2_18;
@@ -2880,7 +2880,7 @@ struct Type4_0
 
 unsigned __int64 BipedAnim_AttachSkinnedObject(unsigned __int64, unsigned __int64, unsigned int, unsigned int, unsigned char);
 
-unsigned int lambda_8a2b0c07_operator_call(Object* apThis, Arg1* apArg1)
+unsigned int BipedAnim_lambda_8a2b0c07_operator_call(Object* apThis, Arg1* apArg1)
 {
 	if (apArg1)
 	{
@@ -2894,10 +2894,10 @@ unsigned int lambda_8a2b0c07_operator_call(Object* apThis, Arg1* apArg1)
 	}
 	return 1;
 }
-}   // namespace ns_lambda_8a2b0c07_operator_call
+}   // namespace ns_BipedAnim_lambda_8a2b0c07_operator_call
 
 // @f4 0x1401c5120
-namespace ns_lambda_79cae000_operator_call {
+namespace ns_BipedAnim_lambda_79cae000_operator_call {
 enum BIPED_OBJECT
 {
     BO_NONE = -1
@@ -2993,7 +2993,7 @@ struct HideHeadTriLambda
 };
 
 // src: PC_PDB_2019 0x1401c5120
-BSVisit::BSVisitControl lambda_79cae000_operator_call(HideHeadTriLambda* self, BSGeometry* apGeom)
+BSVisit::BSVisitControl BipedAnim_lambda_79cae000_operator_call(HideHeadTriLambda* self, BSGeometry* apGeom)
 {
     BSGeometrySegmentData* segmentData = apGeom->GetSegmentData();
     if (segmentData)
@@ -3008,10 +3008,10 @@ BSVisit::BSVisitControl lambda_79cae000_operator_call(HideHeadTriLambda* self, B
     }
     return BSVisit::Continue;
 }
-}   // namespace ns_lambda_79cae000_operator_call
+}   // namespace ns_BipedAnim_lambda_79cae000_operator_call
 
 // @f4 0x1401c5610
-namespace ns_lambda_61e0ec46_operator_call {
+namespace ns_BipedAnim_lambda_61e0ec46_operator_call {
 struct Object;
 struct Type1_0;
 struct Type2_8;
@@ -3034,15 +3034,15 @@ struct Type2_8
 
 void BipedAnim_AddMissingBones(unsigned __int64, unsigned __int64, unsigned __int64);
 
-unsigned int lambda_61e0ec46_operator_call(Object* apThis, unsigned __int64 auiArg1)
+unsigned int BipedAnim_lambda_61e0ec46_operator_call(Object* apThis, unsigned __int64 auiArg1)
 {
 	BipedAnim_AddMissingBones(apThis->p0->u0, auiArg1, apThis->p8->u0);
 	return 1;
 }
-}   // namespace ns_lambda_61e0ec46_operator_call
+}   // namespace ns_BipedAnim_lambda_61e0ec46_operator_call
 
 // @f4 0x1401c5650
-namespace ns_lambda_bf3ef7aa_operator_call {
+namespace ns_BipedAnim_lambda_bf3ef7aa_operator_call {
 struct Vtbl {
     uint64_t unk_field_1[8];
     void* (__fastcall* func40)(void*);
@@ -3057,7 +3057,7 @@ struct Result {
     uint64_t unk140;
 };
 
-extern "C" bool lambda_bf3ef7aa_operator_call(uint8_t** out, Obj* obj)
+extern "C" bool BipedAnim_lambda_bf3ef7aa_operator_call(uint8_t** out, Obj* obj)
 {
     Result* result = static_cast<Result*>(obj->vtable->func40(obj));
     if (result != nullptr) {
@@ -3067,25 +3067,25 @@ extern "C" bool lambda_bf3ef7aa_operator_call(uint8_t** out, Obj* obj)
     uint8_t* p = *out;
     return *p != 0;
 }
-}   // namespace ns_lambda_bf3ef7aa_operator_call
+}   // namespace ns_BipedAnim_lambda_bf3ef7aa_operator_call
 
 // @f4 0x1401c56a0
-namespace ns_lambda_170789d2_operator_call {
+namespace ns_BipedAnim_lambda_170789d2_operator_call {
 // The table this lookup reads and its first-stage lookup.  src: reasoned name
 extern "C" uint8_t FixedStrings_strPrn[];
 extern "C" void* NiObjectNET_GetExtraData(const void* pKey, void* pTable);
 
 // Looks an entry up by key and reports whether the destination received one.
 // src: reasoned name
-bool lambda_170789d2_operator_call(void*** pppDest, const void* pKey)
+bool BipedAnim_lambda_170789d2_operator_call(void*** pppDest, const void* pKey)
 {
     *(*pppDest) = NiObjectNET_GetExtraData(pKey, FixedStrings_strPrn);
     return *(*pppDest) != NULL;
 }
-}   // namespace ns_lambda_170789d2_operator_call
+}   // namespace ns_BipedAnim_lambda_170789d2_operator_call
 
 // @f4 0x1401c5700
-namespace ns_lambda_1de7ca08_operator_call {
+namespace ns_BipedAnim_lambda_1de7ca08_operator_call {
 // Saves the record to a stream: its pointer through slot +0x168, its value through slot +0x180, then a type-2
 // trailer. Always reports success (0).
 // src: reasoned name unknown; kept as the placeholder.
@@ -3149,113 +3149,113 @@ struct Record {
 
 void bhkNPCollisionObject_SetMotionType(Stream* stream, uint32_t kind);
 
-uint32_t lambda_1de7ca08_operator_call(Record* record, Stream* stream)
+uint32_t BipedAnim_lambda_1de7ca08_operator_call(Record* record, Stream* stream)
 {
     stream->WritePointer(record->pointer);
     stream->WriteUInt(record->value);
     bhkNPCollisionObject_SetMotionType(stream, 2);
     return 0;
 }
-}   // namespace ns_lambda_1de7ca08_operator_call
+}   // namespace ns_BipedAnim_lambda_1de7ca08_operator_call
 
 // @f4 0x1401c5760
-namespace ns_lambda_a63eeb20_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_BipedAnim_lambda_a63eeb20_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_a63eeb20_operator_call(const uint32_t& key, void* const& item)
+bool BipedAnim_lambda_a63eeb20_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_a63eeb20_operator_call
+}   // namespace ns_BipedAnim_lambda_a63eeb20_operator_call
 
 // @f4 0x1401c57e0
-namespace ns_lambda_9ebca2b1_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BipedAnim_lambda_9ebca2b1_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_9ebca2b1_operator_call(const uint32_t& key, void* const& item)
+bool BipedAnim_lambda_9ebca2b1_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_9ebca2b1_operator_call
+}   // namespace ns_BipedAnim_lambda_9ebca2b1_operator_call
 
 // @f4 0x1401c5830
-namespace ns_lambda_7e5edb20_helper_func_cdecl {
+namespace ns_BipedAnim_lambda_7e5edb20_helper_func_cdecl {
 // Same code as 0x141a02b80 (matched). Original name unknown.
 
-bool lambda_7e5edb20_helper_func_cdecl()
+bool BipedAnim_lambda_7e5edb20_helper_func_cdecl()
 {
     return false;
 }
-}   // namespace ns_lambda_7e5edb20_helper_func_cdecl
+}   // namespace ns_BipedAnim_lambda_7e5edb20_helper_func_cdecl
 
 // @f4 0x1401c5840
-namespace ns_lambda_7e5edb20_operator_bool_cdecl_BSResource_RHandleType {
+namespace ns_BipedAnim_lambda_7e5edb20_operator_bool_cdecl_BSResource_RHandleType {
 // src: reasoned name
 
-extern unsigned char lambda_7e5edb20_helper_func_cdecl_address[];
+extern unsigned char BipedAnim_lambda_7e5edb20_helper_func_cdecl_address[];
 
-void* lambda_7e5edb20_operator_bool_cdecl_BSResource_RHandleType()
+void* BipedAnim_lambda_7e5edb20_operator_bool_cdecl_BSResource_RHandleType()
 {
-    return lambda_7e5edb20_helper_func_cdecl_address;
+    return BipedAnim_lambda_7e5edb20_helper_func_cdecl_address;
 }
-}   // namespace ns_lambda_7e5edb20_operator_bool_cdecl_BSResource_RHandleType
+}   // namespace ns_BipedAnim_lambda_7e5edb20_operator_bool_cdecl_BSResource_RHandleType
 
 // @f4 0x1401c5850
-namespace ns_lambda_fe292b18_ctor {
+namespace ns_BipedAnim_lambda_fe292b18_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_fe292b18_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BipedAnim_lambda_fe292b18_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_fe292b18_ctor
+}   // namespace ns_BipedAnim_lambda_fe292b18_ctor
 
 // @f4 0x1401c5860
-namespace ns_lambda_fe292b18_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_27;
+namespace ns_BipedAnim_lambda_fe292b18_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 
-void BSResource_Streamer_RescheduleEntry_ModelLoader_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_fe292b18_operator_call(const uint32_t& key, void* const& item)
+bool BipedAnim_lambda_fe292b18_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_ModelLoader_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_27) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSTSmartPointer(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_TRI) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_fe292b18_operator_call
+}   // namespace ns_BipedAnim_lambda_fe292b18_operator_call
 
 // @f4 0x1401c58e0
-namespace ns_lambda_64070ba2_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_BipedAnim_lambda_64070ba2_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_64070ba2_operator_call(const uint32_t& key, void* const& item)
+bool BipedAnim_lambda_64070ba2_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_64070ba2_operator_call
+}   // namespace ns_BipedAnim_lambda_64070ba2_operator_call
 
 // @f4 0x1401c5970
-namespace ns_lambda_c223a6b8_operator_call {
+namespace ns_BipedAnim_lambda_c223a6b8_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3263,26 +3263,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c223a6b8_operator_call(void* context, ManagedObject* const& object)
+bool BipedAnim_lambda_c223a6b8_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_c223a6b8_operator_call
+}   // namespace ns_BipedAnim_lambda_c223a6b8_operator_call
 
 // @f4 0x1401c59c0
-namespace ns_lambda_c223a6b8_helper_func_cdecl {
+namespace ns_BipedAnim_lambda_c223a6b8_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3290,52 +3290,52 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c223a6b8_helper_func_cdecl(ManagedObject* const& object)
+bool BipedAnim_lambda_c223a6b8_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_c223a6b8_helper_func_cdecl
+}   // namespace ns_BipedAnim_lambda_c223a6b8_helper_func_cdecl
 
 // @f4 0x1401c5a60
-namespace ns_lambda_f7787319_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BipedAnim_lambda_f7787319_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_f7787319_operator_call(void*, void* entry)
+bool BipedAnim_lambda_f7787319_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_f7787319_operator_call
+}   // namespace ns_BipedAnim_lambda_f7787319_operator_call
 
 // @f4 0x1401c5a80
-namespace ns_lambda_f7787319_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BipedAnim_lambda_f7787319_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_f7787319_helper_func_cdecl(void* const& item)
+bool BipedAnim_lambda_f7787319_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_f7787319_helper_func_cdecl
+}   // namespace ns_BipedAnim_lambda_f7787319_helper_func_cdecl
 
 // @f4 0x1401c5ad0
-namespace ns_lambda_0e1d8e7b_operator_call {
+namespace ns_BipedAnim_lambda_0e1d8e7b_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3343,26 +3343,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_27;
+extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 
-void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader_3(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0e1d8e7b_operator_call(void* context, ManagedObject* const& object)
+bool BipedAnim_lambda_0e1d8e7b_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_27);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_TRI);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_ModelLoader_3(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_0e1d8e7b_operator_call
+}   // namespace ns_BipedAnim_lambda_0e1d8e7b_operator_call
 
 // @f4 0x1401c5b20
-namespace ns_lambda_0e1d8e7b_helper_func_cdecl {
+namespace ns_BipedAnim_lambda_0e1d8e7b_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3370,26 +3370,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_27;
+extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 
-void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader_3(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0e1d8e7b_helper_func_cdecl(ManagedObject* const& object)
+bool BipedAnim_lambda_0e1d8e7b_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_27);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_TRI);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_ModelLoader_3(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_0e1d8e7b_helper_func_cdecl
+}   // namespace ns_BipedAnim_lambda_0e1d8e7b_helper_func_cdecl
 
 // @f4 0x1401c5ba0
-namespace ns_lambda_39cb396c_operator_call {
+namespace ns_BipedAnim_lambda_39cb396c_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3397,26 +3397,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_39cb396c_operator_call(void* context, ManagedObject* const& object)
+bool BipedAnim_lambda_39cb396c_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_39cb396c_operator_call
+}   // namespace ns_BipedAnim_lambda_39cb396c_operator_call
 
 // @f4 0x1401c5bf0
-namespace ns_lambda_39cb396c_helper_func_cdecl {
+namespace ns_BipedAnim_lambda_39cb396c_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3424,26 +3424,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_39cb396c_helper_func_cdecl(ManagedObject* const& object)
+bool BipedAnim_lambda_39cb396c_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_39cb396c_helper_func_cdecl
+}   // namespace ns_BipedAnim_lambda_39cb396c_helper_func_cdecl
 
 // @f4 0x1401c5cb0
-namespace ns_lambda_660359dd_operator_call {
+namespace ns_BipedAnim_lambda_660359dd_operator_call {
 class TESForm;
 class FormEntryArray;
 
@@ -3468,22 +3468,22 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry
     }
     return 1;
 }
-}   // namespace ns_lambda_660359dd_operator_call
+}   // namespace ns_BipedAnim_lambda_660359dd_operator_call
 
 // @f4 0x1401c5cf0
-namespace ns_lambda_90c6c741_operator_call {
+namespace ns_BipedAnim_lambda_90c6c741_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_90c6c741_operator_call(void* apArg1)
+int BipedAnim_lambda_90c6c741_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_90c6c741_operator_call
+}   // namespace ns_BipedAnim_lambda_90c6c741_operator_call
 
 // @f4 0x1401c5d30
-namespace ns_lambda_e8e6ca59_operator_call {
+namespace ns_BipedAnim_lambda_e8e6ca59_operator_call {
 // src: PC_PDB_2019 0x1401c5d30 (declaration types; members are read and written at byte offsets)
 
 struct Item {
@@ -3532,7 +3532,7 @@ struct Outer {
     Owner* owner;
 };
 
-int lambda_e8e6ca59_operator_call(Outer* a0, Item* a1, Stack* a2)
+int BipedAnim_lambda_e8e6ca59_operator_call(Outer* a0, Item* a1, Stack* a2)
 {
     if (!a2->b6) {
         if (!*a0->enabled || !a1->IsFlag7()) {
@@ -3542,10 +3542,10 @@ int lambda_e8e6ca59_operator_call(Outer* a0, Item* a1, Stack* a2)
     }
     return 1;
 }
-}   // namespace ns_lambda_e8e6ca59_operator_call
+}   // namespace ns_BipedAnim_lambda_e8e6ca59_operator_call
 
 // @f4 0x1401c5dc0
-namespace ns_lambda_2aef960e_operator_call {
+namespace ns_BipedAnim_lambda_2aef960e_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -3563,27 +3563,27 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_2aef960e_operator_call(TypeMatcher* matcher, Form** slot)
+int BipedAnim_lambda_2aef960e_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_2aef960e_operator_call
+}   // namespace ns_BipedAnim_lambda_2aef960e_operator_call
 
 // @f4 0x1401c5e10
-namespace ns_lambda_a72887d3_operator_call {
+namespace ns_BipedAnim_lambda_a72887d3_operator_call {
 void* BGSObjectInstanceExtra_GetModFromID(uint32_t value);
-int lambda_e8e6ca59_operator_call(void* object, void* found, uint32_t* source);
+int BipedAnim_lambda_e8e6ca59_operator_call(void* object, void* found, uint32_t* source);
 
-int lambda_a72887d3_operator_call(void** object, uint32_t* source)
+int BipedAnim_lambda_a72887d3_operator_call(void** object, uint32_t* source)
 {
     void* found = BGSObjectInstanceExtra_GetModFromID(*source);
     if (found != NULL)
-        return lambda_e8e6ca59_operator_call(*object, found, source);
+        return BipedAnim_lambda_e8e6ca59_operator_call(*object, found, source);
     return 1;
 }
-}   // namespace ns_lambda_a72887d3_operator_call
+}   // namespace ns_BipedAnim_lambda_a72887d3_operator_call
 
 // @f4 0x1401c5ee0
 namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_Add_NiAVObject {
@@ -3631,7 +3631,7 @@ uint32_t BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_Add_NiAVObject(Obje
 }   // namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_Add_NiAVObject
 
 // @f4 0x1401c5f50
-namespace ns_AllocateSufficient_BipedAnim {
+namespace ns_AllocateSufficient_BSConnectPoint {
 struct EightByteArrayStorage {
     uint64_t* data;
     uint32_t capacity;
@@ -3647,7 +3647,7 @@ extern "C" const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vfta
 extern "C" bool BSTArrayBase_SetAllocSize(uint32_t* size, HeapAllocatorView* allocator,
                               uint32_t capacity, uint32_t requested, uint32_t elementSize);
 
-extern "C" void AllocateSufficient_BipedAnim(EightByteArray* array, uint32_t additional)
+extern "C" void AllocateSufficient_BSConnectPoint(EightByteArray* array, uint32_t additional)
 {
     const uint32_t requested = array->size + additional;
     if (requested > array->capacity) {
@@ -3655,14 +3655,14 @@ extern "C" void AllocateSufficient_BipedAnim(EightByteArray* array, uint32_t add
         BSTArrayBase_SetAllocSize(&array->size, &allocator, array->capacity, requested, sizeof(uint64_t));
     }
 }
-}   // namespace ns_AllocateSufficient_BipedAnim
+}   // namespace ns_AllocateSufficient_BSConnectPoint
 
 // @f4 0x1401c5fb0
 namespace ns_BipedAnim_CollectBipedAnimationProjects_6 {
-extern "C" void BSFixedString_ctor_void(void* self);
+extern "C" void BSFixedString_ctor(void* self);
 extern "C" bool BipedAnim_RetrieveProjectForBipedSlot(void* self, uint32_t index, void* out);
 extern "C" void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve(void* self);
-extern "C" void BSFixedString_ctor_BSFixedString(void* self, const void* other);
+extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 extern "C" void BSFixedString_dtor(void* self);
 
 struct BSFixedString {
@@ -3674,13 +3674,13 @@ extern "C" bool BipedAnim_CollectBipedAnimationProjects_6(void* self, void* arg)
     BSFixedString str;
     bool found = false;
     uint32_t i;
-    BSFixedString_ctor_void(&str);
+    BSFixedString_ctor(&str);
     i = 0;
     do {
         if (BipedAnim_RetrieveProjectForBipedSlot(self, i, &str)) {
             void* p = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve(arg);
             if (p != nullptr) {
-                BSFixedString_ctor_BSFixedString(p, &str);
+                BSFixedString_ctor_2(p, &str);
             }
             found = true;
         }
@@ -3692,8 +3692,8 @@ extern "C" bool BipedAnim_CollectBipedAnimationProjects_6(void* self, void* arg)
 }   // namespace ns_BipedAnim_CollectBipedAnimationProjects_6
 
 // @f4 0x1401c6080
-namespace ns_BSTArray_ConstructItems_u_int_u_int_BGSObjectInstance {
-void BGSObjectInstance_ctor_BGSObjectInstance(void* item, void* context);
+namespace ns_BSTArray_ConstructItems_BGSObjectInstance {
+void BGSObjectInstance_ctor(void* item, void* context);
 
 struct Slot
 {
@@ -3706,20 +3706,20 @@ struct SlotArray
     Slot* slots;
 };
 
-void BSTArray_ConstructItems_u_int_u_int_BGSObjectInstance(SlotArray* array, uint32_t index, uint32_t count, void* context)
+void BSTArray_ConstructItems_BGSObjectInstance(SlotArray* array, uint32_t index, uint32_t count, void* context)
 {
     Slot* slot = &array->slots[index];
     for (uint32_t i = 0; i < count; ++i)
     {
         if (slot != 0)
-            BGSObjectInstance_ctor_BGSObjectInstance(slot, context);
+            BGSObjectInstance_ctor(slot, context);
         ++slot;
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_BGSObjectInstance
+}   // namespace ns_BSTArray_ConstructItems_BGSObjectInstance
 
 // @f4 0x1401c6100
-namespace ns_Find_BipedAnim {
+namespace ns_Find_BGSObjectInstance_ArrayEqualFunctor {
 struct Entry
 {
     uint64_t first;
@@ -3739,7 +3739,7 @@ struct SearchValue
     uint64_t second;
 };
 
-int Find_BipedAnim(Container* object, SearchValue* target, uint32_t startIndex)
+int Find_BGSObjectInstance_ArrayEqualFunctor(Container* object, SearchValue* target, uint32_t startIndex)
 {
     uint32_t count = object->count;
     int result = -1;
@@ -3753,7 +3753,7 @@ int Find_BipedAnim(Container* object, SearchValue* target, uint32_t startIndex)
     }
     return result;
 }
-}   // namespace ns_Find_BipedAnim
+}   // namespace ns_Find_BGSObjectInstance_ArrayEqualFunctor
 
 // @f4 0x1401c6150
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_626d7614 {
@@ -3765,14 +3765,14 @@ struct ElementList {
     void** end() const { return base.size == 0 ? 0 : static_cast<void**>(allocator.data) + base.size; }
 };
 
-int lambda_626d7614_operator_call(void* context, void** element);
+int BipedAnim_lambda_626d7614_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
 int BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_626d7614(ElementList* list, void* context)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = lambda_626d7614_operator_call(context, &element);
+        result = BipedAnim_lambda_626d7614_operator_call(context, &element);
         if (result != 1)
             break;
     }
@@ -3790,14 +3790,14 @@ struct ElementList {
     void** end() const { return base.size == 0 ? 0 : static_cast<void**>(allocator.data) + base.size; }
 };
 
-int lambda_85d514ab_operator_call(void* context, void** element);
+int BipedAnim_lambda_85d514ab_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
 int BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_85d514ab(ElementList* list, void* context)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = lambda_85d514ab_operator_call(context, &element);
+        result = BipedAnim_lambda_85d514ab_operator_call(context, &element);
         if (result != 1)
             break;
     }
@@ -3815,14 +3815,14 @@ struct ElementList {
     void** end() const { return base.size == 0 ? 0 : static_cast<void**>(allocator.data) + base.size; }
 };
 
-int lambda_91cfe80c_operator_call(void* context, void** element);
+int BipedAnim_lambda_91cfe80c_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
 int BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_91cfe80c(ElementList* list, void* context)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = lambda_91cfe80c_operator_call(context, &element);
+        result = BipedAnim_lambda_91cfe80c_operator_call(context, &element);
         if (result != 1)
             break;
     }
@@ -4448,7 +4448,7 @@ struct ModIndexData
 
 struct ModIndexFunctor;
 
-class BGSObjectInstanceExtra_1401c6590
+class LocalBGSObjectInstanceExtra
 {
 public:
     char m_pad00[0x18];
@@ -4521,7 +4521,7 @@ struct ModIndexFunctor
 };
 
 // src: public PC_PDB_2019 0x1401c6590 BGSObjectInstanceExtra::ForEachModIndexData
-void BGSObjectInstanceExtra_1401c6590::BGSObjectInstanceExtra_ForEachModIndexData_lambda_a72887d3(ModIndexFunctor& arFunctor) const
+void LocalBGSObjectInstanceExtra::BGSObjectInstanceExtra_ForEachModIndexData_lambda_a72887d3(ModIndexFunctor& arFunctor) const
 {
     if (pData)
     {
@@ -4536,7 +4536,7 @@ void BGSObjectInstanceExtra_1401c6590::BGSObjectInstanceExtra_ForEachModIndexDat
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_a72887d3
 
 // @f4 0x1401c6870
-namespace ns_IsInArray_BipedAnim {
+namespace ns_IsInArray_BGSObjectInstance_ArrayEqualFunctor {
 // An entry of the local form ID table: two 64-bit words compared as a unit.
 struct ScopeEntry {
     uint64_t low;
@@ -4552,7 +4552,7 @@ struct ScopeTable {
 };
 
 // Returns true when no entry of the table matches the given 16-byte key.
-bool IsInArray_BipedAnim(ScopeTable* table, const ScopeEntry* key) {
+bool IsInArray_BGSObjectInstance_ArrayEqualFunctor(ScopeTable* table, const ScopeEntry* key) {
     uint32_t index = 0;
     uint32_t found = 0xFFFFFFFF;
     for (; index < table->size && found == 0xFFFFFFFF; ++index) {
@@ -4563,7 +4563,7 @@ bool IsInArray_BipedAnim(ScopeTable* table, const ScopeEntry* key) {
     }
     return found != 0xFFFFFFFF;
 }
-}   // namespace ns_IsInArray_BipedAnim
+}   // namespace ns_IsInArray_BGSObjectInstance_ArrayEqualFunctor
 
 // @f4 0x1401c68d0
 namespace ns_IsInArray_BGSObjectInstance_BSTArrayHeapAllocator_BGSObjectInstance {
@@ -4689,7 +4689,7 @@ struct TraversalNode {
 
 struct TraversalVisitor;
 
-int lambda_b5488091_operator_call(TraversalVisitor* visitor, TraversalNode* node);
+int BipedAnim_lambda_b5488091_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_lambda_b5488091(TraversalNode* node, TraversalVisitor* visitor)
@@ -4697,7 +4697,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_b5488091(TraversalNode* node, Tra
     unsigned int index = 0;
     int result = 0;
     if (node) {
-        result = lambda_b5488091_operator_call(visitor, node);
+        result = BipedAnim_lambda_b5488091_operator_call(visitor, node);
         if (result == 2) {
             result = 0;
         } else {
@@ -4790,7 +4790,7 @@ struct TraversalNode {
 
 struct TraversalVisitor;
 
-int lambda_bb9b499b_operator_call(TraversalVisitor* visitor, TraversalNode* node);
+int BipedAnim_lambda_bb9b499b_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_lambda_bb9b499b(TraversalNode* node, TraversalVisitor* visitor)
@@ -4798,7 +4798,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_bb9b499b(TraversalNode* node, Tra
     unsigned int index = 0;
     int result = 0;
     if (node) {
-        result = lambda_bb9b499b_operator_call(visitor, node);
+        result = BipedAnim_lambda_bb9b499b_operator_call(visitor, node);
         if (result == 2) {
             result = 0;
         } else {
@@ -4894,7 +4894,7 @@ BSVisitControl BSVisit_TraverseScenegraphAVObjects_lambda_bf3ef7aa(Object2* apAV
 
 // @f4 0x1401c6d20
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_08be9c43 {
-extern "C" void TESNPC_ScaleSkinBones_TESNPC_2(void* p, void* arg, uint32_t a, uint32_t b);
+extern "C" void TESNPC_ScaleSkinBones_BSSkin(void* p, void* arg, uint32_t a, uint32_t b);
 
 struct NiNode;
 struct BSGeom {
@@ -4923,7 +4923,7 @@ struct Functor {
     void* arg;
     uint32_t operator()(BSGeom* g) const {
         if (g->p140) {
-            TESNPC_ScaleSkinBones_TESNPC_2(g->p140, arg, 0, 0);
+            TESNPC_ScaleSkinBones_BSSkin(g->p140, arg, 0, 0);
         }
         return 0;
     }
@@ -4979,7 +4979,7 @@ struct Node {
 };
 
 // Visits one leaf; 1 stops the walk.
-int lambda_79cae000_operator_call(void* visitor, Leaf* leaf);
+int BipedAnim_lambda_79cae000_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_79cae000(Object* object, void* visitor)
@@ -4987,7 +4987,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_79cae000(Object* object, void* v
     int result = 0;
     if (object) {
         if (Leaf* leaf = object->AsLeaf()) {
-            result = lambda_79cae000_operator_call(visitor, leaf);
+            result = BipedAnim_lambda_79cae000_operator_call(visitor, leaf);
         } else if (Node* node = object->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
@@ -5005,7 +5005,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_79cae000(Object* object, void* v
 // @f4 0x1401c6ea0
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_46f8217d {
 extern "C" void* StripFaceBonesName(void* outStr, void* namePtr);
-extern "C" void NiObjectNET_SetName_NiObjectNET_2(void* g, void* str);
+extern "C" void NiObjectNET_SetName_2(void* g, void* str);
 extern "C" void BSFixedString_dtor(void* str);
 
 struct NiNode;
@@ -5038,7 +5038,7 @@ struct Functor {
         if (g->p140) {
             uint64_t tmp;
             void* s = StripFaceBonesName(&tmp, &g->name);
-            NiObjectNET_SetName_NiObjectNET_2(g, s);
+            NiObjectNET_SetName_2(g, s);
             BSFixedString_dtor(&tmp);
         }
         return 0;
@@ -5143,7 +5143,7 @@ struct Node {
     uint16_t count;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_48;
+extern void* BSTSingletonSDMBase_pinstanceS_BGSDecalManager;
 
 void BGSDecalManager_RemoveAllDecalsFrom3D(void* manager, Leaf* leaf);
 
@@ -5152,7 +5152,7 @@ int BSVisit_TraverseScenegraphGeometries_RemoveDecalsFunctor(Object* object, voi
     int result = 0;
     if (object) {
         if (Leaf* leaf = object->unk40()) {
-            BGSDecalManager_RemoveAllDecalsFrom3D(BSTSingletonSDMBase_pinstanceS_48, leaf);
+            BGSDecalManager_RemoveAllDecalsFrom3D(BSTSingletonSDMBase_pinstanceS_BGSDecalManager, leaf);
         } else if (Node* node = object->unk20()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
@@ -5189,7 +5189,7 @@ struct Node {
     unsigned short itemCount;
 };
 
-int lambda_1de7ca08_operator_call(Context* context, Node* node);
+int BipedAnim_lambda_1de7ca08_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
 int BSVisit_TraverseScenegraphNPCollision_lambda_1de7ca08(Node* node, Context* context)
@@ -5199,7 +5199,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_1de7ca08(Node* node, Context* c
     if (node) {
         Node* child = node->child;
         if (child && child->vtable->queryChild(child)) {
-            result = lambda_1de7ca08_operator_call(context, child);
+            result = BipedAnim_lambda_1de7ca08_operator_call(context, child);
         }
         if (result == 2) {
             result = 0;
@@ -5219,15 +5219,15 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_1de7ca08(Node* node, Context* c
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_1de7ca08
 
 // @f4 0x1401c7230
-namespace ns_BGSObjectInstanceT_TESObjectARMO_ctor_TESObjectARMO_TBO_InstanceData {
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis);
+namespace ns_BGSObjectInstanceT_TESObjectARMO_ctor_TBO_InstanceData {
+void BGSObjectInstance_ctor_TESForm(void* apThis);
 
-void* BGSObjectInstanceT_TESObjectARMO_ctor_TESObjectARMO_TBO_InstanceData(void* apThis)
+void* BGSObjectInstanceT_TESObjectARMO_ctor_TBO_InstanceData(void* apThis)
 {
-	BGSObjectInstance_ctor_TESForm_TBO_InstanceData(apThis);
+	BGSObjectInstance_ctor_TESForm(apThis);
 	return apThis;
 }
-}   // namespace ns_BGSObjectInstanceT_TESObjectARMO_ctor_TESObjectARMO_TBO_InstanceData
+}   // namespace ns_BGSObjectInstanceT_TESObjectARMO_ctor_TBO_InstanceData
 
 // @f4 0x1401c7250
 namespace ns_BGSObjectInstanceT_TESObjectWEAP_ctor_BGSObjectInstance {
@@ -5239,11 +5239,11 @@ struct Arg1
 	unsigned __int64 u8;
 };
 
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(unsigned __int64, unsigned __int64, unsigned __int64);
+void BGSObjectInstance_ctor_TESForm(unsigned __int64, unsigned __int64, unsigned __int64);
 
 unsigned __int64 BGSObjectInstanceT_TESObjectWEAP_ctor_BGSObjectInstance(unsigned __int64 auiArg0, Arg1* apArg1)
 {
-	BGSObjectInstance_ctor_TESForm_TBO_InstanceData(auiArg0, apArg1->u0, apArg1->u8);
+	BGSObjectInstance_ctor_TESForm(auiArg0, apArg1->u0, apArg1->u8);
 	return auiArg0;
 }
 }   // namespace ns_BGSObjectInstanceT_TESObjectWEAP_ctor_BGSObjectInstance
@@ -5327,7 +5327,7 @@ ArrayStorage<BSScrapArrayAllocator>* BSTArray_NiPointer_NiAVObject_BSScrapArrayA
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
 // @f4 0x1401c7580
-namespace ns_OwnedController_ctor_TESObjectREFR_BGSArtObject_TESObjectREFR_NiAVObject {
+namespace ns_OwnedController_ctor_BGSArtObject {
 class TESForm;
 class TESObjectREFR;
 class BGSArtObject;
@@ -5391,7 +5391,7 @@ OwnedController::OwnedController(TESObjectREFR* apTarget, BGSArtObject* apArt, T
     OwnedController_SetTargetReference(this, apTarget);
     OwnedController_UpdateAttachRootOverride(this);
 }
-}   // namespace ns_OwnedController_ctor_TESObjectREFR_BGSArtObject_TESObjectREFR_NiAVObject
+}   // namespace ns_OwnedController_ctor_BGSArtObject
 
 // @f4 0x1401c7680
 namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_dtor {
@@ -5460,13 +5460,13 @@ void NiPointerNiAVObjectArray::BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocat
 // @f4 0x1401c7780
 namespace ns_BSCloningProcess_dtor {
 extern "C" {
-    void BSTScatterTableBase_dtor_BGSGrassManager_2(void* param);
-    void BSTScatterTableBase_dtor_BGSGrassManager(void* param);
+    void BSTScatterTableBase_dtor_NiObject_bool_256(void* param);
+    void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(void* param);
 }
 
 void BSCloningProcess_dtor(void* param) {
-    BSTScatterTableBase_dtor_BGSGrassManager_2((uint8_t*)param + 0x38);
-    BSTScatterTableBase_dtor_BGSGrassManager((uint8_t*)param + 8);
+    BSTScatterTableBase_dtor_NiObject_bool_256((uint8_t*)param + 0x38);
+    BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256((uint8_t*)param + 8);
 }
 }   // namespace ns_BSCloningProcess_dtor
 
@@ -5536,13 +5536,13 @@ namespace BSResource {
     };
 }
 
-extern "C" ModelDB* BSTSingletonSDMBase_pinstanceS_4;
+extern "C" ModelDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 template <class T, class DB>
 BSResource::RHandleType<T, DB>::~RHandleType() {
     T* pEntry = this->pEntry;
     if (pEntry) {
-        DB* pDB = BSTSingletonSDMBase_pinstanceS_4;
+        DB* pDB = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource::EntryDBBaseUtil::ReleaseEntryAction((BSResource::EntryBase*)pEntry))
             pDB->ReleaseQueue.Push(pEntry);
     }
@@ -5593,7 +5593,7 @@ void OwnedController_dtor(Object* apThis)
 }   // namespace ns_OwnedController_dtor
 
 // @f4 0x1401c7840
-namespace ns_BSTSmartPointer_operator_assign_BipedAnim_2 {
+namespace ns_BSTSmartPointer_operator_assign_BipedAnim {
 struct RefObject
 {
     virtual void unknown000(uint32_t decrement) = 0;
@@ -5606,7 +5606,7 @@ struct RefPointerSlot
     RefObject* pointer;
 };
 
-RefPointerSlot* BSTSmartPointer_operator_assign_BipedAnim_2(RefPointerSlot* target, RefPointerSlot* source)
+RefPointerSlot* BSTSmartPointer_operator_assign_BipedAnim(RefPointerSlot* target, RefPointerSlot* source)
 {
     RefObject* newPointer = source->pointer;
     RefObject* oldPointer = target->pointer;
@@ -5623,10 +5623,10 @@ RefPointerSlot* BSTSmartPointer_operator_assign_BipedAnim_2(RefPointerSlot* targ
     }
     return target;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BipedAnim_2
+}   // namespace ns_BSTSmartPointer_operator_assign_BipedAnim
 
 // @f4 0x1401c7880
-namespace ns_BSTSmartPointer_operator_assign_WeaponAnimationGraphManagerHolder {
+namespace ns_BSTSmartPointer_operator_assign_BipedAnim_2 {
 // A reference-counted object with a virtual destructor; the count lives at +0x10.  src: modding community (BSIntrusiveRefCounted)
 struct RefObject {
     virtual ~RefObject();
@@ -5638,11 +5638,11 @@ struct RefObject {
 struct RefPtr {
     RefObject* object;
 
-    RefPtr* BSTSmartPointer_operator_assign_WeaponAnimationGraphManagerHolder(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_BipedAnim_2(RefObject* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_WeaponAnimationGraphManagerHolder(RefObject* other)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_BipedAnim_2(RefObject* other)
 {
     RefObject* old = object;
     if (other != old) {
@@ -5654,10 +5654,10 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_WeaponAnimationGraphManagerHolde
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_WeaponAnimationGraphManagerHolder
+}   // namespace ns_BSTSmartPointer_operator_assign_BipedAnim_2
 
 // @f4 0x1401c78c0
-namespace ns_NiPointer_ModelReferenceEffect_operator_assign_NiPointer_ModelReferenceEffect {
+namespace ns_NiPointer_ModelReferenceEffect_operator_assign_BipedAnim {
 class OwnedRef {
 public:
     virtual ~OwnedRef();
@@ -5666,7 +5666,7 @@ public:
 };
 
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_ModelReferenceEffect_operator_assign_NiPointer_ModelReferenceEffect(OwnedRef** destination, OwnedRef* const* source) {
+OwnedRef** NiPointer_ModelReferenceEffect_operator_assign_BipedAnim(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
     auto previous = *destination;
     if (previous != next) {
@@ -5680,10 +5680,10 @@ OwnedRef** NiPointer_ModelReferenceEffect_operator_assign_NiPointer_ModelReferen
     }
     return destination;
 }
-}   // namespace ns_NiPointer_ModelReferenceEffect_operator_assign_NiPointer_ModelReferenceEffect
+}   // namespace ns_NiPointer_ModelReferenceEffect_operator_assign_BipedAnim
 
 // @f4 0x1401c7900
-namespace ns_NiPointer_ModelReferenceEffect_operator_assign_ModelReferenceEffect {
+namespace ns_NiPointer_ModelReferenceEffect_operator_assign_BipedAnim_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -5699,7 +5699,7 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_ModelReferenceEffect_operator_assign_ModelReferenceEffect(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_ModelReferenceEffect_operator_assign_BipedAnim_2(RefCell42a* self, RefCounted42a* next)
 {
     RefCounted42a* prev = self->held;
 
@@ -5717,10 +5717,10 @@ RefCell42a* NiPointer_ModelReferenceEffect_operator_assign_ModelReferenceEffect(
 
     return self;
 }
-}   // namespace ns_NiPointer_ModelReferenceEffect_operator_assign_ModelReferenceEffect
+}   // namespace ns_NiPointer_ModelReferenceEffect_operator_assign_BipedAnim_2
 
 // @f4 0x1401c7940
-namespace ns_NiPointer_NiNode_operator_assign_NiPointer_NiNode {
+namespace ns_NiPointer_NiNode_operator_assign_BipedAnim {
 class OwnedRef {
 public:
     virtual ~OwnedRef();
@@ -5729,7 +5729,7 @@ public:
 };
 
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiNode_operator_assign_NiPointer_NiNode(OwnedRef** destination, OwnedRef* const* source) {
+OwnedRef** NiPointer_NiNode_operator_assign_BipedAnim(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
     auto previous = *destination;
     if (previous != next) {
@@ -5743,10 +5743,10 @@ OwnedRef** NiPointer_NiNode_operator_assign_NiPointer_NiNode(OwnedRef** destinat
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiNode_operator_assign_NiPointer_NiNode
+}   // namespace ns_NiPointer_NiNode_operator_assign_BipedAnim
 
 // @f4 0x1401c7980
-namespace ns_NiPointer_NiObject_operator_assign_NiObject {
+namespace ns_NiPointer_NiObject_operator_assign_BipedAnim {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -5762,7 +5762,7 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiObject_operator_assign_NiObject(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiObject_operator_assign_BipedAnim(RefCell42a* self, RefCounted42a* next)
 {
     RefCounted42a* prev = self->held;
 
@@ -5780,10 +5780,10 @@ RefCell42a* NiPointer_NiObject_operator_assign_NiObject(RefCell42a* self, RefCou
 
     return self;
 }
-}   // namespace ns_NiPointer_NiObject_operator_assign_NiObject
+}   // namespace ns_NiPointer_NiObject_operator_assign_BipedAnim
 
 // @f4 0x1401c79c0
-namespace ns_NiPointer_NiTexture_operator_assign_NiPointer_NiTexture {
+namespace ns_NiPointer_NiTexture_operator_assign_BipedAnim {
 class OwnedRef {
 public:
     virtual ~OwnedRef();
@@ -5792,7 +5792,7 @@ public:
 };
 
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiTexture_operator_assign_NiPointer_NiTexture(OwnedRef** destination, OwnedRef* const* source) {
+OwnedRef** NiPointer_NiTexture_operator_assign_BipedAnim(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
     auto previous = *destination;
     if (previous != next) {
@@ -5806,7 +5806,7 @@ OwnedRef** NiPointer_NiTexture_operator_assign_NiPointer_NiTexture(OwnedRef** de
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiTexture_operator_assign_NiPointer_NiTexture
+}   // namespace ns_NiPointer_NiTexture_operator_assign_BipedAnim
 
 // @f4 0x1401c7bc0
 namespace ns_BuildObjectArrayFunctor_operator_call {
@@ -5856,12 +5856,12 @@ char BuildObjectArrayFunctor_operator_call(BuildObjectArrayFunctor* self, const 
 
 // @f4 0x1401c7e30
 namespace ns_RemoveDecalsFunctor_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_48;
+extern void* BSTSingletonSDMBase_pinstanceS_BGSDecalManager;
 void BGSDecalManager_RemoveAllDecalsFrom3D(void*);
 
 int RemoveDecalsFunctor_operator_call()
 {
-    BGSDecalManager_RemoveAllDecalsFrom3D(BSTSingletonSDMBase_pinstanceS_48);
+    BGSDecalManager_RemoveAllDecalsFrom3D(BSTSingletonSDMBase_pinstanceS_BGSDecalManager);
     return 0;
 }
 }   // namespace ns_RemoveDecalsFunctor_operator_call
@@ -5900,7 +5900,7 @@ extern "C" void Unculler_operator_call(List* self, Node* node)
 namespace ns_BSModelDB_HandleListHead_HandleList_scalar_deleting_dtor {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_4;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 struct HandleBucket
 {
@@ -5916,32 +5916,32 @@ struct HandleRegistry
     unsigned uiStep;
 };
 
-struct HandleList_1401c7e90
+struct LocalHandleList
 {
     void* hHandle;
-    HandleList_1401c7e90* pNext;
+    LocalHandleList* pNext;
 };
 
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void* entry);
-void BSResource_EntryQueue_Push_BGSDeferredPathHelper(HandleBucket* bucket, void* entry);
+void BSResource_EntryQueue_Push_NiNode(HandleBucket* bucket, void* entry);
 void MemoryManager_UpdateInitState(void* cbuffer, unsigned* fence);
 void MemoryManager_Deallocate(void* cbuffer, void* object, bool freeMemory);
 
 // BSModelDB::HandleListHead::HandleList::`scalar deleting destructor'  // src: PC_PDB_2019 0x1401c7e90
-void* BSModelDB_HandleListHead_HandleList_scalar_deleting_dtor(HandleList_1401c7e90* object, unsigned int flags)
+void* BSModelDB_HandleListHead_HandleList_scalar_deleting_dtor(LocalHandleList* object, unsigned int flags)
 {
     void* entry = object->hHandle;
     if (entry != nullptr)
     {
         HandleRegistry* registry =
-            (HandleRegistry*)BSTSingletonSDMBase_pinstanceS_4;
+            (HandleRegistry*)BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry))
         {
             unsigned current = registry->uiStep;
             const unsigned* pCurrent = &current;
             const unsigned& queueStep = *pCurrent + 0x1ff;
             unsigned index = queueStep & 0x1ff;
-            BSResource_EntryQueue_Push_BGSDeferredPathHelper(&registry->buckets[index], entry);
+            BSResource_EntryQueue_Push_NiNode(&registry->buckets[index], entry);
         }
     }
     if (flags & 1)
@@ -6010,7 +6010,7 @@ void* ReferenceEffectController_scalar_deleting_dtor(void* object, uint32_t flag
 }   // namespace ns_ReferenceEffectController_scalar_deleting_dtor
 
 // @f4 0x1401c8070
-namespace ns_BSTArray_Add_BipedAnim {
+namespace ns_BSTArray_Add_BSTSmartPointer_BipedAnim {
 // The reference count that BSTSmartPointerIntrusiveRefCount uses.  src: modding community (Buffout 4 PDB)
 class BSIntrusiveRefCounted {
 public:
@@ -6062,31 +6062,31 @@ uint32_t BSConnectPoint_ParentPtrArray::Add(const BSConnectPoint_ParentPtr& item
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BipedAnim
+}   // namespace ns_BSTArray_Add_BSTSmartPointer_BipedAnim
 
 // @f4 0x1401c8160
 namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Add {
 extern "C" void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve(void* self);
-extern "C" void BSFixedString_ctor_BSFixedString(void* self, const void* other);
+extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 extern "C" uint32_t BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Add(void* self, const void* other)
 {
     void* result = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve(self);
     if (result != nullptr) {
-        BSFixedString_ctor_BSFixedString(result, other);
+        BSFixedString_ctor_2(result, other);
     }
     return *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x38) - 1;
 }
 }   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Add
 
 // @f4 0x1401c81a0
-#pragma push_macro("MemoryManager_1401c81a0")
+#pragma push_macro("LocalMemoryManager")
 namespace ns_BSModelDB_HandleListHead_Add {
 // addr: 0x1401c81a0
 // src: Fallout BSModelDB::HandleListHead::Add (PC_PDB_2019 0x1401c81a0)
 
-#define MemoryManager_1401c81a0 MemoryManager
-class MemoryManager_1401c81a0
+#define LocalMemoryManager MemoryManager
+class LocalMemoryManager
 {
 protected:
     static void UpdateInitState(char* a, unsigned int* b);
@@ -6096,22 +6096,22 @@ public:
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager_1401c81a0 MemoryManager_Instance_cbuffer;
+extern LocalMemoryManager MemoryManager_Instance_cbuffer;
 
-inline void* MemoryManager_1401c81a0::Alloc(unsigned __int64 size)
+inline void* LocalMemoryManager::Alloc(unsigned __int64 size)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_1401c81a0::UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        LocalMemoryManager::UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
 }
 
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
 
-struct Handle_1401c81a0
+struct LocalHandle
 {
     void* pEntry;
-    Handle_1401c81a0(Handle_1401c81a0& aOther)
+    LocalHandle(LocalHandle& aOther)
     {
         void* pTemp = aOther.pEntry;
         aOther.pEntry = 0;
@@ -6121,21 +6121,21 @@ struct Handle_1401c81a0
 
 struct HandleList
 {
-    Handle_1401c81a0 Handle;
+    LocalHandle Handle;
     HandleList* pNext;
-    HandleList(Handle_1401c81a0& aHandle) : Handle(aHandle), pNext(0) {}
+    HandleList(LocalHandle& aHandle) : Handle(aHandle), pNext(0) {}
 };
 
-struct HandleListHead_1401c81a0
+struct LocalHandleListHead
 {
     HandleList* pHead;
-    void Add(Handle_1401c81a0& aHandle);
+    void Add(LocalHandle& aHandle);
 };
 
-void BSModelDB_HandleListHead_Add(HandleListHead_1401c81a0* self, Handle_1401c81a0& aHandle)
+void BSModelDB_HandleListHead_Add(LocalHandleListHead* self, LocalHandle& aHandle)
 {
     HandleList* pHead = self->pHead;
-    void* pMem = MemoryManager_1401c81a0::Alloc(sizeof(HandleList));
+    void* pMem = LocalMemoryManager::Alloc(sizeof(HandleList));
     HandleList* pNode = pMem ? new (pMem) HandleList(aHandle) : 0;
     if (pHead)
     {
@@ -6150,7 +6150,7 @@ void BSModelDB_HandleListHead_Add(HandleListHead_1401c81a0* self, Handle_1401c81
     }
 }
 }   // namespace ns_BSModelDB_HandleListHead_Add
-#pragma pop_macro("MemoryManager_1401c81a0")
+#pragma pop_macro("LocalMemoryManager")
 
 // @f4 0x1401c8250
 namespace ns_BSConnectPoint_Parents_Add {
@@ -6260,7 +6260,7 @@ Node* BSModelDB_HandleListHead_HandleList_AddTo(Node* where, ItemPtr& source)
 }   // namespace ns_BSModelDB_HandleListHead_HandleList_AddTo
 
 // @f4 0x1401c83d0
-namespace ns_BSTArray_AddUninitialized_BipedAnim {
+namespace ns_BSTArray_AddUninitialized_BSConnectPoint {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -6271,13 +6271,13 @@ struct BhkNPCollisionObjectPtrArray {
 };
 
 // Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_BipedAnim(BhkNPCollisionObjectPtrArray* array)
+uint32_t BSTArray_AddUninitialized_BSConnectPoint(BhkNPCollisionObjectPtrArray* array)
 {
     uint32_t currentCapacity = array->heap.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_BipedAnim
+}   // namespace ns_BSTArray_AddUninitialized_BSConnectPoint
 
 // @f4 0x1401c8410
 namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_AddUninitialized {
@@ -6390,7 +6390,7 @@ struct ModelEntryQueue
     void* pLock;   // 0x10
 };
 
-void BSResource_EntryQueue_Push_BGSDeferredPathHelper(ModelEntryQueue* apQueue, BSResource::EntryBase* apEntry);   // BSResource::EntryQueue<...>::Push
+void BSResource_EntryQueue_Push_NiNode(ModelEntryQueue* apQueue, BSResource::EntryBase* apEntry);   // BSResource::EntryQueue<...>::Push
 
 // The database's ring of release queues and the index of the one in use.
 struct ModelEntryQueueRing
@@ -6404,7 +6404,7 @@ struct ModelEntryQueueRing
         // keeps the add and the wrap as two separate steps.
         unsigned int uiIndex = uiCurrentQueue + (QUEUE_COUNT - 1);
         __assume(uiIndex < 2 * QUEUE_COUNT);
-        BSResource_EntryQueue_Push_BGSDeferredPathHelper(&aQueues[uiIndex % QUEUE_COUNT], apEntry);
+        BSResource_EntryQueue_Push_NiNode(&aQueues[uiIndex % QUEUE_COUNT], apEntry);
     }
 
     ModelEntryQueue aQueues[QUEUE_COUNT];   // 0x0000
@@ -6418,7 +6418,7 @@ struct ModelEntryDB
     ModelEntryQueueRing kReleaseQueues;     // 0x88700
 };
 
-extern ModelEntryDB* BSTSingletonSDMBase_pinstanceS_4;   // BSResource::EntryDB<BSModelDB::DBTraits> instance pointer
+extern ModelEntryDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;   // BSResource::EntryDB<BSModelDB::DBTraits> instance pointer
 
 // BSResource::RHandleType<Entry<NiPointer<NiNode>>, EntryDB<BSModelDB::DBTraits>>:
 // a counted reference to a model database entry.
@@ -6433,7 +6433,7 @@ public:
 
     static void Release(BSResource::EntryBase* apEntry)
     {
-        ModelEntryDB* pDB = BSTSingletonSDMBase_pinstanceS_4;
+        ModelEntryDB* pDB = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(apEntry))
             pDB->kReleaseQueues.PushReleased(apEntry);
     }
@@ -6472,7 +6472,7 @@ void BSModelDB::HandleListHead::Clear()
 }   // namespace ns_BSModelDB_HandleListHead_Clear
 
 // @f4 0x1401c8680
-namespace ns_NiTArray_Compact_BipedAnim {
+namespace ns_NiTArray_Compact_NiTNewInterface {
 // Source: disassembly of 0x1401c8680 + PDB layouts (NiTArray<NiPointer<NiAVObject>,...>, NiPointer<NiAVObject>) + NiRefObject.h
 
 // src: PC_PDB_2019 NiAVObject (class name; only used through pointers here)
@@ -6585,7 +6585,7 @@ void NiTArray<T, Alloc>::Compact()
 }
 
 template void NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject> > >::Compact();
-}   // namespace ns_NiTArray_Compact_BipedAnim
+}   // namespace ns_NiTArray_Compact_NiTNewInterface
 
 // @f4 0x1401c87c0
 namespace ns_NiNode_CompactChildArray {
@@ -6743,7 +6743,7 @@ struct Object
     int32_t unknown008;
 };
 
-void BSFlattenedBoneTree_GetOrCreateBoneNode_int_bool(void* target, int32_t index, bool* flag);
+void BSFlattenedBoneTree_GetOrCreateBoneNode_int(void* target, int32_t index, bool* flag);
 
 void BSFlattenedBoneRef_DemandBoneNode(Object* object)
 {
@@ -6752,7 +6752,7 @@ void BSFlattenedBoneRef_DemandBoneNode(Object* object)
     if (index >= 0 && target != nullptr)
     {
         bool flag = false;
-        BSFlattenedBoneTree_GetOrCreateBoneNode_int_bool(target, index, &flag);
+        BSFlattenedBoneTree_GetOrCreateBoneNode_int(target, index, &flag);
     }
 }
 }   // namespace ns_BSFlattenedBoneRef_DemandBoneNode
@@ -6765,7 +6765,7 @@ void RefPtrArray::ReleaseRange(uint32_t index, uint32_t count) { RefCounted** p 
 }   // namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x1401c8930
-namespace ns_NiObject_DynamicCast_NiRTTI {
+namespace ns_NiObject_DynamicCast_BipedAnim {
 struct TypeInfo
 {
     const char* name;
@@ -6777,7 +6777,7 @@ struct TypedObject
     virtual void slot0();
     virtual void slot1();
     virtual const TypeInfo* GetType() const;
-    TypedObject* NiObject_DynamicCast_NiRTTI(const TypeInfo* wanted);
+    TypedObject* NiObject_DynamicCast_BipedAnim(const TypeInfo* wanted);
 
     bool IsKindOfType(const TypeInfo* wanted) const
     {
@@ -6789,17 +6789,17 @@ struct TypedObject
 };
 
 // src: New Vegas Gamebryo RTTI chain test.
-TypedObject* TypedObject::NiObject_DynamicCast_NiRTTI(const TypeInfo* wanted)
+TypedObject* TypedObject::NiObject_DynamicCast_BipedAnim(const TypeInfo* wanted)
 {
     return IsKindOfType(wanted) ? this : 0;
 }
-}   // namespace ns_NiObject_DynamicCast_NiRTTI
+}   // namespace ns_NiObject_DynamicCast_BipedAnim
 
 // @f4 0x1401c8980
-namespace ns_NiObject_DynamicCast_NiRTTI_NiObject {
+namespace ns_NiObject_DynamicCast_BipedAnim_2 {
 typedef uint64_t (*StoredCallback1)(uint64_t);
 
-int64_t * NiObject_DynamicCast_NiRTTI_NiObject(int64_t argument1,int64_t *argument2)
+int64_t * NiObject_DynamicCast_BipedAnim_2(int64_t argument1,int64_t *argument2)
 
 {
   bool value1;
@@ -6827,7 +6827,7 @@ finish:
     value2 = *(int64_t *)(value2 + 8);
   } while( true );
 }
-}   // namespace ns_NiObject_DynamicCast_NiRTTI_NiObject
+}   // namespace ns_NiObject_DynamicCast_BipedAnim_2
 
 // @f4 0x1401c8af0
 namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_InitialReserve {
@@ -6866,23 +6866,23 @@ extern "C" bool BGSTextureSet_QHasMaterial(void* param_rcx)
 }   // namespace ns_BGSTextureSet_QHasMaterial
 
 // @f4 0x1401c8dd0
-namespace ns_BSTArray_SetAllocSize_BipedAnim {
+namespace ns_BSTArray_SetAllocSize_BSConnectPoint {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
-    void BSTArray_SetAllocSize_BipedAnim(uint32_t count);
+    void BSTArray_SetAllocSize_BSConnectPoint(uint32_t count);
 };
 
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BipedAnim(uint32_t count)
+void Array::BSTArray_SetAllocSize_BSConnectPoint(uint32_t count)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
 }
-}   // namespace ns_BSTArray_SetAllocSize_BipedAnim
+}   // namespace ns_BSTArray_SetAllocSize_BSConnectPoint
 
 // @f4 0x1401c8e20
 namespace ns_NiAVObject_SetLocalTransform {
@@ -7160,11 +7160,11 @@ void init_DEG_1_BipedAnim()
 // @f4 0x1429af650
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BipedAnim {
 extern unsigned char EmptyIdentifierSC_BipedAnim[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BipedAnim()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BipedAnim, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BipedAnim, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BipedAnim
 
@@ -7174,7 +7174,7 @@ namespace ns_init_SkipSegmentChecksKeyword {
 // installs its teardown callback.  src: string in the executable
 
 extern char SkipSegmentChecksKeyword;              // storage of the global default object
-extern const char string_70[];      // description text of that object
+extern const char str_This_keyword_is_added_to_a_race_to_suppr[];      // description text of that object
 extern void atexit_SkipSegmentChecksKeyword();            // teardown callback for the global
 
 void* BGSDefaultObject_ctor(void* storage, const char* name, unsigned char formType, const char* description);
@@ -7182,7 +7182,7 @@ int atexit_atonexit(void (*function)());
 
 void init_SkipSegmentChecksKeyword()
 {
-    BGSDefaultObject_ctor(&SkipSegmentChecksKeyword, "SkipSegmentChecksKeyword_DO", 4, string_70);
+    BGSDefaultObject_ctor(&SkipSegmentChecksKeyword, "SkipSegmentChecksKeyword_DO", 4, str_This_keyword_is_added_to_a_race_to_suppr);
     atexit_atonexit(atexit_SkipSegmentChecksKeyword);
 }
 }   // namespace ns_init_SkipSegmentChecksKeyword
@@ -7199,22 +7199,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
-extern Setting bLoadHelmetsInBackground_2;   // INISetting "bLoadHelmetsInBackground:BackgroundLoad"
+extern Setting bLoadHelmetsInBackground;   // INISetting "bLoadHelmetsInBackground:BackgroundLoad"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
 void atexit_bLoadHelmetsInBackground();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INISetting "bLoadHelmetsInBackground:BackgroundLoad": registers it with the INISettingCollection.
-// src: STRING "bLoadHelmetsInBackground:BackgroundLoad" (the key of the setting at bLoadHelmetsInBackground_2)
+// src: STRING "bLoadHelmetsInBackground:BackgroundLoad" (the key of the setting at bLoadHelmetsInBackground)
 void InitINISetting_bLoadHelmetsInBackground_BackgroundLoad()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&bLoadHelmetsInBackground_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INISettingCollection_pCollection->Add(&bLoadHelmetsInBackground);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_bLoadHelmetsInBackground);
 }
 }   // namespace ns_init_bLoadHelmetsInBackground
@@ -7367,9 +7367,9 @@ namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_BipedAnim {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char AttachTechniqueM_at_8_BipedAnim;
-void BSTScatterTableBase_dtor_BGSAttachTechniques_2(void *object);
+void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
 
-void atexit_BSAttachTechniques_AttachTechniqueM_BipedAnim() { BSTScatterTableBase_dtor_BGSAttachTechniques_2(&AttachTechniqueM_at_8_BipedAnim); }
+void atexit_BSAttachTechniques_AttachTechniqueM_BipedAnim() { BSTScatterTableBase_dtor_BSAttachTechniques(&AttachTechniqueM_at_8_BipedAnim); }
 }   // namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_BipedAnim
 
 // @f4 0x142b59a90
@@ -7421,11 +7421,11 @@ public:
 };
 
 // The INI setting "bLoadHelmetsInBackground:BackgroundLoad".
-extern SettingT<INISettingCollection> bLoadHelmetsInBackground_2;
+extern SettingT<INISettingCollection> bLoadHelmetsInBackground;
 
 // Exit-time destructor of the INI setting "bLoadHelmetsInBackground:BackgroundLoad".  src: STRING "bLoadHelmetsInBackground:BackgroundLoad" (the setting's key)
 void DestroyINISetting_bLoadHelmetsInBackground_BackgroundLoad()
 {
-    bLoadHelmetsInBackground_2.~SettingT();
+    bLoadHelmetsInBackground.~SettingT();
 }
 }   // namespace ns_atexit_bLoadHelmetsInBackground

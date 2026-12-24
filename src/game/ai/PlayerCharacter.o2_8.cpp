@@ -1,175 +1,133 @@
 // Functions of game/ai/PlayerCharacter in the original source (src: PDB 1.10.155).
-#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_PlayerCharacter
 #include "f4_common.h"
-#include "NiRefObject.h"
-#include "NiPoint3.h"
-#include <intrin.h>
+#include "hkPlanarPrelude.h"
+extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_PlayerCharacter[16 * 4];
 
-// @f4 0x140e96f70
-#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-namespace ns_PLAYER_TARGET_LOC_SaveData {
-// PLAYER_TARGET_LOC::SaveData: writes where the player is being sent (world, position, rotation, references, options) to a save.
-#define NIPOINT3COPY_SPECIAL_MEMBERS
+// @f4 0x140e9a370
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_PlayerCharacter_ProcessInWater {
 
-// src: PC_PDB_2019 (TESForm, the base of every game object)
-class TESForm
-{
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_PlayerCharacter
+
+struct hknpBodyIdBaseDiscriminant;
+struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> {};
+
+class hknpBody {
 public:
-    char cFormData[0x20];
-};
-class HandleManager;
-
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiBits;
+    hkTransformf m_transform;
+    hkUint32 m_flags;
+    hkUint32 m_collisionFilterInfo;
+    unsigned char m_remainingBodyState[0x48];
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
+class hknpWorld;
+class hknpMotionManager;
+class hknpBodyManager {
 public:
-    Handle kHandle;
+    hknpWorld* m_world;
+    hknpMotionManager* m_motionManager;
+    hkArray<hknpBody> m_bodies;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
+class hknpThreadSafetyCheck {
 public:
-    void DecRefCount()
+    void acquireReadAccess();
+    void releaseReadAccess();
+};
+
+class hknpWorld : public hkReferencedObject {
+public:
+    const hknpBody& getBody(const hknpBodyId& bodyId) const
     {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
-
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-// src: PC_PDB_2019 (TESObjectREFR: a handle-reachable reference, its BSHandleRefObject at 0x20)
-class TESObjectREFR : public TESForm
-{
-public:
-    void DecRefCount() { kHandleRefObject.DecRefCount(); }
-
-    BSHandleRefObject kHandleRefObject;   // 0x20
-};
-
-// src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer)
-template <class T, class Manager>
-class BSPointerHandleManagerInterface
-{
-public:
-    __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer) throw();
-};
-
-// src: PC_PDB_2019 (BGSSaveGameBuffer: the data at 0x8, its capacity at 0x10, the write position at 0x14)
-class BGSSaveGameBuffer
-{
-public:
-    // Appends a value straight into the buffer, growing it first when the value would not fit.
-    template <class T>
-    __forceinline void SaveData(T aValue)
-    {
-        if (!SwapsBytes())
-        {
-            const unsigned int uiNewPosition = uiPosition + sizeof(T);
-            if (uiNewPosition > uiCapacity)
-                ExpandBuffer(uiNewPosition);
-            *reinterpret_cast<T*>(&pData[uiPosition]) = aValue;
-            uiPosition = uiNewPosition;
-        }
+        const ReadAccess access(m_threadSafetyCheck);
+        return m_bodyManager.m_bodies[bodyId.value()];
     }
 
-    // Always false on this platform, so the test folds away. Inferred from the game's stack layout: every function that
-    // writes through this template keeps the buffer parameter's home slot out of its locals, which MSVC 2012 does when
-    // the parameter's inlined uses sit behind a condition.
-    static bool SwapsBytes() { return false; }
+private:
+    class ReadAccess {
+    public:
+        explicit ReadAccess(hknpThreadSafetyCheck& check) : m_check(check) { m_check.acquireReadAccess(); }
+        ~ReadAccess() { m_check.releaseReadAccess(); }
 
-    void SaveFormID(const TESForm* apForm, unsigned int auiFlags) throw();
+    private:
+        hknpThreadSafetyCheck& m_check;
+    };
 
-    // Saves the form ID of the reference a handle points to (zero when it is gone).
-    __forceinline void SaveFormID(BSPointerHandle<TESObjectREFR> ahRef, unsigned int auiFlags)
-    {
-        NiPointer<TESObjectREFR> spRef;
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, spRef);
-        SaveFormID(spRef, auiFlags);
-    }
+    hknpBodyManager m_bodyManager;
+    hkUint8 m_simulationState[0x660];
+    mutable hknpThreadSafetyCheck m_threadSafetyCheck;
+};
 
+class hknpBSWorld : public hknpWorld {};
+
+class bhkWorld {
+public:
+    char beforeWorldNP[0x60];
+    hkRefPtr<hknpBSWorld> spWorldNP;
+};
+
+class TESObjectCELL {
+public:
+    bhkWorld* GetHavokWorld();
+};
+
+class TESObjectREFR {
 protected:
-    void ExpandBuffer(unsigned int auiSize) throw();
+    virtual bool ProcessInWater(hknpBodyId bodyId, float waterHeight, float deltaTime);
 
+    char beforeParentCell[0xb8 - sizeof(void*)];
+    TESObjectCELL* pParentCell;
+};
+
+class Actor : public TESObjectREFR {
 public:
-    void* pVTable;              // 0x00
-    char* pData;                // 0x08
-    unsigned int uiCapacity;    // 0x10
-    unsigned int uiPosition;    // 0x14
+    virtual bool ProcessInWater(hknpBodyId bodyId, float waterHeight, float deltaTime);
 };
 
-// src: PC_PDB_2019 (BGSSaveFormBuffer: the form header at 0x18, the form being saved at 0x28)
-class BGSSaveFormBuffer : public BGSSaveGameBuffer
-{
+class PlayerCamera {
+public:
+    char beforeCameraBodyId[0x148];
+    hknpBodyId CameraBodyId;
 };
 
-class TESWorldSpace;
-class TESObjectCELL;
-class DoorTeleportData;
-
-// src: PC_PDB_2019 (PLAYER_TARGET_LOC, 96 bytes: where a door, fast travel or a script sends the player)
-struct PLAYER_TARGET_LOC
-{
-    void SaveData(BGSSaveFormBuffer* apSaveGameBuffer) const;
-
-    const TESForm* pWorld;                                 // 0x00 (TESWorldSpace)
-    TESObjectCELL* pInterior;                              // 0x08
-    DoorTeleportData* pTransitionTel;                      // 0x10
-    NiPoint3 Location;                                     // 0x18
-    NiPoint3 Angle;                                        // 0x24
-    TESObjectREFR* pWalkThroughDoor;                       // 0x30
-    void (*pfnArrivalFunc)(void*);                         // 0x38
-    __int64 iArrivalFuncData;                              // 0x40
-    BSPointerHandle<TESObjectREFR> hFurnitureRef;          // 0x48
-    BSPointerHandle<TESObjectREFR> hFastTravelMarker;      // 0x4c
-    float fFastTravelDist;                                 // 0x50
-    bool bResetWeather;                                    // 0x54
-    bool bAllowAutoSave;                                   // 0x55
-    bool bPreventLoadMenu;                                 // 0x56
-    bool bSkyTransition;                                   // 0x57
-    bool bIsValid;                                         // 0x58
+class TESWaterSystem {
+public:
+    void SetUnderwaterVariables(bool underwater, float waterHeight);
 };
 
-// src: PC_PDB_2019 0x140e96f70
-void PLAYER_TARGET_LOC::SaveData(BGSSaveFormBuffer* apSaveGameBuffer) const
+extern "C" PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern "C" TESWaterSystem* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
+extern "C" const float fHk2BSScaleSC_PlayerCharacter;
+extern "C" const float real_7f7fffff;
+
+class PlayerCharacter : public Actor {
+public:
+    virtual bool ProcessInWater(hknpBodyId bodyId, float waterHeight, float deltaTime);
+};
+
+// src: PC_PDB_2019 0x140e9a370
+bool PlayerCharacter::ProcessInWater(hknpBodyId bodyId, float waterHeight, float deltaTime)
 {
-    apSaveGameBuffer->SaveData(bIsValid);
-    if (bIsValid)
-    {
-        apSaveGameBuffer->SaveFormID(pWorld, 0);
-        apSaveGameBuffer->SaveData(Location);
-        apSaveGameBuffer->SaveData(Angle);
-        apSaveGameBuffer->SaveFormID(hFurnitureRef, 0);
-        apSaveGameBuffer->SaveFormID(hFastTravelMarker, 0);
-        apSaveGameBuffer->SaveData(bResetWeather);
-        apSaveGameBuffer->SaveData(bAllowAutoSave);
-        apSaveGameBuffer->SaveData(bPreventLoadMenu);
-        apSaveGameBuffer->SaveData(bSkyTransition);
+    enum { kLayerMask = 0x7f, kCameraWaterLayer = 0x24 };
+    const hknpWorld* world = pParentCell->GetHavokWorld()->spWorldNP.operator->();
+    if ((world->getBody(bodyId).m_collisionFilterInfo & kLayerMask) == kCameraWaterLayer) {
+        const hknpBodyId cameraBodyId = BSTSingletonSDMBase_pinstanceS_PlayerCamera->CameraBodyId;
+        if (cameraBodyId.isValid()) {
+            const hknpBody& cameraBody = world->getBody(cameraBodyId);
+            TESWaterSystem* waterSystem = BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
+            const float cameraHeight = cameraBody.m_transform.getTranslation().getComponent(2).getReal();
+            const bool underwater = waterHeight > cameraHeight;
+            if (underwater) {
+                waterSystem->SetUnderwaterVariables(true, fHk2BSScaleSC_PlayerCharacter * waterHeight);
+            } else {
+                waterSystem->SetUnderwaterVariables(false, real_7f7fffff);
+            }
+            return underwater;
+        }
+        return false;
     }
+    return Actor::ProcessInWater(bodyId, waterHeight, deltaTime);
 }
-}   // namespace ns_PLAYER_TARGET_LOC_SaveData
-#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+}   // namespace ns_PlayerCharacter_ProcessInWater
+#pragma pop_macro("HK_MASKTOCMP_F")

@@ -3,7 +3,7 @@
 #include <new>
 
 // @f4 0x141932bc0
-namespace ns_hkVariantDataUtil_newArray_hkTypeInfoRegistry_hkClassMember_Type_hkClass_void_int_int {
+namespace ns_hkVariantDataUtil_newArray_hkClassMember {
 class hkClass;
 class hkTypeInfoRegistry;
 
@@ -71,4 +71,4 @@ void hkVariantDataUtil::newArray(const hkTypeInfoRegistry* infoReg, hkClassMembe
         break;
     }
 }
-}   // namespace ns_hkVariantDataUtil_newArray_hkTypeInfoRegistry_hkClassMember_Type_hkClass_void_int_int
+}   // namespace ns_hkVariantDataUtil_newArray_hkClassMember

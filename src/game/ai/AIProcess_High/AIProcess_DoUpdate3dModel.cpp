@@ -29,12 +29,12 @@ struct MemoryContext
 {
     unsigned int previous;
 
-    explicit MemoryContext(unsigned int context) : previous(etMemContextS_2)
+    explicit MemoryContext(unsigned int context) : previous(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 
 // src: reasoned names for the model update bits and partial process records.
@@ -80,7 +80,7 @@ struct GameState
     std::aligned_storage<0x360, 8>::type gameData;
     unsigned int flags;
 };
-extern GameState* pSaveLoadGame_2;
+extern GameState* pSaveLoadGame;
 
 // src: reasoned partial scene graph layouts
 class NiAVObject : public NiRefObject
@@ -113,7 +113,7 @@ class PlayerCamera
 public:
     void Init3rdPersonCamera3D(NiAVObject&);
 };
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 namespace ActiveTriggers { void IgnoreActiveTriggerDeletion(TESObjectREFR*); }
 namespace BSFaceGenUtils { void AttachHeadHelper(const TESNPC*, BSFaceGenNiNode*, TESObjectREFR*, Actor*); }
@@ -415,7 +415,7 @@ void DoUpdate3dModel(AIProcess* process, Actor* apActor, unsigned short ausUpdat
                 }
                 apActor->spExtraList.pPtr->RemoveExtra(0xCE);
             }
-            process->pMiddleHigh->bLoadGraphs = !usedPreload && !(pSaveLoadGame_2 && TestFlag(pSaveLoadGame_2->flags, 1));
+            process->pMiddleHigh->bLoadGraphs = !usedPreload && !(pSaveLoadGame && TestFlag(pSaveLoadGame->flags, 1));
 
             if (apActor->pParentCell)
             {
@@ -438,7 +438,7 @@ void DoUpdate3dModel(AIProcess* process, Actor* apActor, unsigned short ausUpdat
                     NiAVObject* firstPersonRoot = Get3D(pPlayer, true);
                     if (Get3D(apActor) != firstPersonRoot)
                     {
-                        PlayerCamera* camera = BSTSingletonSDMBase_pinstanceS_6;
+                        PlayerCamera* camera = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
                         camera->Init3rdPersonCamera3D(*Get3D(apActor));
                     }
                 }

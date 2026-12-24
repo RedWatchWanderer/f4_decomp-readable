@@ -678,13 +678,13 @@ void NiMatrix3::MakeZRotation(float fAngle)
 }
 
 // the memory context of the current thread, set for the length of a scope
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 class AutoMemContext
 {
 public:
-    AutoMemContext(unsigned int auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~AutoMemContext() { etMemContextS_2 = uiPrevious; }
+    AutoMemContext(unsigned int auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~AutoMemContext() { etMemContextS = uiPrevious; }
 
     unsigned int uiPrevious;
 };

@@ -6,8 +6,8 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdDistancePointConvex
 #include "hkPlanarPrelude.h"
 
-extern "C" const hkQuadFloat32 g_zeroMax_hkcdDistancePointConvex;
-extern "C" const hkSimdFloat32 g_eps_addPlane_hkcdDistancePointConvex;
+extern "C" const hkQuadFloat32 g_zeroMax;
+extern "C" const hkSimdFloat32 g_eps_addPlane;
 
 // src: Havok 2014.1.0 SDK, Geometry/Internal/Algorithms/Distance/hkcdDistancePointConvex.h
 class hkcdDistancePointConvex
@@ -142,7 +142,7 @@ __forceinline bool __cdecl dualGJK_iteration(
     hkVector4f& xpOut)
 {
     hkVector4f dots;
-    hkVector4Util::dot4_1vs4(x0, activePlanesInOut[0], activePlanesInOut[1], activePlanesInOut[2], (const hkVector4f&)g_zeroMax_hkcdDistancePointConvex, dots);
+    hkVector4Util::dot4_1vs4(x0, activePlanesInOut[0], activePlanesInOut[1], activePlanesInOut[2], (const hkVector4f&)g_zeroMax, dots);
 
     switch (numActiveInOut)
     {
@@ -172,7 +172,7 @@ __forceinline bool __cdecl dualGJK_iteration(
     hkVector4f lambdas = lambdasOut;
     activePlanesInOut[ixMin].setSelect(removeOne, activePlanesInOut[numActiveInOut - 1], activePlanesInOut[ixMin]);
     lambdas.setComponent(ixMin, lambdasOut.getComponent(numActiveInOut - 1));
-    activePlanesInOut[numActiveInOut - 1].setSelect(removeOne, (const hkVector4f&)g_zeroMax_hkcdDistancePointConvex, activePlanesInOut[numActiveInOut - 1]);
+    activePlanesInOut[numActiveInOut - 1].setSelect(removeOne, (const hkVector4f&)g_zeroMax, activePlanesInOut[numActiveInOut - 1]);
     lambdas.setComponent(numActiveInOut - 1, hkSimdFloat32::getConstant<HK_QUADREAL_MINUS_MAX>());
     lambdasOut.setSelect(removeOne, lambdas, lambdasOut);
     numActiveInOut -= (removeOne.getMask() & 1);
@@ -180,7 +180,7 @@ __forceinline bool __cdecl dualGJK_iteration(
     hkSimdFloat32 maxDist;
     hkVector4f maxPlane;
     findFurthestPlaneAndDistance(xpOut, planes, numPlanes, maxPlane, maxDist);
-    hkVector4fComparison addOne = maxDist.greater(g_eps_addPlane_hkcdDistancePointConvex);
+    hkVector4fComparison addOne = maxDist.greater(g_eps_addPlane);
     hkVector4f negLambdas;
     negLambdas.setNeg<4>(lambdasOut);
     hkVector4f negRevLambdas;
@@ -205,8 +205,8 @@ __forceinline void __cdecl dualGJK_init(
     numActiveOut = 1;
     hkSimdFloat32 maxDist;
     findFurthestPlaneAndDistance(x, planes, numPlanes, activePlanesOut[0], maxDist);
-    activePlanesOut[1] = (const hkVector4f&)g_zeroMax_hkcdDistancePointConvex;
-    activePlanesOut[2] = (const hkVector4f&)g_zeroMax_hkcdDistancePointConvex;
+    activePlanesOut[1] = (const hkVector4f&)g_zeroMax;
+    activePlanesOut[2] = (const hkVector4f&)g_zeroMax;
     x1Out.setXYZ_W(x, hkSimdFloat32::getConstant<HK_QUADREAL_1>());
 }
 

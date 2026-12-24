@@ -52,8 +52,8 @@ public:
 
 namespace BSScript {
 
-struct ScrapTop_142773e80;
-struct ScrapBot_142773e80;
+struct ScrapTop;
+struct ScrapBot;
 namespace Internal { class CodeTasklet; }
 
 class Array {
@@ -95,8 +95,8 @@ public:
 };
 
 class Variable {
-    friend struct ScrapTop_142773e80;
-    friend struct ScrapBot_142773e80;
+    friend struct ScrapTop;
+    friend struct ScrapBot;
     friend class Internal::CodeTasklet;
 
 public:
@@ -218,55 +218,55 @@ public:
 
 }  // namespace ByteCode
 
-struct ScrapArgs_142773e80 {
+struct ScrapArgs {
     ByteCode::Argument destArg;
     ByteCode::Argument arraySizeArg;
 };
 
 }  // namespace BSScript
 
-struct CachedMessage_142773e80 {
+struct CachedMessage {
     const void* vtable;
     const void* captured;
     char textBuf[8];
 };
 
-struct SizeCapture_142773e80 {
+struct SizeCapture {
     const void* tasklet;
     int size;
 };
 
 namespace BSScript {
 
-struct ScrapTop_142773e80 {
-    ScrapTop_142773e80()
+struct ScrapTop {
+    ScrapTop()
     {
         args.destArg.Init();
         args.arraySizeArg.Init();
     }
-    ~ScrapTop_142773e80()
+    ~ScrapTop()
     {
         arraySizeVar.Cleanup();
         args.arraySizeArg.Destroy();
         args.destArg.Destroy();
     }
 
-    ScrapArgs_142773e80 args;
+    ScrapArgs args;
     Variable newArrayVar;
     Variable arraySizeVar;
 };
 
-struct ScrapBot_142773e80 {
+struct ScrapBot {
     Variable* ptargetVar;
     TypeInfo intType;
-    CachedMessage_142773e80 kMsg4;
-    CachedMessage_142773e80 kMsg1;
-    CachedMessage_142773e80 kMsg3;
-    CachedMessage_142773e80 kMsg2;
+    CachedMessage kMsg4;
+    CachedMessage kMsg1;
+    CachedMessage kMsg3;
+    CachedMessage kMsg2;
     const void* pCap4;
     const void* pCap1;
-    SizeCapture_142773e80 kCap2;
-    SizeCapture_142773e80 kCap3;
+    SizeCapture kCap2;
+    SizeCapture kCap3;
     Variable kTemp;
     BSTThreadScrapFunction<Variable*(Variable&)> sf1;
     BSTThreadScrapFunction<void(Variable&)> sf2;
@@ -347,8 +347,8 @@ extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_6cc2429
 // src: PC_PDB_2019 0x142773e80
 void BSScript::Internal::CodeTasklet::HandleArrayCreate(BSBitReader& arArgStream)
 {
-    ScrapTop_142773e80 top;
-    ScrapBot_142773e80 bot;
+    ScrapTop top;
+    ScrapBot bot;
 
     bool bRead = (ByteCode::Argument::ReadBitStream(top.args.destArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0);
     bRead = (ByteCode::Argument::ReadBitStream(top.args.arraySizeArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bRead;

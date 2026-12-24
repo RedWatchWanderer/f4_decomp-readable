@@ -44,7 +44,7 @@ struct BSPSysArrayEmitter {
     unsigned mode;
 };
 extern float BSRandom_Float0To1();
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 // src: RTTI identifies BSPSysArrayEmitter on the calling path.
 void BSPSysArrayEmitter_GetPointFromObject(const BSPSysArrayEmitter& emitter, const NiAVObject* object,
@@ -66,7 +66,7 @@ void BSPSysArrayEmitter_GetPointFromObject(const BSPSysArrayEmitter& emitter, co
                 direction = object->world.rotation.rotate(direction);
         }
     } else {
-        position = NiPoint3_ZERO_2;
+        position = NiPoint3_ZERO;
     }
 }
 }   // namespace ns_BSPSysArrayEmitter_GetPointFromObject

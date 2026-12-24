@@ -8,7 +8,7 @@
 // @f4 0x1424c7680
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_BSNavmeshMath_Find2DIntersection_NiPoint3_NiPoint3_NiPoint3_NiPoint3_NiPoint3 {
+namespace ns_BSNavmeshMath_Find2DIntersection_NiPoint3 {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
@@ -54,6 +54,6 @@ bool BSNavmeshMath::Find2DIntersection(const NiPoint3& arSegmentAStart, const Ni
     }
     return false;
 }
-}   // namespace ns_BSNavmeshMath_Find2DIntersection_NiPoint3_NiPoint3_NiPoint3_NiPoint3_NiPoint3
+}   // namespace ns_BSNavmeshMath_Find2DIntersection_NiPoint3
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

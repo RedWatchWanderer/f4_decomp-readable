@@ -6,7 +6,7 @@
 #include "BSFixedString.h"
 
 // @f4 0x1412c64a0
-namespace ns_GameScript_FormOrInventoryObj_ctor_void {
+namespace ns_GameScript_FormOrInventoryObj_ctor_BGSGameScriptInventoryObj {
 struct Object
 {
 	unsigned __int64 u0;
@@ -14,26 +14,26 @@ struct Object
 };
 
 
-Object* GameScript_FormOrInventoryObj_ctor_void(Object* apThis)
+Object* GameScript_FormOrInventoryObj_ctor_BGSGameScriptInventoryObj(Object* apThis)
 {
 	apThis->u0 = 0;
 	apThis->u8 = 0;
 	return apThis;
 }
-}   // namespace ns_GameScript_FormOrInventoryObj_ctor_void
+}   // namespace ns_GameScript_FormOrInventoryObj_ctor_BGSGameScriptInventoryObj
 
 // @f4 0x1412c64c0
-namespace ns_GameScript_FormOrInventoryObj_ctor_u_int64 {
+namespace ns_GameScript_FormOrInventoryObj_ctor_uint64 {
 uint64_t GameScript_HandlePolicy_GetInventoryObjOrFormFromHandle(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-extern uint64_t BSTSingletonSDMBase_pinstanceS_45;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_GameVM;
 
-uint64_t GameScript_FormOrInventoryObj_ctor_u_int64(uint64_t arg1, uint64_t arg2)
+uint64_t GameScript_FormOrInventoryObj_ctor_uint64(uint64_t arg1, uint64_t arg2)
 {
     uint64_t outputValue1;
     *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint16_t*>(arg1 + 0x8) = static_cast<uint16_t>(0);
-    const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_45;
+    const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_GameVM;
     outputValue1 = static_cast<uint64_t>(0);
     GameScript_HandlePolicy_GetInventoryObjOrFormFromHandle((value3 + 0x1e0), arg2, reinterpret_cast<uintptr_t>(&outputValue1), arg1 + 0x8, arg1);
     const uint64_t value6 = outputValue1;
@@ -43,7 +43,7 @@ uint64_t GameScript_FormOrInventoryObj_ctor_u_int64(uint64_t arg1, uint64_t arg2
     *reinterpret_cast<uint64_t*>(arg1) = value6;
     return arg1;
 }
-}   // namespace ns_GameScript_FormOrInventoryObj_ctor_u_int64
+}   // namespace ns_GameScript_FormOrInventoryObj_ctor_uint64
 
 // @f4 0x1412c6520
 namespace ns_GameScript_FormOrInventoryObj_GetForm {
@@ -83,7 +83,7 @@ unsigned int GameScript_FormOrInventoryObj_GetUniqueID(UnkObject* self) {
 }   // namespace ns_GameScript_FormOrInventoryObj_GetUniqueID
 
 // @f4 0x1412c6570
-namespace ns_GameScript_RefrOrInventoryObj_ctor_void {
+namespace ns_GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj {
 struct Object
 {
 	unsigned __int64 u0;
@@ -92,17 +92,17 @@ struct Object
 };
 
 
-Object* GameScript_RefrOrInventoryObj_ctor_void(Object* apThis)
+Object* GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(Object* apThis)
 {
 	apThis->u0 = 0;
 	apThis->u8 = 0;
 	apThis->u10 = 0;
 	return apThis;
 }
-}   // namespace ns_GameScript_RefrOrInventoryObj_ctor_void
+}   // namespace ns_GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj
 
 // @f4 0x1412c6590
-namespace ns_GameScript_RefrOrInventoryObj_ctor_u_int64 {
+namespace ns_GameScript_RefrOrInventoryObj_ctor_uint64 {
 class TESObjectREFR;
 // The script machine's handle policy (a polymorphic object).  src: modding community (F4SE IObjectHandlePolicy)
 class HandlePolicy {
@@ -124,7 +124,7 @@ public:
     HandlePolicy handlePolicy;
 };
 
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 void GameScript_HandlePolicy_GetInventoryObjFromHandle(HandlePolicy* policy, uint64_t handle, TESObjectREFR** owner, uint16_t* uniqueId, TESObjectREFR** refr);
 
@@ -134,13 +134,13 @@ VMRefHandle* GetRefFromHandle(VMRefHandle* ref, uint64_t handle)
     ref->refr = 0;
     ref->owner = 0;
     ref->uniqueId = 0;
-    GameScript_HandlePolicy_GetInventoryObjFromHandle(&BSTSingletonSDMBase_pinstanceS_45->handlePolicy, handle, &ref->owner, &ref->uniqueId, &ref->refr);
+    GameScript_HandlePolicy_GetInventoryObjFromHandle(&BSTSingletonSDMBase_pinstanceS_GameVM->handlePolicy, handle, &ref->owner, &ref->uniqueId, &ref->refr);
     return ref;
 }
-}   // namespace ns_GameScript_RefrOrInventoryObj_ctor_u_int64
+}   // namespace ns_GameScript_RefrOrInventoryObj_ctor_uint64
 
 // @f4 0x1412c6d20
-namespace ns_GameScript_IsInContainer_GameScript_FormOrInventoryObj {
+namespace ns_GameScript_IsInContainer_FormOrInventoryObj {
 struct Object;
 class Type1_0;
 
@@ -208,7 +208,7 @@ public:
 	virtual unsigned __int64 V51();
 };
 
-unsigned char GameScript_IsInContainer_GameScript_FormOrInventoryObj(Object* apThis)
+unsigned char GameScript_IsInContainer_FormOrInventoryObj(Object* apThis)
 {
 	if (apThis->u8)
 	{
@@ -224,40 +224,40 @@ unsigned char GameScript_IsInContainer_GameScript_FormOrInventoryObj(Object* apT
 	}
 	return 0;
 }
-}   // namespace ns_GameScript_IsInContainer_GameScript_FormOrInventoryObj
+}   // namespace ns_GameScript_IsInContainer_FormOrInventoryObj
 
 // @f4 0x1412c6d60
-namespace ns_GameScript_IsInContainer_GameScript_RefrOrInventoryObj {
+namespace ns_GameScript_IsInContainer_RefrOrInventoryObj {
 // Reasoned: whether there is an object (0x08) and a nonzero count (0x10).
-struct GameScript_IsInContainer_GameScript_RefrOrInventoryObj_Object
+struct GameScript_IsInContainer_RefrOrInventoryObj_Object
 {
-    bool GameScript_IsInContainer_GameScript_RefrOrInventoryObj() const;
+    bool GameScript_IsInContainer_RefrOrInventoryObj() const;
 
     uint64_t unk00;
     void*    object; // 0x08
     uint16_t count;  // 0x10
 };
 
-bool GameScript_IsInContainer_GameScript_RefrOrInventoryObj_Object::GameScript_IsInContainer_GameScript_RefrOrInventoryObj() const
+bool GameScript_IsInContainer_RefrOrInventoryObj_Object::GameScript_IsInContainer_RefrOrInventoryObj() const
 {
     if (object && count)
         return true;
     return false;
 }
-}   // namespace ns_GameScript_IsInContainer_GameScript_RefrOrInventoryObj
+}   // namespace ns_GameScript_IsInContainer_RefrOrInventoryObj
 
 // @f4 0x1412c6d80
-namespace ns_lambda_bd0e4167_ctor {
+namespace ns_BGSGameScriptInventoryObj_lambda_bd0e4167_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_bd0e4167_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSGameScriptInventoryObj_lambda_bd0e4167_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_bd0e4167_ctor
+}   // namespace ns_BGSGameScriptInventoryObj_lambda_bd0e4167_ctor
 
 // @f4 0x1412c6d90
-namespace ns_lambda_bd0e4167_operator_call {
+namespace ns_BGSGameScriptInventoryObj_lambda_bd0e4167_operator_call {
 // The registry the visitor hands items to: a table at 0x200.
 
 struct ItemRegistry
@@ -266,31 +266,31 @@ struct ItemRegistry
     uint8_t table[0x10];  // 0x200
 };
 
-extern ItemRegistry* BSTSingletonSDMBase_pinstanceS;
+extern ItemRegistry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* item, uint32_t key);
 
 // Visitor: registers a present item under its key; always returns false.
-bool lambda_bd0e4167_operator_call(const uint32_t* key, void* const* item)
+bool BGSGameScriptInventoryObj_lambda_bd0e4167_operator_call(const uint32_t* key, void* const* item)
 {
     if (*item)
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, *item, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, *item, *key);
     return false;
 }
-}   // namespace ns_lambda_bd0e4167_operator_call
+}   // namespace ns_BGSGameScriptInventoryObj_lambda_bd0e4167_operator_call
 
 // @f4 0x1412c6e10
-namespace ns_lambda_5e4f498e_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSGameScriptInventoryObj_lambda_5e4f498e_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_5e4f498e_operator_call(unsigned int* apValue, void** appObject)
+bool BGSGameScriptInventoryObj_lambda_5e4f498e_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_5e4f498e_operator_call
+}   // namespace ns_BGSGameScriptInventoryObj_lambda_5e4f498e_operator_call
 
 // @f4 0x1412c70b0
 namespace ns_BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryObj {
@@ -499,7 +499,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryObj(Wrapp
 }   // namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryObj
 
 // @f4 0x1412c74a0
-namespace ns_lambda_a1d9fca8_operator_call {
+namespace ns_BGSGameScriptInventoryObj_lambda_a1d9fca8_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -511,27 +511,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_a1d9fca8_operator_call(void* context, Entry** item)
+bool BGSGameScriptInventoryObj_lambda_a1d9fca8_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_a1d9fca8_operator_call
+}   // namespace ns_BGSGameScriptInventoryObj_lambda_a1d9fca8_operator_call
 
 // @f4 0x1412c74f0
-namespace ns_lambda_a1d9fca8_helper_func_cdecl {
+namespace ns_BGSGameScriptInventoryObj_lambda_a1d9fca8_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -539,48 +539,48 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a1d9fca8_helper_func_cdecl(ManagedObject* const& object)
+bool BGSGameScriptInventoryObj_lambda_a1d9fca8_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_a1d9fca8_helper_func_cdecl
+}   // namespace ns_BGSGameScriptInventoryObj_lambda_a1d9fca8_helper_func_cdecl
 
 // @f4 0x1412c7570
-namespace ns_lambda_e1a4e420_operator_call {
+namespace ns_BGSGameScriptInventoryObj_lambda_e1a4e420_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_e1a4e420_operator_call(void*, void** handle)
+bool BGSGameScriptInventoryObj_lambda_e1a4e420_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_e1a4e420_operator_call
+}   // namespace ns_BGSGameScriptInventoryObj_lambda_e1a4e420_operator_call
 
 // @f4 0x1412c7590
-namespace ns_lambda_e1a4e420_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSGameScriptInventoryObj_lambda_e1a4e420_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_e1a4e420_helper_func_cdecl(void* apArg)
+bool BGSGameScriptInventoryObj_lambda_e1a4e420_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_e1a4e420_helper_func_cdecl
+}   // namespace ns_BGSGameScriptInventoryObj_lambda_e1a4e420_helper_func_cdecl
 
 // @f4 0x1412c75f0
 namespace ns_BSScript_TypeTraits_TESForm_CreateVarFromValue_BGSGameScriptInventoryObj {
@@ -615,7 +615,7 @@ struct Src {
     virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
     virtual bool Get(uint32_t i, RefObj** out);
 };
-extern uint64_t* BSScript_TypeInfo_ctor_BSScriptTypeInfo(uint64_t* out, RefObj** in, uint32_t flag);
+extern uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(uint64_t* out, RefObj** in, uint32_t flag);
 
 uint64_t* BSScript_TypeTraits_TESForm_QTypeInfo_BGSGameScriptInventoryObj(uint64_t* result, Src* src) {
     RefObj* ref = 0;
@@ -623,7 +623,7 @@ uint64_t* BSScript_TypeTraits_TESForm_QTypeInfo_BGSGameScriptInventoryObj(uint64
     uint64_t tmp;
     uint64_t* pk;
     if (src->Get(0, &ref)) {
-        pk = BSScript_TypeInfo_ctor_BSScriptTypeInfo(&out, &ref, 0);
+        pk = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&out, &ref, 0);
     } else {
         tmp = 0;
         *(uint32_t*)&tmp = 1;
@@ -661,7 +661,7 @@ struct ComplexTypePointer {
     IComplexType* object;
 };
 
-TypeInfo BSScript_TypeInfo_ctor_BSScriptTypeInfo(const ComplexTypePointer& type, bool isArray);
+TypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(const ComplexTypePointer& type, bool isArray);
 
 class TypeSource {
 public:
@@ -681,7 +681,7 @@ public:
 TypeInfo BSScript_TypeTraits_TESForm_QTypeInfo_BGSGameScriptInventoryObj_2(TypeSource* source)
 {
     ComplexTypePointer type = {0};
-    TypeInfo result = source->GetComplexType(0, type) ? BSScript_TypeInfo_ctor_BSScriptTypeInfo(type, false) : TypeInfo(1);
+    TypeInfo result = source->GetComplexType(0, type) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(type, false) : TypeInfo(1);
     IComplexType* object = type.object;
     if (object && _InterlockedDecrement(&object->refCount) == 0)
         delete object;
@@ -714,35 +714,35 @@ Object* BSScript_TypeTraits_GameScript_RefrOrInventoryObj_QTypeInfo(Object* obje
 }   // namespace ns_BSScript_TypeTraits_GameScript_RefrOrInventoryObj_QTypeInfo
 
 // @f4 0x142ad1ce0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptInventoryObj {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptInventoryObj {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptInventoryObj();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptInventoryObj();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptInventoryObj()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptInventoryObj()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptInventoryObj);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptInventoryObj);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptInventoryObj
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptInventoryObj
 
 // @f4 0x142ad1cf0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptInventoryObj_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptInventoryObj {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptInventoryObj_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptInventoryObj();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptInventoryObj_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptInventoryObj()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptInventoryObj_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptInventoryObj);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptInventoryObj_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptInventoryObj
 
 // @f4 0x142ad1d00
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptInventoryObj {
 extern unsigned char EmptyIdentifierSC_BGSGameScriptInventoryObj[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptInventoryObj()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSGameScriptInventoryObj, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSGameScriptInventoryObj, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptInventoryObj
 
@@ -776,7 +776,7 @@ int init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryObj()
 
 // @f4 0x142ad1d60
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptInventoryObj {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptInventoryObj[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -784,7 +784,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptInventoryObj();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptInventoryObj()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptInventoryObj, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptInventoryObj, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptInventoryObj);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptInventoryObj
@@ -872,22 +872,22 @@ void init_bhkConvert_vHk2BSScaleSC_BGSGameScriptInventoryObj()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSGameScriptInventoryObj
 
 // @f4 0x142bf6bf0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptInventoryObj {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptInventoryObj {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptInventoryObj()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptInventoryObj()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptInventoryObj
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptInventoryObj
 
 // @f4 0x142bf6c00
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptInventoryObj_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptInventoryObj {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptInventoryObj_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptInventoryObj()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptInventoryObj_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptInventoryObj
 
 // @f4 0x142bf6c10
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryObj {

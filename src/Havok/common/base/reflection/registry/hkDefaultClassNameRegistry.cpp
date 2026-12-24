@@ -5,6 +5,9 @@
 #include <malloc.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include <stdint.h>
+#include <xmmintrin.h>
+#include <emmintrin.h>
 
 // @f4 0x1417fb7b0
 namespace ns_hkDefaultClassNameRegistrycreate {
@@ -83,3 +86,18 @@ hkDefaultClassNameRegistry* hkDefaultClassNameRegistrycreate()
     return new hkDefaultClassNameRegistry;
 }
 }   // namespace ns_hkDefaultClassNameRegistrycreate
+
+// @f4 0x142ae1ed0
+namespace ns_init_hkSingletonRegisterhkDefaultClassNameRegistry {
+extern "C" {
+    extern void* hkSingletonInitList_2;
+    extern void* hkSingletonRegisterhkDefaultClassNameRegistry_m_next;
+    extern float hkSingletonRegisterhkDefaultClassNameRegistry;
+}
+
+void init_hkSingletonRegisterhkDefaultClassNameRegistry() {
+    void* temp = hkSingletonInitList_2;
+    hkSingletonRegisterhkDefaultClassNameRegistry_m_next = temp;
+    hkSingletonInitList_2 = (void*)&hkSingletonRegisterhkDefaultClassNameRegistry;
+}
+}   // namespace ns_init_hkSingletonRegisterhkDefaultClassNameRegistry

@@ -1,10 +1,14 @@
 // Functions of Havok/physics/physics/dynamics/modifier/trigger/hknpTriggerModifier in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <cstddef>
+#include <atomic>
+#include "hknpSolverInfo.h"
 
 // @f4 0x14177e8e0
 namespace ns_hkMath_quadFabs_hknpTriggerModifier {
@@ -280,6 +284,276 @@ void hknpTriggerModifier::manifoldCreatedCallback(
 }
 }   // namespace ns_hknpTriggerModifier_manifoldCreatedCallback
 
+// @f4 0x14177ea10
+#pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
+namespace ns_hknpTriggerModifier_manifoldProcessCallback {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
+#define HK_DISABLE_OLD_VECTOR4_INTERFACE
+
+struct hknpBodyId
+{
+    unsigned int m_value;
+};
+
+class hkCommand
+{
+public:
+    enum PrimaryType
+    {
+        TYPE_DEBUG_DISPLAY = 0,
+        TYPE_PHYSICS_API = 1,
+        TYPE_PHYSICS_INTERNAL = 2,
+        TYPE_PHYSICS_EVENTS = 3
+    };
+
+    hkCommand(PrimaryType primaryType, unsigned short secondaryType, int sizeInBytes)
+        : m_sizePaddedTo16(static_cast<unsigned short>((sizeInBytes + 15) & ~15)), m_filterBits(0), m_primaryType(static_cast<unsigned char>(primaryType)), m_secondaryType(secondaryType)
+    {
+    }
+
+    unsigned short m_sizePaddedTo16;
+    unsigned char m_filterBits;
+    unsigned char m_primaryType;
+    unsigned short m_secondaryType;
+};
+
+struct hknpEvent : public hkCommand
+{
+    enum EventType
+    {
+        TRIGGER = 0
+    };
+
+    hknpEvent(EventType type, int sizeInBytes) : hkCommand(TYPE_PHYSICS_EVENTS, static_cast<unsigned short>(type), sizeInBytes) {}
+};
+
+struct hknpBinaryBodyEvent : public hknpEvent
+{
+    hknpBinaryBodyEvent(EventType type, int sizeInBytes, hknpBodyId bodyIdA, hknpBodyId bodyIdB) : hknpEvent(type, sizeInBytes)
+    {
+        m_bodyIds[1] = bodyIdB;
+        m_bodyIds[0] = bodyIdA;
+    }
+
+    hknpBodyId m_bodyIds[2];
+};
+
+struct hknpTriggerEvent : public hknpBinaryBodyEvent
+{
+    enum Source
+    {
+        SOURCE_BROAD_PHASE = 0,
+        SOURCE_NARROW_PHASE = 1,
+        SOURCE_CONTACT_SOLVER = 2
+    };
+
+    enum Status
+    {
+        STATUS_ENTERED = 0,
+        STATUS_EXITED = 1,
+        STATUS_UPDATED = 2
+    };
+
+    hknpTriggerEvent(hknpBodyId bodyIdA, unsigned int shapeKeyA, hknpBodyId bodyIdB, unsigned int shapeKeyB, Source source, Status status)
+        : hknpBinaryBodyEvent(TRIGGER, sizeof(hknpTriggerEvent), bodyIdA, bodyIdB), m_source(static_cast<unsigned char>(source)), m_status(static_cast<unsigned char>(status))
+    {
+        m_shapeKeys[0] = shapeKeyA;
+        m_shapeKeys[1] = shapeKeyB;
+    }
+
+    unsigned char m_source;
+    unsigned char m_status;
+    unsigned int m_shapeKeys[2];
+};
+
+class hkBlockStreamCommandWriter
+{
+public:
+    virtual ~hkBlockStreamCommandWriter();
+    virtual void unknown008();
+    virtual void unknown010();
+    virtual void unknown018();
+    virtual void exec(const hkCommand& command);
+};
+
+class hknpSimulationThreadContext
+{
+public:
+    unsigned char unknown000[0x3a0];
+    hkPadSpu<hkBlockStreamCommandWriter*> m_commandWriter;
+    unsigned char unknown3a8[0x38];
+};
+
+class hknpBody;
+class hknpShape;
+
+class hknpBody
+{
+public:
+    hkTransformf m_transform;
+    unsigned int m_flags;
+    unsigned int m_collisionFilterInfo;
+    const hknpShape* m_shape;
+    unsigned char unknown050[16];
+    hknpBodyId m_id;
+};
+
+struct hknpMaterial
+{
+    hkStringPtr m_name;
+    unsigned int m_isExclusive;
+    unsigned int m_flags;
+    unsigned char m_triggerType;
+    hkUFloat8 m_triggerManifoldTolerance;
+};
+
+struct hknpCdBodyBase
+{
+    const hknpBody* m_body;
+    unsigned char unknown008[0x18];
+    const hknpMaterial* m_material;
+    unsigned int m_shapeKey;
+    unsigned char unknown02c[4];
+};
+
+struct hknpCdBody : public hknpCdBodyBase
+{
+    const hknpShape* m_leafShape;
+    const hkTransformf* m_transform;
+};
+
+struct hknpManifoldCollisionCache
+{
+    enum SolverFlag
+    {
+        WAS_TRIGGER_ENTERED = 8,
+        WAS_TRIGGER_PENETRATING = 0x10
+    };
+
+    unsigned char unknown000[0xc];
+    unsigned short m_linearTim;
+    unsigned short m_qualityFlagsOrTriggerFlags;
+    unsigned char unknown010[0x13];
+    unsigned char m_solverFlags;
+    unsigned int m_enabledModifiers;
+    void* m_triggerData;
+    unsigned short m_triggerState;
+    unsigned char unknown032[6];
+    unsigned short m_maxNumContacts;
+    unsigned char m_numContacts;
+    unsigned char unknown03b[0x15];
+};
+
+struct hkcdManifold4
+{
+    int m_numPoints;
+    float m_minimumDistance;
+    unsigned char unknown008[8];
+    hkVector4f m_normal;
+    hkVector4f m_weldNormal;
+    float m_distances[4];
+    hkVector4f m_positions[4];
+};
+
+struct hknpManifoldBase : public hkcdManifold4
+{
+};
+
+struct hknpPaddedManifold : public hknpManifoldBase
+{
+    hkVector4f m_gskPosition;
+    unsigned char m_manifoldType;
+    unsigned char m_useIncreasedIterations;
+    unsigned char m_isNewSurface;
+    unsigned char m_isNewManifold;
+    int m_numVerticesOfQuad;
+    const hknpMaterial* m_materialB;
+    unsigned int m_shapeKeyA;
+    unsigned int m_shapeKeyB;
+    hknpManifoldCollisionCache* m_collisionCache;
+    hknpManifoldCollisionCache* m_collisionCacheInMainMemory;
+};
+
+struct hknpManifold : public hknpPaddedManifold
+{
+    unsigned char unknown0b8[0x48];
+};
+
+template<class T> class hkBlockStream;
+class hknpSpaceSplitter;
+
+class hknpModifierSharedData
+{
+public:
+    hkPadSpu<hkBlockStream<char>*> m_lastFrameContactData;
+    hkPadSpu<hknpSpaceSplitter*> m_spaceSplitter;
+    hkPadSpu<unsigned int> m_spaceSplitterSize;
+    hkPadSpu<const hknpSolverInfo*> m_solverInfo;
+    hkSimdFloat32 m_collisionTolerance;
+};
+
+class hknpModifier
+{
+public:
+    virtual ~hknpModifier();
+};
+
+class hknpTriggerModifier : public hknpModifier
+{
+public:
+    virtual void manifoldProcessCallback(const hknpSimulationThreadContext& tl, const hknpModifierSharedData& sharedData, const hknpCdBody& cdBodyA,
+                                         const hknpCdBody& cdBodyB, hknpManifold* __restrict manifold);
+};
+
+// src: PC_PDB_2019 0x14177ea10
+void hknpTriggerModifier::manifoldProcessCallback(const hknpSimulationThreadContext& tl, const hknpModifierSharedData& sharedData, const hknpCdBody& cdBodyA,
+                                                  const hknpCdBody& cdBodyB, hknpManifold* __restrict manifold)
+{
+    hkSimdFloat32 distance;
+    if ((cdBodyA.m_body->m_flags | cdBodyB.m_body->m_flags) & 0x10)
+    {
+        hkSimdFloat32 tolerance = hkSimdFloat32::fromFloat(cdBodyA.m_material->m_triggerManifoldTolerance);
+        tolerance.setMin(tolerance,
+                         hkSimdFloat32::fromFloat(cdBodyB.m_material->m_triggerManifoldTolerance));
+        const hkSimdFloat32 minimumDistance = hkSimdFloat32::fromFloat(manifold->m_minimumDistance);
+        hknpManifoldCollisionCache* cache = manifold->m_collisionCache;
+        if (minimumDistance.isLessZero())
+        {
+            cache->m_solverFlags |= hknpManifoldCollisionCache::WAS_TRIGGER_PENETRATING;
+            if (!(cache->m_solverFlags & hknpManifoldCollisionCache::WAS_TRIGGER_ENTERED))
+            {
+                unsigned int shapeKeyA = cdBodyA.m_shapeKey;
+                unsigned int shapeKeyB = cdBodyB.m_shapeKey;
+                hknpBodyId bodyIdB = cdBodyB.m_body->m_id;
+                std::atomic_signal_fence(std::memory_order_seq_cst); // Q14: ordering fence before the event is filled in
+                hknpTriggerEvent event(cdBodyA.m_body->m_id, shapeKeyA, bodyIdB, shapeKeyB, hknpTriggerEvent::SOURCE_NARROW_PHASE, hknpTriggerEvent::STATUS_ENTERED);
+                tl.m_commandWriter->exec(event);
+                cache->m_solverFlags |= hknpManifoldCollisionCache::WAS_TRIGGER_ENTERED;
+            }
+        }
+        else
+        {
+            cache->m_solverFlags &= ~static_cast<unsigned char>(hknpManifoldCollisionCache::WAS_TRIGGER_PENETRATING);
+        }
+        distance.setAbs(minimumDistance);
+        distance.add(tolerance);
+    }
+    else
+    {
+        distance = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
+    }
+    hkSimdFloat32 scaled = sharedData.m_solverInfo->m_distanceToLinearTim * distance;
+    manifold->m_manifoldType = 1;
+    scaled.storeSaturateUint16(&manifold->m_collisionCache->m_linearTim);
+}
+}   // namespace ns_hknpTriggerModifier_manifoldProcessCallback
+#pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
+
 // @f4 0x14177ec00
 namespace ns_hknpTriggerModifier_manifoldDestroyedCallback {
 // src: PC_PDB_2019 0x14177ec00 (function name, parameter names)
@@ -490,3 +764,294 @@ void hknpTriggerModifier_postContactJacobianSetup(uint64_t argument1,int64_t arg
   return;
 }
 }   // namespace ns_hknpTriggerModifier_postContactJacobianSetup
+
+// @f4 0x14177ed10
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hknpTriggerModifier_postContactSolve {
+// src: PC_PDB_2019 0x14177ed10
+
+#ifndef HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#endif
+
+struct hknpContactJacobian;
+struct hknpManifoldCollisionCache;
+
+struct hknpContactSolverType
+{
+    enum Enum {};
+};
+
+struct hknpBodyIdBaseDiscriminant {};
+
+struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
+{
+    hknpBodyId() {}
+    explicit hknpBodyId(int value) : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(value) {}
+    hknpBodyId(const hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>& handle)
+        : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(handle) {}
+};
+
+struct hknpMaterialIdBaseDiscriminant {};
+
+struct hknpMaterialId : public hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>
+{
+    hknpMaterialId() {}
+    explicit hknpMaterialId(int value) : hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>(value) {}
+    hknpMaterialId(const hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>& handle)
+        : hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>(handle) {}
+};
+
+class hkCommand
+{
+public:
+    enum PrimaryType {};
+    unsigned short m_sizePaddedTo16;
+    unsigned char m_filterBits;
+    hkEnum<hkCommand::PrimaryType, unsigned char> m_primaryType;
+    unsigned short m_secondaryType;
+};
+
+class hkSecondaryCommandDispatcher : public hkReferencedObject
+{
+public:
+};
+
+class hkBlockStreamCommandWriter : public hkSecondaryCommandDispatcher
+{
+public:
+    virtual void sendCommand(const hkCommand& cmd) = 0;
+};
+
+struct hknpValidateTriggerEventCommand : public hkCommand
+{
+    hknpValidateTriggerEventCommand()
+    {
+        m_sizePaddedTo16 = sizeof(hknpValidateTriggerEventCommand);
+        m_filterBits = 0;
+        m_primaryType = static_cast<hkCommand::PrimaryType>(2);
+        m_secondaryType = 2;
+    }
+
+    hknpBodyId m_bodyIdA;
+    hknpBodyId m_bodyIdB;
+    const hknpContactJacobian* m_contactJacobian;
+    unsigned char m_manifoldIndex;
+    unsigned char m_solverType;
+    unsigned short unk1a;
+    unsigned int unk1c;
+};
+
+struct hknpTriggerEvent : public hkCommand
+{
+    hknpTriggerEvent()
+    {
+        m_sizePaddedTo16 = sizeof(hknpTriggerEvent);
+        m_filterBits = 0;
+        m_primaryType = static_cast<hkCommand::PrimaryType>(3);
+        m_secondaryType = 0;
+        m_eventType = 2;
+        m_status = 1;
+    }
+
+    hknpBodyId m_bodyIdA;
+    hknpBodyId m_bodyIdB;
+    unsigned char m_eventType;
+    unsigned char m_status;
+    unsigned short unk12;
+    unsigned int m_shapeKeyA;
+    unsigned int m_shapeKeyB;
+    unsigned int unk1c;
+};
+
+struct hknpCollisionCacheType
+{
+    enum Enum {};
+};
+
+struct hknpBodyQuality
+{
+    enum FlagsEnum {};
+};
+
+struct hknpCollisionCache
+{
+    hknpBodyId m_bodyA;
+    hknpBodyId m_bodyB;
+    hkEnum<hknpCollisionCacheType::Enum, unsigned char> m_type;
+    unsigned char m_sizeDiv16;
+    unsigned short m_scratch;
+    unsigned short m_linearTim;
+    hkFlags<hknpBodyQuality::FlagsEnum, unsigned short> m_qualityFlagsOrTriggerFlags;
+};
+
+struct hkPackedUnitVector8
+{
+    unsigned int m_packed;
+};
+
+namespace hkcdGsk {
+    struct Cache
+    {
+        unsigned char m_vtx0;
+        unsigned char m_vtx1;
+        unsigned char m_vtx2;
+        unsigned char m_vtx3;
+        unsigned char m_dimAb;
+    };
+}
+
+struct hknpGskCollisionCache : public hknpCollisionCache
+{
+    hkcdGsk::Cache m_gskCache;
+    unsigned char m_propertyKeysUsed;
+    hknpMaterialId m_shapeBmaterialId;
+    unsigned int m_propertyOffsets;
+    hkPackedUnitVector8 m_separatingNormal;
+};
+
+struct hknpManifoldSolverInfo
+{
+    enum FlagsEnum {};
+    hkHalf m_frictionRhsMultiplier;
+    unsigned char m_manifoldIndex;
+    hkFlags<hknpManifoldSolverInfo::FlagsEnum, unsigned char> m_flags;
+};
+
+struct hknpManifoldCollisionCache : public hknpGskCollisionCache
+{
+    hknpManifoldSolverInfo m_manifoldSolverInfo;
+    unsigned int m_collisionFlags;
+    void* m_contactJacobianBlock;
+    unsigned short m_contactJacobianOffset;
+};
+
+struct hknpInplaceTriangleShapePlaceholder
+{
+    __m128 m_vec00; __m128 m_vec01; __m128 m_vec02; __m128 m_vec03;
+    __m128 m_vec04; __m128 m_vec05; __m128 m_vec06; __m128 m_vec07;
+    __m128 m_vec08; __m128 m_vec09; __m128 m_vec10; __m128 m_vec11;
+    __m128 m_vec12; __m128 m_vec13; __m128 m_vec14;
+};
+
+struct hkBlockStreamCommandPlaceholder
+{
+    __m128 m_blk00; __m128 m_blk01; __m128 m_blk02; __m128 m_blk03;
+    __m128 m_blk04; __m128 m_blk05; __m128 m_blk06; __m128 m_blk07;
+    __m128 m_blk08; __m128 m_blk09; __m128 m_blk10; __m128 m_blk11;
+    __m128 m_blk12; __m128 m_blk13; __m128 m_blk14; __m128 m_blk15;
+};
+
+class hknpSimulationThreadContext
+{
+public:
+    void* m_world;
+    const void* m_qualities;
+    unsigned int m_numQualities;
+    const void* m_materials;
+    unsigned int m_numMaterials;
+    const void* m_motionProperties;
+    void* m_modifierManager;
+    const void* m_shapeTagCodec;
+    hknpContactSolverType::Enum m_contactSolverType;
+    unsigned int unk044;
+    unsigned __int64 unk048;
+    hknpInplaceTriangleShapePlaceholder m_triangleShapePrototype0;
+    hknpInplaceTriangleShapePlaceholder m_triangleShapePrototype1;
+    void* m_triangleShapePrototypePtr0;
+    void* m_triangleShapePrototypePtr1;
+    void* m_deactivationData;
+    void* m_solverStepInfo;
+    void* m_deactivationStepInfo;
+    void* m_cellIdxToGlobalSolverId;
+    void* m_spaceSplitterData;
+    bool m_useHeapMemoryForJacobians;
+    void* m_tempAllocator;
+    void* m_heapAllocator;
+    void* m_jacobianAllocator;
+    void* m_jacInjector0;
+    void* m_jacInjector1;
+    void* m_jacInjector2;
+    hkBlockStreamCommandPlaceholder m_commandBlockStream;
+    hkPadSpu<hkBlockStreamCommandWriter*> m_commandWriter;
+};
+
+namespace hknpContactJacobianUtil
+{
+    unsigned int getShapeKeyA(hknpContactSolverType::Enum solverType, const hknpContactJacobian* jac);
+    unsigned int getShapeKeyB(hknpContactSolverType::Enum solverType, const hknpContactJacobian* jac);
+}
+
+hknpBodyId hknpContactJacobianUtil_getBodyIdA(hknpContactSolverType::Enum solverType, const hknpContactJacobian* jac);
+hknpBodyId hknpContactJacobianUtil_getBodyIdB(hknpContactSolverType::Enum solverType, const hknpContactJacobian* jac);
+
+class hknpModifier
+{
+public:
+    struct ContactSolverCallbackInput
+    {
+        const hknpContactJacobian* m_contactJacobian;
+        const hknpContactJacobian* m_contactJacobianInMainMemory;
+        hknpManifoldCollisionCache* m_collisionCache;
+        int m_manifoldIndex;
+        unsigned int m_wasImpulseClipped;
+    };
+
+    virtual ~hknpModifier();
+};
+
+class hknpTriggerModifier : public hknpModifier
+{
+public:
+    virtual void postContactSolve(
+        const hknpSimulationThreadContext& tl,
+        const hknpModifier::ContactSolverCallbackInput& input,
+        const hkVector4f& contactImpulses,
+        float frictionFactor);
+};
+
+void hknpTriggerModifier::postContactSolve(
+    const hknpSimulationThreadContext& tl,
+    const hknpModifier::ContactSolverCallbackInput& input,
+    const hkVector4f& contactImpulses,
+    float frictionFactor)
+{
+    hknpManifoldCollisionCache* cache = input.m_collisionCache;
+
+    hknpBodyId bodyIdA = hknpContactJacobianUtil_getBodyIdA(tl.m_contactSolverType, input.m_contactJacobian);
+    hknpBodyId bodyIdB = hknpContactJacobianUtil_getBodyIdB(tl.m_contactSolverType, input.m_contactJacobian);
+
+    unsigned int shapeKeyA = hknpContactJacobianUtil::getShapeKeyA(tl.m_contactSolverType, input.m_contactJacobian);
+    unsigned int shapeKeyB = hknpContactJacobianUtil::getShapeKeyB(tl.m_contactSolverType, input.m_contactJacobian);
+
+    const unsigned char flags = cache->m_manifoldSolverInfo.m_flags.get();
+    const unsigned char wasEnterEventRaised = flags & 0x10;
+    const unsigned char isInside = flags & 8;
+
+    if (!isInside && input.m_wasImpulseClipped)
+    {
+        hknpValidateTriggerEventCommand command;
+        command.m_bodyIdA = bodyIdA;
+        command.m_bodyIdB = bodyIdB;
+        command.m_contactJacobian = input.m_contactJacobian;
+        command.m_manifoldIndex = static_cast<unsigned char>(input.m_manifoldIndex);
+        command.m_solverType = static_cast<unsigned char>(tl.m_contactSolverType);
+        tl.m_commandWriter->sendCommand(command);
+    }
+    else if (isInside && !input.m_wasImpulseClipped && !wasEnterEventRaised)
+    {
+        hknpTriggerEvent event;
+        event.m_bodyIdA = bodyIdA;
+        event.m_bodyIdB = bodyIdB;
+        event.m_shapeKeyA = shapeKeyA;
+        event.m_shapeKeyB = shapeKeyB;
+        tl.m_commandWriter->sendCommand(event);
+        cache->m_manifoldSolverInfo.m_flags.clear(0x18);
+    }
+
+    cache = input.m_collisionCache;
+    cache->m_contactJacobianBlock = 0;
+    cache->m_contactJacobianOffset = 0;
+}
+}   // namespace ns_hknpTriggerModifier_postContactSolve
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

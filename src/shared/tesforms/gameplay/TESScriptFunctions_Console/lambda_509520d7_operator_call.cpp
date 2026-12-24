@@ -102,15 +102,15 @@ public:
     void operator()(BSGeometry* apGeometry) const;
 };
 
-void lambda_093af637_operator_call(lambda_093af637cfdd26c79d71b8c128ffd86f& arTintGeomFunc, BSGeometry* apGeometry);   // src: PDB 1.10.155 0x140535050
+void TESScriptFunctions_Console_lambda_093af637_operator_call(lambda_093af637cfdd26c79d71b8c128ffd86f& arTintGeomFunc, BSGeometry* apGeometry);   // src: PDB 1.10.155 0x140535050
 
-struct Functor_140aeb440
+struct Functor
 {
     lambda_093af637cfdd26c79d71b8c128ffd86f* pTintGeomFunc;   // 0x0
 };
 
-struct NiAVObject_140aeb440;
-unsigned int Traverse_140546210(NiAVObject_140aeb440* apObject, Functor_140aeb440& arFunctor);   // src: PC_PDB_2019 0x140546210
+struct LocalNiAVObject;
+unsigned int Traverse(LocalNiAVObject* apObject, Functor& arFunctor);   // src: PC_PDB_2019 0x140546210
 
 class TESObjectREFR : public TESForm
 {
@@ -175,7 +175,7 @@ BSVisit::BSVisitControl lambda_509520d738032af47490ea18c99b4db1::operator()(NiAV
                 if (bocclides && (pGeometry->m_spGeometryData->unknown030 & 0x100000000ULL) > 0)
                     goto done;
             }
-            lambda_093af637_operator_call(tintgeomfunc, pGeometry);
+            TESScriptFunctions_Console_lambda_093af637_operator_call(tintgeomfunc, pGeometry);
         }
         else
         {
@@ -226,9 +226,9 @@ BSVisit::BSVisitControl lambda_509520d738032af47490ea18c99b4db1::operator()(NiAV
                     goto done;
             traverse:
                 {
-                    Functor_140aeb440 functor;
+                    Functor functor;
                     functor.pTintGeomFunc = &tintgeomfunc;
-                    Traverse_140546210(reinterpret_cast<NiAVObject_140aeb440*>(pFadeNode), functor);
+                    Traverse(reinterpret_cast<LocalNiAVObject*>(pFadeNode), functor);
                     result = BSVisit::kStop;
                 }
             }

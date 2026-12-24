@@ -564,7 +564,7 @@ template void hkArrayBase<hknpMaterialDescriptor>::clear();
 }   // namespace ns_hkArrayBase_hknpMaterialDescriptor_clear
 
 // @f4 0x141e06c50
-namespace ns_hkArray_clearAndDeallocate_hknpMaterialPaletteReflection {
+namespace ns_hkArray_clearAndDeallocate_hknpMaterialDescriptor {
 // src: PC_PDB_2019 0x141e06c50
 class hkContainerHeapAllocator
 {
@@ -670,4 +670,4 @@ hkArray<T, A>::~hkArray()
 	m_capacityAndFlags = 0x80000000;
 }
 template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
-}   // namespace ns_hkArray_clearAndDeallocate_hknpMaterialPaletteReflection
+}   // namespace ns_hkArray_clearAndDeallocate_hknpMaterialDescriptor

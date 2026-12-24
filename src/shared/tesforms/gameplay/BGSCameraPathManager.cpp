@@ -8,23 +8,23 @@
 #include "TESForm.h"
 
 // @f4 0x1404a1ce0
-namespace ns_lambda_3917b636_operator_call_BGSCameraPathManager {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_BGSCameraPathManager_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_BGSCameraPathManager(const uint32_t& key, void* const& item)
+bool BGSCameraPathManager_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSCameraPathManager
+}   // namespace ns_BGSCameraPathManager_lambda_3917b636_operator_call
 
 // @f4 0x1404a1d30
-namespace ns_lambda_4b841932_operator_call_BGSCameraPathManager {
+namespace ns_BGSCameraPathManager_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -44,21 +44,21 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_BGSCameraPathManager(void* unused, Record** recordSlot) {
+bool BGSCameraPathManager_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSCameraPathManager
+}   // namespace ns_BGSCameraPathManager_lambda_4b841932_operator_call
 
 // @f4 0x1404a1d80
 namespace ns_BGSCameraPathManager_ctor {
@@ -123,7 +123,7 @@ CameraPathCollection::CameraPathCollection() : current(0)
 
 // @f4 0x1404a1dd0
 namespace ns_BGSCameraPathManager_dtor {
-extern "C" void NiFree_void(void* ptr);
+extern "C" void NiFree_NiMemoryDefines(void* ptr);
 extern "C" void* NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_vftable;
 extern "C" void* NiTLargeArray_TESForm_NiTMallocInterface_TESForm_vftable;
 
@@ -141,10 +141,10 @@ struct NiTArray {
 extern "C" void BGSCameraPathManager_dtor(NiTArray* self)
 {
     self->vtable20 = &NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_vftable;
-    NiFree_void(self->unk28);
+    NiFree_NiMemoryDefines(self->unk28);
     void* ptr = self->unk08;
     self->vtable = &NiTLargeArray_TESForm_NiTMallocInterface_TESForm_vftable;
-    NiFree_void(ptr);
+    NiFree_NiMemoryDefines(ptr);
 }
 }   // namespace ns_BGSCameraPathManager_dtor
 
@@ -524,39 +524,39 @@ BGSCameraPath* BGSCameraPathManager_GetCameraPathToPlay(CameraPathCollection* co
 }   // namespace ns_BGSCameraPathManager_GetCameraPathToPlay
 
 // @f4 0x1404a22e0
-namespace ns_lambda_5195af63_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_BGSCameraPathManager_lambda_5195af63_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_5195af63_operator_call(const uint32_t& key, void* const& item)
+bool BGSCameraPathManager_lambda_5195af63_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_5195af63_operator_call
+}   // namespace ns_BGSCameraPathManager_lambda_5195af63_operator_call
 
 // @f4 0x1404a2360
-namespace ns_lambda_ab133951_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSCameraPathManager_lambda_ab133951_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_ab133951_operator_call(const uint32_t& key, void* const& item)
+bool BGSCameraPathManager_lambda_ab133951_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_ab133951_operator_call
+}   // namespace ns_BGSCameraPathManager_lambda_ab133951_operator_call
 
 // @f4 0x1404a23f0
-namespace ns_lambda_aab047e1_operator_call {
+namespace ns_BGSCameraPathManager_lambda_aab047e1_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -576,24 +576,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_aab047e1_operator_call(void* unused, Record** recordSlot) {
+bool BGSCameraPathManager_lambda_aab047e1_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_aab047e1_operator_call
+}   // namespace ns_BGSCameraPathManager_lambda_aab047e1_operator_call
 
 // @f4 0x1404a2440
-namespace ns_lambda_aab047e1_helper_func_cdecl {
+namespace ns_BGSCameraPathManager_lambda_aab047e1_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -601,49 +601,49 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_aab047e1_helper_func_cdecl(ManagedObject* const& object)
+bool BGSCameraPathManager_lambda_aab047e1_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_aab047e1_helper_func_cdecl
+}   // namespace ns_BGSCameraPathManager_lambda_aab047e1_helper_func_cdecl
 
 // @f4 0x1404a24c0
-namespace ns_lambda_ea9478a6_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSCameraPathManager_lambda_ea9478a6_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_ea9478a6_operator_call(void*, void* entry)
+bool BGSCameraPathManager_lambda_ea9478a6_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_ea9478a6_operator_call
+}   // namespace ns_BGSCameraPathManager_lambda_ea9478a6_operator_call
 
 // @f4 0x1404a24e0
-namespace ns_lambda_ea9478a6_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSCameraPathManager_lambda_ea9478a6_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_ea9478a6_helper_func_cdecl(void* const& item)
+bool BGSCameraPathManager_lambda_ea9478a6_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_ea9478a6_helper_func_cdecl
+}   // namespace ns_BGSCameraPathManager_lambda_ea9478a6_helper_func_cdecl
 
 // @f4 0x1404a2510
 namespace ns_NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_ctor {
@@ -660,7 +660,7 @@ struct NiTArray_BGSCameraPath {
 // vtable of NiTArray<BGSCameraPath*, NiTMallocInterface<BGSCameraPath*>> (src: RTTI)
 extern const void* const NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_vftable[];
 // NiTMallocInterface allocation
-void* NiMalloc_u_int64(size_t bytes);
+void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTArray<BGSCameraPath*, NiTMallocInterface<BGSCameraPath*>>(maxSize, growBy)
 NiTArray_BGSCameraPath* ConstructNiTArray_BGSCameraPath(NiTArray_BGSCameraPath* array, uint16_t maxSize, uint16_t growBy)
@@ -671,7 +671,7 @@ NiTArray_BGSCameraPath* ConstructNiTArray_BGSCameraPath(NiTArray_BGSCameraPath* 
     array->m_usSize = 0;
     array->m_usESize = 0;
     if (maxSize) {
-        array->m_pBase = (void**)NiMalloc_u_int64(sizeof(void*) * maxSize);
+        array->m_pBase = (void**)NiMalloc_uint64(sizeof(void*) * maxSize);
     } else {
         array->m_pBase = nullptr;
     }
@@ -696,7 +696,7 @@ struct NiTPrimitiveArray_BGSCameraPath {
 extern const void* const NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_vftable[];
 extern const void* const NiTPrimitiveArray_BGSCameraPath_vftable[];
 // NiTMallocInterface allocation
-void* NiMalloc_u_int64(size_t bytes);
+void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTPrimitiveArray<BGSCameraPath*>(maxSize, growBy) (base constructor inlined)
 NiTPrimitiveArray_BGSCameraPath* ConstructNiTPrimitiveArray_BGSCameraPath(NiTPrimitiveArray_BGSCameraPath* array, uint16_t maxSize, uint16_t growBy)
@@ -707,7 +707,7 @@ NiTPrimitiveArray_BGSCameraPath* ConstructNiTPrimitiveArray_BGSCameraPath(NiTPri
     array->m_usSize = 0;
     array->m_usESize = 0;
     if (maxSize) {
-        array->m_pBase = (void**)NiMalloc_u_int64(sizeof(void*) * maxSize);
+        array->m_pBase = (void**)NiMalloc_uint64(sizeof(void*) * maxSize);
     } else {
         array->m_pBase = nullptr;
     }
@@ -717,12 +717,12 @@ NiTPrimitiveArray_BGSCameraPath* ConstructNiTPrimitiveArray_BGSCameraPath(NiTPri
 }   // namespace ns_NiTPrimitiveArray_BGSCameraPath_ctor
 
 // @f4 0x1404a2600
-namespace ns_NiTArray_scalar_deleting_dtor_BGSCameraPathManager {
+namespace ns_NiTArray_scalar_deleting_dtor_BGSCameraPath {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_vftable[];
-void NiFree_void(void* ptr);
+void NiFree_NiMemoryDefines(void* ptr);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -734,15 +734,15 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* NiTArray_scalar_deleting_dtor_BGSCameraPathManager(void** self, uint32_t flags) {
+void* NiTArray_scalar_deleting_dtor_BGSCameraPath(void** self, uint32_t flags) {
     self[0] = NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_vftable;
-    NiFree_void(self[1]);
+    NiFree_NiMemoryDefines(self[1]);
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_NiTArray_scalar_deleting_dtor_BGSCameraPathManager
+}   // namespace ns_NiTArray_scalar_deleting_dtor_BGSCameraPath
 
 // @f4 0x1404a2670
 namespace ns_NiTPrimitiveArray_BGSCameraPath_scalar_deleting_dtor {
@@ -752,14 +752,14 @@ extern const void *NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_vftab
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-void *NiFree_void(void *ptr);
+void *NiFree_NiMemoryDefines(void *ptr);
 void MemoryManager_UpdateInitState(unsigned char *cbuffer, unsigned int *uiinitFence);
 void MemoryManager_Deallocate(unsigned char *cbuffer, void *ptr, int a3);
 
 void *NiTPrimitiveArray_BGSCameraPath_scalar_deleting_dtor(void *pThis, int a2)
 {
     *(const void **)(pThis) = NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_vftable;
-    NiFree_void(*(void **)((char *)pThis + 8));
+    NiFree_NiMemoryDefines(*(void **)((char *)pThis + 8));
     if ((a2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -799,8 +799,8 @@ uint32_t NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_Add(Object* obj
 
 // @f4 0x1404a2740
 namespace ns_NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_Compact {
-extern "C" void* NiMalloc_u_int64(uint64_t size);
-extern "C" void NiFree_void(void* ptr);
+extern "C" void* NiMalloc_uint64(uint64_t size);
+extern "C" void NiFree_NiMemoryDefines(void* ptr);
 
 struct Cls {
     uint8_t unk00[8];
@@ -840,7 +840,7 @@ extern "C" void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_Compact(
     self->unk12 = ax2;
     self->unk10 = ax2;
     if (ax2 != 0) {
-        void** rax = static_cast<void**>(NiMalloc_u_int64(static_cast<uint64_t>(ax2) << 3));
+        void** rax = static_cast<void**>(NiMalloc_uint64(static_cast<uint64_t>(ax2) << 3));
         self->data = rax;
         if (di < self->unk12) {
             do {
@@ -852,7 +852,7 @@ extern "C" void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_Compact(
     } else {
         self->data = nullptr;
     }
-    NiFree_void(rsi);
+    NiFree_NiMemoryDefines(rsi);
 }
 }   // namespace ns_NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_Compact
 
@@ -927,8 +927,8 @@ struct PointerArray
     uint16_t count;
 };
 
-void* NiMalloc_u_int64(size_t size);
-void NiFree_void(void* memory);
+void* NiMalloc_uint64(size_t size);
+void NiFree_NiMemoryDefines(void* memory);
 
 void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetSize(PointerArray* array, uint16_t newSize)
 {
@@ -953,7 +953,7 @@ void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetSize(PointerArra
 
     if (newSize != 0)
     {
-        array->data = static_cast<void**>(NiMalloc_u_int64(static_cast<size_t>(newSize) * 8));
+        array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(newSize) * 8));
         for (uint16_t i = 0; i < array->size; ++i)
             array->data[i] = oldData[i];
         for (uint16_t j = array->size; j < array->capacity; ++j)
@@ -964,17 +964,17 @@ void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetSize(PointerArra
         array->data = 0;
     }
 
-    NiFree_void(oldData);
+    NiFree_NiMemoryDefines(oldData);
 }
 }   // namespace ns_NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetSize
 
 // @f4 0x1429cf6a0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSCameraPathManager {
 extern unsigned char EmptyIdentifierSC_BGSCameraPathManager[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSCameraPathManager()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSCameraPathManager, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSCameraPathManager, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSCameraPathManager

@@ -69,7 +69,7 @@ extern void SetHeadTrackTargetActorsOnly(struct HighProcessData &arData, struct 
                           class Actor *apForActor, int aeType, class TESObjectREFR *apRef,
                           class BSFaceGenAnimationData *apFaceAnimData);
 extern bool Actor_IsImmobile(Actor const *self);
-extern bool AIProcess_ProcessGreet_Actor_TESTopic_TESTopicInfo_bool_bool_bool_bool(AIProcess *self, class Actor *apActor, class TESTopic *apGreetTopic,
+extern bool AIProcess_ProcessGreet_TESTopic(AIProcess *self, class Actor *apActor, class TESTopic *apGreetTopic,
                           class TESTopicInfo *apGreetTopicInfo, bool abForceSub, bool abStop,
                           bool abQue, bool abSayCallBack);
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Handle &aHandle, NiPointer<TESObjectREFR> &spSmartPointerOut);
@@ -77,7 +77,7 @@ extern bool Actor_IsKnockedOut(Actor const *self);
 extern class ActorPackage *AIProcess_GetActorPackageThatIsRunning(AIProcess *self);
 extern void AIProcess_ClearProcedureHeadTrackTarget(AIProcess *self, class Actor *apForActor, bool abHoldDefault);
 extern void Actor_EndInterruptPackage(Actor *self, bool bNotRunOnceDialogue);
-extern class TESPackage *AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess *self);
+extern class TESPackage *AIProcess_GetPackageThatIsRunning_2(AIProcess *self);
 extern class GuardPackageData const *TESPackage_GetGuardPackageData(TESPackage const *self);
 // The priority is passed as the integer 3.
 extern int Actor_RequestDetectionLevel(Actor *self, class Actor *apTarget, int aePriority);
@@ -98,11 +98,11 @@ extern void Actor_SetAngryAtPlayer(Actor *self, bool abFlag);
 extern void *operator_new(unsigned __int64 aSize);
 extern class TESWorldSpace *TESObjectREFR_GetWorldSpace(TESObjectREFR const *self);
 // Both path calls receive the address of a temporary owning pointer.
-extern void Actor_BuildRequest_Actor_2(Actor *self, void *aspRequest, class NiPoint3 const &aGoalLocation,
+extern void Actor_BuildRequest_TESObjectCELL(Actor *self, void *aspRequest, class NiPoint3 const &aGoalLocation,
                           class TESObjectCELL *apCell, class TESWorldSpace *apWorldSpace,
                           float afTargetRadius, class BSPathingAvoidNodeArray *apAvoidNodes,
                           bool bWalkingExitsOnly);
-extern bool Actor_SetPathfindingGoal_Actor(Actor *self, void *aspPathingRequest);
+extern bool Actor_SetPathfindingGoal_BSTSmartPointer(Actor *self, void *aspPathingRequest);
 extern void AIProcess_ProcessGuardStartTravelToLocation(AIProcess *self, class Actor *apActor,
                           class GuardActorPackageData *apData);
 
@@ -184,7 +184,7 @@ public:
   } options;
 };
 // The constructor returns the initialized request in the result register.
-extern PathingRequest *PathingRequest_ctor_void(void *);
+extern PathingRequest *PathingRequest_ctor(void *);
 struct RequestPtr {
   PathingRequest *ptr;
   RequestPtr(PathingRequest *p) : ptr(p) {
@@ -221,7 +221,7 @@ void ProcessGuardWaitToAttack(AIProcess *process, Actor *apActor, GuardActorPack
     if (process->pHigh->greeting) {
       greeting = true;
       if (Actor_IsImmobile(apActor))
-        AIProcess_ProcessGreet_Actor_TESTopic_TESTopicInfo_bool_bool_bool_bool(process, warned, 0, 0, false, false, false, false);
+        AIProcess_ProcessGreet_TESTopic(process, warned, 0, 0, false, false, false, false);
     }
     NiPointer<TESObjectREFR> spgeneric;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(process->hGenericLocation, spgeneric);
@@ -254,7 +254,7 @@ void ProcessGuardWaitToAttack(AIProcess *process, Actor *apActor, GuardActorPack
         if (static_cast<int>(apActor->nWeaponState) < 3)
           Methods(apActor)->DrawWeapon(apActor, true);
         if ((!greeting && !waiting) || inImmediate) {
-          TESPackage *package = AIProcess_GetPackageThatIsRunning_AIProcess_2(process);
+          TESPackage *package = AIProcess_GetPackageThatIsRunning_2(process);
           const GuardPackageData *settings = package ? TESPackage_GetGuardPackageData(package) : 0;
           int limit = settings ? settings->maxWarnings : 3;
           bool shouldWarn = apData->fGuardTimer >= fWarningTimer.Float() && !inImmediate &&
@@ -302,18 +302,18 @@ void ProcessGuardWaitToAttack(AIProcess *process, Actor *apActor, GuardActorPack
           } else if (IMovementState_RequestedMoving(&reinterpret_cast<ActorComponents *>(apActor)->movement) &&
                      IMovementState_RequestedMoving(&reinterpret_cast<ActorComponents *>(warned)->movement)) {
             void *block = operator_new(0x140);
-            RequestPtr request(block ? PathingRequest_ctor_void(block) : 0);
+            RequestPtr request(block ? PathingRequest_ctor(block) : 0);
             {
               RequestPtr base(request.ptr);
               TESObjectCELL *cell = warned->pParentCell;
-              Actor_BuildRequest_Actor_2(apActor, &base, warned->data.Location, cell, TESObjectREFR_GetWorldSpace(warned),
+              Actor_BuildRequest_TESObjectCELL(apActor, &base, warned->data.Location, cell, TESObjectREFR_GetWorldSpace(warned),
                             fGuardWarnApproachDistance.Float(), 0, false);
             }
             PathingRequest::Options &options = request.ptr->options;
             options.approach = false;
             options.follow = true;
             RequestPtr base(request.ptr);
-            Actor_SetPathfindingGoal_Actor(apActor, &base);
+            Actor_SetPathfindingGoal_BSTSmartPointer(apActor, &base);
           }
         }
       }

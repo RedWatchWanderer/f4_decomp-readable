@@ -25,7 +25,7 @@
 #include "OBJ_REFR.h"
 #include "BSScript_IVirtualMachine.h"
 
-// Thread-local flags and context (etMemContextS_2 declared in Setting.h)
+// Thread-local flags and context (etMemContextS declared in Setting.h)
 extern __declspec(thread) bool TESDataHandler_bHotLoading;     // TESDataHandler::bHotLoading
 extern __declspec(thread) bool TESDataHandler_bConstructingObject;     // TESDataHandler::bConstructingObject
 extern __declspec(thread) bool TESDataHandler_bPromoteReferences;     // TESDataHandler::bPromoteReferences
@@ -153,13 +153,13 @@ public:
 
     void Enter(MEM_CONTEXT aMemContext, bool, const char*, int)
     {
-        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS_2);
-        etMemContextS_2 = static_cast<uint32_t>(aMemContext);
+        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS);
+        etMemContextS = static_cast<uint32_t>(aMemContext);
     }
 
     void Leave()
     {
-        etMemContextS_2 = static_cast<uint32_t>(iOldMemContext);
+        etMemContextS = static_cast<uint32_t>(iOldMemContext);
     }
 
     MEM_CONTEXT iOldMemContext;
@@ -434,7 +434,7 @@ public:
         return pImpl;
     }
 };
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 class Main
 {
@@ -841,7 +841,7 @@ public:
 extern "C" bool TESFile_GetActive(const TESFile* apFile);
 extern "C" TESForm* TESForm_GetFormByEditorID_char(const char* apEditorID);
 extern "C" void TESForm_SetMaster(TESForm* apForm, bool abMaster);
-extern "C" void lambda_38d013ea_operator_call(const void* apLambda, TESForm* apChildForm, TESObjectCELL* apCell);
+extern "C" void TESDataHandler_lambda_38d013ea_operator_call(const void* apLambda, TESForm* apChildForm, TESObjectCELL* apCell);
 extern "C" bool TESObjectREFR_GetRefPersists(const TESObjectREFR* apRef);
 extern "C" TESObjectCELL* NavMesh_GetParentCell(const NavMesh* apNavMesh);
 
@@ -921,10 +921,10 @@ struct GameSettingCollectionAccessor : public SettingT<GameSettingCollection>
     static GameSettingCollection* GetCollection() { return pCollection; }
 };
 
-extern TESObjectCELL* pLastLoadedCell_2;
-extern TESWorldSpace* pLastLoadedWorld_2;
+extern TESObjectCELL* pLastLoadedCell;
+extern TESWorldSpace* pLastLoadedWorld;
 extern TESTopic* TESTopic_pLastTopic;
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern TES* tes;
 
 inline bool IsSuppressAddRefToCellSet()
@@ -938,7 +938,7 @@ struct ClearOutOfDateDataFunctor
     ClearOutOfDateDataFunctor(TESFile*& arFile) : ppFile(&arFile) {}
     void operator()(TESForm* apChildForm, TESObjectCELL* apCell) const
     {
-        lambda_38d013ea_operator_call(this, apChildForm, apCell);
+        TESDataHandler_lambda_38d013ea_operator_call(this, apChildForm, apCell);
     }
 };
 
@@ -994,10 +994,10 @@ bool TESDataHandler::ConstructObject(TESFile* pFile, bool abNoExistingForms, TES
                 switch (pForm->GetFormType())
                 {
                 case WRLD_ID:
-                    pLastLoadedWorld_2 = static_cast<TESWorldSpace*>(pForm);
+                    pLastLoadedWorld = static_cast<TESWorldSpace*>(pForm);
                     break;
                 case CELL_ID:
-                    pLastLoadedCell_2 = static_cast<TESObjectCELL*>(pForm);
+                    pLastLoadedCell = static_cast<TESObjectCELL*>(pForm);
                     break;
                 case DIAL_ID:
                     TESTopic_pLastTopic = static_cast<TESTopic*>(pForm);
@@ -1044,7 +1044,7 @@ bool TESDataHandler::ConstructObject(TESFile* pFile, bool abNoExistingForms, TES
         {
             NiPointer<TESObjectREFR> spref(static_cast<TESObjectREFR*>(pForm));
             TESObjectCELL* pCell = spref->GetSaveParentCell();
-            if (pCell && pCell != pLastLoadedCell_2)
+            if (pCell && pCell != pLastLoadedCell)
             {
                 pCell->RemoveReference(spref);
                 if (pCell->GetPersistentCell() && spref->pParentCell)
@@ -1080,7 +1080,7 @@ bool TESDataHandler::ConstructObject(TESFile* pFile, bool abNoExistingForms, TES
             else
             {
                 BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pvm;
-                pvm = BSTSingletonSDMBase_pinstanceS_45->GetVM();
+                pvm = BSTSingletonSDMBase_pinstanceS_GameVM->GetVM();
                 unsigned __int64 uiHandle = pvm->GetObjectHandlePolicy().GetHandleForObject(pForm->cFormType, pForm);
                 pvm->GetObjectBindPolicy().ClearDiskLoadedBoundInfo(uiHandle);
 
@@ -1189,14 +1189,14 @@ bool TESDataHandler::ConstructObject(TESFile* pFile, bool abNoExistingForms, TES
                 }
                 else
                 {
-                    if (!pLastLoadedWorld_2)
+                    if (!pLastLoadedWorld)
                     {
-                        pLastLoadedWorld_2 = static_cast<TESWorldSpace*>(
+                        pLastLoadedWorld = static_cast<TESWorldSpace*>(
                             static_cast<TESForm**>(pFormArrayA[WRLD_ID].data)[0]);
                     }
-                    if (!pLastLoadedWorld_2->AddCell(pCell))
+                    if (!pLastLoadedWorld->AddCell(pCell))
                     {
-                        TESObjectCELL* pExisting = pLastLoadedWorld_2->GetCellFromCellCoord(
+                        TESObjectCELL* pExisting = pLastLoadedWorld->GetCellFromCellCoord(
                             static_cast<short>(pCell->GetDataX()),
                             static_cast<short>(pCell->GetDataY()));
                         delete pCell;
@@ -1204,7 +1204,7 @@ bool TESDataHandler::ConstructObject(TESFile* pFile, bool abNoExistingForms, TES
                     }
                 }
             }
-            pLastLoadedCell_2 = pCell;
+            pLastLoadedCell = pCell;
         }
         return true;
     }
@@ -1219,7 +1219,7 @@ bool TESDataHandler::ConstructObject(TESFile* pFile, bool abNoExistingForms, TES
     case PBAR_ID:
     case PHZD_ID:
     {
-        if (!pLastLoadedCell_2 && !abIgnoreMissingLastLoadedCell)
+        if (!pLastLoadedCell && !abIgnoreMissingLastLoadedCell)
         {
             return false;
         }
@@ -1230,7 +1230,7 @@ bool TESDataHandler::ConstructObject(TESFile* pFile, bool abNoExistingForms, TES
         {
             spref = static_cast<TESObjectREFR*>(pForm);
             TESObjectCELL* pSaveParentCell = spref->GetSaveParentCell();
-            if (pSaveParentCell && pSaveParentCell == pLastLoadedCell_2)
+            if (pSaveParentCell && pSaveParentCell == pLastLoadedCell)
             {
                 bAddRefToCell = false;
             }
@@ -1254,13 +1254,13 @@ bool TESDataHandler::ConstructObject(TESFile* pFile, bool abNoExistingForms, TES
                 {
                     spref->cFormType = static_cast<unsigned char>(eFormType);
                 }
-                if (pLastLoadedCell_2->GetPersistentCell())
+                if (pLastLoadedCell->GetPersistentCell())
                 {
-                    spref->pExtraList->SetPersistentCell(pLastLoadedCell_2);
+                    spref->pExtraList->SetPersistentCell(pLastLoadedCell);
                 }
                 else
                 {
-                    spref->SetParentCell(pLastLoadedCell_2);
+                    spref->SetParentCell(pLastLoadedCell);
                 }
                 if (!listBadForms.FindPos(spref))
                 {
@@ -1270,14 +1270,14 @@ bool TESDataHandler::ConstructObject(TESFile* pFile, bool abNoExistingForms, TES
                 Actor* pActor = dynamic_cast<Actor*>(static_cast<TESObjectREFR*>(spref));
                 if (pActor)
                 {
-                    ProcessLists* pLists = BSTSingletonSDMBase_pinstanceS_15;
+                    ProcessLists* pLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
                     pLists->RemoveReference(pActor->GetActorHandle(), PROCESS_TYPE_LOW);
                 }
             }
 
             if (spref->data.pObjectReference)
             {
-                clearOutOfDateDataFunc(spref, pLastLoadedCell_2);
+                clearOutOfDateDataFunc(spref, pLastLoadedCell);
 
                 if (IsSuppressAddRefToCellSet())
                 {
@@ -1287,26 +1287,26 @@ bool TESDataHandler::ConstructObject(TESFile* pFile, bool abNoExistingForms, TES
                 if (TESDataHandler_bPromoteReferences)
                 {
                     spref->SetRefPersists(true);
-                    if ((!pLastLoadedCell_2 || !pLastLoadedCell_2->IsInterior()) && pLastLoadedWorld_2)
+                    if ((!pLastLoadedCell || !pLastLoadedCell->IsInterior()) && pLastLoadedWorld)
                     {
-                        pLastLoadedCell_2 = pLastLoadedWorld_2->GetPersistentCell();
+                        pLastLoadedCell = pLastLoadedWorld->GetPersistentCell();
                     }
                 }
 
                 if (bAddRefToCell)
                 {
-                    if (pLastLoadedCell_2)
+                    if (pLastLoadedCell)
                     {
-                        if (pLastLoadedCell_2 != spref->pParentCell)
+                        if (pLastLoadedCell != spref->pParentCell)
                         {
-                            pLastLoadedCell_2->AddReference(spref, false);
+                            pLastLoadedCell->AddReference(spref, false);
                         }
-                        if (pLastLoadedCell_2->GetPersistentCell())
+                        if (pLastLoadedCell->GetPersistentCell())
                         {
                             TESObjectCELL* pParentCell = spref->pParentCell;
                             if (pParentCell)
                             {
-                                TESObjectCELL* pCoordCell = pLastLoadedCell_2->GetWorldSpace()->GetCellFromWorldCoord(spref->data.Location);
+                                TESObjectCELL* pCoordCell = pLastLoadedCell->GetWorldSpace()->GetCellFromWorldCoord(spref->data.Location);
                                 if (pParentCell != pCoordCell)
                                 {
                                     if (pCoordCell)
@@ -1343,18 +1343,18 @@ bool TESDataHandler::ConstructObject(TESFile* pFile, bool abNoExistingForms, TES
     }
     case LAND_ID:
     {
-        if (pLastLoadedCell_2)
+        if (pLastLoadedCell)
         {
             AutoMemContext landContext(MC_GAME_TERRAIN, true, 0, 0);
-            TESObjectLAND* pLand = pLastLoadedCell_2->GetLand();
+            TESObjectLAND* pLand = pLastLoadedCell->GetLand();
             if (!pLand)
             {
                 pLand = new TESObjectLAND();
-                pLand->SetCell(pLastLoadedCell_2);
-                pLastLoadedCell_2->SetLand(pLand);
+                pLand->SetCell(pLastLoadedCell);
+                pLastLoadedCell->SetLand(pLand);
             }
             TESDataHandler::LoadForm(pLand, pFile);
-            clearOutOfDateDataFunc(pLand, pLastLoadedCell_2);
+            clearOutOfDateDataFunc(pLand, pLastLoadedCell);
         }
         return true;
     }
@@ -1380,12 +1380,12 @@ bool TESDataHandler::ConstructObject(TESFile* pFile, bool abNoExistingForms, TES
                 TESWorldSpace* pWorld = new TESWorldSpace();
                 TESDataHandler::LoadForm(pWorld, pFile);
                 BSTArray_TESForm_BSTArrayHeapAllocator_Add_TESWorldSpace(&pFormArrayA[WRLD_ID], pWorld);
-                pLastLoadedWorld_2 = pWorld;
+                pLastLoadedWorld = pWorld;
             }
             else
             {
                 TESDataHandler::LoadForm(pForm, pFile);
-                pLastLoadedWorld_2 = static_cast<TESWorldSpace*>(pForm);
+                pLastLoadedWorld = static_cast<TESWorldSpace*>(pForm);
             }
         }
         return true;

@@ -12,15 +12,15 @@
 
 // @f4 0x142546f70
 namespace ns_MovementHandlerAgentAngleGain_ctor {
-extern void* MovementHandlerAgentAngleGain_vftable[];
-extern void* MovementHandlerAgentAngleGain_vftable_2[];
+extern void* MovementHandlerAgentAngleGain_vftable_MovementAgent[];
+extern void* MovementHandlerAgentAngleGain_vftable_IMovementHandlerAgent[];
 void MovementHandlerAgent_ctor(void* apThis);
 
 void** MovementHandlerAgentAngleGain_ctor(void** apThis)
 {
 	MovementHandlerAgent_ctor(apThis);
-	apThis[0] = MovementHandlerAgentAngleGain_vftable;
-	apThis[3] = MovementHandlerAgentAngleGain_vftable_2;
+	apThis[0] = MovementHandlerAgentAngleGain_vftable_MovementAgent;
+	apThis[3] = MovementHandlerAgentAngleGain_vftable_IMovementHandlerAgent;
 	return apThis;
 }
 }   // namespace ns_MovementHandlerAgentAngleGain_ctor
@@ -123,7 +123,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -133,7 +133,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -148,7 +148,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<MovementAgent>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(key, creator);
+        BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
     }
 };
 
@@ -194,7 +194,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -204,7 +204,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -218,14 +218,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentAngleGain, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<MovementAgent>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(key, creator);
+    BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentAngleGain
 
 // @f4 0x142547720
 namespace ns_AutoRegisterMovementAgentCreator_MovementHandlerAgentAngleGain_ctor {
 // Vtables stored into the object during construction.
-extern void* AutoRegisterFactory_vftable_587;
+extern void* AutoRegisterFactory_vftable_MovementHandlerAgentAngleGain;
 extern void* AutoRegisterMovementAgentCreator_MovementHandlerAgentAngleGain_vftable;
 
 struct FactoryBase {
@@ -238,18 +238,18 @@ struct CreatorObject {
     void* vtable;
 };
 
-FactoryBase* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(CreatorObject* object);
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
+FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
+void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
 CreatorObject* AutoRegisterMovementAgentCreator_MovementHandlerAgentAngleGain_ctor(CreatorObject* object, void* manager, bool flag)
 {
-    object->vtable = &AutoRegisterFactory_vftable_587;
+    object->vtable = &AutoRegisterFactory_vftable_MovementHandlerAgentAngleGain;
     CreatorObject* self = object;
-    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(object);
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(&base->field_08, manager, &self);
+    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
     object->vtable = &AutoRegisterMovementAgentCreator_MovementHandlerAgentAngleGain_vftable;
     MovementAgent_RegisterSaveType(flag, manager);
     return object;
@@ -424,9 +424,9 @@ void MemoryManager_UpdateInitState(void* manager, int* initState);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
 // src: RTTI vtable ??_7MovementHandlerAgentAngleGain@@6B@
-extern const void* const MovementHandlerAgentAngleGain_vftable[];
+extern const void* const MovementHandlerAgentAngleGain_vftable_MovementAgent[];
 // src: RTTI vtable ??_7MovementHandlerAgentAngleGain@@6BIMovementHandlerAgent@@@
-extern const void* const MovementHandlerAgentAngleGain_vftable_2[];
+extern const void* const MovementHandlerAgentAngleGain_vftable_IMovementHandlerAgent[];
 
 // MovementHandlerAgentAngleGain (src: RTTI), 0x20 bytes
 struct MovementHandlerAgentAngleGain {
@@ -446,8 +446,8 @@ MovementHandlerAgentAngleGain* CreateMovementHandlerAgentAngleGain()
     MovementHandlerAgentAngleGain* object = static_cast<MovementHandlerAgentAngleGain*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MovementHandlerAgentAngleGain), 0, false));
     if (object) {
         MovementHandlerAgent_ctor(object);
-        object->vtable = MovementHandlerAgentAngleGain_vftable;
-        object->vtableIMovementHandlerAgent = MovementHandlerAgentAngleGain_vftable_2;
+        object->vtable = MovementHandlerAgentAngleGain_vftable_MovementAgent;
+        object->vtableIMovementHandlerAgent = MovementHandlerAgentAngleGain_vftable_IMovementHandlerAgent;
         return object;
     }
     return 0;
@@ -538,17 +538,17 @@ namespace ns_init_autoRegisterMovementHandlerAgentAngleGain {
 extern "C" char typeString_MovementHandlerAgentAngleGain;
 extern "C" unsigned int S4_MovementHandlerAgentAngleGain;
 extern "C" void* autoRegisterMovementHandlerAgentAngleGain;
-extern "C" char AutoRegisterFactory_vftable_587;
+extern "C" char AutoRegisterFactory_vftable_MovementHandlerAgentAngleGain;
 extern "C" char AutoRegisterMovementAgentCreator_MovementHandlerAgentAngleGain_vftable;
-extern "C" char string_2686;
+extern "C" char str_Angle_Gain;
 extern "C" char atexit_MovementHandlerAgentAngleGain_QClassAgentType_typeString;
 extern "C" char atexit_autoRegisterMovementHandlerAgentAngleGain;
 extern "C" void BSFixedString_ctor_char(void* str, const char* text);
 extern "C" void atexit_atonexit(void (*fn)());
-extern "C" void* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* crc, unsigned __int64 value, int mode);
-extern "C" bool BSTScatterTableKernel_SetAt_MovementHandlerAgentAnimationDriven(void* table, void* entries, unsigned int crc, const void* key, void** value, void* functor);
-extern "C" void BSTScatterTableBase_Rehash_MovementHandlerAgentAnimationDriven(void* table);
+extern "C" void* BSTSingletonImplicit_QInstance_MovementAgent();
+extern "C" void BSCRC32_GenerateCRC_uint64(unsigned int* crc, unsigned __int64 value, int mode);
+extern "C" bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(void* table, void* entries, unsigned int crc, const void* key, void** value, void* functor);
+extern "C" void BSTScatterTableBase_Rehash_MovementAgent(void* table);
 extern "C" void MovementAgent_RegisterSaveType(unsigned char flags, const void* name);
 
 void init_autoRegisterMovementHandlerAgentAngleGain()
@@ -557,26 +557,26 @@ void init_autoRegisterMovementHandlerAgentAngleGain()
 	if ((guard & 1) == 0)
 	{
 		S4_MovementHandlerAgentAngleGain = guard | 1;
-		BSFixedString_ctor_char(&typeString_MovementHandlerAgentAngleGain, &string_2686);
+		BSFixedString_ctor_char(&typeString_MovementHandlerAgentAngleGain, &str_Angle_Gain);
 		atexit_atonexit((void (*)())&atexit_MovementHandlerAgentAngleGain_QClassAgentType_typeString);
 	}
 
-	void* factory = &AutoRegisterFactory_vftable_587;
+	void* factory = &AutoRegisterFactory_vftable_MovementHandlerAgentAngleGain;
 	autoRegisterMovementHandlerAgentAngleGain = factory;
 	{
 		void* factoryObj = &autoRegisterMovementHandlerAgentAngleGain;
 		void* table;
 		{
-			void* mgr = BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+			void* mgr = BSTSingletonImplicit_QInstance_MovementAgent();
 			table = (char*)mgr + 8;
 		}
 		unsigned int crc;
-		BSCRC32_GenerateCRC_u_int_u_int64_u_int(&crc, *(unsigned __int64*)&typeString_MovementHandlerAgentAngleGain, 0);
+		BSCRC32_GenerateCRC_uint64(&crc, *(unsigned __int64*)&typeString_MovementHandlerAgentAngleGain, 0);
 		unsigned int crcVal = crc;
 		char functor;
 		void** valueSlot = &factoryObj;
-		while (!BSTScatterTableKernel_SetAt_MovementHandlerAgentAnimationDriven(table, *(void**)((char*)table + 0x618), crcVal, &typeString_MovementHandlerAgentAngleGain, valueSlot, &functor))
-			BSTScatterTableBase_Rehash_MovementHandlerAgentAnimationDriven(table);
+		while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(table, *(void**)((char*)table + 0x618), crcVal, &typeString_MovementHandlerAgentAngleGain, valueSlot, &functor))
+			BSTScatterTableBase_Rehash_MovementAgent(table);
 	}
 
 	void* vt2 = &AutoRegisterMovementAgentCreator_MovementHandlerAgentAngleGain_vftable;

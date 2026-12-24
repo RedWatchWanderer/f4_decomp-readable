@@ -892,7 +892,7 @@ struct hkMonitorStreamHolder
 };
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 inline void hkTimerRecord(hkMonitorStreamHolder* stream, const char* label)
 {
 	if (stream->m_cursor < stream->m_end)
@@ -918,7 +918,7 @@ void hknpHybridBroadPhase::findNewPairs(hknpSimulationThreadContext const& conte
 			hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>::queryTreeCollision(context, collisionFilter, treeA, treeB, newPairsWriter, previousAabbs);
 		}
 	}
-	hkTimerRecord((hkMonitorStreamHolder*)TlsGetValue(hkMonitorStream_m_instance), string_92);
+	hkTimerRecord((hkMonitorStreamHolder*)TlsGetValue(hkMonitorStream_m_instance), str_Et);
 }
 }   // namespace ns_hknpHybridBroadPhase_findNewPairs
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

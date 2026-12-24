@@ -165,8 +165,8 @@ namespace Scaleform
                 namespace fl_vec
                 {
                     // the game calls the Vector length getter at this (unnamed) address
-                    void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_lengthGet_u_long(Vector_uint* self, unsigned long& result);
-                    inline unsigned long Vector_uint::GetLength() { unsigned long r; Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_lengthGet_u_long(this, r); return r; }
+                    void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_lengthGet_ulong(Vector_uint* self, unsigned long& result);
+                    inline unsigned long Vector_uint::GetLength() { unsigned long r; Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_lengthGet_ulong(this, r); return r; }
                 }
 
                 namespace fl_display

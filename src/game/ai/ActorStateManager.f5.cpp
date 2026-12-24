@@ -86,10 +86,10 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS_2);
-        etMemContextS_2 = memContext;
+        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS);
+        etMemContextS = memContext;
     }
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
 private:
     MEM_CONTEXT iOldMemContext;
@@ -525,19 +525,19 @@ public:
 // src: PDB 1.10.155 (class, base, members, the nested enumeration and structure)
 // A global with no name in the shared map, read at its use through its placeholder (fsBowAttackStart,
 // src: PDB 1.10.155).
-extern BSFixedString fsBowAttackStart_ActorStateManager;
+extern BSFixedString fsBowAttackStart;
 // A global with no name in the shared map, read at its use through its placeholder
 // (fspa_KillingBlow, src: PDB 1.10.155).
-extern BSFixedString fspa_KillingBlow_ActorStateManager;
+extern BSFixedString fspa_KillingBlow;
 // A global with no name in the shared map, read at its use through its placeholder (fsAttackRelease,
 // src: PDB 1.10.155).
-extern BSFixedString fsAttackRelease_ActorStateManager;
+extern BSFixedString fsAttackRelease;
 // A global with no name in the shared map, read at its use through its placeholder (fsblockStart,
 // src: PDB 1.10.155).
-extern BSFixedString fsblockStart_ActorStateManager;
+extern BSFixedString fsblockStart;
 // A global with no name in the shared map, read at its use through its placeholder (fsblockStop,
 // src: PDB 1.10.155).
-extern BSFixedString fsblockStop_ActorStateManager;
+extern BSFixedString fsblockStop;
 // A global with no name in the shared map, read at its use through its placeholder
 // (FixedStrings::strSyncJumpState, src: PDB 1.10.155).
 extern BSFixedString FixedStrings_strSyncJumpState;
@@ -648,15 +648,15 @@ void SetStatesAfterAction(BGSActionData& arData, bool abAnimGraphStarted)
                     pTarget->StartKillMove(pActor);
                 }
             }
-            else if (arData.AnimEvent.pData == fsBowAttackStart_ActorStateManager.pData)
+            else if (arData.AnimEvent.pData == fsBowAttackStart.pData)
             {
                 pActor->SetAttackState(equipIndex, ATTACK_STATE_BOW_DRAW);
             }
-            else if (arData.AnimEvent.pData == fspa_KillingBlow_ActorStateManager.pData)
+            else if (arData.AnimEvent.pData == fspa_KillingBlow.pData)
             {
                 pActor->SetAttackState(equipIndex, ATTACK_STATE_DRAW);
             }
-            else if (arData.AnimEvent.pData == fsAttackRelease_ActorStateManager.pData)
+            else if (arData.AnimEvent.pData == fsAttackRelease.pData)
             {
                 ATTACK_STATE_ENUM attackState = pActor->GetAttackState(equipIndex);   // Q14: the current attack state, kept for the bytes (the PDB lists no such local)
                 if (attackState == ATTACK_STATE_BOW_DRAWN)
@@ -682,7 +682,7 @@ void SetStatesAfterAction(BGSActionData& arData, bool abAnimGraphStarted)
     }
 
     if (arData.QAction() == BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().QDefaultObject(DO_ACTION_LEFTATTACK) &&
-            arData.AnimEvent.pData == fsblockStart_ActorStateManager.pData && pActor->GetCurrentShield().QObject())
+            arData.AnimEvent.pData == fsblockStart.pData && pActor->GetCurrentShield().QObject())
     {
         BGSEquipIndex equipIndex(arData.ActionData.uiData);   // Q14: the equip index carried through the weapon calls, kept for the bytes (the PDB lists no such local)
         TESObjectWEAP* pWeapon = pActor->GetCurrentWeapon(equipIndex).QObject();   // Q14: the weapon in hand for the blocking test, kept for the bytes (the PDB lists no such local)
@@ -694,7 +694,7 @@ void SetStatesAfterAction(BGSActionData& arData, bool abAnimGraphStarted)
             pActor->SetWantBlocking(true);
     }
     else if (arData.QAction() == BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().QDefaultObject(DO_ACTION_LEFTRELEASE) &&
-             arData.AnimEvent.pData == fsblockStop_ActorStateManager.pData)
+             arData.AnimEvent.pData == fsblockStop.pData)
     {
         pActor->SetWantBlocking(false);
     }

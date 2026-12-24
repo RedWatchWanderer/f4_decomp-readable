@@ -6,7 +6,7 @@
 #include <intrin.h>
 
 // @f4 0x1407ec4e0
-namespace ns_BGSStoryEvent_ctor_void {
+namespace ns_BGSStoryEvent_ctor {
 struct Object
 {
 	unsigned __int64 u0;
@@ -19,7 +19,7 @@ struct Object
 };
 
 
-Object* BGSStoryEvent_ctor_void(Object* apThis)
+Object* BGSStoryEvent_ctor(Object* apThis)
 {
 	apThis->u0 = 0xffffffffffffffff;
 	apThis->u8 = 0;
@@ -30,10 +30,10 @@ Object* BGSStoryEvent_ctor_void(Object* apThis)
 	apThis->u30 = 0;
 	return apThis;
 }
-}   // namespace ns_BGSStoryEvent_ctor_void
+}   // namespace ns_BGSStoryEvent_ctor
 
 // @f4 0x1407ec510
-namespace ns_BGSStoryEvent_ctor_BGSStoryEvent {
+namespace ns_BGSStoryEvent_ctor_2 {
 struct Base {
   uint32_t first;
   uint32_t second;
@@ -43,7 +43,7 @@ struct Record : Base {
   uint8_t data[0x30];
 };
 
-Record *BGSStoryEvent_ctor_BGSStoryEvent(Record *output, const Record *input) {
+Record *BGSStoryEvent_ctor_2(Record *output, const Record *input) {
   static_cast<Base *>(output)->first = static_cast<const Base *>(input)->first;
   static_cast<Base *>(output)->second =
       static_cast<const Base *>(input)->second;
@@ -53,7 +53,7 @@ Record *BGSStoryEvent_ctor_BGSStoryEvent(Record *output, const Record *input) {
            sizeof(input->data));
   return output;
 }
-}   // namespace ns_BGSStoryEvent_ctor_BGSStoryEvent
+}   // namespace ns_BGSStoryEvent_ctor_2
 
 // @f4 0x1407ec690
 namespace ns_BGSStoryEvent_operator_assign {
@@ -634,47 +634,47 @@ extern "C" bool BGSStoryEvent_CheckMemberType(Cls* self, uint32_t index, uint32_
 }   // namespace ns_BGSStoryEvent_CheckMemberType
 
 // @f4 0x1407ecc10
-namespace ns_lambda_28310e12_operator_call {
+namespace ns_BGSStoryEvent_lambda_28310e12_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_28310e12_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSStoryEvent_lambda_28310e12_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_28310e12_operator_call
+}   // namespace ns_BGSStoryEvent_lambda_28310e12_operator_call
 
 // @f4 0x1407ecc90
-namespace ns_lambda_6b3a5d69_operator_call {
+namespace ns_BGSStoryEvent_lambda_6b3a5d69_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_6b3a5d69_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSStoryEvent_lambda_6b3a5d69_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_6b3a5d69_operator_call
+}   // namespace ns_BGSStoryEvent_lambda_6b3a5d69_operator_call
 
 // @f4 0x1407ecd20
-namespace ns_lambda_1f1a354c_operator_call {
+namespace ns_BGSStoryEvent_lambda_1f1a354c_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -686,27 +686,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_1f1a354c_operator_call(void* context, Entry** item)
+bool BGSStoryEvent_lambda_1f1a354c_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_1f1a354c_operator_call
+}   // namespace ns_BGSStoryEvent_lambda_1f1a354c_operator_call
 
 // @f4 0x1407ecd70
-namespace ns_lambda_1f1a354c_helper_func_cdecl {
+namespace ns_BGSStoryEvent_lambda_1f1a354c_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -714,59 +714,59 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_1f1a354c_helper_func_cdecl(ManagedObject* const& object)
+bool BGSStoryEvent_lambda_1f1a354c_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_1f1a354c_helper_func_cdecl
+}   // namespace ns_BGSStoryEvent_lambda_1f1a354c_helper_func_cdecl
 
 // @f4 0x1407ecdf0
-namespace ns_lambda_b7632754_operator_call {
+namespace ns_BGSStoryEvent_lambda_b7632754_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_b7632754_operator_call(void*, void** handle)
+bool BGSStoryEvent_lambda_b7632754_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_b7632754_operator_call
+}   // namespace ns_BGSStoryEvent_lambda_b7632754_operator_call
 
 // @f4 0x1407ece10
-namespace ns_lambda_b7632754_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSStoryEvent_lambda_b7632754_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_b7632754_helper_func_cdecl(void* const& item)
+bool BGSStoryEvent_lambda_b7632754_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_b7632754_helper_func_cdecl
+}   // namespace ns_BGSStoryEvent_lambda_b7632754_helper_func_cdecl
 
 // @f4 0x142a6af20
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSStoryEvent {
 extern unsigned char EmptyIdentifierSC_BGSStoryEvent[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSStoryEvent()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSStoryEvent, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSStoryEvent, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSStoryEvent
 

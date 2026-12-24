@@ -14,12 +14,12 @@ namespace ns_finishLoadedObjecthkpVehicleFrictionDescription {
 extern void* hkpVehicleFrictionDescription_vftable[]; // ??_7hkpVehicleFrictionDescription@@6B@
 
 // src: RTTI (hkpVehicleFrictionDescription, finished in place after loading: only the vtable is set)
-struct hkpVehicleFrictionDescription_141dfec00
+struct LocalHkpVehicleFrictionDescription
 {
     void** vtable;
 };
 
-void finishLoadedObjecthkpVehicleFrictionDescription(hkpVehicleFrictionDescription_141dfec00* object)
+void finishLoadedObjecthkpVehicleFrictionDescription(LocalHkpVehicleFrictionDescription* object)
 {
     if (object)
         object->vtable = hkpVehicleFrictionDescription_vftable;
@@ -96,12 +96,12 @@ void* hkpVehicleFrictionStatus_AxisStatus_ctor_hkFinishLoadedObjectFlag(void* ob
 }   // namespace ns_hkpVehicleFrictionStatus_AxisStatus_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141dfec90
-namespace ns_hkpVehicleFrictionStatus_AxisStatus_ctor_void {
-void* hkpVehicleFrictionStatus_AxisStatus_ctor_void(void* value)
+namespace ns_hkpVehicleFrictionStatus_AxisStatus_ctor_hkpVehicleFrictionReflection {
+void* hkpVehicleFrictionStatus_AxisStatus_ctor_hkpVehicleFrictionReflection(void* value)
 {
     return value;
 }
-}   // namespace ns_hkpVehicleFrictionStatus_AxisStatus_ctor_void
+}   // namespace ns_hkpVehicleFrictionStatus_AxisStatus_ctor_hkpVehicleFrictionReflection
 
 // @f4 0x141dfeca0
 namespace ns_hkpVehicleFrictionDescription_ctor {
@@ -322,8 +322,8 @@ extern void (*hkpVehicleFrictionDescriptionTypeInfo_m_finishLoadedObjectFunction
 extern void (*hkpVehicleFrictionDescriptionTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkpVehicleFrictionDescriptionTypeInfo_m_vtable;
 extern unsigned __int64 hkpVehicleFrictionDescriptionTypeInfo_m_size;
-extern char string_2227[];
-extern char string_2228[];
+extern char str_hkpVehicleFrictionDescription[];
+extern char str_hkpVehicleFrictionDescription_2[];
 void* getVtablehkpVehicleFrictionDescription();
 void finishLoadedObjecthkpVehicleFrictionDescription();
 void cleanupLoadedObjecthkpVehicleFrictionDescription();
@@ -331,8 +331,8 @@ void cleanupLoadedObjecthkpVehicleFrictionDescription();
 void init_hkpVehicleFrictionDescriptionTypeInfo()
 {
 	void* pResult = getVtablehkpVehicleFrictionDescription();
-	hkpVehicleFrictionDescriptionTypeInfo = string_2227;
-	hkpVehicleFrictionDescriptionTypeInfo_m_scopedName = string_2228;
+	hkpVehicleFrictionDescriptionTypeInfo = str_hkpVehicleFrictionDescription;
+	hkpVehicleFrictionDescriptionTypeInfo_m_scopedName = str_hkpVehicleFrictionDescription_2;
 	hkpVehicleFrictionDescriptionTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkpVehicleFrictionDescription;
 	hkpVehicleFrictionDescriptionTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkpVehicleFrictionDescription;
 	hkpVehicleFrictionDescriptionTypeInfo_m_vtable = pResult;

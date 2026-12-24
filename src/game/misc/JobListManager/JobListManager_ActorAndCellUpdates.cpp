@@ -82,20 +82,20 @@ public:
 };
 
 extern char bLaunchVisibilityQueriesInPlayerUpdate_uValue_str;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_5;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_15;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_31;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_72;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_75;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_89;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_93;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_ProcessLists;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_CombatManager;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton;
 extern uint32_t JobListManager_DynamicJobListIndex;
 extern uint32_t JobListManager_ActorProcessJobListIndex;
 extern uint8_t * JobListManager_pPlayerClothJobList;
 extern int64_t JobListManager_pJobListA;
 extern uint32_t numJobsListManagerThreadsC;
 extern uint32_t S38_JobListManager;
-extern uint8_t * appMain_2;
+extern uint8_t * appMain;
 extern uint8_t * tes_2;
 extern uint8_t * pPlayer_2;
 
@@ -116,27 +116,27 @@ void JobListManager_ActorAndCellUpdates(uint8_t *a1)
     uint32_t home_10;
     float home_18;
 
-    ((::ProcessLists *)(BSTSingletonSDMBase_pinstanceS_15))->RunActorUpdates(0.0f, false);
-    ((::BGSSceneFillerSingleton *)(BSTSingletonSDMBase_pinstanceS_93))->UpdateSceneFillers();
-    ((::BGSRangeFormationsSingleton *)(BSTSingletonSDMBase_pinstanceS_5))->Update();
-    if (BSTSingletonSDMBase_pinstanceS_89 != (uint8_t *)0x0) {
-        ((::AnimationFileManagerSingleton *)(BSTSingletonSDMBase_pinstanceS_89))->Update();
+    ((::ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->RunActorUpdates(0.0f, false);
+    ((::BGSSceneFillerSingleton *)(BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton))->UpdateSceneFillers();
+    ((::BGSRangeFormationsSingleton *)(BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton))->Update();
+    if (BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton != (uint8_t *)0x0) {
+        ((::AnimationFileManagerSingleton *)(BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton))->Update();
     }
-    ((::BGSFootIkRaycastInterfaceDB *)(BSTSingletonSDMBase_pinstanceS_72))->ResetFootIKCastResults();
+    ((::BGSFootIkRaycastInterfaceDB *)(BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB))->ResetFootIKCastResults();
     self = *(uint8_t **)(JobListManager_pJobListA + (uint64_t)JobListManager_ActorProcessJobListIndex * 8);
     this_00 = *(uint8_t **)(JobListManager_pJobListA + (uint64_t)JobListManager_DynamicJobListIndex * 8);
     BSJobs_JobList_AddJob(this_00,JobListManager_SkyUD,(uint8_t *)0x0,"Sky");
-    ((::ProcessLists *)(BSTSingletonSDMBase_pinstanceS_15))->QueueActorProcesses(*(::BSJobs::JobList *)(self), *(::BSJobs::JobList *)(this_00));
+    ((::ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->QueueActorProcesses(*(::BSJobs::JobList *)(self), *(::BSJobs::JobList *)(this_00));
     ((::BSJobs::JobList *)(self))->InsertSyncPoint((::BSJobs::SyncType)(1));
     ((::BSJobs::JobList *)(self))->InsertSyncPoint((::BSJobs::SyncType)(2));
-    ((::CombatManager *)(BSTSingletonSDMBase_pinstanceS_75))->QueueCombatJobs(*(::BSJobs::JobList *)(self));
+    ((::CombatManager *)(BSTSingletonSDMBase_pinstanceS_CombatManager))->QueueCombatJobs(*(::BSJobs::JobList *)(self));
     v1 = ::Workshop::QEnabled();
     if (v1) {
         ::Workshop::UpdateItemPositions();
     }
     ((::TES *)(tes_2))->UpdateCellAnimations((::BSJobs::JobList *)(self));
-    ((::Main *)(appMain_2))->OnIdle_PollControls();
-    ((::Main *)(appMain_2))->OnIdle_UpdatePlayer();
+    ((::Main *)(appMain))->OnIdle_PollControls();
+    ((::Main *)(appMain))->OnIdle_UpdatePlayer();
     if ((*(uint8_t **)(pPlayer_2 + 0xb8) != (uint8_t *)0x0) && (this_01 = ((uint8_t *)(((::TESObjectCELL *)(*(uint8_t **)(pPlayer_2 + 0xb8)))->GetbhkWorld())), this_01 != (uint8_t *)0x0)) {
         if ((S38_JobListManager & 1) == 0) {
             S38_JobListManager = S38_JobListManager | 1;
@@ -144,7 +144,7 @@ void JobListManager_ActorAndCellUpdates(uint8_t *a1)
         }
         home_10 = 0;
         home_18 = 0.0f;
-        ((::ProcessLists *)(BSTSingletonSDMBase_pinstanceS_15))->UpdateClothLOD(*(::Actor *)(pPlayer_2), 0.0f, 1.0f / (float)numJobsListManagerThreadsC, *(unsigned int *)(&home_10), *(float *)(&home_18));
+        ((::ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->UpdateClothLOD(*(::Actor *)(pPlayer_2), 0.0f, 1.0f / (float)numJobsListManagerThreadsC, *(unsigned int *)(&home_10), *(float *)(&home_18));
         if (home_10 > 0) {
             bhkWorld_BuildClothJobsForStep(this_01,JobListManager_pPlayerClothJobList,JobListManager_PlayerClothFilter);
             ((::BSJobs::JobList *)(JobListManager_pPlayerClothJobList))->InsertSyncPoint((::BSJobs::SyncType)(1));
@@ -153,8 +153,8 @@ void JobListManager_ActorAndCellUpdates(uint8_t *a1)
         BSJobs_JobList_AddJob(JobListManager_pPlayerClothJobList,JobListManager_FinishClothStep,(uint8_t *)0x0,(char *)0x0);
         ((::BSJobs::JobList *)(JobListManager_pPlayerClothJobList))->Submit((::BSJobs::JobList *)((uint8_t *)0x0), false);
     }
-    if (((bLaunchVisibilityQueriesInPlayerUpdate_uValue_str == '\x01') && (v1 = ((::BSPrecomputedVisibility::MultiCellVisibilityData *)(BSTSingletonSDMBase_pinstanceS_31))->GetQueryLaunched(), !v1)) && (v1 = ((::PlayerCharacter *)((uint8_t *)pPlayer_2))->HasRequestedPositionPlayer(), !v1)) {
-        ((::Main *)(appMain_2))->LaunchVisibilityQueries();
+    if (((bLaunchVisibilityQueriesInPlayerUpdate_uValue_str == '\x01') && (v1 = ((::BSPrecomputedVisibility::MultiCellVisibilityData *)(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData))->GetQueryLaunched(), !v1)) && (v1 = ((::PlayerCharacter *)((uint8_t *)pPlayer_2))->HasRequestedPositionPlayer(), !v1)) {
+        ((::Main *)(appMain))->LaunchVisibilityQueries();
     }
     return;
 }

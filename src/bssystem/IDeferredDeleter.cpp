@@ -823,9 +823,9 @@ typedef unsigned short ush;
 typedef ush FAR ushf;
 typedef unsigned long  ulg;
 
-extern const char * const z_errmsg_2[10];
+extern const char * const z_errmsg[10];
 
-#define ERR_MSG(err) z_errmsg_2[Z_NEED_DICT-(err)]
+#define ERR_MSG(err) z_errmsg[Z_NEED_DICT-(err)]
 
 #define ERR_RETURN(strm,err) return (strm->msg = (char*)ERR_MSG(err), (err))
 
@@ -2444,9 +2444,9 @@ typedef unsigned short ush;
 typedef ush FAR ushf;
 typedef unsigned long  ulg;
 
-extern const char * const z_errmsg_2[10];
+extern const char * const z_errmsg[10];
 
-#define ERR_MSG(err) z_errmsg_2[Z_NEED_DICT-(err)]
+#define ERR_MSG(err) z_errmsg[Z_NEED_DICT-(err)]
 
 #define ERR_RETURN(strm,err) return (strm->msg = (char*)ERR_MSG(err), (err))
 
@@ -4284,9 +4284,9 @@ typedef unsigned short ush;
 typedef ush FAR ushf;
 typedef unsigned long  ulg;
 
-extern const char * const z_errmsg_2[10];
+extern const char * const z_errmsg[10];
 
-#define ERR_MSG(err) z_errmsg_2[Z_NEED_DICT-(err)]
+#define ERR_MSG(err) z_errmsg[Z_NEED_DICT-(err)]
 
 #define ERR_RETURN(strm,err) return (strm->msg = (char*)ERR_MSG(err), (err))
 
@@ -5899,9 +5899,9 @@ typedef unsigned short ush;
 typedef ush FAR ushf;
 typedef unsigned long  ulg;
 
-extern const char * const z_errmsg_2[10];
+extern const char * const z_errmsg[10];
 
-#define ERR_MSG(err) z_errmsg_2[Z_NEED_DICT-(err)]
+#define ERR_MSG(err) z_errmsg[Z_NEED_DICT-(err)]
 
 #define ERR_RETURN(strm,err) return (strm->msg = (char*)ERR_MSG(err), (err))
 
@@ -7502,9 +7502,9 @@ typedef unsigned short ush;
 typedef ush FAR ushf;
 typedef unsigned long  ulg;
 
-extern const char * const z_errmsg_2[10];
+extern const char * const z_errmsg[10];
 
-#define ERR_MSG(err) z_errmsg_2[Z_NEED_DICT-(err)]
+#define ERR_MSG(err) z_errmsg[Z_NEED_DICT-(err)]
 
 #define ERR_RETURN(strm,err) return (strm->msg = (char*)ERR_MSG(err), (err))
 
@@ -9128,9 +9128,9 @@ typedef unsigned short ush;
 typedef ush FAR ushf;
 typedef unsigned long  ulg;
 
-extern const char * const z_errmsg_2[10];
+extern const char * const z_errmsg[10];
 
-#define ERR_MSG(err) z_errmsg_2[Z_NEED_DICT-(err)]
+#define ERR_MSG(err) z_errmsg[Z_NEED_DICT-(err)]
 
 #define ERR_RETURN(strm,err) return (strm->msg = (char*)ERR_MSG(err), (err))
 
@@ -10927,9 +10927,9 @@ typedef unsigned short ush;
 typedef ush FAR ushf;
 typedef unsigned long  ulg;
 
-extern const char * const z_errmsg_2[10];
+extern const char * const z_errmsg[10];
 
-#define ERR_MSG(err) z_errmsg_2[Z_NEED_DICT-(err)]
+#define ERR_MSG(err) z_errmsg[Z_NEED_DICT-(err)]
 
 #define ERR_RETURN(strm,err) return (strm->msg = (char*)ERR_MSG(err), (err))
 
@@ -12788,9 +12788,9 @@ typedef unsigned short ush;
 typedef ush FAR ushf;
 typedef unsigned long  ulg;
 
-extern const char * const z_errmsg_2[10];
+extern const char * const z_errmsg[10];
 
-#define ERR_MSG(err) z_errmsg_2[Z_NEED_DICT-(err)]
+#define ERR_MSG(err) z_errmsg[Z_NEED_DICT-(err)]
 
 #define ERR_RETURN(strm,err) return (strm->msg = (char*)ERR_MSG(err), (err))
 
@@ -14647,9 +14647,9 @@ typedef unsigned short ush;
 typedef ush FAR ushf;
 typedef unsigned long  ulg;
 
-extern const char * const z_errmsg_2[10];
+extern const char * const z_errmsg[10];
 
-#define ERR_MSG(err) z_errmsg_2[Z_NEED_DICT-(err)]
+#define ERR_MSG(err) z_errmsg[Z_NEED_DICT-(err)]
 
 #define ERR_RETURN(strm,err) return (strm->msg = (char*)ERR_MSG(err), (err))
 
@@ -16338,9 +16338,9 @@ typedef unsigned short ush;
 typedef ush FAR ushf;
 typedef unsigned long  ulg;
 
-extern const char * const z_errmsg_2[10];
+extern const char * const z_errmsg[10];
 
-#define ERR_MSG(err) z_errmsg_2[Z_NEED_DICT-(err)]
+#define ERR_MSG(err) z_errmsg[Z_NEED_DICT-(err)]
 
 #define ERR_RETURN(strm,err) return (strm->msg = (char*)ERR_MSG(err), (err))
 
@@ -17952,9 +17952,9 @@ typedef unsigned short ush;
 typedef ush FAR ushf;
 typedef unsigned long  ulg;
 
-extern const char * const z_errmsg_2[10];
+extern const char * const z_errmsg[10];
 
-#define ERR_MSG(err) z_errmsg_2[Z_NEED_DICT-(err)]
+#define ERR_MSG(err) z_errmsg[Z_NEED_DICT-(err)]
 
 #define ERR_RETURN(strm,err) return (strm->msg = (char*)ERR_MSG(err), (err))
 
@@ -19565,9 +19565,9 @@ typedef unsigned short ush;
 typedef ush FAR ushf;
 typedef unsigned long  ulg;
 
-extern const char * const z_errmsg_2[10];
+extern const char * const z_errmsg[10];
 
-#define ERR_MSG(err) z_errmsg_2[Z_NEED_DICT-(err)]
+#define ERR_MSG(err) z_errmsg[Z_NEED_DICT-(err)]
 
 #define ERR_RETURN(strm,err) return (strm->msg = (char*)ERR_MSG(err), (err))
 
@@ -20623,7 +20623,7 @@ void* IDDQueueCollection_UnregisterQueue(Owner* owner, void* key)
 }   // namespace ns_IDDQueueCollection_UnregisterQueue
 
 // @f4 0x141b66dc0
-namespace ns_Find_IDeferredDeleter {
+namespace ns_Find_IGCQueue {
 struct ArrayItem;
 
 // BSTArray<ArrayItem*>: the shared heap block followed by the element count.
@@ -20633,7 +20633,7 @@ struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Index of the first element equal to item at or after start, or -1.
-int Find_IDeferredDeleter(const ItemArray* array, ArrayItem* const* item, uint32_t start)
+int Find_IGCQueue(const ItemArray* array, ArrayItem* const* item, uint32_t start)
 {
     int index = -1;
     for (uint32_t i = start; i < array->size && index == -1; ++i)
@@ -20643,10 +20643,10 @@ int Find_IDeferredDeleter(const ItemArray* array, ArrayItem* const* item, uint32
     }
     return index;
 }
-}   // namespace ns_Find_IDeferredDeleter
+}   // namespace ns_Find_IGCQueue
 
 // @f4 0x141b66e10
-namespace ns_RemoveFirstEqualFast_IDeferredDeleter {
+namespace ns_RemoveFirstEqualFast_IGCQueue {
 struct ListedObject;
 
 // A pointer array laid out as the engine's arrays are.
@@ -20656,7 +20656,7 @@ struct ObjectArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqualFast_IDeferredDeleter(ObjectArray* array, ListedObject** object)
+bool RemoveFirstEqualFast_IGCQueue(ObjectArray* array, ListedObject** object)
 {
     uint32_t index = 0xFFFFFFFF;
     for (int i = 0; static_cast<uint32_t>(i) < array->base.size && index == 0xFFFFFFFF; ++i) {
@@ -20675,7 +20675,7 @@ bool RemoveFirstEqualFast_IDeferredDeleter(ObjectArray* array, ListedObject** ob
     }
     return index != 0xFFFFFFFF;
 }
-}   // namespace ns_RemoveFirstEqualFast_IDeferredDeleter
+}   // namespace ns_RemoveFirstEqualFast_IGCQueue
 
 // @f4 0x141b66eb0
 namespace ns_RemoveFirstEqualFast_IGCQueue_BSTArrayHeapAllocator_IGCQueue {

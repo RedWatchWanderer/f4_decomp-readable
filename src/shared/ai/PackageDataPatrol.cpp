@@ -7,12 +7,12 @@
 #include <stddef.h>
 
 // @f4 0x1407238d0
-namespace ns_TESPatrolPackageData_ctor_void {
+namespace ns_TESPatrolPackageData_ctor_PackageDataPatrol {
 // src: RTTI
 struct TESPatrolPackageData { virtual ~TESPatrolPackageData(); unsigned char m8; unsigned char m9; TESPatrolPackageData(); };
 // src: RTTI
 TESPatrolPackageData::TESPatrolPackageData() : m8(1), m9(0) {}
-}   // namespace ns_TESPatrolPackageData_ctor_void
+}   // namespace ns_TESPatrolPackageData_ctor_PackageDataPatrol
 
 // @f4 0x1407238f0
 namespace ns_TESPatrolPackageData_ctor_PACK_PATROL_DATA {
@@ -172,7 +172,7 @@ extern "C" void TESPatrolPackageData_LoadGame(void* self, void* arg)
 }   // namespace ns_TESPatrolPackageData_LoadGame
 
 // @f4 0x140723ac0
-namespace ns_PatrolRefData_ctor_void {
+namespace ns_PatrolRefData_ctor_PackageDataPatrol {
 // src: reasoned name
 struct Member {
     char unknown000[1];
@@ -184,19 +184,19 @@ struct Holder {
     char unknown004[0x4];
     Member member;
 
-    Holder* PatrolRefData_ctor_void();
+    Holder* PatrolRefData_ctor_PackageDataPatrol();
 };
 
 void PackageEventAction_ctor(Member* member);
 
 // Starts the count at 0 and constructs the member.
-Holder* Holder::PatrolRefData_ctor_void()
+Holder* Holder::PatrolRefData_ctor_PackageDataPatrol()
 {
     count = 0;
     PackageEventAction_ctor(&member);
     return this;
 }
-}   // namespace ns_PatrolRefData_ctor_void
+}   // namespace ns_PatrolRefData_ctor_PackageDataPatrol
 
 // @f4 0x140723af0
 namespace ns_PatrolRefData_dtor {

@@ -115,7 +115,7 @@ extern bool bSaveOnRest_uValue_str, bSaveOnWait_uValue_str, bSaveOnTravel_uValue
 extern float fGamepadHeadingSensitivity_G_uValue_str, fGamepadHeadingSensitivityDefault_uValue_str, fGamepadHeadingSensitivityMin_uValue_str, fGamepadHeadingSensitivityMax_uValue_str;
 extern float fMouseHeadingSensitivity_G_uValue_str, fMouseHeadingSensitivityDefault_uValue_str, fMouseHeadingSensitivityMin_uValue_str, fMouseHeadingSensitivityMax_uValue_str;
 extern float fAutosaveEveryXMins_uValue_str;
-extern void* BSTSingletonSDMBase_pinstanceS_116;
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 bool BSInputDeviceManager_IsGamepadConnected(void*);
 unsigned StartMenuBase_GetMenuDifficultyLevel(void*);
 
@@ -136,7 +136,7 @@ void StartMenuBase_SendGameplayOptions(void* menu, const MovieValue* options)
     list.Set("value", bInvertYValues_G_uValue_str ? 1.0 : 0.0);
     list.Set("defaultVal", 0.0);
     list.Get(options, 2, 2);
-    if (BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_116)) {
+    if (BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
         list.Set("value", double(Normalize(fGamepadHeadingSensitivity_G_uValue_str, fGamepadHeadingSensitivityMin_uValue_str, fGamepadHeadingSensitivityMax_uValue_str)));
         list.Set("defaultVal", double(Normalize(fGamepadHeadingSensitivityDefault_uValue_str, fGamepadHeadingSensitivityMin_uValue_str, fGamepadHeadingSensitivityMax_uValue_str)));
     } else {
@@ -278,7 +278,7 @@ extern bool bCrosshairEnabled_uValue_str, bDialogueCameraEnable_uValue_str, bSho
 extern float fHUDOpacity_uValue_str;
 extern int32_t iHUDColorR_uValue_str, iHUDColorG_uValue_str, iHUDColorB_uValue_str;
 extern float fPipboyEffectColorR_uValue_str, fPipboyEffectColorG_uValue_str, fPipboyEffectColorB_uValue_str;
-extern PipboySettings* BSTSingletonSDMBase_pinstanceS_38;
+extern PipboySettings* BSTSingletonSDMBase_pinstanceS_SubtitleManager;
 
 bool SubtitleManager_GetDialogueSubtitlesEnabled(PipboySettings*);
 bool SubtitleManager_GetGeneralSubtitlesEnabled(PipboySettings*);
@@ -324,10 +324,10 @@ void StartMenuBase_SendDisplayOptions(void*, const MovieValue* options)
     list.Set("value", static_cast<double>(bDialogueCameraEnable_uValue_str ? 1.0 : 0.0));
     list.Set("defaultVal", 1.0);
     list.Get(options, 6, 16);
-    list.Set("value", static_cast<double>(SubtitleManager_GetDialogueSubtitlesEnabled(BSTSingletonSDMBase_pinstanceS_38) ? 1.0 : 0.0));
+    list.Set("value", static_cast<double>(SubtitleManager_GetDialogueSubtitlesEnabled(BSTSingletonSDMBase_pinstanceS_SubtitleManager) ? 1.0 : 0.0));
     list.Set("defaultVal", 0.0);
     list.Get(options, 7, 17);
-    list.Set("value", static_cast<double>(SubtitleManager_GetGeneralSubtitlesEnabled(BSTSingletonSDMBase_pinstanceS_38) ? 1.0 : 0.0));
+    list.Set("value", static_cast<double>(SubtitleManager_GetGeneralSubtitlesEnabled(BSTSingletonSDMBase_pinstanceS_SubtitleManager) ? 1.0 : 0.0));
     list.Set("defaultVal", 0.0);
     list.Get(options, 8, 18);
     list.Set("value", static_cast<double>(bShowFloatingQuestMarkers_uValue_str ? 1.0 : 0.0));
@@ -417,10 +417,10 @@ extern void nsHUDActiveEffects_UpdateSetting(long long a);
 extern void SubtitleManager_SetDialogueSubtitlesEnabled(void *o, bool b);
 extern void SubtitleManager_SetGeneralSubtitlesEnabled(void *o, bool b);
 
-extern BSInputDeviceManager *BSTSingletonSDMBase_pinstanceS_116;
+extern BSInputDeviceManager *BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern PlayerCharacter *pPlayer_2;
-extern BGSGrassManager *BSTSingletonSDMBase_pinstanceS_29;
-extern void *BSTSingletonSDMBase_pinstanceS_38;
+extern BGSGrassManager *BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
+extern void *BSTSingletonSDMBase_pinstanceS_SubtitleManager;
 extern bool bGamepadEnable_G_uValue_str;
 
 extern SettingT<INIPrefSettingCollection> bInvertYValues_G;
@@ -434,10 +434,10 @@ extern SettingT<INIPrefSettingCollection> bSaveOnTravel;
 extern SettingT<INIPrefSettingCollection> fAutosaveEveryXMins;
 extern SettingT<INIPrefSettingCollection> bSaveOnPause;
 extern SettingT<INIPrefSettingCollection> bPipboyCompanionEnabled;
-extern SettingT<INIPrefSettingCollection> fHUDOpacity_2;
-extern SettingT<INIPrefSettingCollection> iHUDColorR_2;
+extern SettingT<INIPrefSettingCollection> fHUDOpacity;
+extern SettingT<INIPrefSettingCollection> iHUDColorR;
 extern SettingT<INIPrefSettingCollection> iHUDColorG;
-extern SettingT<INIPrefSettingCollection> iHUDColorB_2;
+extern SettingT<INIPrefSettingCollection> iHUDColorB;
 extern SettingT<INIPrefSettingCollection> fModMenuEffectColorR;
 extern SettingT<INIPrefSettingCollection> fModMenuEffectColorG;
 extern SettingT<INIPrefSettingCollection> fModMenuEffectColorB;
@@ -451,8 +451,8 @@ extern SettingT<INIPrefSettingCollection> fLODFadeOutMultActors;
 extern SettingT<INIPrefSettingCollection> fLODFadeOutMultItems;
 extern SettingT<INIPrefSettingCollection> fLODFadeOutMultObjects;
 extern SettingT<INIPrefSettingCollection> fMeshLODFadeScalar;
-extern SettingT<INIPrefSettingCollection> fGrassStartFadeDistance_2;
-extern SettingT<INIPrefSettingCollection> bCrosshairEnabled_2;
+extern SettingT<INIPrefSettingCollection> fGrassStartFadeDistance;
+extern SettingT<INIPrefSettingCollection> bCrosshairEnabled;
 extern SettingT<INIPrefSettingCollection> bDialogueCameraEnable;
 extern float fGamepadHeadingSensitivityMax_uValue_str, fGamepadHeadingSensitivityMin_uValue_str, fMouseHeadingSensitivityMax_uValue_str, fMouseHeadingSensitivityMin_uValue_str;
 extern float fActorLODMax_uValue_str, fActorLODMin_uValue_str, fItemLODMax_uValue_str, fItemLODMin_uValue_str;
@@ -482,7 +482,7 @@ void StartMenuBase::OnSettingsValueChange(unsigned int auiSettingID, double adNe
         SettingHandlerMap::SettingUpdated(bInvertYValues_G);
         break;
     case 2: {
-        if (BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_116)) {
+        if (BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
             fGamepadHeadingSensitivity_G_uValue_str = (fGamepadHeadingSensitivityMax_uValue_str - fGamepadHeadingSensitivityMin_uValue_str) * (float)adNewValue + fGamepadHeadingSensitivityMin_uValue_str;
             SettingHandlerMap::SettingUpdated(fGamepadHeadingSensitivity_G);
         } else {
@@ -499,7 +499,7 @@ void StartMenuBase::OnSettingsValueChange(unsigned int auiSettingID, double adNe
         break;
     case 4: {
         bool b = adNewValue == 1.0;
-        BSInputDeviceManager *m = BSTSingletonSDMBase_pinstanceS_116;
+        BSInputDeviceManager *m = BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
         m->bGamepadFlagA = b;
         m->bGamepadFlagB = true;
         if (adNewValue == 1.0) Rumble::SetRumble(bGamePadRumble_G_uValue_str);
@@ -548,7 +548,7 @@ void StartMenuBase::OnSettingsValueChange(unsigned int auiSettingID, double adNe
         break;
     case 20:
         fHUDOpacity_uValue_str = (float)adNewValue;
-        SettingHandlerMap::SettingUpdated(fHUDOpacity_2);
+        SettingHandlerMap::SettingUpdated(fHUDOpacity);
         SendHUDMessage::UpdateHUDOpacity();
         break;
     case 21: {
@@ -556,7 +556,7 @@ void StartMenuBase::OnSettingsValueChange(unsigned int auiSettingID, double adNe
         if (v > 1.0) v = 1.0;
         else if (v < 0.005) v = 0.005;
         iHUDColorR_uValue_str = (int)(v * 255.0);
-        SettingHandlerMap::SettingUpdated(iHUDColorR_2);
+        SettingHandlerMap::SettingUpdated(iHUDColorR);
         fModMenuEffectColorR_uValue_str = (float)v;
         SettingHandlerMap::SettingUpdated(fModMenuEffectColorR);
         fModMenuEffectHighlightColorR_uValue_str = (float)v;
@@ -580,7 +580,7 @@ void StartMenuBase::OnSettingsValueChange(unsigned int auiSettingID, double adNe
         if (v > 1.0) v = 1.0;
         else if (v < 0.005) v = 0.005;
         iHUDColorB_uValue_str = (int)(v * 255.0);
-        SettingHandlerMap::SettingUpdated(iHUDColorB_2);
+        SettingHandlerMap::SettingUpdated(iHUDColorB);
         fModMenuEffectColorB_uValue_str = (float)v;
         SettingHandlerMap::SettingUpdated(fModMenuEffectColorB);
         fModMenuEffectHighlightColorB_uValue_str = (float)v;
@@ -633,22 +633,22 @@ void StartMenuBase::OnSettingsValueChange(unsigned int auiSettingID, double adNe
     }
     case 13:
         fGrassStartFadeDistance_uValue_str = (fGrassMaxStartFadeDistance_uValue_str - fGrassMinStartFadeDistance_uValue_str) * (float)adNewValue + fGrassMinStartFadeDistance_uValue_str;
-        SettingHandlerMap::SettingUpdated(fGrassStartFadeDistance_2);
-        BSTSingletonSDMBase_pinstanceS_29->UpdateGrassRadius();
+        SettingHandlerMap::SettingUpdated(fGrassStartFadeDistance);
+        BSTSingletonSDMBase_pinstanceS_BGSGrassManager->UpdateGrassRadius();
         break;
     case 14:
         { bool b = adNewValue == 1.0; bCrosshairEnabled_uValue_str = b; }
-        SettingHandlerMap::SettingUpdated(bCrosshairEnabled_2);
+        SettingHandlerMap::SettingUpdated(bCrosshairEnabled);
         break;
     case 15:
         { bool b = adNewValue == 1.0; bDialogueCameraEnable_uValue_str = b; }
         SettingHandlerMap::SettingUpdated(bDialogueCameraEnable);
         break;
     case 16:
-        SubtitleManager_SetDialogueSubtitlesEnabled(BSTSingletonSDMBase_pinstanceS_38, adNewValue == 1.0);
+        SubtitleManager_SetDialogueSubtitlesEnabled(BSTSingletonSDMBase_pinstanceS_SubtitleManager, adNewValue == 1.0);
         break;
     case 17:
-        SubtitleManager_SetGeneralSubtitlesEnabled(BSTSingletonSDMBase_pinstanceS_38, adNewValue == 1.0);
+        SubtitleManager_SetGeneralSubtitlesEnabled(BSTSingletonSDMBase_pinstanceS_SubtitleManager, adNewValue == 1.0);
         break;
     case 27: {
         float vol = BSAudioUtil::AudioSliderToVolume((float)adNewValue);

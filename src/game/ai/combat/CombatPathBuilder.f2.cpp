@@ -453,7 +453,7 @@ void CombatPathBuilderOpen::ConstructDetailedPath() {
 }   // namespace ns_CombatPathBuilderOpen_ConstructDetailedPath
 
 // @f4 0x1411e97a0
-namespace ns_Find_CombatPathBuilder {
+namespace ns_Find_CombatNavmeshSearchNode_ArrayEqualFunctor {
 struct PathPosition {
     float x, y, z;
     bool operator==(const PathPosition &other) const {
@@ -482,11 +482,11 @@ struct PathLocations : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // src: REASONED from the combat path caller and the location equality test.
-unsigned Find_CombatPathBuilder(const PathLocations &locations, const PathLocation &key, unsigned start) {
+unsigned Find_CombatNavmeshSearchNode(const PathLocations &locations, const PathLocation &key, unsigned start) {
     unsigned result = unsigned(-1);
     for (unsigned i = start; i < locations.size && result == unsigned(-1); ++i)
         if (locations[i] == key)
             result = i;
     return result;
 }
-}   // namespace ns_Find_CombatPathBuilder
+}   // namespace ns_Find_CombatNavmeshSearchNode_ArrayEqualFunctor

@@ -92,19 +92,19 @@ public:
     uint8_t pad00[0x20];
 };
 // The value sources the symbols bind under one name each.  src: PC_PDB_2019 (class names)
-class EventSource_140ac29f0 {
+class EventSource {
 public:
-    EventSource_140ac29f0();
+    EventSource();
     uint8_t pad00[0x18];
 };
-class EventSource_140ac2ad0 {
+class EventSourceCopy {
 public:
-    EventSource_140ac2ad0();
+    EventSourceCopy();
     uint8_t pad00[0x40];
 };
-class EventSource_140ac2a60 {
+class LocalEventSource {
 public:
-    EventSource_140ac2a60();
+    LocalEventSource();
     uint8_t pad00[0x18];
 };
 
@@ -158,10 +158,10 @@ public:
     BSTValueEventSink<QuickContainerStateRequiresUpdate> QuickContainerNeedsUpdate;     // +4B0
     BSTValueEventSink<RolloverSuppressedEvent> RolloverSuppressed;                  // +4C8
     BSTValueEventSink<IsPipboyActiveEvent> IsPipboyActive;                          // +4E0
-    EventSource_140ac29f0 InHUDCommandMode;          // +4F8  BSTValueEventSource<HUDCommmandModeEvent>
-    EventSource_140ac2ad0 CurrentRolloverState;      // +510  BSTValueEventSource<HUDRolloverStateEvent>
+    EventSource InHUDCommandMode;          // +4F8  BSTValueEventSource<HUDCommmandModeEvent>
+    EventSourceCopy CurrentRolloverState;      // +510  BSTValueEventSource<HUDRolloverStateEvent>
     BSTValueEventSource<PlayerCrosshairModeEvent> CurrentCrosshairMode;             // +550
-    EventSource_140ac2a60 RolloverIsCrime;           // +568  BSTValueEventSource<HUDRolloverIsCrime>
+    LocalEventSource RolloverIsCrime;           // +568  BSTValueEventSource<HUDRolloverIsCrime>
     BSTValueEventSource<PlayerActivatePickRefEvent> ActivatePickRef;                // +580
     BSTOptional<BSFixedString> ButtonPressRegistered;                               // +598
 };
@@ -210,56 +210,56 @@ struct BSFixedStringCS { ~BSFixedStringCS(); char* data; };
 struct HUDQuickContainerDataModel { virtual ~HUDQuickContainerDataModel(); char pad[0x288 - 8]; };
 
 
-extern GlobalSource<PickRefStateChangedEvent>* BSTSingletonSDMBase_pinstanceS_47;
+extern GlobalSource<PickRefStateChangedEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent;
 template <> struct BSTValueEventSink<PickRefStateChangedEvent> : BSTEventSink<PickRefStateChangedEvent> {
     char pre[9 - 8]; bool has; char post[0x18 - 9 - 1];
-    ~BSTValueEventSink() { if (BSTSingletonSDMBase_pinstanceS_47) BSTSingletonSDMBase_pinstanceS_47->src.UnregisterSink(this); if (has) has = false; } };
-extern GlobalSource<HUDReinitializedEvent>* BSTSingletonSDMBase_pinstanceS_241;
+    ~BSTValueEventSink() { if (BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent) BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent->src.UnregisterSink(this); if (has) has = false; } };
+extern GlobalSource<HUDReinitializedEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent;
 template <> struct BSTValueEventSink<HUDReinitializedEvent> : BSTEventSink<HUDReinitializedEvent> {
     char pre[9 - 8]; bool has; char post[0x18 - 9 - 1];
-    ~BSTValueEventSink() { if (BSTSingletonSDMBase_pinstanceS_241) BSTSingletonSDMBase_pinstanceS_241->src.UnregisterSink(this); if (has) has = false; } };
-extern GlobalSource<PlayerCommandTypeEvent>* BSTSingletonSDMBase_pinstanceS_244;
+    ~BSTValueEventSink() { if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent) BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent->src.UnregisterSink(this); if (has) has = false; } };
+extern GlobalSource<PlayerCommandTypeEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent;
 template <> struct BSTValueEventSink<PlayerCommandTypeEvent> : BSTEventSink<PlayerCommandTypeEvent> {
     char pre[0xc - 8]; bool has; char post[0x20 - 0xc - 1];
-    ~BSTValueEventSink() { if (BSTSingletonSDMBase_pinstanceS_244) BSTSingletonSDMBase_pinstanceS_244->src.UnregisterSink(this); if (has) has = false; } };
-extern GlobalSource<MultiActivateUseRolloverEvent>* BSTSingletonSDMBase_pinstanceS_236;
+    ~BSTValueEventSink() { if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent) BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent->src.UnregisterSink(this); if (has) has = false; } };
+extern GlobalSource<MultiActivateUseRolloverEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent;
 template <> struct BSTValueEventSink<MultiActivateUseRolloverEvent> : BSTEventSink<MultiActivateUseRolloverEvent> {
     char pre[0xc - 8]; bool has; char post[0x20 - 0xc - 1];
-    ~BSTValueEventSink() { if (BSTSingletonSDMBase_pinstanceS_236) BSTSingletonSDMBase_pinstanceS_236->src.UnregisterSink(this); if (has) has = false; } };
-extern GlobalSource<CompanionMenuEnabled>* BSTSingletonSDMBase_pinstanceS_123;
+    ~BSTValueEventSink() { if (BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent) BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent->src.UnregisterSink(this); if (has) has = false; } };
+extern GlobalSource<CompanionMenuEnabled>* BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled;
 template <> struct BSTValueEventSink<CompanionMenuEnabled> : BSTEventSink<CompanionMenuEnabled> {
     char pre[9 - 8]; bool has; char post[0x18 - 9 - 1];
-    ~BSTValueEventSink() { if (BSTSingletonSDMBase_pinstanceS_123) BSTSingletonSDMBase_pinstanceS_123->src.UnregisterSink(this); if (has) has = false; } };
-extern GlobalSource<InventoryUpdateEvent>* BSTSingletonSDMBase_pinstanceS_246;
+    ~BSTValueEventSink() { if (BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled) BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled->src.UnregisterSink(this); if (has) has = false; } };
+extern GlobalSource<InventoryUpdateEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent;
 template <> struct BSTValueEventSink<InventoryUpdateEvent> : BSTEventSink<InventoryUpdateEvent> {
     char pre[0xc - 8]; bool has; char post[0x20 - 0xc - 1];
-    ~BSTValueEventSink() { if (BSTSingletonSDMBase_pinstanceS_246) BSTSingletonSDMBase_pinstanceS_246->src.UnregisterSink(this); if (has) has = false; } };
-extern GlobalSource<QuickContainerStateRequiresUpdate>* BSTSingletonSDMBase_pinstanceS_223;
+    ~BSTValueEventSink() { if (BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent) BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent->src.UnregisterSink(this); if (has) has = false; } };
+extern GlobalSource<QuickContainerStateRequiresUpdate>* BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateRequiresUpdate;
 template <> struct BSTValueEventSink<QuickContainerStateRequiresUpdate> : BSTEventSink<QuickContainerStateRequiresUpdate> {
     char pre[9 - 8]; bool has; char post[0x18 - 9 - 1];
-    ~BSTValueEventSink() { if (BSTSingletonSDMBase_pinstanceS_223) BSTSingletonSDMBase_pinstanceS_223->src.UnregisterSink(this); if (has) has = false; } };
-extern GlobalSource<RolloverSuppressedEvent>* BSTSingletonSDMBase_pinstanceS_228;
+    ~BSTValueEventSink() { if (BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateRequiresUpdate) BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateRequiresUpdate->src.UnregisterSink(this); if (has) has = false; } };
+extern GlobalSource<RolloverSuppressedEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_RolloverSuppressedEvent;
 template <> struct BSTValueEventSink<RolloverSuppressedEvent> : BSTEventSink<RolloverSuppressedEvent> {
     char pre[9 - 8]; bool has; char post[0x18 - 9 - 1];
-    ~BSTValueEventSink() { if (BSTSingletonSDMBase_pinstanceS_228) BSTSingletonSDMBase_pinstanceS_228->src.UnregisterSink(this); if (has) has = false; } };
-extern GlobalSource<IsPipboyActiveEvent>* BSTSingletonSDMBase_pinstanceS_226;
+    ~BSTValueEventSink() { if (BSTSingletonSDMBase_pinstanceS_EventSource_RolloverSuppressedEvent) BSTSingletonSDMBase_pinstanceS_EventSource_RolloverSuppressedEvent->src.UnregisterSink(this); if (has) has = false; } };
+extern GlobalSource<IsPipboyActiveEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent;
 template <> struct BSTValueEventSink<IsPipboyActiveEvent> : BSTEventSink<IsPipboyActiveEvent> {
     char pre[9 - 8]; bool has; char post[0x18 - 9 - 1];
-    ~BSTValueEventSink() { if (BSTSingletonSDMBase_pinstanceS_226) BSTSingletonSDMBase_pinstanceS_226->src.UnregisterSink(this); if (has) has = false; } };
+    ~BSTValueEventSink() { if (BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent) BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent->src.UnregisterSink(this); if (has) has = false; } };
 
-extern GlobalSource<AutoLoadDoorRolloverEvent>* BSTSingletonSDMBase_pinstanceS_60;
+extern GlobalSource<AutoLoadDoorRolloverEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent;
 template <> struct BSTValueEventSink<AutoLoadDoorRolloverEvent> : BSTEventSink<AutoLoadDoorRolloverEvent> {
     char pre[8]; char str[8]; bool has; char post[0x17];
     ~BSTValueEventSink() {
-        if (BSTSingletonSDMBase_pinstanceS_60) BSTSingletonSDMBase_pinstanceS_60->src.UnregisterSink(this);
+        if (BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent) BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent->src.UnregisterSink(this);
         if (has) { reinterpret_cast<BSFixedStringCS*>(str)->~BSFixedStringCS(); has = false; }
     } };
 
-extern GlobalSource<ViewCasterUpdateEvent>* BSTSingletonSDMBase_pinstanceS_118;
+extern GlobalSource<ViewCasterUpdateEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent;
 template <> struct BSTValueEventSink<ViewCasterUpdateEvent> : BSTEventSink<ViewCasterUpdateEvent> {
     char pre[0x30]; bool inner; char mid[7]; bool has; char post[0x17];
     ~BSTValueEventSink() {
-        if (BSTSingletonSDMBase_pinstanceS_118) BSTSingletonSDMBase_pinstanceS_118->src.UnregisterSink(this);
+        if (BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent) BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent->src.UnregisterSink(this);
         if (has) { if (inner) inner = false; has = false; }
     } };
 
@@ -268,7 +268,7 @@ template <> struct BSTValueEventSink<QuickContainerStateEvent> : BSTEventSink<Qu
 
 namespace UserEvents { enum INPUT_CONTEXT_ID { ICx }; }
 struct ControlMap { bool PopInputContext(UserEvents::INPUT_CONTEXT_ID id); };
-extern ControlMap* BSTSingletonSDMBase_pinstanceS_84;
+extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
 struct BSInputEventUser { virtual ~BSInputEventUser() {} bool enabled; };
 void TESObjectREFR_Events_UnregisterForCommandModeExit(void*);
@@ -299,7 +299,7 @@ struct HUDRolloverModel : BSTEventSink<TESCommandModeEnterEvent>, BSTEventSink<T
 struct LockGuard { explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); } ~LockGuard() { if (target) target->Unlock(); } BSSpinLock* target; };
 
 HUDRolloverModel::~HUDRolloverModel() {
-    if (BSTSingletonSDMBase_pinstanceS_84) {
+    if (BSTSingletonSDMBase_pinstanceS_ControlMap) {
         char* self = reinterpret_cast<char*>(this);
         bool active;
         {
@@ -307,7 +307,7 @@ HUDRolloverModel::~HUDRolloverModel() {
             active = *reinterpret_cast<bool*>(self + 0x540);
         }
         if (active && *reinterpret_cast<int*>(self + 0x538) != 0x22)
-            BSTSingletonSDMBase_pinstanceS_84->PopInputContext(static_cast<UserEvents::INPUT_CONTEXT_ID>(*reinterpret_cast<int*>(self + 0x538)));
+            BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(static_cast<UserEvents::INPUT_CONTEXT_ID>(*reinterpret_cast<int*>(self + 0x538)));
     }
     TESObjectREFR_Events_UnregisterForCommandModeExit(static_cast<BSTEventSink<TESCommandModeExitEvent>*>(this));
     TESObjectREFR_Events_UnregisterForCommandModeEnter(static_cast<BSTEventSink<TESCommandModeEnterEvent>*>(this));
@@ -325,12 +325,12 @@ public:
     BSFixedString& operator=(const char* text);
     const char* data;
 };
-extern "C" const char string_2[];
+extern "C" const char str_empty[];
 struct BSString {
     char* data;
     uint16_t length;
     uint16_t capacity;
-    const char* c_str() const { return data ? data : string_2; }
+    const char* c_str() const { return data ? data : str_empty; }
 };
 // A value that may be absent.
 template <class T>
@@ -545,14 +545,14 @@ struct Once {
         return v;
     }
 };
-void BSPointerHandleSmartPointer_scalar_deleting_dtor_Workshop(void* ref, uint32_t flags);
+void BSPointerHandleSmartPointer_scalar_deleting_dtor_TESObjectREFR(void* ref, uint32_t flags);
 void BGSObjectInstance_scalar_deleting_dtor(void* ref, uint32_t flags);
-void BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_HUDRolloverModel_4(void* state, uint32_t flags);
+void BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_ViewCasterUpdateEvent(void* state, uint32_t flags);
 void BSFixedStringCS_dtor(void* text);
 void MultiActivateManager_ButtonInfo_dtor(void* list);
-struct RefA { void* p; ~RefA() { BSPointerHandleSmartPointer_scalar_deleting_dtor_Workshop(this, 0); } };
+struct RefA { void* p; ~RefA() { BSPointerHandleSmartPointer_scalar_deleting_dtor_TESObjectREFR(this, 0); } };
 struct RefB { void* object; void* instanceData; ~RefB() { BGSObjectInstance_scalar_deleting_dtor(this, 0); } };
-struct State { uint64_t d[9]; ~State() { BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_HUDRolloverModel_4(this, 0); } };
+struct State { uint64_t d[9]; ~State() { BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_ViewCasterUpdateEvent(this, 0); } };
 struct Record { uint64_t d[5]; };
 struct WideText { void* p; ~WideText() { BSFixedStringCS_dtor(this); } };
 struct ItemList { uint64_t d[4]; ~ItemList() { MultiActivateManager_ButtonInfo_dtor(this); } };
@@ -563,7 +563,7 @@ struct Entry { uint64_t d[4]; };
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 struct Snapshot;
-void BSTArray_DestructItems_HUDQuickContainerDataModel_12(Snapshot* list, uint32_t first, uint32_t count);
+void BSTArray_DestructItems_MultiActivateManager(Snapshot* list, uint32_t first, uint32_t count);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(Snapshot* list);
 struct Snapshot {
     struct Header {
@@ -576,21 +576,21 @@ struct Snapshot {
     Snapshot() { header.local = 1; BSTArrayBase_ctor(&base); }
     ~Snapshot() {
         if (header.local || heap) {
-            BSTArray_DestructItems_HUDQuickContainerDataModel_12(this, 0, base.size);
+            BSTArray_DestructItems_MultiActivateManager(this, 0, base.size);
             BSTSmallArrayHeapAllocatorCore_Deallocate(this);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 };
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 struct ContextScope {
     int32_t saved;
-    explicit ContextScope(int32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ContextScope() { etMemContextS_2 = saved; }
+    explicit ContextScope(int32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~ContextScope() { etMemContextS = saved; }
 };
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSFixedString_ctor_void(BSFixedString* text);
+void BSFixedString_ctor(BSFixedString* text);
 struct Info {
     BSFixedString name;
     BSFixedString action;
@@ -601,7 +601,7 @@ struct Info {
     bool f3;
     bool f4;
     uint32_t kind;
-    Info() { BSFixedString_ctor_void(&name); BSFixedString_ctor_void(&action); BSFixedString_ctor_void(&extra); }
+    Info() { BSFixedString_ctor(&name); BSFixedString_ctor(&action); BSFixedString_ctor(&extra); }
 };
 void BSTValueEventSource_HUDRolloverStateEvent_BroadcastEvent(void* changed);
 void BSTValueEventSource_HUDRolloverStateEvent_ClearValueIfHasValue(void* changed);
@@ -632,21 +632,21 @@ private:
     void DoUpdateActivatePrompt();
 };
 static_assert(offsetof(HUDRolloverModel, rolloverState) == 0x510, "HUDRolloverModel");
-bool lambda_34357358_operator_call(const void* in);
-bool lambda_f9cf8c49_operator_call(const void* in);
-bool lambda_ea3ec669_operator_call(const void* in);
-bool lambda_bda0d8e5_operator_call(const void* in);
-bool lambda_5a1c4b39_operator_call(const void* in);
-void* lambda_3ca64c34_operator_call(const void* in);
-uint32_t lambda_c5c594b1_operator_call(const void* in);
-uint32_t lambda_d183f9fc_operator_call(const void* in);
-bool lambda_bb72c6e1_operator_call(const void* in);
-bool lambda_ea7887a4_operator_call(const void* in);
-uint32_t lambda_8022aa1e_operator_call(const void* in);
-extern void* BSTSingletonSDMBase_pinstanceS_20;
-bool BSInputEnableManager_UserEventEnabled_u_int(void* settings, uint32_t index);
+bool HUDRolloverModel_lambda_34357358_operator_call(const void* in);
+bool HUDRolloverModel_lambda_f9cf8c49_operator_call(const void* in);
+bool HUDRolloverModel_lambda_ea3ec669_operator_call(const void* in);
+bool HUDRolloverModel_lambda_bda0d8e5_operator_call(const void* in);
+bool HUDRolloverModel_lambda_5a1c4b39_operator_call(const void* in);
+void* HUDRolloverModel_lambda_3ca64c34_operator_call(const void* in);
+uint32_t HUDRolloverModel_lambda_c5c594b1_operator_call(const void* in);
+uint32_t HUDRolloverModel_lambda_d183f9fc_operator_call(const void* in);
+bool HUDRolloverModel_lambda_bb72c6e1_operator_call(const void* in);
+bool HUDRolloverModel_lambda_ea7887a4_operator_call(const void* in);
+uint32_t HUDRolloverModel_lambda_8022aa1e_operator_call(const void* in);
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+bool BSInputEnableManager_UserEventEnabled(void* settings, uint32_t index);
 struct ReadSetting {
-    bool operator()() const { return BSInputEnableManager_UserEventEnabled_u_int(BSTSingletonSDMBase_pinstanceS_20, 12); }
+    bool operator()() const { return BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 12); }
 };
 struct Handle;
 struct Chooser {
@@ -658,18 +658,18 @@ struct Chooser {
     void* f;
     Chooser(void* a_, void* b_, void* c_, void* d_, void* e_, void* f_)
         : a(a_), b(b_), c(c_), d(d_), e(e_), f(f_) {}
-    Handle lambda_f68d4242_operator_call() const;
-    Handle operator()() const { return lambda_f68d4242_operator_call(); }
+    Handle HUDRolloverModel_lambda_f68d4242_operator_call() const;
+    Handle operator()() const { return HUDRolloverModel_lambda_f68d4242_operator_call(); }
 };
-extern void* BSTSingletonSDMBase_pinstanceS_221;
+extern void* BSTSingletonSDMBase_pinstanceS_MultiActivateManager;
 void MultiActivateManager_CopyOutButtonDataArray(void* source, Snapshot* out);
 BSString* BSTCachedCalculation_lambda_c1fd63a3_operator_call(void* lazy);
 BSString* BSTCachedCalculation_lambda_de86d76b_operator_call(void* lazy);
 BSString* BSTCachedCalculation_lambda_ec15795b_operator_call(void* lazy);
 RefA* BSTCachedCalculation_lambda_074410dc_operator_call(void* lazy);
-extern void* BSTSingletonSDMBase_pinstanceS_121;
+extern void* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 bool FavoritesManager_DoesItemProvideComponentForFavoritedItem(void* manager, void* form);
-extern void* BSTSingletonSDMBase_pinstanceS_84;
+extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 void ControlMap_PopInputContext(void* controls, uint32_t context);
 void ControlMap_PushInputContext(void* controls, uint32_t context);
 bool BSTOptional_ShowRolloverParameters_SetValueIfDifferent(void* shown, Info* info);
@@ -706,11 +706,11 @@ typedef In1<BSString > S1;
 typedef Lazy<BSString, S1> LS1;
 typedef In1<Flag3 > F1;
 typedef In1<ItemList > I1;
-typedef In2<uint32_t, lambda_c5c594b1_operator_call > KindPick;
-typedef In6<uint32_t, lambda_8022aa1e_operator_call > StatePick;
+typedef In2<uint32_t, HUDRolloverModel_lambda_c5c594b1_operator_call > KindPick;
+typedef In6<uint32_t, HUDRolloverModel_lambda_8022aa1e_operator_call > StatePick;
 template <class TForm>
 inline bool QTagged(void* ref, TForm& form) {
-    if (ref != 0 && FavoritesManager_DoesItemProvideComponentForFavoritedItem(BSTSingletonSDMBase_pinstanceS_121, form.Get()))
+    if (ref != 0 && FavoritesManager_DoesItemProvideComponentForFavoritedItem(BSTSingletonSDMBase_pinstanceS_FavoritesManager, form.Get()))
         return true;
     return false;
 }
@@ -796,15 +796,15 @@ void HUDRolloverModel::DoUpdateActivatePrompt() {
     LB1 q74((B1(&q20)));
     LB3 q75((B3(&q48, &q44, &q74)));
     Lazy<Target, In1<Target > > q76((In1<Target >(owner)));
-    typedef In3<bool, lambda_34357358_operator_call > NeedList;
+    typedef In3<bool, HUDRolloverModel_lambda_34357358_operator_call > NeedList;
     Lazy<bool, NeedList> q77((NeedList(&q32, &q75, &q76)));
     Snapshot snapshot;
-    if (q77.Get()) MultiActivateManager_CopyOutButtonDataArray(BSTSingletonSDMBase_pinstanceS_221, &snapshot);
+    if (q77.Get()) MultiActivateManager_CopyOutButtonDataArray(BSTSingletonSDMBase_pinstanceS_MultiActivateManager, &snapshot);
     Lazy<ItemList, I1> q78((I1(&snapshot)));
     Lazy<ItemList, I1> q79((I1(&snapshot)));
     LU1 q80((U1(&q76)));
     Lazy<bool, ReadSetting> q81;
-    typedef In4<bool, lambda_ea3ec669_operator_call > Test1;
+    typedef In4<bool, HUDRolloverModel_lambda_ea3ec669_operator_call > Test1;
     Direct<bool, Test1> x1((Test1(&q81, &q77, &q80, &q79)));
     LB2 q82((B2(&q77, &q80)));
     Lazy<bool, B11> q83((B11(&q32, &q25, &q67, &q77, &q29, &q82, &q30, &q31, &q33, &q34, &q35)));
@@ -815,7 +815,7 @@ void HUDRolloverModel::DoUpdateActivatePrompt() {
     LB1 q87((B1(&q86)));
     Lazy<Flag3, F1> q88((F1(owner)));
     LB1 q89((B1(&q88)));
-    typedef In10<bool, lambda_f9cf8c49_operator_call > Shown;
+    typedef In10<bool, HUDRolloverModel_lambda_f9cf8c49_operator_call > Shown;
     Lazy<bool, Shown> q90((Shown(&q4, &q3, &q41, &q89, &q24, &q77, &q67, &q73, &q85, &q87)));
     LS1 q91((S1(&q78)));
     LB1 q92((B1(&q91)));
@@ -831,22 +831,22 @@ void HUDRolloverModel::DoUpdateActivatePrompt() {
     LP1 q97((P1(&q20)));
     LU1 q98((U1(&q97)));
     LB2 q99((B2(&q20, &q98)));
-    typedef In2<bool, lambda_bda0d8e5_operator_call > Test2;
+    typedef In2<bool, HUDRolloverModel_lambda_bda0d8e5_operator_call > Test2;
     Direct<bool, Test2> x2((Test2(&q99, &q67)));
     LB1 q100((B1(&q20)));
-    typedef In2<bool, lambda_5a1c4b39_operator_call > Test3;
+    typedef In2<bool, HUDRolloverModel_lambda_5a1c4b39_operator_call > Test3;
     Direct<bool, Test3> x3((Test3(&q100, &q93)));
     LB1 q101((B1(&q98)));
     LP1 q102((P1(&q97)));
-    typedef In3<void*, lambda_3ca64c34_operator_call > FormPick;
+    typedef In3<void*, HUDRolloverModel_lambda_3ca64c34_operator_call > FormPick;
     Lazy<void*, FormPick> q103((FormPick(&q101, &q102, &q97)));
     LB2 q104((B2(&q20, &q95)));
     LB1 q105((B1(&q95)));
     KindPick kindPick(&q77, &q80);
-    typedef In3<bool, lambda_ea7887a4_operator_call > Test4;
+    typedef In3<bool, HUDRolloverModel_lambda_ea7887a4_operator_call > Test4;
     Direct<bool, Test4> x4((Test4(&q105, &q20, &q104)));
     Lazy<uint32_t, Via<uint32_t, KindPick> > q106((Via<uint32_t, KindPick>(&kindPick)));
-    typedef In1<uint32_t, lambda_d183f9fc_operator_call > OwnContext;
+    typedef In1<uint32_t, HUDRolloverModel_lambda_d183f9fc_operator_call > OwnContext;
     Lazy<uint32_t, OwnContext> q107((OwnContext(owner)));
     if (q90.Get()) {
         Info info;
@@ -859,19 +859,19 @@ void HUDRolloverModel::DoUpdateActivatePrompt() {
         info.f3 = x3.fn();
         info.f4 = QTagged(BSTCachedCalculation_lambda_074410dc_operator_call(&q20)->p, q103);
         info.kind = q106.Get();
-        typedef In2<bool, lambda_bb72c6e1_operator_call > Test5;
+        typedef In2<bool, HUDRolloverModel_lambda_bb72c6e1_operator_call > Test5;
         Direct<bool, Test5> x5((Test5(&q107, &q106)));
         bool swap = x5.fn();
         if (swap) {
-            if (q107.Get() != 0x22) ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_84, q107.Get());
-            if (q106.Get() != 0x22) ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_84, q106.Get());
+            if (q107.Get() != 0x22) ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, q107.Get());
+            if (q106.Get() != 0x22) ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, q106.Get());
         }
         owner->rolloverState.SetValue(info);
         BSTValueEventSource_HUDRolloverIsCrime_SetValueIfDifferent(owner->flagSlot, &x4.Force());
         bool moved = BSTValueEventSource_PlayerActivatePickRefEvent_SetValueIfDifferent(owner->handleSlot, &q19.Get());
         if (swap || moved) owner->title.Reset();
     } else {
-        if (q107.Get() != 0x22) ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_84, q107.Get());
+        if (q107.Get() != 0x22) ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, q107.Get());
         owner->title.Reset();
         BSTValueEventSource_HUDRolloverStateEvent_ClearValueIfHasValue(&owner->rolloverState);
         BSTValueEventSource_HUDRolloverIsCrime_ClearValueIfHasValue(owner->flagSlot);
@@ -987,7 +987,7 @@ bool HUDRolloverModel::ShouldHandleEvent(const InputEvent* apEvent)
 }   // namespace ns_HUDRolloverModel_ShouldHandleEvent
 
 // @f4 0x140ab8c90
-namespace ns_lambda_eb92ed9c_operator_call {
+namespace ns_HUDRolloverModel_lambda_eb92ed9c_operator_call {
 // src: reasoned name. HUD rollover model (Game/Interface/HUD/HUDRolloverModel.cpp): the robot being built at a
 // robot workbench, looked up once through BuildABot::QBuildRobot and then kept as a handle; returns a smart pointer
 // to it (null when the handle no longer resolves).
@@ -1080,10 +1080,10 @@ NiPointer<TESObjectREFR> HUDRolloverBuildRobotGetter::GetRobot() const
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rHandle.Value, spRobot);
     return spRobot;
 }
-}   // namespace ns_lambda_eb92ed9c_operator_call
+}   // namespace ns_HUDRolloverModel_lambda_eb92ed9c_operator_call
 
 // @f4 0x140abb730
-namespace ns_lambda_708fe2cb_operator_call {
+namespace ns_HUDRolloverModel_lambda_708fe2cb_operator_call {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -1106,11 +1106,11 @@ struct Guard {
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(__int64, __int64);
 void BSSpinLock_Lock(__int64, int);
 int BSTValueEventSink_AutoLoadDoorRolloverEvent_ClearEventData(__int64);
-int BSFixedStringCS_ctor_BSFixedString(__int64, __int64);
+int BSFixedStringCS_ctor_2(__int64, __int64);
 void BSFixedStringCS_dtor(__int64);
-int BSFixedStringCS_operator_assign_BSFixedString(__int64, __int64);
+int BSFixedStringCS_operator_assign(__int64, __int64);
 
-__int64 lambda_708fe2cb_operator_call(__int64 a0, __int64 a1)
+__int64 HUDRolloverModel_lambda_708fe2cb_operator_call(__int64 a0, __int64 a1)
 {
     struct { __int64 q[6]; } lframe;
     __int64 v1006;
@@ -1165,7 +1165,7 @@ __int64 lambda_708fe2cb_operator_call(__int64 a0, __int64 a1)
         v1043 = (__int64)(v1025 + (__int64)1048);
         v1044 = (__int64)((__int64)&lframe + (__int64)24);
         *(int*)((char*)((__int64)&lframe) + 16) = (int)(v1042);
-        BSFixedStringCS_ctor_BSFixedString((__int64)(v1044), (__int64)(v1043));
+        BSFixedStringCS_ctor_2((__int64)(v1044), (__int64)(v1043));
         *(unsigned char*)((char*)((__int64)&lframe) + 32) = (unsigned char)((unsigned char)1);
     }
     v1058 = (unsigned int)(*(unsigned char*)((char*)(v1025) + 1064));
@@ -1191,18 +1191,18 @@ __int64 lambda_708fe2cb_operator_call(__int64 a0, __int64 a1)
                 v1095 = (__int64)((__int64)&lframe + (__int64)24);
                 v1096 = (__int64)(v1007);
                 if ((unsigned char)*(unsigned char*)((char*)(v1007) + 8) != (unsigned char)(v1059)) {
-                    v1101 = (int)BSFixedStringCS_operator_assign_BSFixedString((__int64)(v1096), (__int64)(v1095));
-                    goto L140abb84e;
+                    v1101 = (int)BSFixedStringCS_operator_assign((__int64)(v1096), (__int64)(v1095));
+                    goto LocalL;
                 }
-                v1101 = (int)BSFixedStringCS_ctor_BSFixedString((__int64)(v1096), (__int64)(v1095));
+                v1101 = (int)BSFixedStringCS_ctor_2((__int64)(v1096), (__int64)(v1095));
                 *(unsigned char*)((char*)(v1007) + 8) = (unsigned char)((unsigned char)1);
-                goto L140abb84e;
+                goto LocalL;
             }
         }
         v1122 = (__int64)(*(__int64*)((char*)(v1008)));
         v1123 = (__int64)(v1122 + (__int64)1032);
         v1101 = (int)BSTValueEventSink_AutoLoadDoorRolloverEvent_ClearEventData((__int64)(v1123));
-        L140abb84e:;
+        LocalL:;
         if (v1079 != (__int64)0) {
             v1136 = (__int64)(v1079 + (__int64)32);
             v1137 = (unsigned int)((int)(-1));
@@ -1224,7 +1224,7 @@ __int64 lambda_708fe2cb_operator_call(__int64 a0, __int64 a1)
     v1172 = (__int64)(v1007);
     return v1172;
 }
-}   // namespace ns_lambda_708fe2cb_operator_call
+}   // namespace ns_HUDRolloverModel_lambda_708fe2cb_operator_call
 
 // @f4 0x140ac2bb0
 namespace ns_BSTValueEventSource_PlayerCrosshairModeEvent_ctor {
@@ -1279,9 +1279,9 @@ class PlayerCrosshairModeEvent;
 
 enum CrosshairMode {};
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent> >* BSTSingletonSDMBase_pinstanceS_140;
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_41[];
-extern uint8_t* BSTSingletonSDMBase_pinstanceS_8;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent;
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCrosshairModeEvent[];
+extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 template <class E>
 class BSTValueEventSource : public BSTEventSink<BSTValueRequestEvent<E> > {
@@ -1302,10 +1302,10 @@ BSTValueEventSource<PlayerCrosshairModeEvent>::BSTValueEventSource()
     DataLock.owningThread = 0;
     DataLock.lockCount = 0;
     DataLock;   // the game reads the new lock back once (its count is volatile)
-    if (!BSTSingletonSDMBase_pinstanceS_140) {
-        BSTSingletonSDMBase_pinstanceS_140 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_41) BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent> >(BSTSingletonSDMBase_pinstanceS_8 + 0x10);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCrosshairModeEvent) BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent> >(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
     }
-    BSTSingletonSDMBase_pinstanceS_140->source.RegisterSink(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent->source.RegisterSink(this);
     BroadcastEvent();
 }
 }   // namespace ns_BSTValueEventSource_PlayerCrosshairModeEvent_ctor
@@ -1335,7 +1335,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<HUDCommmandModeEvent>* BSTSingletonSDMBase_pinstanceS_250;
+extern BSTGlobalEvent::EventSource<HUDCommmandModeEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1377,7 +1377,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_250 = static_cast<BSTGlobalEvent::EventSource<HUDCommmandModeEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent = static_cast<BSTGlobalEvent::EventSource<HUDCommmandModeEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -1411,7 +1411,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<HUDReinitializedEvent>* BSTSingletonSDMBase_pinstanceS_241;
+extern BSTGlobalEvent::EventSource<HUDReinitializedEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1453,7 +1453,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_241 = static_cast<BSTGlobalEvent::EventSource<HUDReinitializedEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent = static_cast<BSTGlobalEvent::EventSource<HUDReinitializedEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -1463,7 +1463,7 @@ BSTGlobalEvent::EventSource<HUDReinitializedEvent>::EventSource(void* manager) {
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDReinitializedEvent_ctor
 
 // @f4 0x140ac2e00
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDRolloverModel {
+namespace ns_BSTGlobalEvent_EventSource_ctor_AutoLoadDoorRolloverEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -1488,7 +1488,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<AutoLoadDoorRolloverEvent> >* BSTSingletonSDMBase_pinstanceS_243;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<AutoLoadDoorRolloverEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_AutoLoadDoorRolloverEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1530,17 +1530,17 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_243 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<AutoLoadDoorRolloverEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_AutoLoadDoorRolloverEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<AutoLoadDoorRolloverEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<AutoLoadDoorRolloverEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDRolloverModel
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_AutoLoadDoorRolloverEvent
 
 // @f4 0x140ac2eb0
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDRolloverModel_2 {
+namespace ns_BSTGlobalEvent_EventSource_ctor_HUDCommmandModeEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -1565,7 +1565,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDCommmandModeEvent> >* BSTSingletonSDMBase_pinstanceS_249;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDCommmandModeEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1607,17 +1607,17 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_249 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDCommmandModeEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDCommmandModeEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDCommmandModeEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDRolloverModel_2
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDCommmandModeEvent
 
 // @f4 0x140ac2f60
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDRolloverModel_3 {
+namespace ns_BSTGlobalEvent_EventSource_ctor_HUDReinitializedEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -1642,7 +1642,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDReinitializedEvent> >* BSTSingletonSDMBase_pinstanceS_242;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDReinitializedEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1684,17 +1684,17 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_242 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDReinitializedEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDReinitializedEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDReinitializedEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDRolloverModel_3
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDReinitializedEvent
 
 // @f4 0x140ac3010
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDRolloverModel_4 {
+namespace ns_BSTGlobalEvent_EventSource_ctor_PickRefStateChangedEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -1719,7 +1719,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PickRefStateChangedEvent> >* BSTSingletonSDMBase_pinstanceS_240;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PickRefStateChangedEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1761,17 +1761,17 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_240 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PickRefStateChangedEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PickRefStateChangedEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<PickRefStateChangedEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDRolloverModel_4
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_PickRefStateChangedEvent
 
 // @f4 0x140ac30c0
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDRolloverModel_5 {
+namespace ns_BSTGlobalEvent_EventSource_ctor_CompanionMenuEnabled {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -1796,7 +1796,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CompanionMenuEnabled> >* BSTSingletonSDMBase_pinstanceS_245;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CompanionMenuEnabled> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1838,17 +1838,17 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_245 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<CompanionMenuEnabled> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<CompanionMenuEnabled> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<CompanionMenuEnabled> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDRolloverModel_5
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_CompanionMenuEnabled
 
 // @f4 0x140ac3170
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDRolloverModel_6 {
+namespace ns_BSTGlobalEvent_EventSource_ctor_InventoryUpdateEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -1873,7 +1873,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<InventoryUpdateEvent> >* BSTSingletonSDMBase_pinstanceS_247;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<InventoryUpdateEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1915,17 +1915,17 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_247 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<InventoryUpdateEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<InventoryUpdateEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<InventoryUpdateEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDRolloverModel_6
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_InventoryUpdateEvent
 
 // @f4 0x140ac3220
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDRolloverModel_7 {
+namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerCommandTypeEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -1950,7 +1950,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCommandTypeEvent> >* BSTSingletonSDMBase_pinstanceS_239;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCommandTypeEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1992,17 +1992,17 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_239 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCommandTypeEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCommandTypeEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCommandTypeEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDRolloverModel_7
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerCommandTypeEvent
 
 // @f4 0x140ac32d0
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDRolloverModel_8 {
+namespace ns_BSTGlobalEvent_EventSource_ctor_QuickContainerStateRequiresUpdate {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -2027,7 +2027,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateRequiresUpdate> >* BSTSingletonSDMBase_pinstanceS_248;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateRequiresUpdate> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateRequiresUpdate;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -2069,14 +2069,14 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_248 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateRequiresUpdate> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateRequiresUpdate = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateRequiresUpdate> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateRequiresUpdate> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDRolloverModel_8
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_QuickContainerStateRequiresUpdate
 
 // @f4 0x140ac3380
 namespace ns_BSTGlobalEvent_EventSource_InventoryUpdateEvent_ctor {
@@ -2103,7 +2103,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<InventoryUpdateEvent>* BSTSingletonSDMBase_pinstanceS_246;
+extern BSTGlobalEvent::EventSource<InventoryUpdateEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -2145,7 +2145,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_246 = static_cast<BSTGlobalEvent::EventSource<InventoryUpdateEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent = static_cast<BSTGlobalEvent::EventSource<InventoryUpdateEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -2179,7 +2179,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<PipboyLightEvent>* BSTSingletonSDMBase_pinstanceS_238;
+extern BSTGlobalEvent::EventSource<PipboyLightEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -2221,7 +2221,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_238 = static_cast<BSTGlobalEvent::EventSource<PipboyLightEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent = static_cast<BSTGlobalEvent::EventSource<PipboyLightEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -2255,7 +2255,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<PlayerCommandTypeEvent>* BSTSingletonSDMBase_pinstanceS_244;
+extern BSTGlobalEvent::EventSource<PlayerCommandTypeEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -2297,7 +2297,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_244 = static_cast<BSTGlobalEvent::EventSource<PlayerCommandTypeEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent = static_cast<BSTGlobalEvent::EventSource<PlayerCommandTypeEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -2378,25 +2378,25 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
     ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign_BSFixedString(other); }
+    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
 
     // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS& other);
+    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
 
     // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS& other);
+    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 
@@ -2489,14 +2489,14 @@ public:
 };
 
 // The global source of value requests for HUDRolloverStateEvent, when it exists.  src: reasoned
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRolloverStateEvent> >* BSTSingletonSDMBase_pinstanceS_235;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRolloverStateEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent;
 
 // Stops answering requests and announces that the value is gone.  src: modding community (Buffout 4 PDB)
 template <>
 BSTValueEventSource<HUDRolloverStateEvent>::~BSTValueEventSource()
 {
-    if (BSTSingletonSDMBase_pinstanceS_235) {
-        BSTSingletonSDMBase_pinstanceS_235->source.UnregisterSink(this);
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent->source.UnregisterSink(this);
     }
     ClearValue();
 }
@@ -3411,14 +3411,14 @@ struct Unknown_Data {
     uint64_t unk00;
 };
 
-void ShowRolloverParameters_ctor_ShowRolloverParameters(Unknown_Event* event, const Unknown_Data* data);
+void ShowRolloverParameters_ctor_HUDRollover(Unknown_Event* event, const Unknown_Data* data);
 
 // An event that may be empty.
 struct Unknown_Optional {
     Unknown_Optional() : engaged(false) {}
     explicit Unknown_Optional(const Unknown_Data& data) : engaged(false)
     {
-        ShowRolloverParameters_ctor_ShowRolloverParameters(reinterpret_cast<Unknown_Event*>(&storage), &data);
+        ShowRolloverParameters_ctor_HUDRollover(reinterpret_cast<Unknown_Event*>(&storage), &data);
         engaged = true;
     }
     ~Unknown_Optional()
@@ -3451,9 +3451,9 @@ struct Unknown_Holder {
     Unknown_Source source;
 };
 
-extern Unknown_Holder* BSTSingletonSDMBase_pinstanceS_234;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_132[];
-extern char* BSTSingletonSDMBase_pinstanceS_8;
+extern Unknown_Holder* BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDRolloverStateEvent[];
+extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 Unknown_Holder* BSTGlobalEvent_EventSource_HUDRolloverStateEvent_ctor(void* buffer, void* manager);
 void BSTEventSource_HUDRolloverStateEvent_Notify(Unknown_Source* source, Unknown_Optional* event);
@@ -3461,10 +3461,10 @@ void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
 inline Unknown_Holder* BSTValueEventSource_HUDRolloverStateEvent_BroadcastEventHolder()
 {
-    Unknown_Holder* holder = BSTSingletonSDMBase_pinstanceS_234;
+    Unknown_Holder* holder = BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent;
     if (!holder) {
-        holder = BSTGlobalEvent_EventSource_HUDRolloverStateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_132, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_234 = holder;
+        holder = BSTGlobalEvent_EventSource_HUDRolloverStateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDRolloverStateEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent = holder;
     }
     return holder;
 }
@@ -3583,16 +3583,16 @@ struct OwnerHolder
     Owner* owner;
 };
 
-extern OwnerHolder* BSTSingletonSDMBase_pinstanceS_8;
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_81[];          // the event source's storage
-extern EventSource* BSTSingletonSDMBase_pinstanceS_182;       // the event source, once created
+extern OwnerHolder* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerActivatePickRefEvent[];          // the event source's storage
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent;       // the event source, once created
 EventSource* BSTGlobalEvent_EventSource_PlayerActivatePickRefEvent_ctor(void* storage, Owner** owner);
 
 static inline EventSource* GetEventSource()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_182)
-        BSTSingletonSDMBase_pinstanceS_182 = BSTGlobalEvent_EventSource_PlayerActivatePickRefEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_81, &BSTSingletonSDMBase_pinstanceS_8->owner);
-    return BSTSingletonSDMBase_pinstanceS_182;
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent)
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent = BSTGlobalEvent_EventSource_PlayerActivatePickRefEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerActivatePickRefEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->owner);
+    return BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent;
 }
 
 struct Notifier
@@ -3698,25 +3698,25 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
     ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign_BSFixedString(other); }
+    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
 
     // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS& other);
+    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
 
     // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS& other);
+    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 
@@ -3875,25 +3875,25 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
     ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign_BSFixedString(other); }
+    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
 
     // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS& other);
+    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
 
     // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS& other);
+    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 
@@ -4025,10 +4025,10 @@ struct LockGuard {
 
 struct SharedName {
     __forceinline SharedName(const SharedName& other) {
-        BSFixedStringCS_ctor_BSFixedString(other);
+        BSFixedStringCS_ctor_2(other);
     }
 
-    void BSFixedStringCS_ctor_BSFixedString(const SharedName& other);
+    void BSFixedStringCS_ctor_2(const SharedName& other);
 
     void* data;
 };

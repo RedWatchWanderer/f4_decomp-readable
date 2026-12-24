@@ -89,16 +89,16 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 BSTGlobalEvent::EventSource<PlayerWeaponReloadEvent >* BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ctor(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<PlayerWeaponReloadEvent >* BSTSingletonSDMBase_pinstanceS_137;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_38[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<PlayerWeaponReloadEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerWeaponReloadEvent[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<PlayerWeaponReloadEvent >(BSTEventSink<PlayerWeaponReloadEvent >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_137) {
-        BSTSingletonSDMBase_pinstanceS_137 = BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_38, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent = BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerWeaponReloadEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_137->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent->RegisterSink(sink);
 }

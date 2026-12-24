@@ -4,8 +4,8 @@
 
 // @f4 0x1420101a0
 namespace ns_hclBufferLayout_checkLayoutValidity {
-extern const char string_3[], string_2398[], string_2399[],
-    string_2400[];
+extern const char str_empty_2[], str_s_vector_size_doesn_t_match_it_s_vector[], str_s_vector_size_should_be_zero_as_it_s_not[],
+    str_bytes_does_this_match_it_s_vector_conver[];
 extern int hkError_messageWarning(int, const char *, const char *, int);
 struct hclBufferLayout {
   enum VectorConversion { Vector4, Vector3, PackedVector, Short3, Half3 };
@@ -30,7 +30,7 @@ void hclBufferLayout::checkLayoutValidity() {
       char buffer[512];
       hkErrStream stream(buffer, sizeof buffer);
       stream << "Component " << i << " goes over the stride size of slot "
-             << int(slot) << string_3;
+             << int(slot) << str_empty_2;
       hkError_messageWarning(0xabba7aaa, buffer, "Buffer\\hclBufferLayout.cpp", 40);
     }
     int expected = 0;
@@ -56,14 +56,14 @@ void hclBufferLayout::checkLayoutValidity() {
       if (e.m_vectorSize != expected) {
         char buffer[512];
         hkErrStream stream(buffer, sizeof buffer);
-        stream << "Component " << i << string_2398;
+        stream << "Component " << i << str_s_vector_size_doesn_t_match_it_s_vector;
         hkError_messageWarning(0xabba7aab, buffer, "Buffer\\hclBufferLayout.cpp", 74);
       }
     } else if (e.m_vectorConversion == 250) {
       if (e.m_vectorSize) {
         char buffer[512];
         hkErrStream stream(buffer, sizeof buffer);
-        stream << "Component " << i << string_2399;
+        stream << "Component " << i << str_s_vector_size_should_be_zero_as_it_s_not;
         hkError_messageWarning(0xabba7aac, buffer, "Buffer\\hclBufferLayout.cpp", 82);
       }
     } else {
@@ -71,7 +71,7 @@ void hclBufferLayout::checkLayoutValidity() {
       hkErrStream stream(buffer, sizeof buffer);
       char size = static_cast<char>(e.m_vectorSize);
       stream << "Component " << i << "'s vector size = " << size
-             << string_2400;
+             << str_bytes_does_this_match_it_s_vector_conver;
       hkError_messageWarning(0xabba7aad, buffer, "Buffer\\hclBufferLayout.cpp", 87);
     }
   }
@@ -88,7 +88,7 @@ void hclBufferLayout::checkLayoutValidity() {
           char buffer[512];
           hkErrStream stream(buffer, sizeof buffer);
           stream << "Component " << i << " and " << j << " overlap in slot "
-                 << int(a.m_slotId) << string_3;
+                 << int(a.m_slotId) << str_empty_2;
           hkError_messageWarning(0xabba7aae, buffer, "Buffer\\hclBufferLayout.cpp", 107);
         }
       }

@@ -79,7 +79,7 @@ struct VertHandle;
 typedef ScrapArray<VertHandle> EdgeList;
 struct Arena;
 extern void BSTObjectArenaScrapAllocBase_ctor(void *) throw();
-extern void BSTObjectArena_dtor_BGSProcedureRange(Arena *) throw();
+extern void BSTObjectArena_dtor_BSNavmesh(Arena *) throw();
 struct Arena {
   void *heap, *head, **next, *tail, *free, *endValue, *firstValue;
   unsigned size;
@@ -93,7 +93,7 @@ struct Arena {
     firstValue = 0;
     size = 0;
   }
-  ~Arena() { BSTObjectArena_dtor_BGSProcedureRange(this); }
+  ~Arena() { BSTObjectArena_dtor_BSNavmesh(this); }
 };
 struct EdgeVisitor;
 extern void BSPathing_EdgeFoundVisitor_dtor(EdgeVisitor *) throw();
@@ -139,7 +139,7 @@ public:
   }
 };
 } // namespace VelocityObstacle
-extern void BSTArray_ConstructDefaultItems_MovementPlannerAgentNavmeshBounds(void *, unsigned, unsigned) throw();
+extern void BSTArray_ConstructDefaultItems_VelocityObstacle_672(void *, unsigned, unsigned) throw();
 extern VelocityObstacle::ObstaclePolygon &BSTArray_operator_index_MovementPlannerAgentNavmeshBounds(void *,
                                                         unsigned) throw();
 namespace VelocityObstacle {
@@ -167,7 +167,7 @@ bool DoBuildVOsFromNavmeshEdges<BSTSmallArrayHeapAllocator<672>>(
     if (verts.size) {
       unsigned index = arRetObstaclesA.Grow(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_672_vftable);
       if (index != ~0u)
-        BSTArray_ConstructDefaultItems_MovementPlannerAgentNavmeshBounds(&arRetObstaclesA, index, 1);
+        BSTArray_ConstructDefaultItems_VelocityObstacle_672(&arRetObstaclesA, index, 1);
       for (unsigned j = 0; j < verts.size; ++j) {
         const NiPoint3 &p = verts[j];
         BSTArray_operator_index_MovementPlannerAgentNavmeshBounds(&arRetObstaclesA, index).AddVertex(p);

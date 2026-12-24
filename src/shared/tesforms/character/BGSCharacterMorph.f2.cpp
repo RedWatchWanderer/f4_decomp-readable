@@ -96,7 +96,7 @@ void ReadFaceMorphValues(FaceMorphValues &morph, MorphReader &reader) {
 }   // namespace ns_BGSCharacterMorph_Transform_LoadFrom
 
 // @f4 0x1402a3730
-namespace ns_lambda_8bf1454f_operator_call {
+namespace ns_BGSCharacterMorph_lambda_8bf1454f_operator_call {
 struct Arg2;
 struct Object;
 struct Type2_0;
@@ -133,7 +133,7 @@ struct Type2_0
 	unsigned int u0;
 };
 
-unsigned int lambda_8bf1454f_operator_call(Object* apThis, void*, Arg2* apArg2)
+unsigned int BGSCharacterMorph_lambda_8bf1454f_operator_call(Object* apThis, void*, Arg2* apArg2)
 {
 	if (apArg2)
 	{
@@ -212,4 +212,4 @@ unsigned int lambda_8bf1454f_operator_call(Object* apThis, void*, Arg2* apArg2)
 	}
 	return 1;
 }
-}   // namespace ns_lambda_8bf1454f_operator_call
+}   // namespace ns_BGSCharacterMorph_lambda_8bf1454f_operator_call

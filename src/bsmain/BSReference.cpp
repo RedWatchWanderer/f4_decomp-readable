@@ -518,7 +518,7 @@ void CreateNS_BSNodeReferences_Create(void)
 }   // namespace ns_CreateNS_BSNodeReferences_Create
 
 // @f4 0x141cfbc50
-namespace ns_BSReference_ctor_void {
+namespace ns_BSReference_ctor {
 struct Object
 {
 	void** pVtable;
@@ -528,14 +528,14 @@ struct Object
 extern void* BSReference_vftable[];
 void NiObject_ctor(Object* apThis);
 
-Object* BSReference_ctor_void(Object* apThis)
+Object* BSReference_ctor(Object* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = BSReference_vftable;
 	apThis->uiValue = 0;
 	return apThis;
 }
-}   // namespace ns_BSReference_ctor_void
+}   // namespace ns_BSReference_ctor
 
 // @f4 0x141cfbc80
 namespace ns_NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_Add {
@@ -631,8 +631,8 @@ struct PointerArray
     uint16_t count;
 };
 
-void* NiMalloc_u_int64(size_t size);
-void NiFree_void(void* memory);
+void* NiMalloc_uint64(size_t size);
+void NiFree_NiMemoryDefines(void* memory);
 
 void NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetSize(PointerArray* array, uint16_t newSize)
 {
@@ -657,7 +657,7 @@ void NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetSize(PointerArray* arr
 
     if (newSize != 0)
     {
-        array->data = static_cast<void**>(NiMalloc_u_int64(static_cast<size_t>(newSize) * 8));
+        array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(newSize) * 8));
         for (uint16_t i = 0; i < array->size; ++i)
             array->data[i] = oldData[i];
         for (uint16_t j = array->size; j < array->capacity; ++j)
@@ -668,7 +668,7 @@ void NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetSize(PointerArray* arr
         array->data = 0;
     }
 
-    NiFree_void(oldData);
+    NiFree_NiMemoryDefines(oldData);
 }
 }   // namespace ns_NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetSize
 

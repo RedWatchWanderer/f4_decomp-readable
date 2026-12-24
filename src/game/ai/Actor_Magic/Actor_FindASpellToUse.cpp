@@ -28,16 +28,16 @@ namespace MagicSystem {
 }
 
 enum MEM_CONTEXT { MC_GAME_EFFECTS = 0x5c };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 // src: PC_PDB_2019 AutoMemContext, scope entry 0x1400078e0 and leave 0x140007bd0
 class AutoMemContext {
 public:
-    explicit AutoMemContext(MEM_CONTEXT memContext) : iOldMemContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT memContext) : iOldMemContext(etMemContextS)
     {
-        etMemContextS_2 = memContext;
+        etMemContextS = memContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = iOldMemContext; }
+    ~AutoMemContext() { etMemContextS = iOldMemContext; }
 
 private:
     MEM_CONTEXT iOldMemContext;

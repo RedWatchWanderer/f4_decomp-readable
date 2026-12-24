@@ -1,12 +1,12 @@
 #include "f4_common.h"
 
-struct HINSTANCE_14296ba00;
+struct HINSTANCE;
 
 extern "C" __declspec(dllimport) void __stdcall SetLastError(unsigned long dwErrCode);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError();
 extern "C" __declspec(dllimport) void* __stdcall LocalFree(void* hMem);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject);
-extern "C" __declspec(dllimport) HINSTANCE_14296ba00* __stdcall LoadLibraryExW(const wchar_t* lpLibFileName, void* hFile, unsigned long dwFlags);
+extern "C" __declspec(dllimport) HINSTANCE* __stdcall LoadLibraryExW(const wchar_t* lpLibFileName, void* hFile, unsigned long dwFlags);
 extern "C" int __cdecl nvVerifyFileSignatureW(const wchar_t* pszFileName, int* pbSignedByNvidia);
 
 // Resolves the module name to the LocalAlloc'd full path LoadLibraryEx would load
@@ -19,11 +19,11 @@ int IsTrustedLocation(const wchar_t* pszFileName);
 int OverrideSignatureVerificationFailure(const wchar_t* pszFileName, unsigned long dwError);
 
 // src: PC_PDB_2019 0x14296ba00 (loads a module from a trusted location, or when its file is signed)
-extern "C" HINSTANCE_14296ba00* __cdecl nvLoadLibraryExW(const wchar_t* pszFileName, unsigned long dwFlags, int bRequireNvidiaSigner)
+extern "C" HINSTANCE* __cdecl nvLoadLibraryExW(const wchar_t* pszFileName, unsigned long dwFlags, int bRequireNvidiaSigner)
 {
     wchar_t* pszWideFileName = 0;
     void* hLockedFile = (void*)-1;
-    HINSTANCE_14296ba00* hLib = 0;
+    HINSTANCE* hLib = 0;
 
     SetLastError(0);
 

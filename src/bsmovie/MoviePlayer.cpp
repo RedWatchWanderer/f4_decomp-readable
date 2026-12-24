@@ -10,18 +10,18 @@
 // @f4 0x1424835a0
 namespace ns_png_do_write_transformations {
 // Forward declarations of callees
-void __fastcall png_warning_2(void* png_ptr, const char* message);
-void __fastcall png_do_invert_2(void* row_info, char* row_buf);
-void __fastcall png_do_swap_2(void* row_info, char* row_buf);
-void __fastcall png_do_packswap_2(void* row_info, unsigned char* row_buf);
-void __fastcall png_do_strip_channel_2(void* row_info, unsigned char* row_buf, unsigned int swap);
-void __fastcall png_do_bgr_2(void* row_info, char* row_buf);
-void __fastcall png_do_pack_2(void* row_info, unsigned char* row_buf, unsigned char sig_bits);
-void __fastcall png_do_shift_2(void* row_info, unsigned char* row_buf, void* shift_ptr);
-void __fastcall png_do_write_swap_alpha_2(void* row_info, unsigned char* row_buf);
-void __fastcall png_do_write_invert_alpha_2(void* row_info, char* row_buf);
+void __fastcall png_warning(void* png_ptr, const char* message);
+void __fastcall png_do_invert(void* row_info, char* row_buf);
+void __fastcall png_do_swap(void* row_info, char* row_buf);
+void __fastcall png_do_packswap(void* row_info, unsigned char* row_buf);
+void __fastcall png_do_strip_channel(void* row_info, unsigned char* row_buf, unsigned int swap);
+void __fastcall png_do_bgr(void* row_info, char* row_buf);
+void __fastcall png_do_pack(void* row_info, unsigned char* row_buf, unsigned char sig_bits);
+void __fastcall png_do_shift(void* row_info, unsigned char* row_buf, void* shift_ptr);
+void __fastcall png_do_write_swap_alpha(void* row_info, unsigned char* row_buf);
+void __fastcall png_do_write_invert_alpha(void* row_info, char* row_buf);
 
-extern const char string_2671[];
+extern const char str_incorrect_png_set_filler_call_ignored[];
 
 // libpng png_struct (minimal fields we access)
 struct png_struct_def {
@@ -44,7 +44,7 @@ struct png_row_info_def {
     // fields not accessed directly here
 };
 
-void __fastcall png_do_write_transformations_2(png_struct_def* png_ptr, png_row_info_def* row_info)
+void __fastcall png_do_write_transformations(png_struct_def* png_ptr, png_row_info_def* row_info)
 {
     if (png_ptr != nullptr) {
         if ((png_ptr->flags_0x15c & 0x100000) != 0) {
@@ -56,39 +56,39 @@ void __fastcall png_do_write_transformations_2(png_struct_def* png_ptr, png_row_
         }
         if ((png_ptr->flags_0x15c & 0x8000) != 0) {
             if ((png_ptr->filler_value & 5) != 0) {
-                png_warning_2(png_ptr, string_2671);
+                png_warning(png_ptr, str_incorrect_png_set_filler_call_ignored);
                 png_ptr->flags_0x15c &= ~0x8000u;
             }
             else {
                 unsigned int v8 = png_ptr->flags >> 7;
                 v8 = ~v8;
                 v8 &= 1;
-                png_do_strip_channel_2(row_info, (unsigned char*)(png_ptr->row_number + 1LL), v8);
+                png_do_strip_channel(row_info, (unsigned char*)(png_ptr->row_number + 1LL), v8);
             }
         }
         if ((png_ptr->flags_0x15c & 0x10000) != 0) {
-            png_do_packswap_2(row_info, (unsigned char*)(png_ptr->row_number + 1LL));
+            png_do_packswap(row_info, (unsigned char*)(png_ptr->row_number + 1LL));
         }
         if ((png_ptr->flags_0x15c & 4) != 0) {
-            png_do_pack_2(row_info, (unsigned char*)(png_ptr->row_number + 1LL), png_ptr->sig_bits);
+            png_do_pack(row_info, (unsigned char*)(png_ptr->row_number + 1LL), png_ptr->sig_bits);
         }
         if ((png_ptr->flags_0x15c & 0x10) != 0) {
-            png_do_swap_2(row_info, (char*)(png_ptr->row_number + 1LL));
+            png_do_swap(row_info, (char*)(png_ptr->row_number + 1LL));
         }
         if ((png_ptr->flags_0x15c & 8) != 0) {
-            png_do_shift_2(row_info, (unsigned char*)(png_ptr->row_number + 1LL), &png_ptr->shift_data);
+            png_do_shift(row_info, (unsigned char*)(png_ptr->row_number + 1LL), &png_ptr->shift_data);
         }
         if ((png_ptr->flags_0x15c & 0x20000) != 0) {
-            png_do_write_swap_alpha_2(row_info, (unsigned char*)(png_ptr->row_number + 1LL));
+            png_do_write_swap_alpha(row_info, (unsigned char*)(png_ptr->row_number + 1LL));
         }
         if ((png_ptr->flags_0x15c & 0x80000) != 0) {
-            png_do_write_invert_alpha_2(row_info, (char*)(png_ptr->row_number + 1LL));
+            png_do_write_invert_alpha(row_info, (char*)(png_ptr->row_number + 1LL));
         }
         if ((png_ptr->flags_0x15c & 1) != 0) {
-            png_do_bgr_2(row_info, (char*)(png_ptr->row_number + 1LL));
+            png_do_bgr(row_info, (char*)(png_ptr->row_number + 1LL));
         }
         if ((png_ptr->flags_0x15c & 0x20) != 0) {
-            png_do_invert_2(row_info, (char*)(png_ptr->row_number + 1LL));
+            png_do_invert(row_info, (char*)(png_ptr->row_number + 1LL));
         }
     }
 }
@@ -185,7 +185,7 @@ struct ProcessingSessionService
     virtual void EndSecond();
 };
 
-extern ProcessingSessionService* pMoviePlayer_2;
+extern ProcessingSessionService* pMoviePlayer;
 extern bool Movie_LoadBink(void* processor, void* options);
 extern bool Movie_Update(void* processor, bool first, bool second);
 extern void Movie_Stop(void* processor);
@@ -208,9 +208,9 @@ bool SessionProcessor::RunWithSessions(void* options)
     if (initialized) {
 
     if (*reinterpret_cast<unsigned char*>(static_cast<char*>(options) + 0x18) & 0x10)
-        pMoviePlayer_2->BeginFirst();
+        pMoviePlayer->BeginFirst();
     if (*reinterpret_cast<unsigned char*>(static_cast<char*>(options) + 0x18) & 0x20)
-        pMoviePlayer_2->BeginSecond();
+        pMoviePlayer->BeginSecond();
     while (Movie_Update(processor, (*reinterpret_cast<unsigned char*>(static_cast<char*>(options) + 0x18) & 2) != 0, (*reinterpret_cast<unsigned char*>(static_cast<char*>(options) + 0x18) & 8) != 0)) {
     }
 
@@ -220,9 +220,9 @@ bool SessionProcessor::RunWithSessions(void* options)
     bool complete = *reinterpret_cast<unsigned int*>(state + 0x18) >= size;
     Movie_Stop(processor);
     if (*reinterpret_cast<unsigned char*>(static_cast<char*>(options) + 0x18) & 0x10)
-        pMoviePlayer_2->EndFirst();
+        pMoviePlayer->EndFirst();
     if (*reinterpret_cast<unsigned char*>(static_cast<char*>(options) + 0x18) & 0x20)
-        pMoviePlayer_2->EndSecond();
+        pMoviePlayer->EndSecond();
     initialized = complete;
     }
     return initialized;
@@ -263,7 +263,7 @@ extern "C" bool Movie_PlayBackground(Cls* self, Cls_arg* arg)
 // @f4 0x142483910
 namespace ns_Movie_Stop {
 extern "C" __declspec(dllimport) int __stdcall BinkClose(void* bink);
-extern "C" void* pMoviePlayer_2;
+extern "C" void* pMoviePlayer;
 
 struct Cls {
     uint8_t unk00[8];
@@ -285,7 +285,7 @@ extern "C" void Movie_Stop(Cls* self)
         self->unk08 = nullptr;
     }
     if (self->unk10 != nullptr) {
-        void* mgr = pMoviePlayer_2;
+        void* mgr = pMoviePlayer;
         void** vtbl = *reinterpret_cast<void***>(mgr);
         reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(mgr, self->unk10);
         self->unk10 = nullptr;
@@ -363,14 +363,14 @@ struct Movie_GetPreloadSizeLimit_Info
     uint32_t value; // 0x08
 };
 
-extern Movie_GetPreloadSizeLimit_Settings* pMoviePlayer_2;
-extern Movie_GetPreloadSizeLimit_Info iPreloadSizeLimitDefault_2;
-extern Movie_GetPreloadSizeLimit_Info iPreloadSizeLimit_2;
+extern Movie_GetPreloadSizeLimit_Settings* pMoviePlayer;
+extern Movie_GetPreloadSizeLimit_Info iPreloadSizeLimitDefault;
+extern Movie_GetPreloadSizeLimit_Info iPreloadSizeLimit;
 
 // Reasoned: the value of the alternate or the normal info.
 uint32_t Movie_GetPreloadSizeLimit()
 {
-    const Movie_GetPreloadSizeLimit_Info& info = pMoviePlayer_2->alternate ? iPreloadSizeLimitDefault_2 : iPreloadSizeLimit_2;
+    const Movie_GetPreloadSizeLimit_Info& info = pMoviePlayer->alternate ? iPreloadSizeLimitDefault : iPreloadSizeLimit;
     return info.value;
 }
 }   // namespace ns_Movie_GetPreloadSizeLimit
@@ -544,10 +544,10 @@ struct BinkMovieStoppedPlayingEvent
     uint8_t value;
 };
 
-extern "C" __declspec(thread) unsigned int etMemContextS_2;
-extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_8;
-extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_152;
-extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_258;
+extern "C" __declspec(thread) unsigned int etMemContextS;
+extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BinkMovieStoppedPlayingEvent;
+extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent;
 
 extern "C" bool Movie_Update(Movie* movie, bool a, bool b);
 extern "C" void* BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(void* buffer, void* source);
@@ -588,8 +588,8 @@ public:
 struct AutoMovieContext
 {
     unsigned int previous;
-    AutoMovieContext() { previous = etMemContextS_2; etMemContextS_2 = 0x46; }
-    ~AutoMovieContext() { etMemContextS_2 = previous; }
+    AutoMovieContext() { previous = etMemContextS; etMemContextS = 0x46; }
+    ~AutoMovieContext() { etMemContextS = previous; }
 };
 
 // src: PC_PDB_2019 0x1424840d0
@@ -606,11 +606,11 @@ bool MoviePlayer::Update()
         {
             BinkMovieStoppedPlayingEvent event;
             memset(&event, 0, sizeof(event));
-            uint8_t* source = BSTSingletonSDMBase_pinstanceS_258;
+            uint8_t* source = BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent;
             if (source == 0)
             {
-                source = (uint8_t*)BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_152, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-                BSTSingletonSDMBase_pinstanceS_258 = source;
+                source = (uint8_t*)BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BinkMovieStoppedPlayingEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+                BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent = source;
             }
             BSTEventSource_BinkMovieStoppedPlayingEvent_Notify(source + 0x10, &event);
             this->bStopSequence = true;
@@ -854,7 +854,7 @@ namespace ns_MoviePlayer_MovieLoadingThread {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern const unsigned char Movie_vftable[];
-extern void* pMoviePlayer_2;
+extern void* pMoviePlayer;
 
 extern void MemoryManager_UpdateInitState(void* buffer, void* flag);
 extern void* MemoryManager_Allocate(void* pool, unsigned size, unsigned alignment, bool aligned);
@@ -947,7 +947,7 @@ unsigned long MoviePlayer::MovieLoadingThread(void* apFileName)
     settings.optionsAndPad = optionValue;
     Movie_OpenBink(movie, &settings);
 
-    MoviePlayer* player = (MoviePlayer*)pMoviePlayer_2;
+    MoviePlayer* player = (MoviePlayer*)pMoviePlayer;
     player->pThreadLoadedMovie = movie;
     player->hMovieLoadingThreadHandle = nullptr;
     player->bUseThreadLoadedMovie = (movie != nullptr);
@@ -1026,7 +1026,7 @@ public:
     void (*fpThreadLoadCallback)();     // 38
 };
 
-extern MoviePlayer* pMoviePlayer_2;      // MoviePlayer singleton
+extern MoviePlayer* pMoviePlayer;      // MoviePlayer singleton
 
 unsigned long MoviePlayer::MovieLoadingThreadWithSettings(void* apSettings)
 {
@@ -1039,7 +1039,7 @@ unsigned long MoviePlayer::MovieLoadingThreadWithSettings(void* apSettings)
     settings.pUserData = pSettings->pUserData;
     settings.ucFlags |= 0x75;
     pMovie->OpenBink(settings);
-    MoviePlayer* pPlayer = pMoviePlayer_2;
+    MoviePlayer* pPlayer = pMoviePlayer;
     pPlayer->pThreadLoadedMovie = pMovie;
     pPlayer->hMovieLoadingThreadHandle = 0;
     pPlayer->bUseThreadLoadedMovie = pMovie != 0;
@@ -1119,13 +1119,13 @@ namespace ns_BinkAlloc {
 // from the MemoryManager under memory context 0x46.
 
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() throw() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() throw() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -1185,20 +1185,20 @@ struct Source {
 };
 
 // The lazily created manager, the source it is built from, and the creator.
-extern Manager* BSTSingletonSDMBase_pinstanceS_258;
-extern Source* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_152[];
+extern Manager* BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent;
+extern Source* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BinkMovieStoppedPlayingEvent[];
 Manager* BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(void* storage, void* source);
 void BSTEventSource_BinkMovieStoppedPlayingEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
 void BSTGlobalEvent_Notify_BinkMovieStoppedPlayingEvent(void* item)
 {
-    Manager* manager = BSTSingletonSDMBase_pinstanceS_258;
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent;
     if (manager == NULL)
     {
-        manager = BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_152, BSTSingletonSDMBase_pinstanceS_8->data);
-        BSTSingletonSDMBase_pinstanceS_258 = manager;
+        manager = BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BinkMovieStoppedPlayingEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
+        BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent = manager;
     }
     BSTEventSource_BinkMovieStoppedPlayingEvent_Notify(manager->items, item);
 }

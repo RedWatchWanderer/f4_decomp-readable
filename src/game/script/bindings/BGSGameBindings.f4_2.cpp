@@ -1,103 +1,699 @@
 // Functions of game/script/bindings/BGSGameBindings in the original source (src: PDB 1.10.155).
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSScrapArray.h"
-#include "BSTArray_inst.h"
-#include "BSPointerHandle.h"
-#include "TESObjectREFR.h"
+#include <intrin.h>
+#include "NiPoint3.h"
+#include "BSTArray.h"
 
-// @f4 0x1413c0ef0
-#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_lambda_94d793a7_operator_call {
-#define BSTARRAY_SPECIAL_MEMBERS
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
+// @f4 0x1413c05f0
+namespace ns_GameScript_st_Game_FindClosestReferenceOfAnyTypeInList {
+void BSTArrayBase_ctor(BSTArrayBase* apArray);
+void BSTArrayBase_dtor(BSTArrayBase* apArray);
+bool BSTArrayBase_InitialReserve(BSTArrayBase* apArray, const BSTArrayBase::IAllocatorFunctor& arAllocator, uint32_t auiCapacity, uint32_t auiItemSize);
 
-
-class HandleManager;
-class MapMarkerData;
-class TESWorldSpace;
-
-typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
-
-template <class T>
-class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
+// The thread scrap-heap block of a BSTArray.  src: PC_PDB_2019 (BSScrapArrayAllocator)
+class BSScrapArrayAllocator
+{
 public:
-    ~BSScrapArray() {
-        if (QBuffer()) {
-            Deallocate();
-            size = 0;
-        }
-    }
-    T* begin() { return size == 0 ? 0 : reinterpret_cast<T*>(QBuffer()); }
-    T* end() { return size == 0 ? 0 : reinterpret_cast<T*>(QBuffer()) + size; }
+    BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiBufferSize(0) {}
+    void Deallocate();
+
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiBufferSize;
 };
 
-template <class T>
-class NiPointer {
+// src: PC_PDB_2019 (BSTArray)
+template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    BSTArray(uint32_t auiReserve)
+    {
+        BSTArrayBase_ctor(this);
+        BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
+        BSTArrayBase_InitialReserve(this, kFunctor, auiReserve, sizeof(T));
+    }
+    ~BSTArray()
+    {
+        if (this->pBuffer)
+        {
+            Allocator::Deallocate();
+            size = 0;
+        }
+        BSTArrayBase_dtor(this);
+    }
+
+    void push_back(const T& arItem)
+    {
+        BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
+        uint32_t uiIndex = AddUninitialized(kFunctor, this->uiBufferSize, sizeof(T));
+        if (uiIndex != 0xffffffff)
+        {
+            T* pItem = static_cast<T*>(this->pBuffer) + uiIndex;
+            if (pItem)
+                *pItem = arItem;
+        }
+    }
+};
+
+
+// src: PC_PDB_2019 (NiRefObject)
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount() { _InterlockedIncrement((long*)&uiRefCount); }
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
+    }
+
+    unsigned int uiRefCount;
+};
+
+// src: PC_PDB_2019 (BSHandleRefObject)
+class BSHandleRefObject : public NiRefObject
+{
+};
+
+// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
+template <class T> class NiPointer
+{
 public:
     NiPointer() : m_pObject(0) {}
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    operator T*() const { return m_pObject; }
+
     T* m_pObject;
 };
 
-template <class T, class Manager>
-class BSPointerHandleManagerInterface {
+class BSFixedString
+{
 public:
-    static bool GetSmartPointer(ObjectRefHandle& arHandle, NiPointer<T>& arOut);
+    BSFixedString();
+    ~BSFixedString();
+    void* pData;
 };
 
-class MapMarkerData {
+// src: PC_PDB_2019 (TESForm)
+class TESForm
+{
 public:
-    bool GetHidden() const;
-    bool GetVisible() const;
-    void SetVisible(bool abVisible);
+    virtual ~TESForm();
+    virtual void Slot08();
+    virtual void Slot10();
+    virtual void Slot18();
+    virtual void Slot20();
+    virtual void Slot28();
+    virtual void Slot30();
+    virtual void Slot38();
+    virtual void Slot40();
+    virtual void Slot48();
+    virtual void Slot50();
+    virtual void Slot58();
+    virtual void Slot60();
+    virtual void Slot68();
+    virtual void Slot70();
+    virtual void Slot78();
+    virtual void Slot80();
+    virtual void Slot88();
+    virtual void Slot90();
+    virtual void Slot98();
+    virtual void SlotA0();
+    virtual void SlotA8();
+    virtual void SlotB0();
+    virtual void SlotB8();
+    virtual void SlotC0();
+    virtual void SlotC8();
+    virtual void SlotD0();
+    virtual void SlotD8();
+    virtual void SlotE0();
+    virtual void SlotE8();
+    virtual void SlotF0();
+    virtual void SlotF8();
+    virtual void Slot100();
+    virtual void Slot108();
+    virtual void Slot110();
+    virtual void Slot118();
+    virtual void Slot120();
+    virtual void Slot128();
+    virtual void Slot130();
+    virtual void Slot138();
+    virtual void Slot140();
+    virtual void Slot148();
+    virtual void Slot150();
+    virtual void Slot158();
+    virtual void Slot160();
+    virtual void Slot168();
+    virtual bool IsBoundObject() const;
+
+    void* SourceFiles;
+    unsigned int iFormFlags;
+    unsigned int iFormID;
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;
 };
 
-class TESWorldSpace {
-public:
-    void BuildMapMarkerList(BSScrapArray<ObjectRefHandle>& arOut, bool abFlag);
+class TESBoundObject : public TESForm
+{
 };
 
-namespace TravelMarkerStateChange {
-    void NotifyOfChange(const ObjectRefHandle& arHandle, const MapMarkerData* apData, unsigned int auiFlags, bool abVisible);
-}
+// src: PC_PDB_2019 (TESObjectREFR)
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+};
 
-extern "C" {
-    MapMarkerData* TESObjectREFR_GetMapMarkerData(TESObjectREFR* apRef);
-}
+template <int I, int J> class BSUntypedPointerHandle
+{
+public:
+    unsigned int iBits;
+};
 
-// Reveals all non-hidden map markers in a worldspace and notifies travel marker listeners.
-// src: reasoned name
-int lambda_94d793a7_operator_call(void* apUnused, TESWorldSpace* apWorldSpace) {
-    (void)apUnused;
-    TESWorldSpace* pWorldSpace = apWorldSpace;
-    apWorldSpace = 0; // Q14: release parameter home slot [rsp+0x78] for handle
-    BSScrapArray<ObjectRefHandle> markers;
-    pWorldSpace->BuildMapMarkerList(markers, false);
-    ObjectRefHandle* it = markers.begin();
-    ObjectRefHandle* end = markers.end();
-    auto step = [&]() { // Q14: keep iterator address-taken so MSVC spills it to [rsp+0x80]
-        ObjectRefHandle handle = *it;
-        NiPointer<TESObjectREFR> spRef;
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, spRef);
-        TESObjectREFR* pRef = spRef.m_pObject;
-        if (pRef) {
-            MapMarkerData* pMarker = TESObjectREFR_GetMapMarkerData(pRef);
-            if (pMarker && !pMarker->GetHidden()) {
-                bool bWasHidden = !pMarker->GetVisible();
-                pMarker->SetVisible(true);
-                pRef->AddChange(static_cast<int>(0x80000000u));
-                TravelMarkerStateChange::NotifyOfChange(handle, pMarker, 0, bWasHidden);
-            }
-            pRef->DecRefCount();
+template <class T, class Handle> class BSPointerHandle : public Handle
+{
+};
+
+class HandleManager;
+
+template <class T, class Manager> class BSPointerHandleManagerInterface
+{
+public:
+    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);
+};
+
+// src: PC_PDB_2019 (BSScrapArray)
+template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+{
+public:
+    BSScrapArray(uint32_t auiReserve) : BSTArray<T, BSScrapArrayAllocator>(auiReserve) {}
+};
+
+// src: PC_PDB_2019 (BGSListForm)
+class BGSListForm : public TESForm
+{
+public:
+    unsigned int QSizeOfArray() const;
+};
+
+// The list visitor that collects every bound object of a form list.
+struct CollectBoundObjects
+{
+    BSScrapArray<TESBoundObject*>* pBoundObjects;
+};
+
+void BGSListForm_ForEachInList_lambda_0f6520bf(BGSListForm* apList, CollectBoundObjects& arFunctor);
+
+class TES
+{
+public:
+    bool FindClosestReferenceOfAnyBaseObjectOfSetWithinRadius(const BSScrapArray<TESBoundObject*>& arBaseObjects, const NiPoint3& arCenter, float afRadius, NiPointer<TESObjectREFR>& aspRefOut) const;
+};
+
+namespace BSScript
+{
+class ICachedErrorMessage
+{
+public:
+    ICachedErrorMessage();
+    virtual ~ICachedErrorMessage();
+    virtual void GetErrorMsg(BSFixedString& aMessage) const = 0;
+};
+
+namespace Internal
+{
+template <class F> class CachedErrorMessageImpl : public ICachedErrorMessage
+{
+public:
+    CachedErrorMessageImpl(const F& aErrorFunctor) : errorFunctor(aErrorFunctor) {}
+    virtual void GetErrorMsg(BSFixedString& aMessage) const;
+
+    F errorFunctor;
+    BSFixedString cachedMessage;
+};
+} // namespace Internal
+
+enum ErrorLogger_Severity
+{
+    Severity_Info,
+    Severity_Warning,
+    Severity_Error,
+    Severity_Fatal
+};
+
+class IVirtualMachine
+{
+public:
+    virtual void Slot00();
+    virtual void Slot08();
+    virtual void Slot10();
+    virtual void Slot18();
+    virtual void Slot20();
+    virtual void Slot28();
+    virtual void Slot30();
+    virtual void Slot38();
+    virtual void Slot40();
+    virtual void Slot48();
+    virtual void Slot50();
+    virtual void Slot58();
+    virtual void Slot60();
+    virtual void Slot68();
+    virtual void Slot70();
+    virtual void Slot78();
+    virtual void Slot80();
+    virtual void Slot88();
+    virtual void Slot90();
+    virtual void Slot98();
+    virtual void SlotA0();
+    virtual void SlotA8();
+    virtual void SlotB0();
+    virtual void SlotB8();
+    virtual void SlotC0();
+    virtual void SlotC8();
+    virtual void SlotD0();
+    virtual void SlotD8();
+    virtual void SlotE0();
+    virtual void SlotE8();
+    virtual void SlotF0();
+    virtual void SlotF8();
+    virtual void Slot100();
+    virtual void Slot108();
+    virtual void Slot110();
+    virtual void Slot118();
+    virtual void Slot120();
+    virtual void Slot128();
+    virtual void Slot130();
+    virtual void Slot138();
+    virtual void Slot140();
+    virtual void Slot148();
+    virtual void Slot150();
+    virtual void Slot158();
+    virtual void Slot160();
+    virtual void Slot168();
+    virtual void Slot170();
+    virtual void Slot178();
+    virtual void Slot180();
+    virtual void Slot188();
+    virtual void Slot190();
+    virtual void Slot198();
+    virtual void Slot1A0();
+    virtual void Slot1A8();
+    virtual void Slot1B0();
+    virtual void Slot1B8();
+    virtual void Slot1C0();
+    virtual void Slot1C8();
+    virtual void Slot1D0();
+    virtual void Slot1D8();
+    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
+};
+} // namespace BSScript
+
+extern TES* tes_2;
+extern const char str_None_or_invalid_form_list_passed_in_to_F[];
+extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
+
+namespace GameScript
+{
+// src: PC_PDB_2019 0x1413c05f0
+TESObjectREFR* st_Game_FindClosestReferenceOfAnyTypeInList(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, void*, BGSListForm* arg1, float arg2, float arg3, float arg4, float arg5)
+{
+    TESObjectREFR* result = 0;
+    if (arg1)
+    {
+        BSScrapArray<TESBoundObject*> boundObjects(arg1->QSizeOfArray());
+        CollectBoundObjects collector;
+        collector.pBoundObjects = &boundObjects;
+        BGSListForm_ForEachInList_lambda_0f6520bf(arg1, collector);
+        if (boundObjects.size != 0)
+        {
+            NiPointer<TESObjectREFR> spref;
+            BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > handle = BSUntypedPointerHandle_21_5_hNull;
+            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, spref);
+            NiPoint3 center;
+            center.x = arg2;
+            center.y = arg3;
+            center.z = arg4;
+            if (tes_2->FindClosestReferenceOfAnyBaseObjectOfSetWithinRadius(boundObjects, center, arg5, spref))
+                result = spref;
         }
-    };
-    for (; it != end; ++it) {
-        step();
     }
-    return 1;
+    else
+    {
+        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_None_or_invalid_form_list_passed_in_to_F), auiStackID, BSScript::Severity_Error);
+    }
+    return result;
 }
-}   // namespace ns_lambda_94d793a7_operator_call
-#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+} // namespace GameScript
+}   // namespace ns_GameScript_st_Game_FindClosestReferenceOfAnyTypeInList
+
+// @f4 0x1413c09b0
+namespace ns_GameScript_st_Game_FindRandomReferenceOfAnyTypeInList {
+void BSTArrayBase_ctor(BSTArrayBase* apArray);
+void BSTArrayBase_dtor(BSTArrayBase* apArray);
+bool BSTArrayBase_InitialReserve(BSTArrayBase* apArray, const BSTArrayBase::IAllocatorFunctor& arAllocator, uint32_t auiCapacity, uint32_t auiItemSize);
+
+// The thread scrap-heap block of a BSTArray.  src: PC_PDB_2019 (BSScrapArrayAllocator)
+class BSScrapArrayAllocator
+{
+public:
+    BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiBufferSize(0) {}
+    void Deallocate();
+
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiBufferSize;
+};
+
+// src: PC_PDB_2019 (BSTArray)
+template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    BSTArray(uint32_t auiReserve)
+    {
+        BSTArrayBase_ctor(this);
+        BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
+        BSTArrayBase_InitialReserve(this, kFunctor, auiReserve, sizeof(T));
+    }
+    ~BSTArray()
+    {
+        if (this->pBuffer)
+        {
+            Allocator::Deallocate();
+            size = 0;
+        }
+        BSTArrayBase_dtor(this);
+    }
+
+    void push_back(const T& arItem)
+    {
+        BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
+        uint32_t uiIndex = AddUninitialized(kFunctor, this->uiBufferSize, sizeof(T));
+        if (uiIndex != 0xffffffff)
+        {
+            T* pItem = static_cast<T*>(this->pBuffer) + uiIndex;
+            if (pItem)
+                *pItem = arItem;
+        }
+    }
+};
+
+
+// src: PC_PDB_2019 (NiRefObject)
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount() { _InterlockedIncrement((long*)&uiRefCount); }
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
+    }
+
+    unsigned int uiRefCount;
+};
+
+// src: PC_PDB_2019 (BSHandleRefObject)
+class BSHandleRefObject : public NiRefObject
+{
+};
+
+// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
+template <class T> class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    operator T*() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+class BSFixedString
+{
+public:
+    BSFixedString();
+    ~BSFixedString();
+    void* pData;
+};
+
+// src: PC_PDB_2019 (TESForm)
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    virtual void Slot08();
+    virtual void Slot10();
+    virtual void Slot18();
+    virtual void Slot20();
+    virtual void Slot28();
+    virtual void Slot30();
+    virtual void Slot38();
+    virtual void Slot40();
+    virtual void Slot48();
+    virtual void Slot50();
+    virtual void Slot58();
+    virtual void Slot60();
+    virtual void Slot68();
+    virtual void Slot70();
+    virtual void Slot78();
+    virtual void Slot80();
+    virtual void Slot88();
+    virtual void Slot90();
+    virtual void Slot98();
+    virtual void SlotA0();
+    virtual void SlotA8();
+    virtual void SlotB0();
+    virtual void SlotB8();
+    virtual void SlotC0();
+    virtual void SlotC8();
+    virtual void SlotD0();
+    virtual void SlotD8();
+    virtual void SlotE0();
+    virtual void SlotE8();
+    virtual void SlotF0();
+    virtual void SlotF8();
+    virtual void Slot100();
+    virtual void Slot108();
+    virtual void Slot110();
+    virtual void Slot118();
+    virtual void Slot120();
+    virtual void Slot128();
+    virtual void Slot130();
+    virtual void Slot138();
+    virtual void Slot140();
+    virtual void Slot148();
+    virtual void Slot150();
+    virtual void Slot158();
+    virtual void Slot160();
+    virtual void Slot168();
+    virtual bool IsBoundObject() const;
+
+    void* SourceFiles;
+    unsigned int iFormFlags;
+    unsigned int iFormID;
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;
+};
+
+class TESBoundObject : public TESForm
+{
+};
+
+// src: PC_PDB_2019 (TESObjectREFR)
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+};
+
+template <int I, int J> class BSUntypedPointerHandle
+{
+public:
+    unsigned int iBits;
+};
+
+template <class T, class Handle> class BSPointerHandle : public Handle
+{
+};
+
+class HandleManager;
+
+template <class T, class Manager> class BSPointerHandleManagerInterface
+{
+public:
+    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);
+};
+
+// src: PC_PDB_2019 (BSScrapArray)
+template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+{
+public:
+    BSScrapArray(uint32_t auiReserve) : BSTArray<T, BSScrapArrayAllocator>(auiReserve) {}
+};
+
+// src: PC_PDB_2019 (BGSListForm)
+class BGSListForm : public TESForm
+{
+public:
+    unsigned int QSizeOfArray() const;
+};
+
+// The list visitor that collects every bound object of a form list.
+struct CollectBoundObjects
+{
+    BSScrapArray<TESBoundObject*>* pBoundObjects;
+};
+
+void BGSListForm_ForEachInList_lambda_81d0e461(BGSListForm* apList, CollectBoundObjects& arFunctor);
+
+class TES
+{
+public:
+    bool FindRandomReferenceOfAnyBaseObjectOfSetWithinRadius(const BSScrapArray<TESBoundObject*>& arBaseObjects, const NiPoint3& arCenter, float afRadius, NiPointer<TESObjectREFR>& aspRefOut) const;
+};
+
+namespace BSScript
+{
+class ICachedErrorMessage
+{
+public:
+    ICachedErrorMessage();
+    virtual ~ICachedErrorMessage();
+    virtual void GetErrorMsg(BSFixedString& aMessage) const = 0;
+};
+
+namespace Internal
+{
+template <class F> class CachedErrorMessageImpl : public ICachedErrorMessage
+{
+public:
+    CachedErrorMessageImpl(const F& aErrorFunctor) : errorFunctor(aErrorFunctor) {}
+    virtual void GetErrorMsg(BSFixedString& aMessage) const;
+
+    F errorFunctor;
+    BSFixedString cachedMessage;
+};
+} // namespace Internal
+
+enum ErrorLogger_Severity
+{
+    Severity_Info,
+    Severity_Warning,
+    Severity_Error,
+    Severity_Fatal
+};
+
+class IVirtualMachine
+{
+public:
+    virtual void Slot00();
+    virtual void Slot08();
+    virtual void Slot10();
+    virtual void Slot18();
+    virtual void Slot20();
+    virtual void Slot28();
+    virtual void Slot30();
+    virtual void Slot38();
+    virtual void Slot40();
+    virtual void Slot48();
+    virtual void Slot50();
+    virtual void Slot58();
+    virtual void Slot60();
+    virtual void Slot68();
+    virtual void Slot70();
+    virtual void Slot78();
+    virtual void Slot80();
+    virtual void Slot88();
+    virtual void Slot90();
+    virtual void Slot98();
+    virtual void SlotA0();
+    virtual void SlotA8();
+    virtual void SlotB0();
+    virtual void SlotB8();
+    virtual void SlotC0();
+    virtual void SlotC8();
+    virtual void SlotD0();
+    virtual void SlotD8();
+    virtual void SlotE0();
+    virtual void SlotE8();
+    virtual void SlotF0();
+    virtual void SlotF8();
+    virtual void Slot100();
+    virtual void Slot108();
+    virtual void Slot110();
+    virtual void Slot118();
+    virtual void Slot120();
+    virtual void Slot128();
+    virtual void Slot130();
+    virtual void Slot138();
+    virtual void Slot140();
+    virtual void Slot148();
+    virtual void Slot150();
+    virtual void Slot158();
+    virtual void Slot160();
+    virtual void Slot168();
+    virtual void Slot170();
+    virtual void Slot178();
+    virtual void Slot180();
+    virtual void Slot188();
+    virtual void Slot190();
+    virtual void Slot198();
+    virtual void Slot1A0();
+    virtual void Slot1A8();
+    virtual void Slot1B0();
+    virtual void Slot1B8();
+    virtual void Slot1C0();
+    virtual void Slot1C8();
+    virtual void Slot1D0();
+    virtual void Slot1D8();
+    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
+};
+} // namespace BSScript
+
+extern TES* tes_2;
+extern const char str_None_or_invalid_form_list_passed_in_to_F[];
+extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
+
+namespace GameScript
+{
+// src: PC_PDB_2019 0x1413c09b0
+TESObjectREFR* st_Game_FindRandomReferenceOfAnyTypeInList(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, void*, BGSListForm* arg1, float arg2, float arg3, float arg4, float arg5)
+{
+    TESObjectREFR* result = 0;
+    if (arg1)
+    {
+        BSScrapArray<TESBoundObject*> boundObjects(arg1->QSizeOfArray());
+        CollectBoundObjects collector;
+        collector.pBoundObjects = &boundObjects;
+        BGSListForm_ForEachInList_lambda_81d0e461(arg1, collector);
+        if (boundObjects.size != 0)
+        {
+            NiPointer<TESObjectREFR> spref;
+            BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > handle = BSUntypedPointerHandle_21_5_hNull;
+            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, spref);
+            NiPoint3 center;
+            center.x = arg2;
+            center.y = arg3;
+            center.z = arg4;
+            if (tes_2->FindRandomReferenceOfAnyBaseObjectOfSetWithinRadius(boundObjects, center, arg5, spref))
+                result = spref;
+        }
+    }
+    else
+    {
+        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_None_or_invalid_form_list_passed_in_to_F), auiStackID, BSScript::Severity_Error);
+    }
+    return result;
+}
+} // namespace GameScript
+}   // namespace ns_GameScript_st_Game_FindRandomReferenceOfAnyTypeInList

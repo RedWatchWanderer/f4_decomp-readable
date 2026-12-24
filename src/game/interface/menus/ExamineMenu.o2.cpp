@@ -263,7 +263,7 @@ bool ExamineMenu::GetCurrent3DLoaded() const
 
 // @f4 0x140b23b60
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
-namespace ns_lambda_ddde4887_operator_call {
+namespace ns_ExamineMenu_lambda_ddde4887_operator_call {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 // src: PDB 1.10.155 (function name, parameters and captures; class, struct, member and layout of the stand-in types;
@@ -414,10 +414,10 @@ public:
     BSTArray<TESForm*, BSTArrayHeapAllocator> pFormArrayA;
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
-// It is the inner lambda of this function, at namespace scope; its call operator is declared only: it runs only inside the declared-only lambda_b6ecc8c1_operator_call instance below.
+// It is the inner lambda of this function, at namespace scope; its call operator is declared only: it runs only inside the declared-only ExamineMenu_lambda_b6ecc8c1_operator_call instance below.
 // src: PDB 1.10.155 (the captured locals' names)
 struct ModListInnerVisit
 {
@@ -444,27 +444,27 @@ struct ModListOuterVisit
     ExamineMenu* __this;
 };
 
-// lambda_b6ecc8c1_operator_call (src: PDB 1.10.155): the inner lambda's call operator, declared only; the shared map has no name for it.
-__declspec(noalias) BSContainer::ForEachResult lambda_b6ecc8c1_operator_call(const ModListInnerVisit& arFunc, TESForm* apForm);
+// ExamineMenu_lambda_b6ecc8c1_operator_call (src: PDB 1.10.155): the inner lambda's call operator, declared only; the shared map has no name for it.
+__declspec(noalias) BSContainer::ForEachResult ExamineMenu_lambda_b6ecc8c1_operator_call(const ModListInnerVisit& arFunc, TESForm* apForm);
 
-BSContainer::ForEachResult lambda_ddde4887_operator_call(const ModListOuterVisit& arVisit, const BGSInventoryItem& arItem)
+BSContainer::ForEachResult ExamineMenu_lambda_ddde4887_operator_call(const ModListOuterVisit& arVisit, const BGSInventoryItem& arItem)
 {
     if (arItem.pObject && arItem.pObject->cFormType == 0x23)
     {
         const ModListInnerVisit innerVisit(arItem, arVisit.pkeyword, arVisit.apObj, arVisit.pstack, arVisit.__this);
-        for (TESForm* pForm : BSTSingletonSDMBase_pinstanceS_17->pFormArrayA)
+        for (TESForm* pForm : BSTSingletonSDMBase_pinstanceS_TESDataHandler->pFormArrayA)
         {
-            if (pForm && lambda_b6ecc8c1_operator_call(innerVisit, pForm) == BSContainer::Stop) break;
+            if (pForm && ExamineMenu_lambda_b6ecc8c1_operator_call(innerVisit, pForm) == BSContainer::Stop) break;
         }
     }
     return BSContainer::Continue;
 }
-}   // namespace ns_lambda_ddde4887_operator_call
+}   // namespace ns_ExamineMenu_lambda_ddde4887_operator_call
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
 // @f4 0x140b23c50
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
-namespace ns_lambda_b6ecc8c1_operator_call {
+namespace ns_ExamineMenu_lambda_b6ecc8c1_operator_call {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 // src: PDB 1.10.155 (function name, parameters and captures; class, struct, member and layout of the stand-in types;
@@ -693,5 +693,5 @@ BSContainer::ForEachResult lambda_b6ecc8c14dd810a7027d9a7acd22016e::operator()(T
     pMenu->ModChoiceArray.Add(nullptr, pMod, static_cast<unsigned char>(1));
     return BSContainer::Continue;
 }
-}   // namespace ns_lambda_b6ecc8c1_operator_call
+}   // namespace ns_ExamineMenu_lambda_b6ecc8c1_operator_call
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

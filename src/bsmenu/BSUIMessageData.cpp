@@ -68,20 +68,20 @@ public:
     void AddMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeType, std::unique_ptr<T>& apData);
 };
 
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;   // the queue singleton
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;   // the queue singleton
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 void BSUIMessageData::SendUIMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeType, unsigned int auiData)
 {
     MemoryContextScope Context(0x42);
-    if (BSTSingletonSDMBase_pinstanceS_35) {
+    if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue) {
         BSUIMessageData* p = new BSUIMessageData;
         p->uiData = auiData;
         std::unique_ptr<BSUIMessageData> pdata(p);
-        BSTSingletonSDMBase_pinstanceS_35->AddMessage(arMenuName, aeType, pdata);
+        BSTSingletonSDMBase_pinstanceS_UIMessageQueue->AddMessage(arMenuName, aeType, pdata);
     }
 }
 }   // namespace ns_BSUIMessageData_SendUIMessage
@@ -146,19 +146,19 @@ public:
     void AddMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeType, std::unique_ptr<T>& apData);
 };
 
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;   // the queue singleton
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;   // the queue singleton
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 void BSUIMessageData::SendUIStringMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeType, const BSFixedString& arFixedString)
 {
     MemoryContextScope Context(0x42);
-    if (BSTSingletonSDMBase_pinstanceS_35) {
+    if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue) {
         std::unique_ptr<BSUIMessageData> pdata(new BSUIMessageData);
         pdata->FixedString = arFixedString;
-        BSTSingletonSDMBase_pinstanceS_35->AddMessage(arMenuName, aeType, pdata);
+        BSTSingletonSDMBase_pinstanceS_UIMessageQueue->AddMessage(arMenuName, aeType, pdata);
     }
 }
 }   // namespace ns_BSUIMessageData_SendUIStringMessage
@@ -223,21 +223,21 @@ public:
     void AddMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeType, std::unique_ptr<T>& apData);
 };
 
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;   // the queue singleton
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;   // the queue singleton
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 void BSUIMessageData::SendUIStringBoolMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeType, const BSFixedString& arFixedString, bool abBoolData)
 {
     MemoryContextScope Context(0x42);
-    if (BSTSingletonSDMBase_pinstanceS_35) {
+    if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue) {
         BSUIMessageData* p = new BSUIMessageData;
         std::unique_ptr<BSUIMessageData> pdata(p);
         p->FixedString = arFixedString;
         p->bData = abBoolData;
-        BSTSingletonSDMBase_pinstanceS_35->AddMessage(arMenuName, aeType, pdata);
+        BSTSingletonSDMBase_pinstanceS_UIMessageQueue->AddMessage(arMenuName, aeType, pdata);
     }
 }
 }   // namespace ns_BSUIMessageData_SendUIStringBoolMessage
@@ -302,21 +302,21 @@ public:
     void AddMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeType, std::unique_ptr<T>& apData);
 };
 
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;   // the queue singleton
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;   // the queue singleton
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 void BSUIMessageData::SendUIStringUIntMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeType, const BSFixedString& arFixedString, unsigned int auiData)
 {
     MemoryContextScope Context(0x42);
-    if (BSTSingletonSDMBase_pinstanceS_35) {
+    if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue) {
         BSUIMessageData* p = new BSUIMessageData;
         std::unique_ptr<BSUIMessageData> pdata(p);
         p->FixedString = arFixedString;
         p->uiData = auiData;
-        BSTSingletonSDMBase_pinstanceS_35->AddMessage(arMenuName, aeType, pdata);
+        BSTSingletonSDMBase_pinstanceS_UIMessageQueue->AddMessage(arMenuName, aeType, pdata);
     }
 }
 }   // namespace ns_BSUIMessageData_SendUIStringUIntMessage
@@ -363,8 +363,8 @@ protected:
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+extern __declspec(thread) unsigned int etMemContextS;
 
 inline MemoryManager& MemoryManager::GetSingleton() {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -374,10 +374,10 @@ inline MemoryManager& MemoryManager::GetSingleton() {
 
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(unsigned int replacement) : previous(etMemContextS_2) {
-        etMemContextS_2 = replacement;
+    explicit ScopedMemoryContext(unsigned int replacement) : previous(etMemContextS) {
+        etMemContextS = replacement;
     }
-    ~ScopedMemoryContext() { etMemContextS_2 = previous; }
+    ~ScopedMemoryContext() { etMemContextS = previous; }
 private:
     unsigned int previous;
 };
@@ -408,12 +408,12 @@ static_assert(sizeof(BSUIMessageData) == 0x30, "UI message allocation layout");
 void BSUIMessageData::SendUIStringFloatMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type,
                                                const BSFixedString& text, float number) {
     ScopedMemoryContext memoryContext(0x42);
-    if (BSTSingletonSDMBase_pinstanceS_35) {
+    if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue) {
         BSUIMessageData* data = new BSUIMessageData;
         std::unique_ptr<BSUIMessageData> message(data);
         data->string = text;
         data->value.number = number;
-        BSTSingletonSDMBase_pinstanceS_35->AddMessage(menu, type, message);
+        BSTSingletonSDMBase_pinstanceS_UIMessageQueue->AddMessage(menu, type, message);
     }
 }
 }   // namespace ns_BSUIMessageData_SendUIStringFloatMessage
@@ -477,20 +477,20 @@ public:
     void AddMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeType, std::unique_ptr<T>& apData);
 };
 
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;   // the queue singleton
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;   // the queue singleton
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 void BSUIMessageData::SendUIBoolMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeType, bool abFlag)
 {
     MemoryContextScope Context(0x42);
-    if (BSTSingletonSDMBase_pinstanceS_35) {
+    if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue) {
         BSUIMessageData* p = new BSUIMessageData;
         p->bData = abFlag;
         std::unique_ptr<BSUIMessageData> pdata(p);
-        BSTSingletonSDMBase_pinstanceS_35->AddMessage(arMenuName, aeType, pdata);
+        BSTSingletonSDMBase_pinstanceS_UIMessageQueue->AddMessage(arMenuName, aeType, pdata);
     }
 }
 }   // namespace ns_BSUIMessageData_SendUIBoolMessage
@@ -554,20 +554,20 @@ public:
     void AddMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeType, std::unique_ptr<T>& apData);
 };
 
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;   // the queue singleton
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;   // the queue singleton
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 void BSUIMessageData::SendUIPtrMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeType, void* apData)
 {
     MemoryContextScope Context(0x42);
-    if (BSTSingletonSDMBase_pinstanceS_35) {
+    if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue) {
         BSUIMessageData* p = new BSUIMessageData;
         p->pData = apData;
         std::unique_ptr<BSUIMessageData> pdata(p);
-        BSTSingletonSDMBase_pinstanceS_35->AddMessage(arMenuName, aeType, pdata);
+        BSTSingletonSDMBase_pinstanceS_UIMessageQueue->AddMessage(arMenuName, aeType, pdata);
     }
 }
 }   // namespace ns_BSUIMessageData_SendUIPtrMessage
@@ -585,7 +585,7 @@ enum UI_MESSAGE_TYPE { kScaleformEvent = 5 };
 
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 
 class MemoryManager {
 protected:
@@ -604,8 +604,8 @@ public:
 
 class MemoryContext {
 public:
-    explicit MemoryContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    explicit MemoryContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContext() { etMemContextS = previous; }
 
 private:
     uint32_t previous;
@@ -647,18 +647,18 @@ public:
     void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type, std::unique_ptr<T>& data);
 };
 
-extern "C" UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern "C" UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // src: PC_PDB_2019 0x14204fd90
 void BSUIScaleformData::SendUIScaleformEvent(const BSFixedString& menu, Scaleform::GFx::Event* event)
 {
     enum { kUIMemoryContext = 0x42 };
     MemoryContext context(kUIMemoryContext);
-    if (BSTSingletonSDMBase_pinstanceS_35) {
+    if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue) {
         std::unique_ptr<BSUIScaleformData> data(new BSUIScaleformData);
         if (data) {
             data->event = event;
-            BSTSingletonSDMBase_pinstanceS_35->AddMessage(menu, kScaleformEvent, data);
+            BSTSingletonSDMBase_pinstanceS_UIMessageQueue->AddMessage(menu, kScaleformEvent, data);
         }
     }
 }

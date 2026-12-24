@@ -1,4 +1,6 @@
 // Functions of bsshader/shaders/BSGrassShaderProperty in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -29,19 +31,19 @@ enum MEM_CONTEXT : int
     kGrass = 0x1c
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:
@@ -100,96 +102,119 @@ NiObject* BSGrassShaderProperty::CreateClone(NiCloningProcess& arCloneData)
 }
 }   // namespace ns_BSGrassShaderProperty_CreateClone
 
-// @f4 0x1428256b0
-namespace ns_BSGrassShaderProperty_ctor {
-// src: PC_PDB_2019 0x1428256b0
+// @f4 0x142825790
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSGrassShaderProperty_dtor {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+// The shared header's own switch: it declares the array base's and the heap allocator's destructors, which the game's
+// code calls.
+#define BSTARRAY_SPECIAL_MEMBERS
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+// src: PC_PDB_2019 0x142825790 (function name)
+// src: PDB 1.10.155 (class, base, member and method names, layouts)
 
-// Switches the thread's memory context for the lifetime of the scope.
-struct MemoryContextScope
-{
-    MemoryContextScope(const uint32_t& context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+// The heap allocator's buffer accessor, which BSTArray.h declares, with the body of the game's own copy
+// (0x140011fe0); the game's code inlines it.
 
-    uint32_t saved;
-};
 
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-class BSShaderMaterial;
+class BSLight;
 class BSRenderPass;
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString {
+// src: PDB 1.10.155 (the destructor; the size, 0x8)
+class BSFixedString
+{
 public:
-    BSFixedString();
+    ~BSFixedString();
 
-    const char* data;
+private:
+    uint8_t unknown000[0x8];
 };
 
-// src: PC_PDB_2019 (BSShaderProperty)
-class BSShaderProperty {
+// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: the destructor and Clear with its parameter);
+// both with their bodies as the template defines them
+template <class T, class BlockAllocator>
+class BSTArray : protected BlockAllocator, public BSTArrayBase
+{
 public:
-    virtual ~BSShaderProperty();
+    ~BSTArray() { Clear(true); }
 
-    void SetMaterial(BSShaderMaterial* material, bool unique) throw();
-
-    uint8_t baseData[0x50];
-    BSShaderMaterial* pMaterial;    // 58
-    uint8_t propertyData[0x88];
-};
-
-// src: PC_PDB_2019 (BSLightingShaderProperty)
-class BSLightingShaderProperty : public BSShaderProperty {
-public:
-    BSLightingShaderProperty();
-};
-
-// src: PC_PDB_2019 (BSShaderPropertyLightData)
-struct BSShaderPropertyLightData {
-    BSShaderPropertyLightData() : iLightListFence(-1), uiShadowAccumFlags(0), uiLightListChangedFrame(0)
+    void Clear(bool abFreeMemory)
     {
-        BSTArrayHeapAllocator_ctor(&kLightAllocator);
-        BSTArrayBase_ctor(&kLightList);
+        T* item = static_cast<T*>(this->QBuffer());
+        if (item)
+        {
+            unsigned int count = size;
+            for (unsigned int i = 0; i < count; ++i)
+            {
+                item->~T();
+                ++item;
+            }
+            if (abFreeMemory)
+                this->Deallocate();
+            size = 0;
+        }
     }
-
-    int32_t iLightListFence;
-    uint32_t uiShadowAccumFlags;
-    uint32_t uiLightListChangedFrame;
-    BSTArrayHeapAllocator kLightAllocator;
-    BSTArrayBase kLightList;
 };
 
-// src: PC_PDB_2019 (BSShaderProperty::RenderPassArray)
-struct RenderPassArray {
-    RenderPassArray() : pPassList(0) {}
+// src: PDB 1.10.155 (the light list; the counters before it are not used here)
+class BSShaderPropertyLightData
+{
+public:
+    uint8_t unknown000[0x10];
+    BSTArray<BSLight*, BSTArrayHeapAllocator> lLightList;
+};
 
+// src: PDB 1.10.155 (the nested pass array, the virtual destructor); a private stand-in until include/ has it
+class BSShaderProperty
+{
+public:
+    class RenderPassArray;
+
+    virtual ~BSShaderProperty();
+};
+
+// src: PDB 1.10.155 (member, the destructor and Clear); the destructor with the body of the game's own copy
+// (0x1427bcb10)
+class BSShaderProperty::RenderPassArray
+{
+public:
+    ~RenderPassArray() { Clear(); }
+
+    void Clear();
+
+private:
     BSRenderPass* pPassList;
 };
 
-// src: PC_PDB_2019
-class BSGrassShaderProperty : public BSLightingShaderProperty {
+// src: PDB 1.10.155 (the virtual destructor; the size, 0xE8); a private stand-in until include/ has it
+class BSLightingShaderProperty : public BSShaderProperty
+{
 public:
-    BSGrassShaderProperty();
+    virtual ~BSLightingShaderProperty();
 
-    BSFixedString TextureFilename;              // e8
-    uint32_t TextureClampMode;                  // f0
-    float fWavePeriod;                          // f4
-    float fPreviousTimer;                       // f8
-    BSRenderPass* pDepthRenderPass;             // 100
-    BSShaderPropertyLightData kLightData;       // 108
-    RenderPassArray kDepthRenderPassList;       // 130
+private:
+    uint8_t unknown008[0xE0];
 };
 
-// src: PC_PDB_2019 0x1428256b0
-BSGrassShaderProperty::BSGrassShaderProperty()
+// src: PDB 1.10.155 (members, the virtual destructor); a private stand-in until include/ has it
+class BSGrassShaderProperty : public BSLightingShaderProperty
 {
-    MemoryContextScope scope(0x1c);
-    SetMaterial(pMaterial, true);
-    pDepthRenderPass = 0;
-    fWavePeriod = 0.0f;
-    fPreviousTimer = 0.0f;
+public:
+    virtual ~BSGrassShaderProperty();
+
+private:
+    BSFixedString TextureFilename;
+    uint8_t unknown0f0[0x18];
+    BSShaderPropertyLightData kLightData;
+    BSShaderProperty::RenderPassArray kDepthRenderPassList;
+};
+
+// The grass property's members are released by their own destructors: the depth passes, the light list and the
+// texture's name.
+BSGrassShaderProperty::~BSGrassShaderProperty()
+{
 }
-}   // namespace ns_BSGrassShaderProperty_ctor
+}   // namespace ns_BSGrassShaderProperty_dtor
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

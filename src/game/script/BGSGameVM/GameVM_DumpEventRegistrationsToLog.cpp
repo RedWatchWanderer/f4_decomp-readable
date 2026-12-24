@@ -133,18 +133,18 @@ public:
 }
 
 // The event handler singletons.
-extern GameScript::AnimCallbackMgr* BSTSingletonSDMBase_pinstanceS_310;
-extern GameScript::CombatEventHandler* BSTSingletonSDMBase_pinstanceS_311;
-extern GameScript::CustomEventHandler* BSTSingletonSDMBase_pinstanceS_313;
-extern GameScript::DistanceEventHandler* BSTSingletonSDMBase_pinstanceS_86;
-extern GameScript::InventoryEventHandler* BSTSingletonSDMBase_pinstanceS_314;
-extern GameScript::LOSEventHandler* BSTSingletonSDMBase_pinstanceS_87;
-extern GameScript::MenuEventHandler* BSTSingletonSDMBase_pinstanceS_315;
-extern GameScript::SleepEventHandler* BSTSingletonSDMBase_pinstanceS_318;
-extern GameScript::TeleportEventHandler* BSTSingletonSDMBase_pinstanceS_321;
-extern GameScript::TimerEventHandler* BSTSingletonSDMBase_pinstanceS_88;
-extern GameScript::TrackedStatsEventHandler* BSTSingletonSDMBase_pinstanceS_322;
-extern GameScript::WaitEventHandler* BSTSingletonSDMBase_pinstanceS_323;
+extern GameScript::AnimCallbackMgr* BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr;
+extern GameScript::CombatEventHandler* BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
+extern GameScript::CustomEventHandler* BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
+extern GameScript::DistanceEventHandler* BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
+extern GameScript::InventoryEventHandler* BSTSingletonSDMBase_pinstanceS_InventoryEventHandler;
+extern GameScript::LOSEventHandler* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
+extern GameScript::MenuEventHandler* BSTSingletonSDMBase_pinstanceS_MenuEventHandler;
+extern GameScript::SleepEventHandler* BSTSingletonSDMBase_pinstanceS_SleepEventHandler;
+extern GameScript::TeleportEventHandler* BSTSingletonSDMBase_pinstanceS_TeleportEventHandler;
+extern GameScript::TimerEventHandler* BSTSingletonSDMBase_pinstanceS_TimerEventHandler;
+extern GameScript::TrackedStatsEventHandler* BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler;
+extern GameScript::WaitEventHandler* BSTSingletonSDMBase_pinstanceS_WaitEventHandler;
 
 // BSScript::Internal::CachedErrorMessageImpl<lambda> vtable (the closure type is unnamed).  src: RTTI
 extern const void* BSScript_Internal_CachedErrorMessageImpl_lambda_452e3826_vftable[];
@@ -212,17 +212,17 @@ void GameVM::DumpEventRegistrationsToLog(uint64_t aObject, const BSFixedString& 
     if (aObject != rHandlePolicy.EmptyHandle() && pDebugInterface) {
         kLogger.PostCachedError(EventRegistrationsMessage(EventRegistrationsMessageFunctor(aObject, aScriptName, this)), BSScript::ErrorLogger::kInfo);
         pDebugInterface->DumpEventRelayInformationToLog("\t", aObject, aScriptName);
-        BSTSingletonSDMBase_pinstanceS_310->DumpEventInformationToLog("\t", aObject, aScriptName, kLogger);
-        BSTSingletonSDMBase_pinstanceS_311->DumpEventInformationToLog("\t", aObject, aScriptName, *impl);
-        BSTSingletonSDMBase_pinstanceS_313->DumpEventInformationToLog("\t", aObject, aScriptName, kLogger);
-        BSTSingletonSDMBase_pinstanceS_86->DumpEventInformationToLog("\t", aObject, aScriptName, kLogger);
-        BSTSingletonSDMBase_pinstanceS_314->DumpEventInformationToLog("\t", aObject, aScriptName, kLogger);
-        BSTSingletonSDMBase_pinstanceS_87->DumpEventInformationToLog("\t", aObject, aScriptName, kLogger);
-        BSTSingletonSDMBase_pinstanceS_315->DumpEventInformationToLog("\t", aObject, aScriptName, kLogger);
-        BSTSingletonSDMBase_pinstanceS_318->DumpEventInformationToLog("\t", aObject, aScriptName, kLogger);
-        BSTSingletonSDMBase_pinstanceS_321->DumpEventInformationToLog("\t", aObject, aScriptName, kLogger);
-        BSTSingletonSDMBase_pinstanceS_88->DumpEventInformationToLog("\t", aObject, aScriptName, kLogger);
-        BSTSingletonSDMBase_pinstanceS_322->DumpEventInformationToLog("\t", aObject, aScriptName, kLogger);
-        BSTSingletonSDMBase_pinstanceS_323->DumpEventInformationToLog("\t", aObject, aScriptName, kLogger);
+        BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr->DumpEventInformationToLog("\t", aObject, aScriptName, kLogger);
+        BSTSingletonSDMBase_pinstanceS_CombatEventHandler->DumpEventInformationToLog("\t", aObject, aScriptName, *impl);
+        BSTSingletonSDMBase_pinstanceS_CustomEventHandler->DumpEventInformationToLog("\t", aObject, aScriptName, kLogger);
+        BSTSingletonSDMBase_pinstanceS_DistanceEventHandler->DumpEventInformationToLog("\t", aObject, aScriptName, kLogger);
+        BSTSingletonSDMBase_pinstanceS_InventoryEventHandler->DumpEventInformationToLog("\t", aObject, aScriptName, kLogger);
+        BSTSingletonSDMBase_pinstanceS_LOSEventHandler->DumpEventInformationToLog("\t", aObject, aScriptName, kLogger);
+        BSTSingletonSDMBase_pinstanceS_MenuEventHandler->DumpEventInformationToLog("\t", aObject, aScriptName, kLogger);
+        BSTSingletonSDMBase_pinstanceS_SleepEventHandler->DumpEventInformationToLog("\t", aObject, aScriptName, kLogger);
+        BSTSingletonSDMBase_pinstanceS_TeleportEventHandler->DumpEventInformationToLog("\t", aObject, aScriptName, kLogger);
+        BSTSingletonSDMBase_pinstanceS_TimerEventHandler->DumpEventInformationToLog("\t", aObject, aScriptName, kLogger);
+        BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler->DumpEventInformationToLog("\t", aObject, aScriptName, kLogger);
+        BSTSingletonSDMBase_pinstanceS_WaitEventHandler->DumpEventInformationToLog("\t", aObject, aScriptName, kLogger);
     }
 }

@@ -11,7 +11,7 @@
 
 // @f4 0x140cdaf60
 namespace ns_BGSSaveLoadFormIDMap_ctor {
-extern uint8_t BSTScatterTableKernel_deadbeef_4[];
+extern uint8_t BSTScatterTableKernel_deadbeef[];
 
 #pragma pack(push, 4)
 // A 0x30-byte slot (the same layout as the single-slot objects of this family).
@@ -22,7 +22,7 @@ struct Slot
         unk0C = 0;
         unk14 = 0;
         unk28 = 0;
-        unk18 = BSTScatterTableKernel_deadbeef_4;
+        unk18 = BSTScatterTableKernel_deadbeef;
     }
 
     uint8_t  unk00[0xc];
@@ -214,9 +214,9 @@ extern "C" void BGSSaveLoadFormIDMap_ClearMaps(void* self, uint8_t flag)
 // @f4 0x140cdb160
 namespace ns_BGSSaveLoadFormIDMap_AddFormID {
 class TESDataHandler;
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern bool TESDataHandler_IsFormIDCreated(TESDataHandler *self, unsigned aiFormID);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned &aiCRC, unsigned auiData,
+extern void BSCRC32_GenerateCRC_2(unsigned &aiCRC, unsigned auiData,
                           unsigned aInitialValue);
 extern void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(void *self);
 struct BSTScatterTableDefaultKVStorage {};
@@ -274,7 +274,7 @@ public:
     if (!free)
       return false;
     unsigned residentHash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(residentHash, bucket->key, 0);
+    BSCRC32_GenerateCRC_2(residentHash, bucket->key, 0);
     Entry *parent = table + (residentHash & (uiSize - 1));
     if (parent == bucket) {
       free->key = key;
@@ -319,7 +319,7 @@ public:
   bool GetAtImpl(const typename Traits::Key &key,
                  typename Traits::Value &value) const {
     unsigned raw;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(raw, key, 0);
+    BSCRC32_GenerateCRC_2(raw, key, 0);
     const typename Traits::Entry *found = this->GetAt(this->pTable, raw, key);
     bool exists = found != 0;
     if (exists)
@@ -356,7 +356,7 @@ public:
 
 // src: PC_PDB_2019 0x140cdb160
 unsigned BGSSaveLoadFormIDMap::AddFormID(unsigned aiFormID) {
-  if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_17, aiFormID))
+  if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, aiFormID))
     return aiFormID;
   unsigned iindex;
   if (!FormIDToIndexMap.GetAt(aiFormID, iindex)) {
@@ -364,7 +364,7 @@ unsigned BGSSaveLoadFormIDMap::AddFormID(unsigned aiFormID) {
     {
       BSTHashMap::NoOpPreviousValueFunctor previous;
       unsigned crc;
-      BSCRC32_GenerateCRC_u_int_u_int_u_int(crc, aiFormID, 0);
+      BSCRC32_GenerateCRC_2(crc, aiFormID, 0);
       unsigned hash = crc;
       BSTHashMap::Kernel *map = &FormIDToIndexMap.kernel;
       while (!map->SetAt(map->pTable, hash, aiFormID, iindex, previous))
@@ -373,7 +373,7 @@ unsigned BGSSaveLoadFormIDMap::AddFormID(unsigned aiFormID) {
     {
       BSTHashMap::NoOpPreviousValueFunctor previous;
       unsigned crc;
-      BSCRC32_GenerateCRC_u_int_u_int_u_int(crc, iindex, 0);
+      BSCRC32_GenerateCRC_2(crc, iindex, 0);
       unsigned hash = crc;
       BSTHashMap::Kernel *map = &IndexToFormIDMap.kernel;
       while (!map->SetAt(map->pTable, hash, iindex, aiFormID, previous))
@@ -388,7 +388,7 @@ unsigned BGSSaveLoadFormIDMap::AddFormID(unsigned aiFormID) {
 namespace ns_BGSSaveLoadFormIDMap_GetFormID {
 struct Object;
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int*, unsigned int, unsigned int);
+void BSCRC32_GenerateCRC_2(unsigned int*, unsigned int, unsigned int);
 
 struct HashEntry0
 {
@@ -417,7 +417,7 @@ struct HashIter0
 inline HashIter0 Find(HashTable0& aTable, const unsigned int& arKey)
 {
 	unsigned int hash;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, arKey, 0);
+	BSCRC32_GenerateCRC_2(&hash, arKey, 0);
 	HashEntry0* result = 0;
 	if (aTable.entries)
 	{
@@ -455,12 +455,12 @@ struct Object
 	HashTable0 k30;
 };
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_17;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 unsigned char TESDataHandler_IsFormIDCreated(unsigned __int64);
 
 unsigned int BGSSaveLoadFormIDMap_GetFormID(Object* apThis, unsigned int auiArg1)
 {
-	unsigned char r0 = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_17);
+	unsigned char r0 = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler);
 	if ((unsigned char)r0)
 	{
 	return (unsigned int)auiArg1;
@@ -480,10 +480,10 @@ namespace ns_BGSSaveLoadFormIDMap_Save {
 struct DataHandler;
 struct SaveWriter;
 
-extern DataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern DataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 bool TESDataHandler_IsFormIDCreated(DataHandler* handler, uint32_t formId);
 void SaveGameDataToFileFunction(SaveWriter* writer, const void* data, uint32_t bytes);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 struct FormIdEntry
 {
@@ -528,7 +528,7 @@ struct FormIdMap
     bool FindMappedId(uint32_t id, uint32_t& output) const
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+        BSCRC32_GenerateCRC_2(&hash, id, 0);
         FormIdEntry* found;
         FindEntry(found, id, hash);
         const bool exists = found != 0;
@@ -552,7 +552,7 @@ void FormIdMap::BGSSaveLoadFormIDMap_Save(SaveWriter* writer) const
     for (uint32_t id = 1; id < nextId; ++id)
     {
         uint32_t mappedId;
-        if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_17, id))
+        if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, id))
             mappedId = id;
         else
         {
@@ -569,7 +569,7 @@ namespace ns_BGSSaveLoadFormIDMap_Load {
 struct Stream;
 
 struct Table;
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(Table* table, void* entries, uint32_t hash, const uint32_t& key,
                    const uint32_t& value, void* result);
 void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(Table* table);
@@ -582,7 +582,7 @@ struct Table
     void Insert(const uint32_t& key, const uint32_t& value, bool& result)
     {
         uint32_t hashValue;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hashValue, key, 0);
+        BSCRC32_GenerateCRC_2(&hashValue, key, 0);
         uint32_t hash = hashValue;
         while (!BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(this, entries, hash, key, value, &result))
             BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(this);
@@ -598,7 +598,7 @@ struct Map
     uint32_t nextIndex;
 };
 
-extern void* pSaveLoadGame_2;
+extern void* pSaveLoadGame;
 
 void BGSSaveLoadFormIDMap_Clear(Map* self);
 void LoadGameDataFromFileFunction(Stream* stream, void* buffer, uint32_t size);
@@ -606,7 +606,7 @@ uint32_t BGSSaveLoadGame_GetConvertedFormID(void* manager, uint32_t formID);
 inline uint32_t ResolveID(uint32_t formID)
 {
     if ((uint8_t)(formID >> 24) != 0xff)
-        formID = BGSSaveLoadGame_GetConvertedFormID(pSaveLoadGame_2, formID);
+        formID = BGSSaveLoadGame_GetConvertedFormID(pSaveLoadGame, formID);
     return formID;
 }
 
@@ -680,52 +680,52 @@ void BGSSaveLoadFormIDMap::Swap(BGSSaveLoadFormIDMap& arRhs) {
 }   // namespace ns_BGSSaveLoadFormIDMap_Swap
 
 // @f4 0x140cdb790
-namespace ns_lambda_7b450ed6_ctor {
+namespace ns_BGSSaveLoadFormIDMap_lambda_7b450ed6_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_7b450ed6_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSSaveLoadFormIDMap_lambda_7b450ed6_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_7b450ed6_ctor
+}   // namespace ns_BGSSaveLoadFormIDMap_lambda_7b450ed6_ctor
 
 // @f4 0x140cdb7a0
-namespace ns_lambda_7b450ed6_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSSaveLoadFormIDMap_lambda_7b450ed6_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_7b450ed6_operator_call(unsigned int* apValue, void** appObject)
+bool BGSSaveLoadFormIDMap_lambda_7b450ed6_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_7b450ed6_operator_call
+}   // namespace ns_BGSSaveLoadFormIDMap_lambda_7b450ed6_operator_call
 
 // @f4 0x140cdb830
-namespace ns_lambda_06bb739e_operator_call {
+namespace ns_BGSSaveLoadFormIDMap_lambda_06bb739e_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_06bb739e_operator_call(void*, void** handle)
+bool BGSSaveLoadFormIDMap_lambda_06bb739e_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_06bb739e_operator_call
+}   // namespace ns_BGSSaveLoadFormIDMap_lambda_06bb739e_operator_call
 
 // @f4 0x140cdb850
-namespace ns_lambda_06bb739e_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSSaveLoadFormIDMap_lambda_06bb739e_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_06bb739e_helper_func_cdecl(void* apArg)
+bool BGSSaveLoadFormIDMap_lambda_06bb739e_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_06bb739e_helper_func_cdecl
+}   // namespace ns_BGSSaveLoadFormIDMap_lambda_06bb739e_helper_func_cdecl
 
 // @f4 0x142a9c350
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadFormIDMap {

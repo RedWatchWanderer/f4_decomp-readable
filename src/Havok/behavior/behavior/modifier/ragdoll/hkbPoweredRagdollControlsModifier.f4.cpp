@@ -5,7 +5,7 @@
 
 // @f4 0x141ef19b0
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbPoweredRagdollControlsModifier_ctor_hkbPoweredRagdollControlsModifier {
+namespace ns_hkbPoweredRagdollControlsModifier_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -212,5 +212,5 @@ hkbPoweredRagdollControlsModifier::hkbPoweredRagdollControlsModifier(const hkbPo
             m_bones.setAndDontIncrementRefCount(new hkbBoneIndexArray(*mod.m_bones));
     }
 }
-}   // namespace ns_hkbPoweredRagdollControlsModifier_ctor_hkbPoweredRagdollControlsModifier
+}   // namespace ns_hkbPoweredRagdollControlsModifier_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")

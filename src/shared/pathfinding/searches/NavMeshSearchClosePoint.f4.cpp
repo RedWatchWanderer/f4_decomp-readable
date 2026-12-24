@@ -74,3 +74,112 @@ NavmeshSearchTriangleFlagFilter::NavmeshSearchTriangleFlagFilter(float afPreferr
 }
 }   // namespace ns_NavmeshSearchTriangleFlagFilter_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x140784b90
+#pragma push_macro("LocalAStarNode")
+#pragma push_macro("LocalBSFastNavmeshEdgeHandle")
+#pragma push_macro("LocalBSFastNavmeshTriLocation")
+#pragma push_macro("LocalBSTObjectArenaHeapAlloc")
+#pragma push_macro("LocalBSTObjectArena")
+namespace ns_CopyConstructNodeHelper_Create_BSFastNavmeshTriLocation {
+// addr: 0x140784b90
+// src: Fallout CopyConstructNodeHelper<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle>::Create (PC_PDB_2019 0x140784b90)
+// Shared/Pathfinding/Searches/NavMeshSearchClosePoint.cpp
+// Reserves an A* node in the arena and copy-constructs it from the stored
+// triangle location.
+
+struct NiPoint3
+{
+    float x;    // +0x00
+    float y;    // +0x04
+    float z;    // +0x08
+
+    NiPoint3(const NiPoint3& arOther)
+        : x(arOther.x), y(arOther.y), z(arOther.z) // member-wise copy
+    { }
+};
+
+#define LocalBSFastNavmeshTriLocation BSFastNavmeshTriLocation
+struct LocalBSFastNavmeshTriLocation
+{
+    unsigned __int64 iMeshID;        // +0x00
+    unsigned short usTriangle;       // +0x08
+    unsigned short usPad0A;          // +0x0A
+    unsigned int uiPad0C;            // +0x0C
+    NiPoint3 Location;     // +0x10
+    unsigned int uiPad1C;            // +0x1C
+
+    LocalBSFastNavmeshTriLocation(const LocalBSFastNavmeshTriLocation& arOther)
+        : iMeshID(arOther.iMeshID), usTriangle(arOther.usTriangle), Location(arOther.Location) // used fields only
+    { }
+};
+
+#define LocalBSFastNavmeshEdgeHandle BSFastNavmeshEdgeHandle
+struct LocalBSFastNavmeshEdgeHandle
+{
+    unsigned __int64 unk00;          // +0x00
+    unsigned __int64 unk08;          // +0x08
+    unsigned __int64 unk10;          // +0x10
+};
+
+#define LocalAStarNode AStarNode
+template <class T, class Edge>
+class LocalAStarNode
+{
+public:
+    float fCost;                             // +0x00
+    float fHeuristic;                        // +0x04
+    T NodeData;                              // +0x08
+    Edge ParentLink;                         // +0x28
+    unsigned __int64 iKey;                   // +0x40
+    LocalAStarNode* pParentAStarNode;   // +0x48
+    LocalAStarNode** ppPrevNode;        // +0x50
+    LocalAStarNode* pNextNode;          // +0x58
+
+    LocalAStarNode(const T& arData)
+        : fCost(0.0f), fHeuristic(0.0f), NodeData(arData), iKey(0),
+          pParentAStarNode(nullptr), ppPrevNode(nullptr), pNextNode(nullptr) // unlinked
+    { }
+
+    static void* operator new(unsigned __int64, void* apWhere) // placement
+    { return apWhere; }
+    static void operator delete(void*, void*) // placement
+    { }
+};
+
+typedef LocalAStarNode<LocalBSFastNavmeshTriLocation, LocalBSFastNavmeshEdgeHandle> NavNode;
+
+struct LocalCopyConstructNodeHelper;
+
+#define LocalBSTObjectArenaHeapAlloc BSTObjectArenaHeapAlloc
+struct LocalBSTObjectArenaHeapAlloc
+{
+};
+
+#define LocalBSTObjectArena BSTObjectArena
+template <class T, class Alloc, int Size>
+class LocalBSTObjectArena
+{
+    friend NavNode* CopyConstructNodeHelper_Create_BSFastNavmeshTriLocation(LocalCopyConstructNodeHelper* apThis);
+
+private:
+    void* Reserve();
+};
+
+struct LocalCopyConstructNodeHelper
+{
+    LocalBSTObjectArena<NavNode, LocalBSTObjectArenaHeapAlloc, 512>& rHeap;  // +0x00
+    const LocalBSFastNavmeshTriLocation& rNode;                                              // +0x08
+};
+
+NavNode* CopyConstructNodeHelper_Create_BSFastNavmeshTriLocation(LocalCopyConstructNodeHelper* apThis)
+{
+    const LocalBSFastNavmeshTriLocation& rData = apThis->rNode;
+    return new (apThis->rHeap.Reserve()) NavNode(rData);
+}
+}   // namespace ns_CopyConstructNodeHelper_Create_BSFastNavmeshTriLocation
+#pragma pop_macro("LocalAStarNode")
+#pragma pop_macro("LocalBSFastNavmeshEdgeHandle")
+#pragma pop_macro("LocalBSFastNavmeshTriLocation")
+#pragma pop_macro("LocalBSTObjectArenaHeapAlloc")
+#pragma pop_macro("LocalBSTObjectArena")

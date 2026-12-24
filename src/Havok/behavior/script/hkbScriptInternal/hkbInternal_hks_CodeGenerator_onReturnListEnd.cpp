@@ -1,7 +1,7 @@
 #include "f4_common.h"
 
-class HksDynVec_141a4df90;
-class HksDynVec_141a4e0f0;
+class HksDynVec;
+class LocalHksDynVec;
 namespace hkbInternal {
 namespace hks {
 class CodeGenerator;
@@ -28,11 +28,11 @@ protected:
 };
 }
 }
-class HksDynVec_141a4df90 {
+class HksDynVec {
 public:
     void decrement();
 };
-class HksDynVec_141a4e0f0 {
+class LocalHksDynVec {
 public:
     void decrement();
 };
@@ -71,19 +71,19 @@ void hkbInternal::hks::CodeGenerator::onReturnListEnd(unsigned int numExpression
     else {
         if (numExpressions == 1) {
             v2 = ((::hkbInternal::hks::CodeGenerator *)(self))->fixExpressionToAnyRegister(*(::hkbInternal::hks::CodeGenerator::ExpDescription *)(v3));
-            goto LAB_141a23e6b;
+            goto LAB;
         }
         ((::hkbInternal::hks::CodeGenerator *)(self))->fixExpressionToNextRegister(*(::hkbInternal::hks::CodeGenerator::ExpDescription *)(v3));
         v6 = ((uint8_t *)&(((::hkbInternal::hks::CodeGenerator *)(self))->getTopFun()));
     }
     v2 = *(uint32_t *)(v6 + 0xe88);
-LAB_141a23e6b:
+LAB:
     ((::hkbInternal::hks::CodeGenerator *)(self))->appendReturn(v2, numExpressions);
     this_01 = hkbInternal_hks_CodeGenerator_getExpStack(self);
-    ((::HksDynVec_141a4df90 *)((uint8_t *)this_01))->decrement();
+    ((::HksDynVec *)((uint8_t *)this_01))->decrement();
     v6 = ((uint8_t *)&(((::hkbInternal::hks::CodeGenerator *)(self))->getTopFun()));
     this_00 = *(uint8_t **)(v6 + 0x1d50);
-    ((::HksDynVec_141a4e0f0 *)((uint8_t *)(v6 + 0x17c0)))->decrement();
+    ((::LocalHksDynVec *)((uint8_t *)(v6 + 0x17c0)))->decrement();
     hkbInternal_hks_CodeGenerator_FunctionGenerationState_ExpListEntry_dtor(this_00);
     return;
 }

@@ -509,11 +509,11 @@ extern const NiPoint3& BSAudioManager_GetListenerPosition(AudioPlatform*);
 struct ScopedPickContext
 {
     uint32_t saved;
-    ScopedPickContext() : saved(etMemContextS_2) { etMemContextS_2 = 0x6a; }
-    ~ScopedPickContext() { etMemContextS_2 = saved; }
+    ScopedPickContext() : saved(etMemContextS) { etMemContextS = 0x6a; }
+    ~ScopedPickContext() { etMemContextS = saved; }
 };
 // src: PC_PDB_2019 SetupActiveSound
-extern void SetupActiveSound_BSSoundHandle_BGSSoundDescriptorForm_float(BSSoundHandle& a_handle, const BGSSoundDescriptorForm& a_sound, float a_dist);
+extern void SetupActiveSound(BSSoundHandle& a_handle, const BGSSoundDescriptorForm& a_sound, float a_dist);
 // src: BSVisit callback at 0x140fda430, which reads the first flag at +0x75
 // and sets the last flag at +0x4b3 after adding a hit to the pick.
 struct TriggerPick
@@ -613,7 +613,7 @@ static __forceinline void playFlybySound(Projectile& projectile, BGSSoundDescrip
     float soundDist = NiPoint3Length(diff);
     if (!(soundDist > fProjectileNearMissDist.Float()) && sound->range.InRange(soundDist))
     {
-        SetupActiveSound_BSSoundHandle_BGSSoundDescriptorForm_float(projectile.hSndHandle, *sound, soundDist);
+        SetupActiveSound(projectile.hSndHandle, *sound, soundDist);
         projectile.hSndHandle.SetPosition(closestPt);
         projectile.hSndHandle.Play();
     }

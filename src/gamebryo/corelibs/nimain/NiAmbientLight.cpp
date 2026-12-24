@@ -9,13 +9,9 @@
 // @f4 0x141bcfae0
 namespace ns_NiAmbientLight_CreateClone {
 // The per-thread allocation context id.  src: reasoned name
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // The engine's heap.  src: reasoned name
-struct MemoryManager {
-    char unknown000[1];
-};
-
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
@@ -44,8 +40,8 @@ struct NiAmbientLight : ObjectBase {
 // Sets the thread's allocation context for a scope.  src: reasoned name
 struct ContextScope {
     uint32_t saved;
-    explicit ContextScope(uint32_t id) : saved(etMemContextS_2) { etMemContextS_2 = id; }
-    ~ContextScope() { etMemContextS_2 = saved; }
+    explicit ContextScope(uint32_t id) : saved(etMemContextS) { etMemContextS = id; }
+    ~ContextScope() { etMemContextS = saved; }
 };
 
 // src: reasoned name
@@ -123,13 +119,9 @@ void NiAmbientLight_IsEqual(void)
 // @f4 0x141bcfc10
 namespace ns_NiAmbientLight_CreateObject {
 // The per-thread allocation context id.  src: reasoned name
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // The engine's heap.  src: reasoned name
-struct MemoryManager {
-    char unknown000[1];
-};
-
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
@@ -158,8 +150,8 @@ struct NiAmbientLight : ObjectBase {
 // Sets the thread's allocation context for a scope.  src: reasoned name
 struct ContextScope {
     uint32_t saved;
-    explicit ContextScope(uint32_t id) : saved(etMemContextS_2) { etMemContextS_2 = id; }
-    ~ContextScope() { etMemContextS_2 = saved; }
+    explicit ContextScope(uint32_t id) : saved(etMemContextS) { etMemContextS = id; }
+    ~ContextScope() { etMemContextS = saved; }
 };
 
 // Creates a NiAmbientLight (16-byte aligned) with the thread context set to 0x3b.

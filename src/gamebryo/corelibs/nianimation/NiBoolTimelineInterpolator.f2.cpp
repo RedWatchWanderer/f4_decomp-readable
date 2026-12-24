@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x141c34a60
-namespace ns_NiBoolTimelineInterpolator_Update_float_NiObjectNET_bool {
+namespace ns_NiBoolTimelineInterpolator_Update_bool {
 // src: PC_PDB_2019 0x141c34a60 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 class NiObjectNET;
@@ -213,4 +213,4 @@ bool NiBoolTimelineInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget
     m_fLastTime = fTime;
     return true;
 }
-}   // namespace ns_NiBoolTimelineInterpolator_Update_float_NiObjectNET_bool
+}   // namespace ns_NiBoolTimelineInterpolator_Update_bool

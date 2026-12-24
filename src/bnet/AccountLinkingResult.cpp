@@ -19,14 +19,14 @@ public:
 
 typedef bnet::_impl::_detail::FixedString<char, 1024, 1, 1, bnet::_impl::StdAllocator<char> > Str;
 
-struct Base_bnet_impl_detail_FixedString_ctor_16
+struct Base_bnet_impl_detail_FixedString_ctor_char_1100
 {
-    Base_bnet_impl_detail_FixedString_ctor_16(const Base_bnet_impl_detail_FixedString_ctor_16& o);
-    ~Base_bnet_impl_detail_FixedString_ctor_16();
+    Base_bnet_impl_detail_FixedString_ctor_char_1100(const Base_bnet_impl_detail_FixedString_ctor_char_1100& o);
+    ~Base_bnet_impl_detail_FixedString_ctor_char_1100();
     char pad[0x470];
 };
 
-struct MsgHeader : Base_bnet_impl_detail_FixedString_ctor_16
+struct MsgHeader : Base_bnet_impl_detail_FixedString_ctor_char_1100
 {
     uint32_t value;
 };

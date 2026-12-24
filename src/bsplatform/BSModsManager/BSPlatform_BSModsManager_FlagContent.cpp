@@ -5,7 +5,7 @@
 extern "C" {
     extern char MemoryManager_Instance_cbuffer[];
     extern unsigned int MemoryManager_Instance_uiinitFence;
-    extern const char string_2[];
+    extern const char str_empty[];
 }
 extern void MemoryManager_UpdateInitState(char* mgr, unsigned int* state);
 extern void* MemoryManager_Allocate(char* mgr, size_t sz, unsigned int align, bool aligned);
@@ -32,7 +32,7 @@ template <class T, int N, class Alloc>
 class BSStringT {
 public:
     bool Set(const char* apStr, size_t aLen);
-    void Clear() { Set(string_2, 0); }
+    void Clear() { Set(str_empty, 0); }
 };
 
 template <class T, class Alloc>
@@ -66,10 +66,10 @@ public:
     void Clear();
 };
 
-typedef std::function<void(BNetResult, uint64_t)> Fn_142580240;
+typedef std::function<void(BNetResult, uint64_t)> LocalFn;
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142580240 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 
 namespace BSPlatform {
 

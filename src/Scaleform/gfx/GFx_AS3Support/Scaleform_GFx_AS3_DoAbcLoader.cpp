@@ -26,7 +26,7 @@ public:
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-extern const char string_15[];
+extern const char str_d[];
 extern const void* const Scaleform_RefCountImplCore_vftable[];
 extern const void* const Scaleform_GFx_AS3_AbcDataBuffer_vftable[];
 
@@ -383,7 +383,7 @@ void DoAbcLoader(LoadProcess* p, const TagInfo& tagInfo)
     if (name.IsEmpty() && p->ASInitActionTagsNum != 0)
     {
         char buf[20];
-        SFsprintf(buf, sizeof(buf), string_15, p->ASInitActionTagsNum);
+        SFsprintf(buf, sizeof(buf), str_d, p->ASInitActionTagsNum);
         name = buf;
     }
 

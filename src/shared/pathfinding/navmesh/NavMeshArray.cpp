@@ -191,7 +191,7 @@ public:
 
 bool BSPathing_TryLockExpiredNavMeshesForWrite(BSPathing* pathing);
 extern BSReadWriteLock NavMeshArray_ArrayAccessLock;
-extern BSPathing* BSTSingletonSDMBase_pinstanceS_3;
+extern BSPathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 struct NavMeshIterator {
     NavMesh** ptr;
@@ -227,15 +227,15 @@ __forceinline void NavMeshArray::Clear()
 void NavMeshArray::ClearAllMeshes()
 {
     NavMeshArray_ArrayAccessLock.LockForWrite();
-    if (BSPathing_TryLockExpiredNavMeshesForWrite(BSTSingletonSDMBase_pinstanceS_3)) {
+    if (BSPathing_TryLockExpiredNavMeshesForWrite(BSTSingletonSDMBase_pinstanceS_Pathing)) {
         Clear();
-        BSTSingletonSDMBase_pinstanceS_3->UnlockExpiredNavMeshesForWrite();
+        BSTSingletonSDMBase_pinstanceS_Pathing->UnlockExpiredNavMeshesForWrite();
     } else {
         NavMeshIterator it = begin();
         NavMeshIterator last = end();
         for (; it != last; ++it) {
             NavMesh* mesh = *it;
-            BSTSingletonSDMBase_pinstanceS_3->AddExpiredNavmesh(mesh ? (BSNavmesh*)((char*)mesh + 0x28) : 0);
+            BSTSingletonSDMBase_pinstanceS_Pathing->AddExpiredNavmesh(mesh ? (BSNavmesh*)((char*)mesh + 0x28) : 0);
         }
         Clear();
     }
@@ -244,49 +244,49 @@ void NavMeshArray::ClearAllMeshes()
 }   // namespace ns_NavMeshArray_ClearAllMeshes
 
 // @f4 0x14074b850
-#pragma push_macro("BSReadWriteLock_14074b850")
-#pragma push_macro("BSTArray_NavMesh_14074b850")
-#pragma push_macro("BSTSmartPointer_NavMesh_14074b850")
-#pragma push_macro("NavMeshArray_14074b850")
-#pragma push_macro("NavMesh_14074b850")
+#pragma push_macro("LocalBSReadWriteLock")
+#pragma push_macro("LocalBSTArray_NavMesh")
+#pragma push_macro("LocalBSTSmartPointer_NavMesh")
+#pragma push_macro("LocalNavMeshArray")
+#pragma push_macro("LocalNavMesh")
 namespace ns_NavMeshArray_RemoveMeshPointer {
 // addr: 0x14074b850
 // src: Fallout NavMeshArray::RemoveMeshPointer (PC_PDB_2019 0x14074b850)
 
-#define BSTSmartPointer_NavMesh_14074b850 BSTSmartPointer_NavMesh
-#define BSTArray_NavMesh_14074b850 BSTArray_NavMesh
-#define BSReadWriteLock_14074b850 BSReadWriteLock
-#define NavMeshArray_14074b850 NavMeshArray
-#define NavMesh_14074b850 NavMesh
+#define LocalBSTSmartPointer_NavMesh BSTSmartPointer_NavMesh
+#define LocalBSTArray_NavMesh BSTArray_NavMesh
+#define LocalBSReadWriteLock BSReadWriteLock
+#define LocalNavMeshArray NavMeshArray
+#define LocalNavMesh NavMesh
 
-class BSReadWriteLock_14074b850
+class LocalBSReadWriteLock
 {
 public:
     void LockForWrite() throw();
     void UnlockWrite() throw();
 };
 
-extern BSReadWriteLock_14074b850 NavMeshArray_ArrayAccessLock;
+extern LocalBSReadWriteLock NavMeshArray_ArrayAccessLock;
 
-struct NavMesh_14074b850
+struct LocalNavMesh
 {
-    virtual ~NavMesh_14074b850();
+    virtual ~LocalNavMesh();
     uint8_t pad[0x28];
     long uiRefCount;
 };
 
-struct BSTSmartPointer_NavMesh_14074b850
+struct LocalBSTSmartPointer_NavMesh
 {
-    NavMesh_14074b850* pPtr;
-    BSTSmartPointer_NavMesh_14074b850(const BSTSmartPointer_NavMesh_14074b850& arRHS) : pPtr(arRHS.pPtr)
+    LocalNavMesh* pPtr;
+    LocalBSTSmartPointer_NavMesh(const LocalBSTSmartPointer_NavMesh& arRHS) : pPtr(arRHS.pPtr)
     {
         if (pPtr)
             _InterlockedIncrement(&pPtr->uiRefCount);
     }
-    bool operator==(const BSTSmartPointer_NavMesh_14074b850& arRHS) const { return pPtr == arRHS.pPtr; }
-    ~BSTSmartPointer_NavMesh_14074b850()
+    bool operator==(const LocalBSTSmartPointer_NavMesh& arRHS) const { return pPtr == arRHS.pPtr; }
+    ~LocalBSTSmartPointer_NavMesh()
     {
-        NavMesh_14074b850* p = pPtr;
+        LocalNavMesh* p = pPtr;
         if (p)
         {
             if (_InterlockedDecrement(&p->uiRefCount) == 0)
@@ -295,15 +295,15 @@ struct BSTSmartPointer_NavMesh_14074b850
     }
 };
 
-struct BSTArray_NavMesh_14074b850
+struct LocalBSTArray_NavMesh
 {
-    BSTSmartPointer_NavMesh_14074b850* pData;
+    LocalBSTSmartPointer_NavMesh* pData;
     uint32_t uiCapacity;
     uint32_t pad0c;
     uint32_t uiSize;
     uint32_t pad14;
 
-    uint32_t GetItemIndex(const BSTSmartPointer_NavMesh_14074b850& aItem) const
+    uint32_t GetItemIndex(const LocalBSTSmartPointer_NavMesh& aItem) const
     {
         uint32_t uiIndex = (uint32_t)-1;
         for (uint32_t i = 0; i < uiSize && uiIndex == (uint32_t)-1; ++i)
@@ -315,17 +315,17 @@ struct BSTArray_NavMesh_14074b850
     }
 };
 
-class NavMeshArray_14074b850
+class LocalNavMeshArray
 {
 public:
-    BSTArray_NavMesh_14074b850 kArray;
+    LocalBSTArray_NavMesh kArray;
 
-    void RemoveMeshPointer(BSTSmartPointer_NavMesh_14074b850 apNavMesh);
+    void RemoveMeshPointer(LocalBSTSmartPointer_NavMesh apNavMesh);
 private:
     void RemoveNavMeshByIndexInternal(uint32_t auiIndex) throw();
 };
 
-void NavMeshArray_14074b850::RemoveMeshPointer(BSTSmartPointer_NavMesh_14074b850 apNavMesh)
+void LocalNavMeshArray::RemoveMeshPointer(LocalBSTSmartPointer_NavMesh apNavMesh)
 {
     NavMeshArray_ArrayAccessLock.LockForWrite();
     uint32_t uiIndex = kArray.GetItemIndex(apNavMesh);
@@ -334,11 +334,11 @@ void NavMeshArray_14074b850::RemoveMeshPointer(BSTSmartPointer_NavMesh_14074b850
     NavMeshArray_ArrayAccessLock.UnlockWrite();
 }
 }   // namespace ns_NavMeshArray_RemoveMeshPointer
-#pragma pop_macro("BSReadWriteLock_14074b850")
-#pragma pop_macro("BSTArray_NavMesh_14074b850")
-#pragma pop_macro("BSTSmartPointer_NavMesh_14074b850")
-#pragma pop_macro("NavMeshArray_14074b850")
-#pragma pop_macro("NavMesh_14074b850")
+#pragma pop_macro("LocalBSReadWriteLock")
+#pragma pop_macro("LocalBSTArray_NavMesh")
+#pragma pop_macro("LocalBSTSmartPointer_NavMesh")
+#pragma pop_macro("LocalNavMeshArray")
+#pragma pop_macro("LocalNavMesh")
 
 // @f4 0x14074b8f0
 namespace ns_NavMeshArray_FindNavmeshForPoint {
@@ -382,7 +382,7 @@ struct EntryArray
 extern SpinLock NavMeshArray_ArrayAccessLock;
 void BSReadWriteLock_LockForRead(SpinLock* lock);
 void BSReadWriteLock_UnlockRead(SpinLock* lock);
-bool BSNavmesh_IsPointInsideNavmesh_NiPoint3(const char* const* key, const char* query);
+bool BSNavmesh_IsPointInsideNavmesh(const char* const* key, const char* query);
 
 bool NavMeshArray_FindNavmeshForPoint(EntryArray* array, const char* query, EntryPointer* output)
 {
@@ -390,7 +390,7 @@ bool NavMeshArray_FindNavmeshForPoint(EntryArray* array, const char* query, Entr
     bool found;
     for (uint32_t index = 0; index < array->count; ++index)
     {
-        if (BSNavmesh_IsPointInsideNavmesh_NiPoint3(&array->entries[index]->key, query))
+        if (BSNavmesh_IsPointInsideNavmesh(&array->entries[index]->key, query))
         {
             output->Set(array->entries[index]);
             found = true;
@@ -448,7 +448,7 @@ struct EntryArray
     uint32_t size;              // 0x10
 };
 
-uint16_t BSNavmesh_FindTriangleForLocation_NiPoint3(Sub* sub, void* key);
+uint16_t BSNavmesh_FindTriangleForLocation(Sub* sub, void* key);
 
 bool NavMeshArray_FindNavmeshAndTriangleForPoint(EntryArray* list, void* key, Entry** out, uint16_t* index)
 {
@@ -456,7 +456,7 @@ bool NavMeshArray_FindNavmeshAndTriangleForPoint(EntryArray* list, void* key, En
     bool found = false;
     for (uint32_t i = 0; i < list->size && !found; ++i)
     {
-        uint16_t idx = BSNavmesh_FindTriangleForLocation_NiPoint3(&list->At(i)->sub, key);
+        uint16_t idx = BSNavmesh_FindTriangleForLocation(&list->At(i)->sub, key);
         *index = idx;
         if (idx != 0xffff)
         {
@@ -504,19 +504,19 @@ struct Type1_0
 	unsigned __int64 a0[1];
 };
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_3;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Pathing;
 unsigned char BSPathing_TryLockExpiredNavMeshesForWrite(unsigned __int64);
-void BSTArray_Remove_NavMeshArray(Object*, unsigned int, unsigned int);
+void BSTArray_Remove_NavMesh(Object*, unsigned int, unsigned int);
 void BSPathing_UnlockExpiredNavMeshesForWrite(unsigned __int64);
 void BSPathing_AddExpiredNavmesh(unsigned __int64, unsigned __int64);
 
 void NavMeshArray_RemoveNavMeshByIndexInternal(Object* apThis, unsigned int auiArg1)
 {
-	unsigned char r0 = BSPathing_TryLockExpiredNavMeshesForWrite(BSTSingletonSDMBase_pinstanceS_3);
+	unsigned char r0 = BSPathing_TryLockExpiredNavMeshesForWrite(BSTSingletonSDMBase_pinstanceS_Pathing);
 	if ((unsigned char)r0)
 	{
-	BSTArray_Remove_NavMeshArray(apThis, (unsigned int)auiArg1, 1);
-	BSPathing_UnlockExpiredNavMeshesForWrite(BSTSingletonSDMBase_pinstanceS_3);
+	BSTArray_Remove_NavMesh(apThis, (unsigned int)auiArg1, 1);
+	BSPathing_UnlockExpiredNavMeshesForWrite(BSTSingletonSDMBase_pinstanceS_Pathing);
 	return;
 	}
 	unsigned __int64 v0 = apThis->p0->a0[(unsigned __int64)((unsigned int)auiArg1)];
@@ -526,13 +526,13 @@ void NavMeshArray_RemoveNavMeshByIndexInternal(Object* apThis, unsigned int auiA
 	{
 	v1 = v0 + 0x28;
 	}
-	BSPathing_AddExpiredNavmesh(BSTSingletonSDMBase_pinstanceS_3, v1);
-	BSTArray_Remove_NavMeshArray(apThis, (unsigned int)auiArg1, 1);
+	BSPathing_AddExpiredNavmesh(BSTSingletonSDMBase_pinstanceS_Pathing, v1);
+	BSTArray_Remove_NavMesh(apThis, (unsigned int)auiArg1, 1);
 }
 }   // namespace ns_NavMeshArray_RemoveNavMeshByIndexInternal
 
 // @f4 0x14074bd60
-namespace ns_lambda_6350d609_operator_call {
+namespace ns_NavMeshArray_lambda_6350d609_operator_call {
 struct Arg1;
 
 struct Arg1
@@ -540,10 +540,10 @@ struct Arg1
 	unsigned __int64 u0;
 };
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_3;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Pathing;
 void BSPathing_AddExpiredNavmesh(unsigned __int64, unsigned __int64);
 
-unsigned int lambda_6350d609_operator_call(void*, Arg1* apArg1)
+unsigned int NavMeshArray_lambda_6350d609_operator_call(void*, Arg1* apArg1)
 {
 	unsigned __int64 v0 = apArg1->u0;
 	unsigned __int64 v1;
@@ -552,13 +552,13 @@ unsigned int lambda_6350d609_operator_call(void*, Arg1* apArg1)
 	{
 	v1 = v0 + 0x28;
 	}
-	BSPathing_AddExpiredNavmesh(BSTSingletonSDMBase_pinstanceS_3, v1);
+	BSPathing_AddExpiredNavmesh(BSTSingletonSDMBase_pinstanceS_Pathing, v1);
 	return 1;
 }
-}   // namespace ns_lambda_6350d609_operator_call
+}   // namespace ns_NavMeshArray_lambda_6350d609_operator_call
 
 // @f4 0x14074bd90
-namespace ns_lambda_6350d609_helper_func_cdecl {
+namespace ns_NavMeshArray_lambda_6350d609_helper_func_cdecl {
 struct Object;
 
 struct Object
@@ -566,10 +566,10 @@ struct Object
 	unsigned __int64 u0;
 };
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_3;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Pathing;
 void BSPathing_AddExpiredNavmesh(unsigned __int64, unsigned __int64);
 
-unsigned int lambda_6350d609_helper_func_cdecl(Object* apThis)
+unsigned int NavMeshArray_lambda_6350d609_helper_func_cdecl(Object* apThis)
 {
 	unsigned __int64 v0 = apThis->u0;
 	unsigned __int64 v1;
@@ -578,19 +578,19 @@ unsigned int lambda_6350d609_helper_func_cdecl(Object* apThis)
 	{
 	v1 = v0 + 0x28;
 	}
-	BSPathing_AddExpiredNavmesh(BSTSingletonSDMBase_pinstanceS_3, v1);
+	BSPathing_AddExpiredNavmesh(BSTSingletonSDMBase_pinstanceS_Pathing, v1);
 	return 1;
 }
-}   // namespace ns_lambda_6350d609_helper_func_cdecl
+}   // namespace ns_NavMeshArray_lambda_6350d609_helper_func_cdecl
 
 // @f4 0x14074bde0
-namespace ns_Find_NavMeshArray {
+namespace ns_Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_NavMeshArray(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -599,17 +599,17 @@ int32_t Find_NavMeshArray(BSTPointerArray* array, void* const* key, uint32_t sta
     }
     return index;
 }
-}   // namespace ns_Find_NavMeshArray
+}   // namespace ns_Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor
 
 // @f4 0x14074be30
-namespace ns_Find_NavMeshArray_2 {
+namespace ns_Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_BSTArray {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_NavMeshArray_2(PointerArray* array, void* const& item)
+int32_t Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_BSTArray(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -619,7 +619,7 @@ int32_t Find_NavMeshArray_2(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_NavMeshArray_2
+}   // namespace ns_Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_BSTArray
 
 // @f4 0x14074be80
 namespace ns_BSTArray_ForEach_lambda_6350d609 {
@@ -631,7 +631,7 @@ struct Item
 
 extern "C" void BSPathing_AddExpiredNavmesh(void* heap, void* object);
 
-extern void* BSTSingletonSDMBase_pinstanceS_3;
+extern void* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 struct ItemArray
 {
@@ -650,14 +650,14 @@ uint32_t ItemArray::BSTArray_ForEach_lambda_6350d609()
     {
         Item* item = *current;
         void* object = item ? &item->unknown028 : 0;
-        BSPathing_AddExpiredNavmesh(BSTSingletonSDMBase_pinstanceS_3, object);
+        BSPathing_AddExpiredNavmesh(BSTSingletonSDMBase_pinstanceS_Pathing, object);
     }
     return 1;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_6350d609
 
 // @f4 0x14074bf10
-namespace ns_NavMeshArray_GetNavMeshIndex_u_int {
+namespace ns_NavMeshArray_GetNavMeshIndex_uint {
 struct BSReadWriteLock
 {
     void LockForRead() throw();
@@ -706,23 +706,23 @@ uint32_t NavMeshArray::GetNavMeshIndex(uint32_t apNavMeshID)
     }
     return 0xffffffff;
 }
-}   // namespace ns_NavMeshArray_GetNavMeshIndex_u_int
+}   // namespace ns_NavMeshArray_GetNavMeshIndex_uint
 
 // @f4 0x14074c030
-namespace ns_BSTArray_MoveItems_NavMeshArray {
+namespace ns_BSTArray_MoveItems_NavMesh {
 // BSTArray<char*, BSTArrayHeapAllocator>
 struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_MoveItems_NavMeshArray(CharPtrArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_NavMesh(CharPtrArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
 {
     array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(char*));
 }
-}   // namespace ns_BSTArray_MoveItems_NavMeshArray
+}   // namespace ns_BSTArray_MoveItems_NavMesh
 
 // @f4 0x14074c060
-namespace ns_BSTArray_Remove_NavMeshArray {
+namespace ns_BSTArray_Remove_NavMesh {
 struct RefObj {
     virtual ~RefObj();
     uint8_t unk08[0x28];
@@ -736,7 +736,7 @@ struct Arr {
     BSTArrayBase base;
 };
 
-void BSTArray_Remove_NavMeshArray(Arr* arr, uint32_t index, uint32_t count) {
+void BSTArray_Remove_NavMesh(Arr* arr, uint32_t index, uint32_t count) {
     uint32_t size = arr->base.size;
     if (count == size) {
         RefObj** p = arr->data;
@@ -775,7 +775,7 @@ void BSTArray_Remove_NavMeshArray(Arr* arr, uint32_t index, uint32_t count) {
         arr->base.size -= count;
     }
 }
-}   // namespace ns_BSTArray_Remove_NavMeshArray
+}   // namespace ns_BSTArray_Remove_NavMesh
 
 // @f4 0x142a64ae0
 namespace ns_init_NavMeshArray_ArrayAccessLock {

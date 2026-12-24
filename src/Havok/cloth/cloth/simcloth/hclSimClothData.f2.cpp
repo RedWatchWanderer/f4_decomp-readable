@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141ec2230
-namespace ns_hclSimClothData_addPerInstanceCollidable_hclCollidable_hkBool_signed_char_float {
+namespace ns_hclSimClothData_addPerInstanceCollidable {
 class hclCollidable : public hkReferencedObject
 {
 public:
@@ -86,10 +86,10 @@ void hclSimClothData::addPerInstanceCollidable(hclCollidable const* templateColl
         }
     }
 }
-}   // namespace ns_hclSimClothData_addPerInstanceCollidable_hclCollidable_hkBool_signed_char_float
+}   // namespace ns_hclSimClothData_addPerInstanceCollidable
 
 // @f4 0x141ec2700
-namespace ns_hclSimClothData_enableLandscapeCollision_hclSimClothData_LandscapeCollisionData {
+namespace ns_hclSimClothData_enableLandscapeCollision {
 // src: PC_PDB_2019 0x141ec2700
 class hclSimClothData : public hkReferencedObject
 {
@@ -148,10 +148,10 @@ void hclSimClothData::enableLandscapeCollision(LandscapeCollisionData& collision
         }
     }
 }
-}   // namespace ns_hclSimClothData_enableLandscapeCollision_hclSimClothData_LandscapeCollisionData
+}   // namespace ns_hclSimClothData_enableLandscapeCollision
 
 // @f4 0x141ec2820
-namespace ns_hclSimClothData_enableLandscapeCollision_hclSimClothData {
+namespace ns_hclSimClothData_enableLandscapeCollision_hkArray {
 // src: PC_PDB_2019 0x141ec2820
 
 typedef struct : public hkReferencedObject
@@ -212,7 +212,7 @@ void hclSimClothData::enableLandscapeCollision(
         ++m_numLandscapeCollidableParticles;
     }
 }
-}   // namespace ns_hclSimClothData_enableLandscapeCollision_hclSimClothData
+}   // namespace ns_hclSimClothData_enableLandscapeCollision_hkArray
 
 // @f4 0x141ec2b70
 namespace ns_hclSimClothData_ParticleData_setMass {

@@ -292,7 +292,7 @@ bool BSScript::Internal::IFuncCallQuery::WriteQuery(
 }   // namespace ns_BSScript_Internal_IFuncCallQuery_WriteQuery
 
 // @f4 0x142794f50
-namespace ns_BSScrapArray_BSScript_Variable_ctor_u_int {
+namespace ns_BSScrapArray_BSScript_Variable_ctor_BSScriptInternalIFuncCallQuery {
 class ScrapHeap;
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -318,10 +318,10 @@ BSScript_VariableScrapArray* BSScript_VariableScrapArray::BSScrapArray(uint32_t 
     BSTArrayBase_InitialReserve(this, functor, count, 16  /* sizeof(BSScript::Variable) */);
     return this;
 }
-}   // namespace ns_BSScrapArray_BSScript_Variable_ctor_u_int
+}   // namespace ns_BSScrapArray_BSScript_Variable_ctor_BSScriptInternalIFuncCallQuery
 
 // @f4 0x142794fc0
-namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_ctor_u_int {
+namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_ctor_BSScriptInternalIFuncCallQuery {
 class ScrapHeap;
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -347,7 +347,7 @@ BSScript_VariableScrapBSTArray* BSScript_VariableScrapBSTArray::BSTArray(uint32_
     BSTArrayBase_InitialReserve(this, functor, count, 16  /* sizeof(BSScript::Variable) */);
     return this;
 }
-}   // namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_ctor_u_int
+}   // namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_ctor_BSScriptInternalIFuncCallQuery
 
 // @f4 0x142b493d0
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptInternalIFuncCallQuery {
@@ -367,7 +367,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptInternalIFuncCallQuery()
 
 // @f4 0x142b49400
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalIFuncCallQuery {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptInternalIFuncCallQuery[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -375,7 +375,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalIFuncCallQuery()
 
 void init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalIFuncCallQuery()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptInternalIFuncCallQuery, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptInternalIFuncCallQuery, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalIFuncCallQuery);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalIFuncCallQuery
@@ -414,7 +414,7 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptInternalIFuncCallQuery()
 
 // @f4 0x142b49490
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalIFuncCallQuery {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptInternalIFuncCallQuery[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -422,7 +422,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalIFun
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalIFuncCallQuery()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptInternalIFuncCallQuery, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptInternalIFuncCallQuery, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalIFuncCallQuery);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalIFuncCallQuery

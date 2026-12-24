@@ -110,7 +110,7 @@ public:
                      unsigned int count, const BGSEquipSlot* slot, bool queue,
                      bool force, bool playSounds, bool applyNow, bool preventUnequip) throw(); // Q14: The equip call introduces no exception frame.
 };
-extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_71;
+extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern PlayerCharacter* pPlayer_2;
 extern SettingT<GameSettingCollection> sEquipItemOnPlayer;
 extern char MemoryManager_Instance_cbuffer[];
@@ -218,7 +218,7 @@ bool Script::EquipItemFunction(const SCRIPT_PARAMETER* apParameters, const char*
             if (equip) {
                 {
                     BGSObjectInstance object(reinterpret_cast<TESForm*>(pItem), 0);
-                    BSTSingletonSDMBase_pinstanceS_71->EquipObject(actor, object, 0, count, 0,
+                    BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(actor, object, 0, count, 0,
                                               true, preventUnequip, true, false, preventUnequip);
                 }
                 if (actor == reinterpret_cast<Actor*>(pPlayer_2) && iHideMessageFlag == 0) {

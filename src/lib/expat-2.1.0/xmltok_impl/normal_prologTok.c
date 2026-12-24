@@ -152,16 +152,16 @@ enum {
 #define XML_TOK_COMMA 38
 #define XML_TOK_PREFIXED_NAME 41
 
-int normal_scanLit_2(int open, const ENCODING *enc,
+int normal_scanLit(int open, const ENCODING *enc,
                 const char *ptr, const char *end,
                 const char **nextTokPtr); /* normal_scanLit */
-int normal_scanDecl_2(const ENCODING *enc, const char *ptr,
+int normal_scanDecl(const ENCODING *enc, const char *ptr,
                  const char *end, const char **nextTokPtr); /* normal_scanDecl */
-int normal_scanPercent_2(const ENCODING *enc, const char *ptr, const char *end,
+int normal_scanPercent(const ENCODING *enc, const char *ptr, const char *end,
                     const char **nextTokPtr); /* normal_scanPercent */
-int normal_scanPoundName_2(const ENCODING *enc, const char *ptr, const char *end,
+int normal_scanPoundName(const ENCODING *enc, const char *ptr, const char *end,
                       const char **nextTokPtr); /* normal_scanPoundName */
-int normal_scanPi_2(const ENCODING *enc, const char *ptr,
+int normal_scanPi(const ENCODING *enc, const char *ptr,
                const char *end, const char **nextTokPtr); /* normal_scanPi */
 /* src: Expat 2.1.0 xmltok_impl.c */
 int normal_prologTok(const ENCODING *enc, const char *ptr, const char *end,
@@ -180,18 +180,18 @@ int normal_prologTok(const ENCODING *enc, const char *ptr, const char *end,
   }
   switch ((((struct normal_encoding *)(enc))->type[(unsigned char)*(ptr)])) {
   case BT_QUOT:
-    return normal_scanLit_2(BT_QUOT, enc, ptr + 1, end, nextTokPtr);
+    return normal_scanLit(BT_QUOT, enc, ptr + 1, end, nextTokPtr);
   case BT_APOS:
-    return normal_scanLit_2(BT_APOS, enc, ptr + 1, end, nextTokPtr);
+    return normal_scanLit(BT_APOS, enc, ptr + 1, end, nextTokPtr);
   case BT_LT: {
     ptr += 1;
     if (ptr == end)
       return XML_TOK_PARTIAL;
     switch ((((struct normal_encoding *)(enc))->type[(unsigned char)*(ptr)])) {
     case BT_EXCL:
-      return normal_scanDecl_2(enc, ptr + 1, end, nextTokPtr);
+      return normal_scanDecl(enc, ptr + 1, end, nextTokPtr);
     case BT_QUEST:
-      return normal_scanPi_2(enc, ptr + 1, end, nextTokPtr);
+      return normal_scanPi(enc, ptr + 1, end, nextTokPtr);
     case BT_NMSTRT:
     case BT_HEX:
     case BT_NONASCII:
@@ -234,7 +234,7 @@ int normal_prologTok(const ENCODING *enc, const char *ptr, const char *end,
     *nextTokPtr = ptr;
     return XML_TOK_PROLOG_S;
   case BT_PERCNT:
-    return normal_scanPercent_2(enc, ptr + 1, end, nextTokPtr);
+    return normal_scanPercent(enc, ptr + 1, end, nextTokPtr);
   case BT_COMMA:
     *nextTokPtr = ptr + 1;
     return XML_TOK_COMMA;
@@ -291,7 +291,7 @@ int normal_prologTok(const ENCODING *enc, const char *ptr, const char *end,
     *nextTokPtr = ptr + 1;
     return XML_TOK_DECL_CLOSE;
   case BT_NUM:
-    return normal_scanPoundName_2(enc, ptr + 1, end, nextTokPtr);
+    return normal_scanPoundName(enc, ptr + 1, end, nextTokPtr);
   case BT_LEAD2:
     if (end - ptr < 2)
       return XML_TOK_PARTIAL_CHAR;

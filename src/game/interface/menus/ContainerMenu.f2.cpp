@@ -6,7 +6,7 @@
 #include <float.h>
 
 // @f4 0x141266fb0
-namespace ns_lambda_22f1914c_operator_call {
+namespace ns_ContainerMenu_lambda_22f1914c_operator_call {
 // BSTArrayBase::BSTArrayBase  // src: PC_PDB_2019 0x141b10d00 (called by placeholder: BSTArray.h does not declare it)
 void BSTArrayBase_ctor(BSTArrayBase* array);
 // BSTArrayBase::~BSTArrayBase  // src: PC_PDB_2019 0x141b10fc0 (called by placeholder: BSTArray.h does not declare it)
@@ -184,7 +184,7 @@ public:
     const BGSInventoryItem* RequestInventoryItem(const unsigned int& handle) const;
 };
 // The inventory interface singleton.  src: PC_PDB_2019 (BGSInventoryInterface* pinstanceS)
-extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;
+extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
 // The weight of a form.  src: PC_PDB_2019 (class name)
 class TESWeightForm {
@@ -226,17 +226,17 @@ protected:
 struct _lambda_22f1914c3f3dfb16fe491be57ef60eec_ {
     ContainerMenu* menu;
     // _lambda_22f1914c3f3dfb16fe491be57ef60eec_::operator()  // src: PC_PDB_2019 0x141266fb0
-    BSContainer::ForEachResult lambda_22f1914c_operator_call(const InventoryUserUIInterfaceEntry& entry) const;
+    BSContainer::ForEachResult ContainerMenu_lambda_22f1914c_operator_call(const InventoryUserUIInterfaceEntry& entry) const;
 };
 
 // Takes the whole entry, unless it is an explosive the player planted or its value per weight is below the packrat
 // ratio; stops taking when a transfer fails or the player cannot carry more.
 // src: PC_PDB_2019 0x141266fb0
-BSContainer::ForEachResult _lambda_22f1914c3f3dfb16fe491be57ef60eec_::lambda_22f1914c_operator_call(
+BSContainer::ForEachResult _lambda_22f1914c3f3dfb16fe491be57ef60eec_::ContainerMenu_lambda_22f1914c_operator_call(
     const InventoryUserUIInterfaceEntry& entry) const
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(entry.hInvHandle.id);
+    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry.hInvHandle.id);
     if (item && !menu->IsPlantedExplosiveWeapon(*item, entry.GetFirstStack())) {
         float weight = GetStackWeight(*item, entry.GetFirstStack());
         weight = weight > 0.0f ? weight : 0.0f;
@@ -250,4 +250,4 @@ BSContainer::ForEachResult _lambda_22f1914c3f3dfb16fe491be57ef60eec_::lambda_22f
     }
     return result;
 }
-}   // namespace ns_lambda_22f1914c_operator_call
+}   // namespace ns_ContainerMenu_lambda_22f1914c_operator_call

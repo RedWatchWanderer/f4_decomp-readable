@@ -1,4 +1,6 @@
 // Functions of game/ai/Actor_Magic in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSPointerHandle.h"
@@ -9,6 +11,12 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "IKeywordFormBase.h"
+#include "NiPoint3.h"
+#include <new>
 
 // @f4 0x140e10e50
 #pragma push_macro("ENGINE_LOCKS_H")
@@ -222,17 +230,17 @@ extern void GetEnchantmentFromInventoryItem();
 extern void Actor_GetCurrentWeapon(ObjE10f10* self, RefStr* out, HandleE10f10 a);
 extern void* TESObjectREFR_GetEquipSlot(ObjE10f10* self, HandleE10f10 a);
 extern uint32_t BGSEquipType_GetEquipSlotIndex(RefStr* s, void* p);
-extern void BGSObjectInstance_ctor_BGSObjectInstance(RefStr* dst, RefStr* src);
+extern void BGSObjectInstance_ctor(RefStr* dst, RefStr* src);
 extern void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe(void* sub58, ArgsE10f10** ppArgs);
 
 // src: PC_PDB_2019 0x140e10f10
-void* fn_140e10f10(ObjE10f10* self, HandleE10f10 a) {
+void* LocalFn(ObjE10f10* self, HandleE10f10 a) {
     RefStr s1;
     Actor_GetCurrentWeapon(self, &s1, a);
     void* p = TESObjectREFR_GetEquipSlot(self, a);
     uint32_t id = BGSEquipType_GetEquipSlotIndex(&s1, p);
     ArgsE10f10 args;
-    BGSObjectInstance_ctor_BGSObjectInstance(&args.s, &s1);
+    BGSObjectInstance_ctor(&args.s, &s1);
     InnerF8* inner = self->innerF8;
     args.id = id;
     args.res = 0;
@@ -311,17 +319,17 @@ extern void GetPoisonFromInventoryItem();
 extern void Actor_GetCurrentWeapon(ObjE11000* self, RefStr* out, HandleE11000 a);
 extern void* TESObjectREFR_GetEquipSlot(ObjE11000* self, HandleE11000 a);
 extern uint32_t BGSEquipType_GetEquipSlotIndex(RefStr* s, void* p);
-extern void BGSObjectInstance_ctor_BGSObjectInstance(RefStr* dst, RefStr* src);
+extern void BGSObjectInstance_ctor(RefStr* dst, RefStr* src);
 extern void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe(void* sub58, ArgsE11000** ppArgs);
 
 // src: PC_PDB_2019 0x140e11000
-void* fn_140e11000(ObjE11000* self, HandleE11000 a) {
+void* LocalFn(ObjE11000* self, HandleE11000 a) {
     RefStr s1;
     Actor_GetCurrentWeapon(self, &s1, a);
     void* p = TESObjectREFR_GetEquipSlot(self, a);
     uint32_t id = BGSEquipType_GetEquipSlotIndex(&s1, p);
     ArgsE11000 args;
-    BGSObjectInstance_ctor_BGSObjectInstance(&args.s, &s1);
+    BGSObjectInstance_ctor(&args.s, &s1);
     InnerF8* inner = self->innerF8;
     args.id = id;
     args.res = 0;
@@ -336,15 +344,15 @@ void* fn_140e11000(ObjE11000* self, HandleE11000 a) {
 }   // namespace ns_Actor_GetCurrentWeaponPoison
 
 // @f4 0x140e11630
-namespace ns_Actor_GetMagicCaster_MagicSystem_CastingSource {
-extern __declspec(thread) unsigned int etMemContextS_2;   // the thread's current work context
+namespace ns_Actor_GetMagicCaster_MagicSystem {
+extern __declspec(thread) unsigned int etMemContextS;   // the thread's current work context
 
 // Sets the thread's work context for the scope and puts the previous one back after.
 class ScopedThreadContext
 {
 public:
-    explicit ScopedThreadContext(unsigned int auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedThreadContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedThreadContext(unsigned int auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedThreadContext() { etMemContextS = uiPrevious; }
 
     unsigned int uiPrevious;
 };
@@ -412,7 +420,7 @@ MagicCaster* Actor::GetMagicCaster(MagicSystem::CastingSource aeSource)
         pCaster = pMagicCastersA[0];
     return pCaster;
 }
-}   // namespace ns_Actor_GetMagicCaster_MagicSystem_CastingSource
+}   // namespace ns_Actor_GetMagicCaster_MagicSystem
 
 // @f4 0x140e11750
 namespace ns_Actor_ClearMagicCasters {
@@ -420,13 +428,13 @@ namespace ns_Actor_ClearMagicCasters {
 // src: public symbol Actor::ClearMagicCasters, PC_PDB_2019 0x140e11750
 
 // The memory context of the current thread; scopes set it while they run.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for the lifetime of the scope.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -437,7 +445,7 @@ public:
     virtual ~MagicCaster();
 };
 
-class Actor_140e11750 {
+class LocalActor {
 public:
     void Actor_ClearMagicCasters();
 
@@ -446,7 +454,7 @@ public:
 };
 
 // Actor::ClearMagicCasters
-void Actor_140e11750::Actor_ClearMagicCasters() {
+void LocalActor::Actor_ClearMagicCasters() {
     ScopedMemoryContext memoryContext(0x5c);
     for (int i = 0; i < 4; ++i) {
         if (pMagicCasters[i]) {
@@ -461,8 +469,8 @@ void Actor_140e11750::Actor_ClearMagicCasters() {
 namespace ns_Actor_RemoveCastPower {
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -507,14 +515,14 @@ void Actor::RemoveCastPower(SpellItem* apPower)
 }   // namespace ns_Actor_RemoveCastPower
 
 // @f4 0x140e11ac0
-namespace ns_Actor_AddCastPower_SpellItem_float {
+namespace ns_Actor_AddCastPower_float {
 // src: PC_PDB_2019 0x140e11ac0
 
 // Scoped override of the thread's allocation context while the power is added.
 struct ContextGuard {
     uint32_t old;
-    ContextGuard() : old(etMemContextS_2) { etMemContextS_2 = 0x5c; }
-    ~ContextGuard() { etMemContextS_2 = old; }
+    ContextGuard() : old(etMemContextS) { etMemContextS = 0x5c; }
+    ~ContextGuard() { etMemContextS = old; }
 };
 
 class SpellItem;
@@ -584,7 +592,7 @@ void Actor::AddCastPower(SpellItem* apPower, float afTimeRemaining)
         }
     }
 }
-}   // namespace ns_Actor_AddCastPower_SpellItem_float
+}   // namespace ns_Actor_AddCastPower_float
 
 // @f4 0x140e12c50
 namespace ns_Actor_DispelPermanentMagic {
@@ -609,7 +617,7 @@ class TESActorBase;
 extern class TESActorBase *Actor_GetActorBase(Actor const *self);
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *self);
-extern bool BGSInventoryItem_IsEquipped_u_int(BGSInventoryItem const *self,
+extern bool BGSInventoryItem_IsEquipped_uint(BGSInventoryItem const *self,
                           unsigned int auiStackID);
 extern class TBO_InstanceData *ExtraDataList_GetInstanceData(ExtraDataList const *self);
 extern class EnchantmentItem *ExtraDataList_GetEnchantment(ExtraDataList const *self);
@@ -926,7 +934,7 @@ void Actor::DispelPermanentMagic(bool abActorBase, bool abRace, bool abEvery,
     if (BGSInventoryList *inventory = inventoryList) {
       BSReadLockGuard guard(inventory->lock);
       for (BGSInventoryItem &item : inventory->data) {
-        if (!BGSInventoryItem_IsEquipped_u_int(&item, 0))
+        if (!BGSInventoryItem_IsEquipped_uint(&item, 0))
           continue;
         bool permanent = false;
         const TBO_InstanceData *original =
@@ -987,7 +995,7 @@ class TESActorBase;
 extern class TESActorBase *Actor_GetActorBase(Actor const *self);
 extern void MagicItem_Preload(MagicItem *self);
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *self);
-extern bool BGSInventoryItem_IsEquipped_u_int(BGSInventoryItem const *self,
+extern bool BGSInventoryItem_IsEquipped_uint(BGSInventoryItem const *self,
                           unsigned int auiStackID);
 extern class TBO_InstanceData *ExtraDataList_GetInstanceData(ExtraDataList const *self);
 extern class EnchantmentItem *ExtraDataList_GetEnchantment(ExtraDataList const *self);
@@ -1236,7 +1244,7 @@ void Actor::PreloadPermanentMagic() {
   if (BGSInventoryList *inventory = inventoryList) {
     BSReadLockGuard guard(inventory->lock);
     for (BGSInventoryItem &item : inventory->data) {
-      if (!BGSInventoryItem_IsEquipped_u_int(&item, 0))
+      if (!BGSInventoryItem_IsEquipped_uint(&item, 0))
         continue;
       const TBO_InstanceData *original =
           ExtraDataList_GetInstanceData(item.stackData->GetExtraData());
@@ -1489,7 +1497,7 @@ public:
 
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >& arHandle, Actor*& arOut);
 int Actor_GetProcessLevel(Actor* apActor);
-TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess* apProcess);
+TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* apProcess);
 
 static inline NiPointer<Actor> GetActorSmartPointer(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >& arHandle)
 {
@@ -1841,9 +1849,9 @@ void Actor::UpdateCommandedActor(Actor* apCommander, ActiveEffect* apActiveEffec
         {
             TESPackage* pCommanderPkg = 0;
             if (apCommander && apCommander != TESObjectREFR_pPlayerRefr && apCommander->pCurrentProcess)
-                pCommanderPkg = AIProcess_GetPackageThatIsRunning_AIProcess_2(apCommander->pCurrentProcess);
+                pCommanderPkg = AIProcess_GetPackageThatIsRunning_2(apCommander->pCurrentProcess);
 
-            TESPackage* pMyPkg = AIProcess_GetPackageThatIsRunning_AIProcess_2(pCurrentProcess);
+            TESPackage* pMyPkg = AIProcess_GetPackageThatIsRunning_2(pCurrentProcess);
             if ((!pCommanderPkg || apCommander->IsDead()) && (!pMyPkg || !IsFollowing(apCommander)))
                 InitiateSummonCreatureDefendPackage(apCommander);
         }
@@ -2147,7 +2155,7 @@ class ProcessLists
 public:
     void StopCombatandAlarmonActor(Actor* apActor, bool abNotAlarm);
 };
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 void Actor::TransferCommandedActor(Actor* apNewCommander)
 {
@@ -2159,7 +2167,7 @@ void Actor::TransferCommandedActor(Actor* apNewCommander)
         if (spoldCommander && spoldCommander != apNewCommander)
         {
             StopCombatAlarmAndMusic();
-            BSTSingletonSDMBase_pinstanceS_15->StopCombatandAlarmonActor(this, false);
+            BSTSingletonSDMBase_pinstanceS_ProcessLists->StopCombatandAlarmonActor(this, false);
             ActiveEffect* pEffect = CheckSummonedActor(false);
             if (pEffect)
                 spoldCommander->TransferEffect(pEffect, apNewCommander);
@@ -2168,6 +2176,318 @@ void Actor::TransferCommandedActor(Actor* apNewCommander)
     }
 }
 }   // namespace ns_Actor_TransferCommandedActor
+
+// @f4 0x140e16230
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_DrinkPotionSuccessCallback {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x140e16230 (function name, parameters and locals)
+// src: PDB 1.10.155 (class, struct, member, method and layout of the stand-in types; untouched ranges are gaps named by their offset)
+
+class Actor;
+class ActorCause;
+class ActorValueInfo;
+class BGSAnimationSequencer;
+class BGSDialogueBranch;
+class BGSInventoryItem;
+class BGSInventoryList;
+class BGSLocation;
+class BGSOutfit;
+class BGSScene;
+class BSFaceGenNiNode;
+class ExtraDataList;
+class MagicTarget;
+class NiAVObject;
+class TESActorBase;
+class TESContainer;
+class TESPackage;
+class TESTopicInfo;
+struct BSActiveGraphIfInactiveEvent;
+struct BSAnimationGraphEvent;
+struct DialogueResponse;
+struct TrapData;
+struct TrapEntry;
+struct TargetEntry;
+enum BIPED_OBJECT {};
+enum BGSEquipIndex {};
+enum EQUIP_TYPE {};
+enum IO_TASK_PRIORITY {};
+enum ITEM_REMOVE_REASON
+{
+    IRR_NONE = 0
+};
+
+namespace BGSInventoryListEvent
+{
+    struct Event;
+}
+
+// src: PDB 1.10.155 (members, the constructor and the destructor)
+class BSTSmallArrayHeapAllocatorCore
+{
+public:
+    void Initialize()
+    {
+        uiAllocSize = 0;
+        uiUsingInternalBuffer = 1;
+    }
+
+    unsigned int QAllocSize() const { return uiAllocSize; }
+
+    void* QBuffer() { return uiUsingInternalBuffer ? Buffer.InternalA : Buffer.pExternal; }
+
+    void Deallocate();
+
+    unsigned int uiAllocSize : 31;
+    unsigned int uiUsingInternalBuffer : 1;
+    union
+    {
+        unsigned char InternalA[8];
+        void* pExternal;
+    } Buffer;
+};
+
+// src: PDB 1.10.155 (the buffer union, the constructor, QAllocSize, QBuffer and Deallocate)
+template <unsigned int BufferBytes>
+class BSTSmallArrayHeapAllocator
+{
+public:
+    BSTSmallArrayHeapAllocator() { ExtendedBuffer.Core.Initialize(); }
+
+    unsigned int QAllocSize() const { return ExtendedBuffer.Core.QAllocSize(); }
+    void* QBuffer() { return ExtendedBuffer.Core.QBuffer(); }
+    void Deallocate() { ExtendedBuffer.Core.Deallocate(); }
+
+    union
+    {
+        BSTSmallArrayHeapAllocatorCore Core;
+        uint8_t unknown000[BufferBytes + 0x8];
+    } ExtendedBuffer;
+};
+
+// src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: the constructor, the destructor, operator[],
+// AddUninitialized, Add and Clear with its parameter)
+template <class T, class TAllocator>
+class BSTArray : protected TAllocator, public BSTArrayBase
+{
+public:
+    BSTArray() {}
+    ~BSTArray() { Clear(true); }
+
+    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
+
+    unsigned int AddUninitialized()
+    {
+        return BSTArrayBase::AddUninitialized(BSTArrayAllocatorFunctor<TAllocator>(this), this->QAllocSize(), sizeof(T));
+    }
+
+    unsigned int Add(const T& arItem)
+    {
+        const unsigned int uiIndex = AddUninitialized();
+        if (uiIndex != 0xffffffff) new (&(*this)[uiIndex]) T(arItem);
+        return uiIndex;
+    }
+
+    void Clear(bool abFreeMemory)
+    {
+        T* pElement = static_cast<T*>(this->QBuffer());
+        if (pElement)
+        {
+            const unsigned int uiCount = size;
+            for (unsigned int uiElement = 0; uiElement < uiCount; ++uiElement)
+            {
+                pElement->~T();
+                ++pElement;
+            }
+            if (abFreeMemory) this->Deallocate();
+            size = 0;
+        }
+    }
+};
+
+// src: PDB 1.10.155 (the base, the default constructor)
+template <class T, unsigned int ItemCount>
+class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * ItemCount> >
+{
+public:
+    BSTSmallArray() {}
+};
+
+// src: PDB 1.10.155 (base, size)
+class TESBoundObject : public TESForm
+{
+public:
+    // TESForm::IsCreated (src: PDB 1.10.155): the shared map names the game's copy at this address.
+    bool TESForm_IsCreated() const;
+
+    uint8_t unknown020[0x48];
+};
+
+// src: PDB 1.10.155 (base; the size, 0x68)
+class TESFullName : public BaseFormComponent
+{
+public:
+    uint8_t unknown008[0x8];
+};
+
+// src: PDB 1.10.155 (class, the virtual destructor and the first virtual functions in the PDB's order)
+class ActorValueOwner
+{
+public:
+    virtual ~ActorValueOwner();
+    virtual float GetActorValue(const class ActorValueInfo&) const;
+    virtual float GetPermanentActorValue(const class ActorValueInfo&) const;
+    virtual float GetBaseActorValue(const class ActorValueInfo&) const;
+};
+
+// src: PDB 1.10.155 (class, the first bases, the new virtual functions up to RemoveItem in the PDB's order, the nested
+// struct RemoveItemData declared, the size, 0x110)
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,
+    public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>,
+    public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner
+{
+public:
+    // src: PDB 1.10.155 (members, the constructor with its parameters)
+    struct RemoveItemData
+    {
+        RemoveItemData(TESBoundObject* apObject, int aiNumber, ITEM_REMOVE_REASON aeReason, unsigned int auiStackID,
+                       TESObjectREFR* apOtherCont, const NiPoint3* apDropLoc, const NiPoint3* apRotate)
+            : pObject(apObject), iNumber(aiNumber), eReason(aeReason), pOtherContainer(apOtherCont), pDropLoc(apDropLoc),
+              pRotate(apRotate)
+        {
+            if (auiStackID != 0xffffffff) StackDataA.Add(auiStackID);
+        }
+
+        BSTSmallArray<unsigned int, 4> StackDataA;  // 00
+        TESBoundObject* pObject;                     // 20
+        int iNumber;                                 // 28
+        ITEM_REMOVE_REASON eReason;                  // 2c
+        TESObjectREFR* pOtherContainer;              // 30
+        const NiPoint3* pDropLoc;                    // 38
+        const NiPoint3* pRotate;                     // 40
+    };
+
+    virtual float GetBaseActorValue(const class ActorValueInfo&) const;
+
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
+    virtual bool GetEditorLocation(NiPoint3&, NiPoint3&, TESForm*&, TESForm*);
+    virtual BGSLocation* GetEditorLocation() const;
+    virtual bool IsTalking() const;
+    virtual void ForceEditorLocation(BGSLocation*);
+    virtual void Update3DPosition(bool);
+    virtual void UpdateSoundCallBack(bool);
+    virtual bool SetDialoguewithPlayer(bool, bool, TESTopicInfo*);
+    virtual void AddDynamicIdleCRC(unsigned int);
+    virtual void GetPreviousDynamicIdleCRCS(unsigned int*, unsigned int) const;
+    virtual bool GetFullLODRef() const;
+    virtual void SetFullLODRef(bool);
+    virtual class BGSAnimationSequencer* GetSequencer() const;
+    virtual bool QCanUpdateSync() const;
+    virtual bool GetAllowPromoteToPersistent() const;
+    virtual bool DoesFloat() const;
+    virtual TESPackage* CheckForCurrentAliasPackage();
+    virtual class BGSScene* GetCurrentScene() const;
+    virtual void SetCurrentScene(BGSScene*);
+    virtual bool UpdateInDialogue(DialogueResponse*, bool);
+    virtual BGSDialogueBranch* GetExclusiveBranch() const;
+    virtual void SetExclusiveBranch(BGSDialogueBranch*);
+    virtual void StopCurrentDialogue(bool);
+    virtual void FadeCurrentDialogue();
+    virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue();
+    virtual void SetActorCause(class ActorCause*);
+    virtual class ActorCause* GetActorCause() const;
+    virtual float GetActorWidthOrRefDiameter() const;
+    virtual float GetActorHeightOrRefBound() const;
+    virtual NiPoint3 GetStartingAngle();
+    virtual NiPoint3 GetStartingLocation();
+    virtual void SetStartingPosition(const NiPoint3&);
+    virtual void UpdateRefLight(float);
+    virtual BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RemoveItem(RemoveItemData&);
+
+protected:
+    virtual ~TESObjectREFR();
+
+public:
+    uint8_t unknown060[0x98];
+    BGSInventoryList* pInventoryList;  // f8
+    uint8_t unknown100[0x10];
+};
+
+// src: PDB 1.10.155 (base; the size, 0xd0)
+class MagicItem : public TESBoundObject
+{
+public:
+    uint8_t unknown068[0x68];
+};
+
+// src: PDB 1.10.155 (base)
+class AlchemyItem : public MagicItem
+{
+};
+
+// src: PDB 1.10.155 (class; the size, 0x490)
+class Actor : public TESObjectREFR
+{
+public:
+    uint8_t unknown110[0x380];
+};
+
+// src: PC_PDB_2019 0x140ec2130, 0x140ec2180; src: PDB 1.10.155 (class, the first base, the nested struct
+// ScopedInventoryChangeMessageContext with its members, the constructor and the destructor)
+class PlayerCharacter : public Actor
+{
+public:
+    struct ScopedInventoryChangeMessageContext
+    {
+        ScopedInventoryChangeMessageContext(bool aSuppressMessages, bool aSuppressAudio);
+        ~ScopedInventoryChangeMessageContext();
+
+        const bool SuppressMessages;
+        const bool SuppressAudio;
+    };
+};
+
+// src: PDB 1.10.155 (class; the member DecrementRef with its parameter)
+class BGSCreatedObjectManager
+{
+public:
+    void DecrementRef(AlchemyItem* apItem);
+};
+
+// a .data global with no name in the shared map
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
+
+// a .data global with no name in the shared map
+extern BGSCreatedObjectManager* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
+
+namespace
+{
+
+// src: PC_PDB_2019 0x140e16230
+void DrinkPotionSuccessCallback(MagicItem& arSpell, TESObjectREFR* apTarget, unsigned int aPayload)
+{
+    MagicItem* pSpell = &arSpell;
+    if (!apTarget) return;
+    TESObjectREFR* pTarget = apTarget->cFormType == 0x41 ? apTarget : 0;
+    if (pTarget)
+    {
+        PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(pTarget == TESObjectREFR_pPlayerRefr, false);
+        TESObjectREFR::RemoveItemData data(static_cast<TESBoundObject*>(pSpell), 1, IRR_NONE, aPayload, 0, 0, 0);
+        pTarget->RemoveItem(data);
+    }
+    if (pTarget && pSpell->TESForm_IsCreated())
+        BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager->DecrementRef(static_cast<AlchemyItem*>(pSpell));
+}
+
+}  // namespace
+}   // namespace ns_DrinkPotionSuccessCallback
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140e187c0
 namespace ns_AIProcess_ForEachEquippedItem_lambda_f9a0de36 {
@@ -2501,6 +2821,239 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem(unsigned char aeFormTy
 
 template BSContainer::ForEachResult AIProcess::ForEachEquippedItem(unsigned char, const EquippedItemVisitor&) const;
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_f9a0de36
+
+// @f4 0x140e18950
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_TESObjectREFR_ForEachEquippedItem_PreloadWornItemEnchantsVisitor {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+// The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
+// The lambda is the one PreloadWornItemEnchantsVisitor's call operator (inlined here) passes to
+// TESEnchantableForm::ForEachEnchantingOnForm for each worn item.
+// src: PDB 1.10.155 (function name; class, member, method, parameter and enumerator names, layouts)
+
+// Private stand-ins until include/ has the types.
+
+// src: PDB 1.10.155 (enumerators)
+namespace BSContainer
+{
+enum ForEachResult
+{
+    Stop = 0,
+    Continue = 1,
+    SkipChildren = 2
+};
+}
+
+// The heap allocator's const buffer accessor, which BSTArray.h declares, with the body of the game's own copy
+// (0x1400248f0); the game's code inlines it.// src: PDB 1.10.155 (member, the constructors, the destructor, dereference, increment and the comparison with their
+// parameters); the copy constructor member-wise and the destructor empty
+template <class T>
+class BSTArrayConstIterator
+{
+public:
+    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
+    BSTArrayConstIterator(const BSTArrayConstIterator& aIt) : pCurrent(aIt.pCurrent) {}
+    ~BSTArrayConstIterator() {}
+
+    const T& operator*() const { return *pCurrent; }
+    BSTArrayConstIterator& operator++()
+    {
+        ++pCurrent;
+        return *this;
+    }
+    bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
+
+protected:
+    const T* pCurrent;
+};
+
+// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QEmpty, the const begin and end and the member
+// template ForEach with its parameter); the inline members with their bodies as the template defines them; an empty
+// array gives null iterators, as the game's code shows
+template <class T, class BlockAllocator>
+class BSTArray : protected BlockAllocator, public BSTArrayBase
+{
+public:
+    // BSTArrayBase's QEmpty in the PDB, which the shared header does not declare
+    bool QEmpty() const { return size == 0; }
+
+    BSTArrayConstIterator<T> begin() const
+    {
+        return BSTArrayConstIterator<T>(QEmpty() ? 0 : static_cast<const T*>(this->QBuffer()));
+    }
+    BSTArrayConstIterator<T> end() const
+    {
+        return BSTArrayConstIterator<T>(QEmpty() ? 0 : static_cast<const T*>(this->QBuffer()) + size);
+    }
+
+    // Each item is passed to the functor until it answers anything but Continue, which is then returned.
+    template <class ItemFunctor>
+    BSContainer::ForEachResult ForEach(const ItemFunctor& functor) const
+    {
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        for (BSTArrayConstIterator<T> it = begin(), itEnd = end(); it != itEnd; ++it)
+        {
+            result = functor(*it);
+            if (result != BSContainer::Continue)
+                break;
+        }
+        return result;
+    }
+};
+
+// src: PDB 1.10.155 (member, GetPtr, operator->)
+template <class T>
+class BSTSmartPointer
+{
+public:
+    T* GetPtr() const { return pPtr; }
+    T* operator->() const { return pPtr; }
+
+    T* pPtr;
+};
+
+// src: PDB 1.10.155 (the virtual destructor, the base); private stand-ins until include/ has them
+class TESForm
+{
+public:
+    virtual ~TESForm();
+};
+
+class TESBoundObject : public TESForm
+{
+};
+
+class TBO_InstanceData;
+
+// src: PDB 1.10.155 (GetInstanceData); a private stand-in until include/ has it
+class ExtraDataList
+{
+public:
+    TBO_InstanceData* GetInstanceData() const;
+};
+
+// src: PDB 1.10.155 (members, the nested stack with its extra data, IsEquipped with its parameter); a private stand-in
+// until include/ has it
+class BGSInventoryItem
+{
+public:
+    class Stack
+    {
+    public:
+        uint8_t unknown000[0x18];
+        BSTSmartPointer<ExtraDataList> spExtra;  // 18
+    };
+
+    bool IsEquipped(unsigned int auiStackID) const;
+
+    TESBoundObject* pObject;
+    BSTSmartPointer<Stack> spStackData;  // 08
+};
+
+// src: PDB 1.10.155 (LockForRead, UnlockRead; the size); a private stand-in until include/ has it
+class BSReadWriteLock
+{
+public:
+    void LockForRead();
+    void UnlockRead();
+
+    uint8_t unknown000[0x8];
+};
+
+// src: PDB 1.10.155 (Lock and Unlock): the read-lock policy of the shared BSAutoLock; the parameter name is ours
+template <class T>
+struct BSAutoLockReadLockPolicy
+{
+    static void Lock(T& arLock) { arLock.LockForRead(); }
+    static void Unlock(T& arLock) { arLock.UnlockRead(); }
+};
+
+// src: PDB 1.10.155 (members, the member template ForEach (its overload for a const functor) with its parameter); a
+// private stand-in until include/ has it
+class BGSInventoryList
+{
+public:
+    // Every item is passed to the functor under the list's lock (read).
+    template <class ItemFunctor>
+    void ForEach(const ItemFunctor& arFunctor) const
+    {
+        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> locker(RWLock);
+        DataA.ForEach(arFunctor);
+    }
+
+    uint8_t unknown000[0x58];
+    BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> DataA;  // 58
+    uint8_t unknown070[0x8];
+    mutable BSReadWriteLock RWLock;  // 78
+};
+
+// src: PDB 1.10.155 (pInventoryList, the member template ForEachEquippedItem with its parameter); a private stand-in
+// until include/ has it
+class TESObjectREFR
+{
+public:
+    template <class ItemFunctor>
+    void ForEachEquippedItem(ItemFunctor& arFunctor) const;
+
+    uint8_t unknown000[0xF8];
+    BGSInventoryList* pInventoryList;  // F8
+    uint8_t unknown100[0x10];
+};
+
+class EnchantmentItem;
+
+namespace
+{
+// src: PDB 1.10.155 (the closure (no captures), its call operator with its parameter type; the closure's name and the
+// parameter name are ours): PreloadWornItemEnchantsVisitor's lambda over the item's enchantments, passed to
+// ForEachEnchantingOnForm, which calls it. With no captures, building the closure stores nothing, as the game's code
+// shows; the empty constructor says so.
+struct EnchantmentPreloader
+{
+    EnchantmentPreloader() {}
+
+    BSContainer::ForEachResult operator()(EnchantmentItem* apEnchantment) const;
+};
+}
+
+// TESEnchantableForm::ForEachEnchantingOnForm<EnchantmentPreloader> (src: PDB 1.10.155, the parameter names): an
+// instance over the lambda above, which the shared map does not name, called through its placeholder
+void TESEnchantableForm_ForEachEnchantingOnForm_lambda_656e4340(TESForm* apForm, const ExtraDataList* apExtra, const TBO_InstanceData* apData,
+                   const EnchantmentPreloader& arFunc);
+
+namespace
+{
+// src: PDB 1.10.155 (the visitor (no members), its call operator with its parameter type; the parameter name is ours):
+// for each worn item, its enchantments are handed to the preloading lambda
+class PreloadWornItemEnchantsVisitor
+{
+public:
+    BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem)
+    {
+        // the item's instance data first: the game's code reads the stack's extra data again after this call
+        const TBO_InstanceData* pdata = arItem.spStackData->spExtra->GetInstanceData();
+        TESEnchantableForm_ForEachEnchantingOnForm_lambda_656e4340(arItem.pObject, arItem.spStackData->spExtra.GetPtr(), pdata, EnchantmentPreloader());
+        return BSContainer::Continue;
+    }
+};
+}
+
+// The instance is written as its explicit specialization; the body is the template's: every item of the inventory
+// that is equipped is passed to the functor.
+template <>
+void TESObjectREFR::ForEachEquippedItem<PreloadWornItemEnchantsVisitor>(PreloadWornItemEnchantsVisitor& arFunctor) const
+{
+    if (pInventoryList)
+    {
+        pInventoryList->ForEach([&arFunctor](const BGSInventoryItem& arItem) -> BSContainer::ForEachResult {
+            if (arItem.IsEquipped(0))
+                arFunctor(arItem);
+            return BSContainer::Continue;
+        });
+    }
+}
+}   // namespace ns_TESObjectREFR_ForEachEquippedItem_PreloadWornItemEnchantsVisitor
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
 // @f4 0x140e18a00
 namespace ns_TESObjectREFR_ForEachEquippedItem_UnloadWornItemEnchantsVisitor {

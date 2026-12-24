@@ -14,7 +14,7 @@ void std_basic_string_erase(std::wstring* self, size_t off, size_t count);
 void std_basic_string_Copy(std::wstring* self, size_t want, size_t oldSize);
 }
 
-std::wstring* AssignWideString_141b388b0(std::wstring& self,
+std::wstring* AssignWideString(std::wstring& self,
                                          const std::wstring& right,
                                          size_t offset, size_t count)
 {

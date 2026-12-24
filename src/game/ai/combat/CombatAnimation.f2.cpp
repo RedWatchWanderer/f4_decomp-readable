@@ -329,7 +329,7 @@ float GetAngleDelta(float afFrom, float afTo);
 extern const float DEG_1_CombatAnimation;
 extern const float DEG_360_CombatAnimation;
 extern float fCombatAnimationDirectionTweenSpeed_uValue_str;
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 extern const char IMovementSetTweener_TypeString;
 
 // src: PC_PDB_2019 0x140ff9960
@@ -349,7 +349,7 @@ bool CombatAnimation::ExecuteTween(float afDirection) throw()
         fTime = fEndTime;
     animData.fCorrectionDuration = fTime;
     animData.fDuration = fTime;
-    correction.SetupCorrectionFixedDelta(animData, NiPoint3_ZERO_2, NiPoint3(0.0f, 0.0f, fDelta));
+    correction.SetupCorrectionFixedDelta(animData, NiPoint3_ZERO, NiPoint3(0.0f, 0.0f, fDelta));
     IMovementSetCorrection* pSetCorrection = ActionData.pSource->QMovementControllerNPC()->QueryInterface(&IMovementSetTweener_TypeString);
     if (pSetCorrection && pSetCorrection->SetCorrection(correction))
     {

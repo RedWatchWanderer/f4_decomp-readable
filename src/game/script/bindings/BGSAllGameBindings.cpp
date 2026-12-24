@@ -366,7 +366,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSAllGameBindings()
 
 // @f4 0x142ad9bf0
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSAllGameBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSAllGameBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -374,7 +374,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSAllGameBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSAllGameBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSAllGameBindings, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSAllGameBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSAllGameBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSAllGameBindings
@@ -413,7 +413,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSAllGameBindings()
 
 // @f4 0x142ad9c80
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSAllGameBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSAllGameBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -421,7 +421,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSAllGameBindings()
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSAllGameBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSAllGameBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSAllGameBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSAllGameBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSAllGameBindings

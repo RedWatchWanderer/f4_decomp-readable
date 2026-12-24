@@ -16,7 +16,7 @@
 
 // @f4 0x1409b5490
 namespace ns_CombatSuppressiveFireBehavior_LoadGame {
-uint64_t CombatObjectT_LoadGame_CombatObject_2();
+uint64_t CombatObjectT_LoadGame_CombatSharedObject();
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(uint64_t, uint64_t);
 uint64_t CombatFlagsT_int_LoadGame(uint64_t, uint64_t);
@@ -24,7 +24,7 @@ uint64_t AITimer_LoadGame(uint64_t, uint64_t);
 
 uint64_t CombatSuppressiveFireBehavior_LoadGame(uint64_t arg1, uint64_t arg2)
 {
-    CombatObjectT_LoadGame_CombatObject_2();
+    CombatObjectT_LoadGame_CombatSharedObject();
     BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x10, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(arg2, arg1 + 0x1c);
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(arg2, arg1 + 0x20);
@@ -37,7 +37,7 @@ uint64_t CombatSuppressiveFireBehavior_LoadGame(uint64_t arg1, uint64_t arg2)
 // @f4 0x1409b5510
 namespace ns_CombatSuppressiveFireBehavior_GetObjectType {
 extern uint32_t CombatSuppressiveFireBehavior_GetClassType_local_static_guard;
-extern const char string_540[];
+extern const char str_CombatSuppressiveFireBehavior[];
 extern uint32_t CombatSuppressiveFireBehavior_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -45,7 +45,7 @@ uint32_t CombatSuppressiveFireBehavior_GetObjectType()
 {
     if ((CombatSuppressiveFireBehavior_GetClassType_local_static_guard & 1) == 0) {
         CombatSuppressiveFireBehavior_GetClassType_local_static_guard |= 1;
-        CombatSuppressiveFireBehavior_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_540);
+        CombatSuppressiveFireBehavior_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatSuppressiveFireBehavior);
     }
     return CombatSuppressiveFireBehavior_GetClassType_uiclassType;
 }
@@ -350,7 +350,7 @@ public:
   bool StartDialogue(Actor *apSpeaker, TESObjectREFR *apTarget, int aiDialogueType,
                      int aiDialogueTopic, bool abInterrupt, float afOverrideTimer) const throw();
 };
-extern CombatDialogueManager *BSTSingletonSDMBase_pinstanceS_113;
+extern CombatDialogueManager *BSTSingletonSDMBase_pinstanceS_CombatDialogueManager;
 
 class CombatSuppressiveFireBehavior {
 public:
@@ -388,7 +388,7 @@ CombatSuppressiveFireBehavior *CombatTacticalUtilities::RequestSuppressiveFireBe
         const int edialogueTopicArray[5] = {0x2a, 0x2a, 0x2a, 0x29, 0x2a};
         ActorHandle hTarget(pSuppressor->hTarget.value);
         ActorRef sptarget(hTarget);
-        bStarted = BSTSingletonSDMBase_pinstanceS_113->StartDialogue(arRequest.pActor, sptarget.actor, 3,
+        bStarted = BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(arRequest.pActor, sptarget.actor, 3,
                                                 edialogueTopicArray[eType], false, -1.0f);
       }
       if (bStarted)
@@ -600,12 +600,12 @@ public:
     unsigned int Flags;
 };
 
-extern unsigned int ArrayPartitionRecursive_CombatTacticalUtilities(
+extern unsigned int ArrayPartitionRecursive_CombatController(
     CombatControllerScoreArray& arArray,
     const CombatControllerScoreFunctor& arFunctor,
     unsigned int auiLow,
     unsigned int auiHigh) throw();
-extern void ArrayQuickSortRecursive_CombatTacticalUtilities(
+extern void ArrayQuickSortRecursive_CombatController(
     CombatControllerScoreArray& arArray,
     const CombatControllerScoreFunctor& arFunctor,
     unsigned int auiLow,
@@ -639,11 +639,11 @@ static inline void SortControllers(
         unsigned int uiLast = arArray.size - 1;
         if (uiLast > 0)
         {
-            unsigned int uiPivot = ArrayPartitionRecursive_CombatTacticalUtilities(arArray, arFunctor, 0, uiLast);
+            unsigned int uiPivot = ArrayPartitionRecursive_CombatController(arArray, arFunctor, 0, uiLast);
             if (uiPivot)
-                ArrayQuickSortRecursive_CombatTacticalUtilities(arArray, arFunctor, 0, uiPivot - 1);
+                ArrayQuickSortRecursive_CombatController(arArray, arFunctor, 0, uiPivot - 1);
             if (uiPivot < arArray.size - 1)
-                ArrayQuickSortRecursive_CombatTacticalUtilities(arArray, arFunctor, uiPivot + 1, uiLast);
+                ArrayQuickSortRecursive_CombatController(arArray, arFunctor, uiPivot + 1, uiLast);
         }
     }
 }
@@ -674,7 +674,7 @@ CombatSuppressiveFireBehavior* CombatTacticalUtilities::FindSuppressor(CombatSup
 }   // namespace ns_CombatTacticalUtilities_FindSuppressor
 
 // @f4 0x1409b67d0
-namespace ns_lambda_38b77bb3_operator_call {
+namespace ns_CombatTacticalUtilities_lambda_38b77bb3_operator_call {
 struct Node
 {
     uint8_t unk00;
@@ -692,7 +692,7 @@ struct NodeRef
     Node* node;
 };
 
-uint32_t lambda_38b77bb3_operator_call(NodeRef* a_this, Node* a_node)
+uint32_t CombatTacticalUtilities_lambda_38b77bb3_operator_call(NodeRef* a_this, Node* a_node)
 {
     if ((a_node->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
@@ -701,10 +701,10 @@ uint32_t lambda_38b77bb3_operator_call(NodeRef* a_this, Node* a_node)
     }
     return 0;
 }
-}   // namespace ns_lambda_38b77bb3_operator_call
+}   // namespace ns_CombatTacticalUtilities_lambda_38b77bb3_operator_call
 
 // @f4 0x1409b6840
-namespace ns_lambda_c074e161_operator_call {
+namespace ns_CombatTacticalUtilities_lambda_c074e161_operator_call {
 struct Condition
 {
     uint16_t operation;
@@ -718,10 +718,10 @@ extern ConditionTest** CombatMathUtilities_pCheckIntersectionFunctionArray;
 struct ConditionVisitor
 {
     const Condition* input;
-    uint32_t lambda_c074e161_operator_call(const Condition* condition);
+    uint32_t CombatTacticalUtilities_lambda_c074e161_operator_call(const Condition* condition);
 };
 
-uint32_t ConditionVisitor::lambda_c074e161_operator_call(const Condition* condition)
+uint32_t ConditionVisitor::CombatTacticalUtilities_lambda_c074e161_operator_call(const Condition* condition)
 {
     if (!(condition->flags & 0x80))
     {
@@ -732,10 +732,10 @@ uint32_t ConditionVisitor::lambda_c074e161_operator_call(const Condition* condit
     }
     return 1;
 }
-}   // namespace ns_lambda_c074e161_operator_call
+}   // namespace ns_CombatTacticalUtilities_lambda_c074e161_operator_call
 
 // @f4 0x1409b68b0
-namespace ns_lambda_c7828306_operator_call {
+namespace ns_CombatTacticalUtilities_lambda_c7828306_operator_call {
 // src: reasoned name. A collision pair handler (the dispatch tables hold one per pair of shape types).
 typedef void (*CollisionPairHandler)();
 
@@ -761,7 +761,7 @@ inline bool Handle(CollisionShapeHeader* shape, CollisionShapeHeader* other)
 }
 
 // src: reasoned name (one instance of a collision filter template). 1 unless the shape takes part (flag 0x80) and the pair handler disagrees with its expected answer (flag bit 0).
-uint32_t lambda_c7828306_operator_call(CollisionPairQuery* query, CollisionShapeHeader* shape)
+uint32_t CombatTacticalUtilities_lambda_c7828306_operator_call(CollisionPairQuery* query, CollisionShapeHeader* shape)
 {
     if (shape->flags & 0x80) {
         if (Handle(shape, query->other) != (shape->flags & 1)) {
@@ -770,10 +770,10 @@ uint32_t lambda_c7828306_operator_call(CollisionPairQuery* query, CollisionShape
     }
     return 1;
 }
-}   // namespace ns_lambda_c7828306_operator_call
+}   // namespace ns_CombatTacticalUtilities_lambda_c7828306_operator_call
 
 // @f4 0x1409b6980
-namespace ns_lambda_594372bb_operator_call {
+namespace ns_CombatTacticalUtilities_lambda_594372bb_operator_call {
 class WalkContext;
 
 // src: reasoned name. What the walk fills: its found entry at +0x40.
@@ -797,18 +797,18 @@ void CombatEventSource_NotifyInternal_CombatSuppressiveFireRequest_CombatTactica
 
 // src: reasoned name (one instance of a visitor template). Walks the item's node and asks for the next item while
 // nothing has been found.
-bool lambda_594372bb_operator_call(WalkVisitor* visitor, WalkItem* item)
+bool CombatTacticalUtilities_lambda_594372bb_operator_call(WalkVisitor* visitor, WalkItem* item)
 {
     CombatEventSource_NotifyInternal_CombatSuppressiveFireRequest_CombatTacticalUtilities_2(item->node, visitor->state);
     return visitor->state->found == 0;
 }
-}   // namespace ns_lambda_594372bb_operator_call
+}   // namespace ns_CombatTacticalUtilities_lambda_594372bb_operator_call
 
 // @f4 0x1409b69e0
-namespace ns_lambda_9172fddc_operator_call {
+namespace ns_CombatTacticalUtilities_lambda_9172fddc_operator_call {
 extern "C" float CombatTacticalUtilities_CalculateAlternateTargetDPS(void* a, void* b, void* c, void* d);
 
-struct lambda_9172fddc_operator_call_Struct {
+struct CombatTacticalUtilities_lambda_9172fddc_operator_call_Struct {
     void* unk00;
     void* unk08;
     void* unk10;
@@ -816,7 +816,7 @@ struct lambda_9172fddc_operator_call_Struct {
     void** unk20;
 };
 
-extern "C" int lambda_9172fddc_operator_call(lambda_9172fddc_operator_call_Struct* self, void* param)
+extern "C" int CombatTacticalUtilities_lambda_9172fddc_operator_call(CombatTacticalUtilities_lambda_9172fddc_operator_call_Struct* self, void* param)
 {
     float result = CombatTacticalUtilities_CalculateAlternateTargetDPS(self->unk00, self->unk08, param, self->unk10);
     float* threshold = self->unk18;
@@ -826,10 +826,10 @@ extern "C" int lambda_9172fddc_operator_call(lambda_9172fddc_operator_call_Struc
     }
     return 1;
 }
-}   // namespace ns_lambda_9172fddc_operator_call
+}   // namespace ns_CombatTacticalUtilities_lambda_9172fddc_operator_call
 
 // @f4 0x1409b6c60
-namespace ns_lambda_295c099c_operator_call {
+namespace ns_CombatTacticalUtilities_lambda_295c099c_operator_call {
 struct Array : public BSTArrayHeapAllocator
 {
     BSTArrayBase base;      // 0x10
@@ -840,7 +840,7 @@ struct Holder
     Array* array;
 };
 
-int lambda_295c099c_operator_call(Holder* holder, const uint32_t* value)
+int CombatTacticalUtilities_lambda_295c099c_operator_call(Holder* holder, const uint32_t* value)
 {
     Array* array = holder->array;
     uint32_t capacity = array->capacity;
@@ -850,10 +850,10 @@ int lambda_295c099c_operator_call(Holder* holder, const uint32_t* value)
         new ((uint32_t*)array->data + index) uint32_t(*value);
     return 1;
 }
-}   // namespace ns_lambda_295c099c_operator_call
+}   // namespace ns_CombatTacticalUtilities_lambda_295c099c_operator_call
 
 // @f4 0x1409b6ce0
-namespace ns_lambda_2b722ae7_operator_call {
+namespace ns_CombatTacticalUtilities_lambda_2b722ae7_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -867,24 +867,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_2b722ae7_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CombatTacticalUtilities_lambda_2b722ae7_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_2b722ae7_operator_call
+}   // namespace ns_CombatTacticalUtilities_lambda_2b722ae7_operator_call
 
 // @f4 0x1409b6d60
-namespace ns_lambda_19def373_operator_call {
+namespace ns_CombatTacticalUtilities_lambda_19def373_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -898,48 +898,48 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_19def373_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CombatTacticalUtilities_lambda_19def373_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_19def373_operator_call
+}   // namespace ns_CombatTacticalUtilities_lambda_19def373_operator_call
 
 // @f4 0x1409b6df0
-namespace ns_lambda_927639c2_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CombatTacticalUtilities_lambda_927639c2_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_927639c2_operator_call(void*, void* entry)
+bool CombatTacticalUtilities_lambda_927639c2_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_927639c2_operator_call
+}   // namespace ns_CombatTacticalUtilities_lambda_927639c2_operator_call
 
 // @f4 0x1409b6e10
-namespace ns_lambda_927639c2_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CombatTacticalUtilities_lambda_927639c2_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_927639c2_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+bool CombatTacticalUtilities_lambda_927639c2_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_lambda_927639c2_helper_func_cdecl
+}   // namespace ns_CombatTacticalUtilities_lambda_927639c2_helper_func_cdecl
 
 // @f4 0x1409b6e60
-namespace ns_lambda_fb0aa32f_operator_call {
+namespace ns_CombatTacticalUtilities_lambda_fb0aa32f_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -951,27 +951,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_fb0aa32f_operator_call(void* context, Entry** item)
+bool CombatTacticalUtilities_lambda_fb0aa32f_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_fb0aa32f_operator_call
+}   // namespace ns_CombatTacticalUtilities_lambda_fb0aa32f_operator_call
 
 // @f4 0x1409b6eb0
-namespace ns_lambda_fb0aa32f_helper_func_cdecl {
+namespace ns_CombatTacticalUtilities_lambda_fb0aa32f_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -979,26 +979,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_fb0aa32f_helper_func_cdecl(ManagedObject* const& object)
+bool CombatTacticalUtilities_lambda_fb0aa32f_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_fb0aa32f_helper_func_cdecl
+}   // namespace ns_CombatTacticalUtilities_lambda_fb0aa32f_helper_func_cdecl
 
 // @f4 0x1409b6f20
-namespace ns_lambda_cb2e72ea_operator_call {
+namespace ns_CombatTacticalUtilities_lambda_cb2e72ea_operator_call {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* self, void** out);
 extern "C" float CombatTacticalUtilities_CalculateAlternateTargetDPS(void* a, void* b, void* c, void* d);
 
@@ -1015,7 +1015,7 @@ struct Cls {
     void** unk20;
 };
 
-extern "C" int lambda_cb2e72ea_operator_call(Cls* self, void* a, void* b)
+extern "C" int CombatTacticalUtilities_lambda_cb2e72ea_operator_call(Cls* self, void* a, void* b)
 {
     void* result = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(b, &result);
@@ -1039,10 +1039,10 @@ extern "C" int lambda_cb2e72ea_operator_call(Cls* self, void* a, void* b)
     }
     return 1;
 }
-}   // namespace ns_lambda_cb2e72ea_operator_call
+}   // namespace ns_CombatTacticalUtilities_lambda_cb2e72ea_operator_call
 
 // @f4 0x1409b6fe0
-namespace ns_AllocateSufficient_CombatTacticalUtilities {
+namespace ns_AllocateSufficient_Actor {
 // A BSTArray on the engine heap (allocator first, then the count).
 struct HeapArrayForResize : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
@@ -1052,7 +1052,7 @@ void BSTArrayBase_SetAllocSize(BSTArrayBase* base, const BSTArrayBase::IAllocato
 
 // src: reasoned name (one instance of a BSTArray template). Makes sure there is room for count more 0x4-byte
 // items, asking 0x141b10f40 for the larger capacity only when needed.
-void AllocateSufficient_CombatTacticalUtilities(HeapArrayForResize* array, uint32_t count)
+void AllocateSufficient_Actor(HeapArrayForResize* array, uint32_t count)
 {
     uint32_t needed = array->size + count;
     uint32_t capacity = array->capacity;
@@ -1061,10 +1061,10 @@ void AllocateSufficient_CombatTacticalUtilities(HeapArrayForResize* array, uint3
         BSTArrayBase_SetAllocSize(&static_cast<BSTArrayBase&>(*array), allocator, capacity, needed, 0x4);
     }
 }
-}   // namespace ns_AllocateSufficient_CombatTacticalUtilities
+}   // namespace ns_AllocateSufficient_Actor
 
 // @f4 0x1409b7020
-namespace ns_ArrayPartitionRecursive_CombatTacticalUtilities {
+namespace ns_ArrayPartitionRecursive_CombatController {
 // src: PC_PDB_2019 0x1409b7020
 
 class CombatController;
@@ -1115,10 +1115,10 @@ unsigned int ArrayPartitionRecursive(BSTArray<T, Allocator>& arArray, const Func
 }
 
 template unsigned int ArrayPartitionRecursive<BSTTuple<float, CombatController*>, CombatControllerScoreFunctor, BSTArrayHeapAllocator>(BSTArray<BSTTuple<float, CombatController*>, BSTArrayHeapAllocator>&, const CombatControllerScoreFunctor&, unsigned int, unsigned int);
-}   // namespace ns_ArrayPartitionRecursive_CombatTacticalUtilities
+}   // namespace ns_ArrayPartitionRecursive_CombatController
 
 // @f4 0x1409b71d0
-namespace ns_ArrayQuickSortRecursive_CombatTacticalUtilities {
+namespace ns_ArrayQuickSortRecursive_CombatController {
 class SortCompare10;
 
 // src: reasoned name. A sorted array whose 32-bit count is at +0x10.
@@ -1127,16 +1127,16 @@ struct SortedArray10 {
     uint32_t count;  // 10
 };
 
-uint32_t ArrayPartitionRecursive_CombatTacticalUtilities(SortedArray10* array, SortCompare10* compare, uint32_t low, uint32_t high);  // partitions
+uint32_t ArrayPartitionRecursive_CombatController(SortedArray10* array, SortCompare10* compare, uint32_t low, uint32_t high);  // partitions
 
 // src: reasoned name (one instance of a quicksort template). Sorts [low, high]: partitions, sorts the lower part
 // recursively and continues with the upper part in place.
-void ArrayQuickSortRecursive_CombatTacticalUtilities(SortedArray10* array, SortCompare10* compare, uint32_t low, uint32_t high)
+void ArrayQuickSortRecursive_CombatController(SortedArray10* array, SortCompare10* compare, uint32_t low, uint32_t high)
 {
     while (low < high) {
-        uint32_t pivot = ArrayPartitionRecursive_CombatTacticalUtilities(array, compare, low, high);
+        uint32_t pivot = ArrayPartitionRecursive_CombatController(array, compare, low, high);
         if (pivot > 0) {
-            ArrayQuickSortRecursive_CombatTacticalUtilities(array, compare, low, pivot - 1);
+            ArrayQuickSortRecursive_CombatController(array, compare, low, pivot - 1);
         }
         if (pivot >= array->count - 1) {
             break;
@@ -1144,10 +1144,10 @@ void ArrayQuickSortRecursive_CombatTacticalUtilities(SortedArray10* array, SortC
         low = pivot + 1;
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_CombatTacticalUtilities
+}   // namespace ns_ArrayQuickSortRecursive_CombatController
 
 // @f4 0x1409b7260
-namespace ns_BSTArray_ConstructItems_CombatTacticalUtilities {
+namespace ns_BSTArray_ConstructItems_BSPointerHandle_Actor_BSUntypedPointerHandle {
 class ScrapHeap;
 class BSScrapArrayAllocator {
 protected:
@@ -1191,10 +1191,10 @@ void BSTArray<Entry, BSScrapArrayAllocator>::ConstructItems<const Entry&>(
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) Entry(aP0);
 }
-}   // namespace ns_BSTArray_ConstructItems_CombatTacticalUtilities
+}   // namespace ns_BSTArray_ConstructItems_BSPointerHandle_Actor_BSUntypedPointerHandle
 
 // @f4 0x1409b7320
-namespace ns_FindFirstGreaterEqualSorted_CombatTacticalUtilities {
+namespace ns_FindFirstGreaterEqualSorted_BSTTuple_BSPointerHandle_Actor_CombatTacticalUtilities {
 // src: PC_PDB_2019 0x1409b7320
 
 class Actor;
@@ -1317,10 +1317,10 @@ unsigned int FindFirstGreaterEqualSorted<
 
     return uiFound;
 }
-}   // namespace ns_FindFirstGreaterEqualSorted_CombatTacticalUtilities
+}   // namespace ns_FindFirstGreaterEqualSorted_BSTTuple_BSPointerHandle_Actor_CombatTacticalUtilities
 
 // @f4 0x1409b73b0
-namespace ns_FindFirstGreaterEqualSorted_CombatTacticalUtilities_2 {
+namespace ns_FindFirstGreaterEqualSorted_BSTTuple_BSPointerHandle_Actor_CombatTacticalUtilities_2 {
 class Actor;
 template <unsigned int A, unsigned int B>
 class BSUntypedPointerHandle {
@@ -1403,7 +1403,7 @@ unsigned int FindFirstGreaterEqualSorted<BSTTuple<BSPointerHandle<Actor, BSUntyp
     }
     return uiResult;
 }
-}   // namespace ns_FindFirstGreaterEqualSorted_CombatTacticalUtilities_2
+}   // namespace ns_FindFirstGreaterEqualSorted_BSTTuple_BSPointerHandle_Actor_CombatTacticalUtilities_2
 
 // @f4 0x1409b7460
 namespace ns_BSTArray_ForEach_lambda_295c099c {
@@ -1533,7 +1533,7 @@ BSContainer::ForEachResult Unknown_Array::BSTArray_ForEach_lambda_295c099c(const
 }   // namespace ns_BSTArray_ForEach_lambda_295c099c
 
 // @f4 0x1409b7520
-namespace ns_BSTArray_ForEach_lambda_594372bb {
+namespace ns_BSTArray_ForEach_CombatController {
 struct Entry
 {
     void* key;                  // 0x00
@@ -1560,7 +1560,7 @@ struct Context
 void CombatEventSource_NotifyInternal_CombatSuppressiveFireRequest_CombatTacticalUtilities_2(void* object, Context* context);
 
 // Visits each entry's object until the context has no pending item; returns 1 when all were visited.
-int BSTArray_ForEach_lambda_594372bb(ItemArray* list, Context** context)
+int BSTArray_ForEach_CombatController(ItemArray* list, Context** context)
 {
     Entry* it = list->begin();
     Entry* last = list->end();
@@ -1574,7 +1574,7 @@ int BSTArray_ForEach_lambda_594372bb(ItemArray* list, Context** context)
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_594372bb
+}   // namespace ns_BSTArray_ForEach_CombatController
 
 // @f4 0x1409b75d0
 namespace ns_CombatGroup_ForEachActiveMemberT_lambda_be87cff8 {
@@ -1825,7 +1825,7 @@ public:
     MemberArray MemberArrayData;
     int CombatGroup_ForEachActiveMemberT_lambda_be87cff8(const void* functor, Actor* ignore) const;
 };
-int lambda_be87cff8_operator_call(const void* functor, Actor* actor) throw();
+int CombatTacticalUtilities_lambda_be87cff8_operator_call(const void* functor, Actor* actor) throw();
 
 int CombatGroup::CombatGroup_ForEachActiveMemberT_lambda_be87cff8(const void* functor, Actor* ignore) const
 {
@@ -1834,7 +1834,7 @@ int CombatGroup::CombatGroup_ForEachActiveMemberT_lambda_be87cff8(const void* fu
         Actor* spmember = ((CombatMember*)MemberArrayData.allocator.data)[i].hActor.get();
         if (spmember) {
             if (spmember->IsInActiveCombat() && !spmember->IsDead(false) && spmember != ignore)
-                result = lambda_be87cff8_operator_call(functor, spmember);
+                result = CombatTacticalUtilities_lambda_be87cff8_operator_call(functor, spmember);
             BSHandleRefObject* ref = spmember;
             if (((_InterlockedExchangeAdd(&ref->refCount, -1) - 1) & 0x3ff) == 0)
                 ref->DeleteThis();
@@ -2194,7 +2194,7 @@ struct BSAutoLock {
 };
 
 extern uint32_t CombatEventT_CombatSuppressiveFireRequest_uiEventID;
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed) throw();
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed) throw();
 
 struct HandlerEntry {
     uint32_t key;
@@ -2214,7 +2214,7 @@ struct HandlerTable {
     bool Get(const uint32_t& key, void*& handler)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
         HandlerEntry* result = 0;
         if (entries) {
             HandlerEntry* entry = &entries[hash & (capacity - 1)];
@@ -2236,7 +2236,7 @@ struct HandlerTable {
     }
 };
 
-bool IsInArray_CombatController_2(void* handler, void* arg) throw();
+bool IsInArray_CombatDelegateBase(void* handler, void* arg) throw();
 
 // Looks up the handler registered for the current key under the table's lock and passes it the argument.
 bool CombatEventSource_IsRegistered_CombatSuppressiveFireRequest_CombatTacticalUtilities(HandlerTable* table, void* arg)
@@ -2246,37 +2246,37 @@ bool CombatEventSource_IsRegistered_CombatSuppressiveFireRequest_CombatTacticalU
     uint32_t key = CombatEventT_CombatSuppressiveFireRequest_uiEventID;
     void* handler;
     if (table->Get(key, handler)) {
-        handled = IsInArray_CombatController_2(handler, arg);
+        handled = IsInArray_CombatDelegateBase(handler, arg);
     }
     return handled;
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatSuppressiveFireRequest_CombatTacticalUtilities
 
 // @f4 0x1409b7b50
-namespace ns_CombatObjectT_Load_BGSLoadGameBuffer_CombatSuppressiveFireBehavior {
+namespace ns_CombatObjectT_Load_CombatTacticalUtilities {
 class ResultSource;
 class ResultValue;
 
-ResultValue* CombatObjectT_Load_CombatObject_2(ResultSource* source);  // computes the value
+ResultValue* CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(ResultSource* source);  // computes the value
 
 // src: reasoned name (one instance of an out-parameter getter template). Stores the computed value into *out.
-void CombatObjectT_Load_BGSLoadGameBuffer_CombatSuppressiveFireBehavior(ResultSource* source, ResultValue** out)
+void CombatObjectT_Load_CombatTacticalUtilities(ResultSource* source, ResultValue** out)
 {
-    *out = CombatObjectT_Load_CombatObject_2(source);
+    *out = CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(source);
 }
-}   // namespace ns_CombatObjectT_Load_BGSLoadGameBuffer_CombatSuppressiveFireBehavior
+}   // namespace ns_CombatObjectT_Load_CombatTacticalUtilities
 
 // @f4 0x1409b7b70
 namespace ns_CombatBlackboardUtilities_LoadObject_CombatSuppressiveFireBehavior {
 class ResultSource;
 class ResultValue;
 
-ResultValue* CombatObjectT_Load_CombatObject_2(ResultSource* source);  // computes the value
+ResultValue* CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(ResultSource* source);  // computes the value
 
 // src: reasoned name (one instance of an out-parameter getter template). Stores the computed value into *out.
 void CombatBlackboardUtilities_LoadObject_CombatSuppressiveFireBehavior(ResultSource* source, ResultValue** out)
 {
-    *out = CombatObjectT_Load_CombatObject_2(source);
+    *out = CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(source);
 }
 }   // namespace ns_CombatBlackboardUtilities_LoadObject_CombatSuppressiveFireBehavior
 
@@ -2394,7 +2394,7 @@ template void CombatGroup::NotifyMembers<CombatSuppressiveFireRequest>(const Com
 }   // namespace ns_CombatGroup_NotifyMembers_CombatSuppressiveFireRequest
 
 // @f4 0x1409b80e0
-namespace ns_QuickSort_CombatTacticalUtilities {
+namespace ns_QuickSort_CombatController {
 // Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
 struct CountedList {
     void* field_00;
@@ -2402,25 +2402,25 @@ struct CountedList {
     uint32_t count;
 };
 
-uint32_t ArrayPartitionRecursive_CombatTacticalUtilities(CountedList* list, void* key, uint32_t first, uint32_t last);
-void ArrayQuickSortRecursive_CombatTacticalUtilities(CountedList* list, void* key, uint32_t first, uint32_t last);
+uint32_t ArrayPartitionRecursive_CombatController(CountedList* list, void* key, uint32_t first, uint32_t last);
+void ArrayQuickSortRecursive_CombatController(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_CombatTacticalUtilities(CountedList* list, void* key) {
+void QuickSort_CombatController(CountedList* list, void* key) {
     uint32_t count = list->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_CombatTacticalUtilities(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_CombatController(list, key, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_CombatTacticalUtilities(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_CombatController(list, key, 0, found - 1);
             }
             if (found < list->count - 1) {
-                ArrayQuickSortRecursive_CombatTacticalUtilities(list, key, found + 1, last);
+                ArrayQuickSortRecursive_CombatController(list, key, found + 1, last);
             }
         }
     }
 }
-}   // namespace ns_QuickSort_CombatTacticalUtilities
+}   // namespace ns_QuickSort_CombatController
 
 // @f4 0x1409b8160
 namespace ns_CombatBlackboard_Remove_CombatSuppressiveFireBehavior {
@@ -3003,21 +3003,21 @@ void CombatBlackboard::Set<CombatSuppressiveFireBehavior*>(const CombatBlackboar
 }   // namespace ns_CombatBlackboard_Set_CombatSuppressiveFireBehavior
 
 // @f4 0x1409b84d0
-namespace ns_SortedInsert_CombatTacticalUtilities {
+namespace ns_SortedInsert_SecondObjectReverseSortingFunctor {
 class SortedArray;
 struct ArrayEntry;
 
-extern int32_t FindFirstGreaterEqualSorted_CombatTacticalUtilities(const SortedArray* entries, const ArrayEntry& entry);
-extern void BSTArray_Insert_CombatTacticalUtilities(SortedArray* entries, uint32_t index, const ArrayEntry& entry);
+extern int32_t FindFirstGreaterEqualSorted_SecondObjectReverseSortingFunctor(const SortedArray* entries, const ArrayEntry& entry);
+extern void BSTArray_Insert_Actor(SortedArray* entries, uint32_t index, const ArrayEntry& entry);
 
-int32_t SortedInsert_CombatTacticalUtilities(SortedArray* entries, const ArrayEntry& entry)
+int32_t SortedInsert_SecondObjectReverseSortingFunctor(SortedArray* entries, const ArrayEntry& entry)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_CombatTacticalUtilities(entries, entry);
+    const int32_t index = FindFirstGreaterEqualSorted_SecondObjectReverseSortingFunctor(entries, entry);
     if (index != -1)
-        BSTArray_Insert_CombatTacticalUtilities(entries, index, entry);
+        BSTArray_Insert_Actor(entries, index, entry);
     return index;
 }
-}   // namespace ns_SortedInsert_CombatTacticalUtilities
+}   // namespace ns_SortedInsert_SecondObjectReverseSortingFunctor
 
 // @f4 0x1409b8510
 namespace ns_AutoRegisterCombatObject_CombatSuppressiveFireBehavior_ctor {
@@ -3035,16 +3035,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_137;
+extern char AutoRegisterFactory_vftable_CombatSuppressiveFireBehavior;
 extern char AutoRegisterCombatObject_CombatSuppressiveFireBehavior_vftable;
 extern unsigned int CombatSuppressiveFireBehavior_GetClassType_uiclassType;
 extern unsigned int CombatSuppressiveFireBehavior_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatSuppressiveFireBehavior_ctor(Registrant* object)
@@ -3058,12 +3058,12 @@ Registrant* AutoRegisterCombatObject_CombatSuppressiveFireBehavior_ctor(Registra
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_137;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatSuppressiveFireBehavior;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatSuppressiveFireBehavior_vftable;
     return object;
@@ -3071,7 +3071,7 @@ Registrant* AutoRegisterCombatObject_CombatSuppressiveFireBehavior_ctor(Registra
 }   // namespace ns_AutoRegisterCombatObject_CombatSuppressiveFireBehavior_ctor
 
 // @f4 0x1409b8600
-namespace ns_AutoRegisterCreator_ctor_CombatTacticalUtilities {
+namespace ns_AutoRegisterCreator_ctor_CombatSuppressiveFireBehavior {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatObjectBase;
@@ -3094,7 +3094,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -3104,7 +3104,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -3119,7 +3119,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -3138,10 +3138,10 @@ AutoRegisterCreator<CombatSuppressiveFireBehavior, BSTCreateFactoryManager<uint3
     : AutoRegisterFactory<BSTDerivedCreator<CombatSuppressiveFireBehavior, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatTacticalUtilities
+}   // namespace ns_AutoRegisterCreator_ctor_CombatSuppressiveFireBehavior
 
 // @f4 0x1409b8650
-namespace ns_AutoRegisterFactory_ctor_CombatTacticalUtilities {
+namespace ns_AutoRegisterFactory_ctor_CombatSuppressiveFireBehavior {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatObjectBase;
@@ -3164,7 +3164,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -3174,7 +3174,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -3188,9 +3188,9 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatSuppressiveFireBehavior, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatTacticalUtilities
+}   // namespace ns_AutoRegisterFactory_ctor_CombatSuppressiveFireBehavior
 
 // @f4 0x1409b86a0
 namespace ns_BSScrapArray_BSTTuple_BGSExplosion_float_ctor {
@@ -3219,7 +3219,7 @@ Cls* Cls::BSScrapArray_BSTTuple_BGSExplosion_float_ctor()
 }   // namespace ns_BSScrapArray_BSTTuple_BGSExplosion_float_ctor
 
 // @f4 0x1409b86d0
-namespace ns_BSScrapArray_ctor_CombatTacticalUtilities {
+namespace ns_BSScrapArray_ctor_Actor_float {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
 public:
@@ -3229,12 +3229,12 @@ public:
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSScrapArray_ctor_CombatTacticalUtilities();
+    Cls* BSScrapArray_ctor_Actor_float();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSScrapArray_ctor_CombatTacticalUtilities()
+Cls* Cls::BSScrapArray_ctor_Actor_float()
 {
     f00 = 0;
     f08 = 0;
@@ -3242,7 +3242,7 @@ Cls* Cls::BSScrapArray_ctor_CombatTacticalUtilities()
     BSTArrayBase_ctor(&f18);
     return this;
 }
-}   // namespace ns_BSScrapArray_ctor_CombatTacticalUtilities
+}   // namespace ns_BSScrapArray_ctor_Actor_float
 
 // @f4 0x1409b8700
 namespace ns_BSTArray_BSTTuple_float_CombatController_BSTArrayHeapAllocator_ctor {
@@ -3285,7 +3285,7 @@ Cls* Cls::BSTArray_BSTTuple_BGSExplosion_float_BSScrapArrayAllocator_ctor()
 }   // namespace ns_BSTArray_BSTTuple_BGSExplosion_float_BSScrapArrayAllocator_ctor
 
 // @f4 0x1409b8750
-namespace ns_BSTArray_ctor_CombatTacticalUtilities {
+namespace ns_BSTArray_ctor_Actor_float {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
 public:
@@ -3295,12 +3295,12 @@ public:
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSTArray_ctor_CombatTacticalUtilities();
+    Cls* BSTArray_ctor_Actor_float();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSTArray_ctor_CombatTacticalUtilities()
+Cls* Cls::BSTArray_ctor_Actor_float()
 {
     f00 = 0;
     f08 = 0;
@@ -3308,12 +3308,12 @@ Cls* Cls::BSTArray_ctor_CombatTacticalUtilities()
     BSTArrayBase_ctor(&f18);
     return this;
 }
-}   // namespace ns_BSTArray_ctor_CombatTacticalUtilities
+}   // namespace ns_BSTArray_ctor_Actor_float
 
 // @f4 0x1409b8810
 namespace ns_CombatBlackboardKey_CombatSuppressiveFireBehavior_ctor {
 extern void* CombatBlackboardKey_CombatSuppressiveFireBehavior_vftable[];  // the vtable of CombatBlackboardKey<CombatSuppressiveFireBehavior*> (src: RTTI)
-extern __declspec(thread) uint32_t etMemContextS_2;  // this thread's context word
+extern __declspec(thread) uint32_t etMemContextS;  // this thread's context word
 
 class CombatBlackboardKeyRegistry;
 
@@ -3332,17 +3332,17 @@ CombatBlackboardKeyView_CombatSuppressiveFireBehaviorPtr* CombatBlackboardKey_Co
 {
     CombatBlackboardMemberBase_ctor(key);
     key->vtable = CombatBlackboardKey_CombatSuppressiveFireBehavior_vftable;
-    uint32_t saved = etMemContextS_2;
-    etMemContextS_2 = 0x71;
+    uint32_t saved = etMemContextS;
+    etMemContextS = 0x71;
     CombatBlackboardManager_AddMember(BSTSingletonImplicit_CombatBlackboardManager_QInstance(), key);
-    etMemContextS_2 = saved;
+    etMemContextS = saved;
     return key;
 }
 }   // namespace ns_CombatBlackboardKey_CombatSuppressiveFireBehavior_ctor
 
 // @f4 0x1409b8880
-namespace ns_CombatBlackboardMember_ctor_CombatTacticalUtilities {
-extern char CombatBlackboardMember_vftable;
+namespace ns_CombatBlackboardMember_ctor_CombatSuppressiveFireBehavior {
+extern char CombatBlackboardMember_vftable_CombatSuppressiveFireBehavior;
 
 struct VtableObject {
     void* vtable;
@@ -3351,13 +3351,13 @@ struct VtableObject {
 void CombatBlackboardMemberBase_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
-VtableObject* CombatBlackboardMember_ctor_CombatTacticalUtilities(VtableObject* object)
+VtableObject* CombatBlackboardMember_ctor_CombatSuppressiveFireBehavior(VtableObject* object)
 {
     CombatBlackboardMemberBase_ctor(object);
-    object->vtable = &CombatBlackboardMember_vftable;
+    object->vtable = &CombatBlackboardMember_vftable_CombatSuppressiveFireBehavior;
     return object;
 }
-}   // namespace ns_CombatBlackboardMember_ctor_CombatTacticalUtilities
+}   // namespace ns_CombatBlackboardMember_ctor_CombatSuppressiveFireBehavior
 
 // @f4 0x1409b88f0
 namespace ns_CombatAutoUnlockSpinlock_ctor {
@@ -3417,7 +3417,7 @@ void BSTTupleBGSExplosionFloatArrayScrap::BSScrapArray_BSTTuple_BGSExplosion_flo
 }   // namespace ns_BSScrapArray_BSTTuple_BGSExplosion_float_dtor
 
 // @f4 0x1409b89f0
-namespace ns_BSScrapArray_dtor_CombatTacticalUtilities {
+namespace ns_BSScrapArray_dtor_Actor {
 struct BSTTupleBSPointerHandleActorBSUntypedPointerHandle215Float;  // BSTTuple<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>,float>
 class ScrapHeap;
 
@@ -3426,11 +3426,11 @@ void BSTArrayBase_dtor(BSTArrayBase* array);
 
 // BSTArray<BSTTuple<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>,float>, BSScrapArrayAllocator>
 struct BSTTupleBSPointerHandleActorBSUntypedPointerHandle215FloatArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_dtor_CombatTacticalUtilities();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
+    void BSScrapArray_dtor_Actor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void BSTTupleBSPointerHandleActorBSUntypedPointerHandle215FloatArrayScrap::BSScrapArray_dtor_CombatTacticalUtilities()
+void BSTTupleBSPointerHandleActorBSUntypedPointerHandle215FloatArrayScrap::BSScrapArray_dtor_Actor()
 {
     if (data) {
         Deallocate();
@@ -3438,7 +3438,7 @@ void BSTTupleBSPointerHandleActorBSUntypedPointerHandle215FloatArrayScrap::BSScr
     }
     BSTArrayBase_dtor(this);
 }
-}   // namespace ns_BSScrapArray_dtor_CombatTacticalUtilities
+}   // namespace ns_BSScrapArray_dtor_Actor
 
 // @f4 0x1409b8a20
 namespace ns_BSTArray_BSTTuple_BGSExplosion_float_BSScrapArrayAllocator_dtor {
@@ -3472,7 +3472,7 @@ void AllocatorArray::BSTArray_BSTTuple_BGSExplosion_float_BSScrapArrayAllocator_
 }   // namespace ns_BSTArray_BSTTuple_BGSExplosion_float_BSScrapArrayAllocator_dtor
 
 // @f4 0x1409b8a50
-namespace ns_BSTArray_dtor_CombatTacticalUtilities {
+namespace ns_BSTArray_dtor_BSTTuple_BSPointerHandle_Actor {
 // An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
 struct ArrayCount {
     uint32_t size;
@@ -3485,14 +3485,14 @@ struct AllocatorArray {
     uint32_t unknown014;
     ArrayCount count;
 
-    void BSTArray_dtor_CombatTacticalUtilities();
+    void BSTArray_dtor_Actor_float();
 };
 
 void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_dtor_CombatTacticalUtilities()
+void AllocatorArray::BSTArray_dtor_Actor_float()
 {
     if (data) {
         BSScrapArrayAllocator_Deallocate(this);
@@ -3500,10 +3500,10 @@ void AllocatorArray::BSTArray_dtor_CombatTacticalUtilities()
     }
     BSTArrayBase_dtor(&count);
 }
-}   // namespace ns_BSTArray_dtor_CombatTacticalUtilities
+}   // namespace ns_BSTArray_dtor_BSTTuple_BSPointerHandle_Actor
 
 // @f4 0x1409b8c60
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatTacticalUtilities {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatSuppressiveFireBehavior {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -3517,7 +3517,7 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatTacticalUtilities(PolymorphicObject* object, uint32_t flags)
+void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatSuppressiveFireBehavior(PolymorphicObject* object, uint32_t flags)
 {
     object->vtable = &IBSTCreator_CombatObjectBase_vftable;
 
@@ -3533,10 +3533,10 @@ void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatTacticalUtilities(Poly
 
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatTacticalUtilities
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatSuppressiveFireBehavior
 
 // @f4 0x1409b8cb0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTacticalUtilities {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatSuppressiveFireBehavior {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -3550,7 +3550,7 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterCreator_scalar_deleting_dtor_CombatTacticalUtilities(PolymorphicObject* object, uint32_t flags)
+void* AutoRegisterCreator_scalar_deleting_dtor_CombatSuppressiveFireBehavior(PolymorphicObject* object, uint32_t flags)
 {
     object->vtable = &IBSTCreator_CombatObjectBase_vftable;
 
@@ -3566,10 +3566,10 @@ void* AutoRegisterCreator_scalar_deleting_dtor_CombatTacticalUtilities(Polymorph
 
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTacticalUtilities
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatSuppressiveFireBehavior
 
 // @f4 0x1409b8d00
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTacticalUtilities {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatSuppressiveFireBehavior {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -3583,7 +3583,7 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterFactory_scalar_deleting_dtor_CombatTacticalUtilities(PolymorphicObject* object, uint32_t flags)
+void* AutoRegisterFactory_scalar_deleting_dtor_CombatSuppressiveFireBehavior(PolymorphicObject* object, uint32_t flags)
 {
     object->vtable = &IBSTCreator_CombatObjectBase_vftable;
 
@@ -3599,10 +3599,10 @@ void* AutoRegisterFactory_scalar_deleting_dtor_CombatTacticalUtilities(Polymorph
 
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTacticalUtilities
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatSuppressiveFireBehavior
 
 // @f4 0x1409b8d50
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTacticalUtilities {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatSuppressiveFireBehavior {
 class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
@@ -3633,7 +3633,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatSuppressiveFireBehavior_S
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTacticalUtilities
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatSuppressiveFireBehavior
 
 // @f4 0x1409b8da0
 namespace ns_CombatBlackboardKey_CombatSuppressiveFireBehavior_scalar_deleting_dtor {
@@ -3659,14 +3659,14 @@ void* CombatBlackboardKey_CombatSuppressiveFireBehavior_scalar_deleting_dtor(voi
 }   // namespace ns_CombatBlackboardKey_CombatSuppressiveFireBehavior_scalar_deleting_dtor
 
 // @f4 0x1409b8e00
-namespace ns_CombatBlackboardMember_scalar_deleting_dtor_CombatTacticalUtilities {
+namespace ns_CombatBlackboardMember_scalar_deleting_dtor_CombatSuppressiveFireBehavior {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBlackboardMemberBase_dtor(void*, int);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* CombatBlackboardMember_scalar_deleting_dtor_CombatTacticalUtilities(void* apArg1, int apArg2)
+void* CombatBlackboardMember_scalar_deleting_dtor_CombatSuppressiveFireBehavior(void* apArg1, int apArg2)
 {
     CombatBlackboardMemberBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -3679,7 +3679,7 @@ void* CombatBlackboardMember_scalar_deleting_dtor_CombatTacticalUtilities(void* 
     }
     return apArg1;
 }
-}   // namespace ns_CombatBlackboardMember_scalar_deleting_dtor_CombatTacticalUtilities
+}   // namespace ns_CombatBlackboardMember_scalar_deleting_dtor_CombatSuppressiveFireBehavior
 
 // @f4 0x1409b8e60
 namespace ns_CombatSuppressiveFireBehavior_scalar_deleting_dtor {
@@ -3746,7 +3746,7 @@ void NiCamera::BSTArray_BSTTuple_BGSExplosion_float_BSScrapArrayAllocator_Clear(
 }   // namespace ns_BSTArray_BSTTuple_BGSExplosion_float_BSScrapArrayAllocator_Clear
 
 // @f4 0x1409b8f40
-namespace ns_BSTArray_Clear_CombatTacticalUtilities {
+namespace ns_BSTArray_Clear_BSTTuple_BSPointerHandle_Actor {
 class NiAVObject {
 public:
     uint8_t pad0[0x8];
@@ -3757,10 +3757,10 @@ void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
 
 class NiCamera : public NiAVObject {
 public:
-    void BSTArray_Clear_CombatTacticalUtilities(bool enable);
+    void BSTArray_Clear_BSTTuple_BSPointerHandle_Actor(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_CombatTacticalUtilities(bool enable)
+void NiCamera::BSTArray_Clear_BSTTuple_BSPointerHandle_Actor(bool enable)
 {
     if (unk08) {
         if (enable) {
@@ -3769,7 +3769,7 @@ void NiCamera::BSTArray_Clear_CombatTacticalUtilities(bool enable)
         *((uint32_t*)this + 6) = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_CombatTacticalUtilities
+}   // namespace ns_BSTArray_Clear_BSTTuple_BSPointerHandle_Actor
 
 // @f4 0x1409b8f70
 namespace ns_BSTDerivedCreator_CombatSuppressiveFireBehavior_CombatObjectBase_Create {
@@ -3896,7 +3896,7 @@ CombatObjectBase* BSTDerivedCreator<CombatSuppressiveFireBehavior, CombatObjectB
 }   // namespace ns_BSTDerivedCreator_CombatSuppressiveFireBehavior_CombatObjectBase_Create
 
 // @f4 0x1409b8ff0
-namespace ns_CombatBlackboardMember_CreateObject_void_void_CombatTacticalUtilities {
+namespace ns_CombatBlackboardMember_CreateObject_CombatTacticalUtilities {
 // src: reasoned name. A pointer-sized item.
 struct PlacedPointerItem {
     void* value;
@@ -3904,21 +3904,21 @@ struct PlacedPointerItem {
 
 // src: reasoned name (one instance of a container template; the first parameter is the unused owner). Copies the
 // value into the slot when there is one (placement new).
-void CombatBlackboardMember_CreateObject_void_void_CombatTacticalUtilities(void* owner, PlacedPointerItem* slot, const PlacedPointerItem* value)
+void CombatBlackboardMember_CreateObject_CombatTacticalUtilities(void* owner, PlacedPointerItem* slot, const PlacedPointerItem* value)
 {
     new (slot) PlacedPointerItem(*value);
 }
-}   // namespace ns_CombatBlackboardMember_CreateObject_void_void_CombatTacticalUtilities
+}   // namespace ns_CombatBlackboardMember_CreateObject_CombatTacticalUtilities
 
 // @f4 0x1409b9000
-namespace ns_CombatBlackboardMember_CreateObject_void_CombatTacticalUtilities {
+namespace ns_CombatBlackboardMember_CreateObject_CombatTacticalUtilities_2 {
 // src: reasoned name (one instance of a container template; the first parameter is the unused owner). Puts a null
 // pointer in the slot when there is one (placement new).
-void CombatBlackboardMember_CreateObject_void_CombatTacticalUtilities(void* owner, void** slot)
+void CombatBlackboardMember_CreateObject_CombatTacticalUtilities_2(void* owner, void** slot)
 {
     new (slot) void*(0);
 }
-}   // namespace ns_CombatBlackboardMember_CreateObject_void_CombatTacticalUtilities
+}   // namespace ns_CombatBlackboardMember_CreateObject_CombatTacticalUtilities_2
 
 // @f4 0x1409b9010
 namespace ns_BSTDerivedCreator_CombatSuppressiveFireBehavior_CombatObjectBase_Destroy {
@@ -3940,12 +3940,12 @@ void ObjectDeleter::BSTDerivedCreator_CombatSuppressiveFireBehavior_CombatObject
 }   // namespace ns_BSTDerivedCreator_CombatSuppressiveFireBehavior_CombatObjectBase_Destroy
 
 // @f4 0x1409b9030
-namespace ns_CombatBlackboardMember_DestroyObject_CombatTacticalUtilities {
+namespace ns_CombatBlackboardMember_DestroyObject_CombatSuppressiveFireBehavior {
 // Does nothing (an empty override or callback).
-void CombatBlackboardMember_DestroyObject_CombatTacticalUtilities()
+void CombatBlackboardMember_DestroyObject_CombatSuppressiveFireBehavior()
 {
 }
-}   // namespace ns_CombatBlackboardMember_DestroyObject_CombatTacticalUtilities
+}   // namespace ns_CombatBlackboardMember_DestroyObject_CombatSuppressiveFireBehavior
 
 // @f4 0x1409b9040
 namespace ns_BSTArray_BSTTuple_BGSExplosion_float_BSScrapArrayAllocator_DestructItems {
@@ -3956,17 +3956,17 @@ void BSTArray_BSTTuple_BGSExplosion_float_BSScrapArrayAllocator_DestructItems()
 }   // namespace ns_BSTArray_BSTTuple_BGSExplosion_float_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x1409b9050
-namespace ns_BSTArray_DestructItems_CombatTacticalUtilities {
+namespace ns_BSTArray_DestructItems_BSTTuple_BSPointerHandle_Actor {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_CombatTacticalUtilities()
+void BSTArray_DestructItems_BSTTuple_BSPointerHandle_Actor()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_CombatTacticalUtilities
+}   // namespace ns_BSTArray_DestructItems_BSTTuple_BSPointerHandle_Actor
 
 // @f4 0x1409b9060
 namespace ns_CombatSuppressiveFireBehavior_GetClassType {
 extern uint32_t CombatSuppressiveFireBehavior_GetClassType_local_static_guard;
-extern const char string_540[];
+extern const char str_CombatSuppressiveFireBehavior[];
 extern uint32_t CombatSuppressiveFireBehavior_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -3974,20 +3974,20 @@ uint32_t CombatSuppressiveFireBehavior_GetClassType()
 {
     if ((CombatSuppressiveFireBehavior_GetClassType_local_static_guard & 1) == 0) {
         CombatSuppressiveFireBehavior_GetClassType_local_static_guard |= 1;
-        CombatSuppressiveFireBehavior_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_540);
+        CombatSuppressiveFireBehavior_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatSuppressiveFireBehavior);
     }
     return CombatSuppressiveFireBehavior_GetClassType_uiclassType;
 }
 }   // namespace ns_CombatSuppressiveFireBehavior_GetClassType
 
 // @f4 0x1409b90b0
-namespace ns_CombatBlackboardMember_GetObjectSize_CombatTacticalUtilities {
+namespace ns_CombatBlackboardMember_GetObjectSize_CombatSuppressiveFireBehavior {
 // src: reasoned — constant 8
-int CombatBlackboardMember_GetObjectSize_CombatTacticalUtilities()
+int CombatBlackboardMember_GetObjectSize_CombatSuppressiveFireBehavior()
 {
     return 8;
 }
-}   // namespace ns_CombatBlackboardMember_GetObjectSize_CombatTacticalUtilities
+}   // namespace ns_CombatBlackboardMember_GetObjectSize_CombatSuppressiveFireBehavior
 
 // @f4 0x1409b90c0
 namespace ns_Actor_GetSearchingInCombat {
@@ -4000,7 +4000,7 @@ unsigned Actor_GetSearchingInCombat(Obj* self) { return (self->m_value >> 14) & 
 }   // namespace ns_Actor_GetSearchingInCombat
 
 // @f4 0x1409b90d0
-namespace ns_BSTArray_Insert_CombatTacticalUtilities {
+namespace ns_BSTArray_Insert_Actor {
 // addr: 0x1409b90d0
 // src: PC_PDB_2019 0x1409b90d0
 // src: public symbol name BSTArray<BSTTuple<BSPointerHandle<Actor>,float>, BSScrapArrayAllocator>::Insert
@@ -4030,7 +4030,7 @@ inline bool InsertUninit(BSTArrayBase* self, const BSTArrayBase::IAllocatorFunct
 
 struct HandleFloatScrapArray
 {
-    bool BSTArray_Insert_CombatTacticalUtilities(uint32_t aiIndex, const HandleFloat& aValue);
+    bool BSTArray_Insert_Actor(uint32_t aiIndex, const HandleFloat& aValue);
 
     void* allocator;
     void* data;
@@ -4039,17 +4039,17 @@ struct HandleFloatScrapArray
     BSTArrayBase base;
 };
 
-bool HandleFloatScrapArray::BSTArray_Insert_CombatTacticalUtilities(uint32_t aiIndex, const HandleFloat& aValue)
+bool HandleFloatScrapArray::BSTArray_Insert_Actor(uint32_t aiIndex, const HandleFloat& aValue)
 {
     bool inserted = InsertUninit(&base, BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(reinterpret_cast<BSScrapArrayAllocator*>(this)), data, capacity, aiIndex, sizeof(HandleFloat));
     if (inserted)
         new (&static_cast<HandleFloat*>(data)[aiIndex]) HandleFloat(aValue);
     return inserted;
 }
-}   // namespace ns_BSTArray_Insert_CombatTacticalUtilities
+}   // namespace ns_BSTArray_Insert_Actor
 
 // @f4 0x1409b9150
-namespace ns_BSTArray_InsertUninitialized_CombatTacticalUtilities {
+namespace ns_BSTArray_InsertUninitialized_Actor {
 // A BSTArray on the scrap heap (allocator first, then the count).
 struct ScrapArrayForResize : public BSScrapArrayAllocator, public BSTArrayBase {
 };
@@ -4059,36 +4059,36 @@ void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, const BSTArrayBase::IA
 
 // src: reasoned name (BSScrapArray<T>::resize, one instance of the template). Sets the count to the given number of
 // 0x8-byte items, passing the current block and capacity with a scrap-allocator functor.
-void BSTArray_InsertUninitialized_CombatTacticalUtilities(ScrapArrayForResize* array, uint32_t count)
+void BSTArray_InsertUninitialized_Actor(ScrapArrayForResize* array, uint32_t count)
 {
     uint32_t capacity = array->capacity;
     void* data = array->data;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
     BSTArrayBase_InsertUninitialized(&static_cast<BSTArrayBase&>(*array), allocator, data, capacity, count, 0x8);
 }
-}   // namespace ns_BSTArray_InsertUninitialized_CombatTacticalUtilities
+}   // namespace ns_BSTArray_InsertUninitialized_Actor
 
 // @f4 0x1409b9190
-namespace ns_CombatBlackboardMember_LoadObject_CombatTacticalUtilities {
-void* CombatObjectT_Load_CombatObject_2(void* object);  // what the object gives
+namespace ns_CombatBlackboardMember_LoadObject_CombatSuppressiveFireBehavior {
+void* CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(void* object);  // what the object gives
 
 // src: reasoned name (the first parameter is the unused owner). Stores what the object gives in the result.
-void CombatBlackboardMember_LoadObject_CombatTacticalUtilities(void* owner, void* object, void** result)
+void CombatBlackboardMember_LoadObject_CombatSuppressiveFireBehavior(void* owner, void* object, void** result)
 {
-    *result = CombatObjectT_Load_CombatObject_2(object);
+    *result = CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(object);
 }
-}   // namespace ns_CombatBlackboardMember_LoadObject_CombatTacticalUtilities
+}   // namespace ns_CombatBlackboardMember_LoadObject_CombatSuppressiveFireBehavior
 
 // @f4 0x1409b91b0
-namespace ns_CombatBlackboardMember_MergeObjects_CombatTacticalUtilities {
+namespace ns_CombatBlackboardMember_MergeObjects_CombatSuppressiveFireBehavior {
 void CombatBlackboardUtilities_MergeObjects_CombatTacticalUtilities(void* first, void* second);  // the call
 
 // src: reasoned name. Calls 0x1409b91c0 with what both handles hold (the owner is unused).
-void CombatBlackboardMember_MergeObjects_CombatTacticalUtilities(void* owner, void* const* first, void* const* second)
+void CombatBlackboardMember_MergeObjects_CombatSuppressiveFireBehavior(void* owner, void* const* first, void* const* second)
 {
     CombatBlackboardUtilities_MergeObjects_CombatTacticalUtilities(*first, *second);
 }
-}   // namespace ns_CombatBlackboardMember_MergeObjects_CombatTacticalUtilities
+}   // namespace ns_CombatBlackboardMember_MergeObjects_CombatSuppressiveFireBehavior
 
 // @f4 0x1409b91c0
 namespace ns_CombatBlackboardUtilities_MergeObjects_CombatTacticalUtilities {
@@ -4100,7 +4100,7 @@ bool AlwaysFalseVariadic(...)
 }   // namespace ns_CombatBlackboardUtilities_MergeObjects_CombatTacticalUtilities
 
 // @f4 0x1409b91e0
-namespace ns_BSTArray_QAllocSize_CombatTacticalUtilities {
+namespace ns_BSTArray_QAllocSize_Actor {
 // src: reasoned name. An object with a uint32_t field at +0x8.
 struct FieldHolder_u32_8 {
     char unk00[0x8];
@@ -4108,11 +4108,11 @@ struct FieldHolder_u32_8 {
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-uint32_t BSTArray_QAllocSize_CombatTacticalUtilities(const FieldHolder_u32_8* holder)
+uint32_t BSTArray_QAllocSize_Actor(const FieldHolder_u32_8* holder)
 {
     return holder->field;
 }
-}   // namespace ns_BSTArray_QAllocSize_CombatTacticalUtilities
+}   // namespace ns_BSTArray_QAllocSize_Actor
 
 // @f4 0x1409b91f0
 namespace ns_CombatController_QCombatBehaviorController {
@@ -4262,34 +4262,34 @@ bool CombatSuppressiveFireBehavior_QUseDialogue(const Record* record)
 }   // namespace ns_CombatSuppressiveFireBehavior_QUseDialogue
 
 // @f4 0x1409b9280
-namespace ns_CombatBlackboardMember_SaveObject_CombatTacticalUtilities {
-void CombatObjectT_Save_BGSSaveGameBuffer_CombatSharedObject(void* first, void* second);  // the call
+namespace ns_CombatBlackboardMember_SaveObject_CombatSuppressiveFireBehavior {
+void CombatObjectT_Save_CombatSharedObject(void* first, void* second);  // the call
 
 // src: reasoned name. Calls 0x14108bd10 with the first argument and what the handle holds (the owner is unused).
-void CombatBlackboardMember_SaveObject_CombatTacticalUtilities(void* owner, void* first, void* const* second)
+void CombatBlackboardMember_SaveObject_CombatSuppressiveFireBehavior(void* owner, void* first, void* const* second)
 {
-    CombatObjectT_Save_BGSSaveGameBuffer_CombatSharedObject(first, *second);
+    CombatObjectT_Save_CombatSharedObject(first, *second);
 }
-}   // namespace ns_CombatBlackboardMember_SaveObject_CombatTacticalUtilities
+}   // namespace ns_CombatBlackboardMember_SaveObject_CombatSuppressiveFireBehavior
 
 // @f4 0x1409b9290
-namespace ns_BSTArray_SetAllocSize_CombatTacticalUtilities {
+namespace ns_BSTArray_SetAllocSize_Actor {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
-    void BSTArray_SetAllocSize_CombatTacticalUtilities(uint32_t count);
+    void BSTArray_SetAllocSize_Actor(uint32_t count);
 };
 
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_CombatTacticalUtilities(uint32_t count)
+void Array::BSTArray_SetAllocSize_Actor(uint32_t count)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 4);
 }
-}   // namespace ns_BSTArray_SetAllocSize_CombatTacticalUtilities
+}   // namespace ns_BSTArray_SetAllocSize_Actor
 
 // @f4 0x1409b92f0
 namespace ns_BSTArray_BSTTuple_float_CombatController_BSTArrayHeapAllocator_Swap {
@@ -4362,37 +4362,37 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatTacticalUtilities
 
 // @f4 0x142a732b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatTacticalUtilities {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTacticalUtilities {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTacticalUtilities;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTacticalUtilities;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatTacticalUtilities()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTacticalUtilities()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTacticalUtilities);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTacticalUtilities);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatTacticalUtilities
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTacticalUtilities
 
 // @f4 0x142a732c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatTacticalUtilities_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTacticalUtilities {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTacticalUtilities_2;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTacticalUtilities;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatTacticalUtilities_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTacticalUtilities()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTacticalUtilities_2);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTacticalUtilities);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatTacticalUtilities_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTacticalUtilities
 
 // @f4 0x142a732d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatTacticalUtilities_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTacticalUtilities {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTacticalUtilities_3;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTacticalUtilities;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatTacticalUtilities_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTacticalUtilities()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTacticalUtilities_3);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTacticalUtilities);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatTacticalUtilities_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTacticalUtilities
 
 // @f4 0x142a732e0
 namespace ns_init_CombatEventT_CombatSuppressiveFireRequest_uiEventID_CombatTacticalUtilities {
@@ -4415,8 +4415,8 @@ struct KeyObject {
 
 extern KeyObject CombatSuppressiveFireBehaviorKey;
 extern char CombatBlackboardKey_CombatSuppressiveFireBehavior_vftable;
-extern char string_541;
-extern __declspec(thread) int etMemContextS_2;
+extern char str_SuppressiveFireBehavior;
+extern __declspec(thread) int etMemContextS;
 
 void CombatBlackboardMemberBase_ctor(KeyObject* object, const char* name);
 void* BSTSingletonImplicit_CombatBlackboardManager_QInstance();
@@ -4426,13 +4426,13 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_CombatSuppressiveFireBehaviorKey() {
-    CombatBlackboardMemberBase_ctor(&CombatSuppressiveFireBehaviorKey, &string_541);
+    CombatBlackboardMemberBase_ctor(&CombatSuppressiveFireBehaviorKey, &str_SuppressiveFireBehavior);
     CombatSuppressiveFireBehaviorKey.vtable = &CombatBlackboardKey_CombatSuppressiveFireBehavior_vftable;
-    int saved = etMemContextS_2;
-    etMemContextS_2 = 0x71;
+    int saved = etMemContextS;
+    etMemContextS = 0x71;
     void* manager = BSTSingletonImplicit_CombatBlackboardManager_QInstance();
     CombatBlackboardManager_AddMember(manager, &CombatSuppressiveFireBehaviorKey);
-    etMemContextS_2 = saved;
+    etMemContextS = saved;
     return atexit_atonexit(atexit_CombatSuppressiveFireBehaviorKey);
 }
 }   // namespace ns_init_CombatSuppressiveFireBehaviorKey
@@ -4499,11 +4499,11 @@ void init_DEG_45_CombatTacticalUtilities()
 // @f4 0x142a73420
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatTacticalUtilities {
 extern unsigned char EmptyIdentifierSC_CombatTacticalUtilities[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_CombatTacticalUtilities()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_CombatTacticalUtilities, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatTacticalUtilities, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatTacticalUtilities
 
@@ -4601,7 +4601,7 @@ namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEnt
 // dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'  // src: PDB 1.10.155
 
 // One past the end of the 2^21-entry handle table cleared here.  // src: PDB 1.10.155
-extern unsigned char BSTSingletonSDMBase_pinstanceS_3[];
+extern unsigned char BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // Handle table object with the reference count and the release slot.  // src: PDB 1.10.155
 struct BSHandleRefObject  // src: PDB 1.10.155
@@ -4621,7 +4621,7 @@ struct HandleEntry  // src: PDB 1.10.155
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTacticalUtilities()
 {
     int index = 0x1FFFFF;
-    HandleEntry* pEntry = reinterpret_cast<HandleEntry*>(BSTSingletonSDMBase_pinstanceS_3);
+    HandleEntry* pEntry = reinterpret_cast<HandleEntry*>(BSTSingletonSDMBase_pinstanceS_Pathing);
     do
     {
         --pEntry;
@@ -4633,31 +4633,31 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTacticalUtilities
 
 // @f4 0x142bc5e20
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTacticalUtilities {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTacticalUtilities {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTacticalUtilities()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTacticalUtilities()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTacticalUtilities
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTacticalUtilities
 
 // @f4 0x142bc5e30
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTacticalUtilities_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTacticalUtilities {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTacticalUtilities_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTacticalUtilities()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTacticalUtilities_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTacticalUtilities
 
 // @f4 0x142bc5e40
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTacticalUtilities_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTacticalUtilities {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTacticalUtilities_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTacticalUtilities()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTacticalUtilities_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTacticalUtilities
 
 // @f4 0x142bc5e50
 namespace ns_atexit_CombatSuppressiveFireBehaviorKey {

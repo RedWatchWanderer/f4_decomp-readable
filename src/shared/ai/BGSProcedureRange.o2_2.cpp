@@ -1,858 +1,591 @@
 // Functions of shared/ai/BGSProcedureRange in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "BSTArray.h"
-#include <new>
-#include "NiPoint3.h"
-#include "hkPlanarPrelude.h"
-#include <string.h>
+#include <float.h>
 #include <intrin.h>
+#include "BSTArray.h"
+#include "MemoryManager.h"
+#include "NiPoint3.h"
+#include "NiRefObject.h"
+#include <stdlib.h>
+#include <type_traits>
+#include <new>
+#include "Actor.h"
+#include "BSPointerHandle.h"
+#include "BSTArray_inst.h"
+#include <string.h>
 #include "BSSpinLock.h"
-#include <xmmintrin.h>
+#include <stdint.h>
 
-// @f4 0x140026010
-namespace ns_BSTScatterTableKernel_SetAt_BGSProcedureRange_4 {
-struct HashEntry
+// @f4 0x140018810
+namespace ns_BGSProcedureRangeExecState_AddInvalidWaypoint {
+// src: PC_PDB_2019 0x140018810
+
+struct NiPoint3
 {
-    uint32_t key;
-    uintptr_t value;
-    HashEntry* next;
+    float x;
+    float y;
+    float z;
+
+    NiPoint3() {}
+    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
 };
 
-struct HashTable
+struct BSNavmeshWaypoint
 {
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    NiPoint3 Position;
+    unsigned short usTriangleIndex;
+    unsigned int uiFlags;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSProcedureRange_2(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
-
-bool BSTScatterTableKernel_SetAt_BGSProcedureRange_4(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
-{
-    bool inserted = false;
-    if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
-            bucket->next = table->chainEnd;
-            --table->freeCount;
-        } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSProcedureRange_2(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
-            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
-            } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
-                bucket->next = table->chainEnd;
-            }
-        }
-        inserted = true;
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSProcedureRange_4
-
-// @f4 0x140026160
-namespace ns_BSTBTreePolicy_SetAtImpl_BSFixedString_Setting {
-struct Chunk {
-    char pad[0x40];
-    Chunk* next;
-    char pad2[0x20];
-    uint32_t zero;
-};
-struct S {
-    uint32_t a;
-    uint32_t count;
-    Chunk* cur;
-    Chunk* free;
-};
-extern Chunk* BSTObjectArenaHeapAlloc_Allocate(void*, uint32_t);
-extern void BSTBTreePolicy_InsertEntry_BGSProcedureRange_2(S*, Chunk**, void*, void*, void*, bool);
-
-void BSTBTreePolicy_SetAtImpl_BSFixedString_Setting(S* self, void* a, void* b)
-{
-    if (self->cur == nullptr) {
-        Chunk* chunk;
-        if (self->free) {
-            chunk = self->free;
-            self->free = chunk->next;
-        } else {
-            chunk = BSTObjectArenaHeapAlloc_Allocate(self, 0x80);
-            self->count += 4;
-        }
-        chunk->zero = 0;
-        self->cur = chunk;
-        chunk->next = nullptr;
-    }
-    void* tmp;
-    BSTBTreePolicy_InsertEntry_BGSProcedureRange_2(self, &self->cur, a, b, &tmp, false);
-}
-}   // namespace ns_BSTBTreePolicy_SetAtImpl_BSFixedString_Setting
-
-// @f4 0x1400261f0
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSProcedureRange_3 {
-// Inserts a key and its value into a scatter table keyed by 32-bit values, growing the table until the
-// insertion succeeds.
-
-typedef unsigned int uint32_t;
-
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);  // the engine's hash of a 32-bit key
-
-inline uint32_t HashKey(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
-    return hash;
-}
-
-class TableValue;  // the value type, passed through by reference only
-
-// A BSTScatterTable keyed by 32-bit values; a private stand-in until include/ has the type.
-class ScatterTable
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
-    struct Entry;
-
-    // Inserts into a table with room; false when it has none. The last argument is a one-byte out flag.
-    bool BSTScatterTableKernel_SetAt_BGSProcedureRange(Entry* table, uint32_t hash, const uint32_t& key, const TableValue& value, bool& flag);
-    void BSTScatterTableBase_Rehash_BGSProcedureRange();  // grows the table
-    void BSTScatterTableBase_SetAtImpl_BGSProcedureRange_3(const uint32_t& key, const TableValue& value);
-
-    unsigned char unknown000[0x20];
-    Entry* entries;
-};
-
-void ScatterTable::BSTScatterTableBase_SetAtImpl_BGSProcedureRange_3(const uint32_t& key, const TableValue& value)
-{
-    uint32_t hash = HashKey(key);
-    bool flag;
-    while (!BSTScatterTableKernel_SetAt_BGSProcedureRange(entries, hash, key, value, flag))
-        BSTScatterTableBase_Rehash_BGSProcedureRange();
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSProcedureRange_3
-
-// @f4 0x140026280
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSProcedureRange_4 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSProcedureRange_2(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_BGSProcedureRange_2(HashMap* map);
-
-inline uint32_t CalcHash(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_BGSProcedureRange_4(HashMap* map, const uint32_t* key, void* value)
-{
-    uint32_t hash = CalcHash(*key);
-    bool existed;
-    while (!BSTScatterTableKernel_SetAt_BGSProcedureRange_2(map, map->entries, hash, key, value, &existed))
+    T* AddUninitialized()
     {
-        BSTScatterTableBase_Rehash_BGSProcedureRange_2(map);
+        BSTArrayAllocatorFunctor<Allocator> allocatorFunctor(this);
+        uint32_t index = BSTArrayBase::AddUninitialized(allocatorFunctor, capacity, sizeof(T));
+        if (index == (uint32_t)-1)
+            return 0;
+        return (T*)data + index;
     }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSProcedureRange_4
 
-// @f4 0x140026520
-namespace ns_BSTArray_SetSize_BGSProcedureRange {
-struct BGSProcedureRangeExecState_WaypointRecord;  // BGSProcedureRangeExecState::WaypointRecord
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>
-struct BGSProcedureRangeExecState_WaypointRecordArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
+    void Add(const T& item)
+    {
+        T* added = AddUninitialized();
+        if (added != 0)
+            *added = item;
+    }
 };
 
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BGSProcedureRangeExecState_WaypointRecordArray::SetSize(uint32_t newSize)
+template <class T, class U>
+struct ArrayEqualFunctor
 {
-    bool result = true;
-    if (newSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (newSize == size) {
-        result = true;
-    } else if (newSize > capacity) {
-        if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 28  /* sizeof(BGSProcedureRangeExecState::WaypointRecord) */);
-        } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 28  /* sizeof(BGSProcedureRangeExecState::WaypointRecord) */);
-        }
-    }
-    if (result) {
-        size = newSize;
-    }
-    return result;
-}
-}   // namespace ns_BSTArray_SetSize_BGSProcedureRange
-
-// @f4 0x1400265b0
-namespace ns_BSTArray_SetSize_BGSProcedureRange_2 {
-struct Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void clear() {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    // src: reasoned name
-    bool __fastcall Resize(uint32_t a_newSize);
+    ArrayEqualFunctor() {}
 };
 
-extern "C" {
-    bool __fastcall BSTArrayHeapAllocator_Allocate(void* a_alloc, uint32_t a_cap, uint32_t a_elemSz);
-    bool __fastcall BSTArrayHeapAllocator_Reallocate(void* a_alloc, uint32_t a_cap, uint32_t a_oldSize, uint32_t a_copyIdx, uint32_t a_zero, uint32_t a_elemSz);
-}
+template <class T, class Compare, class Allocator, class U>
+uint32_t Find(const BSTArray<T, Allocator>& array, const U& item, uint32_t startIndex, const Compare& compare);
 
-static __forceinline void ConstructRange(uint32_t* a_start, uint32_t a_count) {
-    if (a_count != 0) {
-        size_t i = a_count;
-        do {
-            new (a_start) uint32_t();
-            ++a_start;
-        } while (--i);
+class BGSProcedureRangeExecState
+{
+public:
+    struct WaypointRecord
+    {
+        float fRange;
+        float fTime;
+        NiPoint3 Position;
+        unsigned short usTriangleIndex;
+        unsigned int uiFlags;
+
+        WaypointRecord() {}
+
+        WaypointRecord(float range, float time, float ax, float ay, float az, unsigned short tri, unsigned int fl)
+            : fTime(time), fRange(range), Position(ax, ay, az), usTriangleIndex(tri), uiFlags(fl) {}
+    };
+
+    void AddInvalidWaypoint(const BSNavmeshWaypoint& arWaypoint, float afCurrentTime);
+
+    uint8_t unk00[0x60];
+    BSTArray<WaypointRecord, BSTArrayHeapAllocator> InvalidWaypoints;
+};
+
+void BGSProcedureRangeExecState::AddInvalidWaypoint(const BSNavmeshWaypoint& arWaypoint, float afCurrentTime)
+{
+    float x = arWaypoint.Position.x;
+    float y = arWaypoint.Position.y;
+    float z = arWaypoint.Position.z;
+    unsigned short triangleIndex = arWaypoint.usTriangleIndex;
+    unsigned int flags = arWaypoint.uiFlags;
+
+    uint32_t index;
+    {
+        WaypointRecord wpr;
+        wpr.fRange = -FLT_MAX;
+        wpr.fTime = afCurrentTime;
+        wpr.Position.x = x;
+        wpr.Position.y = y;
+        wpr.Position.z = z;
+        wpr.usTriangleIndex = triangleIndex;
+        wpr.uiFlags = flags;
+
+        index = Find(InvalidWaypoints, wpr, 0, ArrayEqualFunctor<WaypointRecord, WaypointRecord>());
+    }
+
+    if (index == (uint32_t)-1)
+    {
+        WaypointRecord* added = InvalidWaypoints.AddUninitialized();
+        if (added != 0)
+        {
+            new (added) WaypointRecord(-FLT_MAX, afCurrentTime, x, y, z, triangleIndex, flags);
+        }
     }
 }
+}   // namespace ns_BGSProcedureRangeExecState_AddInvalidWaypoint
 
-bool __fastcall Array::Resize(uint32_t a_newSize) {
-    bool ok = true;
-    if (a_newSize == 0) {
-        clear();
-    } else if (a_newSize == size) {
-        ok = true;
-    } else if (a_newSize > capacity) {
-        if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, a_newSize, sizeof(uint32_t));
-        } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, a_newSize, size, 0, 0, sizeof(uint32_t));
-        }
-        if (ok) {
-            ConstructRange(reinterpret_cast<uint32_t*>(data) + size, a_newSize - size);
-        }
-    } else if (a_newSize >= size) {
-        ConstructRange(reinterpret_cast<uint32_t*>(data) + size, a_newSize - size);
+// @f4 0x14001cd50
+namespace ns_BSTArray_CopyTo_BGSProcedureRangeExecState {
+struct WaypointRecordPoint
+{
+    WaypointRecordPoint& operator=(const WaypointRecordPoint& arOther)
+    {
+        x = arOther.x;
+        y = arOther.y;
+        z = arOther.z;
+        return *this;
     }
+
+    float x;
+    float y;
+    float z;
+};
+
+class BGSProcedureRangeExecState
+{
+public:
+    struct WaypointRecord
+    {
+        uint32_t unk00;
+        uint32_t unk04;
+        WaypointRecordPoint kPoint;
+        uint16_t unk14;
+        uint32_t unk18;
+    };
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    struct const_iterator {
+        const_iterator(const T* apCurrent) : pCurrent(apCurrent) {}
+        const T& operator*() const { return *pCurrent; }
+        const_iterator& operator++()
+        {
+            ++pCurrent;
+            return *this;
+        }
+        bool operator!=(const const_iterator& arOther) const { return pCurrent != arOther.pCurrent; }
+        const T* pCurrent;
+    };
+
+    const_iterator begin() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(Allocator::data)); }
+    const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(Allocator::data) + size); }
+    T& operator[](uint32_t auiIndex) { return static_cast<T*>(Allocator::data)[auiIndex]; }
+
+    uint32_t Add(const T& arItem);
+    bool SetSize(uint32_t auiSize);
+
+    template <class T2, class Allocator2>
+    bool CopyTo(BSTArray<T2, Allocator2>& arDestArray) const;
+};
+
+// src: PC_PDB_2019 0x14001cd50
+template <>
+template <>
+bool BSTArray<BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>::CopyTo<BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>(BSTArray<BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>& arDestArray) const
+{
+    bool bResult = false;
+    if (arDestArray.size >= size)
+    {
+        uint32_t uiIndex = 0;
+        for (auto& rItem : *this)
+            arDestArray[uiIndex++] = rItem;
+        arDestArray.SetSize(size);
+        bResult = true;
+    }
+    else
+    {
+        const uint32_t uiCapacity = arDestArray.capacity;
+        if (uiCapacity >= size || arDestArray.SetAllocSize(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&arDestArray), uiCapacity, size, sizeof(BGSProcedureRangeExecState::WaypointRecord)))
+        {
+            const uint32_t uiDestSize = arDestArray.size;
+            uint32_t uiIndex = 0;
+            for (auto& rItem : *this)
+            {
+                if (uiIndex < uiDestSize)
+                    arDestArray[uiIndex++] = rItem;
+                else
+                    arDestArray.Add(rItem);
+            }
+            bResult = true;
+        }
+    }
+    return bResult;
+}
+}   // namespace ns_BSTArray_CopyTo_BGSProcedureRangeExecState
+
+// @f4 0x14001e930
+namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureRangeParamTypes_ctor {
+// The constructor of BGSProcedureTyped<BGSProcedureBase, kProcedureRangeParamTypes>: builds the procedure base
+// (an empty parameter array, a cleared flag and two cleared fields), then sets its own vtable.
+// src: RTTI (the two vtables it stores and the template arguments in their names)
+
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);  // BSTArrayHeapAllocator's constructor
+void BSTArrayBase_ctor(BSTArrayBase* a_base);                 // BSTArrayBase's constructor
+
+struct BGSProcedureParamInfo;  // src: RTTI (the template argument's type)
+extern const BGSProcedureParamInfo kProcedureRangeParamTypes[];  // src: RTTI (the template argument)
+
+// One BSTArray: its heap block, then its count.
+struct ParamArray {
+    ParamArray()
+    {
+        BSTArrayHeapAllocator_ctor(&allocator);
+        BSTArrayBase_ctor(&base);
+    }
+    ~ParamArray();
+
+    BSTArrayHeapAllocator allocator;  // 00
+    BSTArrayBase          base;       // 10
+};
+
+// The procedure's parameters and whether they are set.
+struct ParamList {
+    ParamList() { flag = false; }
+
+    ParamArray array;  // 00
+    bool                 flag;   // 18
+};
+
+// The base of every AI procedure.  src: RTTI
+class BGSProcedureBase {
+public:
+    BGSProcedureBase() : unk28(0), unk30(0) {}
+    virtual ~BGSProcedureBase();
+
+    ParamList  params;  // 08
+    uint32_t             unk28;   // 28
+    uint64_t             unk30;   // 30
+};
+
+// A procedure with a fixed table of parameter types.  src: RTTI
+template <class Base, const BGSProcedureParamInfo* PARAMS>
+class BGSProcedureTyped : public Base {
+public:
+    BGSProcedureTyped();
+    virtual ~BGSProcedureTyped();
+};
+
+template <class Base, const BGSProcedureParamInfo* PARAMS>
+BGSProcedureTyped<Base, PARAMS>::BGSProcedureTyped()
+{
+}
+
+template BGSProcedureTyped<BGSProcedureBase, kProcedureRangeParamTypes>::BGSProcedureTyped();
+}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureRangeParamTypes_ctor
+
+// @f4 0x140020f40
+namespace ns_BSContainer_HashMapDeleter_operator_call_RangeLeaderInfo {
+// The deleter a hash map of actor handles to range-leader records is visited with: each record is destroyed (its
+// follower array gives its block back) and its memory returned to the main heap; the visit goes on.
+// Names from the PDB (src: PDB 1.10.155): BSContainer::HashMapDeleter, ForEachResult and its values, RangeLeaderInfo
+// with FollowersA, the pointer handle types with iBits, MemoryManager::UpdateInitState (in a comment).
+// BSTArrayHeapAllocator::Deallocate and MemoryManager::Deallocate are bound by name; the array's base destructors are
+// called by placeholder as include/ BSTArray.h says. The other types are private stand-ins until include/ has them.
+
+extern MemoryManager MemoryManager_Instance_cbuffer;   // the main heap
+extern int32_t MemoryManager_Instance_uiinitFence;         // its initialization state
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);   // MemoryManager::UpdateInitState (src: PDB 1.10.155)
+
+inline MemoryManager& GetMemoryManager()
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Instance_cbuffer;
+}
+
+void BSTArrayBase_dtor(BSTArrayBase* base);                 // BSTArrayBase's destructor
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);   // BSTArrayHeapAllocator's destructor
+
+// A BSTArray over the heap allocator; only its teardown is modelled.
+template <class T>
+struct BSTArray
+{
+    ~BSTArray()
+    {
+        if (allocator.data)
+        {
+            allocator.Deallocate();
+            base.size = 0;
+        }
+        BSTArrayBase_dtor(&base);
+        BSTArrayHeapAllocator_dtor(&allocator);
+    }
+
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase          base;
+};
+
+class Actor;   // src: RTTI
+
+// src: PDB 1.10.155 (member)
+class BSUntypedPointerHandle
+{
+public:
+    uint32_t iBits;
+};
+
+template <class T>
+class BSPointerHandle : public BSUntypedPointerHandle {};   // src: PDB 1.10.155
+
+// src: PDB 1.10.155 (type and member names)
+class RangeLeaderInfo
+{
+public:
+    uint8_t                            unknown000[0x8];
+    BSTArray<BSPointerHandle<Actor> >  FollowersA;   // 08
+};
+
+namespace BSContainer {
+
+// src: PDB 1.10.155
+enum ForEachResult
+{
+    Stop,
+    Continue,
+    SkipChildren
+};
+
+// src: PDB 1.10.155
+template <class Key, class Value>
+class HashMapDeleter
+{
+public:
+    ForEachResult operator()(const Key& key, Value item);
+};
+
+}
+
+template <>
+BSContainer::ForEachResult BSContainer::HashMapDeleter<BSPointerHandle<Actor>, RangeLeaderInfo*>::operator()(
+    const BSPointerHandle<Actor>&, RangeLeaderInfo* item)
+{
+    if (item)
+    {
+        item->~RangeLeaderInfo();
+        GetMemoryManager().Deallocate(item, false);
+    }
+    return Continue;
+}
+}   // namespace ns_BSContainer_HashMapDeleter_operator_call_RangeLeaderInfo
+
+// @f4 0x140021c40
+namespace ns_BSTArray_Add_MovementMessageUpdateRequestImmediate {
+// Array object: the heap block (data and capacity) followed by the element count.
+struct PointerArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
+uint32_t BSTArray_Add_MovementMessageUpdateRequestImmediate(PointerArray* array, void* const& item) {
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
+    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (index != 0xffffffff) {
+        void** elements = static_cast<void**>(array->allocator.data);
+        void** slot = &elements[index];
+        if (slot) {
+            *slot = item;
+        }
+    }
+    return index;
+}
+}   // namespace ns_BSTArray_Add_MovementMessageUpdateRequestImmediate
+
+// @f4 0x140021ca0
+namespace ns_BSTArray_Add_BGSProcedureRangeExecState {
+struct Outer {
+    uint64_t* data;
+    uint32_t count;
+    uint32_t f12;
+    BSTArrayBase array;
+};
+
+struct Item {
+    uint32_t a, b, c, d, e;
+    uint16_t f;
+    uint16_t pad;
+    uint32_t g;
+};
+
+uint32_t BSTArray_Add_BGSProcedureRangeExecState(Outer* self, Item* src)
+{
+    uint32_t count = self->count;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> f((BSTArrayHeapAllocator*)self);
+    uint32_t idx = self->array.AddUninitialized(f, count, 0x1c);
+    if (idx != 0xFFFFFFFFu) {
+        Item* slot = &((Item*)self->data)[idx];
+        if (slot) {
+            slot->a = src->a;
+            slot->b = src->b;
+            slot->c = src->c;
+            slot->d = src->d;
+            slot->e = src->e;
+            slot->f = src->f;
+            slot->g = src->g;
+        }
+    }
+    return idx;
+}
+}   // namespace ns_BSTArray_Add_BGSProcedureRangeExecState
+
+// @f4 0x140021d30
+namespace ns_BSTArray_Add_BGSProcedureRange {
+struct UInt32Array
+{
+	BSTArrayHeapAllocator allocator;
+	BSTArrayBase base;
+
+	__forceinline uint32_t PushBack(const uint32_t& item)
+	{
+		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
+		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(uint32_t));
+		if (index != 0xFFFFFFFF)
+			new (&static_cast<uint32_t*>(allocator.data)[index]) uint32_t(item);
+		return index;
+	}
+};
+
+// Appends one value to the array, growing it through the heap allocator when needed; returns the new index.
+uint32_t BSTArray_Add_BGSProcedureRange(UInt32Array* array, const uint32_t* value)
+{
+	return array->PushBack(*value);
+}
+}   // namespace ns_BSTArray_Add_BGSProcedureRange
+
+// @f4 0x1400241b0
+namespace ns_BSTArray_InitialReserve_BGSProcedureRangeExecState {
+void BSTArrayBase_InitialReserve(void*, void*, uint32_t, uint32_t);
+
+void BSTArray_InitialReserve_BGSProcedureRangeExecState(void* self, uint32_t count)
+{
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)self);
+    BSTArrayBase_InitialReserve((char*)self + 0x10, &functor, count, 0x1c);
+}
+}   // namespace ns_BSTArray_InitialReserve_BGSProcedureRangeExecState
+
+// @f4 0x140024230
+namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Insert {
+struct Arr {
+    void* data;
+    uint32_t capacity;
+    uint32_t pad;
+    BSTArrayBase base;
+};
+
+bool BSTArrayBase_InsertUninitialized(void*, void*, void*, uint32_t, uint32_t, uint32_t);
+void BSPathingNode_ctor_2(void*, void*);
+
+bool BSTArray_BSPathingNode_BSTArrayHeapAllocator_Insert(Arr* self, uint32_t index, void* value)
+{
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)self);
+    bool ok = BSTArrayBase_InsertUninitialized(&self->base, &functor, self->data, self->capacity, index, 0x48);
     if (ok) {
-        size = a_newSize;
+        void* p = (char*)self->data + (uint64_t)index * 72;
+        if (p)
+            BSPathingNode_ctor_2(p, value);
     }
     return ok;
 }
-}   // namespace ns_BSTArray_SetSize_BGSProcedureRange_2
+}   // namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Insert
 
-// @f4 0x1400266c0
-namespace ns_bhkPickData_SetStartEnd_NiPoint3_NiPoint3 {
-// 0x1400266c0
-// bhkPickData::SetStartEnd(NiPoint3 const& arStart, NiPoint3 const& arEnd)
-//
-// Both points are scaled by the shared BGS->Havok float scale into hkVector4f
-// temporaries built lane by lane (W = 0). The cast direction is their difference
-// with its W lane taken from the zero vector, its negative zeros cleared, and the
-// inverse direction is built with the SET_MAX reciprocal (rcpps plus one Newton
-// step, a huge signed value on zero lanes); the integer octant mask for the query
-// rides in the W lane of the inverse direction.
-
-extern "C" { extern const float fBS2HkScaleSC_BGSProcedureRange; }
-extern "C" { extern const __declspec(align(16)) hkInt32 g_vectorfConstants_3_m128_f32_0[4]; }
-
-class hknpRayCastQuery
-{
-public:
-    char m_pad0[0x20];
-    hkVector4f m_from;            // +0x20
-    hkVector4f m_direction;       // +0x30
-    hkVector4f m_invDirection;    // +0x40
-};
-
-class bhkPickData
-{
-public:
-    void SetStartEnd(const NiPoint3& arStart, const NiPoint3& arEnd);
-
-    hknpRayCastQuery npCastQuery;  // +0x00
-};
-
-// src: PC_PDB_2019 0x1400266c0
-void bhkPickData::SetStartEnd(const NiPoint3& arStart, const NiPoint3& arEnd)
-{
-    hkVector4f to;
-    to.m_quad.m128_f32[0] = fBS2HkScaleSC_BGSProcedureRange * arEnd.x;
-    to.m_quad.m128_f32[1] = fBS2HkScaleSC_BGSProcedureRange * arEnd.y;
-    to.m_quad.m128_f32[2] = fBS2HkScaleSC_BGSProcedureRange * arEnd.z;
-    to.m_quad.m128_f32[3] = 0.0f;
-
-    hkVector4f from;
-    from.m_quad.m128_f32[0] = fBS2HkScaleSC_BGSProcedureRange * arStart.x;
-    from.m_quad.m128_f32[1] = fBS2HkScaleSC_BGSProcedureRange * arStart.y;
-    from.m_quad.m128_f32[2] = fBS2HkScaleSC_BGSProcedureRange * arStart.z;
-    from.m_quad.m128_f32[3] = 0.0f;
-
-    hkVector4f zero;
-    zero.setZero();
-
-    hkVector4f dir;
-    dir.setSub(to, from);
-    dir.m_quad = _mm_shuffle_ps(dir.m_quad, _mm_unpackhi_ps(dir.m_quad, *(const __m128*)g_vectorfConstants_3_m128_f32_0), 0xc4);
-    dir.m_quad = _mm_andnot_ps(_mm_cmpeq_ps(zero.m_quad, dir.m_quad), dir.m_quad);
-
-    hkVector4f zeroM;
-    zeroM.setZero();
-
-    hkVector4f inv;
-    hkVector4_AdvancedInterface::unrollf_setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_MAX>::apply(inv.m_quad, dir);
-    inv.setInt24W(zeroM.lessEqual(dir).getMask() & 7);
-
-    npCastQuery.m_from = from;
-    npCastQuery.m_direction = dir;
-    npCastQuery.m_invDirection = inv;
-}
-}   // namespace ns_bhkPickData_SetStartEnd_NiPoint3_NiPoint3
-
-// @f4 0x140026870
-namespace ns_BSTBTreePolicy_ShiftLeft_BGSProcedureRange {
-struct WideSlot {
-    uint64_t first;
-    uint64_t second;
-};
-
-struct SlotTable {
-    void BSTBTreePolicy_ShiftLeft_BGSProcedureRange(uint32_t index, uint32_t last);
-
-    WideSlot wide[4];
-    uint64_t unk40;
-    uint64_t narrow[8];
-};
-
-// Removes the entries from index up to last by shifting both arrays down.
-void SlotTable::BSTBTreePolicy_ShiftLeft_BGSProcedureRange(uint32_t index, uint32_t last) {
-    uint32_t count = last - index;
-    if (count) {
-        memmove_s(wide + index, count * sizeof(WideSlot), wide + index + 1, count * sizeof(WideSlot));
-        memmove_s(narrow + index, count * sizeof(uint64_t), narrow + index + 1, count * sizeof(uint64_t));
-    }
-}
-}   // namespace ns_BSTBTreePolicy_ShiftLeft_BGSProcedureRange
-
-// @f4 0x1400268e0
-namespace ns_BSTBTreePolicy_ShiftRight_BGSProcedureRange {
-// src: Fallout 4 executable; shifts two overlapping ranges one element forward.
-void ShiftInsertRanges(uint8_t* base, uint32_t index, uint32_t endIndex)
-{
-    const uint32_t count = endIndex - index;
-    if (count != 0) {
-        const size_t firstBytes = static_cast<size_t>(count) * 16;
-        const size_t start = index;
-        uint8_t* const first = base + start * 16;
-        memmove_s(first + 16, firstBytes, first, firstBytes);
-
-        const size_t secondBytes = static_cast<size_t>(count) * 8;
-        const uint8_t* const second = (base + 0x48) + start * 8;
-        memmove_s(base + (start + 10) * 8, secondBytes, second, secondBytes);
-    }
-}
-}   // namespace ns_BSTBTreePolicy_ShiftRight_BGSProcedureRange
-
-// @f4 0x140026a20
-namespace ns_NiPoint3A_Unitize {
-extern __m128 DirectX_g_XMInfinity;
-
-void NiPoint3A_Unitize(void* p)
-{
-    float* pf = (float*)p;
-    __m128 v = _mm_load_ps(pf);
-    __m128 s = _mm_mul_ps(v, v);
-    __m128 t = _mm_shuffle_ps(s, s, 0x99);
-    s = _mm_add_ss(s, t);
-    t = _mm_shuffle_ps(t, t, 0x55);
-    s = _mm_add_ss(s, t);
-    __m128 len = _mm_sqrt_ps(_mm_shuffle_ps(s, s, 0));
-    __m128 zero = _mm_setzero_ps();
-    __m128 cd = _mm_load_ps((float*)&DirectX_g_XMInfinity);
-    __m128 m1 = _mm_cmpneq_ps(len, zero);
-    __m128 m2 = _mm_cmpneq_ps(cd, len);
-    __m128 r = _mm_and_ps(_mm_div_ps(v, len), m1);
-    r = _mm_and_ps(r, m2);
-    _mm_store_ps(pf, r);
-}
-}   // namespace ns_NiPoint3A_Unitize
-
-// @f4 0x140026a70
-namespace ns_BSAutoLockDefaultPolicy_BSSpinLock_Unlock {
-void BSAutoLockDefaultPolicy_BSSpinLock_Unlock(BSSpinLock* lock)
-{
-    uint32_t c = lock->lockCount;
-    uint32_t next = c - 1;
-    if (next == 0) {
-        lock->owningThread = next;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lock->lockCount, (long)next, (long)c);
-    } else {
-        _InterlockedDecrement((long*)&lock->lockCount);
-    }
-}
-}   // namespace ns_BSAutoLockDefaultPolicy_BSSpinLock_Unlock
-
-// @f4 0x140026a90
-namespace ns_BSAutoLockReadLockPolicy_BSReadWriteLock_Unlock {
-extern "C" void BSReadWriteLock_UnlockRead(void* self);
-// src: PC_PDB_2019 0x140026a90
-void BSAutoLockReadLockPolicy_BSReadWriteLock_Unlock(void* self) { BSReadWriteLock_UnlockRead(self); }
-}   // namespace ns_BSAutoLockReadLockPolicy_BSReadWriteLock_Unlock
-
-// @f4 0x140026aa0
-namespace ns_BSSpinLock_Unlock {
-void BSSpinLock_Unlock(BSSpinLock* lock)
-{
-    uint32_t c = lock->lockCount;
-    uint32_t next = c - 1;
-    if (next == 0) {
-        lock->owningThread = next;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lock->lockCount, (long)next, (long)c);
-    } else {
-        _InterlockedDecrement((long*)&lock->lockCount);
-    }
-}
-}   // namespace ns_BSSpinLock_Unlock
-
-// @f4 0x140026ac0
-namespace ns_BSTEventSource_MovementMessageUpdateRequestImmediate_UnregisterSink {
-extern "C" {
+// @f4 0x140025040
+namespace ns_BSTEventSource_MovementMessageUpdateRequestImmediate_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_BGSProcedureRange(void* array, uint32_t index, uint32_t count);
-}
 
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    long count = static_cast<long>(lock.lockCount);
-    if (count - 1 == 0) {
-        lock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lock.lockCount, 0, count);
-    } else {
-        _InterlockedDecrement((long*)&lock.lockCount);
-    }
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
+// A BSTArray of pointers: heap block, then the count.
+struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
+{
+    uint32_t Find(void* item) const
+    {
+        uint32_t index = 0xFFFFFFFF;
+        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
+        {
+            if (static_cast<void**>(data)[i] == item)
+                index = i;
         }
-        return found;
+        return index;
     }
 
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
+    void RemoveAt(uint32_t index)
+    {
+        uint32_t after = size - index - 1;
+        uint32_t count = after < 1 ? after : 1;
+        MoveItems(data, index, size - count, count, sizeof(void*));
+        --size;
     }
 };
 
-struct BSTEventSink;
-
-// BSTEventSource<T>::UnregisterSink
-class BSTEventSource {
-public:
+// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
+struct EventSinkLists
+{
     BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
+    SinkArray sinks;
+    SinkArray pendingRegisters;
+    SinkArray pendingUnregisters;
     uint8_t notifying;
-
-    void UnregisterSink(BSTEventSink* sink);
 };
 
-void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
+// Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
+void BSTEventSource_MovementMessageUpdateRequestImmediate_RegisterSink(EventSinkLists* source, void* sink)
+{
+    if (!sink)
         return;
-    }
-
-    LockSpinLock(lock);
-
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
-        }
-    } else {
-        uint32_t sinkIdx = sinks.Find(sink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BGSProcedureRange(&sinks, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pendingRegisters.Find(sink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(lock);
-}
-}   // namespace ns_BSTEventSource_MovementMessageUpdateRequestImmediate_UnregisterSink
-
-// @f4 0x140026c80
-namespace ns_BSPathingStream_Trait_BSPathingLocation_Write {
-bool BSPathingLocation_Write(void*, void*);
-
-bool BSPathingStream_Trait_BSPathingLocation_Write(void* a, void* b)
-{
-    BSPathingLocation_Write(b, a);
-    return true;
-}
-}   // namespace ns_BSPathingStream_Trait_BSPathingLocation_Write
-
-// @f4 0x140026ca0
-namespace ns_MovementParameters_Write {
-struct S {
-    char pad[0x10];
-    float f10, f14, f18, f1c, f20, f24, f28;
-};
-
-class Sink {
-public:
-    virtual void a() {}
-    virtual void set(float v) {}
-};
-
-void MovementParameters_Write(S* self, Sink* sink)
-{
-    sink->set(self->f1c);
-    sink->set(self->f20);
-    sink->set(self->f24);
-    sink->set(self->f10);
-    sink->set(self->f14);
-    sink->set(self->f18);
-    sink->set(self->f28);
-}
-}   // namespace ns_MovementParameters_Write
-
-// @f4 0x140026d20
-namespace ns_SettingCollection_Setting_WriteSettings {
-struct Obj {
-    char m_pad_0x0[0x110];
-    void* m_value;
-};
-
-bool SettingCollection_Setting_WriteSettings(Obj* self) { return self->m_value != 0; }
-}   // namespace ns_SettingCollection_Setting_WriteSettings
-
-// @f4 0x140026d30
-namespace ns_SettingCollectionList_Setting_WriteSettings {
-struct Node {
-    void* payload;
-    Node* next;
-};
-
-class Iface {
-public:
-    virtual void a() {}
-    virtual void b() {}
-    virtual void c() {}
-    virtual bool check(void* p) { return false; }
-};
-
-struct S : Iface {
-    char pad[0x108];
-    uint64_t flag;
-    Node first;
-};
-
-bool SettingCollectionList_Setting_WriteSettings(S* self)
-{
-    bool b = self->flag != 0;
-    if (b) {
-        Node* n = &self->first;
-        while (n) {
-            b = (uint8_t)(b & self->check(n->payload));
-            n = n->next;
+    BSSpinLock_Lock(&source->lock, 0);
+    if (source->notifying > 0)
+    {
+        SinkArray* list = &source->pendingRegisters;
+        if (list->Find(sink) == 0xFFFFFFFF)
+        {
+            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
+            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
+            if (slotIndex != 0xFFFFFFFF)
+            {
+                void** slot = &static_cast<void**>(list->data)[slotIndex];
+                if (slot)
+                    *slot = sink;
+            }
         }
     }
-    return b;
-}
-}   // namespace ns_SettingCollectionList_Setting_WriteSettings
-
-// @f4 0x140026da0
-namespace ns_SettingCollectionMap_Setting_WriteSettings {
-struct CheckContext {
-    bool* result;
-    void* owner;
-};
-
-extern "C" void BSTBTreePolicy_IterateNode_BGSProcedureRange_2(void* context, CheckContext* check);
-
-bool SettingCollectionMap_Setting_WriteSettings(void* owner)
-{
-    unsigned char* fields = static_cast<unsigned char*>(owner);
-    bool result = *reinterpret_cast<void**>(fields + 0x110) != 0;
-    if (result) {
-        CheckContext check;
-        check.owner = owner;
-        void* context = *reinterpret_cast<void**>(fields + 0x128);
-        check.result = &result;
-        if (context)
-            BSTBTreePolicy_IterateNode_BGSProcedureRange_2(context, &check);
-    }
-    return result;
-}
-}   // namespace ns_SettingCollectionMap_Setting_WriteSettings
-
-// @f4 0x140026ed0
-namespace ns_hkBaseObject_first_virtual_table_function {
-class hkBaseObject
-{
-public:
-    virtual void __first_virtual_table_function__();
-};
-
-// src: PC_PDB_2019 0x140026ed0
-void hkBaseObject::__first_virtual_table_function__()
-{
-}
-}   // namespace ns_hkBaseObject_first_virtual_table_function
-
-// @f4 0x140026ee0
-namespace ns_hkAtomic_CasImpl_32_apply {
-bool hkAtomic_CasImpl_32_apply(long* target, long* expected, long* desired)
-{
-    long expectedValue = *expected;
-    long desiredValue = *desired;
-    return _InterlockedCompareExchange(target, desiredValue, expectedValue) == expectedValue;
-}
-}   // namespace ns_hkAtomic_CasImpl_32_apply
-
-// @f4 0x140026f40
-namespace ns_hkVector4_AdvancedInterface_unrollf_setReciprocal_1_0_apply {
-void hkVector4_AdvancedInterface_unrollf_setReciprocal_1_0_apply(__m128* result, const __m128* values)
-{
-    const __m128 estimate = _mm_rcp_ps(*values);
-    const __m128 product = _mm_mul_ps(*values, estimate);
-    *result = _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
-}
-}   // namespace ns_hkVector4_AdvancedInterface_unrollf_setReciprocal_1_0_apply
-
-// @f4 0x140026f60
-namespace ns_BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_begin {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    int m10; // +0x10
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-};
-
-
-Object2* BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_begin(Object* apArg1, Object2* apArg2)
-{
-    if (apArg1->m10 == 0)
+    else
     {
-        apArg2->m0 = 0;
-        return apArg2;
+        SinkArray* list = &source->sinks;
+        if (list->Find(sink) == 0xFFFFFFFF)
+        {
+            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
+            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
+            if (slotIndex != 0xFFFFFFFF)
+            {
+                void** slot = &static_cast<void**>(list->data)[slotIndex];
+                if (slot)
+                    *slot = sink;
+            }
+        }
     }
-    apArg2->m0 = apArg1->m0;
-    return apArg2;
+    uint32_t index = source->pendingUnregisters.Find(sink);
+    if (index != 0xFFFFFFFF)
+        source->pendingUnregisters.RemoveAt(index);
+    source->lock.Unlock();
 }
-}   // namespace ns_BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_begin
+}   // namespace ns_BSTEventSource_MovementMessageUpdateRequestImmediate_RegisterSink
 
-// @f4 0x140026f80
-namespace ns_BSTArray_begin_BGSProcedureRange {
-struct Object;
-struct Object2;
+// @f4 0x140025e50
+namespace ns_BSTArray_SetAllocSize_BGSProcedureRangeExecState {
+struct BGSProcedureRangeExecState_WaypointRecord;  // BGSProcedureRangeExecState::WaypointRecord
+// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
+void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
 
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    int m10; // +0x10
+// BSTArray<BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>
+struct BGSProcedureRangeExecState_WaypointRecordArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
 };
 
-struct Object2
+// Grows or shrinks the block to room for newSize items.
+void BGSProcedureRangeExecState_WaypointRecordArray::SetAllocSize(uint32_t newSize)
 {
-    void* m0; // +0x0
-};
-
-
-Object2* BSTArray_begin_BGSProcedureRange(Object* apArg1, Object2* apArg2)
-{
-    if (apArg1->m10 == 0)
-    {
-        apArg2->m0 = 0;
-        return apArg2;
-    }
-    apArg2->m0 = apArg1->m0;
-    return apArg2;
+    uint32_t currentCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
+    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, 28  /* sizeof(BGSProcedureRangeExecState::WaypointRecord) */);
 }
-}   // namespace ns_BSTArray_begin_BGSProcedureRange
-
-// @f4 0x140026fa0
-namespace ns_BSTArray_begin_BGSProcedureRange_2 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    int m10; // +0x10
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-};
-
-
-Object2* BSTArray_begin_BGSProcedureRange_2(Object* apArg1, Object2* apArg2)
-{
-    if (apArg1->m10 == 0)
-    {
-        apArg2->m0 = 0;
-        return apArg2;
-    }
-    apArg2->m0 = apArg1->m0;
-    return apArg2;
-}
-}   // namespace ns_BSTArray_begin_BGSProcedureRange_2
-
-// @f4 0x140026fc0
-namespace ns_BSTArray_begin_BGSProcedureRange_3 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    int m10; // +0x10
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-};
-
-
-Object2* BSTArray_begin_BGSProcedureRange_3(Object* apArg1, Object2* apArg2)
-{
-    if (apArg1->m10 == 0)
-    {
-        apArg2->m0 = 0;
-        return apArg2;
-    }
-    apArg2->m0 = apArg1->m0;
-    return apArg2;
-}
-}   // namespace ns_BSTArray_begin_BGSProcedureRange_3
-
-// @f4 0x140026fe0
-namespace ns_BSTObjectArena_begin_void_BGSProcedureRange {
-// Returns the read position of a paged buffer: at the end of the current page, the start of the next page when
-// there is one; otherwise the current position with its owner.
-
-struct Page
-{
-    unsigned char data[0x100];
-    Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
-
-class PagedBuffer
-{
-public:
-    unsigned char* StartPosition() const
-    {
-        unsigned char* where = start;
-        if (page && where >= page->data + 0x100 && page->next)
-            where = page->next->data;
-        return where;
-    }
-
-    Position BSTObjectArena_begin_void_BGSProcedureRange() const;
-
-    unsigned char unknown000[8];
-    void* owner;
-    unsigned char unknown010[8];
-    Page* page;
-    unsigned char unknown020[8];
-    unsigned char* start;
-    unsigned char* current;
-};
-
-Position PagedBuffer::BSTObjectArena_begin_void_BGSProcedureRange() const
-{
-    return current == start ? Position(StartPosition(), 0) : Position(owner ? current : 0, owner);
-}
-}   // namespace ns_BSTObjectArena_begin_void_BGSProcedureRange
+}   // namespace ns_BSTArray_SetAllocSize_BGSProcedureRangeExecState

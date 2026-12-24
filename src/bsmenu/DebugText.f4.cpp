@@ -1,13 +1,480 @@
 // Functions of bsmenu/DebugText in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSTArray.h"
+#include "BSTArray_inst.h"
 #include "BSSpinLock.h"
+#include "MemoryManager.h"
+#include "NiRefObject.h"
+#include <algorithm>
+#include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include <xmmintrin.h>
+#include <string.h>
 #include "Setting.h"
 
+// @f4 0x14211a5d0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_DebugText_ctor {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+namespace Scaleform
+{
+namespace GFx
+{
+class DrawText;
+}
+}
+
+template<class T, int N>
+class DynamicMemoryManagementPol
+{
+protected:
+    // src: PC_PDB_2019 0x140043110
+    size_t Allocate(size_t count, T*& buffer)
+    {
+        const size_t limit = static_cast<size_t>(N);
+        count = count > limit ? limit : count;
+        buffer = static_cast<T*>(MemoryManager::Instance().Allocate(count * sizeof(T), 0, false));
+        return buffer ? count : 0;
+    }
+};
+
+template<class T, int N, template<class, int> class Policy>
+class BSStringT : public Policy<T, N>
+{
+public:
+    // src: PC_PDB_2019 0x140044040
+    bool Set(const T* source, size_t requested = 0)
+    {
+        size_t length = source ? strlen(source) : 0;
+        size_t count = (requested ? requested : length) + 1;
+        T* oldString = pString;
+        if (count > sMaxLen) {
+            const size_t allocated = this->Allocate(count, pString);
+            const size_t capacity = static_cast<unsigned short>(allocated <= 0xffff ? allocated : 0xffff);  // Q14: widen the clamped capacity for the length comparison.
+            sMaxLen = static_cast<unsigned short>(capacity);
+            count = capacity < count ? capacity : count;
+        }
+        if (count <= length)
+            length = count - 1;
+
+        if (pString) {
+            if (source) {
+                if (sMaxLen) {
+                    const size_t copySize = sMaxLen < length ? sMaxLen : length;
+                    if (pString < source + length && source < pString + copySize)
+                        memmove_s(pString, sMaxLen, source, length);
+                    else
+                        memcpy_s(pString, sMaxLen, source, length);
+                    pString[length] = 0;
+                    sLen = static_cast<unsigned short>(length <= 0xffff ? length : 0xffff);
+                } else {
+                    sLen = 0;
+                }
+            } else if (count) {
+                pString[0] = 0;
+                sLen = 0;
+            } else {
+                pString = 0;
+                sLen = 0;
+                sMaxLen = 0;
+            }
+            if (oldString != pString && oldString)
+                MemoryManager::Instance().Deallocate(oldString, false);
+        }
+        return length != 0;
+    }
+
+private:
+    T* pString;
+    unsigned short sLen;
+    unsigned short sMaxLen;
+};
+
+class NiColorA
+{
+public:
+    float r;
+    float g;
+    float b;
+    float a;
+};
+
+struct DebugTextData
+{
+    float fUnknown0;  // meaning unknown
+    float fUnknown4;  // meaning unknown
+    uint32_t uiUnknown8;  // meaning unknown
+    NiRefObject* pUnknown10;  // meaning unknown
+    BSStringT<char, -1, DynamicMemoryManagementPol> sUnknown18;  // meaning unknown
+    float fUnknown28;  // meaning unknown
+    // The four color channels are read and written by DebugText::SetColor.
+    NiColorA kUnknown2C;  // meaning unknown
+    // DebugText::SetColor dispatches through this draw-text object.
+    Scaleform::GFx::DrawText* pUnknown40;  // meaning unknown
+};
+
+extern "C" DebugTextData pDebugTextList[200];
+
+template<class T> class NiTListItem;
+
+template<class T>
+class NiTList
+{
+public:
+    NiTList()
+    {
+        uiUnknown10 = 0;  // Q14: initialize the count before the list links.
+        pUnknown0 = 0;
+        pUnknown8 = 0;
+    }
+private:
+    NiTListItem<T>* pUnknown0;  // meaning unknown
+    NiTListItem<T>* pUnknown8;  // meaning unknown
+    unsigned int uiUnknown10;  // meaning unknown
+};
+
+class IDebugText
+{
+public:
+    virtual ~IDebugText();
+    virtual void Reset() = 0;
+};
+
+class DebugText : public IDebugText
+{
+public:
+    DebugText();
+    void Reset() override;
+
+private:
+    struct sPrintData;
+    NiTList<DebugTextData*> xFloatingTextList;
+    BSTArray<sPrintData*, BSTArrayHeapAllocator> xPrintData;
+    BSSpinLock PrintLock;
+    int iFontHeight;
+    int iHeight[3];  // Coordinate array from the class layout.
+    int iXLocation[3];  // Coordinate array from the class layout.
+};
+
+// src: PC_PDB_2019 0x14211a5d0
+DebugText::DebugText()
+{
+    PrintLock.owningThread = 0;
+    PrintLock.lockCount = 0;
+    PrintLock;  // Q14: retain the read of the initialized lock.
+    for (int index = 0; index < 200; ++index) {
+        DebugTextData* entry = &pDebugTextList[index];
+        entry->fUnknown0 = 0.0f;
+        entry->fUnknown4 = 0.0f;
+        entry->uiUnknown8 = 0;
+        NiRefObject*& pointer = entry->pUnknown10;  // Q14: keep the pointer load after the entry clears.
+        if (NiRefObject* object = pointer) {
+            pointer = 0;
+            object->DecRefCount();
+        }
+
+        entry->sUnknown18.Set(0);
+
+        entry->fUnknown28 = -1.0f;
+    }
+
+    iFontHeight = 0;
+    std::fill_n(reinterpret_cast<unsigned char*>(iHeight), sizeof iHeight, static_cast<unsigned char>(0));  // Q14: keep the font-height store separate.
+    std::fill_n(reinterpret_cast<unsigned char*>(iXLocation), sizeof iXLocation, static_cast<unsigned char>(0));  // Q14: preserve the separate array clears.
+    DebugText::Reset();
+}
+}   // namespace ns_DebugText_ctor
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x14211a760
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_DebugText_dtor {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+class NiAVObject;
+
+class NiNode : public NiRefObject
+{
+public:
+	virtual void Unk_02();
+	virtual void Unk_03();
+	virtual void Unk_04();
+	virtual void Unk_05();
+	virtual void Unk_06();
+	virtual void Unk_07();
+	virtual void Unk_08();
+	virtual void Unk_09();
+	virtual void Unk_0A();
+	virtual void Unk_0B();
+	virtual void Unk_0C();
+	virtual void Unk_0D();
+	virtual void Unk_0E();
+	virtual void Unk_0F();
+	virtual void Unk_10();
+	virtual void Unk_11();
+	virtual void Unk_12();
+	virtual void Unk_13();
+	virtual void Unk_14();
+	virtual void Unk_15();
+	virtual void Unk_16();
+	virtual void Unk_17();
+	virtual void Unk_18();
+	virtual void Unk_19();
+	virtual void Unk_1A();
+	virtual void Unk_1B();
+	virtual void Unk_1C();
+	virtual void Unk_1D();
+	virtual void Unk_1E();
+	virtual void Unk_1F();
+	virtual void Unk_20();
+	virtual void Unk_21();
+	virtual void Unk_22();
+	virtual void Unk_23();
+	virtual void Unk_24();
+	virtual void Unk_25();
+	virtual void Unk_26();
+	virtual void Unk_27();
+	virtual void Unk_28();
+	virtual void Unk_29();
+	virtual void Unk_2A();
+	virtual void Unk_2B();
+	virtual void Unk_2C();
+	virtual void Unk_2D();
+	virtual void Unk_2E();
+	virtual void Unk_2F();
+	virtual void Unk_30();
+	virtual void Unk_31();
+	virtual void Unk_32();
+	virtual void Unk_33();
+	virtual void Unk_34();
+	virtual void Unk_35();
+	virtual void Unk_36();
+	virtual void Unk_37();
+	virtual void Unk_38();
+	virtual void Unk_39();
+	virtual void Unk_3A();
+	virtual void Unk_3B();
+	virtual void Unk_3C();
+	virtual void DetachChild(NiAVObject* apChild);
+};
+
+class NiAVObject : public NiRefObject
+{
+public:
+	NiNode* GetParent() const { return m_pkParent; }
+
+	void* pUnk10;
+	void* pUnk18;
+	void* pUnk20;
+	NiNode* m_pkParent;
+};
+
+template <class T>
+class NiPointer
+{
+public:
+	NiPointer& operator=(T* apObject)
+	{
+		if (m_pObject != apObject)
+		{
+			if (apObject)
+				apObject->IncRefCount();
+			if (m_pObject)
+			{
+				T* pOld = m_pObject;
+				m_pObject = apObject;
+				pOld->DecRefCount();
+			}
+			else
+				m_pObject = apObject;
+		}
+		return *this;
+	}
+	operator T*() const { return m_pObject; }
+	T* operator->() const { return m_pObject; }
+
+	T* m_pObject;
+};
+
+struct DebugTextData
+{
+	~DebugTextData();
+	static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
+
+	void* pUnk00;
+	void* pUnk08;
+	NiPointer<NiAVObject> spTextNode;
+};
+
+typedef void* NiTListIterator;
+
+template <class T>
+class NiTListItem
+{
+public:
+	static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
+
+	NiTListItem* m_pkNext;
+	NiTListItem* m_pkPrev;
+	T m_element;
+};
+
+template <class T>
+class DFALL
+{
+public:
+	void Deallocate(T* apItem) { delete apItem; }
+
+	unsigned int m_uiCount;
+};
+
+template <class TheAllocator, class T>
+class NiTPointerListBase
+{
+public:
+	~NiTPointerListBase() { RemoveAll(); }
+
+	void RemoveAll();
+	T RemoveTail();
+
+	NiTListIterator GetHeadPos() const { return m_pkHead; }
+	const T& GetNext(NiTListIterator& kPos) const
+	{
+		const T& element = ((NiTListItem<T>*)kPos)->m_element;
+		kPos = ((NiTListItem<T>*)kPos)->m_pkNext;
+		return element;
+	}
+	void DeleteItem(NiTListItem<T>* pkItem)
+	{
+		pkItem->m_element = 0;
+		m_kAllocator.Deallocate(pkItem);
+	}
+	NiTListIterator FindPos(const T element, NiTListIterator kStart = 0) const
+	{
+		if (kStart == 0)
+			kStart = GetHeadPos();
+		while (kStart)
+		{
+			NiTListIterator kPos = kStart;
+			if (element == GetNext(kStart))
+				return kPos;
+		}
+		return 0;
+	}
+	T RemoveHead()
+	{
+		NiTListItem<T>* pkNode = m_pkHead;
+		m_pkHead = m_pkHead->m_pkNext;
+		if (m_pkHead)
+			m_pkHead->m_pkPrev = 0;
+		else
+			m_pkTail = 0;
+		T element = pkNode->m_element;
+		DeleteItem(pkNode);
+		m_kAllocator.m_uiCount--;
+		return element;
+	}
+	T RemovePos(NiTListIterator& kPos)
+	{
+		NiTListItem<T>* pkNode = (NiTListItem<T>*)kPos;
+		if (pkNode == m_pkHead)
+		{
+			kPos = pkNode->m_pkNext;
+			return RemoveHead();
+		}
+		if (pkNode == m_pkTail)
+		{
+			kPos = 0;
+			return RemoveTail();
+		}
+		NiTListItem<T>* pkPrev = pkNode->m_pkPrev;
+		NiTListItem<T>* pkNext = pkNode->m_pkNext;
+		kPos = pkNext;
+		if (pkPrev)
+			pkPrev->m_pkNext = pkNext;
+		if (pkNext)
+			pkNext->m_pkPrev = pkPrev;
+		T element = pkNode->m_element;
+		DeleteItem(pkNode);
+		m_kAllocator.m_uiCount--;
+		return element;
+	}
+	T Remove(const T element)
+	{
+		NiTListIterator kPos = FindPos(element);
+		return kPos ? RemovePos(kPos) : element;
+	}
+
+	NiTListItem<T>* m_pkHead;
+	NiTListItem<T>* m_pkTail;
+	TheAllocator m_kAllocator;
+};
+
+template <class T>
+class NiTList : public NiTPointerListBase<DFALL<NiTListItem<T> >, T>
+{
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+	~BSTArray()
+	{
+		if (data)
+		{
+			Allocator::Deallocate();
+			size = 0;
+		}
+	}
+};
+
+class IDebugText
+{
+public:
+	virtual ~IDebugText() {}
+};
+
+class DebugText : public IDebugText
+{
+public:
+	struct sPrintData;
+
+	virtual ~DebugText();
+	void DeleteAllDebugText();
+
+	NiTList<DebugTextData*> xFloatingTextList;
+	BSTArray<sPrintData*, BSTArrayHeapAllocator> xPrintData;
+	BSSpinLock PrintLock;
+	int iFontHeight;
+	int iHeight[3];
+	int iXLocation[3];
+};
+
+// src: PC_PDB_2019 0x14211a760
+DebugText::~DebugText()
+{
+	DeleteAllDebugText();
+
+	NiTListIterator kPos = xFloatingTextList.GetHeadPos();
+	while (kPos)
+	{
+		DebugTextData* pData = xFloatingTextList.GetNext(kPos);
+		if (pData->spTextNode->GetRefCount() > 2)
+		{
+			pData->spTextNode->GetParent()->DetachChild(pData->spTextNode);
+			pData->spTextNode = 0;
+		}
+		delete xFloatingTextList.Remove(pData);
+	}
+}
+}   // namespace ns_DebugText_dtor
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x14211b100
-namespace ns_DebugText_Print_char_int {
+namespace ns_DebugText_Print {
 class NiColorA {
 public:
   float r, g, b, a;
@@ -30,7 +497,7 @@ struct DebugTextData {
 };
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 class MemoryManager;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
@@ -43,10 +510,10 @@ static inline void *allocate(size_t size) {
 }
 struct MemoryContext {
   unsigned previous;
-  MemoryContext(unsigned next) : previous(etMemContextS_2) {
-    etMemContextS_2 = next;
+  MemoryContext(unsigned next) : previous(etMemContextS) {
+    etMemContextS = next;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 class IDebugText {
 public:
@@ -104,7 +571,7 @@ int DebugText::Print(const char *apText, int aiIndex) {
   }
   return aiIndex;
 }
-}   // namespace ns_DebugText_Print_char_int
+}   // namespace ns_DebugText_Print
 
 // @f4 0x14211b620
 namespace ns_DebugText_DeleteAllDebugText {
@@ -156,7 +623,7 @@ class BSScaleformManager {
 public:
     void GetTextManager(Scaleform::Ptr<Scaleform::GFx::DrawTextManager>& arspManager);
 };
-extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_52;   // BSScaleformManager::pinstanceS
+extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;   // BSScaleformManager::pinstanceS
 
 class DebugTextData {
 public:
@@ -202,7 +669,7 @@ public:
 // src: PC_PDB_2019 0x14211b620
 void DebugText::DeleteAllDebugText() {
     Scaleform::Ptr<Scaleform::GFx::DrawTextManager> spTextManager;
-    BSTSingletonSDMBase_pinstanceS_52->GetTextManager(spTextManager);
+    BSTSingletonSDMBase_pinstanceS_BSScaleformManager->GetTextManager(spTextManager);
     spTextManager->SetCaptureThread(Scaleform::GetCurrentThreadId());
     for (uint32_t i = 0; i < xPrintData.size; ++i) {
         xPrintData[i]->pData->pText->Release();
@@ -336,7 +803,7 @@ public:
     BSScaleformRenderer* pRenderer;   // name is a guess
 };
 
-extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_52;   // BSScaleformManager::pinstanceS
+extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;   // BSScaleformManager::pinstanceS
 extern int BSGraphics_gState_uiBackBufferWidth;                   // screen width (guess)
 extern int BSGraphics_gState_uiBackBufferHeight;                   // screen height (guess)
 
@@ -382,13 +849,13 @@ void DebugText::ScaleformDisplayDebugText()
     if (pDebugText) {
         BSAutoLock<BSSpinLock> lock(pDebugText->PrintLock);
         Scaleform::Ptr<Scaleform::GFx::DrawTextManager> textManager;
-        BSTSingletonSDMBase_pinstanceS_52->GetTextManager(textManager);
+        BSTSingletonSDMBase_pinstanceS_BSScaleformManager->GetTextManager(textManager);
         Scaleform::Render::Viewport viewport(BSGraphics_gState_uiBackBufferWidth, BSGraphics_gState_uiBackBufferHeight, 0, 0, BSGraphics_gState_uiBackBufferWidth, BSGraphics_gState_uiBackBufferHeight);
         textManager->SetCaptureThread(Scaleform::GetCurrentThreadId());
         textManager->SetViewport(viewport);
         textManager->Capture(true);
         Scaleform::Render::ContextImpl::DisplayHandle<Scaleform::Render::TreeRoot> htextDisplay = textManager->GetDisplayHandle();
-        BSTSingletonSDMBase_pinstanceS_52->pRenderer->DisplayMovie(htextDisplay, true);
+        BSTSingletonSDMBase_pinstanceS_BSScaleformManager->pRenderer->DisplayMovie(htextDisplay, true);
     }
 }
 }   // namespace ns_DebugText_ScaleformDisplayDebugText
@@ -592,13 +1059,13 @@ public:
 };
 
 // BSScaleformManager singleton pointer (0x1458de410)
-extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_52;
+extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
 // src: PC_PDB_2019 0x14211bee0
 void ResizeDrawText(Scaleform::GFx::DrawText& arText, float afX, float afY, int aiJustify)
 {
     Scaleform::Ptr<Scaleform::GFx::DrawTextManager> sptextManager;
-    BSTSingletonSDMBase_pinstanceS_52->GetTextManager(sptextManager);
+    BSTSingletonSDMBase_pinstanceS_BSScaleformManager->GetTextManager(sptextManager);
     Scaleform::Render::Size<float> textExtent = sptextManager->GetTextExtent(arText.GetText(), 0.0f, 0);
     Scaleform::Render::Rect<float> textRect;
     // Q14: Point<float> local gives struct-field operand order matching addss xmm6,[rsp+0x80] and /fp:fast subss +0.5f
@@ -627,6 +1094,384 @@ void ResizeDrawText(Scaleform::GFx::DrawText& arText, float afX, float afY, int 
     arText.SetRect(textRect);
 }
 }   // namespace ns_ResizeDrawText
+
+// @f4 0x14211c040
+namespace ns_CreateDrawText {
+namespace Scaleform {
+class MemoryHeap {
+    struct VTable {
+        void* allocationMethods[12];
+        void (*Free)(MemoryHeap* heap, void* memory);
+    };
+    const VTable* methods;
+
+public:
+    void Free(void* memory) { methods->Free(this, memory); }
+};
+
+extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
+
+class String {
+    struct DataDesc {
+        size_t size;
+        volatile long refCount;
+    };
+    uintptr_t taggedData;
+
+public:
+    String(const String& other);
+
+    ~String() {
+        DataDesc* data = reinterpret_cast<DataDesc*>(taggedData & ~uintptr_t(3));
+        if (_InterlockedDecrement(&data->refCount) == 0) {
+            Scaleform_Memory_pGlobalHeap->Free(data);
+        }
+    }
+};
+
+class RefCountNTSImpl {
+public:
+    void Release() const;
+};
+
+template <class T>
+class Ptr {
+public:
+    Ptr() : pointer(nullptr) {}
+
+    ~Ptr() {
+        if (pointer) {
+            pointer->Release();
+        }
+    }
+
+    T* operator->() const { return pointer; }
+
+private:
+    T* pointer;
+};
+
+namespace Render {
+template <class T>
+class Rect {
+public:
+    T x1;
+    T y1;
+    T x2;
+    T y2;
+};
+
+template <>
+class Rect<float> {
+public:
+    Rect() : coordinates(_mm_setzero_ps()) {}
+
+private:
+    union {
+        __m128 coordinates;
+        struct {
+            float x1;
+            float y1;
+            float x2;
+            float y2;
+        };
+    };
+};
+}
+
+namespace GFx {
+class DrawText;
+
+class DrawTextManager : public RefCountNTSImpl {
+public:
+    enum Align { Align_Left };
+    enum VAlign { VAlign_Top };
+    enum FontStyleType { Normal };
+
+    struct TextParams {
+        unsigned int textColor;
+        Align horizontalAlignment;
+        VAlign verticalAlignment;
+        FontStyleType fontStyle;
+        float fontSize;
+        String fontName;
+        bool underline;
+        bool multiline;
+        bool wordWrap;
+    };
+
+    const TextParams& GetDefaultTextParams() const;
+    DrawText* CreateText(const char* text, const Render::Rect<float>& bounds,
+                         const TextParams* params, unsigned int depth);
+};
+}
+}
+
+class BSScaleformManager {
+public:
+    void GetTextManager(Scaleform::Ptr<Scaleform::GFx::DrawTextManager>& manager);
+};
+
+extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
+
+void ResizeDrawText(Scaleform::GFx::DrawText& text, float width, float height, int alignment);
+
+// src: PC_PDB_2019 0x14211c040
+Scaleform::GFx::DrawText* CreateDrawText(const char* text, float width, float height, int alignment) {
+    Scaleform::Ptr<Scaleform::GFx::DrawTextManager> manager;
+    BSTSingletonSDMBase_pinstanceS_BSScaleformManager->GetTextManager(manager);
+    const Scaleform::GFx::DrawTextManager::TextParams params = manager->GetDefaultTextParams();
+    Scaleform::Render::Rect<float> bounds;
+    Scaleform::GFx::DrawText* drawText = manager->CreateText(text, bounds, &params, UINT32_MAX);
+    ResizeDrawText(*drawText, width, height, alignment);
+    return drawText;
+}
+}   // namespace ns_CreateDrawText
+
+// @f4 0x14211c350
+namespace ns_DebugTextData_ctor {
+extern unsigned __int64 DynamicMemoryManagementPol_char_1_Allocate(void *, unsigned __int64, char *&);
+extern __declspec(thread) unsigned etMemContextS;
+
+struct MemoryContext {
+  unsigned previous;
+  MemoryContext(unsigned category) : previous(etMemContextS) { etMemContextS = category; }
+  ~MemoryContext() { etMemContextS = previous; }
+};
+
+template <class T, int N> class DynamicMemoryManagementPol {};
+template <class T, int N, template <class, int> class Policy>
+class BSStringT : public Policy<T, N> {
+public:
+  BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
+  __forceinline void SetEmpty() {
+    char *old = pString;
+    size_t count = 1;
+    if (count > sMaxLen) {
+      size_t allocated = DynamicMemoryManagementPol_char_1_Allocate(this, count, pString);
+      sMaxLen = static_cast<unsigned short>(allocated <= 0xffff ? allocated : 0xffff);
+      if (sMaxLen < count)
+        count = sMaxLen;
+    }
+    if (pString) {
+      if (count) {
+        pString[0] = 0;
+        sLen = 0;
+      } else {
+        pString = 0;
+        sLen = sMaxLen = 0;
+      }
+      if (old != pString && old)
+        MemoryManager::Instance().Deallocate(old, false);
+    }
+  }
+  T *pString;
+  unsigned short sLen, sMaxLen;
+};
+typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
+
+class NiNode : public NiRefObject {};
+template <class T> class NiPointer {
+public:
+  NiPointer() : m_pObject(0) {}
+  NiPointer &operator=(T *apObject) {
+    T *pOld = m_pObject;
+    if (pOld != apObject) {
+      if (apObject)
+        apObject->IncRefCount();
+      m_pObject = apObject;
+      if (pOld)
+        pOld->DecRefCount();
+    }
+    return *this;
+  }
+  T *m_pObject;
+};
+class NiColorA {
+public:
+  NiColorA() : r(0), g(0), b(0), a(0) {}
+  float r, g, b, a;
+};
+namespace Scaleform { namespace GFx { class DrawText; } }
+
+class DebugTextData {
+public:
+  DebugTextData();
+  float fX, fY;
+  int iJustify;
+  NiPointer<NiNode> spNode;
+  BSString pText;
+  float fDie;
+  NiColorA Color;
+  Scaleform::GFx::DrawText *pDrawText;
+};
+
+// src: PC_PDB_2019 0x14211c350
+DebugTextData::DebugTextData() {
+  MemoryContext context(7);
+  fX = 0.0f;
+  fY = 0.0f;
+  iJustify = 0;
+  spNode = 0;
+  pText.SetEmpty();
+  fDie = -1.0f;
+  pDrawText = 0;
+}
+}   // namespace ns_DebugTextData_ctor
+
+// @f4 0x14211c590
+namespace ns_DebugTextData_dtor {
+extern char MemoryManager_Instance_cbuffer[];
+extern unsigned int MemoryManager_Instance_uiinitFence;
+
+class MemoryManager
+{
+public:
+    static MemoryManager& GetSingleton()
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
+    }
+
+    void Deallocate(void* pMemory, bool bAligned);
+
+protected:
+    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
+};
+
+template <class T, int N>
+class DynamicMemoryManagementPol
+{
+protected:
+    unsigned __int64 Allocate(unsigned __int64 uiSize, T*& rpBuffer);
+
+    void Deallocate(T*& rpBuffer)
+    {
+        T* pBuffer = rpBuffer;
+        if (pBuffer)
+        {
+            MemoryManager::GetSingleton().Deallocate(pBuffer, false);
+            rpBuffer = 0;
+        }
+    }
+};
+
+template <class T, int N, template <class, int> class Pol>
+class BSStringT : public Pol<T, N>
+{
+public:
+    __forceinline ~BSStringT()
+    {
+        Set("", 0);
+        this->Deallocate(pString);
+    }
+
+    __forceinline bool Set(const T* apString, unsigned int auiLength)
+    {
+        T* pOld = pString;
+        unsigned __int64 uiLength = auiLength ? auiLength : (apString ? strlen(apString) : 0);
+        unsigned __int64 uiRequired = uiLength + 1;
+        if (uiRequired > sMaxLen)
+        {
+            unsigned __int64 uiAllocated = this->Allocate(uiRequired, pString);
+            unsigned short usMaxLen = 0xffff;
+            if (uiAllocated <= usMaxLen)
+                usMaxLen = (unsigned short)uiAllocated;
+            uiAllocated = usMaxLen;
+            sMaxLen = (unsigned short)uiAllocated;
+            if (uiAllocated < uiRequired)
+                uiRequired = uiAllocated;
+        }
+        if (pString)
+        {
+            if (uiRequired)
+            {
+                memcpy(pString, apString, uiLength);
+                pString[uiLength] = 0;
+                sLen = (unsigned short)uiLength;
+            }
+            else
+            {
+                pString = 0;
+                sLen = 0;
+                sMaxLen = 0;
+            }
+            if (pOld != pString)
+                this->Deallocate(pOld);
+        }
+        return true;
+    }
+
+    T* pString;
+    unsigned short sLen;
+    unsigned short sMaxLen;
+};
+
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void DecRefCount()
+    {
+        long lCount = _InterlockedDecrement(&m_uiRefCount);
+        CheckDelete(lCount);
+    }
+
+    void CheckDelete(const long& rlCount)
+    {
+        if (rlCount == 0)
+            DeleteThis();
+    }
+
+    volatile long m_uiRefCount;
+};
+
+class NiNode : public NiRefObject
+{
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+
+    T* m_pObject;
+};
+
+struct NiColorA
+{
+    float r, g, b, a;
+};
+
+namespace Scaleform { namespace GFx { class DrawText; } }
+
+struct DebugTextData
+{
+    float fX;
+    float fY;
+    int iJustify;
+    NiPointer<NiNode> spNode;
+    BSStringT<char, -1, DynamicMemoryManagementPol> pText;
+    float fDie;
+    NiColorA Color;
+    Scaleform::GFx::DrawText* pDrawText;
+
+    ~DebugTextData();
+};
+
+// src: PC_PDB_2019 0x14211c590
+DebugTextData::~DebugTextData()
+{
+}
+}   // namespace ns_DebugTextData_dtor
 
 // @f4 0x142b15c60
 namespace ns_init_iDebugTextLeftRightOffset {

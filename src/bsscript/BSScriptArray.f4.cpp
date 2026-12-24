@@ -58,8 +58,8 @@ public:
 
 }
 
-extern const char sseperatorC_BSScriptArray[];   // sseperatorC
-extern const char sellipsisC_BSScriptArray[];   // sellipsisC
+extern const char sseperatorC[];   // sseperatorC
+extern const char sellipsisC[];   // sellipsisC
 
 // src: PC_PDB_2019 0x1427180c0
 void BSScript::Array::CastToString(char* asBuffer, unsigned int auiBufferSize, bool abObjectHandleOnly) const
@@ -82,7 +82,7 @@ void BSScript::Array::CastToString(char* asBuffer, unsigned int auiBufferSize, b
             uint32_t uiLimit = (i == ElementsA.QSize() - 1) ? uiRemaining - 2 : uiRemaining - 7;
             bTruncated = uiNeeded >= uiLimit;
             if (i != 0) {
-                strcpy_s(pOut, uiRemaining, sseperatorC_BSScriptArray);
+                strcpy_s(pOut, uiRemaining, sseperatorC);
                 uiRemaining -= 2;
                 pOut += 2;
             }
@@ -91,7 +91,7 @@ void BSScript::Array::CastToString(char* asBuffer, unsigned int auiBufferSize, b
                 uiRemaining -= uiLength;
                 pOut += uiLength;
             } else {
-                strcpy_s(pOut, uiRemaining, sellipsisC_BSScriptArray);
+                strcpy_s(pOut, uiRemaining, sellipsisC);
                 uiRemaining -= 3;
                 pOut += 3;
             }
@@ -117,12 +117,12 @@ namespace ns_BSScript_Array_LoadArray {
 
 #define VSLOT(n) virtual void VirtualSlot##n();
 
-extern __declspec(thread) int etMemContextS_2;   // current memory context
+extern __declspec(thread) int etMemContextS;   // current memory context
 
 // stand-in for the scoped memory-context switch (as verified 0x14066dc80)
 struct AutoMemContext {
-    AutoMemContext(int aiContext) : iOld(etMemContextS_2) { etMemContextS_2 = aiContext; }
-    ~AutoMemContext() { etMemContextS_2 = iOld; }
+    AutoMemContext(int aiContext) : iOld(etMemContextS) { etMemContextS = aiContext; }
+    ~AutoMemContext() { etMemContextS = iOld; }
     int iOld;
 };
 
@@ -497,14 +497,14 @@ Array::Array(const TypeInfo& aType, unsigned int auiElementCount) : ElementType(
 // @f4 0x1427189c0
 namespace ns_BSScript_Array_DumpToLogIfObjIs {
 extern "C" {
-    extern void* std_Func_impl_vftable_196;
+    extern void* std_Func_impl_vftable_lambda_2f5407eb;
     extern int MemoryManager_Instance_uiinitFence;
     extern uint64_t MemoryManager_Instance_cbuffer;
     void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
     void* MemoryManager_GetThreadScrapHeap(uint64_t* heap);
 }
 
-void* ScrapHeap_Allocate_u_int64_u_int64(void* scrapHeap, uint32_t size, uint32_t alignment);
+void* ScrapHeap_Allocate(void* scrapHeap, uint32_t size, uint32_t alignment);
 
 struct FunctorImpl {
     void** vtable;
@@ -554,11 +554,11 @@ void BSScript_Array_DumpToLogIfObjIs(ScriptArray* array, void* logger, void* con
     BSAutoLock<BSSpinLock> autoLock(array->lock);
     for (; index < array->count; ++index)
     {
-        lambda.vtable = (void**)&std_Func_impl_vftable_196;
+        lambda.vtable = (void**)&std_Func_impl_vftable_lambda_2f5407eb;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* scrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-        FunctorImpl* impl = (FunctorImpl*)ScrapHeap_Allocate_u_int64_u_int64(scrapHeap, 0x20, 8);
+        FunctorImpl* impl = (FunctorImpl*)ScrapHeap_Allocate(scrapHeap, 0x20, 8);
         if (impl)
             *impl = lambda;
         else

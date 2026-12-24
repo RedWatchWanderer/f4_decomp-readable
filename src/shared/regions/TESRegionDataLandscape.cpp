@@ -9,7 +9,7 @@
 #include "BSSimpleList.h"
 
 // @f4 0x14028cc70
-namespace ns_TESRegionDataLandscape_ctor_void {
+namespace ns_TESRegionDataLandscape_ctor {
 struct Object;
 struct Object2;
 
@@ -26,19 +26,19 @@ struct Object2
     unsigned char m8; // +0x8
 };
 
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char TESRegionDataLandscape_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 Object2* TESTexture_ctor(void*);
-void* TESRegionData_ctor_void(void*);
+void* TESRegionData_ctor(void*);
 void* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_operator_shl(void*, const char*);
 
-void* TESRegionDataLandscape_ctor_void(Object* apArg1)
+void* TESRegionDataLandscape_ctor(Object* apArg1)
 {
-    TESRegionData_ctor_void(apArg1);
+    TESRegionData_ctor(apArg1);
     apArg1->m0 = TESRegionDataLandscape_vftable;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -56,13 +56,13 @@ void* TESRegionDataLandscape_ctor_void(Object* apArg1)
         value6 = 0;
     }
     apArg1->m10 = value6;
-    int value7 = etMemContextS_2;
-    etMemContextS_2 = 0x62;
+    int value7 = etMemContextS;
+    etMemContextS = 0x62;
     BSFixedString_operator_shl(&value6->m8, "Trees\\CanopyShadow.dds");
-    etMemContextS_2 = value7;
+    etMemContextS = value7;
     return apArg1;
 }
-}   // namespace ns_TESRegionDataLandscape_ctor_void
+}   // namespace ns_TESRegionDataLandscape_ctor
 
 // @f4 0x14028cee0
 namespace ns_TESRegionDataLandscape_dtor {
@@ -134,13 +134,13 @@ unsigned int TESRegionDataLandscape_GetID(const TESRegionDataLandscape*)
 namespace ns_TESRegionDataLandscape_GetCanopyShadowTexture {
 extern "C" void* BSFixedString_QString(void* self);
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, const char* str, uint32_t flag);
-extern "C" const char string_2;
+extern "C" const char str_empty;
 
 extern "C" void TESRegionDataLandscape_GetCanopyShadowTexture(void* self, void* out)
 {
     void* ptr = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10);
     if (ptr == nullptr) {
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(out, &string_2, 0);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(out, &str_empty, 0);
         return;
     }
     void* result = BSFixedString_QString(reinterpret_cast<uint8_t*>(ptr) + 8);
@@ -164,7 +164,7 @@ extern "C" int BSFixedString_QLength(char*);
 extern "C" const char* BSFixedString_QString(char*);
 extern "C" void BSFixedString_operator_shl(char*, const char*);
 
-extern "C" __declspec(thread) int etMemContextS_2;
+extern "C" __declspec(thread) int etMemContextS;
 
 bool TESRegionDataLandscape::TESRegionDataLandscape_SetCanopyShadowTexture(const char** arg)
 {
@@ -175,10 +175,10 @@ bool TESRegionDataLandscape::TESRegionDataLandscape_SetCanopyShadowTexture(const
 
     const char* name = *arg ? *arg : "";
     char* lock = this->unk10;
-    int saved = etMemContextS_2;
-    etMemContextS_2 = 0x62;
+    int saved = etMemContextS;
+    etMemContextS = 0x62;
     BSFixedString_operator_shl(lock + 8, name);
-    etMemContextS_2 = saved;
+    etMemContextS = saved;
     return true;
 }
 }   // namespace ns_TESRegionDataLandscape_SetCanopyShadowTexture
@@ -188,7 +188,7 @@ namespace ns_TESRegionDataLandscape_Copy {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-void TESRegionDataLandscape_ctor_TESRegionDataLandscape(void*, void*);
+void TESRegionDataLandscape_ctor_2(void*, void*);
 void* MemoryManager_Allocate(void*, int, int, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
@@ -199,7 +199,7 @@ void TESRegionDataLandscape_Copy(void* object)
     }
     void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 24, 0, 0);
     if (result != 0) {
-        TESRegionDataLandscape_ctor_TESRegionDataLandscape(result, object);
+        TESRegionDataLandscape_ctor_2(result, object);
     }
 }
 }   // namespace ns_TESRegionDataLandscape_Copy
@@ -291,45 +291,45 @@ bool TESRegionDataLandscape::Validate() const
 }   // namespace ns_TESRegionDataLandscape_Validate
 
 // @f4 0x14028d340
-namespace ns_lambda_1804a26a_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESRegionDataLandscape_lambda_1804a26a_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_1804a26a_operator_call(const uint32_t& key, void* const& item)
+bool TESRegionDataLandscape_lambda_1804a26a_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_1804a26a_operator_call
+}   // namespace ns_TESRegionDataLandscape_lambda_1804a26a_operator_call
 
 // @f4 0x14028d3d0
-namespace ns_lambda_ab671488_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESRegionDataLandscape_lambda_ab671488_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_ab671488_operator_call(void*, void* entry)
+bool TESRegionDataLandscape_lambda_ab671488_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_ab671488_operator_call
+}   // namespace ns_TESRegionDataLandscape_lambda_ab671488_operator_call
 
 // @f4 0x14028d3f0
-namespace ns_lambda_ab671488_helper_func_cdecl {
+namespace ns_TESRegionDataLandscape_lambda_ab671488_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_ab671488_helper_func_cdecl(void** handle)
+bool TESRegionDataLandscape_lambda_ab671488_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_ab671488_helper_func_cdecl
+}   // namespace ns_TESRegionDataLandscape_lambda_ab671488_helper_func_cdecl
 
 // @f4 0x14028d460
 namespace ns_TESRegionDataLandscape_scalar_deleting_dtor {

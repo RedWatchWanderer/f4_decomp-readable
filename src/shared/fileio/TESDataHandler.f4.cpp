@@ -1,21 +1,29 @@
 // Functions of shared/fileio/TESDataHandler in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include "TESForm.h"
 #include "BSTArray_inst.h"
-#include <string.h>
 #include <new>
 #include "MemoryManager.h"
+#include <string.h>
 #include <stdlib.h>
 #include <functional>
 #include <type_traits>
 #include <intrin.h>
 #include "BSSimpleList.h"
+#include <stdint.h>
+#include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "BSScrapArray.h"
+#include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
-#include "NiRefObject.h"
+#include <windows.h>
 #include <cstdint>
 
 // @f4 0x14010e140
@@ -102,14 +110,14 @@ struct StackObj30
     void* m8; // +0x8
 };
 
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern unsigned char NiTPrimitiveArray_TESObjectCELL_vftable[];
 extern unsigned char NiTPrimitiveArray_BGSAddonNode_vftable[];
 extern unsigned char RegistryClearListener[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-extern void* BSTSingletonSDMBase_pinstanceS_17;
+extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern void* pCameraPathManager;
 void* TESRegionDataManager_ctor(void*);
 void* TESRegionList_ctor(void*, unsigned char);
@@ -124,8 +132,8 @@ void* BSResource_RegisterClearArchiveRegistryEventSink(void*);
 struct TLSContextScope0
 {
     int old;
-    TLSContextScope0(int context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    ~TLSContextScope0() { etMemContextS_2 = old; }
+    TLSContextScope0(int context) : old(etMemContextS) { etMemContextS = context; }
+    ~TLSContextScope0() { etMemContextS = old; }
 };
 
 inline void StoreGroup0(uint8_t* p, void* a0)
@@ -152,11 +160,11 @@ TESDataHandler::TESDataHandler()
     (&this->m50)[0] = 0;
     if (singletonPtr != 0)
     {
-        (&BSTSingletonSDMBase_pinstanceS_17)[0] = (void*)((uint8_t*)singletonPtr - 0x58);
+        (&BSTSingletonSDMBase_pinstanceS_TESDataHandler)[0] = (void*)((uint8_t*)singletonPtr - 0x58);
     }
     else
     {
-        (&BSTSingletonSDMBase_pinstanceS_17)[0] = 0;
+        (&BSTSingletonSDMBase_pinstanceS_TESDataHandler)[0] = 0;
     }
     void* cur = &this->m68;
     int cur2 = 0x9e;
@@ -249,288 +257,6 @@ TESDataHandler::TESDataHandler()
 }
 }   // namespace ns_TESDataHandler_ctor
 
-// @f4 0x14010e450
-namespace ns_TESDataHandler_dtor {
-void BSTArrayBase_dtor(BSTArrayBase* apBase);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apAllocator);
-void BSResource_UnregisterClearArchiveRegistryEventSink(void* apSink);
-void NiFree(void* apMemory);
-
-class MemoryManager {
-public:
-    void Deallocate(void* apMemory, bool abAligned);
-    static MemoryManager& GetSingleton();
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
-extern __declspec(thread) uint32_t etMemContextS_2;
-
-class MemoryContextScope {
-public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
-
-    uint32_t uiPrevious;
-};
-
-struct BSTArrayHeapAllocatorPart : BSTArrayHeapAllocator {
-    ~BSTArrayHeapAllocatorPart() { BSTArrayHeapAllocator_dtor(this); }
-};
-
-struct BSTArrayBasePart : BSTArrayBase {
-    ~BSTArrayBasePart() { BSTArrayBase_dtor(this); }
-};
-
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public BSTArrayHeapAllocatorPart, public BSTArrayBasePart {
-public:
-    ~BSTArray()
-    {
-        if (this->data) {
-            Deallocate();
-            size = 0;
-        }
-    }
-};
-
-template <class T>
-class BSSimpleList {
-public:
-    ~BSSimpleList();
-
-    T m_item;
-    BSSimpleList<T>* m_pkNext;
-};
-
-template <class T>
-class NiTMallocInterface {
-public:
-    static void Deallocate(T* apMemory) { NiFree(apMemory); }
-};
-
-template <class T, class Allocator>
-class NiTArray {
-public:
-    virtual ~NiTArray() { Allocator::Deallocate(m_pBase); }
-
-    T* m_pBase;
-    uint16_t m_usMaxSize;
-    uint16_t m_usSize;
-    uint16_t m_usESize;
-    uint16_t m_usGrowBy;
-};
-
-template <class T>
-class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterface<T> > {
-};
-
-template <class T>
-class NiTListItem;
-
-template <class T>
-class DFALL;
-
-template <class Allocator, class T>
-class NiTPointerListBase {
-public:
-    ~NiTPointerListBase() { RemoveAll(); }
-    void RemoveAll();
-
-    void* m_pkHead;
-    void* m_pkTail;
-    uint32_t m_uiCount;
-};
-
-template <class T>
-class NiTList : public NiTPointerListBase<DFALL<NiTListItem<T> >, T> {
-};
-
-class TESForm;
-class TESFile {
-public:
-    static void DeleteFileList(BSSimpleList<TESFile*>* apList);
-};
-
-class TESFileCollection {
-public:
-    ~TESFileCollection();
-
-    char pad00[0x30];
-};
-
-class TESObjectCELL;
-class BGSAddonNode;
-class TESObjectList;
-
-class TESRegionList {
-public:
-    virtual ~TESRegionList();
-};
-
-class TESRegionDataManager {
-public:
-    virtual ~TESRegionDataManager();
-};
-
-class BGSCameraPathManager {
-public:
-    ~BGSCameraPathManager();
-
-    static void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
-};
-
-extern BGSCameraPathManager* pCameraPathManager;
-
-template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
-class BSUntypedPointerHandle;
-
-class TESObjectREFR;
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    uint32_t uiHandle;
-};
-
-struct BSTScatterTableDefaultKVStorage;
-template <class Key> struct BSTScatterTableDefaultHashPolicy;
-template <class Key, class Value, class Storage> struct BSTScatterTableEntry;
-template <class Entry> class BSTScatterTableScrapAllocator;
-template <class Key, class Value, class Storage, class Hash, class Allocator, uint32_t N> struct BSTScatterTableTraits;
-
-typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
-typedef BSTScatterTableTraits<ObjectRefHandle, const char*, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<ObjectRefHandle>,
-    BSTScatterTableScrapAllocator<BSTScatterTableEntry<ObjectRefHandle, const char*, BSTScatterTableDefaultKVStorage> >, 8> RefNameTraits;
-
-template <class Traits>
-class BSTScatterTableKernel {
-public:
-    struct Entry {
-        ObjectRefHandle key;
-        const char* value;
-        Entry* pNext;
-    };
-
-    static void NoOpFunctor(const ObjectRefHandle& arKey, const char* const& arValue);
-
-    __forceinline void Clear()
-    {
-        if (pEntries) {
-            Entry* pEntry = pEntries;
-            uint32_t uiCount = uiSize;
-            while (uiCount) {
-                --uiCount;
-                if (pEntry->pNext) {
-                    NoOpFunctor(pEntry->key, pEntry->value);
-                    pEntry->pNext = 0;
-                }
-                ++pEntry;
-            }
-        } else {
-            uiSize = 0;
-        }
-        uiFree = uiSize;
-        uiLastFree = uiSize;
-    }
-
-    uint64_t uiPad00;
-    uint32_t uiPad08;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    Entry* pSentinel;
-    void* pAllocator;
-    Entry* pEntries;
-};
-
-extern BSTScatterTableKernel<RefNameTraits>* TESForm_pAllForms;
-extern char RegistryClearListener[];
-
-struct BGSHotloadCompletedEvent;
-
-template <class Event>
-class BSTEventSource {
-public:
-    ~BSTEventSource();
-
-    char pad00[0x58];
-};
-
-class TESDataHandler;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
-
-struct BSTSingletonSDMOpStaticBuffer;
-
-template <class T, class Policy>
-class BSTSingletonSDM {
-public:
-    ~BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_17 = 0; }
-
-    char pad00[0x8];
-};
-
-class TESDataHandler : public BSTEventSource<BGSHotloadCompletedEvent>, public BSTSingletonSDM<TESDataHandler, BSTSingletonSDMOpStaticBuffer> {
-public:
-    ~TESDataHandler();
-    void CloseAllRegisteredArchives();
-
-    TESObjectList* pObjectList;
-    BSTArray<TESForm*> pFormArrayA[159];
-    TESRegionList* pRegionList;
-    NiTPrimitiveArray<TESObjectCELL*> arrayInteriorCells;
-    NiTPrimitiveArray<BGSAddonNode*> arrayAddonNodes;
-    NiTList<TESForm*> listBadForms;
-    unsigned int iNextID;
-    TESFile* pActiveFile;
-    BSSimpleList<TESFile*> listFiles;
-    TESFileCollection CompiledFileCollection;
-    BSTArray<unsigned int> ReleasedFormIDArray;
-    bool bMasterSave;
-    bool bBlockSave;
-    bool bSaveLoadGame;
-    bool bAutoSaving;
-    bool bExportingPlugin;
-    bool bClearingData;
-    bool bHasDesiredFiles;
-    bool bCheckingModels;
-    bool bLoadingFiles;
-    bool bDontRemoveIDs;
-    unsigned char ucGameSettingsLoadState;
-    TESRegionDataManager* pRegionDataManager;
-};
-
-// src: PC_PDB_2019 0x14010e450
-TESDataHandler::~TESDataHandler()
-{
-    MemoryContextScope kScope(0x56);
-    BSResource_UnregisterClearArchiveRegistryEventSink(RegistryClearListener);
-    {
-        MemoryContextScope kFileScope(0x56);
-        TESFile::DeleteFileList(&listFiles);
-    }
-    CloseAllRegisteredArchives();
-    if (pRegionList)
-        delete pRegionList;
-    if (pRegionDataManager)
-        delete pRegionDataManager;
-    delete pCameraPathManager;
-    pCameraPathManager = 0;
-    if (TESForm_pAllForms)
-        TESForm_pAllForms->Clear();
-}
-}   // namespace ns_TESDataHandler_dtor
-
 // @f4 0x14010ec30
 namespace ns_TESDataHandler_ReleaseForm {
 // src: PC_PDB_2019 0x14010ec30
@@ -538,8 +264,8 @@ namespace ns_TESDataHandler_ReleaseForm {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -687,976 +413,14 @@ void TESDataHandler::ReleaseForm(TESForm* apForm)
 }
 }   // namespace ns_TESDataHandler_ReleaseForm
 
-// @f4 0x14010f010
-namespace ns_TESDataHandler_GenerateDefaultObjects {
-class TESForm;
-struct FormDispatch {
-    void *baseSlots[41];
-    void (*initialize)(TESForm *, bool);
-    void *formSlots[17];
-    bool (*setEditorID)(TESForm *, const char *);
-    void *idSlots[5];
-    void (*setFormID)(TESForm *, uint32_t, bool);
-};
-class TESForm {
-  public:
-    virtual ~TESForm();
-    void *sourceFiles;
-    uint32_t flags, id;
-    uint16_t revision;
-    uint8_t formType;
-    FormDispatch *dispatch() { return *reinterpret_cast<FormDispatch **>(this); }
-    void SetID(uint32_t id) { dispatch()->setFormID(this, id, true); }
-    void SetEditorID(const char *name) { dispatch()->setEditorID(this, name); }
-    void Initialize() { dispatch()->initialize(this, false); }
-};
-struct Model;
-struct ModelDispatch {
-    void *baseSlots[7];
-    const char *(*getPath)(Model *);
-    void (*setPath)(Model *, const char *);
-};
-struct Model {
-    ModelDispatch *methods;
-    const char *Path() { return methods->getPath(this); }
-    void Set(const char *path) { methods->setPath(this, path); }
-};
-template <class T> struct FormArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-    T *data() const { return static_cast<T *>(heap.data); }
-    T *begin() const { return base.size == 0 ? 0 : data(); }
-    T *end() const { return base.size == 0 ? 0 : data() + base.size; }
-    uint32_t IndexOf(const T& value) const {
-        uint32_t found = ~0u;
-        for (uint32_t i = 0; i < base.size && found == ~0u; ++i)
-            if (data()[i] == value) found = i;
-        return found;
-    }
-};
-static_assert(sizeof(TESForm) == 0x20, "Form layout");
-struct DataHandler {
-    uint8_t formLists[0x758];
-    FormArray<TESForm *> worlds;
-};
-struct NamedFormTable {
-    uint8_t metadata[0x20];
-    void *entries;
-};
-struct NamedFormMap {
-    void *dispatch;
-    NamedFormTable table;
-};
-struct StoryTree {
-    void *state[2];
-    TESForm *root;
-};
-extern __declspec(thread) int32_t etMemContextS_2;
-struct AllocationContext {
-    int32_t previous;
-    void Enter() {
-        previous = etMemContextS_2;
-        etMemContextS_2 = 98;
-    }
-    void Leave() { etMemContextS_2 = previous; }
-};
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void *, int32_t *);
-void *MemoryManager_Allocate(void *, size_t, uint32_t, bool);
-inline void *Allocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-}
-TESForm *TESForm_GetFormByNumericID(uint32_t);
-void TESDataHandler_AddFormToDataHandler(DataHandler *, TESForm *);
-void *BSTSingletonImplicit_ActorValue_QInstance();
-void ActorValue_RegisterActorValues(void *);
-void ActorValue_AddHardcodedActorValuesToDataHandler();
-extern void *pCameraPathManager;
-void BGSCameraPathManager_CreateDefaultPath(void *);
-void BGSLocalizedString_SetString(void *, const char *);
-void BSTArray_TESForm_BSTArrayHeapAllocator_Insert_TESWorldSpace(FormArray<TESForm *> *, uint32_t, TESForm *);
-void BSTArray_TESForm_BSTArrayHeapAllocator_Remove(FormArray<TESForm *> *, uint32_t, uint32_t);
-extern uint8_t TESForm_AllFormsEditorIDMapLock;
-extern NamedFormMap *TESForm_pAllFormsByEditorID;
-void BSReadWriteLock_LockForWrite(void *);
-void BSReadWriteLock_UnlockWrite(void *);
-void TESForm_AllFormsByEditorID_SetAt(NamedFormMap *, const char *, TESForm *);
-extern void *pPlayer_2;
-void PlayerCharacter_CreateJunkContainer(void *);
-void *Sky_GetInstance();
-void Sky_SetCurrentClimate(void *, unsigned, bool);
-void TESWeather_MakeDefault(TESForm *);
-void TESClimate_MakeDefault(TESForm *);
-void TESImageSpace_MakeDefaultExterior(TESForm *);
-void TESImageSpace_MakeDefaultInterior(TESForm *);
-void TESImageSpaceModifier_SetupDefaultInterpolators(TESForm *);
-void TESImageSpaceModifier_MakeDefaultGetHit(TESForm *);
-void BGSImpactDataSet_CreateDefaultImpactDataSet();
-void BGSBodyPartData_GenerateDefaultBodyPartData();
-void BGSTextureSet_CreateNullTextureSet();
-void BGSEncounterZone_CreateNoZone();
-const char **BSFixedString_ctor_char(const char **, const char *);
-void BSFixedString_dtor(const char **);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t *, const char *, unsigned);
-bool BSTScatterTableKernel_SetAt_TESDataHandler_3(void *, void *, uint32_t, const char **, TESForm **, bool *);
-void BSTScatterTableBase_Rehash_TESDataHandler_3(void *);
-void TESCondition_ctor(void *);
-void BGSStoryManagerNodeBase_InitializeData(TESForm *);
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *);
-void BSTArrayBase_ctor(BSTArrayBase *);
-void EffectSettingCollection_CreateDefaultEffects();
-struct Initializer {
-    void **methods;
-    void Initialize() { reinterpret_cast<void (*)(Initializer *)>(methods[7])(this); }
-};
-Initializer *BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-Initializer *BSTSingletonImplicit_NavMeshObstacleCoverManager_QInstance();
-Initializer *BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance();
-extern StoryTree *BSTSingletonSDMBase_pinstanceS_43;
-extern FormArray<TESForm *> *BGSDefaultObject_pAllObjectsA;
-extern DataHandler *BSTSingletonSDMBase_pinstanceS_17;
-class BGSExplosion : public TESForm {};
-class BGSKeyword : public TESForm {};
-class TESEyes : public TESForm {};
-class TESNPC : public TESForm {};
-class TESObjectACTI : public TESForm {};
-class TESObjectDOOR : public TESForm {};
-class TESObjectMISC : public TESForm {};
-class TESObjectSTAT : public TESForm {};
-class TESObjectWEAP : public TESForm {};
-class TESWaterForm : public TESForm {};
-class TESWorldSpace : public TESForm {};
-TESForm *TESForm_ctor(void *);
-TESForm *BGSExplosion_ctor(void *);
-TESForm *TESObjectACTI_ctor(void *);
-TESForm *TESObjectCONT_ctor(void *);
-TESForm *TESObjectDOOR_ctor(void *);
-TESForm *TESObjectMISC_ctor(void *);
-TESForm *TESObjectSTAT_ctor(void *);
-TESForm *TESObjectWEAP_ctor(void *);
-TESForm *TESClimate_ctor(void *);
-TESForm *TESImageSpace_ctor(void *);
-TESForm *TESImageSpaceModifier_ctor(void *);
-TESForm *TESWaterForm_ctor(void *);
-TESForm *TESWeather_ctor(void *);
-TESForm *TESWorldSpace_ctor(void *);
-TESForm *BGSListForm_ctor(void *);
-TESForm *BGSMessage_ctor(void *);
-TESForm *TESGlobal_ctor(void *);
-TESForm *BGSKeyword_ctor(void *);
-TESForm *TESEyes_ctor(void *);
-TESForm *TESNPC_ctor(void *);
-extern TESForm *pPlayCredits;
-extern TESForm *pDefLootBag;
-extern TESForm *pDoorMarker;
-extern TESForm *pBoundMarker_2;
-extern TESForm *pPlaneMarker;
-extern TESForm *pRoomMarker_2;
-extern TESForm *pPortalMarker;
-extern TESForm *pCollisionMarker;
-extern TESForm *pXMarker_2;
-extern TESForm *pXMarkerHeading;
-extern TESForm *pCOCMarkerHeading;
-extern TESForm *pMapMarker_2;
-extern TESForm *pTravelMarker;
-extern TESForm *pNorthMarker;
-extern TESForm *pJailMarker_2;
-extern TESForm *pTempleMarker;
-extern TESForm *pHolyMarker;
-extern TESForm *pLockpick;
-extern TESForm *pHorseMarker;
-extern TESForm *pDefaultUnarmedWeapon_2;
-extern TESForm *pAshPile1;
-extern TESForm *pAshPile2;
-extern TESForm *pWaterExplosion;
-extern TESForm *pGasTrapDummyWeap;
-extern TESForm *pWaterCurrentMarker;
-extern TESForm *pCellWaterCurrentMarker;
-extern TESForm *pWaterCurrentZoneMarker;
-extern TESForm *pSplineEndpointMarker;
-extern TESForm *pSplineLinkKeyword;
-extern TESForm *pLightBoxMarker;
-extern TESForm *pLODClipVolume;
-extern TESForm *pDefaultWater;
-extern TESForm *pReanimateEyes;
-template <size_t Offset> struct FormWithModel : TESForm {
-    uint8_t boundObjectData[Offset - sizeof(TESForm)];
-    Model model;
-};
-struct GlobalValue : TESForm {
-    uint8_t editorNameData[0x10];
-    float value;
-};
-struct WeaponDefaults : TESForm {
-    uint8_t weaponProperties[0x2af];
-    uint8_t weaponType;
-};
-extern "C" const char string_45[];
-// TESForm base as seen by the story manager node constructors.
-class TESForm_ctor_ {
-  public:
-    TESForm_ctor_();
-    virtual ~TESForm_ctor_();
-    void *sourceFiles;
-    uint32_t flags, id;
-    uint16_t revision;
-    uint8_t formType;
-};
-struct Condition_TESCondition_ctor {
-    Condition_TESCondition_ctor();
-    void *head;
-};
-struct NodeArray {
-    NodeArray() {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-// src: RTTI
-class BGSStoryManagerNodeBase : public TESForm_ctor_ {
-  public:
-    BGSStoryManagerNodeBase() : nodeType(0) { BGSStoryManagerNodeBase_InitializeData(reinterpret_cast<TESForm *>(this)); }
-    virtual ~BGSStoryManagerNodeBase();
-    uint32_t nodeType;
-    uint8_t nodeData[0x1c];
-    Condition_TESCondition_ctor conditions;
-};
-// src: RTTI
-class BGSStoryManagerBranchNode : public BGSStoryManagerNodeBase {
-  public:
-    BGSStoryManagerBranchNode() { formType = 0x74; }
-    virtual ~BGSStoryManagerBranchNode();
-    NodeArray children;
-};
-// src: creates and registers default forms including GameYear, DefaultWaterExplosion and Root.
-void InitializeDefaultForms(DataHandler *handler) {
-    AllocationContext context;
-    pDoorMarker = 0;
-    pBoundMarker_2 = 0;
-    pXMarker_2 = 0;
-    pXMarkerHeading = 0;
-    context.Enter();
-    pMapMarker_2 = 0;
-    pNorthMarker = 0;
-    pJailMarker_2 = 0;
-    pTempleMarker = 0;
-    pHolyMarker = 0;
-    pTravelMarker = 0;
-    pLockpick = 0;
-    pHorseMarker = 0;
-    pDefaultWater = 0;
-    pReanimateEyes = 0;
-    pDefaultUnarmedWeapon_2 = 0;
-    pAshPile1 = 0;
-    pAshPile2 = 0;
-    pWaterExplosion = 0;
-    pGasTrapDummyWeap = 0;
-    pLightBoxMarker = 0;
-    ActorValue_RegisterActorValues(BSTSingletonImplicit_ActorValue_QInstance());
-    ActorValue_AddHardcodedActorValuesToDataHandler();
-    BGSCameraPathManager_CreateDefaultPath(pCameraPathManager);
-    pWaterExplosion = dynamic_cast<BGSExplosion *>(TESForm_GetFormByNumericID(0x1f5));
-    if (!pWaterExplosion) {
-        void *memory = Allocate(0x148);
-        pWaterExplosion = memory ? BGSExplosion_ctor(memory) : 0;
-        pWaterExplosion->SetID(0x1f5);
-        pWaterExplosion->SetEditorID("DefaultWaterExplosion");
-        {
-            AllocationContext labelContext;
-            labelContext.Enter();
-            BGSLocalizedString_SetString(reinterpret_cast<char *>(pWaterExplosion) + 0x70, "Water Explosion");
-            labelContext.Leave();
-        }
-        pWaterExplosion->Initialize();
-        TESDataHandler_AddFormToDataHandler(handler, pWaterExplosion);
-    }
-    pGasTrapDummyWeap = dynamic_cast<TESObjectWEAP *>(TESForm_GetFormByNumericID(0x1f6));
-    if (!pGasTrapDummyWeap) {
-        void *memory = Allocate(0x300);
-        pGasTrapDummyWeap = memory ? TESObjectWEAP_ctor(memory) : 0;
-        pGasTrapDummyWeap->SetID(0x1f6);
-        pGasTrapDummyWeap->SetEditorID("GasTrap Dummy");
-        {
-            AllocationContext labelContext;
-            labelContext.Enter();
-            BGSLocalizedString_SetString(reinterpret_cast<char *>(pGasTrapDummyWeap) + 0x70, "GasTrap Dummy");
-            labelContext.Leave();
-        }
-        pGasTrapDummyWeap->Initialize();
-        TESDataHandler_AddFormToDataHandler(handler, pGasTrapDummyWeap);
-    }
-    pReanimateEyes = dynamic_cast<TESEyes *>(TESForm_GetFormByNumericID(0x1a));
-    if (!pReanimateEyes) {
-        void *memory = Allocate(0x48);
-        pReanimateEyes = memory ? TESEyes_ctor(memory) : 0;
-        pReanimateEyes->SetID(0x1a);
-        pReanimateEyes->SetEditorID("eyeReanimate");
-        {
-            AllocationContext labelContext;
-            labelContext.Enter();
-            BGSLocalizedString_SetString(reinterpret_cast<char *>(pReanimateEyes) + 0x28, "Reanimate Eyes");
-            labelContext.Leave();
-        }
-        pReanimateEyes->Initialize();
-        TESDataHandler_AddFormToDataHandler(handler, pReanimateEyes);
-    }
-    pAshPile1 = dynamic_cast<TESObjectACTI *>(TESForm_GetFormByNumericID(0x1b));
-    if (!pAshPile1) {
-        void *memory = Allocate(0x148);
-        pAshPile1 = memory ? TESObjectACTI_ctor(memory) : 0;
-        pAshPile1->SetID(0x1b);
-        pAshPile1->SetEditorID("DefaultAshPile1");
-        {
-            AllocationContext labelContext;
-            labelContext.Enter();
-            BGSLocalizedString_SetString(reinterpret_cast<char *>(pAshPile1) + 0x70, "Ash Pile 1");
-            labelContext.Leave();
-        }
-        pAshPile1->Initialize();
-        TESDataHandler_AddFormToDataHandler(handler, pAshPile1);
-    }
-    pAshPile2 = dynamic_cast<TESObjectACTI *>(TESForm_GetFormByNumericID(0x22));
-    if (!pAshPile2) {
-        void *memory = Allocate(0x148);
-        pAshPile2 = memory ? TESObjectACTI_ctor(memory) : 0;
-        pAshPile2->SetID(0x22);
-        pAshPile2->SetEditorID("DefaultAshPile2");
-        {
-            AllocationContext labelContext;
-            labelContext.Enter();
-            BGSLocalizedString_SetString(reinterpret_cast<char *>(pAshPile2) + 0x70, "Ash Pile 2");
-            labelContext.Leave();
-        }
-        pAshPile2->Initialize();
-        TESDataHandler_AddFormToDataHandler(handler, pAshPile2);
-    }
-    pDefaultWater = dynamic_cast<TESWaterForm *>(TESForm_GetFormByNumericID(0x18));
-    if (!pDefaultWater) {
-        void *memory = Allocate(0x228);
-        pDefaultWater = memory ? TESWaterForm_ctor(memory) : 0;
-        pDefaultWater->SetID(0x18);
-        pDefaultWater->SetEditorID("DefaultWater");
-        pDefaultWater->Initialize();
-        TESDataHandler_AddFormToDataHandler(handler, pDefaultWater);
-    }
-    pHorseMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x12));
-    if (!pHorseMarker) {
-        void *memory = Allocate(0xe8);
-        pHorseMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
-        pHorseMarker->SetID(0x12);
-        pHorseMarker->SetEditorID("HorseMarker");
-        reinterpret_cast<FormWithModel<0x68> *>(pHorseMarker)->model.Set("Marker_Horse.nif");
-        pHorseMarker->Initialize();
-        TESDataHandler_AddFormToDataHandler(handler, pHorseMarker);
-    }
-    pLockpick = dynamic_cast<TESObjectMISC *>(TESForm_GetFormByNumericID(0xa));
-    if (!pLockpick) {
-        void *memory = Allocate(0x168);
-        pLockpick = memory ? TESObjectMISC_ctor(memory) : 0;
-        pLockpick->SetID(0xa);
-        pLockpick->SetEditorID("BobbyPin");
-        pLockpick->Initialize();
-        TESDataHandler_AddFormToDataHandler(handler, pLockpick);
-    }
-    pDoorMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(1));
-    if (!pDoorMarker) {
-        void *memory = Allocate(0xe8);
-        pDoorMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
-        pDoorMarker->SetID(1);
-        pDoorMarker->SetEditorID("DoorMarker");
-        reinterpret_cast<FormWithModel<0x68> *>(pDoorMarker)->model.Set("MarkerTeleport.nif");
-        pDoorMarker->Initialize();
-        pDoorMarker->flags |= 0x800000;
-        TESDataHandler_AddFormToDataHandler(handler, pDoorMarker);
-    }
-    TESForm *defaultWorld = dynamic_cast<TESWorldSpace *>(TESForm_GetFormByNumericID(0x3c));
-    if (!defaultWorld) {
-        void *memory = Allocate(0x2d0);
-        TESForm *form = memory ? TESWorldSpace_ctor(memory) : 0;
-        form->SetID(0x3c);
-        form->SetEditorID("DefaultWorld");
-        form->Initialize();
-        BSTArray_TESForm_BSTArrayHeapAllocator_Insert_TESWorldSpace(&handler->worlds, 0, form);
-        BSReadWriteLock_LockForWrite(&TESForm_AllFormsEditorIDMapLock);
-        TESForm_AllFormsByEditorID_SetAt(TESForm_pAllFormsByEditorID, "DefaultWorld", form);
-        BSReadWriteLock_UnlockWrite(&TESForm_AllFormsEditorIDMapLock);
-    } else if (handler->worlds.data()[0] != defaultWorld) {
-        uint32_t found = handler->worlds.IndexOf(defaultWorld);
-        if (found != ~0u)
-            BSTArray_TESForm_BSTArrayHeapAllocator_Remove(&handler->worlds, found, 1);
-        BSTArray_TESForm_BSTArrayHeapAllocator_Insert_TESWorldSpace(&handler->worlds, 0, defaultWorld);
-    }
-    pBoundMarker_2 = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x15));
-    if (!pBoundMarker_2) {
-        void *memory = Allocate(0xe8);
-        pBoundMarker_2 = memory ? TESObjectSTAT_ctor(memory) : 0;
-        pBoundMarker_2->SetID(0x15);
-        pBoundMarker_2->SetEditorID("MultiBoundMarker");
-        reinterpret_cast<FormWithModel<0x68> *>(pBoundMarker_2)->model.Set("");
-        pBoundMarker_2->Initialize();
-        pBoundMarker_2->flags |= 0x800000;
-        TESDataHandler_AddFormToDataHandler(handler, pBoundMarker_2);
-    }
-    pPlaneMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x17));
-    if (!pPlaneMarker) {
-        void *memory = Allocate(0xe8);
-        pPlaneMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
-        pPlaneMarker->SetID(0x17);
-        pPlaneMarker->SetEditorID("PlaneMarker");
-        reinterpret_cast<FormWithModel<0x68> *>(pPlaneMarker)->model.Set("");
-        pPlaneMarker->Initialize();
-        pPlaneMarker->flags |= 0x800000;
-        TESDataHandler_AddFormToDataHandler(handler, pPlaneMarker);
-    }
-    pRoomMarker_2 = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x1f));
-    if (!pRoomMarker_2) {
-        void *memory = Allocate(0xe8);
-        pRoomMarker_2 = memory ? TESObjectSTAT_ctor(memory) : 0;
-        pRoomMarker_2->SetID(0x1f);
-        pRoomMarker_2->SetEditorID("RoomMarker");
-        reinterpret_cast<FormWithModel<0x68> *>(pRoomMarker_2)->model.Set("");
-        pRoomMarker_2->Initialize();
-        pRoomMarker_2->flags |= 0x800000;
-        TESDataHandler_AddFormToDataHandler(handler, pRoomMarker_2);
-    }
-    pPortalMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x20));
-    if (!pPortalMarker) {
-        void *memory = Allocate(0xe8);
-        pPortalMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
-        pPortalMarker->SetID(0x20);
-        pPortalMarker->SetEditorID("PortalMarker");
-        reinterpret_cast<FormWithModel<0x68> *>(pPortalMarker)->model.Set("");
-        pPortalMarker->Initialize();
-        pPortalMarker->flags |= 0x800000;
-        TESDataHandler_AddFormToDataHandler(handler, pPortalMarker);
-    }
-    pCollisionMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x21));
-    if (!pCollisionMarker) {
-        void *memory = Allocate(0xe8);
-        pCollisionMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
-        pCollisionMarker->SetID(0x21);
-        pCollisionMarker->SetEditorID("CollisionMarker");
-        reinterpret_cast<FormWithModel<0x68> *>(pCollisionMarker)->model.Set("");
-        pCollisionMarker->Initialize();
-        pCollisionMarker->flags |= 0x800000;
-        TESDataHandler_AddFormToDataHandler(handler, pCollisionMarker);
-    }
-    pLODClipVolume = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x23));
-    if (!pLODClipVolume) {
-        void *memory = Allocate(0xe8);
-        pLODClipVolume = memory ? TESObjectSTAT_ctor(memory) : 0;
-        pLODClipVolume->SetID(0x23);
-        pLODClipVolume->SetEditorID("LODClipVolume");
-        reinterpret_cast<FormWithModel<0x68> *>(pLODClipVolume)->model.Set("");
-        pLODClipVolume->Initialize();
-        pLODClipVolume->flags |= 0x800000;
-        TESDataHandler_AddFormToDataHandler(handler, pLODClipVolume);
-    }
-    pXMarker_2 = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x3b));
-    if (!pXMarker_2) {
-        void *memory = Allocate(0xe8);
-        pXMarker_2 = memory ? TESObjectSTAT_ctor(memory) : 0;
-        pXMarker_2->SetID(0x3b);
-        pXMarker_2->SetEditorID("XMarker");
-        reinterpret_cast<FormWithModel<0x68> *>(pXMarker_2)->model.Set("MarkerX.nif");
-        pXMarker_2->Initialize();
-        pXMarker_2->flags |= 0x800000;
-        TESDataHandler_AddFormToDataHandler(handler, pXMarker_2);
-    }
-    pXMarkerHeading = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x34));
-    if (!pXMarkerHeading) {
-        void *memory = Allocate(0xe8);
-        pXMarkerHeading = memory ? TESObjectSTAT_ctor(memory) : 0;
-        pXMarkerHeading->SetID(0x34);
-        pXMarkerHeading->SetEditorID("XMarkerHeading");
-        reinterpret_cast<FormWithModel<0x68> *>(pXMarkerHeading)->model.Set("MarkerXHeading.nif");
-        pXMarkerHeading->Initialize();
-        pXMarkerHeading->flags |= 0x800000;
-        TESDataHandler_AddFormToDataHandler(handler, pXMarkerHeading);
-    }
-    pCOCMarkerHeading = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x32));
-    if (!pCOCMarkerHeading) {
-        void *memory = Allocate(0xe8);
-        pCOCMarkerHeading = memory ? TESObjectSTAT_ctor(memory) : 0;
-        pCOCMarkerHeading->SetID(0x32);
-        pCOCMarkerHeading->SetEditorID("COCMarkerHeading");
-        reinterpret_cast<FormWithModel<0x68> *>(pCOCMarkerHeading)->model.Set("MarkerCOCHeading.nif");
-        pCOCMarkerHeading->Initialize();
-        pCOCMarkerHeading->flags |= 0x800000;
-        TESDataHandler_AddFormToDataHandler(handler, pCOCMarkerHeading);
-    }
-    pMapMarker_2 = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x10));
-    if (!pMapMarker_2) {
-        void *memory = Allocate(0xe8);
-        pMapMarker_2 = memory ? TESObjectSTAT_ctor(memory) : 0;
-        pMapMarker_2->SetID(0x10);
-        pMapMarker_2->SetEditorID("MapMarker");
-        reinterpret_cast<FormWithModel<0x68> *>(pMapMarker_2)->model.Set("Marker_Map.NIF");
-        pMapMarker_2->Initialize();
-        pMapMarker_2->flags |= 0x800000;
-        TESDataHandler_AddFormToDataHandler(handler, pMapMarker_2);
-    }
-    pTravelMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(2));
-    if (!pTravelMarker) {
-        void *memory = Allocate(0xe8);
-        pTravelMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
-        pTravelMarker->SetID(2);
-        pTravelMarker->SetEditorID("TravelMarker");
-        reinterpret_cast<FormWithModel<0x68> *>(pTravelMarker)->model.Set("Marker_Travel.nif");
-        pTravelMarker->Initialize();
-        pTravelMarker->flags |= 0x800000;
-        TESDataHandler_AddFormToDataHandler(handler, pTravelMarker);
-    }
-    pNorthMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(3));
-    if (!pNorthMarker) {
-        void *memory = Allocate(0xe8);
-        pNorthMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
-        pNorthMarker->SetID(3);
-        pNorthMarker->SetEditorID("NorthMarker");
-        reinterpret_cast<FormWithModel<0x68> *>(pNorthMarker)->model.Set("Marker_North.nif");
-        pNorthMarker->Initialize();
-        pNorthMarker->flags |= 0x800000;
-        TESDataHandler_AddFormToDataHandler(handler, pNorthMarker);
-    }
-    pJailMarker_2 = dynamic_cast<TESObjectDOOR *>(TESForm_GetFormByNumericID(4));
-    if (!pJailMarker_2) {
-        void *memory = Allocate(0x150);
-        pJailMarker_2 = memory ? TESObjectDOOR_ctor(memory) : 0;
-        pJailMarker_2->SetID(4);
-        pJailMarker_2->SetEditorID("PrisonMarker");
-        reinterpret_cast<FormWithModel<0x78> *>(pJailMarker_2)->model.Set("Marker_Prison.nif");
-        pJailMarker_2->Initialize();
-        pJailMarker_2->flags |= 0x800000;
-        TESDataHandler_AddFormToDataHandler(handler, pJailMarker_2);
-    }
-    pTempleMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(6));
-    if (!pTempleMarker) {
-        void *memory = Allocate(0xe8);
-        pTempleMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
-        pTempleMarker->SetID(6);
-        pTempleMarker->SetEditorID("TempleMarker");
-        reinterpret_cast<FormWithModel<0x68> *>(pTempleMarker)->model.Set("Marker_Temple.nif");
-        pTempleMarker->Initialize();
-        pTempleMarker->flags |= 0x800000;
-        TESDataHandler_AddFormToDataHandler(handler, pTempleMarker);
-    }
-    pHolyMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(5));
-    if (!pHolyMarker) {
-        void *memory = Allocate(0xe8);
-        pHolyMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
-        pHolyMarker->SetID(5);
-        pHolyMarker->SetEditorID("DivineMarker");
-        reinterpret_cast<FormWithModel<0x68> *>(pHolyMarker)->model.Set("Marker_Divine.nif");
-        pHolyMarker->Initialize();
-        pHolyMarker->flags |= 0x800000;
-        TESDataHandler_AddFormToDataHandler(handler, pHolyMarker);
-    }
-    pWaterCurrentMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x62));
-    if (!pWaterCurrentMarker) {
-        void *memory = Allocate(0xe8);
-        pWaterCurrentMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
-        pWaterCurrentMarker->SetID(0x62);
-        pWaterCurrentMarker->SetEditorID("WaterCurrentMarker");
-        reinterpret_cast<FormWithModel<0x68> *>(pWaterCurrentMarker)->model.Set("");
-        pWaterCurrentMarker->Initialize();
-        pWaterCurrentMarker->flags |= 0x800000;
-        TESDataHandler_AddFormToDataHandler(handler, pWaterCurrentMarker);
-    }
-    pCellWaterCurrentMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x61));
-    if (!pCellWaterCurrentMarker) {
-        void *memory = Allocate(0xe8);
-        pCellWaterCurrentMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
-        pCellWaterCurrentMarker->SetID(0x61);
-        pCellWaterCurrentMarker->SetEditorID("CellWaterCurrentMarker");
-        reinterpret_cast<FormWithModel<0x68> *>(pCellWaterCurrentMarker)->model.Set("");
-        pCellWaterCurrentMarker->Initialize();
-        pCellWaterCurrentMarker->flags |= 0x800000;
-        TESDataHandler_AddFormToDataHandler(handler, pCellWaterCurrentMarker);
-    }
-    pWaterCurrentZoneMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0xc4));
-    if (!pWaterCurrentZoneMarker) {
-        void *memory = Allocate(0xe8);
-        pWaterCurrentZoneMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
-        pWaterCurrentZoneMarker->SetID(0xc4);
-        pWaterCurrentZoneMarker->SetEditorID("WaterCurrentZoneMarker");
-        reinterpret_cast<FormWithModel<0x68> *>(pWaterCurrentZoneMarker)->model.Set("");
-        pWaterCurrentZoneMarker->Initialize();
-        pWaterCurrentZoneMarker->flags |= 0x800000;
-        TESDataHandler_AddFormToDataHandler(handler, pWaterCurrentZoneMarker);
-    }
-    pSplineEndpointMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0xc2));
-    if (!pSplineEndpointMarker) {
-        void *memory = Allocate(0xe8);
-        pSplineEndpointMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
-        pSplineEndpointMarker->SetID(0xc2);
-        pSplineEndpointMarker->SetEditorID("SplineEndpointMarker");
-        reinterpret_cast<FormWithModel<0x68> *>(pSplineEndpointMarker)->model.Set("SplineMarker.nif");
-        pSplineEndpointMarker->Initialize();
-        pSplineEndpointMarker->flags |= 0x800000;
-        TESDataHandler_AddFormToDataHandler(handler, pSplineEndpointMarker);
-    }
-    pSplineLinkKeyword = dynamic_cast<BGSKeyword *>(TESForm_GetFormByNumericID(0xc1));
-    if (!pSplineLinkKeyword) {
-        void *memory = Allocate(0x28);
-        pSplineLinkKeyword = memory ? BGSKeyword_ctor(memory) : 0;
-        pSplineLinkKeyword->SetID(0xc1);
-        pSplineLinkKeyword->SetEditorID("SplineLink");
-        pSplineLinkKeyword->Initialize();
-        TESDataHandler_AddFormToDataHandler(handler, pSplineLinkKeyword);
-    }
-    if (!TESForm_GetFormByNumericID(0xf)) {
-        void *memory = Allocate(0x168);
-        TESForm *form = memory ? TESObjectMISC_ctor(memory) : 0;
-        form->SetID(0xf);
-        form->SetEditorID("Caps001");
-        form->Initialize();
-        TESDataHandler_AddFormToDataHandler(handler, form);
-    }
-    pDefLootBag = TESForm_GetFormByNumericID(0xe);
-    if (!pDefLootBag) {
-        void *memory = Allocate(0x170);
-        pDefLootBag = memory ? TESObjectCONT_ctor(memory) : 0;
-        pDefLootBag->SetID(0xe);
-        pDefLootBag->SetEditorID("LootBag");
-        if (!reinterpret_cast<FormWithModel<0x90> *>(pDefLootBag)->model.Path() ||
-            !strlen(reinterpret_cast<FormWithModel<0x90> *>(pDefLootBag)->model.Path()))
-            reinterpret_cast<FormWithModel<0x90> *>(pDefLootBag)->model.Set("Clutter\\Sack01.NIF");
-        pDefLootBag->Initialize();
-        TESDataHandler_AddFormToDataHandler(handler, pDefLootBag);
-        PlayerCharacter_CreateJunkContainer(pPlayer_2);
-    }
-    pDefaultUnarmedWeapon_2 = TESForm_GetFormByNumericID(0x1f4);
-    if (!pDefaultUnarmedWeapon_2) {
-        void *memory = Allocate(0x300);
-        pDefaultUnarmedWeapon_2 = memory ? TESObjectWEAP_ctor(memory) : 0;
-        pDefaultUnarmedWeapon_2->SetID(0x1f4);
-        pDefaultUnarmedWeapon_2->SetEditorID("DefaultUnarmedWeapon");
-        reinterpret_cast<WeaponDefaults *>(pDefaultUnarmedWeapon_2)->weaponType = 0;
-        reinterpret_cast<FormWithModel<0xf0> *>(pDefaultUnarmedWeapon_2)->model.Set(0);
-        pDefaultUnarmedWeapon_2->Initialize();
-        TESDataHandler_AddFormToDataHandler(handler, pDefaultUnarmedWeapon_2);
-    }
-    if (!TESForm_GetFormByNumericID(0x28a)) {
-        void *memory = Allocate(0x20);
-        TESForm *form = memory ? TESForm_ctor(memory) : 0;
-        form->SetID(0x28a);
-        form->SetEditorID("PapyrusPersistenceForm");
-        form->Initialize();
-        TESDataHandler_AddFormToDataHandler(handler, form);
-    }
-    if (!TESForm_GetFormByNumericID(0x28b)) {
-        void *memory = Allocate(0x20);
-        TESForm *form = memory ? TESForm_ctor(memory) : 0;
-        form->SetID(0x28b);
-        form->SetEditorID("InventoryPersistenceForm");
-        form->Initialize();
-        TESDataHandler_AddFormToDataHandler(handler, form);
-    }
-    if (!TESForm_GetFormByNumericID(0x28c)) {
-        void *memory = Allocate(0x20);
-        TESForm *form = memory ? TESForm_ctor(memory) : 0;
-        form->SetID(0x28c);
-        form->SetEditorID("RadioPersistenceForm");
-        form->Initialize();
-        TESDataHandler_AddFormToDataHandler(handler, form);
-    }
-    if (!TESForm_GetFormByNumericID(0x294)) {
-        void *memory = Allocate(0x20);
-        TESForm *form = memory ? TESForm_ctor(memory) : 0;
-        form->SetID(0x294);
-        form->SetEditorID("CommandingActorPersistenceForm");
-        form->Initialize();
-        TESDataHandler_AddFormToDataHandler(handler, form);
-    }
-    uint32_t furnitureIDs[] = {100, 101, 102, 103, 104};
-    const char *furnitureNames[] = {"FurnitureMarker01", "FurnitureMarker02", "FurnitureMarker03",
-                                    "FurnitureMarker04", "FurnitureMarker05"};
-    for (int i = 0; i < 5; ++i) {
-        uint32_t markerID = furnitureIDs[i];
-        if (!TESForm_GetFormByNumericID(markerID)) {
-            void *memory = Allocate(0xe8);
-            TESForm *form = memory ? TESObjectSTAT_ctor(memory) : 0;
-            form->SetID(markerID);
-            form->SetEditorID(furnitureNames[i]);
-            form->Initialize();
-            TESDataHandler_AddFormToDataHandler(handler, form);
-        }
-    }
-    if (!TESForm_GetFormByNumericID(0x35)) {
-        void *memory = Allocate(0x38);
-        TESForm *form = memory ? TESGlobal_ctor(memory) : 0;
-        form->SetID(0x35);
-        form->SetEditorID("GameYear");
-        reinterpret_cast<GlobalValue *>(form)->value = 77.0f;
-        BSReadWriteLock_LockForWrite(&TESForm_AllFormsEditorIDMapLock);
-        TESForm_AllFormsByEditorID_SetAt(TESForm_pAllFormsByEditorID, "GameYear", form);
-        TESDataHandler_AddFormToDataHandler(handler, form);
-        BSReadWriteLock_UnlockWrite(&TESForm_AllFormsEditorIDMapLock);
-    }
-    if (!TESForm_GetFormByNumericID(0x36)) {
-        void *memory = Allocate(0x38);
-        TESForm *form = memory ? TESGlobal_ctor(memory) : 0;
-        form->SetID(0x36);
-        form->SetEditorID("GameMonth");
-        reinterpret_cast<GlobalValue *>(form)->value = 8.0f;
-        BSReadWriteLock_LockForWrite(&TESForm_AllFormsEditorIDMapLock);
-        TESForm_AllFormsByEditorID_SetAt(TESForm_pAllFormsByEditorID, "GameMonth", form);
-        TESDataHandler_AddFormToDataHandler(handler, form);
-        BSReadWriteLock_UnlockWrite(&TESForm_AllFormsEditorIDMapLock);
-    }
-    if (!TESForm_GetFormByNumericID(0x37)) {
-        void *memory = Allocate(0x38);
-        TESForm *form = memory ? TESGlobal_ctor(memory) : 0;
-        form->SetID(0x37);
-        form->SetEditorID("GameDay");
-        reinterpret_cast<GlobalValue *>(form)->value = 17.0f;
-        BSReadWriteLock_LockForWrite(&TESForm_AllFormsEditorIDMapLock);
-        TESForm_AllFormsByEditorID_SetAt(TESForm_pAllFormsByEditorID, "GameDay", form);
-        TESDataHandler_AddFormToDataHandler(handler, form);
-        BSReadWriteLock_UnlockWrite(&TESForm_AllFormsEditorIDMapLock);
-    }
-    if (!TESForm_GetFormByNumericID(0x38)) {
-        void *memory = Allocate(0x38);
-        TESForm *form = memory ? TESGlobal_ctor(memory) : 0;
-        form->SetID(0x38);
-        form->SetEditorID("GameHour");
-        reinterpret_cast<GlobalValue *>(form)->value = 12.0f;
-        BSReadWriteLock_LockForWrite(&TESForm_AllFormsEditorIDMapLock);
-        TESForm_AllFormsByEditorID_SetAt(TESForm_pAllFormsByEditorID, "GameHour", form);
-        TESDataHandler_AddFormToDataHandler(handler, form);
-        BSReadWriteLock_UnlockWrite(&TESForm_AllFormsEditorIDMapLock);
-    }
-    if (!TESForm_GetFormByNumericID(0x39)) {
-        void *memory = Allocate(0x38);
-        TESForm *form = memory ? TESGlobal_ctor(memory) : 0;
-        form->SetID(0x39);
-        form->SetEditorID("GameDaysPassed");
-        reinterpret_cast<GlobalValue *>(form)->value = 1.0f;
-        BSReadWriteLock_LockForWrite(&TESForm_AllFormsEditorIDMapLock);
-        TESForm_AllFormsByEditorID_SetAt(TESForm_pAllFormsByEditorID, "GameDaysPassed", form);
-        TESDataHandler_AddFormToDataHandler(handler, form);
-        BSReadWriteLock_UnlockWrite(&TESForm_AllFormsEditorIDMapLock);
-    }
-    if (!TESForm_GetFormByNumericID(0x3a)) {
-        void *memory = Allocate(0x38);
-        TESForm *form = memory ? TESGlobal_ctor(memory) : 0;
-        form->SetID(0x3a);
-        form->SetEditorID("TimeScale");
-        reinterpret_cast<GlobalValue *>(form)->value = 30.0f;
-        BSReadWriteLock_LockForWrite(&TESForm_AllFormsEditorIDMapLock);
-        TESForm_AllFormsByEditorID_SetAt(TESForm_pAllFormsByEditorID, "TimeScale", form);
-        TESDataHandler_AddFormToDataHandler(handler, form);
-        BSReadWriteLock_UnlockWrite(&TESForm_AllFormsEditorIDMapLock);
-    }
-    if (!dynamic_cast<TESNPC *>(TESForm_GetFormByNumericID(7))) {
-        void *memory = Allocate(0x308);
-        TESForm *form = memory ? TESNPC_ctor(memory) : 0;
-        form->SetID(7);
-        form->SetEditorID("Player");
-        form->Initialize();
-        TESDataHandler_AddFormToDataHandler(handler, form);
-    }
-    if (!TESForm_GetFormByNumericID(0x15e)) {
-        void *memory = Allocate(0xfc8);
-        TESForm *form = memory ? TESWeather_ctor(memory) : 0;
-        form->SetID(0x15e);
-        form->SetEditorID("DefaultWeather");
-        TESWeather_MakeDefault(form);
-        TESDataHandler_AddFormToDataHandler(handler, form);
-    }
-    if (!TESForm_GetFormByNumericID(0x15f)) {
-        void *memory = Allocate(0x88);
-        TESForm *form = memory ? TESClimate_ctor(memory) : 0;
-        form->SetID(0x15f);
-        form->SetEditorID("DefaultClimate");
-        TESClimate_MakeDefault(form);
-        TESDataHandler_AddFormToDataHandler(handler, form);
-    }
-    Sky_SetCurrentClimate(Sky_GetInstance(), 0, true);
-    if (!TESForm_GetFormByNumericID(0x163)) {
-        void *memory = Allocate(0x48);
-        TESForm *form = memory ? BGSListForm_ctor(memory) : 0;
-        form->SetID(0x163);
-        form->SetEditorID("HelpManualPC");
-        TESDataHandler_AddFormToDataHandler(handler, form);
-    }
-    if (!TESForm_GetFormByNumericID(0x165)) {
-        void *memory = Allocate(0x48);
-        TESForm *form = memory ? BGSListForm_ctor(memory) : 0;
-        form->SetID(0x165);
-        form->SetEditorID("HelpManualXBox");
-        TESDataHandler_AddFormToDataHandler(handler, form);
-    }
-    pLightBoxMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x1f7));
-    if (!pLightBoxMarker) {
-        void *memory = Allocate(0xe8);
-        pLightBoxMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
-        pLightBoxMarker->SetID(0x1f7);
-        pLightBoxMarker->SetEditorID("LightBox");
-        reinterpret_cast<FormWithModel<0x68> *>(pLightBoxMarker)->model.Set("");
-        pLightBoxMarker->Initialize();
-        pLightBoxMarker->flags |= 0x800000;
-        TESDataHandler_AddFormToDataHandler(handler, pLightBoxMarker);
-    }
-    const char *helpNames[32] = {0,
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 "HelpPipBoyItems",
-                                 "HelpPipBoyRepair",
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 "HelpChargenTagSkills",
-                                 "HelpChargenRace",
-                                 "HelpLeveling",
-                                 "HelpDialogue",
-                                 0,
-                                 "HelpHacking",
-                                 "HelpLockpickingPC",
-                                 "HelpVATSPC",
-                                 "HelpContainer",
-                                 "HelpBarter",
-                                 "HelpTerminal",
-                                 "HelpPipBoyStats",
-                                 "HelpPipBoyData",
-                                 "HelpVATSXBox",
-                                 "HelpLockpickingXBox",
-                                 0,
-                                 0,
-                                 0};
-    for (unsigned i = 0; i < 32; ++i) {
-        const char *helpName = helpNames[i];
-        if (helpName) {
-            void *memory = Allocate(0x80);
-            TESForm *form = memory ? BGSMessage_ctor(memory) : 0;
-            form->SetID(0x168 + i);
-            form->SetEditorID(helpName);
-            TESDataHandler_AddFormToDataHandler(handler, form);
-        }
-    }
-    if (!TESForm_GetFormByNumericID(0x160)) {
-        {
-            void *memory = Allocate(0x90);
-            TESForm *form = memory ? TESImageSpace_ctor(memory) : 0;
-            form->SetID(0x167);
-            form->SetEditorID("DefaultImageSpace");
-            TESImageSpace_MakeDefaultExterior(form);
-            TESDataHandler_AddFormToDataHandler(handler, form);
-        }
-        {
-            void *memory = Allocate(0x90);
-            TESForm *form = memory ? TESImageSpace_ctor(memory) : 0;
-            form->SetID(0x160);
-            form->SetEditorID("DefaultImageSpaceInterior");
-            TESImageSpace_MakeDefaultInterior(form);
-            TESDataHandler_AddFormToDataHandler(handler, form);
-        }
-        {
-            void *memory = Allocate(0x90);
-            TESForm *form = memory ? TESImageSpace_ctor(memory) : 0;
-            form->SetID(0x161);
-            form->SetEditorID("DefaultImageSpaceExterior");
-            TESImageSpace_MakeDefaultExterior(form);
-            TESDataHandler_AddFormToDataHandler(handler, form);
-        }
-    }
-    if (!TESForm_GetFormByNumericID(0x162)) {
-        void *memory = Allocate(0x2f8);
-        TESForm *form = memory ? TESImageSpaceModifier_ctor(memory) : 0;
-        TESImageSpaceModifier_SetupDefaultInterpolators(form);
-        form->SetID(0x162);
-        form->SetEditorID("GetHit");
-        TESImageSpaceModifier_MakeDefaultGetHit(form);
-        TESDataHandler_AddFormToDataHandler(handler, form);
-    }
-    if (!TESForm_GetFormByNumericID(0x166)) {
-        void *memory = Allocate(0x2f8);
-        TESForm *form = memory ? TESImageSpaceModifier_ctor(memory) : 0;
-        TESImageSpaceModifier_SetupDefaultInterpolators(form);
-        form->SetID(0x166);
-        form->SetEditorID("ExplosionInFace");
-        TESImageSpaceModifier_MakeDefaultGetHit(form);
-        TESDataHandler_AddFormToDataHandler(handler, form);
-    }
-    if (!TESForm_GetFormByNumericID(0x164)) {
-        void *memory = Allocate(0x2f8);
-        TESForm *form = memory ? TESImageSpaceModifier_ctor(memory) : 0;
-        TESImageSpaceModifier_SetupDefaultInterpolators(form);
-        form->SetID(0x164);
-        form->SetEditorID("ImageSpaceConcussion");
-        TESImageSpaceModifier_MakeDefaultGetHit(form);
-        TESDataHandler_AddFormToDataHandler(handler, form);
-    }
-    BGSImpactDataSet_CreateDefaultImpactDataSet();
-    BGSBodyPartData_GenerateDefaultBodyPartData();
-    BGSTextureSet_CreateNullTextureSet();
-    BGSEncounterZone_CreateNoZone();
-    pPlayCredits = TESForm_GetFormByNumericID(0x63);
-    if (!pPlayCredits) {
-        void *memory = Allocate(0x38);
-        pPlayCredits = memory ? TESGlobal_ctor(memory) : 0;
-        pPlayCredits->SetID(0x63);
-        pPlayCredits->SetEditorID("PlayCredits");
-        reinterpret_cast<GlobalValue *>(pPlayCredits)->value = 0.0f;
-        BSReadWriteLock_LockForWrite(&TESForm_AllFormsEditorIDMapLock);
-        TESForm *value = pPlayCredits;
-        NamedFormMap *map = TESForm_pAllFormsByEditorID;
-        const char *key;
-        const char **interned = BSFixedString_ctor_char(&key, "PlayCredits");
-        NamedFormTable *table = &map->table;
-        uint32_t hash;
-        bool inserted;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *interned, 0);
-        const uint32_t keyHash = hash;
-        while (!BSTScatterTableKernel_SetAt_TESDataHandler_3(table, table->entries, keyHash, interned, &value, &inserted))
-            BSTScatterTableBase_Rehash_TESDataHandler_3(table);
-        BSFixedString_dtor(&key);
-        TESDataHandler_AddFormToDataHandler(handler, pPlayCredits);
-        BSReadWriteLock_UnlockWrite(&TESForm_AllFormsEditorIDMapLock);
-    }
-    if (!TESForm_GetFormByNumericID(0x5b)) {
-        void *memory = Allocate(0x60);
-        BGSStoryManagerBranchNode *node = memory ? new (memory) BGSStoryManagerBranchNode : 0;
-        TESForm *form = reinterpret_cast<TESForm *>(node);
-        form->SetID(0x5b);
-        form->SetEditorID(string_45);
-        form->Initialize();
-        TESDataHandler_AddFormToDataHandler(handler, form);
-        BSTSingletonSDMBase_pinstanceS_43->root = form;
-    }
-    EffectSettingCollection_CreateDefaultEffects();
-    BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->Initialize();
-    FormArray<TESForm *> *pending = BGSDefaultObject_pAllObjectsA;
-    if (pending) {
-        for (TESForm **it = pending->begin(), **last = pending->end(); it != last; ++it)
-            TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_17, *it);
-    }
-    BSTSingletonImplicit_NavMeshObstacleCoverManager_QInstance()->Initialize();
-    BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance()->Initialize();
-    context.Leave();
-}
-
-}   // namespace ns_TESDataHandler_GenerateDefaultObjects
-
 // @f4 0x1401128f0
 namespace ns_TESDataHandler_AddAddonNode {
 // The thread's memory-context guard (the name is a guess): files the allocations made in its scope under one context.
 class MemoryContextScope
 {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -1788,7 +552,7 @@ void TESDataHandler::AddAddonNode(BGSAddonNode* apAddonNode)
 }   // namespace ns_TESDataHandler_AddAddonNode
 
 // @f4 0x140112bb0
-namespace ns_TESDataHandler_NewCell_char {
+namespace ns_TESDataHandler_NewCell {
 // src: PC_PDB_2019 0x140112bb0
 // Shared/FileIO/TESDataHandler.cpp
 
@@ -1813,14 +577,14 @@ const unsigned short kCellFlagsMask = 0xFFFD;
 class BSMemoryContext
 {
 public:
-    BSMemoryContext(uint32_t auiContext) : m_uiPrevious(etMemContextS_2)
+    BSMemoryContext(uint32_t auiContext) : m_uiPrevious(etMemContextS)
     {
-        etMemContextS_2 = auiContext;
+        etMemContextS = auiContext;
     }
 
     ~BSMemoryContext()
     {
-        etMemContextS_2 = m_uiPrevious;
+        etMemContextS = m_uiPrevious;
     }
 
 private:
@@ -2031,7 +795,7 @@ TESObjectCELL* TESDataHandler::NewCell(const char* apName)
     pCell->SetAltered(true);
     return pCell;
 }
-}   // namespace ns_TESDataHandler_NewCell_char
+}   // namespace ns_TESDataHandler_NewCell
 
 // @f4 0x140112fb0
 namespace ns_TESDataHandler_GetExtCellDataFromFileByEditorID {
@@ -2050,13 +814,13 @@ ENUM_FORM_ID TESForm_GetFormTypeFromFormString(unsigned int auiFormString); // T
 
 struct AutoMemContext
 {
-    AutoMemContext(uint32_t uiContext) : uiPreviousContext(etMemContextS_2)
+    AutoMemContext(uint32_t uiContext) : uiPreviousContext(etMemContextS)
     {
-        etMemContextS_2 = uiContext;
+        etMemContextS = uiContext;
     }
     ~AutoMemContext()
     {
-        etMemContextS_2 = uiPreviousContext;
+        etMemContextS = uiPreviousContext;
     }
     uint32_t uiPreviousContext;
 };
@@ -2449,7 +1213,7 @@ namespace ns_TESDataHandler_RunCellEditorIDLookUp {
 // "center on cell" list: first the lines of COCInfo.dat beside the exe, else (or also
 // when asked) the editor IDs of every cell record found in the plugin files.
 
-extern const char string_2[];
+extern const char str_empty[];
 
 class FixedStringBuffer260
 {
@@ -2459,7 +1223,7 @@ public:
     uint32_t length;
 
     FixedStringBuffer260() : text(0), length(0) {}
-    const char* c_str() const { return text ? text : string_2; }
+    const char* c_str() const { return text ? text : str_empty; }
 };
 
 int FormatFixedString260(FixedStringBuffer260* out, const char* format, ...);
@@ -2469,9 +1233,9 @@ void NiPath_RemoveDotDots(char* path);
 class BSFile_TESDataHandler_RunCellEditorIDLookUp
 {
 public:
-    BSFile_TESDataHandler_RunCellEditorIDLookUp(const char* path, uint32_t mode, uint32_t bufferSize, bool flag) { BSFile_ctor_char_NiFile_OpenMode_u_int64_bool(path, mode, bufferSize, flag); }
+    BSFile_TESDataHandler_RunCellEditorIDLookUp(const char* path, uint32_t mode, uint32_t bufferSize, bool flag) { BSFile_ctor_char(path, mode, bufferSize, flag); }
     ~BSFile_TESDataHandler_RunCellEditorIDLookUp() { BSFile_dtor(); }
-    void BSFile_ctor_char_NiFile_OpenMode_u_int64_bool(const char* path, uint32_t mode, uint32_t bufferSize, bool flag);
+    void BSFile_ctor_char(const char* path, uint32_t mode, uint32_t bufferSize, bool flag);
     void BSFile_dtor();
     bool BSFile_Open(void* a, void* b);
     void* BSFile_GetLine(char* out, uint32_t size, uint32_t delimiter);
@@ -2509,7 +1273,7 @@ extern uint32_t formEnumString_74_iFormString;
 extern uint32_t formEnumString_63_iFormString;
 
 bool TESFile_GetOptimizedFile(TESFile* file);
-bool TESFile_OpenTES_NiFile_OpenMode_bool(TESFile* file, void* a, void* b);
+bool TESFile_OpenTES(TESFile* file, void* a, void* b);
 bool TESFile_CloseTES(TESFile* file, void* a);
 bool TESFile_NextGroup(TESFile* file);
 bool TESFile_NextForm(TESFile* file, bool a);
@@ -2517,7 +1281,7 @@ TESFile* TESFile_GetIndexFile(TESFile* file, uint32_t index);
 void TESFile_AdjustFormIDFileIndex(TESFile* file, uint32_t* formID);
 uint32_t TESFile_GetTESChunk(TESFile* file);
 bool TESFile_GetChunkData_char(TESFile* file, char* out);
-void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(ScrapBuffer* buffer, size_t size, uint32_t align);
+void MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, size_t size, uint32_t align);
 void MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
 void TESForm_GetFormTypeFromFormString(uint32_t type);
 
@@ -2579,7 +1343,7 @@ void TESDataHandler_RunCellEditorIDLookUp_::ListCells(std::function<void(const c
     for (uint32_t i = 0; i < filesSize(); ++i)
     {
         TESFile* file = GetFile(i);
-        if (!file || !TESFile_OpenTES_NiFile_OpenMode_bool(file, 0, 0))
+        if (!file || !TESFile_OpenTES(file, 0, 0))
             continue;
 
         bool found = false;
@@ -2625,7 +1389,7 @@ void TESDataHandler_RunCellEditorIDLookUp_::ListCells(std::function<void(const c
                 {
                     int size = file->chunkSize + 1;
                     ScrapBuffer buffer;
-                    MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&buffer, size, 8);
+                    MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, size, 8);
                     char* text = buffer.data;
                     memset(text, 0, size);
                     TESFile_GetChunkData_char(file, text);
@@ -2727,23 +1491,23 @@ struct CellExtraDataQuery {
 
 extern bool BSTaskThread_sDoPauseSleep;
 extern ExteriorCellServices* tes_2;
-extern CellLoadSettings* pSaveLoadGame_2;
-extern void* BSTSingletonSDMBase_pinstanceS_15;
-extern CellLoadState* BSTSingletonSDMBase_pinstanceS_17;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern CellLoadSettings* pSaveLoadGame;
+extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
+extern CellLoadState* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern __declspec(thread) uint32_t etMemContextS;
 extern __declspec(thread) uint32_t BGSSaveLoadGame_iThreadSpecificFlags;
 
 // src: reasoned name for the thread memory context saved during cell loading.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t context) : previousContext(etMemContextS_2)
+    explicit ScopedMemoryContext(uint32_t context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~ScopedMemoryContext()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:
@@ -2787,14 +1551,14 @@ void TES::LoadCell(TESObjectCELL* cell)
 
         bool clearThreadLoadFlag = false;
         const uint32_t threadLoadFlag = 1;
-        if ((static_cast<uint8_t>(pSaveLoadGame_2->flags >> CellLoadSettings::kThreadLoadFlagBit) & 1)) {
+        if ((static_cast<uint8_t>(pSaveLoadGame->flags >> CellLoadSettings::kThreadLoadFlagBit) & 1)) {
             clearThreadLoadFlag = (BGSSaveLoadGame_iThreadSpecificFlags & threadLoadFlag) == 0;
             BGSSaveLoadGame_iThreadSpecificFlags |= threadLoadFlag;
         }
 
         TESObjectCELL_Detach(cell, true, true);
-        ProcessLists_RemoveTempEffectsForCell(BSTSingletonSDMBase_pinstanceS_15, cell);
-        ProcessLists_CleanUpHandleListsAndMaps(BSTSingletonSDMBase_pinstanceS_15);
+        ProcessLists_RemoveTempEffectsForCell(BSTSingletonSDMBase_pinstanceS_ProcessLists, cell);
+        ProcessLists_CleanUpHandleListsAndMaps(BSTSingletonSDMBase_pinstanceS_ProcessLists);
 
         cell->loaded = true;
         if (!(cell->cellFlags & TESObjectCELL::kInterior) &&
@@ -2814,8 +1578,8 @@ void TES::LoadCell(TESObjectCELL* cell)
             }
         }
 
-        if (!BSTSingletonSDMBase_pinstanceS_17->deferLoadUpdate) {
-            TESObjectCELL_ChangeProcessLevel(cell, (static_cast<uint8_t>(pSaveLoadGame_2->flags >> CellLoadSettings::kThreadLoadFlagBit) & 1) != 0, false);
+        if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->deferLoadUpdate) {
+            TESObjectCELL_ChangeProcessLevel(cell, (static_cast<uint8_t>(pSaveLoadGame->flags >> CellLoadSettings::kThreadLoadFlagBit) & 1) != 0, false);
         }
 
         TESObjectCELL_UnLoadAllTempData(cell);
@@ -2827,7 +1591,7 @@ void TES::LoadCell(TESObjectCELL* cell)
             TESWorldSpace_UnLoadCell(cell->worldSpace, cell);
         }
 
-        if ((static_cast<uint8_t>(pSaveLoadGame_2->flags >> CellLoadSettings::kThreadLoadFlagBit) & 1)) {
+        if ((static_cast<uint8_t>(pSaveLoadGame->flags >> CellLoadSettings::kThreadLoadFlagBit) & 1)) {
             if (!clearThreadLoadFlag) {
                 BGSSaveLoadGame_iThreadSpecificFlags |= threadLoadFlag;
             } else {
@@ -3310,7 +2074,7 @@ public:
 };
 
 enum MEM_CONTEXT { kReferenceMemoryContext = 0x64, kActorMemoryContext = 0x65 };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 struct SaveLoadControlFlags {
     uint32_t flags;
 
@@ -3320,25 +2084,25 @@ extern __declspec(thread) volatile SaveLoadControlFlags BGSSaveLoadGame_iThreadS
 
 class AutoMemContext {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
 private:
     MEM_CONTEXT previous;
 };
 
 extern TESBoundObject* pPortalMarker; // Portal marker base.
-extern TESBoundObject* pBoundMarker_2;
+extern TESBoundObject* pBoundMarker;
 extern TESBoundObject* pPlaneMarker;
 extern TESBoundObject* pDoorMarker;
 extern TESBoundObject* pTravelMarker;
-extern TESBoundObject* pXMarker_2;
+extern TESBoundObject* pXMarker;
 extern TESBoundObject* pXMarkerHeading;
-extern TESBoundObject* pMapMarker_2;
+extern TESBoundObject* pMapMarker;
 extern TESBoundObject* pSplineEndpointMarker; // Workshop wire base.
 extern TES* tes_2;
-extern BGSSaveLoadGame* pSaveLoadGame_2;
-extern const NiPoint3 NiPoint3_ZERO_2; // Zero position.
+extern BGSSaveLoadGame* pSaveLoadGame;
+extern const NiPoint3 NiPoint3_ZERO; // Zero position.
 
 extern "C" bool TESObjectREFR_GetRefPersists(TESObjectREFR* reference); // Query the persistent-reference flag.
 extern "C" void TESForm_SetObstacle(TESForm* form, bool obstacle); // Set the navmesh obstacle flag.
@@ -3500,8 +2264,8 @@ ObjectRefHandle TESDataHandler::CreateReferenceAtLocation(NEW_REFR_DATA& data)
         } else {
             if (tes_2->IsCellLoaded(cell, false)) {
                 TESBoundObject* base = data.baseObject;
-                if (base == pBoundMarker_2 || base == pPlaneMarker || base == pDoorMarker || base == pTravelMarker ||
-                    base == pXMarker_2 || base == pXMarkerHeading || base == pMapMarker_2)
+                if (base == pBoundMarker || base == pPlaneMarker || base == pDoorMarker || base == pTravelMarker ||
+                    base == pXMarker || base == pXMarkerHeading || base == pMapMarker)
                     reference->Set3D(new BSFadeNode, true);
             }
             reference->SetParentCell(cell);
@@ -3529,7 +2293,7 @@ ObjectRefHandle TESDataHandler::CreateReferenceAtLocation(NEW_REFR_DATA& data)
                 object->Update(update);
                 if (Actor* actor = AsActor(reference)) {
                     BGSChangeFlags changes = {0x08000020};
-                    if (actor->GetCurrentProcess() && !pSaveLoadGame_2->GetChange(reference, changes))
+                    if (actor->GetCurrentProcess() && !pSaveLoadGame->GetChange(reference, changes))
                         actor->GetCurrentProcess()->Set3DUpdateFlag(kUpdatePlacement3D);
                 }
             }
@@ -3540,7 +2304,7 @@ ObjectRefHandle TESDataHandler::CreateReferenceAtLocation(NEW_REFR_DATA& data)
             reference->SetSkyStaticRef(true);
             data.worldSpace->AddToSky(reference);
         }
-        reference->SetStartingPosition(NiPoint3_ZERO_2);
+        reference->SetStartingPosition(NiPoint3_ZERO);
         if (Actor* actor = AsActor(reference)) {
             if (!actor->HasEditorLocation())
                 actor->SetActorStartingPosition();
@@ -3704,7 +2468,7 @@ inline bool TESFileCollection::Remove(TESFile *file) {
     return true;
   return RemoveFirstEqual_TESFile_BSTArrayHeapAllocator_TESFile(smallFiles, file);
 }
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 class TESDataHandler {
   void*unk0;void*unk8;void*unk10;void*unk18;void*unk20;void*unk28;void*unk30;void*unk38;void*unk40;void*unk48;void*unk50;void*unk58;void*unk60;void*unk68;void*unk70;void*unk78;void*unk80;void*unk88;void*unk90;void*unk98;void*unka0;void*unka8;void*unkb0;void*unkb8;void*unkc0;void*unkc8;void*unkd0;void*unkd8;void*unke0;void*unke8;void*unkf0;void*unkf8;void*unk100;void*unk108;void*unk110;void*unk118;void*unk120;void*unk128;void*unk130;void*unk138;void*unk140;void*unk148;void*unk150;void*unk158;void*unk160;void*unk168;void*unk170;void*unk178;void*unk180;void*unk188;void*unk190;void*unk198;void*unk1a0;void*unk1a8;void*unk1b0;void*unk1b8;void*unk1c0;void*unk1c8;void*unk1d0;void*unk1d8;void*unk1e0;void*unk1e8;void*unk1f0;void*unk1f8;void*unk200;void*unk208;void*unk210;void*unk218;void*unk220;void*unk228;void*unk230;void*unk238;void*unk240;void*unk248;void*unk250;void*unk258;void*unk260;void*unk268;void*unk270;void*unk278;void*unk280;void*unk288;void*unk290;void*unk298;void*unk2a0;void*unk2a8;void*unk2b0;void*unk2b8;void*unk2c0;void*unk2c8;void*unk2d0;void*unk2d8;void*unk2e0;void*unk2e8;void*unk2f0;void*unk2f8;void*unk300;void*unk308;void*unk310;void*unk318;void*unk320;void*unk328;void*unk330;void*unk338;void*unk340;void*unk348;void*unk350;void*unk358;void*unk360;void*unk368;void*unk370;void*unk378;void*unk380;void*unk388;void*unk390;void*unk398;void*unk3a0;void*unk3a8;void*unk3b0;void*unk3b8;void*unk3c0;void*unk3c8;void*unk3d0;void*unk3d8;void*unk3e0;void*unk3e8;void*unk3f0;void*unk3f8;void*unk400;void*unk408;void*unk410;void*unk418;void*unk420;void*unk428;void*unk430;void*unk438;void*unk440;void*unk448;void*unk450;void*unk458;void*unk460;void*unk468;void*unk470;void*unk478;void*unk480;void*unk488;void*unk490;void*unk498;void*unk4a0;void*unk4a8;void*unk4b0;void*unk4b8;void*unk4c0;void*unk4c8;void*unk4d0;void*unk4d8;void*unk4e0;void*unk4e8;void*unk4f0;void*unk4f8;void*unk500;void*unk508;void*unk510;void*unk518;void*unk520;void*unk528;void*unk530;void*unk538;void*unk540;void*unk548;void*unk550;void*unk558;void*unk560;void*unk568;void*unk570;void*unk578;void*unk580;void*unk588;void*unk590;void*unk598;void*unk5a0;void*unk5a8;void*unk5b0;void*unk5b8;void*unk5c0;void*unk5c8;void*unk5d0;void*unk5d8;void*unk5e0;void*unk5e8;void*unk5f0;void*unk5f8;void*unk600;void*unk608;void*unk610;void*unk618;void*unk620;void*unk628;void*unk630;void*unk638;void*unk640;void*unk648;void*unk650;void*unk658;void*unk660;void*unk668;void*unk670;void*unk678;void*unk680;void*unk688;void*unk690;void*unk698;void*unk6a0;void*unk6a8;void*unk6b0;void*unk6b8;void*unk6c0;void*unk6c8;void*unk6d0;void*unk6d8;void*unk6e0;void*unk6e8;void*unk6f0;void*unk6f8;void*unk700;void*unk708;void*unk710;void*unk718;void*unk720;void*unk728;void*unk730;void*unk738;void*unk740;void*unk748;void*unk750;void*unk758;void*unk760;void*unk768;void*unk770;void*unk778;void*unk780;void*unk788;void*unk790;void*unk798;void*unk7a0;void*unk7a8;void*unk7b0;void*unk7b8;void*unk7c0;void*unk7c8;void*unk7d0;void*unk7d8;void*unk7e0;void*unk7e8;void*unk7f0;void*unk7f8;void*unk800;void*unk808;void*unk810;void*unk818;void*unk820;void*unk828;void*unk830;void*unk838;void*unk840;void*unk848;void*unk850;void*unk858;void*unk860;void*unk868;void*unk870;void*unk878;void*unk880;void*unk888;void*unk890;void*unk898;void*unk8a0;void*unk8a8;void*unk8b0;void*unk8b8;void*unk8c0;void*unk8c8;void*unk8d0;void*unk8d8;void*unk8e0;void*unk8e8;void*unk8f0;void*unk8f8;void*unk900;void*unk908;void*unk910;void*unk918;void*unk920;void*unk928;void*unk930;void*unk938;void*unk940;void*unk948;void*unk950;void*unk958;void*unk960;void*unk968;void*unk970;void*unk978;void*unk980;void*unk988;void*unk990;void*unk998;void*unk9a0;void*unk9a8;void*unk9b0;void*unk9b8;void*unk9c0;void*unk9c8;void*unk9d0;void*unk9d8;void*unk9e0;void*unk9e8;void*unk9f0;void*unk9f8;void*unka00;void*unka08;void*unka10;void*unka18;void*unka20;void*unka28;void*unka30;void*unka38;void*unka40;void*unka48;void*unka50;void*unka58;void*unka60;void*unka68;void*unka70;void*unka78;void*unka80;void*unka88;void*unka90;void*unka98;void*unkaa0;void*unkaa8;void*unkab0;void*unkab8;void*unkac0;void*unkac8;void*unkad0;void*unkad8;void*unkae0;void*unkae8;void*unkaf0;void*unkaf8;void*unkb00;void*unkb08;void*unkb10;void*unkb18;void*unkb20;void*unkb28;void*unkb30;void*unkb38;void*unkb40;void*unkb48;void*unkb50;void*unkb58;void*unkb60;void*unkb68;void*unkb70;void*unkb78;void*unkb80;void*unkb88;void*unkb90;void*unkb98;void*unkba0;void*unkba8;void*unkbb0;void*unkbb8;void*unkbc0;void*unkbc8;void*unkbd0;void*unkbd8;void*unkbe0;void*unkbe8;void*unkbf0;void*unkbf8;void*unkc00;void*unkc08;void*unkc10;void*unkc18;void*unkc20;void*unkc28;void*unkc30;void*unkc38;void*unkc40;void*unkc48;void*unkc50;void*unkc58;void*unkc60;void*unkc68;void*unkc70;void*unkc78;void*unkc80;void*unkc88;void*unkc90;void*unkc98;void*unkca0;void*unkca8;void*unkcb0;void*unkcb8;void*unkcc0;void*unkcc8;void*unkcd0;void*unkcd8;void*unkce0;void*unkce8;void*unkcf0;void*unkcf8;void*unkd00;void*unkd08;void*unkd10;void*unkd18;void*unkd20;void*unkd28;void*unkd30;void*unkd38;void*unkd40;void*unkd48;void*unkd50;void*unkd58;void*unkd60;void*unkd68;void*unkd70;void*unkd78;void*unkd80;void*unkd88;void*unkd90;void*unkd98;void*unkda0;void*unkda8;void*unkdb0;void*unkdb8;void*unkdc0;void*unkdc8;void*unkdd0;void*unkdd8;void*unkde0;void*unkde8;void*unkdf0;void*unkdf8;void*unke00;void*unke08;void*unke10;void*unke18;void*unke20;void*unke28;void*unke30;void*unke38;void*unke40;void*unke48;void*unke50;void*unke58;void*unke60;void*unke68;void*unke70;void*unke78;void*unke80;void*unke88;void*unke90;void*unke98;void*unkea0;void*unkea8;void*unkeb0;void*unkeb8;void*unkec0;void*unkec8;void*unked0;void*unked8;void*unkee0;void*unkee8;void*unkef0;void*unkef8;void*unkf00;void*unkf08;void*unkf10;void*unkf18;void*unkf20;void*unkf28;void*unkf30;void*unkf38;void*unkf40;void*unkf48;void*unkf50;void*unkf58;void*unkf60;void*unkf68;void*unkf70;void*unkf78;void*unkf80;void*unkf88;void*unkf90;void*unkf98;void*unkfa0;void*unkfa8;
   FileList listFiles;
@@ -3715,8 +2479,8 @@ public:
 };
 struct FileContext {
   unsigned previous;
-  FileContext() : previous(etMemContextS_2) { etMemContextS_2 = 97; }
-  ~FileContext() { etMemContextS_2 = previous; }
+  FileContext() : previous(etMemContextS) { etMemContextS = 97; }
+  ~FileContext() { etMemContextS = previous; }
 };
 // src: PC_PDB_2019 0x140115440
 bool TESDataHandler::RemoveListFile(TESFile *apFile) {
@@ -3784,13 +2548,13 @@ bool TESDataHandler::RemoveListFile(TESFile *apFile) {
 
 // @f4 0x140115990
 namespace ns_TESDataHandler_BuildFileList {
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 extern const char BSSystemDir_cSep;
 
 struct MemoryContext {
   unsigned previous;
-  MemoryContext(unsigned id) : previous(etMemContextS_2) { etMemContextS_2 = id; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 class FixedLengthMemoryManagementPol;
@@ -3968,7 +2732,7 @@ template <class Event> class BSTEventSource {
 public:
   void Notify(const Event &);
 };
-extern BSTEventSource<TESDataHandlerPostBuildFileListEvent> *BSTSingletonExplicit_pInstanceS_2;
+extern BSTEventSource<TESDataHandlerPostBuildFileListEvent> *BSTSingletonExplicit_pInstanceS_TESDataHandlerPostBuildFileListSource;
 
 class TESDataHandler {
 public:
@@ -4064,11 +2828,1033 @@ bool TESDataHandler::BuildFileList(const char *pdirectory) {
   {
     TESDataHandlerPostBuildFileListEvent event;
     event.pDataHandler = this;
-    BSTSingletonExplicit_pInstanceS_2->Notify(event);
+    BSTSingletonExplicit_pInstanceS_TESDataHandlerPostBuildFileListSource->Notify(event);
   }
   return true;
 }
 }   // namespace ns_TESDataHandler_BuildFileList
+
+// @f4 0x140116c20
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_TESDataHandler_CompileFiles {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+enum TES_RETURN_CODE : int;
+enum MEM_CONTEXT : int { MC_GAME_MASTERFILE = 0x61 };
+
+class TESObjectCELL;
+class TESWorldSpace;
+class TESFile;
+class NiFile
+{
+public:
+    enum OpenMode : int { OpenMode0 = 0 };
+};
+
+bool TESFile_GetActive(TESFile* file); // TESFile::GetActive
+
+struct FILE_HEADER
+{
+    float fVersion;
+    unsigned int iFormCount;
+    unsigned int iNextFormID;
+};
+
+class TESFile
+{
+public:
+    TES_RETURN_CODE LoadTESInfo(TESFile* pFile);
+    bool GenIndexTable(BSSimpleList<TESFile*>* pList, bool bGen);
+    bool GetChecked() const;
+    bool SetDependenciesChecked();
+    bool GetMaster() const;
+    bool MastersChanged();
+    bool GetSmallFile() const;
+    void SetCompileIndex(unsigned char index);
+    unsigned char GetCompileIndex();
+    bool OpenTES(NiFile::OpenMode mode, bool bOpen);
+
+    uint8_t unknown000[0x70];
+    char m_Filename[260];
+    uint8_t unknown174[0x328 - 0x174];
+    FILE_HEADER fileHeaderInfo;
+    uint8_t unknown334[0x370 - 0x334];
+    unsigned char cCompileIndex;
+    uint8_t unknown371[1];
+    unsigned short sSmallFileCompileIndex;
+};
+
+class TESFileArray
+{
+public:
+    ~TESFileArray();
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase elements;
+
+    uint32_t Add(TESFile* const& file)
+    {
+        const uint32_t capacity = allocator.capacity;
+        const uint32_t index = elements.AddUninitialized(
+            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&allocator), capacity, sizeof(TESFile*));
+        if (index != UINT32_MAX) {
+            TESFile** slot = static_cast<TESFile**>(allocator.data) + index;
+            if (slot)
+                *slot = file;
+        }
+        return index;
+    }
+
+    struct Iterator
+    {
+        TESFile** p;
+        Iterator(TESFile** ap) : p(ap) {}
+        TESFile* operator*() const { return *p; }
+        Iterator& operator++() { ++p; return *this; }
+        bool operator!=(const Iterator& other) const { return p != other.p; }
+    };
+    Iterator begin() const { return Iterator(elements.size == 0 ? (TESFile**)0 : (TESFile**)allocator.data); }
+    Iterator end() const { return Iterator(elements.size == 0 ? (TESFile**)0 : (TESFile**)allocator.data + elements.size); }
+};
+
+class TESFileCollection
+{
+public:
+    ~TESFileCollection();
+    bool IsInCollection(TESFile* pFile) const;
+    unsigned int AddNormalFile(TESFile* pFile);
+    unsigned int AddSmallFile(TESFile* pFile);
+
+    TESFileArray FileA;
+    TESFileArray SmallFileA;
+};
+
+class TES
+{
+public:
+    void ClearAllCells(bool bClearInterior, bool bClearExterior);
+    void InitVars();
+
+    uint8_t unknown000[0x58];
+    TESObjectCELL* pInteriorCell;
+    uint8_t unknown060[0xD8 - 0x60];
+    TESWorldSpace* pWorldSpace;
+};
+
+extern TES* tes;
+extern __declspec(thread) bool TESDataHandler_bSaveLoad; // thread-local flag set at entry and cleared on both exits
+extern bool TESForm_bFormIDsBashed;
+static unsigned int iTotalForms; // iTotalForms: file-static of this unit in the PDB
+extern unsigned int iFormsLoaded;
+
+class AutoMemContext
+{
+public:
+    AutoMemContext(MEM_CONTEXT memContext, bool overridable, const char* apFile, int aiLine)
+    {
+        Enter(memContext, overridable, apFile, aiLine);
+    }
+    ~AutoMemContext() { Leave(); }
+    void Enter(MEM_CONTEXT memContext, bool overridable, const char* apFile, int aiLine)
+    {
+        iOldMemContext = (MEM_CONTEXT)etMemContextS;
+        etMemContextS = memContext;
+    }
+    void Leave()
+    {
+        etMemContextS = iOldMemContext;
+    }
+
+    MEM_CONTEXT iOldMemContext;
+};
+
+class TESDataHandler
+{
+public:
+    bool CompileFiles(bool abDownloadedContentOnly);
+    ~TESDataHandler();
+    void GenerateDefaultObjects();
+    void InitAllForms();
+    void SetMasterFileLargeBuffer(int iSize);
+    static void RegisterAdditionalArchivesForFile(const char* pFilename, unsigned int uiIndex);
+
+    uint64_t unk000, unk008, unk010, unk018, unk020, unk028;
+    uint64_t unk030, unk038, unk040, unk048, unk050, unk058;
+    class TESObjectList* pObjectList;
+    TESFileArray pFormArrayA[159];
+    class TESRegionList* pRegionList;
+    struct NiArrayStorage {
+        void* vtable;
+        void* data;
+        uint16_t capacity, freeIndex, size, growBy;
+    };
+    NiArrayStorage arrayInteriorCells;
+    NiArrayStorage arrayAddonNodes;
+    struct FormList {
+        void* head;
+        void* tail;
+        unsigned int count;
+    } listBadForms;
+    unsigned int iNextID;
+    TESFile* pActiveFile;
+    BSSimpleList<TESFile*> listFiles;
+    TESFileCollection CompiledFileCollection;
+    TESFileArray ReleasedFormIDArray;
+    bool bMasterSave;
+    bool bBlockSave;
+    bool bSaveLoadGame;
+    bool bAutoSaving;
+    bool bExportingPlugin;
+    bool bClearingData;
+    bool bHasDesiredFiles;
+    bool bCheckingModels;
+    bool bLoadingFiles;
+    bool bDontRemoveIDs;
+    unsigned char ucGameSettingsLoadState;
+    class TESRegionDataManager* pRegionDataManager;
+};
+
+struct LoadOrderCallback
+{
+    TESDataHandler* pDataHandler;
+    bool* pInitialLoad;
+
+    LoadOrderCallback(TESDataHandler* dataHandler, bool* initialLoad) : pDataHandler(dataHandler), pInitialLoad(initialLoad) {}
+};
+
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+// PDB name: TESDataHandler::ForEachCompiledFileInLoadOrder<lambda> (param arFunc), a member template taking a
+// lambda that captures this and initialload. The lambda's generated name cannot be reproduced, so the callee is
+// declared by address and the closure is spelled as a struct with the same two captures.
+void TESDataHandler_ForEachCompiledFileInLoadOrder_lambda_e042c936(TESDataHandler* pDataHandler, const LoadOrderCallback& callback);
+
+// src: PC_PDB_2019 0x140116c20
+bool TESDataHandler::CompileFiles(bool abDownloadedContentOnly)
+{
+    AutoMemContext memContext(MC_GAME_MASTERFILE, true, __FILE__, __LINE__);
+    TESDataHandler_bSaveLoad = true;
+
+    tes->ClearAllCells(false, false);
+    if (!abDownloadedContentOnly)
+        tes->pWorldSpace = 0;
+    tes->pInteriorCell = 0;
+    tes->InitVars();
+
+    TESForm_bFormIDsBashed = false;
+    BSSimpleList<TESFile*>* node = &listFiles;
+
+    TESFile* file = 0;
+    if (bSaveLoadGame)
+    {
+        pActiveFile->LoadTESInfo(0);
+        pActiveFile->GenIndexTable(&listFiles, true);
+    }
+
+    while (node && node->m_item)
+    {
+        file = node->m_item;
+        if (file->GetChecked())
+        {
+            if (!file->SetDependenciesChecked())
+            {
+                GenerateDefaultObjects();
+                TESDataHandler_bSaveLoad = false;
+                return false;
+            }
+        }
+        node = node->m_pkNext;
+    }
+
+    node = &listFiles;
+    while (node && node->m_item)
+    {
+        file = node->m_item;
+        if (file->GetChecked())
+        {
+            if (!file->GetMaster() && !bMasterSave)
+                file->MastersChanged();
+            if (TESFile_GetActive(file))
+            {
+                pActiveFile = file;
+                node = node->m_pkNext;
+                continue;
+            }
+            if (!CompiledFileCollection.IsInCollection(file))
+            {
+                if (file->GetSmallFile())
+                {
+                    uint32_t index = CompiledFileCollection.SmallFileA.Add(file);
+                    file->SetCompileIndex(0xFE);
+                    file->sSmallFileCompileIndex = (unsigned short)index;
+                }
+                else
+                {
+                    uint32_t index = CompiledFileCollection.FileA.Add(file);
+                    file->SetCompileIndex((unsigned char)index);
+                    file->sSmallFileCompileIndex = 0;
+                }
+            }
+            RegisterAdditionalArchivesForFile(file->m_Filename, file->GetCompileIndex());
+        }
+        node = node->m_pkNext;
+    }
+
+    iNextID = 0xFF000800;
+    TESFile* activeFile = pActiveFile;
+    if (activeFile)
+    {
+        if (!CompiledFileCollection.IsInCollection(activeFile))
+        {
+            if (activeFile->GetSmallFile())
+            {
+                uint32_t index = CompiledFileCollection.AddSmallFile(activeFile);
+                activeFile->SetCompileIndex(0xFE);
+                activeFile->sSmallFileCompileIndex = (unsigned short)index;
+            }
+            else
+            {
+                uint32_t index = CompiledFileCollection.AddNormalFile(activeFile);
+                activeFile->SetCompileIndex((unsigned char)index);
+                activeFile->sSmallFileCompileIndex = 0;
+            }
+        }
+        // The binary reads the last list entry here, not the active file.
+        RegisterAdditionalArchivesForFile(file->m_Filename, file->GetCompileIndex());
+    }
+    iTotalForms = 0;
+    for (TESFile* openFile : CompiledFileCollection.FileA)
+    {
+        if (openFile->OpenTES((NiFile::OpenMode)0, false))
+            iTotalForms += openFile->fileHeaderInfo.iFormCount;
+    }
+    for (TESFile* openFile : CompiledFileCollection.SmallFileA)
+    {
+        if (openFile->OpenTES((NiFile::OpenMode)0, false))
+            iTotalForms += openFile->fileHeaderInfo.iFormCount;
+    }
+
+    bLoadingFiles = true;
+    if (!abDownloadedContentOnly)
+        GenerateDefaultObjects();
+    iFormsLoaded = 0;
+    SetMasterFileLargeBuffer(-3);
+
+    bool initialload = true;
+    TESDataHandler_ForEachCompiledFileInLoadOrder_lambda_e042c936(this, LoadOrderCallback(this, &initialload));
+
+    BSTSingletonSDMBase_pinstanceS_TESDataHandler->SetMasterFileLargeBuffer(-1);
+    bLoadingFiles = false;
+    InitAllForms();
+    TESDataHandler_bSaveLoad = false;
+    return true;
+}
+}   // namespace ns_TESDataHandler_CompileFiles
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x1401170b0
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_TESDataHandler_ClearData {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+class ActorValue;
+class BGSAddonNode;
+class BGSCameraPathManager;
+class BGSCreatedObjectManager;
+class BGSStoryManager;
+class BSLensFlareRenderData;
+class ImageSpaceModifierInstance;
+class NavMeshInfoMap;
+class NavMeshObstacleManager;
+class Sky;
+class TaskQueueInterface;
+class TESFile;
+class TESIdleManager;
+class TESObjectList;
+class TESRegionDataManager;
+class TESRegionList;
+
+namespace BSCRC32 {
+void GenerateCRC(unsigned int &aiCRC, unsigned int auiData,
+                 unsigned int aInitialValue);
+}
+
+// The thread's memory context tag.
+extern __declspec(thread) unsigned int etMemContextS;
+
+// Sets the memory context for a scope and puts the old one back after it.
+struct MemoryContextScope {
+  unsigned int uiPrevious;
+  explicit MemoryContextScope(unsigned int auiContext)
+      : uiPrevious(etMemContextS) {
+    etMemContextS = auiContext;
+  }
+  ~MemoryContextScope() { etMemContextS = uiPrevious; }
+};
+
+// The script machine is used through its table alone here: the release in
+// the listing calls slot 0 with no null test, which a delete expression
+// would add.
+struct IVirtualMachine {
+  struct VTable {
+    void *(*Delete)(IVirtualMachine *, unsigned int);
+    void *pad[52];
+    void *(*GetObjectBindPolicy)(IVirtualMachine *);
+  };
+  VTable *pVTable;
+  volatile long iRefCount;
+};
+
+struct VirtualMachinePointer {
+  IVirtualMachine *pMachine;
+  VirtualMachinePointer(const VirtualMachinePointer &arOther) : pMachine(0) {
+    if (arOther.pMachine) {
+      pMachine = arOther.pMachine;
+      _InterlockedIncrement(&pMachine->iRefCount);
+    }
+  }
+  ~VirtualMachinePointer() {
+    if (_InterlockedDecrement(&pMachine->iRefCount) == 0)
+      pMachine->pVTable->Delete(pMachine, 1);
+  }
+  IVirtualMachine *operator->() const { return pMachine; }
+};
+
+struct GameVM {
+  char pad[0xb0];
+  VirtualMachinePointer spVM;
+};
+
+template <class T> class NiPointer {
+public:
+  T *m_pObject;
+  ~NiPointer() {
+    if (m_pObject)
+      m_pObject->DecRefCount();
+  }
+  void Reset() {
+    T *pold = m_pObject;
+    if (pold) {
+      m_pObject = 0;
+      pold->DecRefCount();
+    }
+  }
+};
+
+class ImageSpaceModifierInstance : public NiRefObject {};
+
+class PlayerCharacter : public TESForm, public BSHandleRefObject {
+public:
+  void RemovePlayerMapMarker();
+};
+
+class TES {
+public:
+  char pad0[0xa0];
+  BSSimpleList<NiPointer<ImageSpaceModifierInstance> > listModifiers;
+  char pad1[0x28];
+  void *pPendingCell;
+  void ClearAllCells(bool abBufferedonly, bool abDoNotSetInterior);
+  void ClearTransitionCells();
+  NavMeshInfoMap *GetNavMeshInfoMap();
+  void SetNavMeshInfoMap(NavMeshInfoMap *apNavMeshInfoMap);
+};
+
+// The engine's primitive array (base pointer, capacity, used size, count of
+// set entries, growth step).
+template <class T> class NiTPrimitiveArray {
+public:
+  virtual ~NiTPrimitiveArray();
+  T *m_pBase;
+  unsigned short m_usMaxSize;
+  unsigned short m_usSize;
+  unsigned short m_usESize;
+  unsigned short m_usGrowBy;
+  unsigned short GetSize() const { return m_usSize; }
+  void SetSize(unsigned short usMaxSize);
+  void RemoveAll() {
+    for (unsigned short i = 0; i < m_usSize; i++)
+      m_pBase[i] = T(0);
+    m_usSize = 0;
+    m_usESize = 0;
+  }
+};
+
+extern void NiFree_NiMemoryDefines(void *pvMem); // releases an array block
+
+template <class T>
+inline void NiTPrimitiveArray<T>::SetSize(unsigned short usMaxSize) {
+  if (usMaxSize == m_usMaxSize)
+    return;
+  unsigned short i;
+  if (usMaxSize < m_usSize) {
+    for (i = usMaxSize; i < m_usSize; i++) {
+      if (m_pBase[i] != T(0)) {
+        m_pBase[i] = T(0);
+        m_usESize--;
+      }
+    }
+    m_usSize = usMaxSize;
+  }
+  T *pSaveBase = m_pBase;
+  m_usMaxSize = usMaxSize;
+  m_pBase = 0;
+  NiFree_NiMemoryDefines(pSaveBase);
+}
+
+template <class T>
+class FormArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+  T *begin() { return !size ? 0 : static_cast<T *>(data); }
+  T *end() { return !size ? 0 : static_cast<T *>(data) + size; }
+  T &operator[](unsigned int i) { return static_cast<T *>(data)[i]; }
+  void clear() {
+    if (data) {
+      Deallocate();
+      size = 0;
+    }
+  }
+};
+
+template <class T>
+class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
+public:
+  ~BSScrapArray() {
+    if (data) {
+      Deallocate();
+      size = 0;
+    }
+  }
+  T &operator[](unsigned int i) { return static_cast<T *>(data)[i]; }
+  void Add(const T &arValue) {
+    unsigned int i;
+    {
+      BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
+      i = AddUninitialized(functor, capacity, sizeof(T));
+    }
+    if (i != ~0u)
+      new (&(*this)[i]) T(arValue);
+  }
+};
+
+// The scatter table that maps form IDs to forms.
+class FormMap {
+public:
+  struct Entry {
+    unsigned int key;
+    TESForm *value;
+    Entry *next;
+  };
+  struct iterator {
+    Entry *pEntry;
+    Entry *pEnd;
+    iterator() : pEntry(0), pEnd(0) {}
+    bool IsFree() const { return pEntry < pEnd && !pEntry->next; }
+    void SkipFree() {
+      while (IsFree())
+        ++pEntry;
+    }
+    iterator &operator++() {
+      do
+        ++pEntry;
+      while (IsFree());
+      return *this;
+    }
+    bool operator!=(const iterator &arOther) const {
+      return pEntry != arOther.pEntry;
+    }
+  };
+  void *pPolicy;
+  unsigned int uiTraits;
+  unsigned int uiCapacity;
+  unsigned int uiFreeCount;
+  unsigned int uiLastFree;
+  Entry *pSentinel;
+  void *pAllocator;
+  Entry *pEntries;
+
+  iterator begin() {
+    iterator it;
+    if (pEntries) {
+      it.pEntry = pEntries;
+      it.pEnd = pEntries + uiCapacity;
+      it.SkipFree();
+    }
+    return it;
+  }
+  iterator end() {
+    iterator it;
+    it.pEntry = pEntries ? pEntries + uiCapacity : 0;
+    return it;
+  }
+  // Frees the entry under the iterator and leaves the iterator on the next
+  // used one. An entry with a successor takes the successor's place.
+  // __forceinline: the game expands the removal inside the loop; without it
+  // the compiler keeps it as a call.
+  __forceinline void erase(iterator &arIt) {
+    Entry *pentry = arIt.pEntry;
+    if (pentry) {
+      Entry *pnext = pentry->next;
+      if (pnext) {
+        Entry *pfreed;
+        if (pnext == pSentinel) {
+          unsigned int hash;
+          BSCRC32::GenerateCRC(hash, pentry->key, 0);
+          Entry *pprev = &pEntries[hash & (uiCapacity - 1)];
+          if (pprev != pentry) {
+            while (pprev->next != pentry)
+              pprev = pprev->next;
+            pprev->next = pSentinel;
+          }
+          pfreed = pentry;
+          ++arIt.pEntry;
+        } else {
+          pentry->key = pnext->key;
+          pentry->value = pnext->value;
+          pentry->next = pnext->next;
+          pfreed = pnext;
+          if (pnext < pentry)
+            ++arIt.pEntry;
+        }
+        pfreed->next = 0;
+        ++uiFreeCount;
+      }
+      arIt.SkipFree();
+    }
+  }
+};
+
+// Forms of type 98 keep a "created in game" bit at the top of this word.
+class TemporaryFlagForm : public TESForm {
+public:
+  char pad[0x14c];
+  unsigned int uiOtherFlags : 31;
+  unsigned int bTemporary : 1;
+};
+
+class BGSDefaultObjectManager : public TESForm {
+public:
+  void ClearAllData();
+};
+
+// Managers reached through their ninth virtual function here.
+class NavMeshObstacleCoverManager {
+public:
+  virtual void V0();
+  virtual void V1();
+  virtual void V2();
+  virtual void V3();
+  virtual void V4();
+  virtual void V5();
+  virtual void V6();
+  virtual void V7();
+  virtual void ClearData();
+};
+class BGSObjectVisibilityManager {
+public:
+  virtual void V0();
+  virtual void V1();
+  virtual void V2();
+  virtual void V3();
+  virtual void V4();
+  virtual void V5();
+  virtual void V6();
+  virtual void V7();
+  virtual void ClearData();
+};
+
+class ProjectileManager;
+class MultiCellVisibilityData;
+
+struct MainState {
+  char pad[0x26];
+  bool bKeepCreatedObjects;
+  char pad1[2];
+  bool bKeepIdleForms;
+};
+
+struct DestroyedOnClear {
+  virtual ~DestroyedOnClear();
+};
+
+struct NamedEntry {
+  char pad[0x20];
+  void *pCached;
+};
+
+struct TESFileCollection {
+  FormArray<TESFile *> files;
+  FormArray<TESFile *> smallFiles;
+};
+
+class TESDataHandler {
+public:
+  char eventSource[0x60];
+  TESObjectList *pObjectList;
+  FormArray<TESForm *> pFormArrayA[159];
+  TESRegionList *pRegionList;
+  NiTPrimitiveArray<TESForm *> arrayInteriorCells;
+  NiTPrimitiveArray<BGSAddonNode *> arrayAddonNodes;
+  char listBadForms[0x18];
+  unsigned int iNextID;
+  TESFile *pActiveFile;
+  BSSimpleList<TESFile *> listFiles;
+  TESFileCollection CompiledFileCollection;
+  FormArray<unsigned int> ReleasedFormIDArray;
+  bool bMasterSave;
+  bool bBlockSave;
+  bool bSaveLoadGame;
+  bool bAutoSaving;
+  bool bExportingPlugin;
+  bool bClearingData;
+  bool bHasDesiredFiles;
+  bool bCheckingModels;
+  bool bLoadingFiles;
+  bool bDontRemoveIDs;
+  unsigned char ucGameSettingsLoadState;
+  TESRegionDataManager *pRegionDataManager;
+
+  bool ClearData();
+  void ClearBarterContainer();
+  void CleanUpBadForms();
+};
+
+extern void BSScript_ObjectBindPolicy_ClearAllDiskLoadedBoundInfo(void *self); // clears the disk-loaded bound info
+extern void TaskQueueInterface_ForceFlushQueues(TaskQueueInterface *self); // flushes the queues
+extern void BSSimpleList_NiPointer_ImageSpaceModifierInstance_RemoveAll(void *self, void *apDeallocateFn, void *apArg);
+extern void BSPrecomputedVisibility_MultiCellVisibilityData_ClearAllData(MultiCellVisibilityData *self);
+extern void DeferredDeleter_DeleteAll(); // deferred deleter: delete all
+extern void TESQuest_DestroyAliasTestCharacter(); // quest: destroy the alias test character
+extern void TESQuest_ClearConditionalAliasStateData(); // quest: clear conditional alias state
+extern void TESNPC_FreeDefaultNPC(); // actor base: free the default
+extern void BGSTextureSet_ClearNullTextureSet(); // texture set: clear the null set
+extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
+extern void Projectile_Manager_ForceCleanup(ProjectileManager *self);
+extern void NiObjectGarbage_ClearAll(bool abTryLock); // object garbage: clear all
+class TESObjectREFR;
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
+    ObjectRefHandle;
+extern void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(const ObjectRefHandle &aHandle); // destroys it
+extern void BGSRelationship_ClearRelationshipMap(); // clears the relationship map
+extern void BGSCreatedObjectManager_dtor(BGSCreatedObjectManager *self); // its destructor
+extern void BGSCreatedObjectManager_ClearAllData(BGSCreatedObjectManager *self); // clears its data
+extern void BGSLocation_KillSDM(); // location: release the static data
+extern Sky *Sky_GetInstance();
+extern void Sky_ResetWeather(Sky *self); // resets the weather
+extern void TESRegionList_Clear(TESRegionList *self); // clears the list
+extern void NavMeshObstacleManager_ClearAllObstacles(NavMeshObstacleManager *self); // clears obstacles
+extern NavMeshObstacleCoverManager &BSTSingletonImplicit_NavMeshObstacleCoverManager_QInstance();
+extern BGSObjectVisibilityManager &BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance();
+extern void TESIdleManager_DestroyRootIdleArrayForms(TESIdleManager *self); // root idle arrays and forms
+extern void TESIdleManager_DestroyRootIdleArrays(TESIdleManager *self); // root idle arrays
+extern void BGSCameraPathManager_DestroyRootPathArrayForms(BGSCameraPathManager *self);
+extern void EffectSettingCollection_Reset(); // effect settings: reset
+extern ActorValue &BSTSingletonImplicit_ActorValue_QInstance();
+extern void ActorValue_FreeActorValues(ActorValue *self); // frees the actor values
+extern void BGSStoryManager_ClearData(BGSStoryManager *self); // clears its data
+extern void BGSDestructibleObjectForm_KillSDM(); // destructible data: release the static data
+extern void TESObjectACTI_ClearStaticData(); // activator: clear static data
+extern void TESNPC_ClearStaticData(); // actor base: clear static data
+extern void BGSKeyword_ClearTypedKeywordArrays(); // keyword: clear the typed arrays
+extern void BSLensFlareRenderData_ClearTextures(BSLensFlareRenderData *self); // clears textures
+extern void TESFile_RemoveFromOwnedIDMap(TESFile *self); // leaves the owned-ID map
+extern void TESFile_ClearCompileIndex(TESFile *self); // clears the compile index
+extern void BSMaterialDB_ClearCache(); // material cache: clear
+extern void TESFullName_ClearSparseFullNames(); // full names: clear the sparse ones
+
+extern GameVM *BSTSingletonSDMBase_pinstanceS_GameVM;
+extern bool TaskQueueInterface_bActive;
+extern TaskQueueInterface *TaskQueueInterface_pInstance;
+extern TES *tes_2;
+extern MultiCellVisibilityData *BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
+extern NiPointer<PlayerCharacter> pPlayer_2;
+extern ObjectRefHandle hPlayer_2; // the player's handle
+extern void *BGSEncounterZone_pNoZone;
+extern void *pDefaultWater;
+extern FormArray<NamedEntry *> *BGSDefaultObject_pAllObjectsA;
+extern ProjectileManager *BSTSingletonSDMBase_pinstanceS_Projectile;
+extern DestroyedOnClear *BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
+extern MainState *appMain;
+extern BGSCreatedObjectManager *BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
+extern NavMeshObstacleManager *BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
+extern TESIdleManager *BSTSingletonSDMBase_pinstanceS_TESIdleManager;
+extern BGSCameraPathManager *pCameraPathManager;
+extern BGSStoryManager *BSTSingletonSDMBase_pinstanceS_BGSStoryManager;
+extern BSLensFlareRenderData *BSImagespaceShaderLensFlare_pSolarLensFlare_DO;
+extern FormMap *TESForm_pAllForms;
+extern void *BGSImpactDataSet_pDefaultImpactDataSet;
+// Cached default forms, cleared one by one in the listing's order.
+extern void *pDoorMarker;
+extern void *pBoundMarker;
+extern void *pPlaneMarker;
+extern void *pRoomMarker;
+extern void *pPortalMarker;
+extern void *pCollisionMarker;
+extern void *pXMarker;
+extern void *pXMarkerHeading;
+extern void *pMapMarker;
+extern void *pTravelMarker;
+extern void *pNorthMarker;
+extern void *pJailMarker;
+extern void *pTempleMarker;
+extern void *pHolyMarker;
+extern void *pLockpick;
+extern void *pHorseMarker;
+extern void *pWaterCurrentMarker;
+extern void *pCellWaterCurrentMarker;
+extern void *pSplineEndpointMarker;
+extern void *pLODClipVolume;
+
+bool TESDataHandler::ClearData() {
+  MemoryContextScope scope(0x62);
+  bClearingData = true;
+  {
+    MemoryContextScope vmScope(0x12);
+    VirtualMachinePointer spVM(BSTSingletonSDMBase_pinstanceS_GameVM->spVM);
+    BSScript_ObjectBindPolicy_ClearAllDiskLoadedBoundInfo(spVM->pVTable->GetObjectBindPolicy(spVM.pMachine));
+  }
+  bool bsaved = TaskQueueInterface_bActive;
+  TaskQueueInterface_ForceFlushQueues(TaskQueueInterface_pInstance);
+  TaskQueueInterface_bActive = false;
+  ClearBarterContainer();
+  CleanUpBadForms();
+  {
+    MemoryContextScope tesScope(0x56);
+    tes_2->ClearAllCells(false, false);
+    tes_2->pPendingCell = 0;
+    BSSimpleList<NiPointer<ImageSpaceModifierInstance> > &list =
+        tes_2->listModifiers;
+    while (list.m_pkNext) {
+      BSSimpleList<NiPointer<ImageSpaceModifierInstance> > *pnext =
+          list.m_pkNext->m_pkNext;
+      list.m_pkNext->m_pkNext = 0;
+      BSSimpleList<NiPointer<ImageSpaceModifierInstance> > *pnode =
+          list.m_pkNext;
+      if (pnode) {
+        BSSimpleList_NiPointer_ImageSpaceModifierInstance_RemoveAll(pnode, 0, 0);
+        pnode->m_item.~NiPointer<ImageSpaceModifierInstance>();
+        MemoryManager::Instance().Deallocate(pnode, false);
+      }
+      list.m_pkNext = pnext;
+    }
+    list.m_item.Reset();
+    tes_2->ClearTransitionCells();
+    if (BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData)
+      BSPrecomputedVisibility_MultiCellVisibilityData_ClearAllData(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData);
+  }
+  DeferredDeleter_DeleteAll();
+  pPlayer_2.m_pObject->RemovePlayerMapMarker();
+  TESQuest_DestroyAliasTestCharacter();
+  TESQuest_ClearConditionalAliasStateData();
+  TESNPC_FreeDefaultNPC();
+  BGSTextureSet_ClearNullTextureSet();
+  BGSEncounterZone_pNoZone = 0;
+  pDefaultWater = 0;
+
+  int icellCount = arrayInteriorCells.GetSize();
+  for (int i = 0; i < icellCount; i++)
+    delete arrayInteriorCells.m_pBase[i];
+  arrayInteriorCells.SetSize(0);
+
+  FormArray<TESForm *> &cells = pFormArrayA[74];
+  {
+    // The listing keeps a copy of this iterator in memory, written once
+    // before the loop and once after it. A reference to the iterator gives
+    // that copy, and starting it from a plain pointer keeps it to those two
+    // writes, which is what puts its slot above the saved context pointer.
+    TESForm **pfirst = cells.begin();
+    TESForm **it = pfirst;
+    TESForm **const &rit = it;
+    for (TESForm **pend = cells.end(); rit != pend; ++it)
+      delete *it;
+  }
+  cells.clear();
+
+  BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().InitializeData();
+  if (BGSDefaultObject_pAllObjectsA) {
+    for (unsigned int i = 0; i < BGSDefaultObject_pAllObjectsA->size; i++)
+      (*BGSDefaultObject_pAllObjectsA)[i]->pCached = 0;
+  }
+  if (BSTSingletonSDMBase_pinstanceS_Projectile)
+    Projectile_Manager_ForceCleanup(BSTSingletonSDMBase_pinstanceS_Projectile);
+  DeferredDeleter_DeleteAll();
+  NiObjectGarbage_ClearAll(false);
+  if (BSTSingletonSDMBase_pinstanceS_PlayerRegionState) {
+    BSTSingletonSDMBase_pinstanceS_PlayerRegionState->~DestroyedOnClear();
+    BSTSingletonSDMBase_pinstanceS_PlayerRegionState = 0;
+  }
+  BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(ObjectRefHandle(hPlayer_2));
+  pPlayer_2.Reset();
+  if (!appMain->bKeepCreatedObjects) {
+    if (BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager) {
+      BGSCreatedObjectManager_dtor(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager);
+      BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager = 0;
+    }
+  } else {
+    BGSRelationship_ClearRelationshipMap();
+    BGSCreatedObjectManager_ClearAllData(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager);
+  }
+  BGSLocation_KillSDM();
+  arrayAddonNodes.RemoveAll();
+  Sky_ResetWeather(Sky_GetInstance());
+  TESRegionList_Clear(pRegionList);
+  if (BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager)
+    NavMeshObstacleManager_ClearAllObstacles(BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager);
+  BSTSingletonImplicit_NavMeshObstacleCoverManager_QInstance().ClearData();
+  BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance().ClearData();
+  if (tes_2->GetNavMeshInfoMap())
+    tes_2->SetNavMeshInfoMap(0);
+  if (appMain && appMain->bKeepIdleForms)
+    TESIdleManager_DestroyRootIdleArrayForms(BSTSingletonSDMBase_pinstanceS_TESIdleManager);
+  else
+    TESIdleManager_DestroyRootIdleArrays(BSTSingletonSDMBase_pinstanceS_TESIdleManager);
+  BGSCameraPathManager_DestroyRootPathArrayForms(pCameraPathManager);
+  EffectSettingCollection_Reset();
+  ActorValue_FreeActorValues(&BSTSingletonImplicit_ActorValue_QInstance());
+  BGSStoryManager_ClearData(BSTSingletonSDMBase_pinstanceS_BGSStoryManager);
+  BGSDestructibleObjectForm_KillSDM();
+  BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().ClearAllData();
+  TESObjectACTI_ClearStaticData();
+  TESNPC_ClearStaticData();
+  BGSKeyword_ClearTypedKeywordArrays();
+  if (BSImagespaceShaderLensFlare_pSolarLensFlare_DO) {
+    BSLensFlareRenderData_ClearTextures(BSImagespaceShaderLensFlare_pSolarLensFlare_DO);
+    BSImagespaceShaderLensFlare_pSolarLensFlare_DO = 0;
+  }
+
+  for (int itype = 0; itype < 159; itype++) {
+    FormArray<TESForm *> &forms = pFormArrayA[itype];
+    switch (itype) {
+    case 3:
+    case 21:
+    case 61:
+    case 78:
+    case 111:
+    case 119:
+    case 126:
+      if (forms.size)
+        forms.clear();
+      break;
+    case 98:
+      if (pFormArrayA[98].size) {
+        for (unsigned int i = 0; i < pFormArrayA[98].size; i++) {
+          TESForm *&rpform = pFormArrayA[98][i];
+          if (rpform &&
+              static_cast<bool>(
+                  static_cast<TemporaryFlagForm *>(rpform)->bTemporary))
+            rpform = 0;
+        }
+        FormArray<TESForm *> &temporary = pFormArrayA[98];
+        for (TESForm **it = temporary.begin(), **pend = temporary.end();
+             it != pend; ++it)
+          delete *it;
+        temporary.clear();
+      }
+    default:
+      if (forms.size) {
+        TESForm **it = forms.begin();
+        for (TESForm **pend = it + forms.size; it != pend; ++it)
+          delete *it;
+        forms.clear();
+      }
+      break;
+    }
+  }
+
+  if (TESForm_pAllForms) {
+    BSScrapArray<TESForm *> clearformsA;
+    TESForm *pform = 0;
+    FormMap::iterator it = TESForm_pAllForms->begin();
+    for (;;) {
+      // The map pointer is read once per pass, as the listing does.
+      FormMap *pmap = TESForm_pAllForms;
+      if (!(it != pmap->end()))
+        break;
+      if (it.pEntry)
+        pform = it.pEntry->value;
+      if (pform) {
+        pmap->erase(it);
+        switch (pform->cFormType) {
+        case 3:
+        case 110:
+        case 111:
+        case 154:
+        case 158:
+          clearformsA.Add(pform);
+          break;
+        case 98:
+          if (static_cast<bool>(
+                  static_cast<TemporaryFlagForm *>(pform)->bTemporary)) {
+            pform->SetFormEditorID(0);
+            clearformsA.Add(pform);
+          }
+          break;
+        }
+      } else
+        ++it;
+    }
+    for (unsigned int i = 0; i < clearformsA.size; i++) {
+      TESForm *pclear = clearformsA[i];
+      pclear->SourceFiles.pArray = 0;
+      pclear->SetFormID(0, true);
+    }
+  }
+
+  TESFileCollection &collection = CompiledFileCollection;
+  for (TESFile **it = collection.files.begin(),
+               **pend = collection.files.end();
+       it != pend; ++it) {
+    TESFile *pfile = *it;
+    if (pfile) {
+      TESFile_RemoveFromOwnedIDMap(pfile);
+      TESFile_ClearCompileIndex(pfile);
+    }
+  }
+  for (TESFile **it = collection.smallFiles.begin(),
+               **pend = collection.smallFiles.end();
+       it != pend; ++it) {
+    TESFile *pfile = *it;
+    if (pfile) {
+      TESFile_RemoveFromOwnedIDMap(pfile);
+      TESFile_ClearCompileIndex(pfile);
+    }
+  }
+  collection.files.clear();
+  collection.smallFiles.clear();
+  if (!bSaveLoadGame && pActiveFile)
+    iNextID = 0x800;
+  BSMaterialDB_ClearCache();
+  TESFullName_ClearSparseFullNames();
+  etMemContextS = 0x4b;
+  BGSImpactDataSet_pDefaultImpactDataSet = 0;
+  NavMeshObstacleManager_ClearAllObstacles(BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager);
+  pDoorMarker = 0;
+  TaskQueueInterface_bActive = bsaved;
+  pMapMarker = 0;
+  pBoundMarker = 0;
+  pPlaneMarker = 0;
+  pRoomMarker = 0;
+  pPortalMarker = 0;
+  pCollisionMarker = 0;
+  pXMarker = 0;
+  pXMarkerHeading = 0;
+  pTravelMarker = 0;
+  pNorthMarker = 0;
+  pJailMarker = 0;
+  pTempleMarker = 0;
+  pHolyMarker = 0;
+  pLockpick = 0;
+  pHorseMarker = 0;
+  pWaterCurrentMarker = 0;
+  pCellWaterCurrentMarker = 0;
+  pSplineEndpointMarker = 0;
+  pLODClipVolume = 0;
+  bClearingData = false;
+  return true;
+}
+}   // namespace ns_TESDataHandler_ClearData
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1401189d0
 namespace ns_TESDataHandler_AddDownloadedContentToFileList {
@@ -4082,11 +3868,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -4216,13 +4002,13 @@ void TESDataHandler::AddDownloadedContentToFileList()
 
 // @f4 0x140119e10
 namespace ns_TESDataHandler_CreateFormOfType {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
 {
     uint32_t saved;
-    ScopedMemoryContext(uint32_t v) throw() { saved = etMemContextS_2; etMemContextS_2 = v; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    ScopedMemoryContext(uint32_t v) throw() { saved = etMemContextS; etMemContextS = v; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 };
 
 class TESForm;
@@ -4260,13 +4046,13 @@ TESForm* TESDataHandler::CreateFormOfType(ENUM_FORM_ID aType)
 
 // @f4 0x140119fe0
 namespace ns_TESDataHandler_CreateBarterContainer {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope
 {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 
@@ -4644,15 +4430,1396 @@ BSPointerHandle<TESObjectREFR> TESDataHandler::CreateBarterContainer(TESObjectRE
 }
 }   // namespace ns_TESDataHandler_CreateBarterContainer
 
+// @f4 0x14011a350
+namespace ns_TESDataHandler_ClearBarterContainer {
+template <int A, int B>
+class BSUntypedPointerHandle
+{
+public:
+    uint32_t handle;
+};
+
+template <class T, class H = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle
+{
+public:
+    H handle;
+};
+
+class HandleManager;
+
+template <class T, class M>
+class BSPointerHandleManagerInterface
+{
+public:
+    static void Destroy(const BSPointerHandle<T>& h);
+};
+
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+    volatile long refCount;
+    void DecRefCount()
+    {
+        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3ff) == 0)
+            DeleteThis();
+    }
+};
+
+class TESObjectREFR
+{
+public:
+    char pad[0x20];
+    BSHandleRefObject handleRef;
+    BSPointerHandle<TESObjectREFR> GetHandle();
+};
+
+extern TESObjectREFR* TESDataHandler_spBarterContainer;
+
+struct ContextGuard
+{
+    uint32_t prev;
+    ContextGuard(uint32_t c) : prev(etMemContextS) { etMemContextS = c; }
+    ~ContextGuard() { etMemContextS = prev; }
+};
+
+class TESDataHandler
+{
+public:
+    void ClearBarterContainer();
+};
+
+// src: PC_PDB_2019 0x14011a350
+void TESDataHandler::ClearBarterContainer()
+{
+    ContextGuard g(0x5f);
+    if (TESDataHandler_spBarterContainer)
+    {
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::Destroy(TESDataHandler_spBarterContainer->GetHandle());
+        TESObjectREFR* r = TESDataHandler_spBarterContainer;
+        if (r)
+        {
+            TESDataHandler_spBarterContainer = 0;
+            r->handleRef.DecRefCount();
+        }
+    }
+}
+}   // namespace ns_TESDataHandler_ClearBarterContainer
+
+// @f4 0x14011a3e0
+namespace ns_TESDataHandler_FillBarterContainer {
+class TESContainer;
+class TESFaction;
+class TESObjectREFR;
+struct INSTANCE_FILTER;
+
+extern uint32_t BSUntypedPointerHandle_21_5_hNull;         // the null handle value
+extern TESObjectREFR* TESDataHandler_spBarterContainer;   // the reference whose container the barter items are gathered into
+
+namespace BSContainer {
+// src: PC_PDB_2019 (BSContainer::ForEachResult)
+enum ForEachResult {
+    STOP = 0,
+    CONTINUE = 1
+};
+}
+
+// src: reasoned names (form types)
+enum {
+    ARMO_ID = 29,
+    BOOK_ID = 30,
+    CONT_ID = 31,
+    INGR_ID = 33,
+    LIGH_ID = 34,
+    MISC_ID = 35,
+    WEAP_ID = 43,
+    AMMO_ID = 44,
+    KEYM_ID = 47,
+    ALCH_ID = 48
+};
+
+template <uint32_t BITS, uint32_t SHIFT>
+class BSUntypedPointerHandle {
+public:
+    BSUntypedPointerHandle() : uiHandle(BSUntypedPointerHandle_21_5_hNull) {}
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : uiHandle(arOther.uiHandle) {}
+
+    uint32_t uiHandle;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Handle {};
+
+class BSIntrusiveRefCounted {
+public:
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
+    long DecRefCount() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
+
+    uint32_t uiRefCount;
+};
+
+struct BSTSmartPointerIntrusiveRefCount {};
+
+// src: PC_PDB_2019 (BSTSmartPointer<T,BSTSmartPointerIntrusiveRefCount>)
+template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+    BSTSmartPointer() : pPtr(NULL) {}
+
+    BSTSmartPointer(const BSTSmartPointer& arOther) : pPtr(arOther.pPtr) {
+        if (pPtr != NULL) {
+            pPtr->IncRefCount();
+        }
+    }
+
+    ~BSTSmartPointer() {
+        T* pObject = pPtr;
+        if (pObject && pObject->DecRefCount() == 0)
+            delete pObject;
+    }
+
+    const BSTSmartPointer& operator=(T* apObject);
+
+    T* operator->() const { return pPtr; }
+    operator T*() const { return pPtr; }
+
+    T* pPtr;
+};
+
+template <class T, class RefCountPolicy>
+const BSTSmartPointer<T, RefCountPolicy>& BSTSmartPointer<T, RefCountPolicy>::operator=(T* apObject) {
+    if (pPtr != apObject) {
+        T* pOld = pPtr;
+        if (pOld && pOld->DecRefCount() == 0)
+            delete pOld;
+        pPtr = apObject;
+        if (pPtr != NULL) {
+            pPtr->IncRefCount();
+        }
+    }
+    return *this;
+}
+
+class ExtraDataList : public BSIntrusiveRefCounted {
+public:
+    ExtraDataList();
+    ~ExtraDataList();
+    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
+
+    void DuplicateExtraListForContainer(ExtraDataList* apSource);
+    void SetOriginalReferenceExtra(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    short GetCount() const;
+    void RemoveOwnership();
+
+    unsigned char unk004[0x24];
+};
+
+class BGSInventoryItem {
+public:
+    static BGSInventoryItem& GetScratchItem();
+};
+
+// src: PC_PDB_2019 (class name: BSTArray<BGSInventoryItem,BSTArrayHeapAllocator>::ForEach<BarterFindFunctor>)
+class BarterFindFunctor {
+public:
+    explicit BarterFindFunctor(TESObjectREFR* apRef)
+        : pRef(apRef)
+        , bFound(false)
+        , hRef() {}
+
+    TESObjectREFR* pRef;
+    bool bFound;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;
+};
+
+// The captures of the lambda TESObjectREFR::ForEachInventoryItem hands to TESContainer::ForEachContainerObject
+// (the scratch item, then the caller's functor).
+struct lambda_b1ab4beb7a5f150caef5d692df6a2650 {
+    lambda_b1ab4beb7a5f150caef5d692df6a2650(BGSInventoryItem& aScratch, BarterFindFunctor& aFunctor)
+        : rScratch(aScratch)
+        , rFunctor(aFunctor) {}
+
+    BGSInventoryItem& rScratch;
+    BarterFindFunctor& rFunctor;
+};
+
+class TESContainer {
+public:
+    // TESContainer::ForEachContainerObject<lambda_b1ab4beb7a5f150caef5d692df6a2650> (named in the map; called by its
+    // address name)
+    BSContainer::ForEachResult ForEachContainerObject(const lambda_b1ab4beb7a5f150caef5d692df6a2650& arFunctor);
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    template <class TFunctor>
+    BSContainer::ForEachResult ForEach(TFunctor& arFunctor) const;
+};
+
+class BSReadWriteLock {
+public:
+    void LockForRead();
+    void UnlockRead();
+
+    unsigned int uiWriterThread;   // 0x0
+    unsigned int uiLock;           // 0x4
+};
+
+// Holds a lock for reading for its scope.
+class BSAutoReadLock {
+public:
+    explicit BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { arLock.LockForRead(); }
+
+    ~BSAutoReadLock() {
+        if (pLock != NULL) {
+            pLock->UnlockRead();
+        }
+    }
+
+    BSReadWriteLock* pLock;
+};
+
+class BGSInventoryList {
+public:
+    unsigned char unk00[0x58];
+    BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> data;   // 0x58
+    float fCachedWeight;                                       // 0x70
+    unsigned int hOwner;                                       // 0x74
+    BSReadWriteLock rwLock;                                    // 0x78
+};
+
+// Only the member this function reads is placed.
+class TESFaction : public TESForm {
+public:
+    unsigned char unk020[0xb0];
+    TESObjectREFR* pMerchantContainer;   // 0xd0
+};
+
+class TESBoundObject : public TESForm {};
+
+class TESObjectREFR : public TESForm {
+public:
+    void AddInventoryItem(
+        TESBoundObject* apObject,
+        BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> aspExtra,
+        unsigned int auiCount,
+        TESObjectREFR* apOldOwner,
+        const INSTANCE_FILTER* apFilter,
+        const TESObjectREFR* apTransferTarget);
+    void CopyInventoryList(TESObjectREFR* apDest, bool abCopyFlags, bool abUnknown) const;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHandle();
+    TESFaction* GetOwnerAsFaction();     // TESObjectREFR::GetOwnerAsFaction
+    TESContainer* HasContainer();   // TESObjectREFR::HasContainer
+
+    TESBoundObject* GetObjectReference() const { return pObjectReference; }
+
+    unsigned char unk020[0xc0];
+    TESBoundObject* pObjectReference;   // 0xe0 (data.objectReference)
+    unsigned char unk0e8[0x10];
+    BGSInventoryList* pInventoryList;   // 0xf8
+    BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;   // 0x100
+    unsigned char unk108[0x8];
+};
+
+// Only the member this function reads is placed.
+class Actor : public TESObjectREFR {
+public:
+    unsigned char unk110[0x220];
+    TESFaction* pVendorFaction;   // 0x330
+};
+
+class TESDataHandler {
+public:
+    // src: reasoned name (the reference the barter items are gathered into)
+    static TESObjectREFR* GetBarterContainer() { return TESDataHandler_spBarterContainer; }
+
+    static bool FillBarterContainer(TESObjectREFR* apRef, __int64 aiFilterData);
+};
+
+// src: PC_PDB_2019 0x14011a3e0
+bool TESDataHandler::FillBarterContainer(TESObjectREFR* apRef, __int64 aiFilterData) {
+    if (aiFilterData != 0 && apRef != NULL) {
+        if (!static_cast<bool>((apRef->iFormFlags >> 5) & 1u) &&
+            !static_cast<bool>((apRef->iFormFlags >> 14) & 1u) &&
+            !static_cast<bool>((apRef->iFormFlags >> 11) & 1u)) {
+            TESFaction* pVendorFaction = reinterpret_cast<Actor*>(aiFilterData)->pVendorFaction;
+            if (pVendorFaction != NULL &&
+                apRef->GetOwnerAsFaction() == pVendorFaction &&
+                apRef != pVendorFaction->pMerchantContainer) {
+                BarterFindFunctor findRef(apRef);
+                TESObjectREFR* pBarterCont = GetBarterContainer();
+                BGSInventoryList* pInv = pBarterCont->pInventoryList;
+                if (pInv != NULL) {
+                    BSAutoReadLock lock(pInv->rwLock);
+                    pInv->data.ForEach(findRef);
+                } else {
+                    TESContainer* pCont = pBarterCont->HasContainer();
+                    if (pCont != NULL) {
+                        pCont->ForEachContainerObject(lambda_b1ab4beb7a5f150caef5d692df6a2650(BGSInventoryItem::GetScratchItem(), findRef));
+                    }
+                }
+
+                if (!findRef.bFound) {
+                    switch (apRef->pObjectReference->cFormType) {
+                    case ARMO_ID:
+                    case BOOK_ID:
+                    case INGR_ID:
+                    case LIGH_ID:
+                    case MISC_ID:
+                    case WEAP_ID:
+                    case AMMO_ID:
+                    case KEYM_ID:
+                    case ALCH_ID:
+                    case 143: {
+                        BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spnewExtra;
+                        spnewExtra = new ExtraDataList();
+                        spnewExtra->DuplicateExtraListForContainer(apRef->spExtraList);
+                        spnewExtra->SetOriginalReferenceExtra(apRef->GetHandle());
+                        spnewExtra->RemoveOwnership();
+                        // Q14: the base object and the barter container are read through the
+                        // inline accessors (the game reads all three after the smart-pointer argument's copy has begun).
+                        GetBarterContainer()->AddInventoryItem(apRef->GetObjectReference(), spnewExtra,
+                                                               apRef->spExtraList->GetCount(), NULL, NULL, NULL);
+                        break;
+                    }
+                    case CONT_ID:
+                        apRef->CopyInventoryList(GetBarterContainer(), true, true);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    return false;
+}
+}   // namespace ns_TESDataHandler_FillBarterContainer
+
+// @f4 0x14011a6f0
+namespace ns_TESDataHandler_CloseRegisteredArchive {
+// The spin-then-sleep wait of the engine's spin locks (as in the verified 0x1427af460).
+struct SpinWait
+{
+    unsigned int uiSleepCount;
+
+    SpinWait() : uiSleepCount(0) {}
+
+    void Wait()
+    {
+        if (uiSleepCount < 10000)
+        {
+            ++uiSleepCount;
+            Sleep(0);
+        }
+        else
+        {
+            Sleep(1);
+        }
+    }
+};
+
+// src: PC_PDB_2019 (BSNonReentrantSpinLock, 4 bytes; Lock/Unlock as in the verified 0x1427af460)
+struct BSNonReentrantSpinLock
+{
+    void Lock()
+    {
+        SpinWait spinWait;
+        while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0)
+        {
+            spinWait.Wait();
+        }
+        _mm_mfence();
+    }
+
+    void Unlock()
+    {
+        _mm_mfence();
+        _InterlockedExchange(&uiLock, 0);
+    }
+
+    long uiLock;   // 0x00
+};
+
+namespace BSCRC32
+{
+void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 auiData, unsigned int auiSeed);
+}
+
+namespace BSResource
+{
+class Stream
+{
+public:
+    virtual ~Stream();
+    virtual void DoOpen();
+    virtual void DoClose();
+
+    long QFlags() const { return lFlags; }
+
+    void Close()
+    {
+        long current;
+        do
+        {
+            current = lFlags;
+        } while (_InterlockedCompareExchange(&lFlags, current & ~0xE, current) != current);
+        DoClose();
+    }
+
+    void IncRef()
+    {
+        long current = lFlags;
+        long previous;
+        do
+        {
+            previous = current;
+            current = _InterlockedCompareExchange(&lFlags, previous + RefCountStep, previous);
+        } while (current != previous);
+    }
+
+    void DecRef()
+    {
+        long current = lFlags;
+        long previous;
+        long updated;
+        do
+        {
+            previous = current;
+            updated = previous - RefCountStep;
+            current = _InterlockedCompareExchange(&lFlags, updated, previous);
+        } while (current != previous);
+        if (!(updated & RefCountMask))
+            delete this;
+    }
+
+private:
+    static const unsigned long RefCountStep = 0x1000;
+    static const unsigned long RefCountMask = 0xfffff000;
+    unsigned int uiTotalSize;
+    long lFlags;
+};
+}
+
+struct BSTSmartPointerIntrusiveRefCount
+{
+};
+
+template <class T, class RefManager>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer() : pPointer(0) {}
+    ~BSTSmartPointer()
+    {
+        if (pPointer)
+            pPointer->DecRef();
+    }
+    BSTSmartPointer& operator=(const BSTSmartPointer& arOther)
+    {
+        T* pNew = arOther.pPointer;
+        T* pOld = pPointer;
+        if (pNew != pOld)
+        {
+            if (pNew)
+                pNew->IncRef();
+            pPointer = pNew;
+            if (pOld)
+                pOld->DecRef();
+        }
+        return *this;
+    }
+    T* operator->() const { return pPointer; }
+
+    T* pPointer;
+};
+
+struct BSTScatterTableDefaultKVStorage
+{
+};
+template <class K>
+struct BSTScatterTableDefaultHashPolicy
+{
+    unsigned int operator()(const K& akKey) const
+    {
+        unsigned int uiHash;
+        BSCRC32::GenerateCRC(uiHash, reinterpret_cast<unsigned __int64>(akKey.pData), 0);
+        return uiHash;
+    }
+};
+template <class E>
+struct BSTScatterTableHeapAllocator
+{
+    unsigned __int64 uiPad;
+    E* pEntries;
+};
+
+template <class K, class V, class Storage>
+struct BSTScatterTableEntry
+{
+    K Key;
+    V Value;
+    BSTScatterTableEntry* pNext;
+};
+
+template <class K, class V, class Storage, class Hash, class Allocator, unsigned int N>
+struct BSTScatterTableTraits
+{
+    typedef K key_type;
+    typedef V value_type;
+    typedef BSTScatterTableEntry<K, V, Storage> entry_type;
+    typedef Hash hasher;
+    typedef Allocator allocator_type;
+};
+
+template <class Traits>
+class BSTScatterTableKernel : public Traits::hasher
+{
+public:
+    typedef typename Traits::key_type key_type;
+    typedef typename Traits::value_type value_type;
+    typedef typename Traits::entry_type entry_type;
+
+    struct AlwaysMatchExtractValueFunctor
+    {
+        AlwaysMatchExtractValueFunctor(value_type& arValue) : pValueStore(&arValue) {}
+        bool operator()(const value_type& arValue)
+        {
+            *pValueStore = arValue;
+            return true;
+        }
+
+        value_type* pValueStore;
+    };
+
+    template <class F>
+    bool ConditionalRemoveAt(entry_type* apTable, unsigned int auiHashValue, const key_type& arKey, F& arFunctor);
+
+    static void DestructEntry(entry_type* apEntry);
+
+    unsigned int uiPad;
+    unsigned int uiSize;
+    unsigned int uiFree;
+    unsigned int uiLastFree;
+    entry_type* pTerminator;
+};
+
+template <class Traits>
+template <class F>
+bool BSTScatterTableKernel<Traits>::ConditionalRemoveAt(entry_type* apTable, unsigned int auiHashValue,
+                                                        const key_type& arKey, F& arFunctor)
+{
+    entry_type* pPrevious;
+    bool bRemoved = false;
+    if (apTable)
+    {
+        entry_type* pEntry = &apTable[auiHashValue & (uiSize - 1)];
+        if (pEntry->pNext)
+        {
+            pPrevious = 0;
+            do
+            {
+                if (pEntry->Key.pData == arKey.pData && arFunctor(pEntry->Value))
+                {
+                    bRemoved = true;
+                    entry_type* pNext = pEntry->pNext;
+                    if (pNext == pTerminator)
+                    {
+                        if (pPrevious)
+                            pPrevious->pNext = pTerminator;
+                        DestructEntry(pEntry);
+                    }
+                    else
+                    {
+                        DestructEntry(pEntry);
+                        memcpy_s(pEntry, sizeof(entry_type), pNext, sizeof(entry_type));
+                        pNext->pNext = 0;
+                    }
+                    ++uiFree;
+                }
+                else
+                {
+                    pPrevious = pEntry;
+                    pEntry = pEntry->pNext;
+                }
+            } while (!bRemoved && pEntry != pTerminator);
+        }
+    }
+    return bRemoved;
+}
+
+template <class Traits>
+class BSTScatterTable : public BSTScatterTableKernel<Traits>
+{
+public:
+    typedef BSTScatterTableKernel<Traits> Kernel;
+
+    // src: reasoned name (removes the key's entry and hands its value out)
+    bool RemoveAt(const typename Kernel::key_type& akKey, typename Kernel::value_type& arValue)
+    {
+        const unsigned int uiHash = (*this)(akKey);
+        typename Kernel::AlwaysMatchExtractValueFunctor kExtract(arValue);
+        return Kernel::ConditionalRemoveAt(Allocator.pEntries, uiHash, akKey, kExtract);
+    }
+
+    typename Traits::allocator_type Allocator;   // 0x18
+};
+
+typedef BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> StreamPointer;
+typedef BSTScatterTableEntry<BSFixedString, StreamPointer, BSTScatterTableDefaultKVStorage> StreamEntry;
+typedef BSTScatterTableTraits<BSFixedString, StreamPointer, BSTScatterTableDefaultKVStorage,
+                              BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<StreamEntry>, 8>
+    StreamTraits;
+
+extern BSTScatterTable<StreamTraits> RegisteredPluginArchiveStreams_at_8;   // the registered archive streams
+extern BSNonReentrantSpinLock RegisteredPluginArchiveLock;         // their lock
+
+class TESDataHandler
+{
+public:
+    void CloseRegisteredArchive(const BSFixedString& aFileName);
+};
+
+// src: PC_PDB_2019 0x14011a6f0
+void TESDataHandler::CloseRegisteredArchive(const BSFixedString& aFileName)
+{
+    BSAutoLock<BSNonReentrantSpinLock> kLock(RegisteredPluginArchiveLock);
+    StreamPointer stream;
+    // The table's address is tested before the loop; without this test the
+    // compiler packs the stack slots differently.
+    if (&RegisteredPluginArchiveStreams_at_8)
+    {
+        while (RegisteredPluginArchiveStreams_at_8.RemoveAt(aFileName, stream) && (stream->QFlags() & 8) != 0)
+        {
+            stream->Close();
+        }
+    }
+}
+}   // namespace ns_TESDataHandler_CloseRegisteredArchive
+
+// @f4 0x14011a850
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+namespace ns_TESDataHandler_CloseAllRegisteredArchives {
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
+
+// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
+inline void operator delete(void* apPtr)
+{
+    MemoryManager::Instance().Deallocate(apPtr, false);
+}
+
+// src: PDB 1.10.155 (class BSNonReentrantSpinLock, member uiLock, the methods Lock and Unlock with their bodies, the size, 0x4)
+class BSNonReentrantSpinLock
+{
+public:
+    void Lock()
+    {
+        unsigned int uiSpinCount = 0;
+
+        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&uiLock), 1, 0) != 0)
+        {
+            if (uiSpinCount < 10000)
+            {
+                ++uiSpinCount;
+                Sleep(0);
+            }
+            else
+            {
+                Sleep(1);
+            }
+        }
+
+        _mm_mfence();
+    }
+
+    void Unlock()
+    {
+        _mm_mfence();
+        _InterlockedExchange(reinterpret_cast<long*>(&uiLock), 0);
+    }
+
+    unsigned int uiLock;   // 0x0
+};
+
+// src: PDB 1.10.155 (the function GenerateCRC and its parameters)
+namespace BSCRC32 { void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 auiData, unsigned int auiInit); }
+
+// src: PDB 1.10.155 (struct template BSIntToType)
+template <int TypeValue>
+struct BSIntToType
+{
+};
+
+// src: PDB 1.10.155 (function templates CRC: the eight-byte form and the one that picks it by size)
+namespace BSCRC32
+{
+    template <class TKeyData>
+    unsigned int CRC(const TKeyData& aData, unsigned int aInitialValue, BSIntToType<8>)
+    {
+        unsigned int uiCRC;
+        GenerateCRC(uiCRC, *reinterpret_cast<const unsigned __int64*>(&aData), aInitialValue);
+        return uiCRC;
+    }
+
+    template <class TKeyData>
+    unsigned int CRC(const TKeyData& aData, unsigned int aInitialValue)
+    {
+        return CRC(aData, aInitialValue, BSIntToType<sizeof(TKeyData)>());
+    }
+}
+
+class BSEventFlag;
+
+namespace BSResource
+{
+    // src: PDB 1.10.155 (enumerators)
+    enum ErrorCode
+    {
+        EC_NONE = 0,
+        EC_NOT_EXIST = 1,
+        EC_INVALID_PATH = 2,
+        EC_FILE_ERROR = 3,
+        EC_INVALID_TYPE = 4,
+        EC_MEMORY_ERROR = 5,
+        EC_BUSY = 6,
+        EC_INVALID_PARAM = 7,
+        EC_UNSUPPORTED = 8
+    };
+
+    struct Info;
+    enum SeekMode;
+
+    // src: PDB 1.10.155 (the destructor in slot 0, virtual slots 1 to 4, IncRef, DecRef, Close, QFlags, OrUserFlags and AndUserFlags with their parameters, members; the size, 0x10)
+    class StreamBase
+    {
+    public:
+        virtual ~StreamBase();
+        virtual ErrorCode DoOpen() = 0;
+        virtual void DoClose() = 0;
+        virtual unsigned __int64 DoGetKey() const;
+        virtual ErrorCode DoGetInfo(Info& arInfo);
+
+        unsigned int IncRef()
+        {
+            unsigned int uiSeenFlags = uiFlags;
+            unsigned int uiOldFlags;
+            unsigned int uiNewFlags;
+            do
+            {
+                uiOldFlags = uiSeenFlags;
+                uiNewFlags = uiOldFlags + 0x1000;
+                uiSeenFlags = _InterlockedCompareExchange(reinterpret_cast<long*>(&uiFlags), uiNewFlags, uiOldFlags);
+            } while (uiSeenFlags != uiOldFlags);
+            return uiNewFlags & 0xFFFFF000;
+        }
+
+        unsigned int DecRef()
+        {
+            unsigned int uiSeenFlags = uiFlags;
+            unsigned int uiOldFlags;
+            unsigned int uiNewFlags;
+            do
+            {
+                uiOldFlags = uiSeenFlags;
+                uiNewFlags = uiOldFlags - 0x1000;
+                uiSeenFlags = _InterlockedCompareExchange(reinterpret_cast<long*>(&uiFlags), uiNewFlags, uiOldFlags);
+            } while (uiSeenFlags != uiOldFlags);
+            return uiNewFlags & 0xFFFFF000;
+        }
+
+        unsigned int QFlags() const { return uiFlags; }
+
+        void OrUserFlags(unsigned int auiMask)
+        {
+            unsigned int uiOldFlags;
+            do
+            {
+                uiOldFlags = uiFlags;
+            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&uiFlags), uiOldFlags | auiMask, uiOldFlags) != uiOldFlags);
+        }
+
+        void AndUserFlags(unsigned int auiMask)
+        {
+            unsigned int uiOldFlags;
+            do
+            {
+                uiOldFlags = uiFlags;
+            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&uiFlags), uiOldFlags & auiMask, uiOldFlags) != uiOldFlags);
+        }
+
+        void Close()
+        {
+            AndUserFlags(0xfffffff1);
+            DoClose();
+        }
+
+        unsigned int uiTotalSize;   // 0x8
+        unsigned int uiFlags;       // 0xc
+    };
+
+    class Stream;
+}
+
+// src: PDB 1.10.155 (class template, Acquire and Release with their parameter)
+template <class TManaged>
+struct BSTSmartPointerIntrusiveRefCount
+{
+    static TManaged* Acquire(TManaged* apPtr)
+    {
+        if (apPtr) apPtr->IncRef();
+        return apPtr;
+    }
+
+    static void Release(TManaged* apPtr)
+    {
+        if (apPtr && apPtr->DecRef() == 0) delete apPtr;
+    }
+};
+
+// src: PDB 1.10.155 (class template, member, the default constructor, the destructor, the copy assignment, the dereference; the size, 0x8)
+template <class TManaged, template <class> class RefCountPolicy>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer() : pPtr(0) {}
+    ~BSTSmartPointer() { RefCountPolicy<TManaged>::Release(pPtr); }
+
+    TManaged* operator->() const { return pPtr; }
+    TManaged& operator*() const { return *pPtr; }
+    bool operator!() const { return pPtr == 0; }
+
+    const BSTSmartPointer& operator=(const BSTSmartPointer& aRhs)
+    {
+        if (aRhs.pPtr != pPtr)
+        {
+            TManaged* pOldPtr = pPtr;
+            pPtr = RefCountPolicy<TManaged>::Acquire(aRhs.pPtr);
+            RefCountPolicy<TManaged>::Release(pOldPtr);
+        }
+        return *this;
+    }
+
+    TManaged* pPtr;   // 0x0
+};
+
+namespace BSResource
+{
+    // src: PDB 1.10.155 (base, the destructor in slot 0, virtual slots 5 to 19; the size, 0x10)
+    class Stream : public StreamBase
+    {
+    public:
+        virtual ~Stream();
+        virtual void DoClone(BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount>& arClone) const = 0;
+        virtual ErrorCode DoRead(void* apBuffer, unsigned __int64 auiSize, unsigned __int64& aruiBytesRead) const = 0;
+        virtual ErrorCode DoReadAt(void* apBuffer, unsigned __int64 auiSize, unsigned __int64& aruiBytesRead) const;
+        virtual ErrorCode DoWrite(const void* apBuffer, unsigned __int64 auiSize, unsigned __int64& aruiBytesWritten) const = 0;
+        virtual ErrorCode DoSeek(__int64 aiOffset, SeekMode aeMode, unsigned __int64& aruiNewPosition) const = 0;
+        virtual ErrorCode DoSetEndOfStream();
+        virtual ErrorCode DoPrefetchAt(unsigned __int64 auiOffset, unsigned __int64 auiSize, unsigned int auiTag) const;
+        virtual ErrorCode DoStartTaggedPrioritizedRead(void* apBuffer, unsigned __int64 auiSize, unsigned __int64 auiOffset, unsigned int auiTag,
+                                                       volatile unsigned int* apuiUserTag, unsigned int& aruiTag, BSEventFlag* apEvent) const;
+        virtual ErrorCode DoWaitTags(volatile unsigned int* apuiTag, unsigned int auiTagCount, BSEventFlag* apEvent) const;
+        virtual ErrorCode DoPrefetchAll(unsigned int auiTag) const;
+        virtual bool DoGetName(BSFixedString& arResult) const;
+        virtual ErrorCode DoCreateAsync(BSTSmartPointer<class AsyncStream, BSTSmartPointerIntrusiveRefCount>& arAsyncStream) const;
+        virtual bool DoQTaggedPrioritizedReadSupported() const;
+        virtual ErrorCode DoCreateOp(BSTSmartPointer<class ICacheDriveOp, BSTSmartPointerIntrusiveRefCount>& arOp, const char* apName) const;
+        virtual bool DoGetIsFromArchive() const;
+    };
+}
+
+// src: PDB 1.10.155 (struct template BSTScatterTableDefaultHashPolicy: Hash)
+template <class TLookupKey>
+struct BSTScatterTableDefaultHashPolicy
+{
+    unsigned int Hash(const TLookupKey& arKey) const { return BSCRC32::CRC(arKey, 0); }
+};
+
+// src: PDB 1.10.155 (struct template BSTScatterTableDefaultKVStorage: Key, Value, QKey, QValue; the size, 0x10)
+template <class TLookupKey, class TMappedValue>
+struct BSTScatterTableDefaultKVStorage
+{
+    const TLookupKey& QKey() const { return Key; }
+    const TMappedValue& QValue() const { return Value; }
+
+    TLookupKey Key;         // 0x0
+    TMappedValue Value;     // 0x8
+};
+
+// src: PDB 1.10.155 (struct template BSTScatterTableEntry: base, pNext, destructor, operator=, QKey, QValue; the size, 0x18)
+template <class TLookupKey, class TMappedValue, template <class, class> class TStorage>
+struct BSTScatterTableEntry : protected TStorage<TLookupKey, TMappedValue>
+{
+    ~BSTScatterTableEntry() { pNext = 0; }
+
+    const BSTScatterTableEntry& operator=(const BSTScatterTableEntry& arRhs)
+    {
+        this->Key = arRhs.Key;
+        this->Value = arRhs.Value;
+        pNext = arRhs.pNext;
+        return *this;
+    }
+
+    const TLookupKey& QKey() const { return TStorage<TLookupKey, TMappedValue>::QKey(); }
+    const TMappedValue& QValue() const { return TStorage<TLookupKey, TMappedValue>::QValue(); }
+
+    BSTScatterTableEntry* pNext;   // 0x10
+};
+
+// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
+template <class TEntry>
+struct BSTScatterTableHeapAllocator
+{
+};
+
+// src: PDB 1.10.155 (struct template BSTScatterTableTraits; typedef names are ours)
+template <class TLookupKey, class TMappedValue, template <class, class> class TStorage, class THashPolicy, class TAllocator, unsigned int uiMinSize>
+struct BSTScatterTableTraits
+{
+    typedef TLookupKey KeyType;
+    typedef TMappedValue ValueType;
+    typedef BSTScatterTableEntry<TLookupKey, TMappedValue, TStorage> EntryType;
+    typedef THashPolicy HashPolicyType;
+    typedef TAllocator AllocatorType;
+};
+
+// src: PDB 1.10.155 (class template BSTScatterTableKernel)
+template <class TTableTraits>
+class BSTScatterTableKernel : public TTableTraits, public TTableTraits::HashPolicyType
+{
+public:
+    typedef typename TTableTraits::KeyType KeyType;
+    typedef typename TTableTraits::ValueType ValueType;
+    typedef typename TTableTraits::EntryType EntryType;
+
+    unsigned int HashToIndex(unsigned int auiHash) const { return auiHash & (uiSize - 1); }
+    const EntryType* HashToEntry(const EntryType* apTable, unsigned int auiHash) const { return &apTable[HashToIndex(auiHash)]; }
+    static void DestructEntry(EntryType* apEntry) { apEntry->~EntryType(); }
+
+protected:
+    unsigned int uiSize;        // 0x4
+    unsigned int uiFree;        // 0x8
+    unsigned int uiLastFree;    // 0xc
+    EntryType* pTerminator;     // 0x10
+};
+
+// src: PDB 1.10.155 (class template BSTScatterTableBase)
+template <class TTableTraits>
+class BSTScatterTableBase : protected BSTScatterTableKernel<TTableTraits>, public BSTScatterTableHeapAllocator<typename TTableTraits::EntryType>
+{
+public:
+    typedef BSTScatterTableKernel<TTableTraits> KernelType;
+    typedef typename TTableTraits::KeyType KeyType;
+    typedef typename TTableTraits::ValueType ValueType;
+    typedef typename TTableTraits::EntryType EntryType;
+
+    // src: PDB 1.10.155 (struct BSTScatterTableBase::ConstIterator)
+    struct ConstIterator
+    {
+        ConstIterator() : pCurr(0), pEnd(0) {}
+        ConstIterator(EntryType* apCurr, const EntryType* apEnd) : pCurr(apCurr), pEnd(apEnd) {}
+        ConstIterator(const ConstIterator& arRhs) : pCurr(arRhs.pCurr), pEnd(arRhs.pEnd) {}
+        ~ConstIterator() {}
+
+        static bool IsEndOrValid(const EntryType* apCurr, const EntryType* apEnd) { return apCurr >= apEnd || apCurr->pNext != 0; }
+        bool operator!=(const ConstIterator& arRhs) const { return pCurr != arRhs.pCurr; }
+        const ConstIterator& operator++()
+        {
+            do
+            {
+                ++pCurr;
+            } while (pCurr < pEnd && !pCurr->pNext);
+            return *this;
+        }
+
+        EntryType* pCurr;             // 0x0
+        const EntryType* pEnd;        // 0x8
+    };
+
+    // src: PDB 1.10.155 (struct BSTScatterTableBase::Iterator)
+    struct Iterator : public ConstIterator
+    {
+        Iterator() : ConstIterator() {}
+        Iterator(EntryType* apCurr, const EntryType* apEnd) : ConstIterator(apCurr, apEnd) {}
+        Iterator(const Iterator& arRhs) : ConstIterator(arRhs) {}
+
+        const Iterator& operator=(const Iterator& arRhs)
+        {
+            pCurr = arRhs.pCurr;
+            pEnd = arRhs.pEnd;
+            return *this;
+        }
+
+        const Iterator& operator++()
+        {
+            ConstIterator::operator++();
+            return *this;
+        }
+    };
+
+protected:
+    Iterator BeginImpl()
+    {
+        EntryType* pCurr = 0;
+        const EntryType* pEnd = 0;
+        if (pTable)
+        {
+            pEnd = pTable + this->uiSize;
+            pCurr = pTable;
+            while (!ConstIterator::IsEndOrValid(pCurr, pEnd))
+                ++pCurr;
+        }
+        return Iterator(pCurr, pEnd);
+    }
+
+    Iterator EndImpl()
+    {
+        EntryType* pEnd = pTable ? pTable + this->uiSize : 0;
+        return Iterator(pEnd, pEnd);
+    }
+
+    Iterator RemoveAtImpl(const Iterator& aWhere)
+    {
+        EntryType* pEntry = aWhere.pCurr;
+        if (pEntry)
+        {
+            EntryType* pNext = pEntry->pNext;
+            if (pNext)
+            {
+                if (pNext == this->pTerminator)
+                {
+                    EntryType* pPrev = const_cast<EntryType*>(this->HashToEntry(pTable, this->Hash(pEntry->QKey())));
+                    if (pPrev != pEntry)
+                    {
+                        while (pPrev->pNext != pEntry)
+                            pPrev = pPrev->pNext;
+                        pPrev->pNext = this->pTerminator;
+                    }
+                    pNext = pEntry;
+                    ++pEntry;
+                }
+                else
+                {
+                    *pEntry = *pNext;
+                    if (pNext < pEntry)
+                        ++pEntry;
+                }
+                KernelType::DestructEntry(pNext);
+                ++this->uiFree;
+            }
+            while (!ConstIterator::IsEndOrValid(pEntry, aWhere.pEnd))
+                ++pEntry;
+        }
+        return Iterator(pEntry, aWhere.pEnd);
+    }
+
+    EntryType* pTable;   // 0x20
+};
+
+// src: PDB 1.10.155 (class template BSTScatterTable)
+template <class TLookupKey, class TMappedValue, template <class, class> class TStorage, template <class> class THashPolicy, template <class> class TAllocator, unsigned int uiMinSize>
+class BSTScatterTable : public BSTScatterTableBase<BSTScatterTableTraits<TLookupKey, TMappedValue, TStorage, THashPolicy<TLookupKey>, TAllocator<BSTScatterTableEntry<TLookupKey, TMappedValue, TStorage> >, uiMinSize> >
+{
+};
+
+// src: PDB 1.10.155 (struct template BSTDefaultScatterTable)
+template <class TLookupKey, class TMappedValue>
+struct BSTDefaultScatterTable : public BSTScatterTable<TLookupKey, TMappedValue, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8> {};
+
+// src: PDB 1.10.155 (struct template BSTHashMapTraits; the size, 0x1; typedef names are ours)
+template <class TLookupKey, class TMappedValue, class TTableType>
+struct BSTHashMapTraits
+{
+    typedef TLookupKey KeyType;
+    typedef TMappedValue ValueType;
+    typedef TTableType TableType;
+};
+
+// src: PDB 1.10.155 (class template BSTHashMapBase: bases, Begin, End and RemoveAt by iterator; the size, 0x30)
+template <class TTableTraits>
+class BSTHashMapBase : public TTableTraits, private TTableTraits::TableType
+{
+public:
+    typedef typename TTableTraits::TableType TableType;
+    typedef typename TableType::Iterator Iterator;
+
+    Iterator Begin() { return this->BeginImpl(); }
+    Iterator End() { return this->EndImpl(); }
+    Iterator RemoveAt(const Iterator& aWhere) { return this->RemoveAtImpl(aWhere); }
+};
+
+// src: PDB 1.10.155 (class template BSTHashMap; the size, 0x30)
+template <class TLookupKey, class TMappedValue, template <class, class> class TTable>
+class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookupKey, TMappedValue, TTable<TLookupKey, TMappedValue> > >
+{
+};
+
+// a .data lock with no name in the shared map: the registered-archive lock (src: PDB 1.10.155)
+extern BSNonReentrantSpinLock RegisteredPluginArchiveLock;
+
+// a .data scatter table with no name in the shared map: the registered archives (src: PDB 1.10.155)
+extern BSTHashMap<BSFixedString, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> RegisteredPluginArchiveStreams;
+
+// src: PDB 1.10.155 (class TESDataHandler, the method CloseAllRegisteredArchives)
+class TESDataHandler
+{
+public:
+    void CloseAllRegisteredArchives();
+};
+
+// src: PC_PDB_2019 0x14011a850
+void TESDataHandler::CloseAllRegisteredArchives()
+{
+    RegisteredPluginArchiveLock.Lock();
+    {
+    BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spStream; // the current entry's stream, held across iterations (the assignment compares against the previous iteration's stream); 714 B with it, 626 B with a fresh temporary in each iteration
+
+    typedef BSTHashMap<BSFixedString, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable>::Iterator ArchiveIterator;
+
+    for (ArchiveIterator iter = RegisteredPluginArchiveStreams.Begin(); iter != RegisteredPluginArchiveStreams.End(); iter = RegisteredPluginArchiveStreams.RemoveAt(iter))
+    {
+        if (iter.pCurr)
+            spStream = iter.pCurr->QValue();
+
+        if ((spStream->QFlags() & 8) != 0)
+            spStream->Close();
+    }
+    }
+    RegisteredPluginArchiveLock.Unlock();
+}
+}   // namespace ns_TESDataHandler_CloseAllRegisteredArchives
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+
+// @f4 0x14011af30
+namespace ns_TESDataHandler_CollectFiles {
+// BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+
+// A case-sensitive pooled string.  src: f4decomp_symbols.json (BSFixedStringCS)
+class BSFixedStringCS {
+public:
+    BSFixedStringCS(const char* apString);
+    BSFixedStringCS(BSFixedStringCS&& arString);
+    ~BSFixedStringCS();
+
+    const char* pString;
+};
+
+// The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
+class BSScrapArrayAllocator {
+public:
+    void Deallocate();
+
+    void* pHeap;
+    void* pBuffer;
+    uint32_t uiBufferSize;
+};
+
+// A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
+struct Unknown_Functor {
+    const void* const* vtable;
+    BSScrapArrayAllocator* allocator;
+};
+
+// A BSScrapArray<BSFixedStringCS>.  src: PC_PDB_2019 0x14011af30 (parameter type)
+class Unknown_Names : public BSScrapArrayAllocator, public BSTArrayBase {
+public:
+    void Clear()
+    {
+        BSFixedStringCS* item = static_cast<BSFixedStringCS*>(pBuffer);
+        if (item) {
+            uint32_t count = size;
+            for (uint32_t i = 0; i < count; ++i) {
+                item->~BSFixedStringCS();
+                ++item;
+            }
+            Deallocate();
+            size = 0;
+        }
+    }
+
+    void Add(BSFixedStringCS&& arName)
+    {
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+        functor.allocator = this;
+        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), uiBufferSize, sizeof(BSFixedStringCS));
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        new (static_cast<BSFixedStringCS*>(pBuffer) + index) BSFixedStringCS(static_cast<BSFixedStringCS&&>(arName));
+    }
+};
+
+uint32_t MaskDwordAt334By1(const uint32_t* apValue);
+
+// A hash map of files.  src: PC_PDB_2019 (BSTHashMap<unsigned int,TESFile *,BSTDefaultScatterTable>, 48 bytes)
+struct Unknown_FileMap {
+    uint64_t unk00;
+    uint32_t unk08;
+    uint32_t unk0c;
+    uint32_t unk10;
+    uint32_t unk14;
+    uint64_t unk18;
+    void* unk20;
+    void* unk28;
+};
+
+// A record header.  src: PC_PDB_2019 (FORM, 24 bytes)
+struct Unknown_Form {
+    uint32_t form;
+    uint32_t length;
+    uint32_t flags;
+    uint32_t formID;
+    uint32_t versionControl;
+    uint32_t formVersion;
+};
+
+// File times and size.  src: PC_PDB_2019 (BSSystemFile::Info, 32 bytes)
+struct Unknown_FileInfo {
+    uint64_t accessTime;
+    uint64_t modifyTime;
+    uint64_t createTime;
+    uint64_t fileSize;
+};
+
+// A plugin header.  src: PC_PDB_2019 (FILE_HEADER, 12 bytes)
+struct Unknown_FileHeader {
+    float fVersion;
+    uint32_t iFormCount;
+    uint32_t iNextObjectID;
+};
+
+// A plugin file.  src: PC_PDB_2019 (TESFile)
+class TESFile {
+public:
+    int32_t m_lastError;
+    TESFile* pThreadSafeParent;
+    Unknown_FileMap ThreadSafeFileMap;
+    void* spPageCache;
+    void* m_pLockedFile;
+    void* m_pFile;
+    void* pFormUserDataBitArray;
+    void* pFormVersionBitArray;
+    void* pFormIDBitArray;
+    char m_Filename[260];
+    char m_Path[260];
+    char* m_pBuffer;
+    uint32_t m_uiBufferAllocSize;
+    uint32_t m_firstCellOffset;
+    uint32_t m_currCellOffset;
+    void* m_pCurrCell;
+    uint32_t m_currRefOffset;
+    Unknown_Form m_currentform;
+    uint32_t m_currentchunkID;
+    uint32_t m_actualChunkSize;
+    uint32_t m_filesize;
+    uint32_t m_fileoffset;
+    uint32_t m_formoffset;
+    uint32_t m_chunkoffset;
+    Unknown_Form m_saveform;
+    uint32_t m_saveformoffset;
+    uint32_t m_savechunkoffset;
+    BSSimpleList<void*> m_grouplist;
+    bool bHasGroups;
+    Unknown_FileInfo m_FileInfo;
+    Unknown_FileHeader fileHeaderInfo;
+    uint32_t m_Flags;
+    BSSimpleList<char*> listMasters;
+    BSSimpleList<void*> listMastersData;
+    uint32_t iMasterCount;
+};
+
+// A BSTArray of pointers on the heap allocator.
+struct Unknown_PointerArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+// The event source the data handler starts with.  src: PC_PDB_2019 (BSTEventSource<BGSHotloadCompletedEvent>)
+class Unknown_EventSource {
+public:
+    BSSpinLock lock;
+    Unknown_PointerArray sinks;
+    Unknown_PointerArray pendingRegisters;
+    Unknown_PointerArray pendingUnregisters;
+    int8_t notifying;
+};
+
+// The singleton base.  src: PC_PDB_2019 (BSTSingletonSDM<TESDataHandler,BSTSingletonSDMOpStaticBuffer>)
+struct Unknown_Singleton {
+};
+
+// A primitive array.  src: PC_PDB_2019 (NiTPrimitiveArray, 24 bytes)
+struct Unknown_PrimitiveArray {
+    void* vtable;
+    void* pBase;
+    uint16_t usMaxSize;
+    uint16_t usSize;
+    uint16_t usESize;
+    uint16_t usGrowBy;
+};
+
+// A pointer list.  src: PC_PDB_2019 (NiTList<TESForm *>, 24 bytes)
+struct Unknown_List {
+    void* pHead;
+    void* pTail;
+    uint32_t uiCount;
+};
+
+// The game's data: forms and plugin files.  src: PC_PDB_2019 (TESDataHandler)
+class TESDataHandler {
+public:
+    void CollectFiles(Unknown_Names& arFileA, bool abMasterOnly, bool abDependentOnly);
+
+    Unknown_EventSource hotloadEvents;
+    Unknown_Singleton singleton;
+    void* pObjectList;
+    Unknown_PointerArray pFormArrayA[159];
+    void* pRegionList;
+    Unknown_PrimitiveArray arrayInteriorCells;
+    Unknown_PrimitiveArray arrayAddonNodes;
+    Unknown_List listBadForms;
+    uint32_t iNextID;
+    TESFile* pActiveFile;
+    BSSimpleList<TESFile*> listFiles;
+};
+
+
+// Fills the array with the names of the loaded files, optionally only masters and only files with dependents.
+// src: PC_PDB_2019 0x14011af30
+void TESDataHandler::CollectFiles(Unknown_Names& arFileA, bool abMasterOnly, bool abDependentOnly)
+{
+    arFileA.Clear();
+    BSSimpleList<TESFile*>* node = &listFiles;
+    while (node) {
+        if (!node->m_pkNext && !node->m_item) {
+            break;
+        }
+        TESFile* file = node->m_item;
+        node = node->m_pkNext;
+        if (abMasterOnly && !static_cast<uint8_t>(MaskDwordAt334By1(reinterpret_cast<const uint32_t*>(file)))) {
+            continue;
+        }
+        if (abDependentOnly && file->iMasterCount == 0) {
+            continue;
+        }
+        arFileA.Add(BSFixedStringCS(file->m_Filename));
+    }
+}
+}   // namespace ns_TESDataHandler_CollectFiles
+
 // @f4 0x14011d180
 namespace ns_TESDataHandler_RegisterBaseArchivesForFile {
-extern const char string_2[];
+extern const char str_empty[];
 template <int N> struct BSStaticStringT {
     char storage[N];
     char *text;
     unsigned length;
     BSStaticStringT() : text(0), length(0) {}
-    const char *c_str() const { return text ? text : string_2; }
+    const char *c_str() const { return text ? text : str_empty; }
 };
 class BSFixedString {
 public:
@@ -4664,7 +5831,7 @@ public:
 extern bool FilePathUtilities_SplitExt(const char *, BSStaticStringT<260> &, BSStaticStringT<260> &);
 extern const char *TESDataHandler_pMainArchiveSuffixC, *TESDataHandler_pTexturesArchivesSuffixC;
 extern int FormatTextBuffer(char *, size_t, const char *, ...);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &, const char *, unsigned);
+extern void BSCRC32_GenerateCRC_uint64(unsigned &, const char *, unsigned);
 extern void BSResource_RegisterArchive(const char *, void *, bool);
 struct ArchiveSlot {
     BSFixedString name;
@@ -4675,7 +5842,7 @@ extern ArchiveSlot *RegisteredPluginArchiveStreams_pTable, *RegisteredPluginArch
 extern unsigned RegisteredPluginArchiveStreams_uiSize;
 static inline bool IsArchiveRegistered(const BSFixedString &name) {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, name.data, 0);
+    BSCRC32_GenerateCRC_uint64(hash, name.data, 0);
     if (RegisteredPluginArchiveStreams_pTable) {
         ArchiveSlot *slot = RegisteredPluginArchiveStreams_pTable + ((RegisteredPluginArchiveStreams_uiSize - 1) & hash);
         if (slot && slot->next) {
@@ -4886,22 +6053,22 @@ struct StartsEnabledQuestTable : ScatterTableStorage<QuestEntry> {
         unsigned int crc;
         BSCRC32::GenerateCRC(crc, formID, 0);
         const unsigned int hash = crc;  // Q14: Keep the hash value across retries.
-        if (!BSTScatterTableKernel_SetAt_TESDataHandler(this, entries, hash, &formID, &enabled, &previousValue)) {
+        if (!BSTScatterTableKernel_SetAt_bool_NoOpPreviousValueFunctor(this, entries, hash, &formID, &enabled, &previousValue)) {
             do {
-                BSTScatterTableBase_Rehash_TESDataHandler(this);
-            } while (!BSTScatterTableKernel_SetAt_TESDataHandler(this, entries, hash, &formID, &enabled, &previousValue));
+                BSTScatterTableBase_Rehash_uint_bool(this);
+            } while (!BSTScatterTableKernel_SetAt_bool_NoOpPreviousValueFunctor(this, entries, hash, &formID, &enabled, &previousValue));
         }
     }
 
 private:
-    static bool BSTScatterTableKernel_SetAt_TESDataHandler(StartsEnabledQuestTable* table, QuestEntry* entries, unsigned int hash,
+    static bool BSTScatterTableKernel_SetAt_bool_NoOpPreviousValueFunctor(StartsEnabledQuestTable* table, QuestEntry* entries, unsigned int hash,
                               const unsigned int* formID, const bool* enabled,
                               NoOpPreviousValueFunctor* previousValue);
-    static void BSTScatterTableBase_Rehash_TESDataHandler(StartsEnabledQuestTable* table);
+    static void BSTScatterTableBase_Rehash_uint_bool(StartsEnabledQuestTable* table);
 };
 
 extern StartsEnabledQuestTable StartsEnabledQuestsMap_at_8;
-extern const char string_3[];
+extern const char str_empty_2[];
 
 namespace {
 
@@ -4912,7 +6079,7 @@ void LoadInStartsEnabledQuestsForFile(TESFile* apFile)
     if (apFile)
         BSsprintf(pfile, sizeof(pfile), apFile->m_Filename);
 
-    char* extension = BSstristr(pfile, string_3);
+    char* extension = BSstristr(pfile, str_empty_2);
     if (extension)
         *extension = '\0';
 
@@ -4947,6 +6114,358 @@ void LoadInStartsEnabledQuestsForFile(TESFile* apFile)
 
 }
 }   // namespace ns_LoadInStartsEnabledQuestsForFile
+
+// @f4 0x14011e020
+namespace ns_RunCOCInfoLookUp {
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    uint8_t pad8[0x12];
+    uint8_t formType; // +0x1A
+};
+
+class TESWorldSpace : public TESForm {};
+
+class NiPath
+{
+public:
+    static bool GetExecutableDirectory(char* apOut, size_t auiSize);
+    static void RemoveDotDots(char* apPath);
+};
+
+template <class T, int N, class Alloc>
+class BSStringT;
+
+class FixedLengthMemoryManagementPol
+{
+public:
+    char buf[0x104];
+    uint32_t pad104;
+};
+
+template <>
+class BSStringT<char, 260, FixedLengthMemoryManagementPol> : public FixedLengthMemoryManagementPol
+{
+public:
+    const char* pData; // +0x108
+    uint32_t unk110;   // +0x110
+    BSStringT() : pData(0), unk110(0) {}
+    int SPrintF(const char* apFmt, ...);
+};
+
+class NiFile
+{
+public:
+    enum OpenMode
+    {
+        READ_ONLY = 0
+    };
+};
+
+class BSFile
+{
+public:
+    uint8_t pad0[0x1a8];
+    BSFile(const char* apPath, NiFile::OpenMode aeMode, size_t auiSize, bool abText);
+    virtual ~BSFile();
+    virtual bool Open(bool ab1, bool ab2);
+    virtual size_t GetLine(char* apBuf, size_t auiMax, wchar_t awcDelim);
+    void Close();
+};
+
+extern "C" TESForm* TESForm_GetFormByEditorID_char(const char* apEditorID);
+extern "C" const char str_empty;
+
+namespace
+{
+    // src: PC_PDB_2019 0x14011e020
+    bool RunCOCInfoLookUp(const char* apCellID, int& aiOutX, int& aiOutY, TESWorldSpace*& apOutWorldSpace)
+    {
+        bool bFound = false;
+        char path[260];
+        path[0] = 0;
+        memset(path + 1, 0, sizeof(path) - 1);
+        NiPath::GetExecutableDirectory(path, sizeof(path));
+        NiPath::RemoveDotDots(path);
+
+        BSStringT<char, 260, FixedLengthMemoryManagementPol> datFile;
+        datFile.SPrintF("%sCOCInfo.dat", path);
+
+        BSFile file(datFile.pData ? datFile.pData : &str_empty, NiFile::READ_ONLY, 0x2800, false);
+        if (file.Open(false, false))
+        {
+            bFound = true;
+            char pline[1024];
+            while (!apOutWorldSpace && file.GetLine(pline, sizeof(pline), L'\n'))
+            {
+                char* t1 = strchr(pline, '\t');
+                if (t1)
+                {
+                    *t1++ = 0;
+                    char* t2 = strchr(t1, '\t');
+                    if (t2)
+                    {
+                        *t2++ = 0;
+                        char* t3 = strchr(t2, '\t');
+                        if (t3)
+                        {
+                            *t3++ = 0;
+                            if (_stricmp(pline, apCellID) == 0)
+                            {
+                                TESForm* form = TESForm_GetFormByEditorID_char(t1);
+                                if (form && form->formType == 0x4a)
+                                {
+                                    apOutWorldSpace = static_cast<TESWorldSpace*>(form);
+                                    aiOutX = atoi(t2);
+                                    aiOutY = atoi(t3);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            file.Close();
+        }
+        return bFound;
+    }
+}
+
+void* g_keepRunCOCInfoLookUp = (void*)&RunCOCInfoLookUp;
+}   // namespace ns_RunCOCInfoLookUp
+
+// @f4 0x14011e2b0
+namespace ns_AddFileToDataHandlerRecurse {
+extern char MemoryManager_Instance_cbuffer[];          // cbuffer
+extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
+
+class MemoryManager
+{
+public:
+    static MemoryManager& GetSingleton()
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
+    }
+
+    void* Allocate(size_t uiSize, unsigned int uiAlignment, bool bAligned);
+
+protected:
+    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
+};
+
+// The memory contexts the game files allocations under; their names are not known here.
+enum MEM_CONTEXT
+{
+};
+
+// Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
+class AutoMemContext
+{
+public:
+    AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
+    {
+        etMemContextS = eContext;
+    }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
+
+    MEM_CONTEXT eOldContext;
+};
+
+class NiFile
+{
+public:
+    enum OpenMode
+    {
+        kOpenRead = 0,   // reasoned name: the mode value 0 this call passes
+    };
+};
+
+// src: PC_PDB_2019 (class TESFile; only the fields this function uses, at their real offsets)
+class TESFile
+{
+public:
+    TESFile(const char* apPath, const char* apFilename, unsigned int auiFlags, NiFile::OpenMode aeMode, TESFile* apParent);
+
+    static void* operator new(size_t uiSize) { return MemoryManager::GetSingleton().Allocate(uiSize, 0, false); }
+
+    bool CloseTES(bool abForce);
+    void AddToDataHandler();
+
+    unsigned long long uiUnknown0;   // m_lastError, meaning unknown
+    TESFile* pThreadSafeParent;
+    unsigned long long uiUnknown10;   // ThreadSafeFileMap, meaning unknown
+    unsigned long long uiUnknown18;   // ThreadSafeFileMap, meaning unknown
+    unsigned long long uiUnknown20;   // ThreadSafeFileMap, meaning unknown
+    unsigned long long uiUnknown28;   // ThreadSafeFileMap, meaning unknown
+    unsigned long long uiUnknown30;   // ThreadSafeFileMap, meaning unknown
+    unsigned long long uiUnknown38;   // ThreadSafeFileMap, meaning unknown
+    unsigned long long uiUnknown40;   // spPageCache, meaning unknown
+    void* m_pLockedFile;
+    void* m_pFile;
+    void* pFormUserDataBitArray;
+    void* pFormVersionBitArray;
+    void* pFormIDBitArray;
+    char m_Filename[260];   // real fixed-size path buffer
+    char m_Path[260];       // real fixed-size path buffer
+    char* m_pBuffer;
+    unsigned int m_uiBufferAllocSize;
+    unsigned int m_firstCellOffset;
+    unsigned int m_currCellOffset;
+    void* m_pCurrCell;
+    unsigned int m_currRefOffset;
+    unsigned int uiUnknown29C;   // m_currentform, meaning unknown
+    unsigned long long uiUnknown2A0;   // m_currentform, meaning unknown
+    unsigned long long uiUnknown2A8;   // m_currentform, meaning unknown
+    unsigned int uiUnknown2B0;   // m_currentform, meaning unknown
+    unsigned int uiUnknown2B4;   // m_currentchunkID, meaning unknown
+    unsigned int m_actualChunkSize;
+    unsigned int m_filesize;
+    unsigned int m_fileoffset;
+    unsigned int m_formoffset;
+    unsigned int m_chunkoffset;
+    unsigned int uiUnknown2CC;   // m_saveform, meaning unknown
+    unsigned long long uiUnknown2D0;   // m_saveform, meaning unknown
+    unsigned long long uiUnknown2D8;   // m_saveform, meaning unknown
+    unsigned int uiUnknown2E0;   // m_saveform, meaning unknown
+    unsigned int m_saveformoffset;
+    unsigned int m_savechunkoffset;
+    unsigned long long uiUnknown2F0;   // m_grouplist, meaning unknown
+    unsigned long long uiUnknown2F8;   // m_grouplist, meaning unknown
+    bool bHasGroups;
+    unsigned long long uiUnknown308;   // m_FileInfo, meaning unknown
+    unsigned long long uiUnknown310;   // m_FileInfo, meaning unknown
+    unsigned long long uiUnknown318;   // m_FileInfo, meaning unknown
+    unsigned long long uiUnknown320;   // m_FileInfo, meaning unknown
+    unsigned long long uiUnknown328;   // fileHeaderInfo, meaning unknown
+    unsigned int uiUnknown330;   // fileHeaderInfo, meaning unknown
+    unsigned int m_Flags;
+    BSSimpleList<char*> listMasters;
+    BSSimpleList<_ULARGE_INTEGER*> listMastersData;
+    unsigned int iMasterCount;
+    TESFile** m_pMasterPtrs;
+    unsigned long long uiUnknown368;   // DeletedFormTime, meaning unknown
+    unsigned char cCompileIndex;
+    unsigned short sSmallFileCompileIndex;
+    unsigned long long uiUnknown378;   // cCreatedBy, meaning unknown
+    unsigned long long uiUnknown380;   // cCreatedBy, meaning unknown
+    unsigned long long uiUnknown388;   // cSummary, meaning unknown
+    unsigned long long uiUnknown390;   // cSummary, meaning unknown
+    char* pDecompressedFormBuffer;
+    unsigned int iDecompressedFormBufferSize;
+    void* pReservedDecompressionBuffer;
+    unsigned int iReservedDecompressionBufferSize;
+    void* pInteriorCellOffsetData;
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+};
+
+template <class Event> class BSTEventSink;
+class BGSHotloadCompletedEvent;
+
+template <class Event>
+class BSTEventSource
+{
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink<Event>*> pSinksA;
+    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
+    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
+    unsigned char cNotifying;
+};
+
+template <class T> struct BSTSingletonSDMOpStaticBuffer {};
+template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
+template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
+template <class T, template <class> class Storage>
+struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
+
+// Gamebryo array (24 bytes); member names are reasoned.
+template <class T>
+class NiTPrimitiveArray
+{
+public:
+    virtual ~NiTPrimitiveArray();
+    T* pItems;
+    unsigned short usCapacity;
+    unsigned short usCount;
+    unsigned short usUsedCount;
+    unsigned short usGrowBy;
+};
+
+// Gamebryo list (24 bytes); member names are reasoned.
+template <class T>
+class NiTList
+{
+public:
+    void* pHead;
+    void* pTail;
+    unsigned int uiCount;
+};
+
+class TESObjectList;
+class TESForm;
+class TESRegionList;
+class TESObjectCELL;
+class BGSAddonNode;
+
+// src: PC_PDB_2019 (class TESDataHandler; members up to the file list, at their real offsets)
+class TESDataHandler : public BSTEventSource<BGSHotloadCompletedEvent>,
+                       public BSTSingletonSDM<TESDataHandler, BSTSingletonSDMOpStaticBuffer>
+{
+public:
+    TESObjectList* pObjectList;
+    // One form array for each of the 159 form types.
+    BSTArray<TESForm*> pFormArrayA[159];
+    TESRegionList* pRegionList;
+    NiTPrimitiveArray<TESObjectCELL*> arrayInteriorCells;
+    NiTPrimitiveArray<BGSAddonNode*> arrayAddonNodes;
+    NiTList<TESForm*> listBadForms;
+    unsigned int iNextID;
+    TESFile* pActiveFile;
+    BSSimpleList<TESFile*> listFiles;
+};
+
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // TESDataHandler::pinstanceS
+
+namespace
+{
+    // src: PC_PDB_2019 0x14011e2b0
+    void AddFileToDataHandlerRecurse(const char* apFilename, const char* apDirectory)
+    {
+        AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(97), false, 0, 0);
+
+        char ptemp[260];
+        strcpy_s(ptemp, 260, apFilename);
+        _strupr_s(ptemp, 260);
+
+        TESFile* pFile = 0;
+        for (BSSimpleList<TESFile*>* pNode = &BSTSingletonSDMBase_pinstanceS_TESDataHandler->listFiles; pNode && pNode->m_item; pNode = pNode->m_pkNext)
+        {
+            TESFile* pItem = pNode->m_item;
+            if (!_stricmp(ptemp, pItem->m_Filename))
+            {
+                pFile = pItem;
+                break;
+            }
+        }
+
+        if (!pFile)
+        {
+            pFile = new TESFile(apDirectory, ptemp, 0x800, NiFile::kOpenRead, 0);
+            pFile->CloseTES(false);
+            pFile->AddToDataHandler();
+        }
+
+        for (BSSimpleList<char*>* pNode = &pFile->listMasters; pNode && (pNode->m_pkNext || pNode->m_item); pNode = pNode->m_pkNext)
+            AddFileToDataHandlerRecurse(pNode->m_item, apDirectory);
+    }
+}
+}   // namespace ns_AddFileToDataHandlerRecurse
 
 // @f4 0x1401205e0
 namespace ns_BSTArray_ForEach_lambda_f1eb1234 {
@@ -5134,7 +6653,7 @@ BSContainer::ForEachResult BSTArray_ForEach_lambda_f1eb1234(const BSTArray<BSPoi
 }   // namespace ns_BSTArray_ForEach_lambda_f1eb1234
 
 // @f4 0x140122130
-namespace ns_BSTScatterTableBase_KillTable_TESDataHandler_2 {
+namespace ns_BSTScatterTableBase_KillTable_Stream {
 extern void BSFixedString_dtor(void* str);
 extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* initState);
 extern void MemoryManager_Deallocate(void* mgr, void* ptr, bool aligned);
@@ -5231,92 +6750,10 @@ void ScatterTableBase::KillTable(Callback fn, bool freeMem) {
     freeCount = capacity;
     lastFreeIndex = capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_TESDataHandler_2
-
-// @f4 0x140123f30
-namespace ns_BGSStoryManagerBranchNode_ctor {
-// addr: 0x140123f30
-// src: PC_PDB_2019 0x140123f30
-// src: RTTI class BGSStoryManagerBranchNode
-
-void TESForm_ctor(void* self);   // TESForm::TESForm
-void TESCondition_ctor(void* self);   // TESCondition::TESCondition
-void BSTArrayHeapAllocator_ctor(void* self);   // BSTArrayHeapAllocator::BSTArrayHeapAllocator
-void BSTArrayBase_ctor(void* self);   // BSTArrayBase::BSTArrayBase
-void BSTArrayBase_dtor(void* self);   // BSTArrayBase::~BSTArrayBase
-void BSTArrayHeapAllocator_dtor(void* self);   // BSTArrayHeapAllocator::~BSTArrayHeapAllocator
-void BGSStoryManagerNodeBase_InitializeData(void* self);   // BGSStoryManagerNodeBase::InitializeData
-extern void* BGSStoryManagerNodeBase_vftable[];     // BGSStoryManagerNodeBase vftable
-extern void* BGSStoryManagerBranchNode_vftable[];     // BGSStoryManagerBranchNode vftable
-
-struct TESForm_140123f30
-{
-    TESForm_140123f30(void** vtbl)
-    {
-        TESForm_ctor(this);
-        vftable = vtbl;
-    }
-    ~TESForm_140123f30();
-
-    void** vftable;
-    uint8_t pad08[0x12];
-    uint8_t formType;    // 1A
-    uint8_t pad1B[5];
-};
-
-struct TESCondition_140123f30
-{
-    TESCondition_140123f30() { TESCondition_ctor(this); }
-    ~TESCondition_140123f30();
-
-    void* head;
-};
-
-struct NodeArray
-{
-    NodeArray()
-    {
-        BSTArrayHeapAllocator_ctor(&alloc);
-        BSTArrayBase_ctor(&base);
-    }
-    ~NodeArray()
-    {
-        BSTArrayBase_dtor(&base);
-        BSTArrayHeapAllocator_dtor(&alloc);
-    }
-
-    BSTArrayHeapAllocator alloc;
-    BSTArrayBase base;
-};
-
-struct BGSStoryManagerNodeBase_140123f30 : TESForm_140123f30
-{
-    BGSStoryManagerNodeBase_140123f30(void** vtbl) : TESForm_140123f30(BGSStoryManagerNodeBase_vftable), unk20(0)
-    {
-        BGSStoryManagerNodeBase_InitializeData(this);
-        vftable = vtbl;
-    }
-
-    uint32_t unk20;
-    uint8_t pad24[0x1C];
-    TESCondition_140123f30 conditions;   // 40
-};
-
-struct BGSStoryManagerBranchNode_140123f30 : BGSStoryManagerNodeBase_140123f30
-{
-    BGSStoryManagerBranchNode_140123f30();
-
-    NodeArray children;   // 48
-};
-
-BGSStoryManagerBranchNode_140123f30::BGSStoryManagerBranchNode_140123f30() : BGSStoryManagerNodeBase_140123f30(BGSStoryManagerBranchNode_vftable)
-{
-    formType = 0x74;
-}
-}   // namespace ns_BGSStoryManagerBranchNode_ctor
+}   // namespace ns_BSTScatterTableBase_KillTable_Stream
 
 // @f4 0x140125d00
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESDataHandler_4 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_Stream {
 // src: PC_PDB_2019 0x140125d00
 // Shared/FileIO/TESDataHandler.cpp: BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream>,
 //     BSTScatterTableDefaultKVStorage>::`scalar deleting destructor'
@@ -5420,14 +6857,14 @@ struct BSTScatterTableEntry : public STORAGE<KEY, VALUE>
 
 typedef BSTScatterTableEntry<BSFixedString, StreamPointer, BSTScatterTableDefaultKVStorage> StreamEntry;
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_TESDataHandler_4(StreamEntry* pEntry, unsigned int uiFlags)
+void* BSTScatterTableEntry_scalar_deleting_dtor_Stream(StreamEntry* pEntry, unsigned int uiFlags)
 {
     pEntry->~StreamEntry();
     if (uiFlags & 1)
         MemoryManager::GetSingleton().Deallocate(pEntry, false);
     return pEntry;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESDataHandler_4
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_Stream
 
 // @f4 0x140127a00
 namespace ns_BSLensFlareRenderData_ClearTextures {
@@ -5441,7 +6878,7 @@ struct ReleaseQueue {
     BSResource::EntryBase** tail;
 };
 
-extern void BSResource_EntryQueue_Push_ModelLoader_5(ReleaseQueue* self, BSResource::EntryBase* apEntry);
+extern void BSResource_EntryQueue_Push_NiTexture(ReleaseQueue* self, BSResource::EntryBase* apEntry);
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(BSResource::EntryBase* apEntry);
 
 struct ReleaseState {
@@ -5452,12 +6889,12 @@ struct ReleaseState {
         void Push(BSResource::EntryBase* apEntry, unsigned int auiStepDelay) {
             auiStepDelay += uiStep;
             auiStepDelay &= 63;
-            BSResource_EntryQueue_Push_ModelLoader_5(&Buckets[auiStepDelay], apEntry);
+            BSResource_EntryQueue_Push_NiTexture(&Buckets[auiStepDelay], apEntry);
         }
     } ReleaseQueueData;
 };
 
-extern ReleaseState* BSTSingletonSDMBase_pinstanceS_23;
+extern ReleaseState* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 template <class T>
 class NiPointer {
@@ -5540,7 +6977,7 @@ void BSLensFlareRenderData::ClearTextures() {
             BSResource::EntryBase* pentry = psprite->pTextureEntry;
             if (pentry) {
                 psprite->pTextureEntry = 0;
-                ReleaseState* pstate = BSTSingletonSDMBase_pinstanceS_23;
+                ReleaseState* pstate = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
                 if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(pentry))
                     pstate->ReleaseQueueData.Push(pentry, 63);
             }

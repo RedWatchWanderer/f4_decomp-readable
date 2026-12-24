@@ -23,15 +23,15 @@ __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
-extern void* BSPlatform_BSAsyncRequest_vftable_3[];
-extern const char string_2735[];
+extern void* BSPlatform_BSAsyncRequest_vftable_BSUserContent[];
+extern const char str_bnet_Ugc_GetDetailedContent[];
 }
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSModsManager_OnGetUGC();
 extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 extern void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool aligned);
-extern void bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(void* dstOp, void* srcOp);
-extern void BSFixedString_ctor_void(void* str);
+extern void bnet_AsyncOperationProxy_ctor(void* dstOp, void* srcOp);
+extern void BSFixedString_ctor(void* str);
 extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t reqId, void* req);
 extern void BSPlatform_BSBNetLogger_SubmitRequestForLogging(uint64_t reqId, const char* name);
 extern void bnet_impl_Observer_Release(void* op);
@@ -48,13 +48,13 @@ class BSUserContent;
 class BSEntitlement;
 struct BSExternalServerStatusInfo;
 
-typedef std::function<void(BNetResult, uint64_t, const BSUserContent&)> Fn_14257e010;
+typedef std::function<void(BNetResult, uint64_t, const BSUserContent&)> LocalFn;
 
 struct AsyncOp {
     uint64_t raw[3];
     uint64_t uiRequestId;
     AsyncOp() {}
-    AsyncOp(const AsyncOp& o) { bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(this, (void*)&o); }
+    AsyncOp(const AsyncOp& o) { bnet_AsyncOperationProxy_ctor(this, (void*)&o); }
     ~AsyncOp() { bnet_impl_Observer_Release(this); }
 };
 
@@ -104,7 +104,7 @@ struct CallbackBind : public MidCallback {
 
 struct BSFixedString {
     const char* pData;
-    BSFixedString() { BSFixedString_ctor_void(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 struct BSAsyncRequestBase {
@@ -122,14 +122,14 @@ struct BSAsyncRequestBase {
 };
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
-    Fn_14257e010 kCallback;
+    LocalFn kCallback;
     __forceinline void* operator new(size_t sz) {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
     }
     void operator delete(void* p);
-    Fn_14257e010&& SetVtbl(Fn_14257e010&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable_3; return std::move(arCb); }
-    BSAsyncRequest(const AsyncOp& arOp, Fn_14257e010&& arCb)
+    LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable_BSUserContent; return std::move(arCb); }
+    BSAsyncRequest(const AsyncOp& arOp, LocalFn&& arCb)
         : BSAsyncRequestBase(arOp), kCallback(SetVtbl(std::move(arCb))) {}
 };
 
@@ -138,7 +138,7 @@ struct Platform { uint8_t pad00[0x0a]; uint8_t bInitialized; };
 } // namespace BSPlatform
 
 typedef BSPlatform::CallbackBind CallbackBind_t;
-typedef BSPlatform::Fn_14257e010 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern BSPlatform::AsyncOp bnet_Ugc_GetDetailedContent(void* sess, const char* apId, const BSPlatform::BaseCallback& cb);
 
 namespace BSPlatform {
@@ -160,7 +160,7 @@ uint64_t BSModsManager::GetUGCAsync(const char* apId, Fn_t aCallback) {
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, string_2735);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_GetDetailedContent);
         }
     }
     return uiReqId;
@@ -179,19 +179,19 @@ extern "C" {
 __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void* bnet_CallbackBind_vftable_2[];
+extern void* bnet_CallbackBind_vftable_bnet_std_BSModsManager[];
 extern void* bnet_BaseCallback_vftable[];
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable[];
-extern const char string_2736[];
+extern const char str_bnet_Ugc_Delete[];
 }
 
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSModsManager_OnDeleteUGC();
 extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 extern void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool aligned);
-extern void bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(void* dstOp, void* srcOp);
-extern void BSFixedString_ctor_void(void* str);
+extern void bnet_AsyncOperationProxy_ctor(void* dstOp, void* srcOp);
+extern void BSFixedString_ctor(void* str);
 extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t reqId, void* req);
 extern void BSPlatform_BSBNetLogger_SubmitRequestForLogging(uint64_t reqId, const char* name);
 extern void bnet_impl_Observer_Release(void* op);
@@ -205,7 +205,7 @@ struct AsyncOp {
     uint64_t raw[3];
     uint64_t uiRequestId;
     AsyncOp() {}
-    AsyncOp(const AsyncOp& o) { bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(this, (void*)&o); }
+    AsyncOp(const AsyncOp& o) { bnet_AsyncOperationProxy_ctor(this, (void*)&o); }
     ~AsyncOp() { bnet_impl_Observer_Release(this); }
 };
 
@@ -238,13 +238,13 @@ struct CallbackBind : public BaseCallback {
     void* pObj;
     void (*pHandler)();
     CallbackBind(void* obj, void (*handler)()) : BaseCallback() {
-        vtbl = bnet_CallbackBind_vftable_2; pObj = obj; pHandler = handler;
+        vtbl = bnet_CallbackBind_vftable_bnet_std_BSModsManager; pObj = obj; pHandler = handler;
     }
 };
 
 struct BSFixedString {
     const char* pData;
-    BSFixedString() { BSFixedString_ctor_void(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 struct BSAsyncRequestBase {
@@ -297,7 +297,7 @@ uint64_t Manager::SubmitAsync(const char* apContentId, Func aCallback) {
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, string_2736);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_Delete);
         }
     }
     return uiReqId;
@@ -316,13 +316,13 @@ extern "C" {
 __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable[];
-extern const char string_2737[];
+extern const char str_bnet_Ugc_DownloadPreview[];
 }
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSModsManager_OnDownloadImage();
 extern void* operator_new(size_t size);
-extern void bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(void* dstOp, void* srcOp);
-extern void BSFixedString_ctor_void(void* str);
+extern void bnet_AsyncOperationProxy_ctor(void* dstOp, void* srcOp);
+extern void BSFixedString_ctor(void* str);
 extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t reqId, void* req);
 extern void BSPlatform_BSBNetLogger_SubmitRequestForLogging(uint64_t reqId, const char* name);
 extern void bnet_impl_Observer_Release(void* op);
@@ -339,13 +339,13 @@ class BSUserContent;
 class BSEntitlement;
 struct BSExternalServerStatusInfo;
 
-typedef std::function<void(BNetResult, uint64_t)> Fn_14257efb0;
+typedef std::function<void(BNetResult, uint64_t)> LocalFn;
 
 struct AsyncOp {
     uint64_t raw[3];
     uint64_t uiRequestId;
     AsyncOp() {}
-    AsyncOp(const AsyncOp& o) { bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(this, (void*)&o); }
+    AsyncOp(const AsyncOp& o) { bnet_AsyncOperationProxy_ctor(this, (void*)&o); }
     ~AsyncOp() { bnet_impl_Observer_Release(this); }
 };
 
@@ -395,7 +395,7 @@ struct CallbackBind : public MidCallback {
 
 struct BSFixedString {
     const char* pData;
-    BSFixedString() { BSFixedString_ctor_void(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 struct BSAsyncRequestBase {
@@ -413,11 +413,11 @@ struct BSAsyncRequestBase {
 };
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
-    Fn_14257efb0 kCallback;
+    LocalFn kCallback;
     __forceinline void* operator new(size_t sz) { return operator_new(sz); }
     void operator delete(void* p);
-    Fn_14257efb0&& SetVtbl(Fn_14257efb0&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable; return std::move(arCb); }
-    BSAsyncRequest(const AsyncOp& arOp, Fn_14257efb0&& arCb)
+    LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable; return std::move(arCb); }
+    BSAsyncRequest(const AsyncOp& arOp, LocalFn&& arCb)
         : BSAsyncRequestBase(arOp), kCallback(SetVtbl(std::move(arCb))) {}
 };
 
@@ -426,7 +426,7 @@ struct Platform { uint8_t pad00[0x0a]; uint8_t bInitialized; };
 } // namespace BSPlatform
 
 typedef BSPlatform::CallbackBind CallbackBind_t;
-typedef BSPlatform::Fn_14257efb0 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern BSPlatform::AsyncOp bnet_Ugc_DownloadPreview(void* sess, const char* url, size_t sz1, uint8_t* buf, size_t sz2, const BSPlatform::BaseCallback& cb);
 
 namespace BSPlatform {
@@ -448,7 +448,7 @@ uint64_t BSModsManager::DownloadImageAsync(const char* apUrl, uint8_t* apBuf, si
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, string_2737);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_DownloadPreview);
         }
     }
     return uiReqId;
@@ -467,19 +467,19 @@ extern "C" {
 __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void* bnet_CallbackBind_vftable_2[];
+extern void* bnet_CallbackBind_vftable_bnet_std_BSModsManager[];
 extern void* bnet_BaseCallback_vftable[];
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable[];
-extern const char string_2738[];
+extern const char str_bnet_Ugc_Subscribe[];
 }
 
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSModsManager_OnSubscribe();
 extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 extern void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool aligned);
-extern void bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(void* dstOp, void* srcOp);
-extern void BSFixedString_ctor_void(void* str);
+extern void bnet_AsyncOperationProxy_ctor(void* dstOp, void* srcOp);
+extern void BSFixedString_ctor(void* str);
 extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t reqId, void* req);
 extern void BSPlatform_BSBNetLogger_SubmitRequestForLogging(uint64_t reqId, const char* name);
 extern void bnet_impl_Observer_Release(void* op);
@@ -493,7 +493,7 @@ struct AsyncOp {
     uint64_t raw[3];
     uint64_t uiRequestId;
     AsyncOp() {}
-    AsyncOp(const AsyncOp& o) { bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(this, (void*)&o); }
+    AsyncOp(const AsyncOp& o) { bnet_AsyncOperationProxy_ctor(this, (void*)&o); }
     ~AsyncOp() { bnet_impl_Observer_Release(this); }
 };
 
@@ -526,13 +526,13 @@ struct CallbackBind : public BaseCallback {
     void* pObj;
     void (*pHandler)();
     CallbackBind(void* obj, void (*handler)()) : BaseCallback() {
-        vtbl = bnet_CallbackBind_vftable_2; pObj = obj; pHandler = handler;
+        vtbl = bnet_CallbackBind_vftable_bnet_std_BSModsManager; pObj = obj; pHandler = handler;
     }
 };
 
 struct BSFixedString {
     const char* pData;
-    BSFixedString() { BSFixedString_ctor_void(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 struct BSAsyncRequestBase {
@@ -585,7 +585,7 @@ uint64_t Manager::SubmitAsync(const char* apContentId, Func aCallback) {
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, string_2738);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_Subscribe);
         }
     }
     return uiReqId;
@@ -604,19 +604,19 @@ extern "C" {
 __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void* bnet_CallbackBind_vftable_2[];
+extern void* bnet_CallbackBind_vftable_bnet_std_BSModsManager[];
 extern void* bnet_BaseCallback_vftable[];
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable[];
-extern const char string_2739[];
+extern const char str_bnet_Ugc_Unsubscribe[];
 }
 
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSModsManager_OnUnsubscribe();
 extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 extern void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool aligned);
-extern void bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(void* dstOp, void* srcOp);
-extern void BSFixedString_ctor_void(void* str);
+extern void bnet_AsyncOperationProxy_ctor(void* dstOp, void* srcOp);
+extern void BSFixedString_ctor(void* str);
 extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t reqId, void* req);
 extern void BSPlatform_BSBNetLogger_SubmitRequestForLogging(uint64_t reqId, const char* name);
 extern void bnet_impl_Observer_Release(void* op);
@@ -630,7 +630,7 @@ struct AsyncOp {
     uint64_t raw[3];
     uint64_t uiRequestId;
     AsyncOp() {}
-    AsyncOp(const AsyncOp& o) { bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(this, (void*)&o); }
+    AsyncOp(const AsyncOp& o) { bnet_AsyncOperationProxy_ctor(this, (void*)&o); }
     ~AsyncOp() { bnet_impl_Observer_Release(this); }
 };
 
@@ -663,13 +663,13 @@ struct CallbackBind : public BaseCallback {
     void* pObj;
     void (*pHandler)();
     CallbackBind(void* obj, void (*handler)()) : BaseCallback() {
-        vtbl = bnet_CallbackBind_vftable_2; pObj = obj; pHandler = handler;
+        vtbl = bnet_CallbackBind_vftable_bnet_std_BSModsManager; pObj = obj; pHandler = handler;
     }
 };
 
 struct BSFixedString {
     const char* pData;
-    BSFixedString() { BSFixedString_ctor_void(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 struct BSAsyncRequestBase {
@@ -722,7 +722,7 @@ uint64_t Manager::SubmitAsync(const char* apContentId, Func aCallback) {
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, string_2739);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_Unsubscribe);
         }
     }
     return uiReqId;
@@ -741,19 +741,19 @@ extern "C" {
 __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void* bnet_CallbackBind_vftable_2[];
+extern void* bnet_CallbackBind_vftable_bnet_std_BSModsManager[];
 extern void* bnet_BaseCallback_vftable[];
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable[];
-extern const char string_2740[];
+extern const char str_bnet_Ugc_Follow[];
 }
 
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSModsManager_OnFollow();
 extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 extern void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool aligned);
-extern void bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(void* dstOp, void* srcOp);
-extern void BSFixedString_ctor_void(void* str);
+extern void bnet_AsyncOperationProxy_ctor(void* dstOp, void* srcOp);
+extern void BSFixedString_ctor(void* str);
 extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t reqId, void* req);
 extern void BSPlatform_BSBNetLogger_SubmitRequestForLogging(uint64_t reqId, const char* name);
 extern void bnet_impl_Observer_Release(void* op);
@@ -767,7 +767,7 @@ struct AsyncOp {
     uint64_t raw[3];
     uint64_t uiRequestId;
     AsyncOp() {}
-    AsyncOp(const AsyncOp& o) { bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(this, (void*)&o); }
+    AsyncOp(const AsyncOp& o) { bnet_AsyncOperationProxy_ctor(this, (void*)&o); }
     ~AsyncOp() { bnet_impl_Observer_Release(this); }
 };
 
@@ -800,13 +800,13 @@ struct CallbackBind : public BaseCallback {
     void* pObj;
     void (*pHandler)();
     CallbackBind(void* obj, void (*handler)()) : BaseCallback() {
-        vtbl = bnet_CallbackBind_vftable_2; pObj = obj; pHandler = handler;
+        vtbl = bnet_CallbackBind_vftable_bnet_std_BSModsManager; pObj = obj; pHandler = handler;
     }
 };
 
 struct BSFixedString {
     const char* pData;
-    BSFixedString() { BSFixedString_ctor_void(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 struct BSAsyncRequestBase {
@@ -859,7 +859,7 @@ uint64_t Manager::SubmitAsync(const char* apContentId, Func aCallback) {
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, string_2740);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_Follow);
         }
     }
     return uiReqId;
@@ -878,19 +878,19 @@ extern "C" {
 __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void* bnet_CallbackBind_vftable_2[];
+extern void* bnet_CallbackBind_vftable_bnet_std_BSModsManager[];
 extern void* bnet_BaseCallback_vftable[];
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable[];
-extern const char string_2741[];
+extern const char str_bnet_Ugc_Unfollow[];
 }
 
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSModsManager_OnUnfollow();
 extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 extern void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool aligned);
-extern void bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(void* dstOp, void* srcOp);
-extern void BSFixedString_ctor_void(void* str);
+extern void bnet_AsyncOperationProxy_ctor(void* dstOp, void* srcOp);
+extern void BSFixedString_ctor(void* str);
 extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t reqId, void* req);
 extern void BSPlatform_BSBNetLogger_SubmitRequestForLogging(uint64_t reqId, const char* name);
 extern void bnet_impl_Observer_Release(void* op);
@@ -904,7 +904,7 @@ struct AsyncOp {
     uint64_t raw[3];
     uint64_t uiRequestId;
     AsyncOp() {}
-    AsyncOp(const AsyncOp& o) { bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(this, (void*)&o); }
+    AsyncOp(const AsyncOp& o) { bnet_AsyncOperationProxy_ctor(this, (void*)&o); }
     ~AsyncOp() { bnet_impl_Observer_Release(this); }
 };
 
@@ -937,13 +937,13 @@ struct CallbackBind : public BaseCallback {
     void* pObj;
     void (*pHandler)();
     CallbackBind(void* obj, void (*handler)()) : BaseCallback() {
-        vtbl = bnet_CallbackBind_vftable_2; pObj = obj; pHandler = handler;
+        vtbl = bnet_CallbackBind_vftable_bnet_std_BSModsManager; pObj = obj; pHandler = handler;
     }
 };
 
 struct BSFixedString {
     const char* pData;
-    BSFixedString() { BSFixedString_ctor_void(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 struct BSAsyncRequestBase {
@@ -996,7 +996,7 @@ uint64_t Manager::SubmitAsync(const char* apContentId, Func aCallback) {
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, string_2741);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_Unfollow);
         }
     }
     return uiReqId;
@@ -1015,19 +1015,19 @@ extern "C" {
 __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void* bnet_CallbackBind_vftable_2[];
+extern void* bnet_CallbackBind_vftable_bnet_std_BSModsManager[];
 extern void* bnet_BaseCallback_vftable[];
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable[];
-extern const char string_2742[];
+extern const char str_bnet_Ugc_Rate[];
 }
 
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSModsManager_OnRateContent();
 extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 extern void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool aligned);
-extern void bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(void* dstOp, void* srcOp);
-extern void BSFixedString_ctor_void(void* str);
+extern void bnet_AsyncOperationProxy_ctor(void* dstOp, void* srcOp);
+extern void BSFixedString_ctor(void* str);
 extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t reqId, void* req);
 extern void BSPlatform_BSBNetLogger_SubmitRequestForLogging(uint64_t reqId, const char* name);
 extern void bnet_impl_Observer_Release(void* op);
@@ -1041,7 +1041,7 @@ struct AsyncOp {
     uint64_t raw[3];
     uint64_t uiRequestId;
     AsyncOp() {}
-    AsyncOp(const AsyncOp& o) { bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(this, (void*)&o); }
+    AsyncOp(const AsyncOp& o) { bnet_AsyncOperationProxy_ctor(this, (void*)&o); }
     ~AsyncOp() { bnet_impl_Observer_Release(this); }
 };
 
@@ -1074,13 +1074,13 @@ struct CallbackBind : public BaseCallback {
     void* pObj;
     void (*pHandler)();
     CallbackBind(void* obj, void (*handler)()) : BaseCallback() {
-        vtbl = bnet_CallbackBind_vftable_2; pObj = obj; pHandler = handler;
+        vtbl = bnet_CallbackBind_vftable_bnet_std_BSModsManager; pObj = obj; pHandler = handler;
     }
 };
 
 struct BSFixedString {
     const char* pData;
-    BSFixedString() { BSFixedString_ctor_void(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 struct BSAsyncRequestBase {
@@ -1133,7 +1133,7 @@ uint64_t Manager::SubmitAsync(const char* apContentId, int32_t aiVal, Func aCall
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, string_2742);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_Rate);
         }
     }
     return uiReqId;
@@ -1154,16 +1154,16 @@ extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* bnet_BaseCallback_vftable[];
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
-extern void* bnet_CallbackBind_vftable_2[];
+extern void* bnet_CallbackBind_vftable_bnet_std_BSModsManager[];
 extern void* BSPlatform_BSAsyncRequest_vftable[];
-extern const char string_2743[];
+extern const char str_bnet_Ugc_Flag[];
 }
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSModsManager_OnFlagContent();
 extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 extern void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool aligned);
-extern void bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(void* dstOp, void* srcOp);
-extern void BSFixedString_ctor_void(void* str);
+extern void bnet_AsyncOperationProxy_ctor(void* dstOp, void* srcOp);
+extern void BSFixedString_ctor(void* str);
 extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t reqId, void* req);
 extern void BSPlatform_BSBNetLogger_SubmitRequestForLogging(uint64_t reqId, const char* name);
 extern void bnet_impl_Observer_Release(void* op);
@@ -1181,13 +1181,13 @@ class BSUserContent;
 class BSEntitlement;
 struct BSExternalServerStatusInfo;
 
-typedef std::function<void(BNetResult, uint64_t)> Fn_142580360;
+typedef std::function<void(BNetResult, uint64_t)> LocalFn;
 
 struct AsyncOp {
     uint64_t raw[3];
     uint64_t uiRequestId;
     AsyncOp() {}
-    AsyncOp(const AsyncOp& o) { bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(this, (void*)&o); }
+    AsyncOp(const AsyncOp& o) { bnet_AsyncOperationProxy_ctor(this, (void*)&o); }
     ~AsyncOp() { bnet_impl_Observer_Release(this); }
 };
 
@@ -1220,7 +1220,7 @@ struct CallbackBind : public BaseCallback {
     void* pObj;
     void (*pHandler)();
     CallbackBind(void* obj, void (*handler)()) : BaseCallback() {
-        vtbl = bnet_CallbackBind_vftable_2;
+        vtbl = bnet_CallbackBind_vftable_bnet_std_BSModsManager;
         pObj = obj;
         pHandler = handler;
     }
@@ -1228,7 +1228,7 @@ struct CallbackBind : public BaseCallback {
 
 struct BSFixedString {
     const char* pData;
-    BSFixedString() { BSFixedString_ctor_void(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 struct BSAsyncRequestBase {
@@ -1246,14 +1246,14 @@ struct BSAsyncRequestBase {
 };
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
-    Fn_142580360 kCallback;
+    LocalFn kCallback;
     __forceinline void* operator new(size_t sz) {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
     }
     void operator delete(void* p);
-    Fn_142580360&& SetVtbl(Fn_142580360&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable; return std::move(arCb); }
-    BSAsyncRequest(const AsyncOp& arOp, Fn_142580360&& arCb)
+    LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable; return std::move(arCb); }
+    BSAsyncRequest(const AsyncOp& arOp, LocalFn&& arCb)
         : BSAsyncRequestBase(arOp), kCallback(SetVtbl(std::move(arCb))) {}
 };
 
@@ -1262,7 +1262,7 @@ struct Platform { uint8_t pad00[0x0a]; uint8_t bInitialized; };
 } // namespace BSPlatform
 
 typedef BSPlatform::CallbackBind CallbackBind_t;
-typedef BSPlatform::Fn_142580360 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern BSPlatform::AsyncOp bnet_Ugc_Flag(void* sess, const char* apId, const char* apReason, int32_t eFlag, const BSPlatform::BaseCallback& cb);
 
 namespace BSPlatform {
@@ -1284,7 +1284,7 @@ uint64_t BSModsManager::FlagContentAsync(const char* apId, int32_t eType, const 
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, string_2743);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_Flag);
         }
     }
     return uiReqId;
@@ -1304,15 +1304,15 @@ __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
-extern void* BSPlatform_BSAsyncRequest_vftable_4[];
-extern const char string_2747[];
+extern void* BSPlatform_BSAsyncRequest_vftable_BSTArray_BSUserContent[];
+extern const char str_bnet_Ugc_ListFeatured[];
 }
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSModsManager_OnGetFeaturedContentList();
 extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 extern void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool aligned);
-extern void bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(void* dstOp, void* srcOp);
-extern void BSFixedString_ctor_void(void* str);
+extern void bnet_AsyncOperationProxy_ctor(void* dstOp, void* srcOp);
+extern void BSFixedString_ctor(void* str);
 extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t reqId, void* req);
 extern void BSPlatform_BSBNetLogger_SubmitRequestForLogging(uint64_t reqId, const char* name);
 extern void bnet_impl_Observer_Release(void* op);
@@ -1329,13 +1329,13 @@ class BSUserContent;
 class BSEntitlement;
 struct BSExternalServerStatusInfo;
 
-typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSUserContent, BSTArrayHeapAllocator>&)> Fn_142581720;
+typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSUserContent, BSTArrayHeapAllocator>&)> LocalFn;
 
 struct AsyncOp {
     uint64_t raw[3];
     uint64_t uiRequestId;
     AsyncOp() {}
-    AsyncOp(const AsyncOp& o) { bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(this, (void*)&o); }
+    AsyncOp(const AsyncOp& o) { bnet_AsyncOperationProxy_ctor(this, (void*)&o); }
     ~AsyncOp() { bnet_impl_Observer_Release(this); }
 };
 
@@ -1385,7 +1385,7 @@ struct CallbackBind : public MidCallback {
 
 struct BSFixedString {
     const char* pData;
-    BSFixedString() { BSFixedString_ctor_void(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 struct BSAsyncRequestBase {
@@ -1403,14 +1403,14 @@ struct BSAsyncRequestBase {
 };
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
-    Fn_142581720 kCallback;
+    LocalFn kCallback;
     __forceinline void* operator new(size_t sz) {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
     }
     void operator delete(void* p);
-    Fn_142581720&& SetVtbl(Fn_142581720&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable_4; return std::move(arCb); }
-    BSAsyncRequest(const AsyncOp& arOp, Fn_142581720&& arCb)
+    LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable_BSTArray_BSUserContent; return std::move(arCb); }
+    BSAsyncRequest(const AsyncOp& arOp, LocalFn&& arCb)
         : BSAsyncRequestBase(arOp), kCallback(SetVtbl(std::move(arCb))) {}
 };
 
@@ -1419,8 +1419,8 @@ struct Platform { uint8_t pad00[0x0a]; uint8_t bInitialized; };
 } // namespace BSPlatform
 
 typedef BSPlatform::CallbackBind CallbackBind_t;
-typedef BSPlatform::Fn_142581720 Fn_t;
-extern BSPlatform::AsyncOp bnet_Ugc_ListFeatured_2(const BSPlatform::BaseCallback& cb);
+typedef BSPlatform::LocalFn Fn_t;
+extern BSPlatform::AsyncOp bnet_Ugc_ListFeatured(const BSPlatform::BaseCallback& cb);
 
 namespace BSPlatform {
 
@@ -1436,12 +1436,12 @@ struct BSModsManager {
 uint64_t BSModsManager::GetFeaturedContentListAsync(Fn_t aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
     if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true)) {
-        AsyncOp op = bnet_Ugc_ListFeatured_2(CallbackBind_t(this, (void(*)())BSPlatform_BSModsManager_OnGetFeaturedContentList));
+        AsyncOp op = bnet_Ugc_ListFeatured(CallbackBind_t(this, (void(*)())BSPlatform_BSModsManager_OnGetFeaturedContentList));
         uiReqId = op.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, string_2747);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_ListFeatured);
         }
     }
     return uiReqId;
@@ -1461,16 +1461,16 @@ __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
-extern void* BSPlatform_BSAsyncRequest_vftable_5[];
-extern const char string_2748[];
+extern void* BSPlatform_BSAsyncRequest_vftable_BSStringT[];
+extern const char str_bnet_Ugc_ListCategories[];
 }
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSModsManager_OnUnsubscribe();
 extern void BSPlatform_BSModsManager_OnGetCategories();
 extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 extern void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool aligned);
-extern void bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(void* dstOp, void* srcOp);
-extern void BSFixedString_ctor_void(void* str);
+extern void bnet_AsyncOperationProxy_ctor(void* dstOp, void* srcOp);
+extern void BSFixedString_ctor(void* str);
 extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t reqId, void* req);
 extern void BSPlatform_BSBNetLogger_SubmitRequestForLogging(uint64_t reqId, const char* name);
 extern void bnet_impl_Observer_Release(void* op);
@@ -1487,13 +1487,13 @@ class BSUserContent;
 class BSEntitlement;
 struct BSExternalServerStatusInfo;
 
-typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>&)> Fn_142582250;
+typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>&)> LocalFn;
 
 struct AsyncOp {
     uint64_t raw[3];
     uint64_t uiRequestId;
     AsyncOp() {}
-    AsyncOp(const AsyncOp& o) { bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(this, (void*)&o); }
+    AsyncOp(const AsyncOp& o) { bnet_AsyncOperationProxy_ctor(this, (void*)&o); }
     ~AsyncOp() { bnet_impl_Observer_Release(this); }
 };
 
@@ -1541,16 +1541,16 @@ struct CallbackBind : public MidCallback {
     }
 };
 
-struct BSFixedString_142582250 {
+struct LocalBSFixedString {
     const char* pData;
-    BSFixedString_142582250() { BSFixedString_ctor_void(this); }
+    LocalBSFixedString() { BSFixedString_ctor(this); }
 };
 
 struct BSAsyncRequestBase {
     void* vtbl;
     AsyncOp kOp;
     int64_t iTimestamp;
-    BSFixedString_142582250 kName;
+    LocalBSFixedString kName;
     uint32_t uiFlags;
     uint32_t pad3c;
     BSAsyncRequestBase(const AsyncOp& arOp)
@@ -1561,14 +1561,14 @@ struct BSAsyncRequestBase {
 };
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
-    Fn_142582250 kCallback;
+    LocalFn kCallback;
     __forceinline void* operator new(size_t sz) {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
     }
     void operator delete(void* p);
-    Fn_142582250&& SetVtbl(Fn_142582250&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable_5; return std::move(arCb); }
-    BSAsyncRequest(const AsyncOp& arOp, Fn_142582250&& arCb)
+    LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable_BSStringT; return std::move(arCb); }
+    BSAsyncRequest(const AsyncOp& arOp, LocalFn&& arCb)
         : BSAsyncRequestBase(arOp), kCallback(SetVtbl(std::move(arCb))) {}
 };
 
@@ -1577,7 +1577,7 @@ struct Platform { uint8_t pad00[0x0a]; uint8_t bInitialized; };
 } // namespace BSPlatform
 
 typedef BSPlatform::CallbackBind CallbackBind_t;
-typedef BSPlatform::Fn_142582250 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern BSPlatform::AsyncOp bnet_Ugc_ListCategories(const BSPlatform::BaseCallback& cb);
 
 namespace BSPlatform {
@@ -1599,7 +1599,7 @@ uint64_t BSModsManager::GetCategoriesListAsync(Fn_t aCallback) {
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, string_2748);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_ListCategories);
         }
     }
     return uiReqId;
@@ -1646,7 +1646,7 @@ struct Record
     StringList strings;   // 0x20
 };
 
-void BSTArray_CopyTo_BSUserContent(const StringList* source, StringList* destination);
+void BSTArray_CopyTo_BSStringT(const StringList* source, StringList* destination);
 
 int BSPlatform_BSModsManager_GetCategoriesListCached(Record* self, StringList* list)
 {
@@ -1668,7 +1668,7 @@ int BSPlatform_BSModsManager_GetCategoriesListCached(Record* self, StringList* l
         list->elements.size = 0;
     }
     if (self->info && self->info[0xa])
-        BSTArray_CopyTo_BSUserContent(&self->strings, list);
+        BSTArray_CopyTo_BSStringT(&self->strings, list);
     else
         result = 6;
     return result;
@@ -1685,16 +1685,16 @@ __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
-extern void* BSPlatform_BSAsyncRequest_vftable_5[];
-extern const char string_2749[];
+extern void* BSPlatform_BSAsyncRequest_vftable_BSStringT[];
+extern const char str_bnet_Ugc_ListBlacklistedContent[];
 }
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSModsManager_OnUnsubscribe();
 extern void BSPlatform_BSModsManager_OnGetBlacklist();
 extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 extern void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool aligned);
-extern void bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(void* dstOp, void* srcOp);
-extern void BSFixedString_ctor_void(void* str);
+extern void bnet_AsyncOperationProxy_ctor(void* dstOp, void* srcOp);
+extern void BSFixedString_ctor(void* str);
 extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t reqId, void* req);
 extern void BSPlatform_BSBNetLogger_SubmitRequestForLogging(uint64_t reqId, const char* name);
 extern void bnet_impl_Observer_Release(void* op);
@@ -1711,13 +1711,13 @@ class BSUserContent;
 class BSEntitlement;
 struct BSExternalServerStatusInfo;
 
-typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>&)> Fn_1425826c0;
+typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>&)> LocalFn;
 
 struct AsyncOp {
     uint64_t raw[3];
     uint64_t uiRequestId;
     AsyncOp() {}
-    AsyncOp(const AsyncOp& o) { bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(this, (void*)&o); }
+    AsyncOp(const AsyncOp& o) { bnet_AsyncOperationProxy_ctor(this, (void*)&o); }
     ~AsyncOp() { bnet_impl_Observer_Release(this); }
 };
 
@@ -1765,16 +1765,16 @@ struct CallbackBind : public MidCallback {
     }
 };
 
-struct BSFixedString_1425826c0 {
+struct LocalBSFixedString {
     const char* pData;
-    BSFixedString_1425826c0() { BSFixedString_ctor_void(this); }
+    LocalBSFixedString() { BSFixedString_ctor(this); }
 };
 
 struct BSAsyncRequestBase {
     void* vtbl;
     AsyncOp kOp;
     int64_t iTimestamp;
-    BSFixedString_1425826c0 kName;
+    LocalBSFixedString kName;
     uint32_t uiFlags;
     uint32_t pad3c;
     BSAsyncRequestBase(const AsyncOp& arOp)
@@ -1785,14 +1785,14 @@ struct BSAsyncRequestBase {
 };
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
-    Fn_1425826c0 kCallback;
+    LocalFn kCallback;
     __forceinline void* operator new(size_t sz) {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
     }
     void operator delete(void* p);
-    Fn_1425826c0&& SetVtbl(Fn_1425826c0&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable_5; return std::move(arCb); }
-    BSAsyncRequest(const AsyncOp& arOp, Fn_1425826c0&& arCb)
+    LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable_BSStringT; return std::move(arCb); }
+    BSAsyncRequest(const AsyncOp& arOp, LocalFn&& arCb)
         : BSAsyncRequestBase(arOp), kCallback(SetVtbl(std::move(arCb))) {}
 };
 
@@ -1801,7 +1801,7 @@ struct Platform { uint8_t pad00[0x0a]; uint8_t bInitialized; };
 } // namespace BSPlatform
 
 typedef BSPlatform::CallbackBind CallbackBind_t;
-typedef BSPlatform::Fn_1425826c0 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern BSPlatform::AsyncOp bnet_Ugc_ListBlacklistedContent(const BSPlatform::BaseCallback& cb);
 
 namespace BSPlatform {
@@ -1823,7 +1823,7 @@ uint64_t BSModsManager::GetBlacklistAsync(Fn_t aCallback) {
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(op, std::move(aCallback));
             BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, string_2749);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_ListBlacklistedContent);
         }
     }
     return uiReqId;
@@ -1933,7 +1933,7 @@ public:
 };
 }
 
-extern const char string_2[];
+extern const char str_empty[];
 
 namespace BSPlatform {
 enum BNetResult { BNETRESULT_OK = 0 };
@@ -2000,7 +2000,7 @@ void BSModsManager::OnCreateUGC(uint64_t aOperationId, bnet::UniquePtr<bnet::Ugc
         if (aspResult.get() && result == BNETRESULT_OK) {
           pTypedRequest->callback(result, aOperationId, aspResult.get()->id.c_str());
         } else {
-          pTypedRequest->callback(result, aOperationId, string_2);
+          pTypedRequest->callback(result, aOperationId, str_empty);
         }
       }
     }
@@ -2346,7 +2346,7 @@ extern "C" const unsigned char BSPlatform_BSAsyncRequestBase_RTTI_Type_Descripto
 extern "C" const unsigned char BSPlatform_BSAsyncRequest[];   // target type descriptor
 extern "C" void* RTDynamicCast(void* source, long vfdelta, const void* srctype,
                                const void* targettype, int flags);
-extern "C" void BSPlatform_BSBNetLogger_SubmitResponseForLogging_u_int64_bnet_BNetError_bnet_HttpResponseInfo(unsigned long long id, void* response, void* extra);
+extern "C" void BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(unsigned long long id, void* response, void* extra);
 extern "C" BSAsyncRequestBase* BSPlatform_BSBethesdaPlatform_GetRequest(void* manager, unsigned long long id);
 extern "C" BSPlatform::BNetResult BSPlatform_GetBNetResult(void* response);
 extern "C" void BSPlatform_BSBethesdaPlatform_DeleteRequest(void* manager, unsigned long long id);
@@ -2359,7 +2359,7 @@ struct RequestOwner
 void BSPlatform_BSModsManager_OnDeleteUGC(RequestOwner* a_self, unsigned long long a_id, void* a_unused,
                    void* a_response, void* a_extra)
 {
-    BSPlatform_BSBNetLogger_SubmitResponseForLogging_u_int64_bnet_BNetError_bnet_HttpResponseInfo(a_id, a_response, a_extra);
+    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
     BSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->manager, a_id);
     if (base) {
         ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
@@ -2572,7 +2572,7 @@ void BSPlatform::BSModsManager::OnUploadBinaryData(unsigned __int64 aOperationId
 
 // @f4 0x142582fb0
 namespace ns_BSPlatform_BSModsManager_OnDownloadBinaryData {
-extern const char string_2[];
+extern const char str_empty[];
 extern const uint64_t bnet_FileChunk_UNKNOWN_SIZE;
 
 namespace bnet {
@@ -2654,7 +2654,7 @@ public:
     unsigned short sLen, sMaxLen;
   } sFileName;
   const char *GetFileName() const {
-    return sFileName.pString ? sFileName.pString : string_2;
+    return sFileName.pString ? sFileName.pString : str_empty;
   }
 };
 class BSBethesdaPlatform {
@@ -2831,20 +2831,20 @@ namespace BSPlatform
 }
 
 // The request object the game's network layer holds until its callback runs.
-struct BSAsyncRequestBase_142583310
+struct LocalBSAsyncRequestBase
 {
-    virtual ~BSAsyncRequestBase_142583310();
+    virtual ~LocalBSAsyncRequestBase();
     unsigned long long unk08, unk10, unk18, unk20, unk28, unk30, unk38;
 };
 
 template <class Callback>
-struct BSAsyncRequest_142583310 : BSAsyncRequestBase_142583310
+struct LocalBSAsyncRequest : LocalBSAsyncRequestBase
 {
-    virtual ~BSAsyncRequest_142583310();
+    virtual ~LocalBSAsyncRequest();
     Callback callback;
 };
 
-typedef BSAsyncRequest_142583310<std::function<void(BSPlatform::BNetResult, unsigned long long)> > ResultRequest;
+typedef LocalBSAsyncRequest<std::function<void(BSPlatform::BNetResult, unsigned long long)> > ResultRequest;
 
 // The game's own type descriptors for BSAsyncRequestBase and for
 // BSAsyncRequest<std::function<void(BNetResult, unsigned long long)>>.
@@ -2853,8 +2853,8 @@ extern "C" const unsigned char BSPlatform_BSAsyncRequest[];
 // __RTDynamicCast(void* source, long vfdelta, TypeDescriptor* from, TypeDescriptor* to, int flags)
 extern "C" void* RTDynamicCast(void* source, long vfdelta, const void* srctype,
                                const void* targettype, int flags);
-extern "C" void BSPlatform_BSBNetLogger_SubmitResponseForLogging_u_int64_bnet_BNetError_bnet_HttpResponseInfo(unsigned long long id, void* response, void* message);
-extern "C" BSAsyncRequestBase_142583310* BSPlatform_BSBethesdaPlatform_GetRequest(void* manager, unsigned long long id);
+extern "C" void BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(unsigned long long id, void* response, void* message);
+extern "C" LocalBSAsyncRequestBase* BSPlatform_BSBethesdaPlatform_GetRequest(void* manager, unsigned long long id);
 extern "C" int BSPlatform_GetBNetResult(void* response);
 extern "C" void BSPlatform_BSBethesdaPlatform_DeleteRequest(void* manager, unsigned long long id);
 
@@ -2874,8 +2874,8 @@ struct NetworkMessage
 void BSPlatform_BSModsManager_OnSubscribe(RequestOwner* a_self, unsigned long long a_id, void* a_unused,
                  void* a_response, NetworkMessage* a_message)
 {
-    BSPlatform_BSBNetLogger_SubmitResponseForLogging_u_int64_bnet_BNetError_bnet_HttpResponseInfo(a_id, a_response, a_message);
-    BSAsyncRequestBase_142583310* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->manager, a_id);
+    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_message);
+    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->manager, a_id);
     if (base) {
         int result = 0;
         ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
@@ -2902,20 +2902,20 @@ namespace BSPlatform
 }
 
 // The request object the game's network layer holds until its callback runs.
-struct BSAsyncRequestBase_142583400
+struct LocalBSAsyncRequestBase
 {
-    virtual ~BSAsyncRequestBase_142583400();
+    virtual ~LocalBSAsyncRequestBase();
     unsigned long long unk08, unk10, unk18, unk20, unk28, unk30, unk38;
 };
 
 template <class Callback>
-struct BSAsyncRequest_142583400 : BSAsyncRequestBase_142583400
+struct LocalBSAsyncRequest : LocalBSAsyncRequestBase
 {
-    virtual ~BSAsyncRequest_142583400();
+    virtual ~LocalBSAsyncRequest();
     Callback callback;
 };
 
-typedef BSAsyncRequest_142583400<std::function<void(BSPlatform::BNetResult, unsigned long long)> > ResultRequest;
+typedef LocalBSAsyncRequest<std::function<void(BSPlatform::BNetResult, unsigned long long)> > ResultRequest;
 
 // The game's own type descriptors for BSAsyncRequestBase and for
 // BSAsyncRequest<std::function<void(BNetResult, unsigned long long)>>.
@@ -2924,8 +2924,8 @@ extern "C" const unsigned char BSPlatform_BSAsyncRequest[];
 // __RTDynamicCast(void* source, long vfdelta, TypeDescriptor* from, TypeDescriptor* to, int flags)
 extern "C" void* RTDynamicCast(void* source, long vfdelta, const void* srctype,
                                const void* targettype, int flags);
-extern "C" void BSPlatform_BSBNetLogger_SubmitResponseForLogging_u_int64_bnet_BNetError_bnet_HttpResponseInfo(unsigned long long id, void* response, void* message);
-extern "C" BSAsyncRequestBase_142583400* BSPlatform_BSBethesdaPlatform_GetRequest(void* manager, unsigned long long id);
+extern "C" void BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(unsigned long long id, void* response, void* message);
+extern "C" LocalBSAsyncRequestBase* BSPlatform_BSBethesdaPlatform_GetRequest(void* manager, unsigned long long id);
 extern "C" int BSPlatform_GetBNetResult(void* response);
 extern "C" void BSPlatform_BSBethesdaPlatform_DeleteRequest(void* manager, unsigned long long id);
 
@@ -2945,8 +2945,8 @@ struct NetworkMessage
 void BSPlatform_BSModsManager_OnUnsubscribe(RequestOwner* a_self, unsigned long long a_id, void* a_unused,
                  void* a_response, NetworkMessage* a_message)
 {
-    BSPlatform_BSBNetLogger_SubmitResponseForLogging_u_int64_bnet_BNetError_bnet_HttpResponseInfo(a_id, a_response, a_message);
-    BSAsyncRequestBase_142583400* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->manager, a_id);
+    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_message);
+    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->manager, a_id);
     if (base) {
         int result = 0;
         ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
@@ -2973,20 +2973,20 @@ namespace BSPlatform
 }
 
 // The request object the game's network layer holds until its callback runs.
-struct BSAsyncRequestBase_1425834f0
+struct LocalBSAsyncRequestBase
 {
-    virtual ~BSAsyncRequestBase_1425834f0();
+    virtual ~LocalBSAsyncRequestBase();
     unsigned long long unk08, unk10, unk18, unk20, unk28, unk30, unk38;
 };
 
 template <class Callback>
-struct BSAsyncRequest_1425834f0 : BSAsyncRequestBase_1425834f0
+struct LocalBSAsyncRequest : LocalBSAsyncRequestBase
 {
-    virtual ~BSAsyncRequest_1425834f0();
+    virtual ~LocalBSAsyncRequest();
     Callback callback;
 };
 
-typedef BSAsyncRequest_1425834f0<std::function<void(BSPlatform::BNetResult, unsigned long long)> > ResultRequest;
+typedef LocalBSAsyncRequest<std::function<void(BSPlatform::BNetResult, unsigned long long)> > ResultRequest;
 
 // The game's own type descriptors for BSAsyncRequestBase and for
 // BSAsyncRequest<std::function<void(BNetResult, unsigned long long)>>.
@@ -2995,8 +2995,8 @@ extern "C" const unsigned char BSPlatform_BSAsyncRequest[];
 // __RTDynamicCast(void* source, long vfdelta, TypeDescriptor* from, TypeDescriptor* to, int flags)
 extern "C" void* RTDynamicCast(void* source, long vfdelta, const void* srctype,
                                const void* targettype, int flags);
-extern "C" void BSPlatform_BSBNetLogger_SubmitResponseForLogging_u_int64_bnet_BNetError_bnet_HttpResponseInfo(unsigned long long id, void* response, void* message);
-extern "C" BSAsyncRequestBase_1425834f0* BSPlatform_BSBethesdaPlatform_GetRequest(void* manager, unsigned long long id);
+extern "C" void BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(unsigned long long id, void* response, void* message);
+extern "C" LocalBSAsyncRequestBase* BSPlatform_BSBethesdaPlatform_GetRequest(void* manager, unsigned long long id);
 extern "C" int BSPlatform_GetBNetResult(void* response);
 extern "C" void BSPlatform_BSBethesdaPlatform_DeleteRequest(void* manager, unsigned long long id);
 
@@ -3016,8 +3016,8 @@ struct NetworkMessage
 void BSPlatform_BSModsManager_OnFollow(RequestOwner* a_self, unsigned long long a_id, void* a_unused,
                  void* a_response, NetworkMessage* a_message)
 {
-    BSPlatform_BSBNetLogger_SubmitResponseForLogging_u_int64_bnet_BNetError_bnet_HttpResponseInfo(a_id, a_response, a_message);
-    BSAsyncRequestBase_1425834f0* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->manager, a_id);
+    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_message);
+    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->manager, a_id);
     if (base) {
         int result = 0;
         ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
@@ -3075,7 +3075,7 @@ struct RequestStatus
     int32_t serviceCode;
 };
 
-void BSPlatform_BSBNetLogger_SubmitResponseForLogging_u_int64_bnet_BNetError_bnet_HttpResponseInfo(RequestId request, const ResultPayload* payload, const RequestStatus* status);
+void BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(RequestId request, const ResultPayload* payload, const RequestStatus* status);
 BSPlatform::BSAsyncRequestBase* BSPlatform_BSBethesdaPlatform_GetRequest(RequestRegistry* registry, RequestId request);
 BSPlatform::BNetResult BSPlatform_GetBNetResult(const ResultPayload* payload);
 void BSPlatform_BSBethesdaPlatform_DeleteRequest(RequestRegistry* registry, RequestId request);
@@ -3083,7 +3083,7 @@ void BSPlatform_BSBethesdaPlatform_DeleteRequest(RequestRegistry* registry, Requ
 void BSPlatform_BSModsManager_OnUnfollow(RequestManager* manager, RequestId request, const RequestEvent*,
     const ResultPayload* payload, const RequestStatus* status)
 {
-    BSPlatform_BSBNetLogger_SubmitResponseForLogging_u_int64_bnet_BNetError_bnet_HttpResponseInfo(request, payload, status);
+    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(request, payload, status);
     BSPlatform::BSAsyncRequestBase* pendingRequest = BSPlatform_BSBethesdaPlatform_GetRequest(manager->registry, request);
     if (pendingRequest)
     {
@@ -3113,20 +3113,20 @@ namespace BSPlatform
 }
 
 // A request object the game's network layer holds until its callback runs.
-struct BSAsyncRequestBase_1425836d0
+struct LocalBSAsyncRequestBase
 {
-    virtual ~BSAsyncRequestBase_1425836d0();
+    virtual ~LocalBSAsyncRequestBase();
     unsigned long long requestID, unk10, unk18, unk20, unk28, unk30, unk38;
 };
 
 template <class Callback>
-struct BSAsyncRequest_1425836d0 : BSAsyncRequestBase_1425836d0
+struct LocalBSAsyncRequest : LocalBSAsyncRequestBase
 {
-    virtual ~BSAsyncRequest_1425836d0();
+    virtual ~LocalBSAsyncRequest();
     Callback callback;
 };
 
-typedef BSAsyncRequest_1425836d0<std::function<void(BSPlatform::BNetResult, unsigned long long)> > ResultRequest;
+typedef LocalBSAsyncRequest<std::function<void(BSPlatform::BNetResult, unsigned long long)> > ResultRequest;
 
 // The game's own type descriptors for BSAsyncRequestBase and for
 // BSAsyncRequest<std::function<void(BNetResult, unsigned long long)>>.
@@ -3135,8 +3135,8 @@ extern "C" const unsigned char BSPlatform_BSAsyncRequest[];
 // __RTDynamicCast(void* source, long vfdelta, TypeDescriptor* from, TypeDescriptor* to, int flags)
 extern "C" void* RTDynamicCast(void* source, long vfdelta, const void* srctype,
                                const void* targettype, int flags);
-extern "C" void BSPlatform_BSBNetLogger_SubmitResponseForLogging_u_int64_bnet_BNetError_bnet_HttpResponseInfo(unsigned long long id, void* response, void* extra);
-extern "C" BSAsyncRequestBase_1425836d0* BSPlatform_BSBethesdaPlatform_GetRequest(void* manager, unsigned long long id);
+extern "C" void BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(unsigned long long id, void* response, void* extra);
+extern "C" LocalBSAsyncRequestBase* BSPlatform_BSBethesdaPlatform_GetRequest(void* manager, unsigned long long id);
 extern "C" BSPlatform::BNetResult BSPlatform_GetBNetResult(void* response);
 extern "C" void BSPlatform_BSBethesdaPlatform_DeleteRequest(void* manager, unsigned long long id);
 
@@ -3150,8 +3150,8 @@ struct RequestOwner
 void BSPlatform_BSModsManager_OnRateContent(RequestOwner* a_self, unsigned long long a_id, void* a_unused,
                  void* a_response, void* a_extra)
 {
-    BSPlatform_BSBNetLogger_SubmitResponseForLogging_u_int64_bnet_BNetError_bnet_HttpResponseInfo(a_id, a_response, a_extra);
-    BSAsyncRequestBase_1425836d0* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->manager, a_id);
+    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
+    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->manager, a_id);
     if (base) {
         ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
@@ -3174,20 +3174,20 @@ namespace BSPlatform
 }
 
 // A request object the game's network layer holds until its callback runs.
-struct BSAsyncRequestBase_1425837a0
+struct LocalBSAsyncRequestBase
 {
-    virtual ~BSAsyncRequestBase_1425837a0();
+    virtual ~LocalBSAsyncRequestBase();
     unsigned long long requestID, unk10, unk18, unk20, unk28, unk30, unk38;
 };
 
 template <class Callback>
-struct BSAsyncRequest_1425837a0 : BSAsyncRequestBase_1425837a0
+struct LocalBSAsyncRequest : LocalBSAsyncRequestBase
 {
-    virtual ~BSAsyncRequest_1425837a0();
+    virtual ~LocalBSAsyncRequest();
     Callback callback;
 };
 
-typedef BSAsyncRequest_1425837a0<std::function<void(BSPlatform::BNetResult, unsigned long long)> > ResultRequest;
+typedef LocalBSAsyncRequest<std::function<void(BSPlatform::BNetResult, unsigned long long)> > ResultRequest;
 
 // The game's own type descriptors for BSAsyncRequestBase and for
 // BSAsyncRequest<std::function<void(BNetResult, unsigned long long)>>.
@@ -3196,8 +3196,8 @@ extern "C" const unsigned char BSPlatform_BSAsyncRequest[];
 // __RTDynamicCast(void* source, long vfdelta, TypeDescriptor* from, TypeDescriptor* to, int flags)
 extern "C" void* RTDynamicCast(void* source, long vfdelta, const void* srctype,
                                const void* targettype, int flags);
-extern "C" void BSPlatform_BSBNetLogger_SubmitResponseForLogging_u_int64_bnet_BNetError_bnet_HttpResponseInfo(unsigned long long id, void* response, void* extra);
-extern "C" BSAsyncRequestBase_1425837a0* BSPlatform_BSBethesdaPlatform_GetRequest(void* manager, unsigned long long id);
+extern "C" void BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(unsigned long long id, void* response, void* extra);
+extern "C" LocalBSAsyncRequestBase* BSPlatform_BSBethesdaPlatform_GetRequest(void* manager, unsigned long long id);
 extern "C" BSPlatform::BNetResult BSPlatform_GetBNetResult(void* response);
 extern "C" void BSPlatform_BSBethesdaPlatform_DeleteRequest(void* manager, unsigned long long id);
 
@@ -3211,8 +3211,8 @@ struct RequestOwner
 void BSPlatform_BSModsManager_OnFlagContent(RequestOwner* a_self, unsigned long long a_id, void* a_unused,
                  void* a_response, void* a_extra)
 {
-    BSPlatform_BSBNetLogger_SubmitResponseForLogging_u_int64_bnet_BNetError_bnet_HttpResponseInfo(a_id, a_response, a_extra);
-    BSAsyncRequestBase_1425837a0* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->manager, a_id);
+    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
+    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->manager, a_id);
     if (base) {
         ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
@@ -3434,7 +3434,7 @@ void BSModsManager::OnGetAuthoredContentList(unsigned __int64 aOperationId,
 #pragma pop_macro("_VARIADIC_MAX")
 
 // @f4 0x142593050
-namespace ns_bnet_Callback_scalar_deleting_dtor_BSModsManager_2 {
+namespace ns_bnet_Callback_scalar_deleting_dtor_UgcContent_25 {
 extern "C" {
     extern int MemoryManager_Instance_uiinitFence;
     extern void* MemoryManager_Instance_cbuffer;
@@ -3470,10 +3470,10 @@ void* scalar_dtor(Callback* p, unsigned int flags) {
     }
     return p;
 }
-}   // namespace ns_bnet_Callback_scalar_deleting_dtor_BSModsManager_2
+}   // namespace ns_bnet_Callback_scalar_deleting_dtor_UgcContent_25
 
 // @f4 0x1425930e0
-namespace ns_bnet_Callback_scalar_deleting_dtor_BSModsManager_3 {
+namespace ns_bnet_Callback_scalar_deleting_dtor_FileChunk {
 extern "C" {
     extern int MemoryManager_Instance_uiinitFence;
     extern void* MemoryManager_Instance_cbuffer;
@@ -3509,10 +3509,10 @@ void* scalar_dtor(Callback* p, unsigned int flags) {
     }
     return p;
 }
-}   // namespace ns_bnet_Callback_scalar_deleting_dtor_BSModsManager_3
+}   // namespace ns_bnet_Callback_scalar_deleting_dtor_FileChunk
 
 // @f4 0x142593170
-namespace ns_bnet_Callback_scalar_deleting_dtor_BSModsManager_4 {
+namespace ns_bnet_Callback_scalar_deleting_dtor_UgcChunkUploadResult {
 extern "C" {
     extern int MemoryManager_Instance_uiinitFence;
     extern void* MemoryManager_Instance_cbuffer;
@@ -3548,10 +3548,10 @@ void* scalar_dtor(Callback* p, unsigned int flags) {
     }
     return p;
 }
-}   // namespace ns_bnet_Callback_scalar_deleting_dtor_BSModsManager_4
+}   // namespace ns_bnet_Callback_scalar_deleting_dtor_UgcChunkUploadResult
 
 // @f4 0x142593200
-namespace ns_bnet_Callback_scalar_deleting_dtor_BSModsManager_5 {
+namespace ns_bnet_Callback_scalar_deleting_dtor_UniquePtr_UgcContent {
 extern "C" {
     extern int MemoryManager_Instance_uiinitFence;
     extern void* MemoryManager_Instance_cbuffer;
@@ -3587,10 +3587,10 @@ void* scalar_dtor(Callback* p, unsigned int flags) {
     }
     return p;
 }
-}   // namespace ns_bnet_Callback_scalar_deleting_dtor_BSModsManager_5
+}   // namespace ns_bnet_Callback_scalar_deleting_dtor_UniquePtr_UgcContent
 
 // @f4 0x142593290
-namespace ns_bnet_Callback_scalar_deleting_dtor_BSModsManager_6 {
+namespace ns_bnet_Callback_scalar_deleting_dtor_UgcCreationResult {
 extern "C" {
     extern int MemoryManager_Instance_uiinitFence;
     extern void* MemoryManager_Instance_cbuffer;
@@ -3626,10 +3626,10 @@ void* scalar_dtor(Callback* p, unsigned int flags) {
     }
     return p;
 }
-}   // namespace ns_bnet_Callback_scalar_deleting_dtor_BSModsManager_6
+}   // namespace ns_bnet_Callback_scalar_deleting_dtor_UgcCreationResult
 
 // @f4 0x142593320
-namespace ns_bnet_Callback_scalar_deleting_dtor_BSModsManager_7 {
+namespace ns_bnet_Callback_scalar_deleting_dtor_UgcListCategoriesResult {
 extern "C" {
     extern int MemoryManager_Instance_uiinitFence;
     extern void* MemoryManager_Instance_cbuffer;
@@ -3665,10 +3665,10 @@ void* scalar_dtor(Callback* p, unsigned int flags) {
     }
     return p;
 }
-}   // namespace ns_bnet_Callback_scalar_deleting_dtor_BSModsManager_7
+}   // namespace ns_bnet_Callback_scalar_deleting_dtor_UgcListCategoriesResult
 
 // @f4 0x1425933b0
-namespace ns_bnet_Callback_scalar_deleting_dtor_BSModsManager_8 {
+namespace ns_bnet_Callback_scalar_deleting_dtor_UgcPagedContentListResult {
 extern "C" {
     extern int MemoryManager_Instance_uiinitFence;
     extern void* MemoryManager_Instance_cbuffer;
@@ -3704,10 +3704,10 @@ void* scalar_dtor(Callback* p, unsigned int flags) {
     }
     return p;
 }
-}   // namespace ns_bnet_Callback_scalar_deleting_dtor_BSModsManager_8
+}   // namespace ns_bnet_Callback_scalar_deleting_dtor_UgcPagedContentListResult
 
 // @f4 0x142593440
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_BSModsManager {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_bnet_std_BSModsManager {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3723,17 +3723,17 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* bnet_CallbackBind_scalar_deleting_dtor_BSModsManager(void** self, uint32_t flags) {
+void* bnet_CallbackBind_scalar_deleting_dtor_bnet_std_BSModsManager(void** self, uint32_t flags) {
     *self = bnet_BaseCallback_vftable;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_BSModsManager
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_bnet_std_BSModsManager
 
 // @f4 0x142593490
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_BSModsManager_2 {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_10_16 {
 extern "C" {
     extern int MemoryManager_Instance_uiinitFence;
     extern void* MemoryManager_Instance_cbuffer;
@@ -3769,10 +3769,10 @@ void* scalar_dtor(Callback* p, unsigned int flags) {
     }
     return p;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_BSModsManager_2
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_10_16
 
 // @f4 0x142593520
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_BSModsManager_3 {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_UniquePtr_FixedVector_UgcContent_25_1_HttpResponseInfo_BSPlatform_BSModsManager {
 extern "C" {
     extern int MemoryManager_Instance_uiinitFence;
     extern void* MemoryManager_Instance_cbuffer;
@@ -3808,10 +3808,10 @@ void* scalar_dtor(Callback* p, unsigned int flags) {
     }
     return p;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_BSModsManager_3
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_UniquePtr_FixedVector_UgcContent_25_1_HttpResponseInfo_BSPlatform_BSModsManager
 
 // @f4 0x1425935b0
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_BSModsManager_4 {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_FileChunk_BSModsManager {
 extern "C" {
     extern int MemoryManager_Instance_uiinitFence;
     extern void* MemoryManager_Instance_cbuffer;
@@ -3847,10 +3847,10 @@ void* scalar_dtor(Callback* p, unsigned int flags) {
     }
     return p;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_BSModsManager_4
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_FileChunk_BSModsManager
 
 // @f4 0x142593640
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_BSModsManager_5 {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_UgcChunkUploadResult {
 extern "C" {
     extern int MemoryManager_Instance_uiinitFence;
     extern void* MemoryManager_Instance_cbuffer;
@@ -3886,10 +3886,10 @@ void* scalar_dtor(Callback* p, unsigned int flags) {
     }
     return p;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_BSModsManager_5
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_UgcChunkUploadResult
 
 // @f4 0x1425936d0
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_BSModsManager_6 {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_UgcContent_BSModsManager {
 extern "C" {
     extern int MemoryManager_Instance_uiinitFence;
     extern void* MemoryManager_Instance_cbuffer;
@@ -3925,10 +3925,10 @@ void* scalar_dtor(Callback* p, unsigned int flags) {
     }
     return p;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_BSModsManager_6
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_UgcContent_BSModsManager
 
 // @f4 0x142593760
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_BSModsManager_7 {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_UgcCreationResult_BSModsManager {
 class MemoryManager;
 MemoryManager& GetMemoryManager();
 class MemoryManager {
@@ -4122,7 +4122,7 @@ class CallbackBind : public CB {
 public:
     static void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
-    void* bnet_CallbackBind_scalar_deleting_dtor_BSModsManager_2(unsigned int auiFlags);
+    void* bnet_CallbackBind_scalar_deleting_dtor_UgcCreationResult(unsigned int auiFlags);
     L* m_listener;   // 458
     void* m_fct;     // 460
 };
@@ -4132,16 +4132,16 @@ typedef bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::UgcCreationResul
 
 // src: PC_PDB_2019 0x142593760 (CallbackBind::`scalar deleting destructor')
 template <>
-void* UgcCallbackBind::bnet_CallbackBind_scalar_deleting_dtor_BSModsManager_2(unsigned int auiFlags) {
+void* UgcCallbackBind::bnet_CallbackBind_scalar_deleting_dtor_UgcCreationResult(unsigned int auiFlags) {
     this->UgcCallbackBind::~CallbackBind();
     if (auiFlags & 1)
         UgcCallbackBind::operator delete(this);
     return this;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_BSModsManager_7
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_UgcCreationResult_BSModsManager
 
 // @f4 0x1425937f0
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_BSModsManager_8 {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_UgcListCategoriesResult_BSModsManager {
 extern "C" {
     extern int MemoryManager_Instance_uiinitFence;
     extern void* MemoryManager_Instance_cbuffer;
@@ -4177,10 +4177,10 @@ void* scalar_dtor(Callback* p, unsigned int flags) {
     }
     return p;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_BSModsManager_8
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_UgcListCategoriesResult_BSModsManager
 
 // @f4 0x142593880
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_BSModsManager_9 {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_UgcPagedContentListResult_BSModsManager {
 extern "C" {
     extern int MemoryManager_Instance_uiinitFence;
     extern void* MemoryManager_Instance_cbuffer;
@@ -4216,10 +4216,10 @@ void* scalar_dtor(Callback* p, unsigned int flags) {
     }
     return p;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_BSModsManager_9
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_UgcPagedContentListResult_BSModsManager
 
 // @f4 0x142593910
-namespace ns_bnet_impl_FixedString_scalar_deleting_dtor_BSModsManager {
+namespace ns_bnet_impl_FixedString_scalar_deleting_dtor_10 {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* imp_Orphan_all_Container_base0_std_QEAAXXZ;
@@ -4233,7 +4233,7 @@ struct Container {
     void* unk10;
 };
 
-extern "C" Container* bnet_impl_FixedString_scalar_deleting_dtor_BSModsManager(Container* self, uint32_t flags)
+extern "C" Container* bnet_impl_FixedString_scalar_deleting_dtor_10(Container* self, uint32_t flags)
 {
     if (self->unk00 != nullptr) {
         reinterpret_cast<void(*)(Container*)>(imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
@@ -4250,10 +4250,10 @@ extern "C" Container* bnet_impl_FixedString_scalar_deleting_dtor_BSModsManager(C
     }
     return self;
 }
-}   // namespace ns_bnet_impl_FixedString_scalar_deleting_dtor_BSModsManager
+}   // namespace ns_bnet_impl_FixedString_scalar_deleting_dtor_10
 
 // @f4 0x142593990
-namespace ns_bnet_impl_FixedString_scalar_deleting_dtor_BSModsManager_2 {
+namespace ns_bnet_impl_FixedString_scalar_deleting_dtor_32 {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* imp_Orphan_all_Container_base0_std_QEAAXXZ;
@@ -4267,7 +4267,7 @@ struct Container {
     void* unk10;
 };
 
-extern "C" Container* bnet_impl_FixedString_scalar_deleting_dtor_BSModsManager_2(Container* self, uint32_t flags)
+extern "C" Container* bnet_impl_FixedString_scalar_deleting_dtor_32(Container* self, uint32_t flags)
 {
     if (self->unk00 != nullptr) {
         reinterpret_cast<void(*)(Container*)>(imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
@@ -4284,10 +4284,10 @@ extern "C" Container* bnet_impl_FixedString_scalar_deleting_dtor_BSModsManager_2
     }
     return self;
 }
-}   // namespace ns_bnet_impl_FixedString_scalar_deleting_dtor_BSModsManager_2
+}   // namespace ns_bnet_impl_FixedString_scalar_deleting_dtor_32
 
 // @f4 0x142593a10
-namespace ns_bnet_impl_FixedString_scalar_deleting_dtor_BSModsManager_3 {
+namespace ns_bnet_impl_FixedString_scalar_deleting_dtor_64 {
 extern void (__cdecl* bnet_impl_detail_ToValue_ctor_helper)(void* pBlock);   // allocator's deallocate entry
 extern unsigned char MemoryManager_Instance_cbuffer[];                 // memory manager instance
 extern unsigned MemoryManager_Instance_uiinitFence;                        // memory manager init fence
@@ -4329,7 +4329,7 @@ class FixedString
 public:
     DynamicBuffer m_dynamicBuffer;
 
-    FixedString* bnet_impl_FixedString_scalar_deleting_dtor_BSModsManager_3(int a2);
+    FixedString* bnet_impl_FixedString_scalar_deleting_dtor_64(int a2);
 };
 
 }  // namespace _impl
@@ -4338,7 +4338,7 @@ public:
 typedef bnet::_impl::FixedString<64, 1, 1, bnet::_impl::StdAllocator> FixedString64;
 
 // bnet::_impl::FixedString<64,1,1,bnet::_impl::StdAllocator<char> >::`scalar deleting destructor'
-FixedString64* FixedString64::bnet_impl_FixedString_scalar_deleting_dtor_BSModsManager_3(int a2)
+FixedString64* FixedString64::bnet_impl_FixedString_scalar_deleting_dtor_64(int a2)
 {
     if (m_dynamicBuffer._Myfirst != nullptr)
     {
@@ -4358,10 +4358,10 @@ FixedString64* FixedString64::bnet_impl_FixedString_scalar_deleting_dtor_BSModsM
     }
     return this;
 }
-}   // namespace ns_bnet_impl_FixedString_scalar_deleting_dtor_BSModsManager_3
+}   // namespace ns_bnet_impl_FixedString_scalar_deleting_dtor_64
 
 // @f4 0x142593a90
-namespace ns_bnet_impl_FixedString_scalar_deleting_dtor_BSModsManager_4 {
+namespace ns_bnet_impl_FixedString_scalar_deleting_dtor_128 {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* imp_Orphan_all_Container_base0_std_QEAAXXZ;
@@ -4375,7 +4375,7 @@ struct Container {
     void* unk10;
 };
 
-extern "C" Container* bnet_impl_FixedString_scalar_deleting_dtor_BSModsManager_4(Container* self, uint32_t flags)
+extern "C" Container* bnet_impl_FixedString_scalar_deleting_dtor_128(Container* self, uint32_t flags)
 {
     if (self->unk00 != nullptr) {
         reinterpret_cast<void(*)(Container*)>(imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
@@ -4392,14 +4392,14 @@ extern "C" Container* bnet_impl_FixedString_scalar_deleting_dtor_BSModsManager_4
     }
     return self;
 }
-}   // namespace ns_bnet_impl_FixedString_scalar_deleting_dtor_BSModsManager_4
+}   // namespace ns_bnet_impl_FixedString_scalar_deleting_dtor_128
 
 // @f4 0x142593b10
-namespace ns_std_Func_base_scalar_deleting_dtor_BSModsManager {
+namespace ns_std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSModsManager {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_37[];
+extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_15[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -4411,19 +4411,19 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_base_scalar_deleting_dtor_BSModsManager(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_37;
+void* std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSModsManager(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_BSPlatform_BNetResult_uint64_15;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_base_scalar_deleting_dtor_BSModsManager
+}   // namespace ns_std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSModsManager
 
 // @f4 0x142593b60
-namespace ns_std_Func_base_scalar_deleting_dtor_BSModsManager_2 {
+namespace ns_std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSModsManager {
 // vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
-extern const void* const std_Func_base_vftable_36[];
+extern const void* const std_Func_base_vftable_BSPlatform_BNetResult_uint64_14[];
 
 // The global heap and its singleton state (2 = initialised).
 extern char MemoryManager_Instance_cbuffer[];
@@ -4437,13 +4437,13 @@ void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 struct EventSink {
     const void* const* vftable;
 
-    EventSink* std_Func_base_scalar_deleting_dtor_BSModsManager_2(uint32_t flags);
+    EventSink* std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSModsManager(uint32_t flags);
 };
 
 // src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
-EventSink* EventSink::std_Func_base_scalar_deleting_dtor_BSModsManager_2(uint32_t flags)
+EventSink* EventSink::std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSModsManager(uint32_t flags)
 {
-    vftable = std_Func_base_vftable_36;
+    vftable = std_Func_base_vftable_BSPlatform_BNetResult_uint64_14;
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -4454,14 +4454,14 @@ EventSink* EventSink::std_Func_base_scalar_deleting_dtor_BSModsManager_2(uint32_
     }
     return this;
 }
-}   // namespace ns_std_Func_base_scalar_deleting_dtor_BSModsManager_2
+}   // namespace ns_std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSModsManager
 
 // @f4 0x142593bb0
-namespace ns_std_Func_base_scalar_deleting_dtor_BSModsManager_3 {
+namespace ns_std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSUserContent_BSModsManager {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_35[];
+extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_13[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -4473,21 +4473,21 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_base_scalar_deleting_dtor_BSModsManager_3(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_35;
+void* std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSUserContent_BSModsManager(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_BSPlatform_BNetResult_uint64_13;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_base_scalar_deleting_dtor_BSModsManager_3
+}   // namespace ns_std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSUserContent_BSModsManager
 
 // @f4 0x142593c00
-namespace ns_std_Func_base_scalar_deleting_dtor_BSModsManager_4 {
+namespace ns_std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_char_BSModsManager {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_34[];
+extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_12[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -4499,21 +4499,21 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_base_scalar_deleting_dtor_BSModsManager_4(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_34;
+void* std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_char_BSModsManager(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_BSPlatform_BNetResult_uint64_12;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_base_scalar_deleting_dtor_BSModsManager_4
+}   // namespace ns_std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_char_BSModsManager
 
 // @f4 0x142593c50
-namespace ns_std_Func_base_scalar_deleting_dtor_BSModsManager_5 {
+namespace ns_std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSModsManager {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_33[];
+extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_11[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -4525,21 +4525,21 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_base_scalar_deleting_dtor_BSModsManager_5(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_33;
+void* std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSModsManager(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_BSPlatform_BNetResult_uint64_11;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_base_scalar_deleting_dtor_BSModsManager_5
+}   // namespace ns_std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSModsManager
 
 // @f4 0x142593ca0
-namespace ns_std_Func_impl_scalar_deleting_dtor_BSModsManager {
+namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_Bind_1_BSModsManager {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_37[];
+extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_15[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -4551,21 +4551,21 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_impl_scalar_deleting_dtor_BSModsManager(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_37;
+void* std_Func_impl_scalar_deleting_dtor_Callable_obj_Bind_1_BSModsManager(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_BSPlatform_BNetResult_uint64_15;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_BSModsManager
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_Bind_1_BSModsManager
 
 // @f4 0x142593cf0
-namespace ns_std_Func_impl_scalar_deleting_dtor_BSModsManager_2 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_Bind_1_BSModsManager_2 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_36[];
+extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_14[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -4577,33 +4577,33 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_impl_scalar_deleting_dtor_BSModsManager_2(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_36;
+void* std_Func_impl_scalar_deleting_dtor_Callable_obj_Bind_1_BSModsManager_2(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_BSPlatform_BNetResult_uint64_14;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_BSModsManager_2
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_Bind_1_BSModsManager_2
 
 // @f4 0x142593d40
-namespace ns_std_Func_impl_scalar_deleting_dtor_BSModsManager_3 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_Bind_1_BSModsManager_3 {
 struct UserContentCallback
 {
     const void* const* vtable;
 };
 
 struct MemoryManager;
-extern const void* const std_Func_base_vftable_35[];
+extern const void* const std_Func_base_vftable_BSPlatform_BNetResult_uint64_13[];
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
-UserContentCallback* std_Func_impl_scalar_deleting_dtor_BSModsManager_3(UserContentCallback* callback, uint32_t deletionFlags)
+UserContentCallback* std_Func_impl_scalar_deleting_dtor_Callable_obj_Bind_1_BSModsManager_3(UserContentCallback* callback, uint32_t deletionFlags)
 {
-    callback->vtable = std_Func_base_vftable_35;
+    callback->vtable = std_Func_base_vftable_BSPlatform_BNetResult_uint64_13;
     if (deletionFlags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -4612,11 +4612,11 @@ UserContentCallback* std_Func_impl_scalar_deleting_dtor_BSModsManager_3(UserCont
     }
     return callback;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_BSModsManager_3
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_Bind_1_BSModsManager_3
 
 // @f4 0x142593d90
 #pragma push_macro("_VARIADIC_MAX")
-namespace ns_std_Func_impl_scalar_deleting_dtor_BSModsManager_4 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_Pmf_wrap_BSModsManager {
 #define _VARIADIC_MAX 10
 
 struct MemoryManager;
@@ -4646,26 +4646,26 @@ namespace BSPlatform
 class NetResultCallback : public std::_Func_base<void, BSPlatform::BNetResult, uint64_t>
 {
 public:
-    NetResultCallback* std_Func_impl_scalar_deleting_dtor_BSModsManager_4(uint32_t flags);
+    NetResultCallback* std_Func_impl_scalar_deleting_dtor_Pmf_wrap_BSModsManager(uint32_t flags);
 };
 
 // Deleting destructor: tears down to the std::function base and frees the object when asked to.
-NetResultCallback* NetResultCallback::std_Func_impl_scalar_deleting_dtor_BSModsManager_4(uint32_t flags)
+NetResultCallback* NetResultCallback::std_Func_impl_scalar_deleting_dtor_Pmf_wrap_BSModsManager(uint32_t flags)
 {
     this->std::_Func_base<void, BSPlatform::BNetResult, uint64_t>::~_Func_base();
     if (flags & 1)
         GameHeapFree(this);
     return this;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_BSModsManager_4
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_Pmf_wrap_BSModsManager
 #pragma pop_macro("_VARIADIC_MAX")
 
 // @f4 0x142593de0
-namespace ns_std_Func_impl_scalar_deleting_dtor_BSModsManager_5 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_BSModsManager_3 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_34[];
+extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_12[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -4677,21 +4677,21 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_impl_scalar_deleting_dtor_BSModsManager_5(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_34;
+void* std_Func_impl_scalar_deleting_dtor_BSModsManager_3(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_BSPlatform_BNetResult_uint64_12;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_BSModsManager_5
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_BSModsManager_3
 
 // @f4 0x142593e30
-namespace ns_std_Func_impl_scalar_deleting_dtor_BSModsManager_6 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_Bind_1_BSModsManager_4 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_34[];
+extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_12[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -4703,14 +4703,14 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_impl_scalar_deleting_dtor_BSModsManager_6(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_34;
+void* std_Func_impl_scalar_deleting_dtor_Callable_obj_Bind_1_BSModsManager_4(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_BSPlatform_BNetResult_uint64_12;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_BSModsManager_6
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_Bind_1_BSModsManager_4
 
 // @f4 0x142593f00
 namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_Add_BSModsManager {
@@ -4785,7 +4785,7 @@ extern "C"
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
-extern const char string_2710[];
+extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* text);
 }
@@ -4865,7 +4865,7 @@ private:
         if (!text)
         {
             if (LogNull && bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= kWarning && bnet_Logger_s_maxDetail >= 0)
-                Logger::Log<BdkMemoryLogT>(kWarning, string_2710, "Appending FixedString with nullptr");
+                Logger::Log<BdkMemoryLogT>(kWarning, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
         }
         else
         {

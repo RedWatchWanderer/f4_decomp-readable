@@ -185,9 +185,9 @@ inline ActorState& GetMovementState(Actor& actor)
 
 // src: PC_PDB_2019 callee names
 ActorPackage* AIProcess_GetActorPackageThatIsRunning(AIProcess* process); // GetActorPackageThatIsRunning
-bool Actor_GetControllingActor_NiPointer_Actor(Actor* actor, NiPointer<Actor>& controllingActor); // GetControllingActor
+bool Actor_GetControllingActor_NiPointer(Actor* actor, NiPointer<Actor>& controllingActor); // GetControllingActor
 unsigned short ActorState_GetMoveModeForMaxSpeed(ActorState& state, unsigned char speed); // GetMoveModeForMaxSpeed
-unsigned short ActorState_DoGetMoveMode_void(const ActorState& state); // DoGetMoveMode
+unsigned short ActorState_DoGetMoveMode(const ActorState& state); // DoGetMoveMode
 bool ActorState_DoSetMoveMode(ActorState& state, unsigned short mode); // DoSetMoveMode
 void Actor_GetCurrentPathingRequest(Actor* actor, BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& request);
 float Actor_GetNormalizedSpeedFromMoveMode(const Actor* actor, bool, bool); // GetNormalizedSpeedFromMoveMode
@@ -225,7 +225,7 @@ void AIProcess_SetActorsAnimation(AIProcess* process, Actor* apActor, int emovem
 
     ActorPackage* package = AIProcess_GetActorPackageThatIsRunning(process);
     NiPointer<Actor> spactor;
-    Actor_GetControllingActor_NiPointer_Actor(apActor, spactor);
+    Actor_GetControllingActor_NiPointer(apActor, spactor);
 
     if (emovemode == -1)
         emovemode = DefaultMoveMode;
@@ -233,7 +233,7 @@ void AIProcess_SetActorsAnimation(AIProcess* process, Actor* apActor, int emovem
     if (abCheckAlwaysRun && package && TestPackageFlag<PackageAlwaysRunBit>(package->iModifiedPackageFlag))
         emovemode = ActorState_GetMoveModeForMaxSpeed(GetMovementState(*spactor), package->ucPreferredSpeed);
 
-    unsigned short oldMoveMode = ActorState_DoGetMoveMode_void(GetMovementState(*spactor));
+    unsigned short oldMoveMode = ActorState_DoGetMoveMode(GetMovementState(*spactor));
     ActorState_DoSetMoveMode(GetMovementState(*spactor),
                   static_cast<unsigned short>(emovemode | (oldMoveMode & PreservedMoveModes)));
 

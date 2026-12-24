@@ -14,25 +14,25 @@
 // @f4 0x1405a3c00
 namespace ns_TESEyes_ctor {
 uint64_t TESForm_ctor();
-uint64_t BGSLocalizedString_ctor_void(uint64_t);
+uint64_t BGSLocalizedString_ctor(uint64_t);
 uint64_t TESTexture_ctor(uint64_t);
 
-extern unsigned char TESFullName_vftable_2[];
-extern unsigned char TESEyes_vftable[];
-extern unsigned char TESEyes_vftable_2[];
-extern unsigned char TESEyes_vftable_3[];
+extern unsigned char TESFullName_vftable[];
+extern unsigned char TESEyes_vftable_TESForm[];
+extern unsigned char TESEyes_vftable_TESFullName[];
+extern unsigned char TESEyes_vftable_TESTexture[];
 
 uint64_t TESEyes_ctor(uint64_t arg1)
 {
     TESForm_ctor();
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(TESFullName_vftable_2);
-    BGSLocalizedString_ctor_void(arg1 + 0x28);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(TESFullName_vftable);
+    BGSLocalizedString_ctor(arg1 + 0x28);
     TESTexture_ctor(arg1 + 0x30);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(TESEyes_vftable);
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(TESEyes_vftable_TESForm);
     *reinterpret_cast<uint8_t*>(arg1 + 0x1a) = 16;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(TESEyes_vftable_2);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(TESEyes_vftable_TESFullName);
     *reinterpret_cast<uint8_t*>(arg1 + 0x40) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(TESEyes_vftable_3);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(TESEyes_vftable_TESTexture);
     return arg1;
 }
 }   // namespace ns_TESEyes_ctor
@@ -52,9 +52,9 @@ struct Object
 	Member28 k28;
 	void** pVtable30;
 };
-extern void* TESEyes_vftable[];
-extern void* TESEyes_vftable_2[];
-extern void* TESEyes_vftable_3[];
+extern void* TESEyes_vftable_TESForm[];
+extern void* TESEyes_vftable_TESFullName[];
+extern void* TESEyes_vftable_TESTexture[];
 void TESTexture_dtor(void* apThis);
 void BSFixedStringCS_dtor(void* apThis);
 extern void* BaseFormComponent_vftable[];
@@ -62,9 +62,9 @@ void TESForm_dtor(Object* apThis);
 
 void TESEyes_dtor(Object* apThis)
 {
-	apThis->pVtable = TESEyes_vftable;
-	apThis->pVtable20 = TESEyes_vftable_2;
-	apThis->pVtable30 = TESEyes_vftable_3;
+	apThis->pVtable = TESEyes_vftable_TESForm;
+	apThis->pVtable20 = TESEyes_vftable_TESFullName;
+	apThis->pVtable30 = TESEyes_vftable_TESTexture;
 	TESTexture_dtor(&apThis->pVtable30);
 	BSFixedStringCS_dtor(&apThis->k28);
 	apThis->pVtable20 = BaseFormComponent_vftable;
@@ -133,18 +133,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(uint32_t size, uint32_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(uint32_t size, uint32_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -273,7 +273,7 @@ bool TESEyes::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
             file->GetChunkData(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
@@ -474,11 +474,11 @@ struct TESEyes {
 // src: RTTI vtable ??_7BaseFormComponent@@6B@
 extern const void* const BaseFormComponent_vftable[];
 // src: RTTI vtable ??_7TESEyes@@6B@
-extern const void* const TESEyes_vftable[];
+extern const void* const TESEyes_vftable_TESForm[];
 // src: RTTI vtable ??_7TESEyes@@6BTESFullName@@@
-extern const void* const TESEyes_vftable_2[];
+extern const void* const TESEyes_vftable_TESFullName[];
 // src: RTTI vtable ??_7TESEyes@@6BTESTexture@@@
-extern const void* const TESEyes_vftable_3[];
+extern const void* const TESEyes_vftable_TESTexture[];
 void TESTexture_dtor(void* object);
 void BSFixedStringCS_dtor(void* object);
 void TESForm_dtor(void* object);
@@ -486,9 +486,9 @@ void TESForm_dtor(void* object);
 // src: RTTI (scalar deleting destructor, slot 0 of the TESEyes vtable)
 TESEyes* TESEyes_ScalarDeletingDestructor(TESEyes* object, uint32_t flags)
 {
-    object->vtable = TESEyes_vftable;
-    object->vtableTESFullName = TESEyes_vftable_2;
-    object->vtableTESTexture = TESEyes_vftable_3;
+    object->vtable = TESEyes_vftable_TESForm;
+    object->vtableTESFullName = TESEyes_vftable_TESFullName;
+    object->vtableTESTexture = TESEyes_vftable_TESTexture;
     TESTexture_dtor(&object->vtableTESTexture);
     BSFixedStringCS_dtor(object->member28);
     object->vtableTESFullName = BaseFormComponent_vftable;

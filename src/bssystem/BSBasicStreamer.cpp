@@ -27,7 +27,7 @@ inline MemoryManager* GetMemoryManager()
     return &MemoryManager_Instance_cbuffer;
 }
 
-void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, uint32_t size, uint32_t alignment);
+void* ScrapHeap_Allocate(ScrapHeap* heap, uint32_t size, uint32_t alignment);
 
 // Buffer allocated from the thread's scrap heap.
 struct ScrapBuffer
@@ -43,7 +43,7 @@ void ScrapBuffer::BSStreamer_ScrapAllocator_Allocate()
 {
     MemoryManager* manager = GetMemoryManager();
     uint32_t count = size;
-    data = ScrapHeap_Allocate_u_int64_u_int64(manager->MemoryManager_GetThreadScrapHeap(), count, 8);
+    data = ScrapHeap_Allocate(manager->MemoryManager_GetThreadScrapHeap(), count, 8);
 }
 }   // namespace ns_BSStreamer_ScrapAllocator_Allocate
 

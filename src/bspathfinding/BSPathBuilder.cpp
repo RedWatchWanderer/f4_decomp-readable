@@ -4,8 +4,9 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
-#include <new>
+#include <xmmintrin.h>
 #include <stdint.h>
+#include <new>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include <stddef.h>
@@ -271,16 +272,16 @@ extern unsigned char BSPathBuilder_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* BSPathingLocation_ctor_void(void*, void*, void*);
+void* BSPathingLocation_ctor(void*, void*, void*);
 void* BSPathingLocation_operator_assign(void*, void*);
-void* BSPathingLocation_ResolveNavMeshLocation_void(void*);
+void* BSPathingLocation_ResolveNavMeshLocation(void*);
 void* BSPathingLocation_ClearTriangleData(void*);
 
 // src: PC_PDB_2019 0x1425205c0
 BSPathBuilder::BSPathBuilder(Object2* aspRequest, Object4* aspSolution)
 {
     this->m0 = BSPathBuilder_vftable;
-    BSPathingLocation_ctor_void(&this->m8, aspRequest, aspSolution);
+    BSPathingLocation_ctor(&this->m8, aspRequest, aspSolution);
     this->m38 = (Object6*)aspRequest->m0;
     if (aspRequest->m0 != 0)
     {
@@ -302,7 +303,7 @@ BSPathBuilder::BSPathBuilder(Object2* aspRequest, Object4* aspSolution)
     BSPathingLocation_ClearTriangleData(&value6->m10);
     BSPathingLocation_ClearTriangleData(&this->m38->m58);
     BSPathingLocation_operator_assign(&this->m8, &this->m38->m10);
-    BSPathingLocation_ResolveNavMeshLocation_void(&this->m8);
+    BSPathingLocation_ResolveNavMeshLocation(&this->m8);
 }
 }   // namespace ns_BSPathBuilder_ctor
 
@@ -426,7 +427,7 @@ public:
 IPathBuilderTracker& BSPathingRequest_GetPathBuilderTracker(BSPathingRequest*) throw();
 IPathBuilderTracker& BSTSingletonImplicit_NullPathBuilderTracker_QInstance() throw();
 void IPathBuilderTracker_Message(IPathBuilderTracker*, const char*, ...) throw();
-extern const char string_2676[];
+extern const char str_Update_Path_starting_at_virtual_node_u_t[];
 void BSTArray_BSPathingNode_BSTArrayHeapAllocator_Remove(void* self, unsigned aiIndex, unsigned aiHowMany) throw();
 
 namespace BSPathing {
@@ -455,7 +456,7 @@ public:
 // src: PC_PDB_2019 0x142520c00
 BSPathing::UPDATE_DETAILED_PATH_RESULT BSPathBuilder::UpdateDetailedPath(unsigned aiCurrentVirtualNodeIndex, const NiPoint3& aCurrentActorLocation) {
     unsigned numNodes = spSolution->VirtualPathingNodes.count.size;
-    IPathBuilderTracker_Message(&GetLog(), string_2676, aiCurrentVirtualNodeIndex, numNodes - 1);
+    IPathBuilderTracker_Message(&GetLog(), str_Update_Path_starting_at_virtual_node_u_t, aiCurrentVirtualNodeIndex, numNodes - 1);
     int inewFirstLoadedNodeIndex = -1;
     int inewLastLoadedNodeIndex = -1;
     if (!FindLoadedNodeIndices(aiCurrentVirtualNodeIndex, inewFirstLoadedNodeIndex, inewLastLoadedNodeIndex)) {
@@ -600,8 +601,8 @@ struct PathingRequest {
     PathingLocation goal;
 };
 struct PathPointList;
-PathingLocation* BSPathingLocation_ctor_BSPathingLocation(PathingLocation*, const PathingLocation*);
-uint32_t BSTArray_Add_QuestPathingRequest(PathPointList*, PathingLocation*);
+PathingLocation* BSPathingLocation_ctor_2(PathingLocation*, const PathingLocation*);
+uint32_t BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(PathPointList*, PathingLocation*);
 PathingLog* BSPathingRequest_GetPathBuilderTracker(const PathingRequest*);
 PathingLog* BSTSingletonImplicit_NullPathBuilderTracker_QInstance();
 void IPathBuilderTracker_Message(PathingLog*, const char*, ...);
@@ -618,7 +619,7 @@ struct PathPointList {
     uint32_t size;
     void Append(const PathingLocation& source) {
         PathingLocation copy;
-        BSTArray_Add_QuestPathingRequest(this, BSPathingLocation_ctor_BSPathingLocation(&copy, &source));
+        BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(this, BSPathingLocation_ctor_2(&copy, &source));
     }
 };
 struct PathingResult {
@@ -673,7 +674,7 @@ bool NavmeshInfoSearch::FindPath(const NavmeshInfo* startMesh, const NavmeshInfo
 
 // @f4 0x1425244a0
 namespace ns_BSPathBuilder_BuildStraightPathForVirtualNodes {
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
@@ -736,11 +737,11 @@ static inline VirtualNode* GetLocations(PathData* path)
     return path->nodeBase;
 }
 
-BSPathingLocation* BSPathingLocation_ctor_BSPathingLocation(BSPathingLocation* dest, const BSPathingLocation* src);
+BSPathingLocation* BSPathingLocation_ctor_2(BSPathingLocation* dest, const BSPathingLocation* src);
 NavMeshInfo* BSPathingLocation_GetBestNavMeshInfo(const BSPathingLocation* location);
 void BSPathingLocation_SetLocation(BSPathingLocation* location, const NiPoint3* position);
 void BSPathingLocation_dtor(BSPathingLocation* location);
-uint32_t BSTArray_Add_PathBuilderClosePoint(BSTArrayHeapAllocator* nodes,const BSPathingLocation* location, const NiPoint3* position);
+uint32_t BSTArray_Add_BSPathingNode(BSTArrayHeapAllocator* nodes,const BSPathingLocation* location, const NiPoint3* position);
 bool BSVirtualPathingNode_IsVirtualTeleportDoorNode(const VirtualNode* node);
 void BSPathingNode_SetActionAtNode(PathNode* node, const ActionReference* action);
 
@@ -752,7 +753,7 @@ bool BSPathBuilder_BuildStraightPathForVirtualNodes(PathBuilder* builder, uint32
     for (uint32_t index = start; index <= end; ++index)
     {
         VirtualNode* locations = GetLocations(builder->path);
-        BSPathingLocation_ctor_BSPathingLocation(&location, &locations[index]);
+        BSPathingLocation_ctor_2(&location, &locations[index]);
 
         locations = GetLocations(builder->path);
         if ((locations[index].flags & 2) == 0)
@@ -762,13 +763,13 @@ bool BSPathBuilder_BuildStraightPathForVirtualNodes(PathBuilder* builder, uint32
         }
 
         NiPoint3 offset;
-        offset.x = NiPoint3_ZERO_2;
+        offset.x = NiPoint3_ZERO;
         offset.y = NiPoint3_ZERO_y;
         offset.z = NiPoint3_ZERO_z;
 
         PathData* path = builder->path;
-        BSPathingLocation* added = BSPathingLocation_ctor_BSPathingLocation(&nodeLocation, &location);
-        BSTArray_Add_PathBuilderClosePoint(&path->allocator, added, &offset);
+        BSPathingLocation* added = BSPathingLocation_ctor_2(&nodeLocation, &location);
+        BSTArray_Add_BSPathingNode(&path->allocator, added, &offset);
         BSPathingLocation_dtor(&location);
     }
 
@@ -840,9 +841,9 @@ struct StartNodeSearch {
     PathingLog* Log() const;
 };
 
-void BSPathingLocation_ctor_void(PathingLocation*);
+void BSPathingLocation_ctor(PathingLocation*);
 void BSPathingLocation_dtor(PathingLocation*);
-PathingLocation* BSPathingLocation_ctor_BSPathingLocation(PathingLocation*, const PathingLocation*);
+PathingLocation* BSPathingLocation_ctor_2(PathingLocation*, const PathingLocation*);
 bool BSPathBuilder_FindEntryPoint(StartNodeSearch*, PathingLocation&, PathingLocation&, PathingLocation&);
 void BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(SearchNodes*, PathingLocation*);
 void FindTriangleForLocationTraversableFilter_ctor(FindTriangleForLocationTraversableFilter*, uint8_t, float, float);
@@ -861,7 +862,7 @@ inline PathingLog* StartNodeSearch::Log() const {
 }
 inline void AppendLocation(SearchNodes* nodes, const PathingLocation& location) {
     PathingLocation copy;
-    BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(nodes, BSPathingLocation_ctor_BSPathingLocation(&copy, &location));
+    BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(nodes, BSPathingLocation_ctor_2(&copy, &location));
 }
 
 // src: reasoned from the search diagnostics and the traversal filter used for the start location.
@@ -876,7 +877,7 @@ int FindStartTriangle(StartNodeSearch& search, int index, SearchNodes* nodes, Se
             goto checkCurrent;
         }
         PathingLocation start;
-        BSPathingLocation_ctor_void(&start);
+        BSPathingLocation_ctor(&start);
         if (BSPathBuilder_FindEntryPoint(&search, previous, point, start)) {
             AppendLocation(nodes, start);
             BSPathingLocation_dtor(&start);
@@ -959,7 +960,7 @@ unsigned BSPathingSolution_GetVirtualPathingNodeIndex(BSPathingSolution*, const 
 class BSPathBuilder;
 bool BSPathBuilder_FindEntryPoint(BSPathBuilder*, BSVirtualPathingNode*, BSVirtualPathingNode*, BSPathingLocation*);
 bool BSPathBuilder_FindClosestOpenEdge(BSPathBuilder*, BSVirtualPathingNode*, BSVirtualPathingNode*, BSPathingLocation*, bool);
-extern const char string_2683[], string_2684[], string_2685[];
+extern const char str_VirtualNode_u_has_no_location_Attempting[], str_VirtualNode_u_has_no_location_Attempting_2[], str_VirtualNode_u_has_actual_location_data_F[];
 
 class IPathBuilder {
 public:
@@ -980,7 +981,7 @@ class BSPathBuilder : public IPathBuilder {
 bool BSPathBuilder::GetStartLocation(BSVirtualPathingNode* apPrevNode, BSVirtualPathingNode* apCurrentNode, BSPathingLocation* apRetPathingLocation) {
     if (apPrevNode) {
         if (apPrevNode->Location.uiClientData & 1) {
-            IPathBuilderTracker_Message(GetLog(), string_2683, spSolution->FindNodeIndex(apPrevNode),
+            IPathBuilderTracker_Message(GetLog(), str_VirtualNode_u_has_no_location_Attempting, spSolution->FindNodeIndex(apPrevNode),
                           spSolution->FindNodeIndex(apCurrentNode), spSolution->FindNodeIndex(apPrevNode));
             if (BSPathBuilder_FindEntryPoint(this, apPrevNode, apCurrentNode, apRetPathingLocation))
                 goto found;
@@ -990,7 +991,7 @@ bool BSPathBuilder::GetStartLocation(BSVirtualPathingNode* apPrevNode, BSVirtual
         {
             BSPathingSolution* solution = spSolution;
             MovementLog* log = GetLog();
-            IPathBuilderTracker_Message(log, string_2684, BSPathingSolution_GetVirtualPathingNodeIndex(solution, apCurrentNode), BSPathingSolution_GetVirtualPathingNodeIndex(solution, apPrevNode));
+            IPathBuilderTracker_Message(log, str_VirtualNode_u_has_no_location_Attempting_2, BSPathingSolution_GetVirtualPathingNodeIndex(solution, apCurrentNode), BSPathingSolution_GetVirtualPathingNodeIndex(solution, apPrevNode));
             if (!BSPathBuilder_FindClosestOpenEdge(this, apCurrentNode, apPrevNode, apRetPathingLocation, true))
                 goto tryCurrent;
         }
@@ -999,7 +1000,7 @@ bool BSPathBuilder::GetStartLocation(BSVirtualPathingNode* apPrevNode, BSVirtual
     }
 tryCurrent:
     if (apCurrentNode->Location.uiClientData & 2) {
-        IPathBuilderTracker_Message(GetLog(), string_2685, spSolution->FindNodeIndex(apCurrentNode));
+        IPathBuilderTracker_Message(GetLog(), str_VirtualNode_u_has_actual_location_data_F, spSolution->FindNodeIndex(apCurrentNode));
         return BSPathBuilder_FindClosestOpenEdge(this, apCurrentNode, apCurrentNode, apRetPathingLocation, true);
     }
     return false;
@@ -1226,6 +1227,653 @@ bool BSPathBuilder::TryBuildStraightPath(BSPathingLocation* aStartLocation, BSPa
 }
 }   // namespace ns_BSPathBuilder_TryBuildStraightPath
 
+// @f4 0x142527580
+namespace ns_BSPathBuilder_RunPathSmoother {
+struct NavigationQuery;
+struct NavigationMesh;
+struct PathSmoother;
+struct TrianglePath;
+struct PathEndpoints;
+struct PathOptions;
+struct SmoothedPath;
+struct PathSegments;
+
+struct PreferredTriangles
+{
+    virtual ~PreferredTriangles();
+    long referenceCount;
+};
+
+struct RayCastSettings
+{
+    uint32_t flags;
+    PreferredTriangles* preferredTriangles;
+    bool useWater;
+    bool restrictToPreferred;
+
+    void Release()
+    {
+        PreferredTriangles* triangles = preferredTriangles;
+        if (triangles && !_InterlockedDecrement(&triangles->referenceCount))
+            delete triangles;
+    }
+};
+
+struct PreferredTriangleRayCast
+{
+    const void* dispatch;
+    RayCastSettings settings;
+};
+
+struct PathSmoothingJob
+{
+    uint64_t pathSearchState[7];
+    NavigationQuery* query;
+    NavigationMesh* mesh;
+
+    NavigationQuery* Query() const { return query; }
+    NavigationMesh* Mesh() const { return mesh; }
+
+    bool BSPathBuilder_RunPathSmoother(const TrianglePath* path, const PathEndpoints* endpoints, const PathOptions* options,
+                       SmoothedPath* result, PathSegments* segments);
+};
+
+extern PathSmoother* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
+void BSPathingRequest_GetSmoothingParameters(NavigationQuery* query, RayCastSettings* settings);
+PreferredTriangleRayCast* PathSmootherRayCastUsePreferredTris_ctor(PreferredTriangleRayCast* rayCast, const RayCastSettings* settings);
+void PathSmootherRayCastUsePreferredTris_dtor(PreferredTriangleRayCast* rayCast);
+bool BSPathing_PiecewiseSmoothPath_IPathSmootherRayCast_BSPathfind_2(PathSmoother* smoother, NavigationQuery* query, NavigationMesh* mesh,
+                   PreferredTriangleRayCast* rayCast, const TrianglePath* path, const PathEndpoints* endpoints,
+                   const PathOptions* options, SmoothedPath* result, PathSegments* segments);
+
+bool PathSmoothingJob::BSPathBuilder_RunPathSmoother(const TrianglePath* path, const PathEndpoints* endpoints, const PathOptions* options,
+                                    SmoothedPath* result, PathSegments* segments)
+{
+    RayCastSettings settings;
+    settings.preferredTriangles = 0;
+    BSPathingRequest_GetSmoothingParameters(Query(), &settings);
+
+    PreferredTriangleRayCast rayCast;
+    PathSmootherRayCastUsePreferredTris_ctor(&rayCast, &settings);
+    const bool success = BSPathing_PiecewiseSmoothPath_IPathSmootherRayCast_BSPathfind_2(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, Query(), Mesh(), &rayCast, path, endpoints, options, result, segments);
+    PathSmootherRayCastUsePreferredTris_dtor(&rayCast);
+    settings.Release();
+    return success;
+}
+}   // namespace ns_BSPathBuilder_RunPathSmoother
+
+// @f4 0x142527660
+#pragma push_macro("NIPOINT3_ZERO")
+namespace ns_BSPathBuilder_ValidateCurvatureOrClearTangentAtNode {
+class NiPoint3 {
+public:
+  float x, y, z;
+  NiPoint3 &operator=(const NiPoint3 &p) {
+    x = p.x;
+    y = p.y;
+    z = p.z;
+    return *this;
+  }
+};
+#define NIPOINT3_ZERO (*reinterpret_cast<const NiPoint3 *>(&NiPoint3_ZERO))
+extern const float NiPoint3_ZERO[3];
+
+class __declspec(align(16)) NiPoint3A : public NiPoint3 {
+public:
+  NiPoint3A() {}
+  NiPoint3A(const NiPoint3 &p) {
+    x = p.x;
+    y = p.y;
+    z = p.z;
+  }
+  NiPoint3A(__m128 v) { _mm_store_ps(&x, v); }
+  NiPoint3A &operator=(const NiPoint3A &p) {
+    _mm_store_ps(&x, p.Get());
+    return *this;
+  }
+  __m128 Get() const { return _mm_load_ps(&x); }
+  NiPoint3A operator-(const NiPoint3A &p) const {
+    return NiPoint3A(_mm_sub_ps(Get(), p.Get()));
+  }
+  NiPoint3A operator-() const {
+    return NiPoint3A(_mm_sub_ps(_mm_setzero_ps(), Get()));
+  }
+  float Dot(const NiPoint3A &p) const {
+    __m128 m = _mm_mul_ps(Get(), p.Get());
+    __m128 t = _mm_shuffle_ps(m, m, 0x99);
+    m = _mm_add_ss(m, t);
+    t = _mm_shuffle_ps(t, t, 0x55);
+    m = _mm_add_ss(m, t);
+    return _mm_cvtss_f32(m);
+  }
+  float SqrLength() const { return Dot(*this); }
+};
+
+extern float fSmallVectorSqrLengthS_BSPathBuilder;
+
+struct BSPathingNode {
+  char location[0x38];
+  NiPoint3 kTangent;
+  char pad[0x48 - 0x44];
+};
+
+class BSPathingSolution {
+public:
+  bool FindPointOnPath(float afCurrentParameter, float afDist, bool abForward,
+                       float &arfNewSplineT, NiPoint3A &arNewPoint,
+                       float afTolerance) const;
+  bool ComputeLocationFromParameter(float afCurrentSplineParameter,
+                                    NiPoint3A &arOutLoc) const;
+  bool FindTangentOnPath(float afCurrentParameter,
+                         NiPoint3 &arReturnTangent) const;
+  char pad[0x90];
+  BSPathingNode *pNodes;
+  unsigned uiCapacity;
+  unsigned uiPad;
+  unsigned uiSize;
+  BSPathingNode *GetNode(unsigned i) { return &pNodes[i]; }
+};
+
+class BSPathBuilder {
+public:
+  bool ValidateCurvatureOrClearTangentAtNode(BSPathingSolution &arPath,
+                                             unsigned aNodeToCheckC,
+                                             float aRadiusC);
+};
+
+// src: PC_PDB_2019 0x142527660
+bool BSPathBuilder::ValidateCurvatureOrClearTangentAtNode(
+    BSPathingSolution &arPath, unsigned aNodeToCheckC, float aRadiusC) {
+  bool bForward = aNodeToCheckC != arPath.uiSize - 1;
+  float unusedParameter = 0;
+  NiPoint3A radiusAwayPoint(NIPOINT3_ZERO);
+  NiPoint3A parameterLocation(NIPOINT3_ZERO);
+  NiPoint3A parameterTangent(NIPOINT3_ZERO);
+  float fParameter = (float)aNodeToCheckC;
+  if (arPath.FindPointOnPath(fParameter, aRadiusC, bForward, unusedParameter,
+                             radiusAwayPoint, 1.0f) &&
+      arPath.ComputeLocationFromParameter(fParameter, parameterLocation) &&
+      arPath.FindTangentOnPath(fParameter, parameterTangent)) {
+    NiPoint3A dir = radiusAwayPoint - parameterLocation;
+    if (!bForward)
+      dir = -dir;
+    if (dir.SqrLength() > fSmallVectorSqrLengthS_BSPathBuilder &&
+        parameterTangent.SqrLength() > fSmallVectorSqrLengthS_BSPathBuilder &&
+        !(parameterTangent.Dot(dir) >= 0)) {
+      BSPathingNode *pNode = arPath.GetNode(aNodeToCheckC);
+      if (pNode)
+        pNode->kTangent = NIPOINT3_ZERO;
+      return false;
+    }
+  }
+  return true;
+}
+}   // namespace ns_BSPathBuilder_ValidateCurvatureOrClearTangentAtNode
+#pragma pop_macro("NIPOINT3_ZERO")
+
+// @f4 0x142527840
+namespace ns_AddLoadedPathMeshes {
+class ScrapHeap;
+
+// The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
+class BSScrapArrayAllocator {
+public:
+    ScrapHeap* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
+};
+
+// BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+
+// A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
+struct Unknown_Functor {
+    const void* const* vtable;
+    BSScrapArrayAllocator* allocator;
+};
+
+// src: f4decomp_symbols.json (BSCRC32::GenerateCRC)
+void BSCRC32_GenerateCRC_2(uint32_t& auiCRC, uint32_t auiKey, uint32_t auiSeed);
+
+// One navmesh of the pathing graph.  src: PC_PDB_2019 BSNavmeshInfo
+class BSNavmeshInfo {
+public:
+    uint32_t NavMeshID;
+};
+
+// A BSScrapArray<const BSNavmeshInfo*>.  src: PC_PDB_2019 BSScrapArray
+class Unknown_InfoArray : public BSScrapArrayAllocator, public BSTArrayBase {
+public:
+    uint32_t GetItemIndex(const BSNavmeshInfo* const& item) const
+    {
+        uint32_t index = (uint32_t)-1;
+        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
+            if (static_cast<const BSNavmeshInfo* const*>(pBuffer)[i] == item) {
+                index = i;
+            }
+        }
+        return index;
+    }
+
+    void Add(const BSNavmeshInfo* const& item)
+    {
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+        functor.allocator = this;
+        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), uiAllocSize, sizeof(const BSNavmeshInfo*));
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (index != (uint32_t)-1) {
+            const BSNavmeshInfo** slot = static_cast<const BSNavmeshInfo**>(pBuffer) + index;
+            if (slot) {
+                *slot = item;
+            }
+        }
+    }
+};
+
+// A point on a navmesh.  src: PC_PDB_2019 BSPathingLocation
+struct Unknown_Location {
+    float x;
+    float y;
+    float z;
+    uint32_t unk0c;
+    const BSNavmeshInfo* pNavMesh;
+    void* pNavMeshes;
+    void* spCell;
+    uint16_t usTriangle;
+    uint8_t uiFlags;
+    uint8_t uiClientData;
+};
+
+// src: PC_PDB_2019 BSVirtualPathingNode
+struct BSVirtualPathingNode {
+    Unknown_Location Location;
+    void* spActionAtNode;
+};
+
+// A BSTSmallArray<BSVirtualPathingNode, 2>.
+class Unknown_NodeArray {
+public:
+    const BSVirtualPathingNode& operator[](uint32_t auiIndex) const
+    {
+        const BSVirtualPathingNode* pNodes;
+        if (uiCapacityAndFlag & 0x80000000) {
+            pNodes = reinterpret_cast<const BSVirtualPathingNode*>(&LocalNodes);
+        } else {
+            pNodes = pHeapNodes;
+        }
+        return pNodes[auiIndex];
+    }
+
+    uint32_t uiCapacityAndFlag;
+    union {
+        BSVirtualPathingNode* pHeapNodes;
+        BSVirtualPathingNode LocalNodes[2];
+    };
+    BSTArrayBase kBase;
+};
+
+// A path being built.  src: PC_PDB_2019 BSPathingSolution (VirtualPathingNodes, a BSTSmallArray<BSVirtualPathingNode,2>, at 0x08)
+class BSPathingSolution {
+public:
+    uint32_t uiRefCount;
+    Unknown_NodeArray VirtualPathingNodes;
+    int32_t iFirstLoadedVirtualNodeIndex;
+    int32_t iLastLoadedVirtualNodeIndex;
+};
+
+class BSNavmesh;
+
+// One slot of the loaded-navmesh table.
+struct Unknown_Entry {
+    uint32_t uiKey;
+    BSNavmesh* spValue;
+    Unknown_Entry* pNext;
+};
+
+// A BSTScrapHashMap<unsigned int, BSTSmartPointer<BSNavmesh> >.  src: PC_PDB_2019 BSTScrapHashMap
+class Unknown_Map {
+public:
+    bool Contains(uint32_t auiKey) const
+    {
+        uint32_t uiHash;
+        BSCRC32_GenerateCRC_2(uiHash, auiKey, 0);
+        bool bFound = false;
+        if (pEntries) {
+            const Unknown_Entry* pEntry = &pEntries[uiHash & (uiCapacity - 1)];
+            if (pEntry && pEntry->pNext) {
+                do {
+                    if (pEntry->uiKey == auiKey) {
+                        bFound = true;
+                        break;
+                    }
+                    pEntry = pEntry->pNext;
+                } while (pEntry && pEntry != pSentinel);
+            }
+        }
+        return bFound;
+    }
+
+    uint64_t unk00;
+    uint32_t unk08;
+    uint32_t uiCapacity;
+    uint32_t uiFree;
+    uint32_t uiGood;
+    const Unknown_Entry* pSentinel;
+    void* pAllocator;
+    Unknown_Entry* pEntries;
+};
+
+// Adds the loaded navmeshes of the path's loaded nodes to arOutAllowedMeshesA, once each.
+// src: PC_PDB_2019 0x142527840 (`anonymous namespace'::AddLoadedPathMeshes)
+void AddLoadedPathMeshes(Unknown_InfoArray& arOutAllowedMeshesA, const BSPathingSolution& arPathSoFar, uint32_t auiFirstLoadedVirtualNode, uint32_t auiLastLoadedVirtualNode, const Unknown_Map& aspLoadedNavmeshes)
+{
+    for (uint32_t i = auiFirstLoadedVirtualNode; i <= auiLastLoadedVirtualNode; ++i) {
+        const BSNavmeshInfo* pInfo = arPathSoFar.VirtualPathingNodes[i].Location.pNavMesh;
+        if (aspLoadedNavmeshes.Contains(pInfo->NavMeshID)) {
+            if (arOutAllowedMeshesA.GetItemIndex(pInfo) == (uint32_t)-1) {
+                arOutAllowedMeshesA.Add(pInfo);
+            }
+        }
+    }
+}
+}   // namespace ns_AddLoadedPathMeshes
+
+// @f4 0x1425279d0
+namespace ns_AddConnectedPreferredMeshes {
+struct vc0 {
+    virtual float s0();
+};
+
+extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
+extern unsigned char BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS[];
+extern unsigned char BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS[];
+void BSCRC32_GenerateCRC_2(__int64, int, int);
+void BSTArrayBase_ctor(__int64);
+void BSTArrayBase_InitialReserve(__int64, __int64, int, int);
+__int64 BSTArrayBase_dtor(__int64);
+void BSScrapArrayAllocator_Deallocate(__int64);
+__int64 BSNavmeshInfoMap_FindPreferredConnectedNavmeshInfosFromPoint(__int64, __int64, __int64, float, __int64);
+void AddUnique_BSNavmeshInfo_BSScrapArrayAllocator(__int64, __int64);
+
+__int64 AddConnectedPreferredMeshes(__int64 a0, __int64 a1, __int64 a2, __int64 a3)
+{
+    struct { __int64 q[6]; } lframe;
+    __int64 v1008;
+    __int64 v1013;
+    __int64 v1014;
+    __int64 v1028;
+    __int64 v1029;
+    unsigned int v1030;
+    unsigned int v1031;
+    __int64 v1032;
+    __int64 v1033;
+    __int64 v1047;
+    __int64 v1049;
+    float v1057;
+    __int64 v1063;
+    __int64 v1064;
+    __int64 v1065;
+    __int64 v1066;
+    float v1067;
+    unsigned int v1081;
+    __int64 v1082;
+    __int64 v1083;
+    unsigned int v1084;
+    __int64 v1085;
+    unsigned int v1086;
+    __int64 v1087;
+    unsigned int v1088;
+    __int64 v1102;
+    unsigned int v1103;
+    __int64 v1104;
+    int v_lh1;
+    __int64 v1105;
+    __int64 v1106;
+    __int64 v1107;
+    __int64 v1108;
+    __int64 v1109;
+    __int64 v1110;
+    __int64 v1111;
+    __int64 v1126;
+    __int64 v1140;
+    __int64 t18;
+    __int64 t19;
+    __int64 t25;
+    v1008 = (unsigned int)(*(unsigned short*)((char*)((__int64)(a1)) + 58));
+    if ((unsigned short)*(unsigned short*)((char*)((__int64)(a1)) + 88) < (unsigned short)(v1008)) {
+        v1013 = (unsigned int)((unsigned int)0);
+        v1014 = (__int64)((__int64)&lframe + (__int64)40);
+        *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1013);
+        *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1013);
+        *(int*)((char*)((__int64)&lframe) + 32) = (int)((unsigned int)(v1013));
+        BSTArrayBase_ctor((__int64)(v1014));
+        v1028 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
+        *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1028);
+        v1029 = (__int64)((__int64)&lframe + (__int64)16);
+        v1030 = (unsigned int)((unsigned int)(v1013) + (unsigned int)8);
+        v1031 = (unsigned int)((unsigned int)(v1013) + (unsigned int)32);
+        v1032 = (__int64)((__int64)&lframe);
+        v1033 = (__int64)((__int64)&lframe + (__int64)40);
+        *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1029);
+        BSTArrayBase_InitialReserve((__int64)(v1033), (__int64)(v1032), (int)((int)(v1031)), (int)((int)(v1030)));
+        v1047 = (__int64)((__int64)(*(__int64*)BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS));
+        (*(__int64*)((char*)(v1047)));
+        v1049 = (__int64)((__int64)(*(__int64*)BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS));
+        v1057 = (float)((vc0*)(v1047))->s0();
+        v1063 = (__int64)((__int64)&lframe + (__int64)16);
+        v1064 = (__int64)(a2);
+        v1065 = (__int64)(a1);
+        v1066 = (__int64)(v1049);
+        v1067 = (float)(v1057);
+        BSNavmeshInfoMap_FindPreferredConnectedNavmeshInfosFromPoint((__int64)(v1066), (__int64)(v1065), (__int64)(v1064), (float)(v1067), (__int64)(v1063));
+        v1081 = (unsigned int)((unsigned int)(v1013));
+        if ((unsigned int)*(int*)((char*)((__int64)&lframe) + 40) > (unsigned int)(v1013)) {
+            do {
+                v1082 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
+                v1083 = (unsigned int)(v1081);
+                v1084 = (unsigned int)((unsigned int)0);
+                v1085 = (__int64)(*(__int64*)((char*)(v1082) + (v1083)*8));
+                v1086 = (unsigned int)(*(int*)((char*)(v1085)));
+                v1087 = (__int64)((__int64)&v_lh1);
+                v1088 = (unsigned int)(v1086);
+                BSCRC32_GenerateCRC_2((__int64)(v1087), (int)((int)(v1088)), (int)((int)(v1084)));
+                v1102 = (__int64)(*(__int64*)((char*)(a3) + 40));
+                if (v1102 != (__int64)0) {
+                    v1103 = (unsigned int)(*(int*)((char*)(a3) + 12));
+                    v1104 = (unsigned int)(v_lh1);
+                    v1105 = (unsigned int)(v1103 - (unsigned int)1);
+                    v1106 = (__int64)(v1105 & v1104);
+                    t18 = (__int64)(v1106 << (int)1);
+                    v1107 = (__int64)(v1106 + t18);
+                    t19 = (__int64)(v1107 << (int)3);
+                    v1108 = (__int64)(v1102 + t19);
+                    if (v1108 != (__int64)0) {
+                        if ((__int64)*(__int64*)((char*)(v1108) + 16) != v1013) {
+                            LocalL:;
+                            if ((int)*(int*)((char*)(v1108)) != (int)(v1086)) {
+                                v1108 = (__int64)(*(__int64*)((char*)(v1108) + 16));
+                                if (v1108 == (__int64)0) goto LCopy;
+                                if (v1108 != (__int64)*(__int64*)((char*)(a3) + 24)) goto LocalL;
+                                goto LCopy;
+                            }
+                            v1109 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
+                            v1110 = (__int64)(a0);
+                            t25 = (__int64)(v1083 << (int)3);
+                            v1111 = (__int64)(v1109 + t25);
+                            AddUnique_BSNavmeshInfo_BSScrapArrayAllocator((__int64)(v1110), (__int64)(v1111));
+                        }
+                    }
+                }
+                LCopy:;
+                v1081 = (unsigned int)(v1081 + (unsigned int)1);
+            } while (v1081 < (unsigned int)*(int*)((char*)((__int64)&lframe) + 40));
+        }
+        if ((__int64)*(__int64*)((char*)((__int64)&lframe) + 24) != v1013) {
+            v1126 = (__int64)((__int64)&lframe + (__int64)16);
+            BSScrapArrayAllocator_Deallocate((__int64)(v1126));
+            *(int*)((char*)((__int64)&lframe) + 40) = (int)((unsigned int)(v1013));
+        }
+        v1140 = (__int64)((__int64)&lframe + (__int64)40);
+        v1008 = (__int64)BSTArrayBase_dtor((__int64)(v1140));
+    }
+    return (__int64)(v1008);
+}
+}   // namespace ns_AddConnectedPreferredMeshes
+
+// @f4 0x142527db0
+namespace ns_SetAllowedNavmeshArray {
+extern uint32_t uSmallNavmeshInfoPathSC_uValue_str;
+void AddLoadedPathMeshes(uint64_t, uint64_t, uint32_t, uint32_t, uint64_t);
+void AddConnectedPreferredMeshes(uint64_t, uint64_t, uint64_t, uint64_t);
+void UseAllLoadedNavmeshes(uint64_t, uint64_t);
+
+void SetAllowedNavmeshArray(short arg1,int64_t arg2,uint64_t arg3,uint32_t arg4, uint64_t arg5,uint32_t arg6,uint64_t arg7,uint64_t arg8)
+{
+  uint32_t value1;
+  int64_t value2;
+  int64_t value3;
+
+  if (arg1 == 0) {
+    AddLoadedPathMeshes((uint64_t)(arg2), (uint64_t)(arg3), (uint32_t)(arg4), (uint32_t)(arg6), (uint64_t)(arg8));
+    value1 = *(uint32_t *)(arg2 + 0x18);
+    if (value1 == 0) {
+      UseAllLoadedNavmeshes((uint64_t)(arg2), (uint64_t)(arg8));
+      return;
+    }
+    if (value1 <= uSmallNavmeshInfoPathSC_uValue_str) {
+      value2 = **(int64_t **)(arg2 + 8);
+      value3 = (*(int64_t **)(arg2 + 8))[value1 - 1];
+      if ((value2 != 0) && (value3 != 0)) {
+        AddConnectedPreferredMeshes((uint64_t)(arg2), (uint64_t)(value2), (uint64_t)(arg5), (uint64_t)(arg8));
+        AddConnectedPreferredMeshes((uint64_t)(arg2), (uint64_t)(value3), (uint64_t)(arg7), (uint64_t)(arg8));
+      }
+    }
+  }
+  else if (arg1 == 1) {
+    UseAllLoadedNavmeshes((uint64_t)(arg2), (uint64_t)(arg8));
+    return;
+  }
+  return;
+}
+}   // namespace ns_SetAllowedNavmeshArray
+
+// @f4 0x142527e80
+namespace ns_MakePathFromNodeCenters {
+struct Object
+{
+    uint8_t pad0[0x8];
+    void* m8;
+    uint8_t pad10[0x8];
+    uint32_t m18;
+};
+
+struct Object2
+{
+    uint8_t pad0[0x90];
+    unsigned char m90;
+};
+
+struct Entry
+{
+    void* m0;
+    uint32_t pad8[0x8];
+    uint8_t m10[0x10];
+};
+
+struct StackObj20
+{
+    float m0;
+    float m4;
+    float m8;
+};
+
+extern float NiPoint3_ZERO;
+extern float NiPoint3_ZERO_y;
+extern float NiPoint3_ZERO_z;
+void* BSTArray_Add_BSPathingNode(void*, void*, void*);
+void* BSPathingLocation_ctor_2(void*, void*);
+void* BSPathingLocation_ctor_NiPoint3_BSNavmeshInfo(void*, void*, void*);
+void* BSPathingLocation_dtor(void*);
+void* BSNavmesh_QNavmeshInfo(void*);
+
+void MakePathFromNodeCenters(Object* arNodes, Object2* arPathSoFar)
+{
+    unsigned char loc[48];
+    unsigned char tmp2[48];
+    StackObj20 point;
+    uint32_t i = 0;
+    if ((&arNodes->m18)[0] > i)
+    {
+        uint8_t* pathBase = (uint8_t*)arPathSoFar + 0x90;
+        do
+        {
+            void* entries = arNodes->m8;
+            uint64_t offset = (uint64_t)i << 5;
+            BSPathingLocation_ctor_NiPoint3_BSNavmeshInfo(loc, (uint8_t*)entries + 0x10 + offset, (BSNavmesh_QNavmeshInfo(*(void**)((uint8_t*)entries + offset))));
+            point.m0 = NiPoint3_ZERO;
+            point.m4 = NiPoint3_ZERO_y;
+            point.m8 = NiPoint3_ZERO_z;
+            void* copy = BSPathingLocation_ctor_2(tmp2, loc);
+            BSTArray_Add_BSPathingNode(pathBase, copy, &point);
+            BSPathingLocation_dtor(loc);
+        } while (++i < arNodes->m18);
+    }
+}
+}   // namespace ns_MakePathFromNodeCenters
+
+// @f4 0x142527f60
+namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x8];
+    void* m8;
+    int m10;
+    uint8_t pad14[0x4];
+    unsigned char m18;
+};
+
+struct StackObj20
+{
+    void* m0;
+    void* m8;
+};
+
+extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
+extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
+extern float NiPoint3_ZERO;
+int BSTArrayBase_AddUninitialized(void*, void*, int, int);
+void* BSPathingLocation_ctor_2(void*, void*);
+void BSPathingLocation_dtor(void*);
+void BSPathingNode_ctor_BSPathingLocation_NiPoint3(void*, void*, const float&);
+
+int BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(Object* apArg1, void* apArg2)
+{
+    StackObj20 tmp;
+    unsigned char tmp2[48];
+    int value = apArg1->m10;
+    tmp.m8 = apArg1;
+    tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    unsigned int result = BSTArrayBase_AddUninitialized(&apArg1->m18, &tmp, value, 0x48);
+    tmp.m0 = BSTArrayBase_IAllocatorFunctor_vftable;
+    if (result != -1)
+    {
+        void* result2 = BSPathingLocation_ctor_2(tmp2, apArg2);
+        uint64_t offset = (uint64_t)result * 9;
+        if (((uint8_t*)apArg1->m8 + offset * 8) != 0)
+        {
+            BSPathingNode_ctor_BSPathingLocation_NiPoint3((uint8_t*)apArg1->m8 + offset * 8, result2, NiPoint3_ZERO);
+        }
+        BSPathingLocation_dtor(result2);
+    }
+    BSPathingLocation_dtor(apArg2);
+    return result;
+}
+}   // namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation
+
 // @f4 0x142528010
 namespace ns_BSTArray_ConstructItems_BSPathBuilder {
 class NiPoint3 {
@@ -1267,12 +1915,12 @@ void BSTArray<BSPathBuilderMeander::NodeData, BSScrapArrayAllocator>::ConstructI
 }   // namespace ns_BSTArray_ConstructItems_BSPathBuilder
 
 // @f4 0x1425281a0
-namespace ns_BSTArray_ConstructItems_u_int_u_int_BSPathingLocation_BSPathBuilder {
-extern uint8_t NiPoint3_ZERO_2[];
+namespace ns_BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation {
+extern uint8_t NiPoint3_ZERO[];
 extern void BSPathingLocation_dtor(uint64_t);
 extern void BSPathingNode_ctor_BSPathingLocation_NiPoint3(uint64_t, uint64_t, uint64_t);
 
-void BSTArray_ConstructItems_BSPathBuilder(int64_t argument1,uint64_t argument2,uint32_t argument3,uint64_t argument4)
+void BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation(int64_t argument1,uint64_t argument2,uint32_t argument3,uint64_t argument4)
 {
   int64_t value1;
   uint64_t value2;
@@ -1282,7 +1930,7 @@ void BSTArray_ConstructItems_BSPathBuilder(int64_t argument1,uint64_t argument2,
     value2 = (uint64_t)argument3;
     do {
       if (value1 != 0) {
-        BSPathingNode_ctor_BSPathingLocation_NiPoint3((uint64_t)(value1), (uint64_t)(argument4), (uint64_t)(NiPoint3_ZERO_2));
+        BSPathingNode_ctor_BSPathingLocation_NiPoint3((uint64_t)(value1), (uint64_t)(argument4), (uint64_t)(NiPoint3_ZERO));
       }
       value1 = value1 + 0x48;
       value2 = value2 - 1;
@@ -1291,7 +1939,7 @@ void BSTArray_ConstructItems_BSPathBuilder(int64_t argument1,uint64_t argument2,
   BSPathingLocation_dtor((uint64_t)(argument4));
   return;
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_BSPathingLocation_BSPathBuilder
+}   // namespace ns_BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation
 
 // @f4 0x142528200
 namespace ns_Find_bool_ArrayEqualFunctor_bool_bool_BSScrapArrayAllocator_bool {
@@ -1348,7 +1996,7 @@ int Find_bool_BSScrapArrayAllocator_bool(const Array* array, const uint8_t* key,
 }   // namespace ns_Find_bool_BSScrapArrayAllocator_bool
 
 // @f4 0x1425282a0
-namespace ns_BSTScatterTableKernel_GetAt_BSPathBuilder {
+namespace ns_BSTScatterTableKernel_GetAt_BSNavmesh_NoOpPreviousValueFunctor {
 struct HashEntry
 {
     unsigned int key;
@@ -1366,7 +2014,7 @@ struct HashTable
     HashEntry* sentinel;
 };
 
-bool BSTScatterTableKernel_GetAt_BSPathBuilder(HashTable* table, HashEntry* entries, unsigned int hash, const unsigned int* key)
+bool BSTScatterTableKernel_GetAt_BSNavmesh_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, unsigned int hash, const unsigned int* key)
 {
     HashEntry* found = 0;
     HashEntry* entry;
@@ -1384,10 +2032,10 @@ bool BSTScatterTableKernel_GetAt_BSPathBuilder(HashTable* table, HashEntry* entr
     }
     return found ? true : false;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSPathBuilder
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSNavmesh_NoOpPreviousValueFunctor
 
 // @f4 0x142528300
-namespace ns_BSTScatterTableBase_KillTable_BSPathBuilder {
+namespace ns_BSTScatterTableBase_KillTable_BSNavmesh {
 // A shared object released by reference count.  src: reasoned name
 struct SharedObject
 {
@@ -1420,7 +2068,7 @@ typedef void (*EntryCallback)(MapEntry* entry, SharedObject** value);
 
 void ScrapHeap_Deallocate(void* allocator, void* memory);
 
-void BSTScatterTableBase_KillTable_BSPathBuilder(HashMap* map, EntryCallback callback, bool freeBuckets)
+void BSTScatterTableBase_KillTable_BSNavmesh(HashMap* map, EntryCallback callback, bool freeBuckets)
 {
     MapEntry* entry = map->buckets;
     if (entry != 0) {
@@ -1449,17 +2097,17 @@ void BSTScatterTableBase_KillTable_BSPathBuilder(HashMap* map, EntryCallback cal
     map->unk08 = map->count;
     map->unk0c = map->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BSPathBuilder
+}   // namespace ns_BSTScatterTableBase_KillTable_BSNavmesh
 
 // @f4 0x1425283c0
-namespace ns_AutoRegisterPathBuilderFactory_ctor_BSPathBuilder {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-extern "C" void* BSTSingletonImplicit_QInstance_QuestPathingRequest_2();
+namespace ns_AutoRegisterPathBuilderFactory_ctor_BSPathingRequest {
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+extern "C" void* BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase();
 extern "C" bool BSTScatterTableKernel_SetAt_QuestPathingRequest_2(void* table, void* buckets, uint32_t hash, const uint32_t* key, void** subject, uint8_t* result);
-extern "C" void BSTScatterTableBase_Rehash_QuestPathingRequest_2(void* table);
+extern "C" void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(void* table);
 
 // The class virtual table installed by the factory.  src: RTTI (class key)
-extern "C" uint8_t AutoRegisterPathBuilderFactory_vftable_7[];
+extern "C" uint8_t AutoRegisterPathBuilderFactory_vftable_BSPathingRequest[];
 
 // The path builder registry: a header, then the counted table whose bucket block sits at 0x618.  src: reasoned name
 struct PathRegistry {
@@ -1475,35 +2123,35 @@ struct PathBuilderFactory {
 // Registers the factory for the given class id, growing the table until it accepts it.  src: reasoned name
 PathBuilderFactory* PathBuilderFactory_Init(PathBuilderFactory* self, uint32_t classId)
 {
-    *(void**)self = AutoRegisterPathBuilderFactory_vftable_7;
+    *(void**)self = AutoRegisterPathBuilderFactory_vftable_BSPathingRequest;
     void* subject = self;
     __declspec(align(8)) uint32_t hash;
     // one-byte out flag of the table insert; only its address is passed
     uint8_t result;
     uint32_t key = classId;
 
-    PathRegistry* registry = (PathRegistry*)((char*)BSTSingletonImplicit_QInstance_QuestPathingRequest_2() + 8);
+    PathRegistry* registry = (PathRegistry*)((char*)BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase() + 8);
 
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t h = hash;
 
     while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(registry, registry->buckets, h, &classId, &subject, &result))
-        BSTScatterTableBase_Rehash_QuestPathingRequest_2(registry);
+        BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(registry);
 
     return self;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_BSPathBuilder
+}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_BSPathingRequest
 
 // @f4 0x142528480
-namespace ns_BSScrapArray_int_ctor_u_int_u_int {
+namespace ns_BSScrapArray_int_ctor_BSPathBuilder {
 void BSTArray_int_BSScrapArrayAllocator_ctor(void* apThis);
 
-void* BSScrapArray_int_ctor_u_int_u_int(void* apThis)
+void* BSScrapArray_int_ctor_BSPathBuilder(void* apThis)
 {
 	BSTArray_int_BSScrapArrayAllocator_ctor(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScrapArray_int_ctor_u_int_u_int
+}   // namespace ns_BSScrapArray_int_ctor_BSPathBuilder
 
 // @f4 0x1425284a0
 namespace ns_BSScrapArray_BSPathBuilder_ApplyMeanderSettings_5_NodeData_ctor {
@@ -1570,30 +2218,30 @@ InitializedOwner* BSScrapArray_BSPathBuilder_ApplyMeanderSettings_5_WaveSettings
 }   // namespace ns_BSScrapArray_BSPathBuilder_ApplyMeanderSettings_5_WaveSettings_ctor
 
 // @f4 0x142528550
-namespace ns_BSScrapArray_bool_ctor_u_int_u_int {
-void BSTArray_bool_BSScrapArrayAllocator_ctor_u_int_u_int(void* apThis);
+namespace ns_BSScrapArray_bool_ctor_BSPathBuilder {
+void BSTArray_bool_BSScrapArrayAllocator_ctor_BSPathBuilder(void* apThis);
 
-void* BSScrapArray_bool_ctor_u_int_u_int(void* apThis)
+void* BSScrapArray_bool_ctor_BSPathBuilder(void* apThis)
 {
-	BSTArray_bool_BSScrapArrayAllocator_ctor_u_int_u_int(apThis);
+	BSTArray_bool_BSScrapArrayAllocator_ctor_BSPathBuilder(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScrapArray_bool_ctor_u_int_u_int
+}   // namespace ns_BSScrapArray_bool_ctor_BSPathBuilder
 
 // @f4 0x142528570
-namespace ns_BSTArray_int_BSScrapArrayAllocator_ctor_u_int_u_int {
+namespace ns_BSTArray_int_BSScrapArrayAllocator_ctor_BSPathBuilder {
 extern "C" {
     extern void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
     void __fastcall BSTArrayBase_ctor(void* scrap);
     bool __fastcall BSTArrayBase_InitialReserve(void* scrap, void* functor, uint32_t count, uint32_t elemSz);
 }
 
-struct _142528570_Functor {
+struct Functor {
     void* vtbl;
     void* target;
 };
 
-struct _142528570_Arr {
+struct Arr {
     void* data;
     uint64_t f08;
     uint32_t f10;
@@ -1601,16 +2249,16 @@ struct _142528570_Arr {
     uint32_t size;
 
     // src: reasoned name
-    _142528570_Arr* __fastcall InitCap(uint32_t a, uint32_t b);
+    Arr* __fastcall InitCap(uint32_t a, uint32_t b);
 };
 
 // Initializes scrap array fields and reserves capacity up to max(a, b).
-_142528570_Arr* __fastcall _142528570_Arr::InitCap(uint32_t a, uint32_t b) {
+Arr* __fastcall Arr::InitCap(uint32_t a, uint32_t b) {
     data = 0;
     f08 = 0;
     f10 = 0;
     BSTArrayBase_ctor(&size);
-    _142528570_Functor fn;
+    Functor fn;
     fn.vtbl = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     size = 0;
     fn.target = this;
@@ -1621,14 +2269,14 @@ _142528570_Arr* __fastcall _142528570_Arr::InitCap(uint32_t a, uint32_t b) {
     }
     return this;
 }
-}   // namespace ns_BSTArray_int_BSScrapArrayAllocator_ctor_u_int_u_int
+}   // namespace ns_BSTArray_int_BSScrapArrayAllocator_ctor_BSPathBuilder
 
 // @f4 0x142528600
-namespace ns_BSTArray_ctor_BSPathBuilder {
+namespace ns_BSTArray_ctor_NodeData {
 struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
-InitializedOwner* BSTArray_ctor_BSPathBuilder(InitializedOwner* self)
+InitializedOwner* BSTArray_ctor_NodeData(InitializedOwner* self)
 {
     self->first = nullptr;
     self->second = nullptr;
@@ -1636,14 +2284,14 @@ InitializedOwner* BSTArray_ctor_BSPathBuilder(InitializedOwner* self)
     BSTArrayBase_ctor(&self->childStorage);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_BSPathBuilder
+}   // namespace ns_BSTArray_ctor_NodeData
 
 // @f4 0x142528630
-namespace ns_BSTArray_ctor_BSPathBuilder_2 {
+namespace ns_BSTArray_ctor_NodeLocationData {
 struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
-InitializedOwner* BSTArray_ctor_BSPathBuilder_2(InitializedOwner* self)
+InitializedOwner* BSTArray_ctor_NodeLocationData(InitializedOwner* self)
 {
     self->first = nullptr;
     self->second = nullptr;
@@ -1651,7 +2299,7 @@ InitializedOwner* BSTArray_ctor_BSPathBuilder_2(InitializedOwner* self)
     BSTArrayBase_ctor(&self->childStorage);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_BSPathBuilder_2
+}   // namespace ns_BSTArray_ctor_NodeLocationData
 
 // @f4 0x142528660
 namespace ns_BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_ctor {
@@ -1661,12 +2309,12 @@ extern "C" {
     bool __fastcall BSTArrayBase_InitialReserve(void* scrap, void* functor, uint32_t count, uint32_t elemSz);
 }
 
-struct _142528660_Functor {
+struct Functor {
     void* vtbl;
     void* target;
 };
 
-struct _142528660_Arr {
+struct Arr {
     void* data;
     uint64_t f08;
     uint32_t f10;
@@ -1674,16 +2322,16 @@ struct _142528660_Arr {
     uint32_t size;
 
     // src: reasoned name
-    _142528660_Arr* __fastcall InitCap(uint32_t a, uint32_t b);
+    Arr* __fastcall InitCap(uint32_t a, uint32_t b);
 };
 
 // Initializes scrap array fields and reserves capacity up to max(a, b).
-_142528660_Arr* __fastcall _142528660_Arr::InitCap(uint32_t a, uint32_t b) {
+Arr* __fastcall Arr::InitCap(uint32_t a, uint32_t b) {
     data = 0;
     f08 = 0;
     f10 = 0;
     BSTArrayBase_ctor(&size);
-    _142528660_Functor fn;
+    Functor fn;
     fn.vtbl = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     size = 0;
     fn.target = this;
@@ -1697,11 +2345,11 @@ _142528660_Arr* __fastcall _142528660_Arr::InitCap(uint32_t a, uint32_t b) {
 }   // namespace ns_BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_ctor
 
 // @f4 0x1425286f0
-namespace ns_BSTArray_ctor_BSPathBuilder_3 {
+namespace ns_BSTArray_ctor_WaveSettings {
 struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
-InitializedOwner* BSTArray_ctor_BSPathBuilder_3(InitializedOwner* self)
+InitializedOwner* BSTArray_ctor_WaveSettings(InitializedOwner* self)
 {
     self->first = nullptr;
     self->second = nullptr;
@@ -1709,22 +2357,22 @@ InitializedOwner* BSTArray_ctor_BSPathBuilder_3(InitializedOwner* self)
     BSTArrayBase_ctor(&self->childStorage);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_BSPathBuilder_3
+}   // namespace ns_BSTArray_ctor_WaveSettings
 
 // @f4 0x142528720
-namespace ns_BSTArray_bool_BSScrapArrayAllocator_ctor_u_int_u_int {
+namespace ns_BSTArray_bool_BSScrapArrayAllocator_ctor_BSPathBuilder {
 extern "C" {
     extern void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
     void __fastcall BSTArrayBase_ctor(void* scrap);
     bool __fastcall BSTArrayBase_InitialReserve(void* scrap, void* functor, uint32_t count, uint32_t elemSz);
 }
 
-struct _142528720_Functor {
+struct Functor {
     void* vtbl;
     void* target;
 };
 
-struct _142528720_Arr {
+struct Arr {
     void* data;
     uint64_t f08;
     uint32_t f10;
@@ -1732,16 +2380,16 @@ struct _142528720_Arr {
     uint32_t size;
 
     // src: reasoned name
-    _142528720_Arr* __fastcall InitCap(uint32_t a, uint32_t b);
+    Arr* __fastcall InitCap(uint32_t a, uint32_t b);
 };
 
 // Initializes scrap array fields and reserves capacity up to max(a, b).
-_142528720_Arr* __fastcall _142528720_Arr::InitCap(uint32_t a, uint32_t b) {
+Arr* __fastcall Arr::InitCap(uint32_t a, uint32_t b) {
     data = 0;
     f08 = 0;
     f10 = 0;
     BSTArrayBase_ctor(&size);
-    _142528720_Functor fn;
+    Functor fn;
     fn.vtbl = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     size = 0;
     fn.target = this;
@@ -1752,51 +2400,51 @@ _142528720_Arr* __fastcall _142528720_Arr::InitCap(uint32_t a, uint32_t b) {
     }
     return this;
 }
-}   // namespace ns_BSTArray_bool_BSScrapArrayAllocator_ctor_u_int_u_int
+}   // namespace ns_BSTArray_bool_BSScrapArrayAllocator_ctor_BSPathBuilder
 
 // @f4 0x1425287b0
-namespace ns_BSTDefaultScrapScatterTable_ctor_BSPathBuilder {
-void BSTScatterTableBase_ctor_BSPathBuilder(void* apThis);
+namespace ns_BSTDefaultScrapScatterTable_ctor_BSNavmesh {
+void BSTScatterTableBase_ctor_BSNavmesh(void* apThis);
 
-void* BSTDefaultScrapScatterTable_ctor_BSPathBuilder(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_BSNavmesh(void* apThis)
 {
-	BSTScatterTableBase_ctor_BSPathBuilder(apThis);
+	BSTScatterTableBase_ctor_BSNavmesh(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTDefaultScrapScatterTable_ctor_BSPathBuilder
+}   // namespace ns_BSTDefaultScrapScatterTable_ctor_BSNavmesh
 
 // @f4 0x1425287d0
-namespace ns_BSTHashMapBase_ctor_BSPathBuilder {
+namespace ns_BSTHashMapBase_ctor_BSNavmesh {
 struct WrappedMemberOwner;
-void BSTScatterTableBase_ctor_BSPathBuilder(void* member);
+void BSTScatterTableBase_ctor_BSNavmesh(void* member);
 
 struct WrappedMemberOwner
 {
     void* unk00;
     void* member;
 
-    WrappedMemberOwner* BSTHashMapBase_ctor_BSPathBuilder();
+    WrappedMemberOwner* BSTHashMapBase_ctor_BSNavmesh();
 };
 
 // Initializes the member at +8 and returns the object; real name unknown.
-WrappedMemberOwner* WrappedMemberOwner::BSTHashMapBase_ctor_BSPathBuilder()
+WrappedMemberOwner* WrappedMemberOwner::BSTHashMapBase_ctor_BSNavmesh()
 {
-    BSTScatterTableBase_ctor_BSPathBuilder(&member);
+    BSTScatterTableBase_ctor_BSNavmesh(&member);
     return this;
 }
-}   // namespace ns_BSTHashMapBase_ctor_BSPathBuilder
+}   // namespace ns_BSTHashMapBase_ctor_BSNavmesh
 
 // @f4 0x1425287f0
-namespace ns_BSTScatterTableBase_ctor_BSPathBuilder {
+namespace ns_BSTScatterTableBase_ctor_BSNavmesh {
 class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t BSTScatterTableKernel_deadbeef_392;
+extern uint32_t BSTScatterTableKernel_deadbeef_BSNavmesh;
 extern void MemoryManager_UpdateInitState(MemoryManager* mgr, int32_t* initFlag);
-extern void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, size_t size, uint32_t align);
+extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, uint32_t align);
 
 struct ScrapEntry {
     uint64_t payload[2];
@@ -1853,26 +2501,26 @@ static inline uint32_t CalcPow2Cap(uint32_t initialSize) {
 ScrapTable::ScrapTable(uint32_t initialSize)
     : capacity(CalcPow2Cap(initialSize)),
       freeCount(capacity),
-      sentinel(&BSTScatterTableKernel_deadbeef_392),
+      sentinel(&BSTScatterTableKernel_deadbeef_BSNavmesh),
       lastFreeIndex(capacity)
 {
     storage.entries = initialSize != 0
-        ? static_cast<ScrapEntry*>(ScrapHeap_Allocate_u_int64_u_int64(storage.heap, static_cast<size_t>(capacity) * sizeof(ScrapEntry), 0x10))
+        ? static_cast<ScrapEntry*>(ScrapHeap_Allocate(storage.heap, static_cast<size_t>(capacity) * sizeof(ScrapEntry), 0x10))
         : 0;
     if (initialSize != 0) {
         ClearEntries();
     }
 }
-}   // namespace ns_BSTScatterTableBase_ctor_BSPathBuilder
+}   // namespace ns_BSTScatterTableBase_ctor_BSNavmesh
 
 // @f4 0x142528930
-namespace ns_BSTScatterTableScrapAllocator_ctor_BSPathBuilder {
+namespace ns_BSTScatterTableScrapAllocator_ctor_BSNavmesh {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_BSPathBuilder(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_BSNavmesh(void* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -1882,27 +2530,27 @@ void* BSTScatterTableScrapAllocator_ctor_BSPathBuilder(void* apArg1)
     *reinterpret_cast<void**>(apArg1) = result;
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableScrapAllocator_ctor_BSPathBuilder
+}   // namespace ns_BSTScatterTableScrapAllocator_ctor_BSNavmesh
 
 // @f4 0x142528970
-namespace ns_BSTScrapHashMap_ctor_BSPathBuilder {
-void BSTScatterTableBase_ctor_BSPathBuilder(void*);
+namespace ns_BSTScrapHashMap_ctor_BSNavmesh {
+void BSTScatterTableBase_ctor_BSNavmesh(void*);
 
-void* BSTScrapHashMap_ctor_BSPathBuilder(void* apArg1)
+void* BSTScrapHashMap_ctor_BSNavmesh(void* apArg1)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSPathBuilder(ptr);
+    BSTScatterTableBase_ctor_BSNavmesh(ptr);
     return apArg1;
 }
-}   // namespace ns_BSTScrapHashMap_ctor_BSPathBuilder
+}   // namespace ns_BSTScrapHashMap_ctor_BSNavmesh
 
 // @f4 0x1425289f0
 namespace ns_BSPathBuilder_ApplyMeanderSettings_NodeLocationData_ctor {
-void BSPathingLocation_ctor_void(void* apThis);
+void BSPathingLocation_ctor(void* apThis);
 
 void* BSPathBuilder_ApplyMeanderSettings_NodeLocationData_ctor(void* apThis)
 {
-	BSPathingLocation_ctor_void(apThis);
+	BSPathingLocation_ctor(apThis);
 	return apThis;
 }
 }   // namespace ns_BSPathBuilder_ApplyMeanderSettings_NodeLocationData_ctor
@@ -2028,7 +2676,7 @@ void AllocatorArray::BSScrapArray_BSPathBuilder_ApplyMeanderSettings_5_WaveSetti
 }   // namespace ns_BSScrapArray_BSPathBuilder_ApplyMeanderSettings_5_WaveSettings_dtor
 
 // @f4 0x142528b10
-namespace ns_BSTArray_dtor_BSPathBuilder {
+namespace ns_BSTArray_dtor_NodeData {
 // An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
 struct ArrayCount {
     uint32_t size;
@@ -2041,14 +2689,14 @@ struct AllocatorArray {
     uint32_t unknown014;
     ArrayCount count;
 
-    void BSTArray_dtor_BSPathBuilder();
+    void BSTArray_dtor_NodeData();
 };
 
 void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_dtor_BSPathBuilder()
+void AllocatorArray::BSTArray_dtor_NodeData()
 {
     if (data) {
         BSScrapArrayAllocator_Deallocate(this);
@@ -2056,15 +2704,15 @@ void AllocatorArray::BSTArray_dtor_BSPathBuilder()
     }
     BSTArrayBase_dtor(&count);
 }
-}   // namespace ns_BSTArray_dtor_BSPathBuilder
+}   // namespace ns_BSTArray_dtor_NodeData
 
 // @f4 0x142528b40
-namespace ns_BSTArray_dtor_BSPathBuilder_2 {
+namespace ns_BSTArray_dtor_NodeLocationData {
 extern void BSPathingLocation_dtor(void* elem);
 extern void BSScrapArrayAllocator_Deallocate(void* self);
 extern void BSTArrayBase_dtor(void* base);
 
-void BSTArray_dtor_BSPathBuilder_2(void* self)
+void BSTArray_dtor_NodeLocationData(void* self)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint8_t* data = *reinterpret_cast<uint8_t**>(base + 0x8);
@@ -2083,7 +2731,7 @@ void BSTArray_dtor_BSPathBuilder_2(void* self)
     }
     BSTArrayBase_dtor(base + 0x18);
 }
-}   // namespace ns_BSTArray_dtor_BSPathBuilder_2
+}   // namespace ns_BSTArray_dtor_NodeLocationData
 
 // @f4 0x142528ba0
 namespace ns_BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_dtor {
@@ -2117,7 +2765,7 @@ void AllocatorArray::BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAlloc
 }   // namespace ns_BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_dtor
 
 // @f4 0x142528bd0
-namespace ns_BSTArray_dtor_BSPathBuilder_3 {
+namespace ns_BSTArray_dtor_WaveSettings {
 // An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
 struct ArrayCount {
     uint32_t size;
@@ -2130,14 +2778,14 @@ struct AllocatorArray {
     uint32_t unknown014;
     ArrayCount count;
 
-    void BSTArray_dtor_BSPathBuilder_3();
+    void BSTArray_dtor_WaveSettings();
 };
 
 void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_dtor_BSPathBuilder_3()
+void AllocatorArray::BSTArray_dtor_WaveSettings()
 {
     if (data) {
         BSScrapArrayAllocator_Deallocate(this);
@@ -2145,10 +2793,10 @@ void AllocatorArray::BSTArray_dtor_BSPathBuilder_3()
     }
     BSTArrayBase_dtor(&count);
 }
-}   // namespace ns_BSTArray_dtor_BSPathBuilder_3
+}   // namespace ns_BSTArray_dtor_WaveSettings
 
 // @f4 0x142528c20
-namespace ns_BSTScatterTableBase_dtor_BSPathBuilder {
+namespace ns_BSTScatterTableBase_dtor_BSNavmesh {
 // A shared object released by reference count.  src: reasoned name
 struct SharedObject
 {
@@ -2178,9 +2826,9 @@ struct HashMap
 };
 
 void ScrapHeap_Deallocate(void* allocator, void* memory);
-void BSTScatterTableKernel_NoOpFunctor_BSPathBuilder(MapEntry* entry, SharedObject** value);
+void BSTScatterTableKernel_NoOpFunctor_BSNavmesh(MapEntry* entry, SharedObject** value);
 
-void BSTScatterTableBase_dtor_BSPathBuilder(HashMap* map)
+void BSTScatterTableBase_dtor_BSNavmesh(HashMap* map)
 {
     MapEntry* entry = map->buckets;
     if (entry != 0) {
@@ -2189,7 +2837,7 @@ void BSTScatterTableBase_dtor_BSPathBuilder(HashMap* map)
             do {
                 --remaining;
                 if (entry->next != 0) {
-                    BSTScatterTableKernel_NoOpFunctor_BSPathBuilder(entry, &entry->value);
+                    BSTScatterTableKernel_NoOpFunctor_BSNavmesh(entry, &entry->value);
                     SharedObject* object = entry->value;
                     entry->next = 0;
                     if (object && _InterlockedDecrement(&object->refCount) == 0)
@@ -2209,10 +2857,10 @@ void BSTScatterTableBase_dtor_BSPathBuilder(HashMap* map)
         map->unk0c = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_BSPathBuilder
+}   // namespace ns_BSTScatterTableBase_dtor_BSNavmesh
 
 // @f4 0x142528e00
-namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_BSPathBuilder {
+namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_BSPathingRequest {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2226,10 +2874,10 @@ class IPathBuilderFactoryBase
 public:
 	virtual ~IPathBuilderFactoryBase() {}
 
-	void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_BSPathBuilder(unsigned int flags);
+	void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_BSPathingRequest(unsigned int flags);
 };
 
-void* IPathBuilderFactoryBase::AutoRegisterPathBuilderFactory_scalar_deleting_dtor_BSPathBuilder(unsigned int flags)
+void* IPathBuilderFactoryBase::AutoRegisterPathBuilderFactory_scalar_deleting_dtor_BSPathingRequest(unsigned int flags)
 {
 	this->IPathBuilderFactoryBase::~IPathBuilderFactoryBase();
 	if (flags & 1) {
@@ -2239,10 +2887,10 @@ void* IPathBuilderFactoryBase::AutoRegisterPathBuilderFactory_scalar_deleting_dt
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_BSPathBuilder
+}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_BSPathingRequest
 
 // @f4 0x142528e50
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPathBuilder {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSNavmesh {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" int32_t MemoryManager_Instance_uiinitFence;
@@ -2255,13 +2903,13 @@ struct RefCounted {
     volatile long refCount;
 };
 
-struct BSTScatterTableEntry_scalar_deleting_dtor_Pathfind_Struct {
+struct BSTScatterTableEntry_scalar_deleting_dtor_PathingCellInfo_Struct {
     uint64_t unk00;
     RefCounted* ptr08;
     uint64_t unk10;
 };
 
-extern "C" BSTScatterTableEntry_scalar_deleting_dtor_Pathfind_Struct* BSTScatterTableEntry_scalar_deleting_dtor_BSPathBuilder(BSTScatterTableEntry_scalar_deleting_dtor_Pathfind_Struct* self, int32_t flags)
+extern "C" BSTScatterTableEntry_scalar_deleting_dtor_PathingCellInfo_Struct* BSTScatterTableEntry_scalar_deleting_dtor_BSNavmesh(BSTScatterTableEntry_scalar_deleting_dtor_PathingCellInfo_Struct* self, int32_t flags)
 {
     self->unk10 = 0;
     RefCounted* obj = self->ptr08;
@@ -2279,7 +2927,7 @@ extern "C" BSTScatterTableEntry_scalar_deleting_dtor_Pathfind_Struct* BSTScatter
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPathBuilder
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSNavmesh
 
 // @f4 0x142528ed0
 namespace ns_BSPathBuilder_scalar_deleting_dtor {
@@ -2358,7 +3006,7 @@ void* BSPathBuilder_ApplyMeanderSettings_NodeLocationData_scalar_deleting_dtor(v
 }   // namespace ns_BSPathBuilder_ApplyMeanderSettings_NodeLocationData_scalar_deleting_dtor
 
 // @f4 0x142528fe0
-namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_void {
+namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_BSPathBuilder {
 // The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
 class BSScrapArrayAllocator {
 public:
@@ -2371,20 +3019,20 @@ public:
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
 public:
-    uint32_t BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_void();
+    uint32_t BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_BSPathBuilder();
 };
 
 // Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_void()
+uint32_t Array::BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_BSPathBuilder()
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
     return AddUninitialized(functor, oldCapacity, 32);
 }
-}   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_void
+}   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_BSPathBuilder
 
 // @f4 0x142529020
-namespace ns_BSTArray_Add_BSPathBuilder_ApplyMeanderSettings_void_5_NodeData {
+namespace ns_BSTArray_Add_NodeData {
 // `BSPathBuilder::ApplyMeanderSettings(void)'::`5'::NodeData
 struct BSPathBuilder_ApplyMeanderSettingsVoid_5_NodeData {
     uint32_t value0;
@@ -2410,7 +3058,7 @@ uint32_t BSPathBuilder_ApplyMeanderSettingsVoid_5_NodeDataArrayScrap::Add(const 
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSPathBuilder_ApplyMeanderSettings_void_5_NodeData
+}   // namespace ns_BSTArray_Add_NodeData
 
 // @f4 0x1425290a0
 namespace ns_BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_Add {
@@ -2441,7 +3089,7 @@ uint32_t BSPathBuilder_VirtualNodeSegmentArrayScrap::Add(const BSPathBuilder_Vir
 }   // namespace ns_BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_Add
 
 // @f4 0x142529120
-namespace ns_BSTArray_Add_BSPathBuilder_ApplyMeanderSettings_void_5_WaveSettings {
+namespace ns_BSTArray_Add_WaveSettings {
 // `BSPathBuilder::ApplyMeanderSettings(void)'::`5'::WaveSettings
 struct BSPathBuilder_ApplyMeanderSettingsVoid_5_WaveSettings {
     uint32_t value0;
@@ -2466,7 +3114,7 @@ uint32_t BSPathBuilder_ApplyMeanderSettingsVoid_5_WaveSettingsArrayScrap::Add(co
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSPathBuilder_ApplyMeanderSettings_void_5_WaveSettings
+}   // namespace ns_BSTArray_Add_WaveSettings
 
 // @f4 0x1425291a0
 namespace ns_BSTArray_bool_BSScrapArrayAllocator_Add_BSPathBuilder {
@@ -2489,7 +3137,7 @@ uint32_t BoolArrayScrap::Add(bool&& item)
 }   // namespace ns_BSTArray_bool_BSScrapArrayAllocator_Add_BSPathBuilder
 
 // @f4 0x142529200
-namespace ns_BSTArray_AddUninitialized_BSPathBuilder {
+namespace ns_BSTArray_AddUninitialized_NodeData {
 struct BSPathBuilder_ApplyMeanderSettingsVoid_5_NodeData;  // `BSPathBuilder::ApplyMeanderSettings(void)'::`5'::NodeData
 class ScrapHeap;
 
@@ -2505,10 +3153,10 @@ uint32_t BSPathBuilder_ApplyMeanderSettingsVoid_5_NodeDataArrayScrap::AddUniniti
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(`BSPathBuilder::ApplyMeanderSettings(void)'::`5'::NodeData) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSPathBuilder
+}   // namespace ns_BSTArray_AddUninitialized_NodeData
 
 // @f4 0x142529240
-namespace ns_BSTArray_AddUninitialized_BSPathBuilder_2 {
+namespace ns_BSTArray_AddUninitialized_VirtualNodeSegment {
 struct BSPathBuilder_VirtualNodeSegment;  // BSPathBuilder::VirtualNodeSegment
 class ScrapHeap;
 
@@ -2524,10 +3172,10 @@ uint32_t BSPathBuilder_VirtualNodeSegmentArrayScrap::AddUninitialized()
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 12  /* sizeof(BSPathBuilder::VirtualNodeSegment) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSPathBuilder_2
+}   // namespace ns_BSTArray_AddUninitialized_VirtualNodeSegment
 
 // @f4 0x142529280
-namespace ns_BSTArray_AddUninitialized_BSPathBuilder_3 {
+namespace ns_BSTArray_AddUninitialized_WaveSettings {
 struct BSPathBuilder_ApplyMeanderSettingsVoid_5_WaveSettings;  // `BSPathBuilder::ApplyMeanderSettings(void)'::`5'::WaveSettings
 class ScrapHeap;
 
@@ -2543,10 +3191,10 @@ uint32_t BSPathBuilder_ApplyMeanderSettingsVoid_5_WaveSettingsArrayScrap::AddUni
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 12  /* sizeof(`BSPathBuilder::ApplyMeanderSettings(void)'::`5'::WaveSettings) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSPathBuilder_3
+}   // namespace ns_BSTArray_AddUninitialized_WaveSettings
 
 // @f4 0x142529340
-namespace ns_AutoRegisterPathBuilderFactory_BuildPath_BSPathBuilder {
+namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathBuilderBSPathingRequest {
 class Request
 {
 public:
@@ -2578,10 +3226,10 @@ struct Factory
     char pad00[8];
     Inner inner;       // 0x08
 
-    bool AutoRegisterPathBuilderFactory_BuildPath_BSPathBuilder(Request** request, HeapPath** path);
+    bool AutoRegisterPathBuilderFactory_BuildPath_PathBuilderBSPathingRequest(Request** request, HeapPath** path);
 };
 
-bool Factory::AutoRegisterPathBuilderFactory_BuildPath_BSPathBuilder(Request** request, HeapPath** path)
+bool Factory::AutoRegisterPathBuilderFactory_BuildPath_PathBuilderBSPathingRequest(Request** request, HeapPath** path)
 {
     bool result;
     if (*request && (*request)->GetType() == BSPathingRequest_GetClassType())
@@ -2606,7 +3254,7 @@ bool Factory::AutoRegisterPathBuilderFactory_BuildPath_BSPathBuilder(Request** r
     }
     return result;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_BSPathBuilder
+}   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathBuilderBSPathingRequest
 
 // @f4 0x142529420
 namespace ns_PathBuilderBSPathingRequest_BuildPath {
@@ -2724,7 +3372,7 @@ bool CheckLineOfSightTriangleFlagFiltersAdapter_CanCrossEdge(Object* object, Ref
 }   // namespace ns_CheckLineOfSightTriangleFlagFiltersAdapter_CanCrossEdge
 
 // @f4 0x142529530
-namespace ns_BSTArray_Clear_BSPathBuilder {
+namespace ns_BSTArray_Clear_NodeData {
 class NiAVObject {
 public:
     uint8_t pad0[0x8];
@@ -2735,10 +3383,10 @@ void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
 
 class NiCamera : public NiAVObject {
 public:
-    void BSTArray_Clear_BSPathBuilder(bool enable);
+    void BSTArray_Clear_NodeData(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_BSPathBuilder(bool enable)
+void NiCamera::BSTArray_Clear_NodeData(bool enable)
 {
     if (unk08) {
         if (enable) {
@@ -2747,10 +3395,10 @@ void NiCamera::BSTArray_Clear_BSPathBuilder(bool enable)
         *((uint32_t*)this + 6) = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_BSPathBuilder
+}   // namespace ns_BSTArray_Clear_NodeData
 
 // @f4 0x142529560
-namespace ns_BSTArray_Clear_BSPathBuilder_2 {
+namespace ns_BSTArray_Clear_NodeLocationData {
 extern "C" void BSPathingLocation_dtor(void*);
 extern "C" void BSScrapArrayAllocator_Deallocate(void*);
 struct Elem {
@@ -2770,7 +3418,7 @@ struct Arr {
     uint32_t unk14;
     uint32_t size;
 };
-void BSTArray_Clear_BSPathBuilder_2(Arr* arr, bool freeMem) {
+void BSTArray_Clear_NodeLocationData(Arr* arr, bool freeMem) {
     Elem* p = arr->data;
     if (p) {
         uint32_t n = arr->size;
@@ -2788,7 +3436,7 @@ void BSTArray_Clear_BSPathBuilder_2(Arr* arr, bool freeMem) {
         arr->size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_BSPathBuilder_2
+}   // namespace ns_BSTArray_Clear_NodeLocationData
 
 // @f4 0x1425295d0
 namespace ns_BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_Clear {
@@ -2817,7 +3465,7 @@ void NiCamera::BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_C
 }   // namespace ns_BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_Clear
 
 // @f4 0x142529600
-namespace ns_BSTArray_Clear_BSPathBuilder_3 {
+namespace ns_BSTArray_Clear_WaveSettings {
 class NiAVObject {
 public:
     uint8_t pad0[0x8];
@@ -2828,10 +3476,10 @@ void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
 
 class NiCamera : public NiAVObject {
 public:
-    void BSTArray_Clear_BSPathBuilder_3(bool enable);
+    void BSTArray_Clear_WaveSettings(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_BSPathBuilder_3(bool enable)
+void NiCamera::BSTArray_Clear_WaveSettings(bool enable)
 {
     if (unk08) {
         if (enable) {
@@ -2840,14 +3488,14 @@ void NiCamera::BSTArray_Clear_BSPathBuilder_3(bool enable)
         *((uint32_t*)this + 6) = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_BSPathBuilder_3
+}   // namespace ns_BSTArray_Clear_WaveSettings
 
 // @f4 0x142529630
 namespace ns_BSTArray_ConstructDefaultItems_BSPathBuilder {
 // `BSPathBuilder::ApplyMeanderSettings(void)'::`41'::NodeLocationData (64 bytes)
 struct BSPathBuilder_ApplyMeanderSettingsVoid_41_NodeLocationData {
     // `BSPathBuilder::ApplyMeanderSettings(void)'::`41'::NodeLocationData::NodeLocationData  // src: modding community (Buffout 4 PDB)
-    void BSPathingLocation_ctor_void();
+    void BSPathingLocation_ctor();
 
     uint8_t bytes[64];
 };
@@ -2864,7 +3512,7 @@ void BSPathBuilder_ApplyMeanderSettingsVoid_41_NodeLocationDataArrayScrap::Const
     BSPathBuilder_ApplyMeanderSettingsVoid_41_NodeLocationData* item = &static_cast<BSPathBuilder_ApplyMeanderSettingsVoid_41_NodeLocationData*>(data)[start];
     for (uint32_t i = 0; i < count; i++) {
         if (item) {
-            item->BSPathingLocation_ctor_void();
+            item->BSPathingLocation_ctor();
         }
         ++item;
     }
@@ -2987,7 +3635,7 @@ void BSPathBuilder_ApplyMeanderSettingsVoid_41_NodeLocationDataArrayScrap::Destr
 }   // namespace ns_BSTArray_DestructItems_BSPathBuilder
 
 // @f4 0x142529900
-namespace ns_BSTScatterTableKernel_GetAt_BSPathBuilder_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSNavmesh_BSTScatterTableScrapAllocator {
 struct TableEntry {
     uint32_t key;
     uint32_t pad04;
@@ -3001,10 +3649,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BSPathBuilder_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSNavmesh_BSTScatterTableScrapAllocator(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSPathBuilder_2(TableEntry* table, uint32_t hash, const uint32_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSNavmesh_BSTScatterTableScrapAllocator(TableEntry* table, uint32_t hash, const uint32_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -3021,7 +3669,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSPathBuilder_2(TableEntry* t
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSPathBuilder_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSNavmesh_BSTScatterTableScrapAllocator
 
 // @f4 0x142529a60
 namespace ns_BSPathingSolution_GetVirtualPathingNodeIndex {
@@ -3094,8 +3742,8 @@ bool BSNavmeshInfo_HasPrefferedConnections(const void* object)
 }   // namespace ns_BSNavmeshInfo_HasPrefferedConnections
 
 // @f4 0x142529ae0
-namespace ns_BSTScatterTableKernel_HashToEntry_BSPathBuilder {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSPathBuilder(void* rcx, uint64_t rdx, uint32_t r8) {
+namespace ns_BSTScatterTableKernel_HashToEntry_BSNavmesh {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSNavmesh(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
     uint64_t mask = static_cast<uint64_t>(r8);
@@ -3105,7 +3753,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSPathBuilder(void* rcx, u
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSPathBuilder
+}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSNavmesh
 
 // @f4 0x142529b00
 namespace ns_BSTArray_InitialReserve_BSPathBuilder {
@@ -3198,7 +3846,7 @@ void ResetAndReserveScrapArrayFor1ByteEntries(uint8_t* fields, uint32_t minimum,
 }   // namespace ns_BSTArray_bool_BSScrapArrayAllocator_InitialSetup
 
 // @f4 0x142529c60
-namespace ns_BSTArray_Insert_u_int_BSPathBuilder_ApplyMeanderSettings_void_5_NodeData {
+namespace ns_BSTArray_Insert_BSPathBuilder {
 struct Elem
 {
     uint32_t a, b, c, d;
@@ -3220,7 +3868,7 @@ public:
 
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* functor, void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
-bool BSTArray_Insert_u_int_BSPathBuilder_ApplyMeanderSettings_void_5_NodeData(ScrapArray* array, uint32_t index, const Elem* item)
+bool BSTArray_Insert_BSPathBuilder(ScrapArray* array, uint32_t index, const Elem* item)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
     void* data = array->data;
@@ -3231,7 +3879,7 @@ bool BSTArray_Insert_u_int_BSPathBuilder_ApplyMeanderSettings_void_5_NodeData(Sc
     }
     return ok;
 }
-}   // namespace ns_BSTArray_Insert_u_int_BSPathBuilder_ApplyMeanderSettings_void_5_NodeData
+}   // namespace ns_BSTArray_Insert_BSPathBuilder
 
 // @f4 0x142529cf0
 namespace ns_BSTArray_InsertUninitialized_BSPathBuilder {
@@ -3271,12 +3919,12 @@ void BSTArray_MoveItems_BSPathBuilder(char* apThis, uint32_t auiDest, uint32_t a
 }   // namespace ns_BSTArray_MoveItems_BSPathBuilder
 
 // @f4 0x142529d60
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPathBuilder {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BSNavmesh {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSPathBuilder()
+void BSTScatterTableKernel_NoOpFunctor_BSNavmesh()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPathBuilder
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSNavmesh
 
 // @f4 0x142529d70
 namespace ns_BSPathingRequest_QActorAttributes {
@@ -3302,7 +3950,7 @@ uint32_t Flags::BSPathingRequest_QAllowUnattachedCell() const
 }   // namespace ns_BSPathingRequest_QAllowUnattachedCell
 
 // @f4 0x142529d90
-namespace ns_BSTHashMapBase_QContainsKey_BSPathBuilder {
+namespace ns_BSTHashMapBase_QContainsKey_BSNavmesh {
 struct Object;
 
 struct Object
@@ -3311,16 +3959,16 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_QContainsKeyImpl_BSPathBuilder(void*);
+void BSTScatterTableBase_QContainsKeyImpl_BSNavmesh(void*);
 
-void BSTHashMapBase_QContainsKey_BSPathBuilder(Object* apArg1)
+void BSTHashMapBase_QContainsKey_BSNavmesh(Object* apArg1)
 {
-    BSTScatterTableBase_QContainsKeyImpl_BSPathBuilder(&apArg1->m8);
+    BSTScatterTableBase_QContainsKeyImpl_BSNavmesh(&apArg1->m8);
 }
-}   // namespace ns_BSTHashMapBase_QContainsKey_BSPathBuilder
+}   // namespace ns_BSTHashMapBase_QContainsKey_BSNavmesh
 
 // @f4 0x142529da0
-namespace ns_BSTScatterTableKernel_QContainsKey_BSPathBuilder {
+namespace ns_BSTScatterTableKernel_QContainsKey_BSNavmesh {
 struct HashEntry
 {
     unsigned int key;
@@ -3338,7 +3986,7 @@ struct HashTable
     HashEntry* sentinel;
 };
 
-bool BSTScatterTableKernel_QContainsKey_BSPathBuilder(HashTable* table, HashEntry* entries, unsigned int hash, const unsigned int* key)
+bool BSTScatterTableKernel_QContainsKey_BSNavmesh(HashTable* table, HashEntry* entries, unsigned int hash, const unsigned int* key)
 {
     HashEntry* found = 0;
     HashEntry* entry;
@@ -3356,10 +4004,10 @@ bool BSTScatterTableKernel_QContainsKey_BSPathBuilder(HashTable* table, HashEntr
     }
     return found ? true : false;
 }
-}   // namespace ns_BSTScatterTableKernel_QContainsKey_BSPathBuilder
+}   // namespace ns_BSTScatterTableKernel_QContainsKey_BSNavmesh
 
 // @f4 0x142529e00
-namespace ns_BSTScatterTableBase_QContainsKeyImpl_BSPathBuilder {
+namespace ns_BSTScatterTableBase_QContainsKeyImpl_BSNavmesh {
 struct HashEntry
 {
     uint32_t key;                     // 0x00
@@ -3377,7 +4025,7 @@ struct HashTable
     HashEntry* entries;     // 0x20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 static inline HashEntry* Find(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key)
 {
@@ -3402,14 +4050,14 @@ static inline HashEntry* Find(HashTable* table, HashEntry* entries, uint32_t has
 }
 
 // True when the table holds an entry for the key.
-bool BSTScatterTableBase_QContainsKeyImpl_BSPathBuilder(HashTable* table, const uint32_t* key)
+bool BSTScatterTableBase_QContainsKeyImpl_BSNavmesh(HashTable* table, const uint32_t* key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
     HashEntry* entry = Find(table, table->entries, hash, key);
     return entry ? true : false;
 }
-}   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_BSPathBuilder
+}   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_BSNavmesh
 
 // @f4 0x142529ed0
 namespace ns_BSTArray_Remove_BSPathBuilder {
@@ -3551,13 +4199,13 @@ void init_DEG_1_BSPathBuilder()
 namespace ns_init_autoRegisterPathBuilderBSPathingRequest {
 extern char autoRegisterPathBuilderBSPathingRequest;
 int BSPathingRequest_GetClassType();
-void AutoRegisterPathBuilderFactory_ctor_BSPathBuilder(void* apThis, int aiValue);
+void AutoRegisterPathBuilderFactory_ctor_BSPathingRequest(void* apThis, int aiValue);
 void atexit_autoRegisterPathBuilderBSPathingRequest();
 int atexit_atonexit(void (*apFunc)());
 
 void init_autoRegisterPathBuilderBSPathingRequest()
 {
-	AutoRegisterPathBuilderFactory_ctor_BSPathBuilder(&autoRegisterPathBuilderBSPathingRequest, BSPathingRequest_GetClassType());
+	AutoRegisterPathBuilderFactory_ctor_BSPathingRequest(&autoRegisterPathBuilderBSPathingRequest, BSPathingRequest_GetClassType());
 	atexit_atonexit(atexit_autoRegisterPathBuilderBSPathingRequest);
 }
 }   // namespace ns_init_autoRegisterPathBuilderBSPathingRequest
@@ -3574,22 +4222,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
-extern Setting bCreateDebugInfo_2;   // INISetting "bCreateDebugInfo:Pathfinding"
+extern Setting bCreateDebugInfo;   // INISetting "bCreateDebugInfo:Pathfinding"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
 void atexit_bCreateDebugInfo();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INISetting "bCreateDebugInfo:Pathfinding": registers it with the INISettingCollection.
-// src: STRING "bCreateDebugInfo:Pathfinding" (the key of the setting at bCreateDebugInfo_2)
+// src: STRING "bCreateDebugInfo:Pathfinding" (the key of the setting at bCreateDebugInfo)
 void InitINISetting_bCreateDebugInfo_Pathfinding()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&bCreateDebugInfo_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INISettingCollection_pCollection->Add(&bCreateDebugInfo);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_bCreateDebugInfo);
 }
 }   // namespace ns_init_bCreateDebugInfo
@@ -3606,22 +4254,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
-extern Setting bUseRayCasts_2;   // INISetting "bUseRayCasts:Pathfinding"
+extern Setting bUseRayCasts;   // INISetting "bUseRayCasts:Pathfinding"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
 void atexit_bUseRayCasts();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INISetting "bUseRayCasts:Pathfinding": registers it with the INISettingCollection.
-// src: STRING "bUseRayCasts:Pathfinding" (the key of the setting at bUseRayCasts_2)
+// src: STRING "bUseRayCasts:Pathfinding" (the key of the setting at bUseRayCasts)
 void InitINISetting_bUseRayCasts_Pathfinding()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&bUseRayCasts_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INISettingCollection_pCollection->Add(&bUseRayCasts);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_bUseRayCasts);
 }
 }   // namespace ns_init_bUseRayCasts
@@ -3638,22 +4286,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
-extern Setting bUseStraightLineCheckFirst_2;   // INISetting "bUseStraightLineCheckFirst:Pathfinding"
+extern Setting bUseStraightLineCheckFirst;   // INISetting "bUseStraightLineCheckFirst:Pathfinding"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
 void atexit_bUseStraightLineCheckFirst();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INISetting "bUseStraightLineCheckFirst:Pathfinding": registers it with the INISettingCollection.
-// src: STRING "bUseStraightLineCheckFirst:Pathfinding" (the key of the setting at bUseStraightLineCheckFirst_2)
+// src: STRING "bUseStraightLineCheckFirst:Pathfinding" (the key of the setting at bUseStraightLineCheckFirst)
 void InitINISetting_bUseStraightLineCheckFirst_Pathfinding()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&bUseStraightLineCheckFirst_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INISettingCollection_pCollection->Add(&bUseStraightLineCheckFirst);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_bUseStraightLineCheckFirst);
 }
 }   // namespace ns_init_bUseStraightLineCheckFirst
@@ -3670,7 +4318,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting bUseTangentSmoothingSC;   // INISetting "bUseTangentSmoothing:Pathfinding"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -3681,11 +4329,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "bUseTangentSmoothing:Pathfinding" (the key of the setting at bUseTangentSmoothingSC)
 void InitINISetting_bUseTangentSmoothing_Pathfinding()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&bUseTangentSmoothingSC);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_bUseTangentSmoothingSC);
 }
 }   // namespace ns_init_bUseTangentSmoothingSC
@@ -3735,7 +4383,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting uSmallNavmeshInfoPathSC;   // INISetting "uiSmallNavmeshInfoPathSC:Pathfinding"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -3746,11 +4394,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "uiSmallNavmeshInfoPathSC:Pathfinding" (the key of the setting at uSmallNavmeshInfoPathSC)
 void InitINISetting_uiSmallNavmeshInfoPathSC_Pathfinding()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&uSmallNavmeshInfoPathSC);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_uSmallNavmeshInfoPathSC);
 }
 }   // namespace ns_init_uSmallNavmeshInfoPathSC
@@ -3782,18 +4430,18 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* bCreateDebugInfo_2;
+extern void* bCreateDebugInfo;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "bCreateDebugInfo:Pathfinding" (the key of the setting at bCreateDebugInfo_2)
+// src: STRING "bCreateDebugInfo:Pathfinding" (the key of the setting at bCreateDebugInfo)
 void DestroyINISetting_bCreateDebugInfo_Pathfinding()
 {
-	bCreateDebugInfo_2 = SettingT_INISettingCollection_vftable;
+	bCreateDebugInfo = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bCreateDebugInfo_2));
-	Setting_dtor(&bCreateDebugInfo_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bCreateDebugInfo));
+	Setting_dtor(&bCreateDebugInfo);
 }
 }   // namespace ns_atexit_bCreateDebugInfo
 
@@ -3811,18 +4459,18 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* bUseRayCasts_2;
+extern void* bUseRayCasts;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "bUseRayCasts:Pathfinding" (the key of the setting at bUseRayCasts_2)
+// src: STRING "bUseRayCasts:Pathfinding" (the key of the setting at bUseRayCasts)
 void DestroyINISetting_bUseRayCasts_Pathfinding()
 {
-	bUseRayCasts_2 = SettingT_INISettingCollection_vftable;
+	bUseRayCasts = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bUseRayCasts_2));
-	Setting_dtor(&bUseRayCasts_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bUseRayCasts));
+	Setting_dtor(&bUseRayCasts);
 }
 }   // namespace ns_atexit_bUseRayCasts
 
@@ -3840,18 +4488,18 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* bUseStraightLineCheckFirst_2;
+extern void* bUseStraightLineCheckFirst;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "bUseStraightLineCheckFirst:Pathfinding" (the key of the setting at bUseStraightLineCheckFirst_2)
+// src: STRING "bUseStraightLineCheckFirst:Pathfinding" (the key of the setting at bUseStraightLineCheckFirst)
 void DestroyINISetting_bUseStraightLineCheckFirst_Pathfinding()
 {
-	bUseStraightLineCheckFirst_2 = SettingT_INISettingCollection_vftable;
+	bUseStraightLineCheckFirst = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bUseStraightLineCheckFirst_2));
-	Setting_dtor(&bUseStraightLineCheckFirst_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bUseStraightLineCheckFirst));
+	Setting_dtor(&bUseStraightLineCheckFirst);
 }
 }   // namespace ns_atexit_bUseStraightLineCheckFirst
 

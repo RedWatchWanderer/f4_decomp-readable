@@ -71,11 +71,11 @@ extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable;
 
 void BSTArrayBase_SetAllocSize(void*, void*, uint32_t, uint32_t, uint32_t) throw();
-void SubgraphIdentifier_ctor_void(void*);
+void SubgraphIdentifier_ctor_BSSubGraphDataTypes(void*);
 int BSTArrayBase_AddUninitialized(void*, void*, int, int);
-void BGSBehaviorRootData_ctor_BSFixedString_BSFixedString_SubgraphIdentifier_bool(BGSBehaviorRootData*, const BSFixedString&, const BSFixedString&, const SubgraphIdentifier&, bool) throw();
-bool BSSubBehaviorUtils_CreateID_char_SubgraphIdentifier(const char*, SubgraphIdentifier&);
-bool TESNPC_GetRootBehaviorGraphName_TESRace_SEX_BSFixedString_bool(const TESRace&, SEX, BSFixedString&, bool);
+void BGSBehaviorRootData_ctor_BSFixedString(BGSBehaviorRootData*, const BSFixedString&, const BSFixedString&, const SubgraphIdentifier&, bool) throw();
+bool BSSubBehaviorUtils_CreateID(const char*, SubgraphIdentifier&);
+bool TESNPC_GetRootBehaviorGraphName_TESRace(const TESRace&, SEX, BSFixedString&, bool);
 
 bool GetBaseRootForRaceSex(const TESRace& arRace, SEX aeSex, BSScrapRootArray& arRootA)
 {
@@ -95,11 +95,11 @@ bool GetBaseRootForRaceSex(const TESRace& arRace, SEX aeSex, BSScrapRootArray& a
 
     BSFixedString raceRootBehavior;
     SubgraphIdentifier identifier;
-    SubgraphIdentifier_ctor_void(&identifier);
+    SubgraphIdentifier_ctor_BSSubGraphDataTypes(&identifier);
 
     if ((aeSex == kSexMale || aeSex == kSexNone) &&
-        TESNPC_GetRootBehaviorGraphName_TESRace_SEX_BSFixedString_bool(arRace, kSexMale, raceRootBehavior, false) &&
-        BSSubBehaviorUtils_CreateID_char_SubgraphIdentifier(BSFixedString(arRace.m0.GetName()).QString(), identifier))
+        TESNPC_GetRootBehaviorGraphName_TESRace(arRace, kSexMale, raceRootBehavior, false) &&
+        BSSubBehaviorUtils_CreateID(BSFixedString(arRace.m0.GetName()).QString(), identifier))
     {
         LocalAllocatorFunctor functor;
         functor.vtable = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -111,19 +111,19 @@ bool GetBaseRootForRaceSex(const TESRace& arRace, SEX aeSex, BSScrapRootArray& a
             BGSBehaviorRootData* entry = (BGSBehaviorRootData*)((uint8_t*)arRootA.data + (uint64_t)(uint32_t)index * 0x20);
             if (entry != 0)
             {
-                BGSBehaviorRootData_ctor_BSFixedString_BSFixedString_SubgraphIdentifier_bool(entry, raceRootBehavior, raceRootBehavior, identifier, false);
+                BGSBehaviorRootData_ctor_BSFixedString(entry, raceRootBehavior, raceRootBehavior, identifier, false);
             }
         }
         result = true;
     }
 
     if (useFemale && (aeSex == kSexNone || aeSex == kSexFemale) &&
-        TESNPC_GetRootBehaviorGraphName_TESRace_SEX_BSFixedString_bool(arRace, kSexFemale, raceRootBehavior, false))
+        TESNPC_GetRootBehaviorGraphName_TESRace(arRace, kSexFemale, raceRootBehavior, false))
     {
         BSFixedString femaleBehaviorProject(arRace.m1.GetName());
         if (aeSex == kSexFemale || femaleBehaviorProject != arRace.m0.GetName())
         {
-            if (BSSubBehaviorUtils_CreateID_char_SubgraphIdentifier(femaleBehaviorProject.QString(), identifier))
+            if (BSSubBehaviorUtils_CreateID(femaleBehaviorProject.QString(), identifier))
             {
                 LocalAllocatorFunctor functor;
                 functor.vtable = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -135,7 +135,7 @@ bool GetBaseRootForRaceSex(const TESRace& arRace, SEX aeSex, BSScrapRootArray& a
                     BGSBehaviorRootData* entry = (BGSBehaviorRootData*)((uint8_t*)arRootA.data + (uint64_t)(uint32_t)index * 0x20);
                     if (entry != 0)
                     {
-                        BGSBehaviorRootData_ctor_BSFixedString_BSFixedString_SubgraphIdentifier_bool(entry, raceRootBehavior, raceRootBehavior, identifier, false);
+                        BGSBehaviorRootData_ctor_BSFixedString(entry, raceRootBehavior, raceRootBehavior, identifier, false);
                     }
                 }
             }

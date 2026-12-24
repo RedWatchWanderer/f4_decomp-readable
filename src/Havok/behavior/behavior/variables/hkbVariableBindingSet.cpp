@@ -160,7 +160,7 @@ void hkbVariableBindingSet::addBinding(const char* memberPath, int variableIndex
 }   // namespace ns_hkbVariableBindingSet_addBinding
 
 // @f4 0x1419b6390
-namespace ns_hkbVariableBindingSet_removeBinding_char_int_hkbVariableBindingSet_Binding_BindingType_int {
+namespace ns_hkbVariableBindingSet_removeBinding_char {
 class hkbVariableBindingSet : public hkReferencedObject {
 public:
     struct Binding {
@@ -202,7 +202,7 @@ void hkbVariableBindingSet::removeBinding(const char* memberPath, int variableIn
         }
     }
 }
-}   // namespace ns_hkbVariableBindingSet_removeBinding_char_int_hkbVariableBindingSet_Binding_BindingType_int
+}   // namespace ns_hkbVariableBindingSet_removeBinding_char
 
 // @f4 0x1419b64a0
 namespace ns_hkbVariableBindingSet_removeAllBindings {
@@ -408,7 +408,7 @@ struct hkbVariableBindingSet
 
 extern "C"
 {
-extern const char string_1548[]; // "hkb.RoleAttribute"
+extern const char str_hkb_RoleAttribute[]; // "hkb.RoleAttribute"
 void* hkbUtils_findMemberByPath(hkbBindable* bindable, const char* path, unsigned char* type, const hkClass** memberClass, const hkClassMember** classMember, hkArrayChar** arrayPtr);
 const hkVariant* hkClassMember_getAttribute(const hkClassMember* member, const char* attributeName);
 }
@@ -447,7 +447,7 @@ void hkbVariableBindingSet::initMemberOffsetsInternal(Binding& binding, hkbBinda
     binding.m_memberType = type;
     binding.m_flags = 0;
 
-    const hkVariant* attribute = hkClassMember_getAttribute(classMember, string_1548);
+    const hkVariant* attribute = hkClassMember_getAttribute(classMember, str_hkb_RoleAttribute);
     if (attribute != nullptr && (attribute->m_object[2] & 0x10) != 0)
     {
         binding.m_flags = 1;
@@ -548,7 +548,7 @@ void hkArrayUtil::destruct<hkbVariableBindingSet::Binding>(
 }   // namespace ns_hkArrayUtil_destruct_hkbVariableBindingSet_Binding
 
 // @f4 0x1419b6860
-namespace ns_hkbVariableBindingSet_Binding_ctor_hkbVariableBindingSet_Binding {
+namespace ns_hkbVariableBindingSet_Binding_ctor {
 struct Object;
 struct Object2;
 
@@ -582,11 +582,11 @@ struct Object2
     unsigned char m24; // +0x24
 };
 
-void hkStringPtr_ctor_hkStringPtr(void*, void*);
+void hkStringPtr_ctor_2(void*, void*);
 
-void* hkbVariableBindingSet_Binding_ctor_hkbVariableBindingSet_Binding(Object2* apArg1, Object* apArg2)
+void* hkbVariableBindingSet_Binding_ctor(Object2* apArg1, Object* apArg2)
 {
-    hkStringPtr_ctor_hkStringPtr(apArg1, apArg2);
+    hkStringPtr_ctor_2(apArg1, apArg2);
     apArg1->m8 = apArg2->m8;
     apArg1->m10 = apArg2->m10;
     apArg1->m14 = apArg2->m14;
@@ -599,10 +599,10 @@ void* hkbVariableBindingSet_Binding_ctor_hkbVariableBindingSet_Binding(Object2* 
     apArg1->m24 = apArg2->m24;
     return apArg1;
 }
-}   // namespace ns_hkbVariableBindingSet_Binding_ctor_hkbVariableBindingSet_Binding
+}   // namespace ns_hkbVariableBindingSet_Binding_ctor
 
 // @f4 0x1419b68d0
-namespace ns_hkbVariableBindingSet_Binding_ctor_hkbVariableBindingSet {
+namespace ns_hkbVariableBindingSet_Binding_ctor_char {
 // src: PC_PDB_2019 0x1419b68d0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -665,7 +665,7 @@ hkbVariableBindingSet::Binding::Binding(char const* memberPath, int variableInde
     : m_memberPath(memberPath), m_memberClass(0), m_offsetInObjectPlusOne(0), m_offsetInArrayPlusOne(0), m_rootVariableIndex((int)0xffffffff), m_variableIndex((int)variableIndex), m_bitIndex((char)bitIndex), m_bindingType((uint8_t)bindingType), m_memberType(), m_variableType((char)0xff), m_flags()
 {
 }
-}   // namespace ns_hkbVariableBindingSet_Binding_ctor_hkbVariableBindingSet
+}   // namespace ns_hkbVariableBindingSet_Binding_ctor_char
 
 // @f4 0x1419b6930
 namespace ns_hkArray_hkbVariableBindingSet_Binding_hkContainerHeapAllocator_dtor {
@@ -980,7 +980,7 @@ struct Object3
     unsigned char m24; // +0x24
 };
 
-void hkStringPtr_ctor_hkStringPtr(void*, void*);
+void hkStringPtr_ctor_2(void*, void*);
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
 void hkArrayBase_hkbVariableBindingSet_Binding_pushBack(Object* apArg1, void* apArg2, Object2* apArg3)
@@ -993,7 +993,7 @@ void hkArrayBase_hkbVariableBindingSet_Binding_pushBack(Object* apArg1, void* ap
     if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40) != 0)
     {
         Object3* value2 = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40);
-        hkStringPtr_ctor_hkStringPtr((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40, apArg3);
+        hkStringPtr_ctor_2((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40, apArg3);
         value2->m8 = apArg3->m8;
         value2->m10 = apArg3->m10;
         value2->m14 = apArg3->m14;
@@ -1180,7 +1180,7 @@ void hkArrayBase<hkbVariableBindingSet::Binding>::removeAt(int index)
 }   // namespace ns_hkArrayBase_hkbVariableBindingSet_Binding_removeAt
 
 // @f4 0x1419b6e80
-namespace ns_hkbVariableBindingSet_removeBinding_int {
+namespace ns_hkbVariableBindingSet_removeBinding {
 class hkStringPtr
 {
 public:
@@ -1261,4 +1261,4 @@ void hkbVariableBindingSet::removeBinding(int index)
     else if (m_indexOfBindingToEnable == m_bindings.m_size)
         m_indexOfBindingToEnable = index;
 }
-}   // namespace ns_hkbVariableBindingSet_removeBinding_int
+}   // namespace ns_hkbVariableBindingSet_removeBinding

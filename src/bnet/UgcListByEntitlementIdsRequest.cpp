@@ -49,7 +49,7 @@ namespace bnet
     QueryString BuildUrl(EntitlementIdList akIds, const char* apEndpoint);
 
     class BaseHttpRequest;
-    class HttpRequestUgcContentList_bnet_HttpRequest_ctor_3;
+    class HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent;
     void bnet_BaseHttpRequest_AddBNETKey(BaseHttpRequest* apThis);
     void bnet_BaseHttpRequest_AddFingerprint(BaseHttpRequest* apThis);
     void bnet_BaseHttpRequest_AddLanguage(BaseHttpRequest* apThis);
@@ -61,14 +61,14 @@ namespace bnet
     };
 
     // HttpRequest<Callback<UniquePtr<FixedVector<UgcContent,25>>, HttpResponseInfo>>
-    class __declspec(novtable) HttpRequestUgcContentList_bnet_HttpRequest_ctor_3 : public BaseHttpRequest
+    class __declspec(novtable) HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent : public BaseHttpRequest
     {
     public:
-        HttpRequestUgcContentList_bnet_HttpRequest_ctor_3(int aeKind, const Session* apSession, const char* apUrl, int aiFlags,
+        HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent(int aeKind, const Session* apSession, const char* apUrl, int aiFlags,
             const UgcContentListCallback& akCallback, bool abFlag);
     };
 
-    class UgcListByEntitlementIdsRequest : public HttpRequestUgcContentList_bnet_HttpRequest_ctor_3
+    class UgcListByEntitlementIdsRequest : public HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent
     {
     public:
         UgcListByEntitlementIdsRequest(const Session* apSession, EntitlementIdList akIds, const char* apEndpoint,
@@ -78,7 +78,7 @@ namespace bnet
 
     UgcListByEntitlementIdsRequest::UgcListByEntitlementIdsRequest(const Session* apSession, EntitlementIdList akIds,
         const char* apEndpoint, const UgcContentListCallback& akCallback) :
-        HttpRequestUgcContentList_bnet_HttpRequest_ctor_3(6, apSession, BuildUrl(akIds, apEndpoint).c_str(), 0, akCallback, false)
+        HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent(6, apSession, BuildUrl(akIds, apEndpoint).c_str(), 0, akCallback, false)
     {
         bnet_BaseHttpRequest_AddBNETKey(this);
         bnet_BaseHttpRequest_AddFingerprint(this);
@@ -88,7 +88,7 @@ namespace bnet
 }   // namespace ns_bnet_UgcListByEntitlementIdsRequest_ctor
 
 // @f4 0x14263d230
-namespace ns_bnet_UgcListByEntitlementIdsRequest_ctor_2 {
+namespace ns_bnet_UgcListByEntitlementIdsRequest_ctor_User {
 extern void* bnet_UgcListByEntitlementIdsRequest_vftable[];
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
@@ -119,20 +119,20 @@ struct PathBuffer {
 
 PathBuffer BuildUrl(IdList ids, const void* entitlements);
 
-namespace bnet_HttpRequest_ctor_3 {
+namespace bnet_HttpRequest_ctor_UgcContent {
 
 struct Request {
     Request(int method, const void* host, const char* path, int flags, const void* extra, bool b);
     ~Request();
     void bnet_BaseHttpRequest_AddBNETKey();
     void bnet_BaseHttpRequest_AddFingerprint();
-    void bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(const void* auth, bool b);
+    void bnet_BaseHttpRequest_AddUserToken_User_bool(const void* auth, bool b);
     void bnet_BaseHttpRequest_AddLanguage();
 };
 
 }
 
-struct UgcListByEntitlementIdsRequest : bnet_HttpRequest_ctor_3::Request {
+struct UgcListByEntitlementIdsRequest : bnet_HttpRequest_ctor_UgcContent::Request {
     UgcListByEntitlementIdsRequest(const void* auth, const void* host, IdList ids, const void* entitlements, const void* extra);
 };
 
@@ -143,12 +143,12 @@ UgcListByEntitlementIdsRequest::UgcListByEntitlementIdsRequest(const void* auth,
     *reinterpret_cast<void***>(this) = bnet_UgcListByEntitlementIdsRequest_vftable;
     bnet_BaseHttpRequest_AddBNETKey();
     bnet_BaseHttpRequest_AddFingerprint();
-    bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(auth, true);
+    bnet_BaseHttpRequest_AddUserToken_User_bool(auth, true);
     bnet_BaseHttpRequest_AddLanguage();
 }
 
 }
-}   // namespace ns_bnet_UgcListByEntitlementIdsRequest_ctor_2
+}   // namespace ns_bnet_UgcListByEntitlementIdsRequest_ctor_User
 
 // @f4 0x14263d7c0
 namespace ns_bnet_UgcListByEntitlementIdsRequest_ApplyResponse {
@@ -226,24 +226,24 @@ struct BNetHandler {
 
 extern "C" {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
-void bnet_HttpRequest_SetResponseInfo_5(BNetHandler* self, BNetHttpResponse* resp);
+void bnet_HttpRequest_SetResponseInfo_UgcContent_25(BNetHandler* self, BNetHttpResponse* resp);
 uint32_t bnet_HttpResponse_GetCode(BNetHttpResponse* resp);
 uint64_t bnet_StatusCodeToUslError(uint32_t status, uint32_t sub);
 bool bnet_HttpResponse_HasError(BNetHttpResponse* resp);
 void* bnet_HttpResponse_GetData(BNetHttpResponse* resp);
 int bnet_ElementNode_GetNode(void* json, const char* key, void** outNode);
-__declspec(noalias) void bnet_impl_UniquePtrFactory_Create_19(BNetScopedData* self, void* ptr) throw(...);
+__declspec(noalias) void bnet_impl_UniquePtrFactory_Create_FixedVector_UgcContent_25(BNetScopedData* self, void* ptr) throw(...);
 void bnet_UgcConverter_ConvertContentArray(void* node, bool flag, void* dst, uint64_t* errCode, BNetErrorBuf* errBuf);
-void bnet_impl_UniquePtrFactory_StaticCast_28(bnet::UniquePtr<bnet::BaseCallback>* out, BNetResponseData** src) throw(...);
+void bnet_impl_UniquePtrFactory_StaticCast_FixedVector_UgcContent_25(bnet::UniquePtr<bnet::BaseCallback>* out, BNetResponseData** src) throw(...);
 }
 template <class T>
 inline bnet::UniquePtr<T>::UniquePtr(const bnet::UniquePtr<T>& other) {
-    bnet_impl_UniquePtrFactory_StaticCast_28(this, (BNetResponseData**)&other);
+    bnet_impl_UniquePtrFactory_StaticCast_FixedVector_UgcContent_25(this, (BNetResponseData**)&other);
 }
 
 
 inline BNetScopedData::BNetScopedData(BNetPayload* p) {
-    bnet_impl_UniquePtrFactory_Create_19(this, p);
+    bnet_impl_UniquePtrFactory_Create_FixedVector_UgcContent_25(this, p);
 }
 
 static inline BNetPayload* AllocPayload() {
@@ -262,7 +262,7 @@ static inline BNetPayload* AllocPayload() {
 // Parses a BNet JSON response payload, logs errors on failure, and stores the parsed object in the result holder.
 // src: reasoned name
 bnet::UniquePtr<bnet::BaseCallback> BNetHandler::HandleResponse(BNetHttpResponse* resp) {
-    bnet_HttpRequest_SetResponseInfo_5(this, resp);
+    bnet_HttpRequest_SetResponseInfo_UgcContent_25(this, resp);
     uint32_t status = resp->statusCode;
     uint32_t sub = bnet_HttpResponse_GetCode(resp);
     uint64_t errCode = bnet_StatusCodeToUslError(status, sub);

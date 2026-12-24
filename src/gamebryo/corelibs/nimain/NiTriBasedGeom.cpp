@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <new>
 #include "MemoryManager.h"
+#include <stdint.h>
+#include <xmmintrin.h>
 
 // @f4 0x141bc9af0
 namespace ns_NiTriBasedGeom_CopyMembers {
@@ -181,26 +183,26 @@ CombatInventoryItem* CombatInventoryItem::NiTriBasedGeom_ctor_NiTriBasedGeomData
 }   // namespace ns_NiTriBasedGeom_ctor_NiTriBasedGeomData
 
 // @f4 0x141bc9be0
-namespace ns_NiTriBasedGeom_ctor_void {
+namespace ns_NiTriBasedGeom_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiTriBasedGeom_vftable[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* NiTriBasedGeom_ctor_void();
+    CombatInventoryItem* NiTriBasedGeom_ctor();
 };
 // Base class constructor.
-void NiGeometry_ctor_void(CombatInventoryItem* item);
+void NiGeometry_ctor(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiTriBasedGeom_ctor_void()
+CombatInventoryItem* CombatInventoryItem::NiTriBasedGeom_ctor()
 {
-    NiGeometry_ctor_void(this);
+    NiGeometry_ctor(this);
     vftable = NiTriBasedGeom_vftable;
     return this;
 }
-}   // namespace ns_NiTriBasedGeom_ctor_void
+}   // namespace ns_NiTriBasedGeom_ctor
 
 // @f4 0x141bc9c10
 namespace ns_NiTriBasedGeom_scalar_deleting_dtor {
@@ -241,3 +243,18 @@ const NiRTTI* NiTriBasedGeom::GetRTTI() const
     return &NiTriBasedGeom_ms_RTTI;
 }
 }   // namespace ns_NiTriBasedGeom_GetRTTI
+
+// @f4 0x142aefaf0
+namespace ns_init_NiTriBasedGeom_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiTriBasedGeom_ms_RTTI;
+extern TypeInfo NiGeometry_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiTriBasedGeom type by name.  src: STRING "NiTriBasedGeom"
+void init_NiTriBasedGeom_ms_RTTI()
+{
+    NiRTTI_ctor(&NiTriBasedGeom_ms_RTTI, "NiTriBasedGeom", &NiGeometry_ms_RTTI);
+}
+}   // namespace ns_init_NiTriBasedGeom_ms_RTTI

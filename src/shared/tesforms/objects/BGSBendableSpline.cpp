@@ -106,18 +106,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size_t size, size_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -290,7 +290,7 @@ bool BGSBendableSpline::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
             file->GetChunkData(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
@@ -387,7 +387,7 @@ void BGSBendableSpline::InitItemImpl()
 }   // namespace ns_BGSBendableSpline_InitItemImpl
 
 // @f4 0x1402e7160
-namespace ns_TESForm_InitItemTT_BGSTextureSet_u_int_TESForm {
+namespace ns_TESForm_InitItemTT_BGSTextureSet {
 // src: PDB 1.10.155
 class BGSTextureSet : public TESForm {
 public:
@@ -401,8 +401,8 @@ extern TESFile * __fastcall TESForm_GetFile(TESForm *apOwner, int32_t aIndex); /
 extern void __fastcall TESForm_AddCompileIndex(uint32_t *auiID, TESFile *apFile); // src: PDB 1.10.155 TESForm::AddCompileIndex
 extern TESForm * __fastcall TESForm_GetFormByNumericID(uint32_t formID); // src: PDB 1.10.155 TESForm::GetFormByNumericID
 
-// TESForm_InitItemTT_BGSTextureSet_u_int_TESForm // src: PDB 1.10.155 TESForm::InitItemTT<BGSTextureSet,TESForm::DefaultFormIDResolver<BGSTextureSet>>
-bool TESForm_InitItemTT_BGSTextureSet_u_int_TESForm(BGSTextureSet **apData, uint32_t *auiID, TESForm *apOwner) {
+// TESForm_InitItemTT_BGSTextureSet // src: PDB 1.10.155 TESForm::InitItemTT<BGSTextureSet,TESForm::DefaultFormIDResolver<BGSTextureSet>>
+bool TESForm_InitItemTT_BGSTextureSet(BGSTextureSet **apData, uint32_t *auiID, TESForm *apOwner) {
     uint32_t formID = *(uint32_t *)apData;
     *auiID = formID;
     if (formID == 0 || apOwner == nullptr) {
@@ -417,7 +417,7 @@ bool TESForm_InitItemTT_BGSTextureSet_u_int_TESForm(BGSTextureSet **apData, uint
     }
     return false;
 }
-}   // namespace ns_TESForm_InitItemTT_BGSTextureSet_u_int_TESForm
+}   // namespace ns_TESForm_InitItemTT_BGSTextureSet
 
 // @f4 0x1402e71e0
 namespace ns_ConcreteFormFactory_BGSBendableSpline_53_ctor {

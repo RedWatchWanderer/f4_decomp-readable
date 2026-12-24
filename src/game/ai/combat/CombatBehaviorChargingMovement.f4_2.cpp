@@ -825,7 +825,7 @@ template<class Event> unsigned int EventID();
 template<> inline unsigned int EventID<const CombatActorHitEvent>() { return CombatEventT_CombatActorHitEvent_uiEventID; }
 template<> inline unsigned int EventID<const CombatMeleeAttackEvent>() { return CombatEventT_CombatMeleeAttackEvent_uiEventID; }
 
-CombatPtr* CombatPtr_ctor_CombatBehaviorThread_void(CombatPtr*, CombatBehaviorThread*, const void*);
+CombatPtr* CombatPtr_ctor_CombatBehaviorThread(CombatPtr*, CombatBehaviorThread*, const void*);
 
 template<class Owner, class Event>
 class CombatBehaviorEventSink
@@ -837,7 +837,7 @@ public:
         Owner* context = static_cast<Owner*>(this);
         CombatEventSource* source = thread->pController->pCombatController;
         CombatPtr ptr;
-        const CombatPtr& owner = *CombatPtr_ctor_CombatBehaviorThread_void(&ptr, thread, context);
+        const CombatPtr& owner = *CombatPtr_ctor_CombatBehaviorThread(&ptr, thread, context);
         source->Unregister(EventID<Event>(), owner);
     }
 };

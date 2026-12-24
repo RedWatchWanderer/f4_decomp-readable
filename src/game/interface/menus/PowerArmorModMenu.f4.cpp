@@ -987,7 +987,7 @@ void PowerArmorModMenu::AddTemporaryItemsToPlayer()
 }   // namespace ns_PowerArmorModMenu_AddTemporaryItemsToPlayer
 
 // @f4 0x140ba4af0
-namespace ns_lambda_c0906444_operator_call {
+namespace ns_PowerArmorModMenu_lambda_c0906444_operator_call {
 struct NiExtraData {
     uint64_t pad0[5];
     uint32_t id;
@@ -1060,7 +1060,7 @@ struct SmartPtr {
     }
 };
 
-int lambda_c0906444_operator_call(LambdaCtx* ctx, NiAVObject2* obj) {
+int PowerArmorModMenu_lambda_c0906444_operator_call(LambdaCtx* ctx, NiAVObject2* obj) {
     if (obj && obj->vf8()) {
         if ((obj->flags & 1) == 0) {
             NiExtraData* extra = (NiExtraData*)NiObjectNET_GetExtraData(obj, &BSConnectPoint_ChildOrigin_TagS);
@@ -1091,7 +1091,7 @@ int lambda_c0906444_operator_call(LambdaCtx* ctx, NiAVObject2* obj) {
     }
     return 1;
 }
-}   // namespace ns_lambda_c0906444_operator_call
+}   // namespace ns_PowerArmorModMenu_lambda_c0906444_operator_call
 
 // @f4 0x140ba6c00
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_765d97b0 {
@@ -1249,16 +1249,16 @@ struct Object2
 };
 
 extern Object* Scaleform_Memory_pGlobalHeap;
-extern __declspec(thread) int etMemContextS_2;
-extern char PowerArmorModMenu_vftable[];
-extern char PowerArmorModMenu_vftable_2[];
-void ExamineMenu_ctor_WorkbenchMenuBase_HighlightMode(Object2*, int) throw();
-void WorkbenchMenuBase_ModChoiceData_ctor_BGSConstructibleObject_TESBoundObject_u_char(void*, void*, void*, uint8_t) throw();
+extern __declspec(thread) int etMemContextS;
+extern char PowerArmorModMenu_vftable_SWFToCodeFunctionHandler[];
+extern char PowerArmorModMenu_vftable_BSInputEventUser[];
+void ExamineMenu_ctor_WorkbenchMenuBase(Object2*, int) throw();
+void WorkbenchMenuBase_ModChoiceData_ctor_TESBoundObject(void*, void*, void*, uint8_t) throw();
 
 struct ContextGuard {
     int saved;
-    ContextGuard(int value) { saved = etMemContextS_2; etMemContextS_2 = value; }
-    ~ContextGuard() { etMemContextS_2 = saved; }
+    ContextGuard(int value) { saved = etMemContextS; etMemContextS = value; }
+    ~ContextGuard() { etMemContextS = saved; }
 };
 
 Object2* TMenuFactory_PowerArmorModMenu_g_pPowerArmorModMenuNameA_CreateMenu()
@@ -1267,10 +1267,10 @@ Object2* TMenuFactory_PowerArmorModMenu_g_pPowerArmorModMenuNameA_CreateMenu()
     Object2* result = Scaleform_Memory_pGlobalHeap->vf10(0x850, 0);
     if (result)
     {
-        ExamineMenu_ctor_WorkbenchMenuBase_HighlightMode(result, 2);
-        result->m0 = PowerArmorModMenu_vftable;
-        result->m10 = PowerArmorModMenu_vftable_2;
-        WorkbenchMenuBase_ModChoiceData_ctor_BGSConstructibleObject_TESBoundObject_u_char(&result->m810, 0, 0, 0);
+        ExamineMenu_ctor_WorkbenchMenuBase(result, 2);
+        result->m0 = PowerArmorModMenu_vftable_SWFToCodeFunctionHandler;
+        result->m10 = PowerArmorModMenu_vftable_BSInputEventUser;
+        WorkbenchMenuBase_ModChoiceData_ctor_TESBoundObject(&result->m810, 0, 0, 0);
         result->m848 = 0;
         return result;
     }

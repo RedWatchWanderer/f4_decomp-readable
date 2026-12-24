@@ -88,19 +88,19 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 };
 
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent > >::EventSource  // src: modding community (Buffout 4 PDB)
-BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent > >* BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_2(void* storage,
+BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent > >* BSTGlobalEvent_EventSource_ctor_PlayerCrosshairModeEvent(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent > >* BSTSingletonSDMBase_pinstanceS_140;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_41[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCrosshairModeEvent[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<BSTValueRequestEvent<PlayerCrosshairModeEvent > >(BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent > >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_140) {
-        BSTSingletonSDMBase_pinstanceS_140 = BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_2(BSTSingletonSDMOpStaticBuffer_cBuffer_41, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent = BSTGlobalEvent_EventSource_ctor_PlayerCrosshairModeEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCrosshairModeEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_140->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent->RegisterSink(sink);
 }

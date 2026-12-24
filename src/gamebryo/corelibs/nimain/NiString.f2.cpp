@@ -7,7 +7,7 @@
 
 // @f4 0x142973890
 namespace ns_NiString_ToFloat {
-extern const char string_3636[];
+extern const char str_0_4[];
 
 class NiString {
 public:
@@ -39,7 +39,7 @@ bool NiString::ToFloat(float& f)
 
     f = (float)atof(pcString);
     if (f == 0.0f) {
-        if (FindOneOf(string_3636) == INVALID_INDEX)
+        if (FindOneOf(str_0_4) == INVALID_INDEX)
             return false;
     }
     return true;
@@ -56,9 +56,9 @@ struct StringHeader {
 
 extern char *NiString_AllocateAndCopy(const char *) throw();
 extern char *NiString_AllocateAndCopyHandle(const char *);
-extern void NiFree_void(void *) throw();
+extern void NiFree_NiMemoryDefines(void *) throw();
 
-extern const char string_3637[6]; // Space, tab, parentheses and comma.
+extern const char str_empty_79[6]; // Space, tab, parentheses and comma.
 class NiString {
   char *handle;
   StringHeader *header() const {
@@ -72,7 +72,7 @@ public:
   }
   static void freeBuffer(char *&data) {
     if (data) {
-      NiFree_void(reinterpret_cast<StringHeader *>(data) - 1);
+      NiFree_NiMemoryDefines(reinterpret_cast<StringHeader *>(data) - 1);
       data = 0;
     }
   }
@@ -110,8 +110,8 @@ public:
 
 // src: NiString conversion family and three consecutive coordinate outputs
 bool NiString::ToPoint3(NiPoint3 &point) {
-  char separators[sizeof(string_3637)];
-  memcpy(separators, string_3637, sizeof(separators));
+  char separators[sizeof(str_empty_79)];
+  memcpy(separators, str_empty_79, sizeof(separators));
   char *buffer = NiString_AllocateAndCopyHandle(handle);
   char *context;
   NiString x(strtok_s(buffer, separators, &context));
@@ -144,9 +144,9 @@ struct StringHeader {
 
 extern char *NiString_AllocateAndCopy(const char *) throw();
 extern char *NiString_AllocateAndCopyHandle(const char *);
-extern void NiFree_void(void *) throw();
+extern void NiFree_NiMemoryDefines(void *) throw();
 
-extern const char string_3637[6]; // Space, tab, parentheses and comma.
+extern const char str_empty_79[6]; // Space, tab, parentheses and comma.
 struct NiColor {
   float r, g, b;
 };
@@ -164,7 +164,7 @@ public:
   }
   static void freeBuffer(char *&data) {
     if (data) {
-      NiFree_void(reinterpret_cast<StringHeader *>(data) - 1);
+      NiFree_NiMemoryDefines(reinterpret_cast<StringHeader *>(data) - 1);
       data = 0;
     }
   }
@@ -218,8 +218,8 @@ public:
 
 // src: NiString conversion family and the RGB token
 bool NiString::ToRGB(NiColor &color) {
-  char separators[sizeof(string_3637)];
-  memcpy(separators, string_3637, sizeof(separators));
+  char separators[sizeof(str_empty_79)];
+  memcpy(separators, str_empty_79, sizeof(separators));
   char *buffer = NiString_AllocateAndCopyHandle(handle);
   char *context;
   NiString prefix(strtok_s(buffer, separators, &context));
@@ -261,9 +261,9 @@ struct StringHeader {
 
 extern char *NiString_AllocateAndCopy(const char *) throw();
 extern char *NiString_AllocateAndCopyHandle(const char *);
-extern void NiFree_void(void *) throw();
+extern void NiFree_NiMemoryDefines(void *) throw();
 
-extern const char string_3637[6]; // Space, tab, parentheses and comma.
+extern const char str_empty_79[6]; // Space, tab, parentheses and comma.
 struct NiColorA {
   float r, g, b, a;
 };
@@ -281,7 +281,7 @@ public:
   }
   static void freeBuffer(char *&data) {
     if (data) {
-      NiFree_void(reinterpret_cast<StringHeader *>(data) - 1);
+      NiFree_NiMemoryDefines(reinterpret_cast<StringHeader *>(data) - 1);
       data = 0;
     }
   }
@@ -335,8 +335,8 @@ public:
 
 // src: twin of NiString::ToRGB (0x142973c40), "#RGBA" token
 bool NiString::ToRGBA(NiColorA &color) {
-  char separators[sizeof(string_3637)];
-  memcpy(separators, string_3637, sizeof(separators));
+  char separators[sizeof(str_empty_79)];
+  memcpy(separators, str_empty_79, sizeof(separators));
   char *buffer = NiString_AllocateAndCopyHandle(handle);
   char *context;
   NiString prefix(strtok_s(buffer, separators, &context));

@@ -239,26 +239,26 @@ struct NEW_REFR_DATA {
     {}
 };
 
-extern const char string_550[];
+extern const char str_SwitchFromPowerArmor[];
 extern bool PowerArmor_bPreloadPAExit_uValue_str;
 extern ReferenceHandle BSUntypedPointerHandle_21_5_hNull;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_116;
+extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern PlayerCharacter* pPlayer_2;
 extern bool ImageSpaceEffectModMenu_UsePowerArmorColor;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 class MemoryContextScope {
     unsigned previous;
 
 public:
-    explicit MemoryContextScope(unsigned context) : previous(etMemContextS_2)
+    explicit MemoryContextScope(unsigned context) : previous(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 };
 
 bool ExtraDataList_HasExtra(const ExtraDataList*, unsigned char);
@@ -310,7 +310,7 @@ void SwitchFromPowerArmorStart(Actor& arWearer)
         return;
 
     if (&arWearer == TESObjectREFR_pPlayerRefr) {
-        BSInputDeviceManager_SetInputDeviceLightState(BSTSingletonSDMBase_pinstanceS_116, 1, false);
+        BSInputDeviceManager_SetInputDeviceLightState(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager, 1, false);
         ImageSpaceEffectModMenu_UsePowerArmorColor = false;
         PlayerCharacter_SetActorDoingPlayerCommand(pPlayer_2, nullptr);
     }
@@ -329,7 +329,7 @@ void SwitchFromPowerArmorStart(Actor& arWearer)
             NEW_REFR_DATA& refData =
                 *new (requests.creation) NEW_REFR_DATA(arWearer.data.Location, heading, frame, cell, world);
             ReferenceHandle result;
-            hArmorFurniture = *TESDataHandler_CreateReferenceAtLocation(BSTSingletonSDMBase_pinstanceS_17, &result, refData);
+            hArmorFurniture = *TESDataHandler_CreateReferenceAtLocation(BSTSingletonSDMBase_pinstanceS_TESDataHandler, &result, refData);
             if (hArmorFurniture.iBits != BSUntypedPointerHandle_21_5_hNull.iBits) {
                 {
                     ReferencePointer newFurniture;
@@ -388,7 +388,7 @@ void SwitchFromPowerArmorStart(Actor& arWearer)
             TESObjectREFR_Enable(furniture, true);
         }
         if (&arWearer == TESObjectREFR_pPlayerRefr)
-            TESObjectREFR_DisableInputForPlayer(furniture, string_550, 1509);
+            TESObjectREFR_DisableInputForPlayer(furniture, str_SwitchFromPowerArmor, 1509);
         ExtraDataList_SetPowerArmorState(arWearer.spExtraList, 3);
         if (Actor_GetProcessLevel(&arWearer) > 1)
             PowerArmor_SwitchFromPowerArmorFurnitureLoaded(arWearer, 4);

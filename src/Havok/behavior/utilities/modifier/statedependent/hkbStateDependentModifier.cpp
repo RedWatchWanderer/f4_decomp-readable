@@ -8,7 +8,7 @@
 #include <intrin.h>
 
 // @f4 0x141f54770
-namespace ns_hkbStateDependentModifier_ctor_void {
+namespace ns_hkbStateDependentModifier_ctor {
 // src: PC_PDB_2019 0x141f54770 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -80,7 +80,7 @@ hkbStateDependentModifier::hkbStateDependentModifier()
     : hkbModifier((hkbNodeType)0x67), m_applyModifierDuringTransition(), m_stateIds(), m_modifier(), m_isActive(), m_stateMachine(0)
 {
 }
-}   // namespace ns_hkbStateDependentModifier_ctor_void
+}   // namespace ns_hkbStateDependentModifier_ctor
 
 // @f4 0x141f54920
 namespace ns_hkbStateDependentModifier_getMaxNumChildren {
@@ -265,7 +265,7 @@ namespace ns_hkbStateDependentModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbStateDependentModifier_ctor_hkbStateDependentModifier(uint64_t, uint64_t);
+extern void hkbStateDependentModifier_ctor(uint64_t, uint64_t);
 
 void hkbStateDependentModifier_cloneNode(uint64_t argument1)
 {
@@ -276,7 +276,7 @@ void hkbStateDependentModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbStateDependentModifier_ctor_hkbStateDependentModifier((uint64_t)(value1), (uint64_t)(argument1));
+  hkbStateDependentModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
   return;
 }
 }   // namespace ns_hkbStateDependentModifier_cloneNode
@@ -435,9 +435,9 @@ void hkbStateDependentModifier::setModifier(hkbModifier* modifier)
 
 // @f4 0x141f54c40
 namespace ns_hkbStateDependentModifier_addStateId {
-struct IntArray_141f59770;
+struct LocalIntArray;
 
-struct IntArray_141f54c40 {
+struct IntArray {
     int32_t* data;
     uint32_t unk08;
     uint32_t unk0c;
@@ -445,18 +445,18 @@ struct IntArray_141f54c40 {
 
 struct IntArrayOwner {
     uint8_t unk00[0x60];
-    IntArray_141f54c40 array;
+    IntArray array;
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserveMore(void*,IntArray_141f59770*,uint32_t);
+void hkArrayUtil_reserveMore(void*,LocalIntArray*,uint32_t);
 
 void hkbStateDependentModifier_addStateId(IntArrayOwner* owner, int32_t value)
 {
-    IntArray_141f54c40* array = &owner->array;
+    IntArray* array = &owner->array;
 
     if (array->unk08 == (array->unk0c & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (IntArray_141f59770*)array, 4);
+        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (LocalIntArray*)array, 4);
 
     array->data[(int64_t)(int32_t)array->unk08] = value;
     array->unk08++;

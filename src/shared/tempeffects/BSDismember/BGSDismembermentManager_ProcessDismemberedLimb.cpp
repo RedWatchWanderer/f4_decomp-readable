@@ -100,7 +100,7 @@ public:
     uint8_t pad_18[0x10];
 };
 
-extern void NiObjectNET_SetName_NiObjectNET(NiObjectNET*, const BSFixedString&);
+extern void NiObjectNET_SetName(NiObjectNET*, const BSFixedString&);
 
 class NiAVObject : public NiObjectNET {
 public:
@@ -543,7 +543,7 @@ public:
 };
 
 namespace {
-    bool RemoveCollisionFromChildren_1402b25d0(const bhkWorld*, NiNode&, BGSBodyPartDefs::LIMB_ENUM);
+    bool RemoveCollisionFromChildren(const bhkWorld*, NiNode&, BGSBodyPartDefs::LIMB_ENUM);
 }
 
 namespace bhkUtilFunctions {
@@ -623,7 +623,7 @@ public:
     BGSCameraShot* GetCurrentCamera() const;
 };
 
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 
 class NiUpdateData {
 public:
@@ -693,7 +693,7 @@ void BGSDismembermentManager::ProcessDismemberedLimb(const DISMEMBERMENT_CREATIO
 
     if (dismemberNode == 0) {
         dismemberNode = new NiNode(0);
-        NiObjectNET_SetName_NiObjectNET(dismemberNode, FixedStrings_strLimbNodeName);
+        NiObjectNET_SetName(dismemberNode, FixedStrings_strLimbNodeName);
         static_cast<NiNode*>(actor3D)->AttachChild(dismemberNode, true);
     }
 
@@ -710,7 +710,7 @@ void BGSDismembermentManager::ProcessDismemberedLimb(const DISMEMBERMENT_CREATIO
 
     if (!aspPrevLimb && arInput.limbSourceNode->childrenData && arInput.limbSourceNode->childrenSize &&
         actor->HasCollision()) {
-        RemoveCollisionFromChildren_1402b25d0(world, *arInput.limbSourceNode, arInput.limbEnum);
+        RemoveCollisionFromChildren(world, *arInput.limbSourceNode, arInput.limbEnum);
     }
 
     if (aspLimb != 0) {
@@ -787,7 +787,7 @@ void BGSDismembermentManager::ProcessDismemberedLimb(const DISMEMBERMENT_CREATIO
     arInput.limbSourceNode->VFunc_45(true);
 
     if (actor->HasCollision() &&
-        RemoveCollisionFromChildren_1402b25d0(world, *arInput.limbSourceNode, arInput.limbEnum)) {
+        RemoveCollisionFromChildren(world, *arInput.limbSourceNode, arInput.limbEnum)) {
         IAnimationGraphManagerHolder_Retarget3D(&actor->animGraphHolder, false);
     }
 
@@ -801,14 +801,14 @@ void BGSDismembermentManager::ProcessDismemberedLimb(const DISMEMBERMENT_CREATIO
         BSVisit_TraverseScenegraphNodes_lambda_9a7bc4a3(aspLimb, PrevLimbFunctor(aspPrevLimb));
     }
 
-    if (!arInput.isDeferred && BSTSingletonSDMBase_pinstanceS_57->mode == 1 && aspLimb) {
+    if (!arInput.isDeferred && BSTSingletonSDMBase_pinstanceS_VATS->mode == 1 && aspLimb) {
         BSTSmartPointer<VATSCommand> spcommand;
-        if (BSTSingletonSDMBase_pinstanceS_57->GetCurrentAction(spcommand) && spcommand->limbEnum == arInput.limbEnum) {
+        if (BSTSingletonSDMBase_pinstanceS_VATS->GetCurrentAction(spcommand) && spcommand->limbEnum == arInput.limbEnum) {
             NiPointer<TESObjectREFR> sptarget;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(spcommand->targetHandle, sptarget);
             Actor* vatsActor = CastToActor(sptarget);
             if (vatsActor && vatsActor == actor) {
-                BGSCameraShot* cam = BSTSingletonSDMBase_pinstanceS_57->GetCurrentCamera();
+                BGSCameraShot* cam = BSTSingletonSDMBase_pinstanceS_VATS->GetCurrentCamera();
                 if (cam) {
                     if (cam->locationType == 2) {
                         cam->SetCameraLocation(aspLimb);

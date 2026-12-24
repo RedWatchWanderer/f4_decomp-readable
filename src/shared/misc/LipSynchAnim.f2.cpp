@@ -7,7 +7,7 @@ namespace ns_LipSynchUtility_UpdateOldModifier {
 enum SEX { SEX_MALE = 0, SEX_FEMALE = 1 };
 
 struct ModifierTranslation { float values[54]; };
-extern ModifierTranslation pOldModifierTranslationTable_2[2][17];   // pOldModifierTranslationTable
+extern ModifierTranslation pOldModifierTranslationTable[2][17];   // pOldModifierTranslationTable
 extern const float real_3f800000;
 
 namespace LipSynchUtility {
@@ -19,7 +19,7 @@ void LipSynchUtility::UpdateOldModifier(unsigned int auiModifier, float const* a
 {
     if (auiModifier >= 17 || !apData)
         return;
-    float* dst = pOldModifierTranslationTable_2[aeSex][auiModifier].values;
+    float* dst = pOldModifierTranslationTable[aeSex][auiModifier].values;
     float* end = dst + 54;
     for (; dst != end; ++dst, ++apData) {
         float v = *apData;

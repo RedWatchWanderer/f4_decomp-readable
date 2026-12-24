@@ -1783,7 +1783,7 @@ std::istream& operator>>(std::istream& sin, Value& root) {
 #pragma pop_macro("JSON_WRITER_H_INCLUDED")
 
 // @f4 0x141492300
-namespace ns_Json_OurReader_decodeDouble_Json_OurReader_Token_Json_Value {
+namespace ns_Json_OurReader_decodeDouble_Value {
 // src: PC_PDB_2019 0x141492300
 // src: jsoncpp 1.6.2 src/lib_json/json_reader.cpp (OurReader::decodeDouble)
 
@@ -1935,10 +1935,10 @@ bool OurReader::decodeDouble(Token& token, Value& decoded) {
   return true;
 }
 }
-}   // namespace ns_Json_OurReader_decodeDouble_Json_OurReader_Token_Json_Value
+}   // namespace ns_Json_OurReader_decodeDouble_Value
 
 // @f4 0x141492780
-namespace ns_Json_Reader_decodeDouble_Json_Reader_Token_Json_Value {
+namespace ns_Json_Reader_decodeDouble_Value {
 // src: PC_PDB_2019 0x141492780
 // src: jsoncpp 1.6.2 src/lib_json/json_reader.cpp (Reader::decodeDouble(Token&, Value&))
 
@@ -2046,10 +2046,10 @@ bool Reader::decodeDouble(Token& token, Value& decoded) {
   return true;
 }
 }
-}   // namespace ns_Json_Reader_decodeDouble_Json_Reader_Token_Json_Value
+}   // namespace ns_Json_Reader_decodeDouble_Value
 
 // @f4 0x141493070
-namespace ns_Json_OurReader_decodeString_Json_OurReader_Token {
+namespace ns_Json_OurReader_decodeString_jsoncpp {
 // JsonCpp 1.6.2, amalgamated into jsoncpp.cpp: the parts this function and its callees use.
 void FreeDefaultAlignedAllocation(void* memory);
 
@@ -2297,10 +2297,10 @@ namespace Json
         return true;
     }
 }
-}   // namespace ns_Json_OurReader_decodeString_Json_OurReader_Token
+}   // namespace ns_Json_OurReader_decodeString_jsoncpp
 
 // @f4 0x1414932a0
-namespace ns_Json_OurReader_decodeString_jsoncpp {
+namespace ns_Json_OurReader_decodeString_basic_string {
 void FreeDefaultAlignedAllocation(void* memory);
 void* AllocateDefaultAlignedBytes(size_t size);
 
@@ -2476,10 +2476,10 @@ namespace Json
         return true;
     }
 }
-}   // namespace ns_Json_OurReader_decodeString_jsoncpp
+}   // namespace ns_Json_OurReader_decodeString_basic_string
 
 // @f4 0x141493a30
-namespace ns_Json_Reader_decodeString_Json_Reader_Token {
+namespace ns_Json_Reader_decodeString_jsoncpp {
 // JsonCpp 1.6.2, amalgamated into jsoncpp.cpp: the parts this function and its callees use.
 void FreeDefaultAlignedAllocation(void* memory);
 
@@ -2727,10 +2727,10 @@ namespace Json
         return true;
     }
 }
-}   // namespace ns_Json_Reader_decodeString_Json_Reader_Token
+}   // namespace ns_Json_Reader_decodeString_jsoncpp
 
 // @f4 0x141493c60
-namespace ns_Json_Reader_decodeString_jsoncpp {
+namespace ns_Json_Reader_decodeString_basic_string {
 void FreeDefaultAlignedAllocation(void* memory);
 void* AllocateDefaultAlignedBytes(size_t size);
 
@@ -2906,7 +2906,7 @@ namespace Json
         return true;
     }
 }
-}   // namespace ns_Json_Reader_decodeString_jsoncpp
+}   // namespace ns_Json_Reader_decodeString_basic_string
 
 // @f4 0x141494ae0
 #pragma push_macro("JSON_ASSERT_MESSAGE")
@@ -2998,7 +2998,7 @@ private:
   // OurReader's deque begin/end: identical layout to Reader's; named by address (not in the symbol map)
   class Errors : public std::deque<Reader::ErrorInfo> {
   public:
-    __declspec(noalias) const_iterator std_deque_begin_jsoncpp_2() const;
+    __declspec(noalias) const_iterator std_deque_begin_OurReader_jsoncpp_2() const;
     __declspec(noalias) const_iterator std_deque_end() const;
   };
   std::string getLocationLineAndColumn(Location location) const;
@@ -3009,7 +3009,7 @@ private:
 
 std::string OurReader::getFormattedErrorMessages() const {
   std::string formattedMessage;
-  for (Errors::const_iterator itError = errors_.std_deque_begin_jsoncpp_2();
+  for (Errors::const_iterator itError = errors_.std_deque_begin_OurReader_jsoncpp_2();
        itError != errors_.std_deque_end();
        ++itError) {
     const Reader::ErrorInfo& error = *itError;
@@ -3091,8 +3091,8 @@ namespace ns_Json_Value_getMemberNames {
 // src: PC_PDB_2019 0x141496c40
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::getMemberNames)
 
-extern wchar_t string_1345[];
-extern wchar_t string_1350[];
+extern wchar_t str_src_lib_json_jsoncpp_cpp[];
+extern wchar_t str_false_oss_str_c_str[];
 extern void (__cdecl* imp_wassert)(const wchar_t*, const wchar_t*, unsigned int);
 
 namespace Json {
@@ -3139,7 +3139,7 @@ Value::Members Value::getMemberNames() const {
   if (!(type_ == nullValue || type_ == objectValue)) {
     std::ostringstream oss;
     oss << "in Json::Value::getMemberNames(), value must be objectValue";
-    imp_wassert(string_1350, string_1345, 3560);
+    imp_wassert(str_false_oss_str_c_str, str_src_lib_json_jsoncpp_cpp, 3560);
     abort();
   }
   if (type_ == nullValue)
@@ -3161,12 +3161,12 @@ Value::Members Value::getMemberNames() const {
 namespace ns_Json_OurReader_getStructuredErrors {
 // src: PC_PDB_2019 0x141496f50
 
-void operator_delete_void(void* apMemory);
-void std_vector_Tidy_jsoncpp(void* apVec);
-void std_vector_push_back_Json_OurReader_StructuredError(void* apVec, const void* apVal);
+void operator_delete_BGSAIWorldLocation(void* apMemory);
+void std_vector_Tidy_OurReader(void* apVec);
+void std_vector_push_back_Json(void* apVec, const void* apVal);
 
 struct SimpleString;
-SimpleString* std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(SimpleString* apDst, const SimpleString* apSrc, size_t auiOff, size_t auiCount);
+SimpleString* std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(SimpleString* apDst, const SimpleString* apSrc, size_t auiOff, size_t auiCount);
 
 struct SimpleString
 {
@@ -3190,7 +3190,7 @@ struct SimpleString
     {
         if (_Myres >= 16)
         {
-            operator_delete_void(_Bx._Ptr);
+            operator_delete_BGSAIWorldLocation(_Bx._Ptr);
         }
     }
 
@@ -3198,7 +3198,7 @@ struct SimpleString
     {
         if (this != &arOther)
         {
-            std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(this, &arOther, 0, static_cast<size_t>(-1));
+            std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(this, &arOther, 0, static_cast<size_t>(-1));
         }
         return *this;
     }
@@ -3228,12 +3228,12 @@ namespace std
 
         ~vector()
         {
-            std_vector_Tidy_jsoncpp(this);
+            std_vector_Tidy_OurReader(this);
         }
 
         void push_back(const T& arVal)
         {
-            std_vector_push_back_Json_OurReader_StructuredError(this, &arVal);
+            std_vector_push_back_Json(this, &arVal);
         }
     };
 }
@@ -3286,7 +3286,7 @@ namespace Json
             size_t _Myoff;
             size_t _Mysize;
 
-            DequeIterator std_deque_begin_jsoncpp_2() const;
+            DequeIterator std_deque_begin_OurReader_jsoncpp_2() const;
             DequeIterator std_deque_end() const;
         };
 
@@ -3301,7 +3301,7 @@ namespace Json
     std::vector<OurReader::StructuredError> OurReader::getStructuredErrors() const
     {
         std::vector<StructuredError> allErrors;
-        DequeIterator itError = errors_.std_deque_begin_jsoncpp_2();
+        DequeIterator itError = errors_.std_deque_begin_OurReader_jsoncpp_2();
         size_t endOff = errors_.std_deque_end()._Myoff;
         size_t off = itError._Myoff;
         bool notEnd = (off != endOff);
@@ -3419,14 +3419,14 @@ namespace Json
 namespace ns_Json_getValidWriterKeys {
 extern uint8_t Nil_obj;
 
-void std_Tree_Erase_jsoncpp(void*, void*);
-void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(void*, const char*, uint64_t);
-void std_Tree_Insert_nohint_bool_basic_string_char_char_traits_char_allocator_char_Nil(void*, void*, uint32_t, std::string*, uint8_t);
-void operator_delete_void(void*);
+void std_Tree_Erase_Tset_traits_basic_string(void*, void*);
+void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(void*, const char*, uint64_t);
+void std_Tree_Insert_nohint_Tset_traits_basic_string(void*, void*, uint32_t, std::string*, uint8_t);
+void operator_delete_BGSAIWorldLocation(void*);
 
 void Json_getValidWriterKeys(std::set<std::string>* valid_keys)
 {
-    std_Tree_Erase_jsoncpp(valid_keys, *(void**)(*(uint64_t*)valid_keys + 8));
+    std_Tree_Erase_Tset_traits_basic_string(valid_keys, *(void**)(*(uint64_t*)valid_keys + 8));
     *(uint64_t*)(*(uint64_t*)valid_keys + 8) = *(uint64_t*)valid_keys;
     *(uint64_t*)*(uint64_t*)valid_keys = *(uint64_t*)valid_keys;
     *(uint64_t*)(*(uint64_t*)valid_keys + 0x10) = *(uint64_t*)valid_keys;
@@ -3435,22 +3435,22 @@ void Json_getValidWriterKeys(std::set<std::string>* valid_keys)
     {
         std::string key("indentation");
         uint64_t result[2];
-        std_Tree_Insert_nohint_bool_basic_string_char_char_traits_char_allocator_char_Nil(valid_keys, result, 0, &key, Nil_obj);
+        std_Tree_Insert_nohint_Tset_traits_basic_string(valid_keys, result, 0, &key, Nil_obj);
     }
     {
         std::string key("commentStyle");
         uint64_t result[2];
-        std_Tree_Insert_nohint_bool_basic_string_char_char_traits_char_allocator_char_Nil(valid_keys, result, 0, &key, Nil_obj);
+        std_Tree_Insert_nohint_Tset_traits_basic_string(valid_keys, result, 0, &key, Nil_obj);
     }
     {
         std::string key("enableYAMLCompatibility");
         uint64_t result[2];
-        std_Tree_Insert_nohint_bool_basic_string_char_char_traits_char_allocator_char_Nil(valid_keys, result, 0, &key, Nil_obj);
+        std_Tree_Insert_nohint_Tset_traits_basic_string(valid_keys, result, 0, &key, Nil_obj);
     }
     {
         std::string key("dropNullPlaceholders");
         uint64_t result[2];
-        std_Tree_Insert_nohint_bool_basic_string_char_char_traits_char_allocator_char_Nil(valid_keys, result, 0, &key, Nil_obj);
+        std_Tree_Insert_nohint_Tset_traits_basic_string(valid_keys, result, 0, &key, Nil_obj);
     }
 }
 }   // namespace ns_Json_getValidWriterKeys
@@ -5570,7 +5570,7 @@ namespace Json
 }
 
 // stackDepth_g, a static of the reader part: "static int stackDepth_g = 0; // see readValue()"
-extern int stackDepth_g_jsoncpp;
+extern int stackDepth_g;
 
 namespace Json
 {
@@ -5667,9 +5667,9 @@ namespace Json
         // But this deprecated class has a security problem: Bad input can
         // cause a seg-fault. This seems like a fair, binary-compatible way
         // to prevent the problem.
-        if (stackDepth_g_jsoncpp >= stackLimit_g)
+        if (stackDepth_g >= stackLimit_g)
             throwRuntimeError("Exceeded stackLimit in readValue().");
-        ++stackDepth_g_jsoncpp;
+        ++stackDepth_g;
 
         Token token;
         skipCommentTokens(token);
@@ -5747,7 +5747,7 @@ namespace Json
             lastValue_ = &currentValue();
         }
 
-        --stackDepth_g_jsoncpp;
+        --stackDepth_g;
         return successful;
     }
 }
@@ -5905,8 +5905,8 @@ std::string valueToQuotedStringN(const char* value, unsigned length) {
 
 // @f4 0x1414a2470
 namespace ns_Json_valueToString_double {
-extern const char string_1345[];
-extern const char string_1356[];
+extern const char str_src_lib_json_jsoncpp_cpp[];
+extern const char str_len_0[];
 extern "C" __declspec(dllimport) void __cdecl _wassert(const wchar_t* msg, const wchar_t* file, unsigned line);
 
 namespace Json {
@@ -5927,7 +5927,7 @@ std::string valueToString(double value)
     char buffer[32];
     int len = sprintf_s(buffer, sizeof(buffer), "%.17g", value);
     if (len < 0)
-        _wassert((const wchar_t*)string_1356, (const wchar_t*)string_1345, 0xfec);
+        _wassert((const wchar_t*)str_len_0, (const wchar_t*)str_src_lib_json_jsoncpp_cpp, 0xfec);
     fixNumericLocale(buffer, buffer + len);
     return buffer;
 }
@@ -5937,8 +5937,8 @@ std::string valueToString(double value)
 
 // @f4 0x1414a2560
 namespace ns_Json_valueToString_int64 {
-extern wchar_t string_1345[];
-extern wchar_t string_1355[];
+extern wchar_t str_src_lib_json_jsoncpp_cpp[];
+extern wchar_t str_current_buffer[];
 extern "C" __declspec(dllimport) void __cdecl _wassert(const wchar_t*, const wchar_t*, unsigned int);
 
 namespace Json {
@@ -5960,7 +5960,7 @@ std::string valueToString(__int64 value)
     if (negative)
         *--current = '-';
     if (current < buffer)
-        _wassert(string_1355, string_1345, 0xfb4);
+        _wassert(str_current_buffer, str_src_lib_json_jsoncpp_cpp, 0xfb4);
     return std::string(current);
 }
 } // namespace Json
@@ -5968,8 +5968,8 @@ std::string valueToString(__int64 value)
 
 // @f4 0x1414a2a80
 namespace ns_Json_BuiltStyledStreamWriter_writeArrayValue {
-extern const wchar_t string_1363[];
-extern const wchar_t string_1345[];
+extern const wchar_t str_childValues_size_size[];
+extern const wchar_t str_src_lib_json_jsoncpp_cpp[];
 
 namespace Json
 {
@@ -6102,7 +6102,7 @@ void BuiltStyledStreamWriter::writeArrayValue(const Value& value)
         else
         {
             if (childValues_.size() != size)
-                _wassert(string_1363, string_1345, 4890);
+                _wassert(str_childValues_size_size, str_src_lib_json_jsoncpp_cpp, 4890);
             *sout_ << "[";
             if (!indentation_.empty())
                 *sout_ << " ";
@@ -6126,8 +6126,8 @@ namespace ns_Json_StyledStreamWriter_writeArrayValue {
 // src: PC_PDB_2019 0x1414a2e10
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp (StyledStreamWriter::writeArrayValue)
 
-extern wchar_t string_1345[];
-extern wchar_t string_1363[];
+extern wchar_t str_src_lib_json_jsoncpp_cpp[];
+extern wchar_t str_childValues_size_size[];
 extern void (__cdecl* imp_wassert)(const wchar_t*, const wchar_t*, unsigned int);
 
 namespace Json {
@@ -6205,7 +6205,7 @@ void StyledStreamWriter::writeArrayValue(const Value& value) {
       unindent();
       writeWithIndent("]");
     } else {
-      if (!(childValues_.size() == size)) imp_wassert(string_1363, string_1345, 4616);
+      if (!(childValues_.size() == size)) imp_wassert(str_childValues_size_size, str_src_lib_json_jsoncpp_cpp, 4616);
       *document_ << "[ ";
       for (unsigned index = 0; index < size; ++index) {
         if (index > 0)
@@ -6225,8 +6225,8 @@ namespace ns_Json_StyledWriter_writeArrayValue {
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp, StyledWriter::writeArrayValue (MIT licence, (c) 2007-2010 Baptiste Lepilleur)
 
 extern void (__cdecl* imp_wassert)(const wchar_t*, const wchar_t*, unsigned int);
-extern const wchar_t string_1363[];
-extern const wchar_t string_1345[];
+extern const wchar_t str_childValues_size_size[];
+extern const wchar_t str_src_lib_json_jsoncpp_cpp[];
 
 namespace Json {
 enum ValueType { nullValue = 0, intValue, uintValue, realValue, stringValue, booleanValue, arrayValue, objectValue };
@@ -6307,7 +6307,7 @@ void StyledWriter::writeArrayValue(const Value& value) {
       unindent();
       writeWithIndent("]");
     } else {
-      if (!(childValues_.size() == size)) imp_wassert(string_1363, string_1345, 4403);
+      if (!(childValues_.size() == size)) imp_wassert(str_childValues_size_size, str_src_lib_json_jsoncpp_cpp, 4403);
       document_ += "[ ";
       for (unsigned index = 0; index < size; ++index) {
         if (index > 0)

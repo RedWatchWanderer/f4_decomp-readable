@@ -35,7 +35,7 @@ struct BC7_ModeInfo
 // D3DX_BC7::ms_aInfo
 extern "C" const DirectX::BC7_ModeInfo DirectX_D3DX_BC7_ms_aInfo[];
 // g_aPartitionTable
-extern "C" const uint8_t g_aPartitionTable_BC6HBC7[3][64][16];
+extern "C" const uint8_t g_aPartitionTable[3][64][16];
 namespace DirectX {
 const size_t NUM_PIXELS_PER_BLOCK = 16;
 const size_t BC7_MAX_SHAPES = 64;
@@ -63,7 +63,7 @@ void D3DX_BC7::OptimizeEndPoints(const EncodeParams* pEP, size_t uShape, size_t 
         // collect the pixels in the region
         size_t np = 0;
         for(size_t i = 0; i < NUM_PIXELS_PER_BLOCK; ++i)
-            if(g_aPartitionTable_BC6HBC7[uPartitions][uShape][i] == p)
+            if(g_aPartitionTable[uPartitions][uShape][i] == p)
                 aPixels[np++] = pEP->aLDRPixels[i];
 
         OptimizeOne(pEP, aPixels, np, uIndexMode, afOrgErr[p], aOrgEndPts[p], aOptEndPts[p]);

@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <windows.h>
 #include "hkPlanarPrelude.h"
+#include <stdint.h>
 
 // @f4 0x1419cceb0
 namespace ns_finishLoadedObjecthkbSequenceStringData {
@@ -80,3 +81,121 @@ hkbSequenceStringData::~hkbSequenceStringData() throw()
 {
 }
 }   // namespace ns_hkbSequenceStringData_dtor
+
+// @f4 0x1419cd010
+namespace ns_hkbSequenceStringData_operator_delete {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+struct GameObject
+{
+    uint8_t unknown000[0xa];
+    uint16_t storedIndex;
+};
+
+struct Handler;
+
+struct ThreadData
+{
+    uint8_t unknown000[0x58];
+    Handler* handler;
+};
+
+struct Handler
+{
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual void unknown010(GameObject* object, unsigned int index);
+};
+
+void hkbSequenceStringData_operator_delete(GameObject* object, uint64_t index)
+{
+    uint16_t stored = object->storedIndex;
+    if (stored != 0xffff)
+        index = stored;
+    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Handler* handler = data->handler;
+    handler->unknown010(object, (unsigned int)index);
+}
+}   // namespace ns_hkbSequenceStringData_operator_delete
+
+// @f4 0x1419cd060
+namespace ns_hkbSequenceStringData_scalar_deleting_dtor {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" void hkbSequenceStringData_dtor(void* self);
+
+struct Allocator {
+    virtual void v0();
+    virtual void v1();
+    virtual void Free(void* p, uint32_t size);
+};
+
+struct TlsBlock {
+    uint8_t unk00[0x58];
+    Allocator* alloc58;
+};
+
+struct hkObj {
+    void* vtbl;
+    uint16_t unk08;
+    uint16_t memSizeAndFlags;
+};
+
+hkObj* target(hkObj* self, uint32_t flags) {
+    hkbSequenceStringData_dtor(self);
+    if (flags & 1) {
+        uint16_t sz = self->memSizeAndFlags;
+        uint32_t allocSize = (sz == 0xffff) ? 0x30 : sz;
+        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        tls->alloc58->Free(self, allocSize);
+    }
+    return self;
+}
+}   // namespace ns_hkbSequenceStringData_scalar_deleting_dtor
+
+// @f4 0x142ae6710
+namespace ns_init_hkbSequenceStringDataClass {
+// The dynamic initializer of a static object, written out as the function the compiler generates, because the
+// checker binds only placeholders.
+
+extern unsigned char hkbSequenceStringDataClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbSequenceStringDataClass[];
+
+void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize,
+                   void* primary, int primaryFlags, void* secondary, int secondaryFlags,
+                   void* tertiary, int tertiaryFlags, void* auxiliary, void* context,
+                   int auxiliaryFlags, int contextFlags);
+
+void init_hkbSequenceStringDataClass()
+{
+    hkClass_ctor(hkbSequenceStringDataClass, "hkbSequenceStringData", hkReferencedObjectClass_2, 48,
+                  0, 0, 0, 0, hkbSequenceStringDataClass_Members, 2, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkbSequenceStringDataClass
+
+// @f4 0x142ae6780
+namespace ns_init_hkbSequenceStringDataTypeInfo {
+extern const char* hkbSequenceStringDataTypeInfo;
+extern const char* hkbSequenceStringDataTypeInfo_m_scopedName;
+extern void* hkbSequenceStringDataTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkbSequenceStringDataTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkbSequenceStringDataTypeInfo_m_vtable;
+extern unsigned __int64 hkbSequenceStringDataTypeInfo_m_size;
+void* getVtablehkbSequenceStringData();
+void finishLoadedObjecthkbSequenceStringData(void* apObject);
+void cleanupLoadedObjecthkbSequenceStringData(void* apObject);
+
+void init_hkbSequenceStringDataTypeInfo()
+{
+	void* pType = getVtablehkbSequenceStringData();
+	hkbSequenceStringDataTypeInfo = "hkbSequenceStringData";
+	hkbSequenceStringDataTypeInfo_m_scopedName = "!hkbSequenceStringData";
+	hkbSequenceStringDataTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbSequenceStringData;
+	hkbSequenceStringDataTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbSequenceStringData;
+	hkbSequenceStringDataTypeInfo_m_vtable = pType;
+	hkbSequenceStringDataTypeInfo_m_size = 0x30;
+}
+}   // namespace ns_init_hkbSequenceStringDataTypeInfo

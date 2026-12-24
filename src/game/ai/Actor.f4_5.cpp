@@ -13,7 +13,7 @@
 
 // @f4 0x140d6e9a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_Actor_ctor_bool {
+namespace ns_Actor_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 struct BSActiveGraphIfInactiveEvent;
@@ -320,7 +320,7 @@ public:
 Actor::Actor(bool abAddToProcessList) {
     ConstructorInitialize(abAddToProcessList);
 }
-}   // namespace ns_Actor_ctor_bool
+}   // namespace ns_Actor_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140d85b20
@@ -1079,7 +1079,7 @@ public:
     void QueueReference(TESObjectREFR* apRef, IO_TASK_PRIORITY aePriority, bool abFromLoadGame);
 };
 
-extern ModelLoader* BSTSingletonSDMBase_pinstanceS_14;   // ModelLoader::pinstanceS
+extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;   // ModelLoader::pinstanceS
 
 bool ModelLoader_IsReferenceQueued(ModelLoader* apLoader, TESObjectREFR* apRef);   // ModelLoader::IsReferenceQueued
 void ModelLoader_CancelReference(ModelLoader* apLoader, TESObjectREFR* apRef);   // ModelLoader::CancelReference
@@ -1111,9 +1111,9 @@ void Actor::AddWornOutfitImpl(BGSOutfit* apOutfit, bool abQueueItem)
         TESObjectCELL* pCell;
         if (abQueueItem && (pCell = pParentCell) != 0 && tes_2->IsCellLoaded(pCell, false) && TESObjectCELL::CheckRefWants3D(pCell, this))
         {
-            if (ModelLoader_IsReferenceQueued(BSTSingletonSDMBase_pinstanceS_14, this))
-                ModelLoader_CancelReference(BSTSingletonSDMBase_pinstanceS_14, this);
-            ModelLoader* pLoader = BSTSingletonSDMBase_pinstanceS_14;
+            if (ModelLoader_IsReferenceQueued(BSTSingletonSDMBase_pinstanceS_ModelLoader, this))
+                ModelLoader_CancelReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, this);
+            ModelLoader* pLoader = BSTSingletonSDMBase_pinstanceS_ModelLoader;
             pLoader->QueueReference(this, tes_2->GetCellPriority(pCell, 0), false);
         }
     }

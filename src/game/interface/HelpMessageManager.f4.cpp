@@ -39,14 +39,14 @@ extern unsigned int BGSMessage_GetConvertedDescription(BGSMessage const *self,
 extern class BSKeyboardDevice *BSInputDeviceManager_QGamepad(BSInputDeviceManager *self);
 extern void HelpMessageManager_ShowHelpMessage(HelpMessageManager *self, unsigned int auiIndex);
 extern bool bShowTutorials_uValue_str;
-extern BSInputEventQueue *BSTSingletonSDMBase_pinstanceS_120;
-extern BSInputDeviceManager *BSTSingletonSDMBase_pinstanceS_116;
+extern BSInputEventQueue *BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
+extern BSInputDeviceManager *BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern const float real_7f7fffff;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 0x42; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  MemoryContext() : previous(etMemContextS) { etMemContextS = 0x42; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 extern const char BSTArrayBase_IAllocatorFunctor_vftable;
 class HelpMessageManager : public BSInputEventReceiver {
@@ -113,14 +113,14 @@ void HelpMessageManager::AddHelpMessage(const BGSMessage *apMessage,
   if (ActiveArray.Find(arEvent) != ~0u)
     return;
   if (!ActiveArray.size)
-    BSInputEventQueue_RestartTimeCount(BSTSingletonSDMBase_pinstanceS_120, *this);
+    BSInputEventQueue_RestartTimeCount(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, *this);
   Data toAdd(apMessage, arEvent, arContext, afDuration, afInterval, aiMaxTimes,
              aiGroup);
   if (toAdd.pMessageForm)
     toAdd.uiMessageConversionFailures =
         BGSMessage_GetConvertedDescription(toAdd.pMessageForm, toAdd.strMsg);
   bool keyboard =
-      BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_116) && BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_116)->IsActive();
+      BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->IsActive();
   unsigned index = ~0u;
   if (!toAdd.uiMessageConversionFailures || !keyboard) {
     index = ActiveArray.push(toAdd);
@@ -566,7 +566,7 @@ public:
     unsigned int unk1E0;            // 0x1E0
 };
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;               // the interface's instance pointer
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;               // the interface's instance pointer
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;      // guard of the static
 extern BSFixedString BSFixedString_QEmptyString_empty;     // the static
 extern void atexit_BSFixedString_QEmptyString_empty();            // destructor of the static
@@ -608,13 +608,13 @@ public:
 bool HelpMessageManager::Data::IsInContext() const
 {
     return strContext == InterfaceStrings::QNoMenu()
-               ? BSTSingletonSDMBase_pinstanceS_26->unk1E0 <= 0
-               : (strContext == QEmptyString() || BSTSingletonSDMBase_pinstanceS_26->GetMenuOpen(strContext));
+               ? BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->unk1E0 <= 0
+               : (strContext == QEmptyString() || BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->GetMenuOpen(strContext));
 }
 }   // namespace ns_HelpMessageManager_Data_IsInContext
 
 // @f4 0x141277960
-namespace ns_BSTArray_ConstructItems_u_int_u_int_HelpMessageManager_Data {
+namespace ns_BSTArray_ConstructItems_HelpMessageManager {
 class BGSMessage;
 class BSFixedString {
     const char* data;
@@ -649,7 +649,7 @@ void BSTArray<MessageData, BSTArrayHeapAllocator>::ConstructItems<const MessageD
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) MessageData(aP0);
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_HelpMessageManager_Data
+}   // namespace ns_BSTArray_ConstructItems_HelpMessageManager
 
 // @f4 0x1412781b0
 namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_SetSize {

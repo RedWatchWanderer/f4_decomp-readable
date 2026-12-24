@@ -13,20 +13,20 @@
 #include "BSScrapArray.h"
 
 // @f4 0x1410bf510
-namespace ns_lambda_3917b636_operator_call_CombatBehaviorController {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatBehaviorController_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_CombatBehaviorController(unsigned int* apValue, void** appObject)
+bool CombatBehaviorController_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_CombatBehaviorController
+}   // namespace ns_CombatBehaviorController_lambda_3917b636_operator_call
 
 // @f4 0x1410bf560
-namespace ns_lambda_4b841932_operator_call_CombatBehaviorController {
+namespace ns_CombatBehaviorController_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -38,28 +38,28 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_CombatBehaviorController(void* context, Entry** item)
+bool CombatBehaviorController_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_CombatBehaviorController
+}   // namespace ns_CombatBehaviorController_lambda_4b841932_operator_call
 
 // @f4 0x1410bf5b0
 namespace ns_CombatBehaviorController_ctor {
-extern unsigned char BSTScatterTableKernel_deadbeef_265;     // scatter-table end sentinel (deadbeef)
+extern unsigned char BSTScatterTableKernel_deadbeef_CombatBehaviorResource;     // scatter-table end sentinel (deadbeef)
 
 // Stand-ins for the out-of-line constructors (BSTArrayHeapAllocator_ctor, BSTArrayBase_ctor).
 struct Alloc_BSTArrayHeapAllocator_ctor : BSTArrayHeapAllocator
@@ -99,7 +99,7 @@ public:
 
 struct ScatterTable
 {
-    ScatterTable() : uiCount(0), uiMask(0), uiFreeIdx(0), pSentinel(&BSTScatterTableKernel_deadbeef_265), pEntries(0) {}
+    ScatterTable() : uiCount(0), uiMask(0), uiFreeIdx(0), pSentinel(&BSTScatterTableKernel_deadbeef_CombatBehaviorResource), pEntries(0) {}
 
     uint32_t pad00[2];
     uint32_t uiFree;        // 0x08
@@ -157,11 +157,11 @@ struct HeapArray
 };
 
 struct Member;
-void BSTScatterTableBase_dtor_CombatBehaviorController_2(Member* member) throw();
+void BSTScatterTableBase_dtor_CombatBehaviorResource(Member* member) throw();
 
 struct Member
 {
-    ~Member() { BSTScatterTableBase_dtor_CombatBehaviorController_2(this); }
+    ~Member() { BSTScatterTableBase_dtor_CombatBehaviorResource(this); }
 
     char unk00[0x28];
 };
@@ -1016,13 +1016,13 @@ unsigned int CombatBehaviorController::GetResourcePriority(const BSFixedString& 
 // @f4 0x1410c02c0
 namespace ns_CombatBehaviorController_AddResource {
 // Hashes the key.  src: traced callee
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* puiHash, uint64_t uKey, uint32_t uiSeed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* puiHash, uint64_t uKey, uint32_t uiSeed);
 // Finds the key and stores the value, inserting a node when missing.
 // src: traced callee
-extern "C" bool BSTScatterTableKernel_SetAt_CombatBehaviorController_2(void* pMap, void* pBuckets, uint32_t uiHash,
+extern "C" bool BSTScatterTableKernel_SetAt_BSFixedString_CombatBehaviorResource_NoOpPreviousValueFunctor(void* pMap, void* pBuckets, uint32_t uiHash,
                               uint64_t* pKey, void** ppValue, bool* pbInserted);
 // Grows the table.  src: traced callee
-extern "C" void BSTScatterTableBase_Rehash_CombatBehaviorController_2(void* pMap);
+extern "C" void BSTScatterTableBase_Rehash_CombatBehaviorResource(void* pMap);
 
 // The key/value entry the map stores.  src: reasoned name
 struct Entry {
@@ -1050,11 +1050,11 @@ void CombatBehaviorController_AddResource(MapOwner* self, Entry* pEntry)
     bool bInserted;
     uint64_t* pKey = &pEntry->m_uKey18;
     uint32_t uiHash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&uiHash, *pKey, 0);
+    BSCRC32_GenerateCRC_uint64(&uiHash, *pKey, 0);
     uint32_t uiH = uiHash;
 
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorController_2(pMap, pMap->m_pBuckets20, uiH, pKey, (void**)&pEntry, &bInserted))
-        BSTScatterTableBase_Rehash_CombatBehaviorController_2(pMap);
+    while (!BSTScatterTableKernel_SetAt_BSFixedString_CombatBehaviorResource_NoOpPreviousValueFunctor(pMap, pMap->m_pBuckets20, uiH, pKey, (void**)&pEntry, &bInserted))
+        BSTScatterTableBase_Rehash_CombatBehaviorResource(pMap);
 }
 }   // namespace ns_CombatBehaviorController_AddResource
 
@@ -1066,14 +1066,14 @@ struct EntryMap {
     struct Buckets { char unk00[0x20]; void* table; } buckets;
 };
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t key, uint32_t seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorController(void* self, void* table, uint32_t tag, void* key, void* context);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t key, uint32_t seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorResource(void* self, void* table, uint32_t tag, void* key, void* context);
 }
 bool CombatBehaviorController_RemoveResource(EntryMap* map, LookupKey* key) {
     char ctx; uint32_t tag;
     EntryMap::Buckets* buckets = &map->buckets;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&tag, key->value, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorController(buckets, buckets->table, tag, &key->value, &ctx);
+    BSCRC32_GenerateCRC_uint64(&tag, key->value, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorResource(buckets, buckets->table, tag, &key->value, &ctx);
 }
 }   // namespace ns_CombatBehaviorController_RemoveResource
 
@@ -1689,7 +1689,7 @@ extern "C" uint64_t CombatBehaviorController_GetCurrentAttackerProcess()
 }   // namespace ns_CombatBehaviorController_GetCurrentAttackerProcess
 
 // @f4 0x1410c0d90
-namespace ns_lambda_48cbd7fd_operator_call {
+namespace ns_CombatBehaviorController_lambda_48cbd7fd_operator_call {
 extern "C" void* BSFixedString_QString(void* value);
 extern "C" void BGSSaveGameBuffer_SaveString(void* owner, void* value, uint32_t flags);
 extern "C" void CombatBehaviorResource_SaveGame(void* owner, void* value);
@@ -1709,7 +1709,7 @@ int PublishValue(Holder* self, void* value, Holder* target)
     CombatBehaviorResource_SaveGame(target->slot, *self->slot);
     return 1;
 }
-}   // namespace ns_lambda_48cbd7fd_operator_call
+}   // namespace ns_CombatBehaviorController_lambda_48cbd7fd_operator_call
 
 // @f4 0x1410c0de0
 namespace ns_BuildThreadMap {
@@ -1960,7 +1960,7 @@ void BuildThreadMap(BSTScrapHashMap<unsigned int, CombatBehaviorThread*>& arMap,
 }   // namespace ns_BuildThreadMap
 
 // @f4 0x1410c0ed0
-namespace ns_lambda_59d9ef57_operator_call {
+namespace ns_CombatBehaviorController_lambda_59d9ef57_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -1971,62 +1971,62 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_2;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_59d9ef57_operator_call(HandleOwner* owner, void** handle)
+bool CombatBehaviorController_lambda_59d9ef57_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation((char*)BSTSingletonSDMBase_pinstanceS_2 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_59d9ef57_operator_call
+}   // namespace ns_CombatBehaviorController_lambda_59d9ef57_operator_call
 
 // @f4 0x1410c0f50
-namespace ns_lambda_ae229ba8_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatBehaviorController_lambda_ae229ba8_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_ae229ba8_operator_call(unsigned int* apValue, void** appObject)
+bool CombatBehaviorController_lambda_ae229ba8_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_ae229ba8_operator_call
+}   // namespace ns_CombatBehaviorController_lambda_ae229ba8_operator_call
 
 // @f4 0x1410c0fe0
-namespace ns_lambda_9e108224_operator_call {
+namespace ns_CombatBehaviorController_lambda_9e108224_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_9e108224_operator_call(void*, void** handle)
+bool CombatBehaviorController_lambda_9e108224_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_9e108224_operator_call
+}   // namespace ns_CombatBehaviorController_lambda_9e108224_operator_call
 
 // @f4 0x1410c1000
-namespace ns_lambda_9e108224_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CombatBehaviorController_lambda_9e108224_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_9e108224_helper_func_cdecl(void* entry)
+bool CombatBehaviorController_lambda_9e108224_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_9e108224_helper_func_cdecl
+}   // namespace ns_CombatBehaviorController_lambda_9e108224_helper_func_cdecl
 
 // @f4 0x1410c1050
-namespace ns_lambda_716294d8_operator_call {
+namespace ns_CombatBehaviorController_lambda_716294d8_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -2038,27 +2038,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_716294d8_operator_call(void* context, Entry** item)
+bool CombatBehaviorController_lambda_716294d8_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_716294d8_operator_call
+}   // namespace ns_CombatBehaviorController_lambda_716294d8_operator_call
 
 // @f4 0x1410c10a0
-namespace ns_lambda_716294d8_helper_func_cdecl {
+namespace ns_CombatBehaviorController_lambda_716294d8_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2066,23 +2066,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_716294d8_helper_func_cdecl(ManagedObject* const& object)
+bool CombatBehaviorController_lambda_716294d8_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_716294d8_helper_func_cdecl
+}   // namespace ns_CombatBehaviorController_lambda_716294d8_helper_func_cdecl
 
 // @f4 0x1410c1100
 namespace ns_AllocateSufficient_CombatBehaviorThread_BSTArrayHeapAllocator {
@@ -2107,7 +2107,7 @@ void AllocateSufficient_CombatBehaviorThread_BSTArrayHeapAllocator(PointerArray*
 }   // namespace ns_AllocateSufficient_CombatBehaviorThread_BSTArrayHeapAllocator
 
 // @f4 0x1410c1140
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorController {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorResource {
 // BSFixedString: one pooled string pointer; equality compares the pointers.  src: symbol map (ctor/dtor names)
 class BSFixedString {
 public:
@@ -2166,16 +2166,16 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorController
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorResource
 
 // @f4 0x1410c12a0
-namespace ns_Find_CombatBehaviorController {
+namespace ns_Find_CombatBehaviorThread_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_CombatBehaviorController(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_CombatBehaviorThread_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -2184,7 +2184,7 @@ int32_t Find_CombatBehaviorController(BSTPointerArray* array, void* const* key, 
     }
     return index;
 }
-}   // namespace ns_Find_CombatBehaviorController
+}   // namespace ns_Find_CombatBehaviorThread_ArrayEqualFunctor
 
 // @f4 0x1410c12f0
 namespace ns_Find_CombatBehaviorThread_BSTArrayHeapAllocator_CombatBehaviorThread {
@@ -2207,7 +2207,7 @@ int32_t Find_CombatBehaviorThread_BSTArrayHeapAllocator_CombatBehaviorThread(Poi
 }   // namespace ns_Find_CombatBehaviorThread_BSTArrayHeapAllocator_CombatBehaviorThread
 
 // @f4 0x1410c1350
-namespace ns_BSTScatterTableBase_ForEachImpl_lambda_48cbd7fd {
+namespace ns_BSTScatterTableBase_ForEachImpl_CombatBehaviorResource {
 extern "C" void BGSSaveGameBuffer_SaveString(void* object, void* value, int32_t arg);
 extern "C" void CombatBehaviorResource_SaveGame(void* object, void* context);
 extern "C" void* BSFixedString_QString(void* element);
@@ -2243,7 +2243,7 @@ inline bool IsUnset(RefArrayEntry* element, RefArrayEntry* end)
 }
 
 // src: reasoned name — applies the context to every live entry of the array.
-void BSTScatterTableBase_ForEachImpl_lambda_48cbd7fd(RefArray* self, void*** context)
+void BSTScatterTableBase_ForEachImpl_CombatBehaviorResource(RefArray* self, void*** context)
 {
     RefArrayEntry* element = NULL;
     RefArrayEntry* end = NULL;
@@ -2267,7 +2267,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_48cbd7fd(RefArray* self, void*** con
         } while (element < end && element->m_pTarget == NULL);
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_48cbd7fd
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_CombatBehaviorResource
 
 // @f4 0x1410c1410
 namespace ns_BSTScatterTableKernel_GetAt_CombatBehaviorController {
@@ -2357,7 +2357,7 @@ bool BSTScatterTableKernel_GetAt_CombatBehaviorController(TableHeader* table, Ta
 }   // namespace ns_BSTScatterTableKernel_GetAt_CombatBehaviorController_2
 
 // @f4 0x1410c14f0
-namespace ns_BSTScatterTableBase_KillTable_void_u_int_CombatBehaviorThread_bool {
+namespace ns_BSTScatterTableBase_KillTable_CombatBehaviorThread {
 extern "C" void ScrapHeap_Deallocate(void* alloc, void* ptr);
 struct Entry {
     uint64_t key;
@@ -2374,7 +2374,7 @@ struct Map {
     Entry* entries;
 };
 typedef void (*DestroyFn)(void*, void*);
-void BSTScatterTableBase_KillTable_void_u_int_CombatBehaviorThread_bool(Map* m, DestroyFn fn, bool freeMem) {
+void BSTScatterTableBase_KillTable_CombatBehaviorThread(Map* m, DestroyFn fn, bool freeMem) {
     Entry* e = m->entries;
     if (e) {
         uint32_t n = m->cap;
@@ -2397,10 +2397,10 @@ void BSTScatterTableBase_KillTable_void_u_int_CombatBehaviorThread_bool(Map* m, 
     m->freeCount = m->cap;
     m->cursor = m->cap;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_u_int_CombatBehaviorThread_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_CombatBehaviorThread
 
 // @f4 0x1410c1590
-namespace ns_BSTScatterTableBase_KillTable_void_BSFixedString_CombatBehaviorResource_bool {
+namespace ns_BSTScatterTableBase_KillTable_CombatBehaviorResource {
 struct Slot {
     void* field_00;
     void* field_08;
@@ -2424,7 +2424,7 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_void_BSFixedString_CombatBehaviorResource_bool(Container* container, void (*callback)(Slot*, void**), bool release)
+void BSTScatterTableBase_KillTable_CombatBehaviorResource(Container* container, void (*callback)(Slot*, void**), bool release)
 {
     Slot* slot = container->data;
     if (slot) {
@@ -2454,7 +2454,7 @@ void BSTScatterTableBase_KillTable_void_BSFixedString_CombatBehaviorResource_boo
     container->field_08 = container->count;
     container->field_0c = container->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_BSFixedString_CombatBehaviorResource_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_CombatBehaviorResource
 
 // @f4 0x1410c1650
 namespace ns_BSTScatterTableKernel_SetAt_CombatBehaviorController {
@@ -2474,8 +2474,8 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_CombatBehaviorController(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_CombatBehaviorThread(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uintptr_t* value)
 {
@@ -2512,10 +2512,10 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorController(HashTable* table, Hash
                 found->value = *value;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatBehaviorController(table, entries);
+                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatBehaviorThread(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
                         Fill(freeEntry, bucket->next, key, value);
@@ -2538,7 +2538,7 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorController(HashTable* table, Hash
 }   // namespace ns_BSTScatterTableKernel_SetAt_CombatBehaviorController
 
 // @f4 0x1410c17c0
-namespace ns_BSTScatterTableKernel_SetAt_CombatBehaviorController_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_CombatBehaviorResource_NoOpPreviousValueFunctor {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
 {
@@ -2563,10 +2563,10 @@ struct ScatterEntry
 };
 
 // CRC-32 of a 64-bit value into a_result.
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
+void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
 
 // Builds an entry in place (null-tested) from its next link, key and value.
-void BSTScatterTableKernel_ConstructEntry_CombatBehaviorController(ScatterEntry* a_entry, ScatterEntry* a_next, const BSFixedString& a_key, void* const& a_value);
+void BSTScatterTableKernel_ConstructEntry_CombatBehaviorResource(ScatterEntry* a_entry, ScatterEntry* a_next, const BSFixedString& a_key, void* const& a_value);
 
 struct ScatterTable
 {
@@ -2576,7 +2576,7 @@ struct ScatterTable
 	uint32_t m_lastFree;           // 0C
 	ScatterEntry* m_eolPtr;   // 10
 
-	ScatterEntry* BSTScatterTableKernel_GetNewEntry_CombatBehaviorController_2(ScatterEntry* a_entries);
+	ScatterEntry* BSTScatterTableKernel_GetNewEntry_CombatBehaviorResource(ScatterEntry* a_entries);
 
 	// The entry holding the key in the chain that starts at a_start, or null.
 	ScatterEntry* Find(ScatterEntry* a_start, const BSFixedString& a_key) const
@@ -2590,11 +2590,11 @@ struct ScatterTable
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_CombatBehaviorController_2(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSFixedString_CombatBehaviorResource_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_CombatBehaviorController_2(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_CombatBehaviorResource_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value)
 {
 	bool inserted = false;
 	if (a_entries) {
@@ -2609,13 +2609,13 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_CombatBehaviorController_2(Scatte
 				found->m_value = a_value;
 				inserted = true;
 			} else {
-				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatBehaviorController_2(a_entries);
+				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatBehaviorResource(a_entries);
 				if (freeEntry) {
 					unsigned int hash;
-					BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, (unsigned long long)entry->m_key.m_data, 0);
+					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
 					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_CombatBehaviorController(freeEntry, entry->m_next, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_CombatBehaviorResource(freeEntry, entry->m_next, a_key, a_value);
 						entry->m_next = freeEntry;
 					} else {
 						ScatterEntry* prev = home;
@@ -2624,7 +2624,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_CombatBehaviorController_2(Scatte
 						}
 						memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
 						prev->m_next = freeEntry;
-						BSTScatterTableKernel_ConstructEntry_CombatBehaviorController(entry, m_eolPtr, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_CombatBehaviorResource(entry, m_eolPtr, a_key, a_value);
 					}
 					inserted = true;
 				}
@@ -2633,10 +2633,10 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_CombatBehaviorController_2(Scatte
 	}
 	return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_CombatBehaviorController_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_CombatBehaviorResource_NoOpPreviousValueFunctor
 
 // @f4 0x1410c1930
-namespace ns_BSTScatterTableBase_SetAtImpl_CombatBehaviorController {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_CombatBehaviorThread_CombatBehaviorController {
 struct Key {
     uint32_t value;
 };
@@ -2646,23 +2646,23 @@ struct Object {
     void* field_20;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(Key* key, uint32_t id, uint32_t flag);
+void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
 bool BSTScatterTableKernel_SetAt_CombatBehaviorController(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorController(Object* object);
+void BSTScatterTableBase_Rehash_CombatBehaviorThread(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_CombatBehaviorController(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_CombatBehaviorThread_CombatBehaviorController(Object* object, uint32_t* id, void* arg, void* extra)
 {
     Key key;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *id, 0);
     uint32_t value = key.value;
     while (!BSTScatterTableKernel_SetAt_CombatBehaviorController(object, object->field_20, value, id, arg, extra))
-        BSTScatterTableBase_Rehash_CombatBehaviorController(object);
+        BSTScatterTableBase_Rehash_CombatBehaviorThread(object);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_CombatBehaviorController
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_CombatBehaviorThread_CombatBehaviorController
 
 // @f4 0x1410c19c0
-namespace ns_BSTScatterTableBase_SetAtImpl_CombatBehaviorController_2 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_CombatBehaviorResource_BSTScatterTableKernel {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -2671,21 +2671,21 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_CombatBehaviorController_2(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorController_2(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSTScatterTableBase_Rehash_CombatBehaviorResource(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_BSFixedString_CombatBehaviorResource_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_CombatBehaviorController_2(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSFixedString_CombatBehaviorResource_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorController_2(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorController_2(table);
+    while (!BSTScatterTableKernel_SetAt_BSFixedString_CombatBehaviorResource_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_CombatBehaviorResource(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_CombatBehaviorController_2
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_CombatBehaviorResource_BSTScatterTableKernel
 
 // @f4 0x1410c1a50
 namespace ns_BSScrapArray_CombatBehaviorThread_ctor {
@@ -2718,7 +2718,7 @@ InitializedOwner* BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_ctor(Initi
 }   // namespace ns_BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_ctor
 
 // @f4 0x1410c1ab0
-namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_ctor_u_int {
+namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_ctor_uint {
 // One element of the pointer array: a single word.  src: reasoned name
 struct PointerEntry
 {
@@ -2737,7 +2737,7 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_ctor_u_int(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t capacity)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
@@ -2745,7 +2745,7 @@ PointerEntryArray* BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_ctor_u_in
     BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
     return array;
 }
-}   // namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_ctor_u_int
+}   // namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_ctor_uint
 
 // @f4 0x1410c1b30
 namespace ns_BSTDefaultScrapScatterTable_unsigned_int_CombatBehaviorThread_ctor {
@@ -2756,7 +2756,7 @@ struct PairOfUInt32 {
 };
 
 // Vtable and engine-owned global state, referenced by their addresses.
-extern char BSTScatterTableKernel_deadbeef_264[];
+extern char BSTScatterTableKernel_deadbeef_CombatBehaviorThread[];
 extern int  MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 
@@ -2774,7 +2774,7 @@ struct FuncState {
 
 // Builds a state object from the engine's shared resource table.
 FuncState* BSTDefaultScrapScatterTable_unsigned_int_CombatBehaviorThread_ctor(FuncState* p) {
-    p->vtable = BSTScatterTableKernel_deadbeef_264;
+    p->vtable = BSTScatterTableKernel_deadbeef_CombatBehaviorThread;
     p->lock.first = 0;
     p->lock.second = 0;
     p->unk0C = 0;
@@ -2789,7 +2789,7 @@ FuncState* BSTDefaultScrapScatterTable_unsigned_int_CombatBehaviorThread_ctor(Fu
 }   // namespace ns_BSTDefaultScrapScatterTable_unsigned_int_CombatBehaviorThread_ctor
 
 // @f4 0x1410c1bb0
-namespace ns_BSTHashMapBase_ctor_CombatBehaviorController {
+namespace ns_BSTHashMapBase_ctor_CombatBehaviorThread {
 // The two handles the object takes from the database.
 struct DatabaseHandles
 {
@@ -2812,15 +2812,15 @@ struct InitObject
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint8_t BSTScatterTableKernel_deadbeef_264;
+extern uint8_t BSTScatterTableKernel_deadbeef_CombatBehaviorThread;
 
 void MemoryManager_UpdateInitState(void*, int*);
 uint64_t MemoryManager_GetThreadScrapHeap(void*);
 
 // Initializes the object and takes its database handle.
-InitObject* BSTHashMapBase_ctor_CombatBehaviorController(InitObject* self)
+InitObject* BSTHashMapBase_ctor_CombatBehaviorThread(InitObject* self)
 {
-    self->vtable = &BSTScatterTableKernel_deadbeef_264;
+    self->vtable = &BSTScatterTableKernel_deadbeef_CombatBehaviorThread;
     self->unk0c = 0;
     self->unk10 = 0;
     self->unk14 = 0;
@@ -2833,11 +2833,11 @@ InitObject* BSTHashMapBase_ctor_CombatBehaviorController(InitObject* self)
     self->handles = handles;
     return self;
 }
-}   // namespace ns_BSTHashMapBase_ctor_CombatBehaviorController
+}   // namespace ns_BSTHashMapBase_ctor_CombatBehaviorThread
 
 // @f4 0x1410c1c50
-namespace ns_BSTScatterTableBase_ctor_CombatBehaviorController {
-extern const char BSTScatterTableKernel_deadbeef_264[];
+namespace ns_BSTScatterTableBase_ctor_CombatBehaviorThread {
+extern const char BSTScatterTableKernel_deadbeef_CombatBehaviorThread[];
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(char* storage, int* flag);
@@ -2857,9 +2857,9 @@ struct Entry {
     Handle handle;
 };
 
-Entry* BSTScatterTableBase_ctor_CombatBehaviorController(Entry* entry)
+Entry* BSTScatterTableBase_ctor_CombatBehaviorThread(Entry* entry)
 {
-    entry->field_10 = BSTScatterTableKernel_deadbeef_264;
+    entry->field_10 = BSTScatterTableKernel_deadbeef_CombatBehaviorThread;
     entry->field_04 = 0;
     entry->field_08 = 0;
     entry->field_0c = 0;
@@ -2870,24 +2870,24 @@ Entry* BSTScatterTableBase_ctor_CombatBehaviorController(Entry* entry)
     entry->handle = handle;
     return entry;
 }
-}   // namespace ns_BSTScatterTableBase_ctor_CombatBehaviorController
+}   // namespace ns_BSTScatterTableBase_ctor_CombatBehaviorThread
 
 // @f4 0x1410c1ce0
-namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSFixedString_CombatBehaviorResource {
-void BSFixedString_ctor_BSFixedString(void*, void*, void*);
+namespace ns_BSTScatterTableDefaultKVStorage_ctor_CombatBehaviorResource {
+void BSFixedString_ctor_2(void*, void*, void*);
 
-void* BSTScatterTableDefaultKVStorage_ctor_BSFixedString_CombatBehaviorResource(void* apArg1, void* apArg2, void* apArg3)
+void* BSTScatterTableDefaultKVStorage_ctor_CombatBehaviorResource(void* apArg1, void* apArg2, void* apArg3)
 {
-    BSFixedString_ctor_BSFixedString(apArg1, apArg2, apArg3);
+    BSFixedString_ctor_2(apArg1, apArg2, apArg3);
     *(void**)((uint8_t*)apArg1 + 8) = *(void**)(apArg3);
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSFixedString_CombatBehaviorResource
+}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_CombatBehaviorResource
 
 // @f4 0x1410c1d30
-namespace ns_BSTScatterTableEntry_ctor_CombatBehaviorController {
+namespace ns_BSTScatterTableEntry_ctor_CombatBehaviorResource {
 extern "C" {
-void BSFixedString_ctor_BSFixedString(void* dst, const void* src);
+void BSFixedString_ctor_2(void* dst, const void* src);
 }
 
 struct PairItem {
@@ -2895,25 +2895,25 @@ struct PairItem {
     uint64_t val;
     uint64_t unk10;
 
-    PairItem* BSTScatterTableEntry_ctor_CombatBehaviorController(uint64_t a, const void* s, const uint64_t& v);
+    PairItem* BSTScatterTableEntry_ctor_CombatBehaviorResource(uint64_t a, const void* s, const uint64_t& v);
 };
 
-PairItem* PairItem::BSTScatterTableEntry_ctor_CombatBehaviorController(uint64_t a, const void* s, const uint64_t& v) {
-    BSFixedString_ctor_BSFixedString(&name, s);
+PairItem* PairItem::BSTScatterTableEntry_ctor_CombatBehaviorResource(uint64_t a, const void* s, const uint64_t& v) {
+    BSFixedString_ctor_2(&name, s);
     val = v;
     unk10 = a;
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_CombatBehaviorController
+}   // namespace ns_BSTScatterTableEntry_ctor_CombatBehaviorResource
 
 // @f4 0x1410c1dc0
-namespace ns_BSTScatterTableScrapAllocator_ctor_CombatBehaviorController {
+namespace ns_BSTScatterTableScrapAllocator_ctor_CombatBehaviorThread {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_CombatBehaviorController(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_CombatBehaviorThread(void* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -2923,7 +2923,7 @@ void* BSTScatterTableScrapAllocator_ctor_CombatBehaviorController(void* apArg1)
     *reinterpret_cast<void**>(apArg1) = result;
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableScrapAllocator_ctor_CombatBehaviorController
+}   // namespace ns_BSTScatterTableScrapAllocator_ctor_CombatBehaviorThread
 
 // @f4 0x1410c1e00
 namespace ns_BSTScrapHashMap_unsigned_int_CombatBehaviorThread_ctor {
@@ -2949,7 +2949,7 @@ struct InitObject
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint8_t BSTScatterTableKernel_deadbeef_264;
+extern uint8_t BSTScatterTableKernel_deadbeef_CombatBehaviorThread;
 
 void MemoryManager_UpdateInitState(void*, int*);
 uint64_t MemoryManager_GetThreadScrapHeap(void*);
@@ -2957,7 +2957,7 @@ uint64_t MemoryManager_GetThreadScrapHeap(void*);
 // Initializes the object and takes its database handle.
 InitObject* BSTScrapHashMap_unsigned_int_CombatBehaviorThread_ctor(InitObject* self)
 {
-    self->vtable = &BSTScatterTableKernel_deadbeef_264;
+    self->vtable = &BSTScatterTableKernel_deadbeef_CombatBehaviorThread;
     self->unk0c = 0;
     self->unk10 = 0;
     self->unk14 = 0;
@@ -3060,7 +3060,7 @@ void CombatBehaviorThreadPtrArray::BSTArray_CombatBehaviorThread_BSTArrayHeapAll
 }   // namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_dtor
 
 // @f4 0x1410c1f70
-namespace ns_BSTScatterTableBase_dtor_CombatBehaviorController {
+namespace ns_BSTScatterTableBase_dtor_CombatBehaviorThread {
 struct Entry {
     void* field_00;
     void* field_08;
@@ -3077,11 +3077,11 @@ struct Table {
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_u_int_CombatBehaviorThread(void* entry, void* field);
+void BSTScatterTableKernel_NoOpFunctor_CombatBehaviorThread(void* entry, void* field);
 void ScrapHeap_Deallocate(void* allocator, void* memory);
 
 // Generic: releases the entries of a table and its storage, then clears the table.
-void BSTScatterTableBase_dtor_CombatBehaviorController(Table* table)
+void BSTScatterTableBase_dtor_CombatBehaviorThread(Table* table)
 {
     Entry* entry = table->entries;
     if (entry) {
@@ -3090,7 +3090,7 @@ void BSTScatterTableBase_dtor_CombatBehaviorController(Table* table)
             do {
                 --remaining;
                 if (entry->field_10) {
-                    BSTScatterTableKernel_NoOpFunctor_u_int_CombatBehaviorThread(entry, &entry->field_08);
+                    BSTScatterTableKernel_NoOpFunctor_CombatBehaviorThread(entry, &entry->field_08);
                     entry->field_10 = 0;
                 }
                 ++entry;
@@ -3107,10 +3107,10 @@ void BSTScatterTableBase_dtor_CombatBehaviorController(Table* table)
     table->field_08 = 0;
     table->field_0c = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_CombatBehaviorController
+}   // namespace ns_BSTScatterTableBase_dtor_CombatBehaviorThread
 
 // @f4 0x1410c2010
-namespace ns_BSTScatterTableBase_dtor_CombatBehaviorController_2 {
+namespace ns_BSTScatterTableBase_dtor_CombatBehaviorResource {
 struct TableEntry
 {
     void* key;
@@ -3130,7 +3130,7 @@ struct EntryTable
 
 struct MemoryPool;
 
-void BSTScatterTableKernel_NoOpFunctor_BSFixedString_CombatBehaviorResource(TableEntry* entry, void** value);
+void BSTScatterTableKernel_NoOpFunctor_CombatBehaviorResource(TableEntry* entry, void** value);
 void BSFixedString_dtor(TableEntry* entry);
 void MemoryManager_UpdateInitState(MemoryPool* pool, int* initState);
 void MemoryManager_Deallocate(MemoryPool* pool, void* memory, int flags);  // MemoryManager::Deallocate (src: CommonLibF4 id 1582181)
@@ -3146,7 +3146,7 @@ inline void FreeMemory(void* memory)
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
-void BSTScatterTableBase_dtor_CombatBehaviorController_2(EntryTable* table)
+void BSTScatterTableBase_dtor_CombatBehaviorResource(EntryTable* table)
 {
     TableEntry* entry = table->entries;
     if (entry != NULL)
@@ -3156,7 +3156,7 @@ void BSTScatterTableBase_dtor_CombatBehaviorController_2(EntryTable* table)
         {
             if (entry->next != NULL)
             {
-                BSTScatterTableKernel_NoOpFunctor_BSFixedString_CombatBehaviorResource(entry, &entry->value);
+                BSTScatterTableKernel_NoOpFunctor_CombatBehaviorResource(entry, &entry->value);
                 entry->next = NULL;
                 BSFixedString_dtor(entry);
             }
@@ -3176,7 +3176,7 @@ void BSTScatterTableBase_dtor_CombatBehaviorController_2(EntryTable* table)
         table->lastFree = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_CombatBehaviorController_2
+}   // namespace ns_BSTScatterTableBase_dtor_CombatBehaviorResource
 
 // @f4 0x1410c2170
 namespace ns_NiPointer_CombatBehaviorResource_operator_assign {
@@ -3216,7 +3216,7 @@ RefCell42a* NiPointer_CombatBehaviorResource_operator_assign(RefCell42a* self, R
 }   // namespace ns_NiPointer_CombatBehaviorResource_operator_assign
 
 // @f4 0x1410c2250
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorController {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorThread {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3231,24 +3231,24 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorController(void** self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorThread(void** self, uint32_t flags) {
     self[2] = nullptr;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorController
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorThread
 
 // @f4 0x1410c22a0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorController_2 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorResource {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorController_2(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorResource(void* apArg1, int apArg2)
 {
     *(void**)((char*)apArg1 + 0x10) = 0;
     BSFixedString_dtor(apArg1, apArg2);
@@ -3262,7 +3262,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorController_2(void*
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorController_2
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorResource
 
 // @f4 0x1410c2310
 namespace ns_BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_Add {
@@ -3355,8 +3355,7 @@ uint32_t CombatBehaviorThreadPtrArray::AddUninitialized()
 }   // namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x1410c2450
-namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatBehaviorController {
-class MemoryManager;
+namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatBehaviorResource {
 class ArrayAllocator;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3365,7 +3364,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_CombatBehaviorController(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_CombatBehaviorResource(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3373,7 +3372,7 @@ void* BSTScatterTableHeapAllocator_Allocate_CombatBehaviorController(ArrayAlloca
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatBehaviorController
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatBehaviorResource
 
 // @f4 0x1410c2500
 namespace ns_BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_Clear {
@@ -3423,8 +3422,8 @@ void CombatBehaviorThreadPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1410c2590
-namespace ns_BSTScatterTableKernel_ConstructEntry_CombatBehaviorController {
-extern "C" void BSFixedString_ctor_BSFixedString(void* self, const void* other);
+namespace ns_BSTScatterTableKernel_ConstructEntry_CombatBehaviorResource {
+extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 struct BSFixedString {
     void* data;
@@ -3436,21 +3435,20 @@ struct Target {
     uint64_t unk10;
 };
 
-extern "C" void BSTScatterTableKernel_ConstructEntry_CombatBehaviorController(Target* self, uint64_t a2, const void* a3, const uint64_t* a4)
+extern "C" void BSTScatterTableKernel_ConstructEntry_CombatBehaviorResource(Target* self, uint64_t a2, const void* a3, const uint64_t* a4)
 {
     if (self == nullptr) {
         return;
     }
-    BSFixedString_ctor_BSFixedString(&self->str, a3);
+    BSFixedString_ctor_2(&self->str, a3);
     uint64_t v = *a4;
     self->unk10 = a2;
     self->unk08 = v;
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_CombatBehaviorController
+}   // namespace ns_BSTScatterTableKernel_ConstructEntry_CombatBehaviorResource
 
 // @f4 0x1410c25e0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatBehaviorController {
-class MemoryManager;
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatBehaviorResource {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -3458,14 +3456,14 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_CombatBehaviorController(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_CombatBehaviorResource(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatBehaviorController
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatBehaviorResource
 
 // @f4 0x1410c26e0
 namespace ns_BSTScatterTableKernel_GetAt_CombatBehaviorController_3 {
@@ -3521,10 +3519,10 @@ struct EntryTable
     uint32_t freeHint;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_CombatBehaviorController_3(TableEntry* entries, uint32_t hash, void* const& key);
+    TableEntry* BSTScatterTableKernel_GetAt_CombatBehaviorResource(TableEntry* entries, uint32_t hash, void* const& key);
 };
 
-TableEntry* EntryTable::BSTScatterTableKernel_GetAt_CombatBehaviorController_3(TableEntry* entries, uint32_t hash, void* const& key)
+TableEntry* EntryTable::BSTScatterTableKernel_GetAt_CombatBehaviorResource(TableEntry* entries, uint32_t hash, void* const& key)
 {
     TableEntry* found = 0;
     if (entries)
@@ -3548,8 +3546,8 @@ TableEntry* EntryTable::BSTScatterTableKernel_GetAt_CombatBehaviorController_3(T
 }   // namespace ns_BSTScatterTableKernel_GetAt_CombatBehaviorController_4
 
 // @f4 0x1410c27a0
-namespace ns_BSTScatterTableBase_GetAtImpl_u_int_CombatBehaviorThread {
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
+namespace ns_BSTScatterTableBase_GetAtImpl_CombatBehaviorThread {
+void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
 
 struct HashMapEntry
 {
@@ -3570,10 +3568,10 @@ struct HashMap
     HashMapEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_u_int_CombatBehaviorThread(const HashMap* a_map, const uint32_t& a_key, void*& a_value)
+bool BSTScatterTableBase_GetAtImpl_CombatBehaviorThread(const HashMap* a_map, const uint32_t& a_key, void*& a_value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, a_key, 0);
+    BSCRC32_GenerateCRC_2(&hash, a_key, 0);
 
     const HashMapEntry* found = 0;
     if (a_map->entries) {
@@ -3595,10 +3593,10 @@ bool BSTScatterTableBase_GetAtImpl_u_int_CombatBehaviorThread(const HashMap* a_m
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_u_int_CombatBehaviorThread
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_CombatBehaviorThread
 
 // @f4 0x1410c2830
-namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_CombatBehaviorResource {
+namespace ns_BSTScatterTableBase_GetAtImpl_CombatBehaviorResource {
 struct Key;
 struct Value;
 
@@ -3641,12 +3639,12 @@ struct EntryTable
     }
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const Key* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const Key* key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_BSFixedString_CombatBehaviorResource(const EntryTable* table, const Key* const& key, Value*& value)
+bool BSTScatterTableBase_GetAtImpl_CombatBehaviorResource(const EntryTable* table, const Key* const& key, Value*& value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
     Entry* entry;
     table->Find(entry, table->entries, hash, key);
     bool found = entry != 0;
@@ -3654,10 +3652,10 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_CombatBehaviorResource(const En
         value = entry->value;
     return found;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_CombatBehaviorResource
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_CombatBehaviorResource
 
 // @f4 0x1410c28e0
-namespace ns_BSTScatterTableKernel_GetNewEntry_CombatBehaviorController {
+namespace ns_BSTScatterTableKernel_GetNewEntry_CombatBehaviorThread {
 // BSTScatterTableEntry<uint, CombatBehaviorThread*>: one slot of the hash table.
 struct UintCombatBehaviorThreadEntry {
     uint32_t key;
@@ -3692,10 +3690,10 @@ UintCombatBehaviorThreadEntry* UintCombatBehaviorThreadEntryKernel::GetNewEntry(
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_CombatBehaviorController
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_CombatBehaviorThread
 
 // @f4 0x1410c2940
-namespace ns_BSTScatterTableKernel_GetNewEntry_CombatBehaviorController_2 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_CombatBehaviorResource {
 struct ScatterEntry
 {
     uint64_t key;
@@ -3710,10 +3708,10 @@ struct ScatterTable
     uint32_t freeCount;
     uint32_t freeHint;
 
-    ScatterEntry* BSTScatterTableKernel_GetNewEntry_CombatBehaviorController_2(ScatterEntry* entries);
+    ScatterEntry* BSTScatterTableKernel_GetNewEntry_CombatBehaviorResource(ScatterEntry* entries);
 };
 
-ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_CombatBehaviorController_2(ScatterEntry* entries)
+ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_CombatBehaviorResource(ScatterEntry* entries)
 {
     ScatterEntry* entry = 0;
     if (freeCount)
@@ -3733,7 +3731,7 @@ ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_CombatBehaviorCont
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_CombatBehaviorController_2
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_CombatBehaviorResource
 
 // @f4 0x1410c2a60
 namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_InitialReserve {
@@ -3816,20 +3814,20 @@ void CombatBehaviorThreadPtrArray::MoveItems(uint32_t destIndex, uint32_t srcInd
 }   // namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x1410c2bc0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_CombatBehaviorThread {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatBehaviorThread {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_u_int_CombatBehaviorThread()
+void BSTScatterTableKernel_NoOpFunctor_CombatBehaviorThread()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_CombatBehaviorThread
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatBehaviorThread
 
 // @f4 0x1410c2bd0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_CombatBehaviorResource {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatBehaviorResource {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSFixedString_CombatBehaviorResource()
+void BSTScatterTableKernel_NoOpFunctor_CombatBehaviorResource()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_CombatBehaviorResource
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatBehaviorResource
 
 // @f4 0x1410c2be0
 namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_QAllocSize {
@@ -3951,28 +3949,28 @@ void* BSTScatterTableDefaultKVStorage_unsigned_int_CombatBehaviorThread_QKey(voi
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_CombatBehaviorThread_QKey
 
 // @f4 0x1410c2c50
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_CombatBehaviorController {
-void* BSTScatterTableDefaultKVStorage_QKey_CombatBehaviorController(void* value)
+namespace ns_BSTScatterTableDefaultKVStorage_QKey_CombatBehaviorResource {
+void* BSTScatterTableDefaultKVStorage_QKey_CombatBehaviorResource(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_CombatBehaviorController
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_CombatBehaviorResource
 
 // @f4 0x1410c2c60
-namespace ns_BSTScatterTableEntry_QKey_CombatBehaviorController {
-void* BSTScatterTableEntry_QKey_CombatBehaviorController(void* value)
+namespace ns_BSTScatterTableEntry_QKey_CombatBehaviorThread {
+void* BSTScatterTableEntry_QKey_CombatBehaviorThread(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_CombatBehaviorController
+}   // namespace ns_BSTScatterTableEntry_QKey_CombatBehaviorThread
 
 // @f4 0x1410c2c70
-namespace ns_BSTScatterTableEntry_QKey_CombatBehaviorController_2 {
-void* BSTScatterTableEntry_QKey_CombatBehaviorController_2(void* value)
+namespace ns_BSTScatterTableEntry_QKey_CombatBehaviorResource {
+void* BSTScatterTableEntry_QKey_CombatBehaviorResource(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_CombatBehaviorController_2
+}   // namespace ns_BSTScatterTableEntry_QKey_CombatBehaviorResource
 
 // @f4 0x1410c2c80
 namespace ns_CombatBehaviorThread_QPreviousNode {
@@ -3982,60 +3980,60 @@ long long CombatBehaviorThread_QPreviousNode(void* self) { return *(long long*)(
 }   // namespace ns_CombatBehaviorThread_QPreviousNode
 
 // @f4 0x1410c2c90
-namespace ns_BSTHashMapBase_QSize_CombatBehaviorController {
+namespace ns_BSTHashMapBase_QSize_CombatBehaviorResource {
 struct Obj {
     char m_pad_0x0[0xc];
     int m_a;
     int m_b;
 };
-int BSTHashMapBase_QSize_CombatBehaviorController(Obj* self) { return self->m_a - self->m_b; }
-}   // namespace ns_BSTHashMapBase_QSize_CombatBehaviorController
+int BSTHashMapBase_QSize_CombatBehaviorResource(Obj* self) { return self->m_a - self->m_b; }
+}   // namespace ns_BSTHashMapBase_QSize_CombatBehaviorResource
 
 // @f4 0x1410c2ca0
-namespace ns_BSTScatterTableBase_QSizeImpl_CombatBehaviorController {
+namespace ns_BSTScatterTableBase_QSizeImpl_CombatBehaviorResource {
 struct Record
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
 };
-unsigned int BSTScatterTableBase_QSizeImpl_CombatBehaviorController(const Record* record)
+unsigned int BSTScatterTableBase_QSizeImpl_CombatBehaviorResource(const Record* record)
 {
     return record->unk04 - record->unk08;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_CombatBehaviorController
+}   // namespace ns_BSTScatterTableBase_QSizeImpl_CombatBehaviorResource
 
 // @f4 0x1410c2cb0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatBehaviorController {
-extern char BSTScatterTableKernel_deadbeef_264;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatBehaviorThread {
+extern char BSTScatterTableKernel_deadbeef_CombatBehaviorThread;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_CombatBehaviorController() const;
+    const void* BSTScatterTableKernel_QTerminatorAddr_CombatBehaviorThread() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_CombatBehaviorController() const
+const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_CombatBehaviorThread() const
 {
-    return &BSTScatterTableKernel_deadbeef_264;
+    return &BSTScatterTableKernel_deadbeef_CombatBehaviorThread;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatBehaviorController
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatBehaviorThread
 
 // @f4 0x1410c2cc0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatBehaviorController_2 {
-extern char BSTScatterTableKernel_deadbeef_265;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatBehaviorResource {
+extern char BSTScatterTableKernel_deadbeef_CombatBehaviorResource;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_CombatBehaviorController_2() const;
+    const void* BSTScatterTableKernel_QTerminatorAddr_CombatBehaviorResource() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_CombatBehaviorController_2() const
+const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_CombatBehaviorResource() const
 {
-    return &BSTScatterTableKernel_deadbeef_265;
+    return &BSTScatterTableKernel_deadbeef_CombatBehaviorResource;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatBehaviorController_2
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatBehaviorResource
 
 // @f4 0x1410c2cd0
 namespace ns_CombatBehaviorThread_QThreadID {
@@ -4119,52 +4117,52 @@ void* BSTScatterTableDefaultKVStorage_unsigned_int_CombatBehaviorThread_QValue(U
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_CombatBehaviorThread_QValue
 
 // @f4 0x1410c2d20
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_CombatBehaviorController {
+namespace ns_BSTScatterTableDefaultKVStorage_QValue_CombatBehaviorResource {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableDefaultKVStorage_QValue_CombatBehaviorController(UnkObject* self) {
+void* BSTScatterTableDefaultKVStorage_QValue_CombatBehaviorResource(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_CombatBehaviorController
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_CombatBehaviorResource
 
 // @f4 0x1410c2d30
-namespace ns_BSTScatterTableEntry_QValue_CombatBehaviorController {
+namespace ns_BSTScatterTableEntry_QValue_CombatBehaviorThread {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_CombatBehaviorController(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_CombatBehaviorThread(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_CombatBehaviorController
+}   // namespace ns_BSTScatterTableEntry_QValue_CombatBehaviorThread
 
 // @f4 0x1410c2d40
-namespace ns_BSTScatterTableEntry_QValue_CombatBehaviorController_2 {
+namespace ns_BSTScatterTableEntry_QValue_CombatBehaviorResource {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_CombatBehaviorController_2(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_CombatBehaviorResource(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_CombatBehaviorController_2
+}   // namespace ns_BSTScatterTableEntry_QValue_CombatBehaviorResource
 
 // @f4 0x1410c2d50
-namespace ns_BSTScatterTableBase_Rehash_CombatBehaviorController {
+namespace ns_BSTScatterTableBase_Rehash_CombatBehaviorThread {
 struct Entry {
     uint32_t key;
     uint8_t pad_key[12];
     Entry* next;
 };
 
-extern "C" Entry* ScrapHeap_Allocate_u_int64_u_int64(void* alloc, size_t size, size_t align);
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
-extern "C" void BSTScatterTableKernel_SetAt_CombatBehaviorController_3(void* table, Entry* entries, uint32_t hash, Entry* src);
+extern "C" Entry* ScrapHeap_Allocate(void* alloc, size_t size, size_t align);
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern "C" void BSTScatterTableKernel_SetAt_CombatBehaviorController_2(void* table, Entry* entries, uint32_t hash, Entry* src);
 extern "C" void ScrapHeap_Deallocate(void* alloc, void* ptr);
 
 struct ScatterTable {
@@ -4179,7 +4177,7 @@ struct ScatterTable {
 };
 
 static inline Entry* AllocEntries(void* alloc, uint32_t n) {
-    return ScrapHeap_Allocate_u_int64_u_int64(alloc, sizeof(Entry) * n, 0x10);
+    return ScrapHeap_Allocate(alloc, sizeof(Entry) * n, 0x10);
 }
 
 // Doubles scatter table capacity, clears buckets, and re-inserts active entries.
@@ -4209,23 +4207,18 @@ void ScatterTable::Rehash()
             --oldCap;
             if (cur->next != NULL) {
                 uint32_t h;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&h, cur->key, 0);
-                BSTScatterTableKernel_SetAt_CombatBehaviorController_3(this, entries, h, cur);
+                BSCRC32_GenerateCRC_2(&h, cur->key, 0);
+                BSTScatterTableKernel_SetAt_CombatBehaviorController_2(this, entries, h, cur);
             }
             ++cur;
         }
         ScrapHeap_Deallocate(alloc, oldEntries);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_CombatBehaviorController
+}   // namespace ns_BSTScatterTableBase_Rehash_CombatBehaviorThread
 
 // @f4 0x1410c2e20
-namespace ns_BSTScatterTableBase_Rehash_CombatBehaviorController_2 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
+namespace ns_BSTScatterTableBase_Rehash_CombatBehaviorResource {
 struct ScatterEntry
 {
 	void* key;
@@ -4250,11 +4243,11 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_CombatBehaviorController_4(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+void BSTScatterTableKernel_SetAt_BSFixedString_CombatBehaviorResource_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_CombatBehaviorController_2(ScatterTable* table)
+void BSTScatterTableBase_Rehash_CombatBehaviorResource(ScatterTable* table)
 {
 	uint32_t oldCapacity = table->capacity;
 	ScatterEntry* oldEntries = table->entries;
@@ -4286,8 +4279,8 @@ void BSTScatterTableBase_Rehash_CombatBehaviorController_2(ScatterTable* table)
 		if (entry->next)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
-			BSTScatterTableKernel_SetAt_CombatBehaviorController_4(table, table->entries, hash, entry);
+			BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+			BSTScatterTableKernel_SetAt_BSFixedString_CombatBehaviorResource_BSTScatterTableHeapAllocator(table, table->entries, hash, entry);
 		}
 		++entry;
 	}
@@ -4295,7 +4288,7 @@ void BSTScatterTableBase_Rehash_CombatBehaviorController_2(ScatterTable* table)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_CombatBehaviorController_2
+}   // namespace ns_BSTScatterTableBase_Rehash_CombatBehaviorResource
 
 // @f4 0x1410c2f30
 namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_Remove {
@@ -4319,7 +4312,7 @@ void BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_Remove(void* storage, u
 }   // namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1410c2f90
-namespace ns_BSTHashMapBase_Remove_CombatBehaviorController {
+namespace ns_BSTHashMapBase_Remove_CombatBehaviorResource {
 struct UnkTable
 {
     uint64_t unk00;
@@ -4335,21 +4328,21 @@ struct UnkOwner
     UnkTable table;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorController(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorResource(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_CombatBehaviorController(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_CombatBehaviorResource(UnkOwner* owner, uint64_t* key)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorController(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorResource(table, table->unk20, hash, key, &result);
 }
-}   // namespace ns_BSTHashMapBase_Remove_CombatBehaviorController
+}   // namespace ns_BSTHashMapBase_Remove_CombatBehaviorResource
 
 // @f4 0x1410c2fe0
-namespace ns_BSTScatterTableKernel_Remove_CombatBehaviorController {
+namespace ns_BSTScatterTableKernel_Remove_CombatBehaviorResource {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
@@ -4359,18 +4352,18 @@ struct RemovedEntry {
     uint64_t value;
 };
 
-bool BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorController(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorResource(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_CombatBehaviorController(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
+bool BSTScatterTableKernel_Remove_CombatBehaviorResource(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
 {
     RemovedEntry removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorController(table, entries, count, key, &removed);
+    return BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorResource(table, entries, count, key, &removed);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_CombatBehaviorController
+}   // namespace ns_BSTScatterTableKernel_Remove_CombatBehaviorResource
 
 // @f4 0x1410c3000
-namespace ns_BSTScatterTableBase_RemoveImpl_CombatBehaviorController {
+namespace ns_BSTScatterTableBase_RemoveImpl_CombatBehaviorResource {
 struct HashMap
 {
 	uint64_t unk00;  // 00
@@ -4380,17 +4373,17 @@ struct HashMap
 	void* entries;   // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorController(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorResource(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
-bool BSTScatterTableBase_RemoveImpl_CombatBehaviorController(HashMap* a_map, void** a_key)
+bool BSTScatterTableBase_RemoveImpl_CombatBehaviorResource(HashMap* a_map, void** a_key)
 {
 	uint32_t hash;
 	bool result;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorController(a_map, a_map->entries, hash, a_key, &result);
+	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
+	return BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorResource(a_map, a_map->entries, hash, a_key, &result);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_CombatBehaviorController
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_CombatBehaviorResource
 
 // @f4 0x1410c3060
 namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_SetAllocSize {
@@ -4412,7 +4405,7 @@ void Array::BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_SetAllocSize(uin
 }   // namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_SetAllocSize
 
 // @f4 0x1410c30c0
-namespace ns_BSTScatterTableKernel_SetAt_CombatBehaviorController_3 {
+namespace ns_BSTScatterTableKernel_SetAt_CombatBehaviorController_2 {
 struct ScatterEntry
 {
     uint32_t key;
@@ -4429,11 +4422,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_CombatBehaviorController(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_CombatBehaviorThread(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_CombatBehaviorController_3(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_CombatBehaviorController_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -4444,9 +4437,9 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorController_3(ScatterTable* table,
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatBehaviorController(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatBehaviorThread(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -4466,10 +4459,10 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorController_3(ScatterTable* table,
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_CombatBehaviorController_3
+}   // namespace ns_BSTScatterTableKernel_SetAt_CombatBehaviorController_2
 
 // @f4 0x1410c3210
-namespace ns_BSTScatterTableKernel_SetAt_CombatBehaviorController_4 {
+namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_CombatBehaviorResource_BSTScatterTableHeapAllocator {
 struct ScatterEntry
 {
     uint64_t key;
@@ -4486,11 +4479,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_CombatBehaviorController_2(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_CombatBehaviorResource(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_CombatBehaviorController_4(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSFixedString_CombatBehaviorResource_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -4501,9 +4494,9 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorController_4(ScatterTable* table,
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatBehaviorController_2(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatBehaviorResource(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -4523,10 +4516,10 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorController_4(ScatterTable* table,
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_CombatBehaviorController_4
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_CombatBehaviorResource_BSTScatterTableHeapAllocator
 
 // @f4 0x1410c3360
-namespace ns_BSTScatterTableBase_SetAtImpl_u_int_CombatBehaviorThread {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_CombatBehaviorThread_CombatBehaviorController_2 {
 // A hash map whose entry table sits at +0x20.
 struct HashMap
 {
@@ -4537,30 +4530,30 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_CombatBehaviorController(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_CombatBehaviorController(HashMap* map);
+void BSTScatterTableBase_Rehash_CombatBehaviorThread(HashMap* map);
 
 inline uint32_t CalcHash(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_u_int_CombatBehaviorThread(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_CombatBehaviorThread_CombatBehaviorController_2(HashMap* map, const uint32_t* key, void* value)
 {
     uint32_t hash = CalcHash(*key);
     bool existed;
     while (!BSTScatterTableKernel_SetAt_CombatBehaviorController(map, map->entries, hash, key, value, &existed))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorController(map);
+        BSTScatterTableBase_Rehash_CombatBehaviorThread(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_u_int_CombatBehaviorThread
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_CombatBehaviorThread_CombatBehaviorController_2
 
 // @f4 0x1410c33f0
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_CombatBehaviorResource {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_CombatBehaviorResource_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -4570,20 +4563,20 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorController_2(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_CombatBehaviorController_2(HashMap* map);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSFixedString_CombatBehaviorResource_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_CombatBehaviorResource(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSFixedString_CombatBehaviorResource(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSFixedString_CombatBehaviorResource_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorController_2(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_CombatBehaviorController_2(map);
+    while (!BSTScatterTableKernel_SetAt_BSFixedString_CombatBehaviorResource_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_CombatBehaviorResource(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_CombatBehaviorResource
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_CombatBehaviorResource_BSTScatterTableHeapAllocator
 
 // @f4 0x1410c3480
 namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_SetSize {
@@ -4652,37 +4645,37 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorController
 
 // @f4 0x142abb9f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorController {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorController {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorController();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorController();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorController()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorController()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorController);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorController);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorController
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorController
 
 // @f4 0x142abba00
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorController_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorController {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorController_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorController();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorController_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorController()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorController_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorController);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorController_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorController
 
 // @f4 0x142abba10
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorController_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorController {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorController_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorController();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorController_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorController()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorController_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorController);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorController_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorController
 
 // @f4 0x142abba20
 namespace ns_init_DEG_15_CombatBehaviorController {
@@ -4710,11 +4703,11 @@ void init_DEG_1_CombatBehaviorController()
 // @f4 0x142abba60
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorController {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorController[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorController()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_CombatBehaviorController, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorController, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorController
 
@@ -4806,12 +4799,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -4823,28 +4816,28 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorController
 
 // @f4 0x142beb3a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorController {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorController {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorController()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorController()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorController
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorController
 
 // @f4 0x142beb3b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorController_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorController {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorController_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorController()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorController_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorController
 
 // @f4 0x142beb3c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorController_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorController {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorController_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorController()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorController_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorController

@@ -34,7 +34,7 @@ static inline MemoryManager& GetMemoryManager() throw()
     return *(MemoryManager*)MemoryManager_Instance_cbuffer;
 }
 
-extern const float NiPoint3_ZERO_2;
+extern const float NiPoint3_ZERO;
 extern const float NiPoint3_ZERO_y;
 extern const float NiPoint3_ZERO_z;
 
@@ -82,7 +82,7 @@ NiOBBRoot::NiOBBRoot(unsigned short usTriangles, const unsigned short* pTriList,
         m_pTree = pMem ? new (pMem) NiOBBLeaf(this, pTriList, pVertex, pWVertex, 0) : 0;
     }
     m_fDeltaTime = 0;
-    m_velocity.x = NiPoint3_ZERO_2;
+    m_velocity.x = NiPoint3_ZERO;
     m_velocity.y = NiPoint3_ZERO_y;
     m_velocity.z = NiPoint3_ZERO_z;
     m_xform.MakeIdentity();

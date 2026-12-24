@@ -3,7 +3,7 @@
 
 // @f4 0x142acf880
 namespace ns_init_UI3DSceneManager_fBookLightDiffuseColorB {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
 {
@@ -22,11 +22,11 @@ int atexit_atonexit(void (*a_func)());
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
 int init_UI3DSceneManager_fBookLightDiffuseColorB()
 {
-	int32_t saved = etMemContextS_2;
-	etMemContextS_2 = 99;
+	int32_t saved = etMemContextS;
+	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Register(&UI3DSceneManager_fBookLightDiffuseColorB);
-	etMemContextS_2 = saved;
+	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fBookLightDiffuseColorB_Interface);
 }
 }   // namespace ns_init_UI3DSceneManager_fBookLightDiffuseColorB

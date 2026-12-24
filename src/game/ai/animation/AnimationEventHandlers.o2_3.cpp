@@ -6,7 +6,7 @@
 #include "BSTArray.h"
 
 // @f4 0x140f8ad30
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_13 {
+namespace ns_BSTDerivedCreator_Destroy_ArrowDetachHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -41,10 +41,10 @@ void Destroy(BSTDerivedCreator<ArrowDetachHandler, IHandlerFunctor<Actor, BSFixe
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_13
+}   // namespace ns_BSTDerivedCreator_Destroy_ArrowDetachHandler
 
 // @f4 0x140f8ad50
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_14 {
+namespace ns_BSTDerivedCreator_Destroy_AttachReferenceHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -79,10 +79,10 @@ void Destroy(BSTDerivedCreator<AttachReferenceHandler, IHandlerFunctor<Actor, BS
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_14
+}   // namespace ns_BSTDerivedCreator_Destroy_AttachReferenceHandler
 
 // @f4 0x140f8ad70
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_15 {
+namespace ns_BSTDerivedCreator_Destroy_AttackStateChangeHandler0 {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -117,10 +117,10 @@ void Destroy(BSTDerivedCreator<AttackStateChangeHandler0, IHandlerFunctor<Actor,
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_15
+}   // namespace ns_BSTDerivedCreator_Destroy_AttackStateChangeHandler0
 
 // @f4 0x140f8ad90
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_16 {
+namespace ns_BSTDerivedCreator_Destroy_AttackStateChangeHandler1 {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -155,10 +155,10 @@ void Destroy(BSTDerivedCreator<AttackStateChangeHandler1, IHandlerFunctor<Actor,
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_16
+}   // namespace ns_BSTDerivedCreator_Destroy_AttackStateChangeHandler1
 
 // @f4 0x140f8adb0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_17 {
+namespace ns_BSTDerivedCreator_Destroy_AttackStateChangeHandler2 {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -193,10 +193,10 @@ void Destroy(BSTDerivedCreator<AttackStateChangeHandler2, IHandlerFunctor<Actor,
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_17
+}   // namespace ns_BSTDerivedCreator_Destroy_AttackStateChangeHandler2
 
 // @f4 0x140f8add0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_18 {
+namespace ns_BSTDerivedCreator_Destroy_AttackStateChangeHandler3 {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -231,10 +231,10 @@ void Destroy(BSTDerivedCreator<AttackStateChangeHandler3, IHandlerFunctor<Actor,
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_18
+}   // namespace ns_BSTDerivedCreator_Destroy_AttackStateChangeHandler3
 
 // @f4 0x140f8adf0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_19 {
+namespace ns_BSTDerivedCreator_Destroy_AttackStateChangeHandler4 {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -269,10 +269,10 @@ void Destroy(BSTDerivedCreator<AttackStateChangeHandler4, IHandlerFunctor<Actor,
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_19
+}   // namespace ns_BSTDerivedCreator_Destroy_AttackStateChangeHandler4
 
 // @f4 0x140f8ae10
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_20 {
+namespace ns_BSTDerivedCreator_Destroy_AttackStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -307,10 +307,10 @@ void Destroy(BSTDerivedCreator<AttackStateChangeHandler, IHandlerFunctor<Actor, 
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_20
+}   // namespace ns_BSTDerivedCreator_Destroy_AttackStateChangeHandler
 
 // @f4 0x140f8ae30
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_21 {
+namespace ns_BSTDerivedCreator_Destroy_AttackStopHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -345,10 +345,10 @@ void Destroy(BSTDerivedCreator<AttackStopHandler, IHandlerFunctor<Actor, BSFixed
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_21
+}   // namespace ns_BSTDerivedCreator_Destroy_AttackStopHandler
 
 // @f4 0x140f8ae50
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_22 {
+namespace ns_BSTDerivedCreator_Destroy_AttackWinEndHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -383,10 +383,10 @@ void Destroy(BSTDerivedCreator<AttackWinEndHandler, IHandlerFunctor<Actor, BSFix
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_22
+}   // namespace ns_BSTDerivedCreator_Destroy_AttackWinEndHandler
 
 // @f4 0x140f8ae70
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_23 {
+namespace ns_BSTDerivedCreator_Destroy_AttackWinStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -421,10 +421,10 @@ void Destroy(BSTDerivedCreator<AttackWinStartHandler, IHandlerFunctor<Actor, BSF
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_23
+}   // namespace ns_BSTDerivedCreator_Destroy_AttackWinStartHandler
 
 // @f4 0x140f8ae90
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_24 {
+namespace ns_BSTDerivedCreator_Destroy_AwakeSoundFadeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -459,10 +459,10 @@ void Destroy(BSTDerivedCreator<AwakeSoundFadeHandler, IHandlerFunctor<Actor, BSF
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_24
+}   // namespace ns_BSTDerivedCreator_Destroy_AwakeSoundFadeHandler
 
 // @f4 0x140f8aeb0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_25 {
+namespace ns_BSTDerivedCreator_Destroy_AwakeSoundPauseHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -497,10 +497,10 @@ void Destroy(BSTDerivedCreator<AwakeSoundPauseHandler, IHandlerFunctor<Actor, BS
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_25
+}   // namespace ns_BSTDerivedCreator_Destroy_AwakeSoundPauseHandler
 
 // @f4 0x140f8aed0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_26 {
+namespace ns_BSTDerivedCreator_Destroy_AwakeSoundResumeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -535,10 +535,10 @@ void Destroy(BSTDerivedCreator<AwakeSoundResumeHandler, IHandlerFunctor<Actor, B
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_26
+}   // namespace ns_BSTDerivedCreator_Destroy_AwakeSoundResumeHandler
 
 // @f4 0x140f8aef0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_27 {
+namespace ns_BSTDerivedCreator_Destroy_AwakeSoundStopHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -573,10 +573,10 @@ void Destroy(BSTDerivedCreator<AwakeSoundStopHandler, IHandlerFunctor<Actor, BSF
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_27
+}   // namespace ns_BSTDerivedCreator_Destroy_AwakeSoundStopHandler
 
 // @f4 0x140f8af10
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_28 {
+namespace ns_BSTDerivedCreator_Destroy_BedEnterHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -611,10 +611,10 @@ void Destroy(BSTDerivedCreator<BedEnterHandler, IHandlerFunctor<Actor, BSFixedSt
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_28
+}   // namespace ns_BSTDerivedCreator_Destroy_BedEnterHandler
 
 // @f4 0x140f8af30
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_29 {
+namespace ns_BSTDerivedCreator_Destroy_BedFurnitureExitHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -649,10 +649,10 @@ void Destroy(BSTDerivedCreator<BedFurnitureExitHandler, IHandlerFunctor<Actor, B
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_29
+}   // namespace ns_BSTDerivedCreator_Destroy_BedFurnitureExitHandler
 
 // @f4 0x140f8af50
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_30 {
+namespace ns_BSTDerivedCreator_Destroy_BowDrawnHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -687,10 +687,10 @@ void Destroy(BSTDerivedCreator<BowDrawnHandler, IHandlerFunctor<Actor, BSFixedSt
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_30
+}   // namespace ns_BSTDerivedCreator_Destroy_BowDrawnHandler
 
 // @f4 0x140f8af70
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_31 {
+namespace ns_BSTDerivedCreator_Destroy_BowReleaseHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -725,10 +725,10 @@ void Destroy(BSTDerivedCreator<BowReleaseHandler, IHandlerFunctor<Actor, BSFixed
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_31
+}   // namespace ns_BSTDerivedCreator_Destroy_BowReleaseHandler
 
 // @f4 0x140f8af90
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_32 {
+namespace ns_BSTDerivedCreator_Destroy_BowZoomStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -763,10 +763,10 @@ void Destroy(BSTDerivedCreator<BowZoomStartHandler, IHandlerFunctor<Actor, BSFix
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_32
+}   // namespace ns_BSTDerivedCreator_Destroy_BowZoomStartHandler
 
 // @f4 0x140f8afb0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_33 {
+namespace ns_BSTDerivedCreator_Destroy_BowZoomStopHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -801,10 +801,10 @@ void Destroy(BSTDerivedCreator<BowZoomStopHandler, IHandlerFunctor<Actor, BSFixe
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_33
+}   // namespace ns_BSTDerivedCreator_Destroy_BowZoomStopHandler
 
 // @f4 0x140f8afd0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_34 {
+namespace ns_BSTDerivedCreator_Destroy_CameraOverrideStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -839,10 +839,10 @@ void Destroy(BSTDerivedCreator<CameraOverrideStartHandler, IHandlerFunctor<Actor
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_34
+}   // namespace ns_BSTDerivedCreator_Destroy_CameraOverrideStartHandler
 
 // @f4 0x140f8aff0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_35 {
+namespace ns_BSTDerivedCreator_Destroy_CameraOverrideStopHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -877,10 +877,10 @@ void Destroy(BSTDerivedCreator<CameraOverrideStopHandler, IHandlerFunctor<Actor,
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_35
+}   // namespace ns_BSTDerivedCreator_Destroy_CameraOverrideStopHandler
 
 // @f4 0x140f8b010
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_36 {
+namespace ns_BSTDerivedCreator_Destroy_CameraShakeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -915,10 +915,10 @@ void Destroy(BSTDerivedCreator<CameraShakeHandler, IHandlerFunctor<Actor, BSFixe
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_36
+}   // namespace ns_BSTDerivedCreator_Destroy_CameraShakeHandler
 
 // @f4 0x140f8b030
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_37 {
+namespace ns_BSTDerivedCreator_Destroy_ChairEnterHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -953,10 +953,10 @@ void Destroy(BSTDerivedCreator<ChairEnterHandler, IHandlerFunctor<Actor, BSFixed
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_37
+}   // namespace ns_BSTDerivedCreator_Destroy_ChairEnterHandler
 
 // @f4 0x140f8b050
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_38 {
+namespace ns_BSTDerivedCreator_Destroy_ChairFurnitureExitHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -991,10 +991,10 @@ void Destroy(BSTDerivedCreator<ChairFurnitureExitHandler, IHandlerFunctor<Actor,
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_38
+}   // namespace ns_BSTDerivedCreator_Destroy_ChairFurnitureExitHandler
 
 // @f4 0x140f8b070
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_39 {
+namespace ns_BSTDerivedCreator_Destroy_CullFurnitureBoneHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1029,10 +1029,10 @@ void Destroy(BSTDerivedCreator<CullFurnitureBoneHandler, IHandlerFunctor<Actor, 
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_39
+}   // namespace ns_BSTDerivedCreator_Destroy_CullFurnitureBoneHandler
 
 // @f4 0x140f8b090
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_40 {
+namespace ns_BSTDerivedCreator_Destroy_CullWeaponsHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1067,10 +1067,10 @@ void Destroy(BSTDerivedCreator<CullWeaponsHandler, IHandlerFunctor<Actor, BSFixe
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_40
+}   // namespace ns_BSTDerivedCreator_Destroy_CullWeaponsHandler
 
 // @f4 0x140f8b0b0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_41 {
+namespace ns_BSTDerivedCreator_Destroy_DeathEmoteHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1105,10 +1105,10 @@ void Destroy(BSTDerivedCreator<DeathEmoteHandler, IHandlerFunctor<Actor, BSFixed
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_41
+}   // namespace ns_BSTDerivedCreator_Destroy_DeathEmoteHandler
 
 // @f4 0x140f8b0d0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_42 {
+namespace ns_BSTDerivedCreator_Destroy_DeathStopHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1143,10 +1143,10 @@ void Destroy(BSTDerivedCreator<DeathStopHandler, IHandlerFunctor<Actor, BSFixedS
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_42
+}   // namespace ns_BSTDerivedCreator_Destroy_DeathStopHandler
 
 // @f4 0x140f8b0f0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_43 {
+namespace ns_BSTDerivedCreator_Destroy_DesyncInteractionHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1181,10 +1181,10 @@ void Destroy(BSTDerivedCreator<DesyncInteractionHandler, IHandlerFunctor<Actor, 
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_43
+}   // namespace ns_BSTDerivedCreator_Destroy_DesyncInteractionHandler
 
 // @f4 0x140f8b110
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_44 {
+namespace ns_BSTDerivedCreator_Destroy_DisableCharacterBumperHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1219,10 +1219,10 @@ void Destroy(BSTDerivedCreator<DisableCharacterBumperHandler, IHandlerFunctor<Ac
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_44
+}   // namespace ns_BSTDerivedCreator_Destroy_DisableCharacterBumperHandler
 
 // @f4 0x140f8b130
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_45 {
+namespace ns_BSTDerivedCreator_Destroy_DisableCharacterPitchHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1257,10 +1257,10 @@ void Destroy(BSTDerivedCreator<DisableCharacterPitchHandler, IHandlerFunctor<Act
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_45
+}   // namespace ns_BSTDerivedCreator_Destroy_DisableCharacterPitchHandler
 
 // @f4 0x140f8b150
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_46 {
+namespace ns_BSTDerivedCreator_Destroy_DisableCollisionHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1295,10 +1295,10 @@ void Destroy(BSTDerivedCreator<DisableCollisionHandler, IHandlerFunctor<Actor, B
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_46
+}   // namespace ns_BSTDerivedCreator_Destroy_DisableCollisionHandler
 
 // @f4 0x140f8b170
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_47 {
+namespace ns_BSTDerivedCreator_Destroy_DoNotInterruptAnimationHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1333,10 +1333,10 @@ void Destroy(BSTDerivedCreator<DoNotInterruptAnimationHandler, IHandlerFunctor<A
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_47
+}   // namespace ns_BSTDerivedCreator_Destroy_DoNotInterruptAnimationHandler
 
 // @f4 0x140f8b190
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_48 {
+namespace ns_BSTDerivedCreator_Destroy_EjectShellCasingHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1371,10 +1371,10 @@ void Destroy(BSTDerivedCreator<EjectShellCasingHandler, IHandlerFunctor<Actor, B
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_48
+}   // namespace ns_BSTDerivedCreator_Destroy_EjectShellCasingHandler
 
 // @f4 0x140f8b1b0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_49 {
+namespace ns_BSTDerivedCreator_Destroy_EnableCharacterBumperHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1409,10 +1409,10 @@ void Destroy(BSTDerivedCreator<EnableCharacterBumperHandler, IHandlerFunctor<Act
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_49
+}   // namespace ns_BSTDerivedCreator_Destroy_EnableCharacterBumperHandler
 
 // @f4 0x140f8b1d0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_50 {
+namespace ns_BSTDerivedCreator_Destroy_EnableCharacterPitchHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1447,10 +1447,10 @@ void Destroy(BSTDerivedCreator<EnableCharacterPitchHandler, IHandlerFunctor<Acto
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_50
+}   // namespace ns_BSTDerivedCreator_Destroy_EnableCharacterPitchHandler
 
 // @f4 0x140f8b1f0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_51 {
+namespace ns_BSTDerivedCreator_Destroy_EnableCollisionHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1485,10 +1485,10 @@ void Destroy(BSTDerivedCreator<EnableCollisionHandler, IHandlerFunctor<Actor, BS
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_51
+}   // namespace ns_BSTDerivedCreator_Destroy_EnableCollisionHandler
 
 // @f4 0x140f8b210
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_52 {
+namespace ns_BSTDerivedCreator_Destroy_EndSummonAnimationHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1523,10 +1523,10 @@ void Destroy(BSTDerivedCreator<EndSummonAnimationHandler, IHandlerFunctor<Actor,
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_52
+}   // namespace ns_BSTDerivedCreator_Destroy_EndSummonAnimationHandler
 
 // @f4 0x140f8b230
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_53 {
+namespace ns_BSTDerivedCreator_Destroy_FaceEmotionalIdleHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1561,10 +1561,10 @@ void Destroy(BSTDerivedCreator<FaceEmotionalIdleHandler, IHandlerFunctor<Actor, 
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_53
+}   // namespace ns_BSTDerivedCreator_Destroy_FaceEmotionalIdleHandler
 
 // @f4 0x140f8b250
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_54 {
+namespace ns_BSTDerivedCreator_Destroy_FlightActionEndHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1599,10 +1599,10 @@ void Destroy(BSTDerivedCreator<FlightActionEndHandler, IHandlerFunctor<Actor, BS
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_54
+}   // namespace ns_BSTDerivedCreator_Destroy_FlightActionEndHandler
 
 // @f4 0x140f8b270
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_55 {
+namespace ns_BSTDerivedCreator_Destroy_FlightActionEntryEndHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1637,10 +1637,10 @@ void Destroy(BSTDerivedCreator<FlightActionEntryEndHandler, IHandlerFunctor<Acto
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_55
+}   // namespace ns_BSTDerivedCreator_Destroy_FlightActionEntryEndHandler
 
 // @f4 0x140f8b290
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_56 {
+namespace ns_BSTDerivedCreator_Destroy_FlightActionGrabHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1675,10 +1675,10 @@ void Destroy(BSTDerivedCreator<FlightActionGrabHandler, IHandlerFunctor<Actor, B
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_56
+}   // namespace ns_BSTDerivedCreator_Destroy_FlightActionGrabHandler
 
 // @f4 0x140f8b2b0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_57 {
+namespace ns_BSTDerivedCreator_Destroy_FlightActionHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1713,10 +1713,10 @@ void Destroy(BSTDerivedCreator<FlightActionHandler, IHandlerFunctor<Actor, BSFix
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_57
+}   // namespace ns_BSTDerivedCreator_Destroy_FlightActionHandler
 
 // @f4 0x140f8b2d0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_58 {
+namespace ns_BSTDerivedCreator_Destroy_FlightActionReleaseHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1751,10 +1751,10 @@ void Destroy(BSTDerivedCreator<FlightActionReleaseHandler, IHandlerFunctor<Actor
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_58
+}   // namespace ns_BSTDerivedCreator_Destroy_FlightActionReleaseHandler
 
 // @f4 0x140f8b2f0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_59 {
+namespace ns_BSTDerivedCreator_Destroy_FlightCrashLandStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1789,10 +1789,10 @@ void Destroy(BSTDerivedCreator<FlightCrashLandStartHandler, IHandlerFunctor<Acto
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_59
+}   // namespace ns_BSTDerivedCreator_Destroy_FlightCrashLandStartHandler
 
 // @f4 0x140f8b310
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_60 {
+namespace ns_BSTDerivedCreator_Destroy_FlightCruisingHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1827,10 +1827,10 @@ void Destroy(BSTDerivedCreator<FlightCruisingHandler, IHandlerFunctor<Actor, BSF
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_60
+}   // namespace ns_BSTDerivedCreator_Destroy_FlightCruisingHandler
 
 // @f4 0x140f8b330
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_61 {
+namespace ns_BSTDerivedCreator_Destroy_FlightHoveringHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1865,10 +1865,10 @@ void Destroy(BSTDerivedCreator<FlightHoveringHandler, IHandlerFunctor<Actor, BSF
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_61
+}   // namespace ns_BSTDerivedCreator_Destroy_FlightHoveringHandler
 
 // @f4 0x140f8b350
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_62 {
+namespace ns_BSTDerivedCreator_Destroy_FlightLandEndHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1903,10 +1903,10 @@ void Destroy(BSTDerivedCreator<FlightLandEndHandler, IHandlerFunctor<Actor, BSFi
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_62
+}   // namespace ns_BSTDerivedCreator_Destroy_FlightLandEndHandler
 
 // @f4 0x140f8b370
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_63 {
+namespace ns_BSTDerivedCreator_Destroy_FlightLandHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1941,10 +1941,10 @@ void Destroy(BSTDerivedCreator<FlightLandHandler, IHandlerFunctor<Actor, BSFixed
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_63
+}   // namespace ns_BSTDerivedCreator_Destroy_FlightLandHandler
 
 // @f4 0x140f8b390
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_64 {
+namespace ns_BSTDerivedCreator_Destroy_FlightLandingHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1979,10 +1979,10 @@ void Destroy(BSTDerivedCreator<FlightLandingHandler, IHandlerFunctor<Actor, BSFi
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_64
+}   // namespace ns_BSTDerivedCreator_Destroy_FlightLandingHandler
 
 // @f4 0x140f8b3b0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_65 {
+namespace ns_BSTDerivedCreator_Destroy_FlightPerchingHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2017,10 +2017,10 @@ void Destroy(BSTDerivedCreator<FlightPerchingHandler, IHandlerFunctor<Actor, BSF
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_65
+}   // namespace ns_BSTDerivedCreator_Destroy_FlightPerchingHandler
 
 // @f4 0x140f8b3d0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_66 {
+namespace ns_BSTDerivedCreator_Destroy_FlightTakeOffHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2055,10 +2055,10 @@ void Destroy(BSTDerivedCreator<FlightTakeOffHandler, IHandlerFunctor<Actor, BSFi
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_66
+}   // namespace ns_BSTDerivedCreator_Destroy_FlightTakeOffHandler
 
 // @f4 0x140f8b3f0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_67 {
+namespace ns_BSTDerivedCreator_Destroy_GetUpEndHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2093,10 +2093,10 @@ void Destroy(BSTDerivedCreator<GetUpEndHandler, IHandlerFunctor<Actor, BSFixedSt
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_67
+}   // namespace ns_BSTDerivedCreator_Destroy_GetUpEndHandler
 
 // @f4 0x140f8b410
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_68 {
+namespace ns_BSTDerivedCreator_Destroy_GetUpStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2131,10 +2131,10 @@ void Destroy(BSTDerivedCreator<GetUpStartHandler, IHandlerFunctor<Actor, BSFixed
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_68
+}   // namespace ns_BSTDerivedCreator_Destroy_GetUpStartHandler
 
 // @f4 0x140f8b430
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_69 {
+namespace ns_BSTDerivedCreator_Destroy_GunDownStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2169,10 +2169,10 @@ void Destroy(BSTDerivedCreator<GunDownStateChangeHandler, IHandlerFunctor<Actor,
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_69
+}   // namespace ns_BSTDerivedCreator_Destroy_GunDownStateChangeHandler
 
 // @f4 0x140f8b450
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_70 {
+namespace ns_BSTDerivedCreator_Destroy_HeadTrackingOffHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2207,10 +2207,10 @@ void Destroy(BSTDerivedCreator<HeadTrackingOffHandler, IHandlerFunctor<Actor, BS
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_70
+}   // namespace ns_BSTDerivedCreator_Destroy_HeadTrackingOffHandler
 
 // @f4 0x140f8b470
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_71 {
+namespace ns_BSTDerivedCreator_Destroy_HeadTrackingOnHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2245,10 +2245,10 @@ void Destroy(BSTDerivedCreator<HeadTrackingOnHandler, IHandlerFunctor<Actor, BSF
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_71
+}   // namespace ns_BSTDerivedCreator_Destroy_HeadTrackingOnHandler
 
 // @f4 0x140f8b490
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_72 {
+namespace ns_BSTDerivedCreator_Destroy_HeadTrackingRotationOffHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2283,10 +2283,10 @@ void Destroy(BSTDerivedCreator<HeadTrackingRotationOffHandler, IHandlerFunctor<A
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_72
+}   // namespace ns_BSTDerivedCreator_Destroy_HeadTrackingRotationOffHandler
 
 // @f4 0x140f8b4b0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_73 {
+namespace ns_BSTDerivedCreator_Destroy_HeadTrackingRotationOnHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2321,10 +2321,10 @@ void Destroy(BSTDerivedCreator<HeadTrackingRotationOnHandler, IHandlerFunctor<Ac
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_73
+}   // namespace ns_BSTDerivedCreator_Destroy_HeadTrackingRotationOnHandler
 
 // @f4 0x140f8b4d0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_74 {
+namespace ns_BSTDerivedCreator_Destroy_HitFrameHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2359,10 +2359,10 @@ void Destroy(BSTDerivedCreator<HitFrameHandler, IHandlerFunctor<Actor, BSFixedSt
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_74
+}   // namespace ns_BSTDerivedCreator_Destroy_HitFrameHandler
 
 // @f4 0x140f8b4f0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_75 {
+namespace ns_BSTDerivedCreator_Destroy_HolotapeLoadedHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2397,10 +2397,10 @@ void Destroy(BSTDerivedCreator<HolotapeLoadedHandler, IHandlerFunctor<Actor, BSF
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_75
+}   // namespace ns_BSTDerivedCreator_Destroy_HolotapeLoadedHandler
 
 // @f4 0x140f8b510
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_76 {
+namespace ns_BSTDerivedCreator_Destroy_IdleDialogueEnterHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2435,10 +2435,10 @@ void Destroy(BSTDerivedCreator<IdleDialogueEnterHandler, IHandlerFunctor<Actor, 
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_76
+}   // namespace ns_BSTDerivedCreator_Destroy_IdleDialogueEnterHandler
 
 // @f4 0x140f8b530
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_77 {
+namespace ns_BSTDerivedCreator_Destroy_IdleDialogueExitHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2473,10 +2473,10 @@ void Destroy(BSTDerivedCreator<IdleDialogueExitHandler, IHandlerFunctor<Actor, B
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_77
+}   // namespace ns_BSTDerivedCreator_Destroy_IdleDialogueExitHandler
 
 // @f4 0x140f8b550
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_78 {
+namespace ns_BSTDerivedCreator_Destroy_IdleFlavorHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2511,10 +2511,10 @@ void Destroy(BSTDerivedCreator<IdleFlavorHandler, IHandlerFunctor<Actor, BSFixed
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_78
+}   // namespace ns_BSTDerivedCreator_Destroy_IdleFlavorHandler
 
 // @f4 0x140f8b570
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_79 {
+namespace ns_BSTDerivedCreator_Destroy_InterruptCastHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2549,10 +2549,10 @@ void Destroy(BSTDerivedCreator<InterruptCastHandler, IHandlerFunctor<Actor, BSFi
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_79
+}   // namespace ns_BSTDerivedCreator_Destroy_InterruptCastHandler
 
 // @f4 0x140f8b590
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_80 {
+namespace ns_BSTDerivedCreator_Destroy_JumpAnimEventHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2587,10 +2587,10 @@ void Destroy(BSTDerivedCreator<JumpAnimEventHandler, IHandlerFunctor<Actor, BSFi
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_80
+}   // namespace ns_BSTDerivedCreator_Destroy_JumpAnimEventHandler
 
 // @f4 0x140f8b5b0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_81 {
+namespace ns_BSTDerivedCreator_Destroy_KillActorHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2625,10 +2625,10 @@ void Destroy(BSTDerivedCreator<KillActorHandler, IHandlerFunctor<Actor, BSFixedS
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_81
+}   // namespace ns_BSTDerivedCreator_Destroy_KillActorHandler
 
 // @f4 0x140f8b5d0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_82 {
+namespace ns_BSTDerivedCreator_Destroy_KillMoveEndHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2663,10 +2663,10 @@ void Destroy(BSTDerivedCreator<KillMoveEndHandler, IHandlerFunctor<Actor, BSFixe
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_82
+}   // namespace ns_BSTDerivedCreator_Destroy_KillMoveEndHandler
 
 // @f4 0x140f8b5f0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_83 {
+namespace ns_BSTDerivedCreator_Destroy_KillMoveStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2701,10 +2701,10 @@ void Destroy(BSTDerivedCreator<KillMoveStartHandler, IHandlerFunctor<Actor, BSFi
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_83
+}   // namespace ns_BSTDerivedCreator_Destroy_KillMoveStartHandler
 
 // @f4 0x140f8b610
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_84 {
+namespace ns_BSTDerivedCreator_Destroy_KnockdownHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2739,10 +2739,10 @@ void Destroy(BSTDerivedCreator<KnockdownHandler, IHandlerFunctor<Actor, BSFixedS
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_84
+}   // namespace ns_BSTDerivedCreator_Destroy_KnockdownHandler
 
 // @f4 0x140f8b630
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_85 {
+namespace ns_BSTDerivedCreator_Destroy_KnockdownTargetHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2777,10 +2777,10 @@ void Destroy(BSTDerivedCreator<KnockdownTargetHandler, IHandlerFunctor<Actor, BS
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_85
+}   // namespace ns_BSTDerivedCreator_Destroy_KnockdownTargetHandler
 
 // @f4 0x140f8b650
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_86 {
+namespace ns_BSTDerivedCreator_Destroy_LeftHandSpellCastHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2815,10 +2815,10 @@ void Destroy(BSTDerivedCreator<LeftHandSpellCastHandler, IHandlerFunctor<Actor, 
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_86
+}   // namespace ns_BSTDerivedCreator_Destroy_LeftHandSpellCastHandler
 
 // @f4 0x140f8b670
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_87 {
+namespace ns_BSTDerivedCreator_Destroy_LeftHandSpellFireHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2853,10 +2853,10 @@ void Destroy(BSTDerivedCreator<LeftHandSpellFireHandler, IHandlerFunctor<Actor, 
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_87
+}   // namespace ns_BSTDerivedCreator_Destroy_LeftHandSpellFireHandler
 
 // @f4 0x140f8b690
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_88 {
+namespace ns_BSTDerivedCreator_Destroy_LoopingActivateHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2891,10 +2891,10 @@ void Destroy(BSTDerivedCreator<LoopingActivateHandler, IHandlerFunctor<Actor, BS
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_88
+}   // namespace ns_BSTDerivedCreator_Destroy_LoopingActivateHandler
 
 // @f4 0x140f8b6b0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_89 {
+namespace ns_BSTDerivedCreator_Destroy_MotionDrivenHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2929,10 +2929,10 @@ void Destroy(BSTDerivedCreator<MotionDrivenHandler, IHandlerFunctor<Actor, BSFix
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_89
+}   // namespace ns_BSTDerivedCreator_Destroy_MotionDrivenHandler
 
 // @f4 0x140f8b6d0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_90 {
+namespace ns_BSTDerivedCreator_Destroy_MountDismountEndHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2967,10 +2967,10 @@ void Destroy(BSTDerivedCreator<MountDismountEndHandler, IHandlerFunctor<Actor, B
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_90
+}   // namespace ns_BSTDerivedCreator_Destroy_MountDismountEndHandler
 
 // @f4 0x140f8b6f0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_91 {
+namespace ns_BSTDerivedCreator_Destroy_NPCAttachHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3005,10 +3005,10 @@ void Destroy(BSTDerivedCreator<NPCAttachHandler, IHandlerFunctor<Actor, BSFixedS
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_91
+}   // namespace ns_BSTDerivedCreator_Destroy_NPCAttachHandler
 
 // @f4 0x140f8b710
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_92 {
+namespace ns_BSTDerivedCreator_Destroy_NPCDetachHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3043,10 +3043,10 @@ void Destroy(BSTDerivedCreator<NPCDetachHandler, IHandlerFunctor<Actor, BSFixedS
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_92
+}   // namespace ns_BSTDerivedCreator_Destroy_NPCDetachHandler
 
 // @f4 0x140f8b730
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_93 {
+namespace ns_BSTDerivedCreator_Destroy_PairedAttackDialogueHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3081,10 +3081,10 @@ void Destroy(BSTDerivedCreator<PairedAttackDialogueHandler, IHandlerFunctor<Acto
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_93
+}   // namespace ns_BSTDerivedCreator_Destroy_PairedAttackDialogueHandler
 
 // @f4 0x140f8b750
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_94 {
+namespace ns_BSTDerivedCreator_Destroy_PairedStopHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3119,10 +3119,10 @@ void Destroy(BSTDerivedCreator<PairedStopHandler, IHandlerFunctor<Actor, BSFixed
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_94
+}   // namespace ns_BSTDerivedCreator_Destroy_PairedStopHandler
 
 // @f4 0x140f8b770
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_95 {
+namespace ns_BSTDerivedCreator_Destroy_PerformActivationHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3157,10 +3157,10 @@ void Destroy(BSTDerivedCreator<PerformActivationHandler, IHandlerFunctor<Actor, 
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_95
+}   // namespace ns_BSTDerivedCreator_Destroy_PerformActivationHandler
 
 // @f4 0x140f8b790
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_96 {
+namespace ns_BSTDerivedCreator_Destroy_PickNewIdleHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3195,10 +3195,10 @@ void Destroy(BSTDerivedCreator<PickNewIdleHandler, IHandlerFunctor<Actor, BSFixe
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_96
+}   // namespace ns_BSTDerivedCreator_Destroy_PickNewIdleHandler
 
 // @f4 0x140f8b7b0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_97 {
+namespace ns_BSTDerivedCreator_Destroy_PipboyBootSequenceHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3233,10 +3233,10 @@ void Destroy(BSTDerivedCreator<PipboyBootSequenceHandler, IHandlerFunctor<Actor,
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_97
+}   // namespace ns_BSTDerivedCreator_Destroy_PipboyBootSequenceHandler
 
 // @f4 0x140f8b7d0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_98 {
+namespace ns_BSTDerivedCreator_Destroy_PitchOverrideEndHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3271,10 +3271,10 @@ void Destroy(BSTDerivedCreator<PitchOverrideEndHandler, IHandlerFunctor<Actor, B
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_98
+}   // namespace ns_BSTDerivedCreator_Destroy_PitchOverrideEndHandler
 
 // @f4 0x140f8b7f0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_99 {
+namespace ns_BSTDerivedCreator_Destroy_PitchOverrideStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3309,10 +3309,10 @@ void Destroy(BSTDerivedCreator<PitchOverrideStartHandler, IHandlerFunctor<Actor,
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_99
+}   // namespace ns_BSTDerivedCreator_Destroy_PitchOverrideStartHandler
 
 // @f4 0x140f8b810
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_100 {
+namespace ns_BSTDerivedCreator_Destroy_PlayerBedEnterHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3347,10 +3347,10 @@ void Destroy(BSTDerivedCreator<PlayerBedEnterHandler, IHandlerFunctor<Actor, BSF
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_100
+}   // namespace ns_BSTDerivedCreator_Destroy_PlayerBedEnterHandler
 
 // @f4 0x140f8b830
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_101 {
+namespace ns_BSTDerivedCreator_Destroy_PlayerChairEnterHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3385,10 +3385,10 @@ void Destroy(BSTDerivedCreator<PlayerChairEnterHandler, IHandlerFunctor<Actor, B
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_101
+}   // namespace ns_BSTDerivedCreator_Destroy_PlayerChairEnterHandler
 
 // @f4 0x140f8b850
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_102 {
+namespace ns_BSTDerivedCreator_Destroy_PlayerFastEquipSoundHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3423,10 +3423,10 @@ void Destroy(BSTDerivedCreator<PlayerFastEquipSoundHandler, IHandlerFunctor<Acto
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_102
+}   // namespace ns_BSTDerivedCreator_Destroy_PlayerFastEquipSoundHandler
 
 // @f4 0x140f8b870
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_103 {
+namespace ns_BSTDerivedCreator_Destroy_PlayerFurnitureExitHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3461,10 +3461,10 @@ void Destroy(BSTDerivedCreator<PlayerFurnitureExitHandler, IHandlerFunctor<Actor
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_103
+}   // namespace ns_BSTDerivedCreator_Destroy_PlayerFurnitureExitHandler
 
 // @f4 0x140f8b890
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_104 {
+namespace ns_BSTDerivedCreator_Destroy_PlayerSightedStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3499,10 +3499,10 @@ void Destroy(BSTDerivedCreator<PlayerSightedStateChangeHandler, IHandlerFunctor<
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_104
+}   // namespace ns_BSTDerivedCreator_Destroy_PlayerSightedStateChangeHandler
 
 // @f4 0x140f8b8b0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_105 {
+namespace ns_BSTDerivedCreator_Destroy_PlayerSneakStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3537,10 +3537,10 @@ void Destroy(BSTDerivedCreator<PlayerSneakStateChangeHandler, IHandlerFunctor<Ac
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_105
+}   // namespace ns_BSTDerivedCreator_Destroy_PlayerSneakStateChangeHandler
 
 // @f4 0x140f8b8d0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_106 {
+namespace ns_BSTDerivedCreator_Destroy_PlayerTerminalEnterHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3575,10 +3575,10 @@ void Destroy(BSTDerivedCreator<PlayerTerminalEnterHandler, IHandlerFunctor<Actor
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_106
+}   // namespace ns_BSTDerivedCreator_Destroy_PlayerTerminalEnterHandler
 
 // @f4 0x140f8b8f0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_107 {
+namespace ns_BSTDerivedCreator_Destroy_RagdollAndGetUpHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3613,10 +3613,10 @@ void Destroy(BSTDerivedCreator<RagdollAndGetUpHandler, IHandlerFunctor<Actor, BS
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_107
+}   // namespace ns_BSTDerivedCreator_Destroy_RagdollAndGetUpHandler
 
 // @f4 0x140f8b910
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_108 {
+namespace ns_BSTDerivedCreator_Destroy_RagdollStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3651,10 +3651,10 @@ void Destroy(BSTDerivedCreator<RagdollStartHandler, IHandlerFunctor<Actor, BSFix
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_108
+}   // namespace ns_BSTDerivedCreator_Destroy_RagdollStartHandler
 
 // @f4 0x140f8b930
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_109 {
+namespace ns_BSTDerivedCreator_Destroy_ReadyStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3689,10 +3689,10 @@ void Destroy(BSTDerivedCreator<ReadyStateChangeHandler, IHandlerFunctor<Actor, B
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_109
+}   // namespace ns_BSTDerivedCreator_Destroy_ReadyStateChangeHandler
 
 // @f4 0x140f8b950
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_110 {
+namespace ns_BSTDerivedCreator_Destroy_RecoilStopHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3727,10 +3727,10 @@ void Destroy(BSTDerivedCreator<RecoilStopHandler, IHandlerFunctor<Actor, BSFixed
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_110
+}   // namespace ns_BSTDerivedCreator_Destroy_RecoilStopHandler
 
 // @f4 0x140f8b970
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_111 {
+namespace ns_BSTDerivedCreator_Destroy_ReevaluateGraphStateHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3765,10 +3765,10 @@ void Destroy(BSTDerivedCreator<ReevaluateGraphStateHandler, IHandlerFunctor<Acto
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_111
+}   // namespace ns_BSTDerivedCreator_Destroy_ReevaluateGraphStateHandler
 
 // @f4 0x140f8b990
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_112 {
+namespace ns_BSTDerivedCreator_Destroy_RelaxedStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3803,10 +3803,10 @@ void Destroy(BSTDerivedCreator<RelaxedStateChangeHandler, IHandlerFunctor<Actor,
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_112
+}   // namespace ns_BSTDerivedCreator_Destroy_RelaxedStateChangeHandler
 
 // @f4 0x140f8b9b0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_113 {
+namespace ns_BSTDerivedCreator_Destroy_ReloadCompleteHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3841,10 +3841,10 @@ void Destroy(BSTDerivedCreator<ReloadCompleteHandler, IHandlerFunctor<Actor, BSF
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_113
+}   // namespace ns_BSTDerivedCreator_Destroy_ReloadCompleteHandler
 
 // @f4 0x140f8b9d0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_114 {
+namespace ns_BSTDerivedCreator_Destroy_ReloadStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3879,10 +3879,10 @@ void Destroy(BSTDerivedCreator<ReloadStateChangeHandler, IHandlerFunctor<Actor, 
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_114
+}   // namespace ns_BSTDerivedCreator_Destroy_ReloadStateChangeHandler
 
 // @f4 0x140f8b9f0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_115 {
+namespace ns_BSTDerivedCreator_Destroy_RemoveRagdollHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3917,10 +3917,10 @@ void Destroy(BSTDerivedCreator<RemoveRagdollHandler, IHandlerFunctor<Actor, BSFi
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_115
+}   // namespace ns_BSTDerivedCreator_Destroy_RemoveRagdollHandler
 
 // @f4 0x140f8ba10
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_116 {
+namespace ns_BSTDerivedCreator_Destroy_RightHandSpellCastHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3955,10 +3955,10 @@ void Destroy(BSTDerivedCreator<RightHandSpellCastHandler, IHandlerFunctor<Actor,
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_116
+}   // namespace ns_BSTDerivedCreator_Destroy_RightHandSpellCastHandler
 
 // @f4 0x140f8ba30
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_117 {
+namespace ns_BSTDerivedCreator_Destroy_RightHandSpellFireHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3993,10 +3993,10 @@ void Destroy(BSTDerivedCreator<RightHandSpellFireHandler, IHandlerFunctor<Actor,
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_117
+}   // namespace ns_BSTDerivedCreator_Destroy_RightHandSpellFireHandler
 
 // @f4 0x140f8ba50
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_118 {
+namespace ns_BSTDerivedCreator_Destroy_SandManKillHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4031,10 +4031,10 @@ void Destroy(BSTDerivedCreator<SandManKillHandler, IHandlerFunctor<Actor, BSFixe
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_118
+}   // namespace ns_BSTDerivedCreator_Destroy_SandManKillHandler
 
 // @f4 0x140f8ba70
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_119 {
+namespace ns_BSTDerivedCreator_Destroy_SightedStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4069,10 +4069,10 @@ void Destroy(BSTDerivedCreator<SightedStateChangeHandler, IHandlerFunctor<Actor,
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_119
+}   // namespace ns_BSTDerivedCreator_Destroy_SightedStateChangeHandler
 
 // @f4 0x140f8ba90
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_120 {
+namespace ns_BSTDerivedCreator_Destroy_SneakStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4107,10 +4107,10 @@ void Destroy(BSTDerivedCreator<SneakStateChangeHandler, IHandlerFunctor<Actor, B
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_120
+}   // namespace ns_BSTDerivedCreator_Destroy_SneakStateChangeHandler
 
 // @f4 0x140f8bab0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_121 {
+namespace ns_BSTDerivedCreator_Destroy_StaggeredStopHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4145,10 +4145,10 @@ void Destroy(BSTDerivedCreator<StaggeredStopHandler, IHandlerFunctor<Actor, BSFi
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_121
+}   // namespace ns_BSTDerivedCreator_Destroy_StaggeredStopHandler
 
 // @f4 0x140f8bad0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_122 {
+namespace ns_BSTDerivedCreator_Destroy_StartFloatingHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4183,10 +4183,10 @@ void Destroy(BSTDerivedCreator<StartFloatingHandler, IHandlerFunctor<Actor, BSFi
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_122
+}   // namespace ns_BSTDerivedCreator_Destroy_StartFloatingHandler
 
 // @f4 0x140f8baf0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_123 {
+namespace ns_BSTDerivedCreator_Destroy_StartPCapVoiceHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4221,10 +4221,10 @@ void Destroy(BSTDerivedCreator<StartPCapVoiceHandler, IHandlerFunctor<Actor, BSF
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_123
+}   // namespace ns_BSTDerivedCreator_Destroy_StartPCapVoiceHandler
 
 // @f4 0x140f8bb10
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_124 {
+namespace ns_BSTDerivedCreator_Destroy_StopFloatingHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4259,10 +4259,10 @@ void Destroy(BSTDerivedCreator<StopFloatingHandler, IHandlerFunctor<Actor, BSFix
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_124
+}   // namespace ns_BSTDerivedCreator_Destroy_StopFloatingHandler
 
 // @f4 0x140f8bb30
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_125 {
+namespace ns_BSTDerivedCreator_Destroy_StopMountCameraHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4297,10 +4297,10 @@ void Destroy(BSTDerivedCreator<StopMountCameraHandler, IHandlerFunctor<Actor, BS
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_125
+}   // namespace ns_BSTDerivedCreator_Destroy_StopMountCameraHandler
 
 // @f4 0x140f8bb50
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_126 {
+namespace ns_BSTDerivedCreator_Destroy_SyncDeferDeathHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4335,10 +4335,10 @@ void Destroy(BSTDerivedCreator<SyncDeferDeathHandler, IHandlerFunctor<Actor, BSF
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_126
+}   // namespace ns_BSTDerivedCreator_Destroy_SyncDeferDeathHandler
 
 // @f4 0x140f8bb70
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_127 {
+namespace ns_BSTDerivedCreator_Destroy_SyncEarlyExitHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4373,10 +4373,10 @@ void Destroy(BSTDerivedCreator<SyncEarlyExitHandler, IHandlerFunctor<Actor, BSFi
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_127
+}   // namespace ns_BSTDerivedCreator_Destroy_SyncEarlyExitHandler
 
 // @f4 0x140f8bb90
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_128 {
+namespace ns_BSTDerivedCreator_Destroy_UncullBoneHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4411,10 +4411,10 @@ void Destroy(BSTDerivedCreator<UncullBoneHandler, IHandlerFunctor<Actor, BSFixed
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_128
+}   // namespace ns_BSTDerivedCreator_Destroy_UncullBoneHandler
 
 // @f4 0x140f8bbb0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_129 {
+namespace ns_BSTDerivedCreator_Destroy_UncullFurnitureBoneHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4449,10 +4449,10 @@ void Destroy(BSTDerivedCreator<UncullFurnitureBoneHandler, IHandlerFunctor<Actor
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_129
+}   // namespace ns_BSTDerivedCreator_Destroy_UncullFurnitureBoneHandler
 
 // @f4 0x140f8bbd0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_130 {
+namespace ns_BSTDerivedCreator_Destroy_UncullWeaponsHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4487,10 +4487,10 @@ void Destroy(BSTDerivedCreator<UncullWeaponsHandler, IHandlerFunctor<Actor, BSFi
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_130
+}   // namespace ns_BSTDerivedCreator_Destroy_UncullWeaponsHandler
 
 // @f4 0x140f8bbf0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_131 {
+namespace ns_BSTDerivedCreator_Destroy_UpdateSightedHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4525,10 +4525,10 @@ void Destroy(BSTDerivedCreator<UpdateSightedHandler, IHandlerFunctor<Actor, BSFi
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_131
+}   // namespace ns_BSTDerivedCreator_Destroy_UpdateSightedHandler
 
 // @f4 0x140f8bc10
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_132 {
+namespace ns_BSTDerivedCreator_Destroy_UseStealthBoyHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4563,10 +4563,10 @@ void Destroy(BSTDerivedCreator<UseStealthBoyHandler, IHandlerFunctor<Actor, BSFi
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_132
+}   // namespace ns_BSTDerivedCreator_Destroy_UseStealthBoyHandler
 
 // @f4 0x140f8bc30
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_133 {
+namespace ns_BSTDerivedCreator_Destroy_UseStimpakHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4601,10 +4601,10 @@ void Destroy(BSTDerivedCreator<UseStimpakHandler, IHandlerFunctor<Actor, BSFixed
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_133
+}   // namespace ns_BSTDerivedCreator_Destroy_UseStimpakHandler
 
 // @f4 0x140f8bc50
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_134 {
+namespace ns_BSTDerivedCreator_Destroy_VoiceSpellCastHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4639,10 +4639,10 @@ void Destroy(BSTDerivedCreator<VoiceSpellCastHandler, IHandlerFunctor<Actor, BSF
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_134
+}   // namespace ns_BSTDerivedCreator_Destroy_VoiceSpellCastHandler
 
 // @f4 0x140f8bc70
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_135 {
+namespace ns_BSTDerivedCreator_Destroy_VoiceSpellFireHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4677,10 +4677,10 @@ void Destroy(BSTDerivedCreator<VoiceSpellFireHandler, IHandlerFunctor<Actor, BSF
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_135
+}   // namespace ns_BSTDerivedCreator_Destroy_VoiceSpellFireHandler
 
 // @f4 0x140f8bc90
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_136 {
+namespace ns_BSTDerivedCreator_Destroy_WeaponAttachHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4715,10 +4715,10 @@ void Destroy(BSTDerivedCreator<WeaponAttachHandler, IHandlerFunctor<Actor, BSFix
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_136
+}   // namespace ns_BSTDerivedCreator_Destroy_WeaponAttachHandler
 
 // @f4 0x140f8bcb0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_137 {
+namespace ns_BSTDerivedCreator_Destroy_WeaponBeginDrawHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4753,10 +4753,10 @@ void Destroy(BSTDerivedCreator<WeaponBeginDrawHandler, IHandlerFunctor<Actor, BS
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_137
+}   // namespace ns_BSTDerivedCreator_Destroy_WeaponBeginDrawHandler
 
 // @f4 0x140f8bcd0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_138 {
+namespace ns_BSTDerivedCreator_Destroy_WeaponBeginSheatheHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4791,10 +4791,10 @@ void Destroy(BSTDerivedCreator<WeaponBeginSheatheHandler, IHandlerFunctor<Actor,
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_138
+}   // namespace ns_BSTDerivedCreator_Destroy_WeaponBeginSheatheHandler
 
 // @f4 0x140f8bcf0
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_139 {
+namespace ns_BSTDerivedCreator_Destroy_WeaponDetachHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4829,10 +4829,10 @@ void Destroy(BSTDerivedCreator<WeaponDetachHandler, IHandlerFunctor<Actor, BSFix
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_139
+}   // namespace ns_BSTDerivedCreator_Destroy_WeaponDetachHandler
 
 // @f4 0x140f8bd10
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_140 {
+namespace ns_BSTDerivedCreator_Destroy_WeaponDrawHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4867,10 +4867,10 @@ void Destroy(BSTDerivedCreator<WeaponDrawHandler, IHandlerFunctor<Actor, BSFixed
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_140
+}   // namespace ns_BSTDerivedCreator_Destroy_WeaponDrawHandler
 
 // @f4 0x140f8bd30
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_141 {
+namespace ns_BSTDerivedCreator_Destroy_WeaponFireHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4905,10 +4905,10 @@ void Destroy(BSTDerivedCreator<WeaponFireHandler, IHandlerFunctor<Actor, BSFixed
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_141
+}   // namespace ns_BSTDerivedCreator_Destroy_WeaponFireHandler
 
 // @f4 0x140f8bd50
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_142 {
+namespace ns_BSTDerivedCreator_Destroy_WeaponSheatheHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4943,10 +4943,10 @@ void Destroy(BSTDerivedCreator<WeaponSheatheHandler, IHandlerFunctor<Actor, BSFi
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_142
+}   // namespace ns_BSTDerivedCreator_Destroy_WeaponSheatheHandler
 
 // @f4 0x140f8bd70
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_143 {
+namespace ns_BSTDerivedCreator_Destroy_WeaponSwingHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4981,10 +4981,10 @@ void Destroy(BSTDerivedCreator<WeaponSwingHandler, IHandlerFunctor<Actor, BSFixe
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_143
+}   // namespace ns_BSTDerivedCreator_Destroy_WeaponSwingHandler
 
 // @f4 0x140f8bd90
-namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_144 {
+namespace ns_BSTDerivedCreator_Destroy_ZeroPitchHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -5019,7 +5019,7 @@ void Destroy(BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedS
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationEventHandlers_144
+}   // namespace ns_BSTDerivedCreator_Destroy_ZeroPitchHandler
 
 // @f4 0x140f8bdb0
 namespace ns_TESObjectWEAP_GetEquipSound {
@@ -5079,7 +5079,7 @@ long long PipboyManager_GetItemAnimOnClose(void* self) { return *(long long*)((c
 }   // namespace ns_PipboyManager_GetItemAnimOnClose
 
 // @f4 0x140f8be00
-namespace ns_BSTScatterTableKernel_GetNewEntry_AnimationEventHandlers {
+namespace ns_BSTScatterTableKernel_GetNewEntry_IHandlerFunctor_256 {
 // BSTScatterTableEntry<BSFixedString, IBSTCreator<IHandlerFunctor<Actor,BSFixedString>>*>: one slot of the hash table.
 struct BSFixedStringIBSTCreatorIHandlerFunctorActorBSFixedStringEntry {
     void* key;
@@ -5114,7 +5114,7 @@ BSFixedStringIBSTCreatorIHandlerFunctorActorBSFixedStringEntry* BSFixedStringIBS
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_AnimationEventHandlers
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_IHandlerFunctor_256
 
 // @f4 0x140f8bee0
 namespace ns_ActorValue_QBOW_SPEED_BONUS {
@@ -5138,7 +5138,7 @@ uint64_t ReadSharedQwordSlot220() {
 }   // namespace ns_ActorValue_QSHOUT_RECOVERY_MULT
 
 // @f4 0x140f8bfa0
-namespace ns_BSTFactoryManager_RegisterFactory_AnimationEventHandlers {
+namespace ns_BSTFactoryManager_RegisterFactory_IHandlerFunctor {
 struct Arg;
 
 // An object with a member at +0x08.  src: reasoned name
@@ -5150,25 +5150,25 @@ struct Holder {
     char unknown000[8];
     Member member;
 
-    bool BSTFactoryManager_RegisterFactory_AnimationEventHandlers(Arg* first, Arg* second);
+    bool BSTFactoryManager_RegisterFactory_IHandlerFunctor(Arg* first, Arg* second);
 };
 
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(Member* member, Arg* first, Arg** second);
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(Member* member, Arg* first, Arg** second);
 
 // Hands both arguments to the member; always succeeds.
-bool Holder::BSTFactoryManager_RegisterFactory_AnimationEventHandlers(Arg* first, Arg* second)
+bool Holder::BSTFactoryManager_RegisterFactory_IHandlerFunctor(Arg* first, Arg* second)
 {
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(&member, first, &second);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&member, first, &second);
     return true;
 }
-}   // namespace ns_BSTFactoryManager_RegisterFactory_AnimationEventHandlers
+}   // namespace ns_BSTFactoryManager_RegisterFactory_IHandlerFunctor
 
 // @f4 0x140f8bfc0
-namespace ns_BSTScatterTableBase_Rehash_AnimationEventHandlers {
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
-extern void BSTScatterTableKernel_SetAt_AnimationEventHandlers_2(void* table, void* entries, uint32_t hash, void* entry);
+namespace ns_BSTScatterTableBase_Rehash_IHandlerFunctor_256 {
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers_2(void* table, void* entries, uint32_t hash, void* entry);
 
-void BSTScatterTableBase_Rehash_AnimationEventHandlers(void* self)
+void BSTScatterTableBase_Rehash_IHandlerFunctor_256(void* self)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t oldCap = *reinterpret_cast<uint32_t*>(base + 0x4);
@@ -5194,17 +5194,17 @@ void BSTScatterTableBase_Rehash_AnimationEventHandlers(void* self)
             --n;
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *reinterpret_cast<uint64_t*>(oldEntries), 0);
-                BSTScatterTableKernel_SetAt_AnimationEventHandlers_2(self, *reinterpret_cast<void**>(base + 0x1818), hash, oldEntries);
+                BSCRC32_GenerateCRC_uint64(&hash, *reinterpret_cast<uint64_t*>(oldEntries), 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers_2(self, *reinterpret_cast<void**>(base + 0x1818), hash, oldEntries);
             }
             oldEntries += 0x18;
         } while (n != 0);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_AnimationEventHandlers
+}   // namespace ns_BSTScatterTableBase_Rehash_IHandlerFunctor_256
 
 // @f4 0x140f8c080
-namespace ns_BSTScatterTableKernel_SetAt_AnimationEventHandlers_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers_2 {
 struct ScatterEntry
 {
     uint64_t key;
@@ -5221,11 +5221,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_AnimationEventHandlers(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_IHandlerFunctor_256(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_AnimationEventHandlers_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -5236,9 +5236,9 @@ bool BSTScatterTableKernel_SetAt_AnimationEventHandlers_2(ScatterTable* table, S
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_AnimationEventHandlers(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IHandlerFunctor_256(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -5258,10 +5258,10 @@ bool BSTScatterTableKernel_SetAt_AnimationEventHandlers_2(ScatterTable* table, S
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_AnimationEventHandlers_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers_2
 
 // @f4 0x140f8c1d0
-namespace ns_BSTScatterTableBase_SetAtImpl_AnimationEventHandlers_2 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers_2 {
 // Hash table with 256 entries of inline storage; each entry is key, value, next.
 struct ScatterEntry
 {
@@ -5281,23 +5281,23 @@ struct FixedScatterTable
     ScatterEntry* entries;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_AnimationEventHandlers(FixedScatterTable* table, ScatterEntry* entries, uint32_t hash, void** key, void* value, bool* result);
-void BSTScatterTableBase_Rehash_AnimationEventHandlers(FixedScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers(FixedScatterTable* table, ScatterEntry* entries, uint32_t hash, void** key, void* value, bool* result);
+void BSTScatterTableBase_Rehash_IHandlerFunctor_256(FixedScatterTable* table);
 
 // Inserts key/value, growing the table until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(FixedScatterTable* table, void** key, void* value)
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(FixedScatterTable* table, void** key, void* value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_AnimationEventHandlers(table, table->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers(table, table->entries, keyHash, key, value, &result))
     {
-        BSTScatterTableBase_Rehash_AnimationEventHandlers(table);
+        BSTScatterTableBase_Rehash_IHandlerFunctor_256(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_AnimationEventHandlers_2
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers_2
 
 // @f4 0x140f8c2a0
 namespace ns_ActorState_SetReloading {
@@ -5367,11 +5367,11 @@ void init_DEG_1_AnimationEventHandlers()
 // @f4 0x142ab3510
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationEventHandlers {
 extern unsigned char EmptyIdentifierSC_AnimationEventHandlers[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_AnimationEventHandlers()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_AnimationEventHandlers, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AnimationEventHandlers, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationEventHandlers
 
@@ -5493,12 +5493,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -5514,9 +5514,9 @@ namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_AnimationEventHandlers {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char AttachTechniqueM_at_8_AnimationEventHandlers;
-void BSTScatterTableBase_dtor_BGSAttachTechniques_2(void *object);
+void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
 
-void atexit_BSAttachTechniques_AttachTechniqueM_AnimationEventHandlers() { BSTScatterTableBase_dtor_BGSAttachTechniques_2(&AttachTechniqueM_at_8_AnimationEventHandlers); }
+void atexit_BSAttachTechniques_AttachTechniqueM_AnimationEventHandlers() { BSTScatterTableBase_dtor_BSAttachTechniques(&AttachTechniqueM_at_8_AnimationEventHandlers); }
 }   // namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_AnimationEventHandlers
 
 // @f4 0x142be73f0
@@ -5534,11 +5534,11 @@ namespace ns_atexit_AnimationEventHandlers_InitSDM_PlayerSightedStateChangeHandl
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
-extern void* PlayerSightedStateChangeHandler_AnimationEventHandlers;
+extern void* PlayerSightedStateChangeHandler;
 
 void atexit_AnimationEventHandlers_InitSDM_PlayerSightedStateChangeHandler()
 {
-    PlayerSightedStateChangeHandler_AnimationEventHandlers = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
+    PlayerSightedStateChangeHandler = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 }
 }   // namespace ns_atexit_AnimationEventHandlers_InitSDM_PlayerSightedStateChangeHandler
 
@@ -5547,11 +5547,11 @@ namespace ns_atexit_AnimationEventHandlers_InitSDM_alertStateChangeHandler {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
-extern void* alertStateChangeHandler_AnimationEventHandlers;
+extern void* alertStateChangeHandler;
 
 void atexit_AnimationEventHandlers_InitSDM_alertStateChangeHandler()
 {
-    alertStateChangeHandler_AnimationEventHandlers = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
+    alertStateChangeHandler = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 }
 }   // namespace ns_atexit_AnimationEventHandlers_InitSDM_alertStateChangeHandler
 
@@ -5560,11 +5560,11 @@ namespace ns_atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler0 {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
-extern void* attackStateChangeHandler0_AnimationEventHandlers;
+extern void* attackStateChangeHandler0;
 
 void atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler0()
 {
-    attackStateChangeHandler0_AnimationEventHandlers = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
+    attackStateChangeHandler0 = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 }
 }   // namespace ns_atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler0
 
@@ -5573,11 +5573,11 @@ namespace ns_atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler1 {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
-extern void* attackStateChangeHandler1_AnimationEventHandlers;
+extern void* attackStateChangeHandler1;
 
 void atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler1()
 {
-    attackStateChangeHandler1_AnimationEventHandlers = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
+    attackStateChangeHandler1 = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 }
 }   // namespace ns_atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler1
 
@@ -5586,11 +5586,11 @@ namespace ns_atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler2 {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
-extern void* attackStateChangeHandler2_AnimationEventHandlers;
+extern void* attackStateChangeHandler2;
 
 void atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler2()
 {
-    attackStateChangeHandler2_AnimationEventHandlers = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
+    attackStateChangeHandler2 = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 }
 }   // namespace ns_atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler2
 
@@ -5599,11 +5599,11 @@ namespace ns_atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler3 {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
-extern void* attackStateChangeHandler3_AnimationEventHandlers;
+extern void* attackStateChangeHandler3;
 
 void atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler3()
 {
-    attackStateChangeHandler3_AnimationEventHandlers = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
+    attackStateChangeHandler3 = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 }
 }   // namespace ns_atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler3
 
@@ -5612,11 +5612,11 @@ namespace ns_atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler4 {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
-extern void* attackStateChangeHandler4_AnimationEventHandlers;
+extern void* attackStateChangeHandler4;
 
 void atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler4()
 {
-    attackStateChangeHandler4_AnimationEventHandlers = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
+    attackStateChangeHandler4 = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 }
 }   // namespace ns_atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler4
 
@@ -5625,11 +5625,11 @@ namespace ns_atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
-extern void* attackStateChangeHandler_AnimationEventHandlers;
+extern void* attackStateChangeHandler;
 
 void atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler()
 {
-    attackStateChangeHandler_AnimationEventHandlers = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
+    attackStateChangeHandler = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 }
 }   // namespace ns_atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler
 
@@ -5638,11 +5638,11 @@ namespace ns_atexit_AnimationEventHandlers_InitSDM_gunDownStateChangeHandler {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
-extern void* gunDownStateChangeHandler_AnimationEventHandlers;
+extern void* gunDownStateChangeHandler;
 
 void atexit_AnimationEventHandlers_InitSDM_gunDownStateChangeHandler()
 {
-    gunDownStateChangeHandler_AnimationEventHandlers = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
+    gunDownStateChangeHandler = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 }
 }   // namespace ns_atexit_AnimationEventHandlers_InitSDM_gunDownStateChangeHandler
 
@@ -5651,11 +5651,11 @@ namespace ns_atexit_AnimationEventHandlers_InitSDM_playerSneakStateChangeHandler
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
-extern void* playerSneakStateChangeHandler_AnimationEventHandlers;
+extern void* playerSneakStateChangeHandler;
 
 void atexit_AnimationEventHandlers_InitSDM_playerSneakStateChangeHandler()
 {
-    playerSneakStateChangeHandler_AnimationEventHandlers = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
+    playerSneakStateChangeHandler = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 }
 }   // namespace ns_atexit_AnimationEventHandlers_InitSDM_playerSneakStateChangeHandler
 
@@ -5664,11 +5664,11 @@ namespace ns_atexit_AnimationEventHandlers_InitSDM_readyStateChangeHandler {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
-extern void* readyStateChangeHandler_AnimationEventHandlers;
+extern void* readyStateChangeHandler;
 
 void atexit_AnimationEventHandlers_InitSDM_readyStateChangeHandler()
 {
-    readyStateChangeHandler_AnimationEventHandlers = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
+    readyStateChangeHandler = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 }
 }   // namespace ns_atexit_AnimationEventHandlers_InitSDM_readyStateChangeHandler
 
@@ -6366,11 +6366,11 @@ namespace ns_atexit_AnimationEventHandlers_InitSDM_registerFlightCruisingHandler
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
-extern void* registerFlightCruisingHandler_AnimationEventHandlers;
+extern void* registerFlightCruisingHandler;
 
 void atexit_AnimationEventHandlers_InitSDM_registerFlightCruisingHandler()
 {
-    registerFlightCruisingHandler_AnimationEventHandlers = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
+    registerFlightCruisingHandler = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 }
 }   // namespace ns_atexit_AnimationEventHandlers_InitSDM_registerFlightCruisingHandler
 
@@ -7328,11 +7328,11 @@ namespace ns_atexit_AnimationEventHandlers_InitSDM_relaxedStateChangeHandler {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
-extern void* relaxedStateChangeHandler_AnimationEventHandlers;
+extern void* relaxedStateChangeHandler;
 
 void atexit_AnimationEventHandlers_InitSDM_relaxedStateChangeHandler()
 {
-    relaxedStateChangeHandler_AnimationEventHandlers = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
+    relaxedStateChangeHandler = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 }
 }   // namespace ns_atexit_AnimationEventHandlers_InitSDM_relaxedStateChangeHandler
 
@@ -7341,11 +7341,11 @@ namespace ns_atexit_AnimationEventHandlers_InitSDM_reloadCompleteHandler {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
-extern void* reloadCompleteHandler_AnimationEventHandlers;
+extern void* reloadCompleteHandler;
 
 void atexit_AnimationEventHandlers_InitSDM_reloadCompleteHandler()
 {
-    reloadCompleteHandler_AnimationEventHandlers = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
+    reloadCompleteHandler = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 }
 }   // namespace ns_atexit_AnimationEventHandlers_InitSDM_reloadCompleteHandler
 
@@ -7354,11 +7354,11 @@ namespace ns_atexit_AnimationEventHandlers_InitSDM_reloadStateChangeHandler {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
-extern void* reloadStateChangeHandler_AnimationEventHandlers;
+extern void* reloadStateChangeHandler;
 
 void atexit_AnimationEventHandlers_InitSDM_reloadStateChangeHandler()
 {
-    reloadStateChangeHandler_AnimationEventHandlers = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
+    reloadStateChangeHandler = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 }
 }   // namespace ns_atexit_AnimationEventHandlers_InitSDM_reloadStateChangeHandler
 
@@ -7367,11 +7367,11 @@ namespace ns_atexit_AnimationEventHandlers_InitSDM_sightedStateChangeHandler {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
-extern void* sightedStateChangeHandler_AnimationEventHandlers;
+extern void* sightedStateChangeHandler;
 
 void atexit_AnimationEventHandlers_InitSDM_sightedStateChangeHandler()
 {
-    sightedStateChangeHandler_AnimationEventHandlers = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
+    sightedStateChangeHandler = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 }
 }   // namespace ns_atexit_AnimationEventHandlers_InitSDM_sightedStateChangeHandler
 
@@ -7380,11 +7380,11 @@ namespace ns_atexit_AnimationEventHandlers_InitSDM_sneakStateChangeHandler {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
-extern void* sneakStateChangeHandler_AnimationEventHandlers;
+extern void* sneakStateChangeHandler;
 
 void atexit_AnimationEventHandlers_InitSDM_sneakStateChangeHandler()
 {
-    sneakStateChangeHandler_AnimationEventHandlers = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
+    sneakStateChangeHandler = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 }
 }   // namespace ns_atexit_AnimationEventHandlers_InitSDM_sneakStateChangeHandler
 
@@ -7393,10 +7393,10 @@ namespace ns_atexit_AnimationEventHandlers_InitSDM_weaponFireHandler {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
-extern void* weaponFireHandler_AnimationEventHandlers;
+extern void* weaponFireHandler;
 
 void atexit_AnimationEventHandlers_InitSDM_weaponFireHandler()
 {
-    weaponFireHandler_AnimationEventHandlers = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
+    weaponFireHandler = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 }
 }   // namespace ns_atexit_AnimationEventHandlers_InitSDM_weaponFireHandler

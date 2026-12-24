@@ -299,7 +299,7 @@ struct RelayEventVisit
 };
 
 // The scatter tables' shared empty terminator entry, kept at this address (no map name; the PDB's QTerminatorAddr returns it).
-extern unsigned int BSTScatterTableKernel_deadbeef_279;
+extern unsigned int BSTScatterTableKernel_deadbeef_Object_BSTSetKeyValuePolicy;
 
 // src: PDB 1.10.155 (class template BSTScatterTableKernel: the bases, the nested functors, the constructor, HashToIndex,
 // HashToEntry and GetAt; SetAt and ConditionalRemoveAt are declared only, where the game's copies are)
@@ -320,11 +320,11 @@ public:
     };
 
     // src: PDB 1.10.155 (BSTScatterTableKernel<...>::NoOpFunctor for the registered-targets set; no map name)
-    static void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler(const KeyType&, const ValueType&);
+    static void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy(const KeyType&, const ValueType&);
     static void NoOpFunctor(const KeyType&, const ValueType&);
 
     BSTScatterTableKernel()
-        : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_279))
+        : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_Object_BSTSetKeyValuePolicy))
     {
     }
 
@@ -407,7 +407,7 @@ protected:
 };
 
 // The registered-targets set's NoOpFunctor has no shared-map name, so this instance's ClearImpl names its placeholder
-// BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler (src: PDB 1.10.155).
+// BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy (src: PDB 1.10.155).
 template <>
 inline void BSTScatterTableBase<BSTScatterTableTraits<BSTSmartPointer<BSScript::Object,
     BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>,
@@ -416,7 +416,7 @@ inline void BSTScatterTableBase<BSTScatterTableTraits<BSTSmartPointer<BSScript::
     BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>,
     BSTSetKeyValuePolicy> >, 8> >::ClearImpl(bool abFreeMemory)
 {
-    KillTable(BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler, abFreeMemory);
+    KillTable(BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, abFreeMemory);
 }
 
 // src: PDB 1.10.155 (class template BSTScatterTable: base)

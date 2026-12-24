@@ -7,14 +7,14 @@
 
 // @f4 0x140c59080
 namespace ns_CureEffect_InstantiateCureDisease {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -64,12 +64,12 @@ namespace ns_CureEffect_InstantiateCureParalysis {
 // Creates the active effect that cures paralysis.
 
 // The thread's current memory context (allocations are filed under it).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Files the thread's allocations under one memory context for the life of the object.  src: reasoned name
 struct ScopedMemoryContext {
-    explicit ScopedMemoryContext(uint32_t context) { previous = etMemContextS_2; etMemContextS_2 = context; }
-    ~ScopedMemoryContext() { etMemContextS_2 = previous; }
+    explicit ScopedMemoryContext(uint32_t context) { previous = etMemContextS; etMemContextS = context; }
+    ~ScopedMemoryContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -160,12 +160,12 @@ namespace ns_CureEffect_InstantiateCurePoison {
 // Creates the active effect that cures poison.
 
 // The thread's current memory context (allocations are filed under it).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Files the thread's allocations under one memory context for the life of the object.  src: reasoned name
 struct ScopedMemoryContext {
-    explicit ScopedMemoryContext(uint32_t context) { previous = etMemContextS_2; etMemContextS_2 = context; }
-    ~ScopedMemoryContext() { etMemContextS_2 = previous; }
+    explicit ScopedMemoryContext(uint32_t context) { previous = etMemContextS; etMemContextS = context; }
+    ~ScopedMemoryContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };

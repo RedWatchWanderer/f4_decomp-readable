@@ -16,18 +16,18 @@ extern "C" void TESWeightForm_ctor(void* self);
 extern "C" void TESValueForm_ctor(void* self);
 extern "C" void SpellItem_InitializeData(void* self);
 
-extern "C" void* ScrollItem_vftable;
-extern "C" void* ScrollItem_vftable_2;
-extern "C" void* ScrollItem_vftable_3;
-extern "C" void* ScrollItem_vftable_4;
-extern "C" void* ScrollItem_vftable_5;
-extern "C" void* ScrollItem_vftable_6;
-extern "C" void* ScrollItem_vftable_7;
-extern "C" void* ScrollItem_vftable_8;
-extern "C" void* ScrollItem_vftable_9;
-extern "C" void* ScrollItem_vftable_10;
-extern "C" void* ScrollItem_vftable_11;
-extern "C" void* ScrollItem_vftable_12;
+extern "C" void* ScrollItem_vftable_TESBoundObject;
+extern "C" void* ScrollItem_vftable_TESFullName;
+extern "C" void* ScrollItem_vftable_BaseFormComponent;
+extern "C" void* ScrollItem_vftable_IKeywordFormBase;
+extern "C" void* ScrollItem_vftable_BGSEquipType;
+extern "C" void* ScrollItem_vftable_BGSMenuDisplayObject;
+extern "C" void* ScrollItem_vftable_TESDescription;
+extern "C" void* ScrollItem_vftable_BGSModelMaterialSwap;
+extern "C" void* ScrollItem_vftable_BGSDestructibleObjectForm;
+extern "C" void* ScrollItem_vftable_BGSPickupPutdownSounds;
+extern "C" void* ScrollItem_vftable_TESWeightForm;
+extern "C" void* ScrollItem_vftable_TESValueForm;
 
 struct Cls {
     uint8_t unk00[0x1a];
@@ -54,19 +54,19 @@ extern "C" Cls* ScrollItem_ctor(Cls* self)
     BGSPickupPutdownSounds_ctor(&self->unk180);
     TESWeightForm_ctor(&self->unk198);
     TESValueForm_ctor(&self->unk1a8);
-    *reinterpret_cast<void**>(self) = &ScrollItem_vftable;
+    *reinterpret_cast<void**>(self) = &ScrollItem_vftable_TESBoundObject;
     self->unk1a = 0x1a;
-    *reinterpret_cast<void**>(&self->unk68) = &ScrollItem_vftable_2;
-    *reinterpret_cast<void**>(&self->unk78) = &ScrollItem_vftable_3;
-    *reinterpret_cast<void**>(&self->unk80) = &ScrollItem_vftable_4;
-    *reinterpret_cast<void**>(&self->unk_d0) = &ScrollItem_vftable_5;
-    *reinterpret_cast<void**>(&self->unk_e0) = &ScrollItem_vftable_6;
-    *reinterpret_cast<void**>(&self->unk_f0) = &ScrollItem_vftable_7;
-    *reinterpret_cast<void**>(&self->unk130) = &ScrollItem_vftable_8;
-    *reinterpret_cast<void**>(&self->unk170) = &ScrollItem_vftable_9;
-    *reinterpret_cast<void**>(&self->unk180) = &ScrollItem_vftable_10;
-    *reinterpret_cast<void**>(&self->unk198) = &ScrollItem_vftable_11;
-    *reinterpret_cast<void**>(&self->unk1a8) = &ScrollItem_vftable_12;
+    *reinterpret_cast<void**>(&self->unk68) = &ScrollItem_vftable_TESFullName;
+    *reinterpret_cast<void**>(&self->unk78) = &ScrollItem_vftable_BaseFormComponent;
+    *reinterpret_cast<void**>(&self->unk80) = &ScrollItem_vftable_IKeywordFormBase;
+    *reinterpret_cast<void**>(&self->unk_d0) = &ScrollItem_vftable_BGSEquipType;
+    *reinterpret_cast<void**>(&self->unk_e0) = &ScrollItem_vftable_BGSMenuDisplayObject;
+    *reinterpret_cast<void**>(&self->unk_f0) = &ScrollItem_vftable_TESDescription;
+    *reinterpret_cast<void**>(&self->unk130) = &ScrollItem_vftable_BGSModelMaterialSwap;
+    *reinterpret_cast<void**>(&self->unk170) = &ScrollItem_vftable_BGSDestructibleObjectForm;
+    *reinterpret_cast<void**>(&self->unk180) = &ScrollItem_vftable_BGSPickupPutdownSounds;
+    *reinterpret_cast<void**>(&self->unk198) = &ScrollItem_vftable_TESWeightForm;
+    *reinterpret_cast<void**>(&self->unk1a8) = &ScrollItem_vftable_TESValueForm;
     SpellItem_InitializeData(self);
     return self;
 }
@@ -163,7 +163,7 @@ public:
 };
 
 void SpellItem_LoadMagicItemChunk(ScrollItem* item, void* file, int32_t chunk);
-void TESFile_GetChunkData_void_u_int(void* file, void* buffer, uint32_t size);
+void TESFile_GetChunkData_uint(void* file, void* buffer, uint32_t size);
 void TESForm_LoadData(ScrollItem* item, void* file, uint32_t unused0, uint32_t unused1);
 void BGSDestructibleObjectForm_LoadChunk(BGSDestructibleObjectForm* destructible, void* file);
 void TESModel_LoadModelChunk(TESModel* model, void* file);
@@ -177,7 +177,7 @@ void ScrollItem_LoadMagicItemChunk(ScrollItem* item, void* file, int32_t chunk)
 	case 'CDOM':
 		{
 			float remap = 0.0f;
-			TESFile_GetChunkData_void_u_int(file, &remap, 4);
+			TESFile_GetChunkData_uint(file, &remap, 4);
 			static_cast<TESModel*>(item)->colorRemapIndex = remap;
 		}
 		break;
@@ -198,21 +198,21 @@ void ScrollItem_LoadMagicItemChunk(ScrollItem* item, void* file, int32_t chunk)
 	case 'SDOM':
 		{
 			uint32_t formID = 0;
-			TESFile_GetChunkData_void_u_int(file, &formID, 4);
+			TESFile_GetChunkData_uint(file, &formID, 4);
 			static_cast<TESModel*>(item)->materialSwap = formID;
 		}
 		break;
 	case 'MANZ':
 		{
 			uint32_t formID = 0;
-			TESFile_GetChunkData_void_u_int(file, &formID, 4);
+			TESFile_GetChunkData_uint(file, &formID, 4);
 			item->putdownSound = formID;
 		}
 		break;
 	case 'MANY':
 		{
 			uint32_t formID = 0;
-			TESFile_GetChunkData_void_u_int(file, &formID, 4);
+			TESFile_GetChunkData_uint(file, &formID, 4);
 			item->pickupSound = formID;
 		}
 		break;
@@ -221,64 +221,64 @@ void ScrollItem_LoadMagicItemChunk(ScrollItem* item, void* file, int32_t chunk)
 }   // namespace ns_ScrollItem_LoadMagicItemChunk
 
 // @f4 0x14007cb80
-namespace ns_lambda_fec70dff_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_ScrollItem_lambda_fec70dff_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_fec70dff_operator_call(const uint32_t& key, void* const& item)
+bool ScrollItem_lambda_fec70dff_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_fec70dff_operator_call
+}   // namespace ns_ScrollItem_lambda_fec70dff_operator_call
 
 // @f4 0x14007cc00
-namespace ns_lambda_123104b1_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_ScrollItem_lambda_123104b1_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_123104b1_operator_call(const uint32_t& key, void* const& item)
+bool ScrollItem_lambda_123104b1_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_123104b1_operator_call
+}   // namespace ns_ScrollItem_lambda_123104b1_operator_call
 
 // @f4 0x14007cc90
-namespace ns_lambda_8fe6ef03_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_ScrollItem_lambda_8fe6ef03_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_8fe6ef03_operator_call(void*, void* entry)
+bool ScrollItem_lambda_8fe6ef03_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_8fe6ef03_operator_call
+}   // namespace ns_ScrollItem_lambda_8fe6ef03_operator_call
 
 // @f4 0x14007ccb0
-namespace ns_lambda_8fe6ef03_helper_func_cdecl {
+namespace ns_ScrollItem_lambda_8fe6ef03_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_8fe6ef03_helper_func_cdecl(void** handle)
+bool ScrollItem_lambda_8fe6ef03_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_8fe6ef03_helper_func_cdecl
+}   // namespace ns_ScrollItem_lambda_8fe6ef03_helper_func_cdecl
 
 // @f4 0x14007cce0
-namespace ns_lambda_e1f14d73_operator_call {
+namespace ns_ScrollItem_lambda_e1f14d73_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -286,26 +286,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_e1f14d73_operator_call(void* context, ManagedObject* const& object)
+bool ScrollItem_lambda_e1f14d73_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_e1f14d73_operator_call
+}   // namespace ns_ScrollItem_lambda_e1f14d73_operator_call
 
 // @f4 0x14007cd30
-namespace ns_lambda_e1f14d73_helper_func_cdecl {
+namespace ns_ScrollItem_lambda_e1f14d73_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -313,23 +313,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_e1f14d73_helper_func_cdecl(ManagedObject* const& object)
+bool ScrollItem_lambda_e1f14d73_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_e1f14d73_helper_func_cdecl
+}   // namespace ns_ScrollItem_lambda_e1f14d73_helper_func_cdecl
 
 // @f4 0x14007cd90
 namespace ns_ConcreteFormFactory_ScrollItem_26_ctor {
@@ -862,28 +862,28 @@ int SpellItem_Data_QDelivery(int* object)
 }   // namespace ns_SpellItem_Data_QDelivery
 
 // @f4 0x1429a5b90
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ScrollItem {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ScrollItem();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScrollItem {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScrollItem();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_ScrollItem()
+int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScrollItem()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ScrollItem);
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScrollItem);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ScrollItem
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScrollItem
 
 // @f4 0x1429a5ba0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ScrollItem_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ScrollItem_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScrollItem {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScrollItem();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_ScrollItem_2()
+int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScrollItem()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ScrollItem_2);
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScrollItem);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ScrollItem_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScrollItem
 
 // @f4 0x1429a5bb0
 namespace ns_init_sScrollItemFactory {
@@ -902,19 +902,19 @@ void init_sScrollItemFactory()
 }   // namespace ns_init_sScrollItemFactory
 
 // @f4 0x142b541e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ScrollItem {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScrollItem {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ScrollItem()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScrollItem()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ScrollItem
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScrollItem
 
 // @f4 0x142b541f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ScrollItem_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScrollItem {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ScrollItem_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScrollItem()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ScrollItem_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScrollItem

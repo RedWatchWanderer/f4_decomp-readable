@@ -266,22 +266,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
-extern Setting bAudioRumbleEnabled_2;   // INISetting "bAudioRumbleEnabled:Audio"
+extern Setting bAudioRumbleEnabled;   // INISetting "bAudioRumbleEnabled:Audio"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
 void atexit_bAudioRumbleEnabled();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INISetting "bAudioRumbleEnabled:Audio": registers it with the INISettingCollection.
-// src: STRING "bAudioRumbleEnabled:Audio" (the key of the setting at bAudioRumbleEnabled_2)
+// src: STRING "bAudioRumbleEnabled:Audio" (the key of the setting at bAudioRumbleEnabled)
 void InitINISetting_bAudioRumbleEnabled_Audio()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&bAudioRumbleEnabled_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INISettingCollection_pCollection->Add(&bAudioRumbleEnabled);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_bAudioRumbleEnabled);
 }
 }   // namespace ns_init_bAudioRumbleEnabled
@@ -327,16 +327,16 @@ extern "C" SettingCollection *SettingT_INISettingCollection_pCollection;
 
 // src: STRING "bAudioRumbleEnabled:Audio" - the setting object's key; resets its vptr, removes it from its collection
 // and tail-calls the setting destructor.
-extern "C" void *bAudioRumbleEnabled_2;
+extern "C" void *bAudioRumbleEnabled;
 
 void SettingDestructor_bAudioRumbleEnabled_Audio()
 {
-    bAudioRumbleEnabled_2 = &SettingT_INISettingCollection_vftable;
+    bAudioRumbleEnabled = &SettingT_INISettingCollection_vftable;
 
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Remove(&bAudioRumbleEnabled_2);
+    SettingT_INISettingCollection_pCollection->Remove(&bAudioRumbleEnabled);
 
-    Setting_dtor(&bAudioRumbleEnabled_2);
+    Setting_dtor(&bAudioRumbleEnabled);
 }
 }   // namespace ns_atexit_bAudioRumbleEnabled
 
@@ -356,16 +356,16 @@ extern "C" SettingCollection *SettingT_INISettingCollection_pCollection;
 
 // src: STRING "fAudioRumbleBigExponent:Audio" - the setting object's key; resets its vptr, removes it from its collection
 // and tail-calls the setting destructor.
-extern "C" void *fAudioRumbleBigExponent_2;
+extern "C" void *fAudioRumbleBigExponent;
 
 void SettingDestructor_fAudioRumbleBigExponent_Audio()
 {
-    fAudioRumbleBigExponent_2 = &SettingT_INISettingCollection_vftable;
+    fAudioRumbleBigExponent = &SettingT_INISettingCollection_vftable;
 
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Remove(&fAudioRumbleBigExponent_2);
+    SettingT_INISettingCollection_pCollection->Remove(&fAudioRumbleBigExponent);
 
-    Setting_dtor(&fAudioRumbleBigExponent_2);
+    Setting_dtor(&fAudioRumbleBigExponent);
 }
 }   // namespace ns_atexit_fAudioRumbleBigExponent
 
@@ -385,16 +385,16 @@ extern "C" SettingCollection *SettingT_INISettingCollection_pCollection;
 
 // src: STRING "fAudioRumbleSmallExponent:Audio" - the setting object's key; resets its vptr, removes it from its collection
 // and tail-calls the setting destructor.
-extern "C" void *fAudioRumbleSmallExponent_2;
+extern "C" void *fAudioRumbleSmallExponent;
 
 void SettingDestructor_fAudioRumbleSmallExponent_Audio()
 {
-    fAudioRumbleSmallExponent_2 = &SettingT_INISettingCollection_vftable;
+    fAudioRumbleSmallExponent = &SettingT_INISettingCollection_vftable;
 
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Remove(&fAudioRumbleSmallExponent_2);
+    SettingT_INISettingCollection_pCollection->Remove(&fAudioRumbleSmallExponent);
 
-    Setting_dtor(&fAudioRumbleSmallExponent_2);
+    Setting_dtor(&fAudioRumbleSmallExponent);
 }
 }   // namespace ns_atexit_fAudioRumbleSmallExponent
 
@@ -414,16 +414,16 @@ extern "C" SettingCollection *SettingT_INISettingCollection_pCollection;
 
 // src: STRING "fBigRumbleDecayHalflife:Audio" - the setting object's key; resets its vptr, removes it from its collection
 // and tail-calls the setting destructor.
-extern "C" void *fBigRumbleDecayHalflife_2;
+extern "C" void *fBigRumbleDecayHalflife;
 
 void SettingDestructor_fBigRumbleDecayHalflife_Audio()
 {
-    fBigRumbleDecayHalflife_2 = &SettingT_INISettingCollection_vftable;
+    fBigRumbleDecayHalflife = &SettingT_INISettingCollection_vftable;
 
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Remove(&fBigRumbleDecayHalflife_2);
+    SettingT_INISettingCollection_pCollection->Remove(&fBigRumbleDecayHalflife);
 
-    Setting_dtor(&fBigRumbleDecayHalflife_2);
+    Setting_dtor(&fBigRumbleDecayHalflife);
 }
 }   // namespace ns_atexit_fBigRumbleDecayHalflife
 
@@ -443,16 +443,16 @@ extern "C" SettingCollection *SettingT_INISettingCollection_pCollection;
 
 // src: STRING "fSidechainDecayHalflife:Audio" - the setting object's key; resets its vptr, removes it from its collection
 // and tail-calls the setting destructor.
-extern "C" void *fSidechainDecayHalflife_2;
+extern "C" void *fSidechainDecayHalflife;
 
 void SettingDestructor_fSidechainDecayHalflife_Audio()
 {
-    fSidechainDecayHalflife_2 = &SettingT_INISettingCollection_vftable;
+    fSidechainDecayHalflife = &SettingT_INISettingCollection_vftable;
 
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Remove(&fSidechainDecayHalflife_2);
+    SettingT_INISettingCollection_pCollection->Remove(&fSidechainDecayHalflife);
 
-    Setting_dtor(&fSidechainDecayHalflife_2);
+    Setting_dtor(&fSidechainDecayHalflife);
 }
 }   // namespace ns_atexit_fSidechainDecayHalflife
 
@@ -472,15 +472,15 @@ extern "C" SettingCollection *SettingT_INISettingCollection_pCollection;
 
 // src: STRING "fSmallRumbleDecayHalflife:Audio" - the setting object's key; resets its vptr, removes it from its collection
 // and tail-calls the setting destructor.
-extern "C" void *fSmallRumbleDecayHalflife_2;
+extern "C" void *fSmallRumbleDecayHalflife;
 
 void SettingDestructor_fSmallRumbleDecayHalflife_Audio()
 {
-    fSmallRumbleDecayHalflife_2 = &SettingT_INISettingCollection_vftable;
+    fSmallRumbleDecayHalflife = &SettingT_INISettingCollection_vftable;
 
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Remove(&fSmallRumbleDecayHalflife_2);
+    SettingT_INISettingCollection_pCollection->Remove(&fSmallRumbleDecayHalflife);
 
-    Setting_dtor(&fSmallRumbleDecayHalflife_2);
+    Setting_dtor(&fSmallRumbleDecayHalflife);
 }
 }   // namespace ns_atexit_fSmallRumbleDecayHalflife

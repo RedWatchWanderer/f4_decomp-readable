@@ -98,7 +98,7 @@ struct ReleaseQueue {
     BSResource::EntryBase* head;
     BSResource::EntryBase** tail;
 };
-void BSResource_EntryQueue_Push_BGSDeferredPathHelper(ReleaseQueue* queue, BSResource::EntryBase* entry);
+void BSResource_EntryQueue_Push_NiNode(ReleaseQueue* queue, BSResource::EntryBase* entry);
 struct ReleaseState {
     unsigned char precedingState[0x88700];
     struct {
@@ -107,11 +107,11 @@ struct ReleaseState {
         void Push(BSResource::EntryBase* apEntry, unsigned int auiStepDelay) {
             auiStepDelay += uiStep;
             auiStepDelay &= 511;
-            BSResource_EntryQueue_Push_BGSDeferredPathHelper(&Buckets[auiStepDelay], apEntry);
+            BSResource_EntryQueue_Push_NiNode(&Buckets[auiStepDelay], apEntry);
         }
     } ReleaseQueueData;
 };
-extern ReleaseState* BSTSingletonSDMBase_pinstanceS_4;
+extern ReleaseState* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(BSResource::EntryBase* entry);
 
 struct ModelHandle {
@@ -119,7 +119,7 @@ struct ModelHandle {
     ~ModelHandle() {
         if (entry) {
             BSResource::EntryBase* released = entry;
-            ReleaseState* db = BSTSingletonSDMBase_pinstanceS_4;
+            ReleaseState* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
             if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(released))
                 db->ReleaseQueueData.Push(released, 511);
         }

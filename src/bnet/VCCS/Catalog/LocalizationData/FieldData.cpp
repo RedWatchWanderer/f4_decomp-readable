@@ -44,43 +44,43 @@ namespace ns_bnet_VCCS_Catalog_LocalizationData_FieldData_ctor {
 // heap overflow vector, length, local buffer). Each string starts empty and appends the other's text.
 // The record type is unknown.
 
-// src: reasoned (bnet fixed string whose Append is bnet_impl_detail_FixedString_Append_3)
-class DynFixedString_1425ab850
+// src: reasoned (bnet fixed string whose Append is bnet_impl_detail_FixedString_Append_40_uint64)
+class DynFixedString
 {
 public:
-    DynFixedString_1425ab850(const DynFixedString_1425ab850& arOther) : m_uiLength(0)
+    DynFixedString(const DynFixedString& arOther) : m_uiLength(0)
     {
         m_acBuffer[0] = 0;
         m_kHeap.clear();
-        bnet_impl_detail_FixedString_Append_3(arOther.c_str(), arOther.m_uiLength);
+        bnet_impl_detail_FixedString_Append_40_uint64(arOther.c_str(), arOther.m_uiLength);
     }
-    ~DynFixedString_1425ab850();
+    ~DynFixedString();
 
     const char* c_str() const { return m_kHeap.capacity() != 0 ? &m_kHeap[0] : m_acBuffer; }
 
-    void bnet_impl_detail_FixedString_Append_3(const char* apText, size_t auiLength);   // Append
+    void bnet_impl_detail_FixedString_Append_40_uint64(const char* apText, size_t auiLength);   // Append
 
     std::vector<char> m_kHeap;      // 00
     uint64_t m_uiLength;            // 18
     char m_acBuffer[0x28];          // 20
 };
 
-// src: reasoned (bnet fixed string whose Append is bnet_impl_detail_FixedString_Append_67)
-class DynFixedString_142690f50
+// src: reasoned (bnet fixed string whose Append is bnet_impl_detail_FixedString_Append_300_uint64)
+class LocalDynFixedString
 {
 public:
-    DynFixedString_142690f50(const DynFixedString_142690f50& arOther) : m_uiLength(0)
+    LocalDynFixedString(const LocalDynFixedString& arOther) : m_uiLength(0)
     {
         m_acBuffer[0] = 0;
         m_kHeap.clear();
         size_t uiLength = arOther.m_uiLength;
-        bnet_impl_detail_FixedString_Append_67(arOther.c_str(), uiLength);
+        bnet_impl_detail_FixedString_Append_300_uint64(arOther.c_str(), uiLength);
     }
-    ~DynFixedString_142690f50();
+    ~LocalDynFixedString();
 
     const char* c_str() const { return m_kHeap.capacity() != 0 ? &m_kHeap[0] : m_acBuffer; }
 
-    void bnet_impl_detail_FixedString_Append_67(const char* apText, size_t auiLength);   // Append
+    void bnet_impl_detail_FixedString_Append_300_uint64(const char* apText, size_t auiLength);   // Append
 
     std::vector<char> m_kHeap;      // 00
     uint64_t m_uiLength;            // 18
@@ -92,8 +92,8 @@ struct StringPair
 {
     StringPair(const StringPair& arOther);
 
-    DynFixedString_1425ab850 kFirst;     // 00
-    DynFixedString_142690f50 kSecond;    // 48
+    DynFixedString kFirst;     // 00
+    LocalDynFixedString kSecond;    // 48
 };
 
 StringPair::StringPair(const StringPair& arOther) :
@@ -113,7 +113,7 @@ struct InlineString {
     size_t length;
     char inlineBuffer[40];
 
-    void bnet_impl_detail_FixedString_Append_67(const char* characters, size_t length);
+    void bnet_impl_detail_FixedString_Append_300_uint64(const char* characters, size_t length);
 
     // src: reasoned from the cursor reset and character copy.
     void CopyCharactersFrom(const InlineString& source)
@@ -122,9 +122,9 @@ struct InlineString {
         const char* characters = source.bufferStart;
         // Q14: Keep the copy call in each branch so the length is loaded before selecting storage.
         if (source.inlineMarker != characters)
-            bnet_impl_detail_FixedString_Append_67(characters, source.length);
+            bnet_impl_detail_FixedString_Append_300_uint64(characters, source.length);
         else
-            bnet_impl_detail_FixedString_Append_67(source.inlineBuffer, source.length);
+            bnet_impl_detail_FixedString_Append_300_uint64(source.inlineBuffer, source.length);
     }
 };
 
@@ -134,7 +134,7 @@ struct StringPair {
     InlineString second;
 };
 
-void bnet_impl_detail_FixedString_Append_3(InlineString* destination, const char* characters, size_t length);
+void bnet_impl_detail_FixedString_Append_40_uint64(InlineString* destination, const char* characters, size_t length);
 
 // src: reasoned copy initialization of the two strings.
 StringPair* bnet_VCCS_Catalog_LocalizationData_FieldData_operator_assign(StringPair* destination, const StringPair* source)
@@ -146,7 +146,7 @@ StringPair* bnet_VCCS_Catalog_LocalizationData_FieldData_operator_assign(StringP
     const char* firstCharacters = source->first.bufferStart;
     if (source->first.inlineMarker == firstCharacters)
         firstCharacters = source->first.inlineBuffer;
-    bnet_impl_detail_FixedString_Append_3(first, firstCharacters, source->first.length);
+    bnet_impl_detail_FixedString_Append_40_uint64(first, firstCharacters, source->first.length);
 
     destination->second.length = 0;
     destination->second.inlineBuffer[0] = '\0';

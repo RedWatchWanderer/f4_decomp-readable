@@ -39,11 +39,11 @@ template <> inline void EngineString::_Copy(size_t capacity, size_t oldLength) {
 }
 }
 
-EngineString &std_basic_string_char_std_char_traits_char_std_allocator_char_replace_PipboyCompanionService(EngineString *, size_t, size_t, const EngineString &, size_t, size_t);
+EngineString &std_basic_string_char_std_char_traits_char_std_allocator_char_replace_basic_string(EngineString *, size_t, size_t, const EngineString &, size_t, size_t);
 
 namespace std {
 template <> inline EngineString &EngineString::replace(size_t pos, size_t count, const EngineString &source, size_t start, size_t length) {
-    return std_basic_string_char_std_char_traits_char_std_allocator_char_replace_PipboyCompanionService(this, pos, count, source, start, length);
+    return std_basic_string_char_std_char_traits_char_std_allocator_char_replace_basic_string(this, pos, count, source, start, length);
 }
 }
 

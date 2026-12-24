@@ -1,10 +1,10 @@
 // Functions of bspathfinding/MovementAvoidBoxManager in the original source (src: PDB 1.10.155).
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HKVOLATILE_SPECIAL_MEMBERS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_MovementAvoidBoxManager
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_MovementAvoidBoxManager
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "NiMatrix3.h"

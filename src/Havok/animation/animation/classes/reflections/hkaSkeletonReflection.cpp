@@ -234,13 +234,13 @@ extern void* hkaSkeletonTypeInfo_m_finishLoadedObjectFunction;
 extern void* hkaSkeletonTypeInfo_m_cleanupLoadedObjectFunction;
 extern void* hkaSkeletonTypeInfo_m_vtable;
 extern unsigned __int64 hkaSkeletonTypeInfo_m_size;
-void* getVtablehkaSkeleton_hkaSkeletonReflection();
+void* getVtablehkaSkeleton();
 void finishLoadedObjecthkaSkeleton(void* apObject);
 void cleanupLoadedObjecthkaSkeleton(void* apObject);
 
 void init_hkaSkeletonTypeInfo()
 {
-	void* pType = getVtablehkaSkeleton_hkaSkeletonReflection();
+	void* pType = getVtablehkaSkeleton();
 	hkaSkeletonTypeInfo = "hkaSkeleton";
 	hkaSkeletonTypeInfo_m_scopedName = "!hkaSkeleton";
 	hkaSkeletonTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkaSkeleton;

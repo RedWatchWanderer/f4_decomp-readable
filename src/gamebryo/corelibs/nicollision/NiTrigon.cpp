@@ -45,26 +45,26 @@ TrianglePoint Triangle::GetNormal() const
 
 // @f4 0x141bfeee0
 namespace ns_NiTrigon_LoadBinary {
-extern "C" void NiPoint3_LoadBinary_NiStream(void* self, void* src);
+extern "C" void NiPoint3_LoadBinary(void* self, void* src);
 
 extern "C" void NiTrigon_LoadBinary(void* self, void* src)
 {
     uint8_t* p = static_cast<uint8_t*>(self);
-    NiPoint3_LoadBinary_NiStream(p, src);
-    NiPoint3_LoadBinary_NiStream(p + 0xC, src);
-    NiPoint3_LoadBinary_NiStream(p + 0x18, src);
+    NiPoint3_LoadBinary(p, src);
+    NiPoint3_LoadBinary(p + 0xC, src);
+    NiPoint3_LoadBinary(p + 0x18, src);
 }
 }   // namespace ns_NiTrigon_LoadBinary
 
 // @f4 0x141bfef20
 namespace ns_NiTrigon_SaveBinary {
-extern "C" void NiPoint3_SaveBinary_NiStream(void* self, void* src);
+extern "C" void NiPoint3_SaveBinary(void* self, void* src);
 
 extern "C" void NiTrigon_SaveBinary(void* self, void* src)
 {
     uint8_t* p = static_cast<uint8_t*>(self);
-    NiPoint3_SaveBinary_NiStream(p, src);
-    NiPoint3_SaveBinary_NiStream(p + 0xC, src);
-    NiPoint3_SaveBinary_NiStream(p + 0x18, src);
+    NiPoint3_SaveBinary(p, src);
+    NiPoint3_SaveBinary(p + 0xC, src);
+    NiPoint3_SaveBinary(p + 0x18, src);
 }
 }   // namespace ns_NiTrigon_SaveBinary

@@ -112,18 +112,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(uint32_t size, uint32_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(uint32_t size, uint32_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -281,7 +281,7 @@ bool TESClimate::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
             file->GetChunkData(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
@@ -345,39 +345,39 @@ bool TESClimate::Load(TESFile* file)
 }   // namespace ns_TESClimate_Load
 
 // @f4 0x140398e70
-namespace ns_lambda_8c668313_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_TESClimate_lambda_8c668313_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_8c668313_operator_call(const uint32_t& key, void* const& item)
+bool TESClimate_lambda_8c668313_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_8c668313_operator_call
+}   // namespace ns_TESClimate_lambda_8c668313_operator_call
 
 // @f4 0x140398ef0
-namespace ns_lambda_a17de265_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESClimate_lambda_a17de265_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_a17de265_operator_call(const uint32_t& key, void* const& item)
+bool TESClimate_lambda_a17de265_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_a17de265_operator_call
+}   // namespace ns_TESClimate_lambda_a17de265_operator_call
 
 // @f4 0x140398f80
-namespace ns_lambda_3509b4ac_operator_call {
+namespace ns_TESClimate_lambda_3509b4ac_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -397,24 +397,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_3509b4ac_operator_call(void* unused, Record** recordSlot) {
+bool TESClimate_lambda_3509b4ac_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_3509b4ac_operator_call
+}   // namespace ns_TESClimate_lambda_3509b4ac_operator_call
 
 // @f4 0x140398fd0
-namespace ns_lambda_3509b4ac_helper_func_cdecl {
+namespace ns_TESClimate_lambda_3509b4ac_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -422,49 +422,49 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_3509b4ac_helper_func_cdecl(ManagedObject* const& object)
+bool TESClimate_lambda_3509b4ac_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_3509b4ac_helper_func_cdecl
+}   // namespace ns_TESClimate_lambda_3509b4ac_helper_func_cdecl
 
 // @f4 0x140399050
-namespace ns_lambda_38672536_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESClimate_lambda_38672536_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_38672536_operator_call(void*, void* entry)
+bool TESClimate_lambda_38672536_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_38672536_operator_call
+}   // namespace ns_TESClimate_lambda_38672536_operator_call
 
 // @f4 0x140399070
-namespace ns_lambda_38672536_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESClimate_lambda_38672536_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_38672536_helper_func_cdecl(void* const& item)
+bool TESClimate_lambda_38672536_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_38672536_helper_func_cdecl
+}   // namespace ns_TESClimate_lambda_38672536_helper_func_cdecl
 
 // @f4 0x1403990c0
 namespace ns_ConcreteFormFactory_TESClimate_58_ctor {
@@ -933,37 +933,37 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESClimate
 
 // @f4 0x1429cb2f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESClimate {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESClimate();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESClimate {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESClimate();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_TESClimate()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESClimate()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_TESClimate);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESClimate);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESClimate
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESClimate
 
 // @f4 0x1429cb300
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESClimate_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESClimate_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESClimate {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESClimate();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_TESClimate_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESClimate()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_TESClimate_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESClimate);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESClimate_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESClimate
 
 // @f4 0x1429cb310
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESClimate {
 extern unsigned char EmptyIdentifierSC_TESClimate[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_TESClimate()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TESClimate, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESClimate, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESClimate
 
@@ -1019,19 +1019,19 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESClimate
 
 // @f4 0x142b68820
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESClimate {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESClimate {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESClimate()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESClimate()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESClimate
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESClimate
 
 // @f4 0x142b68830
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESClimate_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESClimate {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESClimate_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESClimate()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESClimate_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESClimate

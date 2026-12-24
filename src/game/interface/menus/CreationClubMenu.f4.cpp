@@ -1,17 +1,326 @@
 // Functions of game/interface/menus/CreationClubMenu in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "Setting.h"
 #include "MemoryManager.h"
+#include <string.h>
 #include <new>
 #include <stdlib.h>
-#include <string.h>
 #include <memory>
 #include <functional>
 #include "BSSpinLock.h"
-#include "BSTArray.h"
-#include "Setting.h"
+#include "BSTArray_inst.h"
+#include "BSFixedString.h"
 #include "BSSimpleList.h"
+#include <windows.h>
 #include <intrin.h>
+
+// @f4 0x140b46840
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_CreationClubMenu_Call {
+// src: PC_PDB_2019 0x140b46840
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+class DynamicMemoryManagementPol;
+
+template <class T, int N, class P>
+class BSStringT {
+public:
+  BSStringT(const T* apString) : pString(0), sLen(0), sSize(0) { Set(apString, 0); }
+  ~BSStringT() {}
+  BSStringT& operator=(BSStringT&& aOther) {
+    T* pOld = pString;
+    pString = aOther.pString;
+    sLen = aOther.sLen;
+    sSize = aOther.sSize;
+    if (pOld)
+      MemoryManager::Instance().Deallocate(pOld, false);
+    return *this;
+  }
+  bool Set(const T* apString, uint64_t aLength);
+  __forceinline void Assign(const T* apString) { *this = BSStringT(apString); }
+  T* QBuffer() const { return pString; }
+  const T* QString() const { const T* p = QBuffer(); return p ? p : ""; }
+  bool operator==(const T* apRight) const {
+    const T* apLeft = pString ? pString : "";
+    if (apRight) {
+      if (_stricmp(apLeft, apRight) != 0)
+        return false;
+    } else if (pString) {
+      return false;
+    }
+    return true;
+  }
+
+  T* pString;
+  uint16_t sLen;
+  uint16_t sSize;
+};
+
+typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+  ~BSTArray();
+};
+
+namespace Scaleform {
+namespace GFx {
+
+class Movie;
+
+class Value {
+public:
+  enum ValueType {
+    VT_Undefined = 0,
+    VT_Boolean = 2,
+    VT_String = 6,
+    VT_DisplayObject = 10,
+    VTC_ManagedBit = 0x40,
+    VTC_TypeMask = 0x8F
+  };
+
+  class ObjectInterface {
+  public:
+    bool GetMember(void* apData, const char* apName, Value* apValue, bool abIsDisplayObject) const;
+    void ObjectRelease(Value* apValue, void* apData);
+  };
+
+  union ValueUnion {
+    int IValue;
+    double NValue;
+    bool BValue;
+    const char* pString;
+    const char** pStringManaged;
+    void* pData;
+  };
+
+  Value() : pObjectInterface(0), Type(VT_Undefined) {}
+  ~Value() {
+    if (IsManagedValue())
+      ReleaseManagedValue();
+  }
+
+  bool IsManagedValue() const { return (Type & VTC_ManagedBit) != 0; }
+  void ReleaseManagedValue() {
+    pObjectInterface->ObjectRelease(this, mValue.pData);
+    pObjectInterface = 0;
+  }
+  ValueType GetType() const { return static_cast<ValueType>(Type & VTC_TypeMask); }
+  bool IsBool() const { return GetType() == VT_Boolean; }
+  bool IsString() const { return GetType() == VT_String; }
+  bool IsDisplayObject() const { return GetType() == VT_DisplayObject; }
+  bool GetBool() const { return mValue.BValue; }
+  int GetInt() const { return mValue.IValue; }
+  double GetNumber() const { return mValue.NValue; }
+  const char* GetString() const { return IsManagedValue() ? *mValue.pStringManaged : mValue.pString; }
+  __forceinline void SetBoolean(bool abValue) {
+    if (IsManagedValue())
+      ReleaseManagedValue();
+    mValue.BValue = abValue;
+    Type = VT_Boolean;
+  }
+  bool GetMember(const char* apName, Value* apValue) const {
+    return pObjectInterface->GetMember(mValue.pData, apName, apValue, IsDisplayObject());
+  }
+
+  ObjectInterface* pObjectInterface;  // 0x00
+  uint32_t Type;                      // 0x08
+  ValueUnion mValue;                  // 0x10
+  uint64_t DataAux;                   // 0x18
+};
+
+namespace FunctionHandler {
+struct Params {
+  Value* pRetVal;
+  Movie* pMovie;
+  Value* pThis;
+  Value* pArgsWithThisRef;
+  Value* pArgs;
+  unsigned int ArgCount;
+  void* pUserData;
+};
+}
+}
+}
+
+struct VirtualKeyboardInfo {
+  VirtualKeyboardInfo()
+      : pStartingText(0), pDoneCallback(0), pCancelCallback(0), pUserParam(0), uiMaxChars(0x40), uiUnk24(0),
+        bUnk28(false), bUnk29(false) {}
+
+  const char* pStartingText;               // 0x00
+  void (*pDoneCallback)(void*, const char*);  // 0x08
+  void* pCancelCallback;                   // 0x10
+  void* pUserParam;                        // 0x18
+  uint32_t uiMaxChars;                     // 0x20
+  uint32_t uiUnk24;                        // 0x24
+  bool bUnk28;                             // 0x28
+  bool bUnk29;                             // 0x29
+};
+
+class BSVirtualKeyboardDevice {
+public:
+  virtual void v0();
+  virtual void v1();
+  virtual void v2();
+  virtual void v3();
+  virtual void v4();
+  virtual void v5();
+  virtual void Start(const VirtualKeyboardInfo* apInfo);
+};
+
+class BSInputDeviceManager {
+public:
+  BSVirtualKeyboardDevice* QVkeyboard();
+};
+
+class ControlMap {
+public:
+  void SetTextEntryMode(bool abEnable);
+};
+
+extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
+extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
+extern BSString CreationClub_CurrentCreation_at_98;
+extern BSString CreationClub_strCurrentCreationId;
+
+extern SettingT<INISettingCollection> sCClubOKSoundFile;
+extern SettingT<INISettingCollection> sCClubCancelSoundFile;
+extern SettingT<INISettingCollection> sCClubFocusSoundFile;
+extern SettingT<INISettingCollection> sCClubTabLeftSoundFile;
+extern SettingT<INISettingCollection> sCClubTabRightSoundFile;
+extern SettingT<INISettingCollection> sCClubPopupSoundFile;
+
+namespace UIUtils {
+void PlayMenuSound(const char* apName);
+}
+
+namespace CreationClub {
+void InitCreationClubMenu(Scaleform::GFx::Value& a, Scaleform::GFx::Value& b, Scaleform::GFx::Value& c);
+void ConfirmCloseCC();
+bool AttemptToCloseCreationClub();
+bool AttemptLogin(const char* apName, const char* apPassword, bool abSave);
+void PopulateEULA(bool abShow);
+void AcceptLegalDocument(int aiDocument);
+void CreateQuickAccount(Scaleform::GFx::Value& arValue, bool abA, bool abB);
+void GetCreationDetails(const BSString& arId);
+void OpenStoreDialog();
+void PurchaseMod(BSString& arId);
+void LoadThumbnail(Scaleform::GFx::Value& arValue);
+void OnDisplayImage(Scaleform::GFx::Value& arValue);
+void UnregisterImage(Scaleform::GFx::Value& arValue);
+void QueueBundleDownload(Scaleform::GFx::Value& arValue);
+void QueueCreationDownload(Scaleform::GFx::Value& arValue);
+void VirtualKeyboardDone(void* apUser, const char* apText);
+}
+
+class CreationClubMenu {
+public:
+  virtual void Call(const Scaleform::GFx::FunctionHandler::Params& params);
+};
+
+void CreationClubMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params) {
+  switch (static_cast<int>(reinterpret_cast<uint64_t>(params.pUserData))) {
+    case 0:
+      CreationClub::InitCreationClubMenu(params.pArgs[0], params.pArgs[1], params.pArgs[2]);
+      break;
+    case 1:
+      CreationClub::ConfirmCloseCC();
+      break;
+    case 2:
+      params.pRetVal->SetBoolean(CreationClub::AttemptToCloseCreationClub());
+      break;
+    case 3: {
+      BSTSingletonSDMBase_pinstanceS_ControlMap->SetTextEntryMode(true);
+      uint32_t uiArgCount = params.ArgCount;
+      VirtualKeyboardInfo info;
+      if (uiArgCount >= 1 && params.pArgs[0].IsString())
+        info.pStartingText = params.pArgs[0].GetString();
+      if (uiArgCount >= 2 && params.pArgs[1].IsBool())
+        info.bUnk29 = params.pArgs[1].GetBool();
+      info.uiMaxChars = 0x40;
+      info.pDoneCallback = &CreationClub::VirtualKeyboardDone;
+      info.uiUnk24 = 0x15e;
+      BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->QVkeyboard()->Start(&info);
+      break;
+    }
+    case 4:
+      BSTSingletonSDMBase_pinstanceS_ControlMap->SetTextEntryMode(false);
+      break;
+    case 7:
+      CreationClub::AttemptLogin(params.pArgs[0].GetString(), params.pArgs[1].GetString(), false);
+      break;
+    case 8:
+      CreationClub::PopulateEULA(false);
+      break;
+    case 9:
+      CreationClub::AcceptLegalDocument(params.pArgs[0].GetInt());
+      break;
+    case 10:
+      CreationClub::CreateQuickAccount(params.pArgs[0], params.pArgs[1].GetBool(), params.pArgs[2].GetBool());
+      break;
+    case 11:
+      CreationClub_strCurrentCreationId.Assign(params.pArgs[0].GetString());
+      CreationClub::GetCreationDetails(CreationClub_strCurrentCreationId);
+      break;
+    case 12:
+      CreationClub::OpenStoreDialog();
+      break;
+    case 13:
+      if (CreationClub_strCurrentCreationId == CreationClub_CurrentCreation_at_98.QString()) {
+        BSTArray<BSString, BSScrapArrayAllocator> kButtonText;
+        if (static_cast<int>(params.pArgs[0].GetNumber()) >= 0)
+          CreationClub::PurchaseMod(CreationClub_strCurrentCreationId);
+      }
+      break;
+    case 14:
+      UIUtils::PlayMenuSound(sCClubCancelSoundFile.uValue.str);
+      break;
+    case 15:
+      UIUtils::PlayMenuSound(sCClubOKSoundFile.uValue.str);
+      break;
+    case 16:
+      UIUtils::PlayMenuSound(sCClubFocusSoundFile.uValue.str);
+      break;
+    case 17:
+      UIUtils::PlayMenuSound(sCClubTabLeftSoundFile.uValue.str);
+      break;
+    case 18:
+      UIUtils::PlayMenuSound(sCClubTabRightSoundFile.uValue.str);
+      break;
+    case 19:
+      UIUtils::PlayMenuSound(sCClubPopupSoundFile.uValue.str);
+      break;
+    case 20:
+      CreationClub::LoadThumbnail(*params.pArgs);
+      break;
+    case 22:
+      CreationClub::OnDisplayImage(*params.pArgs);
+      break;
+    case 21:
+      CreationClub::UnregisterImage(*params.pArgs);
+      break;
+    case 23: {
+      Scaleform::GFx::Value isBundle;
+      params.pArgs[0].GetMember("IsBundle", &isBundle);
+      if (isBundle.GetBool())
+        CreationClub::QueueBundleDownload(*params.pArgs);
+      else
+        CreationClub::QueueCreationDownload(*params.pArgs);
+      break;
+    }
+  }
+}
+}   // namespace ns_CreationClubMenu_Call
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140b46e20
 namespace ns_CreationClubMenu_OnRightStickInput {
@@ -19,7 +328,7 @@ namespace ns_CreationClubMenu_OnRightStickInput {
 
 // The engine's per-thread allocation tag, at offset 0x9c0 of the thread-local block.
 // src: reasoned name
-extern "C" __declspec(thread) int etMemContextS_2;
+extern "C" __declspec(thread) int etMemContextS;
 
 namespace Scaleform
 {
@@ -95,8 +404,8 @@ public:
 class AllocTagScope
 {
 public:
-	explicit AllocTagScope(int aTag) : m_oldTag(etMemContextS_2) { etMemContextS_2 = aTag; }
-	~AllocTagScope() { etMemContextS_2 = m_oldTag; }
+	explicit AllocTagScope(int aTag) : m_oldTag(etMemContextS) { etMemContextS = aTag; }
+	~AllocTagScope() { etMemContextS = m_oldTag; }
 
 private:
 	int m_oldTag;
@@ -172,9 +481,9 @@ template<class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 extern BSFixedStringCS BSFixedStringCS_QEmptyString_empty;
 extern unsigned BSFixedStringCS_QEmptyString_local_static_guard;
 extern void atexit_BSFixedStringCS_QEmptyString_empty();
-extern const char string_2[];
+extern const char str_empty[];
 
-extern const char string_683[];  // Master file extension in the shared suffix pool.
+extern const char str_esm_2[];  // Master file extension in the shared suffix pool.
 template<class T>
 inline int ReadValue(const BSSystemFileStorage& manifest, T& result)
 {
@@ -210,7 +519,7 @@ void GetPluginFilesFromManifest(const BSSystemFileStorage& manifest, BSScrapArra
                 } else {
                     if (!(BSFixedStringCS_QEmptyString_local_static_guard & 1)) {
                         BSFixedStringCS_QEmptyString_local_static_guard |= 1;
-                        new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS(string_2);
+                        new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS(str_empty);
                         atexit(atexit_BSFixedStringCS_QEmptyString_empty);
                     }
                     record = BSFixedStringCS_QEmptyString_empty;
@@ -225,7 +534,7 @@ void GetPluginFilesFromManifest(const BSSystemFileStorage& manifest, BSScrapArra
         if (!slash)
             slash = strrchr(path.QString(), '\\');
         if (extension && *extension && slash && *slash &&
-            (!_stricmp(extension, string_683) ||
+            (!_stricmp(extension, str_esm_2) ||
              !_stricmp(extension, ".esp") || !_stricmp(extension, ".esl")))
             plugins.Add(BSFixedString(slash + 1));
     }
@@ -414,7 +723,7 @@ public:
     FILE_LOCATION Exist(const char* apPath, char* apFullPath, unsigned int auiFlags, unsigned int auiLocations);
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;   // TESDataHandler pinstanceS
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // TESDataHandler pinstanceS
 extern FileFinder* FileFinder_pFinder;       // FileFinder instance (real name unknown)
 
 namespace ModManagerPluginUtility {
@@ -444,14 +753,14 @@ void DeleteFilesUsingManifest(const char* strManifestFilename)
 
             if (pExtension && *pExtension && pSlash && *pSlash) {
                 if (!_stricmp(pExtension, ".esm") || !_stricmp(pExtension, ".esp") || !_stricmp(pExtension, ".esl")) {
-                    TESFile* pFile = BSTSingletonSDMBase_pinstanceS_17->GetListFile(pSlash + 1);
+                    TESFile* pFile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pSlash + 1);
                     if (pFile) {
                         pFile->SetChecked(false);
                         pFile->CloseTES(true);
-                        BSTSingletonSDMBase_pinstanceS_17->RemoveListFile(pFile);
+                        BSTSingletonSDMBase_pinstanceS_TESDataHandler->RemoveListFile(pFile);
                     }
                 } else if (!_stricmp(pExtension, ".ba2")) {
-                    BSTSingletonSDMBase_pinstanceS_17->CloseRegisteredArchive(pSlash + 1);
+                    BSTSingletonSDMBase_pinstanceS_TESDataHandler->CloseRegisteredArchive(pSlash + 1);
                 }
             }
 
@@ -653,7 +962,7 @@ namespace BSPlatform {
 }
 
 // The platform singleton.  src: reasoned
-extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;
+extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 
 // The mod manager menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace CreationClub {
@@ -693,7 +1002,7 @@ void CreationClub::SteamAuthLoginCallback(int result)
     uint64_t ticketSize;
     BSSystemUtility::QInstance().GetEncryptedAppTicket(ticket, ticketSize);
     if (ticket && *ticket) {
-        uint64_t handle = BSTSingletonSDMBase_pinstanceS_256->LoginSteamAsync(ticket, ticketSize, StandardBnetCallbackFn);
+        uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->LoginSteamAsync(ticket, ticketSize, StandardBnetCallbackFn);
         if (handle != (uint64_t)-1) {
             AsyncModRequest* request = new AsyncModRequest(kLoginSteam, handle);
             AddAsyncRequest_NoCreate(request);
@@ -895,7 +1204,7 @@ namespace BSPlatform {
 }
 
 // The platform singleton.  src: reasoned
-extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;
+extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 
 // The mod manager menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace CreationClub {
@@ -937,7 +1246,7 @@ void CreationClub::SteamAuthLinkCallback(int result)
     uint64_t ticketSize;
     BSSystemUtility::QInstance().GetEncryptedAppTicket(ticket, ticketSize);
     if (ticket && *ticket) {
-        uint64_t handle = BSTSingletonSDMBase_pinstanceS_256->LinkSteamAsync(ticket, ticketSize, StandardBnetCallbackFn);
+        uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->LinkSteamAsync(ticket, ticketSize, StandardBnetCallbackFn);
         if (handle != (uint64_t)-1) {
             AddAsyncRequest_NoCreate(new AsyncModRequest(kLinkSteam, handle));
         }
@@ -1079,7 +1388,7 @@ namespace BSPlatform {
 }
 
 // The platform singleton.  src: reasoned
-extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;
+extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 
 // The Creation Club menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace CreationClub {
@@ -1129,14 +1438,14 @@ void CreationClub::FinishInitCreationClubMenu()
     uint64_t ticketSize;
     BSSystemUtility::QInstance().GetEncryptedAppTicket(ticket, ticketSize);
     if (ticket && *ticket) {
-        BSTSingletonSDMBase_pinstanceS_256->Logout();
+        BSTSingletonSDMBase_pinstanceS_BSPlatform->Logout();
         ShowSpinnerText("$Logging you in...");
         BSSystemUtility::QInstance().authenticateCallback = SteamAuthLoginCallback;
         BSSystemUtility::QInstance().AuthenticateUser();
-        if (BSTSingletonSDMBase_pinstanceS_256->IsLoggedIn(true)) {
+        if (BSTSingletonSDMBase_pinstanceS_BSPlatform->IsLoggedIn(true)) {
             ShowSpinnerText("$Verifying Connection");
         }
-    } else if (BSTSingletonSDMBase_pinstanceS_256->IsLoggedIn(true)) {
+    } else if (BSTSingletonSDMBase_pinstanceS_BSPlatform->IsLoggedIn(true)) {
         onLoginSuccess();
     } else {
         CreationClub_bLoginNeedsLink = false;
@@ -1219,7 +1528,7 @@ inline Value::~Value()
 extern BSStringT CreationClub_strDefaultEmail;
 extern Scaleform::GFx::Value CreationClub_LoginObj;
 void CreationClub_PopulateEULA(void* a_arg);
-extern char string_2[];
+extern char str_empty[];
 
 void CreationClub_PopulateEmail(const char* a_email)
 {
@@ -1241,7 +1550,7 @@ void CreationClub_PopulateEmail(const char* a_email)
     }
 
     Scaleform::GFx::Value value;
-    UIUtils_CreateManagedString(CreationClub_LoginObj.objectInterface->movieRoot, &value, CreationClub_strDefaultEmail.data ? CreationClub_strDefaultEmail.data : string_2);
+    UIUtils_CreateManagedString(CreationClub_LoginObj.objectInterface->movieRoot, &value, CreationClub_strDefaultEmail.data ? CreationClub_strDefaultEmail.data : str_empty);
     CreationClub_LoginObj.objectInterface->SetMember(CreationClub_LoginObj.value.data, "DefaultEmail", value, CreationClub_LoginObj.IsDisplayObject());
     CreationClub_PopulateEULA(0);
 }
@@ -1443,7 +1752,7 @@ namespace BSPlatform {
 }
 
 // The platform singleton.  src: PC_PDB_2019 (BSPlatform::BSBethesdaPlatform* pinstanceS)
-extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;
+extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 
 // The Creation Club menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace CreationClub {
@@ -1612,8 +1921,8 @@ void CreationClub::onLoginSuccess()
 {
     ShowSpinnerText("$Waiting for data...");
     CreationClub_ManagerObj.Invoke("OnLoginSuccess", 0, 0, 0);
-    AddAsyncRequest(kRequest7, BSTSingletonSDMBase_pinstanceS_256->GetCreationClubCategoriesListAsync(BnetStringListCallbackFn), 0);
-    AddAsyncRequest(kRequest8, BSTSingletonSDMBase_pinstanceS_256->GetWalletBalanceAsync(BnetInt32CallbackFn), 0);
+    AddAsyncRequest(kRequest7, BSTSingletonSDMBase_pinstanceS_BSPlatform->GetCreationClubCategoriesListAsync(BnetStringListCallbackFn), 0);
+    AddAsyncRequest(kRequest8, BSTSingletonSDMBase_pinstanceS_BSPlatform->GetWalletBalanceAsync(BnetInt32CallbackFn), 0);
 }
 }   // namespace ns_CreationClub_onLoginSuccess
 #pragma pop_macro("SF_INLINE")
@@ -1787,7 +2096,7 @@ namespace BSPlatform {
 }
 
 // The platform singleton.  src: reasoned
-extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;
+extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 // An empty message.  src: reasoned (points at an empty string)
 extern const char* sBNetDeveloperUsername_uValue_str;
 
@@ -1804,7 +2113,7 @@ namespace CreationClub {
 // src: PC_PDB_2019 0x140b4c570
 void CreationClub::DoStandardLogin(bool gotoQuickAccount)
 {
-    CreationClub_LoginObj.SetMember("GetNewsByDefault", Scaleform::GFx::Value(BSTSingletonSDMBase_pinstanceS_256->GetDefaultNewsOptIn()));
+    CreationClub_LoginObj.SetMember("GetNewsByDefault", Scaleform::GFx::Value(BSTSingletonSDMBase_pinstanceS_BSPlatform->GetDefaultNewsOptIn()));
     if (gotoQuickAccount) {
         CreationClub_LoginObj.Invoke("ShowNewAccountPage", 0, 0, 0);
     } else {
@@ -1879,7 +2188,7 @@ public:
 };
 }
 
-extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256; // src: PC_PDB_2019, platform singleton
+extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform; // src: PC_PDB_2019, platform singleton
 extern BSStringT<char, -1, DynamicMemoryManagementPol> CreationClub_strLastUsername; // src: reasoned name, stored username
 extern BSStringT<char, -1, DynamicMemoryManagementPol> CreationClub_strLastPassword; // src: reasoned name, stored password
 extern int CreationClub_AuthResult; // src: reasoned name, pending authentication result
@@ -1901,8 +2210,8 @@ bool AttemptLogin(const char* astrUsername, const char* astrPassword, bool aIsDe
 {
     bool loggedIn = false;
     if (astrUsername && *astrUsername && astrPassword && *astrPassword) {
-        BSTSingletonSDMBase_pinstanceS_256->Logout();
-        BSPlatform::BSBethesdaPlatform* platform = BSTSingletonSDMBase_pinstanceS_256;
+        BSTSingletonSDMBase_pinstanceS_BSPlatform->Logout();
+        BSPlatform::BSBethesdaPlatform* platform = BSTSingletonSDMBase_pinstanceS_BSPlatform;
         const unsigned __int64 requestID = platform->LoginAsync(
             astrUsername, astrPassword, std::function<void(BSPlatform::BNetResult, unsigned __int64)>(StandardBnetCallbackFn));
 
@@ -2064,6 +2373,249 @@ bool ProcessAuthResult()
 }
 }
 }   // namespace ns_CreationClub_ProcessAuthResult
+
+// @f4 0x140b4df00
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_CreationClub_AddCreationInfoToMap {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+// The kit's BSFixedString is data only, so its constructor, destructor and QString are called by address.
+extern BSFixedString* BSFixedString_ctor(BSFixedString* self);
+extern void BSFixedString_dtor(BSFixedString* self);
+extern const char* BSFixedString_QString(const BSFixedString* self);
+// A BSFixedString that runs the game's constructor and destructor (the kit class declares neither).
+class BSFixedStringObject : public BSFixedString {
+public:
+  BSFixedStringObject() { BSFixedString_ctor(this); }
+  ~BSFixedStringObject() { BSFixedString_dtor(this); }
+  const char* QString() const { return BSFixedString_QString(this); }
+};
+
+// bscore/bstarray.h: the kit's BSTArray template is an empty shell and BSScrapArray is only forward-declared there,
+// so the members this function inlines are written here.
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
+public:
+  BSScrapArray() {}
+  ~BSScrapArray() {
+    if (QBuffer()) {
+      DestructItems(0, size);
+      Deallocate();
+      size = 0;
+    }
+  }
+  void DestructItems(unsigned auiStartIndex, unsigned auiCount) {
+    T* pItem = static_cast<T*>(QBuffer()) + auiStartIndex;
+    for (unsigned i = 0; i < auiCount; ++i, ++pItem)
+      pItem->~T();
+  }
+  T* begin() { return size == 0 ? 0 : static_cast<T*>(QBuffer()); }
+  T* end() { return size == 0 ? 0 : static_cast<T*>(QBuffer()) + size; }
+};
+
+// A heap string with a 16-bit length and capacity (bscore/bsstring.h); only c_str is used here.
+template <class T>
+class BSStringT {
+public:
+  const T* c_str() const { return pString ? pString : ""; }
+  T* pString;
+  unsigned short sLen;
+  unsigned short sMaxLen;
+};
+
+namespace Scaleform {
+namespace GFx {
+class Movie;
+class Value {
+public:
+  enum ValueType {
+    VT_Undefined = 0,
+    VT_Boolean = 2,
+    VT_Int = 3,
+    VT_UInt = 4,
+    VT_Number = 5,
+    VT_String = 6,
+    VT_DisplayObject = 10,
+    VTC_ManagedBit = 0x40,
+    VTC_ConvertBit = 0x80,
+    VTC_TypeMask = VTC_ConvertBit | 0x0f
+  };
+  class ObjectInterface {
+  public:
+    virtual ~ObjectInterface();
+    void ObjectRelease(Value* val, void* pobj);
+    bool GetMember(void* pdata, const char* name, Value* pval, bool isdobj) const;
+    bool SetMember(void* pdata, const char* name, const Value& value, bool isdobj);
+    Movie* pMovieRoot;
+  };
+  union ValueUnion {
+    int IValue;
+    unsigned UIValue;
+    double NValue;
+    bool BValue;
+    const char* pString;
+    void* pData;
+  };
+  Value() : pObjectInterface(0), Type(VT_Undefined) {}
+  Value(int v) : pObjectInterface(0), Type(VT_Int) { mValue.IValue = v; }
+  Value(unsigned v) : pObjectInterface(0), Type(VT_UInt) { mValue.UIValue = v; }
+  Value(double v) : pObjectInterface(0), Type(VT_Number) { mValue.NValue = v; }
+  Value(bool v) : pObjectInterface(0), Type(VT_Boolean) { mValue.BValue = v; }
+  Value(const char* v) : pObjectInterface(0), Type(VT_String) { mValue.pString = v; }
+  ~Value() {
+    if (IsManagedValue())
+      ReleaseManagedValue();
+    Type = VT_Undefined;
+  }
+  bool IsManagedValue() const { return ((Type >> 6) & 1) != 0; }
+  void ReleaseManagedValue() {
+    pObjectInterface->ObjectRelease(this, mValue.pData);
+    pObjectInterface = 0;
+  }
+  bool IsDisplayObject() const { return (Type & VTC_TypeMask) == VT_DisplayObject; }
+  Movie* GetMovie() const { return pObjectInterface->pMovieRoot; }
+  bool GetMember(const char* name, Value* pval) const {
+    return pObjectInterface->GetMember(mValue.pData, name, pval, IsDisplayObject());
+  }
+  bool SetMember(const char* name, const Value& val) {
+    return pObjectInterface->SetMember(mValue.pData, name, val, IsDisplayObject());
+  }
+  ObjectInterface* pObjectInterface;
+  unsigned Type;
+  ValueUnion mValue;
+  unsigned __int64 DataAux;
+};
+}  // namespace GFx
+}  // namespace Scaleform
+// Scaleform::GFx::Movie::CreateObject as the call site passes it (the map has no proven name for it).
+extern void Scaleform_GFx_Movie_CreateObject(Scaleform::GFx::Movie* self, Scaleform::GFx::Value* pvalue, const char* className,
+                          const Scaleform::GFx::Value* pargs, unsigned nargs);
+
+namespace UIUtils {
+void CreateManagedString(Scaleform::GFx::Movie& arMovie, Scaleform::GFx::Value* apDestVal, const char* apInputString);
+}
+
+class BSSystemFileStorage {
+public:
+  BSSystemFileStorage(const char* apFileName, unsigned auiMode, unsigned auiBufferSize);
+  virtual ~BSSystemFileStorage();
+  bool IsGood() const;
+  char storage[0x38];
+};
+
+class TESFile {
+public:
+  bool GetChecked() const;
+};
+class TESDataHandler {
+public:
+  TESFile* GetListFile(const char* pname);
+};
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+
+extern char* BSstristr(char* apString1, const char* apString2);
+
+// CreationClubPluginUtility::GetManifestFilepath and GetPluginFilesFromManifest, by address because their string
+// arguments are declared with the constructing stand-in above.
+extern void CreationClubPluginUtility_GetManifestFilepath(Scaleform::GFx::Value& arModDataObj, BSFixedStringObject& arManifestFile);
+extern void CreationClubPluginUtility_GetPluginFilesFromManifest(const BSSystemFileStorage& arManifestFile, BSScrapArray<BSFixedStringObject>& aPluginFiles);
+
+namespace BSPlatform {
+// One Creation Club entry as this function reads it; offsets from the listing, names from the keys they feed.
+class BSCreation {
+public:
+  bool bUnknown00;
+  bool bOwned;
+  bool bIsBundle;
+  BSStringT<char> strTitle;
+  char pad18[0x10];
+  BSStringT<char> strAuthor;
+  char pad38[0x10];
+  BSStringT<char> strThumbnailURL;
+  unsigned __int64 uiThumbnailSize;
+  char pad60[0x38];
+  BSStringT<char> strContentId;
+  char padA8[0x30];
+  int iProjectId;
+  int iBranchId;
+  int iVersion;
+  unsigned __int64 uiFileSize;
+  bool bOnSale;
+  unsigned __int64 uiNormalPrice;
+  unsigned __int64 uiPrice;
+};
+}  // namespace BSPlatform
+
+// The Creation Club menu's root object and its map of mod entries by content id.
+extern Scaleform::GFx::Value CreationClub_ManagerObj;
+extern Scaleform::GFx::Value CreationClub_CreationDataMap;
+
+namespace CreationClub {
+void AddCreationInfoToMap(const BSPlatform::BSCreation& arModInfo);
+}
+
+// src: PC_PDB_2019 0x140b4df00
+void CreationClub::AddCreationInfoToMap(const BSPlatform::BSCreation& arModInfo) {
+  using Scaleform::GFx::Value;
+  Value newObject;
+  Value newValue;
+  if (!CreationClub_CreationDataMap.GetMember(arModInfo.strContentId.c_str(), &newObject)) {
+    Scaleform_GFx_Movie_CreateObject(CreationClub_ManagerObj.GetMovie(), &newObject, 0, 0, 0);
+    CreationClub_CreationDataMap.SetMember(arModInfo.strContentId.c_str(), newObject);
+  }
+  char strTitle[260];
+  memset(strTitle, 0, sizeof(strTitle));
+  strcpy_s(strTitle, sizeof(strTitle), arModInfo.strTitle.c_str());
+  char* pPlatformTag = BSstristr(strTitle, " [PS4]");
+  if (!pPlatformTag)
+    pPlatformTag = BSstristr(strTitle, " [XB1]");
+  if (pPlatformTag)
+    *pPlatformTag = 0;
+  newObject.SetMember("IsBundle", Value(arModInfo.bIsBundle));
+  UIUtils::CreateManagedString(*CreationClub_ManagerObj.GetMovie(), &newValue, strTitle);
+  newObject.SetMember("text", newValue);
+  UIUtils::CreateManagedString(*CreationClub_ManagerObj.GetMovie(), &newValue, arModInfo.strAuthor.c_str());
+  newObject.SetMember("author", newValue);
+  UIUtils::CreateManagedString(*CreationClub_ManagerObj.GetMovie(), &newValue, arModInfo.strContentId.c_str());
+  newObject.SetMember("contentId", newValue);
+  newObject.SetMember("imageTextureName", newValue);
+  newObject.SetMember("projectId", Value(arModInfo.iProjectId));
+  newObject.SetMember("branchId", Value(arModInfo.iBranchId));
+  newObject.SetMember("version", Value(arModInfo.iVersion));
+  newObject.SetMember("fileSizeDisplay", Value(static_cast<double>(arModInfo.uiFileSize)));
+  newObject.SetMember("fileSizeUpper", Value(static_cast<unsigned>(arModInfo.uiFileSize >> 32)));
+  newObject.SetMember("fileSizeLower", Value(static_cast<unsigned>(arModInfo.uiFileSize)));
+  if (!newObject.GetMember("imageLoadState", &newValue)) {
+    newObject.SetMember("imageLoadState", Value(0.0));
+    newObject.SetMember("thumbnailURL", Value(arModInfo.strThumbnailURL.c_str()));
+    newObject.SetMember("thumbnailSize", Value(static_cast<double>(arModInfo.uiThumbnailSize)));
+  }
+  newObject.SetMember("owned", Value(arModInfo.bOwned));
+  newObject.SetMember("onSale", Value(arModInfo.bOnSale));
+  newObject.SetMember("price", Value(static_cast<double>(arModInfo.uiPrice)));
+  newObject.SetMember("normalPrice", Value(static_cast<double>(arModInfo.uiNormalPrice)));
+  BSFixedStringObject strmanifestName;
+  CreationClubPluginUtility_GetManifestFilepath(newObject, strmanifestName);
+  BSSystemFileStorage manifestFile(strmanifestName.QString(), 0, 0);
+  if (manifestFile.IsGood()) {
+    newObject.SetMember("downloaded", Value(true));
+    BSScrapArray<BSFixedStringObject> pluginFiles;
+    CreationClubPluginUtility_GetPluginFilesFromManifest(manifestFile, pluginFiles);
+    for (BSFixedStringObject* pFile = pluginFiles.begin(), *pEnd = pluginFiles.end(); pFile != pEnd; ++pFile) {
+      TESFile* pListFile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pFile->QString());
+      if (pListFile && pListFile->GetChecked())
+        newObject.SetMember("installed", Value(true));
+    }
+  } else {
+    newObject.SetMember("downloaded", Value(false));
+    newObject.SetMember("installed", Value(false));
+  }
+}
+}   // namespace ns_CreationClub_AddCreationInfoToMap
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140b4ea40
 #pragma push_macro("SF_INLINE")
@@ -2279,7 +2831,7 @@ namespace BSPlatform {
 }
 
 // The platform singleton.  src: reasoned
-extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;
+extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 
 // The Creation Club menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace CreationClub {
@@ -2323,7 +2875,7 @@ namespace CreationClub {
 // Asks Bethesda.net for the details of a creation, keeping its id for the answer.  src: PC_PDB_2019 0x140b4ea40
 void CreationClub::GetCreationDetails(const BSString& contentId)
 {
-    uint64_t handle = BSTSingletonSDMBase_pinstanceS_256->GetCreationAsync(contentId.c_str(), BnetCreationCallbackFn);
+    uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->GetCreationAsync(contentId.c_str(), BnetCreationCallbackFn);
     if (handle != (uint64_t)-1) {
         GetCreationRequest* request = new GetCreationRequest(kGetCreation, handle);
         AddAsyncRequest_NoCreate(request);
@@ -2879,7 +3431,7 @@ namespace BSPlatform {
     };
 }
 // The platform singleton.  src: PC_PDB_2019 (BSPlatform::BSBethesdaPlatform* pinstanceS)
-extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;
+extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 
 // The Creation Club menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace CreationClub {
@@ -2926,7 +3478,7 @@ void CreationClub::PopulateEULA(bool ignoreSizeZero)
 {
     if (!CreationClub_LegalDocsA.size && !ignoreSizeZero) {
         ShowSpinnerText("$Loading EULA...");
-        uint64_t handle = BSTSingletonSDMBase_pinstanceS_256->GetLegalDocumentsListAsync(true, GetLegalDocsCallbackFn);
+        uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->GetLegalDocumentsListAsync(true, GetLegalDocsCallbackFn);
         if (handle != (uint64_t)-1) {
             AddAsyncRequest_NoCreate(new AsyncModRequest(kGetLegalDocuments, handle));
         }
@@ -3009,7 +3561,7 @@ namespace BSPlatform {
 }
 
 // The platform singleton.  src: reasoned
-extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;
+extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 
 // The mod manager menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace CreationClub {
@@ -3050,7 +3602,7 @@ namespace CreationClub {
 // src: PC_PDB_2019 0x140b4f120
 void CreationClub::AcceptLegalDocument(int aiLegalDocIndex)
 {
-    uint64_t handle = BSTSingletonSDMBase_pinstanceS_256->AcceptLegalDocumentAsync(aiLegalDocIndex, StandardBnetCallbackFn);
+    uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->AcceptLegalDocumentAsync(aiLegalDocIndex, StandardBnetCallbackFn);
     GetIntRequest* request;
     if (handle == (uint64_t)-1) {
         request = 0;
@@ -3061,320 +3613,6 @@ void CreationClub::AcceptLegalDocument(int aiLegalDocIndex)
     request->value = aiLegalDocIndex;
 }
 }   // namespace ns_CreationClub_AcceptLegalDocument
-#pragma pop_macro("SF_INLINE")
-
-// @f4 0x140b4f1e0
-#pragma push_macro("SF_INLINE")
-namespace ns_CreationClub_CreateQuickAccount {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
-// Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
-#define SF_INLINE __forceinline
-
-namespace Scaleform {
-namespace GFx {
-
-// A value passed between the game and its Scaleform movies (0x20 bytes).  src: PC_PDB_2019 (layout)
-class Value {
-public:
-    enum ValueType {
-        VT_Undefined = 0,
-        VT_Boolean = 2,
-        VT_UInt = 4,
-        VT_String = 6,
-        VT_DisplayObject = 10,
-        VTC_ManagedBit = 0x40,
-        VTC_ConvertBit = 0x80,
-        VTC_TypeMask = VTC_ConvertBit | 0x0F,
-    };
-
-    union ValueUnion {
-        double NValue;
-        bool BValue;
-        unsigned int UIValue;
-        const char* pString;
-        const char** pStringManaged;
-        void* pData;
-    };
-
-    // The movie side of a managed value.  src: PC_PDB_2019 (class name)
-    class ObjectInterface {
-    public:
-        // src: PC_PDB_2019 (bound names)
-        bool GetMember(void* data, const char* name, Value* value, bool isDisplayObject) const;
-        bool SetMember(void* data, const char* name, const Value& value, bool isDisplayObject);
-        bool GetElement(void* data, unsigned int index, Value* value) const;
-        unsigned int GetArraySize(void* data) const;
-        bool RemoveElements(void* data, unsigned int index, int count);
-        bool Invoke(void* data, Value* result, const char* name, const Value* args, uint64_t argCount, bool isDisplayObject);
-        // src: PC_PDB_2019 (bound name)
-        void ObjectAddRef(Value* value, void* data);
-        // Scaleform::GFx::Value::ObjectInterface::ObjectRelease  // src: PC_PDB_2019 0x1420b9c80
-        void ObjectRelease(Value* value, void* data);
-    };
-
-    Value() : pObjectInterface(0), Type(VT_Undefined) {}
-    Value(bool v) : pObjectInterface(0), Type(VT_Boolean) { mValue.BValue = v; }
-    Value(unsigned int v) : pObjectInterface(0), Type(VT_UInt) { mValue.UIValue = v; }
-    Value(const char* v) : pObjectInterface(0), Type(VT_String) { mValue.pString = v; }
-    Value(const Value& src) : pObjectInterface(0), Type(src.Type), mValue(src.mValue), DataAux(src.DataAux)
-    {
-        if (src.IsManagedValue()) {
-            AcquireManagedValue(src);
-        }
-    }
-    Value& operator=(const Value& src)
-    {
-        if (this != &src) {
-            if (IsManagedValue()) {
-                ReleaseManagedValue();
-            }
-            Type = src.Type;
-            mValue = src.mValue;
-            DataAux = src.DataAux;
-            if (src.IsManagedValue()) {
-                AcquireManagedValue(src);
-            }
-        }
-        return *this;
-    }
-    void AcquireManagedValue(const Value& src)
-    {
-        pObjectInterface = src.pObjectInterface;
-        pObjectInterface->ObjectAddRef(this, mValue.pData);
-    }
-    ~Value()
-    {
-        if (IsManagedValue()) {
-            ReleaseManagedValue();
-        }
-        Type = VT_Undefined;
-    }
-
-    ValueType GetType() const { return ValueType(Type & VTC_TypeMask); }
-    bool IsBool() const { return GetType() == VT_Boolean; }
-    bool IsString() const { return GetType() == VT_String; }
-    bool IsDisplayObject() const { return GetType() == VT_DisplayObject; }
-    bool IsManagedValue() const { return (Type & VTC_ManagedBit) != 0; }
-
-    bool GetBool() const { return mValue.BValue; }
-    SF_INLINE const char* GetString() const { return IsManagedValue() ? *mValue.pStringManaged : mValue.pString; }
-
-    bool GetMember(const char* name, Value* value) const
-    {
-        return pObjectInterface->GetMember(mValue.pData, name, value, IsDisplayObject());
-    }
-    bool SetMember(const char* name, const Value& value)
-    {
-        return pObjectInterface->SetMember(mValue.pData, name, value, IsDisplayObject());
-    }
-
-    bool GetElement(unsigned int index, Value* value) const
-    {
-        return pObjectInterface->GetElement(mValue.pData, index, value);
-    }
-    unsigned int GetArraySize() const { return pObjectInterface->GetArraySize(mValue.pData); }
-    bool RemoveElements(unsigned int index, int count = -1)
-    {
-        return pObjectInterface->RemoveElements(mValue.pData, index, count);
-    }
-    bool RemoveElement(unsigned int index) { return RemoveElements(index, 1); }
-    bool Invoke(const char* name, Value* result, const Value* args, uint64_t argCount)
-    {
-        return pObjectInterface->Invoke(mValue.pData, result, name, args, argCount, IsDisplayObject());
-    }
-
-    void ReleaseManagedValue()
-    {
-        pObjectInterface->ObjectRelease(this, mValue.pData);
-        pObjectInterface = 0;
-    }
-
-    ObjectInterface* pObjectInterface;
-    ValueType Type;
-    ValueUnion mValue;
-    uint64_t DataAux;
-};
-
-}  // namespace GFx
-}  // namespace Scaleform
-
-
-// BSTArrayBase::~BSTArrayBase and BSTArrayHeapAllocator::~BSTArrayHeapAllocator  src: PC_PDB_2019 (bound names; not
-// declared by BSTArray.h yet)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// The engine's dynamic array.  src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    ~BSTArray()
-    {
-        if (data) {
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-        BSTArrayHeapAllocator_dtor(this);
-    }
-
-    T& operator[](uint32_t index) { return static_cast<T*>(data)[index]; }
-};
-
-class DynamicMemoryManagementPol;
-
-// The engine's string.  src: PC_PDB_2019 (class name)
-template <class C, int N, class Policy>
-class BSStringT {
-public:
-    ~BSStringT()
-    {
-        C* string = data;
-        if (string) {
-            MemoryManager::GetSingleton().Deallocate(string, false);
-            data = 0;
-        }
-    }
-
-    // src: PC_PDB_2019 (bound name)
-    bool Set(const C* string, size_t length);
-
-    C* data;
-    uint16_t size;
-    uint16_t capacity;
-};
-
-namespace BSPlatform {
-    // The result of a Bethesda.net request.  src: PC_PDB_2019 (enum name)
-    enum BNetResult {};
-
-    // What a new Bethesda.net account is made with.  src: PC_PDB_2019 (class name); layout src: reasoned (the
-    // constructor and the inlined destructor)
-    class BSBNetAccountInfo {
-    public:
-        // src: PC_PDB_2019 (bound names)
-        BSBNetAccountInfo();
-        void AcceptLegalDocument(int document);
-
-        BSStringT<char, -1, DynamicMemoryManagementPol> email;      // +00
-        BSStringT<char, -1, DynamicMemoryManagementPol> password;   // +10
-        bool newsChecked;                                            // +20
-        bool coppaChecked;                                           // +21
-        BSTArray<int> acceptedDocuments;                             // +28
-    };
-
-    // The Bethesda.net platform.  src: PC_PDB_2019 (class name)
-    class BSBethesdaPlatform {
-    public:
-        typedef std::function<void (BNetResult, uint64_t)> Callback;
-
-        // src: PC_PDB_2019 (bound names)
-        BNetResult Logout();
-        uint64_t CreateQuickAccountAsync(const BSBNetAccountInfo& info, Callback callback);
-    };
-}
-
-// The platform singleton.  src: reasoned
-extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;
-
-// The Creation Club menu's functions.  src: PC_PDB_2019 (namespace name)
-namespace CreationClub {
-    // What a pending request was for.  src: PC_PDB_2019 (enum name)
-    enum ASYNC_REQUEST_TYPE {
-        kCreateQuickAccount = 6,
-    };
-
-    // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name and layout)
-    struct AsyncModRequest {
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
-        virtual ~AsyncModRequest();
-
-        uint64_t _ID;
-        ASYNC_REQUEST_TYPE _Type;
-        BSPlatform::BNetResult _Result;
-        const char* _AffectedContentID;
-    };
-
-    // A request that keeps a movie value for its answer.  src: PC_PDB_2019 (class name); layout src: reasoned (the
-    // value at +0x20)
-    struct SavedGFxValueRequest : AsyncModRequest {
-        // src: PC_PDB_2019 (bound name)
-        SavedGFxValueRequest(ASYNC_REQUEST_TYPE type, uint64_t handle, Scaleform::GFx::Value value, const char* contentId);
-
-        Scaleform::GFx::Value _Value;   // +20
-    };
-
-    // A legal document the user must accept.  src: reasoned (0x40 bytes, its id first)
-    struct LegalDocument {
-        int id;
-        uint8_t pad04[0x3c];
-    };
-    // The legal documents shown on the EULA screen.  src: reasoned
-    extern BSTArray<LegalDocument> CreationClub_LegalDocsA;
-
-    // src: PC_PDB_2019 (bound names)
-    void ShowSpinnerText(const char* text);
-    void StandardBnetCallbackFn(BSPlatform::BNetResult result, uint64_t handle);
-    void AddAsyncRequest_NoCreate(AsyncModRequest* request);
-    void ReturnToLoginAfterFailure(BSPlatform::BNetResult result, ASYNC_REQUEST_TYPE type);
-
-    void CreateQuickAccount(Scaleform::GFx::Value& astrEmailAddress, bool aCoppaChecked, bool aNewsChecked);
-}
-
-// Logs out, then asks Bethesda.net for a quick account with the given email and the accepted legal documents; the
-// email value is kept for the answer.  src: PC_PDB_2019 0x140b4f1e0
-void CreationClub::CreateQuickAccount(Scaleform::GFx::Value& astrEmailAddress, bool aCoppaChecked, bool aNewsChecked)
-{
-    BSTSingletonSDMBase_pinstanceS_256->Logout();
-    ShowSpinnerText("$Creating quick account...");
-    BSPlatform::BSBNetAccountInfo info;
-    info.email.Set(astrEmailAddress.GetString(), 0);
-    info.coppaChecked = aCoppaChecked;
-    info.newsChecked = aNewsChecked;
-    for (uint32_t i = 0; i < CreationClub_LegalDocsA.size; ++i) {
-        info.AcceptLegalDocument(CreationClub_LegalDocsA[i].id);
-    }
-    uint64_t handle;
-    SavedGFxValueRequest* request =
-        (handle = BSTSingletonSDMBase_pinstanceS_256->CreateQuickAccountAsync(info, BSPlatform::BSBethesdaPlatform::Callback(StandardBnetCallbackFn)))
-            != (uint64_t)-1
-        ? new SavedGFxValueRequest(kCreateQuickAccount, handle, Scaleform::GFx::Value(static_cast<const char*>(0)), 0)
-        : 0;
-    if (handle != (uint64_t)-1) {
-        AddAsyncRequest_NoCreate(request);
-    }
-    if (request) {
-        request->_Value = astrEmailAddress;
-    } else {
-        ReturnToLoginAfterFailure(static_cast<BSPlatform::BNetResult>(0x142), kCreateQuickAccount);
-    }
-}
-}   // namespace ns_CreationClub_CreateQuickAccount
 #pragma pop_macro("SF_INLINE")
 
 // @f4 0x140b4f7d0
@@ -3572,7 +3810,7 @@ namespace BSPlatform {
 }
 
 // The platform singleton.  src: reasoned
-extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;
+extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 
 // The Creation Club menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace CreationClub {
@@ -3650,7 +3888,7 @@ void CreationClub::LoadThumbnail(Scaleform::GFx::Value& arDataObj)
             request->textureName.Set(imageTextureName.GetString(), 0);
             request->size = (unsigned int)thumbnailSize.GetNumber();
             request->buffer = new unsigned char[(size_t)thumbnailSize.GetNumber()];
-            request->_ID = BSTSingletonSDMBase_pinstanceS_256->DownloadImageAsync(thumbnailURL.GetString(), request->buffer,
+            request->_ID = BSTSingletonSDMBase_pinstanceS_BSPlatform->DownloadImageAsync(thumbnailURL.GetString(), request->buffer,
                 (unsigned int)thumbnailSize.GetNumber(), StandardBnetCallbackFn);
             AddAsyncRequest_NoCreate(request);
             arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(1.0));
@@ -3855,7 +4093,7 @@ namespace BSPlatform {
 }
 
 // The platform singleton.  src: reasoned
-extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;
+extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 
 // The Creation Club menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace CreationClub {
@@ -3932,7 +4170,7 @@ void CreationClub::LoadGalleryImage(Scaleform::GFx::Value& arDataObj, const char
             request->textureName.Set(imageTextureName.GetString(), 0);
             request->size = (unsigned int)imageSize.GetNumber();
             request->buffer = new unsigned char[request->size];
-            request->_ID = BSTSingletonSDMBase_pinstanceS_256->DownloadImageAsync(imageURL.GetString(), request->buffer, request->size,
+            request->_ID = BSTSingletonSDMBase_pinstanceS_BSPlatform->DownloadImageAsync(imageURL.GetString(), request->buffer, request->size,
                 StandardBnetCallbackFn);
             AddAsyncRequest_NoCreate(request);
             arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(1.0));
@@ -4138,7 +4376,7 @@ public:
 };
 } }
 
-extern const char string_697[]; // "OnExitCreditScreen"
+extern const char str_OnExitCreditScreen[]; // "OnExitCreditScreen"
 extern int CreationClub_Credits;                    // credits balance
 extern Scaleform::GFx::Value CreationClub_ManagerObj;  // credit screen movie object
 
@@ -4153,7 +4391,7 @@ void OpenStoreDialog()
     else
     {
         Scaleform::GFx::Value credits(CreationClub_Credits);
-        CreationClub_ManagerObj.Invoke(string_697, &credits, 1);
+        CreationClub_ManagerObj.Invoke(str_OnExitCreditScreen, &credits, 1);
     }
 }
 
@@ -4356,7 +4594,7 @@ namespace BSPlatform {
 }
 
 // The platform singleton.  src: PC_PDB_2019 (BSPlatform::BSBethesdaPlatform* pinstanceS)
-extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;
+extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 
 // The Creation Club menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace CreationClub {
@@ -4532,7 +4770,7 @@ void CreationClub::PollStoreDialog()
         if (CreationClub_fSteamPollIntervalTimer >= fSteamPollInterval_uValue_str) {
             CreationClub_fSteamPollDurationTimer += CreationClub_fSteamPollIntervalTimer;
             CreationClub_fSteamPollIntervalTimer = 0.0f;
-            AddAsyncRequest(kRequest8, BSTSingletonSDMBase_pinstanceS_256->GetWalletBalanceAsync(BnetInt32CallbackFn), 0);
+            AddAsyncRequest(kRequest8, BSTSingletonSDMBase_pinstanceS_BSPlatform->GetWalletBalanceAsync(BnetInt32CallbackFn), 0);
         }
     }
 }
@@ -4821,12 +5059,12 @@ namespace BSPlatform { enum BNetResult : int; }
 typedef std::function<void(BSPlatform::BNetResult, uint64_t, const char*)> DownloadCallback;
 void CreationClub_DownloadCallbackFn(BSPlatform::BNetResult, uint64_t, const char*);
 struct ModService;
-extern ModService* BSTSingletonSDMBase_pinstanceS_256;
+extern ModService* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern const char* CreationClub_strCKMDownloadFolder;
 uint64_t BSPlatform_BSBethesdaPlatform_DownloadBinaryDataAsync(ModService*, const char*, int32_t, int32_t, const char*, uint64_t, DownloadCallback);
 
 struct FixedString { const char* text; };
-void BSFixedString_ctor_void(FixedString*);
+void BSFixedString_ctor(FixedString*);
 void BSFixedString_dtor(FixedString*);
 const char* BSFixedString_QString(FixedString*);
 void CreationClubPluginUtility_GetManifestFilepath(MovieValue*, FixedString*);
@@ -4868,7 +5106,7 @@ void CreationClub_DownloadCreation(MovieValue* mod) {
             project.Type() == MovieValue::Int && project.data.signedInteger > -1 &&
             branch.Type() == MovieValue::Int && branch.data.signedInteger > -1 && size) {
             FixedString path;
-            BSFixedString_ctor_void(&path);
+            BSFixedString_ctor(&path);
             MovieValue localVersion;
             if (mod->Get("localVersion", localVersion)) {
                 MovieValue clearedVersion;
@@ -4881,7 +5119,7 @@ void CreationClub_DownloadCreation(MovieValue* mod) {
             FixedStringBuffer260 filename;
             FormatFixedString260(&filename, "%s%s-%d.ckm", CreationClub_strCKMDownloadFolder ? CreationClub_strCKMDownloadFolder : "", content.String(), branch.data.signedInteger);
             const char* contentID = content.String();
-            uint64_t id = BSPlatform_BSBethesdaPlatform_DownloadBinaryDataAsync(BSTSingletonSDMBase_pinstanceS_256, content.String(), project.data.signedInteger,
+            uint64_t id = BSPlatform_BSBethesdaPlatform_DownloadBinaryDataAsync(BSTSingletonSDMBase_pinstanceS_BSPlatform, content.String(), project.data.signedInteger,
                 branch.data.signedInteger, filename.Get(), size, CreationClub_DownloadCallbackFn);
             if (id != ~uint64_t(0)) {
                 void* storage = AllocateDefaultAlignedBytes(sizeof(CreationClub::DownloadCreationRequest));
@@ -5102,7 +5340,7 @@ public:
     bool SortAndLoadPluginsFromPluginsFile(bool load);
 };
 // The data handler.  src: PC_PDB_2019 (TESDataHandler* pinstanceS)
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // The Creation Club's plugin helpers.  src: PC_PDB_2019 (namespace name)
 namespace CreationClubPluginUtility {
@@ -5136,7 +5374,7 @@ void CreationClub::DoDeleteCreation(Scaleform::GFx::Value& arModEntry)
     CreationClubPluginUtility::GetManifestFilepath(arModEntry, manifestPath);
     CreationClubPluginUtility::DeleteFilesUsingManifest(manifestPath.QString());
     PopulateLibraryPluginList();
-    BSTSingletonSDMBase_pinstanceS_17->SortAndLoadPluginsFromPluginsFile(true);
+    BSTSingletonSDMBase_pinstanceS_TESDataHandler->SortAndLoadPluginsFromPluginsFile(true);
     CreationClub_bChangedPluginOrder = true;
     BSSystemFile::DeleteFileA(manifestPath.QString());
     Scaleform::GFx::Value localVersion;
@@ -5150,382 +5388,6 @@ void CreationClub::DoDeleteCreation(Scaleform::GFx::Value& arModEntry)
     CreationClub_ManagerObj.Invoke("onDataObjectChange", 0, &arModEntry, 1);
 }
 }   // namespace ns_CreationClub_DoDeleteCreation
-#pragma pop_macro("SF_INLINE")
-
-// @f4 0x140b510f0
-#pragma push_macro("SF_INLINE")
-namespace ns_CreationClub_InstallCreation_NoUpdate {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
-// Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
-#define SF_INLINE __forceinline
-
-namespace Scaleform {
-namespace GFx {
-
-// A value passed between the game and its Scaleform movies (0x20 bytes).  src: PC_PDB_2019 (layout)
-class Value {
-public:
-    enum ValueType {
-        VT_Undefined = 0,
-        VT_Boolean = 2,
-        VT_UInt = 4,
-        VT_String = 6,
-        VT_Object = 8,
-        VT_Array = 9,
-        VT_DisplayObject = 10,
-        VT_Closure = 11,
-        VTC_ManagedBit = 0x40,
-        VTC_ConvertBit = 0x80,
-        VTC_TypeMask = VTC_ConvertBit | 0x0F,
-    };
-
-    union ValueUnion {
-        double NValue;
-        bool BValue;
-        unsigned int UIValue;
-        const char* pString;
-        const char** pStringManaged;
-        void* pData;
-    };
-
-    // The movie side of a managed value.  src: PC_PDB_2019 (class name)
-    class ObjectInterface {
-    public:
-        // src: PC_PDB_2019 (bound names)
-        bool GetMember(void* data, const char* name, Value* value, bool isDisplayObject) const;
-        bool SetMember(void* data, const char* name, const Value& value, bool isDisplayObject);
-        bool GetElement(void* data, unsigned int index, Value* value) const;
-        unsigned int GetArraySize(void* data) const;
-        bool RemoveElements(void* data, unsigned int index, int count);
-        bool Invoke(void* data, Value* result, const char* name, const Value* args, uint64_t argCount, bool isDisplayObject);
-        // src: PC_PDB_2019 (bound name)
-        void ObjectAddRef(Value* value, void* data);
-        // Scaleform::GFx::Value::ObjectInterface::ObjectRelease  // src: PC_PDB_2019 0x1420b9c80
-        void ObjectRelease(Value* value, void* data);
-    };
-
-    Value() : pObjectInterface(0), Type(VT_Undefined) {}
-    Value(bool v) : pObjectInterface(0), Type(VT_Boolean) { mValue.BValue = v; }
-    Value(unsigned int v) : pObjectInterface(0), Type(VT_UInt) { mValue.UIValue = v; }
-    Value(const char* v) : pObjectInterface(0), Type(VT_String) { mValue.pString = v; }
-    Value(const Value& src) : pObjectInterface(0), Type(src.Type), mValue(src.mValue), DataAux(src.DataAux)
-    {
-        if (src.IsManagedValue()) {
-            AcquireManagedValue(src);
-        }
-    }
-    Value& operator=(const Value& src)
-    {
-        if (this != &src) {
-            if (IsManagedValue()) {
-                ReleaseManagedValue();
-            }
-            Type = src.Type;
-            mValue = src.mValue;
-            DataAux = src.DataAux;
-            if (src.IsManagedValue()) {
-                AcquireManagedValue(src);
-            }
-        }
-        return *this;
-    }
-    void AcquireManagedValue(const Value& src)
-    {
-        pObjectInterface = src.pObjectInterface;
-        pObjectInterface->ObjectAddRef(this, mValue.pData);
-    }
-    ~Value()
-    {
-        if (IsManagedValue()) {
-            ReleaseManagedValue();
-        }
-        Type = VT_Undefined;
-    }
-
-    ValueType GetType() const { return ValueType(Type & VTC_TypeMask); }
-    bool IsBool() const { return GetType() == VT_Boolean; }
-    bool IsString() const { return GetType() == VT_String; }
-    bool IsArray() const { return GetType() == VT_Array; }
-    bool IsDisplayObject() const { return GetType() == VT_DisplayObject; }
-    bool IsObject() const
-    {
-        return GetType() == VT_Object || GetType() == VT_Array || GetType() == VT_DisplayObject ||
-               GetType() == VT_Closure;
-    }
-    bool IsManagedValue() const { return (Type & VTC_ManagedBit) != 0; }
-
-    bool GetBool() const { return mValue.BValue; }
-    SF_INLINE const char* GetString() const { return IsManagedValue() ? *mValue.pStringManaged : mValue.pString; }
-
-    bool GetMember(const char* name, Value* value) const
-    {
-        return pObjectInterface->GetMember(mValue.pData, name, value, IsDisplayObject());
-    }
-    bool SetMember(const char* name, const Value& value)
-    {
-        return pObjectInterface->SetMember(mValue.pData, name, value, IsDisplayObject());
-    }
-
-    bool GetElement(unsigned int index, Value* value) const
-    {
-        return pObjectInterface->GetElement(mValue.pData, index, value);
-    }
-    unsigned int GetArraySize() const { return pObjectInterface->GetArraySize(mValue.pData); }
-    bool RemoveElements(unsigned int index, int count = -1)
-    {
-        return pObjectInterface->RemoveElements(mValue.pData, index, count);
-    }
-    bool RemoveElement(unsigned int index) { return RemoveElements(index, 1); }
-    bool Invoke(const char* name, Value* result, const Value* args, uint64_t argCount)
-    {
-        return pObjectInterface->Invoke(mValue.pData, result, name, args, argCount, IsDisplayObject());
-    }
-
-    void ReleaseManagedValue()
-    {
-        pObjectInterface->ObjectRelease(this, mValue.pData);
-        pObjectInterface = 0;
-    }
-
-    ObjectInterface* pObjectInterface;
-    ValueType Type;
-    ValueUnion mValue;
-    uint64_t DataAux;
-};
-
-}  // namespace GFx
-}  // namespace Scaleform
-
-// The engine's ref-counted string handle.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    // BSFixedString::operator const char*, inline in the game.  src: modding community (Buffout 4 PDB)
-    operator const char*() const { return QString(); }
-    void* data;
-};
-
-// A file opened from the system.  src: PC_PDB_2019 (class name); layout src: reasoned (the size of the local, which
-// ends at the saved registers)
-class BSSystemFileStorage {
-public:
-    // src: PC_PDB_2019 (bound names)
-    BSSystemFileStorage(const char* path, unsigned int accessMode, unsigned int openMode);
-    virtual ~BSSystemFileStorage();
-    bool IsGood() const;
-    uint8_t pad08[0x38];
-};
-
-class ScrapHeap;
-// A BSTArray block taken from a scrap heap.  src: PC_PDB_2019 (class name and layout)
-class BSScrapArrayAllocator {
-public:
-    BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}
-    // BSScrapArrayAllocator::Deallocate  // src: modding community (Buffout 4 PDB)
-    void Deallocate();
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
-
-// BSTArrayBase::BSTArrayBase and BSTArrayBase::~BSTArrayBase, called by placeholder as BSTArray.h says.
-// src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase& array);
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-template <class T>
-class BSTArrayIterator {
-public:
-    BSTArrayIterator(T* item) : current(item) {}
-    BSTArrayIterator(const BSTArrayIterator& other) : current(other.current) {}
-    ~BSTArrayIterator() {}
-    T& operator*() const { return *current; }
-    T* operator->() const { return current; }
-    BSTArrayIterator& operator++()
-    {
-        ++current;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return current != other.current; }
-    T* current;
-};
-
-// A BSTArray on a scrap heap.  src: PC_PDB_2019 (class name)
-template <class T>
-class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    typedef BSTArrayIterator<T> iterator;
-    BSScrapArray() { BSTArrayBase_ctor(*this); }
-    ~BSScrapArray()
-    {
-        if (data) {
-            T* item = static_cast<T*>(data);
-            uint32_t count = size;
-            for (uint32_t i = 0; i < count; ++i) {
-                item[i].~T();
-            }
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-    }
-    iterator begin()
-    {
-        T* item = static_cast<T*>(data);
-        if (!size) {
-            item = 0;
-        }
-        return iterator(item);
-    }
-    iterator end()
-    {
-        T* item;
-        if (!size) {
-            item = 0;
-        } else {
-            item = static_cast<T*>(data) + size;
-        }
-        return iterator(item);
-    }
-};
-
-// A string kept in a fixed buffer of 260 characters: BSStringT<char,260,FixedLengthMemoryManagementPol> in the
-// game's source (src: PC_PDB_2019), named here as the shared symbol map binds it.  src: modding community (Buffout 4
-// PDB); layout src: reasoned (the string pointer and its lengths after the buffer)
-class FixedStringBuffer260 {
-public:
-    FixedStringBuffer260() : pString(0), sLen(0), sMaxLen(0) {}
-    const char* GetString() const { return pString ? pString : ""; }
-    char buffer[260];
-    char* pString;
-    uint16_t sLen;
-    uint16_t sMaxLen;
-};
-// BSStringT<char,260,FixedLengthMemoryManagementPol>::SPrintF (src: PC_PDB_2019 0x140046b70), under the name the shared
-// symbol map binds.  src: modding community (Buffout 4 PDB)
-int FormatFixedString260(FixedStringBuffer260* buffer, const char* format, ...);
-
-// The game's data folders.  src: PC_PDB_2019 (class name); layout src: reasoned (the root folder's text)
-class BSGameDataSystemUtility {
-public:
-    // src: PC_PDB_2019 (bound name)
-    static BSGameDataSystemUtility& QInstance();
-    uint8_t pad000[0x44c];
-    char rootPath[260];   // +44C
-};
-
-// How a file is opened.  src: PC_PDB_2019 (class and enum names)
-class NiFile {
-public:
-    enum OpenMode {
-        READ_ONLY = 0,
-    };
-};
-
-// A plugin file.  src: PC_PDB_2019 (class name); layout src: reasoned (the allocation size and the test before
-// AddToDataHandler)
-class TESFile {
-public:
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
-    // src: PC_PDB_2019 (bound names)
-    TESFile(const char* path, const char* name, unsigned int flags, NiFile::OpenMode mode, TESFile* parent);
-    void SetChecked(bool checked);
-    void AddToDataHandler();
-
-    uint8_t pad000[0x50];
-    void* file;   // +50
-    uint8_t pad058[0x368];
-};
-// The game's loaded data.  src: PC_PDB_2019 (class name)
-class TESDataHandler {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESFile* GetListFile(const char* name);
-};
-// The data handler.  src: PC_PDB_2019 (TESDataHandler* pinstanceS)
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
-
-// The Creation Club's plugin helpers.  src: PC_PDB_2019 (namespace name)
-namespace CreationClubPluginUtility {
-    // src: PC_PDB_2019 (bound names)
-    void GetManifestFilepath(Scaleform::GFx::Value& entry, BSFixedString& path);
-    void GetPluginFilesFromManifest(const BSSystemFileStorage& manifest, BSScrapArray<BSFixedString>& plugins);
-}
-
-// The Creation Club menu's functions.  src: PC_PDB_2019 (namespace name)
-namespace CreationClub {
-    bool InstallCreation_NoUpdate(Scaleform::GFx::Value& arModEntry);
-}
-
-// Loads each plugin the creation's manifest lists (adding the ones the game does not know yet), then checks them and
-// marks the entry as installed, unless the entry says an update disabled it.
-// src: PC_PDB_2019 0x140b510f0
-bool CreationClub::InstallCreation_NoUpdate(Scaleform::GFx::Value& arModEntry)
-{
-    bool result = true;
-    BSFixedString manifestPath;
-    CreationClubPluginUtility::GetManifestFilepath(arModEntry, manifestPath);
-    BSSystemFileStorage manifest(manifestPath.QString(), 0, 0);
-    if (manifest.IsGood()) {
-        BSScrapArray<BSFixedString> plugins;
-        CreationClubPluginUtility::GetPluginFilesFromManifest(manifest, plugins);
-        for (BSScrapArray<BSFixedString>::iterator it = plugins.begin(); result && it != plugins.end(); ++it) {
-            if (!BSTSingletonSDMBase_pinstanceS_17->GetListFile(it->QString())) {
-                FixedStringBuffer260 dataPath;
-                FormatFixedString260(&dataPath, "%sdata/", BSGameDataSystemUtility::QInstance().rootPath);
-                TESFile* file = new TESFile(dataPath.GetString(), *it, 0x4000, NiFile::READ_ONLY, 0);
-                if (file->file) {
-                    file->AddToDataHandler();
-                }
-            }
-        }
-        Scaleform::GFx::Value wasDisabled;
-        if (arModEntry.GetMember("update_wasDisabled", &wasDisabled) && wasDisabled.IsBool() && wasDisabled.GetBool()) {
-            result = false;
-        }
-        for (BSScrapArray<BSFixedString>::iterator it = plugins.begin(); result && it != plugins.end(); ++it) {
-            TESFile* file = BSTSingletonSDMBase_pinstanceS_17->GetListFile(it->QString());
-            if (file) {
-                file->SetChecked(true);
-            }
-        }
-        if (result) {
-            Scaleform::GFx::Value notQueued;
-            arModEntry.SetMember("uninstallQueued", notQueued);
-            arModEntry.SetMember("installQueued", Scaleform::GFx::Value(true));
-        }
-    }
-    return result;
-}
-}   // namespace ns_CreationClub_InstallCreation_NoUpdate
 #pragma pop_macro("SF_INLINE")
 
 // @f4 0x140b51830
@@ -5926,15 +5788,15 @@ extern const char* sCreationsDownloadDirectory_uValue_str;
 // calls its out-of-line body.  src: PC_PDB_2019 (class names)
 struct _lambda_4cc1b7ebbb233c6074adad8e271d6326_ {
     bool* captured;
-    VisitResult operator()(const char* path) { return lambda_4cc1b7eb_operator_call(path); }
+    VisitResult operator()(const char* path) { return CreationClubMenu_lambda_4cc1b7eb_operator_call(path); }
     // _lambda_4cc1b7ebbb233c6074adad8e271d6326_::operator()  // src: PC_PDB_2019 0x140b56fc0
-    VisitResult lambda_4cc1b7eb_operator_call(const char* path);
+    VisitResult CreationClubMenu_lambda_4cc1b7eb_operator_call(const char* path);
 };
 struct _lambda_b1f9f1be5bfa667e5816c3fc5490d7a8_ {
     char* captured;
-    VisitResult operator()(const char* path) { return lambda_b1f9f1be_operator_call(path); }
+    VisitResult operator()(const char* path) { return CreationClubMenu_lambda_b1f9f1be_operator_call(path); }
     // _lambda_b1f9f1be5bfa667e5816c3fc5490d7a8_::operator()  // src: PC_PDB_2019 0x140b57310
-    VisitResult lambda_b1f9f1be_operator_call(const char* path);
+    VisitResult CreationClubMenu_lambda_b1f9f1be_operator_call(const char* path);
 };
 
 namespace CreationClub {
@@ -6325,7 +6187,7 @@ CreationClub::AsyncModRequest* CreationClub::AddAsyncRequest(ASYNC_REQUEST_TYPE 
 #pragma pop_macro("SF_INLINE")
 
 // @f4 0x140b54f60
-namespace ns_lambda_102b55c0_operator_call {
+namespace ns_CreationClubMenu_lambda_102b55c0_operator_call {
 void* AllocateDefaultAlignedBytes(size_t size);
 
 namespace Scaleform {
@@ -6381,13 +6243,13 @@ struct CreationCallback {
     CreationCallback* impl;
 };
 
-extern const void* std_Func_impl_vftable_44[];
+extern const void* std_Func_impl_vftable_Callable_fun_BSPlatform_BSCreation[];
 
 struct BNetService {
     uint64_t BSPlatform_BSBethesdaPlatform_GetCreationAsync(const char* name, CreationCallback* callback);
 };
 
-extern BNetService* BSTSingletonSDMBase_pinstanceS_256;
+extern BNetService* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern Scaleform::GFx::Value CreationClub_CreationDataMap;
 
 // Creation record embedded in the request; built by its own constructor.
@@ -6399,7 +6261,7 @@ struct CreationInfo {
 
 extern const void* CreationClub_GetCreationRequest_vftable[];
 // The ".manifest" extension text.
-extern const char string_695[];
+extern const char str_manifest[];
 
 struct RequestState {
     void Clear()
@@ -6441,25 +6303,25 @@ struct ManifestVisitor {
     char* buffer;
     bool* requested;
 
-    int lambda_102b55c0_operator_call(const char* path) const;
+    int CreationClubMenu_lambda_102b55c0_operator_call(const char* path) const;
 };
 
 // For "<name>-<id>.manifest" files without a matching movie member, requests the creation.
-int ManifestVisitor::lambda_102b55c0_operator_call(const char* path) const
+int ManifestVisitor::CreationClubMenu_lambda_102b55c0_operator_call(const char* path) const
 {
     Scaleform::GFx::Value member;
     const char* name = strrchr(path, '/') + 1;
     const char* dash = strchr(name, '-');
     const char* extension = strrchr(path, '.');
     buffer[0] = '\0';
-    if (dash && extension && _stricmp(extension, string_695) == 0) {
+    if (dash && extension && _stricmp(extension, str_manifest) == 0) {
         CopyString(buffer, name, dash - name);
         if (!CreationClub_CreationDataMap.FindMember(buffer, &member)) {
             CreationCallback callback;
-            callback.vtable = std_Func_impl_vftable_44;
+            callback.vtable = std_Func_impl_vftable_Callable_fun_BSPlatform_BSCreation;
             callback.function = CreationClub_BnetCreationCallbackFn;
             callback.impl = &callback;
-            uint64_t handle = BSTSingletonSDMBase_pinstanceS_256->BSPlatform_BSBethesdaPlatform_GetCreationAsync(buffer, &callback);
+            uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->BSPlatform_BSBethesdaPlatform_GetCreationAsync(buffer, &callback);
             if (handle != static_cast<uint64_t>(-1)) {
                 void* memory = AllocateDefaultAlignedBytes(sizeof(CreationClub::GetCreationRequest));
                 CreationClub::GetCreationRequest* request;
@@ -6486,7 +6348,7 @@ int ManifestVisitor::lambda_102b55c0_operator_call(const char* path) const
     }
     return 1;
 }
-}   // namespace ns_lambda_102b55c0_operator_call
+}   // namespace ns_CreationClubMenu_lambda_102b55c0_operator_call
 
 // @f4 0x140b551f0
 #pragma push_macro("SF_INLINE")
@@ -6702,7 +6564,7 @@ namespace BSPlatform {
 }
 
 // The platform singleton and the sound of a purchase.  src: reasoned
-extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;
+extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern const char* sCClubPurchaseSoundFile_uValue_str;
 
 // The Creation Club menu's functions.  src: PC_PDB_2019 (namespace name)
@@ -6753,7 +6615,7 @@ void CreationClub::PurchaseMod(BSString& arPurchaseMod)
 {
     if (!CreationClub_ManagerObj.IsUndefined() && !CreationClub_ManagerObj.IsNull()) {
         UIUtils::PlayMenuSound(sCClubPurchaseSoundFile_uValue_str);
-        uint64_t handle = BSTSingletonSDMBase_pinstanceS_256->PurchaseCreationAsync(CreationClub_CurrentCreation, StandardBnetCallbackFn);
+        uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->PurchaseCreationAsync(CreationClub_CurrentCreation, StandardBnetCallbackFn);
         if (handle != (uint64_t)-1) {
             GetCreationRequest* request = new GetCreationRequest(kPurchaseCreation, handle);
             AddAsyncRequest_NoCreate(request);
@@ -6993,7 +6855,7 @@ namespace BSPlatform {
     };
 }
 // The Bethesda.net service object.  src: reasoned
-extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;
+extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 
 // A movie value kept on the heap.  src: PC_PDB_2019 (class name)
 class GFxValue : public Scaleform::GFx::Value {
@@ -7027,7 +6889,7 @@ void CreationClub::CleanupRequests()
     CreationClub_AsyncLogLock.LockForWrite();
     CreationClub_LoadImageLock.LockForWrite();
     for (BSTArray<AsyncModRequest*>::iterator it = CreationClub_AsyncRequestLog.begin(), end = CreationClub_AsyncRequestLog.end(); it != end; ++it) {
-        BSTSingletonSDMBase_pinstanceS_256->CancelRequest((*it)->_ID);
+        BSTSingletonSDMBase_pinstanceS_BSPlatform->CancelRequest((*it)->_ID);
     }
     for (BSTArray<AsyncModRequest*>::iterator it = CreationClub_AsyncRequestLog.begin(), end = CreationClub_AsyncRequestLog.end(); it != end; ++it) {
         delete *it;
@@ -7487,7 +7349,7 @@ namespace CreationClub {
     extern BSStringT<char, -1, DynamicMemoryManagementPol> CreationClub_strEnteredText;
     extern bool CreationClub_bIsClosing;
     extern bool CreationClub_bDeletingMod;
-    extern void* BSTSingletonSDMBase_pinstanceS_17;
+    extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     extern bool Main_bGameDataLoaded;
 
     // src: PC_PDB_2019 (bound names)
@@ -7501,14 +7363,14 @@ namespace CreationClub {
 // text typed on the virtual keyboard.  src: PC_PDB_2019 0x140b56b80
 void CreationClub::HandleQueuedActions()
 {
-    if ((((CreationClub_QueuedActions >> kFinishInit) & 1) ? true : false) && !(((CreationClub_QueuedActions >> kInitDone) & 1) ? true : false) && BSTSingletonSDMBase_pinstanceS_17 && Main_bGameDataLoaded) {
+    if ((((CreationClub_QueuedActions >> kFinishInit) & 1) ? true : false) && !(((CreationClub_QueuedActions >> kInitDone) & 1) ? true : false) && BSTSingletonSDMBase_pinstanceS_TESDataHandler && Main_bGameDataLoaded) {
         FinishInitCreationClubMenu();
     }
     if ((((CreationClub_QueuedActions >> kClose) & 1) ? true : false) && Main_bGameDataLoaded && !CreationClub_bDeletingMod) {
         CreationClub_bIsClosing = true;
         CloseCreationClub();
     }
-    if ((((CreationClub_QueuedActions >> kPopulateData) & 1) ? true : false) && BSTSingletonSDMBase_pinstanceS_17 && Main_bGameDataLoaded) {
+    if ((((CreationClub_QueuedActions >> kPopulateData) & 1) ? true : false) && BSTSingletonSDMBase_pinstanceS_TESDataHandler && Main_bGameDataLoaded) {
         PopulateCCData();
     }
     if (((CreationClub_QueuedActions >> kTextEntered) & 1) ? true : false) {
@@ -7742,7 +7604,7 @@ namespace BSPlatform {
 }
 
 // The platform singleton.  src: reasoned
-extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;
+extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 
 // The mod manager menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace CreationClub {
@@ -7805,7 +7667,7 @@ void CreationClub::UnregisterImage(Scaleform::GFx::Value& arDataObj)
         for (BSTArray<AsyncModRequest*>::iterator it = CreationClub_AsyncRequestLog.begin(); !found && it != CreationClub_AsyncRequestLog.end(); ++it) {
             if ((*it)->type == kLoadThumbnail || (*it)->type == kLoadImage) {
                 if (!_stricmp((*it)->contentId, textureName.GetString())) {
-                    BSTSingletonSDMBase_pinstanceS_256->CancelRequest((*it)->handle);
+                    BSTSingletonSDMBase_pinstanceS_BSPlatform->CancelRequest((*it)->handle);
                     found = true;
                     static_cast<ImageRequest*>(*it)->state = 4;
                 }
@@ -7818,7 +7680,7 @@ void CreationClub::UnregisterImage(Scaleform::GFx::Value& arDataObj)
 #pragma pop_macro("SF_INLINE")
 
 // @f4 0x140b56fc0
-namespace ns_lambda_4cc1b7eb_operator_call {
+namespace ns_CreationClubMenu_lambda_4cc1b7eb_operator_call {
 namespace Scaleform
 {
 namespace GFx
@@ -7937,7 +7799,7 @@ const char* BSstristr(const char* apString, const char* apSubString);
 void Scaleform_GFx_Movie_CreateObject(Scaleform::GFx::Movie* apMovie, Scaleform::GFx::Value* apValue, const char* apClassName,
                    const Scaleform::GFx::Value* apArgs, unsigned int auiNumArgs);
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern const char* pBaseESMName;
 extern Scaleform::GFx::Value CreationClub_LibraryPluginArray;
 
@@ -7957,16 +7819,16 @@ int CreationClubMenuAddFileFunctor::operator()(const char* apFilePath) const
         && (!_stricmp(extension, ".ESM") || !_stricmp(extension, ".ESP") || !_stricmp(extension, ".ESL"))
         && !BSstristr(fileName, pBaseESMName) && !BSGameDataSystemUtility::IsDLCMasterOrCCFile(fileName))
     {
-        TESFile* file = BSTSingletonSDMBase_pinstanceS_17->GetListFile(fileName);
+        TESFile* file = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(fileName);
         Scaleform_GFx_Movie_CreateObject(CreationClub_LibraryPluginArray.pObjectInterface->pMovieRoot, &newTextObj, 0, 0, 0);
         UIUtils::CreateManagedString(*CreationClub_LibraryPluginArray.pObjectInterface->pMovieRoot, &newTitleObj, fileName);
         newTextObj.SetMember("text", newTitleObj);
         newTextObj.SetMember("filename", newTitleObj);
-        newTextObj.SetMember("fileSizeDisplay", Scaleform::GFx::Value((double)BSTSingletonSDMBase_pinstanceS_17->GetModFileSize(fileName)));
+        newTextObj.SetMember("fileSizeDisplay", Scaleform::GFx::Value((double)BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetModFileSize(fileName)));
         newTextObj.SetMember("checked", Scaleform::GFx::Value(file->GetChecked()));
         unsigned int sortIndex = 0;
         bool found = false;
-        for (BSSimpleList<TESFile*>* entry = (BSSimpleList<TESFile*>*)((char*)BSTSingletonSDMBase_pinstanceS_17 + 0xfb0); !found && entry;
+        for (BSSimpleList<TESFile*>* entry = (BSSimpleList<TESFile*>*)((char*)BSTSingletonSDMBase_pinstanceS_TESDataHandler + 0xfb0); !found && entry;
              entry = entry->m_pkNext)
         {
             if (entry->m_item == file)
@@ -7980,10 +7842,401 @@ int CreationClubMenuAddFileFunctor::operator()(const char* apFilePath) const
     newTitleObj.SetUndefined();
     return 1;
 }
-}   // namespace ns_lambda_4cc1b7eb_operator_call
+}   // namespace ns_CreationClubMenu_lambda_4cc1b7eb_operator_call
+
+// @f4 0x140b57310
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_CreationClubMenu_lambda_b1f9f1be_operator_call {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+namespace BSStringPool
+{
+    class Entry;
+}
+
+// src: PDB 1.10.155 (class BSFixedString, kit flag-only Q5: destructor and QString)
+class BSFixedString
+{
+public:
+    ~BSFixedString();
+    // src: PC_PDB_2019 0x141b41fe0
+    const char* QString() const;
+
+private:
+    BSStringPool::Entry* pData;
+};
+
+// src: PDB 1.10.155 (class template BSTArrayConstIterator)
+template <class TIterElem>
+class BSTArrayConstIterator
+{
+    template <class TArrItem, class TArrAlloc>
+    friend class BSTArray;
+
+public:
+    ~BSTArrayConstIterator() {}
+
+    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
+    const TIterElem& operator*() const { return *pCurrent; }
+    BSTArrayConstIterator& operator++()
+    {
+        ++pCurrent;
+        return *this;
+    }
+
+protected:
+    BSTArrayConstIterator(const TIterElem* apItem) : pCurrent(apItem) {}
+
+    const TIterElem* pCurrent;
+};
+
+// src: PDB 1.10.155 (class template BSTArrayIterator)
+template <class TIterElem>
+class BSTArrayIterator : public BSTArrayConstIterator<TIterElem>
+{
+    template <class TArrItem, class TArrAlloc>
+    friend class BSTArray;
+
+public:
+    ~BSTArrayIterator() {}
+
+    TIterElem& operator*() const { return *const_cast<TIterElem*>(this->pCurrent); }
+    BSTArrayIterator& operator++()
+    {
+        ++this->pCurrent;
+        return *this;
+    }
+
+protected:
+    BSTArrayIterator(TIterElem* apItem) : BSTArrayConstIterator<TIterElem>(apItem) {}
+};
+
+// src: PDB 1.10.155 (class template BSTArray: kit BSTArray_inst.h omits Clear/destructor/iterator bodies)
+template <class TArrElem, class TArrAlloc>
+class BSTArray : protected TArrAlloc, public BSTArrayBase
+{
+public:
+    BSTArray() {}
+    ~BSTArray() { Clear(true); }
+
+    BSTArrayIterator<TArrElem> begin()
+    {
+        return BSTArrayIterator<TArrElem>(size == 0 ? 0 : static_cast<TArrElem*>(this->QBuffer()));
+    }
+    BSTArrayIterator<TArrElem> end()
+    {
+        return BSTArrayIterator<TArrElem>(size == 0 ? 0 : static_cast<TArrElem*>(this->QBuffer()) + size);
+    }
+
+    void Clear(bool abFreeMemory)
+    {
+        TArrElem* pElement = static_cast<TArrElem*>(this->QBuffer());
+        if (pElement)
+        {
+            const unsigned int uiCount = size;
+            for (unsigned int uiElement = 0; uiElement < uiCount; ++uiElement)
+            {
+                pElement->~TArrElem();
+                ++pElement;
+            }
+            if (abFreeMemory)
+                this->Deallocate();
+            size = 0;
+        }
+    }
+};
+
+// src: PDB 1.10.155 (class template BSScrapArray: base BSTArray<T, BSScrapArrayAllocator>)
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+{
+};
+
+namespace Scaleform
+{
+// src: PDB 1.10.155 (class template NewOverrideBase)
+template <int Tag>
+class NewOverrideBase
+{
+};
+
+namespace GFx
+{
+class MovieImpl;
+
+// src: PDB 1.10.155 (class Value: the enumerations, the nested class ObjectInterface, the member union ValueUnion, the
+// members, the constructor, the destructor, GetType, IsDisplayObject, GetMember and ReleaseManagedValue); the library forces
+// GetType, IsDisplayObject, GetMember and IsManagedValue inline
+class Value
+{
+protected:
+    enum ValueTypeControl
+    {
+        VTC_ManagedBit = 0x40,
+        VTC_TypeMask = 0x8f
+    };
+
+    // src: PDB 1.10.155 (class, base, the virtual destructor, ObjectRelease, GetMember and pMovieRoot)
+    class ObjectInterface : public NewOverrideBase<327>
+    {
+    public:
+        virtual ~ObjectInterface() {}
+        // src: PC_PDB_2019 0x1420b9c80
+        void ObjectRelease(Value* apValue, void* apData);
+        // src: PC_PDB_2019 0x1420a8060
+        bool GetMember(void* apData, const char* apName, Value* apMember, bool abDisplayObject) const;
+
+    protected:
+        MovieImpl* pMovieRoot;
+    };
+
+public:
+    enum ValueType
+    {
+        VT_Undefined = 0x00,
+        VT_DisplayObject = 0x0a
+    };
+
+    Value() : pObjectInterface(0), Type(VT_Undefined) {}
+
+    ~Value()
+    {
+        if (IsManagedValue())
+            ReleaseManagedValue();
+        Type = VT_Undefined;
+    }
+
+    __forceinline ValueType GetType() const { return ValueType(Type & VTC_TypeMask); }
+    __forceinline bool IsDisplayObject() const { return GetType() == VT_DisplayObject; }
+
+    __forceinline bool GetMember(const char* apName, Value* apMember) const
+    {
+        return pObjectInterface->GetMember(mValue.pData, apName, apMember, IsDisplayObject());
+    }
+
+protected:
+    // src: PDB 1.10.155 (the member union of the script value)
+    union ValueUnion
+    {
+        long IValue;
+        unsigned long UIValue;
+        double NValue;
+        bool BValue;
+        const char* pString;
+        const char** pStringManaged;
+        const wchar_t* pStringW;
+        void* pData;
+    };
+
+    ObjectInterface* pObjectInterface;
+    ValueType Type;
+    ValueUnion mValue;
+    unsigned __int64 DataAux;
+
+    __forceinline bool IsManagedValue() const { return (Type & VTC_ManagedBit) != 0; }
+    void ReleaseManagedValue()
+    {
+        pObjectInterface->ObjectRelease(this, mValue.pData);
+        pObjectInterface = 0;
+    }
+};
+}
+}
+// src: PDB 1.10.155 (class BSSystemFile: the enumerations AccessMode and OpenMode with the enumerators used)
+class BSSystemFile
+{
+public:
+    enum AccessMode
+    {
+        AM_RDONLY = 0
+    };
+
+    enum OpenMode
+    {
+        OM_NONE = 0
+    };
+};
+
+// src: PDB 1.10.155 (class BSSystemFileStorage: constructor, destructor, IsGood, layout)
+class BSSystemFileStorage
+{
+public:
+    // src: PC_PDB_2019 0x141b62a60
+    BSSystemFileStorage(const char* apPath, BSSystemFile::AccessMode aeAccessMode, BSSystemFile::OpenMode aeOpenMode);
+    // src: PC_PDB_2019 0x141b62ae0
+    virtual ~BSSystemFileStorage();
+
+    // src: PC_PDB_2019 0x141b62b10
+    bool IsGood() const;
+
+private:
+    unsigned char gap0008[0x30];
+};
+
+namespace CreationClubPluginUtility
+{
+    // src: PC_PDB_2019 0x140b4b130
+    void GetPluginFilesFromManifest(const BSSystemFileStorage& arFile, BSScrapArray<BSFixedString>& arFilesOut);
+}
+
+namespace CreationClub
+{
+    // src: PC_PDB_2019 0x140b51d80
+    void AddCreationDataToPluginArray(const char* apPluginName, Scaleform::GFx::Value& arDataObj);
+}
+
+namespace BSContainer
+{
+    // src: PDB 1.10.155 (enumeration ForEachResult)
+    enum ForEachResult
+    {
+        Stop = 0,
+        Continue = 1,
+        SkipChildren = 2
+    };
+}
+
+// Mod library Scaleform::GFx::Value object with no shared-map name (src: PDB 1.10.155)
+extern Scaleform::GFx::Value CreationClub_CreationDataMap;
+
+// The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
+// src: PDB 1.10.155 (the lambda's capture and its call operator)
+class lambda_b1f9f1be5bfa667e5816c3fc5490d7a8
+{
+public:
+    BSContainer::ForEachResult operator()(const char* apFilePath) const;
+
+    char (&strcontentId)[260];
+};
+
+// src: PDB 1.10.155 0x140b57310 (the lambda's call operator)
+BSContainer::ForEachResult lambda_b1f9f1be5bfa667e5816c3fc5490d7a8::operator()(const char* apFilePath) const
+{
+    Scaleform::GFx::Value modDataObj;
+    const char* pFileName = strrchr(apFilePath, '/') + 1;
+    const char* pDash = strrchr(pFileName, '-');
+    const char* pExt = strrchr(apFilePath, '.');
+    if (pDash && pExt && _stricmp(pExt, ".manifest") == 0)
+    {
+        strncpy_s(strcontentId, static_cast<size_t>((pDash - pFileName) + 1), pFileName, static_cast<size_t>(pDash - pFileName));
+        if (CreationClub_CreationDataMap.GetMember(strcontentId, &modDataObj))
+        {
+            BSSystemFileStorage manifestFile(apFilePath, BSSystemFile::AM_RDONLY, BSSystemFile::OM_NONE);
+            if (manifestFile.IsGood())
+            {
+                BSScrapArray<BSFixedString> pluginFiles;
+                CreationClubPluginUtility::GetPluginFilesFromManifest(manifestFile, pluginFiles);
+                for (BSTArrayIterator<BSFixedString> iter = pluginFiles.begin(), iterEnd = pluginFiles.end(); iter != iterEnd; ++iter)
+                {
+                    CreationClub::AddCreationDataToPluginArray((*iter).QString(), modDataObj);
+                }
+            }
+        }
+    }
+    return BSContainer::Continue;
+}
+}   // namespace ns_CreationClubMenu_lambda_b1f9f1be_operator_call
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x140b58700
+namespace ns_BSSystemDir_ForEachFile_lambda_056534fd {
+namespace BSContainer {
+enum ForEachResult { kStop = 0, kContinue = 1 };
+}
+
+// A fixed-capacity string with its own buffer.  src: PC_PDB_2019 (FilePathUtilities::Join's parameter type)
+template <int N> class BSStaticStringT {
+public:
+  BSStaticStringT() : pString(0), uiLength(0) {}
+  const char *c_str() const { return pString ? pString : ""; }
+
+  char Buffer[N];
+  char *pString;
+  uint32_t uiLength;
+};
+
+namespace FilePathUtilities {
+bool Join(const char *apPath, const char *apName, BSStaticStringT<MAX_PATH> &arResult);
+}
+
+int BSsprintf(char *apBuffer, size_t auiBufferSize, const char *apFormat, ...);
+
+class BSSystemFile {
+public:
+  enum ErrorCode { kErrorNone = 0 };
+  static ErrorCode DeleteFile(const char *apPath);
+};
+
+class CreationClubMenu;
+
+// The lambda CreationClubMenu passes in: it captures the menu and deletes the creation files (*.ckm) it is
+// given. It is passed by value (8 bytes), so it lives in its home slot across the loop.
+struct DeleteCreationFile {
+  CreationClubMenu *pMenu;
+
+  BSContainer::ForEachResult operator()(const char *apPath) const {
+    const char *pExtension = strrchr(apPath, '.');
+    if (pExtension && _stricmp(pExtension, ".ckm") == 0)
+      BSSystemFile::DeleteFile(apPath);
+    return BSContainer::kContinue;
+  }
+};
+
+class BSSystemDir {
+public:
+  BSSystemDir(const char *apPath);
+  ~BSSystemDir();
+  BSSystemFile::ErrorCode NextEntry(bool &abCompleted);
+
+  static BSContainer::ForEachResult ForEachFile(const char *apPath,
+                                                  DeleteCreationFile arFunctor,
+                                                  bool abRecurse);
+
+  char DirPath_[260];
+  void *Handle_;
+  WIN32_FIND_DATAA FindData_;
+  bool bFirstFile;
+  BSSystemFile::ErrorCode eLastError;
+  unsigned __int64 uiEntryPos;
+};
+
+// src: PC_PDB_2019 0x140b58700 (BSSystemDir::ForEachFile<lambda>, instantiated for CreationClubMenu)
+BSContainer::ForEachResult BSSystemDir::ForEachFile(const char *apPath,
+                                                      DeleteCreationFile arFunctor,
+                                                      bool abRecurse) {
+  BSContainer::ForEachResult result = BSContainer::kContinue;
+  BSSystemDir systemDir(apPath);
+  if (systemDir.eLastError == BSSystemFile::kErrorNone) {
+    bool bcompleted = false;
+    while (result == BSContainer::kContinue && !bcompleted &&
+           systemDir.eLastError == BSSystemFile::kErrorNone) {
+      if (systemDir.NextEntry(bcompleted) == BSSystemFile::kErrorNone && !bcompleted) {
+        const bool bIsDirectory = (systemDir.FindData_.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) != 0;
+        if (bIsDirectory && abRecurse) {
+          if (_stricmp(systemDir.FindData_.cFileName, ".") != 0 &&
+              _stricmp(systemDir.FindData_.cFileName, "..") != 0) {
+            BSStaticStringT<MAX_PATH> pathToCheck;
+            FilePathUtilities::Join(apPath, systemDir.FindData_.cFileName, pathToCheck);
+            result = ForEachFile(pathToCheck.c_str(), arFunctor, true);
+          }
+        } else if (systemDir.FindData_.dwFileAttributes &
+                   (FILE_ATTRIBUTE_ARCHIVE | FILE_ATTRIBUTE_NORMAL | FILE_ATTRIBUTE_SPARSE_FILE)) {
+          char pfullPath[MAX_PATH];
+          BSsprintf(pfullPath, MAX_PATH, "%s/%s", apPath, systemDir.FindData_.cFileName);
+          result = arFunctor(pfullPath);
+        }
+      }
+    }
+  }
+  return result;
+}
+}   // namespace ns_BSSystemDir_ForEachFile_lambda_056534fd
 
 // @f4 0x140b59bb0
-namespace ns_BSTArray_ctor_CreationClubMenu {
+namespace ns_BSTArray_ctor_BSStringT_char_1_CreationClubMenu {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -8076,14 +8329,14 @@ public:
     }
 
     // The copy constructor.  src: PC_PDB_2019 0x140b59bb0
-    BSTArray* BSTArray_ctor_CreationClubMenu(const BSTArray& aCopy);
+    BSTArray* BSTArray_ctor_BSStringT_char_1_CreationClubMenu(const BSTArray& aCopy);
 
     Allocator allocator;
     BSTArrayBase base;
 };
 
 template <class T, class Allocator>
-BSTArray<T, Allocator>* BSTArray<T, Allocator>::BSTArray_ctor_CreationClubMenu(const BSTArray& aCopy)
+BSTArray<T, Allocator>* BSTArray<T, Allocator>::BSTArray_ctor_BSStringT_char_1_CreationClubMenu(const BSTArray& aCopy)
 {
     BSTArrayHeapAllocator_ctor(&allocator);
     BSTArrayBase_ctor(&base);
@@ -8095,185 +8348,12 @@ BSTArray<T, Allocator>* BSTArray<T, Allocator>::BSTArray_ctor_CreationClubMenu(c
 }
 
 template class BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>;
-}   // namespace ns_BSTArray_ctor_CreationClubMenu
-
-// @f4 0x140b5a580
-namespace ns_CreationClub_CategorySearchRequest_ctor {
-// src: PC_PDB_2019 0x140b5a580
-// Game/Interface/Menus/CreationClubMenu.cpp
-
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator and BSTArrayBase::BSTArrayBase (not declared in BSTArray.h yet; see there)
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* pAllocator);
-void BSTArrayBase_ctor(BSTArrayBase* pBase);
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    // The real constructor runs both base constructors; they are called by placeholder (see BSTArray.h).
-    // __assume stands in for base-subobject construction, which never null-checks this.
-    BSTArray()
-    {
-        __assume(this != 0);
-        BSTArrayHeapAllocator_ctor(this);
-        BSTArrayBase_ctor(this);
-    }
-};
-
-namespace BSPlatform
-{
-    struct BSCreation;
-}
-
-namespace CreationClub
-{
-    enum ASYNC_REQUEST_TYPE
-    {
-    };
-
-    // Layout from its subclasses' constructors; member names are placeholders (the real ones are not known).
-    struct AsyncModRequest
-    {
-        AsyncModRequest(ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char* aAffectedContent)
-            : uiID(aID), eType(aType), uiStatus(0x145), pAffectedContent(aAffectedContent)
-        {
-        }
-        virtual ~AsyncModRequest();
-
-        unsigned __int64 uiID;
-        ASYNC_REQUEST_TYPE eType;
-        unsigned int uiStatus;
-        const char* pAffectedContent;
-    };
-
-    struct CreationListRequest : public AsyncModRequest
-    {
-        CreationListRequest(ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char* aAffectedContent);
-        virtual ~CreationListRequest();
-
-        BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> _ReturnedContentList;
-    };
-
-    struct CategorySearchRequest : public CreationListRequest
-    {
-        CategorySearchRequest(ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char* aAffectedContent);
-        virtual ~CategorySearchRequest();
-
-        unsigned int _QueriedCategory;
-    };
-
-    inline CreationListRequest::CreationListRequest(ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char* aAffectedContent)
-        : AsyncModRequest(aType, aID, aAffectedContent)
-    {
-    }
-
-    CategorySearchRequest::CategorySearchRequest(ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char* aAffectedContent)
-        : CreationListRequest(aType, aID, aAffectedContent), _QueriedCategory(0)
-    {
-    }
-}
-}   // namespace ns_CreationClub_CategorySearchRequest_ctor
-
-// @f4 0x140b5a600
-namespace ns_CreationClub_CreationListRequest_ctor {
-// src: PC_PDB_2019 0x140b5a600
-// Game/Interface/Menus/CreationClubMenu.cpp
-
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator and BSTArrayBase::BSTArrayBase (not declared in BSTArray.h yet; see there)
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* pAllocator);
-void BSTArrayBase_ctor(BSTArrayBase* pBase);
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    // The real constructor runs both base constructors; they are called by placeholder (see BSTArray.h).
-    // __assume stands in for base-subobject construction, which never null-checks this.
-    BSTArray()
-    {
-        __assume(this != 0);
-        BSTArrayHeapAllocator_ctor(this);
-        BSTArrayBase_ctor(this);
-    }
-};
-
-namespace BSPlatform
-{
-    struct BSCreation;
-}
-
-namespace CreationClub
-{
-    enum ASYNC_REQUEST_TYPE
-    {
-    };
-
-    // Layout from its subclasses' constructors; member names are placeholders (the real ones are not known).
-    struct AsyncModRequest
-    {
-        AsyncModRequest(ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char* aAffectedContent)
-            : uiID(aID), eType(aType), uiStatus(0x145), pAffectedContent(aAffectedContent)
-        {
-        }
-        virtual ~AsyncModRequest();
-
-        unsigned __int64 uiID;
-        ASYNC_REQUEST_TYPE eType;
-        unsigned int uiStatus;
-        const char* pAffectedContent;
-    };
-
-    struct CreationListRequest : public AsyncModRequest
-    {
-        CreationListRequest(ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char* aAffectedContent);
-        virtual ~CreationListRequest();
-
-        BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> _ReturnedContentList;
-    };
-
-    struct CategorySearchRequest : public CreationListRequest
-    {
-        CategorySearchRequest(ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char* aAffectedContent);
-        virtual ~CategorySearchRequest();
-
-        unsigned int _QueriedCategory;
-    };
-
-    CreationListRequest::CreationListRequest(ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char* aAffectedContent)
-        : AsyncModRequest(aType, aID, aAffectedContent)
-    {
-    }
-}
-}   // namespace ns_CreationClub_CreationListRequest_ctor
+}   // namespace ns_BSTArray_ctor_BSStringT_char_1_CreationClubMenu
 
 // @f4 0x140b5a7a0
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_SavedGFxValueRequest_ctor {
 // The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -8530,7 +8610,7 @@ extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // The empty string.
-extern const char string_2[];
+extern const char str_empty[];
 
 // A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
 struct Unknown_Functor {
@@ -8546,7 +8626,7 @@ public:
         BSStringT_char_1_DynamicMemoryManagementPol_Set(other.c_str(), 0);
     }
 
-    const char* c_str() const { return text ? text : string_2; }
+    const char* c_str() const { return text ? text : str_empty; }
 
     bool BSStringT_char_1_DynamicMemoryManagementPol_Set(const char* string, uint64_t maxLength);
 
@@ -8610,12 +8690,12 @@ public:
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

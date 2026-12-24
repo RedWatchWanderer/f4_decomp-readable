@@ -193,14 +193,14 @@ struct RadioReceiverData {
 };
 }
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
   unsigned previous;
-  explicit MemoryContext(unsigned id) : previous(etMemContextS_2) {
-    etMemContextS_2 = id;
+  explicit MemoryContext(unsigned id) : previous(etMemContextS) {
+    etMemContextS = id;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 class MemoryManager {
@@ -264,37 +264,37 @@ inline unsigned HashKey(const unsigned &key) {
 struct ConditionTable {
   unsigned uiReserved, uiCapacity, uiFreeCount, uiFreeIndex;
   void *pSentinel, *pAllocator, *pEntries;
-  bool BSTScatterTableKernel_SetAt_TESObjectACTI_2(void *, unsigned, const unsigned &, TESCondition *const &, NoOpPreviousValueFunctor &);
-  void BSTScatterTableBase_Rehash_TESObjectACTI_2();
+  bool BSTScatterTableKernel_SetAt_TESCondition_NoOpPreviousValueFunctor(void *, unsigned, const unsigned &, TESCondition *const &, NoOpPreviousValueFunctor &);
+  void BSTScatterTableBase_Rehash_TESCondition();
   __forceinline void SetAt(const unsigned &key, TESCondition *const &value) {
     NoOpPreviousValueFunctor handler;
     unsigned hash = HashKey(key);
-    while (!BSTScatterTableKernel_SetAt_TESObjectACTI_2(pEntries, hash, key, value, handler))
-      BSTScatterTableBase_Rehash_TESObjectACTI_2();
+    while (!BSTScatterTableKernel_SetAt_TESCondition_NoOpPreviousValueFunctor(pEntries, hash, key, value, handler))
+      BSTScatterTableBase_Rehash_TESCondition();
   }
 };
 struct TextTable {
   unsigned uiReserved, uiCapacity, uiFreeCount, uiFreeIndex;
   void *pSentinel, *pAllocator, *pEntries;
-  bool BSTScatterTableKernel_SetAt_TESObjectACTI_3(void *, unsigned, const unsigned &, const BGSLocalizedString &, NoOpPreviousValueFunctor &);
-  void BSTScatterTableBase_Rehash_TESObjectACTI_3();
+  bool BSTScatterTableKernel_SetAt_BGSLocalizedString_NoOpPreviousValueFunctor(void *, unsigned, const unsigned &, const BGSLocalizedString &, NoOpPreviousValueFunctor &);
+  void BSTScatterTableBase_Rehash_uint_BGSLocalizedString();
   __forceinline void SetAt(const unsigned &key, const BGSLocalizedString &value) {
     NoOpPreviousValueFunctor handler;
     unsigned hash = HashKey(key);
-    while (!BSTScatterTableKernel_SetAt_TESObjectACTI_3(pEntries, hash, key, value, handler))
-      BSTScatterTableBase_Rehash_TESObjectACTI_3();
+    while (!BSTScatterTableKernel_SetAt_BGSLocalizedString_NoOpPreviousValueFunctor(pEntries, hash, key, value, handler))
+      BSTScatterTableBase_Rehash_uint_BGSLocalizedString();
   }
 };
 struct RadioTable {
   unsigned uiReserved, uiCapacity, uiFreeCount, uiFreeIndex;
   void *pSentinel, *pAllocator, *pEntries;
-  bool BSTScatterTableKernel_SetAt_TESObjectACTI(void *, unsigned, const unsigned &, TESObjectACTIDefs::RadioReceiverData *const &, NoOpPreviousValueFunctor &);
-  void BSTScatterTableBase_Rehash_TESObjectACTI();
+  bool BSTScatterTableKernel_SetAt_TESObjectACTIDefs_RadioReceiverData_NoOpPreviousValueFunctor(void *, unsigned, const unsigned &, TESObjectACTIDefs::RadioReceiverData *const &, NoOpPreviousValueFunctor &);
+  void BSTScatterTableBase_Rehash_TESObjectACTIDefs();
   __forceinline void SetAt(const unsigned &key, TESObjectACTIDefs::RadioReceiverData *const &value) {
     NoOpPreviousValueFunctor handler;
     unsigned hash = HashKey(key);
-    while (!BSTScatterTableKernel_SetAt_TESObjectACTI(pEntries, hash, key, value, handler))
-      BSTScatterTableBase_Rehash_TESObjectACTI();
+    while (!BSTScatterTableKernel_SetAt_TESObjectACTIDefs_RadioReceiverData_NoOpPreviousValueFunctor(pEntries, hash, key, value, handler))
+      BSTScatterTableBase_Rehash_TESObjectACTIDefs();
   }
 };
 extern ConditionTable ConditionsMap_at_8;
@@ -712,7 +712,7 @@ struct SaveSource
     uint32_t dataSize;   // 2B8
 };
 
-bool TESFile_GetChunkData_void_u_int(SaveSource* a_source, void* a_data, uint32_t a_size);
+bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
 void TESObjectACTIDefs_RadioReceiverData_LoadFrom(void* a_target, VersionedBuffer* a_buffer);
 
 bool TESFile_GetChunkDataStructStream_TESObjectACTIDefs_RadioReceiverData(SaveSource* a_source, void* a_target)
@@ -720,7 +720,7 @@ bool TESFile_GetChunkDataStructStream_TESObjectACTIDefs_RadioReceiverData(SaveSo
     VersionedBuffer buffer(a_source->dataSize);
     buffer.current = buffer.buffer.data;
     buffer.version = a_source->version;
-    const bool result = TESFile_GetChunkData_void_u_int(a_source, buffer.buffer.data, buffer.buffer.size);
+    const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
     if (result) {
         TESObjectACTIDefs_RadioReceiverData_LoadFrom(a_target, &buffer);
     }
@@ -736,21 +736,21 @@ namespace ns_ConcreteObjectFormFactory_TESObjectACTI_27_0_3_ctor {
 class TESObjectACTI;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_14032b300 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_14032b300(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_14032b300();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_14032b300* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_14032b300 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_14032b300(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 

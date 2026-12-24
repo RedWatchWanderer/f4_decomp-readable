@@ -607,7 +607,7 @@ struct Preset {
 namespace BSCRC32 {
 void GenerateCRC(unsigned &, unsigned __int64, unsigned);
 }
-extern void BSTScatterTableBase_Rehash_ChargenUtils(void *);
+extern void BSTScatterTableBase_Rehash_BSFixedString_float(void *);
 inline unsigned __int64 KeyValue(const BGSCharacterMorph::Group *group) { return (unsigned __int64)group; }
 inline unsigned __int64 KeyValue(const BSFixedString &key) { return (unsigned __int64)key.pData; }
 struct NoOpPreviousValueFunctor {};
@@ -667,11 +667,11 @@ template <class K, class V> struct ScatterKernel {
 
 typedef ScatterKernel<const BSFixedString &, float> SliderKernel;
 typedef SliderKernel::Entry SliderEntry;
-extern SliderEntry *BSTScatterTableKernel_GetNewEntry_ChargenUtils(SliderKernel *, SliderEntry *);
+extern SliderEntry *BSTScatterTableKernel_GetNewEntry_BSFixedString_float(SliderKernel *, SliderEntry *);
 
 // The kernel is the first argument, followed by its entry array.
 // @f4-second-body 0x140cb51c0
-bool BSTScatterTableKernel_SetAt_ChargenUtils(SliderKernel *self, SliderEntry *apTable, unsigned auiHashValue, const BSFixedString &aKey,
+bool BSTScatterTableKernel_SetAt_BSFixedString_float_NoOpPreviousValueFunctor(SliderKernel *self, SliderEntry *apTable, unsigned auiHashValue, const BSFixedString &aKey,
                    const float &aValue, NoOpPreviousValueFunctor &arPreviousValueHandler) {
     bool result = false;
     if (apTable) {
@@ -691,7 +691,7 @@ bool BSTScatterTableKernel_SetAt_ChargenUtils(SliderKernel *self, SliderEntry *a
                 }
                 entry = entry->next;
             } while (entry != self->sentinel);
-            SliderEntry *freeEntry = BSTScatterTableKernel_GetNewEntry_ChargenUtils(self, apTable);
+            SliderEntry *freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedString_float(self, apTable);
             if (freeEntry) {
                 SliderEntry *home = &apTable[SliderKernel::Hash(bucket->key) & (self->capacity - 1)];
                 if (bucket == home) {
@@ -716,8 +716,8 @@ done:
 template <class K, class V> __forceinline void ScatterKernel<K, V>::SetAt(const Key &key, const V &value) {
     unsigned hashValue = Hash(key);
     NoOpPreviousValueFunctor previous;
-    while (!BSTScatterTableKernel_SetAt_ChargenUtils(this, entries, hashValue, key, value, previous))
-        BSTScatterTableBase_Rehash_ChargenUtils(this);
+    while (!BSTScatterTableKernel_SetAt_BSFixedString_float_NoOpPreviousValueFunctor(this, entries, hashValue, key, value, previous))
+        BSTScatterTableBase_Rehash_BSFixedString_float(this);
 }
 template <class K, class V> struct ScatterMap {
     void *tableState;
@@ -831,7 +831,7 @@ struct FaceGenManager
     BSSpinLock pendingTextureUpdateLock;  // 0x3228
 };
 
-extern "C" FaceGenManager* BSTSingletonSDMBase_pinstanceS_24;
+extern "C" FaceGenManager* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 extern "C" PlayerCharacter* pPlayer_2;
 
 struct FaceExtraEntry
@@ -911,7 +911,7 @@ void BGSChargenUtils_SetFaceExtraIntensity(BGSChargenUtils* self, uint32_t group
     if (groupIndex >= self->FaceExtraEntriesA.size)
         return;
 
-    BSSpinLock_Lock(&BSTSingletonSDMBase_pinstanceS_24->pendingTextureUpdateLock, nullptr);
+    BSSpinLock_Lock(&BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->pendingTextureUpdateLock, nullptr);
 
     BSTArray<FaceExtraEntry*>* entries = self->FaceExtraEntriesA[groupIndex];
     if (entries != nullptr && entryIndex < entries->size)
@@ -980,7 +980,7 @@ void BGSChargenUtils_SetFaceExtraIntensity(BGSChargenUtils* self, uint32_t group
         }
     }
 
-    BSSpinLock* spinLock = &BSTSingletonSDMBase_pinstanceS_24->pendingTextureUpdateLock;
+    BSSpinLock* spinLock = &BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->pendingTextureUpdateLock;
     long lockCount = (long)spinLock->lockCount;
     if (lockCount - 1 == 0)
     {
@@ -996,7 +996,7 @@ void BGSChargenUtils_SetFaceExtraIntensity(BGSChargenUtils* self, uint32_t group
 }   // namespace ns_BGSChargenUtils_SetFaceExtraIntensity
 
 // @f4 0x140cb2910
-namespace ns_lambda_a826d946_operator_call {
+namespace ns_ChargenUtils_lambda_a826d946_operator_call {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
@@ -1114,14 +1114,14 @@ struct CompareMapFunctor {
 };
 
 // src: PC_PDB_2019 0x140cb2910
-int lambda_a826d946_operator_call(const CompareMapFunctor* self, const uint32_t& CurKey, const float& CurValue)
+int ChargenUtils_lambda_a826d946_operator_call(const CompareMapFunctor* self, const uint32_t& CurKey, const float& CurValue)
 {
     float otherValue;
     if (!self->otherMap.GetAt(CurKey, otherValue) || otherValue != CurValue)
         self->bEqual = false;
     return self->bEqual != false;
 }
-}   // namespace ns_lambda_a826d946_operator_call
+}   // namespace ns_ChargenUtils_lambda_a826d946_operator_call
 
 // @f4 0x140cb3ab0
 namespace ns_BSContainer_CompareMaps_unsigned_int_float_BSTDefaultScatterTable {

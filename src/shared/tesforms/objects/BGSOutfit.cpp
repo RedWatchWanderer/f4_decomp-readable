@@ -19,10 +19,10 @@ struct BSTArrayBase_ctor_ : public BSTArrayBase
 };
 
 template <class T>
-class BSTArray_1402f83c0 : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_
+class LocalBSTArray : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_
 {
 public:
-    BSTArray_1402f83c0() throw() {}
+    LocalBSTArray() throw() {}
 };
 
 class TESForm_ctor_
@@ -44,7 +44,7 @@ public:
     BGSOutfit();
     virtual ~BGSOutfit();
 
-    BSTArray_1402f83c0<void*> items;    // 0x20
+    LocalBSTArray<void*> items;    // 0x20
 };
 
 BGSOutfit::BGSOutfit()
@@ -311,10 +311,10 @@ struct BSTArrayBase_ctor_ : public BSTArrayBase
 };
 
 template <class T>
-class BSTArray_1402f8c80 : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_
+class LocalBSTArray : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_
 {
 public:
-    BSTArray_1402f8c80() throw() {}
+    LocalBSTArray() throw() {}
 };
 
 class TESForm_ctor_
@@ -340,7 +340,7 @@ public:
     }
     virtual ~BGSOutfit();
 
-    BSTArray_1402f8c80<void*> items;    // 0x20
+    LocalBSTArray<void*> items;    // 0x20
 };
 
 BGSOutfit* ConcreteFormFactory_BGSOutfit_128_Create()

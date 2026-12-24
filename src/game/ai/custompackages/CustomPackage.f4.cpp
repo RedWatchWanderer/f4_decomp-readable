@@ -13,8 +13,8 @@ public:
     const char* data;
 };
 
-void BSFixedString_ctor_void(BSFixedString* string);                       // BSFixedString default constructor
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const void* key, uint32_t seed);  // CRC32 of a pointer-sized key
+void BSFixedString_ctor(BSFixedString* string);                       // BSFixedString default constructor
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const void* key, uint32_t seed);  // CRC32 of a pointer-sized key
 
 struct SaveBuffer;
 struct Reference;
@@ -105,13 +105,13 @@ struct LoadArgs
     Reference* reference;          // 0x08
 };
 
-extern char string_858;                   // log format
+extern char str_Resetting_out_of_date_exec_state_data_fr;                   // log format
 
 Actor* TESPackage_GetCustomPackageData(Reference* reference);
 void BGSLoadGameBuffer_LoadDataEndian(SaveBuffer* buffer, void* data, uint32_t size, uint32_t alignment);
 void BGSLoadGameBuffer_LoadStringA_BSFixedString(SaveBuffer* buffer, BSFixedString* string);
 void BGSPackageDataList_LoadGame(void* data, SaveBuffer* buffer);
-Registry* BSTSingletonImplicit_QInstance_BGSPackageProcedureSDM();
+Registry* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 bool TESForm_IsCreated(Reference* reference);
 bool TESCustomPackageData_IsVersionCurrent(Actor* actor, uint32_t id);
 void SaveGameWarning_char(void* format, const char* name, uint32_t formID);
@@ -142,12 +142,12 @@ void LoadTarget::CustomActorPackageData_LoadGame(LoadArgs* args)
     BGSLoadGameBuffer_LoadDataEndian(buffer, &ownerID, 4, 4);
     BGSPackageDataList_LoadGame(data, buffer);
     BSFixedString name;
-    BSFixedString_ctor_void(&name);
+    BSFixedString_ctor(&name);
     BGSLoadGameBuffer_LoadStringA_BSFixedString(buffer, &name);
     Handler* created = 0;
-    Registry* registry = BSTSingletonImplicit_QInstance_BGSPackageProcedureSDM();
+    Registry* registry = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, name.data, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, name.data, 0);
     Entry* entry = registry->Find(name.data, hash);
     if (entry && entry->value)
         created = entry->value->Create();
@@ -157,7 +157,7 @@ void LoadTarget::CustomActorPackageData_LoadGame(LoadArgs* args)
     if (actor && !TESForm_IsCreated(reference) && !TESCustomPackageData_IsVersionCurrent(actor, ownerID))
     {
         uint32_t formID = reference->formID;
-        SaveGameWarning_char(&string_858, reference->GetName(), formID);
+        SaveGameWarning_char(&str_Resetting_out_of_date_exec_state_data_fr, reference->GetName(), formID);
         BGSProcedureTreeExecStateFactory_DestroySafe(handler);
         handler = 0;
         Detach(reference);

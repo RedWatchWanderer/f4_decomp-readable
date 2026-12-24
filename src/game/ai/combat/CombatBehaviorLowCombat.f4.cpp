@@ -452,7 +452,7 @@ class BSFixedString {
 public:
     BSFixedString(const char* text) throw();
     ~BSFixedString() throw();
-    BSFixedString& BSFixedString_operator_assign_BSFixedString_2(const BSFixedString& other) throw();
+    BSFixedString& BSFixedString_operator_assign_2(const BSFixedString& other) throw();
     const char* data;
 };
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw();
@@ -472,7 +472,7 @@ class CombatController {
 public:
     bool CheckCombatArea(Actor* actor) const;
 };
-float CombatUtilities_CalculateDistanceSquared_TESObjectREFR_TESObjectREFR(const TESObjectREFR* a, const TESObjectREFR* b);
+float CombatUtilities_CalculateDistanceSquared_TESObjectREFR(const TESObjectREFR* a, const TESObjectREFR* b);
 extern float fCombatLowMaxAttackDistance_uValue_str;
 
 class CombatBehaviorTreeNode_ctor_;
@@ -618,7 +618,7 @@ inline TreeNode* CreateObject1(const A& arg) {
 template <class V, class E>
 inline TreeBuilder CreateValueNode(const char* name, const E& e, TreeNode* child) {
     TreeNode* node = new CombatBehaviorTreeValueNodeT<V, E>(child, e);
-    child->name.BSFixedString_operator_assign_BSFixedString_2(BSFixedString(name));
+    child->name.BSFixedString_operator_assign_2(BSFixedString(name));
     char buffer[260];
     FormatTextBuffer(buffer, sizeof(buffer), "ValueNode - %s", name);
     return TreeBuilder(buffer, node);
@@ -628,7 +628,7 @@ template <class V, class E, class A, class B>
 inline TreeBuilder CreateValueNode2(const char* name, const A& a, const B& b, TreeNode* child) {
     E e(a, b);
     TreeNode* node = new CombatBehaviorTreeValueNodeT<V, CombatBehaviorExpression<E> >(child, e);
-    child->name.BSFixedString_operator_assign_BSFixedString_2(BSFixedString(name));
+    child->name.BSFixedString_operator_assign_2(BSFixedString(name));
     char buffer[260];
     FormatTextBuffer(buffer, sizeof(buffer), "ValueNode - %s", name);
     return TreeBuilder(buffer, node);
@@ -638,7 +638,7 @@ template <class V, class E, class A>
 inline TreeBuilder CreateValueNode1(const char* name, const A& a, TreeNode* child) {
     E e(a);
     TreeNode* node = new CombatBehaviorTreeValueNodeT<V, CombatBehaviorExpression<E> >(child, e);
-    child->name.BSFixedString_operator_assign_BSFixedString_2(BSFixedString(name));
+    child->name.BSFixedString_operator_assign_2(BSFixedString(name));
     char buffer[260];
     FormatTextBuffer(buffer, sizeof(buffer), "ValueNode - %s", name);
     return TreeBuilder(buffer, node);
@@ -662,7 +662,7 @@ void CombatBehaviorTreeLowCombat_Initialize(CombatBehaviorTree* tree) {
             TreeBuilder("!Low Combat Selector", CreateObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float>(1.0f)).CombatBehaviorTree_TreeBuilder_operator_index(
                 CreateValueNode<uint32_t, CombatBehaviorExpression<StateTest> >("Flee Link", StateTest(&CombatState::CheckShouldFlee), CombatBehaviorTree_CreateLink("Flee")).CombatBehaviorTree_TreeBuilder_operator_comma(
                 CreateValueNode1<uint32_t, ControllerNot>("Return to Combat Area Link", ControllerTest(&CombatController::CheckCombatArea), CombatBehaviorTree_CreateLink("ReturnToCombatArea"))).CombatBehaviorTree_TreeBuilder_operator_comma(
-                CreateValueNode2<uint32_t, AttackTest>("Attack", StateNot(StateTest(&CombatState::QTargetLost)), DistanceLessExpr(DistanceLess(DistanceFunc(CombatUtilities_CalculateDistanceSquared_TESObjectREFR_TESObjectREFR), range)), CreateObject<CombatBehaviorAttackLow>())).CombatBehaviorTree_TreeBuilder_operator_comma(
+                CreateValueNode2<uint32_t, AttackTest>("Attack", StateNot(StateTest(&CombatState::QTargetLost)), DistanceLessExpr(DistanceLess(DistanceFunc(CombatUtilities_CalculateDistanceSquared_TESObjectREFR), range)), CreateObject<CombatBehaviorAttackLow>())).CombatBehaviorTree_TreeBuilder_operator_comma(
                 CreateValueNode<uint32_t, CombatBehaviorExpression<StateNot> >("Pursue", StateNot(StateTest(&CombatState::QTargetLost)), CreateObject<CombatBehaviorPursueTarget>())).CombatBehaviorTree_TreeBuilder_operator_comma(
                 CreateValueNode<uint32_t, CombatBehaviorExpression<GroupTest> >("Search Link", GroupTest(&CombatGroup::IsSearching), CombatBehaviorTree_CreateLink("Search")))))
         .CombatBehaviorTree_TreeBuilder_GetNode());
@@ -670,7 +670,7 @@ void CombatBehaviorTreeLowCombat_Initialize(CombatBehaviorTree* tree) {
 }   // namespace ns_CombatBehaviorTreeLowCombat_Initialize
 
 // @f4 0x14115d060
-namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat {
+namespace ns_CombatBehaviorTree_AddValueNodeT_TESObjectREFR {
 // BSFixedString: a pooled engine string, one pointer wide. The constructor from text and the destructor are bound
 // by name; the move assignment is called by its address.
 class BSFixedString
@@ -679,7 +679,7 @@ public:
 	BSFixedString(const char* a_string);
 	BSFixedString() {}
 	~BSFixedString();
-	BSFixedString& BSFixedString_operator_assign_BSFixedString_2(BSFixedString&& a_other);
+	BSFixedString& BSFixedString_operator_assign_2(BSFixedString&& a_other);
 
 	const char* m_data;
 };
@@ -695,8 +695,8 @@ int FormatTextBuffer(char* a_buffer, size_t a_size, const char* a_format, ...);
 // CombatBehaviorUnaryExpression@V?$CombatBehaviorMemberFunc@VCombatState@@P81@EBA_NXZ@@UOpNot@@@@V?$
 // CombatBehaviorExpression@V?$CombatBehaviorBinaryExpression@V?$CombatBehaviorFunc2@P6AMPEBVTESObjectREFR@@0@Z
 // VCombatBehaviorAttacker@CombatBehaviorTree@@VCombatBehaviorTarget@3@@@MUOpLessThan@@@@@@UOpAnd@@@@@@@@6B@ at
-// CombatBehaviorTreeValueNodeT_vftable_19, the vtable installed here).
-extern const void* const CombatBehaviorTreeValueNodeT_vftable_19;
+// CombatBehaviorTreeValueNodeT_vftable_TESObjectREFR, the vtable installed here).
+extern const void* const CombatBehaviorTreeValueNodeT_vftable_TESObjectREFR;
 
 // The combat state (its members are not used here).
 class CombatState
@@ -766,7 +766,7 @@ struct ValueNode : CombatBehaviorTreeNode
 	ValueNode(CombatBehaviorTreeNode* a_child, const ValueExpression& a_expression) :
 		m_child(a_child)
 	{
-		m_vtable = &CombatBehaviorTreeValueNodeT_vftable_19;
+		m_vtable = &CombatBehaviorTreeValueNodeT_vftable_TESObjectREFR;
 		m_expression = a_expression;
 	}
 };
@@ -784,21 +784,21 @@ TreeNodeResult CombatBehaviorTree_AddNode(const char* a_name, CombatBehaviorTree
 
 // Creates a value node over a child: the child takes the given name, the value node is named "ValueNode - <name>",
 // and the result for the value node is returned.
-TreeNodeResult CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat(const char* a_name, const ValueExpression* a_expression, CombatBehaviorTreeNode* a_child)
+TreeNodeResult CombatBehaviorTree_AddValueNodeT_TESObjectREFR(const char* a_name, const ValueExpression* a_expression, CombatBehaviorTreeNode* a_child)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	ValueNode* node = new (MemoryManager_Instance_cbuffer.Allocate(sizeof(ValueNode), 0, false)) ValueNode(a_child, *a_expression);
 
-	a_child->m_name.BSFixedString_operator_assign_BSFixedString_2(BSFixedString(a_name));
+	a_child->m_name.BSFixedString_operator_assign_2(BSFixedString(a_name));
 	char buffer[260];
 	FormatTextBuffer(buffer, 260, "ValueNode - %s", a_name);
 	return CombatBehaviorTree_AddNode(buffer, node);
 }
-}   // namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat
+}   // namespace ns_CombatBehaviorTree_AddValueNodeT_TESObjectREFR
 
 // @f4 0x14115d350
-namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_4 {
+namespace ns_CombatBehaviorTree_AddValueNodeT_CombatController {
 struct BSFixedString
 {
     const char* data;
@@ -828,16 +828,16 @@ struct Owner
 
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
-extern char CombatBehaviorTreeValueNodeT_vftable_18;
+extern char CombatBehaviorTreeValueNodeT_vftable_CombatController;
 
 void MemoryManager_UpdateInitState(MemoryManager* heap, int* state);
 void CombatBehaviorTreeNode_ctor(NodeBase* node);
-void BSFixedString_operator_assign_BSFixedString_2(void* registry, const BSFixedString& name);
+void BSFixedString_operator_assign_2(void* registry, const BSFixedString& name);
 void* CombatBehaviorTree_AddNode(void* result, const char* label, NodeBase* node);
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 // Builds a node, registers its name with the owner and wraps it in a labelled result.
-void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_4(void* result, const char* name, const NodeData* data, Owner* owner)
+void* CombatBehaviorTree_AddValueNodeT_CombatController(void* result, const char* name, const NodeData* data, Owner* owner)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -847,7 +847,7 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_4(void* result, c
     {
         CombatBehaviorTreeNode_ctor(memory);
         memory->owner = owner;
-        memory->vtable = &CombatBehaviorTreeValueNodeT_vftable_18;
+        memory->vtable = &CombatBehaviorTreeValueNodeT_vftable_CombatController;
         memory->data = *data;
         node = memory;
     }
@@ -855,10 +855,10 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_4(void* result, c
     {
         node = 0;
     }
-    BSFixedString_operator_assign_BSFixedString_2(owner->registry, BSFixedString(name));
+    BSFixedString_operator_assign_2(owner->registry, BSFixedString(name));
     char label[0x104];
     FormatTextBuffer(label, sizeof(label), "ValueNode - %s", name);
     CombatBehaviorTree_AddNode(result, label, node);
     return result;
 }
-}   // namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_4
+}   // namespace ns_CombatBehaviorTree_AddValueNodeT_CombatController

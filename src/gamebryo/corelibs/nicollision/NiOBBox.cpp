@@ -4,7 +4,7 @@
 #include <float.h>
 
 // @f4 0x141c08120
-namespace ns_NiOBBox_TestIntersection_NiOBBox {
+namespace ns_NiOBBox_TestIntersection {
 // src: PDB 1.10.155 (function name, parameter name)
 inline float NiAbs(float fValue)
 {
@@ -387,10 +387,10 @@ int NiOBBox::TestIntersection(const NiOBBox& box)
 
     return 1;
 }
-}   // namespace ns_NiOBBox_TestIntersection_NiOBBox
+}   // namespace ns_NiOBBox_TestIntersection
 
 // @f4 0x141c093f0
-namespace ns_NiOBBox_FindIntersection_NiOBBox_float_NiPoint3 {
+namespace ns_NiOBBox_FindIntersection {
 // src: PDB 1.10.155 (function name, parameter name)
 inline float NiAbs(float fValue)
 {
@@ -1707,7 +1707,7 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
 
     return 1;
 }
-}   // namespace ns_NiOBBox_FindIntersection_NiOBBox_float_NiPoint3
+}   // namespace ns_NiOBBox_FindIntersection
 
 // @f4 0x141c0ba70
 namespace ns_NiOBBox_ComputeNormal {
@@ -1806,7 +1806,7 @@ void NiOBBox::ComputeNormal(const NiPoint3& p, NiPoint3& normal) const
 }   // namespace ns_NiOBBox_ComputeNormal
 
 // @f4 0x141c0bc10
-namespace ns_NiOBBox_TestIntersection_NiPoint3_NiPoint3 {
+namespace ns_NiOBBox_TestIntersection_NiPoint3 {
 // src: PC_PDB_2019 0x141c0bc10 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)
 class NiOBBRoot;
@@ -1912,10 +1912,10 @@ int NiOBBox::TestIntersection(const NiPoint3& origin, const NiPoint3& dir)
 
     return 1;
 }
-}   // namespace ns_NiOBBox_TestIntersection_NiPoint3_NiPoint3
+}   // namespace ns_NiOBBox_TestIntersection_NiPoint3
 
 // @f4 0x141c0bdf0
-namespace ns_NiOBBox_FindIntersection_NiPoint3_NiPoint3_float_NiPoint3 {
+namespace ns_NiOBBox_FindIntersection_2 {
 struct BoxVector
 {
     float x, y, z;
@@ -1940,7 +1940,7 @@ struct RayBox
     BoxFrame model, world;
 };
 
-int NiOBBox_FindIntersection_NiPoint3_NiPoint3_float_NiPoint3(const RayBox& box, const BoxVector& origin, const BoxVector& direction,
+int NiOBBox_FindIntersection_2(const RayBox& box, const BoxVector& origin, const BoxVector& direction,
                   float& distance, BoxVector& normal)
 {
     float entry = -FLT_MAX;
@@ -1995,4 +1995,4 @@ int NiOBBox_FindIntersection_NiPoint3_NiPoint3_float_NiPoint3(const RayBox& box,
     }
     return 1;
 }
-}   // namespace ns_NiOBBox_FindIntersection_NiPoint3_NiPoint3_float_NiPoint3
+}   // namespace ns_NiOBBox_FindIntersection_2

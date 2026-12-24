@@ -29,10 +29,10 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS_2);
-        etMemContextS_2 = memContext;
+        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS);
+        etMemContextS = memContext;
     }
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
 private:
     MEM_CONTEXT iOldMemContext;
@@ -264,7 +264,7 @@ extern BSResource::RHandleType<
     BSResource::Entry<NiPointer<NiTexture>,
                       BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,
     BSResource::EntryDB<BSTextureDB::DBTraits> >
-    NoiseTextureHandle_2;
+    NoiseTextureHandle;
 
 // DetailNormalTextureHandle (src: PDB 1.10.155), the detail normal texture's resource handle: a file-static global the
 // shared map does not name, read through its placeholder
@@ -272,7 +272,7 @@ extern BSResource::RHandleType<
     BSResource::Entry<NiPointer<NiTexture>,
                       BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,
     BSResource::EntryDB<BSTextureDB::DBTraits> >
-    DetailNormalTextureHandle_2;
+    DetailNormalTextureHandle;
 
 extern bool TESWaterSystem_bUseWaterReflections_uValue_str;
 extern bool TESWaterSystem_bUseCubeMapReflections_uValue_str;
@@ -306,12 +306,12 @@ void BGSTerrainChunk::Prepare()
             NiPointer<BSShaderProperty> spProperty;   // Q14: the land mesh's shader property, kept for the bytes (the PDB lists no such local); without it, going through the land mesh each time, 664 B and the copy, refresh and release sequences are lost
             spProperty = spLandMesh->spShaderProperty;
             spProperty->SetMaterial(spProperty->pMaterial, true);
-            if (BSResource::QAvailable(NoiseTextureHandle_2))
+            if (BSResource::QAvailable(NoiseTextureHandle))
             {
                 BSLightingShaderMaterialBase* pMaterial = static_cast<BSLightingShaderMaterialBase*>(spProperty->pMaterial);   // Q14: the property's material, kept for the bytes (the PDB lists no such local); the cast written at each texture assignment gives 729 B against 728 B
-                pMaterial->spNoiseTexture = static_cast<NiTexture*>(NoiseTextureHandle_2->QData());
-                if (BSResource::QAvailable(DetailNormalTextureHandle_2))
-                    pMaterial->spDetailNormalTexture = static_cast<NiTexture*>(DetailNormalTextureHandle_2->QData());
+                pMaterial->spNoiseTexture = static_cast<NiTexture*>(NoiseTextureHandle->QData());
+                if (BSResource::QAvailable(DetailNormalTextureHandle))
+                    pMaterial->spDetailNormalTexture = static_cast<NiTexture*>(DetailNormalTextureHandle->QData());
             }
             spProperty = spLandMesh->spShaderProperty;
         }

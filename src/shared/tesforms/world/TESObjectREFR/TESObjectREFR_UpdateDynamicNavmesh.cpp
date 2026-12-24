@@ -133,7 +133,7 @@ public:
     void SetPrecutActivation(unsigned int aFormID, BSNavmeshMath::OrientedBoundingBox& arOBB, bool aIsActive);
 };
 
-extern DynamicNavmesh* BSTSingletonSDMBase_pinstanceS_55;
+extern DynamicNavmesh* BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
 
 namespace Workshop
 {
@@ -179,7 +179,7 @@ public:
 void TESObjectREFR::UpdateDynamicNavmesh(bool aIsActive)
 {
     // Skip actors (form type 0x41): the engine tests the cast pointer, not the type.
-    if (!BSTSingletonSDMBase_pinstanceS_55 || (cFormType == 0x41 ? this : 0))
+    if (!BSTSingletonSDMBase_pinstanceS_DynamicNavmesh || (cFormType == 0x41 ? this : 0))
         return;
     if (data.pObjectReference && data.pObjectReference->IsMarker())
         return;
@@ -206,12 +206,12 @@ void TESObjectREFR::UpdateDynamicNavmesh(bool aIsActive)
             obb.Transform = parentXF;
             obb.MinLocalPos = GetBoundMin();
             obb.MaxLocalPos = GetBoundMax();
-            DynamicNavmesh* pDynamicNavmesh = BSTSingletonSDMBase_pinstanceS_55;
+            DynamicNavmesh* pDynamicNavmesh = BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
             pDynamicNavmesh->AddNavmeshForObject(this, spnewNavmesh, obb, Workshop::GetNavmeshLayer(this));
         }
         else
         {
-            BSTSingletonSDMBase_pinstanceS_55->RemoveNavmeshesForObject(this);
+            BSTSingletonSDMBase_pinstanceS_DynamicNavmesh->RemoveNavmeshesForObject(this);
         }
     }
     else if (Workshop::WorkshopCanScrapRef(*this, true) || Workshop::WorkshopCanCreateRef(0, *this))
@@ -222,6 +222,6 @@ void TESObjectREFR::UpdateDynamicNavmesh(bool aIsActive)
         obb.Transform.m_fScale = GetScale();
         obb.MinLocalPos = GetBoundMin();
         obb.MaxLocalPos = GetBoundMax();
-        BSTSingletonSDMBase_pinstanceS_55->SetPrecutActivation(iFormID, obb, aIsActive);
+        BSTSingletonSDMBase_pinstanceS_DynamicNavmesh->SetPrecutActivation(iFormID, obb, aIsActive);
     }
 }

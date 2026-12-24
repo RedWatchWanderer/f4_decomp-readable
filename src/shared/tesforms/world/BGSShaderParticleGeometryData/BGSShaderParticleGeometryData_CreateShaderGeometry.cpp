@@ -50,7 +50,7 @@ class NiAVObject;
 class BSFixedString;
 
 // NiObjectNET::SetName, called with the property and the material name
-void NiObjectNET_SetName_NiObjectNET(void* apObject, const BSFixedString& arName);
+void NiObjectNET_SetName(void* apObject, const BSFixedString& arName);
 
 class BSGeometry : public NiRefObject
 {
@@ -937,7 +937,7 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float afWindMagnitude, 
     MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pColors);
 
     BSEffectShaderProperty* pEffectShader = new BSEffectShaderProperty;
-    NiObjectNET_SetName_NiObjectNET(pEffectShader, MaterialName);
+    NiObjectNET_SetName(pEffectShader, MaterialName);
     if (pEffectShader)
         pEffectShader->SetupGeometry(pGeom);
     pGeom->spProperties[1] = pEffectShader;

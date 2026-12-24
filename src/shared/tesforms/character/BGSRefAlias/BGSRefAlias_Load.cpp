@@ -104,12 +104,12 @@ extern "C" ContainerObject* TESContainer_AddObject_CONTAINER_OBJECT_FILE(void*, 
 extern "C" ContainerObject* plastloaded_BGSRefAlias;     // the container entry being read
 
 // Tags the allocations of one scope with a memory context.
-extern "C" __declspec(thread) unsigned etMemContextS_2;
+extern "C" __declspec(thread) unsigned etMemContextS;
 class MemoryContextScope
 {
 public:
-    explicit MemoryContextScope(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    explicit MemoryContextScope(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 private:
     unsigned previous;
 };
@@ -287,32 +287,32 @@ extern KeywordMap BGSRefAlias_AllKeywordDataMap_at_8;
 extern MessageMap BGSRefAlias_AllDisplayNamesMap_at_8;
 extern OverridePackMap BGSRefAlias_AllOverridePacksMap_at_8;
 extern KeywordDataMap BGSRefAlias_AllLinkedAliasAMap_at_8;
-void BSTScatterTableBase_Rehash_BGSLocAlias(ForceIntoMap*);
-void BSTScatterTableBase_Rehash_BGSRefAlias_9(ContainerMap*);
-void BSTScatterTableBase_Rehash_BGSRefAlias(SpellMap*);
-void BSTScatterTableBase_Rehash_BGSRefAlias_2(FactionMap*);
-void BSTScatterTableBase_Rehash_BGSRefAlias_3(PackageMap*);
-void BSTScatterTableBase_Rehash_BGSRefAlias_5(KeywordMap*);
-void BSTScatterTableBase_Rehash_BGSRefAlias_6(MessageMap*);
-void BSTScatterTableBase_Rehash_BGSRefAlias_7(OverridePackMap*);
-void BSTScatterTableBase_Rehash_BGSRefAlias_4(KeywordDataMap*);
+void BSTScatterTableBase_Rehash_BGSBaseAlias_uint(ForceIntoMap*);
+void BSTScatterTableBase_Rehash_BGSRefAlias_TESContainer(ContainerMap*);
+void BSTScatterTableBase_Rehash_SpellItem(SpellMap*);
+void BSTScatterTableBase_Rehash_BGSRefAlias_TESFaction(FactionMap*);
+void BSTScatterTableBase_Rehash_TESPackage(PackageMap*);
+void BSTScatterTableBase_Rehash_BGSRefAlias_BGSKeywordForm(KeywordMap*);
+void BSTScatterTableBase_Rehash_BGSMessage(MessageMap*);
+void BSTScatterTableBase_Rehash_BGSOverridePackCollection(OverridePackMap*);
+void BSTScatterTableBase_Rehash_BGSRefAlias_BGSKeyword(KeywordDataMap*);
 }
-inline void Rehash(ForceIntoMap& map) { BSTScatterTableBase_Rehash_BGSLocAlias(&map); }
-inline void Rehash(ContainerMap& map) { BSTScatterTableBase_Rehash_BGSRefAlias_9(&map); }
-inline void Rehash(SpellMap& map) { BSTScatterTableBase_Rehash_BGSRefAlias(&map); }
-inline void Rehash(FactionMap& map) { BSTScatterTableBase_Rehash_BGSRefAlias_2(&map); }
-inline void Rehash(PackageMap& map) { BSTScatterTableBase_Rehash_BGSRefAlias_3(&map); }
-inline void Rehash(KeywordMap& map) { BSTScatterTableBase_Rehash_BGSRefAlias_5(&map); }
-inline void Rehash(MessageMap& map) { BSTScatterTableBase_Rehash_BGSRefAlias_6(&map); }
-inline void Rehash(OverridePackMap& map) { BSTScatterTableBase_Rehash_BGSRefAlias_7(&map); }
-inline void Rehash(KeywordDataMap& map) { BSTScatterTableBase_Rehash_BGSRefAlias_4(&map); }
+inline void Rehash(ForceIntoMap& map) { BSTScatterTableBase_Rehash_BGSBaseAlias_uint(&map); }
+inline void Rehash(ContainerMap& map) { BSTScatterTableBase_Rehash_BGSRefAlias_TESContainer(&map); }
+inline void Rehash(SpellMap& map) { BSTScatterTableBase_Rehash_SpellItem(&map); }
+inline void Rehash(FactionMap& map) { BSTScatterTableBase_Rehash_BGSRefAlias_TESFaction(&map); }
+inline void Rehash(PackageMap& map) { BSTScatterTableBase_Rehash_TESPackage(&map); }
+inline void Rehash(KeywordMap& map) { BSTScatterTableBase_Rehash_BGSRefAlias_BGSKeywordForm(&map); }
+inline void Rehash(MessageMap& map) { BSTScatterTableBase_Rehash_BGSMessage(&map); }
+inline void Rehash(OverridePackMap& map) { BSTScatterTableBase_Rehash_BGSOverridePackCollection(&map); }
+inline void Rehash(KeywordDataMap& map) { BSTScatterTableBase_Rehash_BGSRefAlias_BGSKeyword(&map); }
 template <class K, class T> __forceinline bool InsertEntry(ScatterTable<K, T>& map, typename ScatterTable<K, T>::Entry* entries, unsigned hash, const K& key, const T& value, NoOpPreviousValue&) { return map.Insert(entries, hash, key, value); }
-extern "C" bool BSTScatterTableKernel_SetAt_BGSRefAlias_2(FactionMap* map, FactionMap::Entry* entries, unsigned hash, const BGSRefAlias* const& key, FactionArray* const& value, NoOpPreviousValue&) { return map->Insert(entries, hash, key, value); }
-extern "C" bool BSTScatterTableKernel_SetAt_BGSRefAlias_3(PackageMap* map, PackageMap::Entry* entries, unsigned hash, const BGSRefAlias* const& key, PackageArray* const& value, NoOpPreviousValue&) { return map->Insert(entries, hash, key, value); }
-extern "C" bool BSTScatterTableKernel_SetAt_BGSLocAlias(ForceIntoMap* map, ForceIntoMap::Entry* entries, unsigned hash, const BGSBaseAlias* const& key, const unsigned& value, NoOpPreviousValue&) { return map->Insert(entries, hash, key, value); }
-inline bool InsertEntry(FactionMap& map, FactionMap::Entry* entries, unsigned hash, const BGSRefAlias* const& key, FactionArray* const& value, NoOpPreviousValue& previous) { return BSTScatterTableKernel_SetAt_BGSRefAlias_2(&map, entries, hash, key, value, previous); }
-inline bool InsertEntry(PackageMap& map, PackageMap::Entry* entries, unsigned hash, const BGSRefAlias* const& key, PackageArray* const& value, NoOpPreviousValue& previous) { return BSTScatterTableKernel_SetAt_BGSRefAlias_3(&map, entries, hash, key, value, previous); }
-inline bool InsertEntry(ForceIntoMap& map, ForceIntoMap::Entry* entries, unsigned hash, const BGSBaseAlias* const& key, const unsigned& value, NoOpPreviousValue& previous) { return BSTScatterTableKernel_SetAt_BGSLocAlias(&map, entries, hash, key, value, previous); }
+extern "C" bool BSTScatterTableKernel_SetAt_BGSRefAlias_BSTArray_TESFaction_NoOpPreviousValueFunctor(FactionMap* map, FactionMap::Entry* entries, unsigned hash, const BGSRefAlias* const& key, FactionArray* const& value, NoOpPreviousValue&) { return map->Insert(entries, hash, key, value); }
+extern "C" bool BSTScatterTableKernel_SetAt_BGSRefAlias_BSTArray_TESPackage_NoOpPreviousValueFunctor(PackageMap* map, PackageMap::Entry* entries, unsigned hash, const BGSRefAlias* const& key, PackageArray* const& value, NoOpPreviousValue&) { return map->Insert(entries, hash, key, value); }
+extern "C" bool BSTScatterTableKernel_SetAt_BGSBaseAlias_NoOpPreviousValueFunctor(ForceIntoMap* map, ForceIntoMap::Entry* entries, unsigned hash, const BGSBaseAlias* const& key, const unsigned& value, NoOpPreviousValue&) { return map->Insert(entries, hash, key, value); }
+inline bool InsertEntry(FactionMap& map, FactionMap::Entry* entries, unsigned hash, const BGSRefAlias* const& key, FactionArray* const& value, NoOpPreviousValue& previous) { return BSTScatterTableKernel_SetAt_BGSRefAlias_BSTArray_TESFaction_NoOpPreviousValueFunctor(&map, entries, hash, key, value, previous); }
+inline bool InsertEntry(PackageMap& map, PackageMap::Entry* entries, unsigned hash, const BGSRefAlias* const& key, PackageArray* const& value, NoOpPreviousValue& previous) { return BSTScatterTableKernel_SetAt_BGSRefAlias_BSTArray_TESPackage_NoOpPreviousValueFunctor(&map, entries, hash, key, value, previous); }
+inline bool InsertEntry(ForceIntoMap& map, ForceIntoMap::Entry* entries, unsigned hash, const BGSBaseAlias* const& key, const unsigned& value, NoOpPreviousValue& previous) { return BSTScatterTableKernel_SetAt_BGSBaseAlias_NoOpPreviousValueFunctor(&map, entries, hash, key, value, previous); }
 
 // ---- the alias
 struct ReferenceHandle { unsigned uiBits; };

@@ -130,7 +130,7 @@ extern "C" void BSVisit_TraverseScenegraphAVObjects_lambda_8a26fdde(NiAVObject*,
 extern "C" void BSVisit_TraverseScenegraphAVObjects_lambda_3b1c5883(NiAVObject*, void*) throw();
 
 extern "C" NiAVObject* BSShaderManager_St;
-extern "C" BSFixedString objname_TESScriptFunctions_Console;
+extern "C" BSFixedString objname;
 extern "C" unsigned int S38_TESScriptFunctions_Console;
 extern "C" void atexit_Script_ShowLightBounds_objname();
 
@@ -204,7 +204,7 @@ bool Script::ShowLightBounds(
 
     if (!(S38_TESScriptFunctions_Console & 1)) {
         S38_TESScriptFunctions_Console |= 1;
-        new (&objname_TESScriptFunctions_Console) BSFixedString("Debug Light Radius Geometry");
+        new (&objname) BSFixedString("Debug Light Radius Geometry");
         atexit(&atexit_Script_ShowLightBounds_objname);
     }
 

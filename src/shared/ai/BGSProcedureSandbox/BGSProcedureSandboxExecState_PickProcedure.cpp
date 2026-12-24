@@ -82,9 +82,9 @@ extern const ActorHandle& TESObjectREFR_GetMarkerUser(const TESObjectREFR *, Act
 // SetTarget also takes a pointer to a temporary copy of the handle.
 extern void AIProcess_SetTarget(AIProcess *, Actor *, const ObjectRefHandle&);
 extern void BSTArrayBase_ctor(BSTArrayBase *);
-extern void SubgraphIdentifier_ctor_void(SubgraphIdentifier *);
+extern void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier *);
 extern float AITimer_fTimer;
-extern Calendar *BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
 extern const int BGSProcedureSandboxExecState_ProceduresForActivities[];
 struct HandleEntry {
   unsigned iHandleEntryBits;
@@ -216,7 +216,7 @@ struct EntryData {
   const TESIdleForm *idle;
   SubgraphIdentifier subgraph;
   float angle, left, right;
-  EntryData() { SubgraphIdentifier_ctor_void(&subgraph); }
+  EntryData() { SubgraphIdentifier_ctor_BSSubGraphDataTypes(&subgraph); }
 };
 struct SandboxFurnitureInfo {
   unsigned status;
@@ -404,14 +404,14 @@ unsigned BGSProcedureSandboxExecState::PickProcedure(
           }
         }
         AIProcess_SetTarget(arActor.pCurrentProcess, &arActor, ObjectRefHandle(hCurrentTargetObject));
-        fLastTimeChanged = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34);
+        fLastTimeChanged = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
         eState = 1;
       }
       if (eProcedure == -1)
         bShouldPickNewProcedure = true;
       else if (sameProcedure) {
         fProcedureDuration = AiFormulas_ComputeRandomSandboxSubProcessDuration(fEnergy, eProcedure);
-        fLastTimeChanged = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34);
+        fLastTimeChanged = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
       }
     } else {
       bShouldPickNewProcedure = true;

@@ -258,7 +258,7 @@ struct TESRace_Fields
     unsigned int uiFlags; // 0x1a0
 };
 
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
 extern float appTimer_fDelta;
 extern float fFleeIsSafeTimer_uValue_str;
@@ -394,7 +394,7 @@ void AIProcess::ProcessFlee_MiddleHigh(Actor* apActor)
                     spfleeRequest->ucTraversalFlags = Actor_GetTraversalFlags(apActor);
                     {
                         PathingLocationTemp kLoc;
-                        spfleeRequest->SetStartLocation(*Pathing_MakePathingLocation_Actor(BSTSingletonSDMBase_pinstanceS_3, &kLoc, apActor));
+                        spfleeRequest->SetStartLocation(*Pathing_MakePathingLocation_Actor(BSTSingletonSDMBase_pinstanceS_Pathing, &kLoc, apActor));
                     }
                     {
                         PathingRequestFlee* pReq = spfleeRequest;

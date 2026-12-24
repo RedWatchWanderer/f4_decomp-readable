@@ -44,9 +44,9 @@ struct png_info_def
 typedef struct png_struct_def *png_structp;
 typedef struct png_info_def *png_infop;
 
-__declspec(noreturn) void png_error_2(png_structp png_ptr, const char *message);  /* png_error */
+__declspec(noreturn) void png_error(png_structp png_ptr, const char *message);  /* png_error */
 void png_warning(png_structp png_ptr, const char *message);
-void png_read_data_2(png_structp png_ptr, png_byte *data, png_size_t length);        /* png_read_data */
+void png_read_data(png_structp png_ptr, png_byte *data, png_size_t length);        /* png_read_data */
 void png_calculate_crc(png_structp png_ptr, const png_byte *data, png_size_t length);
 int png_crc_finish(png_structp png_ptr, png_uint_32 skip);
 void png_set_bKGD(png_structp png_ptr, png_infop info_ptr, struct png_color_16 *background);
@@ -63,7 +63,7 @@ void png_handle_bKGD(png_structp png_ptr, png_infop info_ptr, png_uint_32 length
     struct png_color_16 background;
 
     if (!(png_ptr->mode & 0x01))
-        png_error_2(png_ptr, "Missing IHDR before bKGD");
+        png_error(png_ptr, "Missing IHDR before bKGD");
 
     else if (png_ptr->mode & 0x04)
     {
@@ -100,7 +100,7 @@ void png_handle_bKGD(png_structp png_ptr, png_infop info_ptr, png_uint_32 length
         return;
     }
 
-    png_read_data_2(png_ptr, buf, truelen);
+    png_read_data(png_ptr, buf, truelen);
     png_calculate_crc(png_ptr, buf, truelen);
 
     if (png_crc_finish(png_ptr, 0))

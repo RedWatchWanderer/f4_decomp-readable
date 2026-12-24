@@ -89,16 +89,16 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 BSTGlobalEvent::EventSource<ColorUpdateEvent >* BSTGlobalEvent_EventSource_ColorUpdateEvent_ctor(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<ColorUpdateEvent >* BSTSingletonSDMBase_pinstanceS_176;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_75[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<ColorUpdateEvent >* BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_ColorUpdateEvent[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<ColorUpdateEvent >(BSTEventSink<ColorUpdateEvent >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_176) {
-        BSTSingletonSDMBase_pinstanceS_176 = BSTGlobalEvent_EventSource_ColorUpdateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_75, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent) {
+        BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent = BSTGlobalEvent_EventSource_ColorUpdateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_ColorUpdateEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_176->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent->RegisterSink(sink);
 }

@@ -12,7 +12,7 @@ extern "C" {
     void bnet_BaseHttpRequest_AddFingerprint(void* self);
 }
 
-void bnet_BaseHttpRequest_AddUserToken_bnet_User(void* self, const void*);
+void bnet_BaseHttpRequest_AddUserToken_User(void* self, const void*);
 
 struct _bnet_HttpRequest_bnet_Callback_bool_bnet_HttpResponseInfo_ctor {
     _bnet_HttpRequest_bnet_Callback_bool_bnet_HttpResponseInfo_ctor(uint32_t, const void*, const void*, uint32_t, const void*, bool);
@@ -37,7 +37,7 @@ VerifyLinkRequest::VerifyLinkRequest(const void* arg2, const void* arg3, const u
 {
     bnet_BaseHttpRequest_AddBNETorBEAMKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
-    bnet_BaseHttpRequest_AddUserToken_bnet_User(this, arg3);
+    bnet_BaseHttpRequest_AddUserToken_User(this, arg3);
 }
 
 } // namespace bnet
@@ -75,7 +75,7 @@ HttpRequest::~HttpRequest() {
 // @f4 0x14265d730
 namespace ns_bnet_VerifyLinkRequest_GetAdditionalInfo {
 // The singleton returned for the alternate object type.  src: reasoned name
-extern "C" char string_2927[];
+extern "C" char str_Possible_causes_Invalid_or_missing_X_Cli_3[];
 
 extern "C" char* bnet_BaseHttpRequest_GetAdditionalInfo(void* self, uint32_t type);
 
@@ -89,7 +89,7 @@ struct Host {
 char* bnet_VerifyLinkRequest_GetAdditionalInfo(Host* self, uint32_t type)
 {
     if (type == 0x191)
-        return string_2927;
+        return str_Possible_causes_Invalid_or_missing_X_Cli_3;
 
     char* data = self->data;
     if (data != NULL)

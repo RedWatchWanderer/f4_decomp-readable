@@ -5,10 +5,12 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <stdint.h>
+#include <xmmintrin.h>
+#include <string.h>
 
 // @f4 0x1424cac60
-namespace ns_BSPathingNode_ctor_void {
-extern void BSPathingLocation_ctor_void(void*);
+namespace ns_BSPathingNode_ctor {
+extern void BSPathingLocation_ctor(void*);
 
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -18,21 +20,21 @@ public:
     char pad2[4];           // Q4 debt (0x2c-0x2f)
     uint64_t f30;           // +0x30
 
-    Cls* BSPathingNode_ctor_void();
+    Cls* BSPathingNode_ctor();
 };
 
-Cls* Cls::BSPathingNode_ctor_void()
+Cls* Cls::BSPathingNode_ctor()
 {
-    BSPathingLocation_ctor_void(this);
+    BSPathingLocation_ctor(this);
     f30 = 0;
     f2b = 0;
     return this;
 }
-}   // namespace ns_BSPathingNode_ctor_void
+}   // namespace ns_BSPathingNode_ctor
 
 // @f4 0x1424cac90
-namespace ns_BSPathingNode_ctor_BSPathingNode {
-extern "C" void BSPathingLocation_ctor_BSPathingLocation(void* self, void* other);
+namespace ns_BSPathingNode_ctor_2 {
+extern "C" void BSPathingLocation_ctor_2(void* self, void* other);
 
 struct RefCounted {
     uint32_t unk00;
@@ -48,9 +50,9 @@ struct Obj {
     uint32_t unk40;
 };
 
-extern "C" Obj* BSPathingNode_ctor_BSPathingNode(Obj* self, Obj* other)
+extern "C" Obj* BSPathingNode_ctor_2(Obj* self, Obj* other)
 {
-    BSPathingLocation_ctor_BSPathingLocation(self, other);
+    BSPathingLocation_ctor_2(self, other);
     self->ptr30 = other->ptr30;
     if (other->ptr30 != nullptr) {
         _InterlockedIncrement(&other->ptr30->refCount);
@@ -60,11 +62,11 @@ extern "C" Obj* BSPathingNode_ctor_BSPathingNode(Obj* self, Obj* other)
     self->unk40 = other->unk40;
     return self;
 }
-}   // namespace ns_BSPathingNode_ctor_BSPathingNode
+}   // namespace ns_BSPathingNode_ctor_2
 
 // @f4 0x1424cace0
 namespace ns_BSPathingNode_ctor_BSPathingLocation_NiPoint3 {
-extern "C" void BSPathingLocation_ctor_BSPathingLocation(void* self);
+extern "C" void BSPathingLocation_ctor_2(void* self);
 
 struct Sub {
     uint32_t unk00;
@@ -84,7 +86,7 @@ struct Cls {
 
 extern "C" Cls* BSPathingNode_ctor_BSPathingLocation_NiPoint3(Cls* self, void* a2, Sub* src)
 {
-    BSPathingLocation_ctor_BSPathingLocation(self);
+    BSPathingLocation_ctor_2(self);
     uint32_t v0 = src->unk00;
     self->unk30 = nullptr;
     self->unk38 = v0;
@@ -98,7 +100,7 @@ extern "C" Cls* BSPathingNode_ctor_BSPathingLocation_NiPoint3(Cls* self, void* a
 }   // namespace ns_BSPathingNode_ctor_BSPathingLocation_NiPoint3
 
 // @f4 0x1424cad30
-namespace ns_BSPathingNode_ctor_BSPathingNode_2 {
+namespace ns_BSPathingNode_ctor_BSPathingDoor {
 struct Object {
     uint8_t field00[0x30];
 };
@@ -129,7 +131,7 @@ struct Vec3 {
     uint32_t z;
 };
 
-void BSPathingLocation_ctor_BSPathingLocation(Object* self, const Object* other);
+void BSPathingLocation_ctor_2(Object* self, const Object* other);
 void MemoryManager_UpdateInitState(void* lock, int* state);
 void* MemoryManager_Allocate(void* lock, uint32_t size, uint32_t flags, uint32_t extra);
 Object2* MovementMessageActivateDoor_ctor(Object2* self, const RefCountedPtr* source);
@@ -137,9 +139,9 @@ Object2* MovementMessageActivateDoor_ctor(Object2* self, const RefCountedPtr* so
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-Message* BSPathingNode_ctor_BSPathingNode_2(Message* self, const Object* location, const RefCountedPtr* door, const Vec3* position)
+Message* BSPathingNode_ctor_BSPathingDoor(Message* self, const Object* location, const RefCountedPtr* door, const Vec3* position)
 {
-    BSPathingLocation_ctor_BSPathingLocation(reinterpret_cast<Object*>(self), location);
+    BSPathingLocation_ctor_2(reinterpret_cast<Object*>(self), location);
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -160,10 +162,10 @@ Message* BSPathingNode_ctor_BSPathingNode_2(Message* self, const Object* locatio
 
     return self;
 }
-}   // namespace ns_BSPathingNode_ctor_BSPathingNode_2
+}   // namespace ns_BSPathingNode_ctor_BSPathingDoor
 
 // @f4 0x1424cadd0
-namespace ns_BSPathingNode_ctor_BSPathingNode_3 {
+namespace ns_BSPathingNode_ctor_MovementMessage {
 class NiRefObject
 {
 public:
@@ -191,20 +193,20 @@ struct RecordBase
 };
 
 // Copy constructor of the base record.
-RecordBase* BSPathingLocation_ctor_BSPathingLocation(RecordBase* self, const RecordBase& other);
+RecordBase* BSPathingLocation_ctor_2(RecordBase* self, const RecordBase& other);
 
 struct PlacedRecord : RecordBase
 {
     ObjectPointer object;  // 30
     NiPoint3 position;     // 38
 
-    PlacedRecord* BSPathingNode_ctor_BSPathingNode_3(const RecordBase& base, const ObjectPointer& source, const NiPoint3& point);
+    PlacedRecord* BSPathingNode_ctor_MovementMessage(const RecordBase& base, const ObjectPointer& source, const NiPoint3& point);
 };
 
 // Builds the record from a base record, a counted object reference and a position.
-PlacedRecord* PlacedRecord::BSPathingNode_ctor_BSPathingNode_3(const RecordBase& base, const ObjectPointer& source, const NiPoint3& point)
+PlacedRecord* PlacedRecord::BSPathingNode_ctor_MovementMessage(const RecordBase& base, const ObjectPointer& source, const NiPoint3& point)
 {
-    BSPathingLocation_ctor_BSPathingLocation(this, base);
+    BSPathingLocation_ctor_2(this, base);
     object.object = source.object;
     if (source.object)
         _InterlockedIncrement(&source.object->refCount);
@@ -214,7 +216,7 @@ PlacedRecord* PlacedRecord::BSPathingNode_ctor_BSPathingNode_3(const RecordBase&
     unk2B = 0;
     return this;
 }
-}   // namespace ns_BSPathingNode_ctor_BSPathingNode_3
+}   // namespace ns_BSPathingNode_ctor_MovementMessage
 
 // @f4 0x1424cae30
 namespace ns_BSPathingNode_dtor {
@@ -277,13 +279,13 @@ struct BSPathingNode
 };
 
 void BSPathingLocation_Read(BSPathingNode* self, BSPathingStreamRead& arStream);
-void BSTPathingFactoryManager_Read_MovementControllerNPC(BSPathingStreamRead& arStream, void*& spActionAtNode);
+void BSTPathingFactoryManager_Read_MovementMessage(BSPathingStreamRead& arStream, void*& spActionAtNode);
 
 void BSPathingNode::Read(BSPathingStreamRead& arStream)
 {
     BSPathingLocation_Read(this, arStream);
     Tangent.Read(arStream);
-    return BSTPathingFactoryManager_Read_MovementControllerNPC(arStream, spActionAtNode);
+    return BSTPathingFactoryManager_Read_MovementMessage(arStream, spActionAtNode);
 }
 }   // namespace ns_BSPathingNode_Read
 
@@ -390,6 +392,191 @@ BSPathingNode* BSPathingNode::Copy() const
     return new BSPathingNode(*this);
 }
 }   // namespace ns_BSPathingNode_Copy
+
+// @f4 0x1424cb020
+namespace ns_BSPathingNode_SetActionAtNode {
+struct Counted {
+    virtual void DeletingDestructor(uint32_t flags);
+    volatile long refCount;
+};
+
+// Assigns a reference-counted pointer to the member at +0x30: takes a reference on the new object and releases the
+// old one (the last reference destroys it).
+void BSPathingNode_SetActionAtNode(char* object, Counted* const* source)
+{
+    Counted* incoming = *source;
+    Counted* old = *reinterpret_cast<Counted**>(object + 0x30);
+    if (incoming != old) {
+        if (incoming) {
+            _InterlockedIncrement(&incoming->refCount);
+        }
+        *reinterpret_cast<Counted**>(object + 0x30) = incoming;
+        if (old && _InterlockedDecrement(&old->refCount) == 0) {
+            old->DeletingDestructor(1);
+        }
+    }
+}
+}   // namespace ns_BSPathingNode_SetActionAtNode
+
+// @f4 0x1424cb060
+namespace ns_BSPathingNode_IsTeleportDoorNode {
+struct Source {
+    virtual void Unused0();
+    virtual void Unused1();
+    virtual uint32_t GetId();
+};
+
+uint32_t MovementMessageActivateDoor_GetClassType();
+
+// Answers whether the object's source (+0x30) reports the id MovementMessageActivateDoor_GetClassType returns.
+bool BSPathingNode_IsTeleportDoorNode(char* object)
+{
+    Source* source = *reinterpret_cast<Source**>(object + 0x30);
+    if (source) {
+        uint32_t id = source->GetId();
+        if (id == MovementMessageActivateDoor_GetClassType()) {
+            return true;
+        }
+    }
+    return false;
+}
+}   // namespace ns_BSPathingNode_IsTeleportDoorNode
+
+// @f4 0x1424cb0a0
+namespace ns_BSPathingNode_SetTeleportDoor {
+struct Object;
+struct Object2;
+struct Object3;
+struct Object4;
+struct Object5;
+
+struct Object
+{
+    Object2* m0; // +0x0
+};
+
+struct Object2
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual unsigned char vf10(void*);
+};
+
+struct Object3
+{
+    uint8_t pad0[0x30];
+    Object5* m30; // +0x30
+};
+
+struct Object4
+{
+    uint8_t pad0[0x8];
+    int m8; // +0x8
+};
+
+struct Object5
+{
+    virtual void* vf0(int);
+    int m8; // +0x8
+};
+
+
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void* MemoryManager_Allocate(void*, int, int, int);
+void* MemoryManager_UpdateInitState(void*, void*);
+void* BSPathingLocation_ctor(void*, void*);
+void* BSPathingLocation_dtor(void*);
+void* BSPathingLocation_SetLocation(void*, void*);
+Object4* MovementMessageActivateDoor_ctor(void*, void*);
+
+void BSPathingNode_SetTeleportDoor(Object3* apArg1, Object* apArg2)
+{
+    unsigned char tmp[48];
+    BSPathingLocation_ctor(tmp, apArg2);
+    if (apArg2->m0 != 0)
+    {
+        unsigned char result2 = apArg2->m0->vf10(tmp);
+        if (result2 != 0)
+        {
+            BSPathingLocation_SetLocation(apArg1, tmp);
+        }
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        void* result5 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
+        Object4* value7 = (Object4*)result5;
+        if (result5 != 0)
+        {
+            Object4* result6 = (Object4*)(MovementMessageActivateDoor_ctor(result5, apArg2));
+            value7 = result6;
+        }
+        if ((void*)value7 != (void*)apArg1->m30)
+        {
+            Object5* value9 = apArg1->m30;
+            if (value7 != 0)
+            {
+                void* value8 = apArg1->m30;
+                _InterlockedIncrement((long*)&value7->m8);
+                value9 = (Object5*)value8;
+            }
+            apArg1->m30 = (Object5*)value7;
+            if (value9 != 0)
+            {
+                if (_InterlockedDecrement((long*)&value9->m8) == 0)
+                {
+                    value9->vf0(1);
+                }
+            }
+        }
+    }
+    BSPathingLocation_dtor(tmp);
+}
+}   // namespace ns_BSPathingNode_SetTeleportDoor
+
+// @f4 0x1424cb170
+namespace ns_BSPathingNode_GetActionAtNode {
+struct Object
+{
+    virtual void DeleteThis(uint32_t flags);
+    volatile long refCount;         // 0x08
+};
+
+struct Source
+{
+    char pad00[0x30];
+    Object* object;       // 0x30
+
+    bool BSPathingNode_GetActionAtNode(Object** out);
+};
+
+bool Source::BSPathingNode_GetActionAtNode(Object** out)
+{
+    Object* newObj = object;
+    if (newObj)
+    {
+        Object* old = *out;
+        if (newObj != old)
+        {
+            _InterlockedIncrement(&newObj->refCount);
+            *out = newObj;
+            if (old && _InterlockedDecrement(&old->refCount) == 0)
+                old->DeleteThis(1);
+        }
+        return true;
+    }
+    return false;
+}
+}   // namespace ns_BSPathingNode_GetActionAtNode
 
 // @f4 0x142b39120
 namespace ns_init_DEG_15_BSPathingNode {

@@ -119,7 +119,7 @@ class ResourceEntry
     unsigned id, type, extension, state;
 };
 // The queue receives its own address and the released entry, both by pointer.
-extern void BSResource_EntryQueue_Push_BGSProcedureHeadtrack(void *queue, void *entry);
+extern void BSResource_EntryQueue_Push_LipSynchAnim(void *queue, void *entry);
 struct ResourceDB
 {
     char database[0x2700];
@@ -131,30 +131,30 @@ struct ResourceDB
             ResourceEntry *head, **tail;
         } queues[2];
         volatile unsigned currentQueue;
-        void enqueue(ResourceEntry *released, unsigned bucket) { BSResource_EntryQueue_Push_BGSProcedureHeadtrack(&queues[bucket % 2], released); }
+        void enqueue(ResourceEntry *released, unsigned bucket) { BSResource_EntryQueue_Push_LipSynchAnim(&queues[bucket % 2], released); }
         void push(ResourceEntry *released) { enqueue(released, currentQueue + 1); }
     } releaseQueue;
 };
-extern ResourceDB *BSTSingletonSDMBase_pinstanceS_22;
+extern ResourceDB *BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
 class TopicManager
 {
   public:
     char state[0x4c];
     bool menuOpen;
 };
-extern TopicManager *BSTSingletonSDMBase_pinstanceS_7;
+extern TopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern Actor *TESObjectREFR_pPlayerRefr;
 extern PlayerCharacter *pPlayer_2;
-extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_6;
-extern SubtitleManager *BSTSingletonSDMBase_pinstanceS_38;
+extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern SubtitleManager *BSTSingletonSDMBase_pinstanceS_SubtitleManager;
 extern unsigned LipSynchAnimDB_LipVoiceID_uiExt;
 extern float fAIDefaultSpeechMult_uValue_str, fAIHeadTrackResetPositionTimer_uValue_str;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext
 {
     unsigned previous;
-    MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 0x72; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    MemoryContext() : previous(etMemContextS) { etMemContextS = 0x72; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 namespace BSResource
 {
@@ -178,7 +178,7 @@ extern bool Actor_IsEating(Actor *self);
 extern bool AIProcess_StopCurrentIdle(AIProcess *self, class Actor &arActor, bool abInstant, bool abKillFlavor);
 // The limb index travels as a 32-bit enum.
 extern bool TESObjectREFR_GetDismembered(TESObjectREFR *self, int aeLimb);
-extern class TESPackage *AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess *self);
+extern class TESPackage *AIProcess_GetPackageThatIsRunning_2(AIProcess *self);
 extern class BGSSoundOutput *AIProcess_GetSoundOutPutModel(AIProcess const *self);
 extern class BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 extern class BSAudio &BSAudioManager_QInstance();
@@ -209,7 +209,7 @@ extern bool BSSoundHandle_Play(BSSoundHandle *self);
 extern float BSFaceGenAnimationData_GetSpeechDelay();
 extern unsigned __int64 BSSoundHandle_GetDuration(BSSoundHandle const *self);
 // Replication and release use addresses of handles and entries.
-extern void BSResource_Replicate_Actor(void *arDest, void *arSource);
+extern void BSResource_Replicate_LipSynchAnim(void *arDest, void *arSource);
 extern void AIProcess_SetFacesLipSynchResourceAndSoundHandle(AIProcess *self, class Actor &arActor, void *arhAnim, class BSSoundHandle ahSound);
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void *apEntry);
 
@@ -218,7 +218,7 @@ extern bool BSSoundHandle_PlayAfter(BSSoundHandle *self, unsigned __int64 aiDela
 extern void AIProcess_SetSoundHandle(AIProcess *self, int aeType, class BSSoundHandle const &aSound);
 extern void AIProcess_SetHeadTrackOffsetTimer(AIProcess *self, float afTime);
 extern int TESActorBase_GetSex(TESActorBase const *self);
-extern int BSsprintf_char_u_int64_char(char *apDest, unsigned __int64 auiSize, char const *apFormat, ...);
+extern int BSsprintf_char_uint64(char *apDest, unsigned __int64 auiSize, char const *apFormat, ...);
 extern bool AIProcess_TransitionToExpression(AIProcess *self, class Actor &arActor, class BSFixedString const &arExpression);
 static __forceinline bool soundInRange(Actor *actor, BGSSoundOutput *output)
 {
@@ -237,13 +237,13 @@ struct SoundPath
 struct LipHandle
 {
     ResourceEntry *entry;
-    explicit LipHandle(void *source) : entry(0) { BSResource_Replicate_Actor(this, source); }
+    explicit LipHandle(void *source) : entry(0) { BSResource_Replicate_LipSynchAnim(this, source); }
     ~LipHandle()
     {
         ResourceEntry *released = entry;
         if (released)
         {
-            ResourceDB *db = BSTSingletonSDMBase_pinstanceS_22;
+            ResourceDB *db = BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
             if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(released))
                 db->releaseQueue.push(released);
         }
@@ -263,7 +263,7 @@ float SpeakSoundFunction(Actor *actor, const char *apSoundFile, BSSoundHandle &a
                          BGSKeyword *apArchTypeAnimation, int aiStringLength, bool abSetEmotion,
                          BGSSoundOutput *apOutputModel, bool abQueue, bool abLip, bool abPCapcall)
 {
-    SubtitleManager_HideSubtitle(BSTSingletonSDMBase_pinstanceS_38, actor);
+    SubtitleManager_HideSubtitle(BSTSingletonSDMBase_pinstanceS_SubtitleManager, actor);
     DialogueItem *greeting = AIProcess_GetGreetingInfo(actor->pCurrentProcess);
     DialogueResponse *response = greeting ? DialogueItem_GetCurrentResponse(greeting) : 0;
     bool bflavoreplaying = false;
@@ -307,7 +307,7 @@ float SpeakSoundFunction(Actor *actor, const char *apSoundFile, BSSoundHandle &a
     {
         skip = true;
         if (actor->pCurrentProcess)
-            AIProcess_GetPackageThatIsRunning_AIProcess_2(actor->pCurrentProcess);
+            AIProcess_GetPackageThatIsRunning_2(actor->pCurrentProcess);
     }
     if (!apOutputModel)
     {
@@ -352,7 +352,7 @@ float SpeakSoundFunction(Actor *actor, const char *apSoundFile, BSSoundHandle &a
                 pending = false;
             if (AIProcess_GetLipFileFailed(actor->pCurrentProcess))
             {
-                if (BSTSingletonSDMBase_pinstanceS_7->menuOpen)
+                if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->menuOpen)
                     failedInMenu = true;
                 AIProcess_ClearLipAnim(actor->pCurrentProcess, actor);
             }
@@ -380,7 +380,7 @@ float SpeakSoundFunction(Actor *actor, const char *apSoundFile, BSSoundHandle &a
                            : actor->pCurrentProcess ? AIProcess_GetHeadNode(actor->pCurrentProcess)
                                                     : 0;
         BSSoundHandle_SetObjectToFollow(&aSoundHand, node ? node : get3D(actor));
-        ActorSounds_ApplyVoiceEffects(*actor, aSoundHand, PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_6, 0));
+        ActorSounds_ApplyVoiceEffects(*actor, aSoundHand, PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0));
 
         if (anim)
         {
@@ -421,7 +421,7 @@ float SpeakSoundFunction(Actor *actor, const char *apSoundFile, BSSoundHandle &a
             if (TESActorBase_GetSex(actorBase(actor)) == 1)
             {
                 char buffer[256];
-                BSsprintf_char_u_int64_char(buffer, sizeof(buffer), "Female%s", apArchTypeAnimation->name());
+                BSsprintf_char_uint64(buffer, sizeof(buffer), "Female%s", apArchTypeAnimation->name());
                 AIProcess *process = actor->pCurrentProcess;
                 applied = AIProcess_TransitionToExpression(process, *actor, BSFixedString(buffer));
             }

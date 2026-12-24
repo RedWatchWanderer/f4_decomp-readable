@@ -330,7 +330,7 @@ class BSTFactoryManager : public Singleton<BSTFactoryManager<K, C, N, Singleton>
 
 typedef BSTFactoryManager<unsigned int, IBSTCreator<CombatObjectBase>, 512, BSTSingletonImplicit> CombatObjectFactoryManager;
 
-IBSTCreator<CombatObjectBase>* BSTFactoryManager_GetFactory_CombatObject(CombatObjectFactoryManager& manager, const unsigned int& type);   // GetFactory
+IBSTCreator<CombatObjectBase>* BSTFactoryManager_GetFactory_CombatObjectBase(CombatObjectFactoryManager& manager, const unsigned int& type);   // GetFactory
 
 struct AITimeStamp {
     AITimeStamp(float time) : fTime(time) {}
@@ -362,7 +362,7 @@ void CombatThreatMap::AddThreat(const CombatThreatData& arThreatData)
     NiPointer<CombatThreat> spthreat;
     if (!ThreatMap.table.GetAt(arThreatData.pThreat->GetFormID(), spthreat)
         || spthreat->GetThreatType() != arThreatData.uiThreatType) {
-        IBSTCreator<CombatObjectBase>* creator = BSTFactoryManager_GetFactory_CombatObject(CombatObjectFactoryManager::QInstance(), arThreatData.uiThreatType);
+        IBSTCreator<CombatObjectBase>* creator = BSTFactoryManager_GetFactory_CombatObjectBase(CombatObjectFactoryManager::QInstance(), arThreatData.uiThreatType);
         spthreat = static_cast<CombatThreat*>(creator ? creator->Create() : 0);
         ThreatMap.table.SetAt(arThreatData.pThreat->GetFormID(), spthreat);
     }

@@ -6,7 +6,7 @@
 #include <math.h>
 
 // @f4 0x14211b780
-namespace ns_DebugText_GetDebugText_char_float_float_int {
+namespace ns_DebugText_GetDebugText_char {
 // src: PC_PDB_2019 0x14211b780 (BSMenu/DebugText.cpp)
 // DebugText::GetDebugText: copies the text printed at (afX, afY) with the given justification into apBuf, looking at
 // the queued print data first and then at the fixed table of debug text lines.
@@ -106,11 +106,11 @@ bool DebugText::GetDebugText(char* apBuf, float afX, float afY, int aiJustify)
     }
     return bFound;
 }
-}   // namespace ns_DebugText_GetDebugText_char_float_float_int
+}   // namespace ns_DebugText_GetDebugText_char
 
 // @f4 0x14211b8e0
-namespace ns_DebugText_GetDebugText_float_float_int {
-extern unsigned char string_2[];
+namespace ns_DebugText_GetDebugText {
+extern unsigned char str_empty[];
 extern unsigned char pDebugTextList_0_fY[];
 extern unsigned char pDebugTextList_at_18[];
 extern unsigned char DebugText_GetDebugText_data[];
@@ -157,17 +157,17 @@ __int64 DebugText_GetDebugText(__int64 obj, float x, float x2, int value)
     return 0;
     done:
     value3 = *(__int64*)((char*)*(__int64*)*(__int64*)((char*)ptr + (__int64)index2 * 8) + 0x18);
-    return value3 != 0 ? value3 : (__int64)string_2;
+    return value3 != 0 ? value3 : (__int64)str_empty;
     done2:
     value4 = (int)index;
     value5 = *(__int64*)((char*)(__int64)pDebugTextList_at_18 + (value4 + (value4 << 3)) * 8);
-    return value5 != 0 ? value5 : (__int64)string_2;
+    return value5 != 0 ? value5 : (__int64)str_empty;
 }
-}   // namespace ns_DebugText_GetDebugText_float_float_int
+}   // namespace ns_DebugText_GetDebugText
 
 // @f4 0x14211c190
-namespace ns_lambda_dd3fcfe4_operator_call {
-extern char string_2[];
+namespace ns_DebugText_lambda_dd3fcfe4_operator_call {
+extern char str_empty[];
 
 struct CallbackObject {
     virtual void unk00();
@@ -199,7 +199,7 @@ struct Source {
 
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* obj, const char* id, uint64_t value);
 
-bool lambda_dd3fcfe4_operator_call(Source* source, MatchTarget** targetPtr)
+bool DebugText_lambda_dd3fcfe4_operator_call(Source* source, MatchTarget** targetPtr)
 {
     MatchTarget* target = *targetPtr;
     if (target != 0 &&
@@ -208,15 +208,15 @@ bool lambda_dd3fcfe4_operator_call(Source* source, MatchTarget** targetPtr)
         target->value2 == *source->value2)
     {
         if (target->callback != 0)
-            target->callback->notify(string_2, -1);
+            target->callback->notify(str_empty, -1);
 
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(&(*targetPtr)->unk18, string_2, 0);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(&(*targetPtr)->unk18, str_empty, 0);
         *source->flag = 1;
     }
 
     return *source->flag == 0;
 }
-}   // namespace ns_lambda_dd3fcfe4_operator_call
+}   // namespace ns_DebugText_lambda_dd3fcfe4_operator_call
 
 // @f4 0x142b15c10
 namespace ns_init_ISQRT_ADDITIVE_CONSTANT_DebugText {

@@ -20,7 +20,7 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSDamageStage_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void BSRangeNode_ctor_void(Result1*);
+void BSRangeNode_ctor(Result1*);
 void BSRangeNode_CopyMembers(unsigned __int64, Result1*, unsigned __int64);
 
 Result1* BSDamageStage_CreateClone(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
@@ -33,7 +33,7 @@ Result1* BSDamageStage_CreateClone(unsigned __int64 auiArg0, unsigned __int64 au
 	Result1* v0;
 	if (r1)
 	{
-	BSRangeNode_ctor_void(r1);
+	BSRangeNode_ctor(r1);
 	r1->pVtable = BSDamageStage_vftable;
 	v0 = r1;
 	}
@@ -114,7 +114,7 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSDamageStage_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void BSRangeNode_ctor_void(Result1*);
+void BSRangeNode_ctor(Result1*);
 
 Result1* BSDamageStage_CreateObject()
 {
@@ -125,7 +125,7 @@ Result1* BSDamageStage_CreateObject()
 	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x150, 0x10, true));
 	if (r1)
 	{
-	BSRangeNode_ctor_void(r1);
+	BSRangeNode_ctor(r1);
 	r1->pVtable = BSDamageStage_vftable;
 	return r1;
 	}
@@ -208,12 +208,12 @@ struct CombatInventoryItem {
     CombatInventoryItem* BSDamageStage_ctor();
 };
 // Base class constructor.
-void BSRangeNode_ctor_void(CombatInventoryItem* item);
+void BSRangeNode_ctor(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
 CombatInventoryItem* CombatInventoryItem::BSDamageStage_ctor()
 {
-    BSRangeNode_ctor_void(this);
+    BSRangeNode_ctor(this);
     vftable = BSDamageStage_vftable;
     return this;
 }

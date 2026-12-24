@@ -48,7 +48,7 @@ public:
     virtual ~HttpRequest();
     void bnet_BaseHttpRequest_AddBNETKey();
     void bnet_BaseHttpRequest_AddFingerprint();
-    void bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(const void* options, bool enabled);
+    void bnet_BaseHttpRequest_AddUserToken_User_bool(const void* options, bool enabled);
 };
 typedef HttpRequest<Callback<UgcUploadDetailsCallbackValue,HttpResponseInfo> > UgcUploadDetailsRequestBase;
 class UgcContentUploadDetailsRequest : public UgcUploadDetailsRequestBase {
@@ -62,7 +62,7 @@ UgcContentUploadDetailsRequest::UgcContentUploadDetailsRequest(const void* optio
 {
     bnet_BaseHttpRequest_AddBNETKey();
     bnet_BaseHttpRequest_AddFingerprint();
-    bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(options, true);
+    bnet_BaseHttpRequest_AddUserToken_User_bool(options, true);
 }
 }
 }   // namespace ns_bnet_UgcContentUploadDetailsRequest_ctor
@@ -139,7 +139,7 @@ struct BNetHandler {
 
 extern "C" {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
-void bnet_HttpRequest_SetResponseInfo_4(BNetHandler* self, BNetHttpResponse* resp);
+void bnet_HttpRequest_SetResponseInfo_UgcUploadDetails(BNetHandler* self, BNetHttpResponse* resp);
 uint32_t bnet_HttpResponse_GetCode(BNetHttpResponse* resp);
 uint64_t bnet_StatusCodeToUslError(uint32_t status, uint32_t sub);
 bool bnet_HttpResponse_HasError(BNetHttpResponse* resp);
@@ -148,11 +148,11 @@ int bnet_ElementNode_GetNode(void* json, const char* key, void** outNode);
 BNetPayload* bnet_UgcUploadDetails_ctor(BNetPayload* self);
 __declspec(noalias) void bnet_impl_UniquePtrFactory_Create_bnet_UgcUploadDetails(BNetScopedData* self, void* ptr) throw(...);
 void bnet_UgcConverter_ConvertUploadDetails(void* node, void* dst, uint64_t* errCode, BNetErrorBuf* errBuf);
-void bnet_impl_UniquePtrFactory_StaticCast_26(bnet::UniquePtr<bnet::BaseCallback>* out, BNetResponseData** src) throw(...);
+void bnet_impl_UniquePtrFactory_StaticCast_UgcUploadDetails(bnet::UniquePtr<bnet::BaseCallback>* out, BNetResponseData** src) throw(...);
 }
 template <class T>
 inline bnet::UniquePtr<T>::UniquePtr(const bnet::UniquePtr<T>& other) {
-    bnet_impl_UniquePtrFactory_StaticCast_26(this, (BNetResponseData**)&other);
+    bnet_impl_UniquePtrFactory_StaticCast_UgcUploadDetails(this, (BNetResponseData**)&other);
 }
 
 
@@ -171,7 +171,7 @@ static inline BNetPayload* AllocPayload() {
 // Parses a BNet JSON response payload, logs errors on failure, and stores the parsed object in the result holder.
 // src: reasoned name
 bnet::UniquePtr<bnet::BaseCallback> BNetHandler::HandleResponse(BNetHttpResponse* resp) {
-    bnet_HttpRequest_SetResponseInfo_4(this, resp);
+    bnet_HttpRequest_SetResponseInfo_UgcUploadDetails(this, resp);
     uint32_t status = resp->statusCode;
     uint32_t sub = bnet_HttpResponse_GetCode(resp);
     uint64_t errCode = bnet_StatusCodeToUslError(status, sub);
@@ -256,7 +256,7 @@ public:
         m_dynamicBuffer.clear();
     }
     // Formats into the string (printf style).
-    NumberText& bnet_impl_detail_FixedString_format_5(const char* format, ...);
+    NumberText& bnet_impl_detail_FixedString_format_128_1(const char* format, ...);
 
     const char* c_str() const
     {
@@ -278,20 +278,20 @@ public:
     {
         m_buffer[0] = 0;
         m_dynamicBuffer.clear();
-        bnet_impl_detail_FixedString_Append_BSBNetAccountManager_3(text);
+        bnet_impl_detail_FixedString_Append_char_1024(text);
     }
     ~bnet_impl_FixedString_1024_1_1_bnet_impl_StdAllocator_char_dtor();
 
     void append(const char* prefix, const char* value, size_t count)
     {
-        bnet_impl_detail_FixedString_Append_BSBNetAccountManager_4(prefix, bnet_impl_StringUtil_CodePointLength_char(prefix));
-        bnet_impl_detail_FixedString_Append_BSBNetAccountManager_4(value, count);
+        bnet_impl_detail_FixedString_Append_1024_uint64(prefix, bnet_impl_StringUtil_CodePointLength_char(prefix));
+        bnet_impl_detail_FixedString_Append_1024_uint64(value, count);
     }
 
 private:
     // Append text, and append a number of characters.
-    void bnet_impl_detail_FixedString_Append_BSBNetAccountManager_3(const char* text);
-    void bnet_impl_detail_FixedString_Append_BSBNetAccountManager_4(const char* text, uint64_t count);
+    void bnet_impl_detail_FixedString_Append_char_1024(const char* text);
+    void bnet_impl_detail_FixedString_Append_1024_uint64(const char* text, uint64_t count);
 
     TextStorage m_dynamicBuffer;
     uint64_t m_length;
@@ -315,7 +315,7 @@ FixedString1024 bnet::UgcContentUploadDetailsRequest::GetQuery(uint64_t uploadId
 {
     FixedString1024 query(bnet_UgcContentUploadDetailsRequest_ENDPOINT);
     NumberText id;
-    id.bnet_impl_detail_FixedString_format_5("%llu", uploadId);
+    id.bnet_impl_detail_FixedString_format_128_1("%llu", uploadId);
     query.append("?upload_id=", id.c_str(), id.length());
     return query;
 }

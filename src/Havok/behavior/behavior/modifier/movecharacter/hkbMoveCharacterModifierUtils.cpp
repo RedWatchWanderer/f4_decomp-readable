@@ -36,7 +36,7 @@ struct hkbMoveCharacterModifierUtils
     static void modifyInternal(hkbMoveCharacterModifier& mod, hkbGeneratorOutput& inOut, float timeOffset);
 };
 
-extern "C" void hkVector4f_setRotatedDir_hkQuaternionf_hkVector4f(hkVector4f* result, const hkQuaternionf* rot, const hkVector4f* dir);
+extern "C" void hkVector4f_setRotatedDir_hkQuaternionf(hkVector4f* result, const hkQuaternionf* rot, const hkVector4f* dir);
 
 // src: PC_PDB_2019 0x141fd3530
 void hkbMoveCharacterModifierUtils::modifyInternal(hkbMoveCharacterModifier& mod, hkbGeneratorOutput& inOut, float timeOffset)
@@ -51,7 +51,7 @@ void hkbMoveCharacterModifierUtils::modifyInternal(hkbMoveCharacterModifier& mod
     hkbGeneratorOutputTracks* tracks = inOut.m_tracks;
     hkQuaternionf* rot = (hkQuaternionf*)((uint8_t*)tracks + 0x10 + tracks->m14);
     hkVector4f offsetWS;
-    hkVector4f_setRotatedDir_hkQuaternionf_hkVector4f(&offsetWS, rot, (const hkVector4f*)&offsetMS);
+    hkVector4f_setRotatedDir_hkQuaternionf(&offsetWS, rot, (const hkVector4f*)&offsetMS);
     hkbGeneratorOutputTracks* outTracks = inOut.m_tracks;
     __m128* dst = (__m128*)((uint8_t*)outTracks + outTracks->m14);
     _mm_store_ps((float*)dst, _mm_add_ps(_mm_load_ps((const float*)dst), *(__m128*)&offsetWS));

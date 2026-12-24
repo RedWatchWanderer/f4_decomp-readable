@@ -1,9 +1,18 @@
 // Functions of shared/pathfinding/navmesh/NavMesh in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BSTArray_inst.h"
+#include "TESForm.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
+#include <intrin.h>
 #include "Setting.h"
 
 // @f4 0x14073e2b0
@@ -363,6 +372,465 @@ bool NavMesh::UpdateNavMeshInfo()
     return !meshInfo->IsIsolated();
 }
 }   // namespace ns_NavMesh_UpdateNavMeshInfo
+
+// @f4 0x14073e620
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+namespace ns_NavMesh_GetOverlappedNavmeshes {
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 (BSAutoLockReadLockPolicy<BSReadWriteLock>: static Lock/Unlock, the read side of the lock)
+template <class T>
+struct BSAutoLockReadLockPolicy
+{
+    static void Lock(T& arLock) { arLock.LockForRead(); }
+    static void Unlock(T& arLock) { arLock.UnlockRead(); }
+};
+
+// src: PC_PDB_2019 (BSTSmartPointerIntrusiveRefCount<T>: static null-testing Acquire/Release; the copy constructor acquires through its argument)
+template <class T>
+struct BSTSmartPointerIntrusiveRefCount
+{
+    static void Acquire(T* apPtr)
+    {
+        if (apPtr)
+            _InterlockedIncrement(reinterpret_cast<long*>(&apPtr->uiRefCount));
+    }
+    static void Release(T* apPtr)
+    {
+        if (apPtr && _InterlockedDecrement(reinterpret_cast<long*>(&apPtr->uiRefCount)) == 0)
+            delete apPtr;
+    }
+};
+
+template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer() : pPtr(0) {}
+    BSTSmartPointer(const BSTSmartPointer& arRHS) : pPtr(arRHS.pPtr)
+    {
+        RefManager<T>::Acquire(arRHS.pPtr);
+    }
+    ~BSTSmartPointer()
+    {
+        RefManager<T>::Release(pPtr);
+    }
+    T* operator->() const { return pPtr; }
+
+    T* pPtr;
+};
+
+class TESChildCell
+{
+public:
+    virtual ~TESChildCell();
+};
+
+class BSNavmesh : public BSIntrusiveRefCounted
+{
+public:
+    virtual ~BSNavmesh();
+
+    bool GetBounds(NiPoint3& arMin, NiPoint3& arMax) const;
+};
+
+class NavMesh;
+class TESObjectCELL;
+extern BSReadWriteLock NavMeshArray_ArrayAccessLock;   // the lock NavMeshArray::GetNavMeshByIndex takes
+
+class NavMeshArray : public BSTArray<BSTSmartPointer<NavMesh>, BSTArrayHeapAllocator>
+{
+public:
+    // src: PC_PDB_2019 0x1403db070
+    BSTSmartPointer<NavMesh> GetNavMeshByIndex(unsigned int auiIndex)
+    {
+        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(NavMeshArray_ArrayAccessLock);
+        if (auiIndex >= size)
+            return BSTSmartPointer<NavMesh>();
+        return static_cast<BSTSmartPointer<NavMesh>*>(data)[auiIndex];
+    }
+};
+
+struct BSTObjectArenaScrapAllocBase
+{
+    BSTObjectArenaScrapAllocBase();
+
+    uint64_t uiUnknown00;  // meaning unknown
+};
+
+struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
+{
+};
+
+template <class T, class Allocator, unsigned int N>
+class BSTObjectArena : public Allocator
+{
+public:
+    struct Page
+    {
+        T uiUnknown00[N];  // meaning unknown
+        Page* uiUnknown100;  // meaning unknown
+    };
+
+    struct Iterator
+    {
+        Iterator(T* apEntry, Page* apPage) : uiUnknown00(apEntry), uiUnknown08(apPage) {}
+
+        T& operator*() const { return *uiUnknown00; }
+        bool operator!=(const Iterator& arOther) const { return uiUnknown00 != arOther.uiUnknown00; }
+        Iterator& operator++()
+        {
+            ++uiUnknown00;
+            if (uiUnknown00 >= uiUnknown08->uiUnknown00 + N) {
+                uiUnknown08 = uiUnknown08->uiUnknown100;
+                if (uiUnknown08)
+                    uiUnknown00 = uiUnknown08->uiUnknown00;
+            }
+            return *this;
+        }
+
+        T* uiUnknown00;  // meaning unknown
+        Page* uiUnknown08;  // meaning unknown
+    };
+
+    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
+    ~BSTObjectArena();
+
+    // src: PC_PDB_2019 0x141db8310
+    Iterator Begin() const
+    {
+        return pCurrHeadPos == pCurrAddPos ? End() : Iterator(pHead ? reinterpret_cast<T*>(pCurrHeadPos) : 0, pHead);
+    }
+    // src: PC_PDB_2019 0x1400ee520
+    Iterator End() const
+    {
+        T* pEntry = reinterpret_cast<T*>(pCurrAddPos);
+        if (pCurr && pEntry >= pCurr->uiUnknown00 + N && pCurr->uiUnknown100)
+            pEntry = pCurr->uiUnknown100->uiUnknown00;
+        return Iterator(pEntry, 0);
+    }
+
+    // src: PC_PDB_2019 0x1417197c0
+    unsigned int Add(const T& arItem)
+    {
+        void* pItem = Reserve();
+        if (pItem)
+            new (pItem) T(arItem);
+        return Size - 1;
+    }
+
+private:
+    void* Reserve();
+
+public:
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    char* pCurrAddPos;
+    char* pCurrHeadPos;
+    unsigned int Size;
+};
+
+class TESObjectCELL
+{
+public:
+    static void GetOverlappedCells(const NiPoint3& arBoundsMin, const NiPoint3& arBoundsMax,
+                                  BSTObjectArena<TESObjectCELL*, BSTObjectArenaScrapAlloc, 32>& arOUTCellsA);
+    NavMeshArray* GetNavMeshArray();
+};
+
+class NavMesh : public TESForm, public TESChildCell, public BSNavmesh
+{
+public:
+    static void GetOverlappedNavmeshes(const NiPoint3& arBoundsMin, const NiPoint3& arBoundsMax,
+                                       BSTObjectArena<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>& arOUTOverlappingNavmeshesA);
+};
+
+// src: PC_PDB_2019 0x14073e620
+void NavMesh::GetOverlappedNavmeshes(const NiPoint3& arBoundsMin, const NiPoint3& arBoundsMax,
+                                     BSTObjectArena<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>& arOUTOverlappingNavmeshesA)
+{
+    BSTObjectArena<TESObjectCELL*, BSTObjectArenaScrapAlloc, 32> overlappingCellsA;
+    TESObjectCELL::GetOverlappedCells(arBoundsMin, arBoundsMax, overlappingCellsA);
+
+    NiPoint3 objAABB[2];
+    objAABB[0] = arBoundsMin;
+    objAABB[1] = arBoundsMax;
+
+    for (auto it = overlappingCellsA.Begin(), itEnd = overlappingCellsA.End(); it != itEnd; ++it) {
+        NavMeshArray* pNavMeshArray = (*it)->GetNavMeshArray();
+        if (pNavMeshArray) {
+            unsigned int uiCount = pNavMeshArray->size;
+            for (unsigned int i = 0; i < uiCount; ++i) {
+                BSTSmartPointer<NavMesh> spNavmesh = pNavMeshArray->GetNavMeshByIndex(i);
+                bool bDisabled = (spNavmesh->iFormFlags & 0x800) != 0;
+                bool bDeleted = (spNavmesh->iFormFlags & 0x20) != 0;
+                if (!bDisabled && !bDeleted) {
+                    NiPoint3 navmeshMin;
+                    NiPoint3 navmeshMax;
+                    if (spNavmesh->GetBounds(navmeshMin, navmeshMax)
+                        && !(objAABB[0].x > navmeshMax.x) && objAABB[1].x >= navmeshMin.x
+                        && !(objAABB[0].y > navmeshMax.y) && objAABB[1].y >= navmeshMin.y
+                        && !(objAABB[0].z > navmeshMax.z) && objAABB[1].z >= navmeshMin.z)
+                        arOUTOverlappingNavmeshesA.Add(spNavmesh);
+                }
+            }
+        }
+    }
+}
+}   // namespace ns_NavMesh_GetOverlappedNavmeshes
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+
+// @f4 0x14073ee00
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_NavMesh_FixPortalsFromTriangleRemoval {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    ~BSTArray()
+    {
+        if (this->data) {
+            this->Deallocate();
+            size = 0;
+        }
+    }
+    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
+};
+
+struct BSTSmartPointerIntrusiveRefCount;
+
+template <class T, class RefManager>
+class BSTSmartPointer
+{
+public:
+    T* operator->() const { return pPtr; }
+
+    T* pPtr;
+};
+
+class BaseFormComponent
+{
+public:
+    virtual ~BaseFormComponent();
+};
+
+class TESForm : public BaseFormComponent
+{
+public:
+    void* SourceFiles;                  // TESFileContainer
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
+};
+
+class TESChildCell
+{
+public:
+    virtual ~TESChildCell();
+};
+
+struct BSIntrusiveRefCounted
+{
+    uint32_t uiRefCount;
+};
+
+struct BSNavmeshTriangleEdgePortal
+{
+    uint32_t NavMeshID;
+    uint16_t sTriangle;
+    uint8_t cEdgeIndex;
+};
+
+struct BSNavmeshEdgeExtraInfo
+{
+    uint32_t eType;                     // EDGE_EXTRA_INFO_TYPE
+    BSNavmeshTriangleEdgePortal Portal;
+};
+
+struct BSNavmeshVertex;
+struct BSNavmeshTriangle;
+class BSNavmeshInfo;
+
+class BSNavmesh : public BSIntrusiveRefCounted
+{
+public:
+    virtual ~BSNavmesh();
+    virtual uint32_t GetNavMeshID() const;  // src: reasoned (returns the form ID)
+
+    BSNavmeshInfo* QNavmeshInfo();     // QNavmeshInfo, not bound in the symbol map
+    void DeleteExtraEdgeInfo(uint16_t asIndex);
+
+    BSTArray<BSNavmeshVertex> Vertices;
+    BSTArray<BSNavmeshTriangle> Triangles;
+    BSTArray<BSNavmeshEdgeExtraInfo> ExtraEdgeInfo;
+};
+
+class BSNavmeshInfo
+{
+public:
+    uint8_t unk00[0x18];                // not used here
+    uint32_t* pDoorNavmeshIDs;          // src: reasoned
+    BSTArray<uint32_t> ConnectedNavmeshIDs;   // src: reasoned
+    uint16_t unk38;
+    uint16_t sDoorCount;                // src: reasoned
+};
+
+class BSNavmeshInfoMap
+{
+public:
+    virtual ~BSNavmeshInfoMap();
+    virtual BSNavmeshInfo* GetNavMeshInfoFixID(uint32_t auiNavMeshID);
+    virtual BSNavmeshInfo* GetNavMeshInfo(uint32_t auiNavMeshID);      // src: reasoned
+    virtual void Unknown18();
+    virtual void GetConnectedNavmeshInfos(BSNavmeshInfo* apInfo, BSTArray<BSNavmeshInfo*>& arInfos);   // src: reasoned
+};
+
+extern BSNavmeshInfoMap* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;   // BSNavmeshInfoMap::pInstanceS
+
+class NavMeshInfoMap
+{
+public:
+    uint8_t unk00[0x20];                // TESForm part, not used here
+    BSNavmeshInfoMap InfoMap;
+};
+
+class TES
+{
+public:
+    NavMeshInfoMap* GetNavMeshInfoMap();
+};
+
+extern TES* tes_2;
+
+class NavMesh : public TESForm, public TESChildCell, public BSNavmesh
+{
+public:
+    static void FixPortalsFromTriangleRemoval(BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>& apNavmesh, unsigned short aTriIndex);
+};
+
+// src: PC_PDB_2019 0x14073ee00
+void NavMesh::FixPortalsFromTriangleRemoval(BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>& apNavmesh, unsigned short aTriIndex)
+{
+    if (!apNavmesh->QNavmeshInfo())
+        return;
+
+    BSTArray<BSNavmeshInfo*> connectedInfos;
+    tes_2->GetNavMeshInfoMap()->InfoMap.GetConnectedNavmeshInfos(apNavmesh->QNavmeshInfo(), connectedInfos);
+
+    for (uint16_t i = 0; i < apNavmesh->ExtraEdgeInfo.size; ++i) {
+        BSNavmeshEdgeExtraInfo& edge = apNavmesh->ExtraEdgeInfo[i];
+        if (edge.Portal.NavMeshID == apNavmesh->GetNavMeshID() && edge.Portal.sTriangle != 0xFFFF) {
+            if (aTriIndex == edge.Portal.sTriangle) {
+                apNavmesh->DeleteExtraEdgeInfo(i);
+                --i;
+            } else if (edge.Portal.sTriangle >= apNavmesh->Triangles.size) {
+                edge.Portal.sTriangle = aTriIndex;
+            }
+        }
+    }
+
+    for (uint32_t i = 0; i < connectedInfos.size; ++i) {
+        BSNavmeshInfo* pInfo = connectedInfos[i];
+        for (uint16_t j = 0; j < (uint16_t)(pInfo->ConnectedNavmeshIDs.size + pInfo->sDoorCount); ++j) {
+            BSNavmeshInfoMap* pInfoMap = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
+            uint32_t uiID = 0;
+            if (j < pInfo->sDoorCount) {
+                if (pInfo->pDoorNavmeshIDs)
+                    uiID = pInfo->pDoorNavmeshIDs[j];
+            } else {
+                uint16_t k = j - pInfo->sDoorCount;
+                if (k < pInfo->ConnectedNavmeshIDs.size)
+                    uiID = pInfo->ConnectedNavmeshIDs[k];
+            }
+            BSNavmeshInfo* pOtherInfo = pInfoMap->GetNavMeshInfo(uiID);
+            if (pOtherInfo && pOtherInfo == apNavmesh->QNavmeshInfo()) {
+                // the game never loads the connected navmesh here: it reads through a null pointer
+                NavMesh* pOther = 0;
+                for (uint16_t e = 0; e < pOther->ExtraEdgeInfo.size; ++e) {
+                    BSNavmeshEdgeExtraInfo& edge = pOther->ExtraEdgeInfo[e];
+                    if (edge.Portal.NavMeshID == apNavmesh->GetNavMeshID() && edge.Portal.sTriangle != 0xFFFF) {
+                        if (aTriIndex == edge.Portal.sTriangle) {
+                            pOther->DeleteExtraEdgeInfo(e);
+                            --e;
+                        } else if (edge.Portal.sTriangle >= apNavmesh->Triangles.size) {
+                            edge.Portal.sTriangle = aTriIndex;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+}   // namespace ns_NavMesh_FixPortalsFromTriangleRemoval
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x140744120
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_ForEach_Transformer {
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+
+class NiMatrix3 {
+public:
+    float entry[3][4];
+    static void TransformVertices(const NiMatrix3&, const NiPoint3&, unsigned, const NiPoint3*, NiPoint3*);
+};
+class NiTransform { public: NiMatrix3 rotate; NiPoint3 translate; float scale; };
+struct BSNavmeshVertex { NiPoint3 location; };
+namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+template <class T, class Allocator> class BSTArray;
+
+class BSTIteratorBase { public: ~BSTIteratorBase() {} };
+template <class T> class BSTArrayIterator : public BSTIteratorBase {
+public:
+    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
+    T& operator*() const { return *pEntry; }
+    BSTArrayIterator& operator++() { ++pEntry; return *this; }
+    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
+    T* pEntry;
+};
+
+template <> class BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    typedef BSTArrayIterator<BSNavmeshVertex> iterator;
+    iterator begin() { return iterator(size == 0 ? 0 : (BSNavmeshVertex*)data); }
+    iterator end() { return iterator(size == 0 ? 0 : (BSNavmeshVertex*)data + size); }
+    template <class F> BSContainer::ForEachResult ForEach(F& arFunctor)
+    {
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
+        {
+            eResult = arFunctor(*it);
+            if (eResult != BSContainer::kContinue)
+                break;
+        }
+        return eResult;
+    }
+};
+
+namespace {
+struct Transformer {
+    const NiTransform& kTransform;
+    BSContainer::ForEachResult operator()(BSNavmeshVertex& arVertex)
+    {
+        NiPoint3 kScaled(arVertex.location.x, arVertex.location.y, arVertex.location.z); kScaled *= kTransform.scale;
+        NiMatrix3::TransformVertices(kTransform.rotate, kTransform.translate, 1, &kScaled, &arVertex.location);
+        return BSContainer::kContinue;
+    }
+};
+}
+
+// src: PC_PDB_2019 0x140744120
+template BSContainer::ForEachResult BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator>::ForEach<Transformer>(Transformer&);
+}   // namespace ns_BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_ForEach_Transformer
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x142a64720
 namespace ns_init_bFixPortalEdgeindices {

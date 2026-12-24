@@ -4,11 +4,11 @@
 #include <new>
 
 // @f4 0x141f2a7e0
-namespace ns_hkcdPlanarGeometryPolygonCollection_ctor_void {
+namespace ns_hkcdPlanarGeometryPolygonCollection_ctor {
 extern uint8_t hkcdPlanarGeometryPolygonCollection_vftable[];
 extern void hkcdPlanarGeometryPrimitives_Collection_28_clear(void);
 
-uint64_t * hkcdPlanarGeometryPolygonCollection_ctor_void(uint64_t *argument1)
+uint64_t * hkcdPlanarGeometryPolygonCollection_ctor(uint64_t *argument1)
 {
   *(uint32_t *)(argument1 + 1) = 0xffff0001;
   *(uint32_t *)((int64_t)argument1 + 0x1c) = 0x80000000;
@@ -18,14 +18,14 @@ uint64_t * hkcdPlanarGeometryPolygonCollection_ctor_void(uint64_t *argument1)
   hkcdPlanarGeometryPrimitives_Collection_28_clear();
   return argument1;
 }
-}   // namespace ns_hkcdPlanarGeometryPolygonCollection_ctor_void
+}   // namespace ns_hkcdPlanarGeometryPolygonCollection_ctor
 
 // @f4 0x141f2a820
-namespace ns_hkcdPlanarGeometryPolygonCollection_ctor_hkcdPlanarGeometryPolygonCollection {
+namespace ns_hkcdPlanarGeometryPolygonCollection_ctor_2 {
 extern uint8_t hkcdPlanarGeometryPolygonCollection_vftable[];
 extern void hkcdPlanarGeometryPrimitives_Collection_28_copy(void);
 
-uint64_t * hkcdPlanarGeometryPolygonCollection_ctor_hkcdPlanarGeometryPolygonCollection(uint64_t *argument1)
+uint64_t * hkcdPlanarGeometryPolygonCollection_ctor_2(uint64_t *argument1)
 {
   *(uint32_t *)(argument1 + 1) = 0xffff0001;
   *(uint32_t *)((int64_t)argument1 + 0x1c) = 0x80000000;
@@ -35,7 +35,7 @@ uint64_t * hkcdPlanarGeometryPolygonCollection_ctor_hkcdPlanarGeometryPolygonCol
   hkcdPlanarGeometryPrimitives_Collection_28_copy();
   return argument1;
 }
-}   // namespace ns_hkcdPlanarGeometryPolygonCollection_ctor_hkcdPlanarGeometryPolygonCollection
+}   // namespace ns_hkcdPlanarGeometryPolygonCollection_ctor_2
 
 // @f4 0x141f2a860
 namespace ns_hkcdPlanarGeometryPolygonCollection_ctor_hkFinishLoadedObjectFlag {

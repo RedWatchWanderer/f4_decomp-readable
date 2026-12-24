@@ -4,14 +4,16 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include <xmmintrin.h>
+#include <emmintrin.h>
 
 // @f4 0x14174c640
 namespace ns_hkRootLevelContainer_staticClass {
-extern unsigned char hkRootLevelContainerClass_2[];
+extern unsigned char hkRootLevelContainerClass[];
 
 void* hkRootLevelContainer_staticClass()
 {
-    return hkRootLevelContainerClass_2;
+    return hkRootLevelContainerClass;
 }
 }   // namespace ns_hkRootLevelContainer_staticClass
 
@@ -185,3 +187,36 @@ void hkRootLevelContainer_operator_delete(void* p, uint64_t __formal)
     hkReferencedObject::operator delete(p, __formal);
 }
 }   // namespace ns_hkRootLevelContainer_operator_delete
+
+// @f4 0x142ae18f0
+namespace ns_init_hkRootLevelContainerClass {
+// The dynamic initializer of a static object, written out as the function the compiler generates, because the
+// checker binds only placeholders.
+
+extern unsigned char hkRootLevelContainerClass_Members[];
+extern unsigned char hkRootLevelContainerClass[];
+
+void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize,
+                   void* primary, int primaryFlags, void* secondary, int secondaryFlags,
+                   void* tertiary, int tertiaryFlags, void* auxiliary, void* context,
+                   int auxiliaryFlags, int contextFlags);
+
+void init_hkRootLevelContainerClass()
+{
+    hkClass_ctor(hkRootLevelContainerClass, "hkRootLevelContainer", 0, 16,
+                  0, 0, 0, 0, hkRootLevelContainerClass_Members, 1, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkRootLevelContainerClass
+
+// @f4 0x142ae1950
+namespace ns_init_hkRootLevelContainerNamedVariantClass {
+extern unsigned char hkRootLevelContainer_NamedVariant_Members[];
+extern unsigned char hkRootLevelContainerNamedVariantClass[];
+
+void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
+
+void init_hkRootLevelContainerNamedVariantClass()
+{
+    hkClass_ctor(hkRootLevelContainerNamedVariantClass, "hkRootLevelContainerNamedVariant", 0, 24, 0, 0, 0, 0, hkRootLevelContainer_NamedVariant_Members, 3, 0, 0, 0, 1);
+}
+}   // namespace ns_init_hkRootLevelContainerNamedVariantClass

@@ -136,7 +136,7 @@ float BSPathingAvoidNodeArray::GetCostForPoint(const NiPoint3& arPoint) const
 }   // namespace ns_BSPathingAvoidNodeArray_GetCostForPoint
 
 // @f4 0x142519b10
-namespace ns_BSTArray_CopyTo_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator {
+namespace ns_BSTArray_CopyTo_BSPathingAvoidNode {
 struct AvoidNodePoint
 {
     AvoidNodePoint& operator=(const AvoidNodePoint& arOther)
@@ -222,7 +222,7 @@ bool BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::CopyTo<BSPathingAvoidN
     }
     return bResult;
 }
-}   // namespace ns_BSTArray_CopyTo_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator
+}   // namespace ns_BSTArray_CopyTo_BSPathingAvoidNode
 
 // @f4 0x142519d00
 namespace ns_BSPathingStreamRead_ReadEnum_BSPathingAvoidNode_AVOID_NODE_TYPE {

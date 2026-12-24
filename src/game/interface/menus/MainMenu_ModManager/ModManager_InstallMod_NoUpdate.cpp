@@ -314,8 +314,8 @@ public:
 // The two singletons' instance pointers, each read at its use through its placeholder because the checker binds only
 // placeholders: the zero-initialised function-local static pinstanceS of the singleton base's QInstancePtr, one per
 // instance (src: PDB 1.10.155), which the game reads where the code calls QInstance().
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;        // TESDataHandler's pinstanceS (src: PDB 1.10.155)
-extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_39;    // MessageMenuManager's pinstanceS (src: PDB 1.10.155)
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;        // TESDataHandler's pinstanceS (src: PDB 1.10.155)
+extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;    // MessageMenuManager's pinstanceS (src: PDB 1.10.155)
 
 // src: PC_PDB_2019 0x140b64460, 0x140b64670
 namespace ModManagerPluginUtility
@@ -346,7 +346,7 @@ bool ModManager::InstallMod_NoUpdate(Scaleform::GFx::Value& arModEntry)
 
         for (BSTArrayIterator<BSFixedString> itFile = pluginFiles.begin(); bInstalled && itFile != pluginFiles.end(); ++itFile)
         {
-            TESFile* pFile = BSTSingletonSDMBase_pinstanceS_17->GetListFile(*itFile);
+            TESFile* pFile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(*itFile);
             if (!pFile)
             {
                 BSStaticStringT<260> strPath;
@@ -359,7 +359,7 @@ bool ModManager::InstallMod_NoUpdate(Scaleform::GFx::Value& arModEntry)
             if (!ModManager::CanInstallPlugin(pFile))
             {
                 bInstalled = false;
-                BSTSingletonSDMBase_pinstanceS_39->CreateOKMessage("", "$CantInstallMod_Dependency", 0, WARN_MENUS, false);
+                BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateOKMessage("", "$CantInstallMod_Dependency", 0, WARN_MENUS, false);
             }
         }
 
@@ -370,7 +370,7 @@ bool ModManager::InstallMod_NoUpdate(Scaleform::GFx::Value& arModEntry)
 
         for (BSTArrayIterator<BSFixedString> itFile = pluginFiles.begin(); bInstalled && itFile != pluginFiles.end(); ++itFile)
         {
-            TESFile* pFile = BSTSingletonSDMBase_pinstanceS_17->GetListFile(*itFile);
+            TESFile* pFile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(*itFile);
             if (pFile)
                 pFile->SetChecked(true);
         }

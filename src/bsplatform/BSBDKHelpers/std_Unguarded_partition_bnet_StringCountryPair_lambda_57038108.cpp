@@ -1,6 +1,6 @@
 #include <algorithm>
 
-extern int bnet_impl_StringUtil_Compare_char_char(const char* left, const char* right);
+extern int bnet_impl_StringUtil_Compare_char(const char* left, const char* right);
 
 struct NamedEntry {
     const char* name;
@@ -8,7 +8,7 @@ struct NamedEntry {
 
     bool operator<(const NamedEntry& other) const
     {
-        return bnet_impl_StringUtil_Compare_char_char(name, other.name) < 0;
+        return bnet_impl_StringUtil_Compare_char(name, other.name) < 0;
     }
 };
 

@@ -31,8 +31,8 @@ struct Refreshable {
 extern "C" const float real_7f7fffff;
 extern "C" const int iCrimeEnemyCoolDownTimer_uValue_str;
 extern "C" const float real_41c00000;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_34;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_15;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_Calendar;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern "C" void* pPlayer_2;
 
 extern "C" float Calendar_GetDaysPassedExact(void* obj);
@@ -49,14 +49,14 @@ bool TESFaction_GetPCAnEnemy(Refreshable* self)
         const float v = self->value;
         if (v != real_7f7fffff) {
             const float adjusted = static_cast<float>(iCrimeEnemyCoolDownTimer_uValue_str) + v;
-            const float scaled = Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_34) * real_41c00000;
+            const float scaled = Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar) * real_41c00000;
             if (adjusted >= scaled)
                 break;
         }
 
         self->pending = 0;
         self->v13(2);
-        ProcessLists_RemoveCrimeFactionCrime(BSTSingletonSDMBase_pinstanceS_15, self);
+        ProcessLists_RemoveCrimeFactionCrime(BSTSingletonSDMBase_pinstanceS_ProcessLists, self);
         Actor_ClearCachedFactionFightReaction_bool(pPlayer_2, true);
         return false;
     } while (false);

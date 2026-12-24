@@ -12,7 +12,7 @@ namespace ns_hkbNode_ctor_hkbNodeType {
 
 extern void* hkbNode_vftable[];
 
-void* hkStringPtr_ctor_void(void* self);
+void* hkStringPtr_ctor(void* self);
 
 struct hkReferencedObject
 {
@@ -39,7 +39,7 @@ struct hkbBindable : public hkReferencedObject
 
 struct hkStringPtr
 {
-    hkStringPtr() { hkStringPtr_ctor_void(this); }
+    hkStringPtr() { hkStringPtr_ctor(this); }
     const char* m_stringAndFlag;
 };
 
@@ -65,7 +65,7 @@ hkbNode::hkbNode(int nodeType)
 {
     vtable = hkbNode_vftable;
     m_userData = 0;
-    hkStringPtr_ctor_void(&m_name);
+    hkStringPtr_ctor(&m_name);
     m_id = 0;
     m_cloneState = 0;
     m_type = (uint8_t)nodeType;
@@ -124,7 +124,7 @@ extern hkBuiltinTypeRegistryLike *hkSingleton_hkBuiltinTypeRegistry_s_instance;
 
 extern int hkClass_getObjectSize(const hkClass *self);
 extern const char *hkClass_getName(const hkClass *self);
-extern hkStringPtr &hkStringPtr_operator_assign_hkStringPtr(hkStringPtr *self, const hkStringPtr &string);
+extern hkStringPtr &hkStringPtr_operator_assign(hkStringPtr *self, const hkStringPtr &string);
 extern void hkString_memCpy(void *dst, const void *src, int n);
 
 class hkbBindable : public hkReferencedObject {
@@ -157,7 +157,7 @@ hkbNode *hkbNode::cloneNode(hkbBehaviorGraph &rootBehavior) const
   if (m_variableBindingSet)
     m_variableBindingSet->addReference();
   *reinterpret_cast<void **>(&clone->m_name) = 0;
-  hkStringPtr_operator_assign_hkStringPtr(&clone->m_name, m_name);
+  hkStringPtr_operator_assign(&clone->m_name, m_name);
   return clone;
 }
 }   // namespace ns_hkbNode_cloneNode

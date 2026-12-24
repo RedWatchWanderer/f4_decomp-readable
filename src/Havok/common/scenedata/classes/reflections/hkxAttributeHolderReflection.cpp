@@ -12,7 +12,7 @@ namespace ns_finishLoadedObjecthkxAttributeHolder {
 
 extern uint8_t hkxAttributeHolder_vftable;
 
-void finishLoadedObjecthkxAttributeHolder_hkxAttributeHolderReflection(void* p)
+void finishLoadedObjecthkxAttributeHolder(void* p)
 {
     if (p != nullptr)
     {
@@ -32,7 +32,7 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkxAttributeHolder_hkxAttributeHolderReflection(Object* apArg1)
+void cleanupLoadedObjecthkxAttributeHolder(Object* apArg1)
 {
     apArg1->vf0(0);
 }
@@ -42,7 +42,7 @@ void cleanupLoadedObjecthkxAttributeHolder_hkxAttributeHolderReflection(Object* 
 namespace ns_getVtablehkxAttributeHolder {
 extern unsigned char hkxAttributeHolder_vftable[];
 
-void* getVtablehkxAttributeHolder_hkxAttributeHolderReflection()
+void* getVtablehkxAttributeHolder()
 {
     return hkxAttributeHolder_vftable;
 }
@@ -56,3 +56,51 @@ void* hkxAttributeHolder_operator_new(unsigned __int64 size, void* p)
     return p;
 }
 }   // namespace ns_hkxAttributeHolder_operator_new
+
+// @f4 0x142ae9060
+namespace ns_init_hkxAttributeHolderClass {
+extern unsigned char hkxAttributeHolderClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkxAttributeHolderClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
+
+void init_hkxAttributeHolderClass()
+{
+    hkClass_ctor(hkxAttributeHolderClass, "hkxAttributeHolder", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkxAttributeHolderClass_Members, 1, 0, 0, 0, 2);
+}
+}   // namespace ns_init_hkxAttributeHolderClass
+
+// @f4 0x142ae90d0
+namespace ns_init_hkxAttributeHolderTypeInfo {
+// Reflection type info record of the Havok attribute holder class.
+struct hkTypeInfo
+{
+    const char* m_typeName;
+    const char* m_scopedName;
+    void (*m_finishLoadedObjectFunction)(void*, int);
+    void (*m_cleanupLoadedObjectFunction)(void*);
+    const void* m_vtable;
+    unsigned __int64 m_size;
+};
+
+extern hkTypeInfo hkxAttributeHolderTypeInfo;
+extern const char str_hkxAttributeHolder[];  // "hkxAttributeHolder"
+extern const char str_hkxAttributeHolder_2[];  // "!hkxAttributeHolder"
+
+void** getVtablehkxAttributeHolder();          // getVtablehkxAttributeHolder
+void finishLoadedObjecthkxAttributeHolder(void*, int);  // finishLoadedObjecthkxAttributeHolder
+void cleanupLoadedObjecthkxAttributeHolder(void*);       // cleanupLoadedObjecthkxAttributeHolder
+
+// dynamic initializer for 'hkxAttributeHolderTypeInfo'  // src: PDB 1.10.155
+void init_hkxAttributeHolderTypeInfo()
+{
+    void** vtable = getVtablehkxAttributeHolder();
+    hkxAttributeHolderTypeInfo.m_typeName = str_hkxAttributeHolder;
+    hkxAttributeHolderTypeInfo.m_size = 32;  // sizeof(hkxAttributeHolder)
+    hkxAttributeHolderTypeInfo.m_scopedName = str_hkxAttributeHolder_2;
+    hkxAttributeHolderTypeInfo.m_finishLoadedObjectFunction = finishLoadedObjecthkxAttributeHolder;
+    hkxAttributeHolderTypeInfo.m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkxAttributeHolder;
+    hkxAttributeHolderTypeInfo.m_vtable = vtable;
+}
+}   // namespace ns_init_hkxAttributeHolderTypeInfo

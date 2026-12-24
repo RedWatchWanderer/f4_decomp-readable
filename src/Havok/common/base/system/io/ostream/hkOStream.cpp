@@ -1,23 +1,451 @@
 // Functions of Havok/common/base/system/io/ostream/hkOStream in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include <cstdint>
+#include <stdint.h>
+#include "BSTArray.h"
 #include <intrin.h>
 #include <stdarg.h>
 #include <windows.h>
+#include <xmmintrin.h>
+#include <emmintrin.h>
+
+// @f4 0x14174cb40
+namespace ns_hkOstream_ctor_hkStreamWriter {
+struct hkOstream;
+
+struct hkOstream
+{
+    void* m0; // +0x0
+    unsigned int m8; // +0x8
+    uint8_t padc[0x4];
+    void* m10; // +0x10
+};
+
+
+extern unsigned char hkOstream_vftable[];
+
+struct HkReferencedObject
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    unsigned int m8; // +0x8
+};
+
+static inline void HkAddReference(void* p)
+{
+    HkReferencedObject* o = (HkReferencedObject*)p;
+    if (((o->m8 >> 16) & 0xffff) != 0)
+    {
+        long* word = (long*)&o->m8;
+        long oldVal, newVal;
+        do
+        {
+            oldVal = *word;
+            newVal = (oldVal & 0xffff0000) | ((oldVal + 1) & 0xffff);
+        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
+    }
+}
+
+void* hkOstream_ctor_hkStreamWriter(hkOstream* apThis, void* sw)
+{
+    apThis->m8 = 0xffff0001;
+    apThis->m0 = hkOstream_vftable;
+    if (sw != 0)
+    {
+        HkAddReference(sw);
+    }
+    apThis->m10 = sw;
+    return apThis;
+}
+}   // namespace ns_hkOstream_ctor_hkStreamWriter
+
+// @f4 0x14174cba0
+namespace ns_hkOstream_ctor_char {
+// src: PC_PDB_2019 0x14174cba0
+class __declspec(novtable) hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+};
+
+class __declspec(novtable) hkReferencedObject : public hkBaseObject
+{
+public:
+    hkReferencedObject() { m_countAndSize = (long)0xFFFF0001; }
+    virtual void V1();
+    virtual void V2();
+    virtual void deleteThisReferencedObject() const; // slot 3
+    void removeReference() const
+    {
+        if (m_memSizeAndFlags != 0)
+        {
+            long updated;
+            for (;;)
+            {
+                long old = m_countAndSize;
+                updated = ((old - 1) ^ old) & 0xFFFF ^ old;
+                if (_InterlockedCompareExchange(&m_countAndSize, updated, old) == old)
+                    break;
+            }
+            if ((unsigned short)updated == 0)
+                deleteThisReferencedObject();
+        }
+    }
+    union
+    {
+        mutable long m_countAndSize;
+        struct
+        {
+            unsigned short m_referenceCount;
+            unsigned short m_memSizeAndFlags;
+        };
+    };
+};
+
+template <class T> class hkRefNew
+{
+public:
+    explicit hkRefNew(T* t) : m_pntr(t) {}
+    T* stealOwnership() { T* p = m_pntr; m_pntr = 0; return p; }
+    T* m_pntr;
+};
+
+template <class T> class hkRefPtr
+{
+public:
+    hkRefPtr() : m_pntr(0) {}
+    void operator=(hkRefNew<T> rp)
+    {
+        if (m_pntr)
+            m_pntr->removeReference();
+        m_pntr = rp.stealOwnership();
+    }
+    T* m_pntr;
+};
+
+class hkStreamWriter : public hkReferencedObject {};
+
+class hkFileSystem
+{
+public:
+    enum OpenFlags { OPEN_DEFAULT = 3 };
+    virtual ~hkFileSystem();
+    virtual void V1();
+    virtual void V2();
+    virtual void V3();
+    virtual void V4();
+    virtual hkRefNew<hkStreamWriter> openWriter(const char* name, OpenFlags flags); // slot 5
+};
+extern hkFileSystem* hkSingleton_hkFileSystem_s_instance; // hkSingleton<hkFileSystem>::s_instance
+
+class hkOstream : public hkReferencedObject
+{
+public:
+    hkOstream(const char* filename);
+    virtual ~hkOstream();
+    hkRefPtr<hkStreamWriter> m_writer;
+};
+
+hkOstream::hkOstream(const char* filename)
+{
+    m_writer = hkSingleton_hkFileSystem_s_instance->openWriter(filename, hkFileSystem::OPEN_DEFAULT);
+}
+}   // namespace ns_hkOstream_ctor_char
+
+// @f4 0x14174cd20
+namespace ns_hkOstream_ctor_hkArray {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    void* m0;
+    unsigned int m8;
+    uint8_t padc[0x4];
+    void* m10;
+};
+
+struct Object2
+{
+    uint8_t pad0[0x58];
+    Object3* m58;
+};
+
+struct Object3
+{
+    virtual void vf0();
+    virtual void* vf1(int);
+};
+
+extern int hkMemoryRouter_s_memoryRouter;
+extern unsigned char hkOstream_vftable[];
+void* hkArrayStreamWriter_ctor(void*, void*, int);
+extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int, void*);
+
+struct HkReferencedObject
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    unsigned int m8;
+};
+
+static inline void HkRemoveReference(void* p)
+{
+    HkReferencedObject* o = (HkReferencedObject*)p;
+    if (((o->m8 >> 16) & 0xffff) != 0)
+    {
+        long* word = (long*)&o->m8;
+        long oldVal, newVal;
+        do
+        {
+            oldVal = *word;
+            newVal = (oldVal & 0xffff0000) | ((oldVal - 1) & 0xffff);
+        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
+        if ((newVal & 0xffff) == 0)
+        {
+            o->vf3();
+        }
+    }
+}
+
+Object* hkOstream_ctor_hkArray(Object* apArg1, void* apArg2)
+{
+    apArg1->m8 = 0xffff0001;
+    (&apArg1->m0)[0] = hkOstream_vftable;
+    apArg1->m10 = 0;
+    Object2* result = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, apArg2));
+    void* result2 = result->m58->vf1(0 + 0x28);
+    void* value4 = 0;
+    if (result2 != 0)
+    {
+        void* result3 = hkArrayStreamWriter_ctor(result2, apArg2, 0 + 1);
+        value4 = result3;
+    }
+    if (apArg1->m10 != 0 && (void*)apArg1->m10 != (void*)value4)
+    {
+        HkRemoveReference(apArg1->m10);
+    }
+    apArg1->m10 = value4;
+    return apArg1;
+}
+}   // namespace ns_hkOstream_ctor_hkArray
+
+// @f4 0x14174ceb0
+namespace ns_hkOstream_dtor {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+    uint8_t pad8[0x8];
+    void* m10; // +0x10
+};
+
+
+extern unsigned char hkBaseObject_vftable[];
+extern unsigned char hkOstream_vftable[];
+
+struct HkReferencedObject
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    unsigned int m8; // +0x8
+};
+
+static inline void HkRemoveReference(void* p)
+{
+    HkReferencedObject* o = (HkReferencedObject*)p;
+    if (((o->m8 >> 16) & 0xffff) != 0)
+    {
+        long* word = (long*)&o->m8;
+        long oldVal, newVal;
+        do
+        {
+            oldVal = *word;
+            newVal = (oldVal & 0xffff0000) | ((oldVal - 1) & 0xffff);
+        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
+        if ((newVal & 0xffff) == 0)
+        {
+            o->vf3();
+        }
+    }
+}
+
+void* hkOstream_dtor(Object* apArg1)
+{
+    apArg1->m0 = hkOstream_vftable;
+    if (apArg1->m10 != 0)
+    {
+        HkRemoveReference(apArg1->m10);
+    }
+    apArg1->m10 = 0;
+    apArg1->m0 = hkBaseObject_vftable;
+    return hkBaseObject_vftable;
+}
+}   // namespace ns_hkOstream_dtor
+
+// @f4 0x14174cf30
+namespace ns_hkOstream_isOk {
+struct Object;
+struct Object2;
+struct Object3;
+struct Object4;
+
+struct Object
+{
+    uint8_t pad0[0x10];
+    Object2* m10; // +0x10
+};
+
+struct Object2
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual Object3* vf4(void*);
+};
+
+struct Object3
+{
+    unsigned char m0; // +0x0
+};
+
+struct Object4
+{
+    unsigned char m0; // +0x0
+};
+
+
+void* hkOstream_isOk(Object* apArg1, Object4* apArg2)
+{
+    __int64 tmp;
+    if (apArg1->m10 != 0)
+    {
+        if (apArg1->m10->vf4(&tmp)->m0 != 0)
+        {
+            apArg2->m0 = 1;
+            return apArg2;
+        }
+    }
+    apArg2->m0 = 0;
+    return apArg2;
+}
+}   // namespace ns_hkOstream_isOk
+
+// @f4 0x14174cf70
+namespace ns_hkOstream_operator_shl {
+extern const char str_p[];
+
+struct Context
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    void* unk10;
+};
+
+void hkString_snprintf(void* buffer, unsigned int size, const char* format, void* arg);
+void writeString_hkOStream(void* owner, void* buffer);
+
+Context* hkOstream_operator_shl(Context* context, void* arg)
+{
+    char buffer[0x2750 - 0x28];
+
+    hkString_snprintf(buffer, sizeof(buffer), str_p, arg);
+    writeString_hkOStream(context->unk10, buffer);
+
+    return context;
+}
+}   // namespace ns_hkOstream_operator_shl
+
+// @f4 0x14174cfc0
+namespace ns_hkOstream_operator_shl_hkBool {
+// src: Havok 2014.1.0 SDK, Common/Base/System/Io/OStream/hkOStream.h, Common/Base/System/Io/Writer/hkStreamWriter.h,
+// Common/Base/Object/hkBaseObject.h, Common/Base/Object/hkReferencedObject.h, Common/Base/Types/hkRefPtr.h and
+// hkRefPtr.inl, Common/Base/Types/hkBaseTypes.h
+
+typedef unsigned int hkUint32;
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+
+    operator bool() const { return m_bool != 0; }
+
+private:
+    char m_bool;
+};
+
+template <class TYPE>
+class hkRefPtr
+{
+public:
+    TYPE* val() const { return m_pntr; }
+    operator TYPE*() const { return val(); }
+
+private:
+    TYPE* m_pntr;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+private:
+    hkUint32 m_memSizeAndRefCount;
+};
+
+class hkStreamWriter;
+
+// writeString(hkStreamWriter*, const char*), file-static in hkOStream (src: PDB 1.10.155)
+void writeString_hkOStream(hkStreamWriter* sb, const char* s);
+
+class hkOstream : public hkReferencedObject
+{
+public:
+    // src: PC_PDB_2019 0x14174cfc0
+    hkOstream& operator<<(hkBool b);
+
+protected:
+    hkRefPtr<hkStreamWriter> m_writer;
+};
+
+// src: PC_PDB_2019 0x14174cfc0 (function name)
+// src: PDB 1.10.155 (parameter names)
+hkOstream& hkOstream::operator<<(hkBool b)
+{
+    writeString_hkOStream(m_writer, b ? "true" : "false");
+    return *this;
+}
+}   // namespace ns_hkOstream_operator_shl_hkBool
 
 // @f4 0x14174d000
-namespace ns_hkOstream_operator_shl_hkOStream {
+namespace ns_hkOstream_operator_shl_char {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
-int64_t hkOstream_operator_shl_hkOStream(int64_t argument1,uint8_t argument2)
+int64_t hkOstream_operator_shl_char(int64_t argument1,uint8_t argument2)
 {
 
   ((Callback3V)(*(uint64_t *)(**(int64_t **)(argument1 + 0x10) + 0x28)))((uint64_t)(*(int64_t **)(argument1 + 0x10)), (uint64_t)(&argument2), (uint64_t)(1));
   return argument1;
 }
-}   // namespace ns_hkOstream_operator_shl_hkOStream
+}   // namespace ns_hkOstream_operator_shl_char
 
 // @f4 0x14174d030
-namespace ns_hkOstream_operator_shl_hkOStream_2 {
+namespace ns_hkOstream_operator_shl_char_2 {
 struct Object;
 
 struct Object
@@ -28,16 +456,16 @@ struct Object
 
 void writeString_hkOStream(void*);
 
-void* hkOstream_operator_shl_hkOStream_2(Object* apArg1)
+void* hkOstream_operator_shl_char_2(Object* apArg1)
 {
     writeString_hkOStream(apArg1->m10);
     return apArg1;
 }
-}   // namespace ns_hkOstream_operator_shl_hkOStream_2
+}   // namespace ns_hkOstream_operator_shl_char_2
 
 // @f4 0x14174d060
 namespace ns_hkOstream_operator_shl_short {
-extern uint8_t string_221;
+extern uint8_t str_i;
 
 struct WorkBuffer {
     uint8_t bytes[0x2730];
@@ -55,33 +483,33 @@ void writeString_hkOStream(void* target, const void* buffer);
 Owner* hkOstream_operator_shl_short(Owner* owner, int16_t value)
 {
     WorkBuffer buffer;
-    hkString_snprintf(&buffer, 0x2728, &string_221, value);
+    hkString_snprintf(&buffer, 0x2728, &str_i, value);
     writeString_hkOStream(owner->unk10, &buffer);
     return owner;
 }
 }   // namespace ns_hkOstream_operator_shl_short
 
 // @f4 0x14174d0b0
-namespace ns_hkOstream_operator_shl_u_short {
+namespace ns_hkOstream_operator_shl_ushort {
 struct Self {
     uint64_t unk00;
     uint64_t unk08;
     void* unk10;
 };
 
-extern uint8_t string_6;
+extern uint8_t str_u;
 
 void hkString_snprintf(void* buffer, uint32_t size, const void* data, uint16_t value);
 void writeString_hkOStream(void* target, const void* buffer);
 
-Self* hkOstream_operator_shl_u_short(Self* self, uint16_t value)
+Self* hkOstream_operator_shl_ushort(Self* self, uint16_t value)
 {
     uint8_t buffer[0x2728];
-    hkString_snprintf(buffer, sizeof(buffer), &string_6, value);
+    hkString_snprintf(buffer, sizeof(buffer), &str_u, value);
     writeString_hkOStream(self->unk10, buffer);
     return self;
 }
-}   // namespace ns_hkOstream_operator_shl_u_short
+}   // namespace ns_hkOstream_operator_shl_ushort
 
 // @f4 0x14174d100
 namespace ns_hkOstream_operator_shl_int {
@@ -92,21 +520,21 @@ struct ParserContext
     void* destination;
 };
 
-extern char string_221[];
+extern char str_i[];
 void hkString_snprintf(void*,unsigned int,const char*,void*);
 void writeString_hkOStream(void*,void*);
 
 ParserContext* hkOstream_operator_shl_int(ParserContext* context, uint32_t value)
 {
     char buffer[0x2728];
-    hkString_snprintf((void*)buffer, sizeof(buffer), string_221, (void*)value);
+    hkString_snprintf((void*)buffer, sizeof(buffer), str_i, (void*)value);
     writeString_hkOStream(context->destination, (void*)buffer);
     return context;
 }
 }   // namespace ns_hkOstream_operator_shl_int
 
 // @f4 0x14174d150
-namespace ns_hkOstream_operator_shl_u_int {
+namespace ns_hkOstream_operator_shl_uint {
 struct ParserContext
 {
     uint64_t unk00;
@@ -114,33 +542,33 @@ struct ParserContext
     void* destination;
 };
 
-extern char string_6[];
+extern char str_u[];
 void hkString_snprintf(void*,unsigned int,const char*,void*);
 void writeString_hkOStream(void*,void*);
 
-ParserContext* hkOstream_operator_shl_u_int(ParserContext* context, uint32_t value)
+ParserContext* hkOstream_operator_shl_uint(ParserContext* context, uint32_t value)
 {
     char buffer[0x2728];
-    hkString_snprintf((void*)buffer, sizeof(buffer), string_6, (void*)value);
+    hkString_snprintf((void*)buffer, sizeof(buffer), str_u, (void*)value);
     writeString_hkOStream(context->destination, (void*)buffer);
     return context;
 }
-}   // namespace ns_hkOstream_operator_shl_u_int
+}   // namespace ns_hkOstream_operator_shl_uint
 
 // @f4 0x14174d1a0
 namespace ns_hkOstream_operator_shl_float {
-extern const char string_16[];
+extern const char str_f[];
 int hkString_snprintf(char*,int,const char*,...); void writeString_hkOStream(void*,void*);
 void* FUN(void* self, float val);
 void* FUN(void* self, float val)
 {
-    char buf[0x2730]; double d=val; hkString_snprintf(buf,0x2728,string_16,d); writeString_hkOStream(*(void**)((char*)self+0x10),buf); return self;
+    char buf[0x2730]; double d=val; hkString_snprintf(buf,0x2728,str_f,d); writeString_hkOStream(*(void**)((char*)self+0x10),buf); return self;
 }
 }   // namespace ns_hkOstream_operator_shl_float
 
 // @f4 0x14174d200
 namespace ns_hkOstream_operator_shl_hkSimdFloat32 {
-extern char string_16[];
+extern char str_f[];
 extern int hkString_snprintf(char* buffer, int count, const char* format, ...);
 extern void writeString_hkOStream(void* writer, char* text);
 
@@ -164,7 +592,7 @@ public:
 hkOstream& hkOstream::operator<<(hkSimdFloat32 const& f)
 {
     char buf[0x2728];
-    hkString_snprintf(buf, 0x2728, string_16, (double)f.value);
+    hkString_snprintf(buf, 0x2728, str_f, (double)f.value);
     writeString_hkOStream(m_writer, buf);
     return *this;
 }
@@ -174,7 +602,7 @@ hkOstream& hkOstream::operator<<(hkSimdFloat32 const& f)
 namespace ns_hkOstream_operator_shl_hkVector4f {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-extern char string_1445[];
+extern char str_g_g_g_g[];
 
 class hkOstream
 {
@@ -192,7 +620,7 @@ struct hkVector4f
 
 hkOstream& hkOstream_operator_shl_hkVector4f(hkOstream* object, const hkVector4f& vector)
 {
-    object->printf(string_1445, (double)vector.x, (double)vector.y, (double)vector.z, (double)vector.w);
+    object->printf(str_g_g_g_g, (double)vector.x, (double)vector.y, (double)vector.z, (double)vector.w);
     return *object;
 }
 }   // namespace ns_hkOstream_operator_shl_hkVector4f
@@ -201,7 +629,7 @@ hkOstream& hkOstream_operator_shl_hkVector4f(hkOstream* object, const hkVector4f
 namespace ns_hkOstream_operator_shl_hkQuaternionf {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-extern char string_1446[];
+extern char str_f_f_f_f[];
 
 class hkOstream
 {
@@ -219,7 +647,7 @@ struct hkVector4f
 
 hkOstream& hkOstream_operator_shl_hkQuaternionf(hkOstream* object, const hkVector4f& vector)
 {
-    object->printf(string_1446, (double)vector.x, (double)vector.y, (double)vector.z, (double)vector.w);
+    object->printf(str_f_f_f_f, (double)vector.x, (double)vector.y, (double)vector.z, (double)vector.w);
     return *object;
 }
 }   // namespace ns_hkOstream_operator_shl_hkQuaternionf
@@ -228,7 +656,7 @@ hkOstream& hkOstream_operator_shl_hkQuaternionf(hkOstream* object, const hkVecto
 namespace ns_hkOstream_operator_shl_hkMatrix3f {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-extern char string_1447[];
+extern char str_f_f_f[];
 
 class hkMatrix3f
 {
@@ -250,7 +678,7 @@ hkOstream& hkOstream_operator_shl_hkMatrix3f(hkOstream* object, const hkMatrix3f
         double a = element[0];
         double b = element[-4];
         double c = element[4];
-        object->printf(string_1447, b, a, c);
+        object->printf(str_f_f_f, b, a, c);
         element = &element[1];
     }
     return *object;
@@ -319,7 +747,7 @@ public:
     hkOstream& operator<<(hkSimdDouble64 const& f);
 };
 
-extern char string_16[];
+extern char str_f[];
 
 extern "C" int __cdecl hkString_snprintf(char* buffer, int size, const char* format, ...);
 extern void writeString_hkOStream(void* writer, const char* text);
@@ -329,7 +757,7 @@ hkOstream& hkOstream::operator<<(hkSimdDouble64 const& f)
 {
     char buf[0x2728];
     __m128d v = f.value;
-    hkString_snprintf(buf, 0x2728, string_16, _mm_cvtsd_f64(v));
+    hkString_snprintf(buf, 0x2728, str_f, _mm_cvtsd_f64(v));
     writeString_hkOStream(reinterpret_cast<void*>(m_writer.pad00[0]), buf);
     return *this;
 }
@@ -428,7 +856,7 @@ hkOstream& hkOstream::operator<<(hkTransformd const& t)
 
 // @f4 0x14174d580
 namespace ns_hkOstream_operator_shl_int64 {
-extern const char string_1443[];
+extern const char str_I64i[];
 
 struct Context
 {
@@ -444,7 +872,7 @@ Context* hkOstream_operator_shl_int64(Context* context, void* arg)
 {
     char buffer[0x2750 - 0x28];
 
-    hkString_snprintf(buffer, sizeof(buffer), string_1443, arg);
+    hkString_snprintf(buffer, sizeof(buffer), str_I64i, arg);
     writeString_hkOStream(context->unk10, buffer);
 
     return context;
@@ -452,8 +880,8 @@ Context* hkOstream_operator_shl_int64(Context* context, void* arg)
 }   // namespace ns_hkOstream_operator_shl_int64
 
 // @f4 0x14174d5d0
-namespace ns_hkOstream_operator_shl_u_int64 {
-extern const char string_1444[];
+namespace ns_hkOstream_operator_shl_uint64 {
+extern const char str_I64u[];
 
 struct Context
 {
@@ -465,16 +893,16 @@ struct Context
 void hkString_snprintf(void* buffer, unsigned int size, const char* format, void* arg);
 void writeString_hkOStream(void* owner, void* buffer);
 
-Context* hkOstream_operator_shl_u_int64(Context* context, void* arg)
+Context* hkOstream_operator_shl_uint64(Context* context, void* arg)
 {
     char buffer[0x2750 - 0x28];
 
-    hkString_snprintf(buffer, sizeof(buffer), string_1444, arg);
+    hkString_snprintf(buffer, sizeof(buffer), str_I64u, arg);
     writeString_hkOStream(context->unk10, buffer);
 
     return context;
 }
-}   // namespace ns_hkOstream_operator_shl_u_int64
+}   // namespace ns_hkOstream_operator_shl_uint64
 
 // @f4 0x14174d6a0
 namespace ns_hkOstream_operator_shl_hkStringBuf {
@@ -732,7 +1160,7 @@ void writeString(hkOStreamVtable* sb, const char* s)
 }   // namespace ns_writeString
 
 // @f4 0x14174d900
-namespace ns_hkArrayStreamWriter_ctor_hkOStream {
+namespace ns_hkArrayStreamWriter_ctor_hkArray {
 class hkMemoryAllocator
 {
 public:
@@ -814,7 +1242,7 @@ hkArrayStreamWriter::hkArrayStreamWriter(hkArray<char, hkContainerHeapAllocator>
     hkArrayBaseChar* array = m_arr;
     array->m_data[array->m_size] = 0;
 }
-}   // namespace ns_hkArrayStreamWriter_ctor_hkOStream
+}   // namespace ns_hkArrayStreamWriter_ctor_hkArray
 
 // @f4 0x14174d9a0
 namespace ns_hkRefPtr_hkStreamWriter_dtor {
@@ -1221,7 +1649,7 @@ void hkOstream_operator_delete(GameObject* object, uint64_t index)
 }   // namespace ns_hkOstream_operator_delete
 
 // @f4 0x14174dce0
-namespace ns_hkRefPtr_hkStreamWriter_operator_assign_hkStreamWriter {
+namespace ns_hkRefPtr_hkStreamWriter_operator_assign_hkOStream {
 class hkReferencedObject {
 public:
     virtual ~hkReferencedObject();
@@ -1285,10 +1713,10 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
     }
     m_pntr = e;
 }
-}   // namespace ns_hkRefPtr_hkStreamWriter_operator_assign_hkStreamWriter
+}   // namespace ns_hkRefPtr_hkStreamWriter_operator_assign_hkOStream
 
 // @f4 0x14174dd70
-namespace ns_hkRefPtr_hkStreamWriter_operator_assign_hkRefNew_hkStreamWriter {
+namespace ns_hkRefPtr_hkStreamWriter_operator_assign_hkRefNew {
 // src: reasoned 0x14174dd70
 class hkRefObj {
 public:
@@ -1317,7 +1745,7 @@ void hkRefPtr_hkStreamWriter_operator_assign(hkRefPtr_x* self, hkRefNew_x e)
     }
     self->m_pntr = e.m_pntr;
 }
-}   // namespace ns_hkRefPtr_hkStreamWriter_operator_assign_hkRefNew_hkStreamWriter
+}   // namespace ns_hkRefPtr_hkStreamWriter_operator_assign_hkRefNew
 
 // @f4 0x14174de40
 namespace ns_hkArrayBase_char_scalar_deleting_dtor {
@@ -1566,3 +1994,294 @@ void* hkArrayStreamWriter_getClassType()
     return hkArrayStreamWriterClass;
 }
 }   // namespace ns_hkArrayStreamWriter_getClassType
+
+// @f4 0x14174e000
+namespace ns_hkMatrix3d_getColumn {
+uint8_t* hkMatrix3d_getColumn(uint8_t* base, int32_t index)
+{
+    return base + (int64_t)index * 32;
+}
+}   // namespace ns_hkMatrix3d_getColumn
+
+// @f4 0x14174e010
+namespace ns_hkSingleton_hkFileSystem_getInstance {
+extern void* hkSingleton_hkFileSystem_s_instance;
+
+void* hkSingleton_hkFileSystem_getInstance()
+{
+    return hkSingleton_hkFileSystem_s_instance;
+}
+}   // namespace ns_hkSingleton_hkFileSystem_getInstance
+
+// @f4 0x14174e020
+namespace ns_hkSimdDouble64_getReal {
+struct Obj
+{
+    double f;
+};
+
+double hkSimdDouble64_getReal(Obj* p)
+{
+    return p->f;
+}
+}   // namespace ns_hkSimdDouble64_getReal
+
+// @f4 0x14174e030
+namespace ns_hkTransformd_getRotation {
+// src: PC_PDB_2019 0x14174e030  hkRotationd const& hkTransformd::getRotation() const
+struct hkTransformd_getRotation
+{
+    hkTransformd_getRotation();
+};
+
+hkTransformd_getRotation::hkTransformd_getRotation()
+{
+}
+}   // namespace ns_hkTransformd_getRotation
+
+// @f4 0x14174e040
+namespace ns_hkArrayBase_unsigned_char_getSize {
+// src: PC_PDB_2019 0x14174e040  int hkArrayBase<unsigned char*>::getSize() const
+struct hkArrayBase
+{
+    void** vtbl;              // 0x00
+    int size;                 // 0x08
+    int getSize() const;
+};
+
+int hkArrayBase::getSize() const
+{
+    return size;
+}
+}   // namespace ns_hkArrayBase_unsigned_char_getSize
+
+// @f4 0x14174e050
+namespace ns_hkMemoryTrack_getSize {
+// src: PDB 1.10.155 (names and layouts of this function and its classes)
+
+struct hkArray
+{
+    uint8_t unknown000[8];
+    int unknown008;
+    int unknown00c;
+};
+
+struct hkMemoryTrack
+{
+    int m_numBytesPerSector;
+    int m_numBytesLastSector;
+    int m_numBytesRead;
+    int m_numSectorsUnloaded;
+    hkArray m_sectors;
+};
+
+int hkMemoryTrack_getSize(const hkMemoryTrack* object)
+{
+    return (object->m_numSectorsUnloaded - 1 + object->m_sectors.unknown008) * object->m_numBytesPerSector + object->m_numBytesLastSector;
+}
+}   // namespace ns_hkMemoryTrack_getSize
+
+// @f4 0x14174e060
+namespace ns_hkTransformd_getTranslation {
+// src: PC_PDB_2019 0x14174e060
+class hkVector4d;
+class hkTransformd {
+public:
+    class hkVector4d const & getTranslation() const;
+};
+
+class hkVector4d const & hkTransformd::getTranslation() const
+{
+    return *reinterpret_cast<class hkVector4d const*>(reinterpret_cast<const char*>(this) + 0x60);
+}
+}   // namespace ns_hkTransformd_getTranslation
+
+// @f4 0x14174e070
+namespace ns_hkArrayStreamWriter_isOk {
+unsigned char* hkArrayStreamWriter_isOk(const void* context, unsigned char* value)
+{
+    *value = 0x1u;
+    return value;
+}
+}   // namespace ns_hkArrayStreamWriter_isOk
+
+// @f4 0x14174e080
+namespace ns_hkMemoryTrackStreamWriter_isOk {
+unsigned char* hkMemoryTrackStreamWriter_isOk(const void* context, unsigned char* value)
+{
+    *value = 0x1u;
+    return value;
+}
+}   // namespace ns_hkMemoryTrackStreamWriter_isOk
+
+// @f4 0x14174e090
+namespace ns_hkArrayStreamWriter_nullTerminate {
+struct HashSlot;
+struct HashTable;
+
+struct LocalHashSlot
+{
+    uint32_t value;
+};
+
+struct LocalHashTable
+{
+    uint8_t* data;
+    int32_t size;
+    uint32_t capacity;
+};
+
+struct Container
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    LocalHashTable* table;
+    void* key;
+};
+void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
+
+void hkArrayStreamWriter_nullTerminate(Container* container)
+{
+    LocalHashTable* table = container->table;
+    int needed = table->size + 1;
+    const int capacity = table->capacity & 0x3FFFFFFF;
+
+    if (capacity < needed)
+    {
+        LocalHashSlot slot;
+        const int doubled = capacity + capacity;
+        if (needed < doubled)
+            needed = doubled;
+        hkArrayUtil_reserve((HashSlot*)&slot, container->key, (HashTable*)table, needed, 1);
+    }
+
+    container->table->data[container->table->size] = 0;
+}
+}   // namespace ns_hkArrayStreamWriter_nullTerminate
+
+// @f4 0x14174e0f0
+namespace ns_hkMemoryTrackStreamWriter_seek {
+struct Object;
+
+struct Object
+{
+    int m0; // +0x0
+};
+
+
+Object* hkMemoryTrackStreamWriter_seek(void* apArg1, Object* apArg2)
+{
+    apArg2->m0 = 1;
+    return apArg2;
+}
+}   // namespace ns_hkMemoryTrackStreamWriter_seek
+
+// @f4 0x14174e100
+namespace ns_hkArrayStreamWriter_seekTellSupported {
+unsigned char* hkArrayStreamWriter_seekTellSupported(const void* context, unsigned char* value)
+{
+    *value = 0x1u;
+    return value;
+}
+}   // namespace ns_hkArrayStreamWriter_seekTellSupported
+
+// @f4 0x14174e110
+namespace ns_hkMemoryTrackStreamWriter_seekTellSupported {
+unsigned char* hkMemoryTrackStreamWriter_seekTellSupported(const void* context, unsigned char* value)
+{
+    *value = 0;
+    return value;
+}
+}   // namespace ns_hkMemoryTrackStreamWriter_seekTellSupported
+
+// @f4 0x14174e120
+namespace ns_hkRefNew_hkStreamWriter_stealOwnership {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+
+void* hkRefNew_hkStreamWriter_stealOwnership(Object* apArg1)
+{
+    void* value = apArg1->m0;
+    apArg1->m0 = 0;
+    return value;
+}
+}   // namespace ns_hkRefNew_hkStreamWriter_stealOwnership
+
+// @f4 0x14174e130
+namespace ns_hkArrayStreamWriter_tell {
+// src: PC_PDB_2019 0x14174e130
+struct hkArrayStreamWriter_tell
+{
+    uint8_t pad0[0x20];   // 0x00
+    int value;                // 0x20
+    int get() const;
+};
+
+int hkArrayStreamWriter_tell::get() const
+{
+    return value;
+}
+}   // namespace ns_hkArrayStreamWriter_tell
+
+// @f4 0x14174e140
+namespace ns_hkMemoryTrackStreamWriter_tell {
+// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
+
+struct TrackData
+{
+    uint32_t unknown000;
+    uint32_t unknown004;
+    uint8_t unknown008[0x4];
+    uint32_t unknown00c;
+    uint8_t unknown010[0x8];
+    uint32_t unknown018;
+};
+
+struct hkMemoryTrackStreamWriter
+{
+    uint8_t unknown000[0x10];
+    TrackData* data;
+};
+
+int hkMemoryTrackStreamWriter_tell(const hkMemoryTrackStreamWriter* object)
+{
+    TrackData* data = object->data;
+    uint32_t value = data->unknown00c - 1;
+    value += data->unknown018;
+    value *= data->unknown000;
+    value += data->unknown004;
+    return value;
+}
+}   // namespace ns_hkMemoryTrackStreamWriter_tell
+
+// @f4 0x14174e160
+namespace ns_hkRefPtr_hkStreamWriter_val {
+// src: PC_PDB_2019 0x14174e160  hkRefPtr<hkStreamWriter>::val
+struct hkRefPtr
+{
+    void* ptr;                // 0x00
+    void* val() const;
+};
+
+void* hkRefPtr::val() const
+{
+    return ptr;
+}
+}   // namespace ns_hkRefPtr_hkStreamWriter_val
+
+// @f4 0x142ae19c0
+namespace ns_init_hkOstreamClass {
+extern unsigned char hkOstreamClass[];
+
+void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, int64_t, int, int64_t, int64_t, int, int);
+
+void init_hkOstreamClass()
+{
+    hkClass_ctor(hkOstreamClass, "hkOstream", 0, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkOstreamClass

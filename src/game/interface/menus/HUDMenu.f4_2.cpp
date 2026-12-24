@@ -27,10 +27,10 @@ public:
   unsigned int uiRefCount;
 };
 
-extern class PowerArmorGeometry* BSTSingletonSDMBase_pinstanceS_127;
+extern class PowerArmorGeometry* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
 template <class T, class Policy> class BSTSingletonSDM {
 public:
-  BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_127 = static_cast<T*>(this); }
+  BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry = static_cast<T*>(this); }
   char cPadding;
 };
 class BSTSingletonSDMOpStaticBuffer;

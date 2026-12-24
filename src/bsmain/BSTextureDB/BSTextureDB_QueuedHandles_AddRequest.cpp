@@ -20,7 +20,7 @@ using namespace BSResource;
 struct EntryQueue {
   char queue[24];
 };
-extern void BSResource_EntryQueue_Push_ModelLoader_5(EntryQueue *, EntryBase *);
+extern void BSResource_EntryQueue_Push_NiTexture(EntryQueue *, EntryBase *);
 // The database passes its utility and cache subobjects separately to the
 // request calls.
 struct EntryDBBase {
@@ -37,11 +37,11 @@ struct EntryDB {
     void Push(EntryBase *entry, unsigned delay) {
       delay += uiStep;
       delay &= 63;
-      BSResource_EntryQueue_Push_ModelLoader_5(&Queues[delay], entry);
+      BSResource_EntryQueue_Push_NiTexture(&Queues[delay], entry);
     }
   } releaseQueue;
 };
-extern EntryDB *BSTSingletonSDMBase_pinstanceS_23;
+extern EntryDB *BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryBase *);
 // A texture handle owns one entry and defers release through the database.
 struct Handle {
@@ -50,7 +50,7 @@ struct Handle {
   Handle(Handle &&other) : entry(other.entry) { other.entry = 0; }
   static void Release(EntryBase *entry) {
     if (entry) {
-      EntryDB *db = BSTSingletonSDMBase_pinstanceS_23;
+      EntryDB *db = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
       if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry))
         db->releaseQueue.Push(entry, 63);
     }
@@ -90,12 +90,12 @@ struct TextureIDs {
   ID DDSID, DDXID, BTXID, EmptyID;
 };
 } // namespace BSTextureDB
-extern ErrorCode BSTextureDB_StreamerRequest_BSTextureDB_2(Handle &, const ID &, bool, unsigned, unsigned,
+extern ErrorCode BSTextureDB_StreamerRequest_ID(Handle &, const ID &, bool, unsigned, unsigned,
                                bool);
-extern void BSResource_REntryCache_NoOpFunctor_ChargenUtils(const EntryBase &);
-extern EntryBase *BSResource_REntryCache_Acquire_ChargenUtils(void *, const ID &,
+extern void BSResource_REntryCache_NoOpFunctor_NiTexture(const EntryBase &);
+extern EntryBase *BSResource_REntryCache_Acquire_NiTexture_BSTextureDB(void *, const ID &,
                                 void (&)(const EntryBase &));
-extern EntryBase *BSResource_REntryCache_AcquireIfExist_ChargenUtils(void *, const ID &);
+extern EntryBase *BSResource_REntryCache_AcquireIfExist_NiTexture(void *, const ID &);
 extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(Cursor *);
 // The directory returns a single cursor with ownership of the reader lock.
 struct Reader {
@@ -108,7 +108,7 @@ extern bool BSResource_SDirectory2_Exists(Cursor &, const ID &);
 struct CursorInitializer {
   Reader &reader;
 };
-extern EntryBase *BSResource_REntryCache_Acquire_BSResource_ID_lambda_e1726938(void *, const ID &, const CursorInitializer &);
+extern EntryBase *BSResource_REntryCache_Acquire_lambda_e1726938(void *, const ID &, const CursorInitializer &);
 enum RequestAction { NoAction, QueueToStreamer };
 extern ErrorCode BSResource_EntryDBBaseUtil_RequestEntryAction(void *, EntryBase *, RequestAction &, unsigned);
 // The streamer reads the load level followed by five one-byte options.
@@ -159,17 +159,17 @@ static __forceinline ErrorCode requestEntry(const ID &arID, Handle &handle,
                                             unsigned requestPriority,
                                             bool abAllowSearch) {
   ErrorCode result = NotFound;
-  EntryDBBase &db = BSTSingletonSDMBase_pinstanceS_23->base;
+  EntryDBBase &db = BSTSingletonSDMBase_pinstanceS_BSTextureDB->base;
   EntryBase *entry;
   if (abAllowSearch)
-    entry = BSResource_REntryCache_Acquire_ChargenUtils(db.cache, arID, BSResource_REntryCache_NoOpFunctor_ChargenUtils);
+    entry = BSResource_REntryCache_Acquire_NiTexture_BSTextureDB(db.cache, arID, BSResource_REntryCache_NoOpFunctor_NiTexture);
   else {
-    entry = BSResource_REntryCache_AcquireIfExist_ChargenUtils(db.cache, arID);
+    entry = BSResource_REntryCache_AcquireIfExist_NiTexture(db.cache, arID);
     if (!entry) {
       Reader reader = BSResource_SDirectory2_GetReader();
       if (BSResource_SDirectory2_Exists(*reader.cursor, arID)) {
         CursorInitializer init = {reader};
-        entry = BSResource_REntryCache_Acquire_BSResource_ID_lambda_e1726938(db.cache, arID, init);
+        entry = BSResource_REntryCache_Acquire_lambda_e1726938(db.cache, arID, init);
       }
     }
   }
@@ -192,7 +192,7 @@ void QueuedHandles::AddRequest(const ID &arID, bool abAllowSearch,
                                bool abReplicateCubeMap, bool abIsSRGB,
                                bool aAllowDegrade) {
   Handle handle;
-  ErrorCode result = BSTextureDB_StreamerRequest_BSTextureDB_2(handle, arID, abIsSRGB, auiLoadLevel,
+  ErrorCode result = BSTextureDB_StreamerRequest_ID(handle, arID, abIsSRGB, auiLoadLevel,
                                    priority, aAllowDegrade);
   if (result == NotFound) {
     TextureArgs args;

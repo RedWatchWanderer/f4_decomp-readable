@@ -4,11 +4,11 @@
 
 extern "C" hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
-struct HeapAlloc14382a4d0 {
+struct HeapAlloc {
     __forceinline hkMemoryAllocator& get(void*) const { return hkContainerHeapAllocator_s_alloc; }
 };
 
-typedef hkArray<int, HeapAlloc14382a4d0> IntHeapArray;
+typedef hkArray<int, HeapAlloc> IntHeapArray;
 
 template <>
 class hkArrayBase<IntHeapArray> {

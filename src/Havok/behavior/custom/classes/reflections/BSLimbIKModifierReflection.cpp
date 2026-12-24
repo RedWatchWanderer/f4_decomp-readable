@@ -55,14 +55,14 @@ void* getVtableBSLimbIKModifier()
 namespace ns_init_BSLimbIKModifierClass {
 extern unsigned char BSLimbIKModifier_Members[];
 extern const char BSLimbIKModifier_Default[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char BSLimbIKModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, const char*, int64_t, int, int);
 
 void init_BSLimbIKModifierClass()
 {
-    hkClass_ctor(BSLimbIKModifierClass, "BSLimbIKModifier", hkbModifierClass_2, 128, 0, 0, 0, 0, BSLimbIKModifier_Members, 9, BSLimbIKModifier_Default, 0, 0, 0);
+    hkClass_ctor(BSLimbIKModifierClass, "BSLimbIKModifier", hkbModifierClass, 128, 0, 0, 0, 0, BSLimbIKModifier_Members, 9, BSLimbIKModifier_Default, 0, 0, 0);
 }
 }   // namespace ns_init_BSLimbIKModifierClass
 
@@ -74,8 +74,8 @@ extern void (*BSLimbIKModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*BSLimbIKModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSLimbIKModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSLimbIKModifierTypeInfo_m_size;
-extern char string_2141[];
-extern char string_2142[];
+extern char str_BSLimbIKModifier[];
+extern char str_BSLimbIKModifier_2[];
 void* getVtableBSLimbIKModifier();
 void finishLoadedObjectBSLimbIKModifier();
 void cleanupLoadedObjectBSLimbIKModifier();
@@ -83,8 +83,8 @@ void cleanupLoadedObjectBSLimbIKModifier();
 void init_BSLimbIKModifierTypeInfo()
 {
 	void* pResult = getVtableBSLimbIKModifier();
-	BSLimbIKModifierTypeInfo = string_2141;
-	BSLimbIKModifierTypeInfo_m_scopedName = string_2142;
+	BSLimbIKModifierTypeInfo = str_BSLimbIKModifier;
+	BSLimbIKModifierTypeInfo_m_scopedName = str_BSLimbIKModifier_2;
 	BSLimbIKModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSLimbIKModifier;
 	BSLimbIKModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSLimbIKModifier;
 	BSLimbIKModifierTypeInfo_m_vtable = pResult;

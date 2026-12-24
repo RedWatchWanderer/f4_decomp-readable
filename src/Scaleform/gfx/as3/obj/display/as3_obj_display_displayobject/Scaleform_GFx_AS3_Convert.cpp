@@ -1,10 +1,10 @@
 #include "f4_common.h"
 
-class AS3Value_14223d290
+class AS3Value
 {
 public:
-    AS3Value_14223d290() throw() : flags(0), bonus(0) {}
-    ~AS3Value_14223d290() throw()
+    AS3Value() throw() : flags(0), bonus(0) {}
+    ~AS3Value() throw()
     {
         if (IsRefCounted())
             Release();
@@ -38,13 +38,13 @@ public:
 
 extern char Scaleform_GFx_AS3_fl_filters_BitmapFilterTI;   // target type info for the conversion
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(void* vm, void* type, AS3Value_14223d290* result, const AS3Value_14223d290* source) throw();
+void Scaleform_GFx_AS3_Impl_CoerceInternal(void* vm, void* type, AS3Value* result, const AS3Value* source) throw();
 
 namespace Scaleform { namespace GFx { namespace AS3 {
 
 class VM;
 namespace Instances { namespace fl_filters { class BitmapFilter; } }
-typedef ::AS3Value_14223d290 Value;
+typedef ::AS3Value Value;
 
 template <class To, class From>
 void Convert(VM& vm, To& to, const From& from);

@@ -1,8 +1,95 @@
 // Functions of bshavok/bhkCharacterController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include <xmmintrin.h>
+#include "NiPoint3.h"
 #include <math.h>
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include <emmintrin.h>
+
+// @f4 0x141d99310
+namespace ns_bhkCharacterController_GetFallDistance {
+// src: reasoned - clamps a sensor range against a bounds component.
+
+
+struct Vtbl;
+
+struct Obj
+{
+    Vtbl* m_vtbl;
+    char m_pad[0x328 - 8];
+    float m_range;
+};
+
+struct Vtbl
+{
+    void* m_unused[0x33];
+    void (*m_getBounds)(Obj* self, __m128* out, bool flag);
+};
+
+extern "C" __declspec(align(16)) const float hkVector4fComparison_maskToComparison_16_bhkCharacterController[4];
+extern "C" const float fHk2BSScaleSC_bhkCharacterController;
+
+float bhkCharacterController_GetFallDistance(Obj* self)
+{
+    if (0.0f == self->m_range)
+        return 0.0f;
+
+    __m128 bounds;
+    self->m_vtbl->m_getBounds(self, &bounds, true);
+
+    __m128 v = _mm_and_ps(_mm_load_ps(hkVector4fComparison_maskToComparison_16_bhkCharacterController), bounds);
+    v = _mm_or_ps(_mm_shuffle_ps(v, v, _MM_SHUFFLE(1, 0, 3, 2)), v);
+    v = _mm_or_ps(_mm_shuffle_ps(v, v, _MM_SHUFFLE(2, 3, 0, 1)), v);
+
+    float result = self->m_range - _mm_cvtss_f32(v) * fHk2BSScaleSC_bhkCharacterController;
+
+    if (result > 0.0f)
+        return result;
+
+    return 0.0f;
+}
+}   // namespace ns_bhkCharacterController_GetFallDistance
+
+// @f4 0x141d997a0
+namespace ns_bhkCharacterController_UpdateLODDistance {
+// The world bounding sphere of a scene graph object.
+struct NiBound
+{
+    NiPoint3 center;
+    float radius;
+};
+
+class NiAVObject
+{
+public:
+    char m_pad[0xb0];
+    NiBound worldBound;  // +0xb0
+};
+
+// Holds the distance from a point to the edge of an object's bound.
+class BoundDistanceTracker
+{
+public:
+    void UpdateDistance(const NiPoint3& point, const NiAVObject* object);
+
+    char m_pad[0x37c];
+    float distanceToBound;  // +0x37c
+};
+
+// src: reasoned name. Stores how far the point lies outside the object's world bound (0 when inside).
+void BoundDistanceTracker::UpdateDistance(const NiPoint3& point, const NiAVObject* object)
+{
+    if (object)
+    {
+        float dx = point.x - object->worldBound.center.x;
+        float dy = point.y - object->worldBound.center.y;
+        float dz = point.z - object->worldBound.center.z;
+        float distance = sqrtf(dx * dx + dy * dy + dz * dz) - object->worldBound.radius;
+        distanceToBound = distance > 0.0f ? distance : 0.0f;
+    }
+}
+}   // namespace ns_bhkCharacterController_UpdateLODDistance
 
 // @f4 0x141d9a7a0
 namespace ns_bhkCharacterController_SetRotationModifier {
@@ -124,7 +211,7 @@ extern const __m128 xmm_0000000000000000bf80000000000000;   // (0, -1, 0, 0): th
 // pitch and roll angles when their flags are set, and writes the transform back.
 
 // hkRotationf::setAxisAngle(axis, angle) (not bound in the symbol map)
-void hkRotationf_setAxisAngle_hkVector4f_float(hkRotationf* apThis, const hkVector4f& arAxis, hkFloat32 afAngle);
+void hkRotationf_setAxisAngle_float(hkRotationf* apThis, const hkVector4f& arAxis, hkFloat32 afAngle);
 
 // src: PC_PDB_2019 (bhkCharacterController, reduced; virtual slots 55 and 73 read and write the transform)
 class bhkCharacterController
@@ -236,7 +323,7 @@ void bhkCharacterController::ApplyRotation(const hkQuaternionf& arRotZ, bool abF
             hkVector4f kAxis;
             kAxis.m_quad = xmm_000000000000000000000000bf800000;
             hkRotationf kPitch;
-            hkRotationf_setAxisAngle_hkVector4f_float(&kPitch, kAxis, fPitchAngle);
+            hkRotationf_setAxisAngle_float(&kPitch, kAxis, fPitchAngle);
             kTransform.getRotation().mul(kPitch);
         }
         if ((iFlags & kRollFlags) && fRollAngle != 0.0f)
@@ -244,7 +331,7 @@ void bhkCharacterController::ApplyRotation(const hkQuaternionf& arRotZ, bool abF
             hkVector4f kAxis;
             kAxis.m_quad = xmm_0000000000000000bf80000000000000;
             hkRotationf kRoll;
-            hkRotationf_setAxisAngle_hkVector4f_float(&kRoll, kAxis, fRollAngle);
+            hkRotationf_setAxisAngle_float(&kRoll, kAxis, fRollAngle);
             kTransform.getRotation().mul(kRoll);
         }
         SetTransformImpl(kTransform, abForceWarp);
@@ -496,8 +583,8 @@ public:
 	ScatterTable BumpedBodyIdExpirationTable;
 };
 
-bool BSTScatterTableKernel_SetAt_TESNPC_2(void* table, ScatterEntry* entries, unsigned int hash, unsigned int* key, float* value, void* functor);
-void BSTScatterTableBase_Rehash_TESNPC(void* table);
+bool BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(void* table, ScatterEntry* entries, unsigned int hash, unsigned int* key, float* value, void* functor);
+void BSTScatterTableBase_Rehash_uint_float(void* table);
 
 // src: PC_PDB_2019 0x141d9c330
 void bhkCharacterController::HandleBumpedObject(const hknpCharacterObjectInteractionEvent& arInput, hknpCharacterObjectInteractionResult& arOutput)
@@ -579,8 +666,36 @@ void bhkCharacterController::HandleBumpedObject(const hknpCharacterObjectInterac
 		unsigned int insertHash;
 		BSCRC32::GenerateCRC(insertHash, storedKey, 0);
 		unsigned int hashCopy = insertHash;
-		while (!BSTScatterTableKernel_SetAt_TESNPC_2(&expirationTable, expirationTable.pTable, hashCopy, &storedKey, &expirationValue, &functor))
-			BSTScatterTableBase_Rehash_TESNPC(&expirationTable);
+		while (!BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(&expirationTable, expirationTable.pTable, hashCopy, &storedKey, &expirationValue, &functor))
+			BSTScatterTableBase_Rehash_uint_float(&expirationTable);
 	}
 }
 }   // namespace ns_bhkCharacterController_HandleBumpedObject
+
+// @f4 0x141d9dd50
+namespace ns_bhkCharacterController_IntegrateStep {
+struct bhkCharacterController_IntegrateStep_Struct {
+    void* vtable;
+    uint8_t unk08[0x150];
+    float unk158;
+    uint8_t unk15c[0x24];
+    __m128 unk180;
+    uint8_t unk190[0x178];
+    float unk308;
+};
+
+extern "C" void bhkCharacterController_IntegrateStep(bhkCharacterController_IntegrateStep_Struct* self)
+{
+    float value = self->unk308;
+    if (value > 0.0f) {
+        value -= self->unk158;
+        self->unk308 = value;
+        if (value <= 0.0f) {
+            self->unk308 = 0.0f;
+            self->unk180 = _mm_setzero_ps();
+        }
+    }
+    void** vtable = *reinterpret_cast<void***>(self);
+    reinterpret_cast<void(*)(bhkCharacterController_IntegrateStep_Struct*)>(vtable[0x3C])(self);
+}
+}   // namespace ns_bhkCharacterController_IntegrateStep

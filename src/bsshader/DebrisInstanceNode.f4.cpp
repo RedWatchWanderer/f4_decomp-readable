@@ -27,21 +27,21 @@ struct Object
 	unsigned __int64 u1d8;
 };
 
-extern char string_110[];
+extern char str_FLEX[];
 extern void* NVFlex_DebrisInstanceNode_vftable[];
-void BSNiNode_ctor_NiNode_bool(Object*, unsigned __int64, unsigned char);
-void NiObjectNET_SetName_NiObjectNET_2(Object*, const BSFixedString&);
+void BSNiNode_ctor_NiNode(Object*, unsigned __int64, unsigned char);
+void NiObjectNET_SetName_2(Object*, const BSFixedString&);
 
 Object* NVFlex_DebrisInstanceNode_ctor_NiNode(Object* apThis, unsigned __int64 auiArg1)
 {
-	BSNiNode_ctor_NiNode_bool(apThis, auiArg1, 1);
+	BSNiNode_ctor_NiNode(apThis, auiArg1, 1);
 	apThis->pVtable = NVFlex_DebrisInstanceNode_vftable;
 	apThis->u1c0 = 0;
 	apThis->u1c8 = 0;
 	apThis->u1d0 = 0;
 	apThis->u1d8 = 0;
 	apThis->u148 = 0;
-	NiObjectNET_SetName_NiObjectNET_2(apThis, BSFixedString((const char*)string_110));
+	NiObjectNET_SetName_2(apThis, BSFixedString((const char*)str_FLEX));
 	return apThis;
 }
 }   // namespace ns_NVFlex_DebrisInstanceNode_ctor_NiNode
@@ -52,8 +52,8 @@ class NiRTTI;
 class NiNode;
 extern NiRTTI BSLightingShaderProperty_ms_RTTI;
 
-extern unsigned int BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(unsigned int &aiCRC, char const *__restrict apString, int eForceCase, unsigned int aInitialValue);
-extern void BSCRC32_GenerateCRC_u_int_void_u_int_u_int(unsigned int &aiCRC, void const *__restrict apData, unsigned int aiByteCount, unsigned int aInitialValue);
+extern unsigned int BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int &aiCRC, char const *__restrict apString, int eForceCase, unsigned int aInitialValue);
+extern void BSCRC32_GenerateCRC(unsigned int &aiCRC, void const *__restrict apData, unsigned int aiByteCount, unsigned int aInitialValue);
 extern void *NiAVObject_operator_new(unsigned __int64 blocksize);
 
 template <class T> class NiPointer {
@@ -258,12 +258,12 @@ NiPointer<DebrisInstanceNode> DebrisInstanceNode::Interpose(BSGeometry *geom) {
   UIPropCRC uipropCRC;
   uipropCRC.type = material->GetType();
   if (textures) {
-    BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uipropCRC.crc[0], textures->GetTexturePath(0), 2, 0);
-    BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uipropCRC.crc[1], textures->GetTexturePath(1), 2, 0);
-    BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uipropCRC.crc[2], textures->GetTexturePath(2), 2, 0);
-    BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uipropCRC.crc[3], textures->GetTexturePath(7), 2, 0);
-    BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uipropCRC.crc[4], textures->GetTexturePath(4), 2, 0);
-    BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uipropCRC.crc[5], textures->GetTexturePath(2), 2, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(uipropCRC.crc[0], textures->GetTexturePath(0), 2, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(uipropCRC.crc[1], textures->GetTexturePath(1), 2, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(uipropCRC.crc[2], textures->GetTexturePath(2), 2, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(uipropCRC.crc[3], textures->GetTexturePath(7), 2, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(uipropCRC.crc[4], textures->GetTexturePath(4), 2, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(uipropCRC.crc[5], textures->GetTexturePath(2), 2, 0);
   } else {
     for (int i = 0; i < 6; i++)
       uipropCRC.crc[i] = 0;
@@ -271,7 +271,7 @@ NiPointer<DebrisInstanceNode> DebrisInstanceNode::Interpose(BSGeometry *geom) {
   uipropCRC.b0 = (prop->flags & 0x4000000) > 0;
   uipropCRC.b1 = (prop->flags & 0x1000) > 0;
   unsigned db = 0;
-  BSCRC32_GenerateCRC_u_int_void_u_int_u_int(db, &uipropCRC, 0x20, 0);
+  BSCRC32_GenerateCRC(db, &uipropCRC, 0x20, 0);
   unsigned __int64 key = ((unsigned __int64)db << 32) | geom->id;
   DebrisInstanceNode *node = new DebrisInstanceNode(key, geom);
   if (geom->parent)

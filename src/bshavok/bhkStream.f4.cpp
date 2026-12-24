@@ -10,15 +10,15 @@
 #include <intrin.h>
 
 // @f4 0x141db9c60
-namespace ns_bhkStream_LoadBinary_NiStream_hkArray_u_int_hkContainerHeapAllocator {
-extern __declspec(thread) uint32_t etMemContextS_2;   // the thread's memory context
+namespace ns_bhkStream_LoadBinary_uint {
+extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory context
 
 // src: PC_PDB_2019 (MemoryContextScope)
 class MemoryContextScope
 {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiSaved(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiSaved; }
+    MemoryContextScope(uint32_t auiContext) : uiSaved(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiSaved; }
 
     uint32_t uiSaved;
 };
@@ -78,10 +78,10 @@ int bhkStream::LoadBinary(NiStream& arStream, hkArray<unsigned int, hkContainerH
     }
     return iBytes;
 }
-}   // namespace ns_bhkStream_LoadBinary_NiStream_hkArray_u_int_hkContainerHeapAllocator
+}   // namespace ns_bhkStream_LoadBinary_uint
 
 // @f4 0x141db9fb0
-namespace ns_bhkStream_LoadBinary_NiStream_hknpShape {
+namespace ns_bhkStream_LoadBinary_hknpShape {
 class NiBinaryStream {
 public:
     struct Methods {
@@ -100,11 +100,11 @@ public:
     template<class T> void Read(T& value) throw() { m_pkIstr->Read(&value, sizeof(T)); }
 };
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
     unsigned previous;
-    explicit MemoryContext(unsigned current) : previous(etMemContextS_2) { etMemContextS_2 = current; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    explicit MemoryContext(unsigned current) : previous(etMemContextS) { etMemContextS = current; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 
 class hknpShape;
@@ -142,10 +142,10 @@ unsigned int bhkStream::LoadBinary(NiStream& arStream, hknpShape*& apShape)
     }
     return uiBytesRead;
 }
-}   // namespace ns_bhkStream_LoadBinary_NiStream_hknpShape
+}   // namespace ns_bhkStream_LoadBinary_hknpShape
 
 // @f4 0x141dba420
-namespace ns_bhkStream_SaveBinary_NiStream_void_hkClass {
+namespace ns_bhkStream_SaveBinary_hkClass {
 class hkStructureLayout {
 public:
     struct LayoutRules {
@@ -195,7 +195,7 @@ public:
     NiBinaryStream* pOstr;
 };
 
-extern unsigned int CurrentLayout_2;
+extern unsigned int CurrentLayout;
 extern const hkStructureLayout::LayoutRules hkStructureLayout_MsvcWin32LayoutRules;
 extern const hkStructureLayout::LayoutRules hkStructureLayout_Ps4LayoutRules;
 extern const hkStructureLayout::LayoutRules hkStructureLayout_MsvcAmd64LayoutRules;
@@ -217,7 +217,7 @@ unsigned int bhkStream::SaveBinary(NiStream& arStream, const void* apData, const
     if (apData) {
         unsigned int uisizeOfPackfile = 0;
         hkPackfileWriter::Options opt;
-        switch (CurrentLayout_2) {
+        switch (CurrentLayout) {
         case 1: opt.m_layout = MakeLayout(hkStructureLayout_MsvcWin32LayoutRules); break;
         case 2: opt.m_layout = MakeLayout(hkStructureLayout_Ps4LayoutRules); break;
         default: opt.m_layout = MakeLayout(hkStructureLayout_MsvcAmd64LayoutRules); break;
@@ -238,10 +238,10 @@ unsigned int bhkStream::SaveBinary(NiStream& arStream, const void* apData, const
     }
     return uitotalSize;
 }
-}   // namespace ns_bhkStream_SaveBinary_NiStream_void_hkClass
+}   // namespace ns_bhkStream_SaveBinary_hkClass
 
 // @f4 0x141dba610
-namespace ns_bhkStream_LoadBinary_NiStream_void_hkClass {
+namespace ns_bhkStream_LoadBinary_hkClass {
 // src: PC_PDB_2019 0x141dba610
 
 template<class T0, int V1> class BSTSmallArray;
@@ -584,17 +584,17 @@ namespace hkSerializeUtil
     hkObjectResource* loadOnHeap(const void* buf, int buflen, ErrorDetails* errorOut = 0, LoadOptions options = LOAD_DEFAULT);
 }
 
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 struct AllocationTagScope
 {
     int previous;
     AllocationTagScope(int tag)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = tag;
+        previous = etMemContextS;
+        etMemContextS = tag;
     }
-    ~AllocationTagScope() { etMemContextS_2 = previous; }
+    ~AllocationTagScope() { etMemContextS = previous; }
 };
 
 namespace bhkStream
@@ -625,10 +625,10 @@ namespace bhkStream
         return uiResult;
     }
 }
-}   // namespace ns_bhkStream_LoadBinary_NiStream_void_hkClass
+}   // namespace ns_bhkStream_LoadBinary_hkClass
 
 // @f4 0x141dba830
-namespace ns_bhkStream_SaveBinary_NiStream_hkRootLevelContainer {
+namespace ns_bhkStream_SaveBinary_hkRootLevelContainer {
 class hkStructureLayout {
 public:
     struct LayoutRules {
@@ -685,7 +685,7 @@ public:
     NiBinaryStream* pOstr;
 };
 
-extern unsigned int CurrentLayout_2;
+extern unsigned int CurrentLayout;
 extern const hkStructureLayout::LayoutRules hkStructureLayout_MsvcWin32LayoutRules;
 extern const hkStructureLayout::LayoutRules hkStructureLayout_Ps4LayoutRules;
 extern const hkStructureLayout::LayoutRules hkStructureLayout_MsvcAmd64LayoutRules;
@@ -707,7 +707,7 @@ unsigned int bhkStream::SaveBinary(NiStream& arStream, const hkRootLevelContaine
     if (arRootContainer.m_namedVariants.getSize()) {
         unsigned int uisizeOfPackfile = 0;
         hkPackfileWriter::Options opt;
-        switch (CurrentLayout_2) {
+        switch (CurrentLayout) {
         case 1: opt.m_layout = MakeLayout(hkStructureLayout_MsvcWin32LayoutRules); break;
         case 2: opt.m_layout = MakeLayout(hkStructureLayout_Ps4LayoutRules); break;
         default: opt.m_layout = MakeLayout(hkStructureLayout_MsvcAmd64LayoutRules); break;
@@ -728,4 +728,4 @@ unsigned int bhkStream::SaveBinary(NiStream& arStream, const hkRootLevelContaine
     }
     return uitotalSize;
 }
-}   // namespace ns_bhkStream_SaveBinary_NiStream_hkRootLevelContainer
+}   // namespace ns_bhkStream_SaveBinary_hkRootLevelContainer

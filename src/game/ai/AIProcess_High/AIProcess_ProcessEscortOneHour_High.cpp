@@ -550,7 +550,7 @@ public:
 
 extern NiPointer<PlayerCharacter> pPlayer;
 // the X marker (pXMarker, src: PDB 1.10.155), read through its placeholder
-extern TESObjectSTAT* pXMarker_2;
+extern TESObjectSTAT* pXMarker;
 // the escort wait distances (interior, and the exterior factor), read through their placeholders
 extern float fAIEscortWaitDistanceInterior_uValue_str;
 extern float fAIEscortWaitDistanceExterior_uValue_str;
@@ -661,7 +661,7 @@ bool AIProcess::ProcessEscortOneHour_High(Actor* apActor)
                         TESObjectREFR* pDropRef = pPackLoc->GetLocReference();
                         if (!pDropRef)
                             pDropRef = spgeneric;
-                        if (pDropRef && (pDropRef->data.pObjectReference == reinterpret_cast<TESBoundObject*>(pXMarker_2) ||
+                        if (pDropRef && (pDropRef->data.pObjectReference == reinterpret_cast<TESBoundObject*>(pXMarker) ||
                                          reinterpret_cast<TESForm*>(pDropRef->data.pObjectReference)->IsHeadingMarker()))
                             pDropLocation = &pDropRef->data.Location;
                     }
@@ -697,7 +697,7 @@ bool AIProcess::ProcessEscortOneHour_High(Actor* apActor)
                                 TESObjectREFR* pDropRef = pPackLoc->GetLocReference();
                                 if (!pDropRef)
                                     pDropRef = spgeneric;
-                                if (pDropRef && (pDropRef->data.pObjectReference == reinterpret_cast<TESBoundObject*>(pXMarker_2) ||
+                                if (pDropRef && (pDropRef->data.pObjectReference == reinterpret_cast<TESBoundObject*>(pXMarker) ||
                                                  reinterpret_cast<TESForm*>(pDropRef->data.pObjectReference)->IsHeadingMarker()))
                                     pDropLocation = &pDropRef->data.Location;
                             }

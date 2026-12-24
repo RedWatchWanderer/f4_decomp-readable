@@ -1015,7 +1015,7 @@ void DrawableImage::CopyPixels(DrawableImage* source,
 }   // namespace ns_Scaleform_Render_DrawableImage_CopyPixels
 
 // @f4 0x1422d8a90
-namespace ns_Scaleform_Render_DrawableImage_Draw_Render_DrawableImage {
+namespace ns_Scaleform_Render_DrawableImage_Draw_Image {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_DrawableImage.cpp:760, DrawableImage::Draw (Image overload)
 // src: PC_PDB_2019 0x1422d8a90
 
@@ -2282,10 +2282,10 @@ void DrawableImage::Draw(Image* source,
 }
 
 }} // namespace Scaleform::Render
-}   // namespace ns_Scaleform_Render_DrawableImage_Draw_Render_DrawableImage
+}   // namespace ns_Scaleform_Render_DrawableImage_Draw_Image
 
 // @f4 0x1422d8ee0
-namespace ns_Scaleform_Render_DrawableImage_Draw_Render_DrawableImage_2 {
+namespace ns_Scaleform_Render_DrawableImage_Draw_TreeNode {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_DrawableImage.cpp, DrawableImage::Draw
 // src: PC_PDB_2019 0x1422d8ee0
 
@@ -3203,7 +3203,7 @@ void DrawableImage::Draw(TreeNode* subtree,
 }
 
 }} // namespace Scaleform::Render
-}   // namespace ns_Scaleform_Render_DrawableImage_Draw_Render_DrawableImage_2
+}   // namespace ns_Scaleform_Render_DrawableImage_Draw_TreeNode
 
 // @f4 0x1422d97b0
 namespace ns_Scaleform_Render_DrawableImage_FillRect {
@@ -4432,14 +4432,14 @@ void DrawableImage::Histogram(Rect<SInt32>* rect, unsigned colors[4][256])
 }   // namespace ns_Scaleform_Render_DrawableImage_Histogram
 
 // @f4 0x1422da850
-namespace ns_Scaleform_Render_DrawableImage_HitTest_Scaleform_Render_Point_long_Scaleform_Render_Rect_long_u_int {
+namespace ns_Scaleform_Render_DrawableImage_HitTest_Rect {
 extern "C" {
 extern void* Scaleform_Render_DICommand_vftable[];
 bool __fastcall Scaleform_Render_DICommand_ExecuteSWOnAddCommand(const void* cmd, void* img);
 void* __fastcall Scaleform_Render_DICommandQueue_allocCommandFromPage(void* queue, size_t size, void* queueField);
 void __fastcall Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void* queue);
 extern void* Scaleform_Render_DICommand_HitTest_vftable[];
-void __fastcall Scaleform_Render_DICommand_HitTest_ctor_Scaleform_Render_DICommand_HitTest(void* dst, const void* src);
+void __fastcall Scaleform_Render_DICommand_HitTest_ctor_DICommand_HitTest(void* dst, const void* src);
 }
 
 struct Size {
@@ -4547,7 +4547,7 @@ struct DICommand_HitTest : public DICommand_HitTestBase {
 
 // Queues or executes a HitTest drawable image command against a rectangle and alpha threshold.
 // src: PC_PDB_2019 0x1422da850
-bool HitTest_1422da850(DrawableImage* self, const Point& firstPt, Rect& secondRect, uint32_t firstAlpha) {
+bool LocalHitTest(DrawableImage* self, const Point& firstPt, Rect& secondRect, uint32_t firstAlpha) {
     bool result;
     DICommand_HitTest cmd(self, firstPt, secondRect, firstAlpha, &result);
     if (self->pContext && self->pContext->notify) {
@@ -4556,7 +4556,7 @@ bool HitTest_1422da850(DrawableImage* self, const Point& firstPt, Rect& secondRe
     if (!Scaleform_Render_DICommand_ExecuteSWOnAddCommand(&cmd, self)) {
         void* mem = Scaleform_Render_DICommandQueue_allocCommandFromPage(self->pCmdQueue, sizeof(DICommand_HitTest), self->pCmdQueue + 0x70);
         if (mem) {
-            Scaleform_Render_DICommand_HitTest_ctor_Scaleform_Render_DICommand_HitTest(mem, &cmd);
+            Scaleform_Render_DICommand_HitTest_ctor_DICommand_HitTest(mem, &cmd);
         }
         typedef uint8_t (__fastcall *GetCapsFn)(const void*);
         if ((((GetCapsFn)cmd.vtable[3])(&cmd) & 0x10) != 0) {
@@ -4565,17 +4565,17 @@ bool HitTest_1422da850(DrawableImage* self, const Point& firstPt, Rect& secondRe
     }
     return result;
 }
-}   // namespace ns_Scaleform_Render_DrawableImage_HitTest_Scaleform_Render_Point_long_Scaleform_Render_Rect_long_u_int
+}   // namespace ns_Scaleform_Render_DrawableImage_HitTest_Rect
 
 // @f4 0x1422da9b0
-namespace ns_Scaleform_Render_DrawableImage_HitTest_Render_DrawableImage {
+namespace ns_Scaleform_Render_DrawableImage_HitTest_ImageBase {
 extern "C" {
 extern void* Scaleform_Render_DICommand_vftable[];
 bool __fastcall Scaleform_Render_DICommand_ExecuteSWOnAddCommand(const void* cmd, void* img);
 void* __fastcall Scaleform_Render_DICommandQueue_allocCommandFromPage(void* queue, size_t size, void* queueField);
 void __fastcall Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void* queue);
 extern void* Scaleform_Render_DICommand_HitTest_vftable[];
-void __fastcall Scaleform_Render_DICommand_HitTest_ctor_Scaleform_Render_DICommand_HitTest(void* dst, const void* src);
+void __fastcall Scaleform_Render_DICommand_HitTest_ctor_DICommand_HitTest(void* dst, const void* src);
 }
 
 struct Size {
@@ -4698,7 +4698,7 @@ struct DICommand_HitTest : public DICommand_HitTestBase {
 
 // Queues or executes a HitTest drawable image command against another image and returns the hit result.
 // src: PC_PDB_2019 0x1422da9b0
-bool HitTest_1422da9b0(DrawableImage* self, RefCounted* secondImg,
+bool LocalHitTest(DrawableImage* self, RefCounted* secondImg,
                  const Point& firstPt, const Point& secondPt,
                  uint32_t firstAlpha, uint32_t secondAlpha) {
     bool result;
@@ -4709,7 +4709,7 @@ bool HitTest_1422da9b0(DrawableImage* self, RefCounted* secondImg,
     if (!Scaleform_Render_DICommand_ExecuteSWOnAddCommand(&cmd, self)) {
         void* mem = Scaleform_Render_DICommandQueue_allocCommandFromPage(self->pCmdQueue, sizeof(DICommand_HitTest), self->pCmdQueue + 0x70);
         if (mem) {
-            Scaleform_Render_DICommand_HitTest_ctor_Scaleform_Render_DICommand_HitTest(mem, &cmd);
+            Scaleform_Render_DICommand_HitTest_ctor_DICommand_HitTest(mem, &cmd);
         }
         typedef uint8_t (__fastcall *GetCapsFn)(const void*);
         if ((((GetCapsFn)cmd.vtable[3])(&cmd) & 0x10) != 0) {
@@ -4718,7 +4718,7 @@ bool HitTest_1422da9b0(DrawableImage* self, RefCounted* secondImg,
     }
     return result;
 }
-}   // namespace ns_Scaleform_Render_DrawableImage_HitTest_Render_DrawableImage
+}   // namespace ns_Scaleform_Render_DrawableImage_HitTest_ImageBase
 
 // @f4 0x1422dad40
 namespace ns_Scaleform_Render_DrawableImage_Merge {
@@ -5087,7 +5087,7 @@ struct DICommand_PerlinNoise : DICommand
     unsigned int OffsetCount;
 };
 
-extern "C" void Scaleform_Render_DICommand_PerlinNoise_ctor_Scaleform_Render_DICommand_PerlinNoise(void* storage, const DICommand_PerlinNoise& command);
+extern "C" void Scaleform_Render_DICommand_PerlinNoise_ctor_DICommand_PerlinNoise(void* storage, const DICommand_PerlinNoise& command);
 
 // src: PC_PDB_2019 0x1422db250
 void DrawableImage::PerlinNoise(float frequencyX, float frequencyY, unsigned int numOctaves,
@@ -5111,7 +5111,7 @@ void DrawableImage::PerlinNoise(float frequencyX, float frequencyY, unsigned int
         void* storage = queue->allocCommandFromPage(sizeof(command),
                                                     reinterpret_cast<Lock*>(&queue->QueueLockStorage));
         if (storage)
-            Scaleform_Render_DICommand_PerlinNoise_ctor_Scaleform_Render_DICommand_PerlinNoise(storage, command);
+            Scaleform_Render_DICommand_PerlinNoise_ctor_DICommand_PerlinNoise(storage, command);
         const DICommand& queuedCommand = command;
         if (queuedCommand.pVTable->GetCPUCaps(&queuedCommand) & DICommand::CPUCaps_Synchronous)
             pQueue->ExecuteCommandsAndWait();

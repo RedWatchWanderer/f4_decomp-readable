@@ -27,7 +27,7 @@ struct NiStream {
     BinaryInput* input;
 };
 
-void NiColor_LoadBinary_NiStream(float components[3], NiStream& stream);
+void NiColor_LoadBinary(float components[3], NiStream& stream);
 
 struct BSLightingShaderMaterial {
     uint8_t unknown00[0x38];
@@ -60,7 +60,7 @@ void BSLightingShaderMaterial::LoadBinary(NiStream* stream) {
     stream->input->Read(materialAlpha);
     stream->input->Read(refractionPower);
     stream->input->Read(smoothness);
-    NiColor_LoadBinary_NiStream(specularColor, *stream);
+    NiColor_LoadBinary(specularColor, *stream);
     stream->input->Read(specularColorScale);
     stream->input->Read(subSurfaceLightRolloff);
     stream->input->Read(rimLightPower);

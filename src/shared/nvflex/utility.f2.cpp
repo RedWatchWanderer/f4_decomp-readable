@@ -1,4 +1,7 @@
 // Functions of shared/nvflex/utility in the original source (src: PDB 1.10.155).
+#define NIPOINT3MATH_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
@@ -20,6 +23,59 @@ NiPoint3 NiPoint3Min(const NiPoint3& a, const NiPoint3& b)
 
 } // namespace NVFlex
 }   // namespace ns_NVFlex_NiPoint3Min
+
+// @f4 0x14027bba0
+#pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_NVFlex_RandomRotation {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 (NiPoint4: four floats, one padded matrix row)
+class NiPoint4
+{
+public:
+    float x;
+    float y;
+    float z;
+    float w;
+};
+
+// src: PC_PDB_2019 (NiMatrix3, 48 bytes: three padded rows)
+class NiMatrix3
+{
+public:
+    // Makes the rotation by the angle about the axis.
+    void MakeRotation(float afAngle, float afX, float afY, float afZ);
+
+    NiPoint4 m_pEntry[3];
+};
+
+namespace BSRandom
+{
+    float FloatNeg1To1();
+    float FloatTwoPi();
+}
+
+namespace NVFlex
+{
+    // A rotation by a random angle about a random axis.
+    // src: PC_PDB_2019 0x14027bba0
+    NiMatrix3 RandomRotation()
+    {
+        NiPoint3 kAxis(BSRandom::FloatNeg1To1(), BSRandom::FloatNeg1To1(), BSRandom::FloatNeg1To1());
+        kAxis *= 1.0f / kAxis.Length();
+        NiMatrix3 kRotation;
+        kRotation.MakeRotation(BSRandom::FloatTwoPi(), kAxis.x, kAxis.y, kAxis.z);
+        return kRotation;
+    }
+}
+}   // namespace ns_NVFlex_RandomRotation
+#pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x14027bc80
 namespace ns_NVFlex_RandomQRotation {
@@ -57,7 +113,7 @@ Quaternion RandomQRotation() {
 }   // namespace ns_NVFlex_RandomQRotation
 
 // @f4 0x14027d1e0
-namespace ns_ArrayPartitionRecursive_utility {
+namespace ns_ArrayPartitionRecursive_NVFlex {
 // src: PC_PDB_2019 0x14027d1e0
 
 class NiPoint3 {
@@ -115,10 +171,10 @@ unsigned int ArrayPartitionRecursive(BSTArray<T, Allocator>& arArray, const Func
 }
 
 template unsigned int ArrayPartitionRecursive<NiPoint3, NVFlex::ArrayQuickSortFunctorNiPoint3, BSTArrayHeapAllocator>(BSTArray<NiPoint3, BSTArrayHeapAllocator>&, const NVFlex::ArrayQuickSortFunctorNiPoint3&, unsigned int, unsigned int);
-}   // namespace ns_ArrayPartitionRecursive_utility
+}   // namespace ns_ArrayPartitionRecursive_NVFlex
 
 // @f4 0x14027d5e0
-namespace ns_BSTScatterTableKernel_GetAt_utility {
+namespace ns_BSTScatterTableKernel_GetAt_NiPoint3_BSTScatterTableHeapAllocator {
 // src: PC_PDB_2019 0x14027d5e0
 
 class NiPoint3
@@ -220,10 +276,10 @@ typedef BSTScatterTableKernel<ScatterTraits> ScatterKernel;
 
 template bool ScatterKernel::GetAt<unsigned int>(ScatterTraits::entry_type const*, unsigned int,
                                                  NiPoint3 const&, unsigned int&) const;
-}   // namespace ns_BSTScatterTableKernel_GetAt_utility
+}   // namespace ns_BSTScatterTableKernel_GetAt_NiPoint3_BSTScatterTableHeapAllocator
 
 // @f4 0x14027d660
-namespace ns_BSTScatterTableKernel_GetAt_utility_2 {
+namespace ns_BSTScatterTableKernel_GetAt_NiPoint3_NoOpPreviousValueFunctor {
 struct Point3
 {
     float x;
@@ -250,10 +306,10 @@ struct PointSet
     uint32_t nextFree;
     PointEntry* chainEnd;
 
-    bool BSTScatterTableKernel_GetAt_utility_2(PointEntry* buckets, uint32_t hash, const Point3& point) const;
+    bool BSTScatterTableKernel_GetAt_NiPoint3_NoOpPreviousValueFunctor(PointEntry* buckets, uint32_t hash, const Point3& point) const;
 };
 
-bool PointSet::BSTScatterTableKernel_GetAt_utility_2(PointEntry* buckets, uint32_t hash, const Point3& point) const
+bool PointSet::BSTScatterTableKernel_GetAt_NiPoint3_NoOpPreviousValueFunctor(PointEntry* buckets, uint32_t hash, const Point3& point) const
 {
     PointEntry* found = 0;
     if (buckets)
@@ -276,7 +332,7 @@ bool PointSet::BSTScatterTableKernel_GetAt_utility_2(PointEntry* buckets, uint32
     }
     return found ? true : false;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_utility_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_NiPoint3_NoOpPreviousValueFunctor
 
 // @f4 0x14027f400
 namespace ns_NiQuaternion_Normalize {
@@ -298,7 +354,7 @@ void NiQuaternion_Normalize(Quat* q)
 
 // @f4 0x14027f540
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_NiPoint3 {
-extern "C" void BSCRC32_GenerateCRC_u_int_void_u_int_u_int(uint32_t* hash, const void* key, uint64_t length, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC(uint32_t* hash, const void* key, uint64_t length, uint32_t seed);
 
 struct BSTScatterTableEntry_NiPoint3_uint {
     NiPoint3 key;
@@ -321,7 +377,7 @@ struct BSTScatterTableBase_NiPoint3_uint {
 bool BSTScatterTableBase_NiPoint3_uint::QContainsKeyImpl(const NiPoint3& aKey) const
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_void_u_int_u_int(&hash, &aKey, 12, 0);
+    BSCRC32_GenerateCRC(&hash, &aKey, 12, 0);
     BSTScatterTableEntry_NiPoint3_uint* result = 0;
     if (pTable) {
         BSTScatterTableEntry_NiPoint3_uint* entry = &pTable[hash & (capacity - 1)];

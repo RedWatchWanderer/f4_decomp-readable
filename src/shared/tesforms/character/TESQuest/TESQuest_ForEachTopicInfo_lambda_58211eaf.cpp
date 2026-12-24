@@ -207,13 +207,13 @@ public:
     bool LoadForm(TESForm* form);
 };
 
-extern BGSSaveLoadGame* pSaveLoadGame_2;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
 // src: reasoned from the callback's form load
 class QuestTopicInfoLoader {
 public:
     BSContainer::ForEachResult operator()(TESTopicInfo* info) const {
-        pSaveLoadGame_2->LoadForm(info);
+        pSaveLoadGame->LoadForm(info);
         info->formFlags &= ~TESForm::kPendingTopicInfoLoad;
         return BSContainer::Continue;
     }

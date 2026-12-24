@@ -334,7 +334,7 @@ void NiCollisionObject_SetSceneGraphObject(SelfObject* self, UserObject* user)
 }   // namespace ns_NiCollisionObject_SetSceneGraphObject
 
 // @f4 0x142971eb0
-namespace ns_NiCollisionObject_ctor_void {
+namespace ns_NiCollisionObject_ctor {
 struct Object
 {
 	void** pVtable;
@@ -344,14 +344,14 @@ struct Object
 extern void* NiCollisionObject_vftable[];
 void NiObject_ctor(Object* apThis);
 
-Object* NiCollisionObject_ctor_void(Object* apThis)
+Object* NiCollisionObject_ctor(Object* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = NiCollisionObject_vftable;
 	apThis->uiValue = 0;
 	return apThis;
 }
-}   // namespace ns_NiCollisionObject_ctor_void
+}   // namespace ns_NiCollisionObject_ctor
 
 // @f4 0x142971ee0
 namespace ns_NiCollisionObject_GetRTTI {
@@ -369,3 +369,18 @@ const NiRTTI* NiCollisionObject::GetRTTI() const
     return &NiCollisionObject_ms_RTTI;
 }
 }   // namespace ns_NiCollisionObject_GetRTTI
+
+// @f4 0x142b51400
+namespace ns_init_NiCollisionObject_ms_RTTI {
+struct NiRTTI;
+
+extern NiRTTI NiObject_ms_RTTI;
+extern NiRTTI NiCollisionObject_ms_RTTI;
+
+void NiRTTI_ctor(NiRTTI* type, const char* name, const NiRTTI* parent);
+
+void init_NiCollisionObject_ms_RTTI()
+{
+    NiRTTI_ctor(&NiCollisionObject_ms_RTTI, "NiCollisionObject", &NiObject_ms_RTTI);
+}
+}   // namespace ns_init_NiCollisionObject_ms_RTTI

@@ -89,16 +89,16 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 BSTGlobalEvent::EventSource<PlayerSetWeaponStateEvent >* BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<PlayerSetWeaponStateEvent >* BSTSingletonSDMBase_pinstanceS_141;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_42[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<PlayerSetWeaponStateEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerSetWeaponStateEvent[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<PlayerSetWeaponStateEvent >(BSTEventSink<PlayerSetWeaponStateEvent >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_141) {
-        BSTSingletonSDMBase_pinstanceS_141 = BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_42, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent = BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerSetWeaponStateEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_141->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent->RegisterSink(sink);
 }

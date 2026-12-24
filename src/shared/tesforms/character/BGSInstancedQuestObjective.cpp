@@ -262,7 +262,7 @@ bool BGSInstancedQuestObjective_IsValid(void* const* block)
 }   // namespace ns_BGSInstancedQuestObjective_IsValid
 
 // @f4 0x1405686c0
-namespace ns_lambda_2a618bcc_operator_call {
+namespace ns_BGSInstancedQuestObjective_lambda_2a618bcc_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -275,17 +275,17 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int lambda_2a618bcc_operator_call(void* self, Closable21e* target)
+int BGSInstancedQuestObjective_lambda_2a618bcc_operator_call(void* self, Closable21e* target)
 {
     if (target != NULL) {
         target->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_2a618bcc_operator_call
+}   // namespace ns_BGSInstancedQuestObjective_lambda_2a618bcc_operator_call
 
 // @f4 0x1405686f0
-namespace ns_lambda_2a618bcc_helper_func_cdecl {
+namespace ns_BGSInstancedQuestObjective_lambda_2a618bcc_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -298,11 +298,11 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_2a618bcc_helper_func_cdecl(Closable221* self)
+int BGSInstancedQuestObjective_lambda_2a618bcc_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_2a618bcc_helper_func_cdecl
+}   // namespace ns_BGSInstancedQuestObjective_lambda_2a618bcc_helper_func_cdecl

@@ -667,10 +667,10 @@ extern const BSFixedString PipboyMapData_TravelLocationMarkersKeySC;
 extern const BSFixedString PipboyMapData_DoorMarkersKeySC;
 extern const BSFixedString PipboyMapData_QuestMarkersKeySC;
 // The player update event source's single instance and its storage
-extern BSTGlobalEvent::EventSource<PlayerUpdateEvent>* BSTSingletonSDMBase_pinstanceS_259;
-extern BSTGlobalEvent::EventSource<PlayerUpdateEvent> BSTSingletonSDMOpStaticBuffer_cBuffer_153;
+extern BSTGlobalEvent::EventSource<PlayerUpdateEvent>* BSTSingletonSDMBase_pinstanceS_PlayerUpdateEvent;
+extern BSTGlobalEvent::EventSource<PlayerUpdateEvent> BSTSingletonSDMOpStaticBuffer_cBuffer_PlayerUpdateEvent;
 // The object whose member the player update event source is created with
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 // Q14: the first-use initialisation of a static, written out (the compiler writes it for a local static)
 inline const BSFixedStringCS& QInitialText()
@@ -725,9 +725,9 @@ void PipboyMapData::Populate(bool)
 
     TravelMarkerStateChange_RegisterSink(static_cast<BSTEventSink<TravelMarkerStateChange::Event>*>(this));
     // Q14: the single instance is created on first use in its storage
-    if (!BSTSingletonSDMBase_pinstanceS_259)
-        BSTSingletonSDMBase_pinstanceS_259 = new (&BSTSingletonSDMOpStaticBuffer_cBuffer_153) BSTGlobalEvent::EventSource<PlayerUpdateEvent>(&BSTSingletonSDMBase_pinstanceS_8->unk10);
-    BSTEventSource<PlayerUpdateEvent>& rPlayerUpdateSource = BSTSingletonSDMBase_pinstanceS_259->eventSource;
+    if (!BSTSingletonSDMBase_pinstanceS_PlayerUpdateEvent)
+        BSTSingletonSDMBase_pinstanceS_PlayerUpdateEvent = new (&BSTSingletonSDMOpStaticBuffer_cBuffer_PlayerUpdateEvent) BSTGlobalEvent::EventSource<PlayerUpdateEvent>(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unk10);
+    BSTEventSource<PlayerUpdateEvent>& rPlayerUpdateSource = BSTSingletonSDMBase_pinstanceS_PlayerUpdateEvent->eventSource;
     rPlayerUpdateSource.RegisterSink(static_cast<BSTEventSink<PlayerUpdateEvent>*>(this));
     pPlayer_2->cellEventSource.RegisterSink(static_cast<BSTEventSink<BGSActorCellEvent>*>(this));
     TESQuestEvent_RegisterSink(static_cast<BSTEventSink<TESQuestEvent::Event>*>(this));

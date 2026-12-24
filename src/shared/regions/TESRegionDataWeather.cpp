@@ -7,7 +7,7 @@
 #include "MemoryManager.h"
 
 // @f4 0x140290900
-namespace ns_TESRegionDataWeather_ctor_void {
+namespace ns_TESRegionDataWeather_ctor {
 struct Member10
 {
 	char data[0x8];
@@ -19,21 +19,21 @@ struct Object
 	char pad08[0x8];
 	Member10 k10;
 };
-void TESRegionData_ctor_void(Object* apThis);
+void TESRegionData_ctor(Object* apThis);
 extern void* TESRegionDataWeather_vftable[];
 void TESWeatherList_ctor(void* apThis);
 
-Object* TESRegionDataWeather_ctor_void(Object* apThis)
+Object* TESRegionDataWeather_ctor(Object* apThis)
 {
-	TESRegionData_ctor_void(apThis);
+	TESRegionData_ctor(apThis);
 	apThis->pVtable = TESRegionDataWeather_vftable;
 	TESWeatherList_ctor(&apThis->k10);
 	return apThis;
 }
-}   // namespace ns_TESRegionDataWeather_ctor_void
+}   // namespace ns_TESRegionDataWeather_ctor
 
 // @f4 0x140290930
-namespace ns_TESRegionDataWeather_ctor_TESRegionDataWeather {
+namespace ns_TESRegionDataWeather_ctor_2 {
 struct WeatherList
 {
     void* entries;
@@ -42,7 +42,7 @@ struct WeatherList
 };
 
 class RegionData;
-void TESRegionData_ctor_TESRegionData(RegionData* data, const RegionData& source) throw();
+void TESRegionData_ctor_2(RegionData* data, const RegionData& source) throw();
 void TESWeatherList_ctor(WeatherList* list) throw();
 void TESWeatherList_CopyComponent(WeatherList* list, const WeatherList& source, uint32_t startIndex) throw();
 
@@ -50,7 +50,7 @@ class __declspec(novtable) RegionData
 {
 public:
     virtual ~RegionData();
-    RegionData(const RegionData& source) throw() { TESRegionData_ctor_TESRegionData(this, source); }
+    RegionData(const RegionData& source) throw() { TESRegionData_ctor_2(this, source); }
 
     uint8_t flags;
     uint8_t priority;
@@ -68,20 +68,20 @@ public:
         TESWeatherList_CopyComponent(&weather, source.weather, 0);
     }
 
-    TESRegionDataWeather* TESRegionDataWeather_ctor_TESRegionDataWeather(const TESRegionDataWeather& source);
+    TESRegionDataWeather* TESRegionDataWeather_ctor_2(const TESRegionDataWeather& source);
     WeatherList weather;
 };
 
-TESRegionDataWeather* TESRegionDataWeather::TESRegionDataWeather_ctor_TESRegionDataWeather(const TESRegionDataWeather& source)
+TESRegionDataWeather* TESRegionDataWeather::TESRegionDataWeather_ctor_2(const TESRegionDataWeather& source)
 {
     this->TESRegionDataWeather::TESRegionDataWeather(source);
     return this;
 }
-}   // namespace ns_TESRegionDataWeather_ctor_TESRegionDataWeather
+}   // namespace ns_TESRegionDataWeather_ctor_2
 
 // @f4 0x140290990
 namespace ns_TESRegionDataWeather_ctor_TESRegionData {
-uint64_t TESRegionData_ctor_TESRegionData();
+uint64_t TESRegionData_ctor_2();
 uint64_t TESWeatherList_ctor(uint64_t);
 class DispatchInterface_41 {
 public:
@@ -96,7 +96,7 @@ extern unsigned char TESRegionDataWeather_vftable[];
 
 uint64_t TESRegionDataWeather_ctor_TESRegionData(uint64_t arg1, uint64_t arg2)
 {
-    TESRegionData_ctor_TESRegionData();
+    TESRegionData_ctor_2();
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(TESRegionDataWeather_vftable);
     TESWeatherList_ctor(arg1 + 0x10);
     const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arg2 + 0x8);
@@ -172,7 +172,7 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* TESRegionDataWeather_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void TESRegionData_ctor_TESRegionData(Result1*, Object*);
+void TESRegionData_ctor_2(Result1*, Object*);
 void TESWeatherList_ctor(void*);
 void TESWeatherList_CopyComponent(void*, void*, unsigned int);
 
@@ -185,7 +185,7 @@ Result1* TESRegionDataWeather_Copy(Object* apThis)
 	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false));
 	if (r1)
 	{
-	TESRegionData_ctor_TESRegionData(r1, apThis);
+	TESRegionData_ctor_2(r1, apThis);
 	r1->pVtable = TESRegionDataWeather_vftable;
 	TESWeatherList_ctor(&r1->k10);
 	TESWeatherList_CopyComponent(&r1->k10, &apThis->k10, 0);

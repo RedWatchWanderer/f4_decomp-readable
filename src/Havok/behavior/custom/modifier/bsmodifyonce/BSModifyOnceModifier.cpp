@@ -6,7 +6,7 @@
 #include <windows.h>
 
 // @f4 0x141f6f2c0
-namespace ns_BSModifyOnceModifier_ctor_void {
+namespace ns_BSModifyOnceModifier_ctor {
 // BSModifyOnceModifier vtable.  src: RTTI (??_7BSModifyOnceModifier@@6B@)
 extern "C" char BSModifyOnceModifier_vftable[];
 
@@ -27,7 +27,7 @@ struct BSModifyOnceModifier {
 };
 
 // Initialises the modifier.  src: RTTI (BSModifyOnceModifier)
-BSModifyOnceModifier* BSModifyOnceModifier_ctor_void(BSModifyOnceModifier* self)
+BSModifyOnceModifier* BSModifyOnceModifier_ctor(BSModifyOnceModifier* self)
 {
     hkbNode_ctor_hkbNodeType(self, 0x75);
 
@@ -40,7 +40,7 @@ BSModifyOnceModifier* BSModifyOnceModifier_ctor_void(BSModifyOnceModifier* self)
     self->m_uFlags30 |= 3;
     return self;
 }
-}   // namespace ns_BSModifyOnceModifier_ctor_void
+}   // namespace ns_BSModifyOnceModifier_ctor
 
 // @f4 0x141f6f300
 namespace ns_BSModifyOnceModifier_ctor_hkFinishLoadedObjectFlag {
@@ -443,7 +443,7 @@ public:
     virtual void ReservedSlot0() = 0;
     virtual uint64_t Invoke(uint32_t) = 0;
 };
-uint64_t BSModifyOnceModifier_ctor_BSModifyOnceModifier_hkbBehaviorGraph(uint64_t, uint64_t, uint64_t);
+uint64_t BSModifyOnceModifier_ctor_hkbBehaviorGraph(uint64_t, uint64_t, uint64_t);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -454,7 +454,7 @@ uint64_t BSModifyOnceModifier_cloneNode(uint64_t arg1, uint64_t arg2)
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x58);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_28*>(value3)->Invoke(0x80);
     if (!(callResult2 == 0)) {
-        return BSModifyOnceModifier_ctor_BSModifyOnceModifier_hkbBehaviorGraph(callResult2, arg1, arg2);
+        return BSModifyOnceModifier_ctor_hkbBehaviorGraph(callResult2, arg1, arg2);
     }
     return callResult2;
 }
@@ -463,7 +463,7 @@ uint64_t BSModifyOnceModifier_cloneNode(uint64_t arg1, uint64_t arg2)
 // @f4 0x141f6f7c0
 namespace ns_BSModifyOnceModifier_isValid {
 extern "C" void hkStringPtr_operator_assign_char(void* self, const char* message);
-extern "C" const char string_2372[];
+extern "C" const char str_Need_to_provide_a_activate_or_deactivate[];
 
 struct BSModifyOnceModifier_isValid_Struct {
     uint8_t unk00[0x60];
@@ -475,7 +475,7 @@ struct BSModifyOnceModifier_isValid_Struct {
 extern "C" bool BSModifyOnceModifier_isValid(BSModifyOnceModifier_isValid_Struct* self, void* unused, void* logTarget)
 {
     if (self->activateModifier == nullptr && self->deactivateModifier == nullptr) {
-        hkStringPtr_operator_assign_char(logTarget, string_2372);
+        hkStringPtr_operator_assign_char(logTarget, str_Need_to_provide_a_activate_or_deactivate);
     }
     if (self->activateModifier == nullptr && self->deactivateModifier == nullptr) {
         return false;
@@ -542,7 +542,7 @@ void BSModifyOnceModifier::getChildren(int flags, ChildrenInfo &childrenInfo) {
 }   // namespace ns_BSModifyOnceModifier_getChildren
 
 // @f4 0x141f6f9c0
-namespace ns_BSModifyOnceModifier_ctor_BSModifyOnceModifier_hkbBehaviorGraph {
+namespace ns_BSModifyOnceModifier_ctor_hkbBehaviorGraph {
 struct Object;
 struct Arg1;
 class Type2_60;
@@ -617,11 +617,11 @@ public:
 
 extern void* hkbModifier_vftable[];
 extern void* BSModifyOnceModifier_vftable[];
-void hkbNode_ctor_hkbNode();
+void hkbNode_ctor();
 
-Object* BSModifyOnceModifier_ctor_BSModifyOnceModifier_hkbBehaviorGraph(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2)
+Object* BSModifyOnceModifier_ctor_hkbBehaviorGraph(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2)
 {
-	hkbNode_ctor_hkbNode();
+	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
 	apThis->u50 = (unsigned char)apArg1->u50;
 	apThis->pVtable = BSModifyOnceModifier_vftable;
@@ -649,7 +649,7 @@ Object* BSModifyOnceModifier_ctor_BSModifyOnceModifier_hkbBehaviorGraph(Object* 
 	apThis->u70 = v3;
 	return apThis;
 }
-}   // namespace ns_BSModifyOnceModifier_ctor_BSModifyOnceModifier_hkbBehaviorGraph
+}   // namespace ns_BSModifyOnceModifier_ctor_hkbBehaviorGraph
 
 // @f4 0x141f6fa50
 namespace ns_BSModifyOnceModifier_operator_new {

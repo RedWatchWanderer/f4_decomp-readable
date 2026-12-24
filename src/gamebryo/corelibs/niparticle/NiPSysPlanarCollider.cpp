@@ -85,7 +85,7 @@ inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
-void NiPoint3_LoadBinary_NiStream(NiPoint3* point, NiStream* stream);
+void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysPlanarCollider
 {
 	char pad00[0x48];
@@ -103,8 +103,8 @@ void NiPSysPlanarCollider_LoadBinary(NiPSysPlanarCollider* self, NiStream* strea
 	NiStream_ReadLinkID(stream);
 	StreamRead(stream, &self->width, 4);
 	StreamRead(stream, &self->height, 4);
-	NiPoint3_LoadBinary_NiStream(&self->xAxis, stream);
-	NiPoint3_LoadBinary_NiStream(&self->yAxis, stream);
+	NiPoint3_LoadBinary(&self->xAxis, stream);
+	NiPoint3_LoadBinary(&self->yAxis, stream);
 }
 }   // namespace ns_NiPSysPlanarCollider_LoadBinary
 
@@ -172,7 +172,7 @@ struct NiPSysPlanarColliderStreamView {
 };
 
 void NiPSysCollider_SaveBinary(NiPSysPlanarColliderStreamView* collider, ColliderStream& stream);   // NiPSysCollider::SaveBinary
-void NiPoint3_SaveBinary_NiStream(const float* point, ColliderStream& stream);                         // NiPoint3::SaveBinary
+void NiPoint3_SaveBinary(const float* point, ColliderStream& stream);                         // NiPoint3::SaveBinary
 
 // src: RTTI (slot 30 of NiPSysPlanarCollider's vtable) and Gamebryo (NiPSysPlanarCollider::SaveBinary): the base
 // collider, the link to the collider object, the width and height, then the two axes.
@@ -182,8 +182,8 @@ void SaveBinary(NiPSysPlanarColliderStreamView* collider, ColliderStream& stream
     stream.SaveLinkID(collider->colliderObject);
     ColliderSaveBinary(stream, collider->width);
     ColliderSaveBinary(stream, collider->height);
-    NiPoint3_SaveBinary_NiStream(collider->xAxis, stream);
-    NiPoint3_SaveBinary_NiStream(collider->yAxis, stream);
+    NiPoint3_SaveBinary(collider->xAxis, stream);
+    NiPoint3_SaveBinary(collider->yAxis, stream);
 }
 }   // namespace ns_NiPSysPlanarCollider_SaveBinary
 
@@ -243,12 +243,12 @@ struct Object3
 extern __m128 NiMatrix3_IDENTITY;
 extern __m128 NiMatrix3_IDENTITY_m_pEntry_1_v_x;
 extern __m128 NiMatrix3_IDENTITY_m_pEntry_2_v_x;
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern unsigned char NiPSysPlanarCollider_vftable[];
 void NiTransform_MakeIdentity(void*);
-void NiPlane_ctor_NiPoint3_float(void*, void*, float);
+void NiPlane_ctor_float(void*, void*, float);
 void NiPSysCollider_ctor(void*, void*, void*, void*, void*);
 
 void* NiPSysPlanarCollider_ctor(Object* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6, float apArg7, float apArg8, Object2* apArg9, Object3* apArg10)
@@ -266,8 +266,8 @@ void* NiPSysPlanarCollider_ctor(Object* apArg1, void* apArg2, void* apArg3, void
     (&apArg1->m64)[0] = apArg10->m8;
     apArg1->m68 = 0x3f000000;
     apArg1->m6c = 0x3f000000;
-    NiPlane_ctor_NiPoint3_float(&apArg1->m70, &NiPoint3_ZERO_2, 0.0f);
-    apArg1->m80 = NiPoint3_ZERO_2;
+    NiPlane_ctor_float(&apArg1->m70, &NiPoint3_ZERO, 0.0f);
+    apArg1->m80 = NiPoint3_ZERO;
     apArg1->m84 = NiPoint3_ZERO_y;
     apArg1->m88 = NiPoint3_ZERO_z;
     apArg1->m90 = NiMatrix3_IDENTITY;
@@ -288,7 +288,7 @@ namespace ns_NiPSysPlanarCollider_ProcessClone {
 
 struct NiObject;
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 void NiPSysCollider_ProcessClone(NiObject* self, void* cloning);
 
 struct CloneMap {
@@ -301,7 +301,7 @@ struct CloneMap {
     bool Lookup(NiObject* k, NiObject*& v) const
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, (uint64_t)k, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)k, 0);
         Entry* result = 0;
         if (entries) {
             Entry* e = &entries[hash & (capacity - 1)];

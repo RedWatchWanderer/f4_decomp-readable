@@ -92,7 +92,7 @@ void NiBlendInterpolator::LoadBinary(NiStream& stream)
 }   // namespace ns_NiBlendInterpolator_LoadBinary
 
 // @f4 0x141c2a960
-namespace ns_NiBlendInterpolator_ctor_bool_float_u_char {
+namespace ns_NiBlendInterpolator_ctor_bool {
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -194,7 +194,7 @@ NiBlendInterpolator::NiBlendInterpolator(bool bManagerControlled, float fWeightT
     if (m_ucArraySize > 0)
         m_pkInterpArray = new InterpArrayItem[m_ucArraySize];
 }
-}   // namespace ns_NiBlendInterpolator_ctor_bool_float_u_char
+}   // namespace ns_NiBlendInterpolator_ctor_bool
 
 // @f4 0x141c2ab00
 namespace ns_NiBlendInterpolator_ReallocateArrays {

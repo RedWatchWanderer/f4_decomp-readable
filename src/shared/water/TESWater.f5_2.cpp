@@ -379,12 +379,12 @@ public:
     static bool Add(const NiPointer<NiRefObject>& object);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct AutoMemContext
 {
-    AutoMemContext(unsigned int context) : previousContext(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previousContext; }
+    AutoMemContext(unsigned int context) : previousContext(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previousContext; }
 
     unsigned int previousContext;
 };
@@ -710,7 +710,7 @@ public:
 };
 
 extern bool BSShaderManager_St_cSceneGraph;
-extern BGSWaterAudio* BSTSingletonSDMBase_pinstanceS_98;
+extern BGSWaterAudio* BSTSingletonSDMBase_pinstanceS_BGSWaterAudio;
 extern bool BSWaterShader_bUnderWater;
 extern unsigned int Main_iFrameCounter;
 extern ImageSpaceManager* ImageSpaceManager_pInstance;
@@ -752,7 +752,7 @@ void TESWaterSystem::UpdateWaterSystem(BSCullingProcess* apCullingProcess)
     if (!bWaterEnabled)
     {
         if (bUnderWater)
-            BSTSingletonSDMBase_pinstanceS_98->SetUnderWater(false);
+            BSTSingletonSDMBase_pinstanceS_BGSWaterAudio->SetUnderWater(false);
         bUnderWater = false;
         BSWaterShader_bUnderWater = false;
         return;

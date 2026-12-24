@@ -163,7 +163,7 @@ public:
     BSExtraData** ppTail;
     unsigned char* pFlags;
 };
-extern bool BaseExtraList_RemoveExtra_u_char(BaseExtraList* self, unsigned char acType);   // BaseExtraList::RemoveExtra
+extern bool BaseExtraList_RemoveExtra_uchar(BaseExtraList* self, unsigned char acType);   // BaseExtraList::RemoveExtra
 
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:
@@ -177,7 +177,7 @@ public:
     bool HasExtraData() const { return ExtraData.pHead != 0; }
     void RemoveExtra(unsigned char acType) {
         BSAutoWriteLock lock(ExtraRWLock);
-        BaseExtraList_RemoveExtra_u_char(&ExtraData, acType);
+        BaseExtraList_RemoveExtra_uchar(&ExtraData, acType);
     }
     BaseExtraList ExtraData;      // 0x8
     BSReadWriteLock ExtraRWLock;  // 0x20
@@ -201,7 +201,7 @@ class TESActorBase : public TESBoundObject {};
 class TESNPC : public TESActorBase {};
 class TESContainer : public BaseFormComponent {};
 class TESBipedModelForm : public BaseFormComponent {};
-extern BaseFormComponent* TESForm_GetFormComponent_TESForm_2(TESForm* self, unsigned int auiComponentType);   // TESForm::GetFormComponent
+extern BaseFormComponent* TESForm_GetFormComponent_2(TESForm* self, unsigned int auiComponentType);   // TESForm::GetFormComponent
 extern void TESForm_SetDisabled(TESForm* self, bool abDisabled);   // TESForm::SetDisabled
 extern TESForm* TESForm_GetFormByNumericID(unsigned int aiSearchID);   // TESForm::GetFormByNumericID
 extern int TESActorBase_GetSex(const TESActorBase* self);   // TESActorBase::GetSex
@@ -396,7 +396,7 @@ extern bool TESObjectREFR_GetHasOwner(const TESObjectREFR* self);   // TESObject
 extern void TESObjectREFR_SetOwner(TESObjectREFR* self, TESForm* apOwner);   // TESObjectREFR::SetOwner
 extern TESForm* TESObjectREFR_GetOwner(const TESObjectREFR* self);   // TESObjectREFR::GetOwner
 extern void TESObjectREFR_UniqueIDUpdate(const TESObjectREFR* self, TESObjectREFR* apDroppedRef, int aiNumberDropped);   // TESObjectREFR::UniqueIDUpdate
-extern void TESObjectREFR_SendContainerChangedEvent_ExtraDataList_TESObjectREFR_TESObjectREFR_TESBoundObject_int(const TESObjectREFR* self, const ExtraDataList* apExtra, TESObjectREFR* apOldContainer, const TESObjectREFR* apNewContainer, TESBoundObject* apBaseObject, int aiCount);   // TESObjectREFR::SendContainerChangedEvent
+extern void TESObjectREFR_SendContainerChangedEvent_ExtraDataList(const TESObjectREFR* self, const ExtraDataList* apExtra, TESObjectREFR* apOldContainer, const TESObjectREFR* apNewContainer, TESBoundObject* apBaseObject, int aiCount);   // TESObjectREFR::SendContainerChangedEvent
 extern TESForm* TESObjectCELL_GetOwner(const TESObjectCELL* self);   // TESObjectCELL::GetOwner
 extern bool TESObjectCELL_IsActorCellOwner(TESObjectCELL* self, TESObjectREFR* apActor);   // TESObjectCELL::IsActorCellOwner
 extern bool BGSDynamicPersistenceManager_DemoteReference(BGSDynamicPersistenceManager* self, TESObjectREFR* apRef, TESForm* apOwner, bool abAllowActors);   // BGSDynamicPersistenceManager::DemoteReference
@@ -419,8 +419,8 @@ public:
 
 extern PlayerCharacter* pPlayer_2;                    // the player singleton
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;                      // the player reference
-extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_71;                  // ActorEquipManager singleton
-extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS;       // BGSDynamicPersistenceManager singleton
+extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;                  // ActorEquipManager singleton
+extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;       // BGSDynamicPersistenceManager singleton
 extern const ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;               // the null reference handle
 
 static inline bool IsDynamicallyPersistent(const TESForm* apForm) { return (apForm->sInGameFormFlags >> 3) & 1; }
@@ -523,7 +523,7 @@ ObjectRefHandle TESObjectREFR::RemoveItem(RemoveItemData& arData) {
     NiPointer<TESObjectREFR> spdroppedRef;
     if (arData.pObject) {
         if (!pInventoryList && data.pObjectReference) {
-            TESContainer* pcontainer = static_cast<TESContainer*>(TESForm_GetFormComponent_TESForm_2(data.pObjectReference, 'TNCC'));
+            TESContainer* pcontainer = static_cast<TESContainer*>(TESForm_GetFormComponent_2(data.pObjectReference, 'TNCC'));
             if (pcontainer)
                 CreateInventoryList(pcontainer);
         }
@@ -575,7 +575,7 @@ ObjectRefHandle TESObjectREFR::RemoveItem(RemoveItemData& arData) {
                             if (pactor) {
                                 {
                                     BGSObjectInstance instance(arData.pObject, 0);
-                                    ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_71, pactor, instance, pstack->uiCount, 0, uistackID, false, false, true, false, 0);
+                                    ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, pactor, instance, pstack->uiCount, 0, uistackID, false, false, true, false, 0);
                                 }
                                 bunequip = false;
                                 uistackID = 0;
@@ -595,7 +595,7 @@ ObjectRefHandle TESObjectREFR::RemoveItem(RemoveItemData& arData) {
                         ExtraDataList_ClearListFor(spextra, 1);
                         hresult = DropItemIntoWorld(arData.pObject, uinumber, spstoredRef, arData.pDropLoc, arData.pRotate, spextra);
                         if (spstoredRef && IsDynamicallyPersistent(spstoredRef))
-                            BGSDynamicPersistenceManager_DemoteReference(BSTSingletonExplicit_pInstanceS, spstoredRef, TESForm_GetFormByNumericID(0x28b), false);
+                            BGSDynamicPersistenceManager_DemoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, spstoredRef, TESForm_GetFormByNumericID(0x28b), false);
                         spdroppedRef = GetSmartPointer(hresult);
                         if (spdroppedRef) {
                             spdroppedRef->AddChange(0x400);
@@ -643,7 +643,7 @@ ObjectRefHandle TESObjectREFR::RemoveItem(RemoveItemData& arData) {
                         arData.pOtherContainer->AddObjectToContainer(arData.pObject, spextra, uinumber, this, arData.eReason);
                     }
                     if (!spdroppedRef && !arData.pOtherContainer && !pstack->IsTemporary()) {
-                        TESObjectREFR_SendContainerChangedEvent_ExtraDataList_TESObjectREFR_TESObjectREFR_TESBoundObject_int(this, spextra, this, 0, arData.pObject, pstack->uiCount < uinumber ? pstack->uiCount : uinumber);
+                        TESObjectREFR_SendContainerChangedEvent_ExtraDataList(this, spextra, this, 0, arData.pObject, pstack->uiCount < uinumber ? pstack->uiCount : uinumber);
                         unsigned short uniqueID = 0;
                         unsigned int baseID = 0;
                         ExtraDataList_GetUniqueID(spextra, uniqueID, baseID);

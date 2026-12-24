@@ -1,4 +1,7 @@
 // Functions of game/magic/MagicCaster in the original source (src: PDB 1.10.155).
+#define NIPOINT3A_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -8,27 +11,30 @@
 #include "TESForm.h"
 #include "BSTArray_inst.h"
 #include <new>
+#include "NiTransform.h"
+#include "Setting.h"
 #include <stdint.h>
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "NiPoint3.h"
 #include <stddef.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x140c62cf0
-namespace ns_lambda_3917b636_operator_call_MagicCaster {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_MagicCaster_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_MagicCaster(unsigned int* apValue, void** appObject)
+bool MagicCaster_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_MagicCaster
+}   // namespace ns_MagicCaster_lambda_3917b636_operator_call
 
 // @f4 0x140c62d40
-namespace ns_lambda_4b841932_operator_call_MagicCaster {
+namespace ns_MagicCaster_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -36,23 +42,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_MagicCaster(void* context, ManagedObject* const& object)
+bool MagicCaster_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_MagicCaster
+}   // namespace ns_MagicCaster_lambda_4b841932_operator_call
 
 // @f4 0x140c62d90
 namespace ns_MagicCaster_ctor {
@@ -60,13 +66,13 @@ namespace ns_MagicCaster_ctor {
 // src: reasoned from PC_PDB_2019 0x140c62d90
 
 // The memory context of the current thread; scopes set it while they run.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for the lifetime of the scope.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -75,16 +81,16 @@ private:
 void BSTArrayHeapAllocator_ctor(void* apAllocator) throw();
 void BSTArrayBase_ctor(void* apBase) throw();
 
-class MagicCaster_140c62d90;
+class LocalMagicCaster;
 
 // The virtual function table of MagicCaster.
-extern void (*MagicCaster_vftable[])(MagicCaster_140c62d90* apCaster) throw();
+extern void (*MagicCaster_vftable[])(LocalMagicCaster* apCaster) throw();
 
 // Holds the virtual function table pointer, set before the members are built.
 struct MagicCasterBase {
     MagicCasterBase() { pVirtuals = MagicCaster_vftable; }
 
-    void (**pVirtuals)(MagicCaster_140c62d90* apCaster) throw();
+    void (**pVirtuals)(LocalMagicCaster* apCaster) throw();
 };
 
 struct SoundArrayAllocator {
@@ -112,9 +118,9 @@ struct ObjectRefHandle {
 
 class MagicItem;
 
-class MagicCaster_140c62d90 : public MagicCasterBase {
+class LocalMagicCaster : public MagicCasterBase {
 public:
-    MagicCaster_140c62d90();
+    LocalMagicCaster();
 
     void ClearCurrentSpell() throw() {
         pCurrentSpell = 0;
@@ -136,7 +142,7 @@ public:
     float fProjectileTimer;
 };
 
-MagicCaster_140c62d90::MagicCaster_140c62d90() : eState(0), fMagnitudeOverride(0.0f), fNextTargetUpdate(0.0f), fProjectileTimer(0.0f) {
+LocalMagicCaster::LocalMagicCaster() : eState(0), fMagnitudeOverride(0.0f), fNextTargetUpdate(0.0f), fProjectileTimer(0.0f) {
     ScopedMemoryContext memoryContext(0x5c);
     ClearCurrentSpell();
     fCurrentSpellCost = 1.0f;
@@ -478,7 +484,7 @@ namespace ns_MagicCaster_CastAbility {
 // addr: 0x140c632f0
 
 class TESObjectREFR;
-class Actor_140c632f0;
+class LocalActor;
 
 enum SpellType
 {
@@ -619,7 +625,7 @@ struct QuickReleaseParameters
 class TESObjectREFR
 {
 public:
-    void TESObjectREFR_QuickRelease_MagicUtilities_QuickReleaseParameters(const QuickReleaseParameters& params);
+    void TESObjectREFR_QuickRelease_MagicUtilities(const QuickReleaseParameters& params);
 };
 
 // src: PC_PDB_2019 (MagicCaster, reduced)
@@ -641,7 +647,7 @@ public:
     virtual void VirtualSlot12();
     virtual void VirtualSlot13();
     // src: reasoned name: returns the reference doing the casting
-    virtual TESObjectREFR* GetCasterObjectReference(Actor_140c632f0** appActor) const;
+    virtual TESObjectREFR* GetCasterObjectReference(LocalActor** appActor) const;
 
     void MagicCaster_CastAbility(MagicItem* apSpell, bool abLoadCast);
 };
@@ -685,7 +691,7 @@ void MagicCaster::MagicCaster_CastAbility(MagicItem* apSpell, bool abLoadCast)
                 params.bUnk05 = false;
                 params.bUnk06 = false;
                 params.bUnk07 = false;
-                pCaster->TESObjectREFR_QuickRelease_MagicUtilities_QuickReleaseParameters(params);
+                pCaster->TESObjectREFR_QuickRelease_MagicUtilities(params);
             }
         }
     }
@@ -697,7 +703,7 @@ namespace ns_MagicCaster_CastAddiction {
 // addr: 0x140c632f0
 
 class TESObjectREFR;
-class Actor_140c632f0;
+class LocalActor;
 
 enum SpellType
 {
@@ -838,7 +844,7 @@ struct QuickReleaseParameters
 class TESObjectREFR
 {
 public:
-    void TESObjectREFR_QuickRelease_MagicUtilities_QuickReleaseParameters(const QuickReleaseParameters& params);
+    void TESObjectREFR_QuickRelease_MagicUtilities(const QuickReleaseParameters& params);
 };
 
 // src: PC_PDB_2019 (MagicCaster, reduced)
@@ -860,7 +866,7 @@ public:
     virtual void VirtualSlot12();
     virtual void VirtualSlot13();
     // src: reasoned name: returns the reference doing the casting
-    virtual TESObjectREFR* GetCasterObjectReference(Actor_140c632f0** appActor) const;
+    virtual TESObjectREFR* GetCasterObjectReference(LocalActor** appActor) const;
 
     void MagicCaster_CastAddiction(MagicItem* apSpell, bool abLoadCast);
 };
@@ -904,7 +910,7 @@ void MagicCaster::MagicCaster_CastAddiction(MagicItem* apSpell, bool abLoadCast)
                 params.bUnk05 = false;
                 params.bUnk06 = false;
                 params.bUnk07 = false;
-                pCaster->TESObjectREFR_QuickRelease_MagicUtilities_QuickReleaseParameters(params);
+                pCaster->TESObjectREFR_QuickRelease_MagicUtilities(params);
             }
         }
     }
@@ -985,7 +991,7 @@ void MagicCaster::CastSpellImmediate(MagicItem* apSpell, bool abLoadCast, TESObj
 
 // @f4 0x140c63450
 namespace ns_MagicCaster_CastWornEnchantment {
-void MagicCaster_FindTargets_float_u_int_TESBoundObject_bool_bool(char*, float, uint32_t*, char*, uint8_t, uint8_t);
+void MagicCaster_FindTargets_uint(char*, float, uint32_t*, char*, uint8_t, uint8_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void MagicCaster_CastWornEnchantment(char* arg0, char* arg1, char* arg2, uint8_t arg3)
@@ -999,7 +1005,7 @@ void MagicCaster_CastWornEnchantment(char* arg0, char* arg1, char* arg2, uint8_t
         *reinterpret_cast<uint32_t*>((arg0 + 0x30)) = 0;
         (*reinterpret_cast<void (***)(char*, char*)>(arg0))[17](arg0, arg1);
         out1 = 0x0;
-        MagicCaster_FindTargets_float_u_int_TESBoundObject_bool_bool(arg0, 0.0f, &out1, arg2, arg3, 0x0);
+        MagicCaster_FindTargets_uint(arg0, 0.0f, &out1, arg2, arg3, 0x0);
     }
 }
 }   // namespace ns_MagicCaster_CastWornEnchantment
@@ -1026,7 +1032,7 @@ namespace MagicSystem
 struct BSSoundHandle;
 
 struct Object6;
-struct MagicCaster_140c544a0;
+struct LocalMagicCaster;
 struct CastCaster;
 
 class MagicCaster
@@ -1078,9 +1084,9 @@ public:
 
 extern void* TESObjectREFR_pPlayerRefr;
 
-void MagicCaster_FinishCast(MagicCaster_140c544a0*);
+void MagicCaster_FinishCast(LocalMagicCaster*);
 void BSSoundHandle_Stop(void*);
-bool MagicCaster_FindTargets_float_u_int_TESBoundObject_bool_bool(MagicCaster*, float, unsigned int&, TESBoundObject*, bool, bool);
+bool MagicCaster_FindTargets_uint(MagicCaster*, float, unsigned int&, TESBoundObject*, bool, bool);
 void MagicCaster_PlayReleaseSound(MagicCaster*, MagicItem*);
 float MagicSystem_GetMagicCasterTargetUpdateInterval(void);
 Object6* MagicItem_GetAVEffect(void*);
@@ -1101,7 +1107,7 @@ bool MagicCaster::MagicCaster_ReleaseCast(TESBoundObject* apSource, bool abPlayR
     MagicItem* spell = this->pCurrentSpell;
     if (spell == nullptr)
     {
-        MagicCaster_FinishCast(reinterpret_cast<MagicCaster_140c544a0*>(this));
+        MagicCaster_FinishCast(reinterpret_cast<LocalMagicCaster*>(this));
         success = false;
     }
     else
@@ -1117,7 +1123,7 @@ bool MagicCaster::MagicCaster_ReleaseCast(TESBoundObject* apSource, bool abPlayR
             (!release && ereason == MagicSystem::NOCAST_SHOUTWHILERECOVERING);
         union { unsigned int uitargetCount; BSSoundHandle soundHandle; };
         uitargetCount = 0;
-        if (canCast && MagicCaster_FindTargets_float_u_int_TESBoundObject_bool_bool(this, feffectStrength, uitargetCount, apSource, false, false))
+        if (canCast && MagicCaster_FindTargets_uint(this, feffectStrength, uitargetCount, apSource, false, false))
         {
             if (release)
             {
@@ -1188,7 +1194,7 @@ extern "C" float real_3f800000;
 extern "C" bool MagicItem_IsPermanent(void* target);
 extern "C" void MagicCaster_SetDesiredTarget(void* self, void* source);
 extern "C" bool MagicTarget_IsSpellTarget(void* object, void* target);
-extern "C" bool MagicCaster_FindTargets_float_u_int_TESBoundObject_bool_bool(void* self, float scale, int* state, void* data, bool flag, bool preserve);
+extern "C" bool MagicCaster_FindTargets_uint(void* self, float scale, int* state, void* data, bool flag, bool preserve);
 extern "C" void MagicCaster_InterruptCast(void* self, int value);
 extern "C" bool MagicCaster_ReleaseCast(void* self, void* data, int value);
 
@@ -1270,7 +1276,7 @@ void MagicCaster_ProcessQuickRelease(SelfState* self, CallParams* params)
         void* data = params->unk10;
         float scale = real_3f800000;
         int state = (int)zero;
-        if (MagicCaster_FindTargets_float_u_int_TESBoundObject_bool_bool(self, scale, &state, data, flag, zero != 0))
+        if (MagicCaster_FindTargets_uint(self, scale, &state, data, flag, zero != 0))
             goto accepted;
         goto failure;
     }
@@ -1294,14 +1300,14 @@ exit:
 }   // namespace ns_MagicCaster_ProcessQuickRelease
 
 // @f4 0x140c64a20
-namespace ns_MagicCaster_FindTargets_Explosion_Projectile {
+namespace ns_MagicCaster_FindTargets_Explosion {
 // The target forwards a query to the request handler, supplying the item's
 // extra record and a pair of tuning scalars.  A zero source or item ends it.
-extern "C" void MagicCaster_FindTargets_NiPoint3_Projectile_TESObjectREFR_float_float_bool_bool(void* owner, void* extras, void* item, int flags,
+extern "C" void MagicCaster_FindTargets_NiPoint3(void* owner, void* extras, void* item, int flags,
                               float itemValue, float sourceValue,
                               bool useItemValue, bool useSourceValue);
 
-void MagicCaster_FindTargets_Explosion_Projectile(void* owner, const void* source, const void* item)
+void MagicCaster_FindTargets_Explosion(void* owner, const void* source, const void* item)
 {
     if (!source || !item)
         return;
@@ -1311,11 +1317,186 @@ void MagicCaster_FindTargets_Explosion_Projectile(void* owner, const void* sourc
     float sourceValue = *reinterpret_cast<const float*>(sourceBytes + 0x53c);
     float itemValue = *reinterpret_cast<const float*>(itemBytes + 0x218);
 
-    MagicCaster_FindTargets_NiPoint3_Projectile_TESObjectREFR_float_float_bool_bool(owner, const_cast<char*>(itemBytes + 0xd0),
+    MagicCaster_FindTargets_NiPoint3(owner, const_cast<char*>(itemBytes + 0xd0),
                   const_cast<void*>(item), 0, itemValue, sourceValue,
                   true, true);
 }
-}   // namespace ns_MagicCaster_FindTargets_Explosion_Projectile
+}   // namespace ns_MagicCaster_FindTargets_Explosion
+
+// @f4 0x140c65870
+#pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_MagicCaster_ExplodeActor {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3A_SPECIAL_MEMBERS
+
+extern __declspec(align(16)) const float DirectX_g_XMIdentityR3[4];
+extern const __m128 DirectX_g_XMOne;
+
+struct __declspec(align(16)) AlignedPoint : NiPoint3A {
+  AlignedPoint(const NiPoint3 &p) : NiPoint3A(p) {}
+  AlignedPoint(float x, float y, float z) { this->x = x; this->y = y; this->z = z; }
+  AlignedPoint(__m128 v) { _mm_store_ps(&x, v); }
+  operator __m128() const { return _mm_load_ps(&x); }
+  AlignedPoint operator*(const float &s) const { return _mm_mul_ps(*this, _mm_set1_ps(s)); }
+  AlignedPoint operator+(const AlignedPoint &p) const { return _mm_add_ps(*this, p); }
+};
+struct __declspec(align(16)) PackedVector {
+  float cells[4];
+  PackedVector(__m128 v) { _mm_store_ps(cells, v); }
+  operator __m128() const { return _mm_load_ps(cells); }
+};
+
+struct RotationRows {
+  struct Row {
+    float cells[4];
+    operator __m128() const { return _mm_load_ps(cells); }
+    Row &operator=(__m128 v) {
+      _mm_store_ps(cells, v);
+      return *this;
+    }
+  };
+  __declspec(align(16)) Row row[3];
+
+  AlignedPoint apply(const NiPoint3 &v) const {
+    return AlignedPoint(v.x * row[0].cells[0] + v.y * row[1].cells[0] + v.z * row[2].cells[0],
+                        v.x * row[0].cells[1] + v.y * row[1].cells[1] + v.z * row[2].cells[1],
+                        v.x * row[0].cells[2] + v.y * row[1].cells[2] + v.z * row[2].cells[2]);
+  }
+  PackedVector rotate(__m128 v) const {
+    RotationRows weighted;
+    weighted.row[1] = _mm_mul_ps(row[1], _mm_shuffle_ps(v, v, 0x55));
+    weighted.row[0] = _mm_mul_ps(row[0], _mm_shuffle_ps(v, v, 0));
+    weighted.row[2] = _mm_mul_ps(row[2], _mm_shuffle_ps(v, v, 0xaa));
+    return _mm_add_ps(
+        _mm_add_ps(static_cast<__m128>(weighted.row[0]), static_cast<__m128>(weighted.row[1])),
+        static_cast<__m128>(weighted.row[2]));
+  }
+};
+
+
+// Keep the inverse in aligned rows until the scalar point multiplication.
+struct PackedTransform {
+  RotationRows rotation;
+  NiPoint3 translate;
+  float scale;
+  PackedTransform() : scale(1.0f) {}
+  static __forceinline void inverse(const NiTransform &world, PackedTransform &result) {
+    RotationRows matrix;
+    matrix.row[0] = _mm_load_ps(world.m_Rotate.m_pEntry[0].m_pt);
+    matrix.row[1] = _mm_load_ps(world.m_Rotate.m_pEntry[1].m_pt);
+    matrix.row[2] = _mm_load_ps(world.m_Rotate.m_pEntry[2].m_pt);
+    RotationRows inv;
+    const __m128 fourth = _mm_load_ps(DirectX_g_XMIdentityR3);
+    PackedVector ab = _mm_shuffle_ps(matrix.row[0], matrix.row[1], 0x44);
+    PackedVector abHigh = _mm_shuffle_ps(matrix.row[0], matrix.row[1], 0xee);
+    PackedVector cd = _mm_shuffle_ps(matrix.row[2], fourth, 0x44);
+    __m128 origin = _mm_load_ps(&world.m_Translate.x);
+    PackedVector cdHigh = _mm_shuffle_ps(matrix.row[2], fourth, 0xee);
+    inv.row[0] = _mm_shuffle_ps(ab, cd, 0x88);
+    inv.row[1] = _mm_shuffle_ps(ab, cd, 0xdd);
+    inv.row[2] = _mm_shuffle_ps(abHigh, cdHigh, 0x88);
+    __m128 reciprocal = _mm_div_ps(DirectX_g_XMOne, _mm_shuffle_ps(origin, origin, 0xff));
+    __m128 negative = _mm_sub_ps(_mm_setzero_ps(), origin);
+    __m128 offset = inv.rotate(negative);
+    offset = _mm_mul_ps(offset, reciprocal);
+    offset = _mm_shuffle_ps(offset, offset, 0x27);
+    offset = _mm_move_ss(offset, reciprocal);
+    __m128 translated = _mm_shuffle_ps(offset, offset, 0x27);
+
+    result.rotation = inv;
+    _mm_store_ps(&result.translate.x, translated);
+  }
+  AlignedPoint apply(const NiPoint3 &p) const {
+    AlignedPoint offset(translate);
+    return rotation.apply(p) * scale + offset;
+  }
+};
+struct BGSExplosionData {
+  char effectsAndProjectile[0x44];
+  float force;
+};
+class BGSExplosion {
+public:
+  BGSExplosionData *GetData();
+};
+class EffectSetting {
+public:
+  char effectState[0xe8];
+  BGSExplosion *explosion;
+};
+class EffectItem {
+public:
+  char magnitudeAreaDuration[0x10];
+  EffectSetting *pEffectSetting;
+};
+struct NiAVObject {
+  char hierarchyAndLocalTransform[0x70];
+  NiTransform world;
+};
+extern void AIProcess_KnockExplosion(AIProcess *self, Actor *apActor, const NiPoint3 &aSourceLocation, float afMagnitude);
+
+// The reference calls use the primary virtual table, including the hidden point results.
+struct ReferenceMethods {
+  void *before3D[140];
+  NiAVObject *(*Get3D)(TESObjectREFR *);
+  void *beforeBounds[6];
+  NiPoint3 *(*GetBoundMin)(TESObjectREFR *, NiPoint3 *);
+  NiPoint3 *(*GetBoundMax)(TESObjectREFR *, NiPoint3 *);
+};
+static inline ReferenceMethods *Methods(TESObjectREFR *ref) {
+  return *reinterpret_cast<ReferenceMethods **>(ref);
+}
+static inline float GetHeight(TESObjectREFR *ref) {
+  NiPoint3 high, low;
+  const NiPoint3 &maxBound = *Methods(ref)->GetBoundMax(ref, &high);
+  return maxBound.z - Methods(ref)->GetBoundMin(ref, &low)->z;
+}
+
+class MagicCaster;
+struct MagicCasterMethods {
+  void *beforeCaster[13];
+  TESObjectREFR *(*GetCaster)(MagicCaster *);
+};
+extern SettingT<GameSettingCollection> fMagicExplosionPowerMax, fMagicExplosionPowerMin;
+class MagicCaster {
+public:
+  MagicCasterMethods *methods;
+  void ExplodeActor(Actor *apTargetActor, NiPoint3 aSourceLoc, EffectItem *apDominantEffect);
+};
+// src: PC_PDB_2019 0x140c65870
+void MagicCaster::ExplodeActor(Actor *apTargetActor, NiPoint3 aSourceLoc, EffectItem *apDominantEffect) {
+  float height = GetHeight(apTargetActor);
+  NiPoint3 target(apTargetActor->data.Location);
+  target.z += height * 0.75f;
+  float power;
+  if (apDominantEffect && apDominantEffect->pEffectSetting && apDominantEffect->pEffectSetting->explosion)
+    power = apDominantEffect->pEffectSetting->explosion->GetData()->force;
+  else
+    power = 0.0f;
+  if (power > fMagicExplosionPowerMax.uValue.f)
+    power = fMagicExplosionPowerMax.uValue.f;
+  if (power > fMagicExplosionPowerMin.uValue.f) {
+    AIProcess_KnockExplosion(apTargetActor->pCurrentProcess, apTargetActor, aSourceLoc, power);
+  } else if (power > 0.0f) {
+    TESObjectREFR *caster = methods->GetCaster(this);
+    if (caster) {
+      NiAVObject *root = Methods(caster)->Get3D(caster);
+      if (root) {
+        PackedTransform t;
+        PackedTransform::inverse(root->world, t);
+        t.apply(aSourceLoc);
+        t.apply(target);
+      }
+    }
+  }
+}
+}   // namespace ns_MagicCaster_ExplodeActor
+#pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140c66130
 namespace ns_MagicCaster_CheckCast {
@@ -1665,7 +1846,7 @@ namespace ns_MagicCaster_SetDesiredTarget {
 // addr: 0x140c66310
 // src: reasoned; PC_PDB_2019 0x140c66310 (MagicCaster::SetDesiredTarget)
 
-struct TESObjectREFR_140c66310;
+struct LocalTESObjectREFR;
 
 // null handle value
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -1688,10 +1869,10 @@ struct ObjectRefHandle {
 
 struct HandleManagerInterface {
     // BSPointerHandleManagerInterface<TESObjectREFR>::CreateHandle
-    static ObjectRefHandle BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(TESObjectREFR_140c66310* apObject);
+    static ObjectRefHandle BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(LocalTESObjectREFR* apObject);
 };
 
-struct TESObjectREFR_140c66310 {
+struct LocalTESObjectREFR {
     uint8_t pad00[0x28];
     uint32_t uiRefCount;
 
@@ -1705,15 +1886,15 @@ struct TESObjectREFR_140c66310 {
     }
 };
 
-struct MagicCaster_140c66310 {
-    virtual ~MagicCaster_140c66310();
+struct LocalMagicCaster {
+    virtual ~LocalMagicCaster();
     uint8_t pad08[0x18];
     ObjectRefHandle hDesiredTarget;
 
-    void MagicCaster_SetDesiredTarget(TESObjectREFR_140c66310* apDesiredTarget);
+    void MagicCaster_SetDesiredTarget(LocalTESObjectREFR* apDesiredTarget);
 };
 
-void MagicCaster_140c66310::MagicCaster_SetDesiredTarget(TESObjectREFR_140c66310* apDesiredTarget)
+void LocalMagicCaster::MagicCaster_SetDesiredTarget(LocalTESObjectREFR* apDesiredTarget)
 {
     hDesiredTarget = apDesiredTarget ? apDesiredTarget->GetHandle() : ObjectRefHandle();
 }
@@ -3186,7 +3367,7 @@ PostCreationCallback* MagicCaster_PostCreationCallback_ctor(PostCreationCallback
 // @f4 0x140c68c20
 namespace ns_CastPermanentMagicFunctor_operator_call {
 uint8_t CastPermanentMagicFunctor_ShouldCast();
-void TESObjectREFR_QuickRelease_MagicUtilities_QuickReleaseParameters(char*, void*);
+void TESObjectREFR_QuickRelease_MagicUtilities(char*, void*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t CastPermanentMagicFunctor_operator_call(char* arg0, char* arg1)
@@ -3216,7 +3397,7 @@ uint32_t CastPermanentMagicFunctor_operator_call(char* arg0, char* arg1)
             uint8_t value7 = *reinterpret_cast<uint8_t*>((arg0 + 0x1A));
             uint8_t value8 = value7 & 1;
             out1.f24 = value8;
-            TESObjectREFR_QuickRelease_MagicUtilities_QuickReleaseParameters(result4, &out1);
+            TESObjectREFR_QuickRelease_MagicUtilities(result4, &out1);
         }
         *reinterpret_cast<uint8_t*>((arg0 + 0x1A)) |= 0x2;
     }
@@ -3367,72 +3548,72 @@ bool KindFilter::Accepts(Reference* reference) const
 }   // namespace ns_CastPermanentMagicFunctor_ShouldCast
 
 // @f4 0x140c68d30
-namespace ns_lambda_366084ac_operator_call {
+namespace ns_MagicCaster_lambda_366084ac_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_366084ac_operator_call(Target** slot)
+int MagicCaster_lambda_366084ac_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_366084ac_operator_call
+}   // namespace ns_MagicCaster_lambda_366084ac_operator_call
 
 // @f4 0x140c68d60
-namespace ns_lambda_63b842c0_operator_call {
+namespace ns_MagicCaster_lambda_63b842c0_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_63b842c0_operator_call(Target** slot)
+int MagicCaster_lambda_63b842c0_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_63b842c0_operator_call
+}   // namespace ns_MagicCaster_lambda_63b842c0_operator_call
 
 // @f4 0x140c68e80
-namespace ns_lambda_817c5312_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_MagicCaster_lambda_817c5312_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_817c5312_operator_call(unsigned int* apValue, void** appObject)
+bool MagicCaster_lambda_817c5312_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_817c5312_operator_call
+}   // namespace ns_MagicCaster_lambda_817c5312_operator_call
 
 // @f4 0x140c68f00
-namespace ns_lambda_f9411829_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_MagicCaster_lambda_f9411829_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_f9411829_operator_call(unsigned int* apValue, void** appObject)
+bool MagicCaster_lambda_f9411829_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_f9411829_operator_call
+}   // namespace ns_MagicCaster_lambda_f9411829_operator_call
 
 // @f4 0x140c68f80
-namespace ns_lambda_a33d9f8c_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_MagicCaster_lambda_a33d9f8c_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_a33d9f8c_operator_call(unsigned int* apValue, void** appObject)
+bool MagicCaster_lambda_a33d9f8c_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_a33d9f8c_operator_call
+}   // namespace ns_MagicCaster_lambda_a33d9f8c_operator_call
 
 // @f4 0x140c69010
-namespace ns_lambda_cddf3ba0_operator_call {
+namespace ns_MagicCaster_lambda_cddf3ba0_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3440,26 +3621,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_cddf3ba0_operator_call(void* context, ManagedObject* const& object)
+bool MagicCaster_lambda_cddf3ba0_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_cddf3ba0_operator_call
+}   // namespace ns_MagicCaster_lambda_cddf3ba0_operator_call
 
 // @f4 0x140c69060
-namespace ns_lambda_cddf3ba0_helper_func_cdecl {
+namespace ns_MagicCaster_lambda_cddf3ba0_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3467,55 +3648,55 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_cddf3ba0_helper_func_cdecl(ManagedObject* const& object)
+bool MagicCaster_lambda_cddf3ba0_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_cddf3ba0_helper_func_cdecl
+}   // namespace ns_MagicCaster_lambda_cddf3ba0_helper_func_cdecl
 
 // @f4 0x140c690e0
-namespace ns_lambda_2d22699f_operator_call {
+namespace ns_MagicCaster_lambda_2d22699f_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_2d22699f_operator_call(void*, void** handle)
+bool MagicCaster_lambda_2d22699f_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_2d22699f_operator_call
+}   // namespace ns_MagicCaster_lambda_2d22699f_operator_call
 
 // @f4 0x140c69100
-namespace ns_lambda_2d22699f_helper_func_cdecl {
+namespace ns_MagicCaster_lambda_2d22699f_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_2d22699f_helper_func_cdecl(EventSink* sink)
+bool MagicCaster_lambda_2d22699f_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_2d22699f_helper_func_cdecl
+}   // namespace ns_MagicCaster_lambda_2d22699f_helper_func_cdecl
 
 // @f4 0x140c69150
-namespace ns_lambda_88029055_operator_call {
+namespace ns_MagicCaster_lambda_88029055_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3523,26 +3704,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_88029055_operator_call(void* context, ManagedObject* const& object)
+bool MagicCaster_lambda_88029055_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_88029055_operator_call
+}   // namespace ns_MagicCaster_lambda_88029055_operator_call
 
 // @f4 0x140c691a0
-namespace ns_lambda_88029055_helper_func_cdecl {
+namespace ns_MagicCaster_lambda_88029055_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3550,26 +3731,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_88029055_helper_func_cdecl(ManagedObject* const& object)
+bool MagicCaster_lambda_88029055_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_88029055_helper_func_cdecl
+}   // namespace ns_MagicCaster_lambda_88029055_helper_func_cdecl
 
 // @f4 0x140c69260
-namespace ns_lambda_e2ba4da9_operator_call {
+namespace ns_MagicCaster_lambda_e2ba4da9_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -3587,28 +3768,28 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_e2ba4da9_operator_call(TypeMatcher* matcher, Form** slot)
+int MagicCaster_lambda_e2ba4da9_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_e2ba4da9_operator_call
+}   // namespace ns_MagicCaster_lambda_e2ba4da9_operator_call
 
 // @f4 0x140c692a0
-namespace ns_lambda_4e93d8f7_operator_call {
+namespace ns_MagicCaster_lambda_4e93d8f7_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_4e93d8f7_operator_call(void* apArg1)
+int MagicCaster_lambda_4e93d8f7_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_4e93d8f7_operator_call
+}   // namespace ns_MagicCaster_lambda_4e93d8f7_operator_call
 
 // @f4 0x140c692e0
-namespace ns_lambda_5de3dc32_operator_call {
+namespace ns_MagicCaster_lambda_5de3dc32_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -3626,16 +3807,16 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_5de3dc32_operator_call(TypeMatcher* matcher, Form** slot)
+int MagicCaster_lambda_5de3dc32_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_5de3dc32_operator_call
+}   // namespace ns_MagicCaster_lambda_5de3dc32_operator_call
 
 // @f4 0x140c69320
-namespace ns_Find_MagicCaster {
+namespace ns_Find_FindMatchingProjectileFunctor {
 extern "C" bool Projectile_FindMatchingProjectileFunctor_operator_call(void* a, void* b, void* c);
 
 struct Cls {
@@ -3644,7 +3825,7 @@ struct Cls {
     uint32_t count;
 };
 
-extern "C" uint32_t Find_MagicCaster(Cls* self, void* key, uint32_t start, void* value)
+extern "C" uint32_t Find_FindMatchingProjectileFunctor(Cls* self, void* key, uint32_t start, void* value)
 {
     uint32_t count = self->count;
     uint32_t idx = 0xFFFFFFFF;
@@ -3655,10 +3836,10 @@ extern "C" uint32_t Find_MagicCaster(Cls* self, void* key, uint32_t start, void*
     }
     return idx;
 }
-}   // namespace ns_Find_MagicCaster
+}   // namespace ns_Find_FindMatchingProjectileFunctor
 
 // @f4 0x140c694d0
-namespace ns_BSTArray_ForEach_MagicCaster_FindTargetsInAreaFunctor {
+namespace ns_BSTArray_ForEach_MagicCaster {
 class Item;
 
 class ItemVisitor
@@ -3674,7 +3855,7 @@ public:
     Item** begin() const { return empty() ? 0 : data; }
     Item** end() const { return empty() ? 0 : data + count; }
 
-    uint32_t BSTArray_ForEach_MagicCaster_FindTargetsInAreaFunctor(ItemVisitor* visitor);
+    uint32_t BSTArray_ForEach_MagicCaster(ItemVisitor* visitor);
 
     uint8_t unknown000[0x8];
     Item** data;
@@ -3682,7 +3863,7 @@ public:
     uint32_t count;
 };
 
-uint32_t ItemArray::BSTArray_ForEach_MagicCaster_FindTargetsInAreaFunctor(ItemVisitor* visitor)
+uint32_t ItemArray::BSTArray_ForEach_MagicCaster(ItemVisitor* visitor)
 {
     uint32_t result = 1;
     for (Item* item : *this)
@@ -3693,7 +3874,7 @@ uint32_t ItemArray::BSTArray_ForEach_MagicCaster_FindTargetsInAreaFunctor(ItemVi
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_MagicCaster_FindTargetsInAreaFunctor
+}   // namespace ns_BSTArray_ForEach_MagicCaster
 
 // @f4 0x140c69540
 namespace ns_BSTArray_ForEach_lambda_6aec5a6b {
@@ -3705,14 +3886,14 @@ struct ElementList {
     void** end() const { return base.size == 0 ? 0 : static_cast<void**>(allocator.data) + base.size; }
 };
 
-int lambda_6aec5a6b_operator_call(void* context, void** element);
+int MagicCaster_lambda_6aec5a6b_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
 int BSTArray_ForEach_lambda_6aec5a6b(ElementList* list, void* context)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = lambda_6aec5a6b_operator_call(context, &element);
+        result = MagicCaster_lambda_6aec5a6b_operator_call(context, &element);
         if (result != 1)
             break;
     }
@@ -3874,7 +4055,7 @@ TargetObject* BSPointerHandleSmartPointer_ctor_MagicCaster(TargetObject* self, v
 }   // namespace ns_BSPointerHandleSmartPointer_ctor_MagicCaster
 
 // @f4 0x140c69840
-namespace ns_NiPointer_Projectile_operator_assign_NiPointer_Projectile {
+namespace ns_NiPointer_Projectile_operator_assign_MagicCaster {
 struct Counted
 {
     virtual void unknown000();
@@ -3893,7 +4074,7 @@ struct RefPtr
     RefObject* object;
 };
 
-RefPtr& NiPointer_Projectile_operator_assign_NiPointer_Projectile(RefPtr* self, RefPtr* source)
+RefPtr& NiPointer_Projectile_operator_assign_MagicCaster(RefPtr* self, RefPtr* source)
 {
     RefObject* next = source->object;
     RefObject* previous = self->object;
@@ -3912,7 +4093,7 @@ RefPtr& NiPointer_Projectile_operator_assign_NiPointer_Projectile(RefPtr* self, 
     }
     return *self;
 }
-}   // namespace ns_NiPointer_Projectile_operator_assign_NiPointer_Projectile
+}   // namespace ns_NiPointer_Projectile_operator_assign_MagicCaster
 
 // @f4 0x140c698b0
 namespace ns_PrepareSoundFunctor_operator_call {
@@ -4374,6 +4555,200 @@ bool Arr::SetSize(uint32_t newSize) {
 }
 }   // namespace ns_BSTArray_BSSoundHandle_BSTArrayHeapAllocator_SetSize
 
+// @f4 0x140c6a020
+namespace ns_bhkPickData_SetStartDirectionLen {
+extern float fBS2HkScaleSC_MagicCaster; // fBS2HkScaleSC
+
+struct hkcdRay
+{
+	hkVector4f m_origin;
+	hkVector4f m_direction;
+	hkVector4f m_invDirection;
+
+	__forceinline void setDirection(hkVector4fParameter direction, hkSimdFloat32Parameter fraction)
+	{
+		hkVector4f dir;
+		dir.setXYZ_W(direction, fraction);
+		dir.zeroIfTrue(dir.equalZero());
+		hkVector4f invDir;
+		invDir.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_MAX>(dir);
+		int mask = dir.greaterEqualZero().getMask<hkVector4ComparisonMask::MASK_XYZ>();
+		invDir.setInt24W(mask);
+		m_direction = dir;
+		m_invDirection = invDir;
+	}
+
+	__forceinline void setOriginDirection(hkVector4fParameter origin, hkVector4fParameter direction, hkSimdFloat32Parameter fraction)
+	{
+		setDirection(direction, fraction);
+		m_origin = origin;
+	}
+};
+
+class hknpRayCastQuery
+{
+public:
+	void* unk00;
+	void* unk08;
+	void* unk10;
+	void* unk18;
+	hkcdRay m_ray;
+};
+
+class bhkPickData
+{
+public:
+	hknpRayCastQuery npCastQuery;
+
+	void SetStartDirectionLen(NiPoint3 const& arStart, NiPoint3 const& arDir, float afLen);
+};
+
+// src: PC_PDB_2019 0x140c6a020
+void bhkPickData::SetStartDirectionLen(NiPoint3 const& arStart, NiPoint3 const& arDir, float afLen)
+{
+	hkVector4f dir;
+	dir.m_quad.m128_f32[0] = arDir.x;
+	dir.m_quad.m128_f32[1] = arDir.y;
+	dir.m_quad.m128_f32[2] = arDir.z;
+	dir.m_quad.m128_f32[3] = 0.0f;
+
+	hkVector4f start;
+	start.m_quad.m128_f32[0] = arStart.x * fBS2HkScaleSC_MagicCaster;
+	start.m_quad.m128_f32[1] = arStart.y * fBS2HkScaleSC_MagicCaster;
+	start.m_quad.m128_f32[2] = arStart.z * fBS2HkScaleSC_MagicCaster;
+	start.m_quad.m128_f32[3] = 0.0f;
+
+	hkSimdFloat32 len;
+	len.m_real = _mm_set1_ps(afLen * fBS2HkScaleSC_MagicCaster);
+	npCastQuery.m_ray.setOriginDirection(start, dir, len);
+}
+}   // namespace ns_bhkPickData_SetStartDirectionLen
+
+// @f4 0x140c6a130
+namespace ns_MagicItem_UsesFixedCastDuration {
+struct VirtualObject
+{
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual void unknown010();
+    virtual void unknown018();
+    virtual void unknown020();
+    virtual void unknown028();
+    virtual void unknown030();
+    virtual void unknown038();
+    virtual void unknown040();
+    virtual void unknown048();
+    virtual void unknown050();
+    virtual void unknown058();
+    virtual void unknown060();
+    virtual void unknown068();
+    virtual void unknown070();
+    virtual void unknown078();
+    virtual void unknown080();
+    virtual void unknown088();
+    virtual void unknown090();
+    virtual void unknown098();
+    virtual void unknown0a0();
+    virtual void unknown0a8();
+    virtual void unknown0b0();
+    virtual void unknown0b8();
+    virtual void unknown0c0();
+    virtual void unknown0c8();
+    virtual void unknown0d0();
+    virtual void unknown0d8();
+    virtual void unknown0e0();
+    virtual void unknown0e8();
+    virtual void unknown0f0();
+    virtual void unknown0f8();
+    virtual void unknown100();
+    virtual void unknown108();
+    virtual void unknown110();
+    virtual void unknown118();
+    virtual void unknown120();
+    virtual void unknown128();
+    virtual void unknown130();
+    virtual void unknown138();
+    virtual void unknown140();
+    virtual void unknown148();
+    virtual void unknown150();
+    virtual void unknown158();
+    virtual void unknown160();
+    virtual void unknown168();
+    virtual void unknown170();
+    virtual void unknown178();
+    virtual void unknown180();
+    virtual void unknown188();
+    virtual void unknown190();
+    virtual void unknown198();
+    virtual void unknown1a0();
+    virtual void unknown1a8();
+    virtual void unknown1b0();
+    virtual void unknown1b8();
+    virtual void unknown1c0();
+    virtual void unknown1c8();
+    virtual void unknown1d0();
+    virtual void unknown1d8();
+    virtual void unknown1e0();
+    virtual void unknown1e8();
+    virtual void unknown1f0();
+    virtual void unknown1f8();
+    virtual void unknown200();
+    virtual void unknown208();
+    virtual void unknown210();
+    virtual void unknown218();
+    virtual void unknown220();
+    virtual void unknown228();
+    virtual void unknown230();
+    virtual void unknown238();
+    virtual void unknown240();
+    virtual void unknown248();
+    virtual void unknown250();
+    virtual void unknown258();
+    virtual void unknown260();
+    virtual void unknown268();
+    virtual void unknown270();
+    virtual void unknown278();
+    virtual void unknown280();
+    virtual void unknown288();
+    virtual void unknown290();
+    virtual void unknown298();
+    virtual void unknown2a0();
+    virtual void unknown2a8();
+    virtual void unknown2b0();
+    virtual void unknown2b8();
+    virtual void unknown2c0();
+    virtual void unknown2c8();
+    virtual void unknown2d0();
+    virtual void unknown2d8();
+    virtual void unknown2e0();
+    virtual void unknown2e8();
+    virtual void unknown2f0();
+    virtual void unknown2f8();
+    virtual void unknown300();
+    virtual void unknown308();
+    virtual void unknown310();
+    virtual void unknown318();
+    virtual void unknown320();
+    virtual void unknown328();
+    virtual void unknown330();
+    virtual void unknown338();
+    virtual void unknown340();
+    virtual void unknown348();
+    virtual void unknown350();
+    virtual void unknown358();
+    virtual void unknown360();
+    virtual float unknown368();
+};
+
+bool MagicItem_UsesFixedCastDuration(VirtualObject* object, float* result)
+{
+    float value = object->unknown368();
+    if (result != NULL)
+        *result = value;
+    return value > 0.0f;
+}
+}   // namespace ns_MagicItem_UsesFixedCastDuration
+
 // @f4 0x142a96a50
 namespace ns_init_DEG_15_MagicCaster {
 extern float DEG_1_MagicCaster;
@@ -4400,11 +4775,11 @@ void init_DEG_1_MagicCaster()
 // @f4 0x142a96a90
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MagicCaster {
 extern unsigned char EmptyIdentifierSC_MagicCaster[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_MagicCaster()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_MagicCaster, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MagicCaster, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MagicCaster
 

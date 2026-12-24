@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include <algorithm>
-extern int bnet_impl_StringUtil_Compare_char_char_u_int64(const char *, const char *, size_t);
+extern int bnet_impl_StringUtil_Compare_char_uint64(const char *, const char *, size_t);
 namespace bnet {
 template <class Char> class BasicSubString {
   public:
@@ -17,7 +17,7 @@ template <class Char> class BasicSubString {
 
   private:
     int Compare(const BasicSubString &other) const {
-        int cmp = bnet_impl_StringUtil_Compare_char_char_u_int64(data, other.data, std::min(length(), other.length()));
+        int cmp = bnet_impl_StringUtil_Compare_char_uint64(data, other.data, std::min(length(), other.length()));
         if (!cmp) {
             if (size != other.size)
                 return size > other.size ? 1 : -1;

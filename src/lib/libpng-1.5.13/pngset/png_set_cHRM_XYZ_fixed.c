@@ -29,8 +29,8 @@ typedef png_info FAR * png_infop;
 typedef struct png_struct_def png_struct;
 typedef png_struct FAR * png_structp;
 
-// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error_2: the shared symbol map does not name it
-PNG_EXPORTA(102, void, png_error_2,
+// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error: the shared symbol map does not name it
+PNG_EXPORTA(102, void, png_error,
     (png_structp png_ptr, png_const_charp error_message),
     PNG_NORETURN);
 
@@ -92,7 +92,7 @@ png_set_cHRM_XYZ_fixed(png_structp png_ptr, png_infop info_ptr,
    XYZ.blueZ = int_blue_Z;
 
    if (png_xy_from_XYZ(&xy, XYZ))
-      png_error_2(png_ptr, "XYZ values out of representable range");
+      png_error(png_ptr, "XYZ values out of representable range");
 
    png_set_cHRM_fixed(png_ptr, info_ptr, xy.whitex, xy.whitey, xy.redx, xy.redy,
       xy.greenx, xy.greeny, xy.bluex, xy.bluey);

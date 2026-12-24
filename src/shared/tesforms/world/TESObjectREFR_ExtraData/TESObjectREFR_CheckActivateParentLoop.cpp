@@ -8,11 +8,11 @@
 #include <intrin.h>
 #include <string.h>
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 extern "C" {
-    extern unsigned char BSTScatterTableKernel_deadbeef_98;
-    void BSTScatterTableKernel_NoOpFunctor_u_int_bool_TESObjectREFR_ExtraData(const unsigned int& arKey, const bool& arValue);
+    extern unsigned char BSTScatterTableKernel_deadbeef_uint_bool_BSTScatterTableScrapAllocator;
+    void BSTScatterTableKernel_NoOpFunctor_uint_bool_BSTScatterTableScrapAllocator(const unsigned int& arKey, const bool& arValue);
     TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
 }
 
@@ -241,7 +241,7 @@ public:
         : uiSize(0)
         , uiFree(0)
         , uiLastFree(0)
-        , pTerminator(reinterpret_cast<entry_type*>(&BSTScatterTableKernel_deadbeef_98))
+        , pTerminator(reinterpret_cast<entry_type*>(&BSTScatterTableKernel_deadbeef_uint_bool_BSTScatterTableScrapAllocator))
     {
     }
 
@@ -465,7 +465,7 @@ protected:
 public:
     void Clear(bool abDeallocate = true)
     {
-        KillTable(&BSTScatterTableKernel_NoOpFunctor_u_int_bool_TESObjectREFR_ExtraData, abDeallocate);
+        KillTable(&BSTScatterTableKernel_NoOpFunctor_uint_bool_BSTScatterTableScrapAllocator, abDeallocate);
     }
 
 private:
@@ -479,7 +479,7 @@ BSTScatterTableBase<Traits>::~BSTScatterTableBase()
 {
     if (pTable)
     {
-        KillTable(&BSTScatterTableKernel_NoOpFunctor_u_int_bool_TESObjectREFR_ExtraData, true);
+        KillTable(&BSTScatterTableKernel_NoOpFunctor_uint_bool_BSTScatterTableScrapAllocator, true);
     }
 }
 
@@ -568,13 +568,13 @@ class BSTScrapHashMap : public BSTHashMap<Key, Value, BSTScrapScatterTable>
 struct BSAutoMemoryContext
 {
     BSAutoMemoryContext(unsigned int aiContext)
-        : iSaved(etMemContextS_2)
+        : iSaved(etMemContextS)
     {
-        etMemContextS_2 = aiContext;
+        etMemContextS = aiContext;
     }
     ~BSAutoMemoryContext()
     {
-        etMemContextS_2 = iSaved;
+        etMemContextS = iSaved;
     }
 
     unsigned int iSaved;

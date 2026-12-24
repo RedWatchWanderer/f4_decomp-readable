@@ -72,7 +72,7 @@ bool MovementNavmeshBoundsManager::AddOperation(OperationPtr& aspObstacleQuery)
 namespace ns_MovementNavmeshBoundsManager_Update {
 struct TriggerEnterEventSink;
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 extern uint32_t iMaxObstacleBuildPerFrame_uValue_str;
@@ -101,10 +101,10 @@ struct BuildOperation {
 };
 
 void BSPathingLocation_dtor(PathingLocation* location);
-void BSTArray_dtor_MovementNavmeshBoundsManager_2(ObstacleArray* array);
+void BSTArray_dtor_VelocityObstacle(ObstacleArray* array);
 bool VelocityObstacle_Utilities_BuildVOsFromNavmeshEdges(PathingLocation& location, float first, float second,
                    ObstacleArray& array);
-void BSTArray_Remove_MovementNavmeshBoundsManager(void* array, uint32_t index, uint32_t count);
+void BSTArray_Remove_NavmeshBoundsBuildObstacleOperation(void* array, uint32_t index, uint32_t count);
 
 struct Manager {
     uint32_t unk00;
@@ -116,12 +116,12 @@ struct Manager {
 struct AllocationContextScope {
     int32_t previous;
 
-    AllocationContextScope() : previous(etMemContextS_2)
+    AllocationContextScope() : previous(etMemContextS)
     {
     }
     ~AllocationContextScope()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -134,7 +134,7 @@ static inline void EnsureMemoryManager()
 void MovementNavmeshBoundsManager_Update(Manager* manager)
 {
     AllocationContextScope context;
-    (&etMemContextS_2)[0] = 0x47;
+    (&etMemContextS)[0] = 0x47;
     uint32_t index = 0u;
     BSAutoLock<BSSpinLock> autoLock(manager->lock);
 
@@ -151,12 +151,12 @@ void MovementNavmeshBoundsManager_Update(Manager* manager)
         VelocityObstacle_Utilities_BuildVOsFromNavmeshEdges(operation->location, operation->unk2f0, operation->unk2f4,
                       operation->obstacles);
         operation->unk2b8 = 0u;
-        BSTArray_Remove_MovementNavmeshBoundsManager(&manager->allocator, 0, 1);
+        BSTArray_Remove_NavmeshBoundsBuildObstacleOperation(&manager->allocator, 0, 1);
 
         if (_InterlockedDecrement(&operation->refCount) == 0)
         {
             BSPathingLocation_dtor(&operation->location);
-            BSTArray_dtor_MovementNavmeshBoundsManager_2(&operation->obstacles);
+            BSTArray_dtor_VelocityObstacle(&operation->obstacles);
             EnsureMemoryManager();
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (TriggerEnterEventSink*)operation, false);
         }
@@ -165,7 +165,7 @@ void MovementNavmeshBoundsManager_Update(Manager* manager)
 }   // namespace ns_MovementNavmeshBoundsManager_Update
 
 // @f4 0x142532740
-namespace ns_BSTArray_DestructItems_MovementNavmeshBoundsManager {
+namespace ns_BSTArray_DestructItems_NavmeshBoundsBuildObstacleOperation {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -187,11 +187,11 @@ public:
 namespace VelocityObstacle { class ObstaclePolygon; }
 template<class T, unsigned N> class BSTSmallArray;
 typedef BSTSmallArray<VelocityObstacle::ObstaclePolygon, 4> ObstaclePolygons;
-extern void BSTArray_dtor_MovementNavmeshBoundsManager_2(ObstaclePolygons*);
+extern void BSTArray_dtor_VelocityObstacle(ObstaclePolygons*);
 template<> class BSTSmallArray<VelocityObstacle::ObstaclePolygon, 4> {
     __declspec(align(8)) unsigned char storage[688];
 public:
-    ~BSTSmallArray() { BSTArray_dtor_MovementNavmeshBoundsManager_2(this); }
+    ~BSTSmallArray() { BSTArray_dtor_VelocityObstacle(this); }
 };
 
 class BSIntrusiveRefCounted {
@@ -232,10 +232,10 @@ void BSTArray<ObstaclePointer, BSTArrayHeapAllocator>::DestructItems(unsigned ai
     for (unsigned i = 0; i < aiCount; ++i)
         items[i].~ObstaclePointer();
 }
-}   // namespace ns_BSTArray_DestructItems_MovementNavmeshBoundsManager
+}   // namespace ns_BSTArray_DestructItems_NavmeshBoundsBuildObstacleOperation
 
 // @f4 0x1425328d0
-namespace ns_BSTArray_Remove_MovementNavmeshBoundsManager {
+namespace ns_BSTArray_Remove_NavmeshBoundsBuildObstacleOperation {
 class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -257,11 +257,11 @@ public:
 namespace VelocityObstacle { class ObstaclePolygon; }
 template<class T, unsigned N> class BSTSmallArray;
 typedef BSTSmallArray<VelocityObstacle::ObstaclePolygon, 4> ObstaclePolygons;
-extern void BSTArray_dtor_MovementNavmeshBoundsManager_2(ObstaclePolygons*);
+extern void BSTArray_dtor_VelocityObstacle(ObstaclePolygons*);
 template<> class BSTSmallArray<VelocityObstacle::ObstaclePolygon, 4> {
     __declspec(align(8)) unsigned char storage[688];
 public:
-    ~BSTSmallArray() { BSTArray_dtor_MovementNavmeshBoundsManager_2(this); }
+    ~BSTSmallArray() { BSTArray_dtor_VelocityObstacle(this); }
 };
 
 class BSIntrusiveRefCounted {
@@ -296,7 +296,7 @@ public:
 };
 typedef BSTSmartPointer<NavmeshBoundsBuildObstacleOperation, BSTSmartPointerIntrusiveRefCount> ObstaclePointer;
 
-extern void BSTArray_DestructItems_MovementNavmeshBoundsManager(void* self, unsigned int aiStartIndex, unsigned int aiCount);
+extern void BSTArray_DestructItems_NavmeshBoundsBuildObstacleOperation(void* self, unsigned int aiStartIndex, unsigned int aiCount);
 
 template <>
 // src: PC_PDB_2019 0x1425328d0
@@ -311,9 +311,9 @@ void BSTArray<ObstaclePointer, BSTArrayHeapAllocator>::Remove(unsigned aiIndex, 
             size = 0;
         }
     } else {
-        BSTArray_DestructItems_MovementNavmeshBoundsManager(this, aiIndex, aiHowMany);
+        BSTArray_DestructItems_NavmeshBoundsBuildObstacleOperation(this, aiIndex, aiHowMany);
         MoveItems(data, aiIndex, aiIndex + aiHowMany, size - aiIndex - aiHowMany, sizeof(ObstaclePointer));
         size -= aiHowMany;
     }
 }
-}   // namespace ns_BSTArray_Remove_MovementNavmeshBoundsManager
+}   // namespace ns_BSTArray_Remove_NavmeshBoundsBuildObstacleOperation

@@ -10,10 +10,10 @@
 
 // @f4 0x14282fb00
 namespace ns_BSDistantObjectInstanceRenderer_ctor {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern const float NiPoint3_ZERO_2;
+extern const float NiPoint3_ZERO;
 extern const float NiPoint3_ZERO_y;
 extern const float NiPoint3_ZERO_z;
 extern const __m128 NiMatrix3_IDENTITY;
@@ -29,8 +29,8 @@ extern void MemoryManager_UpdateInitState(char* pool, uint32_t* initFlag) throw(
 extern void* MemoryManager_Allocate(char* pool, uint64_t size, uint32_t alignment, bool aligned) throw();
 
 struct ScopedMemoryContext {
-    ScopedMemoryContext(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() { etMemContextS_2 = saved; }
+    ScopedMemoryContext(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -56,7 +56,7 @@ BSDistantObjectInstanceRenderer::BSDistantObjectInstanceRenderer()
 
     uiNextHandle = 0;
     uiGeomCount = 0;
-    WorldOffset[0] = NiPoint3_ZERO_2;
+    WorldOffset[0] = NiPoint3_ZERO;
     WorldOffset[1] = NiPoint3_ZERO_y;
     WorldOffset[2] = NiPoint3_ZERO_z;
     WorldRotate[0] = NiMatrix3_IDENTITY;
@@ -104,7 +104,7 @@ struct ResourceOwner
 
 void BSRenderPass_dtor(Resource* resource);
 void BSRenderPass_operator_delete(Resource* resource, size_t size);
-void BSTArray_dtor_BSDistantObjectInstanceRenderer_2(ResourceOwner* owner);
+void BSTArray_dtor_InstancedGeom(ResourceOwner* owner);
 
 void BSDistantObjectInstanceRenderer_dtor(ResourceOwner* owner)
 {
@@ -121,7 +121,7 @@ void BSDistantObjectInstanceRenderer_dtor(ResourceOwner* owner)
         typedef void (*Destroy)(Listener*, uint32_t);
         reinterpret_cast<Destroy>(listener->dispatch[0])(listener, 1);
     }
-    BSTArray_dtor_BSDistantObjectInstanceRenderer_2(owner);
+    BSTArray_dtor_InstancedGeom(owner);
 }
 }   // namespace ns_BSDistantObjectInstanceRenderer_dtor
 
@@ -396,7 +396,7 @@ class Renderer;
 } // namespace BSGraphics
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
 extern ScrapHeap *MemoryManager_GetThreadScrapHeap(MemoryManager *self);
-extern void *ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap *self, unsigned __int64 aSize,
+extern void *ScrapHeap_Allocate(ScrapHeap *self, unsigned __int64 aSize,
                            unsigned __int64 aAlignment);
 extern void ScrapHeap_Deallocate(ScrapHeap *self, void *apMem);
 extern void BSGraphics_Renderer_WriteToStructuredBuffer(BSGraphics::Renderer *self,
@@ -456,7 +456,7 @@ void BSDistantObjectInstanceRenderer::UpdateBlockVisibility(
     unsigned uiCount = pBlock->uiInstanceCount;
     pBlock->eState = 0;
     pBlock->uiVisibleCount = 0;
-    unsigned *pVisible = static_cast<unsigned *>(ScrapHeap_Allocate_u_int64_u_int64(
+    unsigned *pVisible = static_cast<unsigned *>(ScrapHeap_Allocate(
         MemoryManager_GetThreadScrapHeap(GetMemoryManager()), uiCount * sizeof(unsigned), 8));
     for (unsigned i = 0; i < uiCount; ++i) {
       unsigned uiID = pBlock->pInstanceIDs[i];
@@ -500,7 +500,7 @@ namespace BSGraphics {
 class StructuredBuffer;
 class Renderer;
 } // namespace BSGraphics
-extern void *ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap *self, unsigned __int64 aSize,
+extern void *ScrapHeap_Allocate(ScrapHeap *self, unsigned __int64 aSize,
                            unsigned __int64 aAlignment);
 extern void ScrapHeap_Deallocate(ScrapHeap *self, void *apMem);
 extern void BSGraphics_Renderer_WriteToStructuredBuffer(BSGraphics::Renderer *self,
@@ -549,7 +549,7 @@ void BSDistantObjectInstanceRenderer::ShowAllForBlock(unsigned auiHandle) {
   InstanceBlock *pBlock = GetBlock(auiHandle);
   if (pBlock) {
     unsigned uiCount = pBlock->uiInstanceCount;
-    unsigned *pVisible = static_cast<unsigned *>(ScrapHeap_Allocate_u_int64_u_int64(
+    unsigned *pVisible = static_cast<unsigned *>(ScrapHeap_Allocate(
         MemoryManager::Instance().GetThreadScrapHeap(), uiCount * sizeof(unsigned), 8));
     for (unsigned i = 0; i < uiCount; ++i)
       pVisible[i] = i;
@@ -933,7 +933,7 @@ BSGraphics::StructuredBuffer* BSDistantObjectInstanceRenderer::CreateVisibilityB
 // @f4 0x142830a60
 namespace ns_BSDistantObjectInstanceRenderer_CreateRenderPass {
 extern "C" void* BSRenderPass_operator_new(uint32_t size);
-extern "C" void* BSRenderPass_ctor_void(void* ptr);
+extern "C" void* BSRenderPass_ctor(void* ptr);
 extern "C" void* BSShaderManager_St_spClipVolumeGeom_m_pObject;
 extern "C" void* BSDFPrePassShader_pInstance;
 
@@ -951,7 +951,7 @@ extern "C" void BSDistantObjectInstanceRenderer_CreateRenderPass(Cls* self)
     void* rax = BSRenderPass_operator_new(0x58);
     void* rcx;
     if (rax != nullptr) {
-        rcx = BSRenderPass_ctor_void(rax);
+        rcx = BSRenderPass_ctor(rax);
     } else {
         rcx = nullptr;
     }
@@ -963,7 +963,7 @@ extern "C" void BSDistantObjectInstanceRenderer_CreateRenderPass(Cls* self)
 }   // namespace ns_BSDistantObjectInstanceRenderer_CreateRenderPass
 
 // @f4 0x142830b50
-namespace ns_lambda_e44a435a_operator_call {
+namespace ns_BSDistantObjectInstanceRenderer_lambda_e44a435a_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -974,49 +974,49 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_23;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
-void BSResource_Streamer_RescheduleEntry_TES_2(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_e44a435a_operator_call(HandleOwner* owner, void** handle)
+bool BSDistantObjectInstanceRenderer_lambda_e44a435a_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_TES_2((char*)BSTSingletonSDMBase_pinstanceS_23 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_e44a435a_operator_call
+}   // namespace ns_BSDistantObjectInstanceRenderer_lambda_e44a435a_operator_call
 
 // @f4 0x142830be0
-namespace ns_lambda_f9b34460_operator_call {
+namespace ns_BSDistantObjectInstanceRenderer_lambda_f9b34460_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_f9b34460_operator_call(void*, void** handle)
+bool BSDistantObjectInstanceRenderer_lambda_f9b34460_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_f9b34460_operator_call
+}   // namespace ns_BSDistantObjectInstanceRenderer_lambda_f9b34460_operator_call
 
 // @f4 0x142830c00
-namespace ns_lambda_f9b34460_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSDistantObjectInstanceRenderer_lambda_f9b34460_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_f9b34460_helper_func_cdecl(void* apArg)
+bool BSDistantObjectInstanceRenderer_lambda_f9b34460_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_f9b34460_helper_func_cdecl
+}   // namespace ns_BSDistantObjectInstanceRenderer_lambda_f9b34460_helper_func_cdecl
 
 // @f4 0x142830c90
-namespace ns_BSTArray_ConstructItems_u_int_u_int_BSDistantObjectInstanceRenderer_InstancedGeom {
+namespace ns_BSTArray_ConstructItems_BSDistantObjectInstanceRenderer {
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -1053,8 +1053,8 @@ public:
 };
 
 typedef BSTArray<BSDistantObjectInstanceRenderer::InstanceData, BSTArrayHeapAllocator> InstanceArray;
-extern void BSTArray_ctor_BSDistantObjectInstanceRenderer(InstanceArray*, const InstanceArray&) throw();
-template<> inline InstanceArray::BSTArray(const InstanceArray& other) { BSTArray_ctor_BSDistantObjectInstanceRenderer(this, other); }
+extern void BSTArray_ctor_BSDistantObjectInstanceRenderer_InstanceBlock_BSDistantObjectInstanceRenderer(InstanceArray*, const InstanceArray&) throw();
+template<> inline InstanceArray::BSTArray(const InstanceArray& other) { BSTArray_ctor_BSDistantObjectInstanceRenderer_InstanceBlock_BSDistantObjectInstanceRenderer(this, other); }
 
 typedef BSDistantObjectInstanceRenderer::InstancedGeom Element;
 
@@ -1067,10 +1067,10 @@ void BSTArray<Element, BSTArrayHeapAllocator>::ConstructItems<const Element&>(
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) Element(aP0);
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_BSDistantObjectInstanceRenderer_InstancedGeom
+}   // namespace ns_BSTArray_ConstructItems_BSDistantObjectInstanceRenderer
 
 // @f4 0x142830d00
-namespace ns_BSTArray_ctor_BSDistantObjectInstanceRenderer {
+namespace ns_BSTArray_ctor_BSDistantObjectInstanceRenderer_InstanceBlock_BSDistantObjectInstanceRenderer {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -1163,13 +1163,13 @@ public:
     }
 
     // The copy constructor.
-    Unknown_Array* BSTArray_ctor_BSDistantObjectInstanceRenderer(const Unknown_Array& aCopy);
+    Unknown_Array* BSTArray_ctor_BSDistantObjectInstanceRenderer_InstanceBlock_BSDistantObjectInstanceRenderer(const Unknown_Array& aCopy);
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-Unknown_Array* Unknown_Array::BSTArray_ctor_BSDistantObjectInstanceRenderer(const Unknown_Array& aCopy)
+Unknown_Array* Unknown_Array::BSTArray_ctor_BSDistantObjectInstanceRenderer_InstanceBlock_BSDistantObjectInstanceRenderer(const Unknown_Array& aCopy)
 {
     BSTArrayHeapAllocator_ctor(&allocator);
     BSTArrayBase_ctor(&base);
@@ -1179,10 +1179,10 @@ Unknown_Array* Unknown_Array::BSTArray_ctor_BSDistantObjectInstanceRenderer(cons
     }
     return this;
 }
-}   // namespace ns_BSTArray_ctor_BSDistantObjectInstanceRenderer
+}   // namespace ns_BSTArray_ctor_BSDistantObjectInstanceRenderer_InstanceBlock_BSDistantObjectInstanceRenderer
 
 // @f4 0x142830e10
-namespace ns_BSTArray_ctor_BSDistantObjectInstanceRenderer_2 {
+namespace ns_BSTArray_ctor_BSDistantObjectInstanceRenderer_InstanceBlock_BSDistantObjectInstanceRenderer_2 {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
@@ -1195,32 +1195,32 @@ struct RecordArray {
 };
 
 // Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_ctor_BSDistantObjectInstanceRenderer_2(RecordArray* self)
+RecordArray* BSTArray_ctor_BSDistantObjectInstanceRenderer_InstanceBlock_BSDistantObjectInstanceRenderer_2(RecordArray* self)
 {
     BSTArrayHeapAllocator_ctor(&self->allocator);
     BSTArrayBase_ctor(&self->count);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_BSDistantObjectInstanceRenderer_2
+}   // namespace ns_BSTArray_ctor_BSDistantObjectInstanceRenderer_InstanceBlock_BSDistantObjectInstanceRenderer_2
 
 // @f4 0x142830e30
-namespace ns_BSTArray_ctor_BSDistantObjectInstanceRenderer_3 {
+namespace ns_BSTArray_ctor_InstancedGeom {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
 }
 
-// BSTArray_ctor_BSDistantObjectInstanceRenderer_3: construct the array allocator and base, then return it.
-void* BSTArray_ctor_BSDistantObjectInstanceRenderer_3(void* array)
+// BSTArray_ctor_InstancedGeom: construct the array allocator and base, then return it.
+void* BSTArray_ctor_InstancedGeom(void* array)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ctor_BSDistantObjectInstanceRenderer_3
+}   // namespace ns_BSTArray_ctor_InstancedGeom
 
 // @f4 0x142830e90
-namespace ns_BSDistantObjectInstanceRenderer_InstancedGeom_ctor_BSDistantObjectInstanceRenderer_InstancedGeom {
+namespace ns_BSDistantObjectInstanceRenderer_InstancedGeom_ctor {
 struct Ref {
     char pad00[8];
     volatile long refCount;  // 08
@@ -1231,9 +1231,9 @@ struct Object {
     Ref* ref;   // 08
     char member[8];       // 10
 };
-void BSTArray_ctor_BSDistantObjectInstanceRenderer(void* member, const void* source);
+void BSTArray_ctor_BSDistantObjectInstanceRenderer_InstanceBlock_BSDistantObjectInstanceRenderer(void* member, const void* source);
 
-// Copies the object: its id, a new reference to its object, then the member at +0x10 (BSTArray_ctor_BSDistantObjectInstanceRenderer).
+// Copies the object: its id, a new reference to its object, then the member at +0x10 (BSTArray_ctor_BSDistantObjectInstanceRenderer_InstanceBlock_BSDistantObjectInstanceRenderer).
 Object* BSDistantObjectInstanceRenderer_InstancedGeom_ctor(Object* object, const Object* source)
 {
     object->id = source->id;
@@ -1243,13 +1243,13 @@ Object* BSDistantObjectInstanceRenderer_InstancedGeom_ctor(Object* object, const
         _InterlockedIncrement(&ref->refCount);
     }
     object->ref = ref;
-    BSTArray_ctor_BSDistantObjectInstanceRenderer(object->member, source->member);
+    BSTArray_ctor_BSDistantObjectInstanceRenderer_InstanceBlock_BSDistantObjectInstanceRenderer(object->member, source->member);
     return object;
 }
-}   // namespace ns_BSDistantObjectInstanceRenderer_InstancedGeom_ctor_BSDistantObjectInstanceRenderer_InstancedGeom
+}   // namespace ns_BSDistantObjectInstanceRenderer_InstancedGeom_ctor
 
 // @f4 0x142830ed0
-namespace ns_BSDistantObjectInstanceRenderer_InstancedGeom_ctor_void {
+namespace ns_BSDistantObjectInstanceRenderer_InstancedGeom_ctor_2 {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
@@ -1279,10 +1279,10 @@ InstancedGeom::InstancedGeom() : geometry(0)
 {
 }
 }
-}   // namespace ns_BSDistantObjectInstanceRenderer_InstancedGeom_ctor_void
+}   // namespace ns_BSDistantObjectInstanceRenderer_InstancedGeom_ctor_2
 
 // @f4 0x142830f10
-namespace ns_BSTArray_dtor_BSDistantObjectInstanceRenderer {
+namespace ns_BSTArray_dtor_InstanceBlock {
 struct BSDistantObjectInstanceRenderer_InstanceBlock;  // BSDistantObjectInstanceRenderer::InstanceBlock
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -1291,11 +1291,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSDistantObjectInstanceRenderer::InstanceBlock, BSTArrayHeapAllocator>
 struct BSDistantObjectInstanceRenderer_InstanceBlockArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BSDistantObjectInstanceRenderer();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_InstanceBlock();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSDistantObjectInstanceRenderer_InstanceBlockArray::BSTArray_dtor_BSDistantObjectInstanceRenderer()
+void BSDistantObjectInstanceRenderer_InstanceBlockArray::BSTArray_dtor_InstanceBlock()
 {
     if (data) {
         Deallocate();
@@ -1304,17 +1304,17 @@ void BSDistantObjectInstanceRenderer_InstanceBlockArray::BSTArray_dtor_BSDistant
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_BSDistantObjectInstanceRenderer
+}   // namespace ns_BSTArray_dtor_InstanceBlock
 
 // @f4 0x142830f50
-namespace ns_BSTArray_dtor_BSDistantObjectInstanceRenderer_2 {
+namespace ns_BSTArray_dtor_InstancedGeom {
 // src: PC_PDB_2019 0x142830f50 (declaration types; members are read and written at byte offsets)
 
 void BSTArrayBase_dtor(uint8_t*);
 void BSTArrayHeapAllocator_Deallocate(uint8_t*);
 void BSTArrayHeapAllocator_dtor(uint8_t*);
 
-void BSTArray_dtor_BSDistantObjectInstanceRenderer_2(uint8_t* a0)
+void BSTArray_dtor_InstancedGeom(uint8_t* a0)
 {
     uint64_t v0;
     uint64_t v1;
@@ -1358,7 +1358,7 @@ void BSTArray_dtor_BSDistantObjectInstanceRenderer_2(uint8_t* a0)
     BSTArrayBase_dtor((a0 + 0x10));
     BSTArrayHeapAllocator_dtor(a0);
 }
-}   // namespace ns_BSTArray_dtor_BSDistantObjectInstanceRenderer_2
+}   // namespace ns_BSTArray_dtor_InstancedGeom
 
 // @f4 0x142831120
 namespace ns_BSDistantObjectInstanceRenderer_InstancedGeom_scalar_deleting_dtor {
@@ -1421,7 +1421,7 @@ Object* BSDistantObjectInstanceRenderer_InstancedGeom_scalar_deleting_dtor(Objec
 }   // namespace ns_BSDistantObjectInstanceRenderer_InstancedGeom_scalar_deleting_dtor
 
 // @f4 0x1428311c0
-namespace ns_BSTArray_Add_BSDistantObjectInstanceRenderer_InstanceBlock {
+namespace ns_BSTArray_Add_InstanceBlock {
 // BSDistantObjectInstanceRenderer::InstanceBlock
 struct BSDistantObjectInstanceRenderer_InstanceBlock {
     uint64_t value0;
@@ -1448,10 +1448,10 @@ uint32_t BSDistantObjectInstanceRenderer_InstanceBlockArray::Add(const BSDistant
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSDistantObjectInstanceRenderer_InstanceBlock
+}   // namespace ns_BSTArray_Add_InstanceBlock
 
 // @f4 0x1428312f0
-namespace ns_BSTArray_AddUninitialized_BSDistantObjectInstanceRenderer {
+namespace ns_BSTArray_AddUninitialized_InstanceBlock {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
@@ -1465,10 +1465,10 @@ uint32_t Array::BSTArray_AddUninitialized_BSDistantObjectInstanceRenderer()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     return AddUninitialized(functor, oldCapacity, 48);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSDistantObjectInstanceRenderer
+}   // namespace ns_BSTArray_AddUninitialized_InstanceBlock
 
 // @f4 0x142831330
-namespace ns_BSTArray_AddUninitialized_BSDistantObjectInstanceRenderer_2 {
+namespace ns_BSTArray_AddUninitialized_InstancedGeom {
 struct BSDistantObjectInstanceRenderer_InstancedGeom;  // BSDistantObjectInstanceRenderer::InstancedGeom
 
 // BSTArray<BSDistantObjectInstanceRenderer::InstancedGeom, BSTArrayHeapAllocator>
@@ -1483,10 +1483,10 @@ uint32_t BSDistantObjectInstanceRenderer_InstancedGeomArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(BSDistantObjectInstanceRenderer::InstancedGeom) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSDistantObjectInstanceRenderer_2
+}   // namespace ns_BSTArray_AddUninitialized_InstancedGeom
 
 // @f4 0x142831370
-namespace ns_BSTArray_Clear_BSDistantObjectInstanceRenderer {
+namespace ns_BSTArray_Clear_InstanceBlock {
 struct BSDistantObjectInstanceRenderer_InstanceBlock;  // BSDistantObjectInstanceRenderer::InstanceBlock
 
 // BSTArray<BSDistantObjectInstanceRenderer::InstanceBlock, BSTArrayHeapAllocator>
@@ -1504,10 +1504,10 @@ void BSDistantObjectInstanceRenderer_InstanceBlockArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_BSDistantObjectInstanceRenderer
+}   // namespace ns_BSTArray_Clear_InstanceBlock
 
 // @f4 0x1428313a0
-namespace ns_BSTArray_Clear_BSDistantObjectInstanceRenderer_2 {
+namespace ns_BSTArray_Clear_InstancedGeom {
 class NiRefObject
 {
 public:
@@ -1591,7 +1591,7 @@ void BSTArray<BSDistantObjectInstanceRenderer::InstancedGeom, BSTArrayHeapAlloca
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_BSDistantObjectInstanceRenderer_2
+}   // namespace ns_BSTArray_Clear_InstancedGeom
 
 // @f4 0x1428314e0
 namespace ns_BSTArray_InitialReserve_BSDistantObjectInstanceRenderer {

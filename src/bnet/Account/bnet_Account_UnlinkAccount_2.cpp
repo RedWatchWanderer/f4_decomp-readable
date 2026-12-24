@@ -156,7 +156,7 @@ struct BNetClient {
 extern BNetClient* bnet_g_bnet;
 
 // src: PC_PDB_2019 0x1426057d0
-Handle bnet_Account_UnlinkAccount_2(const void* apUser, const uint32_t& arId, uint32_t auiFlags, const char* apName, const bnet::Completion& arDone) {
+Handle bnet_Account_UnlinkAccount_SecretQuestion(const void* apUser, const uint32_t& arId, uint32_t auiFlags, const char* apName, const bnet::Completion& arDone) {
     bnet::SessionContext kContext;
     const void* pTargetSlot = &bnet_g_bnet->pTargetSlot;
     void* pMem = bnet_impl_Memory_s_allocator(sizeof(bnet::UnlinkAccountFlow));

@@ -2,23 +2,27 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BSTArray.h"
+#include "BSSpinLock.h"
+#include <new>
+#include <xmmintrin.h>
 #include "NiPoint3.h"
 
 // @f4 0x140e23970
-namespace ns_lambda_3917b636_operator_call_ActorStateManager {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ActorStateManager_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_ActorStateManager(unsigned int* apValue, void** appObject)
+bool ActorStateManager_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_ActorStateManager
+}   // namespace ns_ActorStateManager_lambda_3917b636_operator_call
 
 // @f4 0x140e239c0
-namespace ns_lambda_4b841932_operator_call_ActorStateManager {
+namespace ns_ActorStateManager_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -30,24 +34,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_ActorStateManager(void* context, Entry** item)
+bool ActorStateManager_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_ActorStateManager
+}   // namespace ns_ActorStateManager_lambda_4b841932_operator_call
 
 // @f4 0x140e23a10
 namespace ns_ActorStateManger_SetSitSleepState {
@@ -195,9 +199,9 @@ struct PipboyManager {
     bool isOpening;
 };
 
-extern PipboyManager* BSTSingletonSDMBase_pinstanceS_76;
+extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern void* BSTSingletonSDMBase_pinstanceS_20;
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern void* sNoAmmo_uValue_str;
 
 extern void** BSTSingletonImplicit_ActorValue_QInstance();
@@ -211,8 +215,8 @@ extern bool Actor_IsInAir(Actor*);
 extern bool Actor_FightsInWater(Actor*);
 extern bool ActorState_DoGetMoveModeBits(void*, unsigned);
 extern void* Actor_GetActionCostActorValue(Actor*);
-extern bool BSInputEnableManager_OtherEventEnabled_u_int(void*, unsigned);
-extern bool BSInputEnableManager_UserEventEnabled_u_int(void*, unsigned);
+extern bool BSInputEnableManager_OtherEventEnabled(void*, unsigned);
+extern bool BSInputEnableManager_UserEventEnabled(void*, unsigned);
 extern BGSObjectInstanceWeap* Actor_GetCurrentWeapon(Actor*, BGSObjectInstanceWeap*, BGSEquipIndex);
 extern unsigned Actor_GetAttackState(Actor*, BGSEquipIndex);
 extern TESAmmo* Actor_GetCurrentAmmo(Actor*, BGSEquipIndex);
@@ -282,7 +286,7 @@ bool ActorStateManager::TestAction(BGSActionData& arData) {
                 bAllowed = false;
             }
         }
-        if (pactor && pactor == TESObjectREFR_pPlayerRefr && (BSTSingletonSDMBase_pinstanceS_76->isOpen || BSTSingletonSDMBase_pinstanceS_76->isOpening || BSTSingletonSDMBase_pinstanceS_76->pipboyMode) &&
+        if (pactor && pactor == TESObjectREFR_pPlayerRefr && (BSTSingletonSDMBase_pinstanceS_PipboyManager->isOpen || BSTSingletonSDMBase_pinstanceS_PipboyManager->isOpening || BSTSingletonSDMBase_pinstanceS_PipboyManager->pipboyMode) &&
             !arData.IsDefaultAction(127) && !arData.IsDefaultAction(128) && !arData.IsDefaultAction(129) && !arData.IsDefaultAction(130) &&
             !arData.IsDefaultAction(131) && !arData.IsDefaultAction(132) && !arData.IsDefaultAction(133) && !arData.IsDefaultAction(134) &&
             !arData.IsDefaultAction(135) && !arData.IsDefaultAction(136) && !arData.IsDefaultAction(137) && !arData.IsDefaultAction(138) &&
@@ -295,7 +299,7 @@ bool ActorStateManager::TestAction(BGSActionData& arData) {
         if (pactor && bAllowed) {
             if (arData.IsDefaultAction(58)) {
                 if (!(pactor->GetActorValue(Actor_GetActionCostActorValue(pactor)) > 0.0f) ||
-                    (pactor && pactor == TESObjectREFR_pPlayerRefr && (!BSInputEnableManager_OtherEventEnabled_u_int(BSTSingletonSDMBase_pinstanceS_20, 0x400) || !BSInputEnableManager_UserEventEnabled_u_int(BSTSingletonSDMBase_pinstanceS_20, 1)))) {
+                    (pactor && pactor == TESObjectREFR_pPlayerRefr && (!BSInputEnableManager_OtherEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 0x400) || !BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 1)))) {
                     arData.result = -1;
                     bAllowed = false;
                 }
@@ -449,10 +453,10 @@ extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern PlayerCharacter* pPlayer_2;
 extern TESForm* ActionSwimStop_pForm;
 extern TESForm* ActionSwimStart_pForm;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 BGSDefaultObjectManager* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance() throw();
-void IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(IAnimationGraphManagerHolder* holder, const BSFixedString& variable, int value) throw();
+void IAnimationGraphManagerHolder_SetGraphVariable_int(IAnimationGraphManagerHolder* holder, const BSFixedString& variable, int value) throw();
 bool Actor_IsOverEncumbered(PlayerCharacter* player) throw();
 void Actor_ForceUpdateCachedMovementType(PlayerCharacter* player) throw();
 
@@ -465,14 +469,14 @@ inline bool MatchesDefaultAction(TESForm* action, BGSDefaultObjectManager::Objec
 // src: Reasoned from the saved per-thread memory context.
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) : previousContext(etMemContextS_2)
+    explicit ScopedMemoryContext(uint32_t context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~ScopedMemoryContext()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
     uint32_t previousContext;
@@ -488,7 +492,7 @@ void TESActionData::ActorStateManager_SetStatesBeforeAction()
     {
         if (MatchesDefaultAction(action, BGSDefaultObjectManager::kActionIndex94))
         {
-            IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(&source->animationGraphHolder, FixedStrings_strSyncLocomotionState, 1);
+            IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncLocomotionState, 1);
             if (source == TESObjectREFR_pPlayerRefr && Actor_IsOverEncumbered(pPlayer_2))
             {
                 Actor_ForceUpdateCachedMovementType(pPlayer_2);
@@ -498,43 +502,43 @@ void TESActionData::ActorStateManager_SetStatesBeforeAction()
         {
             if (MatchesDefaultAction(action, BGSDefaultObjectManager::kActionIndex95))
             {
-                IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(&source->animationGraphHolder, FixedStrings_strSyncLocomotionState, 0);
+                IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncLocomotionState, 0);
             }
             else if (MatchesDefaultAction(action, BGSDefaultObjectManager::kActionIndex96))
             {
-                IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(&source->animationGraphHolder, FixedStrings_strSyncTurnState, 0);
+                IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncTurnState, 0);
             }
             else if (MatchesDefaultAction(action, BGSDefaultObjectManager::kActionIndex98))
             {
-                IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(&source->animationGraphHolder, FixedStrings_strSyncTurnState, 1);
+                IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncTurnState, 1);
             }
             else if (MatchesDefaultAction(action, BGSDefaultObjectManager::kActionIndex97))
             {
-                IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(&source->animationGraphHolder, FixedStrings_strSyncTurnState, 2);
+                IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncTurnState, 2);
             }
             else if (MatchesDefaultAction(action, BGSDefaultObjectManager::kActionIndex99))
             {
-                IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(&source->animationGraphHolder, FixedStrings_strSyncForwardState, 0);
+                IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncForwardState, 0);
             }
             else if (MatchesDefaultAction(action, BGSDefaultObjectManager::kActionIndex100))
             {
-                IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(&source->animationGraphHolder, FixedStrings_strSyncForwardState, 1);
+                IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncForwardState, 1);
             }
             else if (MatchesDefaultAction(action, BGSDefaultObjectManager::kActionIndex102))
             {
-                IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(&source->animationGraphHolder, FixedStrings_strSyncStrafeState, 0);
+                IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncStrafeState, 0);
             }
             else if (MatchesDefaultAction(action, BGSDefaultObjectManager::kActionIndex101))
             {
-                IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(&source->animationGraphHolder, FixedStrings_strSyncStrafeState, 1);
+                IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncStrafeState, 1);
             }
             else if (MatchesDefaultAction(action, BGSDefaultObjectManager::kActionIndex45))
             {
-                IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(&source->animationGraphHolder, FixedStrings_strSyncJumpState, 2);
+                IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncJumpState, 2);
             }
             else if (MatchesDefaultAction(action, BGSDefaultObjectManager::kActionIndex46))
             {
-                IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(&source->animationGraphHolder, FixedStrings_strSyncJumpState, 0);
+                IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncJumpState, 0);
             }
             else
             {
@@ -542,15 +546,15 @@ void TESActionData::ActorStateManager_SetStatesBeforeAction()
                 TESForm* currentAction = action;
                 if (currentAction == (specialAction && specialAction->formType == TESForm::kAction ? specialAction : nullptr))
                 {
-                    IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(&source->animationGraphHolder, FixedStrings_strSyncSwimState, 0);
+                    IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncSwimState, 0);
                 }
                 else
                 {
                     specialAction = ActionSwimStart_pForm;
                     if (currentAction == (specialAction && specialAction->formType == TESForm::kAction ? specialAction : nullptr))
                     {
-                        IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(&source->animationGraphHolder, FixedStrings_strSyncJumpState, 0);
-                        IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(&source->animationGraphHolder, FixedStrings_strSyncSwimState, 1);
+                        IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncJumpState, 0);
+                        IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncSwimState, 1);
                     }
                 }
             }
@@ -560,34 +564,34 @@ void TESActionData::ActorStateManager_SetStatesBeforeAction()
 }   // namespace ns_ActorStateManager_SetStatesBeforeAction
 
 // @f4 0x140e24b10
-namespace ns_lambda_10cda97c_operator_call {
+namespace ns_ActorStateManager_lambda_10cda97c_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_10cda97c_operator_call(Target** slot)
+int ActorStateManager_lambda_10cda97c_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_10cda97c_operator_call
+}   // namespace ns_ActorStateManager_lambda_10cda97c_operator_call
 
 // @f4 0x140e24b40
-namespace ns_lambda_376a0408_operator_call {
+namespace ns_ActorStateManager_lambda_376a0408_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_376a0408_operator_call(Target** slot)
+int ActorStateManager_lambda_376a0408_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_376a0408_operator_call
+}   // namespace ns_ActorStateManager_lambda_376a0408_operator_call
 
 // @f4 0x140e24b80
-namespace ns_lambda_90ece5ea_operator_call {
-// lambda_90ece5ea_operator_call: callback that decides whether a target's count goes over the
+namespace ns_ActorStateManager_lambda_90ece5ea_operator_call {
+// ActorStateManager_lambda_90ece5ea_operator_call: callback that decides whether a target's count goes over the
 // allowed amount (scaled by two looked-up multipliers, capped by the item's limit),
 // writes the answer to the caller's flag and returns 1 (keep going) while the flag is clear.
 
@@ -657,7 +661,7 @@ extern float real_3f800000;
 bool TESAmmo_GetReloadsWithAmmoRef(CountTarget* target);
 void* TESObjectREFR_GetInventoryItem(void* actor, CountTarget* target);
 void BGSInventoryItem_ForEachStack_lambda_81e8e7cb(void* entry, FloatSink* sink);
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(ModifierSource* source, CountTarget* target, void* extra);
+void BGSObjectInstance_ctor_TESForm(ModifierSource* source, CountTarget* target, void* extra);
 void BGSEntryPoint_HandleEntryPoint(uint32_t id, void* actor, ModifierSource* source, float* value);
 uint32_t TESObjectREFR_GetInventoryObjectCount(void* actor, CountTarget* target);
 void SendHUDMessage_OnPlayerReloaded(void* player);
@@ -667,7 +671,7 @@ inline uint16_t ItemLimit(CountArgs* args)
     return args->extra ? args->extra->limit : args->owner->limit;
 }
 
-uint32_t lambda_90ece5ea_operator_call(CountCallback* self, CountArgs* args)
+uint32_t ActorStateManager_lambda_90ece5ea_operator_call(CountCallback* self, CountArgs* args)
 {
     CountTarget* target;
     if (args->owner)
@@ -689,7 +693,7 @@ uint32_t lambda_90ece5ea_operator_call(CountCallback* self, CountArgs* args)
             BGSInventoryItem_ForEachStack_lambda_81e8e7cb(entry, &sink);
             float multiplier = real_3f800000;
             ModifierSource source;
-            BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&source, target, 0);
+            BGSObjectInstance_ctor_TESForm(&source, target, 0);
             BGSEntryPoint_HandleEntryPoint(0x7d, *self->actor, &source, &multiplier);
             uint32_t allowed = (uint32_t)(multiplier * scale * (float)target->count);
             if (args->owner)
@@ -720,10 +724,10 @@ uint32_t lambda_90ece5ea_operator_call(CountCallback* self, CountArgs* args)
         SendHUDMessage_OnPlayerReloaded(TESObjectREFR_pPlayerRefr);
     return *self->result == false;
 }
-}   // namespace ns_lambda_90ece5ea_operator_call
+}   // namespace ns_ActorStateManager_lambda_90ece5ea_operator_call
 
 // @f4 0x140e24da0
-namespace ns_lambda_81e8e7cb_operator_call {
+namespace ns_ActorStateManager_lambda_81e8e7cb_operator_call {
 // A list of extra data.  src: reasoned
 class ExtraDataList {
 public:
@@ -754,63 +758,683 @@ struct HealthMaxFunctor {
     }
 };
 
-int lambda_81e8e7cb_operator_call(HealthMaxFunctor* self, StackEntry* entry)
+int ActorStateManager_lambda_81e8e7cb_operator_call(HealthMaxFunctor* self, StackEntry* entry)
 {
     return (*self)(entry);
 }
-}   // namespace ns_lambda_81e8e7cb_operator_call
+}   // namespace ns_ActorStateManager_lambda_81e8e7cb_operator_call
 
 // @f4 0x140e24e10
-namespace ns_lambda_0021e69d_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ActorStateManager_lambda_0021e69d_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_0021e69d_operator_call(unsigned int* apValue, void** appObject)
+bool ActorStateManager_lambda_0021e69d_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_0021e69d_operator_call
+}   // namespace ns_ActorStateManager_lambda_0021e69d_operator_call
 
 // @f4 0x140e24e90
-namespace ns_lambda_1c49c661_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ActorStateManager_lambda_1c49c661_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_1c49c661_operator_call(unsigned int* apValue, void** appObject)
+bool ActorStateManager_lambda_1c49c661_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_1c49c661_operator_call
+}   // namespace ns_ActorStateManager_lambda_1c49c661_operator_call
 
 // @f4 0x140e24f10
-namespace ns_lambda_5c083000_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
-void BSResource_Streamer_RescheduleEntry_TES(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ActorStateManager_lambda_5c083000_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_5c083000_operator_call(unsigned int* apValue, void** appObject)
+bool ActorStateManager_lambda_5c083000_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES(BSTSingletonSDMBase_pinstanceS_16 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_5c083000_operator_call
+}   // namespace ns_ActorStateManager_lambda_5c083000_operator_call
 
 // @f4 0x140e24f90
-namespace ns_lambda_191be328_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ActorStateManager_lambda_191be328_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_191be328_operator_call(unsigned int* apValue, void** appObject)
+bool ActorStateManager_lambda_191be328_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_191be328_operator_call
+}   // namespace ns_ActorStateManager_lambda_191be328_operator_call
+
+// @f4 0x140e25010
+namespace ns_ActorStateManager_lambda_d7f2caee_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
+
+bool ActorStateManager_lambda_d7f2caee_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_ActorStateManager_lambda_d7f2caee_operator_call
+
+// @f4 0x140e250a0
+namespace ns_ActorStateManager_lambda_c741ead7_operator_call {
+// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
+struct Entry {
+    char pad00[0xc];
+    volatile uint32_t flags;  // 0C
+};
+
+struct EntryManager {
+    char pad000[0x100];
+    char pending[1];  // 100
+};
+
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+// Queue an entry on the manager's pending list.
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
+
+// Visitor: queue entries in state 1 or 2; always continue.
+bool ActorStateManager_lambda_c741ead7_operator_call(void* context, Entry** item)
+{
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
+    Entry* entry = *item;
+    uint32_t state = entry->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000)
+    {
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
+        entry->flags;
+    }
+    return true;
+}
+}   // namespace ns_ActorStateManager_lambda_c741ead7_operator_call
+
+// @f4 0x140e250f0
+namespace ns_ActorStateManager_lambda_c741ead7_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool ActorStateManager_lambda_c741ead7_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_ActorStateManager_lambda_c741ead7_helper_func_cdecl
+
+// @f4 0x140e25150
+namespace ns_ActorStateManager_lambda_13e161d1_operator_call {
+// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
+
+bool ActorStateManager_lambda_13e161d1_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    return true;
+}
+}   // namespace ns_ActorStateManager_lambda_13e161d1_operator_call
+
+// @f4 0x140e25170
+namespace ns_ActorStateManager_lambda_13e161d1_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
+
+bool ActorStateManager_lambda_13e161d1_helper_func_cdecl(void* apArg)
+{
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
+	return true;
+}
+}   // namespace ns_ActorStateManager_lambda_13e161d1_helper_func_cdecl
+
+// @f4 0x140e251a0
+namespace ns_ActorStateManager_lambda_1ffa3c48_operator_call {
+// The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
+
+bool ActorStateManager_lambda_1ffa3c48_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
+    return true;
+}
+}   // namespace ns_ActorStateManager_lambda_1ffa3c48_operator_call
+
+// @f4 0x140e251c0
+namespace ns_ActorStateManager_lambda_1ffa3c48_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* apManager, void* apArg);
+
+bool ActorStateManager_lambda_1ffa3c48_helper_func_cdecl(void* apArg)
+{
+	BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, apArg);
+	return true;
+}
+}   // namespace ns_ActorStateManager_lambda_1ffa3c48_helper_func_cdecl
+
+// @f4 0x140e25210
+namespace ns_ActorStateManager_lambda_824ecf8d_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool ActorStateManager_lambda_824ecf8d_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_ActorStateManager_lambda_824ecf8d_operator_call
+
+// @f4 0x140e25260
+namespace ns_ActorStateManager_lambda_824ecf8d_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool ActorStateManager_lambda_824ecf8d_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_ActorStateManager_lambda_824ecf8d_helper_func_cdecl
+
+// @f4 0x140e252e0
+namespace ns_ActorStateManager_lambda_1c552f97_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool ActorStateManager_lambda_1c552f97_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    return true;
+}
+}   // namespace ns_ActorStateManager_lambda_1c552f97_operator_call
+
+// @f4 0x140e25300
+namespace ns_ActorStateManager_lambda_1c552f97_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
+
+bool ActorStateManager_lambda_1c552f97_helper_func_cdecl(void* apArg)
+{
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
+	return true;
+}
+}   // namespace ns_ActorStateManager_lambda_1c552f97_helper_func_cdecl
+
+// @f4 0x140e25350
+namespace ns_ActorStateManager_lambda_ae3f6e45_operator_call {
+// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
+struct Form {
+    char unknown000[0x1a];
+    uint8_t formType;
+};
+
+struct Target;
+
+// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
+struct TypeMatcher {
+    const uint8_t* type;
+    Target** target;
+};
+
+void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
+
+// Passes the form to the target when it has the wanted type; always continues.
+int ActorStateManager_lambda_ae3f6e45_operator_call(TypeMatcher* matcher, Form** slot)
+{
+    if ((*slot)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    return 1;
+}
+}   // namespace ns_ActorStateManager_lambda_ae3f6e45_operator_call
+
+// @f4 0x140e25390
+namespace ns_ActorStateManager_lambda_882a4197_operator_call {
+void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
+
+int ActorStateManager_lambda_882a4197_operator_call(void* apArg1)
+{
+    apArg1 = *(void**)*(void**)(apArg1);
+    BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
+    return 1;
+}
+}   // namespace ns_ActorStateManager_lambda_882a4197_operator_call
+
+// @f4 0x140e253f0
+namespace ns_ActorStateManager_lambda_ffd01c54_operator_call {
+struct Form
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint16_t unk18;
+    uint8_t formType;
+};
+
+struct Collector
+{
+    void* unk00;
+};
+
+void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
+
+struct Functor
+{
+    const uint8_t* formType;
+    Collector** collector;
+
+    uint32_t operator()(Form** form) const
+    {
+        if ((*form)->formType == *formType)
+            BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add((*collector)->unk00, form);
+        return 1;
+    }
+};
+
+uint32_t ActorStateManager_lambda_ffd01c54_operator_call(Functor* self, Form** form)
+{
+    return (*self)(form);
+}
+}   // namespace ns_ActorStateManager_lambda_ffd01c54_operator_call
+
+// @f4 0x140e254d0
+namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_7536d0e8 {
+// BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_7536d0e8: hands each item of an array whose object has the filter's type to ActorStateManager_lambda_90ece5ea_operator_call with the filter's
+// target, stopping with that result when it is anything but 1 (continue); 1 otherwise. The array, its items and the
+// filter are private stand-ins; BSTArray's begin/end are written as the shared header's fields allow.
+
+struct TypedObject
+{
+    uint8_t unknown000[0x1a];
+    uint8_t type;
+};
+
+struct Item
+{
+    TypedObject* object;
+    uint8_t unknown008[0x20];
+};
+
+class Target;
+
+uint32_t ActorStateManager_lambda_90ece5ea_operator_call(Target* target, Item* item);
+
+struct TypeFilter
+{
+    uint32_t operator()(Item& item) const
+    {
+        return item.object->type == *type ? ActorStateManager_lambda_90ece5ea_operator_call(*target, &item) : 1;
+    }
+
+    const uint8_t* type;
+    Target** target;
+};
+
+struct ItemArray
+{
+    bool empty() const { return base.size == 0; }
+    Item* begin() { return empty() ? 0 : static_cast<Item*>(allocator.data); }
+    Item* end() { return empty() ? 0 : static_cast<Item*>(allocator.data) + base.size; }
+
+    uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_7536d0e8(TypeFilter& filter);
+
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+uint32_t ItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_7536d0e8(TypeFilter& filter)
+{
+    uint32_t result = 1;
+    for (Item& item : *this)
+    {
+        result = filter(item);
+        if (result != 1)
+            break;
+    }
+    return result;
+}
+}   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_7536d0e8
+
+// @f4 0x140e25570
+namespace ns_AIProcess_ForEachEquippedItem_lambda_febc7d42 {
+// Holds the spin lock (if any) for its scope.
+struct BSAutoLock
+{
+    explicit BSAutoLock(BSSpinLock* lock) throw() : lock(lock)
+    {
+        if (lock)
+            lock->Lock();
+    }
+    ~BSAutoLock() throw()
+    {
+        if (lock)
+            lock->Unlock();
+    }
+
+    BSSpinLock* lock;
+};
+
+struct Target
+{
+    char pad00[0x1a];
+    uint8_t type;                   // 0x1a
+};
+
+struct Entry
+{
+    Target* target;       // 0x00
+    char pad08[0x20];
+};
+
+struct EntryArray
+{
+    Entry* begin() { return size == 0 ? 0 : data; }
+    Entry* end() { return size == 0 ? 0 : data + size; }
+
+    Entry* data;          // 0x00
+    uint32_t capacity;              // 0x08
+    uint32_t pad0c;
+    uint32_t size;                  // 0x10
+};
+
+struct Visitor;
+
+int ActorStateManager_lambda_90ece5ea_operator_call(Visitor* visitor, Entry* entry) throw();
+
+struct Owner
+{
+    BSSpinLock* AIProcess_GetEquippedItemArrayLock() throw();
+    EntryArray* AIProcess_GetEquippedItemArray() throw();
+
+    int AIProcess_ForEachEquippedItem_lambda_febc7d42(uint8_t type, Visitor** visitor);
+};
+
+// Under the owner's lock, visits every entry whose target has this type until the visitor stops (result other than 1).
+int Owner::AIProcess_ForEachEquippedItem_lambda_febc7d42(uint8_t type, Visitor** visitor)
+{
+    BSAutoLock guard(AIProcess_GetEquippedItemArrayLock());
+    EntryArray* entries = AIProcess_GetEquippedItemArray();
+    if (entries)
+    {
+        int result = 1;
+        Entry* it = entries->begin();
+        Entry* last = entries->end();
+        for (; it != last; ++it)
+        {
+            result = it->target->type == type ? ActorStateManager_lambda_90ece5ea_operator_call(*visitor, it) : 1;
+            if (result != 1)
+                break;
+        }
+        return result;
+    }
+    return 1;
+}
+}   // namespace ns_AIProcess_ForEachEquippedItem_lambda_febc7d42
+
+// @f4 0x140e25660
+namespace ns_AIProcess_ForEachEquippedWeapon_lambda_90ece5ea {
+// Walks the equipped weapons of the process, calling back for the given list.
+int AIProcess_ForEachEquippedItem_lambda_febc7d42(void* process, uint8_t listId, const void** callbackSlot);
+
+// Visit the equipped weapons of one list, passing the caller's callback through.
+int AIProcess_ForEachEquippedWeapon_lambda_90ece5ea(void* process, const void* callback)
+{
+    const void* slot = callback;
+    return AIProcess_ForEachEquippedItem_lambda_febc7d42(process, 0x2b, &slot);
+}
+}   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_90ece5ea
+
+// @f4 0x140e25680
+namespace ns_BGSInventoryItem_ForEachStack_lambda_81e8e7cb {
+// The game's heap.  src: modding community (Buffout 4 PDB)
+class MemoryManager {
+public:
+    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
+    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
+    void Deallocate(void* memory, bool aligned);
+};
+
+// The MemoryManager singleton.  src: reasoned
+extern MemoryManager MemoryManager_Instance_cbuffer;
+// Its init state (2 when ready).  src: reasoned
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+inline MemoryManager& GetMemoryManager()
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    return MemoryManager_Instance_cbuffer;
+}
+
+namespace BSContainer {
+// What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
+enum ForEachResult {
+    kStop,
+    kContinue
+};
+
+// A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
+template <class T>
+struct ArrayElementDeleter {
+    ForEachResult operator()(T*& item) const
+    {
+        delete item;
+        return kContinue;
+    }
+};
+}
+
+// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
+// layout src: shared header
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    bool empty() const { return size == 0; }
+    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
+    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
+
+    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
+    template <class F>
+    BSContainer::ForEachResult ForEach(F& functor);
+};
+
+// A form.  src: RTTI
+class TESForm;
+
+// A base object that can be placed in the world.  src: RTTI
+class TESBoundObject;
+
+// The instance data of a base object (its mods).  src: RTTI
+class TBO_InstanceData;
+
+// src: RTTI
+class ExtraDataList {
+public:
+    // ExtraDataList::GetHealthPerc  // src: modding community (Buffout 4 PDB)
+    float GetHealthPerc();
+};
+
+// The state of one inventory stack.  src: modding community (Buffout 4 PDB, name)
+struct InventoryStackState {
+    // src: modding community (Buffout 4 PDB)
+    bool HaveEquivalentStackData(const InventoryStackState* other) const;
+};
+
+
+// An item in an inventory.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (16 bytes)
+struct BGSInventoryItem {
+    // One stack of the item.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
+    struct Stack : InventoryStackState {
+        uint8_t pad00[0x10];
+        Stack* nextStack;      // src: reasoned (+0x10)
+        ExtraDataList* extra;  // src: reasoned (+0x18)
+        uint32_t count;        // src: reasoned (+0x20)
+        uint16_t flags;        // src: reasoned (+0x24)
+
+        bool IsFlag20() const { return (flags & 0x20) != 0; }
+    };
+
+    // BGSInventoryItem::ForEachStack<_lambda_81e8e7cbea1be36707c52aa4d7e3cc8a_>  // src: modding community (Buffout 4 PDB)
+    template <class F>
+    BSContainer::ForEachResult BGSInventoryItem_ForEachStack_lambda_81e8e7cb(F& functor);
+
+    TESBoundObject* object;
+    Stack* stacks;
+};
+
+// _lambda_81e8e7cbea1be36707c52aa4d7e3cc8a_: finds the highest health of the stacks (its type has no name in C++).
+struct BestHealth81e8e7cb {
+    BSContainer::ForEachResult operator()(BGSInventoryItem::Stack& stack)
+    {
+        float health = stack.extra->GetHealthPerc();
+        if (!(health >= 0.0f)) {
+            health = 1.0f;
+        }
+        best = health > best ? health : best;
+        return BSContainer::kContinue;
+    }
+
+    float& best;
+};
+
+// Calls the lambda on each stack until it says to stop.
+template <>
+BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_81e8e7cb<BestHealth81e8e7cb>(BestHealth81e8e7cb& functor)
+{
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    Stack* stack = stacks;
+    while (result == BSContainer::kContinue && stack) {
+        result = functor(*stack);
+        stack = stack->nextStack;
+    }
+    return result;
+}
+}   // namespace ns_BGSInventoryItem_ForEachStack_lambda_81e8e7cb
+
+// @f4 0x140e256f0
+namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Add {
+template <uint32_t N>
+class BSTSmallArrayHeapAllocator {
+public:
+    __forceinline void* GetData() { return (capacityAndFlags & 0x80000000) ? static_cast<void*>(local) : heap; }
+    __forceinline uint32_t GetCapacity() const { return capacityAndFlags & 0x7fffffff; }
+
+    uint32_t capacityAndFlags;
+    uint32_t unk04;
+    union {
+        void* heap;
+        uint8_t local[N];
+    };
+};
+
+inline void* operator new(size_t, void* where) { return where; }
+
+struct HandlePair {
+    uint64_t first;
+    uint64_t second;
+};
+
+struct HandlePairList {
+    uint32_t BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Add(const HandlePair* pair);
+
+    BSTSmallArrayHeapAllocator<16> allocator;
+    BSTArrayBase base;
+};
+
+// Appends a copy of pair; returns its index.
+uint32_t HandlePairList::BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Add(const HandlePair* pair) {
+    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16> > functor(&allocator);
+    uint32_t index = base.AddUninitialized(functor, allocator.GetCapacity(), sizeof(HandlePair));
+    if (index != 0xffffffff) {
+        new (&static_cast<HandlePair*>(allocator.GetData())[index]) HandlePair(*pair);
+    }
+    return index;
+}
+}   // namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Add
+
+// @f4 0x140e25770
+namespace ns_BSTArray_AddUninitialized_IDLE_REPLAY_DELAY {
+// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
+// src: RTTI (class key and template argument); layout: modding community
+template <uint32_t N>
+class BSTSmallArrayHeapAllocator {
+public:
+    uint32_t capacity;
+    uint32_t unknown004;
+    char storage[N];
+};
+
+// src: modding community (BSTSmallArray layout)
+class Array : public BSTSmallArrayHeapAllocator<0x10>, public BSTArrayBase {
+public:
+    uint32_t BSTArray_AddUninitialized_IDLE_REPLAY_DELAY();
+};
+
+// Makes room for one more item; returns its index.
+uint32_t Array::BSTArray_AddUninitialized_IDLE_REPLAY_DELAY()
+{
+    uint32_t oldCapacity = capacity & 0x7fffffff;
+    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x10> > functor(this);
+    return AddUninitialized(functor, oldCapacity, 16);
+}
+}   // namespace ns_BSTArray_AddUninitialized_IDLE_REPLAY_DELAY
 
 // @f4 0x142aa7900
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorStateManager {
@@ -860,76 +1484,76 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ActorStateManager
 
 // @f4 0x142aa7990
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorStateManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorStateManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorStateManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorStateManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorStateManager
 
 // @f4 0x142aa79a0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorStateManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorStateManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorStateManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorStateManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorStateManager
 
 // @f4 0x142aa79b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_ActorStateManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_ActorStateManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_ActorStateManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_ActorStateManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_ActorStateManager
 
 // @f4 0x142aa79c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorStateManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorStateManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorStateManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorStateManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorStateManager
 
 // @f4 0x142aa79d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_5 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_5();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ActorStateManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ActorStateManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ActorStateManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ActorStateManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ActorStateManager
 
 // @f4 0x142aa79e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_6 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_6();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ActorStateManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ActorStateManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_6()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ActorStateManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_6);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ActorStateManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ActorStateManager
 
 // @f4 0x142aa79f0
 namespace ns_init_DEG_15_ActorStateManager {
@@ -957,11 +1581,11 @@ void init_DEG_1_ActorStateManager()
 // @f4 0x142aa7a30
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorStateManager {
 extern unsigned char EmptyIdentifierSC_ActorStateManager[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_ActorStateManager()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_ActorStateManager, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ActorStateManager, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorStateManager
 
@@ -1025,7 +1649,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_ActorStateManager()
 namespace ns_init_fsAttackRelease {
 class BSFixedString;
 
-extern BSFixedString fsAttackRelease_ActorStateManager;
+extern BSFixedString fsAttackRelease;
 extern BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
 extern int atexit_atonexit(void (*callback)());
 extern void atexit_fsAttackRelease();
@@ -1033,7 +1657,7 @@ extern void atexit_fsAttackRelease();
 // src: The initializer's string literal supplies the name.
 void InitializeAttackReleaseFixedString()
 {
-    BSFixedString_ctor_char(&fsAttackRelease_ActorStateManager, "attackRelease");
+    BSFixedString_ctor_char(&fsAttackRelease, "attackRelease");
     atexit_atonexit(atexit_fsAttackRelease);
 }
 }   // namespace ns_init_fsAttackRelease
@@ -1076,7 +1700,7 @@ void InitializeAttackStartAutoOverFixedString()
 namespace ns_init_fsBowAttackStart {
 class BSFixedString;
 
-extern BSFixedString fsBowAttackStart_ActorStateManager;
+extern BSFixedString fsBowAttackStart;
 extern BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
 extern int atexit_atonexit(void (*callback)());
 extern void atexit_fsBowAttackStart();
@@ -1084,7 +1708,7 @@ extern void atexit_fsBowAttackStart();
 // src: The initializer's string literal supplies the name.
 void InitializeBowAttackStartFixedString()
 {
-    BSFixedString_ctor_char(&fsBowAttackStart_ActorStateManager, "bowAttackStart");
+    BSFixedString_ctor_char(&fsBowAttackStart, "bowAttackStart");
     atexit_atonexit(atexit_fsBowAttackStart);
 }
 }   // namespace ns_init_fsBowAttackStart
@@ -1110,7 +1734,7 @@ void InitializeReloadStartFixedString()
 namespace ns_init_fsblockStart {
 class BSFixedString;
 
-extern BSFixedString fsblockStart_ActorStateManager;
+extern BSFixedString fsblockStart;
 extern BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
 extern int atexit_atonexit(void (*callback)());
 extern void atexit_fsblockStart();
@@ -1118,7 +1742,7 @@ extern void atexit_fsblockStart();
 // src: The initializer's string literal supplies the name.
 void InitializeBlockStartFixedString()
 {
-    BSFixedString_ctor_char(&fsblockStart_ActorStateManager, "blockStart");
+    BSFixedString_ctor_char(&fsblockStart, "blockStart");
     atexit_atonexit(atexit_fsblockStart);
 }
 }   // namespace ns_init_fsblockStart
@@ -1127,7 +1751,7 @@ void InitializeBlockStartFixedString()
 namespace ns_init_fsblockStop {
 class BSFixedString;
 
-extern BSFixedString fsblockStop_ActorStateManager;
+extern BSFixedString fsblockStop;
 extern BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
 extern int atexit_atonexit(void (*callback)());
 extern void atexit_fsblockStop();
@@ -1135,7 +1759,7 @@ extern void atexit_fsblockStop();
 // src: The initializer's string literal supplies the name.
 void InitializeBlockStopFixedString()
 {
-    BSFixedString_ctor_char(&fsblockStop_ActorStateManager, "blockStop");
+    BSFixedString_ctor_char(&fsblockStop, "blockStop");
     atexit_atonexit(atexit_fsblockStop);
 }
 }   // namespace ns_init_fsblockStop
@@ -1144,7 +1768,7 @@ void InitializeBlockStopFixedString()
 namespace ns_init_fspa_KillingBlow {
 class BSFixedString;
 
-extern BSFixedString fspa_KillingBlow_ActorStateManager;
+extern BSFixedString fspa_KillingBlow;
 extern BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
 extern int atexit_atonexit(void (*callback)());
 extern void atexit_fspa_KillingBlow();
@@ -1152,7 +1776,7 @@ extern void atexit_fspa_KillingBlow();
 // src: The initializer's string literal supplies the name.
 void InitializePaKillingBlowFixedString()
 {
-    BSFixedString_ctor_char(&fspa_KillingBlow_ActorStateManager, "pa_KillingBlow");
+    BSFixedString_ctor_char(&fspa_KillingBlow, "pa_KillingBlow");
     atexit_atonexit(atexit_fspa_KillingBlow);
 }
 }   // namespace ns_init_fspa_KillingBlow
@@ -1234,67 +1858,67 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorStateManager
 
 // @f4 0x142bdf2c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorStateManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorStateManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorStateManager
 
 // @f4 0x142bdf2d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorStateManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorStateManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorStateManager
 
 // @f4 0x142bdf2e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_ActorStateManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_ActorStateManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_ActorStateManager
 
 // @f4 0x142bdf2f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorStateManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorStateManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorStateManager
 
 // @f4 0x142bdf300
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ActorStateManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ActorStateManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ActorStateManager
 
 // @f4 0x142bdf310
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ActorStateManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ActorStateManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorStateManager_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ActorStateManager
 
 // @f4 0x142bdf320
 namespace ns_atexit_fsAttackRelease {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char fsAttackRelease_ActorStateManager;
+extern char fsAttackRelease;
 void BSFixedString_dtor(void *object);
 
-void atexit_fsAttackRelease() { BSFixedString_dtor(&fsAttackRelease_ActorStateManager); }
+void atexit_fsAttackRelease() { BSFixedString_dtor(&fsAttackRelease); }
 }   // namespace ns_atexit_fsAttackRelease
 
 // @f4 0x142bdf330
@@ -1321,10 +1945,10 @@ void atexit_fsAttackStartAutoOver() { BSFixedString_dtor(&fsAttackStartAutoOver)
 namespace ns_atexit_fsBowAttackStart {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char fsBowAttackStart_ActorStateManager;
+extern char fsBowAttackStart;
 void BSFixedString_dtor(void *object);
 
-void atexit_fsBowAttackStart() { BSFixedString_dtor(&fsBowAttackStart_ActorStateManager); }
+void atexit_fsBowAttackStart() { BSFixedString_dtor(&fsBowAttackStart); }
 }   // namespace ns_atexit_fsBowAttackStart
 
 // @f4 0x142bdf360
@@ -1341,28 +1965,28 @@ void atexit_fsReloadStart() { BSFixedString_dtor(&fsReloadStart); }
 namespace ns_atexit_fsblockStart {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char fsblockStart_ActorStateManager;
+extern char fsblockStart;
 void BSFixedString_dtor(void *object);
 
-void atexit_fsblockStart() { BSFixedString_dtor(&fsblockStart_ActorStateManager); }
+void atexit_fsblockStart() { BSFixedString_dtor(&fsblockStart); }
 }   // namespace ns_atexit_fsblockStart
 
 // @f4 0x142bdf380
 namespace ns_atexit_fsblockStop {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char fsblockStop_ActorStateManager;
+extern char fsblockStop;
 void BSFixedString_dtor(void *object);
 
-void atexit_fsblockStop() { BSFixedString_dtor(&fsblockStop_ActorStateManager); }
+void atexit_fsblockStop() { BSFixedString_dtor(&fsblockStop); }
 }   // namespace ns_atexit_fsblockStop
 
 // @f4 0x142bdf390
 namespace ns_atexit_fspa_KillingBlow {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char fspa_KillingBlow_ActorStateManager;
+extern char fspa_KillingBlow;
 void BSFixedString_dtor(void *object);
 
-void atexit_fspa_KillingBlow() { BSFixedString_dtor(&fspa_KillingBlow_ActorStateManager); }
+void atexit_fspa_KillingBlow() { BSFixedString_dtor(&fspa_KillingBlow); }
 }   // namespace ns_atexit_fspa_KillingBlow

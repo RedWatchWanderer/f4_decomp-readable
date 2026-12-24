@@ -74,7 +74,7 @@ inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
-void NiPoint3_LoadBinary_NiStream(NiPoint3* point, NiStream* stream);
+void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysGrowFadeModifier
 {
 	char pad00[0x30];
@@ -232,7 +232,7 @@ void NiPSysGrowFadeModifier_SaveBinary(const GrowFadeModifier* modifier, NiStrea
 }   // namespace ns_NiPSysGrowFadeModifier_SaveBinary
 
 // @f4 0x141c73e70
-namespace ns_NiPSysGrowFadeModifier_ctor_void {
+namespace ns_NiPSysGrowFadeModifier_ctor {
 struct Object
 {
 	void** pVtable;
@@ -246,11 +246,11 @@ struct Object
 	unsigned int u40;
 };
 extern void* NiPSysGrowFadeModifier_vftable[];
-void NiPSysModifier_ctor_void(Object* apThis);
+void NiPSysModifier_ctor(Object* apThis);
 
-Object* NiPSysGrowFadeModifier_ctor_void(Object* apThis)
+Object* NiPSysGrowFadeModifier_ctor(Object* apThis)
 {
-	NiPSysModifier_ctor_void(apThis);
+	NiPSysModifier_ctor(apThis);
 	apThis->pVtable = NiPSysGrowFadeModifier_vftable;
 	apThis->u30 = 0;
 	apThis->u34 = 0;
@@ -259,7 +259,7 @@ Object* NiPSysGrowFadeModifier_ctor_void(Object* apThis)
 	apThis->u40 = 0;
 	return apThis;
 }
-}   // namespace ns_NiPSysGrowFadeModifier_ctor_void
+}   // namespace ns_NiPSysGrowFadeModifier_ctor
 
 // @f4 0x141c73eb0
 namespace ns_CreateNS_NiPSysGrowFadeModifier_Create {

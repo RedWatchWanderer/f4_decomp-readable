@@ -1,4 +1,7 @@
 // Functions of bspathfinding/BSPathingNodeGenerator in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "NiPoint3.h"
@@ -102,129 +105,6 @@ bool WaterPathRayValidator_ValidateCastResult(const WaterPathRayValidator*)
 }
 }   // namespace ns_WaterPathRayValidator_ValidateCastResult
 
-// @f4 0x142557c50
-namespace ns_PathSmootherAddNodeForLargeZDeltaFunctor_ctor {
-// Allocator half of the object's array: the heap it draws from, then its block and capacity.
-struct ScrapAllocator
-{
-    ScrapAllocator() : heap(0), data(0), capacity(0) {}
-
-    void* heap;
-    void* data;
-    uint32_t capacity;
-};
-
-extern float fMaxDistanceFromNavmeshMultSC_uValue_str;   // scale applied to the stored rate
-
-extern const void* const BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];   // vtable of the allocator functor for this allocator type
-
-// The array's allocator functor: the functor vtable for this allocator type and the allocator it serves.
-struct ScrapFunctor
-{
-    ScrapFunctor(ScrapAllocator* allocator) : vtbl(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable), allocator(allocator) {}
-
-    const void* const* vtbl;
-    ScrapAllocator* allocator;
-};
-
-void BSTArrayBase_ctor(BSTArrayBase* array);
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* array, ScrapFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// An array of 0x28-byte entries reserved for 0x20 of them, followed by the construction arguments.
-struct Object
-{
-    Object(void* owner, void* first, void* second, void* third, float value, float rate, uint8_t flag);
-
-    ScrapAllocator allocator;   // +0x00
-    BSTArrayBase array;                  // +0x18
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    float unk38;
-    uint8_t unk3c;
-    float unk40;
-    void* unk48;
-};
-
-// src: reasoned name unknown; kept as the placeholder.
-// Builds the array, reserves room for 0x20 entries, then stores the arguments (the rate scaled by a constant).
-Object::Object(void* owner, void* first, void* second, void* third, float value, float rate, uint8_t flag)
-{
-    BSTArrayBase_ctor(&array);
-    ScrapFunctor functor(&allocator);
-    BSTArrayBase_InitialReserve(&array, functor, 0x20, 0x28);
-    unk20 = first;
-    unk28 = second;
-    unk30 = third;
-    unk38 = value;
-    unk3c = flag;
-    unk40 = fMaxDistanceFromNavmeshMultSC_uValue_str * rate;
-    unk48 = owner;
-}
-}   // namespace ns_PathSmootherAddNodeForLargeZDeltaFunctor_ctor
-
-// @f4 0x142557d20
-namespace ns_PathSmootherAddNodeForLargeZDeltaFunctor_operator_call {
-struct Position
-{
-    float x, y, z;
-};
-
-struct Element
-{
-    Element(void* t, uint16_t i, uint32_t c, float x, float y, float z) : target(t), id(i), count(c) { pos.x = x; pos.y = y; pos.z = z; }
-    Element(const Element& o)
-        : target(o.target), id(o.id), count(o.count)
-    {
-        pos.x = o.pos.x;
-        pos.y = o.pos.y;
-        pos.z = o.pos.z;
-    }
-
-    void* target;               // 0x00
-    uint16_t id;                // 0x08
-    uint16_t pad0a;
-    uint32_t pad0c;
-    uint32_t count;             // 0x10
-    uint32_t pad14;
-    Position pos;     // 0x18
-};
-
-typedef Element Request;
-
-// The scrap-heap array allocator (src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@).
-class BSScrapArrayAllocator
-{
-public:
-    void* heap;                 // 0x00
-    Element* data;    // 0x08
-    uint32_t capacity;          // 0x10
-};
-
-class ScrapArray : public BSScrapArrayAllocator
-{
-public:
-    BSTArrayBase base;          // 0x18
-
-    bool PathSmootherAddNodeForLargeZDeltaFunctor_operator_call(const Request* request);
-};
-
-void BSNavmesh_ComputeTriangleZForLocation(void* target, uint16_t id, const Position* pos, float* z);
-
-bool ScrapArray::PathSmootherAddNodeForLargeZDeltaFunctor_operator_call(const Request* request)
-{
-    const Position* pp = &request->pos;
-    Element element(request->target, request->id, request->count, pp->x, pp->y, pp->z);
-    BSNavmesh_ComputeTriangleZForLocation(element.target, element.id, pp, &element.pos.z);
-    uint32_t cap = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t index = base.AddUninitialized(functor, cap, sizeof(Element));
-    if (index != 0xffffffff)
-        new (data + index) Element(element);
-    return true;
-}
-}   // namespace ns_PathSmootherAddNodeForLargeZDeltaFunctor_operator_call
-
 // @f4 0x142557e00
 namespace ns_PathSmootherAddNodeForLargeZDeltaFunctor_GenerateLocationsAndTangents {
 class ScrapHeap;
@@ -247,8 +127,8 @@ typedef BSScrapArray<BSPathingNode> PathNodes;
 
 // Both callees append nodes with scaled tangents. Only the first also
 // consults the heights of the triangles between the endpoints.
-extern "C" bool GenerateFloatingLocationsAndTangents_BSPathingNodeGenerator(const EdgeLocations&, PathNodes&, const NiPoint3&, float, float);
-extern "C" bool GenerateLocationsAndTangents_BSPathingNodeGenerator(const EdgeLocations&, PathNodes&, const NiPoint3&, float, float);
+extern "C" bool GenerateFloatingLocationsAndTangents(const EdgeLocations&, PathNodes&, const NiPoint3&, float, float);
+extern "C" bool GenerateLocationsAndTangents_BSScrapArray_BSFastNavmeshEdgeLocation(const EdgeLocations&, PathNodes&, const NiPoint3&, float, float);
 
 class PathSmootherAddNodeForLargeZDeltaFunctor {
 public:
@@ -272,95 +152,13 @@ bool PathSmootherAddNodeForLargeZDeltaFunctor::GenerateLocationsAndTangents()
         locations.Insert(0, start);
         locations.Add(end);
         if (checkTriangleHeights)
-            generated = GenerateFloatingLocationsAndTangents_BSPathingNodeGenerator(locations, nodes, tangent, maxDeviation, tangentScale);
+            generated = GenerateFloatingLocationsAndTangents(locations, nodes, tangent, maxDeviation, tangentScale);
         else
-            generated = GenerateLocationsAndTangents_BSPathingNodeGenerator(locations, nodes, tangent, maxDeviation, tangentScale);
+            generated = GenerateLocationsAndTangents_BSScrapArray_BSFastNavmeshEdgeLocation(locations, nodes, tangent, maxDeviation, tangentScale);
     }
     return generated;
 }
 }   // namespace ns_PathSmootherAddNodeForLargeZDeltaFunctor_GenerateLocationsAndTangents
-
-// @f4 0x142557e70
-namespace ns_PathSmootherAddNodeForWaterPath_ctor {
-// The scrap-heap array allocator (src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@).
-class BSScrapArrayAllocator
-{
-public:
-    BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}
-
-    void* heap;                 // 0x00
-    void* data;                 // 0x08
-    uint32_t capacity;          // 0x10
-};
-
-// Stand-in for the array base; its default constructor is BSTArrayBase_ctor.
-class ArrayBase_BSTArrayBase_ctor
-{
-public:
-    ArrayBase_BSTArrayBase_ctor();
-
-    uint32_t size;
-};
-
-bool BSTArrayBase_InitialReserve(ArrayBase_BSTArrayBase_ctor* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-template <class T>
-class BSScrapArray : public BSScrapArrayAllocator
-{
-public:
-    explicit BSScrapArray(uint32_t aiInitialReserve)
-    {
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-        BSTArrayBase_InitialReserve(&base, functor, aiInitialReserve, sizeof(T));
-    }
-
-    ArrayBase_BSTArrayBase_ctor base;   // 0x18
-};
-
-class BSPathingNode
-{
-public:
-    char data[0x28];
-};
-
-struct BSFastNavmeshEdgeLocation
-{
-    uint64_t handle[3];
-    NiPoint3 Location;      // 0x18
-};
-
-extern const float fMaxDistanceFromNavmeshMultSC_uValue_str;
-
-class PathSmootherAddNodeForWaterPath
-{
-public:
-    PathSmootherAddNodeForWaterPath(const NiPoint3& arPointOnPlane, const NiPoint3& arPlaneNormal, BSScrapArray<BSPathingNode>& arOutNodes, const BSFastNavmeshEdgeLocation& arStart, const BSFastNavmeshEdgeLocation& arEnd, const NiPoint3& arUnitDelta, float afActorRadius, float afActorHeight);
-
-    BSScrapArray<BSFastNavmeshEdgeLocation> Intersections;  // 0x00
-    const BSFastNavmeshEdgeLocation& rStart;                // 0x20
-    const BSFastNavmeshEdgeLocation& rEnd;                  // 0x28
-    const NiPoint3& rUnitDelta;                             // 0x30
-    float fActorRadius;                                     // 0x38
-    float fMaxDistanceFromNavmesh;                          // 0x3c
-    const NiPoint3& rPointOnPlane;                          // 0x40
-    const NiPoint3& rPlaneNormal;                           // 0x48
-    BSScrapArray<BSPathingNode>& rOutNodes;                 // 0x50
-};
-
-// src: PC_PDB_2019 0x142557e70
-PathSmootherAddNodeForWaterPath::PathSmootherAddNodeForWaterPath(const NiPoint3& arPointOnPlane, const NiPoint3& arPlaneNormal, BSScrapArray<BSPathingNode>& arOutNodes, const BSFastNavmeshEdgeLocation& arStart, const BSFastNavmeshEdgeLocation& arEnd, const NiPoint3& arUnitDelta, float afActorRadius, float afActorHeight)
-    : Intersections(32)
-    , rStart(arStart)
-    , rEnd(arEnd)
-    , rUnitDelta(arUnitDelta)
-    , fActorRadius(afActorRadius)
-    , fMaxDistanceFromNavmesh(fMaxDistanceFromNavmeshMultSC_uValue_str * afActorHeight)
-    , rPointOnPlane(arPointOnPlane)
-    , rPlaneNormal(arPlaneNormal)
-    , rOutNodes(arOutNodes)
-{
-}
-}   // namespace ns_PathSmootherAddNodeForWaterPath_ctor
 
 // @f4 0x142558010
 namespace ns_PathSmootherAddNodeForWaterPath_GenerateLocationsAndTangents {
@@ -389,7 +187,7 @@ struct PathSmootherAddNodeForWaterPath {
 
 bool BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Insert(void* array, unsigned int index, const BSFastNavmeshEdgeLocation& element);
 unsigned int BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add(void* array, const BSFastNavmeshEdgeLocation& element);
-bool GenerateLocationsAndTangents_BSPathingNodeGenerator(PathSmootherAddNodeForWaterPath* owner, void* outNodes, const NiPoint3* unitDelta, float maxDist, float actorRadius);
+bool GenerateLocationsAndTangents_BSScrapArray_BSFastNavmeshEdgeLocation(PathSmootherAddNodeForWaterPath* owner, void* outNodes, const NiPoint3* unitDelta, float maxDist, float actorRadius);
 
 // src: PC_PDB_2019 0x142558010
 bool PathSmootherAddNodeForWaterPath::GenerateLocationsAndTangents()
@@ -398,7 +196,7 @@ bool PathSmootherAddNodeForWaterPath::GenerateLocationsAndTangents()
     if (bResult) {
         BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Insert(this, 0, *rStart);
         BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add(this, *rEnd);
-        bResult = GenerateLocationsAndTangents_BSPathingNodeGenerator(this, rOutNodes, rUnitDelta, fMaxDistanceFromNavmesh, fActorRadius);
+        bResult = GenerateLocationsAndTangents_BSScrapArray_BSFastNavmeshEdgeLocation(this, rOutNodes, rUnitDelta, fMaxDistanceFromNavmesh, fActorRadius);
     }
     return bResult;
 }
@@ -425,7 +223,7 @@ struct PathNodeData
 
 struct PathNodeSink
 {
-    void BSTArray_Add_BSPathingNodeGenerator(PathNodeData* a_node, PathPoint* a_position);
+    void BSTArray_Add_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3(PathNodeData* a_node, PathPoint* a_position);
 };
 
 class IPathingNodeGenerator
@@ -444,7 +242,7 @@ bool IPathingNodeGenerator::AddPathingNode(void* a_unused, const PathPoint* a_po
     position.y = a_position->y;
     position.z = a_position->z;
     PathNodeData node;
-    sink->BSTArray_Add_BSPathingNodeGenerator(node.BSPathingLocation_ctor_BSFastNavmeshEdgeLocation(), &position);
+    sink->BSTArray_Add_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3(node.BSPathingLocation_ctor_BSFastNavmeshEdgeLocation(), &position);
     return true;
 }
 }   // namespace ns_IPathingNodeGenerator_AddPathingNode
@@ -536,14 +334,14 @@ struct Pack {
     Tag* tag;
 };
 
-void GenerateNodesForArc_BSPathingNodeGenerator(A* a, B* b, C* c, D* d, Extra* extra, Pack* pack);
+void GenerateNodesForArc_GroundNodeAndTangentModifyFunctor(A* a, B* b, C* c, D* d, Extra* extra, Pack* pack);
 
 // Runs the worker with the context's parts captured.
 void GroundPathPathingNodeGenerator_GenerateNodesForArc(Context* context, A* a, B* b, C* c, D* d)
 {
     Tag tag;
     Pack pack = { context->inner, &tag };
-    GenerateNodesForArc_BSPathingNodeGenerator(a, b, c, d, context->extra, &pack);
+    GenerateNodesForArc_GroundNodeAndTangentModifyFunctor(a, b, c, d, context->extra, &pack);
 }
 }   // namespace ns_GroundPathPathingNodeGenerator_GenerateNodesForArc
 
@@ -609,128 +407,9 @@ Object* WaterPathPathingNodeGenerator_ctor(Object* apThis, Arg1* apArg1, unsigne
 }
 }   // namespace ns_WaterPathPathingNodeGenerator_ctor
 
-// @f4 0x142558460
-namespace ns_WaterPathPathingNodeGenerator_AddPathingNode {
-struct BSFastNavmeshEdgeLocation;
-struct GenerateNodeForArcParameters;
-class BSNavmeshInfo;
-
-// src: PC_PDB_2019 0x142488f30
-class BSPathingLocation {
-public:
-    explicit BSPathingLocation(const BSFastNavmeshEdgeLocation& arLocation);
-    BSPathingLocation(const BSPathingLocation& location);
-    ~BSPathingLocation();
-
-private:
-    // src: reasoned from the location and navmesh queries
-    NiPoint3 position;
-    unsigned short triangleIndex;
-    unsigned short locationFlags;
-    const BSNavmeshInfo* navmeshInfo;
-    uint64_t unresolved18;
-    uint64_t unresolved20;
-    uint64_t unresolved28;
-};
-
-// src: PC_PDB_2019 0x1424cace0
-class BSPathingNode {
-public:
-    ~BSPathingNode();
-
-private:
-    // src: reasoned from the constructor arguments and element stride
-    BSPathingLocation location;
-    NiPoint3 tangent;
-    uint32_t unresolved3C;
-    uint64_t unresolved40;
-};
-
-// src: PC_PDB_2019 0x142558de0
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t index)
-    {
-        return static_cast<T*>(Allocator::QBuffer())[index];
-    }
-
-    void RemoveLast()
-    {
-        (*this)[size - 1].~T();
-        --size;
-    }
-};
-
-// src: PC_PDB_2019 0x142558de0
-// Q14: The by-value tangent uses an indirect argument with a separate copy.
-uint32_t BSTArray_Add_BSPathingNodeGenerator(BSTArray<BSPathingNode, BSScrapArrayAllocator>* nodes,
-                       BSPathingLocation location, const NiPoint3& tangent);
-
-// src: RTTI
-struct IPathingNodeGenerator {
-    virtual ~IPathingNodeGenerator();
-    virtual bool AddPathingNode(const BSFastNavmeshEdgeLocation& arLocation, const NiPoint3& arTangent) = 0;
-
-    // src: reasoned from the array used to append generated nodes
-    BSTArray<BSPathingNode, BSScrapArrayAllocator>* pNodes;
-};
-
-struct WaterPathPathingNodeGenerator : IPathingNodeGenerator {
-    bool AddPathingNode(const BSFastNavmeshEdgeLocation& arLocation, const NiPoint3& arTangent) override;
-
-    const GenerateNodeForArcParameters& rArcParameters;
-    float fActorRadius;
-    float fActorHeight;
-    NiPoint3 PlaneOrigin;
-    NiPoint3 PlaneNormal;
-};
-
-namespace {
-
-// src: PC_PDB_2019 0x14255a6a0
-struct WaterNodeAndTangentModifyFunctor {
-    WaterNodeAndTangentModifyFunctor(const NiPoint3& origin, const NiPoint3& normal)
-        : planeOrigin(origin), planeNormal(normal)
-    {
-    }
-
-    const NiPoint3& planeOrigin;
-    const NiPoint3& planeNormal;
-
-    bool operator()(BSPathingNode& node) const;
-
-    bool ModifyLast(const IPathingNodeGenerator& generator) const
-    {
-        auto& nodes = *generator.pNodes;
-        const uint32_t nodeCount = nodes.size;
-        BSPathingNode* const nodeData = static_cast<BSPathingNode*>(nodes.QBuffer());
-        return (*this)(nodeData[nodeCount - 1]);
-    }
-};
-
-}  // namespace
-
-// src: PC_PDB_2019 0x142558460
-bool WaterPathPathingNodeGenerator::AddPathingNode(const BSFastNavmeshEdgeLocation& arLocation, const NiPoint3& arTangent)
-{
-    {
-        NiPoint3 tangent = { arTangent.x, arTangent.y, arTangent.z };
-        BSTArray_Add_BSPathingNodeGenerator(pNodes, BSPathingLocation(arLocation), tangent);
-    }
-
-    // Q14: Apply the modifier to the last node after both plane references are set.
-    const bool modified = WaterNodeAndTangentModifyFunctor(PlaneOrigin, PlaneNormal).ModifyLast(*this);
-    if (!modified) {
-        pNodes->RemoveLast();
-    }
-    return modified;
-}
-}   // namespace ns_WaterPathPathingNodeGenerator_AddPathingNode
-
 // @f4 0x142558520
 namespace ns_WaterPathPathingNodeGenerator_GenerateNodesForArc {
-uint64_t GenerateNodesForArc_BSPathingNodeGenerator_2(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
+uint64_t GenerateNodesForArc_WaterNodeAndTangentModifyFunctor(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void WaterPathPathingNodeGenerator_GenerateNodesForArc(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
 {
@@ -750,7 +429,7 @@ void WaterPathPathingNodeGenerator_GenerateNodesForArc(uint64_t arg1, uint64_t a
     localState2.value1 = value3;
     localState2.value2 = reinterpret_cast<uintptr_t>(&localState1);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    GenerateNodesForArc_BSPathingNodeGenerator_2(arg2, arg3, arg4, arg5, value6, reinterpret_cast<uintptr_t>(&localState2));
+    GenerateNodesForArc_WaterNodeAndTangentModifyFunctor(arg2, arg3, arg4, arg5, value6, reinterpret_cast<uintptr_t>(&localState2));
     return;
 }
 }   // namespace ns_WaterPathPathingNodeGenerator_GenerateNodesForArc
@@ -904,9 +583,9 @@ struct Waypoints;
 extern float BSNavmeshMath_DistanceFromLine(const AlignedPoint &, const AlignedPoint &,
                            const AlignedPoint &);
 extern PathingLocation *BSPathingLocation_ctor_BSFastNavmeshEdgeLocation(PathingLocation *, const NavLocation &);
-extern void BSTArray_Add_BSPathingNodeGenerator(Waypoints *, PathingLocation *, const NiPoint3 &);
+extern void BSTArray_Add_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3(Waypoints *, PathingLocation *, const NiPoint3 &);
 
-bool GenerateLocationsAndTangents_BSPathingNodeGenerator(const PathSequence &path, Waypoints *out,
+bool GenerateLocationsAndTangents_BSScrapArray_BSFastNavmeshEdgeLocation(const PathSequence &path, Waypoints *out,
                    const NiPoint3 &direction, float tolerance, float scale) {
   bool valid = path.steps.size > 2;
   if (valid) {
@@ -921,7 +600,7 @@ bool GenerateLocationsAndTangents_BSPathingNodeGenerator(const PathSequence &pat
       if (split) {
         PathingLocation location;
         NiPoint3 offset = direction * scale;
-        BSTArray_Add_BSPathingNodeGenerator(out, BSPathingLocation_ctor_BSFastNavmeshEdgeLocation(&location, path.steps[end - 1]),
+        BSTArray_Add_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3(out, BSPathingLocation_ctor_BSFastNavmeshEdgeLocation(&location, path.steps[end - 1]),
                       offset);
         start = end - 1;
         end = start + 2;
@@ -986,9 +665,9 @@ struct Waypoints;
 extern float BSNavmeshMath_DistanceFromLine(const AlignedPoint &, const AlignedPoint &,
                            const AlignedPoint &);
 extern PathingLocation *BSPathingLocation_ctor_BSFastNavmeshEdgeLocation(PathingLocation *, const NavLocation &);
-extern void BSTArray_Add_BSPathingNodeGenerator(Waypoints *, PathingLocation *, const NiPoint3 &);
+extern void BSTArray_Add_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3(Waypoints *, PathingLocation *, const NiPoint3 &);
 
-bool GenerateFloatingLocationsAndTangents_BSPathingNodeGenerator(const PathSequence &path, Waypoints *out,
+bool GenerateFloatingLocationsAndTangents(const PathSequence &path, Waypoints *out,
                    const NiPoint3 &direction, float tolerance, float scale) {
   bool valid = path.steps.size > 2;
   if (valid) {
@@ -1010,7 +689,7 @@ bool GenerateFloatingLocationsAndTangents_BSPathingNodeGenerator(const PathSeque
       if (split) {
         PathingLocation location;
         NiPoint3 offset = direction * scale;
-        BSTArray_Add_BSPathingNodeGenerator(out, BSPathingLocation_ctor_BSFastNavmeshEdgeLocation(&location, path.steps[end - 1]),
+        BSTArray_Add_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3(out, BSPathingLocation_ctor_BSFastNavmeshEdgeLocation(&location, path.steps[end - 1]),
                       offset);
         start = end - 1;
         end = start + 2;
@@ -1024,7 +703,7 @@ bool GenerateFloatingLocationsAndTangents_BSPathingNodeGenerator(const PathSeque
 }   // namespace ns_GenerateFloatingLocationsAndTangents
 
 // @f4 0x142558de0
-namespace ns_BSTArray_Add_BSPathingNodeGenerator {
+namespace ns_BSTArray_Add_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3 {
 struct Tag {};
 
 struct Object;
@@ -1062,11 +741,11 @@ struct StackObj30
 extern unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern "C" int BSTArrayBase_AddUninitialized(void*, void*, int, int);
-extern "C" void* BSPathingLocation_ctor_BSPathingLocation(void*, void*);
+extern "C" void* BSPathingLocation_ctor_2(void*, void*);
 extern "C" void* BSPathingLocation_dtor(void*);
 extern "C" void* BSPathingNode_ctor_BSPathingLocation_NiPoint3(void*, void*, void*);
 
-int BSTArray_Add_BSPathingNodeGenerator(Object* apArg1, void* apArg2, Object2* apArg3, Tag)
+int BSTArray_Add_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3(Object* apArg1, void* apArg2, Object2* apArg3, Tag)
 {
     StackObj30 tmp;
     unsigned char tmp2[48];
@@ -1084,7 +763,7 @@ int BSTArray_Add_BSPathingNodeGenerator(Object* apArg1, void* apArg2, Object2* a
         float value4 = apArg3->m8;
         tmp3.m4 = value3;
         tmp3.m8 = value4;
-        void* result2 = BSPathingLocation_ctor_BSPathingLocation(tmp2, apArg2);
+        void* result2 = BSPathingLocation_ctor_2(tmp2, apArg2);
         void* entry = (uint8_t*)apArg1->m8 + (uint64_t)result * 72;
         if (entry != 0)
         {
@@ -1096,10 +775,10 @@ int BSTArray_Add_BSPathingNodeGenerator(Object* apArg1, void* apArg2, Object2* a
     BSPathingLocation_dtor(apArg2);
     return result;
 }
-}   // namespace ns_BSTArray_Add_BSPathingNodeGenerator
+}   // namespace ns_BSTArray_Add_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3
 
 // @f4 0x1425598f0
-namespace ns_BSTArray_ConstructItems_u_int_u_int_BSFastNavmeshEdgeLocation {
+namespace ns_BSTArray_ConstructItems_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator {
 class NiPoint3 {
 public:
     float x, y, z;
@@ -1143,10 +822,10 @@ void BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>::ConstructItems<
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) BSFastNavmeshEdgeLocation(aP0);
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_BSFastNavmeshEdgeLocation
+}   // namespace ns_BSTArray_ConstructItems_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator
 
 // @f4 0x142559a70
-namespace ns_BSTArray_ConstructItems_BSPathingNodeGenerator {
+namespace ns_BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3 {
 struct Elem
 {
     char data[0x48];
@@ -1163,10 +842,10 @@ struct Container
     char pad[8];
     Elem* elements;   // 0x08
 
-    void BSTArray_ConstructItems_BSPathingNodeGenerator(uint32_t index, uint32_t count, Source* source, Extra* extra);
+    void BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3(uint32_t index, uint32_t count, Source* source, Extra* extra);
 };
 
-void Container::BSTArray_ConstructItems_BSPathingNodeGenerator(uint32_t index, uint32_t count, Source* source, Extra* extra)
+void Container::BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3(uint32_t index, uint32_t count, Source* source, Extra* extra)
 {
     Elem* p = &elements[index];
     if (count != 0)
@@ -1182,10 +861,10 @@ void Container::BSTArray_ConstructItems_BSPathingNodeGenerator(uint32_t index, u
     }
     BSPathingLocation_dtor(source);
 }
-}   // namespace ns_BSTArray_ConstructItems_BSPathingNodeGenerator
+}   // namespace ns_BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3
 
 // @f4 0x142559c40
-namespace ns_GenerateNodesForArc_BSPathingNodeGenerator_2 {
+namespace ns_GenerateNodesForArc_WaterNodeAndTangentModifyFunctor {
 // src: PC_PDB_2019 (layout)
 struct AngleSinCos
 {
@@ -1246,11 +925,11 @@ public:
 
 // src: PC_PDB_2019 anonymous-namespace FindArcMidPoint and IterateOverArc<NodeAndTangentFunctor<...> > (addresses only: the
 // anonymous namespace names cannot be spelled here)
-bool FindArcMidPoint_BSPathingNodeGenerator(const BSPathSmootherPOV& arPOV, const AngleSinCosArc& arArc, const BSFastNavmeshEdgeLocation& arEntryLocation, AngleSinCos& arMidPointAngle, BSFastNavmeshEdgeLocation& arMidPointLocation);
+bool FindArcMidPoint(const BSPathSmootherPOV& arPOV, const AngleSinCosArc& arArc, const BSFastNavmeshEdgeLocation& arEntryLocation, AngleSinCos& arMidPointAngle, BSFastNavmeshEdgeLocation& arMidPointLocation);
 bool IterateOverArc_NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor(NodeAndTangentFunctor& arFunctor, const BSPathSmootherPOV& arPOV, const AngleSinCosArc& arArc, const BSFastNavmeshEdgeLocation& arEntryLocation, const BSFastNavmeshEdgeLocation& arExitLocation, float afStepAngle);
 
 // src: PC_PDB_2019 0x142559c40 (anonymous-namespace GenerateNodesForArc<NodeAndTangentFunctor<WaterNodeAndTangentModifyFunctor> >)
-bool GenerateNodesForArc_BSPathingNodeGenerator_2(const AngleSinCosArc& arArc, const BSPathSmootherPOV& arPOV, const BSFastNavmeshEdgeLocation& arEntryLocation,
+bool GenerateNodesForArc_WaterNodeAndTangentModifyFunctor(const AngleSinCosArc& arArc, const BSPathSmootherPOV& arPOV, const BSFastNavmeshEdgeLocation& arEntryLocation,
                    const BSFastNavmeshEdgeLocation& arExitLocation, const GenerateNodeForArcParameters& arParameters,
                    NodeAndTangentFunctor& arNodeAndTangentFunctor)
 {
@@ -1266,13 +945,13 @@ bool GenerateNodesForArc_BSPathingNodeGenerator_2(const AngleSinCosArc& arArc, c
     {
         AngleSinCos midPointAngle;
         BSFastNavmeshEdgeLocation midPointLocation;
-        bResult = FindArcMidPoint_BSPathingNodeGenerator(arPOV, arArc, arEntryLocation, midPointAngle, midPointLocation);
+        bResult = FindArcMidPoint(arPOV, arArc, arEntryLocation, midPointAngle, midPointLocation);
         if (bResult)
             arNodeAndTangentFunctor.NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor_operator_call(midPointAngle, arArc.Dir, arPOV, midPointLocation);
     }
     return bResult;
 }
-}   // namespace ns_GenerateNodesForArc_BSPathingNodeGenerator_2
+}   // namespace ns_GenerateNodesForArc_WaterNodeAndTangentModifyFunctor
 
 // @f4 0x142559d20
 namespace ns_GenerateNodesForSegment_PathSmootherAddNodeForLargeZDeltaFunctor {
@@ -1331,14 +1010,14 @@ public:
     const NiPoint3* entryPosition;
 };
 
-bool GenerateLocationsAndTangents_BSPathingNodeGenerator(
+bool GenerateLocationsAndTangents_BSScrapArray_BSFastNavmeshEdgeLocation(
     const BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>& intersections,
     BSTArray<BSPathingNode, BSScrapArrayAllocator>& outNodes,
     const NiPoint3& unitDelta,
     float maxDistanceFromNavmesh,
     float actorRadius);
 
-bool GenerateFloatingLocationsAndTangents_BSPathingNodeGenerator(
+bool GenerateFloatingLocationsAndTangents(
     const BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>& intersections,
     BSTArray<BSPathingNode, BSScrapArrayAllocator>& outNodes,
     const NiPoint3& unitDelta,
@@ -1360,14 +1039,14 @@ bool GenerateNodesForSegment_PathSmootherAddNodeForLargeZDeltaFunctor(
         arAddNodeFunctor.Intersections.Insert(0, arAddNodeFunctor.rStart);
         arAddNodeFunctor.Intersections.Add(arAddNodeFunctor.rEnd);
         if (arAddNodeFunctor.bCanFloat) {
-            hasIntersections = GenerateFloatingLocationsAndTangents_BSPathingNodeGenerator(
+            hasIntersections = GenerateFloatingLocationsAndTangents(
                 arAddNodeFunctor.Intersections,
                 arAddNodeFunctor.rOutNodes,
                 arAddNodeFunctor.rUnitDelta,
                 arAddNodeFunctor.fMaxDistanceFromNavmesh,
                 arAddNodeFunctor.fActorRadius);
         } else {
-            hasIntersections = GenerateLocationsAndTangents_BSPathingNodeGenerator(
+            hasIntersections = GenerateLocationsAndTangents_BSScrapArray_BSFastNavmeshEdgeLocation(
                 arAddNodeFunctor.Intersections,
                 arAddNodeFunctor.rOutNodes,
                 arAddNodeFunctor.rUnitDelta,
@@ -1410,8 +1089,8 @@ struct StackObj30
     void* m8;
 };
 
-extern "C" void* GenerateLocationsAndTangents_BSPathingNodeGenerator(void*, void*, void*, float, float);
-extern "C" void* BSNavmeshRaycast_Cast_BSPathingNodeGenerator(void*, void*, void*, void*);
+extern "C" void* GenerateLocationsAndTangents_BSScrapArray_BSFastNavmeshEdgeLocation(void*, void*, void*, float, float);
+extern "C" void* BSNavmeshRaycast_Cast_PathSmootherAddNodeForWaterPath(void*, void*, void*, void*);
 extern "C" void* BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add(void*, void*);
 extern "C" void* BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Insert(void*, int, void*);
 
@@ -1422,16 +1101,250 @@ void GenerateNodesForSegment_PathSmootherAddNodeForWaterPath(void* apArg1, Objec
     __int64 tmp3;
     tmp.m0 = apArg1;
     tmp.m8 = &apArg2->m18;
-    BSNavmeshRaycast_Cast_BSPathingNodeGenerator(&tmp, &tmp3, apArg3, tmp2);
+    BSNavmeshRaycast_Cast_PathSmootherAddNodeForWaterPath(&tmp, &tmp3, apArg3, tmp2);
     bool notEmpty = apArg3->m18 != 0;
     if (notEmpty & notEmpty)
     {
         BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Insert(apArg3, 0, apArg3->m20);
         BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add(apArg3, apArg3->m28);
-        GenerateLocationsAndTangents_BSPathingNodeGenerator(apArg3, apArg3->m50, apArg3->m30, apArg3->m3c, apArg3->m38);
+        GenerateLocationsAndTangents_BSScrapArray_BSFastNavmeshEdgeLocation(apArg3, apArg3->m50, apArg3->m30, apArg3->m3c, apArg3->m38);
     }
 }
 }   // namespace ns_GenerateNodesForSegment_PathSmootherAddNodeForWaterPath
+
+// @f4 0x142559e30
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+namespace ns_IterateOverArc_NodeAndTangentFunctor_GroundNodeAndTangentModifyFunctor {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+class BSNavmesh;
+
+struct BSFastNavmeshTriHandle {
+    BSFastNavmeshTriHandle() {}
+    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& handle)
+        : pNavmesh(handle.pNavmesh), usTriangle(handle.usTriangle) {}
+    BSFastNavmeshTriHandle& operator=(const BSFastNavmeshTriHandle& handle) {
+        pNavmesh = handle.pNavmesh;
+        usTriangle = handle.usTriangle;
+        return *this;
+    }
+
+    BSNavmesh* pNavmesh;
+    uint16_t usTriangle;
+};
+
+struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
+    int iEdgeIndex;
+};
+
+struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
+    NiPoint3 Location;
+};
+
+// src: PC_PDB_2019 (AngleSinCos: fCos, fSin). The copy constructor is a user one: the kept
+// BSTArray<AngleSinCosArc>::Add<AngleSinCos,AngleSinCos,ANGLE_DIRECTION> (0x1424d16b0) takes its by-value AngleSinCos
+// arguments by address (not trivially copyable) and copies them member by member.
+struct AngleSinCos {
+    AngleSinCos() {}
+    AngleSinCos(float cos, float sin) : fCos(cos), fSin(sin) {}
+    AngleSinCos(const AngleSinCos& o) : fCos(o.fCos), fSin(o.fSin) {}
+    AngleSinCos operator+(const AngleSinCos& rhs) const {
+        return AngleSinCos(fCos * rhs.fCos - fSin * rhs.fSin, fSin * rhs.fCos + fCos * rhs.fSin);
+    }
+    AngleSinCos& operator+=(const AngleSinCos& rhs) {
+        float cos = fCos;
+        float sin = fSin;
+        fCos = cos * rhs.fCos - sin * rhs.fSin;
+        fSin = sin * rhs.fCos + cos * rhs.fSin;
+        return *this;
+    }
+
+    float fCos;
+    float fSin;
+};
+
+enum ANGLE_DIRECTION {
+    ANGLE_DIRECTION_LEFT = 0,
+    ANGLE_DIRECTION_RIGHT = 1
+};
+
+struct Sphere {
+    NiPoint3 Center;
+    float fRadius;
+};
+
+struct BSPathSmootherPOV {
+    uint32_t eType;
+    Sphere SphereData;
+};
+
+class BSNavmeshInfo;
+class BSPathingCell;
+struct BSTSmartPointerIntrusiveRefCount;
+template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+    T* pPtr;
+};
+
+template <class T, class Allocator>
+class BSTArray;
+
+class BSPathingLocation {
+public:
+    BSPathingLocation(const BSFastNavmeshEdgeLocation& arLocation);
+
+    NiPoint3 Location;
+    const BSNavmeshInfo* pNavMesh;
+    const BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator>* pNavMeshes;
+    BSTSmartPointer<BSPathingCell> spCell;
+    uint16_t usTriangle;
+    uint8_t uiFlags;
+    uint8_t uiClientData;
+};
+
+class MovementMessage;
+
+class BSPathingNode {
+public:
+    ~BSPathingNode();
+
+    BSPathingLocation Location;
+    BSTSmartPointer<MovementMessage> spAction;
+    NiPoint3 Tangent;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    template <class A, class B>
+    uint32_t Add(A a, B b);
+
+    T& back() {
+        T* entries = static_cast<T*>(this->data);
+        return entries[size - 1];
+    }
+    void pop_back() {
+        back().~T();
+        --size;
+    }
+};
+
+namespace {
+
+struct GroundNodeAndTangentModifyFunctor {
+    bool operator()(BSPathingNode&) const { return true; }
+};
+
+template <class Modify>
+struct NodeAndTangentFunctor {
+    BSTArray<BSPathingNode, BSScrapArrayAllocator>& rNodes;
+    Modify& rModify;
+
+    bool operator()(const AngleSinCos& arAngle, ANGLE_DIRECTION aeDir,
+                    const BSPathSmootherPOV& arPOV, const BSFastNavmeshEdgeLocation& arLocation) const
+    {
+        BSFastNavmeshEdgeLocation newNodeLocation(arLocation);
+        NiPoint3 tangent;
+        tangent.z = NiPoint3::ZERO.z;
+        if (aeDir == ANGLE_DIRECTION_LEFT) {
+            tangent.x = -arAngle.fSin;
+            tangent.y = arAngle.fCos;
+        } else {
+            tangent.x = arAngle.fSin;
+            tangent.y = -arAngle.fCos;
+        }
+        tangent *= arPOV.SphereData.fRadius * 3.0f;
+        rNodes.Add(BSPathingLocation(newNodeLocation), tangent);
+        bool accepted = rModify(rNodes.back());
+        if (!accepted)
+            rNodes.pop_back();
+        return accepted;
+    }
+};
+
+}
+
+// src: PC_PDB_2019 (AngleSinCosArc: Start, End, Dir); the (AngleSinCos, AngleSinCos, ANGLE_DIRECTION) constructor is the
+// one the map's BSTArray<AngleSinCosArc>::Add/ConstructItems<AngleSinCos,AngleSinCos,ANGLE_DIRECTION> use
+struct AngleSinCosArc {
+
+    AngleSinCosArc(AngleSinCos aStart, AngleSinCos aEnd, ANGLE_DIRECTION aeDir) : Start(aStart), End(aEnd), Dir(aeDir) {}
+    float GetAngleLength() const;
+
+    AngleSinCos Start;
+    AngleSinCos End;
+    ANGLE_DIRECTION Dir;
+};
+
+namespace BSPathSmootherRayCast {
+bool SimpleCheckArcAgainstNavMesh(const BSFastNavmeshEdgeLocation& arStartLocation, const Sphere& arSphere,
+                                  const AngleSinCosArc& arArc, BSFastNavmeshEdgeLocation& arEndLocation);
+}
+
+namespace {
+
+template <class Functor>
+bool IterateOverArc(Functor& arFunctor, const BSPathSmootherPOV& arPOV, const AngleSinCosArc& arArc,
+                    const BSFastNavmeshEdgeLocation& arEntryLocation,
+                    const BSFastNavmeshEdgeLocation& arExitLocation, float afStepAngle);
+
+// src: PC_PDB_2019 0x142559e30
+template <>
+bool IterateOverArc<NodeAndTangentFunctor<GroundNodeAndTangentModifyFunctor> >(
+    NodeAndTangentFunctor<GroundNodeAndTangentModifyFunctor>& arFunctor, const BSPathSmootherPOV& arPOV,
+    const AngleSinCosArc& arArc, const BSFastNavmeshEdgeLocation& arEntryLocation,
+    const BSFastNavmeshEdgeLocation& arExitLocation, float afStepAngle)
+{
+    bool bResult = true;
+    arFunctor(arArc.Start, arArc.Dir, arPOV, arEntryLocation);
+
+    float fArcLength = arArc.GetAngleLength();
+    if (fArcLength > afStepAngle) {
+        uint32_t uiSteps = (uint32_t)(fArcLength / afStepAngle);
+        float fStep;
+        if (arArc.Dir == ANGLE_DIRECTION_LEFT)
+            fStep = fArcLength / (uiSteps + 1);
+        else
+            fStep = -(fArcLength / (uiSteps + 1));
+        // Q14: the step is filled member by member and the arc start copied into a local first (the PDB lists only the
+        // stack locals); built with the (cos, sin) constructor, or with arArc.Start used directly, VS2012 defines the
+        // rotation products in another order (8 and 26 rows)
+        AngleSinCos stepAngle;
+        stepAngle.fCos = cosf(fStep);
+        stepAngle.fSin = sinf(fStep);
+
+        BSFastNavmeshEdgeLocation currentLocation(arEntryLocation);
+        AngleSinCos startAngle(arArc.Start);
+        AngleSinCosArc currentArc(startAngle, startAngle + stepAngle, arArc.Dir);
+
+        for (uint32_t i = 0; i < uiSteps && bResult; ++i) {
+            BSFastNavmeshEdgeLocation newNodeLocation;
+            bResult = BSPathSmootherRayCast::SimpleCheckArcAgainstNavMesh(currentLocation, arPOV.SphereData,
+                                                                         currentArc, newNodeLocation);
+            if (bResult) {
+                arFunctor(currentArc.End, arArc.Dir, arPOV, newNodeLocation);
+                currentArc.Start += stepAngle;
+                currentLocation = newNodeLocation;
+            }
+            currentArc.End += stepAngle;
+        }
+    }
+
+    if (bResult)
+        arFunctor(arArc.End, arArc.Dir, arPOV, arExitLocation);
+    return bResult;
+}
+
+}
+}   // namespace ns_IterateOverArc_NodeAndTangentFunctor_GroundNodeAndTangentModifyFunctor
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
 // @f4 0x14255a170
 namespace ns_IterateOverArc_NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor {
@@ -1662,169 +1575,6 @@ void AllocatorArray::PathSmootherAddNodeForWaterPath_dtor()
 }
 }   // namespace ns_PathSmootherAddNodeForWaterPath_dtor
 
-// @f4 0x14255a570
-namespace ns_NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor_operator_call {
-extern "C" const float NiPoint3_ZERO_z;
-
-struct BSFastNavmeshEdgeHandle
-{
-    const void* pNavmesh;
-    uint16_t usTriangleIndex;
-    __declspec(align(8)) uint32_t uiEdgeIndex;
-
-    BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle& arHandle)
-        : pNavmesh(arHandle.pNavmesh), usTriangleIndex(arHandle.usTriangleIndex),
-          uiEdgeIndex(arHandle.uiEdgeIndex)
-    {}
-};
-
-struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle
-{
-    NiPoint3 Location;
-
-    BSFastNavmeshEdgeLocation(const BSFastNavmeshEdgeLocation& arLocation)
-        : BSFastNavmeshEdgeHandle(arLocation)
-    {
-        Location.x = arLocation.Location.x;
-        Location.y = arLocation.Location.y;
-        Location.z = arLocation.Location.z;
-    }
-};
-
-struct BSPathSmootherPOV
-{
-    enum POV_TYPE { SpherePOV };
-
-    POV_TYPE eType;
-    struct Sphere
-    {
-        NiPoint3 Center;
-        float fRadius;
-    } SphereData;
-    BSFastNavmeshEdgeHandle EdgeHandle;
-    float fCostFactor;
-    BSPathSmootherPOV* pAvoidNode;
-};
-
-struct AngleSinCos
-{
-    float fCos;
-    float fSin;
-};
-
-enum ANGLE_DIRECTION
-{
-    COUNTERCLOCKWISE,
-    CLOCKWISE
-};
-
-class BSPathingLocation
-{
-public:
-    BSPathingLocation(const BSFastNavmeshEdgeLocation& arLocation);
-    BSPathingLocation(const BSPathingLocation& arLocation);
-
-private:
-    uint64_t storage[6];
-};
-
-class BSPathingNode
-{
-public:
-    ~BSPathingNode();
-
-private:
-    uint64_t storage[9];
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    template <class First, class Second>
-    unsigned int Add(First first, Second second);
-
-    unsigned int GetSize() const { return this->size; }
-
-    T& operator[](unsigned int index)
-    {
-        return static_cast<T*>(this->data)[index];
-    }
-
-    T& Last()
-    {
-        const unsigned int count = this->size;
-        T* pItems = static_cast<T*>(this->data);
-        return pItems[count - 1];
-    }
-
-    void RemoveLast()
-    {
-        (*this)[GetSize() - 1].~T();
-        --this->size;
-    }
-};
-
-namespace
-{
-    struct WaterNodeAndTangentModifyFunctor
-    {
-        bool operator()(BSPathingNode& arNode) const;
-    };
-
-    template <class T>
-    struct NodeAndTangentFunctor
-    {
-        bool operator()(const AngleSinCos& arAngle, ANGLE_DIRECTION aeDir,
-                        const BSPathSmootherPOV& arPOV,
-                        const BSFastNavmeshEdgeLocation& arLocation) const;
-
-        BSTArray<BSPathingNode, BSScrapArrayAllocator>* pNodes;
-        const T* pModify;
-    };
-
-    struct Tangent
-    {
-        const NiPoint3& vector;
-
-        operator NiPoint3() const
-        {
-            NiPoint3 point = { vector.x, vector.y, vector.z };
-            return point;
-        }
-    };
-
-    // src: PC_PDB_2019 0x14255a570
-    template <>
-    bool NodeAndTangentFunctor<WaterNodeAndTangentModifyFunctor>::operator()(
-        const AngleSinCos& arAngle, ANGLE_DIRECTION aeDir,
-        const BSPathSmootherPOV& arPOV, const BSFastNavmeshEdgeLocation& arLocation) const
-    {
-        BSFastNavmeshEdgeLocation newNodeLocation = arLocation;
-        NiPoint3 tangent;
-        tangent.z = NiPoint3_ZERO_z;
-        tangent.x = arAngle.fSin;
-        tangent.y = arAngle.fCos;
-        if (aeDir == COUNTERCLOCKWISE)
-            tangent.x = -tangent.x;
-        else
-            tangent.y = -tangent.y;
-
-        const float scale = arPOV.SphereData.fRadius * 3.0f;
-        tangent.x *= scale;
-        tangent.y *= scale;
-        tangent.z *= scale;
-
-        const Tangent scaled = { tangent };
-        pNodes->Add<BSPathingLocation, NiPoint3>(BSPathingLocation(newNodeLocation), scaled);
-        const bool result = (*pModify)(pNodes->Last());
-        if (!result)
-            pNodes->RemoveLast();
-        return result;
-    }
-}
-}   // namespace ns_NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor_operator_call
-
 // @f4 0x14255a7c0
 namespace ns_GroundPathPathingNodeGenerator_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
@@ -2004,50 +1754,6 @@ void* ISmoothingRayValidator::WaterPathRayValidator_scalar_deleting_dtor(unsigne
 	return this;
 }
 }   // namespace ns_WaterPathRayValidator_scalar_deleting_dtor
-
-// @f4 0x14255a9a0
-namespace ns_BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add {
-class BSNavmesh;
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* pNavMesh;
-    unsigned short usTriangle;
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& other) : pNavMesh(other.pNavMesh), usTriangle(other.usTriangle) {}
-};
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-    int iEdgeIndex;
-    BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle& other) : BSFastNavmeshTriHandle(other), iEdgeIndex(other.iEdgeIndex) {}
-};
-struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
-    NiPoint3 Location;
-    BSFastNavmeshEdgeLocation(const BSFastNavmeshEdgeLocation& other) : BSFastNavmeshEdgeHandle(other), Location(other.Location) {}
-};
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* QData() { return static_cast<T*>(this->data); }
-    unsigned int Add(const T& aValue);
-private:
-    template <class P0>
-    void ConstructItems(unsigned int uiStart, unsigned int uiCount, P0 aP0) {
-        T* pItem = QData() + uiStart;
-        for (unsigned int i = 0; i < uiCount; ++i, ++pItem) {
-            new (pItem) T(aP0);
-        }
-    }
-};
-// src: PC_PDB_2019 0x14255a9a0
-template <>
-unsigned int BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>::Add(const BSFastNavmeshEdgeLocation& aValue)
-{
-    unsigned int uiCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    unsigned int uiIndex = AddUninitialized(functor, uiCapacity, sizeof(BSFastNavmeshEdgeLocation));
-    if (uiIndex != (unsigned int)-1) {
-        ConstructItems<const BSFastNavmeshEdgeLocation&>(uiIndex, 1, aValue);
-    }
-    return uiIndex;
-}
-}   // namespace ns_BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add
 
 // @f4 0x14255aa30
 namespace ns_BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Insert {
@@ -2277,17 +1983,17 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* fSmoothingStepHeight_2;
+extern void* fSmoothingStepHeight;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "fSmoothingStepHeight:Pathfinding" (the key of the setting at fSmoothingStepHeight_2)
+// src: STRING "fSmoothingStepHeight:Pathfinding" (the key of the setting at fSmoothingStepHeight)
 void DestroyINISetting_fSmoothingStepHeight_Pathfinding()
 {
-	fSmoothingStepHeight_2 = SettingT_INISettingCollection_vftable;
+	fSmoothingStepHeight = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fSmoothingStepHeight_2));
-	Setting_dtor(&fSmoothingStepHeight_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fSmoothingStepHeight));
+	Setting_dtor(&fSmoothingStepHeight);
 }
 }   // namespace ns_atexit_fSmoothingStepHeight

@@ -6,23 +6,23 @@
 #include <cstdint>
 
 // @f4 0x140766510
-namespace ns_lambda_3763db3e_ctor_NavMeshObstacleTask {
+namespace ns_NavMeshObstacleTask_lambda_3763db3e_ctor {
 // Capture object for the obstacle-task navigation-mesh operation lambda.
 struct ObstacleTaskCapture {
     const void* sourceHandleList;  // captured handle-list pointer (pEntry)
     const void* newEntry;          // captured resource-entry pointer
 };
 
-ObstacleTaskCapture* lambda_3763db3e_ctor_NavMeshObstacleTask(ObstacleTaskCapture* self, const void* sourceHandleList, const void* newEntry)
+ObstacleTaskCapture* NavMeshObstacleTask_lambda_3763db3e_ctor(ObstacleTaskCapture* self, const void* sourceHandleList, const void* newEntry)
 {
     self->sourceHandleList = sourceHandleList;
     self->newEntry = newEntry;
     return self;
 }
-}   // namespace ns_lambda_3763db3e_ctor_NavMeshObstacleTask
+}   // namespace ns_NavMeshObstacleTask_lambda_3763db3e_ctor
 
 // @f4 0x140766530
-namespace ns_lambda_3763db3e_operator_call_NavMeshObstacleTask {
+namespace ns_NavMeshObstacleTask_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -32,10 +32,10 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_operator_call_NavMeshObstacleTask(void **item);
+    bool NavMeshObstacleTask_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::lambda_3763db3e_operator_call_NavMeshObstacleTask(void **item)
+bool HolderStub::NavMeshObstacleTask_lambda_3763db3e_operator_call(void **item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
     void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
@@ -45,7 +45,7 @@ bool HolderStub::lambda_3763db3e_operator_call_NavMeshObstacleTask(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_NavMeshObstacleTask
+}   // namespace ns_NavMeshObstacleTask_lambda_3763db3e_operator_call
 
 // @f4 0x140766570
 namespace ns_ObstacleTaskNavMeshOperation_PrintDebugText {
@@ -364,13 +364,13 @@ struct Object3
     int m0;
 };
 
-extern char string_478[];
+extern char str_Navmesh_08x[];
 
 void ObstacleTaskNavMeshOperation_PrintDebugText(void*, int, Object2*);
 
 void ObstacleTaskData_PrintDebugText(Object* apArg1, int apArg2, Object2* apText)
 {
-    apText->vf6(apArg2, 1, string_478, apArg1->m18->m0);
+    apText->vf6(apArg2, 1, str_Navmesh_08x, apArg1->m18->m0);
     unsigned int i = 0;
     if (i < apArg1->m40)
     {
@@ -384,47 +384,47 @@ void ObstacleTaskData_PrintDebugText(Object* apArg1, int apArg2, Object2* apText
 }   // namespace ns_ObstacleTaskData_PrintDebugText
 
 // @f4 0x1407672f0
-namespace ns_lambda_7acd94d2_operator_call {
+namespace ns_NavMeshObstacleTask_lambda_7acd94d2_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_7acd94d2_operator_call(uint32_t* key, uint64_t* value) {
+bool NavMeshObstacleTask_lambda_7acd94d2_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_7acd94d2_operator_call
+}   // namespace ns_NavMeshObstacleTask_lambda_7acd94d2_operator_call
 
 // @f4 0x140767370
-namespace ns_lambda_eca1eacd_operator_call {
+namespace ns_NavMeshObstacleTask_lambda_eca1eacd_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_eca1eacd_operator_call(uint32_t* key, uint64_t* value) {
+bool NavMeshObstacleTask_lambda_eca1eacd_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_eca1eacd_operator_call
+}   // namespace ns_NavMeshObstacleTask_lambda_eca1eacd_operator_call
 
 // @f4 0x140767460
-namespace ns_lambda_3e3cb610_operator_call {
+namespace ns_NavMeshObstacleTask_lambda_3e3cb610_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -432,26 +432,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_3e3cb610_operator_call(void* context, ManagedObject* const& object)
+bool NavMeshObstacleTask_lambda_3e3cb610_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_3e3cb610_operator_call
+}   // namespace ns_NavMeshObstacleTask_lambda_3e3cb610_operator_call
 
 // @f4 0x1407674b0
-namespace ns_lambda_3e3cb610_helper_func_cdecl {
+namespace ns_NavMeshObstacleTask_lambda_3e3cb610_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -459,53 +459,53 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_3e3cb610_helper_func_cdecl(ManagedObject* const& object)
+bool NavMeshObstacleTask_lambda_3e3cb610_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_3e3cb610_helper_func_cdecl
+}   // namespace ns_NavMeshObstacleTask_lambda_3e3cb610_helper_func_cdecl
 
 // @f4 0x140767530
-namespace ns_lambda_fb4f5246_operator_call {
+namespace ns_NavMeshObstacleTask_lambda_fb4f5246_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_fb4f5246_operator_call(void*, void** handle)
+bool NavMeshObstacleTask_lambda_fb4f5246_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_fb4f5246_operator_call
+}   // namespace ns_NavMeshObstacleTask_lambda_fb4f5246_operator_call
 
 // @f4 0x140767550
-namespace ns_lambda_fb4f5246_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_NavMeshObstacleTask_lambda_fb4f5246_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_fb4f5246_helper_func_cdecl(void* const& item)
+bool NavMeshObstacleTask_lambda_fb4f5246_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_fb4f5246_helper_func_cdecl
+}   // namespace ns_NavMeshObstacleTask_lambda_fb4f5246_helper_func_cdecl
 
 // @f4 0x1407675c0
-namespace ns_ArrayPartitionRecursive_NavMeshObstacleTask {
+namespace ns_ArrayPartitionRecursive_ObstacleTaskNavMeshOperation {
 class BSNavmeshObstacleData;
 class BSNavmesh;
 template<class T> class NiPointer { T* ptr; };
@@ -554,36 +554,36 @@ unsigned ArrayPartitionRecursive(BSTArray<ObstacleTaskNavMeshOperation, BSTArray
     BSTArrayInternal_SwapElements(&arArray[aiLowIndex], &arArray[last], temporary, sizeof(temporary));
     return last;
 }
-}   // namespace ns_ArrayPartitionRecursive_NavMeshObstacleTask
+}   // namespace ns_ArrayPartitionRecursive_ObstacleTaskNavMeshOperation
 
 // @f4 0x1407676b0
-namespace ns_ArrayQuickSortRecursive_NavMeshObstacleTask {
+namespace ns_ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation {
 struct SortContext;
 
 // Array sorted in place by a quicksort (BSTArray layout).
 struct SortableArray : BSTArrayHeapAllocator, BSTArrayBase
 {
-    void ArrayQuickSortRecursive_NavMeshObstacleTask(SortContext* context, uint32_t low, uint32_t high);
+    void ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation(SortContext* context, uint32_t low, uint32_t high);
 };
 
-uint32_t ArrayPartitionRecursive_NavMeshObstacleTask(SortableArray* array, SortContext* context, uint32_t low, uint32_t high);
+uint32_t ArrayPartitionRecursive_ObstacleTaskNavMeshOperation(SortableArray* array, SortContext* context, uint32_t low, uint32_t high);
 
 // Quicksorts the elements in [low, high]: partitions, then sorts each side.
-void SortableArray::ArrayQuickSortRecursive_NavMeshObstacleTask(SortContext* context, uint32_t low, uint32_t high)
+void SortableArray::ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation(SortContext* context, uint32_t low, uint32_t high)
 {
     if (low < high)
     {
-        uint32_t pivot = ArrayPartitionRecursive_NavMeshObstacleTask(this, context, low, high);
+        uint32_t pivot = ArrayPartitionRecursive_ObstacleTaskNavMeshOperation(this, context, low, high);
         if (pivot != 0)
-            ArrayQuickSortRecursive_NavMeshObstacleTask(context, low, pivot - 1);
+            ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation(context, low, pivot - 1);
         if (pivot < size - 1)
-            ArrayQuickSortRecursive_NavMeshObstacleTask(context, pivot + 1, high);
+            ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation(context, pivot + 1, high);
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_NavMeshObstacleTask
+}   // namespace ns_ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation
 
 // @f4 0x140767740
-namespace ns_QuickSort_NavMeshObstacleTask {
+namespace ns_QuickSort_ObstacleTaskNavMeshOperation {
 // Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
 struct CountedList {
     void* field_00;
@@ -591,25 +591,25 @@ struct CountedList {
     uint32_t count;
 };
 
-uint32_t ArrayPartitionRecursive_NavMeshObstacleTask(CountedList* list, void* key, uint32_t first, uint32_t last);
-void ArrayQuickSortRecursive_NavMeshObstacleTask(CountedList* list, void* key, uint32_t first, uint32_t last);
+uint32_t ArrayPartitionRecursive_ObstacleTaskNavMeshOperation(CountedList* list, void* key, uint32_t first, uint32_t last);
+void ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_NavMeshObstacleTask(CountedList* list, void* key) {
+void QuickSort_ObstacleTaskNavMeshOperation(CountedList* list, void* key) {
     uint32_t count = list->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_NavMeshObstacleTask(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_ObstacleTaskNavMeshOperation(list, key, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_NavMeshObstacleTask(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation(list, key, 0, found - 1);
             }
             if (found < list->count - 1) {
-                ArrayQuickSortRecursive_NavMeshObstacleTask(list, key, found + 1, last);
+                ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation(list, key, found + 1, last);
             }
         }
     }
 }
-}   // namespace ns_QuickSort_NavMeshObstacleTask
+}   // namespace ns_QuickSort_ObstacleTaskNavMeshOperation
 
 // @f4 0x1407677d0
 namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_ctor {
@@ -877,7 +877,7 @@ void RefPointerPair::ObstacleTaskNavMeshOperation_dtor()
 }   // namespace ns_ObstacleTaskNavMeshOperation_dtor
 
 // @f4 0x1407679d0
-namespace ns_BSTSmartPointer_operator_assign_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount {
+namespace ns_BSTSmartPointer_operator_assign_NavMeshObstacleTask {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
     virtual void DeleteThis(uint32_t flags);
@@ -888,11 +888,11 @@ struct RefCounted {
 struct SmartPointer {
     RefCounted* object;
 
-    SmartPointer* BSTSmartPointer_operator_assign_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount(const SmartPointer& other);
+    SmartPointer* BSTSmartPointer_operator_assign_NavMeshObstacleTask(const SmartPointer& other);
 };
 
 // operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount(const SmartPointer& other)
+SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_NavMeshObstacleTask(const SmartPointer& other)
 {
     RefCounted* newObject = other.object;
     RefCounted* oldObject = object;
@@ -910,7 +910,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSTSmartPointer_BSNa
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount
+}   // namespace ns_BSTSmartPointer_operator_assign_NavMeshObstacleTask
 
 // @f4 0x140767a40
 namespace ns_ObstacleTaskData_scalar_deleting_dtor {
@@ -1042,21 +1042,21 @@ uint32_t EntryArray::Add(const Entry* src)
 }   // namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_Add
 
 // @f4 0x140767bc0
-namespace ns_BSTArray_AddUninitialized_NavMeshObstacleTask {
+namespace ns_BSTArray_AddUninitialized_ObstacleTaskNavMeshOperation {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
-    uint32_t BSTArray_AddUninitialized_NavMeshObstacleTask();
+    uint32_t BSTArray_AddUninitialized_ObstacleTaskNavMeshOperation();
 };
 
 // Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized_NavMeshObstacleTask()
+uint32_t Array::BSTArray_AddUninitialized_ObstacleTaskNavMeshOperation()
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     return AddUninitialized(functor, oldCapacity, 24);
 }
-}   // namespace ns_BSTArray_AddUninitialized_NavMeshObstacleTask
+}   // namespace ns_BSTArray_AddUninitialized_ObstacleTaskNavMeshOperation
 
 // @f4 0x140767c00
 namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_Clear {
@@ -1133,7 +1133,7 @@ void BSTArray<ObstacleTaskNavMeshOperation, BSTArrayHeapAllocator>::Clear(bool a
 }   // namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140767c90
-namespace ns_BSTArray_DestructItems_NavMeshObstacleTask {
+namespace ns_BSTArray_DestructItems_ObstacleTaskNavMeshOperation {
 struct Object
 {
     virtual void unk00(int flags) = 0;
@@ -1154,7 +1154,7 @@ struct RefPairArray
     RefPairEntry* entries;
 };
 
-void BSTArray_DestructItems_NavMeshObstacleTask(RefPairArray* array, uint32_t startIndex, uint32_t count)
+void BSTArray_DestructItems_ObstacleTaskNavMeshOperation(RefPairArray* array, uint32_t startIndex, uint32_t count)
 {
     RefPairEntry* entry = &array->entries[startIndex];
     for (uint32_t i = 0; i < count; ++i)
@@ -1170,7 +1170,7 @@ void BSTArray_DestructItems_NavMeshObstacleTask(RefPairArray* array, uint32_t st
         ++entry;
     }
 }
-}   // namespace ns_BSTArray_DestructItems_NavMeshObstacleTask
+}   // namespace ns_BSTArray_DestructItems_ObstacleTaskNavMeshOperation
 
 // @f4 0x140767d10
 namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_MoveItems {
@@ -1231,7 +1231,7 @@ class BSTArray : public Allocator, public BSTArrayBase {
     void Remove(unsigned aiIndex, unsigned aiHowMany);
 };
 
-extern void BSTArray_DestructItems_NavMeshObstacleTask(void *self, unsigned int aiStartIndex, unsigned int aiCount);
+extern void BSTArray_DestructItems_ObstacleTaskNavMeshOperation(void *self, unsigned int aiStartIndex, unsigned int aiCount);
 
 template<>
 // src: PC_PDB_2019 0x140767d40
@@ -1246,7 +1246,7 @@ void BSTArray<ObstacleTaskNavMeshOperation, BSTArrayHeapAllocator>::Remove(unsig
             size = 0;
         }
     } else {
-        BSTArray_DestructItems_NavMeshObstacleTask(this, aiIndex, aiHowMany);
+        BSTArray_DestructItems_ObstacleTaskNavMeshOperation(this, aiIndex, aiHowMany);
         MoveItems(data, aiIndex, aiIndex + aiHowMany, size - aiIndex - aiHowMany, sizeof(ObstacleTaskNavMeshOperation));
         size -= aiHowMany;
     }
@@ -1317,73 +1317,73 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_N
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NavMeshObstacleTask
 
 // @f4 0x142a651e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleTask {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleTask();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleTask()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleTask);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleTask
 
 // @f4 0x142a651f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshObstacleTask {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshObstacleTask();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshObstacleTask()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshObstacleTask);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshObstacleTask
 
 // @f4 0x142a65200
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleTask {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleTask();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleTask()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleTask);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleTask
 
 // @f4 0x142a65210
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshObstacleTask {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshObstacleTask();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshObstacleTask()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshObstacleTask);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshObstacleTask
 
 // @f4 0x142a65220
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_5 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_5();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshObstacleTask {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshObstacleTask();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshObstacleTask()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshObstacleTask);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshObstacleTask
 
 // @f4 0x142a65230
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshObstacleTask {
 extern unsigned char EmptyIdentifierSC_NavMeshObstacleTask[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshObstacleTask()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_NavMeshObstacleTask, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_NavMeshObstacleTask, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshObstacleTask
 
@@ -1444,12 +1444,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -1461,46 +1461,46 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshObstacleTask
 
 // @f4 0x142bbdf10
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleTask {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleTask()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleTask
 
 // @f4 0x142bbdf20
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshObstacleTask {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshObstacleTask()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshObstacleTask
 
 // @f4 0x142bbdf30
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleTask {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleTask()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleTask
 
 // @f4 0x142bbdf40
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshObstacleTask {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshObstacleTask()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshObstacleTask
 
 // @f4 0x142bbdf50
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshObstacleTask {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshObstacleTask()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshObstacleTask

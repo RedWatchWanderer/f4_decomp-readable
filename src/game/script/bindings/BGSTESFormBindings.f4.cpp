@@ -380,7 +380,7 @@ struct CollectKeywordsFunctor
 };
 
 void BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(BGSListForm* apList, CollectKeywordsFunctor& arFunctor);
-bool GameScript_HasKeywordsImpl_BGSTESFormBindings(const TESForm& arForm, const BSTObjectArena<const BGSKeyword*, BSTObjectArenaScrapAlloc, 32>& arKeywords);
+bool GameScript_HasKeywordsImpl_TESForm(const TESForm& arForm, const BSTObjectArena<const BGSKeyword*, BSTObjectArenaScrapAlloc, 32>& arKeywords);
 
 namespace GameScript
 {
@@ -394,7 +394,7 @@ bool mem_Form_HasKeywordInFormList(BSScript::IVirtualMachine* apVM, unsigned int
         CollectKeywordsFunctor kCollector;
         kCollector.pKeywords = &keywords;
         BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(arg1, kCollector);
-        bResult = keywords.uiSize > 0 && GameScript_HasKeywordsImpl_BGSTESFormBindings(*apSelf, keywords);
+        bResult = keywords.uiSize > 0 && GameScript_HasKeywordsImpl_TESForm(*apSelf, keywords);
     }
     else
     {
@@ -406,7 +406,7 @@ bool mem_Form_HasKeywordInFormList(BSScript::IVirtualMachine* apVM, unsigned int
 }   // namespace ns_GameScript_mem_Form_HasKeywordInFormList
 
 // @f4 0x1413eec20
-namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_32_char_32_u_int_BSScript_ErrorLogger_Severity {
+namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_32_uint {
 class BSFixedString {
 public:
     const char* data;
@@ -416,7 +416,7 @@ public:
 struct MessageBase;
 void BSScript_ICachedErrorMessage_ctor(MessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(MessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* string);
+void BSFixedString_ctor(BSFixedString* string);
 
 struct MessageBase {
     void* vtable;
@@ -433,7 +433,7 @@ struct ErrorMessage : MessageBase {
     {
         vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         text = messageText;
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
     }
 };
 
@@ -505,12 +505,12 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_32_char_32_u_int_BSScript_ErrorLogger_Severity(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_32_uint(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
 }
-}   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_32_char_32_u_int_BSScript_ErrorLogger_Severity
+}   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_32_uint
 
 // @f4 0x1413eeef0
 namespace ns_BSScript_NativeFunction1_TESForm_bool_BGSKeyword_ctor {
@@ -557,12 +557,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -798,7 +798,7 @@ template NativeFunction1<TESForm, bool, BGSKeyword*>::NativeFunction1(
 // @f4 0x1413eeff0
 namespace ns_BSScript_NativeFunction1_TESForm_bool_BGSListForm_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 struct ScriptStateScope
 {
@@ -806,10 +806,10 @@ struct ScriptStateScope
 
 	ScriptStateScope()
 	{
-		m_savedState = etMemContextS_2;
-		etMemContextS_2 = 0x12;
+		m_savedState = etMemContextS;
+		etMemContextS = 0x12;
 	}
-	void Restore() { etMemContextS_2 = m_savedState; }
+	void Restore() { etMemContextS = m_savedState; }
 };
 
 // A script value type: the raw type code in the low dword of one pointer-sized word.
@@ -829,7 +829,7 @@ struct ScriptTypeInfo
 	}
 };
 
-ScriptTypeInfo BSScript_TypeInfo_ctor_BSScriptTypeInfo(void* a_objectType, bool a_isArray);
+ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
 
 // Reference-counted script object type information.
 struct ScriptObjectTypeInfo
@@ -889,7 +889,7 @@ struct ScriptNativeFunctionBase
 	bool m_isStatic;
 	void* m_docString;
 
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
+	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
 };
 
 extern const void* BSScript_NativeFunction1_TESForm_bool_BGSListForm_vftable;
@@ -902,7 +902,7 @@ static ScriptTypeInfo RawParameterType(int a_rawType, bool a_isArray)
 static ScriptTypeInfo ObjectParameterType(ScriptVirtualMachine* a_vm, unsigned int a_formType)
 {
 	ScriptObjectTypePtr objectType;
-	return a_vm->GetScriptObjectType(a_formType, objectType) ? BSScript_TypeInfo_ctor_BSScriptTypeInfo(&objectType, false) : ScriptTypeInfo(1);
+	return a_vm->GetScriptObjectType(a_formType, objectType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&objectType, false) : ScriptTypeInfo(1);
 }
 
 // A native function of one object parameter (BSScript::NativeFunction1, template arguments VTESForm@@_NPEAVBGSListForm@@);
@@ -917,7 +917,7 @@ struct ScriptNativeFunction1 : ScriptNativeFunctionBase
 
 ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESForm_bool_BGSListForm_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(a_name, a_objectName, false, 1);
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 1);
 	m_callback = a_callback;
 	m_vtable = &BSScript_NativeFunction1_TESForm_bool_BGSListForm_vftable;
 	ScriptStateScope stateScope;
@@ -929,7 +929,7 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESForm_b
 }   // namespace ns_BSScript_NativeFunction1_TESForm_bool_BGSListForm_ctor
 
 // @f4 0x1413ef600
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTESFormBindings {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESForm_int {
 // src: PC_PDB_2019 0x1413ef600
 
 class BSFixedString {
@@ -1393,10 +1393,10 @@ template bool NativeFunction0<TESForm, int>::StubHandler<int, false, NativeFunct
 
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTESFormBindings
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESForm_int
 
 // @f4 0x1413ef6c0
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTESFormBindings_2 {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESForm_0_BGSTESFormBindings {
 // src: PC_PDB_2019 0x1413ef6c0
 
 class BSFixedString {
@@ -1860,4 +1860,4 @@ template bool NativeFunction0<TESForm, unsigned int>::StubHandler<unsigned int, 
 
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTESFormBindings_2
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESForm_0_BGSTESFormBindings

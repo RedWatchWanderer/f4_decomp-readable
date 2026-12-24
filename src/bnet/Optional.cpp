@@ -1,20 +1,63 @@
 // Functions of bnet/Optional in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSTArray.h"
+#include "BSSpinLock.h"
 #include <new>
-#include <string.h>
 #include <stdint.h>
 #include <intrin.h>
+#include <windows.h>
+#include <string.h>
+#include <atomic>
 #include <vector>
-#include "BSSpinLock.h"
 #include <type_traits>
 #include <stdarg.h>
 #include <cstdarg>
 #include <memory>
 #include <stdlib.h>
-#include <atomic>
 #include <stdexcept>
 #include <utility>
-#include "BSTArray.h"
+
+// @f4 0x1425ad290
+namespace ns_bnet_Optional_bnet_ServerInfo_Protocol_1_ctor {
+struct Object;
+struct Arg1;
+
+struct Object
+{
+	unsigned int u0;
+	unsigned char u4;
+};
+
+struct Arg1
+{
+	unsigned int u0;
+};
+
+Object* bnet_Optional_bnet_ServerInfo_Protocol_1_ctor(Object* apThis, Arg1* apArg1)
+{
+	apThis->u4 = 1;
+	apThis->u0 = apArg1->u0;
+	return apThis;
+}
+}   // namespace ns_bnet_Optional_bnet_ServerInfo_Protocol_1_ctor
+
+// @f4 0x1425ad2f0
+namespace ns_bnet_Optional_bnet_ServerInfo_Protocol_1_ctor_NullOptT {
+struct Object
+{
+    Object* bnet_Optional_bnet_ServerInfo_Protocol_1_ctor_NullOptT();
+
+    uint8_t unk00[0x4];
+    uint8_t value; // 0x04
+};
+
+// Constructor: sets the field at 0x4 to 0.
+Object* Object::bnet_Optional_bnet_ServerInfo_Protocol_1_ctor_NullOptT()
+{
+    value = 0;
+    return this;
+}
+}   // namespace ns_bnet_Optional_bnet_ServerInfo_Protocol_1_ctor_NullOptT
 
 // @f4 0x1425e2970
 namespace ns_bnet_Optional_char_1_dtor {
@@ -49,6 +92,22 @@ void bnet_Optional_bnet_Platform_1_dtor(StandInStruct* obj)
     }
 }
 }   // namespace ns_bnet_Optional_bnet_Platform_1_dtor
+
+// @f4 0x1425f1fb0
+namespace ns_bnet_Optional_unsigned_long_1_dtor {
+struct StandInStruct {
+    uint8_t pad0[0x4];
+    uint8_t field4;
+};
+
+void bnet_Optional_unsigned_long_1_dtor(StandInStruct* obj)
+{
+    if (obj->field4 != 0)
+    {
+        obj->field4 = 0;
+    }
+}
+}   // namespace ns_bnet_Optional_unsigned_long_1_dtor
 
 // @f4 0x1425fee50
 namespace ns_bnet_Optional_bnet_SessionAuthType_1_dtor {
@@ -189,7 +248,7 @@ void bnet_Optional_bnet_Language_1_dtor(StandInStruct* obj)
 
 // @f4 0x14267d3a0
 namespace ns_bnet_Optional_ctor {
-void bnet_impl_detail_FixedString_Append_BSModsManager_11(void* self, const char* text);
+void bnet_impl_detail_FixedString_Append_char_128(void* self, const char* text);
 
 struct Vec {
     char* first;
@@ -213,7 +272,7 @@ struct FixedString128 {
 
     FixedString128(const char* text) : m_vec() {
         Clear();
-        bnet_impl_detail_FixedString_Append_BSModsManager_11(this, text);
+        bnet_impl_detail_FixedString_Append_char_128(this, text);
     }
 };
 
@@ -284,7 +343,7 @@ RecordState* bnet_Optional_bnet_VCCS_Currency_Info_1_ctor(RecordState* self, con
 }   // namespace ns_bnet_Optional_bnet_VCCS_Currency_Info_1_ctor
 
 // @f4 0x14268fe80
-namespace ns_bnet_Optional_bnet_VCCS_Currency_Info_1_operator_assign_bnet_Optional_bnet_VCCS_Currency_Info_1 {
+namespace ns_bnet_Optional_bnet_VCCS_Currency_Info_1_operator_assign {
 struct StringRecord {
     StringRecord(const StringRecord& other);
     uint64_t data[27];
@@ -335,7 +394,7 @@ OptionalRecord& OptionalRecord::bnet_Optional_bnet_VCCS_Currency_Info_1_operator
     this->assign(rhs);
     return *this;
 }
-}   // namespace ns_bnet_Optional_bnet_VCCS_Currency_Info_1_operator_assign_bnet_Optional_bnet_VCCS_Currency_Info_1
+}   // namespace ns_bnet_Optional_bnet_VCCS_Currency_Info_1_operator_assign
 
 // @f4 0x1426b6630
 namespace ns_bnet_Optional_unsigned_long_1_operator_assign {
@@ -374,30 +433,30 @@ void bnet_Optional_int_1_dtor(StandInStruct* obj)
 }   // namespace ns_bnet_Optional_int_1_dtor
 
 // @f4 0x1426d7aa0
-namespace ns_bnet_Optional_bnet_VCCS_Currency_Info_1_operator_assign_bnet_VCCS_Currency_Info {
+namespace ns_bnet_Optional_bnet_VCCS_Currency_Info_1_operator_assign_2 {
 // An optional StringRecord: assign over the held value, or copy-construct one in place and mark it set.
-// src: reasoned name (Optional::assign); StringRecord_142611f30's copy constructor is from the shared map.
+// src: reasoned name (Optional::assign); LocalStringRecord's copy constructor is from the shared map.
 
-struct StringRecord_142611f30 {
+struct LocalStringRecord {
     char data[0xd8];
-    StringRecord_142611f30(const StringRecord_142611f30& other);
-    ~StringRecord_142611f30();
+    LocalStringRecord(const LocalStringRecord& other);
+    ~LocalStringRecord();
 };
 
-void bnet_VCCS_Currency_Info_operator_assign(StringRecord_142611f30* self, const StringRecord_142611f30& other);
+void bnet_VCCS_Currency_Info_operator_assign(LocalStringRecord* self, const LocalStringRecord& other);
 
-inline void construct(StringRecord_142611f30* where, const StringRecord_142611f30& value)
+inline void construct(LocalStringRecord* where, const LocalStringRecord& value)
 {
-    ::new ((void*)where) StringRecord_142611f30(value);
+    ::new ((void*)where) LocalStringRecord(value);
 }
 
 struct Optional {
-    StringRecord_142611f30 value;
+    LocalStringRecord value;
     bool set;
-    Optional& assign(const StringRecord_142611f30& other);
+    Optional& assign(const LocalStringRecord& other);
 };
 
-Optional& Optional::assign(const StringRecord_142611f30& other)
+Optional& Optional::assign(const LocalStringRecord& other)
 {
     if (set) {
         bnet_VCCS_Currency_Info_operator_assign(&value, other);
@@ -407,17 +466,17 @@ Optional& Optional::assign(const StringRecord_142611f30& other)
     }
     return *this;
 }
-}   // namespace ns_bnet_Optional_bnet_VCCS_Currency_Info_1_operator_assign_bnet_VCCS_Currency_Info
+}   // namespace ns_bnet_Optional_bnet_VCCS_Currency_Info_1_operator_assign_2
 
 // @f4 0x1426e19f0
-namespace ns_bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor_bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1 {
-struct bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor_bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_Optional {
+namespace ns_bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor {
+struct bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor_Optional {
     uint32_t value;
     uint8_t hasValue;
 };
 
 // Move-constructs an optional value: copies the flag, takes the value and clears the source.
-bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor_bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_Optional* bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor_bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1(bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor_bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_Optional* self, bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor_bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_Optional* other)
+bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor_Optional* bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor(bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor_Optional* self, bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor_Optional* other)
 {
     self->hasValue = other->hasValue;
     if (other->hasValue) {
@@ -426,25 +485,25 @@ bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor_bnet_Optional_bnet_VCCS_F
     }
     return self;
 }
-}   // namespace ns_bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor_bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1
+}   // namespace ns_bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor
 
 // @f4 0x1426e1a10
-namespace ns_bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor_bnet_NullOptT {
+namespace ns_bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor_NullOptT {
 struct Object
 {
-    Object* bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor_bnet_NullOptT();
+    Object* bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor_NullOptT();
 
     uint8_t unk00[0x4];
     uint8_t value; // 0x04
 };
 
 // Constructor: sets the field at 0x4 to 0.
-Object* Object::bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor_bnet_NullOptT()
+Object* Object::bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor_NullOptT()
 {
     value = 0;
     return this;
 }
-}   // namespace ns_bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor_bnet_NullOptT
+}   // namespace ns_bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_ctor_NullOptT
 
 // @f4 0x1426e1af0
 namespace ns_bnet_Optional_bnet_VCCS_Fulfillment_DetailsType_1_dtor {

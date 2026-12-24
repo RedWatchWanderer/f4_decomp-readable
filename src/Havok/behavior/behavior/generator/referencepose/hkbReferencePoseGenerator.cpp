@@ -5,12 +5,12 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1418a5090
-namespace ns_hkbReferencePoseGenerator_ctor_void {
+namespace ns_hkbReferencePoseGenerator_ctor {
 // addr: 0x1418a5090
 // src: reasoned constructor layout for hkbReferencePoseGenerator
 
 extern void hkbNode_ctor_hkbNodeType(void* self, int type);
-extern void hkbGeneratorPartitionInfo_ctor_void(void* self);
+extern void hkbGeneratorPartitionInfo_ctor(void* self);
 
 extern const void* hkbGenerator_vftable[];
 extern const void* hkbReferencePoseGenerator_vftable[];
@@ -24,17 +24,17 @@ struct GeneratorObject {
     const void* skeleton;
 };
 
-GeneratorObject* hkbReferencePoseGenerator_ctor_void(GeneratorObject* self)
+GeneratorObject* hkbReferencePoseGenerator_ctor(GeneratorObject* self)
 {
     hkbNode_ctor_hkbNodeType(self, 7);
     self->vtable = hkbGenerator_vftable;
-    hkbGeneratorPartitionInfo_ctor_void(self->partitionInfo);
+    hkbGeneratorPartitionInfo_ctor(self->partitionInfo);
     self->syncInfo = 0;
     self->vtable = hkbReferencePoseGenerator_vftable;
     self->skeleton = 0;
     return self;
 }
-}   // namespace ns_hkbReferencePoseGenerator_ctor_void
+}   // namespace ns_hkbReferencePoseGenerator_ctor
 
 // @f4 0x1418a50e0
 namespace ns_hkbReferencePoseGenerator_ctor_hkaSkeleton {
@@ -53,14 +53,14 @@ struct Object
 
 extern unsigned char hkbGenerator_vftable[];
 extern unsigned char hkbReferencePoseGenerator_vftable[];
-void hkbGeneratorPartitionInfo_ctor_void(void*);
+void hkbGeneratorPartitionInfo_ctor(void*);
 void hkbNode_ctor_hkbNodeType(void*, int);
 
 void* hkbReferencePoseGenerator_ctor_hkaSkeleton(Object* apArg1, void* apArg2)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 7);
     apArg1->m0 = hkbGenerator_vftable;
-    hkbGeneratorPartitionInfo_ctor_void(&apArg1->m50);
+    hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
     apArg1->m0 = hkbReferencePoseGenerator_vftable;
     apArg1->m88 = apArg2;
     apArg1->m78 = 0;
@@ -69,7 +69,7 @@ void* hkbReferencePoseGenerator_ctor_hkaSkeleton(Object* apArg1, void* apArg2)
 }   // namespace ns_hkbReferencePoseGenerator_ctor_hkaSkeleton
 
 // @f4 0x1418a5140
-namespace ns_hkbReferencePoseGenerator_ctor_hkbReferencePoseGenerator {
+namespace ns_hkbReferencePoseGenerator_ctor_2 {
 struct Object;
 struct Object2;
 
@@ -92,27 +92,27 @@ struct Object2
 
 extern unsigned char hkbGenerator_vftable[];
 extern unsigned char hkbReferencePoseGenerator_vftable[];
-void hkbGeneratorPartitionInfo_ctor_void(void*);
-void hkbNode_ctor_hkbNode(void*, void*);
+void hkbGeneratorPartitionInfo_ctor(void*);
+void hkbNode_ctor(void*, void*);
 
-void* hkbReferencePoseGenerator_ctor_hkbReferencePoseGenerator(Object* apArg1, Object2* apArg2)
+void* hkbReferencePoseGenerator_ctor_2(Object* apArg1, Object2* apArg2)
 {
-    hkbNode_ctor_hkbNode(apArg1, apArg2);
+    hkbNode_ctor(apArg1, apArg2);
     apArg1->m0 = hkbGenerator_vftable;
-    hkbGeneratorPartitionInfo_ctor_void(&apArg1->m50);
+    hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
     apArg1->m0 = hkbReferencePoseGenerator_vftable;
     apArg1->m78 = 0;
     apArg1->m88 = apArg2->m88;
     return apArg1;
 }
-}   // namespace ns_hkbReferencePoseGenerator_ctor_hkbReferencePoseGenerator
+}   // namespace ns_hkbReferencePoseGenerator_ctor_2
 
 // @f4 0x1418a51a0
 namespace ns_hkbReferencePoseGenerator_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbReferencePoseGenerator_ctor_hkbReferencePoseGenerator(uint64_t, uint64_t);
+extern void hkbReferencePoseGenerator_ctor_2(uint64_t, uint64_t);
 
 void hkbReferencePoseGenerator_cloneNode(uint64_t argument1)
 {
@@ -123,7 +123,7 @@ void hkbReferencePoseGenerator_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbReferencePoseGenerator_ctor_hkbReferencePoseGenerator((uint64_t)(value1), (uint64_t)(argument1));
+  hkbReferencePoseGenerator_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
   return;
 }
 }   // namespace ns_hkbReferencePoseGenerator_cloneNode

@@ -22,13 +22,13 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long auiMilliseco
 
 int BSsprintf(char* apBuffer, size_t auiBufferSize, const char* apFormat, ...);
 
-extern const char string_3258[];
-extern const char string_3259[54];
-extern const char string_3260[52];
-extern const char string_3261[];
-extern const char string_3262[];
+extern const char str_VM_Save_file_version_number_is_too_new_E[];
+extern const char str_Failed_to_load_string_table_for_internal[54];
+extern const char str_Failed_to_load_type_table_for_internal_V[52];
+extern const char str_VM_tried_to_load_save_that_was_made_whil[];
+extern const char str_VM_tried_to_load_save_flagged_as_invalid[];
 
-int BSTBTreePolicy_IterateNode_BSScriptInternalVirtualMachine(const void* apNode, void* apFunctor);
+int BSTBTreePolicy_IterateNode_lambda_51394d9e(const void* apNode, void* apFunctor);
 
 template<class T> __forceinline void SwapVal(T& a, T& b) { T t = a; a = b; b = t; }
 class BSStorage
@@ -272,7 +272,7 @@ public:
             const Entry* pEntry = pNode->aEntries;
             Node* const* pChild = pNode->aChildren;
             do {
-                if (*pChild && BSTBTreePolicy_IterateNode_BSScriptInternalVirtualMachine(*pChild, &kShim) != 1) {
+                if (*pChild && BSTBTreePolicy_IterateNode_lambda_51394d9e(*pChild, &kShim) != 1) {
                     return;
                 }
                 (*kShim.pFunctor)(pEntry->kKey);
@@ -280,7 +280,7 @@ public:
                 ++pChild;
             } while (--uiCount != 0);
             if (*pChild) {
-                BSTBTreePolicy_IterateNode_BSScriptInternalVirtualMachine(*pChild, &kShim);
+                BSTBTreePolicy_IterateNode_lambda_51394d9e(*pChild, &kShim);
             }
         }
     }
@@ -541,16 +541,16 @@ namespace BSScript
             if (!arbDataMissing) {
                 if (usSaveVersion > 3) {
                     char cBuffer[1024];
-                    BSsprintf(cBuffer, sizeof(cBuffer), string_3258, 3, static_cast<unsigned int>(usSaveVersion));
+                    BSsprintf(cBuffer, sizeof(cBuffer), str_VM_Save_file_version_number_is_too_new_E, 3, static_cast<unsigned int>(usSaveVersion));
                     pErrorLogger->PostError<char*>(cBuffer, ErrorLogger::ERR_ERROR);
                     bSuccess = false;
                 } else if (bSuccess) {
                     bSuccess = kStringTable.Init(arBuffer, (usSaveVersion >= 3) ? kLarge : kSmall);
                     if (!bSuccess) {
-                        pErrorLogger->PostError(string_3259, ErrorLogger::ERR_ERROR);
+                        pErrorLogger->PostError(str_Failed_to_load_string_table_for_internal, ErrorLogger::ERR_ERROR);
                     } else if (!kTypeTable.Init(arBuffer, *this, *this)) {
                         bSuccess = false;
-                        pErrorLogger->PostError(string_3260, ErrorLogger::ERR_ERROR);
+                        pErrorLogger->PostError(str_Failed_to_load_type_table_for_internal_V, ErrorLogger::ERR_ERROR);
                     }
 
                     BSTScrapSet<unsigned __int64> kRemovedObjects;
@@ -671,12 +671,12 @@ namespace BSScript
                     }
 
                     if (!AllStacksFrozen()) {
-                        pErrorLogger->PostError<const char*>(string_3261, ErrorLogger::ERR_ERROR);
+                        pErrorLogger->PostError<const char*>(str_VM_tried_to_load_save_that_was_made_whil, ErrorLogger::ERR_ERROR);
                         bSuccess = false;
                     }
                 }
             } else {
-                pErrorLogger->PostError<const char*>(string_3262, ErrorLogger::ERR_ERROR);
+                pErrorLogger->PostError<const char*>(str_VM_tried_to_load_save_flagged_as_invalid, ErrorLogger::ERR_ERROR);
                 bSuccess = false;
             }
             return bSuccess;

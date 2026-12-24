@@ -4,22 +4,17 @@
 #include "f4_common.h"
 
 /* functions and tables the shared symbol map does not name yet */
-#define pcre_memmove             pcre_memmove_2
-#define pcre_compile2            pcre_compile2_2
 #define _pcre_is_newline         pcre_is_newline
 #define _pcre_was_newline        pcre_was_newline
-#define _pcre_valid_utf8         pcre_valid_utf8_2
-#define _pcre_xclass             pcre_xclass_2
-#define _pcre_try_flipped        pcre_try_flipped_2
+#define _pcre_valid_utf8         pcre_valid_utf8
+#define _pcre_xclass             pcre_xclass
+#define _pcre_try_flipped        pcre_try_flipped
 #define _pcre_OP_lengths         pcre_OP_lengths
 #define _pcre_utf8_table1_size   pcre_utf8_table1_size
 #define _pcre_utf8_table1        pcre_utf8_table1
 #define _pcre_utf8_table2        pcre_utf8_table2
 #define _pcre_utf8_table4        pcre_utf8_table4
 #define _pcre_default_tables     pcre_default_tables
-#define pcre_malloc              pcre_malloc_2
-#define pcre_free                pcre_free_2
-#define pcre_callout             pcre_callout_2
 
 /* ---- config.h ---- */
 /* config.h for the reconstruction of the PCRE 8.21 build linked into Fallout4.exe 1.10.163

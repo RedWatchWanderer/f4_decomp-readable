@@ -207,8 +207,8 @@ struct AttenLess
 {
 };
 
-uint32_t ArrayPartitionRecursive_BSMultisound(AttenArray& arArray, AttenLess& arPred, uint32_t auiLow, uint32_t auiHigh);  // ArrayPartitionRecursive
-void ArrayQuickSortRecursive_BSMultisound(AttenArray& arArray, AttenLess& arPred, uint32_t auiLow, uint32_t auiHigh);      // ArrayQuickSortRecursive
+uint32_t ArrayPartitionRecursive_AttenIndexPair(AttenArray& arArray, AttenLess& arPred, uint32_t auiLow, uint32_t auiHigh);  // ArrayPartitionRecursive
+void ArrayQuickSortRecursive_AttenIndexPair(AttenArray& arArray, AttenLess& arPred, uint32_t auiLow, uint32_t auiHigh);      // ArrayQuickSortRecursive
 
 inline void ArrayQuickSort(AttenArray& arArray, AttenLess arPred)
 {
@@ -218,17 +218,17 @@ inline void ArrayQuickSort(AttenArray& arArray, AttenLess arPred)
         uint32_t uiHigh = uiSize - 1;
         if (0 < uiHigh)
         {
-            uint32_t uiPivot = ArrayPartitionRecursive_BSMultisound(arArray, arPred, 0, uiHigh);
+            uint32_t uiPivot = ArrayPartitionRecursive_AttenIndexPair(arArray, arPred, 0, uiHigh);
             if (uiPivot > 0)
-                ArrayQuickSortRecursive_BSMultisound(arArray, arPred, 0, uiPivot - 1);
+                ArrayQuickSortRecursive_AttenIndexPair(arArray, arPred, 0, uiPivot - 1);
             if (uiPivot < arArray.size - 1)
-                ArrayQuickSortRecursive_BSMultisound(arArray, arPred, uiPivot + 1, uiHigh);
+                ArrayQuickSortRecursive_AttenIndexPair(arArray, arPred, uiPivot + 1, uiHigh);
         }
     }
 }
 
 // src: PC_PDB_2019 0x141af0590 (`anonymous namespace'::GetSortedAttenArray)
-void GetSortedAttenArray_BSMultisound(AttenArray& arAttenA, const BSTArray<BSMultisoundComponent, BSTArrayHeapAllocator>& arCompA, float afDist)
+void GetSortedAttenArray_BSScrapArray_AttenIndexPair(AttenArray& arAttenA, const BSTArray<BSMultisoundComponent, BSTArrayHeapAllocator>& arCompA, float afDist)
 {
     for (uint32_t i = 0; i < arCompA.size; ++i)
     {
@@ -251,10 +251,10 @@ void GetSortedAttenArray_BSMultisound(AttenArray& arAttenA, const BSTArray<BSMul
 }   // namespace ns_GetSortedAttenArray
 
 // @f4 0x141af0720
-namespace ns_lambda_d1e6de3c_operator_call {
+namespace ns_BSMultisound_lambda_d1e6de3c_operator_call {
 uint64_t BSSoundHandle_IsValid(uint64_t);
 
-bool lambda_d1e6de3c_operator_call(uint64_t arg1, uint64_t arg2)
+bool BSMultisound_lambda_d1e6de3c_operator_call(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t callResult1 = BSSoundHandle_IsValid(arg2 + 0x58);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
@@ -263,10 +263,10 @@ bool lambda_d1e6de3c_operator_call(uint64_t arg1, uint64_t arg2)
     const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value4);
     return value5 == static_cast<uint8_t>(0);
 }
-}   // namespace ns_lambda_d1e6de3c_operator_call
+}   // namespace ns_BSMultisound_lambda_d1e6de3c_operator_call
 
 // @f4 0x141af0750
-namespace ns_ArrayPartitionRecursive_BSMultisound {
+namespace ns_ArrayPartitionRecursive_AttenIndexPair {
 // src: PC_PDB_2019 0x141af0750
 
 template <class T, class Allocator>
@@ -318,10 +318,10 @@ unsigned int ArrayPartitionRecursive(BSTArray<T, Allocator>& arArray, const Func
 }
 
 template unsigned int ArrayPartitionRecursive<AttenIndexPair, AttenCompareFunctor, BSScrapArrayAllocator>(BSTArray<AttenIndexPair, BSScrapArrayAllocator>&, const AttenCompareFunctor&, unsigned int, unsigned int);
-}   // namespace ns_ArrayPartitionRecursive_BSMultisound
+}   // namespace ns_ArrayPartitionRecursive_AttenIndexPair
 
 // @f4 0x141af0870
-namespace ns_ArrayQuickSortRecursive_BSMultisound {
+namespace ns_ArrayQuickSortRecursive_AttenIndexPair {
 struct SortEntry
 {
     uint32_t index;
@@ -337,27 +337,27 @@ struct ScoreArray
     size_t capacity;
     uint32_t count;
 
-    uint32_t ArrayPartitionRecursive_BSMultisound(const ScorePredicate& predicate, uint32_t first, uint32_t last);
-    void ArrayQuickSortRecursive_BSMultisound(const ScorePredicate& predicate, uint32_t first, uint32_t last);
+    uint32_t ArrayPartitionRecursive_AttenIndexPair(const ScorePredicate& predicate, uint32_t first, uint32_t last);
+    void ArrayQuickSortRecursive_AttenIndexPair(const ScorePredicate& predicate, uint32_t first, uint32_t last);
 };
 
-void ScoreArray::ArrayQuickSortRecursive_BSMultisound(const ScorePredicate& predicate, uint32_t first, uint32_t last)
+void ScoreArray::ArrayQuickSortRecursive_AttenIndexPair(const ScorePredicate& predicate, uint32_t first, uint32_t last)
 {
     while (first < last)
     {
-        const uint32_t pivot = ArrayPartitionRecursive_BSMultisound(predicate, first, last);
+        const uint32_t pivot = ArrayPartitionRecursive_AttenIndexPair(predicate, first, last);
         if (pivot != 0)
-            ArrayQuickSortRecursive_BSMultisound(predicate, first, pivot - 1);
+            ArrayQuickSortRecursive_AttenIndexPair(predicate, first, pivot - 1);
 
         if (pivot >= count - 1)
             break;
         first = pivot + 1;
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_BSMultisound
+}   // namespace ns_ArrayQuickSortRecursive_AttenIndexPair
 
 // @f4 0x141af0900
-namespace ns_BSTArray_ForEach_lambda_d1e6de3c {
+namespace ns_BSTArray_ForEach_BSMultisoundComponent {
 namespace BSContainer
 {
     enum ForEachResult
@@ -420,7 +420,7 @@ BSContainer::ForEachResult MultisoundArray::ForEach(const Lambda& functor)
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_d1e6de3c
+}   // namespace ns_BSTArray_ForEach_BSMultisoundComponent
 
 // @f4 0x141af0990
 namespace ns_QuickSort_AttenIndexPair_lambda_ee4608bb_BSScrapArrayAllocator {
@@ -430,8 +430,8 @@ struct SortList
     uint32_t count;
 };
 
-uint32_t ArrayPartitionRecursive_BSMultisound(SortList* list, void* context, uint32_t low, uint32_t high);
-void ArrayQuickSortRecursive_BSMultisound(SortList* list, void* context, uint32_t low, uint32_t high);
+uint32_t ArrayPartitionRecursive_AttenIndexPair(SortList* list, void* context, uint32_t low, uint32_t high);
+void ArrayQuickSortRecursive_AttenIndexPair(SortList* list, void* context, uint32_t low, uint32_t high);
 
 // Sorts a counted list by partitioning once and then sorting each side.
 void QuickSort_AttenIndexPair_lambda_ee4608bb_BSScrapArrayAllocator(SortList* list, void* context)
@@ -442,11 +442,11 @@ void QuickSort_AttenIndexPair_lambda_ee4608bb_BSScrapArrayAllocator(SortList* li
         uint32_t last = count - 1;
         if (last != 0)
         {
-            uint32_t pivot = ArrayPartitionRecursive_BSMultisound(list, context, 0, last);
+            uint32_t pivot = ArrayPartitionRecursive_AttenIndexPair(list, context, 0, last);
             if (pivot != 0)
-                ArrayQuickSortRecursive_BSMultisound(list, context, 0, pivot - 1);
+                ArrayQuickSortRecursive_AttenIndexPair(list, context, 0, pivot - 1);
             if (pivot < list->count - 1)
-                ArrayQuickSortRecursive_BSMultisound(list, context, pivot + 1, last);
+                ArrayQuickSortRecursive_AttenIndexPair(list, context, pivot + 1, last);
         }
     }
 }
@@ -620,7 +620,7 @@ void BSTArray_AttenIndexPair_BSScrapArrayAllocator_Clear(Container *container, b
 }   // namespace ns_BSTArray_AttenIndexPair_BSScrapArrayAllocator_Clear
 
 // @f4 0x141af0cb0
-namespace ns_BSTArray_ConstructDefaultItems_BSMultisound {
+namespace ns_BSTArray_ConstructDefaultItems_BSMultisoundComponent {
 struct SoundComponentData;
 extern void BSISoundDescriptor_Resolution_ctor(SoundComponentData*) throw();
 struct SoundComponentData {
@@ -662,7 +662,7 @@ void BSTArray<BSMultisoundComponent, BSTArrayHeapAllocator>::ConstructDefaultIte
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) BSMultisoundComponent;
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_BSMultisound
+}   // namespace ns_BSTArray_ConstructDefaultItems_BSMultisoundComponent
 
 // @f4 0x141af0d20
 namespace ns_BSTArray_AttenIndexPair_BSScrapArrayAllocator_InitialReserve {
@@ -764,7 +764,7 @@ class ElemArray : public BSTArrayHeapAllocator
 {
 public:
     bool BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialSetup(uint32_t reserveCount, uint32_t count);
-    void BSTArray_ConstructDefaultItems_BSMultisound(uint32_t first, uint32_t count);
+    void BSTArray_ConstructDefaultItems_BSMultisoundComponent(uint32_t first, uint32_t count);
 
     BSTArrayBase base;      // 0x10
 };
@@ -778,7 +778,7 @@ bool ElemArray::BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialSetu
     bool ok = BSTArrayBase_InitialReserve(&base, functor, reserveCount > count ? reserveCount : count, 0x68);
     if (ok && count)
     {
-        BSTArray_ConstructDefaultItems_BSMultisound(0, count);
+        BSTArray_ConstructDefaultItems_BSMultisoundComponent(0, count);
         base.size = count;
     }
     return ok;

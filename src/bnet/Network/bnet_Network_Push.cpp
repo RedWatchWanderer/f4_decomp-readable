@@ -72,9 +72,9 @@ public:
 
 }
 
-bnet::UniquePtr<bnet::HttpTransport> bnet_TransportFactory_Create_2(void* apRequest, void* apCallbackQueue, uint32_t* apHttpConfig);
+bnet::UniquePtr<bnet::HttpTransport> bnet_TransportFactory_Create_Optional(void* apRequest, void* apCallbackQueue, uint32_t* apHttpConfig);
 bnet::UniquePtr<bnet::Job> bnet_impl_UniquePtrFactory_StaticCast_bnet_Job_bnet_HttpTransport(const bnet::UniquePtr<bnet::HttpTransport>& arTransport);
-bnet::AsyncOperationProxy bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(Handle& arHandle);
+bnet::AsyncOperationProxy bnet_AsyncOperationProxy_ctor(Handle& arHandle);
 
 namespace bnet {
 
@@ -95,13 +95,13 @@ public:
 // src: RTTI bnet::Network, bnet::HttpTransport, bnet::ProducerConsumerQueue<bnet::UniquePtr<bnet::Job>, bnet::ta::ThreadSafe>, and reasoned method name
 AsyncOperationProxy Network::SendHttpRequest(void* apRequest)
 {
-	UniquePtr<HttpTransport> transport = bnet_TransportFactory_Create_2(apRequest, pCallbackQueue, &httpConfig);
+	UniquePtr<HttpTransport> transport = bnet_TransportFactory_Create_Optional(apRequest, pCallbackQueue, &httpConfig);
 	Handle proxy(transport.pObject ? &transport.pObject->observable : 0);
 	jobQueue.Push(bnet_impl_UniquePtrFactory_StaticCast_bnet_Job_bnet_HttpTransport(transport));
 	// Q14: a constant-false return path before the final return reproduces the empty state-0 unwind slot
 	if (false)
-		return bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(proxy);
-	return bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(proxy);
+		return bnet_AsyncOperationProxy_ctor(proxy);
+	return bnet_AsyncOperationProxy_ctor(proxy);
 }
 
 }

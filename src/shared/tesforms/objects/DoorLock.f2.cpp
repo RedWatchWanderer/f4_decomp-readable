@@ -6,7 +6,7 @@
 #include "TESForm.h"
 
 // @f4 0x14030a990
-namespace ns_DoorLock_CanActorIgnoreDoorLock_ActorLockData_bool {
+namespace ns_DoorLock_CanActorIgnoreDoorLock_ActorLockData {
 class PlayerCharacter;
 class TESKey;
 class TESNPC;
@@ -158,10 +158,10 @@ checkOwnership:
     }
     return canIgnoreLock;
 }
-}   // namespace ns_DoorLock_CanActorIgnoreDoorLock_ActorLockData_bool
+}   // namespace ns_DoorLock_CanActorIgnoreDoorLock_ActorLockData
 
 // @f4 0x14030abb0
-namespace ns_DoorLock_IsAnOwner_ActorLockData_bool {
+namespace ns_DoorLock_IsAnOwner_ActorLockData {
 class TESFaction;
 
 
@@ -232,4 +232,4 @@ bool DoorLock::IsAnOwner(const ActorLockData& arActorLockData, bool abUseFaction
     }
     return bResult;
 }
-}   // namespace ns_DoorLock_IsAnOwner_ActorLockData_bool
+}   // namespace ns_DoorLock_IsAnOwner_ActorLockData

@@ -231,7 +231,7 @@ inline void solveListedParticles(const hclCollidable* pCollidable, const hkArray
 // Q14: simplified stand-in bodies of the same-unit callees, defined ahead of the caller as in the original unit (each real
 // one collides and solves the listed particles and is matched at its own address); the caller sees that they only read the lists
 // _collideAndSolveSingleCollidable<hclCapsuleShape, hclPinchedContactHandlerCPU>
-void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclPinchedContactHandlerCPU& contactHandler)
+void collideAndSolveSingleCollidable_hclCapsuleShape(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclPinchedContactHandlerCPU& contactHandler)
 {
 	solveListedParticles(pCollidable, particles, radii, frictions, simClothInstance, timestepf, &contactHandler);
 }
@@ -243,43 +243,43 @@ void collideAndSolveSingleCollidable_hclCapsuleShape_hclRegularContactHandler(co
 }
 
 // _collideAndSolveSingleCollidable<hclTaperedCapsuleShape, hclPinchedContactHandlerCPU>
-void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_2(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclPinchedContactHandlerCPU& contactHandler)
+void collideAndSolveSingleCollidable_hclTaperedCapsuleShape_hclPinchedContactHandlerCPU(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclPinchedContactHandlerCPU& contactHandler)
 {
 	solveListedParticles(pCollidable, particles, radii, frictions, simClothInstance, timestepf, &contactHandler);
 }
 
 // _collideAndSolveSingleCollidable<hclTaperedCapsuleShape, hclRegularContactHandler>
-void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_3(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclRegularContactHandler& contactHandler)
+void collideAndSolveSingleCollidable_hclTaperedCapsuleShape_hclRegularContactHandler(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclRegularContactHandler& contactHandler)
 {
 	solveListedParticles(pCollidable, particles, radii, frictions, simClothInstance, timestepf, &contactHandler);
 }
 
 // _collideAndSolveSingleCollidable<hclConvexHeightFieldShape, hclPinchedContactHandlerCPU>
-void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_4(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclPinchedContactHandlerCPU& contactHandler)
+void collideAndSolveSingleCollidable_hclConvexHeightFieldShape_hclPinchedContactHandlerCPU(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclPinchedContactHandlerCPU& contactHandler)
 {
 	solveListedParticles(pCollidable, particles, radii, frictions, simClothInstance, timestepf, &contactHandler);
 }
 
 // _collideAndSolveSingleCollidable<hclConvexHeightFieldShape, hclRegularContactHandler>
-void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_5(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclRegularContactHandler& contactHandler)
+void collideAndSolveSingleCollidable_hclConvexHeightFieldShape_hclRegularContactHandler(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclRegularContactHandler& contactHandler)
 {
 	solveListedParticles(pCollidable, particles, radii, frictions, simClothInstance, timestepf, &contactHandler);
 }
 
 // _collideAndSolveSingleCollidable<hclConvexGeometryShape, hclPinchedContactHandlerCPU>
-void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_6(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclPinchedContactHandlerCPU& contactHandler)
+void collideAndSolveSingleCollidable_hclConvexGeometryShape_hclPinchedContactHandlerCPU(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclPinchedContactHandlerCPU& contactHandler)
 {
 	solveListedParticles(pCollidable, particles, radii, frictions, simClothInstance, timestepf, &contactHandler);
 }
 
 // _collideAndSolveSingleCollidable<hclConvexGeometryShape, hclRegularContactHandler>
-void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_7(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclRegularContactHandler& contactHandler)
+void collideAndSolveSingleCollidable_hclConvexGeometryShape_hclRegularContactHandler(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclRegularContactHandler& contactHandler)
 {
 	solveListedParticles(pCollidable, particles, radii, frictions, simClothInstance, timestepf, &contactHandler);
 }
 
 // _collideAndSolveSingleCollidable<hclPlaneShape, hclPinchedContactHandlerCPU>
-void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_8(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclPinchedContactHandlerCPU& contactHandler)
+void collideAndSolveSingleCollidable_hclPlaneShape(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclPinchedContactHandlerCPU& contactHandler)
 {
 	solveListedParticles(pCollidable, particles, radii, frictions, simClothInstance, timestepf, &contactHandler);
 }
@@ -291,7 +291,7 @@ void collideAndSolveSingleCollidable_hclPlaneShape_hclRegularContactHandler(cons
 }
 
 // _collideAndSolveSingleCollidable<hclSphereShape, hclPinchedContactHandlerCPU>
-void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_9(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclPinchedContactHandlerCPU& contactHandler)
+void collideAndSolveSingleCollidable_hclSphereShape(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclPinchedContactHandlerCPU& contactHandler)
 {
 	solveListedParticles(pCollidable, particles, radii, frictions, simClothInstance, timestepf, &contactHandler);
 }
@@ -303,25 +303,25 @@ void collideAndSolveSingleCollidable_hclSphereShape_hclRegularContactHandler(con
 }
 
 // _collideAndSolveSingleCollidable<hclPointContactPlanesShape, hclPinchedContactHandlerCPU>
-void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_10(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclPinchedContactHandlerCPU& contactHandler)
+void collideAndSolveSingleCollidable_hclPointContactPlanesShape_hclPinchedContactHandlerCPU(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclPinchedContactHandlerCPU& contactHandler)
 {
 	solveListedParticles(pCollidable, particles, radii, frictions, simClothInstance, timestepf, &contactHandler);
 }
 
 // _collideAndSolveSingleCollidable<hclPointContactPlanesShape, hclRegularContactHandler>
-void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_11(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclRegularContactHandler& contactHandler)
+void collideAndSolveSingleCollidable_hclPointContactPlanesShape_hclRegularContactHandler(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclRegularContactHandler& contactHandler)
 {
 	solveListedParticles(pCollidable, particles, radii, frictions, simClothInstance, timestepf, &contactHandler);
 }
 
 // _collideAndSolveSingleCollidable<hclConvexPlanesShape, hclPinchedContactHandlerCPU>
-void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_12(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclPinchedContactHandlerCPU& contactHandler)
+void collideAndSolveSingleCollidable_hclConvexPlanesShape_hclPinchedContactHandlerCPU(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclPinchedContactHandlerCPU& contactHandler)
 {
 	solveListedParticles(pCollidable, particles, radii, frictions, simClothInstance, timestepf, &contactHandler);
 }
 
 // _collideAndSolveSingleCollidable<hclConvexPlanesShape, hclRegularContactHandler>
-void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_13(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclRegularContactHandler& contactHandler)
+void collideAndSolveSingleCollidable_hclConvexPlanesShape_hclRegularContactHandler(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclRegularContactHandler& contactHandler)
 {
 	solveListedParticles(pCollidable, particles, radii, frictions, simClothInstance, timestepf, &contactHandler);
 }
@@ -411,7 +411,7 @@ void _iterateCollidables(hclSimClothInstance* simClothInstance, bool doPinchEnab
 								radii[listIndex] = particleData.m_radius;
 								frictions[listIndex] = particleData.m_friction;
 							}
-							collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu(shapeCollidable, collectedPinchEnabledParticles, radii, frictions, simClothInstance, timestep, pinchedContactHandler);
+							collideAndSolveSingleCollidable_hclCapsuleShape(shapeCollidable, collectedPinchEnabledParticles, radii, frictions, simClothInstance, timestep, pinchedContactHandler);
 						}
 					}
 					else
@@ -528,7 +528,7 @@ void _iterateCollidables(hclSimClothInstance* simClothInstance, bool doPinchEnab
 								radii[listIndex] = particleData.m_radius;
 								frictions[listIndex] = particleData.m_friction;
 							}
-							collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_2(shapeCollidable, collectedPinchEnabledParticles, radii, frictions, simClothInstance, timestep, pinchedContactHandler);
+							collideAndSolveSingleCollidable_hclTaperedCapsuleShape_hclPinchedContactHandlerCPU(shapeCollidable, collectedPinchEnabledParticles, radii, frictions, simClothInstance, timestep, pinchedContactHandler);
 						}
 					}
 					else
@@ -569,7 +569,7 @@ void _iterateCollidables(hclSimClothInstance* simClothInstance, bool doPinchEnab
 							radii[listIndex] = particleData.m_radius;
 							frictions[listIndex] = particleData.m_friction;
 						}
-						collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_3(shapeCollidable, collectedNonPinchEnabledParticles, radii, frictions, simClothInstance, timestep, regularContactHandler);
+						collideAndSolveSingleCollidable_hclTaperedCapsuleShape_hclRegularContactHandler(shapeCollidable, collectedNonPinchEnabledParticles, radii, frictions, simClothInstance, timestep, regularContactHandler);
 					}
 				}
 				break;
@@ -646,7 +646,7 @@ void _iterateCollidables(hclSimClothInstance* simClothInstance, bool doPinchEnab
 								radii[listIndex] = particleData.m_radius;
 								frictions[listIndex] = particleData.m_friction;
 							}
-							collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_4(shapeCollidable, collectedPinchEnabledParticles, radii, frictions, simClothInstance, timestep, pinchedContactHandler);
+							collideAndSolveSingleCollidable_hclConvexHeightFieldShape_hclPinchedContactHandlerCPU(shapeCollidable, collectedPinchEnabledParticles, radii, frictions, simClothInstance, timestep, pinchedContactHandler);
 						}
 					}
 					else
@@ -687,7 +687,7 @@ void _iterateCollidables(hclSimClothInstance* simClothInstance, bool doPinchEnab
 							radii[listIndex] = particleData.m_radius;
 							frictions[listIndex] = particleData.m_friction;
 						}
-						collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_5(shapeCollidable, collectedNonPinchEnabledParticles, radii, frictions, simClothInstance, timestep, regularContactHandler);
+						collideAndSolveSingleCollidable_hclConvexHeightFieldShape_hclRegularContactHandler(shapeCollidable, collectedNonPinchEnabledParticles, radii, frictions, simClothInstance, timestep, regularContactHandler);
 					}
 				}
 				break;
@@ -760,7 +760,7 @@ void _iterateCollidables(hclSimClothInstance* simClothInstance, bool doPinchEnab
 								radii[listIndex] = particleData.m_radius;
 								frictions[listIndex] = particleData.m_friction;
 							}
-							collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_6(shapeCollidable, collectedPinchEnabledParticles, radii, frictions, simClothInstance, timestep, pinchedContactHandler);
+							collideAndSolveSingleCollidable_hclConvexGeometryShape_hclPinchedContactHandlerCPU(shapeCollidable, collectedPinchEnabledParticles, radii, frictions, simClothInstance, timestep, pinchedContactHandler);
 						}
 					}
 					else
@@ -799,7 +799,7 @@ void _iterateCollidables(hclSimClothInstance* simClothInstance, bool doPinchEnab
 							radii[listIndex] = particleData.m_radius;
 							frictions[listIndex] = particleData.m_friction;
 						}
-						collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_7(shapeCollidable, collectedNonPinchEnabledParticles, radii, frictions, simClothInstance, timestep, regularContactHandler);
+						collideAndSolveSingleCollidable_hclConvexGeometryShape_hclRegularContactHandler(shapeCollidable, collectedNonPinchEnabledParticles, radii, frictions, simClothInstance, timestep, regularContactHandler);
 					}
 				}
 				break;
@@ -872,7 +872,7 @@ void _iterateCollidables(hclSimClothInstance* simClothInstance, bool doPinchEnab
 								radii[listIndex] = particleData.m_radius;
 								frictions[listIndex] = particleData.m_friction;
 							}
-							collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_8(shapeCollidable, collectedPinchEnabledParticles, radii, frictions, simClothInstance, timestep, pinchedContactHandler);
+							collideAndSolveSingleCollidable_hclPlaneShape(shapeCollidable, collectedPinchEnabledParticles, radii, frictions, simClothInstance, timestep, pinchedContactHandler);
 						}
 					}
 					else
@@ -984,7 +984,7 @@ void _iterateCollidables(hclSimClothInstance* simClothInstance, bool doPinchEnab
 								radii[listIndex] = particleData.m_radius;
 								frictions[listIndex] = particleData.m_friction;
 							}
-							collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_9(shapeCollidable, collectedPinchEnabledParticles, radii, frictions, simClothInstance, timestep, pinchedContactHandler);
+							collideAndSolveSingleCollidable_hclSphereShape(shapeCollidable, collectedPinchEnabledParticles, radii, frictions, simClothInstance, timestep, pinchedContactHandler);
 						}
 					}
 					else
@@ -1075,7 +1075,7 @@ void _iterateCollidables(hclSimClothInstance* simClothInstance, bool doPinchEnab
 								radii[listIndex] = particleData.m_radius;
 								frictions[listIndex] = particleData.m_friction;
 							}
-							collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_10(shapeCollidable, collectedPinchEnabledParticles, radii, frictions, simClothInstance, timestep, pinchedContactHandler);
+							collideAndSolveSingleCollidable_hclPointContactPlanesShape_hclPinchedContactHandlerCPU(shapeCollidable, collectedPinchEnabledParticles, radii, frictions, simClothInstance, timestep, pinchedContactHandler);
 						}
 					}
 					else
@@ -1102,7 +1102,7 @@ void _iterateCollidables(hclSimClothInstance* simClothInstance, bool doPinchEnab
 							radii[listIndex] = particleData.m_radius;
 							frictions[listIndex] = particleData.m_friction;
 						}
-						collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_11(shapeCollidable, collectedNonPinchEnabledParticles, radii, frictions, simClothInstance, timestep, regularContactHandler);
+						collideAndSolveSingleCollidable_hclPointContactPlanesShape_hclRegularContactHandler(shapeCollidable, collectedNonPinchEnabledParticles, radii, frictions, simClothInstance, timestep, regularContactHandler);
 					}
 				}
 				break;
@@ -1175,7 +1175,7 @@ void _iterateCollidables(hclSimClothInstance* simClothInstance, bool doPinchEnab
 								radii[listIndex] = particleData.m_radius;
 								frictions[listIndex] = particleData.m_friction;
 							}
-							collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_12(shapeCollidable, collectedPinchEnabledParticles, radii, frictions, simClothInstance, timestep, pinchedContactHandler);
+							collideAndSolveSingleCollidable_hclConvexPlanesShape_hclPinchedContactHandlerCPU(shapeCollidable, collectedPinchEnabledParticles, radii, frictions, simClothInstance, timestep, pinchedContactHandler);
 						}
 					}
 					else
@@ -1214,7 +1214,7 @@ void _iterateCollidables(hclSimClothInstance* simClothInstance, bool doPinchEnab
 							radii[listIndex] = particleData.m_radius;
 							frictions[listIndex] = particleData.m_friction;
 						}
-						collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_13(shapeCollidable, collectedNonPinchEnabledParticles, radii, frictions, simClothInstance, timestep, regularContactHandler);
+						collideAndSolveSingleCollidable_hclConvexPlanesShape_hclRegularContactHandler(shapeCollidable, collectedNonPinchEnabledParticles, radii, frictions, simClothInstance, timestep, regularContactHandler);
 					}
 				}
 				break;
@@ -1411,7 +1411,7 @@ void hclSinkParticle(hkUint16 particleIndex, hkReal radius, hkReal friction, hkR
 void hclSinkHandler(const hkBool* isPinched, const hkBool* wasContacted, const hkInt8* priorities, const hclPinchedContactData* contactData, hkUint16 firstParticle);
 
 // Q14: stand-in body (the game's own body is matched separately): it only reads the particle lists
-void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_2(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclPinchedContactHandlerCPU& contactHandler)
+void collideAndSolveSingleCollidable_hclTaperedCapsuleShape_hclPinchedContactHandlerCPU(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclPinchedContactHandlerCPU& contactHandler)
 {
 	hclSinkHandler(contactHandler.m_isPinched, contactHandler.m_wasContacted, contactHandler.m_priorities, contactHandler.m_contactData, contactHandler.m_firstParticle);
 	for (int i = 0; i < particles.getSize(); i++)
@@ -1421,7 +1421,7 @@ void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_2(const hclCollid
 }
 
 // Q14: stand-in body (the game's own body is matched separately): it only reads the particle lists
-void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_3(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclRegularContactHandler& contactHandler)
+void collideAndSolveSingleCollidable_hclTaperedCapsuleShape_hclRegularContactHandler(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclRegularContactHandler& contactHandler)
 {
 	for (int i = 0; i < particles.getSize(); i++)
 	{
@@ -1515,7 +1515,7 @@ void _collectParticles(int collidableIndex, bool dynamic, hclSimClothInstance* s
 					frictions[i] = particleData.m_friction;
 				}
 			}
-			collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_2(collidable, collectedPinchEnabledParticles, radii, frictions, simClothInstance, timestep, pinchedContactHandler);
+			collideAndSolveSingleCollidable_hclTaperedCapsuleShape_hclPinchedContactHandlerCPU(collidable, collectedPinchEnabledParticles, radii, frictions, simClothInstance, timestep, pinchedContactHandler);
 		}
 	}
 	else
@@ -1561,7 +1561,7 @@ void _collectParticles(int collidableIndex, bool dynamic, hclSimClothInstance* s
 				frictions[i] = particleData.m_friction;
 			}
 		}
-		collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_3(collidable, collectedNonPinchEnabledParticles, radii, frictions, simClothInstance, timestep, regularContactHandler);
+		collideAndSolveSingleCollidable_hclTaperedCapsuleShape_hclRegularContactHandler(collidable, collectedNonPinchEnabledParticles, radii, frictions, simClothInstance, timestep, regularContactHandler);
 	}
 }
 

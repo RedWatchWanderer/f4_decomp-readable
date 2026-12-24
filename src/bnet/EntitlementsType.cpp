@@ -6,11 +6,11 @@
 
 // @f4 0x142606550
 namespace ns_bnet_EntitlementsType_StatusStringToEnum {
-int bnet_impl_StringUtil_AsciiCaseCompare_char_char(const char* str, const char* ref);
+int bnet_impl_StringUtil_AsciiCaseCompare(const char* str, const char* ref);
 
-extern const char string_2625[];
-extern const char string_144[];
-extern const char string_578[];
+extern const char str_A[];
+extern const char str_I[];
+extern const char str_All[];
 
 struct Match {
     int result;
@@ -31,21 +31,21 @@ void* bnet_EntitlementsType_StatusStringToEnum(void* self, const char* ref)
     s.v = 0;
     int r;
 
-    r = bnet_impl_StringUtil_AsciiCaseCompare_char_char(string_2625, ref);
+    r = bnet_impl_StringUtil_AsciiCaseCompare(str_A, ref);
     if (r == 0) {
         match->matched = 1;
         (&match->result)[0] = r;
         return match;
     }
 
-    r = bnet_impl_StringUtil_AsciiCaseCompare_char_char(string_144, ref);
+    r = bnet_impl_StringUtil_AsciiCaseCompare(str_I, ref);
     if (r == 0) {
         (&match->matched)[0] = 1;
         match->result = 1;
         return match;
     }
 
-    r = bnet_impl_StringUtil_AsciiCaseCompare_char_char(string_578, ref);
+    r = bnet_impl_StringUtil_AsciiCaseCompare(str_All, ref);
     if (r == 0) {
         (&match->matched)[0] = 1;
         match->result = 2;

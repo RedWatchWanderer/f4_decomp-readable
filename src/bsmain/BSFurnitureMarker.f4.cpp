@@ -7,60 +7,6 @@
 #include "NiObject.h"
 #include <stdlib.h>
 
-// @f4 0x141cc66d0
-namespace ns_BSFurnitureMarkerUtils_GetFurnitureAnimationFilterName {
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* text);
-
-private:
-    const void* entry;
-};
-
-enum FurnitureAnimationFilterTypes : unsigned int
-{
-    FirstFurnitureAnimationFilter = 1
-};
-
-extern BSFixedString BSFixedString_QEmptyString_empty;
-extern BSFixedString BSFurnitureMarkerUtils_FurnitureAnimationFilterNames[];
-extern unsigned int BSFixedString_QEmptyString_local_static_guard;
-extern const char string_2[];
-
-extern "C" void atexit_BSFixedString_QEmptyString_empty();
-
-namespace BSFurnitureMarkerUtils
-{
-// src: PC_PDB_2019 0x141cc66d0
-const BSFixedString& GetFurnitureAnimationFilterName(FurnitureAnimationFilterTypes filterType)
-{
-    const unsigned int filterCount = 5;
-    unsigned int index = 0;
-    unsigned int filter = FirstFurnitureAnimationFilter;
-    do
-    {
-        if (filter == filterType)
-            break;
-        filter = _rotl(filter, 1);
-        ++index;
-    } while (index < filterCount);
-
-    if (index < filterCount)
-        return BSFurnitureMarkerUtils_FurnitureAnimationFilterNames[index];
-
-    const unsigned int initialized = BSFixedString_QEmptyString_local_static_guard;
-    if (!(initialized & 1))
-    {
-        BSFixedString_QEmptyString_local_static_guard = initialized | 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
-        std::atexit(atexit_BSFixedString_QEmptyString_empty);
-    }
-    return BSFixedString_QEmptyString_empty;
-}
-}
-}   // namespace ns_BSFurnitureMarkerUtils_GetFurnitureAnimationFilterName
-
 // @f4 0x141cc6bf0
 namespace ns_BSFurnitureMarkerNode_CreateObject {
 class BSFixedString {
@@ -71,7 +17,7 @@ public:
 extern unsigned int MemoryManager_Instance_uiinitFence, BSFixedString_QEmptyString_local_static_guard;
 extern char MemoryManager_Instance_cbuffer[];
 extern BSFixedString BSFurnitureMarkerNode_TagS, BSFixedString_QEmptyString_empty;
-extern const char string_2[];
+extern const char str_empty[];
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 class MemoryManager {
 public:
@@ -110,7 +56,7 @@ NiObject* BSFurnitureMarkerNode::CreateObject() {
     BSFurnitureMarkerNode* node = storage ? new(storage) BSFurnitureMarkerNode : 0;
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new(&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new(&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     NiExtraData_SetName(node, BSFixedString_QEmptyString_empty);

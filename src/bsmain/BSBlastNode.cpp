@@ -11,7 +11,7 @@
 namespace ns_BSBlastNode_CreateClone {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, uint8_t flag);
-extern "C" void BSRangeNode_ctor_void(void* self);
+extern "C" void BSRangeNode_ctor(void* self);
 extern "C" void BSRangeNode_CopyMembers(void* self, void* node, void* arg);
 extern "C" void* BSBlastNode_vftable;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -24,7 +24,7 @@ extern "C" void* BSBlastNode_CreateClone(void* self, void* arg)
     }
     void* node = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x150, 0x10, 1);
     if (node != nullptr) {
-        BSRangeNode_ctor_void(node);
+        BSRangeNode_ctor(node);
         *reinterpret_cast<void**>(node) = &BSBlastNode_vftable;
     } else {
         node = nullptr;
@@ -112,7 +112,7 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSBlastNode_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void BSRangeNode_ctor_void(Result1*);
+void BSRangeNode_ctor(Result1*);
 
 Result1* BSBlastNode_CreateObject()
 {
@@ -123,7 +123,7 @@ Result1* BSBlastNode_CreateObject()
 	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x150, 0x10, true));
 	if (r1)
 	{
-	BSRangeNode_ctor_void(r1);
+	BSRangeNode_ctor(r1);
 	r1->pVtable = BSBlastNode_vftable;
 	return r1;
 	}
@@ -154,12 +154,12 @@ struct CombatInventoryItem {
     CombatInventoryItem* BSBlastNode_ctor();
 };
 // Base class constructor.
-void BSRangeNode_ctor_void(CombatInventoryItem* item);
+void BSRangeNode_ctor(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
 CombatInventoryItem* CombatInventoryItem::BSBlastNode_ctor()
 {
-    BSRangeNode_ctor_void(this);
+    BSRangeNode_ctor(this);
     vftable = BSBlastNode_vftable;
     return this;
 }

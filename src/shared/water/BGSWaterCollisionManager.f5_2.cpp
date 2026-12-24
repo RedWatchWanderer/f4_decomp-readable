@@ -139,14 +139,14 @@ struct WaterManagerState {
     char m_state[0x148];
     hknpBodyId m_ignoredBodyId;
 };
-extern WaterManagerState* BSTSingletonSDMBase_pinstanceS_6;
+extern WaterManagerState* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 // src: PC_PDB_2019 0x1407d8e80
 void BGSWaterCollisionManager_SetWaterGravityFactor(hknpBSWorld* apPhysicsWorld, hknpBodyId aBodyId, float aGravityFactor)
 {
     const hknpBody& body = apPhysicsWorld->getBody(aBodyId);
     if ((body.m_flags & 3) && (body.m_flags & 8) && (body.m_collisionFilterInfo & 0x7f) != 0x1e
-        && BSTSingletonSDMBase_pinstanceS_6->m_ignoredBodyId.m_value != aBodyId.m_value) {
+        && BSTSingletonSDMBase_pinstanceS_PlayerCamera->m_ignoredBodyId.m_value != aBodyId.m_value) {
         const hknpMotion& motion = apPhysicsWorld->getMotion(body.m_motionId);
         const hknpMotionPropertiesLibrary* library = apPhysicsWorld->getMotionPropertiesLibrary();
         hknpMotionProperties motionProperties = library->m_entries[motion.m_motionPropertiesId.value()];

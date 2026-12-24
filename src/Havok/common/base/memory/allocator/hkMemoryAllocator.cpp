@@ -24,7 +24,7 @@ void* hkMemoryAllocator_dtor(Object* apArg1)
 }   // namespace ns_hkMemoryAllocator_dtor
 
 // @f4 0x14174c9a0
-namespace ns_hkMemoryAllocator_bufAlloc_hkMemoryAllocator {
+namespace ns_hkMemoryAllocator_bufAlloc {
 struct Object;
 struct Object2;
 
@@ -40,11 +40,11 @@ struct Object2
 };
 
 
-void hkMemoryAllocator_bufAlloc_hkMemoryAllocator(Object* apArg1, Object2* apArg2)
+void hkMemoryAllocator_bufAlloc(Object* apArg1, Object2* apArg2)
 {
     apArg1->vf1(apArg2->m0);
 }
-}   // namespace ns_hkMemoryAllocator_bufAlloc_hkMemoryAllocator
+}   // namespace ns_hkMemoryAllocator_bufAlloc
 
 // @f4 0x14174c9c0
 namespace ns_hkMemoryAllocator_bufRealloc {

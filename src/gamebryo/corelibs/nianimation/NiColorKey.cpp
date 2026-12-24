@@ -103,12 +103,12 @@ struct Object
 };
 
 void NiAnimationKey_LoadBinary();
-void NiColorA_LoadBinary_NiStream(void*, unsigned __int64);
+void NiColorA_LoadBinary(void*, unsigned __int64);
 
 void NiColorKey_LoadBinary(Object* apThis, unsigned __int64 auiArg1)
 {
 	NiAnimationKey_LoadBinary();
-	NiColorA_LoadBinary_NiStream(&apThis->k4, auiArg1);
+	NiColorA_LoadBinary(&apThis->k4, auiArg1);
 }
 }   // namespace ns_NiColorKey_LoadBinary
 
@@ -137,12 +137,12 @@ struct Arg1
 };
 
 void NiAnimationKey_SaveBinary();
-void NiColorA_SaveBinary_NiStream(void*, unsigned __int64);
+void NiColorA_SaveBinary(void*, unsigned __int64);
 
 void NiColorKey_SaveBinary(unsigned __int64 auiArg0, Arg1* apArg1)
 {
 	NiAnimationKey_SaveBinary();
-	NiColorA_SaveBinary_NiStream(&apArg1->k4, auiArg0);
+	NiColorA_SaveBinary(&apArg1->k4, auiArg0);
 }
 }   // namespace ns_NiColorKey_SaveBinary
 

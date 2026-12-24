@@ -6,7 +6,7 @@
 #include <stdlib.h>
 
 // @f4 0x1402fbc50
-namespace ns_BGSMod_Property_Mod_StepValue_float_float_u_char {
+namespace ns_BGSMod_Property_Mod_StepValue_float {
 // addr: 0x1402fbc50
 // src: reasoned
 
@@ -18,7 +18,7 @@ struct Mod
     int16_t step;
 };
 
-float BGSMod_Property_Mod_StepValue_float_float_u_char(const Mod* mod, float a, float b, uint8_t index)
+float BGSMod_Property_Mod_StepValue_float(const Mod* mod, float a, float b, uint8_t index)
 {
     float value = (float)mod->step * 0.01f * (float)(index ? index - 1 : 0) + mod->base;
     switch ((uint8_t)(mod->flags >> 11) & 3)
@@ -35,10 +35,10 @@ float BGSMod_Property_Mod_StepValue_float_float_u_char(const Mod* mod, float a, 
     }
     return a;
 }
-}   // namespace ns_BGSMod_Property_Mod_StepValue_float_float_u_char
+}   // namespace ns_BGSMod_Property_Mod_StepValue_float
 
 // @f4 0x1402fbcc0
-namespace ns_BGSMod_Property_Mod_StepValue_int_int_u_char {
+namespace ns_BGSMod_Property_Mod_StepValue_int {
 // src: PC_PDB_2019 0x1402fbcc0
 // Shared/TESForms/Objects/BGSMod_Property.cpp
 
@@ -100,10 +100,10 @@ namespace BGSMod
         }
     }
 }
-}   // namespace ns_BGSMod_Property_Mod_StepValue_int_int_u_char
+}   // namespace ns_BGSMod_Property_Mod_StepValue_int
 
 // @f4 0x1402fbdb0
-namespace ns_BGSMod_Property_Mod_StepValue_bool_bool_u_char {
+namespace ns_BGSMod_Property_Mod_StepValue_bool {
 // src: PC_PDB_2019 0x1402fbdb0
 
 class BGSMod { public:
@@ -130,7 +130,7 @@ bool BGSMod::Property::Mod::StepValue(bool abValue, bool, unsigned char acRank) 
     }
     return abValue;
 }
-}   // namespace ns_BGSMod_Property_Mod_StepValue_bool_bool_u_char
+}   // namespace ns_BGSMod_Property_Mod_StepValue_bool
 
 // @f4 0x1402fbdf0
 namespace ns_BGSMod_Property_Mod_Set {
@@ -428,7 +428,7 @@ extern "C" {
 extern char BSFixedString_QEmptyString_empty[];   // BSFixedString empty (function-local static storage)
 extern char BSFixedString_QEmptyString_local_static_guard[];   // its guard word
 extern char atexit_BSFixedString_QEmptyString_empty[];   // its atexit destructor
-extern char string_2[];   // ""
+extern char str_empty[];   // ""
 }
 
 typedef void (__cdecl* atexit_fn)(void);
@@ -456,7 +456,7 @@ void Mod::ClearData()
         if ((*pGuard & 1) == 0)
         {
             *pGuard |= 1;
-            ::new (BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+            ::new (BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
             atexit((atexit_fn)(void*)atexit_BSFixedString_QEmptyString_empty);
         }
         Data = *(BSFixedString const*)BSFixedString_QEmptyString_empty;

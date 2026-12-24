@@ -135,7 +135,7 @@ public:
         Scaleform::GFx::Movie::ScaleModeType scaleMode, float backgroundAlpha);
 };
 // The Scaleform manager singleton.  src: PC_PDB_2019 (BSScaleformManager* pinstanceS)
-extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_52;
+extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
 // What a message to a menu asks.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
@@ -151,7 +151,7 @@ public:
     void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
 };
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The alpha of the shaded objects.  src: reasoned
 extern float real_3f800000;
@@ -218,7 +218,7 @@ public:
     bool QUsingGamepad();
 };
 // The input device manager singleton.  src: PC_PDB_2019 (BSInputDeviceManager* pinstanceS)
-extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_116;
+extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 
 // A source of one event.  src: PC_PDB_2019 (class name)
 template <class Event>
@@ -244,20 +244,20 @@ public:
     uint8_t eventSources[8];   // +10
 };
 // The global event singleton.  src: PC_PDB_2019 (BSTGlobalEvent* pinstanceS)
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 struct BGSAppPausedEvent;
 // The pause event's source, made on first use, and its storage.  src: PC_PDB_2019 (pinstanceS and cBuffer of
 // BSTGlobalEvent::EventSource<BGSAppPausedEvent>)
-extern BSTGlobalEvent::EventSource<BGSAppPausedEvent>* BSTSingletonSDMBase_pinstanceS_308;
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_183[];
+extern BSTGlobalEvent::EventSource<BGSAppPausedEvent>* BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent;
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_BGSAppPausedEvent[];
 // The pause event's source.  src: reasoned (made in place on first use)
 __forceinline BSTGlobalEvent::EventSource<BGSAppPausedEvent>* GetAppPausedEventSource()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_308) {
-        BSTSingletonSDMBase_pinstanceS_308 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_183) BSTGlobalEvent::EventSource<BGSAppPausedEvent>(BSTSingletonSDMBase_pinstanceS_8->eventSources);
+    if (!BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent) {
+        BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_BGSAppPausedEvent) BSTGlobalEvent::EventSource<BGSAppPausedEvent>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->eventSources);
     }
-    return BSTSingletonSDMBase_pinstanceS_308;
+    return BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent;
 }
 
 // The handle of a game object.  src: PC_PDB_2019 (class name BSPointerHandle); layout src: reasoned
@@ -354,7 +354,7 @@ public:
 SleepWaitMenu::SleepWaitMenu(const UIMessage&)
     : hFurnitureRef(BSUntypedPointerHandle_21_5_hNull), fElapsedRestingSecs(0.0f), bSleeping(false), bResting(false), bPauseUpdate(false)
 {
-    BSTSingletonSDMBase_pinstanceS_52->LoadMovie(*this, pUIMovie, "SleepWaitMenu", "root1.Menu_mc", Scaleform::GFx::Movie::kShowAll, 0.0f);
+    BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, pUIMovie, "SleepWaitMenu", "root1.Menu_mc", Scaleform::GFx::Movie::kShowAll, 0.0f);
     BSGFxObject::make_unique_ptr(filterHolder, MenuObj);
     BSGFxShaderFXTarget& menu = *filterHolder;
     menu.CreateAndSetFiltersToHUD(kGameplayHUDColor, real_3f800000);
@@ -365,7 +365,7 @@ SleepWaitMenu::SleepWaitMenu(const UIMessage&)
     background.EnableShadedBackground(kBackgroundColor_HUD, real_3f800000);
     shaderFXObjects.push_back(&background);
     uiMenuFlags |= 0x8418989;
-    BSInputDeviceManager* devices = BSTSingletonSDMBase_pinstanceS_116;
+    BSInputDeviceManager* devices = BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
     if (!devices->QUsingGamepad()) {
         uiMenuFlags |= 4;
         reinterpret_cast<SleepWaitMovie*>(pUIMovie.pObject)->SetMouseCursorCount(1);
@@ -410,7 +410,7 @@ struct BSPauseRequester {
   char pauseState[16];
   char eventSource;
 };
-extern BSPauseRequester *BSTSingletonSDMBase_pinstanceS_308;
+extern BSPauseRequester *BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent;
 class BSInputEnableLayer;
 class HUDModeType;
 class MemoryManager;
@@ -486,8 +486,8 @@ public:
 
 // src: PC_PDB_2019 0x1412b0df0
 SleepWaitMenu::~SleepWaitMenu() {
-  if (BSTSingletonSDMBase_pinstanceS_308)
-    BSTEventSource_BGSAppPausedEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_308->eventSource,
+  if (BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent)
+    BSTEventSource_BGSAppPausedEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent->eventSource,
                   static_cast<BSTEventSink<BGSAppPausedEvent> *>(this));
   SendHUDMessage_PopHudMode(HUDMode_QSleepWaitMode());
   if (!bSleeping && hFurnitureRef.IsValid())
@@ -708,7 +708,7 @@ public:
     bool AllocateNewLayer(BSTSmartPointer<BSInputEnableLayer>& layer, const char* debugName);
 };
 
-extern "C" BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_20;
+extern "C" BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 class BSInputEnableLayer
 {
@@ -717,7 +717,7 @@ class BSInputEnableLayer
 public:
     void EnableUserEvent(unsigned int flags, bool enable, UserEvents::SENDER_ID sender)
     {
-        BSTSingletonSDMBase_pinstanceS_20->EnableUserEvent(layerID, flags, enable, sender);
+        BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableUserEvent(layerID, flags, enable, sender);
     }
 };
 
@@ -763,12 +763,12 @@ extern "C" {
 __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 void SendHUDMessage_RefreshMeters();
 BSTEventSource<HoursPassed::Event>* HoursPassed_QEventSource();
-extern UIThreadState* appMain_2;
+extern UIThreadState* appMain;
 extern PlayerCharacter* pPlayer_2;
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern const int iDefaultWaitHours_uValue_str;
 extern float appTimer_fDelta;
-extern __declspec(thread) MemoryContext etMemContextS_2;
+extern __declspec(thread) MemoryContext etMemContextS;
 }
 
 class ScopedMemoryContext
@@ -776,12 +776,12 @@ class ScopedMemoryContext
     MemoryContext previousContext;
 
 public:
-    explicit ScopedMemoryContext(MemoryContext context) : previousContext(etMemContextS_2)
+    explicit ScopedMemoryContext(MemoryContext context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
-    ~ScopedMemoryContext() { etMemContextS_2 = previousContext; }
+    ~ScopedMemoryContext() { etMemContextS = previousContext; }
 };
 
 class IMenu
@@ -849,7 +849,7 @@ UI_MESSAGE_RESULTS SleepWaitMenu::ProcessMessage(UIMessage& message)
                     ScopedMemoryContext context(MemoryContext::kSleepWait);
                     elapsedSeconds = 0.0f;
                     waiting = false;
-                    UIMessageQueue& queue = *BSTSingletonSDMBase_pinstanceS_35;
+                    UIMessageQueue& queue = *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
                     queue.AddMessage(InterfaceStrings::QSleepWaitMenu(), kHide);
 
                     HoursPassed::Event event = { sleeping };
@@ -887,12 +887,12 @@ UI_MESSAGE_RESULTS SleepWaitMenu::ProcessMessage(UIMessage& message)
         SendHUDMessage_RefreshMeters();
         if (!sleeping && BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::IsValid(bed) &&
             !inputLayer.get()) {
-            BSTSingletonSDMBase_pinstanceS_20->AllocateNewLayer(inputLayer, "Waiting for wait menu");
+            BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->AllocateNewLayer(inputLayer, "Waiting for wait menu");
             inputLayer->EnableUserEvent(UserEvents::kActivate, false, UserEvents::kDefaultSender);
         }
         break;
     default:
-        if (GetCurrentThreadId() == appMain_2->threadID) {
+        if (GetCurrentThreadId() == appMain->threadID) {
             result = IMenu::ProcessMessage(message);
         }
         break;
@@ -956,10 +956,10 @@ protected:
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern PlayerCharacter* pPlayer_2;
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 inline MemoryManager& MemoryManager::GetSingleton() {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -969,10 +969,10 @@ inline MemoryManager& MemoryManager::GetSingleton() {
 
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(unsigned int replacement) : previous(etMemContextS_2) {
-        etMemContextS_2 = replacement;
+    explicit ScopedMemoryContext(unsigned int replacement) : previous(etMemContextS) {
+        etMemContextS = replacement;
     }
-    ~ScopedMemoryContext() { etMemContextS_2 = previous; }
+    ~ScopedMemoryContext() { etMemContextS = previous; }
 private:
     unsigned int previous;
 };
@@ -994,17 +994,17 @@ public:
 // src: PC_PDB_2019 0x1412b1510
 void SleepWaitMenu::ToggleOpenSleepWaitMenu(BSPointerHandle<TESObjectREFR> furniture, bool sleeping) {
     ScopedMemoryContext memoryContext(0x42);
-    UI* ui = BSTSingletonSDMBase_pinstanceS_26;
+    UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (!ui->GetMenuOpen(InterfaceStrings::QSleepWaitMenu())) {
         if (pPlayer_2->CanPassTime(0, true, false)) {
-            ui = BSTSingletonSDMBase_pinstanceS_26;
+            ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
             if (!ui->GetMenuOpen(InterfaceStrings::QWorkshopMenu())) {
                 SleepWaitRequest* request = new SleepWaitRequest(furniture, sleeping);
                 BSUIMessageData::SendUIPtrMessage(InterfaceStrings::QSleepWaitMenu(), kShow, request);
             }
         }
     } else {
-        UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+        UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         queue->AddMessage(InterfaceStrings::QSleepWaitMenu(), kHide);
     }
 }
@@ -1155,12 +1155,12 @@ public:
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

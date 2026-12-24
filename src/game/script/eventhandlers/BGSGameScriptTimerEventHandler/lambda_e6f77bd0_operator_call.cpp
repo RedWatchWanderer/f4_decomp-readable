@@ -14,8 +14,8 @@ public:
 };
 
 extern void* GameScript_Internal_ScriptTimer_scalar_deleting_dtor(void* self, unsigned int flags) throw();
-extern void BSTArray_RemoveFast_BGSGameScriptTimerEventHandler_2(void* self, unsigned int aiIndex, unsigned int aiHowMany) throw();
-extern unsigned int BSTBinaryHeap_MoveDown_BGSGameScriptTimerEventHandler_2(void* self, unsigned int aiIndex) throw();
+extern void BSTArray_RemoveFast_ScriptTimer(void* self, unsigned int aiIndex, unsigned int aiHowMany) throw();
+extern unsigned int BSTBinaryHeap_MoveDown_BSTSmartPointer(void* self, unsigned int aiIndex) throw();
 
 template <class T>
 class BSTThreadScrapSTLAllocator : public std::allocator<T>
@@ -205,7 +205,7 @@ struct Closure
 };
 
 // src: PC_PDB_2019 0x14146f1c0
-void lambda_e6f77bd0_operator_call(Closure* closure, TimerHeap& arTimerQueue, uint32_t auiTargetTime, uint32_t& aruiTimerCount, const BSFixedString& arEvent)
+void BGSGameScriptTimerEventHandler_lambda_e6f77bd0_operator_call(Closure* closure, TimerHeap& arTimerQueue, uint32_t auiTargetTime, uint32_t& aruiTimerCount, const BSFixedString& arEvent)
 {
     aruiTimerCount = 0;
     ScriptTimerPtr spTimer;
@@ -224,7 +224,7 @@ void lambda_e6f77bd0_operator_call(Closure* closure, TimerHeap& arTimerQueue, ui
                     uint32_t size = arTimerQueue.size;
                     if (size != 0) {
                         if (size == 1) {
-                            BSTArray_RemoveFast_BGSGameScriptTimerEventHandler_2(&arTimerQueue, 0, 1);
+                            BSTArray_RemoveFast_ScriptTimer(&arTimerQueue, 0, 1);
                         } else {
                             ScriptTimer** first = arTimerQueue.items();
                             ScriptTimer** last = first + (size - 1);
@@ -235,7 +235,7 @@ void lambda_e6f77bd0_operator_call(Closure* closure, TimerHeap& arTimerQueue, ui
                             if (removed)
                                 ReleaseTimer(removed);
                             --arTimerQueue.size;
-                            BSTBinaryHeap_MoveDown_BGSGameScriptTimerEventHandler_2(&arTimerQueue, 0);
+                            BSTBinaryHeap_MoveDown_BSTSmartPointer(&arTimerQueue, 0);
                         }
                     }
                 }

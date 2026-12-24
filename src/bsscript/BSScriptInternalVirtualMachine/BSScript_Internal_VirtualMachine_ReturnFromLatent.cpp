@@ -25,8 +25,8 @@ int BSsprintf(char* apDest, unsigned __int64 auiSize, const char* apFormat, ...)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and template argument names; layouts of the stand-in
 // types; untouched ranges are gaps named by their offset)
 
-extern const char string_3278[];
-extern const char string_3279[];
+extern const char str_Received_a_latent_return_for_stack_u_but[];
+extern const char str_error_Received_a_latent_return_for_stack[];
 
 // src: PDB 1.10.155 (enumeration MEM_CONTEXT: the enumerators)
 enum MEM_CONTEXT
@@ -47,11 +47,11 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = (MEM_CONTEXT)etMemContextS_2;
-        etMemContextS_2 = (unsigned int)memContext;
+        iOldMemContext = (MEM_CONTEXT)etMemContextS;
+        etMemContextS = (unsigned int)memContext;
     }
 
-    void Leave() { etMemContextS_2 = (unsigned int)iOldMemContext; }
+    void Leave() { etMemContextS = (unsigned int)iOldMemContext; }
 
     ~AutoMemContext() { Leave(); }
 
@@ -340,7 +340,7 @@ public:
     {
         unsigned int uiHash = Hash(arKey);
         typename KernelType::AlwaysMatchFunctor functor;
-        return BSTScatterTableKernel_ConditionalRemoveAt_BSScriptInternalVirtualMachine_4(static_cast<KernelType*>(this), pTable, uiHash, arKey, functor);
+        return BSTScatterTableKernel_ConditionalRemoveAt_BSTSmartPointer_BSScript_Stack_BSScriptInternalVirtualMachine_2(static_cast<KernelType*>(this), pTable, uiHash, arKey, functor);
     }
 
     EntryType* pTable;
@@ -704,7 +704,7 @@ typedef BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTSmartPointe
 typedef StackTableKernel::EntryType StackTableEntry;
 
 // src: PC_PDB_2019 0x14274f120 (BSTScatterTableKernel<...>::ConditionalRemoveAt<AlwaysMatchFunctor>)
-inline bool BSTScatterTableKernel_ConditionalRemoveAt_BSScriptInternalVirtualMachine_4(StackTableKernel* apKernel, StackTableKernel::EntryType* apTable, unsigned int auiHashValue,
+inline bool BSTScatterTableKernel_ConditionalRemoveAt_BSTSmartPointer_BSScript_Stack_BSScriptInternalVirtualMachine_2(StackTableKernel* apKernel, StackTableKernel::EntryType* apTable, unsigned int auiHashValue,
                           const unsigned int& aKey, StackTableKernel::AlwaysMatchFunctor& arFunctor)
 {
     bool bRemoved = false;
@@ -783,7 +783,7 @@ void BSScript::Internal::VirtualMachine::ReturnFromLatent(unsigned int auiStackI
             {
                 AutoMemContext memContext(MC_VM_SYSTEM, true, "", 0);
                 char stext[1024];
-                BSsprintf(stext, 1024, string_3278, auiStackID);
+                BSsprintf(stext, 1024, str_Received_a_latent_return_for_stack_u_but, auiStackID);
                 char serrorText[1024];
                 FormatError(kstack, stext, ErrorLogger::ERR_ERROR, serrorText, 1024);
                 rkErrorLogger.PostError<char*>(serrorText, ErrorLogger::ERR_ERROR);
@@ -793,7 +793,7 @@ void BSScript::Internal::VirtualMachine::ReturnFromLatent(unsigned int auiStackI
         {
             AutoMemContext memContext(MC_VM_SYSTEM, true, "", 0);
             char stext[1024];
-            BSsprintf(stext, 1024, string_3279, auiStackID);
+            BSsprintf(stext, 1024, str_error_Received_a_latent_return_for_stack, auiStackID);
             rkErrorLogger.PostError<char*>(stext, ErrorLogger::ERR_ERROR);
         }
     }

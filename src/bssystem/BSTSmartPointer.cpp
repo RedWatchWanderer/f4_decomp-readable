@@ -9,13 +9,13 @@
 namespace ns_BSTSmartPointerPrivate_IfHelperDummy {
 extern "C" __declspec(dllimport) void __stdcall DebugBreak();
 struct BSTSmartPointerPrivate_IfHelperDummy_Log;
-extern BSTSmartPointerPrivate_IfHelperDummy_Log string_1913;
-void BSprintf_char(BSTSmartPointerPrivate_IfHelperDummy_Log* log, const char* text);
+extern BSTSmartPointerPrivate_IfHelperDummy_Log str_Why_did_you_call_s;
+void BSprintf(BSTSmartPointerPrivate_IfHelperDummy_Log* log, const char* text);
 
 // Reasoned: the BSTSmartPointer "if helper" dummy: should never be called.
 void BSTSmartPointerPrivate_IfHelperDummy()
 {
-    BSprintf_char(&string_1913, "BSTSmartPointerPrivate::IfHelperDummy");
+    BSprintf(&str_Why_did_you_call_s, "BSTSmartPointerPrivate::IfHelperDummy");
     DebugBreak();
 }
 }   // namespace ns_BSTSmartPointerPrivate_IfHelperDummy

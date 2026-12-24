@@ -24,15 +24,15 @@ extern "C" __m128i hkInt64Vector4Impl_vec2x64_max_hkcdConvexCellsTree2D(__m128i 
 }   // namespace ns_hkInt64Vector4Impl_vec2x64_max_hkcdConvexCellsTree2D
 
 // @f4 0x142037ad0
-namespace ns_hkcdConvexCellsTree_ctor_hkcdConvexCellsTree2D {
+namespace ns_hkcdConvexCellsTree_ctor_hkcdPlanarGeometryPolygonCollection {
 typedef uint64_t code_t(...);
 typedef void *LPVOID;
 
 extern int hkMemoryRouter_s_memoryRouter;
 extern uint64_t PTR_hkcdPlanarEntity_vftable;
-extern uint64_t PTR_hkcdConvexCellsTree_vftable_2;
+extern uint64_t PTR_hkcdConvexCellsTree_vftable_hkcdPlanarGeometryPolygonCollection;
 extern "C" __declspec(dllimport) uint64_t TlsGetValue(...);
-uint64_t * hkcdPlanarGeometry_ctor_hkcdPlanarGeometry(uint64_t *a1,int64_t a2,int32_t a3,int64_t a4);
+uint64_t * hkcdPlanarGeometry_ctor_int(uint64_t *a1,int64_t a2,int32_t a3,int64_t a4);
 
 struct HkReferencedObject
 {
@@ -75,7 +75,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-uint64_t * hkcdConvexCellsTree_ctor_hkcdConvexCellsTree2D(uint64_t *a1,int64_t a2)
+uint64_t * hkcdConvexCellsTree_ctor_hkcdPlanarGeometryPolygonCollection(uint64_t *a1,int64_t a2)
 {
 
   int64_t *pl2;
@@ -91,14 +91,14 @@ uint64_t * hkcdConvexCellsTree_ctor_hkcdConvexCellsTree2D(uint64_t *a1,int64_t a
   }
   a1[2] = l4;
   pl5 = (int64_t *)0x0;
-  *a1 = (uint64_t)(&PTR_hkcdConvexCellsTree_vftable_2);
+  *a1 = (uint64_t)(&PTR_hkcdConvexCellsTree_vftable_hkcdPlanarGeometryPolygonCollection);
   *(3 + a1) = 0;
   HkAddReference((void *)a2);
   a1[4] = a2;
   pv3 = (LPVOID)(TlsGetValue(hkMemoryRouter_s_memoryRouter));
   l4 = (**(code_t **)(**(int64_t **)(0x58 + (int64_t)pv3) + 8)) (*(int64_t **)((int64_t)pv3 + 0x58),0x30);
   if (l4 != 0) {
-    pl5 = (int64_t *)hkcdPlanarGeometry_ctor_hkcdPlanarGeometry((uint64_t *)(l4),0,0,0);
+    pl5 = (int64_t *)hkcdPlanarGeometry_ctor_int((uint64_t *)(l4),0,0,0);
   }
   pl2 = (int64_t *)a1[3];
   if (((pl2 != (int64_t *)0x0) && (pl2 != pl5))) {
@@ -107,10 +107,10 @@ uint64_t * hkcdConvexCellsTree_ctor_hkcdConvexCellsTree2D(uint64_t *a1,int64_t a
   a1[3] = (uint64_t)(pl5);
   return a1;
 }
-}   // namespace ns_hkcdConvexCellsTree_ctor_hkcdConvexCellsTree2D
+}   // namespace ns_hkcdConvexCellsTree_ctor_hkcdPlanarGeometryPolygonCollection
 
 // @f4 0x142037c00
-namespace ns_hkcdConvexCellsTree_operator_delete_hkcdConvexCellsTree2D {
+namespace ns_hkcdConvexCellsTree_operator_delete_hkcdPlanarGeometryPolygonCollection {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -145,7 +145,7 @@ void hkcdConvexCellsTree_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkcdConvexCellsTree_operator_delete_hkcdConvexCellsTree2D
+}   // namespace ns_hkcdConvexCellsTree_operator_delete_hkcdPlanarGeometryPolygonCollection
 
 // @f4 0x142037c50
 namespace ns_hkcdConvexCellsTree2D_operator_delete {
@@ -186,10 +186,10 @@ void hkcdConvexCellsTree2D_operator_delete(GameObject* object, uint64_t index)
 }   // namespace ns_hkcdConvexCellsTree2D_operator_delete
 
 // @f4 0x142037ca0
-namespace ns_hkcdConvexCellsTree_scalar_deleting_dtor_hkcdConvexCellsTree2D {
+namespace ns_hkcdConvexCellsTree_scalar_deleting_dtor_hkcdPlanarGeometryPolygonCollection {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkcdConvexCellsTree_dtor_hkcdPlanarGeometrySimplifier(void* self);
+extern "C" void hkcdConvexCellsTree_dtor_hkcdPlanarGeometryPolygonCollection(void* self);
 
 struct Allocator {
     virtual void v0();
@@ -209,7 +209,7 @@ struct hkObj {
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
-    hkcdConvexCellsTree_dtor_hkcdPlanarGeometrySimplifier(self);
+    hkcdConvexCellsTree_dtor_hkcdPlanarGeometryPolygonCollection(self);
     if (flags & 1) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x28 : sz;
@@ -218,13 +218,13 @@ hkObj* target(hkObj* self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_hkcdConvexCellsTree_scalar_deleting_dtor_hkcdConvexCellsTree2D
+}   // namespace ns_hkcdConvexCellsTree_scalar_deleting_dtor_hkcdPlanarGeometryPolygonCollection
 
 // @f4 0x142037d00
 namespace ns_hkcdConvexCellsTree2D_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkcdConvexCellsTree_dtor_hkcdPlanarGeometrySimplifier(void* self);
+extern "C" void hkcdConvexCellsTree_dtor_hkcdPlanarGeometryPolygonCollection(void* self);
 
 struct Allocator {
     virtual void v0();
@@ -244,7 +244,7 @@ struct hkObj {
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
-    hkcdConvexCellsTree_dtor_hkcdPlanarGeometrySimplifier(self);
+    hkcdConvexCellsTree_dtor_hkcdPlanarGeometryPolygonCollection(self);
     if (flags & 1) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x30 : sz;

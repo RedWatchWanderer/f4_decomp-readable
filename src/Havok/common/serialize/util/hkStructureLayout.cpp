@@ -4,9 +4,12 @@
 #include <cstdint>
 #include <new>
 #include <intrin.h>
+#include <stdint.h>
+#include <xmmintrin.h>
+#include <emmintrin.h>
 
 // @f4 0x1417fa0a0
-namespace ns_hkStructureLayout_ctor_void {
+namespace ns_hkStructureLayout_ctor {
 struct Object;
 
 struct Object
@@ -16,15 +19,15 @@ struct Object
 
 extern int hkStructureLayout_HostLayoutRules;
 
-Object* hkStructureLayout_ctor_void(Object* apArg1)
+Object* hkStructureLayout_ctor(Object* apArg1)
 {
     apArg1->m0 = hkStructureLayout_HostLayoutRules;
     return apArg1;
 }
-}   // namespace ns_hkStructureLayout_ctor_void
+}   // namespace ns_hkStructureLayout_ctor
 
 // @f4 0x1417fa0c0
-namespace ns_hkStructureLayout_ctor_hkStructureLayout_LayoutRules {
+namespace ns_hkStructureLayout_ctor_LayoutRules {
 struct Object;
 struct Object2;
 
@@ -39,24 +42,24 @@ struct Object2
 };
 
 
-Object2* hkStructureLayout_ctor_hkStructureLayout_LayoutRules(Object2* apArg1, Object* apArg2)
+Object2* hkStructureLayout_ctor_LayoutRules(Object2* apArg1, Object* apArg2)
 {
     apArg1->m0 = apArg2->m0;
     return apArg1;
 }
-}   // namespace ns_hkStructureLayout_ctor_hkStructureLayout_LayoutRules
+}   // namespace ns_hkStructureLayout_ctor_LayoutRules
 
 // @f4 0x1417fa0d0
 namespace ns_hkStructureLayout_computeMemberOffsetsInplace {
 // src: PC_PDB_2019 0x1417fa0d0 (declaration types; members are read and written at byte offsets)
 
-uint8_t* hkMapBase_findKey_u_int64(uint8_t*, uint64_t);
+uint8_t* hkMapBase_findKey_uint64(uint8_t*, uint64_t);
 void retargetClassInplace(uint8_t*, uint8_t*, uint8_t*, uint32_t);
 
 void hkStructureLayout_computeMemberOffsetsInplace(uint8_t* self, uint8_t* a1, uint8_t* a2, uint32_t a3)
 {
     uint8_t* r0;
-    r0 = hkMapBase_findKey_u_int64(a2, (uint64_t)a1);
+    r0 = hkMapBase_findKey_uint64(a2, (uint64_t)a1);
     if (((int32_t)r0 > (int32_t)*(uint32_t*)(a2 + 0xc))) {
         retargetClassInplace(a1, self, a2, a3);
     }
@@ -232,7 +235,7 @@ void hkArrayBase_hkClass_clearAndDeallocate_hkStructureLayout(ValueBuffer* buffe
 }   // namespace ns_hkArrayBase_hkClass_clearAndDeallocate_hkStructureLayout
 
 // @f4 0x1417fa990
-namespace ns_hkArrayBase_hkClass_insertAt_hkMemoryAllocator_int_hkClass {
+namespace ns_hkArrayBase_hkClass_insertAt_hkStructureLayout {
 // src: PC_PDB_2019 0x1417fa990
 // hkArrayBase<hkClass*>::_insertAt
 // Inserts one element at the given index by forwarding to the counted overload.
@@ -258,10 +261,10 @@ void hkArrayBase<T>::_insertAt(hkMemoryAllocator& alloc, int i, T const& t)
 }
 
 template void hkArrayBase<hkClass*>::_insertAt(hkMemoryAllocator& alloc, int i, hkClass* const& t);
-}   // namespace ns_hkArrayBase_hkClass_insertAt_hkMemoryAllocator_int_hkClass
+}   // namespace ns_hkArrayBase_hkClass_insertAt_hkStructureLayout
 
 // @f4 0x1417fa9b0
-namespace ns_hkArrayBase_hkClass_insertAt_hkMemoryAllocator_int_hkClass_int {
+namespace ns_hkArrayBase_hkClass_insertAt_hkStructureLayout_2 {
 // src: PC_PDB_2019 0x1417fa9b0
 // No name is bound to this address in the shared symbol map, so the entry keeps
 // its placeholder name.
@@ -287,28 +290,28 @@ void hkArrayBase_hkClass_insertAt(hkArrayBase* pArray, hkMemoryAllocator& alloc,
 {
     hkArrayBase_hkClass_spliceInto(pArray, alloc, i, 0, t, count);
 }
-}   // namespace ns_hkArrayBase_hkClass_insertAt_hkMemoryAllocator_int_hkClass_int
+}   // namespace ns_hkArrayBase_hkClass_insertAt_hkStructureLayout_2
 
 // @f4 0x1417fa9d0
 namespace ns_hkArrayBase_hkClass_reserve_hkStructureLayout {
-struct HashSlot_1417f2490;
-struct HashTable_1417f2490;
+struct HashSlot;
+struct HashTable;
 
-struct HashSlot_1417fa9d0
+struct LocalHashSlot
 {
     uint32_t value;
 };
 
-struct HashTable_1417fa9d0
+struct LocalHashTable
 {
     int unk00;
     int unk04;
     int unk08;
     uint32_t count;
 };
-void hkArrayUtil_reserve(HashSlot_1417f2490*,void*,HashTable_1417f2490*,int,int);
+void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-HashSlot_1417fa9d0* hkArrayBase_hkClass_reserve_hkStructureLayout(HashTable_1417fa9d0* table, HashSlot_1417fa9d0* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkClass_reserve_hkStructureLayout(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
 {
     const int count = table->count & 0x3FFFFFFF;
     if (count < capacity)
@@ -316,7 +319,7 @@ HashSlot_1417fa9d0* hkArrayBase_hkClass_reserve_hkStructureLayout(HashTable_1417
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot_1417f2490*)slot, key, (HashTable_1417f2490*)table, capacity, 8);
+        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
     }
     else
     {
@@ -487,11 +490,11 @@ struct Object2
     unsigned char m0; // +0x0
 };
 
-int hkMapBase_findKey_u_int64(void*, void*, void*);
+int hkMapBase_findKey_uint64(void*, void*, void*);
 
 void* hkPointerMap_hkClass_int_hkContainerHeapAllocator_hasKey(Object* apArg1, Object2* apArg2, void* apArg3)
 {
-    apArg2->m0 = (hkMapBase_findKey_u_int64(apArg1, apArg3, apArg3) <= apArg1->mc);
+    apArg2->m0 = (hkMapBase_findKey_uint64(apArg1, apArg3, apArg3) <= apArg1->mc);
     return apArg2;
 }
 }   // namespace ns_hkPointerMap_hkClass_int_hkContainerHeapAllocator_hasKey
@@ -556,3 +559,15 @@ hkResult hkArray<hkClass*, hkContainerTempAllocator>::reserve(int size) {
     return reserveImpl(size);
 }
 }   // namespace ns_hkArray_hkClass_hkContainerTempAllocator_reserve
+
+// @f4 0x142ae1e70
+namespace ns_init_hkStructureLayout_HostLayoutRules {
+extern int32_t endianChecker;
+extern bool    hkStructureLayout_HostLayoutRules_m_littleEndian;
+
+// Static initialiser: whether the configured mode is 1.
+void init_hkStructureLayout_HostLayoutRules()
+{
+    hkStructureLayout_HostLayoutRules_m_littleEndian = endianChecker == 1;
+}
+}   // namespace ns_init_hkStructureLayout_HostLayoutRules

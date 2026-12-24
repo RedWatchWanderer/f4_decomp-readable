@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 
 // @f4 0x140b9daf0
-namespace ns_lambda_3917b636_operator_call_PipboySpecialMenu {
+namespace ns_PipboySpecialMenu_lambda_3917b636_operator_call {
 struct ResourceEntry;
 struct ResourceQueue;
 
@@ -17,26 +17,26 @@ struct ResourceCache
     }
 };
 
-extern ResourceCache* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(ResourceQueue* queue, ResourceEntry* entry, uint32_t priority);
+extern ResourceCache* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(ResourceQueue* queue, ResourceEntry* entry, uint32_t priority);
 
 struct ResourceVisitor
 {
     uint32_t priority;
 
-    bool lambda_3917b636_operator_call_PipboySpecialMenu(ResourceEntry* const& entry) const;
+    bool PipboySpecialMenu_lambda_3917b636_operator_call(ResourceEntry* const& entry) const;
 };
 
-bool ResourceVisitor::lambda_3917b636_operator_call_PipboySpecialMenu(ResourceEntry* const& entry) const
+bool ResourceVisitor::PipboySpecialMenu_lambda_3917b636_operator_call(ResourceEntry* const& entry) const
 {
     if (entry)
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->Queue(), entry, priority);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->Queue(), entry, priority);
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_PipboySpecialMenu
+}   // namespace ns_PipboySpecialMenu_lambda_3917b636_operator_call
 
 // @f4 0x140b9db40
-namespace ns_lambda_4b841932_operator_call_PipboySpecialMenu {
+namespace ns_PipboySpecialMenu_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -44,23 +44,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_PipboySpecialMenu(void* context, ManagedObject* const& object)
+bool PipboySpecialMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_PipboySpecialMenu
+}   // namespace ns_PipboySpecialMenu_lambda_4b841932_operator_call
 
 // @f4 0x140b9db90
 namespace ns_PipboySpecialMenu_ctor {
@@ -85,62 +85,62 @@ ConstructedObject* PipboySpecialMenu_ctor(ConstructedObject* object)
 }   // namespace ns_PipboySpecialMenu_ctor
 
 // @f4 0x140b9e150
-namespace ns_lambda_a14ac271_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboySpecialMenu_lambda_a14ac271_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_a14ac271_operator_call(unsigned int* apValue, void** appObject)
+bool PipboySpecialMenu_lambda_a14ac271_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_a14ac271_operator_call
+}   // namespace ns_PipboySpecialMenu_lambda_a14ac271_operator_call
 
 // @f4 0x140b9e1d0
-namespace ns_lambda_532d518a_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboySpecialMenu_lambda_532d518a_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_532d518a_operator_call(unsigned int* apValue, void** appObject)
+bool PipboySpecialMenu_lambda_532d518a_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_532d518a_operator_call
+}   // namespace ns_PipboySpecialMenu_lambda_532d518a_operator_call
 
 // @f4 0x140b9e260
-namespace ns_lambda_1cca686d_operator_call {
+namespace ns_PipboySpecialMenu_lambda_1cca686d_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_1cca686d_operator_call(void*, void** handle)
+bool PipboySpecialMenu_lambda_1cca686d_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_1cca686d_operator_call
+}   // namespace ns_PipboySpecialMenu_lambda_1cca686d_operator_call
 
 // @f4 0x140b9e280
-namespace ns_lambda_1cca686d_helper_func_cdecl {
+namespace ns_PipboySpecialMenu_lambda_1cca686d_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_1cca686d_helper_func_cdecl(EventSink* sink)
+bool PipboySpecialMenu_lambda_1cca686d_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_1cca686d_helper_func_cdecl
+}   // namespace ns_PipboySpecialMenu_lambda_1cca686d_helper_func_cdecl
 
 // @f4 0x140b9e2d0
-namespace ns_lambda_1b68f48c_operator_call {
+namespace ns_PipboySpecialMenu_lambda_1b68f48c_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -148,26 +148,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_1b68f48c_operator_call(void* context, ManagedObject* const& object)
+bool PipboySpecialMenu_lambda_1b68f48c_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_1b68f48c_operator_call
+}   // namespace ns_PipboySpecialMenu_lambda_1b68f48c_operator_call
 
 // @f4 0x140b9e320
-namespace ns_lambda_1b68f48c_helper_func_cdecl {
+namespace ns_PipboySpecialMenu_lambda_1b68f48c_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -175,28 +175,28 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_1b68f48c_helper_func_cdecl(ManagedObject* const& object)
+bool PipboySpecialMenu_lambda_1b68f48c_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_1b68f48c_helper_func_cdecl
+}   // namespace ns_PipboySpecialMenu_lambda_1b68f48c_helper_func_cdecl
 
 // @f4 0x140b9e380
 namespace ns_PipboySpecialData_ForEachSpecial_lambda_6d65ffce {
 extern "C" uint32_t PipboyArray_GetSize(const void* obj);
-extern "C" void lambda_6d65ffce_operator_call(void* self, void* item);
+extern "C" void PipboySpecialMenu_lambda_6d65ffce_operator_call(void* self, void* item);
 
 struct ObjectWithValue28 {
     uint64_t unk00[20];
@@ -216,7 +216,7 @@ extern "C" void PipboySpecialData_ForEachSpecial_lambda_6d65ffce(ObjectWithValue
         do {
             SubObject* obj = static_cast<SubObject*>(self->unkA0);
             void* item = obj->unk18[i];
-            lambda_6d65ffce_operator_call(param_rdx, item);
+            PipboySpecialMenu_lambda_6d65ffce_operator_call(param_rdx, item);
             ++i;
         } while (i < PipboyArray_GetSize(self->unkA0));
     }
@@ -225,7 +225,7 @@ extern "C" void PipboySpecialData_ForEachSpecial_lambda_6d65ffce(ObjectWithValue
 
 // @f4 0x140b9e3f0
 namespace ns_PipboyObject_GetPrimitiveMember_PipboySpecialMenu {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
 
@@ -240,7 +240,7 @@ struct ScatterTable {
     __forceinline ScatterEntry* find(const uint64_t& key)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, key, 0);
         ScatterEntry* result = 0;
         if (entries) {
             ScatterEntry* e = &entries[hash & (capacity - 1)];
@@ -364,37 +364,37 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboySpecialMenu
 
 // @f4 0x142a89490
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialMenu {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboySpecialMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialMenu();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboySpecialMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialMenu()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboySpecialMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialMenu);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboySpecialMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialMenu
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboySpecialMenu
 
 // @f4 0x142a894a0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialMenu_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboySpecialMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialMenu_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboySpecialMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialMenu_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboySpecialMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialMenu_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboySpecialMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialMenu_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboySpecialMenu
 
 // @f4 0x142a894b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialMenu_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboySpecialMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialMenu_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboySpecialMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialMenu_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboySpecialMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialMenu_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboySpecialMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialMenu_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboySpecialMenu
 
 // @f4 0x142a894c0
 namespace ns_init_DEG_15_PipboySpecialMenu {
@@ -422,11 +422,11 @@ void init_DEG_1_PipboySpecialMenu()
 // @f4 0x142a89500
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboySpecialMenu {
 extern unsigned char EmptyIdentifierSC_PipboySpecialMenu[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_PipboySpecialMenu()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_PipboySpecialMenu, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboySpecialMenu, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboySpecialMenu
 
@@ -509,7 +509,7 @@ void init_bhkConvert_vHk2BSScaleSC_PipboySpecialMenu()
 
 // @f4 0x142bcf7a0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboySpecialMenu {
-extern unsigned char BSTSingletonSDMBase_pinstanceS_3[];
+extern unsigned char BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 typedef void (*CleanupFn)(int*);
 typedef int* EntryPair[2];
@@ -518,7 +518,7 @@ typedef int* EntryPair[2];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboySpecialMenu()
 {
     int count = 0x1FFFFF;
-    EntryPair* entry = (EntryPair*)BSTSingletonSDMBase_pinstanceS_3;
+    EntryPair* entry = (EntryPair*)BSTSingletonSDMBase_pinstanceS_Pathing;
     do
     {
         int* object = (*--entry)[0];
@@ -532,28 +532,28 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboySpecialMenu
 
 // @f4 0x142bcf800
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialMenu {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboySpecialMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialMenu()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboySpecialMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialMenu
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboySpecialMenu
 
 // @f4 0x142bcf810
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialMenu_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboySpecialMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialMenu_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboySpecialMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialMenu_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboySpecialMenu
 
 // @f4 0x142bcf820
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialMenu_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboySpecialMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialMenu_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboySpecialMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialMenu_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboySpecialMenu

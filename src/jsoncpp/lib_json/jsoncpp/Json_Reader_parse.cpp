@@ -113,7 +113,7 @@ private:
 };
 
 // JsonCpp's shared nesting-depth counter.
-extern int stackDepth_g_jsoncpp;
+extern int stackDepth_g;
 
 inline bool Reader::parse(const std::string& document, Value& root, bool collectComments) {
   document_ = document;
@@ -149,7 +149,7 @@ inline bool Reader::parse(const char* beginDoc,
     nodes_.pop();
   nodes_.push(&root);
 
-  stackDepth_g_jsoncpp = 0;
+  stackDepth_g = 0;
   bool successful = readValue();
   Token token;
   skipCommentTokens(token);

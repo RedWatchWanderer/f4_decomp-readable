@@ -667,10 +667,10 @@ extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
 // The singleton's instance pointer, read at its use through its placeholder because the checker binds only
 // placeholders: the zero-initialised function-local static pinstanceS of the singleton base (src: PDB 1.10.155).
-extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_71;
+extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 
 // `anonymous namespace'::CompareObjects (src: PDB 1.10.155): the shared map has no name at this address.
-bool CompareObjects_TESBoundObject_TESBoundObject(TESBoundObject* apObj1, TESBoundObject* apObj2);
+bool CompareObjects(TESBoundObject* apObj1, TESBoundObject* apObj2);
 
 namespace
 {
@@ -728,11 +728,11 @@ BSContainer::ForEachResult lambda_f3bea1f7320754c139bffade9fbe4700::operator()(c
 
         BGSInventoryItem::CheckStackIDFunctor findStackFunctor(uistackcount);
         BGSInventoryItem::SetHealthFunctor setHealthFunctor(fnewHealth);
-        arHitActor.FindAndWriteStackDataForInventoryItem(parmorObj, findStackFunctor, setHealthFunctor, CompareObjects_TESBoundObject_TESBoundObject, true);
+        arHitActor.FindAndWriteStackDataForInventoryItem(parmorObj, findStackFunctor, setHealthFunctor, CompareObjects, true);
 
         if (arStack.QExtra().IsBroken())
         {
-            BSTSingletonSDMBase_pinstanceS_71->UnequipObject(&arHitActor, BGSObjectInstanceT<TESObjectARMO>(parmorObj, 0), 1, 0, uistackcount, false, true,
+            BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipObject(&arHitActor, BGSObjectInstanceT<TESObjectARMO>(parmorObj, 0), 1, 0, uistackcount, false, true,
                                          false, false, 0);
 
             if (!arHitActor.IsDead(false))

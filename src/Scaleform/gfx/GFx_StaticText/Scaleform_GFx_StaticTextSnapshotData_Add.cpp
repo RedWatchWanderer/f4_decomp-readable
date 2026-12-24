@@ -321,10 +321,10 @@ public:
     class ArrayCharRefs
     {
     public:
-        void Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_StaticText_2(const void* pheapAddr, UPInt newSize);
+        void Scaleform_ArrayDataBase_ResizeNoConstruct_StaticTextSnapshotData(const void* pheapAddr, UPInt newSize);
         void PushBack(const CharRef& val)
         {
-            Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_StaticText_2(this, Size + 1);
+            Scaleform_ArrayDataBase_ResizeNoConstruct_StaticTextSnapshotData(this, Size + 1);
             new (&Data[Size - 1]) CharRef(val);
         }
         CharRef* Data;

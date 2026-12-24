@@ -6,7 +6,7 @@
 
 extern char MemoryManager_Instance_cbuffer;      // memory manager heap
 extern uint32_t MemoryManager_Instance_uiinitFence;  // memory manager init state
-extern void *BSTSingletonSDMBase_pinstanceS_45;     // VM singleton pointer
+extern void *BSTSingletonSDMBase_pinstanceS_GameVM;     // VM singleton pointer
 
 inline void *operator new(size_t, void *p) { return p; }
 inline void operator delete(void *, void *) {}
@@ -84,7 +84,7 @@ bool GameScript_latentMem_ObjectReference_ForceRemoveRagdollFromWorld(RefCounted
     if (pending != 0) {
         _InterlockedIncrement(reinterpret_cast<long *>(&pending->refCount));
     }
-    bool queued = GameVM_QueuePostRenderCall(BSTSingletonSDMBase_pinstanceS_45, &pending);
+    bool queued = GameVM_QueuePostRenderCall(BSTSingletonSDMBase_pinstanceS_GameVM, &pending);
     GameScript::DelayFunctor *released = pending;
     if (released != 0 && _InterlockedDecrement(reinterpret_cast<long *>(&released->refCount)) == 0) {
         delete released;

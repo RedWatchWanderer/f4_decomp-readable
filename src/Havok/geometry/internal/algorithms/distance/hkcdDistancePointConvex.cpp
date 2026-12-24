@@ -23,7 +23,7 @@ namespace ns_dualGJK_init {
 #define HKMASKALIGN_SPECIAL_MEMBERS   // the table is 16-byte aligned, as the SDK declares it
 
 // the constant the SDK's source holds as g_zeroMax (a hkVector4f of this unit)
-extern "C" { extern const hkVector4f g_zeroMax_hkcdDistancePointConvex; }
+extern "C" { extern const hkVector4f g_zeroMax; }
 
 // src: PC_PDB_2019 0x1418902e0 (function name)
 // @f4-second-body 0x1418902e0
@@ -76,8 +76,8 @@ void dualGJK_init(const hkVector4f& x, const hkVector4f* __restrict planes, int 
 
     hkSimdReal maxDist;
     findFurthestPlaneAndDistance(x, planes, numPlanes, activePlanesOut[0], maxDist);
-    activePlanesOut[1] = g_zeroMax_hkcdDistancePointConvex;
-    activePlanesOut[2] = g_zeroMax_hkcdDistancePointConvex;
+    activePlanesOut[1] = g_zeroMax;
+    activePlanesOut[2] = g_zeroMax;
     x1Out.setXYZ_W(x, hkSimdReal::getConstant<HK_QUADREAL_1>());
 }
 }   // namespace ns_dualGJK_init
@@ -99,8 +99,8 @@ namespace ns_dualGJK_iteration {
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdDistancePointConvex
 
-extern hkVector4f g_zeroMax_hkcdDistancePointConvex; // g_zeroMax, the file-static zero-max plane
-extern hkSimdFloat32 g_eps_addPlane_hkcdDistancePointConvex; // g_eps_addPlane, the file-static add-plane epsilon
+extern hkVector4f g_zeroMax; // g_zeroMax, the file-static zero-max plane
+extern hkSimdFloat32 g_eps_addPlane; // g_eps_addPlane, the file-static add-plane epsilon
 
 // src: Havok 2014.1.0 SDK, hkMatrix3f.h
 __forceinline void projectPointOntoThreePlanes(hkVector4fParameter x, hkVector4fParameter plane1, hkVector4fParameter plane2, hkVector4fParameter plane3, hkVector4f& lambdas, hkVector4f* __restrict intersectingPointOut)
@@ -188,7 +188,7 @@ __forceinline void findFurthestPlaneAndDistance(hkVector4fParameter x0, const hk
 bool dualGJK_iteration(const hkVector4f& x0, const hkVector4f* __restrict planes, int numPlanes, hkVector4f* __restrict activePlanesInOut, int& numActiveInOut, hkVector4f& lambdasOut, hkVector4f& xpOut)
 {
 	hkVector4f dots;
-	hkVector4UtilImpl<hkFloat32>::dot4_1vs4(x0, activePlanesInOut[0], activePlanesInOut[1], activePlanesInOut[2], g_zeroMax_hkcdDistancePointConvex, dots);
+	hkVector4UtilImpl<hkFloat32>::dot4_1vs4(x0, activePlanesInOut[0], activePlanesInOut[1], activePlanesInOut[2], g_zeroMax, dots);
 	switch (numActiveInOut)
 	{
 	case 1:
@@ -216,13 +216,13 @@ bool dualGJK_iteration(const hkVector4f& x0, const hkVector4f* __restrict planes
 	lambdasOutOnRemove = lambdasOut;
 	lambdasOutOnRemove.setComponent(ixMin, lambdasOut.getComponent(numActiveInOut - 1));
 	lambdasOutOnRemove.setComponent(numActiveInOut - 1, hkSimdFloat32::getConstant<HK_QUADREAL_MINUS_MAX>());
-	activePlanesInOut[numActiveInOut - 1].setSelect(removeOne, g_zeroMax_hkcdDistancePointConvex, activePlanesInOut[numActiveInOut - 1]);
+	activePlanesInOut[numActiveInOut - 1].setSelect(removeOne, g_zeroMax, activePlanesInOut[numActiveInOut - 1]);
 	lambdasOut.setSelect(removeOne, lambdasOutOnRemove, lambdasOut);
 	numActiveInOut -= (removeOne.getMask() & 1);
 	hkSimdFloat32 maxDist;
 	hkVector4f maxPlane;
 	findFurthestPlaneAndDistance(xpOut, planes, numPlanes, maxPlane, maxDist);
-	hkVector4fComparison addOne = maxDist.greater(g_eps_addPlane_hkcdDistancePointConvex);
+	hkVector4fComparison addOne = maxDist.greater(g_eps_addPlane);
 	hkVector4f negLambdas;
 	negLambdas.setNeg<4>(lambdasOut);
 	hkVector4f negRevLambdas;

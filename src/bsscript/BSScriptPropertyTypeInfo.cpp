@@ -112,7 +112,7 @@ struct BSScriptVariable {
 extern "C" void BSFixedString_ctor_char(BSFixedString* self, const char* name);
 
 // Assigns a fixed string, keeping the interned entry alive.  src: reasoned name
-extern "C" BSFixedString* BSFixedString_operator_assign_BSFixedString(BSFixedString* self, const BSFixedString* other);
+extern "C" BSFixedString* BSFixedString_operator_assign(BSFixedString* self, const BSFixedString* other);
 
 // The one-time empty name, its construction flag and the destructor the exit handler runs.
 extern "C" BSFixedString BSFixedString_QEmptyString_empty;
@@ -139,7 +139,7 @@ void AutoPropGetFunction::GetParam(uint32_t index, BSFixedString* name, BSScript
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(reinterpret_cast<void (__cdecl*)(void)>(&atexit_BSFixedString_QEmptyString_empty_address));
     }
-    BSFixedString_operator_assign_BSFixedString(name, &BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(name, &BSFixedString_QEmptyString_empty);
     *value = BSScriptVariable();
 }
 
@@ -242,7 +242,7 @@ uint32_t GetUserFlags(const AutoPropGetFunction*)
 // @f4 0x14276d7f0
 namespace ns_BSScript_Internal_AutoPropGetFunction_GetDocString {
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -253,7 +253,7 @@ void* BSScript_Internal_AutoPropGetFunction_GetDocString()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -301,12 +301,12 @@ bool BSScript_Internal_AutoPropGetFunction_TranslateIPToLineNumber(void* unk1, v
 
 // @f4 0x14276da50
 namespace ns_BSScript_Internal_AutoPropGetFunction_GetVarNameForStackIndex {
-extern const char string_2[];
+extern const char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 
 void BSFixedString_ctor_char(void*, const char*);
-void BSFixedString_operator_assign_BSFixedString(void*, void*);
+void BSFixedString_operator_assign(void*, void*);
 void atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
@@ -314,10 +314,10 @@ uint8_t BSScript_Internal_AutoPropGetFunction_GetVarNameForStackIndex(void*, voi
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign_BSFixedString(object, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(object, BSFixedString_QEmptyString_empty);
     return 0;
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_GetVarNameForStackIndex
@@ -419,11 +419,11 @@ uint32_t GetParamCount(const Internal::AutoPropSetFunction*)
 // @f4 0x14276db30
 namespace ns_BSScript_Internal_AutoPropSetFunction_GetParam {
 extern "C" {
-void BSFixedString_operator_assign_BSFixedString(void* dest, const void* src);
+void BSFixedString_operator_assign(void* dest, const void* src);
 void BSFixedString_ctor_char(void* dest, const void* src);
 void atexit_atonexit(void* arg);
 extern char sDefaultAutoSetParamNameC[];
-extern char string_2[];
+extern char str_empty[];
 extern char BSFixedString_QEmptyString_empty[];
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
 extern char atexit_BSFixedString_QEmptyString_empty_address[];
@@ -444,17 +444,17 @@ struct AutoPropSetFunction {
 void BSScript::Internal::AutoPropSetFunction::Invoke(int switchVal, void* dest, unsigned __int64* out)
 {
     if (!switchVal) {
-        BSFixedString_operator_assign_BSFixedString(dest, sDefaultAutoSetParamNameC);
+        BSFixedString_operator_assign(dest, sDefaultAutoSetParamNameC);
         *out = this->value;
         return;
     }
     unsigned int guard = BSFixedString_QEmptyString_local_static_guard;
     if (!(guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard = guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
-    BSFixedString_operator_assign_BSFixedString(dest, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(dest, BSFixedString_QEmptyString_empty);
     union { unsigned __int64 value; unsigned int tag; } result;
     result.value = 0;
     result.tag = 0;
@@ -555,7 +555,7 @@ uint32_t GetUserFlags(const AutoPropSetFunction*)
 // @f4 0x14276dc40
 namespace ns_BSScript_Internal_AutoPropSetFunction_GetDocString {
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -566,7 +566,7 @@ void* BSScript_Internal_AutoPropSetFunction_GetDocString()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -622,13 +622,13 @@ struct Object
 extern "C" {
 extern Object sDefaultAutoSetParamNameC;
 extern Object BSFixedString_QEmptyString_empty;
-extern const char string_2[];
+extern const char str_empty[];
 extern uint8_t atexit_BSFixedString_QEmptyString_empty_address;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 
 void BSFixedString_ctor_char(Object* self, const char* text);
 void atexit_atonexit(void* object);
-void BSFixedString_operator_assign_BSFixedString(void* target, const Object* name);
+void BSFixedString_operator_assign(void* target, const Object* name);
 }
 
 bool BSScript_Internal_AutoPropSetFunction_GetVarNameForStackIndex(void* context, uint32_t flag, void* target)
@@ -636,17 +636,17 @@ bool BSScript_Internal_AutoPropSetFunction_GetVarNameForStackIndex(void* context
     bool result = flag != 0;
     if (result)
     {
-        BSFixedString_operator_assign_BSFixedString(target, &sDefaultAutoSetParamNameC);
+        BSFixedString_operator_assign(target, &sDefaultAutoSetParamNameC);
     }
     else
     {
         if (!(BSFixedString_QEmptyString_local_static_guard & 1))
         {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
         }
-        BSFixedString_operator_assign_BSFixedString(target, &BSFixedString_QEmptyString_empty);
+        BSFixedString_operator_assign(target, &BSFixedString_QEmptyString_empty);
     }
     return result;
 }
@@ -690,7 +690,7 @@ namespace BSScript { class TypeInfo; }
 
 extern char BSScript_Internal_AutoPropGetFunction_vftable[];
 
-void* BSFixedString_ctor_BSFixedString(void* self, BSFixedString const&);
+void* BSFixedString_ctor_2(void* self, BSFixedString const&);
 
 namespace BSScript {
 namespace Internal {
@@ -715,8 +715,8 @@ BSScript::Internal::AutoPropGetFunction::AutoPropGetFunction(BSFixedString const
 {
     unk08 = 0;
     ((void**)this)[0] = (void*)BSScript_Internal_AutoPropGetFunction_vftable;
-    BSFixedString_ctor_BSFixedString(&sObjName, asObjName);
-    BSFixedString_ctor_BSFixedString(&sPropName, asPropName);
+    BSFixedString_ctor_2(&sObjName, asObjName);
+    BSFixedString_ctor_2(&sPropName, asPropName);
     kRetType.unk00 = *(const uint64_t*)((const uint8_t*)&akType + 0x0);
     uiVarIndex = (unsigned int)auiVarIndex;
 }
@@ -732,7 +732,7 @@ namespace BSScript { class TypeInfo; }
 
 extern char BSScript_Internal_AutoPropSetFunction_vftable[];
 
-void* BSFixedString_ctor_BSFixedString(void* self, BSFixedString const&);
+void* BSFixedString_ctor_2(void* self, BSFixedString const&);
 
 namespace BSScript {
 namespace Internal {
@@ -757,8 +757,8 @@ BSScript::Internal::AutoPropSetFunction::AutoPropSetFunction(BSFixedString const
 {
     unk08 = 0;
     ((void**)this)[0] = (void*)BSScript_Internal_AutoPropSetFunction_vftable;
-    BSFixedString_ctor_BSFixedString(&sObjName, asObjName);
-    BSFixedString_ctor_BSFixedString(&sPropName, asPropName);
+    BSFixedString_ctor_2(&sObjName, asObjName);
+    BSFixedString_ctor_2(&sPropName, asPropName);
     kParamType.unk00 = *(const uint64_t*)((const uint8_t*)&akType + 0x0);
     uiVarIndex = (unsigned int)auiVarIndex;
 }
@@ -935,7 +935,7 @@ void init_BSScript_sDefaultAutoSetParamNameC()
 
 // @f4 0x142b48f00
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptPropertyTypeInfo {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptPropertyTypeInfo[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -943,7 +943,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptPropertyTypeInfo();
 
 void init_BSScript_Constants_sEmptyStateNameC_BSScriptPropertyTypeInfo()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptPropertyTypeInfo, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptPropertyTypeInfo, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptPropertyTypeInfo);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptPropertyTypeInfo
@@ -998,7 +998,7 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptPropertyTypeInfo()
 
 // @f4 0x142b48fc0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptPropertyTypeInfo {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptPropertyTypeInfo[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1006,7 +1006,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptPropertyType
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptPropertyTypeInfo()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptPropertyTypeInfo, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptPropertyTypeInfo, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptPropertyTypeInfo);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptPropertyTypeInfo

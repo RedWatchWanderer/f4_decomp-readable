@@ -1,633 +1,312 @@
 // Functions of game/ai/combat/CombatBehaviorFlee in the original source (src: PDB 1.10.155).
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "NiRefObject.h"
-#include "NiPoint3.h"
 #include "MemoryManager.h"
-#include <intrin.h>
-#include <xmmintrin.h>
-#include "BSScrapArray.h"
+#include "BSTArray.h"
+#include "NiPoint3.h"
 
-// @f4 0x14113ac90
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_CombatBehaviorFleeToAlly_Enter {
-#define BSTARRAY_SPECIAL_MEMBERS
+// @f4 0x14113e460
+namespace ns_CombatBehaviorTreeHide_Initialize {
+// CombatBehaviorTreeHide, virtual function slot 0: builds the hiding behavior tree.
+// src: RTTI (node, expression and behavior class names), strings in the executable (node names)
 
-class HandleManager;
-class TESObjectWEAP;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
 
-class BSHandleRefObject : public NiRefObject
-{
+class BSFixedString {
 public:
-	void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-	void DecRefCount()
-	{
-		if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-			DeleteThis();
-	}
-	uint32_t QHandleEntryIndex() const { return m_uiRefCount >> 11; }
+    BSFixedString(const char* text) throw();
+    ~BSFixedString() throw();
+    BSFixedString& BSFixedString_operator_assign_2(const BSFixedString& other) throw();
+    const char* data;
+};
+int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw();
+
+class TESObjectREFR;
+class CombatBlackboardFlag;
+extern CombatBlackboardFlag HidingBlackboardFlag;
+
+// Angle to turn by when hiding, and how close to the player to hide.
+extern float DEG_180_CombatBehaviorFlee;
+extern float fCombatHidePlayerTeammateDistanceMin_uValue_str;
+
+class ActorState {
+public:
+    virtual void Unk00();
+};
+class ActorValueOwner {
+public:
+    virtual void Unk00();
+};
+// Two bases, so that pointers to its members carry an adjustment.
+class Actor : public ActorState, public ActorValueOwner {
+public:
+    bool Actor_IsPlayerTeammate() const;
 };
 
-class TESForm
-{
-public:
-	virtual ~TESForm();
-	uint8_t pad08[0x18];
-};
+// Gives the reference to hide near.
+TESObjectREFR* GetPlayer();
 
-class BGSWorldLocation
-{
-public:
-	NiPoint3 kLocation;
-	void* pWorldSpace;
-};
+class CombatBehaviorTreeNode_ctor_;
+void CombatBehaviorTreeNode_AddChild(CombatBehaviorTreeNode_ctor_* parent, CombatBehaviorTreeNode_ctor_* child) throw();
 
-class TESObjectREFR : public TESForm
-{
+// The base tree node; its constructor is the function at 0x1410cb900.
+class CombatBehaviorTreeNode_ctor_ {
 public:
-	BGSWorldLocation GetWorldLocation() const;
-};
-class BGSEquipIndex
-{
-public:
-	BGSEquipIndex& operator=(const BGSEquipIndex& a) { uiIndex = a.uiIndex; return *this; }
-	uint32_t uiIndex;
-};
+    CombatBehaviorTreeNode_ctor_() throw();
+    virtual void Unk00();
 
-enum ATTACK_STATE_ENUM
-{
-	ATTACK_STATE_2 = 2
-};
+    void* operator new(size_t size) throw() {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    }
 
-class Actor : public TESObjectREFR, public BSHandleRefObject
-{
+    BSFixedString name;
+    CombatBehaviorTreeNode_ctor_* parent;
+    CombatBehaviorTreeNode_ctor_** children;
+    uint32_t childCount;
+    uint32_t childCapacity;
+};
+typedef CombatBehaviorTreeNode_ctor_ TreeNode;
+
+class CombatBehaviorTree {};
+
+class CombatBehaviorHide;
+class CombatBehaviorFaceAngle;
+class CombatBehaviorTrackTarget;
+class CombatBehaviorParallel;
+class CombatBehaviorForceSuccess;
+class CombatBehaviorFlee;
+class CombatBehaviorMoveToReference;
+class CombatBehaviorFleeToCover;
+class CombatBehaviorSequence;
+class CombatBehaviorRepeat;
+class CombatBehaviorEnableBlackboardFlag;
+class CombatBehaviorContextHide;
+class NextChildSelector;
+template <class S> class CombatBehaviorFallbackSelector;
+
+template <class C, class F>
+class CombatBehaviorMemberFunc {
 public:
-	bool DoesSwim() const;   // a flag of the actor's race/process data (unbound in the map)
-	float GetRadius() const;
+    CombatBehaviorMemberFunc(F f) : func(f) {}
+    F func;
+};
+template <class F>
+class CombatBehaviorFunc {
+public:
+    CombatBehaviorFunc(F f) : func(f) {}
+    F func;
+};
+template <class E>
+class CombatBehaviorExpression : public E {
+public:
+    CombatBehaviorExpression(const E& e) : E(e) {}
 };
 
 template <class T>
-class NiPointer
-{
+class CombatBehaviorTreeNodeObject : public TreeNode {
 public:
-	NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-	__forceinline NiPointer& operator=(T* apObject)
-	{
-		T* pOld = m_pObject;
-		if (pOld != apObject)
-		{
-			if (apObject)
-				apObject->IncRefCount();
-			m_pObject = apObject;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	NiPointer& operator=(const NiPointer& arPointer) { return operator=(arPointer.m_pObject); }
-	operator T*() const { return m_pObject; }
-	T* operator->() const { return m_pObject; }
-
-	T* m_pObject;
+    CombatBehaviorTreeNodeObject() {}
+    virtual void Unk00();
 };
-
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
+template <class T, class A>
+class CombatBehaviorTreeNodeObject1 : public TreeNode {
 public:
-	enum
-	{
-		INDEX_MASK = (1 << INDEX_BITS) - 1,
-		AGE_MASK = ((1 << AGE_BITS) - 1) << INDEX_BITS,
-		IN_USE_BIT = 1 << (INDEX_BITS + AGE_BITS)
-	};
-
-	bool IsInUse() const { return (iBits & IN_USE_BIT) != 0; }
-	uint32_t QAge() const { return iBits & AGE_MASK; }
-
-	uint32_t iBits;
+    CombatBehaviorTreeNodeObject1(const A& a) : arg(a) {}
+    virtual void Unk00();
+    A arg;
 };
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
+template <class T, class A, class B>
+class CombatBehaviorTreeNodeObject2 : public TreeNode {
 public:
-	BSPointerHandle(const BSPointerHandle& a) : hUntyped(a.hUntyped) {}
-	BSPointerHandle(const Handle& a) : hUntyped(a) {}
-	operator bool() const { return hUntyped.iBits != 0; }
-	Handle hUntyped;
+    CombatBehaviorTreeNodeObject2(const A& a, const B& b) : arg1(a), arg2(b) {}
+    virtual void Unk00();
+    A arg1;
+    B arg2;
 };
-
-extern const BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;   // the invalid handle
-
-typedef BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle21_5;
-
-// The handle manager's table entry, 0x10 bytes: the entry's handle bits, then the object.
-struct BSHandleEntry
-{
-	BSUntypedPointerHandle21_5 hBits;
-	BSHandleRefObject* pPointer;
-};
-
-extern BSHandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-
-template <class T, class Manager>
-class BSPointerHandleManagerInterface
-{
+template <class C>
+class CombatBehaviorTreeCreateContextNode : public TreeNode {
 public:
-	static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointerOut)
-	{
-		const uint32_t uiBits = arHandle.hUntyped.iBits;
-		if (uiBits)
-		{
-			const uint32_t uiIndex = uiBits & BSUntypedPointerHandle21_5::INDEX_MASK;
-			const uint32_t uiAge = uiBits & BSUntypedPointerHandle21_5::AGE_MASK;
-			BSHandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-			arSmartPointerOut = static_cast<T*>(rEntry.pPointer);
-			if (!rEntry.hBits.IsInUse() || rEntry.hBits.QAge() != uiAge || arSmartPointerOut->QHandleEntryIndex() != uiIndex)
-				arSmartPointerOut = 0;
-		}
-		else
-		{
-			arSmartPointerOut = 0;
-		}
-		return arSmartPointerOut != 0;
-	}
+    CombatBehaviorTreeCreateContextNode() {}
+    virtual void Unk00();
+};
+template <class E>
+class CombatBehaviorTreeConditionalNode : public TreeNode {
+public:
+    CombatBehaviorTreeConditionalNode(const E& e, bool f) : expr(e), flag(f) {}
+    virtual void Unk00();
+    E expr;
+    bool flag;
 };
 
-// A cached raw pointer, or (when there is none) the handle to resolve; stand-in name.
+void BSTArrayBase_dtor(BSTArrayBase* base) throw();
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator) throw();
+
+// A tree under construction: the node plus the children collected so far.
+// Its constructor is the function at 0x1410c95a0.
+class TreeBuilder_CombatBehaviorTree_AddNode {
+public:
+    TreeBuilder_CombatBehaviorTree_AddNode(const char* name, TreeNode* node) throw();
+    ~TreeBuilder_CombatBehaviorTree_AddNode() {
+        if (allocator.data) {
+            allocator.Deallocate();
+            base.size = 0;
+        }
+        BSTArrayBase_dtor(&base);
+        BSTArrayHeapAllocator_dtor(&allocator);
+    }
+    TreeBuilder_CombatBehaviorTree_AddNode& CombatBehaviorTree_TreeBuilder_operator_comma(const TreeBuilder_CombatBehaviorTree_AddNode& sibling) throw();
+    TreeBuilder_CombatBehaviorTree_AddNode& CombatBehaviorTree_TreeBuilder_operator_index(const TreeBuilder_CombatBehaviorTree_AddNode& children) throw();
+    TreeNode* CombatBehaviorTree_TreeBuilder_GetNode() throw();
+
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+typedef TreeBuilder_CombatBehaviorTree_AddNode TreeBuilder;
+void CombatBehaviorTree_CreateTree(CombatBehaviorTree* tree, TreeNode* root) throw();
+
 template <class T>
-struct ActorPtrOrHandle
-{
-	T* pPointer;
-	BSPointerHandle<T> hHandle;
-	ActorPtrOrHandle(T* apPointer, const BSUntypedPointerHandle<21,5>& ahHandle) : pPointer(apPointer), hHandle(ahHandle) {}
-};
-
-// Holds the resolved reference for the scope of the local (spAttacker in the PDB); stand-in name.
-template <class T>
-struct ActorSmartPtr
-{
-	NiPointer<T> spPointer;
-	T* pPointer;
-	ActorSmartPtr(const ActorPtrOrHandle<T>& ar)
-	{
-		if (ar.hHandle)
-		{
-			BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ar.hHandle, spPointer);
-			pPointer = spPointer;
-		}
-		else
-			pPointer = ar.pPointer;
-	}
-	operator T*() const { return pPointer; }
-};
-
-
-struct CombatBehaviorStackFrame
-{
-	uint64_t unk00;
-	uint32_t uiDataOffset;
-	uint32_t unk0c;
-};
-
-struct CombatBehaviorStack
-{
-	char* pDataBuffer;
-	uint64_t unk08;
-	uint32_t uiCapacity : 31;
-	uint32_t bLocal : 1;
-	uint32_t unk14;
-	union
-	{
-		CombatBehaviorStackFrame* pHeap;
-		CombatBehaviorStackFrame kLocal[1];
-	};
-
-	CombatBehaviorStackFrame* GetFrames() { return bLocal ? kLocal : pHeap; }
-	template <class T> T* GetData(uint32_t uiFrame) { return (T*)(pDataBuffer + GetFrames()[uiFrame].uiDataOffset); }
-
-	struct ObjectPtr
-	{
-		CombatBehaviorStack* pStack;
-		uint32_t uiIndex;
-
-		template <class T> T* Get() const { return pStack->GetData<T>(uiIndex); }
-	};
-};
-
-class CombatController
-{
-public:
-	uint8_t pad00[0x68];
-	BSPointerHandle<Actor> hAttacker;
-	BSPointerHandle<Actor> hTarget;
-	uint8_t pad70[0x178 - 0x70];
-	Actor* pCachedAttacker;
-	Actor* pCachedTarget;
-
-	ActorPtrOrHandle<Actor> GetAttacker() const
-	{
-		BSPointerHandle<Actor> h(hAttacker);
-		return ActorPtrOrHandle<Actor>(pCachedAttacker, pCachedAttacker ? BSUntypedPointerHandle_21_5_hNull : h.hUntyped);
-	}
-
-	ActorPtrOrHandle<Actor> GetTarget() const
-	{
-		BSPointerHandle<Actor> h(hTarget);
-		return ActorPtrOrHandle<Actor>(pCachedTarget, pCachedTarget ? BSUntypedPointerHandle_21_5_hNull : h.hUntyped);
-	}
-};
-
-struct CombatBehaviorTree
-{
-	uint8_t pad00[0x68];
-	CombatController* pController;
-};
-
-class CombatBehaviorThread
-{
-public:
-	void SetFailed(bool abFailed);
-	void Ascend();
-	CombatBehaviorStack::ObjectPtr GetCurrentObject() const { return kCurrentObject; }
-	CombatController* GetCombatController() const { return pTree->pController; }
-
-	uint8_t pad00[0x128];
-	CombatBehaviorStack::ObjectPtr kCurrentObject;
-	uint8_t pad138[0x158 - 0x138];
-	CombatBehaviorTree* pTree;
-};
-
-extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
-class RefCounted : public NiRefObject
-{
-public:
-	void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-	void DecRefCount()
-	{
-		unsigned int uiCount = _InterlockedDecrement((long*)&m_uiRefCount);
-		if (!uiCount)
-			DeleteThis();
-	}
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-// MemoryManager::UpdateInitState(char*, unsigned int*), protected static in the game.
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
-
-inline MemoryManager& GetMemoryManager()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
+inline TreeNode* CreateObject() {
+    return new CombatBehaviorTreeNodeObject<T>;
 }
 
-extern float AITimer_fTimer;
-
-class AITimer
-{
-public:
-	bool IsExpired() const { return AITimer_fTimer - fStart >= fEnd; }
-
-	float fStart;
-	float fEnd;
-};
-
-class CombatObject : public RefCounted
-{
-public:
-	__forceinline void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
-};
-
-class CombatCoverLocation : public RefCounted
-{
-};
-
-class CombatCoverSearch : public RefCounted
-{
-};
-
-class CombatCoverSearchResult : public RefCounted
-{
-public:
-	bool GetResult(NiPointer<CombatCoverLocation>& arspLocation);
-};
-
-class CombatPathController : public CombatObject
-{
-};
-
-class CombatEnterCoverPathController : public CombatPathController
-{
-public:
-	CombatEnterCoverPathController(CombatCoverLocation* apLocation, float af1, float af2, float af3, float af4);
-
-	uint8_t pad10[0x40 - 0x10];
-};
-
-template <class T>
-class CombatFlagsT
-{
-public:
-	CombatFlagsT() { kFlags = 0; }
-	CombatFlagsT(T aValue) : kFlags(aValue) {}
-
-	struct Value
-	{
-		Value() {}
-		Value(T aValue) : iValue(aValue) {}
-		Value& operator=(T aValue) { iValue = aValue; return *this; }
-		T iValue;
-	};
-	Value kFlags;
-};
-
-class CombatAimController : public CombatObject
-{
-public:
-	enum PRIORITY
-	{
-		PRIORITY_5 = 5
-	};
-
-	virtual void vf02();
-	virtual void vf03();
-	virtual void vf04();
-	virtual void vf05();
-	virtual void vf06();
-	virtual void vf07();
-	virtual void vf08();
-	virtual void vf09();
-	virtual void vf10();
-	virtual void vf11();
-	virtual void vf12();
-	virtual void vf13();
-
-	bool QFlag(uint32_t n) const { return (uiFlags >> n) & 1; }
-	bool IsNotFlag1() const { return !((uiFlags >> 1) & 1); }
-
-	uint8_t pad10[0x34 - 0x10];
-	uint32_t uiFlags;
-	AITimer Timer;
-};
-
-class CombatDisableAimController : public CombatAimController
-{
-public:
-	CombatDisableAimController(CombatController* apController, PRIORITY aePriority, CombatFlagsT<int> aFlags);
-
-};
-
-class CombatPathingRequestStandIn
-{
-public:
-	void SetFlag2(bool abSet) { if (abSet) ucFlagsDC |= 2; else ucFlagsDC &= ~2; }
-
-	uint8_t pad00[0xba];
-	uint16_t usFlagsBA;
-	uint8_t padbc[0xdc - 0xbc];
-	uint8_t ucFlagsDC;
-};
-
-class CombatPath : public CombatObject
-{
-public:
-	virtual void vf02();
-	virtual void vf03();
-	virtual void vf04();
-	virtual void Update();
-	virtual void vf06();
-	virtual void vf07();
-	virtual void vf08();
-	virtual void vf09();
-	virtual void vf0a();
-	virtual void vf0b();
-	virtual void vf0c();
-	virtual void vf0d();
-	virtual void vf0e();
-	virtual void vf0f();
-	virtual void vf10();
-	virtual CombatPathingRequestStandIn* GetRequest();   // slot 17 (+0x88)
-
-	enum SPEED
-	{
-		SPEED_5 = 5
-	};
-	static float CalculateSpeed(Actor* apActor, SPEED aeSpeed);
-	void AddPathController(CombatPathController* apController);
-	bool IsDone() const { return eState == 5 || eState == 6; }
-	bool IsFailed() const { return eState == 6; }
-
-	uint32_t unk10;
-	uint32_t eState;
-	uint32_t eLastState;
-};
-
-class CombatBehaviorFleeBase
-{
-public:
-	NiPointer<CombatPath> spPath;
-	NiPointer<CombatDisableAimController> spAimController;
-};
-
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	uint32_t uiThreadID;
-	volatile uint32_t uiLockCount;
-};
-
-class BSAutoReadLock
-{
-public:
-	BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-	~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-
-	BSReadWriteLock* pLock;
-};
-
-template <class K, class V, class S>
-struct BSTScatterTableEntry
-{
-	K key;
-	V value;
-	BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
-template <class K>
-struct BSTScatterTableDefaultHashPolicy
-{
-};
-
-template <class E, unsigned int N>
-struct BSTScatterTableHeapAllocator
-{
-};
-
-template <class K, class V, class S, class H, class A>
-struct BSTScatterTableTraits
-{
-};
-
-template <class TRAITS>
-class BSTScatterTableBase
-{
-public:
-	// ForEachImpl<VisitReferenceHandle> (0x141141eb0); the map's decorated name for it is malformed
-	// (two '@' short, no compiler can emit it), so the call binds by its address placeholder.
-	void ForEachImpl(const struct VisitReferenceHandle& arFunctor) const;
-
-	uint8_t pad00[0x30];
-};
-
-typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
-typedef BSTScatterTableBase<BSTScatterTableTraits<uint32_t, ObjectRefHandle, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<uint32_t>,
-	BSTScatterTableHeapAllocator<BSTScatterTableEntry<uint32_t, ObjectRefHandle, BSTScatterTableDefaultKVStorage>, 8> > > ReferenceHandleTable;
-
-// The singleton at pLoadedReferenceCollection holds a read-write lock and a table of reference handles at +0xe0 (stand-in layout).
-class ReferenceHandleRegistry
-{
-public:
-	struct LockedTable
-	{
-		BSReadWriteLock kLock;
-		uint8_t pad08[0x10 - 0x08];
-		ReferenceHandleTable kTable;
-	};
-
-	uint8_t pad00[0xe0];
-	LockedTable kReferences;
-};
-
-extern ReferenceHandleRegistry* pLoadedReferenceCollection;
-
-template <class T1, class T2>
-struct BSTTuple
-{
-	T1 first;
-	T2 second;
-};
-
-class BSScrapArrayAllocatorInit : public BSScrapArrayAllocator
-{
-public:
-	BSScrapArrayAllocatorInit()
-	{
-		heap = 0;
-		data = 0;
-		capacity = 0;
-	}
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-	BSTArray() {}
-	~BSTArray()
-	{
-		if (this->data)
-		{
-			Allocator::Deallocate();
-			size = 0;
-		}
-	}
-};
-
-template <class T>
-class BSScrapArray : public BSTArray<T, BSScrapArrayAllocatorInit>
-{
-};
-
-class CombatBehaviorContextFlee
-{
-public:
-	static void AddFleeAvoidNodes(CombatPath* apPath, float afCost);
-};
-
-class CombatPathUtilities
-{
-public:
-	static CombatPath* CreatePath(Actor* apActor, const BSScrapArray<BSTTuple<BGSWorldLocation, float> >& arLocations, CombatFlagsT<__int64> aFlags);
-};
-
-class CombatPathSpeed
-{
-};
-
-// The reference visitor's captures (stand-in for the game's lambda).
-struct FleeToAllyVisitor
-{
-	ActorSmartPtr<Actor>* pAttacker;
-	ActorSmartPtr<Actor>* pTarget;
-	BGSWorldLocation* pAttackerLocation;
-	BGSWorldLocation* pTargetLocation;
-	float* pRadius;
-	float* pSpeed;
-	BSScrapArray<BSTTuple<BGSWorldLocation, float> >* pLocations;
-};
-
-struct VisitReferenceHandle
-{
-	const FleeToAllyVisitor* pVisitor;
-};
-
-extern const float real_7f7fffff;
-
-class CombatBehaviorFleeToAlly : public CombatBehaviorFleeBase
-{
-public:
-	void Enter();
-};
-
-// src: PC_PDB_2019 0x14113ac90
-void CombatBehaviorFleeToAlly::Enter()
-{
-	ActorSmartPtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
-	ActorSmartPtr<Actor> sptarget(CombatBehaviorController_pCurrentThread->pTree->pController->GetTarget());
-	if (sptarget.pPointer)
-	{
-		BGSWorldLocation attackerLocation = spattacker.pPointer->GetWorldLocation();
-		BGSWorldLocation targetLocation = sptarget.pPointer->GetWorldLocation();
-		float fSpeed = CombatPath::CalculateSpeed(spattacker.pPointer, CombatPath::SPEED_5);
-		BSScrapArray<BSTTuple<BGSWorldLocation, float> > allyLocations;
-		float fRadius = spattacker.pPointer->GetRadius();
-		FleeToAllyVisitor kVisitor = { &spattacker, &sptarget, &attackerLocation, &targetLocation, &fRadius, &fSpeed, &allyLocations };
-		{
-			ReferenceHandleRegistry::LockedTable& kReferences = pLoadedReferenceCollection->kReferences;
-			BSAutoReadLock kLock(&kReferences.kLock);
-			VisitReferenceHandle kVisit = { &kVisitor };
-			kReferences.kTable.ForEachImpl(kVisit);
-		}
-		if (allyLocations.size)
-		{
-			spPath = CombatPathUtilities::CreatePath(spattacker.pPointer, allyLocations, CombatFlagsT<__int64>(7));
-			spPath->GetRequest()->SetFlag2(spattacker.pPointer->DoesSwim());
-			CombatBehaviorContextFlee::AddFleeAvoidNodes(spPath, real_7f7fffff);
-			spPath->vf07();
-			spAimController = new CombatDisableAimController(CombatBehaviorController_pCurrentThread->GetCombatController(), CombatAimController::PRIORITY_5, CombatFlagsT<int>());
-			if (spAimController->Timer.IsExpired() && spAimController->IsNotFlag1())
-				spAimController->vf13();
-		}
-	}
-	if (!spPath)
-	{
-		CombatBehaviorThread* pThread = CombatBehaviorController_pCurrentThread;
-		pThread->SetFailed(true);
-		pThread->Ascend();
-	}
+template <class T, class A>
+inline TreeNode* CreateObject1(const A& a) {
+    return new CombatBehaviorTreeNodeObject1<T, A>(a);
 }
-}   // namespace ns_CombatBehaviorFleeToAlly_Enter
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+template <class T, class A, class B>
+inline TreeNode* CreateObject2(const A& a, const B& b) {
+    return new CombatBehaviorTreeNodeObject2<T, A, B>(a, b);
+}
+
+template <class C>
+inline TreeNode* CreateContext() {
+    return new CombatBehaviorTreeCreateContextNode<C>;
+}
+
+template <class T, class E>
+inline TreeBuilder CreateConditional(const char* name, const E& e, bool flag, TreeNode* child) {
+    TreeNode* node = new CombatBehaviorTreeConditionalNode<E>(e, flag);
+    char buffer[260];
+    FormatTextBuffer(buffer, sizeof(buffer), "ConditionalNode - %s", name);
+    node->name.BSFixedString_operator_assign_2(BSFixedString(buffer));
+    CombatBehaviorTreeNode_AddChild(node, child);
+    return TreeBuilder(name, child);
+}
+
+typedef CombatBehaviorMemberFunc<Actor, bool (Actor::*)() const> ActorTestFunc;
+typedef CombatBehaviorExpression<ActorTestFunc> ActorTest;
+typedef CombatBehaviorFunc<TESObjectREFR* (*)()> ReferenceFunc;
+typedef CombatBehaviorExpression<ReferenceFunc> Reference;
+typedef CombatBehaviorFallbackSelector<NextChildSelector> NextFallback;
+
+void CombatBehaviorTreeHide_Initialize(CombatBehaviorTree* tree) {
+    CombatBehaviorTree_CreateTree(tree,
+        TreeBuilder("Hide Context", CreateContext<CombatBehaviorContextHide>()).CombatBehaviorTree_TreeBuilder_operator_index(
+            TreeBuilder("Enable Hiding Flag", CreateObject1<CombatBehaviorEnableBlackboardFlag, CombatBlackboardFlag*>(&HidingBlackboardFlag)).CombatBehaviorTree_TreeBuilder_operator_index(
+                TreeBuilder("Hide Repeat", CreateObject<CombatBehaviorRepeat>()).CombatBehaviorTree_TreeBuilder_operator_index(
+                    TreeBuilder("Hide Sequence", CreateObject<CombatBehaviorSequence>()).CombatBehaviorTree_TreeBuilder_operator_index(
+                        TreeBuilder("Hide Selector", CreateObject<NextFallback>()).CombatBehaviorTree_TreeBuilder_operator_index(
+                            TreeBuilder("Hide Behind Cover", CreateObject<CombatBehaviorFleeToCover>()).CombatBehaviorTree_TreeBuilder_operator_comma(
+                                CreateConditional<CombatBehaviorMoveToReference, ActorTest>("Hide Near Player", ActorTestFunc(&Actor::Actor_IsPlayerTeammate), true, CreateObject2<CombatBehaviorMoveToReference, Reference, float>(ReferenceFunc(GetPlayer), -fCombatHidePlayerTeammateDistanceMin_uValue_str))).CombatBehaviorTree_TreeBuilder_operator_comma(
+                                TreeBuilder("Find Hiding Place", CreateObject<CombatBehaviorFlee>())).CombatBehaviorTree_TreeBuilder_operator_comma(
+                                TreeBuilder("Force Success", CreateObject<CombatBehaviorForceSuccess>())))
+                        .CombatBehaviorTree_TreeBuilder_operator_comma(
+                            TreeBuilder("Hide Parallel", CreateObject<CombatBehaviorParallel>()).CombatBehaviorTree_TreeBuilder_operator_index(
+                                TreeBuilder("Track Target", CreateObject<CombatBehaviorTrackTarget>()).CombatBehaviorTree_TreeBuilder_operator_comma(
+                                    TreeBuilder("Turn Around", CreateObject2<CombatBehaviorFaceAngle, float, bool>(DEG_180_CombatBehaviorFlee, true))).CombatBehaviorTree_TreeBuilder_operator_comma(
+                                    TreeBuilder("Hide", CreateObject<CombatBehaviorHide>()))))))))
+        .CombatBehaviorTree_TreeBuilder_GetNode());
+}
+}   // namespace ns_CombatBehaviorTreeHide_Initialize
+
+// @f4 0x141143aa0
+namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyStandard {
+class CombatNavmeshSearch; class CombatPathBuilder; class CombatNavmeshSearchNode; class BSFastNavmeshEdgeHandle;
+extern "C" void* CombatNavmeshSearch_ctor(void*);
+extern "C" void* CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(void*, void*);
+class CombatPathingRequest {
+public:
+  bool QuerySearchFlag(CombatNavmeshSearch* search) const {
+   typedef bool (*Query)(const CombatPathingRequest*,CombatNavmeshSearch*);
+   return reinterpret_cast<Query>((*reinterpret_cast<void* const* const*>(this))[8])(this,search);
+  }
+};
+struct BSTSmartPointerIntrusiveRefCount {};
+template<class T,class P> class BSTSmartPointer { public: T* pObject; };
+extern float NiPoint3_ZERO;
+extern float NiPoint3_ZERO_y;
+extern float NiPoint3_ZERO_z;
+template<class T,class E> class AStarNode;
+struct BSIntrusiveRefCounted { unsigned int refCount; };
+class AStarSearchBase : public BSIntrusiveRefCounted {};
+struct BSTObjectArenaHeapAlloc {};
+template<class T,class Alloc,unsigned int N> class BSTObjectArena : public Alloc {
+public: struct Page; Page* pHead; Page** ppTail; Page* pCurr; Page* pAvail; char* pCurrAddPos;char* pCurrHeadPos;unsigned int Size;
+};
+template<class T,class E,unsigned int N> class AStarNodeHeap { public: BSTObjectArena<AStarNode<T,E>,BSTObjectArenaHeapAlloc,N> Arena; };
+class SearchTreePolicy : public BSTObjectArenaHeapAlloc { public: struct Node;unsigned int uiActiveEntry,uiAllocatedSize;Node* pRoot;Node* pAvailNodes; };
+struct SearchTreeTraits {};
+class SearchTree : public SearchTreeTraits,public SearchTreePolicy {};
+template<class T,class E> class AStarQueue { public: float fMaxFitness; AStarNode<T,E>* Buckets[20]; };
+class BSPrecisionTimer { public: __int64 iStartTime,iTargetTime; };
+class SearchSmallArray { public: unsigned int uiCapacity; union { void* heap; AStarNode<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle>* entries[3]; } storage; unsigned int size; };
+template<class T,class E,int N> class __declspec(novtable) AStarSearch : public AStarSearchBase {
+public:
+  virtual ~AStarSearch();
+  AStarNodeHeap<T,E,512> NodeHeap;
+  SearchTree AStarNodeMap;
+  AStarQueue<T,E> SearchQueue;
+  AStarNode<T,E>* pBestNodeSoFar;AStarNode<T,E>* pLastSearchedNode;AStarNode<T,E>* pStartAStarNode;
+  BSPrecisionTimer SearchTimer;
+  SearchSmallArray ConnectedNodes;
+  bool bIsRunningInTasklet;
+};
+template<class T> class SearchArray { public: BSTArrayHeapAllocator allocator;BSTArrayBase base; };
+class __declspec(novtable) CombatNavmeshSearch : public AStarSearch<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle,3> {
+public:
+  enum STATE { STATE_DEFAULT=0 };
+  CombatPathBuilder* pBuilder;
+  BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount> spRequest;
+  SearchArray<CombatNavmeshSearchNode> NodeArray;
+  SearchArray<BSFastNavmeshEdgeHandle> LinkArray;
+  SearchArray<CombatNavmeshSearchNode> WaypointArray;
+  const AStarNode<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle>* pAlternateGoalNode;
+  STATE eState;
+  CombatNavmeshSearch(CombatPathBuilder*,const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&) { CombatNavmeshSearch_ctor(this); }
+};
+class CombatPathingGoalPolicy {
+public: CombatNavmeshSearch* pSearch;CombatPathingGoalPolicy():pSearch(0) {} void Setup(CombatNavmeshSearch* search) { pSearch=search; }
+};
+class CombatPathingGoalPolicyFlee : public CombatPathingGoalPolicy {
+public: NiPoint3 Location;float fMinDistance;
+  CombatPathingGoalPolicyFlee() {
+   Location.x=NiPoint3_ZERO; Location.y=NiPoint3_ZERO_y; (&Location.z)[0]=NiPoint3_ZERO_z; fMinDistance=0.0f;
+  }
+};
+class CombatPathingSearchPolicy { public: CombatNavmeshSearch* pSearch;CombatPathingSearchPolicy():pSearch(0) {} };
+class CombatPathingSearchPolicyStandard : public CombatPathingSearchPolicy {
+public:
+  CombatPathingRequest* pRequest;
+  bool bBackwardSearch,bLargeActor,bCanWalk,bCanSwim,bCanFloat;
+  CombatPathingSearchPolicyStandard():pRequest(0),bBackwardSearch(false),bLargeActor(false),bCanWalk(true),bCanSwim(false),bCanFloat(false) {}
+  void Setup(CombatNavmeshSearch* search) { CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(this,search); }
+};
+template<class Goal,class Policy> class CombatNavmeshSearchT : public CombatNavmeshSearch,public Goal,public Policy {
+public:
+  CombatNavmeshSearchT(CombatPathBuilder*,const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&);
+  virtual ~CombatNavmeshSearchT();
+};
+static_assert(sizeof(CombatNavmeshSearch)==464,"search layout");
+
+template<>
+CombatNavmeshSearchT<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>::CombatNavmeshSearchT(CombatPathBuilder* builder,const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& request):CombatNavmeshSearch(builder,request)
+{
+  if(!spRequest.pObject->QuerySearchFlag(this)) eState=static_cast<STATE>(2);
+  CombatPathingGoalPolicyFlee::Setup(this);
+  CombatPathingSearchPolicyStandard::Setup(this);
+}
+}   // namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyStandard

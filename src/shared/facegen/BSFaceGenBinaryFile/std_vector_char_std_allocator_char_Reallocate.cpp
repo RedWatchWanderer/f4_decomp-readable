@@ -20,7 +20,7 @@ extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 
 // src: PC_PDB_2019 std::_Container_base0::_Orphan_all
-extern void (*PTR_142c176f8)(std::_Container_base0*);
+extern void (*PTR)(std::_Container_base0*);
 
 // src: PC_PDB_2019 0x1400030d0
 inline void* operator new(size_t size)
@@ -61,7 +61,7 @@ void FaceGenCharVector::std_vector_char_std_allocator_char_Reallocate_BSFaceGenB
         this->_Getal().deallocate(_Myfirst, _Myend - _Myfirst);
     }
 
-    PTR_142c176f8(this);
+    PTR(this);
     _Myend = newBuffer + _Count;
     _Mylast = newBuffer + oldSize;
     _Myfirst = newBuffer;

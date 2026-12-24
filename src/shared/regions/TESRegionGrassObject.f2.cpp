@@ -46,13 +46,13 @@ public:
     TESGrass* pObject;
     TESLandTexture* pParent;
 };
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern TESObjectCELL* TESDataHandler_GetCellFromWorldCoord(TESDataHandler*,float,float,TESWorldSpace*,bool);
 extern TESObjectLAND* TESObjectCELL_GetLand(TESObjectCELL*);
 extern TESLandTexture* TESObjectLAND_GetMainTexture_NiPoint3(TESObjectLAND*,const NiPoint3&);
 extern float TESObjectCELL_GetExteriorWaterHeight(TESObjectCELL*);
-extern bool TESObjectLAND_GetLandHeight_NiPoint3_float(TESObjectLAND*,const NiPoint3&,float&);
-extern bool TESObjectLAND_GetLandNormal_NiPoint3_NiPoint3_NiPoint3(TESObjectLAND*,const NiPoint3&,NiPoint3&,NiPoint3&);
+extern bool TESObjectLAND_GetLandHeight_NiPoint3(TESObjectLAND*,const NiPoint3&,float&);
+extern bool TESObjectLAND_GetLandNormal_TESLand(TESObjectLAND*,const NiPoint3&,NiPoint3&,NiPoint3&);
 extern float TESRegionObject_ConvertNormalToAngle(const NiPoint3& normal);
 extern float TESObjectCELL_GetScaleBasedOnLocation(TESObjectCELL*,TESRegionPoint*,int,TESRegionGrassObject*);
 
@@ -63,7 +63,7 @@ float TESRegionGrassObject::GetGenerateChance(const NiPoint3& arWorldLoc, TESWor
     TESGrass* grass = pObject;
     if (!grass)
         return 0.0f;
-    TESObjectCELL* cell = TESDataHandler_GetCellFromWorldCoord(BSTSingletonSDMBase_pinstanceS_17, arWorldLoc.x, arWorldLoc.y, apWorldSpace, false);
+    TESObjectCELL* cell = TESDataHandler_GetCellFromWorldCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, arWorldLoc.x, arWorldLoc.y, apWorldSpace, false);
     if (!cell || (cell->sCellFlags & 1))
         return 0.0f;
     float chance = grass->vtable->GetDensity(grass) * 0.01f;
@@ -80,7 +80,7 @@ float TESRegionGrassObject::GetGenerateChance(const NiPoint3& arWorldLoc, TESWor
     float distance = static_cast<float>(pObject->vtable->GetDistanceFromWaterLevel(pObject));
     float water = TESObjectCELL_GetExteriorWaterHeight(cell);
     float flandheight;
-    TESObjectLAND_GetLandHeight_NiPoint3_float(TESObjectCELL_GetLand(cell), arWorldLoc, flandheight);
+    TESObjectLAND_GetLandHeight_NiPoint3(TESObjectCELL_GetLand(cell), arWorldLoc, flandheight);
     switch (pObject->vtable->GetUnderwaterState(pObject)) {
     case 0:
         if (flandheight < water + distance) return 0.0f;
@@ -109,7 +109,7 @@ float TESRegionGrassObject::GetGenerateChance(const NiPoint3& arWorldLoc, TESWor
     default: return 0.0f;
     }
     NiPoint3 normal, facenormal;
-    if (TESObjectLAND_GetLandNormal_NiPoint3_NiPoint3_NiPoint3(TESObjectCELL_GetLand(cell), arWorldLoc, normal, facenormal)) {
+    if (TESObjectLAND_GetLandNormal_TESLand(TESObjectCELL_GetLand(cell), arWorldLoc, normal, facenormal)) {
         NiPoint3 slope;
         slope.x = normal.x;
         slope.y = normal.y;

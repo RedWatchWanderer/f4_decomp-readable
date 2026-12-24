@@ -5,7 +5,7 @@
 // @f4 0x140d0a110
 namespace ns_BGSSaveGameBuffer_ExpandBuffer {
 // The thread's current memory context (the TLS slot AutoMemContext switches).
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // MemoryManager's singleton storage and its init fence (data_names: cbuffer, uiinitFence).
 extern char MemoryManager_Instance_cbuffer[];
@@ -27,7 +27,7 @@ struct SaveLoadState
     int unk38;
     bool unk3C;
 };
-extern SaveLoadState* pSaveLoadManager_2;
+extern SaveLoadState* pSaveLoadManager;
 
 class BGSSaveLoadBuffer
 {
@@ -60,10 +60,10 @@ class AutoMemContext
 public:
     AutoMemContext(MEM_CONTEXT aeContext, bool abPush, const char* apFile, int aiLine)
     {
-        eOldContext = static_cast<MEM_CONTEXT>(etMemContextS_2);
-        etMemContextS_2 = aeContext;
+        eOldContext = static_cast<MEM_CONTEXT>(etMemContextS);
+        etMemContextS = aeContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -99,7 +99,7 @@ void BGSSaveGameBuffer::ExpandBuffer(unsigned int auiMinSize)
             iBufferSize = uiNewSize;
         }
 
-        if (!pSaveLoadManager_2->unk3C)
+        if (!pSaveLoadManager->unk3C)
         {
             Buffer.AllocateBuffer(iBufferSize);
             if (kOldBuffer.pBuffer)

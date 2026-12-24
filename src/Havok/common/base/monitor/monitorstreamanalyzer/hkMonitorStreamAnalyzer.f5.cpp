@@ -15,7 +15,7 @@ namespace ns_hkMonitorStreamAnalyzer_Node_createSelfTimer {
 // locals:     selfNode  (names only: the PDB facts carry no local types)
 // inlined:    (none recorded)
 // callee:     0x141654840 hkString::strCmp
-// callee:     0x141aa3580 createNewNode  (by address: createNewNode_hkMonitorStreamAnalyzer)
+// callee:     0x141aa3580 createNewNode  (by address: createNewNode)
 // callee:     0x141aa78a0 hkArrayBase<hkMonitorStreamAnalyzer::Node * __ptr64>::_insertAt
 //   note:     hkArrayBase<hkMonitorStreamAnalyzer::Node * __ptr64>::_insertAt is a member of the shared hkArrayBase<hkMonitorStreamAnalyzer::Node * __ptr64>: public: void __cdecl hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::_insertAt(class hkMemoryAllocator &,int,struct hkMonitorStreamAnalyzer::Node * const &)
 // lines:      21 statement groups from the dev PDB line table (1.10.155 rva 0x1aa0b00, relocations only)
@@ -33,7 +33,7 @@ namespace ns_hkMonitorStreamAnalyzer_Node_createSelfTimer {
 //   +0xdf..+0xef hkmonitorstreamanalyzer.cpp:555  5 ins
 //   +0xf0..+0xfd hkmonitorstreamanalyzer.cpp:557  3 ins
 //   +0xfe..+0x102 hkmonitorstreamanalyzer.cpp:558  2 ins
-//   +0x103..+0x11b hkmonitorstreamanalyzer.cpp:560  6 ins  calls createNewNode_hkMonitorStreamAnalyzer
+//   +0x103..+0x11b hkmonitorstreamanalyzer.cpp:560  6 ins  calls createNewNode
 //   +0x11c..+0x12e hkmonitorstreamanalyzer.cpp:562  4 ins
 //   +0x12f..+0x13a hkmonitorstreamanalyzer.cpp:561  3 ins
 //   +0x13b..+0x13f hkmonitorstreamanalyzer.cpp:562  1 ins  calls ?_insertAt@?$hkArrayBase@PEAUNode@hkMonitorStreamAnalyzer@@@
@@ -106,7 +106,7 @@ struct hkMonitorStreamFrameInfo
 namespace hkString {
     int strCmp(char const * a, char const * b);   // callee 0x141654840
 }
-hkMonitorStreamAnalyzer::Node* createNewNode_hkMonitorStreamAnalyzer(hkMonitorStreamAnalyzer::Node* root, hkMonitorStreamAnalyzer::Node* parent, const char* name, hkMonitorStreamAnalyzer::Node::NodeType type, bool wantNodeReuse);   // createNewNode
+hkMonitorStreamAnalyzer::Node* createNewNode(hkMonitorStreamAnalyzer::Node* root, hkMonitorStreamAnalyzer::Node* parent, const char* name, hkMonitorStreamAnalyzer::Node::NodeType type, bool wantNodeReuse);   // createNewNode
 
 // Layout checks (PDB size and field offsets): a wrong layout fails to compile; no code is generated.
 typedef hkMonitorStreamAnalyzer::Node hkl_t0;
@@ -160,7 +160,7 @@ void hkMonitorStreamAnalyzer::Node::createSelfTimer(const hkMonitorStreamFrameIn
 		hkReal selfTime = m_value[index] - childrenSum;
 		if (!selfNode)
 		{
-			selfNode = createNewNode_hkMonitorStreamAnalyzer(rootNode, 0, "self", (Node::NodeType)0, false);
+			selfNode = createNewNode(rootNode, 0, "self", (Node::NodeType)0, false);
 			selfNode->m_parent = this;
 			m_children.insertAt(0, selfNode);
 		}
@@ -280,8 +280,8 @@ public:
 // the shared map, so they are reached by address (FUN_<addr>). Declared without static so the names bind to the map.
 void hkWriteRec(hkOstream& outstream, const hkMonitorStreamAnalyzer::Node* node, int RecDepth, float factor);   // callee 0x141aa3a10
 void hkMakeSumRecursive(hkMonitorStreamAnalyzer::Node* sum, const hkMonitorStreamAnalyzer::Node* tree);   // callee 0x141aa3c40
-extern "C" hkMonitorStreamAnalyzer::Node* hkFindChildByName_hkMonitorStreamAnalyzer(hkMonitorStreamAnalyzer::Node* parent, const char* childName, hkBool searchAnyChild);   // hkFindChildByName (not in the shared map)
-extern "C" hkMonitorStreamAnalyzer::Node* hkFindNextChildByName_hkMonitorStreamAnalyzer(hkMonitorStreamAnalyzer::Node* parent, const char* childName, const hkMonitorStreamAnalyzer::Node* oldChild);   // hkFindNextChildByName (not in the shared map)
+extern "C" hkMonitorStreamAnalyzer::Node* hkFindChildByName(hkMonitorStreamAnalyzer::Node* parent, const char* childName, hkBool searchAnyChild);   // hkFindChildByName (not in the shared map)
+extern "C" hkMonitorStreamAnalyzer::Node* hkFindNextChildByName(hkMonitorStreamAnalyzer::Node* parent, const char* childName, const hkMonitorStreamAnalyzer::Node* oldChild);   // hkFindNextChildByName (not in the shared map)
 extern "C" void printStatisticsByType(hkOstream* outstream, const hkMonitorStreamAnalyzer::Node* node, float factor);   // printByType (the shared map names it against a hkMonitorNode spelling)
 
 // src: Havok 2014.1.0 SDK Common/Base/Container/LocalArray/hkLocalArray.h
@@ -332,7 +332,7 @@ void hkMonitorStreamAnalyzer::writeStatisticsDetails(hkOstream& outstream, hkArr
             {
                 hkMakeSumRecursive(&sum, childNodes[i]);
             }
-            for (Node* node = hkFindChildByName_hkMonitorStreamAnalyzer(&sum, nodeIdForFrameOverview, true); node; node = hkFindNextChildByName_hkMonitorStreamAnalyzer(&sum, nodeIdForFrameOverview, node))
+            for (Node* node = hkFindChildByName(&sum, nodeIdForFrameOverview, true); node; node = hkFindNextChildByName(&sum, nodeIdForFrameOverview, node))
             {
                 avgValue += node->m_value[0] * f;
             }
@@ -373,7 +373,7 @@ void hkMonitorStreamAnalyzer::writeStatisticsDetails(hkOstream& outstream, hkArr
                 hkReal val = 0.0f;
                 const char* nodeName = "Unknown";
                 {
-                    for (Node* node = hkFindChildByName_hkMonitorStreamAnalyzer(frameRoot, nodeIdForFrameOverview, true); node; node = hkFindNextChildByName_hkMonitorStreamAnalyzer(frameRoot, nodeIdForFrameOverview, node))
+                    for (Node* node = hkFindChildByName(frameRoot, nodeIdForFrameOverview, true); node; node = hkFindNextChildByName(frameRoot, nodeIdForFrameOverview, node))
                     {
                         nodeName = node->m_name;
                         val += node->m_value[0];
@@ -525,8 +525,8 @@ namespace ns_hkMonitorStreamAnalyzer_writeStatisticsDetailsToTexture {
 // callee:     0x141aa2850 hkMonitorStreamAnalyzer::getTimerLimits
 // callee:     0x1414ae9f0 hkMemoryRouter::easyAlloc
 // callee:     0x1416550c0 hkString::memCmp  (by address: hkString_memSet)
-// callee:     0x141aa4cc0 drawNumber  (by address: drawNumber_hkMonitorStreamAnalyzer)
-// callee:     0x141aa4e90 drawStatistics  (by address: drawStatistics_hkMonitorStreamAnalyzer)
+// callee:     0x141aa4cc0 drawNumber  (by address: drawNumber)
+// callee:     0x141aa4e90 drawStatistics  (by address: drawStatistics)
 // callee:     0x1416dc710 hkMapBase<unsigned __int64,unsigned __int64,hkMapOperations<unsigned __int64> >::clearAndDeallocate
 // callee:     0x1416dc570 hkMapBase<unsigned __int64,unsigned __int64,hkMapOperations<unsigned __int64> >::~hkMapBase<unsigned __int64,unsigned __int64,hkMapOperations<unsigned __int64> >
 //   note:     hkMemoryRouter::easyAlloc is a member of the shared hkMemoryRouter: public: static void * __cdecl hkMemoryRouter::easyAlloc(class hkMemoryAllocator &,int)
@@ -562,9 +562,9 @@ namespace ns_hkMonitorStreamAnalyzer_writeStatisticsDetailsToTexture {
 //   +0x162..+0x17f hkmonitorstreamanalyzer.cpp:2942  6 ins
 //   +0x180..+0x182 hkmonitorstreamanalyzer.cpp:2935  1 ins
 //   +0x183..+0x188 hkmonitorstreamanalyzer.cpp:2937  2 ins
-//   +0x189..+0x1b5 hkmonitorstreamanalyzer.cpp:2939  11 ins  calls drawNumber_hkMonitorStreamAnalyzer
+//   +0x189..+0x1b5 hkmonitorstreamanalyzer.cpp:2939  11 ins  calls drawNumber
 //   +0x1b6..+0x1cf hkmonitorstreamanalyzer.cpp:2942  5 ins
-//   +0x1d0..+0x27f hkmonitorstreamanalyzer.cpp:2949  39 ins  calls drawStatistics_hkMonitorStreamAnalyzer
+//   +0x1d0..+0x27f hkmonitorstreamanalyzer.cpp:2949  39 ins  calls drawStatistics
 //   +0x280..+0x29d hkmonitorstreamanalyzer.cpp:2933  7 ins
 //   +0x29e..+0x2ae hkmonitorstreamanalyzer.cpp:2959  3 ins
 //   +0x2af..+0x31f hkmonitorstreamanalyzer.cpp:2969  25 ins
@@ -682,8 +682,8 @@ struct hkMonitorStreamColorTable : public hkReferencedObject
     unsigned int m_defaultColor;   // 0x20
 };
 extern "C" int hkString_memSet(void const * buf1, void const * buf2, int n);   // hkString::memCmp (its decorated name ?memCmp@hkString@@YAHPEBX0H@Z is not in the checker's symbol map, so the call binds by address)
-extern "C" void drawNumber_hkMonitorStreamAnalyzer(int nr, int currentY, int outputPixelWidth, int* texture);   // drawNumber (signature not parsed)
-extern "C" void drawStatistics_hkMonitorStreamAnalyzer(const hkMonitorStreamFrameInfo& info, int frameIndex, const hkArrayBase<hkMonitorStreamAnalyzer::Node *>& nodes, int* texture, int height, hkMonitorStreamColorTable& colorTable, int pixelWidth, int maxX, float frameTime, float absoluteFrameStartTimes, hkPointerMap<const char*, unsigned int>& unknownColorMap);   // drawStatistics (signature not parsed)
+extern "C" void drawNumber(int nr, int currentY, int outputPixelWidth, int* texture);   // drawNumber (signature not parsed)
+extern "C" void drawStatistics(const hkMonitorStreamFrameInfo& info, int frameIndex, const hkArrayBase<hkMonitorStreamAnalyzer::Node *>& nodes, int* texture, int height, hkMonitorStreamColorTable& colorTable, int pixelWidth, int maxX, float frameTime, float absoluteFrameStartTimes, hkPointerMap<const char*, unsigned int>& unknownColorMap);   // drawStatistics (signature not parsed)
 
 // Layout checks (PDB size and field offsets): a wrong layout fails to compile; no code is generated.
 typedef hkMonitorStreamAnalyzer hkl_t0;
@@ -781,7 +781,7 @@ void hkMonitorStreamAnalyzer_writeStatisticsDetailsToTexture(const hkArrayBase<h
 
             if (numFrames > 1)
             {
-                drawNumber_hkMonitorStreamAnalyzer(f, currentY, input.m_outputPixelWidth, &texture[(currentY - pixelHeightPerThread) * input.m_outputPixelWidth]);
+                drawNumber(f, currentY, input.m_outputPixelWidth, &texture[(currentY - pixelHeightPerThread) * input.m_outputPixelWidth]);
             }
 
             for (int i = 0; i < numThreads; ++i)
@@ -789,7 +789,7 @@ void hkMonitorStreamAnalyzer_writeStatisticsDetailsToTexture(const hkArrayBase<h
                 currentY -= pixelHeightPerThread;
 
                 int* output = &texture[currentY * input.m_outputPixelWidth + startX];
-                drawStatistics_hkMonitorStreamAnalyzer(frameInfos[i][0], f, nodeList[i]->m_children, output,
+                drawStatistics(frameInfos[i][0], f, nodeList[i]->m_children, output,
                     input.m_heightPerThread, *input.m_colorTable, input.m_outputPixelWidth, maxX, frameTime,
                     startTimes[f - input.m_frameStart], unknownColorMap);
             }
@@ -1096,3 +1096,223 @@ void hkMonitorStreamAnalyzer::getTimerLimits(const hkArrayBase<hkMonitorStreamAn
 }   // namespace ns_hkMonitorStreamAnalyzer_getTimerLimits
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_REAL_MAX")
+
+// @f4 0x141aa37a0
+namespace ns_mergeSubTree {
+// src: Havok 2014.1.0 SDK, Common/Base/Monitor/MonitorStreamAnalyzer/hkMonitorStreamAnalyzer.h
+class hkMonitorStreamAnalyzer
+{
+public:
+    enum { NUM_VALUES = 12 };
+
+    struct Node
+    {
+        enum NodeType
+        {
+            NODE_TYPE_TIMER,
+            NODE_TYPE_DIRECTORY,
+            NODE_TYPE_SINGLE
+        };
+        enum NodeFlags
+        {
+            FLAGS_REQUEST_SELF = 1 << 0,
+            FLAGS_TIME_IS_NOT_ABSOLUTE = 1 << 1
+        };
+
+        Node(Node* parent, const char* name, NodeType type);
+        // src: Havok 2014.1.0 SDK, Common/Base/Memory/Router/hkMemoryRouter.h
+        __forceinline void* operator new(hk_size_t)
+        {
+            return hkMemoryRouter::getInstance().heap().blockAlloc(sizeof(Node));
+        }
+
+        float m_value[12];
+        hkUint32 m_count[12];
+        hkArray<Node*> m_children;
+        double m_absoluteStartTime;
+        Node* m_parent;
+        const char* m_name;
+        hkUint32 m_userFlags;
+        hkUint32 m_totalCallCountForChildren;
+        hkEnum<NodeType, hkUint16> m_type;
+        hkFlags<NodeFlags, hkUint16> m_flags;
+    };
+};
+
+typedef hkMonitorStreamAnalyzer::Node Node;
+
+// src: Havok 2013.2.0 SDK, Common/Base/Monitor/MonitorStreamAnalyzer/hkMonitorStreamAnalyzer.cpp
+// @f4-second-body 0x141aa3660
+bool findChildWithHint(Node* mainNode, const char* childName, int& childId) // findChildWithHint
+{
+    if ((mainNode->m_children.getSize() > childId) && (hkString::strCmp(mainNode->m_children[childId]->m_name, childName) == 0))
+    {
+        return true;
+    }
+    for (int iChild = 0; iChild < mainNode->m_children.getSize(); ++iChild)
+    {
+        if (hkString::strCmp(mainNode->m_children[iChild]->m_name, childName) == 0)
+        {
+            childId = iChild;
+            return true;
+        }
+    }
+    return false;
+}
+
+// src: Havok 2013.2.0 SDK, Common/Base/Monitor/MonitorStreamAnalyzer/hkMonitorStreamAnalyzer.cpp
+// src: PDB 1.10.155 0x141aa37a0
+void mergeSubTree(Node* mainTree, Node* subTree, int destTimerId, int sourceTimerId, float smoothingFactor)
+{
+    if (destTimerId >= hkMonitorStreamAnalyzer::NUM_VALUES)
+        destTimerId = hkMonitorStreamAnalyzer::NUM_VALUES - 1;
+
+    int childId = 0;
+    for (int iSource = 0; iSource < subTree->m_children.getSize(); ++iSource)
+    {
+        Node* pDestNode = 0;
+        Node* pSourceNode = subTree->m_children[iSource];
+
+        if (!findChildWithHint(mainTree, subTree->m_children[iSource]->m_name, childId))
+        {
+            pDestNode = new Node(mainTree, pSourceNode->m_name, pSourceNode->m_type);
+        }
+        else
+        {
+            pDestNode = mainTree->m_children[childId];
+        }
+
+        pDestNode->m_value[destTimerId] += (1.0f - smoothingFactor) * pSourceNode->m_value[sourceTimerId];
+        pDestNode->m_count[destTimerId] = pSourceNode->m_count[sourceTimerId];
+        mergeSubTree(pDestNode, pSourceNode, destTimerId, sourceTimerId, smoothingFactor);
+
+        if (childId < subTree->m_children.getSize() - 1)
+        {
+            childId++;
+        }
+    }
+}
+}   // namespace ns_mergeSubTree
+
+// @f4 0x141aa4570
+namespace ns_printStatisticsByType {
+struct hkStringMapOperations {};
+class Dummy;
+
+template <typename Ops, typename Allocator = hkContainerHeapAllocator>
+class hkCachedHashMap {
+public:
+    typedef Dummy* Iterator;
+
+    void* m_elem;
+    int m_numElems;
+    int m_hashMod;
+    hkUint8 m_pad[0x08];
+
+    hkCachedHashMap(Ops ops = Ops());
+    ~hkCachedHashMap();
+    Iterator getIterator() const;
+    hkBool isValid(Iterator it) const;
+    Iterator getNext(Iterator it) const;
+    hkUlong getValue(Iterator it) const;
+    inline int getSize() const { return m_numElems; }
+};
+
+struct hkMonitorNode {
+    hkUint32 m_pad0;
+    float m_totalTime; // +0x04
+    hkUint8 m_pad1[0x90];
+}; // size 0x98
+
+struct hkMonitorStreamAnalyzerPrintByTypeInfo : public hkMonitorNode {
+    hkArray<hkMonitorNode> m_parents;  // +0x98
+    hkArray<hkMonitorNode> m_children; // +0xa8
+
+    ~hkMonitorStreamAnalyzerPrintByTypeInfo();
+
+    void operator delete(void* p) {
+        hkMemoryRouter::getInstance().debug().blockFree(p, sizeof(hkMonitorStreamAnalyzerPrintByTypeInfo));
+    }
+}; // size 0xb8
+
+namespace hkAlgorithm {
+    template <typename T, typename Less>
+    void quickSortRecursive(T* pArr, int d, int h, Less cmp);
+}
+
+extern "C" bool hkCompareInfosBySize(const hkMonitorStreamAnalyzerPrintByTypeInfo* a, const hkMonitorStreamAnalyzerPrintByTypeInfo* b);
+extern "C" void hkBuildSizePerName(const hkMonitorNode* root, hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator>* map);
+extern "C" void printSingleNodeValues(hkOstream* os, float totalTime, const hkMonitorNode* node);
+
+void printByType(hkOstream* os, const hkMonitorNode* root, float minPercent) {
+    hkArray<hkMonitorStreamAnalyzerPrintByTypeInfo*, hkContainerTempAllocator> arr;
+    {
+        hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> map;
+        hkBuildSizePerName(root, &map);
+        arr.reserve(map.getSize());
+        for (hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator>::Iterator it = map.getIterator(); ; it = map.getNext(it)) {
+            hkBool valid = map.isValid(it);
+            if (!valid) break;
+            arr.pushBackUnchecked((hkMonitorStreamAnalyzerPrintByTypeInfo*)map.getValue(it));
+        }
+        if (arr.getSize() > 1) {
+            hkAlgorithm::quickSortRecursive<hkMonitorStreamAnalyzerPrintByTypeInfo*, bool (*)(const hkMonitorStreamAnalyzerPrintByTypeInfo*, const hkMonitorStreamAnalyzerPrintByTypeInfo*)>(arr.begin(), 0, arr.getSize() - 1, (bool (*)(const hkMonitorStreamAnalyzerPrintByTypeInfo*, const hkMonitorStreamAnalyzerPrintByTypeInfo*))&hkCompareInfosBySize);
+        }
+    }
+
+    float totalTime = arr[arr.getSize() - 1]->m_totalTime;
+    os->printf("\n\n");
+    os->printf("************************************\n");
+    os->printf("********** Per Type Times    *******\n");
+    os->printf("************************************\n");
+
+    for (int i = arr.getSize() - 1; i >= 0; --i) {
+        hkMonitorStreamAnalyzerPrintByTypeInfo* info = arr[i];
+        if (info->m_totalTime > totalTime * minPercent) {
+            os->printf("\n");
+            os->printf("************************************\n\n");
+            for (int j = 0; j < info->m_parents.getSize(); ++j) {
+                os->printf("\t\t");
+                printSingleNodeValues(os, 0.0f, &info->m_parents[j]);
+            }
+            printSingleNodeValues(os, totalTime, info);
+            for (int j = 0; j < info->m_children.getSize(); ++j) {
+                os->printf("\t\t");
+                printSingleNodeValues(os, 0.0f, &info->m_children[j]);
+            }
+        }
+        delete info;
+    }
+}
+}   // namespace ns_printStatisticsByType
+
+// @f4 0x141aa4cc0
+namespace ns_drawNumber {
+extern const int* numbers[10];   // the 7-row bitmaps of the digits 0-9, 4 bits a column
+
+// drawDigit (0x141aa4bc0): plots one 8x7 digit into a 32-bit texture
+static void drawDigit(int digit, int currentY, int outputPixelWidth, int* texture)
+{
+    const int* glyph = numbers[digit];
+    __int64 x = 0;
+    for (int shift = 0; shift < 32; shift += 4, ++x)
+    {
+        for (int row = 0; row < 7; ++row)
+        {
+            if ((glyph[6 - row] << shift) & 0xf0000000)
+                texture[x + outputPixelWidth * row] = 0xff000000;
+        }
+    }
+}
+
+// src: PC_PDB_2019 0x141aa4cc0
+void drawNumber(int nr, int currentY, int outputPixelWidth, int* texture)
+{
+    int index = 0;
+    for (int divisor = 1000; divisor >= 1; divisor /= 10)
+    {
+        drawDigit((nr / divisor) % 10, currentY, outputPixelWidth, texture + index);
+        index += 7;
+    }
+}
+}   // namespace ns_drawNumber

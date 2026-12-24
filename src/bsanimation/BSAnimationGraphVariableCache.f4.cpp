@@ -1,4 +1,5 @@
 // Functions of bsanimation/BSAnimationGraphVariableCache in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -81,15 +82,15 @@ extern const BSFixedString* AnimationVariableIDNames;
 extern uint32_t NumVarIds;
 
 // The thread's active allocation context.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class AutoMemoryContext {
 public:
-    explicit AutoMemoryContext(uint32_t context) : previous(etMemContextS_2) {
-        etMemContextS_2 = context;
+    explicit AutoMemoryContext(uint32_t context) : previous(etMemContextS) {
+        etMemContextS = context;
     }
 
-    ~AutoMemoryContext() { etMemContextS_2 = previous; }
+    ~AutoMemoryContext() { etMemContextS = previous; }
 
 private:
     uint32_t previous;
@@ -204,6 +205,94 @@ void BSAnimationGraphVariableCache::SetAnimationGraph(const BSTSmartPointer<BShk
 }
 }   // namespace ns_BSAnimationGraphVariableCache_SetAnimationGraph
 
+// @f4 0x141721b10
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_GetGraphVariableFromCacheHelper_int {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+class hkbVariableValue {
+public:
+  int m_value;
+};
+class BShkbAnimationGraph;
+template <class T> struct BSTSmartPointerIntrusiveRefCount;
+template <class T, template <class> class Policy> class BSTSmartPointer {
+public:
+  T *pPtr;
+};
+struct AnimVariableCacheInfo {
+  BSFixedString variableName;
+  hkbVariableValue *variableSlot;
+};
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+  T &operator[](unsigned index) {
+    return static_cast<T *>(this->QBuffer())[index];
+  }
+};
+typedef BSTArray<AnimVariableCacheInfo, BSTArrayHeapAllocator> VariableCache;
+typedef BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>
+    GraphPointer;
+extern bool bUseVariableCacheS_uValue_str;
+extern bool AnimVariableCacheInfoFindFunctor(const AnimVariableCacheInfo &entry, const char *name);
+extern hkbVariableValue *GetVariableSlotFromGraph(const BSFixedString &name,
+                                       BShkbAnimationGraph &graph);
+extern unsigned BSTArray_Add_AnimVariableCacheInfo(VariableCache *cache, const BSFixedString &name,
+                              hkbVariableValue *slot);
+extern bool BShkbAnimationGraph_GetVariableImpl_int(BShkbAnimationGraph *graph, const BSFixedString &name,
+                          int &value);
+
+static __forceinline AnimVariableCacheInfo *
+findCachedVariable(VariableCache &cache, const char *name) {
+  unsigned found = ~0u;
+  unsigned count = cache.size;
+  for (unsigned i = 0; i < count && found == ~0u; ++i) {
+    if (AnimVariableCacheInfoFindFunctor(cache[i], name))
+      found = i;
+  }
+  return found == ~0u ? 0 : &cache[found];
+}
+
+template <class T>
+bool GetGraphVariableFromCacheHelper(const BSFixedString &, T &,
+                                     VariableCache &, const GraphPointer &,
+                                     BSSpinLock &);
+
+// src: shared symbol map 0x141721b10
+template <>
+bool GetGraphVariableFromCacheHelper<int>(const BSFixedString &name, int &value,
+                                          VariableCache &cache,
+                                          const GraphPointer &graph,
+                                          BSSpinLock &lock) {
+  bool result = false;
+  if (graph.pPtr) {
+    bool queryGraph = !bUseVariableCacheS_uValue_str;
+    if (cache.QAllocSize() > 0 && !queryGraph) {
+      const char *key = name.QString();
+      AnimVariableCacheInfo *entry = findCachedVariable(cache, key);
+      if (!entry && cache.size < cache.QAllocSize()) {
+        BSAutoLock<BSSpinLock> guard(lock);
+        entry = findCachedVariable(cache, key);
+        if (!entry && cache.size < cache.QAllocSize()) {
+          hkbVariableValue *slot = GetVariableSlotFromGraph(name, *graph.pPtr);
+          entry = &cache[BSTArray_Add_AnimVariableCacheInfo(&cache, name, slot)];
+        }
+      }
+      queryGraph = !entry;
+      if (entry && entry->variableSlot) {
+        value = entry->variableSlot->m_value;
+        result = true;
+      }
+    }
+    if (!result && queryGraph)
+      result = BShkbAnimationGraph_GetVariableImpl_int(graph.pPtr, name, value);
+  }
+  return result;
+}
+}   // namespace ns_GetGraphVariableFromCacheHelper_int
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+
 // @f4 0x141721ce0
 namespace ns_GetGraphVariableFromCacheHelper_float {
 class hkbVariableValue {
@@ -216,7 +305,7 @@ struct AnimVariableCacheInfo {
 };
 class BShkbAnimationGraph;
 // The final tail call passes the graph as its object and writes the float by reference.
-extern bool BShkbAnimationGraph_GetVariableImpl_BSFixedString_float(const BShkbAnimationGraph*, const BSFixedString&, float&);
+extern bool BShkbAnimationGraph_GetVariableImpl_float(const BShkbAnimationGraph*, const BSFixedString&, float&);
 template<> class BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> {
 public:
     BShkbAnimationGraph* pPtr;
@@ -225,7 +314,7 @@ typedef BSTArray<AnimVariableCacheInfo, BSTArrayHeapAllocator> VariableCache;
 extern bool bUseVariableCacheS_uValue_str;
 extern bool AnimVariableCacheInfoFindFunctor(const AnimVariableCacheInfo&, const char*);
 extern hkbVariableValue* GetVariableSlotFromGraph(const BSFixedString&, BShkbAnimationGraph&);
-extern unsigned BSTArray_Add_BSFixedString_hkbVariableValue(VariableCache*, const BSFixedString&, hkbVariableValue*);
+extern unsigned BSTArray_Add_AnimVariableCacheInfo(VariableCache*, const BSFixedString&, hkbVariableValue*);
 
 static __forceinline AnimVariableCacheInfo* FindEntry(VariableCache& cache, const char* name) {
     unsigned found = ~0u;
@@ -254,7 +343,7 @@ template<> bool GetGraphVariableFromCacheHelper<float>(const BSFixedString& name
                 entry = FindEntry(cache, key);
                 if (!entry && cache.size < cache.capacity) {
                     hkbVariableValue* slot = GetVariableSlotFromGraph(name, *graph.pPtr);
-                    unsigned index = BSTArray_Add_BSFixedString_hkbVariableValue(&cache, name, slot);
+                    unsigned index = BSTArray_Add_AnimVariableCacheInfo(&cache, name, slot);
                     entry = &static_cast<AnimVariableCacheInfo*>(cache.data)[index];
                 }
             }
@@ -265,7 +354,7 @@ template<> bool GetGraphVariableFromCacheHelper<float>(const BSFixedString& name
             }
         }
         if (!foundValue && queryGraph)
-            foundValue = BShkbAnimationGraph_GetVariableImpl_BSFixedString_float(graph.pPtr, name, result);
+            foundValue = BShkbAnimationGraph_GetVariableImpl_float(graph.pPtr, name, result);
     }
     return foundValue;
 }
@@ -283,7 +372,7 @@ struct AnimVariableCacheInfo {
 };
 class BShkbAnimationGraph;
 // The final tail call passes the graph as its object and writes the bool by reference.
-extern bool BShkbAnimationGraph_GetVariableImpl_BSFixedString_bool(const BShkbAnimationGraph*, const BSFixedString&, bool&);
+extern bool BShkbAnimationGraph_GetVariableImpl_bool(const BShkbAnimationGraph*, const BSFixedString&, bool&);
 template<> class BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> {
 public:
     BShkbAnimationGraph* pPtr;
@@ -292,7 +381,7 @@ typedef BSTArray<AnimVariableCacheInfo, BSTArrayHeapAllocator> VariableCache;
 extern bool bUseVariableCacheS_uValue_str;
 extern bool AnimVariableCacheInfoFindFunctor(const AnimVariableCacheInfo&, const char*);
 extern hkbVariableValue* GetVariableSlotFromGraph(const BSFixedString&, BShkbAnimationGraph&);
-extern unsigned BSTArray_Add_BSFixedString_hkbVariableValue(VariableCache*, const BSFixedString&, hkbVariableValue*);
+extern unsigned BSTArray_Add_AnimVariableCacheInfo(VariableCache*, const BSFixedString&, hkbVariableValue*);
 
 static __forceinline AnimVariableCacheInfo* FindEntry(VariableCache& cache, const char* name) {
     unsigned found = ~0u;
@@ -321,7 +410,7 @@ template<> bool GetGraphVariableFromCacheHelper<bool>(const BSFixedString& name,
                 entry = FindEntry(cache, key);
                 if (!entry && cache.size < cache.capacity) {
                     hkbVariableValue* slot = GetVariableSlotFromGraph(name, *graph.pPtr);
-                    unsigned index = BSTArray_Add_BSFixedString_hkbVariableValue(&cache, name, slot);
+                    unsigned index = BSTArray_Add_AnimVariableCacheInfo(&cache, name, slot);
                     entry = &static_cast<AnimVariableCacheInfo*>(cache.data)[index];
                 }
             }
@@ -332,7 +421,7 @@ template<> bool GetGraphVariableFromCacheHelper<bool>(const BSFixedString& name,
             }
         }
         if (!foundValue && queryGraph)
-            foundValue = BShkbAnimationGraph_GetVariableImpl_BSFixedString_bool(graph.pPtr, name, result);
+            foundValue = BShkbAnimationGraph_GetVariableImpl_bool(graph.pPtr, name, result);
     }
     return foundValue;
 }

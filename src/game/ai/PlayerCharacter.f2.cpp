@@ -1,13 +1,21 @@
 // Functions of game/ai/PlayerCharacter in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "ActorState.h"
+#include "NiPoint2.h"
+#include "NiPoint3.h"
+#include "TESObjectREFR.h"
 #include <float.h>
 #include <math.h>
+#include <xmmintrin.h>
 #include <intrin.h>
 #include <stdint.h>
 #include "Setting.h"
 #include "BSFixedString.h"
-#include "NiPoint3.h"
+#include "BSSpinLock.h"
+#include "TESForm.h"
 #include <type_traits>
 #include "Actor.h"
 #include "NiPoint3A.h"
@@ -22,26 +30,26 @@ namespace ns_PlayerCharacter_UpdateISM {
 struct TESImageSpaceModifier;
 
 // ImageSpaceModifierInstanceForm
-struct ImageSpaceModifierInstanceForm_140e9ea70
+struct LocalImageSpaceModifierInstanceForm
 {
     char pad00[0x10];
     float strength;
 };
 
 // Trigger
-ImageSpaceModifierInstanceForm_140e9ea70* ImageSpaceModifierInstanceForm_Trigger(TESImageSpaceModifier* aModifier, float aValue, void* aTarget);
+LocalImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_Trigger(TESImageSpaceModifier* aModifier, float aValue, void* aTarget);
 
 // Stop
 void ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(TESImageSpaceModifier* aModifier);
 
 // FormatTextBuffer
-int BSsprintf_char_u_int64_char(char* aBuffer, unsigned __int64 aBufferSize, const char* aFormat, ...);
+int BSsprintf_char_uint64(char* aBuffer, unsigned __int64 aBufferSize, const char* aFormat, ...);
 
 // Look up image space modifier by editor id
 TESImageSpaceModifier* TESForm_GetFormByEditorID_char(char* aEditorID);
 
 // PlayerCharacter
-struct PlayerCharacter_140e9ea70
+struct LocalPlayerCharacter
 {
     char pad00[0x780];
     BSTArrayHeapAllocator modifierStorage;
@@ -51,20 +59,20 @@ struct PlayerCharacter_140e9ea70
 };
 
 // PlayerCharacter::UpdateISM
-void PlayerCharacter_UpdateISM(PlayerCharacter_140e9ea70* pThis, unsigned short aIndex, float afValue)
+void PlayerCharacter_UpdateISM(LocalPlayerCharacter* pThis, unsigned short aIndex, float afValue)
 {
     if (aIndex >= pThis->modifierCount.size)
         return;
 
     if (((TESImageSpaceModifier**)pThis->modifierStorage.data)[aIndex] == 0 && afValue != 0.0f) {
         char buffer[0x20];
-        BSsprintf_char_u_int64_char(buffer, 0x20, "Animation_%02u", aIndex);
+        BSsprintf_char_uint64(buffer, 0x20, "Animation_%02u", aIndex);
         TESImageSpaceModifier** slot = (TESImageSpaceModifier**)pThis->modifierStorage.data;
         slot[aIndex] = TESForm_GetFormByEditorID_char(buffer);
     }
 
-    ImageSpaceModifierInstanceForm_140e9ea70** instances = (ImageSpaceModifierInstanceForm_140e9ea70**)pThis->instanceStorage.data;
-    ImageSpaceModifierInstanceForm_140e9ea70* instance = instances[aIndex];
+    LocalImageSpaceModifierInstanceForm** instances = (LocalImageSpaceModifierInstanceForm**)pThis->instanceStorage.data;
+    LocalImageSpaceModifierInstanceForm* instance = instances[aIndex];
     if (instance == 0) {
         TESImageSpaceModifier** modifiers = (TESImageSpaceModifier**)pThis->modifierStorage.data;
         if (((void**)pThis->modifierStorage.data)[aIndex] == instance || afValue == 0.0f)
@@ -74,7 +82,7 @@ void PlayerCharacter_UpdateISM(PlayerCharacter_140e9ea70* pThis, unsigned short 
         instance->strength = afValue;
         if (afValue == 0.0f) {
             ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(((TESImageSpaceModifier**)pThis->modifierStorage.data)[aIndex]);
-            ((ImageSpaceModifierInstanceForm_140e9ea70**)pThis->instanceStorage.data)[aIndex] = 0;
+            ((LocalImageSpaceModifierInstanceForm**)pThis->instanceStorage.data)[aIndex] = 0;
         }
     }
 }
@@ -118,6 +126,199 @@ extern "C" bool PlayerCharacter_UpdateLevel(Cls* self)
     return result;
 }
 }   // namespace ns_PlayerCharacter_UpdateLevel
+
+// @f4 0x140ea2360
+#pragma push_macro("F4_PSLOT")
+#pragma push_macro("F4_SSLOT")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_PlayerCharacter_StartDialogueRotation {
+#define NIPOINT3_SPECIAL_MEMBERS
+
+// ---- callees ----------------------------------------------------------------
+void MenuTopicManager_ResetLookTimer(void* pMenuTopicManager);
+void* MenuTopicManager_GetActorIsInDialogue(void* pMenuTopicManager);
+float Actor_GetLooking(void* pActor);
+bool Actor_IsPointInAimCone(void* pActor, NiPoint3A* pkLocation, float fAngle);
+float NiPoint3_GetZAngleFromVector(NiPoint3* pkVector);
+float asinf_2(float fValue);   // arc sine
+
+// ---- data -------------------------------------------------------------------
+class MenuTopicManager;
+
+extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;   // MenuTopicManager::pinstanceS
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;       // TESObjectREFR::pPlayerRefr
+extern TESObjectREFR* pPlayer_2;       // pPlayer.m_pObject
+extern bool bPlayDialogueRotationsS_uValue_str;                 // bPlayDialogueRotations
+extern const float fDialogueRotationSecs_uValue_str;          // fDialogueRotationSecs
+extern const float fDialogueRotationPitchOffset_uValue_str;          // fDialogueRotationPitchOffset
+extern const float fDialogueRotationPitchOffsetFurniture_uValue_str;          // fDialogueRotationPitchOffsetFurniture
+extern const float DEG_180_PlayerCharacter;          // DEG_180
+extern const float DEG_360_PlayerCharacter;          // DEG_360
+extern const float DEG_45_PlayerCharacter;          // DEG_45
+extern const __m128 DirectX_g_XMInfinity;         // g_XMInfinity
+extern const float xmm_80000000800000008000000080000000;          // sign mask (-0.0f)
+extern unsigned __int64 appTimer_uiLastTime;     // appTimer.uiLastTime
+extern NiPoint2 DialogueRotationInterp_Start_x;             // DialogueRotationInterp.Start
+extern NiPoint2 DialogueRotationInterp_Finish_x;             // DialogueRotationInterp.Finish
+extern float DialogueRotationInterp_fDuration;                // DialogueRotationInterp.fDuration
+extern float DialogueRotationInterp_fStartTime;                // DialogueRotationInterp.fStartTime
+extern bool DialogueRotationInterp_bFinished;                 // DialogueRotationInterp.bFinished
+extern const NiPoint2 NiPoint2_ZERO;       // NiPoint2::ZERO
+
+// ---- types ------------------------------------------------------------------
+class MenuTopicManager {
+public:
+    unsigned char pad_0000[0x4c];
+    bool bMenuOpen;   // 0x4c
+};
+
+// ActorState.h leaves slot 36 (+0x120), the sit/sleep query, without a signature; it returns the
+// SIT_SLEEP_STATE as a 32-bit value.
+class ActorStateSitQuery {
+public:
+#define F4_SSLOT(n) virtual void q##n() = 0;
+    F4_SSLOT(0) F4_SSLOT(1) F4_SSLOT(2) F4_SSLOT(3) F4_SSLOT(4) F4_SSLOT(5) F4_SSLOT(6) F4_SSLOT(7)
+    F4_SSLOT(8) F4_SSLOT(9) F4_SSLOT(10) F4_SSLOT(11) F4_SSLOT(12) F4_SSLOT(13) F4_SSLOT(14) F4_SSLOT(15)
+    F4_SSLOT(16) F4_SSLOT(17) F4_SSLOT(18) F4_SSLOT(19) F4_SSLOT(20) F4_SSLOT(21) F4_SSLOT(22) F4_SSLOT(23)
+    F4_SSLOT(24) F4_SSLOT(25) F4_SSLOT(26) F4_SSLOT(27) F4_SSLOT(28) F4_SSLOT(29) F4_SSLOT(30) F4_SSLOT(31)
+    F4_SSLOT(32) F4_SSLOT(33) F4_SSLOT(34) F4_SSLOT(35)
+#undef F4_SSLOT
+    virtual int DoGetSitSleepState() = 0;   // slot 36 (+0x120)
+};
+
+inline int GetSitSleepState(ActorState* pkState)
+{
+    return reinterpret_cast<ActorStateSitQuery*>(pkState)->DoGetSitSleepState();
+}
+
+class PlayerCharacter : public TESObjectREFR {
+public:
+#define F4_PSLOT(n) virtual void p##n() = 0;
+    F4_PSLOT(74) F4_PSLOT(75) F4_PSLOT(76) F4_PSLOT(77) F4_PSLOT(78) F4_PSLOT(79) F4_PSLOT(80) F4_PSLOT(81)
+    F4_PSLOT(82) F4_PSLOT(83) F4_PSLOT(84) F4_PSLOT(85) F4_PSLOT(86) F4_PSLOT(87) F4_PSLOT(88) F4_PSLOT(89)
+    F4_PSLOT(90) F4_PSLOT(91) F4_PSLOT(92) F4_PSLOT(93) F4_PSLOT(94) F4_PSLOT(95) F4_PSLOT(96) F4_PSLOT(97)
+    F4_PSLOT(98) F4_PSLOT(99) F4_PSLOT(100) F4_PSLOT(101) F4_PSLOT(102) F4_PSLOT(103) F4_PSLOT(104) F4_PSLOT(105)
+    F4_PSLOT(106) F4_PSLOT(107) F4_PSLOT(108) F4_PSLOT(109) F4_PSLOT(110) F4_PSLOT(111) F4_PSLOT(112) F4_PSLOT(113)
+    F4_PSLOT(114) F4_PSLOT(115) F4_PSLOT(116) F4_PSLOT(117) F4_PSLOT(118) F4_PSLOT(119) F4_PSLOT(120) F4_PSLOT(121)
+    F4_PSLOT(122)
+#undef F4_PSLOT
+    virtual NiPoint3* GetLookingAtLocation(NiPoint3* pkOut) = 0;   // slot 123 (+0x3d8)
+#define F4_PSLOT(n) virtual void p##n() = 0;
+    F4_PSLOT(124) F4_PSLOT(125) F4_PSLOT(126) F4_PSLOT(127) F4_PSLOT(128) F4_PSLOT(129) F4_PSLOT(130) F4_PSLOT(131)
+    F4_PSLOT(132) F4_PSLOT(133) F4_PSLOT(134) F4_PSLOT(135) F4_PSLOT(136) F4_PSLOT(137) F4_PSLOT(138) F4_PSLOT(139)
+    F4_PSLOT(140) F4_PSLOT(141) F4_PSLOT(142) F4_PSLOT(143) F4_PSLOT(144) F4_PSLOT(145) F4_PSLOT(146) F4_PSLOT(147)
+    F4_PSLOT(148) F4_PSLOT(149) F4_PSLOT(150) F4_PSLOT(151) F4_PSLOT(152) F4_PSLOT(153) F4_PSLOT(154) F4_PSLOT(155)
+    F4_PSLOT(156) F4_PSLOT(157) F4_PSLOT(158) F4_PSLOT(159) F4_PSLOT(160) F4_PSLOT(161) F4_PSLOT(162) F4_PSLOT(163)
+    F4_PSLOT(164) F4_PSLOT(165) F4_PSLOT(166) F4_PSLOT(167) F4_PSLOT(168) F4_PSLOT(169) F4_PSLOT(170) F4_PSLOT(171)
+    F4_PSLOT(172) F4_PSLOT(173) F4_PSLOT(174) F4_PSLOT(175) F4_PSLOT(176) F4_PSLOT(177) F4_PSLOT(178) F4_PSLOT(179)
+    F4_PSLOT(180) F4_PSLOT(181) F4_PSLOT(182) F4_PSLOT(183) F4_PSLOT(184) F4_PSLOT(185) F4_PSLOT(186) F4_PSLOT(187)
+    F4_PSLOT(188) F4_PSLOT(189) F4_PSLOT(190) F4_PSLOT(191) F4_PSLOT(192) F4_PSLOT(193) F4_PSLOT(194) F4_PSLOT(195)
+    F4_PSLOT(196) F4_PSLOT(197) F4_PSLOT(198)
+#undef F4_PSLOT
+    virtual float GetHeading() = 0;   // slot 199 (+0x638)
+
+    void StartDialogueRotation(TESObjectREFR* apRef, bool abForce);
+
+    unsigned char pad_0110[0x18];
+    ActorState kActorState;   // 0x128
+};
+
+// src: PC_PDB_2019 0x140ea2360
+void PlayerCharacter::StartDialogueRotation(TESObjectREFR* apRef, bool abForce)
+{
+    TESObjectREFR* pSpeaker = apRef;
+    if (pSpeaker == nullptr)
+        pSpeaker = (TESObjectREFR*)MenuTopicManager_GetActorIsInDialogue(BSTSingletonSDMBase_pinstanceS_MenuTopicManager);
+
+    if (!bPlayDialogueRotationsS_uValue_str || pSpeaker == nullptr || pSpeaker == TESObjectREFR_pPlayerRefr)
+        return;
+
+    TESObjectREFR* pDialogueActor = pSpeaker->cFormType == 0x41 ? pSpeaker : nullptr;
+
+    if (pDialogueActor == nullptr && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen)
+        return;
+
+    if (GetSitSleepState(&this->kActorState) != 0)
+        return;
+
+    if (!abForce && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen
+        && Actor_IsPointInAimCone(pPlayer_2, &pSpeaker->data.Location, DEG_45_PlayerCharacter))
+        return;
+
+    NiPoint3 kLookAt;
+    NiPoint3* pLookAt = this->GetLookingAtLocation(&kLookAt);
+    float fX = pLookAt->x;
+    float fY = pLookAt->y;
+    float fZ = pLookAt->z;
+    fY = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen ? this->data.Location.y : fY;
+    fX = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen ? this->data.Location.x : fX;
+
+    NiPoint3* pSpeakerLookAt = ((PlayerCharacter*)pSpeaker)->GetLookingAtLocation(&kLookAt);
+    __declspec(align(16)) NiPoint3 speakerToPlayerVec(pSpeakerLookAt->x - fX, pSpeakerLookAt->y - fY, pSpeakerLookAt->z - fZ);
+
+    float fLooking = Actor_GetLooking(this);
+    float fHeading = this->GetHeading();
+
+    NiPoint2 targetRotation;
+    NiPoint2 currRotation;
+    currRotation.x = fHeading;
+    currRotation.y = fLooking;
+
+    if (speakerToPlayerVec.x != 0.0f || speakerToPlayerVec.y != 0.0f)
+    {
+        __m128 kVec = _mm_load_ps(&speakerToPlayerVec.x);
+        __m128 kSq = _mm_mul_ps(kVec, kVec);
+        __m128 kTmp = _mm_shuffle_ps(kSq, kSq, _MM_SHUFFLE(1, 2, 1, 2));
+        kSq = _mm_add_ss(kSq, kTmp);
+        kTmp = _mm_shuffle_ps(kTmp, kTmp, _MM_SHUFFLE(1, 1, 1, 1));
+        kSq = _mm_add_ss(kSq, kTmp);
+        kSq = _mm_shuffle_ps(kSq, kSq, _MM_SHUFFLE(0, 0, 0, 0));
+        __m128 kLen = _mm_sqrt_ps(kSq);
+        __m128 kDivisor = _mm_and_ps(_mm_cmpneq_ps(kLen, DirectX_g_XMInfinity), kLen);
+        float fSinPitch = _mm_cvtss_f32(_mm_div_ss(_mm_shuffle_ps(kVec, kVec, _MM_SHUFFLE(2, 2, 2, 2)), kDivisor));
+        float fAsin = asinf_2(fSinPitch);
+        float fZAngle = NiPoint3_GetZAngleFromVector(&speakerToPlayerVec);
+        float fPitch = -fAsin;
+
+        targetRotation.x = fZAngle;
+        if (fZAngle - fHeading > DEG_180_PlayerCharacter)
+        {
+            do
+                fZAngle -= DEG_360_PlayerCharacter;
+            while (fZAngle - fHeading > DEG_180_PlayerCharacter);
+            targetRotation.x = fZAngle;
+        }
+        if (fZAngle - fHeading < -DEG_180_PlayerCharacter)
+        {
+            do
+                fZAngle += DEG_360_PlayerCharacter;
+            while (fZAngle - fHeading < -DEG_180_PlayerCharacter);
+            targetRotation.x = fZAngle;
+        }
+
+        TESObjectREFR* pFurniture = pSpeaker->cFormType == 0x41 ? pSpeaker : nullptr;
+        if (pFurniture != nullptr && GetSitSleepState(&((PlayerCharacter*)pFurniture)->kActorState) != 0)
+            fPitch += fDialogueRotationPitchOffsetFurniture_uValue_str;
+        else
+            fPitch += fDialogueRotationPitchOffset_uValue_str;
+        targetRotation.y = fPitch;
+
+        if (!_finite(fZAngle) || !_finite(fPitch) || _isnan(fZAngle) || _isnan(fPitch))
+            targetRotation = NiPoint2_ZERO;
+
+        float fDuration = fDialogueRotationSecs_uValue_str * 1000.0f;
+        DialogueRotationInterp_Start_x = currRotation;
+        DialogueRotationInterp_Finish_x = targetRotation;
+        DialogueRotationInterp_fStartTime = (float)appTimer_uiLastTime - fDuration * 0.0f;
+        DialogueRotationInterp_fDuration = fDuration;
+        DialogueRotationInterp_bFinished = false;
+        MenuTopicManager_ResetLookTimer(BSTSingletonSDMBase_pinstanceS_MenuTopicManager);
+    }
+}
+}   // namespace ns_PlayerCharacter_StartDialogueRotation
+#pragma pop_macro("F4_PSLOT")
+#pragma pop_macro("F4_SSLOT")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140ea28c0
 namespace ns_PlayerCharacter_GetDialogueViewingOffsetAngle {
@@ -169,8 +370,8 @@ public:
     float yaw;
 };
 
-extern "C" MenuTopicManager* BSTSingletonSDMBase_pinstanceS_7;
-extern "C" PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern "C" MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
+extern "C" PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern "C" bool DialogueRotationInterp_bFinished;
 
 class PlayerCharacter : public TESObjectREFR {
@@ -182,14 +383,14 @@ public:
 float PlayerCharacter::GetDialogueViewingOffsetAngle()
 {
     float viewingOffset = FLT_MAX;
-    if (BSTSingletonSDMBase_pinstanceS_7->dialogueActive && DialogueRotationInterp_bFinished) {
-        TESObjectREFR* speaker = BSTSingletonSDMBase_pinstanceS_7->GetActorIsInDialogue();
+    if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->dialogueActive && DialogueRotationInterp_bFinished) {
+        TESObjectREFR* speaker = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->GetActorIsInDialogue();
         if (speaker) {
             NiPoint3 lookAtLocations[2];
             const NiPoint3& playerLookAt = GetLookingAtLocation(lookAtLocations[0]);
             const NiPoint3 displacement = speaker->GetLookingAtLocation(lookAtLocations[1]) - playerLookAt;
             if (displacement.x != 0.0f || displacement.y != 0.0f) {
-                const float yaw = BSTSingletonSDMBase_pinstanceS_6->yaw;
+                const float yaw = BSTSingletonSDMBase_pinstanceS_PlayerCamera->yaw;
                 viewingOffset = displacement.GetZAngleFromVector() - yaw;
                 const float pi = 3.14159265358979323846f;
                 const float twoPi = 2.0f * pi;
@@ -451,13 +652,13 @@ public:
     int RequestHighestDetectionLevelAgainstActor(Actor*, unsigned&);
 };
 extern BSFixedString* BSFixedString_ctor_char(BSFixedString*, const char*);
-extern BSFixedString* BSFixedString_ctor_BSFixedString(BSFixedString*, const BSFixedString&);
+extern BSFixedString* BSFixedString_ctor_2(BSFixedString*, const BSFixedString&);
 extern void BSFixedString_dtor(BSFixedString*);
 class TutorialEvent {
 public:
     BSFixedString name;
     void* data;
-    explicit TutorialEvent(const BSFixedString& key) { BSFixedString_ctor_BSFixedString(&name, key); data = 0; }
+    explicit TutorialEvent(const BSFixedString& key) { BSFixedString_ctor_2(&name, key); data = 0; }
     ~TutorialEvent() { BSFixedString_dtor(&name); }
 };
 template<class T> class BSTEventSource {
@@ -468,10 +669,10 @@ struct ScriptEventSourceHolder {
     char precedingSources[0x120];
     BSTEventSource<TutorialEvent> tutorials;
 };
-extern ScriptEventSourceHolder* BSTSingletonSDMBase_pinstanceS_26;
+extern ScriptEventSourceHolder* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern PlayerCharacter* pPlayer_2;
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
-extern CombatManager* BSTSingletonSDMBase_pinstanceS_75;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
+extern CombatManager* BSTSingletonSDMBase_pinstanceS_CombatManager;
 enum DetectionState { Hidden, Detected, Caution, Danger };
 extern DetectionState elastKnownSneakMode;
 extern Setting* SneakModeTextA[];
@@ -491,7 +692,7 @@ void PlayerCharacter::ShowStealthMeter(float afDelta) {
     bool warning = false;
     int detection;
     if (methods->IsInCombat(this)) {
-        float lost = BSTSingletonSDMBase_pinstanceS_75->GetTargetLostPercentage(pPlayer_2);
+        float lost = BSTSingletonSDMBase_pinstanceS_CombatManager->GetTargetLostPercentage(pPlayer_2);
         if (lost < 1.0f) {
             detection = static_cast<int>(lost * 100.0f);
             elastKnownSneakMode = Danger;
@@ -500,16 +701,16 @@ void PlayerCharacter::ShowStealthMeter(float afDelta) {
                 BSFixedString key;
                 {
                     TutorialEvent event(*BSFixedString_ctor_char(&key, "DetectionStateCautionEntered"));
-                    BSTSingletonSDMBase_pinstanceS_26->tutorials.Notify(event);
+                    BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->tutorials.Notify(event);
                 }
                 BSFixedString_dtor(&key);
             }
-            detection = static_cast<int>(BSTSingletonSDMBase_pinstanceS_75->GetStealthPoints(this));
+            detection = static_cast<int>(BSTSingletonSDMBase_pinstanceS_CombatManager->GetStealthPoints(this));
             elastKnownSneakMode = Caution;
         }
         warning = true;
     } else {
-        detection = BSTSingletonSDMBase_pinstanceS_15->RequestHighestDetectionLevelAgainstActor(pPlayer_2, uiLOSCount);
+        detection = BSTSingletonSDMBase_pinstanceS_ProcessLists->RequestHighestDetectionLevelAgainstActor(pPlayer_2, uiLOSCount);
         elastKnownSneakMode = detection > 0 ? Detected : Hidden;
         if (detection < 0)
             detection *= static_cast<unsigned>(100.0f / fSneakVisualBaseValue_uValue_str);
@@ -580,6 +781,82 @@ bool PlayerCharacter_UpdateLowHealthIMod(void* object, float value)
     return enabled;
 }
 }   // namespace ns_PlayerCharacter_UpdateLowHealthIMod
+
+// @f4 0x140eb71f0
+namespace ns_PlayerCharacter_CloseEnoughForPlayerToActivate {
+extern float fActivatePickLength_G_uValue_str;
+
+struct BSFixedString
+{
+    uint8_t data[0x10];
+};
+
+struct UI
+{
+    bool GetMenuOpen(const BSFixedString& name);
+};
+
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+
+struct __declspec(align(16)) NiPoint3A
+{
+    float x;
+    float y;
+    float z;
+    float w;
+};
+
+struct OBJ_REFR
+{
+    uint8_t pad[0x10];
+    NiPoint3A Location;
+};
+
+struct TESObjectREFR
+{
+    uint8_t pad[0xc0];
+    OBJ_REFR data;
+};
+
+struct PlayerCharacter
+{
+    uint8_t pad[0xd0];
+    NiPoint3A Location;
+    uint8_t pad2[0xbf4];
+    float fTelekinesisDistance;
+
+    bool CloseEnoughForPlayerToActivate(const TESObjectREFR* apRef) const;
+};
+
+const BSFixedString& InterfaceStrings_QWorkshopMenu();
+
+// src: PC_PDB_2019 0x140eb71f0
+bool PlayerCharacter::CloseEnoughForPlayerToActivate(const TESObjectREFR* apRef) const
+{
+    bool result = false;
+    if (apRef != nullptr)
+    {
+        UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+        if (!ui->GetMenuOpen(InterfaceStrings_QWorkshopMenu()))
+        {
+            float telek = fTelekinesisDistance;
+            float range = fActivatePickLength_G_uValue_str;
+            __m128 delta = _mm_sub_ps(_mm_load_ps(&apRef->data.Location.x), _mm_load_ps(&this->Location.x));
+            if (range <= telek)
+                range = telek;
+            float dx = delta.m128_f32[0];
+            float dy = delta.m128_f32[1];
+            float dz = delta.m128_f32[2];
+            float dist2 = dy * dy;
+            dist2 += dx * dx;
+            dist2 += dz * dz;
+            if (range * range >= dist2)
+                result = true;
+        }
+    }
+    return result;
+}
+}   // namespace ns_PlayerCharacter_CloseEnoughForPlayerToActivate
 
 // @f4 0x140eb91e0
 namespace ns_PlayerCharacter_UpdateDialogueMenuFOV {
@@ -705,8 +982,8 @@ public:
 };
 
 extern PlayerCharacter *pPlayer_2;
-extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_6;
-extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_7;
+extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern SettingT<GameSettingCollection> fDialogueMenuFOV;
 extern SettingT<GameSettingCollection> fDialogueChangeRateFOV;
 extern SettingT<INISettingCollection> BSSceneGraph_fDefaultWorldFOV, BSSceneGraph_fDefault1stPersonFOV;
@@ -719,14 +996,14 @@ bool PlayerCharacter::UpdateDialogueMenuFOV(bool abClose) {
                        ? pPlayer_2->GetCurrentScene()->GetMaxDialogueFOV(frate)
                        : 0.0f;
   float defaultFOV = BSSceneGraph_fDefaultWorldFOV.uValue.f;
-  if (BSTSingletonSDMBase_pinstanceS_6->QFirstPerson())
+  if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->QFirstPerson())
     defaultFOV = BSSceneGraph_fDefault1stPersonFOV.uValue.f;
   if (sceneFOV != 0.0f) {
     targetFOV = sceneFOV;
     if (frate > 0.0f)
       fDialogueFOVChangeRate = frate;
   }
-  float fov = BSTSingletonSDMBase_pinstanceS_6->worldFOV;
+  float fov = BSTSingletonSDMBase_pinstanceS_PlayerCamera->worldFOV;
   if (!abClose) {
     if (fov != targetFOV) {
       if (fov < targetFOV) {
@@ -738,7 +1015,7 @@ bool PlayerCharacter::UpdateDialogueMenuFOV(bool abClose) {
         if (fov < targetFOV)
           fov = targetFOV;
       }
-      BSTSingletonSDMBase_pinstanceS_6->worldFOV = fov;
+      BSTSingletonSDMBase_pinstanceS_PlayerCamera->worldFOV = fov;
       return false;
     }
   } else {
@@ -752,11 +1029,11 @@ bool PlayerCharacter::UpdateDialogueMenuFOV(bool abClose) {
         if (fov < defaultFOV)
           fov = defaultFOV;
       }
-      BSTSingletonSDMBase_pinstanceS_6->worldFOV = fov;
+      BSTSingletonSDMBase_pinstanceS_PlayerCamera->worldFOV = fov;
       return false;
     }
     fDialogueFOVChangeRate = fDialogueChangeRateFOV.uValue.f;
-    BSTSingletonSDMBase_pinstanceS_7->bShutMenu = true;
+    BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bShutMenu = true;
   }
   return true;
 }
@@ -798,13 +1075,13 @@ void PlayerCharacter::SetVATSCriticalCharge(float afCharge)
 namespace ns_PlayerCharacter_LockOutOfTerminal {
 extern "C" {
 extern int iTerminalLockoutTime_uValue_str;
-extern void* BSTSingletonSDMBase_pinstanceS_34;
+extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern float real_3991c087;
 
 void BGSEntryPoint_HandleEntryPoint(int index, void* entity, float* value);
 float Calendar_GetTimeScale(void* global);
 float Calendar_GetHoursPassedExact(void* global);
-void BSTArray_Add_PlayerCharacter_12(void* out, uint32_t* value, float amount);
+void BSTArray_Add_PlayerCharacter(void* out, uint32_t* value, float amount);
 }
 
 struct Entity
@@ -820,13 +1097,488 @@ void PlayerCharacter_LockOutOfTerminal(Entity* entity, uint32_t* input)
 
     BGSEntryPoint_HandleEntryPoint(0x7f, entity, &limit);
 
-    void* global = BSTSingletonSDMBase_pinstanceS_34;
+    void* global = BSTSingletonSDMBase_pinstanceS_Calendar;
     uint32_t value = *input;
     float scaled = Calendar_GetTimeScale(global) * limit * real_3991c087;
     float result = Calendar_GetHoursPassedExact(global) + scaled;
-    BSTArray_Add_PlayerCharacter_12(&entity->unkdb0, &value, result);
+    BSTArray_Add_PlayerCharacter(&entity->unkdb0, &value, result);
 }
 }   // namespace ns_PlayerCharacter_LockOutOfTerminal
+
+// @f4 0x140ebd2f0
+namespace ns_PlayerCharacter_UpdateTimers {
+// src: PC_PDB_2019 0x140ebd2f0 (declaration types; members are read and written at byte offsets)
+
+extern float real_3fc00000;
+extern float fSortActorDistanceListTimer_uValue_str;
+extern float fChaseDetectionTimerSetting_uValue_str;
+extern float fConcussionIModInterval_uValue_str;
+extern float fLowHealthIModTimer;
+extern float fConcussionIModTimer;
+extern float fLowHealthIModInterval_uValue_str;
+extern float appTimer_fDelta;
+extern uint32_t BSUntypedPointerHandle_21_5_hNull;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_ProcessLists;
+extern uint8_t bshouldPlayLowHealthIMod;
+extern uint8_t bShouldPlayConcussionIMod;
+float TESObjectREFR_GetWeightInContainer(uint8_t*);
+float Actor_GetHealthPercentage(uint8_t*);
+float AIProcess_GetGreetingTimer(uint8_t*);
+float AIProcess_GetDetectionModifierTimer(uint8_t*);
+uint8_t* ImageSpaceModifierInstanceForm_Trigger(uint8_t*, float, uint8_t*);
+uint8_t* TESImageSpaceModifier_GetConcussion();
+void AIProcess_SetDetectionModifier(uint8_t*, float);
+void AIProcess_SetGreetingTimer(uint64_t, float);
+void AIProcess_ModDetectionModifierTimer(uint8_t*);
+void AIProcess_HandleExtraArrow3DUpdate(uint8_t*, uint8_t*, bool);
+void AIProcess_UpdateTimers(uint8_t*, uint8_t*, float);
+void PlayerCharacter_CheckGetAwayFromGuards(uint8_t*);
+void PlayerCharacter_UpdateTopicInfoSayOnce(uint8_t*);
+void PlayerCharacter_UpdateRepeatableSpeechChallengeTopicInfo(uint8_t*);
+void FireLowHealthIMod(float);
+void ProcessLists_RebuildActorsCloseToPlayer(uint8_t*);
+
+void PlayerCharacter_UpdateTimers(uint8_t* self, float a1)
+{
+    float v0;
+    float v1;
+    float v2;
+    float v3;
+    float v4;
+    float v5;
+    float v6;
+    float v7;
+    float v8;
+    float v9;
+    float v10;
+    float v11;
+    float v12;
+    float t0;
+    float t1;
+    uint64_t t2;
+    float r3;
+    uint64_t t4;
+    float t5;
+    float t6;
+    float t7;
+    float t8;
+    uint64_t t9;
+    float t10;
+    float t11;
+    float r12;
+    float t13;
+    float t14;
+    uint8_t* r15;
+    float t16;
+    uint64_t t17;
+    float r18;
+    uint64_t t19;
+    float t20;
+    float r21;
+    float t22;
+    float t23;
+    float t24;
+    t0 = *(float*)(self + 0x3a0);
+    if (!(t0 <= 0.0f)) {
+        t1 = appTimer_fDelta;
+        *(float*)(self + 0x3a0) = (t0 - t1);
+        v0 = (t0 - t1);
+    } else {
+        *(uint32_t*)(self + 0x39c) = 0;
+        v0 = t0;
+    }
+    t2 = *(uint64_t*)(self + 0x300);
+    r3 = AIProcess_GetDetectionModifierTimer((uint8_t*)t2);
+    t4 = *(uint64_t*)(self + 0x300);
+    if (!(r3 <= 0.0f)) {
+        AIProcess_ModDetectionModifierTimer((uint8_t*)t4);
+    } else {
+        AIProcess_SetDetectionModifier((uint8_t*)t4, 0.0f);
+    }
+    if (((uint8_t)(*(uint8_t*)(self + 0xdfe) & (uint8_t)0x8) != (uint8_t)0x0)) {
+        if ((*(uint8_t*)((uint8_t*)(uint8_t*)BSTSingletonSDMBase_pinstanceS_MenuTopicManager + 0x4c) == (uint8_t)0x0)) {
+            t5 = *(float*)(self + 0xcbc);
+            if (!(t5 > 0.0f)) {
+                PlayerCharacter_CheckGetAwayFromGuards(self);
+                v1 = fChaseDetectionTimerSetting_uValue_str;
+            } else {
+                v1 = (t5 - appTimer_fDelta);
+            }
+            *(float*)(self + 0xcbc) = v1;
+        }
+    }
+    t6 = *(float*)(self + 0xa0c);
+    if (!(t6 <= 0.0f)) {
+        *(float*)(self + 0xa0c) = (t6 - a1);
+        v2 = (t6 - a1);
+    } else {
+        *(uint32_t*)(self + 0xa0c) = 0xbf800000u;
+        v2 = t6;
+    }
+    t7 = *(float*)(self + 0xa14);
+    if (!(t7 <= 0.0f)) {
+        *(float*)(self + 0xa14) = (t7 - a1);
+        v3 = (t7 - a1);
+    } else {
+        *(uint32_t*)(self + 0xa14) = 0xbf800000u;
+        v3 = t7;
+    }
+    t8 = *(float*)(self + 0xbbc);
+    if (!(t8 > 0.0f)) {
+        ProcessLists_RebuildActorsCloseToPlayer((uint8_t*)BSTSingletonSDMBase_pinstanceS_ProcessLists);
+        v4 = fSortActorDistanceListTimer_uValue_str;
+    } else {
+        v4 = (t8 - a1);
+    }
+    t9 = *(uint64_t*)(self + 0x300);
+    *(float*)(self + 0xbbc) = v4;
+    AIProcess_HandleExtraArrow3DUpdate((uint8_t*)t9, self, true);
+    PlayerCharacter_UpdateTopicInfoSayOnce(self);
+    PlayerCharacter_UpdateRepeatableSpeechChallengeTopicInfo(self);
+    if (((uint8_t)((uint8_t)*(uint8_t*)(self + 0xdfe) & (uint8_t)0x1) == (uint8_t)0x0)) {
+        if (((uint8_t)(*(uint8_t*)(self + 0xdfd) & (uint8_t)0x80) == (uint8_t)0x0)) {
+            if (((uint8_t)((uint8_t)*(uint8_t*)(self + 0xdfe) & (uint8_t)0x2) == (uint8_t)0x0)) {
+                AIProcess_UpdateTimers((uint8_t*)*(uint64_t*)(self + 0x300), self, a1);
+            }
+        }
+    }
+    TESObjectREFR_GetWeightInContainer(self);
+    t10 = *(float*)(self + 0xb9c);
+    if (!(t10 <= 0.0f)) {
+        if (!((t10 - a1) >= 0.0f)) {
+            v5 = 0.0f;
+        } else {
+            v5 = (t10 - a1);
+        }
+        *(float*)(self + 0xb9c) = v5;
+        v6 = v5;
+    } else {
+        v6 = t10;
+    }
+    if ((bshouldPlayLowHealthIMod != (uint8_t)0x0)) {
+        t11 = fLowHealthIModTimer;
+        fLowHealthIModTimer = (t11 - a1);
+        if (!((t11 - a1) > 0.0f)) {
+            r12 = Actor_GetHealthPercentage(self);
+            FireLowHealthIMod(r12);
+            t13 = fLowHealthIModInterval_uValue_str;
+            fLowHealthIModTimer = t13;
+            v7 = t13;
+        } else {
+            v7 = (t11 - a1);
+        }
+        v8 = v7;
+    } else {
+        v8 = v6;
+    }
+    if ((bShouldPlayConcussionIMod != (uint8_t)0x0)) {
+        t14 = fConcussionIModTimer;
+        fConcussionIModTimer = (t14 - a1);
+        if (!((t14 - a1) >= 0.0f)) {
+            r15 = TESImageSpaceModifier_GetConcussion();
+            ImageSpaceModifierInstanceForm_Trigger(r15, real_3fc00000, 0);
+            t16 = fConcussionIModInterval_uValue_str;
+            fConcussionIModTimer = t16;
+            v9 = t16;
+        } else {
+            v9 = (t14 - a1);
+        }
+        v10 = v9;
+    } else {
+        v10 = v8;
+    }
+    t17 = *(uint64_t*)(self + 0x300);
+    r18 = AIProcess_GetGreetingTimer((uint8_t*)t17);
+    if (!(r18 <= 0.0f)) {
+        t19 = *(uint64_t*)(self + 0x300);
+        t20 = appTimer_fDelta;
+        r21 = AIProcess_GetGreetingTimer((uint8_t*)t19);
+        AIProcess_SetGreetingTimer(*(uint64_t*)(self + 0x300), (r21 - t20));
+    } else {
+        *(uint32_t*)(self + 0xd78) = BSUntypedPointerHandle_21_5_hNull;
+    }
+    t22 = *(float*)(self + 0xd8c);
+    if (!(t22 <= 0.0f)) {
+        *(float*)(self + 0xd8c) = (t22 - a1);
+        v11 = (t22 - a1);
+    } else {
+        *(uint32_t*)(self + 0xd8c) = 0xbf800000u;
+        v11 = t22;
+    }
+    t23 = *(float*)(self + 0xce0);
+    if (!(t23 <= 0.0f)) {
+        t24 = appTimer_fDelta;
+        *(float*)(self + 0xce0) = (t23 - t24);
+        v12 = (t23 - t24);
+    } else {
+        v12 = t23;
+    }
+}
+}   // namespace ns_PlayerCharacter_UpdateTimers
+
+// @f4 0x140ebdf00
+namespace ns_PlayerCharacter_UpdateNearbyMapMarkers {
+template <int Bits, int Age> class BSUntypedPointerHandle {
+public:
+  unsigned int uiHandle;
+  BSUntypedPointerHandle(const BSUntypedPointerHandle &other) throw()
+      : uiHandle(other.uiHandle) {}
+};
+template <class T, class H = BSUntypedPointerHandle<21, 5>>
+class BSPointerHandle : public H {};
+
+class BSHandleRefObject {
+public:
+  virtual ~BSHandleRefObject();
+  virtual void DeleteThis();
+  long uiRefCount;
+  void IncRefCount() throw() { _InterlockedIncrement(&uiRefCount); }
+  void DecRefCount() throw() {
+    if (!(_InterlockedDecrement(&uiRefCount) & 0x3ff))
+      DeleteThis();
+  }
+};
+template <class T> class NiPointer {
+public:
+  T *pObject;
+  NiPointer() throw() : pObject(0) {}
+  ~NiPointer() throw() {
+    if (pObject)
+      pObject->DecRefCount();
+  }
+  NiPointer &operator=(T *apObject) throw() {
+    T *pold = pObject;
+    if (pold != apObject) {
+      if (apObject)
+        apObject->IncRefCount();
+      pObject = apObject;
+      if (pold)
+        pold->DecRefCount();
+    }
+    return *this;
+  }
+  operator T *() const throw() { return pObject; }
+};
+
+struct __declspec(align(16)) NiPoint3A : NiPoint3 {
+  float w;
+  __m128 Packed() const { return _mm_load_ps(&x); }
+  NiPoint3A operator-(const NiPoint3A &other) const {
+    NiPoint3A result;
+    _mm_store_ps(&result.x, _mm_sub_ps(Packed(), other.Packed()));
+    return result;
+  }
+  float SqrLength() const {
+    __m128 sq = _mm_mul_ps(Packed(), Packed());
+    __m128 yz = _mm_shuffle_ps(sq, sq, 0x99);
+    sq = _mm_add_ss(sq, yz);
+    yz = _mm_shuffle_ps(yz, yz, 0x55);
+    return _mm_cvtss_f32(_mm_add_ss(sq, yz));
+  }
+};
+
+class MapMarkerData;
+class TESWorldSpace;
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+public:
+  char referenceState[0xd0 - 0x30];
+  NiPoint3A location;
+  bool TestFlag(unsigned bit) const { return (iFormFlags >> bit) & 1; }
+  MapMarkerData *GetMapMarkerData() throw();
+  TESWorldSpace *GetWorldspace() throw();
+  float GetRadius() const throw();
+};
+class HandleManager;
+template <class T, class Manager> class BSPointerHandleManagerInterface {
+public:
+  static bool GetSmartPointer(BSPointerHandle<T> &aHandle,
+                              NiPointer<T> &spSmartPointerOut) throw();
+};
+template <class Handle> class BSPointerHandleManager {
+public:
+  struct Entry {
+    unsigned int iHandleEntryBits;
+    NiPointer<BSHandleRefObject> spPointer;
+  };
+};
+extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
+    BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+template <class T, class Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
+    BSPointerHandle<T> &aHandle, NiPointer<T> &spSmartPointerOut) throw() {
+  const unsigned int iBits = aHandle.uiHandle;
+  if (iBits) {
+    const unsigned int iIndex = iBits & 0x1fffff;
+    const unsigned int iAge = iBits & 0x3e00000;
+    BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry &rEntry =
+        BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.pObject);
+    if (!(rEntry.iHandleEntryBits & 0x4000000) ||
+        (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
+        (static_cast<unsigned int>(spSmartPointerOut.pObject->uiRefCount) >>
+         11) != iIndex) {
+      aHandle.uiHandle = 0;
+      spSmartPointerOut = 0;
+    }
+  } else {
+    spSmartPointerOut = 0;
+  }
+  return spSmartPointerOut.pObject != 0;
+}
+
+template <class Event> class BSTEventSource {
+public:
+  void Notify(const Event &arEvent) throw();
+};
+
+namespace TravelMarkerStateChange {
+struct Event {
+  Event(const unsigned &handle, MapMarkerData *apMarkerData) throw() {
+    pMarkerData = apMarkerData;
+    hMarker = handle;
+    eState = 0;
+    bFlag = true;
+  }
+  unsigned int hMarker;
+  MapMarkerData *pMarkerData;
+  int eState;
+  bool bFlag;
+};
+} // namespace TravelMarkerStateChange
+
+extern BSTEventSource<TravelMarkerStateChange::Event> &TravelMarkerStateChange_QEventSource() throw();
+
+class MapMarkerData {
+public:
+  bool GetVisible() const throw();
+  bool GetTravelLoc() const throw();
+  const char *GetLocationName() const throw();
+  void SetVisible(bool) throw();
+  void SetTravelLoc(bool) throw();
+};
+class TESObjectWEAP;
+class Actor : public TESObjectREFR {
+public:
+  void RewardExperience(float, bool, TESObjectREFR *, TESObjectWEAP *) throw();
+};
+struct XPChangeData {
+  unsigned playerLevel;
+  float initialExperiencePoints, experiencePointsAdded;
+  bool syncedXP;
+};
+template <class T> struct BSTOptional {
+  T value;
+  bool engaged;
+  void Reset() {
+    if (engaged) {
+      engaged = false;
+      value.~T();
+    }
+  }
+};
+namespace SendHUDMessage {
+void ShowLocationName(const char *) throw();
+void ShowDiscoveryNotification(const MapMarkerData &,
+                               const XPChangeData &) throw();
+} // namespace SendHUDMessage
+class BGSEntryPoint {
+public:
+  enum ENTRY_POINT { ModifyDiscoveryExperience = 0x78 };
+  static bool HandleEntryPoint(ENTRY_POINT, Actor *, ...) throw();
+};
+class BSPrecisionTimer {
+public:
+  static __int64 GetTimer() throw();
+};
+extern BSSpinLock MapMarkerLock;
+extern TESObjectREFR *pPlayer_2;
+extern unsigned S112;
+extern __int64 timeout, timeout_iTargetTime;
+extern unsigned timeout_uiUpdateCount;
+extern bool timeout_bStopped;
+extern float fMapMarkerUpdateTime_uValue_str, BSPrecisionTimer_fFrequencyMS;
+extern int iXPRewardDiscoverMapMarker_uValue_str;
+template <class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
+  T &operator[](unsigned i) { return static_cast<T *>(data)[i]; }
+};
+class PlayerCharacter : public Actor {
+public:
+  char actorState[0x738 - 0xe0];
+  BSTArray<BSPointerHandle<TESObjectREFR>> CurrentMapMarkers;
+  char playerState[0xa54 - 0x750];
+  unsigned uiMapMarkerIterator;
+  char locationState[0xde0 - 0xa58];
+  BSTOptional<XPChangeData> syncedXPChange;
+  char discoveryState[0xdfc - 0xde0 - sizeof(BSTOptional<XPChangeData>)];
+  bool insideMemoryHUDMode : 1;
+  bool xpSyncedWithHUDNotification : 1;
+
+protected:
+  void UpdateNearbyMapMarkers() throw();
+};
+// src: PC_PDB_2019 0x140ebdf00
+void PlayerCharacter::UpdateNearbyMapMarkers() throw() {
+  BSAutoLock<BSSpinLock> guard(MapMarkerLock);
+  TESWorldSpace *world = pPlayer_2->GetWorldspace();
+  if (world) {
+    unsigned index = uiMapMarkerIterator;
+    if (!(S112 & 1)) {
+      S112 |= 1;
+      timeout = 0;
+      timeout_iTargetTime = 0;
+    }
+    float budget = fMapMarkerUpdateTime_uValue_str;
+    timeout_uiUpdateCount = 0;
+    timeout_bStopped = false;
+    timeout = BSPrecisionTimer::GetTimer();
+    timeout_iTargetTime = static_cast<__int64>(BSPrecisionTimer_fFrequencyMS * budget);
+    for (; index < CurrentMapMarkers.size; ++index) {
+      NiPointer<TESObjectREFR> spref;
+      BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::
+          GetSmartPointer(CurrentMapMarkers[index], spref);
+      if (spref && !spref.pObject->TestFlag(11) &&
+          spref.pObject->GetWorldspace() == world) {
+        MapMarkerData *marker = spref.pObject->GetMapMarkerData();
+        if (marker) {
+          float distanceSq = (spref.pObject->location - location).SqrLength();
+          float radius = spref.pObject->GetRadius();
+          if (distanceSq < radius * radius) {
+            if (marker->GetVisible() && marker->GetTravelLoc()) {
+              SendHUDMessage::ShowLocationName(marker->GetLocationName());
+            } else {
+              marker->SetVisible(true);
+              marker->SetTravelLoc(true);
+              spref.pObject->AddChange(0x80000000);
+              float fvalue = static_cast<float>(iXPRewardDiscoverMapMarker_uValue_str);
+              BGSEntryPoint::HandleEntryPoint(
+                  BGSEntryPoint::ModifyDiscoveryExperience, this, &fvalue);
+              xpSyncedWithHUDNotification = true;
+              RewardExperience(fvalue, false, 0, 0);
+              SendHUDMessage::ShowDiscoveryNotification(*marker,
+                                                        syncedXPChange.value);
+              xpSyncedWithHUDNotification = false;
+              syncedXPChange.Reset();
+              const unsigned handle = CurrentMapMarkers[index].uiHandle;
+              TravelMarkerStateChange_QEventSource().Notify(
+                  TravelMarkerStateChange::Event(handle, marker));
+            }
+          }
+        }
+      }
+      if (!timeout_bStopped && ++timeout_uiUpdateCount >= 5) {
+        timeout_uiUpdateCount = 0;
+        timeout_bStopped =
+            BSPrecisionTimer::GetTimer() - timeout > timeout_iTargetTime;
+      }
+      if (timeout_bStopped)
+        break;
+    }
+    uiMapMarkerIterator = index < CurrentMapMarkers.size ? index : 0;
+  }
+}
+}   // namespace ns_PlayerCharacter_UpdateNearbyMapMarkers
 
 // @f4 0x140ec07c0
 namespace ns_PlayerCharacter_UpdateControllerSprint {
@@ -960,7 +1712,7 @@ struct SprintCellVisitor {
     PlayerCharacter* player;
 };
 
-extern PlayerControls* BSTSingletonSDMBase_pinstanceS_85;
+extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern TES* tes_2;
 extern const float DEG_TO_RAD_PlayerCharacter;
 extern SettingT<INISettingCollection> fSprintStopSpeedPercentageThreshold_G;
@@ -982,7 +1734,7 @@ void PlayerCharacter::UpdateControllerSprint()
     NiPointer<Actor> spactor;
     if (GetControllingActor(spactor)) {
         const bool wasSprinting = spactor->GetWantSprinting();
-        PlayerControls* controls = BSTSingletonSDMBase_pinstanceS_85;
+        PlayerControls* controls = BSTSingletonSDMBase_pinstanceS_PlayerControls;
         const bool canSprint =
             CanRun() && static_cast<float>(sqrt(controls->moveX * controls->moveX + controls->moveY * controls->moveY)) >
                             fSprintStopSpeedPercentageThreshold_G.uValue.f;
@@ -1017,11 +1769,11 @@ void PlayerCharacter::UpdateControllerSprint()
             if (sprinting) {
                 if (PowerArmor::QActorInPowerArmor(*this) && PowerArmor_GetBatteryDrainSound())
                     PowerArmor::PlaySoundAtPlayer(*PowerArmor_GetBatteryDrainSound());
-                BSTSingletonSDMBase_pinstanceS_85->DoAction(kSprintStart, ActionInput::kTry);
+                BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kSprintStart, ActionInput::kTry);
             } else {
                 if (PowerArmor::QActorInPowerArmor(*this) && PowerArmor_GetBatteryRechargeSound())
                     PowerArmor::PlaySoundAtPlayer(*PowerArmor_GetBatteryRechargeSound());
-                BSTSingletonSDMBase_pinstanceS_85->DoAction(kSprintStop, ActionInput::kTry);
+                BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kSprintStop, ActionInput::kTry);
             }
         }
     }
@@ -1121,8 +1873,8 @@ extern float fIronSightsFOVRotateMult_uValue_str;
 extern float fHorseClampAngle_uValue_str;
 extern float fDefaultFOV_uValue_str;
 
-extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_6;
-extern PlayerControls *BSTSingletonSDMBase_pinstanceS_85;
+extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern PlayerControls *BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern TESWorldRoot *Main_spWorldRoot;
 
 void BSWrap(float& arValue, float afMin, float afMax);
@@ -1134,9 +1886,9 @@ bool Actor_IsOnMount(const Actor *apActor);
 // src: PC_PDB_2019 0x140ec1700
 void PlayerCharacter::FilterControllerOutput(const MovementData &arPreviousFrameData, MovementData &arInOutData, float afTimeDelta) const
 {
-    if (!BSTSingletonSDMBase_pinstanceS_6->AllowCharacterRotation())
+    if (!BSTSingletonSDMBase_pinstanceS_PlayerCamera->AllowCharacterRotation())
         arInOutData.RotationSpeed.z = 0.0f;
-    if (BSTSingletonSDMBase_pinstanceS_6->IsCameraDrivingLooking())
+    if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->IsCameraDrivingLooking())
         arInOutData.RotationSpeed.x = 0.0f;
 
     float fTimeScale = 1.0f;
@@ -1160,7 +1912,7 @@ void PlayerCharacter::FilterControllerOutput(const MovementData &arPreviousFrame
         arInOutData.RotationSpeed.x = fPitchSpeedRatioSC_uValue_str * arInOutData.RotationSpeed.x;
     }
 
-    if (BSTSingletonSDMBase_pinstanceS_85->IsTogglingPOV() || BSTSingletonSDMBase_pinstanceS_6->QCameraEquals(3))
+    if (BSTSingletonSDMBase_pinstanceS_PlayerControls->IsTogglingPOV() || BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(3))
     {
         _mm_store_ps(&arInOutData.MovementRotation.x, _mm_load_ps(&arPreviousFrameData.MovementRotation.x));
         arInOutData.fMovementSpeed = 0.0f;
@@ -1186,12 +1938,12 @@ void PlayerCharacter::FilterControllerOutput(const MovementData &arPreviousFrame
         }
     }
 
-    if (BSTSingletonSDMBase_pinstanceS_6->IsFreeRotation()
+    if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->IsFreeRotation()
         && ShouldPivotToFaceCamera())
     {
         float fObjectAngleZ = data.Angle.z;
 
-        TESCameraState *pState = BSTSingletonSDMBase_pinstanceS_6->CurrentState();
+        TESCameraState *pState = BSTSingletonSDMBase_pinstanceS_PlayerCamera->CurrentState();
         if (pState != nullptr)
             _InterlockedIncrement(pState->RefCount());
         float fCameraAngleZ = pState->AngleZ();
@@ -1723,13 +2475,13 @@ public:
     static void OpenTutorialMenu(DEFAULT_OBJECT aeMessage);
 };
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;                    // UI::pinstanceS
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;                    // UI::pinstanceS
 extern TaskQueueInterface* TaskQueueInterface_pInstance;    // TaskQueueInterface singleton
 
 bool HandleShowTutorialMenu(const ActorValueInfo& arInfo, float afPercentage, float afThreshold, DEFAULT_OBJECT aeMessage)
 {
     if ((&arInfo != BSTSingletonImplicit<ActorValue>::QInstance().pTutorialValue || afPercentage > 0.0f) && afPercentage < afThreshold) {
-        if (BSTSingletonSDMBase_pinstanceS_26->uiMenuMode > 0) {
+        if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuMode > 0) {
             TutorialMenu::OpenTutorialMenu(aeMessage);
             return true;
         }
@@ -1760,7 +2512,7 @@ extern "C" void ChangeColorSaturation(NiColor* self, float sat) {
 }   // namespace ns_ChangeColorSaturation
 
 // @f4 0x140ec72e0
-namespace ns_lambda_81515686_operator_call {
+namespace ns_PlayerCharacter_lambda_81515686_operator_call {
 extern SettingT<INISettingCollection> strPipboyScreenGlowEffect;
 extern SettingT<INISettingCollection> fPipboyEffectColorSaturationMesh;
 extern SettingT<INISettingCollection> bPipboyEffectColorOnLight;
@@ -1886,7 +2638,7 @@ int lambda_815156861e4a7d0cbf51d9cce21b3f54::operator()(
   }
   return 1;
 }
-}   // namespace ns_lambda_81515686_operator_call
+}   // namespace ns_PlayerCharacter_lambda_81515686_operator_call
 
 // @f4 0x140ec7590
 namespace ns_PerkUtilities_CheckComponentRadarDistance {
@@ -1901,9 +2653,9 @@ extern unsigned char PerkUtilities_HighlightedObjectMap_at_8[];
 extern void* volatile pPlayer_2;
 
 void* TESObjectREFR_GetHandle(__int64, void*);
-unsigned char BSTScatterTableBase_QContainsKeyImpl_PlayerCharacter(__int64, __int64);
-float CombatUtilities_CalculateDistanceSquared_TESObjectREFR_NiPoint3(__int64, __int64);
-float CombatUtilities_CalculateBoundDistanceSquared_TESObjectREFR_TESObjectREFR(__int64, __int64);
+unsigned char BSTScatterTableBase_QContainsKeyImpl_VatsEffectTarget(__int64, __int64);
+float CombatUtilities_CalculateDistanceSquared_NiPoint3(__int64, __int64);
+float CombatUtilities_CalculateBoundDistanceSquared(__int64, __int64);
 
 bool PerkUtilities_CheckComponentRadarDistance(Object* arRef, float afRadarDistance)
 {
@@ -1919,13 +2671,13 @@ bool PerkUtilities_CheckComponentRadarDistance(Object* arRef, float afRadarDista
     if (((__int64 (*)())*(__int64*)(vtable + 0x460))() != 0)
     {
         float base = fPerkComponentRadarCheckDistance_uValue_str;
-        float dist2 = CombatUtilities_CalculateDistanceSquared_TESObjectREFR_NiPoint3(ref, (__int64)pPlayer_2 + 0xd0);
+        float dist2 = CombatUtilities_CalculateDistanceSquared_NiPoint3(ref, (__int64)pPlayer_2 + 0xd0);
         threshold = base + radius;
         threshold = threshold * threshold;
         if (dist2 < threshold)
         {
             void* handleOut = TESObjectREFR_GetHandle(ref, &handle);
-            if (BSTScatterTableBase_QContainsKeyImpl_PlayerCharacter((__int64)PerkUtilities_HighlightedObjectMap_at_8, (__int64)handleOut) != 0)
+            if (BSTScatterTableBase_QContainsKeyImpl_VatsEffectTarget((__int64)PerkUtilities_HighlightedObjectMap_at_8, (__int64)handleOut) != 0)
             {
                 threshold = fPerkComponentRadarDeactivateDistance_uValue_str;
                 threshold = threshold + radius;
@@ -1934,7 +2686,7 @@ bool PerkUtilities_CheckComponentRadarDistance(Object* arRef, float afRadarDista
             {
                 threshold = radius;
             }
-            boundDistance = CombatUtilities_CalculateBoundDistanceSquared_TESObjectREFR_TESObjectREFR((__int64)pPlayer_2, ref);
+            boundDistance = CombatUtilities_CalculateBoundDistanceSquared((__int64)pPlayer_2, ref);
             threshold = threshold * threshold;
             if (threshold > boundDistance)
                 result = true;
@@ -1943,6 +2695,64 @@ bool PerkUtilities_CheckComponentRadarDistance(Object* arRef, float afRadarDista
     return result;
 }
 }   // namespace ns_PerkUtilities_CheckComponentRadarDistance
+
+// @f4 0x140ec9100
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_PlayerCharacter_lambda_09d1b657_operator_call {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019
+class TESObjectCELL
+{
+public:
+    int GetDataX() const; // src: PC_PDB_2019 0x1403b1040
+    int GetDataY() const; // src: PC_PDB_2019 0x1403b1060
+};
+
+struct CellCoord
+{
+    CellCoord(int aiX, int aiY) : x(aiX), y(aiY) {}
+
+    int x;
+    int y;
+};
+
+struct CellVisibilityFunctor;
+int PlayerCharacter_lambda_50357a28_operator_call(const CellVisibilityFunctor* apFunctor, TESObjectCELL* apCell);
+
+// src: PC_PDB_2019 0x140ec9100
+class lambda_09d1b6570448e4977e391e4cdb580d88
+{
+public:
+    const CellCoord* pkCenterCell;
+    const NiPoint3* pkPosition;
+    const float* pfRadius;
+    const CellVisibilityFunctor* pkVisitor;
+
+    int operator()(TESObjectCELL* arCell) const;
+};
+
+// src: PC_PDB_2019 0x140ec9100
+int lambda_09d1b6570448e4977e391e4cdb580d88::operator()(TESObjectCELL* arCell) const
+{
+    const CellCoord kCellCoord(arCell->GetDataX(), arCell->GetDataY());
+    const NiPoint3 kClosestPoint(
+        (kCellCoord.x > pkCenterCell->x) ? static_cast<float>(kCellCoord.x << 12)
+            : ((kCellCoord.x < pkCenterCell->x) ? static_cast<float>((kCellCoord.x + 1) << 12) : pkPosition->x),
+        (kCellCoord.y > pkCenterCell->y) ? static_cast<float>(kCellCoord.y << 12)
+            : ((kCellCoord.y < pkCenterCell->y) ? static_cast<float>((kCellCoord.y + 1) << 12) : pkPosition->y),
+        pkPosition->z);
+
+    if ((kClosestPoint - *pkPosition).SqrXYLength() <= *pfRadius * *pfRadius)
+        return PlayerCharacter_lambda_50357a28_operator_call(pkVisitor, arCell);
+
+    return 1;
+}
+}   // namespace ns_PlayerCharacter_lambda_09d1b657_operator_call
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140ecefb0
 namespace ns_NiNode_ForEachChild_lambda_81515686 {

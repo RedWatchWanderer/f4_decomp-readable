@@ -41,7 +41,7 @@ struct NiPoint3 {
     return len;
   }
 };
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 struct Rotation {
   float matrix[3][4];
   void NiMatrix3_ToEulerAnglesZXY(float &, float &, float &) const;
@@ -79,7 +79,7 @@ struct PlayerCamera {
   void SetSpecialCameraRotation(float, float, float);
 };
 extern ShotState *BGSCameraShot_rContext;
-extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_6;
+extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern float DEG_TO_RAD_BGSCameraShot;
 struct BGSCameraShot {
   char settings[0x84];
@@ -88,7 +88,7 @@ struct BGSCameraShot {
   NiPoint3 GetTargetPos() const;
 };
 NiPoint3 BGSCameraShot::GetTargetPos() const {
-  NiPoint3 position = NiPoint3_ZERO_2;
+  NiPoint3 position = NiPoint3_ZERO;
   ShotState *state = BGSCameraShot_rContext;
   if (state->target) {
     if (targetPercentBetweenActors > 0) {
@@ -115,7 +115,7 @@ NiPoint3 BGSCameraShot::GetTargetPos() const {
     offsetRadians[i] = BGSCameraShot_rContext->angles[i];
   for (int i = 0; i < 3; ++i)
     offsetRadians[i] = offsetRadians[i] * DEG_TO_RAD_BGSCameraShot;
-  BSTSingletonSDMBase_pinstanceS_6->SetSpecialCameraRotation(offsetRadians[0] + pitch,
+  BSTSingletonSDMBase_pinstanceS_PlayerCamera->SetSpecialCameraRotation(offsetRadians[0] + pitch,
                                offsetRadians[1] + roll, offsetRadians[2] + yaw);
   return position;
 }

@@ -44,7 +44,7 @@ inline void hkCriticalSection::leave()
 // Havok 2014.1 hkSemaphore.h, hkSemaphoreBusyWait.h
 class hkSemaphore;
 typedef hkSemaphore hkSemaphoreBusyWait;
-void hkSemaphore_release_hkSemaphore_int(hkSemaphoreBusyWait* semaphore, int count);   // hkSemaphore::release
+void hkSemaphore_release_hkWin32Semaphore_2(hkSemaphoreBusyWait* semaphore, int count);   // hkSemaphore::release
 
 // Havok 2014.1 hkQueue.h
 template <typename T>
@@ -174,7 +174,7 @@ void hkJobQueue::setMasterThreadFinishingFlags(int flags)
 	if (data->m_numThreadsWaiting[m_cpuThreadIndexToSemaphoreIndex[0]])
 	{
 		data->m_numThreadsWaiting[m_cpuThreadIndexToSemaphoreIndex[0]]--;
-		hkSemaphore_release_hkSemaphore_int(m_queueSemaphores[m_cpuThreadIndexToSemaphoreIndex[0]], 1);
+		hkSemaphore_release_hkWin32Semaphore_2(m_queueSemaphores[m_cpuThreadIndexToSemaphoreIndex[0]], 1);
 	}
 	unlockQueue(data);
 }

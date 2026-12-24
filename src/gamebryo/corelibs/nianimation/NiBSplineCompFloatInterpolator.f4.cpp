@@ -9,7 +9,7 @@
 
 // @f4 0x141c370d0
 namespace ns_NiBSplineCompFloatInterpolator_CreateClone {
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
@@ -19,13 +19,13 @@ struct AllocContext
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -110,7 +110,7 @@ NiObject* NiBSplineCompFloatInterpolator::CreateClone(NiCloningProcess& kCloning
 namespace ns_NiBSplineCompFloatInterpolator_CreateObject {
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 class MemoryManager {
 public:
     static MemoryManager* GetInstance() {
@@ -123,8 +123,8 @@ protected:
 };
 class ScopedMemoryContext {
 public:
-    ScopedMemoryContext(unsigned int value) : saved(etMemContextS_2) { etMemContextS_2=value; }
-    ~ScopedMemoryContext() { etMemContextS_2=saved; }
+    ScopedMemoryContext(unsigned int value) : saved(etMemContextS) { etMemContextS=value; }
+    ~ScopedMemoryContext() { etMemContextS=saved; }
     unsigned int saved;
 };
 class NiObject { public: virtual ~NiObject(); uint64_t refCount; };

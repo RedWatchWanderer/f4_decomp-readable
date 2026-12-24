@@ -9,20 +9,20 @@
 #include "TESForm.h"
 
 // @f4 0x141447bc0
-namespace ns_lambda_3917b636_operator_call_BGSTESPackageBindings {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSTESPackageBindings_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_BGSTESPackageBindings(unsigned int* apValue, void** appObject)
+bool BGSTESPackageBindings_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSTESPackageBindings
+}   // namespace ns_BGSTESPackageBindings_lambda_3917b636_operator_call
 
 // @f4 0x141447c10
-namespace ns_lambda_4b841932_operator_call_BGSTESPackageBindings {
+namespace ns_BGSTESPackageBindings_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -34,53 +34,53 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_BGSTESPackageBindings(void* context, Entry** item)
+bool BGSTESPackageBindings_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSTESPackageBindings
+}   // namespace ns_BGSTESPackageBindings_lambda_4b841932_operator_call
 
 // @f4 0x141447c70
-namespace ns_lambda_d0d92363_operator_call {
+namespace ns_BGSTESPackageBindings_lambda_d0d92363_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_d0d92363_operator_call(Target** slot)
+int BGSTESPackageBindings_lambda_d0d92363_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_d0d92363_operator_call
+}   // namespace ns_BGSTESPackageBindings_lambda_d0d92363_operator_call
 
 // @f4 0x141447ca0
-namespace ns_lambda_2e5344d4_operator_call {
+namespace ns_BGSTESPackageBindings_lambda_2e5344d4_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_2e5344d4_operator_call(Target** slot)
+int BGSTESPackageBindings_lambda_2e5344d4_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_2e5344d4_operator_call
+}   // namespace ns_BGSTESPackageBindings_lambda_2e5344d4_operator_call
 
 // @f4 0x141447cc0
-namespace ns_lambda_6446c955_operator_call {
+namespace ns_BGSTESPackageBindings_lambda_6446c955_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -93,17 +93,17 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int lambda_6446c955_operator_call(void* self, Closable21e* target)
+int BGSTESPackageBindings_lambda_6446c955_operator_call(void* self, Closable21e* target)
 {
     if (target != NULL) {
         target->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_6446c955_operator_call
+}   // namespace ns_BGSTESPackageBindings_lambda_6446c955_operator_call
 
 // @f4 0x141447cf0
-namespace ns_lambda_6446c955_helper_func_cdecl {
+namespace ns_BGSTESPackageBindings_lambda_6446c955_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -116,14 +116,14 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_6446c955_helper_func_cdecl(Closable221* self)
+int BGSTESPackageBindings_lambda_6446c955_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_6446c955_helper_func_cdecl
+}   // namespace ns_BGSTESPackageBindings_lambda_6446c955_helper_func_cdecl
 
 // @f4 0x141447d20
 namespace ns_GameScript_mem_Package_GetTemplate {
@@ -183,11 +183,11 @@ unsigned __int64 GameScript_BindTESPackageToScript_mem_Package_GetOwningQuest_Pa
 }   // namespace ns_GameScript_BindTESPackageToScript_mem_Package_GetOwningQuest_Package_GetOwningQuest
 
 // @f4 0x1414483f0
-namespace ns_lambda_e533509d_operator_call {
+namespace ns_BGSTESPackageBindings_lambda_e533509d_operator_call {
 struct EntryFilter { const uint8_t* acceptedType; void** receiver; };
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
-int lambda_e533509d_operator_call(const EntryFilter* self, const void* const* entry)
+int BGSTESPackageBindings_lambda_e533509d_operator_call(const EntryFilter* self, const void* const* entry)
 {
     const void* incoming = *entry;
     uint8_t expected = *self->acceptedType;
@@ -197,19 +197,19 @@ int lambda_e533509d_operator_call(const EntryFilter* self, const void* const* en
     }
     return 1;
 }
-}   // namespace ns_lambda_e533509d_operator_call
+}   // namespace ns_BGSTESPackageBindings_lambda_e533509d_operator_call
 
 // @f4 0x141448430
-namespace ns_lambda_76b393aa_operator_call {
+namespace ns_BGSTESPackageBindings_lambda_76b393aa_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_76b393aa_operator_call(void* apArg1)
+int BGSTESPackageBindings_lambda_76b393aa_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_76b393aa_operator_call
+}   // namespace ns_BGSTESPackageBindings_lambda_76b393aa_operator_call
 
 // @f4 0x141448520
 namespace ns_BSScript_Internal_BindCObject_TESPackage_BGSTESPackageBindings {
@@ -329,7 +329,7 @@ void BSScript_Internal_BindCObject_TESPackage_BGSTESPackageBindings(Owner* owner
 }   // namespace ns_BSScript_Internal_BindCObject_TESPackage_BGSTESPackageBindings
 
 // @f4 0x141448610
-namespace ns_lambda_fcadbb6b_operator_call {
+namespace ns_BGSTESPackageBindings_lambda_fcadbb6b_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -359,11 +359,11 @@ struct Functor
     }
 };
 
-uint32_t lambda_fcadbb6b_operator_call(Functor* self, Form** form)
+uint32_t BGSTESPackageBindings_lambda_fcadbb6b_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_fcadbb6b_operator_call
+}   // namespace ns_BGSTESPackageBindings_lambda_fcadbb6b_operator_call
 
 // @f4 0x141448820
 namespace ns_BSScript_NativeFunction0_TESPackage_TESQuest_scalar_deleting_dtor {
@@ -569,7 +569,7 @@ public:
 }  // namespace BSScript
 
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTESPackageBindings(BSScript::Variable& baseValue, BSScript::NativeFunction0<TESPackage, TESQuest*>::Callback callback,
+bool BSScript_NativeFunction0_StubHandler_CallStub_TESPackage_TESQuest(BSScript::Variable& baseValue, BSScript::NativeFunction0<TESPackage, TESQuest*>::Callback callback,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 
 namespace BSScript {
@@ -580,7 +580,7 @@ bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtual
                                                    Variable& result, const StackFrame& frame) const
 {
     BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSTESPackageBindings(baseValue, callback, vm, stackID, result);
+    return BSScript_NativeFunction0_StubHandler_CallStub_TESPackage_TESQuest(baseValue, callback, vm, stackID, result);
 }
 
 template bool NativeFunction0<TESPackage, TESQuest*>::MarshallAndDispatch(
@@ -636,7 +636,7 @@ public:
 }  // namespace BSScript
 
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTESPackageBindings_2(BSScript::Variable& baseValue, BSScript::NativeFunction0<TESPackage, const TESPackage*>::Callback callback,
+bool BSScript_NativeFunction0_StubHandler_CallStub_TESPackage_0(BSScript::Variable& baseValue, BSScript::NativeFunction0<TESPackage, const TESPackage*>::Callback callback,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 
 namespace BSScript {
@@ -647,7 +647,7 @@ bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtual
                                                    Variable& result, const StackFrame& frame) const
 {
     BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSTESPackageBindings_2(baseValue, callback, vm, stackID, result);
+    return BSScript_NativeFunction0_StubHandler_CallStub_TESPackage_0(baseValue, callback, vm, stackID, result);
 }
 
 template bool NativeFunction0<TESPackage, const TESPackage*>::MarshallAndDispatch(
@@ -695,26 +695,26 @@ bool BSScript_TypeTraits_TESPackage_TypeMatches(const ScriptVariable* value)
 }   // namespace ns_BSScript_TypeTraits_TESPackage_TypeMatches
 
 // @f4 0x142adc7c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTESPackageBindings {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTESPackageBindings {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTESPackageBindings();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTESPackageBindings();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSTESPackageBindings()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTESPackageBindings()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTESPackageBindings);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTESPackageBindings);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTESPackageBindings
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTESPackageBindings
 
 // @f4 0x142adc7d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTESPackageBindings_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTESPackageBindings {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTESPackageBindings_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTESPackageBindings();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSTESPackageBindings_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTESPackageBindings()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTESPackageBindings_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTESPackageBindings);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTESPackageBindings_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTESPackageBindings
 
 // @f4 0x142adc7e0
 namespace ns_init_DEG_15_BGSTESPackageBindings {
@@ -768,7 +768,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESPackageBindings()
 
 // @f4 0x142adc870
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESPackageBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESPackageBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -776,7 +776,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESPackageBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESPackageBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESPackageBindings, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESPackageBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESPackageBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESPackageBindings
@@ -821,7 +821,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESPackageBindings()
 
 // @f4 0x142adc900
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESPackageBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESPackageBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -829,28 +829,28 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESPackageBinding
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESPackageBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESPackageBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESPackageBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESPackageBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESPackageBindings
 
 // @f4 0x142bfae30
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTESPackageBindings {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTESPackageBindings {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTESPackageBindings()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTESPackageBindings()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTESPackageBindings
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTESPackageBindings
 
 // @f4 0x142bfae40
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTESPackageBindings_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTESPackageBindings {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTESPackageBindings_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTESPackageBindings()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTESPackageBindings_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTESPackageBindings
 
 // @f4 0x142bfae50
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESPackageBindings {

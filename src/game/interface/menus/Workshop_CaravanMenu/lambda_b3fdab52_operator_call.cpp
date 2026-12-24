@@ -472,10 +472,10 @@ struct HasKeywordVisit
 // the angle brackets and the function scope dropped; the class key is the PDB's. Its call operator is the target,
 // defined outside the class.
 // src: PDB 1.10.155 (class, captures, constructor, call operator)
-class lambda_b3fdab52188025129b123df14126cced
+class lambda_b3fdab52188025129b123df
 {
 public:
-    lambda_b3fdab52188025129b123df14126cced(
+    lambda_b3fdab52188025129b123df(
         nsWS_Caravan::MessageData& aData, BGSLocation*& apNPCAssignedWSLoc,
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& arhComparisonWorkshop,
         lambda_68481d895b0608c25fd6435dd0ff3933& arFuncRef,
@@ -495,7 +495,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x140c02260 (the lambda's call operator)
-BSContainer::ForEachResult lambda_b3fdab52188025129b123df14126cced::operator()(
+BSContainer::ForEachResult lambda_b3fdab52188025129b123df::operator()(
     const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& arhOwnedWorkshop) const
 {
     bool bContinue = true;

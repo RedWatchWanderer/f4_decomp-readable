@@ -125,7 +125,7 @@ public:
 };
 
 extern NiPointer<PlayerCharacter> pPlayer;
-extern "C" bool bSkipRemovePart_2;
+extern "C" bool bSkipRemovePart;
 
 class TESModel;
 class BGSTextureSet;
@@ -155,7 +155,7 @@ public:
     void RemovePart(TESModel* model, bool immediate);
     void RemovePart(BIPED_OBJECT slot, bool immediate)
     {
-        if (!bSkipRemovePart_2)
+        if (!bSkipRemovePart)
             RemovePart(&object[slot], immediate);
     }
     void SetBipedPart(const BGSObjectInstanceT<TESObjectARMO>& arArmor, TESObjectARMA* apArma,

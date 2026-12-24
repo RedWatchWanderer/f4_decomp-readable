@@ -351,13 +351,13 @@ class hknpBSWorld : public hknpWorld
 };
 
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;   // the thread's Havok write-scope flag
-extern __declspec(thread) uint32_t etMemContextS_2;    // the thread's memory context
+extern __declspec(thread) uint32_t etMemContextS;    // the thread's memory context
 
 // Q14: the thread's memory context, set for a scope
 struct ScopedMemoryContext
 {
-    ScopedMemoryContext(uint32_t auiContext) : uiOldContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiOldContext; }
+    ScopedMemoryContext(uint32_t auiContext) : uiOldContext(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiOldContext; }
 
     uint32_t uiOldContext;
 };

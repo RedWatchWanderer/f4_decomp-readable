@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <cstdint>
+#include <stdint.h>
 
 // @f4 0x141de4430
 namespace ns_finishLoadedObjecthkbGetWorldFromModelModifierInternalState {
@@ -84,7 +85,7 @@ void* hkbGetWorldFromModelModifierInternalState_dtor(Object* apArg1)
 }   // namespace ns_hkbGetWorldFromModelModifierInternalState_dtor
 
 // @f4 0x141de4490
-namespace ns_hkbGetWorldFromModelModifierInternalState_operator_new_u_int64_void {
+namespace ns_hkbGetWorldFromModelModifierInternalState_operator_new {
 class hkbGetWorldFromModelModifierInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -94,7 +95,7 @@ void * hkbGetWorldFromModelModifierInternalState::operator new(unsigned __int64,
 {
     return arg1;
 }
-}   // namespace ns_hkbGetWorldFromModelModifierInternalState_operator_new_u_int64_void
+}   // namespace ns_hkbGetWorldFromModelModifierInternalState_operator_new
 
 // @f4 0x141de44a0
 namespace ns_hkbGetWorldFromModelModifierInternalState_operator_delete {
@@ -168,3 +169,46 @@ hkObj* target(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace ns_hkbGetWorldFromModelModifierInternalState_scalar_deleting_dtor
+
+// @f4 0x142afcd40
+namespace ns_init_hkbGetWorldFromModelModifierInternalStateClass {
+extern unsigned char hkbGetWorldFromModelModifierInternalStateClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbGetWorldFromModelModifierInternalStateClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkbGetWorldFromModelModifierInternalStateClass()
+{
+    hkClass_ctor(hkbGetWorldFromModelModifierInternalStateClass, "hkbGetWorldFromModelModifierInternalState", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkbGetWorldFromModelModifierInternalStateClass_Members, 2, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkbGetWorldFromModelModifierInternalStateClass
+
+// @f4 0x142afcdb0
+namespace ns_init_hkbGetWorldFromModelModifierInternalStateTypeInfo {
+struct HavokTypeInfo
+{
+    const char* name;
+    const char* signature;
+    void (*finishLoadedObject)(void*, int32_t);
+    void (*cleanupLoadedObject)(void*);
+    const void* vtable;
+    size_t objectSize;
+};
+
+extern HavokTypeInfo hkbGetWorldFromModelModifierInternalStateTypeInfo;
+void finishLoadedObjecthkbGetWorldFromModelModifierInternalState(void* object, int32_t finishing);
+void cleanupLoadedObjecthkbGetWorldFromModelModifierInternalState(void* object);
+const void* getVtablehkbGetWorldFromModelModifierInternalState();
+
+void init_hkbGetWorldFromModelModifierInternalStateTypeInfo()
+{
+    const void* vtable = getVtablehkbGetWorldFromModelModifierInternalState();
+    hkbGetWorldFromModelModifierInternalStateTypeInfo.name = "hkbGetWorldFromModelModifierInternalState";
+    hkbGetWorldFromModelModifierInternalStateTypeInfo.signature = "!hkbGetWorldFromModelModifierInternalState";
+    hkbGetWorldFromModelModifierInternalStateTypeInfo.finishLoadedObject = finishLoadedObjecthkbGetWorldFromModelModifierInternalState;
+    hkbGetWorldFromModelModifierInternalStateTypeInfo.cleanupLoadedObject = cleanupLoadedObjecthkbGetWorldFromModelModifierInternalState;
+    hkbGetWorldFromModelModifierInternalStateTypeInfo.vtable = vtable;
+    hkbGetWorldFromModelModifierInternalStateTypeInfo.objectSize = 0x30;
+}
+}   // namespace ns_init_hkbGetWorldFromModelModifierInternalStateTypeInfo

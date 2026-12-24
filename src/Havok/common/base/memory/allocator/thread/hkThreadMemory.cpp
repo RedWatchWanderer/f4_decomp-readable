@@ -147,7 +147,7 @@ struct hkThreadMemory
 
 void* hkThreadMemory_blockAlloc(hkThreadMemory* obj, int numBytes);
 void hkThreadMemory_blockFree(hkThreadMemory* obj, void* p, int numBytes);
-void hkMemUtil_memCpy_void_void_int(void* dst, const void* src, int numBytes);
+void hkMemUtil_memCpy(void* dst, const void* src, int numBytes);
 
 // src: PC_PDB_2019 0x141e21050
 void* hkThreadMemory::bufRealloc(void* pold, int oldNum, int& reqNumInOut)
@@ -158,7 +158,7 @@ void* hkThreadMemory::bufRealloc(void* pold, int oldNum, int& reqNumInOut)
     {
         if (reqNumInOut < copyNum)
             copyNum = reqNumInOut;
-        hkMemUtil_memCpy_void_void_int(result, pold, copyNum);
+        hkMemUtil_memCpy(result, pold, copyNum);
     }
     hkThreadMemory_blockFree(this, pold, oldNum);
     return result;
@@ -252,7 +252,7 @@ void hkThreadMemory_e21170::blockFreeBatch(void** ptrsIn, int numPtrs, int block
 }   // namespace ns_hkThreadMemory_blockFreeBatch
 
 // @f4 0x141e21210
-namespace ns_hkThreadMemory_ctor_void {
+namespace ns_hkThreadMemory_ctor {
 extern const char hkThreadMemory_vftable;
 
 struct ThreadMemoryBlock
@@ -272,7 +272,7 @@ struct ThreadMemory
 void hkThreadMemory_initLookupTables(ThreadMemory* self);
 void hkThreadMemory_setMemory(ThreadMemory* self, uint32_t first, uint32_t second);
 
-ThreadMemory* hkThreadMemory_ctor_void(ThreadMemory* self)
+ThreadMemory* hkThreadMemory_ctor(ThreadMemory* self)
 {
     self->vtable = &hkThreadMemory_vftable;
     int index = 16;
@@ -287,7 +287,7 @@ ThreadMemory* hkThreadMemory_ctor_void(ThreadMemory* self)
     hkThreadMemory_setMemory(self, 0, 8);
     return self;
 }
-}   // namespace ns_hkThreadMemory_ctor_void
+}   // namespace ns_hkThreadMemory_ctor
 
 // @f4 0x141e21270
 namespace ns_hkThreadMemory_ctor_hkMemoryAllocator {

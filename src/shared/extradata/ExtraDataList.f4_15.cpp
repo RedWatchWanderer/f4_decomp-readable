@@ -32,7 +32,7 @@ enum EXTRA_DATA_TYPE {
     kExtraData_TextDisplayData = 0x99
 };
 
-extern const char string_2[];  // ""
+extern const char str_empty[];  // ""
 
 // src: PC_PDB_2019 (class name)
 class DynamicMemoryManagementPol {
@@ -51,7 +51,7 @@ public:
         }
     }
 
-    const T* c_str() const { return pString ? pString : string_2; }
+    const T* c_str() const { return pString ? pString : str_empty; }
 
     T* pString;            // 00
     unsigned short sLen;   // 08

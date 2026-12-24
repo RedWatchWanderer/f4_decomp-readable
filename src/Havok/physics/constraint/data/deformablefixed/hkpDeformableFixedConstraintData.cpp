@@ -7,7 +7,7 @@
 
 // @f4 0x14192baa0
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkpDeformableFixedConstraintData_ctor_void {
+namespace ns_hkpDeformableFixedConstraintData_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -165,7 +165,7 @@ hkpDeformableFixedConstraintData::hkpDeformableFixedConstraintData()
     angDiag.setW(angW);
     m_atoms.m_ang.m_ultimateStrength = maxStrength;
 }
-}   // namespace ns_hkpDeformableFixedConstraintData_ctor_void
+}   // namespace ns_hkpDeformableFixedConstraintData_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x14192bbb0

@@ -25,7 +25,7 @@ class BGSLocalizedString;
 class TBO_InstanceData;
 
 // The kit's BSFixedString is data only, so its constructor, destructor and assignment are called by address.
-extern BSFixedString* BSFixedString_ctor_void(BSFixedString* self);
+extern BSFixedString* BSFixedString_ctor(BSFixedString* self);
 extern void BSFixedString_dtor(BSFixedString* self);
 extern BSFixedString& BSFixedString_operator_shl(BSFixedString* self, const char* apString);
 extern const char* BGSLocalizedString_QString(const BGSLocalizedString* self);
@@ -34,7 +34,7 @@ extern const char* TESObjectREFR_GetDisplayFullName(TESObjectREFR* self);
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 // TESObjectREFR::GetHandle returns its handle through a hidden pointer (this in rcx, result in rdx).
 extern ObjectRefHandle* TESObjectREFR_GetHandle(TESObjectREFR* self, ObjectRefHandle* result);
-extern float Actor_GetActorValuePercentage_ActorValueInfo(const Actor* self, const ActorValueInfo& arInfo);
+extern float Actor_GetActorValuePercentage(const Actor* self, const ActorValueInfo& arInfo);
 extern unsigned char Actor_GetPerkRank(Actor* self, const BGSPerk* apPerk);
 extern bool Actor_GetHostileToActor(Actor* self, Actor* apActor);
 extern unsigned short Actor_GetLevel(const Actor* self);
@@ -217,7 +217,7 @@ public:
   const Scaleform::GFx::Value& QValue() const { return *this; }
 };
 // BSGFxObject::GetMember as the call sites use it (the map has no name for it).
-extern bool BSGFxObject_GetMember_char_Scaleform_GFx_Value(BSGFxObject* self, const char* name, Scaleform::GFx::Value* val);
+extern bool BSGFxObject_GetMember_Scaleform(BSGFxObject* self, const char* name, Scaleform::GFx::Value* val);
 
 class BSGFxDisplayObject : public BSGFxObject {
 public:
@@ -278,13 +278,13 @@ public:
   char pad00[0x10];
   KillSDMEventSource KillSDM;
 };
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;
-extern BSTGlobalEvent::EventSource<VATSCommandTargetEvent>* BSTSingletonSDMBase_pinstanceS_179;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_78[];
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern BSTGlobalEvent::EventSource<VATSCommandTargetEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSCommandTargetEvent[];
 inline BSTGlobalEvent::EventSource<VATSCommandTargetEvent>* GetVATSCommandTargetEventSource() {
-  if (!BSTSingletonSDMBase_pinstanceS_179)
-    BSTSingletonSDMBase_pinstanceS_179 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_78) BSTGlobalEvent::EventSource<VATSCommandTargetEvent>(&BSTSingletonSDMBase_pinstanceS_8->KillSDM);
-  return BSTSingletonSDMBase_pinstanceS_179;
+  if (!BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent)
+    BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSCommandTargetEvent) BSTGlobalEvent::EventSource<VATSCommandTargetEvent>(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->KillSDM);
+  return BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent;
 }
 extern void BSTEventSource_VATSCommandTargetEvent_Notify(void* self, const VATSCommandTargetEvent& arEvent);
 
@@ -312,7 +312,7 @@ public:
   char pad[0xc0];
 };
 }  // namespace VATSCamera
-extern void VATSCamera_Camera_ActivateState_VATSCamera_LookAtCameraState_Data_float(VATSCamera::Camera* self, const VATSCamera::LookAtCameraState::Data& arData,
+extern void VATSCamera_Camera_ActivateState_LookAtCameraState(VATSCamera::Camera* self, const VATSCamera::LookAtCameraState::Data& arData,
                           float afTransitionSec);
 
 struct BGSBodyPart {
@@ -370,7 +370,7 @@ public:
     // Nested here: the constructor's decorated name in the map says so.
     struct PartInfoInit : BSGFxDisplayObject::DisplayObjectInit {
       PartInfoInit() {
-        BSFixedString_ctor_void(&Name);
+        BSFixedString_ctor(&Name);
         fHealthPercent = 0.0f;
         bCrippled = false;
       }
@@ -415,8 +415,8 @@ private:
   bool bMeleeAttacking;
 };
 }  // namespace VATSMenuPrivate
-extern unsigned BSTArray_Add_VATSMenuPrivate_VatsMenuObj_FXPartInfo(void* self, VATSMenuPrivate::VatsMenuObj::FXPartInfo* aP0);
-extern void BSGFxDisplayObjectScopedUpdate_SetAlpha_VATSMenu(void* arMovieClips, float alpha);
+extern unsigned BSTArray_Add_FXPartInfo(void* self, VATSMenuPrivate::VatsMenuObj::FXPartInfo* aP0);
+extern void BSGFxDisplayObjectScopedUpdate_SetAlpha_BSTSmallArray(void* arMovieClips, float alpha);
 
 using namespace VATSMenuPrivate;
 
@@ -440,7 +440,7 @@ void VatsMenuObj::SelectTarget(unsigned auiTargetIndex) {
         sptarget ? (sptarget->cFormType == 0x41 ? static_cast<Actor*>(sptarget.m_pObject) : 0) : 0;
     if (!bHidden) {
       Scaleform::GFx::Value gfxpartInfosA;
-      BSGFxObject_GetMember_char_Scaleform_GFx_Value(this, "PartInfos", &gfxpartInfosA);
+      BSGFxObject_GetMember_Scaleform(this, "PartInfos", &gfxpartInfosA);
       for (PartInfo& part : TargetBodyPartsA) {
         FXPartInfo::PartInfoInit partInit;
         BSFixedStringCS_operator_shl(&partInit.SymbolName, "PartInfo");
@@ -454,10 +454,10 @@ void VatsMenuObj::SelectTarget(unsigned auiTargetIndex) {
         float fPercent = 1.0f;
         ActorValueInfo* pValue = pBodyPart ? pBodyPart->QActorValue() : 0;
         if (IsConditionValue(pValue) && ptargetActor)
-          fPercent = Actor_GetActorValuePercentage_ActorValueInfo(ptargetActor, *pValue);
+          fPercent = Actor_GetActorValuePercentage(ptargetActor, *pValue);
         partInit.fHealthPercent = fPercent;
         partInit.bCrippled = pBodyPart && ((pBodyPart->eType & 0xfa) || pBodyPart->eType == 4);
-        BSTArray_Add_VATSMenuPrivate_VatsMenuObj_FXPartInfo(&FXPartsA, new FXPartInfo(*this, partInit));
+        BSTArray_Add_FXPartInfo(&FXPartsA, new FXPartInfo(*this, partInit));
         gfxpartInfosA.PushBack(FXPartsA.back()->QValue());
       }
     }
@@ -467,11 +467,11 @@ void VatsMenuObj::SelectTarget(unsigned auiTargetIndex) {
     BSTEventSource_VATSCommandTargetEvent_Notify(GetVATSCommandTargetEventSource()->Source, event);
     if (TargetBodyPartsA.size)
       SelectPart(0);
-    BSGFxDisplayObjectScopedUpdate_SetAlpha_VATSMenu(&FXPartsA, !bHidden ? 100.0f : 0.0f);
+    BSGFxDisplayObjectScopedUpdate_SetAlpha_BSTSmallArray(&FXPartsA, !bHidden ? 100.0f : 0.0f);
     Scaleform::GFx::Value targetInfoArray;
     Scaleform::GFx::Value targetInfoDisplayObject;
-    if (VATSWeakSpotPerk_pForm && BSGFxObject_GetMember_char_Scaleform_GFx_Value(this, "ResistanceData", &targetInfoArray) && targetInfoArray.IsArray() &&
-        BSGFxObject_GetMember_char_Scaleform_GFx_Value(this, "ResistancesInstance", &targetInfoDisplayObject) &&
+    if (VATSWeakSpotPerk_pForm && BSGFxObject_GetMember_Scaleform(this, "ResistanceData", &targetInfoArray) && targetInfoArray.IsArray() &&
+        BSGFxObject_GetMember_Scaleform(this, "ResistancesInstance", &targetInfoDisplayObject) &&
         targetInfoDisplayObject.IsDisplayObject()) {
       targetInfoArray.ClearElements();
       Scaleform::GFx::Value resistancesVisible;
@@ -511,7 +511,7 @@ void VatsMenuObj::SelectTarget(unsigned auiTargetIndex) {
     RefreshActions(true);
     UIUtils::PlayMenuSound("UIVATSSelectTarget");
     if (eStateIndex != 4 && GetCurrentTarget(sptarget))
-      VATSCamera_Camera_ActivateState_VATSCamera_LookAtCameraState_Data_float(&Camera, VATSCamera::LookAtCameraState::Data(sptarget, SavedCameraState), 0.5f);
+      VATSCamera_Camera_ActivateState_LookAtCameraState(&Camera, VATSCamera::LookAtCameraState::Data(sptarget, SavedCameraState), 0.5f);
   }
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_SelectTarget

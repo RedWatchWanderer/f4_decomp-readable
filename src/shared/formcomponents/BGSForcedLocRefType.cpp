@@ -59,8 +59,8 @@ void BGSForcedLocRefType_InitComponent(S* self, void* p)
 }   // namespace ns_BGSForcedLocRefType_InitComponent
 
 // @f4 0x140049e30
-namespace ns_BGSForcedLocRefType_CopyComponent_BaseFormComponent_TESForm {
-void BGSForcedLocRefType_CopyComponent_BaseFormComponent_TESForm(void* self, void* arg)
+namespace ns_BGSForcedLocRefType_CopyComponent_TESForm {
+void BGSForcedLocRefType_CopyComponent_TESForm(void* self, void* arg)
 {
     void** vt = *(void***)arg;
     uint32_t r = ((uint32_t (*)(void*))vt[1])(arg);
@@ -68,12 +68,12 @@ void BGSForcedLocRefType_CopyComponent_BaseFormComponent_TESForm(void* self, voi
         *(void**)((char*)self + 8) = *(void**)((char*)arg + 8);
     }
 }
-}   // namespace ns_BGSForcedLocRefType_CopyComponent_BaseFormComponent_TESForm
+}   // namespace ns_BGSForcedLocRefType_CopyComponent_TESForm
 
 // @f4 0x140049e90
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSLocationRefType_DEFINED")
-namespace ns_TESForm_InitItemTT_BGSLocationRefType_u_int_TESForm {
+namespace ns_TESForm_InitItemTT_BGSLocationRefType {
 class TESFile;
 #ifndef F4_FORM_REFERENCE_BASE_DEFINED
 #define F4_FORM_REFERENCE_BASE_DEFINED
@@ -93,7 +93,7 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSLocationRefType_u_int_TESForm(FormReference<BGSLocationRefType>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSLocationRefType(FormReference<BGSLocationRefType>& reference, uint32_t& id, TESForm* owner)
 {
     bool resolved = true;
     id = reference.id;
@@ -105,7 +105,7 @@ bool TESForm_InitItemTT_BGSLocationRefType_u_int_TESForm(FormReference<BGSLocati
     }
     return resolved;
 }
-}   // namespace ns_TESForm_InitItemTT_BGSLocationRefType_u_int_TESForm
+}   // namespace ns_TESForm_InitItemTT_BGSLocationRefType
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSLocationRefType_DEFINED")
 
@@ -152,12 +152,12 @@ BaseFormComponent* BGSForcedLocRefType_scalar_deleting_dtor(BaseFormComponent* c
 }   // namespace ns_BGSForcedLocRefType_scalar_deleting_dtor
 
 // @f4 0x140049fa0
-namespace ns_BGSForcedLocRefType_CopyComponent_BaseFormComponent {
+namespace ns_BGSForcedLocRefType_CopyComponent {
 // Does nothing (an empty override or callback).
-void BGSForcedLocRefType_CopyComponent_BaseFormComponent()
+void BGSForcedLocRefType_CopyComponent()
 {
 }
-}   // namespace ns_BGSForcedLocRefType_CopyComponent_BaseFormComponent
+}   // namespace ns_BGSForcedLocRefType_CopyComponent
 
 // @f4 0x140049fb0
 namespace ns_BGSForcedLocRefType_GetFormComponentType {

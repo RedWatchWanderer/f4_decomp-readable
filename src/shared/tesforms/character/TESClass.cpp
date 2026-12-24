@@ -17,7 +17,7 @@ class BSFixedString;
 
 void TESForm_ctor(TESForm*) throw();
 void TESTexture_ctor(TESTexture*) throw();
-void BGSLocalizedString_ctor_void(BSFixedString*) throw();
+void BGSLocalizedString_ctor(BSFixedString*) throw();
 void TESClass_InitializeData(void*) throw();
 
 class __declspec(novtable) TESForm {
@@ -33,7 +33,7 @@ protected:
 class BSFixedString {
 public:
     struct EmptyName {};
-    BSFixedString(EmptyName) throw() { BGSLocalizedString_ctor_void(this); }
+    BSFixedString(EmptyName) throw() { BGSLocalizedString_ctor(this); }
 private:
     const char* data;
 };
@@ -107,15 +107,15 @@ struct TESClass {
 // src: RTTI vtable ??_7BaseFormComponent@@6B@
 extern const void* const BaseFormComponent_vftable[];
 // src: RTTI vtable ??_7TESClass@@6B@
-extern const void* const TESClass_vftable[];
+extern const void* const TESClass_vftable_TESForm[];
 // src: RTTI vtable ??_7TESClass@@6BTESFullName@@@
-extern const void* const TESClass_vftable_2[];
+extern const void* const TESClass_vftable_TESFullName[];
 // src: RTTI vtable ??_7TESClass@@6BTESDescription@@@
-extern const void* const TESClass_vftable_3[];
+extern const void* const TESClass_vftable_TESDescription[];
 // src: RTTI vtable ??_7TESClass@@6BTESTexture@@@
-extern const void* const TESClass_vftable_4[];
+extern const void* const TESClass_vftable_TESTexture[];
 // src: RTTI vtable ??_7TESClass@@6BBGSPropertySheet@@@
-extern const void* const TESClass_vftable_5[];
+extern const void* const TESClass_vftable_BGSPropertySheet[];
 void BGSPropertySheet_dtor(void* object);
 void TESForm_dtor(void* object);
 void TESTexture_dtor(void* object);
@@ -124,11 +124,11 @@ void BSFixedStringCS_dtor(void* object);
 // src: RTTI (destructor of TESClass; the scalar deleting destructor in vtable slot 0 calls it)
 void TESClass_Destructor(TESClass* object)
 {
-    object->vtable = TESClass_vftable;
-    object->vtableTESFullName = TESClass_vftable_2;
-    object->vtableTESDescription = TESClass_vftable_3;
-    object->vtableTESTexture = TESClass_vftable_4;
-    object->vtableBGSPropertySheet = TESClass_vftable_5;
+    object->vtable = TESClass_vftable_TESForm;
+    object->vtableTESFullName = TESClass_vftable_TESFullName;
+    object->vtableTESDescription = TESClass_vftable_TESDescription;
+    object->vtableTESTexture = TESClass_vftable_TESTexture;
+    object->vtableBGSPropertySheet = TESClass_vftable_BGSPropertySheet;
     BGSPropertySheet_dtor(&object->vtableBGSPropertySheet);
     TESTexture_dtor(&object->vtableTESTexture);
     object->vtableTESDescription = BaseFormComponent_vftable;
@@ -213,7 +213,7 @@ public:
     __forceinline void ForEachFormOfType(int aeType, F& arFunctor) { pFormArrays[aeType].ForEach(arFunctor); }
 };
 
-extern "C" TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern "C" TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // The lambda in TESClass::InitializeData: clears the class's property for each skill actor value.
 struct ClearSkillProperty
@@ -235,7 +235,7 @@ void TESClass::InitializeData()
     memset(&data, 0, sizeof(data));
     data.fBleedoutDefault = fBleedoutDefault.uValue.f;
     ClearSkillProperty kFunctor(this);
-    BSTSingletonSDMBase_pinstanceS_17->ForEachFormOfType(99, kFunctor);
+    BSTSingletonSDMBase_pinstanceS_TESDataHandler->ForEachFormOfType(99, kFunctor);
 }
 }   // namespace ns_TESClass_InitializeData
 
@@ -282,18 +282,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(uint32_t size, uint32_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(uint32_t size, uint32_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -473,7 +473,7 @@ bool TESClass::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
             file->GetChunkData(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
@@ -586,12 +586,12 @@ extern "C" void* GetComponentsTESClass(void* self, uint32_t type)
 }   // namespace ns_GetComponentsTESClass
 
 // @f4 0x1405a35f0
-namespace ns_lambda_3a4ecca3_ctor {
-void* lambda_3a4ecca3_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_lambda_3a4ecca3_ctor
+namespace ns_TESClass_lambda_3a4ecca3_ctor {
+void* TESClass_lambda_3a4ecca3_ctor(void** self, void* value) { *self = value; return self; }
+}   // namespace ns_TESClass_lambda_3a4ecca3_ctor
 
 // @f4 0x1405a3600
-namespace ns_lambda_3a4ecca3_operator_call {
+namespace ns_TESClass_lambda_3a4ecca3_operator_call {
 struct Object;
 
 struct Object
@@ -601,57 +601,57 @@ struct Object
 
 void BGSPropertySheet_SetPropertyValue(unsigned __int64, unsigned __int64, float);
 
-unsigned int lambda_3a4ecca3_operator_call(Object* apThis, unsigned __int64 auiArg1)
+unsigned int TESClass_lambda_3a4ecca3_operator_call(Object* apThis, unsigned __int64 auiArg1)
 {
 	BGSPropertySheet_SetPropertyValue(apThis->u0 + 0x58, auiArg1, 0.0f);
 	return 1;
 }
-}   // namespace ns_lambda_3a4ecca3_operator_call
+}   // namespace ns_TESClass_lambda_3a4ecca3_operator_call
 
 // @f4 0x1405a3640
-namespace ns_lambda_11c109ea_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESClass_lambda_11c109ea_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_11c109ea_operator_call(const uint32_t& key, void* const& item)
+bool TESClass_lambda_11c109ea_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_11c109ea_operator_call
+}   // namespace ns_TESClass_lambda_11c109ea_operator_call
 
 // @f4 0x1405a36d0
-namespace ns_lambda_2395e9a5_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESClass_lambda_2395e9a5_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_2395e9a5_operator_call(void*, void* entry)
+bool TESClass_lambda_2395e9a5_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_2395e9a5_operator_call
+}   // namespace ns_TESClass_lambda_2395e9a5_operator_call
 
 // @f4 0x1405a36f0
-namespace ns_lambda_2395e9a5_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESClass_lambda_2395e9a5_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_2395e9a5_helper_func_cdecl(void* const& item)
+bool TESClass_lambda_2395e9a5_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_2395e9a5_helper_func_cdecl
+}   // namespace ns_TESClass_lambda_2395e9a5_helper_func_cdecl
 
 // @f4 0x1405a3740
-namespace ns_lambda_9f8e891c_operator_call {
+namespace ns_TESClass_lambda_9f8e891c_operator_call {
 // The list update.  src: traced callee
 extern "C" void BGSPropertySheet_SetPropertyValue(void* a1, void* a2, float a3);
 
@@ -669,7 +669,7 @@ struct Target {
 };
 
 // Updates the list when the target matches the owner's kind.  src: reasoned name
-int lambda_9f8e891c_operator_call(Owner* self, Target* target)
+int TESClass_lambda_9f8e891c_operator_call(Owner* self, Target* target)
 {
     if (target)
     {
@@ -687,7 +687,7 @@ int lambda_9f8e891c_operator_call(Owner* self, Target* target)
     }
     return 1;
 }
-}   // namespace ns_lambda_9f8e891c_operator_call
+}   // namespace ns_TESClass_lambda_9f8e891c_operator_call
 
 // @f4 0x1405a3790
 namespace ns_ActorValue_ForEachActorValue_lambda_3a4ecca3 {
@@ -748,7 +748,7 @@ struct SheetOwner
     void* sheet;                 // 0x58
 };
 
-extern DataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern DataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 AVList* BSTSingletonImplicit_ActorValue_QInstance();
 void BGSPropertySheet_SetPropertyValue(void* sheet, AVItem* item, double value);
@@ -769,7 +769,7 @@ void ActorValue_ForEachActorValue_lambda_3a4ecca3(const Functor& functor, int mo
     }
     else
     {
-        DataHandler* handler = BSTSingletonSDMBase_pinstanceS_17;
+        DataHandler* handler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
         AVItem** first = handler->values.begin();
         AVItem** last = handler->values.end();
         for (; first != last; ++first)

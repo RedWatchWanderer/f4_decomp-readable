@@ -4,17 +4,17 @@
 
 // @f4 0x140d0abd0
 namespace ns_BGSUnloadedFormBuffer_FillLoadFormBuffer {
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
 class MemoryContext {
 public:
-    explicit MemoryContext(unsigned int context) : previous(etMemContextS_2)
+    explicit MemoryContext(unsigned int context) : previous(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    ~MemoryContext() { etMemContextS = previous; }
 
 private:
     unsigned int previous;

@@ -10,7 +10,7 @@
 #include "TESForm.h"
 
 // @f4 0x1409c87e0
-namespace ns_lambda_3917b636_operator_call_Perks {
+namespace ns_Perks_lambda_3917b636_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -24,24 +24,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_operator_call_Perks(const RegistryKey* key, RegistryItem* const& item)
+bool Perks_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_Perks
+}   // namespace ns_Perks_lambda_3917b636_operator_call
 
 // @f4 0x1409c8830
-namespace ns_lambda_4b841932_operator_call_Perks {
+namespace ns_Perks_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -49,23 +49,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_Perks(void* context, ManagedObject* const& object)
+bool Perks_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_Perks
+}   // namespace ns_Perks_lambda_4b841932_operator_call
 
 // @f4 0x1409c8880
 namespace ns_Perks_dtor {
@@ -1112,24 +1112,24 @@ bool FindReferenceCountedPerk(void** slot, void* value)
 }   // namespace ns_FindReferenceCountedPerk
 
 // @f4 0x1409c98d0
-namespace ns_lambda_fd7265fe_ctor {
+namespace ns_Perks_lambda_fd7265fe_ctor {
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
-    Handle32& lambda_fd7265fe_ctor(const Handle32& other);
+    Handle32& Perks_lambda_fd7265fe_ctor(const Handle32& other);
 
     uint32_t value;  // 00
 };
 
 // Copies the other's value (one instance of the wrapper's assignment).
-Handle32& Handle32::lambda_fd7265fe_ctor(const Handle32& other)
+Handle32& Handle32::Perks_lambda_fd7265fe_ctor(const Handle32& other)
 {
     value = other.value;
     return *this;
 }
-}   // namespace ns_lambda_fd7265fe_ctor
+}   // namespace ns_Perks_lambda_fd7265fe_ctor
 
 // @f4 0x1409c98e0
-namespace ns_lambda_fd7265fe_operator_call {
+namespace ns_Perks_lambda_fd7265fe_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -1143,24 +1143,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_fd7265fe_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool Perks_lambda_fd7265fe_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_fd7265fe_operator_call
+}   // namespace ns_Perks_lambda_fd7265fe_operator_call
 
 // @f4 0x1409c9960
-namespace ns_lambda_32fe06de_operator_call {
+namespace ns_Perks_lambda_32fe06de_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -1174,49 +1174,49 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_32fe06de_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool Perks_lambda_32fe06de_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_32fe06de_operator_call
+}   // namespace ns_Perks_lambda_32fe06de_operator_call
 
 // @f4 0x1409c99f0
-namespace ns_lambda_b94a1f94_operator_call {
+namespace ns_Perks_lambda_b94a1f94_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_b94a1f94_operator_call(void*, void** handle)
+bool Perks_lambda_b94a1f94_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_b94a1f94_operator_call
+}   // namespace ns_Perks_lambda_b94a1f94_operator_call
 
 // @f4 0x1409c9a10
-namespace ns_lambda_b94a1f94_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_Perks_lambda_b94a1f94_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_b94a1f94_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+bool Perks_lambda_b94a1f94_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_lambda_b94a1f94_helper_func_cdecl
+}   // namespace ns_Perks_lambda_b94a1f94_helper_func_cdecl
 
 // @f4 0x1409c9a60
-namespace ns_lambda_57839150_operator_call {
+namespace ns_Perks_lambda_57839150_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -1228,27 +1228,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_57839150_operator_call(void* context, Entry** item)
+bool Perks_lambda_57839150_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_57839150_operator_call
+}   // namespace ns_Perks_lambda_57839150_operator_call
 
 // @f4 0x1409c9ab0
-namespace ns_lambda_57839150_helper_func_cdecl {
+namespace ns_Perks_lambda_57839150_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1256,23 +1256,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_57839150_helper_func_cdecl(ManagedObject* const& object)
+bool Perks_lambda_57839150_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_57839150_helper_func_cdecl
+}   // namespace ns_Perks_lambda_57839150_helper_func_cdecl
 
 // @f4 0x1409c9b10
 namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_Add_BGSPerk {
@@ -1345,7 +1345,7 @@ extern int  MemoryManager_Instance_uiinitFence;
 
 extern void  MemoryManager_UpdateInitState(void* registry, int* flag);
 extern void* MemoryManager_Allocate(void* registry, uint32_t size, int a, int b);
-extern void* BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_u_int(void* object, int value);
+extern void* BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_uint(void* object, int value);
 
 // src: reasoned name — return the given object, or look one up in the global registry.
 void* GetOrCreateTypeHandler(void* existing, int value) {
@@ -1354,7 +1354,7 @@ void* GetOrCreateTypeHandler(void* existing, int value) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* found = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
         if (found)
-            return BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_u_int(found, value);
+            return BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_uint(found, value);
         return nullptr;
     }
     return existing;
@@ -1389,14 +1389,14 @@ unsigned __int64 CheckAllocArray_ReferenceCountedPerk(unsigned __int64 auiArg0, 
 }   // namespace ns_CheckAllocArray_ReferenceCountedPerk
 
 // @f4 0x1409c9d50
-namespace ns_Find_Perks {
+namespace ns_Find_PerkRankData {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_Perks(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_PerkRankData(const PointerArray* array, void* const& item, uint32_t start)
 {
     int32_t index = -1;
     for (uint32_t i = start; i < array->size && index == -1; ++i) {
@@ -1406,17 +1406,17 @@ int32_t Find_Perks(const PointerArray* array, void* const& item, uint32_t start)
     }
     return index;
 }
-}   // namespace ns_Find_Perks
+}   // namespace ns_Find_PerkRankData
 
 // @f4 0x1409c9da0
-namespace ns_Find_Perks_2 {
+namespace ns_Find_BGSPerk_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_Perks_2(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_BGSPerk_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
 {
     int32_t index = -1;
     for (uint32_t i = start; i < array->size && index == -1; ++i) {
@@ -1426,7 +1426,7 @@ int32_t Find_Perks_2(const PointerArray* array, void* const& item, uint32_t star
     }
     return index;
 }
-}   // namespace ns_Find_Perks_2
+}   // namespace ns_Find_BGSPerk_ArrayEqualFunctor
 
 // @f4 0x1409c9df0
 namespace ns_Find_BGSPerk_BSTArrayHeapAllocator_BGSPerk {
@@ -1449,7 +1449,7 @@ int32_t Find_BGSPerk_BSTArrayHeapAllocator_BGSPerk(const PointerArray* array, vo
 }   // namespace ns_Find_BGSPerk_BSTArrayHeapAllocator_BGSPerk
 
 // @f4 0x1409c9e40
-namespace ns_Find_Perks_3 {
+namespace ns_Find_ReferenceCountedPerk {
 struct KeyedEntry
 {
     const void* key;
@@ -1466,7 +1466,7 @@ struct KeyedArray
 
 typedef bool (*EntryMatches)(const KeyedEntry* entry, const void* key);
 
-uint32_t Find_Perks_3(const KeyedArray* array, const void* const& key, uint32_t start, EntryMatches matches)
+uint32_t Find_ReferenceCountedPerk(const KeyedArray* array, const void* const& key, uint32_t start, EntryMatches matches)
 {
     uint32_t found = UINT32_MAX;
     const uint32_t count = array->count;
@@ -1479,7 +1479,7 @@ uint32_t Find_Perks_3(const KeyedArray* array, const void* const& key, uint32_t 
     }
     return found;
 }
-}   // namespace ns_Find_Perks_3
+}   // namespace ns_Find_ReferenceCountedPerk
 
 // @f4 0x1409c9f10
 namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_ForEach_PerkRankVisitor {
@@ -1517,13 +1517,13 @@ int BSTArray_PerkRankData_BSTArrayHeapAllocator_ForEach_PerkRankVisitor(const Vi
 }   // namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_ForEach_PerkRankVisitor
 
 // @f4 0x1409c9ff0
-namespace ns_IsInArray_Perks {
+namespace ns_IsInArray_PerkRankData {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_Perks(const PointerArray* array, void* const& item)
+bool IsInArray_PerkRankData(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -1533,7 +1533,7 @@ bool IsInArray_Perks(const PointerArray* array, void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_Perks
+}   // namespace ns_IsInArray_PerkRankData
 
 // @f4 0x1409ca050
 namespace ns_IsInArray_PerkRankData_BSTArrayHeapAllocator_PerkRankData {
@@ -1575,7 +1575,7 @@ bool BGSLoadGameBuffer_LoadFormID_BGSPerk(Reader* reader, BGSPerk** out)
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSPerk
 
 // @f4 0x1409ca110
-namespace ns_RemoveFirstEqual_Perks {
+namespace ns_RemoveFirstEqual_PerkRankData {
 class ListedItem;
 
 // A BSTArray of item pointers on the engine heap.
@@ -1584,7 +1584,7 @@ struct ListedItemArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray<T*>::Remove, one instance of the template). Removes the first occurrence of the
 // item, keeping the order of the rest; returns whether it was there.
-bool RemoveFirstEqual_Perks(ListedItemArray* array, ListedItem* const* item)
+bool RemoveFirstEqual_PerkRankData(ListedItemArray* array, ListedItem* const* item)
 {
     uint32_t index = static_cast<uint32_t>(-1);
     uint32_t count = array->size;
@@ -1605,7 +1605,7 @@ bool RemoveFirstEqual_Perks(ListedItemArray* array, ListedItem* const* item)
     }
     return index != static_cast<uint32_t>(-1);
 }
-}   // namespace ns_RemoveFirstEqual_Perks
+}   // namespace ns_RemoveFirstEqual_PerkRankData
 
 // @f4 0x1409ca1b0
 namespace ns_RemoveFirstEqual_PerkRankData_BSTArrayHeapAllocator_PerkRankData {
@@ -1677,7 +1677,7 @@ PointerEntryArray* BSTArray_PerkRankData_BSTArrayHeapAllocator_ctor(PointerEntry
 }   // namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1409ca2b0
-namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_u_int {
+namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_uint {
 // One element of the pointer array: a single word.  src: reasoned name
 struct PointerEntry
 {
@@ -1696,7 +1696,7 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_u_int(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t capacity)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
@@ -1704,7 +1704,7 @@ PointerEntryArray* BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_u_int(PointerEntr
     BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
     return array;
 }
-}   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_u_int
+}   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_uint
 
 // @f4 0x1409ca310
 namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_ctor {
@@ -2409,37 +2409,37 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Perks
 
 // @f4 0x142a740e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Perks {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Perks {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_Perks;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Perks;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_Perks()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Perks()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_Perks);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Perks);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Perks
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Perks
 
 // @f4 0x142a740f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Perks_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Perks {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_Perks_2;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Perks;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_Perks_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Perks()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_Perks_2);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Perks);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Perks_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Perks
 
 // @f4 0x142a74100
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Perks_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Perks {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_Perks_3;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Perks;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_Perks_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Perks()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_Perks_3);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Perks);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Perks_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Perks
 
 // @f4 0x142a74110
 namespace ns_init_DEG_15_Perks {
@@ -2467,11 +2467,11 @@ void init_DEG_1_Perks()
 // @f4 0x142a74150
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Perks {
 extern unsigned char EmptyIdentifierSC_Perks[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_Perks()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_Perks, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Perks, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Perks
 
@@ -2586,28 +2586,28 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Per
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Perks
 
 // @f4 0x142bc6390
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Perks {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Perks {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Perks()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Perks()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Perks
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Perks
 
 // @f4 0x142bc63a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Perks_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Perks {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Perks_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Perks()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Perks_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Perks
 
 // @f4 0x142bc63b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Perks_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Perks {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Perks_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Perks()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Perks_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Perks

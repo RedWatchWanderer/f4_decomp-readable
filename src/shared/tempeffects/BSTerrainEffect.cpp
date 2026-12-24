@@ -1,13 +1,77 @@
 // Functions of shared/tempeffects/BSTerrainEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <intrin.h>
 #include <stdint.h>
+#include <string.h>
+#include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <xmmintrin.h>
 #include "MemoryManager.h"
 #include <limits.h>
 #include <new>
+#include "BSSpinLock.h"
+
+// @f4 0x14073a900
+namespace ns_BSTerrainEffect_lambda_3917b636_operator_call {
+// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
+struct OwnerStandIn {
+    char field_0000[0x200];
+    char field_0200;
+};
+
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
+
+// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
+bool BSTerrainEffect_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
+    if (*value != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
+    }
+    return false;
+}
+}   // namespace ns_BSTerrainEffect_lambda_3917b636_operator_call
+
+// @f4 0x14073a950
+namespace ns_BSTerrainEffect_lambda_4b841932_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool BSTerrainEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_BSTerrainEffect_lambda_4b841932_operator_call
+
+// @f4 0x14073aa40
+namespace ns_BSTerrainEffect_BoneAdjustment_SampleHeight {
+extern "C" void* tes_2;
+extern "C" void TES_GetLandHeight(void* a, void* b, float* out);
+
+extern "C" void BSTerrainEffect_BoneAdjustment_SampleHeight(void* self, float value)
+{
+    uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    void* rdx = *reinterpret_cast<void**>(p + 0x30);
+    float result;
+    TES_GetLandHeight(tes_2, reinterpret_cast<uint8_t*>(rdx) + 0xA0, &result);
+    *reinterpret_cast<float*>(p + 0x38) = result - value;
+}
+}   // namespace ns_BSTerrainEffect_BoneAdjustment_SampleHeight
 
 // @f4 0x14073b2c0
 namespace ns_BSTerrainEffect_SetupTerrainEffect {
@@ -245,7 +309,7 @@ public:
 	virtual void V40(void*);
 };
 
-extern float fCellAppTime_2;
+extern float fCellAppTime;
 Result0* NiControllerManager_GetNiControllerManager(Type4_88*);
 void BSTerrainEffect_SampleAdjustments(Object*, void*);
 void BSTerrainEffect_ApplyAdjustments(Object*);
@@ -268,7 +332,7 @@ unsigned int BSTerrainEffect_Update(Object* apThis, float afArg1)
 	kLocalm38.u8 = 0;
 	kLocalm38.u18 = 0;
 	apThis->f20 = v3;
-	float v4 = fCellAppTime_2;
+	float v4 = fCellAppTime;
 	kLocalm38.f0 = v4;
 	v2->V40(&kLocalm38);
 	BSTerrainEffect_SampleAdjustments(apThis, &apThis->k70);
@@ -492,12 +556,12 @@ void Owner::BSTerrainEffect_ApplyAdjustments()
 }   // namespace ns_BSTerrainEffect_ApplyAdjustments
 
 // @f4 0x14073bf10
-namespace ns_lambda_905efc90_operator_call {
+namespace ns_BSTerrainEffect_lambda_905efc90_operator_call {
 extern "C" {
     void BSTArray_Add_BSTerrainEffect(void* param_rcx, void* param_rdx);
 }
 
-int32_t lambda_905efc90_operator_call(void* param_rcx, void* param_rdx)
+int32_t BSTerrainEffect_lambda_905efc90_operator_call(void* param_rcx, void* param_rdx)
 {
     void* param_rcx_deref_1 = *(void**)param_rcx;
     void* param_rdx_deref = *(void**)param_rdx;
@@ -507,77 +571,77 @@ int32_t lambda_905efc90_operator_call(void* param_rcx, void* param_rdx)
 
     return 1;
 }
-}   // namespace ns_lambda_905efc90_operator_call
+}   // namespace ns_BSTerrainEffect_lambda_905efc90_operator_call
 
 // @f4 0x14073bf50
-namespace ns_lambda_8b56bc8a_operator_call {
+namespace ns_BSTerrainEffect_lambda_8b56bc8a_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_8b56bc8a_operator_call(uint32_t* key, uint64_t* value) {
+bool BSTerrainEffect_lambda_8b56bc8a_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_8b56bc8a_operator_call
+}   // namespace ns_BSTerrainEffect_lambda_8b56bc8a_operator_call
 
 // @f4 0x14073bfd0
-namespace ns_lambda_87bcb39c_operator_call {
+namespace ns_BSTerrainEffect_lambda_87bcb39c_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_87bcb39c_operator_call(uint32_t* key, uint64_t* value) {
+bool BSTerrainEffect_lambda_87bcb39c_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_87bcb39c_operator_call
+}   // namespace ns_BSTerrainEffect_lambda_87bcb39c_operator_call
 
 // @f4 0x14073c0a0
-namespace ns_lambda_8d6cb121_operator_call {
+namespace ns_BSTerrainEffect_lambda_8d6cb121_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_8d6cb121_operator_call(void*, void** handle)
+bool BSTerrainEffect_lambda_8d6cb121_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_8d6cb121_operator_call
+}   // namespace ns_BSTerrainEffect_lambda_8d6cb121_operator_call
 
 // @f4 0x14073c0c0
-namespace ns_lambda_8d6cb121_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BSTerrainEffect_lambda_8d6cb121_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_8d6cb121_helper_func_cdecl(void* const& item)
+bool BSTerrainEffect_lambda_8d6cb121_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_8d6cb121_helper_func_cdecl
+}   // namespace ns_BSTerrainEffect_lambda_8d6cb121_helper_func_cdecl
 
 // @f4 0x14073c110
-namespace ns_lambda_ecf20a04_operator_call {
+namespace ns_BSTerrainEffect_lambda_ecf20a04_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -585,26 +649,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ecf20a04_operator_call(void* context, ManagedObject* const& object)
+bool BSTerrainEffect_lambda_ecf20a04_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_ecf20a04_operator_call
+}   // namespace ns_BSTerrainEffect_lambda_ecf20a04_operator_call
 
 // @f4 0x14073c160
-namespace ns_lambda_ecf20a04_helper_func_cdecl {
+namespace ns_BSTerrainEffect_lambda_ecf20a04_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -612,26 +676,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ecf20a04_helper_func_cdecl(ManagedObject* const& object)
+bool BSTerrainEffect_lambda_ecf20a04_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_ecf20a04_helper_func_cdecl
+}   // namespace ns_BSTerrainEffect_lambda_ecf20a04_helper_func_cdecl
 
 // @f4 0x14073c1e0
-namespace ns_BSResource_REntryCache_Acquire_BSResource_ID_lambda_d0f260b9 {
+namespace ns_BSResource_REntryCache_Acquire_lambda_d0f260b9 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
 struct CacheKey {  // src: reasoned name from the hash and reference count
@@ -707,23 +771,23 @@ struct EntryCache {  // src: reasoned name from the hashed slots and retained en
     CacheEntry* GetOrInsert(const CacheKey& key, const CacheValueSource& source);
 };
 
-extern CacheEntry BSResource_REntryCache_deadbeef_6;
+extern CacheEntry BSResource_REntryCache_deadbeef_NiNode;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-CacheEntry* BSResource_REntryCache_Create_BGSGrassManager(EntryCache* cache, const CacheKey& key);
-void BSResource_REntryCache_RemoveTombstones_BGSGrassManager(EntryCache* cache);
-CacheEntry** BSResource_REntryCache_Search_BGSGrassManager(EntryCache* cache, const CacheKey& key, CacheEntry* deletedEntry);
+CacheEntry* BSResource_REntryCache_Create_NiPointer_NiNode_BSModelDB(EntryCache* cache, const CacheKey& key);
+void BSResource_REntryCache_RemoveTombstones_NiNode(EntryCache* cache);
+CacheEntry** BSResource_REntryCache_Search_NiNode(EntryCache* cache, const CacheKey& key, CacheEntry* deletedEntry);
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initializationState);
-void BSResource_EntryBase_ctor_BSResource_ID(CacheKey* destination, const CacheKey& key);
-void BSResource_SDirectory2_Retrieve_BSResourceArchive2(const CacheValue* value, CacheValue** destination);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(CacheKey* destination, const CacheKey& key);
+void BSResource_SDirectory2_Retrieve_Stream(const CacheValue* value, CacheValue** destination);
 void* BSResource_DAP_Allocate(uint32_t size);
 void BSResource_DAP_Deallocate(void* block);
 
 // src: reasoned name from looking up and inserting a reference-counted entry
 CacheEntry* EntryCache::GetOrInsert(const CacheKey& key, const CacheValueSource& source)
 {
-    CacheEntry* const deletedEntry = &BSResource_REntryCache_deadbeef_6;
+    CacheEntry* const deletedEntry = &BSResource_REntryCache_deadbeef_NiNode;
     CacheEntry* entry = nullptr;
     CacheLockBackoff backoff = { 0 };
     do {
@@ -744,7 +808,7 @@ CacheEntry* EntryCache::GetOrInsert(const CacheKey& key, const CacheValueSource&
             observed = access.CompareExchange(desired, expected);
         }
 
-        CacheEntry** slot = BSResource_REntryCache_Search_BGSGrassManager(this, key, deletedEntry);
+        CacheEntry** slot = BSResource_REntryCache_Search_NiNode(this, key, deletedEntry);
         if (slot) {
             CacheEntry* current = *slot;
             unsigned int replacingDeleted = current == deletedEntry;
@@ -765,10 +829,10 @@ CacheEntry* EntryCache::GetOrInsert(const CacheKey& key, const CacheValueSource&
                 }
 
                 _mm_mfence();
-                entry = BSResource_REntryCache_Create_BGSGrassManager(this, key);
-                BSResource_SDirectory2_Retrieve_BSResourceArchive2(source.handle->value, &entry->value);
+                entry = BSResource_REntryCache_Create_NiPointer_NiNode_BSModelDB(this, key);
+                BSResource_SDirectory2_Retrieve_Stream(source.handle->value, &entry->value);
                 if (capacity > 32 && deletedCount > capacity / 2) {
-                    BSResource_REntryCache_RemoveTombstones_BGSGrassManager(this);
+                    BSResource_REntryCache_RemoveTombstones_NiNode(this);
                     uint32_t mask = capacity - 1;
                     uint32_t index = entry->key.hash & mask;
                     CacheEntry** currentSlots = slots;
@@ -808,7 +872,7 @@ CacheEntry* EntryCache::GetOrInsert(const CacheKey& key, const CacheValueSource&
         for (uint32_t i = 0; i < capacity; ++i) {
             CacheEntry** currentSlots = slots;
             CacheEntry* current = currentSlots[i];
-            if (current && current != &BSResource_REntryCache_deadbeef_6) {
+            if (current && current != &BSResource_REntryCache_deadbeef_NiNode) {
                 uint32_t mask = newCapacity - 1;
                 uint32_t index = mask & current->key.hash;
                 uint32_t remaining = mask;
@@ -828,7 +892,7 @@ CacheEntry* EntryCache::GetOrInsert(const CacheKey& key, const CacheValueSource&
         }
         CacheEntry* storage = static_cast<CacheEntry*>(MemoryManager_Instance_cbuffer.Allocate(sizeof(CacheEntry), 0, false));
         if (storage) {
-            BSResource_EntryBase_ctor_BSResource_ID(&storage->key, key);
+            BSResource_EntryBase_ctor_BSResourceEntryDB(&storage->key, key);
             storage->firstLink = nullptr;
             storage->secondLink = nullptr;
             storage->flags = 0;
@@ -836,7 +900,7 @@ CacheEntry* EntryCache::GetOrInsert(const CacheKey& key, const CacheValueSource&
         } else {
             entry = nullptr;
         }
-        BSResource_SDirectory2_Retrieve_BSResourceArchive2(source.handle->value, &entry->value);
+        BSResource_SDirectory2_Retrieve_Stream(source.handle->value, &entry->value);
 
         uint32_t mask = newCapacity - 1;
         uint32_t index = entry->key.hash & mask;
@@ -867,7 +931,7 @@ CacheEntry* EntryCache::GetOrInsert(const CacheKey& key, const CacheValueSource&
 
     return entry;
 }
-}   // namespace ns_BSResource_REntryCache_Acquire_BSResource_ID_lambda_d0f260b9
+}   // namespace ns_BSResource_REntryCache_Acquire_lambda_d0f260b9
 
 // @f4 0x14073c590
 namespace ns_BSTArray_Add_BSTerrainEffect {
@@ -955,13 +1019,13 @@ uint32_t TargetEntryArray::BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapA
 }   // namespace ns_BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_Add_NiNode
 
 // @f4 0x14073c760
-namespace ns_Find_BSTerrainEffect {
+namespace ns_Find_PositionPlayerEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_BSTerrainEffect(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_PositionPlayerEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -970,17 +1034,17 @@ int32_t Find_BSTerrainEffect(BSTPointerArray* array, void* const* key, uint32_t 
     }
     return index;
 }
-}   // namespace ns_Find_BSTerrainEffect
+}   // namespace ns_Find_PositionPlayerEvent_ArrayEqualFunctor
 
 // @f4 0x14073c7b0
-namespace ns_Find_BSTerrainEffect_2 {
+namespace ns_Find_BSTEventSink_PositionPlayerEvent {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTerrainEffect_2(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_PositionPlayerEvent(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -990,7 +1054,7 @@ int32_t Find_BSTerrainEffect_2(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_BSTerrainEffect_2
+}   // namespace ns_Find_BSTEventSink_PositionPlayerEvent
 
 // @f4 0x14073c800
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_905efc90 {
@@ -1058,7 +1122,7 @@ uint32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_905efc90(const
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_905efc90
 
 // @f4 0x14073c910
-namespace ns_IsInArray_BSTerrainEffect {
+namespace ns_IsInArray_PositionPlayerEvent_ArrayEqualFunctor {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -1066,7 +1130,7 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTerrainEffect(PointerArray* array, void** key) {
+bool IsInArray_PositionPlayerEvent_ArrayEqualFunctor(PointerArray* array, void** key) {
     int index = -1;
     for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -1075,10 +1139,10 @@ bool IsInArray_BSTerrainEffect(PointerArray* array, void** key) {
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_BSTerrainEffect
+}   // namespace ns_IsInArray_PositionPlayerEvent_ArrayEqualFunctor
 
 // @f4 0x14073c970
-namespace ns_IsInArray_BSTerrainEffect_2 {
+namespace ns_IsInArray_BSTEventSink_PositionPlayerEvent {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -1086,7 +1150,7 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTerrainEffect_2(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_PositionPlayerEvent(PointerArray* array, void** key) {
     int index = -1;
     for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -1095,7 +1159,7 @@ bool IsInArray_BSTerrainEffect_2(PointerArray* array, void** key) {
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_BSTerrainEffect_2
+}   // namespace ns_IsInArray_BSTEventSink_PositionPlayerEvent
 
 // @f4 0x14073c9d0
 namespace ns_BSVisit_TraverseScenegraphGeometries_EffectBoneFunctor {
@@ -1699,3 +1763,616 @@ void* BSTerrainEffect_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace ns_BSTerrainEffect_scalar_deleting_dtor
+
+// @f4 0x14073d020
+namespace ns_BSPSysHavokUpdateModifier_ICollisionObjectHandler_scalar_deleting_dtor {
+// Heap singleton and its initialisation state.
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern char BSPSysHavokUpdateModifier_ICollisionObjectHandler_vftable;
+
+void MemoryManager_UpdateInitState(void* heap, void* state);
+void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
+
+struct PolymorphicObject {
+    void* vtable;
+};
+
+// Stores the base class vtable, then frees the object when the low flag bit is set.
+void* BSPSysHavokUpdateModifier_ICollisionObjectHandler_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
+{
+    object->vtable = &BSPSysHavokUpdateModifier_ICollisionObjectHandler_vftable;
+
+    if ((flags & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    }
+
+    return object;
+}
+}   // namespace ns_BSPSysHavokUpdateModifier_ICollisionObjectHandler_scalar_deleting_dtor
+
+// @f4 0x14073d070
+namespace ns_PhysicsWorldHandler_scalar_deleting_dtor {
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
+class NiRefObject
+{
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();
+	volatile long m_uiRefCount;
+};
+
+struct Object
+{
+	void** pVtable;
+	NiRefObject* p8;
+};
+extern void* BSPSysHavokUpdateModifier_ICollisionObjectHandler_vftable[];
+
+Object* PhysicsWorldHandler_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+{
+	if (NiRefObject* p8 = apThis->p8)
+	{
+		if (_InterlockedDecrement(&p8->m_uiRefCount) == 0)
+			p8->DeleteThis();
+	}
+	apThis->pVtable = BSPSysHavokUpdateModifier_ICollisionObjectHandler_vftable;
+	if (auiFlags & 1)
+	{
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+	}
+	return apThis;
+}
+}   // namespace ns_PhysicsWorldHandler_scalar_deleting_dtor
+
+// @f4 0x14073d0e0
+namespace ns_BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_Add {
+// Array object: the heap block (data and capacity) followed by the element count.
+struct PointerArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
+uint32_t BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
+    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (index != 0xffffffff) {
+        void** elements = static_cast<void**>(array->allocator.data);
+        void** slot = &elements[index];
+        if (slot) {
+            *slot = item;
+        }
+    }
+    return index;
+}
+}   // namespace ns_BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_Add
+
+// @f4 0x14073d2c0
+namespace ns_BSTArray_AddUninitialized_PositionPlayerEvent {
+struct BSTEventSinkPositionPlayerEvent;  // BSTEventSink<PositionPlayerEvent>
+
+// BSTArray<BSTEventSink<PositionPlayerEvent>*, BSTArrayHeapAllocator>
+struct BSTEventSinkPositionPlayerEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+};
+
+// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
+uint32_t BSTEventSinkPositionPlayerEventPtrArray::AddUninitialized()
+{
+    uint32_t currentCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
+    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkPositionPlayerEvent*));
+}
+}   // namespace ns_BSTArray_AddUninitialized_PositionPlayerEvent
+
+// @f4 0x14073d300
+namespace ns_BSTArray_AddUninitialized_BSTerrainEffect {
+struct BSTerrainEffect_BoneAdjustment;  // BSTerrainEffect::BoneAdjustment
+
+// BSTArray<BSTerrainEffect::BoneAdjustment, BSTArrayHeapAllocator>
+struct BSTerrainEffect_BoneAdjustmentArray : BSTArrayHeapAllocator, BSTArrayBase {
+    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+};
+
+// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
+uint32_t BSTerrainEffect_BoneAdjustmentArray::AddUninitialized()
+{
+    uint32_t currentCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
+    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 64  /* sizeof(BSTerrainEffect::BoneAdjustment) */);
+}
+}   // namespace ns_BSTArray_AddUninitialized_BSTerrainEffect
+
+// @f4 0x14073d370
+namespace ns_BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_Clear {
+struct BSTerrainEffect_BoneAdjustment;  // BSTerrainEffect::BoneAdjustment
+
+// BSTArray<BSTerrainEffect::BoneAdjustment, BSTArrayHeapAllocator>
+struct BSTerrainEffect_BoneAdjustmentArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+};
+
+// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
+void BSTerrainEffect_BoneAdjustmentArray::Clear(bool freeMemory)
+{
+    if (data) {
+        if (freeMemory) {
+            Deallocate();
+        }
+        size = 0;
+    }
+}
+}   // namespace ns_BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_Clear
+
+// @f4 0x14073d3a0
+namespace ns_ConcreteTempEffectFactory_BSTerrainEffect_0_Create {
+class MemoryManager;
+class BSTerrainEffect;
+enum class TEMP_EFFECT_TYPE : int;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
+extern BSTerrainEffect* BSTerrainEffect_ctor(void* storage);
+
+template <class Effect, TEMP_EFFECT_TYPE Type>
+class ConcreteTempEffectFactory;
+
+template <>
+class ConcreteTempEffectFactory<BSTerrainEffect, static_cast<TEMP_EFFECT_TYPE>(0)> {
+public:
+    virtual ~ConcreteTempEffectFactory();
+    virtual BSTerrainEffect* Create();
+};
+
+// src: RTTI identifies the factory specialization. Create describes the guarded construction.
+BSTerrainEffect* ConcreteTempEffectFactory<BSTerrainEffect, static_cast<TEMP_EFFECT_TYPE>(0)>::Create()
+{
+    const int initialized = 2;
+    if (MemoryManager_Instance_uiinitFence != initialized) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+
+    const size_t objectSize = 0xb8;
+    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    if (storage) {
+        return BSTerrainEffect_ctor(storage);
+    }
+    return nullptr;
+}
+}   // namespace ns_ConcreteTempEffectFactory_BSTerrainEffect_0_Create
+
+// @f4 0x14073d450
+namespace ns_BSTerrainEffect_GetType {
+class BSTerrainEffect;
+
+int BSTerrainEffect_GetType(const BSTerrainEffect*)
+{
+    return 0;
+}
+}   // namespace ns_BSTerrainEffect_GetType
+
+// @f4 0x14073d460
+namespace ns_NiMatrix3_MakeRotation_NiPoint3 {
+struct Point{float x,y,z;};struct Matrix{void NiMatrix3_MakeRotation_utility(float,float,float,float);void NiMatrix3_MakeRotation_NiPoint3(float,const Point&);};void Matrix::NiMatrix3_MakeRotation_NiPoint3(float angle,const Point& axis){NiMatrix3_MakeRotation_utility(angle,axis.x,axis.y,axis.z);}
+}   // namespace ns_NiMatrix3_MakeRotation_NiPoint3
+
+// @f4 0x14073d490
+namespace ns_BSTArray_MoveItems_PositionPlayerEvent {
+struct BSTEventSinkPositionPlayerEvent;  // BSTEventSink<PositionPlayerEvent>
+
+// BSTArray<BSTEventSink<PositionPlayerEvent>*, BSTArrayHeapAllocator>
+struct BSTEventSinkPositionPlayerEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+};
+
+// Moves count items from srcIndex to destIndex inside the block.
+void BSTEventSinkPositionPlayerEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+{
+    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkPositionPlayerEvent*));
+}
+}   // namespace ns_BSTArray_MoveItems_PositionPlayerEvent
+
+// @f4 0x14073d4e0
+namespace ns_BSTEventSource_PositionPlayerEvent_RegisterSink {
+struct PointerArray
+{
+	BSTArrayHeapAllocator allocator;
+	BSTArrayBase base;
+
+	__forceinline uint32_t Find(void* item) const
+	{
+		uint32_t index = 0xFFFFFFFF;
+		for (uint32_t i = 0; i < base.size && index == 0xFFFFFFFF; ++i)
+		{
+			if (static_cast<void**>(allocator.data)[i] == item)
+				index = i;
+		}
+		return index;
+	}
+
+	__forceinline void PushBack(void* item)
+	{
+		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
+		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
+		if (index != 0xFFFFFFFF)
+			new (&static_cast<void**>(allocator.data)[index]) void*(item);
+	}
+
+	__forceinline void AddUnique(void* item)
+	{
+		if (Find(item) == 0xFFFFFFFF)
+			PushBack(item);
+	}
+
+	__forceinline void RemoveAt(uint32_t index)
+	{
+		uint32_t size = base.size;
+		uint32_t after = size - index - 1;
+		uint32_t count = after < 1 ? after : 1;
+		base.MoveItems(allocator.data, index, size - count, count, sizeof(void*));
+		--base.size;
+	}
+};
+
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
+
+struct RegistrationLists
+{
+	BSSpinLock lock;
+	PointerArray inactive;
+	PointerArray active;
+	PointerArray pending;
+	uint8_t useActive;
+};
+
+// Registers item in the active or inactive list (once) and drops it from the pending list.
+void BSTEventSource_PositionPlayerEvent_RegisterSink(RegistrationLists* lists, void* item)
+{
+	if (!item)
+		return;
+	BSSpinLock_Lock(&lists->lock, 0);
+	if (lists->useActive > 0)
+		lists->active.AddUnique(item);
+	else
+		lists->inactive.AddUnique(item);
+	uint32_t index = lists->pending.Find(item);
+	if (index != 0xFFFFFFFF)
+		lists->pending.RemoveAt(index);
+	lists->lock.Unlock();
+}
+}   // namespace ns_BSTEventSource_PositionPlayerEvent_RegisterSink
+
+// @f4 0x14073d690
+namespace ns_BSTArray_RemoveFast_PositionPlayerEvent {
+void BSTArray_RemoveFast_PositionPlayerEvent(void* storage, uint32_t first, uint32_t count)
+{
+    struct ArrayStorage {
+        BSTArrayHeapAllocator allocator;
+        BSTArrayBase elements;
+    };
+    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
+    const uint32_t remaining = array->elements.size - first - count;
+    const uint32_t moved = remaining < count ? remaining : count;
+    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+                              moved, 8);
+    array->elements.size -= count;
+}
+}   // namespace ns_BSTArray_RemoveFast_PositionPlayerEvent
+
+// @f4 0x14073d6f0
+namespace ns_PhysicsWorldHandler_RemoveFromWorld {
+void bhkWorld_RemoveObjects(void* target, bool flag, void* extra);
+
+// Reasoned: when the object at 0x08 is set, runs bhkWorld_RemoveObjects on the target (flag set).
+struct PhysicsWorldHandler_RemoveFromWorld_Owner
+{
+    void PhysicsWorldHandler_RemoveFromWorld(void* target);
+
+    uint64_t unk00;
+    void*    object; // 0x08
+};
+
+void PhysicsWorldHandler_RemoveFromWorld_Owner::PhysicsWorldHandler_RemoveFromWorld(void* target)
+{
+    if (object)
+        bhkWorld_RemoveObjects(target, true, NULL);
+}
+}   // namespace ns_PhysicsWorldHandler_RemoveFromWorld
+
+// @f4 0x14073d710
+namespace ns_BSTArray_SetAllocSize_BSTerrainEffect {
+// An array: the allocator, then the count.  src: modding community (BSTArray layout)
+class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    void BSTArray_SetAllocSize_BSTerrainEffect(uint32_t count);
+};
+
+void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
+
+// Resizes to the count, growing through the allocator.
+void Array::BSTArray_SetAllocSize_BSTerrainEffect(uint32_t count)
+{
+    uint32_t oldCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 64);
+}
+}   // namespace ns_BSTArray_SetAllocSize_BSTerrainEffect
+
+// @f4 0x14073d750
+namespace ns_BSTEventSource_PositionPlayerEvent_UnregisterSink {
+struct ListedObject;
+
+// A BSTArray<ListedObject*> laid out as the engine's arrays are.
+struct ListedObjectArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+// A lock-guarded set of object lists.
+struct ObjectLists {
+    BSSpinLock lock;
+    ListedObjectArray activeObjects;
+    ListedObjectArray pendingObjects;
+    ListedObjectArray deferredObjects;
+    uint8_t deferring;
+};
+
+void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
+void BSTArray_RemoveFast_PositionPlayerEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
+
+void BSTEventSource_PositionPlayerEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
+{
+    if (!object) {
+        return;
+    }
+    BSSpinLock_Lock(&lists->lock, NULL);
+
+    uint32_t index = 0xFFFFFFFF;
+    if (lists->deferring > 0) {
+        ListedObjectArray& deferred = lists->deferredObjects;
+        for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
+            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == object) {
+                index = i;
+            }
+        }
+        if (index == 0xFFFFFFFF) {
+            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&deferred.allocator);
+            uint32_t slot = deferred.base.AddUninitialized(functor, deferred.allocator.capacity, sizeof(ListedObject*));
+            if (slot != 0xFFFFFFFF) {
+                ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
+                if (entry) {
+                    *entry = object;
+                }
+            }
+        }
+    } else {
+        ListedObjectArray& active = lists->activeObjects;
+        for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
+            if (static_cast<ListedObject**>(active.allocator.data)[i] == object) {
+                index = i;
+            }
+        }
+        if (index != 0xFFFFFFFF) {
+            BSTArray_RemoveFast_PositionPlayerEvent(&active, index, 1);
+        }
+    }
+
+    ListedObjectArray& pending = lists->pendingObjects;
+    uint32_t pendingIndex = 0xFFFFFFFF;
+    for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
+        if (static_cast<ListedObject**>(pending.allocator.data)[j] == object) {
+            pendingIndex = j;
+        }
+    }
+    if (pendingIndex != 0xFFFFFFFF) {
+        uint32_t count = 1;
+        uint32_t tail = pending.base.size - pendingIndex - 1;
+        if (tail < count) {
+            count = tail;
+        }
+        pending.base.MoveItems(pending.allocator.data, pendingIndex, pending.base.size - count, count, sizeof(ListedObject*));
+        --pending.base.size;
+    }
+
+    uint32_t lockCount = lists->lock.lockCount;
+    if (lockCount - 1 == 0) {
+        lists->lock.owningThread = 0;
+        _mm_mfence();
+        _InterlockedCompareExchange((long*)&lists->lock.lockCount, 0, lockCount);
+    } else {
+        _InterlockedDecrement((long*)&lists->lock.lockCount);
+    }
+}
+}   // namespace ns_BSTEventSource_PositionPlayerEvent_UnregisterSink
+
+// @f4 0x142a64520
+namespace ns_init_DEG_15_BSTerrainEffect {
+extern float DEG_1_BSTerrainEffect;
+extern float DEG_15_BSTerrainEffect;
+
+// Derives one global setting from another at startup.
+void init_DEG_15_BSTerrainEffect()
+{
+    DEG_15_BSTerrainEffect = DEG_1_BSTerrainEffect * 15.0f;
+}
+}   // namespace ns_init_DEG_15_BSTerrainEffect
+
+// @f4 0x142a64540
+namespace ns_init_DEG_1_BSTerrainEffect {
+extern float DEG_TO_RAD_BSTerrainEffect;
+extern float DEG_1_BSTerrainEffect;
+
+void init_DEG_1_BSTerrainEffect()
+{
+    DEG_1_BSTerrainEffect = DEG_TO_RAD_BSTerrainEffect;
+}
+}   // namespace ns_init_DEG_1_BSTerrainEffect
+
+// @f4 0x142a64560
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSTerrainEffect {
+extern unsigned char EmptyIdentifierSC_BSTerrainEffect[];
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_BSTerrainEffect()
+{
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSTerrainEffect, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSTerrainEffect
+
+// @f4 0x142a64570
+namespace ns_init_bhkConvert_fBS2HkScaleSC_BSTerrainEffect {
+extern float fHk2BSScaleSC_BSTerrainEffect;
+extern float fBS2HkScaleSC_BSTerrainEffect;
+
+// Derives one global setting from another at startup.
+void init_bhkConvert_fBS2HkScaleSC_BSTerrainEffect()
+{
+    fBS2HkScaleSC_BSTerrainEffect = 1.0f / fHk2BSScaleSC_BSTerrainEffect;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSTerrainEffect
+
+// @f4 0x142a64590
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSTerrainEffect {
+extern float DEG_15_BSTerrainEffect;
+extern float fMaxAngleToConsiderForwardC_BSTerrainEffect;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSTerrainEffect()
+{
+    fMaxAngleToConsiderForwardC_BSTerrainEffect = DEG_15_BSTerrainEffect;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSTerrainEffect
+
+// @f4 0x142a645b0
+namespace ns_init_Movement_Constants_fSmallAngleS_BSTerrainEffect {
+extern float DEG_1_BSTerrainEffect;
+extern float fSmallAngleS_BSTerrainEffect;
+
+void init_Movement_Constants_fSmallAngleS_BSTerrainEffect()
+{
+    fSmallAngleS_BSTerrainEffect = DEG_1_BSTerrainEffect;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_BSTerrainEffect
+
+// @f4 0x142a645d0
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSTerrainEffect {
+extern float DEG_1_BSTerrainEffect;
+extern float fSmallAngleSpeedS_BSTerrainEffect;
+
+void init_Movement_Constants_fSmallAngleSpeedS_BSTerrainEffect()
+{
+    fSmallAngleSpeedS_BSTerrainEffect = DEG_1_BSTerrainEffect;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSTerrainEffect
+
+// @f4 0x142a645f0
+namespace ns_init_sBSTerrainEffectFactory {
+extern unsigned char sBSTerrainEffectFactory[];
+void ITempEffectFactory_RegisterFactory(int, void*);
+void atexit_atonexit(void (*)());
+void atexit_sBSTerrainEffectFactory();
+
+void init_sBSTerrainEffectFactory()
+{
+    ITempEffectFactory_RegisterFactory(0, sBSTerrainEffectFactory);
+    atexit_atonexit(atexit_sBSTerrainEffectFactory);
+}
+}   // namespace ns_init_sBSTerrainEffectFactory
+
+// @f4 0x142a64620
+namespace ns_init_bhkConvert_vBS2HkScaleSC_BSTerrainEffect {
+extern float fBS2HkScaleSC_BSTerrainEffect;
+extern float vBS2HkScaleSC_BSTerrainEffect;
+extern float vBS2HkScaleSC_m128_f32_1_BSTerrainEffect;
+extern float vBS2HkScaleSC_m128_f32_2_BSTerrainEffect;
+
+// Fills three global settings from one at startup.
+void init_bhkConvert_vBS2HkScaleSC_BSTerrainEffect()
+{
+    vBS2HkScaleSC_BSTerrainEffect = fBS2HkScaleSC_BSTerrainEffect;
+    vBS2HkScaleSC_m128_f32_1_BSTerrainEffect = fBS2HkScaleSC_BSTerrainEffect;
+    vBS2HkScaleSC_m128_f32_2_BSTerrainEffect = fBS2HkScaleSC_BSTerrainEffect;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BSTerrainEffect
+
+// @f4 0x142a64650
+namespace ns_init_bhkConvert_vHk2BSScaleSC_BSTerrainEffect {
+extern float fHk2BSScaleSC_BSTerrainEffect;
+extern float vHk2BSScaleSC_BSTerrainEffect;
+extern float vHk2BSScaleSC_m128_f32_1_BSTerrainEffect;
+extern float vHk2BSScaleSC_m128_f32_2_BSTerrainEffect;
+
+// Fills three global settings from one at startup.
+void init_bhkConvert_vHk2BSScaleSC_BSTerrainEffect()
+{
+    vHk2BSScaleSC_BSTerrainEffect = fHk2BSScaleSC_BSTerrainEffect;
+    vHk2BSScaleSC_m128_f32_1_BSTerrainEffect = fHk2BSScaleSC_BSTerrainEffect;
+    vHk2BSScaleSC_m128_f32_2_BSTerrainEffect = fHk2BSScaleSC_BSTerrainEffect;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BSTerrainEffect
+
+// @f4 0x142bbd6f0
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTerrainEffect {
+struct ReferenceObject {
+    virtual ~ReferenceObject();
+    virtual void DeleteThis();
+
+    volatile long referenceBits;
+};
+
+struct HandleEntry {
+    ReferenceObject* object;
+    uint32_t handle;
+    uint32_t nextFree;
+
+    ~HandleEntry() {
+        ReferenceObject* held = object;
+        if (held) {
+            const long remaining = _InterlockedExchangeAdd(&held->referenceBits, -1) - 1;
+            if ((remaining & 0x3ff) == 0) {
+                held->DeleteThis();
+            }
+        }
+    }
+};
+
+const int32_t handleCount = 0x200000;
+extern HandleEntry BSTSingletonSDMBase_pinstanceS_Pathing[];
+
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTerrainEffect() {
+    // The global end marker follows the last handle entry.
+    int32_t index = handleCount - 1;
+    HandleEntry* entry = BSTSingletonSDMBase_pinstanceS_Pathing;
+    do {
+        (--entry)->~HandleEntry();
+    } while (--index >= 0);
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTerrainEffect
+
+// @f4 0x142bbd7a0
+namespace ns_atexit_sBSTerrainEffectFactory {
+extern unsigned char ITempEffectFactory_vftable[];
+extern unsigned char ConcreteTempEffectFactory_BSTerrainEffect_0_vftable[];
+extern void* sBSTerrainEffectFactory;
+void ITempEffectFactory_UnregisterFactory(int);
+
+void* atexit_sBSTerrainEffectFactory()
+{
+    sBSTerrainEffectFactory = ConcreteTempEffectFactory_BSTerrainEffect_0_vftable;
+    ITempEffectFactory_UnregisterFactory(0);
+    sBSTerrainEffectFactory = ITempEffectFactory_vftable;
+    return ITempEffectFactory_vftable;
+}
+}   // namespace ns_atexit_sBSTerrainEffectFactory

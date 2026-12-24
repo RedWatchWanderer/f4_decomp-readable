@@ -273,7 +273,7 @@ bool TESRegionPointList::Move(TESRegionPoint* apOldPointToFind, TESRegionPoint* 
 }   // namespace ns_TESRegionPointList_Move
 
 // @f4 0x140297a40
-namespace ns_TESRegionPointList_Find_TESRegionPointList {
+namespace ns_TESRegionPointList_Find {
 struct Point2 {
     float x;
     float y;
@@ -289,7 +289,7 @@ struct PointNode {
     uint32_t count;
 };
 
-Point2* TESRegionPointList_Find_TESRegionPointList(PointNode* list, Point2* point, float tolerance)
+Point2* TESRegionPointList_Find(PointNode* list, Point2* point, float tolerance)
 {
     if (!point || list->count == 0)
         return 0;
@@ -312,7 +312,7 @@ Point2* TESRegionPointList_Find_TESRegionPointList(PointNode* list, Point2* poin
     }
     return 0;
 }
-}   // namespace ns_TESRegionPointList_Find_TESRegionPointList
+}   // namespace ns_TESRegionPointList_Find
 
 // @f4 0x140297c10
 namespace ns_TESRegionPointList_IntersectsRect {
@@ -644,7 +644,7 @@ public:
   bool IsInsideRegion(const TESRegionPoint *) const;
   float GetScaleBasedOnLocation(const TESRegionPoint *, float);
 };
-extern void operator_delete_void(void *);
+extern void operator_delete_BGSAIWorldLocation(void *);
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
@@ -697,7 +697,7 @@ float TESRegionPointList::GetScaleBasedOnLocation(const TESRegionPoint *apTest,
   if (distance < afDistInsideAtMax)
     scale = distance / afDistInsideAtMax;
   if (pLastScaleResult)
-    operator_delete_void(pLastScaleResult);
+    operator_delete_BGSAIWorldLocation(pLastScaleResult);
   if (MemoryManager_Instance_uiinitFence != 2)
     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
   ScaleResult *result = static_cast<ScaleResult *>(

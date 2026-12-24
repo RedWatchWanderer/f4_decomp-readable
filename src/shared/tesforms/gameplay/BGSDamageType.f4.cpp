@@ -6,7 +6,7 @@
 #include "Setting.h"
 
 // @f4 0x1402d1610
-namespace ns_TESFile_GetChunkDataStructStream_OLD_Data_OLD_Data {
+namespace ns_TESFile_GetChunkDataStructStream_OLD_Data {
 namespace BSStreamer {
 class ScrapAllocator {
 public:
@@ -74,7 +74,7 @@ template <> bool TESFile::GetChunkDataStructStream<OLD_Data>(OLD_Data& output) {
     }
     return read;
 }
-}   // namespace ns_TESFile_GetChunkDataStructStream_OLD_Data_OLD_Data
+}   // namespace ns_TESFile_GetChunkDataStructStream_OLD_Data
 
 // @f4 0x1402d17e0
 namespace ns_ConcreteObjectFormFactory_BGSDamageType_12_118_4_ctor {
@@ -84,21 +84,21 @@ namespace ns_ConcreteObjectFormFactory_BGSDamageType_12_118_4_ctor {
 class BGSDamageType;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_1402d17e0 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_1402d17e0(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_1402d17e0();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_1402d17e0* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_1402d17e0 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_1402d17e0(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 

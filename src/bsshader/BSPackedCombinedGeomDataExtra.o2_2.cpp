@@ -1,265 +1,229 @@
 // Functions of bsshader/BSPackedCombinedGeomDataExtra in the original source (src: PDB 1.10.155).
-#define BSTARRAY_SPECIAL_MEMBERS
-#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSTArray_inst.h"
-#include "NiTransform.h"
-#include <new>
-#include <string.h>
+#include "BSTArray.h"
+#include <intrin.h>
+#include "BSFixedString.h"
+#include "NiPoint3.h"
+#include "NiRefObject.h"
+#include <type_traits>
 
-// @f4 0x142846f10
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-namespace ns_lambda_68707ef3_operator_call {
-#define BSTARRAY_SPECIAL_MEMBERS
-#define NIPOINT3COPY_SPECIAL_MEMBERS
+// @f4 0x142843260
+namespace ns_BSPackedCombinedGeomDataExtra_dtor {
+class MemoryManager;
+extern char MemoryManager_Instance_cbuffer[];
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
+extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired) throw();
+extern void BSTArrayBase_dtor(BSTArrayBase *self) throw();
+extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator *self) throw();
 
-class BSStaticTriShapeDB {
-public:
-  struct CpuBuffer {
-    const unsigned char *vertices;
-    const unsigned short *indices;
-  };
-};
-
-struct MeshOffsetsEntry {
-  const void *source;
-  unsigned short offset;
-};
-struct MeshIndexNode {
-  MeshOffsetsEntry keys[4];
-  MeshIndexNode *children[5];
-  unsigned used;
-};
-struct MeshInsertResult {
-  MeshOffsetsEntry key;
-  MeshIndexNode *right;
-};
-struct MeshInsertCount {
-  unsigned short *base;
-  unsigned count;
-};
-struct MeshIndex;
-struct BSTObjectArenaScrapAlloc {
-  void *arena;
-  void *Allocate(unsigned size) const;
-};
-// Insertion receives the mesh tree node, split accumulator and previous offset
-// by reference or address.
-extern bool BSTBTreePolicy_InsertEntry_BSMeshCombiner_2(MeshIndex *, MeshIndexNode *, unsigned &,
-                          MeshInsertResult &, const void *const &,
-                          const unsigned short &, MeshInsertCount &, bool);
-struct MeshIndex : BSTObjectArenaScrapAlloc {
-  unsigned size, capacity;
-  MeshIndexNode *root;
-  MeshIndexNode *freeList;
-  MeshIndexNode *allocate() {
-    MeshIndexNode *node = freeList;
-    if (node)
-      freeList = node->children[0];
-    else {
-      node = static_cast<MeshIndexNode *>(Allocate(128));
-      capacity += 4;
-    }
-    return node;
-  }
-};
-
-class NiBound {
-public:
-  NiPoint3 m_kCenter;
-  union {
-    float m_fRadius;
-    int m_iRadiusAsInt;
-  };
-  // The bound keeps both float and integer views of the radius.
-  NiBound(const NiBound &bound) : m_kCenter(bound.m_kCenter) {
-    m_fRadius = bound.m_fRadius;
-    m_iRadiusAsInt = bound.m_iRadiusAsInt;
-  }
-  NiBound &operator=(const NiBound &bound) {
-    float radius = bound.m_fRadius;
-    m_kCenter = bound.m_kCenter;
-    m_fRadius = radius;
-    return *this;
-  }
-  void Merge(const NiBound *pBound);
-};
-typedef BSTAlignedHeapArrayAllocator<16>::BSTAlignedHeapArrayAllocator_Allocator
-    AlignedAllocator;
-typedef BSTArray<NiBound, AlignedAllocator> BoundsArray;
-class BSFadeNode {
-public:
-  unsigned char pad000[0x180];
-  BoundsArray MergedGeomBounds;
-};
-extern const void *BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
-extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
-struct BoundAllocatorFunctor {
-  const void **vtable;
-  AlignedAllocator *allocator;
-};
-class BSPackedCombinedGeomDataExtra {
-public:
-  struct GeomData {
-    NiTransform transform;
-    NiBound bound;
-    float color;
-  };
-  struct ShapeData {
-    const BSTArray<GeomData, AlignedAllocator> *instances;
-    unsigned uiLODTris[3], startIndex[3], uiNumVerts;
-  };
-};
-class BSMergeInstancedTriShape {
-public:
-  struct ShapeData {
-    NiTransform transform;
-    float color;
-  };
-};
-struct lambda_68707ef3a63e0fe12189b6cce3aa0a0d {
-  unsigned &lodIndex;
-  MeshIndex &meshOffsets;
-  unsigned short &currentShapeIndex;
-  unsigned &vertexSize;
-  unsigned char *&pvertexBuffer_current;
-  unsigned &bestIndexAlignment;
-  unsigned short *&pindexBuffer_current;
-  unsigned &totalIndexBeingCopied;
-  unsigned short *&pCurrentShapeId;
-  unsigned &indexOffset;
-  bool &firstBoundToMerge;
-  NiBound &mergedObjectBounds;
-  BSFadeNode *&apFadeNode;
-  BSMergeInstancedTriShape::ShapeData *&pshapeDatas;
-  bool &doColor;
-  unsigned operator()(const BSStaticTriShapeDB::CpuBuffer *,
-                      const BSPackedCombinedGeomDataExtra::ShapeData &) const;
-};
-
-// src: PC_PDB_2019 0x142846f10
-unsigned lambda_68707ef3a63e0fe12189b6cce3aa0a0d::operator()(
-    const BSStaticTriShapeDB::CpuBuffer *apRendererData,
-    const BSPackedCombinedGeomDataExtra::ShapeData &arShapeData) const {
-  if (arShapeData.uiLODTris[lodIndex] > 0) {
-    unsigned short currentIndexOffset = 0;
-    const unsigned char *vertices = apRendererData->vertices;
-    const unsigned short *indices = apRendererData->indices;
-    bool added;
-    {
-      const void *key = apRendererData;
-      const unsigned short &value = currentShapeIndex;
-      MeshIndex &index = meshOffsets;
-      if (!index.root) {
-        MeshIndexNode *node = index.allocate();
-        node->used = 0;
-        index.root = node;
-        node->children[0] = 0;
-      }
-      MeshIndexNode *old = index.root;
-      unsigned split;
-      MeshInsertResult result;
-      MeshInsertCount count;
-      result.key.source = 0;
-      result.key.offset = 0;
-      result.right = 0;
-      split = 0;
-      count.base = &currentIndexOffset;
-      count.count = 1;
-      added =
-          BSTBTreePolicy_InsertEntry_BSMeshCombiner_2(&index, old, split, result, key, value, count, true);
-      if (split) {
-        MeshIndexNode *node = index.allocate();
-        node->used = 1;
-        node->children[0] = old;
-        node->keys[0].source = result.key.source;
-        node->keys[0].offset = result.key.offset;
-        node->children[1] = result.right;
-        index.root = node;
-      }
-      index.size += count.count;
-    }
-    bool reused = !added;
-    if (!reused)
-      currentIndexOffset = currentShapeIndex;
-
-    unsigned numVerts = arShapeData.uiNumVerts;
-    if (!reused) {
-      unsigned bytes = vertexSize * numVerts;
-      memcpy_s(pvertexBuffer_current, bytes, vertices, bytes);
-      pvertexBuffer_current += bytes;
-      currentShapeIndex += static_cast<unsigned short>(numVerts);
-    }
-    const BSTArray<BSPackedCombinedGeomDataExtra::GeomData, AlignedAllocator>
-        &instances = *arShapeData.instances;
-    const unsigned alignment = bestIndexAlignment;
-    const unsigned triangles = arShapeData.uiLODTris[lodIndex];
-    const unsigned padded = ((triangles - 1) / alignment + 1) * alignment;
-    const unsigned indexCount = triangles * 3;
-    const unsigned paddedCount = padded * 3;
-    for (unsigned i = 0, n = instances.size; i < n; ++i) {
-      memset(pindexBuffer_current, 0, paddedCount * sizeof(unsigned short));
-      const BSPackedCombinedGeomDataExtra::GeomData &instance =
-          static_cast<const BSPackedCombinedGeomDataExtra::GeomData *>(
-              instances.pBuffer)[i];
-      totalIndexBeingCopied += indexCount;
-      unsigned bytes = indexCount * 2;
-      memcpy_s(pindexBuffer_current, bytes,
-               indices + arShapeData.startIndex[lodIndex], bytes);
-      for (unsigned j = 0; j < indexCount; ++j)
-        pindexBuffer_current[j] += currentIndexOffset;
-      pindexBuffer_current += paddedCount;
-      for (unsigned j = 0; j < padded / bestIndexAlignment; ++j) {
-        *pCurrentShapeId = static_cast<unsigned short>(indexOffset);
-        ++pCurrentShapeId;
-      }
-      if (!firstBoundToMerge) {
-        mergedObjectBounds.Merge(&instance.bound);
-      } else {
-        mergedObjectBounds = instance.bound;
-        firstBoundToMerge = false;
-      }
-      if (apFadeNode) {
-        BoundsArray &bounds = apFadeNode->MergedGeomBounds;
-        unsigned slot;
-        {
-          BoundAllocatorFunctor functor = {BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable, &bounds};
-          slot = bounds.AddUninitialized(
-              reinterpret_cast<const BSTArrayBase::IAllocatorFunctor &>(
-                  functor),
-              bounds.iAllocSize, sizeof(NiBound));
-          functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable; // Restore the base allocator functor
-                                          // on destruction.
-        }
-        if (slot != ~0u)
-          new (static_cast<NiBound *>(bounds.pBuffer) + slot)
-              NiBound(instance.bound);
-      }
-      NiTransform &dest = pshapeDatas[indexOffset].transform;
-      for (unsigned row = 0; row < 3; ++row) {
-        const NiPoint4::NiPoint4Struct &entry =
-            instance.transform.m_Rotate.m_pEntry[row].v;
-        NiPoint4::NiPoint4Struct &target = dest.m_Rotate.m_pEntry[row].v;
-        float w = entry.w;
-        float z = entry.z;
-        float y = entry.y;
-        target.x = entry.x;
-        target.y = y;
-        target.z = z;
-        target.w = w;
-      }
-      dest.m_Translate = instance.transform.m_Translate;
-      dest.m_fScale = instance.transform.m_fScale;
-      if (doColor)
-        pshapeDatas[indexOffset].color = instance.color;
-      else
-        pshapeDatas[indexOffset].color = 1.0f;
-      ++indexOffset;
-    }
-  }
-  return 1;
+static __forceinline void MemoryFree(void *apMem) throw() {
+  if (MemoryManager_Instance_uiinitFence != 2)
+    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+  MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), apMem, false);
 }
-}   // namespace ns_lambda_68707ef3_operator_call
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
-#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+
+namespace BSStaticTriShapeDB {
+struct CpuBuffer;
+void DecRef(CpuBuffer *apShape) throw();
+}
+namespace BSGraphics {
+class TriShape;
+}
+
+class BSTAlignedHeapArrayAllocatorBase {
+public:
+  void Deallocate() throw();
+  void *data;
+  unsigned int capacity;
+};
+extern void BSTAlignedHeapArrayAllocatorBase_dtor(BSTAlignedHeapArrayAllocatorBase *self) throw();
+
+struct CombinedElementArray {
+  BSTAlignedHeapArrayAllocatorBase allocator;
+  BSTArrayBase base;
+  ~CombinedElementArray() throw() {
+    if (allocator.data) {
+      allocator.Deallocate();
+      base.size = 0;
+    }
+    BSTArrayBase_dtor(&base);
+    BSTAlignedHeapArrayAllocatorBase_dtor(&allocator);
+  }
+  static void operator delete(void *apMem) throw() { MemoryFree(apMem); }
+};
+
+template <class Key> struct ScatterTable {
+  struct Entry {
+    Key key;
+    unsigned int value;
+    Entry *next;
+  };
+  unsigned int pad00;
+  unsigned int capacity;
+  unsigned int free;
+  unsigned int good;
+  Entry *sentinel;
+  void *allocatorPad;
+  Entry *entries;
+
+  template <class F> __forceinline void Clear(F aFunctor) throw() {
+    Entry *pEntry = entries;
+    if (pEntry) {
+      for (unsigned int n = capacity; n;) {
+        --n;
+        if (pEntry->next) {
+          aFunctor(*pEntry);
+          pEntry->next = 0;
+        }
+        ++pEntry;
+      }
+      MemoryFree(entries);
+      capacity = 0;
+      entries = 0;
+    } else {
+      capacity = 0;
+    }
+    free = 0;
+    good = 0;
+  }
+};
+
+extern void BSTScatterTableBase_dtor_BSStaticTriShapeDB(ScatterTable<BSStaticTriShapeDB::CpuBuffer *> *self) throw();
+extern void BSTScatterTableBase_dtor_TriShape(ScatterTable<BSGraphics::TriShape *> *self) throw();
+
+struct CpuBufferMap {
+  void *hashPolicy;
+  ScatterTable<BSStaticTriShapeDB::CpuBuffer *> table;
+  ~CpuBufferMap() throw() { BSTScatterTableBase_dtor_BSStaticTriShapeDB(&table); }
+};
+struct TriShapeMap {
+  void *hashPolicy;
+  ScatterTable<BSGraphics::TriShape *> table;
+  ~TriShapeMap() throw() { BSTScatterTableBase_dtor_TriShape(&table); }
+};
+
+class TriShapeOwner {
+public:
+  virtual void Unk00();
+  virtual void Unk01();
+  virtual void Unk02();
+  virtual void Unk03();
+  virtual void Unk04();
+  virtual void Unk05();
+  virtual void Unk06();
+  virtual void ReleaseTriShape(BSGraphics::TriShape *apShape) throw();
+};
+extern TriShapeOwner *IRendererResourceManager_pInstance;
+
+class NiExtraData {
+public:
+  virtual ~NiExtraData();
+  char extraData[0x10];
+};
+
+class BSPackedCombinedGeomDataExtra : public NiExtraData {
+public:
+  struct ShapeData {
+    CombinedElementArray *pElements;
+    unsigned int data[8];
+  };
+  struct ShapeDataArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+    ShapeData &operator[](unsigned int i) const throw() {
+      return static_cast<ShapeData *>(allocator.data)[i];
+    }
+    ~ShapeDataArray() throw() {
+      if (allocator.data) {
+        allocator.Deallocate();
+        base.size = 0;
+      }
+      BSTArrayBase_dtor(&base);
+      BSTArrayHeapAllocator_dtor(&allocator);
+    }
+  };
+
+  virtual ~BSPackedCombinedGeomDataExtra();
+
+  CpuBufferMap DataMap;
+  TriShapeMap SrcDataMap;
+  ShapeDataArray ShapeDataA;
+  unsigned __int64 uiVertexDesc;
+  unsigned int uiTotalVerts;
+  unsigned int uiTotalPrims;
+  float fExtraLeafAnimDatas[2];
+  bool bOwnShapeData;
+};
+
+// src: PC_PDB_2019 0x142843260
+BSPackedCombinedGeomDataExtra::~BSPackedCombinedGeomDataExtra() {
+  DataMap.table.Clear(
+      [this](ScatterTable<BSStaticTriShapeDB::CpuBuffer *>::Entry &arEntry) {
+        unsigned int uiIndex = arEntry.value;
+        if (bOwnShapeData)
+          BSStaticTriShapeDB::DecRef(arEntry.key);
+        delete ShapeDataA[uiIndex].pElements;
+      });
+  SrcDataMap.table.Clear(
+      [this](ScatterTable<BSGraphics::TriShape *>::Entry &arEntry) {
+        if (bOwnShapeData)
+          IRendererResourceManager_pInstance->ReleaseTriShape(arEntry.key);
+      });
+}
+}   // namespace ns_BSPackedCombinedGeomDataExtra_dtor
+
+// @f4 0x14284a1d0
+namespace ns_BSFadeNode_SetMergedGeomBoundArrayAllocSize {
+// Heap block of a BSTArray with aligned storage.  src: RTTI (class key)
+template <uint32_t Alignment>
+class BSTAlignedHeapArrayAllocator
+{
+public:
+    // Lets BSTArrayBase grow or free the block.  src: RTTI (vtable)
+    struct AllocatorFunctor : BSTArrayBase::IAllocatorFunctor
+    {
+        AllocatorFunctor(BSTAlignedHeapArrayAllocator* allocator) : allocator(allocator) {}
+        bool Allocate(uint32_t count, uint32_t itemSize);
+        bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount,
+                        uint32_t itemSize);
+        void Deallocate();
+
+        BSTAlignedHeapArrayAllocator* allocator;
+    };
+
+    void* data;
+    uint32_t capacity;  // 0x08
+};
+
+// BSTArray of 16-byte aligned elements.
+// The element count with the shared resize code.
+struct ResizableArrayBase : BSTArrayBase
+{
+    void BSTArrayBase_SetAllocSize(IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
+};
+
+struct AlignedArray : BSTAlignedHeapArrayAllocator<16>, ResizableArrayBase
+{
+    void SetSize(uint32_t newSize)
+    {
+        AllocatorFunctor allocator(this);
+        BSTArrayBase_SetAllocSize(allocator, capacity, newSize, 0x10);
+    }
+};
+
+// Owner of a 16-byte element array at 0x180.
+struct AlignedArrayOwner
+{
+    uint8_t pad000[0x180];
+    AlignedArray items;  // 0x180
+
+    void BSFadeNode_SetMergedGeomBoundArrayAllocSize(uint32_t newSize);
+};
+
+// Resizes the element array.
+void AlignedArrayOwner::BSFadeNode_SetMergedGeomBoundArrayAllocSize(uint32_t newSize)
+{
+    items.SetSize(newSize);
+}
+}   // namespace ns_BSFadeNode_SetMergedGeomBoundArrayAllocSize

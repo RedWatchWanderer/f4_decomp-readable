@@ -121,7 +121,7 @@ public:
 };
 
 // Anonymous-namespace function in the original.
-bool CheckVelocityAgainstPolygons_MovementPlannerArbiter(const BSTObjectArena<VelocityObstacle::ObstaclePolygon, BSTObjectArenaScrapAlloc, 32>& arPolygons, const NiPoint3& arLocation, const NiPoint3& arVelocity, float afTimeToStop, float& arfInOutMinTOI)
+bool CheckVelocityAgainstPolygons(const BSTObjectArena<VelocityObstacle::ObstaclePolygon, BSTObjectArenaScrapAlloc, 32>& arPolygons, const NiPoint3& arLocation, const NiPoint3& arVelocity, float afTimeToStop, float& arfInOutMinTOI)
 {
 	typedef BSTObjectArena<VelocityObstacle::ObstaclePolygon, BSTObjectArenaScrapAlloc, 32> Arena;
 	bool bResult = true;

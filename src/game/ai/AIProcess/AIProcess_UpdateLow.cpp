@@ -24,7 +24,7 @@ class TESWorldSpace;
 class BSPathingAvoidNodeArray;
 class HandleManager;
 struct ObjectstoAcquire;
-struct Owner_140e33e70;
+struct Owner;
 class TESPackage;
 
 enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_0 = 0 };
@@ -733,7 +733,7 @@ public:
 
 extern NiPointer<PlayerCharacter> pPlayer;
 extern TES* tes;
-extern ModelLoader* BSTSingletonSDMBase_pinstanceS_14;
+extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern float AIProcess_fCurrentGameHour;
 extern unsigned int AIProcess_iCurrentGameYear;
 extern signed char AIProcess_cCurrentGameDay;
@@ -741,7 +741,7 @@ extern int AIProcess_eCurrentGameMonth;
 extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > BSUntypedPointerHandle_21_5_hNull;
 extern float appTimer_fDelta;
 extern unsigned int iNumberActorsAllowedToFollowPlayer_uValue_str;
-extern void* BSTSingletonSDMBase_pinstanceS_34;
+extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern int* Procedure_Action[];
 
 bool Actor_DidPathingFail(Actor* apActor);
@@ -750,7 +750,7 @@ TESObjectCELL* TESPackage_GetLocationCell(TESPackage* apPackage, Actor* apActor)
 int Actor_GetProcessLevel(Actor* apActor);
 char Calendar_GetDay(void* apCalendar);
 bool Actor_IsWaitingOnPath(Actor* apActor);
-Owner_140e33e70* ReleaseOwner(Owner_140e33e70* apOwner, unsigned int auiFlags);
+Owner* ReleaseOwner(Owner* apOwner, unsigned int auiFlags);
 
 // Q14: stand-in for the engine's inline handle creation from a reference (a released reference gives the null handle).
 inline BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > CreateRefHandle(TESObjectREFR* apObject)
@@ -783,7 +783,7 @@ void AIProcess::UpdateLow(Actor* apActor)
         if (pCell && tes->IsCellLoaded(pCell, false))
         {
             apActor->unknown440(false, true);
-            ModelLoader* pLoader = BSTSingletonSDMBase_pinstanceS_14;
+            ModelLoader* pLoader = BSTSingletonSDMBase_pinstanceS_ModelLoader;
             pLoader->QueueReference(apActor, tes->GetCellPriority(pCell, 0), false);
         }
         return;
@@ -1018,19 +1018,19 @@ void AIProcess::UpdateLow(Actor* apActor)
             if (CurrentPackage.pPackage && CurrentPackage.pPackage->GetOncePerDay())
             {
                 TESPackage* pOncePkg = CurrentPackage.pPackage;
-                apActor->SetRunOnceExtraPackage(pOncePkg, (char)Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_34));
+                apActor->SetRunOnceExtraPackage(pOncePkg, (char)Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
             }
             if (CurrentPackage.pPackage && CurrentPackage.pPackage->GetIsCreated())
                 apActor->EndInterruptPackage(false);
             if (pAcquireObject)
-                ReleaseOwner((Owner_140e33e70*)pAcquireObject, 1);
+                ReleaseOwner((Owner*)pAcquireObject, 1);
             pAcquireObject = 0;
             ObjectstoAcquire* pobj;
             while (ObjectList.m_pkNext || ObjectList.m_item)
             {
                 pobj = ObjectList.m_item;
                 if (pobj)
-                    ReleaseOwner((Owner_140e33e70*)pobj, 1);
+                    ReleaseOwner((Owner*)pobj, 1);
                 ObjectList.Remove(pobj, 0, 0);
             }
             if (CurrentPackage.pPackage && CurrentPackage.pPackage->unknown058 == 0)

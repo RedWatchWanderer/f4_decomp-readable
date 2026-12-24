@@ -84,7 +84,7 @@ public:
 };
 
 // Constructs the name string in place.  src: traced callee
-extern "C" void* BSFixedString_ctor_void(void* pName);
+extern "C" void* BSFixedString_ctor(void* pName);
 // Returns the text held by the name string.  src: traced callee
 extern "C" const char* BSFixedString_QString(void* pName);
 // Applies a named setting to the resource.  src: reasoned name
@@ -116,7 +116,7 @@ void GameScript_Logger_PostErrorImpl(LazyResourceOwner* self, NameProvider* pObj
     if (pResource != NULL)
     {
         NameHolder name;
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
         pObject->GetName(&name);
         BSLog_WriteEntry(pResource, BSFixedString_QString(&name), false);
         ((BSFixedString*)&name)->~BSFixedString();
@@ -125,7 +125,7 @@ void GameScript_Logger_PostErrorImpl(LazyResourceOwner* self, NameProvider* pObj
     if (iLevel >= 2)
     {
         NameHolder name;
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
         pObject->GetName(&name);
         ((BSFixedString*)&name)->~BSFixedString();
     }
@@ -134,12 +134,12 @@ void GameScript_Logger_PostErrorImpl(LazyResourceOwner* self, NameProvider* pObj
 
 // @f4 0x14131bc40
 namespace ns_GameScript_Logger_GetLog {
-struct MemoryManager14131bc40;
-extern MemoryManager14131bc40 MemoryManager_Instance_cbuffer;
+struct LocalMemoryManager;
+extern LocalMemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern bool bVMEnableLogging_uValue_str;
-void MemoryManager_UpdateInitState(MemoryManager14131bc40* pool, int* initFlag);
-void* MemoryManager_Allocate(MemoryManager14131bc40* pool, size_t size, uint32_t alignment, bool aligned);
+void MemoryManager_UpdateInitState(LocalMemoryManager* pool, int* initFlag);
+void* MemoryManager_Allocate(LocalMemoryManager* pool, size_t size, uint32_t alignment, bool aligned);
 const char* BSFixedString_QString(void** str);
 void* BSLog_ctor(void* mem, const char* path, const char* name, bool flag, uint32_t type, uint32_t flags);
 

@@ -11,7 +11,7 @@ extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
     extern uint32_t hkMemoryRouter_s_memoryRouter;
     extern char hkContainerHeapAllocator_s_alloc[];
-    void hkSemaphore_acquire_void(void* semaphore);
+    void hkSemaphore_acquire_hkWin32Semaphore(void* semaphore);
 }
 
 class hkMemoryAllocator {
@@ -138,7 +138,7 @@ hkgpJobQueue::~hkgpJobQueue() {
         m_newJobEvent->release(m_threads.m_size);
         waitForCompletion();
         for (int i = 0; i < m_threads.m_size; ++i) {
-            hkSemaphore_acquire_void(m_endThreadEvent);
+            hkSemaphore_acquire_hkWin32Semaphore(m_endThreadEvent);
         }
     }
     for (int i = 0; i < m_threads.m_size; ++i) {

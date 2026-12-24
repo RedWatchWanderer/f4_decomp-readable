@@ -87,7 +87,7 @@ class NiStream;
 class NiColorA
 {
 public:
-    void NiColorA_SaveBinary_NiStream(NiStream& stream);   // writes the color
+    void NiColorA_SaveBinary(NiStream& stream);   // writes the color
 
     float r;
     float g;
@@ -116,13 +116,13 @@ public:
 void NiBlendColorInterpolator::NiBlendColorInterpolator_SaveBinary(NiStream& stream)
 {
     NiBlendInterpolator::NiBlendInterpolator_SaveBinary(stream);
-    value.NiColorA_SaveBinary_NiStream(stream);
+    value.NiColorA_SaveBinary(stream);
 }
 }   // namespace ns_NiBlendColorInterpolator_SaveBinary
 
 // @f4 0x141c31d30
-namespace ns_NiBlendColorInterpolator_ctor_bool_float_u_char {
-extern "C" void NiBlendInterpolator_ctor_bool_float_u_char(void* self);
+namespace ns_NiBlendColorInterpolator_ctor_bool {
+extern "C" void NiBlendInterpolator_ctor_bool(void* self);
 extern "C" void* NiBlendColorInterpolator_vftable;
 extern "C" uint32_t NiInterpolator_INVALID_COLORA;
 extern "C" uint32_t NiInterpolator_INVALID_COLORA_g;
@@ -139,9 +139,9 @@ struct NiBlendColorInterpolator_141c31d30 {
     uint8_t unk58;
 };
 
-extern "C" NiBlendColorInterpolator_141c31d30* NiBlendColorInterpolator_ctor_bool_float_u_char(NiBlendColorInterpolator_141c31d30* self)
+extern "C" NiBlendColorInterpolator_141c31d30* NiBlendColorInterpolator_ctor_bool(NiBlendColorInterpolator_141c31d30* self)
 {
-    NiBlendInterpolator_ctor_bool_float_u_char(self);
+    NiBlendInterpolator_ctor_bool(self);
     self->vtable = &NiBlendColorInterpolator_vftable;
     self->unk48 = NiInterpolator_INVALID_COLORA;
     self->unk4c = NiInterpolator_INVALID_COLORA_g;
@@ -150,10 +150,10 @@ extern "C" NiBlendColorInterpolator_141c31d30* NiBlendColorInterpolator_ctor_boo
     self->unk58 = 0;
     return self;
 }
-}   // namespace ns_NiBlendColorInterpolator_ctor_bool_float_u_char
+}   // namespace ns_NiBlendColorInterpolator_ctor_bool
 
 // @f4 0x141c31d80
-namespace ns_NiBlendColorInterpolator_Update_float_NiObjectNET_NiColorA {
+namespace ns_NiBlendColorInterpolator_Update_NiColorA {
 class NiObjectNET;
 struct NiColorA;
 
@@ -186,7 +186,7 @@ bool Update(NiBlendColorInterpolatorUpdateView* interpolator, float time, NiObje
     interpolator->lastTime = time;
     return result;
 }
-}   // namespace ns_NiBlendColorInterpolator_Update_float_NiObjectNET_NiColorA
+}   // namespace ns_NiBlendColorInterpolator_Update_NiColorA
 
 // @f4 0x141c31e00
 namespace ns_NiBlendColorInterpolator_IsColorAValueSupported {
@@ -199,8 +199,8 @@ bool NiBlendColorInterpolator_IsColorAValueSupported(const NiBlendColorInterpola
 }   // namespace ns_NiBlendColorInterpolator_IsColorAValueSupported
 
 // @f4 0x141c31e10
-namespace ns_NiBlendColorInterpolator_ctor_void {
-extern "C" void NiBlendInterpolator_ctor_void(void* self);
+namespace ns_NiBlendColorInterpolator_ctor {
+extern "C" void NiBlendInterpolator_ctor(void* self);
 extern "C" void* NiBlendColorInterpolator_vftable;
 extern "C" uint32_t NiInterpolator_INVALID_COLORA;
 extern "C" uint32_t NiInterpolator_INVALID_COLORA_g;
@@ -217,9 +217,9 @@ struct NiBlendColorInterpolator_141c31d30 {
     uint8_t unk58;
 };
 
-extern "C" NiBlendColorInterpolator_141c31d30* NiBlendColorInterpolator_ctor_void(NiBlendColorInterpolator_141c31d30* self)
+extern "C" NiBlendColorInterpolator_141c31d30* NiBlendColorInterpolator_ctor(NiBlendColorInterpolator_141c31d30* self)
 {
-    NiBlendInterpolator_ctor_void(self);
+    NiBlendInterpolator_ctor(self);
     self->vtable = &NiBlendColorInterpolator_vftable;
     self->unk48 = NiInterpolator_INVALID_COLORA;
     self->unk4c = NiInterpolator_INVALID_COLORA_g;
@@ -228,7 +228,7 @@ extern "C" NiBlendColorInterpolator_141c31d30* NiBlendColorInterpolator_ctor_voi
     self->unk58 = 0;
     return self;
 }
-}   // namespace ns_NiBlendColorInterpolator_ctor_void
+}   // namespace ns_NiBlendColorInterpolator_ctor
 
 // @f4 0x141c31e60
 namespace ns_NiBlendColorInterpolator_InterpolatorIsCorrectType {
@@ -354,59 +354,59 @@ const NiRTTI* NiBlendColorInterpolator::GetRTTI() const
 }   // namespace ns_NiBlendColorInterpolator_GetRTTI
 
 // @f4 0x141c322a0
-namespace ns_NiBlendColorInterpolator_Update_float_NiObjectNET_float {
-void NiInterpolator_Update_float_NiObjectNET_float();
+namespace ns_NiBlendColorInterpolator_Update {
+void NiInterpolator_Update();
 
-void NiBlendColorInterpolator_Update_float_NiObjectNET_float(void)
+void NiBlendColorInterpolator_Update(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_float();
+    NiInterpolator_Update();
     return;
 }
-}   // namespace ns_NiBlendColorInterpolator_Update_float_NiObjectNET_float
+}   // namespace ns_NiBlendColorInterpolator_Update
 
 // @f4 0x141c322b0
-namespace ns_NiBlendColorInterpolator_Update_float_NiObjectNET_NiPoint3 {
-void NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+namespace ns_NiBlendColorInterpolator_Update_NiPoint3 {
+void NiInterpolator_Update_NiPoint3();
 
-void NiBlendColorInterpolator_Update_float_NiObjectNET_NiPoint3(void)
+void NiBlendColorInterpolator_Update_NiPoint3(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+    NiInterpolator_Update_NiPoint3();
     return;
 }
-}   // namespace ns_NiBlendColorInterpolator_Update_float_NiObjectNET_NiPoint3
+}   // namespace ns_NiBlendColorInterpolator_Update_NiPoint3
 
 // @f4 0x141c322c0
-namespace ns_NiBlendColorInterpolator_Update_float_NiObjectNET_NiQuatTransform {
-void NiInterpolator_Update_float_NiObjectNET_NiQuatTransform();
+namespace ns_NiBlendColorInterpolator_Update_NiQuatTransform {
+void NiInterpolator_Update_NiQuatTransform();
 
-void NiBlendColorInterpolator_Update_float_NiObjectNET_NiQuatTransform(void)
+void NiBlendColorInterpolator_Update_NiQuatTransform(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiQuatTransform();
+    NiInterpolator_Update_NiQuatTransform();
     return;
 }
-}   // namespace ns_NiBlendColorInterpolator_Update_float_NiObjectNET_NiQuatTransform
+}   // namespace ns_NiBlendColorInterpolator_Update_NiQuatTransform
 
 // @f4 0x141c322d0
-namespace ns_NiBlendColorInterpolator_Update_float_NiObjectNET_NiQuaternion {
-void NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+namespace ns_NiBlendColorInterpolator_Update_NiQuaternion {
+void NiInterpolator_Update_NiQuaternion();
 
-void NiBlendColorInterpolator_Update_float_NiObjectNET_NiQuaternion(void)
+void NiBlendColorInterpolator_Update_NiQuaternion(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+    NiInterpolator_Update_NiQuaternion();
     return;
 }
-}   // namespace ns_NiBlendColorInterpolator_Update_float_NiObjectNET_NiQuaternion
+}   // namespace ns_NiBlendColorInterpolator_Update_NiQuaternion
 
 // @f4 0x141c322e0
-namespace ns_NiBlendColorInterpolator_Update_float_NiObjectNET_bool {
-void NiInterpolator_Update_float_NiObjectNET_bool();
+namespace ns_NiBlendColorInterpolator_Update_bool {
+void NiInterpolator_Update_bool();
 
-void NiBlendColorInterpolator_Update_float_NiObjectNET_bool(void)
+void NiBlendColorInterpolator_Update_bool(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_bool();
+    NiInterpolator_Update_bool();
     return;
 }
-}   // namespace ns_NiBlendColorInterpolator_Update_float_NiObjectNET_bool
+}   // namespace ns_NiBlendColorInterpolator_Update_bool
 
 // @f4 0x142af14c0
 namespace ns_init_NiBlendColorInterpolator_ms_RTTI {

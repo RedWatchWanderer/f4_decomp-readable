@@ -7,11 +7,11 @@
 
 // @f4 0x141b261c0
 namespace ns_Rumble_AddPatternRumble {
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContextScope {
     unsigned previous;
-    explicit MemoryContextScope(unsigned context) throw() : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() throw() { etMemContextS_2 = previous; }
+    explicit MemoryContextScope(unsigned context) throw() : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() throw() { etMemContextS = previous; }
 };
 
 extern void BSSpinLock_Lock(BSSpinLock* self, const char* id) throw();
@@ -51,14 +51,14 @@ struct Pattern {
 };
 }
 
-extern BSSpinLock RumbleLock_2;
+extern BSSpinLock RumbleLock;
 extern BSTArray<Pattern, BSTArrayHeapAllocator> BigMotorPatternA, SmallMotorPatternA;
 
 // src: PC_PDB_2019 0x141b261c0
 void Rumble::AddPatternRumble(RUMBLE_TYPE aeType, float afIntensity, float afTime, RUMBLE_PATTERN aeRumblePattern, unsigned int auiPeriod)
 {
     MemoryContextScope scope(0x56);
-    BSAutoLock<BSSpinLock, BSAutoLockThrowFreePolicy> lock(RumbleLock_2);
+    BSAutoLock<BSSpinLock, BSAutoLockThrowFreePolicy> lock(RumbleLock);
     Pattern ptemp;
     ptemp.fIntensity = afIntensity;
     ptemp.fTime = afTime * 1000.0f;
@@ -73,7 +73,7 @@ void Rumble::AddPatternRumble(RUMBLE_TYPE aeType, float afIntensity, float afTim
 }   // namespace ns_Rumble_AddPatternRumble
 
 // @f4 0x141b26a10
-namespace ns_lambda_88d37b3a_operator_call {
+namespace ns_BSRumble_lambda_88d37b3a_operator_call {
 struct RumbleEffect {
     float strength;
     float duration;
@@ -87,7 +87,7 @@ struct RumbleEffects : BSTArrayHeapAllocator, BSTArrayBase {
     RumbleEffect* begin() const { if (!size) return 0; return entries(); }
 };
 
-void lambda_88d37b3a_operator_call(const float& deltaTime, float& output, RumbleEffects& effects) {
+void BSRumble_lambda_88d37b3a_operator_call(const float& deltaTime, float& output, RumbleEffects& effects) {
     for (RumbleEffect* effect = effects.begin();;) {
         RumbleEffect* end = !effects.size ? 0 : effects.entries() + effects.size;
         if (effect == end)
@@ -128,4 +128,4 @@ void lambda_88d37b3a_operator_call(const float& deltaTime, float& output, Rumble
         }
     }
 }
-}   // namespace ns_lambda_88d37b3a_operator_call
+}   // namespace ns_BSRumble_lambda_88d37b3a_operator_call

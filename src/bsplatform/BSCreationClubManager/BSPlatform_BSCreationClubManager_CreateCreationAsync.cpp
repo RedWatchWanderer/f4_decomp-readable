@@ -9,7 +9,7 @@
 #include <functional>
 #include <new>
 
-extern const char string_2733[];
+extern const char str_bnet_Ugc_Create[];
 
 struct CreationString {
   char *text;
@@ -83,8 +83,8 @@ public:
   EditString<96> authorEmail;
 };
 } // namespace bnet
-extern void bnet_impl_detail_FixedString_Append_BSModsManager_11(void *, const char *);
-extern void bnet_impl_detail_FixedString_Append_BSBNetAccountManager_5(void *, const char *);
+extern void bnet_impl_detail_FixedString_Append_char_128(void *, const char *);
+extern void bnet_impl_detail_FixedString_Append_char_96(void *, const char *);
 extern bool &bnet_detail_Optional_bool_GetRefData_BSModsManager(bnet::OptionalBool *);
 extern const char *BSPlatform_GetProductName();
 extern int BSPlatform_GetBDKPlatform(int);
@@ -117,11 +117,11 @@ public:
 };
 struct Operation;
 extern void bnet_impl_Observer_Release(Operation *);
-extern void bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(Operation *, const Operation *);
+extern void bnet_AsyncOperationProxy_ctor(Operation *, const Operation *);
 struct Operation {
   void *observer[3];
   uint64_t id;
-  Operation(const Operation &o) { bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(this, &o); }
+  Operation(const Operation &o) { bnet_AsyncOperationProxy_ctor(this, &o); }
   ~Operation() { bnet_impl_Observer_Release(this); }
 };
 class BSAsyncRequestBase {
@@ -166,9 +166,9 @@ using namespace BSPlatform;
 extern void BSPlatform_BSCreation_GetCategories(const BSCreation *, Categories *);
 extern bool BSPlatform_BSBethesdaPlatform_AddRequest(BSBethesdaPlatform *, uint64_t, BSAsyncRequestBase *);
 extern void BSPlatform_BSBNetLogger_SubmitRequestForLogging(uint64_t, const char *);
-extern void *bnet_CallbackBind_vftable_24[];
+extern void *bnet_CallbackBind_vftable_UgcCreationResult_BSCreationClubManager[];
 extern void *bnet_BaseCallback_vftable[];
-extern void *bnet_Callback_vftable[];
+extern void *bnet_Callback_vftable_UgcCreationResult[];
 struct FixedMessage {
   size_t length;
   char text[0x208];
@@ -194,7 +194,7 @@ struct CallbackBase {
       : id(-1), active(false), response(0), release(0), userData(0), result(-1),
         status(-1) {}
   ~CallbackBase() {
-    vtable = bnet_Callback_vftable;
+    vtable = bnet_Callback_vftable_UgcCreationResult;
     if (release)
       release(response);
     response = 0;
@@ -207,7 +207,7 @@ struct CreationCallback : CallbackBase {
       uint64_t, bnet::UniquePtr<bnet::UgcCreationResult> &&, bnet::BNetError,
       const bnet::HttpResponseInfo &);
   CreationCallback(BSCreationClubManager *self) {
-    vtable = bnet_CallbackBind_vftable_24;
+    vtable = bnet_CallbackBind_vftable_UgcCreationResult_BSCreationClubManager;
     manager = self;
     onCreate = &BSCreationClubManager::OnCreateCreation;
   }
@@ -227,7 +227,7 @@ uint64_t BSCreationClubManager::CreateCreationAsync(const BSCreation &creation,
     const char *currency = BSPlatform_GetProductName();
     info.hasProductName = true;
     info.productName.clear();
-    bnet_impl_detail_FixedString_Append_BSModsManager_11(&info.productName, currency);
+    bnet_impl_detail_FixedString_Append_char_128(&info.productName, currency);
     if (info.isCreationClubContent.present)
       bnet_detail_Optional_bool_GetRefData_BSModsManager(&info.isCreationClubContent) = true;
     else {
@@ -236,7 +236,7 @@ uint64_t BSCreationClubManager::CreateCreationAsync(const BSCreation &creation,
     }
     const char *email = creation.authorEmail.c_str();
     info.authorEmail.clear();
-    bnet_impl_detail_FixedString_Append_BSBNetAccountManager_5(&info.authorEmail, email);
+    bnet_impl_detail_FixedString_Append_char_96(&info.authorEmail, email);
     Categories categories;
     BSPlatform_BSCreation_GetCategories(&creation, &categories);
     {
@@ -262,7 +262,7 @@ uint64_t BSCreationClubManager::CreateCreationAsync(const BSCreation &creation,
       typedef BSAsyncRequest<Completion> Request;
       Request *request = new Request(op, std::move(callback));
       BSPlatform_BSBethesdaPlatform_AddRequest(pParent, id, request);
-      BSPlatform_BSBNetLogger_SubmitRequestForLogging(id, string_2733);
+      BSPlatform_BSBNetLogger_SubmitRequestForLogging(id, str_bnet_Ugc_Create);
     }
   }
   return id;

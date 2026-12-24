@@ -11,8 +11,8 @@ struct Pool;
 extern Pool BSGraphics_gRenderer;
 
 void BSTriShape_CopyMembers(Obj* self, Obj* dest);
-void BSGraphics_Renderer_IncRef_BSGraphics_IndexBuffer(Pool* pool, void* handle);
-void BSGraphics_Renderer_DecRef_BSGraphics_IndexBuffer(Pool* pool, void* handle);
+void BSGraphics_Renderer_IncRef_IndexBuffer(Pool* pool, void* handle);
+void BSGraphics_Renderer_DecRef_IndexBuffer(Pool* pool, void* handle);
 
 struct Obj
 {
@@ -31,9 +31,9 @@ void Obj::BSMultiIndexTriShape_CopyMembers(Obj* dest)
 {
     BSTriShape_CopyMembers(this, dest);
     if (dest->handle)
-        BSGraphics_Renderer_DecRef_BSGraphics_IndexBuffer(&BSGraphics_gRenderer, dest->handle);
+        BSGraphics_Renderer_DecRef_IndexBuffer(&BSGraphics_gRenderer, dest->handle);
     if (handle)
-        BSGraphics_Renderer_IncRef_BSGraphics_IndexBuffer(&BSGraphics_gRenderer, handle);
+        BSGraphics_Renderer_IncRef_IndexBuffer(&BSGraphics_gRenderer, handle);
     dest->handle = handle;
     dest->v1cc = v1cc;
     dest->v1d0 = v1d0;
@@ -43,17 +43,17 @@ void Obj::BSMultiIndexTriShape_CopyMembers(Obj* dest)
 }   // namespace ns_BSMultiIndexTriShape_CopyMembers
 
 // @f4 0x1428be020
-namespace ns_BSMultiIndexTriShape_ctor_void {
+namespace ns_BSMultiIndexTriShape_ctor {
 // src: PC_PDB_2019 0x1428be020 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t BSMultiIndexTriShape_vftable[];
-void BSTriShape_ctor_void(uint8_t*);
+void BSTriShape_ctor(uint8_t*);
 
-uint64_t BSMultiIndexTriShape_ctor_void(uint64_t a0)
+uint64_t BSMultiIndexTriShape_ctor(uint64_t a0)
 {
     uint64_t t0;
     int32_t r1;
-    BSTriShape_ctor_void((uint8_t*)a0);
+    BSTriShape_ctor((uint8_t*)a0);
     *(uint64_t*)((uint8_t*)(uint8_t*)a0) = (uint64_t)BSMultiIndexTriShape_vftable;
     *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x170) = (uint64_t)0;
     *(uint32_t*)((uint8_t*)(uint8_t*)a0 + 0x178) = 0;
@@ -73,13 +73,13 @@ uint64_t BSMultiIndexTriShape_ctor_void(uint64_t a0)
     *(uint8_t*)((uint8_t*)(uint8_t*)a0 + 0x158) = (uint8_t)0x7;
     return a0;
 }
-}   // namespace ns_BSMultiIndexTriShape_ctor_void
+}   // namespace ns_BSMultiIndexTriShape_ctor
 
 // @f4 0x1428be0a0
 namespace ns_BSMultiIndexTriShape_dtor {
 extern "C" void* BSMultiIndexTriShape_vftable;
 extern "C" char BSGraphics_gRenderer;
-extern "C" void BSGraphics_Renderer_DecRef_BSGraphics_IndexBuffer(void* a, void* b);
+extern "C" void BSGraphics_Renderer_DecRef_IndexBuffer(void* a, void* b);
 extern "C" void BSTriShape_dtor(void* self);
 
 struct Ref {
@@ -101,7 +101,7 @@ extern "C" void BSMultiIndexTriShape_dtor(Cls* self)
     void* p = self->ptr170;
     self->vtable = &BSMultiIndexTriShape_vftable;
     if (p != nullptr) {
-        BSGraphics_Renderer_DecRef_BSGraphics_IndexBuffer(&BSGraphics_gRenderer, p);
+        BSGraphics_Renderer_DecRef_IndexBuffer(&BSGraphics_gRenderer, p);
         self->ptr170 = nullptr;
     }
     Ref* ref = self->ptr1c0;
@@ -118,8 +118,8 @@ extern "C" void BSMultiIndexTriShape_dtor(Cls* self)
 namespace ns_BSMultiIndexTriShape_AddAdditionalTriList {
 struct Pool { char pad[8]; };
 extern Pool BSGraphics_gRenderer;
-void BSGraphics_Renderer_IncRef_BSGraphics_IndexBuffer(Pool* pool, void* obj);
-void BSGraphics_Renderer_DecRef_BSGraphics_IndexBuffer(Pool* pool, void* obj);
+void BSGraphics_Renderer_IncRef_IndexBuffer(Pool* pool, void* obj);
+void BSGraphics_Renderer_DecRef_IndexBuffer(Pool* pool, void* obj);
 
 struct Owner {
     char pad[0x170];
@@ -130,8 +130,8 @@ struct Owner {
 void BSMultiIndexTriShape_AddAdditionalTriList(Owner* self, uint32_t value, void* object)
 {
     if (self->object)
-        BSGraphics_Renderer_DecRef_BSGraphics_IndexBuffer(&BSGraphics_gRenderer, self->object);
-    BSGraphics_Renderer_IncRef_BSGraphics_IndexBuffer(&BSGraphics_gRenderer, object);
+        BSGraphics_Renderer_DecRef_IndexBuffer(&BSGraphics_gRenderer, self->object);
+    BSGraphics_Renderer_IncRef_IndexBuffer(&BSGraphics_gRenderer, object);
     self->value = value;
     self->object = object;
 }
@@ -144,13 +144,13 @@ struct Object {
     char pad00[0x170];
     void* entry;  // 170
 };
-void BSGraphics_Renderer_DecRef_BSGraphics_IndexBuffer(void* table, void* entry);
+void BSGraphics_Renderer_DecRef_IndexBuffer(void* table, void* entry);
 
 // Removes the object's entry (+0x170) from the table at 0x1461e0900 and clears it.
 void BSMultiIndexTriShape_RemoveAdditionalTriList(Object* object)
 {
     if (object->entry) {
-        BSGraphics_Renderer_DecRef_BSGraphics_IndexBuffer(BSGraphics_gRenderer, object->entry);
+        BSGraphics_Renderer_DecRef_IndexBuffer(BSGraphics_gRenderer, object->entry);
         object->entry = 0;
     }
 }
@@ -278,7 +278,7 @@ struct Object9
 
 
 extern unsigned char BSLightingShaderProperty_ms_RTTI[];
-Object2* NiObject_Clone_void(Object*);
+Object2* NiObject_Clone(Object*);
 void* BSShaderProperty_SetFlag(Object2*, int, bool);
 void* BSShaderProperty_SetMaterial(Object2*, void*, unsigned char);
 
@@ -290,7 +290,7 @@ void BSMultiIndexTriShape_CloneAdditionalShaderProperty(Object3* apArg1, Object*
         void* value16 = apArg2;
         if (result == BSLightingShaderProperty_ms_RTTI)
         {
-            Object2* result2 = (Object2*)NiObject_Clone_void(apArg2);
+            Object2* result2 = (Object2*)NiObject_Clone(apArg2);
             BSShaderProperty_SetMaterial(result2, result2->m58, 1);
             void* value12 = apArg2;
             if (apArg1->m138 != 0)
@@ -407,52 +407,52 @@ void Owner::BSMultiIndexTriShape_SetFadeNode(void* value)
 }   // namespace ns_BSMultiIndexTriShape_SetFadeNode
 
 // @f4 0x1428be350
-namespace ns_lambda_5712a090_ctor {
+namespace ns_BSMultiIndexTriShape_lambda_5712a090_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_5712a090_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSMultiIndexTriShape_lambda_5712a090_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_5712a090_ctor
+}   // namespace ns_BSMultiIndexTriShape_lambda_5712a090_ctor
 
 // @f4 0x1428be360
-namespace ns_lambda_5712a090_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BSMultiIndexTriShape_lambda_5712a090_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_5712a090_operator_call(unsigned int* apValue, void** appObject)
+bool BSMultiIndexTriShape_lambda_5712a090_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_5712a090_operator_call
+}   // namespace ns_BSMultiIndexTriShape_lambda_5712a090_operator_call
 
 // @f4 0x1428be3f0
-namespace ns_lambda_201c0a4f_operator_call {
+namespace ns_BSMultiIndexTriShape_lambda_201c0a4f_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_201c0a4f_operator_call(void*, void** handle)
+bool BSMultiIndexTriShape_lambda_201c0a4f_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_201c0a4f_operator_call
+}   // namespace ns_BSMultiIndexTriShape_lambda_201c0a4f_operator_call
 
 // @f4 0x1428be410
-namespace ns_lambda_201c0a4f_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSMultiIndexTriShape_lambda_201c0a4f_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_201c0a4f_helper_func_cdecl(void* apArg)
+bool BSMultiIndexTriShape_lambda_201c0a4f_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_201c0a4f_helper_func_cdecl
+}   // namespace ns_BSMultiIndexTriShape_lambda_201c0a4f_helper_func_cdecl
 
 // @f4 0x1428be470
 namespace ns_NiPointer_BSShaderProperty_operator_assign {
@@ -487,7 +487,7 @@ ResourcePointer& ResourcePointer::NiPointer_BSShaderProperty_operator_assign(Ref
 
 // @f4 0x1428be4b0
 namespace ns_BSMultiIndexTriShape_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;extern void* BSMultiIndexTriShape_vftable[];struct Manager{void BSGraphics_Renderer_DecRef_BSGraphics_IndexBuffer(void*);};extern Manager BSGraphics_gRenderer;struct Ref{virtual void v0();virtual void DeleteThis();long count;};struct Object{void* vtable;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* handle;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;Ref* reference;void BSTriShape_dtor();Object* BSMultiIndexTriShape_scalar_deleting_dtor(unsigned);};Object* Object::BSMultiIndexTriShape_scalar_deleting_dtor(unsigned flags){void* h=handle;vtable=BSMultiIndexTriShape_vftable;if(h){BSGraphics_gRenderer.BSGraphics_Renderer_DecRef_BSGraphics_IndexBuffer(h);handle=0;}Ref* r=reference;if(r && !_InterlockedDecrement(&r->count))r->DeleteThis();BSTriShape_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,true);}return this;}
+extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;extern void* BSMultiIndexTriShape_vftable[];struct Manager{void BSGraphics_Renderer_DecRef_IndexBuffer(void*);};extern Manager BSGraphics_gRenderer;struct Ref{virtual void v0();virtual void DeleteThis();long count;};struct Object{void* vtable;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* handle;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;Ref* reference;void BSTriShape_dtor();Object* BSMultiIndexTriShape_scalar_deleting_dtor(unsigned);};Object* Object::BSMultiIndexTriShape_scalar_deleting_dtor(unsigned flags){void* h=handle;vtable=BSMultiIndexTriShape_vftable;if(h){BSGraphics_gRenderer.BSGraphics_Renderer_DecRef_IndexBuffer(h);handle=0;}Ref* r=reference;if(r && !_InterlockedDecrement(&r->count))r->DeleteThis();BSTriShape_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,true);}return this;}
 }   // namespace ns_BSMultiIndexTriShape_scalar_deleting_dtor
 
 // @f4 0x1428be560
@@ -496,7 +496,7 @@ class NiRTTI;
 class BSMultiIndexTriShape;
 extern const NiRTTI BSMultiIndexTriShape_ms_RTTI;
 
-// src: RTTI identifies the receiver of BSMultiIndexTriShape_GetRTTI_void. The modding community identifies slot 2 as GetRTTI.
+// src: RTTI identifies the receiver of BSMultiIndexTriShape_GetRTTI_2. The modding community identifies slot 2 as GetRTTI.
 const NiRTTI* BSMultiIndexTriShape_GetRTTI(const BSMultiIndexTriShape*)
 {
     return &BSMultiIndexTriShape_ms_RTTI;

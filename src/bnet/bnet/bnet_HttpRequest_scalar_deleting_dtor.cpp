@@ -1,6 +1,6 @@
 #include "f4_common.h"
 
-// bnet_HttpRequest_scalar_deleting_dtor_4 -- src: RTTI vftable in the executable.
+// bnet_HttpRequest_scalar_deleting_dtor_VCCS -- src: RTTI vftable in the executable.
 // Scalar deleting destructor of
 // bnet::HttpRequest<bnet::Callback<bnet::UniquePtr<bnet::CCS::Wallet::PurchaseResult>, bnet::HttpResponseInfo> >
 

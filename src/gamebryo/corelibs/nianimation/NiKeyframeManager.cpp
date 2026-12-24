@@ -18,7 +18,7 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-uint64_t NiTStringTemplateMap_SetAt_char_NiPointer_NiSequence(uint64_t, uint64_t, uint64_t);
+uint64_t NiTStringTemplateMap_SetAt_NiPointer(uint64_t, uint64_t, uint64_t);
 
 uint64_t NiKeyframeManager_LinkObject(uint64_t arg1, uint64_t arg2)
 {
@@ -34,7 +34,7 @@ uint64_t NiKeyframeManager_LinkObject(uint64_t arg1, uint64_t arg2)
             outputValue1 = callResult431;
             const uint64_t value531 = *reinterpret_cast<const uint64_t*>(callResult431 + 0x10);
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult431)->value);
-            const uint64_t callResult701 = NiTStringTemplateMap_SetAt_char_NiPointer_NiSequence(arg1 + 0x48, value531, reinterpret_cast<uintptr_t>(&outputValue1));
+            const uint64_t callResult701 = NiTStringTemplateMap_SetAt_NiPointer(arg1 + 0x48, value531, reinterpret_cast<uintptr_t>(&outputValue1));
             loopValue1 = (loopValue1 - 1);
             if (loopValue1 != 0) {
                 continue;
@@ -82,11 +82,11 @@ void NiKeyframeManager_IsEqual(void)
 // @f4 0x141c3b4e0
 namespace ns_NiKeyframeManager_ctor {
 uint64_t NiTimeController_ctor();
-uint64_t NiMalloc_u_int64(uint32_t);
+uint64_t NiMalloc_uint64(uint32_t);
 uint64_t memset_2(uint64_t, uint32_t, uint64_t);
 
 extern unsigned char NiKeyframeManager_vftable[];
-extern unsigned char NiTMapBase_vftable_12[];
+extern unsigned char NiTMapBase_vftable_NiPointer[];
 extern unsigned char NiTStringPointerMap_NiPointer_NiSequence_vftable[];
 
 uint64_t NiKeyframeManager_ctor(uint64_t arg1)
@@ -95,8 +95,8 @@ uint64_t NiKeyframeManager_ctor(uint64_t arg1)
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiKeyframeManager_vftable);
     *reinterpret_cast<uint32_t*>(arg1 + 0x50) = 0x25;
     *reinterpret_cast<uint32_t*>(arg1 + 0x60) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x48) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_12);
-    const uint64_t callResult2 = NiMalloc_u_int64(0x128);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x48) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_NiPointer);
+    const uint64_t callResult2 = NiMalloc_uint64(0x128);
     const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg1 + 0x50);
     *reinterpret_cast<uint64_t*>(arg1 + 0x58) = callResult2;
     memset_2(callResult2, 0, (static_cast<uint64_t>(value7) << 3));
@@ -151,7 +151,7 @@ bool NiKeyframeManager_TargetIsRequiredType(Object* object)
 
 // @f4 0x141c3b640
 namespace ns_NiKeyframeManager_Add_NiSequence {
-extern "C" void NiTStringTemplateMap_SetAt_char_NiPointer_NiSequence(void* container, void* value, void** ref);
+extern "C" void NiTStringTemplateMap_SetAt_NiPointer(void* container, void* value, void** ref);
 
 // src: reasoned name
 struct RefObject
@@ -175,7 +175,7 @@ bool NiKeyframeManager_Add(Self* self, RefObject* object)
     void* value = object->m_pField10;
     RefObject* ref = object;
     _InterlockedIncrement(&object->m_nRefCount);
-    NiTStringTemplateMap_SetAt_char_NiPointer_NiSequence(&self->m_kField48, value, (void**)&ref);
+    NiTStringTemplateMap_SetAt_NiPointer(&self->m_kField48, value, (void**)&ref);
     return true;
 }
 }   // namespace ns_NiKeyframeManager_Add_NiSequence
@@ -193,9 +193,9 @@ void CreateNS_NiKeyframeManager_Create(void)
 }   // namespace ns_CreateNS_NiKeyframeManager_Create
 
 // @f4 0x141c3b6c0
-namespace ns_NiTMapBase_ctor_NiKeyframeManager {
-extern "C" void *NiMalloc_u_int64(unsigned int bytes);
-extern "C" char NiTMapBase_vftable_12;
+namespace ns_NiTMapBase_ctor_NiPointer {
+extern "C" void *NiMalloc_uint64(unsigned int bytes);
+extern "C" char NiTMapBase_vftable_NiPointer;
 
 struct MapStub
 {
@@ -207,22 +207,22 @@ struct MapStub
 
     // src: RTTI vtable ??_7?$NiTMapBase@V?$NiTPointerAllocator@_K@@PEBVNiObject@@I@@6B@ - stores the table vtable,
     // allocates the bucket array and clears it.
-    MapStub *NiTMapBase_ctor_NiKeyframeManager(unsigned int buckets_);
+    MapStub *NiTMapBase_ctor_NiPointer(unsigned int buckets_);
 };
 
-MapStub *MapStub::NiTMapBase_ctor_NiKeyframeManager(unsigned int buckets_)
+MapStub *MapStub::NiTMapBase_ctor_NiPointer(unsigned int buckets_)
 {
     this->bucketCount = buckets_;
-    this->vtable = &NiTMapBase_vftable_12;
+    this->vtable = &NiTMapBase_vftable_NiPointer;
     this->size = 0;
 
-    void *table = NiMalloc_u_int64(buckets_ * 8);
+    void *table = NiMalloc_uint64(buckets_ * 8);
     this->buckets = table;
     memset(table, 0, (size_t)this->bucketCount * 8);
 
     return this;
 }
-}   // namespace ns_NiTMapBase_ctor_NiKeyframeManager
+}   // namespace ns_NiTMapBase_ctor_NiPointer
 
 // @f4 0x141c3b710
 namespace ns_NiTPointerMap_char_NiPointer_NiSequence_ctor {
@@ -232,7 +232,7 @@ template <class K, class V> class NiTMapItem;
 template <class T> class DFALL;
 template <class T> class NiTPointerAllocator;
 
-void* NiMalloc_u_int64(unsigned int size);
+void* NiMalloc_uint64(unsigned int size);
 void* memset_2(void* destination, int value, unsigned __int64 size);
 
 template <class Allocator, class K, class V>
@@ -244,7 +244,7 @@ public:
     NiTMapBase(unsigned int hashSize) : hashSize(hashSize)
     {
         count = 0;
-        hashTable = static_cast<NiTMapItem<K, V>**>(NiMalloc_u_int64(hashSize * 8));
+        hashTable = static_cast<NiTMapItem<K, V>**>(NiMalloc_uint64(hashSize * 8));
         memset_2(hashTable, 0, sizeof(NiTMapItem<K, V>*) * this->hashSize);
     }
 
@@ -269,7 +269,7 @@ NiTPointerMap<const char*, NiPointer<NiSequence>>::NiTPointerMap(unsigned int ha
 
 // @f4 0x141c3b770
 namespace ns_NiTStringPointerMap_NiPointer_NiSequence_ctor {
-void* NiMalloc_u_int64(uint32_t size);
+void* NiMalloc_uint64(uint32_t size);
 
 // src: RTTI
 class NiSequence;
@@ -289,7 +289,7 @@ class NiTMapBase {
 public:
     NiTMapBase(uint32_t hashSize) : m_hashSize(hashSize), m_count(0)
     {
-        m_buckets = (void**)NiMalloc_u_int64(sizeof(void*) * hashSize);
+        m_buckets = (void**)NiMalloc_uint64(sizeof(void*) * hashSize);
         memset(m_buckets, 0, sizeof(void*) * m_hashSize);
     }
     virtual ~NiTMapBase();
@@ -329,9 +329,9 @@ NiTStringPointerMap<NiPointer<NiSequence > >::NiTStringPointerMap(uint32_t hashS
 }   // namespace ns_NiTStringPointerMap_NiPointer_NiSequence_ctor
 
 // @f4 0x141c3b7e0
-namespace ns_NiTStringTemplateMap_ctor_NiKeyframeManager {
+namespace ns_NiTStringTemplateMap_ctor_NiPointer {
 // src: RTTI (vtable symbols), Gamebryo SDK layout.
-void* NiMalloc_u_int64(uint32_t bytes) throw();
+void* NiMalloc_uint64(uint32_t bytes) throw();
 
 class NiSequence;
 
@@ -353,7 +353,7 @@ class NiTMapBase
 public:
     explicit NiTMapBase(uint32_t hashSize) throw() : hashSize(hashSize), count(0)
     {
-        table = static_cast<void**>(NiMalloc_u_int64(hashSize * 8));
+        table = static_cast<void**>(NiMalloc_uint64(hashSize * 8));
         memset(table, 0, (size_t)this->hashSize * 8);
     }
 
@@ -392,23 +392,23 @@ NiTStringTemplateMap<Base, Value>::NiTStringTemplateMap(uint32_t hashSize, bool 
 }
 
 template NiTStringTemplateMap<NiTPointerMap<const char*, NiPointer<NiSequence> >, NiPointer<NiSequence> >::NiTStringTemplateMap(uint32_t, bool) throw();
-}   // namespace ns_NiTStringTemplateMap_ctor_NiKeyframeManager
+}   // namespace ns_NiTStringTemplateMap_ctor_NiPointer
 
 // @f4 0x141c3b870
-namespace ns_NiTMapBase_dtor_NiKeyframeManager {
-uint64_t NiTMapBase_RemoveAll_NiKeyframeManager();
-uint64_t NiFree_void(uint64_t);
+namespace ns_NiTMapBase_dtor_NiPointer {
+uint64_t NiTMapBase_RemoveAll_NiPointer();
+uint64_t NiFree_NiMemoryDefines(uint64_t);
 
-extern unsigned char NiTMapBase_vftable_12[];
+extern unsigned char NiTMapBase_vftable_NiPointer[];
 
-uint64_t NiTMapBase_dtor_NiKeyframeManager(uint64_t arg1)
+uint64_t NiTMapBase_dtor_NiPointer(uint64_t arg1)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_12);
-    NiTMapBase_RemoveAll_NiKeyframeManager();
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_NiPointer);
+    NiTMapBase_RemoveAll_NiPointer();
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    return NiFree_void(value3);
+    return NiFree_NiMemoryDefines(value3);
 }
-}   // namespace ns_NiTMapBase_dtor_NiKeyframeManager
+}   // namespace ns_NiTMapBase_dtor_NiPointer
 
 // @f4 0x141c3b8a0
 namespace ns_NiTPointerMap_char_NiPointer_NiSequence_dtor {
@@ -421,44 +421,44 @@ struct NiTPointerMap_char_NiPointer_NiSequence {
 
 // vtables of NiTPointerMap and of its NiTMapBase (src: RTTI)
 extern const void* const NiTPointerMap_char_NiPointer_NiSequence_vftable[];
-extern const void* const NiTMapBase_vftable_12[];
+extern const void* const NiTMapBase_vftable_NiPointer[];
 // RemoveAll of this map type
-void NiTMapBase_RemoveAll_NiKeyframeManager(NiTPointerMap_char_NiPointer_NiSequence* map);
+void NiTMapBase_RemoveAll_NiPointer(NiTPointerMap_char_NiPointer_NiSequence* map);
 // NiFree
-void NiFree_void(void* memory);
+void NiFree_NiMemoryDefines(void* memory);
 
 // src: RTTI: destructor of NiTPointerMap<const char*, NiPointer<NiSequence>> (NiTMapBase destructor inlined)
 void DestroyNiTPointerMap_char_NiPointer_NiSequence(NiTPointerMap_char_NiPointer_NiSequence* map)
 {
     map->vtable = NiTPointerMap_char_NiPointer_NiSequence_vftable;
-    NiTMapBase_RemoveAll_NiKeyframeManager(map);
-    map->vtable = NiTMapBase_vftable_12;
-    NiTMapBase_RemoveAll_NiKeyframeManager(map);
-    NiFree_void(map->m_ppkHashTable);
+    NiTMapBase_RemoveAll_NiPointer(map);
+    map->vtable = NiTMapBase_vftable_NiPointer;
+    NiTMapBase_RemoveAll_NiPointer(map);
+    NiFree_NiMemoryDefines(map->m_ppkHashTable);
 }
 }   // namespace ns_NiTPointerMap_char_NiPointer_NiSequence_dtor
 
 // @f4 0x141c3b8f0
-namespace ns_NiTStringTemplateMap_dtor_NiKeyframeManager {
+namespace ns_NiTStringTemplateMap_dtor_NiPointer {
 // Reference: saved FNV nitstringmap.inl copied-key destructor. Target template identities and all three vtable transitions independently resolved.
 extern void NiFree(void*);
-extern const unsigned char NiTStringTemplateMap_vftable_3[],NiTPointerMap_char_NiPointer_NiSequence_vftable[],NiTMapBase_vftable_12[];
+extern const unsigned char NiTStringTemplateMap_vftable_NiPointer[],NiTPointerMap_char_NiPointer_NiSequence_vftable[],NiTMapBase_vftable_NiPointer[];
 class NiSequence;template<class T>class NiPointer;template<class Key,class Value>class NiTPointerMap;
 struct Node {Node* next;const char* key;void* value;};
 // src: original RTTI NiTStringTemplateMap<NiTPointerMap<const char*,NiPointer<NiSequence>>,NiPointer<NiSequence>>.
 // Explicit ABI storage view; node value and unknown map fields are not otherwise interpreted.
-template<class Base,class Value>class NiTStringTemplateMap {public:const void* vtable;unsigned bucketCount,fieldc;Node** table;unsigned elementCount,field1c;bool copy;void NiTMapBase_RemoveAll_NiKeyframeManager();~NiTStringTemplateMap();};
-template<> NiTStringTemplateMap<NiTPointerMap<const char*,NiPointer<NiSequence>>,NiPointer<NiSequence>>::~NiTStringTemplateMap(){vtable=NiTStringTemplateMap_vftable_3;if(copy){for(unsigned i=0;i<bucketCount;++i){Node* item=table[i];while(item){Node* old=item;item=item->next;NiFree((void*)old->key);}}}vtable=NiTPointerMap_char_NiPointer_NiSequence_vftable;NiTMapBase_RemoveAll_NiKeyframeManager();vtable=NiTMapBase_vftable_12;NiTMapBase_RemoveAll_NiKeyframeManager();NiFree(table);}
-}   // namespace ns_NiTStringTemplateMap_dtor_NiKeyframeManager
+template<class Base,class Value>class NiTStringTemplateMap {public:const void* vtable;unsigned bucketCount,fieldc;Node** table;unsigned elementCount,field1c;bool copy;void NiTMapBase_RemoveAll_NiPointer();~NiTStringTemplateMap();};
+template<> NiTStringTemplateMap<NiTPointerMap<const char*,NiPointer<NiSequence>>,NiPointer<NiSequence>>::~NiTStringTemplateMap(){vtable=NiTStringTemplateMap_vftable_NiPointer;if(copy){for(unsigned i=0;i<bucketCount;++i){Node* item=table[i];while(item){Node* old=item;item=item->next;NiFree((void*)old->key);}}}vtable=NiTPointerMap_char_NiPointer_NiSequence_vftable;NiTMapBase_RemoveAll_NiPointer();vtable=NiTMapBase_vftable_NiPointer;NiTMapBase_RemoveAll_NiPointer();NiFree(table);}
+}   // namespace ns_NiTStringTemplateMap_dtor_NiPointer
 
 // @f4 0x141c3b990
 namespace ns_NiKeyframeManager_dtor {
-// NiKeyframeManager_dtor: runs NiTStringTemplateMap_dtor_NiKeyframeManager on its part at +0x48, then NiTimeController_dtor on itself.
+// NiKeyframeManager_dtor: runs NiTStringTemplateMap_dtor_NiPointer on its part at +0x48, then NiTimeController_dtor on itself.
 // src: reasoned (name unknown)
 struct Inner {
     uint64_t unk00;  // 00
 
-    void NiTStringTemplateMap_dtor_NiKeyframeManager();
+    void NiTStringTemplateMap_dtor_NiPointer();
 };
 
 struct Object {
@@ -479,13 +479,13 @@ struct Object {
 
 void Object::NiKeyframeManager_dtor()
 {
-    part.NiTStringTemplateMap_dtor_NiKeyframeManager();
+    part.NiTStringTemplateMap_dtor_NiPointer();
     NiTimeController_dtor();
 }
 }   // namespace ns_NiKeyframeManager_dtor
 
 // @f4 0x141c3b9b0
-namespace ns_NiPointer_NiSequence_operator_assign_NiPointer_NiSequence {
+namespace ns_NiPointer_NiSequence_operator_assign_NiKeyframeManager {
 class OwnedRef {
 public:
     virtual ~OwnedRef();
@@ -494,7 +494,7 @@ public:
 };
 
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiSequence_operator_assign_NiPointer_NiSequence(OwnedRef** destination, OwnedRef* const* source) {
+OwnedRef** NiPointer_NiSequence_operator_assign_NiKeyframeManager(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
     auto previous = *destination;
     if (previous != next) {
@@ -508,10 +508,10 @@ OwnedRef** NiPointer_NiSequence_operator_assign_NiPointer_NiSequence(OwnedRef** 
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiSequence_operator_assign_NiPointer_NiSequence
+}   // namespace ns_NiPointer_NiSequence_operator_assign_NiKeyframeManager
 
 // @f4 0x141c3b9f0
-namespace ns_NiPointer_NiSequence_operator_assign_NiSequence {
+namespace ns_NiPointer_NiSequence_operator_assign_NiKeyframeManager_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -527,7 +527,7 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiSequence_operator_assign_NiSequence(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiSequence_operator_assign_NiKeyframeManager_2(RefCell42a* self, RefCounted42a* next)
 {
     RefCounted42a* prev = self->held;
 
@@ -545,13 +545,13 @@ RefCell42a* NiPointer_NiSequence_operator_assign_NiSequence(RefCell42a* self, Re
 
     return self;
 }
-}   // namespace ns_NiPointer_NiSequence_operator_assign_NiSequence
+}   // namespace ns_NiPointer_NiSequence_operator_assign_NiKeyframeManager_2
 
 // @f4 0x141c3ba50
-namespace ns_NiTMapBase_scalar_deleting_dtor_NiKeyframeManager {
-void NiTMapBase_RemoveAll_NiKeyframeManager(void* map);
-void NiFree_void(void* storage);
-extern const void* const NiTMapBase_vftable_12[];
+namespace ns_NiTMapBase_scalar_deleting_dtor_NiPointer {
+void NiTMapBase_RemoveAll_NiPointer(void* map);
+void NiFree_NiMemoryDefines(void* storage);
+extern const void* const NiTMapBase_vftable_NiPointer[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
@@ -559,9 +559,9 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI NiTMapBaseNiTPointerAllocatorUnsignedInt64CharConstNiPointerNiSequence; REASONED destroys the object and conditionally releases its storage.
 void* DeleteNiTMapBaseNiTPointerAllocatorUnsignedInt64CharConstNiPointerNiSequence(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = NiTMapBase_vftable_12;
-    NiTMapBase_RemoveAll_NiKeyframeManager(object);
-    NiFree_void(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
+    *static_cast<const void* const**>(object) = NiTMapBase_vftable_NiPointer;
+    NiTMapBase_RemoveAll_NiPointer(object);
+    NiFree_NiMemoryDefines(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -570,14 +570,14 @@ void* DeleteNiTMapBaseNiTPointerAllocatorUnsignedInt64CharConstNiPointerNiSequen
     }
     return object;
 }
-}   // namespace ns_NiTMapBase_scalar_deleting_dtor_NiKeyframeManager
+}   // namespace ns_NiTMapBase_scalar_deleting_dtor_NiPointer
 
 // @f4 0x141c3bac0
 namespace ns_NiTPointerMap_char_NiPointer_NiSequence_scalar_deleting_dtor {
-void NiTMapBase_RemoveAll_NiKeyframeManager(void* map);
-void NiFree_void(void* storage);
+void NiTMapBase_RemoveAll_NiPointer(void* map);
+void NiFree_NiMemoryDefines(void* storage);
 extern const void* const NiTPointerMap_char_NiPointer_NiSequence_vftable[];
-extern const void* const NiTMapBase_vftable_12[];
+extern const void* const NiTMapBase_vftable_NiPointer[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
@@ -586,10 +586,10 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 // src: RTTI NiTPointerMapCharConstNiPointerNiSequence; REASONED destroys the object and conditionally releases its storage.
 void* DeleteNiTPointerMapCharConstNiPointerNiSequence(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = NiTPointerMap_char_NiPointer_NiSequence_vftable;
-    NiTMapBase_RemoveAll_NiKeyframeManager(object);
-    *static_cast<const void* const**>(object) = NiTMapBase_vftable_12;
-    NiTMapBase_RemoveAll_NiKeyframeManager(object);
-    NiFree_void(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
+    NiTMapBase_RemoveAll_NiPointer(object);
+    *static_cast<const void* const**>(object) = NiTMapBase_vftable_NiPointer;
+    NiTMapBase_RemoveAll_NiPointer(object);
+    NiFree_NiMemoryDefines(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -606,11 +606,11 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
-void NiTStringTemplateMap_dtor_NiKeyframeManager(void*, int);
+void NiTStringTemplateMap_dtor_NiPointer(void*, int);
 
 void* NiTStringPointerMap_NiPointer_NiSequence_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
-    NiTStringTemplateMap_dtor_NiKeyframeManager(apArg1, apArg2);
+    NiTStringTemplateMap_dtor_NiPointer(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -624,16 +624,16 @@ void* NiTStringPointerMap_NiPointer_NiSequence_scalar_deleting_dtor(void* apArg1
 }   // namespace ns_NiTStringPointerMap_NiPointer_NiSequence_scalar_deleting_dtor
 
 // @f4 0x141c3bba0
-namespace ns_NiTStringTemplateMap_scalar_deleting_dtor_NiKeyframeManager {
+namespace ns_NiTStringTemplateMap_scalar_deleting_dtor_NiPointer {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
-void NiTStringTemplateMap_dtor_NiKeyframeManager(void*, int);
+void NiTStringTemplateMap_dtor_NiPointer(void*, int);
 
-void* NiTStringTemplateMap_scalar_deleting_dtor_NiKeyframeManager(void* apArg1, int apArg2)
+void* NiTStringTemplateMap_scalar_deleting_dtor_NiTPointerMap(void* apArg1, int apArg2)
 {
-    NiTStringTemplateMap_dtor_NiKeyframeManager(apArg1, apArg2);
+    NiTStringTemplateMap_dtor_NiPointer(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -644,14 +644,14 @@ void* NiTStringTemplateMap_scalar_deleting_dtor_NiKeyframeManager(void* apArg1, 
     }
     return apArg1;
 }
-}   // namespace ns_NiTStringTemplateMap_scalar_deleting_dtor_NiKeyframeManager
+}   // namespace ns_NiTStringTemplateMap_scalar_deleting_dtor_NiPointer
 
 // @f4 0x141c3bc00
 namespace ns_NiKeyframeManager_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-void NiTStringTemplateMap_dtor_NiKeyframeManager(void* ptr);
+void NiTStringTemplateMap_dtor_NiPointer(void* ptr);
 void NiTimeController_dtor(void* ptr);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
@@ -665,7 +665,7 @@ static inline void HeapFree(void* ptr) {
 }
 
 void* NiKeyframeManager_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {
-    NiTStringTemplateMap_dtor_NiKeyframeManager(self + 72);
+    NiTStringTemplateMap_dtor_NiPointer(self + 72);
     NiTimeController_dtor(self);
     if (flags & 1) {
         HeapFree(self);
@@ -675,16 +675,16 @@ void* NiKeyframeManager_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {
 }   // namespace ns_NiKeyframeManager_scalar_deleting_dtor
 
 // @f4 0x141c3bc80
-namespace ns_NiTMapBase_ClearValue_NiTMapItem_char_NiPointer_NiSequence {
+namespace ns_NiTMapBase_ClearValue_NiPointer {
 // Does nothing (an empty override or callback).
-void NiTMapBase_ClearValue_NiTMapItem_char_NiPointer_NiSequence()
+void NiTMapBase_ClearValue_NiPointer()
 {
 }
-}   // namespace ns_NiTMapBase_ClearValue_NiTMapItem_char_NiPointer_NiSequence
+}   // namespace ns_NiTMapBase_ClearValue_NiPointer
 
 // @f4 0x141c3bc90
-namespace ns_NiTStringTemplateMap_ClearValue_NiTMapItem_char_NiPointer_NiSequence {
-struct NiTStringTemplateMap_ClearValue_NiTMapItem_char_IDLE_ANIM_ROOT_Target
+namespace ns_NiTStringTemplateMap_ClearValue_NiPointer {
+struct NiTStringTemplateMap_ClearValue_NiTMap_Target
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
@@ -696,23 +696,23 @@ struct NiTStringTemplateMap_ClearValue_NiTMapItem_char_IDLE_ANIM_ROOT_Target
     uint8_t unk_field_7;
 };
 
-extern "C" void NiFree_void(void* ptr);
+extern "C" void NiFree_NiMemoryDefines(void* ptr);
 
-extern "C" void NiTStringTemplateMap_ClearValue_NiTMapItem_char_NiPointer_NiSequence(NiTStringTemplateMap_ClearValue_NiTMapItem_char_IDLE_ANIM_ROOT_Target* rcx, void* rdx)
+extern "C" void NiTStringTemplateMap_ClearValue_NiPointer(NiTStringTemplateMap_ClearValue_NiTMap_Target* rcx, void* rdx)
 {
     if (rcx->flag_20 != 0)
     {
-        struct NiTStringTemplateMap_ClearValue_NiTMapItem_char_IDLE_ANIM_ROOT_RDX
+        struct NiTStringTemplateMap_ClearValue_NiTMap_RDX
         {
             void* unk00;
             void* unk08;
         };
 
-        NiTStringTemplateMap_ClearValue_NiTMapItem_char_IDLE_ANIM_ROOT_RDX* rdx_struct = (NiTStringTemplateMap_ClearValue_NiTMapItem_char_IDLE_ANIM_ROOT_RDX*)rdx;
-        NiFree_void(rdx_struct->unk08);
+        NiTStringTemplateMap_ClearValue_NiTMap_RDX* rdx_struct = (NiTStringTemplateMap_ClearValue_NiTMap_RDX*)rdx;
+        NiFree_NiMemoryDefines(rdx_struct->unk08);
     }
 }
-}   // namespace ns_NiTStringTemplateMap_ClearValue_NiTMapItem_char_NiPointer_NiSequence
+}   // namespace ns_NiTStringTemplateMap_ClearValue_NiPointer
 
 // @f4 0x141c3bcb0
 namespace ns_NiTPointerMap_char_NiPointer_NiSequence_DeleteItem {
@@ -815,31 +815,31 @@ unsigned int NiTStringTemplateMap_HashChar(void*, unsigned char auiArg1, unsigne
 }   // namespace ns_NiTStringTemplateMap_HashChar
 
 // @f4 0x141c3bd20
-namespace ns_NiTMapBase_IsKeysEqual_NiKeyframeManager {
-bool NiTMapBase_IsKeysEqual_NiKeyframeManager(void *, const void *left, const void *right) {
+namespace ns_NiTMapBase_IsKeysEqual_NiPointer {
+bool NiTMapBase_IsKeysEqual_NiPointer(void *, const void *left, const void *right) {
   return left == right;
 }
-}   // namespace ns_NiTMapBase_IsKeysEqual_NiKeyframeManager
+}   // namespace ns_NiTMapBase_IsKeysEqual_NiPointer
 
 // @f4 0x141c3bd30
-namespace ns_NiTStringTemplateMap_IsKeysEqual_NiKeyframeManager {
-bool NiTStringTemplateMap_IsKeysEqual_NiKeyframeManager(void*, const char* object, const char* object2)
+namespace ns_NiTStringTemplateMap_IsKeysEqual_NiPointer {
+bool NiTStringTemplateMap_IsKeysEqual_NiPointer(void*, const char* object, const char* object2)
 {
     return _stricmp(object, object2) == 0;
 }
-}   // namespace ns_NiTStringTemplateMap_IsKeysEqual_NiKeyframeManager
+}   // namespace ns_NiTStringTemplateMap_IsKeysEqual_NiPointer
 
 // @f4 0x141c3bd50
-namespace ns_NiTMapBase_KeyToHashIndex_NiKeyframeManager {
-unsigned int NiTMapBase_KeyToHashIndex_NiKeyframeManager(char* apThis, unsigned __int64 auiKey)
+namespace ns_NiTMapBase_KeyToHashIndex_NiPointer {
+unsigned int NiTMapBase_KeyToHashIndex_NiPointer(char* apThis, unsigned __int64 auiKey)
 {
 	return static_cast<unsigned int>(auiKey % *reinterpret_cast<unsigned int*>(apThis + 8));
 }
-}   // namespace ns_NiTMapBase_KeyToHashIndex_NiKeyframeManager
+}   // namespace ns_NiTMapBase_KeyToHashIndex_NiPointer
 
 // @f4 0x141c3bd60
-namespace ns_NiTStringTemplateMap_KeyToHashIndex_NiKeyframeManager {
-unsigned int NiTStringTemplateMap_KeyToHashIndex_NiKeyframeManager(unsigned int* divisor, const char* text)
+namespace ns_NiTStringTemplateMap_KeyToHashIndex_NiPointer {
+unsigned int NiTStringTemplateMap_KeyToHashIndex_NiPointer(unsigned int* divisor, const char* text)
 {
     unsigned int hash = 0;
     while (*text != '\0')
@@ -850,7 +850,7 @@ unsigned int NiTStringTemplateMap_KeyToHashIndex_NiKeyframeManager(unsigned int*
 
     return hash % divisor[2];
 }
-}   // namespace ns_NiTStringTemplateMap_KeyToHashIndex_NiKeyframeManager
+}   // namespace ns_NiTStringTemplateMap_KeyToHashIndex_NiPointer
 
 // @f4 0x141c3bd90
 namespace ns_NiTPointerMap_char_NiPointer_NiSequence_NewItem {
@@ -898,7 +898,7 @@ void Object::NiPointer_NiSequence_Release(Inner* a_object)
 }   // namespace ns_NiPointer_NiSequence_Release
 
 // @f4 0x141c3bdc0
-namespace ns_NiTMapBase_RemoveAll_NiKeyframeManager {
+namespace ns_NiTMapBase_RemoveAll_NiPointer {
 // src: New Vegas Hash-map clear / remove all entries reference.
 struct MapEntry
 {
@@ -918,9 +918,9 @@ struct PointerMap
     MapEntry** unk08;
     int unk0C;
 
-    void __thiscall NiTMapBase_RemoveAll_NiKeyframeManager();
+    void __thiscall NiTMapBase_RemoveAll_NiPointer();
 };
-void __thiscall PointerMap::NiTMapBase_RemoveAll_NiKeyframeManager()
+void __thiscall PointerMap::NiTMapBase_RemoveAll_NiPointer()
 {
     unsigned int index;
 
@@ -937,7 +937,7 @@ void __thiscall PointerMap::NiTMapBase_RemoveAll_NiKeyframeManager()
 
     this->unk0C = 0;
 }
-}   // namespace ns_NiTMapBase_RemoveAll_NiKeyframeManager
+}   // namespace ns_NiTMapBase_RemoveAll_NiPointer
 
 // @f4 0x141c3bf80
 namespace ns_NiSequence_SetName {
@@ -968,7 +968,7 @@ void NiSequence::SetName(const char* apcName)
 }   // namespace ns_NiSequence_SetName
 
 // @f4 0x141c3bff0
-namespace ns_NiTMapBase_SetValue_NiKeyframeManager {
+namespace ns_NiTMapBase_SetValue_NiPointer {
 class NiRefObject
 {
 public:
@@ -1043,7 +1043,7 @@ void NiTMapBase<NiTPointerAllocator<unsigned __int64>, const char*, NiPointer<Ni
     pkItem->m_key = key;
     pkItem->m_val = val;
 }
-}   // namespace ns_NiTMapBase_SetValue_NiKeyframeManager
+}   // namespace ns_NiTMapBase_SetValue_NiPointer
 
 // @f4 0x141c3c110
 namespace ns_NiKeyframeManager_Update {

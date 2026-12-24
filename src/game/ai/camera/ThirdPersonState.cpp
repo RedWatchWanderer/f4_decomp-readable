@@ -1,4 +1,7 @@
 // Functions of game/ai/camera/ThirdPersonState in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -10,7 +13,7 @@
 #include <atomic>
 
 // @f4 0x1412509a0
-namespace ns_lambda_3763db3e_ctor_ThirdPersonState {
+namespace ns_ThirdPersonState_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -18,20 +21,20 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor_ThirdPersonState(PairB220* self, void* first, void* second)
+PairB220* ThirdPersonState_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
 {
     self->first = first;
     self->second = second;
     return self;
 }
-}   // namespace ns_lambda_3763db3e_ctor_ThirdPersonState
+}   // namespace ns_ThirdPersonState_lambda_3763db3e_ctor
 
 // @f4 0x1412509c0
-namespace ns_lambda_3763db3e_operator_call_ThirdPersonState {
+namespace ns_ThirdPersonState_lambda_3763db3e_operator_call {
 extern char BSTSmartPointerPrivate_IfHelperDummy[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool lambda_3763db3e_operator_call_ThirdPersonState(char* arg0, char* arg1)
+bool ThirdPersonState_lambda_3763db3e_operator_call(char* arg0, char* arg1)
 {
     char* value1 = *reinterpret_cast<char**>(arg0);
     char* value2 = *reinterpret_cast<char**>(value1);
@@ -47,20 +50,20 @@ bool lambda_3763db3e_operator_call_ThirdPersonState(char* arg0, char* arg1)
     bool value10 = value9 == 0;
     return value10;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_ThirdPersonState
+}   // namespace ns_ThirdPersonState_lambda_3763db3e_operator_call
 
 // @f4 0x141250a00
-namespace ns_lambda_3917b636_ctor_ThirdPersonState {
+namespace ns_ThirdPersonState_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor_ThirdPersonState(unsigned int* self, const unsigned int* source)
+unsigned int* ThirdPersonState_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_3917b636_ctor_ThirdPersonState
+}   // namespace ns_ThirdPersonState_lambda_3917b636_ctor
 
 // @f4 0x141250a10
-namespace ns_lambda_3917b636_operator_call_ThirdPersonState {
+namespace ns_ThirdPersonState_lambda_3917b636_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -71,24 +74,24 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_4;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_3917b636_operator_call_ThirdPersonState(HandleOwner* owner, void** handle)
+bool ThirdPersonState_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper((char*)BSTSingletonSDMBase_pinstanceS_4 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_ThirdPersonState
+}   // namespace ns_ThirdPersonState_lambda_3917b636_operator_call
 
 // @f4 0x141250a60
-namespace ns_lambda_4b841932_operator_call_ThirdPersonState {
+namespace ns_ThirdPersonState_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -96,23 +99,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_ThirdPersonState(void* context, ManagedObject* const& object)
+bool ThirdPersonState_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_ThirdPersonState
+}   // namespace ns_ThirdPersonState_lambda_4b841932_operator_call
 
 // @f4 0x141250ab0
 namespace ns_ThirdPersonState_ctor {
@@ -147,18 +150,18 @@ struct NiPoint2 {
 };
 
 struct BSFixedString;
-extern "C" BSFixedString* BSFixedString_ctor_void(BSFixedString* str);
+extern "C" BSFixedString* BSFixedString_ctor(BSFixedString* str);
 
 struct BSFixedString {
     const char* data;
 
     BSFixedString() {
-        BSFixedString_ctor_void(this);
+        BSFixedString_ctor(this);
     }
 };
 
 extern "C" const NiQuaternion NiQuaternion_IDENTITY;
-extern "C" const NiPoint3 NiPoint3_ZERO_2;
+extern "C" const NiPoint3 NiPoint3_ZERO;
 extern "C" const NiPoint2 NiPoint2_ZERO;
 extern "C" float fOverShoulderPosX_G_uValue_str;
 extern "C" float fOverShoulderPosZ_G_uValue_str;
@@ -235,15 +238,15 @@ ThirdPersonState::ThirdPersonState(TESCamera* cameraPtr, uint32_t stateId)
     : TESCameraState(cameraPtr, stateId),
       rotation(NiQuaternion_IDENTITY),
       prevRotation(NiQuaternion_IDENTITY),
-      translation(NiPoint3_ZERO_2),
-      targetPos(NiPoint3_ZERO_2),
-      posOffsetExpected(NiPoint3_ZERO_2),
-      posOffsetActual(NiPoint3_ZERO_2),
-      targetOffset(NiPoint3_ZERO_2),
-      dampedPos(NiPoint3_ZERO_2),
-      shoulderOffset(NiPoint3_ZERO_2),
-      cameraVelocity(NiPoint3_ZERO_2),
-      lookOffset(NiPoint3_ZERO_2),
+      translation(NiPoint3_ZERO),
+      targetPos(NiPoint3_ZERO),
+      posOffsetExpected(NiPoint3_ZERO),
+      posOffsetActual(NiPoint3_ZERO),
+      targetOffset(NiPoint3_ZERO),
+      dampedPos(NiPoint3_ZERO),
+      shoulderOffset(NiPoint3_ZERO),
+      cameraVelocity(NiPoint3_ZERO),
+      lookOffset(NiPoint3_ZERO),
       freeRotation(NiPoint2_ZERO),
       animatedBoneName(),
       thirdPersonNode(nullptr),
@@ -317,13 +320,13 @@ struct VTableObj
 extern void* pPlayer_2;
 extern uint8_t FixedStrings_strCameraControlNode;
 
-void* ActorUtils_GetBodyPart3D_Actor_NiAVObject_BGSBodyPartDefs_LIMB_ENUM_bool(void* allocator, void* arg, uint32_t* local, uint32_t zero);
+void* ActorUtils_GetBodyPart3D_Actor_NiAVObject(void* allocator, void* arg, uint32_t* local, uint32_t zero);
 VTableObj* BSUtilities_GetObjectByName(void* arg, void* data, bool flag1, bool flag2);
 
 void ThirdPersonState_Init3D(Owner* owner, void* arg)
 {
     uint32_t local = 0x15;
-    void* created = ActorUtils_GetBodyPart3D_Actor_NiAVObject_BGSBodyPartDefs_LIMB_ENUM_bool(pPlayer_2, arg, &local, 0);
+    void* created = ActorUtils_GetBodyPart3D_Actor_NiAVObject(pPlayer_2, arg, &local, 0);
     owner->unkD0 = created;
 
     bool enabled = true;
@@ -383,14 +386,14 @@ public:
 
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 extern Actor* pPlayer_2;
-extern Setting fOverShoulderPosX_G_2;
-extern Setting fOverShoulderPosZ_G_2;
-extern Setting fOverShoulderCombatPosX_G_2;
-extern Setting fOverShoulderCombatPosZ_G_2;
-extern Setting fOverShoulderCombatAddY_G_2;
-extern Setting fOverShoulderMeleeCombatPosX_G_2;
-extern Setting fOverShoulderMeleeCombatPosZ_G_2;
-extern Setting fOverShoulderMeleeCombatAddY_G_2;struct NiPoint3 {
+extern Setting fOverShoulderPosX_G;
+extern Setting fOverShoulderPosZ_G;
+extern Setting fOverShoulderCombatPosX_G;
+extern Setting fOverShoulderCombatPosZ_G;
+extern Setting fOverShoulderCombatAddY_G;
+extern Setting fOverShoulderMeleeCombatPosX_G;
+extern Setting fOverShoulderMeleeCombatPosZ_G;
+extern Setting fOverShoulderMeleeCombatAddY_G;struct NiPoint3 {
     float x; float y; float z;
     NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
     NiPoint3& operator=(const NiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; }
@@ -407,18 +410,18 @@ void ThirdPersonState::ProcessWeaponDrawnChange(bool abDrawn) {
         BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
         TESObjectWEAP* weap = weapon.object;
         if (weap && weap->animType >= 7 && weap->animType <= 9) {
-            TargetShoulderOffset = NiPoint3(fOverShoulderCombatPosX_G_2.uValue.f, fOverShoulderCombatAddY_G_2.uValue.f, fOverShoulderCombatPosZ_G_2.uValue.f);
+            TargetShoulderOffset = NiPoint3(fOverShoulderCombatPosX_G.uValue.f, fOverShoulderCombatAddY_G.uValue.f, fOverShoulderCombatPosZ_G.uValue.f);
         } else {
-            TargetShoulderOffset = NiPoint3(fOverShoulderMeleeCombatPosX_G_2.uValue.f, fOverShoulderMeleeCombatAddY_G_2.uValue.f, fOverShoulderMeleeCombatPosZ_G_2.uValue.f);
+            TargetShoulderOffset = NiPoint3(fOverShoulderMeleeCombatPosX_G.uValue.f, fOverShoulderMeleeCombatAddY_G.uValue.f, fOverShoulderMeleeCombatPosZ_G.uValue.f);
         }
     } else {
-        TargetShoulderOffset = NiPoint3(fOverShoulderPosX_G_2.uValue.f, 0.0f, fOverShoulderPosZ_G_2.uValue.f);
+        TargetShoulderOffset = NiPoint3(fOverShoulderPosX_G.uValue.f, 0.0f, fOverShoulderPosZ_G.uValue.f);
     }
 }
 }   // namespace ns_ThirdPersonState_ProcessWeaponDrawnChange
 
 // @f4 0x141251eb0
-namespace ns_ThirdPersonState_UpdateTranslation_void {
+namespace ns_ThirdPersonState_UpdateTranslation {
 struct NiQuaternion
 {
     float w;
@@ -433,7 +436,7 @@ struct NiMatrix3
     float entry[3][4];
 };
 
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
@@ -454,8 +457,8 @@ public:
     virtual void Unk0B();
     virtual void GetRotation(NiQuaternion& rotation);
 
-    void ThirdPersonState_UpdateTranslation_void();
-    void ThirdPersonState_UpdateTranslation_NiMatrix3_NiAVObject(const NiMatrix3& rotation, bool immediate);
+    void ThirdPersonState_UpdateTranslation();
+    void ThirdPersonState_UpdateTranslation_NiMatrix3(const NiMatrix3& rotation, bool immediate);
 
     uint64_t unk08;
     uint64_t unk10;
@@ -468,18 +471,18 @@ public:
     NiPoint3 angularVelocity;
 };
 
-void RotationController::ThirdPersonState_UpdateTranslation_void()
+void RotationController::ThirdPersonState_UpdateTranslation()
 {
     NiQuaternion rotation;
     GetRotation(rotation);
     NiMatrix3 matrix;
     rotation.ToRotation(matrix);
-    angularVelocity.x = NiPoint3_ZERO_2;
+    angularVelocity.x = NiPoint3_ZERO;
     angularVelocity.y = NiPoint3_ZERO_y;
     angularVelocity.z = NiPoint3_ZERO_z;
-    ThirdPersonState_UpdateTranslation_NiMatrix3_NiAVObject(matrix, false);
+    ThirdPersonState_UpdateTranslation_NiMatrix3(matrix, false);
 }
-}   // namespace ns_ThirdPersonState_UpdateTranslation_void
+}   // namespace ns_ThirdPersonState_UpdateTranslation
 
 // @f4 0x141251f20
 namespace ns_ThirdPersonState_GetShoulderOffset {
@@ -610,7 +613,7 @@ public:
     PlayerControlsData data;   // 044
 };
 
-extern PlayerControls* BSTSingletonSDMBase_pinstanceS_85;   // PlayerControls::singleton (src: CommonLibF4 PlayerControls.h id 544871; F4SE GameInput.cpp)
+extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;   // PlayerControls::singleton (src: CommonLibF4 PlayerControls.h id 544871; F4SE GameInput.cpp)
 
 // src: RTTI (ThirdPersonState); members after CommonLibF4 TESCamera.h
 class ThirdPersonState
@@ -629,7 +632,7 @@ public:
 
 bool ThirdPersonState::GetFreeRotationMode() const
 {
-    return animatorMode || freeRotationEnabled || BSTSingletonSDMBase_pinstanceS_85->data.togglePOV;
+    return animatorMode || freeRotationEnabled || BSTSingletonSDMBase_pinstanceS_PlayerControls->data.togglePOV;
 }
 }   // namespace ns_ThirdPersonState_GetFreeRotationMode
 
@@ -956,8 +959,8 @@ public:
 
 struct UIGlobal { char pad[0x8a]; bool b8a; };
 
-extern void* BSTSingletonSDMBase_pinstanceS_6;
-extern UIGlobal* BSTSingletonSDMBase_pinstanceS_85;
+extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern UIGlobal* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern NiPoint2 NiPoint2_ZERO;
 
@@ -993,8 +996,8 @@ void ThirdPersonState::SetFreeRotationMode(bool abCameraEnable, bool abModifyRot
         bool bVanity = Actor_UseScreenSpaceMovement(sptarget) && rCamera->InVanity();
         bool bMoving = Actor_GetDesiredSpeed(sptarget) > 0.0f || (sptarget->flags130 & 0x1e0000) == 0x100000;
         bool bEnable = (abCameraEnable && (!bMoving || bVanity)) || sptarget->Check277();
-        bEnable = PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_6, 12) ? true : bEnable;
-        if (bFreeRotationEnabled != bEnable && !BSTSingletonSDMBase_pinstanceS_85->b8a && !bAnimatorMode) {
+        bEnable = PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12) ? true : bEnable;
+        if (bFreeRotationEnabled != bEnable && !BSTSingletonSDMBase_pinstanceS_PlayerControls->b8a && !bAnimatorMode) {
             if (abModifyRotation && !bWasUsingScreenSpaceLastFrame && (bMoving || !abCameraEnable) && sptarget == TESObjectREFR_pPlayerRefr) {
                 Actor_ModHeading(sptarget, FreeRotation.x);
                 Actor_ModLooking(sptarget, -FreeRotation.y);
@@ -1039,7 +1042,7 @@ extern int UserEvents_QZoomIn_local_static_guard;
 extern void* UserEvents_QTogglePOV_TogglePOVStr;
 extern void* UserEvents_QZoomIn_ZoomInStr;
 Object3* UserEvents_QZoomOut(void*);
-unsigned char lambda_e67d1fa2_operator_call(void*);
+unsigned char ThirdPersonState_lambda_e67d1fa2_operator_call(void*);
 void* BSFixedString_ctor_char(void*, const char*);
 void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QTogglePOV_TogglePOVStr();
@@ -1074,7 +1077,7 @@ bool ThirdPersonState_ShouldHandleEvent(void* apArg1, Object* apArg2)
             }
         }
     }
-    unsigned char result9 = lambda_e67d1fa2_operator_call(&tmp);
+    unsigned char result9 = ThirdPersonState_lambda_e67d1fa2_operator_call(&tmp);
     if (result9 == 0)
     {
         return true;
@@ -1110,14 +1113,14 @@ struct Host {
 
 extern Object BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char string_2[];
+extern const char str_empty[];
 extern char atexit_BSFixedString_QEmptyString_empty;
 extern const float real_3f800000;
 extern const float real_bf800000;
 
 void BSFixedString_ctor_char(Object* name, const char* text);
 void atexit_atonexit(void* arg);
-void BSFixedString_operator_assign_BSFixedString(void* target, const Object* name);
+void BSFixedString_operator_assign(void* target, const Object* name);
 
 void ThirdPersonState_SetAnimatedBone(Host* self, RefObject* incoming, bool flag)
 {
@@ -1144,11 +1147,11 @@ void ThirdPersonState_SetAnimatedBone(Host* self, RefObject* incoming, bool flag
         if ((initFlags & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard = initFlags | 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
         }
     }
-    BSFixedString_operator_assign_BSFixedString(&self->unkc8, name);
+    BSFixedString_operator_assign(&self->unkc8, name);
 
     current = self->object;
     float one = real_3f800000;
@@ -1359,7 +1362,7 @@ uint64_t ThirdPersonState_LoadGame(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x141252a90
 namespace ns_ThirdPersonState_Revert {
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern int NiQuaternion_IDENTITY;
@@ -1368,12 +1371,12 @@ extern int NiQuaternion_IDENTITY_m_fY;
 extern int NiQuaternion_IDENTITY_m_fZ;
 extern int BSFixedString_QEmptyString_local_static_guard;
 extern unsigned char BSFixedString_QEmptyString_empty[];
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char atexit_BSFixedString_QEmptyString_empty[];
 extern unsigned char NiPoint2_ZERO[];
 
 void BSFixedString_ctor_char(void*, const char*);
-void BSFixedString_operator_assign_BSFixedString(void*, void*);
+void BSFixedString_operator_assign(void*, void*);
 extern "C" int atexit(void (*)());
 
 struct Point3
@@ -1395,7 +1398,7 @@ void ThirdPersonState_Revert(__int64 a0)
     uint64_t zero = 0;
 
     startRot[0] = 0x7f7fffff;
-    *(float*)((uint8_t*)a0 + 0x48) = NiPoint3_ZERO_2;
+    *(float*)((uint8_t*)a0 + 0x48) = NiPoint3_ZERO;
     startRot[1] = 0x7f7fffff;
     __int64 self = a0;
     *(float*)((uint8_t*)a0 + 0x4c) = NiPoint3_ZERO_y;
@@ -1407,7 +1410,7 @@ void ThirdPersonState_Revert(__int64 a0)
     *(uint32_t*)((uint8_t*)a0 + 0x34) = (uint32_t)NiQuaternion_IDENTITY_m_fZ;
 
     ShoulderGroup* sh = (ShoulderGroup*)((uint8_t*)a0 + 0x60);
-    sh->target.x = NiPoint3_ZERO_2;
+    sh->target.x = NiPoint3_ZERO;
     sh->target.y = NiPoint3_ZERO_y;
     sh->target.z = NiPoint3_ZERO_z;
     ((uint32_t*)&sh->current.x)[0] = ((uint32_t*)&sh->target.x)[0];
@@ -1440,17 +1443,17 @@ void ThirdPersonState_Revert(__int64 a0)
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, (const char*)string_2);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, (const char*)str_empty);
         atexit((void (*)())(void*)atexit_BSFixedString_QEmptyString_empty);
     }
 
-    BSFixedString_operator_assign_BSFixedString((uint8_t*)self + 0xc8, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign((uint8_t*)self + 0xc8, BSFixedString_QEmptyString_empty);
 
     *(uint32_t*)((uint8_t*)self + 0x38) = (uint32_t)NiQuaternion_IDENTITY;
     *(uint32_t*)((uint8_t*)self + 0x3c) = (uint32_t)NiQuaternion_IDENTITY_m_fX;
     *(uint32_t*)((uint8_t*)self + 0x40) = (uint32_t)NiQuaternion_IDENTITY_m_fY;
     *(uint32_t*)((uint8_t*)self + 0x44) = (uint32_t)NiQuaternion_IDENTITY_m_fZ;
-    ((float*)((uint8_t*)self + 0x78))[0] = NiPoint3_ZERO_2;
+    ((float*)((uint8_t*)self + 0x78))[0] = NiPoint3_ZERO;
     ((float*)((uint8_t*)self + 0x7c))[0] = NiPoint3_ZERO_y;
     ((float*)((uint8_t*)self + 0x80))[0] = NiPoint3_ZERO_z;
     std::atomic_signal_fence(std::memory_order_seq_cst);
@@ -1458,7 +1461,7 @@ void ThirdPersonState_Revert(__int64 a0)
     *(uint32_t*)((uint8_t*)self + 0x11c) = 0x3f800000;
     *(uint8_t*)((uint8_t*)self + 0x12f) = (uint8_t)zero;
     *(uint64_t*)((uint8_t*)self + 0x110) = 0x7f7fffff;
-    ((float*)((uint8_t*)self + 0x54))[0] = NiPoint3_ZERO_2;
+    ((float*)((uint8_t*)self + 0x54))[0] = NiPoint3_ZERO;
     ((float*)((uint8_t*)self + 0x58))[0] = NiPoint3_ZERO_y;
     ((float*)((uint8_t*)self + 0x5c))[0] = NiPoint3_ZERO_z;
 }
@@ -1495,7 +1498,7 @@ extern float fFreeRotationDialogueSpeed_G_uValue_str, fFreeRotationSpeed_G_uValu
     DEG_TO_RAD_ThirdPersonState, fPlayerMaxLookUp_uValue_str, fPitchZoomOutMaxDist_G_uValue_str;
 bool PlayerCamera_GetCameraTarget(Camera *, CameraActor **);
 bool PlayerCamera_QCameraEquals(Camera *, unsigned);
-void BSWrap_float_float_float(float *, float, float);
+void BSWrap_float(float *, float, float);
 float Actor_GetLooking(CameraActor *);
 void Actor_ModLooking(CameraActor *, float);
 struct NiPoint2 {
@@ -1537,7 +1540,7 @@ void ThirdPersonState::HandleLookInput(const NiPoint2 &input) {
               NiPoint2(input.x, -input.y) * fFreeRotationDialogueSpeed_G_uValue_str * appTimer_fRealTimeDelta;
         } else {
           freeRotation += input * fFreeRotationSpeed_G_uValue_str * appTimer_fRealTimeDelta;
-          BSWrap_float_float_float(&freeRotation.x, -pi, pi);
+          BSWrap_float(&freeRotation.x, -pi, pi);
           float base = Actor_GetLooking(actor);
           float high = base + pi * 0.5f, low = base - pi * 0.5f;
           if (freeRotation.y > high)
@@ -1598,7 +1601,7 @@ struct State
     void ThirdPersonState_HandleFreeRotationInput(const Input* input);
 };
 
-extern Settings* BSTSingletonSDMBase_pinstanceS_85;
+extern Settings* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern bool bInvertYValues_G_uValue_str;
 extern float fThumbstickZoomSpeed_G_uValue_str;
 extern float fMinCurrentZoom_G_uValue_str;
@@ -1607,7 +1610,7 @@ extern float appTimer_fRealTimeDelta;
 
 void State::ThirdPersonState_HandleFreeRotationInput(const Input* input)
 {
-    if (BSTSingletonSDMBase_pinstanceS_85->enabled) {
+    if (BSTSingletonSDMBase_pinstanceS_PlayerControls->enabled) {
         float delta = fThumbstickZoomSpeed_G_uValue_str * input->y;
         if (bInvertYValues_G_uValue_str)
             delta *= -1.0f;
@@ -1630,7 +1633,7 @@ typedef int (*GetPlayerMode)(void* component);
 typedef float (*GetPlayerAngle)(void* player);
 
 extern unsigned char* pPlayer_2;
-extern void* BSTSingletonSDMBase_pinstanceS_6;
+extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern float DEG_360_ThirdPersonState;
 extern float DEG_180_ThirdPersonState;
 
@@ -1643,7 +1646,7 @@ bool PlayerCamera_QCameraEquals(void* camera, uint32_t state);
 void ApplyWrappedPlayerCameraAngle(const unsigned char* state) {
     void* modeComponent = pPlayer_2 + 0x128;
     auto modeMethods = *static_cast<GetPlayerMode**>(modeComponent);
-    if (modeMethods[36](modeComponent) != 3 || !PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_6, 0)) {
+    if (modeMethods[36](modeComponent) != 3 || !PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0)) {
         return;
     }
     auto playerMethods = *reinterpret_cast<GetPlayerAngle**>(pPlayer_2);
@@ -1656,7 +1659,7 @@ void ApplyWrappedPlayerCameraAngle(const unsigned char* state) {
     } else if (!(relativeAngle >= -limit)) {
         relativeAngle += DEG_360_ThirdPersonState;
     }
-    PlayerCamera_SetSittingRotationPitch(BSTSingletonSDMBase_pinstanceS_6, relativeAngle, otherAngle);
+    PlayerCamera_SetSittingRotationPitch(BSTSingletonSDMBase_pinstanceS_PlayerCamera, relativeAngle, otherAngle);
     Actor_SetLooking(pPlayer_2, 0.0f);
 }
 }   // namespace ns_ThirdPersonState_Set1stPersonSittingValues
@@ -1708,6 +1711,51 @@ bool ThirdPersonState_CameraParentUpdate(Cls_a* self, Cls_b* obj)
 }
 }   // namespace ns_ThirdPersonState_CameraParentUpdate
 
+// @f4 0x141254790
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_ThirdPersonState_GetSideCastPosition {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+class Actor;
+class bhkWorld;
+
+namespace CameraCaster {
+    bool Pick(bhkWorld* apWorld, const NiPoint3& arOrigin, NiPoint3& arEnd, Actor*& arpHitActor, float afRadius);
+}
+
+extern volatile float real_3e99999a;   // power armor side cast blend
+extern volatile float real_3f000000;   // side cast blend
+extern float real_41800000;   // side cast radius
+
+class ThirdPersonState {
+public:
+    void GetSideCastPosition(NiPoint3& arSideOffset, NiPoint3& arCasterOrigin, const NiPoint3& arCasterEnd, bhkWorld* apWorld, bool aInPowerArmor, bool aUseScreenSpaceMovement);
+};
+
+// src: PC_PDB_2019 0x141254790
+void ThirdPersonState::GetSideCastPosition(NiPoint3& arSideOffset, NiPoint3& arCasterOrigin, const NiPoint3& arCasterEnd, bhkWorld* apWorld, bool aInPowerArmor, bool aUseScreenSpaceMovement)
+{
+    const NiPoint3 kDiff = arCasterOrigin - arCasterEnd;
+    const float fBlend = aInPowerArmor ? real_3e99999a : real_3f000000;
+    Actor* unusedActor = 0;
+    NiPoint3 sideCastEndPoint;
+    sideCastEndPoint.z = kDiff.z * fBlend + arCasterEnd.z;
+    sideCastEndPoint.y = kDiff.y * fBlend + arCasterEnd.y;
+    sideCastEndPoint.x = kDiff.x * fBlend + arCasterEnd.x;
+    const NiPoint3 kCastEnd = sideCastEndPoint;
+    if (CameraCaster::Pick(apWorld, arCasterOrigin, sideCastEndPoint, unusedActor, real_41800000) && !aUseScreenSpaceMovement)
+        arSideOffset = sideCastEndPoint - kCastEnd;
+    arCasterOrigin = sideCastEndPoint;
+}
+}   // namespace ns_ThirdPersonState_GetSideCastPosition
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
 // @f4 0x1412555d0
 namespace ns_ThirdPersonState_GetTargetYawHelper {
 extern "C" bool Actor_UseScreenSpaceMovement(void* self);
@@ -1743,84 +1791,84 @@ extern "C" float ThirdPersonState_GetTargetYawHelper(Cls* self, void** param)
 }   // namespace ns_ThirdPersonState_GetTargetYawHelper
 
 // @f4 0x141255650
-namespace ns_lambda_7aaf4935_operator_call {
+namespace ns_ThirdPersonState_lambda_7aaf4935_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_7aaf4935_operator_call(Target** slot)
+int ThirdPersonState_lambda_7aaf4935_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_7aaf4935_operator_call
+}   // namespace ns_ThirdPersonState_lambda_7aaf4935_operator_call
 
 // @f4 0x141255680
-namespace ns_lambda_2d1a2323_operator_call {
+namespace ns_ThirdPersonState_lambda_2d1a2323_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_2d1a2323_operator_call(Target** slot)
+int ThirdPersonState_lambda_2d1a2323_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_2d1a2323_operator_call
+}   // namespace ns_ThirdPersonState_lambda_2d1a2323_operator_call
 
 // @f4 0x141255990
-namespace ns_lambda_d0e9b8da_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ThirdPersonState_lambda_d0e9b8da_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_d0e9b8da_operator_call(unsigned int* apValue, void** appObject)
+bool ThirdPersonState_lambda_d0e9b8da_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_d0e9b8da_operator_call
+}   // namespace ns_ThirdPersonState_lambda_d0e9b8da_operator_call
 
 // @f4 0x141255a10
-namespace ns_lambda_a873896e_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ThirdPersonState_lambda_a873896e_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_a873896e_operator_call(unsigned int* apValue, void** appObject)
+bool ThirdPersonState_lambda_a873896e_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_a873896e_operator_call
+}   // namespace ns_ThirdPersonState_lambda_a873896e_operator_call
 
 // @f4 0x141255ac0
-namespace ns_lambda_bf8da274_operator_call {
+namespace ns_ThirdPersonState_lambda_bf8da274_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_bf8da274_operator_call(void*, void** handle)
+bool ThirdPersonState_lambda_bf8da274_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_bf8da274_operator_call
+}   // namespace ns_ThirdPersonState_lambda_bf8da274_operator_call
 
 // @f4 0x141255ae0
-namespace ns_lambda_bf8da274_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_ThirdPersonState_lambda_bf8da274_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_bf8da274_helper_func_cdecl(void* entry)
+bool ThirdPersonState_lambda_bf8da274_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_bf8da274_helper_func_cdecl
+}   // namespace ns_ThirdPersonState_lambda_bf8da274_helper_func_cdecl
 
 // @f4 0x141255b30
-namespace ns_lambda_9929b121_operator_call {
+namespace ns_ThirdPersonState_lambda_9929b121_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1828,26 +1876,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9929b121_operator_call(void* context, ManagedObject* const& object)
+bool ThirdPersonState_lambda_9929b121_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_9929b121_operator_call
+}   // namespace ns_ThirdPersonState_lambda_9929b121_operator_call
 
 // @f4 0x141255b80
-namespace ns_lambda_9929b121_helper_func_cdecl {
+namespace ns_ThirdPersonState_lambda_9929b121_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1855,30 +1903,30 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9929b121_helper_func_cdecl(ManagedObject* const& object)
+bool ThirdPersonState_lambda_9929b121_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_9929b121_helper_func_cdecl
+}   // namespace ns_ThirdPersonState_lambda_9929b121_helper_func_cdecl
 
 // @f4 0x141255c40
-namespace ns_lambda_993b9039_operator_call {
+namespace ns_ThirdPersonState_lambda_993b9039_operator_call {
 struct EntryFilter { const uint8_t* acceptedType; void** receiver; };
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
-int lambda_993b9039_operator_call(const EntryFilter* self, const void* const* entry)
+int ThirdPersonState_lambda_993b9039_operator_call(const EntryFilter* self, const void* const* entry)
 {
     const void* incoming = *entry;
     uint8_t expected = *self->acceptedType;
@@ -1888,22 +1936,22 @@ int lambda_993b9039_operator_call(const EntryFilter* self, const void* const* en
     }
     return 1;
 }
-}   // namespace ns_lambda_993b9039_operator_call
+}   // namespace ns_ThirdPersonState_lambda_993b9039_operator_call
 
 // @f4 0x141255c80
-namespace ns_lambda_b0d80f7f_operator_call {
+namespace ns_ThirdPersonState_lambda_b0d80f7f_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_b0d80f7f_operator_call(void* apArg1)
+int ThirdPersonState_lambda_b0d80f7f_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_b0d80f7f_operator_call
+}   // namespace ns_ThirdPersonState_lambda_b0d80f7f_operator_call
 
 // @f4 0x141255cc0
-namespace ns_lambda_885f0b06_operator_call {
+namespace ns_ThirdPersonState_lambda_885f0b06_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -1933,11 +1981,11 @@ struct Functor
     }
 };
 
-uint32_t lambda_885f0b06_operator_call(Functor* self, Form** form)
+uint32_t ThirdPersonState_lambda_885f0b06_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_885f0b06_operator_call
+}   // namespace ns_ThirdPersonState_lambda_885f0b06_operator_call
 
 // @f4 0x142ac4ec0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ThirdPersonState {
@@ -1981,76 +2029,76 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ThirdPersonState
 
 // @f4 0x142ac4f00
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ThirdPersonState {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ThirdPersonState();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ThirdPersonState()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ThirdPersonState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ThirdPersonState
 
 // @f4 0x142ac4f10
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ThirdPersonState {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ThirdPersonState();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ThirdPersonState()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ThirdPersonState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ThirdPersonState
 
 // @f4 0x142ac4f20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ThirdPersonState {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ThirdPersonState();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ThirdPersonState()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ThirdPersonState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ThirdPersonState
 
 // @f4 0x142ac4f30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ThirdPersonState {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ThirdPersonState();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ThirdPersonState()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ThirdPersonState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ThirdPersonState
 
 // @f4 0x142ac4f40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_5 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_5();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ThirdPersonState {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ThirdPersonState();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ThirdPersonState()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ThirdPersonState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ThirdPersonState
 
 // @f4 0x142ac4f50
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_6 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_6();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ThirdPersonState {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ThirdPersonState();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_6()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ThirdPersonState()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_6);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ThirdPersonState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ThirdPersonState
 
 // @f4 0x142ac4f60
 namespace ns_init_DEG_15_ThirdPersonState {
@@ -2114,11 +2162,11 @@ void init_DEG_90_ThirdPersonState()
 // @f4 0x142ac5000
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ThirdPersonState {
 extern unsigned char EmptyIdentifierSC_ThirdPersonState[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_ThirdPersonState()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_ThirdPersonState, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ThirdPersonState, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ThirdPersonState
 
@@ -2223,12 +2271,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -2240,58 +2288,58 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ThirdPersonState
 
 // @f4 0x142bef870
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ThirdPersonState {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ThirdPersonState()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ThirdPersonState
 
 // @f4 0x142bef880
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ThirdPersonState {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ThirdPersonState()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ThirdPersonState
 
 // @f4 0x142bef890
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ThirdPersonState {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ThirdPersonState()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ThirdPersonState
 
 // @f4 0x142bef8a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ThirdPersonState {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ThirdPersonState()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ThirdPersonState
 
 // @f4 0x142bef8b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ThirdPersonState {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ThirdPersonState()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ThirdPersonState
 
 // @f4 0x142bef8c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ThirdPersonState {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ThirdPersonState()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ThirdPersonState_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ThirdPersonState
 
 // @f4 0x142bef950
 namespace ns_atexit_ThirdPersonState_Update_camTarget {

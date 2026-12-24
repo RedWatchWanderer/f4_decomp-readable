@@ -88,19 +88,19 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 };
 
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadiationSourceCount > >::EventSource  // src: modding community (Buffout 4 PDB)
-BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadiationSourceCount > >* BSTGlobalEvent_EventSource_ctor_HUDRadiationModel(void* storage,
+BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadiationSourceCount > >* BSTGlobalEvent_EventSource_ctor_CurrentRadiationSourceCount(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadiationSourceCount > >* BSTSingletonSDMBase_pinstanceS_232;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_130[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadiationSourceCount > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadiationSourceCount;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadiationSourceCount[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<BSTValueRequestEvent<CurrentRadiationSourceCount > >(BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount > >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_232) {
-        BSTSingletonSDMBase_pinstanceS_232 = BSTGlobalEvent_EventSource_ctor_HUDRadiationModel(BSTSingletonSDMOpStaticBuffer_cBuffer_130, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadiationSourceCount) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadiationSourceCount = BSTGlobalEvent_EventSource_ctor_CurrentRadiationSourceCount(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadiationSourceCount, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_232->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadiationSourceCount->RegisterSink(sink);
 }

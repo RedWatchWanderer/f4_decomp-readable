@@ -1,16 +1,18 @@
 // Functions of shared/events/BGSStoryEventManager in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
 #include <stdint.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
-#include "Setting.h"
 #include "MemoryManager.h"
 #include <new>
+#include <type_traits>
+#include "Setting.h"
 
 // @f4 0x1407ecf10
-namespace ns_BGSRegisteredStoryEvent_ctor_BGSStoryEventManager {
+namespace ns_BGSRegisteredStoryEvent_ctor_char {
 // Initialises the sub-record.  src: reasoned name
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* aSub, void* a2, void* a3);
 
@@ -44,11 +46,11 @@ Self* BGSRegisteredStoryEvent_ctor(Self* self, void* a2, unsigned int a3, void* 
     BSStringT_char_1_DynamicMemoryManagementPol_Set(sub, a2, 0);
     return self;
 }
-}   // namespace ns_BGSRegisteredStoryEvent_ctor_BGSStoryEventManager
+}   // namespace ns_BGSRegisteredStoryEvent_ctor_char
 
 // @f4 0x1407ecf50
 namespace ns_BGSRegisteredStoryEvent_QName {
-extern const char string_2[]; // ""
+extern const char str_empty[]; // ""
 
 // Reasoned: the name at 0x10, or "".
 struct BGSRegisteredStoryEvent_QName_Object
@@ -61,7 +63,7 @@ struct BGSRegisteredStoryEvent_QName_Object
 
 const char* BGSRegisteredStoryEvent_QName_Object::BGSRegisteredStoryEvent_QName() const
 {
-    return name ? name : string_2;
+    return name ? name : str_empty;
 }
 }   // namespace ns_BGSRegisteredStoryEvent_QName
 
@@ -110,69 +112,218 @@ Entry* BGSRegisteredStoryEvent_GetMemberByID(Object* object, uint32_t value)
 }
 }   // namespace ns_BGSRegisteredStoryEvent_GetMemberByID
 
-// @f4 0x1407ecfb0
-namespace ns_BGSStoryEventManager_ctor {
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
+// @f4 0x1407ed0b0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BGSStoryEventManager_RegisterEvent {
+#define BSTARRAY_SPECIAL_MEMBERS
 
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
+// src: reasoned name for the empty name fallback.
+extern "C" const char str_empty[];
 
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
+namespace BSCRC32 {
+    // src: PC_PDB_2019 0x141b107a0
+    void GenerateCRC(unsigned int& checksum, unsigned int value, unsigned int seed);
+}
+
+// src: PC_PDB_2019, string policy and Set declaration.
+class DynamicMemoryManagementPol;
+
+template <class Char, int Capacity, class Policy>
+class BSStringT {
+public:
+    BSStringT() : data(nullptr), length(0), capacity(0) {}
+
+    void Initialize(const Char* text)
+    {
+        data = nullptr;
+        length = 0;
+        capacity = 0;
+        Set(text, 0);
+    }
+
+    bool Set(const Char* text, size_t length);
+
+    Char* data;
+    unsigned short length;
+    unsigned short capacity;
 };
 
-// The end mark of the event map.  src: reasoned (.data)
-extern uint32_t BSTScatterTableKernel_deadbeef_4;
+class BGSStoryEventMember;
+class BGSStoryEvent;
 
-// A hash map with open chains in one block. Each map type has its own end mark.  src: modding community (Buffout 4
-// PDB, name); layout src: reasoned
-template <uint32_t* Sentinel>
-struct BSTHashMap {
-    BSTHashMap() : capacity(0), free(0), lastFree(0), sentinel(Sentinel), entries(0) {}
-
-    uint64_t unknown00;
-    uint32_t unknown08;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t lastFree;
-    uint32_t* sentinel;
-    uint64_t unknown20;
-    void* entries;
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    // src: PC_PDB_2019 0x1407edef0
+    unsigned int Add(T&& item)
+    {
+        unsigned int index;
+        T* entry;
+        {
+            BSTArrayAllocatorFunctor<Allocator> allocator(this);
+            index = this->AddUninitialized(allocator, this->capacity, sizeof(T));
+            entry = &static_cast<T*>(this->data)[index];
+        }
+        new (entry) T(item);
+        return index;
+    }
 };
 
-// A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSReadWriteLock {
-    BSReadWriteLock() : writerThread(0), lockCount(0) {}
+// src: PC_PDB_2019, registered event type and copy constructor.
+// Member names describe the event ID, member definitions, display name, and dispatch mode.
+class BGSRegisteredStoryEvent {
+public:
+    BGSRegisteredStoryEvent(unsigned int id, BSTArray<BGSStoryEventMember, BSTArrayHeapAllocator>* members,
+                            const char* name, bool immediate)
+        : eventID(id), memberArray(members), eventName(), immediate(immediate)
+    {
+        eventName.Set(name, 0);
+    }
 
-    volatile uint32_t writerThread;
-    volatile uint32_t lockCount;
+    unsigned int eventID;
+    BSTArray<BGSStoryEventMember, BSTArrayHeapAllocator>* memberArray;
+    BSStringT<char, -1, DynamicMemoryManagementPol> eventName;
+    bool immediate;
 };
 
-class BGSStoryEventManager;
-// The one story event manager.  src: reasoned (.data)
-extern BGSStoryEventManager* BGSStoryEventManager_pInstance;
+// src: PC_PDB_2019, scatter table names from the SetAt and Rehash declarations.
+// Field names describe the capacity, free entries, sentinel and allocated table.
+struct BSTScatterTableDefaultKVStorage;
+template <class Key>
+struct BSTScatterTableDefaultHashPolicy {
+    static unsigned int Hash(Key key)
+    {
+        unsigned int hash;
+        BSCRC32::GenerateCRC(hash, key, 0);
+        return hash;
+    }
+};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry;
 
-// Keeps the story events and who listens to them.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
+template <class Entry>
+struct BSTScatterTableHeapAllocator {
+    Entry* entries;
+};
+
+template <class Key, class Value, class Storage, class Hash, class Allocator, unsigned int MinCapacity>
+struct BSTScatterTableTraits {
+    typedef Key key_type;
+    typedef Value mapped_type;
+    typedef BSTScatterTableEntry<Key, Value, Storage> entry_type;
+    typedef Allocator allocator_type;
+    typedef Hash hash_policy;
+};
+
+template <class Traits>
+class BSTScatterTableKernel {
+protected:
+    typedef typename Traits::key_type Key;
+    typedef typename Traits::mapped_type Value;
+    typedef typename Traits::entry_type Entry;
+
+    unsigned int capacity;
+    unsigned int freeCount;
+    unsigned int freeOffset;
+    Entry* sentinel;
+
+public:
+    struct NoOpPreviousValueFunctor {};
+
+    template <class PreviousValueFunctor>
+    bool SetAt(Entry* entries, unsigned int hash, const Key& key, const Value& value,
+               PreviousValueFunctor& previousValue);
+};
+
+template <class Traits>
+class BSTScatterTableBase : public BSTScatterTableKernel<Traits> {
+    typedef BSTScatterTableKernel<Traits> Kernel;
+    typedef typename Traits::allocator_type Allocator;
+
+    void Rehash();
+
+    size_t allocationSize;
+    Allocator allocator;
+
+public:
+    void SetAt(unsigned int hash, const typename Traits::key_type& key, const typename Traits::mapped_type& value)
+    {
+        typename Kernel::NoOpPreviousValueFunctor previousValue;
+        while (!Kernel::SetAt(allocator.entries, hash, key, value, previousValue))
+            Rehash();
+    }
+};
+
+template <class Key, class Value>
+struct BSTDefaultScatterTable {
+    typedef BSTScatterTableBase<
+        BSTScatterTableTraits<Key, Value, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<Key>,
+                              BSTScatterTableHeapAllocator<BSTScatterTableEntry<Key, Value, BSTScatterTableDefaultKVStorage> >,
+                              8> > Table;
+};
+
+template <class Key, class Value, template <class, class> class Policy>
+class BSTHashMap {
+    size_t initialCapacity;
+    typename Policy<Key, Value>::Table table;
+
+public:
+    void SetAt(unsigned int hash, const Key& key, const Value& value)
+    {
+        table.SetAt(hash, key, value);
+    }
+};
+
 class BGSStoryEventManager {
 public:
-    BGSStoryEventManager();
+    unsigned int RegisterEvent(const char* apName, const char* apUniqueID,
+                               BSTArray<BGSStoryEventMember, BSTArrayHeapAllocator>* apMemberArray, bool abImmediate);
 
-    BSTArray events;
-    BSTHashMap<&BSTScatterTableKernel_deadbeef_4> eventIndex;
-    BSTArray registered;
-    BSReadWriteLock lock;
+private:
+    // src: PC_PDB_2019, BGSStoryEventManager layout.
+    BSTArray<BGSRegisteredStoryEvent, BSTArrayHeapAllocator> RegisteredEventArray;
+    BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> RegisteredEventIDMap;
+    BSTArray<BGSStoryEvent, BSTArrayHeapAllocator> EventArray;
+    BSSpinLock EventArrayLock;
 };
 
-// src: modding community (Buffout 4 PDB)
-BGSStoryEventManager::BGSStoryEventManager()
+// src: PC_PDB_2019 0x1407ed0b0
+unsigned int BGSStoryEventManager::RegisterEvent(const char* apName, const char* apUniqueID,
+                                                 BSTArray<BGSStoryEventMember, BSTArrayHeapAllocator>* apMemberArray,
+                                                 bool abImmediate)
 {
-    BGSStoryEventManager_pInstance = this;
+    const unsigned int eventID = (static_cast<int>(apUniqueID[3]) << 24)
+                      + (static_cast<int>(apUniqueID[2]) << 16)
+                      + (static_cast<int>(apUniqueID[1]) << 8)
+                      + static_cast<int>(apUniqueID[0]);
+
+    const unsigned int uiID = eventID;
+    typedef BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> AllocatorFunctor;
+    BGSRegisteredStoryEvent event(uiID, apMemberArray, apName, abImmediate);
+    std::aligned_storage<sizeof(AllocatorFunctor), __alignof(AllocatorFunctor)>::type functorStorage;
+    AllocatorFunctor* allocator = new (&functorStorage) AllocatorFunctor(&RegisteredEventArray);
+    const unsigned int index = RegisteredEventArray.AddUninitialized(*allocator, RegisteredEventArray.capacity,
+                                                                      sizeof(BGSRegisteredStoryEvent));
+    // Q14: Keep the temporary name buffer available for the copy and cleanup.
+    char* nameBuffer = event.eventName.data;
+    BGSRegisteredStoryEvent* entry = &static_cast<BGSRegisteredStoryEvent*>(RegisteredEventArray.data)[index];
+    allocator->AllocatorFunctor::~AllocatorFunctor();
+
+    if (entry) {
+        entry->eventID = event.eventID;
+        const char* name = nameBuffer ? nameBuffer : str_empty;
+        entry->memberArray = event.memberArray;
+        entry->eventName.Initialize(name);
+        entry->immediate = event.immediate;
+    }
+    const unsigned int uiindex = index;
+    if (nameBuffer)
+        MemoryManager::Instance().Deallocate(nameBuffer, false);
+    const unsigned int hash = BSTScatterTableDefaultHashPolicy<unsigned int>::Hash(eventID);
+    RegisteredEventIDMap.SetAt(hash, uiID, uiindex);
+    return index;
 }
-}   // namespace ns_BGSStoryEventManager_ctor
+}   // namespace ns_BGSStoryEventManager_RegisterEvent
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1407ed250
 namespace ns_BGSStoryEventManager_GetEventData {
@@ -441,7 +592,7 @@ void* BGSStoryEventManager_GetEventMemberArray_Array::BGSStoryEventManager_GetEv
 
 // @f4 0x1407ed570
 namespace ns_BGSStoryEventManager_BuildDisplayStringForEvent {
-extern const char string_60[];
+extern const char str_empty_14[];
 
 struct Parts
 {
@@ -460,7 +611,7 @@ void BGSStoryEventManager_BuildDisplayStringForEvent(void* arg0, char* buffer, u
         if (parts.text[i][0])
         {
             if (i)
-                strcat_s(buffer, size, string_60);
+                strcat_s(buffer, size, str_empty_14);
             strcat_s(buffer, size, parts.text[i]);
         }
     }
@@ -481,7 +632,7 @@ public:
     void AddStoryEvent(const BGSStoryEvent& aEvent);
 };
 
-extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_19;
+extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
 template <class T>
 class BSTSingletonImplicit {
@@ -505,11 +656,11 @@ public:
 
 typedef struct MemCtxGuard {
     uint32_t prev;
-    MemCtxGuard(uint32_t ctx) throw() : prev(etMemContextS_2) {
-        etMemContextS_2 = ctx;
+    MemCtxGuard(uint32_t ctx) throw() : prev(etMemContextS) {
+        etMemContextS = ctx;
     }
     ~MemCtxGuard() throw() {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 } MemCtxGuard;
 
@@ -528,7 +679,7 @@ void BGSStoryEventManager::ProcessEvents() throw() {
     if (EventArray.size != 0) {
         EventArrayLock.Lock();
         for (uint32_t i = 0; i < EventArray.size; ++i) {
-            BSTSingletonSDMBase_pinstanceS_19->AddStoryEvent(EventArray[i]);
+            BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->AddStoryEvent(EventArray[i]);
         }
         EventArray.Clear();
         EventArrayLock.Unlock();
@@ -559,7 +710,7 @@ struct Stream
 
 extern uint32_t BGSStoryEvent_uiNextID;
 
-void BGSSaveGameBuffer_SaveVariableSizedValue_u_int(Stream* stream, uint32_t count) throw();
+void BGSSaveGameBuffer_SaveVariableSizedValue(Stream* stream, uint32_t count) throw();
 
 struct Elem
 {
@@ -591,7 +742,7 @@ void Owner::BGSStoryEventManager_SaveGame(Stream* stream)
     stream->Write32(tag);
     Array* arr = &items;
     uint32_t n = arr ? items.size : 0;
-    BGSSaveGameBuffer_SaveVariableSizedValue_u_int(stream, n);
+    BGSSaveGameBuffer_SaveVariableSizedValue(stream, n);
     size_t offset = 0;
     for (uint32_t i = 0; i < n; ++i, offset += sizeof(Elem))
         BGSStoryEvent_SaveGame((Elem*)((char*)arr->data + offset), stream);
@@ -681,7 +832,7 @@ void BGSStoryEventManager_Revert_Object::BGSStoryEventManager_Revert()
 
 // @f4 0x1407ed840
 namespace ns_BGSStoryEventManager_AddEvent {
-extern __declspec(thread) int32_t etMemContextS_2; // current allocation context of this thread
+extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
 
 struct Record
 {
@@ -716,10 +867,10 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 inline void ReleaseLock(BSSpinLock* lock)
@@ -753,47 +904,47 @@ uint32_t RecordTable::BGSStoryEventManager_AddEvent(uint32_t key, void* extra)
 }   // namespace ns_BGSStoryEventManager_AddEvent
 
 // @f4 0x1407ed900
-namespace ns_lambda_03687292_operator_call {
+namespace ns_BGSStoryEventManager_lambda_03687292_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_03687292_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSStoryEventManager_lambda_03687292_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_03687292_operator_call
+}   // namespace ns_BGSStoryEventManager_lambda_03687292_operator_call
 
 // @f4 0x1407ed980
-namespace ns_lambda_53d88bbd_operator_call {
+namespace ns_BGSStoryEventManager_lambda_53d88bbd_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_53d88bbd_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSStoryEventManager_lambda_53d88bbd_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_53d88bbd_operator_call
+}   // namespace ns_BGSStoryEventManager_lambda_53d88bbd_operator_call
 
 // @f4 0x1407eda10
-namespace ns_lambda_bb910095_operator_call {
+namespace ns_BGSStoryEventManager_lambda_bb910095_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -801,26 +952,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_bb910095_operator_call(void* context, ManagedObject* const& object)
+bool BGSStoryEventManager_lambda_bb910095_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_bb910095_operator_call
+}   // namespace ns_BGSStoryEventManager_lambda_bb910095_operator_call
 
 // @f4 0x1407eda60
-namespace ns_lambda_bb910095_helper_func_cdecl {
+namespace ns_BGSStoryEventManager_lambda_bb910095_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -828,53 +979,53 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_bb910095_helper_func_cdecl(ManagedObject* const& object)
+bool BGSStoryEventManager_lambda_bb910095_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_bb910095_helper_func_cdecl
+}   // namespace ns_BGSStoryEventManager_lambda_bb910095_helper_func_cdecl
 
 // @f4 0x1407edae0
-namespace ns_lambda_a786b224_operator_call {
+namespace ns_BGSStoryEventManager_lambda_a786b224_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_a786b224_operator_call(void*, void** handle)
+bool BGSStoryEventManager_lambda_a786b224_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_a786b224_operator_call
+}   // namespace ns_BGSStoryEventManager_lambda_a786b224_operator_call
 
 // @f4 0x1407edb00
-namespace ns_lambda_a786b224_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSStoryEventManager_lambda_a786b224_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_a786b224_helper_func_cdecl(void* const& item)
+bool BGSStoryEventManager_lambda_a786b224_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_a786b224_helper_func_cdecl
+}   // namespace ns_BGSStoryEventManager_lambda_a786b224_helper_func_cdecl
 
 // @f4 0x1407edbc0
-namespace ns_BSTArray_ConstructItems_u_int_u_int_u_int_void {
+namespace ns_BSTArray_ConstructItems_BGSStoryEventManager {
 // A record in the table walked below.
 struct TableEntry {
     uint32_t id;
@@ -887,33 +1038,33 @@ struct TableHeader {
     TableEntry* entries;
 };
 
-void BGSStoryEvent_ctor_u_int_void(TableEntry* entry, uint32_t a4, void* a5);
+void BGSStoryEvent_ctor_uint(TableEntry* entry, uint32_t a4, void* a5);
 
 // Visits a run of table records, skipping an absent table position.
-void BSTArray_ConstructItems_u_int_u_int_u_int_void(TableHeader* table, uint32_t first, uint32_t count, uint32_t a4, void* a5) {
+void BSTArray_ConstructItems_BGSStoryEventManager(TableHeader* table, uint32_t first, uint32_t count, uint32_t a4, void* a5) {
     TableEntry* entry = table->entries + first;
     for (uint32_t i = 0; i < count; ++i, ++entry) {
         if (entry)
-            BGSStoryEvent_ctor_u_int_void(entry, a4, a5);
+            BGSStoryEvent_ctor_uint(entry, a4, a5);
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_u_int_void
+}   // namespace ns_BSTArray_ConstructItems_BGSStoryEventManager
 
 // @f4 0x1407edc40
-namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_ctor_BSStringT_char_1_DynamicMemoryManagementPol {
+namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_ctor_BGSStoryEventManager {
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 
-uint64_t BSStringT_char_1_DynamicMemoryManagementPol_ctor_BSStringT_char_1_DynamicMemoryManagementPol(uint64_t arg1, uint64_t arg2)
+uint64_t BSStringT_char_1_DynamicMemoryManagementPol_ctor_BGSStoryEventManager(uint64_t arg1, uint64_t arg2)
 {
     *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 0;
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1, (value3 != 0) ? value3 : reinterpret_cast<uintptr_t>(string_2), 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1, (value3 != 0) ? value3 : reinterpret_cast<uintptr_t>(str_empty), 0);
     return arg1;
 }
-}   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_ctor_BSStringT_char_1_DynamicMemoryManagementPol
+}   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_ctor_BGSStoryEventManager
 
 // @f4 0x1407edc80
 namespace ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_ctor {
@@ -944,7 +1095,7 @@ Obj* BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_ctor(Obj* self)
 }   // namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1407edcd0
-namespace ns_BGSRegisteredStoryEvent_ctor_BGSRegisteredStoryEvent {
+namespace ns_BGSRegisteredStoryEvent_ctor_BGSStoryEventManager {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
@@ -959,7 +1110,7 @@ struct BSTArray {
 };
 
 // The empty string.  src: reasoned (.rdata)
-extern const char string_2[];
+extern const char str_empty[];
 
 // A string that owns its characters.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 class BSStringT {
@@ -972,7 +1123,7 @@ public:
         return *this;
     }
 
-    const char* c_str() const { return data ? data : string_2; }
+    const char* c_str() const { return data ? data : str_empty; }
 
     // BSStringT<char,-1,DynamicMemoryManagementPol>::Set  // src: modding community (Buffout 4 PDB)
     void BSStringT_char_1_DynamicMemoryManagementPol_Set(const char* text, uint64_t length);
@@ -997,7 +1148,7 @@ public:
 BGSRegisteredStoryEvent::BGSRegisteredStoryEvent(BGSRegisteredStoryEvent& other) : eventID(other.eventID), keyword(other.keyword), name(other.name), enabled(other.enabled)
 {
 }
-}   // namespace ns_BGSRegisteredStoryEvent_ctor_BGSRegisteredStoryEvent
+}   // namespace ns_BGSRegisteredStoryEvent_ctor_BGSStoryEventManager
 
 // @f4 0x1407edd30
 namespace ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_dtor {
@@ -1107,42 +1258,6 @@ Object* BGSRegisteredStoryEvent_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }
 }   // namespace ns_BGSRegisteredStoryEvent_scalar_deleting_dtor
 
-// @f4 0x1407edfa0
-namespace ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSRegisteredStoryEvent;  // BGSRegisteredStoryEvent
-
-// BSTArray<BGSRegisteredStoryEvent, BSTArrayHeapAllocator>
-struct BGSRegisteredStoryEventArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSRegisteredStoryEventArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(BGSRegisteredStoryEvent) */);
-}
-}   // namespace ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_AddUninitialized
-
-// @f4 0x1407edfe0
-namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSStoryEvent;  // BGSStoryEvent
-
-// BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>
-struct BGSStoryEventArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSStoryEventArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 56  /* sizeof(BGSStoryEvent) */);
-}
-}   // namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_AddUninitialized
-
 // @f4 0x1407ee020
 namespace ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_Clear {
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1210,7 +1325,7 @@ namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_ConstructDefaultItems 
 // BGSStoryEvent (56 bytes)
 struct BGSStoryEvent {
     // BGSStoryEvent::BGSStoryEvent  // src: modding community (Buffout 4 PDB)
-    void BGSStoryEvent_ctor_void();
+    void BGSStoryEvent_ctor();
 
     uint8_t bytes[56];
 };
@@ -1226,7 +1341,7 @@ void BGSStoryEventArray::ConstructDefaultItems(uint32_t start, uint32_t count)
     BGSStoryEvent* item = &static_cast<BGSStoryEvent*>(data)[start];
     for (uint32_t i = 0; i < count; i++) {
         if (item) {
-            item->BGSStoryEvent_ctor_void();
+            item->BGSStoryEvent_ctor();
         }
         ++item;
     }
@@ -1345,33 +1460,33 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSto
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStoryEventManager
 
 // @f4 0x142a6af60
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSStoryEventManager {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSStoryEventManager;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEventManager {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEventManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSStoryEventManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSStoryEventManager);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEventManager(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEventManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSStoryEventManager
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEventManager
 
 // @f4 0x142a6af70
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSStoryEventManager_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSStoryEventManager_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryEventManager {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryEventManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSStoryEventManager_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSStoryEventManager_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryEventManager(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryEventManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSStoryEventManager_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryEventManager
 
 // @f4 0x142a6af80
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSStoryEventManager {
 extern unsigned char EmptyIdentifierSC_BGSStoryEventManager[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSStoryEventManager()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSStoryEventManager, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSStoryEventManager, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSStoryEventManager
 
@@ -1388,12 +1503,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -1405,19 +1520,19 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStoryEventManager
 
 // @f4 0x142bc1f20
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSStoryEventManager {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEventManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSStoryEventManager()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEventManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSStoryEventManager
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEventManager
 
 // @f4 0x142bc1f30
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSStoryEventManager_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryEventManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSStoryEventManager_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryEventManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSStoryEventManager_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryEventManager

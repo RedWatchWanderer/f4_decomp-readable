@@ -579,7 +579,7 @@ int CheckQuadraticIntersection(int styleCount, float x1, float y1, float x2, flo
 }   // namespace ns_Scaleform_Render_Math2D_CheckQuadraticIntersection
 
 // @f4 0x142397180
-namespace ns_Scaleform_ArrayStaticBuffPOD_Clear_Render_HitTest {
+namespace ns_Scaleform_ArrayStaticBuffPOD_Clear_Math2D {
 struct Object
 {
     uint8_t unknown000[0x8];
@@ -609,7 +609,7 @@ struct Manager
 
 extern "C" Manager* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayStaticBuffPOD_Clear_Render_HitTest(Object* object)
+void Scaleform_ArrayStaticBuffPOD_Clear_Math2D(Object* object)
 {
     void* current = object->unknown218;
     void* head = &object->unknown018;
@@ -625,7 +625,7 @@ void Scaleform_ArrayStaticBuffPOD_Clear_Render_HitTest(Object* object)
         object->unknown008 = 0;
     }
 }
-}   // namespace ns_Scaleform_ArrayStaticBuffPOD_Clear_Render_HitTest
+}   // namespace ns_Scaleform_ArrayStaticBuffPOD_Clear_Math2D
 
 // @f4 0x142397250
 namespace ns_Scaleform_Render_HitTestGeneralStroke {
@@ -959,7 +959,7 @@ bool HitTestRoundStroke(const VertexPath& path, float w, float x, float y)
 }   // namespace ns_Scaleform_Render_HitTestRoundStroke
 
 // @f4 0x142397950
-namespace ns_Scaleform_ArrayStaticBuffPOD_PushBack_Scaleform_Render_Math2D_QuadCoord {
+namespace ns_Scaleform_ArrayStaticBuffPOD_PushBack_Math2D {
 struct MemoryHeap {
     void (**vtbl)(void);
     __forceinline void* Alloc(size_t sz, const void* info) {
@@ -1009,11 +1009,11 @@ void ArrayStaticBuffPOD::PushBack(const Elem& val) {
     }
     Data[Size++] = val;
 }
-}   // namespace ns_Scaleform_ArrayStaticBuffPOD_PushBack_Scaleform_Render_Math2D_QuadCoord
+}   // namespace ns_Scaleform_ArrayStaticBuffPOD_PushBack_Math2D
 
 // @f4 0x142397ac0
 namespace ns_Scaleform_Render_Math2D_QuadCurvePath_QuadTo {
-uint64_t Scaleform_ArrayStaticBuffPOD_PushBack_Scaleform_Render_Math2D_QuadCoord(float, uint64_t);
+uint64_t Scaleform_ArrayStaticBuffPOD_PushBack_Math2D(float, uint64_t);
 
 uint64_t Scaleform_Render_Math2D_QuadCurvePath_QuadTo(uint64_t arg1, float arg2, float arg3, float arg4, float arg5)
 {
@@ -1028,7 +1028,7 @@ uint64_t Scaleform_Render_Math2D_QuadCurvePath_QuadTo(uint64_t arg1, float arg2,
     localState1.value2 = arg3;
     localState1.value3 = arg4;
     localState1.value4 = arg5;
-    const uint64_t callResult1 = Scaleform_ArrayStaticBuffPOD_PushBack_Scaleform_Render_Math2D_QuadCoord(arg5, reinterpret_cast<uintptr_t>(&localState1));
+    const uint64_t callResult1 = Scaleform_ArrayStaticBuffPOD_PushBack_Math2D(arg5, reinterpret_cast<uintptr_t>(&localState1));
     return callResult1;
 }
 }   // namespace ns_Scaleform_Render_Math2D_QuadCurvePath_QuadTo

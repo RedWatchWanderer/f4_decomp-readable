@@ -29,7 +29,7 @@
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_BSProceduralGeometry_BendableSpline_CreateInstance_BSProceduralGeometry_2 {
+namespace ns_BSProceduralGeometry_BendableSpline_CreateInstance_BSBezierCurve {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -291,15 +291,15 @@ extern NiPointer<NiTexture> BSGraphics_gState_pDefaultTextureNormalMap_m_pObject
 extern const NiColorA NiColorA_WHITE;
 extern const float NI_HALF_PI_BSProceduralGeometry;
 extern float BSProceduralGeometry_BendableSpline_fBendableSplineSegmentLengthPct_uValue_str;
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 void MemoryManager_CompactCompactingStore(MemoryManager* apManager);
 
 // Q14: the thread's memory context id, set for the scope and restored after it
 class ScopedMemoryContext
 {
 public:
-    ScopedMemoryContext(int aiContext) : iPrevious(etMemContextS_2) { etMemContextS_2 = aiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = iPrevious; }
+    ScopedMemoryContext(int aiContext) : iPrevious(etMemContextS) { etMemContextS = aiContext; }
+    ~ScopedMemoryContext() { etMemContextS = iPrevious; }
 
     int iPrevious;
 };
@@ -773,7 +773,7 @@ void CreateInstance(NiNode* apParent, const GenerationParams& arParams, const BS
 
 } // namespace BendableSpline
 } // namespace BSProceduralGeometry
-}   // namespace ns_BSProceduralGeometry_BendableSpline_CreateInstance_BSProceduralGeometry_2
+}   // namespace ns_BSProceduralGeometry_BendableSpline_CreateInstance_BSBezierCurve
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT2_SPECIAL_MEMBERS")

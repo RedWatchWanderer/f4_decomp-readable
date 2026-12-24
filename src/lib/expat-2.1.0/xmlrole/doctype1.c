@@ -106,11 +106,11 @@ enum {
     XML_TOK_PROLOG_S = 15
 };
 
-int prolog2_2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* prolog2 */
-int doctype3_2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* doctype3 */
-int doctype2_2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* doctype2 */
+int prolog2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* prolog2 */
+int doctype3(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* doctype3 */
+int doctype2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* doctype2 */
 int xmlrole_common(PROLOG_STATE *state, int tok);  /* common */
-int internalSubset_2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* internalSubset */
+int internalSubset(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* internalSubset */
 
 /* src: Expat 2.1.0 xmlrole.c */
 int doctype1(PROLOG_STATE *state,
@@ -123,18 +123,18 @@ int doctype1(PROLOG_STATE *state,
   case XML_TOK_PROLOG_S:
     return XML_ROLE_DOCTYPE_NONE;
   case XML_TOK_OPEN_BRACKET:
-    state->handler = internalSubset_2;
+    state->handler = internalSubset;
     return XML_ROLE_DOCTYPE_INTERNAL_SUBSET;
   case XML_TOK_DECL_CLOSE:
-    state->handler = prolog2_2;
+    state->handler = prolog2;
     return XML_ROLE_DOCTYPE_CLOSE;
   case XML_TOK_NAME:
     if (enc->nameMatchesAscii(enc, ptr, end, "SYSTEM")) {
-      state->handler = doctype3_2;
+      state->handler = doctype3;
       return XML_ROLE_DOCTYPE_NONE;
     }
     if (enc->nameMatchesAscii(enc, ptr, end, "PUBLIC")) {
-      state->handler = doctype2_2;
+      state->handler = doctype2;
       return XML_ROLE_DOCTYPE_NONE;
     }
     break;

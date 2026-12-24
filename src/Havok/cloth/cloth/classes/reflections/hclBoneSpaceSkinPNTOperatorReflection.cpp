@@ -169,9 +169,9 @@ void* DeletehclBoneSpaceSkinPNTOperator(void* object, uint32_t flags) {
 // @f4 0x142b0b8c0
 namespace ns_init_hclBoneSpaceSkinPNTOperatorClass {
 extern const unsigned char hclBoneSpaceSkinPNTOperatorClass_Members[];
-extern const char string_2204[];
+extern const char str_hclBoneSpaceSkinPNTOperator[];
 extern unsigned char hclBoneSpaceSkinOperatorClass[];
-extern unsigned char hclBoneSpaceSkinPNTOperatorClass_2[];
+extern unsigned char hclBoneSpaceSkinPNTOperatorClass[];
 
 void* hkClass_ctor(unsigned char* thisPtr, const char* className,
                     const unsigned char* parentClass, int objectSize,
@@ -184,7 +184,7 @@ void* hkClass_ctor(unsigned char* thisPtr, const char* className,
 // dynamic initializer for 'hclBoneSpaceSkinPNTOperatorClass'  // src: PDB 1.10.155
 void* init_hclBoneSpaceSkinPNTOperatorClass()
 {
-    return hkClass_ctor(hclBoneSpaceSkinPNTOperatorClass_2, string_2204, hclBoneSpaceSkinOperatorClass, 176,
+    return hkClass_ctor(hclBoneSpaceSkinPNTOperatorClass, str_hclBoneSpaceSkinPNTOperator, hclBoneSpaceSkinOperatorClass, 176,
                          nullptr, 0, nullptr, 0, hclBoneSpaceSkinPNTOperatorClass_Members, 2,
                          nullptr, nullptr, 0, 1u);
 }
@@ -198,8 +198,8 @@ extern void (*hclBoneSpaceSkinPNTOperatorTypeInfo_m_finishLoadedObjectFunction)(
 extern void (*hclBoneSpaceSkinPNTOperatorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclBoneSpaceSkinPNTOperatorTypeInfo_m_vtable;
 extern unsigned __int64 hclBoneSpaceSkinPNTOperatorTypeInfo_m_size;
-extern char string_2204[];
-extern char string_2205[];
+extern char str_hclBoneSpaceSkinPNTOperator[];
+extern char str_hclBoneSpaceSkinPNTOperator_2[];
 void* getVtablehclBoneSpaceSkinPNTOperator();
 void finishLoadedObjecthclBoneSpaceSkinPNTOperator();
 void cleanupLoadedObjecthclBoneSpaceSkinPNTOperator();
@@ -207,8 +207,8 @@ void cleanupLoadedObjecthclBoneSpaceSkinPNTOperator();
 void init_hclBoneSpaceSkinPNTOperatorTypeInfo()
 {
 	void* pResult = getVtablehclBoneSpaceSkinPNTOperator();
-	hclBoneSpaceSkinPNTOperatorTypeInfo = string_2204;
-	hclBoneSpaceSkinPNTOperatorTypeInfo_m_scopedName = string_2205;
+	hclBoneSpaceSkinPNTOperatorTypeInfo = str_hclBoneSpaceSkinPNTOperator;
+	hclBoneSpaceSkinPNTOperatorTypeInfo_m_scopedName = str_hclBoneSpaceSkinPNTOperator_2;
 	hclBoneSpaceSkinPNTOperatorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclBoneSpaceSkinPNTOperator;
 	hclBoneSpaceSkinPNTOperatorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclBoneSpaceSkinPNTOperator;
 	hclBoneSpaceSkinPNTOperatorTypeInfo_m_vtable = pResult;

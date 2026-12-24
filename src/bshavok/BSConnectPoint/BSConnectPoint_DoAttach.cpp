@@ -94,7 +94,7 @@ class Parents : public NiExtraData
 };
 class ConnectPointName;
 // The caller supplies the smart pointer result in the second argument.
-extern ParentPtr* BSConnectPoint_Parents_FindMatch_BSConnectPoint_ConnectPointName(const Parents*, ParentPtr*, const ConnectPointName&);
+extern ParentPtr* BSConnectPoint_Parents_FindMatch_ConnectPointName(const Parents*, ParentPtr*, const ConnectPointName&);
 struct ChildNames : BSTArray<BSFixedString, BSTArrayHeapAllocator>
 {
     BSFixedString* begin() const { return size == 0 ? 0 : static_cast<BSFixedString*>(data); }
@@ -168,7 +168,7 @@ struct SearchChild
 class ChildOrigin : public NiRefObject
 {
 };
-extern void BSTScatterTableBase_dtor_BSConnectPoint(void*);
+extern void BSTScatterTableBase_dtor_BSFlattenedBoneRef(void*);
 struct SkinAttach
 {
     struct
@@ -181,7 +181,7 @@ struct SkinAttach
     {
         if (spOriginData)
             spOriginData->DecRefCount();
-        BSTScatterTableBase_dtor_BSConnectPoint(KillMap.table);
+        BSTScatterTableBase_dtor_BSFlattenedBoneRef(KillMap.table);
     }
 };
 struct FixedStringBuffer
@@ -196,16 +196,16 @@ struct FixedStringBuffer
 // The append calls pass the fixed storage and return it by reference.
 extern FixedStringBuffer& BSStringT_char_256_FixedLengthMemoryManagementPol_operator_add_assign(FixedStringBuffer*, const char*);
 extern BSFixedString BSConnectPoint_Parents_TagS;
-extern const char string_2[], string_669[], string_10[];
+extern const char str_empty[], str_P[], str_empty_5[];
 __forceinline void FixedStringBuffer::Append(const char* text)
 {
     BSStringT_char_256_FixedLengthMemoryManagementPol_operator_add_assign(this, text);
 }
 __forceinline const char* FixedStringBuffer::GetString() const
 {
-    return data ? data : string_2;
+    return data ? data : str_empty;
 }
-extern int lambda_45517b40_operator_call(SearchChild*, const BSFixedString&);
+extern int BSConnectPoint_lambda_45517b40_operator_call(SearchChild*, const BSFixedString&);
 extern NiNode* FindRoot(NiAVObject*);
 extern bool BSPistonController_AttachPiston(const Parent&, const ConnectData&);
 void ChangeSuffix(NiNode*, const char*);
@@ -222,7 +222,7 @@ bool DoAttach(const ConnectData& arData, const Children& arChildren)
         ParentPtr spparent = {0};
         SearchChild find = {arData, spparent, pparents};
         for (const BSFixedString& child : arChildren.ChildA)
-            if (lambda_45517b40_operator_call(&find, child) != 1)
+            if (BSConnectPoint_lambda_45517b40_operator_call(&find, child) != 1)
                 break;
         Parent* match = spparent.pPtr;
         if (match)
@@ -244,15 +244,15 @@ bool DoAttach(const ConnectData& arData, const Children& arChildren)
                 ConnectPointName targetName(parent->Name);
                 targetName.SetSuffix(suffix);
                 FixedStringBuffer targetNameText;
-                targetNameText.Append(string_669);
+                targetNameText.Append(str_P);
                 targetNameText.Append(targetName.GetName());
                 targetNameText.Append("Target");
-                targetNameText.Append(string_10);
+                targetNameText.Append(str_empty_5);
                 targetNameText.Append(targetName.GetSuffix());
                 BSFixedString targetNameFS(targetNameText.GetString());
                 Parents* parents = pparents;
                 ParentPtr sptargetCP;
-                BSConnectPoint_Parents_FindMatch_BSConnectPoint_ConnectPointName(parents, &sptargetCP, ConnectPointName(targetNameFS));
+                BSConnectPoint_Parents_FindMatch_ConnectPointName(parents, &sptargetCP, ConnectPointName(targetNameFS));
                 Parent* target = sptargetCP.pPtr;
                 if (target)
                 {

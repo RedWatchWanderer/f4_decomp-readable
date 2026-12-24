@@ -4,6 +4,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <math.h>
@@ -16,6 +17,12 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "AITimeStamp.h"
+#include "Actor.h"
+#include "BSPathingLocation.h"
+#include "BSTArray_inst.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSPointerHandle.h"
+#include <float.h>
 
 // @f4 0x1406f46d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -62,7 +69,7 @@ extern float fSandBoxRadiusHysteresis_uValue_str;
 extern const float BSPathingRequest_fDefaultActorRadiusC;
 extern float fSandBoxDelayEvalSeconds_uValue_str;
 extern float AITimer_fTimer;
-extern __declspec(thread) unsigned int etMemContextS_2;   // the thread's memory context
+extern __declspec(thread) unsigned int etMemContextS;   // the thread's memory context
 
 void* AllocateDefaultAlignedBytes(size_t auiSize);
 
@@ -828,14 +835,14 @@ public:
 class Pathing;
 TESObjectCELL* Pathing_GetCell(Pathing* apPathing, const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>& arspCell);
 TESWorldSpace* Pathing_GetWorldSpace(Pathing* apPathing, const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>& arspCell);
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 class Calendar
 {
 public:
     float GetHour() const;
 };
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 
 class BGSAIOperationsMeter
 {
@@ -844,7 +851,7 @@ public:
     void LogPathing();
     bool CheckAndLogPermissionForPathing();
 };
-extern BGSAIOperationsMeter* BSTSingletonSDMBase_pinstanceS_92;
+extern BGSAIOperationsMeter* BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
 
 class HandleManager
 {
@@ -942,7 +949,7 @@ template<class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 class SubgraphIdentifier
 {
 public:
-    SubgraphIdentifier* SubgraphIdentifier_ctor_void();   // Q14: the default constructor, called through its address name (the map has no constructor name)
+    SubgraphIdentifier* SubgraphIdentifier_ctor_BSSubGraphDataTypes();   // Q14: the default constructor, called through its address name (the map has no constructor name)
     uint64_t uiIdentifier;
 };
 
@@ -1124,8 +1131,8 @@ namespace
 // Q14: the thread's memory context, set for a scope
 struct ScopedMemoryContext
 {
-    ScopedMemoryContext(unsigned int auiContext) : uiOldContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiOldContext; }
+    ScopedMemoryContext(unsigned int auiContext) : uiOldContext(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiOldContext; }
 
     unsigned int uiOldContext;
 };
@@ -1283,8 +1290,8 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
         {
             const BSPathingLocation& rLocation = spPathRequest->kStart;
             BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> splocCell = rLocation.GetCell();
-            TESObjectCELL* pCell = Pathing_GetCell(BSTSingletonSDMBase_pinstanceS_3, splocCell);
-            TESWorldSpace* pWorldSpace = Pathing_GetWorldSpace(BSTSingletonSDMBase_pinstanceS_3, splocCell);
+            TESObjectCELL* pCell = Pathing_GetCell(BSTSingletonSDMBase_pinstanceS_Pathing, splocCell);
+            TESWorldSpace* pWorldSpace = Pathing_GetWorldSpace(BSTSingletonSDMBase_pinstanceS_Pathing, splocCell);
             if (pCell && !pCell->IsInterior())
                 pCell = 0;
             TESWorldSpace* pSandboxWorldSpace = pLocation->GetWorldSpace();
@@ -1312,7 +1319,7 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
 
         if (bMoveToLocation)
         {
-            if (!pActor->IsWaitingOnPath() && BSTSingletonSDMBase_pinstanceS_92->CheckAndLogPermissionForPathing())
+            if (!pActor->IsWaitingOnPath() && BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->CheckAndLogPermissionForPathing())
             {
                 ScopedMemoryContext kMemoryContext(0x4a);
                 float fSpeed = MaxFloat(pLocation->GetMinSpeed(), BSPathingRequest_fDefaultActorRadiusC);
@@ -1336,7 +1343,7 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                 break;
 
             case BGSSandbox::STATE_CHOOSE:
-                fLastTimeChanged = BSTSingletonSDMBase_pinstanceS_34->GetHour();
+                fLastTimeChanged = BSTSingletonSDMBase_pinstanceS_Calendar->GetHour();
                 if ((eProcedure == BGSSandbox::PROCEDURE_EAT || eProcedure == BGSSandbox::PROCEDURE_IDLE) && eSitState == 3 && hCurrentTargetObject == pActor->pCurrentProcess->GetOccupiedFurniture())
                 {
                     eState = BGSSandbox::STATE_ACTIVE;
@@ -1354,7 +1361,7 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                 case BGSSandbox::PROCEDURE_SIT:
                 case BGSSandbox::PROCEDURE_IDLE:
                 case BGSSandbox::PROCEDURE_DIALOGUE:
-                    fLastTimeChanged = BSTSingletonSDMBase_pinstanceS_34->GetHour();
+                    fLastTimeChanged = BSTSingletonSDMBase_pinstanceS_Calendar->GetHour();
                     if (eSitState == 3 && hCurrentTargetObject == pActor->pCurrentProcess->GetOccupiedFurniture())
                     {
                         float fDelay = fProcedureDuration < fSandBoxDelayEvalSeconds_uValue_str ? fProcedureDuration : fSandBoxDelayEvalSeconds_uValue_str;   // Q14: the delay is taken before the state changes
@@ -1363,7 +1370,7 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                     }
                     break;
                 case BGSSandbox::PROCEDURE_SLEEP:
-                    fLastTimeChanged = BSTSingletonSDMBase_pinstanceS_34->GetHour();
+                    fLastTimeChanged = BSTSingletonSDMBase_pinstanceS_Calendar->GetHour();
                     if (eSitState == 7 && hCurrentTargetObject == pActor->pCurrentProcess->GetOccupiedFurniture())
                     {
                         float fDelay = fProcedureDuration < fSandBoxDelayEvalSeconds_uValue_str ? fProcedureDuration : fSandBoxDelayEvalSeconds_uValue_str;   // Q14: the delay is taken before the state changes
@@ -1383,7 +1390,7 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                     eState = BGSSandbox::STATE_ACTIVE;
                     break;
                 case BGSSandbox::PROCEDURE_IDLE_MARKER:
-                    fLastTimeChanged = BSTSingletonSDMBase_pinstanceS_34->GetHour();
+                    fLastTimeChanged = BSTSingletonSDMBase_pinstanceS_Calendar->GetHour();
                     break;
                 }
                 // fall through: the active state runs at once
@@ -1392,7 +1399,7 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                 {
                     SetProcedureAndTarget(arContext, BGSSandbox::PROCEDURE_EAT, hCurrentTargetObject);
                 }
-                else if (BSTSingletonSDMBase_pinstanceS_92->CheckPermissionForPathing() && ShouldPickNewProcedure(pActor))
+                else if (BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->CheckPermissionForPathing() && ShouldPickNewProcedure(pActor))
                 {
                     if (MoveToNextLocation(*pActor))
                     {
@@ -1400,9 +1407,9 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                         float fSpeed = MaxFloat(pLocation->GetMinSpeed(), BSPathingRequest_fDefaultActorRadiusC);
                         // Q14: both arms are equal on purpose. The original keeps bAtLocation alive here, but the condition it tested is not known.
                         if (bAtLocation)
-                            BSTSingletonSDMBase_pinstanceS_92->LogPathing();
+                            BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->LogPathing();
                         else
-                            BSTSingletonSDMBase_pinstanceS_92->LogPathing();
+                            BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->LogPathing();
                         spPathRequest = new PathingRequest;
                         const IAIWorldLocation* pTargetLocation = pLocation;
                         pActor->BuildRequest(spPathRequest, *pTargetLocation->GetPosition(), pTargetLocation->GetCell(), pTargetLocation->GetWorldSpace(), fSpeed, 0, false);
@@ -1539,7 +1546,7 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                                 if (spref && pathMessage.eResult == 0)
                                 {
                                     InteractionUtils::EntryPoint targetEntry;
-                                    targetEntry.kSubgraph.SubgraphIdentifier_ctor_void();
+                                    targetEntry.kSubgraph.SubgraphIdentifier_ctor_BSSubGraphDataTypes();
                                     targetEntry = PotentialFurnitures[uiIndex].kEntry;
                                     bUsePath = PathIsSmooth(pActor, pathMessage.spRequest, pathMessage.spSolution, targetEntry.fHeading);
                                 }
@@ -1660,3 +1667,153 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+
+// @f4 0x1406fb0b0
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_PathIsSmooth {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+
+class BSPathingSpline {
+public:
+    BSPathingSpline();
+    void SetKeys(const NiPoint3&, const NiPoint3&, const NiPoint3&, const NiPoint3&, bool);
+    void Interpolate(float, NiPoint3&);
+    NiPoint3 c3, c2, c1, c0, SplineDelta;
+    float fOneOverDeltaSqrXYLength;
+};
+
+template<class T, class Alloc>
+class PathArray : public BSTArray<T, Alloc> {
+public:
+    T& operator[](unsigned i) const { return static_cast<T*>(this->data)[i]; }
+    __forceinline T* front() const { return !this->size ? 0 : &(*this)[0]; }
+    __forceinline T* back() const { return !this->size ? 0 : &(*this)[this->size - 1]; }
+};
+
+class BSPathingNode {
+public:
+    BSPathingLocation Location;
+    class MovementMessage* spActionAtNode;
+    NiPoint3 Tangent;
+};
+
+class BSPathingSolution : public BSIntrusiveRefCounted {
+public:
+    ~BSPathingSolution();
+    static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
+    float ComputeDetailedPathLength() const;
+    char virtualNodes[0x90 - sizeof(BSIntrusiveRefCounted)];
+    PathArray<BSPathingNode, BSTArrayHeapAllocator> CurrentPathingNodes;
+};
+
+class BSPathingStart {
+public:
+    BSPathingLocation Location;
+    float Tangent;
+
+    __forceinline void CheckStart(BSPathingSolution* path, float& angle, bool& hasStart) const {
+        if ((Location.uiClientData & 3) == 1) {
+            const NiPoint3& first = path->CurrentPathingNodes.front()->Location.Location;
+            if (fabsf(Location.Location.x - first.x) < 1.0f && fabsf(Location.Location.y - first.y) < 1.0f)
+                angle = Tangent;
+            hasStart = true;
+        }
+    }
+};
+
+class BSPathingRequest : public BSIntrusiveRefCounted {
+public:
+    virtual ~BSPathingRequest();
+    BSPathingStart Start;
+    char goalAndSettings[0x120 - 0x48];
+    PathArray<BSPathingStart, BSTArrayHeapAllocator> OptionalStartArray;
+};
+
+template<class T, template<class> class Policy>
+class BSTSmartPointer {
+public:
+    T* pPtr;
+    BSTSmartPointer(const BSTSmartPointer&);
+    T* operator->() const { return pPtr; }
+    ~BSTSmartPointer() {
+        T* ptr = pPtr;
+        if (ptr && _InterlockedDecrement(reinterpret_cast<long*>(&ptr->uiRefCount)) == 0)
+            delete ptr;
+    }
+};
+
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
+// The member returns its handle through the second argument.
+extern RefHandle* AIProcess_GetOccupiedFurniture(const AIProcess* self, RefHandle* result);
+extern float GetAngleDelta(float afStartAngle, float afTargetAngle);
+extern const float fFurnitureWalkingEntryMinAcceptableDistance_uValue_str;
+extern const float fApproximateDistanceToWalkSpeedFromStanding_uValue_str;
+
+namespace {
+// src: PC_PDB_2019 0x1406fb0b0
+bool PathIsSmooth(Actor* apActor, BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest,
+                  BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spPath, float fTargetEntryAngle) {
+    bool smooth = true;
+    if (apActor && spPath.pPtr && spPath->CurrentPathingNodes.size > 1) {
+        BSPathingSpline spline;
+        unsigned segment = spPath->CurrentPathingNodes.size - 2;
+        const BSPathingNode& penultimate = spPath->CurrentPathingNodes[segment];
+        const BSPathingNode& last = spPath->CurrentPathingNodes[segment + 1];
+        spline.SetKeys(penultimate.Location.Location, penultimate.Tangent, last.Location.Location, last.Tangent, false);
+
+        const float t = 0.95f;
+        NiPoint3 sample = ((spline.c3 * t + spline.c2) * t + spline.c1) * t;
+        if (spline.fOneOverDeltaSqrXYLength != FLT_MAX)
+            sample.z = (sample.x * spline.SplineDelta.x + sample.y * spline.SplineDelta.y)
+                * spline.SplineDelta.z * spline.fOneOverDeltaSqrXYLength;
+        sample += spline.c0;
+        NiPoint3 vpathEndDir;
+        vpathEndDir = spPath->CurrentPathingNodes.back()->Location.Location - sample;
+        if (vpathEndDir.x != 0 || vpathEndDir.y != 0) {
+            if (fabsf(GetAngleDelta(fTargetEntryAngle, vpathEndDir.GetZAngleFromVector())) >= 0.18f)
+                smooth = false;
+            bool hasStart = false;
+            RefHandle furniture;
+            if (smooth && apActor->pCurrentProcess && AIProcess_GetOccupiedFurniture(apActor->pCurrentProcess, &furniture)->iBits) {
+                float angle = FLT_MAX;
+                spRequest->Start.CheckStart(spPath.pPtr, angle, hasStart);
+                for (unsigned i = 0; i < spRequest->OptionalStartArray.size && angle == FLT_MAX; ++i) {
+                    if ((spRequest->OptionalStartArray[i].Location.uiClientData & 3) == 1) {
+                        const NiPoint3& first = spPath->CurrentPathingNodes.front()->Location.Location;
+                        if (fabsf(spRequest->OptionalStartArray[i].Location.Location.x - first.x) < 1.0f &&
+                            fabsf(spRequest->OptionalStartArray[i].Location.Location.y - first.y) < 1.0f)
+                            angle = spRequest->OptionalStartArray[i].Tangent;
+                        hasStart = true;
+                    }
+                }
+                if (angle == FLT_MAX) {
+                    if (hasStart)
+                        smooth = false;
+                } else {
+                    const BSPathingNode& first = spPath->CurrentPathingNodes[0];
+                    const BSPathingNode& second = spPath->CurrentPathingNodes[1];
+                    spline.SetKeys(first.Location.Location, first.Tangent, second.Location.Location, second.Tangent, false);
+                    spline.Interpolate(0.1f, vpathEndDir);
+                    vpathEndDir = vpathEndDir - spPath->CurrentPathingNodes.front()->Location.Location;
+                    if ((vpathEndDir.x != 0 || vpathEndDir.y != 0) &&
+                        fabsf(GetAngleDelta(angle, vpathEndDir.GetZAngleFromVector())) >= 0.7f)
+                        smooth = false;
+                }
+            }
+            if (smooth) {
+                float minLength = fFurnitureWalkingEntryMinAcceptableDistance_uValue_str;
+                if (!hasStart)
+                    minLength += fApproximateDistanceToWalkSpeedFromStanding_uValue_str;
+                if (spPath->ComputeDetailedPathLength() < minLength)
+                    smooth = false;
+            }
+        }
+    }
+    return smooth;
+}
+}
+}   // namespace ns_PathIsSmooth
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

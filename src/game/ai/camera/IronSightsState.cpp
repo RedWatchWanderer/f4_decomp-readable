@@ -4,20 +4,20 @@
 #include "NiPoint3.h"
 
 // @f4 0x141248420
-namespace ns_lambda_3917b636_operator_call_IronSightsState {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_IronSightsState_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_IronSightsState(unsigned int* apValue, void** appObject)
+bool IronSightsState_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_IronSightsState
+}   // namespace ns_IronSightsState_lambda_3917b636_operator_call
 
 // @f4 0x141248470
-namespace ns_lambda_4b841932_operator_call_IronSightsState {
+namespace ns_IronSightsState_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -25,23 +25,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_IronSightsState(void* context, ManagedObject* const& object)
+bool IronSightsState_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_IronSightsState
+}   // namespace ns_IronSightsState_lambda_4b841932_operator_call
 
 // @f4 0x1412484c0
 namespace ns_IronSightsState_dtor {
@@ -122,7 +122,7 @@ void IronSightsState_GetRotation(Node* node, NiMatrix33* out)
 
 // @f4 0x1412486a0
 namespace ns_IronSightsState_GetTranslation {
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
@@ -139,7 +139,7 @@ void IronSightsState_GetTranslation(char* arg0, char* arg1)
         *reinterpret_cast<uint32_t*>((arg1 + 0x8)) = value7;
         return;
     }
-    float value2 = NiPoint3_ZERO_2;
+    float value2 = NiPoint3_ZERO;
     *reinterpret_cast<float*>(arg1) = value2;
     float value3 = NiPoint3_ZERO_y;
     *reinterpret_cast<float*>((arg1 + 0x4)) = value3;
@@ -149,68 +149,68 @@ void IronSightsState_GetTranslation(char* arg0, char* arg1)
 }   // namespace ns_IronSightsState_GetTranslation
 
 // @f4 0x141248700
-namespace ns_lambda_ed84fbdb_ctor {
+namespace ns_IronSightsState_lambda_ed84fbdb_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_ed84fbdb_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* IronSightsState_lambda_ed84fbdb_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_ed84fbdb_ctor
+}   // namespace ns_IronSightsState_lambda_ed84fbdb_ctor
 
 // @f4 0x141248710
-namespace ns_lambda_ed84fbdb_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_IronSightsState_lambda_ed84fbdb_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_ed84fbdb_operator_call(unsigned int* apValue, void** appObject)
+bool IronSightsState_lambda_ed84fbdb_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_ed84fbdb_operator_call
+}   // namespace ns_IronSightsState_lambda_ed84fbdb_operator_call
 
 // @f4 0x141248790
-namespace ns_lambda_c8101800_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_IronSightsState_lambda_c8101800_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_c8101800_operator_call(unsigned int* apValue, void** appObject)
+bool IronSightsState_lambda_c8101800_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_c8101800_operator_call
+}   // namespace ns_IronSightsState_lambda_c8101800_operator_call
 
 // @f4 0x141248820
-namespace ns_lambda_e336b7f8_operator_call {
+namespace ns_IronSightsState_lambda_e336b7f8_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_e336b7f8_operator_call(void*, void** handle)
+bool IronSightsState_lambda_e336b7f8_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_e336b7f8_operator_call
+}   // namespace ns_IronSightsState_lambda_e336b7f8_operator_call
 
 // @f4 0x141248840
-namespace ns_lambda_e336b7f8_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_IronSightsState_lambda_e336b7f8_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_e336b7f8_helper_func_cdecl(void* entry)
+bool IronSightsState_lambda_e336b7f8_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_e336b7f8_helper_func_cdecl
+}   // namespace ns_IronSightsState_lambda_e336b7f8_helper_func_cdecl
 
 // @f4 0x141248890
-namespace ns_lambda_c961256b_operator_call {
+namespace ns_IronSightsState_lambda_c961256b_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -218,26 +218,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c961256b_operator_call(void* context, ManagedObject* const& object)
+bool IronSightsState_lambda_c961256b_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_c961256b_operator_call
+}   // namespace ns_IronSightsState_lambda_c961256b_operator_call
 
 // @f4 0x1412488e0
-namespace ns_lambda_c961256b_helper_func_cdecl {
+namespace ns_IronSightsState_lambda_c961256b_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -245,23 +245,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c961256b_helper_func_cdecl(ManagedObject* const& object)
+bool IronSightsState_lambda_c961256b_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_c961256b_helper_func_cdecl
+}   // namespace ns_IronSightsState_lambda_c961256b_helper_func_cdecl
 
 // @f4 0x142ac4360
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_IronSightsState {
@@ -295,40 +295,40 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_I
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_IronSightsState
 
 // @f4 0x142ac43a0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_IronSightsState {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_IronSightsState();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_IronSightsState {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_IronSightsState();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_IronSightsState()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_IronSightsState()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_IronSightsState);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_IronSightsState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_IronSightsState
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_IronSightsState
 
 // @f4 0x142ac43b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_IronSightsState_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_IronSightsState_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IronSightsState {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IronSightsState();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_IronSightsState_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IronSightsState()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_IronSightsState_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IronSightsState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_IronSightsState_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IronSightsState
 
 // @f4 0x142ac43c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_IronSightsState_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_IronSightsState_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IronSightsState {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IronSightsState();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_IronSightsState_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IronSightsState()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_IronSightsState_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IronSightsState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_IronSightsState_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IronSightsState
 
 // @f4 0x142ac43d0
 namespace ns_init_DEG_15_IronSightsState {
@@ -356,11 +356,11 @@ void init_DEG_1_IronSightsState()
 // @f4 0x142ac4410
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_IronSightsState {
 extern unsigned char EmptyIdentifierSC_IronSightsState[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_IronSightsState()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_IronSightsState, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_IronSightsState, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_IronSightsState
 
@@ -475,28 +475,28 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Iro
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_IronSightsState
 
 // @f4 0x142bef2a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_IronSightsState {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_IronSightsState {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_IronSightsState()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_IronSightsState()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_IronSightsState
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_IronSightsState
 
 // @f4 0x142bef2b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_IronSightsState_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IronSightsState {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_IronSightsState_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IronSightsState()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_IronSightsState_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IronSightsState
 
 // @f4 0x142bef2c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_IronSightsState_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IronSightsState {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_IronSightsState_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IronSightsState()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_IronSightsState_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IronSightsState

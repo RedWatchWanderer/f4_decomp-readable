@@ -519,7 +519,7 @@ void NiStreamSaveEnum_NiAnimationKey_KeyType(Object* object, void* context)
 }   // namespace ns_NiStreamSaveEnum_NiAnimationKey_KeyType
 
 // @f4 0x141c1d900
-namespace ns_NiPointer_NiFloatData_operator_assign_NiPointer_NiFloatData {
+namespace ns_NiPointer_NiFloatData_operator_assign {
 class OwnedRef {
 public:
     virtual ~OwnedRef();
@@ -528,7 +528,7 @@ public:
 };
 
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiFloatData_operator_assign_NiPointer_NiFloatData(OwnedRef** destination, OwnedRef* const* source) {
+OwnedRef** NiPointer_NiFloatData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
     auto previous = *destination;
     if (previous != next) {
@@ -542,7 +542,7 @@ OwnedRef** NiPointer_NiFloatData_operator_assign_NiPointer_NiFloatData(OwnedRef*
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiFloatData_operator_assign_NiPointer_NiFloatData
+}   // namespace ns_NiPointer_NiFloatData_operator_assign
 
 // @f4 0x142af0a20
 namespace ns_init_NiFloatData_ms_RTTI {

@@ -7,7 +7,7 @@
 #include <xmmintrin.h>
 
 // @f4 0x141f65200
-namespace ns_BSDirectAtCapturePoseModifier_ctor_void {
+namespace ns_BSDirectAtCapturePoseModifier_ctor {
 struct Object;
 
 struct Object
@@ -24,7 +24,7 @@ struct Object
 extern unsigned char BSDirectAtCapturePoseModifier_vftable[];
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* BSDirectAtCapturePoseModifier_ctor_void(Object* apArg1)
+void* BSDirectAtCapturePoseModifier_ctor(Object* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x81);
     apArg1->m50 = 1;
@@ -33,7 +33,7 @@ void* BSDirectAtCapturePoseModifier_ctor_void(Object* apArg1)
     (&apArg1->m5c)[0] = 0x0; apArg1->m5c_hi = 0x0;
     return apArg1;
 }
-}   // namespace ns_BSDirectAtCapturePoseModifier_ctor_void
+}   // namespace ns_BSDirectAtCapturePoseModifier_ctor
 
 // @f4 0x141f65240
 namespace ns_BSDirectAtCapturePoseModifier_ctor_hkFinishLoadedObjectFlag {
@@ -75,7 +75,7 @@ BSDirectAtCapturePoseModifier::BSDirectAtCapturePoseModifier(hkFinishLoadedObjec
 namespace ns_BSDirectAtCapturePoseModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSDirectAtCapturePoseModifier_ctor_BSDirectAtCapturePoseModifier(void* mem, void* arg);
+extern "C" void* BSDirectAtCapturePoseModifier_ctor_2(void* mem, void* arg);
 
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
@@ -92,7 +92,7 @@ struct hkMemoryRouter {
 void* AllocAndConstruct(void* arg) {
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* mem = router->m_heap->blockAlloc(0x60);
-    return mem ? BSDirectAtCapturePoseModifier_ctor_BSDirectAtCapturePoseModifier(mem, arg) : 0;
+    return mem ? BSDirectAtCapturePoseModifier_ctor_2(mem, arg) : 0;
 }
 }   // namespace ns_BSDirectAtCapturePoseModifier_cloneNode
 
@@ -150,15 +150,15 @@ class BSDirectAtCapturePoseModifier;
 
 extern char hkContainerHeapAllocator_s_alloc;  // the bone set
 
-void hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(void* context, void* set, int64_t bone, int count);
+void hkMapBase_insert_uint64(void* context, void* set, int64_t bone, int count);
 
 // src: RTTI (slot 21 of BSDirectAtCapturePoseModifier's vtable); the function's name is not known. Registers the
-// modifier's bone (+0x58, when valid) in the context with hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64.
+// modifier's bone (+0x58, when valid) in the context with hkMapBase_insert_uint64.
 void BSDirectAtCapturePoseModifier_getActiveEvents(BSDirectAtCapturePoseModifier* object, void* context)
 {
     int bone = *reinterpret_cast<int*>(reinterpret_cast<char*>(object) + 0x58);
     if (bone >= 0) {
-        hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(context, &hkContainerHeapAllocator_s_alloc, bone, 1);
+        hkMapBase_insert_uint64(context, &hkContainerHeapAllocator_s_alloc, bone, 1);
     }
 }
 }   // namespace ns_BSDirectAtCapturePoseModifier_getActiveEvents
@@ -183,7 +183,7 @@ void BSDirectAtCapturePoseModifier_handleEvent(BSDirectAtCapturePoseModifier* ob
 }   // namespace ns_BSDirectAtCapturePoseModifier_handleEvent
 
 // @f4 0x141f656e0
-namespace ns_BSDirectAtCapturePoseModifier_ctor_BSDirectAtCapturePoseModifier {
+namespace ns_BSDirectAtCapturePoseModifier_ctor_2 {
 // src: RTTI (BSDirectAtCapturePoseModifier vftable at 0x142ea4678); copy
 // constructor of the Havok behavior modifier.
 
@@ -191,7 +191,7 @@ extern "C" char hkbModifier_vftable[];  // ??_7hkbModifier@@6B@
 extern "C" char BSDirectAtCapturePoseModifier_vftable[];  // ??_7BSDirectAtCapturePoseModifier@@6B@
 
 // Base node copy constructor.
-extern "C" void hkbNode_ctor_hkbNode(void* self, const void* other);
+extern "C" void hkbNode_ctor(void* self, const void* other);
 
 struct hkbNode
 {
@@ -199,7 +199,7 @@ struct hkbNode
 
     hkbNode(const hkbNode& other)
     {
-        hkbNode_ctor_hkbNode(this, &other);
+        hkbNode_ctor(this, &other);
     }
 };
 
@@ -234,7 +234,7 @@ BSDirectAtCapturePoseModifier::BSDirectAtCapturePoseModifier(
     m_bFlag5c = other.m_bFlag5c;
     m_bFlag5d = other.m_bFlag5d;
 }
-}   // namespace ns_BSDirectAtCapturePoseModifier_ctor_BSDirectAtCapturePoseModifier
+}   // namespace ns_BSDirectAtCapturePoseModifier_ctor_2
 
 // @f4 0x141f65750
 namespace ns_BSDirectAtCapturePoseModifier_operator_new {

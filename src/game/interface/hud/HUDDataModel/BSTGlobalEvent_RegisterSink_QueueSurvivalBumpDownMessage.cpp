@@ -89,16 +89,16 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage >* BSTGlobalEvent_EventSource_QueueSurvivalBumpDownMessage_ctor(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage >* BSTSingletonSDMBase_pinstanceS_177;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_76[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage >* BSTSingletonSDMBase_pinstanceS_QueueSurvivalBumpDownMessage;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_QueueSurvivalBumpDownMessage[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<QueueSurvivalBumpDownMessage >(BSTEventSink<QueueSurvivalBumpDownMessage >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_177) {
-        BSTSingletonSDMBase_pinstanceS_177 = BSTGlobalEvent_EventSource_QueueSurvivalBumpDownMessage_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_76, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_QueueSurvivalBumpDownMessage) {
+        BSTSingletonSDMBase_pinstanceS_QueueSurvivalBumpDownMessage = BSTGlobalEvent_EventSource_QueueSurvivalBumpDownMessage_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_QueueSurvivalBumpDownMessage, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_177->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_QueueSurvivalBumpDownMessage->RegisterSink(sink);
 }

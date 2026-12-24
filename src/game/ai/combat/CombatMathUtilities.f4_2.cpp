@@ -9,7 +9,7 @@
 
 // @f4 0x140943830
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_23 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_3 {
 // CombatMathUtilities::CheckIntersection<SweptShape<SweptShape<AABB>>,Point>: GJK intersection test of a twice-swept box
 // and a point. Port of the matched CheckIntersection<SweptShape<Capsule>,Point> (0x1409603d0) and the
 // SweptShape<AABB> loops of earlier contributors (0x140959300, 0x140959850): the inner swept support 0x1409382c0 is
@@ -196,12 +196,12 @@ bool CheckIntersection(const SweptShape<SweptShape<AABB> > &arShape1, const Poin
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_23
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_3
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140958eb0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_152 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_6 {
 // CombatMathUtilities::CheckIntersection<SweptShape<AABB>,Box>: GJK intersection test (port of the Cone twin).
 // Builds on the SweptShape<AABB>,Box near miss (byte-identical apart from the call) and earlier contributors' recipes.
 // CalculateSupport<AABB>(SweptShape) is called out of line at the first push and inlined in the loop: the loop site uses
@@ -390,12 +390,12 @@ bool CheckIntersection(const SweptShape<AABB> &arShape1, const Box &arShape2) {
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_152
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140959850
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_154 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_6 {
 // CombatMathUtilities::CheckIntersection<SweptShape<AABB>,Cone>: GJK intersection test.
 // Builds on the SweptShape<AABB>,Box near miss (byte-identical apart from the call) and earlier contributors' recipes.
 // CalculateSupport<AABB>(SweptShape) is called out of line at the first push and inlined in the loop: the loop site uses
@@ -586,12 +586,12 @@ bool CheckIntersection(const SweptShape<AABB> &arShape1, const Cone &arShape2) {
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_154
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140959ca0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_155 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_6 {
 // CombatMathUtilities::CheckIntersection<SweptShape<AABB>,HalfSpace>: GJK intersection test.
 // Builds on the SweptShape<AABB>,Box near miss (byte-identical apart from the call) and earlier contributors' recipes.
 // CalculateSupport<AABB>(SweptShape) is called out of line at the first push and inlined in the loop: the loop site uses
@@ -782,5 +782,5 @@ bool CheckIntersection(const SweptShape<AABB> &arShape1, const HalfSpace &arShap
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_155
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

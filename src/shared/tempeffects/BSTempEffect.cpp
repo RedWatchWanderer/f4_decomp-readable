@@ -10,17 +10,17 @@
 // @f4 0x14072e410
 namespace ns_ITempEffectFactory_GetFactory {
 extern "C" void* memset_2(void* dest, int value, size_t count);
-extern "C" uint8_t bTempEffectFactoriesInitialized_BSTempEffect;
-extern "C" uint64_t pTempEffectFactoriesA_BSTempEffect[12];
+extern "C" uint8_t bTempEffectFactoriesInitialized;
+extern "C" uint64_t pTempEffectFactoriesA[12];
 
 extern "C" void* ITempEffectFactory_GetFactory(uint8_t index)
 {
-    if (bTempEffectFactoriesInitialized_BSTempEffect == 0) {
-        memset_2(pTempEffectFactoriesA_BSTempEffect, 0, 0x60);
-        bTempEffectFactoriesInitialized_BSTempEffect = 1;
+    if (bTempEffectFactoriesInitialized == 0) {
+        memset_2(pTempEffectFactoriesA, 0, 0x60);
+        bTempEffectFactoriesInitialized = 1;
     }
     if (index < 0xC) {
-        return reinterpret_cast<void*>(pTempEffectFactoriesA_BSTempEffect[index]);
+        return reinterpret_cast<void*>(pTempEffectFactoriesA[index]);
     }
     return nullptr;
 }
@@ -29,17 +29,17 @@ extern "C" void* ITempEffectFactory_GetFactory(uint8_t index)
 // @f4 0x14072e470
 namespace ns_ITempEffectFactory_RegisterFactory {
 extern "C" void* memset_2(void* dest, int value, size_t count);
-extern "C" uint8_t bTempEffectFactoriesInitialized_BSTempEffect;
-extern "C" void* pTempEffectFactoriesA_BSTempEffect;
+extern "C" uint8_t bTempEffectFactoriesInitialized;
+extern "C" void* pTempEffectFactoriesA;
 
 extern "C" void ITempEffectFactory_RegisterFactory(uint8_t index, void* value)
 {
-    if (bTempEffectFactoriesInitialized_BSTempEffect == 0) {
-        memset_2(&pTempEffectFactoriesA_BSTempEffect, 0, 0x60);
-        bTempEffectFactoriesInitialized_BSTempEffect = 1;
+    if (bTempEffectFactoriesInitialized == 0) {
+        memset_2(&pTempEffectFactoriesA, 0, 0x60);
+        bTempEffectFactoriesInitialized = 1;
     }
     if (index < 0xC) {
-        reinterpret_cast<void**>(&pTempEffectFactoriesA_BSTempEffect)[index] = value;
+        reinterpret_cast<void**>(&pTempEffectFactoriesA)[index] = value;
     }
 }
 }   // namespace ns_ITempEffectFactory_RegisterFactory
@@ -47,23 +47,23 @@ extern "C" void ITempEffectFactory_RegisterFactory(uint8_t index, void* value)
 // @f4 0x14072e4d0
 namespace ns_ITempEffectFactory_UnregisterFactory {
 extern "C" void* memset_2(void* dest, int value, size_t count);
-extern "C" uint8_t bTempEffectFactoriesInitialized_BSTempEffect;
-extern "C" uint8_t pTempEffectFactoriesA_BSTempEffect;
+extern "C" uint8_t bTempEffectFactoriesInitialized;
+extern "C" uint8_t pTempEffectFactoriesA;
 
 extern "C" void ITempEffectFactory_UnregisterFactory(uint8_t index)
 {
-    if (bTempEffectFactoriesInitialized_BSTempEffect == 0) {
-        memset_2(&pTempEffectFactoriesA_BSTempEffect, 0, 0x60);
-        bTempEffectFactoriesInitialized_BSTempEffect = 1;
+    if (bTempEffectFactoriesInitialized == 0) {
+        memset_2(&pTempEffectFactoriesA, 0, 0x60);
+        bTempEffectFactoriesInitialized = 1;
     }
     if (index < 0xC) {
-        *reinterpret_cast<uint64_t*>(&pTempEffectFactoriesA_BSTempEffect + index * 8) = 0;
+        *reinterpret_cast<uint64_t*>(&pTempEffectFactoriesA + index * 8) = 0;
     }
 }
 }   // namespace ns_ITempEffectFactory_UnregisterFactory
 
 // @f4 0x14072e530
-namespace ns_BSTempEffect_ctor_void {
+namespace ns_BSTempEffect_ctor {
 struct Object
 {
 	void** pVtable;
@@ -79,7 +79,7 @@ struct Object
 extern void* BSTempEffect_vftable[];
 void NiObject_ctor(Object* apThis);
 
-Object* BSTempEffect_ctor_void(Object* apThis)
+Object* BSTempEffect_ctor(Object* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = BSTempEffect_vftable;
@@ -90,10 +90,10 @@ Object* BSTempEffect_ctor_void(Object* apThis)
 	apThis->u28 = 0;
 	return apThis;
 }
-}   // namespace ns_BSTempEffect_ctor_void
+}   // namespace ns_BSTempEffect_ctor
 
 // @f4 0x14072e570
-namespace ns_BSTempEffect_ctor_TESObjectCELL_float {
+namespace ns_BSTempEffect_ctor_TESObjectCELL {
 struct Object;
 
 struct Object
@@ -113,7 +113,7 @@ extern unsigned int BSTempEffect_uiNextID;
 extern void* BSTempEffect_vftable[];
 void NiObject_ctor();
 
-Object* BSTempEffect_ctor_TESObjectCELL_float(Object* apThis, unsigned __int64 auiArg1, float afArg2)
+Object* BSTempEffect_ctor_TESObjectCELL(Object* apThis, unsigned __int64 auiArg1, float afArg2)
 {
 	NiObject_ctor();
 	apThis->u18 = auiArg1;
@@ -125,7 +125,7 @@ Object* BSTempEffect_ctor_TESObjectCELL_float(Object* apThis, unsigned __int64 a
 	BSTempEffect_uiNextID = (BSTempEffect_uiNextID + 1) == 0xffffffff ? 1 : (BSTempEffect_uiNextID + 1);
 	return apThis;
 }
-}   // namespace ns_BSTempEffect_ctor_TESObjectCELL_float
+}   // namespace ns_BSTempEffect_ctor_TESObjectCELL
 
 // @f4 0x14072e5f0
 namespace ns_BSTempEffect_dtor {
@@ -314,18 +314,18 @@ public:
 };
 uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 
-extern uint8_t bTempEffectFactoriesInitialized_BSTempEffect;
-extern unsigned char pTempEffectFactoriesA_BSTempEffect[];
+extern uint8_t bTempEffectFactoriesInitialized;
+extern unsigned char pTempEffectFactoriesA[];
 
 uint64_t BSTempEffect_CreateEffectForLoadGame(uint32_t arg1)
 {
-    const uint8_t value101 = bTempEffectFactoriesInitialized_BSTempEffect;
+    const uint8_t value101 = bTempEffectFactoriesInitialized;
     if (!(value101 != 0)) {
-        memset_2(reinterpret_cast<uintptr_t>(pTempEffectFactoriesA_BSTempEffect), 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x60));
-        bTempEffectFactoriesInitialized_BSTempEffect = 1;
+        memset_2(reinterpret_cast<uintptr_t>(pTempEffectFactoriesA), 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x60));
+        bTempEffectFactoriesInitialized = 1;
     }
     if (!(static_cast<uint8_t>(arg1) >= 12)) {
-        const uint64_t value571 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(pTempEffectFactoriesA_BSTempEffect) + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg1))) * 8));
+        const uint64_t value571 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(pTempEffectFactoriesA) + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg1))) * 8));
         if (!(value571 == 0)) {
             const uint64_t value661 = *reinterpret_cast<const uint64_t*>(value571);
             return reinterpret_cast<DispatchInterface_4f*>(value571)->Invoke();
@@ -468,34 +468,34 @@ void BSTempEffect_HandleDeferredDelete(Object* apThis)
 }   // namespace ns_BSTempEffect_HandleDeferredDelete
 
 // @f4 0x14072e8a0
-namespace ns_lambda_36026d71_ctor {
-void* lambda_36026d71_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_lambda_36026d71_ctor
+namespace ns_BSTempEffect_lambda_36026d71_ctor {
+void* BSTempEffect_lambda_36026d71_ctor(void** self, void* value) { *self = value; return self; }
+}   // namespace ns_BSTempEffect_lambda_36026d71_ctor
 
 // @f4 0x14072e8b0
-namespace ns_lambda_36026d71_operator_call {
-void BSResource_EntryDBBase_ReleaseEntry_BGSAIWorldLocation(void*);
+namespace ns_BSTempEffect_lambda_36026d71_operator_call {
+void BSResource_EntryDBBase_ReleaseEntry_BGSTerrainVisibilityDataDB(void*);
 
-void lambda_36026d71_operator_call(void* apArg1)
+void BSTempEffect_lambda_36026d71_operator_call(void* apArg1)
 {
-    BSResource_EntryDBBase_ReleaseEntry_BGSAIWorldLocation(*(void**)apArg1);
+    BSResource_EntryDBBase_ReleaseEntry_BGSTerrainVisibilityDataDB(*(void**)apArg1);
 }
-}   // namespace ns_lambda_36026d71_operator_call
+}   // namespace ns_BSTempEffect_lambda_36026d71_operator_call
 
 // @f4 0x14072e8c0
-namespace ns_lambda_d22cca8f_ctor {
-void* lambda_d22cca8f_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_lambda_d22cca8f_ctor
+namespace ns_BSTempEffect_lambda_d22cca8f_ctor {
+void* BSTempEffect_lambda_d22cca8f_ctor(void** self, void* value) { *self = value; return self; }
+}   // namespace ns_BSTempEffect_lambda_d22cca8f_ctor
 
 // @f4 0x14072e8d0
-namespace ns_lambda_d22cca8f_operator_call {
-void BSResource_EntryDBBase_ReleaseEntry_BGSAIWorldLocation_3(void*);
+namespace ns_BSTempEffect_lambda_d22cca8f_operator_call {
+void BSResource_EntryDBBase_ReleaseEntry_BSPrecomputedVisibility(void*);
 
-void lambda_d22cca8f_operator_call(void* apArg1)
+void BSTempEffect_lambda_d22cca8f_operator_call(void* apArg1)
 {
-    BSResource_EntryDBBase_ReleaseEntry_BGSAIWorldLocation_3(*(void**)apArg1);
+    BSResource_EntryDBBase_ReleaseEntry_BSPrecomputedVisibility(*(void**)apArg1);
 }
-}   // namespace ns_lambda_d22cca8f_operator_call
+}   // namespace ns_BSTempEffect_lambda_d22cca8f_operator_call
 
 // @f4 0x14072e8e0
 namespace ns_ConcreteTempEffectFactory_BSTempEffect_1_ctor {
@@ -507,18 +507,18 @@ struct Object
 };
 
 extern unsigned char ConcreteTempEffectFactory_BSTempEffect_1_vftable[];
-extern unsigned char bTempEffectFactoriesInitialized_BSTempEffect;
-extern unsigned char pTempEffectFactoriesA_BSTempEffect[];
+extern unsigned char bTempEffectFactoriesInitialized;
+extern unsigned char pTempEffectFactoriesA[];
 extern void* pTempEffectFactoriesA_1;
 void memset_2(void*, int, int);
 
 void* ConcreteTempEffectFactory_BSTempEffect_1_ctor(Object* __restrict apArg1)
 {
     apArg1->m0 = ConcreteTempEffectFactory_BSTempEffect_1_vftable;
-    if (!bTempEffectFactoriesInitialized_BSTempEffect)
+    if (!bTempEffectFactoriesInitialized)
     {
-        memset_2(pTempEffectFactoriesA_BSTempEffect, 0, 0x60 + 0);
-        bTempEffectFactoriesInitialized_BSTempEffect = 1;
+        memset_2(pTempEffectFactoriesA, 0, 0x60 + 0);
+        bTempEffectFactoriesInitialized = 1;
         pTempEffectFactoriesA_1 = apArg1;
         return apArg1;
     }
@@ -531,8 +531,8 @@ void* ConcreteTempEffectFactory_BSTempEffect_1_ctor(Object* __restrict apArg1)
 namespace ns_ConcreteTempEffectFactory_BSTempEffect_4_ctor {
 extern "C" void* ConcreteTempEffectFactory_BSTempEffect_4_vftable;
 extern "C" void memset_2(void* dst, int value, size_t size);
-extern "C" char bTempEffectFactoriesInitialized_BSTempEffect;
-extern "C" char pTempEffectFactoriesA_BSTempEffect;
+extern "C" char bTempEffectFactoriesInitialized;
+extern "C" char pTempEffectFactoriesA;
 extern "C" void* pTempEffectFactoriesA_4;
 
 struct ConcreteTempEffectFactory {
@@ -541,10 +541,10 @@ struct ConcreteTempEffectFactory {
 
 extern "C" ConcreteTempEffectFactory* ConcreteTempEffectFactory_BSTempEffect_4_ctor(ConcreteTempEffectFactory* self)
 {
-    if (bTempEffectFactoriesInitialized_BSTempEffect == 0) {
+    if (bTempEffectFactoriesInitialized == 0) {
         self->vtable = &ConcreteTempEffectFactory_BSTempEffect_4_vftable;
-        memset_2(&pTempEffectFactoriesA_BSTempEffect, 0, 0x60);
-        bTempEffectFactoriesInitialized_BSTempEffect = 1;
+        memset_2(&pTempEffectFactoriesA, 0, 0x60);
+        bTempEffectFactoriesInitialized = 1;
         pTempEffectFactoriesA_4 = self;
     } else {
         self->vtable = &ConcreteTempEffectFactory_BSTempEffect_4_vftable;
@@ -564,18 +564,18 @@ struct Object
 };
 
 extern unsigned char ConcreteTempEffectFactory_BSTempEffect_5_vftable[];
-extern unsigned char bTempEffectFactoriesInitialized_BSTempEffect;
-extern unsigned char pTempEffectFactoriesA_BSTempEffect[];
+extern unsigned char bTempEffectFactoriesInitialized;
+extern unsigned char pTempEffectFactoriesA[];
 extern void* pTempEffectFactoriesA_5;
 void memset_2(void*, int, int);
 
 void* ConcreteTempEffectFactory_BSTempEffect_5_ctor(Object* __restrict apArg1)
 {
     apArg1->m0 = ConcreteTempEffectFactory_BSTempEffect_5_vftable;
-    if (!bTempEffectFactoriesInitialized_BSTempEffect)
+    if (!bTempEffectFactoriesInitialized)
     {
-        memset_2(pTempEffectFactoriesA_BSTempEffect, 0, 0x60 + 0);
-        bTempEffectFactoriesInitialized_BSTempEffect = 1;
+        memset_2(pTempEffectFactoriesA, 0, 0x60 + 0);
+        bTempEffectFactoriesInitialized = 1;
         pTempEffectFactoriesA_5 = apArg1;
         return apArg1;
     }
@@ -594,18 +594,18 @@ struct Object
 };
 
 extern unsigned char ConcreteTempEffectFactory_BSTempEffect_7_vftable[];
-extern unsigned char bTempEffectFactoriesInitialized_BSTempEffect;
-extern unsigned char pTempEffectFactoriesA_BSTempEffect[];
+extern unsigned char bTempEffectFactoriesInitialized;
+extern unsigned char pTempEffectFactoriesA[];
 extern void* pTempEffectFactoriesA_7;
 void memset_2(void*, int, int);
 
 void* ConcreteTempEffectFactory_BSTempEffect_7_ctor(Object* __restrict apArg1)
 {
     apArg1->m0 = ConcreteTempEffectFactory_BSTempEffect_7_vftable;
-    if (!bTempEffectFactoriesInitialized_BSTempEffect)
+    if (!bTempEffectFactoriesInitialized)
     {
-        memset_2(pTempEffectFactoriesA_BSTempEffect, 0, 0x60 + 0);
-        bTempEffectFactoriesInitialized_BSTempEffect = 1;
+        memset_2(pTempEffectFactoriesA, 0, 0x60 + 0);
+        bTempEffectFactoriesInitialized = 1;
         pTempEffectFactoriesA_7 = apArg1;
         return apArg1;
     }
@@ -616,8 +616,8 @@ void* ConcreteTempEffectFactory_BSTempEffect_7_ctor(Object* __restrict apArg1)
 
 // @f4 0x14072ea60
 namespace ns_ConcreteTempEffectFactory_BSTempEffect_1_dtor {
-extern unsigned char bTempEffectFactoriesInitialized_BSTempEffect;
-extern unsigned char pTempEffectFactoriesA_BSTempEffect[];
+extern unsigned char bTempEffectFactoriesInitialized;
+extern unsigned char pTempEffectFactoriesA[];
 extern unsigned char pTempEffectFactoriesA_1[];
 extern unsigned char ConcreteTempEffectFactory_BSTempEffect_1_vftable[];
 extern unsigned char ITempEffectFactory_vftable[];
@@ -627,10 +627,10 @@ void ConcreteTempEffectFactory_BSTempEffect_1_dtor(void* __restrict apArg1)
 {
     void* __restrict lValue = ConcreteTempEffectFactory_BSTempEffect_1_vftable;
     *(void**)apArg1 = lValue;
-    if (bTempEffectFactoriesInitialized_BSTempEffect == 0)
+    if (bTempEffectFactoriesInitialized == 0)
     {
-        memset(pTempEffectFactoriesA_BSTempEffect, 0, 0x60);
-        bTempEffectFactoriesInitialized_BSTempEffect = 1;
+        memset(pTempEffectFactoriesA, 0, 0x60);
+        bTempEffectFactoriesInitialized = 1;
     }
     lValue = ITempEffectFactory_vftable;
     *(void**)pTempEffectFactoriesA_1 = 0;
@@ -648,8 +648,8 @@ extern char ITempEffectFactory_vftable[];
 
 // The one-time initialisation guard, the zeroed static block it protects and
 // the singleton slot cleared on every construction.  src: data references
-extern char bTempEffectFactoriesInitialized_BSTempEffect;
-extern char pTempEffectFactoriesA_BSTempEffect[0x60];
+extern char bTempEffectFactoriesInitialized;
+extern char pTempEffectFactoriesA[0x60];
 extern void* pTempEffectFactoriesA_4;
 
 // Construct a temporary-effect factory.  The concrete vtable is written before
@@ -657,9 +657,9 @@ extern void* pTempEffectFactoriesA_4;
 // vtable is written after the singleton slot is cleared.
 void ConcreteTempEffectFactory_BSTempEffect_4_dtor(void** self)
 {
-    if (bTempEffectFactoriesInitialized_BSTempEffect == 0 ? (*self = ConcreteTempEffectFactory_BSTempEffect_4_vftable, true) : (*self = ConcreteTempEffectFactory_BSTempEffect_4_vftable, false)) {
-        memset(pTempEffectFactoriesA_BSTempEffect, 0, 0x60);
-        bTempEffectFactoriesInitialized_BSTempEffect = 1;
+    if (bTempEffectFactoriesInitialized == 0 ? (*self = ConcreteTempEffectFactory_BSTempEffect_4_vftable, true) : (*self = ConcreteTempEffectFactory_BSTempEffect_4_vftable, false)) {
+        memset(pTempEffectFactoriesA, 0, 0x60);
+        bTempEffectFactoriesInitialized = 1;
     }
     pTempEffectFactoriesA_4 = 0;
     *self = ITempEffectFactory_vftable;
@@ -668,8 +668,8 @@ void ConcreteTempEffectFactory_BSTempEffect_4_dtor(void** self)
 
 // @f4 0x14072eb00
 namespace ns_ConcreteTempEffectFactory_BSTempEffect_5_dtor {
-extern unsigned char bTempEffectFactoriesInitialized_BSTempEffect;
-extern unsigned char pTempEffectFactoriesA_BSTempEffect[];
+extern unsigned char bTempEffectFactoriesInitialized;
+extern unsigned char pTempEffectFactoriesA[];
 extern unsigned char pTempEffectFactoriesA_5[];
 extern unsigned char ConcreteTempEffectFactory_BSTempEffect_5_vftable[];
 extern unsigned char ITempEffectFactory_vftable[];
@@ -679,10 +679,10 @@ void ConcreteTempEffectFactory_BSTempEffect_5_dtor(void* __restrict apArg1)
 {
     void* __restrict lValue = ConcreteTempEffectFactory_BSTempEffect_5_vftable;
     *(void**)apArg1 = lValue;
-    if (bTempEffectFactoriesInitialized_BSTempEffect == 0)
+    if (bTempEffectFactoriesInitialized == 0)
     {
-        memset(pTempEffectFactoriesA_BSTempEffect, 0, 0x60);
-        bTempEffectFactoriesInitialized_BSTempEffect = 1;
+        memset(pTempEffectFactoriesA, 0, 0x60);
+        bTempEffectFactoriesInitialized = 1;
     }
     lValue = ITempEffectFactory_vftable;
     *(void**)pTempEffectFactoriesA_5 = 0;
@@ -692,8 +692,8 @@ void ConcreteTempEffectFactory_BSTempEffect_5_dtor(void* __restrict apArg1)
 
 // @f4 0x14072eb50
 namespace ns_ConcreteTempEffectFactory_BSTempEffect_7_dtor {
-extern unsigned char bTempEffectFactoriesInitialized_BSTempEffect;
-extern unsigned char pTempEffectFactoriesA_BSTempEffect[];
+extern unsigned char bTempEffectFactoriesInitialized;
+extern unsigned char pTempEffectFactoriesA[];
 extern unsigned char pTempEffectFactoriesA_7[];
 extern unsigned char ConcreteTempEffectFactory_BSTempEffect_7_vftable[];
 extern unsigned char ITempEffectFactory_vftable[];
@@ -703,10 +703,10 @@ void ConcreteTempEffectFactory_BSTempEffect_7_dtor(void* __restrict apArg1)
 {
     void* __restrict lValue = ConcreteTempEffectFactory_BSTempEffect_7_vftable;
     *(void**)apArg1 = lValue;
-    if (bTempEffectFactoriesInitialized_BSTempEffect == 0)
+    if (bTempEffectFactoriesInitialized == 0)
     {
-        memset(pTempEffectFactoriesA_BSTempEffect, 0, 0x60);
-        bTempEffectFactoriesInitialized_BSTempEffect = 1;
+        memset(pTempEffectFactoriesA, 0, 0x60);
+        bTempEffectFactoriesInitialized = 1;
     }
     lValue = ITempEffectFactory_vftable;
     *(void**)pTempEffectFactoriesA_7 = 0;
@@ -727,8 +727,8 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char ITempEffectFactory_vftable[];
 extern uint8_t ConcreteTempEffectFactory_BSTempEffect_1_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned char bTempEffectFactoriesInitialized_BSTempEffect;
-extern unsigned char pTempEffectFactoriesA_BSTempEffect[];
+extern unsigned char bTempEffectFactoriesInitialized;
+extern unsigned char pTempEffectFactoriesA[];
 extern void* pTempEffectFactoriesA_1;
 void* MemoryManager_Deallocate(void*, Object*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
@@ -737,10 +737,10 @@ void* memset_2(void*, int, int);
 Object* ConcreteTempEffectFactory_BSTempEffect_1_scalar_deleting_dtor(Object* __restrict apArg1, int apArg2)
 {
     apArg1->m0 = ConcreteTempEffectFactory_BSTempEffect_1_vftable;
-    if (!bTempEffectFactoriesInitialized_BSTempEffect)
+    if (!bTempEffectFactoriesInitialized)
     {
-        memset_2(pTempEffectFactoriesA_BSTempEffect, 0, 0 + 0x60);
-        bTempEffectFactoriesInitialized_BSTempEffect = 1;
+        memset_2(pTempEffectFactoriesA, 0, 0 + 0x60);
+        bTempEffectFactoriesInitialized = 1;
     }
     pTempEffectFactoriesA_1 = 0;
     apArg1->m0 = ITempEffectFactory_vftable;
@@ -765,8 +765,8 @@ extern char ConcreteTempEffectFactory_BSTempEffect_4_vftable[];
 extern char ITempEffectFactory_vftable[];
 
 // The one-time initialisation guard and the zeroed static block it protects.  src: data references
-extern char bTempEffectFactoriesInitialized_BSTempEffect;
-extern char pTempEffectFactoriesA_BSTempEffect[0x60];
+extern char bTempEffectFactoriesInitialized;
+extern char pTempEffectFactoriesA[0x60];
 // The singleton slot cleared on every construction.  src: data references
 extern void* pTempEffectFactoriesA_4;
 
@@ -783,9 +783,9 @@ void MemoryManager_Deallocate(void* manager, void* factory, void* reserved);
 // vtable is written after the singleton slot is cleared.
 void* ConcreteTempEffectFactory_BSTempEffect_5_scalar_deleting_dtor(void** self, uint32_t registerFactory)
 {
-    if (bTempEffectFactoriesInitialized_BSTempEffect == 0 ? (*self = ConcreteTempEffectFactory_BSTempEffect_4_vftable, true) : (*self = ConcreteTempEffectFactory_BSTempEffect_4_vftable, false)) {
-        memset(pTempEffectFactoriesA_BSTempEffect, 0, 0x60);
-        bTempEffectFactoriesInitialized_BSTempEffect = 1;
+    if (bTempEffectFactoriesInitialized == 0 ? (*self = ConcreteTempEffectFactory_BSTempEffect_4_vftable, true) : (*self = ConcreteTempEffectFactory_BSTempEffect_4_vftable, false)) {
+        memset(pTempEffectFactoriesA, 0, 0x60);
+        bTempEffectFactoriesInitialized = 1;
     }
     pTempEffectFactoriesA_4 = 0;
     *self = ITempEffectFactory_vftable;
@@ -808,8 +808,8 @@ extern char ConcreteTempEffectFactory_BSTempEffect_5_vftable[];
 extern char ITempEffectFactory_vftable[];
 
 // The one-time initialisation guard and the zeroed static block it protects.  src: data references
-extern char bTempEffectFactoriesInitialized_BSTempEffect;
-extern char pTempEffectFactoriesA_BSTempEffect[0x60];
+extern char bTempEffectFactoriesInitialized;
+extern char pTempEffectFactoriesA[0x60];
 // The singleton slot cleared on every construction.  src: data references
 extern void* pTempEffectFactoriesA_5;
 
@@ -826,9 +826,9 @@ void MemoryManager_Deallocate(void* manager, void* factory, void* reserved);
 // vtable is written after the singleton slot is cleared.
 void* ConcreteTempEffectFactory_BSTempEffect_5_scalar_deleting_dtor(void** self, uint32_t registerFactory)
 {
-    if (bTempEffectFactoriesInitialized_BSTempEffect == 0 ? (*self = ConcreteTempEffectFactory_BSTempEffect_5_vftable, true) : (*self = ConcreteTempEffectFactory_BSTempEffect_5_vftable, false)) {
-        memset(pTempEffectFactoriesA_BSTempEffect, 0, 0x60);
-        bTempEffectFactoriesInitialized_BSTempEffect = 1;
+    if (bTempEffectFactoriesInitialized == 0 ? (*self = ConcreteTempEffectFactory_BSTempEffect_5_vftable, true) : (*self = ConcreteTempEffectFactory_BSTempEffect_5_vftable, false)) {
+        memset(pTempEffectFactoriesA, 0, 0x60);
+        bTempEffectFactoriesInitialized = 1;
     }
     pTempEffectFactoriesA_5 = 0;
     *self = ITempEffectFactory_vftable;
@@ -844,8 +844,8 @@ void* ConcreteTempEffectFactory_BSTempEffect_5_scalar_deleting_dtor(void** self,
 
 // @f4 0x14072ed80
 namespace ns_ConcreteTempEffectFactory_BSTempEffect_7_scalar_deleting_dtor {
-extern uint8_t bTempEffectFactoriesInitialized_BSTempEffect;
-extern uint8_t pTempEffectFactoriesA_BSTempEffect[0x60];
+extern uint8_t bTempEffectFactoriesInitialized;
+extern uint8_t pTempEffectFactoriesA[0x60];
 extern void* pTempEffectFactoriesA_7;
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -863,9 +863,9 @@ EffectFactory* ConcreteTempEffectFactory_BSTempEffect_7_scalar_deleting_dtor(Eff
 {
     object->vtable = ConcreteTempEffectFactory_BSTempEffect_7_vftable;
 
-    if (bTempEffectFactoriesInitialized_BSTempEffect == 0) {
-        memset_2(pTempEffectFactoriesA_BSTempEffect, 0, 0x60);
-        bTempEffectFactoriesInitialized_BSTempEffect = 1;
+    if (bTempEffectFactoriesInitialized == 0) {
+        memset_2(pTempEffectFactoriesA, 0, 0x60);
+        bTempEffectFactoriesInitialized = 1;
     }
 
     pTempEffectFactoriesA_7 = 0;
@@ -1145,17 +1145,17 @@ uint32_t BSTempEffect::GetType()
 namespace ns_InitializeFactories_BSTempEffect {
 uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 
-extern uint8_t bTempEffectFactoriesInitialized_BSTempEffect;
-extern unsigned char pTempEffectFactoriesA_BSTempEffect[];
+extern uint8_t bTempEffectFactoriesInitialized;
+extern unsigned char pTempEffectFactoriesA[];
 
 void InitializeFactories_BSTempEffect()
 {
-    const uint8_t value1 = bTempEffectFactoriesInitialized_BSTempEffect;
+    const uint8_t value1 = bTempEffectFactoriesInitialized;
     if (value1 != 0) {
         return;
     }
-    memset_2(reinterpret_cast<uintptr_t>(pTempEffectFactoriesA_BSTempEffect), 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x60));
-    bTempEffectFactoriesInitialized_BSTempEffect = 1;
+    memset_2(reinterpret_cast<uintptr_t>(pTempEffectFactoriesA), 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x60));
+    bTempEffectFactoriesInitialized = 1;
     return;
 }
 }   // namespace ns_InitializeFactories_BSTempEffect
@@ -1179,8 +1179,8 @@ struct TempEffectRegistry
 };
 struct TempEffectFactory;
 
-extern bool bTempEffectFactoriesInitialized_BSTempEffect;
-extern TempEffectRegistry pTempEffectFactoriesA_BSTempEffect;
+extern bool bTempEffectFactoriesInitialized;
+extern TempEffectRegistry pTempEffectFactoriesA;
 extern TempEffectFactory* pTempEffectFactoriesA_5;
 extern TempEffectFactory sDebrisTempEffectFactory;
 
@@ -1190,10 +1190,10 @@ int atexit_atonexit(void (*cleanup)());
 
 void init_sDebrisTempEffectFactory()
 {
-    if (!bTempEffectFactoriesInitialized_BSTempEffect)
+    if (!bTempEffectFactoriesInitialized)
     {
-        memset_2(&pTempEffectFactoriesA_BSTempEffect, 0, sizeof(pTempEffectFactoriesA_BSTempEffect));
-        bTempEffectFactoriesInitialized_BSTempEffect = true;
+        memset_2(&pTempEffectFactoriesA, 0, sizeof(pTempEffectFactoriesA));
+        bTempEffectFactoriesInitialized = true;
     }
     pTempEffectFactoriesA_5 = &sDebrisTempEffectFactory;
     atexit_atonexit(atexit_sDebrisTempEffectFactory);
@@ -1205,8 +1205,8 @@ namespace ns_init_sDefaultTempEffectFactory {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
-extern uint8_t bTempEffectFactoriesInitialized_BSTempEffect;
-extern unsigned char pTempEffectFactoriesA_BSTempEffect[];
+extern uint8_t bTempEffectFactoriesInitialized;
+extern unsigned char pTempEffectFactoriesA[];
 extern unsigned char sDefaultTempEffectFactory[];
 extern unsigned char* pTempEffectFactoriesA_7;
 
@@ -1215,10 +1215,10 @@ void atexit_atonexit(void (*destructor)());
 
 void init_sDefaultTempEffectFactory()
 {
-    if (bTempEffectFactoriesInitialized_BSTempEffect == 0)
+    if (bTempEffectFactoriesInitialized == 0)
     {
-        memset(pTempEffectFactoriesA_BSTempEffect, 0, 0x60);
-        bTempEffectFactoriesInitialized_BSTempEffect = 1;
+        memset(pTempEffectFactoriesA, 0, 0x60);
+        bTempEffectFactoriesInitialized = 1;
     }
     pTempEffectFactoriesA_7 = sDefaultTempEffectFactory;
     atexit_atonexit(atexit_sDefaultTempEffectFactory);
@@ -1230,9 +1230,9 @@ namespace ns_init_sParticleTempEffectFactory {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
-extern uint8_t bTempEffectFactoriesInitialized_BSTempEffect;
-extern unsigned char pTempEffectFactoriesA_BSTempEffect[];
-extern unsigned char sParticleTempEffectFactory_BSTempEffect[];
+extern uint8_t bTempEffectFactoriesInitialized;
+extern unsigned char pTempEffectFactoriesA[];
+extern unsigned char sParticleTempEffectFactory[];
 extern unsigned char* pTempEffectFactoriesA_4;
 
 void atexit_sParticleTempEffectFactory();
@@ -1240,12 +1240,12 @@ void atexit_atonexit(void (*destructor)());
 
 void init_sParticleTempEffectFactory()
 {
-    if (bTempEffectFactoriesInitialized_BSTempEffect == 0)
+    if (bTempEffectFactoriesInitialized == 0)
     {
-        memset(pTempEffectFactoriesA_BSTempEffect, 0, 0x60);
-        bTempEffectFactoriesInitialized_BSTempEffect = 1;
+        memset(pTempEffectFactoriesA, 0, 0x60);
+        bTempEffectFactoriesInitialized = 1;
     }
-    pTempEffectFactoriesA_4 = sParticleTempEffectFactory_BSTempEffect;
+    pTempEffectFactoriesA_4 = sParticleTempEffectFactory;
     atexit_atonexit(atexit_sParticleTempEffectFactory);
 }
 }   // namespace ns_init_sParticleTempEffectFactory
@@ -1254,9 +1254,9 @@ void init_sParticleTempEffectFactory()
 namespace ns_init_sWeaponBloodTempEffectFactory {
 // Dynamic initializer for sWeaponBloodTempEffectFactory // src: PDB 1.10.155
 
-extern unsigned char bTempEffectFactoriesInitialized_BSTempEffect;  // bTempEffectFactoriesInitialized
-extern unsigned char pTempEffectFactoriesA_BSTempEffect[];  // pTempEffectFactoriesA
-extern __int64 sWeaponBloodTempEffectFactory_BSTempEffect[];  // factory pointer array
+extern unsigned char bTempEffectFactoriesInitialized;  // bTempEffectFactoriesInitialized
+extern unsigned char pTempEffectFactoriesA[];  // pTempEffectFactoriesA
+extern __int64 sWeaponBloodTempEffectFactory[];  // factory pointer array
 extern __int64 pTempEffectFactoriesA_1;  // sWeaponBloodTempEffectFactory
 
 void memset_2(__int64 dst, int src, int len);  // memset_0
@@ -1265,12 +1265,12 @@ void atexit_sWeaponBloodTempEffectFactory(void);  // dynamic atexit destructor f
 
 __int64 init_sWeaponBloodTempEffectFactory(void)
 {
-    if (!bTempEffectFactoriesInitialized_BSTempEffect)
+    if (!bTempEffectFactoriesInitialized)
     {
-        memset_2((__int64)pTempEffectFactoriesA_BSTempEffect, 0, 0x60);
-        bTempEffectFactoriesInitialized_BSTempEffect = 1;
+        memset_2((__int64)pTempEffectFactoriesA, 0, 0x60);
+        bTempEffectFactoriesInitialized = 1;
     }
-    pTempEffectFactoriesA_1 = (__int64)sWeaponBloodTempEffectFactory_BSTempEffect;
+    pTempEffectFactoriesA_1 = (__int64)sWeaponBloodTempEffectFactory;
     return atexit_atonexit((__int64)atexit_sWeaponBloodTempEffectFactory);
 }
 }   // namespace ns_init_sWeaponBloodTempEffectFactory
@@ -1279,17 +1279,17 @@ __int64 init_sWeaponBloodTempEffectFactory(void)
 namespace ns_atexit_sDebrisTempEffectFactory {
 extern "C" void* memset_2(void* dest, int value, size_t count);
 
-extern "C" uint8_t bTempEffectFactoriesInitialized_BSTempEffect;
-extern "C" uint8_t pTempEffectFactoriesA_BSTempEffect[0x60];
+extern "C" uint8_t bTempEffectFactoriesInitialized;
+extern "C" uint8_t pTempEffectFactoriesA[0x60];
 extern "C" uint64_t pTempEffectFactoriesA_5;
 extern "C" uint64_t sDebrisTempEffectFactory;
 extern "C" uint8_t ITempEffectFactory_vftable[];
 
 extern "C" void atexit_sDebrisTempEffectFactory()
 {
-    if (bTempEffectFactoriesInitialized_BSTempEffect == 0) {
-        memset_2(pTempEffectFactoriesA_BSTempEffect, 0, 0x60);
-        bTempEffectFactoriesInitialized_BSTempEffect = 1;
+    if (bTempEffectFactoriesInitialized == 0) {
+        memset_2(pTempEffectFactoriesA, 0, 0x60);
+        bTempEffectFactoriesInitialized = 1;
     }
     pTempEffectFactoriesA_5 = 0;
     sDebrisTempEffectFactory = reinterpret_cast<uint64_t>(ITempEffectFactory_vftable);
@@ -1300,17 +1300,17 @@ extern "C" void atexit_sDebrisTempEffectFactory()
 namespace ns_atexit_sDefaultTempEffectFactory {
 extern "C" void* memset_2(void* dest, int value, size_t count);
 
-extern "C" uint8_t bTempEffectFactoriesInitialized_BSTempEffect;
-extern "C" uint8_t pTempEffectFactoriesA_BSTempEffect[0x60];
+extern "C" uint8_t bTempEffectFactoriesInitialized;
+extern "C" uint8_t pTempEffectFactoriesA[0x60];
 extern "C" uint64_t pTempEffectFactoriesA_7;
 extern "C" uint64_t sDefaultTempEffectFactory;
 extern "C" uint8_t ITempEffectFactory_vftable[];
 
 extern "C" void atexit_sDefaultTempEffectFactory()
 {
-    if (bTempEffectFactoriesInitialized_BSTempEffect == 0) {
-        memset_2(pTempEffectFactoriesA_BSTempEffect, 0, 0x60);
-        bTempEffectFactoriesInitialized_BSTempEffect = 1;
+    if (bTempEffectFactoriesInitialized == 0) {
+        memset_2(pTempEffectFactoriesA, 0, 0x60);
+        bTempEffectFactoriesInitialized = 1;
     }
     pTempEffectFactoriesA_7 = 0;
     sDefaultTempEffectFactory = reinterpret_cast<uint64_t>(ITempEffectFactory_vftable);
@@ -1320,22 +1320,22 @@ extern "C" void atexit_sDefaultTempEffectFactory()
 // @f4 0x142bbd220
 namespace ns_atexit_sParticleTempEffectFactory {
 extern const unsigned char ITempEffectFactory_vftable[];
-extern unsigned __int64 sParticleTempEffectFactory_BSTempEffect;
-extern unsigned char bTempEffectFactoriesInitialized_BSTempEffect;
-extern unsigned char pTempEffectFactoriesA_BSTempEffect[];
+extern unsigned __int64 sParticleTempEffectFactory;
+extern unsigned char bTempEffectFactoriesInitialized;
+extern unsigned char pTempEffectFactoriesA[];
 extern unsigned __int64 pTempEffectFactoriesA_4;
 void memset_2(__int64, int, int);
 
 // dynamic atexit destructor for sParticleTempEffectFactory // src: PDB 1.10.155
 const void* atexit_sParticleTempEffectFactory()
 {
-    if (!bTempEffectFactoriesInitialized_BSTempEffect)
+    if (!bTempEffectFactoriesInitialized)
     {
-        memset_2((__int64)pTempEffectFactoriesA_BSTempEffect, 0, 0x60);
-        bTempEffectFactoriesInitialized_BSTempEffect = 1;
+        memset_2((__int64)pTempEffectFactoriesA, 0, 0x60);
+        bTempEffectFactoriesInitialized = 1;
     }
     pTempEffectFactoriesA_4 = 0;
-    sParticleTempEffectFactory_BSTempEffect = (unsigned __int64)ITempEffectFactory_vftable;
+    sParticleTempEffectFactory = (unsigned __int64)ITempEffectFactory_vftable;
     return ITempEffectFactory_vftable;
 }
 }   // namespace ns_atexit_sParticleTempEffectFactory
@@ -1344,19 +1344,19 @@ const void* atexit_sParticleTempEffectFactory()
 namespace ns_atexit_sWeaponBloodTempEffectFactory {
 extern "C" void* memset_2(void* dest, int value, size_t count);
 
-extern "C" uint8_t bTempEffectFactoriesInitialized_BSTempEffect;
-extern "C" uint8_t pTempEffectFactoriesA_BSTempEffect[0x60];
+extern "C" uint8_t bTempEffectFactoriesInitialized;
+extern "C" uint8_t pTempEffectFactoriesA[0x60];
 extern "C" uint64_t pTempEffectFactoriesA_1;
-extern "C" uint64_t sWeaponBloodTempEffectFactory_BSTempEffect;
+extern "C" uint64_t sWeaponBloodTempEffectFactory;
 extern "C" uint8_t ITempEffectFactory_vftable[];
 
 extern "C" void atexit_sWeaponBloodTempEffectFactory()
 {
-    if (bTempEffectFactoriesInitialized_BSTempEffect == 0) {
-        memset_2(pTempEffectFactoriesA_BSTempEffect, 0, 0x60);
-        bTempEffectFactoriesInitialized_BSTempEffect = 1;
+    if (bTempEffectFactoriesInitialized == 0) {
+        memset_2(pTempEffectFactoriesA, 0, 0x60);
+        bTempEffectFactoriesInitialized = 1;
     }
     pTempEffectFactoriesA_1 = 0;
-    sWeaponBloodTempEffectFactory_BSTempEffect = reinterpret_cast<uint64_t>(ITempEffectFactory_vftable);
+    sWeaponBloodTempEffectFactory = reinterpret_cast<uint64_t>(ITempEffectFactory_vftable);
 }
 }   // namespace ns_atexit_sWeaponBloodTempEffectFactory

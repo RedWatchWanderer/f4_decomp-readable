@@ -233,13 +233,13 @@ struct ConditionCheckParams {
 };
 
 class ConsoleLog;
-extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 class ConsoleLog {
 public:
-  static ConsoleLog *GetSingleton() { return BSTSingletonSDMBase_pinstanceS_54; }
+  static ConsoleLog *GetSingleton() { return BSTSingletonSDMBase_pinstanceS_ConsoleLog; }
   void PrintLine(const char *apFormat, ...) throw();
 };
-extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern PlayerCharacter *pPlayer_2;
 
@@ -383,7 +383,7 @@ class ConsoleLog
 public:
     void PrintLine(const char* apFormat, ...);
 };
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) char Script_m_bSystemOutput;
 
 class Script
@@ -419,7 +419,7 @@ bool Script::LocationHasPlayerOwnedWorkshopConditionFunction(ConditionCheckParam
         }
     }
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("LocationHasPlayerOwnedWorkshop >> %0.0f", afReturnValue);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("LocationHasPlayerOwnedWorkshop >> %0.0f", afReturnValue);
     return true;
 }
 }   // namespace ns_Script_LocationHasPlayerOwnedWorkshopConditionFunction

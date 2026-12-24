@@ -181,8 +181,8 @@ PNG_EXPORTA(96, png_voidp, png_malloc_warn, (png_structp png_ptr,
     png_alloc_size_t size), PNG_ALLOCATED);
 #define PNG_FREE_PCAL 0x0080
 
-// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error_2: the shared symbol map does not name it
-PNG_EXPORTA(102, void, png_error_2,
+// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error: the shared symbol map does not name it
+PNG_EXPORTA(102, void, png_error,
     (png_structp png_ptr, png_const_charp error_message),
     PNG_NORETURN);
 
@@ -666,9 +666,9 @@ PNG_EXTERN int png_check_fp_string PNGARG((png_const_charp string,
 #  define png_debug1(l, m, p1) ((void)0)
 #  define png_debug2(l, m, p1, p2) ((void)0)
 
-// png_set_pCAL (src: libpng 1.5.13 pngset.c): the shared symbol map does not name this function, so it is written under its placeholder png_set_pCAL_2
+// png_set_pCAL (src: libpng 1.5.13 pngset.c): the shared symbol map does not name this function, so it is written under its placeholder png_set_pCAL
 void PNGAPI
-png_set_pCAL_2(png_structp png_ptr, png_infop info_ptr,
+png_set_pCAL(png_structp png_ptr, png_infop info_ptr,
     png_const_charp purpose, png_int_32 X0, png_int_32 X1, int type,
     int nparams, png_const_charp units, png_charpp params)
 {
@@ -688,12 +688,12 @@ png_set_pCAL_2(png_structp png_ptr, png_infop info_ptr,
 
    /* Check that the type matches the specification. */
    if (type < 0 || type > 3)
-      png_error_2(png_ptr, "Invalid pCAL equation type");
+      png_error(png_ptr, "Invalid pCAL equation type");
 
    /* Validate params[nparams] */
    for (i=0; i<nparams; ++i)
       if (!png_check_fp_string(params[i], png_strlen(params[i])))
-         png_error_2(png_ptr, "Invalid format for pCAL parameter");
+         png_error(png_ptr, "Invalid format for pCAL parameter");
 
    info_ptr->pcal_purpose = (png_charp)png_malloc_warn(png_ptr, length);
 

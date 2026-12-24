@@ -58,7 +58,7 @@ int PipboyValue_GetId(CounterObject *self)
 namespace ns_PipboyValue_SerializeChanges {
 class Stream;
 
-void BSByteBuffer_Write_void_u_int64(Stream* stream, const void* data, uint32_t size) throw();
+void BSByteBuffer_Write(Stream* stream, const void* data, uint32_t size) throw();
 
 class PipboyValue
 {
@@ -80,9 +80,9 @@ void PipboyValue::PipboyValue_SerializeChanges(Stream** stream)
 {
     union { uint8_t byte; uint32_t word; } tmp;
     tmp.byte = GetType();
-    BSByteBuffer_Write_void_u_int64(*stream, &tmp, 1);
+    BSByteBuffer_Write(*stream, &tmp, 1);
     tmp.word = id;
-    BSByteBuffer_Write_void_u_int64(*stream, &tmp, 4);
+    BSByteBuffer_Write(*stream, &tmp, 4);
     dirty = 0;
 }
 }   // namespace ns_PipboyValue_SerializeChanges
@@ -169,12 +169,12 @@ void PipboyValue_SetDirtyToCompanion_Node::PipboyValue_SetDirtyToCompanion()
 
 // @f4 0x140c47c10
 namespace ns_BSBinarySerializer_Serialize_PipboyValue_SERIALIZATION_DATA_TYPE {
-void BSByteBuffer_Write_void_u_int64(void* target, void* argument, uint32_t mode);
+void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 
-// src: reasoned name (passes the object held at offset 0 and its argument to BSByteBuffer_Write_void_u_int64 with mode 1, then answers 1).
+// src: reasoned name (passes the object held at offset 0 and its argument to BSByteBuffer_Write with mode 1, then answers 1).
 uint32_t BSBinarySerializer_Serialize_PipboyValue_SERIALIZATION_DATA_TYPE(void** holder, void* argument)
 {
-    BSByteBuffer_Write_void_u_int64(*holder, argument, 1);
+    BSByteBuffer_Write(*holder, argument, 1);
     return 1;
 }
 }   // namespace ns_BSBinarySerializer_Serialize_PipboyValue_SERIALIZATION_DATA_TYPE

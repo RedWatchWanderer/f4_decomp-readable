@@ -248,7 +248,7 @@ typedef struct {
   ENCODING initEnc;
   const ENCODING **encPtr;
 } INIT_ENCODING;
-int XmlParseXmlDecl_2(int isGeneralTextEntity,
+int XmlParseXmlDecl(int isGeneralTextEntity,
                     const ENCODING *enc,
                     const char *ptr,
                     const char *end,
@@ -258,14 +258,14 @@ int XmlParseXmlDecl_2(int isGeneralTextEntity,
                     const char **encodingNamePtr,
                     const ENCODING **namedEncodingPtr,
                     int *standalonePtr);
-int XmlSizeOfUnknownEncoding_2(void);
+int XmlSizeOfUnknownEncoding(void);
 typedef int (__cdecl *CONVERTER) (void *userData, const char *p);
 ENCODING *
-XmlInitUnknownEncoding_2(void *mem,
+XmlInitUnknownEncoding(void *mem,
                        int *table,
                        CONVERTER convert,
                        void *userData);
-int XmlParseXmlDeclNS_2(int isGeneralTextEntity,
+int XmlParseXmlDeclNS(int isGeneralTextEntity,
                       const ENCODING *enc,
                       const char *ptr,
                       const char *end,
@@ -276,7 +276,7 @@ int XmlParseXmlDeclNS_2(int isGeneralTextEntity,
                       const ENCODING **namedEncodingPtr,
                       int *standalonePtr);
 ENCODING *
-XmlInitUnknownEncodingNS_2(void *mem,
+XmlInitUnknownEncodingNS(void *mem,
                          int *table,
                          CONVERTER convert,
                          void *userData);
@@ -428,14 +428,14 @@ typedef enum XML_Error  Processor(XML_Parser parser,
 static enum XML_Error
 handleUnknownEncoding(XML_Parser parser, const XML_Char *encodingName);
 enum XML_Error
-processXmlDecl_2(XML_Parser parser, int isGeneralTextEntity,
+processXmlDecl(XML_Parser parser, int isGeneralTextEntity,
                const char *s, const char *next);
 static void
 reportDefault(XML_Parser parser, const ENCODING *enc, const char *start,
               const char *end);
 static void  poolClear(STRING_POOL *);
 static XML_Char *
-poolAppend_2(STRING_POOL *pool, const ENCODING *enc,
+poolAppend(STRING_POOL *pool, const ENCODING *enc,
            const char *ptr, const char *end);
 static XML_Char *
 poolStoreString(STRING_POOL *pool, const ENCODING *enc,
@@ -547,15 +547,15 @@ handleUnknownEncoding(XML_Parser parser, const XML_Char *encodingName)
     if ((parser->m_unknownEncodingHandler)((parser->m_unknownEncodingHandlerData), encodingName,
                                &info)) {
       ENCODING *enc;
-      (parser->m_unknownEncodingMem) = (parser->m_mem.malloc_fcn((XmlSizeOfUnknownEncoding_2())));
+      (parser->m_unknownEncodingMem) = (parser->m_mem.malloc_fcn((XmlSizeOfUnknownEncoding())));
       if (!(parser->m_unknownEncodingMem)) {
         if (info.release)
           info.release(info.data);
         return XML_ERROR_NO_MEMORY;
       }
       enc = ((parser->m_ns)
-             ? XmlInitUnknownEncodingNS_2
-             : XmlInitUnknownEncoding_2)((parser->m_unknownEncodingMem),
+             ? XmlInitUnknownEncodingNS
+             : XmlInitUnknownEncoding)((parser->m_unknownEncodingMem),
                                        info.map,
                                        info.convert,
                                        info.data);
@@ -617,7 +617,7 @@ poolClear(STRING_POOL *pool)
   pool->end = NULL;
 }
 static XML_Char *
-poolAppend_2(STRING_POOL *pool, const ENCODING *enc,
+poolAppend(STRING_POOL *pool, const ENCODING *enc,
            const char *ptr, const char *end)
 {
   if (!pool->ptr && !poolGrow(pool))
@@ -635,7 +635,7 @@ static XML_Char *
 poolStoreString(STRING_POOL *pool, const ENCODING *enc,
                 const char *ptr, const char *end)
 {
-  if (!poolAppend_2(pool, enc, ptr, end))
+  if (!poolAppend(pool, enc, ptr, end))
     return NULL;
   if (pool->ptr == pool->end && !poolGrow(pool))
     return NULL;
@@ -708,7 +708,7 @@ poolGrow(STRING_POOL *pool)
 
 /* src: expat 2.1.0, the library's own source (name bound in the shared map) */
 enum XML_Error
-processXmlDecl_2(XML_Parser parser, int isGeneralTextEntity,
+processXmlDecl(XML_Parser parser, int isGeneralTextEntity,
                const char *s, const char *next)
 {
   const char *encodingName = NULL;
@@ -719,8 +719,8 @@ processXmlDecl_2(XML_Parser parser, int isGeneralTextEntity,
   const XML_Char *storedversion = NULL;
   int standalone = -1;
   if (!((parser->m_ns)
-        ? XmlParseXmlDeclNS_2
-        : XmlParseXmlDecl_2)(isGeneralTextEntity,
+        ? XmlParseXmlDeclNS
+        : XmlParseXmlDecl)(isGeneralTextEntity,
                            (parser->m_encoding),
                            s,
                            next,

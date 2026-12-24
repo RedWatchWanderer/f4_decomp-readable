@@ -190,7 +190,7 @@ public:
 };
 
 float TESObjectREFR_GetModelBoundSize(TESObjectREFR* apRef);   // TESObjectREFR::GetModelBoundXYSize
-void* TESObjectREFR_IsHazard_TESObjectREFR(TESObjectREFR* apRef);   // TESObjectREFR::IsHazard
+void* TESObjectREFR_IsHazard(TESObjectREFR* apRef);   // TESObjectREFR::IsHazard
 NiCamera* Main_WorldRootCamera();                   // Main::MenuRootCamera
 
 // Q14: the reference as an actor when its form type says so
@@ -851,9 +851,9 @@ public:
     bool PlayImpactDataSounds(ImpactSoundData& arData, const ImpactSoundDebugData& arDebugData);
 };
 
-extern BGSImpactManager* BSTSingletonSDMBase_pinstanceS_79;
+extern BGSImpactManager* BSTSingletonSDMBase_pinstanceS_BGSImpactManager;
 extern SettingT<GameSettingCollection> fExplosionDecalMinObjectSize;
-extern SettingT<INISettingCollection> fDebrisDecalTimer_2;
+extern SettingT<INISettingCollection> fDebrisDecalTimer;
 extern float BSPrecisionTimer_fFrequencyMS;
 extern int Main_iSceneIsComplex;
 extern __m128 vHk2BSScaleSC_Explosion;   // vHk2BSScaleSC
@@ -1155,7 +1155,7 @@ void Explosion::ApplyImpactDecals()
         bool bDone = false;
         uiFlags |= 1;
         bhkWorld* pWorld = pParentCell->GetHavokWorld();
-        StartTimeBudget(fDebrisDecalTimer_2.Float());
+        StartTimeBudget(fDebrisDecalTimer.Float());
         hknpBSWorld* pNpWorld = pWorld->pWorld;
         for (int i = 0; !TimeBudgetExpired() && !bDone && i < Collector.getNumHits(); ++i)
         {
@@ -1174,7 +1174,7 @@ void Explosion::ApplyImpactDecals()
                 fSize = fExplosionDecalMinObjectSize.Float() + 1.0f;
             if (fSize > fExplosionDecalMinObjectSize.Float())
             {
-                if (!spRef || (!AsActor(spRef) && !spRef->UnnamedSlot180() && !spRef->GetAsProjectile() && !TESObjectREFR_IsHazard_TESObjectREFR(spRef)))
+                if (!spRef || (!AsActor(spRef) && !spRef->UnnamedSlot180() && !spRef->GetAsProjectile() && !TESObjectREFR_IsHazard(spRef)))
                 {
                     AlignedPoint3A contactPoint(_mm_mul_ps(rResult.m_position.m_quad, vHk2BSScaleSC_Explosion));
                     AlignedPoint3A contactNormal(rResult.m_normal.m_quad);
@@ -1325,7 +1325,7 @@ void Explosion::ApplyImpactDecals()
                                 soundData.bSwapSounds = false;
                                 soundData.pUnk30 = 0;
                                 BGSImpactManager::ImpactSoundDebugData debugData;
-                                BSTSingletonSDMBase_pinstanceS_79->PlayImpactDataSounds(soundData, debugData);
+                                BSTSingletonSDMBase_pinstanceS_BGSImpactManager->PlayImpactDataSounds(soundData, debugData);
                             }
                         }
                     }

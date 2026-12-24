@@ -346,7 +346,7 @@ struct Container
 
 extern int32_t* Umbra_ImpTome_getUserIDs_int(Container* container, int index);
 
-static inline const int32_t& min_1428a4670(const int32_t& first, const int32_t& second)
+static inline const int32_t& LocalMin(const int32_t& first, const int32_t& second)
 {
     return first <= second ? first : second;
 }
@@ -358,7 +358,7 @@ int32_t Umbra_Tome_getObjectUserIDs(Container* container, int index, int32_t* ou
         int32_t* ranges = (int32_t*)((char*)container + offset);
         int32_t length = ranges[index + 1] - ranges[index];
         if (out) {
-            int64_t count = min_1428a4670(length, maxCount);
+            int64_t count = LocalMin(length, maxCount);
             for (int64_t i = 0; i < count; ++i)
                 out[i] = Umbra_ImpTome_getUserIDs_int(container, index)[i];
         }

@@ -57,7 +57,7 @@ namespace Scaleform
                 Value(bool v) : Flags(kBoolean), Bonus(0) { value.VBool = v; }
                 Value(UInt32 v) : Flags(kUInt), Bonus(0) { value.VUInt = v; }
                 // Value(Object*): unnamed in the symbol map
-                static Value Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(Object* v);
+                static Value Scaleform_GFx_AS3_Value_ctor_Object(Object* v);
                 ~Value()
                 {
                     if (IsRefCounted())
@@ -150,7 +150,7 @@ namespace Scaleform
                             Value(type),
                             Value(true),
                             Value(false),
-                            Value::Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(reinterpret_cast<Object*>(relatedObj)),
+                            Value::Scaleform_GFx_AS3_Value_ctor_Object(reinterpret_cast<Object*>(relatedObj)),
                             Value(shiftKey),
                             Value((UInt32)keyCode)
                         };

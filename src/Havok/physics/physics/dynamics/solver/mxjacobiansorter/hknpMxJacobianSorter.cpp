@@ -6,7 +6,7 @@
 #include <intrin.h>
 
 // @f4 0x1419d2820
-namespace ns_hknpMxJacobianSorter_getJacobianLocation_hknpMxJacobianSorter {
+namespace ns_hknpMxJacobianSorter_getJacobianLocation {
 struct ArenaBlock {
     uint64_t unk00;
     char* data;
@@ -21,7 +21,7 @@ struct ArenaOwner {
 
 void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(ArenaBlock* block);
 
-int hknpMxJacobianSorter_getJacobianLocation_hknpMxJacobianSorter(ArenaOwner* owner, int unused, void** out1, void** out2)
+int hknpMxJacobianSorter_getJacobianLocation(ArenaOwner* owner, int unused, void** out1, void** out2)
 {
     ArenaBlock* block = owner->block;
     int32_t offset = block->offset;
@@ -39,4 +39,4 @@ int hknpMxJacobianSorter_getJacobianLocation_hknpMxJacobianSorter(ArenaOwner* ow
     ++block2->count;
     return 0;
 }
-}   // namespace ns_hknpMxJacobianSorter_getJacobianLocation_hknpMxJacobianSorter
+}   // namespace ns_hknpMxJacobianSorter_getJacobianLocation

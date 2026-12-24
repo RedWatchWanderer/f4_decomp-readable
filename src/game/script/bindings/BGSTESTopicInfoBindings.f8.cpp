@@ -62,12 +62,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 

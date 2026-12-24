@@ -79,8 +79,8 @@ public:
                                          unsigned char aArg4, unsigned long aArg5, unsigned char aArg6);
 };
 
-extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_116;
-extern BSGFxEventBuffer* BSTSingletonSDMBase_pinstanceS_284;
+extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
+extern BSGFxEventBuffer* BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer;
 extern float GFxConvertHandler_GetGFxKeyboardEvent_flastRepeatTime;
 extern float fKeyboardRepeatDelay_G_uValue_str;
 extern float fKeyboardRepeatRate_G_uValue_str;
@@ -96,7 +96,7 @@ public:
 Scaleform::GFx::Event* GFxConvertHandler::GetGFxKeyboardEvent(unsigned int aKeyCode, const ButtonEvent* apEvent)
 {
     if (aKeyCode == 0)
-        BSTSingletonSDMBase_pinstanceS_116->GetKeyCodeFromID(ID_KEYBOARD, apEvent->iIDCode, aKeyCode);
+        BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->GetKeyCodeFromID(ID_KEYBOARD, apEvent->iIDCode, aKeyCode);
     if (aKeyCode == 0 || aKeyCode > Scaleform::Key::KeyCount)
         return nullptr;
 
@@ -104,7 +104,7 @@ Scaleform::GFx::Event* GFxConvertHandler::GetGFxKeyboardEvent(unsigned int aKeyC
     {
         if (apEvent->fHeldDownSecs == 0.0f)
         {
-            return BSTSingletonSDMBase_pinstanceS_284->GetKeyEvent(Scaleform::GFx::Event::KeyDown, (Scaleform::Key::Code)aKeyCode, 0, 0,
+            return BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer->GetKeyEvent(Scaleform::GFx::Event::KeyDown, (Scaleform::Key::Code)aKeyCode, 0, 0,
                                               0);
         }
     }
@@ -113,7 +113,7 @@ Scaleform::GFx::Event* GFxConvertHandler::GetGFxKeyboardEvent(unsigned int aKeyC
         if (apEvent->fHeldDownSecs >= 0.0f)
         {
             Scaleform::GFx::KeyEvent* pEvent =
-                BSTSingletonSDMBase_pinstanceS_284->GetKeyEvent(Scaleform::GFx::Event::KeyUp, (Scaleform::Key::Code)aKeyCode, 0, 0, 0);
+                BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer->GetKeyEvent(Scaleform::GFx::Event::KeyUp, (Scaleform::Key::Code)aKeyCode, 0, 0, 0);
             GFxConvertHandler_GetGFxKeyboardEvent_flastRepeatTime = 0.0f;
             return pEvent;
         }
@@ -124,7 +124,7 @@ Scaleform::GFx::Event* GFxConvertHandler::GetGFxKeyboardEvent(unsigned int aKeyC
         return nullptr;
 
     Scaleform::GFx::KeyEvent* pEvent =
-        BSTSingletonSDMBase_pinstanceS_284->GetKeyEvent(Scaleform::GFx::Event::KeyDown, (Scaleform::Key::Code)aKeyCode, 0, 0, 0);
+        BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer->GetKeyEvent(Scaleform::GFx::Event::KeyDown, (Scaleform::Key::Code)aKeyCode, 0, 0, 0);
     GFxConvertHandler_GetGFxKeyboardEvent_flastRepeatTime = apEvent->fHeldDownSecs;
     return pEvent;
 }
@@ -182,9 +182,9 @@ struct CameraZoomHandler : BSInputEventUser
 extern uint32_t UserEvents_QZoomIn_local_static_guard;
 extern BSFixedString UserEvents_QZoomIn_ZoomInStr;
 extern uint8_t atexit_UserEvents_QZoomIn_ZoomInStr;
-extern void* BSTSingletonSDMBase_pinstanceS_20;
-extern const char string_649[];
-extern const char string_1043[];
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern const char str_ZoomIn[];
+extern const char str_Camera_Zoom_Disable_Pipboy[];
 
 extern "C" int atexit_atonexit(void (*func)());
 extern "C" void BSFixedString_ctor_char(BSFixedString* string, const char* value);
@@ -201,7 +201,7 @@ void CameraZoomHandler::HandleEvent(const ButtonEvent* apEvent)
         if ((flags & 1) == 0)
         {
             UserEvents_QZoomIn_local_static_guard = flags | 1;
-            BSFixedString_ctor_char(&UserEvents_QZoomIn_ZoomInStr, string_649);
+            BSFixedString_ctor_char(&UserEvents_QZoomIn_ZoomInStr, str_ZoomIn);
             atexit_atonexit((void (*)())&atexit_UserEvents_QZoomIn_ZoomInStr);
         }
 
@@ -215,10 +215,10 @@ void CameraZoomHandler::HandleEvent(const ButtonEvent* apEvent)
         }
 
         fDisablePipboyOnZoomTimer = 0.0f;
-        BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_20, &spInputLayer, string_1043);
+        BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &spInputLayer, str_Camera_Zoom_Disable_Pipboy);
         BSInputEnableLayer* layer = spInputLayer.ptr;
         if (layer != 0)
-            BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_20, layer->value, 0x100, false, 2);
+            BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, layer->value, 0x100, false, 2);
     }
 }
 }   // namespace ns_CameraZoomHandler_HandleEvent
@@ -270,18 +270,18 @@ struct MenuCursor {
 };
 
 extern "C" {
-extern MenuCursor* BSTSingletonSDMBase_pinstanceS_254;
-extern BSGFxEventBuffer* BSTSingletonSDMBase_pinstanceS_284;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern MenuCursor* BSTSingletonSDMBase_pinstanceS_MenuCursor;
+extern BSGFxEventBuffer* BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer;
+extern __declspec(thread) uint32_t etMemContextS;
 }
 
 struct ScopedContextGuard {
     uint32_t uiPrev;
-    ScopedContextGuard(uint32_t auiContext) : uiPrev(etMemContextS_2) {
-        etMemContextS_2 = auiContext;
+    ScopedContextGuard(uint32_t auiContext) : uiPrev(etMemContextS) {
+        etMemContextS = auiContext;
     }
     ~ScopedContextGuard() {
-        etMemContextS_2 = uiPrev;
+        etMemContextS = uiPrev;
     }
 };
 
@@ -332,14 +332,14 @@ struct ClickHandler : public BSInputEventUser {
 void ClickHandler::HandleEvent(const ButtonEvent* apEvent) {
     ScopedContextGuard guard(0x42);
     if (apEvent->QJustPressed() || apEvent->QJustReleased()) {
-        int iCursorY = BSTSingletonSDMBase_pinstanceS_254->iCursorY;
-        int iCursorX = BSTSingletonSDMBase_pinstanceS_254->iCursorX;
+        int iCursorY = BSTSingletonSDMBase_pinstanceS_MenuCursor->iCursorY;
+        int iCursorX = BSTSingletonSDMBase_pinstanceS_MenuCursor->iCursorX;
         Scaleform::GFx::Event::EventType type = apEvent->QJustPressed()
             ? Scaleform::GFx::Event::MouseDown
             : Scaleform::GFx::Event::MouseUp;
         BSUIScaleformData::SendUIScaleformEvent(
             InterfaceStrings::QTopMenu(),
-            BSTSingletonSDMBase_pinstanceS_284->GetMouseEvent(type, 0, iCursorX, iCursorY, 0.0f, 0));
+            BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer->GetMouseEvent(type, 0, iCursorX, iCursorY, 0.0f, 0));
         apEvent->iHandled = 1;
     }
 }
@@ -461,21 +461,21 @@ public:
   void PlayPipboyOpenAnim(const BSFixedString &);
 };
 extern PlayerCharacter *pPlayer_2;
-extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_20;
-extern UI *BSTSingletonSDMBase_pinstanceS_26;
+extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern const char *sPipboyUnavailable_uValue_str;
 extern float fPipboyLightDelay_uValue_str;
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
-extern BGSSaveLoadManager *pSaveLoadManager_2;
-extern PipboyManager *BSTSingletonSDMBase_pinstanceS_76;
+extern BGSSaveLoadManager *pSaveLoadManager;
+extern PipboyManager *BSTSingletonSDMBase_pinstanceS_PipboyManager;
 
 // src: PC_PDB_2019 0x1412ab480
 void PipboyHandler::HandleEvent(const ButtonEvent *apEvent) {
   bool openingDisabled = false;
   if (apEvent->Released() && apEvent->eventType == 0 &&
       IsValidPipboyOpenEvent(apEvent->strUserEvent) &&
-      !BSTSingletonSDMBase_pinstanceS_20->UserEventEnabled(0x100)) {
-    UI *ui = BSTSingletonSDMBase_pinstanceS_26;
+      !BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->UserEventEnabled(0x100)) {
+    UI *ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (!ui->GetMenuOpen(InterfaceStrings::QTerminalMenu())) {
       SendHUDMessage::ShowHUDMessage(sPipboyUnavailable_uValue_str, 0, true, true);
       openingDisabled = true;
@@ -492,7 +492,7 @@ void PipboyHandler::HandleEvent(const ButtonEvent *apEvent) {
     const BSFixedString &pipboy = UserEvents::QPipboy();
     if (apEvent->QUserEvent().pData == pipboy.pData &&
         apEvent->Held(fPipboyLightDelay_uValue_str)) {
-      if (BSTSingletonSDMBase_pinstanceS_20->OtherEventEnabled(0x40)) {
+      if (BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->OtherEventEnabled(0x40)) {
         bool allowLight = true;
         if (PowerArmor::QActorInPowerArmor(*pPlayer_2)) {
           PlayerCharacter *player = pPlayer_2;
@@ -521,9 +521,9 @@ void PipboyHandler::HandleEvent(const ButtonEvent *apEvent) {
         }
         apEvent->handled = InputEvent::kStop;
       } else if (!GetPipboyBlocked() && !openingDisabled) {
-        pSaveLoadManager_2->BufferSceneScreenShot();
+        pSaveLoadManager->BufferSceneScreenShot();
         PipboyMenu::UpdateStoredPipboyPage(apEvent->QUserEvent());
-        PipboyManager *manager = BSTSingletonSDMBase_pinstanceS_76;
+        PipboyManager *manager = BSTSingletonSDMBase_pinstanceS_PipboyManager;
         manager->PlayPipboyOpenAnim(InterfaceStrings::QPipboyMenu());
         apEvent->handled = InputEvent::kStop;
       }
@@ -538,7 +538,7 @@ void PipboyHandler::HandleEvent(const ButtonEvent *apEvent) {
 namespace ns_QuickSaveLoadHandler_HandleEvent {
 // src: PC_PDB_2019 0x1412ab6f0 (declaration types; members are read and written at byte offsets)
 
-extern uint64_t pSaveLoadManager_2;
+extern uint64_t pSaveLoadManager;
 extern uint64_t pPlayer_2;
 bool BGSSaveLoadManager_IsSavingAllowed(uint8_t*);
 bool BGSSaveLoadManager_IsLoadingAllowed(uint8_t*);
@@ -588,24 +588,24 @@ void QuickSaveLoadHandler_HandleEvent(uint8_t* self, uint8_t* a1)
                 t4 = *(uint64_t*)(a1);
                 r5 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t4 + 0x10))(a1);
                 if ((*(uint64_t*)((uint8_t*)(uint8_t*)r5) == *(uint64_t*)(r3))) {
-                    t6 = pSaveLoadManager_2;
+                    t6 = pSaveLoadManager;
                     r7 = BGSSaveLoadManager_IsSavingAllowed((uint8_t*)t6);
                     if (((uint8_t)r7 != (uint8_t)0x0)) {
                         t8 = pPlayer_2;
                         r9 = PlayerCharacter_GetDifficultyLevel((uint8_t*)t8);
                         if (((uint32_t)r9 != 6)) {
-                            BGSSaveLoadManager_QueueSaveLoadTask((uint8_t*)pSaveLoadManager_2, 8);
-                            BGSSaveLoadManager_QueueSaveLoadTask((uint8_t*)pSaveLoadManager_2, 0x2000);
+                            BGSSaveLoadManager_QueueSaveLoadTask((uint8_t*)pSaveLoadManager, 8);
+                            BGSSaveLoadManager_QueueSaveLoadTask((uint8_t*)pSaveLoadManager, 0x2000);
                             v0 = r3;
                         } else {
                             r10 = UserEvents_QQuickload();
                             t11 = *(uint64_t*)(a1);
                             r12 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t11 + 0x10))(a1);
                             if ((*(uint64_t*)((uint8_t*)(uint8_t*)r12) == *(uint64_t*)(r10))) {
-                                t13 = pSaveLoadManager_2;
+                                t13 = pSaveLoadManager;
                                 r14 = BGSSaveLoadManager_IsLoadingAllowed((uint8_t*)t13);
                                 if (((uint8_t)r14 != (uint8_t)0x0)) {
-                                    BGSSaveLoadManager_QueueSaveLoadTask((uint8_t*)pSaveLoadManager_2, 0x10);
+                                    BGSSaveLoadManager_QueueSaveLoadTask((uint8_t*)pSaveLoadManager, 0x10);
                                 }
                             }
                             v0 = r10;
@@ -616,10 +616,10 @@ void QuickSaveLoadHandler_HandleEvent(uint8_t* self, uint8_t* a1)
                         t16 = *(uint64_t*)(a1);
                         r17 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t16 + 0x10))(a1);
                         if ((*(uint64_t*)((uint8_t*)(uint8_t*)r17) == *(uint64_t*)(r15))) {
-                            t18 = pSaveLoadManager_2;
+                            t18 = pSaveLoadManager;
                             r19 = BGSSaveLoadManager_IsLoadingAllowed((uint8_t*)t18);
                             if (((uint8_t)r19 != (uint8_t)0x0)) {
-                                BGSSaveLoadManager_QueueSaveLoadTask((uint8_t*)pSaveLoadManager_2, 0x10);
+                                BGSSaveLoadManager_QueueSaveLoadTask((uint8_t*)pSaveLoadManager, 0x10);
                             }
                         }
                         v1 = r15;
@@ -630,10 +630,10 @@ void QuickSaveLoadHandler_HandleEvent(uint8_t* self, uint8_t* a1)
                     t21 = *(uint64_t*)(a1);
                     r22 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t21 + 0x10))(a1);
                     if ((*(uint64_t*)((uint8_t*)(uint8_t*)r22) == *(uint64_t*)(r20))) {
-                        t23 = pSaveLoadManager_2;
+                        t23 = pSaveLoadManager;
                         r24 = BGSSaveLoadManager_IsLoadingAllowed((uint8_t*)t23);
                         if (((uint8_t)r24 != (uint8_t)0x0)) {
-                            BGSSaveLoadManager_QueueSaveLoadTask((uint8_t*)pSaveLoadManager_2, 0x10);
+                            BGSSaveLoadManager_QueueSaveLoadTask((uint8_t*)pSaveLoadManager, 0x10);
                         }
                     }
                     v2 = r20;

@@ -301,11 +301,11 @@ public:
     static bool GetParamIsTESForm(const FUNCTION_DATA& functionData, unsigned int paramIndex);
 };
 
-extern CameraOwner* BSTSingletonSDMBase_pinstanceS_6;
+extern CameraOwner* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern PlayerOwner* pPlayer_2;
-extern BSFixedString kPackageDataIntTypeName_2;
-extern BSFixedString kPackageDataFloatTypeName_2;
-extern BSFixedString kPackageDataBoolTypeName_2;
+extern BSFixedString kPackageDataIntTypeName;
+extern BSFixedString kPackageDataFloatTypeName;
+extern BSFixedString kPackageDataBoolTypeName;
 extern SCRIPT_FUNCTION scriptFunctions_2[];
 
 bool TESCondition_CheckValue(ENUM_COMPARISON_CONDITION condition, float fval, float fCompare);
@@ -393,7 +393,7 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& aParamData) const
         break;
     case kObject_CameraRef:
     {
-        NiPointer<CameraObject> spCamera = BSTSingletonSDMBase_pinstanceS_6->unknown028;
+        NiPointer<CameraObject> spCamera = BSTSingletonSDMBase_pinstanceS_PlayerCamera->unknown028;
         pSubjectRef = nullptr;
         if (spCamera && spCamera->unknown020 == 0xc && spCamera->unknown1a0)
             pSubjectRef = spCamera->unknown1a0;
@@ -549,11 +549,11 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& aParamData) const
                 if (pPackData)
                 {
                     const BSFixedString& typeName = pPackData->QType();
-                    if (typeName.pData == kPackageDataIntTypeName_2.pData)
+                    if (typeName.pData == kPackageDataIntTypeName.pData)
                         pParam0 = (void*)(intptr_t)static_cast<BGSPackageDataInt*>(pPackData)->iValue;
-                    else if (typeName.pData == kPackageDataFloatTypeName_2.pData)
+                    else if (typeName.pData == kPackageDataFloatTypeName.pData)
                         pParam0 = (void*)(intptr_t)(int)static_cast<BGSPackageDataFloat*>(pPackData)->fValue;
-                    else if (typeName.pData == kPackageDataBoolTypeName_2.pData)
+                    else if (typeName.pData == kPackageDataBoolTypeName.pData)
                         pParam0 = (void*)(uintptr_t)((static_cast<BGSPackageDataBool*>(pPackData)->uiValue >> 1) & 1);
                 }
             }
@@ -579,11 +579,11 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& aParamData) const
                 if (pPackData)
                 {
                     const BSFixedString& typeName = pPackData->QType();
-                    if (typeName.pData == kPackageDataIntTypeName_2.pData)
+                    if (typeName.pData == kPackageDataIntTypeName.pData)
                         pParam1 = (void*)(intptr_t)static_cast<BGSPackageDataInt*>(pPackData)->iValue;
-                    else if (typeName.pData == kPackageDataFloatTypeName_2.pData)
+                    else if (typeName.pData == kPackageDataFloatTypeName.pData)
                         pParam1 = (void*)(intptr_t)(int)static_cast<BGSPackageDataFloat*>(pPackData)->fValue;
-                    else if (typeName.pData == kPackageDataBoolTypeName_2.pData)
+                    else if (typeName.pData == kPackageDataBoolTypeName.pData)
                         pParam1 = (void*)(uintptr_t)((static_cast<BGSPackageDataBool*>(pPackData)->uiValue >> 1) & 1);
                 }
             }

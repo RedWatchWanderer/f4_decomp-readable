@@ -155,13 +155,13 @@ struct NoOpPreviousValueFunctor {};
 // Each map passes its kernel as the receiver, followed by the entries and hash.
 struct Kernel;
 struct EffectKernel;
-extern bool BSTScatterTableKernel_SetAt_PipboyStatsData(Kernel *self, Entry *apTable, unsigned auiHashValue, MagicItem *const &aKey,
+extern bool BSTScatterTableKernel_SetAt_MagicItem_PipboyObject_NoOpPreviousValueFunctor(Kernel *self, Entry *apTable, unsigned auiHashValue, MagicItem *const &aKey,
                           PipboyObject *const &aValue, NoOpPreviousValueFunctor &arPreviousValueHandler);
-extern void BSTScatterTableBase_Rehash_PipboyStatsData(Kernel *self);
-extern bool BSTScatterTableKernel_SetAt_PipboyStatsData_2(EffectKernel *self, Entry *apTable, unsigned auiHashValue,
+extern void BSTScatterTableBase_Rehash_MagicItem_PipboyObject(Kernel *self);
+extern bool BSTScatterTableKernel_SetAt_PipboyStatsData(EffectKernel *self, Entry *apTable, unsigned auiHashValue,
                           const ActiveEffectPointer &aKey, PipboyObject *const &aValue,
                           NoOpPreviousValueFunctor &arPreviousValueHandler);
-extern void BSTScatterTableBase_Rehash_PipboyStatsData_2(EffectKernel *self);
+extern void BSTScatterTableBase_Rehash_ActiveEffect(EffectKernel *self);
 
 struct Kernel {
     unsigned flags, capacity, freeCount, lastFree;
@@ -191,8 +191,8 @@ struct Kernel {
         BSCRC32::GenerateCRC(hash, (unsigned __int64)hashKey, 0);
         unsigned hashValue = hash;
         NoOpPreviousValueFunctor handler;
-        while (!BSTScatterTableKernel_SetAt_PipboyStatsData(this, entries, hashValue, key, value, handler))
-            BSTScatterTableBase_Rehash_PipboyStatsData(this);
+        while (!BSTScatterTableKernel_SetAt_MagicItem_PipboyObject_NoOpPreviousValueFunctor(this, entries, hashValue, key, value, handler))
+            BSTScatterTableBase_Rehash_MagicItem_PipboyObject(this);
     }
 };
 struct EffectKernel {
@@ -205,8 +205,8 @@ struct EffectKernel {
         BSCRC32::GenerateCRC(hash, (unsigned __int64)key.pPtr, 0);
         unsigned hashValue = hash;
         NoOpPreviousValueFunctor handler;
-        while (!BSTScatterTableKernel_SetAt_PipboyStatsData_2(this, entries, hashValue, key, value, handler))
-            BSTScatterTableBase_Rehash_PipboyStatsData_2(this);
+        while (!BSTScatterTableKernel_SetAt_PipboyStatsData(this, entries, hashValue, key, value, handler))
+            BSTScatterTableBase_Rehash_ActiveEffect(this);
     }
 };
 

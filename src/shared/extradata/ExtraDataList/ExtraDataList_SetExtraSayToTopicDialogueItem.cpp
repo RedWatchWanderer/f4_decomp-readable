@@ -27,14 +27,14 @@ protected:
 
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
-uint64_t ExtraSayToTopicInfo_ctor_DialogueItem_BGSSoundOutput_BGSSoundCategory(uint8_t *, uint8_t *, uint8_t *, uint8_t *);
+uint64_t ExtraSayToTopicInfo_ctor_DialogueItem(uint8_t *, uint8_t *, uint8_t *, uint8_t *);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // src: PC_PDB_2019 0x140093e30
@@ -66,7 +66,7 @@ void ExtraDataList::SetExtraSayToTopicDialogueItem(::DialogueItem * apItem, ::BG
             }
             this_00 = ((uint8_t *)(((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x68, 0, false)));
             if (this_00 != (uint8_t *)0x0) {
-                v2 = (uint8_t *)ExtraSayToTopicInfo_ctor_DialogueItem_BGSSoundOutput_BGSSoundCategory(this_00,a1,a2,a3);
+                v2 = (uint8_t *)ExtraSayToTopicInfo_ctor_DialogueItem(this_00,a1,a2,a3);
             }
             else {
                 v2 = (uint8_t *)0x0;

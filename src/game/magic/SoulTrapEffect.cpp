@@ -9,20 +9,20 @@
 #include "BSTArray.h"
 
 // @f4 0x140c839d0
-namespace ns_lambda_3917b636_operator_call_SoulTrapEffect {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_SoulTrapEffect_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_SoulTrapEffect(unsigned int* apValue, void** appObject)
+bool SoulTrapEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_SoulTrapEffect
+}   // namespace ns_SoulTrapEffect_lambda_3917b636_operator_call
 
 // @f4 0x140c83a20
-namespace ns_lambda_4b841932_operator_call_SoulTrapEffect {
+namespace ns_SoulTrapEffect_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -34,29 +34,29 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_SoulTrapEffect(void* context, Entry** item)
+bool SoulTrapEffect_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_SoulTrapEffect
+}   // namespace ns_SoulTrapEffect_lambda_4b841932_operator_call
 
 // @f4 0x140c83a70
 namespace ns_SoulTrapEffect_Instantiate {
 extern "C" {
-    extern __declspec(thread) uint32_t etMemContextS_2;
+    extern __declspec(thread) uint32_t etMemContextS;
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
     extern void* SoulTrapEffect_vftable[];
@@ -65,24 +65,24 @@ extern "C" {
     void* ActiveEffect_ctor(void* mem, void* a, void* b, void* c);
 }
 
-struct _140c83a70_Tls {
+struct Tls {
     uint32_t prev;
-    _140c83a70_Tls(uint32_t v) : prev(etMemContextS_2) { etMemContextS_2 = v; }
-    ~_140c83a70_Tls() { etMemContextS_2 = prev; }
+    Tls(uint32_t v) : prev(etMemContextS) { etMemContextS = v; }
+    ~Tls() { etMemContextS = prev; }
 };
 
-struct _140c83a70_Obj {
+struct Obj {
     void* vtbl;
 };
 
 // Allocates and constructs an active effect instance under guarded TLS state.
 // src: reasoned name
 void* CreateEffect(void* a, void* b, void* c) {
-    _140c83a70_Tls guard(0x5c);
+    Tls guard(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    _140c83a70_Obj* obj = (_140c83a70_Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x98, 0, false);
+    Obj* obj = (Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x98, 0, false);
     if (obj) {
         ActiveEffect_ctor(obj, a, b, c);
         obj->vtbl = SoulTrapEffect_vftable;
@@ -97,8 +97,8 @@ void* CreateEffect(void* a, void* b, void* c) {
 namespace ns_SoulTrapEffect_CheckTarget {
 // src: PC_PDB_2019 0x140c83b30 (SoulTrapEffect::CheckTarget); stand-in types are private.
 
-struct Actor_140c83b30;
-extern Actor_140c83b30* TESObjectREFR_pPlayerRefr;        // the player
+struct LocalActor;
+extern LocalActor* TESObjectREFR_pPlayerRefr;        // the player
 
 struct ActorHandle {
     ActorHandle() : handle(0) {}
@@ -106,7 +106,7 @@ struct ActorHandle {
     uint32_t handle;
 };
 
-struct MagicTarget_140c83b30 {
+struct LocalMagicTarget {
     uint64_t unk00;
 };
 
@@ -116,7 +116,7 @@ struct HandleRefObject {
     long refCount;
 };
 
-struct Actor_140c83b30 {
+struct LocalActor {
     bool IsPlayerRef() const { return this == TESObjectREFR_pPlayerRefr; }
     ActorHandle Actor_GetActorHandle();   // Actor::GetActorHandle
     void** vtable;
@@ -131,29 +131,29 @@ struct Actor_140c83b30 {
 };
 
 struct CheckTargetArgs {
-    MagicTarget_140c83b30* target;
-    Actor_140c83b30* caster;
+    LocalMagicTarget* target;
+    LocalActor* caster;
 };
 
 struct NiPointer {
-    Actor_140c83b30* m_pObject;
+    LocalActor* m_pObject;
     NiPointer() : m_pObject(0) {}
-    operator Actor_140c83b30*() const { return m_pObject; }
+    operator LocalActor*() const { return m_pObject; }
 };
 
-typedef bool (*IsDead)(Actor_140c83b30* self, bool arg);
+typedef bool (*IsDead)(LocalActor* self, bool arg);
 
 extern ActorHandle BSUntypedPointerHandle_21_5_hNull;   // the invalid handle
-extern Actor_140c83b30* TESObjectREFR_pPlayerRefr;        // the player
+extern LocalActor* TESObjectREFR_pPlayerRefr;        // the player
 
-Actor_140c83b30* MagicTarget_GetTargetAsActor(MagicTarget_140c83b30* target);                 // MagicTarget::GetTargetAsActor
+LocalActor* MagicTarget_GetTargetAsActor(LocalMagicTarget* target);                 // MagicTarget::GetTargetAsActor
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const ActorHandle& handle, NiPointer& out); // GetSmartPointer
-bool Actor_GetEssential(Actor_140c83b30* actor, bool arg);                           // Actor::GetEssential
-int Actor_GetSoulLevel(Actor_140c83b30* actor);                                      // Actor::GetSoulLevel
+bool Actor_GetEssential(LocalActor* actor, bool arg);                           // Actor::GetEssential
+int Actor_GetSoulLevel(LocalActor* actor);                                      // Actor::GetSoulLevel
 
 bool SoulTrapEffect_CheckTarget(CheckTargetArgs* args)
 {
-    Actor_140c83b30* target = args->target ? MagicTarget_GetTargetAsActor(args->target) : 0;
+    LocalActor* target = args->target ? MagicTarget_GetTargetAsActor(args->target) : 0;
     ActorHandle casterHandle = args->caster ? ActorHandle(args->caster->Actor_GetActorHandle()) : BSUntypedPointerHandle_21_5_hNull;
 
     NiPointer found;
@@ -737,33 +737,33 @@ void SoulTrapEffect_Finish(Object* apArg1)
 }   // namespace ns_SoulTrapEffect_Finish
 
 // @f4 0x140c83da0
-namespace ns_lambda_801d60e2_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_SoulTrapEffect_lambda_801d60e2_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_801d60e2_operator_call(unsigned int* apValue, void** appObject)
+bool SoulTrapEffect_lambda_801d60e2_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_801d60e2_operator_call
+}   // namespace ns_SoulTrapEffect_lambda_801d60e2_operator_call
 
 // @f4 0x140c83e20
-namespace ns_lambda_e96c2e6e_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_SoulTrapEffect_lambda_e96c2e6e_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_e96c2e6e_operator_call(unsigned int* apValue, void** appObject)
+bool SoulTrapEffect_lambda_e96c2e6e_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_e96c2e6e_operator_call
+}   // namespace ns_SoulTrapEffect_lambda_e96c2e6e_operator_call
 
 // @f4 0x140c83eb0
-namespace ns_lambda_22611a03_operator_call {
+namespace ns_SoulTrapEffect_lambda_22611a03_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -771,26 +771,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_22611a03_operator_call(void* context, ManagedObject* const& object)
+bool SoulTrapEffect_lambda_22611a03_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_22611a03_operator_call
+}   // namespace ns_SoulTrapEffect_lambda_22611a03_operator_call
 
 // @f4 0x140c83f00
-namespace ns_lambda_22611a03_helper_func_cdecl {
+namespace ns_SoulTrapEffect_lambda_22611a03_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -798,52 +798,52 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_22611a03_helper_func_cdecl(ManagedObject* const& object)
+bool SoulTrapEffect_lambda_22611a03_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_22611a03_helper_func_cdecl
+}   // namespace ns_SoulTrapEffect_lambda_22611a03_helper_func_cdecl
 
 // @f4 0x140c83f80
-namespace ns_lambda_6d1ff493_operator_call {
+namespace ns_SoulTrapEffect_lambda_6d1ff493_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_6d1ff493_operator_call(void*, void** handle)
+bool SoulTrapEffect_lambda_6d1ff493_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_6d1ff493_operator_call
+}   // namespace ns_SoulTrapEffect_lambda_6d1ff493_operator_call
 
 // @f4 0x140c83fa0
-namespace ns_lambda_6d1ff493_helper_func_cdecl {
+namespace ns_SoulTrapEffect_lambda_6d1ff493_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_6d1ff493_helper_func_cdecl(EventSink* sink)
+bool SoulTrapEffect_lambda_6d1ff493_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_6d1ff493_helper_func_cdecl
+}   // namespace ns_SoulTrapEffect_lambda_6d1ff493_helper_func_cdecl
 
 // @f4 0x140c83fd0
 namespace ns_SoulTrapEffect_ctor {
@@ -925,37 +925,37 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SoulTrapEffect
 
 // @f4 0x142a98740
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SoulTrapEffect {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SoulTrapEffect {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SoulTrapEffect();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SoulTrapEffect();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_SoulTrapEffect()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SoulTrapEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_SoulTrapEffect);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SoulTrapEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SoulTrapEffect
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SoulTrapEffect
 
 // @f4 0x142a98750
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SoulTrapEffect_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SoulTrapEffect {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SoulTrapEffect_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SoulTrapEffect();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_SoulTrapEffect_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SoulTrapEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_SoulTrapEffect_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SoulTrapEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SoulTrapEffect_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SoulTrapEffect
 
 // @f4 0x142a98760
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SoulTrapEffect_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SoulTrapEffect {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SoulTrapEffect_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SoulTrapEffect();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_SoulTrapEffect_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SoulTrapEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_SoulTrapEffect_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SoulTrapEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SoulTrapEffect_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SoulTrapEffect
 
 // @f4 0x142a98770
 namespace ns_init_DEG_15_SoulTrapEffect {
@@ -983,11 +983,11 @@ void init_DEG_1_SoulTrapEffect()
 // @f4 0x142a987b0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SoulTrapEffect {
 extern unsigned char EmptyIdentifierSC_SoulTrapEffect[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_SoulTrapEffect()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_SoulTrapEffect, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SoulTrapEffect, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SoulTrapEffect
 
@@ -1093,12 +1093,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -1110,28 +1110,28 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SoulTrapEffect
 
 // @f4 0x142bd60e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SoulTrapEffect {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SoulTrapEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SoulTrapEffect()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SoulTrapEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SoulTrapEffect
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SoulTrapEffect
 
 // @f4 0x142bd60f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SoulTrapEffect_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SoulTrapEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SoulTrapEffect_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SoulTrapEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SoulTrapEffect_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SoulTrapEffect
 
 // @f4 0x142bd6100
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SoulTrapEffect_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SoulTrapEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SoulTrapEffect_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SoulTrapEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SoulTrapEffect_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SoulTrapEffect

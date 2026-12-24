@@ -12,23 +12,23 @@
 #include <stddef.h>
 
 // @f4 0x1402eaba0
-namespace ns_lambda_3917b636_operator_call_BGSDebris {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_BGSDebris_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_BGSDebris(const uint32_t& key, void* const& item)
+bool BGSDebris_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSDebris
+}   // namespace ns_BGSDebris_lambda_3917b636_operator_call
 
 // @f4 0x1402eabf0
-namespace ns_lambda_4b841932_operator_call_BGSDebris {
+namespace ns_BGSDebris_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -36,23 +36,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_BGSDebris(void* context, ManagedObject* const& object)
+bool BGSDebris_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSDebris
+}   // namespace ns_BGSDebris_lambda_4b841932_operator_call
 
 // @f4 0x1402eac40
 namespace ns_BGSDebrisData_SetFileName {
@@ -125,15 +125,15 @@ struct Object
 	volatile unsigned __int64 u28;
 	volatile unsigned __int64 u30;
 };
-extern void* BGSDebris_vftable[];
+extern void* BGSDebris_vftable_TESForm[];
 void TESForm_ctor(Object* apThis);
-extern void* BGSDebris_vftable_2[];
+extern void* BGSDebris_vftable_BGSPreloadable[];
 
 Object* BGSDebris_ctor(Object* apThis)
 {
 	TESForm_ctor(apThis);
-	apThis->pVtable = BGSDebris_vftable;
-	apThis->pVtable20 = BGSDebris_vftable_2;
+	apThis->pVtable = BGSDebris_vftable_TESForm;
+	apThis->pVtable20 = BGSDebris_vftable_BGSPreloadable;
 	apThis->u28 = 0;
 	apThis->u30 = 0;
 	apThis->u1a = 0x5b;
@@ -143,8 +143,8 @@ Object* BGSDebris_ctor(Object* apThis)
 
 // @f4 0x1402ead90
 namespace ns_BGSDebris_dtor {
-extern "C" void* BGSDebris_vftable;
-extern "C" void* BGSDebris_vftable_2;
+extern "C" void* BGSDebris_vftable_TESForm;
+extern "C" void* BGSDebris_vftable_BGSPreloadable;
 extern "C" void* BaseFormComponent_vftable;
 extern "C" void BGSDebris_ClearData(void* self);
 extern "C" void BSSimpleList_BGSDebrisData_dtor(void* self);
@@ -153,8 +153,8 @@ extern "C" void TESForm_dtor(void* self);
 extern "C" void BGSDebris_dtor(void* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    *reinterpret_cast<void**>(p) = &BGSDebris_vftable;
-    *reinterpret_cast<void**>(p + 0x20) = &BGSDebris_vftable_2;
+    *reinterpret_cast<void**>(p) = &BGSDebris_vftable_TESForm;
+    *reinterpret_cast<void**>(p + 0x20) = &BGSDebris_vftable_BGSPreloadable;
     BGSDebris_ClearData(p);
     BSSimpleList_BGSDebrisData_dtor(p + 0x28);
     *reinterpret_cast<void**>(p + 0x20) = &BaseFormComponent_vftable;
@@ -192,7 +192,7 @@ struct RefCounted {
     int32_t refCount;         // +0x08
 };
 
-extern "C" void BSModelDB_Demand_char_NiPointer_NiNode_BSModelDB_DBTraits_ArgsType(void* owner, void** object, LookupFilter* filter);
+extern "C" void BSModelDB_Demand(void* owner, void** object, LookupFilter* filter);
 extern "C" void BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(RefCounted* object, void** out);
 
 // Drops one reference and releases the object on the last one.  src: reasoned name
@@ -217,7 +217,7 @@ void BGSDebris_TestHavokLayer_char(void* owner)
     filter.disabled = 0;
     filter.visible = 1;
 
-    BSModelDB_Demand_char_NiPointer_NiNode_BSModelDB_DBTraits_ArgsType(owner, (void**)&object, &filter);
+    BSModelDB_Demand(owner, (void**)&object, &filter);
 
     uint8_t result = 0;
     if (object != NULL) {
@@ -362,18 +362,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size_t size, size_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -551,7 +551,7 @@ bool BGSDebris::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
             file->GetChunkData(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
@@ -565,7 +565,7 @@ bool BGSDebris::Load(TESFile* file)
         case CHUNK_DATA: {
             const uint32_t size = file->m_chunkSize;
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(size, 8);
             char* data = buffer.m_data;
             file->GetChunkData(data, size);
             const char* end = data + size;
@@ -727,7 +727,7 @@ void BGSDebris::QueueModelsImpl(
 }   // namespace ns_BGSDebris_QueueModelsImpl
 
 // @f4 0x1402eb710
-namespace ns_BGSDebris_AddDebrisData_char_char_char {
+namespace ns_BGSDebris_AddDebrisData_char {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
 
@@ -757,11 +757,11 @@ Node_BGSDebrisData_ctor* BGSDebrisData_ctor(void* memory) throw();
 class Owner
 {
 public:
-    Node_BGSDebrisData_ctor* BGSDebris_AddDebrisData_char_char_char(uint8_t flagA, const char* name, uint8_t flagB);
+    Node_BGSDebrisData_ctor* BGSDebris_AddDebrisData_char(uint8_t flagA, const char* name, uint8_t flagB);
     void BGSDebris_AddDebrisData_BGSDebrisData(Node_BGSDebrisData_ctor* node) throw();
 };
 
-Node_BGSDebrisData_ctor* Owner::BGSDebris_AddDebrisData_char_char_char(uint8_t flagA, const char* name, uint8_t flagB)
+Node_BGSDebrisData_ctor* Owner::BGSDebris_AddDebrisData_char(uint8_t flagA, const char* name, uint8_t flagB)
 {
     if (name && flagA) {
         size_t length = strlen(name);
@@ -777,7 +777,7 @@ Node_BGSDebrisData_ctor* Owner::BGSDebris_AddDebrisData_char_char_char(uint8_t f
     }
     return 0;
 }
-}   // namespace ns_BGSDebris_AddDebrisData_char_char_char
+}   // namespace ns_BGSDebris_AddDebrisData_char
 
 // @f4 0x1402eb7f0
 namespace ns_BGSDebris_AddDebrisData_BGSDebrisData {
@@ -934,7 +934,7 @@ void BGSDebris_RemoveDebrisData(__int64 a0, __int64 a1)
 }   // namespace ns_BGSDebris_RemoveDebrisData
 
 // @f4 0x1402ebae0
-namespace ns_lambda_1ce18dab_operator_call {
+namespace ns_BGSDebris_lambda_1ce18dab_operator_call {
 // addr: 0x1402ebae0
 // src: reasoned; PC_PDB_2019 0x1402ebae0 (lambda operator() in BGSDebris, param apColObj, local filter)
 
@@ -951,10 +951,10 @@ extern "C" void bhkNPCollisionObject_GetCollisionFilterInfo(const void* apColObj
 struct Lambda
 {
     char* result;
-    bool lambda_1ce18dab_operator_call(const void* apColObj) const;
+    bool BGSDebris_lambda_1ce18dab_operator_call(const void* apColObj) const;
 };
 
-bool Lambda::lambda_1ce18dab_operator_call(const void* apColObj) const
+bool Lambda::BGSDebris_lambda_1ce18dab_operator_call(const void* apColObj) const
 {
     CFilter filter;
     bhkNPCollisionObject_GetCollisionFilterInfo(apColObj, &filter);
@@ -976,26 +976,26 @@ bool Lambda::lambda_1ce18dab_operator_call(const void* apColObj) const
     }
     return *result != 0;
 }
-}   // namespace ns_lambda_1ce18dab_operator_call
+}   // namespace ns_BGSDebris_lambda_1ce18dab_operator_call
 
 // @f4 0x1402ebb80
-namespace ns_lambda_8bb4d5e9_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_BGSDebris_lambda_8bb4d5e9_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_8bb4d5e9_operator_call(const uint32_t& key, void* const& item)
+bool BGSDebris_lambda_8bb4d5e9_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_8bb4d5e9_operator_call
+}   // namespace ns_BGSDebris_lambda_8bb4d5e9_operator_call
 
 // @f4 0x1402ebc50
-namespace ns_lambda_4f659b86_operator_call {
+namespace ns_BGSDebris_lambda_4f659b86_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1003,26 +1003,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4f659b86_operator_call(void* context, ManagedObject* const& object)
+bool BGSDebris_lambda_4f659b86_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4f659b86_operator_call
+}   // namespace ns_BGSDebris_lambda_4f659b86_operator_call
 
 // @f4 0x1402ebca0
-namespace ns_lambda_4f659b86_helper_func_cdecl {
+namespace ns_BGSDebris_lambda_4f659b86_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1030,23 +1030,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4f659b86_helper_func_cdecl(ManagedObject* const& object)
+bool BGSDebris_lambda_4f659b86_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4f659b86_helper_func_cdecl
+}   // namespace ns_BGSDebris_lambda_4f659b86_helper_func_cdecl
 
 // @f4 0x1402ebd00
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab {
@@ -1070,7 +1070,7 @@ struct Node {
     unsigned short itemCount;
 };
 
-int lambda_1ce18dab_operator_call(Context* context, Node* node);
+int BGSDebris_lambda_1ce18dab_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
 int BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(Node* node, Context* context)
@@ -1080,7 +1080,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(Node* node, Context* c
     if (node) {
         Node* child = node->child;
         if (child && child->vtable->queryChild(child)) {
-            result = lambda_1ce18dab_operator_call(context, child);
+            result = BGSDebris_lambda_1ce18dab_operator_call(context, child);
         }
         if (result == 2) {
             result = 0;
@@ -1423,9 +1423,9 @@ struct BGSDebris {
 // src: RTTI vtable ??_7BaseFormComponent@@6B@
 extern const void* const BaseFormComponent_vftable[];
 // src: RTTI vtable ??_7BGSDebris@@6B@
-extern const void* const BGSDebris_vftable[];
+extern const void* const BGSDebris_vftable_TESForm[];
 // src: RTTI vtable ??_7BGSDebris@@6BBGSPreloadable@@@
-extern const void* const BGSDebris_vftable_2[];
+extern const void* const BGSDebris_vftable_BGSPreloadable[];
 void BGSDebris_ClearData(void* object);
 void BSSimpleList_BGSDebrisData_dtor(void* object);
 void TESForm_dtor(void* object);
@@ -1433,8 +1433,8 @@ void TESForm_dtor(void* object);
 // src: RTTI (scalar deleting destructor, slot 0 of the BGSDebris vtable)
 BGSDebris* BGSDebris_ScalarDeletingDestructor(BGSDebris* object, uint32_t flags)
 {
-    object->vtable = BGSDebris_vftable;
-    object->vtableBGSPreloadable = BGSDebris_vftable_2;
+    object->vtable = BGSDebris_vftable_TESForm;
+    object->vtableBGSPreloadable = BGSDebris_vftable_BGSPreloadable;
     BGSDebris_ClearData(object);
     BSSimpleList_BGSDebrisData_dtor(object->member28);
     object->vtableBGSPreloadable = BaseFormComponent_vftable;
@@ -1714,7 +1714,7 @@ typedef BSSimpleList<void*>* (*AllocFn)(void* item, void* userData);
 
 extern "C" void BSSimpleList_BGSDebrisData_AddHead(BSSimpleList<void*>* self, void* const* item, AllocFn alloc, void* userData);
 
-namespace sl_1402ec5a0 {
+namespace LocalSl {
 
 struct ListNode : BSSimpleList<void*> {
     __forceinline ListNode(void* item) {
@@ -1729,7 +1729,7 @@ struct ListNode : BSSimpleList<void*> {
     }
 };
 
-} // namespace sl_1402ec5a0
+} // namespace LocalSl
 
 extern "C" void BSSimpleList_BGSDebrisData_Insert(BSSimpleList<void*>* self, void* const item, CmpFn cmp, AllocFn alloc, void* userData) {
     if (!item) {
@@ -1747,13 +1747,13 @@ extern "C" void BSSimpleList_BGSDebrisData_Insert(BSSimpleList<void*>* self, voi
             if (!prev) {
                 BSSimpleList_BGSDebrisData_AddHead(self, &item, alloc, userData);
             } else {
-                BSSimpleList<void*>* n = alloc ? alloc(val, userData) : static_cast<BSSimpleList<void*>*>(new sl_1402ec5a0::ListNode(val));
+                BSSimpleList<void*>* n = alloc ? alloc(val, userData) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
                 prev->m_pkNext = n;
                 n->m_pkNext = cur;
             }
             inserted = true;
         } else if (!cur->m_pkNext) {
-            BSSimpleList<void*>* n = alloc ? alloc(val, userData) : static_cast<BSSimpleList<void*>*>(new sl_1402ec5a0::ListNode(val));
+            BSSimpleList<void*>* n = alloc ? alloc(val, userData) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
             cur->m_pkNext = n;
             inserted = true;
         }
@@ -1928,53 +1928,53 @@ void BSSimpleList_BGSDebrisData_RemoveHead(ItemList* list, NodeCallback callback
 }   // namespace ns_BSSimpleList_BGSDebrisData_RemoveHead
 
 // @f4 0x1429c1570
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDebris {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDebris;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDebris {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDebris;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSDebris(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDebris);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDebris(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDebris);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDebris
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDebris
 
 // @f4 0x1429c1580
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDebris_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDebris_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDebris {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDebris;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSDebris_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDebris_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDebris(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDebris);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDebris_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDebris
 
 // @f4 0x1429c1590
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDebris_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDebris_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDebris {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDebris;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSDebris_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDebris_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDebris(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDebris);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDebris_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDebris
 
 // @f4 0x1429c15a0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDebris_4 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDebris_4;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDebris {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDebris;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSDebris_4(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDebris_4);
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDebris(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDebris);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDebris_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDebris
 
 // @f4 0x1429c15b0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSDebris {
 extern unsigned char EmptyIdentifierSC_BGSDebris[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSDebris()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSDebris, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSDebris, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSDebris
 
@@ -1995,37 +1995,37 @@ void init_sDebrisFactory()
 }   // namespace ns_init_sDebrisFactory
 
 // @f4 0x142b62b60
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDebris {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDebris {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDebris()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDebris()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDebris
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDebris
 
 // @f4 0x142b62b70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDebris_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDebris {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDebris_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDebris()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDebris_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDebris
 
 // @f4 0x142b62b80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDebris_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDebris {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDebris_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDebris()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDebris_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDebris
 
 // @f4 0x142b62b90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDebris_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDebris {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDebris_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDebris()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDebris_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDebris

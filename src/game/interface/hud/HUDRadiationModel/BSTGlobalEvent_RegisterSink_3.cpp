@@ -88,19 +88,19 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 };
 
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsPercentOfLethal > >::EventSource  // src: modding community (Buffout 4 PDB)
-BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsPercentOfLethal > >* BSTGlobalEvent_EventSource_ctor_HUDPlayerHealthMeter(void* storage,
+BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsPercentOfLethal > >* BSTGlobalEvent_EventSource_ctor_CurrentRadsPercentOfLethal(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsPercentOfLethal > >* BSTSingletonSDMBase_pinstanceS_213;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_112[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsPercentOfLethal > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadsPercentOfLethal[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<BSTValueRequestEvent<CurrentRadsPercentOfLethal > >(BSTEventSink<BSTValueRequestEvent<CurrentRadsPercentOfLethal > >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_213) {
-        BSTSingletonSDMBase_pinstanceS_213 = BSTGlobalEvent_EventSource_ctor_HUDPlayerHealthMeter(BSTSingletonSDMOpStaticBuffer_cBuffer_112, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal = BSTGlobalEvent_EventSource_ctor_CurrentRadsPercentOfLethal(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadsPercentOfLethal, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_213->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal->RegisterSink(sink);
 }

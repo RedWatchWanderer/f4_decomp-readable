@@ -4,6 +4,11 @@
 #include "MemoryManager.h"
 #include <math.h>
 #include "NiPoint3.h"
+#include <windows.h>
+#include <new>
+#include "BSTArray.h"
+#include "BSSpinLock.h"
+#include <intrin.h>
 
 // @f4 0x141ba84d0
 namespace ns_NiPointLight_CopyMembers {
@@ -374,11 +379,11 @@ static inline void* HeapAllocate(size_t size, uint32_t alignment) {
     return MemoryManager_Instance_cbuffer.Allocate(size, alignment, true);
 }
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextSave {
-    explicit ContextSave(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSave(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
@@ -519,3 +524,18 @@ const NiRTTI* NiPointLight::GetRTTI() const
     return &NiPointLight_ms_RTTI;
 }
 }   // namespace ns_NiPointLight_GetRTTI
+
+// @f4 0x142aeee20
+namespace ns_init_NiPointLight_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiPointLight_ms_RTTI;
+extern TypeInfo NiLight_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiPointLight type by name.  src: STRING "NiPointLight"
+void init_NiPointLight_ms_RTTI()
+{
+    NiRTTI_ctor(&NiPointLight_ms_RTTI, "NiPointLight", &NiLight_ms_RTTI);
+}
+}   // namespace ns_init_NiPointLight_ms_RTTI

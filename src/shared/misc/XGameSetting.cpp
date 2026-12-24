@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <new>
 #include "Setting.h"
+#include "BSTArray.h"
+#include <stdint.h>
 
 // @f4 0x140254bb0
 namespace ns_GameSettingCollection_ReadSetting_Setting {
@@ -66,8 +68,8 @@ namespace ns_DefaultReadSetting {
 // src: PC_PDB_2019 0x140254d60
 extern "C" bool TESFile_NextChunk(void* file);            // TESFile::NextChunk
 extern "C" int  TESFile_GetTESChunk(void* file);            // TESFile::GetTESChunk
-extern "C" bool TESFile_GetChunkData_void_u_int(void* file, void* dst, unsigned int size); // GetChunkData
-extern "C" void BGSLocalizedString_ctor_void(void* local);           // BGSLocalizedString ctor
+extern "C" bool TESFile_GetChunkData_uint(void* file, void* dst, unsigned int size); // GetChunkData
+extern "C" void BGSLocalizedString_ctor(void* local);           // BGSLocalizedString ctor
 extern "C" void BGSLocalizedString_LoadChunk(void* local, void* file); // LoadChunk
 extern "C" const char* BGSLocalizedString_QString(const void* local); // GetTextAfterLocalizationId
 extern "C" void Setting_operator_assign_char(void* setting, const char* text); // Setting::operator=
@@ -84,7 +86,7 @@ bool DefaultReadSetting(TESFile* apFile, Setting& arSetting)
             unsigned char raw[8];
             switch (Setting_DataType(arSetting.pKey)) {
             case 6: {
-                BGSLocalizedString_ctor_void(raw);
+                BGSLocalizedString_ctor(raw);
                 BGSLocalizedString_LoadChunk(raw, apFile);
                 Setting_operator_assign_char(&arSetting, BGSLocalizedString_QString(raw));
                 result = true;
@@ -92,7 +94,7 @@ bool DefaultReadSetting(TESFile* apFile, Setting& arSetting)
                 break;
             }
             case 5:
-                result = TESFile_GetChunkData_void_u_int(apFile, raw, 4);
+                result = TESFile_GetChunkData_uint(apFile, raw, 4);
                 if (result) {
                     arSetting.uValue.f = *(float*)raw;
                     SettingHandlerMap_SettingUpdated(&arSetting);
@@ -101,7 +103,7 @@ bool DefaultReadSetting(TESFile* apFile, Setting& arSetting)
             case 0:
             case 3:
             case 4:
-                result = TESFile_GetChunkData_void_u_int(apFile, raw, 4);
+                result = TESFile_GetChunkData_uint(apFile, raw, 4);
                 if (result) {
                     arSetting.uValue.i = *(int*)raw;
                     SettingHandlerMap_SettingUpdated(&arSetting);
@@ -115,45 +117,45 @@ bool DefaultReadSetting(TESFile* apFile, Setting& arSetting)
 }   // namespace ns_DefaultReadSetting
 
 // @f4 0x140254ea0
-namespace ns_lambda_d778b045_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_XGameSetting_lambda_d778b045_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_d778b045_operator_call(const uint32_t& key, void* const& item)
+bool XGameSetting_lambda_d778b045_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_d778b045_operator_call
+}   // namespace ns_XGameSetting_lambda_d778b045_operator_call
 
 // @f4 0x140254f30
-namespace ns_lambda_4a016c36_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_XGameSetting_lambda_4a016c36_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_4a016c36_operator_call(void*, void* entry)
+bool XGameSetting_lambda_4a016c36_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_4a016c36_operator_call
+}   // namespace ns_XGameSetting_lambda_4a016c36_operator_call
 
 // @f4 0x140254f50
-namespace ns_lambda_4a016c36_helper_func_cdecl {
+namespace ns_XGameSetting_lambda_4a016c36_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_4a016c36_helper_func_cdecl(void** handle)
+bool XGameSetting_lambda_4a016c36_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_4a016c36_helper_func_cdecl
+}   // namespace ns_XGameSetting_lambda_4a016c36_helper_func_cdecl
 
 // @f4 0x140254f80
 namespace ns_Setting_operator_assign_float {
@@ -188,7 +190,7 @@ struct Local8
 	unsigned __int64 u0;
 };
 
-unsigned char BSTBTreePolicy_Search_BGSProcedureRange(unsigned __int64, unsigned __int64, void*);
+unsigned char BSTBTreePolicy_Search_Setting(unsigned __int64, unsigned __int64, void*);
 
 unsigned char SettingCollectionMap_Setting_Get(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
@@ -197,9 +199,28 @@ unsigned char SettingCollectionMap_Setting_Get(Object* apThis, unsigned __int64 
 	kLocal8.u0 = auiArg2;
 	if (v0)
 	{
-	unsigned char r0 = BSTBTreePolicy_Search_BGSProcedureRange(v0, auiArg1, &kLocal8);
+	unsigned char r0 = BSTBTreePolicy_Search_Setting(v0, auiArg1, &kLocal8);
 	return (unsigned char)r0;
 	}
 	return 0;
 }
 }   // namespace ns_SettingCollectionMap_Setting_Get
+
+// @f4 0x1429bd150
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_XGameSetting {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_XGameSetting;
+void* atexit_atonexit(void*);
+
+void* init_BSResource_StreamerTraits_MaxKeyValue_XGameSetting(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_XGameSetting);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_XGameSetting
+
+// @f4 0x142b60b80
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_XGameSetting {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_XGameSetting()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_XGameSetting

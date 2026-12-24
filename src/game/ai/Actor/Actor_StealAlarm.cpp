@@ -368,9 +368,9 @@ namespace GrandTheftHorse {
 BGSKeyword* PowerArmor_GetFurnitureKeyword();
 int BSsprintf(char* apDest, size_t auiSize, const char* apFormat, ...);
 
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern SettingT<GameSettingCollection> iStealWarnings;
 extern SettingT<GameSettingCollection> sStealAttack;
 
@@ -495,14 +495,14 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
         pCrimeFaction = pTargetActor->GetCrimeTrackingFaction();
     pCrime->pCrimeFaction = pCrimeFaction;
 
-    BSTSingletonSDMBase_pinstanceS_15->AddtoGlobalCrimeList(pCrime);
+    BSTSingletonSDMBase_pinstanceS_ProcessLists->AddtoGlobalCrimeList(pCrime);
 
     if (pOwner && pOwner->cFormType == 0x0e)
         pOwnerFaction = static_cast<TESFaction*>(pOwner);
     else
         pOwnerNPC = static_cast<TESNPC*>(pOwner);
 
-    Actor* pVictim = BSTSingletonSDMBase_pinstanceS_15->GetOwnerIfStealingIsCrime(
+    Actor* pVictim = BSTSingletonSDMBase_pinstanceS_ProcessLists->GetOwnerIfStealingIsCrime(
         pOwnerFaction, pOwnerNPC, pCrime, this == static_cast<Actor*>(static_cast<PlayerCharacter*>(pPlayer))).get();
 
     if (!pVictim)
@@ -511,7 +511,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
         {
             TESNPC* pFoundNPC = 0;
             pVictim = 0;
-            BSTArray<TESForm*>& rNPCs = BSTSingletonSDMBase_pinstanceS_17->pNPCArray;
+            BSTArray<TESForm*>& rNPCs = BSTSingletonSDMBase_pinstanceS_TESDataHandler->pNPCArray;
             BSTArray<TESForm*>::iterator it = rNPCs.begin();
             BSTArray<TESForm*>::iterator* pIt = &it;
             BSTArray<TESForm*>::iterator end = rNPCs.end();
@@ -594,7 +594,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
         if (!bWarn)
             pCrime->AddtoActorKnowList(hact);
         ExtraDataList* pExtra = pVictim->pExtraList;
-        pExtra->AddToPlayerCrimeList(pCrime, BSTSingletonSDMBase_pinstanceS_34->GetHour());
+        pExtra->AddToPlayerCrimeList(pCrime, BSTSingletonSDMBase_pinstanceS_Calendar->GetHour());
     }
 
     if (IsThief())
@@ -602,8 +602,8 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
         int iStamp = iThiefCrimeStamp;
         if (iStamp > 0)
         {
-            int iDay = (BSTSingletonSDMBase_pinstanceS_34 ? (iStamp & 0x1ff) : (iStamp & 0x1ff));
-            if (iDay != (int)BSTSingletonSDMBase_pinstanceS_34->GetDay())
+            int iDay = (BSTSingletonSDMBase_pinstanceS_Calendar ? (iStamp & 0x1ff) : (iStamp & 0x1ff));
+            if (iDay != (int)BSTSingletonSDMBase_pinstanceS_Calendar->GetDay())
                 m_uFlags &= ~0x8000u;
             else
                 bWarn = false;
@@ -616,7 +616,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
     else if (!pPlayer->IsActionInList(kPlayerAction4))
     {
         m_uFlags |= 0x8000u;
-        iThiefCrimeStamp = BSTSingletonSDMBase_pinstanceS_34->GetPackedDate();
+        iThiefCrimeStamp = BSTSingletonSDMBase_pinstanceS_Calendar->GetPackedDate();
     }
 
     if (bWarn)
@@ -648,7 +648,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
         {
             BSScrapArray<ActorHandle> actorarray;
             FindActorsToRespondToCrimeinHighListVisitor CrimeVisitor(actorarray, *pCrime);
-            BSTSingletonSDMBase_pinstanceS_15->ForHighProcessArray(&CrimeVisitor);
+            BSTSingletonSDMBase_pinstanceS_ProcessLists->ForHighProcessArray(&CrimeVisitor);
             NiPointer<TESObjectREFR> spcrimeRef = pCrime->GetTargetHandle().get();
 
             if (this == TESObjectREFR::pPlayerRefr && pCrimeFaction)

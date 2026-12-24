@@ -27,19 +27,19 @@ struct Object
 	Member30 k30;
 };
 void TESForm_ctor(Object* apThis);
-extern void* TESFullName_vftable_2[];
-void BGSLocalizedString_ctor_void(void* apThis);
-extern void* TESWordOfPower_vftable[];
-extern void* TESWordOfPower_vftable_2[];
+extern void* TESFullName_vftable[];
+void BGSLocalizedString_ctor(void* apThis);
+extern void* TESWordOfPower_vftable_TESForm[];
+extern void* TESWordOfPower_vftable_TESFullName[];
 
 Object* TESWordOfPower_ctor(Object* apThis)
 {
 	TESForm_ctor(apThis);
-	apThis->pVtable20 = TESFullName_vftable_2;
-	BGSLocalizedString_ctor_void(&apThis->k28);
-	apThis->pVtable = TESWordOfPower_vftable;
-	apThis->pVtable20 = TESWordOfPower_vftable_2;
-	BGSLocalizedString_ctor_void(&apThis->k30);
+	apThis->pVtable20 = TESFullName_vftable;
+	BGSLocalizedString_ctor(&apThis->k28);
+	apThis->pVtable = TESWordOfPower_vftable_TESForm;
+	apThis->pVtable20 = TESWordOfPower_vftable_TESFullName;
+	BGSLocalizedString_ctor(&apThis->k30);
 	apThis->u1a = 0x7a;
 	return apThis;
 }
@@ -65,16 +65,16 @@ struct Object
 	Member28 k28;
 	Member30 k30;
 };
-extern void* TESWordOfPower_vftable[];
-extern void* TESWordOfPower_vftable_2[];
+extern void* TESWordOfPower_vftable_TESForm[];
+extern void* TESWordOfPower_vftable_TESFullName[];
 void BSFixedStringCS_dtor(void* apThis);
 extern void* BaseFormComponent_vftable[];
 void TESForm_dtor(Object* apThis);
 
 void TESWordOfPower_dtor(Object* apThis)
 {
-	apThis->pVtable = TESWordOfPower_vftable;
-	apThis->pVtable20 = TESWordOfPower_vftable_2;
+	apThis->pVtable = TESWordOfPower_vftable_TESForm;
+	apThis->pVtable20 = TESWordOfPower_vftable_TESFullName;
 	BSFixedStringCS_dtor(&apThis->k30);
 	BSFixedStringCS_dtor(&apThis->k28);
 	apThis->pVtable20 = BaseFormComponent_vftable;
@@ -131,18 +131,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size_t size, size_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -279,7 +279,7 @@ bool TESWordOfPower::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
             file->GetChunkData(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
@@ -458,17 +458,17 @@ struct TESWordOfPower {
 // src: RTTI vtable ??_7BaseFormComponent@@6B@
 extern const void* const BaseFormComponent_vftable[];
 // src: RTTI vtable ??_7TESWordOfPower@@6B@
-extern const void* const TESWordOfPower_vftable[];
+extern const void* const TESWordOfPower_vftable_TESForm[];
 // src: RTTI vtable ??_7TESWordOfPower@@6BTESFullName@@@
-extern const void* const TESWordOfPower_vftable_2[];
+extern const void* const TESWordOfPower_vftable_TESFullName[];
 void BSFixedStringCS_dtor(void* object);
 void TESForm_dtor(void* object);
 
 // src: RTTI (scalar deleting destructor, slot 0 of the TESWordOfPower vtable)
 TESWordOfPower* TESWordOfPower_ScalarDeletingDestructor(TESWordOfPower* object, uint32_t flags)
 {
-    object->vtable = TESWordOfPower_vftable;
-    object->vtableTESFullName = TESWordOfPower_vftable_2;
+    object->vtable = TESWordOfPower_vftable_TESForm;
+    object->vtableTESFullName = TESWordOfPower_vftable_TESFullName;
     BSFixedStringCS_dtor(object->member30);
     BSFixedStringCS_dtor(object->member28);
     object->vtableTESFullName = BaseFormComponent_vftable;
@@ -509,12 +509,12 @@ struct Result1
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
-extern void* TESFullName_vftable_2[];
-extern void* TESWordOfPower_vftable[];
-extern void* TESWordOfPower_vftable_2[];
+extern void* TESFullName_vftable[];
+extern void* TESWordOfPower_vftable_TESForm[];
+extern void* TESWordOfPower_vftable_TESFullName[];
 void MemoryManager_UpdateInitState(void*, void*);
 void TESForm_ctor(Result1*);
-void BGSLocalizedString_ctor_void(void*);
+void BGSLocalizedString_ctor(void*);
 
 Result1* ConcreteFormFactory_TESWordOfPower_122_Create()
 {
@@ -526,11 +526,11 @@ Result1* ConcreteFormFactory_TESWordOfPower_122_Create()
 	if (r1)
 	{
 	TESForm_ctor(r1);
-	r1->pVtable20 = TESFullName_vftable_2;
-	BGSLocalizedString_ctor_void(&r1->k28);
-	r1->pVtable = TESWordOfPower_vftable;
-	r1->pVtable20 = TESWordOfPower_vftable_2;
-	BGSLocalizedString_ctor_void(&r1->k30);
+	r1->pVtable20 = TESFullName_vftable;
+	BGSLocalizedString_ctor(&r1->k28);
+	r1->pVtable = TESWordOfPower_vftable_TESForm;
+	r1->pVtable20 = TESWordOfPower_vftable_TESFullName;
+	BGSLocalizedString_ctor(&r1->k30);
 	r1->u1a = 0x7a;
 	return r1;
 	}

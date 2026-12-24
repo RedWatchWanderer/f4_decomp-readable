@@ -43,7 +43,7 @@ class UIMessageQueue {
 public:
     void AddMessage(const BSFixedString& arMenu, UI_MESSAGE_TYPE aeType);
 };
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 class BarterMenu;
 class IMessageBoxCallback : public BSIntrusiveRefCounted {
@@ -90,7 +90,7 @@ public:
                 WARNING_TYPES aWarningContext, const char* apBtn1, const char* apBtn2,
                 const char* apBtn3, const char* apBtn4, bool aEnsureUnique);
 };
-extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_39;
+extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 extern TESObjectREFR* TESDataHandler_spBarterContainer;
 extern unsigned TESObjectREFR_GetGoldAmount(const TESObjectREFR* self);
 
@@ -200,7 +200,7 @@ class BarterMenu : public ContainerMenuBase {
     virtual void ConfirmInvestment();
     virtual bool OnButtonEventRelease(const BSFixedString& arEventName);
     __forceinline void Confirm(const char* message, IMessageBoxCallback* callback) {
-        BSTSingletonSDMBase_pinstanceS_39->Create("", message, callback, BarterWarning, "$OK", "$Cancel", 0, 0, false);
+        BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", message, callback, BarterWarning, "$OK", "$Cancel", 0, 0, false);
         SetMessageBoxMode(true);
     }
 };
@@ -213,7 +213,7 @@ bool BarterMenu::OnButtonEventRelease(const BSFixedString& arEventName) {
         if (!BarteredItems.empty())
             Confirm("$CancelTradeInProgress", new HideMenuCallback(this));
         else {
-            UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+            UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
             queue->AddMessage(InterfaceStrings::QBarterMenu(), UI_MESSAGE_HIDE);
         }
     } else if (arEventName.pData == UserEvents::QXButton().pData) {

@@ -68,7 +68,7 @@ public:
 extern "C" Actor* pPlayer_2;
 extern "C" BSFixedString UserEvents_QJump_JumpStr;      // JumpStr
 extern "C" unsigned int UserEvents_QJump_local_static_guard;       // JumpStr init guard
-extern "C" char string_416[];             // "Jump"
+extern "C" char str_Jump[];             // "Jump"
 extern "C" void atexit_UserEvents_QJump_JumpStr();             // JumpStr teardown, registered with atexit
 
 inline void* operator new(size_t, void* apWhere) throw() { return apWhere; }
@@ -82,7 +82,7 @@ bool JetpackEffect::ShouldHandleEvent(InputEvent const* apEvent)
         if (!(UserEvents_QJump_local_static_guard & 1))
         {
             UserEvents_QJump_local_static_guard |= 1;
-            new (&UserEvents_QJump_JumpStr) BSFixedString(string_416);
+            new (&UserEvents_QJump_JumpStr) BSFixedString(str_Jump);
             atexit(&atexit_UserEvents_QJump_JumpStr);
         }
         if (apEvent->GetName().m_data == UserEvents_QJump_JumpStr.m_data)

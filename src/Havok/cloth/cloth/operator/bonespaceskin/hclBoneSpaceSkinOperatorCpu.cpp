@@ -160,7 +160,7 @@ void hclTransformSetUsageTracker_flagTransformRead(hclTransformSetUsage* usage, 
 
 // src: Havok (hkArray<T>)
 template <class T>
-struct hkArray141f803c0
+struct LocalHkArray
 {
     int getSize() const { return m_size; }
     T& operator[](int i) { return m_data[i]; }
@@ -190,7 +190,7 @@ public:
     virtual void UpdateTransformUsage(hclTransformSetUsage* usage);   // slot 8
 
     char unk08[0x20 - 0x08];
-    hkArray141f803c0<uint16_t> m_transformSubset;   // 20
+    LocalHkArray<uint16_t> m_transformSubset;   // 20
     uint32_t unk30;                                // 30
     uint32_t m_transformSetIndex;                  // 34
     Skinning m_skinning;                  // 38

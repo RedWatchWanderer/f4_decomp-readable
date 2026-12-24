@@ -203,13 +203,13 @@ extern void* hkbScriptConditionTypeInfo_m_finishLoadedObjectFunction;
 extern void* hkbScriptConditionTypeInfo_m_cleanupLoadedObjectFunction;
 extern void* hkbScriptConditionTypeInfo_m_vtable;
 extern unsigned __int64 hkbScriptConditionTypeInfo_m_size;
-void* getVtablehkbScriptCondition_hkbScriptConditionReflection();
+void* getVtablehkbScriptCondition();
 void finishLoadedObjecthkbScriptCondition(void* apObject);
 void cleanupLoadedObjecthkbScriptCondition(void* apObject);
 
 void init_hkbScriptConditionTypeInfo()
 {
-	void* pType = getVtablehkbScriptCondition_hkbScriptConditionReflection();
+	void* pType = getVtablehkbScriptCondition();
 	hkbScriptConditionTypeInfo = "hkbScriptCondition";
 	hkbScriptConditionTypeInfo_m_scopedName = "!hkbScriptCondition";
 	hkbScriptConditionTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbScriptCondition;

@@ -321,7 +321,7 @@ public:
   static float CalcCoverSearchDistance(Actor *);
 };
 // Both checks receive the same position reference, with no world location conversion.
-extern bool CombatController_CheckMovement_NiPoint3_float(const CombatController *, const NiPoint3 &, float);
+extern bool CombatController_CheckMovement_NiPoint3(const CombatController *, const NiPoint3 &, float);
 extern float fCombatCoverRangeOptimalRangeOffset_uValue_str, fCombatCoverRangeTargetDistanceMin_uValue_str, fCombatCoverRangeTargetDistanceMax_uValue_str, fCombatCoverMinimumRangeSize_uValue_str,
     fCombatCoverSearchDistanceMult_uValue_str, fCombatCoverSearchFailedDelayMax_uValue_str, AITimer_fTimer;
 extern CombatBlackboardKey<AITimer> CoverSearchFailedTimerKey;
@@ -361,7 +361,7 @@ void CombatBehaviorFindCover::Enter() {
     maximumCoverRange.Limit(upper);
   }
   if (coverRange.fMaxRange - coverRange.fMinRange >= fCombatCoverMinimumRangeSize_uValue_str &&
-      CombatController_CheckMovement_NiPoint3_float(CurrentController(), target, maximumCoverRange.fMaxRange)) {
+      CombatController_CheckMovement_NiPoint3(CurrentController(), target, maximumCoverRange.fMaxRange)) {
     spCoverSearch = new (AllocateObject<CombatCoverSearch>()) CombatCoverSearch(
         CombatCoverSearchData(CurrentController(), 0x201,
                               coverRange, maximumCoverRange));

@@ -133,7 +133,7 @@ public:
         Scaleform::GFx::Movie::ScaleModeType scaleMode, float backgroundAlpha);
 };
 // The Scaleform manager singleton.  src: PC_PDB_2019 (BSScaleformManager* pinstanceS)
-extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_52;
+extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
 // What a message to a menu asks.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
@@ -149,7 +149,7 @@ public:
     void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
 };
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The alpha of the shaded objects.  src: reasoned
 extern float real_3f800000;
@@ -202,13 +202,13 @@ public:
 };
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 class MemoryContextScope {
 public:
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -236,7 +236,7 @@ public:
     BSTEventSource<MenuOpenCloseEvent> menuOpenCloseEventSource;   // +18
 };
 // The menu system singleton.  src: PC_PDB_2019 (UI* pinstanceS)
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 namespace VATSMenuPrivate {
 // The VATS menu's movie object.  src: PC_PDB_2019 (class name)
@@ -264,11 +264,11 @@ VATSMenu::VATSMenu(const UIMessage&)
     inputContext = 13;
     depthPriority = 6;
     SendHUDMessage_PushHudMode(HUDMode::QVATS());
-    BSTSingletonSDMBase_pinstanceS_52->LoadMovie(*this, uiMovie, "VATSMenu", "root1.MenuInstance", Scaleform::GFx::Movie::kExactFit, 0.0f);
+    BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, uiMovie, "VATSMenu", "root1.MenuInstance", Scaleform::GFx::Movie::kExactFit, 0.0f);
     BSGFxObject::make_unique_ptr(pVatsMenuObj, *uiMovie.pObject);
     shaderFXObjects.Add(pVatsMenuObj.get());
     SetUpButtonBar(*pVatsMenuObj, "ButtonHintInstance", kGameplayHUDColor);
-    BSTSingletonSDMBase_pinstanceS_26->menuOpenCloseEventSource.RegisterSink(this);
+    BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->menuOpenCloseEventSource.RegisterSink(this);
 }
 }   // namespace ns_VATSMenu_ctor
 
@@ -338,9 +338,9 @@ public:
     bool GetMenuOpen(const BSFixedString& menu);
 };
 // The menu system singleton.  src: PC_PDB_2019 (UI* pinstanceS)
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 // The menu system.  src: reasoned
-inline UI* GetUI() { return BSTSingletonSDMBase_pinstanceS_26; }
+inline UI* GetUI() { return BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer; }
 
 // The Pip-Boy.  src: PC_PDB_2019 (class name); layout src: reasoned (the three states the VATS menu checks)
 class PipboyManager {
@@ -352,7 +352,7 @@ public:
     bool unknown1C7;                 // +1C7
 };
 // The Pip-Boy singleton.  src: PC_PDB_2019 (PipboyManager* pinstanceS)
-extern PipboyManager* BSTSingletonSDMBase_pinstanceS_76;
+extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 
 class TESObjectREFR;
 class TESForm;
@@ -445,7 +445,7 @@ public:
     bool DoAction(DEFAULT_OBJECT action, ActionInput::ACTIONPRIORITY priority);
 };
 // The player controls singleton.  src: PC_PDB_2019 (PlayerControls* pinstanceS)
-extern PlayerControls* BSTSingletonSDMBase_pinstanceS_85;
+extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
 template <class T, class Allocator>
@@ -569,7 +569,7 @@ UI_MESSAGE_RESULTS VATSMenu::ProcessMessage(UIMessage& arMessage)
                         ? static_cast<bool>((static_cast<TESObjectWEAP::InstanceData*>(weapon.instanceData.pointer)->flags >> 3) & 1)
                         : static_cast<bool>((weapon.object->flags >> 3) & 1))
                 && !TESAmmo::GetReloadsWithAmmoRef(pPlayer_2->GetCurrentAmmo(BGSEquipIndex_DEFAULT))) {
-                BSTSingletonSDMBase_pinstanceS_85->DoAction(kDefaultObject_ActionReload, ActionInput::kPriority_Queue);
+                BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kDefaultObject_ActionReload, ActionInput::kPriority_Queue);
             }
         }
         break;
@@ -578,7 +578,7 @@ UI_MESSAGE_RESULTS VATSMenu::ProcessMessage(UIMessage& arMessage)
         if (GetUI()->GetMenuOpen(InterfaceStrings::QPauseMenu())
             || GetUI()->GetMenuOpen(InterfaceStrings::QFavoritesMenu())
             || GetUI()->GetMenuOpen(InterfaceStrings::QPipboyMenu())
-            || BSTSingletonSDMBase_pinstanceS_76->unknown1C6 || BSTSingletonSDMBase_pinstanceS_76->unknown1C7 || BSTSingletonSDMBase_pinstanceS_76->unknown1A8) {
+            || BSTSingletonSDMBase_pinstanceS_PipboyManager->unknown1C6 || BSTSingletonSDMBase_pinstanceS_PipboyManager->unknown1C7 || BSTSingletonSDMBase_pinstanceS_PipboyManager->unknown1A8) {
             result = kMessageResult_Ignore;
             VATSMenuPrivate_PotentialTargets.Clear(true);
         } else {
@@ -994,9 +994,9 @@ public:
   } HighActorHandleArray;
 };
 extern Actor *pPlayer_2;
-extern PlayerControls *BSTSingletonSDMBase_pinstanceS_85;
-extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_6;
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern PlayerControls *BSTSingletonSDMBase_pinstanceS_PlayerControls;
+extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern NiNode *ScreenSplatter_spRoot;
 extern BGSEquipIndex BGSEquipIndex_INVALID;
 extern float fVATSTimeMultTargetSelect_uValue_str;
@@ -1039,8 +1039,8 @@ public:
 void VATSMenuPrivate::GameState::ChangeState(MenuStateIndex aeNewState) {
   switch (aeNewState) {
   case EnterTargeting:
-    BSTSingletonSDMBase_pinstanceS_6->bAdjustFOV = false;
-    BSTSingletonSDMBase_pinstanceS_6->SetEnabled(false);
+    BSTSingletonSDMBase_pinstanceS_PlayerCamera->bAdjustFOV = false;
+    BSTSingletonSDMBase_pinstanceS_PlayerCamera->SetEnabled(false);
     TaskQueueInterface_pInstance->QueueShow1stPerson(true);
     TaskQueueInterface_pInstance->QueueCullPlayerGeometry(true, true);
     SendHUDMessage::SetForceShowMeter(static_cast<HUDMeterType>(4), true);
@@ -1056,14 +1056,14 @@ void VATSMenuPrivate::GameState::ChangeState(MenuStateIndex aeNewState) {
           *BSTSingletonImplicit<ActorValue>::QInstance().pAP_RATE_MULT;
       player->values.SetBaseActorValue(info, mult * 100.0f);
     }
-    BSTSingletonSDMBase_pinstanceS_85->bAutoMove = false;
+    BSTSingletonSDMBase_pinstanceS_PlayerControls->bAutoMove = false;
     if (((pPlayer_2->state.weaponFlags >> 1) & 7) != 3)
       pPlayer_2->Draw(true);
     break;
   case CommitTargets: {
-    BSTSingletonSDMBase_pinstanceS_85->ForceReleaseHeldStateHandlers();
+    BSTSingletonSDMBase_pinstanceS_PlayerControls->ForceReleaseHeldStateHandlers();
     pPlayer_2->StopAttack(BGSEquipIndex_INVALID);
-    ProcessLists *lists = BSTSingletonSDMBase_pinstanceS_15;
+    ProcessLists *lists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     for (unsigned i = 0; i < lists->HighActorHandleArray.size; ++i) {
       BSPointerHandleSmartPointer<Actor> actor(
           static_cast<ActorHandle *>(lists->HighActorHandleArray.data)[i]);
@@ -1079,9 +1079,9 @@ void VATSMenuPrivate::GameState::ChangeState(MenuStateIndex aeNewState) {
   case ExitTargeting:
     if (ScreenSplatter_spRoot)
       ScreenSplatter_spRoot->methods->SetAppCulled(ScreenSplatter_spRoot, bCullBloodSplatter);
-    BSTSingletonSDMBase_pinstanceS_6->SetEnabled(true);
-    BSTSingletonSDMBase_pinstanceS_6->bAdjustFOV = true;
-    BSTSingletonSDMBase_pinstanceS_6->fWorldFOV = fWorldFOV;
+    BSTSingletonSDMBase_pinstanceS_PlayerCamera->SetEnabled(true);
+    BSTSingletonSDMBase_pinstanceS_PlayerCamera->bAdjustFOV = true;
+    BSTSingletonSDMBase_pinstanceS_PlayerCamera->fWorldFOV = fWorldFOV;
     SendHUDMessage::SetForceShowMeter(static_cast<HUDMeterType>(4), false);
     SendHUDMessage::SetForceShowMeter(static_cast<HUDMeterType>(0), false);
     SendHUDMessage::SetForceShowMeter(static_cast<HUDMeterType>(2), false);
@@ -1487,7 +1487,7 @@ public:
 } // namespace Scaleform
 class BSGFxObject;
 // The call passes the address of the local array value.
-extern bool BSGFxObject_GetMember_char_Scaleform_GFx_Value(BSGFxObject *, const char *, Scaleform::GFx::Value *);
+extern bool BSGFxObject_GetMember_Scaleform(BSGFxObject *, const char *, Scaleform::GFx::Value *);
 class VatsEffectTarget {
 public:
   long refCount;
@@ -1588,17 +1588,17 @@ struct lambda_eef387d645cbda73c6cac67e00eaf5b4 {
   NiPointer<NiAVObject> &sptarget3D;
   bool operator()(const BGSBodyPart &) const;
 };
-extern BGSBodyPart *BGSBodyPartData_GetBodyPart_BGSBodyPartDefs_LIMB_ENUM(const BGSBodyPartData *, int);
-extern void BSTArray_DestructItems_VATSMenu_5(PartArray *, unsigned, unsigned);
+extern BGSBodyPart *BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(const BGSBodyPartData *, int);
+extern void BSTArray_DestructItems_PartInfo(PartArray *, unsigned, unsigned);
 // The array receives a null part and a copy of the scene pointer by value.
-extern unsigned BSTArray_Add_nullptr_t_NiPointer_NiAVObject(PartArray *, decltype(nullptr), NiPointer<NiAVObject>);
+extern unsigned BSTArray_Add_PartInfo_896(PartArray *, decltype(nullptr), NiPointer<NiAVObject>);
 extern float fVATSPartChanceUpdateSec_uValue_str;
-extern const char string_732[];
-extern __declspec(thread) unsigned etMemContextS_2;
+extern const char str_PartInfos[];
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 66; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  MemoryContext() : previous(etMemContextS) { etMemContextS = 66; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 // The menu object precedes the output reference in the member call.
@@ -1619,7 +1619,7 @@ bool VATSMenuPrivate_VatsMenuObj_GetCurrentTarget(VATSMenuPrivate::VatsMenuObj *
 void VatsMenuObj::CollectTargetableParts() {
   MemoryContext context;
   Scaleform::GFx::Value gfxpartInfosA;
-  BSGFxObject_GetMember_char_Scaleform_GFx_Value(reinterpret_cast<BSGFxObject *>(displayObject), string_732, &gfxpartInfosA);
+  BSGFxObject_GetMember_Scaleform(reinterpret_cast<BSGFxObject *>(displayObject), str_PartInfos, &gfxpartInfosA);
   gfxpartInfosA.pObjectInterface->RemoveElements(gfxpartInfosA.pData, 0, -1);
   if (FXPartsA.QBuffer()) {
     unsigned count = FXPartsA.size;
@@ -1637,7 +1637,7 @@ void VatsMenuObj::CollectTargetableParts() {
   fPartChanceUpdateTimer = fVATSPartChanceUpdateSec_uValue_str;
   auto &targetParts = TargetBodyPartsA;
   if (targetParts.QBuffer()) {
-    BSTArray_DestructItems_VATSMenu_5(&targetParts, 0, targetParts.size);
+    BSTArray_DestructItems_PartInfo(&targetParts, 0, targetParts.size);
     targetParts.size = 0;
   }
   NiPointer<TESObjectREFR> sptarget;
@@ -1654,12 +1654,12 @@ void VatsMenuObj::CollectTargetableParts() {
         lambda_eef387d645cbda73c6cac67e00eaf5b4 collector = {this, brestricted, ptargetActor,
                                                              sptarget3D};
         if (bMeleeAttacking) {
-          if (BGSBodyPart *part = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs_LIMB_ENUM(parts, 1))
+          if (BGSBodyPart *part = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(parts, 1))
             collector(*part);
         }
         parts->ForEachPart(collector);
       } else {
-        unsigned index = BSTArray_Add_nullptr_t_NiPointer_NiAVObject(&targetParts, nullptr, sptarget3D);
+        unsigned index = BSTArray_Add_PartInfo_896(&targetParts, nullptr, sptarget3D);
         BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount> effect(
             new VatsEffectTarget(0));
         effect->AddTargetObject(sptarget3D);
@@ -1804,7 +1804,7 @@ class MemoryManager;
 class UIMessageQueue;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 extern Actor *pPlayer_2;
@@ -1813,9 +1813,9 @@ struct VATS {
   char state[0x2c8];
   bool canAttack;
 };
-extern VATS *BSTSingletonSDMBase_pinstanceS_121;
+extern VATS *BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 extern float fVATSAPCostStimpak_uValue_str;
-extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern const BSFixedString &InterfaceStrings_QHUDMenu();
 extern void UIMessageQueue_AddMessage_HUDActionPointData(UIMessageQueue *, const BSFixedString &, int, void *);
 namespace VATSMenuPrivate {
@@ -1832,8 +1832,8 @@ class VatsMenuObj {
 };
 struct MemoryContext {
   unsigned previous;
-  MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 0x42; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  MemoryContext() : previous(etMemContextS) { etMemContextS = 0x42; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 // src: PC_PDB_2019 0x140bde050
 void VatsMenuObj::RefreshActionPointMeter() {
@@ -1861,9 +1861,9 @@ void VatsMenuObj::RefreshActionPointMeter() {
         }
       }
     }
-    BSTSingletonSDMBase_pinstanceS_121->canAttack = ap > fVATSAPCostStimpak_uValue_str;
+    BSTSingletonSDMBase_pinstanceS_FavoritesManager->canAttack = ap > fVATSAPCostStimpak_uValue_str;
   }
-  UIMessageQueue *queue = BSTSingletonSDMBase_pinstanceS_35;
+  UIMessageQueue *queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
   UIMessageQueue_AddMessage_HUDActionPointData(queue, InterfaceStrings_QHUDMenu(), 0, &phudData);
   delete phudData;
 }
@@ -1871,7 +1871,7 @@ void VatsMenuObj::RefreshActionPointMeter() {
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_RefreshActionPointMeter
 
 // @f4 0x140bde6e0
-namespace ns_lambda_d574a3c9_operator_call {
+namespace ns_VATSMenu_lambda_d574a3c9_operator_call {
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
 {
@@ -2099,7 +2099,7 @@ BSContainer::ForEachResult lambda_d574a3c9249452263a2d7de9a7e87a4f::operator()(c
     ++*piCount;
     return BSContainer::kContinue;
 }
-}   // namespace ns_lambda_d574a3c9_operator_call
+}   // namespace ns_VATSMenu_lambda_d574a3c9_operator_call
 
 // @f4 0x140be0710
 namespace ns_UIMessageQueue_AddMessage_HUDActionPointData {
@@ -2162,7 +2162,7 @@ void UIMessageQueue_AddMessage_HUDActionPointData(Container* self, void* source,
 }   // namespace ns_UIMessageQueue_AddMessage_HUDActionPointData
 
 // @f4 0x140be0af0
-namespace ns_BSTArray_ConditionalRemove_lambda_4f0f5ded_bool {
+namespace ns_BSTArray_ConditionalRemove_BSTSmallArray {
 struct Element
 {
     uint8_t data[0xb8];
@@ -2179,7 +2179,7 @@ struct Iterator
 
 struct Visitor;
 
-int lambda_4f0f5ded_operator_call(Visitor* visitor, Element* element, bool* remove);
+int VATSMenu_lambda_4f0f5ded_operator_call(Visitor* visitor, Element* element, bool* remove);
 
 // Small array with inline storage (flag bit 31 of the first word), 0xB8-byte elements.
 struct ElementArray
@@ -2194,9 +2194,9 @@ struct ElementArray
     Iterator begin() { return Iterator(size == 0 ? 0 : data()); }
     Iterator end() { return Iterator(size == 0 ? 0 : data() + size); }
 
-    void BSTArray_Remove_VATSMenu(uint32_t index, uint32_t count);
-    void BSTArray_RemoveFast_VATSMenu(uint32_t index, uint32_t count);
-    void BSTArray_ConditionalRemove_lambda_4f0f5ded_bool(Visitor* visitor, bool keepOrder);
+    void BSTArray_Remove_BSTSmallArray(uint32_t index, uint32_t count);
+    void BSTArray_RemoveFast_BSTSmallArray(uint32_t index, uint32_t count);
+    void BSTArray_ConditionalRemove_BSTSmallArray(Visitor* visitor, bool keepOrder);
 
     uint32_t capacityAndFlags;
     uint32_t pad04;
@@ -2208,26 +2208,26 @@ struct ElementArray
     uint32_t size;                      // 0xB88
 };
 
-void ElementArray::BSTArray_ConditionalRemove_lambda_4f0f5ded_bool(Visitor* visitor, bool keepOrder)
+void ElementArray::BSTArray_ConditionalRemove_BSTSmallArray(Visitor* visitor, bool keepOrder)
 {
     Iterator it = begin();
     int result = 1;
     while (it != end() && result == 1)
     {
         bool remove = false;
-        result = lambda_4f0f5ded_operator_call(visitor, it.ptr, &remove);
+        result = VATSMenu_lambda_4f0f5ded_operator_call(visitor, it.ptr, &remove);
         if (remove)
         {
             int64_t offset;
             if (keepOrder)
             {
                 offset = it.ptr - ((capacityAndFlags & 0x80000000) ? storage.local : storage.heap);
-                BSTArray_RemoveFast_VATSMenu((uint32_t)offset, 1);
+                BSTArray_RemoveFast_BSTSmallArray((uint32_t)offset, 1);
             }
             else
             {
                 offset = it.ptr - ((capacityAndFlags & 0x80000000) ? storage.local : storage.heap);
-                BSTArray_Remove_VATSMenu((uint32_t)offset, 1);
+                BSTArray_Remove_BSTSmallArray((uint32_t)offset, 1);
             }
             it = Iterator(size == 0 ? 0 : ((capacityAndFlags & 0x80000000) ? storage.local : storage.heap) + (uint32_t)offset);
         }
@@ -2235,7 +2235,7 @@ void ElementArray::BSTArray_ConditionalRemove_lambda_4f0f5ded_bool(Visitor* visi
             ++it.ptr;
     }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_4f0f5ded_bool
+}   // namespace ns_BSTArray_ConditionalRemove_BSTSmallArray
 
 // @f4 0x140be17c0
 namespace ns_BSTArray_ForEach_lambda_2136b742 {
@@ -2253,7 +2253,7 @@ struct Iterator
     Element* ptr;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_57;
+extern void* BSTSingletonSDMBase_pinstanceS_VATS;
 void VATS_RemoveLastCommand(void* object) throw();
 
 // Small array with inline storage (flag bit 31 of the first word), 0x38-byte elements.
@@ -2285,7 +2285,7 @@ int ElementArray::BSTArray_ForEach_lambda_2136b742()
     Iterator it = begin();
     Iterator last = end();
     for (; it != last; ++it.ptr)
-        VATS_RemoveLastCommand(BSTSingletonSDMBase_pinstanceS_57);
+        VATS_RemoveLastCommand(BSTSingletonSDMBase_pinstanceS_VATS);
     return 1;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_2136b742
@@ -2507,7 +2507,7 @@ void ProcessLists::ForHighProcessArray(lambda_ad3e34fb834fad1a6d9eb334b1bca9fe& 
 }   // namespace ns_ProcessLists_ForHighProcessArray_lambda_ad3e34fb
 
 // @f4 0x140be29c0
-namespace ns_BSGFxObject_make_unique_ptr_VATSMenu {
+namespace ns_BSGFxObject_make_unique_ptr_VATSMenuPrivate {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
 public:
@@ -2762,7 +2762,7 @@ void BSGFxObject::make_unique_ptr<VATSMenuPrivate::VatsMenuObj, Scaleform::GFx::
 {
     pointer = std::unique_ptr<VATSMenuPrivate::VatsMenuObj>(new VATSMenuPrivate::VatsMenuObj(argument));
 }
-}   // namespace ns_BSGFxObject_make_unique_ptr_VATSMenu
+}   // namespace ns_BSGFxObject_make_unique_ptr_VATSMenuPrivate
 
 // @f4 0x140be3550
 namespace ns_BSTValueEventSource_ShowingVATSCritAnim_ctor {
@@ -2815,9 +2815,9 @@ public:
 
 class ShowingVATSCritAnim;
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingVATSCritAnim> >* BSTSingletonSDMBase_pinstanceS_210;
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_109[];
-extern uint8_t* BSTSingletonSDMBase_pinstanceS_8;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingVATSCritAnim> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim;
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingVATSCritAnim[];
+extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 template <class E>
 class BSTValueEventSource : public BSTEventSink<BSTValueRequestEvent<E> > {
@@ -2839,10 +2839,10 @@ BSTValueEventSource<ShowingVATSCritAnim>::BSTValueEventSource(const bool& arValu
     DataLock.owningThread = 0;
     DataLock.lockCount = 0;
     DataLock;   // the game reads the new lock back once (its count is volatile)
-    if (!BSTSingletonSDMBase_pinstanceS_210) {
-        BSTSingletonSDMBase_pinstanceS_210 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_109) BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingVATSCritAnim> >(BSTSingletonSDMBase_pinstanceS_8 + 0x10);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim = new (BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingVATSCritAnim) BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingVATSCritAnim> >(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
     }
-    BSTSingletonSDMBase_pinstanceS_210->source.RegisterSink(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim->source.RegisterSink(this);
     BroadcastEvent();
 }
 }   // namespace ns_BSTValueEventSource_ShowingVATSCritAnim_ctor
@@ -3192,7 +3192,7 @@ DerivedMsg::~DerivedMsg() {}
 }   // namespace ns_HUDActionPointData_dtor
 
 // @f4 0x140be59c0
-namespace ns_BSTArray_Add_BSTSmallArray_VATSMenuPrivate_ActionInfo_3 {
+namespace ns_BSTArray_Add_3_2944 {
 // The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
 // src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
 class BSTSmallArrayHeapAllocatorCore {
@@ -3273,10 +3273,10 @@ public:
 
     // BSTArray<BSTSmallArray<VATSMenuPrivate::ActionInfo,3>, BSTSmallArrayHeapAllocator<2944> >::Add.
     // src: PC_PDB_2019 0x140be59c0
-    uint32_t BSTArray_Add_BSTSmallArray_VATSMenuPrivate_ActionInfo_3(const Unknown_Item& aValue);
+    uint32_t BSTArray_Add_3_2944(const Unknown_Item& aValue);
 };
 
-uint32_t Unknown_Array::BSTArray_Add_BSTSmallArray_VATSMenuPrivate_ActionInfo_3(const Unknown_Item& aValue)
+uint32_t Unknown_Array::BSTArray_Add_3_2944(const Unknown_Item& aValue)
 {
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_2944_vftable;
@@ -3288,7 +3288,7 @@ uint32_t Unknown_Array::BSTArray_Add_BSTSmallArray_VATSMenuPrivate_ActionInfo_3(
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTSmallArray_VATSMenuPrivate_ActionInfo_3
+}   // namespace ns_BSTArray_Add_3_2944
 
 // @f4 0x140be5f20
 namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_Clear {
@@ -3392,7 +3392,7 @@ namespace ns_BSTValueEventSource_ShowingVATSCritAnim_ClearValue {
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct Owner_140be6270 {
+struct Owner {
     uint64_t unk00;
     uint8_t unk08;
     bool pending;
@@ -3400,11 +3400,11 @@ struct Owner_140be6270 {
     BSSpinLock lock;
 };
 
-void BSTValueEventSource_ShowingVATSCritAnim_BroadcastEvent(Owner_140be6270* self);
+void BSTValueEventSource_ShowingVATSCritAnim_BroadcastEvent(Owner* self);
 
-struct Locker_140be6270 {
-    Locker_140be6270(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
-    ~Locker_140be6270()
+struct Locker {
+    Locker(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
+    ~Locker()
     {
         if (lock) {
             uint32_t count = lock->lockCount;
@@ -3421,9 +3421,9 @@ struct Locker_140be6270 {
     BSSpinLock* lock;
 };
 
-void BSTValueEventSource_ShowingVATSCritAnim_ClearValue(Owner_140be6270* self)
+void BSTValueEventSource_ShowingVATSCritAnim_ClearValue(Owner* self)
 {
-    Locker_140be6270 locker(&self->lock);
+    Locker locker(&self->lock);
     if (self->pending) {
         self->pending = false;
     }
@@ -3464,12 +3464,12 @@ public:
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -3513,7 +3513,7 @@ IMenu* TMenuFactory<VATSMenu, &VATSMenuPrivate::VATSMenuName>::CreateMenu(UIMess
 }   // namespace ns_TMenuFactory_VATSMenu_VATSMenuPrivate_VATSMenuName_CreateMenu
 
 // @f4 0x140be6580
-namespace ns_BSTArray_DestructItems_VATSMenu_4 {
+namespace ns_BSTArray_DestructItems_3_2944 {
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -3613,36 +3613,36 @@ void ActionListArray::DestructItems(unsigned aiStartIndex, unsigned aiCount)
         next->~ActionList();
     }
 }
-}   // namespace ns_BSTArray_DestructItems_VATSMenu_4
+}   // namespace ns_BSTArray_DestructItems_3_2944
 
 // @f4 0x140be76f0
 namespace ns_BSTValueEventSource_ShowingVATSCritAnim_ProcessEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct ValueEvent_140be76f0 {
+struct ValueEvent {
     uint8_t value;
     bool valid;
 
-    ValueEvent_140be76f0() : valid(false) {}
-    explicit ValueEvent_140be76f0(uint8_t a_value) : value(a_value), valid(true) {}
+    ValueEvent() : valid(false) {}
+    explicit ValueEvent(uint8_t a_value) : value(a_value), valid(true) {}
 };
 
-struct ValueSink_140be76f0 {
-    virtual ~ValueSink_140be76f0();
-    virtual int ProcessEvent(const ValueEvent_140be76f0& event, void* source);
+struct ValueSink {
+    virtual ~ValueSink();
+    virtual int ProcessEvent(const ValueEvent& event, void* source);
 };
 
-struct ValueSource_140be76f0 {
+struct ValueSource {
     uint64_t unk00;
     uint8_t value;
     bool hasValue;
     BSSpinLock lock;
 };
 
-struct LockScope_140be76f0 {
+struct LockScope {
     BSSpinLock* lock;
-    explicit LockScope_140be76f0(BSSpinLock* a_lock) : lock(a_lock) { BSSpinLock_Lock(lock, 0); }
-    ~LockScope_140be76f0()
+    explicit LockScope(BSSpinLock* a_lock) : lock(a_lock) { BSSpinLock_Lock(lock, 0); }
+    ~LockScope()
     {
         if (lock) {
             uint32_t count = lock->lockCount;
@@ -3659,14 +3659,14 @@ struct LockScope_140be76f0 {
 };
 
 // Sends the source's current value (or an empty event when it has none) to one sink under the source's lock.
-int BSTValueEventSource_ShowingVATSCritAnim_ProcessEvent(ValueSource_140be76f0* self, ValueSink_140be76f0** sink)
+int BSTValueEventSource_ShowingVATSCritAnim_ProcessEvent(ValueSource* self, ValueSink** sink)
 {
-    LockScope_140be76f0 guard(&self->lock);
-    ValueSink_140be76f0* target = *sink;
+    LockScope guard(&self->lock);
+    ValueSink* target = *sink;
     if (self->hasValue) {
-        target->ProcessEvent(ValueEvent_140be76f0(self->value), 0);
+        target->ProcessEvent(ValueEvent(self->value), 0);
     } else {
-        target->ProcessEvent(ValueEvent_140be76f0(), 0);
+        target->ProcessEvent(ValueEvent(), 0);
     }
     return 0;
 }

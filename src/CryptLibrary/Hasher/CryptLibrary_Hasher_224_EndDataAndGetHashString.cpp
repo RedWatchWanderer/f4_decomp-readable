@@ -3,13 +3,13 @@
 union hash_state;
 int sha224_done(hash_state* state, unsigned char* digest);
 void CryptLibrary_CryptLogger_Log(const char* message, ...);
-extern const char string_2793[]; // "Supplied hash string needs to be twice as long ..."
+extern const char str_Supplied_hash_string_needs_to_be_twice_a[]; // "Supplied hash string needs to be twice as long ..."
 
 static inline bool FormatDigestHex(const unsigned char* digest, char* text, size_t capacity)
 {
     const size_t digestSize = 28;
     if (capacity < 2 * digestSize + 1) {
-        CryptLibrary_CryptLogger_Log(string_2793);
+        CryptLibrary_CryptLogger_Log(str_Supplied_hash_string_needs_to_be_twice_a);
         return false;
     }
 

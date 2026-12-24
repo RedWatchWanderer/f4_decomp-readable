@@ -32,7 +32,7 @@ inline void operator delete(void* p) throw()
     ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(p, false);
 }
 
-extern "C" bool readCoordData_FanFgFile(void*, unsigned int&, unsigned int&, unsigned int&, unsigned int&,
+extern "C" bool readCoordData(void*, unsigned int&, unsigned int&, unsigned int&, unsigned int&,
     FR2MatrixVTC<float>&, FR2MatrixVTC<float>&, FR2MatrixVTC<float>&, FR2MatrixVTC<float>&);
 
 // src: PC_PDB_2019 0x14292f400
@@ -45,7 +45,7 @@ bool fanReadFgFile(const Str& fname, unsigned int& egmKey, unsigned int& egtKey,
     } else {
         unsigned int dum1;
         unsigned int dum2;
-        result = readCoordData_FanFgFile(&bfile, egmKey, egtKey, dum1, dum2,
+        result = readCoordData(&bfile, egmKey, egtKey, dum1, dum2,
             coord[0][0], coord[0][1], coord[1][0], coord[1][1]);
     }
     return result;

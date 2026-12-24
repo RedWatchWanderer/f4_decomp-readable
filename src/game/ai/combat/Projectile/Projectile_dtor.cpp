@@ -452,7 +452,7 @@ enum MEM_CONTEXT
 };
 
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does not name
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread's memory
 // context is set for the scope and the old one put back at its end
@@ -467,10 +467,10 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = etMemContextS_2;
-        etMemContextS_2 = memContext;
+        iOldMemContext = etMemContextS;
+        etMemContextS = memContext;
     }
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
 private:
     MEM_CONTEXT iOldMemContext;
@@ -934,7 +934,7 @@ namespace BSResource
         static void Release(TEntry* apEntry)
         {
             if (apEntry)
-                BSTSingletonSDMBase_pinstanceS_4->Release(apEntry);
+                BSTSingletonSDMBase_pinstanceS_BSModelDB->Release(apEntry);
         }
 
         ~RHandleType() { Release(pEntry); }
@@ -945,7 +945,7 @@ namespace BSResource
 
 // The model database singleton's instance pointer, read at its use through its placeholder because the checker binds
 // only placeholders (src: PDB 1.10.155).
-extern BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_4;
+extern BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 // src: PDB 1.10.155 (class, members, SetFirstProjectile and SetLastProjectile, the projectiles at their offsets)
 class VATS
@@ -990,9 +990,9 @@ public:
 
 // The singletons' instance pointers and the shader manager state, read at their uses through their placeholders
 // because the checker binds only placeholders (src: PDB 1.10.155).
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
-extern CombatThreatMap* BSTSingletonSDMBase_pinstanceS_46;
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern CombatThreatMap* BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 extern BSShaderManager_State BSShaderManager_St;
 
 // src: PDB 1.10.155 (class, member at its offset)
@@ -1006,7 +1006,7 @@ public:
 // The singleton's instance pointer, read at its use through its placeholder because the checker binds only placeholders:
 // the zero-initialised function-local static pinstanceS of the singleton base's QInstancePtr (src: PDB 1.10.155), which
 // the game reads where the code asks for the process lists.
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
 extern NiPointer<PlayerCharacter> pPlayer_2;
@@ -1083,7 +1083,7 @@ Projectile::~Projectile()
 {
     AutoMemContext memContext(MC_HAVOK_SYSTEM, false, __FILE__, __LINE__);
     spCollisionObject = 0;
-    etMemContextS_2 = MC_GAME_PROJECTILE;
+    etMemContextS = MC_GAME_PROJECTILE;
     if (pParticles)
     {
         pParticles->Remove();
@@ -1093,12 +1093,12 @@ Projectile::~Projectile()
     Set3D(0, false);
     hSndCountdown.Stop();
     hSndHandle.Stop();
-    if (BSTSingletonSDMBase_pinstanceS_57)
+    if (BSTSingletonSDMBase_pinstanceS_VATS)
     {
-        if (BSTSingletonSDMBase_pinstanceS_57->spFirstProjectile.getPtr() == this)
-            BSTSingletonSDMBase_pinstanceS_57->SetFirstProjectile(NiPointer<Projectile>());
-        if (BSTSingletonSDMBase_pinstanceS_57->spLastProjectile.getPtr() == this)
-            BSTSingletonSDMBase_pinstanceS_57->SetLastProjectile(NiPointer<Projectile>());
+        if (BSTSingletonSDMBase_pinstanceS_VATS->spFirstProjectile.getPtr() == this)
+            BSTSingletonSDMBase_pinstanceS_VATS->SetFirstProjectile(NiPointer<Projectile>());
+        if (BSTSingletonSDMBase_pinstanceS_VATS->spLastProjectile.getPtr() == this)
+            BSTSingletonSDMBase_pinstanceS_VATS->SetLastProjectile(NiPointer<Projectile>());
     }
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sptarget = BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >(hDesiredTarget);
     bool bActiveInInventory = (uiFlags & ACTIVE_IN_INVENTORY) != 0; // Q14: whether the projectile is active in inventory, kept for the bytes (the PDB lists no such local); 1034 B with it (the game's size), 1033 B without
@@ -1114,8 +1114,8 @@ Projectile::~Projectile()
         spLight = 0;
     }
     RemoveImpacts();
-    if (!BSTSingletonSDMBase_pinstanceS_17->bClearingData)
-        BSTSingletonSDMBase_pinstanceS_46->RemoveThreat(this);
+    if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData)
+        BSTSingletonSDMBase_pinstanceS_CombatThreatMap->RemoveThreat(this);
     spActorCause = 0;
     Predestroy();
 }

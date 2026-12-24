@@ -5,19 +5,19 @@
 #include <new>
 #include <stdlib.h>
 
-extern const char string_3231[]; // Error reading property name from store.
-extern const char string_3232[]; // Error reading property type from store.
-extern const char string_3233[]; // Error reading property docstring from store.
-extern const char string_3235[]; // Error reading property flags from store.
-extern const char string_3234[]; // Error reading property user-flags from store.
+extern const char str_Error_reading_property_name_from_store[]; // Error reading property name from store.
+extern const char str_Error_reading_property_type_from_store[]; // Error reading property type from store.
+extern const char str_Error_reading_property_docstring_from_st[]; // Error reading property docstring from store.
+extern const char str_Error_reading_property_flags_from_store[]; // Error reading property flags from store.
+extern const char str_Error_reading_property_user_flags_from_s[]; // Error reading property user-flags from store.
 extern unsigned BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char string_2[], string_3236[], string_3237[];
+extern const char str_empty[], str_Property_flags_are_invalid_must_specify[], str_Error_reading_property_auto_var_name_fro[];
 extern "C" void atexit_BSFixedString_QEmptyString_empty();
 static __forceinline const BSFixedString &EmptyDocString() {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -43,7 +43,7 @@ class BSStorage {
     }
 };
 // The cached message and its source go to the private logger overload.
-extern void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::ErrorLogger *, const BSScript::ICachedErrorMessage &, const char *,
+extern void BSScript_ErrorLogger_PostCachedError_char(BSScript::ErrorLogger *, const BSScript::ICachedErrorMessage &, const char *,
                           BSScript::ErrorLogger::Severity);
 namespace BSScript {
 class IStore : public BSStorage {
@@ -95,7 +95,7 @@ class CompiledScriptLoader {
     __forceinline void Report(const char *message) {
         const char *filename = pScriptStore->GetName().QString();
         ErrorLogger &logger = rErrorHandler;
-        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, Internal::CachedErrorMessageImpl<const char *>(message), filename,
+        BSScript_ErrorLogger_PostCachedError_char(&logger, Internal::CachedErrorMessageImpl<const char *>(message), filename,
                       ErrorLogger::ERR_FATAL);
     }
 };
@@ -116,10 +116,10 @@ bool BSScript::CompiledScriptLoader::ReadProperty(BSFixedString &arsName, Proper
     Property newProperty = {3, BSFixedString(), 0, 0, BSFixedString(), EmptyDocString(), 0};
     bool ok = true;
     if (!StringTable.ReadString(*pScriptStore, arsName)) {
-        Report(string_3231);
+        Report(str_Error_reading_property_name_from_store);
         ok = false;
     } else if (!StringTable.ReadString(*pScriptStore, newProperty.sType)) {
-        Report(string_3232);
+        Report(str_Error_reading_property_type_from_store);
         ok = false;
     } else {
         bool readDoc;
@@ -134,13 +134,13 @@ bool BSScript::CompiledScriptLoader::ReadProperty(BSFixedString &arsName, Proper
             unsigned char bits;
         } flags;
         if (!readDoc) {
-            Report(string_3233);
+            Report(str_Error_reading_property_docstring_from_st);
             ok = false;
         } else if (!pScriptStore->ReadValue(newProperty.uiUserFlags)) {
-            Report(string_3234);
+            Report(str_Error_reading_property_user_flags_from_s);
             ok = false;
         } else if (!pScriptStore->ReadValue(flags)) {
-            Report(string_3235);
+            Report(str_Error_reading_property_flags_from_store);
             ok = false;
         } else {
             unsigned char readable = flags.bits & PropertyFlags::Read;
@@ -151,14 +151,14 @@ bool BSScript::CompiledScriptLoader::ReadProperty(BSFixedString &arsName, Proper
             } else if ((writable = flags.bits & PropertyFlags::Write) != 0)
                 newProperty.ePermissions = 2;
             else {
-                BSScript_ErrorLogger_PostError_char_71(&rErrorHandler, string_3236, pScriptStore->GetName().QString(),
+                BSScript_ErrorLogger_PostError_char_71(&rErrorHandler, str_Property_flags_are_invalid_must_specify, pScriptStore->GetName().QString(),
                               ErrorLogger::ERR_FATAL);
                 ok = false;
             }
             if (ok) {
                 if (flags.bits & PropertyFlags::Auto) {
                     if (!StringTable.ReadString(*pScriptStore, newProperty.sAutoVar)) {
-                        BSScript_ErrorLogger_PostError_char_49(&rErrorHandler, string_3237, pScriptStore->GetName().QString(),
+                        BSScript_ErrorLogger_PostError_char_49(&rErrorHandler, str_Error_reading_property_auto_var_name_fro, pScriptStore->GetName().QString(),
                                       ErrorLogger::ERR_FATAL);
                         ok = false;
                     }

@@ -3,6 +3,23 @@
 #include <limits.h>
 #include <xmmintrin.h>
 
+// @f4 0x141df5e80
+namespace ns_cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNOperator {
+// Same code as 0x14174c600 (matched). Original name unknown.
+
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+void cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNOperator(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNOperator
+
 // @f4 0x141df6000
 namespace ns_hclBoneSpaceMeshMeshDeformOperator_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclBoneSpaceMeshMeshDeformOperator: the hclOperator part sets its vtable and builds its name string, then the class
@@ -82,7 +99,7 @@ hclBoneSpaceMeshMeshDeformPNOperator::hclBoneSpaceMeshMeshDeformPNOperator()
 }   // namespace ns_hclBoneSpaceMeshMeshDeformPNOperator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141df6080
-namespace ns_hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl {
+namespace ns_hkArray_dtor_hclBoneSpaceDeformer_FourBlendEntryBlock {
 struct ShapeAllocator
 {
     virtual ~ShapeAllocator();
@@ -105,10 +122,10 @@ struct ShapeArray
     int32_t size;
     int32_t capacityAndFlags;
 
-    void hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl();
+    void hkArray_dtor_FourBlendEntryBlock();
 };
 
-void ShapeArray::hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl()
+void ShapeArray::hkArray_dtor_FourBlendEntryBlock()
 {
     size = 0;
     if (capacityAndFlags >= 0)
@@ -118,7 +135,7 @@ void ShapeArray::hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl()
     storage = 0;
     capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl
+}   // namespace ns_hkArray_dtor_hclBoneSpaceDeformer_FourBlendEntryBlock
 
 // @f4 0x141df60e0
 namespace ns_hkArray_hclBoneSpaceDeformer_LocalBlockPN_hkContainerHeapAllocator_dtor {
@@ -149,10 +166,10 @@ void hkArray_hclBoneSpaceDeformer_LocalBlockPN_hkContainerHeapAllocator_dtor(hkA
 }   // namespace ns_hkArray_hclBoneSpaceDeformer_LocalBlockPN_hkContainerHeapAllocator_dtor
 
 // @f4 0x141df6140
-namespace ns_hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl_2 {
-class hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl_2_Allocator;
+namespace ns_hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPN {
+class hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPN_Allocator;
 
-class hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl_2_Allocator {
+class hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPN_Allocator {
 public:
     virtual void Unknown00();
     virtual void Unknown01();
@@ -161,7 +178,7 @@ public:
     virtual void Free(void* block, uint32_t size);
 };
 
-struct hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl_2_Buffer {
+struct hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPN_Buffer {
     void* data;
     uint32_t used;
     int32_t capacity;
@@ -170,19 +187,19 @@ struct hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl_2_Buffer {
 extern char hkContainerHeapAllocator_s_alloc;
 
 // Releases the buffer's storage when it is heap-owned and resets it to the empty state.
-void hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl_2(hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl_2_Buffer* buffer)
+void hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPN(hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPN_Buffer* buffer)
 {
     buffer->used = 0;
     if (buffer->capacity >= 0) {
-        ((hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl_2_Allocator*)&hkContainerHeapAllocator_s_alloc)->Free(buffer->data, (buffer->capacity & 0x3fffffff) * 512);
+        ((hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPN_Allocator*)&hkContainerHeapAllocator_s_alloc)->Free(buffer->data, (buffer->capacity & 0x3fffffff) * 512);
     }
     buffer->data = 0;
     buffer->capacity = 0x80000000;
 }
-}   // namespace ns_hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl_2
+}   // namespace ns_hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPN
 
 // @f4 0x141df61a0
-namespace ns_hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl_3 {
+namespace ns_hkArray_dtor_hclBoneSpaceDeformer_OneBlendEntryBlock {
 // Base interface of the Havok memory system; only the virtuals up to bufFree
 // matter for the array.  // src: PDB 1.10.155
 struct hkMemoryAllocator
@@ -221,7 +238,7 @@ extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 // means the array still uses inplace storage, so only the bookkeeping is reset.
 // src: PDB 1.10.155  hkArray<hclBoneSpaceDeformer::OneBlendEntryBlock,
 // hkContainerHeapAllocator>::~hkArray
-void hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl_3(OneBlendEntryBlockArray* array)
+void hkArray_dtor_hclBoneSpaceDeformer_OneBlendEntryBlock(OneBlendEntryBlockArray* array)
 {
 	hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
 	int capacityAndFlags = array->m_capacityAndFlags;
@@ -239,10 +256,10 @@ void hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl_3(OneBlendEntryBlockA
 		array->m_capacityAndFlags = (int)0x80000000;
 	}
 }
-}   // namespace ns_hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl_3
+}   // namespace ns_hkArray_dtor_hclBoneSpaceDeformer_OneBlendEntryBlock
 
 // @f4 0x141df6200
-namespace ns_hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl_4 {
+namespace ns_hkArray_dtor_hclBoneSpaceDeformer_ThreeBlendEntryBlock {
 struct Allocator {
     virtual void Reserved0();
     virtual void Reserved1();
@@ -260,10 +277,10 @@ struct EntryArray {
     int32_t count;
     int32_t capacityAndFlags;
 
-    void hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl_4();
+    void hkArray_dtor_ThreeBlendEntryBlock();
 };
 
-void EntryArray::hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl_4()
+void EntryArray::hkArray_dtor_ThreeBlendEntryBlock()
 {
     const int32_t entrySize = 48;
     const int32_t capacity = capacityAndFlags;
@@ -275,10 +292,10 @@ void EntryArray::hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl_4()
     entries = nullptr;
     capacityAndFlags = INT_MIN;
 }
-}   // namespace ns_hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl_4
+}   // namespace ns_hkArray_dtor_hclBoneSpaceDeformer_ThreeBlendEntryBlock
 
 // @f4 0x141df6260
-namespace ns_hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl_5 {
+namespace ns_hkArray_dtor_hclBoneSpaceDeformer_TwoBlendEntryBlock {
 struct ScratchAllocator
 {
     virtual ~ScratchAllocator();
@@ -296,7 +313,7 @@ struct ScratchArray
     uint32_t size;
     int32_t capacityAndFlags;
 
-    void hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl_5();
+    void hkArray_dtor_hclBoneSpaceDeformer_TwoBlendEntryBlock();
 };
 
 inline void ReleaseScratchBuffer(void* buffer, uint32_t bytes)
@@ -305,7 +322,7 @@ inline void ReleaseScratchBuffer(void* buffer, uint32_t bytes)
     allocator->Release(buffer, bytes);
 }
 
-void ScratchArray::hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl_5()
+void ScratchArray::hkArray_dtor_hclBoneSpaceDeformer_TwoBlendEntryBlock()
 {
     int32_t capacity = capacityAndFlags;
     size = 0;
@@ -316,7 +333,7 @@ void ScratchArray::hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl_5()
     entries = 0;
     capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArray_dtor_hclBoneSpaceMeshMeshDeformPNOperatorRefl_5
+}   // namespace ns_hkArray_dtor_hclBoneSpaceDeformer_TwoBlendEntryBlock
 
 // @f4 0x141df6320
 namespace ns_hclBoneSpaceDeformer_dtor {
@@ -656,7 +673,7 @@ void Buffer::hkArrayBase_hclBoneSpaceDeformer_TwoBlendEntryBlock_clearAndDealloc
 }   // namespace ns_hkArrayBase_hclBoneSpaceDeformer_TwoBlendEntryBlock_clearAndDeallocate
 
 // @f4 0x141df6820
-namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNOperatorRefl {
+namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_FourBlendEntryBlock {
 // Havok memory allocator; slot 4 frees a buffer of a known size.
 class hkMemoryAllocator
 {
@@ -683,11 +700,11 @@ struct ItemArray
     int size;                 // 0x08
     int capacityAndFlags;     // 0x0c
 
-    void hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNOperatorRefl();
+    void hkArray_clearAndDeallocate_FourBlendEntryBlock();
 };
 
 // clearAndDeallocate: empties the array and frees its buffer unless it does not own it.
-void ItemArray::hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNOperatorRefl()
+void ItemArray::hkArray_clearAndDeallocate_FourBlendEntryBlock()
 {
     size = 0;
     if (capacityAndFlags >= 0)
@@ -698,10 +715,10 @@ void ItemArray::hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNOperatorR
     data = 0;
     capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNOperatorRefl
+}   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_FourBlendEntryBlock
 
 // @f4 0x141df6880
-namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNOperatorRefl_2 {
+namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockPN {
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -717,7 +734,7 @@ struct hkArray48 {
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNOperatorRefl_2(hkArray48* self) {
+void hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockPN(hkArray48* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -726,10 +743,10 @@ void hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNOperatorRefl_2(hkArr
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNOperatorRefl_2
+}   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockPN
 
 // @f4 0x141df68e0
-namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNOperatorRefl_3 {
+namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedPN {
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -745,7 +762,7 @@ struct hkArray48 {
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNOperatorRefl_3(hkArray48* self) {
+void hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedPN(hkArray48* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -754,10 +771,10 @@ void hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNOperatorRefl_3(hkArr
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNOperatorRefl_3
+}   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedPN
 
 // @f4 0x141df6940
-namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNOperatorRefl_4 {
+namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_OneBlendEntryBlock {
 // Base interface of the Havok memory system; only the virtuals up to bufFree
 // matter for the array.  // src: PDB 1.10.155
 struct hkMemoryAllocator
@@ -796,7 +813,7 @@ extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 // means the array still uses inplace storage, so only the bookkeeping is reset.
 // src: PDB 1.10.155  hkArray<hclBoneSpaceDeformer::OneBlendEntryBlock,
 // hkContainerHeapAllocator>::clearAndDeallocate
-void hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNOperatorRefl_4(OneBlendEntryBlockArray* array)
+void hkArray_clearAndDeallocate_hclBoneSpaceDeformer_OneBlendEntryBlock(OneBlendEntryBlockArray* array)
 {
 	hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
 	int capacityAndFlags = array->m_capacityAndFlags;
@@ -814,10 +831,10 @@ void hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNOperatorRefl_4(OneBl
 		array->m_capacityAndFlags = (int)0x80000000;
 	}
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNOperatorRefl_4
+}   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_OneBlendEntryBlock
 
 // @f4 0x141df69a0
-namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNOperatorRefl_5 {
+namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_ThreeBlendEntryBlock {
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -833,7 +850,7 @@ struct hkArray48 {
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNOperatorRefl_5(hkArray48* self) {
+void hkArray_clearAndDeallocate_ThreeBlendEntryBlock(hkArray48* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -842,10 +859,10 @@ void hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNOperatorRefl_5(hkArr
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNOperatorRefl_5
+}   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_ThreeBlendEntryBlock
 
 // @f4 0x141df6a00
-namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNOperatorRefl_6 {
+namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_TwoBlendEntryBlock {
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -861,7 +878,7 @@ struct hkArray48 {
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNOperatorRefl_6(hkArray48* self) {
+void hkArray_clearAndDeallocate_hclBoneSpaceDeformer_TwoBlendEntryBlock(hkArray48* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -870,4 +887,51 @@ void hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNOperatorRefl_6(hkArr
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNOperatorRefl_6
+}   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_TwoBlendEntryBlock
+
+// @f4 0x142b0b3e0
+namespace ns_init_hclBoneSpaceMeshMeshDeformPNOperatorClass {
+// The dynamic initializer of a static object, written out as the function the compiler generates, because the
+// checker binds only placeholders.
+
+extern unsigned char hclBoneSpaceMeshMeshDeformPNOperatorClass_Members[];
+extern unsigned char hclBoneSpaceMeshMeshDeformOperatorClass[];
+extern unsigned char hclBoneSpaceMeshMeshDeformPNOperatorClass[];
+
+void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize,
+                   void* primary, int primaryFlags, void* secondary, int secondaryFlags,
+                   void* tertiary, int tertiaryFlags, void* auxiliary, void* context,
+                   int auxiliaryFlags, int contextFlags);
+
+void init_hclBoneSpaceMeshMeshDeformPNOperatorClass()
+{
+    hkClass_ctor(hclBoneSpaceMeshMeshDeformPNOperatorClass, "hclBoneSpaceMeshMeshDeformPNOperator", hclBoneSpaceMeshMeshDeformOperatorClass, 0xb8,
+                  0, 0, 0, 0, hclBoneSpaceMeshMeshDeformPNOperatorClass_Members, 2, 0, 0, 0, 1);
+}
+}   // namespace ns_init_hclBoneSpaceMeshMeshDeformPNOperatorClass
+
+// @f4 0x142b0b450
+namespace ns_init_hclBoneSpaceMeshMeshDeformPNOperatorTypeInfo {
+extern const void* hclBoneSpaceMeshMeshDeformPNOperatorTypeInfo;
+extern const void* hclBoneSpaceMeshMeshDeformPNOperatorTypeInfo_m_scopedName;
+extern void (*hclBoneSpaceMeshMeshDeformPNOperatorTypeInfo_m_finishLoadedObjectFunction)();
+extern void (*hclBoneSpaceMeshMeshDeformPNOperatorTypeInfo_m_cleanupLoadedObjectFunction)();
+extern void* hclBoneSpaceMeshMeshDeformPNOperatorTypeInfo_m_vtable;
+extern unsigned __int64 hclBoneSpaceMeshMeshDeformPNOperatorTypeInfo_m_size;
+extern char str_hclBoneSpaceMeshMeshDeformPNOperator[];
+extern char str_hclBoneSpaceMeshMeshDeformPNOperator_2[];
+void* getVtablehclBoneSpaceMeshMeshDeformPNOperator();
+void finishLoadedObjecthclBoneSpaceMeshMeshDeformPNOperator();
+void cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNOperator();
+
+void init_hclBoneSpaceMeshMeshDeformPNOperatorTypeInfo()
+{
+	void* pResult = getVtablehclBoneSpaceMeshMeshDeformPNOperator();
+	hclBoneSpaceMeshMeshDeformPNOperatorTypeInfo = str_hclBoneSpaceMeshMeshDeformPNOperator;
+	hclBoneSpaceMeshMeshDeformPNOperatorTypeInfo_m_scopedName = str_hclBoneSpaceMeshMeshDeformPNOperator_2;
+	hclBoneSpaceMeshMeshDeformPNOperatorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclBoneSpaceMeshMeshDeformPNOperator;
+	hclBoneSpaceMeshMeshDeformPNOperatorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNOperator;
+	hclBoneSpaceMeshMeshDeformPNOperatorTypeInfo_m_vtable = pResult;
+	hclBoneSpaceMeshMeshDeformPNOperatorTypeInfo_m_size = 0xb8;
+}
+}   // namespace ns_init_hclBoneSpaceMeshMeshDeformPNOperatorTypeInfo

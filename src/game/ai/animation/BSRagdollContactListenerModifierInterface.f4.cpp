@@ -1,10 +1,199 @@
 // Functions of game/ai/animation/BSRagdollContactListenerModifierInterface in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 
+// @f4 0x140f9d3a0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSTArray_ConditionalRemove_lambda_ef047d21 {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        Stop = 0,
+        Continue = 1,
+    };
+}
+
+// src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
+template <class T>
+class BSTArrayIterator
+{
+public:
+    explicit BSTArrayIterator(T* apItem) : pItem(apItem) {}
+    ~BSTArrayIterator() {}
+    bool operator!=(const BSTArrayIterator& arRhs) const { return pItem != arRhs.pItem; }
+    BSTArrayIterator& operator++()
+    {
+        ++pItem;
+        return *this;
+    }
+    T* operator->() const { return pItem; }
+    T& operator*() const { return *pItem; }
+
+    T* pItem;
+};
+
+// src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>: N bytes of local storage; the top bit says the local buffer is in use)
+template <unsigned int N>
+class BSTSmallArrayHeapAllocator
+{
+public:
+    void* QBuffer() { return bLocal ? static_cast<void*>(cLocal) : pHeap; }
+
+    unsigned int uiAllocSize : 31;
+    unsigned int bLocal : 1;
+    unsigned int uiPad04;
+    union
+    {
+        void* pHeap;
+        char cLocal[N];
+    };
+};
+
+// src: modding community (BSTArray over an allocator and the shared base)
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::QBuffer())); }
+    BSTArrayIterator<T> end() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::QBuffer()) + size); }
+
+    // Out of line; the instances over anonymous-namespace types bind by address (see below).
+    void Remove(uint32_t auiIndex, uint32_t auiCount);
+    void RemoveFast(uint32_t auiIndex, uint32_t auiCount);
+
+    BSTArrayIterator<T> RemoveFastAt(BSTArrayIterator<T> aIter)
+    {
+        const uint32_t uiIndex = (uint32_t)(aIter.pItem - static_cast<T*>(Allocator::QBuffer()));
+        RemoveFast(uiIndex, 1);
+        return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::QBuffer()) + uiIndex);
+    }
+
+    // Removes the element and returns an iterator to the element now in its place.
+    BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> aIter)
+    {
+        const uint32_t uiIndex = (uint32_t)(aIter.pItem - static_cast<T*>(Allocator::QBuffer()));
+        Remove(uiIndex, 1);
+        return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::QBuffer()) + uiIndex);
+    }
+
+    template <class F>
+    void ConditionalRemove(const F& aFunctor, bool abRemoveFast);
+};
+
+class NiAVObject;
+class hkbContext;
+
+// src: PC_PDB_2019 (BShkbAnimationGraph)
+class BShkbAnimationGraph
+{
+public:
+    NiAVObject* GetTarget() const { return GetTargetImpl(); }
+
+private:
+    NiAVObject* GetTargetImpl() const;
+};
+
+namespace BShkbAnimationGraphHelpers
+{
+    BShkbAnimationGraph* GetGraphFromContext(const hkbContext& arContext);
+}
+
+// The target object of the graph a behavior context belongs to.
+inline NiAVObject* GetTarget(const hkbContext& arContext)
+{
+    BShkbAnimationGraph* pGraph = BShkbAnimationGraphHelpers::GetGraphFromContext(arContext);
+    return pGraph ? pGraph->GetTarget() : 0;
+}
+
+namespace
+{
+    // src: PC_PDB_2019 (`anonymous namespace'::ContactListenerData, 88 bytes: an object at 0x30, the owner it belongs to at 0x38)
+    struct ContactListenerData
+    {
+        char cData00[0x30];
+        void* pObject;   // 0x30
+        void* pOwner;    // 0x38
+        char cData40[0x18];
+    };
+
+}
+
+// `anonymous namespace'::RevertRagdollState and the two BSTArray<ContactListenerData> removals: their names carry the
+// anonymous namespace, so they are bound by address.
+void RevertRagdollState_ContactListenerData_NiAVObject(ContactListenerData& arData, NiAVObject* apTarget);
+void BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_Remove(BSTArray<ContactListenerData, BSTSmallArrayHeapAllocator<1760> >* apArray, uint32_t auiIndex, uint32_t auiCount);
+void BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_RemoveFast(BSTArray<ContactListenerData, BSTSmallArrayHeapAllocator<1760> >* apArray, uint32_t auiIndex, uint32_t auiCount);
+
+template <>
+inline void BSTArray<ContactListenerData, BSTSmallArrayHeapAllocator<1760> >::Remove(uint32_t auiIndex, uint32_t auiCount)
+{
+    BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_Remove(this, auiIndex, auiCount);
+}
+
+template <>
+inline void BSTArray<ContactListenerData, BSTSmallArrayHeapAllocator<1760> >::RemoveFast(uint32_t auiIndex, uint32_t auiCount)
+{
+    BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_RemoveFast(this, auiIndex, auiCount);
+}
+
+// The lambda that reverts and removes the first listener data of an owner (the graph's target is passed when the
+// data has no object of its own).
+class lambda_ef047d217904173c4d6b9bc3181264e2
+{
+public:
+    BSContainer::ForEachResult operator()(ContactListenerData& arEntry, bool& rbRemove) const
+    {
+        rbRemove = arEntry.pOwner == pOwner;
+        if (rbRemove)
+        {
+            if (arEntry.pObject)
+                RevertRagdollState_ContactListenerData_NiAVObject(arEntry, 0);
+            else
+                RevertRagdollState_ContactListenerData_NiAVObject(arEntry, GetTarget(*pContext));
+        }
+        return rbRemove ? BSContainer::Stop : BSContainer::Continue;
+    }
+
+    void* pOwner;
+    const hkbContext* pContext;
+};
+
+// Removes the elements the functor marks, until the functor stops.
+// src: PC_PDB_2019 0x140f9d3a0
+template <class T, class Allocator>
+template <class F>
+void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveFast)
+{
+    BSTArrayIterator<T> it = begin();
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    while (it != end() && eResult == BSContainer::Continue)
+    {
+        bool bRemove = false;
+        eResult = aFunctor(*it, bRemove);
+        if (bRemove)
+        {
+            if (abRemoveFast)
+                it = RemoveFastAt(it);
+            else
+                it = RemoveAt(it);
+        }
+        else
+            ++it;
+    }
+}
+
+template void BSTArray<ContactListenerData, BSTSmallArrayHeapAllocator<1760> >::ConditionalRemove<lambda_ef047d217904173c4d6b9bc3181264e2>(
+    const lambda_ef047d217904173c4d6b9bc3181264e2& aFunctor, bool abRemoveFast);
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_ef047d21
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x140f9d570
-namespace ns_BSTArray_ConditionalRemove_lambda_fc862017_bool {
+namespace ns_BSTArray_ConditionalRemove_lambda_fc862017 {
 // src: PDB 1.10.155 (function name, parameter names; class, member and method names, iterator and array layouts)
 
 class bhkPhysicsSystem;
@@ -135,10 +324,10 @@ struct ScrapSetWalkFunctor
     ContactListenerData& data;
     NiAVObject* ap3d;
 
-    int lambda_b0481963_operator_call(bhkPhysicsSystem* apPhysicsSystem);  // its call operator (src: PDB 1.10.155)
+    int BSRagdollContactListenerModifierInterfac_lambda_b0481963_operator_call(bhkPhysicsSystem* apPhysicsSystem);  // its call operator (src: PDB 1.10.155)
 };
 
-int BSTBTreePolicy_IterateNode_BSRagdollContactListenerModifierInterfac(BSTScrapSetNode* apNode, ScrapSetWalkFunctor*& aFunctor);  // IterateNode (src: PDB 1.10.155)
+int BSTBTreePolicy_IterateNode_bhkPhysicsSystem(BSTScrapSetNode* apNode, ScrapSetWalkFunctor*& aFunctor);  // IterateNode (src: PDB 1.10.155)
 
 struct BSTScrapSet
 {
@@ -154,9 +343,9 @@ struct BSTScrapSet
         bhkPhysicsSystem** value = node->values;
         do
         {
-            if (*entry != 0 && BSTBTreePolicy_IterateNode_BSRagdollContactListenerModifierInterfac(*entry, pFunctor) != 1)
+            if (*entry != 0 && BSTBTreePolicy_IterateNode_bhkPhysicsSystem(*entry, pFunctor) != 1)
                 return;
-            if (pFunctor->lambda_b0481963_operator_call(*value) != 1)
+            if (pFunctor->BSRagdollContactListenerModifierInterfac_lambda_b0481963_operator_call(*value) != 1)
                 return;
             ++entry;
             ++value;
@@ -164,7 +353,7 @@ struct BSTScrapSet
         while (--count != 0);
 
         if (*entry != 0)
-            BSTBTreePolicy_IterateNode_BSRagdollContactListenerModifierInterfac(*entry, pFunctor);
+            BSTBTreePolicy_IterateNode_bhkPhysicsSystem(*entry, pFunctor);
     }
 
     uint8_t unknown000[0x10];
@@ -187,7 +376,7 @@ struct ReleaseRagdollFunctor
 };
 
 // src: PC_PDB_2019 0x140f9d570
-void BSTArray_ConditionalRemove_lambda_fc862017_bool(BSTArray<ContactListenerData, BSTSmallArrayHeapAllocator<1760>>* apArray,
+void BSTArray_ConditionalRemove_lambda_fc862017(BSTArray<ContactListenerData, BSTSmallArrayHeapAllocator<1760>>* apArray,
                    const ReleaseRagdollFunctor& aFunctor,
                    bool abRemoveFast)
 {
@@ -224,10 +413,10 @@ void BSTArray_ConditionalRemove_lambda_fc862017_bool(BSTArray<ContactListenerDat
         }
     }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_fc862017_bool
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_fc862017
 
 // @f4 0x140f9fbb0
-namespace ns_BSTSetBase_GetIsElement_NiPointer_bhkPhysicsSystem {
+namespace ns_BSTSetBase_GetIsElement_bhkPhysicsSystem {
 // src: PC_PDB_2019 0x140f9fbb0
 // Game/AI/Animation/BSRagdollContactListenerModifierInterface.cpp
 
@@ -482,7 +671,7 @@ bool PhysicsSystemSet::GetIsElement(const NiPointer<bhkPhysicsSystem>& arElem) c
         spElem = pEntry->kKey;
     return bFound;
 }
-}   // namespace ns_BSTSetBase_GetIsElement_NiPointer_bhkPhysicsSystem
+}   // namespace ns_BSTSetBase_GetIsElement_bhkPhysicsSystem
 
 // @f4 0x140fa0230
 namespace ns_BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_RemoveAt {
@@ -597,7 +786,7 @@ BSTArrayIterator<ContactListenerData> BSTArray<ContactListenerData, BSTSmallArra
 }   // namespace ns_BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_RemoveAt
 
 // @f4 0x140fa02d0
-namespace ns_BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_RemoveFast_BSTArrayIterator_ContactListenerData {
+namespace ns_BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_RemoveFast_BSTArrayIterator {
 // src: PDB 1.10.155 (function name, parameter name; class, member, method and parameter names, layouts)
 
 // Private stand-ins until include/ has the types.
@@ -706,4 +895,4 @@ BSTArrayIterator<ContactListenerData> BSTArray<ContactListenerData, BSTSmallArra
         return end();
     return BSTArrayIterator<ContactListenerData>(static_cast<ContactListenerData*>(QBuffer()) + uiIndex);
 }
-}   // namespace ns_BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_RemoveFast_BSTArrayIterator_ContactListenerData
+}   // namespace ns_BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_RemoveFast_BSTArrayIterator

@@ -48,7 +48,7 @@ public:
     bool GetLandHeight(const NiPoint3&, float&) throw();
 };
 extern TES* tes_2;
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle { public: unsigned value; };
 template<class T, class Base = BSUntypedPointerHandle<21,5> > class BSPointerHandle : public Base {
 public:
@@ -89,8 +89,8 @@ struct NEW_REFR_DATA {
 };
 struct MemoryContext {
     unsigned previous;
-    MemoryContext(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContext() throw() { etMemContextS_2 = previous; }
+    MemoryContext(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContext() throw() { etMemContextS = previous; }
 };
 class TESDataHandler {
 public:
@@ -121,7 +121,7 @@ ObjectRefHandle TESDataHandler::CreateReferenceInLoadedArea(TESBoundObject* apOb
                         NiPoint3_Unitize(&dir);
                         loc += dir * distance;
                     }
-                    dir = NiPoint3_ZERO_2;
+                    dir = NiPoint3_ZERO;
                 }
                 if (!tes_2->pInteriorCell) {
                     float flandhgt = 0.0f;

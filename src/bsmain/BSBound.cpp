@@ -130,13 +130,13 @@ bool BSBound_RegisterStreamables()
 // @f4 0x141cd77b0
 namespace ns_BSBound_SaveBinary {
 uint64_t NiExtraData_SaveBinary();
-uint64_t NiPoint3_SaveBinary_NiStream(uint64_t, uint64_t);
+uint64_t NiPoint3_SaveBinary(uint64_t, uint64_t);
 
 uint64_t BSBound_SaveBinary(uint64_t arg1, uint64_t arg2)
 {
     NiExtraData_SaveBinary();
-    NiPoint3_SaveBinary_NiStream(arg1 + 0x18, arg2);
-    return NiPoint3_SaveBinary_NiStream(arg1 + 0x24, arg2);
+    NiPoint3_SaveBinary(arg1 + 0x18, arg2);
+    return NiPoint3_SaveBinary(arg1 + 0x24, arg2);
 }
 }   // namespace ns_BSBound_SaveBinary
 
@@ -144,7 +144,7 @@ uint64_t BSBound_SaveBinary(uint64_t arg1, uint64_t arg2)
 namespace ns_BSBound_CreateObject {
 extern int MemoryManager_Instance_uiinitFence;
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* MemoryManager_Allocate(void*, int, int, int);
@@ -175,7 +175,7 @@ void* BSBound_CreateObject()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     NiExtraData_SetName(value5, BSFixedString_QEmptyString_empty);
@@ -275,7 +275,7 @@ extern "C" void* BSBound_vftable[];
 extern "C" char BSBound_TagS[];
 
 // The unit-extent values.  src: reasoned name
-extern "C" float NiPoint3_ZERO_2;
+extern "C" float NiPoint3_ZERO;
 extern "C" float NiPoint3_ZERO_y;
 extern "C" float NiPoint3_ZERO_z;
 
@@ -287,10 +287,10 @@ BSBound* BSBound_ctor(BSBound* self)
     NiExtraData_ctor_BSFixedString(self, BSBound_TagS);
     self->vtable = BSBound_vftable;
 
-    self->minX = NiPoint3_ZERO_2;
+    self->minX = NiPoint3_ZERO;
     self->minY = NiPoint3_ZERO_y;
     self->minZ = NiPoint3_ZERO_z;
-    self->maxX = NiPoint3_ZERO_2;
+    self->maxX = NiPoint3_ZERO;
     self->maxY = NiPoint3_ZERO_y;
     self->maxZ = NiPoint3_ZERO_z;
     return self;

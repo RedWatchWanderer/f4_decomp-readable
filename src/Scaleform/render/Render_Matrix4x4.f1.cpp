@@ -97,9 +97,9 @@ static __forceinline Vector4f Dot3(Vector4f r0, Vector4f r1)
 
 // The four SSE constants the original keeps in static template storage.
 extern Scaleform::Render::Vector4f Scaleform_SIMD_SSE_InstructionSet_Constant_0_0_0_0_v;
-extern Scaleform::Render::Vector4f Scaleform_SIMD_SSE_InstructionSet_Constant_v_2;
-extern Scaleform::Render::Vector4f Scaleform_SIMD_SSE_InstructionSet_Constant_v_3;
-extern Scaleform::Render::Vector4f Scaleform_SIMD_SSE_InstructionSet_Constant_v_4;
+extern Scaleform::Render::Vector4f Scaleform_SIMD_SSE_InstructionSet_Constant_v_1065353216_3212836864;
+extern Scaleform::Render::Vector4f Scaleform_SIMD_SSE_InstructionSet_Constant_v_1065353216;
+extern Scaleform::Render::Vector4f Scaleform_SIMD_SSE_InstructionSet_Constant_v_1056964608;
 
 namespace Scaleform { namespace Render {
 
@@ -114,9 +114,9 @@ void Matrix4x4<float>::TransformHomogeneousAndScaleCorners(const Rect<float>& bo
     sxsy = Shuffle<0, 1, 0, 1>(sxsy, sxsy);
 
     Vector4f c0000 = Scaleform_SIMD_SSE_InstructionSet_Constant_0_0_0_0_v;
-    Vector4f c1N1N = Scaleform_SIMD_SSE_InstructionSet_Constant_v_2;
-    Vector4f c1111 = Scaleform_SIMD_SSE_InstructionSet_Constant_v_3;
-    Vector4f cHALF = Scaleform_SIMD_SSE_InstructionSet_Constant_v_4;
+    Vector4f c1N1N = Scaleform_SIMD_SSE_InstructionSet_Constant_v_1065353216_3212836864;
+    Vector4f c1111 = Scaleform_SIMD_SSE_InstructionSet_Constant_v_1065353216;
+    Vector4f cHALF = Scaleform_SIMD_SSE_InstructionSet_Constant_v_1056964608;
 
     Vector4f r0 = LoadAligned(&bounds.x1);
     Vector4f m0 = LoadAligned(M[0]);

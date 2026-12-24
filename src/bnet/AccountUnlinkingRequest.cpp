@@ -43,17 +43,17 @@ struct RequestResultData {
 };
 
 struct RequestResult;
-void bnet_impl_UniquePtrFactory_StaticCast_6(RequestResult* out, const RequestResult* source);
+void bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(RequestResult* out, const RequestResult* source);
 
 struct RequestResult {
     RequestResultData* data;
 
-    RequestResult(const RequestResult& other) { bnet_impl_UniquePtrFactory_StaticCast_6(this, &other); }
+    RequestResult(const RequestResult& other) { bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(this, &other); }
 };
 
 struct AccountUnlinkingRequest;
 
-void bnet_HttpRequest_SetResponseInfo(AccountUnlinkingRequest* request, HttpResponse* response, HttpResponse* responseAgain, void* extra, int flags);
+void bnet_HttpRequest_SetResponseInfo_bnet_std(AccountUnlinkingRequest* request, HttpResponse* response, HttpResponse* responseAgain, void* extra, int flags);
 int bnet_HttpResponse_GetCode(HttpResponse* response);
 ErrorInfo* StatusCodeToUslError(int status, int code);
 bool bnet_HttpResponse_HasError(HttpResponse* response);
@@ -79,7 +79,7 @@ struct HttpResponse {
 // src: RTTI bnet::AccountUnlinkingRequest (vtable slot 3), reasoned name: handles the HTTP response
 RequestResult AccountUnlinkingRequest::OnResponse(HttpResponse* response, void* extra)
 {
-    bnet_HttpRequest_SetResponseInfo(this, response, response, extra, 0);
+    bnet_HttpRequest_SetResponseInfo_bnet_std(this, response, response, extra, 0);
     int status = response->status;
     int code = bnet_HttpResponse_GetCode(response);
     ErrorInfo* error = StatusCodeToUslError(status, code);

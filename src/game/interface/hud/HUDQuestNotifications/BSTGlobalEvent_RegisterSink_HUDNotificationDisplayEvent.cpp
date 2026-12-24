@@ -89,16 +89,16 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 BSTGlobalEvent::EventSource<HUDNotificationDisplayEvent >* BSTGlobalEvent_EventSource_HUDNotificationDisplayEvent_ctor(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<HUDNotificationDisplayEvent >* BSTSingletonSDMBase_pinstanceS_202;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_101[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<HUDNotificationDisplayEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_HUDNotificationDisplayEvent;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDNotificationDisplayEvent[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<HUDNotificationDisplayEvent >(BSTEventSink<HUDNotificationDisplayEvent >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_202) {
-        BSTSingletonSDMBase_pinstanceS_202 = BSTGlobalEvent_EventSource_HUDNotificationDisplayEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_101, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_HUDNotificationDisplayEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_HUDNotificationDisplayEvent = BSTGlobalEvent_EventSource_HUDNotificationDisplayEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDNotificationDisplayEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_202->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_EventSource_HUDNotificationDisplayEvent->RegisterSink(sink);
 }

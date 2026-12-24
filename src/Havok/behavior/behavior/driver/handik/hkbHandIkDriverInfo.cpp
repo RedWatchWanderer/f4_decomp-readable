@@ -27,7 +27,7 @@ hkQuad hkMath::quadFabs(const hkQuad& q)
 }   // namespace ns_hkMath_quadFabs_hkbHandIkDriverInfo
 
 // @f4 0x14198b290
-namespace ns_hkbHandIkDriverInfo_Hand_ctor_void {
+namespace ns_hkbHandIkDriverInfo_Hand_ctor {
 // src: PC_PDB_2019 0x14198b290
 
 extern "C" {
@@ -105,7 +105,7 @@ hkbHandIkDriverInfo::Hand::Hand()
       m_localFrameName()
 {
 }
-}   // namespace ns_hkbHandIkDriverInfo_Hand_ctor_void
+}   // namespace ns_hkbHandIkDriverInfo_Hand_ctor
 
 // @f4 0x14198b300
 namespace ns_hkbHandIkDriverInfo_isValid {

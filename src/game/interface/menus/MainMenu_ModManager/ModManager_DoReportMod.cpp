@@ -162,7 +162,7 @@ namespace BSPlatform
     class BSBethesdaPlatform;
 }
 
-extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;   // the BSBethesdaPlatform singleton's instance pointer
+extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;   // the BSBethesdaPlatform singleton's instance pointer
 
 // src: PDB 1.10.155 (the singleton traits and base: the instance accessor and its static)
 template <class T, class TOperation>
@@ -186,7 +186,7 @@ private:
     // placeholder because the checker binds only placeholders; this text uses the one instance below.
     static typename TTraits::Type*& QInstancePtr()
     {
-        return BSTSingletonSDMBase_pinstanceS_256;
+        return BSTSingletonSDMBase_pinstanceS_BSPlatform;
     }
 };
 

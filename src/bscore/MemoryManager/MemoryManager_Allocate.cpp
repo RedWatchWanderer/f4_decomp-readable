@@ -6,10 +6,10 @@
 extern "C" __declspec(dllimport) void* __cdecl malloc(size_t size);
 extern "C" __declspec(dllimport) void* __cdecl _aligned_malloc(size_t size, size_t alignment);
 
-extern __declspec(thread) int etMemContextS_2;     // the thread's memory context
+extern __declspec(thread) int etMemContextS;     // the thread's memory context
 extern __declspec(thread) bool ThreadLocalSettings_bEnableFailedAllocST;    // the thread may fall back to system allocations
 extern __declspec(thread) bool ThreadLocalSettings_sbAllowSizeRestrictedHeapUse;
-extern void* pZeroAddress_2;                      // pZeroAddress
+extern void* pZeroAddress;                      // pZeroAddress
 
 class IMemoryHeap {
 public:
@@ -63,12 +63,12 @@ void* MemoryManager::Allocate(size_t aSize, uint32_t auiAlignment, bool abAlignm
     void* pResult;
     MemoryManagerFields* const self = reinterpret_cast<MemoryManagerFields*>(this);
     IMemoryHeap* pDefaultHeap = self->pHeapsByContextA[2];
-    int iContext = etMemContextS_2;
+    int iContext = etMemContextS;
     IMemoryHeap* pContextHeap = self->pHeapsByContextA[iContext];
     if (pDefaultHeap) {
         if (aSize == 0) {
-            pResult = pZeroAddress_2;
-            pZeroAddress_2 = (void*)((uintptr_t)pZeroAddress_2 ^ 0x10);
+            pResult = pZeroAddress;
+            pZeroAddress = (void*)((uintptr_t)pZeroAddress ^ 0x10);
         } else {
             IMemoryHeap* pHeap = pContextHeap ? pContextHeap : pDefaultHeap;
             bool ballowSystemAlloc = false;

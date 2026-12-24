@@ -73,7 +73,7 @@ class BGSPerkRankArray {};
 class BGSInstanceNamingRulesForm {};
 class BGSPropertySheet {};
 
-extern void* TESForm_GetFormComponent_TESForm_2(TESForm*, unsigned);
+extern void* TESForm_GetFormComponent_2(TESForm*, unsigned);
 
 struct FormComponents {
     TESForm* form;
@@ -133,14 +133,14 @@ void FormComponentCollection_InitFormComponentArray(FormComponents* parts, TESFo
     parts->attackDamageForm = dynamic_cast<TESAttackDamageForm*>(form);
     parts->bipedModelForm = dynamic_cast<TESBipedModelForm*>(form);
     parts->bipedObjectForm = dynamic_cast<BGSBipedObjectForm*>(form);
-    parts->cflrComponent = TESForm_GetFormComponent_TESForm_2(form, 'RLFC');
-    parts->ccntComponent = TESForm_GetFormComponent_TESForm_2(form, 'TNCC');
-    parts->appaComponent = TESForm_GetFormComponent_TESForm_2(form, 'APPA');
-    parts->objtComponent = TESForm_GetFormComponent_TESForm_2(form, 'TJBO');
+    parts->cflrComponent = TESForm_GetFormComponent_2(form, 'RLFC');
+    parts->ccntComponent = TESForm_GetFormComponent_2(form, 'TNCC');
+    parts->appaComponent = TESForm_GetFormComponent_2(form, 'APPA');
+    parts->objtComponent = TESForm_GetFormComponent_2(form, 'TJBO');
     if (!parts->objtComponent) parts->objtComponent = form->Methods().GetObjectTemplate(form);
-    parts->ptrnComponent = TESForm_GetFormComponent_TESForm_2(form, 'NRTP');
+    parts->ptrnComponent = TESForm_GetFormComponent_2(form, 'NRTP');
     if (!parts->ptrnComponent) parts->ptrnComponent = form->Methods().GetPreviewTransform(form);
-    parts->cmfiComponent = TESForm_GetFormComponent_TESForm_2(form, 'IFMC');
+    parts->cmfiComponent = TESForm_GetFormComponent_2(form, 'IFMC');
     parts->description = dynamic_cast<TESDescription*>(form);
     parts->enchantableForm = dynamic_cast<TESEnchantableForm*>(form);
     parts->fullName = dynamic_cast<TESFullName*>(form);
@@ -169,13 +169,13 @@ void FormComponentCollection_InitFormComponentArray(FormComponents* parts, TESFo
     parts->overridePackCollection = dynamic_cast<BGSOverridePackCollection*>(form);
     parts->perkRankArray = dynamic_cast<BGSPerkRankArray*>(form);
     parts->instanceNamingRulesForm = dynamic_cast<BGSInstanceNamingRulesForm*>(form);
-    parts->cprsComponent = TESForm_GetFormComponent_TESForm_2(form, 'SRPC');
+    parts->cprsComponent = TESForm_GetFormComponent_2(form, 'SRPC');
     if (!parts->cprsComponent) parts->cprsComponent = dynamic_cast<BGSPropertySheet*>(form);
-    parts->cntrComponent = TESForm_GetFormComponent_TESForm_2(form, 'RTNC');
-    parts->ccusComponent = TESForm_GetFormComponent_TESForm_2(form, 'SUCC');
-    parts->catcComponent = TESForm_GetFormComponent_TESForm_2(form, 'CTAC');
+    parts->cntrComponent = TESForm_GetFormComponent_2(form, 'RTNC');
+    parts->ccusComponent = TESForm_GetFormComponent_2(form, 'SUCC');
+    parts->catcComponent = TESForm_GetFormComponent_2(form, 'CTAC');
     if (!parts->catcComponent) parts->catcComponent = form->Methods().GetAttachParent(form);
-    parts->feimComponent = TESForm_GetFormComponent_TESForm_2(form, 'MIEF');
+    parts->feimComponent = TESForm_GetFormComponent_2(form, 'MIEF');
 }
 }   // namespace ns_FormComponentCollection_InitFormComponentArray
 

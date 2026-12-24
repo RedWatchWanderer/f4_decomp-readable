@@ -6,6 +6,8 @@
 #include <new>
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include <type_traits>
+#include <xmmintrin.h>
 #include <stdint.h>
 #include <cstdint>
 #include <cmath>
@@ -38,7 +40,7 @@ struct CombatTargetLocationAngle
     float unk00[4];
 };
 
-class CombatTargetLocation_141092190
+class LocalCombatTargetLocation
 {
 public:
     // CombatTargetLocation::CheckPoint
@@ -55,7 +57,7 @@ public:
     unsigned int unk34;
 };
 
-bool CombatTargetLocation_141092190::CombatTargetLocation_CheckPoint(const NiPoint3& arTargetLocation, const NiPoint3& arPoint, float afAngleMult) const
+bool LocalCombatTargetLocation::CombatTargetLocation_CheckPoint(const NiPoint3& arTargetLocation, const NiPoint3& arPoint, float afAngleMult) const
 {
     if ((arPoint - arTargetLocation).SqrLength() <= LocationOffset.SqrLength())
         return CombatTargetLocation_CheckAngle(arTargetLocation, arPoint, afAngleMult);
@@ -116,7 +118,7 @@ bool CombatTargetLocation::CheckAngle(const NiPoint3& arTargetLocation, const Ni
 }   // namespace ns_CombatTargetLocation_CheckAngle
 
 // @f4 0x141093540
-namespace ns_CombatTargetLocationSearch_CalculateActorWidth_float_float {
+namespace ns_CombatTargetLocationSearch_CalculateActorWidth_CombatTargetMap {
 extern const float fCombatTargetLocationWidthMax_uValue_str; // upper factor
 extern const float fCombatTargetLocationWidthMin_uValue_str; // lower factor
 extern float       DEG_1_CombatTargetMap; // scale
@@ -137,7 +139,7 @@ float CombatTargetLocationSearch_CalculateActorWidth(float a, float b)
     }
     return ratio;
 }
-}   // namespace ns_CombatTargetLocationSearch_CalculateActorWidth_float_float
+}   // namespace ns_CombatTargetLocationSearch_CalculateActorWidth_CombatTargetMap
 
 // @f4 0x141093f40
 namespace ns_CombatTargetReservation_FindTargetReservations {
@@ -225,7 +227,7 @@ struct ArrayFunctor {
 };
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[], BSTArrayBase_IAllocatorFunctor_vftable[];
 extern bool BSTArrayBase_SetAllocSize(BSTArrayBase &, void *, unsigned, unsigned, unsigned);
-extern void BSTArray_ConstructItems_u_int_u_int_float_float(void *, unsigned, unsigned, float, float);
+extern void BSTArray_ConstructItems_CombatTargetLocationAngle(void *, unsigned, unsigned, float, float);
 template <class T> class BSScrapArray : public BSScrapArrayAllocator {
 public:
   BSTArrayBase contents;
@@ -246,7 +248,7 @@ public:
   void Append(float angle, float width) {
     unsigned index = AddAngle();
     if (index != ~0u)
-      BSTArray_ConstructItems_u_int_u_int_float_float(this, index, 1, angle, width);
+      BSTArray_ConstructItems_CombatTargetLocationAngle(this, index, 1, angle, width);
   }
 };
 class CombatTargetReservation {
@@ -256,8 +258,8 @@ public:
   bool FindTargetReservations(BSPointerHandle<Actor>, unsigned,
                               BSScrapArray<CombatTargetLocationAngle> &) const;
 };
-extern bool BSTArray_CopyTo_BSTArray_CombatTargetArc_BSScrapArrayAllocator(const void *, void *);
-extern void CombatTargetReservationUtilities_ClearReservation_BSScrapArray_CombatTargetArc_u_int(void *, unsigned);
+extern bool BSTArray_CopyTo_CombatTargetArc_BSScrapArrayAllocator_CombatTargetMap(const void *, void *);
+extern void CombatTargetReservationUtilities_ClearReservation_BSScrapArray(void *, unsigned);
 inline float CeilAngleIndex(float value) {
   float whole = float(int(value));
   return whole - value < 0.0f ? whole + 1.0f : whole;
@@ -273,12 +275,12 @@ bool CombatTargetReservation::FindTargetReservations(
   float step = DEG_360_CombatTargetMap / auiCount;
   arAngleArray.Prepare(auiCount);
   ArcScratchArray tempArray;
-  BSTArray_CopyTo_BSTArray_CombatTargetArc_BSScrapArrayAllocator(&ArcArray, &tempArray);
+  BSTArray_CopyTo_CombatTargetArc_BSScrapArrayAllocator_CombatTargetMap(&ArcArray, &tempArray);
   const BSPointerHandle<Actor> actor = ahActor;
   for (unsigned i = 0; i < tempArray.size; ++i) {
     CombatTargetArc &arc = tempArray.pBuffer[static_cast<int>(i)];
     if (arc.reservation && arc.reservation->actor.value == actor.value) {
-      CombatTargetReservationUtilities_ClearReservation_BSScrapArray_CombatTargetArc_u_int(&tempArray, i);
+      CombatTargetReservationUtilities_ClearReservation_BSScrapArray(&tempArray, i);
       break;
     }
   }
@@ -301,7 +303,7 @@ bool CombatTargetReservation::FindTargetReservations(
         float distance = arc.AngularDistance(angle, direction);
         unsigned index = arAngleArray.AddAngle();
         if (index != ~0u)
-          BSTArray_ConstructItems_u_int_u_int_float_float(&arAngleArray, index, 1, angle,
+          BSTArray_ConstructItems_CombatTargetLocationAngle(&arAngleArray, index, 1, angle,
                         width - 2.0f * fabsf(distance * direction));
       }
     }
@@ -405,21 +407,21 @@ public:
   CombatArcArray ArcArray;
   bool CanReserveTarget(BSPointerHandle<Actor> ahActor, const CombatTargetLocationAngle &arAngle) const;
 };
-extern bool BSTArray_CopyTo_BSTArray_CombatTargetArc_BSScrapArrayAllocator(const void *self, void *arDestArray);
-extern void CombatTargetReservationUtilities_ClearReservation_BSScrapArray_CombatTargetArc_u_int(void *arArray, unsigned auiIndex);
+extern bool BSTArray_CopyTo_CombatTargetArc_BSScrapArrayAllocator_CombatTargetMap(const void *self, void *arDestArray);
+extern void CombatTargetReservationUtilities_ClearReservation_BSScrapArray(void *arArray, unsigned auiIndex);
 
 // src: PC_PDB_2019 0x1410943b0
 bool CombatTargetReservation::CanReserveTarget(
     BSPointerHandle<Actor> ahActor, const CombatTargetLocationAngle &arAngle) const {
   bool canReserve = false;
   ArcScratchArray tempArray;
-  BSTArray_CopyTo_BSTArray_CombatTargetArc_BSScrapArrayAllocator(&ArcArray, &tempArray);
+  BSTArray_CopyTo_CombatTargetArc_BSScrapArrayAllocator_CombatTargetMap(&ArcArray, &tempArray);
   const BSPointerHandle<Actor> actor = ahActor;
   for (unsigned i = 0; i < tempArray.size; ++i) {
     const CombatTargetArc &arc = tempArray.pBuffer[static_cast<int>(i)];
     const CombatArcReservation *reservation = arc.reservation;
     if (reservation && reservation->actor.value == actor.value) {
-      CombatTargetReservationUtilities_ClearReservation_BSScrapArray_CombatTargetArc_u_int(&tempArray, i);
+      CombatTargetReservationUtilities_ClearReservation_BSScrapArray(&tempArray, i);
       break;
     }
   }
@@ -443,7 +445,7 @@ bool CombatTargetReservation::CanReserveTarget(
 }   // namespace ns_CombatTargetReservation_CanReserveTarget
 
 // @f4 0x1410945c0
-namespace ns_CombatTargetReservation_ReserveTarget_CombatTargetMap {
+namespace ns_CombatTargetReservation_ReserveTarget_BSPointerHandle {
 class Actor;
 template <unsigned, unsigned> class BSUntypedPointerHandle {};
 template <class T, class H> class BSPointerHandle {
@@ -540,9 +542,9 @@ extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void BSTArrayBase_ctor(BSTArrayBase *);
 extern void BSTArrayBase_dtor(BSTArrayBase *);
-extern bool BSTArray_CopyTo_BSTArray_CombatTargetArc_BSScrapArrayAllocator(void *self, void *arDestArray);
-extern void CombatTargetReservationUtilities_ClearReservation_BSScrapArray_CombatTargetArc_u_int(void *arArray, unsigned int auiIndex);
-extern bool BSTArray_CopyTo_BSTArray_CombatTargetArc_BSTArrayHeapAllocator(void *self, void *arDestArray);
+extern bool BSTArray_CopyTo_CombatTargetArc_BSScrapArrayAllocator_CombatTargetMap(void *self, void *arDestArray);
+extern void CombatTargetReservationUtilities_ClearReservation_BSScrapArray(void *arArray, unsigned int auiIndex);
+extern bool BSTArray_CopyTo_CombatTargetArc_BSScrapArrayAllocator_CombatTargetMap_2(void *self, void *arDestArray);
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
 extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment,
                            bool abAlignmentRequired);
@@ -564,7 +566,7 @@ static inline void ClearOwner(ScrapArcs &tempArray, ActorHandle owner) {
   for (unsigned i = 0; i < count; ++i) {
     CombatTargetLocation *location = tempArray.pBuffer[i].pTargetLocation;
     if (location && location->hOwner == owner) {
-      CombatTargetReservationUtilities_ClearReservation_BSScrapArray_CombatTargetArc_u_int(&tempArray, i);
+      CombatTargetReservationUtilities_ClearReservation_BSScrapArray(&tempArray, i);
       break;
     }
   }
@@ -575,7 +577,7 @@ CombatTargetReservation::ReserveTarget(ActorHandle ahActor,
                                        const CombatTargetLocationAngle &arAngle,
                                        const NiPoint3 &arLocationOffset) {
   ScrapArcs tempArray;
-  BSTArray_CopyTo_BSTArray_CombatTargetArc_BSScrapArrayAllocator(&ArcArray, &tempArray);
+  BSTArray_CopyTo_CombatTargetArc_BSScrapArrayAllocator_CombatTargetMap(&ArcArray, &tempArray);
   ClearOwner(tempArray, ahActor);
   if (!tempArray.size) {
     CombatTargetArc arc(arAngle.fAngle, DEG_360_CombatTargetMap);
@@ -590,7 +592,7 @@ CombatTargetReservation::ReserveTarget(ActorHandle ahActor,
   for (unsigned i = 0; i < tempArray.size; ++i, ++next) {
     const CombatTargetArc &arc = *next;
     if (!arc.pTargetLocation && arc.contains(arAngle)) {
-      BSTArray_CopyTo_BSTArray_CombatTargetArc_BSTArrayHeapAllocator(&tempArray, &ArcArray);
+      BSTArray_CopyTo_CombatTargetArc_BSScrapArrayAllocator_CombatTargetMap_2(&tempArray, &ArcArray);
       if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
       void *memory = MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer),
@@ -605,7 +607,7 @@ CombatTargetReservation::ReserveTarget(ActorHandle ahActor,
   tempArray.Destroy();
   return location;
 }
-}   // namespace ns_CombatTargetReservation_ReserveTarget_CombatTargetMap
+}   // namespace ns_CombatTargetReservation_ReserveTarget_BSPointerHandle
 
 // @f4 0x1410949d0
 namespace ns_CombatTargetReservation_ReserveTarget_CombatTargetLocation {
@@ -796,21 +798,21 @@ public:
   bool GetUnreservedAngle(BSPointerHandle<Actor> ahActor, float afAngle,
                           CombatTargetLocationAngle &arAngle) const;
 };
-extern bool BSTArray_CopyTo_BSTArray_CombatTargetArc_BSScrapArrayAllocator(const void *self, void *arDestArray);
-extern void CombatTargetReservationUtilities_ClearReservation_BSScrapArray_CombatTargetArc_u_int(void *arArray, unsigned auiIndex);
+extern bool BSTArray_CopyTo_CombatTargetArc_BSScrapArrayAllocator_CombatTargetMap(const void *self, void *arDestArray);
+extern void CombatTargetReservationUtilities_ClearReservation_BSScrapArray(void *arArray, unsigned auiIndex);
 
 // src: PC_PDB_2019 0x141094c50
 bool CombatTargetReservation::GetUnreservedAngle(
     BSPointerHandle<Actor> ahActor, float afAngle,
     CombatTargetLocationAngle &arAngle) const {
   ArcScratchArray tempArray;
-  BSTArray_CopyTo_BSTArray_CombatTargetArc_BSScrapArrayAllocator(&ArcArray, &tempArray);
+  BSTArray_CopyTo_CombatTargetArc_BSScrapArrayAllocator_CombatTargetMap(&ArcArray, &tempArray);
   const BSPointerHandle<Actor> actor = ahActor;
   for (unsigned i = 0; i < tempArray.size; ++i) {
     const CombatTargetArc &arc = tempArray.pBuffer[static_cast<int>(i)];
     const CombatArcReservation *reservation = arc.reservation;
     if (reservation && reservation->actor.value == actor.value) {
-      CombatTargetReservationUtilities_ClearReservation_BSScrapArray_CombatTargetArc_u_int(&tempArray, i);
+      CombatTargetReservationUtilities_ClearReservation_BSScrapArray(&tempArray, i);
       break;
     }
   }
@@ -830,8 +832,434 @@ bool CombatTargetReservation::GetUnreservedAngle(
 }
 }   // namespace ns_CombatTargetReservation_GetUnreservedAngle
 
+// @f4 0x141095da0
+namespace ns_CombatTargetMapUtilities_ReserveCurrentLocation {
+// src: PC_PDB_2019 NiPoint3; Cartesian components.
+class NiPoint3
+{
+public:
+    float GetZAngleFromVector() const;
+
+    float Length() const
+    {
+        return sqrtf(x * x + y * y + z * z);
+    }
+
+    float x;
+    float y;
+    float z;
+};
+
+// src: reasoned from the aligned reference position and its SIMD subtraction.
+class __declspec(align(16)) NiPoint3A : public NiPoint3
+{
+public:
+    NiPoint3 operator-(const NiPoint3A& other) const
+    {
+        const __m128 difference = _mm_sub_ps(_mm_load_ps(&x), _mm_load_ps(&other.x));
+        NiPoint3 result = {difference.m128_f32[0], difference.m128_f32[1], difference.m128_f32[2]};
+        return result;
+    }
+
+private:
+    float w;
+};
+
+// src: PC_PDB_2019 BSPointerHandle<Actor>; the handle is copied by value.
+template <int IndexBits, int VersionBits>
+class BSUntypedPointerHandle
+{
+public:
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) throw() : bits(other.bits) {}
+
+private:
+    unsigned int bits;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Handle
+{
+public:
+    BSPointerHandle(const BSPointerHandle& other) throw() : Handle(other) {}
+};
+
+// src: PC_PDB_2019 TESObjectREFR base of Actor; form ID and aligned position.
+class TESForm
+{
+public:
+    std::aligned_storage<0x14, 4>::type formHeader;
+    unsigned int formID;
+    std::aligned_storage<0x8, 8>::type formMetadata;
+};
+
+class TESObjectREFR : public TESForm
+{
+public:
+    std::aligned_storage<0xa0, 8>::type referenceState;
+    NiPoint3A rotation;
+    NiPoint3A position;
+};
+
+// src: PC_PDB_2019 Actor.
+class Actor : public TESObjectREFR
+{
+public:
+    BSPointerHandle<Actor> GetActorHandle();
+    float GetAimHeading() const;
+};
+
+// src: reasoned from the intrusive reference count and virtual deletion.
+class CombatTargetLocation
+{
+public:
+    virtual ~CombatTargetLocation();
+    virtual void DeleteThis() throw();
+
+    void IncRefCount() throw() { _InterlockedIncrement(&refCount); }
+
+    void DecRefCount() throw()
+    {
+        if (_InterlockedDecrement(&refCount) == 0)
+            DeleteThis();
+    }
+
+private:
+    long refCount;
+};
+
+// src: PC_PDB_2019 NiPointer<CombatTargetLocation>.
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer& operator=(T* object) throw()
+    {
+        T* previous = m_pObject;
+        if (previous != object)
+        {
+            if (object)
+                object->IncRefCount();
+            m_pObject = object;
+            if (previous)
+                previous->DecRefCount();
+        }
+        return *this;
+    }
+
+    operator T*() const throw() { return m_pObject; }
+
+private:
+    T* m_pObject;
+};
+
+// src: PC_PDB_2019 pathing routines and location destructor.
+class BSPathingLocation
+{
+public:
+    ~BSPathingLocation() throw();
+    bool HasNavMeshData() const throw();
+
+private:
+    std::aligned_storage<0x30, 8>::type locationState;
+};
+
+class Pathing
+{
+public:
+    BSPathingLocation MakePathingLocation(const Actor* actor) throw();
+};
+
+class CombatUtilities
+{
+public:
+    static bool CheckNavmeshLineOfSight(BSPathingLocation& location, const NiPoint3& point) throw();
+};
+
+extern const float DEG_360_CombatTargetMap;
+extern const float DEG_180_CombatTargetMap;
+
+// src: reasoned from wrapping headings to a full turn.
+inline float NormalizeAngle(float angle)
+{
+    float wrapped = fmodf(angle, DEG_360_CombatTargetMap);
+    if (wrapped < 0.0f)
+        wrapped += DEG_360_CombatTargetMap;
+    return wrapped;
+}
+
+// src: PC_PDB_2019 CombatTargetLocationAngle; center, width and wrapped bounds.
+class CombatTargetLocationAngle
+{
+public:
+    CombatTargetLocationAngle(float angle, float width)
+    {
+        angularWidth = width;
+        center = angle;
+        width *= 0.5f;
+        minimum = NormalizeAngle(angle - width);
+        maximum = NormalizeAngle(width + angle);
+    }
+
+private:
+    float center;
+    float angularWidth;
+    float minimum;
+    float maximum;
+};
+
+// src: PC_PDB_2019 combat reservation routines.
+class CombatTargetMap
+{
+public:
+    bool CanReserveTarget(unsigned int targetID, BSPointerHandle<Actor> actor,
+                          const CombatTargetLocationAngle& angle) const;
+    CombatTargetLocation* ReserveTarget(unsigned int targetID, BSPointerHandle<Actor> actor,
+                                        const CombatTargetLocationAngle& angle, const NiPoint3& displacement) throw();
+};
+
+class CombatTargetLocationSearch
+{
+public:
+    static float CalculateActorWidth(Actor* actor, float distance);
+};
+
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
+extern CombatTargetMap* BSTSingletonSDMBase_pinstanceS_CombatTargetMap;
+
+class CombatTargetMapUtilities
+{
+public:
+    static bool ReserveCurrentLocation(Actor* apActor, Actor* apTarget,
+                                       NiPointer<CombatTargetLocation>& arspTargetLocation);
+};
+
+// src: PC_PDB_2019 0x141095da0
+bool CombatTargetMapUtilities::ReserveCurrentLocation(Actor* apActor, Actor* apTarget,
+                                                      NiPointer<CombatTargetLocation>& arspTargetLocation)
+{
+    bool reserved = false;
+    NiPoint3 vec = apActor->position - apTarget->position;
+    float width = CombatTargetLocationSearch::CalculateActorWidth(apActor, vec.Length());
+    BSPointerHandle<Actor> hactor = apActor->GetActorHandle();
+
+    float heading;
+    if (vec.x == 0.0f && vec.y == 0.0f)
+        heading = NormalizeAngle(apActor->GetAimHeading() - DEG_180_CombatTargetMap);
+    else
+        heading = vec.GetZAngleFromVector();
+
+    CombatTargetLocationAngle angle(heading, width);
+    if (BSTSingletonSDMBase_pinstanceS_CombatTargetMap->CanReserveTarget(apTarget->formID, hactor, angle))
+    {
+        BSPathingLocation targetPathingLocation = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(apTarget);
+        if (CombatUtilities::CheckNavmeshLineOfSight(targetPathingLocation, apActor->position))
+        {
+            arspTargetLocation = BSTSingletonSDMBase_pinstanceS_CombatTargetMap->ReserveTarget(apTarget->formID, hactor, angle, vec);
+            reserved = arspTargetLocation != 0;
+        }
+        else if (!targetPathingLocation.HasNavMeshData())
+        {
+            reserved = true;
+        }
+    }
+    return reserved;
+}
+}   // namespace ns_CombatTargetMapUtilities_ReserveCurrentLocation
+
+// @f4 0x141095ff0
+namespace ns_CombatPathingGoalPolicyFindTargetLocation_Setup {
+class NiPoint3 {
+public:
+  float x, y, z;
+  void operator=(const NiPoint3 &p) {
+    x = p.x;
+    y = p.y;
+    z = p.z;
+  }
+  float distanceSquared(const NiPoint3 &p) const {
+    float dx = x - p.x, dy = y - p.y, dz = z - p.z;
+    return dx * dx + dy * dy + dz * dz;
+  }
+};
+class BSPathingAvoidNode {
+public:
+  enum AVOID_NODE_TYPE { kAvoidTargetArc = 3 };
+  NiPoint3 Point1, Point2;
+  float fRadius, fCost;
+  AVOID_NODE_TYPE eType;
+};
+class BSPathingLocation {
+public:
+  NiPoint3 Location;
+  void *pNavMesh;
+  void *pNavMeshes;
+  void *spCell;
+  unsigned short usTriangle;
+  unsigned char uiFlags, uiClientData;
+};
+class BSPathingGoal {
+public:
+  void SetPointToFace(const NiPoint3 &, float);
+  void switchFlags(unsigned char clear, unsigned char set) {
+    Location.uiClientData &= ~clear;
+    Location.uiClientData |= set;
+  }
+  NiPoint3 TargetPoint;
+  float fTargetAngleTolerance;
+  BSPathingLocation Location;
+  float fZDelta, fGoalRadius, fNormalizedSpeedAtGoal;
+};
+class BSPathingRequest {
+public:
+  void RemoveAvoidNodes(BSPathingAvoidNode::AVOID_NODE_TYPE);
+  char header[16];
+  BSPathingLocation Start;
+  char startParameters[8];
+  BSPathingGoal Goal;
+  char restrictionsAndParameters[40];
+  float actorRadius;
+};
+class CombatPathingRequest : public BSPathingRequest {
+public:
+  void AddAvoidNode(const BSPathingAvoidNode &);
+  BSPathingLocation &start() { return Start; }
+  BSPathingLocation &goal() { return Goal.Location; }
+};
+
+class BSPathingSolution {
+public:
+  char pathData[0xad];
+  bool bRequestGoalUnused;
+};
+class CombatPathBuilder {
+public:
+  void *dispatch;
+  CombatPathingRequest *spRequest;
+  BSPathingSolution *spSolution;
+};
+class CombatNavmeshSearch {
+public:
+  char searchData[0x168];
+  CombatPathBuilder *pBuilder;
+  CombatPathingRequest *spRequest;
+  char nodeAndLinkData[0x50];
+  int eState;
+};
+struct GoalArray : BSTArrayHeapAllocator, BSTArrayBase {
+  void clear() {
+    if (data)
+      size = 0;
+  }
+};
+class CombatTargetLocationSearch {
+public:
+  bool CalculateGoalLocations(const CombatNavmeshSearch *);
+  virtual ~CombatTargetLocationSearch();
+  virtual void DeleteThis();
+  long refCount;
+  void DecRefCount() {
+    unsigned newCount = _InterlockedDecrement(&refCount);
+    if (!newCount)
+      DeleteThis();
+  }
+  void *pTargetLocationSearchResult;
+  GoalArray GoalTriangleKeyArray, GoalLocationArray;
+  unsigned hActor, hTarget, uiTargetID;
+  NiPoint3 TargetLocation;
+  float fDistance, fActorSize;
+  int eState;
+};
+class Pathing {
+public:
+  bool CheckLocationsConnected(BSPathingLocation &, BSPathingLocation &) const;
+};
+extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
+class CombatTargetMap;
+extern CombatTargetMap *BSTSingletonSDMBase_pinstanceS_CombatTargetMap;
+extern float fCombatTargetLocationMaxDistance_uValue_str, fCombatAngleTolerance_uValue_str, DEG_1_CombatTargetMap, fCombatTargetLocationAvoidNodeRadiusOffset_uValue_str;
+class CombatPathingGoalPolicyStandard {
+public:
+  void Setup(CombatNavmeshSearch *);
+
+protected:
+  CombatNavmeshSearch *pSearch;
+  char goal[32];
+};
+class CombatPathingGoalPolicyFindTargetLocation
+    : public CombatPathingGoalPolicyStandard {
+public:
+  CombatTargetLocationSearch *spTargetLocationSearch;
+  void Setup(CombatNavmeshSearch *apSearch);
+};
+class CombatTargetArc;
+struct VisitTarget {
+  CombatPathingRequest *&request;
+  CombatPathingGoalPolicyFindTargetLocation *policy;
+  VisitTarget(CombatPathingRequest *&request,
+              CombatPathingGoalPolicyFindTargetLocation *policy)
+      : request(request), policy(policy) {}
+  int operator()(const CombatTargetArc &) const;
+};
+class CombatTargetMap {
+public:
+  void ForEachTargetArc(unsigned, const VisitTarget &) const;
+};
+
+// src: PC_PDB_2019 0x141095ff0
+void CombatPathingGoalPolicyFindTargetLocation::Setup(
+    CombatNavmeshSearch *apSearch) {
+  CombatPathingGoalPolicyStandard::Setup(apSearch);
+  CombatPathingRequest *prequest = pSearch->spRequest;
+  BSPathingLocation &start = prequest->Start;
+  BSPathingLocation &goal = prequest->Goal.Location;
+  goal.uiClientData &= ~12;
+  prequest->Goal.switchFlags(1, 2);
+  CombatTargetLocationSearch *search = spTargetLocationSearch;
+  search->GoalTriangleKeyArray.clear();
+  search->GoalLocationArray.clear();
+  search->eState = 0;
+  if (start.Location.distanceSquared(goal.Location) <
+          fCombatTargetLocationMaxDistance_uValue_str * fCombatTargetLocationMaxDistance_uValue_str &&
+      BSTSingletonSDMBase_pinstanceS_Pathing->CheckLocationsConnected(prequest->start(),
+                                             prequest->goal())) {
+    if (spTargetLocationSearch->CalculateGoalLocations(apSearch)) {
+      prequest->Goal.switchFlags(2, 1);
+      prequest->Goal.SetPointToFace(goal.Location,
+                                    DEG_1_CombatTargetMap * fCombatAngleTolerance_uValue_str);
+      pSearch->pBuilder->spSolution->bRequestGoalUnused = true;
+      search = spTargetLocationSearch;
+      float reach = search->fDistance;
+      if (start.Location.distanceSquared(search->TargetLocation) >
+          reach * reach) {
+        prequest->RemoveAvoidNodes(BSPathingAvoidNode::kAvoidTargetArc);
+        search = spTargetLocationSearch;
+        float radius =
+            search->fDistance - prequest->actorRadius + fCombatTargetLocationAvoidNodeRadiusOffset_uValue_str;
+        radius = radius > 10.0f ? radius : 10.0f;
+        BSPathingAvoidNode node;
+        node.Point1 = search->TargetLocation;
+        node.fRadius = radius;
+        node.fCost = 1.0f;
+        node.eType = BSPathingAvoidNode::kAvoidTargetArc;
+        prequest->AddAvoidNode(node);
+        unsigned targetID = spTargetLocationSearch->uiTargetID;
+        BSTSingletonSDMBase_pinstanceS_CombatTargetMap->ForEachTargetArc(targetID, VisitTarget(prequest, this));
+      }
+      return;
+    }
+    if (spTargetLocationSearch->eState == 2)
+      pSearch->eState = 2;
+  }
+  search = spTargetLocationSearch;
+  if (search) {
+    spTargetLocationSearch = 0;
+    search->DecRefCount();
+  }
+}
+}   // namespace ns_CombatPathingGoalPolicyFindTargetLocation_Setup
+
 // @f4 0x1410963f0
-namespace ns_lambda_cbda6858_operator_call {
+namespace ns_CombatTargetMap_lambda_cbda6858_operator_call {
 struct NiPoint3
 {
     float x;
@@ -901,10 +1329,10 @@ struct NoiseVisitor
 {
     Listener** listener;
     AnchorHolder* holder;
-    int lambda_cbda6858_operator_call(SourceEvent& event);
+    int CombatTargetMap_lambda_cbda6858_operator_call(SourceEvent& event);
 };
 
-int NoiseVisitor::lambda_cbda6858_operator_call(SourceEvent& event)
+int NoiseVisitor::CombatTargetMap_lambda_cbda6858_operator_call(SourceEvent& event)
 {
     Source* source = event.source;
     if (source && source->ownerID != (*listener)->GetID())
@@ -930,10 +1358,10 @@ int NoiseVisitor::lambda_cbda6858_operator_call(SourceEvent& event)
     }
     return 1;
 }
-}   // namespace ns_lambda_cbda6858_operator_call
+}   // namespace ns_CombatTargetMap_lambda_cbda6858_operator_call
 
 // @f4 0x141096b30
-namespace ns_CombatTargetReservationUtilities_ClearReservation_BSScrapArray_CombatTargetArc_u_int {
+namespace ns_CombatTargetReservationUtilities_ClearReservation_BSScrapArray {
 extern const float DEG_360_CombatTargetMap;
 
 static float wrapAngle(float angle);
@@ -963,7 +1391,7 @@ static float wrapAngle(float angle) {
     return result;
 }
 
-void CombatTargetReservationUtilities_ClearReservation_BSScrapArray_CombatTargetArc_u_int(SectorList* list, unsigned index) {
+void CombatTargetReservationUtilities_ClearReservation_BSScrapArray(SectorList* list, unsigned index) {
     if (list->count <= 2) {
         if (list->sectors)
             list->count = 0;
@@ -991,10 +1419,10 @@ void CombatTargetReservationUtilities_ClearReservation_BSScrapArray_CombatTarget
     if (mergePrevious)
         list->BSTArray_CombatTargetArc_BSScrapArrayAllocator_Remove(previous, 1);
 }
-}   // namespace ns_CombatTargetReservationUtilities_ClearReservation_BSScrapArray_CombatTargetArc_u_int
+}   // namespace ns_CombatTargetReservationUtilities_ClearReservation_BSScrapArray
 
 // @f4 0x141096d70
-namespace ns_CombatTargetReservationUtilities_ClearReservation_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_u_int {
+namespace ns_CombatTargetReservationUtilities_ClearReservation_BSTArray {
 extern const float DEG_360_CombatTargetMap;
 
 static float wrapAngle(float angle);
@@ -1023,7 +1451,7 @@ static float wrapAngle(float angle) {
     return result;
 }
 
-void CombatTargetReservationUtilities_ClearReservation_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_u_int(SectorArray* list, unsigned index) {
+void CombatTargetReservationUtilities_ClearReservation_BSTArray(SectorArray* list, unsigned index) {
     if (list->count <= 2) {
         if (list->sectors)
             list->count = 0;
@@ -1051,10 +1479,10 @@ void CombatTargetReservationUtilities_ClearReservation_BSTArray_CombatTargetArc_
     if (mergePrevious)
         list->BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Remove(previous, 1);
 }
-}   // namespace ns_CombatTargetReservationUtilities_ClearReservation_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_u_int
+}   // namespace ns_CombatTargetReservationUtilities_ClearReservation_BSTArray
 
 // @f4 0x14109c320
-namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatTargetMap {
+namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
 struct TraversalFlags;
 struct Coverage {
   TraversalFlags flag() const;
@@ -1176,12 +1604,12 @@ inline float StandardTunnelCostPolicy::price(const PathNodeLocation &parent,
     return fallback;
   return CombatPathingSearchPolicyStandard_CalculateCost(*this, parent, location, edge, length);
 }
-extern void *BSTObjectArena_Reserve_CombatBehaviorChargingMovement(void *);
+extern void *BSTObjectArena_Reserve_CombatNavmeshSearchNode(void *);
 extern void AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(void *, SearchNode *);
 extern float fCombatPathingPreferredAreaCostMult_uValue_str;
 extern const float real_7f7fffff;
 // src: RTTI identifies the FindTargetLocation goal and Standard tunnel policy.
-SearchNode *CombatNavmeshSearchT_AddGoalNode_CombatTargetMap(FindTargetLocationTunnelSearch *search,
+SearchNode *CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel(FindTargetLocationTunnelSearch *search,
                           SearchNode *source, const PathPoint &position,
                           unsigned short edge) {
   SearchNode *result = 0;
@@ -1211,7 +1639,7 @@ SearchNode *CombatNavmeshSearchT_AddGoalNode_CombatTargetMap(FindTargetLocationT
       ++location.depth;
       float accumulated = parent->cost;
       SearchNode *node =
-          ::new (BSTObjectArena_Reserve_CombatBehaviorChargingMovement(search->pool)) SearchNode(location);
+          ::new (BSTObjectArena_Reserve_CombatNavmeshSearchNode(search->pool)) SearchNode(location);
       node->cost = accumulated + segment;
       node->heuristic = cost;
       AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(search->openList, node);
@@ -1222,10 +1650,10 @@ SearchNode *CombatNavmeshSearchT_AddGoalNode_CombatTargetMap(FindTargetLocationT
   }
   return result;
 }
-}   // namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatTargetMap
+}   // namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
 
 // @f4 0x14109c5a0
-namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatTargetMap_2 {
+namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 struct TraversalFlags;
 struct Coverage {
@@ -1334,12 +1762,12 @@ inline Coverage classify(const SearchSettings &settings,
 }
 extern float CombatPathingSearchPolicyStandard_CalculateCost(const StandardCostPolicy &, const PathNodeLocation &,
                            const PathNodeLocation &, const SearchEdge &, float);
-extern void *BSTObjectArena_Reserve_CombatBehaviorChargingMovement(void *);
+extern void *BSTObjectArena_Reserve_CombatNavmeshSearchNode(void *);
 extern void AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(void *, SearchNode *);
 extern float fCombatPathingPreferredAreaCostMult_uValue_str;
 extern const float real_7f7fffff;
 // src: RTTI identifies the SearchWander goal and Standard search policy.
-SearchNode *CombatNavmeshSearchT_AddGoalNode_CombatTargetMap_2(SearchWanderStandardSearch *search,
+SearchNode *CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard(SearchWanderStandardSearch *search,
                           SearchNode *source, const PathPoint &position,
                           unsigned short edge) {
   SearchNode *result = 0;
@@ -1368,7 +1796,7 @@ SearchNode *CombatNavmeshSearchT_AddGoalNode_CombatTargetMap_2(SearchWanderStand
       ++location.depth;
       float accumulated = parent->cost;
       SearchNode *node =
-          ::new (BSTObjectArena_Reserve_CombatBehaviorChargingMovement(search->pool)) SearchNode(location);
+          ::new (BSTObjectArena_Reserve_CombatNavmeshSearchNode(search->pool)) SearchNode(location);
       node->cost = accumulated + segment;
       node->heuristic = cost;
       AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(search->openList, node);
@@ -1379,31 +1807,31 @@ SearchNode *CombatNavmeshSearchT_AddGoalNode_CombatTargetMap_2(SearchWanderStand
   }
   return result;
 }
-}   // namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatTargetMap_2
+}   // namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard
 
 // @f4 0x14109c820
-namespace ns_CombatNavmeshSearchT_AddNode_CombatTargetMap {
+namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
 // CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation,
 // CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>, virtual slot 5:
 // scores a neighbour location from the current node and queues it with its parent.
 
 extern float fCombatPathingAddNodeMaxCost_uValue_str;
 
-struct NavMesh_CombatNavmeshSearchT_AddNode_CombatTargetMap
+struct NavMesh_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
 {
     virtual void Unk00();
     virtual int GetID();
 };
 
-struct Location_CombatNavmeshSearchT_AddNode_CombatTargetMap
+struct Location_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
 {
-    NavMesh_CombatNavmeshSearchT_AddNode_CombatTargetMap* navmesh;
+    NavMesh_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel* navmesh;
     unsigned short triangle;
     char pad0a[6];
     float x, y, z;
 };
 
-struct Parent_CombatNavmeshSearchT_AddNode_CombatTargetMap
+struct Parent_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
 {
     void* navmesh;
     unsigned short triangle;
@@ -1411,13 +1839,13 @@ struct Parent_CombatNavmeshSearchT_AddNode_CombatTargetMap
     unsigned int edge;
 };
 
-struct Node_CombatNavmeshSearchT_AddNode_CombatTargetMap
+struct Node_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
 {
     float cost;
-    Location_CombatNavmeshSearchT_AddNode_CombatTargetMap location;
+    Location_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel location;
 };
 
-struct OpenNode_CombatNavmeshSearchT_AddNode_CombatTargetMap
+struct OpenNode_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
 {
     char pad00[0x30];
     void* parentNavmesh;
@@ -1425,36 +1853,36 @@ struct OpenNode_CombatNavmeshSearchT_AddNode_CombatTargetMap
     char pad3a[6];
     unsigned int parentEdge;
     char pad44[0xc];
-    Node_CombatNavmeshSearchT_AddNode_CombatTargetMap* parent;
+    Node_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel* parent;
 };
 
-struct Search_CombatNavmeshSearchT_AddNode_CombatTargetMap;
+struct Search_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel;
 
 
-struct Policy_CombatNavmeshSearchT_AddNode_CombatTargetMap
+struct Policy_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
 {
     char pad00[0x18];
     float defaultCost;
 };
 
-float CombatPathingSearchPolicyStandard_CalculateCost(Policy_CombatNavmeshSearchT_AddNode_CombatTargetMap* policy, Location_CombatNavmeshSearchT_AddNode_CombatTargetMap* from, Location_CombatNavmeshSearchT_AddNode_CombatTargetMap* to, Parent_CombatNavmeshSearchT_AddNode_CombatTargetMap* edge, float distance);
-OpenNode_CombatNavmeshSearchT_AddNode_CombatTargetMap* AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(Search_CombatNavmeshSearchT_AddNode_CombatTargetMap* search, unsigned int key, Location_CombatNavmeshSearchT_AddNode_CombatTargetMap* location, float cost, float distance);
+float CombatPathingSearchPolicyStandard_CalculateCost(Policy_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel* policy, Location_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel* from, Location_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel* to, Parent_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel* edge, float distance);
+OpenNode_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel* AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(Search_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel* search, unsigned int key, Location_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel* location, float cost, float distance);
 
-struct Search_CombatNavmeshSearchT_AddNode_CombatTargetMap
+struct Search_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
 {
     char pad000[0x1e8];
     float goalX, goalY, goalZ;
     char pad1f4[0xc];
-    Policy_CombatNavmeshSearchT_AddNode_CombatTargetMap policy;
+    Policy_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel policy;
 };
 
-void CombatNavmeshSearchT_AddNode_CombatTargetMap(Search_CombatNavmeshSearchT_AddNode_CombatTargetMap* self, Location_CombatNavmeshSearchT_AddNode_CombatTargetMap* location, Parent_CombatNavmeshSearchT_AddNode_CombatTargetMap* edge, Node_CombatNavmeshSearchT_AddNode_CombatTargetMap* node, float scale)
+void CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel(Search_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel* self, Location_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel* location, Parent_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel* edge, Node_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel* node, float scale)
 {
-    Location_CombatNavmeshSearchT_AddNode_CombatTargetMap* target = &node->location;
+    Location_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel* target = &node->location;
     float dx = target->x - location->x;
     float dy = target->y - location->y;
     float dz = target->z - location->z;
-    Policy_CombatNavmeshSearchT_AddNode_CombatTargetMap* policy = &self->policy;
+    Policy_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel* policy = &self->policy;
     float cost;
     if (edge->triangle == 0xffff)
         cost = policy->defaultCost;
@@ -1470,7 +1898,7 @@ void CombatNavmeshSearchT_AddNode_CombatTargetMap(Search_CombatNavmeshSearchT_Ad
     float gx = location->x - self->goalX;
     float gy = location->y - self->goalY;
     float gz = location->z - self->goalZ;
-    OpenNode_CombatNavmeshSearchT_AddNode_CombatTargetMap* open = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(self, key, location, base + cost * scale, sqrtf(gx * gx + gy * gy + gz * gz));
+    OpenNode_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel* open = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(self, key, location, base + cost * scale, sqrtf(gx * gx + gy * gy + gz * gz));
     if (open)
     {
         open->parent = node;
@@ -1479,31 +1907,31 @@ void CombatNavmeshSearchT_AddNode_CombatTargetMap(Search_CombatNavmeshSearchT_Ad
         open->parentEdge = edge->edge;
     }
 }
-}   // namespace ns_CombatNavmeshSearchT_AddNode_CombatTargetMap
+}   // namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
 
 // @f4 0x14109c980
-namespace ns_CombatNavmeshSearchT_AddNode_CombatTargetMap_2 {
+namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard {
 // CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation,
 // CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>, virtual function:
 // scores a neighbour location from the current node and queues it with its parent.
 
 extern float fCombatPathingAddNodeMaxCost_uValue_str;
 
-struct NavMesh_CombatNavmeshSearchT_AddNode_CombatTargetMap_2
+struct NavMesh_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard
 {
     virtual void Unk00();
     virtual int GetID();
 };
 
-struct Location_CombatNavmeshSearchT_AddNode_CombatTargetMap_2
+struct Location_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard
 {
-    NavMesh_CombatNavmeshSearchT_AddNode_CombatTargetMap_2* navmesh;
+    NavMesh_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard* navmesh;
     unsigned short triangle;
     char pad0a[6];
     float x, y, z;
 };
 
-struct Parent_CombatNavmeshSearchT_AddNode_CombatTargetMap_2
+struct Parent_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard
 {
     void* navmesh;
     unsigned short triangle;
@@ -1511,13 +1939,13 @@ struct Parent_CombatNavmeshSearchT_AddNode_CombatTargetMap_2
     unsigned int edge;
 };
 
-struct Node_CombatNavmeshSearchT_AddNode_CombatTargetMap_2
+struct Node_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard
 {
     float cost;
-    Location_CombatNavmeshSearchT_AddNode_CombatTargetMap_2 location;
+    Location_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard location;
 };
 
-struct OpenNode_CombatNavmeshSearchT_AddNode_CombatTargetMap_2
+struct OpenNode_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard
 {
     char pad00[0x30];
     void* parentNavmesh;
@@ -1525,36 +1953,36 @@ struct OpenNode_CombatNavmeshSearchT_AddNode_CombatTargetMap_2
     char pad3a[6];
     unsigned int parentEdge;
     char pad44[0xc];
-    Node_CombatNavmeshSearchT_AddNode_CombatTargetMap_2* parent;
+    Node_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard* parent;
 };
 
-struct Search_CombatNavmeshSearchT_AddNode_CombatTargetMap_2;
+struct Search_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard;
 
 
-struct Policy_CombatNavmeshSearchT_AddNode_CombatTargetMap_2
+struct Policy_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard
 {
     char pad00[0x18];
     float defaultCost;
 };
 
-float CombatPathingSearchPolicyStandard_CalculateCost(Policy_CombatNavmeshSearchT_AddNode_CombatTargetMap_2* policy, Location_CombatNavmeshSearchT_AddNode_CombatTargetMap_2* from, Location_CombatNavmeshSearchT_AddNode_CombatTargetMap_2* to, Parent_CombatNavmeshSearchT_AddNode_CombatTargetMap_2* edge, float distance);
-OpenNode_CombatNavmeshSearchT_AddNode_CombatTargetMap_2* AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(Search_CombatNavmeshSearchT_AddNode_CombatTargetMap_2* search, unsigned int key, Location_CombatNavmeshSearchT_AddNode_CombatTargetMap_2* location, float cost, float distance);
+float CombatPathingSearchPolicyStandard_CalculateCost(Policy_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard* policy, Location_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard* from, Location_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard* to, Parent_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard* edge, float distance);
+OpenNode_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard* AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(Search_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard* search, unsigned int key, Location_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard* location, float cost, float distance);
 
-struct Search_CombatNavmeshSearchT_AddNode_CombatTargetMap_2
+struct Search_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard
 {
     char pad000[0x1e8];
     float goalX, goalY, goalZ;
     char pad1f4[0xc];
-    Policy_CombatNavmeshSearchT_AddNode_CombatTargetMap_2 policy;
+    Policy_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard policy;
 };
 
-void CombatNavmeshSearchT_AddNode_CombatTargetMap_2(Search_CombatNavmeshSearchT_AddNode_CombatTargetMap_2* self, Location_CombatNavmeshSearchT_AddNode_CombatTargetMap_2* location, Parent_CombatNavmeshSearchT_AddNode_CombatTargetMap_2* edge, Node_CombatNavmeshSearchT_AddNode_CombatTargetMap_2* node, float scale)
+void CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard(Search_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard* self, Location_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard* location, Parent_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard* edge, Node_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard* node, float scale)
 {
-    Location_CombatNavmeshSearchT_AddNode_CombatTargetMap_2* target = &node->location;
+    Location_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard* target = &node->location;
     float dx = target->x - location->x;
     float dy = target->y - location->y;
     float dz = target->z - location->z;
-    Policy_CombatNavmeshSearchT_AddNode_CombatTargetMap_2* policy = &self->policy;
+    Policy_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard* policy = &self->policy;
     float cost = CombatPathingSearchPolicyStandard_CalculateCost(policy, target, location, edge, sqrtf(dx * dx + dy * dy + dz * dz));
     if (cost > fCombatPathingAddNodeMaxCost_uValue_str)
         cost = fCombatPathingAddNodeMaxCost_uValue_str;
@@ -1566,7 +1994,7 @@ void CombatNavmeshSearchT_AddNode_CombatTargetMap_2(Search_CombatNavmeshSearchT_
     float gx = location->x - self->goalX;
     float gy = location->y - self->goalY;
     float gz = location->z - self->goalZ;
-    OpenNode_CombatNavmeshSearchT_AddNode_CombatTargetMap_2* open = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(self, key, location, base + cost * scale, sqrtf(gx * gx + gy * gy + gz * gz));
+    OpenNode_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard* open = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(self, key, location, base + cost * scale, sqrtf(gx * gx + gy * gy + gz * gz));
     if (open)
     {
         open->parent = node;
@@ -1575,19 +2003,19 @@ void CombatNavmeshSearchT_AddNode_CombatTargetMap_2(Search_CombatNavmeshSearchT_
         open->parentEdge = edge->edge;
     }
 }
-}   // namespace ns_CombatNavmeshSearchT_AddNode_CombatTargetMap_2
+}   // namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard
 
 // @f4 0x14109cad0
-namespace ns_CombatNavmeshSearchT_AddStartNode_CombatTargetMap {
-struct _14109cad0_Vec3 { float x, y, z; };
-struct _14109cad0_Vt { void* f0; uint32_t (*GetType)(void*); };
-struct _14109cad0_Obj { _14109cad0_Vt* vtbl; };
-struct _14109cad0_Src { _14109cad0_Obj* q00; uint16_t w08; uint8_t pad0a[6]; _14109cad0_Vec3 pos; };
-struct _14109cad0_State {
-    _14109cad0_Obj* q00; uint16_t w08, pad0a; uint32_t pad0c;
-    _14109cad0_Vec3 pos; uint32_t pad1c; float f20; uint16_t w24; uint8_t b26; uint8_t b27;
+namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
+struct Vec3 { float x, y, z; };
+struct LocalVt { void* f0; uint32_t (*GetType)(void*); };
+struct Obj { LocalVt* vtbl; };
+struct Src { Obj* q00; uint16_t w08; uint8_t pad0a[6]; Vec3 pos; };
+struct State {
+    Obj* q00; uint16_t w08, pad0a; uint32_t pad0c;
+    Vec3 pos; uint32_t pad1c; float f20; uint16_t w24; uint8_t b26; uint8_t b27;
 };
-struct _14109cad0_Sub {
+struct Sub {
     uint8_t pad00[0xc0];
     float fC0;
     uint8_t padc4[0x94];
@@ -1597,27 +2025,27 @@ struct CombatNavmeshSearchT {
     uint8_t pad00[0x120];
     void* p120;
     uint8_t pad128[0x48];
-    _14109cad0_Sub* p170;
+    Sub* p170;
     uint8_t pad178[0x70];
-    _14109cad0_Vec3 target;
-    void InitStartNode(_14109cad0_Src* src, float arg3);
+    Vec3 target;
+    void InitStartNode(Src* src, float arg3);
 };
 
 extern "C" {
 bool CombatPathingSearchArea_CheckPreferredLocation(void* obj, void* pos, float limit);
-void* AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(CombatNavmeshSearchT* self, uint32_t packed, _14109cad0_State* st, float farg, float dist);
+void* AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(CombatNavmeshSearchT* self, uint32_t packed, State* st, float farg, float dist);
 }
 
 // Initializes a navmesh search start node and records it when the slot is empty.
 // src: RTTI
-void CombatNavmeshSearchT::InitStartNode(_14109cad0_Src* src, float arg3)
+void CombatNavmeshSearchT::InitStartNode(Src* src, float arg3)
 {
-    _14109cad0_Sub* sub = this->p170;
+    Sub* sub = this->p170;
     uint32_t hit = (sub->p158 && CombatPathingSearchArea_CheckPreferredLocation(sub->p158, &src->pos, sub->fC0)) ? 1 : 0;
     uint8_t fl = ((uint8_t)hit) ? 4 : 0;
-    _14109cad0_Obj* obj = src->q00;
+    Obj* obj = src->q00;
     uint16_t w = src->w08;
-    _14109cad0_State st;
+    State st;
     float x = src->pos.x; float y = src->pos.y; float z = src->pos.z;
     st.w24 = 0; st.b26 = 0;
     st.pos.x = x; st.pos.y = y; st.pos.z = z;
@@ -1634,19 +2062,19 @@ void CombatNavmeshSearchT::InitStartNode(_14109cad0_Src* src, float arg3)
     void* res = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(this, packed, &st, arg3, dist);
     if (!this->p120) this->p120 = res;
 }
-}   // namespace ns_CombatNavmeshSearchT_AddStartNode_CombatTargetMap
+}   // namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
 
 // @f4 0x14109cc20
-namespace ns_CombatNavmeshSearchT_AddStartNode_CombatTargetMap_2 {
-struct _14109cc20_Vec3 { float x, y, z; };
-struct _14109cc20_Vt { void* f0; uint32_t (*GetType)(void*); };
-struct _14109cc20_Obj { _14109cc20_Vt* vtbl; };
-struct _14109cc20_Src { _14109cc20_Obj* q00; uint16_t w08; uint8_t pad0a[6]; _14109cc20_Vec3 pos; };
-struct _14109cc20_State {
-    _14109cc20_Obj* q00; uint16_t w08, pad0a; uint32_t pad0c;
-    _14109cc20_Vec3 pos; uint32_t pad1c; float f20; uint16_t w24; uint8_t b26; uint8_t b27;
+namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard {
+struct Vec3 { float x, y, z; };
+struct LocalVt { void* f0; uint32_t (*GetType)(void*); };
+struct Obj { LocalVt* vtbl; };
+struct Src { Obj* q00; uint16_t w08; uint8_t pad0a[6]; Vec3 pos; };
+struct State {
+    Obj* q00; uint16_t w08, pad0a; uint32_t pad0c;
+    Vec3 pos; uint32_t pad1c; float f20; uint16_t w24; uint8_t b26; uint8_t b27;
 };
-struct _14109cc20_Sub {
+struct Sub {
     uint8_t pad00[0xc0];
     float fC0;
     uint8_t padc4[0x94];
@@ -1656,27 +2084,27 @@ struct CombatNavmeshSearchT {
     uint8_t pad00[0x120];
     void* p120;
     uint8_t pad128[0x48];
-    _14109cc20_Sub* p170;
+    Sub* p170;
     uint8_t pad178[0x70];
-    _14109cc20_Vec3 target;
-    void InitStartNode(_14109cc20_Src* src, float arg3);
+    Vec3 target;
+    void InitStartNode(Src* src, float arg3);
 };
 
 extern "C" {
 bool CombatPathingSearchArea_CheckPreferredLocation(void* obj, void* pos, float limit);
-void* AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(CombatNavmeshSearchT* self, uint32_t packed, _14109cc20_State* st, float farg, float dist);
+void* AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(CombatNavmeshSearchT* self, uint32_t packed, State* st, float farg, float dist);
 }
 
 // Initializes a navmesh search start node and records it when the slot is empty.
 // src: RTTI
-void CombatNavmeshSearchT::InitStartNode(_14109cc20_Src* src, float arg3)
+void CombatNavmeshSearchT::InitStartNode(Src* src, float arg3)
 {
-    _14109cc20_Sub* sub = this->p170;
+    Sub* sub = this->p170;
     uint32_t hit = (sub->p158 && CombatPathingSearchArea_CheckPreferredLocation(sub->p158, &src->pos, sub->fC0)) ? 1 : 0;
     uint8_t fl = ((uint8_t)hit) ? 4 : 0;
-    _14109cc20_Obj* obj = src->q00;
+    Obj* obj = src->q00;
     uint16_t w = src->w08;
-    _14109cc20_State st;
+    State st;
     float x = src->pos.x; float y = src->pos.y; float z = src->pos.z;
     st.w24 = 0; st.b26 = 0;
     st.pos.x = x; st.pos.y = y; st.pos.z = z;
@@ -1693,10 +2121,10 @@ void CombatNavmeshSearchT::InitStartNode(_14109cc20_Src* src, float arg3)
     void* res = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(this, packed, &st, arg3, dist);
     if (!this->p120) this->p120 = res;
 }
-}   // namespace ns_CombatNavmeshSearchT_AddStartNode_CombatTargetMap_2
+}   // namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard
 
 // @f4 0x14109d230
-namespace ns_CombatTargetLocationSearch_CalculateActorWidth_Actor_float {
+namespace ns_CombatTargetLocationSearch_CalculateActorWidth_Actor {
 // src: PC_PDB_2019 0x14109d230
 
 extern SettingT<GameSettingCollection> fCombatTargetLocationRadiusSizeMult; // radius multiplier (1.25)
@@ -1735,10 +2163,10 @@ float CombatTargetLocationSearch::CalculateActorWidth(Actor* apActor, float afDi
         return fMin;
     return fAngle;
 }
-}   // namespace ns_CombatTargetLocationSearch_CalculateActorWidth_Actor_float
+}   // namespace ns_CombatTargetLocationSearch_CalculateActorWidth_Actor
 
 // @f4 0x14109db00
-namespace ns_CombatNavmeshSearchT_CreateNode_CombatTargetMap {
+namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
 struct NavMeshInfo {
   virtual ~NavMeshInfo();
   virtual unsigned GetID() const;
@@ -1868,8 +2296,8 @@ struct TunnelSearchFindTargetLocation {
   CostPolicy policy;
 };
 extern const float real_7f7fffff;
-extern void *BSTObjectArena_Reserve_CombatBehaviorChargingMovement(void *);
-extern bool BSTBTreePolicy_SetAtImpl_CombatBehaviorChargingMovement_2(SearchIndex *, const PathKey &, SearchNode *const &);
+extern void *BSTObjectArena_Reserve_CombatNavmeshSearchNode(void *);
+extern bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_CombatNavmeshSearchNode_CombatBehaviorChargingMovement_2(SearchIndex *, const PathKey &, SearchNode *const &);
 
 enum NodeUpdate { Created, Improved, Unchanged };
 static NodeUpdate improve(SearchNode *&node, float cost) {
@@ -1888,7 +2316,7 @@ static NodeUpdate improve(SearchNode *&node, float cost) {
   }
 }
 // src: RTTI identifies the calling tunnel search specialization.
-SearchNode *CombatNavmeshSearchT_CreateNode_CombatTargetMap(TunnelSearchFindTargetLocation *search,
+SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel(TunnelSearchFindTargetLocation *search,
                           SearchNode *source, const PathLocation &dest,
                           const PathEdge &edge) {
   SearchNode *node = 0;
@@ -1912,11 +2340,11 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatTargetMap(TunnelSearchFindTarg
           if (frontier.index.find(key, node)) {
             status = improve(node, cost);
           } else {
-            void *storage = BSTObjectArena_Reserve_CombatBehaviorChargingMovement(frontier.pool);
+            void *storage = BSTObjectArena_Reserve_CombatNavmeshSearchNode(frontier.pool);
             node = storage ? ::new (storage) SearchNode : 0;
             node->key = key;
             node->cost = cost;
-            BSTBTreePolicy_SetAtImpl_CombatBehaviorChargingMovement_2(&frontier.index, key, node);
+            BSTBTreePolicy_SetAtImpl_uint64_AStarNode_CombatNavmeshSearchNode_CombatBehaviorChargingMovement_2(&frontier.index, key, node);
             status = Created;
           }
           switch (status) {
@@ -1942,10 +2370,10 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatTargetMap(TunnelSearchFindTarg
   }
   return node;
 }
-}   // namespace ns_CombatNavmeshSearchT_CreateNode_CombatTargetMap
+}   // namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
 
 // @f4 0x14109dec0
-namespace ns_CombatNavmeshSearchT_CreateNode_CombatTargetMap_2 {
+namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard {
 struct NavMeshInfo {
   virtual ~NavMeshInfo();
   virtual unsigned GetID() const;
@@ -2065,8 +2493,8 @@ struct CombatNavmeshSearchFindTargetLocation {
   CostPolicy policy;
 };
 extern const float real_7f7fffff;
-extern void *BSTObjectArena_Reserve_CombatBehaviorChargingMovement(void *);
-extern bool BSTBTreePolicy_SetAtImpl_CombatBehaviorChargingMovement_2(SearchIndex *, const PathKey &, SearchNode *const &);
+extern void *BSTObjectArena_Reserve_CombatNavmeshSearchNode(void *);
+extern bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_CombatNavmeshSearchNode_CombatBehaviorChargingMovement_2(SearchIndex *, const PathKey &, SearchNode *const &);
 extern float CombatPathingSearchPolicyStandard_CalculateCost(CostPolicy &, const PathLocation &,
                            const PathLocation &, const PathEdge &, float);
 enum NodeUpdate { Created, Improved, Unchanged };
@@ -2085,7 +2513,7 @@ static NodeUpdate improve(SearchNode *&node, float cost) {
     return Improved;
   }
 }
-SearchNode *CombatNavmeshSearchT_CreateNode_CombatTargetMap_2(CombatNavmeshSearchFindTargetLocation *search,
+SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard(CombatNavmeshSearchFindTargetLocation *search,
                           SearchNode *source, const PathLocation &dest,
                           const PathEdge &edge) {
   SearchNode *node = 0;
@@ -2109,14 +2537,14 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatTargetMap_2(CombatNavmeshSearc
           if (index.find(key, node)) {
             status = improve(node, cost);
           } else {
-            void *storage = BSTObjectArena_Reserve_CombatBehaviorChargingMovement(search->frontierState.pool);
+            void *storage = BSTObjectArena_Reserve_CombatNavmeshSearchNode(search->frontierState.pool);
             if (storage)
               node = ::new (storage) SearchNode;
             else
               node = 0;
             node->key = key;
             node->cost = cost;
-            BSTBTreePolicy_SetAtImpl_CombatBehaviorChargingMovement_2(&index, key, node);
+            BSTBTreePolicy_SetAtImpl_uint64_AStarNode_CombatNavmeshSearchNode_CombatBehaviorChargingMovement_2(&index, key, node);
             status = Created;
           }
           switch (status) {
@@ -2142,10 +2570,10 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatTargetMap_2(CombatNavmeshSearc
   }
   return node;
 }
-}   // namespace ns_CombatNavmeshSearchT_CreateNode_CombatTargetMap_2
+}   // namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard
 
 // @f4 0x14109ee10
-namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatTargetMap {
+namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -2344,9 +2772,9 @@ public:
   bool CanCrossEdge(const BSFastNavmeshEdgeHandle &,
                     const BSFastNavmeshEdgeHandle &) const throw();
 };
-extern bool BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle_BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle &,
+extern bool BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle &,
                           BSFastNavmeshEdgeHandle &) throw();
-extern bool BSNavmesh_GetEdgeVertices_u_short_int_NiPoint3_NiPoint3(BSNavmesh *, unsigned short, int, NiPoint3 *,
+extern bool BSNavmesh_GetEdgeVertices_NiPoint3(BSNavmesh *, unsigned short, int, NiPoint3 *,
                           NiPoint3 *) throw();
 extern float fCombatPathingLocationCenterOffsetMult_uValue_str;
 extern const float real_38d1b717;
@@ -2393,7 +2821,7 @@ public:
 };
 typedef BSScrapArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>>
     ConnectionArray;
-extern unsigned BSTArray_Add_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(ConnectionArray *, CombatNavmeshSearchNode,
+extern unsigned BSTArray_Add_BSTTuple_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(ConnectionArray *, CombatNavmeshSearchNode,
                               BSFastNavmeshEdgeHandle) throw();
 template <class T, unsigned N> class BSTSmallArray {
 public:
@@ -2421,7 +2849,7 @@ class CombatPathingSearchPolicyTunnel : public S {
 public:
   bool GetNodeConnections(const SearchNode *apNode, ConnectionArray &arNodeArray) throw();
 };
-extern SearchNode *CombatNavmeshSearchT_CreateNode_CombatTargetMap(void *, const SearchNode *,
+extern SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel(void *, const SearchNode *,
                                  const CombatNavmeshSearchNode &,
                                  const BSFastNavmeshEdgeHandle &) throw();
 template <class G, class S>
@@ -2448,14 +2876,14 @@ bool CombatNavmeshSearchT<
                                                : PathTriangle(0, 0xffff);
     for (unsigned i = 0; i < 3; ++i) {
       BSFastNavmeshEdgeHandle hedge(source.location.surface, i), hmatchingEdge;
-      if (!BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle_BSFastNavmeshEdgeHandle(hedge, hmatchingEdge))
+      if (!BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle(hedge, hmatchingEdge))
         continue;
       PathTriangle dest = hmatchingEdge.surface;
       if (parent == dest || search->blocked->list.contains(hedge) ||
           !CanCrossEdge(hedge, hmatchingEdge))
         continue;
       NiPoint3 edgeVertexArray[2];
-      BSNavmesh_GetEdgeVertices_u_short_int_NiPoint3_NiPoint3(hmatchingEdge.surface.mesh, hmatchingEdge.surface.triangle,
+      BSNavmesh_GetEdgeVertices_NiPoint3(hmatchingEdge.surface.mesh, hmatchingEdge.surface.triangle,
                     hmatchingEdge.edge, &edgeVertexArray[0],
                     &edgeVertexArray[1]);
       NiPoint3 point = edgeVertexArray[0];
@@ -2473,7 +2901,7 @@ bool CombatNavmeshSearchT<
       if (spRequest->area &&
           !spRequest->area->Contains(point, spRequest->radius))
         continue;
-      BSTArray_Add_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(&nodeArray,
+      BSTArray_Add_BSTTuple_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(&nodeArray,
                     CreateSearchNode(BSFastNavmeshTriLocation(
                                          dest.mesh, dest.triangle, point),
                                      0.f, 0, 0, CombatFlagsT<char>()),
@@ -2482,17 +2910,17 @@ bool CombatNavmeshSearchT<
   }
   for (unsigned i = 0; i < nodeArray.size; ++i) {
     SearchNode *node =
-        CombatNavmeshSearchT_CreateNode_CombatTargetMap(this, &source, nodeArray[i].first, nodeArray[i].second);
+        CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel(this, &source, nodeArray[i].first, nodeArray[i].second);
     if (node)
       arNodes.Add(node);
   }
   progress->flags |= 1;
   return true;
 }
-}   // namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatTargetMap
+}   // namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
 
 // @f4 0x14109f400
-namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatTargetMap_2 {
+namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -2703,9 +3131,9 @@ public:
   bool CanCrossEdge(const BSFastNavmeshEdgeHandle &,
                     const BSFastNavmeshEdgeHandle &) const;
 };
-extern bool BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle_BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle &,
+extern bool BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle &,
                           BSFastNavmeshEdgeHandle &);
-extern bool BSNavmesh_GetEdgeVertices_u_short_int_NiPoint3_NiPoint3(BSNavmesh *, unsigned short, int, NiPoint3 *,
+extern bool BSNavmesh_GetEdgeVertices_NiPoint3(BSNavmesh *, unsigned short, int, NiPoint3 *,
                           NiPoint3 *);
 extern float fCombatPathingLocationCenterOffsetMult_uValue_str;
 extern const float real_38d1b717;
@@ -2749,7 +3177,7 @@ template <class T> struct BSScrapArray : BSScrapArrayAllocator, BSTArrayBase {
 };
 typedef BSScrapArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>>
     ConnectionArray;
-extern unsigned BSTArray_Add_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(ConnectionArray *, CombatNavmeshSearchNode,
+extern unsigned BSTArray_Add_BSTTuple_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(ConnectionArray *, CombatNavmeshSearchNode,
                               BSFastNavmeshEdgeHandle);
 template <class T, unsigned N> class BSTSmallArray {
 public:
@@ -2772,7 +3200,7 @@ public:
     }
   }
 };
-extern SearchNode *CombatNavmeshSearchT_CreateNode_CombatTargetMap_2(void *, const SearchNode *,
+extern SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard(void *, const SearchNode *,
                                  const CombatNavmeshSearchNode &,
                                  const BSFastNavmeshEdgeHandle &);
 template <class G, class S>
@@ -2797,14 +3225,14 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation,
                                      : PathTriangle(0, 0xffff);
     for (unsigned i = 0; i < 3; ++i) {
       BSFastNavmeshEdgeHandle hedge(location.surface, i), hmatchingEdge;
-      if (!BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle_BSFastNavmeshEdgeHandle(hedge, hmatchingEdge))
+      if (!BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle(hedge, hmatchingEdge))
         continue;
       PathTriangle dest = hmatchingEdge.surface;
       if (parent == dest || search->pBuilder->list.contains(hedge) ||
           !CanCrossEdge(hedge, hmatchingEdge))
         continue;
       NiPoint3 edgeVertexArray[2];
-      BSNavmesh_GetEdgeVertices_u_short_int_NiPoint3_NiPoint3(hmatchingEdge.surface.mesh, hmatchingEdge.surface.triangle,
+      BSNavmesh_GetEdgeVertices_NiPoint3(hmatchingEdge.surface.mesh, hmatchingEdge.surface.triangle,
                     hmatchingEdge.edge, &edgeVertexArray[0],
                     &edgeVertexArray[1]);
       NiPoint3 delta = edgeVertexArray[1] - edgeVertexArray[0];
@@ -2822,7 +3250,7 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation,
       if (spRequest->area &&
           !spRequest->area->Contains(point, spRequest->radius))
         continue;
-      BSTArray_Add_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(&nodeArray,
+      BSTArray_Add_BSTTuple_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(&nodeArray,
                     CreateSearchNode(BSFastNavmeshTriLocation(
                                          dest.mesh, dest.triangle, point),
                                      0.f, 0, 0, CombatFlagsT<char>()),
@@ -2831,7 +3259,7 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation,
   }
   for (unsigned i = 0; i < nodeArray.size; ++i) {
     SearchNode *node =
-        CombatNavmeshSearchT_CreateNode_CombatTargetMap_2(this, apNode, nodeArray[i].first, nodeArray[i].second);
+        CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard(this, apNode, nodeArray[i].first, nodeArray[i].second);
     if (node)
       arNodes.Add(node);
   }
@@ -2839,19 +3267,19 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation,
   nodeArray.ClearStorage();
   return true;
 }
-}   // namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatTargetMap_2
+}   // namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard
 
 // @f4 0x1410a1d60
-namespace ns_CombatNavmeshSearchTunnel_Search_CombatTargetMap {
+namespace ns_CombatNavmeshSearchTunnel_Search_CombatPathingGoalPolicyFindTargetLocation {
 extern "C" {
-int CombatNavmeshSearchT_Search_CombatTargetMap(void* self);
+int CombatNavmeshSearchT_Search_CombatPathingGoalPolicyFindTargetLocation(void* self);
 }
 
-struct _1410a1d60_Vec3 {
+struct Vec3 {
     float x;
     float y;
     float z;
-    _1410a1d60_Vec3& operator+=(const _1410a1d60_Vec3& o) {
+    Vec3& operator+=(const Vec3& o) {
         x += o.x;
         y += o.y;
         z += o.z;
@@ -2859,24 +3287,24 @@ struct _1410a1d60_Vec3 {
     }
 };
 
-struct _1410a1d60_Tri {
+struct Tri {
     uint16_t idx[3];
     uint16_t pad[9];
 };
 
-struct _1410a1d60_Mesh {
+struct Mesh {
     uint8_t pad00[0x10];
-    _1410a1d60_Vec3* verts;
+    Vec3* verts;
     uint8_t pad18[0x10];
-    _1410a1d60_Tri* tris;
+    Tri* tris;
 };
 
-struct _1410a1d60_Item40 {
-    _1410a1d60_Mesh* mesh;
+struct Item40 {
+    Mesh* mesh;
     uint16_t triIdx;
     uint16_t pad0a;
     uint32_t pad0c;
-    _1410a1d60_Vec3 pos;
+    Vec3 pos;
     float f1c;
     float f20;
     uint16_t u24;
@@ -2884,8 +3312,8 @@ struct _1410a1d60_Item40 {
     uint8_t b27;
 };
 
-struct _1410a1d60_Item24 {
-    _1410a1d60_Mesh* mesh;
+struct Item24 {
+    Mesh* mesh;
     uint16_t u08;
     uint16_t pad0a;
     uint32_t pad0c;
@@ -2894,15 +3322,15 @@ struct _1410a1d60_Item24 {
 };
 
 template <class T>
-struct _1410a1d60_Array : BSTArrayHeapAllocator, BSTArrayBase {
+struct Array : BSTArrayHeapAllocator, BSTArrayBase {
     T* data_ptr() { return (T*)data; }
     T& operator[](uint32_t i) { return ((T*)data)[i]; }
 };
 
 extern "C" {
-void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Insert(_1410a1d60_Array<_1410a1d60_Item40>* arr, uint32_t idx, const _1410a1d60_Item40* item);
-void BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert(_1410a1d60_Array<_1410a1d60_Item24>* arr, uint32_t idx, const _1410a1d60_Item24* item);
-void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(void* arr1a8, _1410a1d60_Item40* item);
+void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Insert(Array<Item40>* arr, uint32_t idx, const Item40* item);
+void BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert(Array<Item24>* arr, uint32_t idx, const Item24* item);
+void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(void* arr1a8, Item40* item);
 }
 
 struct CombatPathingGoalPolicyFindTargetLocation {};
@@ -2910,15 +3338,15 @@ struct CombatPathingSearchPolicyStandard {};
 template <class T0, class T1>
 struct CombatNavmeshSearchTunnel {
     uint8_t pad000[0x178];
-    _1410a1d60_Array<_1410a1d60_Item40> a178;
-    _1410a1d60_Array<_1410a1d60_Item24> a190;
+    Array<Item40> a178;
+    Array<Item24> a190;
     uint8_t a1a8[0x18];
     uint8_t pad1c0[0x5c];
     uint8_t flag;
     int UpdateSearchTunnel();
 };
 
-static inline uint32_t _1410a1d60_Find(_1410a1d60_Array<_1410a1d60_Item24>* arr, uint16_t val) {
+static inline uint32_t Find(Array<Item24>* arr, uint16_t val) {
     uint32_t idx = (uint32_t)-1;
     uint32_t n = arr->size;
     for (uint32_t i = 0; i < n && idx == (uint32_t)-1; ++i) {
@@ -2932,18 +3360,18 @@ static inline uint32_t _1410a1d60_Find(_1410a1d60_Array<_1410a1d60_Item24>* arr,
 // src: RTTI
 template <class T0, class T1>
 int CombatNavmeshSearchTunnel<T0, T1>::UpdateSearchTunnel() {
-    int ret = CombatNavmeshSearchT_Search_CombatTargetMap(this);
+    int ret = CombatNavmeshSearchT_Search_CombatPathingGoalPolicyFindTargetLocation(this);
     if (this->flag) {
-        _1410a1d60_Array<_1410a1d60_Item24>* p190 = &this->a190;
-        _1410a1d60_Array<_1410a1d60_Item40>* p178 = &this->a178;
+        Array<Item24>* p190 = &this->a190;
+        Array<Item40>* p178 = &this->a178;
         void* p1a8 = this->a1a8;
-        uint32_t idx = _1410a1d60_Find(p190, 0xffff);
+        uint32_t idx = Find(p190, 0xffff);
         if (idx < (uint32_t)-1) {
-            _1410a1d60_Item40* arr = p178->data_ptr();
-            _1410a1d60_Mesh* mesh = arr[idx].mesh;
-            const _1410a1d60_Tri& tri = mesh->tris[arr[idx].triIdx];
-            const _1410a1d60_Vec3* verts = mesh->verts;
-            _1410a1d60_Vec3 s = verts[tri.idx[0]];
+            Item40* arr = p178->data_ptr();
+            Mesh* mesh = arr[idx].mesh;
+            const Tri& tri = mesh->tris[arr[idx].triIdx];
+            const Vec3* verts = mesh->verts;
+            Vec3 s = verts[tri.idx[0]];
             for (int k = 1; k < 3; ++k) {
                 s += verts[tri.idx[k]];
             }
@@ -2952,7 +3380,7 @@ int CombatNavmeshSearchTunnel<T0, T1>::UpdateSearchTunnel() {
             float cz = s.z * 0.333333f;
             if (idx == 0 && (arr[0].pos.x != cx || arr[0].pos.y != cy || arr[0].pos.z != cz)) {
                 {
-                    _1410a1d60_Item40 tmp;
+                    Item40 tmp;
                     tmp.mesh = arr[0].mesh;
                     tmp.triIdx = arr[0].triIdx;
                     tmp.pos = arr[0].pos;
@@ -2963,7 +3391,7 @@ int CombatNavmeshSearchTunnel<T0, T1>::UpdateSearchTunnel() {
                     BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Insert(p178, 0, &tmp);
                 }
                 {
-                    _1410a1d60_Item24 tmp2;
+                    Item24 tmp2;
                     tmp2.mesh = (*p178)[0].mesh;
                     tmp2.u08 = 0xffff;
                     tmp2.u10 = 0xffff;
@@ -2972,7 +3400,7 @@ int CombatNavmeshSearchTunnel<T0, T1>::UpdateSearchTunnel() {
                 BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(p1a8, p178->data_ptr());
                 idx = 1;
             }
-            _1410a1d60_Item40* elem = &p178->data_ptr()[idx];
+            Item40* elem = &p178->data_ptr()[idx];
             elem->pos.x = cx;
             elem->pos.y = cy;
             elem->pos.z = cz;
@@ -2983,4 +3411,4 @@ int CombatNavmeshSearchTunnel<T0, T1>::UpdateSearchTunnel() {
 }
 
 template int CombatNavmeshSearchTunnel<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>::UpdateSearchTunnel();
-}   // namespace ns_CombatNavmeshSearchTunnel_Search_CombatTargetMap
+}   // namespace ns_CombatNavmeshSearchTunnel_Search_CombatPathingGoalPolicyFindTargetLocation

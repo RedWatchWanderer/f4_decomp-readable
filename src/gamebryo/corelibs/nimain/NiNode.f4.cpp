@@ -16,8 +16,8 @@ namespace ns_NiNode_CreateClone {
 
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -115,10 +115,10 @@ struct ScopedMemoryContext
 {
     explicit ScopedMemoryContext(uint32_t auiContext)
     {
-        uiPrevious = etMemContextS_2;
-        etMemContextS_2 = auiContext;
+        uiPrevious = etMemContextS;
+        etMemContextS = auiContext;
     }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -299,7 +299,7 @@ void NiNode::AttachChild(NiAVObject* pkChild, bool bFirstAvail)
 }   // namespace ns_NiNode_AttachChild
 
 // @f4 0x141b98cf0
-namespace ns_NiNode_DetachChildAt_u_int_NiPointer_NiAVObject {
+namespace ns_NiNode_DetachChildAt_NiPointer {
 // src: PC_PDB_2019 0x141b98cf0 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, TInterface) are ours; untouched ranges
@@ -606,4 +606,4 @@ void NiNode::DetachChildAt(unsigned int i, NiPointer<NiAVObject>& aspAVObject)
         aspAVObject = 0;
     }
 }
-}   // namespace ns_NiNode_DetachChildAt_u_int_NiPointer_NiAVObject
+}   // namespace ns_NiNode_DetachChildAt_NiPointer

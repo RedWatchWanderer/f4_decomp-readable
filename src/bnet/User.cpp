@@ -47,7 +47,7 @@ struct SharedPtr
 };
 
 class Object_bnet_User_dtor;
-void bnet_User_Logout_void(Object_bnet_User_dtor* self);
+void bnet_User_Logout(Object_bnet_User_dtor* self);
 
 class ObjectState
 {
@@ -66,7 +66,7 @@ public:
 
 Object_bnet_User_dtor::~Object_bnet_User_dtor()
 {
-    bnet_User_Logout_void(this);
+    bnet_User_Logout(this);
 }
 }   // namespace ns_bnet_User_dtor
 
@@ -360,7 +360,7 @@ bool bnet_User_HasSessionAuthentication_Ref::bnet_User_HasSessionAuthentication(
 }   // namespace ns_bnet_User_HasSessionAuthentication
 
 // @f4 0x1425dfd60
-namespace ns_bnet_User_Logout_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo {
+namespace ns_bnet_User_Logout_Callback {
 struct Object;
 
 struct Object
@@ -368,11 +368,11 @@ struct Object
 	unsigned __int64 u0;
 };
 
-void bnet_InternalUser_Logout(unsigned __int64, unsigned __int64, Object*, unsigned __int64, unsigned int);
+void bnet_InternalUser_Logout_Callback(unsigned __int64, unsigned __int64, Object*, unsigned __int64, unsigned int);
 
-unsigned __int64 bnet_User_Logout_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+unsigned __int64 bnet_User_Logout_Callback(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
-	bnet_InternalUser_Logout(apThis->u0, auiArg1, apThis, auiArg2, 0);
+	bnet_InternalUser_Logout_Callback(apThis->u0, auiArg1, apThis, auiArg2, 0);
 	return auiArg1;
 }
-}   // namespace ns_bnet_User_Logout_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo
+}   // namespace ns_bnet_User_Logout_Callback

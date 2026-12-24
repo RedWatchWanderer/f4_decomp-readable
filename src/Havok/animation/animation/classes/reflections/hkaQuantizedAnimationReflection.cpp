@@ -186,8 +186,8 @@ extern void (*hkaQuantizedAnimationTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkaQuantizedAnimationTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkaQuantizedAnimationTypeInfo_m_vtable;
 extern unsigned __int64 hkaQuantizedAnimationTypeInfo_m_size;
-extern char string_2288[];
-extern char string_2289[];
+extern char str_hkaQuantizedAnimation[];
+extern char str_hkaQuantizedAnimation_2[];
 void* getVtablehkaQuantizedAnimation();
 void finishLoadedObjecthkaQuantizedAnimation();
 void cleanupLoadedObjecthkaQuantizedAnimation();
@@ -195,8 +195,8 @@ void cleanupLoadedObjecthkaQuantizedAnimation();
 void init_hkaQuantizedAnimationTypeInfo()
 {
 	void* pResult = getVtablehkaQuantizedAnimation();
-	hkaQuantizedAnimationTypeInfo = string_2288;
-	hkaQuantizedAnimationTypeInfo_m_scopedName = string_2289;
+	hkaQuantizedAnimationTypeInfo = str_hkaQuantizedAnimation;
+	hkaQuantizedAnimationTypeInfo_m_scopedName = str_hkaQuantizedAnimation_2;
 	hkaQuantizedAnimationTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkaQuantizedAnimation;
 	hkaQuantizedAnimationTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkaQuantizedAnimation;
 	hkaQuantizedAnimationTypeInfo_m_vtable = pResult;

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x140bb0960
-namespace ns_lambda_544ecaf4_operator_call {
+namespace ns_RobotModMenu_lambda_544ecaf4_operator_call {
 class ValueSource {
 public:
     virtual void Unk00();
@@ -44,7 +44,7 @@ Singleton* BSTSingletonImplicit_ActorValue_QInstance();
 uint32_t InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(TESForm* form);
 
 // Adds the owner's current value to form's running total unless form is one of the three excluded singletons.
-uint32_t lambda_544ecaf4_operator_call(AccumulateContext* context, TESForm* form) {
+uint32_t RobotModMenu_lambda_544ecaf4_operator_call(AccumulateContext* context, TESForm* form) {
     float amount = (*context->owner)->source.GetValue();
     if (form != BSTSingletonImplicit_ActorValue_QInstance()->first && form != BSTSingletonImplicit_ActorValue_QInstance()->second && form != BSTSingletonImplicit_ActorValue_QInstance()->third && amount != 0.0f) {
         uint32_t id = InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(form);
@@ -62,10 +62,10 @@ uint32_t lambda_544ecaf4_operator_call(AccumulateContext* context, TESForm* form
     }
     return 1;
 }
-}   // namespace ns_lambda_544ecaf4_operator_call
+}   // namespace ns_RobotModMenu_lambda_544ecaf4_operator_call
 
 // @f4 0x140bb0f40
-namespace ns_lambda_5d7d6ba5_operator_call {
+namespace ns_RobotModMenu_lambda_5d7d6ba5_operator_call {
 extern "C" __int64 BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" unsigned int InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(__int64 actorValue);
 
@@ -83,7 +83,7 @@ struct RobotModManager
     unsigned int count;
 };
 
-int lambda_5d7d6ba5_operator_call(__int64* ctx, __int64 actorValue)
+int RobotModMenu_lambda_5d7d6ba5_operator_call(__int64* ctx, __int64 actorValue)
 {
     __int64 owner = *ctx;
     __int64 obj = *(__int64*)owner;
@@ -116,4 +116,4 @@ int lambda_5d7d6ba5_operator_call(__int64* ctx, __int64 actorValue)
 
     return 1;
 }
-}   // namespace ns_lambda_5d7d6ba5_operator_call
+}   // namespace ns_RobotModMenu_lambda_5d7d6ba5_operator_call

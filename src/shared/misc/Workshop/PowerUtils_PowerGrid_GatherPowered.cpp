@@ -252,7 +252,7 @@ struct BSTTuple3 : GateInputPair<A, B> { C visits; };
 typedef BSTTuple3<TESObjectREFR*, float, unsigned> GateInput;
 typedef BSTArray<GateInput, BSTArrayHeapAllocator> GateInputs;
 typedef ScatterEntry<TESObjectREFR*, GateInputs*> GateEntry;
-extern GateEntry BSTScatterTableKernel_deadbeef_48;
+extern GateEntry BSTScatterTableKernel_deadbeef_BSTTuple3;
 typedef BSTScrapSet<TESObjectREFR*> RefSet;
 typedef BSScrapArray<TESObjectREFR*> RefQueue;
 
@@ -318,7 +318,7 @@ struct LogicGateMap {
         table.freeCount = 0;
         table.lastFree = 0;
         table.entries = 0;
-        table.sentinel = &BSTScatterTableKernel_deadbeef_48;
+        table.sentinel = &BSTScatterTableKernel_deadbeef_BSTTuple3;
     }
 };
 
@@ -356,7 +356,7 @@ namespace PowerUtils {
 struct RadiatorTest {
     PowerUtils::PowerGrid* grid;
 };
-bool lambda_58352a7c_operator_call(const RadiatorTest*, TESObjectREFR*);
+bool Workshop_lambda_58352a7c_operator_call(const RadiatorTest*, TESObjectREFR*);
 bool PowerUtils_ItemGeneratesPower(const TESObjectREFR&);
 enum LOGIC_OPERATION_VALUE : int { NoOperation = 0 };
 unsigned PowerUtils_CheckLogicGate(LOGIC_OPERATION_VALUE operation, unsigned inputs, unsigned active);
@@ -370,7 +370,7 @@ struct InterruptTest {
         bool interrupted = overrideRef && overrideRef->GetFormID() == ref->GetFormID()
             ? overrideState : PowerUtils::ItemInterruptsPower(*ref);
         if (!interrupted)
-            interrupted = lambda_58352a7c_operator_call(&radiator, ref);
+            interrupted = Workshop_lambda_58352a7c_operator_call(&radiator, ref);
         return interrupted;
     }
 };
@@ -386,7 +386,7 @@ struct NodeVisitorOps {
     void* type;
     void (*destroy)(NodeVisitor*, bool);
 };
-extern const NodeVisitorOps std_Func_impl_vftable_2;
+extern const NodeVisitorOps std_Func_impl_vftable_lambda_ad2bacf6;
 struct GatherNodes {
     InterruptTest& interrupts;
     RefQueue& queue;
@@ -397,7 +397,7 @@ struct NodeVisitorBase {
     const NodeVisitorOps* ops;
     NodeVisitorBase() {
         const NodeVisitorOps** ap[1] = { &ops };
-        *ap[0] = &std_Func_impl_vftable_2;
+        *ap[0] = &std_Func_impl_vftable_lambda_ad2bacf6;
     }
 };
 struct NodeVisitor : NodeVisitorBase {
@@ -425,7 +425,7 @@ struct NodeFunction {
 struct VisitNode {
     NodeFunction* function;
 };
-void BSTScatterTableBase_ForEachImpl_lambda_582241a6(ScatterStorage<PowerUtils::AdjacencyEntry>*, VisitNode*);
+void BSTScatterTableBase_ForEachImpl_BSTSet(ScatterStorage<PowerUtils::AdjacencyEntry>*, VisitNode*);
 
 struct VisitPowerLink {
     TESObjectREFR*& ref;
@@ -488,7 +488,7 @@ bool PowerUtils::PowerGrid::GatherPowered(RefSet& arPoweredItemSet,
         GatherNodes gather = { interruptsPowerFn, nodeQueue, processedNodeSet, logicGatesA };
         NodeFunction visitor(gather);
         VisitNode visit = { &visitor };
-        BSTScatterTableBase_ForEachImpl_lambda_582241a6(&AdjacencyMap.table, &visit);
+        BSTScatterTableBase_ForEachImpl_BSTSet(&AdjacencyMap.table, &visit);
     }
 
     float capacity;
@@ -655,7 +655,7 @@ bool PowerUtils::PowerGrid::GatherPowered(RefSet& arPoweredItemSet,
                         const ActorValueInfo& powerRequired = *ActorValue::QInstance().pPOWER_REQUIRED;
                         load += prefr->GetBaseActorValue(powerRequired);
                     }
-                    if (load <= capacity && !lambda_58352a7c_operator_call(&isUnconnectedRadiator, prefr))
+                    if (load <= capacity && !Workshop_lambda_58352a7c_operator_call(&isUnconnectedRadiator, prefr))
                         arPoweredItemSet.Insert(prefr);
                     if (!interruptsPowerFn(prefr)) {
                         unsigned id = prefr->GetFormID();

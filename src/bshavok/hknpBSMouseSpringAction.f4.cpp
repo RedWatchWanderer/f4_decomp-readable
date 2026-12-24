@@ -6,7 +6,7 @@
 #include "BSSpinLock.h"
 
 // @f4 0x141dc2100
-namespace ns_hknpBSMouseSpringAction_applyAction_hknpWorld_float_bool {
+namespace ns_hknpBSMouseSpringAction_applyAction_bool {
 // The thread's "physics world already locked by this thread" flag.
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 
@@ -270,4 +270,4 @@ void hknpBSMouseSpringAction::applyAction(hknpWorld* apWorld, float aDeltaTime, 
             m_previousDiff = diff;
     }
 }
-}   // namespace ns_hknpBSMouseSpringAction_applyAction_hknpWorld_float_bool
+}   // namespace ns_hknpBSMouseSpringAction_applyAction_bool

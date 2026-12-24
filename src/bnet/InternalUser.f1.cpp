@@ -3,9 +3,9 @@
 #include <intrin.h>
 
 // @f4 0x1425dfcd0
-namespace ns_bnet_InternalUser_Logout_bnet_User {
+namespace ns_bnet_InternalUser_Logout {
 // src: PC_PDB_2019 0x1425dfcd0
-// Target: bnet::InternalUser::Logout(class bnet::User const &)  [bnet_InternalUser_Logout_bnet_User]
+// Target: bnet::InternalUser::Logout(class bnet::User const &)  [bnet_InternalUser_Logout]
 
 namespace bnet_std { struct void_t; }
 
@@ -55,8 +55,8 @@ struct LogoutFunctor {
 };
 bnet::CallbackWrapper<bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo>, LogoutFunctor> bnet_MakeCallback_lambda_bcae189c(LogoutFunctor&& functor);
 
-void __cdecl bnet_InternalUser_Logout_bnet_User(bnet::InternalUser* pthis, const bnet::User& user)
+void __cdecl bnet_InternalUser_Logout(bnet::InternalUser* pthis, const bnet::User& user)
 {
     pthis->Logout(user, bnet_MakeCallback_lambda_bcae189c(LogoutFunctor()));
 }
-}   // namespace ns_bnet_InternalUser_Logout_bnet_User
+}   // namespace ns_bnet_InternalUser_Logout

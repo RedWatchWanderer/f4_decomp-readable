@@ -1,302 +1,453 @@
 // Functions of game/ai/combat/CombatBehaviorChargingMovement in the original source (src: PDB 1.10.155).
-#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSPathingLocation.h"
+#include "BSTArray.h"
+#include <new>
+#include "BSScrapArray.h"
+#include "NiPoint3.h"
+#include <float.h>
+#include <intrin.h>
+#include <stdint.h>
+#include "BSSpinLock.h"
+#include "NiRefObject.h"
+#include "TESForm.h"
 
-// @f4 0x14086e710
-#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-namespace ns_CombatNavmeshSearch_CreateSearchNode_CombatBehaviorChargingMovement {
-#define NIPOINT3COPY_SPECIAL_MEMBERS
+// @f4 0x140854690
+namespace ns_BSTArray_Add_CombatProblematicTargets {
+// src: PC_PDB_2019 0x140854690
 
-class BSNavmesh;
-class CombatPathBuilder;
+class TESObjectREFR;
 
-class CombatPathingSearchArea // src: PC_PDB_2019
-{
+// A handle's packed index/age bits.  src: PC_PDB_2019 (name)
+template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
+class BSUntypedPointerHandle {
 public:
-    // src: PC_PDB_2019 0x14086c350
-    bool CheckPreferredLocation(const NiPoint3& arLocation, float afRadius) const;
+    BSUntypedPointerHandle() {}
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : uiHandle(arOther.uiHandle) {}
+    uint32_t uiHandle;
 };
 
-class CombatPathingRequest // src: PC_PDB_2019, partial layout
-{
-    // The fields preceding the location radius are unresolved.
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
+// A typed handle to a game object.  src: PC_PDB_2019 (BSPointerHandle<T, Handle> : Handle)
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Handle {
 public:
-    float fPreferredLocationRadius; // src: reasoned from CheckPreferredLocation
-private:
-    // The fields between the radius and the search area are unresolved.
-    uint32_t : 32;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64;
+    BSPointerHandle() {}
+    BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
+};
+
+extern float fCombatChargingProblematicTargetIgnoreSeconds_uValue_str;   // the problematic-target timeout (5.0)
+
+// The combat group's list of targets it cannot reach.  src: PC_PDB_2019 (CombatProblematicTargets)
+class CombatProblematicTargets {
 public:
-    const CombatPathingSearchArea* pSearchArea; // src: reasoned from CheckPreferredLocation
-};
-
-template<>
-class BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> // src: PC_PDB_2019
-{
-public:
-    CombatPathingRequest* operator->() const { return pPtr; }
-
-    CombatPathingRequest* pPtr; // src: shared smart pointer layout
-};
-
-struct BSFastNavmeshTriHandle // src: PC_PDB_2019, base of BSFastNavmeshTriLocation
-{
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& arHandle)
-        : pNavMesh(arHandle.pNavMesh), usTriangle(arHandle.usTriangle)
-    {
-    }
-
-    BSNavmesh* pNavMesh;        // 0x00
-    unsigned short usTriangle;  // 0x08
-};
-
-struct BSFastNavmeshTriLocation // src: PC_PDB_2019
-    : public BSFastNavmeshTriHandle
-{
-    NiPoint3 Location;  // 0x10
-};
-
-template<class T>
-class CombatFlagsT // src: PC_PDB_2019
-{
-public:
-    CombatFlagsT() : Flags(0) {}
-    CombatFlagsT(T aFlags) : Flags(aFlags) {}
-
-    T Flags;    // 0x00
-};
-
-class CombatNavmeshSearchNode // src: PC_PDB_2019, field names and layout
-    : public BSFastNavmeshTriLocation
-{
-public:
-    enum Flag
-    {
-        kPreferredLocation = 4 // src: reasoned from CheckPreferredLocation
-    };
-
-    CombatNavmeshSearchNode(const BSFastNavmeshTriLocation& arLocation, float afDistance, unsigned short ausUserData,
-                            unsigned char aucGoalIndex, CombatFlagsT<char> aFlags)
-        : BSFastNavmeshTriLocation(arLocation), fDistance(afDistance), usUserData(ausUserData), ucGoalIndex(aucGoalIndex),
-          Flags(aFlags)
-    {
-    }
-
-    float fDistance;            // 0x20
-    unsigned short usUserData;  // 0x24
-    unsigned char ucGoalIndex;  // 0x26
-    CombatFlagsT<char> Flags;   // 0x27
-};
-
-class CombatNavmeshSearch // src: PC_PDB_2019, partial layout
-{
-    // Storage of the AStarSearch base.
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64;
-    CombatPathBuilder* pBuilder;
-    BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;
-
-public:
-    CombatNavmeshSearchNode CreateSearchNode(const BSFastNavmeshTriLocation& arSearchNode, float afDistance,
-                                             unsigned short ausUserData, unsigned char aucGoalIndex,
-                                             CombatFlagsT<char> aFlags);
-
-    bool IsPreferredLocation(const BSFastNavmeshTriLocation& arLocation) const
-    {
-        const CombatPathingSearchArea* area = spRequest->pSearchArea;
-        return area && area->CheckPreferredLocation(arLocation.Location, spRequest->fPreferredLocationRadius);
-    }
-};
-
-// src: PC_PDB_2019 0x14086e710
-CombatNavmeshSearchNode CombatNavmeshSearch::CreateSearchNode(const BSFastNavmeshTriLocation& arSearchNode, float afDistance,
-                                                              unsigned short ausUserData, unsigned char aucGoalIndex,
-                                                              CombatFlagsT<char> aFlags)
-{
-    char flags = aFlags.Flags;
-    flags = static_cast<char>(flags | (IsPreferredLocation(arSearchNode) ? CombatNavmeshSearchNode::kPreferredLocation : 0));
-    return CombatNavmeshSearchNode(arSearchNode, afDistance, ausUserData, aucGoalIndex, flags);
-}
-}   // namespace ns_CombatNavmeshSearch_CreateSearchNode_CombatBehaviorChargingMovement
-#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-
-// @f4 0x14086e7c0
-#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-namespace ns_CombatNavmeshSearch_CreateSearchNode_BSPathingLocation {
-#define NIPOINT3COPY_SPECIAL_MEMBERS
-
-class BSNavmesh;
-class CombatPathBuilder;
-
-BSNavmesh* BSPathingLocation_GetNavMesh_void(const BSPathingLocation* location);
-
-extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
-
-namespace CombatMathUtilities
-{
-    class Sphere // src: PC_PDB_2019 name; layout reasoned from 0x14086c350
-    {
+    // One problematic target and the time it stays flagged (8 bytes).  src: PC_PDB_2019 (CombatProblematicTargets::Target)
+    class Target {
     public:
-        Sphere(const NiPoint3& arCenter, float afRadius)
-            : usType(0), ucGroup(CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType), ucFlags(0), Center(arCenter), fRadius(afRadius)
-        {
-        }
-
-        unsigned short usType;  // 0x00
-        unsigned char ucGroup;  // 0x02
-        unsigned char ucFlags;  // 0x03
-        NiPoint3 Center;        // 0x04
-        float fRadius;          // 0x10
+        Target(BSPointerHandle<TESObjectREFR> ahTarget) : hTarget(ahTarget), fTimer(fCombatChargingProblematicTargetIgnoreSeconds_uValue_str) {}
+        BSPointerHandle<TESObjectREFR> hTarget;
+        float fTimer;
     };
-
-    struct ShapeOverlapFunctor // src: reasoned from 0x14086c350
-    {
-        ShapeOverlapFunctor(const Sphere& arShape) : pShape(&arShape) {}
-
-        const Sphere* pShape;   // 0x00
-    };
-}
-
-int BSTArray_ForEach_lambda_d6403082(const void* apShapes, CombatMathUtilities::ShapeOverlapFunctor* apFunctor);
-
-class CombatPathingSearchArea // src: PC_PDB_2019
-{
-public:
-    // src: PC_PDB_2019 0x14086c350
-    bool CheckPreferredLocation(const NiPoint3& arLocation, float afRadius) const;
-
-    uint64_t : 64; uint64_t : 64;
-    char PreferredShapes[8];    // 0x10, storage of the preferred shape collection
 };
 
-// src: PC_PDB_2019 0x14086c350. Body reasoned from that function; it is defined here, not only declared, because the
-// caller below is compiled differently when it can see that the location passed in is only read.
-bool CombatPathingSearchArea::CheckPreferredLocation(const NiPoint3& arLocation, float afRadius) const
-{
-    CombatMathUtilities::Sphere sphere(arLocation, afRadius);
-    CombatMathUtilities::ShapeOverlapFunctor functor(sphere);
-    return BSTArray_ForEach_lambda_d6403082(PreferredShapes, &functor) == 0;
-}
-
-class CombatPathingRequest // src: PC_PDB_2019, partial layout
-{
-    // The fields preceding the location radius are unresolved.
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
+// The engine's dynamic array.  src: PC_PDB_2019 (layout)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
 public:
-    float fPreferredLocationRadius; // src: reasoned from CheckPreferredLocation
+    T* QData() { return static_cast<T*>(this->data); }
+
+    template <class P0>
+    unsigned int Add(P0 aP0);
+
 private:
-    // The fields between the radius and the search area are unresolved.
-    uint32_t : 32;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64;
-public:
-    const CombatPathingSearchArea* pSearchArea; // src: reasoned from CheckPreferredLocation
-};
-
-template<>
-class BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> // src: PC_PDB_2019
-{
-public:
-    CombatPathingRequest* operator->() const { return pPtr; }
-
-    CombatPathingRequest* pPtr; // src: shared smart pointer layout
-};
-
-struct BSFastNavmeshTriLocation // src: PC_PDB_2019, base of CombatNavmeshSearchNode
-{
-    BSFastNavmeshTriLocation(BSNavmesh* apNavMesh, unsigned short ausTriangle, const NiPoint3& arLocation)
-        : pNavMesh(apNavMesh), usTriangle(ausTriangle), Location(arLocation)
-    {
+    template <class P0>
+    void ConstructItems(unsigned int uiStart, unsigned int uiCount, P0 aP0) {
+        T* pItem = QData() + uiStart;
+        for (unsigned int i = 0; i < uiCount; ++i, ++pItem) {
+            new (pItem) T(aP0);
+        }
     }
-
-    BSNavmesh* pNavMesh;        // 0x00
-    unsigned short usTriangle;  // 0x08
-    __declspec(align(16)) NiPoint3 Location;   // 0x10 (a 16-byte aligned point in the engine)
 };
 
-class CombatNavmeshSearchNode // src: PC_PDB_2019, field names and layout
-    : public BSFastNavmeshTriLocation
+// Appends a target built in place from aP0; returns its index, or -1.  src: PC_PDB_2019 0x140854690
+template <>
+template <>
+unsigned int BSTArray<CombatProblematicTargets::Target, BSTArrayHeapAllocator>::Add<BSPointerHandle<TESObjectREFR> >(BSPointerHandle<TESObjectREFR> aP0)
+{
+    unsigned int uiCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
+    unsigned int uiIndex = AddUninitialized(functor, uiCapacity, sizeof(CombatProblematicTargets::Target));
+    if (uiIndex != (unsigned int)-1) {
+        ConstructItems<BSPointerHandle<TESObjectREFR> >(uiIndex, 1, aP0);
+    }
+    return uiIndex;
+}
+}   // namespace ns_BSTArray_Add_CombatProblematicTargets
+
+// @f4 0x140854700
+namespace ns_BSTArray_Add_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle {
+// src: PC_PDB_2019 0x140854700
+
+class BSNavmesh;
+
+// A navmesh triangle reference.  src: PC_PDB_2019 (BSFastNavmeshTriHandle)
+struct BSFastNavmeshTriHandle {
+    BSNavmesh* pNavmesh;        // +0x00
+    unsigned short iTriangle;   // +0x08
+
+    BSFastNavmeshTriHandle() {}
+    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& arHandle) : pNavmesh(arHandle.pNavmesh), iTriangle(arHandle.iTriangle) {}
+};
+
+// A point on a navmesh triangle.  src: PC_PDB_2019 (BSFastNavmeshTriLocation)
+struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
+    NiPoint3 Location;  // +0x10
+};
+
+// A navmesh triangle edge.  src: PC_PDB_2019 (BSFastNavmeshEdgeHandle)
+struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle {
+    int iEdge;  // +0x10
+};
+
+// One node of a combat navmesh search.  src: PC_PDB_2019 (CombatNavmeshSearchNode)
+class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
+public:
+    float fDistance;            // +0x20
+    unsigned short usUserData;  // +0x24
+    unsigned char ucGoalIndex;  // +0x26
+    unsigned char ucFlags;      // +0x27
+
+    CombatNavmeshSearchNode() {}
+    CombatNavmeshSearchNode(const CombatNavmeshSearchNode& a) : BSFastNavmeshTriLocation(a), fDistance(a.fDistance), usUserData(a.usUserData), ucGoalIndex(a.ucGoalIndex), ucFlags(a.ucFlags) {}
+};
+
+// A pair of values.  src: PC_PDB_2019 (BSTTuple<T1, T2>)
+template <class T1, class T2>
+struct BSTTuple {
+    BSTTuple(const T1& arFirst, const T2& arSecond) : first(arFirst), second(arSecond) {}
+    T1 first;
+    T2 second;
+};
+
+// The engine's dynamic array.  src: PC_PDB_2019 (layout)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    T* QData() { return static_cast<T*>(this->data); }
+
+    template <class P0, class P1>
+    unsigned int Add(P0 aP0, P1 aP1);
+
+private:
+    template <class P0, class P1>
+    void ConstructItems(unsigned int uiStart, unsigned int uiCount, P0 aP0, P1 aP1) {
+        T* pItem = QData() + uiStart;
+        for (unsigned int i = 0; i < uiCount; ++i, ++pItem) {
+            new (pItem) T(aP0, aP1);
+        }
+    }
+};
+
+// Appends a (node, edge) pair built in place; returns its index, or -1.  src: PC_PDB_2019 0x140854700
+template <>
+template <>
+unsigned int BSTArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>, BSScrapArrayAllocator>::Add<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>(CombatNavmeshSearchNode aP0, BSFastNavmeshEdgeHandle aP1)
+{
+    unsigned int uiCapacity = capacity;
+    unsigned int uiIndex = AddUninitialized(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(this), uiCapacity, sizeof(BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>));
+    if (uiIndex != (unsigned int)-1) {
+        ConstructItems<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>(uiIndex, 1, aP0, aP1);
+    }
+    return uiIndex;
+}
+}   // namespace ns_BSTArray_Add_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle
+
+// @f4 0x140855fb0
+namespace ns_AllocateSufficient_CombatNavmeshSearchNode_BSTArrayHeapAllocator {
+// A BSTArray on the engine heap (allocator first, then the count).
+struct HeapArrayForResize : public BSTArrayHeapAllocator, public BSTArrayBase {
+};
+
+void BSTArrayBase_SetAllocSize(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity,
+                   uint32_t count, uint32_t itemSize);  // sets the capacity for count items
+
+// src: reasoned name (one instance of a BSTArray template). Makes sure there is room for count more 0x28-byte
+// items, asking 0x141b10f40 for the larger capacity only when needed.
+void AllocateSufficient_CombatNavmeshSearchNode_BSTArrayHeapAllocator(HeapArrayForResize* array, uint32_t count)
+{
+    uint32_t needed = array->size + count;
+    uint32_t capacity = array->capacity;
+    if (needed > capacity) {
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
+        BSTArrayBase_SetAllocSize(&static_cast<BSTArrayBase&>(*array), allocator, capacity, needed, 0x28);
+    }
+}
+}   // namespace ns_AllocateSufficient_CombatNavmeshSearchNode_BSTArrayHeapAllocator
+
+// @f4 0x14085ca40
+namespace ns_BSScrapArray_BSTTuple_float_BSTTuple_unsigned_int_bool_ctor {
+// A BSTArray of 0xc-byte items on a scrap heap (allocator at +0, count at +0x18).
+struct ScrapArrayC : public BSScrapArrayAllocator, public BSTArrayBase {
+};
+
+void BSTArrayBase_ctor(BSTArrayBase* base);  // BSTArrayBase's constructor (empty)
+void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count,
+                   uint32_t itemSize);  // reserves room for count items
+
+// src: reasoned name (BSScrapArray<T>::BSScrapArray(uint32_t), one instance of the template, written out as a
+// free function). Starts empty on the scrap heap and reserves room for the given number of 0xc-byte items.
+ScrapArrayC* BSScrapArray_BSTTuple_float_BSTTuple_unsigned_int_bool_ctor(ScrapArrayC* array, uint32_t count)
+{
+    array->heap = 0;
+    array->data = 0;
+    array->capacity = 0;
+    BSTArrayBase_ctor(array);
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
+    BSTArrayBase_InitialReserve(array, allocator, count, 0xc);
+    return array;
+}
+}   // namespace ns_BSScrapArray_BSTTuple_float_BSTTuple_unsigned_int_bool_ctor
+
+// @f4 0x14085cab0
+namespace ns_BSScrapArray_ctor_CombatNavmeshSearchNode {
+// A BSTArray of 0x40-byte items on a scrap heap (allocator at +0, count at +0x18).
+struct ScrapArray40 : public BSScrapArrayAllocator, public BSTArrayBase {
+};
+
+void BSTArrayBase_ctor(BSTArrayBase* base);  // BSTArrayBase's constructor (empty)
+void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count,
+                   uint32_t itemSize);  // reserves room for count items
+
+// src: reasoned name (BSScrapArray<T>::BSScrapArray(uint32_t), one instance of the template, written out as a
+// free function). Starts empty on the scrap heap and reserves room for the given number of 0x40-byte items.
+ScrapArray40* BSScrapArray_ctor_CombatNavmeshSearchNode(ScrapArray40* array, uint32_t count)
+{
+    array->heap = 0;
+    array->data = 0;
+    array->capacity = 0;
+    BSTArrayBase_ctor(array);
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
+    BSTArrayBase_InitialReserve(array, allocator, count, 0x40);
+    return array;
+}
+}   // namespace ns_BSScrapArray_ctor_CombatNavmeshSearchNode
+
+// @f4 0x14085cb40
+namespace ns_BSTArray_ctor_bool {
+// A BSTArray of 0xc-byte items on a scrap heap (allocator at +0, count at +0x18).
+struct ScrapArrayC : public BSScrapArrayAllocator, public BSTArrayBase {
+};
+
+void BSTArrayBase_ctor(BSTArrayBase* base);  // BSTArrayBase's constructor (empty)
+void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count,
+                   uint32_t itemSize);  // reserves room for count items
+
+// src: reasoned name (BSScrapArray<T>::BSScrapArray(uint32_t), one instance of the template, written out as a
+// free function). Starts empty on the scrap heap and reserves room for the given number of 0xc-byte items.
+ScrapArrayC* BSTArray_ctor_bool(ScrapArrayC* array, uint32_t count)
+{
+    array->heap = 0;
+    array->data = 0;
+    array->capacity = 0;
+    BSTArrayBase_ctor(array);
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
+    BSTArrayBase_InitialReserve(array, allocator, count, 0xc);
+    return array;
+}
+}   // namespace ns_BSTArray_ctor_bool
+
+// @f4 0x14085cbb0
+namespace ns_BSTArray_ctor_BSTTuple_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle {
+// A BSTArray of 0x40-byte items on a scrap heap (allocator at +0, count at +0x18).
+struct ScrapArray40 : public BSScrapArrayAllocator, public BSTArrayBase {
+};
+
+void BSTArrayBase_ctor(BSTArrayBase* base);  // BSTArrayBase's constructor (empty)
+void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count,
+                   uint32_t itemSize);  // reserves room for count items
+
+// src: reasoned name (BSScrapArray<T>::BSScrapArray(uint32_t), one instance of the template, written out as a
+// free function). Starts empty on the scrap heap and reserves room for the given number of 0x40-byte items.
+ScrapArray40* BSTArray_ctor_BSTTuple_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(ScrapArray40* array, uint32_t count)
+{
+    array->heap = 0;
+    array->data = 0;
+    array->capacity = 0;
+    BSTArrayBase_ctor(array);
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
+    BSTArrayBase_InitialReserve(array, allocator, count, 0x40);
+    return array;
+}
+}   // namespace ns_BSTArray_ctor_BSTTuple_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle
+
+// @f4 0x14086a380
+namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw {
+// CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw,
+//                      CombatPathingSearchPolicyWithdraw>::AddStartNode
+// Game/AI/Combat/CombatBehaviorChargingMovement.cpp (CombatBehaviorChargingMovement.obj)
+//
+// The start node is built in `node` and handed to AddNode as a by-value copy (an inline helper taking the
+// node by value). That keeps `node` itself unexposed, so the key's triangle read after the virtual
+// QNavmeshID call comes from a register, and the copy is what lands on the stack before the call.
+
+template <class T>
+class NiPointer
 {
 public:
-    enum Flag
-    {
-        kPreferredLocation = 4 // src: reasoned from CheckPreferredLocation
-    };
+    T* m_pObject;  // +0x00
 
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+};
+
+template <class T>
+class BSTSmartPointer
+{
+public:
+    T* pPtr;  // +0x00
+
+    T* operator->() const { return pPtr; }
+};
+
+class BSNavmesh
+{
+public:
+    virtual ~BSNavmesh();
+    virtual unsigned int QNavmeshID() const = 0;  // slot 1
+};
+
+struct BSFastNavmeshTriHandle
+{
+    BSNavmesh* pNavmesh;        // +0x00
+    unsigned short iTriangle;   // +0x08
+
+    BSFastNavmeshTriHandle() {}
+    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& arHandle) : pNavmesh(arHandle.pNavmesh), iTriangle(arHandle.iTriangle) {}
+
+    unsigned int QKey() const { return (pNavmesh->QNavmeshID() << 16) | iTriangle; }
+};
+
+struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
+{
+    NiPoint3 Location;  // +0x10
+};
+
+struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle
+{
+    int iEdge;  // +0x10
+};
+
+class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation
+{
+public:
+    enum { FLAG_PREFERRED = 4 };
+
+    float fDistance;            // +0x20
+    unsigned short usUserData;  // +0x24
+    unsigned char ucGoalIndex;  // +0x26
+    unsigned char ucFlags;      // +0x27
+
+    CombatNavmeshSearchNode() {}
     CombatNavmeshSearchNode(const BSFastNavmeshTriLocation& arLocation, bool abPreferred)
         : BSFastNavmeshTriLocation(arLocation), fDistance(0.0f), usUserData(0), ucGoalIndex(0),
-          Flags(abPreferred ? kPreferredLocation : 0)
+          ucFlags(abPreferred ? FLAG_PREFERRED : 0)
     {
     }
-
-    float fDistance;            // 0x20
-    unsigned short usUserData;  // 0x24
-    unsigned char ucGoalIndex;  // 0x26
-    char Flags;                 // 0x27
 };
 
-class CombatNavmeshSearch // src: PC_PDB_2019, partial layout
-{
-    // Storage of the AStarSearch base.
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64;
-    CombatPathBuilder* pBuilder;
-    BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;
+template <class NODE, class LINK>
+class AStarNode;
 
+class CombatPathingSearchArea
+{
 public:
-    CombatNavmeshSearchNode CreateSearchNode(const BSPathingLocation& arLocation);
-
-    bool IsPreferredLocation(const BSFastNavmeshTriLocation& arLocation) const
-    {
-        const CombatPathingSearchArea* area = spRequest->pSearchArea;
-        return area && area->CheckPreferredLocation(arLocation.Location, spRequest->fPreferredLocationRadius);
-    }
+    bool CheckPreferredLocation(const NiPoint3& arLocation, float afRadius) const;
 };
 
-// src: PC_PDB_2019 0x14086e7c0
-CombatNavmeshSearchNode CombatNavmeshSearch::CreateSearchNode(const BSPathingLocation& arLocation)
+class CombatPathingRequest
 {
-    BSFastNavmeshTriLocation triLocation(BSPathingLocation_GetNavMesh_void(&arLocation), arLocation.usTriangle, arLocation.Location);
-    return CombatNavmeshSearchNode(triLocation, IsPreferredLocation(triLocation));
+public:
+    unsigned int uiRefCount;                           // +0x00
+    unsigned int uiRequestID;                          // +0x04
+    NiPoint3 kStartLocations[15];                      // +0x08
+    float fActorHeight;                                // +0xBC
+    float fRadius;                                     // +0xC0 (ActorAttributes.fRadius)
+    NiPoint3 kGoalLocations[12];                       // +0xC4
+    unsigned int uiFlags;                              // +0x154
+    NiPointer<CombatPathingSearchArea> spSearchArea;   // +0x158
+};
+
+template <class NODE, class LINK, int SIZE>
+class AStarSearch
+{
+public:
+    virtual ~AStarSearch();
+
+    AStarNode<NODE, LINK>* AddNode(unsigned __int64 auiKey, const NODE& arNode, float afCost, float afHeuristic);
+
+    AStarNode<NODE, LINK>* AddStartNodeCopy(unsigned __int64 auiKey, NODE aNode, float afCost, float afHeuristic)
+    {
+        AStarNode<NODE, LINK>* pNode = AddNode(auiKey, aNode, afCost, afHeuristic);
+        if (!pStartAStarNode)
+            pStartAStarNode = pNode;
+        return pNode;
+    }
+
+    void* apOpenList[35];                       // +0x008
+    AStarNode<NODE, LINK>* pStartAStarNode;     // +0x120
+    AStarNode<NODE, LINK>* pGoalAStarNode;      // +0x128
+};
+
+class CombatNavmeshSearch : public AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>
+{
+public:
+    virtual AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* AddStartNode(
+        const BSFastNavmeshTriLocation& arStartNode, float afCost) = 0;
+
+    bool IsPreferredLocation(const NiPoint3& arLocation) const
+    {
+        CombatPathingSearchArea* pSearchArea = spRequest->spSearchArea;
+        return pSearchArea && pSearchArea->CheckPreferredLocation(arLocation, spRequest->fRadius);
+    }
+
+    void* apSearchData[8];                                // +0x130
+    BSTSmartPointer<CombatPathingRequest> spRequest;      // +0x170
+    void* apSearchState[11];                              // +0x178
+};
+
+class CombatPathingGoalPolicyWithdraw
+{
+public:
+    float GetHeuristic(const CombatNavmeshSearchNode& arNode) const { return 0.0f; }
+
+    void* pSearch;                // +0x00
+    NiPoint3 kValidLocation;      // +0x08
+    float fValidDistance;         // +0x14
+};
+
+class CombatPathingSearchPolicyWithdraw
+{
+public:
+    unsigned int GetNodeKey(const CombatNavmeshSearchNode& arNode) const { return arNode.QKey(); }
+
+    void* pSearch;  // +0x00
+    float fCostMult;  // +0x08
+};
+
+template <class GOAL_POLICY, class SEARCH_POLICY>
+class CombatNavmeshSearchT : public CombatNavmeshSearch, public GOAL_POLICY, public SEARCH_POLICY
+{
+public:
+    virtual AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* AddStartNode(
+        const BSFastNavmeshTriLocation& arStartNode, float afCost);
+};
+
+// src: PC_PDB_2019 0x14086a380
+template <>
+AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>*
+CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw,
+                     CombatPathingSearchPolicyWithdraw>::AddStartNode(
+    const BSFastNavmeshTriLocation& arStartNode, float afCost)
+{
+    CombatNavmeshSearchNode node(arStartNode, IsPreferredLocation(arStartNode.Location));
+    return AddStartNodeCopy(GetNodeKey(node), node, afCost, GetHeuristic(node));
 }
-}   // namespace ns_CombatNavmeshSearch_CreateSearchNode_BSPathingLocation
-#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+}   // namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw

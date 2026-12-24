@@ -2,6 +2,10 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <windows.h>
+#include <xmmintrin.h>
+#include <emmintrin.h>
+#include <stdint.h>
+#include <new>
 
 // @f4 0x1419ec330
 namespace ns_hkcdIntersectTriangleTriangle {
@@ -28,7 +32,7 @@ static __forceinline void updateIntersection(const hkVector4f (&triangleA)[3],co
     cmp.setAnd(cmp,both);
 }
 
-unsigned int hkcdIntersectTriangleTriangle_hkVector4f_3_hkVector4f_3(const hkVector4f (&triangleA)[3],const hkVector4f (&triangleB)[3]) {
+unsigned int hkcdIntersectTriangleTriangle(const hkVector4f (&triangleA)[3],const hkVector4f (&triangleB)[3]) {
     hkVector4f vAB,vBC,vCA,vDE,vEF,vFD;
     vAB.setSub(triangleA[1],triangleA[0]);
     vBC.setSub(triangleA[2],triangleA[1]);
@@ -92,3 +96,31 @@ void updateIntersection(const hkVector4f &d0, const hkVector4f &d1,
   cmpInOut.setAnd(cmpInOut, spanA.intersect(spanB));
 }
 }   // namespace ns_updateIntersection
+
+// @f4 0x1419ed280
+namespace ns_hkcdInterval4_ctor {
+// 295 bytes. Real name (PC_PDB_2019): hkcdInterval4::hkcdInterval4
+// src: PC_PDB_2019 0x1419ed280
+class hkcdInterval4
+{
+public:
+	hkcdInterval4(const hkVector4f& d0, const hkVector4f& d1, const hkVector4f& d2, const hkVector4f& d3, const hkVector4f* verts);
+
+	hkVector4f m_min;
+	hkVector4f m_max;
+};
+
+hkcdInterval4::hkcdInterval4(const hkVector4f& d0, const hkVector4f& d1, const hkVector4f& d2, const hkVector4f& d3, const hkVector4f* verts)
+{
+	hkVector4f tmp0;
+	hkVector4f tmp1;
+	hkVector4f tmp2;
+	hkVector4fUtil::dot3_1vs4(verts[0], d0, d1, d2, d3, tmp0);
+	hkVector4fUtil::dot3_1vs4(verts[1], d0, d1, d2, d3, tmp1);
+	hkVector4fUtil::dot3_1vs4(verts[2], d0, d1, d2, d3, tmp2);
+	m_min.setMin(tmp0, tmp1);
+	m_min.setMin(m_min, tmp2);
+	m_max.setMax(tmp0, tmp1);
+	m_max.setMax(m_max, tmp2);
+}
+}   // namespace ns_hkcdInterval4_ctor

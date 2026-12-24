@@ -2,7 +2,7 @@
 #include "havok_base.h"
 
 extern unsigned long hkMonitorStream_m_instance; // Monitor stream TLS slot.
-extern const char string_92[]; // Monitor stream timer-end command.
+extern const char str_Et[]; // Monitor stream timer-end command.
 
 class hkMonitorStream
 {
@@ -145,5 +145,5 @@ void hclObjectSpaceSkinPNTOperator::executeCpu(const hclTransformSet& transforms
         }
     }
 
-    monitor->addTimer(string_92);
+    monitor->addTimer(str_Et);
 }

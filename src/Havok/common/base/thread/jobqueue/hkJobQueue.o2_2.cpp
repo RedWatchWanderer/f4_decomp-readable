@@ -60,9 +60,9 @@ namespace ns_hkJobQueue_addJobBatch {
 // Job queue types are modelled privately.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 
-extern const char string_1560[];
+extern const char str_TtAddJobBatch[];
 template <class T> struct hkQueue { uint8_t raw[24]; };
 
 struct hkMonitorStream {
@@ -128,7 +128,7 @@ void hkString_memCpy(void* apDest, const void* apSrc, int aiSize) throw();
 void hkJobQueue::addJobBatch(const hkJobArray& jobs, JobPriority priority) throw()
 {
     hkMonitorStream* pStream = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
-    MonitorTimer(pStream, string_1560);
+    MonitorTimer(pStream, str_TtAddJobBatch);
     char dynamicDataStorage[544];
     hkJobQueue::DynamicData* pData = lockQueue(dynamicDataStorage);
     for (int i = 0; i < jobs.m_size; i++) {
@@ -143,7 +143,7 @@ void hkJobQueue::addJobBatch(const hkJobArray& jobs, JobPriority priority) throw
         checkQueueAndReleaseOneWaitingThread(iQueue, pData);
     }
     unlockQueue(pData);
-    MonitorTimer(pStream, string_92);
+    MonitorTimer(pStream, str_Et);
 }
 }   // namespace ns_hkJobQueue_addJobBatch
 
@@ -293,7 +293,7 @@ void hkJobQueue_registerJobHandler(Table* table, int index, Data* source)
 }   // namespace ns_hkJobQueue_registerJobHandler
 
 // @f4 0x1418efec0
-namespace ns_hkJobQueue_addJob_hkJob_hkJobQueue_JobPriority {
+namespace ns_hkJobQueue_addJob_hkJob {
 struct SourceData
 {
     uint16_t unk00;
@@ -307,23 +307,23 @@ struct ScratchBuffer
 };
 
 void hkString_memCpy(ScratchBuffer* output, SourceData* source, uint16_t arg);
-void hkJobQueue_addJob_hkJobQueue_JobQueueEntry_hkJobQueue_JobPriority(void* target, ScratchBuffer* buffer, uint32_t value);
+void hkJobQueue_addJob_JobQueueEntry(void* target, ScratchBuffer* buffer, uint32_t value);
 
-void hkJobQueue_addJob_hkJob_hkJobQueue_JobPriority(void* target, SourceData* source, uint32_t value)
+void hkJobQueue_addJob_hkJob(void* target, SourceData* source, uint32_t value)
 {
     ScratchBuffer buffer;
     hkString_memCpy(&buffer, source, source->unk04);
-    hkJobQueue_addJob_hkJobQueue_JobQueueEntry_hkJobQueue_JobPriority(target, &buffer, value);
+    hkJobQueue_addJob_JobQueueEntry(target, &buffer, value);
 }
-}   // namespace ns_hkJobQueue_addJob_hkJob_hkJobQueue_JobPriority
+}   // namespace ns_hkJobQueue_addJob_hkJob
 
 // @f4 0x1418eff10
-namespace ns_hkJobQueue_addJob_hkJobQueue_JobQueueEntry_hkJobQueue_JobPriority {
+namespace ns_hkJobQueue_addJob_JobQueueEntry {
 void* hkJobQueue_addJobQueueLocked(void*, void*, void*, unsigned int);
 void* hkJobQueue_lockQueue(void*, void*, int);
 void hkJobQueue_unlockQueue(void*, void*);
 
-void hkJobQueue_addJob_hkJobQueue_JobQueueEntry_hkJobQueue_JobPriority(void* apArg1, void* apArg2, int apArg3)
+void hkJobQueue_addJob_JobQueueEntry(void* apArg1, void* apArg2, int apArg3)
 {
     void* __restrict result;
     {
@@ -333,7 +333,7 @@ void hkJobQueue_addJob_hkJobQueue_JobQueueEntry_hkJobQueue_JobPriority(void* apA
     }
     hkJobQueue_unlockQueue(apArg1, result);
 }
-}   // namespace ns_hkJobQueue_addJob_hkJobQueue_JobQueueEntry_hkJobQueue_JobPriority
+}   // namespace ns_hkJobQueue_addJob_JobQueueEntry
 
 // @f4 0x1418eff80
 namespace ns_hkJobQueue_addJobQueueLocked {

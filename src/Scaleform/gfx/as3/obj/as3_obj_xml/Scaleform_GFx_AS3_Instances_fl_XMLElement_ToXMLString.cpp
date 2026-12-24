@@ -1939,14 +1939,14 @@ namespace Instances { namespace fl
 {
     // src: Scaleform GFx 4.3.28 Src/GFx/AS3/Obj/AS3_Obj_XML.cpp:4612
     // src: Scaleform GFx 4.3.28 Src/GFx/AS3/Obj/AS3_Obj_XML.cpp:4612 (static const char* offsets[11]; the symbol map has no name for it)
-    extern const char* offsets_AS3_Obj_All[11];
+    extern const char* offsets[11];
     // @f4-second-body 0x142180b10
     void XML::AppendIdent(StringBuffer& buf, SInt32 ident)
     {
         while (ident)
         {
             const SInt32 n = Alg::Min<SInt32>(ident, 10);
-            buf.AppendString(offsets_AS3_Obj_All[n], n);
+            buf.AppendString(offsets[n], n);
             ident -= n;
         }
     }

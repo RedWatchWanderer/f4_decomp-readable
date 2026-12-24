@@ -67,9 +67,9 @@ enum {
   BT_COMMA, BT_VERBAR
 };
 
-/* xmltok.c: unicode_byte_type (expat 2.1.0 static; named unicode_byte_type_2 here so it binds to its game address) */
+/* xmltok.c: unicode_byte_type (expat 2.1.0 static; named unicode_byte_type here so it binds to its game address) */
 static int PTRFASTCALL
-unicode_byte_type_2(char hi, char lo)
+unicode_byte_type(char hi, char lo)
 {
   switch ((unsigned char)hi) {
   case 0xD8: case 0xD9: case 0xDA: case 0xDB:
@@ -86,7 +86,6 @@ unicode_byte_type_2(char hi, char lo)
   }
   return BT_NONASCII;
 }
-#define unicode_byte_type unicode_byte_type_2
 
 
 /* LITTLE2_BYTE_TYPE / LITTLE2_CHAR_MATCHES (xmltok.c), MINBPC 2 */
@@ -246,14 +245,11 @@ unicode_byte_type_2(char hi, char lo)
 
 
 /* xmltok.c: tables and statics the target uses (names bound by game address / symbol) */
-extern const unsigned namingBitmap_2[];          /* namingBitmap */
-extern const unsigned char nmstrtPages_2[];     /* nmstrtPages */
-extern const unsigned char namePages_2[];     /* namePages */
-#define UCS2_GET_NAMING(pages, hi, lo) (namingBitmap_2[(pages[hi] << 3) + ((lo) >> 5)] & (1 << ((lo) & 0x1F)))
-extern const struct normal_encoding latin1_encoding_2;   /* latin1_encoding */
-#define latin1_encoding latin1_encoding_2
-#define nmstrtPages nmstrtPages_2
-#define namePages namePages_2
+extern const unsigned namingBitmap[];          /* namingBitmap */
+extern const unsigned char nmstrtPages[];     /* nmstrtPages */
+extern const unsigned char namePages[];     /* namePages */
+#define UCS2_GET_NAMING(pages, hi, lo) (namingBitmap[(pages[hi] << 3) + ((lo) >> 5)] & (1 << ((lo) & 0x1F)))
+extern const struct normal_encoding latin1_encoding;   /* latin1_encoding */
 
 typedef int (*CONVERTER) (void *userData, const char *p);
 
@@ -267,17 +263,14 @@ struct unknown_encoding {
 
 extern int unknown_isName(const ENCODING *enc, const char *p);
 extern int unknown_isNmstrt(const ENCODING *enc, const char *p);
-extern int unknown_isInvalid_2(const ENCODING *enc, const char *p);   /* unknown_isInvalid */
-#define unknown_isInvalid unknown_isInvalid_2
+extern int unknown_isInvalid(const ENCODING *enc, const char *p);   /* unknown_isInvalid */
 extern void unknown_toUtf8(const ENCODING *enc, const char **fromP, const char *fromLim, char **toP, const char *toLim);
 extern void unknown_toUtf16(const ENCODING *enc, const char **fromP, const char *fromLim, unsigned short **toP, const unsigned short *toLim);
-static int checkCharRefNumber_2(int result);   /* checkCharRefNumber (static in xmltok.c) */
-int XmlUtf8Encode_2(int c, char *buf);    /* XmlUtf8Encode */
-#define checkCharRefNumber checkCharRefNumber_2
-#define XmlUtf8Encode XmlUtf8Encode_2
+static int checkCharRefNumber(int result);   /* checkCharRefNumber (static in xmltok.c) */
+int XmlUtf8Encode(int c, char *buf);    /* XmlUtf8Encode */
 
 static int
-checkCharRefNumber_2(int result)   /* checkCharRefNumber */
+checkCharRefNumber(int result)   /* checkCharRefNumber */
 {
   switch (result >> 8) {
   case 0xD8: case 0xD9: case 0xDA: case 0xDB:
@@ -304,7 +297,7 @@ enum {  /* UTF8_cvalN is value of masked first byte of N byte sequence */
 
 
 int
-XmlUtf8Encode_2(int c, char *buf)   /* XmlUtf8Encode */
+XmlUtf8Encode(int c, char *buf)   /* XmlUtf8Encode */
 {
   enum {
     /* minN is minimum legal resulting value for N byte sequence */
@@ -342,7 +335,7 @@ XmlUtf8Encode_2(int c, char *buf)   /* XmlUtf8Encode */
 
 /* xmltok.c XmlInitUnknownEncoding (expat 2.1.0) */
 ENCODING *
-XmlInitUnknownEncoding_2(void *mem,
+XmlInitUnknownEncoding(void *mem,
                        int *table,
                        CONVERTER convert,
                        void *userData)

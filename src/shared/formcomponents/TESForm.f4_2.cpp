@@ -1,199 +1,305 @@
 // Functions of shared/formcomponents/TESForm in the original source (src: PDB 1.10.155).
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
 #include "BSTArray.h"
-#include <new>
 
-// @f4 0x140155000
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BGSTypedFormValuePair_SetFormValue {
-#define BSTARRAY_SPECIAL_MEMBERS
+// @f4 0x1401556a0
+namespace ns_BGSTypedFormValuePair_Load {
+// MemoryManager::GetSingleton's storage and its initialization fence.
+extern char MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
 
-class TESForm;
-
-template <class T1, class T2>
-struct BSTTuple {
-    BSTTuple(T1 aFirst, unsigned int aSecond) : first(aFirst)
-    {
-        second.i = aSecond;
-    }
-
-    T1 first;
-    T2 second;
-};
-
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
+class MemoryManager
+{
 public:
-    void* operator new(size_t aSize)
+    static MemoryManager& GetSingleton()
     {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
-
-    T* begin()
-    {
-        return !size ? 0 : static_cast<T*>(this->data);
-    }
-
-    T* end()
-    {
-        return !size ? 0 : static_cast<T*>(this->data) + size;
-    }
-
-    T* AddUninitializedSlot()
-    {
-        BSTArrayAllocatorFunctor<Allocator> functor(this);
-        uint32_t idx = AddUninitialized(functor, this->capacity, static_cast<uint32_t>(sizeof(T)));
-        if (idx != static_cast<uint32_t>(-1)) {
-            return static_cast<T*>(this->data) + idx;
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return 0;
+        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
     }
+
+    void* Allocate(uint64_t auiSize, uint32_t auiAlignment, bool abAligned);
+
+    // A scratch block that lives as long as the object.
+    class AutoScrapBuffer
+    {
+    public:
+        AutoScrapBuffer(uint64_t auiSize, uint64_t auiAlignment);
+        ~AutoScrapBuffer();
+
+        void* GetPtr() const { return pData; }
+
+        void* pData;
+    };
+
+protected:
+    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
 };
 
-namespace BGSTypedFormValuePair {
-
-union SharedVal {
-    unsigned int i;
-    float f;
-};
-
-typedef BSTTuple<TESForm*, SharedVal> Pair;
-typedef BSTArray<Pair, BSTArrayHeapAllocator> PairArray;
-
-static inline Pair* FindPair(PairArray* apPairs, const TESForm* apForm)
-{
-    Pair* found = 0;
-    if (apPairs) {
-        Pair* it = apPairs->begin();
-        Pair* end = apPairs->end();
-        for (; it != end; ++it) {
-            if (it->first == apForm) {
-                found = it;
-                break;
-            }
-        }
-    }
-    return found;
-}
-
-// src: PC_PDB_2019 0x140155000
-void SetFormValue(PairArray*& arpPairs, const TESForm* apForm, unsigned int auiValue)
-{
-    Pair* found = FindPair(arpPairs, apForm);
-    if (found) {
-        found->second.i = auiValue;
-        return;
-    }
-
-    if (!arpPairs) {
-        arpPairs = new PairArray();
-    }
-
-    Pair* slot = arpPairs->AddUninitializedSlot();
-    if (slot) {
-        new (slot) Pair(const_cast<TESForm*>(apForm), auiValue);
-    }
-}
-
-} // namespace BGSTypedFormValuePair
-}   // namespace ns_BGSTypedFormValuePair_SetFormValue
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
-
-// @f4 0x140155140
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BGSTypedFormValuePair_SetFormValueFloat {
-#define BSTARRAY_SPECIAL_MEMBERS
-
-class TESForm;
-
-// src: PC_PDB_2019 (BSTTuple<A,B>: two members)
-template <class A, class B>
-struct BSTTuple
-{
-    BSTTuple() {}
-    BSTTuple(const A& arFirst, const B& arSecond) : first(arFirst), second(arSecond) {}
-    BSTTuple(const BSTTuple& arOther) : first(arOther.first), second(arOther.second) {}
-
-    A first;    // 0x0
-    B second;   // 0x8
-};
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apAllocator);
+void BSTArrayBase_ctor(uint32_t* apSize);
+bool BSTArrayBase_SetAllocSize(uint32_t* apSize, const BSTArrayBase::IAllocatorFunctor& arFunctor, uint32_t auiCapacity, uint32_t auiNewSize, uint32_t auiItemSize);
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
-    // src: reasoned (the engine's heap new, inline: the game calls MemoryManager::Allocate(size, 0, false) directly)
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
+    static void operator delete(void* pvMem);
 
-    // null at both ends when empty (the game tests the size for each)
-    T* begin() { return size == 0 ? 0 : static_cast<T*>(data); }
-    T* end() { return size == 0 ? 0 : static_cast<T*>(data) + size; }
-
-    // src: reasoned (BSTArray::Add: AddUninitialized, then copy-construct the item in place)
-    void Add(const T& arItem)
+    BSTArray()
     {
-        const unsigned int uiIndex = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), capacity, sizeof(T));
-        if (uiIndex != 0xFFFFFFFF)
-        {
-            T* pItem = static_cast<T*>(data) + uiIndex;
-            if (pItem)
-                ::new (pItem) T(arItem);
-        }
+        BSTArrayHeapAllocator_ctor(this);
+        BSTArrayBase_ctor(&size);
     }
+
+    bool SetAllocSize(uint32_t auiNewSize) { return BSTArrayBase_SetAllocSize(&size, BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, auiNewSize, sizeof(T)); }
+};
+
+template <class T1, class T2>
+struct BSTTuple
+{
+    T1 first;
+    T2 second;
+};
+
+class TESForm;
+
+// A form record header.
+struct FORM
+{
+    uint32_t form;            // 00
+    uint32_t length;          // 04
+    uint32_t flags;           // 08
+    uint32_t formID;          // 0C
+    uint32_t versionControl;  // 10
+    uint16_t formVersion;     // 14
+    uint16_t vcVersion;       // 16
+};
+
+class TESFile
+{
+public:
+    bool GetChunkData(void* apData, uint32_t auiMaxSize);
+
+    char pad000[0x29C];
+    FORM m_currentform;          // 29C
+    uint32_t m_currentchunkID;   // 2B4
+    uint32_t m_actualChunkSize;  // 2B8
 };
 
 namespace BGSTypedFormValuePair
 {
-// src: PC_PDB_2019 (BGSTypedFormValuePair::SharedVal: the value as a float or an integer)
 union SharedVal
 {
-    float fValue;
-    unsigned int uiValue;
+    uint32_t i;
+    float f;
 };
 
-typedef BSTTuple<TESForm*, SharedVal> Pair;
-typedef BSTArray<Pair, BSTArrayHeapAllocator> PairArray;
+typedef BSTArray<BSTTuple<TESForm*, SharedVal> > ValueArray;
 
-void SetFormValueFloat(PairArray*& arpPairs, const TESForm* apForm, float afValue);
+void Clear(ValueArray*& arpArray);
+void SetFormValue(ValueArray*& arpArray, const TESForm* apForm, uint32_t auiValue);
+void Load(ValueArray*& arpArray, TESFile* apFile);
 
-// src: reasoned name (the pair for a form, or none)
-inline Pair* FindPair(PairArray* apPairs, const TESForm* apForm)
+// One pair as the file stores it.
+struct FileData
 {
-    Pair* pResult = 0;
-    if (apPairs)
+    uint32_t formID;
+    uint32_t value;
+};
+
+// One pair as files before form version 94 stored it.
+struct OldFileData
+{
+    uint32_t formID;
+    uint16_t value;
+    uint16_t pad06;
+};
+}
+
+// src: PC_PDB_2019 0x1401556a0
+void BGSTypedFormValuePair::Load(ValueArray*& arpArray, TESFile* apFile)
+{
+    Clear(arpArray);
+    uint32_t count = apFile->m_actualChunkSize / sizeof(FileData);
+    if (apFile->m_currentform.formVersion >= 0x5E)
     {
-        for (Pair* pPair = apPairs->begin(), *pEnd = apPairs->end(); pPair != pEnd; ++pPair)
+        if (count)
         {
-            if (pPair->first == apForm)
+            if (!arpArray)
             {
-                pResult = pPair;
-                break;
+                arpArray = new ValueArray;
+            }
+            arpArray->SetAllocSize(count);
+            MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize, 8);
+            FileData* data = static_cast<FileData*>(buffer.GetPtr());
+            apFile->GetChunkData(data, count * sizeof(FileData));
+            for (uint32_t i = 0; i < count; ++i)
+            {
+                const TESForm* form = reinterpret_cast<const TESForm*>(static_cast<uintptr_t>(data[i].formID));
+                if (form)
+                {
+                    SetFormValue(arpArray, form, data[i].value);
+                }
             }
         }
     }
-    return pResult;
-}
-}
-
-// src: PC_PDB_2019 0x140155140
-void BGSTypedFormValuePair::SetFormValueFloat(PairArray*& arpPairs, const TESForm* apForm, float afValue)
-{
-    Pair* pPair = FindPair(arpPairs, apForm);
-    if (pPair)
-        pPair->second.fValue = afValue;
     else
     {
-        if (!arpPairs)
-            arpPairs = new PairArray;
-        // Q14: the pair is filled member by member (the float goes into the union through memory and is copied as an
-        // integer, as in the game; building it with the two-argument constructor from a SharedVal adds a second temporary)
-        Pair kPair;
-        kPair.first = const_cast<TESForm*>(apForm);
-        kPair.second.fValue = afValue;
-        arpPairs->Add(kPair);
+        if (count)
+        {
+            if (!arpArray)
+            {
+                arpArray = new ValueArray;
+            }
+            arpArray->SetAllocSize(count);
+            MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize, 8);
+            OldFileData* data = static_cast<OldFileData*>(buffer.GetPtr());
+            apFile->GetChunkData(data, count * sizeof(OldFileData));
+            for (uint32_t i = 0; i < count; ++i)
+            {
+                const TESForm* form = reinterpret_cast<const TESForm*>(static_cast<uintptr_t>(data[i].formID));
+                if (form)
+                {
+                    SetFormValue(arpArray, form, data[i].value);
+                }
+            }
+        }
     }
 }
-}   // namespace ns_BGSTypedFormValuePair_SetFormValueFloat
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_BGSTypedFormValuePair_Load
+
+// @f4 0x1401558d0
+namespace ns_BGSTypedFormValuePair_InitItem {
+struct TESFile;
+class TESForm {
+public:
+  void *methods;
+  struct Files {
+    TESFile **data;
+    int count;
+  } *sourceFiles;
+};
+extern TESFile *TESFile_GetIndexFile(TESFile *, unsigned);
+extern void TESFile_AdjustFormIDFileIndex(const TESFile *, unsigned &);
+extern TESForm *TESForm_GetFormByNumericID(unsigned);
+extern __declspec(thread) unsigned etMemContextS;
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern unsigned MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(char *, unsigned *);
+extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
+extern void BSTArrayBase_dtor(BSTArrayBase *);
+extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator *);
+namespace BGSTypedFormValuePair {
+union SharedVal {
+  float value;
+  TESForm *form;
+};
+} // namespace BGSTypedFormValuePair
+template <class K, class V> struct BSTTuple {
+  K first;
+  V second;
+};
+template <class T, class A> class BSTArray : public A, public BSTArrayBase {
+public:
+  bool empty() const { return size == 0; }
+  T *entries() const { return static_cast<T *>(data); }
+  struct IteratorBase {
+    ~IteratorBase() {}
+  };
+  struct iterator : IteratorBase {
+    T *value;
+    iterator(T *p) : value(p) {}
+    T &operator*() const { return *value; }
+    bool operator!=(const iterator &other) const {
+      return value != other.value;
+    }
+    T *operator->() const { return value; }
+    iterator &operator++() {
+      ++value;
+      return *this;
+    }
+  };
+  iterator begin() const { return empty() ? 0 : entries(); }
+  iterator end() const { return empty() ? 0 : entries() + size; }
+  T *erase(T *it) {
+    unsigned index = static_cast<unsigned>(it - entries());
+    if (size == 1) {
+      if (data)
+        size = 0;
+    } else {
+      MoveItems(data, index, index + 1, size - index - 1, sizeof(T));
+      --size;
+    }
+    if (!size)
+      return 0;
+    return entries() + index;
+  }
+  ~BSTArray() {
+    if (data) {
+      Deallocate();
+      size = 0;
+    }
+    BSTArrayBase_dtor(this);
+    BSTArrayHeapAllocator_dtor(this);
+  }
+  static void operator delete(void *p) {
+    if (MemoryManager_Instance_uiinitFence != 2)
+      MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+  }
+};
+namespace BGSTypedFormValuePair {
+typedef BSTTuple<TESForm *, SharedVal> Pair;
+typedef BSTArray<Pair, BSTArrayHeapAllocator> Pairs;
+struct MemoryContext {
+  unsigned previous;
+  MemoryContext() : previous(etMemContextS) { etMemContextS = 0x62; }
+  ~MemoryContext() { etMemContextS = previous; }
+};
+static inline TESForm *resolve(unsigned &uitempint, TESForm *apOwner) {
+  TESFile *file = apOwner->sourceFiles && apOwner->sourceFiles->count > 0
+                      ? apOwner->sourceFiles
+                            ->data[unsigned(apOwner->sourceFiles->count) - 1]
+                      : 0;
+  if (uitempint > 0x7ff && file) {
+    TESFile *indexed = TESFile_GetIndexFile(file, (uitempint >> 24) + 1);
+    if (!indexed)
+      indexed = file;
+    TESFile_AdjustFormIDFileIndex(indexed, uitempint);
+  }
+  return TESForm_GetFormByNumericID(uitempint);
+}
+// src: PC_PDB_2019 0x1401558d0
+void InitItem(Pairs *&arpPairs, TESForm *apOwner) {
+  MemoryContext context;
+  if (arpPairs) {
+    bool missing = false;
+    for (Pair &pair : *arpPairs) {
+      Pair *p = &pair;
+      unsigned uitempint = unsigned(reinterpret_cast<size_t>(p->first));
+      if ((uitempint && apOwner && !(p->first = resolve(uitempint, apOwner))) ||
+          !p->first)
+        missing = true;
+    }
+    if (missing) {
+      Pairs *a = arpPairs;
+      for (auto p = a->begin(); (a && p != a->end());) {
+        if (!p->first)
+          p = a->erase(p.value);
+        else
+          ++p;
+      }
+      if (!arpPairs->size) {
+        delete arpPairs;
+        arpPairs = 0;
+      }
+    }
+  }
+}
+} // namespace BGSTypedFormValuePair
+}   // namespace ns_BGSTypedFormValuePair_InitItem

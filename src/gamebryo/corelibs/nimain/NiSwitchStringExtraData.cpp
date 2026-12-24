@@ -8,7 +8,7 @@
 
 // @f4 0x141bd5480
 namespace ns_NiSwitchStringExtraData_CopyMembers {
-void* NiMalloc_u_int64(unsigned __int64 bytes);
+void* NiMalloc_uint64(unsigned __int64 bytes);
 struct StringData
 {
     virtual void slot0();
@@ -31,13 +31,13 @@ void StringData::NiSwitchStringExtraData_CopyMembers(StringData* destination,voi
         if(selected>-1 && selected<static_cast<int>(count))
             destination->selected=selected;
         else destination->selected=-1;
-        destination->strings=static_cast<char**>(NiMalloc_u_int64(count*sizeof(char*)));
+        destination->strings=static_cast<char**>(NiMalloc_uint64(count*sizeof(char*)));
         for(i=0;i<count;++i)
         {
             if(strings[i])
             {
                 length=strlen(strings[i])+1;
-                destination->strings[i]=static_cast<char*>(NiMalloc_u_int64(length));
+                destination->strings[i]=static_cast<char*>(NiMalloc_uint64(length));
                 strcpy_s(destination->strings[i],length,strings[i]);
             }
             else destination->strings[i]=0;
@@ -173,9 +173,9 @@ void* field380;
 void* field388;
 void* field390;
 BinaryStream* underlying;void NiStream_LoadCString(void**);};
-extern void* NiMalloc_u_int64(unsigned __int64);
+extern void* NiMalloc_uint64(unsigned __int64);
 struct Data {void* field0;void* field8;void* field10;unsigned int count;void** objects;unsigned int value;void NiExtraData_LoadBinary(Stream&);void NiSwitchStringExtraData_LoadBinary(Stream&);};
-void Data::NiSwitchStringExtraData_LoadBinary(Stream& stream){NiExtraData_LoadBinary(stream);Load(stream.underlying,&count,1);if(count>0){objects=(void**)NiMalloc_u_int64(count*sizeof(void*));for(unsigned int i=0;i<count;++i)stream.NiStream_LoadCString(&objects[i]);}else objects=0;Load(stream.underlying,&value,1);}
+void Data::NiSwitchStringExtraData_LoadBinary(Stream& stream){NiExtraData_LoadBinary(stream);Load(stream.underlying,&count,1);if(count>0){objects=(void**)NiMalloc_uint64(count*sizeof(void*));for(unsigned int i=0;i<count;++i)stream.NiStream_LoadCString(&objects[i]);}else objects=0;Load(stream.underlying,&value,1);}
 }   // namespace ns_NiSwitchStringExtraData_LoadBinary
 
 // @f4 0x141bd5660
@@ -275,20 +275,20 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-extern __declspec(thread) uint32_t etMemContextS_2; // the calling thread's current memory context
+extern __declspec(thread) uint32_t etMemContextS; // the calling thread's current memory context
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    MemoryContextScope(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 
     uint32_t previous;
 };
 
 class NiSwitchStringExtraData;
 
-void NiExtraData_ctor_void(NiSwitchStringExtraData* data) throw(); // base class constructor (NiExtraData)
+void NiExtraData_ctor(NiSwitchStringExtraData* data) throw(); // base class constructor (NiExtraData)
 
 // src: RTTI
 class NiSwitchStringExtraData
@@ -319,7 +319,7 @@ NiSwitchStringExtraData* NiSwitchStringExtraData_CreateObject()
         static_cast<NiSwitchStringExtraData*>(MemoryManager_Allocate(&MemoryManager::GetSingleton(), sizeof(NiSwitchStringExtraData), 0, false));
     if (data)
     {
-        NiExtraData_ctor_void(data);
+        NiExtraData_ctor(data);
         data->NiSwitchStringExtraData::NiSwitchStringExtraData();
         return data;
     }
@@ -328,15 +328,15 @@ NiSwitchStringExtraData* NiSwitchStringExtraData_CreateObject()
 }   // namespace ns_NiSwitchStringExtraData_CreateObject
 
 // @f4 0x141bd58e0
-namespace ns_NiSwitchStringExtraData_ctor_u_int_char_int {
-class NiExtraData_ctor_void_ {
+namespace ns_NiSwitchStringExtraData_ctor_uint {
+class NiExtraData_ctor_ {
 public:
-    NiExtraData_ctor_void_() throw();
-    virtual ~NiExtraData_ctor_void_();
+    NiExtraData_ctor_() throw();
+    virtual ~NiExtraData_ctor_();
     char pad[0x18];
 };
 
-class NiSwitchStringExtraData : public NiExtraData_ctor_void_ {
+class NiSwitchStringExtraData : public NiExtraData_ctor_ {
 public:
     NiSwitchStringExtraData(uint32_t count, char** strings, uint32_t flag) throw();
     virtual ~NiSwitchStringExtraData();
@@ -350,7 +350,7 @@ NiSwitchStringExtraData::NiSwitchStringExtraData(uint32_t count, char** strings,
     stringArray = 0;
     SetValue(count, strings, flag);
 }
-}   // namespace ns_NiSwitchStringExtraData_ctor_u_int_char_int
+}   // namespace ns_NiSwitchStringExtraData_ctor_uint
 
 // @f4 0x141bd5950
 namespace ns_NiSwitchStringExtraData_SetValue {
@@ -404,7 +404,7 @@ void NiSwitchStringExtraData::SetValue(unsigned int uiSize, const char** ppcData
 }   // namespace ns_NiSwitchStringExtraData_SetValue
 
 // @f4 0x141bd5a80
-namespace ns_NiSwitchStringExtraData_ctor_void {
+namespace ns_NiSwitchStringExtraData_ctor {
 struct Object
 {
 	void** pVtable;
@@ -415,24 +415,24 @@ struct Object
 	unsigned int u28;
 };
 extern void* NiSwitchStringExtraData_vftable[];
-void NiExtraData_ctor_void(Object* apThis);
+void NiExtraData_ctor(Object* apThis);
 
 Object* NiSwitchStringExtraData_ctor(Object* apThis)
 {
-	NiExtraData_ctor_void(apThis);
+	NiExtraData_ctor(apThis);
 	apThis->pVtable = NiSwitchStringExtraData_vftable;
 	apThis->u28 = 0xffffffff;
 	apThis->u20 = 0;
 	apThis->u18 = 0;
 	return apThis;
 }
-}   // namespace ns_NiSwitchStringExtraData_ctor_void
+}   // namespace ns_NiSwitchStringExtraData_ctor
 
 // @f4 0x141bd5ac0
 namespace ns_NiSwitchStringExtraData_dtor {
 // src: New Vegas reference; FO4 target uses its address-specific name.
 extern int NiSwitchStringExtraData_vftable;
-void __cdecl NiFree_void(void*);
+void __cdecl NiFree_NiMemoryDefines(void*);
 struct NiStringsExtraData
 {
     void* m_vtbl;
@@ -448,8 +448,8 @@ void __thiscall NiStringsExtraData::NiSwitchStringExtraData_dtor()
 {
     m_vtbl = &NiSwitchStringExtraData_vftable;
     for (unsigned int i = 0; i < m_uiItemCount; ++i)
-        NiFree_void(m_ppData[i]);
-    NiFree_void(m_ppData);
+        NiFree_NiMemoryDefines(m_ppData[i]);
+    NiFree_NiMemoryDefines(m_ppData);
     m_ppData = 0;
     NiExtraData_dtor();
 }
@@ -475,7 +475,7 @@ inline void GameHeapFree(void* memory)
 
 class NiExtraData;
 
-void NiFree_void(void* memory);
+void NiFree_NiMemoryDefines(void* memory);
 void NiExtraData_dtor(NiExtraData* data);
 
 // Named data attached to a scene-graph object (base of the extra-data types).
@@ -495,8 +495,8 @@ public:
     virtual ~NiSwitchStringExtraData()
     {
         for (uint32_t i = 0; i < stringCount; ++i)
-            NiFree_void(strings[i]);
-        NiFree_void(strings);
+            NiFree_NiMemoryDefines(strings[i]);
+        NiFree_NiMemoryDefines(strings);
         strings = 0;
         NiExtraData_dtor(this);
     }

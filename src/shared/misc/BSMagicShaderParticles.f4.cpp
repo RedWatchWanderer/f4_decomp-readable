@@ -78,7 +78,7 @@ namespace BSResource {
     };
 }
 
-extern "C" BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_4;
+extern "C" BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 namespace BSResource {
     template <class T, class DB> class RHandleType {
@@ -87,7 +87,7 @@ namespace BSResource {
         ~RHandleType() {
             T* e = pEntry;
             if (e) {
-                DB* pDB = BSTSingletonSDMBase_pinstanceS_4;
+                DB* pDB = BSTSingletonSDMBase_pinstanceS_BSModelDB;
                 if (EntryDBBaseUtil::ReleaseEntryAction((EntryBase*)e)) {
                     // The ring slot before the current one; kept as add/and like the shipped code.
                     const uint64_t& ruiPrev = pDB->uiQueueIndex + 511;
@@ -160,7 +160,7 @@ inline MemoryManager& GetMemoryManager()
 }
 
 struct Entry;
-void* BSXFlags_ctor_void(void* memory);
+void* BSXFlags_ctor(void* memory);
 
 struct Map
 {
@@ -186,7 +186,7 @@ Entry* Map::NiExtraDataContainer_GetOrCreate_lambda_13df97d2(const void* key)
         result = entries[(uint32_t)index];
     } else {
         void* memory = GetMemoryManager().Allocate(0x20, 0, false);
-        result = memory ? (Entry*)BSXFlags_ctor_void(memory) : 0;
+        result = memory ? (Entry*)BSXFlags_ctor(memory) : 0;
         if (result) {
             BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(this, result);
             NiExtraDataContainer_CheckLargeSize(this);

@@ -32,8 +32,8 @@ protected:
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -136,8 +136,8 @@ protected:
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -205,8 +205,8 @@ namespace ns_ExtraDataList_AddFollowersUnchecked {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -300,8 +300,8 @@ public:
 typedef BSTArray<ExtraFollower::FollowerInfo, BSTArrayHeapAllocator> FollowerArray;
 
 // BSTArray<ExtraFollower::FollowerInfo>::CopyTo / AppendTo
-bool BSTArray_CopyTo_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator(const FollowerArray* apSource, FollowerArray& arDest);
-bool BSTArray_AppendTo_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator(const FollowerArray* apSource, FollowerArray& arDest);
+bool BSTArray_CopyTo_ExtraFollower(const FollowerArray* apSource, FollowerArray& arDest);
+bool BSTArray_AppendTo_ExtraFollower(const FollowerArray* apSource, FollowerArray& arDest);
 
 // ExtraDataList::GetByType
 BSExtraData* ExtraDataList_GetExtraData(class ExtraDataList* apList, uint8_t aeType);
@@ -357,9 +357,9 @@ void ExtraDataList::AddFollowersUnchecked(ExtraFollower* apFollowerExtra)
     if (!pExtra) {
         pExtra = new ExtraFollower();
         AddExtra(pExtra);
-        BSTArray_CopyTo_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator(&kSource, pExtra->kFollowers);
+        BSTArray_CopyTo_ExtraFollower(&kSource, pExtra->kFollowers);
     } else {
-        BSTArray_AppendTo_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator(&kSource, pExtra->kFollowers);
+        BSTArray_AppendTo_ExtraFollower(&kSource, pExtra->kFollowers);
     }
 }
 }   // namespace ns_ExtraDataList_AddFollowersUnchecked

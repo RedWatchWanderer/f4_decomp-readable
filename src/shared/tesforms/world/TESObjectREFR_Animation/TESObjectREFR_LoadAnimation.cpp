@@ -7,7 +7,7 @@
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
-extern const char string_2[];
+extern const char str_empty[];
 extern float real_ff7fffff;
 extern float real_7f7fffff;
 extern float real_bf800000;
@@ -64,7 +64,7 @@ public:
     bool Set(const T* apString, size_t auiMaxLength);
 
     uint32_t GetLength() const { return sLen == 0xFFFF ? (uint32_t)strlen(pString) : sLen; }
-    const T* c_str() const { return pString ? pString : string_2; }
+    const T* c_str() const { return pString ? pString : str_empty; }
 
     T aBuffer[N];
     T* pString;

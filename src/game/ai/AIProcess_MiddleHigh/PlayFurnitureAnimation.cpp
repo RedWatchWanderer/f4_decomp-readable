@@ -103,7 +103,7 @@ extern bool TESObjectREFR_IsFurniture(TESObjectREFR const *self);
 namespace DirectX {
     void XMScalarSinCos(float* pSin, float* pCos, float value);
 }
-extern bool Actor_SetupTweenerForNextIdleTargetLocAndOrient_TESIdleForm_SubgraphIdentifier_NiPoint3_NiPoint3(Actor *self, class TESIdleForm const & arIdle, struct SubgraphIdentifier const & arSubGraphID, class NiPoint3 const & arTargetLocation, class NiPoint3 const & arTargetOrient);
+extern bool Actor_SetupTweenerForNextIdleTargetLocAndOrient_SubgraphIdentifier(Actor *self, class TESIdleForm const & arIdle, struct SubgraphIdentifier const & arSubGraphID, class NiPoint3 const & arTargetLocation, class NiPoint3 const & arTargetOrient);
 extern void TESObjectREFR_SetLocationOnReference(TESObjectREFR *self, class NiPoint3 const & arPoint);
 extern void Actor_SetHeading_float(Actor *self, float afAngle);
 extern void TaskQueueInterface_QueueActorSetPosition(TaskQueueInterface *self, class Actor * apActor, class TESObjectCELL * apCell, class NiPoint3 const & aLocation, float afHeading, bool abUpdatePitchRoll, bool aUpdate3dPosition);
@@ -203,7 +203,7 @@ bool PlayFurnitureAnimation(AIProcess& arProcess, Actor& arActor, const TESObjec
                 markerXForm.m_fScale = 1.f;
                 Compose(tweenXForm, furnRotation, markerRotation, markerXForm);
                 NiPoint3 tweenRotation = TweenRotation(tweenXForm);
-                tweening = Actor_SetupTweenerForNextIdleTargetLocAndOrient_TESIdleForm_SubgraphIdentifier_NiPoint3_NiPoint3(&arActor, *apFurnitureIdle, arSubGraphID,
+                tweening = Actor_SetupTweenerForNextIdleTargetLocAndOrient_SubgraphIdentifier(&arActor, *apFurnitureIdle, arSubGraphID,
                                          tweenXForm.m_Translate, tweenRotation);
             }
         }

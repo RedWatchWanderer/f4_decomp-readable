@@ -19,14 +19,14 @@ DispatchObject* BSLimbIKModifierCastInfo_ctor(DispatchObject* self)
 
 // @f4 0x14171ea40
 namespace ns_BSLimbIKModifierCastInfo_dtor {
-struct C14171ea40 {
+struct LocalC {
     char* vptr;               // 0x00
 };
 
 // src: reasoned - constructor/destructor step that installs a vtable
 extern "C" char BSLimbIKModifierCastInfo_vftable;
 
-void BSLimbIKModifierCastInfo_dtor(C14171ea40* self)
+void BSLimbIKModifierCastInfo_dtor(LocalC* self)
 {
     self->vptr = &BSLimbIKModifierCastInfo_vftable;
 }
@@ -46,14 +46,14 @@ DispatchObject* BSILimbIKModifierSingleton_ctor(DispatchObject* self)
 
 // @f4 0x14171ea80
 namespace ns_BSILimbIKModifierSingleton_dtor {
-struct C14171ea80 {
+struct LocalC {
     char* vptr;               // 0x00
 };
 
 // src: reasoned - constructor/destructor step that installs a vtable
 extern "C" char BSILimbIKModifierSingleton_vftable;
 
-void BSILimbIKModifierSingleton_dtor(C14171ea80* self)
+void BSILimbIKModifierSingleton_dtor(LocalC* self)
 {
     self->vptr = &BSILimbIKModifierSingleton_vftable;
 }

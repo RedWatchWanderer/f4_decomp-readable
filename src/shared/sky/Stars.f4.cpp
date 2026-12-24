@@ -135,7 +135,7 @@ typedef BSResource::EntryDB<BSModelDB::DBTraits> ModelEntryDB;
 typedef ModelEntryDB::ModelEntry ModelEntry;
 typedef BSResource::RHandleType<ModelEntry, ModelEntryDB> ModelHandle;
 
-extern ModelEntryDB* BSTSingletonSDMBase_pinstanceS_4;
+extern ModelEntryDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 extern ModelHandle hStars;
 
 template <>
@@ -145,7 +145,7 @@ inline void BSResource::RHandleType<ModelEntry, ModelEntryDB>::Release()
     if (p)
     {
         pEntry = 0;
-        ModelEntryDB* pDB = BSTSingletonSDMBase_pinstanceS_4;
+        ModelEntryDB* pDB = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(reinterpret_cast<BSResource::EntryBase*>(p)))
             pDB->QueueRelease(p);
     }

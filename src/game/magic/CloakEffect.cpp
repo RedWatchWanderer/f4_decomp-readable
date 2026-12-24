@@ -13,20 +13,20 @@
 #include "NiRefObject.h"
 
 // @f4 0x140c57080
-namespace ns_lambda_3917b636_operator_call_CloakEffect {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CloakEffect_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_CloakEffect(unsigned int* apValue, void** appObject)
+bool CloakEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_CloakEffect
+}   // namespace ns_CloakEffect_lambda_3917b636_operator_call
 
 // @f4 0x140c570d0
-namespace ns_lambda_4b841932_operator_call_CloakEffect {
+namespace ns_CloakEffect_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -38,24 +38,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_CloakEffect(void* context, Entry** item)
+bool CloakEffect_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_CloakEffect
+}   // namespace ns_CloakEffect_lambda_4b841932_operator_call
 
 // @f4 0x140c57120
 namespace ns_CloakEffect_ctor {
@@ -86,14 +86,14 @@ struct MemoryManager {
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern char CloakEffect_vftable[];
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 void ActiveEffect_ctor(void*, void*, void*, void*) throw();
 void MemoryManager_UpdateInitState(void*, void*) throw();
 
 struct ContextGuard {
     int saved;
-    ContextGuard(int value) { saved = etMemContextS_2; etMemContextS_2 = value; }
-    ~ContextGuard() { etMemContextS_2 = saved; }
+    ContextGuard(int value) { saved = etMemContextS; etMemContextS = value; }
+    ~ContextGuard() { etMemContextS = saved; }
 };
 
 void* CloakEffect_Instantiate(void* actor, void* magicItem, void* effectItem)
@@ -161,71 +161,71 @@ void CloakEffect::Update(float elapsed)
 }   // namespace ns_CloakEffect_Update
 
 // @f4 0x140c57690
-namespace ns_lambda_e91a370d_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CloakEffect_lambda_e91a370d_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_e91a370d_operator_call(unsigned int* apValue, void** appObject)
+bool CloakEffect_lambda_e91a370d_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_e91a370d_operator_call
+}   // namespace ns_CloakEffect_lambda_e91a370d_operator_call
 
 // @f4 0x140c57710
-namespace ns_lambda_177cc764_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CloakEffect_lambda_177cc764_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_177cc764_operator_call(unsigned int* apValue, void** appObject)
+bool CloakEffect_lambda_177cc764_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_177cc764_operator_call
+}   // namespace ns_CloakEffect_lambda_177cc764_operator_call
 
 // @f4 0x140c57790
-namespace ns_lambda_adf91ab5_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CloakEffect_lambda_adf91ab5_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_adf91ab5_operator_call(unsigned int* apValue, void** appObject)
+bool CloakEffect_lambda_adf91ab5_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_adf91ab5_operator_call
+}   // namespace ns_CloakEffect_lambda_adf91ab5_operator_call
 
 // @f4 0x140c57820
-namespace ns_lambda_ec34e0b9_operator_call {
+namespace ns_CloakEffect_lambda_ec34e0b9_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_ec34e0b9_operator_call(void*, void** handle)
+bool CloakEffect_lambda_ec34e0b9_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_ec34e0b9_operator_call
+}   // namespace ns_CloakEffect_lambda_ec34e0b9_operator_call
 
 // @f4 0x140c57840
-namespace ns_lambda_ec34e0b9_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CloakEffect_lambda_ec34e0b9_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_ec34e0b9_helper_func_cdecl(void* apArg)
+bool CloakEffect_lambda_ec34e0b9_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_ec34e0b9_helper_func_cdecl
+}   // namespace ns_CloakEffect_lambda_ec34e0b9_helper_func_cdecl
 
 // @f4 0x140c57890
-namespace ns_lambda_77f1fb54_operator_call {
+namespace ns_CloakEffect_lambda_77f1fb54_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -237,27 +237,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_77f1fb54_operator_call(void* context, Entry** item)
+bool CloakEffect_lambda_77f1fb54_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_77f1fb54_operator_call
+}   // namespace ns_CloakEffect_lambda_77f1fb54_operator_call
 
 // @f4 0x140c578e0
-namespace ns_lambda_77f1fb54_helper_func_cdecl {
+namespace ns_CloakEffect_lambda_77f1fb54_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -265,26 +265,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_77f1fb54_helper_func_cdecl(ManagedObject* const& object)
+bool CloakEffect_lambda_77f1fb54_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_77f1fb54_helper_func_cdecl
+}   // namespace ns_CloakEffect_lambda_77f1fb54_helper_func_cdecl
 
 // @f4 0x140c57940
-namespace ns_lambda_27489beb_operator_call {
+namespace ns_CloakEffect_lambda_27489beb_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -292,26 +292,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_27489beb_operator_call(void* context, ManagedObject* const& object)
+bool CloakEffect_lambda_27489beb_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_27489beb_operator_call
+}   // namespace ns_CloakEffect_lambda_27489beb_operator_call
 
 // @f4 0x140c57990
-namespace ns_lambda_27489beb_helper_func_cdecl {
+namespace ns_CloakEffect_lambda_27489beb_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -319,26 +319,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_27489beb_helper_func_cdecl(ManagedObject* const& object)
+bool CloakEffect_lambda_27489beb_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_27489beb_helper_func_cdecl
+}   // namespace ns_CloakEffect_lambda_27489beb_helper_func_cdecl
 
 // @f4 0x140c579f0
-namespace ns_BSScrapArray_NiPointer_Actor_ctor_u_int {
+namespace ns_BSScrapArray_NiPointer_Actor_ctor_uint {
 class ScrapHeap;
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -364,10 +364,10 @@ NiPointerActorScrapArray* NiPointerActorScrapArray::BSScrapArray(uint32_t count)
     BSTArrayBase_InitialReserve(this, functor, count, 8  /* sizeof(NiPointer<Actor>) */);
     return this;
 }
-}   // namespace ns_BSScrapArray_NiPointer_Actor_ctor_u_int
+}   // namespace ns_BSScrapArray_NiPointer_Actor_ctor_uint
 
 // @f4 0x140c57a60
-namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_ctor_u_int {
+namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_ctor_uint {
 class ScrapHeap;
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -393,7 +393,7 @@ NiPointerActorScrapBSTArray* NiPointerActorScrapBSTArray::BSTArray(uint32_t coun
     BSTArrayBase_InitialReserve(this, functor, count, 8  /* sizeof(NiPointer<Actor>) */);
     return this;
 }
-}   // namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_ctor_u_int
+}   // namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_ctor_uint
 
 // @f4 0x140c57b80
 namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_dtor {
@@ -678,3 +678,254 @@ void CloakEffectCallbackFunctor_ModifyActiveEffect(char* arg0, char* arg1)
     }
 }
 }   // namespace ns_CloakEffectCallbackFunctor_ModifyActiveEffect
+
+// @f4 0x142a948e0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CloakEffect {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CloakEffect();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CloakEffect() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CloakEffect);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CloakEffect
+
+// @f4 0x142a94910
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CloakEffect {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
+void BSReadWriteLock_ctor(void*);
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CloakEffect()
+{
+    BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CloakEffect
+
+// @f4 0x142a94920
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CloakEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CloakEffect();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CloakEffect()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CloakEffect);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CloakEffect
+
+// @f4 0x142a94930
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CloakEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CloakEffect();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CloakEffect()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CloakEffect);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CloakEffect
+
+// @f4 0x142a94940
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CloakEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CloakEffect();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CloakEffect()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CloakEffect);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CloakEffect
+
+// @f4 0x142a94950
+namespace ns_init_DEG_15_CloakEffect {
+extern float DEG_1_CloakEffect;
+extern float real_41700000;
+extern float DEG_15_CloakEffect;
+
+void init_DEG_15_CloakEffect()
+{
+	DEG_15_CloakEffect = real_41700000 * DEG_1_CloakEffect;
+}
+}   // namespace ns_init_DEG_15_CloakEffect
+
+// @f4 0x142a94970
+namespace ns_init_DEG_1_CloakEffect {
+extern float DEG_TO_RAD_CloakEffect;
+extern float DEG_1_CloakEffect;
+
+void init_DEG_1_CloakEffect()
+{
+    DEG_1_CloakEffect = DEG_TO_RAD_CloakEffect;
+}
+}   // namespace ns_init_DEG_1_CloakEffect
+
+// @f4 0x142a94990
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CloakEffect {
+extern unsigned char EmptyIdentifierSC_CloakEffect[];
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_CloakEffect()
+{
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CloakEffect, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CloakEffect
+
+// @f4 0x142a949a0
+namespace ns_init_cloakRegistrar {
+extern unsigned char cloakRegistrar[];
+
+void CloakEffect_Instantiate();
+void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, int64_t);
+
+void init_cloakRegistrar()
+{
+    ActiveEffectFactory_AutoAERegistrar_ctor(cloakRegistrar, 35, CloakEffect_Instantiate, 0, 0);
+}
+}   // namespace ns_init_cloakRegistrar
+
+// @f4 0x142a949d0
+namespace ns_init_bhkConvert_fBS2HkScaleSC_CloakEffect {
+extern float fHk2BSScaleSC_CloakEffect;
+extern float fBS2HkScaleSC_CloakEffect;
+
+float init_bhkConvert_fBS2HkScaleSC_CloakEffect()
+{
+    fBS2HkScaleSC_CloakEffect = 1.0f / fHk2BSScaleSC_CloakEffect;
+    return 1.0f / fHk2BSScaleSC_CloakEffect;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CloakEffect
+
+// @f4 0x142a94a60
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CloakEffect {
+extern float DEG_15_CloakEffect;
+extern float fMaxAngleToConsiderForwardC_CloakEffect;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_CloakEffect()
+{
+    fMaxAngleToConsiderForwardC_CloakEffect = DEG_15_CloakEffect;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CloakEffect
+
+// @f4 0x142a94a80
+namespace ns_init_Movement_Constants_fSmallAngleS_CloakEffect {
+extern float DEG_1_CloakEffect;
+extern float fSmallAngleS_CloakEffect;
+
+void init_Movement_Constants_fSmallAngleS_CloakEffect()
+{
+    fSmallAngleS_CloakEffect = DEG_1_CloakEffect;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_CloakEffect
+
+// @f4 0x142a94aa0
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CloakEffect {
+extern float DEG_1_CloakEffect;
+extern float fSmallAngleSpeedS_CloakEffect;
+
+void init_Movement_Constants_fSmallAngleSpeedS_CloakEffect()
+{
+    fSmallAngleSpeedS_CloakEffect = DEG_1_CloakEffect;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CloakEffect
+
+// @f4 0x142a94ac0
+namespace ns_init_bhkConvert_vBS2HkScaleSC_CloakEffect {
+extern float fBS2HkScaleSC_CloakEffect;
+extern float vBS2HkScaleSC_CloakEffect;
+extern float vBS2HkScaleSC_m128_f32_1_CloakEffect;
+extern float vBS2HkScaleSC_m128_f32_2_CloakEffect;
+
+void init_bhkConvert_vBS2HkScaleSC_CloakEffect()
+{
+	vBS2HkScaleSC_CloakEffect = fBS2HkScaleSC_CloakEffect;
+	vBS2HkScaleSC_m128_f32_1_CloakEffect = fBS2HkScaleSC_CloakEffect;
+	vBS2HkScaleSC_m128_f32_2_CloakEffect = fBS2HkScaleSC_CloakEffect;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CloakEffect
+
+// @f4 0x142a94af0
+namespace ns_init_bhkConvert_vHk2BSScaleSC_CloakEffect {
+extern float fHk2BSScaleSC_CloakEffect;
+extern float vHk2BSScaleSC_CloakEffect;
+extern float vHk2BSScaleSC_m128_f32_1_CloakEffect;
+extern float vHk2BSScaleSC_m128_f32_2_CloakEffect;
+
+void init_bhkConvert_vHk2BSScaleSC_CloakEffect()
+{
+	vHk2BSScaleSC_CloakEffect = fHk2BSScaleSC_CloakEffect;
+	vHk2BSScaleSC_m128_f32_1_CloakEffect = fHk2BSScaleSC_CloakEffect;
+	vHk2BSScaleSC_m128_f32_2_CloakEffect = fHk2BSScaleSC_CloakEffect;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CloakEffect
+
+// @f4 0x142bd4a10
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CloakEffect {
+// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
+struct HandleRefObject {
+    virtual void Slot0();
+    virtual void DeleteThis();
+    long refCount;  // 08
+};
+
+// One entry of the global handle table.
+struct HandleEntry {
+    HandleRefObject* object;  // 00
+    uint64_t data;            // 08
+};
+
+// The handle table: 0x200000 entries ending at 0x1458cd038.
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
+
+// At exit: release every entry of the handle table, last to first.
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CloakEffect()
+{
+    int32_t i = 0x200000 - 1;
+    HandleEntry* entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + 0x200000;
+    for (; i >= 0; --i)
+    {
+        --entry;
+        HandleRefObject* object = entry->object;
+        if (object != NULL && (_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
+        {
+            object->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CloakEffect
+
+// @f4 0x142bd4a70
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CloakEffect {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CloakEffect()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CloakEffect
+
+// @f4 0x142bd4a80
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CloakEffect {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CloakEffect()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CloakEffect
+
+// @f4 0x142bd4a90
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CloakEffect {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CloakEffect()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CloakEffect

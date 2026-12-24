@@ -13,7 +13,7 @@ namespace GameScript
 	void LogFormError(const TESForm* apForm, const char* apError, BSScript::IVirtualMachine* apVM, unsigned int auiStackID, BSScript::ErrorLogger::Severity aeSeverity);
 }
 
-extern const char string_1131[];  // "has no AI process and so cannot have its alpha set"
+extern const char str_has_no_AI_process_and_so_cannot_have_its[];  // "has no AI process and so cannot have its alpha set"
 
 class AIProcess
 {
@@ -294,7 +294,7 @@ void GameScript_mem_Actor_SetAlpha(BSScript::IVirtualMachine* apVM, unsigned int
 		apSelf->currentProcess->SetAlphaMult(arg1);
 		apSelf->UpdateFadeSettings();
 	} else {
-		GameScript::LogFormError(reinterpret_cast<const TESForm*>(apSelf), string_1131, apVM, auiStackID, BSScript::ErrorLogger::kError);
+		GameScript::LogFormError(reinterpret_cast<const TESForm*>(apSelf), str_has_no_AI_process_and_so_cannot_have_its, apVM, auiStackID, BSScript::ErrorLogger::kError);
 	}
 }
 }   // namespace ns_GameScript_mem_Actor_SetAlpha

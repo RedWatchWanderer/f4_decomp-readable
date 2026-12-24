@@ -5,8 +5,10 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <new>
-#include <intrin.h>
+#include <windows.h>
 #include "BSTArray.h"
+#include "BSSpinLock.h"
+#include <intrin.h>
 #include "Setting.h"
 
 // @f4 0x141baa230
@@ -137,7 +139,7 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t BSPositionData_TagS;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern char string_2[];
+extern char str_empty[];
 extern uint8_t atexit_BSFixedString_QEmptyString_empty;
 extern void* BSPositionData_vftable[];
 
@@ -193,7 +195,7 @@ void* BSPositionData_CreateObject()
     if ((flags & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = flags | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
 
@@ -294,7 +296,7 @@ extern void* BSPositionData_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
 void NiExtraData_ctor_BSFixedString(Result2*, void*);
 void BSPositionData_LoadData(Result2*, Arg1*, unsigned int);
-void NiObjectNET_AddExtraData_NiExtraData(unsigned __int64, Result2*);
+void NiObjectNET_AddExtraData(unsigned __int64, Result2*);
 
 Result2* BSPositionData_CreateFromEarlyVersion(unsigned __int64 auiArg0, Arg1* apArg1)
 {
@@ -327,7 +329,7 @@ Result2* BSPositionData_CreateFromEarlyVersion(unsigned __int64 auiArg0, Arg1* a
 	v1 = 0;
 	}
 	BSPositionData_LoadData(v1, apArg1, kLocal10.u0);
-	NiObjectNET_AddExtraData_NiExtraData(auiArg0, v1);
+	NiObjectNET_AddExtraData(auiArg0, v1);
 	v2 = v1;
 	}
 	else
@@ -390,7 +392,7 @@ struct BSPositionData : NiExtraData {
   SkinVertex *skin;
   unsigned dataLength, skinLength, flags;
 };
-extern BSPositionData *BSPositionData_ctor_u_int_u_int(void *, unsigned, unsigned);
+extern BSPositionData *BSPositionData_ctor_uint(void *, unsigned, unsigned);
 
 // src: RTTI identifies BSPositionData and its NiExtraData base.
 BSPositionData *BSPositionData_CreateFromVertexIndexData(const unsigned char *vertices,
@@ -406,7 +408,7 @@ BSPositionData *BSPositionData_CreateFromVertexIndexData(const unsigned char *ve
       MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void *storage =
         MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSPositionData), 0, false);
-    result = storage ? BSPositionData_ctor_u_int_u_int(storage, totalWords + 2, skinWords) : 0;
+    result = storage ? BSPositionData_ctor_uint(storage, totalWords + 2, skinWords) : 0;
 
     unsigned short *data = result->data;
     const unsigned stride = layout.stride;
@@ -439,7 +441,7 @@ BSPositionData *BSPositionData_CreateFromVertexIndexData(const unsigned char *ve
 }   // namespace ns_BSPositionData_CreateFromVertexIndexData
 
 // @f4 0x141baab20
-namespace ns_NiStreamLoadBinary_unsigned_short_NiStream_u_short_u_int {
+namespace ns_NiStreamLoadBinary_unsigned_short_uint {
 // A Gamebryo byte stream.  src: RTTI
 class NiBinaryStream {
 public:
@@ -522,10 +524,10 @@ void NiStreamLoadBinary<uint16_t>(NiStream& stream, uint16_t* values, uint32_t c
 {
     NiBinaryStreamLoad(*stream.input, values, count);
 }
-}   // namespace ns_NiStreamLoadBinary_unsigned_short_NiStream_u_short_u_int
+}   // namespace ns_NiStreamLoadBinary_unsigned_short_uint
 
 // @f4 0x141baab50
-namespace ns_NiStreamSaveBinary_unsigned_short_NiStream_u_short_u_int {
+namespace ns_NiStreamSaveBinary_unsigned_short_uint {
 // A Gamebryo byte stream.  src: RTTI
 class NiBinaryStream {
 public:
@@ -608,10 +610,10 @@ void NiStreamSaveBinary<uint16_t>(NiStream& stream, uint16_t* values, uint32_t c
 {
     NiBinaryStreamSave(*stream.output, values, count);
 }
-}   // namespace ns_NiStreamSaveBinary_unsigned_short_NiStream_u_short_u_int
+}   // namespace ns_NiStreamSaveBinary_unsigned_short_uint
 
 // @f4 0x141baab80
-namespace ns_BSPositionData_ctor_void {
+namespace ns_BSPositionData_ctor {
 struct Object;
 
 struct Object
@@ -628,7 +630,7 @@ extern char BSPositionData_TagS[];
 extern void* BSPositionData_vftable[];
 void NiExtraData_ctor_BSFixedString(Object*, void*);
 
-Object* BSPositionData_ctor_void(Object* apThis)
+Object* BSPositionData_ctor(Object* apThis)
 {
 	NiExtraData_ctor_BSFixedString(apThis, BSPositionData_TagS);
 	apThis->u30 = 1;
@@ -638,7 +640,7 @@ Object* BSPositionData_ctor_void(Object* apThis)
 	apThis->u28 = 0;
 	return apThis;
 }
-}   // namespace ns_BSPositionData_ctor_void
+}   // namespace ns_BSPositionData_ctor
 
 // @f4 0x141baabc0
 namespace ns_BSPositionData_scalar_deleting_dtor {
@@ -721,6 +723,38 @@ void* BSPositionData_QSkinningDataForWrite(UnkObject* self) {
     return self->unk20;
 }
 }   // namespace ns_BSPositionData_QSkinningDataForWrite
+
+// @f4 0x142aeef00
+namespace ns_init_BSPositionData_TagS {
+class BSFixedString;
+
+extern BSFixedString BSPositionData_TagS;
+extern BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
+extern int atexit_atonexit(void (*callback)());
+extern void atexit_BSPositionData_TagS();
+
+// src: The initializer's string literal supplies the name.
+void InitializeBSPosDataFixedString()
+{
+    BSFixedString_ctor_char(&BSPositionData_TagS, "BSPosData");
+    atexit_atonexit(atexit_BSPositionData_TagS);
+}
+}   // namespace ns_init_BSPositionData_TagS
+
+// @f4 0x142aeef30
+namespace ns_init_BSPositionData_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration BSPositionData_ms_RTTI;
+extern TypeInfo NiExtraData_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the BSPositionData type by name.  src: STRING "BSPositionData"
+void init_BSPositionData_ms_RTTI()
+{
+    NiRTTI_ctor(&BSPositionData_ms_RTTI, "BSPositionData", &NiExtraData_ms_RTTI);
+}
+}   // namespace ns_init_BSPositionData_ms_RTTI
 
 // @f4 0x142bfe050
 namespace ns_atexit_BSPositionData_TagS {

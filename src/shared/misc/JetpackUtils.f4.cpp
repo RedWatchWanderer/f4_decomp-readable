@@ -3,8 +3,8 @@
 #include "Setting.h"
 
 // @f4 0x1401d50d0
-namespace ns_SettingT_GameSettingCollection_ctor_char_bool {
-extern __declspec(thread) uint32_t etMemContextS_2;
+namespace ns_SettingT_GameSettingCollection_ctor_bool {
+extern __declspec(thread) uint32_t etMemContextS;
 
 class Setting;
 
@@ -31,8 +31,8 @@ public:
 };
 
 struct ContextScope {
-    ContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ContextScope() { etMemContextS_2 = saved; }
+    ContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~ContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -54,7 +54,7 @@ SettingT<GameSettingCollection>::SettingT(const char* settingName, bool initial)
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->AddSetting(this);
 }
-}   // namespace ns_SettingT_GameSettingCollection_ctor_char_bool
+}   // namespace ns_SettingT_GameSettingCollection_ctor_bool
 
 // @f4 0x1429b24c0
 namespace ns_init_bJetpackInitialThrustOnlyOnTakeoff {

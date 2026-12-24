@@ -1,421 +1,645 @@
 // Functions of shared/tesforms/character/TESNPC in the original source (src: PDB 1.10.155).
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
-#define BSTARRAY_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSScrapArray.h"
-#include "MemoryManager.h"
-#include "BSTArray_inst.h"
-#include "BSExtraData.h"
-#include "TESForm.h"
-#include <new>
+#include "BSTArray.h"
+#include <intrin.h>
+#include "BSPointerHandle.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiPointer.h"
 
-// @f4 0x1405b9e50
-#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_TESNPC_RemoveHeadType {
-#define BSTARRAY_SPECIAL_MEMBERS
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
+// @f4 0x1405b6050
+#pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
+#pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
+namespace ns_TESNPC_Activate {
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 
-namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
-}
+// TESNPC::Activate: activation of an actor whose base is this NPC.
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
+template <class T> static inline T& At(const void* p, size_t offset) { return *(T*)((uint8_t*)p + offset); }
+template <class F> static inline F& VFn(const void* obj, size_t slot) { return (*(F**)obj)[slot]; }
+
+class TESBoundObject { public: virtual ~TESBoundObject(); };
+class TESObjectREFR;
+typedef TESObjectREFR Actor;
+class PlayerCharacter;
+
+class TESNPC : public TESBoundObject {
 public:
-    BSTArray() {}
-    explicit BSTArray(uint32_t auiCount)
+    virtual bool Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef, TESBoundObject* apObjecttoGet, int aicount);
+};
+
+static inline Actor* GetAsActor(TESObjectREFR* ref) {
+    return At<uint8_t>(ref, 0x1a) == 0x41 ? (Actor*)ref : 0;
+}
+static inline bool Bit(uint32_t value, int bit) { return (bool)((value >> bit) & 1); }
+
+struct ActorStateFlags {
+    uint32_t nMoveMode : 14;
+    uint32_t nFlyState : 3;
+    uint32_t nLifeState : 4;
+    uint32_t nKnockState : 4;
+};
+
+static inline uint32_t LifeState(const Actor* a) { return At<ActorStateFlags>(a, 0x130).nLifeState; }
+
+template <uint32_t N> class BSTSmallArrayHeapAllocator {
+public:
+    uint32_t capacity : 31;
+    uint32_t local : 1;
+    union {
+        void* heap;
+        char buffer[N];
+    };
+    BSTSmallArrayHeapAllocator() : capacity(0), local(1) {}
+    void* GetData() { return local ? (void*)buffer : heap; }
+};
+
+void BSTArrayBase_ctor(BSTArrayBase* base);
+void BSTArrayBase_dtor(BSTArrayBase* base);
+void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTSmallArrayHeapAllocator<16>* alloc);
+
+struct RemoveItemData {
+    BSTSmallArrayHeapAllocator<16> alloc;
+    BSTArrayBase base;
+    TESBoundObject* object;
+    int32_t count;
+    int32_t kind;
+    Actor* actor;
+    void* extra0;
+    void* extra1;
+
+    RemoveItemData(TESBoundObject* a_object, int32_t a_count, int32_t a_kind, Actor* a_actor)
     {
-        InitialReserve(BSTArrayAllocatorFunctor<Allocator>(this), auiCount, sizeof(T));
+        BSTArrayBase_ctor(&base);
+        object = a_object;
+        count = a_count;
+        kind = a_kind;
+        actor = a_actor;
+        extra0 = 0;
+        extra1 = 0;
     }
-
-    ~BSTArray()
-    {
-        if (data) {
-            Allocator::Deallocate();
-            size = 0;
+    void PushZero() {
+        BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16> > functor(&alloc);
+        uint32_t index = base.AddUninitialized(functor, alloc.capacity, 4);
+        if (index != 0xffffffff) {
+            uint32_t* slot = (uint32_t*)alloc.GetData() + index;
+            if (slot) *slot = 0;
         }
     }
-
-    uint32_t Add(const T& aItem)
-    {
-        uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), capacity, sizeof(T));
-        if (index != 0xFFFFFFFF) {
-            T* pSlot = static_cast<T*>(data) + index;
-            if (pSlot)
-                *pSlot = aItem;
+    ~RemoveItemData() {
+        if (alloc.GetData()) {
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&alloc);
+            base.size = 0;
         }
-        return index;
-    }
-
-    int GetItemIndex(const T& aItem, uint32_t auiStart = 0) const
-    {
-        int index = -1;
-        for (uint32_t i = auiStart; i < size && index == -1; ++i) {
-            if (static_cast<const T*>(data)[i] == aItem)
-                index = i;
-        }
-        return index;
+        BSTArrayBase_dtor(&base);
     }
 };
 
-class BGSHeadPart {
+class TBO_InstanceData : public BSIntrusiveRefCounted {
 public:
-    enum HeadPartType { kMisc = 0 };
-
-    uint8_t unk00[0x74];
-    HeadPartType eType;
-    BSTArray<BGSHeadPart*, BSTArrayHeapAllocator> ExtraParts;
+    virtual ~TBO_InstanceData();
 };
 
-template <class T>
-class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
+struct ObjectInstance {
+    void* object;
+    TBO_InstanceData* instanceData;
+
+    ~ObjectInstance() {
+        TBO_InstanceData* p = instanceData;
+        if (p && p->DecRef() == 0) {
+            delete p;
+        }
+    }
+};
+
+class DialogueItem {
 public:
-    BSScrapArray() {}
-    explicit BSScrapArray(uint32_t auiCount) : BSTArray<T, BSScrapArrayAllocator>(auiCount) {}
+    DialogueItem();
+    ~DialogueItem();
+    bool FirstResponse();
+
+    void* unk00;
+    void* unk08;
+    void* unk10;
+    void* pCurrentTopicInfo;
+    void* unk20;
+    void* unk28;
+    void* unk30;
+    void* unk38;
 };
 
-namespace TESNPCHelper {
-struct MergeHeadPartsFunctor {
-    BSContainer::ForEachResult operator()(BGSHeadPart* apPart) const;
-    BSScrapArray<BGSHeadPart*>* parts;
-    uint32_t* count;
+struct RefHandleObject {
+    virtual ~RefHandleObject();
+    virtual void DeleteThis();
+    volatile long uiRefCount;
+    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
+    void DecRefCount() {
+        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0) DeleteThis();
+    }
 };
+
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
+
+class TESObjectREFR {
+    friend class TESNPC;
+    static TESObjectREFR* pPlayerRefr;
+public:
+    virtual void unkV00();
+    virtual void unkV01();
+    virtual void unkV02();
+    virtual void unkV03();
+    virtual void unkV04();
+    virtual void unkV05();
+    virtual void unkV06();
+    virtual void unkV07();
+    virtual void unkV08();
+    virtual void unkV09();
+    virtual void unkV0a();
+    virtual void unkV0b();
+    virtual void unkV0c();
+    virtual void unkV0d();
+    virtual void unkV0e();
+    virtual void unkV0f();
+    virtual void unkV10();
+    virtual void unkV11();
+    virtual void unkV12();
+    virtual void unkV13();
+    virtual void unkV14();
+    virtual void unkV15();
+    virtual void unkV16();
+    virtual void unkV17();
+    virtual void unkV18();
+    virtual void unkV19();
+    virtual void unkV1a();
+    virtual void unkV1b();
+    virtual void unkV1c();
+    virtual void unkV1d();
+    virtual void unkV1e();
+    virtual void unkV1f();
+    virtual void unkV20();
+    virtual void unkV21();
+    virtual void unkV22();
+    virtual void unkV23();
+    virtual void unkV24();
+    virtual void unkV25();
+    virtual void unkV26();
+    virtual void unkV27();
+    virtual void unkV28();
+    virtual void unkV29();
+    virtual void unkV2a();
+    virtual void unkV2b();
+    virtual void unkV2c();
+    virtual void unkV2d();
+    virtual void unkV2e();
+    virtual void unkV2f();
+    virtual void unkV30();
+    virtual void unkV31();
+    virtual void unkV32();
+    virtual void unkV33();
+    virtual void unkV34();
+    virtual void unkV35();
+    virtual void unkV36();
+    virtual void unkV37();
+    virtual void unkV38();
+    virtual void unkV39();
+    virtual void unkV3a();
+    virtual void unkV3b();
+    virtual void unkV3c();
+    virtual void unkV3d();
+    virtual void unkV3e();
+    virtual void unkV3f();
+    virtual void unkV40();
+    virtual void unkV41();
+    virtual void unkV42();
+    virtual void unkV43();
+    virtual void unkV44();
+    virtual void unkV45();
+    virtual void unkV46();
+    virtual void unkV47();
+    virtual void unkV48();
+    virtual void unkV49();
+    virtual void unkV4a();
+    virtual void unkV4b();
+    virtual void unkV4c();
+    virtual void unkV4d();
+    virtual void unkV4e();
+    virtual void unkV4f();
+    virtual void unkV50();
+    virtual void unkV51();
+    virtual void unkV52();
+    virtual void unkV53();
+    virtual void unkV54();
+    virtual void unkV55();
+    virtual void unkV56();
+    virtual void unkV57();
+    virtual void unkV58();
+    virtual void unkV59();
+    virtual void unkV5a();
+    virtual void unkV5b();
+    virtual void unkV5c();
+    virtual void unkV5d();
+    virtual void unkV5e();
+    virtual void unkV5f();
+    virtual void unkV60();
+    virtual void unkV61();
+    virtual void unkV62();
+    virtual void unkV63();
+    virtual void unkV64();
+    virtual void unkV65();
+    virtual void unkV66();
+    virtual void unkV67();
+    virtual void unkV68();
+    virtual void unkV69();
+    virtual void unkV6a();
+    virtual void unkV6b();
+    virtual void unkV6c();
+    virtual ObjectRefHandle RemoveItem(RemoveItemData& arData);
+
+    ObjectRefHandle Actor_GetActorHandle();
+    void IncRefCount() { At<RefHandleObject>(this, 0x20).IncRefCount(); }
+    void DecRefCount() { At<RefHandleObject>(this, 0x20).DecRefCount(); }
+};
+
+class PlayerCharacter : public TESObjectREFR {
+};
+
+struct HandleEntry {
+    uint32_t uiFlags;
+    uint32_t pad;
+    RefHandleObject* pObj;
+};
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+class HandleManager;
+template <class T, class Manager>
+class BSPointerHandleManagerInterface {
+public:
+    // @f4-second-body 0x14000ac90
+    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arOut) {
+        uint32_t bits = arHandle.iBits;
+        if (!bits) {
+            arOut = 0;
+            return false;
+        }
+        uint32_t idx = bits & 0x1fffff;
+        uint32_t age = bits & 0x3e00000;
+        HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[idx];
+        RefHandleObject* hobj = entry.pObj;
+        T* ptr = hobj ? (T*)((uint8_t*)hobj - 0x20) : 0;
+        arOut = ptr;
+        if (!(entry.uiFlags & 0x4000000) || (entry.uiFlags & 0x3e00000) != age ||
+            ((uint32_t)At<RefHandleObject>(arOut, 0x20).uiRefCount >> 11) != idx) {
+            arOut = 0;
+        }
+        return (T*)arOut != 0;
+    }
+};
+
+class AIProcess {
+public:
+    ObjectRefHandle GetCommandingActor() const;
+    ObjectRefHandle GetTarget() const;
+    float GetGreetingTimer() const;
+    bool ProcessGreet(Actor* speaker, int a, int b, TESObjectREFR* c, void* d, bool e, bool f, bool g, bool h);
+};
+
+struct IdList {
+    void* data;
+    uint32_t size;
+};
+
+struct TESPackage {
+    uint8_t pad00[0x24];
+    uint8_t type;
+    uint8_t pad25[0x50 - 0x25];
+    IdList idles;
+    IdList* GetIdles() { return &idles; }
+};
+
+struct UILayout {
+    uint8_t pad00[0x18];
+    uint8_t menuEvents;
+};
+
+extern NiPointer<PlayerCharacter> pPlayer;
+extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
+extern UILayout* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern void* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
+extern void* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
+extern const char* sNoPickpocketAgain_uValue_str;
+extern const char str_empty[];
+extern const float real_3f800000;
+extern const float real_bf800000;
+extern const float real_3f600000;
+extern float fPlayerGreetingSameActorTimer_uValue_str;
+
+int FormatTextBuffer(char* buffer, unsigned __int64 size, const char* format, ...);
+
+bool Actor_IsSneaking(Actor* actor);
+bool Actor_CanBeActivated(Actor* actor);
+int AIProcess_GetFadeState(void* process);
+TESPackage* AIProcess_GetPackageThatIsRunning_2(void* process);
+void AIProcess_SetDefaultHeadTrackTarget(void* process, Actor* a, Actor* b);
+void AIProcess_SetPlayerActivated(void* process, bool on);
+bool Actor_IsAlarmed(Actor* actor);
+float Calendar_GetHour(void* p);
+void AIProcess_SetLastTimeProcessed(void* process, float time, bool flag);
+bool Actor_IsFleeing(Actor* actor);
+bool CombatController_IsActoraCombatTarget(void* p, Actor* player);
+void* ExtraDataList_GetPackageExtra(void* p);
+void* ExtraDataList_GetPackageExtraTarget(void* p, uint32_t* out);
+void ExtraDataList_SetPackageExtra(void* a, void* b, int c, void* d, bool e, bool f, bool g);
+bool TESPackage_GetOncePerDay(void* p);
+bool Calendar_GetDay(void* p);
+void Actor_SetRunOnceExtraPackage(Actor* actor, void* p, bool flag);
+void AIProcess_PackageDone(void* process, Actor* a, void* p);
+void AIProcess_SetTargetActivated(void* process, bool flag);
+bool Actor_IsKnockedOut(Actor* actor);
+void ContainerMenu_OpenContainerMenu(Actor* actor, int a, int b);
+void BGSAudio_PlayOneShot_BGSSoundDescriptorForm(void* p, int a, void* b, int c);
+void BSTEventSource_MenuOpenCloseEvent_RegisterSink(void* p, void* q);
+void* Actor_GetCurrentPackage(Actor* actor);
+bool Actor_GetShouldAttackActor(Actor* a, Actor* b, char c);
+bool AIProcess_EnterCombat(void* process, Actor* a, Actor* b, int c);
+bool TESPackage_IsInterruptPackage(void* p);
+void BGSObjectInstance_ctor_TESForm(ObjectInstance* inst, TESBoundObject* object, void* data);
+void Actor_PickpocketAlarm(Actor* a, Actor* b, ObjectInstance* inst, int32_t count);
+void AIProcess_AddToProcedureIndexRunning(void* process, Actor* actor, int kind);
+bool Actor_GetGhost(Actor* actor);
+bool Actor_GetAllowPickpocket(Actor* actor);
+bool Actor_IsAngryWithPlayer(Actor* actor);
+bool AIProcess_GetPickpocketed(void* process);
+void* Actor_GetNPC(Actor* actor);
+void SendHUDMessage_ShowHUDMessage(const char* text, void* a, bool b, bool c);
+void* PlayerCharacter_GetActorDoingPlayerCommand(Actor* player);
+bool Actor_CanTalk(Actor* actor);
+void* BGSStoryTeller_GetRunningQuestTopicInfo(void* p, int a, int b, TESObjectREFR* c, TESObjectREFR* d, void* e, void* f, void* g);
+void AIProcess_SetTalkingtoPC(void* process, bool flag);
+float AIProcess_GetAwarePlayerTimer(void* process);
+void* TESObjectREFR_GetTopicInfoForPlayerGreeting(Actor* actor);
+bool BGSScene_QPlayerDialogueScene(void* p);
+void* TESTopicInfo_GetScene(void* p);
+void BGSScene_SetPlayerWalkAway(void* p, bool flag);
+bool TESTopic_InitDialogueItem(void* a, DialogueItem* t, Actor* b, Actor* c, void* d, void* e, void* f);
+bool DialogueItem_NextResponse(void* t);
+void Actor_StartGreetingPlayer(Actor* actor, void* speaker, bool flag);
+void Actor_ForceDetect(Actor* a, Actor* b, int c, float d);
+bool Actor_IsPointSubmergedMoreThan(Actor* actor, void* pos, void* p, float d);
+void Actor_InterruptAttack(Actor* actor);
+void Actor_InterruptCast(Actor* actor, int a);
+void AIProcess_SetGreetingTimer(void* process, float value);
+
+static inline NiPointer<TESObjectREFR> ResolveHandle(const ObjectRefHandle& h) {
+    NiPointer<TESObjectREFR> sp;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(h, sp);
+    return sp;
 }
 
-class TESNPC {
-public:
-    void RemoveHeadType(BGSHeadPart::HeadPartType aeType);
-    BGSHeadPart* GetHeadPart(BGSHeadPart::HeadPartType aeType);
-    void ClearHeadParts();
-    void CopyHeadPartsFrom(BGSHeadPart* const* apParts, uint32_t auiCount, BGSHeadPart**& arpOut, uint32_t& arCount);
-    void CopyHeadPartsFrom(const BSScrapArray<BGSHeadPart*>& arParts);
-
-    uint8_t unk00[0x2d0];
-    BGSHeadPart** pHeadPartsA;
-    uint8_t unk2d8[0x10];
-    uint8_t uiNumHeadParts;
-};
-
-// @f4-second-body 0x1405b5730
-inline BGSHeadPart* TESNPC::GetHeadPart(BGSHeadPart::HeadPartType aeType)
-{
-    BGSHeadPart* pPart = 0;
-    uint32_t count = uiNumHeadParts;
-    for (uint32_t i = 0; !pPart && i < count; ++i) {
-        BGSHeadPart* pCurrent = pHeadPartsA[i];
-        if (pCurrent && aeType == pCurrent->eType)
-            pPart = pCurrent;
-    }
-    return pPart;
+static inline bool IsPlayerTarget(Actor* target) {
+    uint32_t id = At<uint32_t>((PlayerCharacter*)pPlayer, 0xd78);
+    return target->Actor_GetActorHandle().iBits == id;
 }
 
-// @f4-second-body 0x1405b97c0
-inline void TESNPC::ClearHeadParts()
-{
-    uint32_t count = uiNumHeadParts;
-    BGSHeadPart** pParts = pHeadPartsA;
-    if (pParts) {
-        MemoryManager::Instance().Deallocate(pParts, false);
-        pHeadPartsA = 0;
-        count = 0;
-    }
-    uiNumHeadParts = static_cast<uint8_t>(count);
+static inline bool UsesFurniture(void* p) {
+    void* inner = At<void*>(p, 0xb0);
+    return inner ? BGSScene_QPlayerDialogueScene(inner) : (bool)Bit(At<uint32_t>(p, 0xb8), 5);
 }
 
-// @f4-second-body 0x1405b9ae0
-inline void TESNPC::CopyHeadPartsFrom(const BSScrapArray<BGSHeadPart*>& arParts)
-{
-    if (arParts.size) {
-        uint32_t count = uiNumHeadParts;
-        CopyHeadPartsFrom(static_cast<BGSHeadPart* const*>(arParts.data), arParts.size, pHeadPartsA, count);
-        uiNumHeadParts = static_cast<uint8_t>(count);
-    }
+static inline PlayerCharacter* GetPlayerSingleton() {
+    return (PlayerCharacter*)pPlayer;
 }
 
-// src: PC_PDB_2019 0x1405b9e50
-void TESNPC::RemoveHeadType(BGSHeadPart::HeadPartType aeType)
-{
-    BGSHeadPart* pRemovedPart = GetHeadPart(aeType);
+static inline float ActorGetTimer(Actor* a) {
+    AIProcess* p = At<AIProcess*>(a, 0x300);
+    return p->GetGreetingTimer();
+}
 
-    BSScrapArray<BGSHeadPart*> temparray(uiNumHeadParts);
-    for (uint32_t i = 0; i < uiNumHeadParts; ++i) {
-        if (pRemovedPart && (pRemovedPart == pHeadPartsA[i] || pRemovedPart->ExtraParts.GetItemIndex(pHeadPartsA[i]) != -1))
-            continue;
-        temparray.Add(pHeadPartsA[i]);
+static inline int SelectGreetingTopic(TESObjectREFR* apItemActivated, void*& toPlayer, void*& fromPlayer) {
+    int topic = 0x76;
+    toPlayer = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 7, topic, pPlayer, apItemActivated, 0, 0, 0);
+    fromPlayer = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 7, topic, apItemActivated, pPlayer, 0, 0, 0);
+    if (!toPlayer ||
+        (fromPlayer &&
+         At<uint8_t>(At<void*>(At<void*>(fromPlayer, 0x20), 0x40), 0xf6) >
+             At<uint8_t>(At<void*>(At<void*>(toPlayer, 0x20), 0x40), 0xf6)))
+        topic = 0x58;
+    return topic;
+}
+
+// src: PC_PDB_2019 0x1405b6050
+bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef, TESBoundObject* apObjecttoGet,
+                      int aicount) {
+    Actor* activator = apActionRef ? GetAsActor(apActionRef) : 0;
+    Actor* target = apItemActivated ? GetAsActor(apItemActivated) : 0;
+    if (target && activator && At<void*>(activator, 0x300) && (Actor_IsSneaking(activator) || Actor_CanBeActivated(target)) &&
+        !Bit(At<uint32_t>(target, 0x440), 3)) {
+
+    AIProcess* process = At<AIProcess*>(target, 0x300);
+    if (!process) return false;
+    if (process->GetCommandingActor().iBits != 0 && !VFn<bool (*)(Actor*, int)>(target, 0xc0)(target, 0)) return false;
+    if (At<uint32_t>(target, 0x378) == 0 && AIProcess_GetFadeState(process) != 0) return false;
+    TESPackage* activatorPackage = AIProcess_GetPackageThatIsRunning_2(At<void*>(activator, 0x300));
+    TESPackage* targetPackage = AIProcess_GetPackageThatIsRunning_2(process);
+    if (activator == TESObjectREFR::pPlayerRefr && !VFn<bool (*)(Actor*, int)>(target, 0xc0)(target, 0)) {
+        AIProcess_SetDefaultHeadTrackTarget(At<void*>(activator, 0x300), activator, target);
+        AIProcess_SetPlayerActivated(process, true);
     }
-
-    uint32_t uiusedFlags = 0;
-    BSScrapArray<BGSHeadPart*> flattenedHeadPartsA;
-    {
-        TESNPCHelper::MergeHeadPartsFunctor doMergeHeadParts = { &flattenedHeadPartsA, &uiusedFlags };
-        BGSHeadPart** pBuffer = static_cast<BGSHeadPart**>(temparray.data);
-        uint32_t uiCount = temparray.size;
-        BGSHeadPart** it = uiCount == 0 ? 0 : pBuffer;
-        BGSHeadPart** itEnd = 0;
-        if (uiCount)
-            itEnd = pBuffer + uiCount;
-        for (; it != itEnd; ++it) {
-            if (doMergeHeadParts(*it) != BSContainer::kContinue)
-                break;
+    if (target == pPlayer && (At<uint8_t>((PlayerCharacter*)pPlayer, 0xdfc) & 8)) {
+        if (Bit(At<uint32_t>(target, 0x2d0), 30) && Actor_IsAlarmed(target)) {
+            AIProcess_SetLastTimeProcessed(process, Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar) - real_3f800000, true);
+        }
+        return false;
+    }
+    if (!VFn<bool (*)(Actor*, int)>(target, 0xc0)(target, 0)) {
+        if (LifeState(target) == 3) return false;
+        if (Bit(At<uint32_t>(target, 0x2d0), 31)) return false;
+        if (Actor_IsFleeing(target) && !Bit(At<uint32_t>(target, 0x43c), 1)) {
+            void* owner = At<void*>(target, 0x328);
+            if (!owner) return false;
+            if (!CombatController_IsActoraCombatTarget(owner, pPlayer)) return false;
         }
     }
 
-    ClearHeadParts();
-    CopyHeadPartsFrom(flattenedHeadPartsA);
-}
-}   // namespace ns_TESNPC_RemoveHeadType
-#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+    void* furniture = ExtraDataList_GetPackageExtra(At<void*>(activator, 0x100));
+    if (activator != pPlayer && furniture && At<uint8_t>(furniture, 0x24) == 0xf) {
+        void* actExtra = At<void*>(activator, 0x100);
+        uint32_t slot;
+        ExtraDataList_SetPackageExtra(actExtra, furniture, 4, ExtraDataList_GetPackageExtraTarget(At<void*>(target, 0x100), &slot), true,
+                      true, false);
+        if (TESPackage_GetOncePerDay(furniture)) Actor_SetRunOnceExtraPackage(activator, furniture, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
+        AIProcess_PackageDone(At<void*>(target, 0x300), activator, furniture);
+        VFn<void (*)(Actor*, uint32_t)>(target, 0xd)(target, 0x80000000);
+    }
+    if (activator != pPlayer && At<void*>(activator, 0x300)) AIProcess_SetTargetActivated(At<void*>(activator, 0x300), true);
 
-// @f4 0x1405c7a40
-#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_01f69bba_TESBoundObject_bool {
-#define BSTARRAY_SPECIAL_MEMBERS
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
+    if ((VFn<bool (*)(Actor*)>(target, 0xfe)(target) && LifeState(target) != 7 && !Actor_IsKnockedOut(target)) ||
+        (LifeState(target) == 7 && !Bit(At<uint32_t>(target, 0x43c), 9))) {
+        if (activator == TESObjectREFR::pPlayerRefr) AIProcess_SetPlayerActivated(process, false);
+        return true;
+    }
 
-class TESBoundObject;
-class TESNPC {
-public:
-  class InstanceData;
-};
-struct BlockHeader {
-  unsigned length : 24, id : 8;
-};
-class BSDataBufferHeapAllocator;
-template <unsigned N, class Alloc> class BSTDataBuffer {
-public:
-  char *pBuffer;
-  unsigned uiSize;
-  template <class T> unsigned Elements(unsigned id, const T *&values) const {
-    const BlockHeader *headers =
-        pBuffer ? reinterpret_cast<const BlockHeader *>(pBuffer + uiSize) : 0;
-    if (headers) {
-      unsigned offset = 0;
-      for (unsigned i = 0; i < N; ++i, ++headers) {
-        if (headers->id == id) {
-          values = reinterpret_cast<const T *>(pBuffer + offset);
-          return headers->length / sizeof(T);
+    void* sub = &At<uint8_t>(target, 0x128);
+    uint32_t mood = VFn<uint32_t (*)(void*)>(sub, 0x24)(sub);
+    if (activator == pPlayer && !(mood == 0 || mood == 3 || mood == 7)) return true;
+    if (LifeState(target) == 4) return false;
+
+    if (VFn<bool (*)(Actor*, int)>(target, 0xc0)(target, 0) &&
+        !(LifeState(target) == 7 && Bit(At<uint32_t>(target, 0x43c), 9))) {
+        if (activator == pPlayer) {
+            void* race = At<void*>(this, 0x1b8);
+            if (race && At<void*>(race, 0x3c8)) BGSAudio_PlayOneShot_BGSSoundDescriptorForm(At<void*>(race, 0x3c8), 0, &At<uint8_t>(apItemActivated, 0xd0), 0);
+            ContainerMenu_OpenContainerMenu(target, 0, 0);
+            BSTEventSource_MenuOpenCloseEvent_RegisterSink(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->menuEvents, &At<uint8_t>(this, 0x218));
+        } else if (apObjecttoGet && !dynamic_cast<TESNPC*>(apObjecttoGet)) {
+            RemoveItemData data(apObjecttoGet, aicount, 4, activator);
+            data.PushZero();
+            apItemActivated->RemoveItem(data);
         }
-        if (headers->id == 255)
-          break;
-        offset += headers->length;
-      }
+        return true;
     }
-    values = 0;
-    return 0;
-  }
-};
 
-namespace BGSMod {
-namespace Property {
-struct Mod {
-  uint64_t Data;
-  unsigned uiTarget : 11, eOp : 2, eType : 3;
-  short sStep;
-};
-} // namespace Property
-class Container : public BSTDataBuffer<2, BSDataBufferHeapAllocator> {
-public:
-  template <class F> __forceinline int VisitProperties(const F &fn) const {
-    const Property::Mod *props;
-    unsigned count = Elements(1, props);
-    int result = 1;
-    for (unsigned i = 0; result == 1 && i < count; ++i)
-      result = fn(props[i]);
-    return result;
-  }
-};
-namespace Template {
-class Item {
-public:
-  char fullName[16];
-  Container properties;
-};
-} // namespace Template
-namespace Attachment {
-class Mod : public TESForm {
-public:
-  bool HasFormFlag(unsigned bit) const { return (iFormFlags >> bit) & 1; }
-  char descriptiveComponents[0x88 - 0x20];
-  Container properties;
-  char attachmentKeywords[0xc2 - 0x98];
-  unsigned char cTargetFormType, cMaxRank, cLvlsPerTierScaledOffset;
-  char cPriority;
-};
-} // namespace Attachment
-} // namespace BGSMod
-
-struct ObjectIndexData {
-  unsigned objectID;
-  unsigned char index, rank, disabled;
-};
-class PriorityArray : public BSTArray<char, BSScrapArrayAllocator> {
-public:
-  PriorityArray() {
-    InitialReserve(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(this), 32,
-                   1);
-  }
-  void Add(char value) {
-    unsigned i = AddUninitialized(
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(this), capacity, 1);
-    new (static_cast<char *>(data) + i) char(value);
-  }
-  ~PriorityArray() {
-    if (data) {
-      Deallocate();
-      size = 0;
-    }
-  }
-};
-struct TESNPCModPriorityCollector {
-  PriorityArray &priorities;
-};
-struct PriorityVisit {
-  bool &skipFlagged;
-  TESNPCModPriorityCollector &collector;
-};
-extern BGSMod::Attachment::Mod *BGSObjectInstanceExtra_GetModFromID(unsigned);
-class BGSObjectInstanceExtra : public BSExtraData {
-public:
-  const BSTDataBuffer<1, BSDataBufferHeapAllocator> *pValues;
-  unsigned short usItemIndex;
-  const BGSMod::Template::Item *GetItem(const TESBoundObject &) const;
-  template <class F> __forceinline void VisitModIndices(const F &fn) const {
-    if (pValues) {
-      const ObjectIndexData *mods;
-      unsigned count = pValues->Elements(0, mods);
-      for (unsigned i = 0; i < count; ++i) {
-        BGSMod::Attachment::Mod *mod = BGSObjectInstanceExtra_GetModFromID(mods[i].objectID);
-        if (mod && !fn(*mod, mods[i]))
-          break;
-      }
-    }
-  }
-  template <class F> __forceinline void VisitMods(const F &fn) const {
-    VisitModIndices(
-        [&fn](BGSMod::Attachment::Mod &mod,
-              const ObjectIndexData &entry) -> int { return fn(mod, entry); });
-  }
-  template <class F>
-  __forceinline void VisitActiveMods(const F &fn, bool skipFlagged) const {
-    VisitMods([&skipFlagged, &fn](BGSMod::Attachment::Mod &mod,
-                                  const ObjectIndexData &entry) -> int {
-      if (!entry.disabled && !(skipFlagged && mod.HasFormFlag(7)))
-        return fn(mod, entry.rank);
-      return 1;
-    });
-  }
-  template <class Functor>
-  void ForEachObjectModPropertyModAndRank(const Functor &arFunctor,
-                                          const TESBoundObject *apObject,
-                                          bool abInOpOrder) const;
-};
-extern void BGSObjectInstanceExtra_ForEachModIndexData_lambda_b05b8bcf(const BGSObjectInstanceExtra *,
-                          PriorityVisit *const &);
-extern BGSMod::Template::Item *BGSMod_Template_Item_GetParentItem(const BGSMod::Template::Item *);
-struct NPCPropertyHandler {
-  void (*apply)(TESNPC::InstanceData &, const BGSMod::Property::Mod &,
-                const TESBoundObject *, unsigned char);
-  char metadata[40];
-};
-extern NPCPropertyHandler BGSMod_Property_Bridge_TESNPC_InstanceData_PropertyA[];
-struct ApplyNPCProperty {
-  TESNPC::InstanceData *const &data;
-  const TESBoundObject *const &object;
-};
-template <class Functor> struct PropertyVisitor {
-  unsigned &filter;
-  bool &foundAdd, &foundMul;
-  const Functor &functor;
-  const BGSMod::Attachment::Mod *&currentMod;
-  unsigned char &currentRank;
-  int operator()(const BGSMod::Property::Mod &prop) const {
-    if (filter != 3) {
-      if (prop.eOp == 1)
-        foundAdd = true;
-      else if (prop.eOp == 2)
-        foundMul = true;
-      if (filter != 3 && prop.eOp != filter)
-        return 1;
-    }
-    unsigned char rank = currentRank;
-    if (currentMod && currentMod->cTargetFormType &&
-        currentMod->cTargetFormType != 45)
-      return 1;
-    unsigned target = prop.uiTarget;
-    if (target < 6) {
-      const NPCPropertyHandler &handler = BGSMod_Property_Bridge_TESNPC_InstanceData_PropertyA[target];
-      if (handler.apply)
-        handler.apply(*functor.data, prop, functor.object, rank);
-    }
-    return 1;
-  }
-};
-extern int BGSMod_Container_ForEachPropertyMod_lambda_fee5c5e4(const BGSMod::Container *,
-                         const PropertyVisitor<ApplyNPCProperty> &);
-// The callable holds references to the instance-data and bound-object pointers.
-// src: PC_PDB_2019 0x1405c7a40
-template <>
-void BGSObjectInstanceExtra::ForEachObjectModPropertyModAndRank<
-    ApplyNPCProperty>(const ApplyNPCProperty &arFunctor,
-                      const TESBoundObject *apObject, bool abInOpOrder) const {
-  if (!pValues && usItemIndex == 0xffff)
-    return;
-  const BGSMod::Attachment::Mod *pcurrentmod = 0;
-  unsigned char ccurrentrank = 1;
-  bool bfoundadd = false, bfoundmul = false;
-  unsigned efilter = abInOpOrder ? 0 : 3;
-  PropertyVisitor<ApplyNPCProperty> propvisitor = {
-      efilter, bfoundadd, bfoundmul, arFunctor, pcurrentmod, ccurrentrank};
-  PriorityArray priorityA;
-  priorityA.Add(0);
-  if (abInOpOrder) {
-    bool skipFlagged = true;
-    TESNPCModPriorityCollector collector = {priorityA};
-    PriorityVisit visit = {skipFlagged, collector};
-    PriorityVisit *visitor = &visit;
-    BGSObjectInstanceExtra_ForEachModIndexData_lambda_b05b8bcf(this, visitor);
-  }
-  for (unsigned i = 0; i < priorityA.size;) {
-    char cpri = static_cast<const char *>(priorityA.data)[i++];
-    efilter = abInOpOrder ? 0 : 3;
-    for (unsigned pass = 0; pass < 3;) {
-      if (apObject && !cpri) {
-        for (const BGSMod::Template::Item *item = GetItem(*apObject); item;
-             item = BGSMod_Template_Item_GetParentItem(item)) {
-          item->properties.VisitProperties(propvisitor);
+    void* base = Actor_GetCurrentPackage(activator);
+    if (At<ActorStateFlags>(target, 0x130).nLifeState != 6 &&
+        At<ActorStateFlags>(target, 0x130).nLifeState != 7 &&
+        !Bit(At<uint32_t>(target, 0x2d0), 31)) {
+        if (activator != pPlayer && Actor_GetShouldAttackActor(activator, target, (char)0xff)) {
+            if (AIProcess_EnterCombat(At<void*>(activator, 0x300), activator, target, 0)) return true;
+        } else if (!Bit(At<uint32_t>(target, 0x2d0), 30) && Actor_GetShouldAttackActor(target, activator, (char)0xff) &&
+                   !Actor_IsSneaking(activator) && AIProcess_EnterCombat(At<void*>(target, 0x300), target, activator, 0)) {
+            return true;
         }
-      }
-      VisitActiveMods(
-          [&](BGSMod::Attachment::Mod &attachment,
-              unsigned char newRank) -> int {
-            if (!abInOpOrder || attachment.cPriority == cpri) {
-              pcurrentmod = &attachment;
-              ccurrentrank = newRank;
-              BGSMod_Container_ForEachPropertyMod_lambda_fee5c5e4(&attachment.properties, propvisitor);
-              pcurrentmod = 0;
-              ccurrentrank = 1;
+    }
+
+    if (activator != TESObjectREFR::pPlayerRefr &&
+        !(target == TESObjectREFR::pPlayerRefr && base &&
+          (TESPackage_IsInterruptPackage(base) || At<uint8_t>(base, 0x24) == 0 || At<uint8_t>(base, 0x24) == 9))) {
+        if (apObjecttoGet && !dynamic_cast<TESNPC*>(apObjecttoGet)) {
+            RemoveItemData data(apObjecttoGet, aicount, 1, activator);
+            data.PushZero();
+            target->RemoveItem(data);
+            ObjectInstance objInstance;
+            BGSObjectInstance_ctor_TESForm(&objInstance, apObjecttoGet, 0);
+            Actor_PickpocketAlarm(activator, target, &objInstance, aicount);
+        } else if (base && At<uint8_t>(base, 0x24) == 2) {
+            AIProcess_AddToProcedureIndexRunning(At<void*>(activator, 0x300), activator, 2);
+        }
+        return true;
+    }
+
+    if (activator == pPlayer && Actor_IsSneaking(pPlayer) && !Bit(At<uint32_t>(target, 0x2d0), 26) &&
+        !Actor_GetGhost(target) && !Bit(At<uint32_t>(target, 0x43c), 1)) {
+        if (!Actor_GetAllowPickpocket(target)) return true;
+        if (Actor_IsAngryWithPlayer(target) || (!Actor_IsKnockedOut(target) && AIProcess_GetPickpocketed(At<void*>(target, 0x300)))) {
+            void* name = &At<uint8_t>(Actor_GetNPC(target), 0x120);
+            const char* text = VFn<const char* (*)(void*)>(name, 8)(name);
+            char strTemp[0x104];
+            FormatTextBuffer(strTemp, 0x104, "%s%s", text ? text : str_empty, sNoPickpocketAgain_uValue_str);
+            SendHUDMessage_ShowHUDMessage(strTemp, 0, true, true);
+            return false;
+        }
+        ContainerMenu_OpenContainerMenu(target, 2, 0);
+        return true;
+    }
+
+    if (Actor_IsKnockedOut(target)) return true;
+    if (PlayerCharacter_GetActorDoingPlayerCommand(pPlayer) == target) return true;
+    if (!Actor_CanTalk(target)) return true;
+
+    void* toPlayer;
+    void* fromPlayer;
+    int topic = SelectGreetingTopic(apItemActivated, toPlayer, fromPlayer);
+
+    bool bGreeted = false;
+    if (!toPlayer) {
+        if (apActionRef == TESObjectREFR::pPlayerRefr &&
+            (!VFn<bool (*)(Actor*)>(target, 0x4e)(target) || VFn<void* (*)(Actor*)>(target, 0x5c)(target))) {
+            if (!(ActorGetTimer(pPlayer) > 0.0f) || IsPlayerTarget(target)) {
+                bGreeted = true;
+            } else {
+                PlayerCharacter* p = GetPlayerSingleton();
+                AIProcess* proc = At<AIProcess*>(p, 0x300);
+                if (proc->ProcessGreet(p, 7, topic, target, 0, false, false, false, false))
+                    bGreeted = true;
             }
-            return 1;
-          },
-          false);
-      if (!abInOpOrder)
-        break;
-      ++pass;
-      if (pass == 1 && !bfoundadd)
-        ++pass;
-      if (pass == 1)
-        efilter = 1;
-      else if (pass == 2) {
-        if (!bfoundmul)
-          break;
-        efilter = 2;
-      }
+        }
+    } else {
+        bGreeted = true;
     }
-  }
+
+    if (!bGreeted) {
+        if (activator == pPlayer) {
+            AIProcess_SetTalkingtoPC(At<void*>(target, 0x300), true);
+            if (!(AIProcess_GetAwarePlayerTimer(At<void*>(target, 0x300)) > 0.0f)) {
+                toPlayer = TESObjectREFR_GetTopicInfoForPlayerGreeting(target);
+                if (toPlayer && VFn<void* (*)(Actor*)>(pPlayer, 0x5c)(pPlayer) &&
+                    UsesFurniture(VFn<void* (*)(Actor*)>(pPlayer, 0x5c)(pPlayer)) &&
+                    TESTopicInfo_GetScene(toPlayer) &&
+                    TESTopicInfo_GetScene(toPlayer) != VFn<void* (*)(Actor*)>(pPlayer, 0x5c)(pPlayer))
+                    BGSScene_SetPlayerWalkAway(VFn<void* (*)(Actor*)>(pPlayer, 0x5c)(pPlayer), true);
+            }
+            DialogueItem greetDialogue;
+            bool started = false;
+            if (toPlayer && activator == pPlayer)
+                started = TESTopic_InitDialogueItem(At<void*>(toPlayer, 0x20), &greetDialogue, target, pPlayer, toPlayer, 0, 0);
+            AIProcess_SetTalkingtoPC(At<void*>(target, 0x300), false);
+            if (started && greetDialogue.FirstResponse() && DialogueItem_NextResponse(&greetDialogue)) {
+                if (target == pPlayer) {
+                    Actor_StartGreetingPlayer(activator, greetDialogue.pCurrentTopicInfo, true);
+                } else {
+                    Actor_ForceDetect(target, pPlayer, 0, real_bf800000);
+                    Actor_StartGreetingPlayer(target, greetDialogue.pCurrentTopicInfo, true);
+                }
+            } else if (activator == pPlayer) {
+                if (!Actor_IsPointSubmergedMoreThan(target, &At<uint8_t>(target, 0xd0), At<void*>(target, 0xb8), real_3f600000)) {
+                    Actor_InterruptAttack(activator);
+                    Actor_InterruptAttack(target);
+                    NiPointer<TESObjectREFR> sptarget = ResolveHandle(At<AIProcess*>(target, 0x300)->GetTarget());
+                    if (sptarget == pPlayer && targetPackage && targetPackage->type == 0) {
+                        if (targetPackage->GetIdles() && targetPackage->GetIdles()->size == 0)
+                            AIProcess_AddToProcedureIndexRunning(process, activator, 2);
+                        else
+                            AIProcess_AddToProcedureIndexRunning(process, target, 1);
+                    }
+                    Actor_InterruptCast(target, 0);
+                    Actor_StartGreetingPlayer(target, 0, true);
+                }
+            } else {
+                Actor_InterruptAttack(activator);
+                Actor_InterruptAttack(target);
+                if (activatorPackage->GetIdles() && activatorPackage->GetIdles()->size == 0)
+                    AIProcess_AddToProcedureIndexRunning(At<void*>(activator, 0x300), activator, 2);
+                else
+                    AIProcess_AddToProcedureIndexRunning(At<void*>(activator, 0x300), activator, 1);
+                VFn<void (*)(Actor*, bool, bool, int)>(activator, 0x52)(activator, true, true, 0);
+                Actor_InterruptCast(target, 0);
+            }
+        }
+    } else {
+        if (topic != 0x76 && IsPlayerTarget(target) && ActorGetTimer(pPlayer) > 0.0f) {
+            Actor_ForceDetect(target, pPlayer, 0, real_bf800000);
+            Actor_StartGreetingPlayer(target, fromPlayer, true);
+        } else {
+            VFn<void (*)(Actor*, int)>(target, 0x61)(target, 0);
+            VFn<void (*)(Actor*, int)>(pPlayer, 0x61)(pPlayer, 0);
+            PlayerCharacter* p = GetPlayerSingleton();
+            AIProcess* proc = At<AIProcess*>(p, 0x300);
+            if (!proc->ProcessGreet(p, 7, topic, apItemActivated, 0, false, false, false, false)) {
+                Actor_ForceDetect(target, pPlayer, 0, real_bf800000);
+                Actor_StartGreetingPlayer(target, fromPlayer, true);
+            } else {
+                At<uint8_t>((PlayerCharacter*)pPlayer, 0xe00) |= 0x40;
+                At<uint32_t>((PlayerCharacter*)pPlayer, 0xd78) = target->Actor_GetActorHandle().iBits;
+            }
+            AIProcess_SetGreetingTimer(At<void*>((PlayerCharacter*)pPlayer, 0x300), fPlayerGreetingSameActorTimer_uValue_str);
+            At<uint8_t>(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, 0x56) = 1;
+        }
+    }
+    return true;
+    }
+    return false;
 }
-}   // namespace ns_BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_01f69bba_TESBoundObject_bool
-#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_TESNPC_Activate
+#pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
+#pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")

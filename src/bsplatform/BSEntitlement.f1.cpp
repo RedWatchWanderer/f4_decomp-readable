@@ -203,7 +203,7 @@ struct StringSlice
     const char* m_data;
     size_t m_length;
 
-    FixedString128 bnet_JsonSubString_str_3() const;
+    FixedString128 bnet_JsonSubString_str() const;
 };
 
 }
@@ -212,7 +212,7 @@ uint32_t bnet_PlatformStringToEnum(const char* apPlatformName);
 
 uint32_t bnet_JsonSubString_str_caller(const bnet::StringSlice& arSlice)
 {
-    return bnet_PlatformStringToEnum(bnet::StringSlice(arSlice).bnet_JsonSubString_str_3().CStr());
+    return bnet_PlatformStringToEnum(bnet::StringSlice(arSlice).bnet_JsonSubString_str().CStr());
 }
 }   // namespace ns_bnet_JsonSubString_str_caller
 
@@ -257,7 +257,7 @@ struct TextRange
     const char* data;
     size_t length;
     TextRange(const TextRange& other) : data(other.data), length(other.length) {}
-    PlatformString bnet_JsonSubString_str_3() const;
+    PlatformString bnet_JsonSubString_str() const;
 };
 
 int bnet_PlatformStringToEnum(const char* name);
@@ -266,7 +266,7 @@ struct ParsePlatformName
 {
     int operator()(TextRange name) const
     {
-        return bnet_PlatformStringToEnum(name.bnet_JsonSubString_str_3().c_str());
+        return bnet_PlatformStringToEnum(name.bnet_JsonSubString_str().c_str());
     }
 };
 
@@ -341,7 +341,7 @@ typedef bnet::_impl::FixedString<128, 1, 1, bnet::_impl::StdAllocator<char> > Fi
 
 struct Source
 {
-    FixedString128 bnet_JsonSubString_str_3() const;
+    FixedString128 bnet_JsonSubString_str() const;
 };
 
 int bnet_PlatformStringToEnum(const char* apString);
@@ -353,7 +353,7 @@ struct Owner
 
 int Owner::bnet_JsonSubString_str_caller_2(const Source& arSource)
 {
-    return bnet_PlatformStringToEnum(arSource.bnet_JsonSubString_str_3().c_str());
+    return bnet_PlatformStringToEnum(arSource.bnet_JsonSubString_str().c_str());
 }
 }   // namespace ns_bnet_JsonSubString_str_caller_2
 
@@ -371,7 +371,7 @@ struct JsonSubString
 };
 
 extern "C" void (*bnet_impl_detail_ToValue_ctor_helper)(void*) throw();
-extern "C" void bnet_impl_detail_FixedString_Append_BSModsManager_12(FixedString*, const char*, uint64_t);
+extern "C" void bnet_impl_detail_FixedString_Append_128_uint64(FixedString*, const char*, uint64_t);
 extern "C" FixedString* std_Transform_helper(Context*, FixedString*, JsonSubString*) throw();
 
 static auto convert = [](Context* context, FixedString* temporary, JsonSubString* __restrict substring) -> FixedString*
@@ -434,7 +434,7 @@ struct FixedString
         else
         {
             auto t1 = other.buffer;
-            bnet_impl_detail_FixedString_Append_BSModsManager_12(this, t1, (other.length));
+            bnet_impl_detail_FixedString_Append_128_uint64(this, t1, (other.length));
         }
 
         other.length = 0;
@@ -467,10 +467,10 @@ FixedString* std_Transform(JsonSubString* first, JsonSubString* last, FixedStrin
 }   // namespace ns_std_Transform
 
 // @f4 0x142639c90
-namespace ns_std_Insertion_sort1_3 {
+namespace ns_std_Insertion_sort1_FixedString {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
-int bnet_impl_StringUtil_Compare_char_char_u_int64(const char* left, const char* right, size_t count);
+int bnet_impl_StringUtil_Compare_char_uint64(const char* left, const char* right, size_t count);
 
 namespace bnet {
 namespace _impl {
@@ -534,7 +534,7 @@ public:
 
     bool operator<(const FixedString& right) const
     {
-        return bnet_impl_StringUtil_Compare_char_char_u_int64(Data(), right.Data(), (std::min)(length + 1, right.length + 1)) < 0;
+        return bnet_impl_StringUtil_Compare_char_uint64(Data(), right.Data(), (std::min)(length + 1, right.length + 1)) < 0;
     }
 
 private:
@@ -583,10 +583,10 @@ private:
 // src: specialization in the Append symbol
 typedef bnet::_impl::_detail::FixedString<char, 10, true, true, bnet::_impl::StdAllocator<char> > String;
 
-String* std_Move_backward(String* first, String* last, String* result, std::bidirectional_iterator_tag);
+String* std_Move_backward_bnet(String* first, String* last, String* result, std::bidirectional_iterator_tag);
 
 // src: reasoned insertion sort over a range of fixed strings
-void std_Insertion_sort1_3(String* first, String* last)
+void std_Insertion_sort1_FixedString(String* first, String* last)
 {
     if (first == last)
         return;
@@ -597,7 +597,7 @@ void std_Insertion_sort1_3(String* first, String* last)
         String value = std::move(*next);
         if (value < *first)
         {
-            std_Move_backward(first, next, ++hole, std::bidirectional_iterator_tag());
+            std_Move_backward_bnet(first, next, ++hole, std::bidirectional_iterator_tag());
             *first = std::move(value);
         }
         else
@@ -608,10 +608,10 @@ void std_Insertion_sort1_3(String* first, String* last)
         }
     }
 }
-}   // namespace ns_std_Insertion_sort1_3
+}   // namespace ns_std_Insertion_sort1_FixedString
 
 // @f4 0x14263a020
-namespace ns_std_Make_heap_4 {
+namespace ns_std_Make_heap_FixedString {
 namespace bnet
 {
 namespace _impl
@@ -719,21 +719,21 @@ void bnet::_impl::StdAllocator<T>::deallocate(T* ptr, size_t count)
 
 typedef bnet::_impl::_detail::FixedString<char, 10, 1, 1, bnet::_impl::StdAllocator<char> > FixedStringT;
 
-void std_Adjust_heap_3(FixedStringT* apFirst, __int64 aiHole, __int64 aiBottom, FixedStringT&& arValue);
+void std_Adjust_heap_FixedString(FixedStringT* apFirst, __int64 aiHole, __int64 aiBottom, FixedStringT&& arValue);
 
-void std_Make_heap_4(FixedStringT* apFirst, FixedStringT* apLast, __int64* apDiff, FixedStringT* apValue)
+void std_Make_heap_FixedString(FixedStringT* apFirst, FixedStringT* apLast, __int64* apDiff, FixedStringT* apValue)
 {
     __int64 iBottom = apLast - apFirst;
     for (__int64 iHole = iBottom / 2; 0 < iHole;) {
         --iHole;
         FixedStringT kValue(std::move(*(apFirst + iHole)));
-        std_Adjust_heap_3(apFirst, iHole, iBottom, std::move(kValue));
+        std_Adjust_heap_FixedString(apFirst, iHole, iBottom, std::move(kValue));
     }
 }
-}   // namespace ns_std_Make_heap_4
+}   // namespace ns_std_Make_heap_FixedString
 
 // @f4 0x14263a560
-namespace ns_std_Pop_heap_0_3 {
+namespace ns_std_Pop_heap_0_FixedString {
 namespace bnet
 {
 namespace _impl
@@ -838,15 +838,15 @@ void bnet::_impl::StdAllocator<T>::deallocate(T* ptr, size_t count)
 
 typedef bnet::_impl::_detail::FixedString<char, 10, 1, 1, bnet::_impl::StdAllocator<char> > FixedStringT;
 
-void std_Adjust_heap_3(FixedStringT* apFirst, __int64 aiHole, __int64 aiBottom, FixedStringT&& arValue);
+void std_Adjust_heap_FixedString(FixedStringT* apFirst, __int64 aiHole, __int64 aiBottom, FixedStringT&& arValue);
 
-void std_Pop_heap_0_3(FixedStringT* apFirst, FixedStringT* apLast, FixedStringT* apValue)
+void std_Pop_heap_0_FixedString(FixedStringT* apFirst, FixedStringT* apLast, FixedStringT* apValue)
 {
     FixedStringT kValue(std::move(*(apLast - 1)));
     *(apLast - 1) = std::move(*apFirst);
-    std_Adjust_heap_3(apFirst, 0, (apLast - 1) - apFirst, std::move(kValue));
+    std_Adjust_heap_FixedString(apFirst, 0, (apLast - 1) - apFirst, std::move(kValue));
 }
-}   // namespace ns_std_Pop_heap_0_3
+}   // namespace ns_std_Pop_heap_0_FixedString
 
 // @f4 0x14263b140
 namespace ns_std_swap_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char {
@@ -960,7 +960,7 @@ void std_swap_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char(String& f
 
 // @f4 0x14263d430
 namespace ns_bnet_BuildUrl_helper {
-extern const char string_6[];
+extern const char str_u[];
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr);
 
 struct EntryRecord {
@@ -1021,8 +1021,8 @@ public:
 struct JsonWriter;
 void bnet_QueryArray_Open(JsonWriter* writer);
 void bnet_QueryArray_Close(JsonWriter* writer);
-void bnet_QueryArray_Push_char_bool(JsonWriter* writer, const char* text, bool escape);
-DynFixedString<0x20>* bnet_impl_detail_FixedString_format_3(DynFixedString<0x20>* out, const char* format, ...);
+void bnet_QueryArray_Push_bool(JsonWriter* writer, const char* text, bool escape);
+DynFixedString<0x20>* bnet_impl_detail_FixedString_format_32_1(DynFixedString<0x20>* out, const char* format, ...);
 
 struct JsonWriter {
     JsonWriter()
@@ -1051,8 +1051,8 @@ JsonWriter EntryList::bnet_BuildUrl_helper() const
     EntryRecord* finish = current + count;
     for (; current != finish; ++current) {
         DynFixedString<0x20> formatted;
-        DynFixedString<0x20>* result = bnet_impl_detail_FixedString_format_3(&formatted, string_6, current->value);
-        bnet_QueryArray_Push_char_bool(&writer, result->CStr(), false);
+        DynFixedString<0x20>* result = bnet_impl_detail_FixedString_format_32_1(&formatted, str_u, current->value);
+        bnet_QueryArray_Push_bool(&writer, result->CStr(), false);
     }
 
     bnet_QueryArray_Close(&writer);
@@ -1077,7 +1077,7 @@ struct Sha256Vec {
     unsigned char digest[32];
 };
 extern Sha256Vec sha256_test_data[2];
-void sha256_process_2(hash_state* c, const char* data, unsigned __int64 len);
+void sha256_process(hash_state* c, const char* data, unsigned __int64 len);
 int sha256_done(hash_state* c, unsigned char* out);
 
 int sha256_test()
@@ -1095,7 +1095,7 @@ int sha256_test()
         ctx.sha256.state[5] = 0x9b05688c;
         ctx.sha256.state[6] = 0x1f83d9ab;
         ctx.sha256.state[7] = 0x5be0cd19;
-        sha256_process_2(&ctx, sha256_test_data[i].in, strlen(sha256_test_data[i].in));
+        sha256_process(&ctx, sha256_test_data[i].in, strlen(sha256_test_data[i].in));
         sha256_done(&ctx, out);
         if (memcmp(out, sha256_test_data[i].digest, 32) != 0)
             return 5;
@@ -1251,15 +1251,15 @@ int sha256_compress(hash_state* md, unsigned char* buf) {
 namespace ns_sha224_done {
 struct hash_state;
 
-extern "C" void crypt_argchk_2(const char *expr, const char *file, int line);
+extern "C" void crypt_argchk(const char *expr, const char *file, int line);
 extern "C" int sha256_done_2(hash_state *, unsigned char *);
 
 int sha224_done(hash_state *md, unsigned char *out) {
     unsigned char tmp[28];
     if (md == 0)
-        crypt_argchk_2("md != NULL", "src\\hashes\\sha2\\sha224.c", 0x48);
+        crypt_argchk("md != NULL", "src\\hashes\\sha2\\sha224.c", 0x48);
     if (out == 0)
-        crypt_argchk_2("out != NULL", "src\\hashes\\sha2\\sha224.c", 0x49);
+        crypt_argchk("out != NULL", "src\\hashes\\sha2\\sha224.c", 0x49);
     int result = sha256_done_2(md, tmp);
     *(unsigned __int64 *)(out) = *(unsigned __int64 *)(tmp);
     *(unsigned __int64 *)(out + 8) = *(unsigned __int64 *)(tmp + 8);
@@ -1286,7 +1286,7 @@ struct HashCheckEntry {
 
 extern HashCheckEntry sha224_test_data[];
 
-void sha256_process_2(hash_state* state, const char* data, size_t length);
+void sha256_process(hash_state* state, const char* data, size_t length);
 int sha256_done_2(hash_state* state, uint8_t* digest);
 
 int sha224_test()
@@ -1309,7 +1309,7 @@ int sha224_test()
         state.state[5] = 0x68581511;
         state.state[6] = 0x64f98fa7;
         state.state[7] = 0xbefa4fa4;
-        sha256_process_2(&state, text, strlen(text));
+        sha256_process(&state, text, strlen(text));
         sha256_done_2(&state, digest);
         memcpy(computed, digest, 0x1c);
         if (memcmp(computed, entries[index].expected, 0x1c) != 0)
@@ -1334,7 +1334,7 @@ struct Sha1Vec {
     unsigned char pad[4];
 };
 extern Sha1Vec sha1_test_data[2];
-void sha1_process_2(Sha1Ctx* c, const char* data, unsigned __int64 len);
+void sha1_process(Sha1Ctx* c, const char* data, unsigned __int64 len);
 void sha1_done(Sha1Ctx* c, unsigned char* out);
 
 int sha1_test()
@@ -1349,7 +1349,7 @@ int sha1_test()
         ctx.h[4] = 0xc3d2e1f0;
         ctx.pos = 0;
         ctx.count = 0;
-        sha1_process_2(&ctx, sha1_test_data[i].in, strlen(sha1_test_data[i].in));
+        sha1_process(&ctx, sha1_test_data[i].in, strlen(sha1_test_data[i].in));
         sha1_done(&ctx, out);
         if (memcmp(out, sha1_test_data[i].digest, 20) != 0)
             return 5;
@@ -1544,7 +1544,7 @@ template <unsigned N>
 class InlineString {
 public:
     InlineString() : uiLength(0) { acBuffer[0] = 0; }
-    void bnet_impl_detail_FixedString_Append_6(const void* apText);   // assigns another string's text
+    void bnet_impl_detail_FixedString_Append_char_256_0(const void* apText);   // assigns another string's text
 
     unsigned __int64 uiReserved;
     unsigned __int64 uiLength;
@@ -1632,7 +1632,7 @@ void bnet_CallbackWrapper_Call_helper_3(const RefreshClosure* apThis, void* apOp
         if (auiError) {
             const void* pMessage = arInfo.acText;
             bnet::BNetErrorInfo kError(auiError);
-            kError.kMessage.bnet_impl_detail_FixedString_Append_6(pMessage);
+            kError.kMessage.bnet_impl_detail_FixedString_Append_char_256_0(pMessage);
             bnet_OnInternalError_operator_call(apThis->pUser->acObservers, kError);
             std::shared_ptr<SessionListener> spListener = apThis->pUser->bnet_UserProcessor_GetUser();
             if (spListener)
@@ -1682,11 +1682,11 @@ struct Context
     Manager* manager;
 };
 
-extern "C" const char string_2900[];
+extern "C" const char str_Session_was_expired_before_it_could_refr[];
 
 extern "C" uint64_t bnet_impl_StringUtil_CodePointLength_char(const char* text);
 extern "C" void bnet_OnInternalError_operator_call(Reporter* reporter, Report* report);
-extern "C" void bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_3(void* fixedString, const char* text, uint64_t value);
+extern "C" void bnet_impl_detail_FixedString_Append_char_256_0_uint64(void* fixedString, const char* text, uint64_t value);
 
 // src: PC_PDB_2019 0x14264a550
 void bnet_impl_StringUtil_CodePointLength_caller(Context* context, int64_t threshold, int64_t value)
@@ -1700,8 +1700,8 @@ void bnet_impl_StringUtil_CodePointLength_caller(Context* context, int64_t thres
         report->unk10 = 0;
         report->unk18 = 0;
 
-        uint64_t result = bnet_impl_StringUtil_CodePointLength_char(string_2900);
-        bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_3((uint8_t*)report + 8, string_2900, result);
+        uint64_t result = bnet_impl_StringUtil_CodePointLength_char(str_Session_was_expired_before_it_could_refr);
+        bnet_impl_detail_FixedString_Append_char_256_0_uint64((uint8_t*)report + 8, str_Session_was_expired_before_it_could_refr, result);
         bnet_OnInternalError_operator_call((Reporter*)((uint8_t*)context->manager + 0x1a8), report);
         context->flags->expired = 1;
     }
@@ -1713,7 +1713,7 @@ void bnet_impl_StringUtil_CodePointLength_caller(Context* context, int64_t thres
 }   // namespace ns_bnet_impl_StringUtil_CodePointLength_caller
 
 // @f4 0x142663640
-namespace ns_std_Insertion_sort1_4 {
+namespace ns_std_Insertion_sort1_ExternalIdAccountInfo {
 // bnet heap free hook (StdAllocator::deallocate)
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr);
 
@@ -1730,27 +1730,27 @@ namespace bnet
 	};
 }
 
-// bnet::DynFixedString<40>: heap vector, length, inline buffer (0x48 bytes); Append is bnet_impl_detail_FixedString_Append_3.
-class DynFixedString_1425ab850
+// bnet::DynFixedString<40>: heap vector, length, inline buffer (0x48 bytes); Append is bnet_impl_detail_FixedString_Append_40_uint64.
+class LocalDynFixedString
 {
 public:
-	DynFixedString_1425ab850(const DynFixedString_1425ab850& rhs) : m_length(0)
+	LocalDynFixedString(const LocalDynFixedString& rhs) : m_length(0)
 	{
 		m_buffer[0] = 0;
 		m_heap.clear();
-		bnet_impl_detail_FixedString_Append_3(rhs.c_str(), rhs.size());
+		bnet_impl_detail_FixedString_Append_40_uint64(rhs.c_str(), rhs.size());
 	}
 
-	DynFixedString_1425ab850& operator=(const DynFixedString_1425ab850& rhs)
+	LocalDynFixedString& operator=(const LocalDynFixedString& rhs)
 	{
 		m_length = 0;
 		m_buffer[0] = 0;
 		m_heap.clear();
-		bnet_impl_detail_FixedString_Append_3(rhs.c_str(), rhs.size());
+		bnet_impl_detail_FixedString_Append_40_uint64(rhs.c_str(), rhs.size());
 		return *this;
 	}
 
-	void bnet_impl_detail_FixedString_Append_3(const char* text, size_t length);   // Append
+	void bnet_impl_detail_FixedString_Append_40_uint64(const char* text, size_t length);   // Append
 
 	const char* c_str() const { return m_heap.capacity() ? m_heap.data() : m_buffer; }
 	size_t size() const { return m_length; }
@@ -1762,17 +1762,17 @@ private:
 };
 
 // bnet::DynFixedString<64> (0x60 bytes).
-class DynFixedString_142665bb0
+class DynFixedStringCopy
 {
 public:
-	DynFixedString_142665bb0(const DynFixedString_142665bb0& rhs) : m_length(0)
+	DynFixedStringCopy(const DynFixedStringCopy& rhs) : m_length(0)
 	{
 		m_buffer[0] = 0;
 		m_heap.clear();
 		Append(rhs.c_str(), rhs.size());
 	}
 
-	DynFixedString_142665bb0& operator=(const DynFixedString_142665bb0& rhs)
+	DynFixedStringCopy& operator=(const DynFixedStringCopy& rhs)
 	{
 		m_length = 0;
 		m_buffer[0] = 0;
@@ -1792,31 +1792,31 @@ private:
 	char m_buffer[64];                                      // 20
 };
 
-int bnet_impl_StringUtil_Compare_char_char(const char* lhs, const char* rhs);   // string compare
+int bnet_impl_StringUtil_Compare_char(const char* lhs, const char* rhs);   // string compare
 
 // Element of the heap (0xa8 bytes): two strings, ordered by the second.
-struct StringPair_142663960
+struct LocalStringPair
 {
-	bool operator<(const StringPair_142663960& rhs) const
+	bool operator<(const LocalStringPair& rhs) const
 	{
-		return bnet_impl_StringUtil_Compare_char_char(second.c_str(), rhs.second.c_str()) < 0;
+		return bnet_impl_StringUtil_Compare_char(second.c_str(), rhs.second.c_str()) < 0;
 	}
 
-	DynFixedString_1425ab850 first;     // 00
-	DynFixedString_142665bb0 second;    // 48
+	LocalDynFixedString first;     // 00
+	DynFixedStringCopy second;    // 48
 };
 
 // std::_Move_backward<StringPair*, StringPair*>(_First, _Last, _Dest, _Nonscalar_ptr_iterator_tag)
-StringPair_142663960* std_Move_backward_bnet_ExternalIdAccountInfo_bnet_ExternalIdAccountInfo(StringPair_142663960* _First, StringPair_142663960* _Last, StringPair_142663960* _Dest, std::_Nonscalar_ptr_iterator_tag);
+LocalStringPair* std_Move_backward_bnet_ExternalIdAccountInfo_bnet_ExternalIdAccountInfo(LocalStringPair* _First, LocalStringPair* _Last, LocalStringPair* _Dest, std::_Nonscalar_ptr_iterator_tag);
 
 // std::_Insertion_sort1<StringPair*, StringPair>: insertion sort [_First, _Last), using operator<
-void std_Insertion_sort1_4(StringPair_142663960* _First, StringPair_142663960* _Last)
+void std_Insertion_sort1_ExternalIdAccountInfo(LocalStringPair* _First, LocalStringPair* _Last)
 {
 	if (_First != _Last)
-		for (StringPair_142663960* _Next = _First; ++_Next != _Last; )
+		for (LocalStringPair* _Next = _First; ++_Next != _Last; )
 		{	// order next element
-			StringPair_142663960* _Next1 = _Next;
-			StringPair_142663960 _Val = std::move(*_Next);
+			LocalStringPair* _Next1 = _Next;
+			LocalStringPair _Val = std::move(*_Next);
 
 			if (_Val < *_First)
 			{	// found new earliest element, move to front
@@ -1826,7 +1826,7 @@ void std_Insertion_sort1_4(StringPair_142663960* _First, StringPair_142663960* _
 			}
 			else
 			{	// look for insertion point after first
-				for (StringPair_142663960* _First1 = _Next1;
+				for (LocalStringPair* _First1 = _Next1;
 					_Val < *--_First1;
 					_Next1 = _First1)
 					*_Next1 = std::move(*_First1);	// move hole down
@@ -1834,10 +1834,10 @@ void std_Insertion_sort1_4(StringPair_142663960* _First, StringPair_142663960* _
 			}
 		}
 }
-}   // namespace ns_std_Insertion_sort1_4
+}   // namespace ns_std_Insertion_sort1_ExternalIdAccountInfo
 
 // @f4 0x142663960
-namespace ns_std_Make_heap_5 {
+namespace ns_std_Make_heap_ExternalIdAccountInfo {
 // bnet heap free hook (StdAllocator::deallocate)
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr);
 
@@ -1854,18 +1854,18 @@ namespace bnet
 	};
 }
 
-// bnet::DynFixedString<40>: heap vector, length, inline buffer (0x48 bytes); Append is bnet_impl_detail_FixedString_Append_3.
-class DynFixedString_1425ab850
+// bnet::DynFixedString<40>: heap vector, length, inline buffer (0x48 bytes); Append is bnet_impl_detail_FixedString_Append_40_uint64.
+class LocalDynFixedString
 {
 public:
-	DynFixedString_1425ab850(const DynFixedString_1425ab850& rhs) : m_length(0)
+	LocalDynFixedString(const LocalDynFixedString& rhs) : m_length(0)
 	{
 		m_buffer[0] = 0;
 		m_heap.clear();
-		bnet_impl_detail_FixedString_Append_3(rhs.c_str(), rhs.size());
+		bnet_impl_detail_FixedString_Append_40_uint64(rhs.c_str(), rhs.size());
 	}
 
-	void bnet_impl_detail_FixedString_Append_3(const char* text, size_t length);   // Append
+	void bnet_impl_detail_FixedString_Append_40_uint64(const char* text, size_t length);   // Append
 
 	const char* c_str() const { return m_heap.capacity() ? m_heap.data() : m_buffer; }
 	size_t size() const { return m_length; }
@@ -1877,10 +1877,10 @@ private:
 };
 
 // bnet::DynFixedString<64> (0x60 bytes).
-class DynFixedString_142665bb0
+class DynFixedStringCopy
 {
 public:
-	DynFixedString_142665bb0(const DynFixedString_142665bb0& rhs) : m_length(0)
+	DynFixedStringCopy(const DynFixedStringCopy& rhs) : m_length(0)
 	{
 		m_buffer[0] = 0;
 		m_heap.clear();
@@ -1899,27 +1899,27 @@ private:
 };
 
 // Element of the heap (0xa8 bytes): two strings.
-struct StringPair_142663960
+struct LocalStringPair
 {
-	DynFixedString_1425ab850 first;     // 00
-	DynFixedString_142665bb0 second;    // 48
+	LocalDynFixedString first;     // 00
+	DynFixedStringCopy second;    // 48
 };
 
 // std::_Adjust_heap<StringPair*, ptrdiff_t, StringPair>
-void std_Adjust_heap_4(StringPair_142663960* _First, ptrdiff_t _Hole, ptrdiff_t _Bottom, StringPair_142663960&& _Val);
+void std_Adjust_heap_ExternalIdAccountInfo(LocalStringPair* _First, ptrdiff_t _Hole, ptrdiff_t _Bottom, LocalStringPair&& _Val);
 
 // std::_Make_heap<StringPair*, ptrdiff_t, StringPair>: make [_First, _Last) into a heap, using operator<
-void std_Make_heap_5(StringPair_142663960* _First, StringPair_142663960* _Last)
+void std_Make_heap_ExternalIdAccountInfo(LocalStringPair* _First, LocalStringPair* _Last)
 {
 	ptrdiff_t _Bottom = _Last - _First;
 	for (ptrdiff_t _Hole = _Bottom / 2; 0 < _Hole; )
 	{
 		--_Hole;
-		StringPair_142663960 _Val = std::move(*(_First + _Hole));
-		std_Adjust_heap_4(_First, _Hole, _Bottom, std::move(_Val));
+		LocalStringPair _Val = std::move(*(_First + _Hole));
+		std_Adjust_heap_ExternalIdAccountInfo(_First, _Hole, _Bottom, std::move(_Val));
 	}
 }
-}   // namespace ns_std_Make_heap_5
+}   // namespace ns_std_Make_heap_ExternalIdAccountInfo
 
 // @f4 0x142663f10
 namespace ns_std_Pop_heap_0_bnet_ExternalIdAccountInfo_bnet_ExternalIdAccountInfo {
@@ -1939,27 +1939,27 @@ namespace bnet
 	};
 }
 
-// bnet::DynFixedString<40>: heap vector, length, inline buffer (0x48 bytes); Append is bnet_impl_detail_FixedString_Append_3.
-class DynFixedString_1425ab850
+// bnet::DynFixedString<40>: heap vector, length, inline buffer (0x48 bytes); Append is bnet_impl_detail_FixedString_Append_40_uint64.
+class LocalDynFixedString
 {
 public:
-	DynFixedString_1425ab850(const DynFixedString_1425ab850& rhs) : m_length(0)
+	LocalDynFixedString(const LocalDynFixedString& rhs) : m_length(0)
 	{
 		m_buffer[0] = 0;
 		m_heap.clear();
-		bnet_impl_detail_FixedString_Append_3(rhs.c_str(), rhs.size());
+		bnet_impl_detail_FixedString_Append_40_uint64(rhs.c_str(), rhs.size());
 	}
 
-	DynFixedString_1425ab850& operator=(const DynFixedString_1425ab850& rhs)
+	LocalDynFixedString& operator=(const LocalDynFixedString& rhs)
 	{
 		m_length = 0;
 		m_buffer[0] = 0;
 		m_heap.clear();
-		bnet_impl_detail_FixedString_Append_3(rhs.c_str(), rhs.size());
+		bnet_impl_detail_FixedString_Append_40_uint64(rhs.c_str(), rhs.size());
 		return *this;
 	}
 
-	void bnet_impl_detail_FixedString_Append_3(const char* text, size_t length);   // Append
+	void bnet_impl_detail_FixedString_Append_40_uint64(const char* text, size_t length);   // Append
 
 	const char* c_str() const { return m_heap.capacity() ? m_heap.data() : m_buffer; }
 	size_t size() const { return m_length; }
@@ -1971,17 +1971,17 @@ private:
 };
 
 // bnet::DynFixedString<64> (0x60 bytes).
-class DynFixedString_142665bb0
+class DynFixedStringCopy
 {
 public:
-	DynFixedString_142665bb0(const DynFixedString_142665bb0& rhs) : m_length(0)
+	DynFixedStringCopy(const DynFixedStringCopy& rhs) : m_length(0)
 	{
 		m_buffer[0] = 0;
 		m_heap.clear();
 		Append(rhs.c_str(), rhs.size());
 	}
 
-	DynFixedString_142665bb0& operator=(const DynFixedString_142665bb0& rhs)
+	DynFixedStringCopy& operator=(const DynFixedStringCopy& rhs)
 	{
 		m_length = 0;
 		m_buffer[0] = 0;
@@ -2001,33 +2001,33 @@ private:
 	char m_buffer[64];                                      // 20
 };
 
-int bnet_impl_StringUtil_Compare_char_char(const char* lhs, const char* rhs);   // string compare
+int bnet_impl_StringUtil_Compare_char(const char* lhs, const char* rhs);   // string compare
 
 // Element of the heap (0xa8 bytes): two strings, ordered by the second.
-struct StringPair_142663960
+struct LocalStringPair
 {
-	bool operator<(const StringPair_142663960& rhs) const
+	bool operator<(const LocalStringPair& rhs) const
 	{
-		return bnet_impl_StringUtil_Compare_char_char(second.c_str(), rhs.second.c_str()) < 0;
+		return bnet_impl_StringUtil_Compare_char(second.c_str(), rhs.second.c_str()) < 0;
 	}
 
-	StringPair_142663960& bnet_ExternalIdAccountInfo_operator_assign(const StringPair_142663960& rhs);   // operator= (out of line)
+	LocalStringPair& bnet_ExternalIdAccountInfo_operator_assign(const LocalStringPair& rhs);   // operator= (out of line)
 
-	DynFixedString_1425ab850 first;     // 00
-	DynFixedString_142665bb0 second;    // 48
+	LocalDynFixedString first;     // 00
+	DynFixedStringCopy second;    // 48
 };
 
 // std::_Adjust_heap<StringPair*, ptrdiff_t, StringPair>
-void std_Adjust_heap_4(StringPair_142663960* _First, ptrdiff_t _Hole, ptrdiff_t _Bottom, StringPair_142663960&& _Val);
+void std_Adjust_heap_ExternalIdAccountInfo(LocalStringPair* _First, ptrdiff_t _Hole, ptrdiff_t _Bottom, LocalStringPair&& _Val);
 
 // std::_Pop_heap_0<StringPair*, StringPair>: pop *_First to *(_Last - 1) and reheap, using operator<
-void std_Pop_heap_0_bnet_ExternalIdAccountInfo_bnet_ExternalIdAccountInfo(StringPair_142663960* _First, StringPair_142663960* _Last)
+void std_Pop_heap_0_bnet_ExternalIdAccountInfo_bnet_ExternalIdAccountInfo(LocalStringPair* _First, LocalStringPair* _Last)
 {
-	StringPair_142663960 _Val = std::move(*(_Last - 1));
+	LocalStringPair _Val = std::move(*(_Last - 1));
 	// _Pop_heap(_First, _Last - 1, _Last - 1, _STD move(_Val), _Dist_type(_First)), inlined
-	StringPair_142663960* _Dest = _Last - 1;
+	LocalStringPair* _Dest = _Last - 1;
 	_Dest->bnet_ExternalIdAccountInfo_operator_assign(std::move(*_First));
-	std_Adjust_heap_4(_First, ptrdiff_t(0), ptrdiff_t((_Last - 1) - _First), std::move(_Val));
+	std_Adjust_heap_ExternalIdAccountInfo(_First, ptrdiff_t(0), ptrdiff_t((_Last - 1) - _First), std::move(_Val));
 }
 }   // namespace ns_std_Pop_heap_0_bnet_ExternalIdAccountInfo_bnet_ExternalIdAccountInfo
 
@@ -2060,7 +2060,7 @@ public:
 typedef std::vector<char, bnet::_impl::StdAllocator<char> > FixedStringBuffer;
 
 struct FixedString40;
-void bnet_impl_detail_FixedString_Append_3(FixedString40* pString, const char* pText, uint64_t uiLength);   // FixedString40 append
+void bnet_impl_detail_FixedString_Append_40_uint64(FixedString40* pString, const char* pText, uint64_t uiLength);   // FixedString40 append
 
 // bnet fixed string with 40 inline characters; its append routine has no symbol.
 struct FixedString40
@@ -2075,7 +2075,7 @@ struct FixedString40
         uiSize = 0;
         aStorage[0] = 0;
         kBuffer.clear();
-        bnet_impl_detail_FixedString_Append_3(this, kOther.c_str(), kOther.uiSize);
+        bnet_impl_detail_FixedString_Append_40_uint64(this, kOther.c_str(), kOther.uiSize);
         return *this;
     }
     const char* c_str() const { return kBuffer.capacity() != 0 ? kBuffer.data() : aStorage; }

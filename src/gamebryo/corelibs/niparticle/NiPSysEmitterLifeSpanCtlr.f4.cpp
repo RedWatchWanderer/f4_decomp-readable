@@ -8,19 +8,19 @@ struct Object {
     void* vtable;
 };
 
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern char NiPSysEmitterLifeSpanCtlr_vftable;
 void MemoryManager_UpdateInitState(char* manager, int* state);
 void* MemoryManager_Allocate(char* manager, size_t size, unsigned int alignment, bool aligned);
-void NiPSysModifierFloatCtlr_ctor_void(Object* object);
+void NiPSysModifierFloatCtlr_ctor(Object* object);
 
 // Sets the thread allocation tag for the scope and restores it on exit.
 struct AllocationTagScope {
     int previous;
-    AllocationTagScope(int tag) { previous = etMemContextS_2; etMemContextS_2 = tag; }
-    ~AllocationTagScope() { etMemContextS_2 = previous; }
+    AllocationTagScope(int tag) { previous = etMemContextS; etMemContextS = tag; }
+    ~AllocationTagScope() { etMemContextS = previous; }
 };
 
 // Allocates and constructs an object under a temporary allocation tag.
@@ -32,7 +32,7 @@ Object* NiPSysEmitterLifeSpanCtlr_CreateObject()
     }
     Object* object = static_cast<Object*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x60, 0, false));    Object* result = 0;
     if (object) {
-        NiPSysModifierFloatCtlr_ctor_void(object);
+        NiPSysModifierFloatCtlr_ctor(object);
         object->vtable = &NiPSysEmitterLifeSpanCtlr_vftable;
         result = object;
     }

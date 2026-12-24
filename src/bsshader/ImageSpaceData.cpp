@@ -260,7 +260,7 @@ void LightState::ImageSpaceData_SetBaseData(const LightParams& source) {
 
 // @f4 0x14284cd30
 namespace ns_ImageSpaceData_ApplyBaseModifier {
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 struct BlendParameters
 {
@@ -279,8 +279,8 @@ struct BlendState : BlendParameters
 void ImageSpaceData_ApplyBaseModifier(BlendState& state, const BlendParameters& scale,
                    const BlendParameters& offset, float amount)
 {
-    const unsigned int previousContext = etMemContextS_2;
-    etMemContextS_2 = 31;
+    const unsigned int previousContext = etMemContextS;
+    etMemContextS = 31;
 
     for (int i = 0; i < 9; ++i)
         state.channels[i] -= (state.channels[i] - (state.channels[i] * scale.channels[i] + offset.channels[i])) * amount;
@@ -294,7 +294,7 @@ void ImageSpaceData_ApplyBaseModifier(BlendState& state, const BlendParameters& 
     for (int i = 0; i < 3; ++i)
         state.weightedColor[i] += weight * scale.weightedColor[i];
 
-    etMemContextS_2 = previousContext;
+    etMemContextS = previousContext;
 }
 }   // namespace ns_ImageSpaceData_ApplyBaseModifier
 

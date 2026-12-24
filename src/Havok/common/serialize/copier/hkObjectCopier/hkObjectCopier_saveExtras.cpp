@@ -123,14 +123,14 @@ void objectCopierPadUp(hkStreamWriter* w, int pad = 16);
 int objectCopier_calcCArraySize(const hkClassMember* member);
 void writePodArray(hkOArchive& oa, const hkClassMember::Type mtype, int elemsize, int nelem, const void* startAddress);
 // saveCstring
-hkResult saveCstring_hkObjectCopier(const char* dataIn, int klassMemOffset, int extrasStart, hkOArchive& dataOut, hkRelocationInfo& fixups);
+hkResult saveCstring(const char* dataIn, int klassMemOffset, int extrasStart, hkOArchive& dataOut, hkRelocationInfo& fixups);
 // writeUlongArray
-void writeUlongArray_hkObjectCopier(hkOArchive& oa, int elemsize, int nelem, const void* startAddress);
+void writeUlongArray(hkOArchive& oa, int elemsize, int nelem, const void* startAddress);
 // min2<int>
 int min2_int(int a, int b);
 
 // hkClassClass
-extern const hkClass hkClassClass_2;
+extern const hkClass hkClassClass;
 
 namespace
 {
@@ -221,7 +221,7 @@ void hkObjectCopier::saveExtras(
                     const char* ptrTo = *static_cast<const char*const*>(addressIn);
                     if( ptrTo != 0 )
                     {
-                        saveCstring_hkObjectCopier(ptrTo, classStart + memberOut.getOffset(), extrasStart, dataOut, fixups);
+                        saveCstring(ptrTo, classStart + memberOut.getOffset(), extrasStart, dataOut, fixups);
                     }
                     break;
                 }
@@ -230,7 +230,7 @@ void hkObjectCopier::saveExtras(
                     const hkStringPtr& ptrTo = *static_cast<const hkStringPtr*>(addressIn);
                     if( ptrTo.cString() != 0 )
                     {
-                        saveCstring_hkObjectCopier(ptrTo, classStart + memberOut.getOffset(), extrasStart, dataOut, fixups);
+                        saveCstring(ptrTo, classStart + memberOut.getOffset(), extrasStart, dataOut, fixups);
                     }
                     break;
                 }
@@ -249,7 +249,7 @@ void hkObjectCopier::saveExtras(
                             int memOffsetOut = memberOut.getOffset() + i * m_layoutOut.getRules().m_bytesInPointer;
                             if( memberOut.getSubType() == hkClassMember::TYPE_CHAR )
                             {
-                                saveCstring_hkObjectCopier(static_cast<const char*>(ptrTo), classStart + memOffsetOut, extrasStart, dataOut, fixups);
+                                saveCstring(static_cast<const char*>(ptrTo), classStart + memOffsetOut, extrasStart, dataOut, fixups);
                             }
                             else
                             {
@@ -317,7 +317,7 @@ void hkObjectCopier::saveExtras(
                             {
                                 if ( cstringArray->data[i] != 0 )
                                 {
-                                    saveCstring_hkObjectCopier(cstringArray->data[i], arrayStart + i * m_layoutOut.getRules().m_bytesInPointer, extrasStart, dataOut, fixups);
+                                    saveCstring(cstringArray->data[i], arrayStart + i * m_layoutOut.getRules().m_bytesInPointer, extrasStart, dataOut, fixups);
                                 }
                             }
                         }
@@ -338,7 +338,7 @@ void hkObjectCopier::saveExtras(
                             {
                                 if ( stringPtrArray->data[i].cString() != 0 )
                                 {
-                                    saveCstring_hkObjectCopier(stringPtrArray->data[i], arrayStart + i * m_layoutOut.getRules().m_bytesInPointer, extrasStart, dataOut, fixups);
+                                    saveCstring(stringPtrArray->data[i], arrayStart + i * m_layoutOut.getRules().m_bytesInPointer, extrasStart, dataOut, fixups);
                                 }
                             }
                         }
@@ -390,7 +390,7 @@ void hkObjectCopier::saveExtras(
                                     fixups.addGlobal(
                                         arrayStart + vstart + m_layoutOut.getRules().m_bytesInPointer,
                                         const_cast<hkClass*>(varray->data[j].m_class),
-                                        &hkClassClass_2 );
+                                        &hkClassClass );
                                 }
                             }
                         }
@@ -399,7 +399,7 @@ void hkObjectCopier::saveExtras(
                             fixups.addLocal( classStart + memberOut.getOffset(), extrasStart + dataOut.getStreamWriter()->tell() );
                             if( memberOut.getSubType() == hkClassMember::TYPE_ULONG ) // array of Ulong type
                             {
-                                writeUlongArray_hkObjectCopier( dataOut,
+                                writeUlongArray( dataOut,
                                                 m_layoutOut.getRules().m_bytesInPointer,
                                                 carray->size, carray->data );
                             }
@@ -424,7 +424,7 @@ void hkObjectCopier::saveExtras(
                         fixups.addGlobal(
                             classStart + memberOut.getOffset(),
                             darray->klass,
-                            const_cast<hkClass*>(&hkClassClass_2), true );
+                            const_cast<hkClass*>(&hkClassClass), true );
 
                         int arrayStart = extrasStart + dataOut.getStreamWriter()->tell();
 
@@ -493,7 +493,7 @@ void hkObjectCopier::saveExtras(
                             fixups.addGlobal(
                                 classStart + memberOut.getOffset() + (2*i+1)*m_layoutOut.getRules().m_bytesInPointer,
                                 const_cast<void*>(vclass),
-                                &hkClassClass_2 );
+                                &hkClassClass );
                         }
                     }
 

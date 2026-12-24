@@ -4,7 +4,7 @@
 #include <new>
 
 // @f4 0x1416b0b30
-namespace ns_BSTDerivedCreator_Create_AnimationStanceData {
+namespace ns_BSTDerivedCreator_Create_AnimationBoneTransform {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -58,4 +58,4 @@ IAnimationStanceData* BSTDerivedCreator<BoneStanceData, IAnimationStanceData>::C
     void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BoneStanceData), 0, false);
     return new (storage) BoneStanceData;
 }
-}   // namespace ns_BSTDerivedCreator_Create_AnimationStanceData
+}   // namespace ns_BSTDerivedCreator_Create_AnimationBoneTransform

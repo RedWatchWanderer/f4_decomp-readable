@@ -5,7 +5,7 @@ template<class HsT> __forceinline void hs_nop(HsT) { }
 template<class HsT> __forceinline void hs_nopr(const HsT&) { }
 #include "f4_common.h"
 
-struct Lambda14277b460;
+struct Lambda;
 
 namespace BSScript {
 
@@ -44,7 +44,7 @@ public:
 namespace Internal {
 
 class CodeTasklet {
-    friend struct ::Lambda14277b460;
+    friend struct ::Lambda;
 private:
     int CompareVariables(const Variable& akVar1, const Variable& akVar2) const;
 };
@@ -52,7 +52,7 @@ private:
 }  // namespace Internal
 }  // namespace BSScript
 
-struct Lambda14277b460 {
+struct Lambda {
     const unsigned char* pbFindNone;
     const BSScript::Internal::CodeTasklet* pTasklet;
     const BSScript::Variable* pkTargetVar;
@@ -61,7 +61,7 @@ struct Lambda14277b460 {
 };
 
 // src: PC_PDB_2019 0x14277b460
-bool Lambda14277b460::operator()(const BSScript::Variable& arVar) const
+bool Lambda::operator()(const BSScript::Variable& arVar) const
 {
     int rawType = 0;
     return (*pbFindNone != 0

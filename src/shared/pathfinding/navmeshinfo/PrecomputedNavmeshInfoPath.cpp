@@ -29,47 +29,47 @@ void PrecomputedNavmeshInfoPathMap_dtor(void* apArg1)
 }   // namespace ns_PrecomputedNavmeshInfoPathMap_dtor
 
 // @f4 0x140755390
-namespace ns_lambda_bb642053_operator_call {
+namespace ns_PrecomputedNavmeshInfoPath_lambda_bb642053_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_bb642053_operator_call(uint32_t* key, uint64_t* value) {
+bool PrecomputedNavmeshInfoPath_lambda_bb642053_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_bb642053_operator_call
+}   // namespace ns_PrecomputedNavmeshInfoPath_lambda_bb642053_operator_call
 
 // @f4 0x140755410
-namespace ns_lambda_dbf33b2a_operator_call {
+namespace ns_PrecomputedNavmeshInfoPath_lambda_dbf33b2a_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_dbf33b2a_operator_call(uint32_t* key, uint64_t* value) {
+bool PrecomputedNavmeshInfoPath_lambda_dbf33b2a_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_dbf33b2a_operator_call
+}   // namespace ns_PrecomputedNavmeshInfoPath_lambda_dbf33b2a_operator_call
 
 // @f4 0x1407554e0
-namespace ns_lambda_de6c6672_operator_call {
+namespace ns_PrecomputedNavmeshInfoPath_lambda_de6c6672_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -81,27 +81,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_de6c6672_operator_call(void* context, Entry** item)
+bool PrecomputedNavmeshInfoPath_lambda_de6c6672_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_de6c6672_operator_call
+}   // namespace ns_PrecomputedNavmeshInfoPath_lambda_de6c6672_operator_call
 
 // @f4 0x140755530
-namespace ns_lambda_de6c6672_helper_func_cdecl {
+namespace ns_PrecomputedNavmeshInfoPath_lambda_de6c6672_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -109,50 +109,50 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_de6c6672_helper_func_cdecl(ManagedObject* const& object)
+bool PrecomputedNavmeshInfoPath_lambda_de6c6672_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_de6c6672_helper_func_cdecl
+}   // namespace ns_PrecomputedNavmeshInfoPath_lambda_de6c6672_helper_func_cdecl
 
 // @f4 0x1407555b0
-namespace ns_lambda_9f6f04dc_operator_call {
+namespace ns_PrecomputedNavmeshInfoPath_lambda_9f6f04dc_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_9f6f04dc_operator_call(void*, void** handle)
+bool PrecomputedNavmeshInfoPath_lambda_9f6f04dc_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_9f6f04dc_operator_call
+}   // namespace ns_PrecomputedNavmeshInfoPath_lambda_9f6f04dc_operator_call
 
 // @f4 0x1407555d0
-namespace ns_lambda_9f6f04dc_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_PrecomputedNavmeshInfoPath_lambda_9f6f04dc_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_9f6f04dc_helper_func_cdecl(void* const& item)
+bool PrecomputedNavmeshInfoPath_lambda_9f6f04dc_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_9f6f04dc_helper_func_cdecl
+}   // namespace ns_PrecomputedNavmeshInfoPath_lambda_9f6f04dc_helper_func_cdecl
 
 // @f4 0x140755630
 namespace ns_AddUnique_TESObjectREFR_BSTObjectArenaScrapAlloc_32_PrecomputedNavmeshInfoPath {
@@ -165,13 +165,13 @@ struct Arena {
 };
 
 // src: PC_PDB_2019 Find<TESObjectREFR const*,ArrayEqualFunctor,BSTObjectArenaScrapAlloc,...>
-int Find_PrecomputedNavmeshInfoPath_2(Arena* arena, const TESObjectREFR* const* value, uint32_t* outIndex);
+int Find_TESObjectREFR_PrecomputedNavmeshInfoPath(Arena* arena, const TESObjectREFR* const* value, uint32_t* outIndex);
 // src: PC_PDB_2019 BSTObjectArena<...>::Reserve
 const TESObjectREFR** BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_PrecomputedNavmeshInfoPath(Arena* arena);
 
 uint32_t AddUnique_TESObjectREFR_BSTObjectArenaScrapAlloc_32_PrecomputedNavmeshInfoPath(Arena& arObjectArena, const TESObjectREFR* const& arValue) {
     uint32_t index;
-    uint32_t result = Find_PrecomputedNavmeshInfoPath_2(&arObjectArena, &arValue, &index);
+    uint32_t result = Find_TESObjectREFR_PrecomputedNavmeshInfoPath(&arObjectArena, &arValue, &index);
     if (result == (uint32_t)-1) {
         result = arObjectArena.uiSize;
         const TESObjectREFR** slot = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_PrecomputedNavmeshInfoPath(&arObjectArena);
@@ -184,8 +184,8 @@ uint32_t AddUnique_TESObjectREFR_BSTObjectArenaScrapAlloc_32_PrecomputedNavmeshI
 }   // namespace ns_AddUnique_TESObjectREFR_BSTObjectArenaScrapAlloc_32_PrecomputedNavmeshInfoPath
 
 // @f4 0x1407556b0
-namespace ns_Find_PrecomputedNavmeshInfoPath {
-int32_t Find_PrecomputedNavmeshInfoPath(const void* self, const uint64_t* val, uint32_t startIdx) {
+namespace ns_Find_BSNavmeshInfo_PrecomputedNavmeshInfoPath {
+int32_t Find_BSNavmeshInfo_PrecomputedNavmeshInfoPath(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
@@ -198,7 +198,7 @@ int32_t Find_PrecomputedNavmeshInfoPath(const void* self, const uint64_t* val, u
     }
     return idx;
 }
-}   // namespace ns_Find_PrecomputedNavmeshInfoPath
+}   // namespace ns_Find_BSNavmeshInfo_PrecomputedNavmeshInfoPath
 
 // @f4 0x140755700
 namespace ns_Find_BSNavmeshInfo_BSScrapArrayAllocator_BSNavmeshInfo_PrecomputedNavmeshInfoPath {
@@ -229,7 +229,7 @@ int Find_BSNavmeshInfo_BSScrapArrayAllocator_BSNavmeshInfo_PrecomputedNavmeshInf
 }   // namespace ns_Find_BSNavmeshInfo_BSScrapArrayAllocator_BSNavmeshInfo_PrecomputedNavmeshInfoPath
 
 // @f4 0x140755750
-namespace ns_Find_PrecomputedNavmeshInfoPath_2 {
+namespace ns_Find_TESObjectREFR_PrecomputedNavmeshInfoPath {
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
 // src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct PointerBlock {
@@ -292,7 +292,7 @@ int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* val
     }
     return -1;
 }
-}   // namespace ns_Find_PrecomputedNavmeshInfoPath_2
+}   // namespace ns_Find_TESObjectREFR_PrecomputedNavmeshInfoPath
 
 // @f4 0x140755830
 namespace ns_TESWorldSpace_ForEachCell_ForEachReferenceFunc_FindRoadMarkersFunctor {
@@ -715,7 +715,7 @@ public:
     BSTArray<TESWorldSpace*> WorldSpaces;   // 758
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;   // TESDataHandler::pinstanceS
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // TESDataHandler::pinstanceS
 
 class TES {
 public:
@@ -726,12 +726,12 @@ public:
 template <>
 BSContainer::ForEachResult TES::TES_ForEachCell_ForEachReferenceFunc_FindRoadMarkersFunctor<ForEachReferenceFunc<FindRoadMarkersFunctor> >(const ForEachReferenceFunc<FindRoadMarkersFunctor>& arFunc, TESObjectCELL* apStartCell, TESWorldSpace* apStartWorld) {
     if (!apStartWorld) {
-        BSContainer::ForEachResult eInteriorResult = BSTSingletonSDMBase_pinstanceS_17->ForEachInteriorCell(arFunc, apStartCell);
+        BSContainer::ForEachResult eInteriorResult = BSTSingletonSDMBase_pinstanceS_TESDataHandler->ForEachInteriorCell(arFunc, apStartCell);
         if (eInteriorResult != BSContainer::kContinue)
             return eInteriorResult;
     }
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (TESWorldSpace* pWorld : BSTSingletonSDMBase_pinstanceS_17->WorldSpaces) {
+    for (TESWorldSpace* pWorld : BSTSingletonSDMBase_pinstanceS_TESDataHandler->WorldSpaces) {
         if (pWorld) {
             eResult = pWorld->TESWorldSpace_ForEachCell_ForEachReferenceFunc_FindRoadMarkersFunctor(arFunc, apStartCell);
             if (eResult == BSContainer::kStop)
@@ -743,7 +743,7 @@ BSContainer::ForEachResult TES::TES_ForEachCell_ForEachReferenceFunc_FindRoadMar
 }   // namespace ns_TES_ForEachCell_ForEachReferenceFunc_FindRoadMarkersFunctor
 
 // @f4 0x140755a20
-namespace ns_TESDataHandler_ForEachFormOfType_PrecomputedNavmeshInfoPath {
+namespace ns_TESDataHandler_ForEachFormOfType_TES {
 // One pointer list of the owner.
 struct ObjectList {
     BSTArrayHeapAllocator items;
@@ -776,7 +776,7 @@ struct ObjectVisitContext {
 int TESWorldSpace_ForEachCell_ForEachReferenceFunc_FindRoadMarkersFunctor(void* object, void* first, void* second);
 
 // src: reasoned name (visits every object of one list until the visitor returns 0)
-void TESDataHandler_ForEachFormOfType_PrecomputedNavmeshInfoPath(ObjectListOwner* owner, int listIndex, ObjectVisitContext* context)
+void TESDataHandler_ForEachFormOfType_TES(ObjectListOwner* owner, int listIndex, ObjectVisitContext* context)
 {
     ObjectList& list = owner->lists[listIndex];
     for (ObjectList::Iterator it = list.begin(), end = list.end(); it != end; ++it) {
@@ -787,10 +787,10 @@ void TESDataHandler_ForEachFormOfType_PrecomputedNavmeshInfoPath(ObjectListOwner
         }
     }
 }
-}   // namespace ns_TESDataHandler_ForEachFormOfType_PrecomputedNavmeshInfoPath
+}   // namespace ns_TESDataHandler_ForEachFormOfType_TES
 
 // @f4 0x140755ab0
-namespace ns_TESDataHandler_ForEachInteriorCell_ForEachReferenceFunc_FindRoadMarkersFunctor_TESObjectCELL {
+namespace ns_TESDataHandler_ForEachInteriorCell_FindRoadMarkersFunctor {
 // TESDataHandler::ForEachInteriorCell<ForEachReferenceFunc<`anonymous namespace'::CheckRefAgainstConditionsFunc> >
 // src: PC_PDB_2019 0x1405ea310
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
@@ -844,7 +844,7 @@ template <class F> BSContainer::ForEachResult TESDataHandler::ForEachInteriorCel
 }
 
 template BSContainer::ForEachResult TESDataHandler::ForEachInteriorCell<ForEachReferenceFunc<CheckRefAgainstConditionsFunc> >(const ForEachReferenceFunc<CheckRefAgainstConditionsFunc>&, TESObjectCELL*);
-}   // namespace ns_TESDataHandler_ForEachInteriorCell_ForEachReferenceFunc_FindRoadMarkersFunctor_TESObjectCELL
+}   // namespace ns_TESDataHandler_ForEachInteriorCell_FindRoadMarkersFunctor
 
 // @f4 0x140755b60
 namespace ns_TES_ForEachReference_FindRoadMarkersFunctor {
@@ -897,10 +897,10 @@ struct TESDataHandler {
     uint16_t interiorCellCount;
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 BSContainer::ForEachResult TES_ForEachReference_FindRoadMarkersFunctor(void* self, const FindRoadMarkersFunctor& functor, TESObjectCELL* startCell, TESWorldSpace* worldSpace) {
-    TESDataHandler* dh = BSTSingletonSDMBase_pinstanceS_17;
+    TESDataHandler* dh = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     const ForEachReferenceFunc<FindRoadMarkersFunctor> func = { &functor };
     BSContainer::ForEachResult result = BSContainer::kContinue;
 
@@ -926,7 +926,7 @@ BSContainer::ForEachResult TES_ForEachReference_FindRoadMarkersFunctor(void* sel
                 cellResult = cell->ForEachReference(functor);
             }
         }
-        dh = BSTSingletonSDMBase_pinstanceS_17;
+        dh = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
         if (cellResult != BSContainer::kContinue) {
             return cellResult;
         }
@@ -949,7 +949,7 @@ BSContainer::ForEachResult TES_ForEachReference_FindRoadMarkersFunctor(void* sel
 }   // namespace ns_TES_ForEachReference_FindRoadMarkersFunctor
 
 // @f4 0x140755d60
-namespace ns_BSScrapArray_BSNavmeshInfo_ctor_u_int {
+namespace ns_BSScrapArray_BSNavmeshInfo_ctor_PrecomputedNavmeshInfoPath {
 class BSNavmeshInfo;
 class ScrapHeap;
 
@@ -976,10 +976,10 @@ BSNavmeshInfoPtrScrapArray* BSNavmeshInfoPtrScrapArray::BSScrapArray(uint32_t co
     BSTArrayBase_InitialReserve(this, functor, count, sizeof(BSNavmeshInfo*));
     return this;
 }
-}   // namespace ns_BSScrapArray_BSNavmeshInfo_ctor_u_int
+}   // namespace ns_BSScrapArray_BSNavmeshInfo_ctor_PrecomputedNavmeshInfoPath
 
 // @f4 0x140755dd0
-namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_u_int {
+namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_PrecomputedNavmeshInfoPath {
 class BSNavmeshInfo;
 class ScrapHeap;
 
@@ -1006,7 +1006,7 @@ BSNavmeshInfoPtrScrapBSTArray* BSNavmeshInfoPtrScrapBSTArray::BSTArray(uint32_t 
     BSTArrayBase_InitialReserve(this, functor, count, sizeof(BSNavmeshInfo*));
     return this;
 }
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_u_int
+}   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_PrecomputedNavmeshInfoPath
 
 // @f4 0x140755e40
 namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_ctor_PrecomputedNavmeshInfoPath {
@@ -1178,8 +1178,8 @@ void TES_WorldspaceForEachCellFunctor_operator_call(Object* apThis, unsigned __i
 }   // namespace ns_TES_WorldspaceForEachCellFunctor_operator_call
 
 // @f4 0x140756160
-#pragma push_macro("BSTObjectArenaScrapAlloc_140756160")
-#pragma push_macro("BSTObjectArena_140756160")
+#pragma push_macro("LocalBSTObjectArenaScrapAlloc")
+#pragma push_macro("LocalBSTObjectArena")
 namespace ns_FindRoadMarkersFunctor_operator_call {
 // addr: 0x140756160
 // src: Fallout FindRoadMarkersFunctor::operator() (PC_PDB_2019 0x140756160)
@@ -1188,8 +1188,8 @@ namespace ns_FindRoadMarkersFunctor_operator_call {
 // Shared/Pathfinding/NavMeshInfo/PrecomputedNavmeshInfoPath.cpp
 
 class TESObjectREFR;
-#define BSTObjectArenaScrapAlloc_140756160 BSTObjectArenaScrapAlloc
-struct BSTObjectArenaScrapAlloc_140756160 {
+#define LocalBSTObjectArenaScrapAlloc BSTObjectArenaScrapAlloc
+struct LocalBSTObjectArenaScrapAlloc {
 };
 
 struct RefHdr {
@@ -1208,9 +1208,9 @@ struct ArenaIter {
 
 struct Functor;
 
-#define BSTObjectArena_140756160 BSTObjectArena
+#define LocalBSTObjectArena BSTObjectArena
 template <class T, class Alloc, int PageSize>
-class BSTObjectArena_140756160 {
+class LocalBSTObjectArena {
     friend struct Functor;
 public:
     char pad00[8];
@@ -1231,7 +1231,7 @@ public:
         return p;
     }
 
-    static bool Find(const BSTObjectArena_140756160* self, const ArenaIter& first, TESObjectREFR* apRef, unsigned int& aIdx)
+    static bool Find(const LocalBSTObjectArena* self, const ArenaIter& first, TESObjectREFR* apRef, unsigned int& aIdx)
     {
         TESObjectREFR** end = self->Fix(self->pEnd);
         ArenaIter it(first);
@@ -1259,7 +1259,7 @@ private:
     void* Reserve();
 };
 
-typedef BSTObjectArena_140756160<const TESObjectREFR*, BSTObjectArenaScrapAlloc_140756160, 32> Arena;
+typedef LocalBSTObjectArena<const TESObjectREFR*, LocalBSTObjectArenaScrapAlloc, 32> Arena;
 
 struct Functor {
     Arena* pArena;
@@ -1284,8 +1284,8 @@ int Functor::FindRoadMarkersFunctor_operator_call(TESObjectREFR* apRef)
     return 1;
 }
 }   // namespace ns_FindRoadMarkersFunctor_operator_call
-#pragma pop_macro("BSTObjectArenaScrapAlloc_140756160")
-#pragma pop_macro("BSTObjectArena_140756160")
+#pragma pop_macro("LocalBSTObjectArenaScrapAlloc")
+#pragma pop_macro("LocalBSTObjectArena")
 
 // @f4 0x140756260
 namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Add_PrecomputedNavmeshInfoPath {
@@ -1657,7 +1657,7 @@ void** BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Precompu
 }   // namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_PrecomputedNavmeshInfoPath
 
 // @f4 0x140756750
-namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_begin_void_PrecomputedNavmeshInfoPath {
+namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_begin_PrecomputedNavmeshInfoPath {
 struct Cursor {
     char* position;
     void* owner;
@@ -1698,20 +1698,20 @@ inline Cursor FilledCursor(Container* container)
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_begin_void_PrecomputedNavmeshInfoPath(Container* container, Cursor* result)
+Cursor* BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_begin_PrecomputedNavmeshInfoPath(Container* container, Cursor* result)
 {
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_begin_void_PrecomputedNavmeshInfoPath
+}   // namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_begin_PrecomputedNavmeshInfoPath
 
 // @f4 0x142a64d30
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PrecomputedNavmeshInfoPath {
 extern unsigned char EmptyIdentifierSC_PrecomputedNavmeshInfoPath[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_PrecomputedNavmeshInfoPath()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_PrecomputedNavmeshInfoPath, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PrecomputedNavmeshInfoPath, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PrecomputedNavmeshInfoPath

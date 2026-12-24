@@ -205,13 +205,13 @@ void BSParentVelocityModifier_CreateObject()
 }   // namespace ns_BSParentVelocityModifier_CreateObject
 
 // @f4 0x141cfc0e0
-namespace ns_BSParentVelocityModifier_ctor_void {
+namespace ns_BSParentVelocityModifier_ctor {
 // BSParentVelocityModifier::BSParentVelocityModifier  // src: PDB 1.10.155
 // Constructs a parent velocity modifier with zeroed history.
 
 extern const unsigned char BSParentVelocityModifier_vftable[];     // BSParentVelocityModifier vftable  // src: PDB 1.10.155
 
-void NiPSysModifier_ctor_void(void* object);               // NiPSysModifier::NiPSysModifier  // src: PDB 1.10.155
+void NiPSysModifier_ctor(void* object);               // NiPSysModifier::NiPSysModifier  // src: PDB 1.10.155
 
 struct NiPoint3                                 // src: PDB 1.10.155
 {
@@ -227,7 +227,7 @@ struct NiPoint3                                 // src: PDB 1.10.155
     }
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2;            // NiPoint3::ZERO  // src: PDB 1.10.155
+extern const NiPoint3 NiPoint3_ZERO;            // NiPoint3::ZERO  // src: PDB 1.10.155
 
 struct BSParentVelocityModifier                 // src: PDB 1.10.155
 {
@@ -244,16 +244,16 @@ struct BSParentVelocityModifier                 // src: PDB 1.10.155
 
 BSParentVelocityModifier* BSParentVelocityModifier_ctor(BSParentVelocityModifier* self)
 {
-    NiPSysModifier_ctor_void(self);
+    NiPSysModifier_ctor(self);
     self->m_uiOrder = 3000;
     self->vftable = BSParentVelocityModifier_vftable;
-    self->pntLast = NiPoint3_ZERO_2;
-    self->velLast = NiPoint3_ZERO_2;
+    self->pntLast = NiPoint3_ZERO;
+    self->velLast = NiPoint3_ZERO;
     *reinterpret_cast<__int64*>(&self->fTimeLast) = 0;
     self->fLastTimeDelta = 0.0f;
     return self;
 }
-}   // namespace ns_BSParentVelocityModifier_ctor_void
+}   // namespace ns_BSParentVelocityModifier_ctor
 
 // @f4 0x141cfc170
 namespace ns_BSParentVelocityModifier_ctor_char {
@@ -267,23 +267,23 @@ public:
 	const char* data;
 };
 
-// Stand-in for NiPSysModifier (src: RTTI); its constructor is NiPSysModifier_ctor_BSFixedString_u_int.
-class NiPSysModifier_ctor_BSFixedString_u_int_
+// Stand-in for NiPSysModifier (src: RTTI); its constructor is NiPSysModifier_ctor_BSFixedString.
+class NiPSysModifier_ctor_BSFixedString_
 {
 public:
-	NiPSysModifier_ctor_BSFixedString_u_int_(const BSFixedString& name, uint32_t order) throw();
-	virtual ~NiPSysModifier_ctor_BSFixedString_u_int_();
+	NiPSysModifier_ctor_BSFixedString_(const BSFixedString& name, uint32_t order) throw();
+	virtual ~NiPSysModifier_ctor_BSFixedString_();
 
 	char pad08[0x30 - 0x8];
 };
 
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
 #pragma pack(push, 4)
 // src: RTTI (class name)
-class BSParentVelocityModifier : public NiPSysModifier_ctor_BSFixedString_u_int_
+class BSParentVelocityModifier : public NiPSysModifier_ctor_BSFixedString_
 {
 public:
 	BSParentVelocityModifier(const char* name) throw();
@@ -297,12 +297,12 @@ public:
 #pragma pack(pop)
 
 BSParentVelocityModifier::BSParentVelocityModifier(const char* name) throw()
-	: NiPSysModifier_ctor_BSFixedString_u_int_(BSFixedString(name), 3000)
+	: NiPSysModifier_ctor_BSFixedString_(BSFixedString(name), 3000)
 {
-	a[0] = NiPoint3_ZERO_2;
+	a[0] = NiPoint3_ZERO;
 	a[1] = NiPoint3_ZERO_y;
 	a[2] = NiPoint3_ZERO_z;
-	b[0] = NiPoint3_ZERO_2;
+	b[0] = NiPoint3_ZERO;
 	b[1] = NiPoint3_ZERO_y;
 	b[2] = NiPoint3_ZERO_z;
 	pad34 = 0;
@@ -392,7 +392,7 @@ void BSParentVelocityModifier::Initialize(NiPSysData* apData, unsigned short aiN
 
 // @f4 0x141cfc510
 namespace ns_BSParentVelocityModifier_HandleReset {
-extern float NiPoint3_ZERO_2; // NiPoint3::ZERO
+extern float NiPoint3_ZERO; // NiPoint3::ZERO
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
@@ -409,7 +409,7 @@ public:
 // Virtual slot 42: clears the stored parent velocity.
 void BSParentVelocityModifier::HandleReset()
 {
-    velocity.x = NiPoint3_ZERO_2;
+    velocity.x = NiPoint3_ZERO;
     velocity.y = NiPoint3_ZERO_y;
     velocity.z = NiPoint3_ZERO_z;
 }

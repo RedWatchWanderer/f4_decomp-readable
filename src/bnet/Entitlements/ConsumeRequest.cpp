@@ -26,7 +26,7 @@ struct RequestString {
 };
 RequestString bnet_Entitlements_BuildUrl_2(unsigned product);
 struct RequestBodyWriter {
-    void bnet_impl_JsonBuilder_ObjectBegin_void();
+    void bnet_impl_JsonBuilder_ObjectBegin();
     void bnet_impl_JsonBuilder_AddKeyValue_char(const char* name, const char* value);
     void bnet_impl_JsonBuilder_ObjectEnd();
 };
@@ -48,7 +48,7 @@ public:
     virtual ~HttpRequest();
     void bnet_BaseHttpRequest_AddBNETKey();
     void bnet_BaseHttpRequest_AddFingerprint();
-    void bnet_BaseHttpRequest_AddUserToken_bnet_User(const void*);
+    void bnet_BaseHttpRequest_AddUserToken_User(const void*);
     void bnet_BaseHttpRequest_AddContentType(const char*);
 };
 typedef HttpRequest<Callback<ConsumeRequestResult,HttpResponseInfo> > ConsumeRequestBase;
@@ -65,11 +65,11 @@ ConsumeRequest::ConsumeRequest(const void* options, const void* service, unsigne
     : ConsumeRequestBase(4, service, bnet_Entitlements_BuildUrl_2(product).Data(), 2, callback, false)
 {
     bnet_BaseHttpRequest_AddBNETKey();
-    bnet_BaseHttpRequest_AddUserToken_bnet_User(options);
+    bnet_BaseHttpRequest_AddUserToken_User(options);
     bnet_BaseHttpRequest_AddFingerprint();
     bnet_BaseHttpRequest_AddContentType("application/json");
     if (consumptionSource && strlen(consumptionSource)) {
-        writer.bnet_impl_JsonBuilder_ObjectBegin_void();
+        writer.bnet_impl_JsonBuilder_ObjectBegin();
         writer.bnet_impl_JsonBuilder_AddKeyValue_char("consumptionSource", consumptionSource);
         writer.bnet_impl_JsonBuilder_ObjectEnd();
     }
@@ -145,7 +145,7 @@ public:
 
 }  // namespace bnet
 
-// The product details of a reply.  src: layout from its constructor (bnet_EntitlementsType_Entitlement_ctor_void)
+// The product details of a reply.  src: layout from its constructor (bnet_EntitlementsType_Entitlement_ctor)
 struct Unknown_Details {
     uint64_t uiUnk000;                              // 000
     bnet::_impl::StringData<0x38> kUnk008;          // 008
@@ -175,8 +175,8 @@ struct Object {
 };
 
 // The product, built by the SDK's out-of-line constructor.
-struct Unknown_Product_bnet_EntitlementsType_BaseMapping_ctor_void : Object {
-    Unknown_Product_bnet_EntitlementsType_BaseMapping_ctor_void();
+struct Unknown_Product_bnet_EntitlementsType_BaseMapping_ctor : Object {
+    Unknown_Product_bnet_EntitlementsType_BaseMapping_ctor();
 };
 
 // Copies a product (its out-of-line assignment).
@@ -204,7 +204,7 @@ struct Unknown_Name {
         m_uiSize = 0;
         m_acBuffer[0] = 0;
         m_pLast = m_pFirst;
-        bnet_impl_detail_FixedString_Append_39(arOther.c_str(), arOther.m_uiSize);
+        bnet_impl_detail_FixedString_Append_33_uint64(arOther.c_str(), arOther.m_uiSize);
         return *this;
     }
 
@@ -212,7 +212,7 @@ struct Unknown_Name {
     const char* c_str() const { return capacity() != 0 ? m_pFirst : m_acBuffer; }
 
     // Appends text.
-    void bnet_impl_detail_FixedString_Append_39(const char* apText, size_t auiLength);
+    void bnet_impl_detail_FixedString_Append_33_uint64(const char* apText, size_t auiLength);
 
     char* m_pFirst;
     char* m_pLast;
@@ -243,7 +243,7 @@ struct Unknown_Id {
         m_uiSize = 0;
         m_acBuffer[0] = 0;
         m_pLast = m_pFirst;
-        bnet_impl_detail_FixedString_Append_3(arOther.c_str(), arOther.m_uiSize);
+        bnet_impl_detail_FixedString_Append_40_uint64(arOther.c_str(), arOther.m_uiSize);
         return *this;
     }
 
@@ -251,7 +251,7 @@ struct Unknown_Id {
     const char* c_str() const { return capacity() != 0 ? m_pFirst : m_acBuffer; }
 
     // Appends text.
-    void bnet_impl_detail_FixedString_Append_3(const char* apText, size_t auiLength);
+    void bnet_impl_detail_FixedString_Append_40_uint64(const char* apText, size_t auiLength);
 
     char* m_pFirst;
     char* m_pLast;
@@ -273,7 +273,7 @@ struct Unknown_Info {
         return *this;
     }
 
-    Unknown_Product_bnet_EntitlementsType_BaseMapping_ctor_void kProduct;     // 000
+    Unknown_Product_bnet_EntitlementsType_BaseMapping_ctor kProduct;     // 000
     bool bUnk728;                                       // 728
     Unknown_Name kName;                         // 730
     Unknown_Id kId;                             // 778
@@ -325,11 +325,11 @@ struct HttpResp {
 // The bnet result of an HTTP status.
 uint64_t bnet_StatusCodeToUslError(int aiStatus, int aiError);
 // The result of a finished request.
-bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_73(Unknown_Callback** appCallback);
+bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_ConsumeResponse(Unknown_Callback** appCallback);
 
 // "platform.response" and its "not found" message.
-extern const char string_2822[];
-extern const char string_2823[];
+extern const char str_platform_response[];
+extern const char str_platform_response_not_found_in_Json[];
 
 // A request handler.  src: f4decomp_symbols.json (ReqHandler::OnHttpError)
 class ReqHandler {
@@ -362,8 +362,8 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_Entitlements_ConsumeRequest
         return MakeResult(uiResult);
     }
     const bnet::ElementNode* pResponse;
-    if (apResp->bnet_HttpResponse_GetData()->GetNode(string_2822, &pResponse) != bnet::ElementNode::kOK) {
-        SetError(string_2823);
+    if (apResp->bnet_HttpResponse_GetData()->GetNode(str_platform_response, &pResponse) != bnet::ElementNode::kOK) {
+        SetError(str_platform_response_not_found_in_Json);
         return MakeResult(0x0002000000000005ull);
     }
     Unknown_Info kInfo;
@@ -376,6 +376,6 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_Entitlements_ConsumeRequest
     }
     m_pCallback->uiResult = uiResult;
     m_pCallback->kData = kInfo;
-    return bnet_impl_UniquePtrFactory_StaticCast_73(&m_pCallback);
+    return bnet_impl_UniquePtrFactory_StaticCast_ConsumeResponse(&m_pCallback);
 }
 }   // namespace ns_bnet_Entitlements_ConsumeRequest_ApplyResponse

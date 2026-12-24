@@ -169,7 +169,7 @@ public:
                                     bool (*callback)(TESObjectREFR*, __int64), __int64 arg) throw(); // Q14: Door enumeration does not unwind.
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern SettingT<GameSettingCollection> iCrimeAlarmRecDistance; // src: STRING "iCrimeAlarmRecDistance"
 namespace
 {
@@ -218,7 +218,7 @@ void AIProcess_ProcessAlarm_MiddleHigh(AIProcess* process, Actor* apActor)
             if (!crime->breported)
             {
                 float radius = static_cast<float>(iCrimeAlarmRecDistance.uValue.i);
-                BSTSingletonSDMBase_pinstanceS_17->EnumReferencesCloseToPoint(apActor->pParentCell, apActor->data.Location, radius,
+                BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(apActor->pParentCell, apActor->data.Location, radius,
                                                           apActor->data.Location, radius, &FindDoorsToSendYellAlarm,
                                                           reinterpret_cast<__int64>(crime));
             }

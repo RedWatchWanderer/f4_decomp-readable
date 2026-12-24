@@ -25,8 +25,8 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 
 // Files the thread's allocations under another memory context while it lives.
 struct ContextScope {
-    ContextScope(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope() { etMemContextS_2 = saved; }
+    ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -78,7 +78,7 @@ namespace ns_GameScript_ObjectBindPolicy_InitInventoryItemScripts {
 void BSTArrayBase_ctor(BSTArrayBase*) throw();
 void BSTArrayBase_dtor(BSTArrayBase*) throw();
 
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 namespace BSScript
 {
@@ -128,8 +128,8 @@ public:
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -170,12 +170,12 @@ namespace GameScript
 namespace ns_GameScript_ObjectBindPolicy_ResolveScriptProperties {
 // src: PC_PDB_2019 0x14131c0c0
 
-extern "C" __declspec(thread) int etMemContextS_2;
+extern "C" __declspec(thread) int etMemContextS;
 
 struct MemoryContextScope
 {
-    MemoryContextScope(int aiContext) : iOld(etMemContextS_2) { etMemContextS_2 = aiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = iOld; }
+    MemoryContextScope(int aiContext) : iOld(etMemContextS) { etMemContextS = aiContext; }
+    ~MemoryContextScope() { etMemContextS = iOld; }
     int iOld;
 };
 
@@ -396,11 +396,11 @@ void GameScript::ObjectBindPolicy::ResolveScriptProperties()
 
 // @f4 0x14131c4c0
 namespace ns_GameScript_ObjectBindPolicy_DropAllRunningData {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS_2) { etMemContextS_2 = a_context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -510,14 +510,14 @@ struct Self {
     Entry* entries;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, void* key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* out, void* key, uint32_t seed);
 extern void BSScript_ObjectBindPolicy_ClearBoundInfo(Self* self, void* key);
 
 void GameScript_ObjectBindPolicy_HandleObjectDeletion(Self* self, void* key) {
     self->p10->vf38();
     LockGuard guard(&self->lock);
     uint32_t h;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&h, key, 0);
+    BSCRC32_GenerateCRC_uint64(&h, key, 0);
     if (self->entries) {
         Entry* e = &self->entries[h & (self->capacity - 1)];
         if (e && e->next) {
@@ -540,22 +540,22 @@ namespace ns_GameScript_ObjectBindPolicy_ClearBoundInfoImpl {
 // Forgets everything queued for an object handle that is being cleared: its queued objects and its alias entry.
 
 // The current thread's memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // The memory context scope: switches the thread's context id and restores it on exit.
 struct MemoryContextGuard {
-    MemoryContextGuard(uint32_t auiContext) : uiSaved(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextGuard() { etMemContextS_2 = uiSaved; }
+    MemoryContextGuard(uint32_t auiContext) : uiSaved(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextGuard() { etMemContextS = uiSaved; }
     uint32_t uiSaved;
 };
 
 struct MemoryContextScope {
     void Enter(uint32_t auiContext)
     {
-        uiSaved = etMemContextS_2;
-        etMemContextS_2 = auiContext;
+        uiSaved = etMemContextS;
+        etMemContextS = auiContext;
     }
-    void Leave() { etMemContextS_2 = uiSaved; }
+    void Leave() { etMemContextS = uiSaved; }
 
     uint32_t uiSaved;
 };
@@ -838,12 +838,12 @@ void ObjectBindPolicy::ClearBoundInfoImpl(unsigned __int64 auiCObjHandle)
 namespace ns_GameScript_ObjectBindPolicy_ClearDiskLoadedBoundInfoImpl {
 // src: PC_PDB_2019 0x14131cd70
 
-extern "C" __declspec(thread) int etMemContextS_2;
+extern "C" __declspec(thread) int etMemContextS;
 
 struct MemoryContextScope
 {
-    MemoryContextScope(int aiContext) : iOld(etMemContextS_2) { etMemContextS_2 = aiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = iOld; }
+    MemoryContextScope(int aiContext) : iOld(etMemContextS) { etMemContextS = aiContext; }
+    ~MemoryContextScope() { etMemContextS = iOld; }
     int iOld;
 };
 
@@ -983,7 +983,7 @@ public:
     char pad00[0x368];
     GameScript::FragmentSystem kFragments;   // +0x368
 };
-extern "C" GameVM* BSTSingletonSDMBase_pinstanceS_45;
+extern "C" GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
@@ -1152,7 +1152,7 @@ void GameScript::ObjectBindPolicy::ClearDiskLoadedBoundInfoImpl(unsigned __int64
     if (pPolicy->HandleIsType(0, uiHandle)) {
         TESForm* pForm = static_cast<TESForm*>(pPolicy->GetObjectForHandle(0, uiHandle));
         if (pForm)
-            BSTSingletonSDMBase_pinstanceS_45->kFragments.ClearFragments(pForm->iFormID);
+            BSTSingletonSDMBase_pinstanceS_GameVM->kFragments.ClearFragments(pForm->iFormID);
     }
     if (pPolicy->HandleIsType(0x50, uiHandle)) {
         TESQuest* pQuest = static_cast<TESQuest*>(pPolicy->GetObjectForHandle(0x50, uiHandle));
@@ -1177,11 +1177,11 @@ void GameScript::ObjectBindPolicy::ClearDiskLoadedBoundInfoImpl(unsigned __int64
 
 // @f4 0x14131cff0
 namespace ns_GameScript_ObjectBindPolicy_ClearAllBoundInfoImpl {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS_2) { etMemContextS_2 = a_context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -1254,8 +1254,8 @@ void GameScript::ObjectBindPolicy::ClearAllBoundInfoImpl()
 }   // namespace ns_GameScript_ObjectBindPolicy_ClearAllBoundInfoImpl
 
 // @f4 0x14131d590
-namespace ns_GameScript_ObjectBindPolicy_ConvertProperties_BGSGameScriptObjectBindPolicy {
-extern __declspec(thread) unsigned etMemContextS_2;
+namespace ns_GameScript_ObjectBindPolicy_ConvertProperties_BSTSmartPointer {
+extern __declspec(thread) unsigned etMemContextS;
 class BSFixedString {
   const char *data;
 
@@ -1310,12 +1310,12 @@ public:
       delete held;
   }
 };
-extern void BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSScript_Variable(const BSFixedString &, const BSScript::Variable &);
+extern void BSTScatterTableKernel_NoOpFunctor_Variable(const BSFixedString &, const BSScript::Variable &);
 template <class K, class V> class BSTScrapHashMap;
 using BSScript::Variable;
 typedef BSTScrapHashMap<BSFixedString, Variable> PropertyMap;
-extern void BSTScatterTableBase_ctor_u_int_BGSGameScriptObjectBindPolicy(void *, unsigned);
-extern void BSTScatterTableBase_dtor_BGSGameScriptObjectBindPolicy_2(void *);
+extern void BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(void *, unsigned);
+extern void BSTScatterTableBase_dtor_Variable(void *);
 template <class T> void SwapField(T &l, T &r) {
   T x = l;
   l = r;
@@ -1333,8 +1333,8 @@ public:
   Entry *sentinel;
   ScrapHeap *allocator;
   Entry *entries;
-  explicit BSTScrapHashMap(unsigned n) { BSTScatterTableBase_ctor_u_int_BGSGameScriptObjectBindPolicy(&tableState, n); }
-  ~BSTScrapHashMap() { BSTScatterTableBase_dtor_BGSGameScriptObjectBindPolicy_2(&tableState); }
+  explicit BSTScrapHashMap(unsigned n) { BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(&tableState, n); }
+  ~BSTScrapHashMap() { BSTScatterTableBase_dtor_Variable(&tableState); }
   void Swap(BSTScrapHashMap &other) {
     SwapField(capacity, other.capacity);
     SwapField(freeCount, other.freeCount);
@@ -1378,7 +1378,7 @@ protected:
 struct MemoryContext {
   unsigned saved;
   MemoryContext(unsigned &s) : saved(s) { s = 20; }
-  ~MemoryContext() { etMemContextS_2 = saved; }
+  ~MemoryContext() { etMemContextS = saved; }
 };
 // src: PC_PDB_2019 0x14131d590
 void ObjectBindPolicy::ConvertProperties(
@@ -1386,7 +1386,7 @@ void ObjectBindPolicy::ConvertProperties(
     const BSTSmartPointer<BSScript::BoundScript> &akBoundScript,
     bool abConstOnly, PropertyMap &arkProperties,
     unsigned &aruiNonConvertedProperties) const {
-  MemoryContext context(etMemContextS_2);
+  MemoryContext context(etMemContextS);
   {
     TypePtr pobjType;
     if (vm->ops->GetType(vm, akBoundScript.ptr->typeName, pobjType) &&
@@ -1408,7 +1408,7 @@ void ObjectBindPolicy::ConvertProperties(
       if (p) {
         for (unsigned n = arkProperties.capacity; n--; ++p)
           if (p->next) {
-            BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSScript_Variable(p->name, p->value);
+            BSTScatterTableKernel_NoOpFunctor_Variable(p->name, p->value);
             p->next = 0;
             p->~Entry();
           }
@@ -1423,19 +1423,19 @@ void ObjectBindPolicy::ConvertProperties(
   }
 }
 } // namespace GameScript
-}   // namespace ns_GameScript_ObjectBindPolicy_ConvertProperties_BGSGameScriptObjectBindPolicy
+}   // namespace ns_GameScript_ObjectBindPolicy_ConvertProperties_BSTSmartPointer
 
 // @f4 0x14131e200
 namespace ns_GameScript_ObjectBindPolicy_ReadQuestFragmentExtraInfo {
 // GameScript::ObjectBindPolicy::ReadQuestFragmentExtraInfo (port of the verified ReadTerminalFragmentExtraInfo 0x14131ef10).
 
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // inline TLS memory-context guard (same form as verified 0x14005c1d0)
 struct AutoMemContext
 {
-    AutoMemContext(int aiContext) : iOld(etMemContextS_2) { etMemContextS_2 = aiContext; }
-    ~AutoMemContext() { etMemContextS_2 = iOld; }
+    AutoMemContext(int aiContext) : iOld(etMemContextS) { etMemContextS = aiContext; }
+    ~AutoMemContext() { etMemContextS = iOld; }
     int iOld;
 };
 
@@ -1520,12 +1520,12 @@ public:
 };
 
 // GameVM* pinstanceS (the singleton pointer the game keeps for the script VM; no decorated name in the symbol map)
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 // src: PC_PDB_2019 0x14131e200
 void GameScript::ObjectBindPolicy::ReadQuestFragmentExtraInfo(unsigned int auiFormID, unsigned char ucVersion, const BSScript::IHandleReaderWriter& akHandleReaderWriter, unsigned short ausHandleVersion, const BSStorage& akStorage)
 {
-    GameScript::FragmentSystem& rFragmentSystem = BSTSingletonSDMBase_pinstanceS_45->kFragmentSystem;
+    GameScript::FragmentSystem& rFragmentSystem = BSTSingletonSDMBase_pinstanceS_GameVM->kFragmentSystem;
     AutoMemContext kContext(0x16);
     unsigned short usCount = 0;
     {
@@ -1571,7 +1571,7 @@ void GameScript::ObjectBindPolicy::ReadQuestFragmentExtraInfo(unsigned int auiFo
 
 // @f4 0x14131e510
 namespace ns_GameScript_ObjectBindPolicy_ReadTopicInfoFragmentExtraInfo {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class BSFixedString
 {
@@ -1584,8 +1584,8 @@ public:
 
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -1687,7 +1687,7 @@ public:
     GameScript::FragmentSystem kFragmentSystem;
 };
 
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 namespace GameScript
 {
@@ -1712,7 +1712,7 @@ void GameScript::ObjectBindPolicy::ReadTopicInfoFragmentExtraInfo(uint32_t auiFo
                                                                 uint16_t ausHandleVersion, const BSStorage& akStorage)
 {
     MemoryContextScope scope(0x16);
-    FragmentSystem& rfragmentSystem = BSTSingletonSDMBase_pinstanceS_45->kFragmentSystem;
+    FragmentSystem& rfragmentSystem = BSTSingletonSDMBase_pinstanceS_GameVM->kFragmentSystem;
 
     uint8_t ucflags = 0;
     uint8_t ucread;
@@ -1750,13 +1750,13 @@ void GameScript::ObjectBindPolicy::ReadTopicInfoFragmentExtraInfo(uint32_t auiFo
 namespace ns_GameScript_ObjectBindPolicy_ReadSceneFragmentExtraInfo {
 // GameScript::ObjectBindPolicy::ReadSceneFragmentExtraInfo (port of the verified ReadTerminalFragmentExtraInfo 0x14131ef10).
 
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // inline TLS memory-context guard (same form as verified 0x14005c1d0)
 struct AutoMemContext
 {
-    AutoMemContext(int aiContext) : iOld(etMemContextS_2) { etMemContextS_2 = aiContext; }
-    ~AutoMemContext() { etMemContextS_2 = iOld; }
+    AutoMemContext(int aiContext) : iOld(etMemContextS) { etMemContextS = aiContext; }
+    ~AutoMemContext() { etMemContextS = iOld; }
     int iOld;
 };
 
@@ -1845,14 +1845,14 @@ public:
 };
 
 // GameVM* pinstanceS (the singleton pointer the game keeps for the script VM; no decorated name in the symbol map)
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 // __declspec(align(8)) on the count, entry-index and skipped-byte temporaries: the game gives each its own 8-byte frame slot.
 // src: PC_PDB_2019 0x14131e740
 void GameScript::ObjectBindPolicy::ReadSceneFragmentExtraInfo(unsigned int auiFormID, unsigned char ucVersion, const BSScript::IHandleReaderWriter& akHandleReaderWriter, unsigned short ausHandleVersion, const BSStorage& akStorage)
 {
     AutoMemContext kContext(0x16);
-    GameScript::FragmentSystem& rFragmentSystem = BSTSingletonSDMBase_pinstanceS_45->kFragmentSystem;
+    GameScript::FragmentSystem& rFragmentSystem = BSTSingletonSDMBase_pinstanceS_GameVM->kFragmentSystem;
     unsigned char ucFlags = 0;
     {
         unsigned char ucTmp;
@@ -1939,13 +1939,13 @@ void GameScript::ObjectBindPolicy::ReadSceneFragmentExtraInfo(unsigned int auiFo
 namespace ns_GameScript_ObjectBindPolicy_ReadPackageFragmentExtraInfo {
 // GameScript::ObjectBindPolicy::ReadPackageFragmentExtraInfo (port of the verified ReadTerminalFragmentExtraInfo 0x14131ef10).
 
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // inline TLS memory-context guard (same form as verified 0x14005c1d0)
 struct AutoMemContext
 {
-    AutoMemContext(int aiContext) : iOld(etMemContextS_2) { etMemContextS_2 = aiContext; }
-    ~AutoMemContext() { etMemContextS_2 = iOld; }
+    AutoMemContext(int aiContext) : iOld(etMemContextS) { etMemContextS = aiContext; }
+    ~AutoMemContext() { etMemContextS = iOld; }
     int iOld;
 };
 
@@ -2032,12 +2032,12 @@ public:
 };
 
 // GameVM* pinstanceS (the singleton pointer the game keeps for the script VM; no decorated name in the symbol map)
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 // src: PC_PDB_2019 0x14131ea90
 void GameScript::ObjectBindPolicy::ReadPackageFragmentExtraInfo(unsigned int auiFormID, unsigned char ucVersion, const BSScript::IHandleReaderWriter& akHandleReaderWriter, unsigned short ausHandleVersion, const BSStorage& akStorage)
 {
-    GameScript::FragmentSystem& rFragmentSystem = BSTSingletonSDMBase_pinstanceS_45->kFragmentSystem;
+    GameScript::FragmentSystem& rFragmentSystem = BSTSingletonSDMBase_pinstanceS_GameVM->kFragmentSystem;
     AutoMemContext kContext(0x16);
     unsigned char ucFlags = 0;
     {
@@ -2149,11 +2149,11 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = (MEM_CONTEXT)etMemContextS_2;
-        etMemContextS_2 = (uint32_t)memContext;
+        iOldMemContext = (MEM_CONTEXT)etMemContextS;
+        etMemContextS = (uint32_t)memContext;
     }
 
-    void Leave() { etMemContextS_2 = (uint32_t)iOldMemContext; }
+    void Leave() { etMemContextS = (uint32_t)iOldMemContext; }
 
     ~AutoMemContext() { Leave(); }
 
@@ -2352,7 +2352,7 @@ public:
 };
 
 // The script VM singleton pointer, kept at this address (no shared-map name).
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 namespace GameScript
 {
@@ -2395,7 +2395,7 @@ namespace GameScript
 // src: PC_PDB_2019 0x14131ece0
 void GameScript::ObjectBindPolicy::ReadPerkFragmentExtraInfo(unsigned int auiFormID, unsigned char ucVersion, const BSScript::IHandleReaderWriter& akHandleReaderWriter, unsigned short ausHandleVersion, const BSStorage& akStorage)
 {
-    GameScript::FragmentSystem& rFragmentSystem = BSTSingletonSDMBase_pinstanceS_45->kFragmentSystem;
+    GameScript::FragmentSystem& rFragmentSystem = BSTSingletonSDMBase_pinstanceS_GameVM->kFragmentSystem;
     AutoMemContext memContext(MC_VM_BINDING, false, __FILE__, __LINE__);
     if (ucVersion < 3)
     {
@@ -2442,13 +2442,13 @@ namespace ns_GameScript_ObjectBindPolicy_ReadTerminalFragmentExtraInfo {
 // GameScript::ObjectBindPolicy::ReadTerminalFragmentExtraInfo.
 // Builds on the frame and call map of an earlier contributor's best_1 (server best attempt, 2026-12-03).
 
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // inline TLS memory-context guard (same form as verified 0x14005c1d0)
 struct AutoMemContext
 {
-    AutoMemContext(int aiContext) : iOld(etMemContextS_2) { etMemContextS_2 = aiContext; }
-    ~AutoMemContext() { etMemContextS_2 = iOld; }
+    AutoMemContext(int aiContext) : iOld(etMemContextS) { etMemContextS = aiContext; }
+    ~AutoMemContext() { etMemContextS = iOld; }
     int iOld;
 };
 
@@ -2533,12 +2533,12 @@ public:
 };
 
 // GameVM* pinstanceS (the singleton pointer the game keeps for the script VM; no decorated name in the symbol map)
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 // src: PC_PDB_2019 0x14131ef10
 void GameScript::ObjectBindPolicy::ReadTerminalFragmentExtraInfo(unsigned int auiFormID, unsigned char ucVersion, const BSScript::IHandleReaderWriter& akHandleReaderWriter, unsigned short ausHandleVersion, const BSStorage& akStorage)
 {
-    GameVM* pVM = BSTSingletonSDMBase_pinstanceS_45;
+    GameVM* pVM = BSTSingletonSDMBase_pinstanceS_GameVM;
     AutoMemContext kContext(0x16);
     BSTSmartPointer<BSScript::BoundScript> pfragmentScript;
     ReadBoundInfo(akStorage, akHandleReaderWriter, ausHandleVersion, pfragmentScript);
@@ -2570,7 +2570,7 @@ void GameScript::ObjectBindPolicy::ReadTerminalFragmentExtraInfo(unsigned int au
 
 // @f4 0x14131f2f0
 namespace ns_GameScript_ConvertPropertyFunctor_operator_call {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class BSFixedString
 {
@@ -2906,13 +2906,13 @@ namespace
         bool mbConstOnly;
     };
 
-    extern const char string_1067[];
+    extern const char str_Property_s_on_script_s_attached_to_s_can[];
 
     class AutoMemContextScope
     {
     public:
-        AutoMemContextScope() : uiSaved(etMemContextS_2) { etMemContextS_2 = 0x14; }
-        ~AutoMemContextScope() { etMemContextS_2 = uiSaved; }
+        AutoMemContextScope() : uiSaved(etMemContextS) { etMemContextS = 0x14; }
+        ~AutoMemContextScope() { etMemContextS = uiSaved; }
         uint32_t uiSaved;
     };
 
@@ -2964,7 +2964,7 @@ namespace
                     const char* pObjStr = sobjAttachedToString.QString();
                     const char* pTypeName = mpTypeInfo->name.QString();
                     const char* pPropName = asPropName.QString();
-                    FormatTextBuffer(buf, 0x200, string_1067, pPropName, pTypeName, pObjStr);
+                    FormatTextBuffer(buf, 0x200, str_Property_s_on_script_s_attached_to_s_can, pPropName, pTypeName, pObjStr);
                     {
                         BSScript::IVirtualMachine* pVM = mpVM;
                         BSScript::Internal::CachedErrorMessageImpl<char*> smsg(buf);
@@ -2985,7 +2985,7 @@ namespace
 }   // namespace ns_GameScript_ConvertPropertyFunctor_operator_call
 
 // @f4 0x141320500
-namespace ns_lambda_db77b269_operator_call {
+namespace ns_BGSGameScriptObjectBindPolicy_lambda_db77b269_operator_call {
 
 namespace BSScript
 {
@@ -3075,18 +3075,18 @@ int BindPropertyArrayElement(PropertyArrayBinding* binding, void* aElementValue)
     ++*binding->index;
     return *binding->success ? 1 : 0;
 }
-}   // namespace ns_lambda_db77b269_operator_call
+}   // namespace ns_BGSGameScriptObjectBindPolicy_lambda_db77b269_operator_call
 
 // @f4 0x141320c20
-namespace ns_lambda_cf21a741_operator_call {
+namespace ns_BGSGameScriptObjectBindPolicy_lambda_cf21a741_operator_call {
 class BSFixedString
 {
 public:
-    BSFixedString() { BSFixedString_ctor_void(); }
+    BSFixedString() { BSFixedString_ctor(); }
     ~BSFixedString();
     BSFixedString& operator=(const char* text);
 
-    void BSFixedString_ctor_void();
+    void BSFixedString_ctor();
     const char* QString() const;
 
     void* data;
@@ -3192,11 +3192,11 @@ struct StructBindError
     BSFixedString* propertyName;   // 10
     NamedObject** structType;      // 18
 
-    void lambda_cf21a741_operator_call(BSFixedString& message) const;
+    void BGSGameScriptObjectBindPolicy_lambda_cf21a741_operator_call(BSFixedString& message) const;
 };
 
 // Builds the error text for a struct property that could not be bound.
-void StructBindError::lambda_cf21a741_operator_call(BSFixedString& message) const
+void StructBindError::BGSGameScriptObjectBindPolicy_lambda_cf21a741_operator_call(BSFixedString& message) const
 {
     BSFixedString attachedTo;
     target->provider->GetTypeNameSource()->GetTypeName(target->type, attachedTo);
@@ -3206,10 +3206,10 @@ void StructBindError::lambda_cf21a741_operator_call(BSFixedString& message) cons
         (*structType)->name.QString());
     message = text;
 }
-}   // namespace ns_lambda_cf21a741_operator_call
+}   // namespace ns_BGSGameScriptObjectBindPolicy_lambda_cf21a741_operator_call
 
 // @f4 0x141320e50
-namespace ns_lambda_9ca7a24b_operator_call {
+namespace ns_BGSGameScriptObjectBindPolicy_lambda_9ca7a24b_operator_call {
 // src: PC_PDB_2019 0x141320e50
 // <lambda_2a3a9b346400c5bd9a020d8e08352b72>::operator()
 // in Game/Script/BGSGameScriptObjectBindPolicy.cpp
@@ -3231,7 +3231,7 @@ private:
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 // The localised message format of the bind policy.
-extern const char string_1071;
+extern const char str_warning_s_s_on_script_s_attached_to_s_ha;
 
 // An object with a BSFixedString name at +0x10.
 struct NamedObject {
@@ -3334,7 +3334,7 @@ struct BindState {
     NamedObject** objectName;      // +0x20
 };
 
-void lambda_9ca7a24b_operator_call(BindState* state, BSFixedString* result)
+void BGSGameScriptObjectBindPolicy_lambda_9ca7a24b_operator_call(BindState* state, BSFixedString* result)
 {
     BSFixedString sobjAttachedToString;
     char smsg[0x200];
@@ -3342,7 +3342,7 @@ void lambda_9ca7a24b_operator_call(BindState* state, BSFixedString* result)
     VForm* form = (*state->script)->owner->v51();
     form->f15((*state->script)->attachedTo, &sobjAttachedToString);
 
-    FormatTextBuffer(smsg, sizeof(smsg), &string_1071,
+    FormatTextBuffer(smsg, sizeof(smsg), &str_warning_s_s_on_script_s_attached_to_s_ha,
                      *state->messageArg,
                      state->subjectName->QString(),
                      (*state->script)->name->name.QString(),
@@ -3352,10 +3352,10 @@ void lambda_9ca7a24b_operator_call(BindState* state, BSFixedString* result)
 
     *result = smsg;
 }
-}   // namespace ns_lambda_9ca7a24b_operator_call
+}   // namespace ns_BGSGameScriptObjectBindPolicy_lambda_9ca7a24b_operator_call
 
 // @f4 0x141321000
-namespace ns_lambda_ed07b502_operator_call {
+namespace ns_BGSGameScriptObjectBindPolicy_lambda_ed07b502_operator_call {
 // Real name (PC_PDB_2019 0x141321000): <lambda_ed07b502b210e8c707dedb26a94ba3a4>::operator()
 // in Game/Script/BGSGameScriptObjectBindPolicy.cpp; the lambda body is written as a functor struct.
 
@@ -3370,8 +3370,8 @@ public:
     void* data;
 };
 
-extern const char string_2[];      // ""
-extern const char string_1073[];      // error format string
+extern const char str_empty[];      // ""
+extern const char str_Unable_to_bind_script_s_to_s_because_the[];      // error format string
 
 struct FixedLengthMemoryManagementPol_512
 {
@@ -3382,7 +3382,7 @@ struct BSStringT_512 : FixedLengthMemoryManagementPol_512
 {
     BSStringT_512() : pString(0), sLen(0), sMaxLen(0) {}
     ~BSStringT_512() { pString = 0; }
-    const char* c_str() const { return pString ? pString : string_2; }
+    const char* c_str() const { return pString ? pString : str_empty; }
 
     char* pString;
     uint16_t sLen;
@@ -3418,22 +3418,22 @@ struct BindErrorLambda
     uint64_t& rHandle;
     const BSFixedString& rScriptName;
 
-    void lambda_ed07b502_operator_call(BSFixedString& arsError) const;
+    void BGSGameScriptObjectBindPolicy_lambda_ed07b502_operator_call(BSFixedString& arsError) const;
 };
 
 // src: PC_PDB_2019 0x141321000
-void BindErrorLambda::lambda_ed07b502_operator_call(BSFixedString& arsError) const
+void BindErrorLambda::BGSGameScriptObjectBindPolicy_lambda_ed07b502_operator_call(BSFixedString& arsError) const
 {
     BSFixedString sobjName;
     rPolicy.ConvertHandleToString(rHandle, sobjName);
     BSStringT_512 smsg;
-    BSStringT_char_512_FixedLengthMemoryManagementPol_SPrintF(&smsg, string_1073, rScriptName.QString(), sobjName.QString());
+    BSStringT_char_512_FixedLengthMemoryManagementPol_SPrintF(&smsg, str_Unable_to_bind_script_s_to_s_because_the, rScriptName.QString(), sobjName.QString());
     arsError = smsg.c_str();
 }
-}   // namespace ns_lambda_ed07b502_operator_call
+}   // namespace ns_BGSGameScriptObjectBindPolicy_lambda_ed07b502_operator_call
 
 // @f4 0x141323f50
-namespace ns_BSTSmallSharedArray_operator_assign_BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject {
+namespace ns_BSTSmallSharedArray_operator_assign_GameScript {
 namespace BSScript { class Object; class BoundScript; }
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -3505,10 +3505,10 @@ BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>& BSTSmallSharedA
     uiSize = arOther.uiSize;
     return *this;
 }
-}   // namespace ns_BSTSmallSharedArray_operator_assign_BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject
+}   // namespace ns_BSTSmallSharedArray_operator_assign_GameScript
 
 // @f4 0x141324f70
-namespace ns_BSScript_TypeTraits_CreateVarFromValue_BGSGameScriptObjectBindPolicy {
+namespace ns_BSScript_TypeTraits_CreateVarFromValue_Struct {
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -3640,10 +3640,10 @@ Variable TypeTraits<BSTSmartPointer<Struct, BSTSmartPointerIntrusiveRefCount> >:
 }
 
 }
-}   // namespace ns_BSScript_TypeTraits_CreateVarFromValue_BGSGameScriptObjectBindPolicy
+}   // namespace ns_BSScript_TypeTraits_CreateVarFromValue_Struct
 
 // @f4 0x141325100
-namespace ns_BSTArray_DestructItems_BGSGameScriptObjectBindPolicy {
+namespace ns_BSTArray_DestructItems_BSScript_BoundScript {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
@@ -3701,7 +3701,7 @@ void BSTArray<BoundScriptPtr, BSScrapArrayAllocator>::DestructItems(unsigned aiS
     for (unsigned i = 0; i < aiCount; ++i)
         first[i].~BoundScriptPtr();
 }
-}   // namespace ns_BSTArray_DestructItems_BGSGameScriptObjectBindPolicy
+}   // namespace ns_BSTArray_DestructItems_BSScript_BoundScript
 
 // @f4 0x141326740
 namespace ns_GameScript_RemoveUniqueIDAndRefrFunctor_WriteDataImpl {

@@ -9,7 +9,7 @@
 // @f4 0x14080ae50
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_ctor {
 extern "C" void* BGSGamebryoSequenceGeneratorHolderSingleton_vftable;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_103;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BGSGamebryoSequenceGeneratorHolderSingleton;
 
 struct BGSGamebryoSequenceGeneratorHolderSingleton {
     void* vtable;
@@ -20,9 +20,9 @@ extern "C" BGSGamebryoSequenceGeneratorHolderSingleton* BGSGamebryoSequenceGener
 {
     uint8_t* inner = reinterpret_cast<uint8_t*>(self) + 8;
     if (inner != nullptr) {
-        BSTSingletonSDMBase_pinstanceS_103 = inner - 8;
+        BSTSingletonSDMBase_pinstanceS_BGSGamebryoSequenceGeneratorHolderSingleton = inner - 8;
     } else {
-        BSTSingletonSDMBase_pinstanceS_103 = nullptr;
+        BSTSingletonSDMBase_pinstanceS_BGSGamebryoSequenceGeneratorHolderSingleton = nullptr;
     }
     self->vtable = &BGSGamebryoSequenceGeneratorHolderSingleton_vftable;
     return self;
@@ -38,20 +38,20 @@ struct Object
 	void** pVtable;
 };
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_103;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BGSGamebryoSequenceGeneratorHolderSingleton;
 extern void* IGamebryoSequenceGeneratorHolderSingleton_vftable[];
 
 void BGSGamebryoSequenceGeneratorHolderSingleton_dtor(Object* apThis)
 {
 	apThis->pVtable = IGamebryoSequenceGeneratorHolderSingleton_vftable;
-	BSTSingletonSDMBase_pinstanceS_103 = 0;
+	BSTSingletonSDMBase_pinstanceS_BGSGamebryoSequenceGeneratorHolderSingleton = 0;
 }
 }   // namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_dtor
 
 // @f4 0x14080aec0
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_ActivateSequenceImpl {
 extern "C" unsigned tls_index;                     // _tls_index
-extern "C" __declspec(thread) int etMemContextS_2;       // per-thread traversal tag
+extern "C" __declspec(thread) int etMemContextS;       // per-thread traversal tag
 extern "C" const unsigned char BSAnimationConstants_IgnorePrefixSC[];        // BSAnimationConstants::IgnorePrefixSC
 
 class NiAVObject;                                      // src: PC_PDB_2019 0x14080aec0
@@ -102,8 +102,8 @@ struct SequenceVisitor
 struct TagGuard
 {
     int saved;
-    TagGuard() : saved(etMemContextS_2) { etMemContextS_2 = 0x74; }
-    ~TagGuard() { etMemContextS_2 = saved; }
+    TagGuard() : saved(etMemContextS) { etMemContextS = 0x74; }
+    ~TagGuard() { etMemContextS = saved; }
 };
 
 extern "C" BShkbAnimationGraph* BShkbAnimationGraph_GetTargetImpl(BShkbAnimationGraph* animGraph);   // BShkbAnimationGraph::GetTargetImpl  // src: PC_PDB_2019 0x14080aec0
@@ -243,7 +243,7 @@ bool BGSGamebryoSequenceGeneratorHolderSingleton_UpdateSequenceImpl(void* self, 
 }   // namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_UpdateSequenceImpl
 
 // @f4 0x14080b5c0
-namespace ns_lambda_97264c73_operator_call {
+namespace ns_BGSGamebryoSequenceGeneratorHolderSingle_lambda_97264c73_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -257,24 +257,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_97264c73_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool BGSGamebryoSequenceGeneratorHolderSingle_lambda_97264c73_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_97264c73_operator_call
+}   // namespace ns_BGSGamebryoSequenceGeneratorHolderSingle_lambda_97264c73_operator_call
 
 // @f4 0x14080b650
-namespace ns_lambda_b7de11aa_operator_call {
+namespace ns_BGSGamebryoSequenceGeneratorHolderSingle_lambda_b7de11aa_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -282,26 +282,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b7de11aa_operator_call(void* context, ManagedObject* const& object)
+bool BGSGamebryoSequenceGeneratorHolderSingle_lambda_b7de11aa_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_b7de11aa_operator_call
+}   // namespace ns_BGSGamebryoSequenceGeneratorHolderSingle_lambda_b7de11aa_operator_call
 
 // @f4 0x14080b6a0
-namespace ns_lambda_b7de11aa_helper_func_cdecl {
+namespace ns_BGSGamebryoSequenceGeneratorHolderSingle_lambda_b7de11aa_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -309,26 +309,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b7de11aa_helper_func_cdecl(ManagedObject* const& object)
+bool BGSGamebryoSequenceGeneratorHolderSingle_lambda_b7de11aa_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_b7de11aa_helper_func_cdecl
+}   // namespace ns_BGSGamebryoSequenceGeneratorHolderSingle_lambda_b7de11aa_helper_func_cdecl
 
 // @f4 0x14080b700
-namespace ns_BSTScatterTableKernel_GetAt_BGSGamebryoSequenceGeneratorHolderSingle {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_int_BGSGamebryoSequenceGeneratorHolderSingle {
 struct Entry {
     uint64_t key;
     uint32_t value;
@@ -341,7 +341,7 @@ struct Table {
     void* pad8;
     Entry* sentinel;
 };
-bool BSTScatterTableKernel_GetAt_BGSGamebryoSequenceGeneratorHolderSingle(Table* t, Entry* entries, uint32_t hash, uint64_t* keyPtr, uint32_t* outVal) {
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_int_BGSGamebryoSequenceGeneratorHolderSingle(Table* t, Entry* entries, uint32_t hash, uint64_t* keyPtr, uint32_t* outVal) {
     Entry* found = 0;
     if (entries) {
         Entry* e = &entries[hash & (t->cap - 1)];
@@ -362,7 +362,7 @@ bool BSTScatterTableKernel_GetAt_BGSGamebryoSequenceGeneratorHolderSingle(Table*
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGamebryoSequenceGeneratorHolderSingle
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_int_BGSGamebryoSequenceGeneratorHolderSingle
 
 // @f4 0x14080b770
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_bbf62e76 {
@@ -383,7 +383,7 @@ struct TraversalNode {
 
 struct TraversalVisitor;
 
-int lambda_bbf62e76_operator_call(TraversalVisitor* visitor, TraversalNode* node);
+int BGSGamebryoSequenceGeneratorHolderSingle_lambda_bbf62e76_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_lambda_bbf62e76(TraversalNode* node, TraversalVisitor* visitor)
@@ -391,7 +391,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_bbf62e76(TraversalNode* node, Tra
     unsigned int index = 0;
     int result = 0;
     if (node) {
-        result = lambda_bbf62e76_operator_call(visitor, node);
+        result = BGSGamebryoSequenceGeneratorHolderSingle_lambda_bbf62e76_operator_call(visitor, node);
         if (result == 2) {
             result = 0;
         } else {
@@ -414,11 +414,11 @@ namespace ns_hkArrayUtil_constructWithCopy_BGSGamebryoSequenceTrigger {
 // src: reasoned name. What each item is built from.
 struct ItemSource18;
 
-void BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceTrigger(void* item, const ItemSource18* source) throw();  // the item's constructor
+void BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceGenerator_2(void* item, const ItemSource18* source) throw();  // the item's constructor
 
 // src: reasoned name. One 0x18-byte item built from a source.
 struct BuiltItem18 {
-    explicit BuiltItem18(const ItemSource18* source) { BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceTrigger(this, source); }
+    explicit BuiltItem18(const ItemSource18* source) { BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceGenerator_2(this, source); }
 
     char unk[0x18];
 };
@@ -532,7 +532,7 @@ void hkbEventProperty_dtor(HalfCountedHolder8* holder)
 // @f4 0x14080ba40
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_scalar_deleting_dtor {
 extern "C" void* IGamebryoSequenceGeneratorHolderSingleton_vftable;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_103;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BGSGamebryoSequenceGeneratorHolderSingleton;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -545,7 +545,7 @@ struct IGamebryoSequenceGeneratorHolderSingleton {
 extern "C" IGamebryoSequenceGeneratorHolderSingleton* BGSGamebryoSequenceGeneratorHolderSingleton_scalar_deleting_dtor(IGamebryoSequenceGeneratorHolderSingleton* self, uint32_t flags)
 {
     self->vtable = &IGamebryoSequenceGeneratorHolderSingleton_vftable;
-    BSTSingletonSDMBase_pinstanceS_103 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_BGSGamebryoSequenceGeneratorHolderSingleton = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -590,7 +590,7 @@ void* IGamebryoSequenceGeneratorHolderSingleton_scalar_deleting_dtor(Polymorphic
 }   // namespace ns_IGamebryoSequenceGeneratorHolderSingleton_scalar_deleting_dtor
 
 // @f4 0x14080bb00
-namespace ns_BSTScatterTableKernel_GetAt_BGSGamebryoSequenceGeneratorHolderSingle_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_int_BGSGamebryoSequenceGeneratorHolderSingle_2 {
 struct TableEntry {
     uint64_t key;
     uint64_t value;
@@ -603,10 +603,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BGSGamebryoSequenceGeneratorHolderSingle_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_int_BGSGamebryoSequenceGeneratorHolderSingle_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGamebryoSequenceGeneratorHolderSingle_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_int_BGSGamebryoSequenceGeneratorHolderSingle_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -623,11 +623,11 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGamebryoSequenceGeneratorH
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGamebryoSequenceGeneratorHolderSingle_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_int_BGSGamebryoSequenceGeneratorHolderSingle_2
 
 // @f4 0x14080bb60
 namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_int {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);  // the CRC32 of an eight-byte key
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);  // the CRC32 of an eight-byte key
 
 // src: modding community (BSTScatterTable entry: key, value, next link).
 struct ScatterEntryU64V32 {
@@ -653,7 +653,7 @@ struct ScatterTableU64V32 {
 bool BSTScatterTableBase_GetAtImpl_BSFixedString_int(ScatterTableU64V32* table, const uint64_t* key, uint32_t* value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     ScatterEntryU64V32* found = 0;
     if (table->entries) {
         ScatterEntryU64V32* entry = &table->entries[hash & (table->capacity - 1)];
@@ -683,11 +683,11 @@ namespace ns_hkArray_BGSGamebryoSequenceTrigger_hkContainerHeapAllocator_pushBac
 // src: reasoned name. What each item is built from.
 struct ItemSource18;
 
-void BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceTrigger(void* item, const ItemSource18* source) throw();  // the item's constructor
+void BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceGenerator_2(void* item, const ItemSource18* source) throw();  // the item's constructor
 
 // src: reasoned name. One 0x18-byte item built from a source.
 struct BuiltItem18 {
-    explicit BuiltItem18(const ItemSource18* source) { BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceTrigger(this, source); }
+    explicit BuiltItem18(const ItemSource18* source) { BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceGenerator_2(this, source); }
 
     char unk[0x18];
 };
@@ -807,11 +807,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSGamebryoSequenceGeneratorHol
 // @f4 0x142a6c570
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGamebryoSequenceGeneratorHolderSingle {
 extern unsigned char EmptyIdentifierSC_BGSGamebryoSequenceGeneratorHolderSingle[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSGamebryoSequenceGeneratorHolderSingle()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSGamebryoSequenceGeneratorHolderSingle, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSGamebryoSequenceGeneratorHolderSingle, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGamebryoSequenceGeneratorHolderSingle
 

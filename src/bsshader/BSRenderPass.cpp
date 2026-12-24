@@ -6,7 +6,7 @@
 #include <new>
 
 // @f4 0x14287d2a0
-namespace ns_BSRenderPass_ctor_void {
+namespace ns_BSRenderPass_ctor {
 struct Object
 {
 	unsigned __int64 u0;
@@ -23,7 +23,7 @@ struct Object
 };
 
 
-Object* BSRenderPass_ctor_void(Object* apThis)
+Object* BSRenderPass_ctor(Object* apThis)
 {
 	apThis->u0 = 0;
 	apThis->u8 = 0;
@@ -38,10 +38,10 @@ Object* BSRenderPass_ctor_void(Object* apThis)
 	apThis->u50 = 0;
 	return apThis;
 }
-}   // namespace ns_BSRenderPass_ctor_void
+}   // namespace ns_BSRenderPass_ctor
 
 // @f4 0x14287d2e0
-namespace ns_BSRenderPass_ctor_BSShader_BSShaderProperty_BSGeometry_u_int_u_char_BSLight {
+namespace ns_BSRenderPass_ctor_BSShader {
 class BSShader;
 class BSShaderProperty;
 class BSGeometry;
@@ -91,7 +91,7 @@ BSRenderPass::BSRenderPass(BSShader* newShader, BSShaderProperty* property, BSGe
     if (count)
         SetLights(count, lights);
 }
-}   // namespace ns_BSRenderPass_ctor_BSShader_BSShaderProperty_BSGeometry_u_int_u_char_BSLight
+}   // namespace ns_BSRenderPass_ctor_BSShader
 
 // @f4 0x14287d350
 namespace ns_BSRenderPass_dtor {
@@ -104,7 +104,7 @@ extern uint8_t BSGraphics_gRenderer[];
 void MemoryManager_Deallocate(uint8_t*, uint8_t*, bool);
 void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 void BSGraphics_Renderer_CleanupCommandBuffer(uint8_t*, uint8_t*);
-void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSGraphicsRenderer(uint8_t*, uint8_t*);
+void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(uint8_t*, uint8_t*);
 
 void BSRenderPass_dtor(uint8_t* a0)
 {
@@ -119,7 +119,7 @@ void BSRenderPass_dtor(uint8_t* a0)
     *(uint32_t*)(a0 + 0x48) = 0;
     if ((t0 != (uint64_t)0)) {
         if ((*(uint8_t*)(a0 + 0x50) <= (uint8_t)0x4)) {
-            BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSGraphicsRenderer((uint8_t*)pLightArrayCacheAlloc, (uint8_t*)t0);
+            BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics((uint8_t*)pLightArrayCacheAlloc, (uint8_t*)t0);
         } else {
             if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
@@ -197,7 +197,7 @@ extern void* pLightArrayCacheAlloc;         // small block pool for short light 
 
 void MemoryManager_UpdateInitState(void* singleton, int* state);
 void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
-void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSGraphicsRenderer(void* pool, void* block);
+void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(void* pool, void* block);
 
 class BSLight;
 
@@ -224,7 +224,7 @@ void BSRenderPass::SetLights(unsigned char numLights, BSLight** lights)
     {
         if (m_NumLights <= 4)
         {
-            BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSGraphicsRenderer(pLightArrayCacheAlloc, sceneLights);
+            BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(pLightArrayCacheAlloc, sceneLights);
         }
         else
         {
@@ -284,32 +284,32 @@ void BSRenderPass_SetNext(Node* object, Node* next)
 
 // @f4 0x14287d5b0
 namespace ns_BSRenderPass_operator_new {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 struct Counter {
     char pad00[0x34];
     volatile long count;  // 34
 };
 extern Counter* pRenderPassCacheAlloc;
-void BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSD3DResourceCreator_2(Counter* counter);
+void BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_88_BSGraphics(Counter* counter);
 
-// Runs BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSD3DResourceCreator_2 on the object at 0x146732b70 in allocation context 0x1c.
+// Runs BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_88_BSGraphics on the object at 0x146732b70 in allocation context 0x1c.
 void BSRenderPass_operator_new()
 {
-    const uint32_t savedContext = etMemContextS_2;
-    etMemContextS_2 = 0x1C;
-    BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSD3DResourceCreator_2(pRenderPassCacheAlloc);
-    etMemContextS_2 = savedContext;
+    const uint32_t savedContext = etMemContextS;
+    etMemContextS = 0x1C;
+    BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_88_BSGraphics(pRenderPassCacheAlloc);
+    etMemContextS = savedContext;
 }
 }   // namespace ns_BSRenderPass_operator_new
 
 // @f4 0x14287d600
 namespace ns_BSRenderPass_operator_delete {
 extern void* pRenderPassCacheAlloc;
-void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSD3DResourceCreator(void*, void*);
+void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_88_BSGraphics(void*, void*);
 
 void BSRenderPass_operator_delete(void* apArg1)
 {
-    BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSD3DResourceCreator(pRenderPassCacheAlloc, apArg1);
+    BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_88_BSGraphics(pRenderPassCacheAlloc, apArg1);
 }
 }   // namespace ns_BSRenderPass_operator_delete
 
@@ -431,7 +431,7 @@ void BSRenderPass_EnableBatchAllocMode(bool enable)
 namespace ns_AllocateLightArray {
 void* MemoryManager_Allocate(void* pool, size_t size, size_t alignment, int flags);
 void MemoryManager_UpdateInitState(void* pool, void* flag);
-void* BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSGraphicsRenderer(void* heap);
+void* BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_32_BSGraphics(void* heap);
 
 extern void* pLightArrayCacheAlloc;
 extern int MemoryManager_Instance_uiinitFence;
@@ -453,7 +453,7 @@ struct PoolSlot {
 void* AllocateLightArray(unsigned int count)
 {
     if (count <= 4) {
-        return BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSGraphicsRenderer(pLightArrayCacheAlloc);
+        return BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_32_BSGraphics(pLightArrayCacheAlloc);
     }
     return new PoolSlot[count];
 }
@@ -467,12 +467,12 @@ extern void* pLightArrayCacheAlloc;
 
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
-void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSGraphicsRenderer(void*, void*);
+void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(void*, void*);
 
 void DeallocateLightArray(void* object, uint32_t value)
 {
     if (value <= 4) {
-        BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSGraphicsRenderer(pLightArrayCacheAlloc, object);
+        BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(pLightArrayCacheAlloc, object);
         return;
     }
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -494,22 +494,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
-extern Setting iRenderPassCacheSize_2;   // INISetting "iRenderPassCacheSize:Display"
+extern Setting iRenderPassCacheSize;   // INISetting "iRenderPassCacheSize:Display"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
 void atexit_iRenderPassCacheSize();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INISetting "iRenderPassCacheSize:Display": registers it with the INISettingCollection.
-// src: STRING "iRenderPassCacheSize:Display" (the key of the setting at iRenderPassCacheSize_2)
+// src: STRING "iRenderPassCacheSize:Display" (the key of the setting at iRenderPassCacheSize)
 void InitINISetting_iRenderPassCacheSize_Display()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&iRenderPassCacheSize_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INISettingCollection_pCollection->Add(&iRenderPassCacheSize);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_iRenderPassCacheSize);
 }
 }   // namespace ns_init_iRenderPassCacheSize
@@ -528,17 +528,17 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* iRenderPassCacheSize_2;
+extern void* iRenderPassCacheSize;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "iRenderPassCacheSize:Display" (the key of the setting at iRenderPassCacheSize_2)
+// src: STRING "iRenderPassCacheSize:Display" (the key of the setting at iRenderPassCacheSize)
 void DestroyINISetting_iRenderPassCacheSize_Display()
 {
-	iRenderPassCacheSize_2 = SettingT_INISettingCollection_vftable;
+	iRenderPassCacheSize = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&iRenderPassCacheSize_2));
-	Setting_dtor(&iRenderPassCacheSize_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&iRenderPassCacheSize));
+	Setting_dtor(&iRenderPassCacheSize);
 }
 }   // namespace ns_atexit_iRenderPassCacheSize

@@ -1,6 +1,57 @@
 // Functions of Havok/common/base/system/io/platform/win32/hkWin32FileSystem in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
 #include <windows.h>
+
+// @f4 0x1416dcfe0
+namespace ns_hkWin32FileSystem_openReader {
+struct Data {
+    void* payload;
+    uint32_t unk08;
+    int32_t code;
+    uint8_t unk10[0x80];
+};
+
+struct Context;
+struct Object;
+
+struct Container {
+    Object* object;
+};
+
+class Manager {
+public:
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual void unk20(void* data, uint32_t code);
+};
+
+extern Manager hkContainerTempAllocator_s_alloc;
+
+void hkStringBuf_ctor_char(Data* data, void* source);
+void s_convertFileNameToNative(Data* data);
+void* hkStdioStreamReader_open(void* ptr);
+Object* hkFileSystem_handleFlags(Context* context, void* allocated, uint32_t flags);
+
+Container* hkWin32FileSystem_openReader(Context* context, Container* container, void* source, uint32_t flags)
+{
+    Data data;
+    hkStringBuf_ctor_char(&data, source);
+    s_convertFileNameToNative(&data);
+    Object* object = hkFileSystem_handleFlags(context, hkStdioStreamReader_open(data.payload), flags & 0xFFFFFFFEu);
+    int32_t code = data.code;
+    data.unk08 = 0;
+    container->object = object;
+    if (code >= 0)
+    {
+        Manager* manager = &hkContainerTempAllocator_s_alloc;
+        manager->unk20(data.payload, static_cast<uint32_t>(code) & 0x3fffffffu);
+    }
+    return container;
+}
+}   // namespace ns_hkWin32FileSystem_openReader
 
 // @f4 0x1416dd130
 namespace ns_hkWin32FileSystem_remove {
@@ -38,7 +89,7 @@ struct StackObj30
 
 extern "C" unsigned char hkContainerTempAllocator_s_alloc[];
 extern "C" void hkStringBuf_ctor_char(void*);
-extern "C" void s_convertFileNameToNative_hkWin32FileSystem(void*);
+extern "C" void s_convertFileNameToNative(void*);
 extern "C" Object* hkUtf8_WideFromUtf8_ctor(void*, void*);
 extern "C" __declspec(dllimport) int __stdcall DeleteFileW(void*);
 
@@ -47,7 +98,7 @@ int hkWin32FileSystem_remove()
     StackObj30 sb;
     StackObj20 wide;
     hkStringBuf_ctor_char(&sb);
-    s_convertFileNameToNative_hkWin32FileSystem(&sb);
+    s_convertFileNameToNative(&sb);
     Object* result3 = hkUtf8_WideFromUtf8_ctor(&wide, sb.m0);
     int result4 = DeleteFileW(result3->m0);
     wide.m8 = 0;
@@ -103,7 +154,7 @@ struct Object2
 
 extern unsigned char hkContainerTempAllocator_s_alloc[];
 extern "C" __declspec(dllimport) int __stdcall CreateDirectoryW(void*, int);
-void s_convertFileNameToNative_hkWin32FileSystem(void*);
+void s_convertFileNameToNative(void*);
 void hkStringBuf_ctor_char(void*);
 Object* hkUtf8_WideFromUtf8_ctor(void*, void*);
 
@@ -112,7 +163,7 @@ int hkWin32FileSystem_mkdir()
     StackObj30 tmp;
     StackObj20 tmp2;
     hkStringBuf_ctor_char(&tmp);
-    s_convertFileNameToNative_hkWin32FileSystem(&tmp);
+    s_convertFileNameToNative(&tmp);
     Object* result3 = hkUtf8_WideFromUtf8_ctor(&tmp2, tmp.m0);
     int result4 = CreateDirectoryW(result3->m0, 0) == 0;
     tmp2.m8 = 0;
@@ -190,17 +241,17 @@ void* hkWin32FileSystem_createIterator(void* owner, Win32Impl** out, const void*
 
 // @f4 0x1416dd5d0
 namespace ns_s_convertFileNameToNative {
-void hkStringBuf_replace_hkStringBuf(void*, unsigned char, unsigned char, int);
+void hkStringBuf_replace(void*, unsigned char, unsigned char, int);
 
-void s_convertFileNameToNative_hkWin32FileSystem(void* apArg1)
+void s_convertFileNameToNative(void* apArg1)
 {
-    hkStringBuf_replace_hkStringBuf(apArg1, 0x2f, 0x5c, 1);
+    hkStringBuf_replace(apArg1, 0x2f, 0x5c, 1);
 }
 }   // namespace ns_s_convertFileNameToNative
 
 // @f4 0x1416dd5f0
 namespace ns_s_combineHiLoDwords {
-uint64_t s_combineHiLoDwords_hkWin32FileSystem(uint32_t high, uint32_t low)
+uint64_t s_combineHiLoDwords(uint32_t high, uint32_t low)
 {
     return ((uint64_t)high << 32) + low;
 }
@@ -208,7 +259,7 @@ uint64_t s_combineHiLoDwords_hkWin32FileSystem(uint32_t high, uint32_t low)
 
 // @f4 0x1416dd610
 namespace ns_s_convertWindowsFiletimeToUnixTime {
-uint64_t s_convertWindowsFiletimeToUnixTime_hkWin32FileSystem(uint32_t high, uint32_t low)
+uint64_t s_convertWindowsFiletimeToUnixTime(uint32_t high, uint32_t low)
 {
     uint64_t value = ((uint64_t)high << 32) + 0xfe624e212ac18000ull + low;
     return value * 100;

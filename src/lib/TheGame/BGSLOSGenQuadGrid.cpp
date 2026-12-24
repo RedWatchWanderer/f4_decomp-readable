@@ -5,24 +5,24 @@
 #include "BSTArray.h"
 
 // @f4 0x142a6b9f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenQuadGrid {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenQuadGrid;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenQuadGrid {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenQuadGrid;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenQuadGrid(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenQuadGrid);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenQuadGrid(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenQuadGrid);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenQuadGrid
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenQuadGrid
 
 // @f4 0x142a6ba00
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenQuadGrid_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenQuadGrid_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenQuadGrid {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenQuadGrid;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenQuadGrid_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenQuadGrid_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenQuadGrid(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenQuadGrid);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenQuadGrid_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenQuadGrid
 
 // @f4 0x142a6ba10
 namespace ns_init_DEG_1_BGSLOSGenQuadGrid {
@@ -48,19 +48,19 @@ void init_DEG_360_BGSLOSGenQuadGrid()
 }   // namespace ns_init_DEG_360_BGSLOSGenQuadGrid
 
 // @f4 0x142bc23c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenQuadGrid {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenQuadGrid {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenQuadGrid()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenQuadGrid()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenQuadGrid
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenQuadGrid
 
 // @f4 0x142bc23d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenQuadGrid_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenQuadGrid {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenQuadGrid_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenQuadGrid()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenQuadGrid_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenQuadGrid

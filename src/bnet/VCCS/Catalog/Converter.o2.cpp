@@ -97,7 +97,7 @@ struct CatalogItem {
 typedef void (*JsonElementConverter)();
 
 extern "C" {
-bool bnet_ConversionUtil_ConvertInteger64T_operator_call_char_int64_bool(
+bool bnet_ConversionUtil_ConvertInteger64T_operator_call_bool(
     bnet::JsonParseContext* context,
     const char* field,
     int64_t* value,
@@ -106,25 +106,25 @@ uint32_t bnet_ElementNode_GetString(
     bnet::ElementNode* object,
     const char* field,
     bnet::JsonStringSlice* value);
-void bnet_impl_detail_FixedString_format_8(bnet::ErrorMessage* buffer, const char* format, ...);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_80_1_1_bnet_impl_StdAllocator_char(bnet::JsonStringSlice* value, void* dest);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_50_1_1_bnet_impl_StdAllocator_char(bnet::JsonStringSlice* value, void* dest);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_300_1_1_bnet_impl_StdAllocator_char(bnet::JsonStringSlice* value, void* dest);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(bnet::JsonStringSlice* value, void* dest);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_200_1_1_bnet_impl_StdAllocator_char(bnet::JsonStringSlice* value, void* dest);
-bool bnet_ConversionUtil_ConvertArrayT_operator_call_12(
+void bnet_impl_detail_FixedString_format_512_0(bnet::ErrorMessage* buffer, const char* format, ...);
+void bnet_JsonSubString_CopyTo_80_1(bnet::JsonStringSlice* value, void* dest);
+void bnet_JsonSubString_CopyTo_50_1(bnet::JsonStringSlice* value, void* dest);
+void bnet_JsonSubString_CopyTo_300_1(bnet::JsonStringSlice* value, void* dest);
+void bnet_JsonSubString_CopyTo_40_1(bnet::JsonStringSlice* value, void* dest);
+void bnet_JsonSubString_CopyTo_200_1(bnet::JsonStringSlice* value, void* dest);
+bool bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_Price_8_bool(
     bnet::JsonParseContext* context,
     const char* field,
     JsonElementConverter converter,
     void* dest,
     bool optional);
-bool bnet_ConversionUtil_ConvertArrayT_operator_call_10(
+bool bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_Fulfillment_Item(
     bnet::JsonParseContext* context,
     const char* field,
     JsonElementConverter converter,
     void* dest,
     bool optional);
-bool bnet_ConversionUtil_ConvertArrayT_operator_call_8(
+bool bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_AssociatedMedia(
     bnet::JsonParseContext* context,
     const char* field,
     JsonElementConverter converter,
@@ -163,13 +163,13 @@ void ConvertCatalogItem(
 
     *errorCode = 0;
 
-    if (!bnet_ConversionUtil_ConvertInteger64T_operator_call_char_int64_bool(&idContext, "catalog_item_id", &value, 0)) {
+    if (!bnet_ConversionUtil_ConvertInteger64T_operator_call_bool(&idContext, "catalog_item_id", &value, 0)) {
         return;
     }
 
     if (value < 0) {
         *errorCode = kErrorInvalidValue;
-        bnet_impl_detail_FixedString_format_8(
+        bnet_impl_detail_FixedString_format_512_0(
             errorText,
             "ConvertItem: \"catalog_item_id\" had invalid value %lld",
             value);
@@ -180,9 +180,9 @@ void ConvertCatalogItem(
     slice.data = 0;
     slice.length = 0;
     if (!bnet_ElementNode_GetString(object, "catalog_item_external_id", &slice)) {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_80_1_1_bnet_impl_StdAllocator_char(&slice, &item->externalId);
+        bnet_JsonSubString_CopyTo_80_1(&slice, &item->externalId);
     } else {
-        bnet_impl_detail_FixedString_format_8(
+        bnet_impl_detail_FixedString_format_512_0(
             errorText,
             "%s: \"%s\" not found in JSON",
             "ConvertItem",
@@ -194,9 +194,9 @@ void ConvertCatalogItem(
     slice.data = 0;
     slice.length = 0;
     if (!bnet_ElementNode_GetString(object, "name", &slice)) {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_50_1_1_bnet_impl_StdAllocator_char(&slice, &item->name);
+        bnet_JsonSubString_CopyTo_50_1(&slice, &item->name);
     } else {
-        bnet_impl_detail_FixedString_format_8(
+        bnet_impl_detail_FixedString_format_512_0(
             errorText,
             "%s: \"%s\" not found in JSON",
             "ConvertItem",
@@ -208,9 +208,9 @@ void ConvertCatalogItem(
     slice.data = 0;
     slice.length = 0;
     if (!bnet_ElementNode_GetString(object, "description", &slice)) {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_300_1_1_bnet_impl_StdAllocator_char(&slice, &item->description);
+        bnet_JsonSubString_CopyTo_300_1(&slice, &item->description);
     } else {
-        bnet_impl_detail_FixedString_format_8(
+        bnet_impl_detail_FixedString_format_512_0(
             errorText,
             "%s: \"%s\" not found in JSON",
             "ConvertItem",
@@ -222,21 +222,21 @@ void ConvertCatalogItem(
     slice.data = 0;
     slice.length = 0;
     if (!bnet_ElementNode_GetString(object, "sku", &slice)) {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(&slice, &item->sku);
+        bnet_JsonSubString_CopyTo_40_1(&slice, &item->sku);
     }
 
     slice.data = 0;
     slice.length = 0;
     if (!bnet_ElementNode_GetString(object, "image", &slice)) {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_200_1_1_bnet_impl_StdAllocator_char(&slice, &item->image);
+        bnet_JsonSubString_CopyTo_200_1(&slice, &item->image);
     }
 
-    if (!bnet_ConversionUtil_ConvertArrayT_operator_call_12(&arrayContext, "prices", bnet_VCCS_Converter_ConvertPrice, &item->prices, false)) {
+    if (!bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_Price_8_bool(&arrayContext, "prices", bnet_VCCS_Converter_ConvertPrice, &item->prices, false)) {
         return;
     }
 
-    bnet_ConversionUtil_ConvertArrayT_operator_call_10(&arrayContext, "fulfillments", bnet_VCCS_Fulfillment_Converter_ConvertItem, &item->fulfillments, true);
-    bnet_ConversionUtil_ConvertArrayT_operator_call_8(&arrayContext, "associated_media", bnet_VCCS_Converter_ConvertAssociatedMedia, &item->associatedMedia, true);
+    bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_Fulfillment_Item(&arrayContext, "fulfillments", bnet_VCCS_Fulfillment_Converter_ConvertItem, &item->fulfillments, true);
+    bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_AssociatedMedia(&arrayContext, "associated_media", bnet_VCCS_Converter_ConvertAssociatedMedia, &item->associatedMedia, true);
 
     if (bnet_ElementNode_GetNode(object, "localized_data", &value)) {
         return;

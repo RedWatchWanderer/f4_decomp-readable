@@ -68,14 +68,14 @@ void* getVtablehkbTransformVectorModifier()
 namespace ns_init_hkbTransformVectorModifierClass {
 extern const char hkbTransformVectorModifier_Default[];
 extern unsigned char hkbTransformVectorModifierClass_Members[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char hkbTransformVectorModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, const char*, int64_t, int, int);
 
 void init_hkbTransformVectorModifierClass()
 {
-    hkClass_ctor(hkbTransformVectorModifierClass, "hkbTransformVectorModifier", hkbModifierClass_2, 176, 0, 0, 0, 0, hkbTransformVectorModifierClass_Members, 8, hkbTransformVectorModifier_Default, 0, 0, 0);
+    hkClass_ctor(hkbTransformVectorModifierClass, "hkbTransformVectorModifier", hkbModifierClass, 176, 0, 0, 0, 0, hkbTransformVectorModifierClass_Members, 8, hkbTransformVectorModifier_Default, 0, 0, 0);
 }
 }   // namespace ns_init_hkbTransformVectorModifierClass
 
@@ -87,8 +87,8 @@ extern void (*hkbTransformVectorModifierTypeInfo_m_finishLoadedObjectFunction)()
 extern void (*hkbTransformVectorModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbTransformVectorModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbTransformVectorModifierTypeInfo_m_size;
-extern char string_2062[];
-extern char string_2063[];
+extern char str_hkbTransformVectorModifier[];
+extern char str_hkbTransformVectorModifier_2[];
 void* getVtablehkbTransformVectorModifier();
 void finishLoadedObjecthkbTransformVectorModifier();
 void cleanupLoadedObjecthkbTransformVectorModifier();
@@ -96,8 +96,8 @@ void cleanupLoadedObjecthkbTransformVectorModifier();
 void init_hkbTransformVectorModifierTypeInfo()
 {
 	void* pResult = getVtablehkbTransformVectorModifier();
-	hkbTransformVectorModifierTypeInfo = string_2062;
-	hkbTransformVectorModifierTypeInfo_m_scopedName = string_2063;
+	hkbTransformVectorModifierTypeInfo = str_hkbTransformVectorModifier;
+	hkbTransformVectorModifierTypeInfo_m_scopedName = str_hkbTransformVectorModifier_2;
 	hkbTransformVectorModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbTransformVectorModifier;
 	hkbTransformVectorModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbTransformVectorModifier;
 	hkbTransformVectorModifierTypeInfo_m_vtable = pResult;

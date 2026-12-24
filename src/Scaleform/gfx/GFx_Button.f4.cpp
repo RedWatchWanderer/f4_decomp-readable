@@ -33,8 +33,8 @@ namespace Scaleform
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 // Scaleform::GFx::Button vftables (primary, secondary base at +0x18)
-extern const void* const Scaleform_GFx_Button_vftable[];
-extern const void* const Scaleform_GFx_Button_vftable_2[];
+extern const void* const Scaleform_GFx_Button_vftable_RefCountBaseWeakSupport[];
+extern const void* const Scaleform_GFx_Button_vftable_LogBase[];
 
 namespace Scaleform
 {
@@ -186,8 +186,8 @@ namespace Scaleform
         // src: PC_PDB_2019 0x142273740
         Button::~Button()
         {
-            *reinterpret_cast<const void* const**>(this) = Scaleform_GFx_Button_vftable;
-            SecondaryVfptr = Scaleform_GFx_Button_vftable_2;
+            *reinterpret_cast<const void* const**>(this) = Scaleform_GFx_Button_vftable_RefCountBaseWeakSupport;
+            SecondaryVfptr = Scaleform_GFx_Button_vftable_LogBase;
         }
     }
 }

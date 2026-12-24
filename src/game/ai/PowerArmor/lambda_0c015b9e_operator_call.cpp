@@ -4,7 +4,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 
-extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_71;       // ActorEquipManager singleton
+extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_ActorEquipManager;       // ActorEquipManager singleton
 extern "C" const unsigned char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable[];  // the array functor's vtable for a 16-byte inline buffer
 
 // src: PDB 1.10.155  (a form instance's data; BSIntrusiveRefCounted)
@@ -34,13 +34,13 @@ bool ActorEquipManager_EquipObject(void *apManager, TESForm *apActor, BGSObjectI
                    bool abApplyNow, bool abAddToAI);
 
 // BGSObjectInstance::BGSObjectInstance  // src: PDB 1.10.155
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(BGSObjectInstance *apInstance, TESForm *apObject, TBO_InstanceData *apData);
+void BGSObjectInstance_ctor_TESForm(BGSObjectInstance *apInstance, TESForm *apObject, TBO_InstanceData *apData);
 
 // PowerArmor::IsPowerArmorBattery  // src: PDB 1.10.155
 bool PowerArmor_IsPowerArmorBattery(TESForm *apObject);
 
 // `anonymous namespace'::HandleBatteryAddedToEnteringActor  // src: PDB 1.10.155
-void HandleBatteryAddedToEnteringActor_PowerArmor(TESForm *apObject, void *apExtra);
+void HandleBatteryAddedToEnteringActor(TESForm *apObject, void *apExtra);
 
 // BSTSmallArrayHeapAllocatorCore::Deallocate  // src: PDB 1.10.155
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void *apAllocator);
@@ -130,15 +130,15 @@ __forceinline const ReferenceVTable &ReferenceVTableOf(const void *apReference)
 }
 
 // <lambda_0c015b9e2f523639f2e2c4146b6bb570>::operator()  // src: PC_PDB_2019 0x1409d5b80
-int lambda_0c015b9e_operator_call(const BatteryTransfer &arTransfer, const CALCED_OBJECT &arObject)
+int PowerArmor_lambda_0c015b9e_operator_call(const BatteryTransfer &arTransfer, const CALCED_OBJECT &arObject)
 {
     if (arObject.pObject != nullptr)
     {
         if (arObject.pObject->cFormType == kFormType_ARMO)
         {
             BGSObjectInstance instance;
-            BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&instance, arObject.pObject, nullptr);
-            ActorEquipManager_EquipObject(reinterpret_cast<void *>(BSTSingletonSDMBase_pinstanceS_71), arTransfer.pEnteringActor, &instance, 0,
+            BGSObjectInstance_ctor_TESForm(&instance, arObject.pObject, nullptr);
+            ActorEquipManager_EquipObject(reinterpret_cast<void *>(BSTSingletonSDMBase_pinstanceS_ActorEquipManager), arTransfer.pEnteringActor, &instance, 0,
                 1u, nullptr, false, false, false, false, false);
             TBO_InstanceData *pInstanceData = instance.spInstanceData;
             if (pInstanceData != nullptr)
@@ -170,7 +170,7 @@ int lambda_0c015b9e_operator_call(const BatteryTransfer &arTransfer, const CALCE
             TESForm *pRemovedHandle;
             ReferenceVTableOf(arTransfer.pEnteringActor).RemoveItem(arTransfer.pEnteringActor, &pRemovedHandle,
                 &data);
-            HandleBatteryAddedToEnteringActor_PowerArmor(arObject.pObject, arTransfer.pBatteryExtra);
+            HandleBatteryAddedToEnteringActor(arObject.pObject, arTransfer.pBatteryExtra);
             ++*arTransfer.piBatteryCount;
         }
     }

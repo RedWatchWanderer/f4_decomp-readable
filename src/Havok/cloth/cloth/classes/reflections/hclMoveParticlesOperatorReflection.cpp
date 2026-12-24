@@ -95,7 +95,7 @@ hclMoveParticlesOperator::hclMoveParticlesOperator()
 }   // namespace ns_hclMoveParticlesOperator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141dfcc00
-namespace ns_hkArray_dtor_hclMoveParticlesOperatorReflection {
+namespace ns_hkArray_dtor_hclMoveParticlesOperator {
 // src: Havok 2014.1.0 SDK
 // The virtual slots of hkMemoryAllocator up to bufFree, in the SDK's declaration order.
 class hkMemoryAllocator {
@@ -122,7 +122,7 @@ const int CAPACITY_MASK = 0x3FFFFFFF;
 const int DONT_DEALLOCATE_FLAG = (int)0x80000000;
 
 // Empties the array, frees its storage unless the array does not own it, then leaves it with no storage.
-void hkArray_dtor_hclMoveParticlesOperatorReflection(hkArrayBase* array)
+void hkArray_dtor_hclMoveParticlesOperator(hkArrayBase* array)
 {
     int capacityAndFlags = array->m_capacityAndFlags;
     array->m_size = 0;
@@ -137,7 +137,7 @@ void hkArray_dtor_hclMoveParticlesOperatorReflection(hkArrayBase* array)
     array->m_data = 0;
     array->m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
 }
-}   // namespace ns_hkArray_dtor_hclMoveParticlesOperatorReflection
+}   // namespace ns_hkArray_dtor_hclMoveParticlesOperator
 
 // @f4 0x141dfcc70
 namespace ns_hclMoveParticlesOperator_dtor {
@@ -360,7 +360,7 @@ hkReferencedObject* hclMoveParticlesOperator_scalar_deleting_dtor(hkReferencedOb
 }   // namespace ns_hclMoveParticlesOperator_scalar_deleting_dtor
 
 // @f4 0x141dfcdb0
-namespace ns_hkArrayBase_clearAndDeallocate_hclMoveParticlesOperatorReflection {
+namespace ns_hkArrayBase_clearAndDeallocate_hclMoveParticlesOperator {
 typedef float Element;
 struct Allocator {
     virtual void slot0();
@@ -373,20 +373,20 @@ struct Array {
     Element* data;
     int count;
     int capacity;
-    void hkArrayBase_clearAndDeallocate_hclMoveParticlesOperatorReflection(Allocator& allocator);
+    void hkArrayBase_clearAndDeallocate_hclMoveParticlesOperator(Allocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_clearAndDeallocate_hclMoveParticlesOperatorReflection(Allocator& allocator) {
+void Array::hkArrayBase_clearAndDeallocate_hclMoveParticlesOperator(Allocator& allocator) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
         allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
-}   // namespace ns_hkArrayBase_clearAndDeallocate_hclMoveParticlesOperatorReflection
+}   // namespace ns_hkArrayBase_clearAndDeallocate_hclMoveParticlesOperator
 
 // @f4 0x141dfce20
-namespace ns_hkArray_clearAndDeallocate_hclMoveParticlesOperatorReflection {
+namespace ns_hkArray_clearAndDeallocate_hclMoveParticlesOperator {
 struct PhysicsArrayStorage {
     void* data;
     int32_t size;
@@ -396,7 +396,7 @@ typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hclMoveParticlesOperatorReflection(PhysicsArrayStorage* array) {
+void hkArray_clearAndDeallocate_hclMoveParticlesOperator(PhysicsArrayStorage* array) {
     const int32_t capacityAndFlags = array->capacityAndFlags;
     array->size = 0;
     if (capacityAndFlags >= 0) {
@@ -405,7 +405,7 @@ void hkArray_clearAndDeallocate_hclMoveParticlesOperatorReflection(PhysicsArrayS
     array->data = nullptr;
     array->capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclMoveParticlesOperatorReflection
+}   // namespace ns_hkArray_clearAndDeallocate_hclMoveParticlesOperator
 
 // @f4 0x142b0ccd0
 namespace ns_init_hclMoveParticlesOperatorClass {
@@ -434,8 +434,8 @@ extern void (*hclMoveParticlesOperatorTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hclMoveParticlesOperatorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclMoveParticlesOperatorTypeInfo_m_vtable;
 extern unsigned __int64 hclMoveParticlesOperatorTypeInfo_m_size;
-extern char string_1602[];
-extern char string_2218[];
+extern char str_hclMoveParticlesOperator[];
+extern char str_hclMoveParticlesOperator_2[];
 void* getVtablehclMoveParticlesOperator();
 void finishLoadedObjecthclMoveParticlesOperator();
 void cleanupLoadedObjecthclMoveParticlesOperator();
@@ -443,8 +443,8 @@ void cleanupLoadedObjecthclMoveParticlesOperator();
 void init_hclMoveParticlesOperatorTypeInfo()
 {
 	void* pResult = getVtablehclMoveParticlesOperator();
-	hclMoveParticlesOperatorTypeInfo = string_1602;
-	hclMoveParticlesOperatorTypeInfo_m_scopedName = string_2218;
+	hclMoveParticlesOperatorTypeInfo = str_hclMoveParticlesOperator;
+	hclMoveParticlesOperatorTypeInfo_m_scopedName = str_hclMoveParticlesOperator_2;
 	hclMoveParticlesOperatorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclMoveParticlesOperator;
 	hclMoveParticlesOperatorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclMoveParticlesOperator;
 	hclMoveParticlesOperatorTypeInfo_m_vtable = pResult;

@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <cstdint>
 #include "hkPlanarPrelude.h"
+#include <intrin.h>
 
 // @f4 0x141a604e0
 namespace ns_hkBsdSocket_ctor {
@@ -549,10 +550,10 @@ namespace ns_hkBsdNetworkInit {
 extern "C" {
 __declspec(dllimport) int WSAStartup(unsigned short version, void* data);
 extern unsigned char g_defaultPlatformInitOnce;
-extern const char string_1865[];
-extern const char string_1866[];
+extern const char str_Windows_WSAStartup_failed_with_error[];
+extern const char str_System_Io_Platform_Bsd_hkBsdSocket_cpp[];
 void hkErrStream_ctor(void* stream, char* buffer, unsigned int capacity);
-void hkOstream_operator_shl_hkOStream_2(void* stream, const char* text);
+void hkOstream_operator_shl_char_2(void* stream, const char* text);
 int hkError_messageError(unsigned int code, char* buffer, const char* file, int line);
 void hkErrStream_dtor(void* stream);
 }
@@ -568,8 +569,8 @@ void hkBsdNetworkInit()  // src: PC_PDB_2019 0x141a60e20
         if (WSAStartup(0x202, startupData) == -1)
         {
             hkErrStream_ctor(stream, assertBuffer, 512);
-            hkOstream_operator_shl_hkOStream_2(stream, string_1865);
-            if (hkError_messageError(0x321825f8, assertBuffer, string_1866, 0x53) != 0)
+            hkOstream_operator_shl_char_2(stream, str_Windows_WSAStartup_failed_with_error);
+            if (hkError_messageError(0x321825f8, assertBuffer, str_System_Io_Platform_Bsd_hkBsdSocket_cpp, 0x53) != 0)
                 __debugbreak();
             hkErrStream_dtor(stream);
         }
@@ -729,3 +730,45 @@ bool IsWindows7SP1OrGreater(void)
     return VerifyVersionInfoW(&osvi, 0x23, mask) != 0;
 }
 }   // namespace ns_IsWindows7SP1OrGreater
+
+// @f4 0x141a61070
+namespace ns_IsWindowsVersionOrGreater {
+typedef unsigned long DWORD;
+typedef unsigned short WORD;
+typedef unsigned char BYTE;
+typedef unsigned long long ULONGLONG;
+typedef int BOOL;
+
+struct OSVERSIONINFOEXW
+{
+    DWORD dwOSVersionInfoSize;
+    DWORD dwMajorVersion;
+    DWORD dwMinorVersion;
+    DWORD dwBuildNumber;
+    DWORD dwPlatformId;
+    wchar_t szCSDVersion[128];
+    WORD wServicePackMajor;
+    WORD wServicePackMinor;
+    WORD wSuiteMask;
+    BYTE wProductType;
+    BYTE wReserved;
+};
+
+extern "C" __declspec(dllimport) ULONGLONG __stdcall VerSetConditionMask(ULONGLONG ConditionMask, DWORD TypeMask, BYTE Condition);
+extern "C" __declspec(dllimport) BOOL __stdcall VerifyVersionInfoW(OSVERSIONINFOEXW* lpVersionInformation, DWORD dwTypeMask, ULONGLONG dwlConditionMask);
+
+namespace {
+// src: PC_PDB_2019 0x141a61070
+bool IsWindowsVersionOrGreater(unsigned short wMajorVersion, unsigned short wMinorVersion, unsigned short wServicePackMajor)
+{
+    OSVERSIONINFOEXW osvi = { sizeof(osvi), 0, 0, 0, 0, { 0 }, 0, 0 };
+    ULONGLONG const dwlConditionMask = VerSetConditionMask(
+        VerSetConditionMask(
+            VerSetConditionMask(0, 2, 3), 1, 3), 0x20, 3);
+    osvi.dwMajorVersion = wMajorVersion;
+    osvi.dwMinorVersion = wMinorVersion;
+    osvi.wServicePackMajor = wServicePackMajor;
+    return VerifyVersionInfoW(&osvi, 0x23, dwlConditionMask) != 0;
+}
+}
+}   // namespace ns_IsWindowsVersionOrGreater

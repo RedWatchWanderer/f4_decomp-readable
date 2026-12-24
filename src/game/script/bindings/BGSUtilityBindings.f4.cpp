@@ -17,10 +17,10 @@ struct CachedErrorMessageBase;
 
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message) throw();
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message) throw();
-void BSFixedString_ctor_void(BSFixedString* text) throw();
+void BSFixedString_ctor(BSFixedString* text) throw();
 
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char string_1315[];
+extern const char str_GetCurrentBudget_not_supported_when_memo[];
 
 struct CachedErrorMessageBase
 {
@@ -36,7 +36,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
     {
         vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message = text;
-        BSFixedString_ctor_void(&cachedText);
+        BSFixedString_ctor(&cachedText);
     }
 
     const char* message;
@@ -112,8 +112,8 @@ public:
 BSFixedString GameScript_st_Utility_GetCurrentBudget(VirtualMachine* vm, uint32_t stackID)
 {
     BSFixedString result;
-    BSFixedString_ctor_void(&result);
-    CachedErrorMessageString message(string_1315);
+    BSFixedString_ctor(&result);
+    CachedErrorMessageString message(str_GetCurrentBudget_not_supported_when_memo);
     vm->ReportError(&message, stackID, 2);
     return result;
 }
@@ -132,37 +132,37 @@ public:
     const char* data;
 };
 
-struct CachedErrorMessageBase_141452ba0;
+struct CachedErrorMessageBase;
 
-void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase_141452ba0* message) throw();
-void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase_141452ba0* message) throw();
-void BSFixedString_ctor_void(BSFixedString* text) throw();
+void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message) throw();
+void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message) throw();
+void BSFixedString_ctor(BSFixedString* text) throw();
 
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char string_1318[];
+extern const char str_GetBudgetName_not_supported_when_memory[];
 
-struct CachedErrorMessageBase_141452ba0
+struct CachedErrorMessageBase
 {
-    CachedErrorMessageBase_141452ba0() { BSScript_ICachedErrorMessage_ctor(this); }
-    ~CachedErrorMessageBase_141452ba0() { BSScript_ICachedErrorMessage_dtor(this); }
+    CachedErrorMessageBase() { BSScript_ICachedErrorMessage_ctor(this); }
+    ~CachedErrorMessageBase() { BSScript_ICachedErrorMessage_dtor(this); }
 
     const void* const* vtable;
 };
 
-struct CachedErrorMessageString_141452ba0 : CachedErrorMessageBase_141452ba0
+struct CachedErrorMessageString : CachedErrorMessageBase
 {
-    CachedErrorMessageString_141452ba0(const char* text)
+    CachedErrorMessageString(const char* text)
     {
         vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message = text;
-        BSFixedString_ctor_void(&cachedText);
+        BSFixedString_ctor(&cachedText);
     }
 
     const char* message;
     BSFixedString cachedText;
 };
 
-class VirtualMachine_141452ba0
+class VirtualMachine
 {
 public:
     virtual void Unk00() = 0;
@@ -225,14 +225,14 @@ public:
     virtual void Unk39() = 0;
     virtual void Unk3A() = 0;
     virtual void Unk3B() = 0;
-    virtual void ReportError(CachedErrorMessageBase_141452ba0* message, uint32_t stackID, uint32_t severity) = 0;
+    virtual void ReportError(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
 };
 
-BSFixedString GameScript_st_Utility_GetBudgetName(VirtualMachine_141452ba0* vm, uint32_t stackID)
+BSFixedString GameScript_st_Utility_GetBudgetName(VirtualMachine* vm, uint32_t stackID)
 {
     BSFixedString result;
-    BSFixedString_ctor_void(&result);
-    CachedErrorMessageString_141452ba0 message(string_1318);
+    BSFixedString_ctor(&result);
+    CachedErrorMessageString message(str_GetBudgetName_not_supported_when_memory);
     vm->ReportError(&message, stackID, 2);
     return result;
 }
@@ -250,7 +250,7 @@ public:
 struct MessageBase;
 void BSScript_ICachedErrorMessage_ctor(MessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(MessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* string);
+void BSFixedString_ctor(BSFixedString* string);
 
 struct MessageBase {
     void* vtable;
@@ -267,7 +267,7 @@ struct ErrorMessage : MessageBase {
     {
         vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_2c634954_vftable;
         text = messageText;
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
     }
 };
 

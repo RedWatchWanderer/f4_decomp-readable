@@ -118,12 +118,12 @@ struct ScoreVisitor {
   ScrapArray<ScoredEntry> &inRange;
   ScrapArray<SoundEntry *> &outOfRange;
 };
-extern int lambda_a2bb76b9_operator_call(ScoreVisitor *, void *, SoundEntry **) throw();
+extern int BGSAddonNode_lambda_a2bb76b9_operator_call(ScoreVisitor *, void *, SoundEntry **) throw();
 extern int BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds_ScoredEntry_SortFunctor(const ScoredEntry &, const ScoredEntry &) throw();
 typedef int CompareScores(const ScoredEntry &, const ScoredEntry &);
-extern unsigned ArrayPartitionRecursive_BGSAddonNode(void *, CompareScores *, unsigned,
+extern unsigned ArrayPartitionRecursive_BGSAddonNodeSoundHandleExtra(void *, CompareScores *, unsigned,
                               unsigned) throw();
-extern void ArrayQuickSortRecursive_BGSAddonNode(void *, CompareScores *, unsigned, unsigned) throw();
+extern void ArrayQuickSortRecursive_BGSAddonNodeSoundHandleExtra(void *, CompareScores *, unsigned, unsigned) throw();
 class BSAudioManager;
 extern BSAudioManager &BSAudioManager_QInstance() throw();
 extern bool BSAudioManager_GetSoundHandle(BSAudioManager *, BSSoundHandle &,
@@ -144,17 +144,17 @@ void BGSAddonNodeSoundHandleExtra::UpdateLoopingSounds() {
   MapSlot *end = AddonLoopingSoundMap_at_8.end();
   int action = 1;
   while (it.current != end && action == 1) {
-    action = lambda_a2bb76b9_operator_call(&visitor, it.current->key, &it.current->value);
+    action = BGSAddonNode_lambda_a2bb76b9_operator_call(&visitor, it.current->key, &it.current->value);
     it.advance();
   }
   if (inRange.size > 1) {
     unsigned hi = inRange.size - 1;
     if (hi) {
-      unsigned pivot = ArrayPartitionRecursive_BGSAddonNode(&inRange, BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds_ScoredEntry_SortFunctor, 0, hi);
+      unsigned pivot = ArrayPartitionRecursive_BGSAddonNodeSoundHandleExtra(&inRange, BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds_ScoredEntry_SortFunctor, 0, hi);
       if (pivot)
-        ArrayQuickSortRecursive_BGSAddonNode(&inRange, BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds_ScoredEntry_SortFunctor, 0, pivot - 1);
+        ArrayQuickSortRecursive_BGSAddonNodeSoundHandleExtra(&inRange, BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds_ScoredEntry_SortFunctor, 0, pivot - 1);
       if (pivot < inRange.size - 1)
-        ArrayQuickSortRecursive_BGSAddonNode(&inRange, BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds_ScoredEntry_SortFunctor, pivot + 1, hi);
+        ArrayQuickSortRecursive_BGSAddonNodeSoundHandleExtra(&inRange, BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds_ScoredEntry_SortFunctor, pivot + 1, hi);
     }
   }
   for (unsigned i = 0; i < inRange.size; ++i) {

@@ -5,7 +5,7 @@
 #include <math.h>
 
 // @f4 0x14072f230
-namespace ns_BSTempEffectDebris_ctor_BSTempEffectDebris {
+namespace ns_BSTempEffectDebris_ctor_TESObjectCELL {
 class __declspec(align(16)) NiPoint4 {
 public:
   float x, y, z, w;
@@ -37,8 +37,8 @@ public:
 };
 
 class NiObject;
-extern void BSTScatterTableBase_dtor_BGSGrassManager_2(void *table);
-extern void BSTScatterTableBase_dtor_BGSGrassManager(void *table);
+extern void BSTScatterTableBase_dtor_NiObject_bool_256(void *table);
+extern void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(void *table);
 
 template <class Value> class CloneTable {
 public:
@@ -55,14 +55,14 @@ public:
   explicit CloneTable(const void *end) : base(end) {}
 };
 template <> inline CloneTable<NiObject *>::TableBase::~TableBase() {
-  BSTScatterTableBase_dtor_BGSGrassManager(this);
+  BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(this);
 }
 template <> inline CloneTable<bool>::TableBase::~TableBase() {
-  BSTScatterTableBase_dtor_BGSGrassManager_2(this);
+  BSTScatterTableBase_dtor_NiObject_bool_256(this);
 }
 
-extern const unsigned char BSTScatterTableKernel_deadbeef_38[];
-extern const unsigned char BSTScatterTableKernel_deadbeef_39[];
+extern const unsigned char BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256[];
+extern const unsigned char BSTScatterTableKernel_deadbeef_NiObject_bool_256[];
 extern unsigned NiObjectNET_ms_eCopyType;
 extern unsigned char NiObjectNET_ms_cAppendCharacter;
 
@@ -74,7 +74,7 @@ public:
   char m_cAppendChar;
   NiPoint3 Scale;
   NiCloningProcess(float scaleFactor)
-      : m_kCloneMap(BSTScatterTableKernel_deadbeef_38), m_kProcessMap(BSTScatterTableKernel_deadbeef_39),
+      : m_kCloneMap(BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256), m_kProcessMap(BSTScatterTableKernel_deadbeef_NiObject_bool_256),
         m_eCopyType(NiObjectNET_ms_eCopyType), m_cAppendChar(NiObjectNET_ms_cAppendCharacter) {
     Scale.z = scaleFactor;
     Scale.y = scaleFactor;
@@ -169,7 +169,7 @@ struct ModelArgs {
         bFaceGenModel(false), bUseErrorMarker(true), bPerformProcess(true),
         bCreateFadeNode(true), bLoadTextures(true) {}
 };
-extern int BSModelDB_Demand_char_NiPointer_NiNode_BSModelDB_DBTraits_ArgsType(const char *, NiPointer<NiNode> &, const ModelArgs &);
+extern int BSModelDB_Demand(const char *, NiPointer<NiNode> &, const ModelArgs &);
 class TES;
 extern TES *tes_2;
 extern unsigned TES_GetUnusedCachedParticleObject(TES *, NiAVObject *, NiPointer<NiAVObject> &);
@@ -185,7 +185,7 @@ struct NiUpdateData {
       : time(t), camera(0), flags(1), renderObjects(0), fadeNodeDepth(0) {}
 };
 extern void NiAVObject_Update(NiAVObject *, NiUpdateData &);
-extern float fCellAppTime_2;
+extern float fCellAppTime;
 class hknpBSWorld;
 class bhkWorld {
 public:
@@ -230,12 +230,12 @@ public:
 
 class ProcessLists;
 class MultiCellVisibilityData;
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
-extern MultiCellVisibilityData *BSTSingletonSDMBase_pinstanceS_31;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
+extern MultiCellVisibilityData *BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 extern void ProcessLists_AddTempEffect(ProcessLists *, BSTempEffect *);
 extern void BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(MultiCellVisibilityData *, NiAVObject *);
-extern void bhkUtilFunctions_AddVelocity_NiAVObject_NiPoint3_bool(NiAVObject *, const NiPoint3 &, bool);
-extern void bhkUtilFunctions_AddAngularVelocity_NiAVObject_NiPoint3_bool(NiAVObject *, const NiPoint3 &, bool);
+extern void bhkUtilFunctions_AddVelocity_NiPoint3(NiAVObject *, const NiPoint3 &, bool);
+extern void bhkUtilFunctions_AddAngularVelocity_NiPoint3(NiAVObject *, const NiPoint3 &, bool);
 
 // src: PC_PDB_2019 0x14072f230
 BSTempEffectDebris::BSTempEffectDebris(
@@ -249,7 +249,7 @@ BSTempEffectDebris::BSTempEffectDebris(
       b1stPerson(ab1stPerson) {
   NiPointer<NiNode> spmodel;
   ModelArgs argstype;
-  BSModelDB_Demand_char_NiPointer_NiNode_BSModelDB_DBTraits_ArgsType(apFilename, spmodel, argstype);
+  BSModelDB_Demand(apFilename, spmodel, argstype);
   if (bUseCache) {
     if (tes_2)
       TES_GetUnusedCachedParticleObject(tes_2, spmodel.m_pObject, sp3D);
@@ -279,23 +279,23 @@ BSTempEffectDebris::BSTempEffectDebris(
   sp3D->m_kLocal.m_Translate = aPosition;
   sp3D->m_kLocal.m_Rotate = aRotation;
   sp3D->m_kLocal.m_fScale = fabsf(afScale);
-  NiUpdateData UpdateData(fCellAppTime_2);
+  NiUpdateData UpdateData(fCellAppTime);
   NiAVObject_Update(sp3D.m_pObject, UpdateData);
   InitHavok(apSourceRef);
   {
     WorldLock lock(pCell->GetHavokWorld());
-    bhkUtilFunctions_AddVelocity_NiAVObject_NiPoint3_bool(sp3D.m_pObject, aStartLinearVelocity, true);
-    bhkUtilFunctions_AddAngularVelocity_NiAVObject_NiPoint3_bool(sp3D.m_pObject, aStartAngularVelocity, true);
+    bhkUtilFunctions_AddVelocity_NiPoint3(sp3D.m_pObject, aStartLinearVelocity, true);
+    bhkUtilFunctions_AddAngularVelocity_NiPoint3(sp3D.m_pObject, aStartAngularVelocity, true);
   }
-  ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_15, this);
+  ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, this);
   if (!b1stPerson)
-    BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(BSTSingletonSDMBase_pinstanceS_31, sp3D.m_pObject);
+    BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, sp3D.m_pObject);
   if (bUseDebrisCounter) {
     AddtoDebrisCounter(this);
     LimitDebrisObjects();
   }
 }
-}   // namespace ns_BSTempEffectDebris_ctor_BSTempEffectDebris
+}   // namespace ns_BSTempEffectDebris_ctor_TESObjectCELL
 
 // @f4 0x14072f880
 namespace ns_BSTempEffectDebris_Update {
@@ -393,7 +393,7 @@ struct NiUpdateData
 extern const float real_3f000000;
 extern float fDebrisFadeTime_uValue_str;
 extern void* TaskQueueInterface_pInstance;
-extern void* BSTSingletonSDMBase_pinstanceS_31;
+extern void* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 
 bool BSTempEffect_Update(BSTempEffectDebris* a_this, float afTimeDelta);
 void NiAVObject_UpdateSelected(NiAVObject* apObject, NiUpdateData* apUpdateData);
@@ -425,7 +425,7 @@ bool __fastcall BSTempEffectDebris_Update(BSTempEffectDebris* a_this, float afTi
                     NiAVObject* pDebris = a_this->sp3D;
                     NiNode* pParent = TESObjectCELL_DynamicNode(a_this->pCell);
                     TaskQueueInterface_QueueNodeAttach(pTaskQueue, pDebris, pParent, true, false);
-                    BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(BSTSingletonSDMBase_pinstanceS_31, a_this->sp3D);
+                    BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, a_this->sp3D);
                 }
                 else
                 {

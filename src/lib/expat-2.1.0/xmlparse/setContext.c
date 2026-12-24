@@ -490,9 +490,9 @@ lookup_2(XML_Parser parser, HASH_TABLE *table, KEY name, size_t createSize);
 XML_Bool FASTCALL poolGrow(STRING_POOL *pool);
 
 /* expat declares poolCopyString static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
-// poolCopyString (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder poolCopyString_2: the shared symbol map does not name it
+// poolCopyString (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder poolCopyString: the shared symbol map does not name it
 const XML_Char * FASTCALL
-poolCopyString_2(STRING_POOL *pool, const XML_Char *s);
+poolCopyString(STRING_POOL *pool, const XML_Char *s);
 #define poolStart(pool) ((pool)->start)
 #define poolLength(pool) ((pool)->ptr - (pool)->start)
 #define poolDiscard(pool) ((pool)->ptr = (pool)->start)
@@ -634,7 +634,7 @@ setContext(XML_Parser parser, const XML_Char *context)
         if (!prefix)
           return XML_FALSE;
         if (prefix->name == poolStart(&tempPool)) {
-          prefix->name = poolCopyString_2(&dtd->pool, prefix->name);
+          prefix->name = poolCopyString(&dtd->pool, prefix->name);
           if (!prefix->name)
             return XML_FALSE;
         }

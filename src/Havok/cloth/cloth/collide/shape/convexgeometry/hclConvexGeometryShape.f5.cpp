@@ -4,7 +4,7 @@
 #include <float.h>
 
 // @f4 0x141f82190
-namespace ns_hclConvexGeometryShape_ctor_hkGeometry_u_short {
+namespace ns_hclConvexGeometryShape_ctor_hkGeometry {
 // Layouts: PC_PDB_2019 class records hkGeometry, hkGeometry::Triangle, hclShape, hclConvexGeometryShape (hk2014_1_0_r1 SDK names)
 struct hkGeometry : public hkReferencedObject
 {
@@ -199,7 +199,7 @@ hclConvexGeometryShape::hclConvexGeometryShape(const hkGeometry& collisionGeomet
 	m_localFromWorld.setIdentity();
 	m_worldFromLocal.setIdentity();
 }
-}   // namespace ns_hclConvexGeometryShape_ctor_hkGeometry_u_short
+}   // namespace ns_hclConvexGeometryShape_ctor_hkGeometry
 
 // @f4 0x141f82ae0
 namespace ns_hclConvexGeometryShape_getGeometry {
@@ -265,7 +265,7 @@ public:
 // name), left unchanged when the planes have no single intersection.  src: PC_PDB_2019 (callee name _intersectPlanes)
 // The body compiles byte for byte to the kept copy 0x141f83080 under the unit's flags; it is defined here (not just
 // declared) because the compiler uses a same-unit static callee's footprint when it schedules the caller.
-static void intersectPlanes_hclConvexGeometryShape(const hkVector4& plane0, const hkVector4& plane1, const hkVector4& plane2, hkVector4& intersectPoint)
+static void intersectPlanes(const hkVector4& plane0, const hkVector4& plane1, const hkVector4& plane2, hkVector4& intersectPoint)
 {
 	// Q14: the right-hand side is built before the matrix and the inversion result is kept in a local, as the kept copy does
 	hkVector4 d;
@@ -290,15 +290,15 @@ void hclConvexGeometryShape::getGeometry(hkGeometry& geometry) const
 		hkVector4 p0, p1, p2, p3;
 		m_tetrahedraEquations[i].getRows(p0, p1, p2, p3);
 
-		intersectPlanes_hclConvexGeometryShape(p0, p1, p2, intersectionPoint);
+		intersectPlanes(p0, p1, p2, intersectionPoint);
 		geometry.m_vertices.pushBack(intersectionPoint);
 		const int a = geometry.m_vertices.getSize() - 1;
 
-		intersectPlanes_hclConvexGeometryShape(p0, p2, p3, intersectionPoint);
+		intersectPlanes(p0, p2, p3, intersectionPoint);
 		geometry.m_vertices.pushBack(intersectionPoint);
 		const int b = geometry.m_vertices.getSize() - 1;
 
-		intersectPlanes_hclConvexGeometryShape(p0, p1, p3, intersectionPoint);
+		intersectPlanes(p0, p1, p3, intersectionPoint);
 		geometry.m_vertices.pushBack(intersectionPoint);
 		const int c = geometry.m_vertices.getSize() - 1;
 

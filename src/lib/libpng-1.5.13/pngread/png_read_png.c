@@ -213,7 +213,7 @@ typedef PNG_CALLBACK(void, *png_free_ptr, (png_structp, png_voidp));
 PNG_EXPORT(22, void, png_read_info,
     (png_structp png_ptr, png_infop info_ptr));
 // png_set_expand (src: libpng 1.5.13 pngrtran.c): the linker folded it with png_set_palette_to_rgb (identical code); the map names the address only png_set_palette_to_rgb
-PNG_EXPORT(26, void, png_set_expand_2, (png_structp png_ptr));
+PNG_EXPORT(26, void, png_set_expand, (png_structp png_ptr));
 PNG_EXPORT(221, void, png_set_expand_16, (png_structp png_ptr));
 PNG_EXPORT(30, void, png_set_bgr, (png_structp png_ptr));
 PNG_EXPORT(31, void, png_set_gray_to_rgb, (png_structp png_ptr));
@@ -244,8 +244,8 @@ PNG_EXPORT(98, void, png_free_data,
     (png_structp png_ptr, png_infop info_ptr, png_uint_32 free_me, int num));
 #define PNG_FREE_ROWS 0x0040
 
-// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error_2: the shared symbol map does not name it
-PNG_EXPORTA(102, void, png_error_2,
+// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error: the shared symbol map does not name it
+PNG_EXPORTA(102, void, png_error,
     (png_structp png_ptr, png_const_charp error_message),
     PNG_NORETURN);
 
@@ -770,7 +770,7 @@ png_read_png(png_structp png_ptr, png_infop info_ptr,
     */
    png_read_info(png_ptr, info_ptr);
    if (info_ptr->height > PNG_UINT_32_MAX/png_sizeof(png_bytep))
-      png_error_2(png_ptr, "Image is too high to process with png_read_png()");
+      png_error(png_ptr, "Image is too high to process with png_read_png()");
 
    /* -------------- image transformations start here ------------------- */
 
@@ -829,7 +829,7 @@ png_read_png(png_structp png_ptr, png_infop info_ptr,
       if ((png_ptr->bit_depth < 8) ||
           (png_ptr->color_type == PNG_COLOR_TYPE_PALETTE) ||
           (png_get_valid(png_ptr, info_ptr, PNG_INFO_tRNS)))
-         png_set_expand_2(png_ptr);
+         png_set_expand(png_ptr);
 #endif
 
    /* We don't handle background color or gamma transformation or quantizing.

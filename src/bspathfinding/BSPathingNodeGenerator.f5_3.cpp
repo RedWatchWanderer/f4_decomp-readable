@@ -18,7 +18,7 @@
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_BSNavmeshRaycast_Cast_BSPathingNodeGenerator {
+namespace ns_BSNavmeshRaycast_Cast_FindMatchingEdgeFunctorUseHandles_PathSmootherAddNodeForLargeZDeltaFunctor {
 // src: PC_PDB_2019 0x142558eb0
 // BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorUseHandles,PathSmootherAddNodeForLargeZDeltaFunctor> (BSPathfinding/BSPathingNodeGenerator.cpp).
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -234,7 +234,7 @@ bool BSNavmeshRaycast::Cast(FIND_MATCHING_EDGE& arFindMatchingEdgeFunctor, TRAVE
 }
 
 template bool BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorUseHandles, PathSmootherAddNodeForLargeZDeltaFunctor>(FindMatchingEdgeFunctorUseHandles&, PathSmootherAddNodeForLargeZDeltaFunctor&, BSFastNavmeshEdgeLocation&);
-}   // namespace ns_BSNavmeshRaycast_Cast_BSPathingNodeGenerator
+}   // namespace ns_BSNavmeshRaycast_Cast_FindMatchingEdgeFunctorUseHandles_PathSmootherAddNodeForLargeZDeltaFunctor
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

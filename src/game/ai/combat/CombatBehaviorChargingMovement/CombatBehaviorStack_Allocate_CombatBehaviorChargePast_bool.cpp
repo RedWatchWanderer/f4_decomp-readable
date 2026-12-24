@@ -1,9 +1,9 @@
 #include "f4_common.h"
 
 struct NodeName;
-void CombatBehaviorEventSink_ctor_CombatBehaviorChargingMovement(NodeName* name);
+void CombatBehaviorEventSink_ctor_CombatBehaviorChargePast(NodeName* name);
 struct NodeName {
-    __forceinline NodeName() { CombatBehaviorEventSink_ctor_CombatBehaviorChargingMovement(this); }
+    __forceinline NodeName() { CombatBehaviorEventSink_ctor_CombatBehaviorChargePast(this); }
     uint8_t unk00;
 };
 

@@ -118,13 +118,13 @@ extern float fDefaultRollSpeedC;
 extern float fDefaultYawSpeedC;
 AliasName* BSFixedString_ctor_char(AliasName*,const char*);
 void BSFixedString_dtor(void* string);
-void BSFixedString_operator_assign_BSFixedString_2(void* destination, void* string);
+void BSFixedString_operator_assign_2(void* destination, void* string);
 
 void BGSMovementType_InitializeData(Object* __restrict object)
 {
     Object2 temp;
     void* str = BSFixedString_ctor_char((AliasName*)&temp, 0);
-    BSFixedString_operator_assign_BSFixedString_2(&object->unk20, str);
+    BSFixedString_operator_assign_2(&object->unk20, str);
     BSFixedString_dtor(&temp);
 
     object->unk2c = 0x42c80000;
@@ -201,18 +201,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size_t size, size_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -312,7 +312,7 @@ public:
     BSFixedString& operator=(const char* string);
     const char* BSFixedString_QString() const;                            // the string (c_str)
     BSFixedString* BSFixedString_ctor_char(const char* string);             // constructor
-    BSFixedString& BSFixedString_operator_assign_BSFixedString_2(BSFixedString& other);           // move assignment
+    BSFixedString& BSFixedString_operator_assign_2(BSFixedString& other);           // move assignment
     void BSFixedString_dtor();                                         // destructor
     uint32_t QLength() const;
 
@@ -355,7 +355,7 @@ bool BGSMovementType::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
             file->GetChunkData(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
@@ -370,7 +370,7 @@ bool BGSMovementType::Load(TESFile* file)
             char buffer[0x104];
             file->GetChunkData(buffer, sizeof(buffer));
             BSFixedString name;
-            m_typeName.BSFixedString_operator_assign_BSFixedString_2(*name.BSFixedString_ctor_char(buffer));
+            m_typeName.BSFixedString_operator_assign_2(*name.BSFixedString_ctor_char(buffer));
             name.BSFixedString_dtor();
             m_typeName.QLength();
             break;
@@ -419,20 +419,20 @@ namespace BSCRC32
 class BSFixedString
 {
 public:
-    void BSFixedString_ctor_BSFixedString(const BSFixedString& arOther);   // BSFixedString::BSFixedString(const BSFixedString&)
+    void BSFixedString_ctor_2(const BSFixedString& arOther);   // BSFixedString::BSFixedString(const BSFixedString&)
 
     bool operator==(const BSFixedString& arOther) const { return m_data == arOther.m_data; }
 
     const char* m_data;         // 00
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context (form type) of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context (form type) of this thread
 
 // Saves the thread's form type and sets a new one.  src: reasoned name
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -550,7 +550,7 @@ public:
         Entry* entry = &apEntries[auiHash & (this->m_capacity - 1)];
         if (!entry->next) {
             Entry* sentinel = this->m_sentinel;
-            entry->key.BSFixedString_ctor_BSFixedString(arKey);
+            entry->key.BSFixedString_ctor_2(arKey);
             entry->value = arValue;
             entry->next = sentinel;
             --this->m_freeCount;
@@ -570,7 +570,7 @@ public:
         Entry* home = &apEntries[this->CalcHash(entry->key) & (this->m_capacity - 1)];
         if (entry == home) {
             Entry* next = entry->next;
-            free->key.BSFixedString_ctor_BSFixedString(arKey);
+            free->key.BSFixedString_ctor_2(arKey);
             free->value = arValue;
             free->next = next;
             entry->next = free;
@@ -581,7 +581,7 @@ public:
             memcpy_s(free, sizeof(Entry), entry, sizeof(Entry));
             prev->next = free;
             Entry* sentinel = this->m_sentinel;
-            entry->key.BSFixedString_ctor_BSFixedString(arKey);
+            entry->key.BSFixedString_ctor_2(arKey);
             entry->value = arValue;
             entry->next = sentinel;
         }
@@ -743,17 +743,17 @@ namespace ns_BGSMovementType_GetMovementTypeFromID {
 // BGSMovementType::GetMovementTypeFromID(aTypeName)
 
 // BSCRC32::GenerateCRC
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& crc, unsigned __int64 data, uint32_t seed);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t& crc, unsigned __int64 data, uint32_t seed);
 
 // The type name is an interned string, held and compared as a single pointer.
 typedef const void* TypeName;
 
-class BGSMovementType_14056cf30;
+class LocalBGSMovementType;
 
 struct Entry
 {
     TypeName key;             // 0x00
-    BGSMovementType_14056cf30* value;   // 0x08
+    LocalBGSMovementType* value;   // 0x08
     Entry* next;              // 0x10
 };
 
@@ -761,10 +761,10 @@ extern Entry* BGSMovementType_MovementTypeMap_pTable;  // entries
 extern uint32_t BGSMovementType_MovementTypeMap_uiSize;          // capacity
 extern Entry* BGSMovementType_MovementTypeMap_pTerminator;  // end-of-chain sentinel
 
-class BGSMovementType_14056cf30
+class LocalBGSMovementType
 {
 public:
-    static BGSMovementType_14056cf30* BGSMovementType_GetMovementTypeFromID(const TypeName& aTypeName);
+    static LocalBGSMovementType* BGSMovementType_GetMovementTypeFromID(const TypeName& aTypeName);
 
     bool IsDeleted() const { return (flags >> 5) & 1; }
 
@@ -794,11 +794,11 @@ public:
     uint32_t flags;                     // 0x10
 };
 
-BGSMovementType_14056cf30* BGSMovementType_14056cf30::BGSMovementType_GetMovementTypeFromID(const TypeName& aTypeName)
+LocalBGSMovementType* LocalBGSMovementType::BGSMovementType_GetMovementTypeFromID(const TypeName& aTypeName)
 {
-    BGSMovementType_14056cf30* result = 0;
+    LocalBGSMovementType* result = 0;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, (unsigned __int64)aTypeName, 0);
+    BSCRC32_GenerateCRC_uint64(hash, (unsigned __int64)aTypeName, 0);
     Entry* found = Find(hash, aTypeName);
     if (found)
     {
@@ -967,7 +967,7 @@ bool BSTScatterTableKernel_GetAt_BGSMovementType(HashTable* table, HashNode* buc
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSMovementType
 
 // @f4 0x14056d1b0
-namespace ns_BSTScatterTableBase_KillTable_void_BSFixedString_BGSMovementType_bool {
+namespace ns_BSTScatterTableBase_KillTable_BGSMovementType {
 struct Slot {
     void* field_00;
     void* field_08;
@@ -991,7 +991,7 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_void_BSFixedString_BGSMovementType_bool(Container* container, void (*callback)(Slot*, void**), bool release)
+void BSTScatterTableBase_KillTable_BGSMovementType(Container* container, void (*callback)(Slot*, void**), bool release)
 {
     Slot* slot = container->data;
     if (slot) {
@@ -1021,10 +1021,10 @@ void BSTScatterTableBase_KillTable_void_BSFixedString_BGSMovementType_bool(Conta
     container->field_08 = container->count;
     container->field_0c = container->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_BSFixedString_BGSMovementType_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_BGSMovementType
 
 // @f4 0x14056d270
-namespace ns_BSTScatterTableKernel_SetAt_BGSMovementType {
+namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoOpPreviousValueFunctor {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
 {
@@ -1049,7 +1049,7 @@ struct ScatterEntry
 };
 
 // CRC-32 of a 64-bit value into a_result.
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
+void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
 
 // Builds an entry in place (null-tested) from its next link, key and value.
 void BSTScatterTableKernel_ConstructEntry_BGSMovementType(ScatterEntry* a_entry, ScatterEntry* a_next, const BSFixedString& a_key, void* const& a_value);
@@ -1076,11 +1076,11 @@ struct ScatterTable
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_BGSMovementType(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BGSMovementType(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value)
 {
 	bool inserted = false;
 	if (a_entries) {
@@ -1098,7 +1098,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BGSMovementType(ScatterEntry* a_e
 				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSMovementType(a_entries);
 				if (freeEntry) {
 					unsigned int hash;
-					BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, (unsigned long long)entry->m_key.m_data, 0);
+					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
 					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
 						BSTScatterTableKernel_ConstructEntry_BGSMovementType(freeEntry, entry->m_next, a_key, a_value);
@@ -1119,10 +1119,10 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BGSMovementType(ScatterEntry* a_e
 	}
 	return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSMovementType
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoOpPreviousValueFunctor
 
 // @f4 0x14056d3e0
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSMovementType {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType_BSTScatterTableKernel {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -1132,28 +1132,28 @@ struct ScatterTable {
 };
 
 void BSTScatterTableBase_Rehash_BGSMovementType(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BGSMovementType(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSMovementType(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSMovementType(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
         BSTScatterTableBase_Rehash_BGSMovementType(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSMovementType
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType_BSTScatterTableKernel
 
 // @f4 0x14056d510
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BGSMovementType_ctor {
-void BSFixedString_ctor_BSFixedString(void*, void*, void*);
+void BSFixedString_ctor_2(void*, void*, void*);
 
 void* BSTScatterTableDefaultKVStorage_BSFixedString_BGSMovementType_ctor(void* apArg1, void* apArg2, void* apArg3)
 {
-    BSFixedString_ctor_BSFixedString(apArg1, apArg2, apArg3);
+    BSFixedString_ctor_2(apArg1, apArg2, apArg3);
     *(void**)((uint8_t*)apArg1 + 8) = *(void**)(apArg3);
     return apArg1;
 }
@@ -1231,11 +1231,11 @@ ConcreteFormFactory<BGSMovementType, 131>::ConcreteFormFactory(const char* name)
 
 // @f4 0x14056d630
 namespace ns_Movement_TypeData_ctor {
-uint64_t BSFixedString_ctor_void();
+uint64_t BSFixedString_ctor();
 
 uint64_t Movement_TypeData_ctor(uint64_t arg1)
 {
-    BSFixedString_ctor_void();
+    BSFixedString_ctor();
     __stosd(reinterpret_cast<unsigned long*>(arg1 + 0x8), static_cast<unsigned long>(0), static_cast<uint64_t>(0x1c));
     *reinterpret_cast<uint32_t*>(arg1 + 0x78) = 0;
     *reinterpret_cast<uint32_t*>(arg1 + 0x7c) = 0x3dcccccd;
@@ -1264,7 +1264,7 @@ struct EntryTable
 
 struct MemoryPool;
 
-void BSTScatterTableKernel_NoOpFunctor_BSFixedString_BGSMovementType(TableEntry* entry, void** value);
+void BSTScatterTableKernel_NoOpFunctor_BGSMovementType(TableEntry* entry, void** value);
 void BSFixedString_dtor(TableEntry* entry);
 void MemoryManager_UpdateInitState(MemoryPool* pool, int* initState);
 void MemoryManager_Deallocate(MemoryPool* pool, void* memory, int flags);  // MemoryManager::Deallocate (src: CommonLibF4 id 1582181)
@@ -1290,7 +1290,7 @@ void BSTScatterTableBase_dtor_BGSMovementType(EntryTable* table)
         {
             if (entry->next != NULL)
             {
-                BSTScatterTableKernel_NoOpFunctor_BSFixedString_BGSMovementType(entry, &entry->value);
+                BSTScatterTableKernel_NoOpFunctor_BGSMovementType(entry, &entry->value);
                 entry->next = NULL;
                 BSFixedString_dtor(entry);
             }
@@ -1512,14 +1512,14 @@ struct ChainTarget
     void* unk10;
 };
 
-void BSFixedString_ctor_BSFixedString(ChainTarget* target, void* key);
+void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
 void BSTScatterTableKernel_ConstructEntry_BGSMovementType(ChainTarget* target, void* payload, void* key, void** link)
 {
     if (target == 0)
         return;
-    BSFixedString_ctor_BSFixedString(target, key);
+    BSFixedString_ctor_2(target, key);
     target->unk08 = *link;
     target->unk10 = payload;
 }
@@ -1628,8 +1628,8 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_BGSMovementType_2(ScatterTable24* ta
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSMovementType_2
 
 // @f4 0x14056dba0
-namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_BGSMovementType {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+namespace ns_BSTScatterTableBase_GetAtImpl_BGSMovementType {
+void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 struct HashEntry
 {
@@ -1649,10 +1649,10 @@ struct HashMap
     HashEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BSFixedString_BGSMovementType(HashMap* map, const uint64_t* key, uint64_t* value)
+bool BSTScatterTableBase_GetAtImpl_BGSMovementType(HashMap* map, const uint64_t* key, uint64_t* value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     HashEntry* found = nullptr;
     if (map->entries) {
         HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
@@ -1672,7 +1672,7 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_BGSMovementType(HashMap* map, c
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_BGSMovementType
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSMovementType
 
 // @f4 0x14056dc40
 namespace ns_ConcreteFormFactory_BGSMovementType_131_GetFormID {
@@ -1876,12 +1876,12 @@ void ScaleWeightTable(WeightTable* table, float scale)
 }   // namespace ns_Movement_MaxSpeeds_ModifyAllSpeeds
 
 // @f4 0x14056ddc0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_BGSMovementType {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSMovementType {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSFixedString_BGSMovementType()
+void BSTScatterTableKernel_NoOpFunctor_BGSMovementType()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_BGSMovementType
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSMovementType
 
 // @f4 0x14056ddd0
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BGSMovementType_QKey {
@@ -1897,12 +1897,12 @@ void* BSTScatterTableEntry_QKey_BGSMovementType(void* self) { return self; }
 
 // @f4 0x14056ddf0
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSMovementType {
-extern void* BSTScatterTableKernel_deadbeef_109;
+extern void* BSTScatterTableKernel_deadbeef_BGSMovementType;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x143713cf8.
 void* BSTScatterTableKernel_QTerminatorAddr_BGSMovementType()
 {
-    return &BSTScatterTableKernel_deadbeef_109;
+    return &BSTScatterTableKernel_deadbeef_BGSMovementType;
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSMovementType
 
@@ -1956,7 +1956,7 @@ extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uin
 // src: reasoned
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 // src: reasoned
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -2002,7 +2002,7 @@ struct BSTScatterTable {
 typedef BSTScatterTable<uint64_t, uint64_t, WorldCellTertiaryMapTag> WorldCellTertiaryScatterTable;
 
 // src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_BGSMovementType_2(
+extern "C" void BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_BSTScatterTableHeapAllocator(
     WorldCellTertiaryScatterTable* table,
     WorldCellTertiaryScatterTable::Entry* entries,
     uint32_t hash,
@@ -2041,8 +2041,8 @@ void BSTScatterTable<uint64_t, uint64_t, WorldCellTertiaryMapTag>::Grow() {
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BGSMovementType_2(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_BSTScatterTableHeapAllocator(this, entries, hash, entry);
             }
             ++entry;
         }
@@ -2068,7 +2068,7 @@ struct UnkOwner
     UnkTable table;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTScatterTableKernel_ConditionalRemoveAt_BGSMovementType(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
 void BSTHashMapBase_Remove_BGSMovementType(UnkOwner* owner, uint64_t* key)
@@ -2076,7 +2076,7 @@ void BSTHashMapBase_Remove_BGSMovementType(UnkOwner* owner, uint64_t* key)
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     BSTScatterTableKernel_ConditionalRemoveAt_BGSMovementType(table, table->unk20, hash, key, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_BGSMovementType
@@ -2125,21 +2125,21 @@ struct HashedNameTable
     void* buckets;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned* hashOut, const char* name, int flags);
+extern void BSCRC32_GenerateCRC_uint64(unsigned* hashOut, const char* name, int flags);
 extern void BSTScatterTableKernel_ConditionalRemoveAt_BGSMovementType(HashedNameTable* table, void* buckets, unsigned hash, const char** name, bool* inserted);
 
 // src: reasoned name, twin of 0x140610a00 (hashes the string, then inserts it into the table's buckets)
 void InsertHashedName(HashedNameTable* table, const char** name)
 {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *name, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *name, 0);
     bool inserted;
     BSTScatterTableKernel_ConditionalRemoveAt_BGSMovementType(table, table->buckets, hash, name, &inserted);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSMovementType
 
 // @f4 0x14056e010
-namespace ns_BSTScatterTableKernel_SetAt_BGSMovementType_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_BSTScatterTableHeapAllocator {
 struct HashEntry
 {
     uint64_t key;
@@ -2157,9 +2157,9 @@ struct HashTable
 };
 
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSMovementType(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BGSMovementType_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
     bool inserted = false;
     if (entries) {
@@ -2171,7 +2171,7 @@ bool BSTScatterTableKernel_SetAt_BGSMovementType_2(HashTable* table, HashEntry* 
         } else {
             HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSMovementType(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
@@ -2190,10 +2190,10 @@ bool BSTScatterTableKernel_SetAt_BGSMovementType_2(HashTable* table, HashEntry* 
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSMovementType_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_BSTScatterTableHeapAllocator
 
 // @f4 0x14056e160
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -2203,20 +2203,20 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSMovementType(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSMovementType(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSMovementType(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_BGSMovementType(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType_BSTScatterTableHeapAllocator
 
 // @f4 0x1429d3cf0
 namespace ns_init_BGSMovementType_MovementTypeMap {

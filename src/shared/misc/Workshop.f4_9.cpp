@@ -24,8 +24,8 @@ class TESObjectREFR;
 class TESDataHandler;
 
 extern float Workshop_PlacementItemTranslLS_y;               // fallback placement distance when bound XY size is non-positive
-extern NiPoint3 NiPoint3_ZERO_2;            // default placement angle
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;     // TESDataHandler singleton
+extern NiPoint3 NiPoint3_ZERO;            // default placement angle
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;     // TESDataHandler singleton
 
 // src: PC_PDB_2019 (class name). Typed wrapper over BSUntypedPointerHandle<21, 5>.
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
@@ -140,8 +140,8 @@ void InitializePlacementReference(const ContextData& arContext, TESBoundObject& 
         : (arContext.kLookPos + arContext.kLookDir * Workshop_PlacementItemTranslLS_y);
     kPos.z -= 1000.0f;
 
-    NEW_REFR_DATA kData(kPos, NiPoint3_ZERO_2, &arObject, arContext.pCell, arContext.pWorldSpace);
-    Workshop_hPlacementItem = BSTSingletonSDMBase_pinstanceS_17->CreateReferenceAtLocation(kData);
+    NEW_REFR_DATA kData(kPos, NiPoint3_ZERO, &arObject, arContext.pCell, arContext.pWorldSpace);
+    Workshop_hPlacementItem = BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(kData);
 }
 
 } // namespace Workshop

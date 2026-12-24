@@ -348,7 +348,7 @@ class ViewCaster : public ViewCasterBase
 };
 
 // the view-caster singleton instance pointer, read through its placeholder
-extern ViewCaster* BSTSingletonSDMBase_pinstanceS_58;
+extern ViewCaster* BSTSingletonSDMBase_pinstanceS_ViewCaster;
 
 // src: PDB 1.10.155 (namespace SendHUDMessage, ShowHUDMessage and its parameters)
 namespace SendHUDMessage
@@ -392,7 +392,7 @@ void PlayerCharacter::StartGrabObject()
         return;
 
     GrabObjectData currentGrabData;
-    BSTSingletonSDMBase_pinstanceS_58->GetGrabObjectData(currentGrabData);
+    BSTSingletonSDMBase_pinstanceS_ViewCaster->GetGrabObjectData(currentGrabData);
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sppickRef(currentGrabData.hActivatePickRef);
     TESObjectREFR* pPickRef = sppickRef.getPtr(); // read again after the calls below; without this local the extent is 500 B instead of 496 B
     if (!pPickRef)

@@ -196,7 +196,7 @@ __declspec(align(16)) struct RemoveItemData
 
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
 extern float fAIDistanceRadiusMinLocation_uValue_str;
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 DoorTeleportData* TESObjectREFR_GetTeleport(const TESObjectREFR* apRef);
 const NiPoint3* TESObjectREFR_GetLinkedDoorTeleportPosition(const TESObjectREFR* apRef);
@@ -205,7 +205,7 @@ TESForm* TESObjectREFR_GetOwner(const TESObjectREFR* apRef);
 bool TESObjectREFR_ActivateRef(TESObjectREFR* apRef, TESObjectREFR* apActivator, TESBoundObject* apObject, int aiCount, bool abA, bool abB, bool abC);
 ObjectRefHandle* TESObjectREFR_GetHandle(TESObjectREFR* apRef, ObjectRefHandle* apOut);
 void TESObjectREFR_PayGoldToContainer(TESObjectREFR* apRef, TESObjectREFR* apContainer, int aiGold);
-bool Actor_SetPathfindingGoal_Actor_2(Actor* apActor, const NiPoint3& arLoc, TESObjectCELL* apCell, TESWorldSpace* apWorld, float afRadius, BSPathingAvoidNodeArray* apAvoid);
+bool Actor_SetPathfindingGoal_NiPoint3(Actor* apActor, const NiPoint3& arLoc, TESObjectCELL* apCell, TESWorldSpace* apWorld, float afRadius, BSPathingAvoidNodeArray* apAvoid);
 bool Actor_IsPathingComplete(Actor* apActor);
 bool Actor_DidPathingFail(Actor* apActor);
 
@@ -335,7 +335,7 @@ void AIProcess::ProcessBuyObject_High(Actor* apActor)
                         if (pOwner2) {
                             NiPointer<Actor> spOwner;
                             ResolveActor(
-                                BSTSingletonSDMBase_pinstanceS_15->GetActorRefInHigh(static_cast<TESNPC*>(pOwner2), false),
+                                BSTSingletonSDMBase_pinstanceS_ProcessLists->GetActorRefInHigh(static_cast<TESNPC*>(pOwner2), false),
                                 spOwner
                             );
                             spact = spOwner;
@@ -375,10 +375,10 @@ void AIProcess::ProcessBuyObject_High(Actor* apActor)
                 bool bOk;
                 if (!pTeleport) {
                     TESObjectCELL* pCell = sptarget->pParentCell;
-                    bOk = Actor_SetPathfindingGoal_Actor_2(apActor, sptarget->data.Location, pCell, TESObjectREFR_GetWorldSpace(sptarget), 0.0f, 0);
+                    bOk = Actor_SetPathfindingGoal_NiPoint3(apActor, sptarget->data.Location, pCell, TESObjectREFR_GetWorldSpace(sptarget), 0.0f, 0);
                 } else {
                     TESObjectCELL* pCell = sptarget->pParentCell;
-                    bOk = Actor_SetPathfindingGoal_Actor_2(apActor, *TESObjectREFR_GetLinkedDoorTeleportPosition(sptarget), pCell, TESObjectREFR_GetWorldSpace(sptarget), 0.0f, 0);
+                    bOk = Actor_SetPathfindingGoal_NiPoint3(apActor, *TESObjectREFR_GetLinkedDoorTeleportPosition(sptarget), pCell, TESObjectREFR_GetWorldSpace(sptarget), 0.0f, 0);
                 }
                 if (!bOk)
                     return;

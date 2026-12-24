@@ -58,7 +58,7 @@ struct ActorVTable {
     bool (*IsChild)(const Actor*);
 };
 
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern Actor* pPlayer_2;
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern const float fMineExteriorRadiusMult_uValue_str;
@@ -73,7 +73,7 @@ extern bool Actor_GetGhost(const Actor*);
 extern bool Projectile_GetMineReactsToTarget(Projectile*, Actor*, Actor*, TESFaction*);
 // The variadic call passes the entry point as a 32-bit integer.
 extern bool BGSEntryPoint_HandleEntryPoint(int, Actor*, ...);
-extern unsigned int BSRandom_UnsignedInt_u_int(unsigned int);
+extern unsigned int BSRandom_UnsignedInt_uint(unsigned int);
 // GetHandle writes its return object through the second argument and returns that address.
 extern RefHandle* TESObjectREFR_GetHandle(TESObjectREFR*, RefHandle*);
 
@@ -144,9 +144,9 @@ bool Projectile::CheckExplosionProximity()
         if (!shooter)
             ownerFaction = TESObjectREFR_GetOwnerAsFaction(this);
 
-        for (unsigned int i = 0; i < BSTSingletonSDMBase_pinstanceS_15->highActorHandles.size; ++i) {
+        for (unsigned int i = 0; i < BSTSingletonSDMBase_pinstanceS_ProcessLists->highActorHandles.size; ++i) {
             {
-                const ActorHandle& handle = static_cast<ActorHandle*>(BSTSingletonSDMBase_pinstanceS_15->highActorHandles.data)[i];
+                const ActorHandle& handle = static_cast<ActorHandle*>(BSTSingletonSDMBase_pinstanceS_ProcessLists->highActorHandles.data)[i];
                 NiPointer<Actor> actor;
                 BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(handle, actor);
                 AssignTarget(target, actor);
@@ -169,7 +169,7 @@ bool Projectile::CheckExplosionProximity()
             float ftriggerChance = real_42c80000;
             BGSObjectInstance projectileBaseInstance(data.pObjectReference, 0);
             BGSEntryPoint_HandleEntryPoint(3, pPlayer_2, &projectileBaseInstance, &ftriggerChance);
-            if (BSRandom_UnsignedInt_u_int(UINT_MAX) % 100 < static_cast<unsigned int>(ftriggerChance)) {
+            if (BSRandom_UnsignedInt_uint(UINT_MAX) % 100 < static_cast<unsigned int>(ftriggerChance)) {
                 Actor* player = pPlayer_2;
                 AssignTarget(target, player);
                 triggered = true;

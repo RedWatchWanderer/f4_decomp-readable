@@ -105,19 +105,19 @@ public:
   }
 };
 
-extern TESPackage *AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess *);
+extern TESPackage *AIProcess_GetPackageThatIsRunning_2(AIProcess *);
 extern void AIProcess_SetCurrentActionComplete(AIProcess *, bool);
 extern bool TESPackage_GetIsCreated(TESPackage *);
-extern bool Actor_IsFollowing_Actor(Actor *, Actor *);
+extern bool Actor_IsFollowing_2(Actor *, Actor *);
 // The current solution is compared with the request by address. Both release
 // the same intrusive count and dispatch the same virtual destructor.
 extern bool Actor_GetCurrentPathingRequest(const Actor *, BSTSmartPointer<BSPathingRequest> &);
 extern bool Actor_IsPathingComplete(const Actor *);
 extern void Actor_StopMoving(Actor *, float);
 extern float TESObjectREFR_GetDistanceSqFromReference(const TESObjectREFR *, const TESObjectREFR *, bool, bool, bool);
-extern void Actor_BuildRequest_Actor_2(Actor *, const BSTSmartPointer<BSPathingRequest> &, const NiPoint3 &,
+extern void Actor_BuildRequest_TESObjectCELL(Actor *, const BSTSmartPointer<BSPathingRequest> &, const NiPoint3 &,
                           TESObjectCELL *, TESWorldSpace *, float, BSPathingAvoidNodeArray *, bool);
-extern bool Actor_SetPathfindingGoal_Actor(Actor *, const BSTSmartPointer<BSPathingRequest> &);
+extern bool Actor_SetPathfindingGoal_BSTSmartPointer(Actor *, const BSTSmartPointer<BSPathingRequest> &);
 
 static inline bool TestFlag(const TESForm *form, unsigned bit) {
   return ((form->iFormFlags >> bit) & 1) != 0;
@@ -126,8 +126,8 @@ static inline bool TestFlag(const TESForm *form, unsigned bit) {
 static __forceinline bool IsFollowingLeader(Actor *follower, Actor *leader) {
   AIProcess *process = follower->pCurrentProcess;
   if (process) {
-    TESPackage *package = AIProcess_GetPackageThatIsRunning_AIProcess_2(process);
-    if (package && TESPackage_GetIsCreated(package) && Actor_IsFollowing_Actor(follower, leader))
+    TESPackage *package = AIProcess_GetPackageThatIsRunning_2(process);
+    if (package && TESPackage_GetIsCreated(package) && Actor_IsFollowing_2(follower, leader))
       return true;
   }
   return false;
@@ -166,7 +166,7 @@ public:
   bool ComputeLowPathDistance(BSPathingLocation &aStartLocation, BSPathingLocation &aGoalLocation,
                               float *apReturnDistance);
 };
-extern Pathing *BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
 extern TESObjectREFR *pPlayer_2;
 extern ActorHandle hPlayer_2;
 extern float fAIEscortStartStopDelayTime_uValue_str;
@@ -320,7 +320,7 @@ void BGSProcedureEscort::ProcessLow(BGSProcessContext &arContext) const {
   AIProcess *process = pleader->pCurrentProcess;
   if (!process)
     return;
-  TESPackage *package = AIProcess_GetPackageThatIsRunning_AIProcess_2(process);
+  TESPackage *package = AIProcess_GetPackageThatIsRunning_2(process);
   BGSProcedureEscortExecState *state = arContext.state;
   if (!state->bInitialized)
     InitState(arContext);
@@ -345,10 +345,10 @@ void BGSProcedureEscort::ProcessLow(BGSProcessContext &arContext) const {
   NiPoint3 destcoord = *pdest->GetLocation();
   TESObjectCELL *pcell = pdest->GetCell();
   TESWorldSpace *pworld = pdest->GetWorldSpace();
-  BSPathingLocation leaderLocation = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(pleader);
-  BSPathingLocation destLocation = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(destcoord, pcell, pworld);
+  BSPathingLocation leaderLocation = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pleader);
+  BSPathingLocation destLocation = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(destcoord, pcell, pworld);
   bool bwait = false;
-  BSTSingletonSDMBase_pinstanceS_3->ComputeLowPathDistance(leaderLocation, destLocation, &fleaderDistance);
+  BSTSingletonSDMBase_pinstanceS_Pathing->ComputeLowPathDistance(leaderLocation, destLocation, &fleaderDistance);
   unsigned index = 0;
   state->fDistEscorterToGoal = fleaderDistance;
   state->fDistEscortedToGoal = FLT_MAX;
@@ -370,8 +370,8 @@ void BGSProcedureEscort::ProcessLow(BGSProcessContext &arContext) const {
     }
     if (!TestFlag(pfollower, 11)) {
       if (pfollower == pPlayer_2) {
-        BSPathingLocation followerLocation = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(pfollower);
-        BSTSingletonSDMBase_pinstanceS_3->ComputeLowPathDistance(followerLocation, destLocation, &ffollowerDistance);
+        BSPathingLocation followerLocation = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pfollower);
+        BSTSingletonSDMBase_pinstanceS_Pathing->ComputeLowPathDistance(followerLocation, destLocation, &ffollowerDistance);
         if (TESObjectREFR_GetDistanceSqFromReference(pleader, pfollower, false, true, true) > frange * frange &&
             fleaderDistance < ffollowerDistance) {
           state->fDistEscortedToGoal = ffollowerDistance < state->fDistEscortedToGoal
@@ -422,7 +422,7 @@ void BGSProcedureEscort::ProcessLow(BGSProcessContext &arContext) const {
     const bool mount = RideHorse(arContext);
     if (!BGSProcedureBase_MountOrDismountHorse(arContext, mount)) {
       BSTSmartPointer<PathingRequest> sprequest(new PathingRequest);
-      Actor_BuildRequest_Actor_2(pleader, sprequest, destcoord, pcell, pworld, state->pDestination->GetRadius(), 0,
+      Actor_BuildRequest_TESObjectCELL(pleader, sprequest, destcoord, pcell, pworld, state->pDestination->GetRadius(), 0,
                     false);
       PathingRequest *request = sprequest.ptr;
       BSTFlags<unsigned> &flags = request->pathFlags;
@@ -440,7 +440,7 @@ void BGSProcedureEscort::ProcessLow(BGSProcessContext &arContext) const {
         float angle = state->pDestination->GetAngle();
         request->Goal.SetAngleToFace(angle, state->pDestination->GetAngleTolerance());
       }
-      Actor_SetPathfindingGoal_Actor(pleader, sprequest);
+      Actor_SetPathfindingGoal_BSTSmartPointer(pleader, sprequest);
       state->fStartStopDelay = fAIEscortStartStopDelayTime_uValue_str;
       BSTSmartPointer<BSPathingRequest> sprequestResult;
       Actor_GetCurrentPathingRequest(pleader, sprequestResult);

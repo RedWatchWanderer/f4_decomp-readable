@@ -42,7 +42,7 @@ void TESWeatherList_dtor(void* apArg1)
 
 // @f4 0x14048f660
 namespace ns_TESWeatherList_GetRandomWeather {
-uint32_t BSRandom_UnsignedInt_u_int(uint32_t count) throw();
+uint32_t BSRandom_UnsignedInt_uint(uint32_t count) throw();
 
 struct Weight
 {
@@ -89,7 +89,7 @@ void* TESWeatherList_GetRandomWeather(Node* list)
     if (!list || total == 0)
         return 0;
 
-    uint32_t roll = BSRandom_UnsignedInt_u_int(0xffffffff) % total;
+    uint32_t roll = BSRandom_UnsignedInt_uint(0xffffffff) % total;
     uint32_t low = 0;
     uint32_t high = 0xffffffff;
     Item* item;
@@ -227,7 +227,7 @@ extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apui
 extern void *MemoryManager_Allocate(MemoryManager *self, size_t aSize,
                            unsigned auiAlignment, bool abAlignmentRequired);
 extern void MemoryManager_Deallocate(MemoryManager *self, void *memory, bool aligned);
-extern bool TESFile_GetChunkData_void_u_int(TESFile *self, void *apData, unsigned auiMaxSize);
+extern bool TESFile_GetChunkData_uint(TESFile *self, void *apData, unsigned auiMaxSize);
 extern TESFile *TESForm_GetFile(const TESForm *self, int index);
 extern void TESForm_AddCompileIndex(unsigned &id, TESFile *file);
 extern TESForm *TESForm_GetFormByNumericID(unsigned id);
@@ -279,7 +279,7 @@ void TESWeatherList::LoadWeatherListChunk(TESWeatherList *apWeatherList,
   if (count) {
     TESWeatherList_FlushList(apWeatherList);
     tmpWeatherEntry *entries = new tmpWeatherEntry[count];
-    TESFile_GetChunkData_void_u_int(apFile, entries, count * sizeof(tmpWeatherEntry));
+    TESFile_GetChunkData_uint(apFile, entries, count * sizeof(tmpWeatherEntry));
     for (unsigned i = 0; i < count; ++i) {
       TESWeather *weather = reinterpret_cast<TESWeather *>(
           static_cast<uintptr_t>(entries[i].weatherID));
@@ -530,7 +530,7 @@ void BSSimpleList_WeatherEntry_ShellSort(WeatherList* apList, WeatherEntry** apA
 void* MemoryManager_Allocate(void* apManager, unsigned __int64 aSize, unsigned int aAlign, bool abFlag);
 void MemoryManager_Deallocate(void* apManager, void* apBlock, bool abFlag);
 void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
-void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(void** apBuffer, unsigned __int64 aSize, unsigned __int64 aAlign);
+void MemoryManager_AutoScrapBuffer_ctor_uint64(void** apBuffer, unsigned __int64 aSize, unsigned __int64 aAlign);
 void MemoryManager_AutoScrapBuffer_dtor(void** apBuffer);
 
 void BSSimpleList_WeatherEntry_Sort(WeatherList* apList, WeatherEntryCompare apCompareFn)
@@ -544,7 +544,7 @@ void BSSimpleList_WeatherEntry_Sort(WeatherList* apList, WeatherEntryCompare apC
     }
 
     void* pBuffer;
-    MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&pBuffer, (count + 1) * sizeof(WeatherEntry*), 8);
+    MemoryManager_AutoScrapBuffer_ctor_uint64(&pBuffer, (count + 1) * sizeof(WeatherEntry*), 8);
     WeatherEntry** pArray = (WeatherEntry**)pBuffer;
 
     if (!pArray) {

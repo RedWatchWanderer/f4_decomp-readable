@@ -3,21 +3,21 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 
-extern "C" const char BSTScatterTableKernel_deadbeef_45[];
+extern "C" const char BSTScatterTableKernel_deadbeef_uint_BSFixedString[];
 extern "C" const BSFixedString BSGeometrySegmentFlagData_SegmentBoneDefaultC;
 extern "C" const BSFixedString BSGeometrySegmentFlagData_SegmentBoneDisabledC;
 
-void BSFixedString_ctor_void(BSFixedString* string);
+void BSFixedString_ctor(BSFixedString* string);
 void BSFixedString_dtor(BSFixedString* string);
 bool operator!=(const BSFixedString& lhs, const char* rhs);
 
 struct SegmentBoneNames;
-void BSTScatterTableBase_dtor_VatsEffectControl(SegmentBoneNames* names);
+void BSTScatterTableBase_dtor_uint_BSFixedString(SegmentBoneNames* names);
 
 struct SegmentBoneNames
 {
-    SegmentBoneNames() : size(0), freeCount(0), lastFree(0), terminator(BSTScatterTableKernel_deadbeef_45), entries(0) {}
-    ~SegmentBoneNames() { BSTScatterTableBase_dtor_VatsEffectControl(this); }
+    SegmentBoneNames() : size(0), freeCount(0), lastFree(0), terminator(BSTScatterTableKernel_deadbeef_uint_BSFixedString), entries(0) {}
+    ~SegmentBoneNames() { BSTScatterTableBase_dtor_uint_BSFixedString(this); }
 
     uint32_t allocatorData;
     uint32_t size;
@@ -30,7 +30,7 @@ struct SegmentBoneNames
 
 struct SegmentBaseBone
 {
-    SegmentBaseBone() { BSFixedString_ctor_void(&name); }
+    SegmentBaseBone() { BSFixedString_ctor(&name); }
     ~SegmentBaseBone() { BSFixedString_dtor(&name); }
 
     BSFixedString name;
@@ -126,11 +126,11 @@ struct SegmentLightingVisitor
     BSTArray<VatsEffectTarget::GeometrySegmentState, BSTArrayHeapAllocator>* savedStates;
     uint32_t* drawCount;
 
-    int lambda_8cc7e57c_operator_call(const NiPointer<BSGeometrySegmentData>& aspSegment) const;
+    int VatsEffectControl_lambda_8cc7e57c_operator_call(const NiPointer<BSGeometrySegmentData>& aspSegment) const;
 };
 
 // src: PC_PDB_2019 0x1401ea3c0
-int SegmentLightingVisitor::lambda_8cc7e57c_operator_call(const NiPointer<BSGeometrySegmentData>& aspSegment) const
+int SegmentLightingVisitor::VatsEffectControl_lambda_8cc7e57c_operator_call(const NiPointer<BSGeometrySegmentData>& aspSegment) const
 {
     if (target->partiallyLit)
     {

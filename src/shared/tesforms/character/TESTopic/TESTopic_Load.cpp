@@ -3,12 +3,12 @@
 
 void *__cdecl operator new[](size_t);
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
   unsigned previous;
-  explicit MemoryContext(unsigned id) : previous(etMemContextS_2) { etMemContextS_2 = id; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  explicit MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 class TESFile {
@@ -26,7 +26,7 @@ extern void TESForm_SetInitialized(TESForm *self, bool abInit) throw();
 extern unsigned char TESFile_GetTESForm(TESFile *self) throw();
 extern void TESForm_LoadForm(TESForm *self, class TESFile *apFile) throw();
 extern int TESFile_GetTESChunk(TESFile *self) throw();
-extern bool TESFile_GetChunkData_void_u_int(TESFile *self, void *apData, unsigned int auiMaxSize) throw();
+extern bool TESFile_GetChunkData_uint(TESFile *self, void *apData, unsigned int auiMaxSize) throw();
 extern void TESForm_LoadVMData(TESForm const *self, class TESFile *apFile) throw();
 extern void BGSMod_Template_Items_Load(void *self, class TESFile *apFile) throw();
 extern void TESForm_LoadSoundTagComponent(TESForm *self, class TESFile *apFile) throw();
@@ -121,11 +121,11 @@ struct DIALOGUE_DATA {
   unsigned char cType;
   unsigned short sSubtype;
 };
-struct TopicTypeInfo_140618cc0 {
+struct TopicTypeInfo {
   unsigned char cType;
   char pad[39];
 };
-extern TopicTypeInfo_140618cc0 pTopicSubtypeData_0_eType[];
+extern TopicTypeInfo pTopicSubtypeData_0_eType[];
 
 class TESTopic : public TESForm {
 public:
@@ -149,24 +149,24 @@ public:
 };
 extern TESTopic *TESTopic_pLastTopic;
 
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &, unsigned __int64, unsigned) throw();
+extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned) throw();
 static inline unsigned HashFormPointer(const void *p) {
   unsigned value;
-  BSCRC32_GenerateCRC_u_int_u_int64_u_int(value, reinterpret_cast<unsigned __int64>(p), 0);
+  BSCRC32_GenerateCRC_uint64(value, reinterpret_cast<unsigned __int64>(p), 0);
   return value;
 }
 struct NoOpPreviousValueFunctor {};
 struct QuestTopicTable {
   char header[32];
   void *entries;
-  bool BSTScatterTableKernel_SetAt_TESTopic(void *, unsigned, TESTopic *const &, const unsigned &,
+  bool BSTScatterTableKernel_SetAt_TESTopic_NoOpPreviousValueFunctor(void *, unsigned, TESTopic *const &, const unsigned &,
                      NoOpPreviousValueFunctor &) throw();
-  void BSTScatterTableBase_Rehash_TESTopic() throw();
+  void BSTScatterTableBase_Rehash_TESTopic_uint() throw();
   __forceinline void Insert(TESTopic *const &key, const unsigned &value,
                             NoOpPreviousValueFunctor &previous) {
     const unsigned hash = HashFormPointer(key);
-    while (!BSTScatterTableKernel_SetAt_TESTopic(entries, hash, key, value, previous))
-      BSTScatterTableBase_Rehash_TESTopic();
+    while (!BSTScatterTableKernel_SetAt_TESTopic_NoOpPreviousValueFunctor(entries, hash, key, value, previous))
+      BSTScatterTableBase_Rehash_TESTopic_uint();
   }
   __forceinline void SetAt(TESTopic *const &key, const unsigned &value, NoOpPreviousValueFunctor &previous) {
     Insert(key, value, previous);
@@ -193,7 +193,7 @@ bool TESTopic::Load(TESFile *pFile) throw() {
       MemoryContext context(0x62);
       MemoryManager::AutoScrapBuffer scrap(pFile->uiChunkSize, 8);
       char *buffer = static_cast<char *>(scrap.pPtr);
-      TESFile_GetChunkData_void_u_int(pFile, buffer, pFile->uiChunkSize);
+      TESFile_GetChunkData_uint(pFile, buffer, pFile->uiChunkSize);
       SetFormEditorID(buffer);
       break;
     }
@@ -203,7 +203,7 @@ bool TESTopic::Load(TESFile *pFile) throw() {
     case 'CFIT':
       if (uiNumTopicInfos == 0) {
         temp.uinumInfos = 0;
-        TESFile_GetChunkData_void_u_int(pFile, &temp.uinumInfos, 4);
+        TESFile_GetChunkData_uint(pFile, &temp.uinumInfos, 4);
         if (temp.uinumInfos) {
           pTopicInfosA = new TESTopicInfo *[temp.uinumInfos];
           for (unsigned i = 0; i < temp.uinumInfos; ++i)
@@ -214,7 +214,7 @@ bool TESTopic::Load(TESFile *pFile) throw() {
       }
       break;
     case 'ATAD':
-      TESFile_GetChunkData_void_u_int(pFile, &m_Data, 4);
+      TESFile_GetChunkData_uint(pFile, &m_Data, 4);
       break;
     case 'DNBO':
       LoadBoundObjectData(pFile);
@@ -230,13 +230,13 @@ bool TESTopic::Load(TESFile *pFile) throw() {
       break;
     case 'MANB': {
       unsigned iid;
-      TESFile_GetChunkData_void_u_int(pFile, &iid, 4);
+      TESFile_GetChunkData_uint(pFile, &iid, 4);
       pOwnerBranch = reinterpret_cast<BGSDialogueBranch *>(static_cast<uintptr_t>(iid));
       break;
     }
     case 'MANS': {
       temp.uiID = 0;
-      TESFile_GetChunkData_void_u_int(pFile, &temp.uiID, 4);
+      TESFile_GetChunkData_uint(pFile, &temp.uiID, 4);
       m_Data.sSubtype = TESTopic_GetDialogueSubtypeFrom4CC(temp.uiID);
       if (m_Data.sSubtype == 0x7d)
         m_Data.sSubtype = 0;
@@ -245,7 +245,7 @@ bool TESTopic::Load(TESFile *pFile) throw() {
     }
     case 'MANQ': {
       unsigned uiid;
-      TESFile_GetChunkData_void_u_int(pFile, &uiid, 4);
+      TESFile_GetChunkData_uint(pFile, &uiid, 4);
       pOwnerQuest = reinterpret_cast<TESQuest *>(static_cast<uintptr_t>(uiid));
       uiid = static_cast<unsigned>(reinterpret_cast<uintptr_t>(pOwnerQuest));
       if (uiid) {
@@ -258,13 +258,13 @@ bool TESTopic::Load(TESFile *pFile) throw() {
     }
     case 'MANP': {
       float fpriority = 0.0f;
-      TESFile_GetChunkData_void_u_int(pFile, &fpriority, 4);
+      TESFile_GetChunkData_uint(pFile, &fpriority, 4);
       SetTopicPriority(fpriority);
       break;
     }
     case 'MANK': {
       unsigned iid;
-      TESFile_GetChunkData_void_u_int(pFile, &iid, 4);
+      TESFile_GetChunkData_uint(pFile, &iid, 4);
       pSubtypeKeyword = reinterpret_cast<BGSKeyword *>(static_cast<uintptr_t>(iid));
       break;
     }
@@ -273,7 +273,7 @@ bool TESTopic::Load(TESFile *pFile) throw() {
       break;
     case 'XDIX': {
       int ijournalIndex;
-      TESFile_GetChunkData_void_u_int(pFile, &ijournalIndex, 4);
+      TESFile_GetChunkData_uint(pFile, &ijournalIndex, 4);
       SetJournalIndex(static_cast<unsigned short>(ijournalIndex));
       break;
     }

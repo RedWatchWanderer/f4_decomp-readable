@@ -49,8 +49,8 @@ const BSFixedString& QQuickContainerDown();
 const BSFixedString& QQuickContainerPerk();
 }
 
-extern "C" BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_20;
-extern "C" UI* BSTSingletonSDMBase_pinstanceS_26;
+extern "C" BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern "C" UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 template <size_t Bytes>
 class BSTSmallArrayHeapAllocator {
@@ -107,8 +107,8 @@ class HUDQuickContainerDataModel {
 bool HUDQuickContainerDataModel::ShouldHandleEvent(const InputEvent* event)
 {
     return quickContainerState.QHasValue() && !GetPipboyActive() &&
-           BSTSingletonSDMBase_pinstanceS_20->UserEventEnabled(UserEvents::kActivate) &&
-           !BSTSingletonSDMBase_pinstanceS_26->IsMenuMode() &&
+           BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->UserEventEnabled(UserEvents::kActivate) &&
+           !BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->IsMenuMode() &&
            (event->QUserEvent() == UserEvents::QQCTakeItem() ||
             event->QUserEvent() == UserEvents::QQCOpenTransferMenu() ||
             (quickContainerState.value.items.size != 0 && event->QUserEvent() == UserEvents::QQuickContainerUp()) ||
@@ -118,7 +118,7 @@ bool HUDQuickContainerDataModel::ShouldHandleEvent(const InputEvent* event)
 }   // namespace ns_HUDQuickContainerDataModel_ShouldHandleEvent
 
 // @f4 0x140a91570
-namespace ns_HUDQuickContainerDataModel_ProcessEvent_MenuOpenCloseEvent_BSTEventSource_MenuOpenCloseEvent {
+namespace ns_HUDQuickContainerDataModel_ProcessEvent_MenuOpenCloseEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
     BSEventNotify_Continue = 0,
@@ -287,10 +287,10 @@ BSEventNotifyControl HUDQuickContainerDataModel::ProcessEvent(const MenuOpenClos
     }
     return BSEventNotify_Continue;
 }
-}   // namespace ns_HUDQuickContainerDataModel_ProcessEvent_MenuOpenCloseEvent_BSTEventSource_MenuOpenCloseEvent
+}   // namespace ns_HUDQuickContainerDataModel_ProcessEvent_MenuOpenCloseEvent
 
 // @f4 0x140a91600
-namespace ns_HUDQuickContainerDataModel_ProcessEvent_HUDModeEvent_BSTEventSource_HUDModeEvent {
+namespace ns_HUDQuickContainerDataModel_ProcessEvent_HUDModeEvent {
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0x218];
@@ -301,16 +301,16 @@ void HUDModes_OnHUDModesChanged(void* collection, void* item);  // adds the item
 void HUDQuickContainerDataModel_UpdateRolloverSuppressed(void* owner);  // the follow-up on the containing object
 
 // src: reasoned name. Adds the held item to the collection at +0x218, runs the follow-up on the containing object (-0x18) and returns 0.
-uint32_t HUDQuickContainerDataModel_ProcessEvent_HUDModeEvent_BSTEventSource_HUDModeEvent(Record* record, void* const* item)
+uint32_t HUDQuickContainerDataModel_ProcessEvent_HUDModeEvent(Record* record, void* const* item)
 {
     HUDModes_OnHUDModesChanged(&record->collection, *item);
     HUDQuickContainerDataModel_UpdateRolloverSuppressed(reinterpret_cast<char*>(record) - 0x18);
     return 0;
 }
-}   // namespace ns_HUDQuickContainerDataModel_ProcessEvent_HUDModeEvent_BSTEventSource_HUDModeEvent
+}   // namespace ns_HUDQuickContainerDataModel_ProcessEvent_HUDModeEvent
 
 // @f4 0x140a918f0
-namespace ns_HUDQuickContainerDataModel_ProcessEvent_MenuModeChangeEvent_BSTEventSource_MenuModeChangeEvent {
+namespace ns_HUDQuickContainerDataModel_ProcessEvent_MenuModeChangeEvent {
 struct Source;
 
 // src: reasoned name
@@ -342,28 +342,28 @@ struct Request {
     bool second;
 };
 
-extern Manager* BSTSingletonSDMBase_pinstanceS_223;
-extern Heap* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_121[];
+extern Manager* BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateRequiresUpdate;
+extern Heap* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_QuickContainerStateRequiresUpdate[];
 
 Manager* BSTGlobalEvent_EventSource_QuickContainerStateRequiresUpdate_ctor(char* storage, Part* pool);
 void BSTEventSource_QuickContainerStateRequiresUpdate_Notify(Part* part, Request* request);
 
 // On an unhandled event, sends a request to the manager (created on first use); always continues.
-int HUDQuickContainerDataModel_ProcessEvent_MenuModeChangeEvent_BSTEventSource_MenuModeChangeEvent(Source* source, Event* event)
+int HUDQuickContainerDataModel_ProcessEvent_MenuModeChangeEvent(Source* source, Event* event)
 {
     if (!event->handled) {
         Request request = { true, true };
-        Manager* manager = BSTSingletonSDMBase_pinstanceS_223;
+        Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateRequiresUpdate;
         if (!manager) {
-            manager = BSTGlobalEvent_EventSource_QuickContainerStateRequiresUpdate_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_121, &BSTSingletonSDMBase_pinstanceS_8->pool);
-            BSTSingletonSDMBase_pinstanceS_223 = manager;
+            manager = BSTGlobalEvent_EventSource_QuickContainerStateRequiresUpdate_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_QuickContainerStateRequiresUpdate, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->pool);
+            BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateRequiresUpdate = manager;
         }
         BSTEventSource_QuickContainerStateRequiresUpdate_Notify(&manager->part, &request);
     }
     return 0;
 }
-}   // namespace ns_HUDQuickContainerDataModel_ProcessEvent_MenuModeChangeEvent_BSTEventSource_MenuModeChangeEvent
+}   // namespace ns_HUDQuickContainerDataModel_ProcessEvent_MenuModeChangeEvent
 
 // @f4 0x140a91a40
 namespace ns_HUDQuickContainerDataModel_ShouldOpenQuickContainer {
@@ -520,12 +520,12 @@ struct ShowQuickContainerTest {
     FormTest* passesFormTypeTest;
 };
 
-extern "C" bool lambda_1da150df_operator_call(const ShowQuickContainerTest*);
+extern "C" bool HUDQuickContainerDataModel_lambda_1da150df_operator_call(const ShowQuickContainerTest*);
 
 struct ContainerVisibility {
     explicit ContainerVisibility(const ShowQuickContainerTest& capture) : compute(capture) {}
 
-    bool Get() { return lambda_1da150df_operator_call(&compute); }
+    bool Get() { return HUDQuickContainerDataModel_lambda_1da150df_operator_call(&compute); }
 
     struct SingleEvaluation {
         SingleEvaluation() : hasValue(false) {}

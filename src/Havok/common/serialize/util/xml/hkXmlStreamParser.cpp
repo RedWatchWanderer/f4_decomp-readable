@@ -6,7 +6,7 @@
 #include <stdint.h>
 
 // @f4 0x141941f10
-namespace ns_hkXmlStreamParser_advance_hkXmlStreamParser {
+namespace ns_hkXmlStreamParser_advance {
 struct Object;
 
 struct Object
@@ -15,13 +15,13 @@ struct Object
     int mb0; // +0xb0
 };
 
-int hkXmlStreamParser_advance_hkXmlStreamParser_2(void*);
+int hkXmlStreamParser_advance_2(void*);
 
-void hkXmlStreamParser_advance_hkXmlStreamParser(Object* apArg1)
+void hkXmlStreamParser_advance(Object* apArg1)
 {
-    apArg1->mb0 = hkXmlStreamParser_advance_hkXmlStreamParser_2(apArg1);
+    apArg1->mb0 = hkXmlStreamParser_advance_2(apArg1);
 }
-}   // namespace ns_hkXmlStreamParser_advance_hkXmlStreamParser
+}   // namespace ns_hkXmlStreamParser_advance
 
 // @f4 0x141941fd0
 namespace ns_hkXmlStreamParser_getBlockName {
@@ -592,7 +592,7 @@ hkResult hkXmlStreamParser::decodeString(const hkSubString& subString, hkStringB
 }   // namespace ns_hkXmlStreamParser_decodeString
 
 // @f4 0x141942650
-namespace ns_hkXmlStreamParser_parseInt_hkSubString_int_u_int64 {
+namespace ns_hkXmlStreamParser_parseInt_int {
 typedef struct
 {
     const char* m_start;
@@ -655,10 +655,10 @@ hkResult hkXmlStreamParser::parseInt(const hkSubString& subString, int& signOut,
     magOut = hkString::atoull(buffer, 0);
     return HK_SUCCESS;
 }
-}   // namespace ns_hkXmlStreamParser_parseInt_hkSubString_int_u_int64
+}   // namespace ns_hkXmlStreamParser_parseInt_int
 
 // @f4 0x141942780
-namespace ns_hkXmlStreamParser_parseInt_hkSubString_int64 {
+namespace ns_hkXmlStreamParser_parseInt_int64 {
 // src: PC_PDB_2019 0x141942780
 // static hkResult hkXmlStreamParser::parseInt(const hkSubString& subString, hkInt64& valueOut)
 // (Havok/Common/Serialize/Util/Xml/hkXmlStreamParser.cpp): parses an optionally negative decimal integer.
@@ -738,7 +738,7 @@ hkResult hkXmlStreamParser::parseInt(const hkSubString& subString, hkInt64& valu
     valueOut = hkInt64(hkString_atoll(buffer, 0));
     return HK_SUCCESS;
 }
-}   // namespace ns_hkXmlStreamParser_parseInt_hkSubString_int64
+}   // namespace ns_hkXmlStreamParser_parseInt_int64
 
 // @f4 0x141942a30
 namespace ns_hkXmlStreamParser_pushLexeme {
@@ -1107,7 +1107,7 @@ void Obj::hkXmlStreamParser_extractAttributes() {
 }   // namespace ns_hkXmlStreamParser_extractAttributes
 
 // @f4 0x141942dc0
-namespace ns_hkXmlStreamParser_advance_hkXmlStreamParser_2 {
+namespace ns_hkXmlStreamParser_advance_2 {
 // src: PC_PDB_2019 0x141942dc0
 // Havok XML stream parser: fetches the next token from the lexer, mapping the
 // lexer's token onto the parser's token. Comments are skipped. Attribute,
@@ -1264,13 +1264,13 @@ hkXmlStreamParser::Token hkXmlStreamParser::_advance()
         lexToken = m_lex.advance();
     }
 }
-}   // namespace ns_hkXmlStreamParser_advance_hkXmlStreamParser_2
+}   // namespace ns_hkXmlStreamParser_advance_2
 
 // @f4 0x141942ed0
 namespace ns_dumpAttributes {
-extern uint8_t string_13[];
-extern uint8_t string_27[];
-extern uint64_t hkOstream_operator_shl_hkOStream_2(uint64_t, uint64_t);
+extern uint8_t str_empty_8[];
+extern uint8_t str_empty_11[];
+extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void operator_shl(uint64_t, uint64_t);
 extern uint64_t hkXmlStreamParser_getBlockName(uint64_t, uint64_t);
 extern void hkXmlStreamParser_getValue(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -1291,9 +1291,9 @@ void dumpAttributes(int64_t argument1,uint64_t argument2)
     value3 = 0;
     do {
       value1 = *(uint64_t *)(value3 + *(int64_t *)(argument1 + 0x28));
-      value2 = hkOstream_operator_shl_hkOStream_2((uint64_t)(argument2), (uint64_t)(string_27));
-      value2 = hkOstream_operator_shl_hkOStream_2((uint64_t)(value2), (uint64_t)(value1));
-      hkOstream_operator_shl_hkOStream_2((uint64_t)(value2), (uint64_t)(string_13));
+      value2 = hkOstream_operator_shl_char_2((uint64_t)(argument2), (uint64_t)(str_empty_11));
+      value2 = hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)(value1));
+      hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)(str_empty_8));
       frame28[0] = 0;
       frame28[1] = 0;
       hkXmlStreamParser_getValue((uint64_t)(argument1), (uint64_t)(buffer8), (uint64_t)(value1), (uint64_t)(frame28));

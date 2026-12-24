@@ -9,7 +9,7 @@
 // @f4 0x141c26170
 namespace ns_NiTransformController_CreateClone {
 extern "C" {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern void* NiTransformController_vftable[];
@@ -19,28 +19,28 @@ void NiSingleInterpController_ctor(void* mem);
 void NiSingleInterpController_CopyMembers(void* self, void* prop, void* arg);
 }
 
-struct _141c26170_Tls {
+struct Tls {
     uint32_t prev;
-    _141c26170_Tls(uint32_t v) : prev(etMemContextS_2) {
-        etMemContextS_2 = v;
+    Tls(uint32_t v) : prev(etMemContextS) {
+        etMemContextS = v;
     }
-    ~_141c26170_Tls() {
-        etMemContextS_2 = prev;
+    ~Tls() {
+        etMemContextS = prev;
     }
 };
 
-struct _141c26170_Obj {
+struct Obj {
     void* vtbl;
 };
 
 // Allocates a property under guarded TLS mode and attaches it to the target object.
 // src: RTTI
 void* CreateGuardedProperty(void* self, void* arg) {
-    _141c26170_Tls guard(0x74);
+    Tls guard(0x74);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    _141c26170_Obj* obj = (_141c26170_Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x50, 0, false);
+    Obj* obj = (Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x50, 0, false);
     if (obj) {
         NiSingleInterpController_ctor(obj);
         obj->vtbl = NiTransformController_vftable;
@@ -115,16 +115,16 @@ extern "C" void* NiTransformController_vftable[];
 extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
 extern "C" void NiSingleInterpController_ctor(void* obj);
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 
 struct AutoTag {
     uint32_t prev;
     AutoTag(uint32_t v) {
-        prev = etMemContextS_2;
-        etMemContextS_2 = v;
+        prev = etMemContextS;
+        etMemContextS = v;
     }
     ~AutoTag() {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -361,8 +361,8 @@ namespace ns_NiTransformController_CreateBlendInterpolator {
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
-unsigned int NiBlendAccumTransformInterpolator_ctor_bool_float_u_char(unsigned __int64, unsigned int, float, unsigned int);
-unsigned int NiBlendTransformInterpolator_ctor_bool_float_u_char(unsigned __int64, unsigned int, float, unsigned int);
+unsigned int NiBlendAccumTransformInterpolator_ctor_bool(unsigned __int64, unsigned int, float, unsigned int);
+unsigned int NiBlendTransformInterpolator_ctor_bool(unsigned __int64, unsigned int, float, unsigned int);
 
 unsigned int NiTransformController_CreateBlendInterpolator(void*, void*, unsigned char auiArg2, unsigned char auiArg3, float afArg4, unsigned char auiArg5)
 {
@@ -377,7 +377,7 @@ unsigned int NiTransformController_CreateBlendInterpolator(void*, void*, unsigne
 	{
 	return 0;
 	}
-	return NiBlendAccumTransformInterpolator_ctor_bool_float_u_char(r1, (unsigned char)((unsigned char)auiArg2), afArg4, (unsigned char)auiArg5);
+	return NiBlendAccumTransformInterpolator_ctor_bool(r1, (unsigned char)((unsigned char)auiArg2), afArg4, (unsigned char)auiArg5);
 
 	}
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -387,7 +387,7 @@ unsigned int NiTransformController_CreateBlendInterpolator(void*, void*, unsigne
 	unsigned __int64 r4 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
 	if (r4)
 	{
-	return NiBlendTransformInterpolator_ctor_bool_float_u_char(r4, (unsigned char)((unsigned char)auiArg2), afArg4, (unsigned char)auiArg5);
+	return NiBlendTransformInterpolator_ctor_bool(r4, (unsigned char)((unsigned char)auiArg2), afArg4, (unsigned char)auiArg5);
 
 	}
 	return 0;
@@ -896,59 +896,59 @@ uint64_t NiTransformInterpolator_SetPoseTranslate(uint64_t arg1, uint64_t arg2)
 }   // namespace ns_NiTransformInterpolator_SetPoseTranslate
 
 // @f4 0x141c26db0
-namespace ns_NiBlendAccumTransformInterpolator_Update_float_NiObjectNET_float {
-void NiInterpolator_Update_float_NiObjectNET_float();
+namespace ns_NiBlendAccumTransformInterpolator_Update_NiTransformController {
+void NiInterpolator_Update();
 
-void NiBlendAccumTransformInterpolator_Update_float_NiObjectNET_float(void)
+void NiBlendAccumTransformInterpolator_Update_NiTransformController(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_float();
+    NiInterpolator_Update();
     return;
 }
-}   // namespace ns_NiBlendAccumTransformInterpolator_Update_float_NiObjectNET_float
+}   // namespace ns_NiBlendAccumTransformInterpolator_Update_NiTransformController
 
 // @f4 0x141c26dc0
-namespace ns_NiBlendAccumTransformInterpolator_Update_float_NiObjectNET_NiColorA {
-void NiInterpolator_Update_float_NiObjectNET_NiColorA();
+namespace ns_NiBlendAccumTransformInterpolator_Update_NiColorA {
+void NiInterpolator_Update_NiColorA();
 
-void NiBlendAccumTransformInterpolator_Update_float_NiObjectNET_NiColorA(void)
+void NiBlendAccumTransformInterpolator_Update_NiColorA(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiColorA();
+    NiInterpolator_Update_NiColorA();
     return;
 }
-}   // namespace ns_NiBlendAccumTransformInterpolator_Update_float_NiObjectNET_NiColorA
+}   // namespace ns_NiBlendAccumTransformInterpolator_Update_NiColorA
 
 // @f4 0x141c26dd0
-namespace ns_NiBlendAccumTransformInterpolator_Update_float_NiObjectNET_NiPoint3 {
-void NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+namespace ns_NiBlendAccumTransformInterpolator_Update_NiPoint3 {
+void NiInterpolator_Update_NiPoint3();
 
-void NiBlendAccumTransformInterpolator_Update_float_NiObjectNET_NiPoint3(void)
+void NiBlendAccumTransformInterpolator_Update_NiPoint3(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+    NiInterpolator_Update_NiPoint3();
     return;
 }
-}   // namespace ns_NiBlendAccumTransformInterpolator_Update_float_NiObjectNET_NiPoint3
+}   // namespace ns_NiBlendAccumTransformInterpolator_Update_NiPoint3
 
 // @f4 0x141c26de0
-namespace ns_NiBlendAccumTransformInterpolator_Update_float_NiObjectNET_NiQuaternion {
-void NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+namespace ns_NiBlendAccumTransformInterpolator_Update_NiQuaternion {
+void NiInterpolator_Update_NiQuaternion();
 
-void NiBlendAccumTransformInterpolator_Update_float_NiObjectNET_NiQuaternion(void)
+void NiBlendAccumTransformInterpolator_Update_NiQuaternion(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+    NiInterpolator_Update_NiQuaternion();
     return;
 }
-}   // namespace ns_NiBlendAccumTransformInterpolator_Update_float_NiObjectNET_NiQuaternion
+}   // namespace ns_NiBlendAccumTransformInterpolator_Update_NiQuaternion
 
 // @f4 0x141c26df0
-namespace ns_NiBlendAccumTransformInterpolator_Update_float_NiObjectNET_bool {
-void NiInterpolator_Update_float_NiObjectNET_bool();
+namespace ns_NiBlendAccumTransformInterpolator_Update_bool {
+void NiInterpolator_Update_bool();
 
-void NiBlendAccumTransformInterpolator_Update_float_NiObjectNET_bool(void)
+void NiBlendAccumTransformInterpolator_Update_bool(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_bool();
+    NiInterpolator_Update_bool();
     return;
 }
-}   // namespace ns_NiBlendAccumTransformInterpolator_Update_float_NiObjectNET_bool
+}   // namespace ns_NiBlendAccumTransformInterpolator_Update_bool
 
 // @f4 0x142af0cc0
 namespace ns_init_NiTransformController_ms_RTTI {

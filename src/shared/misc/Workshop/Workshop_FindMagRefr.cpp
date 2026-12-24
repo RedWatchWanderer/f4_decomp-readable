@@ -129,7 +129,7 @@ struct TransformBounds {
 };
 // The second argument is the closure with four captured references.
 extern void BSVisit_TraverseScenegraphNPCollision_lambda_4a399da0(NiAVObject *, const TransformBounds &);
-extern void BuildMagPoints_TESObjectREFR_NiPoint3_NiPoint3_u_int_hkVector4f(TESObjectREFR &, const NiPoint3 &, const NiPoint3 &,
+extern void BuildMagPoints(TESObjectREFR &, const NiPoint3 &, const NiPoint3 &,
                           unsigned, hkVector4f *);
 // The body identifier is passed as its 32-bit value, without a copy.
 extern TESObjectREFR *TESHavokUtilities_FindBodyIdRef(const hknpBSWorld &, unsigned);
@@ -149,7 +149,7 @@ TESObjectREFR *FindMagRefr(TESObjectREFR &arWorkshopItem,
                            const ContextData &arContext) {
   TESObjectREFR *nearest = 0;
   hkVector4f itemMagnetismPointWSA[26];
-  BuildMagPoints_TESObjectREFR_NiPoint3_NiPoint3_u_int_hkVector4f(arWorkshopItem, arCurLoc, arCurRot, 26, itemMagnetismPointWSA);
+  BuildMagPoints(arWorkshopItem, arCurLoc, arCurRot, 26, itemMagnetismPointWSA);
   hkAabb transformedAABB;
   TransformBounds bounds = {arWorkshopItem, arCurLoc, arCurRot,
                             transformedAABB};
@@ -177,7 +177,7 @@ TESObjectREFR *FindMagRefr(TESObjectREFR &arWorkshopItem,
         NiPoint3 eulerRot;
         nitransf.m_Rotate.ToEulerAnglesZXY(eulerRot.z, eulerRot.x, eulerRot.y);
         hkVector4f magnetismPointWSA[26];
-        BuildMagPoints_TESObjectREFR_NiPoint3_NiPoint3_u_int_hkVector4f(*item, nitransf.m_Translate, eulerRot, 26,
+        BuildMagPoints(*item, nitransf.m_Translate, eulerRot, 26,
                       magnetismPointWSA);
         for (unsigned p = 0; p < 26; ++p) {
           float closest = FLT_MAX;

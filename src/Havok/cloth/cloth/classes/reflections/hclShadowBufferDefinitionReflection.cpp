@@ -239,3 +239,44 @@ struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigne
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
 struct Callback{virtual void v0();virtual void v1();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;Callback* callback;};extern void* hkBaseObject_vftable[];struct Member{void* field00;void* field08;void* field10;void* field18;void* field20;void* field28;void* field30;void hkStringPtr_dtor();};struct Owner{void* vtable;unsigned short field08,size;unsigned field0c;Member member;ArrayStorage array;void* field58;Owner* hclShadowBufferDefinition_scalar_deleting_dtor(unsigned);};Owner* Owner::hclShadowBufferDefinition_scalar_deleting_dtor(unsigned flags){array.release(2);member.hkStringPtr_dtor();vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x60:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
 }   // namespace ns_hclShadowBufferDefinition_scalar_deleting_dtor
+
+// @f4 0x142b0daa0
+namespace ns_init_hclShadowBufferDefinitionClass {
+extern unsigned char hclShadowBufferDefinitionClass_Members[];
+extern unsigned char hclBufferDefinitionClass[];
+extern unsigned char hclShadowBufferDefinitionClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hclShadowBufferDefinitionClass()
+{
+    hkClass_ctor(hclShadowBufferDefinitionClass, "hclShadowBufferDefinition", hclBufferDefinitionClass, 96, 0, 0, 0, 0, hclShadowBufferDefinitionClass_Members, 5, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hclShadowBufferDefinitionClass
+
+// @f4 0x142b0db10
+namespace ns_init_hclShadowBufferDefinitionTypeInfo {
+typedef void (*Callback)();
+
+extern const char* hclShadowBufferDefinitionTypeInfo;
+extern const char* hclShadowBufferDefinitionTypeInfo_m_scopedName;
+extern Callback hclShadowBufferDefinitionTypeInfo_m_finishLoadedObjectFunction;
+extern char* hclShadowBufferDefinitionTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hclShadowBufferDefinitionTypeInfo_m_vtable;
+extern uint64_t hclShadowBufferDefinitionTypeInfo_m_size;
+
+extern char cleanupLoadedObjecthclShadowBufferDefinition;
+void* getVtablehclShadowBufferDefinition();
+void finishLoadedObjecthclShadowBufferDefinition();
+
+// Registers a type descriptor: names, callback, data pointer, parent and size.
+void init_hclShadowBufferDefinitionTypeInfo() {
+    void* parent = getVtablehclShadowBufferDefinition();
+    hclShadowBufferDefinitionTypeInfo = "hclShadowBufferDefinition";
+    hclShadowBufferDefinitionTypeInfo_m_scopedName = "!hclShadowBufferDefinition";
+    hclShadowBufferDefinitionTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclShadowBufferDefinition;
+    hclShadowBufferDefinitionTypeInfo_m_cleanupLoadedObjectFunction = &cleanupLoadedObjecthclShadowBufferDefinition;
+    hclShadowBufferDefinitionTypeInfo_m_vtable = parent;
+    hclShadowBufferDefinitionTypeInfo_m_size = 0x60;
+}
+}   // namespace ns_init_hclShadowBufferDefinitionTypeInfo

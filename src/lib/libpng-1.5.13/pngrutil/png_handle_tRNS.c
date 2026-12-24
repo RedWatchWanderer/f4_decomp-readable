@@ -40,11 +40,11 @@ struct png_info_def {
   png_uint_32 valid;
 };
 
-extern void png_read_data_2(png_structp, png_bytep, png_size_t);
+extern void png_read_data(png_structp, png_bytep, png_size_t);
 extern png_uint_32 png_calculate_crc(png_structp, png_const_bytep, png_size_t);
 extern int png_crc_finish(png_structp, png_uint_32);
 extern void png_warning(png_structp, const char *);
-extern void png_error_2(png_structp, const char *);
+extern void png_error(png_structp, const char *);
 extern void png_set_tRNS(png_structp, png_infop, png_bytep, int, png_color_16p);
 
 #define png_get_uint_16(buf) ((png_uint_16)(((png_uint_32)(*(buf)) << 8) + (png_uint_32)(*((buf) + 1))))
@@ -64,7 +64,7 @@ void png_handle_tRNS(png_structp png_ptr, png_infop info_ptr, png_uint_32 length
 
    if (!(png_ptr->mode & PNG_HAVE_IHDR))
    {
-      png_error_2(png_ptr, "Missing IHDR before tRNS");
+      png_error(png_ptr, "Missing IHDR before tRNS");
       __assume(0);
    }
 
@@ -93,7 +93,7 @@ void png_handle_tRNS(png_structp png_ptr, png_infop info_ptr, png_uint_32 length
          return;
       }
 
-      png_read_data_2(png_ptr, buf, 2);
+      png_read_data(png_ptr, buf, 2);
       png_calculate_crc(png_ptr, buf, 2);
       png_ptr->num_trans = 1;
       png_ptr->trans_color.gray = png_get_uint_16(buf);
@@ -110,7 +110,7 @@ void png_handle_tRNS(png_structp png_ptr, png_infop info_ptr, png_uint_32 length
          return;
       }
 
-      png_read_data_2(png_ptr, buf, (png_size_t)length);
+      png_read_data(png_ptr, buf, (png_size_t)length);
       png_calculate_crc(png_ptr, buf, (png_size_t)length);
       png_ptr->num_trans = 1;
       png_ptr->trans_color.red = png_get_uint_16(buf);
@@ -140,7 +140,7 @@ void png_handle_tRNS(png_structp png_ptr, png_infop info_ptr, png_uint_32 length
          return;
       }
 
-      png_read_data_2(png_ptr, readbuf, (png_size_t)length);
+      png_read_data(png_ptr, readbuf, (png_size_t)length);
       png_calculate_crc(png_ptr, readbuf, (png_size_t)length);
       png_ptr->num_trans = (png_uint_16)length;
    }

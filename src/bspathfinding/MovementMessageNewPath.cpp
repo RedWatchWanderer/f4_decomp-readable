@@ -129,23 +129,23 @@ void MovementMessagePathEvent_FixupNumericID(MovementMessageNewPath* object)
 }   // namespace ns_MovementMessagePathEvent_FixupNumericID
 
 // @f4 0x1425541a0
-namespace ns_MovementMessagePathEvent_ctor_void {
+namespace ns_MovementMessagePathEvent_ctor_MovementMessageNewPath {
 struct RC { unsigned int rc; RC() : rc(0) {} };
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 // src: RTTI
 struct MovementMessagePathEvent : RC { virtual ~MovementMessagePathEvent(); W<void*> m10; MovementMessagePathEvent(); };
 // src: RTTI
 MovementMessagePathEvent::MovementMessagePathEvent() : m10(0) {}
-}   // namespace ns_MovementMessagePathEvent_ctor_void
+}   // namespace ns_MovementMessagePathEvent_ctor_MovementMessageNewPath
 
 // @f4 0x1425541c0
-namespace ns_MovementMessagePathEvent_ctor_MovementMessageNewPath {
+namespace ns_MovementMessagePathEvent_ctor_BSTSmartPointer {
 struct RefObj8 { void* vt; volatile long refCount; };
 struct PathEventPtr { RefObj8* p; PathEventPtr(const PathEventPtr& o) : p(o.p) { if (o.p) _InterlockedIncrement(&o.p->refCount); } };
 class MovementMessage { public: MovementMessage() : refCount(0) {} virtual ~MovementMessage(); uint32_t refCount; };
 class MovementMessagePathEvent : public MovementMessage { public: MovementMessagePathEvent(const PathEventPtr& d); virtual ~MovementMessagePathEvent(); PathEventPtr door; };
 MovementMessagePathEvent::MovementMessagePathEvent(const PathEventPtr& d) : door(d) {}
-}   // namespace ns_MovementMessagePathEvent_ctor_MovementMessageNewPath
+}   // namespace ns_MovementMessagePathEvent_ctor_BSTSmartPointer
 
 // @f4 0x1425541f0
 namespace ns_MovementMessageNewPath_Write {
@@ -587,27 +587,27 @@ namespace ns_AutoRegisterCreator_ctor_MovementMessageNewPath {
 // src: RTTI — the two vtables in this unit identify AutoRegisterFactory and
 // AutoRegisterCreator instantiated for MovementMessageNewPath.
 extern "C" {
-extern char AutoRegisterFactory_vftable_599[];
-extern char AutoRegisterCreator_vftable_261[];
-void* BSTSingletonImplicit_QInstance_MovementControllerNPC();
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(void* manager, void* key, void** result);
+extern char AutoRegisterFactory_vftable_MovementMessageNewPath[];
+extern char AutoRegisterCreator_vftable_MovementMessageNewPath[];
+void* BSTSingletonImplicit_QInstance_MovementMessage();
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(void* manager, void* key, void** result);
 }
 
 // AutoRegisterCreator<MovementMessageNewPath, ...> constructor: register the
 // movement-message creator with the pathing factory manager.
 void* AutoRegisterCreator_MovementMessageNewPath_ctor(void* self, void* key)
 {
-    *(void**)self = AutoRegisterFactory_vftable_599;
+    *(void**)self = AutoRegisterFactory_vftable_MovementMessageNewPath;
     void* registered = self;
-    void* manager = BSTSingletonImplicit_QInstance_MovementControllerNPC();
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage((char*)manager + 8, key, &registered);
-    *(void**)self = AutoRegisterCreator_vftable_261;
+    void* manager = BSTSingletonImplicit_QInstance_MovementMessage();
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2((char*)manager + 8, key, &registered);
+    *(void**)self = AutoRegisterCreator_vftable_MovementMessageNewPath;
     return self;
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementMessageNewPath
 
 // @f4 0x142554640
-namespace ns_AutoRegisterCreator_ctor_MovementMessageNewPath_2 {
+namespace ns_AutoRegisterCreator_ctor_MovementMessagePathComplete {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 class MovementMessage;
@@ -630,7 +630,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -640,7 +640,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementControllerNPC();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementMessage();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -655,7 +655,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<MovementMessage>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementControllerNPC()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(key, creator);
+        BSTSingletonImplicit_QInstance_MovementMessage()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(key, creator);
     }
 };
 
@@ -674,10 +674,10 @@ AutoRegisterCreator<MovementMessagePathComplete, BSTSmartPointerPathingFactoryMa
     : AutoRegisterFactory<BSTDerivedCreator<MovementMessagePathComplete, MovementMessage >, BSTSmartPointerPathingFactoryManager<MovementMessage, 64 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_MovementMessageNewPath_2
+}   // namespace ns_AutoRegisterCreator_ctor_MovementMessagePathComplete
 
 // @f4 0x142554690
-namespace ns_AutoRegisterCreator_ctor_MovementMessageNewPath_3 {
+namespace ns_AutoRegisterCreator_ctor_MovementMessagePathFailed {
 // Class and template names from RTTI (the two vtables this constructor stores).
 class MovementMessage
 {
@@ -702,8 +702,8 @@ public:
 
 typedef BSTSmartPointerPathingFactoryManager<MovementMessage, 64> MovementMessageFactories;
 
-MovementMessageFactories* BSTSingletonImplicit_QInstance_MovementControllerNPC();
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(void* factories, const uint32_t& key, void* const& factory);
+MovementMessageFactories* BSTSingletonImplicit_QInstance_MovementMessage();
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(void* factories, const uint32_t& key, void* const& factory);
 
 template <class Creator, class Manager>
 class AutoRegisterFactory
@@ -711,7 +711,7 @@ class AutoRegisterFactory
 public:
     AutoRegisterFactory(const uint32_t& key)
     {
-        BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(BSTSingletonImplicit_QInstance_MovementControllerNPC()->factories, key, this);
+        BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(BSTSingletonImplicit_QInstance_MovementMessage()->factories, key, this);
     }
     virtual ~AutoRegisterFactory();
 };
@@ -730,7 +730,7 @@ AutoRegisterCreator<MovementMessagePathFailed, MovementMessageFactories>::AutoRe
     : AutoRegisterFactory<BSTDerivedCreator<MovementMessagePathFailed, MovementMessage>, MovementMessageFactories>(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_MovementMessageNewPath_3
+}   // namespace ns_AutoRegisterCreator_ctor_MovementMessagePathFailed
 
 // @f4 0x1425546e0
 namespace ns_AutoRegisterFactory_ctor_MovementMessageNewPath {
@@ -756,7 +756,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -766,7 +766,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementControllerNPC();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementMessage();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -780,12 +780,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<MovementMessageNewPath, MovementMessage >, BSTSmartPointerPathingFactoryManager<MovementMessage, 64 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<MovementMessage>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementControllerNPC()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(key, creator);
+    BSTSingletonImplicit_QInstance_MovementMessage()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementMessageNewPath
 
 // @f4 0x142554730
-namespace ns_AutoRegisterFactory_ctor_MovementMessageNewPath_2 {
+namespace ns_AutoRegisterFactory_ctor_MovementMessagePathComplete {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 class MovementMessage;
@@ -808,7 +808,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -818,7 +818,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementControllerNPC();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementMessage();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -832,12 +832,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<MovementMessagePathComplete, MovementMessage >, BSTSmartPointerPathingFactoryManager<MovementMessage, 64 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<MovementMessage>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementControllerNPC()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(key, creator);
+    BSTSingletonImplicit_QInstance_MovementMessage()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_MovementMessageNewPath_2
+}   // namespace ns_AutoRegisterFactory_ctor_MovementMessagePathComplete
 
 // @f4 0x142554780
-namespace ns_AutoRegisterFactory_ctor_MovementMessageNewPath_3 {
+namespace ns_AutoRegisterFactory_ctor_MovementMessagePathFailed {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 class MovementMessage;
@@ -860,7 +860,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -870,7 +870,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementControllerNPC();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementMessage();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -884,14 +884,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<MovementMessagePathFailed, MovementMessage >, BSTSmartPointerPathingFactoryManager<MovementMessage, 64 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<MovementMessage>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementControllerNPC()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(key, creator);
+    BSTSingletonImplicit_QInstance_MovementMessage()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_MovementMessageNewPath_3
+}   // namespace ns_AutoRegisterFactory_ctor_MovementMessagePathFailed
 
 // @f4 0x1425547d0
 namespace ns_AutoRegisterPathing_ctor_MovementMessageNewPath {
-extern const uint8_t AutoRegisterFactory_vftable_599;
-extern const uint8_t AutoRegisterPathing_vftable_13;
+extern const uint8_t AutoRegisterFactory_vftable_MovementMessageNewPath;
+extern const uint8_t AutoRegisterPathing_vftable_MovementMessageNewPath;
 
 struct Factory {
     const void* vtable;
@@ -907,11 +907,11 @@ struct FactoryInstance {
     FactoryManager manager;
 };
 
-FactoryInstance* BSTSingletonImplicit_QInstance_MovementControllerNPC();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-bool BSTScatterTableKernel_SetAt_MovementMessageActorCollision(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
+FactoryInstance* BSTSingletonImplicit_QInstance_MovementMessage();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
                    Factory** owner, bool* inserted);
-void BSTScatterTableBase_Rehash_MovementMessageActorCollision(FactoryManager* manager);
+void BSTScatterTableBase_Rehash_MovementMessage(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
 Factory* AutoRegisterPathing_ctor_MovementMessageNewPath(Factory* factory, uint32_t id)
@@ -922,22 +922,22 @@ Factory* AutoRegisterPathing_ctor_MovementMessageNewPath(Factory* factory, uint3
 
     owner = factory;
     uint32_t key = id;
-    factory->vtable = &AutoRegisterFactory_vftable_599;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementControllerNPC()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    factory->vtable = &AutoRegisterFactory_vftable_MovementMessageNewPath;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_MovementMessageActorCollision(manager, manager->registry, bucket, &id, &owner, &inserted)) {
-        BSTScatterTableBase_Rehash_MovementMessageActorCollision(manager);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+        BSTScatterTableBase_Rehash_MovementMessage(manager);
     }
-    factory->vtable = &AutoRegisterPathing_vftable_13;
+    factory->vtable = &AutoRegisterPathing_vftable_MovementMessageNewPath;
     return factory;
 }
 }   // namespace ns_AutoRegisterPathing_ctor_MovementMessageNewPath
 
 // @f4 0x142554890
-namespace ns_AutoRegisterPathing_ctor_MovementMessageNewPath_2 {
-extern const uint8_t AutoRegisterFactory_vftable_600;
-extern const uint8_t AutoRegisterPathing_vftable_14;
+namespace ns_AutoRegisterPathing_ctor_MovementMessagePathComplete {
+extern const uint8_t AutoRegisterFactory_vftable_MovementMessagePathComplete;
+extern const uint8_t AutoRegisterPathing_vftable_MovementMessagePathComplete;
 
 struct Factory {
     const void* vtable;
@@ -953,14 +953,14 @@ struct FactoryInstance {
     FactoryManager manager;
 };
 
-FactoryInstance* BSTSingletonImplicit_QInstance_MovementControllerNPC();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-bool BSTScatterTableKernel_SetAt_MovementMessageActorCollision(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
+FactoryInstance* BSTSingletonImplicit_QInstance_MovementMessage();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
                    Factory** owner, bool* inserted);
-void BSTScatterTableBase_Rehash_MovementMessageActorCollision(FactoryManager* manager);
+void BSTScatterTableBase_Rehash_MovementMessage(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterPathing_ctor_MovementMessageNewPath_2(Factory* factory, uint32_t id)
+Factory* AutoRegisterPathing_ctor_MovementMessagePathComplete(Factory* factory, uint32_t id)
 {
     bool inserted;
     uint32_t hash;
@@ -968,22 +968,22 @@ Factory* AutoRegisterPathing_ctor_MovementMessageNewPath_2(Factory* factory, uin
 
     owner = factory;
     uint32_t key = id;
-    factory->vtable = &AutoRegisterFactory_vftable_600;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementControllerNPC()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    factory->vtable = &AutoRegisterFactory_vftable_MovementMessagePathComplete;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_MovementMessageActorCollision(manager, manager->registry, bucket, &id, &owner, &inserted)) {
-        BSTScatterTableBase_Rehash_MovementMessageActorCollision(manager);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+        BSTScatterTableBase_Rehash_MovementMessage(manager);
     }
-    factory->vtable = &AutoRegisterPathing_vftable_14;
+    factory->vtable = &AutoRegisterPathing_vftable_MovementMessagePathComplete;
     return factory;
 }
-}   // namespace ns_AutoRegisterPathing_ctor_MovementMessageNewPath_2
+}   // namespace ns_AutoRegisterPathing_ctor_MovementMessagePathComplete
 
 // @f4 0x142554950
-namespace ns_AutoRegisterPathing_ctor_MovementMessageNewPath_3 {
-extern const uint8_t AutoRegisterFactory_vftable_601;
-extern const uint8_t AutoRegisterPathing_vftable_15;
+namespace ns_AutoRegisterPathing_ctor_MovementMessagePathFailed {
+extern const uint8_t AutoRegisterFactory_vftable_MovementMessagePathFailed;
+extern const uint8_t AutoRegisterPathing_vftable_MovementMessagePathFailed;
 
 struct Factory {
     const void* vtable;
@@ -999,14 +999,14 @@ struct FactoryInstance {
     FactoryManager manager;
 };
 
-FactoryInstance* BSTSingletonImplicit_QInstance_MovementControllerNPC();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-bool BSTScatterTableKernel_SetAt_MovementMessageActorCollision(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
+FactoryInstance* BSTSingletonImplicit_QInstance_MovementMessage();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
                    Factory** owner, bool* inserted);
-void BSTScatterTableBase_Rehash_MovementMessageActorCollision(FactoryManager* manager);
+void BSTScatterTableBase_Rehash_MovementMessage(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterPathing_ctor_MovementMessageNewPath_3(Factory* factory, uint32_t id)
+Factory* AutoRegisterPathing_ctor_MovementMessagePathFailed(Factory* factory, uint32_t id)
 {
     bool inserted;
     uint32_t hash;
@@ -1014,17 +1014,17 @@ Factory* AutoRegisterPathing_ctor_MovementMessageNewPath_3(Factory* factory, uin
 
     owner = factory;
     uint32_t key = id;
-    factory->vtable = &AutoRegisterFactory_vftable_601;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementControllerNPC()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    factory->vtable = &AutoRegisterFactory_vftable_MovementMessagePathFailed;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_MovementMessageActorCollision(manager, manager->registry, bucket, &id, &owner, &inserted)) {
-        BSTScatterTableBase_Rehash_MovementMessageActorCollision(manager);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+        BSTScatterTableBase_Rehash_MovementMessage(manager);
     }
-    factory->vtable = &AutoRegisterPathing_vftable_15;
+    factory->vtable = &AutoRegisterPathing_vftable_MovementMessagePathFailed;
     return factory;
 }
-}   // namespace ns_AutoRegisterPathing_ctor_MovementMessageNewPath_3
+}   // namespace ns_AutoRegisterPathing_ctor_MovementMessagePathFailed
 
 // @f4 0x142554b20
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessageNewPath {
@@ -1061,7 +1061,7 @@ IBSTCreator<MovementMessage>* AutoRegisterCreator_MovementMessageNewPath_ScalarD
 }   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessageNewPath
 
 // @f4 0x142554b70
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessageNewPath_2 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessagePathComplete {
 class MovementMessage;
 
 // Interface for factory creators producing objects of type T.
@@ -1092,10 +1092,10 @@ IBSTCreator<MovementMessage>* AutoRegisterCreator_MovementMessagePathComplete_Sc
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessageNewPath_2
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessagePathComplete
 
 // @f4 0x142554bc0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessageNewPath_3 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessagePathFailed {
 class MovementMessage;
 
 // Interface for factory creators producing objects of type T0.
@@ -1126,7 +1126,7 @@ IBSTCreator<MovementMessage>* AutoRegisterCreator_MovementMessagePathFailed_Scal
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessageNewPath_3
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessagePathFailed
 
 // @f4 0x142554c10
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessageNewPath {
@@ -1163,7 +1163,7 @@ void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 }   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessageNewPath
 
 // @f4 0x142554c60
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessageNewPath_2 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessagePathComplete {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1180,11 +1180,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_MovementMessageNewPath_2(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_MovementMessagePathComplete(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_MovementMessageNewPath_2(unsigned int flags)
+void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_MovementMessagePathComplete(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -1194,10 +1194,10 @@ void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessageNewPath_2
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessagePathComplete
 
 // @f4 0x142554cb0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessageNewPath_3 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessagePathFailed {
 class MovementMessage;
 struct MemoryManager;
 
@@ -1223,7 +1223,7 @@ class IBSTCreator
 public:
     virtual ~IBSTCreator() {}
 
-    IBSTCreator* AutoRegisterFactory_scalar_deleting_dtor_MovementMessageNewPath_3(uint8_t deleteFlags)
+    IBSTCreator* AutoRegisterFactory_scalar_deleting_dtor_MovementMessagePathFailed(uint8_t deleteFlags)
     {
         this->IBSTCreator::~IBSTCreator();
         if (deleteFlags & 1)
@@ -1235,7 +1235,7 @@ public:
 };
 
 template class IBSTCreator<MovementMessage>;
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessageNewPath_3
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessagePathFailed
 
 // @f4 0x142554d00
 namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessageNewPath {
@@ -1272,7 +1272,7 @@ void* IBSTCreator<MovementMessage>::AutoRegisterPathing_scalar_deleting_dtor_Mov
 }   // namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessageNewPath
 
 // @f4 0x142554d50
-namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessageNewPath_2 {
+namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessagePathComplete {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1289,11 +1289,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterPathing_scalar_deleting_dtor_MovementMessageNewPath_2(unsigned int flags);
+	void* AutoRegisterPathing_scalar_deleting_dtor_MovementMessagePathComplete(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<MovementMessage>::AutoRegisterPathing_scalar_deleting_dtor_MovementMessageNewPath_2(unsigned int flags)
+void* IBSTCreator<MovementMessage>::AutoRegisterPathing_scalar_deleting_dtor_MovementMessagePathComplete(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -1303,10 +1303,10 @@ void* IBSTCreator<MovementMessage>::AutoRegisterPathing_scalar_deleting_dtor_Mov
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessageNewPath_2
+}   // namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessagePathComplete
 
 // @f4 0x142554da0
-namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessageNewPath_3 {
+namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessagePathFailed {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1323,11 +1323,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterPathing_scalar_deleting_dtor_MovementMessageNewPath_3(unsigned int flags);
+	void* AutoRegisterPathing_scalar_deleting_dtor_MovementMessagePathFailed(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<MovementMessage>::AutoRegisterPathing_scalar_deleting_dtor_MovementMessageNewPath_3(unsigned int flags)
+void* IBSTCreator<MovementMessage>::AutoRegisterPathing_scalar_deleting_dtor_MovementMessagePathFailed(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -1337,7 +1337,7 @@ void* IBSTCreator<MovementMessage>::AutoRegisterPathing_scalar_deleting_dtor_Mov
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessageNewPath_3
+}   // namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessagePathFailed
 
 // @f4 0x142554df0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessageNewPath {
@@ -1374,7 +1374,7 @@ void* IBSTCreator<MovementMessage>::BSTDerivedCreator_scalar_deleting_dtor_Movem
 }   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessageNewPath
 
 // @f4 0x142554e40
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessageNewPath_2 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessagePathComplete {
 class MovementMessage;
 
 // Interface for factory creators producing objects of type T.
@@ -1405,10 +1405,10 @@ IBSTCreator<MovementMessage>* BSTDerivedCreator_MovementMessagePathComplete_Scal
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessageNewPath_2
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessagePathComplete
 
 // @f4 0x142554e90
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessageNewPath_3 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessagePathFailed {
 class MovementMessage;
 
 // Interface for factory creators producing objects of type T.
@@ -1439,7 +1439,7 @@ IBSTCreator<MovementMessage>* BSTDerivedCreator_MovementMessagePathFailed_Scalar
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessageNewPath_3
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessagePathFailed
 
 // @f4 0x142554ee0
 namespace ns_MovementMessagePathCleared_scalar_deleting_dtor {
@@ -1802,13 +1802,13 @@ void BSTDerivedCreator_MovementMessagePathFailed_MovementMessage_Destroy(void*, 
 // @f4 0x142555230
 namespace ns_MovementMessagePathCleared_GetType {
 extern int MovementMessagePathFailed_GetClassType_icrc;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int MovementMessagePathCleared_GetType()
 {
     if (MovementMessagePathFailed_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&MovementMessagePathFailed_GetClassType_icrc, "MovementMessagePathFailed", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessagePathFailed_GetClassType_icrc, "MovementMessagePathFailed", 0, 0);
     }
     return MovementMessagePathFailed_GetClassType_icrc;
 }
@@ -1817,13 +1817,13 @@ int MovementMessagePathCleared_GetType()
 // @f4 0x142555270
 namespace ns_MovementMessagePathComplete_GetType {
 extern int MovementMessagePathComplete_GetClassType_icrc;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int MovementMessagePathComplete_GetType()
 {
     if (MovementMessagePathComplete_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&MovementMessagePathComplete_GetClassType_icrc, "MovementMessagePathComplete", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessagePathComplete_GetClassType_icrc, "MovementMessagePathComplete", 0, 0);
     }
     return MovementMessagePathComplete_GetClassType_icrc;
 }
@@ -1832,13 +1832,13 @@ int MovementMessagePathComplete_GetType()
 // @f4 0x1425552b0
 namespace ns_MovementMessagePathFailed_GetType {
 extern int MovementMessagePathFailed_GetClassType_icrc;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int MovementMessagePathFailed_GetType()
 {
     if (MovementMessagePathFailed_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&MovementMessagePathFailed_GetClassType_icrc, "MovementMessagePathFailed", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessagePathFailed_GetClassType_icrc, "MovementMessagePathFailed", 0, 0);
     }
     return MovementMessagePathFailed_GetClassType_icrc;
 }
@@ -1871,7 +1871,7 @@ void init_DEG_1_MovementMessageNewPath()
 namespace ns_init_autoRegisterMovementMessageNewPath {
 extern int MovementMessageNewPath_GetClassType_icrc;
 extern unsigned char autoRegisterMovementMessageNewPath[];
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 void AutoRegisterPathing_ctor_MovementMessageNewPath(void*, int);
 void atexit_atonexit(void (*)());
 void atexit_autoRegisterMovementMessageNewPath();
@@ -1880,7 +1880,7 @@ void init_autoRegisterMovementMessageNewPath()
 {
     if (MovementMessageNewPath_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&MovementMessageNewPath_GetClassType_icrc, "MovementMessageNewPath", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessageNewPath_GetClassType_icrc, "MovementMessageNewPath", 0, 0);
     }
     AutoRegisterPathing_ctor_MovementMessageNewPath(autoRegisterMovementMessageNewPath, MovementMessageNewPath_GetClassType_icrc);
     atexit_atonexit(atexit_autoRegisterMovementMessageNewPath);
@@ -1891,8 +1891,8 @@ void init_autoRegisterMovementMessageNewPath()
 namespace ns_init_autoRegisterMovementMessagePathComplete {
 extern int MovementMessagePathComplete_GetClassType_icrc;
 extern unsigned char autoRegisterMovementMessagePathComplete[];
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
-void AutoRegisterPathing_ctor_MovementMessageNewPath_2(void*, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
+void AutoRegisterPathing_ctor_MovementMessagePathComplete(void*, int);
 void atexit_atonexit(void (*)());
 void atexit_autoRegisterMovementMessagePathComplete();
 
@@ -1900,9 +1900,9 @@ void init_autoRegisterMovementMessagePathComplete()
 {
     if (MovementMessagePathComplete_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&MovementMessagePathComplete_GetClassType_icrc, "MovementMessagePathComplete", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessagePathComplete_GetClassType_icrc, "MovementMessagePathComplete", 0, 0);
     }
-    AutoRegisterPathing_ctor_MovementMessageNewPath_2(autoRegisterMovementMessagePathComplete, MovementMessagePathComplete_GetClassType_icrc);
+    AutoRegisterPathing_ctor_MovementMessagePathComplete(autoRegisterMovementMessagePathComplete, MovementMessagePathComplete_GetClassType_icrc);
     atexit_atonexit(atexit_autoRegisterMovementMessagePathComplete);
 }
 }   // namespace ns_init_autoRegisterMovementMessagePathComplete
@@ -1911,8 +1911,8 @@ void init_autoRegisterMovementMessagePathComplete()
 namespace ns_init_autoRegisterMovementMessagePathFailed {
 extern int MovementMessagePathFailed_GetClassType_icrc;
 extern unsigned char autoRegisterMovementMessagePathFailed[];
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
-void AutoRegisterPathing_ctor_MovementMessageNewPath_3(void*, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
+void AutoRegisterPathing_ctor_MovementMessagePathFailed(void*, int);
 void atexit_atonexit(void (*)());
 void atexit_autoRegisterMovementMessagePathFailed();
 
@@ -1920,9 +1920,9 @@ void init_autoRegisterMovementMessagePathFailed()
 {
     if (MovementMessagePathFailed_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&MovementMessagePathFailed_GetClassType_icrc, "MovementMessagePathFailed", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessagePathFailed_GetClassType_icrc, "MovementMessagePathFailed", 0, 0);
     }
-    AutoRegisterPathing_ctor_MovementMessageNewPath_3(autoRegisterMovementMessagePathFailed, MovementMessagePathFailed_GetClassType_icrc);
+    AutoRegisterPathing_ctor_MovementMessagePathFailed(autoRegisterMovementMessagePathFailed, MovementMessagePathFailed_GetClassType_icrc);
     atexit_atonexit(atexit_autoRegisterMovementMessagePathFailed);
 }
 }   // namespace ns_init_autoRegisterMovementMessagePathFailed

@@ -105,10 +105,10 @@ enum {
     XML_TOK_PROLOG_S = 15
 };
 
-int attlist8_2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* attlist8 */
+int attlist8(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* attlist8 */
 int xmlrole_common(PROLOG_STATE *state, int tok);  /* common */
-int attlist3_2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* attlist3 */
-int attlist5_2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* attlist5 */
+int attlist3(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* attlist3 */
+int attlist5(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* attlist5 */
 
 /* src: Expat 2.1.0 xmlrole.c */
 int attlist2(PROLOG_STATE *state,
@@ -125,17 +125,17 @@ int attlist2(PROLOG_STATE *state,
       int i;
       for (i = 0; i < (int)(sizeof(attlist2_types)/sizeof(attlist2_types[0])); i++)
         if (enc->nameMatchesAscii(enc, ptr, end, attlist2_types[i])) {
-          state->handler = attlist8_2;
+          state->handler = attlist8;
           return XML_ROLE_ATTRIBUTE_TYPE_CDATA + i;
         }
     }
     if (enc->nameMatchesAscii(enc, ptr, end, "NOTATION")) {
-      state->handler = attlist5_2;
+      state->handler = attlist5;
       return XML_ROLE_ATTLIST_NONE;
     }
     break;
   case XML_TOK_OPEN_PAREN:
-    state->handler = attlist3_2;
+    state->handler = attlist3;
     return XML_ROLE_ATTLIST_NONE;
   }
   return xmlrole_common(state, tok);

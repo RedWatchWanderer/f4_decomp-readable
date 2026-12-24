@@ -9,7 +9,7 @@
 #include <xmmintrin.h>
 
 // @f4 0x141f89d90
-namespace ns_hclAction_ctor_void {
+namespace ns_hclAction_ctor {
 struct Object
 {
 	void** pVtable;
@@ -17,13 +17,13 @@ struct Object
 };
 extern void* hclAction_vftable[];
 
-Object* hclAction_ctor_void(Object* apThis)
+Object* hclAction_ctor(Object* apThis)
 {
 	apThis->u8 = 0xffff0001;
 	apThis->pVtable = hclAction_vftable;
 	return apThis;
 }
-}   // namespace ns_hclAction_ctor_void
+}   // namespace ns_hclAction_ctor
 
 // @f4 0x141f89db0
 namespace ns_hclAction_getSpuDispatchId {

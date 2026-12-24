@@ -142,12 +142,12 @@ struct ModelQueue {
   unsigned lock;
   ModelEntry *head, **tail;
 };
-extern void BSResource_EntryQueue_Push_BGSDeferredPathHelper(void *, void *);
+extern void BSResource_EntryQueue_Push_NiNode(void *, void *);
 struct ReleaseQueue {
   ModelQueue buckets[512];
   volatile unsigned step;
   void PushAbsolute(ModelEntry *entry, unsigned n) {
-    BSResource_EntryQueue_Push_BGSDeferredPathHelper(&buckets[n % 512], entry);
+    BSResource_EntryQueue_Push_NiNode(&buckets[n % 512], entry);
   }
   void Push(ModelEntry *entry, unsigned delay) {
     PushAbsolute(entry, step + delay);
@@ -157,7 +157,7 @@ struct ModelDatabase {
   char cacheAndStreamer[0x88700];
   ReleaseQueue queue;
 };
-extern ModelDatabase *BSTSingletonSDMBase_pinstanceS_4;
+extern ModelDatabase *BSTSingletonSDMBase_pinstanceS_BSModelDB;
 struct ModelArgs {
   int lod;
   unsigned loadLevel;
@@ -168,8 +168,8 @@ struct ModelArgs {
         useErrorMarker(1), performProcess(1), createFadeNode(1),
         loadTextures(1) {}
 };
-extern BSScaleformManager *BSTSingletonSDMBase_pinstanceS_52;
-extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_20;
+extern BSScaleformManager *BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
+extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern unsigned BSGraphics_gState_uiBackBufferHeight, BSGraphics_gState_uiBackBufferWidth;
 extern SettingT<INISettingCollection> sFlatModelNif16x10, sFlatModelNif,
     sFlatModelMaterial, fUIFlatModel_TranslateX, fUIFlatModel_TranslateY,
@@ -177,7 +177,7 @@ extern SettingT<INISettingCollection> sFlatModelNif16x10, sFlatModelNif,
 namespace InterfaceStrings {
 const BSFixedString &QScopeMenu();
 }
-extern class BSFixedString &BSFixedString_operator_assign_BSFixedString(BSFixedString *self,
+extern class BSFixedString &BSFixedString_operator_assign(BSFixedString *self,
                                           class BSFixedString const &aRhs);
 extern char const *BSFixedString_QString(BSFixedString const *self);
 extern bool BSScaleformManager_LoadMovie(BSScaleformManager *self, class IMenu &arMenu,
@@ -195,26 +195,26 @@ class NiTexture {
 public:
   static void SetAllowDegrade(bool);
 };
-extern int BSModelDB_Demand_BSModelDB(char const *apNameText, void *arResult, void *arArgs);
+extern int BSModelDB_Demand_BSResource(char const *apNameText, void *arResult, void *arArgs);
 
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void *apEntry);
 
 // src: PC_PDB_2019 0x140bb6df0
 ScopeMenu::ScopeMenu(const UIMessage &) throw() : bWasIn3rdPerson(false) {
-  BSFixedString_operator_assign_BSFixedString(&CustomRendererName, InterfaceStrings::QScopeMenu());
+  BSFixedString_operator_assign(&CustomRendererName, InterfaceStrings::QScopeMenu());
   uiMenuFlags |= 0x208000;
   ucDepthPriority = 3;
   eInputContext = 17;
   const char *name = BSFixedString_QString(&InterfaceStrings::QScopeMenu());
-  BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_52, *this, &uiMovie, name, "_root.ScopeMenuInstance",
+  BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, *this, &uiMovie, name, "_root.ScopeMenuInstance",
                 3, 0.0f);
   SetMenuCanBeVisible(false);
   BSGFxObject_make_unique_ptr_BSGFxShaderFXTarget_Scaleform_GFx_Value(&pFilterHolder, &menuObj);
   ShaderFXObjectsA.Append(pFilterHolder);
   GameMenuBase_SetUpButtonBar(this, *pFilterHolder, "ButtonHintInstance", 2);
-  BSTSingletonSDMBase_pinstanceS_20->AllocateNewLayer(spInputLayer.ptr, "Scope Menu Input Layer");
-  BSTSingletonSDMBase_pinstanceS_20->EnableUserEvent(spInputLayer->layerID, 0x120, false, 2);
-  BSTSingletonSDMBase_pinstanceS_20->EnableOtherEvent(spInputLayer->layerID, 0x20, false, 2);
+  BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->AllocateNewLayer(spInputLayer.ptr, "Scope Menu Input Layer");
+  BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableUserEvent(spInputLayer->layerID, 0x120, false, 2);
+  BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableOtherEvent(spInputLayer->layerID, 0x20, false, 2);
   Interface3D::Renderer *renderer = static_cast<Interface3D::Renderer *>(
       Interface3D_Renderer_Create(CustomRendererName, 3, 0.0f, false));
   if (renderer) {
@@ -223,9 +223,9 @@ ScopeMenu::ScopeMenu(const UIMessage &) throw() : bWasIn3rdPerson(false) {
     ModelArgs argstype;
     float aspect = float(BSGraphics_gState_uiBackBufferWidth) / float(BSGraphics_gState_uiBackBufferHeight);
     if (fabsf(1.6f - aspect) <= 0.0001f)
-      BSModelDB_Demand_BSModelDB(sFlatModelNif16x10.uValue.str, &hModel, &argstype);
+      BSModelDB_Demand_BSResource(sFlatModelNif16x10.uValue.str, &hModel, &argstype);
     else
-      BSModelDB_Demand_BSModelDB(sFlatModelNif.uValue.str, &hModel, &argstype);
+      BSModelDB_Demand_BSResource(sFlatModelNif.uValue.str, &hModel, &argstype);
     NiAVObject *model = hModel->object->IsNode();
     if (model)
       model->IncRefCount();
@@ -247,7 +247,7 @@ ScopeMenu::ScopeMenu(const UIMessage &) throw() : bWasIn3rdPerson(false) {
     model->DecRefCount();
     ModelEntry *entry = hModel;
     if (entry) {
-      ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_4;
+      ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
       if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry))
         db->queue.Push(entry, 511);
     }

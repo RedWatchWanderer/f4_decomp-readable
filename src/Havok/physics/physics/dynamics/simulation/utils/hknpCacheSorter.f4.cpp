@@ -268,7 +268,7 @@ struct CacheInfo
 void hknpCacheSorter_sortCachesByLinkAndBodyId(CacheInfo* __restrict cacheInfos, int numCacheInfos, int numLinks);
 
 // hkAlgorithm::quickSortRecursive<CacheInfo, CacheInfo::CompareBodyIds>
-void hkAlgorithm_quickSortRecursive_CacheInfo_int_int_CacheInfo_CompareBodyIds(CacheInfo* pArr, int d, int h, CacheInfo::CompareBodyIds cmpLess);
+void hkAlgorithm_quickSortRecursive_CacheInfo(CacheInfo* pArr, int d, int h, CacheInfo::CompareBodyIds cmpLess);
 
 namespace hkAlgorithm
 {
@@ -277,7 +277,7 @@ namespace hkAlgorithm
     {
         if (numElements > 1)
         {
-            hkAlgorithm_quickSortRecursive_CacheInfo_int_int_CacheInfo_CompareBodyIds(pArr, 0, numElements - 1, cmpLess);
+            hkAlgorithm_quickSortRecursive_CacheInfo(pArr, 0, numElements - 1, cmpLess);
         }
     }
 }
@@ -495,7 +495,7 @@ void hknpCollisionCacheSorter::sortCaches(const hknpSimulationThreadContext& thr
 }   // namespace ns_hknpCollisionCacheSorter_sortCaches
 
 // @f4 0x1418ed7b0
-namespace ns_hknpCollisionCacheSorter_deactivateCache_hknpCacheSorter {
+namespace ns_hknpCollisionCacheSorter_deactivateCache_hknpGrid {
 template <class T> class hkLocalArray : public hkArray<T> {
 public:
   __forceinline hkLocalArray(int capacity) {
@@ -655,7 +655,7 @@ struct CacheInfo {
   const hknpCollisionCache *m_cache;
 };
 extern void hkAlgorithm_quickSortRecursive_CacheInfo_hkAlgorithm_less_CacheInfo(CacheInfo *, int, int, bool);
-static inline void hknpCacheSorter_putCacheInfosIntoArrayForSorting_hknpCacheSorter(
+static inline void hknpCacheSorter_putCacheInfosIntoArrayForSorting(
     const hknpSimulationThreadContext &tl, hkArray<CacheInfo> &cacheInfos,
     hkBlockStreamBase::Reader &reader) {
   const hknpCollisionCache *cache =
@@ -676,7 +676,7 @@ static inline void hknpCacheSorter_putCacheInfosIntoArrayForSorting_hknpCacheSor
         reader.advance(cache->m_sizeDiv16 * 16));
   }
 }
-static inline void hknpCacheSorter_sortAndCopyDeactivatedCaches_hknpCacheSorter(
+static inline void hknpCacheSorter_sortAndCopyDeactivatedCaches_2(
     const hknpSimulationThreadContext &tl,
     const hknpModifierSharedData &sharedData, hkArray<CacheInfo> &cacheInfos,
     hknpDeactivatedIsland **deactivatedIslands, int numIslands,
@@ -749,18 +749,18 @@ void hknpCollisionCacheSorter::deactivateCache(
     for (int j = 0; j < grid.getSize(); ++j) {
       hkBlockStreamBase::Reader reader;
       reader.setToRange(&grid[j]);
-      hknpCacheSorter_putCacheInfosIntoArrayForSorting_hknpCacheSorter(tl, cacheInfos, reader);
+      hknpCacheSorter_putCacheInfosIntoArrayForSorting(tl, cacheInfos, reader);
     }
   }
-  hknpCacheSorter_sortAndCopyDeactivatedCaches_hknpCacheSorter(
+  hknpCacheSorter_sortAndCopyDeactivatedCaches_2(
       tl, sharedData, cacheInfos, deactivatedIslands, numIslands,
       mergedChildCacheStreamIn, inactiveCacheStreamOut,
       inactiveChildCacheStreamOut);
 }
-}   // namespace ns_hknpCollisionCacheSorter_deactivateCache_hknpCacheSorter
+}   // namespace ns_hknpCollisionCacheSorter_deactivateCache_hknpGrid
 
 // @f4 0x1418edab0
-namespace ns_hknpCollisionCacheSorter_deactivateCache_hknpCacheSorter_2 {
+namespace ns_hknpCollisionCacheSorter_deactivateCache_hknpCacheSorter {
 class hknpSimulationThreadContext;
 class hknpModifierSharedData;
 class hknpDeactivatedIsland;
@@ -840,7 +840,7 @@ public:
     int m_initialCapacity;
 };
 
-void hknpCacheSorter_putCacheInfosIntoArrayForSorting_hknpCacheSorter(const hknpSimulationThreadContext& tl, hkArray<CacheInfo>& cacheInfos,
+void hknpCacheSorter_putCacheInfosIntoArrayForSorting(const hknpSimulationThreadContext& tl, hkArray<CacheInfo>& cacheInfos,
                    hkBlockStreamBase::Reader& reader);
 void hknpCacheSorter_sortAndCopyDeactivatedCaches(const hknpSimulationThreadContext& tl,
                                                  const hknpModifierSharedData& sharedData,
@@ -877,9 +877,9 @@ void hknpCollisionCacheSorter::deactivateCache(const hknpSimulationThreadContext
     hkLocalArray<CacheInfo> cacheInfos(cacheStreamIn.m_numTotalElements);
     hkBlockStreamBase::Reader reader;
     reader.setToStartOfStream(&cacheStreamIn);
-    hknpCacheSorter_putCacheInfosIntoArrayForSorting_hknpCacheSorter(tl, reinterpret_cast<hkArray<CacheInfo>&>(cacheInfos), reader);
+    hknpCacheSorter_putCacheInfosIntoArrayForSorting(tl, reinterpret_cast<hkArray<CacheInfo>&>(cacheInfos), reader);
     hknpCacheSorter_sortAndCopyDeactivatedCaches(tl, sharedData, reinterpret_cast<hkArray<CacheInfo>&>(cacheInfos), deactivatedIslands,
                                                 numIslands, childCacheStreamIn, inactiveCacheStreamOut,
                                                 inactiveChildCacheStreamOut);
 }
-}   // namespace ns_hknpCollisionCacheSorter_deactivateCache_hknpCacheSorter_2
+}   // namespace ns_hknpCollisionCacheSorter_deactivateCache_hknpCacheSorter

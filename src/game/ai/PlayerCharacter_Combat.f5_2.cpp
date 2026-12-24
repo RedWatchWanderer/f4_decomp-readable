@@ -1,4 +1,5 @@
 // Functions of game/ai/PlayerCharacter_Combat in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -27,6 +28,11 @@
 #include <float.h>
 #include "hkcdRay.h"
 #include "havok_base.h"
+#include "Actor.h"
+#include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
+#include "BSFixedString.h"
+#include "BSTSingletonImplicit.h"
+#include <intrin.h>
 
 // @f4 0x140efb120
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -530,10 +536,10 @@ extern SettingT<INISettingCollection> fMagnetismInputMovementLimit;
 extern SettingT<INISettingCollection> fMagnetismInputRotationPitchLimit;
 extern SettingT<INISettingCollection> fMagnetismInputRotationYawLimit;
 
-extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_116;  // BSInputDeviceManager singleton
-extern ViewCaster* BSTSingletonSDMBase_pinstanceS_58;            // ViewCaster singleton
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;          // ProcessLists singleton
-extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_7;      // MenuTopicManager singleton
+extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;  // BSInputDeviceManager singleton
+extern ViewCaster* BSTSingletonSDMBase_pinstanceS_ViewCaster;            // ViewCaster singleton
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;          // ProcessLists singleton
+extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;      // MenuTopicManager singleton
 extern const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;  // BSUntypedPointerHandle<21, 5>::hNull
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;          // the default equip index
 extern float PlayerMagnetismUtil_fZeroInputFalloffSec;                  // the zero-input falloff timer
@@ -628,7 +634,7 @@ class TESCamera
 public:
     bool GetCameraRoot(NiPointer<NiNode>& root);
 };
-extern TESCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern TESCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 template<> class BSPointerHandleManagerInterface<Actor, HandleManager>
 {
@@ -650,7 +656,7 @@ inline PlayerMagnetismUtil::ActorTargetFinder::ActorTargetFinder()
     : fBestTargetScore(FLT_MAX)
 {
     NiPointer<NiNode> root;
-    BSTSingletonSDMBase_pinstanceS_6->GetCameraRoot(root);
+    BSTSingletonSDMBase_pinstanceS_PlayerCamera->GetCameraRoot(root);
     if (root)
     {
         AimingPos = root->world.m_Translate;
@@ -900,9 +906,9 @@ NiPoint3 PlayerCharacter::UpdateMagnetism(const NiPoint3&, const NiPoint3& arAng
 {
     NiPoint3 result(NiPoint3::ZERO);
     uint32_t i = 0;
-    if (BSTSingletonSDMBase_pinstanceS_116->IsGamepadConnected())
+    if (BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->IsGamepadConnected())
     {
-        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hmagnetismRef = BSTSingletonSDMBase_pinstanceS_58->QMagnetismRef();
+        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hmagnetismRef = BSTSingletonSDMBase_pinstanceS_ViewCaster->QMagnetismRef();
         NiPointer<TESObjectREFR> spmagnetismRef;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hmagnetismRef, spmagnetismRef);
         Actor* ptarget = 0;
@@ -911,7 +917,7 @@ NiPoint3 PlayerCharacter::UpdateMagnetism(const NiPoint3&, const NiPoint3& arAng
         PlayerMagnetismUtil::ActorTargetFinder targetFinder;
         if (!ptarget && !spmagnetismRef && targetFinder.bIsValid)
         {
-            ProcessLists* pprocessLists = BSTSingletonSDMBase_pinstanceS_15;
+            ProcessLists* pprocessLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
             bool bcontinue = true;
             for (i = 0; i < pprocessLists->highActorHandles.size && bcontinue; ++i)
                 bcontinue = targetFinder(pprocessLists->highActorHandles[i]);
@@ -935,7 +941,7 @@ NiPoint3 PlayerCharacter::UpdateMagnetism(const NiPoint3&, const NiPoint3& arAng
 
         if (ptarget)
         {
-            MenuTopicManager* ptopicManager = BSTSingletonSDMBase_pinstanceS_7;
+            MenuTopicManager* ptopicManager = BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
             bool bdialogueTarget = ptopicManager->bFlag4c && ptopicManager->fTimer2c <= 0.0f &&
                 ptarget->GetActorHandle() == BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >(ptopicManager->hSpeaker) &&
                 (pPlayer->ucFlagsE00 & 0x20);
@@ -1049,3 +1055,428 @@ NiPoint3 PlayerCharacter::UpdateMagnetism(const NiPoint3&, const NiPoint3& arAng
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
+// @f4 0x140efce90
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+namespace ns_PlayerCharacter_UseAmmo {
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+
+extern const unsigned BGSEquipIndex_DEFAULT;
+class BGSEquipIndex {
+public:
+  unsigned uiIndex;
+  BGSEquipIndex() : uiIndex(BGSEquipIndex_DEFAULT) {}
+};
+class TESBoundObject : public TESForm {};
+class TESAmmo : public TESBoundObject {
+public:
+  char formData[0x168 - sizeof(TESBoundObject)];
+  unsigned uiHealth;
+};
+class TBO_InstanceData {
+public:
+  virtual ~TBO_InstanceData();
+  long refCount;
+};
+class TESObjectWEAP : public TESBoundObject {
+public:
+  struct InstanceData : TBO_InstanceData {
+    char properties[0x68 - sizeof(TBO_InstanceData)];
+    TESAmmo *pAmmo;
+    char modifiers[0x110 - 0x70];
+    unsigned uiFlags;
+    char values[0x130 - 0x114];
+    unsigned short usAmmoCapacity;
+    unsigned short usAttackDamage;
+    unsigned short usRank;
+    unsigned char cAccuracyBonus;
+    char eType;
+  };
+  char formData[0x198 - sizeof(TESBoundObject)];
+  InstanceData WeaponData;
+};
+template <class T> class BGSObjectInstanceT {
+public:
+  T *object;
+  TBO_InstanceData *instanceData;
+};
+
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
+    ObjectRefHandle;
+
+namespace BGSInventoryListEvent {
+struct Event {
+  unsigned short changeType;
+  ObjectRefHandle owner;
+  void *objAffected;
+  unsigned count;
+  unsigned stackID;
+  Event(unsigned short t, const ObjectRefHandle &h)
+      : changeType(t), owner(h), objAffected(0), count(0), stackID(0) {}
+};
+}
+
+class BGSAction;
+class BGSAnimationSequencer;
+struct ActionQueue;
+class TESIdleForm;
+class ActionInput {
+public:
+  enum ACTIONPRIORITY { Normal = 2 };
+  struct Data {
+    union {
+      float fData;
+      int iData;
+      unsigned uiData;
+    };
+    Data(float value) : fData(value) {}
+  };
+  virtual ~ActionInput();
+  virtual ActorState *GetActorState() const;
+  virtual ActionQueue *GetActionQueue() const;
+  virtual BGSAnimationSequencer *GetAnimationSequencer() const;
+  TESObjectREFR *spRef;
+  TESObjectREFR *spTargetRef;
+  BGSAction *pAction;
+  unsigned ePriority;
+  Data ActionData;
+
+protected:
+  ActionInput(ACTIONPRIORITY, TESObjectREFR *, BGSAction *, TESObjectREFR *,
+              Data);
+};
+class ActionOutput {
+public:
+  BSFixedString AnimEvent, TargetAnimEvent;
+  int iResult;
+  TESIdleForm *pSequence;
+  const TESIdleForm *pAnimObjIdle;
+  unsigned uiSequenceIndex;
+  ActionOutput() : iResult(0), pSequence(0), pAnimObjIdle(0), uiSequenceIndex(0) {}
+};
+class BGSActionData : public ActionInput, public ActionOutput {
+public:
+  virtual ~BGSActionData() {}
+  virtual BGSActionData *CreateCopy() const;
+  virtual bool DoIt();
+  unsigned uiFlags;
+  BGSActionData(ACTIONPRIORITY priority, TESObjectREFR *source,
+                BGSAction *action, TESObjectREFR *target, Data data)
+      : ActionInput(priority, source, action, target, data), uiFlags(0) {}
+};
+class TESActionData : public BGSActionData {
+public:
+  virtual ActorState *GetActorState() const;
+  virtual ActionQueue *GetActionQueue() const;
+  virtual BGSAnimationSequencer *GetAnimationSequencer() const;
+  virtual BGSActionData *CreateCopy() const;
+  virtual bool DoIt();
+  TESActionData(ACTIONPRIORITY priority, TESObjectREFR *source,
+                BGSAction *action, TESObjectREFR *target, Data data)
+      : BGSActionData(priority, source, action, target, data) {}
+};
+
+class BGSDefaultObjectManager : public TESForm {
+public:
+  BGSAction *objects[394];
+  BGSAction *GetReload() const { return objects[108]; }
+};
+
+class PlayerCharacter;
+
+extern bool PlayerCharacter_IsGodMode();
+extern unsigned Actor_UseAmmo(Actor *self,
+                              const BGSObjectInstanceT<TESObjectWEAP> &arWeapon,
+                              BGSEquipIndex aEquipIndex, unsigned auiShotCount);
+extern bool Actor_EquipAmmo(Actor *self, BGSEquipIndex aEquipIndex);
+extern void PlayerCharacter_SetCurrentAmmoCount(PlayerCharacter *self, unsigned auiCount,
+                          BGSEquipIndex aEquipIndex);
+extern bool TESAmmo_GetReloadsWithAmmoRef(const TESAmmo *apAmmo);
+// GetHandle receives the address of the return object after this.
+extern ObjectRefHandle &TESObjectREFR_GetHandle(TESObjectREFR *self, ObjectRefHandle &result);
+extern void BSTEventSource_BGSInventoryListEvent_Event_Notify(BGSInventoryList *self,
+                          const BGSInventoryListEvent::Event &arEvent);
+extern TESAmmo *Actor_GetCurrentAmmo(const Actor *self, BGSEquipIndex aEquipIndex);
+namespace BGSEntryPoint { enum ENTRY_POINT { FillAmmo = 0x91 }; }
+extern bool BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::ENTRY_POINT entryPoint, Actor *actor, ...);
+extern float BSRandom_Float0To1();
+extern void PlayerCharacter_ScopedInventoryChangeMessageContext_ctor(void *self, bool a, bool b);
+extern void PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(void *self);
+
+typedef BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> ExtraDataListPtr;
+struct INSTANCE_FILTER;
+// AddInventoryItem receives the smart pointer by address in its third argument.
+extern void TESObjectREFR_AddInventoryItem(TESObjectREFR *self, TESBoundObject *apObj,
+                          const ExtraDataListPtr &aspExtra, unsigned auiCount,
+                          TESObjectREFR *apOldContainer, const INSTANCE_FILTER *apInstanceFilter,
+                          const TESObjectREFR *apOverrideRef);
+class PlayerCharacter : public Actor {
+public:
+  char pad[0xba0 - sizeof(Actor)];
+  float fAutoReloadTimer;
+  char padba4[0xda0 - 0xba4];
+  TESObjectWEAP *pLastUsedThrownWeapon;
+  char padda8[0xe01 - 0xda8];
+  enum { AutoReload = 2, UsingScopeWithOverlay = 4 };
+  unsigned char controlFlags;
+  class ScopedInventoryChangeMessageContext {
+  public:
+    char data[8];
+  };
+  virtual unsigned UseAmmo(const BGSObjectInstanceT<TESObjectWEAP> &arWeapon,
+                           BGSEquipIndex aEquipIndex, unsigned auiShotCount);
+};
+extern PlayerCharacter *pPlayer_2;
+
+static __forceinline bool HasFlagImpl(unsigned flags, unsigned bit) { return ((flags >> bit) & 1) != 0; }
+static __forceinline bool WeaponBit3(const BGSObjectInstanceT<TESObjectWEAP> &w) {
+  return w.instanceData
+      ? HasFlagImpl(static_cast<TESObjectWEAP::InstanceData *>(w.instanceData)->uiFlags, 3)
+      : HasFlagImpl(w.object->WeaponData.uiFlags, 3);
+}
+
+// src: PC_PDB_2019 0x140efce90
+unsigned PlayerCharacter::UseAmmo(const BGSObjectInstanceT<TESObjectWEAP> &arWeapon,
+                                  BGSEquipIndex aEquipIndex,
+                                  unsigned auiShotCount) {
+  if (PlayerCharacter_IsGodMode())
+    return 100;
+  unsigned remaining;
+  {
+    ScopedInventoryChangeMessageContext scopedMessageContext;
+    PlayerCharacter_ScopedInventoryChangeMessageContext_ctor(&scopedMessageContext, true, false);
+    remaining = Actor_UseAmmo(this, arWeapon, aEquipIndex, auiShotCount);
+    PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(&scopedMessageContext);
+  }
+  if (arWeapon.object && (unsigned char)(arWeapon.object->WeaponData.eType - 10) <= 1) {
+    if (remaining == 0)
+      pLastUsedThrownWeapon = arWeapon.object;
+    return remaining;
+  }
+  Actor_EquipAmmo(this, aEquipIndex);
+  PlayerCharacter_SetCurrentAmmoCount(this, remaining, aEquipIndex);
+  if (arWeapon.object) {
+    TESAmmo *weaponAmmo = arWeapon.instanceData
+        ? static_cast<TESObjectWEAP::InstanceData *>(arWeapon.instanceData)->pAmmo
+        : arWeapon.object->WeaponData.pAmmo;
+    bool reloadsWithAmmoRef = TESAmmo_GetReloadsWithAmmoRef(weaponAmmo);
+    if (reloadsWithAmmoRef) {
+      ObjectRefHandle owner;
+      BGSInventoryListEvent::Event event(5, TESObjectREFR_GetHandle(this, owner));
+      BSTEventSource_BGSInventoryListEvent_Event_Notify(pInventoryList, event);
+    }
+    TESAmmo *ammo = Actor_GetCurrentAmmo(this, BGSEquipIndex());
+    if (aEquipIndex.uiIndex == BGSEquipIndex().uiIndex && remaining == 0 &&
+        !reloadsWithAmmoRef && ammo && ammo->uiHealth == 0) {
+      float ffillAmmoChance = 0;
+      BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::FillAmmo, pPlayer_2, &arWeapon, &ffillAmmoChance);
+      float chance = ffillAmmoChance;
+      if (BSRandom_Float0To1() <= chance) {
+        unsigned short count = arWeapon.instanceData
+            ? static_cast<TESObjectWEAP::InstanceData *>(arWeapon.instanceData)->usAmmoCapacity
+            : arWeapon.object->WeaponData.usAmmoCapacity;
+        ExtraDataListPtr extra = { 0 };
+        TESObjectREFR_AddInventoryItem(this, ammo, extra, count, 0, 0, 0);
+      }
+    }
+    const unsigned char controls = controlFlags;
+    if ((controls & AutoReload) && remaining == 0 && !WeaponBit3(arWeapon)) {
+      if (controls & UsingScopeWithOverlay) {
+        fAutoReloadTimer = 0;
+      } else {
+        TESActionData reloadAction(ActionInput::Normal, this,
+            BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().GetReload(),
+            0, 0.0f);
+        reloadAction.DoIt();
+      }
+    }
+  }
+  return remaining;
+}
+}   // namespace ns_PlayerCharacter_UseAmmo
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+
+// @f4 0x140f00900
+namespace ns_PlayerMagnetismUtil_ActorTargetFinder_ctor {
+class NiPoint3
+{
+public:
+    NiPoint3() {}
+    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
+    NiPoint3& operator=(const NiPoint3& pt)
+    {
+        x = pt.x;
+        y = pt.y;
+        z = pt.z;
+        return *this;
+    }
+
+    bool operator==(const NiPoint3& pt) const { return x == pt.x && y == pt.y && z == pt.z; }
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
+    void Unitize();
+
+    float x, y, z;
+};
+
+// NiPoint3::ZERO
+extern const NiPoint3 NiPoint3_ZERO;
+
+class NiMatrix3
+{
+public:
+    void GetRow(unsigned int uiRow, NiPoint3& kRow) const
+    {
+        kRow.x = m_pEntry[uiRow][0];
+        kRow.y = m_pEntry[uiRow][1];
+        kRow.z = m_pEntry[uiRow][2];
+    }
+
+    float m_pEntry[3][4];
+};
+
+class NiTransform
+{
+public:
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
+};
+
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void DecRefCount()
+    {
+        long c = _InterlockedDecrement(&m_uiRefCount);
+        CheckDelete(c);
+    }
+
+    void CheckDelete(const long& c)
+    {
+        if (c == 0)
+            DeleteThis();
+    }
+
+    volatile long m_uiRefCount;
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer(T* pObject = 0) : m_pObject(pObject) {}
+    ~NiPointer()
+    {
+        T* p = m_pObject;
+        DecRef(p);
+    }
+
+    static void DecRef(T*& rp)
+    {
+        if (rp)
+            rp->DecRefCount();
+    }
+
+    T* operator->() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+class NiAVObject : public NiRefObject
+{
+public:
+    unsigned char pad10[0x70 - 0x10];
+    NiTransform m_kWorld;
+};
+
+class NiNode : public NiAVObject
+{
+};
+
+class Actor : public NiRefObject
+{
+};
+
+class TESCamera
+{
+public:
+    bool GetCameraRoot(NiPointer<NiNode>& rspNode);
+};
+
+class PlayerCamera : public TESCamera
+{
+public:
+    static PlayerCamera* GetSingleton();
+};
+
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+
+inline PlayerCamera* PlayerCamera::GetSingleton()
+{
+    return BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+}
+
+class PlayerCharacter
+{
+public:
+    static PlayerCharacter* GetSingleton();
+    void GetAutoAimActor(NiPointer<Actor>& rspActor) const;
+};
+
+extern PlayerCharacter* pPlayer_2;
+
+inline PlayerCharacter* PlayerCharacter::GetSingleton()
+{
+    return pPlayer_2;
+}
+
+namespace PlayerMagnetismUtil
+{
+// src: PC_PDB_2019 0x140f00900
+class ActorTargetFinder
+{
+public:
+    ActorTargetFinder();
+
+    NiPointer<Actor> spActorTarget;
+    NiPointer<Actor> spAutoAimActor;
+    NiPoint3 AimingPos;
+    NiPoint3 AimingDir;
+    NiPoint3 AimingDirPerpXY;
+    NiPoint3 AimingDirUp;
+    float fBestTargetScore;
+    float fAimingPosProjUp;
+    bool bIsValid;
+};
+
+ActorTargetFinder::ActorTargetFinder() : fBestTargetScore(FLT_MAX)
+{
+    NiPointer<NiNode> spcamRoot;
+    PlayerCamera::GetSingleton()->GetCameraRoot(spcamRoot);
+    NiNode* pcamRoot = spcamRoot;
+    if (pcamRoot)
+    {
+        AimingPos = pcamRoot->m_kWorld.m_Translate;
+        pcamRoot->m_kWorld.m_Rotate.GetRow(1, AimingDir);
+        AimingDirPerpXY = NiPoint3(-AimingDir.y, AimingDir.x, 0);
+        AimingDirPerpXY.Unitize();
+        pcamRoot->m_kWorld.m_Rotate.GetRow(2, AimingDirUp);
+        fAimingPosProjUp = AimingDirUp.Dot(AimingPos);
+        PlayerCharacter::GetSingleton()->GetAutoAimActor(spAutoAimActor);
+    }
+    else
+    {
+        AimingPos = NiPoint3_ZERO;
+        AimingDir = NiPoint3_ZERO;
+        AimingDirPerpXY = NiPoint3_ZERO;
+        AimingDirUp = NiPoint3_ZERO;
+        fAimingPosProjUp = 0.0f;
+    }
+    bIsValid = !(NiPoint3_ZERO == AimingDir);
+}
+}
+}   // namespace ns_PlayerMagnetismUtil_ActorTargetFinder_ctor

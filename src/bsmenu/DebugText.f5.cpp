@@ -173,7 +173,7 @@ bool DebugText::ClearText(int aiXPos, int aiYPos, DEBUGTEXT_JUSTIFY aeJustify)
 }   // namespace ns_DebugText_ClearText
 
 // @f4 0x14211b2f0
-namespace ns_DebugText_Print_char_float_float_int_int_float_int_NiColorA {
+namespace ns_DebugText_Print_float {
 class NiColorA {
 public:
   float r, g, b, a;
@@ -196,13 +196,13 @@ struct DebugTextData {
 };
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 class MemoryManager;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
-extern void ResizeDrawText_Scaleform_GFx_DrawText_float_float_int(DrawText &, float, float, int);
+extern void ResizeDrawText(DrawText &, float, float, int);
 extern bool BSStringT_char_1_DynamicMemoryManagementPol_Set(void *, const char *, size_t);
-extern DrawText *CreateDrawText_char_float_float_int(const char *, float, float, int);
+extern DrawText *CreateDrawText(const char *, float, float, int);
 static inline void *allocate(size_t size) {
   if (MemoryManager_Instance_uiinitFence != 2)
     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -211,10 +211,10 @@ static inline void *allocate(size_t size) {
 }
 struct MemoryContext {
   unsigned previous;
-  MemoryContext(unsigned next) : previous(etMemContextS_2) {
-    etMemContextS_2 = next;
+  MemoryContext(unsigned next) : previous(etMemContextS) {
+    etMemContextS = next;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 class IDebugText {
 public:
@@ -260,7 +260,7 @@ int DebugText::Print(const char *apText, float afX, float afY, int aiJustify,
           xPrintData[i]->pTextData->fY == afY &&
           xPrintData[i]->pTextData->iJustify == aiJustify) {
         xPrintData[i]->pTextData->pDrawText->SetText(apText, ~size_t(0));
-        ResizeDrawText_Scaleform_GFx_DrawText_float_float_int(*xPrintData[i]->pTextData->pDrawText, afX, afY,
+        ResizeDrawText(*xPrintData[i]->pTextData->pDrawText, afX, afY,
                       aiJustify);
         BSStringT_char_1_DynamicMemoryManagementPol_Set(xPrintData[i]->pTextData->pText, apText, 0);
         xPrintData[i]->eType = 1;
@@ -277,7 +277,7 @@ int DebugText::Print(const char *apText, float afX, float afY, int aiJustify,
       data->fX = afX;
       data->fY = afY;
       data->iJustify = aiJustify;
-      data->pDrawText = CreateDrawText_char_float_float_int(apText, afX, afY, aiJustify);
+      data->pDrawText = CreateDrawText(apText, afX, afY, aiJustify);
       SetColor(*data, apColor);
       sPrintData *record =
           static_cast<sPrintData *>(allocate(sizeof(sPrintData)));
@@ -291,4 +291,4 @@ int DebugText::Print(const char *apText, float afX, float afY, int aiJustify,
   }
   return 0;
 }
-}   // namespace ns_DebugText_Print_char_float_float_int_int_float_int_NiColorA
+}   // namespace ns_DebugText_Print_float

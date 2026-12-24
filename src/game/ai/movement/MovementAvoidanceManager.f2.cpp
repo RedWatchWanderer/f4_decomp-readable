@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 
 // @f4 0x140f25a20
-namespace ns_ArrayPartitionRecursive_MovementAvoidanceManager {
+namespace ns_ArrayPartitionRecursive_IMovementAvoidanceManager {
 class IMovementAvoidanceManager {
 public:
     struct AvoidanceData {
@@ -57,4 +57,4 @@ unsigned ArrayPartitionRecursive(BSTArray<BSTTuple<IMovementAvoidanceManager::Av
                 sizeof(temporary));
   return last;
 }
-}   // namespace ns_ArrayPartitionRecursive_MovementAvoidanceManager
+}   // namespace ns_ArrayPartitionRecursive_IMovementAvoidanceManager

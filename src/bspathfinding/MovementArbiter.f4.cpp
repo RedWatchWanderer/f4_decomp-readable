@@ -3,7 +3,7 @@
 #include <new>
 
 // @f4 0x14253aaa0
-namespace ns_BSTScatterTableKernel_ConstructEntry_MovementArbiter {
+namespace ns_BSTScatterTableKernel_ConstructEntry_uchar_6 {
 class BSFixedString {
 public:
     BSFixedString(const BSFixedString& other);
@@ -23,8 +23,8 @@ struct NamedEntry {
 };
 
 // Constructs a named entry (kind, a copy of the name, value) in the storage it is given, unless the storage is null.
-void BSTScatterTableKernel_ConstructEntry_MovementArbiter(void* storage, void* value, const uint8_t* kind, const BSFixedString* name)
+void BSTScatterTableKernel_ConstructEntry_uchar_6(void* storage, void* value, const uint8_t* kind, const BSFixedString* name)
 {
     new (storage) NamedEntry(*kind, *name, value);
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_MovementArbiter
+}   // namespace ns_BSTScatterTableKernel_ConstructEntry_uchar_6

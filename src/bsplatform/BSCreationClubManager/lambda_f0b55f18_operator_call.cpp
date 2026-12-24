@@ -58,7 +58,7 @@ public:
 }
 
 // The allocation helper instance for the inner closure, named by its placeholder because the shared map has no name for it.
-void std_Func_class_Do_alloc_BSCreationClubManager_2(void* apDest, void* apVal, void* apAllocator);
+void std_Func_class_Do_alloc_lambda_0fb5607c(void* apDest, void* apVal, void* apAllocator);
 
 namespace std
 {
@@ -79,7 +79,7 @@ public:
     function(_Fx&& _Func)
     {
         allocator<_Mybase> _Ax;
-        ::std_Func_class_Do_alloc_BSCreationClubManager_2(this, &_Func, &_Ax);
+        ::std_Func_class_Do_alloc_lambda_0fb5607c(this, &_Func, &_Ax);
     }
 
     _Myt& operator=(const _Myt& _Right)

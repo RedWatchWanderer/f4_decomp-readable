@@ -8,7 +8,7 @@
 #include "BSScrapArray.h"
 
 // @f4 0x140842090
-namespace ns_lambda_3917b636_operator_call_AimModel {
+namespace ns_AimModel_lambda_3917b636_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -22,24 +22,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_operator_call_AimModel(const RegistryKey* key, RegistryItem* const& item)
+bool AimModel_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_AimModel
+}   // namespace ns_AimModel_lambda_3917b636_operator_call
 
 // @f4 0x1408420e0
-namespace ns_lambda_4b841932_operator_call_AimModel {
+namespace ns_AimModel_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -51,27 +51,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_AimModel(void* context, Entry** item)
+bool AimModel_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_AimModel
+}   // namespace ns_AimModel_lambda_4b841932_operator_call
 
 // @f4 0x140842150
-namespace ns_lambda_b4f61d57_operator_call_AimModel {
+namespace ns_AimModel_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -84,7 +84,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_AimModel(FlagHolder14b5* self, void* unused, void* arg)
+int AimModel_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -95,10 +95,10 @@ int lambda_b4f61d57_operator_call_AimModel(FlagHolder14b5* self, void* unused, v
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_AimModel
+}   // namespace ns_AimModel_lambda_b4f61d57_operator_call
 
 // @f4 0x1408421b0
-namespace ns_lambda_8070c6ed_operator_call_AimModel {
+namespace ns_AimModel_lambda_8070c6ed_operator_call {
 class AllTestItem;
 
 // src: reasoned name. The test asked about each item (virtual slot 4).
@@ -119,14 +119,14 @@ struct AllTestVisitorS4 {
 
 // src: reasoned name (one instance of a visitor template). ANDs the tester's answer for a non-null item into the
 // result and asks for the next item.
-uint32_t lambda_8070c6ed_operator_call_AimModel(AllTestVisitorS4* visitor, void* unused, AllTestItem* item)
+uint32_t AimModel_lambda_8070c6ed_operator_call(AllTestVisitorS4* visitor, void* unused, AllTestItem* item)
 {
     if (item) {
         *visitor->result &= visitor->tester->Test(item);
     }
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_AimModel
+}   // namespace ns_AimModel_lambda_8070c6ed_operator_call
 
 // @f4 0x1408421f0
 namespace ns_AimModel_Component_dtor {
@@ -186,11 +186,11 @@ struct Object
 #pragma pack(pop)
 
 extern unsigned __int64 NiPoint2_ZERO;
-void BGSAimModel_Data_ctor_BGSAimModel_Data(Object*, unsigned __int64);
+void BGSAimModel_Data_ctor_2(Object*, unsigned __int64);
 
 Object* AimModel_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
-	BGSAimModel_Data_ctor_BGSAimModel_Data(apThis, auiArg2);
+	BGSAimModel_Data_ctor_2(apThis, auiArg2);
 	apThis->u40 = NiPoint2_ZERO;
 	unsigned __int64 v0 = NiPoint2_ZERO;
 	apThis->u50 = 0x3f800000;
@@ -359,7 +359,7 @@ struct ViewSettings {
   char settings[0xe01];
   unsigned char flags;
 };
-extern Camera *BSTSingletonSDMBase_pinstanceS_6;
+extern Camera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern ViewSettings *pPlayer_2;
 extern float fAimModelPlayer3rdSightsConeMultMin_uValue_str, fAimModelAIIronSightsConeMult_uValue_str, fAimModelConeIronsightsMultipleCrippledLimbMult_uValue_str, fAimModelConeIronSightsSingleCrippledLimbMult_uValue_str;
 extern bool bAimModelCrippledLimbsAffectPlayer_uValue_str;
@@ -391,7 +391,7 @@ void AimModel::AimModel_GetFireConeRadiusExtents(float &maximum, float &minimum)
       actor->gunStateValue() == FireSighted) {
     if (actor == TESObjectREFR_pPlayerRefr) {
       sights = coneSightMultiplier;
-      CameraState *state = BSTSingletonSDMBase_pinstanceS_6->state;
+      CameraState *state = BSTSingletonSDMBase_pinstanceS_PlayerCamera->state;
       if (state && state->id >= 8 && !(pPlayer_2->flags & 4))
         sights = sights > fAimModelPlayer3rdSightsConeMultMin_uValue_str ? sights : fAimModelPlayer3rdSightsConeMultMin_uValue_str;
     } else {
@@ -453,35 +453,35 @@ float Blend::AimModel_GetFireConeRadius()
 }   // namespace ns_AimModel_GetFireConeRadius
 
 // @f4 0x140843130
-namespace ns_lambda_6bae4bf4_operator_call {
+namespace ns_AimModel_lambda_6bae4bf4_operator_call {
 class VisitedItem;
 
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(VisitedItem* item);  // handles one item
 
 // src: reasoned name (one instance of a visitor template). Hands the item to its handler and asks for the next.
-uint32_t lambda_6bae4bf4_operator_call(VisitedItem* const& item)
+uint32_t AimModel_lambda_6bae4bf4_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(item);
     return 1;
 }
-}   // namespace ns_lambda_6bae4bf4_operator_call
+}   // namespace ns_AimModel_lambda_6bae4bf4_operator_call
 
 // @f4 0x140843160
-namespace ns_lambda_4a983c78_operator_call {
+namespace ns_AimModel_lambda_4a983c78_operator_call {
 class VisitedItem;
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // handles one item
 
 // src: reasoned name (one instance of a visitor template). Hands the item to its handler and asks for the next.
-uint32_t lambda_4a983c78_operator_call(VisitedItem* const& item)
+uint32_t AimModel_lambda_4a983c78_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(item);
     return 1;
 }
-}   // namespace ns_lambda_4a983c78_operator_call
+}   // namespace ns_AimModel_lambda_4a983c78_operator_call
 
 // @f4 0x140843180
-namespace ns_lambda_f0b5c00c_operator_call {
+namespace ns_AimModel_lambda_f0b5c00c_operator_call {
 // src: PC_PDB_2019 0x140843180
 
 float BSAngleWrapAndAbs(float a_angle);
@@ -495,21 +495,21 @@ float AimModelDistanceSqFunctor::operator()(float afAngle1, float afRadius1, flo
     float angleDiff = BSAngleWrapAndAbs(afAngle1 - afAngle2);
     return (afRadius1 * afRadius1 + afRadius2 * afRadius2) - (afRadius1 * 2.0f * afRadius2 * cosf(angleDiff));
 }
-}   // namespace ns_lambda_f0b5c00c_operator_call
+}   // namespace ns_AimModel_lambda_f0b5c00c_operator_call
 
 // @f4 0x1408431f0
-namespace ns_lambda_f0b5c00c_helper_func_cdecl {
+namespace ns_AimModel_lambda_f0b5c00c_helper_func_cdecl {
 extern float BSAngleWrapAndAbs(float angle);
 
-extern "C" float lambda_f0b5c00c_helper_func_cdecl(float a1, float r1, float a2, float r2) {
+extern "C" float AimModel_lambda_f0b5c00c_helper_func_cdecl(float a1, float r1, float a2, float r2) {
     float r1Sq = r1 * r1;
     float r2Sq = r2 * r2;
     return (r1Sq + r2Sq) - (cosf(BSAngleWrapAndAbs(a1 - a2)) * (r1 * 2.0f * r2));
 }
-}   // namespace ns_lambda_f0b5c00c_helper_func_cdecl
+}   // namespace ns_AimModel_lambda_f0b5c00c_helper_func_cdecl
 
 // @f4 0x140843290
-namespace ns_lambda_28bbe9e8_operator_call {
+namespace ns_AimModel_lambda_28bbe9e8_operator_call {
 // src: reasoned name. The actor the event is about: what it is sent to at +0x88.
 struct EventActor {
     char unk00[0x88];
@@ -538,7 +538,7 @@ void BGSEntryPoint_HandleEntryPoint(uint32_t event, void* target, LinkedItem* it
 
 // src: reasoned name (one instance of a visitor template). For an item owned by the actor, sends event 0x86 and
 // stops (0); otherwise asks for the next item.
-uint32_t lambda_28bbe9e8_operator_call(ActorEventFunctor* functor, LinkedItem* item)
+uint32_t AimModel_lambda_28bbe9e8_operator_call(ActorEventFunctor* functor, LinkedItem* item)
 {
     if (item->link->owner == functor->actor) {
         BGSEntryPoint_HandleEntryPoint(0x86, functor->actor->target, item, functor->extra);
@@ -546,10 +546,10 @@ uint32_t lambda_28bbe9e8_operator_call(ActorEventFunctor* functor, LinkedItem* i
     }
     return 1;
 }
-}   // namespace ns_lambda_28bbe9e8_operator_call
+}   // namespace ns_AimModel_lambda_28bbe9e8_operator_call
 
 // @f4 0x1408432e0
-namespace ns_lambda_44b991b4_operator_call {
+namespace ns_AimModel_lambda_44b991b4_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -563,24 +563,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_44b991b4_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool AimModel_lambda_44b991b4_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_44b991b4_operator_call
+}   // namespace ns_AimModel_lambda_44b991b4_operator_call
 
 // @f4 0x140843360
-namespace ns_lambda_e7434047_operator_call {
+namespace ns_AimModel_lambda_e7434047_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -594,50 +594,50 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_e7434047_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool AimModel_lambda_e7434047_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_e7434047_operator_call
+}   // namespace ns_AimModel_lambda_e7434047_operator_call
 
 // @f4 0x140843410
-namespace ns_lambda_759377ae_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_AimModel_lambda_759377ae_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_759377ae_operator_call(void*, void* entry)
+bool AimModel_lambda_759377ae_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_759377ae_operator_call
+}   // namespace ns_AimModel_lambda_759377ae_operator_call
 
 // @f4 0x140843430
-namespace ns_lambda_759377ae_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_AimModel_lambda_759377ae_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_759377ae_helper_func_cdecl(void* const& item)
+bool AimModel_lambda_759377ae_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_759377ae_helper_func_cdecl
+}   // namespace ns_AimModel_lambda_759377ae_helper_func_cdecl
 
 // @f4 0x140843480
-namespace ns_lambda_7186d0a3_operator_call {
+namespace ns_AimModel_lambda_7186d0a3_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -645,26 +645,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_7186d0a3_operator_call(void* context, ManagedObject* const& object)
+bool AimModel_lambda_7186d0a3_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_7186d0a3_operator_call
+}   // namespace ns_AimModel_lambda_7186d0a3_operator_call
 
 // @f4 0x1408434d0
-namespace ns_lambda_7186d0a3_helper_func_cdecl {
+namespace ns_AimModel_lambda_7186d0a3_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -672,26 +672,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_7186d0a3_helper_func_cdecl(ManagedObject* const& object)
+bool AimModel_lambda_7186d0a3_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_7186d0a3_helper_func_cdecl
+}   // namespace ns_AimModel_lambda_7186d0a3_helper_func_cdecl
 
 // @f4 0x140843550
-namespace ns_lambda_cd81819d_operator_call {
+namespace ns_AimModel_lambda_cd81819d_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -709,31 +709,31 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_cd81819d_operator_call(TypeMatcher* matcher, Form** slot)
+int AimModel_lambda_cd81819d_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_cd81819d_operator_call
+}   // namespace ns_AimModel_lambda_cd81819d_operator_call
 
 // @f4 0x140843590
-namespace ns_lambda_b6543f91_operator_call {
+namespace ns_AimModel_lambda_b6543f91_operator_call {
 class VisitedItem;
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // handles one item
 
 // src: reasoned name (one instance of a visitor template). Hands the item its holder points at to the handler and
 // asks for the next.
-uint32_t lambda_b6543f91_operator_call(VisitedItem* const* const& holder)
+uint32_t AimModel_lambda_b6543f91_operator_call(VisitedItem* const* const& holder)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*holder);
     return 1;
 }
-}   // namespace ns_lambda_b6543f91_operator_call
+}   // namespace ns_AimModel_lambda_b6543f91_operator_call
 
 // @f4 0x1408435c0
-namespace ns_lambda_2024637e_operator_call {
+namespace ns_AimModel_lambda_2024637e_operator_call {
 // src: reasoned name. The target whose handler is at +0x88.
 struct HandledTarget {
     char unk00[0x88];
@@ -767,7 +767,7 @@ void BGSEntryPoint_HandleEntryPoint(uint32_t event, void* target, RefEvent* subj
 
 // src: reasoned name (one instance of a visitor template). Sends event 0x86 to the target's handler when the event
 // belongs to it and stops; otherwise asks for the next one.
-uint32_t lambda_2024637e_operator_call(TargetEventFunctor* functor, RefEvent* event)
+uint32_t AimModel_lambda_2024637e_operator_call(TargetEventFunctor* functor, RefEvent* event)
 {
     TargetAndExtra* context = functor->context;
     if (event->ref->owner == context->target) {
@@ -776,10 +776,10 @@ uint32_t lambda_2024637e_operator_call(TargetEventFunctor* functor, RefEvent* ev
     }
     return 1;
 }
-}   // namespace ns_lambda_2024637e_operator_call
+}   // namespace ns_AimModel_lambda_2024637e_operator_call
 
 // @f4 0x140843630
-namespace ns_lambda_87045905_operator_call {
+namespace ns_AimModel_lambda_87045905_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -797,16 +797,16 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_87045905_operator_call(TypeMatcher* matcher, Form** slot)
+int AimModel_lambda_87045905_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_87045905_operator_call
+}   // namespace ns_AimModel_lambda_87045905_operator_call
 
 // @f4 0x140843690
-namespace ns_lambda_40d6f3c0_operator_call {
+namespace ns_AimModel_lambda_40d6f3c0_operator_call {
 struct Inner { char pad[0x88]; void* field88; };
 struct Pair { Inner* first; void* second; };
 struct Mid { char pad[0x20]; Inner* inner; };
@@ -816,7 +816,7 @@ struct Ctx { uint8_t* flag; Pair** pairs; };
 
 void BGSEntryPoint_HandleEntryPoint(uint32_t code, void* a, Event* event, void* b);
 
-int lambda_40d6f3c0_operator_call(Ctx* ctx, Event* event)
+int AimModel_lambda_40d6f3c0_operator_call(Ctx* ctx, Event* event)
 {
     if (event->obj->flag == *ctx->flag) {
         Pair* pair = *ctx->pairs;
@@ -829,7 +829,7 @@ int lambda_40d6f3c0_operator_call(Ctx* ctx, Event* event)
     }
     return 1;
 }
-}   // namespace ns_lambda_40d6f3c0_operator_call
+}   // namespace ns_AimModel_lambda_40d6f3c0_operator_call
 
 // @f4 0x1408436f0
 namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_Add_float_float {
@@ -1338,52 +1338,52 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_AimModel
 
 // @f4 0x142a70350
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AimModel {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AimModel();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModel {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModel();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_AimModel()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModel()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AimModel);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModel);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AimModel
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModel
 
 // @f4 0x142a70360
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AimModel_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AimModel_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModel {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModel();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_AimModel_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModel()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AimModel_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModel);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AimModel_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModel
 
 // @f4 0x142a70370
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AimModel_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AimModel_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModel {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModel();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_AimModel_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModel()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AimModel_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModel);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AimModel_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModel
 
 // @f4 0x142a70380
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AimModel_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AimModel_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModel {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModel();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_AimModel_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModel()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AimModel_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModel);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AimModel_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModel
 
 // @f4 0x142a70390
 namespace ns_init_DEG_15_AimModel {
@@ -1411,11 +1411,11 @@ void init_DEG_1_AimModel()
 // @f4 0x142a703d0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AimModel {
 extern unsigned char EmptyIdentifierSC_AimModel[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_AimModel()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_AimModel, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AimModel, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AimModel
 
@@ -1541,37 +1541,37 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Aim
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AimModel
 
 // @f4 0x142bc4750
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AimModel {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModel {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AimModel()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModel()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AimModel
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModel
 
 // @f4 0x142bc4760
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AimModel_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModel {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AimModel_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModel()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AimModel_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModel
 
 // @f4 0x142bc4770
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AimModel_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModel {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AimModel_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModel()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AimModel_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModel
 
 // @f4 0x142bc4780
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AimModel_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModel {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AimModel_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModel()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AimModel_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModel

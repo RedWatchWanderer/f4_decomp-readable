@@ -263,14 +263,14 @@ public:
     T* m_pObject;
 };
 
-struct HandleEntry_14000ac90
+struct HandleEntry
 {
     uint32_t iHandleEntryBits;
     uint32_t pad04;
     NiPointer<BSHandleRefObject> spPointer;
 };
 
-extern HandleEntry_14000ac90 BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 class HandleManager;
 template<class T, class U> class BSPointerHandleManagerInterface
@@ -282,7 +282,7 @@ public:
         const uint32_t iIndex = iBits & 0x1fffff;
         if (iBits != 0)
         {
-            HandleEntry_14000ac90& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
             smartPointer = static_cast<T*>(rEntry.spPointer.m_pObject);
             if (!(rEntry.iHandleEntryBits & 0x4000000) ||
                 (rEntry.iHandleEntryBits & 0x3e00000) != (iBits & 0x3e00000) ||

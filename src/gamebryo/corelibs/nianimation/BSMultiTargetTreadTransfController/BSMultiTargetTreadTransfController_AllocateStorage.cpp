@@ -8,7 +8,7 @@ public:
 extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);  // MemoryManager::UpdateInitState
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void* NiMalloc_u_int64(unsigned __int64 stSizeInBytes);  // NiMalloc
+extern void* NiMalloc_uint64(unsigned __int64 stSizeInBytes);  // NiMalloc
 
 static __forceinline MemoryManager& GetMemoryManager() {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -71,7 +71,7 @@ void BSMultiTargetTreadTransfController::AllocateStorage(unsigned short usCount,
         BlendInterpsA = new BSBlendTreadTransfInterpolator[usCount];
         for (unsigned short i = 0; i < usCount; ++i)
             BlendInterpsA[i].IncRefCount();
-        pLinksA = static_cast<LinkAVObj**>(NiMalloc_u_int64(sizeof(LinkAVObj*) * ausLinkCount));
+        pLinksA = static_cast<LinkAVObj**>(NiMalloc_uint64(sizeof(LinkAVObj*) * ausLinkCount));
         memset(pLinksA, 0, sizeof(LinkAVObj*) * ausLinkCount);
         for (unsigned short i = 0; i < ausLinkCount; ++i)
             pLinksA[i] = new LinkAVObj;

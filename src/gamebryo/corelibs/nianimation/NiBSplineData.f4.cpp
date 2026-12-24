@@ -5,7 +5,7 @@
 // @f4 0x141c35460
 namespace ns_NiBSplineData_CreateObject {
 // The calling thread's current allocation context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -55,8 +55,8 @@ public:
 
 // Switches the thread's allocation context for as long as it lives.
 struct AllocationContextScope {
-    AllocationContextScope(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AllocationContextScope() throw() { etMemContextS_2 = saved; }
+    AllocationContextScope(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~AllocationContextScope() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };

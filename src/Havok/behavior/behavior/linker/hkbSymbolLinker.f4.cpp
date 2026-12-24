@@ -5,29 +5,29 @@
 
 // @f4 0x1418b15d0
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hkbSymbolLinker_link_char_int {
+namespace ns_hkbSymbolLinker_link_char {
 #define g_vectorfConstants g_vectorfConstants_2
 
 struct hkStringMapOperations {};
-extern hkUlong hkCachedHashMap_getWithDefault_hkStringMap(const void *self, hkUlong key, hkUlong def) throw();
+extern hkUlong hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(const void *self, hkUlong key, hkUlong def) throw();
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void *self, hkUlong key, hkUlong val) throw();
-extern unsigned int hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(void *self, hkMemoryAllocator &alloc, hkUlong key, hkUlong val) throw();
+extern unsigned int hkMapBase_insert_uint64(void *self, hkMemoryAllocator &alloc, hkUlong key, hkUlong val) throw();
 
 struct hkbStringMapIntMap {
   hkUlong m_pad[3];
   int getWithDefault(const char *key, int def) const {
-    return static_cast<int>(hkCachedHashMap_getWithDefault_hkStringMap(this, (hkUlong)key, (hkUlong)def));
+    return static_cast<int>(hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(this, (hkUlong)key, (hkUlong)def));
   }
   void insert(const char *key, int val) { hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(this, (hkUlong)key, (hkUlong)val); }
 };
 
 extern void *hkStringPtr_ctor_char(void *self, const char *string) throw();
-extern void *hkStringPtr_ctor_hkStringPtr(void *self, const void *other) throw();
+extern void *hkStringPtr_ctor_2(void *self, const void *other) throw();
 extern void hkStringPtr_dtor(void *self) throw();
 
 struct hkbNamePtr {
   hkbNamePtr(const char *name) throw() { hkStringPtr_ctor_char(this, name); }
-  hkbNamePtr(const hkbNamePtr &other) throw() { hkStringPtr_ctor_hkStringPtr(this, &other); }
+  hkbNamePtr(const hkbNamePtr &other) throw() { hkStringPtr_ctor_2(this, &other); }
   ~hkbNamePtr() throw() { hkStringPtr_dtor(this); }
   const char *cString() const { return reinterpret_cast<const char *>(reinterpret_cast<hkUlong>(m_stringAndFlag) & ~static_cast<hkUlong>(1)); }
   const char *m_stringAndFlag;
@@ -35,7 +35,7 @@ struct hkbNamePtr {
 
 struct hkbIdPointerMap {
   hkbIdPointerMap() : m_elem(0), m_numElems(0), m_hashMod(-1) {}
-  void insert(int key, int val) { hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(this, hkContainerHeapAllocator::s_alloc, key, val); }
+  void insert(int key, int val) { hkMapBase_insert_uint64(this, hkContainerHeapAllocator::s_alloc, key, val); }
   void *m_elem;
   int m_numElems;
   int m_hashMod;
@@ -77,11 +77,11 @@ hkbSymbolIdMap *hkbSymbolLinker::link(const char *const *symbolNames, int numSym
   }
   return map;
 }
-}   // namespace ns_hkbSymbolLinker_link_char_int
+}   // namespace ns_hkbSymbolLinker_link_char
 #pragma pop_macro("g_vectorfConstants")
 
 // @f4 0x1418b1790
-namespace ns_hkbSymbolLinker_link_hkStringPtr_int {
+namespace ns_hkbSymbolLinker_link_hkStringPtr {
 // src: PC_PDB_2019 0x1418b1790 (hkbSymbolLinker::link, Havok/Behavior/Behavior/Linker/hkbSymbolLinker.cpp)
 // Copies the symbol names into a scratch buffer of plain C strings on the thread's LIFO stack and links those.
 
@@ -194,4 +194,4 @@ hkbSymbolIdMap* hkbSymbolLinker::link(const hkStringPtr* symbolNames, int numSym
     }
     return link(names.begin(), numSymbolNames);
 }
-}   // namespace ns_hkbSymbolLinker_link_hkStringPtr_int
+}   // namespace ns_hkbSymbolLinker_link_hkStringPtr

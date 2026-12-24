@@ -123,7 +123,7 @@ public:
     char unk000[0x998];
     BSTArray<ActorValueInfo*> ActorValueInfoA;   // 998
 };
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;   // TESDataHandler::pinstanceS
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // TESDataHandler::pinstanceS
 
 namespace ActorValue
 {
@@ -152,7 +152,7 @@ namespace ActorValue
     __forceinline void ForEachActorValue(F& arFunctor, AVType aeType)
     {
         FilteredVisitor<F> kVisitor(arFunctor, aeType);
-        BSTSingletonSDMBase_pinstanceS_17->ActorValueInfoA.ForEach(kVisitor);
+        BSTSingletonSDMBase_pinstanceS_TESDataHandler->ActorValueInfoA.ForEach(kVisitor);
     }
 }
 

@@ -3,6 +3,9 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <stdint.h>
+#include <xmmintrin.h>
+#include <emmintrin.h>
+#include <new>
 
 // @f4 0x1428dd2a0
 namespace ns_BSLODMultiIndexTriShape_CopyMembers {
@@ -37,19 +40,19 @@ void BSLODMultiIndexTriShape::CopyMembers(BSLODMultiIndexTriShape* pkDest, NiClo
 }   // namespace ns_BSLODMultiIndexTriShape_CopyMembers
 
 // @f4 0x1428dd300
-namespace ns_BSLODMultiIndexTriShape_ctor_BSMeshLODTriShape_u_int {
+namespace ns_BSLODMultiIndexTriShape_ctor_BSMeshLODTriShape {
 extern uint8_t BSLODMultiIndexTriShape_vftable;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 uint8_t BSMultiIndexTriShape_ctor_BSTriShape(uint8_t *, uint8_t *);
 
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-uint8_t * BSLODMultiIndexTriShape_ctor_BSMeshLODTriShape_u_int(uint8_t *self,uint8_t *a1,uint32_t *a2)
+uint8_t * BSLODMultiIndexTriShape_ctor_BSMeshLODTriShape(uint8_t *self,uint8_t *a1,uint32_t *a2)
 {
 
     BSMultiIndexTriShape_ctor_BSTriShape((uint8_t *)self,(uint8_t *)a1);
@@ -64,10 +67,10 @@ uint8_t * BSLODMultiIndexTriShape_ctor_BSMeshLODTriShape_u_int(uint8_t *self,uin
     self[0x158] = (uint8_t)0x6;
     return self;
 }
-}   // namespace ns_BSLODMultiIndexTriShape_ctor_BSMeshLODTriShape_u_int
+}   // namespace ns_BSLODMultiIndexTriShape_ctor_BSMeshLODTriShape
 
 // @f4 0x1428dd3b0
-namespace ns_BSLODMultiIndexTriShape_ctor_void {
+namespace ns_BSLODMultiIndexTriShape_ctor {
 struct Object
 {
 	void** pVtable;
@@ -78,12 +81,12 @@ struct Object
 	volatile unsigned __int64 u1f8;
 	volatile unsigned __int64 u200;
 };
-void BSMultiIndexTriShape_ctor_void(Object* apThis);
+void BSMultiIndexTriShape_ctor(Object* apThis);
 extern void* BSLODMultiIndexTriShape_vftable[];
 
-Object* BSLODMultiIndexTriShape_ctor_void(Object* apThis)
+Object* BSLODMultiIndexTriShape_ctor(Object* apThis)
 {
-	BSMultiIndexTriShape_ctor_void(apThis);
+	BSMultiIndexTriShape_ctor(apThis);
 	apThis->u158 = 6;
 	apThis->pVtable = BSLODMultiIndexTriShape_vftable;
 	apThis->u1f0 = 0;
@@ -91,7 +94,7 @@ Object* BSLODMultiIndexTriShape_ctor_void(Object* apThis)
 	apThis->u200 = 0;
 	return apThis;
 }
-}   // namespace ns_BSLODMultiIndexTriShape_ctor_void
+}   // namespace ns_BSLODMultiIndexTriShape_ctor
 
 // @f4 0x1428dd400
 namespace ns_BSLODMultiIndexTriShape_GetRenderableTris {
@@ -243,9 +246,24 @@ class NiRTTI;
 class BSLODMultiIndexTriShape;
 extern const NiRTTI BSLODMultiIndexTriShape_ms_RTTI;
 
-// src: RTTI identifies the receiver of BSLODMultiIndexTriShape_GetRTTI_void. The modding community identifies slot 2 as GetRTTI.
+// src: RTTI identifies the receiver of BSLODMultiIndexTriShape_GetRTTI_2. The modding community identifies slot 2 as GetRTTI.
 const NiRTTI* BSLODMultiIndexTriShape_GetRTTI(const BSLODMultiIndexTriShape*)
 {
     return &BSLODMultiIndexTriShape_ms_RTTI;
 }
 }   // namespace ns_BSLODMultiIndexTriShape_GetRTTI
+
+// @f4 0x142b502d0
+namespace ns_init_BSLODMultiIndexTriShape_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration BSLODMultiIndexTriShape_ms_RTTI;
+extern TypeInfo BSMultiIndexTriShape_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the BSLODMultiIndexTriShape type by name.  src: STRING "BSLODMultiIndexTriShape"
+void init_BSLODMultiIndexTriShape_ms_RTTI()
+{
+    NiRTTI_ctor(&BSLODMultiIndexTriShape_ms_RTTI, "BSLODMultiIndexTriShape", &BSMultiIndexTriShape_ms_RTTI);
+}
+}   // namespace ns_init_BSLODMultiIndexTriShape_ms_RTTI

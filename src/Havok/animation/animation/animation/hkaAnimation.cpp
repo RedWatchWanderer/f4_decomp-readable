@@ -1,4 +1,5 @@
 // Functions of Havok/animation/animation/animation/hkaAnimation in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
@@ -19,11 +20,11 @@ int Obj::hkaAnimation_getNumDataChunks()
 
 // @f4 0x141a61310
 namespace ns_hkaAnimation_getDataChunks {
-extern char string_1867;
-extern const char string_1868[];
+extern char str_getDataChunks_not_implemented_for_this_t;
+extern const char str_Animation_hkaAnimation_cpp[];
 
 void hkErrStream_ctor(void* out, void* buffer, int size);
-void hkOstream_operator_shl_hkOStream_2(void* str, const char* format);
+void hkOstream_operator_shl_char_2(void* str, const char* format);
 int hkError_messageError(uint32_t id, void* buffer, const char* file, int line);
 void hkErrStream_dtor(void* str);
 
@@ -33,9 +34,9 @@ void hkaAnimation_getDataChunks()
     char message[0x20];
 
     hkErrStream_ctor(message, buffer, 0x200);
-    hkOstream_operator_shl_hkOStream_2(message, &string_1867);
+    hkOstream_operator_shl_char_2(message, &str_getDataChunks_not_implemented_for_this_t);
 
-    if (hkError_messageError(0x54e32124, buffer, string_1868, 0x90))
+    if (hkError_messageError(0x54e32124, buffer, str_Animation_hkaAnimation_cpp, 0x90))
         __debugbreak();
 
     hkErrStream_dtor(message);
@@ -63,6 +64,95 @@ int Obj::hkaAnimation_getMaxDecompressionTempBytes()
     return 0;
 }
 }   // namespace ns_hkaAnimation_getMaxDecompressionTempBytes
+
+// @f4 0x141a613a0
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hkaAnimation_getNumAnnotations {
+#ifndef HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
+#endif
+
+class hkaAnimatedReferenceFrame;
+class hkaAnimation;
+class hkaAnnotationTrack;
+class hkaAnimation : public hkReferencedObject
+{
+public:
+    enum AnimationType {};   // enumerators are not in the PDB facts
+    virtual unsigned int getNumAnnotations(float startTimeR, float deltaTime) const;   // the target
+    hkEnum<hkaAnimation::AnimationType,int> m_type;   // 0x10
+    float m_duration;   // 0x14
+    int m_numberOfTransformTracks;   // 0x18
+    int m_numberOfFloatTracks;   // 0x1c
+    hkRefPtr<hkaAnimatedReferenceFrame const > m_extractedMotion;   // 0x20
+    hkArray<hkaAnnotationTrack,hkContainerHeapAllocator> m_annotationTracks;   // 0x28
+};
+class hkaAnimatedReferenceFrame : public hkReferencedObject
+{
+public:
+    enum hkaReferenceFrameTypeEnum {};   // enumerators are not in the PDB facts
+    hkEnum<hkaAnimatedReferenceFrame::hkaReferenceFrameTypeEnum,signed char> m_frameType;   // 0x10
+};
+class hkaAnnotationTrack
+{
+public:
+    struct Annotation;
+    // havok/source/animation/animation/animation/hkaannotationtrack.h:32  (size 0x10)
+    struct Annotation
+    {
+        float m_time;   // 0x0
+        hkStringPtr m_text;   // 0x8
+    };
+    hkStringPtr m_trackName;   // 0x0
+    hkArray<hkaAnnotationTrack::Annotation,hkContainerHeapAllocator> m_annotations;   // 0x8
+};
+
+typedef hkaAnimation hkl_t0;
+typedef char hkl_size0[sizeof(hkl_t0) == 56 ? 1 : -1];
+typedef char hkl_off0_m_type[offsetof(hkl_t0, m_type) == 16 ? 1 : -1];
+typedef char hkl_off0_m_duration[offsetof(hkl_t0, m_duration) == 20 ? 1 : -1];
+typedef char hkl_off0_m_numberOfTransformTracks[offsetof(hkl_t0, m_numberOfTransformTracks) == 24 ? 1 : -1];
+typedef char hkl_off0_m_numberOfFloatTracks[offsetof(hkl_t0, m_numberOfFloatTracks) == 28 ? 1 : -1];
+typedef char hkl_off0_m_extractedMotion[offsetof(hkl_t0, m_extractedMotion) == 32 ? 1 : -1];
+typedef char hkl_off0_m_annotationTracks[offsetof(hkl_t0, m_annotationTracks) == 40 ? 1 : -1];
+typedef hkaAnimatedReferenceFrame hkl_t1;
+typedef char hkl_size1[sizeof(hkl_t1) == 24 ? 1 : -1];
+typedef char hkl_off1_m_frameType[offsetof(hkl_t1, m_frameType) == 16 ? 1 : -1];
+typedef hkaAnnotationTrack hkl_t2;
+typedef char hkl_size2[sizeof(hkl_t2) == 24 ? 1 : -1];
+typedef char hkl_off2_m_trackName[offsetof(hkl_t2, m_trackName) == 0 ? 1 : -1];
+typedef char hkl_off2_m_annotations[offsetof(hkl_t2, m_annotations) == 8 ? 1 : -1];
+typedef hkaAnnotationTrack::Annotation hkl_t3;
+typedef char hkl_size3[sizeof(hkl_t3) == 16 ? 1 : -1];
+typedef char hkl_off3_m_time[offsetof(hkl_t3, m_time) == 0 ? 1 : -1];
+typedef char hkl_off3_m_text[offsetof(hkl_t3, m_text) == 8 ? 1 : -1];
+unsigned int hkaAnimation::getNumAnnotations(float startTimeR, float deltaTime) const
+{
+	hkSimdReal startTime = hkSimdReal::fromFloat(startTimeR);
+	hkSimdReal endTime = startTime + hkSimdReal::fromFloat(deltaTime);
+	hkSimdReal duration = hkSimdReal::fromFloat(m_duration);
+	hkSimdReal wrapEnd;
+	wrapEnd.setSelect(duration.less(endTime), endTime - duration, hkSimdReal::getConstant<HK_QUADREAL_MINUS_MAX>());
+	unsigned int numAnnotations = 0;
+	for (int t = 0; t < m_annotationTracks.getSize(); t++)
+	{
+		const hkaAnnotationTrack& track = m_annotationTracks[t];
+		for (int a = 0; a < track.m_annotations.getSize(); a++)
+		{
+			hkSimdReal time = hkSimdReal::fromFloat(track.m_annotations[a].m_time);
+			hkVector4fComparison c0 = startTime.lessEqual(time);
+			c0.setAnd(c0, time.less(endTime));
+			c0.setOr(c0, time.less(wrapEnd));
+			if (c0.anyIsSet())
+			{
+				numAnnotations++;
+			}
+		}
+	}
+	return numAnnotations;
+}
+}   // namespace ns_hkaAnimation_getNumAnnotations
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141a61460
 namespace ns_hkaAnimation_getAnnotations {
@@ -191,7 +281,7 @@ void Obj::hkaAnimation_setSkeleton()
 namespace ns_hkArrayUtil_constructWithArray_hkaAnnotationTrack {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
-void hkaAnnotationTrack_ctor_hkaAnnotationTrack(unsigned __int64, unsigned __int64);
+void hkaAnnotationTrack_ctor_2(unsigned __int64, unsigned __int64);
 
 // hkArrayUtil::constructWithArray<hkaAnnotationTrack> in the 2019 PC symbols; placeholder name kept (template: hkArrayUtil::constructWithArray<hkaAnnotationTrack>)
 void hkArrayUtil_constructWithArray_hkaAnnotationTrack(unsigned __int64 apArg1, int apArg2, unsigned __int64 apArg3)
@@ -204,7 +294,7 @@ void hkArrayUtil_constructWithArray_hkaAnnotationTrack(unsigned __int64 apArg1, 
         {
             if (cur != 0)
             {
-                hkaAnnotationTrack_ctor_hkaAnnotationTrack(cur, (apArg3 - apArg1) + cur);
+                hkaAnnotationTrack_ctor_2(cur, (apArg3 - apArg1) + cur);
             }
             cur = cur + 0x18;
             cur2 = cur2 - 1;
@@ -214,7 +304,7 @@ void hkArrayUtil_constructWithArray_hkaAnnotationTrack(unsigned __int64 apArg1, 
 }   // namespace ns_hkArrayUtil_constructWithArray_hkaAnnotationTrack
 
 // @f4 0x141a61920
-namespace ns_hkaAnnotationTrack_Annotation_ctor_hkaAnnotationTrack_Annotation {
+namespace ns_hkaAnnotationTrack_Annotation_ctor_hkaAnimation {
 struct Object;
 struct Object2;
 
@@ -232,18 +322,18 @@ struct Object2
     unsigned char m8; // +0x8
 };
 
-void hkStringPtr_ctor_hkStringPtr(void*, void*);
+void hkStringPtr_ctor_2(void*, void*);
 
-void* hkaAnnotationTrack_Annotation_ctor_hkaAnnotationTrack_Annotation(Object2* apArg1, Object* apArg2)
+void* hkaAnnotationTrack_Annotation_ctor_hkaAnimation(Object2* apArg1, Object* apArg2)
 {
     apArg1->m0 = apArg2->m0;
-    hkStringPtr_ctor_hkStringPtr(&apArg1->m8, &apArg2->m8);
+    hkStringPtr_ctor_2(&apArg1->m8, &apArg2->m8);
     return apArg1;
 }
-}   // namespace ns_hkaAnnotationTrack_Annotation_ctor_hkaAnnotationTrack_Annotation
+}   // namespace ns_hkaAnnotationTrack_Annotation_ctor_hkaAnimation
 
 // @f4 0x141a61bc0
-namespace ns_hkRefPtr_hkaAnimatedReferenceFrame_operator_assign_hkRefPtr_hkaAnimatedReferenceFrame {
+namespace ns_hkRefPtr_hkaAnimatedReferenceFrame_operator_assign_hkaAnimation {
 // src: PC_PDB_2019 0x14165cd30 (twin 0x141a61bc0)
 
 struct hkRefObj {
@@ -298,7 +388,7 @@ struct hkRefPtr {
 void call(hkRefPtr* a, const hkRefPtr& b) {
     a->hkRefPtr_hkaAnimatedReferenceFrame_operator_assign(b);
 }
-}   // namespace ns_hkRefPtr_hkaAnimatedReferenceFrame_operator_assign_hkRefPtr_hkaAnimatedReferenceFrame
+}   // namespace ns_hkRefPtr_hkaAnimatedReferenceFrame_operator_assign_hkaAnimation
 
 // @f4 0x141a61c60
 namespace ns_hkaAnnotationTrack_Annotation_operator_assign {
@@ -319,12 +409,12 @@ struct Object2
     unsigned char m8; // +0x8
 };
 
-void hkStringPtr_operator_assign_hkStringPtr(void*, void*);
+void hkStringPtr_operator_assign(void*, void*);
 
 void* hkaAnnotationTrack_Annotation_operator_assign(Object2* apArg1, Object* apArg2)
 {
     apArg1->m0 = apArg2->m0;
-    hkStringPtr_operator_assign_hkStringPtr(&apArg1->m8, &apArg2->m8);
+    hkStringPtr_operator_assign(&apArg1->m8, &apArg2->m8);
     return apArg1;
 }
 }   // namespace ns_hkaAnnotationTrack_Annotation_operator_assign
@@ -408,14 +498,14 @@ public:
     const char* m_stringAndFlag;  // 00
 };
 
-struct Annotation_141a61e60 {
+struct LocalAnnotation {
     float m_time;          // 00
     hkStringPtr m_text;    // 08
 };
 
 // src: PC_PDB_2019 0x141a61e60 (hkArrayBase<hkaAnnotationTrack::Annotation>::copy)
 // Assigns n annotations from src to dst.
-void hkArrayBase_hkaAnnotationTrack_Annotation_copy(Annotation_141a61e60* dst, const Annotation_141a61e60* src, int n)
+void hkArrayBase_hkaAnnotationTrack_Annotation_copy(LocalAnnotation* dst, const LocalAnnotation* src, int n)
 {
     for (int i = 0; i < n; ++i) {
         dst[i] = src[i];

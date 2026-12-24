@@ -24,7 +24,7 @@ public:
     return *this;
   }
 };
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 namespace Movement {
 struct MaxSpeeds {
   float speeds[28];
@@ -86,7 +86,7 @@ public:
 };
 extern void RampValueAndDecrementTimer_NiPoint3(NiPoint3 &, const NiPoint3 &, float &, float);
 extern void MovementUtils_ComputeDirectionFromEulerAngles(const NiPoint3 &, NiPoint3 &);
-extern float MovementUtils_ComputeCurrentSpeedForNormalizedDirection_NiPoint3_Movement_MaxSpeeds(const NiPoint3 &, const Movement::MaxSpeeds &);
+extern float MovementUtils_ComputeCurrentSpeedForNormalizedDirection(const NiPoint3 &, const Movement::MaxSpeeds &);
 
 class MovementReadGuard {
 public:
@@ -124,11 +124,11 @@ void MovementHandlerAgentDirectControl::UpdateSmallDelta(
     RampValueAndDecrementTimer_NiPoint3(State.rotation, TargetMovementRotationSpeedMult,
                   State.rotationTimer, delta);
     arUpdateData.output->direction = State.direction;
-    NiPoint3 speedVec(NiPoint3_ZERO_2);
+    NiPoint3 speedVec(NiPoint3_ZERO);
     MovementUtils_ComputeDirectionFromEulerAngles(State.direction, speedVec);
     speedVec *= State.speed;
-    arUpdateData.output->speed = MovementUtils_ComputeCurrentSpeedForNormalizedDirection_NiPoint3_Movement_MaxSpeeds(speedVec, maxSpeeds);
-    NiPoint3 currentMaxRotationSpeed(NiPoint3_ZERO_2);
+    arUpdateData.output->speed = MovementUtils_ComputeCurrentSpeedForNormalizedDirection(speedVec, maxSpeeds);
+    NiPoint3 currentMaxRotationSpeed(NiPoint3_ZERO);
     state->GetMaxRotationSpeed(maxSpeeds, currentMaxRotationSpeed);
     arUpdateData.output->rotationSpeed =
         currentMaxRotationSpeed * State.rotation;

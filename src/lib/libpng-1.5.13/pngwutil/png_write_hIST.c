@@ -22,7 +22,7 @@ struct png_struct_def {
 
 extern void png_warning(png_structp, const char *);
 extern void png_write_chunk_header(png_structp, png_uint_32, png_uint_32);
-extern void png_write_data_2(png_structp, png_const_bytep, png_size_t);
+extern void png_write_data(png_structp, png_const_bytep, png_size_t);
 extern png_uint_32 png_calculate_crc(png_structp, png_const_bytep, png_size_t);
 
 void png_write_hIST(png_structp png_ptr, png_const_uint_16p hist, int num_hist)
@@ -43,7 +43,7 @@ void png_write_hIST(png_structp png_ptr, png_const_uint_16p hist, int num_hist)
       unsigned int h = hist[i];
       buf[0] = (png_byte)((h >> 8) & 0xff);
       buf[1] = (png_byte)(h & 0xff);
-      png_write_data_2(png_ptr, buf, (png_size_t)2);
+      png_write_data(png_ptr, buf, (png_size_t)2);
       png_calculate_crc(png_ptr, buf, (png_size_t)2);
    }
 
@@ -55,6 +55,6 @@ void png_write_hIST(png_structp png_ptr, png_const_uint_16p hist, int num_hist)
       crcbuf[1] = (png_byte)((crc >> 16) & 0xff);
       crcbuf[2] = (png_byte)((crc >> 8) & 0xff);
       crcbuf[3] = (png_byte)(crc & 0xff);
-      png_write_data_2(png_ptr, crcbuf, (png_size_t)4);
+      png_write_data(png_ptr, crcbuf, (png_size_t)4);
    }
 }

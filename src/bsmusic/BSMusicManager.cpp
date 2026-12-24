@@ -121,13 +121,13 @@ bool TrackPriorityCompareFunctor_operator_call_Compare::TrackPriorityCompareFunc
 }   // namespace ns_TrackPriorityCompareFunctor_operator_call
 
 // @f4 0x1424875a0
-namespace ns_Find_BSMusicManager {
+namespace ns_Find_BSMusicEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_BSMusicManager(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSMusicEvent(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -136,10 +136,10 @@ int32_t Find_BSMusicManager(BSTPointerArray* array, void* const* key, uint32_t s
     }
     return index;
 }
-}   // namespace ns_Find_BSMusicManager
+}   // namespace ns_Find_BSMusicEvent_ArrayEqualFunctor
 
 // @f4 0x1424875f0
-namespace ns_Find_BSMusicManager_2 {
+namespace ns_Find_BSTEventSink_BSMusicEvent {
 struct BSTEventSinkBSMusicEvent;  // BSTEventSink<BSMusicEvent>
 
 // BSTArray<BSTEventSink<BSMusicEvent>*, BSTArrayHeapAllocator>
@@ -158,17 +158,17 @@ uint32_t Find(BSTEventSinkBSMusicEventPtrArray& array, BSTEventSinkBSMusicEvent*
     }
     return index;
 }
-}   // namespace ns_Find_BSMusicManager_2
+}   // namespace ns_Find_BSTEventSink_BSMusicEvent
 
 // @f4 0x142487640
-namespace ns_BSTPriorityQueue_Find_lambda_9af16a7a {
+namespace ns_BSTPriorityQueue_Find_BSMusicManager {
 struct Cls {
     void** data;
     uint8_t unk08[8];
     uint32_t size;
 };
 
-extern "C" bool BSTPriorityQueue_Find_lambda_9af16a7a(Cls* self, void** key)
+extern "C" bool BSTPriorityQueue_Find_BSMusicManager(Cls* self, void** key)
 {
     uint32_t count = self->size;
     uint32_t idx = 0xFFFFFFFF;
@@ -191,10 +191,10 @@ extern "C" bool BSTPriorityQueue_Find_lambda_9af16a7a(Cls* self, void** key)
     }
     return idx != 0xFFFFFFFF;
 }
-}   // namespace ns_BSTPriorityQueue_Find_lambda_9af16a7a
+}   // namespace ns_BSTPriorityQueue_Find_BSMusicManager
 
 // @f4 0x1424876a0
-namespace ns_BSTPriorityQueue_Find_lambda_9af16a7a_BSIMusicType {
+namespace ns_BSTPriorityQueue_Find_BSMusicManager_2 {
 struct TrackPriorityFindLambda
 {
     void** m_ptr;   // 0x00
@@ -209,7 +209,7 @@ struct MusicPriorityHeap
 };
 
 // src: PC_PDB_2019 0x1424876a0 (BSTPriorityQueue::Find)
-bool BSTPriorityQueue_Find_lambda_9af16a7a_BSIMusicType(MusicPriorityHeap* self, const TrackPriorityFindLambda* arFunctor, void** arElement)
+bool BSTPriorityQueue_Find_BSMusicManager_2(MusicPriorityHeap* self, const TrackPriorityFindLambda* arFunctor, void** arElement)
 {
     unsigned int numElements = self->m_size;
     unsigned int index = (unsigned int)-1;
@@ -229,10 +229,10 @@ bool BSTPriorityQueue_Find_lambda_9af16a7a_BSIMusicType(MusicPriorityHeap* self,
     }
     return found;
 }
-}   // namespace ns_BSTPriorityQueue_Find_lambda_9af16a7a_BSIMusicType
+}   // namespace ns_BSTPriorityQueue_Find_BSMusicManager_2
 
 // @f4 0x142487710
-namespace ns_BSTBinaryHeap_FindImpl_lambda_9af16a7a_BSIMusicType {
+namespace ns_BSTBinaryHeap_FindImpl_BSIMusicType {
 struct Cls {
     void** data;
     uint8_t unk08[8];
@@ -266,7 +266,7 @@ extern "C" bool BSTBinaryHeap_FindImpl(Cls* self, void** key, void** out)
     }
     return found;
 }
-}   // namespace ns_BSTBinaryHeap_FindImpl_lambda_9af16a7a_BSIMusicType
+}   // namespace ns_BSTBinaryHeap_FindImpl_BSIMusicType
 
 // @f4 0x142487780
 namespace ns_BSTBinaryHeap_FindInHeap {
@@ -291,7 +291,7 @@ int BSTBinaryHeap_FindInHeap(PointerArray* list, void* const* const* key)
 }   // namespace ns_BSTBinaryHeap_FindInHeap
 
 // @f4 0x1424877d0
-namespace ns_IsInArray_BSMusicManager {
+namespace ns_IsInArray_BSMusicEvent_ArrayEqualFunctor {
 struct BSTEventSinkBSMusicEvent;  // BSTEventSink<BSMusicEvent>
 
 // BSTArray<BSTEventSink<BSMusicEvent>*, BSTArrayHeapAllocator>
@@ -315,10 +315,10 @@ bool IsInArray(BSTEventSinkBSMusicEventPtrArray& array, BSTEventSinkBSMusicEvent
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_BSMusicManager
+}   // namespace ns_IsInArray_BSMusicEvent_ArrayEqualFunctor
 
 // @f4 0x142487830
-namespace ns_IsInArray_BSMusicManager_2 {
+namespace ns_IsInArray_BSTEventSink_BSMusicEvent {
 struct BSTEventSinkBSMusicEvent;  // BSTEventSink<BSMusicEvent>
 
 // BSTArray<BSTEventSink<BSMusicEvent>*, BSTArrayHeapAllocator>
@@ -337,10 +337,10 @@ bool IsInArray(BSTEventSinkBSMusicEventPtrArray& array, BSTEventSinkBSMusicEvent
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_BSMusicManager_2
+}   // namespace ns_IsInArray_BSTEventSink_BSMusicEvent
 
 // @f4 0x142487890
-namespace ns_BSTBinaryHeap_RemoveAtImpl_InternalBinaryHeapAlg_FindFunctor_BSIMusicType {
+namespace ns_BSTBinaryHeap_RemoveAtImpl_BSIMusicType {
 class BSIMusicType;
 
 namespace InternalBinaryHeapAlg
@@ -371,13 +371,13 @@ class BSTBinaryHeap : public Allocator, public BSTArrayBase
 
 typedef BSTBinaryHeap<BSIMusicType*, TrackPriorityCompareFunctor, BSTArrayHeapAllocator> MusicTypeHeap;
 
-void BSTBinaryHeap_MoveDown_BSMusicManager(MusicTypeHeap* apHeap, unsigned int auiIndex) throw();   // BSTBinaryHeap<...>::MoveDown (the heap is its first parameter)
+void BSTBinaryHeap_MoveDown_BSIMusicType(MusicTypeHeap* apHeap, unsigned int auiIndex) throw();   // BSTBinaryHeap<...>::MoveDown (the heap is its first parameter)
 
 // BSTBinaryHeap<BSIMusicType*, TrackPriorityCompareFunctor>::RemoveAtImpl<FindFunctor<BSIMusicType*>> (the heap is its
 // first parameter): removes the first item the functor matches by moving the last item into its place; true when one
 // was removed.
 // src: PC_PDB_2019 0x142487890
-bool BSTBinaryHeap_RemoveAtImpl_InternalBinaryHeapAlg_FindFunctor_BSIMusicType(MusicTypeHeap* apHeap, const InternalBinaryHeapAlg::FindFunctor<BSIMusicType*>& arFunctor)
+bool BSTBinaryHeap_RemoveAtImpl_BSIMusicType(MusicTypeHeap* apHeap, const InternalBinaryHeapAlg::FindFunctor<BSIMusicType*>& arFunctor)
 {
     bool bRemoved = false;
     unsigned int uiSize = apHeap->size;
@@ -397,7 +397,7 @@ bool BSTBinaryHeap_RemoveAtImpl_InternalBinaryHeapAlg_FindFunctor_BSIMusicType(M
                 rRemoved = rLast;
                 rLast = pRemoved;
                 --apHeap->size;
-                BSTBinaryHeap_MoveDown_BSMusicManager(apHeap, i);
+                BSTBinaryHeap_MoveDown_BSIMusicType(apHeap, i);
             }
             bRemoved = true;
             uiSize = apHeap->size;
@@ -406,7 +406,7 @@ bool BSTBinaryHeap_RemoveAtImpl_InternalBinaryHeapAlg_FindFunctor_BSIMusicType(M
     }
     return bRemoved;
 }
-}   // namespace ns_BSTBinaryHeap_RemoveAtImpl_InternalBinaryHeapAlg_FindFunctor_BSIMusicType
+}   // namespace ns_BSTBinaryHeap_RemoveAtImpl_BSIMusicType
 
 // @f4 0x142487910
 namespace ns_BSTArray_BSTEventSink_BSMusicEvent_BSTArrayHeapAllocator_ctor {
@@ -461,7 +461,7 @@ PointerEntryArray* BSTArray_BSIMusicType_BSTArrayHeapAllocator_ctor(PointerEntry
 }   // namespace ns_BSTArray_BSIMusicType_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1424879b0
-namespace ns_BSTBinaryHeap_ctor_BSMusicManager {
+namespace ns_BSTBinaryHeap_ctor_BSIMusicType {
 // One element of the pointer array: a single word.  src: reasoned name
 struct PointerEntry
 {
@@ -480,7 +480,7 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTBinaryHeap_ctor_BSMusicManager(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTBinaryHeap_ctor_BSIMusicType(PointerEntryArray* array, uint32_t capacity)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
@@ -488,7 +488,7 @@ PointerEntryArray* BSTBinaryHeap_ctor_BSMusicManager(PointerEntryArray* array, u
     BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
     return array;
 }
-}   // namespace ns_BSTBinaryHeap_ctor_BSMusicManager
+}   // namespace ns_BSTBinaryHeap_ctor_BSIMusicType
 
 // @f4 0x142487a10
 namespace ns_BSTDefaultBinaryHeap_BSIMusicType_TrackPriorityCompareFunctor_ctor {
@@ -577,7 +577,7 @@ LockedLists142487A80::LockedLists142487A80() : flag(false)
 }   // namespace ns_BSTEventSource_BSMusicEvent_ctor
 
 // @f4 0x142487af0
-namespace ns_BSTPriorityQueue_ctor_BSMusicManager {
+namespace ns_BSTPriorityQueue_ctor_BSIMusicType {
 // One element of the pointer array: a single word.  src: reasoned name
 struct PointerEntry
 {
@@ -596,7 +596,7 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTPriorityQueue_ctor_BSMusicManager(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTPriorityQueue_ctor_BSIMusicType(PointerEntryArray* array, uint32_t capacity)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
@@ -604,7 +604,7 @@ PointerEntryArray* BSTPriorityQueue_ctor_BSMusicManager(PointerEntryArray* array
     BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
     return array;
 }
-}   // namespace ns_BSTPriorityQueue_ctor_BSMusicManager
+}   // namespace ns_BSTPriorityQueue_ctor_BSIMusicType
 
 // @f4 0x142487b70
 namespace ns_NoMusic_ctor {
@@ -677,7 +677,7 @@ void BSIMusicTypePtrArray::BSTArray_BSIMusicType_BSTArrayHeapAllocator_dtor()
 }   // namespace ns_BSTArray_BSIMusicType_BSTArrayHeapAllocator_dtor
 
 // @f4 0x142487c40
-namespace ns_BSTBinaryHeap_dtor_BSMusicManager {
+namespace ns_BSTBinaryHeap_dtor_BSIMusicType {
 // The same machine code as BSTArray<BGSProcedureBase::ParameterArray::Parameter,BSTArrayHeapAllocator>::~BSTArray<BGSProcedureBase::ParameterArray::Parameter,BSTArrayHeapAllocator>(void) (0x140010ad0); the declarations below are named after that copy's types.
 
 struct BGSProcedureBase_ParameterArray_Parameter;  // BGSProcedureBase::ParameterArray::Parameter
@@ -688,11 +688,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BGSProcedureBase::ParameterArray::Parameter, BSTArrayHeapAllocator>
 struct BGSProcedureBase_ParameterArray_ParameterArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTBinaryHeap_dtor_BSMusicManager();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTBinaryHeap_dtor_BSIMusicType();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSProcedureBase_ParameterArray_ParameterArray::BSTBinaryHeap_dtor_BSMusicManager()
+void BGSProcedureBase_ParameterArray_ParameterArray::BSTBinaryHeap_dtor_BSIMusicType()
 {
     if (data) {
         Deallocate();
@@ -701,7 +701,7 @@ void BGSProcedureBase_ParameterArray_ParameterArray::BSTBinaryHeap_dtor_BSMusicM
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTBinaryHeap_dtor_BSMusicManager
+}   // namespace ns_BSTBinaryHeap_dtor_BSIMusicType
 
 // @f4 0x142487c80
 namespace ns_BSTDefaultBinaryHeap_BSIMusicType_TrackPriorityCompareFunctor_dtor {
@@ -782,7 +782,7 @@ void BSTEventSource_BSMusicEvent_dtor(Object* object) {
 }   // namespace ns_BSTEventSource_BSMusicEvent_dtor
 
 // @f4 0x142487d70
-namespace ns_BSTPriorityQueue_dtor_BSMusicManager {
+namespace ns_BSTPriorityQueue_dtor_BSIMusicType {
 // The same machine code as BSTArray<BGSProcedureBase::ParameterArray::Parameter,BSTArrayHeapAllocator>::~BSTArray<BGSProcedureBase::ParameterArray::Parameter,BSTArrayHeapAllocator>(void) (0x140010ad0); the declarations below are named after that copy's types.
 
 struct BGSProcedureBase_ParameterArray_Parameter;  // BGSProcedureBase::ParameterArray::Parameter
@@ -793,11 +793,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BGSProcedureBase::ParameterArray::Parameter, BSTArrayHeapAllocator>
 struct BGSProcedureBase_ParameterArray_ParameterArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTPriorityQueue_dtor_BSMusicManager();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTPriorityQueue_dtor_BSIMusicType();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSProcedureBase_ParameterArray_ParameterArray::BSTPriorityQueue_dtor_BSMusicManager()
+void BGSProcedureBase_ParameterArray_ParameterArray::BSTPriorityQueue_dtor_BSIMusicType()
 {
     if (data) {
         Deallocate();
@@ -806,7 +806,7 @@ void BGSProcedureBase_ParameterArray_ParameterArray::BSTPriorityQueue_dtor_BSMus
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTPriorityQueue_dtor_BSMusicManager
+}   // namespace ns_BSTPriorityQueue_dtor_BSIMusicType
 
 // @f4 0x142487e50
 namespace ns_BSTEventSink_BSMusicEvent_scalar_deleting_dtor {
@@ -946,7 +946,7 @@ uint32_t BSIMusicTypePtrArray::Add(BSIMusicType* const& item)
 }   // namespace ns_BSTArray_BSIMusicType_BSTArrayHeapAllocator_Add
 
 // @f4 0x142488010
-namespace ns_BSTArray_AddUninitialized_BSMusicManager {
+namespace ns_BSTArray_AddUninitialized_BSMusicEvent {
 struct BSTEventSinkBSMusicEvent;  // BSTEventSink<BSMusicEvent>
 
 // BSTArray<BSTEventSink<BSMusicEvent>*, BSTArrayHeapAllocator>
@@ -961,7 +961,7 @@ uint32_t BSTEventSinkBSMusicEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSMusicEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSMusicManager
+}   // namespace ns_BSTArray_AddUninitialized_BSMusicEvent
 
 // @f4 0x142488050
 namespace ns_BSTArray_BSIMusicType_BSTArrayHeapAllocator_AddUninitialized {
@@ -1024,14 +1024,14 @@ void BSIMusicTypePtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSIMusicType_BSTArrayHeapAllocator_Clear
 
 // @f4 0x142488100
-namespace ns_BSTPriorityQueue_Clear_BSMusicManager {
+namespace ns_BSTPriorityQueue_Clear_BSIMusicType {
 // BSTArray<BGSKeyword*, BSTArrayHeapAllocator>
 struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array; the element pointers need no destructor, so only the
 // block is released, and only when freeMemory is set.
-void BSTPriorityQueue_Clear_BSMusicManager(BGSKeywordPtrArray* array, bool freeMemory)
+void BSTPriorityQueue_Clear_BSIMusicType(BGSKeywordPtrArray* array, bool freeMemory)
 {
     if (array->data) {
         if (freeMemory) {
@@ -1040,12 +1040,12 @@ void BSTPriorityQueue_Clear_BSMusicManager(BGSKeywordPtrArray* array, bool freeM
         array->size = 0;
     }
 }
-}   // namespace ns_BSTPriorityQueue_Clear_BSMusicManager
+}   // namespace ns_BSTPriorityQueue_Clear_BSIMusicType
 
 // @f4 0x142488140
-namespace ns_BSTBinaryHeap_ClearImpl_BSMusicManager {
+namespace ns_BSTBinaryHeap_ClearImpl_BSIMusicType {
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTBinaryHeap_ClearImpl_BSMusicManager(void* array, bool releaseStorage) {
+void BSTBinaryHeap_ClearImpl_BSIMusicType(void* array, bool releaseStorage) {
     if (static_cast<BSTArrayHeapAllocator*>(array)->data) {
         if (releaseStorage) {
             static_cast<BSTArrayHeapAllocator*>(array)->Deallocate();
@@ -1054,7 +1054,7 @@ void BSTBinaryHeap_ClearImpl_BSMusicManager(void* array, bool releaseStorage) {
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
 }
-}   // namespace ns_BSTBinaryHeap_ClearImpl_BSMusicManager
+}   // namespace ns_BSTBinaryHeap_ClearImpl_BSIMusicType
 
 // @f4 0x142488180
 namespace ns_BSTArray_BSIMusicType_BSTArrayHeapAllocator_DestructItems {
@@ -1151,7 +1151,7 @@ void Array::BSTArray_BSIMusicType_BSTArrayHeapAllocator_InitialReserve(uint32_t 
 }   // namespace ns_BSTArray_BSIMusicType_BSTArrayHeapAllocator_InitialReserve
 
 // @f4 0x142488230
-namespace ns_BSTBinaryHeap_MoveDown_BSMusicManager {
+namespace ns_BSTBinaryHeap_MoveDown_BSIMusicType {
 // BSIMusicType: PC_PDB_2019 class layout (fields up to the priority)
 class BSIMusicType {
 public:
@@ -1210,7 +1210,7 @@ uint32_t BSTBinaryHeap<BSIMusicType*, TrackPriorityCompareFunctor, BSTArrayHeapA
         memcpy_s(&static_cast<BSIMusicType**>(HeapArray.data)[aiIndex], sizeof(tempBuffer), tempBuffer, sizeof(tempBuffer));
     return aiIndex;
 }
-}   // namespace ns_BSTBinaryHeap_MoveDown_BSMusicManager
+}   // namespace ns_BSTBinaryHeap_MoveDown_BSIMusicType
 
 // @f4 0x142488350
 namespace ns_BSTArray_BSTEventSink_BSMusicEvent_BSTArrayHeapAllocator_MoveItems {
@@ -1229,7 +1229,7 @@ void BSTEventSinkBSMusicEventPtrArray::MoveItems(uint32_t destIndex, uint32_t sr
 }   // namespace ns_BSTArray_BSTEventSink_BSMusicEvent_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x142488380
-namespace ns_BSTBinaryHeap_MoveUp_BSMusicManager {
+namespace ns_BSTBinaryHeap_MoveUp_BSIMusicType {
 // src: PC_PDB_2019 0x142488380
 
 // BSIMusicType: one of the music types the manager can play. The heap only reads the priority, the byte at 0x0C.
@@ -1303,7 +1303,7 @@ unsigned int BSTBinaryHeap<T, TCompare, TAllocator>::MoveUp(unsigned int aiIndex
 
 // The music manager's track heap is the instance the image keeps at this address.
 template unsigned int BSTBinaryHeap<BSIMusicType*, TrackPriorityCompareFunctor, BSTArrayHeapAllocator>::MoveUp(unsigned int aiIndex);
-}   // namespace ns_BSTBinaryHeap_MoveUp_BSMusicManager
+}   // namespace ns_BSTBinaryHeap_MoveUp_BSIMusicType
 
 // @f4 0x142488450
 namespace ns_BSTEventSource_BSMusicEvent_Notify {
@@ -1472,7 +1472,7 @@ inline void* operator new(size_t, void* where) { return where; }
 
 struct HandlerList {
     bool BSTBinaryHeap_PushImpl_BSIMusicType(Handler* const* handler);
-    void BSTBinaryHeap_MoveUp_BSMusicManager(uint32_t index);
+    void BSTBinaryHeap_MoveUp_BSIMusicType(uint32_t index);
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1487,7 +1487,7 @@ bool HandlerList::BSTBinaryHeap_PushImpl_BSIMusicType(Handler* const* handler) {
     }
     bool added = index != 0xffffffff;
     if (added) {
-        BSTBinaryHeap_MoveUp_BSMusicManager(index);
+        BSTBinaryHeap_MoveUp_BSIMusicType(index);
     }
     return added;
 }
@@ -1620,7 +1620,7 @@ struct MusicTypeHeap
     void RemoveImpl(BSIMusicType* const& arElement);
 };
 
-void BSTBinaryHeap_MoveDown_BSMusicManager(MusicTypeHeap* heap, uint32_t index);
+void BSTBinaryHeap_MoveDown_BSIMusicType(MusicTypeHeap* heap, uint32_t index);
 
 // src: PC_PDB_2019 0x142488ae0
 void MusicTypeHeap::RemoveImpl(BSIMusicType* const& arElement)
@@ -1643,7 +1643,7 @@ void MusicTypeHeap::RemoveImpl(BSIMusicType* const& arElement)
                 slot = lastSlot;
                 lastSlot = removed;
                 --base.size;
-                BSTBinaryHeap_MoveDown_BSMusicManager(this, i);
+                BSTBinaryHeap_MoveDown_BSIMusicType(this, i);
             }
             count = base.size;
             i = count;

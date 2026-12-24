@@ -16,7 +16,7 @@ extern void (*g_nvapi_callReturn)(unsigned int id, unsigned __int64 start, int s
 
 _NvAPI_Status ValidateModuleHandle(_NVAPI_MODULE_ID moduleId);
 
-_NvAPI_Status NvAPI_GetTVOutputInfo_nvlink_gen(NvPhysicalGpuHandle__* hPhysicalGpu, unsigned long outputId, _NV_GPU_CONNECTOR_INFO_V1* pConnectorInfo)
+_NvAPI_Status NvAPI_GetTVOutputInfo(NvPhysicalGpuHandle__* hPhysicalGpu, unsigned long outputId, _NV_GPU_CONNECTOR_INFO_V1* pConnectorInfo)
 {
     _NVAPI_MODULE_ID nvapiModuleId = NVAPI_MODULE_ID_0;
     _NvAPI_Status retCode;

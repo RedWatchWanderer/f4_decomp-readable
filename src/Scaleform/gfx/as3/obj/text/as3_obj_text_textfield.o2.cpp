@@ -130,7 +130,7 @@ struct TextSnapshot : TextSnapshotBase
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;  // src: PDB 1.10.155 Scaleform::Memory::pGlobalHeap
 
-extern void Scaleform_String_ctor_char_u_int64(String* self, const char* pstr, unsigned int size);
+extern void Scaleform_String_ctor_uint64(String* self, const char* pstr, unsigned int size);
 extern int Scaleform_GFx_StaticTextSnapshotData_FindTextA(StaticTextSnapshotData* self, unsigned __int64 beginIndex, const char* ptext,
                          bool caseSensitive);
 
@@ -138,7 +138,7 @@ extern int Scaleform_GFx_StaticTextSnapshotData_FindTextA(StaticTextSnapshotData
 void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_findText(TextSnapshot* self, int* result, int beginIndex, const ASString* textToFind, bool caseSensitive)
 {
     String query;
-    Scaleform_String_ctor_char_u_int64(&query, textToFind->pNode->pData, textToFind->pNode->Size);
+    Scaleform_String_ctor_uint64(&query, textToFind->pNode->pData, textToFind->pNode->Size);
     int found = Scaleform_GFx_StaticTextSnapshotData_FindTextA(&self->SnapshotData, (unsigned __int64)beginIndex, query.ToCStr(), caseSensitive);
     *result = found;
 
@@ -295,7 +295,7 @@ struct Value
 
 extern "C"
 {
-    void Scaleform_GFx_AS3_Value_Assign_Scaleform_GFx_ASString(Value* result, const ASString* value);
+    void Scaleform_GFx_AS3_Value_Assign_ASString(Value* result, const ASString* value);
     void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* result);
     void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* result);
     ASStringNode* Scaleform_GFx_ASStringManager_CreateStringNode_char(void* pStringManager, const char* name);
@@ -316,7 +316,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_Font_fontNameGet(Font* self, Value* res
         ASString node;
         node.pNode = Scaleform_GFx_ASStringManager_CreateStringNode_char(manager->pStringManager, name);
         ++node.pNode->RefCount;
-        Scaleform_GFx_AS3_Value_Assign_Scaleform_GFx_ASString(result, &node);
+        Scaleform_GFx_AS3_Value_Assign_ASString(result, &node);
         ASStringNode* allocated = node.pNode;
         if (--allocated->RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(allocated);
@@ -326,7 +326,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_Font_fontNameGet(Font* self, Value* res
         ASString* fontName = &self->fontName;
         if (Scaleform_GFx_ASConstString_GetLength(fontName) != 0)
         {
-            Scaleform_GFx_AS3_Value_Assign_Scaleform_GFx_ASString(result, fontName);
+            Scaleform_GFx_AS3_Value_Assign_ASString(result, fontName);
             return;
         }
         ValueRef saved = *scratchRef;
@@ -396,16 +396,16 @@ void TextFormat::fontSet(const Value&, const ASString& value)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_fontSet
 
 // @f4 0x1423b4500
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_long {
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_AS3_Obj_Text_All(void* context, uint64_t* result);
+namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_AS3_Obj_Text_All {
+void Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_SPtr(void* context, uint64_t* result);
 
-uint64_t* Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_long(void* context, uint64_t* result)
+uint64_t* Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_AS3_Obj_Text_All(void* context, uint64_t* result)
 {
     *result = 0;
-    Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_AS3_Obj_Text_All(context, result);
+    Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_SPtr(context, result);
     return result;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_long
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_AS3_Obj_Text_All
 
 // @f4 0x1423b4730
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharIndexAtPoint {
@@ -494,7 +494,7 @@ void Owner::Scaleform_GFx_AS3_Instances_fl_text_TextField_getFirstCharInParagrap
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getFirstCharInParagraph
 
 // @f4 0x1423b4800
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getImageReference_AS3_Obj_Text_All {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getImageReference_SPtr {
 struct Log
 {
     virtual ~Log();
@@ -503,13 +503,13 @@ struct Log
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
 struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
-extern const char string_2592[];
+extern const char str_The_method_TextField_getImageReference_i[];
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_getImageReference_AS3_Obj_Text_All(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_text_TextField_getImageReference_SPtr(const Binding* binding)
 {
-    binding->runtime->services->log->Write(2, string_2592);
+    binding->runtime->services->log->Write(2, str_The_method_TextField_getImageReference_i);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getImageReference_AS3_Obj_Text_All
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getImageReference_SPtr
 
 // @f4 0x1423b4830
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineIndexAtPoint {
@@ -602,19 +602,19 @@ extern "C" void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineLength(void
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineLength
 
 // @f4 0x1423b4910
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_long {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_AS3_Obj_Text_All {
 struct Self;
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_AS3_Obj_Text_All(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_SPtr(Self* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_long(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_AS3_Obj_Text_All(Self* self, Result** out)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_AS3_Obj_Text_All(self, out);
+    Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_SPtr(self, out);
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_long
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_AS3_Obj_Text_All
 
 // @f4 0x1423b4c40
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineOffset {
@@ -733,7 +733,7 @@ extern Allocator* Scaleform_Memory_pGlobalHeap;
 
 // StaticTextSnapshotData::GetSelectedText (returns a Scaleform::String by hidden pointer)
 void Scaleform_GFx_StaticTextSnapshotData_GetSelectedText(void* source, uint64_t* result, bool includeLineEndings);
-Counted* Scaleform_GFx_ASStringManager_CreateStringNode_char_u_int64(void* strings, const char* data, uint64_t length);
+Counted* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(void* strings, const char* data, uint64_t length);
 void Scaleform_GFx_ASStringNode_ReleaseNode(Counted* object);
 
 // TextSnapshot::getSelectedText(ASString& result, bool includeLineEndings) (PC_PDB_2019 0x1423b4e30)
@@ -743,7 +743,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getSelectedText(Owner* sel
     Scaleform_GFx_StaticTextSnapshotData_GetSelectedText(self->source, &tagged, includeLineEndings);
     void* strings = self->context->inner->pool->strings;
     Buffer* buf = (Buffer*)(tagged & ~3ull);
-    Counted* created = Scaleform_GFx_ASStringManager_CreateStringNode_char_u_int64(strings, buf->data, buf->length & 0x7fffffffffffffffull);
+    Counted* created = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(strings, buf->data, buf->length & 0x7fffffffffffffffull);
     created->refCount += 2;
     Counted* old = *dst;
     if (--old->refCount == 0)
@@ -827,7 +827,7 @@ struct RefObject {
 
 void Scaleform_GFx_StaticTextSnapshotData_GetSubString(void* arg, LocalState* state, int64_t index, int64_t maxIndex, uint8_t flag);
 
-RefObject* Scaleform_GFx_ASStringManager_CreateStringNode_char_u_int64(void* arg1, void* arg2, uint64_t arg3);
+RefObject* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(void* arg1, void* arg2, uint64_t arg3);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefObj*);
 
 void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getText(Context* context, RefObject** slot, int index1, int index2, uint8_t flag)
@@ -839,7 +839,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getText(Context* context, 
 
     HandleData* base = (HandleData*)(state.handle & ~3ull);
     void* target = context->unk28->unk80->unk10->unk208;
-    RefObject* result = Scaleform_GFx_ASStringManager_CreateStringNode_char_u_int64(target, &base->unk0c, base->value & 0x7FFFFFFFFFFFFFFFULL);
+    RefObject* result = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(target, &base->unk0c, base->value & 0x7FFFFFFFFFFFFFFFULL);
 
     result->refCount += 2;
 
@@ -858,34 +858,34 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getText(Context* context, 
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getText
 
 // @f4 0x1423b63c0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_long_long {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_AS3_Obj_Text_All {
 struct Self;
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_AS3_Obj_Text_All(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_SPtr(Self* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_long_long(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_AS3_Obj_Text_All(Self* self, Result** out)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_AS3_Obj_Text_All(self, out);
+    Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_SPtr(self, out);
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_long_long
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_AS3_Obj_Text_All
 
 // @f4 0x1423b6570
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_long_long {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_AS3_Obj_Text_All {
 struct Self;
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_AS3_Obj_Text_All(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_SPtr(Self* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_long_long(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_AS3_Obj_Text_All(Self* self, Result** out)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_AS3_Obj_Text_All(self, out);
+    Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_SPtr(self, out);
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_long_long
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_AS3_Obj_Text_All
 
 // @f4 0x1423b66c0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_gridFitTypeGet {
@@ -897,11 +897,11 @@ struct Log
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
 struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
-extern const char string_2586[];
+extern const char str_The_method_TextField_gridFitTypeGet_is_n[];
 
 void Scaleform_GFx_AS3_Instances_fl_text_TextField_gridFitTypeGet(const Binding* binding)
 {
-    binding->runtime->services->log->Write(2, string_2586);
+    binding->runtime->services->log->Write(2, str_The_method_TextField_gridFitTypeGet_is_n);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_gridFitTypeGet
 
@@ -915,11 +915,11 @@ struct Log
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
 struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
-extern const char string_2587[];
+extern const char str_The_method_TextField_gridFitTypeSet_is_n[];
 
 void Scaleform_GFx_AS3_Instances_fl_text_TextField_gridFitTypeSet(const Binding* binding)
 {
-    binding->runtime->services->log->Write(2, string_2587);
+    binding->runtime->services->log->Write(2, str_The_method_TextField_gridFitTypeSet_is_n);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_gridFitTypeSet
 
@@ -1138,11 +1138,11 @@ struct Object
     unsigned char m120;
 };
 
-void Scaleform_GFx_AS3_Value_Assign_Scaleform_GFx_AS3_Value(void*, void*);
+void Scaleform_GFx_AS3_Value_Assign_AS3_All(void*, void*);
 
 void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_indentGet(Object* apArg1, void* apArg2)
 {
-    Scaleform_GFx_AS3_Value_Assign_Scaleform_GFx_AS3_Value(apArg2, &apArg1->m120);
+    Scaleform_GFx_AS3_Value_Assign_AS3_All(apArg2, &apArg1->m120);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_indentGet
 
@@ -1831,12 +1831,12 @@ struct ASValue {
     void SetUInt32(uint32_t v);
 };
 
-void Scaleform_StringBuffer_ctor_Scaleform_MemoryHeap(StringBuffer* buf, void* heap);
+void Scaleform_StringBuffer_ctor_SF_String_2(StringBuffer* buf, void* heap);
 void Scaleform_StringBuffer_dtor(StringBuffer* buf);
-void Scaleform_GFx_AS3_Value_Convert2String_Scaleform_StringBuffer(const ASValue* val, bool* ok, StringBuffer* outBuf);
+void Scaleform_GFx_AS3_Value_Convert2String_StringBuffer(const ASValue* val, bool* ok, StringBuffer* outBuf);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(ASValue* val);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(ASValue* val);
-void Scaleform_GFx_AS3_Value_Assign_Scaleform_GFx_AS3_Value(ASValue* dst, const ASValue* src);
+void Scaleform_GFx_AS3_Value_Assign_AS3_All(ASValue* dst, const ASValue* src);
 double Scaleform_SFstrtod(const char* str, char** endPtr);
 void Scaleform_GFx_AS3_Value_SetBool(ASValue* dst, bool v);
 void Scaleform_GFx_AS3_Value_SetNumber(ASValue* dst, double v);
@@ -1889,9 +1889,9 @@ static inline size_t MinSize(size_t a, size_t b) {
 
 void TextFormat::Scaleform_GFx_AS3_CSSTextFormatLoader_processSub(const ASString* propName, const ASValue* val) {
     StringBuffer strBuf;
-    Scaleform_StringBuffer_ctor_Scaleform_MemoryHeap(&strBuf, Scaleform_Memory_pGlobalHeap);
+    Scaleform_StringBuffer_ctor_SF_String_2(&strBuf, Scaleform_Memory_pGlobalHeap);
     bool ok;
-    Scaleform_GFx_AS3_Value_Convert2String_Scaleform_StringBuffer(val, &ok, &strBuf);
+    Scaleform_GFx_AS3_Value_Convert2String_StringBuffer(val, &ok, &strBuf);
 
     const char* str = strBuf.pData ? strBuf.pData : "";
     size_t len = strBuf.size;
@@ -1903,7 +1903,7 @@ void TextFormat::Scaleform_GFx_AS3_CSSTextFormatLoader_processSub(const ASString
         color.SetUInt32(rgb);
     } else if (strcmp(name, "display") == 0) {
     } else if (strcmp(name, "fontFamily") == 0) {
-        Scaleform_GFx_AS3_Value_Assign_Scaleform_GFx_AS3_Value(&fontFamily, val);
+        Scaleform_GFx_AS3_Value_Assign_AS3_All(&fontFamily, val);
     } else if (strcmp(name, "fontSize") == 0) {
         float v = static_cast<float>(Scaleform_SFstrtod(str, &endPtr));
         Scaleform_GFx_AS3_Value_SetNumber(&fontSize, v);
@@ -1938,7 +1938,7 @@ void TextFormat::Scaleform_GFx_AS3_CSSTextFormatLoader_processSub(const ASString
         float v = static_cast<float>(Scaleform_SFstrtod(str, &endPtr));
         Scaleform_GFx_AS3_Value_SetNumber(&marginRight, v);
     } else if (strcmp(name, "textAlign") == 0) {
-        Scaleform_GFx_AS3_Value_Assign_Scaleform_GFx_AS3_Value(&textAlign, val);
+        Scaleform_GFx_AS3_Value_Assign_AS3_All(&textAlign, val);
     } else if (strcmp(name, "textDecoration") == 0) {
         if (strncmp_2("none", str, MinSize(len, 4)) == 0) {
             Scaleform_GFx_AS3_Value_SetBool(&underline, false);
@@ -2389,8 +2389,8 @@ struct String
 {
     uintptr_t dataPointer;
 
-    String() { Scaleform_String_ctor_void(); }
-    String* Scaleform_String_ctor_void();
+    String() { Scaleform_String_ctor_SF_String_2(); }
+    String* Scaleform_String_ctor_SF_String_2();
     void AppendChar(uint32_t ch);
     void AppendString(const char* text, intptr_t length);
 
@@ -2444,7 +2444,7 @@ void Scaleform_GFx_AS3_CSSStringBuilder_Process(String& out, ScriptObject* objec
 
 struct TextWriter
 {
-    void Scaleform_GFx_Text_StyleManager_ClearStyle_Scaleform_Render_Text_StyleManagerBase_KeyType_char_u_int64(int member, const char* text, intptr_t length);
+    void Scaleform_GFx_Text_StyleManager_ClearStyle_char(int member, const char* text, intptr_t length);
     bool Scaleform_GFx_Text_StyleManager_ParseCSS(const char* text, size_t length);
 };
 
@@ -2467,9 +2467,9 @@ void MemberWriter::Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_setStyle(const
         if (name.GetSize() > 0)
         {
             if (name.ToCStr()[0] == '.')
-                writer.Scaleform_GFx_Text_StyleManager_ClearStyle_Scaleform_Render_Text_StyleManagerBase_KeyType_char_u_int64(1, name.ToCStr(), -1);
+                writer.Scaleform_GFx_Text_StyleManager_ClearStyle_char(1, name.ToCStr(), -1);
             else
-                writer.Scaleform_GFx_Text_StyleManager_ClearStyle_Scaleform_Render_Text_StyleManagerBase_KeyType_char_u_int64(0, name.ToCStr(), -1);
+                writer.Scaleform_GFx_Text_StyleManager_ClearStyle_char(0, name.ToCStr(), -1);
         }
         return;
     }
@@ -2492,7 +2492,7 @@ void MemberWriter::Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_setStyle(const
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_setTextFormat {
 // src: PC_PDB_2019 0x1423b7e80 (declaration types; members are read and written at byte offsets)
 
-void Scaleform_Render_Text_TextFormat_ctor_Scaleform_MemoryHeap(uint8_t*, uint8_t*);
+void Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(uint8_t*, uint8_t*);
 void Scaleform_Render_Text_ParagraphFormat_dtor(uint8_t*);
 void Scaleform_Render_Text_TextFormat_dtor(uint8_t*);
 void Scaleform_Render_Text_DocView_SetParagraphFormat(uint8_t*, uint8_t*, uint64_t, uint64_t);
@@ -2520,7 +2520,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextField_setTextFormat(uint8_t* self, 
             t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x10);
             t5 = *(uint64_t*)((uint8_t*)(uint8_t*)t4);
             r6 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t5 + 0x180))(t4);
-            Scaleform_Render_Text_TextFormat_ctor_Scaleform_MemoryHeap(((uint8_t*)l58), (uint8_t*)r6);
+            Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(((uint8_t*)l58), (uint8_t*)r6);
             *(uint64_t*)((uint8_t*)l88) = (uint64_t)0;
             *(uint32_t*)((uint8_t*)l88 + 0x8) = 1;
             *(uint64_t*)((uint8_t*)l88 + 0x10) = (uint64_t)0;
@@ -2552,11 +2552,11 @@ struct Log
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
 struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
-extern const char string_2588[];
+extern const char str_The_method_TextField_sharpnessGet_is_not[];
 
 void Scaleform_GFx_AS3_Instances_fl_text_TextField_sharpnessGet(const Binding* binding)
 {
-    binding->runtime->services->log->Write(2, string_2588);
+    binding->runtime->services->log->Write(2, str_The_method_TextField_sharpnessGet_is_not);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_sharpnessGet
 
@@ -2570,11 +2570,11 @@ struct Log
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
 struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
-extern const char string_2589[];
+extern const char str_The_method_TextField_sharpnessSet_is_not[];
 
 void Scaleform_GFx_AS3_Instances_fl_text_TextField_sharpnessSet(const Binding* binding)
 {
-    binding->runtime->services->log->Write(2, string_2589);
+    binding->runtime->services->log->Write(2, str_The_method_TextField_sharpnessSet_is_not);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_sharpnessSet
 
@@ -2631,22 +2631,22 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_sizeSet(Binding* self, void*
 #pragma pop_macro("AS3_VALUE_ASSIGN_DECL")
 
 // @f4 0x1423b8040
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_styleNamesGet_void {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_styleNamesGet_AS3_Obj_Text_All {
 struct Self;
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_styleNamesGet_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Array(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_styleNamesGet_SPtr(Self* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_styleNamesGet_void(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_styleNamesGet_AS3_Obj_Text_All(Self* self, Result** out)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_styleNamesGet_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Array(self, out);
+    Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_styleNamesGet_SPtr(self, out);
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_styleNamesGet_void
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_styleNamesGet_AS3_Obj_Text_All
 
 // @f4 0x1423b82d0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetGet_void {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetGet_AS3_Obj_Text_All {
 // The virtual interface the lookup goes through.
 // src: reasoned name
 struct LookupInterface
@@ -2698,11 +2698,11 @@ struct LookupResult
 extern "C" void* Scaleform_GFx_TextField_GetCSSData(void* aSource);
 
 // Stores the record in the result.  src: reasoned name
-extern "C" void Scaleform_GFx_AS3_SPtr_operator_assign_AS3_Obj_Text_All(LookupResult* aResult, void** aField);
+extern "C" void Scaleform_GFx_AS3_SPtr_operator_assign_StyleSheet(LookupResult* aResult, void** aField);
 
 // Resolves and stores the lookup record for the object.
 // src: reasoned name
-LookupResult* Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetGet_void(LookupOwner* self, LookupResult* out)
+LookupResult* Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetGet_AS3_Obj_Text_All(LookupOwner* self, LookupResult* out)
 {
     out->m_pField0 = NULL;
 
@@ -2718,14 +2718,14 @@ LookupResult* Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetGet_void(L
         ((LookupRecord*)Scaleform_GFx_TextField_GetCSSData(target->m_pField18))->m_pField28 != NULL)
     {
         LookupRecord* record = (LookupRecord*)Scaleform_GFx_TextField_GetCSSData(target->m_pField18);
-        Scaleform_GFx_AS3_SPtr_operator_assign_AS3_Obj_Text_All(out, &record->m_pField28);
+        Scaleform_GFx_AS3_SPtr_operator_assign_StyleSheet(out, &record->m_pField28);
     }
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetGet_void
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetGet_AS3_Obj_Text_All
 
 // @f4 0x1423b8340
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetGet_AS3_Obj_Text_All {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetGet_SPtr {
 // src: PC_PDB_2019 0x1423b8340
 // Scaleform::GFx::AS3::Instances::fl_text::TextField::styleSheetGet (the AS3 TextField.styleSheet getter):
 // hands out the style sheet object kept with the text field's CSS data, if there is one.
@@ -2832,7 +2832,7 @@ namespace AS3 {
     } }
 }
 } }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetGet_AS3_Obj_Text_All
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetGet_SPtr
 
 // @f4 0x1423b83b0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetSet {
@@ -3041,22 +3041,22 @@ void TextField::styleSheetSet(const Value&, StyleSheet* styleSheet)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetSet
 
 // @f4 0x1423b8500
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_void {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_AS3_Obj_Text_All {
 struct Self;
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Array(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_SPtr(Self* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_void(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_AS3_Obj_Text_All(Self* self, Result** out)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Array(self, out);
+    Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_SPtr(self, out);
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_void
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_AS3_Obj_Text_All
 
 // @f4 0x1423b8520
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Array {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_SPtr {
 // Releases one reference on a refcounted object.  src: reasoned name
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* object);
 
@@ -3077,7 +3077,7 @@ struct TaggedOwner
 
 // Copies the owner's tagged slot into another slot, taking one reference on the
 // new object and releasing the slot's old value.  src: reasoned name
-void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Array(TaggedOwner* self, void** other)
+void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_SPtr(TaggedOwner* self, void** other)
 {
     if (&self->slot != other) {
         void* current = self->slot;
@@ -3102,7 +3102,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_Scaleform_GFx_AS
         *other = self->slot;
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Array
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_SPtr
 
 // @f4 0x1423b85a0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsSet {
@@ -3466,9 +3466,9 @@ Record* Scaleform_GFx_StaticTextSnapshotData_ctor(void* source);
 void Scaleform_GFx_StaticTextSnapshotData_Add(Record* record, void* data);
 void* Scaleform_GFx_StaticTextSnapshotData_GetCharCount(Record* record);
 LocalRef* Scaleform_GFx_StaticTextSnapshotData_GetSubString(Record* record, LocalRef* out, uint32_t flags, void* context, bool cached);
-RefObject* Scaleform_GFx_ASStringManager_CreateStringNode_char_u_int64(void* factory, void* target, uint64_t handle);
+RefObject* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(void* factory, void* target, uint64_t handle);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefObject* ref);
-void Scaleform_ArrayDataBase_dtor_GFx_StaticText(Record* record);
+void Scaleform_ArrayDataBase_dtor_StaticTextSnapshotData(Record* record);
 
 void Scaleform_GFx_AS3_Instances_fl_text_StaticText_textGet(Context* self, RefObject** out)
 {
@@ -3497,7 +3497,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_StaticText_textGet(Context* self, RefOb
 
     void* factory = subC->factory;
     Block* block = (Block*)(result->tag & ~3ull);
-    RefObject* fresh = Scaleform_GFx_ASStringManager_CreateStringNode_char_u_int64(factory, &block->unk0c, block->handle & 0x7fffffffffffffffULL);
+    RefObject* fresh = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(factory, &block->unk0c, block->handle & 0x7fffffffffffffffULL);
 
     fresh->refCount += 2;
     RefObject* previous = *outSlot;
@@ -3528,7 +3528,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_StaticText_textGet(Context* self, RefOb
         }
         else
             Scaleform_Memory_pGlobalHeap->Deallocate(recordBlock);
-        Scaleform_ArrayDataBase_dtor_GFx_StaticText(record);
+        Scaleform_ArrayDataBase_dtor_StaticTextSnapshotData(record);
         Scaleform_Memory_pGlobalHeap->Deallocate(record);
     }
 }
@@ -3805,11 +3805,11 @@ struct Log
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
 struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
-extern const char string_2590[];
+extern const char str_The_method_TextField_thicknessGet_is_not[];
 
 void Scaleform_GFx_AS3_Instances_fl_text_TextField_thicknessGet(const Binding* binding)
 {
-    binding->runtime->services->log->Write(2, string_2590);
+    binding->runtime->services->log->Write(2, str_The_method_TextField_thicknessGet_is_not);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_thicknessGet
 
@@ -3823,31 +3823,31 @@ struct Log
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
 struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
-extern const char string_2591[];
+extern const char str_The_method_TextField_thicknessSet_is_not[];
 
 void Scaleform_GFx_AS3_Instances_fl_text_TextField_thicknessSet(const Binding* binding)
 {
-    binding->runtime->services->log->Write(2, string_2591);
+    binding->runtime->services->log->Write(2, str_The_method_TextField_thicknessSet_is_not);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_thicknessSet
 
 // @f4 0x1423b88e0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_Scaleform_GFx_AS3_Value {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_AS3_Obj_Text_All {
 struct Self;
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_AS3_Obj_Text_All(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_SPtr(Self* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_Scaleform_GFx_AS3_Value(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_AS3_Obj_Text_All(Self* self, Result** out)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_AS3_Obj_Text_All(self, out);
+    Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_SPtr(self, out);
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_Scaleform_GFx_AS3_Value
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_AS3_Obj_Text_All
 
 // @f4 0x1423b8900
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_AS3_Obj_Text_All {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_SPtr {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -3972,7 +3972,7 @@ void StyleSheet::transform(SPtr<Object>& result, const Value& styleObject) {
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_AS3_Obj_Text_All
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_SPtr
 
 // @f4 0x1423b89f0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_typeGet {
@@ -4545,7 +4545,7 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Text_All
 
 // @f4 0x142b31b10
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Font_1 {
 class PmfBaseA
 {
 public:
@@ -4565,17 +4565,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_Font_fontStyleGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_546)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_Font_1)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Font_1()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_546 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_Font_fontStyleGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Font_1 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_Font_fontStyleGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Font_1
 
 // @f4 0x142b31b40
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_2 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Font_2 {
 class PmfBaseA
 {
 public:
@@ -4595,17 +4595,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_Font_fontTypeGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_547)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_Font_2)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_2()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Font_2()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_547 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_Font_fontTypeGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Font_2 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_Font_fontTypeGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_2
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Font_2
 
 // @f4 0x142b31b70
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_3 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_Font {
 class PmfBaseA
 {
 public:
@@ -4625,17 +4625,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_Font_fontNameGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_545)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_Font)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_3()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_Font()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_545 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_Font_fontNameGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_Font = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_Font_fontNameGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_3
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_Font
 
 // @f4 0x142b31ba0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_4 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StaticText {
 class PmfBaseA
 {
 public:
@@ -4655,17 +4655,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_StaticText_textGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_548)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_StaticText)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_4()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_StaticText()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_548 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_StaticText_textGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_StaticText = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_StaticText_textGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_4
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StaticText
 
 // @f4 0x142b31bd0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_5 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StyleSheet_1 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -4673,16 +4673,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_clear(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_550)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_StyleSheet_1)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_5() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_550 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_clear;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_StyleSheet_1() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_StyleSheet_1 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_clear;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_5
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StyleSheet_1
 
 // @f4 0x142b31c00
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_6 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StyleSheet_Array {
 class PmfBaseA
 {
 public:
@@ -4699,20 +4699,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_styleNamesGet_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Array();
+    void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_styleNamesGet_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_549)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_StyleSheet_Array)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_6()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_StyleSheet_Array()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_549 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_styleNamesGet_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Array;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_StyleSheet_Array = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_styleNamesGet_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_6
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StyleSheet_Array
 
 // @f4 0x142b31c30
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_7 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_2 {
 class PmfBaseA
 {
 public:
@@ -4732,17 +4732,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_antiAliasTypeGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_552)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_2)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_7()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_2()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_552 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_antiAliasTypeGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_2 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_antiAliasTypeGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_7
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_2
 
 // @f4 0x142b31c60
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_8 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_4 {
 class PmfBaseA
 {
 public:
@@ -4762,17 +4762,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_autoSizeGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_553)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_4)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_8()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_4()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_553 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_autoSizeGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_4 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_autoSizeGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_8
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_4
 
 // @f4 0x142b31c90
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_9 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_6 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -4780,16 +4780,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_backgroundGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_554)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_6)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_9() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_554 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_backgroundGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_6() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_6 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_backgroundGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_9
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_6
 
 // @f4 0x142b31cc0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_10 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_8 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -4797,16 +4797,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_backgroundColorGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_555)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_8)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_10() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_555 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_backgroundColorGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_8() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_8 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_backgroundColorGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_10
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_8
 
 // @f4 0x142b31cf0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_11 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_10 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -4814,16 +4814,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_borderGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_556)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_10)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_11() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_556 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_borderGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_10() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_10 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_borderGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_11
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_10
 
 // @f4 0x142b31d20
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_12 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_TextField {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -4831,16 +4831,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_alwaysShowSelectionGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_551)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_TextField)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_12() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_551 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_alwaysShowSelectionGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_TextField() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_TextField = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_alwaysShowSelectionGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_12
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_TextField
 
 // @f4 0x142b31d50
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_13 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_16 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -4848,16 +4848,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_condenseWhiteGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_560)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_16)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_13() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_560 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_condenseWhiteGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_16() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_16 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_condenseWhiteGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_13
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_16
 
 // @f4 0x142b31d80
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_14 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_18_NativeMenu {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -4865,16 +4865,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_contextMenuGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_561)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_18_NativeMenu)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_14() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_561 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_contextMenuGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_18_NativeMenu() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_18_NativeMenu = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_contextMenuGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_14
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_18_NativeMenu
 
 // @f4 0x142b31db0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_15 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_19_TextFormat {
 class PmfBaseA
 {
 public:
@@ -4891,20 +4891,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatGet_AS3_Obj_Text_All();
+    void Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatGet_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_562)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_19_TextFormat)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_15()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_19_TextFormat()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_562 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatGet_AS3_Obj_Text_All;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_19_TextFormat = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatGet_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_15
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_19_TextFormat
 
 // @f4 0x142b31de0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_16 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_21 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -4912,16 +4912,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_displayAsPasswordGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_563)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_21)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_16() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_563 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_displayAsPasswordGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_21() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_21 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_displayAsPasswordGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_16
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_21
 
 // @f4 0x142b31e10
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_17 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_23 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -4929,16 +4929,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_embedFontsGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_564)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_23)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_17() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_564 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_embedFontsGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_23() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_23 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_embedFontsGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_17
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_23
 
 // @f4 0x142b31e40
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_18 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_25 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -4946,16 +4946,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_gridFitTypeGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_565)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_25)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_18() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_565 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_gridFitTypeGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_25() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_25 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_gridFitTypeGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_18
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_25
 
 // @f4 0x142b31e70
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_19 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_27 {
 class PmfBaseA
 {
 public:
@@ -4975,17 +4975,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_htmlTextGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_566)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_27)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_19()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_27()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_566 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_htmlTextGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_27 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_htmlTextGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_19
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_27
 
 // @f4 0x142b31ea0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_20 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_29 {
 class PmfBaseA
 {
 public:
@@ -5005,17 +5005,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_lengthGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_567)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_29)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_20()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_29()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_567 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_lengthGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_29 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_lengthGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_20
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_29
 
 // @f4 0x142b31ed0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_21 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_30 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -5023,16 +5023,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_maxCharsGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_568)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_30)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_21() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_568 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_maxCharsGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_30() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_30 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_maxCharsGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_21
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_30
 
 // @f4 0x142b31f00
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_22 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_32 {
 class PmfBaseA
 {
 public:
@@ -5052,17 +5052,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_maxScrollHGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_569)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_32)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_22()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_32()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_569 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_maxScrollHGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_32 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_maxScrollHGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_22
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_32
 
 // @f4 0x142b31f30
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_23 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_33 {
 class PmfBaseA
 {
 public:
@@ -5082,17 +5082,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_maxScrollVGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_570)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_33)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_23()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_33()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_570 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_maxScrollVGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_33 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_maxScrollVGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_23
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_33
 
 // @f4 0x142b31f60
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_24 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_34 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -5100,16 +5100,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_mouseWheelEnabledGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_571)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_34)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_24() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_571 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_mouseWheelEnabledGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_34() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_34 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_mouseWheelEnabledGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_24
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_34
 
 // @f4 0x142b31f90
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_25 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_36 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -5117,16 +5117,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_multilineGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_572)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_36)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_25() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_572 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_multilineGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_36() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_36 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_multilineGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_25
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_36
 
 // @f4 0x142b31fc0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_26 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_38 {
 class PmfBaseA
 {
 public:
@@ -5146,17 +5146,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_numLinesGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_573)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_38)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_26()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_38()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_573 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_numLinesGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_38 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_numLinesGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_26
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_38
 
 // @f4 0x142b31ff0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_27 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_39 {
 class PmfBaseA
 {
 public:
@@ -5176,17 +5176,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_restrictGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_574)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_39)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_27()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_39()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_574 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_restrictGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_39 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_restrictGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_27
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_39
 
 // @f4 0x142b32020
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_28 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_41 {
 class PmfBaseA
 {
 public:
@@ -5206,17 +5206,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollHGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_575)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_41)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_28()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_41()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_575 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollHGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_41 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollHGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_28
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_41
 
 // @f4 0x142b32050
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_29 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_43 {
 class PmfBaseA
 {
 public:
@@ -5236,17 +5236,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollVGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_576)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_43)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_29()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_43()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_576 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollVGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_43 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollVGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_29
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_43
 
 // @f4 0x142b32080
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_30 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_45 {
 class PmfBaseA
 {
 public:
@@ -5266,17 +5266,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_selectableGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_577)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_45)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_30()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_45()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_577 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_selectableGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_45 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_selectableGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_30
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_45
 
 // @f4 0x142b320b0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_31 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_47 {
 class PmfBaseA
 {
 public:
@@ -5296,17 +5296,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_selectionBeginIndexGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_578)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_47)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_31()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_47()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_578 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_selectionBeginIndexGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_47 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_selectionBeginIndexGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_31
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_47
 
 // @f4 0x142b320e0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_32 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_48 {
 class PmfBaseA
 {
 public:
@@ -5326,17 +5326,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_selectionEndIndexGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_579)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_48)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_32()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_48()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_579 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_selectionEndIndexGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_48 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_selectionEndIndexGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_32
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_48
 
 // @f4 0x142b32110
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_33 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_49 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -5344,16 +5344,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_sharpnessGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_580)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_49)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_33() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_580 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_sharpnessGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_49() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_49 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_sharpnessGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_33
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_49
 
 // @f4 0x142b32140
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_34 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_51_StyleSheet {
 class PmfBaseA
 {
 public:
@@ -5370,20 +5370,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetGet_AS3_Obj_Text_All();
+    void Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetGet_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_581)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_51_StyleSheet)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_34()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_51_StyleSheet()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_581 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetGet_AS3_Obj_Text_All;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_51_StyleSheet = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetGet_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_34
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_51_StyleSheet
 
 // @f4 0x142b32170
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_35 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_53 {
 class PmfBaseA
 {
 public:
@@ -5403,17 +5403,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_textGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_582)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_53)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_35()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_53()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_582 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_textGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_53 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_textGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_35
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_53
 
 // @f4 0x142b321a0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_36 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_55 {
 class PmfBaseA
 {
 public:
@@ -5433,17 +5433,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_textColorGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_583)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_55)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_36()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_55()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_583 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_textColorGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_55 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_textColorGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_36
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_55
 
 // @f4 0x142b321d0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_37 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_57 {
 class PmfBaseA
 {
 public:
@@ -5463,17 +5463,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_textHeightGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_584)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_57)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_37()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_57()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_584 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_textHeightGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_57 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_textHeightGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_37
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_57
 
 // @f4 0x142b32200
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_38 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_58 {
 class PmfBaseA
 {
 public:
@@ -5493,17 +5493,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_textWidthGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_585)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_58)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_38()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_58()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_585 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_textWidthGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_58 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_textWidthGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_38
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_58
 
 // @f4 0x142b32230
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_39 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_59 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -5511,16 +5511,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_thicknessGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_586)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_59)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_39() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_586 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_thicknessGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_59() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_59 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_thicknessGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_39
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_59
 
 // @f4 0x142b32260
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_40 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_61 {
 class PmfBaseA
 {
 public:
@@ -5540,17 +5540,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_typeGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_587)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_61)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_40()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_61()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_587 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_typeGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_61 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_typeGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_40
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_61
 
 // @f4 0x142b32290
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_41 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_63 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -5558,16 +5558,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_useRichTextClipboardGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_588)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_63)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_41() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_588 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_useRichTextClipboardGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_63() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_63 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_useRichTextClipboardGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_41
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_63
 
 // @f4 0x142b322c0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_42 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_65 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -5575,16 +5575,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_wordWrapGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_589)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_65)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_42() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_589 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_wordWrapGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_65() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_65 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_wordWrapGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_42
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_65
 
 // @f4 0x142b322f0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_43 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_12 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -5592,16 +5592,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_borderColorGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_557)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_12)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_43() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_557 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_borderColorGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_12() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_12 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_borderColorGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_43
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_12
 
 // @f4 0x142b32320
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_44 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_14 {
 class PmfBaseA
 {
 public:
@@ -5621,17 +5621,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_bottomScrollVGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_558)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_14)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_44()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_14()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_558 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_bottomScrollVGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_14 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_bottomScrollVGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_44
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_14
 
 // @f4 0x142b32350
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_45 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_15 {
 class PmfBaseA
 {
 public:
@@ -5651,17 +5651,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_caretIndexGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_559)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_15)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_45()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_15()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_559 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_caretIndexGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_15 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_caretIndexGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_45
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_15
 
 // @f4 0x142b32380
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_46 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_2 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -5669,16 +5669,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_blockIndentGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_591)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_2)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_46() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_591 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_blockIndentGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_2() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_2 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_blockIndentGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_46
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_2
 
 // @f4 0x142b323b0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_47 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_4 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -5686,16 +5686,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_boldGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_592)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_4)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_47() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_592 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_boldGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_4() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_4 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_boldGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_47
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_4
 
 // @f4 0x142b323e0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_48 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_6 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -5703,16 +5703,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_bulletGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_593)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_6)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_48() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_593 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_bulletGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_6() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_6 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_bulletGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_48
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_6
 
 // @f4 0x142b32410
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_49 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_8 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -5720,16 +5720,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_colorGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_594)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_8)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_49() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_594 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_colorGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_8() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_8 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_colorGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_49
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_8
 
 // @f4 0x142b32440
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_50 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_10 {
 class PmfBaseA
 {
 public:
@@ -5749,17 +5749,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_fontGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_595)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_10)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_50()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_10()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_595 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_fontGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_10 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_fontGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_50
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_10
 
 // @f4 0x142b32470
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_51 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_TextFormat {
 class PmfBaseA
 {
 public:
@@ -5779,17 +5779,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_alignGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_590)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_TextFormat)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_51()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_TextFormat()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_590 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_alignGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_TextFormat = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_alignGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_51
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_TextFormat
 
 // @f4 0x142b324a0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_52 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_16 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -5797,16 +5797,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_kerningGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_598)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_16)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_52() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_598 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_kerningGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_16() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_16 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_kerningGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_52
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_16
 
 // @f4 0x142b324d0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_53 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_18 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -5814,16 +5814,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_leadingGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_599)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_18)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_53() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_599 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_leadingGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_18() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_18 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_leadingGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_53
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_18
 
 // @f4 0x142b32500
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_54 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_20 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -5831,16 +5831,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_leftMarginGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_600)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_20)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_54() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_600 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_leftMarginGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_20() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_20 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_leftMarginGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_54
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_20
 
 // @f4 0x142b32530
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_55 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_22 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -5848,16 +5848,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_letterSpacingGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_601)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_22)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_55() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_601 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_letterSpacingGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_22() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_22 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_letterSpacingGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_55
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_22
 
 // @f4 0x142b32560
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_56 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_24 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -5865,16 +5865,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_rightMarginGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_602)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_24)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_56() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_602 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_rightMarginGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_24() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_24 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_rightMarginGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_56
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_24
 
 // @f4 0x142b32590
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_57 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_26 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -5882,16 +5882,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_sizeGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_603)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_26)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_57() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_603 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_sizeGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_26() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_26 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_sizeGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_57
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_26
 
 // @f4 0x142b325c0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_58 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_28_Array {
 class PmfBaseA
 {
 public:
@@ -5908,20 +5908,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Array();
+    void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_604)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_28_Array)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_58()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_28_Array()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_604 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Array;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_28_Array = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_58
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_28_Array
 
 // @f4 0x142b325f0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_59 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_30 {
 class PmfBaseA
 {
 public:
@@ -5941,17 +5941,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_targetGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_605)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_30)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_59()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_30()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_605 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_targetGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_30 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_targetGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_59
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_30
 
 // @f4 0x142b32620
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_60 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_32 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -5959,16 +5959,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_underlineGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_606)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_32)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_60() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_606 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_underlineGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_32() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_32 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_underlineGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_60
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_32
 
 // @f4 0x142b32650
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_61 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_34 {
 class PmfBaseA
 {
 public:
@@ -5988,17 +5988,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_urlGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_607)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_34)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_61()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_34()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_607 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_urlGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_34 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_urlGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_61
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_34
 
 // @f4 0x142b32680
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_62 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_12 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -6006,16 +6006,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_indentGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_596)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_12)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_62() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_596 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_indentGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_12() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_12 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_indentGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_62
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_12
 
 // @f4 0x142b326b0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_63 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_14 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -6023,16 +6023,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_italicGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_597)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_14)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_63() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_597 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_italicGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_14() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_14 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_italicGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_63
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_14
 
 // @f4 0x142b326e0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_64 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextSnapshot_long {
 class PmfBaseA
 {
 public:
@@ -6052,17 +6052,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_charCountGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_608)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextSnapshot_long)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_64()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextSnapshot_long()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_608 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_charCountGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_TextSnapshot_long = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_charCountGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Text_All_64
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextSnapshot_long
 
 // @f4 0x142b32710
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Font_Class {
 class PmfBaseA
 {
 public:
@@ -6082,17 +6082,17 @@ public:
     void Scaleform_GFx_AS3_Classes_fl_text_Font_registerFont();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Scaleform_GFx_AS3_Value_Scaleform_GFx_AS3_Class)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Font_Class)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Font_Class()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_Scaleform_GFx_AS3_Value_Scaleform_GFx_AS3_Class = &PmfOwner::Scaleform_GFx_AS3_Classes_fl_text_Font_registerFont;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Font_Class = &PmfOwner::Scaleform_GFx_AS3_Classes_fl_text_Font_registerFont;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Font_Class
 
 // @f4 0x142b32740
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_2 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Font_Array {
 class PmfBaseA
 {
 public:
@@ -6112,17 +6112,17 @@ public:
     void Scaleform_GFx_AS3_Classes_fl_text_Font_enumerateFonts();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_344)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Font_Array)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_2()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Font_Array()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_344 = &PmfOwner::Scaleform_GFx_AS3_Classes_fl_text_Font_enumerateFonts;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Font_Array = &PmfOwner::Scaleform_GFx_AS3_Classes_fl_text_Font_enumerateFonts;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_2
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Font_Array
 
 // @f4 0x142b32770
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_3 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Font_3 {
 class PmfBaseA
 {
 public:
@@ -6142,17 +6142,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_Font_hasGlyphs();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_343)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Font_3)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_3()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Font_3()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_343 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_Font_hasGlyphs;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Font_3 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_Font_hasGlyphs;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_3
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Font_3
 
 // @f4 0x142b327a0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_4 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_Object {
 class PmfBaseA
 {
 public:
@@ -6172,17 +6172,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_getStyle();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_345)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_Object)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_4()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_Object()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_345 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_getStyle;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_Object = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_getStyle;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_4
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_Object
 
 // @f4 0x142b327d0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_5 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_3 {
 class PmfBaseA
 {
 public:
@@ -6202,17 +6202,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_parseCSS();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_346)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_3)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_5()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_3()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_346 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_parseCSS;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_3 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_parseCSS;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_5
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_3
 
 // @f4 0x142b32800
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_6 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_TextFormat {
 class PmfBaseA
 {
 public:
@@ -6229,20 +6229,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_AS3_Obj_Text_All();
+    void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_347)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_TextFormat)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_6()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_TextFormat()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_347 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_AS3_Obj_Text_All;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_TextFormat = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_6
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_TextFormat
 
 // @f4 0x142b32830
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_7 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_1 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -6250,16 +6250,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_alwaysShowSelectionSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_348)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_1)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_7() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_348 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_alwaysShowSelectionSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_1() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_1 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_alwaysShowSelectionSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_7
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_1
 
 // @f4 0x142b32860
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_8 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_3 {
 class PmfBaseA
 {
 public:
@@ -6279,17 +6279,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_antiAliasTypeSet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_349)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_3)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_8()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_3()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_349 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_antiAliasTypeSet;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_3 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_antiAliasTypeSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_8
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_3
 
 // @f4 0x142b32890
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_9 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_5 {
 class PmfBaseA
 {
 public:
@@ -6309,17 +6309,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_autoSizeSet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_350)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_5)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_9()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_5()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_350 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_autoSizeSet;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_5 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_autoSizeSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_9
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_5
 
 // @f4 0x142b328c0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_10 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_7 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -6327,16 +6327,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_backgroundSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_351)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_7)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_10() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_351 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_backgroundSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_7() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_7 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_backgroundSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_10
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_7
 
 // @f4 0x142b328f0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_11 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_9 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -6344,16 +6344,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_backgroundColorSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_352)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_9)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_11() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_352 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_backgroundColorSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_9() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_9 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_backgroundColorSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_11
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_9
 
 // @f4 0x142b32920
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_12 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_17 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -6361,16 +6361,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_condenseWhiteSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_355)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_17)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_12() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_355 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_condenseWhiteSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_17() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_17 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_condenseWhiteSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_12
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_17
 
 // @f4 0x142b32950
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_13 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_20_TextFormat {
 class PmfBaseA
 {
 public:
@@ -6390,17 +6390,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatSet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_356)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_20_TextFormat)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_13()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_20_TextFormat()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_356 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatSet;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_20_TextFormat = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_13
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_20_TextFormat
 
 // @f4 0x142b32980
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_14 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_22 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -6408,16 +6408,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_displayAsPasswordSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_357)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_22)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_14() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_357 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_displayAsPasswordSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_22() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_22 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_displayAsPasswordSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_14
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_22
 
 // @f4 0x142b329b0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_15 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_24 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -6425,16 +6425,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_embedFontsSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_358)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_24)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_15() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_358 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_embedFontsSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_24() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_24 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_embedFontsSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_15
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_24
 
 // @f4 0x142b329e0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_16 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_26 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -6442,16 +6442,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_gridFitTypeSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_359)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_26)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_16() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_359 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_gridFitTypeSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_26() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_26 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_gridFitTypeSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_16
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_26
 
 // @f4 0x142b32a10
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_17 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_28 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -6459,16 +6459,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_htmlTextSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_360)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_28)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_17() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_360 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_htmlTextSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_28() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_28 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_htmlTextSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_17
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_28
 
 // @f4 0x142b32a40
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_18 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_31_long {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -6476,16 +6476,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_maxCharsSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_361)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_31_long)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_18() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_361 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_maxCharsSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_31_long() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_31_long = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_maxCharsSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_18
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_31_long
 
 // @f4 0x142b32a70
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_19 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_35 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -6493,16 +6493,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_mouseWheelEnabledSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_362)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_35)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_19() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_362 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_mouseWheelEnabledSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_35() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_35 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_mouseWheelEnabledSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_19
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_35
 
 // @f4 0x142b32aa0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_20 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_37 {
 class PmfBaseA
 {
 public:
@@ -6522,17 +6522,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_multilineSet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_363)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_37)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_20()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_37()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_363 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_multilineSet;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_37 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_multilineSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_20
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_37
 
 // @f4 0x142b32ad0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_21 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_40 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -6540,16 +6540,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_restrictSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_364)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_40)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_21() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_364 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_restrictSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_40() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_40 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_restrictSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_21
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_40
 
 // @f4 0x142b32b00
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_22 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_42_long {
 class PmfBaseA
 {
 public:
@@ -6569,17 +6569,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollHSet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_365)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_42_long)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_22()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_42_long()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_365 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollHSet;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_42_long = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollHSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_22
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_42_long
 
 // @f4 0x142b32b30
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_23 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_44_long {
 class PmfBaseA
 {
 public:
@@ -6599,17 +6599,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollVSet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_366)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_44_long)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_23()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_44_long()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_366 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollVSet;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_44_long = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollVSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_23
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_44_long
 
 // @f4 0x142b32b60
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_24 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_46 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -6617,16 +6617,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_selectableSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_367)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_46)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_24() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_367 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_selectableSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_46() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_46 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_selectableSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_24
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_46
 
 // @f4 0x142b32b90
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_25 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_50 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -6634,16 +6634,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_sharpnessSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_368)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_50)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_25() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_368 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_sharpnessSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_50() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_50 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_sharpnessSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_25
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_50
 
 // @f4 0x142b32bc0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_26 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_52_StyleSheet {
 class PmfBaseA
 {
 public:
@@ -6663,17 +6663,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetSet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_369)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_52_StyleSheet)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_26()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_52_StyleSheet()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_369 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetSet;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_52_StyleSheet = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_26
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_52_StyleSheet
 
 // @f4 0x142b32bf0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_27 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_54 {
 class PmfBaseA
 {
 public:
@@ -6693,17 +6693,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_textSet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_370)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_54)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_27()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_54()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_370 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_textSet;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_54 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_textSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_27
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_54
 
 // @f4 0x142b32c20
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_28 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_56 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -6711,16 +6711,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_textColorSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_371)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_56)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_28() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_371 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_textColorSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_56() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_56 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_textColorSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_28
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_56
 
 // @f4 0x142b32c50
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_29 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_60 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -6728,16 +6728,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_thicknessSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_372)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_60)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_29() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_372 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_thicknessSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_60() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_60 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_thicknessSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_29
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_60
 
 // @f4 0x142b32c80
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_30 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_62 {
 class PmfBaseA
 {
 public:
@@ -6757,17 +6757,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_typeSet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_373)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_62)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_30()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_62()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_373 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_typeSet;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_62 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_typeSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_30
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_62
 
 // @f4 0x142b32cb0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_31 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_64 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -6775,16 +6775,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_useRichTextClipboardSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_374)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_64)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_31() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_374 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_useRichTextClipboardSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_64() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_64 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_useRichTextClipboardSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_31
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_64
 
 // @f4 0x142b32ce0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_32 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_66 {
 class PmfBaseA
 {
 public:
@@ -6804,17 +6804,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_wordWrapSet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_375)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_66)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_32()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_66()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_375 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_wordWrapSet;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_66 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_wordWrapSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_32
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_66
 
 // @f4 0x142b32d10
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_33 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_67 {
 class PmfBaseA
 {
 public:
@@ -6834,17 +6834,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_appendText();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_376)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_67)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_33()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_67()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_376 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_appendText;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_67 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_appendText;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_33
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_67
 
 // @f4 0x142b32d40
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_34 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_68_Rectangle {
 class PmfBaseA
 {
 public:
@@ -6861,20 +6861,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_AS3_Obj_Text_All();
+    void Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_377)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_68_Rectangle)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_34()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_68_Rectangle()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_377 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_AS3_Obj_Text_All;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_68_Rectangle = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_34
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_68_Rectangle
 
 // @f4 0x142b32d70
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_35 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_70_long {
 class PmfBaseA
 {
 public:
@@ -6894,34 +6894,34 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_getFirstCharInParagraph();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_378)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_70_long)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_35()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_70_long()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_378 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_getFirstCharInParagraph;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_70_long = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_getFirstCharInParagraph;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_35
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_70_long
 
 // @f4 0x142b32da0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_36 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_71 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_text_TextField_getImageReference_AS3_Obj_Text_All(void* event);
+    void Scaleform_GFx_AS3_Instances_fl_text_TextField_getImageReference_SPtr(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_379)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_71)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_36() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_379 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_getImageReference_AS3_Obj_Text_All;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_71() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_71 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_getImageReference_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_36
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_71
 
 // @f4 0x142b32dd0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_37 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_73_long {
 class PmfBaseA
 {
 public:
@@ -6941,17 +6941,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineIndexOfChar();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_380)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_73_long)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_37()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_73_long()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_380 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineIndexOfChar;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_73_long = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineIndexOfChar;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_37
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_73_long
 
 // @f4 0x142b32e00
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_38 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_74_long {
 class PmfBaseA
 {
 public:
@@ -6971,17 +6971,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineLength();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_381)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_74_long)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_38()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_74_long()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_381 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineLength;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_74_long = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineLength;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_38
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_74_long
 
 // @f4 0x142b32e30
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_39 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextLineMetrics {
 class PmfBaseA
 {
 public:
@@ -6998,20 +6998,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_AS3_Obj_Text_All();
+    void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_382)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextLineMetrics)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_39()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextLineMetrics()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_382 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_AS3_Obj_Text_All;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextLineMetrics = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_39
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextLineMetrics
 
 // @f4 0x142b32e60
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_40 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_76_long {
 class PmfBaseA
 {
 public:
@@ -7031,17 +7031,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineOffset();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_383)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_76_long)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_40()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_76_long()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_383 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineOffset;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_76_long = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineOffset;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_40
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_76_long
 
 // @f4 0x142b32e90
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_41 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_77_long {
 class PmfBaseA
 {
 public:
@@ -7061,17 +7061,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineText();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_384)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_77_long)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_41()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_77_long()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_384 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineText;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_77_long = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineText;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_41
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_77_long
 
 // @f4 0x142b32ec0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_42 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_78_long {
 class PmfBaseA
 {
 public:
@@ -7091,17 +7091,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_getParagraphLength();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_385)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_78_long)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_42()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_78_long()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_385 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_getParagraphLength;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_78_long = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_getParagraphLength;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_42
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_78_long
 
 // @f4 0x142b32ef0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_43 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_80 {
 class PmfBaseA
 {
 public:
@@ -7121,17 +7121,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_replaceSelectedText();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_386)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_80)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_43()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_80()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_386 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_replaceSelectedText;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_80 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_replaceSelectedText;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_43
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_80
 
 // @f4 0x142b32f20
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_44 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_11 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -7139,16 +7139,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_borderSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_353)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_11)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_44() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_353 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_borderSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_11() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_11 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_borderSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_44
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_11
 
 // @f4 0x142b32f50
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_45 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_13 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -7156,16 +7156,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_borderColorSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_354)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_13)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_45() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_354 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_borderColorSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_13() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_13 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_borderColorSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_45
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_13
 
 // @f4 0x142b32f80
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_46 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_1 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -7173,16 +7173,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_alignSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_387)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_1)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_46() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_387 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_alignSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_1() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_1 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_alignSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_46
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_1
 
 // @f4 0x142b32fb0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_47 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_3 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -7190,16 +7190,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_blockIndentSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_388)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_3)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_47() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_388 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_blockIndentSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_3() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_3 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_blockIndentSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_47
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_3
 
 // @f4 0x142b32fe0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_48 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_5 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -7207,16 +7207,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_boldSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_389)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_5)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_48() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_389 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_boldSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_5() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_5 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_boldSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_48
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_5
 
 // @f4 0x142b33010
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_49 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_7 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -7224,16 +7224,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_bulletSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_390)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_7)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_49() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_390 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_bulletSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_7() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_7 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_bulletSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_49
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_7
 
 // @f4 0x142b33040
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_50 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_9 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -7241,16 +7241,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_colorSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_391)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_9)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_50() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_391 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_colorSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_9() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_9 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_colorSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_50
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_9
 
 // @f4 0x142b33070
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_51 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_17 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -7258,16 +7258,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_kerningSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_395)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_17)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_51() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_395 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_kerningSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_17() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_17 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_kerningSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_51
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_17
 
 // @f4 0x142b330a0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_52 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_19 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -7275,16 +7275,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_leadingSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_396)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_19)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_52() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_396 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_leadingSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_19() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_19 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_leadingSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_52
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_19
 
 // @f4 0x142b330d0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_53 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_21 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -7292,16 +7292,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_leftMarginSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_397)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_21)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_53() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_397 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_leftMarginSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_21() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_21 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_leftMarginSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_53
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_21
 
 // @f4 0x142b33100
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_54 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_23 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -7309,16 +7309,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_letterSpacingSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_398)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_23)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_54() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_398 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_letterSpacingSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_23() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_23 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_letterSpacingSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_54
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_23
 
 // @f4 0x142b33130
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_55 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_25 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -7326,16 +7326,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_rightMarginSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_399)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_25)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_55() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_399 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_rightMarginSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_25() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_25 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_rightMarginSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_55
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_25
 
 // @f4 0x142b33160
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_56 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_27 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -7343,16 +7343,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_sizeSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_400)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_27)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_56() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_400 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_sizeSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_27() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_27 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_sizeSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_56
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_27
 
 // @f4 0x142b33190
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_57 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_29_Array {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -7360,16 +7360,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_401)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_29_Array)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_57() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_401 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_29_Array() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_29_Array = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_57
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_29_Array
 
 // @f4 0x142b331c0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_58 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_31 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -7377,16 +7377,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_targetSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_402)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_31)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_58() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_402 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_targetSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_31() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_31 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_targetSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_58
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_31
 
 // @f4 0x142b331f0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_59 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_33 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -7394,16 +7394,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_underlineSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_403)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_33)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_59() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_403 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_underlineSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_33() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_33 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_underlineSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_59
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_33
 
 // @f4 0x142b33220
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_60 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_35 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -7411,16 +7411,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_urlSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_404)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_35)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_60() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_404 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_urlSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_35() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_35 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_urlSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_60
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_35
 
 // @f4 0x142b33250
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_61 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_11 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -7428,16 +7428,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_fontSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_392)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_11)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_61() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_392 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_fontSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_11() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_11 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_fontSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_61
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_11
 
 // @f4 0x142b33280
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_62 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_13 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -7445,16 +7445,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_indentSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_393)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_13)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_62() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_393 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_indentSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_13() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_13 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_indentSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_62
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_13
 
 // @f4 0x142b332b0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_63 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_15 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -7462,16 +7462,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_italicSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_394)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_15)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_63() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_394 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_italicSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_15() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_15 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextFormat_italicSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_63
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_15
 
 // @f4 0x142b332e0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_64 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextSnapshot_3 {
 class PmfBaseA
 {
 public:
@@ -7491,17 +7491,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getSelectedText();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Scaleform_GFx_ASString_bool)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextSnapshot_3)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_64()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextSnapshot_3()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_Scaleform_GFx_ASString_bool = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getSelectedText;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextSnapshot_3 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getSelectedText;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_64
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextSnapshot_3
 
 // @f4 0x142b33310
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_65 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextSnapshot_7 {
 class PmfBaseA
 {
 public:
@@ -7521,17 +7521,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_setSelectColor();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_405)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextSnapshot_7)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_65()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextSnapshot_7()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_405 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_setSelectColor;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_TextSnapshot_7 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_setSelectColor;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Text_All_65
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextSnapshot_7
 
 // @f4 0x142b33340
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Text_All {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_StyleSheet {
 class PmfBaseA
 {
 public:
@@ -7551,17 +7551,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_setStyle();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_177)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_StyleSheet)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Text_All()
+void init_Scaleform_GFx_AS3_ThunkFunc2_Method_StyleSheet()
 {
-    Scaleform_GFx_AS3_ThunkFunc2_Method_177 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_setStyle;
+    Scaleform_GFx_AS3_ThunkFunc2_Method_StyleSheet = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_setStyle;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Text_All
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_StyleSheet
 
 // @f4 0x142b33370
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Text_All_2 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextField_69 {
 class PmfBaseA
 {
 public:
@@ -7581,17 +7581,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharIndexAtPoint();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_178)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_TextField_69)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Text_All_2()
+void init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextField_69()
 {
-    Scaleform_GFx_AS3_ThunkFunc2_Method_178 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharIndexAtPoint;
+    Scaleform_GFx_AS3_ThunkFunc2_Method_TextField_69 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharIndexAtPoint;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Text_All_2
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextField_69
 
 // @f4 0x142b333a0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Text_All_3 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextField_72 {
 class PmfBaseA
 {
 public:
@@ -7611,17 +7611,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineIndexAtPoint();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_179)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_TextField_72)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Text_All_3()
+void init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextField_72()
 {
-    Scaleform_GFx_AS3_ThunkFunc2_Method_179 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineIndexAtPoint;
+    Scaleform_GFx_AS3_ThunkFunc2_Method_TextField_72 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineIndexAtPoint;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Text_All_3
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextField_72
 
 // @f4 0x142b333d0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Text_All_4 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextFormat {
 class PmfBaseA
 {
 public:
@@ -7638,20 +7638,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_AS3_Obj_Text_All();
+    void Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_180)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_TextFormat)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Text_All_4()
+void init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextFormat()
 {
-    Scaleform_GFx_AS3_ThunkFunc2_Method_180 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_AS3_Obj_Text_All;
+    Scaleform_GFx_AS3_ThunkFunc2_Method_TextFormat = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Text_All_4
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextFormat
 
 // @f4 0x142b33400
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Text_All_5 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextField_82 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -7659,16 +7659,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_setSelection(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc2_Method_181)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc2_Method_TextField_82)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Text_All_5() {
-    Scaleform_GFx_AS3_ThunkFunc2_Method_181 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_setSelection;
+void init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextField_82() {
+    Scaleform_GFx_AS3_ThunkFunc2_Method_TextField_82 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextField_setSelection;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Text_All_5
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextField_82
 
 // @f4 0x142b33430
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Text_All_6 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextSnapshot_2 {
 class PmfBaseA
 {
 public:
@@ -7688,17 +7688,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getSelected();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_bool_long_long)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_TextSnapshot_2)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Text_All_6()
+void init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextSnapshot_2()
 {
-    Scaleform_GFx_AS3_ThunkFunc2_Method_bool_long_long = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getSelected;
+    Scaleform_GFx_AS3_ThunkFunc2_Method_TextSnapshot_2 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getSelected;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Text_All_6
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextSnapshot_2
 
 // @f4 0x142b33460
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Text_All_7 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextSnapshot_5 {
 class PmfBaseA
 {
 public:
@@ -7715,20 +7715,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_AS3_Obj_Text_All();
+    void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_182)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_TextSnapshot_5)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Text_All_7()
+void init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextSnapshot_5()
 {
-    Scaleform_GFx_AS3_ThunkFunc2_Method_182 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_AS3_Obj_Text_All;
+    Scaleform_GFx_AS3_ThunkFunc2_Method_TextSnapshot_5 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Text_All_7
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextSnapshot_5
 
 // @f4 0x142b33490
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Text_All {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextField_81 {
 class PmfBaseA
 {
 public:
@@ -7748,17 +7748,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_replaceText();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_Scaleform_GFx_AS3_Value_long_long_Scaleform_GFx_ASString)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_TextField_81)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Text_All()
+void init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextField_81()
 {
-    Scaleform_GFx_AS3_ThunkFunc3_Method_Scaleform_GFx_AS3_Value_long_long_Scaleform_GFx_ASString = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_replaceText;
+    Scaleform_GFx_AS3_ThunkFunc3_Method_TextField_81 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_replaceText;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Text_All
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextField_81
 
 // @f4 0x142b334c0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Text_All_2 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextFormat {
 class PmfBaseA
 {
 public:
@@ -7778,17 +7778,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_setTextFormat();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_16)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_TextFormat)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Text_All_2()
+void init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextFormat()
 {
-    Scaleform_GFx_AS3_ThunkFunc3_Method_16 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_setTextFormat;
+    Scaleform_GFx_AS3_ThunkFunc3_Method_TextFormat = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_setTextFormat;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Text_All_2
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextFormat
 
 // @f4 0x142b334f0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Text_All_3 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_1 {
 class PmfBaseA
 {
 public:
@@ -7808,17 +7808,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_findText();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_long_long_Scaleform_GFx_ASString_bool)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_1)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Text_All_3()
+void init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_1()
 {
-    Scaleform_GFx_AS3_ThunkFunc3_Method_long_long_Scaleform_GFx_ASString_bool = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_findText;
+    Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_1 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_findText;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Text_All_3
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_1
 
 // @f4 0x142b33520
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Text_All_4 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_4 {
 class PmfBaseA
 {
 public:
@@ -7838,17 +7838,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getText();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_Scaleform_GFx_ASString_long_long_bool)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_4)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Text_All_4()
+void init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_4()
 {
-    Scaleform_GFx_AS3_ThunkFunc3_Method_Scaleform_GFx_ASString_long_long_bool = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getText;
+    Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_4 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getText;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Text_All_4
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_4
 
 // @f4 0x142b33550
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Text_All_5 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_6 {
 class PmfBaseA
 {
 public:
@@ -7868,17 +7868,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_hitTestTextNearPos();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_double_double_double_double)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_6)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Text_All_5()
+void init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_6()
 {
-    Scaleform_GFx_AS3_ThunkFunc3_Method_double_double_double_double = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_hitTestTextNearPos;
+    Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_6 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_hitTestTextNearPos;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Text_All_5
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_6
 
 // @f4 0x142b33580
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Text_All_6 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_8 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -7886,10 +7886,10 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_setSelected(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc3_Method_Scaleform_GFx_AS3_Value_long_long_bool)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_8)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Text_All_6() {
-    Scaleform_GFx_AS3_ThunkFunc3_Method_Scaleform_GFx_AS3_Value_long_long_bool = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_setSelected;
+void init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_8() {
+    Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_8 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_setSelected;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Text_All_6
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_8

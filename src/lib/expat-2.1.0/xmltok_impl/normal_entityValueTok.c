@@ -123,8 +123,8 @@ enum {
 #define XML_TOK_DATA_NEWLINE 7
 #define XML_TOK_PERCENT 22
 #define XML_TOK_ATTRIBUTE_VALUE_S 39
-int normal_scanRef_2(const ENCODING *enc, const char *ptr, const char *end, const char **nextTokPtr); /* normal_scanRef */
-int normal_scanPercent_2(const ENCODING *enc, const char *ptr, const char *end, const char **nextTokPtr); /* normal_scanPercent */
+int normal_scanRef(const ENCODING *enc, const char *ptr, const char *end, const char **nextTokPtr); /* normal_scanRef */
+int normal_scanPercent(const ENCODING *enc, const char *ptr, const char *end, const char **nextTokPtr); /* normal_scanPercent */
 /* src: Expat 2.1.0 xmltok_impl.c */
 int
 normal_entityValueTok(const ENCODING *enc, const char *ptr,
@@ -141,12 +141,12 @@ normal_entityValueTok(const ENCODING *enc, const char *ptr,
     case BT_LEAD4: ptr += 4; break;
     case BT_AMP:
       if (ptr == start)
-        return normal_scanRef_2(enc, ptr + 1, end, nextTokPtr);
+        return normal_scanRef(enc, ptr + 1, end, nextTokPtr);
       *nextTokPtr = ptr;
       return XML_TOK_DATA_CHARS;
     case BT_PERCNT:
       if (ptr == start) {
-        int tok =  normal_scanPercent_2(enc, ptr + 1,
+        int tok =  normal_scanPercent(enc, ptr + 1,
                                        end, nextTokPtr);
         return (tok == XML_TOK_PERCENT) ? XML_TOK_INVALID : tok;
       }

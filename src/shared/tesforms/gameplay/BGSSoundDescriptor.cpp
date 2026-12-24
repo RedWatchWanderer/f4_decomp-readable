@@ -54,7 +54,7 @@ void BGSSoundDescriptor_InitItem(uint64_t arg1, uint64_t arg2)
 namespace ns_BGSSoundDescriptor_Load {
 struct RecordReader;
 uint32_t TESFile_GetTESChunk(RecordReader* reader);
-bool TESFile_GetChunkData_void_u_int(RecordReader* reader, void* destination, uint32_t bytes);
+bool TESFile_GetChunkData_uint(RecordReader* reader, void* destination, uint32_t bytes);
 
 struct MovementSettings
 {
@@ -74,12 +74,12 @@ void MovementSettings::BGSSoundDescriptor_Load(RecordReader* reader)
         if (tag == 'MANG')
         {
             savedManagerId = 0;
-            TESFile_GetChunkData_void_u_int(reader, &savedManagerId, sizeof(savedManagerId));
+            TESFile_GetChunkData_uint(reader, &savedManagerId, sizeof(savedManagerId));
             managerId = savedManagerId;
         }
         else if (tag == 'MANS')
         {
-            TESFile_GetChunkData_void_u_int(reader, &state, sizeof(state));
+            TESFile_GetChunkData_uint(reader, &state, sizeof(state));
         }
     }
 }

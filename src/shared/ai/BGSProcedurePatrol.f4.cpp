@@ -1,13 +1,14 @@
 // Functions of shared/ai/BGSProcedurePatrol in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
-#include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "BSScrapArray.h"
 
 // @f4 0x1406ec780
 namespace ns_BGSProcedurePatrol_ProcessHigh {
@@ -342,14 +343,14 @@ public:
   ParameterArray Params;
 };
 extern float fAIPatrolHysteresisWidth_uValue_str;
-extern IPackageData *BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(BGSProcedureBase::ParameterArray *self, unsigned int aiIndex,
+extern IPackageData *BGSProcedureBase_ParameterArray_GetParam_2(BGSProcedureBase::ParameterArray *self, unsigned int aiIndex,
                                    BGSPackageDataList &aPackageDataList);
 
 class BGSProcedurePatrol : public BGSProcedureBase {
 protected:
   bool GetParamBool(BGSProcessContext &arContext, unsigned int aiIndex) const {
     BGSPackageDataBool *pParam = static_cast<BGSPackageDataBool *>(
-        BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(const_cast<ParameterArray *>(&Params), aiIndex, arContext.GetPackageDataList()));
+        BGSProcedureBase_ParameterArray_GetParam_2(const_cast<ParameterArray *>(&Params), aiIndex, arContext.GetPackageDataList()));
     if (pParam)
       return pParam->bValue;
     return false;
@@ -1194,7 +1195,7 @@ private:
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IProcedureTreeExecState>, 256, BSTSingletonImplicit>
     ProcedureExecStateFactory;
-extern const BSFixedString BGSTypedItem_TypeName_23;
+extern const BSFixedString BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
 extern const float fAIPatrolHysteresisWidth_uValue_str;
 extern const float real_43340000;
 
@@ -1215,7 +1216,7 @@ struct PackageDataArray {
 bool Actor_GetCurrentPathingRequest(const Actor*, BSTSmartPointer<BSPathingRequest>&); // GetCurrentPathingRequest
 bool Actor_DidPathingFail(const Actor*); // DidPathingFail
 bool Actor_IsPathingComplete(const Actor*); // IsPathingComplete
-void SetDesiredMoveModeAndPathingSpeed_Actor_AIProcess_PathingRequest_float_float(Actor*, AIProcess*, BSPathingRequest*, float distanceSq, float arrivalRadius); // UpdateMovementMode
+void SetDesiredMoveModeAndPathingSpeed_AIProcess(Actor*, AIProcess*, BSPathingRequest*, float distanceSq, float arrivalRadius); // UpdateMovementMode
 
 class BGSProcedurePatrol {
 public:
@@ -1248,13 +1249,13 @@ void BGSProcedurePatrol::TravelingToNextRef(BGSProcessContext& context, bool all
         if (TESObjectREFR* patrolPoint = reference.get()) {
             const float radius = state.GetPatrolPointRadius();
             const float distanceSq = actor->GetDistanceSqFromReference(patrolPoint, false, false, true);
-            SetDesiredMoveModeAndPathingSpeed_Actor_AIProcess_PathingRequest_float_float(actor, process, nullptr, distanceSq, radius);
+            SetDesiredMoveModeAndPathingSpeed_AIProcess(actor, process, nullptr, distanceSq, radius);
             if (reference.get() && reference.get()->IsFurniture() && !state.furnitureState) {
                 TESFurniture* furniture = static_cast<TESFurniture*>(reference.get()->baseObject);
                 ProcedureExecStateFactory& factory = BSTSingletonImplicit<ProcedureExecStateFactory>::QInstance();
                 unsigned int hash;
-                BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(BGSTypedItem_TypeName_23.text), 0);
-                ProcedureExecStateFactory::Entry* entry = factory.FindEntry(BGSTypedItem_TypeName_23, hash);
+                BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(BGSTypedItem_TypeName_BGSProcedureSitSleepExecState.text), 0);
+                ProcedureExecStateFactory::Entry* entry = factory.FindEntry(BGSTypedItem_TypeName_BGSProcedureSitSleepExecState, hash);
                 IBSTCreator<IProcedureTreeExecState>* creator = entry ? entry->creator : nullptr;
                 BGSProcedureSitSleepExecState* furnitureState =
                     creator ? static_cast<BGSProcedureSitSleepExecState*>(creator->Create()) : nullptr;
@@ -1675,7 +1676,7 @@ struct BGSPackageDataBool
 };
 
 // BGSProcedureBase::ParameterArray::GetParam
-BGSPackageDataBool* BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(void* apArray, uint32_t auiIndex, BGSPackageDataList* apList);
+BGSPackageDataBool* BGSProcedureBase_ParameterArray_GetParam_2(void* apArray, uint32_t auiIndex, BGSPackageDataList* apList);
 // BGSProcessContext::SetNodeSucceeded
 void BGSProcessContext_SetNodeSucceeded(BGSProcessContext* apContext);
 // Actor::GetCurrentPathingSolution
@@ -1687,9 +1688,9 @@ public:
     void SetPickNewIdle(bool abPick);
 };
 
-extern "C" Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern "C" Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern "C" float fAIPatrolHysteresisWidth_uValue_str;
-extern "C" BSFixedString BGSProcedureTyped_ProcedureTypeName_33;
+extern "C" BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes;
 
 class BGSProcedurePatrol
 {
@@ -1704,7 +1705,7 @@ protected:
     float GetWaitTimeForPatrolPoint(const BGSPackageDataList& arList, const TESObjectREFR* apRef) const;
     __forceinline bool GetLoop(BGSProcessContext& arContext) const
     {
-        BGSPackageDataBool* pLoop = BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2((void*)ParamArray, 2, arContext.GetDataList());
+        BGSPackageDataBool* pLoop = BGSProcedureBase_ParameterArray_GetParam_2((void*)ParamArray, 2, arContext.GetDataList());
         if (pLoop) {
             return pLoop->bLoop;
         }
@@ -1751,7 +1752,7 @@ void BGSProcedurePatrol::AtRef(BGSProcessContext& arContext, bool abRideHorse) c
             } else {
                 const BSPathingLocation& rGoal = rExecState.spPathRequest.get()->kGoal;
                 if (!((rGoal.ucFlags & 2) > 0)) {
-                    BSPathingLocation refLoc = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(spref);
+                    BSPathingLocation refLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(spref);
                     float fPad = fAIPatrolHysteresisWidth_uValue_str;
                     bAtRef = rGoal.IsCloseTo(refLoc, rExecState.GetPatrolPointRadius() + fPad);
                 }
@@ -1765,7 +1766,7 @@ void BGSProcedurePatrol::AtRef(BGSProcessContext& arContext, bool abRideHorse) c
             if (spref->pObjectReference->cFormType == 0x31) {
                 if (!rExecState.pIdleState) {
                     IProcedureTreeExecState* pNew = 0;
-                    const ExecStateFactory::Entry* pEntry = BSTSingletonImplicit<ExecStateFactory>::QInstance().Find(BGSProcedureTyped_ProcedureTypeName_33);
+                    const ExecStateFactory::Entry* pEntry = BSTSingletonImplicit<ExecStateFactory>::QInstance().Find(BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes);
                     if (pEntry) {
                         const IBSTCreator<IProcedureTreeExecState>* pCreator = pEntry->pValue;
                         if (pCreator) {
@@ -2072,7 +2073,7 @@ public:
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IProcedureTreeExecState>, 256, BSTSingletonImplicit> ExecStateFactoryManager;
 
-void SetDesiredMoveModeAndPathingSpeed_Actor_AIProcess_PathingRequest_float_float(Actor* apActor, AIProcess* apProcess, PathingRequest* apRequest, float afDistanceSq, float afRadius);
+void SetDesiredMoveModeAndPathingSpeed_AIProcess(Actor* apActor, AIProcess* apProcess, PathingRequest* apRequest, float afDistanceSq, float afRadius);
 
 extern const BSFixedString IMovementSetGoal_TypeString;
 
@@ -2160,7 +2161,7 @@ bool BGSProcedurePatrol::StartUsingQueuedBuiltPath(BGSProcessContext& arContext,
         if (process) {
             process->SetTarget(actor, target);
             PathingRequest* path = state->bPathThroughReference ? state->spRequest.get() : nullptr;
-            SetDesiredMoveModeAndPathingSpeed_Actor_AIProcess_PathingRequest_float_float(actor, process, path, actor->GetDistanceSqFromReference(targetRef, false, false, true),
+            SetDesiredMoveModeAndPathingSpeed_AIProcess(actor, process, path, actor->GetDistanceSqFromReference(targetRef, false, false, true),
                           state->GetPatrolPointRadius());
         }
         state->pPackageData->iState = 2;
@@ -2168,400 +2169,6 @@ bool BGSProcedurePatrol::StartUsingQueuedBuiltPath(BGSProcessContext& arContext,
     return !waiting;
 }
 }   // namespace ns_BGSProcedurePatrol_StartUsingQueuedBuiltPath
-
-// @f4 0x1406efd40
-namespace ns_BGSProcedurePatrol_ProcessStaticPath {
-// src: PC_PDB_2019 (declaration, local names)
-
-class TESObjectREFR;
-class TESWorldSpace;
-class Actor;
-class ActorMover;
-class TESPackage;
-
-void BSTArrayBase_ctor(BSTArrayBase* apArray);
-void BSTArrayBase_dtor(BSTArrayBase* apArray);
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    uint32_t Add(T&& arItem);
-    T* QData() const { return (T*)this->data; }
-};
-
-template <class T>
-class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
-{
-public:
-    BSScrapArray(uint32_t auiCount)
-    {
-        this->heap = 0;
-        this->data = 0;
-        this->capacity = 0;
-        BSTArrayBase_ctor(this);
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-        this->InitialReserve(functor, auiCount, sizeof(T));
-    }
-    ~BSScrapArray()
-    {
-        if (this->data)
-        {
-            T* pItems = this->QData();
-            uint32_t uiCount = this->size;
-            for (uint32_t i = 0; i < uiCount; ++i)
-                pItems[i].~T();
-            BSScrapArrayAllocator::Deallocate();
-            this->size = 0;
-        }
-        BSTArrayBase_dtor(this);
-    }
-};
-
-struct BSTSmartPointerIntrusiveRefCount {};
-
-template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer
-{
-public:
-    BSTSmartPointer() : pObject(0) {}
-    ~BSTSmartPointer()
-    {
-        T* p = pObject;
-        if (p)
-            T::Release(p);
-    }
-    const BSTSmartPointer& operator=(T* apObject);
-    T* get() const { return pObject; }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-
-    T* pObject;
-};
-
-class BSPathingRequest
-{
-public:
-    virtual void DeleteThis(uint32_t auiFlags);
-    static void Release(BSPathingRequest* p)
-    {
-        if (_InterlockedDecrement(&p->iRefCount) == 0)
-            p->DeleteThis(1);
-    }
-
-    volatile long iRefCount;
-};
-
-class PathingRequest : public BSPathingRequest
-{
-};
-
-class BSPathingSolution
-{
-public:
-    ~BSPathingSolution();
-    static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
-    static void Release(BSPathingSolution* p)
-    {
-        if (_InterlockedDecrement(&p->iRefCount) == 0)
-        {
-            p->~BSPathingSolution();
-            MemoryManager::Instance().Deallocate(p, false);
-        }
-    }
-
-    volatile long iRefCount;
-};
-
-class BSPathingLocation
-{
-public:
-    ~BSPathingLocation();
-
-    char pad00[0x30];
-};
-
-class Pathing
-{
-public:
-    BSPathingLocation MakePathingLocation(const Actor* apActor);
-};
-
-class BSPathing
-{
-public:
-    bool MakeSimplePathFromPoints(const BSScrapArray<BSPathingLocation>& arPoints, BSTSmartPointer<BSPathingSolution>& arPath) const;
-};
-
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
-extern BSPathing* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
-
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    uint32_t DecRefCount()
-    {
-        uint32_t uiCount = _InterlockedDecrement(&iRefCount);
-        if ((uiCount & 0x3ff) == 0)
-            DeleteThis();
-        return uiCount;
-    }
-
-    volatile long iRefCount;
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : pObject(0) {}
-    ~NiPointer()
-    {
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-
-    T* pObject;
-};
-
-template <int A, int B> class BSUntypedPointerHandle { public: uint32_t iHandle; };
-
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    H kHandle;
-};
-
-class HandleManager;
-template <class T, class M>
-class BSPointerHandleManagerInterface
-{
-public:
-    __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arPointer);
-};
-
-class TESObjectCELL
-{
-public:
-    bool IsInterior() const { return (cCellFlags & 1) != 0; }
-
-    char pad00[0x40];
-    uint8_t cCellFlags;
-};
-
-class TESObjectREFR
-{
-public:
-    TESWorldSpace* GetWorldspace();
-    uint32_t DecRefCount() { return kHandleRef.DecRefCount(); }
-    TESObjectCELL* GetInteriorCell() const
-    {
-        TESObjectCELL* pCell = parentCell;
-        if (pCell && !pCell->IsInterior())
-            pCell = 0;
-        return pCell;
-    }
-
-    char pad00[0x20];
-    BSHandleRefObject kHandleRef;
-    char pad30[0xb8 - 0x30];
-    TESObjectCELL* parentCell;
-};
-
-class AIProcess
-{
-public:
-    void SetActorsAnimation(Actor* apActor, int aiAnim, bool abForce);
-};
-
-class Actor : public TESObjectREFR
-{
-public:
-    ActorMover* GetCurrentActorMover() const;
-    void GetCurrentPathingRequest(BSTSmartPointer<BSPathingRequest>& arRequest) const;
-    bool IsPathingComplete() const;
-
-    char pad0c0[0x300 - 0xc0];
-    AIProcess* currentProcess;
-};
-
-class ActorMover
-{
-public:
-    bool SetStaticPath(const BSTSmartPointer<BSPathingSolution>& arPath, BSTSmartPointer<BSPathingRequest>& arRequest);
-};
-
-class PatrolActorPackageData
-{
-public:
-    bool QHasPatrolPoints() const;
-
-    char pad00[0x08];
-    int iState;
-    char pad0c[0x18 - 0x0c];
-    BSTArray<BSPointerHandle<TESObjectREFR>, BSTArrayHeapAllocator> kPatrolPoints;
-};
-
-struct BuildPathingLocationArrayFromRefs
-{
-    BuildPathingLocationArrayFromRefs(BSScrapArray<BSPathingLocation>& arPoints) : pPoints(&arPoints) {}
-    BSScrapArray<BSPathingLocation>* pPoints;
-};
-
-void BSTArray_ForEach_BuildPathingLocationArrayFromRefs(BSTArray<BSPointerHandle<TESObjectREFR>, BSTArrayHeapAllocator>* apArray, BuildPathingLocationArrayFromRefs& arFunctor);
-
-class BGSPackageParam
-{
-public:
-    bool IsSet() const { return bSet; }
-
-    char pad00[0x08];
-    uint16_t bFlag0 : 1;
-    uint16_t bSet : 1;
-};
-
-struct BGSProcessParams
-{
-    Actor* pActor;
-    char pad08[0x10 - 0x08];
-    TESPackage* pPackage;
-};
-
-class IProcedureTreeExecState
-{
-public:
-    char pad00[0x10];
-    PatrolActorPackageData* pPatrolData;
-    char pad18[0x48 - 0x18];
-    BSTSmartPointer<PathingRequest> spRequest;
-    char pad50[0x79 - 0x50];
-    bool bDone;
-};
-
-class BGSProcessContext
-{
-public:
-    void SetNodeSucceeded();
-    void SetNodeFailed();
-
-    BGSProcessParams& rParams;
-    IProcedureTreeExecState& rExecState;
-    bool bNodeDone;
-    bool bNodeSucceeded;
-    bool bSuccessCompletesPackage;
-};
-
-class BGSProcedureBase
-{
-public:
-    class ParameterArray
-    {
-    public:
-        BGSPackageParam* GetParam(uint32_t auiIndex, TESPackage* apPackage) const;
-    };
-
-    virtual ~BGSProcedureBase();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09(BGSProcessContext& arContext) const;
-
-    ParameterArray kParams;
-};
-
-class BGSProcedurePatrol : public BGSProcedureBase
-{
-protected:
-    void ProcessStaticPath(BGSProcessContext& arContext) const;
-};
-
-static __forceinline bool InSameSpace(TESObjectREFR* apA, TESObjectREFR* apB)
-{
-    TESObjectCELL* pCellA = apA->parentCell;
-    TESObjectCELL* pCellB = apB->parentCell;
-    if (pCellA && !pCellA->IsInterior())
-        pCellA = 0;
-    if (pCellB && !pCellB->IsInterior())
-        pCellB = 0;
-    if (pCellB || pCellA)
-        return pCellB == pCellA;
-    TESWorldSpace* pSpaceB = apB->GetWorldspace();
-    return apA->GetWorldspace() == pSpaceB;
-}
-
-void BGSProcedurePatrol::ProcessStaticPath(BGSProcessContext& arContext) const
-{
-    IProcedureTreeExecState& rState = arContext.rExecState;
-    Actor* pActor = arContext.rParams.pActor;
-    BSTSmartPointer<BSPathingRequest> spactorCurrentRequest;
-    pActor->GetCurrentPathingRequest(spactorCurrentRequest);
-    if (spactorCurrentRequest && spactorCurrentRequest.get() == rState.spRequest.get())
-    {
-        if (!pActor->IsPathingComplete())
-            goto done;
-        TESPackage* pPackage = arContext.rParams.pPackage;
-        BGSPackageParam* pParam = kParams.GetParam(2, pPackage);
-        bool bSet = pParam ? pParam->IsSet() : false;
-        if (!bSet)
-        {
-            rState.bDone = true;
-            arContext.SetNodeSucceeded();
-            goto done;
-        }
-        rState.pPatrolData->iState = 0;
-    }
-    if (rState.pPatrolData->iState == 0)
-    {
-        ActorMover* pMover = pActor->GetCurrentActorMover();
-        if (pMover)
-        {
-            Unk09(arContext);
-            if (rState.pPatrolData->QHasPatrolPoints())
-            {
-                NiPointer<TESObjectREFR> spstart;
-                BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rState.pPatrolData->kPatrolPoints.QData()[0], spstart);
-                if (spstart)
-                {
-                    if (InSameSpace(pActor, spstart))
-                    {
-                        rState.pPatrolData->iState = 2;
-                        BSTArray<BSPointerHandle<TESObjectREFR>, BSTArrayHeapAllocator>& rPoints = rState.pPatrolData->kPatrolPoints;
-                        BSScrapArray<BSPathingLocation> pointsA(rPoints.size + 1);
-                        BSTSmartPointer<BSPathingSolution> sppath;
-                        pointsA.Add(BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(pActor));
-                        BuildPathingLocationArrayFromRefs addToArray(pointsA);
-                        BSTArray_ForEach_BuildPathingLocationArrayFromRefs(&rPoints, addToArray);
-                        BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->MakeSimplePathFromPoints(pointsA, sppath);
-                        if (sppath)
-                        {
-                            pMover->SetStaticPath(sppath, spactorCurrentRequest);
-                            rState.spRequest = (PathingRequest*)spactorCurrentRequest.get();
-                        }
-                    }
-                }
-            }
-            else
-            {
-                arContext.SetNodeFailed();
-            }
-        }
-    }
-done:
-    if (pActor->currentProcess)
-        pActor->currentProcess->SetActorsAnimation(pActor, 0x41, true);
-}
-}   // namespace ns_BGSProcedurePatrol_ProcessStaticPath
 
 // @f4 0x1406f0150
 namespace ns_BGSProcedurePatrolExecState_ctor {
@@ -2613,7 +2220,7 @@ public:
 extern "C" void MemoryManager_UpdateInitState(char* buffer, unsigned int* fence);
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-extern "C" __declspec(thread) unsigned int etMemContextS_2;
+extern "C" __declspec(thread) unsigned int etMemContextS;
 
 class BGSProcedurePatrolExecState : public BGSTypedItem<BGSProcedurePatrolExecState, IProcedureTreeExecState> {
 public:
@@ -2652,8 +2259,8 @@ BGSProcedurePatrolExecState::BGSProcedurePatrolExecState()
     , bInitInFlight(false)
 {
     struct Saved { unsigned int value; } saved;
-    saved.value = etMemContextS_2;
-    etMemContextS_2 = 0x70;
+    saved.value = etMemContextS;
+    etMemContextS = 0x70;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* raw = reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(0x40, 0, false);
@@ -2661,9 +2268,503 @@ BGSProcedurePatrolExecState::BGSProcedurePatrolExecState()
     if (raw)
         data = new (raw) PatrolActorPackageData();
     pPatrolData = data;
-    etMemContextS_2 = saved.value;
+    etMemContextS = saved.value;
 }
 }   // namespace ns_BGSProcedurePatrolExecState_ctor
+
+// @f4 0x1406f0750
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BGSProcedurePatrolExecState_LoadGame {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+class CustomActorPackageData;
+
+// The memory context the thread allocates for (thread-local).  src: PC_PDB_2019 (enum key); the value's name is unknown
+enum MEM_CONTEXT { MEM_CONTEXT_UNRESOLVED_70 = 0x70 };
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
+// Sets the thread's memory context for the scope and restores the previous one on exit.  src: PC_PDB_2019 (members)
+class AutoMemContext {
+public:
+    AutoMemContext(MEM_CONTEXT aeContext, bool abSkip, const char* apFile, int aiLine) : ePreviousContext(etMemContextS)
+    {
+        etMemContextS = aeContext;
+    }
+    ~AutoMemContext() { etMemContextS = ePreviousContext; }
+
+    MEM_CONTEXT ePreviousContext;
+};
+
+// Reference counting of the pointee itself.  src: PC_PDB_2019 (class key)
+struct BSTSmartPointerIntrusiveRefCount {
+    template <class T>
+    static void Acquire(T* apObject)
+    {
+        apObject->IncRef();
+    }
+};
+
+// A reference-counting pointer.  src: PC_PDB_2019 (class key)
+template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+    BSTSmartPointer() : pObject(nullptr) {}
+    template <class U>
+    BSTSmartPointer(const BSTSmartPointer<U, RefCount>& aRhs) : pObject(aRhs.pObject)
+    {
+        if (pObject)
+            RefCount::Acquire(pObject);
+    }
+    ~BSTSmartPointer()
+    {
+        T* object = pObject;
+        if (object && object->DecRef() == 0)
+            delete object;
+    }
+    BSTSmartPointer& operator=(T* apRhs)
+    {
+        T* oldObject = pObject;
+        if (apRhs != oldObject) {
+            if (apRhs)
+                RefCount::Acquire(apRhs);
+            pObject = apRhs;
+            if (oldObject && oldObject->DecRef() == 0)
+                delete oldObject;
+        }
+        return *this;
+    }
+    BSTSmartPointer& operator=(const BSTSmartPointer& aRhs) { return operator=(aRhs.pObject); }
+    T* get() const { return pObject; }
+    T* operator->() const { return pObject; }
+
+    T* pObject;
+};
+
+// The save game's read buffer.  src: PC_PDB_2019 (class key, LoadDataEndian)
+class BGSLoadGameBuffer {
+public:
+    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiCount);
+};
+
+// A form's read buffer: the game buffer, then the form's load data.  src: PC_PDB_2019 (class key, bases), 0x50 bytes
+class BGSLoadFormBuffer : public BGSLoadGameBuffer {
+};
+
+// The load buffer an actor package's data reads from.  src: PC_PDB_2019 (constructor), 0x10 bytes
+class ActorPackageLoadFormBuffer {
+public:
+    ActorPackageLoadFormBuffer(BGSLoadFormBuffer* apBuffer);
+
+    void* unresolved_00;
+    void* unresolved_08;
+};
+
+// A path request, reference counted, deleted through its virtual destructor.  src: PC_PDB_2019 (class key)
+class BSPathingRequest {
+public:
+    virtual ~BSPathingRequest();
+
+    void IncRef() { _InterlockedIncrement(&uiRefCount); }
+    uint32_t DecRef() { return _InterlockedDecrement(&uiRefCount); }
+
+    volatile long uiRefCount;
+};
+
+// src: PC_PDB_2019 (class key)
+class PathingRequest : public BSPathingRequest {
+};
+
+// A built path, reference counted.  src: PC_PDB_2019 (destructor)
+class BSPathingSolution {
+public:
+    ~BSPathingSolution();
+    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
+
+    void IncRef() { _InterlockedIncrement(&uiRefCount); }
+    uint32_t DecRef() { return _InterlockedDecrement(&uiRefCount); }
+
+    volatile long uiRefCount;
+};
+
+// The allocator core of a small array: the capacity, whose high bit says the items are in the local buffer.
+// src: PC_PDB_2019 (class key, Deallocate)
+class BSTSmallArrayHeapAllocatorCore {
+public:
+    void Deallocate();
+
+    uint32_t uiCapacity;
+};
+
+// A small array's allocator: a local buffer of N bytes, or the heap block.  src: PC_PDB_2019 (class key)
+template <uint32_t N>
+class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
+public:
+    BSTSmallArrayHeapAllocator() { uiCapacity = 0x80000000; }
+
+    void* QBuffer() { return (uiCapacity & 0x80000000) ? static_cast<void*>(cLocalBuffer) : pHeapBuffer; }
+
+    union {
+        void* pHeapBuffer;
+        char cLocalBuffer[N];
+    };
+};
+
+// A dynamic array.  src: RTTI (class key)
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    BSTArray() {}
+    ~BSTArray()
+    {
+        if (Allocator::QBuffer()) {
+            DestructItems(0, size);
+            Allocator::Deallocate();
+            size = 0;
+        }
+    }
+
+private:
+    void DestructItems(uint32_t auiStart, uint32_t auiCount);
+};
+
+class BSActorPathingMessage;
+
+// Q14: BSSpinLock.h declares no constructor; the game's inline one zeroes both fields (the out-of-line queue
+// constructor 0x14000d3a0 shows it), so the queue's lock is constructed through this derived class.
+class BSActorPathingMessageQueueLock : public BSSpinLock {
+public:
+    BSActorPathingMessageQueueLock()
+    {
+        owningThread = 0;
+        lockCount = 0;
+    }
+};
+
+// The queue a path manager posts its build results to.  src: PC_PDB_2019 (scalar deleting destructor), 0x38 bytes
+class BSActorPathingMessageQueue {
+public:
+    BSActorPathingMessageQueue() : uiRefCount(0) {}
+    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
+
+    void IncRef() { _InterlockedIncrement(&uiRefCount); }
+    uint32_t DecRef() { return _InterlockedDecrement(&uiRefCount); }
+
+    volatile long uiRefCount;
+    BSTArray<BSActorPathingMessage, BSTSmallArrayHeapAllocator<0x18> > messages;
+    BSActorPathingMessageQueueLock lock;
+};
+
+// The path manager singleton.  src: PC_PDB_2019 (constructor, BuildPath)
+class BSPathManager {
+public:
+    BSPathManager();
+    bool BuildPath(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRequest,
+        const BSTSmartPointer<BSActorPathingMessageQueue, BSTSmartPointerIntrusiveRefCount>& aspQueue, bool abHighPriority);
+};
+
+extern uint32_t BSPathManager_QInstance_local_static_guard;
+extern BSPathManager BSPathManager_QInstance_instance;
+void atexit_BSPathManager_QInstance_instance();
+extern "C" int __cdecl atexit(void(__cdecl*)(void));
+
+// The path manager's function-local instance.
+inline BSPathManager& GetPathManager()
+{
+    // Q14: the instance's construction guard written out, the instance and its guard bound by address
+    if (!(BSPathManager_QInstance_local_static_guard & 1)) {
+        BSPathManager_QInstance_local_static_guard |= 1;
+        new (&BSPathManager_QInstance_instance) BSPathManager();
+        atexit(atexit_BSPathManager_QInstance_instance);
+    }
+    return BSPathManager_QInstance_instance;
+}
+
+// A stream the pathing objects read themselves from.  src: PC_PDB_2019 (class key); the two read slots' names are reasoned
+class BSPathingStreamRead {
+public:
+    virtual ~BSPathingStreamRead();
+    virtual void unresolved_08();
+    virtual void unresolved_10();
+    virtual void unresolved_18();
+    virtual void unresolved_20();
+    virtual void unresolved_28();
+    virtual void unresolved_30();
+    virtual void unresolved_38();
+    virtual void unresolved_40();
+    virtual void unresolved_48();
+    virtual void unresolved_50();
+    virtual void unresolved_58();
+    virtual void unresolved_60();
+    virtual void ReadPathingRequest(BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRequest);
+    virtual void ReadPathingSolution(BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& aspSolution);
+
+    // Q14: the reads go through the base class, so the calls stay virtual as in the game (a call on the local stream
+    // object would be bound directly).
+    // Reads a request from any stream.
+    static void Read(BSPathingStreamRead& arStream, BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRequest)
+    {
+        arStream.ReadPathingRequest(aspRequest);
+    }
+    // Reads a solution from any stream.
+    static void Read(BSPathingStreamRead& arStream, BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& aspSolution)
+    {
+        arStream.ReadPathingSolution(aspSolution);
+    }
+};
+
+// Reads the pathing objects of a save.  src: PC_PDB_2019 (constructor, destructor)
+class PathingStreamLoadGame : public BSPathingStreamRead {
+public:
+    PathingStreamLoadGame(BGSLoadGameBuffer* apBuffer);
+    virtual ~PathingStreamLoadGame();
+
+    void* unresolved_08;
+};
+
+// The data a package keeps per actor.  src: PC_PDB_2019 (class key); the load slot's name is reasoned
+class ActorPackageData {
+public:
+    virtual ~ActorPackageData();
+    virtual void unresolved_08();
+    virtual void unresolved_10();
+    virtual void unresolved_18();
+    virtual void unresolved_20();
+    virtual void unresolved_28();
+    virtual void LoadGame(ActorPackageLoadFormBuffer* apBuffer);
+};
+
+// The patrol package's data.  src: PC_PDB_2019 (constructor), 0x40 bytes
+class PatrolActorPackageData : public ActorPackageData {
+public:
+    PatrolActorPackageData();
+    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
+
+    void* unresolved_08;
+    void* unresolved_10;
+    void* unresolved_18;
+    void* unresolved_20;
+    void* unresolved_28;
+    void* unresolved_30;
+    void* unresolved_38;
+};
+
+// The base of the procedure tree's execution states.  src: PC_PDB_2019 (class key, LoadGame)
+class IProcedureTreeExecState {
+public:
+    virtual ~IProcedureTreeExecState();
+    virtual void unresolved_08();
+    virtual void unresolved_10();
+    virtual void unresolved_18();
+    virtual void unresolved_20();
+    virtual void unresolved_28();
+    virtual void unresolved_30();
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData);
+};
+
+// Makes an execution state by name.  src: PC_PDB_2019 (class key); the slot's name is reasoned
+template <class T>
+struct IBSTCreator {
+    virtual ~IBSTCreator();
+    virtual T* CreateImpl() const;
+};
+
+// The CRC of a key, as the scatter tables hash it.  src: PC_PDB_2019 (GenerateCRC)
+namespace BSCRC32 {
+void GenerateCRC(uint32_t& aiCRC, uint64_t auiData, uint32_t auiSeed);
+}
+
+// One entry of a scatter table: the key, the value, the next entry of the chain.  src: PC_PDB_2019 (class key)
+template <class Key, class T>
+struct BSTScatterTableEntry {
+    Key key;
+    T value;
+    BSTScatterTableEntry* pNext;
+};
+
+// The hash of a scatter table's key.  src: PC_PDB_2019 (class key)
+template <class Key>
+struct BSTScatterTableDefaultHashPolicy {
+    uint32_t operator()(const Key& aKey) const
+    {
+        uint32_t hash;
+        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(aKey.pData), 0);
+        return hash;
+    }
+};
+
+template <class T>
+class BSTSingletonImplicit;
+
+// The factories of a product type, by name: a scatter table with a fixed buffer of N entries.
+// src: PC_PDB_2019 (class key, QInstance); 0x1828 bytes for N = 256; field names are reasoned
+template <class Key, class Creator, uint32_t N, template <class> class Singleton>
+class BSTFactoryManager {
+public:
+    typedef BSTScatterTableEntry<Key, Creator*> Entry;
+
+    const Entry* Find(const Key& aKey) const
+    {
+        uint32_t hash = BSTScatterTableDefaultHashPolicy<Key>()(aKey);
+        const Entry* found = nullptr;
+        if (pEntries) {
+            const Entry* entry = &pEntries[hash & (uiCapacity - 1)];
+            if (entry && entry->pNext) {
+                do {
+                    if (entry->key.pData == aKey.pData) {
+                        found = entry;
+                        break;
+                    }
+                    entry = entry->pNext;
+                    if (!entry)
+                        break;
+                } while (entry != pSentinel);
+            }
+        }
+        return found;
+    }
+
+    bool GetAt(const Key& aKey, Creator*& arValue) const
+    {
+        const Entry* entry = Find(aKey);
+        bool found = entry != nullptr;
+        if (found)
+            arValue = entry->value;
+        return found;
+    }
+
+    void* unresolved_00;
+    uint32_t unresolved_08;
+    uint32_t uiCapacity;
+    uint32_t uiFree;
+    uint32_t uiGood;
+    Entry* pSentinel;
+    Entry EntryBuffer[N];
+    Entry* pEntries;
+};
+
+typedef BSTFactoryManager<BSFixedString, IBSTCreator<IProcedureTreeExecState>, 256, BSTSingletonImplicit> ProcedureTreeExecStateFactory;
+
+// BSTSingletonImplicit<BSTFactoryManager<BSFixedString, IBSTCreator<IProcedureTreeExecState>, 256, BSTSingletonImplicit> >::QInstance
+ProcedureTreeExecStateFactory& BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
+
+// Makes the execution state registered under a name, or returns null.
+inline IProcedureTreeExecState* CreateExecState(const BSFixedString& aName)
+{
+    IProcedureTreeExecState* result = nullptr;
+    IBSTCreator<IProcedureTreeExecState>* creator;
+    if (BSTSingletonImplicit_QInstance_IProcedureTreeExecState().GetAt(aName, creator) && creator)
+        result = creator->CreateImpl();
+    return result;
+}
+
+// The factory names of the two child execution states.
+extern BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes;   // BGSProcedureUseIdleMarkerExecState's
+extern BSFixedString BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;   // BGSProcedureSitSleepExecState's
+
+// The child execution states a patrol runs at an idle marker or a bed.  src: PC_PDB_2019 (field types)
+class BGSProcedureUseIdleMarkerExecState : public IProcedureTreeExecState {
+};
+class BGSProcedureSitSleepExecState : public IProcedureTreeExecState {
+};
+
+// Ties an item type to its interface.  src: PC_PDB_2019 (base class)
+template <class T, class Base>
+class BGSTypedItem : public Base {
+};
+
+// A package data reference (32 bytes; members not modelled).  src: PC_PDB_2019 (field type)
+class BGSPackageDataRef {
+public:
+    void* unresolved_00;
+    void* unresolved_08;
+    void* unresolved_10;
+    void* unresolved_18;
+};
+
+// The patrol procedure's execution state.  src: PC_PDB_2019 (class layout), 0x80 bytes
+class BGSProcedurePatrolExecState : public BGSTypedItem<BGSProcedurePatrolExecState, IProcedureTreeExecState> {
+public:
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData);
+
+    float fStandardPatrolPointRadius;
+    PatrolActorPackageData* pPatrolData;
+    BGSProcedureUseIdleMarkerExecState* pUseIdleMarkerExecState;
+    BGSProcedureSitSleepExecState* pSitSleepExecState;
+    BGSPackageDataRef FurnTarget;
+    BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount> spPathRequest;
+    BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount> spNextPathRequest;
+    BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spNextPath;
+    BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount> spToOneAheadMarkerPathRequest;
+    BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount> spOneToTwoAheadMarkerPathRequest;
+    BSTSmartPointer<BSActorPathingMessageQueue, BSTSmartPointerIntrusiveRefCount> spBuildingNextPathQueue;
+    bool bPathThroughMarker;
+    bool bCompleted;
+    bool bInitInFlight;
+};
+
+// src: PC_PDB_2019 0x1406f0750
+void BGSProcedurePatrolExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData)
+{
+    AutoMemContext memContext(MEM_CONTEXT_UNRESOLVED_70, false, nullptr, 0);
+    unresolved_10();
+
+    apLoadGameBuffer->LoadDataEndian(&fStandardPatrolPointRadius, 4, 4);
+    pPatrolData = new PatrolActorPackageData;
+    ActorPackageLoadFormBuffer ploadBuffer(apLoadGameBuffer);
+    pPatrolData->LoadGame(&ploadBuffer);
+
+    bool buseIdleMarkerState;
+    apLoadGameBuffer->LoadDataEndian(&buseIdleMarkerState, 1, 1);
+    if (buseIdleMarkerState) {
+        pUseIdleMarkerExecState = static_cast<BGSProcedureUseIdleMarkerExecState*>(CreateExecState(BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes));
+        pUseIdleMarkerExecState->LoadGame(apLoadGameBuffer, apCustomData);
+    }
+
+    bool bsitSleepExecState;
+    apLoadGameBuffer->LoadDataEndian(&bsitSleepExecState, 1, 1);
+    if (bsitSleepExecState) {
+        pSitSleepExecState = static_cast<BGSProcedureSitSleepExecState*>(CreateExecState(BGSTypedItem_TypeName_BGSProcedureSitSleepExecState));
+        pSitSleepExecState->LoadGame(apLoadGameBuffer, apCustomData);
+    }
+
+    PathingStreamLoadGame stream(apLoadGameBuffer);
+    BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount> sprequest;
+    BSPathingStreamRead::Read(stream, sprequest);
+    spPathRequest = sprequest;
+
+    apLoadGameBuffer->LoadDataEndian(&bPathThroughMarker, 1, 1);
+    apLoadGameBuffer->LoadDataEndian(&bCompleted, 1, 1);
+    apLoadGameBuffer->LoadDataEndian(&bInitInFlight, 1, 1);
+
+    spNextPathRequest = nullptr;
+    spNextPath = nullptr;
+    spToOneAheadMarkerPathRequest = nullptr;
+    spOneToTwoAheadMarkerPathRequest = nullptr;
+    spBuildingNextPathQueue = nullptr;
+
+    BSPathingStreamRead::Read(stream, sprequest);
+    spNextPathRequest = sprequest;
+    BSPathingStreamRead::Read(stream, spNextPath);
+    BSPathingStreamRead::Read(stream, sprequest);
+    spToOneAheadMarkerPathRequest = sprequest;
+    BSPathingStreamRead::Read(stream, sprequest);
+    spOneToTwoAheadMarkerPathRequest = sprequest;
+
+    if (!spNextPath.get() && (spNextPathRequest.get() || spToOneAheadMarkerPathRequest.get() || spOneToTwoAheadMarkerPathRequest.get())) {
+        spBuildingNextPathQueue = new BSActorPathingMessageQueue;
+        if (spNextPathRequest.get())
+            GetPathManager().BuildPath(spNextPathRequest, spBuildingNextPathQueue, true);
+        if (spToOneAheadMarkerPathRequest.get())
+            GetPathManager().BuildPath(spToOneAheadMarkerPathRequest, spBuildingNextPathQueue, true);
+        if (spOneToTwoAheadMarkerPathRequest.get())
+            GetPathManager().BuildPath(spOneToTwoAheadMarkerPathRequest, spBuildingNextPathQueue, true);
+    }
+}
+}   // namespace ns_BGSProcedurePatrolExecState_LoadGame
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1406f1d20
 namespace ns_BSTArray_BSPathingLocation_BSScrapArrayAllocator_Add_BGSProcedurePatrol_2 {
@@ -2713,63 +2814,3 @@ uint32_t BSTArray<BSPathingLocation, BSScrapArrayAllocator>::Add(const BSPathing
     return index;
 }
 }   // namespace ns_BSTArray_BSPathingLocation_BSScrapArrayAllocator_Add_BGSProcedurePatrol_2
-
-// @f4 0x1406f1e80
-namespace ns_BSTDerivedCreator_BGSProcedurePatrol_IProcedure_Create {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray
-{
-    UnkArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct UnkList
-{
-    UnkList() { unk18 = false; }
-
-    UnkArray unk00;
-    bool unk18;
-};
-
-class BGSProcedureBase
-{
-public:
-    void* operator new(size_t size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
-    }
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : unk28(0), unk30(0) {}
-    virtual ~BGSProcedureBase();
-
-    UnkList unk08;
-    uint32_t unk28;
-    uint64_t unk30;
-};
-
-class BGSProcedurePatrol : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedurePatrol();
-};
-
-BGSProcedureBase* BSTDerivedCreator_BGSProcedurePatrol_IProcedure_Create()
-{
-    return new BGSProcedurePatrol();
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedurePatrol_IProcedure_Create

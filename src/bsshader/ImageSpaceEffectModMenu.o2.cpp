@@ -200,7 +200,7 @@ void ImageSpaceShaderParam_ResizeConstantGroup(ShaderPass*, unsigned textures, u
 
 void ImageSpaceEffect_SetEffectCount(ImageEffect*, unsigned passCount);
 void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(RenderTargets*, unsigned count);
-void ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(ImageEffect*, unsigned index, ImageEffectBase& shader, ShaderPass* pass, unsigned flags);
+void ImageSpaceEffect_SetEffect(ImageEffect*, unsigned index, ImageEffectBase& shader, ShaderPass* pass, unsigned flags);
 
 
 static inline ShaderPass* NewShaderPass() {
@@ -230,11 +230,11 @@ void ImageSpaceTexture_SetTextureRenderTarget(RenderTarget*,int);
 void ImageSpaceTexture_SetTextureDepthBuffer(RenderTarget*,int);
 void ImageSpaceTexture_SetClampMode(RenderTarget*,unsigned);
 void ImageSpaceTexture_SetFilterMode(RenderTarget*,unsigned);
-void ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(ImageEffect*,unsigned,unsigned,unsigned);
-void ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_3(ImageEffect*,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned);
-void ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_4(ImageEffect*, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned);
-void ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_2(ImageEffect*, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned);
-void ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(ImageEffect*, unsigned, unsigned, unsigned, unsigned, unsigned);
+void ImageSpaceEffect_SetEffectInputs(ImageEffect*,unsigned,unsigned,unsigned);
+void ImageSpaceEffect_SetEffectInputs_4(ImageEffect*,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned);
+void ImageSpaceEffect_SetEffectInputs_5(ImageEffect*, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned);
+void ImageSpaceEffect_SetEffectInputs_3(ImageEffect*, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned);
+void ImageSpaceEffect_SetEffectInputs_2(ImageEffect*, unsigned, unsigned, unsigned, unsigned, unsigned);
 void ImageSpaceEffectModMenu_Setup(ImageEffect* effect, ImageManager* manager) {
     ImageSpaceEffect_SetEffectCount(effect, 2);
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&effect->targets, 6);
@@ -269,8 +269,8 @@ void ImageSpaceEffectModMenu_Setup(ImageEffect* effect, ImageManager* manager) {
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(0, pass);
-        ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_3(effect, 0, 1, 2, 3, 4, 0, 0, 0, 0);
-        ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 0, *shader, pass, 5);
+        ImageSpaceEffect_SetEffectInputs_4(effect, 0, 1, 2, 3, 4, 0, 0, 0, 0);
+        ImageSpaceEffect_SetEffect(effect, 0, *shader, pass, 5);
     }
     {
         ShaderPass* pass = NewShaderPass();
@@ -278,8 +278,8 @@ void ImageSpaceEffectModMenu_Setup(ImageEffect* effect, ImageManager* manager) {
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(1, pass);
-        ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_4(effect, 1, 1, 2, 3, 4, 5, 0, 0, 0, 0, 0);
-        ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 1, *shader, pass, 0);
+        ImageSpaceEffect_SetEffectInputs_5(effect, 1, 1, 2, 3, 4, 5, 0, 0, 0, 0, 0);
+        ImageSpaceEffect_SetEffect(effect, 1, *shader, pass, 0);
     }
 }
 }   // namespace ns_ImageSpaceEffectModMenu_Setup
@@ -311,7 +311,7 @@ extern bool ImageSpaceEffectModMenu_UsePowerArmorColor, ImageSpaceEffectModMenu_
 extern float ImageSpaceEffectModMenu_fTime;
 extern void ImageSpaceTexture_SetFilterMode(Texture *, unsigned);
 extern int ImageSpaceTexture_GetRenderTarget(Texture *);
-extern void ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(Shader *, unsigned, float, float, float, float);
+extern void ImageSpaceShaderParam_SetPixelConstant_2(Shader *, unsigned, float, float, float, float);
 
 extern float fModMenuEffectPAColorR_uValue_str, fModMenuEffectPAColorG_uValue_str, fModMenuEffectPAColorB_uValue_str;
 extern float fModMenuEffectColorR_uValue_str, fModMenuEffectColorG_uValue_str, fModMenuEffectColorB_uValue_str;
@@ -338,17 +338,17 @@ bool ImageSpaceEffectModMenu_UpdateParams(ImageSpaceEffectModMenu *effect) {
                         powf(fModMenuEffectHighlightPAColorB_uValue_str, 2.2f))
                 : Color(powf(fModMenuEffectHighlightColorR_uValue_str, 2.2f), powf(fModMenuEffectHighlightColorG_uValue_str, 2.2f),
                         powf(fModMenuEffectHighlightColorB_uValue_str, 2.2f));
-  ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(first, 0, foreground.r, foreground.g, foreground.b, 1.0f);
-  ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(first, 1, background.r, background.g, background.b, 1.0f);
-  ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(first, 2, ImageSpaceEffectModMenu_fTime, ImageSpaceEffectModMenu_bHighlightAll ? 1.0f : 0.0f,
+  ImageSpaceShaderParam_SetPixelConstant_2(first, 0, foreground.r, foreground.g, foreground.b, 1.0f);
+  ImageSpaceShaderParam_SetPixelConstant_2(first, 1, background.r, background.g, background.b, 1.0f);
+  ImageSpaceShaderParam_SetPixelConstant_2(first, 2, ImageSpaceEffectModMenu_fTime, ImageSpaceEffectModMenu_bHighlightAll ? 1.0f : 0.0f,
                 ImageSpaceEffectModMenu_bPulse ? 0.0f : 1.0f, 0.0f);
-  ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(first, 3, dx, dy, 0.0f, 0.0f);
+  ImageSpaceShaderParam_SetPixelConstant_2(first, 3, dx, dy, 0.0f, 0.0f);
   Shader *second = effect->shaders[1];
-  ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(second, 0, foreground.r, foreground.g, foreground.b, 1.0f);
-  ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(second, 1, background.r, background.g, background.b, 1.0f);
-  ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(second, 2, ImageSpaceEffectModMenu_fTime, ImageSpaceEffectModMenu_bHighlightAll ? 1.0f : 0.0f,
+  ImageSpaceShaderParam_SetPixelConstant_2(second, 0, foreground.r, foreground.g, foreground.b, 1.0f);
+  ImageSpaceShaderParam_SetPixelConstant_2(second, 1, background.r, background.g, background.b, 1.0f);
+  ImageSpaceShaderParam_SetPixelConstant_2(second, 2, ImageSpaceEffectModMenu_fTime, ImageSpaceEffectModMenu_bHighlightAll ? 1.0f : 0.0f,
                 ImageSpaceEffectModMenu_bScanlines ? 0.0f : 1.0f, ImageSpaceEffectModMenu_LoadingMenu ? 1.0f : 0.0f);
-  ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(second, 3, dx, dy, 0.0f, 0.0f);
+  ImageSpaceShaderParam_SetPixelConstant_2(second, 3, dx, dy, 0.0f, 0.0f);
   return true;
 }
 }   // namespace ns_ImageSpaceEffectModMenu_UpdateParams
@@ -367,17 +367,17 @@ void ImageSpaceEffectModMenu::ReturnTextures()
 }   // namespace ns_ImageSpaceEffectModMenu_ReturnTextures
 
 // @f4 0x142890a90
-namespace ns_lambda_4b4ee6bf_ctor {
+namespace ns_ImageSpaceEffectModMenu_lambda_4b4ee6bf_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_4b4ee6bf_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* ImageSpaceEffectModMenu_lambda_4b4ee6bf_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_4b4ee6bf_ctor
+}   // namespace ns_ImageSpaceEffectModMenu_lambda_4b4ee6bf_ctor
 
 // @f4 0x142890aa0
-namespace ns_lambda_4b4ee6bf_operator_call {
+namespace ns_ImageSpaceEffectModMenu_lambda_4b4ee6bf_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -388,46 +388,46 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_23;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
-void BSResource_Streamer_RescheduleEntry_TES_2(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_4b4ee6bf_operator_call(HandleOwner* owner, void** handle)
+bool ImageSpaceEffectModMenu_lambda_4b4ee6bf_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_TES_2((char*)BSTSingletonSDMBase_pinstanceS_23 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_4b4ee6bf_operator_call
+}   // namespace ns_ImageSpaceEffectModMenu_lambda_4b4ee6bf_operator_call
 
 // @f4 0x142890b30
-namespace ns_lambda_2f188e25_operator_call {
+namespace ns_ImageSpaceEffectModMenu_lambda_2f188e25_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_2f188e25_operator_call(void*, void** handle)
+bool ImageSpaceEffectModMenu_lambda_2f188e25_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_2f188e25_operator_call
+}   // namespace ns_ImageSpaceEffectModMenu_lambda_2f188e25_operator_call
 
 // @f4 0x142890b50
-namespace ns_lambda_2f188e25_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_ImageSpaceEffectModMenu_lambda_2f188e25_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_2f188e25_helper_func_cdecl(void* apArg)
+bool ImageSpaceEffectModMenu_lambda_2f188e25_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_2f188e25_helper_func_cdecl
+}   // namespace ns_ImageSpaceEffectModMenu_lambda_2f188e25_helper_func_cdecl
 
 // @f4 0x142890b80
 namespace ns_ImageSpaceEffectModMenu_scalar_deleting_dtor {

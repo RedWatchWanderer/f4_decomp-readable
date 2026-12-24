@@ -11,7 +11,7 @@
 
 // src: PC_PDB_2019 0x142799b60 (function name, parameter and local names)
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_5fc1c900_vftable[];   // CachedErrorMessageImpl<lambda_5fc1c9001ae0709cbafcd7e84095aa10> vtable
 
 // src: PC_PDB_2019 0x141b10830
@@ -31,8 +31,8 @@ namespace BSContainer
 
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 

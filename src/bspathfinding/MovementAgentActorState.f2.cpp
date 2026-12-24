@@ -200,7 +200,7 @@ public:
     STATE eState;                       // 0x58
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2;    // NiPoint3::ZERO (no map name)
+extern const NiPoint3 NiPoint3_ZERO;    // NiPoint3::ZERO (no map name)
 extern const float real_40490fdb;       // pi (no map name)
 extern const float real_c0490fdb;       // -pi (no map name)
 extern const float real_40c90fdb;       // 2 pi (no map name)
@@ -220,7 +220,7 @@ inline float BSAngleWrap(float afAngle)
 void MovementAgentActorState::ComputeOutputAngle(const NiPoint3A& arTargetAngle_WS, NiPoint3A& arOutputAngle_WS)
 {
     arOutputAngle_WS = arTargetAngle_WS;
-    NiPoint3A lastFrameOrientation_WS = NiPoint3_ZERO_2;
+    NiPoint3A lastFrameOrientation_WS = NiPoint3_ZERO;
     pMovementState->DoGetEulerAngles(lastFrameOrientation_WS);
     float fDeltaAngle = BSAngleWrap(arTargetAngle_WS.z - lastFrameOrientation_WS.z);
 

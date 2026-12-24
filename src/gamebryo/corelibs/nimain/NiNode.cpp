@@ -12,7 +12,9 @@
 #include <type_traits>
 #include <new>
 #include <cstdint>
+#include <windows.h>
 #include "BSTArray.h"
+#include "BSSpinLock.h"
 
 // @f4 0x141b984c0
 namespace ns_NiNode_CopyMembers {
@@ -46,7 +48,7 @@ virtual void slot23();
 virtual void slot24();
 virtual void slot25();
 virtual Child* CreateClone(Clone*);};
-struct Array {void* vtable;Child** data;unsigned short capacity,size,occupied,growth;void NiTArray_SetSize_TESObjectCELL(unsigned);};
+struct Array {void* vtable;Child** data;unsigned short capacity,size,occupied,growth;void NiTArray_SetSize_NiAVObject_NiTNewInterface(unsigned);};
 struct Object:Child {
 virtual void slot27();
 virtual void slot28();
@@ -123,7 +125,7 @@ void* field108;
 void* field110;
 void* field118;
 Array children;void NiAVObject_CopyMembers(Object*,Clone*);void NiNode_CopyMembers(Object*,Clone*);};
-void Object::NiNode_CopyMembers(Object* destination,Clone* clone){NiAVObject_CopyMembers(destination,clone);destination->children.NiTArray_SetSize_TESObjectCELL(children.size);for(unsigned i=0;i<children.size;++i){Child* child=children.data[i];if(child){Child* result=child->CreateClone(clone);destination->SetChild(i,result);}}}
+void Object::NiNode_CopyMembers(Object* destination,Clone* clone){NiAVObject_CopyMembers(destination,clone);destination->children.NiTArray_SetSize_NiAVObject_NiTNewInterface(children.size);for(unsigned i=0;i<children.size;++i){Child* child=children.data[i];if(child){Child* result=child->CreateClone(clone);destination->SetChild(i,result);}}}
 }   // namespace ns_NiNode_CopyMembers
 
 // @f4 0x141b98560
@@ -291,7 +293,7 @@ template <class T>
 class NiTObjectArray
 {
 public:
-    void NiTArray_SetSize_TESObjectCELL(uint32_t size);   // sets the array's size
+    void NiTArray_SetSize_NiAVObject_NiTNewInterface(uint32_t size);   // sets the array's size
 
     unsigned char unknown000[0x18];
 };
@@ -355,7 +357,7 @@ void NiNode::LinkObject(NiStream& stream)
     uint32_t count = stream.NiStream_GetNumberOfLinkIDs();
     if (count)
     {
-        children.NiTArray_SetSize_TESObjectCELL(count);
+        children.NiTArray_SetSize_NiAVObject_NiTNewInterface(count);
         for (uint32_t i = 0; i < count; ++i)
         {
             NiAVObject* child = static_cast<NiAVObject*>(stream.NiStream_GetObjectFromLinkID());
@@ -747,7 +749,7 @@ struct Object
 };
 
 extern void* NiNode_vftable[];
-extern void* NiTArray_vftable[];
+extern void* NiTArray_vftable_NiAVObject_NiTNewInterface[];
 void NiNode_DetachAllChildren();
 void NiTNewInterface_NiPointer_NiAVObject_Deallocate(unsigned __int64);
 void NiAVObject_dtor(Object*);
@@ -757,7 +759,7 @@ void NiNode_dtor(Object* apThis)
 	apThis->pVtable = NiNode_vftable;
 	NiNode_DetachAllChildren();
 	unsigned __int64 v0 = apThis->u128;
-	apThis->pVtable120 = NiTArray_vftable;
+	apThis->pVtable120 = NiTArray_vftable_NiAVObject_NiTNewInterface;
 	NiTNewInterface_NiPointer_NiAVObject_Deallocate(v0);
 	NiAVObject_dtor(apThis);
 }
@@ -806,7 +808,7 @@ void NiNode_InsertChildAt(uint64_t arg1, uint32_t arg2, uint64_t arg3)
 }   // namespace ns_NiNode_InsertChildAt
 
 // @f4 0x141b98b60
-namespace ns_NiNode_DetachChild_NiAVObject {
+namespace ns_NiNode_DetachChild {
 typedef uint64_t (*MemberCallback141b98b60_15)(uint64_t, uint64_t, uint64_t);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -818,7 +820,7 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiNode_DetachChild_NiAVObject(uint64_t arg1, uint64_t arg2)
+uint64_t NiNode_DetachChild(uint64_t arg1, uint64_t arg2)
 {
     uint64_t outputValue1;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(arg1);
@@ -838,10 +840,10 @@ uint64_t NiNode_DetachChild_NiAVObject(uint64_t arg1, uint64_t arg2)
         }
     }
 }
-}   // namespace ns_NiNode_DetachChild_NiAVObject
+}   // namespace ns_NiNode_DetachChild
 
 // @f4 0x141b98ba0
-namespace ns_NiNode_DetachChild_NiAVObject_NiPointer_NiAVObject {
+namespace ns_NiNode_DetachChild_NiPointer {
 struct NiAVObject_141b98ba0 {
     virtual void unk00();
     virtual void unk08();
@@ -899,7 +901,7 @@ struct NiPointerConv_141b98ba0 {
 };
 
 extern "C" void NiAVObject_DetachParent(NiAVObject_141b98ba0* object);
-extern "C" void NiTArray_RemoveAt_NiNode(void* context, NiAVObject_141b98ba0** result, uint32_t index);
+extern "C" void NiTArray_RemoveAt_NiAVObject_NiTNewInterface(void* context, NiAVObject_141b98ba0** result, uint32_t index);
 extern "C" void NiAVObject_SetScenegraphChange(NiNode_141b98ba0* self);
 
 // src: PC_PDB_2019 0x141b98ba0
@@ -917,7 +919,7 @@ void DetachChild_141b98ba0(NiNode_141b98ba0* self, NiAVObject_141b98ba0* target,
             NiAVObject_DetachParent(child);
 
             NiPointerConv_141b98ba0 removed;
-            NiTArray_RemoveAt_NiNode(&self->unk120, &removed.m_pObject, index);
+            NiTArray_RemoveAt_NiAVObject_NiTNewInterface(&self->unk120, &removed.m_pObject, index);
             if (removed && _InterlockedDecrement(&removed->refCount) == 0)
                 removed->unk08();
 
@@ -950,10 +952,10 @@ void DetachChild_141b98ba0(NiNode_141b98ba0* self, NiAVObject_141b98ba0* target,
             old->unk08();
     }
 }
-}   // namespace ns_NiNode_DetachChild_NiAVObject_NiPointer_NiAVObject
+}   // namespace ns_NiNode_DetachChild_NiPointer
 
 // @f4 0x141b98cb0
-namespace ns_NiNode_DetachChildAt_u_int {
+namespace ns_NiNode_DetachChildAt {
 typedef uint64_t (*MemberCallback141b98cb0_15)(uint64_t, uint64_t, uint64_t);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -965,7 +967,7 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiNode_DetachChildAt_u_int(uint64_t arg1, uint64_t arg2)
+uint64_t NiNode_DetachChildAt(uint64_t arg1, uint64_t arg2)
 {
     uint64_t outputValue1;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(arg1);
@@ -985,7 +987,7 @@ uint64_t NiNode_DetachChildAt_u_int(uint64_t arg1, uint64_t arg2)
         }
     }
 }
-}   // namespace ns_NiNode_DetachChildAt_u_int
+}   // namespace ns_NiNode_DetachChildAt
 
 // @f4 0x141b98df0
 namespace ns_NiNode_DetachAllChildren {
@@ -1129,7 +1131,7 @@ void NiNode::DetachAllChildren() {
 }   // namespace ns_NiNode_DetachAllChildren
 
 // @f4 0x141b98ea0
-namespace ns_NiNode_SetAt_u_int_NiAVObject {
+namespace ns_NiNode_SetAt {
 typedef uint64_t (*MemberCallback141b98ea0_15)(uint64_t, uint64_t, uint64_t, uint64_t);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -1141,7 +1143,7 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiNode_SetAt_u_int_NiAVObject(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t NiNode_SetAt(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     uint64_t outputValue1;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(arg1);
@@ -1161,10 +1163,10 @@ uint64_t NiNode_SetAt_u_int_NiAVObject(uint64_t arg1, uint64_t arg2, uint64_t ar
         }
     }
 }
-}   // namespace ns_NiNode_SetAt_u_int_NiAVObject
+}   // namespace ns_NiNode_SetAt
 
 // @f4 0x141b98ee0
-namespace ns_NiNode_SetAt_u_int_NiAVObject_NiPointer_NiAVObject {
+namespace ns_NiNode_SetAt_NiPointer {
 struct NiNode;
 
 struct NiAVObject {
@@ -1233,7 +1235,7 @@ public:
     inline operator T*() const { return m_pObject; }
 };
 
-void NiTArray_SetSize_TESObjectCELL(void*, unsigned int);
+void NiTArray_SetSize_NiAVObject_NiTNewInterface(void*, unsigned int);
 void NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(void*, unsigned int, void*);
 void NiAVObject_AttachParent(NiAVObject*, const NiNode*);
 void NiAVObject_SetScenegraphChange(const NiNode*);
@@ -1249,7 +1251,7 @@ struct NiTArray {
 
     inline void SetAtGrow(unsigned int index, NiAVObject** elem) {
         if (index >= m_usSize) {
-            NiTArray_SetSize_TESObjectCELL(this, m_usPad + index);
+            NiTArray_SetSize_NiAVObject_NiTNewInterface(this, m_usPad + index);
         }
         NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(this, index, elem);
     }
@@ -1258,7 +1260,7 @@ struct NiTArray {
 struct NiNode : public NiAVObject {
     NiTArray m_kChildren;
 
-    virtual void NiNode_SetAt_u_int_NiAVObject_NiPointer_NiAVObject(unsigned int i, NiAVObject* pkChild, NiPointer<NiAVObject>& aspAVObject) const;
+    virtual void NiNode_SetAt_NiPointer(unsigned int i, NiAVObject* pkChild, NiPointer<NiAVObject>& aspAVObject) const;
 };
 
 static inline void IncRef(NiAVObject* p)
@@ -1278,7 +1280,7 @@ static inline void DecRef(NiAVObject* p)
     }
 }
 
-void NiNode::NiNode_SetAt_u_int_NiAVObject_NiPointer_NiAVObject(unsigned int i, NiAVObject* pkChild, NiPointer<NiAVObject>& aspAVObject) const
+void NiNode::NiNode_SetAt_NiPointer(unsigned int i, NiAVObject* pkChild, NiPointer<NiAVObject>& aspAVObject) const
 {
     if (m_kChildren.m_usESize <= i) {
         if (pkChild != 0) {
@@ -1311,7 +1313,7 @@ void NiNode::NiNode_SetAt_u_int_NiAVObject_NiPointer_NiAVObject(unsigned int i, 
         DecRef(ptr2);
     }
 }
-}   // namespace ns_NiNode_SetAt_u_int_NiAVObject_NiPointer_NiAVObject
+}   // namespace ns_NiNode_SetAt_NiPointer
 
 // @f4 0x141b99060
 namespace ns_NiNode_PerformOp {
@@ -2795,14 +2797,14 @@ struct Parent
 };
 
 void NiAVObject_ProcessClone(Parent* parent, HashTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t*,const void*,uint32_t);
+void BSCRC32_GenerateCRC_uint64(uint32_t*,const void*,uint32_t);
 
 void NiNode_ProcessClone(Parent* parent, HashTable* table)
 {
     NiAVObject_ProcessClone(parent, table);
 
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, (const void*)((uint64_t)parent), 0);
+    BSCRC32_GenerateCRC_uint64(&hash, (const void*)((uint64_t)parent), 0);
 
     TableBucket* found = nullptr;
     if (table->buckets != nullptr)
@@ -2918,7 +2920,7 @@ template NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject> >
 // @f4 0x141b99ec0
 namespace ns_NiTObjectArray_NiPointer_NiAVObject_ctor {
 // src: New Vegas reference; FO4 target uses its address-specific name.
-extern void* NiTArray_vftable[];
+extern void* NiTArray_vftable_NiAVObject_NiTNewInterface[];
 extern void* NiTObjectArray_NiPointer_NiAVObject_vftable[];
 extern void** NiTNewInterface_NiPointer_NiAVObject_Allocate(unsigned int);
 struct ObjectArray {
@@ -2926,7 +2928,7 @@ struct ObjectArray {
  ObjectArray* NiTObjectArray_NiPointer_NiAVObject_ctor(unsigned int maxSize, unsigned int growBy);
 };
 ObjectArray* ObjectArray::NiTObjectArray_NiPointer_NiAVObject_ctor(unsigned int maxSize, unsigned int growBy) {
- vtable=NiTArray_vftable;
+ vtable=NiTArray_vftable_NiAVObject_NiTNewInterface;
  capacity=(unsigned short)maxSize; growth=(unsigned short)growBy; size=0; count=0;
  if(capacity>0) data=NiTNewInterface_NiPointer_NiAVObject_Allocate(capacity); else data=0;
  vtable=NiTObjectArray_NiPointer_NiAVObject_vftable;
@@ -2935,11 +2937,11 @@ ObjectArray* ObjectArray::NiTObjectArray_NiPointer_NiAVObject_ctor(unsigned int 
 }   // namespace ns_NiTObjectArray_NiPointer_NiAVObject_ctor
 
 // @f4 0x141b99f60
-namespace ns_NiTArray_scalar_deleting_dtor_NiNode {
+namespace ns_NiTArray_scalar_deleting_dtor_NiAVObject_NiTNewInterface {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t NiTArray_vftable[];
+extern uint8_t NiTArray_vftable_NiAVObject_NiTNewInterface[];
 void NiTNewInterface_NiPointer_NiAVObject_Deallocate(void* ptr);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
@@ -2952,22 +2954,22 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* NiTArray_scalar_deleting_dtor_NiNode(void** self, uint32_t flags) {
-    self[0] = NiTArray_vftable;
+void* NiTArray_scalar_deleting_dtor_NiAVObject_NiTNewInterface(void** self, uint32_t flags) {
+    self[0] = NiTArray_vftable_NiAVObject_NiTNewInterface;
     NiTNewInterface_NiPointer_NiAVObject_Deallocate(self[1]);
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_NiTArray_scalar_deleting_dtor_NiNode
+}   // namespace ns_NiTArray_scalar_deleting_dtor_NiAVObject_NiTNewInterface
 
 // @f4 0x141b99fd0
 namespace ns_NiTObjectArray_NiPointer_NiAVObject_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t NiTArray_vftable[];
+extern uint8_t NiTArray_vftable_NiAVObject_NiTNewInterface[];
 void NiTNewInterface_NiPointer_NiAVObject_Deallocate(void* ptr);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
@@ -2981,7 +2983,7 @@ static inline void HeapFree(void* ptr) {
 }
 
 void* NiTObjectArray_NiPointer_NiAVObject_scalar_deleting_dtor(void** self, uint32_t flags) {
-    self[0] = NiTArray_vftable;
+    self[0] = NiTArray_vftable_NiAVObject_NiTNewInterface;
     NiTNewInterface_NiPointer_NiAVObject_Deallocate(self[1]);
     if (flags & 1) {
         HeapFree(self);
@@ -3081,7 +3083,7 @@ struct StringArray
     virtual ~StringArray();
     char** data;
     unsigned short capacity, size, occupied, growth;
-    void NiTArray_SetSize_TESObjectCELL(unsigned int capacity);
+    void NiTArray_SetSize_NiAVObject_NiTNewInterface(unsigned int capacity);
     void NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(unsigned int index, char*& element);
     unsigned int NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_Add(char*& element);
 };
@@ -3091,14 +3093,14 @@ unsigned int StringArray::NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointe
 {
     unsigned int index = size;
     if (index >= capacity)
-        NiTArray_SetSize_TESObjectCELL(index + growth);
+        NiTArray_SetSize_NiAVObject_NiTNewInterface(index + growth);
     NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(index, element);
     return index;
 }
 }   // namespace ns_NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_Add
 
 // @f4 0x141b9a120
-namespace ns_NiTArray_AddFirstEmpty_NiPointer_NiAVObject {
+namespace ns_NiTArray_AddFirstEmpty_NiAVObject {
 // The base of Gamebryo's reference-counted objects.  src: RTTI
 class NiRefObject {
 public:
@@ -3227,7 +3229,7 @@ unsigned int NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObjec
     SetAt(index, element);
     return index;
 }
-}   // namespace ns_NiTArray_AddFirstEmpty_NiPointer_NiAVObject
+}   // namespace ns_NiTArray_AddFirstEmpty_NiAVObject
 
 // @f4 0x141b9a200
 namespace ns_NiNode_GetRTTI {
@@ -3327,7 +3329,7 @@ unsigned int NiAVObjectArray::InsertAt(unsigned int uiIndex, const NiPointer<NiA
 }   // namespace ns_NiTArray_InsertAt
 
 // @f4 0x141b9a330
-namespace ns_NiTArray_RemoveAll_NiNode {
+namespace ns_NiTArray_RemoveAll_NiAVObject_NiTNewInterface {
 // Reference-counted base object; slot 1 of its vtable is the self-delete entry.
 struct UnkRefObject {
     virtual void Unk00();
@@ -3349,8 +3351,8 @@ struct UnkPointerArray {
     uint16_t growBy;        // 0x14
 };
 
-// NiTArray_RemoveAll_NiNode: releases every element, then marks the array empty.
-void NiTArray_RemoveAll_NiNode(UnkPointerArray* self) {
+// NiTArray_RemoveAll_NiAVObject_NiTNewInterface: releases every element, then marks the array empty.
+void NiTArray_RemoveAll_NiAVObject_NiTNewInterface(UnkPointerArray* self) {
     for (uint16_t i = 0; i < self->size; ++i) {
         UnkRefObject* item = self->data[i];
         if (item) {
@@ -3362,10 +3364,10 @@ void NiTArray_RemoveAll_NiNode(UnkPointerArray* self) {
     self->size = 0;
     self->growBy = 0;
 }
-}   // namespace ns_NiTArray_RemoveAll_NiNode
+}   // namespace ns_NiTArray_RemoveAll_NiAVObject_NiTNewInterface
 
 // @f4 0x141b9a390
-namespace ns_NiTArray_RemoveAt_NiNode {
+namespace ns_NiTArray_RemoveAt_NiAVObject_NiTNewInterface {
 class NiRefObject
 {
 public:
@@ -3436,7 +3438,7 @@ public:
 class NiTArrayAV
 {
 public:
-    NiPointer NiTArray_RemoveAt_NiNode(uint32_t index) throw();
+    NiPointer NiTArray_RemoveAt_NiAVObject_NiTNewInterface(uint32_t index) throw();
 
     void* vtable;        // 0x00
     NiPointer* base;     // 0x08
@@ -3446,7 +3448,7 @@ public:
     uint16_t growBy;     // 0x16
 };
 
-NiPointer NiTArrayAV::NiTArray_RemoveAt_NiNode(uint32_t index) throw()
+NiPointer NiTArrayAV::NiTArray_RemoveAt_NiAVObject_NiTNewInterface(uint32_t index) throw()
 {
     if (index >= size)
         return NiPointer();
@@ -3462,7 +3464,7 @@ NiPointer NiTArrayAV::NiTArray_RemoveAt_NiNode(uint32_t index) throw()
 
     return element;
 }
-}   // namespace ns_NiTArray_RemoveAt_NiNode
+}   // namespace ns_NiTArray_RemoveAt_NiAVObject_NiTNewInterface
 
 // @f4 0x141b9a460
 namespace ns_NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt {
@@ -3502,9 +3504,9 @@ public:
 };
 
 extern "C" {
-    extern unsigned int NiTArray_local_static_guard;
-    extern NiPointer<NiAVObject> NiTArray_tcmp;
-    void atexit_NiTArray_tcmp_NiNode();
+    extern unsigned int NiTArray_local_static_guard_NiAVObject_NiTNewInterface;
+    extern NiPointer<NiAVObject> NiTArray_tcmp_NiAVObject_NiTNewInterface;
+    void atexit_NiTArray_tcmp_NiAVObject_NiTNewInterface();
     int atexit_atonexit(void (*)());
 }
 
@@ -3528,19 +3530,19 @@ public:
 // src: PC_PDB_2019 0x141b9a460
 void NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject> > >::SetAt(unsigned int uiIndex, const NiPointer<NiAVObject>& element)
 {
-    if (!(NiTArray_local_static_guard & 1)) {
-        NiTArray_local_static_guard |= 1;
-        NiTArray_tcmp.m_pObject = 0;
-        atexit_atonexit(atexit_NiTArray_tcmp_NiNode);
+    if (!(NiTArray_local_static_guard_NiAVObject_NiTNewInterface & 1)) {
+        NiTArray_local_static_guard_NiAVObject_NiTNewInterface |= 1;
+        NiTArray_tcmp_NiAVObject_NiTNewInterface.m_pObject = 0;
+        atexit_atonexit(atexit_NiTArray_tcmp_NiAVObject_NiTNewInterface);
     }
     if (uiIndex >= m_usSize) {
         m_usSize = (unsigned short)(uiIndex + 1);
-        if (element != NiTArray_tcmp)
+        if (element != NiTArray_tcmp_NiAVObject_NiTNewInterface)
             ++m_usESize;
-    } else if (element != NiTArray_tcmp) {
-        if (m_pBase[uiIndex] == NiTArray_tcmp)
+    } else if (element != NiTArray_tcmp_NiAVObject_NiTNewInterface) {
+        if (m_pBase[uiIndex] == NiTArray_tcmp_NiAVObject_NiTNewInterface)
             ++m_usESize;
-    } else if (m_pBase[uiIndex] != NiTArray_tcmp) {
+    } else if (m_pBase[uiIndex] != NiTArray_tcmp_NiAVObject_NiTNewInterface) {
         --m_usESize;
     }
     m_pBase[uiIndex] = element;
@@ -3548,26 +3550,26 @@ void NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject> > >::
 }   // namespace ns_NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt
 
 // @f4 0x141b9a530
-namespace ns_NiTArray_SetAtGrow_NiNode {
+namespace ns_NiTArray_SetAtGrow_NiAVObject_NiTNewInterface {
 struct StringArray
 {
     virtual ~StringArray();
     char** data;
     unsigned short capacity, size, occupied, growth;
-    void NiTArray_SetSize_TESObjectCELL(unsigned int capacity);
+    void NiTArray_SetSize_NiAVObject_NiTNewInterface(unsigned int capacity);
     void NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(unsigned int index, char* const& element);
-    unsigned int NiTArray_SetAtGrow_NiNode(unsigned int index, char* const& element);
+    unsigned int NiTArray_SetAtGrow_NiAVObject_NiTNewInterface(unsigned int index, char* const& element);
 };
 
 // src: New Vegas growable array reference.
-unsigned int StringArray::NiTArray_SetAtGrow_NiNode(unsigned int index, char* const& element)
+unsigned int StringArray::NiTArray_SetAtGrow_NiAVObject_NiTNewInterface(unsigned int index, char* const& element)
 {
     if (index >= capacity)
-        NiTArray_SetSize_TESObjectCELL(index + growth);
+        NiTArray_SetSize_NiAVObject_NiTNewInterface(index + growth);
     NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(index, element);
     return index;
 }
-}   // namespace ns_NiTArray_SetAtGrow_NiNode
+}   // namespace ns_NiTArray_SetAtGrow_NiAVObject_NiTNewInterface
 
 // @f4 0x141b9a580
 namespace ns_NiAVObject_UpdateObjectControllers {
@@ -3649,20 +3651,35 @@ void ControlledObject::NiAVObject_UpdateObjectControllers(UpdateContext* a_conte
 }
 }   // namespace ns_NiAVObject_UpdateObjectControllers
 
+// @f4 0x142aeea10
+namespace ns_init_NiNode_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiNode_ms_RTTI;
+extern TypeInfo NiAVObject_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiNode type by name.  src: STRING "NiNode"
+void init_NiNode_ms_RTTI()
+{
+    NiRTTI_ctor(&NiNode_ms_RTTI, "NiNode", &NiAVObject_ms_RTTI);
+}
+}   // namespace ns_init_NiNode_ms_RTTI
+
 // @f4 0x142bfdfb0
-namespace ns_atexit_NiTArray_tcmp_NiNode {
+namespace ns_atexit_NiTArray_tcmp_NiAVObject_NiTNewInterface {
 struct RefObject
 {
     virtual ~RefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* NiTArray_tcmp;
+extern RefObject* NiTArray_tcmp_NiAVObject_NiTNewInterface;
 
-void atexit_NiTArray_tcmp_NiNode()
+void atexit_NiTArray_tcmp_NiAVObject_NiTNewInterface()
 {
-    RefObject* object = NiTArray_tcmp;
+    RefObject* object = NiTArray_tcmp_NiAVObject_NiTNewInterface;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }
-}   // namespace ns_atexit_NiTArray_tcmp_NiNode
+}   // namespace ns_atexit_NiTArray_tcmp_NiAVObject_NiTNewInterface

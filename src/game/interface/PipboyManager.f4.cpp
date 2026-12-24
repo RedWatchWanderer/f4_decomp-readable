@@ -1,5 +1,10 @@
 // Functions of game/interface/PipboyManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
+#include "BSTSingletonSDM.h"
+#include "BSUntypedPointerHandle_21_5.h"
 #include "Actor.h"
 #include "BSSpinLock.h"
 #include <cstdint>
@@ -7,6 +12,179 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "Setting.h"
+
+// @f4 0x140c1fd20
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+#pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
+namespace ns_PipboyManager_OnPipboyClosed {
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+
+// src: PDB 1.10.155 (BSShaderDataEmptyPath)
+extern const char str_empty[]; // shared empty string
+inline const BSFixedString& BSShaderDataEmptyPath()
+{
+    static BSFixedString empty(str_empty);
+    return empty;
+}
+
+// src: PDB 1.10.155 (enum UI_MESSAGE_TYPE)
+enum UI_MESSAGE_TYPE
+{
+    UI_MESSAGE_SHOW = 0
+};
+
+// src: PDB 1.10.155 (namespace InterfaceStrings: QSitWaitMenu)
+namespace InterfaceStrings
+{
+    // src: PC_PDB_2019 0x14204c270
+    const BSFixedString& QSitWaitMenu();
+}
+
+class UIMessageQueue;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+
+// src: PDB 1.10.155 (class UIMessageQueue: AddMessage)
+class UIMessageQueue : public BSTSingletonSDM<UIMessageQueue, BSTSingletonSDMOpStaticBuffer>
+{
+public:
+    // src: PC_PDB_2019 0x14204cb90
+    void AddMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeType);
+};
+
+class BGSSaveLoadManager;
+extern BGSSaveLoadManager* pSaveLoadManager;
+
+// src: PDB 1.10.155 (class BGSSaveLoadManager: QUEUED_TASK, QueueSaveLoadTask)
+class BGSSaveLoadManager : public BSTSingletonSDM<BGSSaveLoadManager, BSTSingletonSDMOpStaticBuffer>
+{
+public:
+    enum QUEUED_TASK
+    {
+        QT_SAVE = 1
+    };
+
+    // src: PC_PDB_2019 0x140cf1220
+    void QueueSaveLoadTask(QUEUED_TASK aeTask);
+};
+
+class TESObjectREFR;
+
+template <class THandleObj, class THandleBits>
+class BSPointerHandle : public THandleBits
+{
+public:
+    // Non-trivial copy: the handle passed by value to QueueFastTravel.
+    BSPointerHandle() {}
+    BSPointerHandle(const THandleBits& arOther) : THandleBits(arOther) {}
+    BSPointerHandle(const BSPointerHandle& arOther) : THandleBits(arOther) {}
+};
+
+// src: PDB 1.10.155 (class PlayerCharacter: QueueFastTravel)
+class PlayerCharacter
+{
+public:
+    // src: PC_PDB_2019 0x140e9d2c0
+    void QueueFastTravel(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > aMarker, bool abForce);
+};
+
+class TESCameraState
+{
+public:
+    unsigned int QID() const
+    {
+        return *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 0x20);
+    }
+};
+class PlayerCamera
+{
+public:
+    bool IsFreeRotation() const
+    {
+        const TESCameraState* state = CurrentState();
+        return state ? state->QID() >= 8 : false;
+    }
+    const TESCameraState* CurrentState() const
+    {
+        return *reinterpret_cast<TESCameraState* const*>(reinterpret_cast<const char*>(this) + 0x28);
+    }
+};
+
+// Engine singletons, timer counters, and invalid handle with no shared-map names (src: PDB 1.10.155)
+extern unsigned __int64 appTimer_uiLastTime;
+extern unsigned __int64 uiAutoSaveTime;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
+extern PlayerCharacter* pPlayer_2;
+
+class BGSNote;
+class BGSTerminal;
+
+// src: PC_PDB_2019 0x140c1fd20. PDB offsets while Inventory3DManager and the active event source are opaque.
+class PipboyManager
+{
+public:
+    void OnPipboyClosed();
+    void PlayItemAnimOnClose();
+
+protected:
+    void ClosedownPipboy();
+
+private:
+    typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > LocationHandle;
+    // The contiguous close-time fields at offsets 0x180 through 0x1A7.
+    struct PendingMenu
+    {
+        BGSNote* pHolotapeToLoad;
+        BGSTerminal* pTerminalToLoad;
+        BSFixedString strMenuToOpen;
+        BSFixedString strOpenAnimEvent;
+        BSFixedString strCloseAnimEvent;
+    };
+    PendingMenu& Pending()
+    {
+        return *reinterpret_cast<PendingMenu*>(reinterpret_cast<char*>(this) + 0x180);
+    }
+    LocationHandle& FastTravelLocation() { return *reinterpret_cast<LocationHandle*>(reinterpret_cast<char*>(this) + 0x1B8); }
+    bool& PipboyClosing() { return *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x1C7); }
+    bool& AutoSaveOnClose() { return *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x1E1); }
+};
+
+// src: PC_PDB_2019 0x140c1fd20
+void PipboyManager::OnPipboyClosed()
+{
+    ClosedownPipboy();
+    Pending().pHolotapeToLoad = 0;
+    Pending().pTerminalToLoad = 0;
+    Pending().strMenuToOpen = BSShaderDataEmptyPath();
+    Pending().strOpenAnimEvent = BSShaderDataEmptyPath();
+    Pending().strCloseAnimEvent = BSShaderDataEmptyPath();
+    PipboyClosing() = false;
+
+    UIMessageQueue& messages = *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+    messages.AddMessage(InterfaceStrings::QSitWaitMenu(), UI_MESSAGE_SHOW);
+
+    if (AutoSaveOnClose())
+    {
+        pSaveLoadManager->QueueSaveLoadTask(BGSSaveLoadManager::QT_SAVE);
+        uiAutoSaveTime = appTimer_uiLastTime;
+        AutoSaveOnClose() = false;
+    }
+
+    if (!BSTSingletonSDMBase_pinstanceS_PlayerCamera->IsFreeRotation())
+    {
+        PlayItemAnimOnClose();
+    }
+
+    if (!(FastTravelLocation() == BSUntypedPointerHandle_21_5_hNull))
+    {
+        pPlayer_2->QueueFastTravel(FastTravelLocation(), true);
+        FastTravelLocation() = BSUntypedPointerHandle_21_5_hNull;
+    }
+}
+}   // namespace ns_PipboyManager_OnPipboyClosed
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+#pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
 // @f4 0x140c20a20
 namespace ns_PipboyManager_RefreshPipboyRenderSurface {
@@ -52,7 +230,7 @@ struct UpdatePipboyGeometry {
 };
 
 extern "C" int BSVisit_TraverseScenegraphGeometries_lambda_500049ae(NiAVObject* object, const UpdatePipboyGeometry& update);
-extern const BSFixedString standardScreenGeomName_PipboyManager;
+extern const BSFixedString standardScreenGeomName;
 extern const BSFixedString stealthScreenGeomName;
 extern const BSFixedString strPipboyIMod;
 
@@ -90,7 +268,7 @@ void PipboyManager::RefreshPipboyRenderSurface() {
     const UpdatePipboyGeometry update = {invisible, hasStealthScreen};
     BSVisit_TraverseScenegraphGeometries_lambda_500049ae(pPlayer_2->Get3D(), update);
 
-    const BSFixedString screen(invisible && hasStealthScreen ? stealthScreenGeomName : standardScreenGeomName_PipboyManager);
+    const BSFixedString screen(invisible && hasStealthScreen ? stealthScreenGeomName : standardScreenGeomName);
     const char* surface = screen.QString();
     Interface3D::Renderer* renderer = Interface3D::Renderer::GetByName(InterfaceStrings::QPipboyMenu());
     renderer->Offscreen_SetDisplayMode(Interface3D::kRenderOnGeometry, surface, nullptr);
@@ -104,16 +282,16 @@ void PipboyManager::RefreshPipboyRenderSurface() {
 
 // @f4 0x140c20e80
 namespace ns_PipboyManager_ClosedownPipboy {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 
 struct TLSAutoTag {
     uint32_t prev;
     inline TLSAutoTag(uint32_t tag) {
-        prev = etMemContextS_2;
-        etMemContextS_2 = tag;
+        prev = etMemContextS;
+        etMemContextS = tag;
     }
     inline ~TLSAutoTag() {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -128,7 +306,7 @@ extern "C" {
     bool __fastcall PowerArmor_QActorInPowerArmor(const Actor& actor);
     void __fastcall UIUtils_PlayPipboySound(const char* name);
 
-    extern void* BSTSingletonSDMBase_pinstanceS_6;
+    extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
     extern float fPipboyLoopFadeTimeSeconds_uValue_str;
     extern Actor* pPlayer_2;
 }
@@ -157,7 +335,7 @@ void PipboyManager::ClosedownPipboy() {
     if (active) {
         bool val = false;
         BSTValueEventSource_IsPipboyActiveEvent_SetValueIfDifferent(m_1c8, val);
-        PlayerCamera_StopPipboyMode(BSTSingletonSDMBase_pinstanceS_6);
+        PlayerCamera_StopPipboyMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
         PipboyManager_DisablePipboyShader(this);
         PipboyManager_StopAnimationGraphListening(this);
         uint16_t ms = BSAudioUtil_ClampFadeTimeSeconds(fPipboyLoopFadeTimeSeconds_uValue_str);
@@ -177,13 +355,13 @@ void PipboyManager::ClosedownPipboy() {
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_PipboyListeningFunctor {
 
 // The thread's current memory context (allocations are filed under it).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Files the thread's allocations under one memory context for the life of the object.  src: reasoned name
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) { previous = etMemContextS_2; etMemContextS_2 = context; }
-    ~ScopedMemoryContext() { etMemContextS_2 = previous; }
+    explicit ScopedMemoryContext(uint32_t context) { previous = etMemContextS; etMemContextS = context; }
+    ~ScopedMemoryContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -297,7 +475,7 @@ namespace ns_BSTValueEventSource_IsPipboyActiveEvent_ClearValue {
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct Owner_140c22910 {
+struct Owner {
     uint64_t unk00;
     uint8_t unk08;
     bool pending;
@@ -305,11 +483,11 @@ struct Owner_140c22910 {
     BSSpinLock lock;
 };
 
-void BSTValueEventSource_IsPipboyActiveEvent_BroadcastEvent(Owner_140c22910* self);
+void BSTValueEventSource_IsPipboyActiveEvent_BroadcastEvent(Owner* self);
 
-struct Locker_140c22910 {
-    Locker_140c22910(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
-    ~Locker_140c22910()
+struct Locker {
+    Locker(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
+    ~Locker()
     {
         if (lock) {
             uint32_t count = lock->lockCount;
@@ -326,9 +504,9 @@ struct Locker_140c22910 {
     BSSpinLock* lock;
 };
 
-void BSTValueEventSource_IsPipboyActiveEvent_ClearValue(Owner_140c22910* self)
+void BSTValueEventSource_IsPipboyActiveEvent_ClearValue(Owner* self)
 {
-    Locker_140c22910 locker(&self->lock);
+    Locker locker(&self->lock);
     if (self->pending) {
         self->pending = false;
     }
@@ -340,30 +518,30 @@ void BSTValueEventSource_IsPipboyActiveEvent_ClearValue(Owner_140c22910* self)
 namespace ns_BSTValueEventSource_IsPipboyActiveEvent_ProcessEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct ValueEvent_140c22d40 {
+struct ValueEvent {
     uint8_t value;
     bool valid;
 
-    ValueEvent_140c22d40() : valid(false) {}
-    explicit ValueEvent_140c22d40(uint8_t a_value) : value(a_value), valid(true) {}
+    ValueEvent() : valid(false) {}
+    explicit ValueEvent(uint8_t a_value) : value(a_value), valid(true) {}
 };
 
-struct ValueSink_140c22d40 {
-    virtual ~ValueSink_140c22d40();
-    virtual int ProcessEvent(const ValueEvent_140c22d40& event, void* source);
+struct ValueSink {
+    virtual ~ValueSink();
+    virtual int ProcessEvent(const ValueEvent& event, void* source);
 };
 
-struct ValueSource_140c22d40 {
+struct ValueSource {
     uint64_t unk00;
     uint8_t value;
     bool hasValue;
     BSSpinLock lock;
 };
 
-struct LockScope_140c22d40 {
+struct LockScope {
     BSSpinLock* lock;
-    explicit LockScope_140c22d40(BSSpinLock* a_lock) : lock(a_lock) { BSSpinLock_Lock(lock, 0); }
-    ~LockScope_140c22d40()
+    explicit LockScope(BSSpinLock* a_lock) : lock(a_lock) { BSSpinLock_Lock(lock, 0); }
+    ~LockScope()
     {
         if (lock) {
             uint32_t count = lock->lockCount;
@@ -380,14 +558,14 @@ struct LockScope_140c22d40 {
 };
 
 // Sends the source's current value (or an empty event when it has none) to one sink under the source's lock.
-int BSTValueEventSource_IsPipboyActiveEvent_ProcessEvent(ValueSource_140c22d40* self, ValueSink_140c22d40** sink)
+int BSTValueEventSource_IsPipboyActiveEvent_ProcessEvent(ValueSource* self, ValueSink** sink)
 {
-    LockScope_140c22d40 guard(&self->lock);
-    ValueSink_140c22d40* target = *sink;
+    LockScope guard(&self->lock);
+    ValueSink* target = *sink;
     if (self->hasValue) {
-        target->ProcessEvent(ValueEvent_140c22d40(self->value), 0);
+        target->ProcessEvent(ValueEvent(self->value), 0);
     } else {
-        target->ProcessEvent(ValueEvent_140c22d40(), 0);
+        target->ProcessEvent(ValueEvent(), 0);
     }
     return 0;
 }

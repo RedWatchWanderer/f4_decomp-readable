@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x142129e50
-namespace ns_Scaleform_GFx_Format_char_u_int64_Scaleform_Render_Color {
+namespace ns_Scaleform_GFx_Format_Color {
 namespace Scaleform {
 
 namespace Render {
@@ -36,7 +36,7 @@ private:
 
 namespace GFx {
 
-extern const char string_2450[];
+extern const char str_RGBA_0_1_2_3[];
 
 // src: PC_PDB_2019 0x142129e50
 char* Format(char* buf, uint64_t bufSize, const Render::Color& color)
@@ -50,7 +50,7 @@ char* Format(char* buf, uint64_t bufSize, const Render::Color& color)
     int g = color.Green;
     int r = color.Red;
     MsgFormat f(sink);
-    f.Parse(string_2450);
+    f.Parse(str_RGBA_0_1_2_3);
     f.FormatD1(r);
     f.FormatD1(g);
     f.FormatD1(b);
@@ -61,4 +61,4 @@ char* Format(char* buf, uint64_t bufSize, const Render::Color& color)
 
 }
 }
-}   // namespace ns_Scaleform_GFx_Format_char_u_int64_Scaleform_Render_Color
+}   // namespace ns_Scaleform_GFx_Format_Color

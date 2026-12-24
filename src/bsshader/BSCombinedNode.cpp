@@ -73,7 +73,7 @@ void* BSCombinedNode_UpdateRigidDownwardPass(void* object, void* unused, void* a
 }   // namespace ns_BSCombinedNode_UpdateRigidDownwardPass
 
 // @f4 0x1428a2560
-namespace ns_lambda_92e46936_operator_call {
+namespace ns_BSCombinedNode_lambda_92e46936_operator_call {
 class Object {
 public:
     virtual void Unk00();
@@ -131,15 +131,15 @@ public:
 };
 
 // Calls slot 51 of the second argument and returns 0.
-uint32_t lambda_92e46936_operator_call(void* context, Object* object)
+uint32_t BSCombinedNode_lambda_92e46936_operator_call(void* context, Object* object)
 {
     object->Run();
     return 0;
 }
-}   // namespace ns_lambda_92e46936_operator_call
+}   // namespace ns_BSCombinedNode_lambda_92e46936_operator_call
 
 // @f4 0x1428a2580
-namespace ns_lambda_92e46936_helper_func_cdecl {
+namespace ns_BSCombinedNode_lambda_92e46936_helper_func_cdecl {
 class Object {
 public:
     virtual void Unk00();
@@ -197,15 +197,15 @@ public:
 };
 
 // Calls slot 51 and returns 0.
-uint32_t lambda_92e46936_helper_func_cdecl(Object* object)
+uint32_t BSCombinedNode_lambda_92e46936_helper_func_cdecl(Object* object)
 {
     object->Run();
     return 0;
 }
-}   // namespace ns_lambda_92e46936_helper_func_cdecl
+}   // namespace ns_BSCombinedNode_lambda_92e46936_helper_func_cdecl
 
 // @f4 0x1428a25b0
-namespace ns_lambda_47e35658_operator_call {
+namespace ns_BSCombinedNode_lambda_47e35658_operator_call {
 class Object {
 public:
     virtual void Unk00();
@@ -263,27 +263,27 @@ public:
 };
 
 // Calls slot 51 of the second argument and returns 0.
-uint32_t lambda_47e35658_operator_call(void* context, Object* object)
+uint32_t BSCombinedNode_lambda_47e35658_operator_call(void* context, Object* object)
 {
     object->Run();
     return 0;
 }
-}   // namespace ns_lambda_47e35658_operator_call
+}   // namespace ns_BSCombinedNode_lambda_47e35658_operator_call
 
 // @f4 0x1428a25d0
-namespace ns_lambda_47e35658_helper_func_cdecl {
+namespace ns_BSCombinedNode_lambda_47e35658_helper_func_cdecl {
 // Forwards to the handler in the fifty-second virtual slot of the object's table.
 typedef void (*NotifyHandler)(void* self);
 
-unsigned int lambda_47e35658_helper_func_cdecl(void* self)
+unsigned int BSCombinedNode_lambda_47e35658_helper_func_cdecl(void* self)
 {
 	(*reinterpret_cast<NotifyHandler*>(*reinterpret_cast<char**>(self) + 0x198))(self);
 	return 0;
 }
-}   // namespace ns_lambda_47e35658_helper_func_cdecl
+}   // namespace ns_BSCombinedNode_lambda_47e35658_helper_func_cdecl
 
 // @f4 0x1428a2600
-namespace ns_lambda_aa06b2d0_operator_call {
+namespace ns_BSCombinedNode_lambda_aa06b2d0_operator_call {
 class Object {
 public:
     virtual void Unk00();
@@ -341,15 +341,15 @@ public:
 };
 
 // Calls slot 51 of the second argument and returns 0.
-uint32_t lambda_aa06b2d0_operator_call(void* context, Object* object)
+uint32_t BSCombinedNode_lambda_aa06b2d0_operator_call(void* context, Object* object)
 {
     object->Run();
     return 0;
 }
-}   // namespace ns_lambda_aa06b2d0_operator_call
+}   // namespace ns_BSCombinedNode_lambda_aa06b2d0_operator_call
 
 // @f4 0x1428a2620
-namespace ns_lambda_aa06b2d0_helper_func_cdecl {
+namespace ns_BSCombinedNode_lambda_aa06b2d0_helper_func_cdecl {
 class Object {
 public:
     virtual void Unk00();
@@ -407,12 +407,12 @@ public:
 };
 
 // Calls slot 51 and returns 0.
-uint32_t lambda_aa06b2d0_helper_func_cdecl(Object* object)
+uint32_t BSCombinedNode_lambda_aa06b2d0_helper_func_cdecl(Object* object)
 {
     object->Run();
     return 0;
 }
-}   // namespace ns_lambda_aa06b2d0_helper_func_cdecl
+}   // namespace ns_BSCombinedNode_lambda_aa06b2d0_helper_func_cdecl
 
 // @f4 0x1428a2650
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_47e35658 {

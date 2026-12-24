@@ -5,15 +5,15 @@
 #include <stdexcept>
 
 // @f4 0x142620720
-namespace ns_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_Set_wchar_t_u_int64 {
+namespace ns_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_Set_uint64 {
 extern "C" {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr);
 extern void* bnet_Logger_s_logFct;
 extern int32_t bnet_Logger_s_minSeverity;
 extern int32_t bnet_Logger_s_maxDetail;
-void bnet_impl_detail_FixedString_Append_31(void* self, const wchar_t* src, size_t len) throw(...);
+void bnet_impl_detail_FixedString_Append_wchar_t_256_uint64(void* self, const wchar_t* src, size_t len) throw(...);
 size_t bnet_impl_StringUtil_WCharToChar(char* dst, size_t dstCap, const wchar_t* src, size_t srcLen) throw(...);
-void bnet_impl_detail_FixedString_resize_5(void* self, size_t newLen) throw(...);
+void bnet_impl_detail_FixedString_resize_char_256(void* self, size_t newLen) throw(...);
 void bnet_Logger_Log_bnet_BdkMemoryLogT(int level, const char* fmt, ...);
 }
 
@@ -37,7 +37,7 @@ struct FixedWStringTmp : FixedWStringBase {
         len = 0;
         inlineBuf[0] = 0;
         end = heap;
-        bnet_impl_detail_FixedString_Append_31(this, s, n);
+        bnet_impl_detail_FixedString_Append_wchar_t_256_uint64(this, s, n);
     }
     ~FixedWStringTmp() {}
     const wchar_t* CStr() const {
@@ -45,7 +45,7 @@ struct FixedWStringTmp : FixedWStringBase {
     }
 };
 
-struct FixedString_142620720 {
+struct LocalFixedString {
     char* heap;
     char* end;
     char* cap;
@@ -60,7 +60,7 @@ struct FixedString_142620720 {
 
 // Converts a wide-character string to UTF-8 and assigns it into this fixed-buffer string.
 // src: reasoned name
-void FixedString_142620720::AssignWChar(const wchar_t* src, size_t srcLen) {
+void LocalFixedString::AssignWChar(const wchar_t* src, size_t srcLen) {
     len = 0;
     inlineBuf[0] = 0;
     end = heap;
@@ -78,7 +78,7 @@ void FixedString_142620720::AssignWChar(const wchar_t* src, size_t srcLen) {
             }
         }
     } else {
-        bnet_impl_detail_FixedString_resize_5(this, req);
+        bnet_impl_detail_FixedString_resize_char_256(this, req);
         if (bnet_impl_StringUtil_WCharToChar(Data(), req + 1, tmp.CStr(), srcLen) == static_cast<size_t>(-1)) {
             if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 5) {
                 if (bnet_Logger_s_maxDetail >= 1) {
@@ -90,18 +90,18 @@ void FixedString_142620720::AssignWChar(const wchar_t* src, size_t srcLen) {
         }
     }
 }
-}   // namespace ns_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_Set_wchar_t_u_int64
+}   // namespace ns_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_Set_uint64
 
 // @f4 0x1426b8440
-namespace ns_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set_wchar_t_u_int64 {
+namespace ns_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set_uint64 {
 extern "C" {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr);
 extern void* bnet_Logger_s_logFct;
 extern int32_t bnet_Logger_s_minSeverity;
 extern int32_t bnet_Logger_s_maxDetail;
-void bnet_impl_detail_FixedString_Append_42(void* self, const wchar_t* src, size_t len) throw(...);
+void bnet_impl_detail_FixedString_Append_wchar_t_128(void* self, const wchar_t* src, size_t len) throw(...);
 size_t bnet_impl_StringUtil_WCharToChar(char* dst, size_t dstCap, const wchar_t* src, size_t srcLen) throw(...);
-void bnet_impl_detail_FixedString_resize_11(void* self, size_t newLen) throw(...);
+void bnet_impl_detail_FixedString_resize_char_128(void* self, size_t newLen) throw(...);
 void bnet_Logger_Log_bnet_BdkMemoryLogT(int level, const char* fmt, ...);
 }
 
@@ -125,7 +125,7 @@ struct FixedWStringTmp : FixedWStringBase {
         len = 0;
         inlineBuf[0] = 0;
         end = heap;
-        bnet_impl_detail_FixedString_Append_42(this, s, n);
+        bnet_impl_detail_FixedString_Append_wchar_t_128(this, s, n);
     }
     ~FixedWStringTmp() {}
     const wchar_t* CStr() const {
@@ -133,7 +133,7 @@ struct FixedWStringTmp : FixedWStringBase {
     }
 };
 
-struct FixedString_1426b8440 {
+struct LocalFixedString {
     char* heap;
     char* end;
     char* cap;
@@ -148,7 +148,7 @@ struct FixedString_1426b8440 {
 
 // Converts a wide-character string to UTF-8 and assigns it into this fixed-buffer string.
 // src: reasoned name
-void FixedString_1426b8440::AssignWChar(const wchar_t* src, size_t srcLen) {
+void LocalFixedString::AssignWChar(const wchar_t* src, size_t srcLen) {
     len = 0;
     inlineBuf[0] = 0;
     end = heap;
@@ -166,7 +166,7 @@ void FixedString_1426b8440::AssignWChar(const wchar_t* src, size_t srcLen) {
             }
         }
     } else {
-        bnet_impl_detail_FixedString_resize_11(this, req);
+        bnet_impl_detail_FixedString_resize_char_128(this, req);
         if (bnet_impl_StringUtil_WCharToChar(Data(), req + 1, tmp.CStr(), srcLen) == static_cast<size_t>(-1)) {
             if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 5) {
                 if (bnet_Logger_s_maxDetail >= 1) {
@@ -178,4 +178,4 @@ void FixedString_1426b8440::AssignWChar(const wchar_t* src, size_t srcLen) {
         }
     }
 }
-}   // namespace ns_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set_wchar_t_u_int64
+}   // namespace ns_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set_uint64

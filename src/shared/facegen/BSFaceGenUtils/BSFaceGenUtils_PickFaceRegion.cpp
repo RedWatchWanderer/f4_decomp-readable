@@ -231,7 +231,7 @@ struct TESObjectREFRSlots {
     TESRace* (*GetVisualsRace)(const TESObjectREFR*);
 };
 
-extern BSFixedString bted_BSFaceGenUtils;   // the hair highlight extra data's name
+extern BSFixedString bted;   // the hair highlight extra data's name
 
 namespace BSVisit {
 enum BSVisitControl { BS_VISIT_CONTINUE = 0, BS_VISIT_STOP = 1 };
@@ -285,7 +285,7 @@ public:
 
 // The traversal takes the first closure by reference. The region visitor takes the second as its object.
 extern BSVisit::BSVisitControl BSVisit_TraverseScenegraphGeometries_lambda_8689f2c3(NiAVObject* apObject, const BSFaceGenUtils::lambda_8689f2c3bb318757c6a23e05d3fdd2e8& arFunctor);
-extern int lambda_d80d1d38_operator_call(const BSFaceGenUtils::lambda_d80d1d38b9e67943a26ac759aab160d6* self, BGSCharacterMorph::FacialBoneRegion* apRegion);
+extern int BSFaceGenUtils_lambda_d80d1d38_operator_call(const BSFaceGenUtils::lambda_d80d1d38b9e67943a26ac759aab160d6* self, BGSCharacterMorph::FacialBoneRegion* apRegion);
 extern bool BSTArray_BSFaceGenUtils_BoneData_BSTArrayHeapAllocator_SetSize(BSFaceGenUtils::BoneDataArray* self, unsigned int aiNewSize);   // BSTArray<BoneData>::SetSize
 extern unsigned int ArrayPartitionRecursive_BSFaceGenUtils(BSFaceGenUtils::BoneDataArray& arArray, const BSFaceGenUtils::SortFunctor& arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex);   // ArrayPartitionRecursive
 extern void ArrayQuickSortRecursive_BSFaceGenUtils(BSFaceGenUtils::BoneDataArray& arArray, const BSFaceGenUtils::SortFunctor& arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex);   // ArrayQuickSortRecursive
@@ -321,7 +321,7 @@ static inline void UnhighlightHair(BSTriShape* apHair)
         NiProperty* property = apHair->spProperties[1];
         BSShaderProperty* pshader = static_cast<BSShaderProperty*>(property);
         if (pshader && (pshader->ulFlags & 2) > 0) {
-            apHair->RemoveExtraData(bted_BSFaceGenUtils);
+            apHair->RemoveExtraData(bted);
             pshader->iLastRenderPassState = 0x7fffffff;
         }
     }
@@ -485,7 +485,7 @@ PickFaceGeomType PickFaceRegion(TESObjectREFR* apRefObject, const NiPoint3& aOri
                             TESRace::FaceRelatedData* pdata = prace->pFaceRelatedData[esex];
                             if (pdata && pdata->pFacialBoneRegionsA) {
                                 for (BGSCharacterMorph::FacialBoneRegion* pregion : *pdata->pFacialBoneRegionsA) {
-                                    if (lambda_d80d1d38_operator_call(&kscore, pregion) != 1)
+                                    if (BSFaceGenUtils_lambda_d80d1d38_operator_call(&kscore, pregion) != 1)
                                         break;
                                 }
                             }

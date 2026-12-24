@@ -132,7 +132,7 @@ class IJobCollection;
 
 // src: PDB 1.10.155 bnet::ExternalAuthenticationFlow: the job that authenticates an account against a
 // provider; its operation base sits at +0x120
-namespace bnet_ExternalAuthenticationFlow_ctor_2
+namespace bnet_ExternalAuthenticationFlow_ctor_bool
 {
 class ExternalAuthenticationFlow : public Job, public Observable
 {
@@ -147,7 +147,7 @@ public:
     char m_tail[0x5b8 - 0x130];
 };
 }
-using bnet_ExternalAuthenticationFlow_ctor_2::ExternalAuthenticationFlow;
+using bnet_ExternalAuthenticationFlow_ctor_bool::ExternalAuthenticationFlow;
 
 // src: PDB 1.10.155 bnet::Account: a class of account operations, no state
 class Account

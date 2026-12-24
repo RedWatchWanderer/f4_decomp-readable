@@ -10,7 +10,7 @@
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_NiSqrDistance_Compute_NiPoint3_NiParallelogram_float_float {
+namespace ns_NiSqrDistance_Compute_NiPoint3_NiParallelogram {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -349,7 +349,7 @@ float NiSqrDistance::Compute(const NiPoint3& kPnt,
     }
 }
 
-}   // namespace ns_NiSqrDistance_Compute_NiPoint3_NiParallelogram_float_float
+}   // namespace ns_NiSqrDistance_Compute_NiPoint3_NiParallelogram
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

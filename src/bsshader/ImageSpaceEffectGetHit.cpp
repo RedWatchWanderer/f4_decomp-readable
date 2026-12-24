@@ -225,9 +225,9 @@ static inline void SetInput(Effect* effect, uint16_t index, void* value)
 
 void ImageSpaceEffect_SetEffectCount(Effect* effect, int count);
 void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(TextureArray* array, uint32_t count);
-void ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(Effect* effect, int slot, int input, uint32_t filter);
-void ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(Effect* effect, int slot, void* source, void* param, int filter);
-void ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(Effect* effect, int slot, int inputA, int inputB, uint32_t filterA, uint32_t filterB);
+void ImageSpaceEffect_SetEffectInputs(Effect* effect, int slot, int input, uint32_t filter);
+void ImageSpaceEffect_SetEffect(Effect* effect, int slot, void* source, void* param, int filter);
+void ImageSpaceEffect_SetEffectInputs_2(Effect* effect, int slot, int inputA, int inputB, uint32_t filterA, uint32_t filterB);
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);
 ShaderParam* ImageSpaceShaderParam_ctor(ShaderParam* shader);
@@ -239,16 +239,16 @@ void ImageSpaceEffectGetHit_Setup(Effect* effect, Param* param)
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&effect->textures, 4);
 
     SetInput(effect, 0, 0);
-    ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(effect, 0, 1, 0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 0, param->manager->effect240, 0, 2);
+    ImageSpaceEffect_SetEffectInputs(effect, 0, 1, 0);
+    ImageSpaceEffect_SetEffect(effect, 0, param->manager->effect240, 0, 2);
 
     SetInput(effect, 1, 0);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(effect, 1, 2, 3, 0, 0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 1, param->manager->effectC0, 0, 2);
+    ImageSpaceEffect_SetEffectInputs_2(effect, 1, 2, 3, 0, 0);
+    ImageSpaceEffect_SetEffect(effect, 1, param->manager->effectC0, 0, 2);
 
     SetInput(effect, 2, 0);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(effect, 2, 2, 3, 0, 0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 2, param->manager->effectC0, 0, 2);
+    ImageSpaceEffect_SetEffectInputs_2(effect, 2, 2, 3, 0, 0);
+    ImageSpaceEffect_SetEffect(effect, 2, param->manager->effectC0, 0, 2);
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -269,10 +269,10 @@ void ImageSpaceEffectGetHit_Setup(Effect* effect, Param* param)
     ImageSpaceShaderParam_ResizeConstantGroup(shader, static_cast<int>(first - 1), static_cast<int>(second));
 
     SetInput(effect, 3, shader);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(effect, 3, 1, 2, 0, 0);
+    ImageSpaceEffect_SetEffectInputs_2(effect, 3, 1, 2, 0, 0);
 
     void* target = reinterpret_cast<CameraPrefix*>(base) + 1;
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 3, target, shader, 0);
+    ImageSpaceEffect_SetEffect(effect, 3, target, shader, 0);
 }
 }   // namespace ns_ImageSpaceEffectGetHit_Setup
 

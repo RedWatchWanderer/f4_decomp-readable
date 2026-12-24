@@ -1,220 +1,99 @@
 // Functions of game/ai/AIProcess_MiddleHigh in the original source (src: PDB 1.10.155).
-#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_AIProcess_MiddleHigh
 #include "f4_common.h"
-#include "BSTArray_inst.h"
+#include "NiPoint3.h"
+#include "hkPlanarPrelude.h"
+extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_AIProcess_MiddleHigh[16*4]; }
 
-// @f4 0x140e71580
-#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
-namespace ns_AIProcess_DeactivateSubGraphIdleManagerRoot {
-#define BSTARRAYHEAP_SPECIAL_MEMBERS
+// @f4 0x140e8da20
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_bhkCharacterController_GetLinearVelocity {
 
-// (layout from the 2019 PC symbols)
-struct SubgraphIdentifier
-{
-    SubgraphIdentifier();
 
-    unsigned __int64 ulIdentifier;   // 0x0
-};
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_AIProcess_MiddleHigh
 
-// SubgraphIdentifier::SubgraphIdentifier() (the default identifier; the shared map has no entry for the constructor).
-SubgraphIdentifier SubgraphIdentifier_ctor_void();
-
-// One sub-graph idle manager root a middle-high process keeps; only the members used here are modelled.
-struct SubGraphIdleRootData
-{
-    SubgraphIdentifier Identifier;   // 0x00
-    void*              unk08;
-    unsigned char      ucRefCount;      // 0x10 (name reasoned)
-    unsigned char      ucActiveCount;   // 0x11 (name reasoned)
-};
-
-// The middle-high process data; only the array used here is modelled.
-class MiddleHighProcessData
+class bhkCharacterController
 {
 public:
-    char unk000[0x268];
-    BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator> SubGraphIdleManagerRootsA;   // 0x268 (name reasoned)
+	virtual void unk00();
+	virtual void unk01();
+	virtual void unk02();
+	virtual void unk03();
+	virtual void unk04();
+	virtual void unk05();
+	virtual void unk06();
+	virtual void unk07();
+	virtual void unk08();
+	virtual void unk09();
+	virtual void unk10();
+	virtual void unk11();
+	virtual void unk12();
+	virtual void unk13();
+	virtual void unk14();
+	virtual void unk15();
+	virtual void unk16();
+	virtual void unk17();
+	virtual void unk18();
+	virtual void unk19();
+	virtual void unk20();
+	virtual void unk21();
+	virtual void unk22();
+	virtual void unk23();
+	virtual void unk24();
+	virtual void unk25();
+	virtual void unk26();
+	virtual void unk27();
+	virtual void unk28();
+	virtual void unk29();
+	virtual void unk30();
+	virtual void unk31();
+	virtual void unk32();
+	virtual void unk33();
+	virtual void unk34();
+	virtual void unk35();
+	virtual void unk36();
+	virtual void unk37();
+	virtual void unk38();
+	virtual void unk39();
+	virtual void unk40();
+	virtual void unk41();
+	virtual void unk42();
+	virtual void unk43();
+	virtual void unk44();
+	virtual void unk45();
+	virtual void unk46();
+	virtual void unk47();
+	virtual void unk48();
+	virtual void unk49();
+	virtual void unk50();
+	virtual void unk51();
+	virtual void unk52();
+	virtual void unk53();
+	virtual void unk54();
+	virtual void unk55();
+	virtual void unk56();
+	virtual void GetLinearVelocity(hkVector4f& arLinVel) const;
+	void GetLinearVelocity(NiPoint3& arLinVel) const;
 };
 
-// `anonymous namespace'::CompareSubGraphIdleRootDataByID: whether the root has the identifier. Its body is carried
-// under its address: DeactivateSubGraphIdleManagerRoot's code depends on it being known.
-bool CompareSubGraphIdleRootDataByID_SubGraphIdleRootData_SubgraphIdentifier(const SubGraphIdleRootData& arData, const SubgraphIdentifier& arIdentifier)
+
+// bhkCharacterController_GetLinearVelocity: 158 bytes.
+// Real name (PC_PDB_2019): bhkCharacterController::GetLinearVelocity
+// Declaration: void bhkCharacterController::GetLinearVelocity(NiPoint3& arLinVel) const
+// Decorated: ?GetLinearVelocity@bhkCharacterController@@QEBAXAEAVNiPoint3@@@Z
+// Locals: hkp
+// Original source file: Game/AI/AIProcess_MiddleHigh.cpp
+// Tag it: // src: PC_PDB_2019 0x140e8da20
+void bhkCharacterController::GetLinearVelocity(NiPoint3& arLinVel) const
 {
-    return arData.Identifier.ulIdentifier == arIdentifier.ulIdentifier;
+	hkVector4f hkp;
+	GetLinearVelocity(hkp);
+	hkFloat32 vx = (hkFloat32)hkp.getComponent(0);
+	arLinVel.x = vx * 69.99125f;
+	hkFloat32 vy = (hkFloat32)hkp.getComponent(1);
+	arLinVel.y = vy * 69.99125f;
+	hkFloat32 vz = (hkFloat32)hkp.getComponent(2);
+	arLinVel.z = vz * 69.99125f;
 }
-
-// BSTArray<SubGraphIdleRootData>::Remove (the shared array template does not declare it yet).
-void BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_Remove(BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator>& arArray, unsigned int auiIndex, unsigned int auiCount);
-
-// Index of the first item the predicate accepts, or -1 (the array's inline search). The predicate is called through
-// the helper's own copy of the pointer.
-template <class T, class A, class K>
-inline unsigned int FindIndexInArray(BSTArray<T, A>& arArray, bool (*apFunc)(const T&, const K&), const K& arKey)
-{
-    bool (*pFunc)(const T&, const K&) = apFunc;
-    unsigned int uiIndex = 0xFFFFFFFF;
-    const unsigned int uiSize = arArray.size;
-    for (unsigned int i = 0; i < uiSize && uiIndex == 0xFFFFFFFF; ++i)
-    {
-        if (pFunc(static_cast<T*>(arArray.QBuffer())[i], arKey))
-            uiIndex = i;
-    }
-    return uiIndex;
-}
-
-// The item at an index (the array's inline accessor).
-template <class T, class A>
-inline T& ItemAt(BSTArray<T, A>& arArray, unsigned int auiIndex)
-{
-    return static_cast<T*>(arArray.QBuffer())[auiIndex];
-}
-
-class Actor;
-
-class AIProcess
-{
-public:
-    bool DeactivateSubGraphIdleManagerRoot(const Actor& arActor, const SubgraphIdentifier& arIdentifier);
-    void SetupSubgraphData(const Actor& arActor, const SubgraphIdentifier& arIdentifier);
-
-    void*                  pMiddleLow;    // 0x00
-    MiddleHighProcessData* pMiddleHigh;   // 0x08
-};
-
-
-// Index of the first item the predicate accepts, or -1 (the array's inline search with a functor).
-template <class T, class A, class P>
-inline unsigned int FindIndexIf(BSTArray<T, A>& arArray, const P& arPred)
-{
-    unsigned int uiIndex = 0xFFFFFFFF;
-    const unsigned int uiSize = arArray.size;
-    for (unsigned int i = 0; i < uiSize && uiIndex == 0xFFFFFFFF; ++i)
-    {
-        if (arPred(static_cast<T*>(arArray.QBuffer())[i]))
-            uiIndex = i;
-    }
-    return uiIndex;
-}
-
-// Whether a root is in use and active.
-struct IsActiveRoot
-{
-    bool operator()(const SubGraphIdleRootData& arData) const { return arData.ucRefCount && arData.ucActiveCount; }
-};
-
-// src: PC_PDB_2019 0x140e71580
-bool AIProcess::DeactivateSubGraphIdleManagerRoot(const Actor& arActor, const SubgraphIdentifier& arIdentifier)
-{
-    bool bResult = false;
-    if (pMiddleHigh)
-    {
-        const unsigned int uiIndex = FindIndexInArray(pMiddleHigh->SubGraphIdleManagerRootsA, &CompareSubGraphIdleRootDataByID_SubGraphIdleRootData_SubgraphIdentifier, arIdentifier);
-        if (uiIndex < pMiddleHigh->SubGraphIdleManagerRootsA.size)
-        {
-            --ItemAt(pMiddleHigh->SubGraphIdleManagerRootsA, uiIndex).ucActiveCount;
-            if (!ItemAt(pMiddleHigh->SubGraphIdleManagerRootsA, uiIndex).ucActiveCount)
-            {
-                // Set the sub-graph data up for the first root still in use and active, or for the default identifier.
-                const unsigned int uiActive = FindIndexIf(pMiddleHigh->SubGraphIdleManagerRootsA, IsActiveRoot());
-                SetupSubgraphData(arActor, uiActive < 0xFFFFFFFF ? ItemAt(pMiddleHigh->SubGraphIdleManagerRootsA, uiActive).Identifier : SubgraphIdentifier_ctor_void());
-            }
-            if (!ItemAt(pMiddleHigh->SubGraphIdleManagerRootsA, uiIndex).ucRefCount && !ItemAt(pMiddleHigh->SubGraphIdleManagerRootsA, uiIndex).ucActiveCount)
-                BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_Remove(pMiddleHigh->SubGraphIdleManagerRootsA, uiIndex, 1);
-            bResult = true;
-        }
-    }
-    return bResult;
-}
-}   // namespace ns_AIProcess_DeactivateSubGraphIdleManagerRoot
-#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
-
-// @f4 0x140e71700
-#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
-namespace ns_AIProcess_RemoveSubGraphIdleManagerRoot {
-#define BSTARRAYHEAP_SPECIAL_MEMBERS
-
-// (layout from the 2019 PC symbols)
-struct SubgraphIdentifier
-{
-    unsigned __int64 ulIdentifier;   // 0x0
-};
-
-// One sub-graph idle manager root a middle-high process keeps; only the members used here are modelled.
-struct SubGraphIdleRootData
-{
-    SubgraphIdentifier Identifier;   // 0x00
-    void*              unk08;
-    unsigned char      ucRefCount;   // 0x10 (name reasoned)
-    bool               bKeep;        // 0x11 (name reasoned)
-};
-
-// The middle-high process data; only the array used here is modelled.
-class MiddleHighProcessData
-{
-public:
-    char unk000[0x268];
-    BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator> SubGraphIdleManagerRootsA;   // 0x268 (name reasoned)
-};
-
-// `anonymous namespace'::CompareSubGraphIdleRootDataByID: whether the root has the identifier. Its body is carried
-// under its address: RemoveSubGraphIdleManagerRoot's code depends on it being known.
-bool CompareSubGraphIdleRootDataByID_SubGraphIdleRootData_SubgraphIdentifier(const SubGraphIdleRootData& arData, const SubgraphIdentifier& arIdentifier)
-{
-    return arData.Identifier.ulIdentifier == arIdentifier.ulIdentifier;
-}
-
-// BSTArray<SubGraphIdleRootData>::Remove (the shared array template does not declare it yet).
-void BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_Remove(BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator>& arArray, unsigned int auiIndex, unsigned int auiCount);
-
-// Index of the first item the predicate accepts, or -1 (the array's inline search). The predicate is called through
-// the helper's own copy of the pointer.
-template <class T, class A, class K>
-inline unsigned int FindIndexInArray(BSTArray<T, A>& arArray, bool (*apFunc)(const T&, const K&), const K& arKey)
-{
-    bool (*pFunc)(const T&, const K&) = apFunc;
-    unsigned int uiIndex = 0xFFFFFFFF;
-    const unsigned int uiSize = arArray.size;
-    for (unsigned int i = 0; i < uiSize && uiIndex == 0xFFFFFFFF; ++i)
-    {
-        if (pFunc(static_cast<T*>(arArray.QBuffer())[i], arKey))
-            uiIndex = i;
-    }
-    return uiIndex;
-}
-
-// The item at an index (the array's inline accessor).
-template <class T, class A>
-inline T& ItemAt(BSTArray<T, A>& arArray, unsigned int auiIndex)
-{
-    return static_cast<T*>(arArray.QBuffer())[auiIndex];
-}
-
-class AIProcess
-{
-public:
-    bool RemoveSubGraphIdleManagerRoot(const SubgraphIdentifier& arIdentifier);
-
-    void*                  pMiddleLow;    // 0x00
-    MiddleHighProcessData* pMiddleHigh;   // 0x08
-};
-
-// src: PC_PDB_2019 0x140e71700
-bool AIProcess::RemoveSubGraphIdleManagerRoot(const SubgraphIdentifier& arIdentifier)
-{
-    bool bRemoved = false;
-    if (pMiddleHigh)
-    {
-        const unsigned int uiIndex = FindIndexInArray(pMiddleHigh->SubGraphIdleManagerRootsA, &CompareSubGraphIdleRootDataByID_SubGraphIdleRootData_SubgraphIdentifier, arIdentifier);
-        if (uiIndex < pMiddleHigh->SubGraphIdleManagerRootsA.size)
-        {
-            --ItemAt(pMiddleHigh->SubGraphIdleManagerRootsA, uiIndex).ucRefCount;
-            if (!ItemAt(pMiddleHigh->SubGraphIdleManagerRootsA, uiIndex).ucRefCount &&
-                !ItemAt(pMiddleHigh->SubGraphIdleManagerRootsA, uiIndex).bKeep)
-                BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_Remove(pMiddleHigh->SubGraphIdleManagerRootsA, uiIndex, 1);
-            bRemoved = true;
-        }
-    }
-    return bRemoved;
-}
-}   // namespace ns_AIProcess_RemoveSubGraphIdleManagerRoot
-#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+}   // namespace ns_bhkCharacterController_GetLinearVelocity
+#pragma pop_macro("HK_MASKTOCMP_F")

@@ -130,7 +130,7 @@ namespace BSPlatform {
 struct QuickAccountCallbackVTable;
 }
 
-extern const BSPlatform::QuickAccountCallbackVTable std_Func_impl_vftable_57;
+extern const BSPlatform::QuickAccountCallbackVTable std_Func_impl_vftable_lambda_6d435926;
 
 namespace BSPlatform {
 enum BNetResult : int {
@@ -174,7 +174,7 @@ typedef std::function<void(BNetResult, uint64_t)> QuickAccountFunction;
 struct QuickAccountClosure {
     // Q14: In-place construction of the callback uses the native dispatch table.
     __declspec(nothrow) explicit QuickAccountClosure(const Scaleform::GFx::Value& email)
-        : dispatch(&std_Func_impl_vftable_57), emailAddress(email)
+        : dispatch(&std_Func_impl_vftable_lambda_6d435926), emailAddress(email)
     {}
 
     const QuickAccountCallbackVTable* dispatch;
@@ -194,7 +194,7 @@ uint64_t BSPlatform_BSBethesdaPlatform_CreateQuickAccountAsync(BSPlatform::BSBet
                        const BSPlatform::BSBNetAccountInfo& accountInfo,
                        BSPlatform::QuickAccountArgument& completion);
 
-extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;
+extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern BSTArray<BSPlatform::BSLegalDocument> LoginFunctions_LegalDocsA;
 extern Scaleform::GFx::Value LoginFunctions_ManagerObj;
 
@@ -204,7 +204,7 @@ void ShowSpinnerText(const char* text);
 void CreateQuickAccount(Scaleform::GFx::Value& astrEmailAddress, bool aCoppaChecked,
                         bool aNewsChecked)
 {
-    BSTSingletonSDMBase_pinstanceS_256->Logout();
+    BSTSingletonSDMBase_pinstanceS_BSPlatform->Logout();
     ShowSpinnerText("$Creating quick account...");
 
     std::aligned_storage<sizeof(BSPlatform::BSBNetAccountInfo),
@@ -233,7 +233,7 @@ void CreateQuickAccount(Scaleform::GFx::Value& astrEmailAddress, bool aCoppaChec
         // The native call takes ownership of the heap-stored callback.
         BSPlatform::QuickAccountArgument completion;
         completion.closure = closure;
-        requestId = BSPlatform_BSBethesdaPlatform_CreateQuickAccountAsync(BSTSingletonSDMBase_pinstanceS_256, quickAcctInfo, completion);
+        requestId = BSPlatform_BSBethesdaPlatform_CreateQuickAccountAsync(BSTSingletonSDMBase_pinstanceS_BSPlatform, quickAcctInfo, completion);
         callbackEmail.~Value();
     }
 

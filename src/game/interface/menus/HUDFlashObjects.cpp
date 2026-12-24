@@ -73,16 +73,16 @@ namespace ns_FlashStealth_ctor {
 char* nsHUDModes_QStealthMeterModesA();
 void HUDComponentBase_ctor(char*, char*, char*, char*);
 void HUDComponentBase_DisableWidgetDisplay(char*);
-extern char FlashStealth_vftable[];
-extern char FlashStealth_vftable_2[];
+extern char FlashStealth_vftable_BSGFxDisplayObject[];
+extern char FlashStealth_vftable_BSTEventSink[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* FlashStealth_ctor(char* arg0, char* arg1, char* arg2)
 {
     char* result1 = nsHUDModes_QStealthMeterModesA();
     HUDComponentBase_ctor(arg0, arg1, arg2, result1);
-    *reinterpret_cast<char**>(arg0) = FlashStealth_vftable;
-    *reinterpret_cast<char**>((arg0 + 0x50)) = FlashStealth_vftable_2;
+    *reinterpret_cast<char**>(arg0) = FlashStealth_vftable_BSGFxDisplayObject;
+    *reinterpret_cast<char**>((arg0 + 0x50)) = FlashStealth_vftable_BSTEventSink;
     HUDComponentBase_DisableWidgetDisplay(arg0);
     return arg0;
 }
@@ -118,15 +118,15 @@ struct ManualCountdownTimer
 
 struct BSFixedString
 {
-    void BSFixedString_ctor_void(); // default constructor
+    void BSFixedString_ctor(); // default constructor
 
     void* data;
 };
 
-class FlashLocationText_140b34910 : public HUDComponentBase
+class LocalFlashLocationText : public HUDComponentBase
 {
 public:
-    FlashLocationText_140b34910* FlashLocationText_ctor(const void* arFlashObject, const char* apMemberName);
+    LocalFlashLocationText* FlashLocationText_ctor(const void* arFlashObject, const char* apMemberName);
 
     ManualCountdownTimer LocationTextDisplayTimer;
     BSFixedString MostRecentLocationText;
@@ -134,22 +134,22 @@ public:
 
 extern const HUDModeInitParams* nsHUDModes_QLocationTextModesA();
 extern void BSGFxObject_SetMemberString(void* object, const char* member, const char* value);
-extern bool BSGFxDisplayObject_SetText(FlashLocationText_140b34910* self, const char* text);
-extern void* FlashLocationText_vftable[];
-extern void* FlashLocationText_vftable_2[];
-extern const char string_27[];
-extern const char string_567[];
-extern const char string_214[];
+extern bool BSGFxDisplayObject_SetText(LocalFlashLocationText* self, const char* text);
+extern void* FlashLocationText_vftable_BSGFxDisplayObject[];
+extern void* FlashLocationText_vftable_BSTEventSink[];
+extern const char str_empty_11[];
+extern const char str_autoSize[];
+extern const char str_left[];
 
-FlashLocationText_140b34910* FlashLocationText_140b34910::FlashLocationText_ctor(const void* arFlashObject, const char* apMemberName)
+LocalFlashLocationText* LocalFlashLocationText::FlashLocationText_ctor(const void* arFlashObject, const char* apMemberName)
 {
     HUDComponentBase_ctor(arFlashObject, apMemberName, nsHUDModes_QLocationTextModesA());
-    vtable = FlashLocationText_vftable;
-    sinkVtable = FlashLocationText_vftable_2;
+    vtable = FlashLocationText_vftable_BSGFxDisplayObject;
+    sinkVtable = FlashLocationText_vftable_BSTEventSink;
     LocationTextDisplayTimer.Clear();
-    MostRecentLocationText.BSFixedString_ctor_void();
-    BSGFxObject_SetMemberString(flashObject, string_567, string_214);
-    BSGFxDisplayObject_SetText(this, string_27);
+    MostRecentLocationText.BSFixedString_ctor();
+    BSGFxObject_SetMemberString(flashObject, str_autoSize, str_left);
+    BSGFxDisplayObject_SetText(this, str_empty_11);
     return this;
 }
 }   // namespace ns_FlashLocationText_ctor
@@ -181,14 +181,14 @@ uint32_t FlashLocationText_ShowLocationText(uint64_t arg1, uint64_t arg2)
 namespace ns_FlashVaultBoyCondition_ctor {
 uint64_t nsHUDModes_QVaultBoyConditionImageModesA();
 uint64_t HUDComponentBase_ctor(uint64_t, uint64_t, uint64_t, uint64_t);
-uint64_t BSGFxObject_GetMember_char(uint64_t, uint64_t, uint64_t);
-uint64_t BSGFxDisplayObject_ctor_Scaleform_GFx_Value(uint64_t, uint64_t);
+uint64_t BSGFxObject_GetMember(uint64_t, uint64_t, uint64_t);
+uint64_t BSGFxDisplayObject_ctor_Scaleform_Value(uint64_t, uint64_t);
 uint64_t BSTValueEventSink_ConditionBoyEvent_ctor(uint64_t);
 uint64_t Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, uint64_t);
 
-extern unsigned char FlashVaultBoyCondition_vftable[];
-extern unsigned char FlashVaultBoyCondition_vftable_2[];
-extern unsigned char string_676[];
+extern unsigned char FlashVaultBoyCondition_vftable_BSGFxDisplayObject[];
+extern unsigned char FlashVaultBoyCondition_vftable_BSTEventSink[];
+extern unsigned char str_ConditionBoy_mc[];
 
 uint64_t FlashVaultBoyCondition_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
@@ -200,10 +200,10 @@ uint64_t FlashVaultBoyCondition_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3
     LocalHelperState1 localState1;
     const uint64_t callResult1 = nsHUDModes_QVaultBoyConditionImageModesA();
     HUDComponentBase_ctor(arg1, arg2, arg3, callResult1);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(FlashVaultBoyCondition_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x50) = reinterpret_cast<uintptr_t>(FlashVaultBoyCondition_vftable_2);
-    const uint64_t callResult3 = BSGFxObject_GetMember_char(arg1 + 0x8, reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uintptr_t>(string_676));
-    BSGFxDisplayObject_ctor_Scaleform_GFx_Value(arg1 + 0xf8, callResult3);
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(FlashVaultBoyCondition_vftable_BSGFxDisplayObject);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x50) = reinterpret_cast<uintptr_t>(FlashVaultBoyCondition_vftable_BSTEventSink);
+    const uint64_t callResult3 = BSGFxObject_GetMember(arg1 + 0x8, reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uintptr_t>(str_ConditionBoy_mc));
+    BSGFxDisplayObject_ctor_Scaleform_Value(arg1 + 0xf8, callResult3);
     const uint32_t value7 = localState1.value2;
     if ((static_cast<uint8_t>((value7 >> 6)) & 1) == 0) {
         const uint64_t callResult5 = BSTValueEventSink_ConditionBoyEvent_ctor(arg1 + 0x148);
@@ -422,7 +422,7 @@ public:
 void BSGFxDisplayObject_GotoAndPlayI(void* apValue, uint32_t auiFrame) throw();
 
 extern const float RAD_TO_DEG_HUDFlashObjects;   // RAD_TO_DEG
-extern float frotateAdjust_HUDFlashObjects;        // frotateAdjust
+extern float frotateAdjust;        // frotateAdjust
 
 // src: PC_PDB_2019 (HUDComponentBase at 0, 0x110 bytes)
 class FlashDirectionalHitIndicators
@@ -453,7 +453,7 @@ void FlashDirectionalHitIndicators::ProcessActiveDirectionalHits(const HUDDirect
     }
     if (uiActive > 0) {
         for (uint32_t i = 0; i < uiActive; ++i) {
-            float fRotation = arActiveDirectionalHits.ActiveDirectionalHitsA[i].fAngle * RAD_TO_DEG_HUDFlashObjects + frotateAdjust_HUDFlashObjects;
+            float fRotation = arActiveDirectionalHits.ActiveDirectionalHitsA[i].fAngle * RAD_TO_DEG_HUDFlashObjects + frotateAdjust;
             SingleDirectionalHitIndicator* pIndicator = DirectionalHitIndicatorsA[i].get();
             bool bNewHit = arActiveDirectionalHits.ActiveDirectionalHitsA[i].bNewHit;
             BSGFxDisplayObjectScopedUpdate kUpdate(*pIndicator);
@@ -473,14 +473,14 @@ void FlashDirectionalHitIndicators::ProcessActiveDirectionalHits(const HUDDirect
 
 // @f4 0x140b358f0
 namespace ns_FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_ctor {
-uint64_t BSGFxShaderFXTarget_ctor_BSGFxDisplayObject_BSGFxDisplayObject_DisplayObjectInit();
-uint64_t BSGFxObject_GetMember_char(uint64_t, uint64_t, uint64_t);
-uint64_t BSGFxDisplayObject_ctor_Scaleform_GFx_Value(uint64_t, uint64_t);
+uint64_t BSGFxShaderFXTarget_ctor_BSGFxDisplayObject();
+uint64_t BSGFxObject_GetMember(uint64_t, uint64_t, uint64_t);
+uint64_t BSGFxDisplayObject_ctor_Scaleform_Value(uint64_t, uint64_t);
 uint64_t Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, uint64_t);
 
-extern unsigned char FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_vftable[];
-extern unsigned char FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_vftable_2[];
-extern unsigned char string_677[];
+extern unsigned char FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_vftable_BSGFxDisplayObject[];
+extern unsigned char FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_vftable_BSTEventSink[];
+extern unsigned char str_Arc_mc[];
 
 uint64_t FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_ctor(uint64_t arg1)
 {
@@ -490,11 +490,11 @@ uint64_t FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_ctor(uint64
         uint64_t value3;
     };
     LocalHelperState1 localState1;
-    BSGFxShaderFXTarget_ctor_BSGFxDisplayObject_BSGFxDisplayObject_DisplayObjectInit();
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x50) = reinterpret_cast<uintptr_t>(FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_vftable_2);
-    const uint64_t callResult2 = BSGFxObject_GetMember_char(arg1 + 0x8, reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uintptr_t>(string_677));
-    BSGFxDisplayObject_ctor_Scaleform_GFx_Value(arg1 + 0xb0, callResult2);
+    BSGFxShaderFXTarget_ctor_BSGFxDisplayObject();
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_vftable_BSGFxDisplayObject);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x50) = reinterpret_cast<uintptr_t>(FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_vftable_BSTEventSink);
+    const uint64_t callResult2 = BSGFxObject_GetMember(arg1 + 0x8, reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uintptr_t>(str_Arc_mc));
+    BSGFxDisplayObject_ctor_Scaleform_Value(arg1 + 0xb0, callResult2);
     const uint32_t value6 = localState1.value2;
     if ((static_cast<uint8_t>((value6 >> 6)) & 1) == 0) {
         return arg1;
@@ -563,47 +563,47 @@ void FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_OnDirectionalHi
 }   // namespace ns_FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_OnDirectionalHitIndicatorInactive
 
 // @f4 0x140b35a40
-namespace ns_lambda_66738b21_operator_call {
+namespace ns_HUDFlashObjects_lambda_66738b21_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_66738b21_operator_call(uint32_t* key, uint64_t* value) {
+bool HUDFlashObjects_lambda_66738b21_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_66738b21_operator_call
+}   // namespace ns_HUDFlashObjects_lambda_66738b21_operator_call
 
 // @f4 0x140b35ac0
-namespace ns_lambda_2fc8638c_operator_call {
+namespace ns_HUDFlashObjects_lambda_2fc8638c_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_2fc8638c_operator_call(uint32_t* key, uint64_t* value) {
+bool HUDFlashObjects_lambda_2fc8638c_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_2fc8638c_operator_call
+}   // namespace ns_HUDFlashObjects_lambda_2fc8638c_operator_call
 
 // @f4 0x140b35b50
-namespace ns_lambda_ae37c29d_operator_call {
+namespace ns_HUDFlashObjects_lambda_ae37c29d_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -611,26 +611,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ae37c29d_operator_call(void* context, ManagedObject* const& object)
+bool HUDFlashObjects_lambda_ae37c29d_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_ae37c29d_operator_call
+}   // namespace ns_HUDFlashObjects_lambda_ae37c29d_operator_call
 
 // @f4 0x140b35ba0
-namespace ns_lambda_ae37c29d_helper_func_cdecl {
+namespace ns_HUDFlashObjects_lambda_ae37c29d_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -638,55 +638,55 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ae37c29d_helper_func_cdecl(ManagedObject* const& object)
+bool HUDFlashObjects_lambda_ae37c29d_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_ae37c29d_helper_func_cdecl
+}   // namespace ns_HUDFlashObjects_lambda_ae37c29d_helper_func_cdecl
 
 // @f4 0x140b35c20
-namespace ns_lambda_0f50ef1f_operator_call {
+namespace ns_HUDFlashObjects_lambda_0f50ef1f_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_0f50ef1f_operator_call(void*, void** handle)
+bool HUDFlashObjects_lambda_0f50ef1f_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_0f50ef1f_operator_call
+}   // namespace ns_HUDFlashObjects_lambda_0f50ef1f_operator_call
 
 // @f4 0x140b35c40
-namespace ns_lambda_0f50ef1f_helper_func_cdecl {
+namespace ns_HUDFlashObjects_lambda_0f50ef1f_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_0f50ef1f_helper_func_cdecl(EventSink* sink)
+bool HUDFlashObjects_lambda_0f50ef1f_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_0f50ef1f_helper_func_cdecl
+}   // namespace ns_HUDFlashObjects_lambda_0f50ef1f_helper_func_cdecl
 
 // @f4 0x140b35c70
-namespace ns_BSTArray_Add_BSTFunction_FlashHitIndicator {
+namespace ns_BSTArray_Add_FlashHitIndicator {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
 {
@@ -695,7 +695,7 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_BSTFunction_FlashHitIndicator(PointerArray* array, void* value)
+uint32_t BSTArray_Add_FlashHitIndicator(PointerArray* array, void* value)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
@@ -704,10 +704,10 @@ uint32_t BSTArray_Add_BSTFunction_FlashHitIndicator(PointerArray* array, void* v
         new (static_cast<void**>(array->data) + index) void*(value);
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTFunction_FlashHitIndicator
+}   // namespace ns_BSTArray_Add_FlashHitIndicator
 
 // @f4 0x140b35cd0
-namespace ns_BSTArray_Add_HUDFlashObjects {
+namespace ns_BSTArray_Add_BSGFxShaderFXTarget_FlashDirectionalHitIndicators_SingleDirectionalHitIndicator {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
 {
@@ -716,7 +716,7 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_HUDFlashObjects(PointerArray* array, void* value)
+uint32_t BSTArray_Add_BSGFxShaderFXTarget_FlashDirectionalHitIndicators_SingleDirectionalHitIndicator(PointerArray* array, void* value)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
@@ -725,10 +725,10 @@ uint32_t BSTArray_Add_HUDFlashObjects(PointerArray* array, void* value)
         new (static_cast<void**>(array->data) + index) void*(value);
     return index;
 }
-}   // namespace ns_BSTArray_Add_HUDFlashObjects
+}   // namespace ns_BSTArray_Add_BSGFxShaderFXTarget_FlashDirectionalHitIndicators_SingleDirectionalHitIndicator
 
 // @f4 0x140b35d30
-namespace ns_BSTArray_Add_HUDFlashObjects_2 {
+namespace ns_BSTArray_Add_unique_ptr_FlashDirectionalHitIndicators_SingleDirectionalHitIndicator {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
 {
@@ -737,7 +737,7 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_HUDFlashObjects_2(PointerArray* array, void* value)
+uint32_t BSTArray_Add_unique_ptr_FlashDirectionalHitIndicators_SingleDirectionalHitIndicator(PointerArray* array, void* value)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
@@ -746,10 +746,10 @@ uint32_t BSTArray_Add_HUDFlashObjects_2(PointerArray* array, void* value)
         new (static_cast<void**>(array->data) + index) void*(value);
     return index;
 }
-}   // namespace ns_BSTArray_Add_HUDFlashObjects_2
+}   // namespace ns_BSTArray_Add_unique_ptr_FlashDirectionalHitIndicators_SingleDirectionalHitIndicator
 
 // @f4 0x140b35d90
-namespace ns_BSTArray_Add_HUDFlashObjects_3 {
+namespace ns_BSTArray_Add_BSGFxShaderFXTarget_FlashExplosiveIndicators_SingleExplosiveIndicator {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
 {
@@ -758,7 +758,7 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_HUDFlashObjects_3(PointerArray* array, void* value)
+uint32_t BSTArray_Add_BSGFxShaderFXTarget_FlashExplosiveIndicators_SingleExplosiveIndicator(PointerArray* array, void* value)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
@@ -767,10 +767,10 @@ uint32_t BSTArray_Add_HUDFlashObjects_3(PointerArray* array, void* value)
         new (static_cast<void**>(array->data) + index) void*(value);
     return index;
 }
-}   // namespace ns_BSTArray_Add_HUDFlashObjects_3
+}   // namespace ns_BSTArray_Add_BSGFxShaderFXTarget_FlashExplosiveIndicators_SingleExplosiveIndicator
 
 // @f4 0x140b35df0
-namespace ns_BSTArray_Add_HUDFlashObjects_4 {
+namespace ns_BSTArray_Add_unique_ptr_FlashExplosiveIndicators_SingleExplosiveIndicator {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
 {
@@ -779,7 +779,7 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_HUDFlashObjects_4(PointerArray* array, void* value)
+uint32_t BSTArray_Add_unique_ptr_FlashExplosiveIndicators_SingleExplosiveIndicator(PointerArray* array, void* value)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
@@ -788,10 +788,10 @@ uint32_t BSTArray_Add_HUDFlashObjects_4(PointerArray* array, void* value)
         new (static_cast<void**>(array->data) + index) void*(value);
     return index;
 }
-}   // namespace ns_BSTArray_Add_HUDFlashObjects_4
+}   // namespace ns_BSTArray_Add_unique_ptr_FlashExplosiveIndicators_SingleExplosiveIndicator
 
 // @f4 0x140b35f10
-namespace ns_BSGFxDisplayObject_AddChild_HUDFlashObjects_2 {
+namespace ns_BSGFxDisplayObject_AddChild_FlashExplosiveIndicators {
 extern "C" char MemoryManager_Instance_cbuffer[];          // cbuffer
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;    // initFence
 
@@ -850,7 +850,7 @@ struct IndicatorArray
 
 // src: PC_PDB_2019 0x140b35f10
 FlashExplosiveIndicators::SingleExplosiveIndicator&
-BSGFxDisplayObject_AddChild_HUDFlashObjects(BSGFxDisplayObject* pThis, IndicatorArray& arArray,
+BSGFxDisplayObject_AddChild_FlashExplosiveIndicators(BSGFxDisplayObject* pThis, IndicatorArray& arArray,
               BSGFxDisplayObject::DisplayObjectInit const& arInit)
 {
     FlashExplosiveIndicators::SingleExplosiveIndicator* pChild;
@@ -874,7 +874,7 @@ BSGFxDisplayObject_AddChild_HUDFlashObjects(BSGFxDisplayObject* pThis, Indicator
         (FlashExplosiveIndicators::SingleExplosiveIndicator**)arArray.m_kAllocator.data;
     return *ppData[arArray.m_kBase.size - 1];
 }
-}   // namespace ns_BSGFxDisplayObject_AddChild_HUDFlashObjects_2
+}   // namespace ns_BSGFxDisplayObject_AddChild_FlashExplosiveIndicators
 
 // @f4 0x140b361c0
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_ConditionBoyEvent {
@@ -889,27 +889,27 @@ struct Source {
 };
 
 // The lazily created manager, the source it is built from, and the creator.
-extern Manager* BSTSingletonSDMBase_pinstanceS_189;
-extern Source* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_88[];
+extern Manager* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ConditionBoyEvent;
+extern Source* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ConditionBoyEvent[];
 Manager* BSTGlobalEvent_EventSource_BSTValueRequestEvent_ConditionBoyEvent_ctor(void* storage, void* source);
 void BSTEventSource_BSTValueRequestEvent_ConditionBoyEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
 void BSTGlobalEvent_Notify_BSTValueRequestEvent_ConditionBoyEvent(void* item)
 {
-    Manager* manager = BSTSingletonSDMBase_pinstanceS_189;
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ConditionBoyEvent;
     if (manager == NULL)
     {
-        manager = BSTGlobalEvent_EventSource_BSTValueRequestEvent_ConditionBoyEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_88, BSTSingletonSDMBase_pinstanceS_8->data);
-        BSTSingletonSDMBase_pinstanceS_189 = manager;
+        manager = BSTGlobalEvent_EventSource_BSTValueRequestEvent_ConditionBoyEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ConditionBoyEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ConditionBoyEvent = manager;
     }
     BSTEventSource_BSTValueRequestEvent_ConditionBoyEvent_Notify(manager->items, item);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_ConditionBoyEvent
 
 // @f4 0x140b36280
-namespace ns_BSTArray_ctor_HUDFlashObjects {
+namespace ns_BSTArray_ctor_FlashDirectionalHitIndicators {
 // One element of the pointer array: a single word.  src: reasoned name
 struct PointerEntry
 {
@@ -928,7 +928,7 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_ctor_HUDFlashObjects(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTArray_ctor_FlashDirectionalHitIndicators(PointerEntryArray* array, uint32_t capacity)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
@@ -936,10 +936,10 @@ PointerEntryArray* BSTArray_ctor_HUDFlashObjects(PointerEntryArray* array, uint3
     BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
     return array;
 }
-}   // namespace ns_BSTArray_ctor_HUDFlashObjects
+}   // namespace ns_BSTArray_ctor_FlashDirectionalHitIndicators
 
 // @f4 0x140b362e0
-namespace ns_BSTArray_ctor_HUDFlashObjects_2 {
+namespace ns_BSTArray_ctor_FlashExplosiveIndicators {
 // One element of the pointer array: a single word.  src: reasoned name
 struct PointerEntry
 {
@@ -958,7 +958,7 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_ctor_HUDFlashObjects_2(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTArray_ctor_FlashExplosiveIndicators(PointerEntryArray* array, uint32_t capacity)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
@@ -966,7 +966,7 @@ PointerEntryArray* BSTArray_ctor_HUDFlashObjects_2(PointerEntryArray* array, uin
     BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
     return array;
 }
-}   // namespace ns_BSTArray_ctor_HUDFlashObjects_2
+}   // namespace ns_BSTArray_ctor_FlashExplosiveIndicators
 
 // @f4 0x140b36370
 namespace ns_BSTFunction_FlashHitIndicator_ctor {
@@ -1032,11 +1032,11 @@ public: // members
 };
 
 // the value event source and the value request source this sink registers with, created on first use
-extern char* BSTSingletonSDMBase_pinstanceS_190;
-extern char* BSTSingletonSDMBase_pinstanceS_189;
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_89[];
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_88[];
-extern char* BSTSingletonSDMBase_pinstanceS_8;
+extern char* BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent;
+extern char* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ConditionBoyEvent;
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ConditionBoyEvent[];
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ConditionBoyEvent[];
+extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 char* BSTGlobalEvent_EventSource_ConditionBoyEvent_ctor(void* storage, void* heap);
 char* BSTGlobalEvent_EventSource_BSTValueRequestEvent_ConditionBoyEvent_ctor(void* storage, void* heap);
 // register the sink with the event source; queue the sink for the current value
@@ -1046,24 +1046,24 @@ void BSTEventSource_BSTValueRequestEvent_ConditionBoyEvent_Notify(void* source, 
 // src: RTTI: constructor of BSTValueEventSink<ConditionBoyEvent> (registers with the value event source)
 BSTValueEventSink_ConditionBoyEvent::BSTValueEventSink_ConditionBoyEvent()
 {
-    char* source = BSTSingletonSDMBase_pinstanceS_190;
+    char* source = BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent;
     if (!source) {
-        source = BSTGlobalEvent_EventSource_ConditionBoyEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_89, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_190 = source;
+        source = BSTGlobalEvent_EventSource_ConditionBoyEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ConditionBoyEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent = source;
     }
     BSTEventSource_ConditionBoyEvent_RegisterSink(source + 0x10, this);
     BSTValueEventSink_ConditionBoyEvent* self = this;
-    char* requests = BSTSingletonSDMBase_pinstanceS_189;
+    char* requests = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ConditionBoyEvent;
     if (!requests) {
-        requests = BSTGlobalEvent_EventSource_BSTValueRequestEvent_ConditionBoyEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_88, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_189 = requests;
+        requests = BSTGlobalEvent_EventSource_BSTValueRequestEvent_ConditionBoyEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ConditionBoyEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ConditionBoyEvent = requests;
     }
     BSTEventSource_BSTValueRequestEvent_ConditionBoyEvent_Notify(requests + 0x10, &self);
 }
 }   // namespace ns_BSTValueEventSink_ConditionBoyEvent_ctor
 
 // @f4 0x140b36550
-namespace ns_BSTArray_dtor_HUDFlashObjects {
+namespace ns_BSTArray_dtor_FlashDirectionalHitIndicators {
 struct Object
 {
     virtual ~Object();
@@ -1075,11 +1075,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator); // destructor
 // An array of owned objects.
 struct Array : BSTArrayHeapAllocator, BSTArrayBase
 {
-    void BSTArray_dtor_HUDFlashObjects();
+    void BSTArray_dtor_FlashDirectionalHitIndicators();
 };
 
 // Destructor: deletes every element and frees the storage.
-void Array::BSTArray_dtor_HUDFlashObjects()
+void Array::BSTArray_dtor_FlashDirectionalHitIndicators()
 {
     if (data)
     {
@@ -1103,10 +1103,10 @@ void Array::BSTArray_dtor_HUDFlashObjects()
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_HUDFlashObjects
+}   // namespace ns_BSTArray_dtor_FlashDirectionalHitIndicators
 
 // @f4 0x140b365c0
-namespace ns_BSTArray_dtor_HUDFlashObjects_2 {
+namespace ns_BSTArray_dtor_FlashExplosiveIndicators {
 // One element of the released array: a heap object with a virtual deleting
 // destructor (the loop calls its vtable slot 0 with the delete flag).
 // src: reasoned name
@@ -1128,7 +1128,7 @@ extern "C" void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* alloc);
 
 // Destroys every element, frees the block, clears the count, then tears down the
 // base and the allocator.  src: reasoned name (array teardown at +0xF8 of its owner)
-void BSTArray_dtor_HUDFlashObjects_2(ArrayOwner* self)
+void BSTArray_dtor_FlashExplosiveIndicators(ArrayOwner* self)
 {
     ArrayElement** data = static_cast<ArrayElement**>(self->alloc.data);
     if (data)
@@ -1149,16 +1149,16 @@ void BSTArray_dtor_HUDFlashObjects_2(ArrayOwner* self)
     BSTArrayBase_dtor(&self->base);
     BSTArrayHeapAllocator_dtor(&self->alloc);
 }
-}   // namespace ns_BSTArray_dtor_HUDFlashObjects_2
+}   // namespace ns_BSTArray_dtor_FlashExplosiveIndicators
 
 // @f4 0x140b36710
 namespace ns_FlashDirectionalHitIndicators_dtor {
-// FlashDirectionalHitIndicators_dtor: runs BSTArray_dtor_HUDFlashObjects on its part at +0xF8, then HUDComponentBase_dtor on itself.
+// FlashDirectionalHitIndicators_dtor: runs BSTArray_dtor_FlashDirectionalHitIndicators on its part at +0xF8, then HUDComponentBase_dtor on itself.
 // src: reasoned (name unknown)
 struct Inner {
     uint64_t unk00;  // 00
 
-    void BSTArray_dtor_HUDFlashObjects();
+    void BSTArray_dtor_FlashDirectionalHitIndicators();
 };
 
 struct Object {
@@ -1201,19 +1201,19 @@ struct Object {
 
 void Object::FlashDirectionalHitIndicators_dtor()
 {
-    part.BSTArray_dtor_HUDFlashObjects();
+    part.BSTArray_dtor_FlashDirectionalHitIndicators();
     HUDComponentBase_dtor();
 }
 }   // namespace ns_FlashDirectionalHitIndicators_dtor
 
 // @f4 0x140b36740
 namespace ns_FlashExplosiveIndicators_dtor {
-// FlashExplosiveIndicators_dtor: runs BSTArray_dtor_HUDFlashObjects_2 on its part at +0xF8, then HUDComponentBase_dtor on itself.
+// FlashExplosiveIndicators_dtor: runs BSTArray_dtor_FlashExplosiveIndicators on its part at +0xF8, then HUDComponentBase_dtor on itself.
 // src: reasoned (name unknown)
 struct Inner {
     uint64_t unk00;  // 00
 
-    void BSTArray_dtor_HUDFlashObjects_2();
+    void BSTArray_dtor_FlashExplosiveIndicators();
 };
 
 struct Object {
@@ -1256,7 +1256,7 @@ struct Object {
 
 void Object::FlashExplosiveIndicators_dtor()
 {
-    part.BSTArray_dtor_HUDFlashObjects_2();
+    part.BSTArray_dtor_FlashExplosiveIndicators();
     HUDComponentBase_dtor();
 }
 }   // namespace ns_FlashExplosiveIndicators_dtor
@@ -1277,7 +1277,7 @@ uint64_t FlashLocationText_dtor(uint64_t arg1)
 namespace ns_FlashVaultBoyCondition_dtor {
 extern const unsigned char BSTEventSink_ConditionBoyEvent_vftable[];
 extern const unsigned char BSTValueEventSink_ConditionBoyEvent_vftable[];
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_190;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent;
 
 extern "C" void HUDComponentBase_dtor(void* self);
 extern "C" void BSTEventSource_ConditionBoyEvent_UnregisterSink(void* source, void* sink);
@@ -1305,7 +1305,7 @@ struct BSTValueEventSink
 inline void UnregisterConditionBoy(BSTValueEventSink& sink)
 {
     sink.vftable = BSTValueEventSink_ConditionBoyEvent_vftable;
-    unsigned __int64 source = BSTSingletonSDMBase_pinstanceS_190;
+    unsigned __int64 source = BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent;
     if (source)
         BSTEventSource_ConditionBoyEvent_UnregisterSink((void*)(source + 0x10), &sink);
     if (sink.hasValue)
@@ -1464,7 +1464,7 @@ struct Object2
     unsigned char m10; // +0x10
 };
 
-extern Object2* BSTSingletonSDMBase_pinstanceS_190;
+extern Object2* BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSTEventSink_ConditionBoyEvent_vftable[];
 extern unsigned char BSTValueEventSink_ConditionBoyEvent_vftable[];
@@ -1476,9 +1476,9 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTValueEventSink_ConditionBoyEvent_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
     apArg1->m0 = BSTValueEventSink_ConditionBoyEvent_vftable;
-    if (BSTSingletonSDMBase_pinstanceS_190 != 0)
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent != 0)
     {
-        BSTEventSource_ConditionBoyEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_190->m10, apArg1);
+        BSTEventSource_ConditionBoyEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent->m10, apArg1);
     }
     if (apArg1->m10 != 0)
     {
@@ -1498,22 +1498,22 @@ void* BSTValueEventSink_ConditionBoyEvent_scalar_deleting_dtor(Object* apArg1, i
 }   // namespace ns_BSTValueEventSink_ConditionBoyEvent_scalar_deleting_dtor
 
 // @f4 0x140b36b50
-namespace ns_std_unique_ptr_scalar_deleting_dtor_HUDFlashObjects {
+namespace ns_std_unique_ptr_scalar_deleting_dtor_FlashDirectionalHitIndicators {
 extern "C" void MemoryManager_UpdateInitState(void* lock, void* threadId);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct std_unique_ptr_scalar_deleting_dtor_HUDFlashObjects_Object {
+struct std_unique_ptr_scalar_deleting_dtor_FlashDirectionalHitIndicators_Object {
     void** vtable;
 };
 
-extern "C" void* std_unique_ptr_scalar_deleting_dtor_HUDFlashObjects(std_unique_ptr_scalar_deleting_dtor_HUDFlashObjects_Object* self, int flags)
+extern "C" void* std_unique_ptr_scalar_deleting_dtor_FlashDirectionalHitIndicators(std_unique_ptr_scalar_deleting_dtor_FlashDirectionalHitIndicators_Object* self, int flags)
 {
-    std_unique_ptr_scalar_deleting_dtor_HUDFlashObjects_Object* obj = *reinterpret_cast<std_unique_ptr_scalar_deleting_dtor_HUDFlashObjects_Object**>(self);
+    std_unique_ptr_scalar_deleting_dtor_FlashDirectionalHitIndicators_Object* obj = *reinterpret_cast<std_unique_ptr_scalar_deleting_dtor_FlashDirectionalHitIndicators_Object**>(self);
     if (obj != nullptr) {
-        typedef void (*VFunc)(std_unique_ptr_scalar_deleting_dtor_HUDFlashObjects_Object*, int);
+        typedef void (*VFunc)(std_unique_ptr_scalar_deleting_dtor_FlashDirectionalHitIndicators_Object*, int);
         VFunc fn = reinterpret_cast<VFunc>(obj->vtable[0]);
         fn(obj, 1);
     }
@@ -1525,25 +1525,25 @@ extern "C" void* std_unique_ptr_scalar_deleting_dtor_HUDFlashObjects(std_unique_
     }
     return self;
 }
-}   // namespace ns_std_unique_ptr_scalar_deleting_dtor_HUDFlashObjects
+}   // namespace ns_std_unique_ptr_scalar_deleting_dtor_FlashDirectionalHitIndicators
 
 // @f4 0x140b36bc0
-namespace ns_std_unique_ptr_scalar_deleting_dtor_HUDFlashObjects_2 {
+namespace ns_std_unique_ptr_scalar_deleting_dtor_FlashExplosiveIndicators {
 extern "C" void MemoryManager_UpdateInitState(void* lock, void* threadId);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct std_unique_ptr_scalar_deleting_dtor_HUDFlashObjects_Object {
+struct std_unique_ptr_scalar_deleting_dtor_FlashDirectionalHitIndicators_Object {
     void** vtable;
 };
 
-extern "C" void* std_unique_ptr_scalar_deleting_dtor_HUDFlashObjects_2(std_unique_ptr_scalar_deleting_dtor_HUDFlashObjects_Object* self, int flags)
+extern "C" void* std_unique_ptr_scalar_deleting_dtor_FlashExplosiveIndicators(std_unique_ptr_scalar_deleting_dtor_FlashDirectionalHitIndicators_Object* self, int flags)
 {
-    std_unique_ptr_scalar_deleting_dtor_HUDFlashObjects_Object* obj = *reinterpret_cast<std_unique_ptr_scalar_deleting_dtor_HUDFlashObjects_Object**>(self);
+    std_unique_ptr_scalar_deleting_dtor_FlashDirectionalHitIndicators_Object* obj = *reinterpret_cast<std_unique_ptr_scalar_deleting_dtor_FlashDirectionalHitIndicators_Object**>(self);
     if (obj != nullptr) {
-        typedef void (*VFunc)(std_unique_ptr_scalar_deleting_dtor_HUDFlashObjects_Object*, int);
+        typedef void (*VFunc)(std_unique_ptr_scalar_deleting_dtor_FlashDirectionalHitIndicators_Object*, int);
         VFunc fn = reinterpret_cast<VFunc>(obj->vtable[0]);
         fn(obj, 1);
     }
@@ -1555,7 +1555,7 @@ extern "C" void* std_unique_ptr_scalar_deleting_dtor_HUDFlashObjects_2(std_uniqu
     }
     return self;
 }
-}   // namespace ns_std_unique_ptr_scalar_deleting_dtor_HUDFlashObjects_2
+}   // namespace ns_std_unique_ptr_scalar_deleting_dtor_FlashExplosiveIndicators
 
 // @f4 0x140b36c30
 namespace ns_FlashDirectionalHitIndicators_scalar_deleting_dtor {
@@ -1573,12 +1573,12 @@ struct Object
 	char pad00[0xf8];
 	Memberf8 kf8;
 };
-void BSTArray_dtor_HUDFlashObjects(void* apThis);
+void BSTArray_dtor_FlashDirectionalHitIndicators(void* apThis);
 void HUDComponentBase_dtor(Object* apThis);
 
 Object* FlashDirectionalHitIndicators_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
 {
-	BSTArray_dtor_HUDFlashObjects(&apThis->kf8);
+	BSTArray_dtor_FlashDirectionalHitIndicators(&apThis->kf8);
 	HUDComponentBase_dtor(apThis);
 	if (auiFlags & 1)
 	{
@@ -1606,12 +1606,12 @@ struct Object
 	char pad00[0xf8];
 	Memberf8 kf8;
 };
-void BSTArray_dtor_HUDFlashObjects_2(void* apThis);
+void BSTArray_dtor_FlashExplosiveIndicators(void* apThis);
 void HUDComponentBase_dtor(Object* apThis);
 
 Object* FlashExplosiveIndicators_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
 {
-	BSTArray_dtor_HUDFlashObjects_2(&apThis->kf8);
+	BSTArray_dtor_FlashExplosiveIndicators(&apThis->kf8);
 	HUDComponentBase_dtor(apThis);
 	if (auiFlags & 1)
 	{
@@ -1808,7 +1808,7 @@ extern "C" void* FlashExplosiveIndicators_SingleExplosiveIndicator_scalar_deleti
 }   // namespace ns_FlashExplosiveIndicators_SingleExplosiveIndicator_scalar_deleting_dtor
 
 // @f4 0x140b36fa0
-namespace ns_BSTArray_AddUninitialized_HUDFlashObjects {
+namespace ns_BSTArray_AddUninitialized_FlashDirectionalHitIndicators {
 struct Std_unique_ptrFlashDirectionalHitIndicators_SingleDirectionalHitIndicator;  // std::unique_ptr<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator>
 
 // BSTArray<std::unique_ptr<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator>, BSTArrayHeapAllocator>
@@ -1823,10 +1823,10 @@ uint32_t Std_unique_ptrFlashDirectionalHitIndicators_SingleDirectionalHitIndicat
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(std::unique_ptr<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator>) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDFlashObjects
+}   // namespace ns_BSTArray_AddUninitialized_FlashDirectionalHitIndicators
 
 // @f4 0x140b36fe0
-namespace ns_BSTArray_AddUninitialized_HUDFlashObjects_2 {
+namespace ns_BSTArray_AddUninitialized_FlashExplosiveIndicators {
 struct Std_unique_ptrFlashExplosiveIndicators_SingleExplosiveIndicator;  // std::unique_ptr<FlashExplosiveIndicators::SingleExplosiveIndicator>
 
 // BSTArray<std::unique_ptr<FlashExplosiveIndicators::SingleExplosiveIndicator>, BSTArrayHeapAllocator>
@@ -1841,7 +1841,7 @@ uint32_t Std_unique_ptrFlashExplosiveIndicators_SingleExplosiveIndicatorArray::A
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(std::unique_ptr<FlashExplosiveIndicators::SingleExplosiveIndicator>) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDFlashObjects_2
+}   // namespace ns_BSTArray_AddUninitialized_FlashExplosiveIndicators
 
 // @f4 0x140b37020
 namespace ns_BSTFunction_FlashHitIndicator_CallFlashFunction {
@@ -1865,7 +1865,7 @@ void BSTFunction_FlashHitIndicator_CallFlashFunction(void* self)
 }   // namespace ns_BSTFunction_FlashHitIndicator_CallFlashFunction
 
 // @f4 0x140b37030
-namespace ns_BSTArray_Clear_HUDFlashObjects {
+namespace ns_BSTArray_Clear_FlashDirectionalHitIndicators {
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* self);
 
 struct Element {
@@ -1879,7 +1879,7 @@ struct Array {
     uint32_t size;
 };
 
-extern "C" void BSTArray_Clear_HUDFlashObjects(Array* self, uint8_t freeMemory)
+extern "C" void BSTArray_Clear_FlashDirectionalHitIndicators(Array* self, uint8_t freeMemory)
 {
     Element* data = self->data;
     if (data != nullptr) {
@@ -1902,10 +1902,10 @@ extern "C" void BSTArray_Clear_HUDFlashObjects(Array* self, uint8_t freeMemory)
         self->size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDFlashObjects
+}   // namespace ns_BSTArray_Clear_FlashDirectionalHitIndicators
 
 // @f4 0x140b370b0
-namespace ns_BSTArray_Clear_HUDFlashObjects_2 {
+namespace ns_BSTArray_Clear_FlashExplosiveIndicators {
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* self);
 
 struct Element {
@@ -1919,7 +1919,7 @@ struct Array {
     uint32_t size;
 };
 
-extern "C" void BSTArray_Clear_HUDFlashObjects_2(Array* self, uint8_t freeMemory)
+extern "C" void BSTArray_Clear_FlashExplosiveIndicators(Array* self, uint8_t freeMemory)
 {
     Element* data = self->data;
     if (data != nullptr) {
@@ -1942,7 +1942,7 @@ extern "C" void BSTArray_Clear_HUDFlashObjects_2(Array* self, uint8_t freeMemory
         self->size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDFlashObjects_2
+}   // namespace ns_BSTArray_Clear_FlashExplosiveIndicators
 
 // @f4 0x140b37130
 namespace ns_BSTValueEventSink_ConditionBoyEvent_CopyEventData {
@@ -2036,7 +2036,7 @@ BSTValueEventSink<ConditionBoyEvent>::CopyEventData(CopyEventDataAction eActionF
 }   // namespace ns_BSTValueEventSink_ConditionBoyEvent_CopyEventData
 
 // @f4 0x140b371d0
-namespace ns_BSTArray_DestructItems_HUDFlashObjects {
+namespace ns_BSTArray_DestructItems_FlashDirectionalHitIndicators {
 struct VirtualObject
 {
     virtual void unknown000(int value) = 0;
@@ -2047,7 +2047,7 @@ struct PointerArray
     VirtualObject** elements;
 };
 
-void BSTArray_DestructItems_HUDFlashObjects(PointerArray* array, uint32_t index, uint32_t count)
+void BSTArray_DestructItems_FlashDirectionalHitIndicators(PointerArray* array, uint32_t index, uint32_t count)
 {
     VirtualObject** current = array->elements + index;
     for (uint32_t i = 0; i < count; ++i)
@@ -2058,10 +2058,10 @@ void BSTArray_DestructItems_HUDFlashObjects(PointerArray* array, uint32_t index,
         ++current;
     }
 }
-}   // namespace ns_BSTArray_DestructItems_HUDFlashObjects
+}   // namespace ns_BSTArray_DestructItems_FlashDirectionalHitIndicators
 
 // @f4 0x140b37220
-namespace ns_BSTArray_DestructItems_HUDFlashObjects_2 {
+namespace ns_BSTArray_DestructItems_FlashExplosiveIndicators {
 struct VirtualObject
 {
     virtual void unknown000(int value) = 0;
@@ -2072,7 +2072,7 @@ struct PointerArray
     VirtualObject** elements;
 };
 
-void BSTArray_DestructItems_HUDFlashObjects_2(PointerArray* array, uint32_t index, uint32_t count)
+void BSTArray_DestructItems_FlashExplosiveIndicators(PointerArray* array, uint32_t index, uint32_t count)
 {
     VirtualObject** current = array->elements + index;
     for (uint32_t i = 0; i < count; ++i)
@@ -2083,47 +2083,47 @@ void BSTArray_DestructItems_HUDFlashObjects_2(PointerArray* array, uint32_t inde
         ++current;
     }
 }
-}   // namespace ns_BSTArray_DestructItems_HUDFlashObjects_2
+}   // namespace ns_BSTArray_DestructItems_FlashExplosiveIndicators
 
 // @f4 0x140b37290
-namespace ns_BSTArray_InitialReserve_HUDFlashObjects {
+namespace ns_BSTArray_InitialReserve_FlashDirectionalHitIndicators {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    void BSTArray_InitialReserve_HUDFlashObjects(uint32_t count);
+    void BSTArray_InitialReserve_FlashDirectionalHitIndicators(uint32_t count);
 };
 
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_HUDFlashObjects(uint32_t count)
+void Array::BSTArray_InitialReserve_FlashDirectionalHitIndicators(uint32_t count)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
     BSTArrayBase_InitialReserve(&base, functor, count, 8);
 }
-}   // namespace ns_BSTArray_InitialReserve_HUDFlashObjects
+}   // namespace ns_BSTArray_InitialReserve_FlashDirectionalHitIndicators
 
 // @f4 0x140b372d0
-namespace ns_BSTArray_InitialReserve_HUDFlashObjects_2 {
+namespace ns_BSTArray_InitialReserve_FlashExplosiveIndicators {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    void BSTArray_InitialReserve_HUDFlashObjects_2(uint32_t count);
+    void BSTArray_InitialReserve_FlashExplosiveIndicators(uint32_t count);
 };
 
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_HUDFlashObjects_2(uint32_t count)
+void Array::BSTArray_InitialReserve_FlashExplosiveIndicators(uint32_t count)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
     BSTArrayBase_InitialReserve(&base, functor, count, 8);
 }
-}   // namespace ns_BSTArray_InitialReserve_HUDFlashObjects_2
+}   // namespace ns_BSTArray_InitialReserve_FlashExplosiveIndicators
 
 // @f4 0x140b37310
 namespace ns_BSTEventSource_BSTValueRequestEvent_ConditionBoyEvent_Notify {
@@ -2607,35 +2607,35 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDFlashObjects
 
 // @f4 0x142a84230
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDFlashObjects {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFlashObjects {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDFlashObjects();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFlashObjects();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDFlashObjects()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFlashObjects()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_HUDFlashObjects);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFlashObjects);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDFlashObjects
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFlashObjects
 
 // @f4 0x142a84240
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDFlashObjects_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFlashObjects {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDFlashObjects_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFlashObjects();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDFlashObjects_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFlashObjects()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_HUDFlashObjects_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFlashObjects);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDFlashObjects_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFlashObjects
 
 // @f4 0x142a84250
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDFlashObjects {
 extern unsigned char EmptyIdentifierSC_HUDFlashObjects[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_HUDFlashObjects()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_HUDFlashObjects, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDFlashObjects, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDFlashObjects
 
@@ -2651,7 +2651,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting HUDNamespace_iMaxDirectionalHitIndicators;   // INISetting "iMaxDirectionalHitIndicators:Interface"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -2662,11 +2662,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "iMaxDirectionalHitIndicators:Interface" (the key of the setting at HUDNamespace_iMaxDirectionalHitIndicators)
 void InitINISetting_iMaxDirectionalHitIndicators_Interface()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&HUDNamespace_iMaxDirectionalHitIndicators);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_HUDNamespace_iMaxDirectionalHitIndicators);
 }
 }   // namespace ns_init_HUDNamespace_iMaxDirectionalHitIndicators
@@ -2683,7 +2683,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting HUDNamespace_iMaxExplosiveIndicators;   // INISetting "iMaxExplosiveIndicators:Interface"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -2694,11 +2694,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "iMaxExplosiveIndicators:Interface" (the key of the setting at HUDNamespace_iMaxExplosiveIndicators)
 void InitINISetting_iMaxExplosiveIndicators_Interface()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&HUDNamespace_iMaxExplosiveIndicators);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_HUDNamespace_iMaxExplosiveIndicators);
 }
 }   // namespace ns_init_HUDNamespace_iMaxExplosiveIndicators
@@ -2739,22 +2739,22 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDFlashObjects
 
 // @f4 0x142bcc4f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDFlashObjects {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFlashObjects {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDFlashObjects()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFlashObjects()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDFlashObjects
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFlashObjects
 
 // @f4 0x142bcc500
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDFlashObjects_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFlashObjects {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDFlashObjects_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFlashObjects()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDFlashObjects_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFlashObjects
 
 // @f4 0x142bcc510
 namespace ns_atexit_fExplosiveIndicatorScreenRadius {
@@ -2795,12 +2795,12 @@ public:
 };
 
 // The INI setting "fExplosiveIndicatorScreenRadius:Interface".
-extern SettingT<INISettingCollection> fExplosiveIndicatorScreenRadius_2;
+extern SettingT<INISettingCollection> fExplosiveIndicatorScreenRadius;
 
 // Exit-time destructor of the INI setting "fExplosiveIndicatorScreenRadius:Interface".  src: STRING "fExplosiveIndicatorScreenRadius:Interface" (the setting's key)
 void DestroyINISetting_fExplosiveIndicatorScreenRadius_Interface()
 {
-    fExplosiveIndicatorScreenRadius_2.~SettingT();
+    fExplosiveIndicatorScreenRadius.~SettingT();
 }
 }   // namespace ns_atexit_fExplosiveIndicatorScreenRadius
 

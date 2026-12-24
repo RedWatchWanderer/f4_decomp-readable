@@ -2,10 +2,10 @@
 #include "BSScript_ICachedErrorMessage.h"
 #include "BSScript_ErrorLogger.h"
 
-extern const char string_3238[]; // State name read failed.
-extern const char string_3239[]; // Function count read failed.
-extern const char string_3243[]; // Function name read failed.
-extern const char string_3240[51];
+extern const char str_Error_reading_state_name_from_store[]; // State name read failed.
+extern const char str_Error_reading_state_function_count_from[]; // Function count read failed.
+extern const char str_Error_reading_function_name_from_store[]; // Function name read failed.
+extern const char str_Static_functions_may_only_exist_in_the_e[51];
 extern const char BSScript_Internal_CachedErrorMessageImpl_lambda_6d40ed7e_vftable, BSScript_Internal_CachedErrorMessageImpl_lambda_495adafd_vftable;
 extern const BSFixedString sEmptyStateNameC_BSScriptCompiledScriptLoader; // Empty state name.
 extern const BSFixedString sEmptyStatePrintableNameC; // Display name for the empty state.
@@ -34,9 +34,9 @@ class Function {
 }
 struct NoOpPreviousValueFunctor {};
 // Both calls take the scatter table subobject. SetAt receives the entry array and two references.
-extern bool BSTScatterTableKernel_SetAt_BSScriptCompiledScriptLoader_3(void*, void*, unsigned, const BSFixedString&,
+extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptCompiledScriptLoader(void*, void*, unsigned, const BSFixedString&,
                           BSScript::UnlinkedTypes::Function* const&, NoOpPreviousValueFunctor&);
-extern void BSTScatterTableBase_Rehash_BSScriptCompiledScriptLoader_5(void*);
+extern void BSTScatterTableBase_Rehash_UnlinkedTypes_Function(void*);
 template <class K, class V> struct BSTScatterTableBase {
     struct Entry {
         K key;
@@ -84,8 +84,8 @@ template <class K, class V> struct BSTScatterTableBase {
     }
     __forceinline void SetAt(const K& key, const V& value, NoOpPreviousValueFunctor& previous) {
         unsigned hash = Hash(key);
-        while (!BSTScatterTableKernel_SetAt_BSScriptCompiledScriptLoader_3(this, pEntries, hash, key, value, previous))
-            BSTScatterTableBase_Rehash_BSScriptCompiledScriptLoader_5(this);
+        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptCompiledScriptLoader(this, pEntries, hash, key, value, previous))
+            BSTScatterTableBase_Rehash_UnlinkedTypes_Function(this);
     }
 };
 struct BSTScrapHashMapPad {
@@ -111,7 +111,7 @@ class BSStorage {
     }
 };
 // The cached message and its source go to the private logger overload.
-extern void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::ErrorLogger*, const BSScript::ICachedErrorMessage&, const char*,
+extern void BSScript_ErrorLogger_PostCachedError_char(BSScript::ErrorLogger*, const BSScript::ICachedErrorMessage&, const char*,
                           BSScript::ErrorLogger::Severity);
 namespace BSScript {
 class IStore : public BSStorage {
@@ -172,7 +172,7 @@ class CompiledScriptLoader {
     bool ReadNamedFunction(BSFixedString& sfuncName, UnlinkedTypes::Function*& pnewFunction) {
         const bool gotName = StringTable.ReadString(*pScriptStore, sfuncName);
         if (!gotName)
-            Report(string_3243);
+            Report(str_Error_reading_function_name_from_store);
         return gotName && ReadFunctionData(sfuncName, pnewFunction) && pnewFunction != 0;
     }
     bool ReadState(BSFixedString& arsName, FunctionMap& arState, FunctionMap& arStaticFunctions);
@@ -180,7 +180,7 @@ class CompiledScriptLoader {
     __forceinline void Report(const char* message) {
         const char* filename = pScriptStore->GetName().QString();
         ErrorLogger& logger = rErrorHandler;
-        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, Internal::CachedErrorMessageImpl<const char*>(message), filename,
+        BSScript_ErrorLogger_PostCachedError_char(&logger, Internal::CachedErrorMessageImpl<const char*>(message), filename,
                       ErrorLogger::ERR_FATAL);
     }
 };
@@ -189,7 +189,7 @@ bool CompiledScriptLoader::ReadState(BSFixedString& arsName, FunctionMap& arStat
                                      FunctionMap& arStaticFunctions) {
     bool ok = true;
     if (!StringTable.ReadString(*pScriptStore, arsName)) {
-        Report(string_3238);
+        Report(str_Error_reading_state_name_from_store);
         ok = false;
     }
     arStaticFunctions.Clear();
@@ -202,7 +202,7 @@ bool CompiledScriptLoader::ReadState(BSFixedString& arsName, FunctionMap& arStat
     }
     unsigned short count = 0;
     if (ok && !pScriptStore->ReadValue(count)) {
-        Report(string_3239);
+        Report(str_Error_reading_state_function_count_from);
         ok = false;
     }
     BSFixedString sfuncName;
@@ -216,16 +216,16 @@ bool CompiledScriptLoader::ReadState(BSFixedString& arsName, FunctionMap& arStat
                 const char* filename = pScriptStore->GetName().QString();
                 DuplicateFunction message = {sfuncName, sstatePrintName};
                 ErrorLogger& logger = rErrorHandler;
-                BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, CapturedMessage<DuplicateFunction>(message, &BSScript_Internal_CachedErrorMessageImpl_lambda_6d40ed7e_vftable), filename,
+                BSScript_ErrorLogger_PostCachedError_char(&logger, CapturedMessage<DuplicateFunction>(message, &BSScript_Internal_CachedErrorMessageImpl_lambda_6d40ed7e_vftable), filename,
                               ErrorLogger::ERR_ERROR);
             } else if (function->bStatic && arStaticFunctions.Contains(sfuncName)) {
                 const char* filename = pScriptStore->GetName().QString();
                 DuplicateStaticFunction message = {sfuncName};
                 ErrorLogger& logger = rErrorHandler;
-                BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, CapturedMessage<DuplicateStaticFunction>(message, &BSScript_Internal_CachedErrorMessageImpl_lambda_495adafd_vftable),
+                BSScript_ErrorLogger_PostCachedError_char(&logger, CapturedMessage<DuplicateStaticFunction>(message, &BSScript_Internal_CachedErrorMessageImpl_lambda_495adafd_vftable),
                               filename, ErrorLogger::ERR_ERROR);
             } else if (!emptyState && function->bStatic) {
-                BSScript_ErrorLogger_PostError_char_51(&rErrorHandler, string_3240, pScriptStore->GetName().QString(),
+                BSScript_ErrorLogger_PostError_char_51(&rErrorHandler, str_Static_functions_may_only_exist_in_the_e, pScriptStore->GetName().QString(),
                               ErrorLogger::ERR_ERROR);
             } else if (function->bStatic)
                 arStaticFunctions.SetAt(sfuncName, pnewFunction, previous);

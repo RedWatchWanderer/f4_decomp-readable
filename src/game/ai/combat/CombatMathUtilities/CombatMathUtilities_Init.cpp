@@ -19,11 +19,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -62,7 +62,7 @@ namespace CombatMathUtilities
 
 // CombatMathUtilities::uiShapeTypeCounter: file-local in the original unit (with external linkage VC2012 reloads
 // it after every store and memset); named by its address so the checker can bind it.
-extern unsigned int uiShapeTypeCounter_CombatMathUtilities;
+extern unsigned int uiShapeTypeCounter;
 
 extern CombatMathUtilities::ShapeTypeInfo* CombatMathUtilities_pShapeDataArray;              // per shape type info
 extern CombatMathUtilities::ShapePairFunction** CombatMathUtilities_pCheckIntersectionFunctionArray;         // shape-pair dispatch table
@@ -75,16 +75,16 @@ void CombatMathUtilities::Init()
 
     // The original's counter is file-local, so VC2012 rereads it only after calls; it is read into a local where the
     // game keeps it, as the extern copy here would otherwise be reread after every store.
-    CombatMathUtilities_pCheckIntersectionFunctionArray = new ShapePairFunction*[uiShapeTypeCounter_CombatMathUtilities];
-    ShapePairFunction** ppSecond = new ShapePairFunction*[uiShapeTypeCounter_CombatMathUtilities];
-    unsigned int uiCount = uiShapeTypeCounter_CombatMathUtilities;
+    CombatMathUtilities_pCheckIntersectionFunctionArray = new ShapePairFunction*[uiShapeTypeCounter];
+    ShapePairFunction** ppSecond = new ShapePairFunction*[uiShapeTypeCounter];
+    unsigned int uiCount = uiShapeTypeCounter;
     CombatMathUtilities_pCalculateDistanceFunctionArray = ppSecond;
     for (unsigned int i = 0; i < uiCount; ++i)
     {
         unsigned int uiSize = uiCount;
         CombatMathUtilities_pCheckIntersectionFunctionArray[i] = new ShapePairFunction[uiSize];
-        ShapePairFunction* pSecond = new ShapePairFunction[uiShapeTypeCounter_CombatMathUtilities];
-        uiSize = uiShapeTypeCounter_CombatMathUtilities;
+        ShapePairFunction* pSecond = new ShapePairFunction[uiShapeTypeCounter];
+        uiSize = uiShapeTypeCounter;
         CombatMathUtilities_pCalculateDistanceFunctionArray[i] = pSecond;
         memset(CombatMathUtilities_pCheckIntersectionFunctionArray[i], 0, uiSize * sizeof(ShapePairFunction));
         memset(CombatMathUtilities_pCalculateDistanceFunctionArray[i], 0, uiSize * sizeof(ShapePairFunction));
@@ -92,7 +92,7 @@ void CombatMathUtilities::Init()
     }
 
     CombatMathUtilities_pShapeDataArray = new ShapeTypeInfo[uiCount];
-    memset(CombatMathUtilities_pShapeDataArray, 0, uiShapeTypeCounter_CombatMathUtilities * sizeof(ShapeTypeInfo));
+    memset(CombatMathUtilities_pShapeDataArray, 0, uiShapeTypeCounter * sizeof(ShapeTypeInfo));
 
     InitializeShapes<Point>("Point");
     InitializeShapes<Sphere>("Sphere");

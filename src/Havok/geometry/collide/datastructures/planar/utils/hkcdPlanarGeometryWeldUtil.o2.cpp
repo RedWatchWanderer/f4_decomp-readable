@@ -1,30 +1,37 @@
 // Functions of Havok/geometry/collide/datastructures/planar/utils/hkcdPlanarGeometryWeldUtil in the original source (src: PDB 1.10.155).
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdPlanarGeometryWeldUtil
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
+extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkcdPlanarGeometryWeldUtil[64];
 
-// @f4 0x141ffdc60
-namespace ns_hkAlgorithm_binarySearch {
-typedef int (*CompareFunc)(void* element, void* context);
+// @f4 0x141ffd910
+#pragma push_macro("HK_MASKTOCMP_F")
+#pragma push_macro("hkVector4Comparison_maskToFirstIndex")
+namespace ns_hkcdPlaneWeldUtilImpl_approximateNormal {
 
-int hkAlgorithm_binarySearch(void* context, void* base, int count, CompareFunc compare)
-{
-    int lo = 0;
-    int hi = count - 1;
+#define hkVector4Comparison_maskToFirstIndex hkVector4Comparison_maskToFirstIndex_2
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdPlanarGeometryWeldUtil
 
-    while (hi > lo) {
-        int mid = (lo + hi) >> 1;
-        void* element = (char*)base + ((int64_t)mid << 4);
-        if (compare(element, context))
-            lo = mid + 1;
-        else
-            hi = mid;
-    }
-
-    if (lo == hi) {
-        void* element = (char*)base + ((int64_t)lo << 4);
-        if (!compare(element, context) && !compare(context, element))
-            return lo;
-    }
-
-    return -1;
+namespace hkcdPlaneWeldUtilImpl {
+// src: PC_PDB_2019 0x141ffd910
+void approximateNormal(const hkcdPlanarGeometryPrimitives::Plane &plane,
+                       hkIntVector &planeNormalOut) {
+  hkInt64Vector4 vNrm;
+  plane.getExactNormal(vNrm);
+  hkInt64Vector4 vAbsNrm;
+  vAbsNrm.setAbs(vNrm);
+  const hkInt64 dominant =
+      vNrm.getComponent(vAbsNrm.getIndexOfMaxComponent<3>());
+  const int amount =
+      33 - hkMath::countLeadingZeros<hkUint64>(hkMath::abs(dominant));
+  const int shift = amount > 0 ? amount : 0;
+  if (dominant < 0)
+    vNrm.setNeg<4>(vNrm);
+  planeNormalOut.set((int)(vNrm.getComponent<0>() >> shift),
+                     (int)(vNrm.getComponent<1>() >> shift),
+                     (int)(vNrm.getComponent<2>() >> shift), 0);
 }
-}   // namespace ns_hkAlgorithm_binarySearch
+} // namespace hkcdPlaneWeldUtilImpl
+}   // namespace ns_hkcdPlaneWeldUtilImpl_approximateNormal
+#pragma pop_macro("HK_MASKTOCMP_F")
+#pragma pop_macro("hkVector4Comparison_maskToFirstIndex")

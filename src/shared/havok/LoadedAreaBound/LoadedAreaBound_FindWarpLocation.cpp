@@ -49,7 +49,7 @@ public:
 };
 
 extern TES* tes_2;
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern const char FindTriangleForLocationFilterCheckDeltaZ_vftable;
 extern float fBS2HkScaleSC_LoadedAreaBound;
 extern const float fHk2BSScaleSC_LoadedAreaBound;
@@ -94,7 +94,7 @@ void LoadedAreaBound::FindWarpLocation(TESObjectREFR* apRef, const NiPoint3& arC
         filterToUse.vtable = &FindTriangleForLocationFilterCheckDeltaZ_vftable;
         filterToUse.fMaxDistAbove = FLT_MAX;
         filterToUse.fMaxDistBelow = FLT_MAX;
-        BSPathingLocation pathingLoc = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(tmpLoc, parent);
+        BSPathingLocation pathingLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(tmpLoc, parent);
         if (BSPathingLocation_ResolveNavMeshLocation_FindTriangleForLocationFilter(&pathingLoc, filterToUse) && pathingLoc.usTriangle != 0xffff) {
             tmpLoc = pathingLoc.Location;
             arWarpLoc = tmpLoc;
@@ -140,7 +140,7 @@ void LoadedAreaBound::FindWarpLocation(TESObjectREFR* apRef, const NiPoint3& arC
         if (below.anyIsSet<hkVector4ComparisonMask::MASK_Z>()) {
             tmpLoc = arWarpLoc;
             float fheightNavMesh;
-            if (apRef && Pathing_GetNavMeshZForLocation(BSTSingletonSDMBase_pinstanceS_3, arWarpLoc, parent,
+            if (apRef && Pathing_GetNavMeshZForLocation(BSTSingletonSDMBase_pinstanceS_Pathing, arWarpLoc, parent,
                                       (parent->sCellFlags & 1) ? 0 : parent->pWorldSpace, fheightNavMesh))
                 arWarpLoc.z = fheightNavMesh + 0.1f;
             else if (parent)

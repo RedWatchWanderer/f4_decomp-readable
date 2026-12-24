@@ -1,72 +1,80 @@
 // Functions of bspathfinding/MovementUtils in the original source (src: PDB 1.10.155).
+#define NIPOINT3MATH_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include <math.h>
+#include "NiPoint3.h"
 
-// @f4 0x1424e9a20
-namespace ns_MovementUtils_ComputeRotationFromDelta_float_float_float {
-// MovementUtils_ComputeRotationFromDelta_float_float_float: 152 bytes.
-// Real name (PC_PDB_2019): MovementUtils::ComputeRotationFromDelta
-// Declaration: float MovementUtils::ComputeRotationFromDelta(float afCurrentAngle, float afTargetAngle, float afTimeDelta)
-// Decorated: ?ComputeRotationFromDelta@MovementUtils@@YAMMMM@Z
-// Original source file: BSPathfinding/MovementUtils.cpp
-// Tag it: // src: PC_PDB_2019 0x1424e9a20
-// Read it with `python3 f4check.py --disasm 0x1424e9a20` (from your own executable),
-// write it below, then check with `python3 f4check.py starter.cpp --pack .`
+// @f4 0x1424e9be0
+#pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_MovementUtils_ComputeRotationFromDirection {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 
-
-namespace MovementUtils {
-
-// src: PC_PDB_2019 0x1424e9a20
-// Turn speed needed to go from the current angle to the target angle (wrapped to [-PI, PI]) within afTimeDelta.
-float ComputeRotationFromDelta(float afCurrentAngle, float afTargetAngle, float afTimeDelta)
+// src: PC_PDB_2019 (NiPoint4: four floats, one padded matrix row)
+class NiPoint4
 {
-    if (afTimeDelta > 0.0f) {
-        float fDelta = afTargetAngle - afCurrentAngle;
-        if (fDelta > 3.1415927f) {
-            fDelta = fmodf(fDelta - -3.1415927f, 6.2831855f) - 3.1415927f;
-        } else if (fDelta < -3.1415927f) {
-            fDelta = fmodf(fDelta - -3.1415927f, 6.2831855f) + 3.1415927f;
-        }
-        return fDelta / afTimeDelta;
-    }
-    return 0.0f;
-}
-
-}  // namespace MovementUtils
-}   // namespace ns_MovementUtils_ComputeRotationFromDelta_float_float_float
-
-// @f4 0x1424e9fc0
-namespace ns_MovementUtils_ComputePitchFromVector {
-// Returns the elevation angle of a direction: atan2 of its z against the length of its x/y part.
-float MovementUtils_ComputePitchFromVector(const float* direction)
-{
-    return atan2f(direction[2], sqrtf(direction[0] * direction[0] + direction[1] * direction[1]));
-}
-}   // namespace ns_MovementUtils_ComputePitchFromVector
-
-// @f4 0x1424e9ff0
-namespace ns_MovementUtils_ComputeHeadingOffsetBetweenVectors {
-extern "C" float atan2f_2(float y, float x);
-extern "C" float real_c0490fdb;
-extern "C" float real_40c90fdb;
-extern "C" float real_40490fdb;
-extern "C" float real_c0c90fdb;
-
-struct Vec2 {
+public:
     float x;
     float y;
+    float z;
+    float w;
 };
 
-extern "C" float MovementUtils_ComputeHeadingOffsetBetweenVectors(const Vec2* a, const Vec2* b)
+// src: PC_PDB_2019 (NiMatrix3, 48 bytes: three padded rows)
+class NiMatrix3
 {
-    float angle = atan2f_2(b->x, b->y);
-    float result = angle - atan2f_2(a->x, a->y);
-    if (result < real_c0490fdb) {
-        result += real_40c90fdb;
+public:
+    // Sets a row from a vector (the padding cleared).
+    void SetRow(int aiRow, const NiPoint3& arRow)
+    {
+        NiPoint4& rRow = m_pEntry[aiRow];
+        rRow.x = arRow.x;
+        rRow.y = arRow.y;
+        rRow.z = arRow.z;
+        rRow.w = 0.0f;
     }
-    if (result > real_40490fdb) {
-        result += real_c0c90fdb;
+
+    NiPoint4 m_pEntry[3];
+};
+
+extern const NiPoint3 NiPoint3_UNIT_Z;   // the up axis
+
+namespace MovementUtils
+{
+    // The cross product of two vectors.
+    inline NiPoint3 Cross(const NiPoint3& arLeft, const NiPoint3& arRight)
+    {
+        return NiPoint3(arLeft.y * arRight.z - arLeft.z * arRight.y, arLeft.z * arRight.x - arLeft.x * arRight.z,
+                        arLeft.x * arRight.y - arLeft.y * arRight.x);
     }
-    return result;
+
+    // The unit cross product of two vectors (zero when they are parallel).
+    inline NiPoint3 UnitCross(const NiPoint3& arLeft, const NiPoint3& arRight)
+    {
+        const NiPoint3 kCross = Cross(arLeft, arRight);
+        const float fLength = kCross.Length();
+        if (fLength > 1e-06f)
+        {
+            const float fRecip = 1.0f / fLength;
+            return NiPoint3(kCross.x * fRecip, kCross.y * fRecip, kCross.z * fRecip);
+        }
+        return NiPoint3(0.0f, 0.0f, 0.0f);
+    }
+
+    // The rotation that looks along the direction, kept upright.
+    // src: PC_PDB_2019 0x1424e9be0
+    void ComputeRotationFromDirection(const NiPoint3& arDirection, NiMatrix3& arOutRotation)
+    {
+        NiPoint3 kForward = arDirection;
+        kForward.Unitize();
+        const NiPoint3 kRight = UnitCross(kForward, NiPoint3_UNIT_Z);
+        const NiPoint3 kUp = Cross(kRight, kForward);
+        arOutRotation.SetRow(0, kRight);
+        arOutRotation.SetRow(1, kForward);
+        arOutRotation.SetRow(2, kUp);
+    }
 }
-}   // namespace ns_MovementUtils_ComputeHeadingOffsetBetweenVectors
+}   // namespace ns_MovementUtils_ComputeRotationFromDirection
+#pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

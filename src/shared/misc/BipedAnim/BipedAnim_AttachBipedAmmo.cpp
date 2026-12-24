@@ -204,13 +204,13 @@ public:
 };
 class ProcessLists;
 // SuspendReferenceTempEffects takes an indirect copy of the handle.
-extern void ProcessLists_SuspendReferenceTempEffects_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(ProcessLists *, const Handle &);
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern void ProcessLists_SuspendReferenceTempEffects_BSPointerHandle(ProcessLists *, const Handle &);
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern NiPointer<PlayerCharacter> pPlayer_2;
-extern const char string_68[];
+extern const char str_Quiver_s_08X[];
 extern int BSsprintf(char *, size_t, const char *, ...);
 // SetName takes the clone first and a temporary interned string second.
-extern void NiObjectNET_SetName_NiObjectNET_2(NiObjectNET *, BSFixedString &&);
+extern void NiObjectNET_SetName_2(NiObjectNET *, BSFixedString &&);
 
 // src: PC_PDB_2019 0x1401c0a90
 void BipedAnim::AttachBipedAmmo(TESAmmo *apAmmo) {
@@ -228,7 +228,7 @@ void BipedAnim::AttachBipedAmmo(TESAmmo *apAmmo) {
   if (part.pPart) {
     BipedPointer spthis = {this};
     _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount));
-    ProcessLists_SuspendReferenceTempEffects_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(BSTSingletonSDMBase_pinstanceS_15, Handle(hActorRef));
+    ProcessLists_SuspendReferenceTempEffects_BSPointerHandle(BSTSingletonSDMBase_pinstanceS_ProcessLists, Handle(hActorRef));
     TESObjectREFR *reference = spactorRef;
     const NiPointer<PlayerCharacter> &player = pPlayer_2;
     if (reference == player) {
@@ -242,10 +242,10 @@ void BipedAnim::AttachBipedAmmo(TESAmmo *apAmmo) {
     if (part.spPartClone) {
       char newName[260];
       unsigned formID = part.Parent.pObject->iFormID;
-      BSsprintf(newName, sizeof(newName), string_68,
+      BSsprintf(newName, sizeof(newName), str_Quiver_s_08X,
                 part.Parent.pObject->GetFormEditorID(), formID);
       NiAVObject *clone = part.spPartClone;
-      NiObjectNET_SetName_NiObjectNET_2(clone, BSFixedString(newName));
+      NiObjectNET_SetName_2(clone, BSFixedString(newName));
     }
     BipedAnim *biped = spthis.pPtr;
     if (biped && !biped->DecRef())

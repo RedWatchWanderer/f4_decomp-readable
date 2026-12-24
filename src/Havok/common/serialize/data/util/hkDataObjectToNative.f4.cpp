@@ -144,7 +144,7 @@ void hkDataObjectToNative_CopyInfoOut_addVariant(hkDataObjectToNative::CopyInfoO
   }
 }
 
-extern char *hkString_strDup_char(const char *src);
+extern char *hkString_strDup(const char *src);
 
 // src: PC_PDB_2019 0x14193b780
 template <>
@@ -208,13 +208,13 @@ hkResult hkDataObjectToNative::fillNativeSimpleMember(void *address, hkClassMemb
     }
     case hkClassMember::TYPE_CSTRING: {
         if (m_allocatedOnHeap) return HK_FAILURE;
-        char *copy = value.asString() ? hkString_strDup_char(value.asString()) : 0;
+        char *copy = value.asString() ? hkString_strDup(value.asString()) : 0;
         if (copy) copyInfoOut.addAlloc(copy, -1);
         *static_cast<char **>(address) = copy;
         break;
     }
     case hkClassMember::TYPE_STRINGPTR: {
-        char *copy = value.asString() ? hkString_strDup_char(value.asString()) : 0;
+        char *copy = value.asString() ? hkString_strDup(value.asString()) : 0;
         if (copy) {
             if (!m_allocatedOnHeap) copyInfoOut.addAlloc(copy, -1);
             else copy += hkStringPtr::OWNED_FLAG;
@@ -368,7 +368,7 @@ void hkDataObjectToNative_CopyInfoOut_addVariant(hkDataObjectToNative::CopyInfoO
   }
 }
 
-extern char *hkString_strDup_char(const char *src);
+extern char *hkString_strDup(const char *src);
 
 template <>
 hkResult hkDataObjectToNative::fillNativeSimpleMember(
@@ -442,14 +442,14 @@ hkResult hkDataObjectToNative::fillNativeSimpleMember(
   case hkClassMember::TYPE_CSTRING: {
     if (m_allocatedOnHeap)
       return HK_FAILURE;
-    char *copy = srcValue.asString() ? hkString_strDup_char(srcValue.asString()) : 0;
+    char *copy = srcValue.asString() ? hkString_strDup(srcValue.asString()) : 0;
     if (copy)
       infoOut.addAlloc(copy, -1);
     *static_cast<char **>(address) = copy;
     break;
   }
   case hkClassMember::TYPE_STRINGPTR: {
-    char *copy = srcValue.asString() ? hkString_strDup_char(srcValue.asString()) : 0;
+    char *copy = srcValue.asString() ? hkString_strDup(srcValue.asString()) : 0;
     if (copy) {
       if (!m_allocatedOnHeap)
         infoOut.addAlloc(copy, -1);

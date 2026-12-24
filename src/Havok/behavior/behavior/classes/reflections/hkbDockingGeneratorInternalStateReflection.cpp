@@ -81,7 +81,7 @@ void* hkbDockingGeneratorInternalState_dtor(Object* apArg1)
 }   // namespace ns_hkbDockingGeneratorInternalState_dtor
 
 // @f4 0x141de1c60
-namespace ns_hkbDockingGeneratorInternalState_operator_new_u_int64_void {
+namespace ns_hkbDockingGeneratorInternalState_operator_new_hkbDockingGeneratorInternalStateReflecti {
 class hkbDockingGeneratorInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -91,7 +91,7 @@ void * hkbDockingGeneratorInternalState::operator new(unsigned __int64, void * a
 {
     return arg1;
 }
-}   // namespace ns_hkbDockingGeneratorInternalState_operator_new_u_int64_void
+}   // namespace ns_hkbDockingGeneratorInternalState_operator_new_hkbDockingGeneratorInternalStateReflecti
 
 // @f4 0x141de1c70
 namespace ns_hkbDockingGeneratorInternalState_operator_delete {

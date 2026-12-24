@@ -26,12 +26,12 @@ namespace ns_finishLoadedObjecthknpBodyReference {
 extern void* hknpBodyReference_vftable[]; // ??_7hknpBodyReference@@6B@
 
 // src: RTTI (hknpBodyReference, finished in place after loading: only the vtable is set)
-struct hknpBodyReference_141e039e0
+struct LocalHknpBodyReference
 {
     void** vtable;
 };
 
-void finishLoadedObjecthknpBodyReference(hknpBodyReference_141e039e0* object)
+void finishLoadedObjecthknpBodyReference(LocalHknpBodyReference* object)
 {
     if (object)
         object->vtable = hknpBodyReference_vftable;

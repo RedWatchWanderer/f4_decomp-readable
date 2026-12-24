@@ -9,7 +9,7 @@
 #include "MemoryManager.h"
 
 // @f4 0x1402f7b50
-namespace ns_BGSObjectInstance_ctor_TESForm_TBO_InstanceData {
+namespace ns_BGSObjectInstance_ctor_TESForm {
 class RefObject
 {
 public:
@@ -87,10 +87,10 @@ struct Link
     Target* target;       // 0x00
     RefObject* ref;       // 0x08
 
-    Link* BGSObjectInstance_ctor_TESForm_TBO_InstanceData(Target* t, RefObject* r);
+    Link* BGSObjectInstance_ctor_TESForm(Target* t, RefObject* r);
 };
 
-Link* Link::BGSObjectInstance_ctor_TESForm_TBO_InstanceData(Target* t, RefObject* r)
+Link* Link::BGSObjectInstance_ctor_TESForm(Target* t, RefObject* r)
 {
     Target** p = &target;
     *p = t;
@@ -112,31 +112,31 @@ Link* Link::BGSObjectInstance_ctor_TESForm_TBO_InstanceData(Target* t, RefObject
     }
     return this;
 }
-}   // namespace ns_BGSObjectInstance_ctor_TESForm_TBO_InstanceData
+}   // namespace ns_BGSObjectInstance_ctor_TESForm
 
 // @f4 0x1402f7bf0
-namespace ns_BGSObjectInstance_ctor_BGSObjectInstance {
-struct BGSObjectInstance_ctor_BGSObjectInstance_Object
+namespace ns_BGSObjectInstance_ctor {
+struct BGSObjectInstance_ctor_Object
 {
     uint64_t      unk00;
     volatile long refCount; // 0x08
 };
 
 // Reasoned: copy constructor; copies the key and takes a reference to the object.
-struct BGSObjectInstance_ctor_BGSObjectInstance_Ref
+struct BGSObjectInstance_ctor_Ref
 {
-    BGSObjectInstance_ctor_BGSObjectInstance_Ref(const BGSObjectInstance_ctor_BGSObjectInstance_Ref& other);
+    BGSObjectInstance_ctor_Ref(const BGSObjectInstance_ctor_Ref& other);
 
     void*                 key;    // 0x00
-    BGSObjectInstance_ctor_BGSObjectInstance_Object* object; // 0x08
+    BGSObjectInstance_ctor_Object* object; // 0x08
 };
 
-BGSObjectInstance_ctor_BGSObjectInstance_Ref::BGSObjectInstance_ctor_BGSObjectInstance_Ref(const BGSObjectInstance_ctor_BGSObjectInstance_Ref& other) : key(other.key), object(other.object)
+BGSObjectInstance_ctor_Ref::BGSObjectInstance_ctor_Ref(const BGSObjectInstance_ctor_Ref& other) : key(other.key), object(other.object)
 {
     if (other.object)
         _InterlockedIncrement(&other.object->refCount);
 }
-}   // namespace ns_BGSObjectInstance_ctor_BGSObjectInstance
+}   // namespace ns_BGSObjectInstance_ctor
 
 // @f4 0x1402f7c20
 namespace ns_BGSObjectInstance_operator_assign {
@@ -172,8 +172,8 @@ SharedPair* BGSObjectInstance_operator_assign(SharedPair* dest, const SharedPair
 }   // namespace ns_BGSObjectInstance_operator_assign
 
 // @f4 0x1402f7cf0
-namespace ns_BGSObjectInstance_LoadGame_BGSObjectInstance {
-// BGSObjectInstance_LoadGame_BGSObjectInstance: resolves a reference handle and passes the reference (or null) on to the
+namespace ns_BGSObjectInstance_LoadGame_BSPointerHandle {
+// BGSObjectInstance_LoadGame_BSPointerHandle: resolves a reference handle and passes the reference (or null) on to the
 // owner, keeping it alive for the call.
 
 class HandleRefCounted
@@ -223,11 +223,11 @@ void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 
 struct HandleUser
 {
-    void BGSObjectInstance_LoadGame_BGSObjectInstance(void* a_arg, const RefHandle* a_handle);
+    void BGSObjectInstance_LoadGame_BSPointerHandle(void* a_arg, const RefHandle* a_handle);
     void BGSObjectInstance_LoadGame_BGSLoadGameBuffer_TESObjectREFR(void* a_arg, TESObjectREFR* a_ref) throw();
 };
 
-void HandleUser::BGSObjectInstance_LoadGame_BGSObjectInstance(void* a_arg, const RefHandle* a_handle)
+void HandleUser::BGSObjectInstance_LoadGame_BSPointerHandle(void* a_arg, const RefHandle* a_handle)
 {
     TESObjectREFR* found = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(a_handle, &found);
@@ -235,10 +235,10 @@ void HandleUser::BGSObjectInstance_LoadGame_BGSObjectInstance(void* a_arg, const
     ref.object = found;
     BGSObjectInstance_LoadGame_BGSLoadGameBuffer_TESObjectREFR(a_arg, found);
 }
-}   // namespace ns_BGSObjectInstance_LoadGame_BGSObjectInstance
+}   // namespace ns_BGSObjectInstance_LoadGame_BSPointerHandle
 
 // @f4 0x1402f7d70
-namespace ns_BGSObjectInstance_SaveGame_BGSSaveGameBuffer_TESObjectREFR_bool {
+namespace ns_BGSObjectInstance_SaveGame_bool {
 // BGSObjectInstance::SaveGame (0x1402f7d70)
 // src: PDB symbol ?SaveGame@BGSObjectInstance@@QEBAXPEAVBGSSaveGameBuffer@@PEAVTESObjectREFR@@_N@Z
 
@@ -340,7 +340,7 @@ void BGSObjectInstance::SaveGame(BGSSaveGameBuffer* apBuffer, TESObjectREFR* apR
     }
     apBuffer->SaveData(uiStack);
 }
-}   // namespace ns_BGSObjectInstance_SaveGame_BGSSaveGameBuffer_TESObjectREFR_bool
+}   // namespace ns_BGSObjectInstance_SaveGame_bool
 
 // @f4 0x1402f80c0
 namespace ns_BGSObjectInstance_SaveGame_BGSSaveFormBuffer {
@@ -350,12 +350,12 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual uint64_t Invoke() = 0;
 };
-uint64_t BGSObjectInstance_SaveGame_BGSSaveGameBuffer_TESObjectREFR_bool(uint64_t, uint64_t, uint64_t, uint32_t);
+uint64_t BGSObjectInstance_SaveGame_BGSSaveGameBuffer(uint64_t, uint64_t, uint64_t, uint32_t);
 
 uint64_t BGSObjectInstance_SaveGame_BGSSaveFormBuffer(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(arg2)->Invoke();
-    return BGSObjectInstance_SaveGame_BGSSaveGameBuffer_TESObjectREFR_bool(arg1, arg2, callResult1, 0);
+    return BGSObjectInstance_SaveGame_BGSSaveGameBuffer(arg1, arg2, callResult1, 0);
 }
 }   // namespace ns_BGSObjectInstance_SaveGame_BGSSaveFormBuffer
 
@@ -385,39 +385,39 @@ void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(unsigned __int64 auiArg0, Arg1
 }   // namespace ns_BGSObjectInstance_LoadGame_BGSLoadFormBuffer
 
 // @f4 0x1402f8150
-namespace ns_lambda_9ed78441_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_BGSObjectInstance_lambda_9ed78441_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_9ed78441_operator_call(const uint32_t& key, void* const& item)
+bool BGSObjectInstance_lambda_9ed78441_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_9ed78441_operator_call
+}   // namespace ns_BGSObjectInstance_lambda_9ed78441_operator_call
 
 // @f4 0x1402f81d0
-namespace ns_lambda_55462cb7_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSObjectInstance_lambda_55462cb7_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_55462cb7_operator_call(const uint32_t& key, void* const& item)
+bool BGSObjectInstance_lambda_55462cb7_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_55462cb7_operator_call
+}   // namespace ns_BGSObjectInstance_lambda_55462cb7_operator_call
 
 // @f4 0x1402f8260
-namespace ns_lambda_296779eb_operator_call {
+namespace ns_BGSObjectInstance_lambda_296779eb_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -425,26 +425,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_296779eb_operator_call(void* context, ManagedObject* const& object)
+bool BGSObjectInstance_lambda_296779eb_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_296779eb_operator_call
+}   // namespace ns_BGSObjectInstance_lambda_296779eb_operator_call
 
 // @f4 0x1402f82b0
-namespace ns_lambda_296779eb_helper_func_cdecl {
+namespace ns_BGSObjectInstance_lambda_296779eb_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -452,57 +452,57 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_296779eb_helper_func_cdecl(ManagedObject* const& object)
+bool BGSObjectInstance_lambda_296779eb_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_296779eb_helper_func_cdecl
+}   // namespace ns_BGSObjectInstance_lambda_296779eb_helper_func_cdecl
 
 // @f4 0x1402f8330
-namespace ns_lambda_56461a60_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSObjectInstance_lambda_56461a60_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_56461a60_operator_call(void*, void* entry)
+bool BGSObjectInstance_lambda_56461a60_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_56461a60_operator_call
+}   // namespace ns_BGSObjectInstance_lambda_56461a60_operator_call
 
 // @f4 0x1402f8350
-namespace ns_lambda_56461a60_helper_func_cdecl {
+namespace ns_BGSObjectInstance_lambda_56461a60_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_56461a60_helper_func_cdecl(void** handle)
+bool BGSObjectInstance_lambda_56461a60_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_56461a60_helper_func_cdecl
+}   // namespace ns_BGSObjectInstance_lambda_56461a60_helper_func_cdecl
 
 // @f4 0x1429c2160
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSObjectInstance {
 extern unsigned char EmptyIdentifierSC_BGSObjectInstance[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSObjectInstance()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSObjectInstance, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSObjectInstance, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSObjectInstance
 
@@ -519,12 +519,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

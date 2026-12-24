@@ -77,15 +77,15 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     return arSmartPointer.m_pObject != 0;
 }
 
-struct Record_140080790;
-void ClearEmbeddedList(Record_140080790* list);
+struct Record;
+void ClearEmbeddedList(Record* list);
 
 struct ExtraDataPtr {
     ExtraDataPtr() : p(0) {}
     ~ExtraDataPtr() {
         ExtraDataList* e = p;
         if (e && _InterlockedDecrement(&e->refCount) == 0) {
-            ClearEmbeddedList(reinterpret_cast<Record_140080790*>(e));
+            ClearEmbeddedList(reinterpret_cast<Record*>(e));
             MemoryManager::Instance().Deallocate(e, false);
         }
     }
@@ -130,7 +130,7 @@ namespace WorkbenchMenuBase {
 extern TESObjectREFR* pPlayer_2;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern void* RobotModMenuBaseBot_pForm;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(RefHandle* handle, NiPointer<TESObjectREFR>& ptr);
 class TESDataHandler {
@@ -443,7 +443,7 @@ void RobotSelectionCallback::operator()(char acButtonPressed)
             if (robotBase) {
                 NEW_REFR_DATA robotData(TESObjectREFR_GetWorldSpace(pw.p), pw.p->pParentCell, sprobotTemp, angle, robotBase);
                 RefHandle hrobotTemp;
-                hrobotTemp = BSTSingletonSDMBase_pinstanceS_17->CreateReferenceAtLocation(robotData);
+                hrobotTemp = BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(robotData);
                 NiPointer<TESObjectREFR> sprobotTemp2;
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hrobotTemp, sprobotTemp2);
                 Actor* created = sprobotTemp2.m_pObject->cFormType == 0x41 ? (Actor*)sprobotTemp2.m_pObject : 0;

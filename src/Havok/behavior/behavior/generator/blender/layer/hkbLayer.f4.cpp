@@ -6,7 +6,7 @@
 
 // @f4 0x141ee9c40
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbLayer_ctor_hkbLayer {
+namespace ns_hkbLayer_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -202,5 +202,5 @@ hkbLayer::hkbLayer(const hkbLayer& layer) :
             m_boneWeights.setAndDontIncrementRefCount(new hkbBoneWeightArray(*layer.m_boneWeights));
     }
 }
-}   // namespace ns_hkbLayer_ctor_hkbLayer
+}   // namespace ns_hkbLayer_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")

@@ -153,10 +153,10 @@ struct FindTriangleForLocationTraversableFilter : FindTriangleForLocationFilter 
 };
 
 struct BSPathingLocation;
-extern void BSPathingLocation_ctor_NiPoint3_BSPathingLocation(BSPathingLocation*, const NiPoint3&, const BSPathingLocation&) throw();
+extern void BSPathingLocation_ctor_NiPoint3(BSPathingLocation*, const NiPoint3&, const BSPathingLocation&) throw();
 extern void BSPathingLocation_dtor(BSPathingLocation*) throw();
 extern bool BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(BSPathingLocation*, FindTriangleForLocationFilter&) throw();
-extern bool BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(const BSPathingLocation*, BSTSmartPointer<BSNavmesh>&, uint16_t&) throw();
+extern bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(const BSPathingLocation*, BSTSmartPointer<BSNavmesh>&, uint16_t&) throw();
 extern const BSTSmartPointer<BSPathingCell>& BSPathingLocation_GetCell(const BSPathingLocation*) throw();
 extern bool BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(BSPathingLocation*, FindTriangleForLocationFilter&) throw();
 
@@ -166,7 +166,7 @@ struct BSPathingLocation {
     uint8_t flagsA;
     uint8_t flagsB;
     char pad1[4];
-    BSPathingLocation(const NiPoint3& p, const BSPathingLocation& o) throw() { BSPathingLocation_ctor_NiPoint3_BSPathingLocation(this, p, o); }
+    BSPathingLocation(const NiPoint3& p, const BSPathingLocation& o) throw() { BSPathingLocation_ctor_NiPoint3(this, p, o); }
     ~BSPathingLocation() throw() { BSPathingLocation_dtor(this); }
 };
 
@@ -191,7 +191,7 @@ public:
 struct VirtualNodeArray {
     char data[0x88];
 };
-extern unsigned BSTArray_Add_NiPoint3_BSNavmeshInfo(VirtualNodeArray*, NiPoint3, const BSNavmeshInfo*) throw();
+extern unsigned BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(VirtualNodeArray*, NiPoint3, const BSNavmeshInfo*) throw();
 
 class BSPathingSolution {
 public:
@@ -231,7 +231,7 @@ public:
 
 class Pathing;
 extern bool Pathing_FindClosestPointOnNavmesh_Pathfind(Pathing*, const BSTSmartPointer<BSPathingCell>&, const NiPoint3&, NiPoint3&) throw();
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 class BSNavmeshInfoMap {
 public:
@@ -261,13 +261,13 @@ bool BuildOptimalLocationPath(const BSTSmartPointer<PathingRequestOptimalLocatio
     if (BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(&aspRequest->start, filter)) {
         uint16_t ustri = 0xffff;
         BSTSmartPointer<BSNavmesh> spNavMesh;
-        if (BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(&aspRequest->start, spNavMesh, ustri)) {
+        if (BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(&aspRequest->start, spNavMesh, ustri)) {
             NiPoint3 goal = aspRequest->goal.point;
             float radius = (aspRequest->innerRadius + aspRequest->outerRadius) * 0.5f;
             NiPoint3 start = aspRequest->start.point;
                 NiPoint3 direction = goal - start;
             float distance = direction.Unitize();
-            Pathing* pathing = BSTSingletonSDMBase_pinstanceS_3;
+            Pathing* pathing = BSTSingletonSDMBase_pinstanceS_Pathing;
             NiPoint3 optimalLocation = goal - direction * radius;
             float range = fabsf(radius - distance);
             NiPoint3 newOptimalLocation;
@@ -318,10 +318,10 @@ bool BuildOptimalLocationPath(const BSTSmartPointer<PathingRequestOptimalLocatio
                     if (distanceSqr >= minDistance * minDistance && distanceSqr <= maxDistance * maxDistance) {
                         BSPathingSolution* solution = aspSolution.ptr;
                         const BSNavmeshInfo* startInfo = startNode.navmesh->QNavmeshInfo();
-                        BSTArray_Add_NiPoint3_BSNavmeshInfo(&solution->virtualNodes, startLocation, startInfo);
+                        BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(&solution->virtualNodes, startLocation, startInfo);
                         solution = aspSolution.ptr;
                         const BSNavmeshInfo* endInfo = endNode.navmesh->QNavmeshInfo();
-                        BSTArray_Add_NiPoint3_BSNavmeshInfo(&solution->virtualNodes, endLocation, endInfo);
+                        BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(&solution->virtualNodes, endLocation, endInfo);
                         BSPathingSolution_SetLoadedVirtualNodeIndices(aspSolution.ptr, 0, 1);
                         result = BSPathing_PiecewiseSmoothPath_BSPathfind(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *aspRequest, *aspSolution, startLocation, endLocation, nodes, links);
                     }

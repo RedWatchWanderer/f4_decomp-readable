@@ -1,72 +1,351 @@
 // Functions of bsgraphics/BSGraphicsRenderTargetManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <string.h>
-#include "NiObject.h"
-#include "NiPoint3.h"
-#include "NiRefObject.h"
-#include <xmmintrin.h>
-#include <emmintrin.h>
+#include <intrin.h>
+#include <stdint.h>
+#include "BSTArray.h"
+#include <new>
+#include "MemoryManager.h"
 
-// @f4 0x141d30db0
-namespace ns_BSGraphics_RenderTargetManager_ctor {
-struct Object;
+// @f4 0x141d33fe0
+namespace ns_BSTArray_ctor_CubeMapRenderTargetProperties {
+void BSTArrayBase_ctor(void* pThis);
+void BSTArrayHeapAllocator_ctor(void* pThis);
 
-struct Object
+namespace BSGraphics
 {
-    uint8_t pad0[0xf88];
-    int mf88; // +0xf88
-    int mf8c; // +0xf8c
-    int mf90; // +0xf90
-    int mf94; // +0xf94
-    int mf98; // +0xf98
-    int mf9c; // +0xf9c
-    int mfa0; // +0xfa0
-    int mfa4; // +0xfa4
-    unsigned char mfa8; // +0xfa8
-    uint8_t padfa9[0x3];
-    int mfac; // +0xfac
-    uint8_t padfb0[0x4];
-    int mfb4; // +0xfb4
-    void* mfb8; // +0xfb8
+struct DepthStencilTargetProperties;
+
+class RenderTargetManager
+{
+public:
+    template <class T>
+    struct TTargetHandles
+    {
+    };
+};
+} // namespace BSGraphics
+
+// The heap block base of the array, constructed first and destroyed if a later base throws.
+struct ArrayHeapGuard : BSTArrayHeapAllocator
+{
+    __forceinline ArrayHeapGuard() { BSTArrayHeapAllocator_ctor(this); }
+    ~ArrayHeapGuard();
 };
 
-void BSGraphics_RenderTargetManager_InitializeTargets(Object*);
-
-Object* BSGraphics_RenderTargetManager_ctor(Object* apArg1)
+// The element count base of the array.
+struct ArrayBaseGuard : BSTArrayBase
 {
-    apArg1->mf88 = 0x3f800000;
-    apArg1->mf8c = 0x3f800000;
-    apArg1->mf90 = 0x3f555555;
-    apArg1->mf94 = 0x3f800000;
-    apArg1->mf98 = 0x3ceeeeef;
-    apArg1->mf9c = 0x3d911111;
-    apArg1->mfa0 = 0x3e4ccccd;
-    apArg1->mfa4 = 0x1010001;
-    apArg1->mfa8 = 0;
-    apArg1->mfac = 0x1e;
-    (&apArg1->mfb4)[0] = 0;
-    apArg1->mfb8 = 0;
-    BSGraphics_RenderTargetManager_InitializeTargets(apArg1);
-    return apArg1;
-}
-}   // namespace ns_BSGraphics_RenderTargetManager_ctor
-
-// @f4 0x141d30e50
-namespace ns_BSGraphics_RenderTargetManager_SetFrameBufferProperties {
-struct Block
-{
-    uint32_t v[8];
+    __forceinline ArrayBaseGuard() { BSTArrayBase_ctor(this); }
 };
 
-void BSGraphics_RenderTargetManager_SetFrameBufferProperties(Block* dst, const Block* src)
+typedef BSGraphics::RenderTargetManager::TTargetHandles<BSGraphics::DepthStencilTargetProperties>* DepthTargetHandlesPtr;
+
+template <class T, class Allocator>
+class BSTArray : public ArrayHeapGuard, public ArrayBaseGuard
 {
-    dst->v[0] = src->v[0];
-    dst->v[1] = src->v[1];
-    dst->v[2] = src->v[2];
-    dst->v[3] = src->v[3];
-    dst->v[4] = src->v[4];
-    dst->v[5] = src->v[5];
-    dst->v[6] = src->v[6];
-    dst->v[7] = src->v[7];
+public:
+    BSTArray() {}
+};
+
+// src: PC_PDB_2019 0x141d33fe0
+template class BSTArray<DepthTargetHandlesPtr, BSTArrayHeapAllocator>;
+}   // namespace ns_BSTArray_ctor_CubeMapRenderTargetProperties
+
+// @f4 0x141d34010
+namespace ns_BSTArray_ctor_DepthStencilTargetProperties {
+void BSTArrayBase_ctor(void* pThis);
+void BSTArrayHeapAllocator_ctor(void* pThis);
+
+namespace BSGraphics
+{
+struct DepthStencilTargetProperties;
+
+class RenderTargetManager
+{
+public:
+    template <class T>
+    struct TTargetHandles
+    {
+    };
+};
+} // namespace BSGraphics
+
+// The heap block base of the array, constructed first and destroyed if a later base throws.
+struct ArrayHeapGuard : BSTArrayHeapAllocator
+{
+    __forceinline ArrayHeapGuard() { BSTArrayHeapAllocator_ctor(this); }
+    ~ArrayHeapGuard();
+};
+
+// The element count base of the array.
+struct ArrayBaseGuard : BSTArrayBase
+{
+    __forceinline ArrayBaseGuard() { BSTArrayBase_ctor(this); }
+};
+
+typedef BSGraphics::RenderTargetManager::TTargetHandles<BSGraphics::DepthStencilTargetProperties>* DepthTargetHandlesPtr;
+
+template <class T, class Allocator>
+class BSTArrayCopy : public ArrayHeapGuard, public ArrayBaseGuard
+{
+public:
+    BSTArrayCopy() {}
+};
+
+// src: PC_PDB_2019 0x141d34010
+template class BSTArrayCopy<DepthTargetHandlesPtr, BSTArrayHeapAllocator>;
+}   // namespace ns_BSTArray_ctor_DepthStencilTargetProperties
+
+// @f4 0x141d34040
+namespace ns_BSTArray_ctor_RenderTargetProperties {
+// src: PC_PDB_2019 0x141d34040
+
+namespace BSGraphics
+{
+    struct RenderTargetProperties;
+
+    class RenderTargetManager
+    {
+    public:
+        template <class T>
+        struct TTargetHandles
+        {
+        };
+    };
 }
-}   // namespace ns_BSGraphics_RenderTargetManager_SetFrameBufferProperties
+
+// The two base parts of the array have constructors of their own, defined in their own units.
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apAllocator);
+void BSTArrayBase_ctor(BSTArrayBase* apBase);
+
+typedef BSGraphics::RenderTargetManager::TTargetHandles<BSGraphics::RenderTargetProperties> TTargetHandles;
+
+// The engine's dynamic array: the allocator's block first, then the element count of BSTArrayBase.
+template <class Allocator>
+struct ArrayHeapPart
+{
+    __forceinline ArrayHeapPart() { BSTArrayHeapAllocator_ctor(&allocator); }
+    ~ArrayHeapPart();
+
+    Allocator allocator;
+};
+
+struct ArrayBasePart
+{
+    __forceinline ArrayBasePart() { BSTArrayBase_ctor(&base); }
+
+    BSTArrayBase base;
+};
+
+template <class T, class Allocator>
+class BSTArray
+{
+public:
+    BSTArray();
+
+    ArrayHeapPart<Allocator> heap;  // +0x0
+    ArrayBasePart base;             // +0x10
+};
+
+// Builds both halves; a half that fails is left empty and the failure is passed on.
+template <>
+BSTArray<TTargetHandles*, BSTArrayHeapAllocator>::BSTArray()
+{
+}
+}   // namespace ns_BSTArray_ctor_RenderTargetProperties
+
+// @f4 0x141d341b0
+namespace ns_BSTArray_dtor_DepthStencilTargetProperties {
+// BSTArray<BSGraphics::RenderTargetManager::TTargetHandles<BSGraphics::DepthStencilTargetProperties>*, BSTArrayHeapAllocator>::~BSTArray
+// src: PC_PDB_2019 0x141d341b0
+void BSTArrayBase_dtor(BSTArrayBase* base);               // BSTArrayBase::~BSTArrayBase
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator); // BSTArrayHeapAllocator::~BSTArrayHeapAllocator
+
+struct AllocatorPart
+{
+    BSTArrayHeapAllocator allocator;
+    ~AllocatorPart() { BSTArrayHeapAllocator_dtor(&allocator); }
+};
+
+struct BasePart
+{
+    BSTArrayBase base;
+    ~BasePart() { BSTArrayBase_dtor(&base); }
+};
+
+struct Array : AllocatorPart, BasePart
+{
+    ~Array()
+    {
+        if (allocator.data)
+        {
+            allocator.Deallocate();
+            base.size = 0;
+        }
+    }
+};
+
+void BSTArray_dtor_DepthStencilTargetProperties(Array* array)
+{
+    array->~Array();
+}
+}   // namespace ns_BSTArray_dtor_DepthStencilTargetProperties
+
+// @f4 0x141d341f0
+namespace ns_BSTArray_dtor_RenderTargetProperties {
+// BSTArray<BSGraphics::RenderTargetManager::TTargetHandles<BSGraphics::RenderTargetProperties>*, BSTArrayHeapAllocator>::~BSTArray
+// src: PC_PDB_2019 0x141d341f0
+void BSTArrayBase_dtor(BSTArrayBase* base);               // BSTArrayBase::~BSTArrayBase
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator); // BSTArrayHeapAllocator::~BSTArrayHeapAllocator
+
+struct AllocatorPart
+{
+    BSTArrayHeapAllocator allocator;
+    ~AllocatorPart() { BSTArrayHeapAllocator_dtor(&allocator); }
+};
+
+struct BasePart
+{
+    BSTArrayBase base;
+    ~BasePart() { BSTArrayBase_dtor(&base); }
+};
+
+struct Array : AllocatorPart, BasePart
+{
+    ~Array()
+    {
+        if (allocator.data)
+        {
+            allocator.Deallocate();
+            base.size = 0;
+        }
+    }
+};
+
+void BSTArray_dtor_RenderTargetProperties(Array* array)
+{
+    array->~Array();
+}
+}   // namespace ns_BSTArray_dtor_RenderTargetProperties
+
+// @f4 0x141d34750
+namespace ns_BSTArray_AddUninitialized_CubeMapRenderTargetProperties {
+// src: PC_PDB_2019 0x141d2f7c0 (BSGraphics/BSGraphicsUtility.cpp)
+// BSTArray<NiAVObject const*, BSTArrayHeapAllocator>::AddUninitialized()
+
+// generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
+
+class NiAVObject;
+
+template <class T, class A = BSTArrayHeapAllocator>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
+{
+public:
+	unsigned int AddUninitialized()
+	{
+		BSTArrayAllocatorFunctor<A> functor(this);
+		try
+		{
+			return BSTArrayBase::AddUninitialized(functor, capacity, sizeof(T));
+		}
+		catch (...)
+		{
+			throw;
+		}
+	}
+};
+
+template unsigned int BSTArray<const NiAVObject*, BSTArrayHeapAllocator>::AddUninitialized();
+}   // namespace ns_BSTArray_AddUninitialized_CubeMapRenderTargetProperties
+
+// @f4 0x141d34790
+namespace ns_BSTArray_AddUninitialized_DepthStencilTargetProperties {
+// src: PC_PDB_2019 0x141d34790 (BSGraphics/BSGraphicsRenderTargetManager.cpp)
+// BSTArray<BSGraphics::RenderTargetManager::TTargetHandles<BSGraphics::DepthStencilTargetProperties>*,
+// BSTArrayHeapAllocator>::AddUninitialized
+
+
+namespace BSGraphics
+{
+	struct DepthStencilTargetProperties
+	{
+	};
+
+	class RenderTargetManager
+	{
+	public:
+		template <class T>
+		struct TTargetHandles
+		{
+			unsigned long long m_handleMask;
+		};
+	};
+}
+
+template <class T, class A = BSTArrayHeapAllocator>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
+{
+public:
+	unsigned int AddUninitialized()
+	{
+		BSTArrayAllocatorFunctor<A> functor(this);
+		try
+		{
+			return BSTArrayBase::AddUninitialized(functor, capacity, sizeof(T));
+		}
+		catch (...)
+		{
+			throw;
+		}
+	}
+};
+
+template unsigned int BSTArray<BSGraphics::RenderTargetManager::TTargetHandles<BSGraphics::DepthStencilTargetProperties>*,
+								BSTArrayHeapAllocator>::AddUninitialized();
+}   // namespace ns_BSTArray_AddUninitialized_DepthStencilTargetProperties
+
+// @f4 0x141d347d0
+namespace ns_BSTArray_AddUninitialized_RenderTargetProperties {
+// src: PC_PDB_2019 0x141d347d0 (BSGraphics/BSGraphicsRenderTargetManager.cpp)
+// BSTArray<BSGraphics::RenderTargetManager::TTargetHandles<BSGraphics::RenderTargetProperties>*,
+// BSTArrayHeapAllocator>::AddUninitialized()
+
+
+namespace BSGraphics
+{
+	struct RenderTargetProperties
+	{
+	};
+
+	class RenderTargetManager
+	{
+	public:
+		template <class T>
+		struct TTargetHandles
+		{
+			unsigned long long m_handleMask;
+		};
+	};
+}
+
+template <class T, class A = BSTArrayHeapAllocator>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
+{
+public:
+	unsigned int AddUninitialized()
+	{
+		BSTArrayAllocatorFunctor<A> functor(this);
+		try
+		{
+			return BSTArrayBase::AddUninitialized(functor, capacity, sizeof(T));
+		}
+		catch (...)
+		{
+			throw;
+		}
+	}
+};
+
+template unsigned int BSTArray<BSGraphics::RenderTargetManager::TTargetHandles<BSGraphics::RenderTargetProperties>*,
+								BSTArrayHeapAllocator>::AddUninitialized();
+}   // namespace ns_BSTArray_AddUninitialized_RenderTargetProperties

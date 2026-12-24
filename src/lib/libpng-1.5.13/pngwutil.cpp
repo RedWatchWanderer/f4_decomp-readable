@@ -16,7 +16,7 @@ struct Color
     uint8_t alpha;
 };
 
-void png_save_uint_32_2(Color* color, uint32_t value)
+void png_save_uint_32(Color* color, uint32_t value)
 {
     color->blue = static_cast<uint8_t>(value >> 24);
     color->green = static_cast<uint8_t>(value >> 16);
@@ -28,7 +28,7 @@ void png_save_uint_32_2(Color* color, uint32_t value)
 // @f4 0x14247ec20
 namespace ns_png_save_int_32 {
 // Writes a 32-bit value into four bytes, most significant byte first.
-void png_save_int_32_2(unsigned char* bytes, int value)
+void png_save_int_32(unsigned char* bytes, int value)
 {
     bytes[0] = (unsigned char)(value >> 24);
     bytes[1] = (unsigned char)(value >> 16);
@@ -44,16 +44,16 @@ void png_save_uint_16(uint8_t* buf, unsigned int i) { buf[0] = (uint8_t)((i >> 8
 
 // @f4 0x14247edd0
 namespace ns_png_write_chunk_data {
-void png_calculate_crc_2(void*, void*, void*);
-void png_write_data_2();
+void png_calculate_crc(void*, void*, void*);
+void png_write_data();
 
-void png_write_chunk_data_2(void* object, void* object2, void* object3)
+void png_write_chunk_data(void* object, void* object2, void* object3)
 {
     if (object != 0) {
         if (object2 != 0) {
             if (object3 != 0) {
-                png_write_data_2();
-                png_calculate_crc_2(object, object2, object3);
+                png_write_data();
+                png_calculate_crc(object, object2, object3);
             }
         }
     }
@@ -62,7 +62,7 @@ void png_write_chunk_data_2(void* object, void* object2, void* object3)
 
 // @f4 0x14247ee20
 namespace ns_png_write_chunk_end {
-void png_write_data_2(void* target, uint8_t* bytes, int count);
+void png_write_data(void* target, uint8_t* bytes, int count);
 
 struct Node
 {
@@ -72,7 +72,7 @@ struct Node
     uint32_t state;
 };
 
-void png_write_chunk_end_2(Node* node)
+void png_write_chunk_end(Node* node)
 {
     if (node == 0)
         return;
@@ -87,7 +87,7 @@ void png_write_chunk_end_2(Node* node)
     bytes[2] = (uint8_t)(shifted >> 8);
     bytes[3] = (uint8_t)shifted;
 
-    png_write_data_2(node, bytes, 4);
+    png_write_data(node, bytes, 4);
 }
 }   // namespace ns_png_write_chunk_end
 
@@ -101,29 +101,29 @@ struct PngState
     uint32_t unk4b0;
 };
 
-extern char string_2670[];
+extern char str_length_exceeds_PNG_maxima[];
 
-void png_error_2(void* context, const char* message);
-void png_write_chunk_header_2(void* context, void* data, uint32_t length);
-void png_write_data_2(void* context, const void* data, uint64_t length);
-void png_calculate_crc_2(void* context, const void* data, uint64_t length);
+void png_error(void* context, const char* message);
+void png_write_chunk_header(void* context, void* data, uint32_t length);
+void png_write_data(void* context, const void* data, uint64_t length);
+void png_calculate_crc(void* context, const void* data, uint64_t length);
 
-void png_write_complete_chunk_2(PngState* context, void* data, const void* extra, uint64_t length)
+void png_write_complete_chunk(PngState* context, void* data, const void* extra, uint64_t length)
 {
     if (context == 0)
         return;
 
     if (length > 0xFFFFFFFFull) {
-        png_error_2(context, string_2670);
+        png_error(context, str_length_exceeds_PNG_maxima);
         __debugbreak();
         __assume(0);
     }
 
-    png_write_chunk_header_2(context, data, (uint32_t)length);
+    png_write_chunk_header(context, data, (uint32_t)length);
 
     if (extra != 0 && length != 0) {
-        png_write_data_2(context, extra, length);
-        png_calculate_crc_2(context, extra, length);
+        png_write_data(context, extra, length);
+        png_calculate_crc(context, extra, length);
     }
 
     uint32_t value = context->unk254;
@@ -133,21 +133,21 @@ void png_write_complete_chunk_2(PngState* context, void* data, const void* extra
     bytes[2] = (uint8_t)(value >> 8);
     bytes[3] = (uint8_t)value;
     context->unk4b0 = 0x82;
-    png_write_data_2(context, bytes, 4);
+    png_write_data(context, bytes, 4);
 }
 }   // namespace ns_png_write_complete_chunk
 
 // @f4 0x14247ef30
 namespace ns_png_write_chunk {
-uint64_t png_write_complete_chunk_2(uint64_t, uint32_t, uint64_t, uint64_t);
+uint64_t png_write_complete_chunk(uint64_t, uint32_t, uint64_t, uint64_t);
 
-uint64_t png_write_chunk_2(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t png_write_chunk(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg2 + 0x1);
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg2);
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(arg2 + 0x2);
     const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arg2 + 0x3);
-    return png_write_complete_chunk_2(arg1, (static_cast<uint32_t>(value4) | (((((static_cast<uint32_t>(value2) << 8) | static_cast<uint32_t>(value1)) << 8) | static_cast<uint32_t>(value3)) << 8)), arg3, arg4);
+    return png_write_complete_chunk(arg1, (static_cast<uint32_t>(value4) | (((((static_cast<uint32_t>(value2) << 8) | static_cast<uint32_t>(value1)) << 8) | static_cast<uint32_t>(value3)) << 8)), arg3, arg4);
 }
 }   // namespace ns_png_write_chunk
 
@@ -177,10 +177,10 @@ struct png_struct_def {
     unsigned char compression_type;
 };
 extern "C" {
-void png_write_complete_chunk_2(png_struct_def* png_ptr, unsigned int name, unsigned char* data, unsigned __int64 length);
-__declspec(noreturn) void png_error_2(png_struct_def* png_ptr, const char* message);
+void png_write_complete_chunk(png_struct_def* png_ptr, unsigned int name, unsigned char* data, unsigned __int64 length);
+__declspec(noreturn) void png_error(png_struct_def* png_ptr, const char* message);
 
-void png_write_IDAT_2(png_struct_def* png_ptr, unsigned char* data, unsigned __int64 length)
+void png_write_IDAT(png_struct_def* png_ptr, unsigned char* data, unsigned __int64 length)
 {
     if (!(png_ptr->mode & 4) && png_ptr->compression_type == 0) {
         unsigned int z_cmf = data[0];
@@ -205,11 +205,11 @@ void png_write_IDAT_2(png_struct_def* png_ptr, unsigned char* data, unsigned __i
                 }
             }
         } else {
-            png_error_2(png_ptr, "Invalid zlib compression method or flags in IDAT");
+            png_error(png_ptr, "Invalid zlib compression method or flags in IDAT");
             __assume(0);
         }
     }
-    png_write_complete_chunk_2(png_ptr, 0x49444154, data, length);
+    png_write_complete_chunk(png_ptr, 0x49444154, data, length);
     png_ptr->mode |= 4;
     png_ptr->next_out = png_ptr->zbuf;
     png_ptr->avail_out = png_ptr->zbuf_size;
@@ -220,10 +220,10 @@ void png_write_IDAT_2(png_struct_def* png_ptr, unsigned char* data, unsigned __i
 // @f4 0x14247fec0
 namespace ns_png_write_IEND {
 // Writes an 8-byte PNG chunk header: the big-endian length then the type.  src: reasoned name
-extern "C" void png_write_chunk_header_2(void* writer, uint32_t type, uint32_t length);
+extern "C" void png_write_chunk_header(void* writer, uint32_t type, uint32_t length);
 
 // Writes a block of bytes through the writer's callback.  src: reasoned name
-extern "C" void png_write_data_2(void* writer, const void* data, uint32_t size);
+extern "C" void png_write_data(void* writer, const void* data, uint32_t size);
 
 // The PNG chunk writer: the output callback and the stream state.  src: reasoned name
 struct PngWriter {
@@ -238,10 +238,10 @@ struct PngWriter {
 };
 
 // Ends the PNG stream: the IEND chunk header, then the CRC, then the finished state.
-void png_write_IEND_2(PngWriter* self)
+void png_write_IEND(PngWriter* self)
 {
     if (self) {
-        png_write_chunk_header_2(self, 0x49454e44, 0);
+        png_write_chunk_header(self, 0x49454e44, 0);
 
         uint32_t crc = self->crc;
         uint8_t bytes[4];
@@ -251,7 +251,7 @@ void png_write_IEND_2(PngWriter* self)
         bytes[3] = (uint8_t)crc;
 
         self->state = 0x82;
-        png_write_data_2(self, bytes, 4);
+        png_write_data(self, bytes, 4);
     }
     self->flags |= 0x10;
 }
@@ -267,9 +267,9 @@ struct png_struct
     uint32_t mode;          // 0x4b0
 };
 
-void png_write_chunk_header_2(png_struct* png, uint32_t name, uint32_t length);
-void png_write_data_2(png_struct* png, const uint8_t* data, uint32_t length);
-void png_calculate_crc_2(png_struct* png, const uint8_t* data, uint32_t length);
+void png_write_chunk_header(png_struct* png, uint32_t name, uint32_t length);
+void png_write_data(png_struct* png, const uint8_t* data, uint32_t length);
+void png_calculate_crc(png_struct* png, const uint8_t* data, uint32_t length);
 
 static void save_uint_32(uint8_t* buf, uint32_t i)
 {
@@ -285,13 +285,13 @@ void png_write_gAMA_fixed(png_struct* png, uint32_t gamma)
     save_uint_32(buf, gamma);
     if (png == 0)
         return;
-    png_write_chunk_header_2(png, 0x67414d41, 4);
-    png_write_data_2(png, buf, 4);
-    png_calculate_crc_2(png, buf, 4);
+    png_write_chunk_header(png, 0x67414d41, 4);
+    png_write_data(png, buf, 4);
+    png_calculate_crc(png, buf, 4);
     uint8_t crcBuf[4];
     save_uint_32(crcBuf, png->crc);
     png->mode = 0x82;
-    png_write_data_2(png, crcBuf, 4);
+    png_write_data(png, crcBuf, 4);
 }
 }   // namespace ns_png_write_gAMA_fixed
 
@@ -300,10 +300,10 @@ namespace ns_png_write_sRGB {
 struct ImageEntry;
 
 // The chunk helpers and the error logger; they live in other units.
-void png_write_chunk_header_2(ImageEntry* self, uint32_t chunkType, uint32_t size);
-void png_write_data_2(ImageEntry* self, void* data, uint32_t size);
-void png_calculate_crc_2(ImageEntry* self, void* data, uint32_t size);
-void png_warning_2(ImageEntry* self, const char* message);
+void png_write_chunk_header(ImageEntry* self, uint32_t chunkType, uint32_t size);
+void png_write_data(ImageEntry* self, void* data, uint32_t size);
+void png_calculate_crc(ImageEntry* self, void* data, uint32_t size);
+void png_warning(ImageEntry* self, const char* message);
 
 // An image entry holding the background color and a running CRC field.
 struct ImageEntry {
@@ -314,7 +314,7 @@ struct ImageEntry {
 
     void LogError(const char* message)
     {
-        png_warning_2(this, message);
+        png_warning(this, message);
     }
 };
 
@@ -327,9 +327,9 @@ void png_write_sRGB(ImageEntry* entry, int intent)
     }
     uint8_t intentByte = (uint8_t)intent;
     if (entry) {
-        png_write_chunk_header_2(entry, 0x73524742, 1);
-        png_write_data_2(entry, &intentByte, 1);
-        png_calculate_crc_2(entry, &intentByte, 1);
+        png_write_chunk_header(entry, 0x73524742, 1);
+        png_write_data(entry, &intentByte, 1);
+        png_calculate_crc(entry, &intentByte, 1);
         uint32_t color = entry->backgroundColor;
         uint8_t colorBytes[4];
         entry->crc = 0x82;
@@ -337,7 +337,7 @@ void png_write_sRGB(ImageEntry* entry, int intent)
         colorBytes[1] = (uint8_t)(color >> 16);
         colorBytes[2] = (uint8_t)(color >> 8);
         colorBytes[3] = (uint8_t)color;
-        png_write_data_2(entry, colorBytes, 4);
+        png_write_data(entry, colorBytes, 4);
     }
 }
 }   // namespace ns_png_write_sRGB
@@ -360,8 +360,8 @@ struct png_color_8
     unsigned char alpha;  // 0x4
 };
 
-void png_warning_2(png_struct_def* png_ptr, const char* message);
-void png_write_complete_chunk_2(png_struct_def* png_ptr, unsigned int chunk_name,
+void png_warning(png_struct_def* png_ptr, const char* message);
+void png_write_complete_chunk(png_struct_def* png_ptr, unsigned int chunk_name,
                    const unsigned char* data, size_t size);
 
 // Writes the sBIT chunk describing the significant bits of each sample.
@@ -379,7 +379,7 @@ void png_write_sBIT(png_struct_def* png_ptr, const png_color_8* sbit, int color_
             sbit->green == 0 || sbit->green > maxbits ||
             sbit->blue == 0 || sbit->blue > maxbits)
         {
-            png_warning_2(png_ptr, "Invalid sBIT depth specified");
+            png_warning(png_ptr, "Invalid sBIT depth specified");
             return;
         }
 
@@ -392,7 +392,7 @@ void png_write_sBIT(png_struct_def* png_ptr, const png_color_8* sbit, int color_
     {
         if (sbit->gray == 0 || sbit->gray > png_ptr->usr_bit_depth)
         {
-            png_warning_2(png_ptr, "Invalid sBIT depth specified");
+            png_warning(png_ptr, "Invalid sBIT depth specified");
             return;
         }
 
@@ -404,14 +404,14 @@ void png_write_sBIT(png_struct_def* png_ptr, const png_color_8* sbit, int color_
     {
         if (sbit->alpha == 0 || sbit->alpha > png_ptr->usr_bit_depth)
         {
-            png_warning_2(png_ptr, "Invalid sBIT depth specified");
+            png_warning(png_ptr, "Invalid sBIT depth specified");
             return;
         }
 
         buf[size++] = sbit->alpha;
     }
 
-    png_write_complete_chunk_2(png_ptr, 0x73424954, buf, size);
+    png_write_complete_chunk(png_ptr, 0x73424954, buf, size);
 }
 }   // namespace ns_png_write_sBIT
 
@@ -438,12 +438,12 @@ struct png_struct_def {
 };
 extern "C" {
 int deflate(void* strm, int flush);
-void png_write_IDAT_2(png_struct_def* png_ptr, unsigned char* data, unsigned int len);
-void png_write_finish_row_2(png_struct_def* png_ptr);
-void png_write_flush_2(png_struct_def* png_ptr);
-__declspec(noreturn) void png_error_2(png_struct_def* png_ptr, const char* message);
+void png_write_IDAT(png_struct_def* png_ptr, unsigned char* data, unsigned int len);
+void png_write_finish_row(png_struct_def* png_ptr);
+void png_write_flush(png_struct_def* png_ptr);
+__declspec(noreturn) void png_error(png_struct_def* png_ptr, const char* message);
 
-void png_write_filtered_row_2(png_struct_def* png_ptr, const unsigned char* data, unsigned __int64 length)
+void png_write_filtered_row(png_struct_def* png_ptr, const unsigned char* data, unsigned __int64 length)
 {
     png_ptr->next_in = data;
     png_ptr->avail_in = 0;
@@ -460,22 +460,22 @@ void png_write_filtered_row_2(png_struct_def* png_ptr, const unsigned char* data
         }
         int ret = deflate(&png_ptr->next_in, 0);
         if (ret != 0) {
-            if (png_ptr->msg) png_error_2(png_ptr, png_ptr->msg);
-            else png_error_2(png_ptr, "zlib error");
+            if (png_ptr->msg) png_error(png_ptr, png_ptr->msg);
+            else png_error(png_ptr, "zlib error");
         }
         if (png_ptr->avail_out == 0)
-            png_write_IDAT_2(png_ptr, png_ptr->zbuf, png_ptr->zbuf_size);
+            png_write_IDAT(png_ptr, png_ptr->zbuf, png_ptr->zbuf_size);
     } while (length != 0 || png_ptr->avail_in > 0);
     if (png_ptr->a) {
         void* t = png_ptr->b;
         png_ptr->b = png_ptr->a;
         png_ptr->a = t;
     }
-    png_write_finish_row_2(png_ptr);
+    png_write_finish_row(png_ptr);
     unsigned int fd = png_ptr->flush_dist;
     png_ptr->flush_rows++;
     if (fd != 0 && png_ptr->flush_rows >= fd)
-        png_write_flush_2(png_ptr);
+        png_write_flush(png_ptr);
 }
 }
 }   // namespace ns_png_write_filtered_row

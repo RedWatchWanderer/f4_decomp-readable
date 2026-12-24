@@ -6,7 +6,7 @@
 
 // @f4 0x140e91af0
 namespace ns_BSSimpleScaleController_Update {
-extern float fCellAppTime_2;  // the current game time
+extern float fCellAppTime;  // the current game time
 
 // src: reasoned layout. The object whose scale is driven (the scale at +0x6C, NiAVObject's local scale).
 struct ScaledObject {
@@ -65,11 +65,11 @@ public:
 void Update(BSSimpleScaleController* controller)
 {
     ScaledObject* target = controller->target;
-    controller->lastUpdate = fCellAppTime_2;
+    controller->lastUpdate = fCellAppTime;
     if (!target) {
         return;
     }
-    float now = fCellAppTime_2;
+    float now = fCellAppTime;
     if (now > controller->endTime) {
         return;
     }

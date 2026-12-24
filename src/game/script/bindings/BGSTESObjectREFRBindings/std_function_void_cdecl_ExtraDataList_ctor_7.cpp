@@ -2,7 +2,7 @@
 #include "MemoryManager.h"
 #include <new>
 
-extern const void* const std_Func_impl_vftable_126[];
+extern const void* const std_Func_impl_vftable_lambda_d82ec403[];
 
 class ScrapHeap
 {
@@ -30,7 +30,7 @@ struct ExtraDataListLambda
 struct FuncBase
 {
     FuncBase()
-        : pVtable(std_Func_impl_vftable_126)
+        : pVtable(std_Func_impl_vftable_lambda_d82ec403)
     {
     }
 
@@ -80,7 +80,7 @@ struct ExtraDataListFunction
 
 // Allocates and constructs a std::_Func_impl for an ExtraDataList lambda using the thread scrap heap.
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda>, BSTThreadScrapSTLAllocator<void>, void, ExtraDataList&>)
-ExtraDataListFunction* std_function_void_cdecl_ExtraDataList_ctor_BGSTESObjectREFRBindings_7(
+ExtraDataListFunction* std_function_void_cdecl_ExtraDataList_ctor_lambda_d82ec403(
     ExtraDataListFunction* apThis,
     void* apAllocatorArg,
     void* apAllocator,

@@ -2,9 +2,11 @@
 #include "f4_common.h"
 #include <float.h>
 #include <math.h>
+#include <stdint.h>
+#include <windows.h>
 
 // @f4 0x142918c90
-namespace ns_Umbra_ShadowUtils_getAABB_Umbra_AABB_Umbra_Matrix4x4_Umbra_Vector3_int {
+namespace ns_Umbra_ShadowUtils_getAABB_Vector3 {
 namespace Umbra {
 class Vector3 {
 public:
@@ -76,7 +78,7 @@ void ShadowUtils::getAABB(AABB &bounds, const Matrix4x4 &matrix,
 }
 
 } // namespace Umbra
-}   // namespace ns_Umbra_ShadowUtils_getAABB_Umbra_AABB_Umbra_Matrix4x4_Umbra_Vector3_int
+}   // namespace ns_Umbra_ShadowUtils_getAABB_Vector3
 
 // @f4 0x142918f40
 namespace ns_Umbra_ShadowUtils_getCameraDof {
@@ -262,23 +264,23 @@ void ComputeFrustumCorners(FrustumPoint *corners, const FrustumPlane *planes) {
 }   // namespace ns_Umbra_ShadowUtils_getFrustumVertices
 
 // @f4 0x14291a080
-namespace ns_Umbra_ShadowUtils_getOrthoProjection_Umbra_Matrix4x4_Umbra_Vector3_Umbra_Vector3 {
+namespace ns_Umbra_ShadowUtils_getOrthoProjection_Vector3 {
 struct Vector {
     float x;
     float y;
     float z;
 };
-void Umbra_ShadowUtils_getOrthoProjection_Umbra_Matrix4x4_float_float_float_float_float_float(void* object, float ax, float bx, float ay, float by, float az, float bz);
+void Umbra_ShadowUtils_getOrthoProjection_float(void* object, float ax, float bx, float ay, float by, float az, float bz);
 
-// Runs Umbra_ShadowUtils_getOrthoProjection_Umbra_Matrix4x4_float_float_float_float_float_float with the components of both vectors interleaved.
-void Umbra_ShadowUtils_getOrthoProjection_Umbra_Matrix4x4_Umbra_Vector3_Umbra_Vector3(void* object, const Vector& a, const Vector& b)
+// Runs Umbra_ShadowUtils_getOrthoProjection_float with the components of both vectors interleaved.
+void Umbra_ShadowUtils_getOrthoProjection_Vector3(void* object, const Vector& a, const Vector& b)
 {
-    Umbra_ShadowUtils_getOrthoProjection_Umbra_Matrix4x4_float_float_float_float_float_float(object, a.x, b.x, a.y, b.y, a.z, b.z);
+    Umbra_ShadowUtils_getOrthoProjection_float(object, a.x, b.x, a.y, b.y, a.z, b.z);
 }
-}   // namespace ns_Umbra_ShadowUtils_getOrthoProjection_Umbra_Matrix4x4_Umbra_Vector3_Umbra_Vector3
+}   // namespace ns_Umbra_ShadowUtils_getOrthoProjection_Vector3
 
 // @f4 0x14291a0c0
-namespace ns_Umbra_ShadowUtils_getOrthoProjection_Umbra_Matrix4x4_float_float_float_float_float_float {
+namespace ns_Umbra_ShadowUtils_getOrthoProjection_float {
 namespace Umbra
 {
 
@@ -328,4 +330,13 @@ void ShadowUtils::getOrthoProjectionMatrix(Matrix4x4& out, float minX, float max
 }
 
 } // namespace Umbra
-}   // namespace ns_Umbra_ShadowUtils_getOrthoProjection_Umbra_Matrix4x4_float_float_float_float_float_float
+}   // namespace ns_Umbra_ShadowUtils_getOrthoProjection_float
+
+// @f4 0x14291b200
+namespace ns_Umbra_ShadowUtils_normalizePlaneEquation {
+// Reference: saved FNV plane normalization; vector value/assignment helpers from locally matched quaternion family. Target has no near-zero guard.
+extern float sqrtf_2(float);
+struct Vector3 {float x,y,z;Vector3(float a,float b,float c):x(a),y(b),z(c){}Vector3(const Vector3& b):x(b.x),y(b.y),z(b.z){}Vector3& operator=(const Vector3& b){x=b.x;y=b.y;z=b.z;return *this;}Vector3 operator*(float s)const{return Vector3(s*x,s*y,s*z);}};
+struct Plane {Vector3 normal;float w;Plane& Umbra_ShadowUtils_normalizePlaneEquation(const Plane&);};
+Plane& Plane::Umbra_ShadowUtils_normalizePlaneEquation(const Plane& input){Vector3 value(input.normal);float scale=1.0f/sqrtf_2(value.y*value.y+value.x*value.x+value.z*value.z);value=value*scale;normal=value;w=scale*input.w;return *this;}
+}   // namespace ns_Umbra_ShadowUtils_normalizePlaneEquation

@@ -3,18 +3,18 @@
 #include <stdint.h>
 
 // @f4 0x1423b96b0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Media_All {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_fl_media {
 struct CheckResult { bool result; };
 struct Value;
-struct VM_1423b96b0;
+struct LocalVM;
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const Value* val, CheckResult* cr, double& out);
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2Int32(const Value* val, CheckResult* cr, int32_t& out);
-extern void Scaleform_GFx_AS3_Impl_CoerceInternal(VM_1423b96b0* vm, const void* ti, Value* dst, const Value* src);
+extern void Scaleform_GFx_AS3_Impl_CoerceInternal(LocalVM* vm, const void* ti, Value* dst, const Value* src);
 extern uint8_t Scaleform_GFx_AS3_fl_media_SoundTransformTI[];
 extern void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* val);
 extern void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* val);
 
-struct VU_1423b96b0 {
+struct LocalVU {
     union {
         bool vbool;
         int32_t vint;
@@ -25,14 +25,14 @@ struct VU_1423b96b0 {
             void* p2;
         } vptr;
     };
-    __forceinline VU_1423b96b0() {}
+    __forceinline LocalVU() {}
 };
 
 struct Value {
     uint32_t flags;
     uint32_t unk04;
     void* bonus;
-    VU_1423b96b0 value;
+    LocalVU value;
     __forceinline Value() : flags(0), bonus(0) {}
     __forceinline bool IsWeakRef() const { return (flags & 0x200u) == 0x200u; }
     __forceinline ~Value() {
@@ -46,7 +46,7 @@ struct Value {
     }
 };
 
-struct VM_1423b96b0 {
+struct LocalVM {
     uint8_t unk00[0xA8];
     bool handleException;
 };
@@ -56,17 +56,17 @@ struct BaseB { uint64_t b; };
 struct Target : BaseA, BaseB {};
 
 typedef void (Target::*MethodPtr)(Value&, double, int32_t, void*);
-extern MethodPtr Scaleform_GFx_AS3_ThunkFunc3_Method_17;
+extern MethodPtr Scaleform_GFx_AS3_ThunkFunc3_Method_fl_media;
 
 struct UnboxBase {
-    VM_1423b96b0* vm;
+    LocalVM* vm;
     Value* result;
-    __forceinline UnboxBase(VM_1423b96b0& v, Value& res) : vm(&v), result(&res) {}
+    __forceinline UnboxBase(LocalVM& v, Value& res) : vm(&v), result(&res) {}
 };
 struct UnboxArgV1 : UnboxBase {
     double a1;
 
-    __forceinline UnboxArgV1(VM_1423b96b0& v, Value& res, uint32_t argc, const Value* argv, double d1)
+    __forceinline UnboxArgV1(LocalVM& v, Value& res, uint32_t argc, const Value* argv, double d1)
         : UnboxBase(v, res), a1(d1) {
         if (argc > 0) {
             CheckResult cr; Scaleform_GFx_AS3_Value_Convert2Number(&argv[0], &cr, a1);
@@ -76,7 +76,7 @@ struct UnboxArgV1 : UnboxBase {
 struct UnboxArgV2 : UnboxArgV1 {
     int32_t a2;
 
-    __forceinline UnboxArgV2(VM_1423b96b0& v, Value& res, uint32_t argc, const Value* argv, double d1, int32_t d2)
+    __forceinline UnboxArgV2(LocalVM& v, Value& res, uint32_t argc, const Value* argv, double d1, int32_t d2)
         : UnboxArgV1(v, res, argc, argv, d1), a2(d2) {
         if (!v.handleException && argc > 1) {
             CheckResult cr; Scaleform_GFx_AS3_Value_Convert2Int32(&argv[1], &cr, a2);
@@ -86,7 +86,7 @@ struct UnboxArgV2 : UnboxArgV1 {
 struct UnboxArgV3 : UnboxArgV2 {
     void* a3;
 
-    __forceinline UnboxArgV3(VM_1423b96b0& v, Value& res, uint32_t argc, const Value* argv, double d1, int32_t d2, void* d3)
+    __forceinline UnboxArgV3(LocalVM& v, Value& res, uint32_t argc, const Value* argv, double d1, int32_t d2, void* d3)
         : UnboxArgV2(v, res, argc, argv, d1, d2), a3(d3) {
         if (!v.handleException && argc > 2) {
             Value tmp;
@@ -99,21 +99,21 @@ struct UnboxArgV3 : UnboxArgV2 {
 struct ThunkInfo {};
 
 struct ThunkFunc3 {
-    static void Func(const ThunkInfo& ti, VM_1423b96b0& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
+    static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x1423b96b0
-void ThunkFunc3::Func(const ThunkInfo& ti, VM_1423b96b0& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkFunc3::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     UnboxArgV3 args(vm, result, argc, argv, 0.0, 0, 0);
     if (!vm.handleException) {
-        (obj->*Scaleform_GFx_AS3_ThunkFunc3_Method_17)(*args.result, args.a1, args.a2, args.a3);
+        (obj->*Scaleform_GFx_AS3_ThunkFunc3_Method_fl_media)(*args.result, args.a1, args.a2, args.a3);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Media_All
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_fl_media
 
 // @f4 0x1423b9d80
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Media_All_5 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_SoundChannel {
 struct Source {
     char field_00[0x10];
     int64_t base;
@@ -125,8 +125,8 @@ struct Subject {
 };
 
 extern char Scaleform_GFx_AS3_fl_media_SoundTransformTI;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_406)(int64_t key, void* argument, void* value);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_part_98;
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_SoundChannel)(int64_t key, void* argument, void* value);
+extern int Scaleform_GFx_AS3_ThunkFunc1_Method_SoundChannel_at_8;
 
 struct Variant;
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
@@ -157,7 +157,7 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Media_All_5(void* unused, Subject* subject, Source* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_SoundChannel(void* unused, Subject* subject, Source* source, void* argument, uint32_t count, void* extra)
 {
     int64_t base = source->base;
     void* value = 0;
@@ -167,13 +167,13 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Media_All_5(void* unused, Subject
         value = result.value;
     }
     if (!subject->skip) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_406(Scaleform_GFx_AS3_ThunkFunc1_Method_part_98 + base, argument, value);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_SoundChannel(Scaleform_GFx_AS3_ThunkFunc1_Method_SoundChannel_at_8 + base, argument, value);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Media_All_5
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_SoundChannel
 
 // @f4 0x1423ba6b0
-namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Media_All {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_media {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -379,11 +379,11 @@ template UnboxArgV2<Value, Instances::fl_net::URLRequest*, Instances::fl_media::
 }  // namespace AS3
 }  // namespace GFx
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Media_All
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_media
 
 // @f4 0x1423bbf80
-namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_void {
-// Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_void: a script object's method that is not implemented: it returns an empty object pointer and prints a
+namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_AS3_Obj_Media_All {
+// Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_AS3_Obj_Media_All: a script object's method that is not implemented: it returns an empty object pointer and prints a
 // warning (kind 2) through the output of the object's machine. The object, its type, the machine, its output and the
 // object pointer are private stand-ins in own words, with untouched fields named by offset.
 
@@ -416,16 +416,16 @@ struct ObjectPointer
 
 struct ScriptObject
 {
-    ObjectPointer Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_void();
+    ObjectPointer Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_AS3_Obj_Media_All();
 
     uint8_t unknown00[0x28];
     ScriptType* type;
 };
 
-ObjectPointer ScriptObject::Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_void()
+ObjectPointer ScriptObject::Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_AS3_Obj_Media_All()
 {
     ObjectPointer result;
     type->machine->output->unknown008(2, "The method Sound::id3Get() is not implemented\n");
     return result;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_void
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_AS3_Obj_Media_All

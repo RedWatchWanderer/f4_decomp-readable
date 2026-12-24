@@ -1,11 +1,16 @@
 // Functions of bshavok/bhkCharacterPointCollector in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <cstdint>
 #include <intrin.h>
 #include <new>
 #include <emmintrin.h>
+#include "hkPlanarPrelude.h"
 #include "BSTArray.h"
+#include <atomic>
+#include <type_traits>
 #include "MemoryManager.h"
 #include <stdint.h>
 
@@ -143,8 +148,433 @@ __m128 hkMath_cos_bhkCharacterPointCollector(float angle)
 }
 }   // namespace ns_hkMath_cos_bhkCharacterPointCollector
 
+// @f4 0x141e1ae70
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_bhkCharacterPointCollector_ctor {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define BSTARRAY_SPECIAL_MEMBERS
+
+extern const hkSingleFloat32 g_vectorfConstants_34_m128_f32_0;
+
+struct hknpBodyIdBaseDiscriminant;
+struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>
+{
+};
+
+struct hknpCollisionResult
+{
+    struct BodyInfo
+    {
+        __forceinline void reset()
+        {
+            m_bodyId = 0x7fffffff;
+            m_shapeKey = 0xffffffff;
+            m_shapeMaterialId = 0xffff;
+            m_shapeCollisionFilterInfo = 0;
+            m_shapeUserData = 0;
+        }
+        hkUint32 m_bodyId;
+        hkUint16 m_shapeMaterialId;
+        hkUint32 m_shapeKey;
+        hkUint32 m_shapeCollisionFilterInfo;
+        hkUint64 m_shapeUserData;
+    };
+
+    __forceinline hknpCollisionResult() : m_hitResult(0)
+    {
+        m_position.setZero();
+        m_normal.setZero();
+        m_fraction = 3.40282e38f;
+        m_queryBodyInfo.m_bodyId = 0x7fffffff;
+        m_queryBodyInfo.m_shapeKey = 0xffffffff;
+        m_queryBodyInfo.m_shapeMaterialId = 0xffff;
+        m_queryBodyInfo.m_shapeCollisionFilterInfo = 0;
+        m_queryBodyInfo.m_shapeUserData = 0;
+        m_hitBodyInfo.m_bodyId = 0x7fffffff;
+        m_hitBodyInfo.m_shapeKey = 0xffffffff;
+        m_hitBodyInfo.m_shapeMaterialId = 0xffff;
+        m_hitBodyInfo.m_shapeCollisionFilterInfo = 0;
+        m_hitBodyInfo.m_shapeUserData = 0;
+    }
+
+    hkVector4f m_position;
+    hkVector4f m_normal;
+    float m_fraction;
+    BodyInfo m_queryBodyInfo;
+    BodyInfo m_hitBodyInfo;
+    hkUint64 m_hitResult;
+};
+
+class hknpCollisionQueryCollector : public hkBaseObject
+{
+public:
+    __forceinline hknpCollisionQueryCollector() throw() : m_hints(0) { m_earlyOutThreshold.m_real = g_vectorfConstants_34_m128_f32_0; }
+    virtual void reset() throw() = 0;
+    virtual void addHit(const hknpCollisionResult& arResult) = 0;
+
+    int m_hints;
+    hkSimdFloat32 m_earlyOutThreshold;
+};
+
+class hknpAllHitsCollector : public hknpCollisionQueryCollector
+{
+public:
+    __forceinline hknpAllHitsCollector() throw() { reset(); }
+    virtual void reset() throw()
+    {
+        m_earlyOutThreshold.m_real = g_vectorfConstants_34_m128_f32_0;
+        m_hits.clear();
+    }
+    virtual void addHit(const hknpCollisionResult& arResult);
+
+    hkInplaceArray<hknpCollisionResult, 10> m_hits;
+};
+
+class BSTAlignedHeapArrayAllocatorBase
+{
+public:
+    BSTAlignedHeapArrayAllocatorBase() throw();
+    ~BSTAlignedHeapArrayAllocatorBase() throw();
+
+    void* pBuffer;
+    hkUint32 uiBufferSize;
+};
+
+template <int Align>
+struct BSTAlignedHeapArrayAllocator
+{
+    typedef BSTAlignedHeapArrayAllocatorBase Allocator;
+};
+
+template <class T, class Alloc>
+class BSTArray : public Alloc, public BSTArrayBase
+{
+public:
+    ~BSTArray() throw();
+};
+
+class bhkWorld;
+
+class bhkCharacterPointCollector : public hknpAllHitsCollector
+{
+public:
+    struct CollisionData;
+
+    bhkCharacterPointCollector(hknpBodyId aCharBodyId, bhkWorld* apWorld, bhkCharacterPointCollector* apStartCollector) throw();
+
+    hknpBodyId CharBodyId;
+    const bhkCharacterPointCollector* pStartCollector;
+    const bhkWorld* pWorld;
+    BSTArray<CollisionData, BSTAlignedHeapArrayAllocator<16>::Allocator> CollisionA;
+};
+
+// src: PC_PDB_2019 0x141e1ae70
+bhkCharacterPointCollector::bhkCharacterPointCollector(hknpBodyId aCharBodyId, bhkWorld* apWorld,
+    bhkCharacterPointCollector* apStartCollector) throw()
+    : CharBodyId(aCharBodyId), pStartCollector(apStartCollector), pWorld(apWorld)
+{
+    reset();
+}
+}   // namespace ns_bhkCharacterPointCollector_ctor
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x141e1b0d0
+namespace ns_bhkCharacterPointCollector_addHit {
+void bhkCharacterPointCollector_addHit_bool(void*, void*, unsigned char);
+
+void bhkCharacterPointCollector_addHit(void* apArg1, void* apArg2)
+{
+    bhkCharacterPointCollector_addHit_bool(apArg1, apArg2, 1);
+}
+}   // namespace ns_bhkCharacterPointCollector_addHit
+
+// @f4 0x141e1b900
+namespace ns_bhkCharacterPointCollector_reset {
+extern "C" __m128 g_vectorfConstants_34_m128_f32_0;
+
+struct Cls {
+    uint8_t unk00[0x10];
+    __m128 field_10;
+    uint8_t unk20[8];
+    uint32_t field_28;
+};
+
+extern "C" void bhkCharacterPointCollector_reset(Cls* self)
+{
+    __m128 v = g_vectorfConstants_34_m128_f32_0;
+    std::atomic_signal_fence(std::memory_order_seq_cst);
+    self->field_10 = v;
+    self->field_28 = 0;
+}
+}   // namespace ns_bhkCharacterPointCollector_reset
+
+// @f4 0x141e1bae0
+namespace ns_bhkCharacterPointCollector_GatherCollisionObjects {
+struct Arg;
+
+// src: reasoned name
+struct Member {
+    char unknown000[1];
+};
+
+// An object with a member at +0x408.  src: reasoned name
+struct Owner {
+    char unknown000[0x408];
+    Member member;
+
+    void bhkCharacterPointCollector_GatherCollisionObjects(Arg* arg);
+};
+
+void BSTArray_ForEach_lambda_3bb9f513(Member* member, Arg** arg);
+
+// Hands the member a copy of the argument by address.
+void Owner::bhkCharacterPointCollector_GatherCollisionObjects(Arg* arg)
+{
+    Arg* copy = arg;
+    BSTArray_ForEach_lambda_3bb9f513(&member, &copy);
+}
+}   // namespace ns_bhkCharacterPointCollector_GatherCollisionObjects
+
+// @f4 0x141e1bb10
+namespace ns_bhkCharacterPointCollector_ClearCollisionData {
+struct Object;
+struct Object2;
+struct Object3;
+struct Object4;
+struct Object5;
+
+struct Object
+{
+    uint8_t pad0[0x408];
+    unsigned char m408; // +0x408
+};
+
+struct Object2
+{
+    Object3* m0; // +0x0
+    uint8_t pad8[0x8];
+    int m10; // +0x10
+};
+
+struct Object3
+{
+    uint8_t pad0[0x70];
+    unsigned char m70; // +0x70
+};
+
+struct Object4
+{
+    Object5* m0; // +0x0
+};
+
+struct Object5
+{
+    virtual void vf0();
+    virtual void vf1();
+    int m8; // +0x8
+};
+
+
+void BSTAlignedHeapArrayAllocatorBase_Deallocate(Object2*);
+
+void bhkCharacterPointCollector_ClearCollisionData(Object* apArg1)
+{
+    Object2* sub = (Object2*)&apArg1->m408;
+    Object4* value8 = (Object4*)sub->m0;
+    if (sub->m0 != 0)
+    {
+        Object4* value7 = (Object4*)sub->m0;
+        if (sub->m10 != 0)
+        {
+            void* value2 = &sub->m0->m70;
+            int value3 = sub->m10;
+            Object4* cur = (Object4*)value2;
+            unsigned __int64 cur2 = (unsigned int)value3;
+            do
+            {
+                if (cur->m0 != 0)
+                {
+                    Object5* value6 = cur->m0;
+                    long count0 = _InterlockedDecrement((long*)&cur->m0->m8);
+                    if (count0 == 0)
+                    {
+                        value6->vf1();
+                    }
+                }
+                cur = (Object4*)((uint8_t*)cur + 0x80);
+                cur2 = cur2 - 1;
+            } while ((cur2) != 0);
+            value7 = cur;
+        }
+        BSTAlignedHeapArrayAllocatorBase_Deallocate(sub);
+        sub->m10 = 0;
+        value8 = value7;
+    }
+}
+}   // namespace ns_bhkCharacterPointCollector_ClearCollisionData
+
+// @f4 0x141e1be40
+namespace ns_bhkCharacterPointCollector_CollisionHandlerFunc_operator_call {
+namespace BSContainer
+{
+enum ForEachResult
+{
+    kContinue = 1  // src: reasoned from the collision visitor's return value
+};
+}
+
+template <class T>
+class NiPointer  // src: PC_PDB_2019 0x141e1be40
+{
+public:
+    T* object;  // src: reasoned intrusive pointer storage
+};
+
+struct __declspec(align(16)) hknpCollisionResult  // src: PC_PDB_2019 0x141e1be40
+{
+    std::aligned_storage<0x60, 16>::type resultData;
+};
+
+class CFilter  // src: PC_PDB_2019 0x141d80640
+{
+public:
+    unsigned int collisionLayerAndFlags;  // src: reasoned from the layer mask
+};
+
+class bhkNPCollisionObject  // src: PC_PDB_2019 0x141d80640
+{
+public:
+    CFilter GetCollisionFilterInfo() const;  // src: PC_PDB_2019 0x141d80640
+};
+
+class bhkTrapListener  // src: PC_PDB_2019 0x141d6e910
+{
+public:
+    virtual ~bhkTrapListener();
+    virtual bool contactPointAddedCallback(const hknpCollisionResult& point);    // src: derived callbacks at 0x1406412a0
+    virtual bool contactPointRemovedCallback(const hknpCollisionResult& point);  // src: derived callbacks at 0x140641380
+};
+
+class bhkWorld  // src: PC_PDB_2019 0x141d6e910
+{
+public:
+    std::aligned_storage<0x160, 16>::type worldData;
+    bhkTrapListener* trapListener;  // src: reasoned from the contact callbacks
+};
+
+class hknpBSWorld  // src: PC_PDB_2019 0x141d83d90
+{
+public:
+    std::aligned_storage<0x6d0, 16>::type physicsWorldData;
+    bhkWorld* world;  // src: reasoned back pointer to the owning world
+};
+
+hknpBSWorld* bhkNPCollisionObject_GetWorld(bhkNPCollisionObject* collisionObject);
+
+class bhkCharacterPointCollector  // src: PC_PDB_2019 0x141e1be40
+{
+public:
+    enum bhkCollisionObjectState
+    {
+        kContactAdded,
+        kContactRemoved
+    };  // src: reasoned from the contact callbacks
+
+    struct CollisionData
+    {
+        bhkCollisionObjectState eColState;
+        hknpCollisionResult Point;
+        NiPointer<bhkNPCollisionObject> spColObj;
+    };
+
+    struct CollisionHandlerFunc
+    {
+        BSContainer::ForEachResult operator()(CollisionData& arData);
+    };
+};
+
+// Q14: Keep each address comparison local to the lookup that needs it.
+template <class T>
+inline bool HasAddress(T* pointer)
+{
+    const uintptr_t address = reinterpret_cast<uintptr_t>(pointer);
+    const uintptr_t nullAddress = 0;
+    return memcmp(&address, &nullAddress, sizeof(address)) != 0;
+}
+
+// src: PC_PDB_2019 0x141e1be40
+BSContainer::ForEachResult bhkCharacterPointCollector::CollisionHandlerFunc::operator()(CollisionData& arData)
+{
+    hknpBSWorld* physicsWorld = bhkNPCollisionObject_GetWorld(arData.spColObj.object);
+    bhkWorld* missingWorld;
+    // Q14: Share the null representation between the world and listener lookups.
+    memset(&missingWorld, 0, sizeof(missingWorld));
+    bhkTrapListener* listener = reinterpret_cast<bhkTrapListener*>(missingWorld);
+    bhkWorld* world = physicsWorld ? physicsWorld->world : missingWorld;
+
+    if (HasAddress(world)) {
+        const CFilter filter = arData.spColObj.object->GetCollisionFilterInfo();
+        const unsigned int layer = filter.collisionLayerAndFlags & 0x7f;
+        // src: modding community collision layer names
+        const unsigned int trapLayer = 14;
+        const unsigned int cloudTrapLayer = 16;
+        if (layer == trapLayer || layer == cloudTrapLayer) {
+            listener = world->trapListener;
+        }
+
+        if (HasAddress(listener)) {
+            if (arData.eColState == kContactAdded) {
+                listener->contactPointAddedCallback(arData.Point);
+            } else if (arData.eColState == kContactRemoved) {
+                listener->contactPointRemovedCallback(arData.Point);
+            }
+        }
+    } else if (HasAddress(physicsWorld)) {
+        arData.eColState = kContactRemoved;
+    }
+    return BSContainer::kContinue;
+}
+}   // namespace ns_bhkCharacterPointCollector_CollisionHandlerFunc_operator_call
+
+// @f4 0x141e1bfb0
+namespace ns_bhkCharacterPointCollector_lambda_3bb9f513_operator_call {
+extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
+int BSTArrayBase_AddUninitialized(__int64, __int64, int, int);
+
+int bhkCharacterPointCollector_lambda_3bb9f513_operator_call(__int64 obj, __int64 obj2)
+{
+    struct Locals {
+        __int64 first;
+        __int64 second;
+    } locals;
+    __int64 ptr2;
+    __int64 ptr3;
+    __int64 ptr = *(__int64*)obj;
+    unsigned int value = *(int*)((char*)ptr + 8);
+    __int64 value2 = (__int64)&locals;
+    __int64 value3 = ptr + 16;
+    locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    locals.second = ptr;
+    unsigned int value4 = BSTArrayBase_AddUninitialized(value3, value2, value, 8);
+    if (value4 != -1) {
+        ptr2 = *(__int64*)ptr + ((__int64)value4 << 3);
+        if (ptr2 != 0) {
+            *(__int64*)ptr2 = *(__int64*)((char*)obj2 + 0x70);
+            ptr3 = *(__int64*)((char*)obj2 + 0x70);
+            if (ptr3 != 0) {
+                _InterlockedIncrement((long*)((char*)ptr3 + 8));
+            }
+            *(__int64*)ptr2 = ptr3;
+        }
+    }
+    return 1;
+}
+}   // namespace ns_bhkCharacterPointCollector_lambda_3bb9f513_operator_call
+
 // @f4 0x141e1c190
-namespace ns_BSTArray_ConstructItems_u_int_u_int_bhkCharacterPointCollector_CollisionData {
+namespace ns_BSTArray_ConstructItems_bhkCharacterPointCollector {
 typedef __m128 Vector4;
 
 enum bhkCollisionObjectState : uint32_t
@@ -185,7 +615,7 @@ struct CollisionData
     NiPointer spColObj;
 };
 
-void BSTArray_ConstructItems_u_int_u_int_bhkCharacterPointCollector_CollisionData(BSTArrayHeapAllocator* array, unsigned int aiStartIndex,
+void BSTArray_ConstructItems_bhkCharacterPointCollector(BSTArrayHeapAllocator* array, unsigned int aiStartIndex,
                    unsigned int aiCount, const CollisionData& aP0)
 {
     bhkCollisionObjectState* state =
@@ -220,7 +650,7 @@ void BSTArray_ConstructItems_u_int_u_int_bhkCharacterPointCollector_CollisionDat
         }
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_bhkCharacterPointCollector_CollisionData
+}   // namespace ns_BSTArray_ConstructItems_bhkCharacterPointCollector
 
 // @f4 0x141e1c240
 namespace ns_Find_bhkCharacterPointCollector {
@@ -250,7 +680,7 @@ int Find_bhkCharacterPointCollector(const Array* array, const uint32_t* key, uin
 }   // namespace ns_Find_bhkCharacterPointCollector
 
 // @f4 0x141e1c290
-namespace ns_BSTArray_ForEach_bhkCharacterPointCollector_CollisionHandlerFunc {
+namespace ns_BSTArray_ForEach_CollisionHandlerFunc {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 namespace BSContainer
@@ -299,7 +729,7 @@ BSContainer::ForEachResult BSTArray::ForEach(bhkCharacterPointCollector::Collisi
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_bhkCharacterPointCollector_CollisionHandlerFunc
+}   // namespace ns_BSTArray_ForEach_CollisionHandlerFunc
 
 // @f4 0x141e1c300
 namespace ns_BSTArray_ForEach_lambda_3bb9f513 {
@@ -628,8 +1058,8 @@ void* bhkCharacterPointCollector_scalar_deleting_dtor(void* p, uint32_t flags) {
 }   // namespace ns_bhkCharacterPointCollector_scalar_deleting_dtor
 
 // @f4 0x141e1c780
-namespace ns_BSTArray_Add_bhkCharacterPointCollector_CollisionData {
-extern void BSTArray_ConstructItems_u_int_u_int_bhkCharacterPointCollector_CollisionData(uint8_t*, uint32_t, uint32_t, const void*);
+namespace ns_BSTArray_Add_bhkCharacterPointCollector {
+extern void BSTArray_ConstructItems_bhkCharacterPointCollector(uint8_t*, uint32_t, uint32_t, const void*);
 extern const void* const BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
@@ -639,11 +1069,11 @@ uint32_t InsertAlignedArrayValueOfSize80(uint8_t* fields, const void* value) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     uint32_t index = entries->AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x80);
     if (index != UINT32_MAX) {
-        BSTArray_ConstructItems_u_int_u_int_bhkCharacterPointCollector_CollisionData(fields, index, 1, value);
+        BSTArray_ConstructItems_bhkCharacterPointCollector(fields, index, 1, value);
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_bhkCharacterPointCollector_CollisionData
+}   // namespace ns_BSTArray_Add_bhkCharacterPointCollector
 
 // @f4 0x141e1c7f0
 namespace ns_BSTArray_AddUninitialized_bhkCharacterPointCollector {
@@ -917,13 +1347,13 @@ void ElementArray::BSTArray_Remove_bhkCharacterPointCollector(uint32_t index, ui
 }   // namespace ns_BSTArray_Remove_bhkCharacterPointCollector
 
 // @f4 0x141e1ca30
-namespace ns_BSTArray_RemoveAt_BSTArrayIterator_bhkCharacterPointCollector_CollisionData {
+namespace ns_BSTArray_RemoveAt_bhkCharacterPointCollector {
 typedef uint64_t code_t(...);
 
 
 void* BSTArray_Remove_bhkCharacterPointCollector(int64_t *a1,uint32_t a2,uint32_t a3);
 
-int64_t * BSTArray_RemoveAt_BSTArrayIterator_bhkCharacterPointCollector_CollisionData(int64_t *a1,int64_t *a2,int64_t *a3)
+int64_t * BSTArray_RemoveAt_bhkCharacterPointCollector(int64_t *a1,int64_t *a2,int64_t *a3)
 {
 
   union { uint64_t u1; unsigned char pad_1[8]; };
@@ -940,22 +1370,22 @@ int64_t * BSTArray_RemoveAt_BSTArrayIterator_bhkCharacterPointCollector_Collisio
   exit_p2:
   return ret_p2;
 }
-}   // namespace ns_BSTArray_RemoveAt_BSTArrayIterator_bhkCharacterPointCollector_CollisionData
+}   // namespace ns_BSTArray_RemoveAt_bhkCharacterPointCollector
 
 // @f4 0x141e1caa0
-namespace ns_BSTArray_RemoveFast_BSTArrayIterator_bhkCharacterPointCollector_CollisionData {
+namespace ns_BSTArray_RemoveFast_bhkCharacterPointCollector_CollisionData_BSTAlignedHeapArrayAllocator_16_Allocator_BSTArrayIterator {
 typedef uint64_t code_t(...);
 
 
-void* BSTArray_RemoveFast_bhkCharacterPointCollector(int64_t *a1,uint32_t a2,uint32_t a3);
+void* BSTArray_RemoveFast_bhkCharacterPointCollector_CollisionData_BSTAlignedHeapArrayAllocator_16_Allocator_uint(int64_t *a1,uint32_t a2,uint32_t a3);
 
-int64_t * BSTArray_RemoveFast_BSTArrayIterator_bhkCharacterPointCollector_CollisionData(int64_t *a1,int64_t *a2,int64_t *a3)
+int64_t * BSTArray_RemoveFast_bhkCharacterPointCollector_CollisionData_BSTAlignedHeapArrayAllocator_16_Allocator_BSTArrayIterator(int64_t *a1,int64_t *a2,int64_t *a3)
 {
 
   union { uint64_t u1; unsigned char pad_1[8]; };
 
     u1 = (*a3 - *a1) >> 7;
-    BSTArray_RemoveFast_bhkCharacterPointCollector(a1,0xffffffff & u1,1);
+    BSTArray_RemoveFast_bhkCharacterPointCollector_CollisionData_BSTAlignedHeapArrayAllocator_16_Allocator_uint(a1,0xffffffff & u1,1);
     int64_t * ret_p2;
     if ((int)a1[2] == 0) {
       *a2 = 0;
@@ -966,10 +1396,10 @@ int64_t * BSTArray_RemoveFast_BSTArrayIterator_bhkCharacterPointCollector_Collis
   exit_p2:
   return ret_p2;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTArrayIterator_bhkCharacterPointCollector_CollisionData
+}   // namespace ns_BSTArray_RemoveFast_bhkCharacterPointCollector_CollisionData_BSTAlignedHeapArrayAllocator_16_Allocator_BSTArrayIterator
 
 // @f4 0x141e1cb10
-namespace ns_BSTArray_RemoveFast_bhkCharacterPointCollector {
+namespace ns_BSTArray_RemoveFast_bhkCharacterPointCollector_CollisionData_BSTAlignedHeapArrayAllocator_16_Allocator_uint {
 struct RefObject
 {
     virtual void vf0();
@@ -1010,7 +1440,7 @@ void CollisionArray::RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
     MoveItems(data, aiIndex, size - count, count, 0x80);
     size -= aiHowMany;
 }
-}   // namespace ns_BSTArray_RemoveFast_bhkCharacterPointCollector
+}   // namespace ns_BSTArray_RemoveFast_bhkCharacterPointCollector_CollisionData_BSTAlignedHeapArrayAllocator_16_Allocator_uint
 
 // @f4 0x141e1cbc0
 namespace ns_hkArrayBase_hknpCollisionResult_expandOne {

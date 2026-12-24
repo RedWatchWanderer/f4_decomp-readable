@@ -352,13 +352,13 @@ void hkClass_ctor(void* descriptor, const char* name, const void* parent, int ob
                    int flags, int version);
 
 extern char hkbSenseHandleModifierClass[];
-extern char hkbModifierClass_2[];
+extern char hkbModifierClass[];
 extern char hkbSenseHandleModifierEnums[];
 extern char hkbSenseHandleModifier_Members[];
 extern char hkbSenseHandleModifier_Default[];
 
 void RegisterHkbSenseHandleModifierClass() {
-    hkClass_ctor(hkbSenseHandleModifierClass, "hkbSenseHandleModifier", hkbModifierClass_2, 0xf0, nullptr, 0,
+    hkClass_ctor(hkbSenseHandleModifierClass, "hkbSenseHandleModifier", hkbModifierClass, 0xf0, nullptr, 0,
                   hkbSenseHandleModifierEnums, 1, hkbSenseHandleModifier_Members, 0x13, hkbSenseHandleModifier_Default, nullptr, 0, 2);
 }
 }   // namespace ns_init_hkbSenseHandleModifierClass
@@ -385,8 +385,8 @@ extern void (*hkbSenseHandleModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbSenseHandleModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbSenseHandleModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbSenseHandleModifierTypeInfo_m_size;
-extern char string_1574[];
-extern char string_2053[];
+extern char str_hkbSenseHandleModifier[];
+extern char str_hkbSenseHandleModifier_2[];
 void* getVtablehkbSenseHandleModifier();
 void finishLoadedObjecthkbSenseHandleModifier();
 void cleanupLoadedObjecthkbSenseHandleModifier();
@@ -394,8 +394,8 @@ void cleanupLoadedObjecthkbSenseHandleModifier();
 void init_hkbSenseHandleModifierTypeInfo()
 {
 	void* pResult = getVtablehkbSenseHandleModifier();
-	hkbSenseHandleModifierTypeInfo = string_1574;
-	hkbSenseHandleModifierTypeInfo_m_scopedName = string_2053;
+	hkbSenseHandleModifierTypeInfo = str_hkbSenseHandleModifier;
+	hkbSenseHandleModifierTypeInfo_m_scopedName = str_hkbSenseHandleModifier_2;
 	hkbSenseHandleModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbSenseHandleModifier;
 	hkbSenseHandleModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbSenseHandleModifier;
 	hkbSenseHandleModifierTypeInfo_m_vtable = pResult;

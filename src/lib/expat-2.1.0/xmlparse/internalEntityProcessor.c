@@ -477,9 +477,9 @@ doProlog(XML_Parser parser, const ENCODING *enc, const char *s,
          XML_Bool haveMore);
 
 /* expat declares doContent static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
-// doContent (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder doContent_2: the shared symbol map does not name it
+// doContent (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder doContent: the shared symbol map does not name it
 enum XML_Error
-doContent_2(XML_Parser parser, int startTagLevel, const ENCODING *enc,
+doContent(XML_Parser parser, int startTagLevel, const ENCODING *enc,
           const char *start, const char *end, const char **endPtr,
           XML_Bool haveMore);
 
@@ -617,7 +617,7 @@ internalEntityProcessor(XML_Parser parser,
   }
   else
 #endif /* XML_DTD */
-    result = doContent_2(parser, openEntity->startTagLevel, internalEncoding,
+    result = doContent(parser, openEntity->startTagLevel, internalEncoding,
                        textStart, textEnd, &next, XML_FALSE);
 
   if (result != XML_ERROR_NONE)
@@ -647,7 +647,7 @@ internalEntityProcessor(XML_Parser parser,
   {
     processor = contentProcessor;
     /* see externalEntityContentProcessor vs contentProcessor */
-    return doContent_2(parser, parentParser ? 1 : 0, encoding, s, end,
+    return doContent(parser, parentParser ? 1 : 0, encoding, s, end,
                      nextPtr, (XML_Bool)!ps_finalBuffer);
   }
 }

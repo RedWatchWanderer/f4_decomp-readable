@@ -66,15 +66,15 @@ extern unsigned BSScript_Variable_QNoneValue_local_static_guard;
 extern void atexit_BSScript_Variable_QNoneValue_noneVar();
 // The logger receives the string address, stack ID and severity after the
 // machine pointer.
-extern void BSScript_IVirtualMachine_PostErrorToLogger_char_45_char_45_u_int_BSScript_ErrorLogger_Severity(VirtualMachine *, const char *, unsigned, int);
+extern void BSScript_IVirtualMachine_PostErrorToLogger_char_45_uint(VirtualMachine *, const char *, unsigned, int);
 // Both error calls pass severity as a 32-bit stack argument.
-extern void GameScript_LogFormError_BGSGameScriptUtils_3(const RefrOrInventoryObj &, const char *, VirtualMachine *, unsigned,
+extern void GameScript_LogFormError_RefrOrInventoryObj(const RefrOrInventoryObj &, const char *, VirtualMachine *, unsigned,
                           int);
-extern void GameScript_LogFormError_BGSGameScriptUtils(const TESForm *, const char *, VirtualMachine *, unsigned, int);
+extern void GameScript_LogFormError_TESForm(const TESForm *, const char *, VirtualMachine *, unsigned, int);
 extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
 extern bool TESObjectREFR_CanBeMoved(TESObjectREFR *);
 extern NiAVObject *BSUtilities_GetObjectByName(NiAVObject *, const BSFixedString &, bool, bool);
-extern int BSsprintf_char_u_int64_char(char *, size_t, const char *, ...);
+extern int BSsprintf_char_uint64(char *, size_t, const char *, ...);
 // The point is both the receiver and the output of TransformPoint.
 extern void NiPoint3_TransformPoint(const NiPoint3 *, const NiTransform &, NiPoint3 &);
 extern void *operator_new(size_t);
@@ -92,7 +92,7 @@ static __forceinline const BSScript::Variable &NoneVariable() {
   return BSScript_Variable_QNoneValue_noneVar;
 }
 struct GameVM;
-extern GameVM *BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM *BSTSingletonSDMBase_pinstanceS_GameVM;
 namespace GameScript {
 struct FunctorReferenceCount : BSIntrusiveRefCounted {
   FunctorReferenceCount() { uiRefCount = 0; }
@@ -170,7 +170,7 @@ static __forceinline bool QueueMove(VirtualMachine *apVM, unsigned auiStackID,
       apVM, auiStackID, form, unique, static_cast<HandledReference *>(target)->TESObjectREFR_GetHandle(),
       position, angles, true);
   QueuedFunctor queued(functor);
-  return GameVM_QueuePostRenderCall(BSTSingletonSDMBase_pinstanceS_45, queued);
+  return GameVM_QueuePostRenderCall(BSTSingletonSDMBase_pinstanceS_GameVM, queued);
 }
 // src: PC_PDB_2019 0x141409e40
 bool latentMem_ObjectReference_MoveToNode(VirtualMachine *apVM, unsigned auiStackID,
@@ -184,7 +184,7 @@ bool latentMem_ObjectReference_MoveToNode(VirtualMachine *apVM, unsigned auiStac
     bool isPlayer = reference == TESObjectREFR_pPlayerRefr;
     if (TESObjectREFR_CanBeMoved(reference) && reference->data.pObjectReference->cFormType != 90) {
       if (isPlayer && Methods(actor)->IsDead(actor, false)) {
-        BSScript_IVirtualMachine_PostErrorToLogger_char_45_char_45_u_int_BSScript_ErrorLogger_Severity(apVM, "Cannot move the player because they are dead", auiStackID, 2);
+        BSScript_IVirtualMachine_PostErrorToLogger_char_45_uint(apVM, "Cannot move the player because they are dead", auiStackID, 2);
       } else if (target) {
         NiAVObject *targetRoot = Methods(target)->Get3D(target);
         if (targetRoot) {
@@ -197,16 +197,16 @@ bool latentMem_ObjectReference_MoveToNode(VirtualMachine *apVM, unsigned auiStac
                 sourceNode = BSUtilities_GetObjectByName(sourceRoot, matchingName, true, true);
                 if (!sourceNode) {
                   char message[260];
-                  BSsprintf_char_u_int64_char(message, sizeof(message),
+                  BSsprintf_char_uint64(message, sizeof(message),
                                 "cannot be moved with a matching node because "
                                 "its 3D has no node named '%s'",
                                 matchingName.QString());
-                  GameScript_LogFormError_BGSGameScriptUtils_3(*apSelf, message, apVM, auiStackID, 2);
+                  GameScript_LogFormError_RefrOrInventoryObj(*apSelf, message, apVM, auiStackID, 2);
                   // A missing named source node completes the latent call.
                   goto complete;
                 }
               } else {
-                GameScript_LogFormError_BGSGameScriptUtils_3(*apSelf, "cannot be moved with a matching node because it has no 3D",
+                GameScript_LogFormError_RefrOrInventoryObj(*apSelf, "cannot be moved with a matching node because it has no 3D",
                               apVM, auiStackID, 2);
                 // A missing source scene uses the same failure return.
                 goto complete;
@@ -257,20 +257,20 @@ bool latentMem_ObjectReference_MoveToNode(VirtualMachine *apVM, unsigned auiStac
             goto done;
           }
           char message[260];
-          BSsprintf_char_u_int64_char(message, sizeof(message), "does not have a node named '%s'",
+          BSsprintf_char_uint64(message, sizeof(message), "does not have a node named '%s'",
                         targetName.QString());
-          GameScript_LogFormError_BGSGameScriptUtils(target, message, apVM, auiStackID, 2);
+          GameScript_LogFormError_TESForm(target, message, apVM, auiStackID, 2);
         } else
-          GameScript_LogFormError_BGSGameScriptUtils(target, "does not have any 3d and so cannot be moved to", apVM, auiStackID,
+          GameScript_LogFormError_TESForm(target, "does not have any 3d and so cannot be moved to", apVM, auiStackID,
                         2);
       } else
-        GameScript_LogFormError_BGSGameScriptUtils_3(*apSelf, "cannot be moved to a None object's location", apVM, auiStackID, 2);
+        GameScript_LogFormError_RefrOrInventoryObj(*apSelf, "cannot be moved to a None object's location", apVM, auiStackID, 2);
       // The accepted-reference branches have already reported their specific
       // failure.
       goto complete;
     }
   }
-  GameScript_LogFormError_BGSGameScriptUtils_3(*apSelf, "cannot be moved", apVM, auiStackID, 2);
+  GameScript_LogFormError_RefrOrInventoryObj(*apSelf, "cannot be moved", apVM, auiStackID, 2);
 complete:
   apVM->ReturnFromLatent(auiStackID, NoneVariable());
 done:

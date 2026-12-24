@@ -36,12 +36,12 @@ enum MEM_CONTEXT {
 
 class AutoMemContext {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2) {
-        etMemContextS_2 = context;
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS) {
+        etMemContextS = context;
     }
 
     ~AutoMemContext() {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:
@@ -162,8 +162,8 @@ public:
 class ScopedMovieContext {
     unsigned int previous;
 public:
-    ScopedMovieContext() : previous(etMemContextS_2) { etMemContextS_2 = 70; }
-    ~ScopedMovieContext() { etMemContextS_2 = previous; }
+    ScopedMovieContext() : previous(etMemContextS) { etMemContextS = 70; }
+    ~ScopedMovieContext() { etMemContextS = previous; }
 };
 
 // src: PC_PDB_2019 0x142483db0

@@ -70,14 +70,14 @@ void* getVtablehkbCharacterControllerModifier()
 namespace ns_init_hkbRigidBodyRagdollControlsModifierClass {
 extern unsigned char hkbRigidBodyRagdollControlsModifierClass_Members[];
 extern unsigned char hkbRigidBodyRagdollControlsModifier_Default[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char hkbRigidBodyRagdollControlsModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, uint32_t);
 
 void init_hkbRigidBodyRagdollControlsModifierClass()
 {
-    hkClass_ctor(hkbRigidBodyRagdollControlsModifierClass, "hkbRigidBodyRagdollControlsModifier", hkbModifierClass_2, 176, 0, 0, 0, 0, hkbRigidBodyRagdollControlsModifierClass_Members, 3, hkbRigidBodyRagdollControlsModifier_Default, 0, 0, 4);
+    hkClass_ctor(hkbRigidBodyRagdollControlsModifierClass, "hkbRigidBodyRagdollControlsModifier", hkbModifierClass, 176, 0, 0, 0, 0, hkbRigidBodyRagdollControlsModifierClass_Members, 3, hkbRigidBodyRagdollControlsModifier_Default, 0, 0, 4);
 }
 }   // namespace ns_init_hkbRigidBodyRagdollControlsModifierClass
 

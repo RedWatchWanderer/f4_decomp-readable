@@ -108,13 +108,13 @@ struct RenderTargetView {
 };
 extern RenderTargetView BSGraphics_gRenderer_Data_pRenderTargetsA_0_pUAView[];
 extern float BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct ScopedMemoryContext {
   unsigned previous;
-  explicit ScopedMemoryContext(unsigned context) : previous(etMemContextS_2) {
-    etMemContextS_2 = context;
+  explicit ScopedMemoryContext(unsigned context) : previous(etMemContextS) {
+    etMemContextS = context;
   }
-  ~ScopedMemoryContext() { etMemContextS_2 = previous; }
+  ~ScopedMemoryContext() { etMemContextS = previous; }
 };
 class ImageSpaceEffectScalableAmbientObscuranceCS : public ImageSpaceEffect {
 public:

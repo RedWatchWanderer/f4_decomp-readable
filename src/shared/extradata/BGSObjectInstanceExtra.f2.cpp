@@ -29,7 +29,7 @@ struct ResultList
     uint32_t unk18;
 };
 
-void DoUpdate_BSScrapArray_ModDamageData_BSFadeNode_BGSBodyPart_float(ResultList* list, void* source, SlotItem* item, float value);
+void DoUpdate_BSScrapArray(ResultList* list, void* source, SlotItem* item, float value);
 
 struct SlotVisitor
 {
@@ -57,7 +57,7 @@ void SlotOwner::BGSBodyPartData_ForEachPart_lambda_efe74f4e(SlotVisitor& visitor
             float value = (*visitor.subject)->values.Unk01(item->info);
             if (value < 100.0f || *visitor.force)
             {
-                DoUpdate_BSScrapArray_ModDamageData_BSFadeNode_BGSBodyPart_float(visitor.list, *visitor.source, item, value);
+                DoUpdate_BSScrapArray(visitor.list, *visitor.source, item, value);
                 if (visitor.list->unk08)
                     visitor.list->unk18 = 0;
             }

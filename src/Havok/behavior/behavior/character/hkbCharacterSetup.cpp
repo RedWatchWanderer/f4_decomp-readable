@@ -1116,7 +1116,7 @@ void hkArrayBase::clear() {
 }   // namespace ns_hkArrayBase_hkRefPtr_hkaSkeletonMapper_clear
 
 // @f4 0x141879e50
-namespace ns_hkArray_clearAndDeallocate_hkbCharacterSetup {
+namespace ns_hkArray_clearAndDeallocate_hkaSkeletonMapper {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
 
@@ -1244,7 +1244,7 @@ void hkArray<hkRefPtr<const hkaSkeletonMapper>, hkContainerHeapAllocator>::clear
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hkbCharacterSetup
+}   // namespace ns_hkArray_clearAndDeallocate_hkaSkeletonMapper
 
 // @f4 0x141879f50
 namespace ns_hkRefPtr_hkaMirroredSkeleton_setAndDontIncrementRefCount {

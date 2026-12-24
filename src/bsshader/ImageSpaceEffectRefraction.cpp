@@ -158,13 +158,13 @@ struct Object {
     char pad00[0x30];
     void** target;  // 30
 };
-void ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(void* shader, int index, float x, float y, float z, float w);
+void ImageSpaceShaderParam_SetPixelConstant_2(void* shader, int index, float x, float y, float z, float w);
 
 // Sets constant 0 of the target from the four settings at +0x50 of 0x1467220e8; true.
 bool ImageSpaceEffectRefraction_UpdateParams(Object* object)
 {
     Settings* settings = ImageSpaceManager_pInstance;
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(*object->target, 0, settings->a, settings->b, settings->c, settings->d);
+    ImageSpaceShaderParam_SetPixelConstant_2(*object->target, 0, settings->a, settings->b, settings->c, settings->d);
     return true;
 }
 }   // namespace ns_ImageSpaceEffectRefraction_UpdateParams
@@ -204,7 +204,7 @@ uint32_t ImageSpaceEffectRefraction_IsActive()
 
 // @f4 0x142b4fef0
 namespace ns_init_ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMax {
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern float ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMax;
@@ -213,7 +213,7 @@ extern float ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMax_z;
 
 void init_ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMax()
 {
-    ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMax = NiPoint3_ZERO_2;
+    ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMax = NiPoint3_ZERO;
     ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMax_y = NiPoint3_ZERO_y;
     ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMax_z = NiPoint3_ZERO_z;
 }
@@ -221,7 +221,7 @@ void init_ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMax()
 
 // @f4 0x142b4ff30
 namespace ns_init_ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMin {
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern float ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMin;
@@ -230,7 +230,7 @@ extern float ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMin_z;
 
 void init_ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMin()
 {
-    ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMin = NiPoint3_ZERO_2;
+    ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMin = NiPoint3_ZERO;
     ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMin_y = NiPoint3_ZERO_y;
     ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMin_z = NiPoint3_ZERO_z;
 }

@@ -4,12 +4,12 @@
 
 // @f4 0x140092690
 namespace ns_ExtraDataList_SetLightEndDistanceCap {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -123,12 +123,12 @@ void ExtraDataList::SetLightEndDistanceCap(float afEndDistanceCap)
 
 // @f4 0x140092d20
 namespace ns_ExtraDataList_SetLightVolumetricIntensity {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -248,12 +248,12 @@ void ExtraDataList::SetLightVolumetricIntensity(float afVolumetricIntensity)
 // @f4 0x140094520
 namespace ns_ExtraDataList_SetNorthRotation {
 // The thread's current memory context.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // Switches the thread's memory context for the lifetime of the object.
 struct MemoryContextTracker {
-    explicit MemoryContextTracker(int context) : savedContext(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextTracker() { etMemContextS_2 = savedContext; }
+    explicit MemoryContextTracker(int context) : savedContext(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextTracker() { etMemContextS = savedContext; }
 
     int savedContext;
 };
@@ -333,7 +333,7 @@ void ExtraDataList::SetNorthRotation(float afVal)
 
 // @f4 0x1400979b0
 namespace ns_ExtraDataList_SetHeadTrackingWeight {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern const float real_3f800000;
 
 class BSExtraData
@@ -387,14 +387,14 @@ public:
 struct MemoryManagerAutoContext
 {
     MemoryManagerAutoContext(uint32_t auiContext)
-        : uiPrevContext(etMemContextS_2)
+        : uiPrevContext(etMemContextS)
     {
-        etMemContextS_2 = auiContext;
+        etMemContextS = auiContext;
     }
 
     ~MemoryManagerAutoContext()
     {
-        etMemContextS_2 = uiPrevContext;
+        etMemContextS = uiPrevContext;
     }
 
     uint32_t uiPrevContext;

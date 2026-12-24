@@ -174,7 +174,7 @@ void TESCamera_SetEnabled(FieldHolder_u8_30* holder, uint8_t value)
 }   // namespace ns_TESCamera_SetEnabled
 
 // @f4 0x14082e930
-namespace ns_TESCamera_SetState_TESCameraState {
+namespace ns_TESCamera_SetState {
 // Switches the camera to a new state: the current state ends, the camera holds the new one, and that one begins.
 // Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
 
@@ -274,7 +274,7 @@ void TESCamera::SetCameraState(TESCameraState* state)
         currentState.get()->Begin();
     }
 }
-}   // namespace ns_TESCamera_SetState_TESCameraState
+}   // namespace ns_TESCamera_SetState
 
 // @f4 0x14082ea60
 namespace ns_TESCamera_scalar_deleting_dtor {
@@ -344,7 +344,7 @@ void* TESCamera_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_TESCamera_scalar_deleting_dtor
 
 // @f4 0x14082eb30
-namespace ns_TESCamera_SetState_TESCamera {
+namespace ns_TESCamera_SetState_BSTSmartPointer {
 extern "C" long _InterlockedIncrement(volatile long*);
 extern "C" long _InterlockedDecrement(volatile long*);
 
@@ -371,7 +371,7 @@ struct Holder {
     RC* ptr;
 };
 
-void TESCamera_SetState_TESCamera(Holder* self, RC** pending) {
+void TESCamera_SetState_BSTSmartPointer(Holder* self, RC** pending) {
     RC* incoming = *pending;
     if (self->ptr) self->ptr->OnDetach();
     if (incoming != self->ptr) {
@@ -383,4 +383,4 @@ void TESCamera_SetState_TESCamera(Holder* self, RC** pending) {
     }
     if (self->ptr) self->ptr->OnAttach();
 }
-}   // namespace ns_TESCamera_SetState_TESCamera
+}   // namespace ns_TESCamera_SetState_BSTSmartPointer

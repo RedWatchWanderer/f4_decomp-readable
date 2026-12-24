@@ -119,19 +119,19 @@ struct ContainerObject
 };
 
 // ---- maps
-extern "C" unsigned char BSTScatterTableKernel_deadbeef_127[];      // the end marker of the transform map
-extern "C" unsigned char BSTScatterTableKernel_deadbeef_128[];      // the end marker of the slider map
+extern "C" unsigned char BSTScatterTableKernel_deadbeef_Transform[];      // the end marker of the transform map
+extern "C" unsigned char BSTScatterTableKernel_deadbeef_uint_float[];      // the end marker of the slider map
 namespace BSCRC32 { void GenerateCRC(unsigned& crc, unsigned value, unsigned start); }
 
 struct MorphPoint { float x, y, z; };
-extern "C" const MorphPoint NiPoint3_ZERO_2;     // NiPoint3::ZERO
+extern "C" const MorphPoint NiPoint3_ZERO;     // NiPoint3::ZERO
 struct MorphTransform
 {
     MorphTransform()
     {
-        position.x = NiPoint3_ZERO_2.x; position.y = NiPoint3_ZERO_2.y; position.z = NiPoint3_ZERO_2.z;
-        rotation.x = NiPoint3_ZERO_2.x; rotation.y = NiPoint3_ZERO_2.y; rotation.z = NiPoint3_ZERO_2.z;
-        scale.x = NiPoint3_ZERO_2.x; scale.y = NiPoint3_ZERO_2.y; scale.z = NiPoint3_ZERO_2.z;
+        position.x = NiPoint3_ZERO.x; position.y = NiPoint3_ZERO.y; position.z = NiPoint3_ZERO.z;
+        rotation.x = NiPoint3_ZERO.x; rotation.y = NiPoint3_ZERO.y; rotation.z = NiPoint3_ZERO.z;
+        scale.x = NiPoint3_ZERO.x; scale.y = NiPoint3_ZERO.y; scale.z = NiPoint3_ZERO.z;
     }
     MorphPoint position, rotation, scale;
 };
@@ -139,12 +139,12 @@ class BGSLocalizedString
 {
 public:
     BGSLocalizedString() throw();
-    BGSLocalizedString(const BGSLocalizedString& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BGSLocalizedString(const BGSLocalizedString& other) { BSFixedStringCS_ctor_2(other); }
     ~BGSLocalizedString() { BSFixedStringCS_dtor(); }
-    BGSLocalizedString& operator=(const BGSLocalizedString& other) { BSFixedStringCS_operator_assign_BSFixedString(other); return *this; }
-    void BSFixedStringCS_ctor_BSFixedString(const BGSLocalizedString&);
+    BGSLocalizedString& operator=(const BGSLocalizedString& other) { BSFixedStringCS_operator_assign(other); return *this; }
+    void BSFixedStringCS_ctor_2(const BGSLocalizedString&);
     void BSFixedStringCS_dtor();
-    void BSFixedStringCS_operator_assign_BSFixedString(const BGSLocalizedString&);
+    void BSFixedStringCS_operator_assign(const BGSLocalizedString&);
     void* text;
 };
 
@@ -237,14 +237,14 @@ typedef ScatterTable<float> FloatTable;
 typedef ScatterTable<MorphTransform> TransformTable;
 typedef ScatterTable<BGSLocalizedString> TextTable;
 
-extern "C" FloatTable::Entry* BSTScatterTableKernel_GetNewEntry_TESNPC(FloatTable*, FloatTable::Entry*);
-extern "C" TransformTable::Entry* BSTScatterTableKernel_GetNewEntry_TESNPC_2(TransformTable*, TransformTable::Entry*);
-extern "C" void BSTScatterTableBase_Rehash_TESNPC(FloatTable*);
-extern "C" void BSTScatterTableBase_Rehash_TESNPC_2(TransformTable*);
-extern "C" void BSTScatterTableBase_Rehash_TESObjectACTI_3(TextTable*);
-extern "C" void BSTScatterTableKernel_NoOpFunctor_TESNPC(unsigned*, float*);
-inline FloatTable::Entry* GetNewEntry(FloatTable& table, FloatTable::Entry* entries) { return BSTScatterTableKernel_GetNewEntry_TESNPC(&table, entries); }
-inline TransformTable::Entry* GetNewEntry(TransformTable& table, TransformTable::Entry* entries) { return BSTScatterTableKernel_GetNewEntry_TESNPC_2(&table, entries); }
+extern "C" FloatTable::Entry* BSTScatterTableKernel_GetNewEntry_uint_float(FloatTable*, FloatTable::Entry*);
+extern "C" TransformTable::Entry* BSTScatterTableKernel_GetNewEntry_Transform(TransformTable*, TransformTable::Entry*);
+extern "C" void BSTScatterTableBase_Rehash_uint_float(FloatTable*);
+extern "C" void BSTScatterTableBase_Rehash_Transform(TransformTable*);
+extern "C" void BSTScatterTableBase_Rehash_uint_BGSLocalizedString(TextTable*);
+extern "C" void BSTScatterTableKernel_NoOpFunctor_uint_float(unsigned*, float*);
+inline FloatTable::Entry* GetNewEntry(FloatTable& table, FloatTable::Entry* entries) { return BSTScatterTableKernel_GetNewEntry_uint_float(&table, entries); }
+inline TransformTable::Entry* GetNewEntry(TransformTable& table, TransformTable::Entry* entries) { return BSTScatterTableKernel_GetNewEntry_Transform(&table, entries); }
 // Searches backwards from the last entry given out.
 __forceinline TextTable::Entry* GetNewEntry(TextTable& table, TextTable::Entry* entries)
 {
@@ -258,21 +258,21 @@ __forceinline TextTable::Entry* GetNewEntry(TextTable& table, TextTable::Entry* 
     --table.uiFree;
     return entry;
 }
-inline void Rehash(FloatTable& table) { BSTScatterTableBase_Rehash_TESNPC(&table); }
-inline void Rehash(TransformTable& table) { BSTScatterTableBase_Rehash_TESNPC_2(&table); }
-inline void Rehash(TextTable& table) { BSTScatterTableBase_Rehash_TESObjectACTI_3(&table); }
-inline void DestroyEntry(unsigned& key, float& value) { BSTScatterTableKernel_NoOpFunctor_TESNPC(&key, &value); }
+inline void Rehash(FloatTable& table) { BSTScatterTableBase_Rehash_uint_float(&table); }
+inline void Rehash(TransformTable& table) { BSTScatterTableBase_Rehash_Transform(&table); }
+inline void Rehash(TextTable& table) { BSTScatterTableBase_Rehash_uint_BGSLocalizedString(&table); }
+inline void DestroyEntry(unsigned& key, float& value) { BSTScatterTableKernel_NoOpFunctor_uint_float(&key, &value); }
 
-extern "C" bool BSTScatterTableKernel_SetAt_TESNPC_2(FloatTable* table, FloatTable::Entry* entries, unsigned hash, const unsigned& key, const float& value, NoOpPreviousValue&) { return table->Insert(entries, hash, key, value); }
-extern "C" bool BSTScatterTableKernel_SetAt_TESNPC_3(TransformTable* table, TransformTable::Entry* entries, unsigned hash, const unsigned& key, const MorphTransform& value, NoOpPreviousValue&) { return table->Insert(entries, hash, key, value); }
-extern "C" bool BSTScatterTableKernel_SetAt_TESObjectACTI_3(TextTable* table, TextTable::Entry* entries, unsigned hash, const unsigned& key, const BGSLocalizedString& value, NoOpPreviousValue&) { return table->Insert(entries, hash, key, value); }
-inline bool InsertEntry(FloatTable& table, FloatTable::Entry* entries, unsigned hash, const unsigned& key, const float& value, NoOpPreviousValue& previous) { return BSTScatterTableKernel_SetAt_TESNPC_2(&table, entries, hash, key, value, previous); }
-inline bool InsertEntry(TransformTable& table, TransformTable::Entry* entries, unsigned hash, const unsigned& key, const MorphTransform& value, NoOpPreviousValue& previous) { return BSTScatterTableKernel_SetAt_TESNPC_3(&table, entries, hash, key, value, previous); }
-inline bool InsertEntry(TextTable& table, TextTable::Entry* entries, unsigned hash, const unsigned& key, const BGSLocalizedString& value, NoOpPreviousValue& previous) { return BSTScatterTableKernel_SetAt_TESObjectACTI_3(&table, entries, hash, key, value, previous); }
+extern "C" bool BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(FloatTable* table, FloatTable::Entry* entries, unsigned hash, const unsigned& key, const float& value, NoOpPreviousValue&) { return table->Insert(entries, hash, key, value); }
+extern "C" bool BSTScatterTableKernel_SetAt_BGSCharacterMorph_Transform_NoOpPreviousValueFunctor(TransformTable* table, TransformTable::Entry* entries, unsigned hash, const unsigned& key, const MorphTransform& value, NoOpPreviousValue&) { return table->Insert(entries, hash, key, value); }
+extern "C" bool BSTScatterTableKernel_SetAt_BGSLocalizedString_NoOpPreviousValueFunctor(TextTable* table, TextTable::Entry* entries, unsigned hash, const unsigned& key, const BGSLocalizedString& value, NoOpPreviousValue&) { return table->Insert(entries, hash, key, value); }
+inline bool InsertEntry(FloatTable& table, FloatTable::Entry* entries, unsigned hash, const unsigned& key, const float& value, NoOpPreviousValue& previous) { return BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(&table, entries, hash, key, value, previous); }
+inline bool InsertEntry(TransformTable& table, TransformTable::Entry* entries, unsigned hash, const unsigned& key, const MorphTransform& value, NoOpPreviousValue& previous) { return BSTScatterTableKernel_SetAt_BGSCharacterMorph_Transform_NoOpPreviousValueFunctor(&table, entries, hash, key, value, previous); }
+inline bool InsertEntry(TextTable& table, TextTable::Entry* entries, unsigned hash, const unsigned& key, const BGSLocalizedString& value, NoOpPreviousValue& previous) { return BSTScatterTableKernel_SetAt_BGSLocalizedString_NoOpPreviousValueFunctor(&table, entries, hash, key, value, previous); }
 
 struct MapHeader { uint64_t unused; };
-class FloatMap : public MapHeader, public FloatTable { public: FloatMap() : FloatTable(BSTScatterTableKernel_deadbeef_128) {} };
-class TransformMap : public MapHeader, public TransformTable { public: TransformMap() : TransformTable(BSTScatterTableKernel_deadbeef_127) {} };
+class FloatMap : public MapHeader, public FloatTable { public: FloatMap() : FloatTable(BSTScatterTableKernel_deadbeef_uint_float) {} };
+class TransformMap : public MapHeader, public TransformTable { public: TransformMap() : TransformTable(BSTScatterTableKernel_deadbeef_Transform) {} };
 extern "C" TextTable AltActivateTextMap_at_8_TESNPC;            // the activation texts of the actors
 
 __forceinline void ResetMap(FloatMap*& map)
@@ -452,7 +452,7 @@ public:
     void* pObjectReference;               // 0x0e0
 };
 
-extern "C" __declspec(thread) unsigned etMemContextS_2;
+extern "C" __declspec(thread) unsigned etMemContextS;
 extern "C" bool BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str;
 extern "C" TintEntry* pCurrentEntry;           // the tint entry being read
 extern "C" ContainerObject* plastloaded_TESNPC;     // the container entry being read
@@ -467,7 +467,7 @@ extern "C" bool TESFile_GetChunkDataMap_unsigned_int_float(TESFile*, unsigned, F
 extern "C" bool TESFile_GetChunkDataStructStream_BGSCharacterTint_Entry(TESFile*, TintEntry*);
 extern "C" bool TESFile_GetChunkDataStructStream_BGSCharacterMorph_Transform(TESFile*, MorphTransform&);
 extern "C" bool TESFile_GetChunkFormID_TESFurniture(TESFile*, void*&);
-extern "C" void* TESForm_GetFormComponent_TESForm_2(TESNPC*, unsigned);
+extern "C" void* TESForm_GetFormComponent_2(TESNPC*, unsigned);
 extern "C" void TESForm_LoadData(TESNPC*, TESFile*, void*, unsigned);
 extern "C" void TESForm_LoadVMData(TESNPC*, TESFile*);
 extern "C" void TESForm_LoadSoundTagComponent(TESNPC*, TESFile*);
@@ -492,7 +492,7 @@ extern "C" void BGSAttackDataForm_Load(void*, TESNPC*, TESFile*);
 extern "C" void BGSPerkRankArray_Load(void*, TESFile*);
 extern "C" void BGSKeywordForm_Load(void*, TESFile*);
 extern "C" void BGSOverridePackCollection_LoadOverridePack(void*, TESFile*);
-extern "C" void BGSAttachParentArray_Load_TESFile_TESForm(void*, TESFile*, TESNPC*);
+extern "C" void BGSAttachParentArray_Load_TESFile(void*, TESFile*, TESNPC*);
 extern "C" void* operator_new_array(size_t);
 
 // An actor value form, as far as this function knows it.
@@ -506,7 +506,7 @@ public:
 };
 struct FormList { TESForm** pForms; uint64_t uiCapacity; unsigned uiCount; };
 struct FormLists { unsigned char storage[0x68]; FormList lists[1]; };
-extern "C" FormLists* BSTSingletonSDMBase_pinstanceS_17;           // the data handler
+extern "C" FormLists* BSTSingletonSDMBase_pinstanceS_TESDataHandler;           // the data handler
 
 // Copies the skills of an old record, in the order of their forms.
 struct SkillSetter
@@ -534,7 +534,7 @@ extern "C" void TESDataHandler_ForEachFormOfType_lambda_42c641d7(FormLists* hand
 inline void ForEachActorValue(unsigned type, const SkillSetter& visitor)
 {
     const ActorValueVisitor<SkillSetter> forms = { &type, &visitor };
-    TESDataHandler_ForEachFormOfType_lambda_42c641d7(BSTSingletonSDMBase_pinstanceS_17, 0x62, forms);
+    TESDataHandler_ForEachFormOfType_lambda_42c641d7(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x62, forms);
 }
 
 // A chunk read into scrap memory and then field by field.
@@ -594,8 +594,8 @@ public:
 class MemoryContextScope
 {
 public:
-    explicit MemoryContextScope(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    explicit MemoryContextScope(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 private:
     unsigned previous;
 };
@@ -946,7 +946,7 @@ bool TESNPC::Load(TESFile* apFile)
             BGSOverridePackCollection_LoadOverridePack(overridePack, apFile);
             break;
         case 'DGPA': case 'RPPA':
-            BGSAttachParentArray_Load_TESFile_TESForm(attachParents, apFile, this);
+            BGSAttachParentArray_Load_TESFile(attachParents, apFile, this);
             break;
         case 'DEOC': case 'OTNC': case 'TCOC':
         {
@@ -957,7 +957,7 @@ bool TESNPC::Load(TESFile* apFile)
                 unsigned uicount = 0;
                 apFile->GetChunkData(&uicount, sizeof(uicount));
                 if (uicount)
-                    TESContainer_AllocateNewContainerArray(TESForm_GetFormComponent_TESForm_2(this, 'TNCC'), uicount);
+                    TESContainer_AllocateNewContainerArray(TESForm_GetFormComponent_2(this, 'TNCC'), uicount);
                 break;
             }
             case 'OTNC':
@@ -965,7 +965,7 @@ bool TESNPC::Load(TESFile* apFile)
                 CONTAINER_OBJECT_FILE cfile;
                 memset(&cfile, 0, sizeof(cfile));
                 apFile->GetChunkData(&cfile, sizeof(cfile));
-                plastloaded_TESNPC = TESContainer_AddObject_CONTAINER_OBJECT_FILE(TESForm_GetFormComponent_TESForm_2(this, 'TNCC'), cfile);
+                plastloaded_TESNPC = TESContainer_AddObject_CONTAINER_OBJECT_FILE(TESForm_GetFormComponent_2(this, 'TNCC'), cfile);
                 break;
             }
             case 'DEOC':

@@ -5,18 +5,18 @@
 #include <new>
 
 // @f4 0x1424fb4c0
-namespace ns_BSVirtualPathingNode_ctor_void {
-void BSPathingLocation_ctor_void(void* object);
+namespace ns_BSVirtualPathingNode_ctor {
+void BSPathingLocation_ctor(void* object);
 
-// Runs BSPathingLocation_ctor_void on the object, then clears its pointer at +0x30 and its flags byte at +0x2B; returns the object.
-char* BSVirtualPathingNode_ctor_void(char* object)
+// Runs BSPathingLocation_ctor on the object, then clears its pointer at +0x30 and its flags byte at +0x2B; returns the object.
+char* BSVirtualPathingNode_ctor(char* object)
 {
-    BSPathingLocation_ctor_void(object);
+    BSPathingLocation_ctor(object);
     *reinterpret_cast<void**>(object + 0x30) = 0;
     object[0x2B] = 0;
     return object;
 }
-}   // namespace ns_BSVirtualPathingNode_ctor_void
+}   // namespace ns_BSVirtualPathingNode_ctor
 
 // @f4 0x1424fb4f0
 namespace ns_BSVirtualPathingNode_dtor {
@@ -48,39 +48,39 @@ void Holder::BSVirtualPathingNode_dtor()
 }   // namespace ns_BSVirtualPathingNode_dtor
 
 // @f4 0x1424fb530
-namespace ns_BSVirtualPathingNode_ctor_BSVirtualPathingNode {
+namespace ns_BSVirtualPathingNode_ctor_2 {
 struct Counted {
     void* vtable;
     volatile long refCount;
 };
 
-void BSPathingLocation_ctor_BSPathingLocation(void* object, const void* source);
+void BSPathingLocation_ctor_2(void* object, const void* source);
 
-// Copies the common part (BSPathingLocation_ctor_BSPathingLocation) and the reference-counted pointer at +0x30, adding a reference; returns the
+// Copies the common part (BSPathingLocation_ctor_2) and the reference-counted pointer at +0x30, adding a reference; returns the
 // object.
-char* BSVirtualPathingNode_ctor_BSVirtualPathingNode(char* object, const char* source)
+char* BSVirtualPathingNode_ctor_2(char* object, const char* source)
 {
-    BSPathingLocation_ctor_BSPathingLocation(object, source);
+    BSPathingLocation_ctor_2(object, source);
     *reinterpret_cast<Counted**>(object + 0x30) = *reinterpret_cast<Counted* const*>(source + 0x30);
     if (*reinterpret_cast<Counted* const*>(source + 0x30)) {
         _InterlockedIncrement(&(*reinterpret_cast<Counted* const*>(source + 0x30))->refCount);
     }
     return object;
 }
-}   // namespace ns_BSVirtualPathingNode_ctor_BSVirtualPathingNode
+}   // namespace ns_BSVirtualPathingNode_ctor_2
 
 // @f4 0x1424fb570
 namespace ns_BSVirtualPathingNode_ctor_BSPathingLocation {
-extern "C" void BSPathingLocation_ctor_BSPathingLocation(void* self);
-extern "C" bool BSPathingLocation_ResolveNavMeshInfo_void(void* self);
+extern "C" void BSPathingLocation_ctor_2(void* self);
+extern "C" bool BSPathingLocation_ResolveNavMeshInfo(void* self);
 
 extern "C" void* BSVirtualPathingNode_ctor_BSPathingLocation(void* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    BSPathingLocation_ctor_BSPathingLocation(p);
+    BSPathingLocation_ctor_2(p);
     *reinterpret_cast<uint64_t*>(p + 0x30) = 0;
     uint8_t value = 2;
-    bool result = BSPathingLocation_ResolveNavMeshInfo_void(p);
+    bool result = BSPathingLocation_ResolveNavMeshInfo(p);
     if (result) {
         value = 3;
     }
@@ -91,7 +91,7 @@ extern "C" void* BSVirtualPathingNode_ctor_BSPathingLocation(void* self)
 
 // @f4 0x1424fb5c0
 namespace ns_BSVirtualPathingNode_ctor_BSNavmeshInfo {
-extern "C" void BSPathingLocation_ctor_void(void* self);
+extern "C" void BSPathingLocation_ctor(void* self);
 extern "C" void BSPathingLocation_SetNavMeshInfo(void* self, void* src);
 
 struct Cls {
@@ -106,7 +106,7 @@ struct Cls {
 
 extern "C" Cls* BSVirtualPathingNode_ctor_BSNavmeshInfo(Cls* self, void* src)
 {
-    BSPathingLocation_ctor_void(self);
+    BSPathingLocation_ctor(self);
     self->unk30 = nullptr;
     if (src != nullptr) {
         self->unk2b = 1;
@@ -120,12 +120,12 @@ extern "C" Cls* BSVirtualPathingNode_ctor_BSNavmeshInfo(Cls* self, void* src)
 }   // namespace ns_BSVirtualPathingNode_ctor_BSNavmeshInfo
 
 // @f4 0x1424fb620
-namespace ns_BSVirtualPathingNode_ctor_BSVirtualPathingNode_2 {
+namespace ns_BSVirtualPathingNode_ctor_BSTSmartPointer_BSPathingDoor {
 extern "C" {
-void BSPathingLocation_ctor_BSPathingLocation(void* object, const void* location, const void* door);
+void BSPathingLocation_ctor_2(void* object, const void* location, const void* door);
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void* MemoryManager_Allocate(void* pool, uint64_t size, uint32_t flags, bool clear);
-bool BSPathingLocation_ResolveNavMeshInfo_void(void* object);
+bool BSPathingLocation_ResolveNavMeshInfo(void* object);
 void* MovementMessageActivateDoor_ctor(void* block, const void* door);
 }
 
@@ -165,7 +165,7 @@ public:
 // src: PC_PDB_2019 0x1424fb620
 BSVirtualPathingNode::BSVirtualPathingNode(const BSPathingLocation& arLocation, const BSTSmartPointer<BSPathingDoor, int>& aspDoor)
 {
-    BSPathingLocation_ctor_BSPathingLocation(this, &arLocation, &aspDoor);
+    BSPathingLocation_ctor_2(this, &arLocation, &aspDoor);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* block = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x20, 0, false);
@@ -174,16 +174,16 @@ BSVirtualPathingNode::BSVirtualPathingNode(const BSPathingLocation& arLocation, 
     *(void**)((uint8_t*)this + 0x30) = block;
     if (block)
         _InterlockedIncrement((long*)((uint8_t*)block + 8));
-    bool resolved = BSPathingLocation_ResolveNavMeshInfo_void(this);
+    bool resolved = BSPathingLocation_ResolveNavMeshInfo(this);
     uint8_t flags = 6;
     if (resolved)
         flags = 7;
     Location.uiClientData = flags;
 }
-}   // namespace ns_BSVirtualPathingNode_ctor_BSVirtualPathingNode_2
+}   // namespace ns_BSVirtualPathingNode_ctor_BSTSmartPointer_BSPathingDoor
 
 // @f4 0x1424fb6c0
-namespace ns_BSVirtualPathingNode_ctor_BSVirtualPathingNode_3 {
+namespace ns_BSVirtualPathingNode_ctor_NiPoint3_BSTSmartPointer {
 struct MemoryManager;
 struct Door;
 struct DoorHandle;
@@ -227,7 +227,7 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 DoorMessage* MovementMessageActivateDoor_ctor(void* storage, const DoorHandle* handle);
-DoorRequest* BSPathingLocation_ctor_void(DoorRequest* request);
+DoorRequest* BSPathingLocation_ctor(DoorRequest* request);
 void BSPathingLocation_SetNavMeshInfo(DoorRequest* request, Door* target);
 
 inline void* AllocateDoorMessage()
@@ -237,10 +237,10 @@ inline void* AllocateDoorMessage()
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(DoorMessage), 0, false);
 }
 
-DoorRequest* BSVirtualPathingNode_ctor_BSVirtualPathingNode_2(DoorRequest* request, Door* target,
+DoorRequest* BSVirtualPathingNode_ctor_BSTSmartPointer(DoorRequest* request, Door* target,
                            const Position* position, const DoorHandle* handle)
 {
-    BSPathingLocation_ctor_void(request);
+    BSPathingLocation_ctor(request);
     void* storage = AllocateDoorMessage();
     DoorMessage* message = storage ? MovementMessageActivateDoor_ctor(storage, handle) : 0;
     request->message = message;
@@ -257,7 +257,7 @@ DoorRequest* BSVirtualPathingNode_ctor_BSVirtualPathingNode_2(DoorRequest* reque
     request->mode = mode;
     return request;
 }
-}   // namespace ns_BSVirtualPathingNode_ctor_BSVirtualPathingNode_3
+}   // namespace ns_BSVirtualPathingNode_ctor_NiPoint3_BSTSmartPointer
 
 // @f4 0x1424fb780
 namespace ns_BSVirtualPathingNode_ctor_NiPoint3_BSNavmeshInfo {
@@ -277,13 +277,13 @@ struct Entry {
     void* link;             // +0x30
 };
 
-extern "C" void BSPathingLocation_ctor_void(Entry* self);
+extern "C" void BSPathingLocation_ctor(Entry* self);
 extern "C" void BSPathingLocation_SetNavMeshInfo(Entry* self, void* target);
 
 // Builds an entry from a position and an optional link.  src: reasoned name
 Entry* BSVirtualPathingNode_ctor_NiPoint3_BSNavmeshInfo(Entry* self, const Vec3* position, void* target)
 {
-    BSPathingLocation_ctor_void(self);
+    BSPathingLocation_ctor(self);
 
     self->link = NULL;
 
@@ -303,30 +303,30 @@ Entry* BSVirtualPathingNode_ctor_NiPoint3_BSNavmeshInfo(Entry* self, const Vec3*
 }   // namespace ns_BSVirtualPathingNode_ctor_NiPoint3_BSNavmeshInfo
 
 // @f4 0x1424fb800
-namespace ns_BSVirtualPathingNode_ctor_BSPathingLocation_u_char {
-void BSPathingLocation_ctor_BSPathingLocation(void* object, const void* source);
+namespace ns_BSVirtualPathingNode_ctor_uchar {
+void BSPathingLocation_ctor_2(void* object, const void* source);
 
-// Copies the common part from the source with BSPathingLocation_ctor_BSPathingLocation, clears the pointer at +0x30 and stores the flags byte at
+// Copies the common part from the source with BSPathingLocation_ctor_2, clears the pointer at +0x30 and stores the flags byte at
 // +0x2B; returns the object.
-char* BSVirtualPathingNode_ctor_BSPathingLocation_u_char(char* object, const void* source, char flags)
+char* BSVirtualPathingNode_ctor_uchar(char* object, const void* source, char flags)
 {
-    BSPathingLocation_ctor_BSPathingLocation(object, source);
+    BSPathingLocation_ctor_2(object, source);
     *reinterpret_cast<void**>(object + 0x30) = 0;
     object[0x2B] = flags;
     return object;
 }
-}   // namespace ns_BSVirtualPathingNode_ctor_BSPathingLocation_u_char
+}   // namespace ns_BSVirtualPathingNode_ctor_uchar
 
 // @f4 0x1424fb840
 namespace ns_BSVirtualPathingNode_Read {
 void BSPathingLocation_Read(void* object, void* target);
-void BSTPathingFactoryManager_Read_MovementControllerNPC(void* target, void* member);
+void BSTPathingFactoryManager_Read_MovementMessage(void* target, void* member);
 
-// Runs BSPathingLocation_Read for the object and the target, then BSTPathingFactoryManager_Read_MovementControllerNPC on the target with the object's member at +0x30.
+// Runs BSPathingLocation_Read for the object and the target, then BSTPathingFactoryManager_Read_MovementMessage on the target with the object's member at +0x30.
 void BSVirtualPathingNode_Read(char* object, void* target)
 {
     BSPathingLocation_Read(object, target);
-    BSTPathingFactoryManager_Read_MovementControllerNPC(target, object + 0x30);
+    BSTPathingFactoryManager_Read_MovementMessage(target, object + 0x30);
 }
 }   // namespace ns_BSVirtualPathingNode_Read
 
@@ -408,7 +408,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 Object2* MemoryManager_Allocate(void*, int, int, int);
 void MemoryManager_UpdateInitState(void*, void*);
-void BSPathingLocation_ctor_BSPathingLocation(Object2*, Object*);
+void BSPathingLocation_ctor_2(Object2*, Object*);
 __forceinline void Help_1(Object2*& result2, Object3*& action)
 {
     (&result2->spActionAtNode)[0] = action;
@@ -428,7 +428,7 @@ Object2* BSVirtualPathingNode_Copy(Object* apArg1)
     Object2* result2 = (Object2*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x38, 0, false);
     if (result2 != 0)
     {
-        BSPathingLocation_ctor_BSPathingLocation(result2, apArg1);
+        BSPathingLocation_ctor_2(result2, apArg1);
         Help_1(result2, ((&apArg1->spActionAtNode)[0]));
         { ret_p2 = result2; goto exit_p2;
         }
@@ -443,15 +443,15 @@ Object2* BSVirtualPathingNode_Copy(Object* apArg1)
 // @f4 0x1424fb990
 namespace ns_BSVirtualPathingNode_SetLocation {
 void BSPathingLocation_operator_assign(void* object);
-bool BSPathingLocation_ResolveNavMeshInfo_void(void* object);
+bool BSPathingLocation_ResolveNavMeshInfo(void* object);
 
-// Runs BSPathingLocation_operator_assign, then rebuilds the flags byte at +0x2B: bit 1 always, bit 0 when BSPathingLocation_ResolveNavMeshInfo_void answers true.
+// Runs BSPathingLocation_operator_assign, then rebuilds the flags byte at +0x2B: bit 1 always, bit 0 when BSPathingLocation_ResolveNavMeshInfo answers true.
 void BSVirtualPathingNode_SetLocation(char* object)
 {
     char flags = object[0x2B];
     BSPathingLocation_operator_assign(object);
     flags |= 2;
-    if (BSPathingLocation_ResolveNavMeshInfo_void(object)) {
+    if (BSPathingLocation_ResolveNavMeshInfo(object)) {
         flags |= 1;
     }
     object[0x2B] = flags;
@@ -460,12 +460,12 @@ void BSVirtualPathingNode_SetLocation(char* object)
 
 // @f4 0x1424fb9d0
 namespace ns_BSVirtualPathingNode_UpdateNode {
-bool BSPathingLocation_ResolveNavMeshInfo_void(void* object);
+bool BSPathingLocation_ResolveNavMeshInfo(void* object);
 
-// Sets bit 0 of the byte at +0x2B once BSPathingLocation_ResolveNavMeshInfo_void answers true for the object; skips the test when it is set.
+// Sets bit 0 of the byte at +0x2B once BSPathingLocation_ResolveNavMeshInfo answers true for the object; skips the test when it is set.
 void BSVirtualPathingNode_UpdateNode(char* object)
 {
-    if (!(object[0x2B] & 1) && BSPathingLocation_ResolveNavMeshInfo_void(object)) {
+    if (!(object[0x2B] & 1) && BSPathingLocation_ResolveNavMeshInfo(object)) {
         object[0x2B] |= 1;
     }
 }
@@ -496,7 +496,7 @@ bool BSVirtualPathingNode_IsVirtualTeleportDoorNode(char* object)
 }   // namespace ns_BSVirtualPathingNode_IsVirtualTeleportDoorNode
 
 // @f4 0x1424fba40
-namespace ns_BSVirtualPathingNode_GetActionAtNode_BSVirtualPathingNode {
+namespace ns_BSVirtualPathingNode_GetActionAtNode_BSTSmartPointer {
 struct Counted {
     virtual void DeletingDestructor(uint32_t flags);
     volatile long refCount;
@@ -504,7 +504,7 @@ struct Counted {
 
 // Hands out the reference-counted object held at +0x30: assigns it to *out (a reference taken, the old one released)
 // and answers true; answers false when there is none.
-bool BSVirtualPathingNode_GetActionAtNode_BSVirtualPathingNode(char* object, Counted** out)
+bool BSVirtualPathingNode_GetActionAtNode_BSTSmartPointer(char* object, Counted** out)
 {
     Counted* held = *reinterpret_cast<Counted**>(object + 0x30);
     if (held) {
@@ -520,4 +520,4 @@ bool BSVirtualPathingNode_GetActionAtNode_BSVirtualPathingNode(char* object, Cou
     }
     return false;
 }
-}   // namespace ns_BSVirtualPathingNode_GetActionAtNode_BSVirtualPathingNode
+}   // namespace ns_BSVirtualPathingNode_GetActionAtNode_BSTSmartPointer

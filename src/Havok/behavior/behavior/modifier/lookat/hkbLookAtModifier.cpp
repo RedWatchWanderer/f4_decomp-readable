@@ -9,7 +9,7 @@
 
 // @f4 0x141eec710
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbLookAtModifier_ctor_void {
+namespace ns_hkbLookAtModifier_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -331,11 +331,11 @@ hkbLookAtModifier::hkbLookAtModifier() :
     m_lookAtWeight(0.0f)
 {
 }
-}   // namespace ns_hkbLookAtModifier_ctor_void
+}   // namespace ns_hkbLookAtModifier_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x141eec800
-namespace ns_hkbLookAtModifier_ctor_hkbLookAtModifier {
+namespace ns_hkbLookAtModifier_ctor_2 {
 struct Object;
 struct Object2;
 
@@ -366,11 +366,11 @@ extern __m128 g_vectorfConstants_2_m128_f32_0;
 extern unsigned char hkbModifier_vftable[];
 extern unsigned char hkbLookAtModifier_vftable[];
 void hkString_memCpy(void*, void*, int);
-void hkbNode_ctor_hkbNode(void*, void*);
+void hkbNode_ctor(void*, void*);
 
-void* hkbLookAtModifier_ctor_hkbLookAtModifier(Object2* apArg1, Object* apArg2)
+void* hkbLookAtModifier_ctor(Object2* apArg1, Object* apArg2)
 {
-    hkbNode_ctor_hkbNode(apArg1, apArg2);
+    hkbNode_ctor(apArg1, apArg2);
     apArg1->m0 = hkbModifier_vftable;
     apArg1->m50 = apArg2->m50;
     apArg1->m0 = hkbLookAtModifier_vftable;
@@ -380,7 +380,7 @@ void* hkbLookAtModifier_ctor_hkbLookAtModifier(Object2* apArg1, Object* apArg2)
     hkString_memCpy(&apArg1->m60, &apArg2->m60, 0x76);
     return apArg1;
 }
-}   // namespace ns_hkbLookAtModifier_ctor_hkbLookAtModifier
+}   // namespace ns_hkbLookAtModifier_ctor_2
 
 // @f4 0x141eec880
 namespace ns_hkbLookAtModifier_activate {
@@ -469,9 +469,9 @@ struct Object
     int16_t neckIndex;
 };
 
-extern char string_1582[];
-extern char string_1594[];
-extern char string_2338;
+extern char str_headIndex[];
+extern char str_neckIndex[];
+extern char str_You_must_specify_both_the_head_and_the_n;
 
 void* hkbVariableBindingSet_findBindingByMemberPath(void* object, const char* name);
 void hkStringPtr_operator_assign_char(void* target, void* data);
@@ -481,14 +481,14 @@ bool hkbLookAtModifier_isValid(Object* object, void* unused, void* target)
     void* lookup = object->unk10;
 
     bool head = (object->headIndex >= 0) ||
-                (lookup != 0 && hkbVariableBindingSet_findBindingByMemberPath(lookup, string_1582) != 0);
+                (lookup != 0 && hkbVariableBindingSet_findBindingByMemberPath(lookup, str_headIndex) != 0);
 
     bool neck = (object->neckIndex >= 0) ||
-                (lookup != 0 && hkbVariableBindingSet_findBindingByMemberPath(lookup, string_1594) != 0);
+                (lookup != 0 && hkbVariableBindingSet_findBindingByMemberPath(lookup, str_neckIndex) != 0);
 
     if (head + neck < 2)
     {
-        hkStringPtr_operator_assign_char(target, &string_2338);
+        hkStringPtr_operator_assign_char(target, &str_You_must_specify_both_the_head_and_the_n);
         return false;
     }
     return true;
@@ -500,7 +500,7 @@ namespace ns_hkbLookAtModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbLookAtModifier_ctor_hkbLookAtModifier(uint64_t, uint64_t);
+extern void hkbLookAtModifier_ctor(uint64_t, uint64_t);
 
 void hkbLookAtModifier_cloneNode(uint64_t argument1)
 {
@@ -511,7 +511,7 @@ void hkbLookAtModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbLookAtModifier_ctor_hkbLookAtModifier((uint64_t)(value1), (uint64_t)(argument1));
+  hkbLookAtModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
   return;
 }
 }   // namespace ns_hkbLookAtModifier_cloneNode
@@ -519,7 +519,7 @@ void hkbLookAtModifier_cloneNode(uint64_t argument1)
 // @f4 0x141eec9b0
 namespace ns_hkbLookAtModifier_modify {
 extern uint32_t hkMonitorStream_m_instance;
-extern uint8_t string_92;
+extern uint8_t str_Et;
 
 void hkbLookAtModifierUtils_modifyInternal(void* first, void* second, void* third, float factor);
 
@@ -568,7 +568,7 @@ void hkbLookAtModifier_modify(void* first, Outer* second, void* third)
     hkbLookAtModifierUtils_modifyInternal(first, second->unk00->unk78->unk20, third, 0.0f);
 
     buffer = (ProfileBuffer*)TlsGetValue(hkMonitorStream_m_instance);
-    PushProfile(buffer, &string_92);
+    PushProfile(buffer, &str_Et);
 }
 }   // namespace ns_hkbLookAtModifier_modify
 

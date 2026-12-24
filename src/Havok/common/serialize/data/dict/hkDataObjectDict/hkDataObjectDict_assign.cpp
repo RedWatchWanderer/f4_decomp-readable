@@ -43,13 +43,13 @@ public:
     unsigned int m_createdDuringPatching;
 };
 
-char* hkString_strDup_char(const char* src);
+char* hkString_strDup(const char* src);
 
 // src: PC_PDB_2019 0x1417d2b80
 void hkDataObjectDict::assign(const _hkDataObject_MemberHandle* handle, const char* value)
 {
     MemberAccess mem;
     _writeAccess(handle, hkTypeManager::SUB_CSTRING);
-    const char* newValue = value ? hkString_strDup_char(value) : 0;
+    const char* newValue = value ? hkString_strDup(value) : 0;
     m_memberData[mem.m_index].m_value = newValue;
 }

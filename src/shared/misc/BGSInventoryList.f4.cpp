@@ -1,77 +1,18 @@
 // Functions of shared/misc/BGSInventoryList in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include <new>
+#include "BSScrapArray.h"
 #include "BSTArray_inst.h"
 #include "BSTEventSource.h"
 #include "BSPointerHandle.h"
 #include "BSReadWriteLock.h"
-#include <new>
-
-// @f4 0x1401ab1c0
-namespace ns_BGSInventoryList_dtor {
-// src: PC_PDB_2019 0x1401ab1c0
-
-namespace BGSInventoryListEvent {
-    struct Event {};
-}
-
-template <class T>
-class BSTEventSource {
-public:
-    ~BSTEventSource();
-    uint8_t pad[0x58];
-};
-
-class BGSInventoryItem {
-public:
-    ~BGSInventoryItem();
-    uint8_t pad[0x10];
-};
-
-extern "C" void BSTArrayBase_dtor(BSTArrayBase* base);
-extern "C" void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* alloc);
-
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t pad14;
-    ~BSTArray() {
-        if (this->data) {
-            uint32_t n = this->size;
-            if (n) {
-                T* p = static_cast<T*>(this->data);
-                for (size_t i = n; i != 0; --i) {
-                    p->~T();
-                    ++p;
-                }
-            }
-            this->Deallocate();
-            this->size = 0;
-        }
-        BSTArrayBase_dtor(this);
-        BSTArrayHeapAllocator_dtor(this);
-    }
-};
-
-class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event> {
-public:
-    ~BGSInventoryList();
-    void Clear();
-
-    BSTArray<BGSInventoryItem> DataA;
-    float fCachedWeight;
-    uint32_t hOwner;
-    uint64_t RWLock;
-};
-
-BGSInventoryList::~BGSInventoryList() {
-    Clear();
-}
-}   // namespace ns_BGSInventoryList_dtor
 
 // @f4 0x1401ab350
 namespace ns_BGSInventoryList_BuildFromContainer {
@@ -216,7 +157,7 @@ public:
     void RemoveAllAgents(BSPointerHandle<TESObjectREFR> ahOwner);
 };
 
-extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;   // BGSInventoryInterface singleton
+extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;   // BGSInventoryInterface singleton
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>)
 template <class T, class Allocator>
@@ -253,7 +194,7 @@ void BGSInventoryList::Clear()
     if (DataA.size) {
         BSAutoWriteLock locker(&RWLock);
         DataA.Clear();
-        BSTSingletonSDMBase_pinstanceS_49->RemoveAllAgents(hOwner);
+        BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RemoveAllAgents(hOwner);
         Notify(BGSInventoryListEvent::Event(BGSInventoryListEvent::kClear, hOwner, 0, 0, 0));
     }
 }
@@ -601,6 +542,269 @@ void BGSInventoryList::EquipItem(TESBoundObject* apObject, unsigned int auiNumbe
         pLock->UnlockRead();
 }
 }   // namespace ns_BGSInventoryList_EquipItem
+
+// @f4 0x1401abe70
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BGSInventoryList_ProcessShouldEquipItems {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+class TESBoundObject;
+class ExtraDataList;
+class TESObjectREFR;
+class ScrapHeap;
+class BSTSmartPointerIntrusiveRefCount;
+
+template<class T, class Manager = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+    T* pPtr;
+};
+
+struct BSIntrusiveRefCounted {
+    unsigned uiRefCount;
+};
+
+class BGSInventoryItem {
+public:
+    class Stack : public BSIntrusiveRefCounted {
+    public:
+        virtual ~Stack();
+        bool ShouldEquip() const { return (usFlags & 0x10) != 0; } // inferred name
+        BSTSmartPointer<Stack> spNextStack;
+        BSTSmartPointer<ExtraDataList> spExtra;
+        unsigned uiCount;
+        unsigned short usFlags;
+    };
+    TESBoundObject* pObject;
+    BSTSmartPointer<Stack> spStackData;
+};
+
+class BSScrapArrayAllocator {
+public:
+    ScrapHeap* pScrapHeap; // inferred name
+    void* data;
+    unsigned capacity;
+};
+
+template<class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    T& operator[](unsigned i) { return static_cast<T*>(data)[i]; }
+};
+
+template<class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
+template<class T, class U> struct BSTTuple {
+    BSTTuple(T a, U b) : first(a), second(b) {}
+    T first;
+    U second;
+};
+
+namespace BGSInventoryListEvent { class Event; }
+template<class T> class BSTEventSink;
+template<class T> class BSTEventSource {
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink<T>*> pSinksA;
+    BSTArray<BSTEventSink<T>*> pPendingRegistersA;
+    BSTArray<BSTEventSink<T>*> pPendingUnregistersA;
+    unsigned char cNotifying;
+};
+
+template<int IndexBits, int AgeBits> class BSUntypedPointerHandle {
+    unsigned uiHandle; // inferred name
+};
+template<class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Handle {};
+
+class BSReadWriteLock {
+public:
+    void LockForRead();
+    void UnlockRead();
+private:
+    unsigned owningThread;
+    volatile unsigned lockCount;
+};
+template<class T> struct BSAutoLockReadLockPolicy {
+    static void Lock(T& lock) { lock.LockForRead(); }
+    static void Unlock(T& lock) { lock.UnlockRead(); }
+};
+
+class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event> {
+    BSTArray<BGSInventoryItem> DataA;
+    float fCachedWeight;
+    BSPointerHandle<TESObjectREFR> hOwner;
+    BSReadWriteLock RWLock;
+public:
+    void ProcessShouldEquipItems(BSScrapArray<BSTTuple<unsigned, unsigned> >& arItemsToReEquipOUT);
+};
+
+// src: PC_PDB_2019 0x1401abe70
+void BGSInventoryList::ProcessShouldEquipItems(BSScrapArray<BSTTuple<unsigned, unsigned> >& arItemsToReEquipOUT)
+{
+    typedef BSTTuple<unsigned, unsigned> IndexPair;
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(RWLock);
+    for (unsigned itemIndex = 0; itemIndex < DataA.size; ++itemIndex) {
+        unsigned stackIndex = 0;
+        for (BGSInventoryItem::Stack* stack = DataA[itemIndex].spStackData.pPtr;
+             stack; stack = stack->spNextStack.pPtr, ++stackIndex) {
+            if (stack->ShouldEquip()) {
+                unsigned flags = stack->usFlags & ~0x10u;
+                stack->usFlags = static_cast<unsigned short>(flags);
+                if (!(flags & 7)) {
+                    unsigned index = arItemsToReEquipOUT.AddUninitialized(
+                        BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&arItemsToReEquipOUT),
+                        arItemsToReEquipOUT.capacity, sizeof(IndexPair));
+                    if (index != unsigned(-1)) {
+                        new (static_cast<IndexPair*>(arItemsToReEquipOUT.data) + index) IndexPair(itemIndex, stackIndex);
+                    }
+                }
+            }
+        }
+    }
+}
+}   // namespace ns_BGSInventoryList_ProcessShouldEquipItems
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x1401ac0a0
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BGSInventoryList_RemoveItemsConditionally {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
+class BSReadWriteLock
+{
+public:
+    void LockForWrite();
+    void UnlockWrite();
+
+    unsigned int uiWriterThread;
+    unsigned int uiLock;
+};
+
+// Scoped write lock.  src: PC_PDB_2019 (BSAutoWriteLock)
+class BSAutoWriteLock
+{
+public:
+    explicit BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
+    ~BSAutoWriteLock()
+    {
+        if (pLock)
+            pLock->UnlockWrite();
+    }
+
+    BSReadWriteLock* pLock;
+};
+
+// src: modding community (BSTArray over the shared allocator and base)
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    BSTArray() {}
+    ~BSTArray()
+    {
+        if (Allocator::data)
+        {
+            Allocator::Deallocate();
+            size = 0;
+        }
+    }
+
+    uint32_t QSize() const { return size; }
+    T& operator[](uint32_t auiIndex) { return static_cast<T*>(Allocator::data)[auiIndex]; }
+
+    // Adds one element's room at the end; returns its index (-1 when the array could not grow).
+    uint32_t AddUninitialized()
+    {
+        BSTArrayAllocatorFunctor<Allocator> kAllocator(this);
+        return BSTArrayBase::AddUninitialized(kAllocator, Allocator::capacity, sizeof(T));
+    }
+};
+
+// src: PC_PDB_2019 (BSScrapArray)
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+{
+};
+
+class TESBoundObject;
+
+// src: PC_PDB_2019 (BGSInventoryItem, 16 bytes: the object and its first stack)
+class BGSInventoryItem
+{
+public:
+    // src: PC_PDB_2019 (BGSInventoryItem::Stack: the next stack at 0x10)
+    class Stack
+    {
+    public:
+        void* pVTable;
+        unsigned int iRefCount;
+        unsigned int uiPad0C;
+        Stack* pNextStack;   // 0x10
+    };
+
+    bool RemoveStack(Stack* apStack);
+
+    TESBoundObject* pObject;
+    Stack* pStackData;   // 0x08
+};
+
+// src: PC_PDB_2019 (BGSInventoryList, 128 bytes: its event source, then the items at 0x58, the owner at 0x74, the lock at 0x78)
+class BGSInventoryList
+{
+public:
+    void RemoveItemsConditionally(bool (*aConditionFn)(const BGSInventoryItem::Stack&));
+
+protected:
+    void RemoveItem(uint32_t auiIndex);
+
+public:
+    char cEventSource[0x58];
+    BSTArray<BGSInventoryItem> DataA;   // 0x58
+    float fCachedWeight;                // 0x70
+    unsigned int hOwner;                // 0x74, the owner reference's handle
+    BSReadWriteLock RWLock;             // 0x78
+};
+
+// Removes the stacks the function picks; an item whose stacks are all picked is removed whole.
+// src: PC_PDB_2019 0x1401ac0a0
+void BGSInventoryList::RemoveItemsConditionally(bool (*aConditionFn)(const BGSInventoryItem::Stack&))
+{
+    BSAutoWriteLock kLock(&RWLock);
+    if (aConditionFn)
+    {
+        for (uint32_t i = 0; i < DataA.QSize(); ++i)
+        {
+            BSScrapArray<BGSInventoryItem::Stack*> StacksToRemoveA;
+            bool bRemoveAll = true;
+            for (BGSInventoryItem::Stack* pStack = DataA[i].pStackData; pStack; pStack = pStack->pNextStack)
+            {
+                if (aConditionFn(*pStack))
+                {
+                    const uint32_t uiIndex = StacksToRemoveA.AddUninitialized();
+                    if (uiIndex != 0xffffffff)
+                        new (static_cast<BGSInventoryItem::Stack**>(StacksToRemoveA.data) + uiIndex) BGSInventoryItem::Stack*(pStack);
+                }
+                else
+                    bRemoveAll = false;
+            }
+            if (bRemoveAll)
+            {
+                RemoveItem(i);
+                --i;
+            }
+            else
+            {
+                for (uint32_t j = 0; j < StacksToRemoveA.QSize(); ++j)
+                    DataA[i].RemoveStack(StacksToRemoveA[j]);
+            }
+        }
+    }
+}
+}   // namespace ns_BGSInventoryList_RemoveItemsConditionally
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1401ac3e0
 namespace ns_BGSInventoryList_ModTorchTimer {
@@ -1083,7 +1287,7 @@ void BGSInventoryList_PoisonObject(Table* table, void* key, void* arg, uint32_t 
 }   // namespace ns_BGSInventoryList_PoisonObject
 
 // @f4 0x1401ac7f0
-namespace ns_BGSInventoryList_FindAndWriteStackDataForItem_BGSInventoryList {
+namespace ns_BGSInventoryList_FindAndWriteStackDataForItem_TESBoundObject {
 // src: PC_PDB_2019 0x1401ac7f0
 
 class TESBoundObject;
@@ -1159,7 +1363,7 @@ void BGSInventoryList::FindAndWriteStackDataForItem(TESBoundObject* apObject,
     BSAutoReadLock kLock(&Lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e0581ae2(reinterpret_cast<ItemArray*>(Items), kFunctor);
 }
-}   // namespace ns_BGSInventoryList_FindAndWriteStackDataForItem_BGSInventoryList
+}   // namespace ns_BGSInventoryList_FindAndWriteStackDataForItem_TESBoundObject
 
 // @f4 0x1401acaa0
 namespace ns_BGSInventoryList_SetItemOriginalReference {
@@ -1541,7 +1745,7 @@ public:
     void HandleItemRemoval(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> owner, uint32_t index, uint32_t newSize);
 };
 
-extern "C" BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;
+extern "C" BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
 class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event> {
 public:
@@ -1559,13 +1763,13 @@ void BGSInventoryList_RemoveItem(BGSInventoryList* self, uint32_t index) {
         BGSInventoryListEvent::Event ev(3, self->ownerHandle, obj, 0, index);
         self->Notify(ev);
         self->items.RemoveFast(index, 1);
-        BSTSingletonSDMBase_pinstanceS_49->HandleItemRemoval(self->ownerHandle, index, self->items.size);
+        BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->HandleItemRemoval(self->ownerHandle, index, self->items.size);
     }
 }
 }   // namespace ns_BGSInventoryList_RemoveItem
 
 // @f4 0x1401adc30
-namespace ns_lambda_6706c004_operator_call {
+namespace ns_BGSInventoryList_lambda_6706c004_operator_call {
 class HandleManager;
 class ExtraDataList;
 class BGSEquipSlot;
@@ -1762,10 +1966,10 @@ BSContainer::ForEachResult lambda_6706c0046e2f7160a7798cee567b09b0::operator()(B
     }
     return BSContainer::kContinue;
 }
-}   // namespace ns_lambda_6706c004_operator_call
+}   // namespace ns_BGSInventoryList_lambda_6706c004_operator_call
 
 // @f4 0x1401ae910
-namespace ns_BSTArray_Add_TESBoundObject_ExtraDataList_u_int {
+namespace ns_BSTArray_Add_ExtraDataList {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -1812,7 +2016,7 @@ uint32_t BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Add<TESBoundObject*,
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_TESBoundObject_ExtraDataList_u_int
+}   // namespace ns_BSTArray_Add_ExtraDataList
 
 // @f4 0x1401afbd0
 namespace ns_BGSInventoryList_ForEach_SaveGameFunctor {
@@ -1929,7 +2133,7 @@ public:
 };
 class TESBoundObject : public TESForm {};
 // TESForm::GetFormComponent, mutable overload.
-BaseFormComponent* TESForm_GetFormComponent_TESForm_2(TESForm*, unsigned);
+BaseFormComponent* TESForm_GetFormComponent_2(TESForm*, unsigned);
 
 template<class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -2026,7 +2230,7 @@ struct lambda_3e19872cdd7ba1f74cc79c25dd728fb9 {
     BSContainer::ForEachResult operator()(const ContainerObject* entry) const {
         if (entry) {
             typedef BGSMod::Template::Items Items;
-            Items* templates = static_cast<Items*>(TESForm_GetFormComponent_TESForm_2(entry->pObject, 'TJBO'));
+            Items* templates = static_cast<Items*>(TESForm_GetFormComponent_2(entry->pObject, 'TJBO'));
             if (templates && templates->items.size) {
                 for (int i = 0; i < entry->iCount; ++i) {
                     ExtraDataList* extra = new ExtraDataList;

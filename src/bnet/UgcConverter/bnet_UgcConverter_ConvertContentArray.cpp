@@ -131,13 +131,13 @@ template <size_t Capacity>
 class TextBuffer {
 public:
     // Appends text (FixedString::Append).
-    void bnet_impl_detail_FixedString_Append_14(const char* apText, size_t auiLength);
+    void bnet_impl_detail_FixedString_Append_char_512_0_uint64(const char* apText, size_t auiLength);
 
     TextBuffer& operator=(const char* apText)
     {
         m_uiSize = 0;
         m_acBuffer[0] = 0;
-        bnet_impl_detail_FixedString_Append_14(apText, bnet_impl_StringUtil_CodePointLength_char(apText));
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(apText, bnet_impl_StringUtil_CodePointLength_char(apText));
         return *this;
     }
 
@@ -192,52 +192,52 @@ enum BNetError : unsigned __int64 {
 
 // One piece of user-generated content (layout opaque here: built and destroyed out of line).
 // src: registered content entry destructor
-struct Item_1426b4060 {
+struct LocalItem {
     std::aligned_storage<0xbfe0, 8>::type content;
 };
 
-class UgcContent : public Item_1426b4060 {
+class UgcContent : public LocalItem {
 public:
     ~UgcContent();
 };
 
 // The default-constructed content pushed before parsing.  src: registered entry constructor
-class BNetPayload_142629670 : public UgcContent {
+class BNetPayload : public UgcContent {
 public:
-    BNetPayload_142629670();
+    BNetPayload();
 };
 
 typedef bnet::_impl::FixedVector<const bnet::ElementNode*, 25, 1, bnet::_impl::StdAllocator<const bnet::ElementNode*> > ElementNodeArray;
 
 // src: registered array append and the 25-slot inline content layout
-class DynArray_1426b03f0 {
+class DynArray {
 public:
     size_t size() const { return uiCount; }
     size_t capacity() const { return pFirst != pLast ? static_cast<size_t>(pEnd - pFirst) : 25; }
-    Item_1426b4060* bnet_impl_FixedVector_back_5();
+    LocalItem* bnet_impl_FixedVector_back_UgcContent();
 
     void reserve(size_t auiCount)
     {
         if (auiCount > capacity())
-            std_vector_reserve_36(auiCount);
+            std_vector_reserve_UgcContent(auiCount);
     }
-    void push_back(const Item_1426b4060& arValue);
-    void std_vector_reserve_36(size_t auiCount);   // the heap vector's reserve
+    void push_back(const LocalItem& arValue);
+    void std_vector_reserve_UgcContent(size_t auiCount);   // the heap vector's reserve
 
-    Item_1426b4060* pFirst;
-    Item_1426b4060* pLast;
-    Item_1426b4060* pEnd;
+    LocalItem* pFirst;
+    LocalItem* pLast;
+    LocalItem* pEnd;
     size_t uiCount;
-    Item_1426b4060 inlineContents[25];
+    LocalItem inlineContents[25];
 };
-typedef DynArray_1426b03f0 UgcContentArray;
+typedef DynArray UgcContentArray;
 typedef bnet::_impl::TextBuffer<0x200> ContentErrorText;
 
 // "missing content array" message.
-extern const char string_3047[];
+extern const char str_Content_array_converter_content_not_foun[];
 
 // Parses one content element.
-void bnet_UgcConverter_ConvertContent(const bnet::ElementNode* apNode, bool abParseDetails, Item_1426b4060* apContent, bnet::BNetError& arError,
+void bnet_UgcConverter_ConvertContent(const bnet::ElementNode* apNode, bool abParseDetails, LocalItem* apContent, bnet::BNetError& arError,
     ContentErrorText& arErrorText);
 
 // Parses the "content" array of a reply into content entries; stops at the first element that fails.
@@ -248,15 +248,15 @@ void bnet_UgcConverter_ConvertContentArray(const bnet::ElementNode& arRoot, bool
     arError = bnet::kMissingContentArray;
     ElementNodeArray kNodes;
     if (arRoot.GetElementNodeArray("content", kNodes) != bnet::ElementNode::kOK) {
-        arErrorText = string_3047;
+        arErrorText = str_Content_array_converter_content_not_foun;
         return;
     }
     arError = bnet::BNET_OK;
     const size_t requiredCapacity = arContents.size() + kNodes.size();
     arContents.reserve(requiredCapacity);
     for (ElementNodeArray::const_iterator pNode = kNodes.begin(), pEnd = kNodes.end(); pNode != pEnd; ++pNode) {
-        arContents.push_back(BNetPayload_142629670());
-        bnet_UgcConverter_ConvertContent(*pNode, abParseDetails, arContents.bnet_impl_FixedVector_back_5(), arError, arErrorText);
+        arContents.push_back(BNetPayload());
+        bnet_UgcConverter_ConvertContent(*pNode, abParseDetails, arContents.bnet_impl_FixedVector_back_UgcContent(), arError, arErrorText);
         if (arError != bnet::BNET_OK) {
             break;
         }

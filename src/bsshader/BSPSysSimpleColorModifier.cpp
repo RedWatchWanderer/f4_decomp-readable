@@ -121,7 +121,7 @@ struct BSPSysSimpleColorModifier
 };
 
 void NiPSysModifier_LoadBinary(BSPSysSimpleColorModifier* self, NiStream* stream);
-void NiColorA_LoadBinary_NiStream(NiColorA* color, NiStream* stream);
+void NiColorA_LoadBinary(NiColorA* color, NiStream* stream);
 
 inline void StreamRead(NiStream* stream, float* value)
 {
@@ -138,9 +138,9 @@ void BSPSysSimpleColorModifier_LoadBinary(BSPSysSimpleColorModifier* self, NiStr
     StreamRead(stream, &self->color1StartPercent);
     StreamRead(stream, &self->color2EndPercent);
     StreamRead(stream, &self->color2StartPercent);
-    NiColorA_LoadBinary_NiStream(&self->colors[0], stream);
-    NiColorA_LoadBinary_NiStream(&self->colors[1], stream);
-    NiColorA_LoadBinary_NiStream(&self->colors[2], stream);
+    NiColorA_LoadBinary(&self->colors[0], stream);
+    NiColorA_LoadBinary(&self->colors[1], stream);
+    NiColorA_LoadBinary(&self->colors[2], stream);
 }
 }   // namespace ns_BSPSysSimpleColorModifier_LoadBinary
 
@@ -196,7 +196,7 @@ struct NiColorA
 };
 
 void NiPSysModifier_SaveBinary(void* modifier, NiStream* stream);
-void NiColorA_SaveBinary_NiStream(NiColorA* color, NiStream* stream);
+void NiColorA_SaveBinary(NiColorA* color, NiStream* stream);
 
 struct BSPSysSimpleColorModifier
 {
@@ -222,9 +222,9 @@ void BSPSysSimpleColorModifier::SaveBinary(NiStream* stream)
     stream->output->Write(&color1StartPercent, 4);
     stream->output->Write(&color2EndPercent, 4);
     stream->output->Write(&color2StartPercent, 4);
-    NiColorA_SaveBinary_NiStream(&colors[0], stream);
-    NiColorA_SaveBinary_NiStream(&colors[1], stream);
-    NiColorA_SaveBinary_NiStream(&colors[2], stream);
+    NiColorA_SaveBinary(&colors[0], stream);
+    NiColorA_SaveBinary(&colors[1], stream);
+    NiColorA_SaveBinary(&colors[2], stream);
 }
 }   // namespace ns_BSPSysSimpleColorModifier_SaveBinary
 
@@ -232,7 +232,7 @@ void BSPSysSimpleColorModifier::SaveBinary(NiStream* stream)
 namespace ns_BSPSysSimpleColorModifier_CreateObject {
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 class MemoryManager {
 public:
@@ -254,7 +254,7 @@ class NiObject;
 class NiPSysModifier;
 
 extern const void* const BSPSysSimpleColorModifier_vftable[];
-void NiPSysModifier_ctor_void(NiPSysModifier* modifier);
+void NiPSysModifier_ctor(NiPSysModifier* modifier);
 
 class BSPSysSimpleColorModifier {
 public:
@@ -277,12 +277,12 @@ public:
 // src: PC_PDB_2019 0x1428c6fb0
 NiObject* BSPSysSimpleColorModifier::CreateObject()
 {
-    Saved previous = { etMemContextS_2 };
-    etMemContextS_2 = 0x3b;
+    Saved previous = { etMemContextS };
+    etMemContextS = 0x3b;
 
     BSPSysSimpleColorModifier* obj = (BSPSysSimpleColorModifier*)MemoryManager::GetInstance()->Allocate(0x80, 0, false);
     if (obj) {
-        NiPSysModifier_ctor_void((NiPSysModifier*)obj);
+        NiPSysModifier_ctor((NiPSysModifier*)obj);
         obj->vtable = BSPSysSimpleColorModifier_vftable;
         obj->kColor1[0] = 0.0f;
         obj->kColor1[1] = 0.0f;
@@ -304,13 +304,13 @@ NiObject* BSPSysSimpleColorModifier::CreateObject()
         obj->fColor3StartPct = 0.0f;
         obj->bSetupSystem = false;
     }
-    etMemContextS_2 = previous.value;
+    etMemContextS = previous.value;
     return (NiObject*)obj;
 }
 }   // namespace ns_BSPSysSimpleColorModifier_CreateObject
 
 // @f4 0x1428c7080
-namespace ns_BSPSysSimpleColorModifier_ctor_BSPSysSimpleColorModifier {
+namespace ns_BSPSysSimpleColorModifier_ctor_char {
 // The engine's pooled string.  src: symbol map (??0BSFixedString@@QEAA@PEBD@Z, ??1BSFixedString@@QEAA@XZ)
 class BSFixedString
 {
@@ -330,12 +330,12 @@ struct NiColorA
     float a;
 };
 
-// The particle-system modifier base class (src: RTTI); its constructor is NiPSysModifier_ctor_BSFixedString_u_int.
-class BSPSysModifier_NiPSysModifier_ctor_BSFixedString_u_int
+// The particle-system modifier base class (src: RTTI); its constructor is NiPSysModifier_ctor_BSFixedString.
+class BSPSysModifier_NiPSysModifier_ctor_BSFixedString
 {
 public:
-    BSPSysModifier_NiPSysModifier_ctor_BSFixedString_u_int(const BSFixedString& name, uint32_t order) throw();
-    virtual ~BSPSysModifier_NiPSysModifier_ctor_BSFixedString_u_int();
+    BSPSysModifier_NiPSysModifier_ctor_BSFixedString(const BSFixedString& name, uint32_t order) throw();
+    virtual ~BSPSysModifier_NiPSysModifier_ctor_BSFixedString();
 
     BSFixedString name;
     uint32_t order;
@@ -346,7 +346,7 @@ public:
 };
 
 // Fades particles through three colours.  src: RTTI (BSPSysSimpleColorModifier)
-class BSPSysSimpleColorModifier : public BSPSysModifier_NiPSysModifier_ctor_BSFixedString_u_int
+class BSPSysSimpleColorModifier : public BSPSysModifier_NiPSysModifier_ctor_BSFixedString
 {
 public:
     BSPSysSimpleColorModifier(const char* name, const NiColorA& color1, const NiColorA& color2, const NiColorA& color3,
@@ -370,7 +370,7 @@ BSPSysSimpleColorModifier::BSPSysSimpleColorModifier(const char* name, const NiC
                                                      const NiColorA& color3, float fadeInEnd, float fadeOutStart,
                                                      float color1End, float color2Start, float color2End,
                                                      float color3Start) throw()
-    : BSPSysModifier_NiPSysModifier_ctor_BSFixedString_u_int(BSFixedString(name), 3000)
+    : BSPSysModifier_NiPSysModifier_ctor_BSFixedString(BSFixedString(name), 3000)
 {
     this->color1 = color1;
     this->color2 = color2;
@@ -383,7 +383,7 @@ BSPSysSimpleColorModifier::BSPSysSimpleColorModifier(const char* name, const NiC
     this->color3Start = color3Start;
     initialized = false;
 }
-}   // namespace ns_BSPSysSimpleColorModifier_ctor_BSPSysSimpleColorModifier
+}   // namespace ns_BSPSysSimpleColorModifier_ctor_char
 
 // @f4 0x1428c7460
 namespace ns_BSPSysSimpleColorModifier_SetSystemPointer {
@@ -445,7 +445,7 @@ void BSPSysSimpleColorModifier::SetSystemPointer()
 }   // namespace ns_BSPSysSimpleColorModifier_SetSystemPointer
 
 // @f4 0x1428c74d0
-namespace ns_BSPSysSimpleColorModifier_ctor_void {
+namespace ns_BSPSysSimpleColorModifier_ctor {
 struct Object
 {
 	void** pVtable;
@@ -462,11 +462,11 @@ struct Object
 	unsigned char u78;
 };
 extern void* BSPSysSimpleColorModifier_vftable[];
-void NiPSysModifier_ctor_void(Object* apThis);
+void NiPSysModifier_ctor(Object* apThis);
 
 Object* BSPSysSimpleColorModifier_ctor(Object* apThis)
 {
-	NiPSysModifier_ctor_void(apThis);
+	NiPSysModifier_ctor(apThis);
 	apThis->pVtable = BSPSysSimpleColorModifier_vftable;
 	apThis->u30 = 0;
 	apThis->u38 = 0;
@@ -480,7 +480,7 @@ Object* BSPSysSimpleColorModifier_ctor(Object* apThis)
 	apThis->u78 = 0;
 	return apThis;
 }
-}   // namespace ns_BSPSysSimpleColorModifier_ctor_void
+}   // namespace ns_BSPSysSimpleColorModifier_ctor
 
 // @f4 0x1428c7520
 namespace ns_BSPSysSimpleColorModifier_EnsureUniqueMaterials {
@@ -858,7 +858,7 @@ class NiRTTI;
 class BSPSysSimpleColorModifier;
 extern const NiRTTI BSPSysSimpleColorModifier_ms_RTTI;
 
-// src: RTTI identifies the receiver of BSPSysSimpleColorModifier_GetRTTI_void. The modding community identifies slot 2 as GetRTTI.
+// src: RTTI identifies the receiver of BSPSysSimpleColorModifier_GetRTTI_2. The modding community identifies slot 2 as GetRTTI.
 const NiRTTI* BSPSysSimpleColorModifier_GetRTTI(const BSPSysSimpleColorModifier*)
 {
     return &BSPSysSimpleColorModifier_ms_RTTI;

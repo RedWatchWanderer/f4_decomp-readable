@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x142b33d50
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_12 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_9 {
 class PmfBaseA
 {
 public:
@@ -22,17 +22,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_toString();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_650)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_9)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_12()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_9()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_650 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_toString;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_9 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_toString;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_12
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_9
 
 // @f4 0x142b33d80
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_13 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix {
 class PmfBaseA
 {
 public:
@@ -52,17 +52,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_clone();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_647)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_13()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_647 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_clone;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_clone;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_13
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix
 
 // @f4 0x142b33db0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_14 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_PerspectiveProjection {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -70,16 +70,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_focalLengthGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_652)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_PerspectiveProjection)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_14() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_652 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_focalLengthGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_PerspectiveProjection() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_PerspectiveProjection = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_focalLengthGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_14
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_PerspectiveProjection
 
 // @f4 0x142b33de0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_15 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_4 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -87,16 +87,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_fieldOfViewGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_653)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_4)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_15() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_653 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_fieldOfViewGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_4() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_4 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_fieldOfViewGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_15
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_4
 
 // @f4 0x142b33e10
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_16 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Matrix3D {
 class PmfBaseA
 {
 public:
@@ -113,20 +113,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_toMatrix3D_AS3_Obj_Geom_All();
+    void Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_toMatrix3D_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_654)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Matrix3D)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_16()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Matrix3D()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_654 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_toMatrix3D_AS3_Obj_Geom_All;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Matrix3D = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_toMatrix3D_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_16
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Matrix3D
 
 // @f4 0x142b33e40
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_17 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Point {
 class PmfBaseA
 {
 public:
@@ -143,20 +143,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterGet_AS3_Obj_Geom_All();
+    void Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterGet_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_651)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Point)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_17()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Point()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_651 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterGet_AS3_Obj_Geom_All;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Point = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterGet_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_17
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Point
 
 // @f4 0x142b33e70
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_18 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_2 {
 class PmfBaseA
 {
 public:
@@ -176,17 +176,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Point_clone();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_656)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_2)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_18()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_2()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_656 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Point_clone;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_2 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Point_clone;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_18
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_2
 
 // @f4 0x142b33ea0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_19 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Point_7 {
 class PmfBaseA
 {
 public:
@@ -206,17 +206,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Point_toString();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_657)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_Point_7)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_19()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Point_7()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_657 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Point_toString;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Point_7 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Point_toString;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_19
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Point_7
 
 // @f4 0x142b33ed0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_20 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_0 {
 class PmfBaseA
 {
 public:
@@ -236,17 +236,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Point_lengthGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_655)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_0)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_20()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_0()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_655 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Point_lengthGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_0 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Point_lengthGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_20
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_0
 
 // @f4 0x142b33f00
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_21 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle_Point {
 class PmfBaseA
 {
 public:
@@ -263,20 +263,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomRightGet_AS3_Obj_Geom_All();
+    void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomRightGet_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_659)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle_Point)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_21()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle_Point()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_659 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomRightGet_AS3_Obj_Geom_All;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle_Point = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomRightGet_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_21
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle_Point
 
 // @f4 0x142b33f30
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_22 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_4 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -284,16 +284,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_leftGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_660)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_4)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_22() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_660 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_leftGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_4() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_4 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_leftGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_22
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_4
 
 // @f4 0x142b33f60
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_23 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_6 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -301,16 +301,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_rightGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_661)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_6)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_23() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_661 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_rightGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_6() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_6 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_rightGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_23
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_6
 
 // @f4 0x142b33f90
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_24 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_8_Point {
 class PmfBaseA
 {
 public:
@@ -327,20 +327,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_AS3_Obj_Geom_All();
+    void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_662)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_8_Point)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_24()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_8_Point()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_662 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_AS3_Obj_Geom_All;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_8_Point = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_24
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_8_Point
 
 // @f4 0x142b33fc0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_25 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_10 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -348,16 +348,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_663)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_10)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_25() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_663 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_10() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_10 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_25
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_10
 
 // @f4 0x142b33ff0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_26 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -365,16 +365,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_658)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_26() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_658 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_26
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle
 
 // @f4 0x142b34020
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_27 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_23 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -382,16 +382,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_isEmpty(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_666)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_23)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_27() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_666 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_isEmpty;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_23() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_23 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_isEmpty;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_27
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_23
 
 // @f4 0x142b34050
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_28 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_26 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -399,16 +399,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_setEmpty(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_667)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_26)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_28() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_667 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_setEmpty;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_26() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_26 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_setEmpty;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_28
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_26
 
 // @f4 0x142b34080
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_29 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_27 {
 class PmfBaseA
 {
 public:
@@ -428,17 +428,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_toString();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_668)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_27)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_29()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_27()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_668 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_toString;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_27 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_toString;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_29
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_27
 
 // @f4 0x142b340b0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_30 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_12_Point {
 class PmfBaseA
 {
 public:
@@ -455,20 +455,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftGet_AS3_Obj_Geom_All();
+    void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftGet_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_664)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_12_Point)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_30()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_12_Point()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_664 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftGet_AS3_Obj_Geom_All;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_12_Point = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftGet_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_30
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_12_Point
 
 // @f4 0x142b340e0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_31 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_14 {
 class PmfBaseA
 {
 public:
@@ -488,17 +488,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_clone();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_665)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_14)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_31()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_14()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_665 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_clone;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_14 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_clone;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_31
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_14
 
 // @f4 0x142b34110
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_32 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_2_ColorTransform {
 class PmfBaseA
 {
 public:
@@ -515,20 +515,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedColorTransformGet_AS3_Obj_Geom_All();
+    void Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedColorTransformGet_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_670)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_2_ColorTransform)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_32()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_2_ColorTransform()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_670 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedColorTransformGet_AS3_Obj_Geom_All;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_2_ColorTransform = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedColorTransformGet_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_32
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_2_ColorTransform
 
 // @f4 0x142b34140
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_33 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_3_Matrix {
 class PmfBaseA
 {
 public:
@@ -545,20 +545,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedMatrixGet_AS3_Obj_Geom_All();
+    void Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedMatrixGet_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_671)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_3_Matrix)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_33()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_3_Matrix()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_671 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedMatrixGet_AS3_Obj_Geom_All;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_3_Matrix = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedMatrixGet_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_33
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_3_Matrix
 
 // @f4 0x142b34170
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_34 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_4_Matrix {
 class PmfBaseA
 {
 public:
@@ -575,20 +575,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrixGet_AS3_Obj_Geom_All();
+    void Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrixGet_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_672)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_4_Matrix)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_34()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_4_Matrix()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_672 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrixGet_AS3_Obj_Geom_All;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_4_Matrix = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrixGet_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_34
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_4_Matrix
 
 // @f4 0x142b341a0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_35 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Matrix3D {
 class PmfBaseA
 {
 public:
@@ -605,20 +605,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrix3DGet_AS3_Obj_Geom_All();
+    void Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrix3DGet_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_673)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Matrix3D)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_35()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Matrix3D()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_673 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrix3DGet_AS3_Obj_Geom_All;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Matrix3D = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrix3DGet_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_35
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Matrix3D
 
 // @f4 0x142b341d0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_36 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_PerspectiveProjection {
 class PmfBaseA
 {
 public:
@@ -635,20 +635,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_geom_Transform_perspectiveProjectionGet_AS3_Obj_Geom_All();
+    void Scaleform_GFx_AS3_Instances_fl_geom_Transform_perspectiveProjectionGet_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_674)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_PerspectiveProjection)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_36()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_PerspectiveProjection()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_674 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Transform_perspectiveProjectionGet_AS3_Obj_Geom_All;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_PerspectiveProjection = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Transform_perspectiveProjectionGet_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_36
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_PerspectiveProjection
 
 // @f4 0x142b34200
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_37 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Rectangle {
 class PmfBaseA
 {
 public:
@@ -665,20 +665,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_geom_Transform_pixelBoundsGet_AS3_Obj_Geom_All();
+    void Scaleform_GFx_AS3_Instances_fl_geom_Transform_pixelBoundsGet_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_675)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Rectangle)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_37()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Rectangle()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_675 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Transform_pixelBoundsGet_AS3_Obj_Geom_All;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Rectangle = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Transform_pixelBoundsGet_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_37
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Rectangle
 
 // @f4 0x142b34230
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_38 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_0_ColorTransform {
 class PmfBaseA
 {
 public:
@@ -695,20 +695,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformGet_AS3_Obj_Geom_All();
+    void Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformGet_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_669)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_0_ColorTransform)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_38()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_0_ColorTransform()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_669 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformGet_AS3_Obj_Geom_All;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_0_ColorTransform = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformGet_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_38
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_0_ColorTransform
 
 // @f4 0x142b34260
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_39 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_1 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -716,16 +716,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_lengthSquaredGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_630)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_1)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_39() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_630 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_lengthSquaredGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_1() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_1 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_lengthSquaredGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_39
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_1
 
 // @f4 0x142b34290
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_40 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_3 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -733,16 +733,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_xGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_631)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_3)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_40() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_631 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_xGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_3() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_3 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_xGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_40
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_3
 
 // @f4 0x142b342c0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_41 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_5 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -750,16 +750,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_yGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_632)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_5)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_41() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_632 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_yGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_5() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_5 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_yGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_41
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_5
 
 // @f4 0x142b342f0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_42 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_7 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -767,16 +767,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_zGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_633)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_7)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_42() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_633 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_zGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_7() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_7 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_zGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_42
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_7
 
 // @f4 0x142b34320
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_43 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_9 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -784,16 +784,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_wGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_634)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_9)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_43() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_634 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_wGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_9() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_9 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_wGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_43
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_9
 
 // @f4 0x142b34350
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_44 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Vector3D {
 class PmfBaseA
 {
 public:
@@ -813,17 +813,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_lengthGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_629)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Vector3D)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_44()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Vector3D()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_629 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_lengthGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Vector3D = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_lengthGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_44
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Vector3D
 
 // @f4 0x142b34380
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_45 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_18 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -831,16 +831,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_negate(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_636)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_18)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_45() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_636 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_negate;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_18() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_18 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_negate;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_45
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_18
 
 // @f4 0x142b343b0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_46 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_19 {
 class PmfBaseA
 {
 public:
@@ -860,17 +860,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_normalize();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_637)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_19)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_46()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_19()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_637 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_normalize;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_19 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_normalize;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_46
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_19
 
 // @f4 0x142b343e0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_47 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_20 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -878,16 +878,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_project(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_638)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_20)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_47() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_638 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_project;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_20() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_20 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_project;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_47
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_20
 
 // @f4 0x142b34410
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_48 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_23 {
 class PmfBaseA
 {
 public:
@@ -907,17 +907,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_toString();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_639)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_23)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_48()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_23()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_639 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_toString;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_23 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_toString;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_48
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_23
 
 // @f4 0x142b34440
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_49 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_11 {
 class PmfBaseA
 {
 public:
@@ -937,17 +937,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_clone();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_635)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_11)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_49()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_11()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_635 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_clone;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_11 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_clone;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_49
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_11
 
 // @f4 0x142b34470
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_ulong {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -955,16 +955,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_colorSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_413)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_ulong)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_413 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_colorSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_ulong() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_ulong = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_colorSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_ulong
 
 // @f4 0x142b344a0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_2 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_2 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -972,16 +972,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_concat(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_414)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_2)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_2() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_414 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_concat;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_2() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_2 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_concat;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_2
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_2
 
 // @f4 0x142b344d0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_3 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_2_Vector3D {
 class PmfBaseA
 {
 public:
@@ -1001,17 +1001,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_positionSet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_425)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_2_Vector3D)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_3()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_2_Vector3D()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_425 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_positionSet;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_2_Vector3D = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_positionSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_3
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_2_Vector3D
 
 // @f4 0x142b34500
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_4 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_Vector_double {
 class PmfBaseA
 {
 public:
@@ -1031,17 +1031,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_rawDataSet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_426)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_Vector_double)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_4()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_Vector_double()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_426 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_rawDataSet;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_Vector_double = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_rawDataSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_4
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_Vector_double
 
 // @f4 0x142b34530
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_5 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_5 {
 class PmfBaseA
 {
 public:
@@ -1061,17 +1061,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_append();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_427)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_5)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_5()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_5()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_427 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_append;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_5 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_append;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_5
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_5
 
 // @f4 0x142b34560
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_6 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_10_Vector_object {
 class PmfBaseA
 {
 public:
@@ -1088,20 +1088,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_decompose_AS3_Obj_Geom_All();
+    void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_decompose_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_428)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_10_Vector_object)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_6()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_10_Vector_object()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_428 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_decompose_AS3_Obj_Geom_All;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_10_Vector_object = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_decompose_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_6
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_10_Vector_object
 
 // @f4 0x142b34590
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_7 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_17 {
 class PmfBaseA
 {
 public:
@@ -1121,17 +1121,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_prepend();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_430)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_17)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_7()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_17()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_430 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_prepend;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_17 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_prepend;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_7
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_17
 
 // @f4 0x142b345c0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_8 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_22 {
 class PmfBaseA
 {
 public:
@@ -1148,20 +1148,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_AS3_Obj_Geom_All();
+    void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_431)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_22)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_8()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_22()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_431 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_AS3_Obj_Geom_All;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_22 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_8
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_22
 
 // @f4 0x142b345f0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_9 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_11_Vector3D {
 class PmfBaseA
 {
 public:
@@ -1178,20 +1178,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_AS3_Obj_Geom_All();
+    void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_429)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_11_Vector3D)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_9()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_11_Vector3D()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_429 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_AS3_Obj_Geom_All;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_11_Vector3D = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_9
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_11_Vector3D
 
 // @f4 0x142b34620
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_10 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_1 {
 class PmfBaseA
 {
 public:
@@ -1211,17 +1211,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_concat();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_432)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_1)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_10()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_1()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_432 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_concat;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_1 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_concat;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_10
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_1
 
 // @f4 0x142b34650
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_11 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_4 {
 class PmfBaseA
 {
 public:
@@ -1238,20 +1238,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_AS3_Obj_Geom_All();
+    void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_433)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_4)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_11()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_4()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_433 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_AS3_Obj_Geom_All;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_4 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_11
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_4
 
 // @f4 0x142b34680
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_12 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_7 {
 class PmfBaseA
 {
 public:
@@ -1271,17 +1271,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_rotate();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_434)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_7)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_12()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_7()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_434 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_rotate;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_7 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_rotate;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_12
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_7
 
 // @f4 0x142b346b0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_13 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_10 {
 class PmfBaseA
 {
 public:
@@ -1298,20 +1298,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_AS3_Obj_Geom_All();
+    void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_435)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_10)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_13()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_10()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_435 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_AS3_Obj_Geom_All;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_10 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_13
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_10
 
 // @f4 0x142b346e0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_14 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_Point {
 class PmfBaseA
 {
 public:
@@ -1331,17 +1331,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterSet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_436)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_Point)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_14()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_Point()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_436 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterSet;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_Point = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_14
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_Point
 
 // @f4 0x142b34710
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_15 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_3 {
 class PmfBaseA
 {
 public:
@@ -1361,17 +1361,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_focalLengthSet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_437)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_3)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_15()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_3()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_437 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_focalLengthSet;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_3 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_focalLengthSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_15
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_3
 
 // @f4 0x142b34740
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_16 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_5 {
 class PmfBaseA
 {
 public:
@@ -1391,17 +1391,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_fieldOfViewSet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_438)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_5)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_16()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_5()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_438 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_fieldOfViewSet;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_5 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_fieldOfViewSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_16
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_5
 
 // @f4 0x142b34770
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_17 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_SPtr {
 class PmfBaseA
 {
 public:
@@ -1421,17 +1421,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Point_add();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_439)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Point_SPtr)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_17()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_SPtr()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_439 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Point_add;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Point_SPtr = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Point_add;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_17
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_SPtr
 
 // @f4 0x142b347a0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_18 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_3 {
 class PmfBaseA
 {
 public:
@@ -1451,17 +1451,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Point_equals();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_440)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Point_3)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_18()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_3()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_440 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Point_equals;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Point_3 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Point_equals;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_18
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_3
 
 // @f4 0x142b347d0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_19 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_4 {
 class PmfBaseA
 {
 public:
@@ -1481,17 +1481,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Point_normalize();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_441)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Point_4)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_19()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_4()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_441 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Point_normalize;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Point_4 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Point_normalize;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_19
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_4
 
 // @f4 0x142b34800
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_20 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_6 {
 class PmfBaseA
 {
 public:
@@ -1511,17 +1511,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Point_subtract();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_442)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Point_6)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_20()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_6()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_442 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Point_subtract;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Point_6 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Point_subtract;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_20
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_6
 
 // @f4 0x142b34830
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_21 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_1 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -1529,16 +1529,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomSet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_443)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_1)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_21() {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_443 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomSet;
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_1() {
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_1 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_21
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_1
 
 // @f4 0x142b34860
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_22 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_3_Point {
 class PmfBaseA
 {
 public:
@@ -1558,17 +1558,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomRightSet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_444)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_3_Point)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_22()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_3_Point()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_444 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomRightSet;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_3_Point = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomRightSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_22
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_3_Point
 
 // @f4 0x142b34890
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_23 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_5 {
 struct Base1
 {
 	int a;
@@ -1582,16 +1582,16 @@ struct Owner : Base1, Base2
 	void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_leftSet();
 };
 
-extern void (Owner::*Scaleform_GFx_AS3_ThunkFunc1_Method_445)();
+extern void (Owner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_5)();
 
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_23()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_5()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_445 = &Owner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_leftSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_5 = &Owner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_leftSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_23
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_5
 
 // @f4 0x142b348c0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_24 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_7 {
 struct Base1
 {
 	int a;
@@ -1605,16 +1605,16 @@ struct Owner : Base1, Base2
 	void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_rightSet();
 };
 
-extern void (Owner::*Scaleform_GFx_AS3_ThunkFunc1_Method_446)();
+extern void (Owner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_7)();
 
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_24()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_7()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_446 = &Owner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_rightSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_7 = &Owner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_rightSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_24
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_7
 
 // @f4 0x142b348f0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_25 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_9_Point {
 class PmfBaseA
 {
 public:
@@ -1634,17 +1634,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeSet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_447)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_9_Point)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_25()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_9_Point()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_447 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeSet;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_9_Point = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_25
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_9_Point
 
 // @f4 0x142b34920
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_26 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_16_Point {
 class PmfBaseA
 {
 public:
@@ -1664,17 +1664,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_containsPoint();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_450)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_16_Point)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_26()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_16_Point()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_450 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_containsPoint;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_16_Point = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_containsPoint;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_26
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_16_Point
 
 // @f4 0x142b34950
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_27 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_17 {
 class PmfBaseA
 {
 public:
@@ -1694,17 +1694,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_containsRect();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_451)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_17)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_27()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_17()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_451 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_containsRect;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_17 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_containsRect;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_27
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_17
 
 // @f4 0x142b34980
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_28 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_18 {
 class PmfBaseA
 {
 public:
@@ -1724,17 +1724,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_equals();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_452)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_18)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_28()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_18()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_452 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_equals;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_18 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_equals;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_28
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_18
 
 // @f4 0x142b349b0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_29 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_20_Point {
 class PmfBaseA
 {
 public:
@@ -1754,17 +1754,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_inflatePoint();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_453)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_20_Point)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_29()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_20_Point()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_453 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_inflatePoint;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_20_Point = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_inflatePoint;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_29
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_20_Point
 
 // @f4 0x142b349e0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_30 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_21 {
 class PmfBaseA
 {
 public:
@@ -1784,17 +1784,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_intersection();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_454)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_21)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_30()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_21()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_454 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_intersection;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_21 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_intersection;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_30
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_21
 
 // @f4 0x142b34a10
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_31 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_22 {
 class PmfBaseA
 {
 public:
@@ -1814,17 +1814,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_intersects();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_455)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_22)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_31()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_22()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_455 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_intersects;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_22 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_intersects;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_31
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_22
 
 // @f4 0x142b34a40
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_32 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_25_Point {
 class PmfBaseA
 {
 public:
@@ -1844,17 +1844,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_offsetPoint();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_456)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_25_Point)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_32()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_25_Point()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_456 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_offsetPoint;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_25_Point = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_offsetPoint;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_32
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_25_Point
 
 // @f4 0x142b34a70
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_33 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_28 {
 class PmfBaseA
 {
 public:
@@ -1874,17 +1874,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_union();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_457)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_28)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_33()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_28()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_457 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_union;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_28 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_union;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_33
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_28
 
 // @f4 0x142b34aa0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_34 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_11 {
 struct Base1
 {
 	int a;
@@ -1898,16 +1898,16 @@ struct Owner : Base1, Base2
 	void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topSet();
 };
 
-extern void (Owner::*Scaleform_GFx_AS3_ThunkFunc1_Method_448)();
+extern void (Owner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_11)();
 
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_34()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_11()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_448 = &Owner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_11 = &Owner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_34
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_11
 
 // @f4 0x142b34ad0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_35 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_13_Point {
 class PmfBaseA
 {
 public:
@@ -1927,17 +1927,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftSet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_449)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_13_Point)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_35()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_13_Point()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_449 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftSet;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_13_Point = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_35
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_13_Point
 
 // @f4 0x142b34b00
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_36 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_ColorTransform {
 class PmfBaseA
 {
 public:
@@ -1957,17 +1957,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformSet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_458)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_ColorTransform)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_36()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_ColorTransform()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_458 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformSet;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_ColorTransform = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_36
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_ColorTransform
 
 // @f4 0x142b34b30
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_37 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_Matrix {
 class PmfBaseA
 {
 public:
@@ -1987,17 +1987,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrixSet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_459)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_Matrix)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_37()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_Matrix()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_459 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrixSet;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_Matrix = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrixSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_37
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_Matrix
 
 // @f4 0x142b34b60
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_38 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_7_Matrix3D {
 class PmfBaseA
 {
 public:
@@ -2017,17 +2017,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrix3DSet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_460)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_7_Matrix3D)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_38()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_7_Matrix3D()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_460 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrix3DSet;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_7_Matrix3D = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrix3DSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_38
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_7_Matrix3D
 
 // @f4 0x142b34b90
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_39 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_PerspectiveProjection {
 class PmfBaseA
 {
 public:
@@ -2047,17 +2047,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Transform_perspectiveProjectionSet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_461)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_PerspectiveProjection)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_39()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_PerspectiveProjection()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_461 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Transform_perspectiveProjectionSet;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_PerspectiveProjection = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Transform_perspectiveProjectionSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_39
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_PerspectiveProjection
 
 // @f4 0x142b34bc0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_40 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_11_Matrix3D {
 class PmfBaseA
 {
 public:
@@ -2074,20 +2074,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_AS3_Obj_Geom_All();
+    void Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_462)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_11_Matrix3D)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_40()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_11_Matrix3D()
 {
-    Scaleform_GFx_AS3_ThunkFunc1_Method_462 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_AS3_Obj_Geom_All;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_11_Matrix3D = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_40
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_11_Matrix3D
 
 // @f4 0x142b34bf0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_41 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_2 {
 struct Base1
 {
 	int a;
@@ -2101,16 +2101,16 @@ struct Owner : Base1, Base2
 	void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_xSet();
 };
 
-extern void (Owner::*Scaleform_GFx_AS3_ThunkFunc1_Method_415)();
+extern void (Owner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_2)();
 
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_41()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_2()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_415 = &Owner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_xSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_2 = &Owner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_xSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_41
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_2
 
 // @f4 0x142b34c20
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_42 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_4 {
 struct Base1
 {
 	int a;
@@ -2124,16 +2124,16 @@ struct Owner : Base1, Base2
 	void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_ySet();
 };
 
-extern void (Owner::*Scaleform_GFx_AS3_ThunkFunc1_Method_416)();
+extern void (Owner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_4)();
 
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_42()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_4()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_416 = &Owner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_ySet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_4 = &Owner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_ySet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_42
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_4
 
 // @f4 0x142b34c50
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_43 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_6 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2144,17 +2144,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_zSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_417)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_6)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_43()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_6()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_417 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_zSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_6 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_zSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_43
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_6
 
 // @f4 0x142b34c80
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_44 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_8 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2165,17 +2165,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_wSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_418)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_8)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_44()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_8()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_418 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_wSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_8 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_wSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_44
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_8
 
 // @f4 0x142b34cb0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_45 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_10 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2186,17 +2186,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_add();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_419)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_10)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_45()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_10()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_419 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_add;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_10 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_add;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_45
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_10
 
 // @f4 0x142b34ce0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_46 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_16 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2207,17 +2207,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_incrementBy();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_422)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_16)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_46()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_16()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_422 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_incrementBy;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_16 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_incrementBy;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_46
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_16
 
 // @f4 0x142b34d10
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_47 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_21 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2228,17 +2228,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_scaleBy();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_423)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_21)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_47()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_21()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_423 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_scaleBy;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_21 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_scaleBy;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_47
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_21
 
 // @f4 0x142b34d40
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_48 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_22 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2249,17 +2249,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_subtract();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_424)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_22)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_48()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_22()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_424 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_subtract;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_22 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_subtract;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_48
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_22
 
 // @f4 0x142b34d70
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_49 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_12 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2270,17 +2270,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_crossProduct();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_420)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_12)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_49()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_12()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_420 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_crossProduct;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_12 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_crossProduct;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_49
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_12
 
 // @f4 0x142b34da0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_50 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_13 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2291,17 +2291,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_decrementBy();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_421)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_13)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_50()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_13()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_421 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_decrementBy;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_13 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_decrementBy;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_50
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_13
 
 // @f4 0x142b34dd0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_51 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_14 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2312,17 +2312,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_dotProduct();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_double_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_14)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_51()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_14()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_double_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_dotProduct;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_14 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_dotProduct;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Geom_All_51
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_14
 
 // @f4 0x142b34e00
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_21 {
 // Handler options; only the bit set is initialised.
 struct HandlerFlags
 {
@@ -2341,19 +2341,19 @@ struct HandlerEntry
     explicit HandlerEntry(void (*f)()) : function(f) {}
 };
 
-extern HandlerEntry Scaleform_GFx_AS3_ThunkFunc2_Method_187;
+extern HandlerEntry Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_21;
 
 void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_recompose();
 
 // Static initializer: registers the handler with default options.
-void init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All()
+void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_21()
 {
-    Scaleform_GFx_AS3_ThunkFunc2_Method_187 = HandlerEntry(Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_recompose);
+    Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_21 = HandlerEntry(Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_recompose);
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_21
 
 // @f4 0x142b34e30
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_2 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_23 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2364,17 +2364,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVectors();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_188)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_23)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_2()
+void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_23()
 {
-	Scaleform_GFx_AS3_ThunkFunc2_Method_188 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVectors;
+	Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_23 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVectors;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_2
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_23
 
 // @f4 0x142b34e60
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_3 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_14 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2385,17 +2385,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_interpolateTo();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_186)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_14)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_3()
+void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_14()
 {
-	Scaleform_GFx_AS3_ThunkFunc2_Method_186 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_interpolateTo;
+	Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_14 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_interpolateTo;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_3
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_14
 
 // @f4 0x142b34e90
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_4 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix_8 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2406,17 +2406,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_scale();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_189)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix_8)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_4()
+void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix_8()
 {
-	Scaleform_GFx_AS3_ThunkFunc2_Method_189 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_scale;
+	Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix_8 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_scale;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_4
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix_8
 
 // @f4 0x142b34ec0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_5 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix_11 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2427,17 +2427,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_translate();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_190)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix_11)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_5()
+void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix_11()
 {
-	Scaleform_GFx_AS3_ThunkFunc2_Method_190 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_translate;
+	Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix_11 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_translate;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_5
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix_11
 
 // @f4 0x142b34ef0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_6 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Point_2 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2448,17 +2448,17 @@ public:
 	void Scaleform_GFx_AS3_Classes_fl_geom_Point_polar();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_193)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_Point_2)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_6()
+void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Point_2()
 {
-	Scaleform_GFx_AS3_ThunkFunc2_Method_193 = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_geom_Point_polar;
+	Scaleform_GFx_AS3_ThunkFunc2_Method_Point_2 = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_geom_Point_polar;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_6
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Point_2
 
 // @f4 0x142b34f20
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_7 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Point_0 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2469,17 +2469,17 @@ public:
 	void Scaleform_GFx_AS3_Classes_fl_geom_Point_distance();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_192)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_Point_0)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_7()
+void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Point_0()
 {
-	Scaleform_GFx_AS3_ThunkFunc2_Method_192 = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_geom_Point_distance;
+	Scaleform_GFx_AS3_ThunkFunc2_Method_Point_0 = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_geom_Point_distance;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_7
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Point_0
 
 // @f4 0x142b34f50
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_8 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Point_5 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2490,17 +2490,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Point_offset();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_191)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_Point_5)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_8()
+void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Point_5()
 {
-	Scaleform_GFx_AS3_ThunkFunc2_Method_191 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Point_offset;
+	Scaleform_GFx_AS3_ThunkFunc2_Method_Point_5 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Point_offset;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_8
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Point_5
 
 // @f4 0x142b34f80
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_9 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_19 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2511,17 +2511,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_inflate();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_194)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_19)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_9()
+void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_19()
 {
-	Scaleform_GFx_AS3_ThunkFunc2_Method_194 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_inflate;
+	Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_19 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_inflate;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_9
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_19
 
 // @f4 0x142b34fb0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_10 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_24 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2532,17 +2532,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_offset();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_195)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_24)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_10()
+void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_24()
 {
-	Scaleform_GFx_AS3_ThunkFunc2_Method_195 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_offset;
+	Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_24 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_offset;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_10
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_24
 
 // @f4 0x142b34fe0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_11 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_15 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2553,17 +2553,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_contains();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_bool_double_double)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_15)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_11()
+void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_15()
 {
-	Scaleform_GFx_AS3_ThunkFunc2_Method_bool_double_double = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_contains;
+	Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_15 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_contains;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_11
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_15
 
 // @f4 0x142b35010
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_12 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector3D_1 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2574,17 +2574,17 @@ public:
 	void Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_distance();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_185)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_Vector3D_1)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_12()
+void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector3D_1()
 {
-	Scaleform_GFx_AS3_ThunkFunc2_Method_185 = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_distance;
+	Scaleform_GFx_AS3_ThunkFunc2_Method_Vector3D_1 = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_distance;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_12
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector3D_1
 
 // @f4 0x142b35040
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_13 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector3D_0 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2595,17 +2595,17 @@ public:
 	void Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_angleBetween();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_184)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_Vector3D_0)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_13()
+void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector3D_0()
 {
-	Scaleform_GFx_AS3_ThunkFunc2_Method_184 = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_angleBetween;
+	Scaleform_GFx_AS3_ThunkFunc2_Method_Vector3D_0 = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_angleBetween;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_13
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector3D_0
 
 // @f4 0x142b35070
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_14 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector3D_15 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2616,17 +2616,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_equals();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_bool_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_bool)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_Vector3D_15)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_14()
+void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector3D_15()
 {
-	Scaleform_GFx_AS3_ThunkFunc2_Method_bool_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_bool = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_equals;
+	Scaleform_GFx_AS3_ThunkFunc2_Method_Vector3D_15 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_equals;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_Geom_All_14
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector3D_15
 
 // @f4 0x142b350a0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_6_Vector3D {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2637,17 +2637,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_appendRotation();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_19)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_6_Vector3D)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All()
+void init_Scaleform_GFx_AS3_ThunkFunc3_Method_6_Vector3D()
 {
-	Scaleform_GFx_AS3_ThunkFunc3_Method_19 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_appendRotation;
+	Scaleform_GFx_AS3_ThunkFunc3_Method_6_Vector3D = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_appendRotation;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_6_Vector3D
 
 // @f4 0x142b350d0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All_2 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_7 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2658,17 +2658,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_appendScale();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_20)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_7)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All_2()
+void init_Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_7()
 {
-	Scaleform_GFx_AS3_ThunkFunc3_Method_20 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_appendScale;
+	Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_7 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_appendScale;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All_2
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_7
 
 // @f4 0x142b35100
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All_3 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_8 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2679,17 +2679,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_appendTranslation();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_21)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_8)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All_3()
+void init_Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_8()
 {
-	Scaleform_GFx_AS3_ThunkFunc3_Method_21 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_appendTranslation;
+	Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_8 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_appendTranslation;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All_3
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_8
 
 // @f4 0x142b35130
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All_4 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_16_Vector3D {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2700,17 +2700,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_pointAt();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_23)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_16_Vector3D)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All_4()
+void init_Scaleform_GFx_AS3_ThunkFunc3_Method_16_Vector3D()
 {
-	Scaleform_GFx_AS3_ThunkFunc3_Method_23 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_pointAt;
+	Scaleform_GFx_AS3_ThunkFunc3_Method_16_Vector3D = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_pointAt;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All_4
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_16_Vector3D
 
 // @f4 0x142b35160
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All_5 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_18_Vector3D {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2721,17 +2721,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_prependRotation();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_24)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_18_Vector3D)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All_5()
+void init_Scaleform_GFx_AS3_ThunkFunc3_Method_18_Vector3D()
 {
-	Scaleform_GFx_AS3_ThunkFunc3_Method_24 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_prependRotation;
+	Scaleform_GFx_AS3_ThunkFunc3_Method_18_Vector3D = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_prependRotation;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All_5
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_18_Vector3D
 
 // @f4 0x142b35190
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All_6 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_19 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2742,17 +2742,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_prependScale();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_25)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_19)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All_6()
+void init_Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_19()
 {
-	Scaleform_GFx_AS3_ThunkFunc3_Method_25 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_prependScale;
+	Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_19 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_prependScale;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All_6
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_19
 
 // @f4 0x142b351c0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All_7 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_20 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2763,17 +2763,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_prependTranslation();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_26)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_20)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All_7()
+void init_Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_20()
 {
-	Scaleform_GFx_AS3_ThunkFunc3_Method_26 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_prependTranslation;
+	Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_20 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_prependTranslation;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All_7
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_20
 
 // @f4 0x142b351f0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All_8 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_13_SPtr {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2784,17 +2784,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_interpolate();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_22)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_13_SPtr)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All_8()
+void init_Scaleform_GFx_AS3_ThunkFunc3_Method_13_SPtr()
 {
-	Scaleform_GFx_AS3_ThunkFunc3_Method_22 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_interpolate;
+	Scaleform_GFx_AS3_ThunkFunc3_Method_13_SPtr = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_interpolate;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All_8
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_13_SPtr
 
 // @f4 0x142b35220
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All_9 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Point {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2805,17 +2805,17 @@ public:
 	void Scaleform_GFx_AS3_Classes_fl_geom_Point_interpolate();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_27)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_Point)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All_9()
+void init_Scaleform_GFx_AS3_ThunkFunc3_Method_Point()
 {
-	Scaleform_GFx_AS3_ThunkFunc3_Method_27 = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_geom_Point_interpolate;
+	Scaleform_GFx_AS3_ThunkFunc3_Method_Point = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_geom_Point_interpolate;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All_9
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Point
 
 // @f4 0x142b35250
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All_10 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Vector3D_17 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2826,17 +2826,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_nearEquals();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_18)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc3_Method_Vector3D_17)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All_10()
+void init_Scaleform_GFx_AS3_ThunkFunc3_Method_Vector3D_17()
 {
-	Scaleform_GFx_AS3_ThunkFunc3_Method_18 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_nearEquals;
+	Scaleform_GFx_AS3_ThunkFunc3_Method_Vector3D_17 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_nearEquals;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_AS3_Obj_Geom_All_10
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Vector3D_17
 
 // @f4 0x142b35280
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc5_Method_AS3_Obj_Geom_All {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc5_Method_Matrix_2 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2847,17 +2847,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_createBox();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc5_Method_6)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc5_Method_Matrix_2)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc5_Method_AS3_Obj_Geom_All()
+void init_Scaleform_GFx_AS3_ThunkFunc5_Method_Matrix_2()
 {
-	Scaleform_GFx_AS3_ThunkFunc5_Method_6 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_createBox;
+	Scaleform_GFx_AS3_ThunkFunc5_Method_Matrix_2 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_createBox;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc5_Method_AS3_Obj_Geom_All
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc5_Method_Matrix_2
 
 // @f4 0x142b352b0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc5_Method_AS3_Obj_Geom_All_2 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc5_Method_Matrix_3 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2868,11 +2868,11 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_createGradientBox();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc5_Method_7)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc5_Method_Matrix_3)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc5_Method_AS3_Obj_Geom_All_2()
+void init_Scaleform_GFx_AS3_ThunkFunc5_Method_Matrix_3()
 {
-	Scaleform_GFx_AS3_ThunkFunc5_Method_7 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_createGradientBox;
+	Scaleform_GFx_AS3_ThunkFunc5_Method_Matrix_3 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_createGradientBox;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc5_Method_AS3_Obj_Geom_All_2
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc5_Method_Matrix_3

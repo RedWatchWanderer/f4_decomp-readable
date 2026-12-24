@@ -1,37 +1,43 @@
 // Functions of game/ai/combat/VATS in the original source (src: PDB 1.10.155).
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <cstdint>
 #include "Setting.h"
+#include "BSPointerHandle.h"
+#include "NiPoint3A.h"
 #include "NiRefObject.h"
 #include "Actor.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include <stdint.h>
-#include "TESForm.h"
+#include "BSTEventSink.h"
+#include "BSTSingletonSDM.h"
 #include "MemoryManager.h"
+#include "TESForm.h"
 #include "NiPoint3.h"
 #include <new>
 #include <atomic>
 #include "BSSimpleList.h"
+#include <xmmintrin.h>
 
 // @f4 0x140fdf760
-namespace ns_lambda_3917b636_operator_call_VATS {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_VATS_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_VATS(unsigned int* apValue, void** appObject)
+bool VATS_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_VATS
+}   // namespace ns_VATS_lambda_3917b636_operator_call
 
 // @f4 0x140fdf7b0
-namespace ns_lambda_4b841932_operator_call_VATS {
+namespace ns_VATS_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -39,26 +45,261 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_VATS(void* context, ManagedObject* const& object)
+bool VATS_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_VATS
+}   // namespace ns_VATS_lambda_4b841932_operator_call
+
+// @f4 0x140fdf800
+#pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
+namespace ns_VATSCommand_ctor {
+// VATSCommand::VATSCommand() — the default constructor of the VATS command record.
+// src: PC_PDB_2019 0x140fdf800 (function name, declaration, class layouts and member names)
+
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+
+class Actor;
+class bhkNPCollisionObject;
+class NiAVObject;
+class SpellItem;
+class TESForm;
+class TESObjectREFR;
+class TESAmmo;
+template <class T> class NiPointer;
+
+// src: PC_PDB_2019 enumeration ActionPoints::Action; ACTION_COUNT is the value the constructor stores
+namespace ActionPoints
+{
+    enum Action
+    {
+        ACTION_ATTACK_UNARMED = 0,
+        ACTION_ATTACK_ONE_HAND_MELEE = 1,
+        ACTION_ATTACK_TWO_HAND_MELEE = 2,
+        ACTION_ATTACK_MAGIC = 3,
+        ACTION_ATTACK_RANGED = 4,
+        ACTION_RELOAD = 5,
+        ACTION_SWITCH_WEAPON = 6,
+        ACTION_TOGGLE_WEAPON_DRAWN = 7,
+        ACTION_HEAL = 8,
+        ACTION_PLAYER_VATS_DEATH = 9,
+        ACTION_PLAYER_DIALOGUE = 10,
+        ACTION_SIGHTED_ENTER = 11,
+        ACTION_COUNT = 12
+    };
+}
+
+// src: PC_PDB_2019 enumeration BGSBodyPartDefs::LIMB_ENUM; LIMB_NONE is the value the constructor stores
+namespace BGSBodyPartDefs
+{
+    enum LIMB_ENUM
+    {
+        LIMB_NONE = -1,
+        LIMB_BEGIN = 0,
+        LIMB_TORSO = 0,
+        LIMB_HEAD_1 = 1,
+        LIMB_EYE_1 = 2,
+        LIMB_LOOKAT_1 = 3,
+        LIMB_FLY_GRAB = 4,
+        LIMB_HEAD_2 = 5,
+        LIMB_LEFT_ARM_1 = 6,
+        LIMB_LEFT_ARM_2 = 7,
+        LIMB_RIGHT_ARM_1 = 8,
+        LIMB_RIGHT_ARM_2 = 9,
+        LIMB_LEFT_LEG_1 = 10,
+        LIMB_LEFT_LEG_2 = 11,
+        LIMB_LEFT_LEG_3 = 12,
+        LIMB_RIGHT_LEG_1 = 13,
+        LIMB_RIGHT_LEG_2 = 14,
+        LIMB_RIGHT_LEG_3 = 15,
+        LIMB_BRAIN = 0x10,
+        LIMB_WEAPON = 0x11,
+        LIMB_ROOT = 0x12,
+        LIMB_COM = 0x13,
+        LIMB_PELVIS = 0x14,
+        LIMB_CAMERA = 0x15,
+        LIMB_OFFSET_ROOT = 0x16,
+        LIMB_LEFT_FOOT = 0x17,
+        LIMB_RIGHT_FOOT = 0x18,
+        LIMB_FACE_TARGET_SOURCE = 0x19,
+        LIMB_COUNT = 0x1a
+    };
+}
+
+// src: PC_PDB_2019 class layouts with the 1.10.155 names (the no-argument constructor zeroes the count; the
+// other special members; the size, 0x4)
+struct BSIntrusiveRefCounted
+{
+    BSIntrusiveRefCounted() : uiRefCount(0) {}
+    ~BSIntrusiveRefCounted() {}
+    BSIntrusiveRefCounted(const BSIntrusiveRefCounted&);
+    BSIntrusiveRefCounted& operator=(const BSIntrusiveRefCounted&);
+
+    unsigned int uiRefCount;   // 0x0
+};
+
+// src: PC_PDB_2019 class layouts with the 1.10.155 names (the no-argument constructor clears the pointer; the
+// other special members; the size, 0x8)
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer() {}
+    NiPointer(const NiPointer<T>& arPtr);
+    NiPointer<T>& operator=(const NiPointer<T>& arPtr);
+
+    T* m_pObject;   // 0x0
+};
+
+// src: PC_PDB_2019 class layouts with the 1.10.155 names (the members at their offsets; the size, 0x40)
+struct __declspec(align(16)) DamageImpactData
+{
+    NiPoint3A kLocation;   // 0x0
+    NiPoint3A kNormal;   // 0x10
+    NiPoint3A kVelocity;   // 0x20
+    NiPointer<bhkNPCollisionObject> spColObj;   // 0x30
+    void* unk38;   // 0x38
+};
+
+// src: PC_PDB_2019 class layouts with the 1.10.155 names (the special members; the members at their offsets,
+// pointer-size members of a class type held as plain pointers; the size, 0xe0)
+class __declspec(align(16)) HitData
+{
+public:
+    HitData();
+    HitData(const HitData& arThat);
+    HitData& operator=(const HitData& arThat);
+    ~HitData();
+
+    static bool bPredictingBaseDamage;
+
+    DamageImpactData ImpactData;   // 0x0
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hAggressor;   // 0x40
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTarget;   // 0x44
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hSourceRef;   // 0x48
+    unsigned int unk4c;   // 0x4c
+    void* spAttackData;   // 0x50
+    TESForm* pObject;   // 0x58
+    void* spInstanceData;   // 0x60
+    SpellItem* pCriticalEffect;   // 0x68
+    SpellItem* pHitEffect;   // 0x70
+    void* spVATSCommand;   // 0x78
+    const TESAmmo* pAmmo;   // 0x80
+    void* pDamageTypesA;   // 0x88
+    float fHealthDamage;   // 0x90
+    float fTotalDamage;   // 0x94
+    float fPhysicalDamage;   // 0x98
+    float fTargetedLimbDamage;   // 0x9c
+    float fPercentBlocked;   // 0xa0
+    float fResistedPhysicalDamage;   // 0xa4
+    float fResistedTypedDamage;   // 0xa8
+    int eStagger;   // 0xac
+    float fSneakAttackBonus;   // 0xb0
+    float fBonusHealthDamageMult;   // 0xb4
+    float fPushBack;   // 0xb8
+    float fReflectedDamage;   // 0xbc
+    float fCriticalDamageMult;   // 0xc0
+    unsigned int uiFlags;   // 0xc4
+    unsigned int EquipIndex;   // 0xc8
+    unsigned int uiMaterial;   // 0xcc
+    int eDamageLimb;   // 0xd0
+    unsigned int unkD4;   // 0xd4
+    unsigned int unkD8;   // 0xd8
+    unsigned int unkDC;   // 0xdc
+};
+
+// src: PC_PDB_2019 class layouts with the 1.10.155 names (base, the special members, the members at their offsets,
+// the size, 0x130)
+class VATSCommand : public BSIntrusiveRefCounted
+{
+public:
+    VATSCommand();
+    VATSCommand(const VATSCommand& arCommand);
+    ~VATSCommand();
+
+    ActionPoints::Action eAction;   // 0x4
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;   // 0x8
+    BGSBodyPartDefs::LIMB_ENUM eLimb;   // 0xc
+    NiPointer<NiAVObject> spAimAtObj;   // 0x10
+    HitData hitData;   // 0x20
+    SpellItem* pMeleeImpactEffect;   // 0x100
+    float fActionPointCost;   // 0x108
+    float fMinActionTime;   // 0x10c
+    float fActionExecuteDelay;   // 0x110
+    float fFakeShotFrequency;   // 0x114
+    float fDamageMult;   // 0x118
+    unsigned int uiLoadedAmmoCount;   // 0x11c
+    unsigned char ucFireShots;   // 0x120
+    bool bStranger : 1;   // 0x121
+    bool bParalyzingPalm : 1;
+    bool bLeftHandCast : 1;
+    bool bExecuteAction : 1;
+    bool bActionExecuteSuccess : 1;
+    bool bNextShotCausesCritical : 1;
+    bool bSpendCriticalCharge : 1;
+    bool bAttackChanceHit : 1;
+    bool bShotFired : 1;   // 0x122
+    bool bCriticalAttack : 1;
+    bool bSyncedAnim : 1;
+    bool bAttemptChain : 1;
+    bool bAllowWarp : 1;
+    bool bMeleeSneakAttack : 1;
+};
+
+static_assert(sizeof(DamageImpactData) == 0x40, "DamageImpactData layout");
+static_assert(sizeof(HitData) == 0xe0, "HitData layout");
+static_assert(sizeof(VATSCommand) == 0x130, "VATSCommand layout");
+
+// src: PC_PDB_2019 0x140fdf800
+VATSCommand::VATSCommand()
+{
+    bStranger = false;
+    bParalyzingPalm = false;
+    bLeftHandCast = false;
+    bExecuteAction = false;
+    bActionExecuteSuccess = false;
+    eAction = ActionPoints::ACTION_COUNT;
+    // Q14: the target handle is cleared through memset so that the store stands on its own: written as a plain
+    // member store the compiler would carry the flag assignments above over it and fold them with ucFireShots
+    // into one word store
+    memset(&hTarget, 0, sizeof(hTarget));
+    bNextShotCausesCritical = false;
+    bSpendCriticalCharge = false;
+    bAttackChanceHit = true;
+    fActionPointCost = 0.0f;
+    fMinActionTime = 0.0f;
+    bShotFired = false;
+    bCriticalAttack = false;
+    bSyncedAnim = false;
+    bAttemptChain = true;
+    bAllowWarp = false;
+    bMeleeSneakAttack = false;
+    fActionExecuteDelay = 0.0f;
+    fFakeShotFrequency = 0.0f;
+    fDamageMult = 1.0f;
+    uiLoadedAmmoCount = 0;
+    ucFireShots = 0;
+    eLimb = BGSBodyPartDefs::LIMB_NONE;
+    pMeleeImpactEffect = 0;
+}
+}   // namespace ns_VATSCommand_ctor
+#pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
 // @f4 0x140fdf8a0
-namespace ns_VATSCommand_ctor_VATSCommand {
+namespace ns_VATSCommand_ctor_2 {
 struct RefObj_fdf8a0 {
     void* vtbl;
     long refCount;
@@ -77,12 +318,12 @@ struct NiPointer {
     }
 };
 
-extern "C" void HitData_ctor_HitData(void* dst, const void* src);
+extern "C" void HitData_ctor_2(void* dst, const void* src);
 
 struct SubObj20 {
     uint8_t unk00[0xE0];
     SubObj20(const SubObj20& rhs) {
-        HitData_ctor_HitData(this, &rhs);
+        HitData_ctor_2(this, &rhs);
     }
 };
 
@@ -151,7 +392,7 @@ VATSCommand::VATSCommand(const VATSCommand& rhs)
     , c4(rhs.c4)
     , c5(rhs.c5) {
 }
-}   // namespace ns_VATSCommand_ctor_VATSCommand
+}   // namespace ns_VATSCommand_ctor_2
 
 // @f4 0x140fdfa90
 namespace ns_VATSCommand_dtor {
@@ -186,7 +427,7 @@ extern "C" void VATSCommand_dtor(Object* self)
 // @f4 0x140fdfb40
 namespace ns_VATS_ctor {
 class VATS;
-extern VATS *BSTSingletonSDMBase_pinstanceS_57;
+extern VATS *BSTSingletonSDMBase_pinstanceS_VATS;
 template <class T> struct BSTSingletonSDMOpStaticBuffer {};
 template <class T, class Storage> struct BSTSDMTraits {
   typedef T Value;
@@ -195,7 +436,7 @@ template <class Traits>
 struct BSTSingletonSDMBase : Traits, BSTSingletonSDMOpStaticBuffer<typename Traits::Value> {};
 template <class T, class Buffer>
 struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Buffer> > {
-  BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_57 = static_cast<T *>(this); }
+  BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_VATS = static_cast<T *>(this); }
 };
 template <class T> struct BSTEventSource;
 template <class T> class BSTEventSink {
@@ -338,17 +579,17 @@ extern const unsigned char BSTEventSink_WeaponFiredEvent_vftable[];
 extern const unsigned char BSTEventSink_TESHitEvent_vftable[];
 extern const unsigned char BSTEventSink_ProjectileBeginUpdateEvent_vftable[];
 extern const unsigned char BSTEventSink_TESDeathEvent_vftable[];
-extern const unsigned char VATS_vftable[];
-extern const unsigned char VATS_vftable_2[];
-extern const unsigned char VATS_vftable_3[];
-extern const unsigned char VATS_vftable_4[];
+extern const unsigned char VATS_vftable_WeaponFiredEvent[];
+extern const unsigned char VATS_vftable_ProjectileBeginUpdateEvent[];
+extern const unsigned char VATS_vftable_TESHitEvent[];
+extern const unsigned char VATS_vftable_TESDeathEvent[];
 extern unsigned char bVATSCriticalDeathPlayback_2[];
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_57;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_VATS;
 
 void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(void* p);
 void VATS_ClearCommandList(void* self);
 void VATSCameraContext_ClearContext(void* ctx);
-void BSTArray_DestructItems_VATS_2(void* array, unsigned int start, unsigned int count);
+void BSTArray_DestructItems_VATSCommand(void* array, unsigned int start, unsigned int count);
 void BSTArrayBase_dtor(void* p);
 void BSTArrayHeapAllocator_Deallocate(void* p);
 void BSTArrayHeapAllocator_dtor(void* p);
@@ -396,10 +637,10 @@ struct VATSObject {
 void VATS_dtor(VATSObject* self)
 {
     // Install this class's event-sink vtables.
-    self->weaponFiredVtable = (void*)&VATS_vftable;
-    self->projectileBeginVtable = (void*)&VATS_vftable_2;
-    self->hitVtable = (void*)&VATS_vftable_3;
-    self->deathVtable = (void*)&VATS_vftable_4;
+    self->weaponFiredVtable = (void*)&VATS_vftable_WeaponFiredEvent;
+    self->projectileBeginVtable = (void*)&VATS_vftable_ProjectileBeginUpdateEvent;
+    self->hitVtable = (void*)&VATS_vftable_TESHitEvent;
+    self->deathVtable = (void*)&VATS_vftable_TESDeathEvent;
 
     SettingHandlerMap_UninstallSettingHandler((void*)&bVATSCriticalDeathPlayback_2, (void*)&VATSUtils_OnINIChange);
     VATS_ClearCommandList(self);
@@ -474,7 +715,7 @@ void VATS_dtor(VATSObject* self)
     // Destroy the command array.
     if (self->commandsData != nullptr)
     {
-        BSTArray_DestructItems_VATS_2(&self->commandsData, 0, self->commandsSize);
+        BSTArray_DestructItems_VATSCommand(&self->commandsData, 0, self->commandsSize);
         BSTArrayHeapAllocator_Deallocate(&self->commandsData);
         self->commandsSize = 0;
     }
@@ -487,7 +728,7 @@ void VATS_dtor(VATSObject* self)
     self->projectileBeginVtable = (void*)&BSTEventSink_ProjectileBeginUpdateEvent_vftable;
     self->weaponFiredVtable = (void*)&BSTEventSink_WeaponFiredEvent_vftable;
 
-    BSTSingletonSDMBase_pinstanceS_57 = 0;
+    BSTSingletonSDMBase_pinstanceS_VATS = 0;
 }
 }   // namespace ns_VATS_dtor
 
@@ -1180,7 +1421,7 @@ struct ObjectRefPointer
 {
     TESObjectREFR* object;
 
-    ObjectRefPointer& NiPointer_Actor_operator_assign_Actor(TESObjectREFR* ref);
+    ObjectRefPointer& NiPointer_Actor_operator_assign_BGSProcedureRange(TESObjectREFR* ref);
 };
 
 struct RefTracker
@@ -1195,7 +1436,7 @@ struct RefTracker
 void RefTracker::VATS_InitVATSActor(TESObjectREFR* candidate)
 {
     if (!ref.object && candidate && *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(candidate) + 0xe0) == VATSMysteriousStranger_pForm)
-        ref.NiPointer_Actor_operator_assign_Actor(candidate);
+        ref.NiPointer_Actor_operator_assign_BGSProcedureRange(candidate);
 }
 }   // namespace ns_VATS_InitVATSActor
 
@@ -1263,7 +1504,7 @@ void VATS::ClearVATSActors()
 
 // @f4 0x140fe0d30
 namespace ns_VATS_GetPlayerDamageTakenMult {
-extern "C" void* BSTSingletonSDMBase_pinstanceS_26;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" float fVATSPlayerDamageMult_uValue_str;
 extern "C" float fVATSPlayerMenuDamageMult_uValue_str;
 extern "C" float real_3f800000;
@@ -1280,7 +1521,7 @@ extern "C" float VATS_GetPlayerDamageTakenMult(Cls* self)
     if (self->f40 != 0) {
         return fVATSPlayerDamageMult_uValue_str;
     }
-    void* rbx = BSTSingletonSDMBase_pinstanceS_26;
+    void* rbx = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     void* rax = InterfaceStrings_QVATSMenu();
     if (UI_GetMenuOpen_BSFixedString(rbx, rax)) {
         return fVATSPlayerMenuDamageMult_uValue_str;
@@ -1847,7 +2088,7 @@ public:
 class Projectile;
 
 // PlayerCamera singleton instance (pinstanceS).
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 // NiPoint3 global, initialized data: { FLT_MAX, FLT_MAX, FLT_MAX }.
 extern NiPoint3 NiPoint3_INFINITY_POINT3;
 
@@ -1892,7 +2133,7 @@ void VATS::UpdateFollowCameraLocation(Projectile* apProjectile) {
         const NiPointer<Projectile>& spProjectile = spFirstProjectile ? spFirstProjectile : spLastProjectile;
         if (spProjectile && spProjectile == apProjectile) {
             pShot->Update(fVATSPlaybackTimer, NiPoint3_INFINITY_POINT3);
-            BSTSingletonSDMBase_pinstanceS_6->UpdateCamera();
+            BSTSingletonSDMBase_pinstanceS_PlayerCamera->UpdateCamera();
         }
     }
 }
@@ -2030,13 +2271,13 @@ struct ItemArray
 };
 
 void VATSUtils_StopCommandAction(Item* item, void* target) throw();
-void BSTArray_DestructItems_VATS_2(ItemArray* array, uint32_t first, uint32_t count) throw();
+void BSTArray_DestructItems_VATSCommand(ItemArray* array, uint32_t first, uint32_t count) throw();
 
 inline void ItemArray::Clear() throw()
 {
     if (data)
     {
-        BSTArray_DestructItems_VATS_2(this, 0, size);
+        BSTArray_DestructItems_VATSCommand(this, 0, size);
         size = 0;
     }
 }
@@ -2314,7 +2555,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Allocate(void*, int, int, unsigned char);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* NiPointLight_ctor(void*);
-Object2* ShadowSceneNode_AddLight_NiLight_bool(void*, void*, unsigned char);
+Object2* ShadowSceneNode_AddLight_NiLight(void*, void*, unsigned char);
 
 void VATS_CreateVATSLight(Object* apArg1)
 {
@@ -2335,7 +2576,7 @@ void VATS_CreateVATSLight(Object* apArg1)
         {
             value5 = 0;
         }
-        Object2* result4 = (Object2*)(ShadowSceneNode_AddLight_NiLight_bool(BSShaderManager_St, value5, 1));
+        Object2* result4 = (Object2*)(ShadowSceneNode_AddLight_NiLight(BSShaderManager_St, value5, 1));
         if ((void*)apArg1->m78 != (void*)result4)
         {
             Object3* value8 = apArg1->m78;
@@ -2402,7 +2643,7 @@ void VATS_DestroyVATSLight(uint64_t arg1)
 }   // namespace ns_VATS_DestroyVATSLight
 
 // @f4 0x140fe5290
-namespace ns_VATS_ProcessEvent_WeaponFiredEvent_BSTEventSource_WeaponFiredEvent {
+namespace ns_VATS_ProcessEvent_WeaponFiredEvent {
 class Actor;
 class TESImageSpaceModifier;
 class NiAVObject;
@@ -2480,13 +2721,13 @@ extern Actor *TESObjectREFR_pPlayerRefr;
 extern TESImageSpaceModifier *VATSApplyCriticalImageSpaceModifier_pForm;
 extern bool VATS_GetCurrentAction(VATS const *self, void *aspCommand);
 extern bool ActionPoints_IsAttackAction(int aeAction);
-extern void SpendCriticalCharge_void();
+extern void SpendCriticalCharge();
 extern class ImageSpaceModifierInstanceForm *
 ImageSpaceModifierInstanceForm_Trigger(class TESImageSpaceModifier *apMod, float afStrength,
               class NiAVObject *apTarget);
 extern void VATS_SetFirstProjectile(VATS *self, void *aspProjectile);
 extern void VATS_SetLastProjectile(VATS *self, void *aspProjectile);
-extern void IncreaseCriticalCharge_void();
+extern void IncreaseCriticalCharge_VATS();
 extern void VATSUtils_StopCommandAction(class VATSCommand const &arCommand,
                           class Actor &arActor);
 extern void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(class VATSCommand *apPtr);
@@ -2515,7 +2756,7 @@ BSEventNotifyControl VATS::ProcessEvent(const WeaponFiredEvent &arEvent,
         shots.data[0]->flags |= 0x1000;
         if (arEvent.shooter == TESObjectREFR_pPlayerRefr) {
           if (command->flags & 64)
-            SpendCriticalCharge_void();
+            SpendCriticalCharge();
           ImageSpaceModifierInstanceForm *im =
               ImageSpaceModifierInstanceForm_Trigger(VATSApplyCriticalImageSpaceModifier_pForm, 1.0f, 0);
           if (im)
@@ -2529,7 +2770,7 @@ BSEventNotifyControl VATS::ProcessEvent(const WeaponFiredEvent &arEvent,
       if (spVATSAttacker == TESObjectREFR_pPlayerRefr && !(command->playbackFlags & 1) &&
           !(command->playbackFlags & 2) && (command->flags & 128) &&
           (command->flags & 16))
-        IncreaseCriticalCharge_void();
+        IncreaseCriticalCharge_VATS();
       if (!shots.data[0]->HasFlag(17)) {
         if (command->shotsRemaining)
           --command->shotsRemaining;
@@ -2543,10 +2784,10 @@ BSEventNotifyControl VATS::ProcessEvent(const WeaponFiredEvent &arEvent,
   }
   return Continue;
 }
-}   // namespace ns_VATS_ProcessEvent_WeaponFiredEvent_BSTEventSource_WeaponFiredEvent
+}   // namespace ns_VATS_ProcessEvent_WeaponFiredEvent
 
 // @f4 0x140fe5510
-namespace ns_VATS_ProcessEvent_VATS {
+namespace ns_VATS_ProcessEvent_ProjectileBeginUpdateEvent {
 struct SceneNode;
 struct Reference;
 
@@ -2623,7 +2864,7 @@ uint32_t VATS_ProcessEvent(SceneObserver* observer, Reference* const& loadedRefe
     }
     return 0;
 }
-}   // namespace ns_VATS_ProcessEvent_VATS
+}   // namespace ns_VATS_ProcessEvent_ProjectileBeginUpdateEvent
 
 // @f4 0x140fe5c40
 namespace ns_VATS_SaveGame {
@@ -2700,12 +2941,353 @@ void VATS_LoadGame(Component* component, LoadStream* stream)
 }
 }   // namespace ns_VATS_LoadGame
 
+// @f4 0x140fe5d50
+#pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
+namespace ns_VATS_FreeHeadAction {
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+
+class Actor;
+class BSLight;
+class Projectile;
+class TESIdleForm;
+class TESObjectREFR;
+class VATSCameraContext;
+class VATSCommand;
+class WeaponFiredEvent;
+class ProjectileBeginUpdateEvent;
+class TESHitEvent;
+class TESDeathEvent;
+
+// src: modding community, intrusive pointer policies
+struct BSTSmartPointerIntrusiveRefCount
+{
+    template <class T>
+    static __forceinline void Release(T* object)
+    {
+        if (object)
+            object->DecRefCount();
+    }
+};
+
+template <class T, class RefCountPolicy>
+class BSTSmartPointer
+{
+public:
+    T* operator->() const { return pointer; }
+    T& operator*() const { return *pointer; }
+
+    __forceinline ~BSTSmartPointer() { RefCountPolicy::Release(pointer); }
+
+    T* pointer;
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    ~NiPointer() throw() { if (pointer) pointer->DecRefCount(); }
+
+    T* pointer;
+};
+
+typedef BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> VATSCommandPtr;
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
+
+// src: PC_PDB_2019 ActionPoints::Action
+namespace ActionPoints
+{
+    enum Action
+    {
+        kReload = 5,
+        kReloadAlternate = 11
+    };
+}
+
+// src: PC_PDB_2019 HitData methods and VATS command link
+class HitData
+{
+public:
+    ~HitData() throw(); // Q14: Original has no unwind cleanup for the command release.
+    void ClearVATSCommand();
+
+    float hitPositionX;
+    float hitPositionY;
+    float hitPositionZ;
+    float hitDirectionX;
+    float hitDirectionY;
+    float hitDirectionZ;
+    uint32_t aggressor;
+    uint32_t target;
+    uint32_t source;
+    const void* weapon;
+    const void* weaponInstance;
+    const void* criticalEffect;
+    const void* damageTypes;
+    const void* attackData;
+    const void* hitMaterial;
+    float healthDamage;
+    float totalDamage;
+    float physicalDamage;
+    float stagger;
+    float sneakAttackMultiplier;
+    float bonusHealthDamageMultiplier;
+    uint32_t flags;
+    float reflectedDamage;
+    VATSCommandPtr vatsCommand;
+    const void* unk80;
+    const void* unk88;
+    const void* unk90;
+    const void* unk98;
+    const void* unkA0;
+    const void* unkA8;
+    const void* unkB0;
+    const void* unkB8;
+    const void* unkC0;
+    const void* unkC8;
+    const void* unkD0;
+    const void* unkD8;
+};
+
+static_assert(offsetof(HitData, vatsCommand) == 0x78, "HitData::vatsCommand offset");
+static_assert(sizeof(HitData) == 0xE0, "HitData size");
+
+// src: PC_PDB_2019 VATSCommand; fields verified from VATSCommand::VATSCommand and SetupReloadCommand
+class VATSCommand
+{
+public:
+    ~VATSCommand() throw() {}
+    __forceinline void DecRefCount()
+    {
+        if (refCount == 2 && hitData.vatsCommand.pointer == this)
+            hitData.ClearVATSCommand();
+        if (_InterlockedDecrement(&refCount) == 0) {
+            this->~VATSCommand();
+            MemoryManager::Instance().Deallocate(this, false);
+        }
+    }
+
+    long refCount;
+    ActionPoints::Action actionType;
+    ObjectRefHandle targetHandle;
+    int32_t bodyPartIndex;
+    NiPointer<NiRefObject> targetNode;
+    const void* unk18;
+    HitData hitData;
+    const void* unk100;
+    float actionPointsCost;
+    float unk10C;
+    const void* unk110;
+    float damageMultiplier;
+    float unk11C;
+    uint8_t attackCount;
+};
+
+static_assert(offsetof(VATSCommand, actionType) == 0x04, "VATSCommand::actionType offset");
+static_assert(offsetof(VATSCommand, targetHandle) == 0x08, "VATSCommand::targetHandle offset");
+static_assert(offsetof(VATSCommand, targetNode) == 0x10, "VATSCommand::targetNode offset");
+static_assert(offsetof(VATSCommand, hitData) == 0x20, "VATSCommand::hitData offset");
+static_assert(offsetof(VATSCommand, attackCount) == 0x120, "VATSCommand::attackCount offset");
+
+// src: PC_PDB_2019 ActionPoints::IsMeleeAttackAction (0x140699520)
+extern "C" bool ActionPoints_IsAttackAction(ActionPoints::Action actionType);
+
+namespace VATSUtils
+{
+    // src: PC_PDB_2019 0x140fe85b0
+    void StopCommandAction(const VATSCommand& command, Actor& attacker);
+}
+
+// src: reasoned name for the stateless command removal predicate (lambda in VATS::FreeHeadAction)
+struct InvalidCommandPredicate
+{
+    bool operator()(const VATSCommandPtr& command) const
+    {
+        return command.pointer == nullptr;
+    }
+};
+
+// src: PC_PDB_2019 BSTArrayIterator
+template <class T>
+struct BSTArrayIterator
+{
+    T* pointer;
+
+    T& operator*() const { return *pointer; }
+    T* operator->() const { return pointer; }
+    bool operator==(const BSTArrayIterator& other) const { return pointer == other.pointer; }
+    bool operator!=(const BSTArrayIterator& other) const { return pointer != other.pointer; }
+    BSTArrayIterator& operator--()
+    {
+        --pointer;
+        return *this;
+    }
+};
+
+// src: PC_PDB_2019 BSTArray members and layout
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    typedef BSTArrayIterator<T> Iterator;
+
+    bool empty() const { return size == 0; }
+    T* GetData() const { return static_cast<T*>(this->data); }
+    T& operator[](uint32_t index) { return GetData()[index]; }
+
+    Iterator rbegin()
+    {
+        Iterator it;
+        it.pointer = empty() ? nullptr : GetData() + (size - 1);
+        return it;
+    }
+
+    Iterator rend()
+    {
+        Iterator it;
+        it.pointer = empty() ? nullptr : GetData() - 1;
+        return it;
+    }
+
+    void Remove(uint32_t index, uint32_t count);
+
+    __forceinline void RemoveRange(uint32_t index, uint32_t count)
+    {
+        if (count == size) {
+            if (GetData()) {
+                DestructItems(0, size);
+                size = 0;
+            }
+        } else {
+            for (uint32_t i = 0; i < count; ++i)
+                GetData()[index + i].~T();
+            MoveItems(GetData(), index, index + count, size - (index + count), sizeof(T));
+            size -= count;
+        }
+    }
+
+    __forceinline Iterator RRemoveAt(Iterator it)
+    {
+        uint32_t index = static_cast<uint32_t>(it.pointer - GetData());
+        Remove(index, 1);
+        Iterator result;
+        result.pointer = empty() ? nullptr : GetData() + (index - 1);
+        return result;
+    }
+
+    // Q14: Stand-in body for BSTArray::ConditionalRemove<lambda> (0x140fe9d40), a header
+    // template defined in VATS.cpp whose body the compiler inspects to see the empty
+    // predicate is untouched, keeping the second home slot free for saved registers.
+    void ConditionalRemove(const InvalidCommandPredicate& predicate, bool fastRemove)
+    {
+        T* it = empty() ? nullptr : GetData();
+        while (it != (empty() ? nullptr : GetData() + size)) {
+            if (predicate(*it)) {
+                uint32_t idx = static_cast<uint32_t>(it - GetData());
+                if (fastRemove) {
+                    Remove(idx, 1);
+                    Remove(idx, 1);
+                } else {
+                    RemoveRange(idx, 1);
+                }
+                it = empty() ? nullptr : GetData() + idx;
+            } else {
+                ++it;
+            }
+        }
+    }
+
+private:
+    friend class VATS;
+
+    void DestructItems(uint32_t index, uint32_t count);
+};
+
+typedef BSTArray<VATSCommandPtr, BSTArrayHeapAllocator> VATSCommandArray;
+
+// src: PC_PDB_2019 VATS layout
+class VATS :
+    public BSTEventSink<WeaponFiredEvent>,
+    public BSTEventSink<ProjectileBeginUpdateEvent>,
+    public BSTEventSink<TESHitEvent>,
+    public BSTEventSink<TESDeathEvent>,
+    public BSTSingletonSDM<VATS, BSTSingletonSDMOpStaticBuffer>
+{
+protected:
+    void FreeHeadAction();
+
+    enum VATS_MODE_ENUM : uint32_t;
+    VATSCommandArray CommandsA;
+    VATS_MODE_ENUM eMode;
+    VATSCameraContext& rCameraContext;
+    float fCastingAfterKillDelay;
+    NiPointer<Projectile> spFirstProjectile;
+    NiPointer<Projectile> spLastProjectile;
+    float fFakeShotCounter;
+    TESIdleForm* pMeleeAttack;
+    NiPointer<BSLight> spVATSLight;
+    int iKillCount;
+    float fMagicTimeSlowdown;
+    float fPlayerMagicTimeSlowdown;
+    NiPointer<TESObjectREFR> spVATSTarget;
+    NiPointer<Actor> spVATSAttacker;
+    NiPointer<Actor> spStranger;
+    NiPointer<Projectile> spPredictionProjectile;
+    VATSCommandPtr spReloadCommand;
+    VATSCommandPtr spSightedCommand;
+    float fVATSPlaybackTimer;
+    float fVATSCommandTimer;
+    bool bProjectileNearTarget;
+    bool bApplyCritical;
+    bool bFirstAttackExecuted;
+    bool bFirstAttackFired;
+    bool bReadyForShutdown;
+    bool bWantsStranger;
+    BSSpinLock kSpinLock;
+};
+
+// src: PC_PDB_2019 0x140fe5d50
+void VATS::FreeHeadAction()
+{
+    if (!CommandsA.empty()) {
+        if (spVATSAttacker.pointer && ActionPoints_IsAttackAction(CommandsA[0]->actionType)) {
+            const VATSCommand& command = *CommandsA[0];
+            if (command.attackCount > 0)
+                VATSUtils::StopCommandAction(command, *spVATSAttacker.pointer);
+        }
+
+        CommandsA.RemoveRange(0, 1);
+
+        const InvalidCommandPredicate predicate;
+        CommandsA.ConditionalRemove(predicate, false);
+
+        ObjectRefHandle lastTargetHandle;
+        VATSCommandArray::Iterator command = CommandsA.rbegin();
+        while (command != CommandsA.rend()) {
+            if ((*command)->actionType == ActionPoints::kReload ||
+                (*command)->actionType == ActionPoints::kReloadAlternate) {
+                if (command == CommandsA.rbegin()) {
+                    command = CommandsA.RRemoveAt(command);
+                    continue;
+                }
+                (*command)->targetHandle = lastTargetHandle;
+            } else {
+                lastTargetHandle = (*command)->targetHandle;
+            }
+            --command;
+        }
+
+        fVATSCommandTimer = 0.0f;
+    }
+}
+}   // namespace ns_VATS_FreeHeadAction
+#pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
+
 // @f4 0x140fe6220
 namespace ns_VATS_EvaluateCommand {
 uint64_t ActionPoints_IsAttackAction(uint32_t);
 uint64_t HitData_ClearData(uint64_t);
 uint64_t ActionPoints_IsMeleeAttackAction(uint32_t);
-uint64_t HitData_InitializeHitData_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount(uint64_t, uint64_t);
+uint64_t HitData_InitializeHitData_BSTSmartPointer(uint64_t, uint64_t);
 uint64_t Actor_GetAttackDataMap(uint64_t);
 uint64_t BGSAttackDataMap_GetBestAttackData(uint64_t, uint64_t);
 uint64_t HitData_SetAttackData(uint64_t, uint64_t);
@@ -2756,7 +3338,7 @@ void VATS_EvaluateCommand(uint64_t arg1, uint64_t arg2)
                 }
             }
             const uint64_t value1561 = *reinterpret_cast<const uint64_t*>(arg2);
-            HitData_InitializeHitData_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount((value1561 + 0x20), arg2);
+            HitData_InitializeHitData_BSTSmartPointer((value1561 + 0x20), arg2);
             const uint64_t value1711 = *reinterpret_cast<const uint64_t*>(arg2);
             const uint8_t value1741 = *reinterpret_cast<const uint8_t*>(value1711 + 0x121);
             if (!((value1741 & 1) == 0)) {
@@ -2835,7 +3417,7 @@ struct ReferenceOwner
 
 void Projectile_Kill(ObjectReference* reference);
 uint32_t* TESObjectREFR_GetHandle(ObjectReference* reference, uint32_t* handle);
-void DeferredDeleter_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(const uint32_t* handle);
+void DeferredDeleter_Add_BSPointerHandle(const uint32_t* handle);
 
 void VATS_KillPredictionProjectile(ReferenceOwner* owner)
 {
@@ -2844,7 +3426,7 @@ void VATS_KillPredictionProjectile(ReferenceOwner* owner)
         Projectile_Kill(owner->reference);
         {
             uint32_t handle;
-            DeferredDeleter_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(TESObjectREFR_GetHandle(owner->reference, &handle));
+            DeferredDeleter_Add_BSPointerHandle(TESObjectREFR_GetHandle(owner->reference, &handle));
         }
 
         if (owner->reference)
@@ -3088,7 +3670,7 @@ unsigned char ActionPoints_IsAttackAction(int);
 unsigned char ActionPoints_IsMeleeAttackAction(int);
 int Actor_RequestDetectionLevel(__int64, __int64, int);
 __int64 Actor_GetActionCostActorValue(__int64);
-__int64 QVATSCommandSource_void();
+__int64 QVATSCommandSource();
 void BSTEventSource_VATSCommand_Notify(__int64, __int64);
 
 void VATS_ExecuteCommandAction(__int64 obj, __int64 obj2, __int64 obj3, __int64 obj4)
@@ -3122,7 +3704,7 @@ void VATS_ExecuteCommandAction(__int64 obj, __int64 obj2, __int64 obj3, __int64 
                 }
             }
             ((Callback2)*(__int64*)((char*)*(__int64*)((char*)obj2 + 0x58) + 0x30))(obj2 + 88, 2, Actor_GetActionCostActorValue(obj2), -*(float*)((char*)obj3 + 0x108));
-            BSTEventSource_VATSCommand_Notify(QVATSCommandSource_void(), obj3);
+            BSTEventSource_VATSCommand_Notify(QVATSCommandSource(), obj3);
         }
     }
 }
@@ -3131,40 +3713,40 @@ void VATS_ExecuteCommandAction(__int64 obj, __int64 obj2, __int64 obj3, __int64 
 // @f4 0x140fe70a0
 namespace ns_VATSEvents_RegisterForModeChange {
 extern unsigned tls_index;                // _tls_index  // src: PDB 1.10.155
-extern __declspec(thread) int etMemContextS_2;  // thread-local mode change marker // src: PDB 1.10.155
+extern __declspec(thread) int etMemContextS;  // thread-local mode change marker // src: PDB 1.10.155
 
-extern void* QModeChangeSource_void(void);
+extern void* QModeChangeSource(void);
 extern void BSTEventSource_VATSEvents_ModeChange_RegisterSink(void* source, void* arSink);
 
 // VATSEvents::RegisterForModeChange  // src: PDB 1.10.155
 void VATSEvents_RegisterForModeChange(void* arSink)
 {
     // Save old TLS marker value
-    int saved = etMemContextS_2;
+    int saved = etMemContextS;
     // Set new marker value
-    etMemContextS_2 = 0x66;
+    etMemContextS = 0x66;
 
-    void* source = QModeChangeSource_void();
+    void* source = QModeChangeSource();
     BSTEventSource_VATSEvents_ModeChange_RegisterSink(source, arSink);
 
     // Restore old marker value
-    etMemContextS_2 = saved;
+    etMemContextS = saved;
 }
 }   // namespace ns_VATSEvents_RegisterForModeChange
 
 // @f4 0x140fe7230
-namespace ns_lambda_de806727_operator_call {
+namespace ns_VATS_lambda_de806727_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* target);
 
-int32_t lambda_de806727_operator_call(void** owner)
+int32_t VATS_lambda_de806727_operator_call(void** owner)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*owner);
     return true;
 }
-}   // namespace ns_lambda_de806727_operator_call
+}   // namespace ns_VATS_lambda_de806727_operator_call
 
 // @f4 0x140fe7260
-namespace ns_lambda_39b21644_operator_call {
+namespace ns_VATS_lambda_39b21644_operator_call {
 struct VisitedItem;
 
 struct ItemVisitor {
@@ -3174,12 +3756,12 @@ struct ItemVisitor {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);
 
 // src: reasoned name (visitor callback: processes the held item and continues)
-int lambda_39b21644_operator_call(ItemVisitor* visitor)
+int VATS_lambda_39b21644_operator_call(ItemVisitor* visitor)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(visitor->item);
     return 1;
 }
-}   // namespace ns_lambda_39b21644_operator_call
+}   // namespace ns_VATS_lambda_39b21644_operator_call
 
 // @f4 0x140fe72b0
 namespace ns_QModeChangeSource {
@@ -3209,7 +3791,7 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* QModeChangeSource_void()
+EventSource* QModeChangeSource()
 {
 	if (!(S20_VATS & 1))
 	{
@@ -3255,7 +3837,7 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* QVATSCommandSource_void()
+EventSource* QVATSCommandSource()
 {
 	if (!(S21_VATS & 1))
 	{
@@ -3282,14 +3864,14 @@ struct IntPairArgument {
 };
 
 class PairHandler;
-PairHandler* QModeChangeSource_void();                                          // the handler
+PairHandler* QModeChangeSource();                                          // the handler
 void BSTEventSource_VATSEvents_ModeChange_Notify(PairHandler* handler, IntPairArgument* argument);   // takes the pair
 
-// src: the function's name is not known. Passes the two arguments, as a pair, to the handler from QModeChangeSource_void.
+// src: the function's name is not known. Passes the two arguments, as a pair, to the handler from QModeChangeSource.
 void NotifyModeChange(int32_t first, int32_t second)
 {
     IntPairArgument argument = { first, second };
-    BSTEventSource_VATSEvents_ModeChange_Notify(QModeChangeSource_void(), &argument);
+    BSTEventSource_VATSEvents_ModeChange_Notify(QModeChangeSource(), &argument);
 }
 }   // namespace ns_NotifyModeChange
 
@@ -3297,13 +3879,13 @@ void NotifyModeChange(int32_t first, int32_t second)
 namespace ns_NotifyVATSCommand {
 struct Object;
 struct Owner;
-Owner* QVATSCommandSource_void(Object* object);
+Owner* QVATSCommandSource(Object* object);
 void BSTEventSource_VATSCommand_Notify(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
 void NotifyVATSCommand(Object* object)
 {
-    BSTEventSource_VATSCommand_Notify(QVATSCommandSource_void(object), object);
+    BSTEventSource_VATSCommand_Notify(QVATSCommandSource(object), object);
 }
 }   // namespace ns_NotifyVATSCommand
 
@@ -3564,7 +4146,7 @@ namespace VATSUtils
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern BGSDeferredPathHelper VATSUtils_DeferredPathHelper;
 extern bool VATSUtils_bWaitingForPath;
 extern const float real_42800000;
@@ -3576,7 +4158,7 @@ extern NiPoint3 VATSUtils_DeferredPathLoc;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, unsigned int* initFence) throw();
 void* MemoryManager_Allocate(MemoryManager* manager, uint64_t size, uint32_t alignment, bool aligned) throw();
-BSPathingRequest* PathingRequest_ctor_void(void* requestMemory) throw();
+BSPathingRequest* PathingRequest_ctor(void* requestMemory) throw();
 
 // src: PC_PDB_2019 0x140fe7bb0
 bool VATSUtils::SetupDeferredPath(const NiPointer<Actor>& aspVATSAttacker,
@@ -3590,7 +4172,7 @@ bool VATSUtils::SetupDeferredPath(const NiPointer<Actor>& aspVATSAttacker,
         targetPos.x = aspVATSTarget->position.x;
         targetPos.y = aspVATSTarget->position.y;
         targetPos.z = fnavmeshZ;
-        BSPathingLocation goalLocation = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(targetPos, aspVATSTarget.get());
+        BSPathingLocation goalLocation = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(targetPos, aspVATSTarget.get());
 
         TESObjectREFR* target = aspVATSTarget.get();
         Actor* targetActor = target->formType == kActorReference ? static_cast<Actor*>(target) : 0;
@@ -3611,7 +4193,7 @@ bool VATSUtils::SetupDeferredPath(const NiPointer<Actor>& aspVATSAttacker,
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
         void* requestMemory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x140, 0, false);
-        BSTSmartPointer<BSPathingRequest> bsspRequest(requestMemory ? PathingRequest_ctor_void(requestMemory) : 0);
+        BSTSmartPointer<BSPathingRequest> bsspRequest(requestMemory ? PathingRequest_ctor(requestMemory) : 0);
         aspVATSAttacker->BuildRequest(BSTSmartPointer<BSPathingRequest>(bsspRequest),
                                      goalLocation, VATSUtils_fDesiredWarpRadius, 0, false);
 
@@ -3889,15 +4471,15 @@ struct Localm18
 	char pad0c[0x4];
 };
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_3;
-unsigned char Pathing_FindSafeStraightLinePathPoint_TESObjectREFR_TESObjectREFR_float_NiPoint3(unsigned __int64, Type3_0*, Type1_0*, float, void*);
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Pathing;
+unsigned char Pathing_FindSafeStraightLinePathPoint_TESObjectREFR(unsigned __int64, Type3_0*, Type1_0*, float, void*);
 void Actor_SetHeading_TESObjectREFR(Type3_0*, Type1_0*);
 void Actor_SettleActorAtLocation(Type3_0*);
 
 void VATSUtils_ApplyPathStraightLine(Object* apThis, Arg1* apArg1, float afArg2)
 {
 	Localm18 kLocalm18;
-	unsigned char r0 = Pathing_FindSafeStraightLinePathPoint_TESObjectREFR_TESObjectREFR_float_NiPoint3(BSTSingletonSDMBase_pinstanceS_3, apThis->p0, apArg1->p0, afArg2, &kLocalm18);
+	unsigned char r0 = Pathing_FindSafeStraightLinePathPoint_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_Pathing, apThis->p0, apArg1->p0, afArg2, &kLocalm18);
 	if (!(unsigned char)r0)
 	{
 	Type1_0* v0 = apArg1->p0;
@@ -3939,7 +4521,7 @@ struct Object2
     unsigned char m10; // +0x10
 };
 
-extern Object2* BSTSingletonSDMBase_pinstanceS_57;
+extern Object2* BSTSingletonSDMBase_pinstanceS_VATS;
 extern int bVATSCriticalDeathPlayback_uValue_str;
 void TESObjectREFR_Events_RegisterForHit(void*);
 void TESObjectREFR_Events_UnregisterForHit(void*);
@@ -3950,27 +4532,27 @@ void VATSUtils_OnINIChange(Object* apArg1)
     {
         if ((*(unsigned char*)&apArg1->m8) != 0)
         {
-            if (BSTSingletonSDMBase_pinstanceS_57 != 0)
+            if (BSTSingletonSDMBase_pinstanceS_VATS != 0)
             {
-                TESObjectREFR_Events_RegisterForHit(&BSTSingletonSDMBase_pinstanceS_57->m10);
+                TESObjectREFR_Events_RegisterForHit(&BSTSingletonSDMBase_pinstanceS_VATS->m10);
                 return;
             }
-            TESObjectREFR_Events_RegisterForHit(BSTSingletonSDMBase_pinstanceS_57);
+            TESObjectREFR_Events_RegisterForHit(BSTSingletonSDMBase_pinstanceS_VATS);
             return;
         }
-        if (BSTSingletonSDMBase_pinstanceS_57 != 0)
+        if (BSTSingletonSDMBase_pinstanceS_VATS != 0)
         {
-            TESObjectREFR_Events_UnregisterForHit(&BSTSingletonSDMBase_pinstanceS_57->m10);
+            TESObjectREFR_Events_UnregisterForHit(&BSTSingletonSDMBase_pinstanceS_VATS->m10);
             return;
         }
-        TESObjectREFR_Events_UnregisterForHit(BSTSingletonSDMBase_pinstanceS_57);
+        TESObjectREFR_Events_UnregisterForHit(BSTSingletonSDMBase_pinstanceS_VATS);
         return;
     }
 }
 }   // namespace ns_VATSUtils_OnINIChange
 
 // @f4 0x140fe86e0
-namespace ns_lambda_bbf9dfaf_operator_call {
+namespace ns_VATS_lambda_bbf9dfaf_operator_call {
 struct Object;
 struct Object2;
 struct Object3;
@@ -4002,7 +4584,7 @@ struct Object4
 
 void* BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(void*, void*);
 
-bool lambda_bbf9dfaf_operator_call(Object3* apArg1, Object* apArg2)
+bool VATS_lambda_bbf9dfaf_operator_call(Object3* apArg1, Object* apArg2)
 {
     if (((apArg2->m0->m4 != 0xb && apArg2->m0->m4 != 5) && (apArg2->m0->m122 & 1) == 0) && (void*)apArg2->m0 != (void*)apArg1->m0->m0)
     {
@@ -4024,7 +4606,7 @@ bool lambda_bbf9dfaf_operator_call(Object3* apArg1, Object* apArg2)
     }
     return (apArg1->m0->m0 == 0);
 }
-}   // namespace ns_lambda_bbf9dfaf_operator_call
+}   // namespace ns_VATS_lambda_bbf9dfaf_operator_call
 
 // @f4 0x140fe8990
 namespace ns_VATSUtils_CreatePredictionProjectile {
@@ -4036,7 +4618,7 @@ struct PhysicsSystemData;
 class Projectile;
 template <class T> class NiPointer;
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern unsigned char MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -4049,8 +4631,8 @@ extern void* TESObjectREFR_operator_new(size_t size);
 extern Projectile* ArrowProjectile_ctor_ProjectileLaunchData(void* storage, const ProjectileLaunchData* setup);
 extern Projectile* BeamProjectile_ctor(void* storage, const ProjectileLaunchData* setup);
 extern Projectile* MissileProjectile_ctor_ProjectileLaunchData(void* storage, const ProjectileLaunchData* setup);
-extern NiPointer<Projectile>* NiPointer_Projectile_operator_assign_Projectile(NiPointer<Projectile>* pointer, Projectile* projectile);
-extern PhysicsSystemData* hknpPhysicsSystemData_ctor_void(void* storage);
+extern NiPointer<Projectile>* NiPointer_Projectile_operator_assign_TESObjectWEAP(NiPointer<Projectile>* pointer, Projectile* projectile);
+extern PhysicsSystemData* hknpPhysicsSystemData_ctor_CellHfCollision(void* storage);
 extern PhysicsSystem* bhkPhysicsSystem_ctor_hknpPhysicsSystemData(void* storage, PhysicsSystemData* data);
 extern CollisionObject* bhkNPCollisionObject_ctor(void* storage, uint32_t flags, PhysicsSystem* system);
 extern uint32_t Projectile_GetCollisionLayer(Projectile* projectile);
@@ -4062,10 +4644,10 @@ extern PhysicsWorld* TESObjectCELL_GetbhkWorld(void* worldOwner);
 struct AllocationContext {
     int32_t previous;
     void Enter(int32_t category) {
-        previous = etMemContextS_2;
-        etMemContextS_2 = category;
+        previous = etMemContextS;
+        etMemContextS = category;
     }
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 static inline void* Allocate(size_t size, uint32_t alignment, bool aligned) {
@@ -4182,8 +4764,8 @@ struct HavokArrayStorage {
 };
 
 extern void hkArrayUtil_reserveMore(void* allocator, HavokArrayStorage* array, uint32_t elementSize);
-extern void hknpBodyCinfo_ctor_void(void* body);
-extern void hknpMaterial_ctor_void(void* material);
+extern void hknpBodyCinfo_ctor(void* body);
+extern void hknpMaterial_ctor(void* material);
 
 template<class T>
 struct HavokArray {
@@ -4298,13 +4880,13 @@ void VATSUtils::CreatePredictionProjectile(BGSProjectile::BGSProjectileFlags aeM
         case BGSProjectile::kBeam: {
             void* storage = Allocate(0x380, 16, true);
             Projectile* projectile = storage ? BeamProjectile_ctor(storage, &arLaunchData) : 0;
-            NiPointer_Projectile_operator_assign_Projectile(&aspProjectile, projectile);
+            NiPointer_Projectile_operator_assign_TESObjectWEAP(&aspProjectile, projectile);
             aspProjectile.object->RuntimeFlags() |= 1;
             break;
         }
         case BGSProjectile::kArrow: {
             void* storage = TESObjectREFR_operator_new(0x2d0);
-            NiPointer_Projectile_operator_assign_Projectile(&aspProjectile, storage ? ArrowProjectile_ctor_ProjectileLaunchData(storage, &arLaunchData) : 0);
+            NiPointer_Projectile_operator_assign_TESObjectWEAP(&aspProjectile, storage ? ArrowProjectile_ctor_ProjectileLaunchData(storage, &arLaunchData) : 0);
             break;
         }
         }
@@ -4320,10 +4902,10 @@ void VATSUtils::CreatePredictionProjectile(BGSProjectile::BGSProjectileFlags aeM
 
         HavokMemoryRouter* router = static_cast<HavokMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
         void* dataStorage = router->Heap().Allocate(0x78);
-        PhysicsSystemData* data = dataStorage ? hknpPhysicsSystemData_ctor_void(dataStorage) : 0;
+        PhysicsSystemData* data = dataStorage ? hknpPhysicsSystemData_ctor_CellHfCollision(dataStorage) : 0;
         PhysicsBodyInfo* bodySlot = data->bodies.EndSlot();
         if (bodySlot)
-            hknpBodyCinfo_ctor_void(bodySlot);
+            hknpBodyCinfo_ctor(bodySlot);
         PhysicsBodyInfo& body = data->bodies[data->bodies.storage.count++];
         Projectile* projectile = aspProjectile.object;
         const uint32_t layer = projectile->CollisionLayer();
@@ -4334,7 +4916,7 @@ void VATSUtils::CreatePredictionProjectile(BGSProjectile::BGSProjectileFlags aeM
 
         PhysicsMaterial* materialSlot = data->materials.EndSlot();
         if (materialSlot)
-            hknpMaterial_ctor_void(materialSlot);
+            hknpMaterial_ctor(materialSlot);
         ++data->materials.storage.count;
 
         if (shape)
@@ -4375,7 +4957,7 @@ void VATSUtils::CreatePredictionProjectile(BGSProjectile::BGSProjectileFlags aeM
 }   // namespace ns_VATSUtils_CreatePredictionProjectile
 
 // @f4 0x140fe9710
-namespace ns_lambda_373211b8_operator_call {
+namespace ns_VATS_lambda_373211b8_operator_call {
 bool VATS_IsValidForCritical(void* object);
 
 struct FlagsOwner122
@@ -4420,7 +5002,7 @@ struct Wrapper
     StateHolder* holder;
 };
 
-int lambda_373211b8_operator_call(Wrapper* wrapper, FlagsOwner122** source)
+int VATS_lambda_373211b8_operator_call(Wrapper* wrapper, FlagsOwner122** source)
 {
     FlagsOwner122* owner = *source;
     wrapper->holder->stateFlag = VATS_IsValidForCritical(owner);
@@ -4432,10 +5014,10 @@ int lambda_373211b8_operator_call(Wrapper* wrapper, FlagsOwner122** source)
     }
     return 0;
 }
-}   // namespace ns_lambda_373211b8_operator_call
+}   // namespace ns_VATS_lambda_373211b8_operator_call
 
 // @f4 0x140fe9790
-namespace ns_lambda_47f40be4_operator_call {
+namespace ns_VATS_lambda_47f40be4_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -4446,81 +5028,81 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_2;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_47f40be4_operator_call(HandleOwner* owner, void** handle)
+bool VATS_lambda_47f40be4_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation((char*)BSTSingletonSDMBase_pinstanceS_2 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_47f40be4_operator_call
+}   // namespace ns_VATS_lambda_47f40be4_operator_call
 
 // @f4 0x140fe9810
-namespace ns_lambda_7cb89c0d_operator_call {
+namespace ns_VATS_lambda_7cb89c0d_operator_call {
 // The shared reference store, reached opaquely: this unit only uses the entry
 // table that starts 0x200 bytes into it, and passes that table on by address.
-extern "C" char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, void* entry, uint32_t identity);
+extern "C" char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t identity);
 
 // Files the slot's entry in the store's table under the owner's identity word.
 // Nothing was consumed either way, so the answer is always false.
-bool lambda_7cb89c0d_operator_call(uint32_t* owner, void** slot)
+bool VATS_lambda_7cb89c0d_operator_call(uint32_t* owner, void** slot)
 {
     void* entry = *slot;
 
     if (entry)
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, entry, *owner);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, *owner);
     return false;
 }
-}   // namespace ns_lambda_7cb89c0d_operator_call
+}   // namespace ns_VATS_lambda_7cb89c0d_operator_call
 
 // @f4 0x140fe9890
-namespace ns_lambda_d6f8a9fa_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_VATS_lambda_d6f8a9fa_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_d6f8a9fa_operator_call(unsigned int* apValue, void** appObject)
+bool VATS_lambda_d6f8a9fa_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_d6f8a9fa_operator_call
+}   // namespace ns_VATS_lambda_d6f8a9fa_operator_call
 
 // @f4 0x140fe9940
-namespace ns_lambda_16a89e48_operator_call {
+namespace ns_VATS_lambda_16a89e48_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_16a89e48_operator_call(void*, void** handle)
+bool VATS_lambda_16a89e48_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_16a89e48_operator_call
+}   // namespace ns_VATS_lambda_16a89e48_operator_call
 
 // @f4 0x140fe9960
-namespace ns_lambda_16a89e48_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_VATS_lambda_16a89e48_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_16a89e48_helper_func_cdecl(void* entry)
+bool VATS_lambda_16a89e48_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_16a89e48_helper_func_cdecl
+}   // namespace ns_VATS_lambda_16a89e48_helper_func_cdecl
 
 // @f4 0x140fe99b0
-namespace ns_lambda_61195e75_operator_call {
+namespace ns_VATS_lambda_61195e75_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -4528,26 +5110,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_61195e75_operator_call(void* context, ManagedObject* const& object)
+bool VATS_lambda_61195e75_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_61195e75_operator_call
+}   // namespace ns_VATS_lambda_61195e75_operator_call
 
 // @f4 0x140fe9a00
-namespace ns_lambda_61195e75_helper_func_cdecl {
+namespace ns_VATS_lambda_61195e75_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -4555,26 +5137,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_61195e75_helper_func_cdecl(ManagedObject* const& object)
+bool VATS_lambda_61195e75_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_61195e75_helper_func_cdecl
+}   // namespace ns_VATS_lambda_61195e75_helper_func_cdecl
 
 // @f4 0x140fe9a60
-namespace ns_lambda_e4191778_operator_call {
+namespace ns_VATS_lambda_e4191778_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -4582,26 +5164,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_e4191778_operator_call(void* context, ManagedObject* const& object)
+bool VATS_lambda_e4191778_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_e4191778_operator_call
+}   // namespace ns_VATS_lambda_e4191778_operator_call
 
 // @f4 0x140fe9ab0
-namespace ns_lambda_e4191778_helper_func_cdecl {
+namespace ns_VATS_lambda_e4191778_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -4609,26 +5191,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_e4191778_helper_func_cdecl(ManagedObject* const& object)
+bool VATS_lambda_e4191778_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_e4191778_helper_func_cdecl
+}   // namespace ns_VATS_lambda_e4191778_helper_func_cdecl
 
 // @f4 0x140fe9b70
-namespace ns_lambda_4684ee5d_operator_call {
+namespace ns_VATS_lambda_4684ee5d_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -4646,28 +5228,28 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_4684ee5d_operator_call(TypeMatcher* matcher, Form** slot)
+int VATS_lambda_4684ee5d_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_4684ee5d_operator_call
+}   // namespace ns_VATS_lambda_4684ee5d_operator_call
 
 // @f4 0x140fe9bb0
-namespace ns_lambda_01e81396_operator_call {
+namespace ns_VATS_lambda_01e81396_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_01e81396_operator_call(void* apArg1)
+int VATS_lambda_01e81396_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_01e81396_operator_call
+}   // namespace ns_VATS_lambda_01e81396_operator_call
 
 // @f4 0x140fe9bf0
-namespace ns_lambda_4d7d0ad2_operator_call {
+namespace ns_VATS_lambda_4d7d0ad2_operator_call {
 // src: PDB 1.10.155
 struct TESForm {
     void* __vftable;              // +0x00
@@ -4699,7 +5281,7 @@ struct EquippedItem {
 extern "C" void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* array, const EquippedItem* item);
 
 // <lambda_4d7d0ad265bbcd269abaa4feb1e52c4f>::operator()  // src: PDB 1.10.155
-__int64 lambda_4d7d0ad2_operator_call(const EquippedItem* arEquippedItem, const EquippedItem* a2)
+__int64 VATS_lambda_4d7d0ad2_operator_call(const EquippedItem* arEquippedItem, const EquippedItem* a2)
 {
     const TESForm* itemForm = arEquippedItem->Item.pObject;
     const TESForm* weaponForm = a2->Item.pObject;
@@ -4712,20 +5294,20 @@ __int64 lambda_4d7d0ad2_operator_call(const EquippedItem* arEquippedItem, const 
     }
     return 1;
 }
-}   // namespace ns_lambda_4d7d0ad2_operator_call
+}   // namespace ns_VATS_lambda_4d7d0ad2_operator_call
 
 // @f4 0x140fe9c80
-namespace ns_BSTArray_Add_VATSCommand {
+namespace ns_BSTArray_Add_VATS {
 // A reference-counted object the array keeps pointers to.
 struct ReferencedObject {
     long referenceCount;
 };
 
 // The array's element: keeps its object alive for as long as it is stored.
-struct ObjectPointer_140fe9c80 {
+struct LocalObjectPointer {
     ReferencedObject* object;
 
-    explicit ObjectPointer_140fe9c80(ReferencedObject* value) : object(value)
+    explicit LocalObjectPointer(ReferencedObject* value) : object(value)
     {
         if (value)
             _InterlockedIncrement(&value->referenceCount);
@@ -4741,15 +5323,15 @@ struct ObjectPointerArray : BSTArrayHeapAllocator {
 uint32_t BSTArray_Add_VATSCommand(ObjectPointerArray* array, ReferencedObject* object)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    uint32_t index = array->base.AddUninitialized(allocator, array->capacity, sizeof(ObjectPointer_140fe9c80));
+    uint32_t index = array->base.AddUninitialized(allocator, array->capacity, sizeof(LocalObjectPointer));
     if (index != uint32_t(-1))
-        new (static_cast<ObjectPointer_140fe9c80*>(array->data) + index) ObjectPointer_140fe9c80(object);
+        new (static_cast<LocalObjectPointer*>(array->data) + index) LocalObjectPointer(object);
     return index;
 }
-}   // namespace ns_BSTArray_Add_VATSCommand
+}   // namespace ns_BSTArray_Add_VATS
 
 // @f4 0x140fe9cf0
-namespace ns_AddUnique_VATS {
+namespace ns_AddUnique_BSTObjectArenaScrapAlloc_32 {
 class TESObjectREFR;
 class ScrapHeap;
 
@@ -4821,10 +5403,10 @@ unsigned AddUnique<BSPointerHandle<TESObjectREFR>, BSTObjectArenaScrapAlloc, 32>
     }
     return index;
 }
-}   // namespace ns_AddUnique_VATS
+}   // namespace ns_AddUnique_BSTObjectArenaScrapAlloc_32
 
 // @f4 0x140fe9d40
-namespace ns_BSTArray_ConditionalRemove_lambda_e0e0cb45_bool {
+namespace ns_BSTArray_ConditionalRemove_VATSCommand {
 struct CommandOwner {
   virtual ~CommandOwner();
   virtual void DeleteThis();
@@ -4871,15 +5453,15 @@ inline CommandIterator::CommandIterator(CommandList &list, unsigned index) {
   entry = !list.size ? 0 : list.entries() + index;
 }
 struct CommandVisitor;
-extern unsigned lambda_e0e0cb45_operator_call(CommandVisitor *, VATSCommand **, bool *);
-extern void BSTArray_DestructItems_VATS_2(CommandList *, unsigned, unsigned);
+extern unsigned VATS_lambda_e0e0cb45_operator_call(CommandVisitor *, VATSCommand **, bool *);
+extern void BSTArray_DestructItems_VATSCommand(CommandList *, unsigned, unsigned);
 
-void BSTArray_ConditionalRemove_lambda_e0e0cb45_bool(CommandList *list, CommandVisitor *visitor, bool unordered) {
+void BSTArray_ConditionalRemove_VATSCommand(CommandList *list, CommandVisitor *visitor, bool unordered) {
   CommandIterator current(*list, 0u);
   unsigned action = 1;
   while (current != CommandIterator(*list, list->size) && action == 1) {
     bool erase = false;
-    action = lambda_e0e0cb45_operator_call(visitor, current.entry, &erase);
+    action = VATS_lambda_e0e0cb45_operator_call(visitor, current.entry, &erase);
     if (erase) {
       if (unordered) {
         unsigned index = static_cast<unsigned>(current.entry - list->entries());
@@ -4909,7 +5491,7 @@ void BSTArray_ConditionalRemove_lambda_e0e0cb45_bool(CommandList *list, CommandV
         unsigned index = static_cast<unsigned>(current.entry - entries);
         if (list->size == 1) {
           if (list->data) {
-            BSTArray_DestructItems_VATS_2(list, 0, 1);
+            BSTArray_DestructItems_VATSCommand(list, 0, 1);
             list->size = 0;
           }
         } else {
@@ -4941,13 +5523,13 @@ void BSTArray_ConditionalRemove_lambda_e0e0cb45_bool(CommandList *list, CommandV
     }
   }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_e0e0cb45_bool
+}   // namespace ns_BSTArray_ConditionalRemove_VATSCommand
 
 // @f4 0x140fea130
-namespace ns_Find_VATS {
+namespace ns_Find_VATSEvents_ModeChange_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_VATS(Arr* arr, void* key, uint32_t start)
+int Find_VATSEvents_ModeChange_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
 {
     int result = -1;
     uint32_t count = arr->count;
@@ -4957,17 +5539,17 @@ int Find_VATS(Arr* arr, void* key, uint32_t start)
     }
     return result;
 }
-}   // namespace ns_Find_VATS
+}   // namespace ns_Find_VATSEvents_ModeChange_ArrayEqualFunctor
 
 // @f4 0x140fea180
-namespace ns_Find_VATS_2 {
+namespace ns_Find_BSTEventSink_VATSEvents_ModeChange {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_VATS_2(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_VATSEvents_ModeChange(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -4977,13 +5559,13 @@ int32_t Find_VATS_2(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_VATS_2
+}   // namespace ns_Find_BSTEventSink_VATSEvents_ModeChange
 
 // @f4 0x140fea1d0
-namespace ns_Find_VATS_3 {
+namespace ns_Find_VATSCommand_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_VATS_3(Arr* arr, void* key, uint32_t start)
+int Find_VATSCommand_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
 {
     int result = -1;
     uint32_t count = arr->count;
@@ -4993,17 +5575,17 @@ int Find_VATS_3(Arr* arr, void* key, uint32_t start)
     }
     return result;
 }
-}   // namespace ns_Find_VATS_3
+}   // namespace ns_Find_VATSCommand_ArrayEqualFunctor
 
 // @f4 0x140fea220
-namespace ns_Find_VATS_4 {
+namespace ns_Find_BSTEventSink_VATSCommand {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_VATS_4(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_VATSCommand(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -5013,10 +5595,10 @@ int32_t Find_VATS_4(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_VATS_4
+}   // namespace ns_Find_BSTEventSink_VATSCommand
 
 // @f4 0x140fea270
-namespace ns_Find_VATS_5 {
+namespace ns_Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSTObjectArenaScrapAlloc {
 // Segmented dword array: blocks of 32 dwords, the next block's address stored right after the last slot.
 // src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct DwordBlock {
@@ -5079,16 +5661,16 @@ int SegmentedDwordArray_IndexOf(SegmentedDwordArray* array, const uint32_t* valu
     }
     return -1;
 }
-}   // namespace ns_Find_VATS_5
+}   // namespace ns_Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSTObjectArenaScrapAlloc
 
 // @f4 0x140fea350
-namespace ns_Find_VATS_6 {
+namespace ns_Find_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_VATS_5(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -5097,17 +5679,17 @@ int32_t Find_VATS_5(BSTPointerArray* array, void* const* key, uint32_t startInde
     }
     return index;
 }
-}   // namespace ns_Find_VATS_6
+}   // namespace ns_Find_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor
 
 // @f4 0x140fea3a0
-namespace ns_Find_VATS_7 {
+namespace ns_Find_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_BSTArray {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_VATS_6(PointerArray* array, void* const& item)
+int32_t Find_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_BSTArray(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -5117,7 +5699,7 @@ int32_t Find_VATS_6(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_VATS_7
+}   // namespace ns_Find_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_BSTArray
 
 // @f4 0x140fea3f0
 namespace ns_BSTArray_ForEach_lambda_373211b8 {
@@ -5326,7 +5908,7 @@ template BSContainer::ForEachResult BSTArray<BSTSmartPointer<VATSCommand> >::For
 }   // namespace ns_BSTArray_ForEach_lambda_bbf9dfaf
 
 // @f4 0x140fea550
-namespace ns_BSTArray_ForEach_lambda_bea43af5 {
+namespace ns_BSTArray_ForEach_ImpactData {
 struct Element
 {
     uint8_t unknown000[0x60];
@@ -5335,33 +5917,33 @@ struct Element
 class Visitor
 {
 public:
-    uint32_t lambda_bea43af5_operator_call(Element* element);
+    uint32_t VATS_lambda_bea43af5_operator_call(Element* element);
 };
 
 class ElementArray
 {
 public:
-    uint32_t BSTArray_ForEach_lambda_bea43af5(Visitor* visitor);
+    uint32_t BSTArray_ForEach_ImpactData(Visitor* visitor);
 
     Element* data;
     uint8_t unknown008[0x8];
     uint32_t count;
 };
 
-uint32_t ElementArray::BSTArray_ForEach_lambda_bea43af5(Visitor* visitor)
+uint32_t ElementArray::BSTArray_ForEach_ImpactData(Visitor* visitor)
 {
     uint32_t result = 1;
     Element* begin = count == 0 ? 0 : data;
     Element* end = count == 0 ? 0 : data + count;
     for (Element* element = begin; element != end; ++element)
     {
-        result = visitor->lambda_bea43af5_operator_call(element);
+        result = visitor->VATS_lambda_bea43af5_operator_call(element);
         if (result != 1)
             break;
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_bea43af5
+}   // namespace ns_BSTArray_ForEach_ImpactData
 
 // @f4 0x140fea5c0
 namespace ns_BSTArray_ForEach_VATSCalculator {
@@ -5408,7 +5990,7 @@ int32_t ItemArray::BSTArray_ForEach_VATSCalculator(Total* total)
 }   // namespace ns_BSTArray_ForEach_VATSCalculator
 
 // @f4 0x140fea640
-namespace ns_CombatManager_ForEachCombatGroupTargetingActor_IdentifyNearestCombatantFunctor_Actor {
+namespace ns_CombatManager_ForEachCombatGroupTargetingActor_IdentifyNearestCombatantFunctor {
 struct Item;
 
 struct Container {
@@ -5421,7 +6003,7 @@ struct Container {
 bool CombatGroup_IsTarget(Item* item, void* arg);
 int IdentifyNearestCombatantFunctor_operator_call(void* visitor, Item* item);
 
-int CombatManager_ForEachCombatGroupTargetingActor_IdentifyNearestCombatantFunctor_Actor(Container* self, void* visitor, void* arg)
+int CombatManager_ForEachCombatGroupTargetingActor_IdentifyNearestCombatantFunctor(Container* self, void* visitor, void* arg)
 {
     int result = 1;
     for (uint32_t i = 0; i < self->count; i++)
@@ -5442,10 +6024,10 @@ int CombatManager_ForEachCombatGroupTargetingActor_IdentifyNearestCombatantFunct
     }
     return result;
 }
-}   // namespace ns_CombatManager_ForEachCombatGroupTargetingActor_IdentifyNearestCombatantFunctor_Actor
+}   // namespace ns_CombatManager_ForEachCombatGroupTargetingActor_IdentifyNearestCombatantFunctor
 
 // @f4 0x140fea6d0
-namespace ns_CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsAlreadyHaveTargetFunctor_Actor {
+namespace ns_CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsAlreadyHaveTargetFunctor {
 struct Item;
 
 struct Container {
@@ -5458,7 +6040,7 @@ struct Container {
 bool CombatGroup_IsTarget(Item* item, void* arg);
 int WouldKillAllCombatantsAlreadyHaveTargetFunctor_operator_call(void* visitor, Item* item);
 
-int CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsAlreadyHaveTargetFunctor_Actor(Container* self, void* visitor, void* arg)
+int CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsAlreadyHaveTargetFunctor(Container* self, void* visitor, void* arg)
 {
     int result = 1;
     for (uint32_t i = 0; i < self->count; i++)
@@ -5479,10 +6061,10 @@ int CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsAlready
     }
     return result;
 }
-}   // namespace ns_CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsAlreadyHaveTargetFunctor_Actor
+}   // namespace ns_CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsAlreadyHaveTargetFunctor
 
 // @f4 0x140fea760
-namespace ns_CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsIdentifyNearestTargetFunctor_Actor {
+namespace ns_CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsIdentifyNearestTargetFunctor {
 struct Item;
 
 struct Container {
@@ -5495,7 +6077,7 @@ struct Container {
 bool CombatGroup_IsTarget(Item* item, void* arg);
 int WouldKillAllCombatantsIdentifyNearestTargetFunctor_operator_call(void* visitor, Item* item);
 
-int CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsIdentifyNearestTargetFunctor_Actor(Container* self, void* visitor, void* arg)
+int CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsIdentifyNearestTargetFunctor(Container* self, void* visitor, void* arg)
 {
     int result = 1;
     for (uint32_t i = 0; i < self->count; i++)
@@ -5516,10 +6098,10 @@ int CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsIdentif
     }
     return result;
 }
-}   // namespace ns_CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsIdentifyNearestTargetFunctor_Actor
+}   // namespace ns_CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsIdentifyNearestTargetFunctor
 
 // @f4 0x140fea7f0
-namespace ns_IsInArray_VATS {
+namespace ns_IsInArray_VATSEvents_ModeChange_ArrayEqualFunctor {
 struct BSTEventSinkVATSEvents_ModeChange;  // BSTEventSink<VATSEvents::ModeChange>
 
 // BSTArray<BSTEventSink<VATSEvents::ModeChange>*, BSTArrayHeapAllocator>
@@ -5543,10 +6125,10 @@ bool IsInArray(BSTEventSinkVATSEvents_ModeChangePtrArray& array, BSTEventSinkVAT
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_VATS
+}   // namespace ns_IsInArray_VATSEvents_ModeChange_ArrayEqualFunctor
 
 // @f4 0x140fea850
-namespace ns_IsInArray_VATS_2 {
+namespace ns_IsInArray_BSTEventSink_VATSEvents_ModeChange {
 struct BSTEventSinkVATSEvents_ModeChange;  // BSTEventSink<VATSEvents::ModeChange>
 
 // BSTArray<BSTEventSink<VATSEvents::ModeChange>*, BSTArrayHeapAllocator>
@@ -5565,10 +6147,10 @@ bool IsInArray(BSTEventSinkVATSEvents_ModeChangePtrArray& array, BSTEventSinkVAT
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_VATS_2
+}   // namespace ns_IsInArray_BSTEventSink_VATSEvents_ModeChange
 
 // @f4 0x140fea8b0
-namespace ns_IsInArray_VATS_3 {
+namespace ns_IsInArray_VATSCommand_ArrayEqualFunctor {
 struct BSTEventSinkVATSCommand;  // BSTEventSink<VATSCommand>
 
 // BSTArray<BSTEventSink<VATSCommand>*, BSTArrayHeapAllocator>
@@ -5592,10 +6174,10 @@ bool IsInArray(BSTEventSinkVATSCommandPtrArray& array, BSTEventSinkVATSCommand*&
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_VATS_3
+}   // namespace ns_IsInArray_VATSCommand_ArrayEqualFunctor
 
 // @f4 0x140fea910
-namespace ns_IsInArray_VATS_4 {
+namespace ns_IsInArray_BSTEventSink_VATSCommand {
 struct BSTEventSinkVATSCommand;  // BSTEventSink<VATSCommand>
 
 // BSTArray<BSTEventSink<VATSCommand>*, BSTArrayHeapAllocator>
@@ -5614,7 +6196,7 @@ bool IsInArray(BSTEventSinkVATSCommandPtrArray& array, BSTEventSinkVATSCommand*&
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_VATS_4
+}   // namespace ns_IsInArray_BSTEventSink_VATSCommand
 
 // @f4 0x140fea990
 namespace ns_BSTArray_BSTEventSink_VATSEvents_ModeChange_BSTArrayHeapAllocator_ctor {
@@ -5645,18 +6227,18 @@ Obj* BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_ctor(Obj* self)
 }   // namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140fea9d0
-namespace ns_BSTArray_ctor_VATS {
+namespace ns_BSTArray_ctor_VATSCommand {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_VATS(Obj* self)
+Obj* BSTArray_ctor_VATSCommand(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_VATS
+}   // namespace ns_BSTArray_ctor_VATSCommand
 
 // @f4 0x140feaa80
 namespace ns_BSTEventSource_VATSEvents_ModeChange_ctor {
@@ -5829,7 +6411,7 @@ namespace ns_VATSCameraContext_ctor {
 void UIUtils_PlayMenuSound_char(const char* soundName); // plays a UI sound by name
 void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(void* object);          // releases a reference
 
-extern const char string_863[]; // "UIVATSCameraOut"
+extern const char str_UIVATSCameraOut[]; // "UIVATSCameraOut"
 
 // A released-on-reset reference.
 struct VATSCameraContext_ctor_Ptr
@@ -5871,7 +6453,7 @@ VATSCameraContext_ctor_Camera* VATSCameraContext_ctor_Camera::VATSCameraContext_
     if (cameraActive)
     {
         cameraActive = false;
-        UIUtils_PlayMenuSound_char(string_863);
+        UIUtils_PlayMenuSound_char(str_UIVATSCameraOut);
     }
     unk6C = 0;
     target.Reset();
@@ -5959,29 +6541,29 @@ void BSTEventSinkVATSCommandPtrArray::BSTArray_BSTEventSink_VATSCommand_BSTArray
 }   // namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140feae20
-namespace ns_BSTArray_dtor_VATS {
+namespace ns_BSTArray_dtor_VATSCommand {
 struct Array
 {
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
 
-void BSTArray_DestructItems_VATS_2(Array* apThis, uint32_t auiStart, uint32_t auiCount);
+void BSTArray_DestructItems_VATSCommand(Array* apThis, uint32_t auiStart, uint32_t auiCount);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apThis);
 
-void BSTArray_dtor_VATS(Array* apThis)
+void BSTArray_dtor_VATSCommand(Array* apThis)
 {
 	if (apThis->kAlloc.data)
 	{
-		BSTArray_DestructItems_VATS_2(apThis, 0, apThis->kBase.size);
+		BSTArray_DestructItems_VATSCommand(apThis, 0, apThis->kBase.size);
 		apThis->kAlloc.Deallocate();
 		apThis->kBase.size = 0;
 	}
 	BSTArrayBase_dtor(&apThis->kBase);
 	BSTArrayHeapAllocator_dtor(&apThis->kAlloc);
 }
-}   // namespace ns_BSTArray_dtor_VATS
+}   // namespace ns_BSTArray_dtor_VATSCommand
 
 // @f4 0x140feaed0
 namespace ns_BSTEventSource_VATSEvents_ModeChange_dtor {
@@ -6218,7 +6800,7 @@ void* ScalarDeletingDestructor(BSTEventSink<ProjectileBeginUpdateEvent>* object,
 }   // namespace ns_BSTEventSink_ProjectileBeginUpdateEvent_scalar_deleting_dtor
 
 // @f4 0x140feb760
-namespace ns_BSTSmartPointer_scalar_deleting_dtor_VATS {
+namespace ns_BSTSmartPointer_scalar_deleting_dtor_VATSCommand {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6230,7 +6812,7 @@ struct Object {
 void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(void* member);
 
 // Destroys the object (BSTSmartPointerIntrusiveRefCount_VATSCommand_Release on its member), freeing it on the engine heap when flags bit 0 is set.
-Object* BSTSmartPointer_scalar_deleting_dtor_VATS(Object* object, uint32_t flags)
+Object* BSTSmartPointer_scalar_deleting_dtor_VATSCommand(Object* object, uint32_t flags)
 {
     BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(object->member);
     if (flags & 1) {
@@ -6241,7 +6823,7 @@ Object* BSTSmartPointer_scalar_deleting_dtor_VATS(Object* object, uint32_t flags
     }
     return object;
 }
-}   // namespace ns_BSTSmartPointer_scalar_deleting_dtor_VATS
+}   // namespace ns_BSTSmartPointer_scalar_deleting_dtor_VATSCommand
 
 // @f4 0x140feb7c0
 namespace ns_IValidateGoalFunctor_scalar_deleting_dtor {
@@ -6390,7 +6972,7 @@ uint32_t BSTEventSinkVATSCommandPtrArray::Add(BSTEventSinkVATSCommand* const& it
 }   // namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_Add
 
 // @f4 0x140feb990
-namespace ns_BSTArray_Add_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount {
+namespace ns_BSTArray_Add_VATS_2 {
 // The reference count that BSTSmartPointerIntrusiveRefCount uses.  src: modding community (Buffout 4 PDB)
 class BSIntrusiveRefCounted {
 public:
@@ -6440,15 +7022,15 @@ uint32_t VATSCommandPtrArray::Add(const VATSCommandPtr& item)
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount
+}   // namespace ns_BSTArray_Add_VATS_2
 
 // @f4 0x140feba00
 namespace ns_BSTObjectArena_Add_VATS {
-void* BSTObjectArena_Reserve_ProcessLists(void*, void*);
+void* BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc(void*, void*);
 
 int BSTObjectArena_Add_VATS(void* apArg1, void* apArg2)
 {
-    void* result = BSTObjectArena_Reserve_ProcessLists(apArg1, apArg2);
+    void* result = BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc(apArg1, apArg2);
     if (result != 0)
     {
         *(int*)result = *(int*)apArg2;
@@ -6460,7 +7042,7 @@ int BSTObjectArena_Add_VATS(void* apArg1, void* apArg2)
 }   // namespace ns_BSTObjectArena_Add_VATS
 
 // @f4 0x140feba30
-namespace ns_BSTArray_AddUninitialized_VATS {
+namespace ns_BSTArray_AddUninitialized_VATSEvents {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -6471,13 +7053,13 @@ struct BhkNPCollisionObjectPtrArray {
 };
 
 // Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_VATS(BhkNPCollisionObjectPtrArray* array)
+uint32_t BSTArray_AddUninitialized_VATSEvents(BhkNPCollisionObjectPtrArray* array)
 {
     uint32_t currentCapacity = array->heap.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_VATS
+}   // namespace ns_BSTArray_AddUninitialized_VATSEvents
 
 // @f4 0x140feba70
 namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_AddUninitialized {
@@ -6498,7 +7080,7 @@ uint32_t BSTEventSinkVATSCommandPtrArray::AddUninitialized()
 }   // namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x140febab0
-namespace ns_BSTArray_AddUninitialized_VATS_2 {
+namespace ns_BSTArray_AddUninitialized_VATSCommand {
 struct BSTSmartPointerVATSCommandBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<VATSCommand,BSTSmartPointerIntrusiveRefCount>
 
 // BSTArray<BSTSmartPointer<VATSCommand,BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>
@@ -6513,7 +7095,7 @@ uint32_t BSTSmartPointerVATSCommandBSTSmartPointerIntrusiveRefCountArray::AddUni
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSTSmartPointer<VATSCommand,BSTSmartPointerIntrusiveRefCount>) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_VATS_2
+}   // namespace ns_BSTArray_AddUninitialized_VATSCommand
 
 // @f4 0x140febaf0
 namespace ns_BSTArray_BSTEventSink_VATSEvents_ModeChange_BSTArrayHeapAllocator_Clear {
@@ -6558,31 +7140,31 @@ void BSTEventSinkVATSCommandPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140febb50
-namespace ns_BSTArray_Clear_VATS {
-// BSTArray_Clear_VATS: empties a heap array: when it has a buffer, destroys its elements (BSTArray_DestructItems_VATS_2 over the whole
+namespace ns_BSTArray_Clear_VATSCommand {
+// BSTArray_Clear_VATSCommand: empties a heap array: when it has a buffer, destroys its elements (BSTArray_DestructItems_VATSCommand over the whole
 // range), gives the buffer back when asked, and sets the size to 0. The array uses include/ BSTArray.h; the owning
 // struct is a private stand-in in own words.
 
 struct ElementArray
 {
-    void BSTArray_Clear_VATS(bool release);
-    void BSTArray_DestructItems_VATS_2(uint32_t first, uint32_t count);   // destroys a range of elements
+    void BSTArray_Clear_VATSCommand(bool release);
+    void BSTArray_DestructItems_VATSCommand(uint32_t first, uint32_t count);   // destroys a range of elements
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-void ElementArray::BSTArray_Clear_VATS(bool release)
+void ElementArray::BSTArray_Clear_VATSCommand(bool release)
 {
     if (allocator.data)
     {
-        BSTArray_DestructItems_VATS_2(0, base.size);
+        BSTArray_DestructItems_VATSCommand(0, base.size);
         if (release)
             allocator.Deallocate();
         base.size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_VATS
+}   // namespace ns_BSTArray_Clear_VATSCommand
 
 // @f4 0x140febb90
 namespace ns_VATSCameraContext_ClearCamera {
@@ -6634,7 +7216,7 @@ public:
     float x, y, z;
 };
 
-extern NiPoint3 NiPoint3_ZERO_2;  // NiPoint3::ZERO
+extern NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 
 template <class T>
 class BSTSmartPointer
@@ -6683,7 +7265,7 @@ public:
 // src: PC_PDB_2019 0x140febbd0
 void VATSCameraContext::ClearContext()
 {
-    DollyStartingPos = NiPoint3_ZERO_2;
+    DollyStartingPos = NiPoint3_ZERO;
     fDollyStartTime = -1.0f;
     fDollyPercentage = 0.0f;
     fDollyTime = 0.0f;
@@ -6718,12 +7300,12 @@ void VATSCameraContext::ClearContext()
 }   // namespace ns_VATSCameraContext_ClearContext
 
 // @f4 0x140febc90
-namespace ns_BSTArray_DestructItems_VATS {
+namespace ns_BSTArray_DestructItems_VATSEvents {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_VATS()
+void BSTArray_DestructItems_VATSEvents()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_VATS
+}   // namespace ns_BSTArray_DestructItems_VATSEvents
 
 // @f4 0x140febca0
 namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_DestructItems {
@@ -6734,7 +7316,7 @@ void BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_DestructItems()
 }   // namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140febcb0
-namespace ns_BSTArray_DestructItems_VATS_2 {
+namespace ns_BSTArray_DestructItems_VATSCommand {
 class VATSCommand;
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -6838,7 +7420,7 @@ void BSTArray<BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>, BS
         } while (--remaining != 0);
     }
 }
-}   // namespace ns_BSTArray_DestructItems_VATS_2
+}   // namespace ns_BSTArray_DestructItems_VATSCommand
 
 // @f4 0x140febd60
 namespace ns_VATSCameraContext_EndPlayback {
@@ -6881,11 +7463,11 @@ extern "C" void VATSCameraContext_EndPlayback(Cls* self)
 }   // namespace ns_VATSCameraContext_EndPlayback
 
 // @f4 0x140fec300
-namespace ns_Projectile_GetImpactData_void {
+namespace ns_Projectile_GetImpactData_VATS {
 // Reasoned: the object at 0x110 while the count at 0x120 is nonzero, else NULL.
-struct Projectile_GetImpactData_void_Object
+struct Projectile_GetImpactData_VATS_Object
 {
-    void* Projectile_GetImpactData_void() const;
+    void* Projectile_GetImpactData_VATS() const;
 
     uint8_t  unk000[0x110];
     void*    object; // 0x110
@@ -6893,13 +7475,13 @@ struct Projectile_GetImpactData_void_Object
     uint32_t count;  // 0x120
 };
 
-void* Projectile_GetImpactData_void_Object::Projectile_GetImpactData_void() const
+void* Projectile_GetImpactData_VATS_Object::Projectile_GetImpactData_VATS() const
 {
     if (count == 0)
         return NULL;
     return object;
 }
-}   // namespace ns_Projectile_GetImpactData_void
+}   // namespace ns_Projectile_GetImpactData_VATS
 
 // @f4 0x140fec320
 namespace ns_Projectile_GetImpacts {
@@ -6909,14 +7491,14 @@ void* Projectile_GetImpacts(void* self) { return (char*)self + 0x110; }
 }   // namespace ns_Projectile_GetImpacts
 
 // @f4 0x140fec330
-namespace ns_BSTArray_GetIndex_VATS {
-int64_t BSTArray_GetIndex_VATS(uintptr_t rcx, uintptr_t rdx)
+namespace ns_BSTArray_GetIndex_VATSCommand {
+int64_t BSTArray_GetIndex_VATSCommand(uintptr_t rcx, uintptr_t rdx)
 {
     int64_t a = *reinterpret_cast<int64_t*>(rdx);
     int64_t b = *reinterpret_cast<int64_t*>(rcx);
     return (a - b) >> 3;
 }
-}   // namespace ns_BSTArray_GetIndex_VATS
+}   // namespace ns_BSTArray_GetIndex_VATSCommand
 
 // @f4 0x140fec340
 namespace ns_VATSCameraContext_GetNextCamera {
@@ -6996,12 +7578,12 @@ float BGSCameraShot_GetPlayerTimeMult(WideFloatHolder* self)
 }   // namespace ns_BGSCameraShot_GetPlayerTimeMult
 
 // @f4 0x140fec390
-namespace ns_BSTSmartPointer_GetPtr_VATS {
-__int64 BSTSmartPointer_GetPtr_VATS(const __int64* value)
+namespace ns_BSTSmartPointer_GetPtr_PathingRequestClosePoint {
+__int64 BSTSmartPointer_GetPtr_PathingRequestClosePoint(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTSmartPointer_GetPtr_VATS
+}   // namespace ns_BSTSmartPointer_GetPtr_PathingRequestClosePoint
 
 // @f4 0x140fec3a0
 namespace ns_BGSCameraShot_GetTargetTimeMult {
@@ -7034,7 +7616,7 @@ float BGSCameraShot_GetTargetTimeMult(C* self)
 }   // namespace ns_BGSCameraShot_GetTargetTimeMult
 
 // @f4 0x140fec8a0
-namespace ns_BSTArray_Insert_VATS {
+namespace ns_BSTArray_Insert_VATSCommand {
 struct RefObj {
     uint32_t refCount;
 };
@@ -7046,7 +7628,7 @@ struct RefArray {
 
 extern bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
-bool BSTArray_Insert_VATS(RefArray* self, uint32_t index, RefObj** src)
+bool BSTArray_Insert_VATSCommand(RefArray* self, uint32_t index, RefObj** src)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&self->alloc);
     bool ok = BSTArrayBase_InsertUninitialized(&self->count, functor, self->alloc.data, self->alloc.capacity, index, 8);
@@ -7059,30 +7641,30 @@ bool BSTArray_Insert_VATS(RefArray* self, uint32_t index, RefObj** src)
     }
     return ok;
 }
-}   // namespace ns_BSTArray_Insert_VATS
+}   // namespace ns_BSTArray_Insert_VATSCommand
 
 // @f4 0x140fec920
-namespace ns_BSTArray_InsertUninitialized_VATS {
+namespace ns_BSTArray_InsertUninitialized_VATSCommand {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
-    void BSTArray_InsertUninitialized_VATS(uint32_t count);
+    void BSTArray_InsertUninitialized_VATSCommand(uint32_t count);
 };
 
 void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Changes the array to the count, growing through the allocator.
-void Array::BSTArray_InsertUninitialized_VATS(uint32_t count)
+void Array::BSTArray_InsertUninitialized_VATSCommand(uint32_t count)
 {
     uint32_t oldCapacity = capacity;
     void* oldData = data;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, count, 8);
 }
-}   // namespace ns_BSTArray_InsertUninitialized_VATS
+}   // namespace ns_BSTArray_InsertUninitialized_VATSCommand
 
 // @f4 0x140fec960
-namespace ns_BSTArray_MoveItems_VATS {
+namespace ns_BSTArray_MoveItems_VATSEvents {
 struct BSTEventSinkVATSEvents_ModeChange;  // BSTEventSink<VATSEvents::ModeChange>
 
 // BSTArray<BSTEventSink<VATSEvents::ModeChange>*, BSTArrayHeapAllocator>
@@ -7095,7 +7677,7 @@ void BSTEventSinkVATSEvents_ModeChangePtrArray::MoveItems(uint32_t destIndex, ui
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkVATSEvents_ModeChange*));
 }
-}   // namespace ns_BSTArray_MoveItems_VATS
+}   // namespace ns_BSTArray_MoveItems_VATSEvents
 
 // @f4 0x140fec990
 namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_MoveItems {
@@ -7114,7 +7696,7 @@ void BSTEventSinkVATSCommandPtrArray::MoveItems(uint32_t destIndex, uint32_t src
 }   // namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140fec9c0
-namespace ns_BSTArray_MoveItems_VATS_2 {
+namespace ns_BSTArray_MoveItems_VATSCommand {
 struct BSTSmartPointerVATSCommandBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<VATSCommand,BSTSmartPointerIntrusiveRefCount>
 
 // BSTArray<BSTSmartPointer<VATSCommand,BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>
@@ -7127,7 +7709,7 @@ void BSTSmartPointerVATSCommandBSTSmartPointerIntrusiveRefCountArray::MoveItems(
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(BSTSmartPointer<VATSCommand,BSTSmartPointerIntrusiveRefCount>) */);
 }
-}   // namespace ns_BSTArray_MoveItems_VATS_2
+}   // namespace ns_BSTArray_MoveItems_VATSCommand
 
 // @f4 0x140fec9f0
 namespace ns_BSTEventSource_VATSEvents_ModeChange_Notify {
@@ -7448,7 +8030,7 @@ void Unknown::BSTEventSource_VATSCommand_Notify(const UnknownEvent* event)
 }   // namespace ns_BSTEventSource_VATSCommand_Notify
 
 // @f4 0x140fed0a0
-namespace ns_BSTArray_RRemoveAt_VATS {
+namespace ns_BSTArray_RRemoveAt_BSTSmartPointer {
 struct Item
 {
     uint64_t ptr;
@@ -7481,7 +8063,7 @@ public:
         return Iterator(pData + auiIndex);
     }
 
-    void BSTArray_Remove_VATS(unsigned int auiIndex, unsigned int auiHowMany);
+    void BSTArray_Remove_VATSCommand(unsigned int auiIndex, unsigned int auiHowMany);
     Iterator BSTArray_RRemoveAt(Iterator aWhere);
 
     Item* pData;
@@ -7493,10 +8075,10 @@ public:
 Iterator Array::BSTArray_RRemoveAt(Iterator aWhere)
 {
     unsigned int uiIndex = IndexOf(aWhere);
-    BSTArray_Remove_VATS(uiIndex, 1);
+    BSTArray_Remove_VATSCommand(uiIndex, 1);
     return At(uiIndex - 1);
 }
-}   // namespace ns_BSTArray_RRemoveAt_VATS
+}   // namespace ns_BSTArray_RRemoveAt_BSTSmartPointer
 
 // @f4 0x140fed110
 namespace ns_BSTEventSource_VATSEvents_ModeChange_RegisterSink {
@@ -7682,39 +8264,39 @@ void BSTEventSource_VATSCommand_RegisterSink(RegistrationLists* lists, void* ite
 }   // namespace ns_BSTEventSource_VATSCommand_RegisterSink
 
 // @f4 0x140fed470
-namespace ns_BSTArray_Remove_VATS {
+namespace ns_BSTArray_Remove_VATSCommand {
 // A BSTArray of 8-byte items: the heap block, then the element count.
 struct ItemArray {
     BSTArrayHeapAllocator allocator;  // 00
     BSTArrayBase base;                // 10
 
-    void BSTArray_Remove_VATS(uint32_t index, uint32_t count);
+    void BSTArray_Remove_VATSCommand(uint32_t index, uint32_t count);
 };
 // Destroy `count` items starting at `index`.
-void BSTArray_DestructItems_VATS_2(ItemArray* array, uint32_t index, uint32_t count);
+void BSTArray_DestructItems_VATSCommand(ItemArray* array, uint32_t index, uint32_t count);
 
 // BSTArray<T>::RemoveRange: destroy `count` items at `index` and close the gap (or just empty the array).
-void ItemArray::BSTArray_Remove_VATS(uint32_t index, uint32_t count)
+void ItemArray::BSTArray_Remove_VATSCommand(uint32_t index, uint32_t count)
 {
     if (count == base.size)
     {
         if (allocator.data != NULL)
         {
-            BSTArray_DestructItems_VATS_2(this, 0, base.size);
+            BSTArray_DestructItems_VATSCommand(this, 0, base.size);
             base.size = 0;
         }
     }
     else
     {
-        BSTArray_DestructItems_VATS_2(this, index, count);
+        BSTArray_DestructItems_VATSCommand(this, index, count);
         base.MoveItems(allocator.data, index, index + count, base.size - index - count, 8);
         base.size -= count;
     }
 }
-}   // namespace ns_BSTArray_Remove_VATS
+}   // namespace ns_BSTArray_Remove_VATSCommand
 
 // @f4 0x140fed500
-namespace ns_BSTArray_RemoveAt_VATS {
+namespace ns_BSTArray_RemoveAt_VATSCommand {
 class VATSCommand;
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -7763,10 +8345,10 @@ BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> it)
 }
 
 template BSTArrayIterator<BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> > BSTArray<BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> >);
-}   // namespace ns_BSTArray_RemoveAt_VATS
+}   // namespace ns_BSTArray_RemoveAt_VATSCommand
 
 // @f4 0x140fed570
-namespace ns_BSTArray_RemoveFast_VATS {
+namespace ns_BSTArray_RemoveFast_VATSEvents {
 // A BSTArray of 8-byte elements on the heap allocator.
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -7785,7 +8367,7 @@ void BSTPointerArrayRemoveFast(BSTPointerArray* array, uint32_t index, uint32_t 
     array->base.MoveItems(array->allocator.data, index, size - moveCount, moveCount, 8);
     array->base.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_VATS
+}   // namespace ns_BSTArray_RemoveFast_VATSEvents
 
 // @f4 0x140fed5d0
 namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_RemoveFast {
@@ -7805,7 +8387,7 @@ void BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_RemoveFast(void* st
 }   // namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140fed630
-namespace ns_BSTArray_RemoveFast_VATS_2 {
+namespace ns_BSTArray_RemoveFast_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_BSTArrayIterator {
 // addr: 0x140fdee10
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
 
@@ -7841,8 +8423,8 @@ public:
         return Iterator(pData + auiIndex);
     }
 
-    void BSTArray_RemoveFast_VATS_3(unsigned int auiIndex, unsigned int auiHowMany);
-    Iterator BSTArray_RemoveFast_VATS_2(Iterator aWhere);
+    void BSTArray_RemoveFast_BSTSmartPointer_VATSCommand(unsigned int auiIndex, unsigned int auiHowMany);
+    Iterator BSTArray_RemoveFast_VATSCommand_BSTArrayIterator(Iterator aWhere);
 
     Item* pData;   // 00
     uint32_t uiCapacity;     // 08
@@ -7850,32 +8432,32 @@ public:
     uint32_t uiSize;         // 10
 };
 
-Iterator Array::BSTArray_RemoveFast_VATS_2(Iterator aWhere)
+Iterator Array::BSTArray_RemoveFast_VATSCommand_BSTArrayIterator(Iterator aWhere)
 {
     unsigned int uiIndex = IndexOf(aWhere);
-    BSTArray_RemoveFast_VATS_3(uiIndex, 1);
+    BSTArray_RemoveFast_BSTSmartPointer_VATSCommand(uiIndex, 1);
     return At(uiIndex);
 }
-}   // namespace ns_BSTArray_RemoveFast_VATS_2
+}   // namespace ns_BSTArray_RemoveFast_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_BSTArrayIterator
 
 // @f4 0x140fed6a0
-namespace ns_BSTArray_RemoveFast_VATS_3 {
-extern void BSTArray_DestructItems_VATS_2(void* self, uint32_t index, uint32_t count);
+namespace ns_BSTArray_RemoveFast_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_uint {
+extern void BSTArray_DestructItems_VATSCommand(void* self, uint32_t index, uint32_t count);
 
-void BSTArray_RemoveFast_VATS_3(void* self, uint32_t index, uint32_t count)
+void BSTArray_RemoveFast_BSTSmartPointer_VATSCommand(void* self, uint32_t index, uint32_t count)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
     BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x10);
     uint32_t tail = base->size - index - count;
     uint32_t moveCount = (tail < count) ? tail : count;
-    BSTArray_DestructItems_VATS_2(self, index, count);
+    BSTArray_DestructItems_VATSCommand(self, index, count);
     base->MoveItems(*reinterpret_cast<void**>(raw), index, base->size - moveCount, moveCount, 0x8);
     base->size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_VATS_3
+}   // namespace ns_BSTArray_RemoveFast_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_uint
 
 // @f4 0x140fed720
-namespace ns_BSTArray_RemoveLast_VATS {
+namespace ns_BSTArray_RemoveLast_VATSCommand {
 struct Object;
 
 struct Object
@@ -7884,15 +8466,15 @@ struct Object
 	unsigned int u10;
 };
 
-unsigned __int64 BSTArray_DestructItems_VATS_2(Object*, unsigned int, unsigned int);
+unsigned __int64 BSTArray_DestructItems_VATSCommand(Object*, unsigned int, unsigned int);
 
-void BSTArray_RemoveLast_VATS(Object* apThis)
+void BSTArray_RemoveLast_VATSCommand(Object* apThis)
 {
-	unsigned __int64 r0 = BSTArray_DestructItems_VATS_2(apThis, apThis->u10 - 1, 1);
+	unsigned __int64 r0 = BSTArray_DestructItems_VATSCommand(apThis, apThis->u10 - 1, 1);
 	unsigned __int64 v0 = r0;
 	--apThis->u10;
 }
-}   // namespace ns_BSTArray_RemoveLast_VATS
+}   // namespace ns_BSTArray_RemoveLast_VATSCommand
 
 // @f4 0x140fed790
 namespace ns_VATSCameraContext_ResetPlayback {
@@ -7971,7 +8553,7 @@ struct Source
     float scale;        // 0x78
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_57;
+extern void* BSTSingletonSDMBase_pinstanceS_VATS;
 
 float VATS_GetPlayerUpdateMult(void* object);
 
@@ -7979,7 +8561,7 @@ float VATSCameraContext_ScaleByInversePlayerMult(float value, Source* source, bo
 {
     float divisor;
     if (useGlobal)
-        divisor = VATS_GetPlayerUpdateMult(BSTSingletonSDMBase_pinstanceS_57);
+        divisor = VATS_GetPlayerUpdateMult(BSTSingletonSDMBase_pinstanceS_VATS);
     else
         divisor = source->base;
     divisor *= source->scale;
@@ -7991,7 +8573,7 @@ float VATSCameraContext_ScaleByInversePlayerMult(float value, Source* source, bo
 
 // @f4 0x140fed850
 namespace ns_VATSCameraContext_ScaleByPlayerMult {
-extern void* BSTSingletonSDMBase_pinstanceS_57;
+extern void* BSTSingletonSDMBase_pinstanceS_VATS;
 
 float VATS_GetPlayerUpdateMult(void* source);
 
@@ -8007,7 +8589,7 @@ float VATSCameraContext_ScaleByPlayerMult(float value, ScaleSource* target, uint
 {
     float scale;
     if (useGlobal)
-        scale = VATS_GetPlayerUpdateMult(BSTSingletonSDMBase_pinstanceS_57);
+        scale = VATS_GetPlayerUpdateMult(BSTSingletonSDMBase_pinstanceS_VATS);
     else
         scale = target->baseScale;
 
@@ -8169,7 +8751,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_VATS(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_VATSEvents(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_VATSEvents_ModeChange_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -8204,7 +8786,7 @@ void BSTEventSource_VATSEvents_ModeChange_UnregisterSink(ObjectLists* lists, Lis
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_VATS(&active, index, 1);
+            BSTArray_RemoveFast_VATSEvents(&active, index, 1);
         }
     }
 
@@ -8400,6 +8982,361 @@ bool VATSCameraContext::UseNextCamera()
 }
 }   // namespace ns_VATSCameraContext_UseNextCamera
 
+// @f4 0x142ab6260
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATS {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATS();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATS() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATS);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATS
+
+// @f4 0x142ab6290
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_VATS {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
+void BSReadWriteLock_ctor(void*);
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_VATS()
+{
+    BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_VATS
+
+// @f4 0x142ab62a0
+namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_VATS {
+extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
+
+// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+void InitIdentityMatrix()
+{
+    for (int row = 0; row < 3; ++row)
+        for (int col = 0; col < 4; ++col)
+            Scaleform_Render_Matrix3x4_float_Identity[row][col] = 0.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[0][0] = 1.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
+}
+}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_VATS
+
+// @f4 0x142ab62f0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATS {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATS();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATS()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATS);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATS
+
+// @f4 0x142ab6300
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATS {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATS();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATS()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATS);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATS
+
+// @f4 0x142ab6310
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATS {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATS();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATS()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATS);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATS
+
+// @f4 0x142ab6320
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATS {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATS();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATS()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATS);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATS
+
+// @f4 0x142ab6330
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATS {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATS();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATS()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATS);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATS
+
+// @f4 0x142ab6340
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATS {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATS();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATS()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATS);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATS
+
+// @f4 0x142ab6350
+namespace ns_init_BSAttachTechniques_AttachTechniqueM_VATS {
+void atexit_atonexit(void (*)());
+void atexit_BSAttachTechniques_AttachTechniqueM_VATS();
+
+void init_BSAttachTechniques_AttachTechniqueM_VATS()
+{
+    atexit_atonexit(atexit_BSAttachTechniques_AttachTechniqueM_VATS);
+}
+}   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_VATS
+
+// @f4 0x142ab6360
+namespace ns_init_VATSUtils_CameraContext {
+extern bool VATSUtils_CameraContext_bPlayCameraZoomSounds;
+extern bool VATSUtils_CameraContext_bCalculateHitFrame;
+extern void* VATSUtils_CameraContext_spCameraCommand_pPtr;
+extern void* VATSUtils_CameraContext_spPreviousCommand_pPtr;
+extern float NiPoint3_ZERO;
+extern float NiPoint3_ZERO_y;
+extern float NiPoint3_ZERO_z;
+extern float real_bf800000;
+extern void* VATSUtils_CameraContext_pCamera;
+extern uint64_t VATSUtils_CameraContext_fDollyPercentage;
+extern uint16_t VATSUtils_CameraContext_bDollyToNewPos;
+extern float VATSUtils_CameraContext_DollyStartingPos_x;
+extern float VATSUtils_CameraContext_DollyStartingPos_y;
+extern float VATSUtils_CameraContext_DollyStartingPos_z;
+extern float VATSUtils_CameraContext_fDollyStartTime;
+extern __m128 xmm_000000000000000000000000bf800000;
+extern __m128 VATSUtils_CameraContext_fDynamicCamCutTime;
+extern void* VATSUtils_CameraContext_pImagespaceMod;
+extern uint64_t VATSUtils_CameraContext_fCameraTimer;
+extern uint32_t VATSUtils_CameraContext_fDynamicCamOutroTime;
+extern float real_7f7fffff;
+extern float VATSUtils_CameraContext_fNextHitFrameSec;
+extern uint64_t VATSUtils_CameraContext_pCameraPath;
+extern uint64_t VATSUtils_CameraContext_pCameraList;
+extern uint32_t VATSUtils_CameraContext_bAdvanceCameraShot;
+extern bool VATSUtils_CameraContext_bCameraPathFinished;
+extern uint32_t VATSUtils_CameraContext_eCameraAction;
+extern void* VATSUtils_CameraContext_pTransitionImagespaceMod;
+
+void UIUtils_PlayMenuSound_char(const char* text);
+void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(void* object);
+void BGSCameraShot_FreeCamera(void* object);
+void ImageSpaceModifierInstance_Stop(void* object);
+void atexit_VATSUtils_CameraContext();
+void atexit_atonexit(void (*callback)());
+
+// Resets the VATS camera state: plays the camera-out sound if needed, releases the held objects and
+// restores the default values, then registers the exit handler.
+void init_VATSUtils_CameraContext()
+{
+    if (VATSUtils_CameraContext_bPlayCameraZoomSounds) {
+        VATSUtils_CameraContext_bPlayCameraZoomSounds = false;
+        UIUtils_PlayMenuSound_char("UIVATSCameraOut");
+    }
+
+    void* object = VATSUtils_CameraContext_spCameraCommand_pPtr;
+    VATSUtils_CameraContext_bCalculateHitFrame = false;
+    if (object) {
+        VATSUtils_CameraContext_spCameraCommand_pPtr = 0;
+        BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(object);
+    }
+
+    object = VATSUtils_CameraContext_spPreviousCommand_pPtr;
+    if (object) {
+        VATSUtils_CameraContext_spPreviousCommand_pPtr = 0;
+        BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(object);
+    }
+
+    void* camera = VATSUtils_CameraContext_pCamera;
+    VATSUtils_CameraContext_fDollyPercentage = 0;
+    VATSUtils_CameraContext_bDollyToNewPos = 0;
+    VATSUtils_CameraContext_DollyStartingPos_x = NiPoint3_ZERO;
+    VATSUtils_CameraContext_DollyStartingPos_y = NiPoint3_ZERO_y;
+    VATSUtils_CameraContext_DollyStartingPos_z = NiPoint3_ZERO_z;
+    VATSUtils_CameraContext_fDollyStartTime = real_bf800000;
+    if (camera) {
+        BGSCameraShot_FreeCamera(camera);
+    }
+
+    VATSUtils_CameraContext_fDynamicCamCutTime = xmm_000000000000000000000000bf800000;
+    object = VATSUtils_CameraContext_pImagespaceMod;
+    VATSUtils_CameraContext_pCamera = 0;
+    VATSUtils_CameraContext_fCameraTimer = 0;
+    VATSUtils_CameraContext_fDynamicCamOutroTime = 0;
+    VATSUtils_CameraContext_fNextHitFrameSec = real_7f7fffff;
+    VATSUtils_CameraContext_pCameraPath = 0;
+    VATSUtils_CameraContext_pCameraList = 0;
+    VATSUtils_CameraContext_bAdvanceCameraShot = 0;
+    VATSUtils_CameraContext_bCameraPathFinished = true;
+    VATSUtils_CameraContext_eCameraAction = 0;
+    if (object) {
+        ImageSpaceModifierInstance_Stop(object);
+    }
+
+    object = VATSUtils_CameraContext_pTransitionImagespaceMod;
+    VATSUtils_CameraContext_pImagespaceMod = 0;
+    if (object) {
+        ImageSpaceModifierInstance_Stop(object);
+    }
+    VATSUtils_CameraContext_pTransitionImagespaceMod = 0;
+    atexit_atonexit(atexit_VATSUtils_CameraContext);
+}
+}   // namespace ns_init_VATSUtils_CameraContext
+
+// @f4 0x142ab64b0
+namespace ns_init_DEG_15_VATS {
+extern float DEG_1_VATS;
+extern float DEG_15_VATS;
+
+// Derives one global setting from another at startup.
+void init_DEG_15_VATS()
+{
+    DEG_15_VATS = DEG_1_VATS * 15.0f;
+}
+}   // namespace ns_init_DEG_15_VATS
+
+// @f4 0x142ab64d0
+namespace ns_init_DEG_1_VATS {
+extern float DEG_TO_RAD_VATS;
+extern float DEG_1_VATS;
+
+void init_DEG_1_VATS()
+{
+    DEG_1_VATS = DEG_TO_RAD_VATS;
+}
+}   // namespace ns_init_DEG_1_VATS
+
+// @f4 0x142ab64f0
+namespace ns_init_VATSUtils_DeferredPathHelper {
+void atexit_atonexit(void (*)());
+void atexit_VATSUtils_DeferredPathHelper();
+
+void init_VATSUtils_DeferredPathHelper()
+{
+    atexit_atonexit(atexit_VATSUtils_DeferredPathHelper);
+}
+}   // namespace ns_init_VATSUtils_DeferredPathHelper
+
+// @f4 0x142ab6500
+namespace ns_init_VATSUtils_DeferredPathLoc {
+extern float NiPoint3_INFINITY_POINT3;
+extern float NiPoint3_INFINITY_POINT3_y;
+extern float NiPoint3_INFINITY_POINT3_z;
+extern float VATSUtils_DeferredPathLoc;
+extern float VATSUtils_DeferredPathLoc_y;
+extern float VATSUtils_DeferredPathLoc_z;
+
+void init_VATSUtils_DeferredPathLoc()
+{
+    VATSUtils_DeferredPathLoc = NiPoint3_INFINITY_POINT3;
+    VATSUtils_DeferredPathLoc_y = NiPoint3_INFINITY_POINT3_y;
+    VATSUtils_DeferredPathLoc_z = NiPoint3_INFINITY_POINT3_z;
+}
+}   // namespace ns_init_VATSUtils_DeferredPathLoc
+
+// @f4 0x142ab6540
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_VATS {
+extern unsigned char EmptyIdentifierSC_VATS[];
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_VATS()
+{
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_VATS, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_VATS
+
+// @f4 0x142ab6550
+namespace ns_init_VATSFillCrit {
+class BSFixedString;
+
+extern BSFixedString VATSFillCrit;
+extern BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
+extern int atexit_atonexit(void (*callback)());
+extern void atexit_VATSFillCrit();
+
+// src: The initializer's string literal supplies the name.
+void InitializeVATSFillCritFixedString()
+{
+    BSFixedString_ctor_char(&VATSFillCrit, "VATSFillCrit");
+    atexit_atonexit(atexit_VATSFillCrit);
+}
+}   // namespace ns_init_VATSFillCrit
+
+// @f4 0x142ab68e0
+namespace ns_init_bhkConvert_fBS2HkScaleSC_VATS {
+extern float fHk2BSScaleSC_VATS;
+extern float fBS2HkScaleSC_VATS;
+
+// Derives one global setting from another at startup.
+void init_bhkConvert_fBS2HkScaleSC_VATS()
+{
+    fBS2HkScaleSC_VATS = 1.0f / fHk2BSScaleSC_VATS;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_VATS
+
+// @f4 0x142ab6900
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_VATS {
+extern float DEG_15_VATS;
+extern float fMaxAngleToConsiderForwardC_VATS;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_VATS()
+{
+    fMaxAngleToConsiderForwardC_VATS = DEG_15_VATS;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_VATS
+
+// @f4 0x142ab6920
+namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_VATS {
+extern float DEG_15_VATS;
+extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_VATS;
+
+void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_VATS()
+{
+    fMaxDirectionAngleDifferenceToDetermineAlignedSC_VATS = DEG_15_VATS;
+}
+}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_VATS
+
+// @f4 0x142ab6940
+namespace ns_init_Movement_Constants_fSmallAngleS_VATS {
+extern float DEG_1_VATS;
+extern float fSmallAngleS_VATS;
+
+void init_Movement_Constants_fSmallAngleS_VATS()
+{
+    fSmallAngleS_VATS = DEG_1_VATS;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_VATS
+
+// @f4 0x142ab6960
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_VATS {
+extern float DEG_1_VATS;
+extern float fSmallAngleSpeedS_VATS;
+
+void init_Movement_Constants_fSmallAngleSpeedS_VATS()
+{
+    fSmallAngleSpeedS_VATS = DEG_1_VATS;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_VATS
+
 // @f4 0x142ab7320
 namespace ns_init_bhkConvert_vBS2HkScaleSC_VATS {
 extern float fBS2HkScaleSC_VATS;
@@ -8468,67 +9405,67 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VAT
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATS
 
 // @f4 0x142be91e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATS {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATS {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_VATS()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATS()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATS
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATS
 
 // @f4 0x142be91f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATS_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATS {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_VATS_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATS()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATS_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATS
 
 // @f4 0x142be9200
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATS_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATS {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_VATS_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATS()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATS_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATS
 
 // @f4 0x142be9210
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATS_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATS {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_VATS_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATS()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATS_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATS
 
 // @f4 0x142be9220
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATS_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATS {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_VATS_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATS()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATS_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATS
 
 // @f4 0x142be9230
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATS_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATS {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_VATS_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATS()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATS_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATS
 
 // @f4 0x142be9240
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_VATS {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char AttachTechniqueM_at_8_VATS;
-void BSTScatterTableBase_dtor_BGSAttachTechniques_2(void *object);
+void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
 
-void atexit_BSAttachTechniques_AttachTechniqueM_VATS() { BSTScatterTableBase_dtor_BGSAttachTechniques_2(&AttachTechniqueM_at_8_VATS); }
+void atexit_BSAttachTechniques_AttachTechniqueM_VATS() { BSTScatterTableBase_dtor_BSAttachTechniques(&AttachTechniqueM_at_8_VATS); }
 }   // namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_VATS
 
 // @f4 0x142be9250
@@ -8606,10 +9543,10 @@ extern "C" void atexit_VATSUtils_DeferredPathHelper()
 namespace ns_atexit_VATSFillCrit {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char VATSFillCrit_2;
+extern char VATSFillCrit;
 void BSFixedString_dtor(void *object);
 
-void atexit_VATSFillCrit() { BSFixedString_dtor(&VATSFillCrit_2); }
+void atexit_VATSFillCrit() { BSFixedString_dtor(&VATSFillCrit); }
 }   // namespace ns_atexit_VATSFillCrit
 
 // @f4 0x142be9b00
@@ -8619,7 +9556,7 @@ struct ElementArray {
     BSTArrayBase base;
 };
 
-void BSTArray_DestructItems_VATS(BSTArrayHeapAllocator* allocator, uint32_t first, uint32_t count);
+void BSTArray_DestructItems_VATSEvents(BSTArrayHeapAllocator* allocator, uint32_t first, uint32_t count);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -8630,7 +9567,7 @@ extern ElementArray src_pSinksA_pBuffer_VATS;
 // Releases the elements and storage of an array, then runs its member destructors.
 inline void DestroyArray(ElementArray* array) {
     if (array->allocator.data) {
-        BSTArray_DestructItems_VATS(&array->allocator, 0, array->base.size);
+        BSTArray_DestructItems_VATSEvents(&array->allocator, 0, array->base.size);
         array->allocator.Deallocate();
         array->base.size = 0;
     }

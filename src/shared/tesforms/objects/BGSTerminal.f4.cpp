@@ -8,7 +8,7 @@
 #include "Setting.h"
 
 // @f4 0x140306f60
-namespace ns_BGSTerminal_MenuItem_ctor_BGSTerminal_MenuItem {
+namespace ns_BGSTerminal_MenuItem_ctor_2 {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
@@ -140,7 +140,7 @@ BGSTerminal::MenuItem::MenuItem(const MenuItem& arSourceItem) :
 
     ucFlags = arSourceItem.ucFlags;
 }
-}   // namespace ns_BGSTerminal_MenuItem_ctor_BGSTerminal_MenuItem
+}   // namespace ns_BGSTerminal_MenuItem_ctor_2
 
 // @f4 0x1403071f0
 namespace ns_BGSTerminal_MenuItem_SetDisplayResult_TESTexture {
@@ -155,13 +155,13 @@ public:
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
 
 struct ScopedMemoryContext_1403071f0
 {
-    explicit ScopedMemoryContext_1403071f0(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext_1403071f0() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext_1403071f0(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext_1403071f0() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -269,7 +269,7 @@ struct __declspec(novtable) IKeywordFormBase {virtual ~IKeywordFormBase();virtua
 // KeywordComponent holds the complete verified 0x20-byte layout and invokes its original constructor.
 struct __declspec(novtable) BGSKeywordForm {virtual ~BGSKeywordForm();};
 struct __declspec(novtable) KeywordComponent:BGSKeywordForm,IKeywordFormBase {void* keywords;unsigned int numKeywords,field1c;void BGSKeywordForm_ctor();KeywordComponent(){BGSKeywordForm_ctor();}};
-struct LocalizedString {void* value;void BGSLocalizedString_ctor_void();void BGSLocalizedString_SetString(unsigned int);LocalizedString(){BGSLocalizedString_ctor_void();}};
+struct LocalizedString {void* value;void BGSLocalizedString_ctor();void BGSLocalizedString_SetString(unsigned int);LocalizedString(){BGSLocalizedString_ctor();}};
 struct TESFullName:BaseFormComponent {virtual ~TESFullName();LocalizedString name;TESFullName(){}};
 struct __declspec(novtable) TESActorBaseData:BaseFormComponent {virtual ~TESActorBaseData();
 unsigned __int64 field8;
@@ -607,12 +607,12 @@ public:
     BGSLocalizedString WelcomeText;
 };
 
-extern "C" __declspec(thread) int etMemContextS_2;
+extern "C" __declspec(thread) int etMemContextS;
 
 struct LoadTagScope {
     int previous;
-    explicit LoadTagScope(int tag) : previous(etMemContextS_2) { etMemContextS_2 = tag; }
-    ~LoadTagScope() { etMemContextS_2 = previous; }
+    explicit LoadTagScope(int tag) : previous(etMemContextS) { etMemContextS = tag; }
+    ~LoadTagScope() { etMemContextS = previous; }
 };
 
 // BGSTerminal::Load. src: PC_PDB_2019 0x140307650
@@ -785,21 +785,21 @@ namespace ns_ConcreteObjectFormFactory_BGSTerminal_55_116_3_ctor {
 class BGSTerminal;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_140308e00 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_140308e00(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_140308e00();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_140308e00* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_140308e00 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_140308e00(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 

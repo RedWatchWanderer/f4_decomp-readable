@@ -21,7 +21,7 @@
 // hkError::messageWarning (the shared map has no name at this address).
 int hkError_messageWarning(int id, const char* description, const char* file, int line);
 // HK_CURRENT_FILE of hkgpTriangulator.inl, the file string the game passes (the shared map has no name for it).
-extern const char string_1617[];
+extern const char str_Y_NightlyJobs_06_23_Mon_05_Source_Common_3[];
 
 struct hkGeometryProcessing
 {
@@ -463,6 +463,6 @@ void TriangulatorType::conformEdges()
         hkErrStream ostr(assertBuf, sizeof(assertBuf));
         ostr << "Infinite cycle detected during triangulation";
         // hkError::messageWarning(id, assertBuf, HK_CURRENT_FILE, __LINE__); 2034 is the warning's line in hkgpTriangulator.inl.
-        hkError_messageWarning(0x0D26E67D, assertBuf, string_1617, 2034);
+        hkError_messageWarning(0x0D26E67D, assertBuf, str_Y_NightlyJobs_06_23_Mon_05_Source_Common_3, 2034);
     }
 }

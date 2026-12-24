@@ -7,7 +7,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141f770b0
-namespace ns_DynamicAnimationTaggingGenerator_ctor_void {
+namespace ns_DynamicAnimationTaggingGenerator_ctor {
 // Minimal stand-ins for Havok generator types; fields sit at their exact offsets.
 struct GeneratorPartitionInfoStandIn {
     unsigned char bytes[0x28];
@@ -26,22 +26,22 @@ struct GeneratorStandIn {
 
 extern "C" {
 void* hkbNode_ctor_hkbNodeType(GeneratorStandIn* node, int nodeType);
-void* hkbGeneratorPartitionInfo_ctor_void(GeneratorPartitionInfoStandIn* partitionInfo);
+void* hkbGeneratorPartitionInfo_ctor(GeneratorPartitionInfoStandIn* partitionInfo);
 extern const unsigned char hkbGenerator_vftable[];  // hkbGenerator vftable
 extern const unsigned char DynamicAnimationTaggingGenerator_vftable[];  // DynamicAnimationTaggingGenerator vftable
 }
 
-GeneratorStandIn* DynamicAnimationTaggingGenerator_ctor_void(GeneratorStandIn* self) {
+GeneratorStandIn* DynamicAnimationTaggingGenerator_ctor(GeneratorStandIn* self) {
     hkbNode_ctor_hkbNodeType(self, 0x15);
     self->vtable = hkbGenerator_vftable;
-    hkbGeneratorPartitionInfo_ctor_void(&self->partitionInfo);
+    hkbGeneratorPartitionInfo_ctor(&self->partitionInfo);
     self->field78 = 0;
     self->flags |= 1;
     self->vtable = DynamicAnimationTaggingGenerator_vftable;
     self->defaultGenerator = nullptr;
     return self;
 }
-}   // namespace ns_DynamicAnimationTaggingGenerator_ctor_void
+}   // namespace ns_DynamicAnimationTaggingGenerator_ctor
 
 // @f4 0x141f77110
 namespace ns_DynamicAnimationTaggingGenerator_ctor_hkFinishLoadedObjectFlag {
@@ -99,7 +99,7 @@ DynamicAnimationTaggingGenerator::DynamicAnimationTaggingGenerator(hkFinishLoade
 namespace ns_DynamicAnimationTaggingGenerator_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* DynamicAnimationTaggingGenerator_ctor_DynamicAnimationTaggingGenerator(void* mem, void* arg);
+extern "C" void* DynamicAnimationTaggingGenerator_ctor_2(void* mem, void* arg);
 
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
@@ -116,7 +116,7 @@ struct hkMemoryRouter {
 void* AllocAndConstruct(void* arg) {
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* mem = router->m_heap->blockAlloc(0xa0);
-    return mem ? DynamicAnimationTaggingGenerator_ctor_DynamicAnimationTaggingGenerator(mem, arg) : 0;
+    return mem ? DynamicAnimationTaggingGenerator_ctor_2(mem, arg) : 0;
 }
 }   // namespace ns_DynamicAnimationTaggingGenerator_cloneNode
 
@@ -261,7 +261,7 @@ namespace ns_DynamicAnimationTaggingGenerator_generate {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMonitorStream_m_instance;   // TLS slot of the thread's monitor stream
-extern const char string_92[];    // timer end command
+extern const char str_Et[];    // timer end command
 
 class hkbContext;
 class hkbGeneratorOutput;
@@ -320,7 +320,7 @@ void DynamicAnimationTaggingGenerator::generate(const hkbContext&, const hkbGene
     if (&output != childOutput && childOutput != 0)
         hkbGeneratorOutputUtils::copyGeneratorOutput(*childOutput, output);
 
-    hkMonitorStream::getInstance().timerCommand(string_92);
+    hkMonitorStream::getInstance().timerCommand(str_Et);
 }
 }   // namespace ns_DynamicAnimationTaggingGenerator_generate
 
@@ -376,7 +376,7 @@ struct Host {
 };
 
 extern "C" SubObj* hkbBehaviorGraph_getNodeClone(void* a, void* b);
-extern "C" SubObj* hkbGeneratorSyncInfo_ctor_void(void* mem);
+extern "C" SubObj* hkbGeneratorSyncInfo_ctor(void* mem);
 extern "C" void hkString_memCpy(SubObj* dst, void* src, uint32_t sz);
 extern "C" void hkbGenerator_updateSync(Host* self);
 
@@ -391,7 +391,7 @@ void DynamicAnimationTaggingGenerator_updateSync(Host* self, Arg2* arg2) {
         if (!self->obj78) {
             hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             void* mem = r->m_heap->blockAlloc(0xa8);
-            self->obj78 = mem ? hkbGeneratorSyncInfo_ctor_void(mem) : 0;
+            self->obj78 = mem ? hkbGeneratorSyncInfo_ctor(mem) : 0;
         }
         SubObj* dst = self->obj78;
         hkString_memCpy(dst, src, 0xa8);
@@ -403,16 +403,16 @@ void DynamicAnimationTaggingGenerator_updateSync(Host* self, Arg2* arg2) {
 }   // namespace ns_DynamicAnimationTaggingGenerator_updateSync
 
 // @f4 0x141f77460
-namespace ns_DynamicAnimationTaggingGenerator_ctor_DynamicAnimationTaggingGenerator {
+namespace ns_DynamicAnimationTaggingGenerator_ctor_2 {
 // hkbGenerator vftable  // src: PDB 1.10.155
 extern const unsigned char hkbGenerator_vftable[];
 // DynamicAnimationTaggingGenerator vftable  // src: PDB 1.10.155
 extern const unsigned char DynamicAnimationTaggingGenerator_vftable[];
 
 // hkbNode::hkbNode  // src: PDB 1.10.155
-extern void hkbNode_ctor_hkbNode(void *arThis, const void *arToCopy);
+extern void hkbNode_ctor(void *arThis, const void *arToCopy);
 // hkbGeneratorPartitionInfo::hkbGeneratorPartitionInfo  // src: PDB 1.10.155
-extern void hkbGeneratorPartitionInfo_ctor_void(void *arPartitionInfo);
+extern void hkbGeneratorPartitionInfo_ctor(void *arPartitionInfo);
 
 struct hkbGenerator;
 
@@ -439,13 +439,13 @@ struct DynamicAnimationTaggingGenerator
 };
 
 // DynamicAnimationTaggingGenerator::DynamicAnimationTaggingGenerator  // src: PDB 1.10.155
-DynamicAnimationTaggingGenerator *DynamicAnimationTaggingGenerator_ctor_DynamicAnimationTaggingGenerator(
+DynamicAnimationTaggingGenerator *DynamicAnimationTaggingGenerator_ctor_2(
     DynamicAnimationTaggingGenerator *this_,
     const DynamicAnimationTaggingGenerator *arToCopy)
 {
-    hkbNode_ctor_hkbNode(this_, arToCopy);
+    hkbNode_ctor(this_, arToCopy);
     this_->__vftable = hkbGenerator_vftable;
-    hkbGeneratorPartitionInfo_ctor_void(&this_->m_partitionInfo);
+    hkbGeneratorPartitionInfo_ctor(&this_->m_partitionInfo);
     this_->__vftable = DynamicAnimationTaggingGenerator_vftable;
     this_->m_syncInfo = nullptr;
     hkbGenerator *defaultGenerator = arToCopy->m_pDefaultGenerator;
@@ -453,7 +453,7 @@ DynamicAnimationTaggingGenerator *DynamicAnimationTaggingGenerator_ctor_DynamicA
     this_->m_pDefaultGenerator = defaultGenerator;
     return this_;
 }
-}   // namespace ns_DynamicAnimationTaggingGenerator_ctor_DynamicAnimationTaggingGenerator
+}   // namespace ns_DynamicAnimationTaggingGenerator_ctor_2
 
 // @f4 0x141f774d0
 namespace ns_DynamicAnimationTaggingGenerator_operator_new {

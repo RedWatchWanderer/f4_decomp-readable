@@ -5,7 +5,7 @@
 
 // @f4 0x1428c6140
 namespace ns_BSEffectShaderPropertyColorController_CreateClone {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 extern void MemoryManager_UpdateInitState(void* pool, int* initFlag) throw();
@@ -15,8 +15,8 @@ extern const void* const BSEffectShaderPropertyColorController_vftable[];
 
 // Sets the thread's current memory context for the lifetime of the scope.
 struct ScopedMemoryContext {
-    ScopedMemoryContext(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() { etMemContextS_2 = saved; }
+    ScopedMemoryContext(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -242,7 +242,7 @@ namespace ns_BSEffectShaderPropertyColorController_CreateObject {
 // Creates a color controller through the game's memory manager.
 
 extern unsigned tls_index;                  // _tls_index  // src: PDB 1.10.155
-extern __declspec(thread) int etMemContextS_2;    // thread-local memory-manager marker  // src: PDB 1.10.155
+extern __declspec(thread) int etMemContextS;    // thread-local memory-manager marker  // src: PDB 1.10.155
 
 extern const unsigned char BSEffectShaderPropertyColorController_vftable[];     // BSEffectShaderPropertyColorController vftable  // src: PDB 1.10.155
 extern unsigned char MemoryManager_Instance_cbuffer[];           // MemoryManager instance buffer  // src: PDB 1.10.155
@@ -263,7 +263,7 @@ struct BSEffectShaderPropertyColorController // src: PDB 1.10.155
 struct Marker
 {
     int saved;
-    Marker() : saved(etMemContextS_2) { etMemContextS_2 = 0x3b; }
+    Marker() : saved(etMemContextS) { etMemContextS = 0x3b; }
 };
 
 void* BSEffectShaderPropertyColorController_CreateObject()
@@ -279,11 +279,11 @@ void* BSEffectShaderPropertyColorController_CreateObject()
         NiPoint3InterpController_ctor(object);
         object->uiType = 0;
         object->vftable = BSEffectShaderPropertyColorController_vftable;
-        etMemContextS_2 = marker.saved;
+        etMemContextS = marker.saved;
         return object;
     }
 
-    etMemContextS_2 = marker.saved;
+    etMemContextS = marker.saved;
     return object;
 }
 }   // namespace ns_BSEffectShaderPropertyColorController_CreateObject
@@ -614,7 +614,7 @@ class NiRTTI;
 class BSEffectShaderPropertyColorController;
 extern const NiRTTI BSEffectShaderPropertyColorController_ms_RTTI;
 
-// src: RTTI identifies the receiver of BSEffectShaderPropertyColorController_GetRTTI_void. The modding community identifies slot 2 as GetRTTI.
+// src: RTTI identifies the receiver of BSEffectShaderPropertyColorController_GetRTTI_2. The modding community identifies slot 2 as GetRTTI.
 const NiRTTI* BSEffectShaderPropertyColorController_GetRTTI(const BSEffectShaderPropertyColorController*)
 {
     return &BSEffectShaderPropertyColorController_ms_RTTI;

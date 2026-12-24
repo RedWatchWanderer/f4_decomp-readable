@@ -11,6 +11,8 @@
 #include <string.h>
 #include <wchar.h>
 #include <stddef.h>
+#include <windows.h>
+#include "BSSpinLock.h"
 
 // @f4 0x141b974b0
 namespace ns_NiObjectNET_LoadBinary {
@@ -418,7 +420,7 @@ void NiObjectNET_dtor(NiObjectNET* self)
 }   // namespace ns_NiObjectNET_dtor
 
 // @f4 0x141b97810
-namespace ns_NiObjectNET_SetName_NiObjectNET {
+namespace ns_NiObjectNET_SetName {
 struct Object;
 
 struct Object
@@ -427,16 +429,16 @@ struct Object
     unsigned char m10; // +0x10
 };
 
-void BSFixedString_operator_assign_BSFixedString(void*);
+void BSFixedString_operator_assign(void*);
 
-void NiObjectNET_SetName_NiObjectNET(Object* apArg1)
+void NiObjectNET_SetName(Object* apArg1)
 {
-    BSFixedString_operator_assign_BSFixedString(&apArg1->m10);
+    BSFixedString_operator_assign(&apArg1->m10);
 }
-}   // namespace ns_NiObjectNET_SetName_NiObjectNET
+}   // namespace ns_NiObjectNET_SetName
 
 // @f4 0x141b97820
-namespace ns_NiObjectNET_SetName_NiObjectNET_2 {
+namespace ns_NiObjectNET_SetName_2 {
 struct Object;
 
 struct Object
@@ -445,16 +447,16 @@ struct Object
     unsigned char m10; // +0x10
 };
 
-void BSFixedString_operator_assign_BSFixedString_2(void*);
+void BSFixedString_operator_assign_2(void*);
 
-void NiObjectNET_SetName_NiObjectNET_2(Object* apArg1)
+void NiObjectNET_SetName_2(Object* apArg1)
 {
-    BSFixedString_operator_assign_BSFixedString_2(&apArg1->m10);
+    BSFixedString_operator_assign_2(&apArg1->m10);
 }
-}   // namespace ns_NiObjectNET_SetName_NiObjectNET_2
+}   // namespace ns_NiObjectNET_SetName_2
 
 // @f4 0x141b97830
-namespace ns_NiObjectNET_AddExtraData_BSFixedString_NiExtraData {
+namespace ns_NiObjectNET_AddExtraData_BSFixedString {
 struct NamedEntry;
 
 extern int BSFixedString_QLength(const char* const* name);
@@ -475,13 +477,13 @@ bool AddNamedEntry(void* registry, const char* const* name, NamedEntry* entry)
         return false;
     return NiObjectNET_InsertExtraData(registry, entry);
 }
-}   // namespace ns_NiObjectNET_AddExtraData_BSFixedString_NiExtraData
+}   // namespace ns_NiObjectNET_AddExtraData_BSFixedString
 
 // @f4 0x141b978c0
-namespace ns_NiObjectNET_AddExtraData_NiExtraData {
-extern const unsigned char string_2[];
-extern const char string_1934[];  // "ED%03u"
-extern const char string_1935[];  // "ExtraData"
+namespace ns_NiObjectNET_AddExtraData {
+extern const unsigned char str_empty[];
+extern const char str_ED_03u[];  // "ED%03u"
+extern const char str_ExtraData[];  // "ExtraData"
 
 // src: PDB 1.10.155
 const struct NiRTTI
@@ -533,7 +535,7 @@ public:
     void* pExtra;
 };
 
-void BSsprintf_char_u_int64_char(char* pcBuffer, size_t uiSize, const char* pcFormat, ...);  // BSsprintf
+void BSsprintf_char_uint64(char* pcBuffer, size_t uiSize, const char* pcFormat, ...);  // BSsprintf
 bool BSStringT_char_256_FixedLengthMemoryManagementPol_Set(void* pString, const char* pcText, size_t uiLength);       // BSStringT<char,256,FixedLengthMemoryManagementPol>::Set
 unsigned short NiObjectNET_GetExtraDataSize(const NiObjectNET* pObject);                     // NiObjectNET::GetExtraDataSize
 void* BSFixedString_ctor_char(void* pString, const char* pcText);                       // BSFixedString::BSFixedString
@@ -557,14 +559,14 @@ bool NiObjectNET::AddExtraData(NiExtraData* pkExtra)
             unsigned __int16 usExtraDataSize = NiObjectNET_GetExtraDataSize(this);
             BSStaticStringT<256> tstring;
             char pcSuffix[6];
-            BSsprintf_char_u_int64_char(pcSuffix, sizeof(pcSuffix), string_1934, usExtraDataSize);
+            BSsprintf_char_uint64(pcSuffix, sizeof(pcSuffix), str_ED_03u, usExtraDataSize);
 
-            const char* pcFound = strstr(pcName, string_1935);
+            const char* pcFound = strstr(pcName, str_ExtraData);
             unsigned int uiLength = (pcFound > pcName) ? (unsigned int)(pcFound - pcName) : 0;
             BSStringT_char_256_FixedLengthMemoryManagementPol_Set(&tstring, pcName, uiLength);
             BSStringT_char_256_FixedLengthMemoryManagementPol_operator_add_assign(&tstring, pcSuffix);
 
-            const char* pcText = (tstring.pString != nullptr) ? tstring.pString : (const char*)string_2;
+            const char* pcText = (tstring.pString != nullptr) ? tstring.pString : (const char*)str_empty;
             BSFixedString kName;
             void* pkName = BSFixedString_ctor_char(&kName, pcText);
             NiExtraData_SetName(pkExtra, pkName);
@@ -574,7 +576,7 @@ bool NiObjectNET::AddExtraData(NiExtraData* pkExtra)
 
     return NiObjectNET_InsertExtraData(this, pkExtra);
 }
-}   // namespace ns_NiObjectNET_AddExtraData_NiExtraData
+}   // namespace ns_NiObjectNET_AddExtraData
 
 // @f4 0x141b97a10
 namespace ns_NiObjectNET_GetExtraData {
@@ -1028,13 +1030,13 @@ struct Object
 };
 void NiObject_ctor(Object* apThis);
 extern void* NiObjectNET_vftable[];
-void BSFixedString_ctor_void(void* apThis);
+void BSFixedString_ctor(void* apThis);
 
 Object* NiObjectNET_ctor(Object* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = NiObjectNET_vftable;
-	BSFixedString_ctor_void(&apThis->k10);
+	BSFixedString_ctor(&apThis->k10);
 	apThis->u18 = 0;
 	apThis->u20 = 0;
 	return apThis;
@@ -1153,3 +1155,18 @@ uint64_t NameHolder::BSStringT_char_256_FixedLengthMemoryManagementPol_QLength()
     return length;
 }
 }   // namespace ns_BSStringT_char_256_FixedLengthMemoryManagementPol_QLength
+
+// @f4 0x142aee9f0
+namespace ns_init_NiObjectNET_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiObjectNET_ms_RTTI;
+extern TypeInfo NiObject_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiObjectNET type by name.  src: STRING "NiObjectNET"
+void init_NiObjectNET_ms_RTTI()
+{
+    NiRTTI_ctor(&NiObjectNET_ms_RTTI, "NiObjectNET", &NiObject_ms_RTTI);
+}
+}   // namespace ns_init_NiObjectNET_ms_RTTI

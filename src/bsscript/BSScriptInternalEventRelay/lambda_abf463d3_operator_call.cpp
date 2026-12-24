@@ -194,8 +194,8 @@ struct lambda_52f4adbee5e1ab1b20c95afc65b99ad1 {
 
 // The vtables of the function-object callable that builds the event's arguments: std::_Func_base's, which its
 // constructor sets first, and the std::_Func_impl of the argument lambda.
-extern "C" const void* const std_Func_base_vftable_9[];
-extern "C" const void* const std_Func_impl_vftable_207[];
+extern "C" const void* const std_Func_base_vftable_BSScrapArray[];
+extern "C" const void* const std_Func_impl_vftable_lambda_52f4adbe[];
 
 // std::_Callable_obj: the stored lambda.
 struct BuildArgsCallee {
@@ -206,14 +206,14 @@ struct BuildArgsCallee {
 
 // std::_Func_base: the callable's vtable pointer.
 struct ArgumentCallableHeader {
-    ArgumentCallableHeader() : pVftable(std_Func_base_vftable_9) {}
+    ArgumentCallableHeader() : pVftable(std_Func_base_vftable_BSScrapArray) {}
 
     const void* const* pVftable;                       // 0x00
 };
 
 // std::_Func_impl up to its own vtable.
 struct BuildArgsCallableHeader : ArgumentCallableHeader {
-    BuildArgsCallableHeader() { pVftable = std_Func_impl_vftable_207; }
+    BuildArgsCallableHeader() { pVftable = std_Func_impl_vftable_lambda_52f4adbe; }
 };
 
 // That callable: the lambda and the allocator it came from.

@@ -1,517 +1,453 @@
 // Functions of Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree in the original source (src: PDB 1.10.155).
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
 #include "f4_common.h"
-#include <cstdint>
-#include <xmmintrin.h>
-#include <new>
+#include "hkPlanarPrelude.h"
+extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkcdSimdTree[16*4]; }
 
-// @f4 0x141837e30
-namespace ns_hkMath_pow {
-void powf_2();
+// @f4 0x141839340
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_hkcdDynamicSimdTree_getLeafAabb {
+// This unit's copy of the comparison mask table.
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
 
-void hkMath_pow(void)
-{
-    powf_2();
-    return;
-}
-}   // namespace ns_hkMath_pow
 
-// @f4 0x141837e40
-namespace ns_hkcdSimdTree_ctor_hkFinishLoadedObjectFlag {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    int m10; // +0x10
-};
-
-extern unsigned char hkcdSimdTree_vftable[];
-void hkcdSimdTree_clear(Object*, int);
-
-void* hkcdSimdTree_ctor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = hkcdSimdTree_vftable;
-    if (apArg2 != 0)
-    {
-        if (apArg1->m10 < 2)
-        {
-            hkcdSimdTree_clear(apArg1, apArg2);
-        }
-    }
-    return apArg1;
-}
-}   // namespace ns_hkcdSimdTree_ctor_hkFinishLoadedObjectFlag
-
-// @f4 0x141846990
-namespace ns_hkArray_bool_hkContainerHeapAllocator_clearAndDeallocate {
-// addr: 0x1416dd8e0
-// src: reasoned from disassembly
-
-class Allocator {
-public:
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
-};
-
-extern Allocator hkContainerHeapAllocator_s_alloc;
-
-struct ByteBuffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
-};
-
-void hkArray_bool_hkContainerHeapAllocator_clearAndDeallocate(ByteBuffer* buffer)
-{
-    int32_t count = buffer->count;
-    buffer->field08 = 0;
-    if (count >= 0)
-    {
-        uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
-    }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
-}
-}   // namespace ns_hkArray_bool_hkContainerHeapAllocator_clearAndDeallocate
-
-// @f4 0x141846e50
-namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandBy {
-// src: placeholder name hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandBy (the real member is an hkArray method; shape and callee from local disassembly)
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct hkResult { int res; hkResult(int r) : res(r) {} };
-struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
-struct hkElemStub { char bytes[4]; };
-struct hkArrayStub {
-    hkElemStub *data; int size; int capacityAndFlags;
-    hkElemStub *hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandBy(int n);
-};
-hkElemStub *hkArrayStub::hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandBy(int n)
-{
-    int oldSize = size;
-    int newSize = oldSize + n;
-    int cap = capacityAndFlags & 0x3fffffff;
-    if (cap < newSize) {
-        int want = cap * 2;
-        hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, newSize < want ? want : newSize, 4);
-    }
-    hkElemStub *p = data + oldSize;
-    size += n;
-    return p;
-}
-}   // namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandBy
-
-// @f4 0x141846ec0
-namespace ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_expandBy {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
-
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    // Copies tcopy into n elements (the POD path assigns).
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    // Appends n uninitialized elements and returns the first (POD). (Havok declares this HK_FORCE_INLINE.)
-    __forceinline T* _expandBy(hkMemoryAllocator& alloc, int n)
-    {
-        int oldsize = m_size;
-        _reserve(alloc, oldsize + n);
-        m_size += n;
-        return m_data + oldsize;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-namespace hkcdSimdTree {
-struct Node
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-};
-}
-
-struct hkContainerHeapAllocator
-{
-    struct Allocator : public hkMemoryAllocator
-    {
-    };
-
-    static hkMemoryAllocator& get(const void*);
-};
-
-// hkContainerHeapAllocator::s_alloc
-extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
-
-inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    // src: PC_PDB_2019 0x141846ec0
-    T* expandBy(int n)
-    {
-        return this->_expandBy(Allocator::get(this), n);
-    }
-};
-
-template hkcdSimdTree::Node* hkArray<hkcdSimdTree::Node, hkContainerHeapAllocator>::expandBy(int n);
-}   // namespace ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_expandBy
-
-// @f4 0x141846f30
-namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandOne {
-struct IntArray
-{
-    int32_t* data;
-    int32_t size;
-    uint32_t flags;
-};
-
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-
-void hkArrayUtil_reserveMore(void* lockBase, IntArray* array, uint32_t allocatorTag);
-
-int32_t* hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandOne(IntArray* array)
-{
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 4);
-
-    int64_t index = (int64_t)(int32_t)array->size;
-    int32_t* slot = array->data + index;
-    array->size = (int32_t)array->size + 1;
-    return slot;
-}
-}   // namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandOne
-
-// @f4 0x141846f80
-namespace ns_hkcdDynamicSimdTree_findInsertionPoint {
-// src: PC_PDB_2019 (hkVector4f, reduced)
-struct hkVector4f
-{
-    __m128 m_quad;
-};
-
-// src: PC_PDB_2019 (hkAabb)
-class hkAabb
-{
-public:
-    hkVector4f m_min;   // 00
-    hkVector4f m_max;   // 10
-};
-
-// src: PC_PDB_2019 (hkcdSimdTree, reduced)
 struct hkcdSimdTree
 {
-    // src: PC_PDB_2019 (hkcdSimdTree::Node: four child boxes, transposed)
-    struct Node
-    {
-        __m128 m_lx;        // 00
-        __m128 m_hx;        // 10
-        __m128 m_ly;        // 20
-        __m128 m_hy;        // 30
-        __m128 m_lz;        // 40
-        __m128 m_hz;        // 50
-        int m_data[4];      // 60
-    };
+	struct Node
+	{
+		hkVector4f m_lx;
+		hkVector4f m_hx;
+		hkVector4f m_ly;
+		hkVector4f m_hy;
+		hkVector4f m_lz;
+		hkVector4f m_hz;
+		hkUint32 m_data[4];
 
-    void* m_unk00;          // 00
-    Node* m_nodes;          // 08 (hkArray<Node> data)
-    int m_nodesSize;        // 10
-    int m_nodesCapacity;    // 14
+		__forceinline void getAabb(int i, hkAabb* __restrict aabb) const
+		{
+			aabb->m_min.set(m_lx.getComponent(i), m_ly.getComponent(i), m_lz.getComponent(i), hkSimdFloat32::getConstant<HK_QUADREAL_0>());
+			aabb->m_max.set(m_hx.getComponent(i), m_hy.getComponent(i), m_hz.getComponent(i), hkSimdFloat32::getConstant<HK_QUADREAL_0>());
+		}
+	};
+
+	hkUint8 m_pad00[0x08];
+	Node* m_nodes;
+	hkUint8 m_pad10[0x08];
 };
 
-// src: PC_PDB_2019 (hkcdDynamicSimdTree, reduced)
 struct hkcdDynamicSimdTree : public hkcdSimdTree
 {
-    // src: PC_PDB_2019 (hkcdDynamicSimdTree::Location)
-    struct Location
-    {
-        unsigned int m_parent : 30;
-        unsigned int m_slot : 2;
+	struct Location
+	{
+		hkUint32 m_node : 30;
+		hkUint32 m_slot : 2;
+	};
+
+	hkUint8 m_pad18[0x248 - 0x18];
+	Location* m_leavesLocations;
+
+	void getLeafAabb(int leaf, hkAabb* __restrict aabb) const;
+};
+
+// src: PC_PDB_2019 0x141839340
+void hkcdDynamicSimdTree::getLeafAabb(int leaf, hkAabb* __restrict aabb) const
+{
+	const Location& location = m_leavesLocations[leaf];
+	m_nodes[location.m_node].getAabb(location.m_slot, aabb);
+}
+}   // namespace ns_hkcdDynamicSimdTree_getLeafAabb
+#pragma pop_macro("HK_MASKTOCMP_F")
+
+// @f4 0x141839a20
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_hkcdDynamicSimdTree_refitLeaf {
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
+
+struct hkcdFourAabb {
+    hkVector4f m_lx, m_hx, m_ly, m_hy, m_lz, m_hz;
+
+    __forceinline void setAabb(int lane, const hkAabb &box) {
+        m_lx.setComponent(lane, box.m_min.getComponent<0>());
+        m_hx.setComponent(lane, box.m_max.getComponent<0>());
+        m_ly.setComponent(lane, box.m_min.getComponent<1>());
+        m_hy.setComponent(lane, box.m_max.getComponent<1>());
+        m_lz.setComponent(lane, box.m_min.getComponent<2>());
+        m_hz.setComponent(lane, box.m_max.getComponent<2>());
+    }
+};
+
+class hkcdSimdTree : public hkBaseObject {
+public:
+    struct TransposedAabb : hkcdFourAabb {};
+    struct Node : hkcdFourAabb {
+        hkUint32 m_data[4];
+    };
+    hkArray<Node> m_nodes;
+};
+
+class hkcdDynamicSimdTree : public hkcdSimdTree {
+public:
+    struct Location {
+        unsigned m_node : 30;
+        unsigned m_child : 2;
+
+        bool isValid() const { return m_node != 0; }
     };
 
-    int findInsertionPoint(const hkAabb& aabb, int nodeIndex) const;
+    hkInplaceArray<int, 64> m_freeLeaves, m_freeNodes;
+    hkArray<Location> m_nodesParents, m_leavesLocations;
 
-    char unk18[0x238 - 0x18];
-    Location* m_nodesParents;   // 238 (hkArray<Location> data)
-};
+    int refitLeaf(int leaf, const hkAabb &aabb);
 
-// src: PC_PDB_2019 0x141846f80
-int hkcdDynamicSimdTree::findInsertionPoint(const hkAabb& aabb, int nodeIndex) const
-{
-    __m128 aabbT[6];
-    aabbT[0] = _mm_shuffle_ps(aabb.m_min.m_quad, aabb.m_min.m_quad, 0x00);
-    aabbT[1] = _mm_shuffle_ps(aabb.m_min.m_quad, aabb.m_min.m_quad, 0x55);
-    aabbT[2] = _mm_shuffle_ps(aabb.m_min.m_quad, aabb.m_min.m_quad, 0xaa);
-    aabbT[3] = _mm_shuffle_ps(aabb.m_max.m_quad, aabb.m_max.m_quad, 0x00);
-    aabbT[4] = _mm_shuffle_ps(aabb.m_max.m_quad, aabb.m_max.m_quad, 0x55);
-    aabbT[5] = _mm_shuffle_ps(aabb.m_max.m_quad, aabb.m_max.m_quad, 0xaa);
+    __forceinline int refitBranch(int nodeIndex) {
 
-    Location location = m_nodesParents[nodeIndex];
-    while (location.m_parent) {
-        const Node& parentNode = m_nodes[location.m_parent];
-        __m128 cx = _mm_and_ps(_mm_cmple_ps(parentNode.m_lx, aabbT[0]), _mm_cmple_ps(aabbT[3], parentNode.m_hx));
-        __m128 cy = _mm_and_ps(_mm_cmple_ps(parentNode.m_ly, aabbT[1]), _mm_cmple_ps(aabbT[4], parentNode.m_hy));
-        __m128 cz = _mm_and_ps(_mm_cmple_ps(parentNode.m_lz, aabbT[2]), _mm_cmple_ps(aabbT[5], parentNode.m_hz));
-        __m128 cxy = _mm_and_ps(cx, cy);
-        __m128 cxyz = _mm_and_ps(cxy, cz);
-        if (_mm_movemask_ps(cxyz) & (1 << location.m_slot))
-            break;
-        nodeIndex = location.m_parent;
-        location = m_nodesParents[nodeIndex];
+        Location parentLocation = m_nodesParents[nodeIndex];
+        if (parentLocation.isValid()) {
+
+            Node *parent = &m_nodes.begin()[int(parentLocation.m_node)];
+            do {
+                const hkcdFourAabb current = *parent;
+                const unsigned &childData = parent->m_data[parentLocation.m_child];
+                const Node &child = m_nodes.begin()[int(childData >> 1)];
+
+                TransposedAabb childCompoundT;
+                hkcdFourAabb updatedParent;
+                childCompoundT.m_lx.setAll(child.m_lx.horizontalMin<4>());
+                hkVector4fComparison childMask;
+                childMask.set(static_cast<hkVector4ComparisonMask::Mask>(1 << parentLocation.m_child));
+                childCompoundT.m_hx.setAll(child.m_hx.horizontalMax<4>());
+                childCompoundT.m_ly.setAll(child.m_ly.horizontalMin<4>());
+                childCompoundT.m_hy.setAll(child.m_hy.horizontalMax<4>());
+                childCompoundT.m_lz.setAll(child.m_lz.horizontalMin<4>());
+                childCompoundT.m_hz.setAll(child.m_hz.horizontalMax<4>());
+                updatedParent.m_lx.setSelect(childMask, childCompoundT.m_lx, current.m_lx);
+                updatedParent.m_hx.setSelect(childMask, childCompoundT.m_hx, current.m_hx);
+                updatedParent.m_ly.setSelect(childMask, childCompoundT.m_ly, current.m_ly);
+                updatedParent.m_hy.setSelect(childMask, childCompoundT.m_hy, current.m_hy);
+                updatedParent.m_lz.setSelect(childMask, childCompoundT.m_lz, current.m_lz);
+                updatedParent.m_hz.setSelect(childMask, childCompoundT.m_hz, current.m_hz);
+
+                hkVector4fComparison cx, cy, cz, cxy, cxyz;
+                cx.setAnd(updatedParent.m_hx.equal(current.m_hx), updatedParent.m_lx.equal(current.m_lx));
+                cy.setAnd(updatedParent.m_hy.equal(current.m_hy), updatedParent.m_ly.equal(current.m_ly));
+                cz.setAnd(updatedParent.m_hz.equal(current.m_hz), updatedParent.m_lz.equal(current.m_lz));
+                cxy.setAnd(cy, cx);
+                cxyz.setAnd(cxy, cz);
+                if (cxyz.allAreSet())
+                    return parentLocation.m_node;
+
+                parentLocation = m_nodesParents[int(parentLocation.m_node)];
+                static_cast<hkcdFourAabb &>(*parent) = updatedParent;
+                parent = &m_nodes.begin()[int(parentLocation.m_node)];
+            } while (parentLocation.isValid());
+        }
+        return nodeIndex;
     }
-    return nodeIndex;
-}
-}   // namespace ns_hkcdDynamicSimdTree_findInsertionPoint
-
-// @f4 0x141847320
-namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitBranch_hkcdSimdTree {
-struct hkVector4f
-{
-    __m128 m_quad;
 };
+
+// src: PC_PDB_2019 0x141839a20
+int hkcdDynamicSimdTree::refitLeaf(int leaf, const hkAabb &aabb) {
+    const Location location = m_leavesLocations[leaf];
+    Node &node = m_nodes[location.m_node];
+    node.setAabb(location.m_child, aabb);
+    return refitBranch(location.m_node);
+}
+}   // namespace ns_hkcdDynamicSimdTree_refitLeaf
+#pragma pop_macro("HK_MASKTOCMP_F")
+
+// @f4 0x141839da0
+#pragma push_macro("HK_MASKTOCMP_F")
+#pragma push_macro("g_vectorfConstants")
+namespace ns_hkcdDynamicSimdTree_refitAllLeaves {
+#define g_vectorfConstants g_vectorfConstants_2
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
+
+extern const int hkcdSimdTreeUtils_Tables_g_maskToBitCount[16];
+
+static __forceinline int compactAndCount(const hkVector4fComparison &comp, const hkIntVector &values,
+                                         hkIntVector &leaves) {
+    hkIntVector compactedValues = values;
+    hkVector4f sortKeys;
+    sortKeys.load<4>(&hkVector4f::getConstant<HK_QUADREAL_8421>().m_quad.m128_f32[0]);
+    sortKeys.zeroIfFalse(comp);
+    {
+        hkVector4f low, high, otherValues;
+        hkIntVector otherIndices;
+        low.setPermutation<hkVectorPermutation::XXZZ>(sortKeys);
+        high.setPermutation<hkVectorPermutation::YYWW>(sortKeys);
+        const hkVector4fComparison swap = low.less(high);
+        otherIndices.setPermutation<hkVectorPermutation::YXWZ>(compactedValues);
+        otherValues.setPermutation<hkVectorPermutation::YXWZ>(sortKeys);
+        sortKeys.setSelect(swap, otherValues, sortKeys);
+        compactedValues.setSelect(swap, otherIndices, compactedValues);
+    }
+    {
+        hkVector4f low, high, otherValues;
+        hkIntVector otherIndices;
+        low.setPermutation<hkVectorPermutation::XYXY>(sortKeys);
+        high.setPermutation<hkVectorPermutation::ZWZW>(sortKeys);
+        const hkVector4fComparison swap = low.less(high);
+        otherIndices.setPermutation<hkVectorPermutation::ZWXY>(compactedValues);
+        otherValues.setPermutation<hkVectorPermutation::ZWXY>(sortKeys);
+        sortKeys.setSelect(swap, otherValues, sortKeys);
+        compactedValues.setSelect(swap, otherIndices, compactedValues);
+    }
+    {
+        hkVector4f low, high;
+        hkIntVector otherIndices;
+        low.setPermutation<hkVectorPermutation::XYYW>(sortKeys);
+        high.setPermutation<hkVectorPermutation::XZZW>(sortKeys);
+        const hkVector4fComparison swap = low.less(high);
+        otherIndices.setPermutation<hkVectorPermutation::XZYW>(compactedValues);
+        compactedValues.setSelect(swap, otherIndices, compactedValues);
+    }
+    leaves = compactedValues;
+    return hkcdSimdTreeUtils_Tables_g_maskToBitCount[comp.getMask()];
+}
+struct hkcdFourAabb {
+    hkVector4f m_lx, m_hx, m_ly, m_hy, m_lz, m_hz;
+
+    __forceinline void setAabb(int lane, const hkAabb &box) {
+        m_lx.setComponent(lane, box.m_min.getComponent<0>());
+        m_hx.setComponent(lane, box.m_max.getComponent<0>());
+        m_ly.setComponent(lane, box.m_min.getComponent<1>());
+        m_hy.setComponent(lane, box.m_max.getComponent<1>());
+        m_lz.setComponent(lane, box.m_min.getComponent<2>());
+        m_hz.setComponent(lane, box.m_max.getComponent<2>());
+    }
+};
+
+class hkcdSimdTree : public hkBaseObject {
+  public:
+    struct TransposedAabb : hkcdFourAabb {};
+    struct Node : hkcdFourAabb {
+        hkUint32 m_data[4];
+    };
+    hkArray<Node> m_nodes;
+};
+
+class hkcdDynamicSimdTree : public hkcdSimdTree {
+  public:
+    struct AabbProvider {
+        virtual ~AabbProvider();
+        virtual void getAabbs(const int *leaves, int count, hkAabb *boxes) const = 0;
+    };
+    struct Location {
+        unsigned m_node : 30;
+        unsigned m_child : 2;
+
+        bool isValid() const { return m_node != 0; }
+    };
+
+    hkInplaceArray<int, 64> m_freeLeaves, m_freeNodes;
+    hkArray<Location> m_nodesParents, m_leavesLocations;
+
+    int refitAllLeaves(int nodeIndex, const AabbProvider *aabbProvider, int *refitNodeOut);
+
+    __forceinline int refitBranch(int nodeIndex) {
+
+        Location parentLocation = m_nodesParents[nodeIndex];
+        if (parentLocation.isValid()) {
+
+            Node *parent = &m_nodes.begin()[int(parentLocation.m_node)];
+            do {
+                const hkcdFourAabb current = *parent;
+                const unsigned &childData = parent->m_data[parentLocation.m_child];
+                const Node &child = m_nodes.begin()[int(childData >> 1)];
+
+                TransposedAabb childCompoundT;
+                hkcdFourAabb updatedParent;
+                const hkSimdFloat32 xMin = child.m_lx.horizontalMin<4>();
+                hkVector4fComparison childMask;
+                childMask.set(static_cast<hkVector4ComparisonMask::Mask>(1 << parentLocation.m_child));
+                childCompoundT.m_lx.setAll(xMin);
+                childCompoundT.m_hx.setAll(child.m_hx.horizontalMax<4>());
+                childCompoundT.m_ly.setAll(child.m_ly.horizontalMin<4>());
+                childCompoundT.m_hy.setAll(child.m_hy.horizontalMax<4>());
+                childCompoundT.m_lz.setAll(child.m_lz.horizontalMin<4>());
+                childCompoundT.m_hz.setAll(child.m_hz.horizontalMax<4>());
+                updatedParent.m_lx.setSelect(childMask, childCompoundT.m_lx, current.m_lx);
+                updatedParent.m_hx.setSelect(childMask, childCompoundT.m_hx, current.m_hx);
+                updatedParent.m_ly.setSelect(childMask, childCompoundT.m_ly, current.m_ly);
+                updatedParent.m_hy.setSelect(childMask, childCompoundT.m_hy, current.m_hy);
+                updatedParent.m_lz.setSelect(childMask, childCompoundT.m_lz, current.m_lz);
+                updatedParent.m_hz.setSelect(childMask, childCompoundT.m_hz, current.m_hz);
+
+                hkVector4fComparison cx, cy, cz, cxy, cxyz;
+                cx.setAnd(updatedParent.m_hx.equal(current.m_hx),
+                          updatedParent.m_lx.equal(current.m_lx));
+                cy.setAnd(updatedParent.m_hy.equal(current.m_hy),
+                          updatedParent.m_ly.equal(current.m_ly));
+                cz.setAnd(updatedParent.m_hz.equal(current.m_hz),
+                          updatedParent.m_lz.equal(current.m_lz));
+                cxy.setAnd(cy, cx);
+                cxyz.setAnd(cxy, cz);
+                if (cxyz.allAreSet())
+                    return parentLocation.m_node;
+
+                parentLocation = m_nodesParents[int(parentLocation.m_node)];
+                static_cast<hkcdFourAabb &>(*parent) = updatedParent;
+                parent = &m_nodes.begin()[int(parentLocation.m_node)];
+            } while (parentLocation.isValid());
+        }
+        return nodeIndex;
+    }
+};
+// src: PC_PDB_2019 0x141839da0
+int hkcdDynamicSimdTree::refitAllLeaves(int nodeIndex, const AabbProvider *aabbProvider,
+                                        int *refitNodeOut) {
+    int refitRootBase;
+    int &refitOut = refitNodeOut ? *refitNodeOut : refitRootBase;
+    refitOut = 0;
+    if (nodeIndex < 1)
+        return 0;
+    Node &node = m_nodes[nodeIndex];
+    hkIntVector values, masks, leavesValues, leaves;
+    values.load<4>(node.m_data);
+    masks.setShiftLeft32<31>(values);
+    leavesValues.setShiftRight32<1>(values);
+    const hkVector4fComparison valid = masks.lessZeroS32();
+    if (masks.equalZeroS32().allAreSet())
+        return 0;
+    int numLeaves = compactAndCount(valid, leavesValues, leaves);
+    hkAabb aabbs[4];
+    aabbProvider->getAabbs(leaves.m_quad.m128i_i32, numLeaves, aabbs);
+    for (int i = 0; i < numLeaves; ++i)
+        node.setAabb(m_leavesLocations[leaves.m_quad.m128i_i32[i]].m_child, aabbs[i]);
+    refitOut = refitBranch(nodeIndex);
+    return numLeaves;
+}
+}   // namespace ns_hkcdDynamicSimdTree_refitAllLeaves
+#pragma pop_macro("HK_MASKTOCMP_F")
+#pragma pop_macro("g_vectorfConstants")
+
+// @f4 0x141846ac0
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_hkcdSimdTreeUtils_Build_createChildren {
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
+
+struct hkcdFourAabb {
+  hkVector4f m_lx, m_hx, m_ly, m_hy, m_lz, m_hz;
+};
+struct hkcdSimdTree {
+  struct Node : hkcdFourAabb {
+    hkUint32 m_data[4];
+  };
+  struct IParallelBuild;
+  struct BuildContext {
+    virtual ~BuildContext();
+    IParallelBuild *m_parallel;
+    int m_numLevelToUnfold, m_log2ClusterSize, m_singlePassThreshold;
+    bool m_refitOnly;
+    hkArray<hkVector4f> m_points;
+  };
+};
+namespace hkcdSimdTreeUtils {
+struct Build {
+  struct Range {
+    int m_origin, m_size, m_root;
+  };
+  static void createChildren(const hkcdSimdTree::BuildContext &, const Range *, int,
+                             const hkcdSimdTree::Node *, hkcdSimdTree::Node *__restrict,
+                             hkcdSimdTree::Node *__restrict &, Range *__restrict, int &);
+};
+} // namespace hkcdSimdTreeUtils
+extern const hkVector4ComparisonMask::Mask hkcdSimdTreeUtils_Build_createChildren_masks_cst[];
+extern const hkIntVector g_intVectorConstants_1_0;
+extern const hkIntVector g_intVectorConstants_2_0;
+
+// src: PC_PDB_2019 0x141846ac0
+void hkcdSimdTreeUtils::Build::createChildren(const hkcdSimdTree::BuildContext &context,
+                                              const Range *subRanges, int numSubRanges,
+                                              const hkcdSimdTree::Node *nodeBase,
+                                              hkcdSimdTree::Node *__restrict root,
+                                              hkcdSimdTree::Node *__restrict &children,
+                                              Range *__restrict rangeStack, int &stackSize) {
+
+  const int log2ClusterSize = context.m_log2ClusterSize;
+  const int clusterSize = 1 << log2ClusterSize;
+  const hkVector4f *points = context.m_points.begin();
+  hkIntVector rootData;
+  rootData.setZero();
+  for (int i = 0; i < numSubRanges; ++i) {
+    const Range &range = subRanges[i];
+    int subRangeSizeInClusters = (range.m_size + clusterSize - 1) >> log2ClusterSize;
+    if (subRangeSizeInClusters > 1) {
+      int childIndex = int(children - nodeBase);
+      rootData.setComponent(i, childIndex << 1);
+      if (subRangeSizeInClusters <= 4 && log2ClusterSize == 0) {
+        hkIntVector data;
+        data.set(points[range.m_origin].getInt24W(), points[range.m_origin + 1].getInt24W(),
+                 points[range.m_origin + 2].getInt24W(), points[range.m_origin + 3].getInt24W());
+        data.setShiftLeft32<1>(data);
+        data.setOr(data, g_intVectorConstants_2_0);
+        hkVector4fComparison mask;
+        mask.set(hkcdSimdTreeUtils_Build_createChildren_masks_cst[range.m_size]);
+        data.setSelect(mask, data, g_intVectorConstants_1_0);
+        data.store<4>(children->m_data);
+      } else {
+        Range next = {range.m_origin, range.m_size, childIndex};
+        rangeStack[stackSize++] = next;
+      }
+      ++children;
+    } else {
+      unsigned data = log2ClusterSize ? ((range.m_origin << log2ClusterSize) | (range.m_size - 1))
+                                      : points[range.m_origin].getInt24W();
+      rootData.setComponent(i, (data << 1) | 1);
+    }
+  }
+  rootData.store<4>(root->m_data);
+}
+}   // namespace ns_hkcdSimdTreeUtils_Build_createChildren
+#pragma pop_macro("HK_MASKTOCMP_F")
+
+// @f4 0x141846d30
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_hkcdSimdTreeUtils_Build_createInternals {
+// This unit's copy of the comparison mask table.
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
+
 
 namespace hkcdSimdTree
 {
-    struct Node;
+	struct Node
+	{
+		hkVector4f m_bounds[6];
+		hkUint32 m_data[4];
+	};
 }
 
-namespace hkcdSimdTreeUtils { namespace Build {
-
-struct GetLeafAabbFromAabbs16
+namespace hkcdSimdTreeUtils
 {
-    __m128 m_data[7];
-};
+	struct Build
+	{
+		struct Range
+		{
+			__forceinline Range() {}
+			__forceinline Range(int origin, int size, int root) : m_origin(origin), m_size(size), m_root(root) {}
 
-class IRefit
-{
-public:
-    template<class GetLeafAabb>
-    struct GetClusterAabb
-    {
-        GetClusterAabb(const GetLeafAabb& getLeaf, const hkVector4f* points, int log2ClusterSize)
-            : m_getLeafAabb(getLeaf), m_points(points), m_log2ClusterSize(log2ClusterSize), m_clusterMask((1 << log2ClusterSize) - 1) {}
+			int m_origin;
+			int m_size;
+			int m_root;
+		};
 
-        GetLeafAabb m_getLeafAabb;
-        const hkVector4f* m_points;
-        int m_log2ClusterSize;
-        int m_clusterMask;
-    };
-
-    virtual void Slot0();
-    virtual void refitBranch(const hkVector4f* points, int log2ClusterSize, hkcdSimdTree::Node* nodes, int firstNode, int numNodes) const = 0;
-
-protected:
-    template<class Getter>
-    static void _refitBranch(const Getter& getter, hkcdSimdTree::Node* __restrict nodes, int firstNode, int numNodes);
-};
-
-template<class GetLeafAabb>
-class RefitT : public IRefit
-{
-public:
-    // src: PC_PDB_2019 0x141847320
-    virtual void refitBranch(const hkVector4f* points, int log2ClusterSize, hkcdSimdTree::Node* nodes, int firstNode, int numNodes) const;
-
-    GetLeafAabb m_getLeafAabb;
-};
-
-template<class GetLeafAabb>
-void RefitT<GetLeafAabb>::refitBranch(const hkVector4f* points, int log2ClusterSize, hkcdSimdTree::Node* nodes, int firstNode, int numNodes) const
-{
-    if (log2ClusterSize)
-    {
-        GetClusterAabb<GetLeafAabb> getter(m_getLeafAabb, points, log2ClusterSize);
-        _refitBranch(getter, nodes, firstNode, numNodes);
-    }
-    else
-    {
-        _refitBranch(m_getLeafAabb, nodes, firstNode, numNodes);
-    }
+		static void createInternals(const Range* subRanges, int numSubRanges, const hkcdSimdTree::Node* nodeBase, hkcdSimdTree::Node* __restrict root, hkcdSimdTree::Node* __restrict& children, Range* __restrict rangeStack, int& stackSize);
+	};
 }
 
-template class RefitT<GetLeafAabbFromAabbs16>;
-
-}}
-}   // namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitBranch_hkcdSimdTree
-
-// @f4 0x1418473d0
-namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitBranch_hkcdSimdTree_2 {
-struct Owner
+// src: PC_PDB_2019 0x141846d30
+void hkcdSimdTreeUtils::Build::createInternals(const Range* subRanges, int numSubRanges, const hkcdSimdTree::Node* nodeBase, hkcdSimdTree::Node* __restrict root, hkcdSimdTree::Node* __restrict& children, Range* __restrict rangeStack, int& stackSize)
 {
-    uint32_t unk00;
-    void* unk08;
-};
-
-struct Range
-{
-    void* unk00;
-    void* unk08;
-    uint32_t unk10;
-    uint32_t unk14;
-};
-
-void hkcdSimdTreeUtils_Build_IRefit_refitBranch_hkcdSimdTree(Range* range, void* arg, uint32_t count, uint32_t extra);
-void hkcdSimdTreeUtils_Build_IRefit_refitBranch_hkcdSimdTree_4(void** slot, void* arg, uint32_t count, uint32_t extra);
-
-void hkcdSimdTreeUtils_Build_RefitT_refitBranch_hkcdSimdTree(Owner* owner, void* arg, uint32_t bitCount, void* arg2, uint32_t extra, uint32_t extra2)
-{
-    if (bitCount != 0)
-    {
-        Range range;
-        range.unk00 = owner->unk08;
-        range.unk08 = arg;
-        range.unk10 = bitCount;
-        range.unk14 = (1u << bitCount) - 1;
-        hkcdSimdTreeUtils_Build_IRefit_refitBranch_hkcdSimdTree(&range, arg2, extra, extra2);
-    }
-    else
-    {
-        hkcdSimdTreeUtils_Build_IRefit_refitBranch_hkcdSimdTree_4(&owner->unk08, arg2, extra, extra2);
-    }
+	hkIntVector rootData;
+	rootData.setZero();
+	for (int i = 0; i < numSubRanges; i++)
+	{
+		const int childIndex = int(children - nodeBase);
+		rootData.setComponent(i, childIndex * 2);
+		rangeStack[stackSize++] = Range(subRanges[i].m_origin, subRanges[i].m_size, childIndex);
+		children++;
+	}
+	rootData.store<4>(root->m_data);
 }
-}   // namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitBranch_hkcdSimdTree_2
-
-// @f4 0x141847430
-namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitBranch_hkcdSimdTree_3 {
-struct Owner
-{
-    uint32_t unk00;
-    void* unk08;
-};
-
-struct Range
-{
-    void* unk00;
-    void* unk08;
-    uint32_t unk10;
-    uint32_t unk14;
-};
-
-void hkcdSimdTreeUtils_Build_IRefit_refitBranch_hkcdSimdTree_2(Range* range, void* arg, uint32_t count, uint32_t extra);
-void hkcdSimdTreeUtils_Build_IRefit_refitBranch_hkcdSimdTree_5(void** slot, void* arg, uint32_t count, uint32_t extra);
-
-void hkcdSimdTreeUtils_Build_RefitT_refitBranch_hkcdSimdTree_2(Owner* owner, void* arg, uint32_t bitCount, void* arg2, uint32_t extra, uint32_t extra2)
-{
-    if (bitCount != 0)
-    {
-        Range range;
-        range.unk00 = owner->unk08;
-        range.unk08 = arg;
-        range.unk10 = bitCount;
-        range.unk14 = (1u << bitCount) - 1;
-        hkcdSimdTreeUtils_Build_IRefit_refitBranch_hkcdSimdTree_2(&range, arg2, extra, extra2);
-    }
-    else
-    {
-        hkcdSimdTreeUtils_Build_IRefit_refitBranch_hkcdSimdTree_5(&owner->unk08, arg2, extra, extra2);
-    }
-}
-}   // namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitBranch_hkcdSimdTree_3
-
-// @f4 0x141847490
-namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitBranch_hkcdSimdTree_4 {
-struct Owner
-{
-    uint32_t unk00;
-    void* unk08;
-};
-
-struct Range
-{
-    void* unk00;
-    void* unk08;
-    uint32_t unk10;
-    uint32_t unk14;
-};
-
-void hkcdSimdTreeUtils_Build_IRefit_refitBranch_hkcdSimdTree_3(Range* range, void* arg, uint32_t count, uint32_t extra);
-void hkcdSimdTreeUtils_Build_IRefit_refitBranch_hkcdSimdTree_6(void** slot, void* arg, uint32_t count, uint32_t extra);
-
-void hkcdSimdTreeUtils_Build_RefitT_refitBranch_hkcdSimdTree_3(Owner* owner, void* arg, uint32_t bitCount, void* arg2, uint32_t extra, uint32_t extra2)
-{
-    if (bitCount != 0)
-    {
-        Range range;
-        range.unk00 = owner->unk08;
-        range.unk08 = arg;
-        range.unk10 = bitCount;
-        range.unk14 = (1u << bitCount) - 1;
-        hkcdSimdTreeUtils_Build_IRefit_refitBranch_hkcdSimdTree_3(&range, arg2, extra, extra2);
-    }
-    else
-    {
-        hkcdSimdTreeUtils_Build_IRefit_refitBranch_hkcdSimdTree_6(&owner->unk08, arg2, extra, extra2);
-    }
-}
-}   // namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitBranch_hkcdSimdTree_4
+}   // namespace ns_hkcdSimdTreeUtils_Build_createInternals
+#pragma pop_macro("HK_MASKTOCMP_F")

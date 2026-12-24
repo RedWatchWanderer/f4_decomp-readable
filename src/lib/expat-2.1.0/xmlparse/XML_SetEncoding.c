@@ -16,11 +16,8 @@ typedef unsigned char XML_Bool;
 
 enum XML_Status {
   XML_STATUS_ERROR = 0,
-#define XML_STATUS_ERROR XML_STATUS_ERROR
   XML_STATUS_OK = 1,
-#define XML_STATUS_OK XML_STATUS_OK
   XML_STATUS_SUSPENDED = 2
-#define XML_STATUS_SUSPENDED XML_STATUS_SUSPENDED
 };
 
 enum XML_Error {
@@ -470,9 +467,9 @@ typedef enum XML_Error PTRCALL Processor(XML_Parser parser,
                                          const char **endPtr);
 
 /* expat declares poolCopyString static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
-// poolCopyString (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder poolCopyString_2: the shared symbol map does not name it
+// poolCopyString (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder poolCopyString: the shared symbol map does not name it
 const XML_Char * FASTCALL
-poolCopyString_2(STRING_POOL *pool, const XML_Char *s);
+poolCopyString(STRING_POOL *pool, const XML_Char *s);
 
 struct XML_ParserStruct {
   /* The first member must be userData so that the XML_GetUserData
@@ -589,7 +586,7 @@ XML_SetEncoding(XML_Parser parser, const XML_Char *encodingName)
   if (encodingName == NULL)
     protocolEncodingName = NULL;
   else {
-    protocolEncodingName = poolCopyString_2(&tempPool, encodingName);
+    protocolEncodingName = poolCopyString(&tempPool, encodingName);
     if (!protocolEncodingName)
       return XML_STATUS_ERROR;
   }

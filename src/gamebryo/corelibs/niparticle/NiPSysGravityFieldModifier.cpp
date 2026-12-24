@@ -11,7 +11,7 @@ namespace ns_NiPSysGravityFieldModifier_CreateClone {
 // on the game heap (memory context 0x3E), copies the base field-modifier
 // members, then sets the clone's gravity axis from the original's.
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct Point3_NiPSysGravityFieldModifier_CreateClone
 {
@@ -41,8 +41,8 @@ extern char MemoryManager_Instance_cbuffer;
 
 struct ContextSave_NiPSysGravityFieldModifier_CreateClone
 {
-	explicit ContextSave_NiPSysGravityFieldModifier_CreateClone(uint32_t a_context) : old(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = old; }
+	explicit ContextSave_NiPSysGravityFieldModifier_CreateClone(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = old; }
 	uint32_t old;
 };
 
@@ -120,7 +120,7 @@ inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
-void NiPoint3_LoadBinary_NiStream(NiPoint3* point, NiStream* stream);
+void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysGravityFieldModifier
 {
 	char pad00[0x50];
@@ -133,7 +133,7 @@ void NiPSysGravityFieldModifier_SetDirection(NiPSysGravityFieldModifier* self, c
 void NiPSysGravityFieldModifier_LoadBinary(NiPSysGravityFieldModifier* self, NiStream* stream)
 {
 	NiPSysFieldModifier_LoadBinary(self, stream);
-	NiPoint3_LoadBinary_NiStream(&self->direction, stream);
+	NiPoint3_LoadBinary(&self->direction, stream);
 	NiPSysGravityFieldModifier_SetDirection(self, &self->direction);
 }
 }   // namespace ns_NiPSysGravityFieldModifier_LoadBinary
@@ -206,24 +206,24 @@ void NiPSysGravityFieldModifier::SaveBinary(NiStream& stream)
 }   // namespace ns_NiPSysGravityFieldModifier_SaveBinary
 
 // @f4 0x141c72a10
-namespace ns_NiPSysGravityFieldModifier_ctor_char_NiAVObject_float_float_bool_float_NiPoint3 {
+namespace ns_NiPSysGravityFieldModifier_ctor_char {
 // The virtual table of NiPSysGravityFieldModifier, written into the object before the derived members.
 // src: RTTI
 extern "C" uint8_t NiPSysGravityFieldModifier_vftable[];
 
-extern "C" void NiPSysFieldModifier_ctor_char_NiAVObject_float_float_bool_float(void* self, void* arg2, void* arg3, void* arg4, float value5, uint8_t flag6, float value7);
+extern "C" void NiPSysFieldModifier_ctor_char(void* self, void* arg2, void* arg3, void* arg4, float value5, uint8_t flag6, float value7);
 extern "C" void NiPSysGravityFieldModifier_SetDirection(void* self, void* vector);
 
 // Initializes the field modifier: base state, virtual table, then the gravity direction.  src: RTTI (class key)
 void* NiPSysGravityFieldModifier_Init(void* self, void* arg2, void* arg3, void* arg4, float value5, uint8_t flag6,
                                       float value7, void* vector)
 {
-    NiPSysFieldModifier_ctor_char_NiAVObject_float_float_bool_float(self, arg2, arg3, arg4, value5, flag6, value7);
+    NiPSysFieldModifier_ctor_char(self, arg2, arg3, arg4, value5, flag6, value7);
     *(void**)self = NiPSysGravityFieldModifier_vftable;
     NiPSysGravityFieldModifier_SetDirection(self, vector);
     return self;
 }
-}   // namespace ns_NiPSysGravityFieldModifier_ctor_char_NiAVObject_float_float_bool_float_NiPoint3
+}   // namespace ns_NiPSysGravityFieldModifier_ctor_char
 
 // @f4 0x141c72e60
 namespace ns_NiPSysGravityFieldModifier_ProcessClone {
@@ -231,7 +231,7 @@ namespace ns_NiPSysGravityFieldModifier_ProcessClone {
 // cloned field object when one was made, else keeps the original one.
 
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 void NiPSysModifier_ProcessClone(NiObject* self, void* cloning);
 
 struct CloneMap {
@@ -244,7 +244,7 @@ struct CloneMap {
     bool Lookup(NiObject* k, NiObject*& v) const
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, (uint64_t)k, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)k, 0);
         Entry* result = 0;
         if (entries) {
             Entry* e = &entries[hash & (capacity - 1)];

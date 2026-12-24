@@ -66,7 +66,7 @@ public:
   bool m_hasMassProperties, m_degeneratedMassProperties, m_hasIndexing;
   void generatePlanesPerVertex(hkArray<int>& startPlaneOffsetOut, hkArray<int>& planeIndicesOut) const;
 };
-extern const char string_1508[];
+extern const char str_Y_NightlyJobs_06_23_Mon_05_Source_Common[];
 // src: PC_PDB_2019 0x141829dd0
 void hkgpConvexHullImpl::generatePlanesPerVertex(hkArray<int>& startPlaneOffsetOut, hkArray<int>& planeIndicesOut) const {
   if (!m_hasIndexing) {
@@ -75,7 +75,7 @@ void hkgpConvexHullImpl::generatePlanesPerVertex(hkArray<int>& startPlaneOffsetO
     message << "No index available (" << m_uid
             << ") hkgpConvexHull::buildIndices need to be called before this "
                "operation.";
-    if (hkError::messageError(0x79f9d886, text, string_1508, 358))
+    if (hkError::messageError(0x79f9d886, text, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 358))
       __debugbreak();
   }
 

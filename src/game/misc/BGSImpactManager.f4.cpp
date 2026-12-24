@@ -1,13 +1,405 @@
 // Functions of game/misc/BGSImpactManager in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "Setting.h"
-#include "NiPoint3.h"
 #include "BSTArray.h"
+#include "Setting.h"
+#include <float.h>
+#include <new>
+#include "BSIntrusiveRefCounted.h"
+#include "NiPointer.h"
+#include "NiPoint3.h"
+#include "Actor.h"
 #include <string.h>
+#include "BSTArray_inst.h"
+#include "BSPointerHandle.h"
 #include "BSSpinLock.h"
 
+// @f4 0x140d19120
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BGSImpactManager_SoundHandlePool_ctor {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+enum MEM_CONTEXT
+{
+};
+
+// Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
+class AutoMemContext
+{
+public:
+    AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
+    {
+        etMemContextS = eContext;
+    }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
+
+    MEM_CONTEXT eOldContext;
+};
+
+class BSSoundHandle {
+public:
+    unsigned int iSoundID;
+    bool bAssumeSuccess;
+    unsigned char eState;
+};
+
+template<class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+};
+
+class BGSImpactManager {
+public:
+    class SoundHandlePool {
+    public:
+        struct HandleEntry {
+            BSSoundHandle handle;
+            uint64_t uiUnknown08; // meaning unknown
+            float fUnknown10; // meaning unknown
+        };
+        SoundHandlePool(unsigned int auiPoolSize);
+        BSTArray<HandleEntry, BSTArrayHeapAllocator> Entries;
+    };
+};
+
+// src: PC_PDB_2019 0x140d19120
+BGSImpactManager::SoundHandlePool::SoundHandlePool(unsigned int auiPoolSize)
+{
+    Entries.InitialReserve(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&Entries), auiPoolSize, sizeof(HandleEntry));
+    AutoMemContext context(static_cast<MEM_CONTEXT>(47), false, 0, 0);
+
+    for (unsigned int i = 0; i < auiPoolSize; ++i) {
+        HandleEntry entry;
+        entry.handle.iSoundID = ~0u;
+        entry.handle.bAssumeSuccess = false;
+        entry.handle.eState = 0;
+        entry.uiUnknown08 = 0;
+        entry.fUnknown10 = FLT_MAX;
+        unsigned int index = Entries.AddUninitialized(
+            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&Entries), Entries.capacity, sizeof(entry));
+        new (static_cast<HandleEntry*>(Entries.data) + index) HandleEntry(entry);
+    }
+}
+}   // namespace ns_BGSImpactManager_SoundHandlePool_ctor
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x140d19770
+#pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_BGSImpactManager_ProcessEvent_BGSCombatImpactEvent {
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+class BGSImpactDataSet;
+class BGSMaterialType;
+
+class TBO_InstanceData : public BSIntrusiveRefCounted
+{
+  public:
+    virtual ~TBO_InstanceData();
+};
+class BGSObjectInstance
+{
+  public:
+    TESForm* object;
+    TBO_InstanceData* instanceData;
+    BGSObjectInstance(TESForm*, TBO_InstanceData*);
+    BGSObjectInstance(const BGSObjectInstance&);
+    ~BGSObjectInstance()
+    {
+        TBO_InstanceData* data = instanceData;
+        if (data && !data->DecRef())
+            delete data;
+    }
+};
+class TESObjectARMO : public TESForm
+{
+};
+class TESObjectWEAP : public TESForm
+{
+  public:
+    char weaponProperties[0x1f0 - sizeof(TESForm)];
+    BGSImpactDataSet* impactDataSet;
+    char animationProperties[0x2cf - 0x1f8];
+    unsigned char weaponType;
+};
+class WeaponInstanceData : public TBO_InstanceData
+{
+  public:
+    char weaponProperties[0x48];
+    BGSImpactDataSet* impactDataSet;
+};
+template <class T> class BGSObjectInstanceT : public BGSObjectInstance
+{
+  public:
+    BGSObjectInstanceT(T* form, TBO_InstanceData* data = nullptr) : BGSObjectInstance(form, data) {}
+};
+typedef BGSObjectInstanceT<TESObjectWEAP> Weapon;
+class BGSBlockBashData
+{
+  public:
+    void* formComponent;
+    BGSImpactDataSet* impactDataSet;
+    BGSMaterialType* materialType;
+};
+extern const BGSBlockBashData* BGSBlockBashData_GetBlockBashDataForForm(TESForm*, const TBO_InstanceData*);
+static inline const BGSBlockBashData* blockData(const BGSObjectInstance& item)
+{
+    return BGSBlockBashData_GetBlockBashDataForForm(item.object, item.instanceData);
+}
+static inline BGSImpactDataSet* bashImpact(const BGSObjectInstance& item)
+{
+    const BGSBlockBashData* data = blockData(item);
+    BGSImpactDataSet* impact;
+    if (data)
+        impact = data->impactDataSet;
+    else
+        impact = 0;
+    return impact;
+}
+static inline BGSMaterialType* blockMaterial(const BGSObjectInstance& item)
+{
+    const BGSBlockBashData* data = blockData(item);
+    return data ? data->materialType : 0;
+}
+static inline BGSImpactDataSet* weaponImpact(const Weapon& weapon)
+{
+    return weapon.instanceData ? static_cast<WeaponInstanceData*>(weapon.instanceData)->impactDataSet
+                               : static_cast<TESObjectWEAP*>(weapon.object)->impactDataSet;
+}
+class BGSEquipIndex
+{
+  public:
+    unsigned index;
+};
+// The shared Actor layout lacks these methods. Each returns an object through the second argument.
+class ImpactActor : public Actor
+{
+  public:
+    BGSEquipIndex Actor_GetWeaponEquipIndex(const Weapon&) const;
+    Weapon Actor_GetCurrentWeapon(BGSEquipIndex) const;
+    Weapon Actor_GetUnarmedWeapon() const;
+    Weapon Actor_GetCurrentMeleeAttackWeapon() const;
+    BGSObjectInstanceT<TESObjectARMO> Actor_GetCurrentShield() const;
+};
+// The race lookup is a virtual call through slot 145 on the primary Actor interface.
+struct ActorDispatch
+{
+    void* beforeRace[145];
+    TESRace* (*getRace)(Actor*);
+};
+typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
+struct HandleEntry
+{
+    unsigned iHandleEntryBits;
+    BSHandleRefObject* object;
+};
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+// The handle resolver takes the handle by const reference and writes the smart pointer.
+// @f4-second-body 0x140023870
+bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const ActorHandle& handle, NiPointer<Actor>& smartPointerOut)
+{
+    const unsigned bits = handle.iBits;
+    if (bits)
+    {
+        const unsigned index = bits & 0x1fffff;
+        const unsigned age = bits & 0x3e00000;
+        HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+        smartPointerOut = static_cast<Actor*>(entry.object);
+        if (!(entry.iHandleEntryBits & 0x4000000) || (entry.iHandleEntryBits & 0x3e00000) != age ||
+            (smartPointerOut->m_uiRefCount >> 11) != index)
+            smartPointerOut = 0;
+    }
+    else
+    {
+        smartPointerOut = 0;
+    }
+    return smartPointerOut != 0;
+}
+struct ActorRef
+{
+    NiPointer<Actor> actor;
+    explicit ActorRef(ActorHandle h) { BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(h, actor); }
+    ImpactActor* get() const { return static_cast<ImpactActor*>(actor.operator->()); }
+    ImpactActor* operator->() const { return get(); }
+};
+// Both material lookups pass the limb enum as a 32-bit integer after the receiver.
+extern BGSMaterialType* TESRace_GetBloodImpactMaterial(const TESRace*, int);
+extern BGSMaterialType* Actor_GetBloodImpactMaterial(Actor*, int);
+class BGSImpactData
+{
+  public:
+    char impactProperties[0x80];
+    void* sound2;
+};
+extern BGSImpactData* BGSImpactDataSet_GetImpactData_BGSMaterialType(BGSImpactDataSet*, const BGSMaterialType*);
+extern Actor* TESObjectREFR_pPlayerRefr;
+
+struct HitData
+{
+    NiPoint3 hitLocation;
+    char contact[0x40 - 12];
+    ActorHandle aggressor, target;
+    char attack[0x10];
+    Weapon weapon;
+    char hitInfo[0x18];
+    void* ammo;
+    char damage[0xc4 - 0x88];
+    unsigned flags;
+    char damageInfo[8];
+    int damagedLimb;
+    bool HasFlag(unsigned bit) const { return ((flags >> bit) & 1) != 0; }
+};
+struct BGSFootstepEvent;
+struct BGSCombatImpactEvent
+{
+    const HitData* hitData;
+};
+
+enum BSEventNotifyControl
+{
+    kContinue
+};
+// The event enters through the second base. Its virtual callback adjusts the receiver for sound playback.
+struct CombatImpactSink : BSTEventSink<BGSCombatImpactEvent>
+{
+    virtual BSEventNotifyControl ProcessEvent(const BGSCombatImpactEvent&,
+                                              BSTEventSource<BGSCombatImpactEvent>*) = 0;
+};
+class BGSImpactManager : public BSTEventSink<BGSFootstepEvent>, public CombatImpactSink
+{
+  public:
+    struct ImpactSoundData
+    {
+        const BGSImpactData& rImpactData;
+        const NiPoint3& rLocation;
+        void *pObjectToFollow, *pSoundHandle1, *pSoundHandle2;
+        bool bPlaySound1, bPlaySound2, bLowPriority;
+        void* pPool;
+
+        ImpactSoundData(const BGSImpactData& data, const NiPoint3& location, bool alternate)
+            : rImpactData(data), rLocation(location), pObjectToFollow(nullptr),
+              pSoundHandle1(nullptr), pSoundHandle2(nullptr), bPlaySound1(!alternate),
+              bPlaySound2(alternate), bLowPriority(false), pPool(nullptr)
+        {
+        }
+    };
+    struct ImpactSoundDebugData
+    {
+    };
+    bool PlayImpactDataSounds(ImpactSoundData&, const ImpactSoundDebugData&);
+    virtual BSEventNotifyControl ProcessEvent(const BGSCombatImpactEvent&,
+                                              BSTEventSource<BGSCombatImpactEvent>*);
+};
+
+// src: PC_PDB_2019 0x140d19770
+BSEventNotifyControl BGSImpactManager::ProcessEvent(const BGSCombatImpactEvent& aEvt,
+                                                    BSTEventSource<BGSCombatImpactEvent>*)
+{
+    ActorRef spaggressor(aEvt.hitData->aggressor);
+    ActorRef sptarget(aEvt.hitData->target);
+    if (spaggressor.actor && sptarget.actor)
+    {
+        BGSImpactDataSet* impactSet = 0;
+        BGSMaterialType* material;
+        if (aEvt.hitData->HasFlag(0))
+        {
+            if (aEvt.hitData->HasFlag(1))
+            {
+                ImpactActor* target = sptarget.get();
+                Weapon weapon = target->Actor_GetCurrentWeapon(target->Actor_GetWeaponEquipIndex(nullptr));
+                material = blockMaterial(weapon);
+            }
+            else
+            {
+                auto shield = sptarget->Actor_GetCurrentShield();
+                if (shield.object)
+                    material = blockMaterial(shield);
+                else if (sptarget->pRace)
+                {
+                    ImpactActor* target = sptarget.get();
+                    int limb = aEvt.hitData->damagedLimb;
+                    material =
+                        TESRace_GetBloodImpactMaterial((*reinterpret_cast<ActorDispatch**>(target))->getRace(target), limb);
+                }
+                else
+                {
+                    material = 0;
+                }
+            }
+            Weapon weapon(aEvt.hitData->weapon.object ? aEvt.hitData->weapon : spaggressor->Actor_GetUnarmedWeapon());
+            if (aEvt.hitData->HasFlag(15))
+            {
+                auto shield = spaggressor->Actor_GetCurrentShield();
+                impactSet = shield.object ? bashImpact(shield) : bashImpact(weapon);
+            }
+            else
+                impactSet = weaponImpact(weapon);
+        }
+        else if (aEvt.hitData->HasFlag(15))
+        {
+            auto melee = sptarget->Actor_GetCurrentMeleeAttackWeapon();
+            if (aEvt.hitData->HasFlag(16) && melee.object)
+                material = blockMaterial(melee);
+            else
+                material = Actor_GetBloodImpactMaterial(sptarget.actor, aEvt.hitData->damagedLimb);
+            auto shield = spaggressor->Actor_GetCurrentShield();
+            if (shield.object)
+            {
+                const BGSBlockBashData* bash = blockData(shield);
+                if (bash)
+                    impactSet = bash->impactDataSet;
+            }
+            else
+            {
+                Weapon weapon(aEvt.hitData->weapon.object
+                                  ? aEvt.hitData->weapon
+                                  : spaggressor->Actor_GetCurrentWeapon(spaggressor->Actor_GetWeaponEquipIndex(nullptr)));
+                if (weapon.object)
+                {
+                    const BGSBlockBashData* bash = blockData(weapon);
+                    if (bash)
+                        impactSet = bash->impactDataSet;
+                }
+            }
+        }
+        else
+        {
+            material = Actor_GetBloodImpactMaterial(sptarget.actor, aEvt.hitData->damagedLimb);
+            Weapon weapon(aEvt.hitData->weapon.object ? aEvt.hitData->weapon : spaggressor->Actor_GetUnarmedWeapon());
+            unsigned char type = static_cast<TESObjectWEAP*>(weapon.object)->weaponType;
+            if ((type == 7 || type == 9) && !aEvt.hitData->ammo)
+                impactSet = bashImpact(weapon);
+            else
+                impactSet = weaponImpact(weapon);
+        }
+        if (material && impactSet)
+        {
+            BGSImpactData* impact = BGSImpactDataSet_GetImpactData_BGSMaterialType(impactSet, material);
+            if (impact)
+            {
+                bool second = sptarget.actor == TESObjectREFR_pPlayerRefr && impact->sound2;
+                NiPoint3 hitLocation(aEvt.hitData->hitLocation);
+                ImpactSoundDebugData debugData;
+                PlayImpactDataSounds(ImpactSoundData(*impact, hitLocation, second), debugData);
+            }
+        }
+    }
+    return kContinue;
+}
+}   // namespace ns_BGSImpactManager_ProcessEvent_BGSCombatImpactEvent
+#pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
 // @f4 0x140d19e10
-namespace ns_BGSImpactManager_ProcessEvent_BGSCollisionSoundEvent_BSTEventSource_BGSCollisionSoundEvent {
+namespace ns_BGSImpactManager_ProcessEvent_BGSCollisionSoundEvent {
 // Source: disassembly of 0x140d19e10 + PDB function facts (BGSImpactManager::ProcessEvent, params arEvt, __formal,
 // local historyItem; BGSImpactManager::CollisionSoundPlayedRecently, params arSearchItem, auiCurrentTime)
 // and PDB class layouts of BGSImpactManager, BGSCollisionSoundEvent, BGSImpactManager::CollisionSoundHistoryItem,
@@ -159,7 +551,7 @@ bool BGSImpactManager::CollisionSoundPlayedRecently(const CollisionSoundHistoryI
     BSTList<CollisionSoundHistoryItem, BSTListHeapAllocator>::iterator found = CollisionSoundHistory.Find(arSearchItem);
     return found != CollisionSoundHistory.end() && auiCurrentTime - found->uiLastCollisionTime <= iCollisionSoundTimeDelta.uValue.u;
 }
-}   // namespace ns_BGSImpactManager_ProcessEvent_BGSCollisionSoundEvent_BSTEventSource_BGSCollisionSoundEvent
+}   // namespace ns_BGSImpactManager_ProcessEvent_BGSCollisionSoundEvent
 
 // @f4 0x140d1a050
 namespace ns_BGSImpactManager_CleanCollisionSoundHistory {
@@ -255,7 +647,7 @@ void BGSImpactManager::CleanCollisionSoundHistory(unsigned __int64 timestamp) {
 }   // namespace ns_BGSImpactManager_CleanCollisionSoundHistory
 
 // @f4 0x140d1a130
-namespace ns_BGSImpactManager_PlayImpactEffect_TESObjectREFR_char_char_NiPoint3A_float_bool_bool {
+namespace ns_BGSImpactManager_PlayImpactEffect_char {
 class BSStringPool { public: struct Entry; };
 
 class BSFixedString
@@ -384,7 +776,7 @@ public:
     ImpactDataSetArray impactDataSets;
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 class BGSImpactManager
 {
@@ -416,7 +808,7 @@ struct FindImpactDataSetByName
 template <class Functor>
 __forceinline void ForEachImpactDataSet(Functor& func)
 {
-    for (BGSImpactDataSet* pCurrent : BSTSingletonSDMBase_pinstanceS_17->impactDataSets)
+    for (BGSImpactDataSet* pCurrent : BSTSingletonSDMBase_pinstanceS_TESDataHandler->impactDataSets)
     {
         if (func(pCurrent))
             break;
@@ -432,16 +824,147 @@ bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* apRefObject, const char* 
     return PlayImpactEffect(apRefObject, func.result, BSFixedString(apNodeString), aPickDir, afPickLength,
                             abApplyNodeRotation, abUseNodeLocalRotation);
 }
-}   // namespace ns_BGSImpactManager_PlayImpactEffect_TESObjectREFR_char_char_NiPoint3A_float_bool_bool
+}   // namespace ns_BGSImpactManager_PlayImpactEffect_char
+
+// @f4 0x140d1ae30
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+namespace ns_BGSImpactManager_KnockAreaEffect {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+class HandleManager;
+
+template <class T>
+class NiPointer {
+public:
+    NiPointer(T* apObject = 0) : m_pObject(apObject)
+    {
+        if (m_pObject)
+            m_pObject->IncRefCount();
+    }
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    NiPointer& operator=(T* apObject)
+    {
+        if (m_pObject != apObject) {
+            if (apObject)
+                apObject->IncRefCount();
+            T* pOld = m_pObject;
+            m_pObject = apObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
+
+// BSPointerHandleManager<>::HandleEntry (0x10)
+struct HandleEntry {
+    unsigned int iBits;            // 0x0
+    unsigned int uiPad04;          // 0x4
+    BSHandleRefObject* pObject;    // 0x8
+};
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+// BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer
+bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const ActorHandle& arHandle, NiPointer<Actor>& arSmartPointer)
+{
+    const unsigned int uiBits = arHandle.iBits;
+    if (uiBits) {
+        const unsigned int uiIndex = uiBits & 0x1FFFFF;
+        const unsigned int uiAge = uiBits & 0x3E00000;
+        HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
+        arSmartPointer = static_cast<Actor*>(rEntry.pObject);
+        if (!(rEntry.iBits & 0x4000000) || (rEntry.iBits & 0x3E00000) != uiAge
+            || (static_cast<BSHandleRefObject*>(arSmartPointer.m_pObject)->m_uiRefCount >> 11) != uiIndex)
+            arSmartPointer = 0;
+    } else {
+        arSmartPointer = 0;
+    }
+    return arSmartPointer != 0;
+}
+
+template <class T, class Manager>
+class BSPointerHandleManagerInterface {
+public:
+    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arSmartPointer)
+    {
+        return BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(arHandle, arSmartPointer);
+    }
+};
+
+// BSTArray<T, Allocator>::operator[]
+template <class T, class Allocator>
+inline const T& ArrayAt(const BSTArray<T, Allocator>& arArray, uint32_t auiIndex)
+{
+    const T* pData = static_cast<const T*>(arArray.data);
+    return pData[auiIndex];
+}
+
+class ProcessLists {
+public:
+    uint64_t uiUnk00;   // 0x0
+    uint64_t uiUnk08;   // 0x8
+    uint64_t uiUnk10;   // 0x10
+    uint64_t uiUnk18;   // 0x18
+    uint64_t uiUnk20;   // 0x20
+    uint64_t uiUnk28;   // 0x28
+    uint64_t uiUnk30;   // 0x30
+    uint64_t uiUnk38;   // 0x38
+    BSTArray<ActorHandle, BSTArrayHeapAllocator> HighActorHandlesA;   // 0x40
+};
+
+class PlayerCharacter : public Actor {
+};
+
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;       // ProcessLists singleton
+extern PlayerCharacter* pPlayer_2;    // PlayerCharacter singleton
+
+class BGSImpactManager {
+public:
+    void KnockAreaEffect(TESObjectREFR* apRefObject, float afMagnitude, float afRadius);
+
+private:
+    void ApplyActorKnockEffect(Actor* apActor, const NiPoint3& arSourceLocation, float afMagnitude, float afRadiusSquared);
+};
+
+// src: PC_PDB_2019 0x140d1ae30
+void BGSImpactManager::KnockAreaEffect(TESObjectREFR* apRefObject, float afMagnitude, float afRadius)
+{
+    const NiPoint3 sourceLocation = apRefObject->data.Location;
+    const float fRadiusSquared = afRadius * afRadius;
+    for (uint32_t i = 0; i < BSTSingletonSDMBase_pinstanceS_ProcessLists->HighActorHandlesA.size; ++i) {
+        NiPointer<Actor> spactor;
+        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(ArrayAt(BSTSingletonSDMBase_pinstanceS_ProcessLists->HighActorHandlesA, i), spactor);
+        if (spactor && spactor != apRefObject)
+            ApplyActorKnockEffect(spactor, sourceLocation, afMagnitude, fRadiusSquared);
+    }
+    PlayerCharacter* pPlayer = pPlayer_2;
+    if (pPlayer && apRefObject != pPlayer)
+        ApplyActorKnockEffect(pPlayer, sourceLocation, afMagnitude, fRadiusSquared);
+}
+}   // namespace ns_BGSImpactManager_KnockAreaEffect
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
 // @f4 0x140d1b020
 namespace ns_BGSImpactManager_ImpactDebugDataManager_Disable {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };

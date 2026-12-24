@@ -7,13 +7,13 @@
 #include <memory>
 
 // @f4 0x14268bbf0
-namespace ns_bnet_VCCS_Catalog_Item_ctor_void {
+namespace ns_bnet_VCCS_Catalog_Item_ctor {
 // bnet-style fixed string (same shape as bnet::_impl::_detail::FixedString, PC_PDB_2019 0x1425dc310):
 // std::vector<char> storage + length + N-char inline buffer.
 template <size_t N>
-struct FixedString_14268bbf0
+struct LocalFixedString
 {
-    FixedString_14268bbf0() : m_length(0)
+    LocalFixedString() : m_length(0)
     {
         m_buffer[0] = 0;
         m_data.clear();
@@ -24,7 +24,7 @@ struct FixedString_14268bbf0
     char m_buffer[N];               // 0x20
 };
 
-// Small-buffer vector of the same family (as the FixedString<128> vector deleted by bnet_impl_Memory_Delete_25):
+// Small-buffer vector of the same family (as the FixedString<128> vector deleted by bnet_impl_Memory_Delete_128_8):
 // std::vector storage + element count + raw inline element storage (element type unknown).
 template <size_t Bytes>
 struct FixedVector
@@ -42,12 +42,12 @@ public:
     Context();
 
     uint64_t m_header;                          // 0x0000 (not initialised here)
-    FixedString_14268bbf0<0x50> m_string0;      // 0x0008
-    FixedString_14268bbf0<0x38> m_string1;      // 0x0078
-    FixedString_14268bbf0<0x130> m_string2;     // 0x00d0
-    FixedString_14268bbf0<0x28> m_string3;      // 0x0220
+    LocalFixedString<0x50> m_string0;      // 0x0008
+    LocalFixedString<0x38> m_string1;      // 0x0078
+    LocalFixedString<0x130> m_string2;     // 0x00d0
+    LocalFixedString<0x28> m_string3;      // 0x0220
     FixedVector<0x3880> m_list0;      // 0x0268
-    FixedString_14268bbf0<0xc8> m_string4;      // 0x3b08
+    LocalFixedString<0xc8> m_string4;      // 0x3b08
     FixedVector<0x298> m_list1;       // 0x3bf0
     FixedVector<0x4f8> m_list2;       // 0x3ea8
     FixedVector<8> m_list3;           // 0x43c0
@@ -56,16 +56,16 @@ public:
 Context::Context()
 {
 }
-}   // namespace ns_bnet_VCCS_Catalog_Item_ctor_void
+}   // namespace ns_bnet_VCCS_Catalog_Item_ctor
 
 // @f4 0x14268c030
 namespace ns_bnet_VCCS_Catalog_Item_dtor {
 typedef void (*FreeFn)(void*);
 extern FreeFn bnet_impl_detail_ToValue_ctor_helper;
 
-extern "C" void bnet_impl_FixedVector_dtor_11(void*);
-extern "C" void bnet_impl_FixedVector_dtor_14(void*);
-extern "C" void bnet_impl_FixedVector_dtor_29(void*);
+extern "C" void bnet_impl_FixedVector_dtor_AssociatedMedia(void*);
+extern "C" void bnet_impl_FixedVector_dtor_Price(void*);
+extern "C" void bnet_impl_FixedVector_dtor_Fulfillment(void*);
 
 struct Target {
     ~Target();
@@ -89,13 +89,13 @@ struct Trio {
 };
 
 struct Array268 {
-    ~Array268() { bnet_impl_FixedVector_dtor_14(this); }
+    ~Array268() { bnet_impl_FixedVector_dtor_Price(this); }
 };
 struct Array3BF0 {
-    ~Array3BF0() { bnet_impl_FixedVector_dtor_29(this); }
+    ~Array3BF0() { bnet_impl_FixedVector_dtor_Fulfillment(this); }
 };
 struct Array3EA8 {
-    ~Array3EA8() { bnet_impl_FixedVector_dtor_11(this); }
+    ~Array3EA8() { bnet_impl_FixedVector_dtor_AssociatedMedia(this); }
 };
 struct Member43C0 {
     ~Member43C0() { reinterpret_cast<Target*>(this)->~Target(); }
@@ -129,27 +129,27 @@ bnet_VCCS_Catalog_Item_dtor::~bnet_VCCS_Catalog_Item_dtor() {}
 }   // namespace ns_bnet_VCCS_Catalog_Item_dtor
 
 // @f4 0x14268ede0
-namespace ns_bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item {
+namespace ns_bnet_VCCS_Catalog_Item_ctor_2 {
 namespace bnet
 {
     template <int N> struct FixedStringT;
     template <class T, int STORAGE> struct FixedVecT;
 }
 
-void bnet_impl_detail_FixedString_Append_29(bnet::FixedStringT<0x50>* apThis, const char* apStr, uint64_t auiLen);   // FixedString::Append
-void bnet_impl_detail_FixedString_Append_BSModsManager_8(bnet::FixedStringT<0x38>* apThis, const char* apStr, uint64_t auiLen);   // FixedString<char,50>::Append
-void bnet_impl_detail_FixedString_Append_67(bnet::FixedStringT<0x130>* apThis, const char* apStr, uint64_t auiLen);  // FixedString::Append
-void bnet_impl_detail_FixedString_Append_3(bnet::FixedStringT<0x28>* apThis, const char* apStr, uint64_t auiLen);   // FixedString::Append
-void bnet_impl_detail_FixedString_Append_52(bnet::FixedStringT<0xc8>* apThis, const char* apStr, uint64_t auiLen);   // FixedString::Append
+void bnet_impl_detail_FixedString_Append_80_uint64(bnet::FixedStringT<0x50>* apThis, const char* apStr, uint64_t auiLen);   // FixedString::Append
+void bnet_impl_detail_FixedString_Append_50_uint64(bnet::FixedStringT<0x38>* apThis, const char* apStr, uint64_t auiLen);   // FixedString<char,50>::Append
+void bnet_impl_detail_FixedString_Append_300_uint64(bnet::FixedStringT<0x130>* apThis, const char* apStr, uint64_t auiLen);  // FixedString::Append
+void bnet_impl_detail_FixedString_Append_40_uint64(bnet::FixedStringT<0x28>* apThis, const char* apStr, uint64_t auiLen);   // FixedString::Append
+void bnet_impl_detail_FixedString_Append_200_uint64(bnet::FixedStringT<0xc8>* apThis, const char* apStr, uint64_t auiLen);   // FixedString::Append
 
 namespace bnet
 {
     template <int N> __forceinline void AppendT(FixedStringT<N>* apThis, const char* apStr, uint64_t auiLen);
-    template <> __forceinline void AppendT<0x50>(FixedStringT<0x50>* p, const char* s, uint64_t n) { bnet_impl_detail_FixedString_Append_29(p, s, n); }
-    template <> __forceinline void AppendT<0x38>(FixedStringT<0x38>* p, const char* s, uint64_t n) { bnet_impl_detail_FixedString_Append_BSModsManager_8(p, s, n); }
-    template <> __forceinline void AppendT<0x130>(FixedStringT<0x130>* p, const char* s, uint64_t n) { bnet_impl_detail_FixedString_Append_67(p, s, n); }
-    template <> __forceinline void AppendT<0x28>(FixedStringT<0x28>* p, const char* s, uint64_t n) { bnet_impl_detail_FixedString_Append_3(p, s, n); }
-    template <> __forceinline void AppendT<0xc8>(FixedStringT<0xc8>* p, const char* s, uint64_t n) { bnet_impl_detail_FixedString_Append_52(p, s, n); }
+    template <> __forceinline void AppendT<0x50>(FixedStringT<0x50>* p, const char* s, uint64_t n) { bnet_impl_detail_FixedString_Append_80_uint64(p, s, n); }
+    template <> __forceinline void AppendT<0x38>(FixedStringT<0x38>* p, const char* s, uint64_t n) { bnet_impl_detail_FixedString_Append_50_uint64(p, s, n); }
+    template <> __forceinline void AppendT<0x130>(FixedStringT<0x130>* p, const char* s, uint64_t n) { bnet_impl_detail_FixedString_Append_300_uint64(p, s, n); }
+    template <> __forceinline void AppendT<0x28>(FixedStringT<0x28>* p, const char* s, uint64_t n) { bnet_impl_detail_FixedString_Append_40_uint64(p, s, n); }
+    template <> __forceinline void AppendT<0xc8>(FixedStringT<0xc8>* p, const char* s, uint64_t n) { bnet_impl_detail_FixedString_Append_200_uint64(p, s, n); }
 
     // The heap block of a string, freed when copying the text fails.
     struct FixedStringBlock
@@ -208,18 +208,18 @@ namespace bnet
 }
 
 struct VecA; struct VecB; struct VecC; struct VecD;
-bnet::FixedVecT<VecA, 0x3b08 - 0x288>& bnet_impl_FixedVector_operator_assign_10(bnet::FixedVecT<VecA, 0x3b08 - 0x288>* apThis, const bnet::FixedVecT<VecA, 0x3b08 - 0x288>& arOther);
-bnet::FixedVecT<VecB, 0x3ea8 - 0x3c10>& bnet_impl_FixedVector_operator_assign_9(bnet::FixedVecT<VecB, 0x3ea8 - 0x3c10>* apThis, const bnet::FixedVecT<VecB, 0x3ea8 - 0x3c10>& arOther);
-bnet::FixedVecT<VecC, 0x43c0 - 0x3ec8>& bnet_impl_FixedVector_operator_assign_7(bnet::FixedVecT<VecC, 0x43c0 - 0x3ec8>* apThis, const bnet::FixedVecT<VecC, 0x43c0 - 0x3ec8>& arOther);
-bnet::FixedVecT<VecD, 8>& bnet_impl_FixedVector_operator_assign_8(bnet::FixedVecT<VecD, 8>* apThis, const bnet::FixedVecT<VecD, 8>& arOther);
-struct VecA { static __forceinline void Assign(bnet::FixedVecT<VecA, 0x3b08 - 0x288>* p, const bnet::FixedVecT<VecA, 0x3b08 - 0x288>& o) { bnet_impl_FixedVector_operator_assign_10(p, o); } };
-struct VecB { static __forceinline void Assign(bnet::FixedVecT<VecB, 0x3ea8 - 0x3c10>* p, const bnet::FixedVecT<VecB, 0x3ea8 - 0x3c10>& o) { bnet_impl_FixedVector_operator_assign_9(p, o); } };
-struct VecC { static __forceinline void Assign(bnet::FixedVecT<VecC, 0x43c0 - 0x3ec8>* p, const bnet::FixedVecT<VecC, 0x43c0 - 0x3ec8>& o) { bnet_impl_FixedVector_operator_assign_7(p, o); } };
-struct VecD { static __forceinline void Assign(bnet::FixedVecT<VecD, 8>* p, const bnet::FixedVecT<VecD, 8>& o) { bnet_impl_FixedVector_operator_assign_8(p, o); } };
+bnet::FixedVecT<VecA, 0x3b08 - 0x288>& bnet_impl_FixedVector_operator_assign_VCCS_Price_8(bnet::FixedVecT<VecA, 0x3b08 - 0x288>* apThis, const bnet::FixedVecT<VecA, 0x3b08 - 0x288>& arOther);
+bnet::FixedVecT<VecB, 0x3ea8 - 0x3c10>& bnet_impl_FixedVector_operator_assign_Fulfillment(bnet::FixedVecT<VecB, 0x3ea8 - 0x3c10>* apThis, const bnet::FixedVecT<VecB, 0x3ea8 - 0x3c10>& arOther);
+bnet::FixedVecT<VecC, 0x43c0 - 0x3ec8>& bnet_impl_FixedVector_operator_assign_AssociatedMedia(bnet::FixedVecT<VecC, 0x43c0 - 0x3ec8>* apThis, const bnet::FixedVecT<VecC, 0x43c0 - 0x3ec8>& arOther);
+bnet::FixedVecT<VecD, 8>& bnet_impl_FixedVector_operator_assign_Catalog(bnet::FixedVecT<VecD, 8>* apThis, const bnet::FixedVecT<VecD, 8>& arOther);
+struct VecA { static __forceinline void Assign(bnet::FixedVecT<VecA, 0x3b08 - 0x288>* p, const bnet::FixedVecT<VecA, 0x3b08 - 0x288>& o) { bnet_impl_FixedVector_operator_assign_VCCS_Price_8(p, o); } };
+struct VecB { static __forceinline void Assign(bnet::FixedVecT<VecB, 0x3ea8 - 0x3c10>* p, const bnet::FixedVecT<VecB, 0x3ea8 - 0x3c10>& o) { bnet_impl_FixedVector_operator_assign_Fulfillment(p, o); } };
+struct VecC { static __forceinline void Assign(bnet::FixedVecT<VecC, 0x43c0 - 0x3ec8>* p, const bnet::FixedVecT<VecC, 0x43c0 - 0x3ec8>& o) { bnet_impl_FixedVector_operator_assign_AssociatedMedia(p, o); } };
+struct VecD { static __forceinline void Assign(bnet::FixedVecT<VecD, 8>* p, const bnet::FixedVecT<VecD, 8>& o) { bnet_impl_FixedVector_operator_assign_Catalog(p, o); } };
 
-struct bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item
+struct bnet_VCCS_Catalog_Item_ctor_2
 {
-    bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item(const bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item& arOther);
+    bnet_VCCS_Catalog_Item_ctor_2(const bnet_VCCS_Catalog_Item_ctor_2& arOther);
 
     int iValue;                                  // 0000
     bnet::FixedStringT<0x50> kStr08;             // 0008
@@ -233,9 +233,9 @@ struct bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item
     bnet::FixedVecT<VecD, 8> kVec43c0;              // 43c0
 };
 
-bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item::bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item(const bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item& arOther)
+bnet_VCCS_Catalog_Item_ctor_2::bnet_VCCS_Catalog_Item_ctor_2(const bnet_VCCS_Catalog_Item_ctor_2& arOther)
     : iValue(arOther.iValue), kStr08(arOther.kStr08), kStr78(arOther.kStr78), kStrD0(arOther.kStrD0), kStr220(arOther.kStr220),
       kVec268(arOther.kVec268), kStr3b08(arOther.kStr3b08), kVec3bf0(arOther.kVec3bf0), kVec3ea8(arOther.kVec3ea8), kVec43c0(arOther.kVec43c0)
 {
 }
-}   // namespace ns_bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item
+}   // namespace ns_bnet_VCCS_Catalog_Item_ctor_2

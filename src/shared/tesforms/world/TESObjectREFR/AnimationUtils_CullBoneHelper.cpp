@@ -311,9 +311,9 @@ public:
   static bool GetBoneByName(NiAVObject *, const BSFixedString &,
                             BSFlattenedBoneRef &);
 };
-extern const char string_2[];
+extern const char str_empty[];
 inline const BSFixedString &BSShaderDataEmptyPath() {
-  static BSFixedString empty(string_2);
+  static BSFixedString empty(str_empty);
   return empty;
 }
 namespace AnimationUtils {

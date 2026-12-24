@@ -6,6 +6,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include "NiPoint3.h"
+#include "Setting.h"
 
 // @f4 0x141ccb550
 namespace ns_BSBehaviorGraphExtraData_CreateClone {
@@ -128,7 +129,7 @@ struct NiStream
 class BSBehaviorGraphExtraData
 {
 public:
-    void SaveBinary_141ccb620(NiStream* stream);
+    void LocalSaveBinary(NiStream* stream);
 
     uint8_t unk00[0x18];
     uint8_t behaviorGraphFile[8]; // 0x18
@@ -139,7 +140,7 @@ void NiExtraData_SaveBinary(BSBehaviorGraphExtraData* data, NiStream* stream); /
 void NiStream_SaveFixedString(NiStream* stream, void* str);                     // saves a fixed string
 
 // Virtual slot 30 (SaveBinary): the base part, the graph file name and the skeleton flag.
-void BSBehaviorGraphExtraData::SaveBinary_141ccb620(NiStream* stream)
+void BSBehaviorGraphExtraData::LocalSaveBinary(NiStream* stream)
 {
     NiExtraData_SaveBinary(this, stream);
     NiStream_SaveFixedString(stream, behaviorGraphFile);
@@ -194,22 +195,22 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* const BSBehaviorGraphExtraData_vftable[];
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern FixedString BSFixedString_QEmptyString_empty;
-extern const char string_2[];
+extern const char str_empty[];
 
 void atexit_BSFixedString_QEmptyString_empty();
 int atexit_atonexit(void (*cleanup)());
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-void NiExtraData_ctor_void(BehaviorGraphExtraData* data);
+void NiExtraData_ctor(BehaviorGraphExtraData* data);
 void NiExtraData_SetName(BehaviorGraphExtraData* data, const FixedString& name);
-void BSFixedString_ctor_void(FixedString* name);
+void BSFixedString_ctor(FixedString* name);
 void BSFixedString_ctor_char(FixedString* name, const char* text);
 
 inline BehaviorGraphExtraData* InitializeGraphData(BehaviorGraphExtraData* data)
 {
-    NiExtraData_ctor_void(data);
+    NiExtraData_ctor(data);
     data->dispatch = BSBehaviorGraphExtraData_vftable;
-    BSFixedString_ctor_void(&data->graphName);
+    BSFixedString_ctor(&data->graphName);
     return data;
 }
 
@@ -224,7 +225,7 @@ BehaviorGraphExtraData* BSBehaviorGraphExtraData_CreateObject()
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     NiExtraData_SetName(data, BSFixedString_QEmptyString_empty);
@@ -290,15 +291,15 @@ struct Object
 	char pad08[0x10];
 	Member18 k18;
 };
-void NiExtraData_ctor_void(Object* apThis);
+void NiExtraData_ctor(Object* apThis);
 extern void* BSBehaviorGraphExtraData_vftable[];
-void BSFixedString_ctor_void(void* apThis);
+void BSFixedString_ctor(void* apThis);
 
 Object* BSBehaviorGraphExtraData_ctor(Object* apThis)
 {
-	NiExtraData_ctor_void(apThis);
+	NiExtraData_ctor(apThis);
 	apThis->pVtable = BSBehaviorGraphExtraData_vftable;
-	BSFixedString_ctor_void(&apThis->k18);
+	BSFixedString_ctor(&apThis->k18);
 	return apThis;
 }
 }   // namespace ns_BSBehaviorGraphExtraData_ctor
@@ -359,3 +360,45 @@ bool BSBehaviorGraphExtraData_KeepForExport(const BSBehaviorGraphExtraData*)
     return true;
 }
 }   // namespace ns_BSBehaviorGraphExtraData_KeepForExport
+
+// @f4 0x142af4c10
+namespace ns_init_BSBehaviorGraphExtraData_TagS {
+class BSFixedString;
+
+extern BSFixedString BSBehaviorGraphExtraData_TagS;
+extern BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
+extern int atexit_atonexit(void (*callback)());
+extern void atexit_BSBehaviorGraphExtraData_TagS();
+
+// src: The initializer's string literal supplies the name.
+void InitializeBGEDFixedString()
+{
+    BSFixedString_ctor_char(&BSBehaviorGraphExtraData_TagS, "BGED");
+    atexit_atonexit(atexit_BSBehaviorGraphExtraData_TagS);
+}
+}   // namespace ns_init_BSBehaviorGraphExtraData_TagS
+
+// @f4 0x142af4c40
+namespace ns_init_BSBehaviorGraphExtraData_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration BSBehaviorGraphExtraData_ms_RTTI;
+extern TypeInfo NiExtraData_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the BSBehaviorGraphExtraData type by name.  src: STRING "BSBehaviorGraphExtraData"
+void init_BSBehaviorGraphExtraData_ms_RTTI()
+{
+    NiRTTI_ctor(&BSBehaviorGraphExtraData_ms_RTTI, "BSBehaviorGraphExtraData", &NiExtraData_ms_RTTI);
+}
+}   // namespace ns_init_BSBehaviorGraphExtraData_ms_RTTI
+
+// @f4 0x142bfe6a0
+namespace ns_atexit_BSBehaviorGraphExtraData_TagS {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BSBehaviorGraphExtraData_TagS;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSBehaviorGraphExtraData_TagS() { BSFixedString_dtor(&BSBehaviorGraphExtraData_TagS); }
+}   // namespace ns_atexit_BSBehaviorGraphExtraData_TagS

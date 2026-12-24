@@ -49,12 +49,12 @@ inline void operator delete[](void* apData)
 class MemoryContext
 {
 public:
-    MemoryContext(unsigned int auiContext) : m_uiPrevious(etMemContextS_2)
+    MemoryContext(unsigned int auiContext) : m_uiPrevious(etMemContextS)
     {
-        etMemContextS_2 = auiContext;
+        etMemContextS = auiContext;
     }
 
-    ~MemoryContext() { etMemContextS_2 = m_uiPrevious; }
+    ~MemoryContext() { etMemContextS = m_uiPrevious; }
 
 private:
     unsigned int m_uiPrevious;

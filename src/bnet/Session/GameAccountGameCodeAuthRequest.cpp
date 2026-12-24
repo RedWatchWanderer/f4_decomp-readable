@@ -31,7 +31,7 @@ struct GameAccountGameCodeAuthRequest : _bnet_SessionTokenRequest_ctor
 
 extern const void* const bnet_Session_GameAccountGameCodeAuthRequest_vftable[];
 
-void bnet_impl_JsonBuilder_ObjectBegin_void(JsonBuilder* builder);
+void bnet_impl_JsonBuilder_ObjectBegin(JsonBuilder* builder);
 void bnet_impl_JsonBuilder_AddKeyValue_char(JsonBuilder* builder, const char* key, const char* value);
 void bnet_impl_JsonBuilder_ObjectEnd(JsonBuilder* builder);
 
@@ -40,7 +40,7 @@ GameAccountGameCodeAuthRequest::GameAccountGameCodeAuthRequest(GlobalInfo& info,
     : _bnet_SessionTokenRequest_ctor(&info, "/game-account/game-code-login", callback)
 {
     vftable = bnet_Session_GameAccountGameCodeAuthRequest_vftable;
-    bnet_impl_JsonBuilder_ObjectBegin_void(&m_builder);
+    bnet_impl_JsonBuilder_ObjectBegin(&m_builder);
     bnet_impl_JsonBuilder_AddKeyValue_char(&m_builder, "code", code);
 
     if (clientId != 0 && *clientId != 0)

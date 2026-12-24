@@ -597,10 +597,10 @@ struct XML_ParserStruct {
 #define ns (parser->m_ns)
 #define _dtd (parser->m_dtd)
 
-// getAttributeId (src: expat 2.1.0 xmlparse.c): the shared symbol map does not name this function, so it is written under its placeholder getAttributeId_2
+// getAttributeId (src: expat 2.1.0 xmlparse.c): the shared symbol map does not name this function, so it is written under its placeholder getAttributeId
 /* expat declares this function static (file-local); it is written here with external linkage, because the checker cannot see a static function that nothing in this file calls. */
 ATTRIBUTE_ID *
-getAttributeId_2(XML_Parser parser, const ENCODING *enc,
+getAttributeId(XML_Parser parser, const ENCODING *enc,
                const char *start, const char *end)
 {
   DTD * const dtd = _dtd;  /* save one level of indirection */

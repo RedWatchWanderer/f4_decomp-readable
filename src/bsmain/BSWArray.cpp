@@ -102,7 +102,7 @@ struct Object
 
 extern int MemoryManager_Instance_uiinitFence;
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char BSWArray_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
@@ -110,7 +110,7 @@ extern unsigned char BSWArray_TagS[];
 Object* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_ctor_char(void*, void*);
-void* NiExtraData_ctor_void(Object*);
+void* NiExtraData_ctor(Object*);
 void* NiExtraData_SetName(Object*, void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
@@ -125,7 +125,7 @@ Object* BSWArray_CreateObject()
     Object* value6;
     if (result2 != 0)
     {
-        NiExtraData_ctor_void(result2);
+        NiExtraData_ctor(result2);
         result2->m0 = BSWArray_vftable;
         result2->m20 = 0;
         result2->m18 = 0;
@@ -139,7 +139,7 @@ Object* BSWArray_CreateObject()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     NiExtraData_SetName(value6, BSFixedString_QEmptyString_empty);
@@ -148,7 +148,7 @@ Object* BSWArray_CreateObject()
 }   // namespace ns_BSWArray_CreateObject
 
 // @f4 0x141cfce50
-namespace ns_BSWArray_ctor_void {
+namespace ns_BSWArray_ctor {
 struct Object;
 
 struct Object
@@ -162,22 +162,22 @@ struct Object
 
 extern char BSWArray_TagS[];
 extern void* BSWArray_vftable[];
-void NiExtraData_ctor_void();
+void NiExtraData_ctor();
 void NiExtraData_SetName(Object*, void*);
 
-Object* BSWArray_ctor_void(Object* apThis)
+Object* BSWArray_ctor(Object* apThis)
 {
-	NiExtraData_ctor_void();
+	NiExtraData_ctor();
 	apThis->u20 = 0;
 	apThis->u18 = 0;
 	apThis->pVtable = BSWArray_vftable;
 	NiExtraData_SetName(apThis, BSWArray_TagS);
 	return apThis;
 }
-}   // namespace ns_BSWArray_ctor_void
+}   // namespace ns_BSWArray_ctor
 
 // @f4 0x141cfce90
-namespace ns_BSWArray_ctor_u_int_int {
+namespace ns_BSWArray_ctor_uint {
 struct Object;
 
 struct Object
@@ -187,22 +187,22 @@ struct Object
 
 extern char BSWArray_TagS[];
 extern void* BSWArray_vftable[];
-void NiIntegersExtraData_ctor_u_int_int();
+void NiIntegersExtraData_ctor_uint();
 void NiExtraData_SetName(Object*, void*);
 
-Object* BSWArray_ctor_u_int_int(Object* apThis)
+Object* BSWArray_ctor_uint(Object* apThis)
 {
-	NiIntegersExtraData_ctor_u_int_int();
+	NiIntegersExtraData_ctor_uint();
 	apThis->pVtable = BSWArray_vftable;
 	NiExtraData_SetName(apThis, BSWArray_TagS);
 	return apThis;
 }
-}   // namespace ns_BSWArray_ctor_u_int_int
+}   // namespace ns_BSWArray_ctor_uint
 
 // @f4 0x141cfced0
 namespace ns_BSWArray_dtor {
 extern "C" void* NiIntegersExtraData_vftable;
-extern "C" void NiFree_void(void* ptr);
+extern "C" void NiFree_NiMemoryDefines(void* ptr);
 extern "C" void NiExtraData_dtor(void* self);
 
 struct NiIntegersExtraData {
@@ -216,7 +216,7 @@ struct NiIntegersExtraData {
 extern "C" void BSWArray_dtor(NiIntegersExtraData* self)
 {
     self->vtable = &NiIntegersExtraData_vftable;
-    NiFree_void(self->unk20);
+    NiFree_NiMemoryDefines(self->unk20);
     self->unk20 = nullptr;
     NiExtraData_dtor(self);
 }
@@ -296,7 +296,7 @@ void CreateNS_BSWArray_Create(void)
 // @f4 0x141cfcfc0
 namespace ns_BSWArray_scalar_deleting_dtor {
 extern "C" void* NiIntegersExtraData_vftable;
-extern "C" void NiFree_void(void* ptr);
+extern "C" void NiFree_NiMemoryDefines(void* ptr);
 extern "C" void NiExtraData_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -314,7 +314,7 @@ struct NiIntegersExtraData {
 extern "C" NiIntegersExtraData* BSWArray_scalar_deleting_dtor(NiIntegersExtraData* self, uint32_t flags)
 {
     self->vtable = &NiIntegersExtraData_vftable;
-    NiFree_void(self->unk20);
+    NiFree_NiMemoryDefines(self->unk20);
     self->unk20 = nullptr;
     NiExtraData_dtor(self);
     if (flags & 1) {
@@ -333,7 +333,7 @@ class NiRTTI;
 class BSWArray;
 extern const NiRTTI BSWArray_ms_RTTI;
 
-// src: RTTI identifies the receiver of BSWArray_GetRTTI_void. The modding community identifies slot 2 as GetRTTI.
+// src: RTTI identifies the receiver of BSWArray_GetRTTI_2. The modding community identifies slot 2 as GetRTTI.
 const NiRTTI* BSWArray_GetRTTI(const BSWArray*)
 {
     return &BSWArray_ms_RTTI;

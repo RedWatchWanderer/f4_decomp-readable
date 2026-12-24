@@ -8,12 +8,12 @@
 #include <stdlib.h>
 
 // @f4 0x1426ccf40
-namespace ns_bnet_Entitlements_EntitlementsUtil_BuildDenuvoSearchUrl_char_char_bnet_Entitlements_SearchParameters {
+namespace ns_bnet_Entitlements_EntitlementsUtil_BuildDenuvoSearchUrl {
 // bnet::Url, named after its destructor.
 class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
 
-void bnet_Url_ctor_char_bnet_QuerySeparator(Url* url, const char* text, char separator);
+void bnet_Url_ctor_QuerySeparator(Url* url, const char* text, char separator);
 void bnet_Url_AppendPath(Url* url, const char* segment);
 
 namespace bnet
@@ -29,7 +29,7 @@ void bnet_Entitlements_AppendSearchParams(Url* url, const bnet::Entitlements::Se
 class bnet_Url_dtor
 {
 public:
-    bnet_Url_dtor(const char* text, char separator) { bnet_Url_ctor_char_bnet_QuerySeparator(this, text, separator); }
+    bnet_Url_dtor(const char* text, char separator) { bnet_Url_ctor_QuerySeparator(this, text, separator); }
     ~bnet_Url_dtor();
 
     char* first;
@@ -57,20 +57,20 @@ Url BuildDenuvoSearchUrl(const char* basePath, const char* segment, const Search
 }
 }
 }
-}   // namespace ns_bnet_Entitlements_EntitlementsUtil_BuildDenuvoSearchUrl_char_char_bnet_Entitlements_SearchParameters
+}   // namespace ns_bnet_Entitlements_EntitlementsUtil_BuildDenuvoSearchUrl
 
 // @f4 0x1426ccfb0
-namespace ns_bnet_Entitlements_EntitlementsUtil_BuildDenuvoSearchUrl_char_bnet_Entitlements_SearchParameters {
+namespace ns_bnet_Entitlements_EntitlementsUtil_BuildDenuvoSearchUrl_2 {
 // bnet::Url, named after its destructor.
 class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
 
-void bnet_Url_ctor_char_bnet_QuerySeparator(Url* url, const char* text, char separator);
+void bnet_Url_ctor_QuerySeparator(Url* url, const char* text, char separator);
 
 class bnet_Url_dtor
 {
 public:
-    bnet_Url_dtor(const char* text, char separator) { bnet_Url_ctor_char_bnet_QuerySeparator(this, text, separator); }
+    bnet_Url_dtor(const char* text, char separator) { bnet_Url_ctor_QuerySeparator(this, text, separator); }
     ~bnet_Url_dtor();
 
     char* first;
@@ -107,7 +107,7 @@ Url BuildDenuvoSearchUrl(const char* basePath, const SearchParameters& parameter
 }
 }
 }
-}   // namespace ns_bnet_Entitlements_EntitlementsUtil_BuildDenuvoSearchUrl_char_bnet_Entitlements_SearchParameters
+}   // namespace ns_bnet_Entitlements_EntitlementsUtil_BuildDenuvoSearchUrl_2
 
 // @f4 0x1426cd000
 namespace ns_bnet_Entitlements_EntitlementsUtil_BuildSearchUrl {

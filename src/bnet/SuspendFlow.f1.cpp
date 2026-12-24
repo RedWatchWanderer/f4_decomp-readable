@@ -13,7 +13,7 @@ namespace bnet
 {
 
 struct FixedString;
-extern "C" void bnet_impl_detail_FixedString_Append_14(FixedString* fixedString, const char* text, size_t length);
+extern "C" void bnet_impl_detail_FixedString_Append_char_512_0_uint64(FixedString* fixedString, const char* text, size_t length);
 
 // src: PDB 1.10.155 (class template name and arguments)
 struct FixedString
@@ -28,7 +28,7 @@ struct FixedString
     {
         length = 0;
         data[0] = 0;
-        bnet_impl_detail_FixedString_Append_14(this, other.data, other.length);
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(this, other.data, other.length);
         return *this;
     }
 
@@ -36,7 +36,7 @@ struct FixedString
     {
         length = 0;
         data[0] = 0;
-        bnet_impl_detail_FixedString_Append_14(this, other.data, other.length);
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(this, other.data, other.length);
         other.length = 0;
         other.data[0] = 0;
         return *this;

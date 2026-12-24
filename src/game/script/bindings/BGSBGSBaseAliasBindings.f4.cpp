@@ -150,7 +150,7 @@ void BSScript_Internal_BindCObject_TESQuest_BGSBGSBaseAliasBindings(const BSTSma
 }   // namespace ns_BSScript_Internal_BindCObject_TESQuest_BGSBGSBaseAliasBindings
 
 // @f4 0x1413a60b0
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSBaseAliasBindings {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSBaseAlias_TESQuest {
 // The object the native function is bound to.
 struct Self;
 // The object the native function returns.
@@ -172,12 +172,12 @@ struct TypeInfo
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct Variable_1413a60b0
+struct LocalVariable
 {
-	~Variable_1413a60b0() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~LocalVariable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	Variable_1413a60b0& operator=(Variable_1413a60b0&& arOther)
+	LocalVariable& operator=(LocalVariable&& arOther)
 	{
 		std::swap(arOther.kType, kType);
 		std::swap(arOther.uiValue, uiValue);
@@ -196,18 +196,18 @@ void* BSScript_Internal_CreateVarFromValue_TESQuest_BGSBGSBaseAliasBindings(void
 
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSBaseAliasBindings(Variable_1413a60b0& arSelf,
+bool BSScript_NativeFunction0_StubHandler_CallStub_BGSBaseAlias_TESQuest(LocalVariable& arSelf,
 	Return* (*apStub)(IVirtualMachine*, unsigned int, Self*), VirtualMachine* apVM,
-	unsigned int auiStackID, Variable_1413a60b0& arRetValue)
+	unsigned int auiStackID, LocalVariable& arRetValue)
 {
 	Self* pSelf = static_cast<Self*>(BSScript_TypeTraits_BGSBaseAlias_ExtractFromVariable(&arSelf, apVM));
 	bool bSuccess = false;
 	if (pSelf) {
 		bSuccess = true;
-		Variable_1413a60b0 kResult;
+		LocalVariable kResult;
 		BSScript_Internal_CreateVarFromValue_TESQuest_BGSBGSBaseAliasBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
 }
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSBaseAliasBindings
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSBaseAlias_TESQuest

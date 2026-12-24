@@ -33,14 +33,13 @@ struct png_struct_def {
   png_byte compression_type;
 };
 
-extern void png_error_2(png_structp, const char *);
-extern void png_read_data_2(png_structp, png_bytep, png_size_t);
+extern void png_error(png_structp, const char *);
+extern void png_read_data(png_structp, png_bytep, png_size_t);
 extern png_uint_32 png_calculate_crc(png_structp, png_const_bytep, png_size_t);
 extern int png_crc_finish(png_structp, png_uint_32);
 extern void png_set_IHDR(png_structp, png_infop, png_uint_32, png_uint_32,
     int, int, int, int, int);
 
-#define png_error png_error_2
 
 #define PNG_HAVE_IHDR 0x01
 #define PNG_COLOR_TYPE_GRAY 0
@@ -74,7 +73,7 @@ void png_handle_IHDR(png_structp png_ptr, png_infop info_ptr, png_uint_32 length
 
    png_ptr->mode |= PNG_HAVE_IHDR;
 
-   png_read_data_2(png_ptr, buf, 13);
+   png_read_data(png_ptr, buf, 13);
    png_calculate_crc(png_ptr, buf, 13);
    png_crc_finish(png_ptr, 0);
 

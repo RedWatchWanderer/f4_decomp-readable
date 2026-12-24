@@ -151,23 +151,23 @@ float Float0To1Seed(unsigned int aSeed);
 // The conversion takes a float and returns the half-precision value stored in the instance buffer.
 extern unsigned short BSUtilities_ConvertFloatToHalf(float afValue);
 extern float BSUtilities_ConvertHalfToFloat(unsigned short ausValue);
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 extern int iMinGrassSize_uValue_str;
 extern float NI_TWO_PI_BGSGrassManager;
 extern float DEG_TO_RAD_BGSGrassManager;
-extern unsigned int NUM_FLOATS_PER_INSTANCE_2;
-extern float s_fCosTableA_2[512];
+extern unsigned int NUM_FLOATS_PER_INSTANCE;
+extern float s_fCosTableA[512];
 extern TES *tes_2;
 
 struct MemoryContextScope {
     unsigned int uiPrevious;
-    MemoryContextScope(unsigned int auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(unsigned int auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 };
 
 static inline float FastCos(float afAngle)
 {
-    return s_fCosTableA_2[(int)(afAngle * (512.0f / NI_TWO_PI_BGSGrassManager)) & 0x1ff];
+    return s_fCosTableA[(int)(afAngle * (512.0f / NI_TWO_PI_BGSGrassManager)) & 0x1ff];
 }
 
 static inline NiPoint3 Perpendicular(const NiPoint3 &n)
@@ -330,7 +330,7 @@ unsigned int BGSGrassManager::CreateGrass(const CreateGrassParams &arParams)
             pInstanceData[uiIndex++] = 0;
         }
     }
-    return uiIndex / NUM_FLOATS_PER_INSTANCE_2;
+    return uiIndex / NUM_FLOATS_PER_INSTANCE;
 }
 }   // namespace ns_BGSGrassManager_CreateGrass
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

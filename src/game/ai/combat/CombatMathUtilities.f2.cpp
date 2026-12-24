@@ -9,7 +9,7 @@
 #include <new>
 
 // @f4 0x1408c4e60
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Line_CombatMathUtilities_AABB {
+namespace ns_CombatMathUtilities_CheckIntersection_Line_AABB {
 struct Ray
 {
     float origin[3];
@@ -27,7 +27,7 @@ extern float real_ff7fffff;
 extern float real_7f7fffff;
 extern float real_3f800000;
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_Line_CombatMathUtilities_AABB(const Ray* ray, const Box* box)
+bool CombatMathUtilities_CheckIntersection_Line(const Ray* ray, const Box* box)
 {
     float tmin = real_ff7fffff;
     float tmax = real_7f7fffff;
@@ -55,10 +55,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_Line_CombatMathUt
     }
     return ok;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Line_CombatMathUtilities_AABB
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Line_AABB
 
 // @f4 0x1408c5020
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_LineSegment_CombatMathUtilities_Plane {
+namespace ns_CombatMathUtilities_CheckIntersection_Plane {
 class CombatMathUtilities
 {
 public:
@@ -108,10 +108,10 @@ bool CombatMathUtilities::CheckIntersection(LineSegment const& arLineSegment, Pl
     }
     return bResult;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_LineSegment_CombatMathUtilities_Plane
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Plane
 
 // @f4 0x1408c50c0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_LineSegment_CombatMathUtilities_AABB {
+namespace ns_CombatMathUtilities_CheckIntersection_LineSegment_AABB {
 extern float real_3f800000;
 
 struct Ray {
@@ -125,7 +125,7 @@ struct Bounds {
     float maximum[3];
 };
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_LineSegment_CombatMathUtilities_AABB(const Ray* ray, const Bounds* bounds)
+bool CombatMathUtilities_CheckIntersection_LineSegment_AABB(const Ray* ray, const Bounds* bounds)
 {
     const float one = real_3f800000;
     float upper = 0.0f;
@@ -165,10 +165,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_LineSegment_Comba
     }
     return cont;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_LineSegment_CombatMathUtilities_AABB
+}   // namespace ns_CombatMathUtilities_CheckIntersection_LineSegment_AABB
 
 // @f4 0x1408c5870
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_LineSegment_CombatMathUtilities_Sphere {
+namespace ns_CombatMathUtilities_CalculateDistance_LineSegment {
 // src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
 struct CapsuleShape {
     uint32_t unk00;     // 00
@@ -190,22 +190,22 @@ struct SphereShape {
     float radius;     // 10
 };
 
-float CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
+float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). The distance from the segment to the sphere's surface, or 0 when they touch.
-float CombatMathUtilities_CalculateDistance_CombatMathUtilities_LineSegment_CombatMathUtilities_Sphere(const float* segment, SphereShape* sphere)
+float CombatMathUtilities_CalculateDistance_LineSegment(const float* segment, SphereShape* sphere)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_LineSegment_NiPoint3(segment, sphere->center);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(segment, sphere->center);
     float radius = sphere->radius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }
     return sqrtf(distanceSquared) - radius;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_LineSegment_CombatMathUtilities_Sphere
+}   // namespace ns_CombatMathUtilities_CalculateDistance_LineSegment
 
 // @f4 0x1408c5970
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Capsule_CombatMathUtilities_Point {
+namespace ns_CombatMathUtilities_CalculateDistance_Capsule_Point {
 // src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
 struct CapsuleShape {
     uint32_t unk00;     // 00
@@ -220,23 +220,23 @@ struct PointShape {
     float point[3];  // 04
 };
 
-float CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
+float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-distance template). The distance from the point to the capsule's
 // surface, or 0 when the point is inside.
-float CombatMathUtilities_CalculateDistance_CombatMathUtilities_Capsule_CombatMathUtilities_Point(CapsuleShape* capsule, PointShape* other)
+float CombatMathUtilities_CalculateDistance_Capsule_Point(CapsuleShape* capsule, PointShape* other)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_LineSegment_NiPoint3(capsule->segment, other->point);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule->segment, other->point);
     float radius = capsule->radius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }
     return sqrtf(distanceSquared) - radius;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Capsule_CombatMathUtilities_Point
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_Point
 
 // @f4 0x1408c59c0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Capsule_CombatMathUtilities_Sphere {
+namespace ns_CombatMathUtilities_CalculateDistance_Capsule_Sphere {
 // src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
 struct CapsuleShape {
     uint32_t unk00;     // 00
@@ -258,22 +258,22 @@ struct SphereShape {
     float radius;     // 10
 };
 
-float CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
+float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). The gap between the capsule and the sphere, or 0 when they overlap.
-float CombatMathUtilities_CalculateDistance_CombatMathUtilities_Capsule_CombatMathUtilities_Sphere(CapsuleShape* capsule, SphereShape* sphere)
+float CombatMathUtilities_CalculateDistance_Capsule_Sphere(CapsuleShape* capsule, SphereShape* sphere)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_LineSegment_NiPoint3(capsule->segment, sphere->center);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule->segment, sphere->center);
     float radius = capsule->radius + sphere->radius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }
     return sqrtf(distanceSquared) - radius;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Capsule_CombatMathUtilities_Sphere
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_Sphere
 
 // @f4 0x1408c5a20
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Capsule_CombatMathUtilities_Capsule {
+namespace ns_CombatMathUtilities_CalculateDistance_Capsule {
 // src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
 struct CapsuleShape {
     uint32_t unk00;     // 00
@@ -282,22 +282,22 @@ struct CapsuleShape {
     float radius;       // 20
 };
 
-float CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities(const float* first, const float* second);  // squared distance between the two segments
+float CombatMathUtilities_CalculateDistanceSquared_LineSegment(const float* first, const float* second);  // squared distance between the two segments
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
-float CombatMathUtilities_CalculateDistance_CombatMathUtilities_Capsule_CombatMathUtilities_Capsule(CapsuleShape* capsuleFirst, CapsuleShape* capsuleSecond)
+float CombatMathUtilities_CalculateDistance_Capsule(CapsuleShape* capsuleFirst, CapsuleShape* capsuleSecond)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities(capsuleFirst->segment, capsuleSecond->segment);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_LineSegment(capsuleFirst->segment, capsuleSecond->segment);
     float radius = capsuleFirst->radius + capsuleSecond->radius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }
     return sqrtf(distanceSquared) - radius;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Capsule_CombatMathUtilities_Capsule
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule
 
 // @f4 0x1408c5a80
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule {
 class NiPoint3 {
 public:
     float x, y, z;
@@ -362,28 +362,28 @@ float CombatMathUtilities::CalculateDistance(const SweptShape<Capsule>& arSweptC
         return 0.0f;
     return sqrtf(fDistanceSquared) - fRadius;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule
 
 // @f4 0x1408c5b40
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Cone_CombatMathUtilities_Point {
+namespace ns_CombatMathUtilities_CalculateDistance_Cone_Point {
 // src: reasoned name. A shape whose point starts at +4.
 struct PointShape {
     uint32_t unk00;  // 00
     float point[3];  // 04
 };
 
-float CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_Cone_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
+float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
-float CombatMathUtilities_CalculateDistance_CombatMathUtilities_Cone_CombatMathUtilities_Point(const void* shape, PointShape* other)
+float CombatMathUtilities_CalculateDistance_Cone_Point(const void* shape, PointShape* other)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_Cone_NiPoint3(shape, other->point);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(shape, other->point);
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Cone_CombatMathUtilities_Point
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_Point
 
 // @f4 0x1408c5b70
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Cone_CombatMathUtilities_Sphere {
+namespace ns_CombatMathUtilities_CalculateDistance_Cone_Sphere {
 // src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
 struct SphereShape {
     uint32_t unk00;   // 00
@@ -391,40 +391,40 @@ struct SphereShape {
     float radius;     // 10
 };
 
-float CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_Cone_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
+float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
-float CombatMathUtilities_CalculateDistance_CombatMathUtilities_Cone_CombatMathUtilities_Sphere(const void* shape, SphereShape* sphere)
+float CombatMathUtilities_CalculateDistance_Cone_Sphere(const void* shape, SphereShape* sphere)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_Cone_NiPoint3(shape, sphere->center);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(shape, sphere->center);
     float radius = sphere->radius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }
     return sqrtf(distanceSquared) - radius;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Cone_CombatMathUtilities_Sphere
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_Sphere
 
 // @f4 0x1408c5bb0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_AABB_CombatMathUtilities_Point {
+namespace ns_CombatMathUtilities_CalculateDistance_AABB_Point {
 // src: reasoned name. A shape whose point starts at +4.
 struct PointShape {
     uint32_t unk00;  // 00
     float point[3];  // 04
 };
 
-float CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
+float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
-float CombatMathUtilities_CalculateDistance_CombatMathUtilities_AABB_CombatMathUtilities_Point(const void* shape, PointShape* other)
+float CombatMathUtilities_CalculateDistance_AABB_Point(const void* shape, PointShape* other)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_AABB_NiPoint3(shape, other->point);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(shape, other->point);
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_AABB_CombatMathUtilities_Point
+}   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_Point
 
 // @f4 0x1408c5be0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_AABB_CombatMathUtilities_Sphere {
+namespace ns_CombatMathUtilities_CalculateDistance_AABB_Sphere {
 // src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
 struct SphereShape {
     uint32_t unk00;   // 00
@@ -432,52 +432,52 @@ struct SphereShape {
     float radius;     // 10
 };
 
-float CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
+float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
-float CombatMathUtilities_CalculateDistance_CombatMathUtilities_AABB_CombatMathUtilities_Sphere(const void* shape, SphereShape* sphere)
+float CombatMathUtilities_CalculateDistance_AABB_Sphere(const void* shape, SphereShape* sphere)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_AABB_NiPoint3(shape, sphere->center);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(shape, sphere->center);
     float radius = sphere->radius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }
     return sqrtf(distanceSquared) - radius;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_AABB_CombatMathUtilities_Sphere
+}   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_Sphere
 
 // @f4 0x1408c5c20
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_AABB_CombatMathUtilities_AABB {
-float CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_AABB_CombatMathUtilities_AABB(const void* first, const void* second);  // squared distance between the two shapes
+namespace ns_CombatMathUtilities_CalculateDistance_AABB {
+float CombatMathUtilities_CalculateDistanceSquared_AABB(const void* first, const void* second);  // squared distance between the two shapes
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
-float CombatMathUtilities_CalculateDistance_CombatMathUtilities_AABB_CombatMathUtilities_AABB(const void* shapeA, const void* shapeB)
+float CombatMathUtilities_CalculateDistance_AABB(const void* shapeA, const void* shapeB)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_AABB_CombatMathUtilities_AABB(shapeA, shapeB);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB(shapeA, shapeB);
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_AABB_CombatMathUtilities_AABB
+}   // namespace ns_CombatMathUtilities_CalculateDistance_AABB
 
 // @f4 0x1408c5c50
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Box_CombatMathUtilities_Point {
+namespace ns_CombatMathUtilities_CalculateDistance_Box_Point {
 // src: reasoned name. A shape whose point starts at +4.
 struct PointShape {
     uint32_t unk00;  // 00
     float point[3];  // 04
 };
 
-float CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_Box_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
+float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
-float CombatMathUtilities_CalculateDistance_CombatMathUtilities_Box_CombatMathUtilities_Point(const void* shape, PointShape* other)
+float CombatMathUtilities_CalculateDistance_Box_Point(const void* shape, PointShape* other)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_Box_NiPoint3(shape, other->point);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(shape, other->point);
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Box_CombatMathUtilities_Point
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Box_Point
 
 // @f4 0x1408c5c80
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Box_CombatMathUtilities_Sphere {
+namespace ns_CombatMathUtilities_CalculateDistance_Box_Sphere {
 // src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
 struct SphereShape {
     uint32_t unk00;   // 00
@@ -485,22 +485,22 @@ struct SphereShape {
     float radius;     // 10
 };
 
-float CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_Box_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
+float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
-float CombatMathUtilities_CalculateDistance_CombatMathUtilities_Box_CombatMathUtilities_Sphere(const void* shape, SphereShape* sphere)
+float CombatMathUtilities_CalculateDistance_Box_Sphere(const void* shape, SphereShape* sphere)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_Box_NiPoint3(shape, sphere->center);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(shape, sphere->center);
     float radius = sphere->radius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }
     return sqrtf(distanceSquared) - radius;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Box_CombatMathUtilities_Sphere
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Box_Sphere
 
 // @f4 0x1408c5f50
-namespace ns_CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities {
+namespace ns_CombatMathUtilities_CalculateDistanceSquared_LineSegment {
 struct SegmentPoint {
     float x, y, z;
     SegmentPoint(const SegmentPoint& other) : x(other.x), y(other.y), z(other.z) {}
@@ -566,7 +566,7 @@ float SegmentDistanceSquared(const LineSegment& a, const LineSegment& b)
     SegmentPoint separation = nearestA - nearestB;
     return separation.Dot(separation);
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities
+}   // namespace ns_CombatMathUtilities_CalculateDistanceSquared_LineSegment
 
 // @f4 0x1408c72a0
 namespace ns_CombatMathUtilities_CalculateAverageDistance {
@@ -621,7 +621,7 @@ float SegmentAverageDistance(const LineSegment& segment, const SegmentPoint& poi
 }   // namespace ns_CombatMathUtilities_CalculateAverageDistance
 
 // @f4 0x1408c76b0
-namespace ns_CombatMathUtilities_CalculateIntersection_CombatMathUtilities_2 {
+namespace ns_CombatMathUtilities_CalculateIntersection_Line_Sphere {
 // src: PC_PDB_2019 0x1408c76b0
 
 namespace CombatMathUtilities {
@@ -672,10 +672,10 @@ bool CalculateIntersection(const Line& arLine, const Sphere& arSphere, float& ar
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateIntersection_CombatMathUtilities_2
+}   // namespace ns_CombatMathUtilities_CalculateIntersection_Line_Sphere
 
 // @f4 0x1408c7790
-namespace ns_CombatMathUtilities_CalculateIntersection_CombatMathUtilities_3 {
+namespace ns_CombatMathUtilities_CalculateIntersection_LineSegment_Sphere {
 class NiPoint3 {
 public:
     float x, y, z;
@@ -734,10 +734,10 @@ bool CombatMathUtilities::CalculateIntersection(const LineSegment& arSegment, co
     }
     return bIntersects;
 }
-}   // namespace ns_CombatMathUtilities_CalculateIntersection_CombatMathUtilities_3
+}   // namespace ns_CombatMathUtilities_CalculateIntersection_LineSegment_Sphere
 
 // @f4 0x1408c7920
-namespace ns_CombatMathUtilities_CalculateIntersection_CombatMathUtilities_Line_CombatMathUtilities_Box_float_float {
+namespace ns_CombatMathUtilities_CalculateIntersection_Line_Box {
 struct SlabPoint {
   SlabPoint() {}
   float x, y, z;
@@ -821,10 +821,10 @@ bool ClipLineToOrientedBox(const SlabSegment &segment,
   }
   return hit;
 }
-}   // namespace ns_CombatMathUtilities_CalculateIntersection_CombatMathUtilities_Line_CombatMathUtilities_Box_float_float
+}   // namespace ns_CombatMathUtilities_CalculateIntersection_Line_Box
 
 // @f4 0x1408c7c10
-namespace ns_CombatMathUtilities_CalculateIntersection_CombatMathUtilities_4 {
+namespace ns_CombatMathUtilities_CalculateIntersection_LineSegment_Box {
 struct SlabPoint {
   SlabPoint() {}
   float x, y, z;
@@ -908,10 +908,10 @@ bool ClipSegmentToOrientedBox(const SlabSegment &segment,
   }
   return hit;
 }
-}   // namespace ns_CombatMathUtilities_CalculateIntersection_CombatMathUtilities_4
+}   // namespace ns_CombatMathUtilities_CalculateIntersection_LineSegment_Box
 
 // @f4 0x1408c7f00
-namespace ns_CombatMathUtilities_CalculateIntersection_CombatMathUtilities_5 {
+namespace ns_CombatMathUtilities_CalculateIntersection_Line_HalfSpace {
 class NiPoint3
 {
 public:
@@ -970,10 +970,10 @@ bool CombatMathUtilities::CalculateIntersection(Line const& arLine, HalfSpace co
     arfIntersection2 = t2;
     return true;
 }
-}   // namespace ns_CombatMathUtilities_CalculateIntersection_CombatMathUtilities_5
+}   // namespace ns_CombatMathUtilities_CalculateIntersection_Line_HalfSpace
 
 // @f4 0x1408c7fb0
-namespace ns_CombatMathUtilities_CalculateIntersection_CombatMathUtilities_6 {
+namespace ns_CombatMathUtilities_CalculateIntersection_LineSegment_HalfSpace {
 extern float real_ff7fffff;
 extern float real_7f7fffff;
 extern float real_3f800000;
@@ -1028,10 +1028,10 @@ bool CalculateIntersection(const LineSegment& arSegment, const HalfSpace& arHalf
     }
 }
 }
-}   // namespace ns_CombatMathUtilities_CalculateIntersection_CombatMathUtilities_6
+}   // namespace ns_CombatMathUtilities_CalculateIntersection_LineSegment_HalfSpace
 
 // @f4 0x1408c82c0
-namespace ns_CombatMathUtilities_Calculate2DIntersection_CombatMathUtilities {
+namespace ns_CombatMathUtilities_Calculate2DIntersection_Sphere {
 class NiPoint3 {
 public:
     float x, y, z;
@@ -1073,10 +1073,10 @@ bool Calculate2DIntersection(LineSegment const& arSegment, Sphere const& arSpher
     return false;
 }
 }
-}   // namespace ns_CombatMathUtilities_Calculate2DIntersection_CombatMathUtilities
+}   // namespace ns_CombatMathUtilities_Calculate2DIntersection_Sphere
 
 // @f4 0x1408c8400
-namespace ns_CombatMathUtilities_Calculate2DIntersection_CombatMathUtilities_2 {
+namespace ns_CombatMathUtilities_Calculate2DIntersection {
 namespace CombatMathUtilities
 {
 class LineSegment
@@ -1108,10 +1108,10 @@ bool Calculate2DIntersection(const LineSegment& arSegment1, const LineSegment& a
     return false;
 }
 }
-}   // namespace ns_CombatMathUtilities_Calculate2DIntersection_CombatMathUtilities_2
+}   // namespace ns_CombatMathUtilities_Calculate2DIntersection
 
 // @f4 0x1408c8b50
-namespace ns_CombatMathUtilities_CreateCapsule_Actor_CombatMathUtilities_Capsule_float {
+namespace ns_CombatMathUtilities_CreateCapsule {
 class NiPoint3 {
 public:
     NiPoint3() {}
@@ -1261,10 +1261,10 @@ void CombatMathUtilities::CreateCapsule(Actor* apActor, CombatMathUtilities::Cap
         CreateCapsule(apActor, apActor->data.location, arCapsule, afRadiusOffset);
     }
 }
-}   // namespace ns_CombatMathUtilities_CreateCapsule_Actor_CombatMathUtilities_Capsule_float
+}   // namespace ns_CombatMathUtilities_CreateCapsule
 
 // @f4 0x1408c8c20
-namespace ns_CombatMathUtilities_CreateCapsule_Actor_NiPoint3_CombatMathUtilities_Capsule_float {
+namespace ns_CombatMathUtilities_CreateCapsule_NiPoint3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -1305,7 +1305,7 @@ public:
 };
 extern float fCombatPathingFloatHeightOffset_uValue_str;
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
-void CombatUtilities_CalculateHeadingVector_float_float_NiPoint3(float heading, float looking, NiPoint3 &out);
+void CombatUtilities_CalculateHeadingVector_2(float heading, float looking, NiPoint3 &out);
 namespace CombatMathUtilities {
 struct ShapeData {
   unsigned short type;
@@ -1350,7 +1350,7 @@ void CreateCapsule(Actor *apActor, const NiPoint3 &arLocation,
     float half = (height + lift) * 0.5f;
     NiPoint3 center(arLocation.x, arLocation.y, arLocation.z + half);
     NiPoint3 headingVector;
-    CombatUtilities_CalculateHeadingVector_float_float_NiPoint3(apActor->methods->heading(apActor), apActor->GetLooking(),
+    CombatUtilities_CalculateHeadingVector_2(apActor->methods->heading(apActor), apActor->GetLooking(),
                   headingVector);
     headingVector *= radius - half;
     arCapsule = Capsule(center - headingVector, center + headingVector,
@@ -1358,7 +1358,7 @@ void CreateCapsule(Actor *apActor, const NiPoint3 &arLocation,
   }
 }
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CreateCapsule_Actor_NiPoint3_CombatMathUtilities_Capsule_float
+}   // namespace ns_CombatMathUtilities_CreateCapsule_NiPoint3
 
 // @f4 0x1408cb6d0
 namespace ns_CombatMathUtilities_CalculateIntersectionInternal {
@@ -1403,7 +1403,7 @@ bool CombatMathUtilities_CalculateIntersectionInternal(const Ray* ray, const Bou
 }   // namespace ns_CombatMathUtilities_CalculateIntersectionInternal
 
 // @f4 0x1408cb7c0
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_Sphere_NiPoint3 {
+namespace ns_CombatMathUtilities_CalculateSupport_Sphere {
 extern float real_358637bd;
 extern float real_3f800000;
 
@@ -1450,10 +1450,10 @@ NiPoint3 CombatMathUtilities::CalculateSupport(const Sphere& arSphere, const NiP
     kDir.Unitize();
     return kDir * arSphere.fRadius + arSphere.Center;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_Sphere_NiPoint3
+}   // namespace ns_CombatMathUtilities_CalculateSupport_Sphere
 
 // @f4 0x1408cb980
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_Cone_NiPoint3 {
+namespace ns_CombatMathUtilities_CalculateSupport_Cone {
 struct ConePoint {
   float x, y, z;
   ConePoint(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -1499,17 +1499,17 @@ struct TruncatedCone {
   float baseRadius, topRadius;
 };
 
-ConePoint CombatMathUtilities_CalculateSupport_CombatMathUtilities_Cone_NiPoint3(const TruncatedCone &cone, const ConePoint &direction) {
+ConePoint CombatMathUtilities_CalculateSupport_Cone(const TruncatedCone &cone, const ConePoint &direction) {
   ConePoint radial = cone.segment.axis.cross(direction).cross(cone.segment.axis);
   radial.normalize();
   const ConePoint base = cone.segment.origin + radial * cone.baseRadius;
   const ConePoint top = radial * cone.topRadius + cone.segment.end();
   return direction.dot(top - base) < 0.0f ? base : top;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_Cone_NiPoint3
+}   // namespace ns_CombatMathUtilities_CalculateSupport_Cone
 
 // @f4 0x1408cbc50
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_Box_NiPoint3 {
+namespace ns_CombatMathUtilities_CalculateSupport_Box {
 struct Point {
   float x, y, z;
   Point(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -1539,7 +1539,7 @@ struct OrientedBox {
   float extents[3];
 };
 
-Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_Box_NiPoint3(const OrientedBox &box, const Point &direction) {
+Point CombatMathUtilities_CalculateSupport_Box(const OrientedBox &box, const Point &direction) {
   Point result = box.center;
   for (unsigned i = 0; i < 3; ++i) {
     const Point axis = box.axes[i];
@@ -1550,10 +1550,10 @@ Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_Box_NiPoint3(cons
   }
   return result;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_Box_NiPoint3
+}   // namespace ns_CombatMathUtilities_CalculateSupport_Box
 
 // @f4 0x1408ce760
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_2 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -1670,10 +1670,10 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_2
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB
 
 // @f4 0x1408cead0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_3 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -1793,10 +1793,10 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_3
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box
 
 // @f4 0x1408cee40
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_4 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -1916,10 +1916,10 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_4
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule
 
 // @f4 0x1408cf1b0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_5 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -2036,10 +2036,10 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_5
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone
 
 // @f4 0x1408cf520
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_6 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -2156,10 +2156,10 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_6
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace
 
 // @f4 0x1408cf890
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_7 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -2276,10 +2276,10 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_7
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point
 
 // @f4 0x1408cfc00
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_8 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Sphere {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -2399,10 +2399,10 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_8
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Sphere
 
 // @f4 0x1408cff70
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_9 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -2522,10 +2522,10 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_9
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_2
 
 // @f4 0x1408d02e0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_10 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -2645,10 +2645,10 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_10
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_2
 
 // @f4 0x1408d0650
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_11 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -2768,10 +2768,10 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_11
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_2
 
 // @f4 0x1408d09c0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_12 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -2888,10 +2888,10 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_12
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_2
 
 // @f4 0x1408d0d30
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_13 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_2 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -3020,10 +3020,10 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_13
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_2
 
 // @f4 0x1408d10a0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_14 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_2 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -3152,10 +3152,10 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_14
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_2
 
 // @f4 0x1408d1410
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_15 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_3 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -3282,10 +3282,10 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1, const AABB
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_15
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_3
 
 // @f4 0x1408d1780
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_16 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_3 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -3413,10 +3413,10 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1, const Box 
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_16
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_3
 
 // @f4 0x1408d1af0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_17 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_3 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -3544,10 +3544,10 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1, const Caps
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_17
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_3
 
 // @f4 0x1408d1e60
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_18 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -3667,10 +3667,10 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_18
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_3
 
 // @f4 0x1408d21d0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_19 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_3 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -3798,10 +3798,10 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1, const Half
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_19
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_3
 
 // @f4 0x1408d2540
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_20 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -4009,10 +4009,10 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_20
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_3
 
 // @f4 0x1408d2a70
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_21 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -4132,10 +4132,10 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_21
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box
 
 // @f4 0x1408d2de0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_22 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -4255,10 +4255,10 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_22
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB
 
 // @f4 0x1408d3150
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_23 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -4387,10 +4387,10 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_23
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule
 
 // @f4 0x1408d34c0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_24 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -4519,10 +4519,10 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_24
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone
 
 // @f4 0x1408d3830
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_25 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -4649,10 +4649,10 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_25
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace
 
 // @f4 0x1408d3ba0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_26 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -4779,10 +4779,10 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_26
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point
 
 // @f4 0x1408d3f10
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_27 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Sphere {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -4909,10 +4909,10 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_27
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Sphere
 
 // @f4 0x1408d4280
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_28 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -5032,10 +5032,10 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_28
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_2
 
 // @f4 0x1408d45f0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_29 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -5161,10 +5161,10 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_29
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_2
 
 // @f4 0x1408d4960
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_30 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -5291,10 +5291,10 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_30
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_2
 
 // @f4 0x1408d4cd0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_31 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -5421,10 +5421,10 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_31
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_2
 
 // @f4 0x1408d5040
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_32 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -5551,10 +5551,10 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_32
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_2
 
 // @f4 0x1408d53b0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_33 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -5681,10 +5681,10 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_33
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_2
 
 // @f4 0x1408d5720
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_34 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -5804,10 +5804,10 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_34
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_3
 
 // @f4 0x1408d5a90
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_35 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -5933,10 +5933,10 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_35
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_3
 
 // @f4 0x1408d5e00
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_36 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -6063,10 +6063,10 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_36
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_3
 
 // @f4 0x1408d6170
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_37 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -6193,10 +6193,10 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_37
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_3
 
 // @f4 0x1408d64e0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_38 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -6323,10 +6323,10 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_38
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_3
 
 // @f4 0x1408d6850
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_39 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -6448,10 +6448,10 @@ float CalculateDistance(const SweptShape<SweptShape<Box> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_39
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_3
 
 // @f4 0x1408d6bc0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_40 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -6577,10 +6577,10 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_40
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_2
 
 // @f4 0x1408d6f30
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_41 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -6707,10 +6707,10 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_41
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB
 
 // @f4 0x1408d72a0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_42 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -6837,10 +6837,10 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_42
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box
 
 // @f4 0x1408d7610
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_43 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -6962,10 +6962,10 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_43
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone
 
 // @f4 0x1408d7980
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_44 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -7092,10 +7092,10 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_44
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace
 
 // @f4 0x1408d7cf0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_45 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -7212,10 +7212,10 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_45
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point
 
 // @f4 0x1408d8060
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_46 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Sphere {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -7344,10 +7344,10 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_46
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Sphere
 
 // @f4 0x1408d83d0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_47 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -7464,10 +7464,10 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_47
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_2
 
 // @f4 0x1408d8740
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_48 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -7584,10 +7584,10 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_48
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_2
 
 // @f4 0x1408d8ab0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_49 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -7709,10 +7709,10 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_49
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_3
 
 // @f4 0x1408d8e20
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_50 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -7829,10 +7829,10 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_50
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_2
 
 // @f4 0x1408d9190
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_51 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -7954,10 +7954,10 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_51
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_2
 
 // @f4 0x1408d9500
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_52 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -8074,10 +8074,10 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_52
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_2
 
 // @f4 0x1408d9870
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_53 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -8194,10 +8194,10 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_53
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_3
 
 // @f4 0x1408d9be0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_54 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -8319,10 +8319,10 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_54
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_3
 
 // @f4 0x1408d9f50
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_55 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -8438,10 +8438,10 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_55
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_4
 
 // @f4 0x1408da2c0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_56 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -8558,10 +8558,10 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_56
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_3
 
 // @f4 0x1408da630
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_57 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_3 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -8690,10 +8690,10 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_57
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_3
 
 // @f4 0x1408daf20
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_59 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -8821,10 +8821,10 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_59
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone
 
 // @f4 0x1408db290
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_60 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -8946,10 +8946,10 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_60
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB
 
 // @f4 0x1408db600
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_61 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -9078,10 +9078,10 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_61
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box
 
 // @f4 0x1408db970
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_62 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -9203,10 +9203,10 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_62
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule
 
 // @f4 0x1408dbce0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_63 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -9335,10 +9335,10 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_63
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace
 
 // @f4 0x1408dc050
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_64 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -9467,10 +9467,10 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_64
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point
 
 // @f4 0x1408dc3c0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_65 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Sphere {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -9592,10 +9592,10 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_65
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Sphere
 
 // @f4 0x1408dc730
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_66 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -9717,10 +9717,10 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_66
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_2
 
 // @f4 0x1408dcaa0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_67 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_2 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -9849,10 +9849,10 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_67
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_2
 
 // @f4 0x1408dce10
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_68 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -9974,10 +9974,10 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_68
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_2
 
 // @f4 0x1408dd180
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_69 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -10103,10 +10103,10 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_69
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_2
 
 // @f4 0x1408dd4f0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_70 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -10228,10 +10228,10 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_70
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_2
 
 // @f4 0x1408dd860
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_71 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -10358,10 +10358,10 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_71
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_2
 
 // @f4 0x1408ddbd0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_72 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_3 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -10489,10 +10489,10 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1, const AABB
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_72
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_3
 
 // @f4 0x1408ddf40
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_73 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -10619,10 +10619,10 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_73
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_3
 
 // @f4 0x1408de2b0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_74 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -10744,10 +10744,10 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_74
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_3
 
 // @f4 0x1408de620
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_75 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -10873,10 +10873,10 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_75
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_3
 
 // @f4 0x1408de990
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_76 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -10998,10 +10998,10 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_76
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_3
 
 // @f4 0x1408df1c0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_78 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -11123,10 +11123,10 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_78
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace
 
 // @f4 0x1408df530
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_79 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -11253,10 +11253,10 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_79
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB
 
 // @f4 0x1408df8a0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_80 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -11383,10 +11383,10 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_80
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box
 
 // @f4 0x1408dfc10
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_81 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -11508,10 +11508,10 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_81
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule
 
 // @f4 0x1408dff80
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_82 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -11638,10 +11638,10 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_82
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone
 
 // @f4 0x1408e02f0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_83 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -11763,10 +11763,10 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_83
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point
 
 // @f4 0x1408e0660
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_84 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Sphere {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -11888,10 +11888,10 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_84
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Sphere
 
 // @f4 0x1408e09d0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_85 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -12018,10 +12018,10 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_85
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_2
 
 // @f4 0x1408e0d40
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_86 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -12143,10 +12143,10 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_86
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_2
 
 // @f4 0x1408e10b0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_87 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -12263,10 +12263,10 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_87
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_2
 
 // @f4 0x1408e1420
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_88 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -12383,10 +12383,10 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_88
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_2
 
 // @f4 0x1408e1790
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_89 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -12508,10 +12508,10 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_89
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_2
 
 // @f4 0x1408e1b00
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_90 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -12628,10 +12628,10 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_90
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_2
 
 // @f4 0x1408e1e70
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_91 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -12748,10 +12748,10 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_91
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_3
 
 // @f4 0x1408e21e0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_92 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -12868,10 +12868,10 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_92
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_3
 
 // @f4 0x1408e2550
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_93 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -12988,10 +12988,10 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_93
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_3
 
 // @f4 0x1408e28c0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_94 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -13108,10 +13108,10 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_94
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_3
 
 // @f4 0x1408e2c30
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_95 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -13227,10 +13227,10 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_95
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_3
 
 // @f4 0x1408e3460
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_97 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -13352,10 +13352,10 @@ float CalculateDistance(const SweptShape<SweptShape<Point> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_97
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point
 
 // @f4 0x1408e37d0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_98 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -13472,10 +13472,10 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_98
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB
 
 // @f4 0x1408e3b40
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_99 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -13592,10 +13592,10 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_99
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box
 
 // @f4 0x1408e3eb0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_100 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -13712,10 +13712,10 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_100
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule
 
 // @f4 0x1408e4220
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_101 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -13832,10 +13832,10 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_101
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone
 
 // @f4 0x1408e4590
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_102 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -13952,10 +13952,10 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_102
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace
 
 // @f4 0x1408e4900
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_103 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Sphere {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -14072,10 +14072,10 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_103
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Sphere
 
 // @f4 0x1408e4c70
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_104 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -14197,10 +14197,10 @@ float CalculateDistance(const SweptShape<SweptShape<Point> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_104
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_2
 
 // @f4 0x1408e4fe0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_105 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -14322,10 +14322,10 @@ float CalculateDistance(const SweptShape<SweptShape<Point> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_105
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_2
 
 // @f4 0x1408e5350
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_106 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -14442,10 +14442,10 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_106
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_2
 
 // @f4 0x1408e56c0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_107 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -14567,10 +14567,10 @@ float CalculateDistance(const SweptShape<SweptShape<Point> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_107
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_2
 
 // @f4 0x1408e5a30
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_108 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -14687,10 +14687,10 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_108
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_2
 
 // @f4 0x1408e5da0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_109 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -14812,10 +14812,10 @@ float CalculateDistance(const SweptShape<SweptShape<Point> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_109
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_2
 
 // @f4 0x1408e6110
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_110 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_3 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -14943,10 +14943,10 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1, const AAB
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_110
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_3
 
 // @f4 0x1408e6480
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_111 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_3 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -15074,10 +15074,10 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1, const Box
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_111
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_3
 
 // @f4 0x1408e67f0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_112 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_3 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -15205,10 +15205,10 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1, const Cap
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_112
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_3
 
 // @f4 0x1408e6b60
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_113 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_3 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -15336,10 +15336,10 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1, const Con
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_113
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_3
 
 // @f4 0x1408e6ed0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_114 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_3 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -15467,10 +15467,10 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1, const Hal
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_114
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_3
 
 // @f4 0x1408e7750
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_116 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -15598,10 +15598,10 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_116
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere
 
 // @f4 0x1408e7ac0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_117 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_AABB {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -15730,10 +15730,10 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_117
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_AABB
 
 // @f4 0x1408e7e30
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_118 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Box {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -15862,10 +15862,10 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_118
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Box
 
 // @f4 0x1408e81a0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_119 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Capsule {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -15982,10 +15982,10 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_119
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Capsule
 
 // @f4 0x1408e8510
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_120 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Cone {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -16107,10 +16107,10 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_120
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Cone
 
 // @f4 0x1408e8880
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_121 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_HalfSpace {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -16227,10 +16227,10 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_121
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_HalfSpace
 
 // @f4 0x1408e8bf0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_122 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Point {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -16347,10 +16347,10 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_122
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Point
 
 // @f4 0x1408e8f60
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_123 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_AABB_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -16467,10 +16467,10 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_123
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_AABB_2
 
 // @f4 0x1408e92d0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_124 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Box_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -16587,10 +16587,10 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_124
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Box_2
 
 // @f4 0x1408e9640
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_125 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Capsule_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -16712,10 +16712,10 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_125
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Capsule_2
 
 // @f4 0x1408e99b0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_126 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Cone_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -16837,10 +16837,10 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_126
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Cone_2
 
 // @f4 0x1408e9d20
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_127 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_HalfSpace_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -16957,10 +16957,10 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_127
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_HalfSpace_2
 
 // @f4 0x1408ea090
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_128 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Point_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -17077,10 +17077,10 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_128
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Point_2
 
 // @f4 0x1408ea400
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_129 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_AABB_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -17202,10 +17202,10 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere> > &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_129
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_AABB_3
 
 // @f4 0x1408ea770
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_130 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Box_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -17322,10 +17322,10 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_130
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Box_3
 
 // @f4 0x1408eaae0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_131 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Capsule_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -17442,10 +17442,10 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_131
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Capsule_3
 
 // @f4 0x1408eae50
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_132 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Cone_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -17562,10 +17562,10 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_132
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Cone_3
 
 // @f4 0x1408eb1c0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_133 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_HalfSpace_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -17682,10 +17682,10 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_133
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_HalfSpace_3
 
 // @f4 0x1408eb530
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_134 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Point_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -17802,10 +17802,10 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_134
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Point_3
 
 // @f4 0x1408eb8a0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_135 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -17927,10 +17927,10 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_135
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_4
 
 // @f4 0x1408ebc10
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_136 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_5 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -18052,10 +18052,10 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_136
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_5
 
 // @f4 0x1408ebf80
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_137 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -18172,10 +18172,10 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_137
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_4
 
 // @f4 0x1408ec2f0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_138 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -18292,10 +18292,10 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_138
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_4
 
 // @f4 0x1408ec660
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_139 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -18412,10 +18412,10 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_139
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_4
 
 // @f4 0x1408ec9d0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_140 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -18537,10 +18537,10 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_140
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_4
 
 // @f4 0x1408ecd40
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_141 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -18657,10 +18657,10 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_141
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_4
 
 // @f4 0x1408ed0b0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_142 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Sphere_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -18777,10 +18777,10 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_142
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Sphere_2
 
 // @f4 0x1408ed420
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_143 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_5 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -18897,10 +18897,10 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_143
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_5
 
 // @f4 0x1408ed790
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_144 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_5 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -19017,10 +19017,10 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_144
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_5
 
 // @f4 0x1408edb00
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_145 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_5 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -19137,10 +19137,10 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_145
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_5
 
 // @f4 0x1408ede70
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_146 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_5 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -19262,10 +19262,10 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_146
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_5
 
 // @f4 0x1408f04b0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_154 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -19381,10 +19381,10 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_154
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_4
 
 // @f4 0x1408f0820
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_155 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -19506,10 +19506,10 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_155
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_4
 
 // @f4 0x1408f0b90
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_156 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_5 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -19625,10 +19625,10 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_156
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_5
 
 // @f4 0x1408f0f00
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_157 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -19750,10 +19750,10 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_157
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_4
 
 // @f4 0x1408f1270
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_158 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -19870,10 +19870,10 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_158
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_4
 
 // @f4 0x1408f15e0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_159 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -19990,10 +19990,10 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_159
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_4
 
 // @f4 0x1408f1950
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_160 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_4 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -20122,10 +20122,10 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_160
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_4
 
 // @f4 0x1408f1cc0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_161 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Sphere_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -20247,10 +20247,10 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_161
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Sphere_2
 
 // @f4 0x1408f2030
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_162 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_5 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -20378,10 +20378,10 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const SweptShape<AABB> 
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_162
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_5
 
 // @f4 0x1408f23a0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_163 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_5 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -20509,10 +20509,10 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const SweptShape<Capsul
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_163
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_5
 
 // @f4 0x1408f2710
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_164 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_5 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -20640,10 +20640,10 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const SweptShape<Cone> 
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_164
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_5
 
 // @f4 0x1408f2a80
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_165 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_5 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -20771,10 +20771,10 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const SweptShape<HalfSp
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_165
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_5
 
 // @f4 0x1408f2df0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_166 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_5 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -20902,10 +20902,10 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const SweptShape<Point>
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_166
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_5
 
 // @f4 0x1408f3160
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_167 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_6 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -21033,10 +21033,10 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const AABB &arShape2) {
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_167
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_6
 
 // @f4 0x1408f34d0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_168 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_6 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -21163,10 +21163,10 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const Box &arShape2) {
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_168
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_6
 
 // @f4 0x1408f3840
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_169 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_6 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -21283,10 +21283,10 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_169
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_6
 
 // @f4 0x1408f3bb0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_170 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_6 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -21403,10 +21403,10 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_170
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_6
 
 // @f4 0x1408f3f20
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_171 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_6 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -21523,10 +21523,10 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_171
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_6
 
 // @f4 0x1408f4700
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_173 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_5 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -21648,10 +21648,10 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_173
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_5
 
 // @f4 0x1408f4a70
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_174 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -21768,10 +21768,10 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_174
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_4
 
 // @f4 0x1408f4de0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_175 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -21893,10 +21893,10 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_175
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_4
 
 // @f4 0x1408f5150
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_176 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_6 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -22012,10 +22012,10 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_176
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_6
 
 // @f4 0x1408f54c0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_177 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -22132,10 +22132,10 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_177
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_4
 
 // @f4 0x1408f5830
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_178 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -22252,10 +22252,10 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_178
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_4
 
 // @f4 0x1408f5ba0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_179 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -22372,10 +22372,10 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_179
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_4
 
 // @f4 0x1408f5f10
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_180 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Sphere_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -22497,10 +22497,10 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_180
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Sphere_2
 
 // @f4 0x1408f6280
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_181 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_5 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -22628,10 +22628,10 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1, const SweptShape<AA
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_181
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_5
 
 // @f4 0x1408f65f0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_182 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_5 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -22759,10 +22759,10 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1, const SweptShape<Bo
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_182
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_5
 
 // @f4 0x1408f6960
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_183 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_5 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -22884,10 +22884,10 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_183
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_5
 
 // @f4 0x1408f6cd0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_184 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_5 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -23016,10 +23016,10 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_184
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_5
 
 // @f4 0x1408f7040
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_185 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_5 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -23147,10 +23147,10 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1, const SweptShape<Po
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_185
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_5
 
 // @f4 0x1408f73b0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_186 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_6 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -23272,10 +23272,10 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_186
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_6
 
 // @f4 0x1408f7720
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_187 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_6 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -23403,10 +23403,10 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1, const Box &arShape2
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_187
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_6
 
 // @f4 0x1408f7a90
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_188 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_6 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -23528,10 +23528,10 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_188
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_6
 
 // @f4 0x1408f7e00
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_189 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_6 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -23659,10 +23659,10 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1, const HalfSpace &ar
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_189
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_6
 
 // @f4 0x1408f86b0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_191 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_4 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -23789,10 +23789,10 @@ float CalculateDistance(const SweptShape<Cone> &arShape1, const SweptShape<Cone>
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_191
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_4
 
 // @f4 0x1408f8a20
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_192 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_4 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -23921,10 +23921,10 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_192
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_4
 
 // @f4 0x1408f8d90
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_193 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -24041,10 +24041,10 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_193
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_4
 
 // @f4 0x1408f9100
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_194 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -24166,10 +24166,10 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_194
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_4
 
 // @f4 0x1408f9470
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_195 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_5 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -24285,10 +24285,10 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_195
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_5
 
 // @f4 0x1408f97e0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_196 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -24405,10 +24405,10 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_196
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_4
 
 // @f4 0x1408f9b50
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_197 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -24525,10 +24525,10 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_197
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_4
 
 // @f4 0x1408f9ec0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_198 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Sphere_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -24645,10 +24645,10 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_198
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Sphere_2
 
 // @f4 0x1408fa230
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_199 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_5 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -24765,10 +24765,10 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_199
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_5
 
 // @f4 0x1408fa5a0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_200 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_5 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -24896,10 +24896,10 @@ float CalculateDistance(const SweptShape<Cone> &arShape1, const SweptShape<Box> 
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_200
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_5
 
 // @f4 0x1408fa910
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_201 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_5 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -25021,10 +25021,10 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_201
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_5
 
 // @f4 0x1408fac80
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_202 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_5 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -25141,10 +25141,10 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_202
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_5
 
 // @f4 0x1408faff0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_203 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_5 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -25272,10 +25272,10 @@ float CalculateDistance(const SweptShape<Cone> &arShape1, const SweptShape<Point
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_203
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_5
 
 // @f4 0x1408fb360
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_204 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_6 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -25392,10 +25392,10 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_204
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_6
 
 // @f4 0x1408fb6d0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_205 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_6 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -25523,10 +25523,10 @@ float CalculateDistance(const SweptShape<Cone> &arShape1, const Box &arShape2) {
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_205
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_6
 
 // @f4 0x1408fba40
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_206 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_6 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -25654,10 +25654,10 @@ float CalculateDistance(const SweptShape<Cone> &arShape1, const Capsule &arShape
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_206
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_6
 
 // @f4 0x1408fbdb0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_207 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_6 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -25784,10 +25784,10 @@ float CalculateDistance(const SweptShape<Cone> &arShape1, const Cone &arShape2) 
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_207
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_6
 
 // @f4 0x1408fc120
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_208 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_6 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -25909,10 +25909,10 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_208
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_6
 
 // @f4 0x1408fc900
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_210 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_4 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -26040,10 +26040,10 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_210
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_4
 
 // @f4 0x1408fcc70
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_211 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_4 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -26172,10 +26172,10 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_211
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_4
 
 // @f4 0x1408fcfe0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_212 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -26297,10 +26297,10 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_212
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_4
 
 // @f4 0x1408fd350
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_213 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_4 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -26429,10 +26429,10 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_213
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_4
 
 // @f4 0x1408fd6c0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_214 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_4 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -26561,10 +26561,10 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_214
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_4
 
 // @f4 0x1408fda30
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_215 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_5 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -26692,10 +26692,10 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_215
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_5
 
 // @f4 0x1408fdda0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_216 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_4 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -26824,10 +26824,10 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_216
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_4
 
 // @f4 0x1408fe110
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_217 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Sphere_2 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -26956,10 +26956,10 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_217
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Sphere_2
 
 // @f4 0x1408fe480
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_218 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_5 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -27087,10 +27087,10 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1, const SweptShape<
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_218
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_5
 
 // @f4 0x1408fe7f0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_219 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_5 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -27218,10 +27218,10 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1, const SweptShape<
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_219
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_5
 
 // @f4 0x1408feb60
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_220 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_5 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -27350,10 +27350,10 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_220
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_5
 
 // @f4 0x1408feed0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_221 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_5 {
 class NiPoint3 {
   public:
     float x, y, z;
@@ -27481,10 +27481,10 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1, const SweptShape<
 }
 
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_221
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_5
 
 // @f4 0x1408ff240
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_222 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_5 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -27601,10 +27601,10 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_222
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_5
 
 // @f4 0x1408ff5b0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_223 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_6 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -27721,10 +27721,10 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_223
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_6
 
 // @f4 0x1408ff920
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_224 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_6 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -27841,10 +27841,10 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_224
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_6
 
 // @f4 0x1408ffc90
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_225 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_6 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -27961,10 +27961,10 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_225
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_6
 
 // @f4 0x140900000
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_226 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_6 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -28081,10 +28081,10 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_226
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_6
 
 // @f4 0x140900370
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_227 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_6 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -28200,10 +28200,10 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_227
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_6
 
 // @f4 0x1409006e0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_228 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_6 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -28397,10 +28397,10 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_228
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_6
 
 // @f4 0x140900b50
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_229 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -28516,10 +28516,10 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_229
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_4
 
 // @f4 0x140900ec0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_230 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -28636,10 +28636,10 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_230
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_4
 
 // @f4 0x140901230
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_231 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -28756,10 +28756,10 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_231
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_4
 
 // @f4 0x1409015a0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_232 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -28876,10 +28876,10 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_232
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_4
 
 // @f4 0x140901910
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_233 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -29001,10 +29001,10 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_233
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_4
 
 // @f4 0x140901c80
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_234 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_4 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -29121,10 +29121,10 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_234
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_4
 
 // @f4 0x140901ff0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_235 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_5 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -29240,10 +29240,10 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_235
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_5
 
 // @f4 0x140902360
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_236 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Sphere_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -29360,10 +29360,10 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_236
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Sphere_2
 
 // @f4 0x1409026d0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_237 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_5 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -29480,10 +29480,10 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_237
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_5
 
 // @f4 0x140902a40
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_238 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_5 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -29605,10 +29605,10 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_238
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_5
 
 // @f4 0x140902db0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_239 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_5 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -29725,10 +29725,10 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_239
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_5
 
 // @f4 0x140903120
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_240 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_5 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -29845,10 +29845,10 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_240
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_5
 
 // @f4 0x140903490
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_241 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_5 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -29965,10 +29965,10 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_241
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_5
 
 // @f4 0x140904ee0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_247 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_6 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -30144,10 +30144,10 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_247
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_6
 
 // @f4 0x140905300
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_248 {
+namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -30263,10 +30263,10 @@ float CalculateDistance(const AABB &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_248
+}   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape
 
 // @f4 0x140905670
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_249 {
+namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Box {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -30388,10 +30388,10 @@ float CalculateDistance(const AABB &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_249
+}   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Box
 
 // @f4 0x1409059e0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_250 {
+namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Capsule {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -30513,10 +30513,10 @@ float CalculateDistance(const AABB &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_250
+}   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Capsule
 
 // @f4 0x140905d50
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_251 {
+namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Cone {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -30633,10 +30633,10 @@ float CalculateDistance(const AABB &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_251
+}   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Cone
 
 // @f4 0x1409060c0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_252 {
+namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_HalfSpace {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -30753,10 +30753,10 @@ float CalculateDistance(const AABB &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_252
+}   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_HalfSpace
 
 // @f4 0x140906430
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_253 {
+namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Point {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -30878,10 +30878,10 @@ float CalculateDistance(const AABB &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_253
+}   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Point
 
 // @f4 0x1409067a0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_254 {
+namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Sphere {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -30998,10 +30998,10 @@ float CalculateDistance(const AABB &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_254
+}   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Sphere
 
 // @f4 0x140906b10
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_255 {
+namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -31117,10 +31117,10 @@ float CalculateDistance(const AABB &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_255
+}   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_2
 
 // @f4 0x140906e80
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_256 {
+namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Box_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -31237,10 +31237,10 @@ float CalculateDistance(const AABB &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_256
+}   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Box_2
 
 // @f4 0x1409071f0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_257 {
+namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Capsule_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -31362,10 +31362,10 @@ float CalculateDistance(const AABB &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_257
+}   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Capsule_2
 
 // @f4 0x140907560
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_258 {
+namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Cone_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -31487,10 +31487,10 @@ float CalculateDistance(const AABB &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_258
+}   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Cone_2
 
 // @f4 0x1409078d0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_259 {
+namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_HalfSpace_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -31607,10 +31607,10 @@ float CalculateDistance(const AABB &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_259
+}   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_HalfSpace_2
 
 // @f4 0x140909240
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Box_CombatMathUtilities_Box {
+namespace ns_CombatMathUtilities_CalculateDistance_Box {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -31758,10 +31758,10 @@ float CalculateDistance(const Box &arShape1, const Box &arShape2) {
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Box_CombatMathUtilities_Box
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Box
 
 // @f4 0x140909670
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_261 {
+namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_AABB {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -31883,10 +31883,10 @@ float CalculateDistance(const Box &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_261
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_AABB
 
 // @f4 0x1409099e0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_262 {
+namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -32002,10 +32002,10 @@ float CalculateDistance(const Box &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_262
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape
 
 // @f4 0x140909d50
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_263 {
+namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Capsule {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -32122,10 +32122,10 @@ float CalculateDistance(const Box &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_263
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Capsule
 
 // @f4 0x14090a0c0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_264 {
+namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Cone {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -32242,10 +32242,10 @@ float CalculateDistance(const Box &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_264
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Cone
 
 // @f4 0x14090a430
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_265 {
+namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_HalfSpace {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -32362,10 +32362,10 @@ float CalculateDistance(const Box &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_265
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_HalfSpace
 
 // @f4 0x14090a7a0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_266 {
+namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Point {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -32482,10 +32482,10 @@ float CalculateDistance(const Box &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_266
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Point
 
 // @f4 0x14090ab10
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_267 {
+namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Sphere {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -32602,10 +32602,10 @@ float CalculateDistance(const Box &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_267
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Sphere
 
 // @f4 0x14090ae80
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_268 {
+namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_AABB_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -32722,10 +32722,10 @@ float CalculateDistance(const Box &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_268
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_AABB_2
 
 // @f4 0x14090b1f0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_269 {
+namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -32841,10 +32841,10 @@ float CalculateDistance(const Box &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_269
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_2
 
 // @f4 0x14090b560
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_270 {
+namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Capsule_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -32961,10 +32961,10 @@ float CalculateDistance(const Box &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_270
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Capsule_2
 
 // @f4 0x14090b8d0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_271 {
+namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Cone_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -33081,10 +33081,10 @@ float CalculateDistance(const Box &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_271
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Cone_2
 
 // @f4 0x14090bc40
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_272 {
+namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_HalfSpace_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -33201,10 +33201,10 @@ float CalculateDistance(const Box &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_272
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_HalfSpace_2
 
 // @f4 0x14090bfb0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_273 {
+namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Point_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -33396,10 +33396,10 @@ float CalculateDistance(const Box &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_273
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Point_2
 
 // @f4 0x14090cde0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Box_CombatMathUtilities_Cone {
+namespace ns_CombatMathUtilities_CalculateDistance_Box_Cone {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -33549,10 +33549,10 @@ float CalculateDistance(const Box &arShape1, const Cone &arShape2) {
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Box_CombatMathUtilities_Cone
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Box_Cone
 
 // @f4 0x14090d210
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Box_CombatMathUtilities_HalfSpace {
+namespace ns_CombatMathUtilities_CalculateDistance_Box_HalfSpace {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -33702,10 +33702,10 @@ float CalculateDistance(const Box &arShape1, const HalfSpace &arShape2) {
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Box_CombatMathUtilities_HalfSpace
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Box_HalfSpace
 
 // @f4 0x14090d640
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_274 {
+namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_AABB {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -33822,10 +33822,10 @@ float CalculateDistance(const Capsule &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_274
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_AABB
 
 // @f4 0x14090d9b0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_275 {
+namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Box {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -33942,10 +33942,10 @@ float CalculateDistance(const Capsule &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_275
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Box
 
 // @f4 0x14090dd20
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_276 {
+namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -34061,10 +34061,10 @@ float CalculateDistance(const Capsule &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_276
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape
 
 // @f4 0x14090e090
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_277 {
+namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Cone {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -34181,10 +34181,10 @@ float CalculateDistance(const Capsule &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_277
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Cone
 
 // @f4 0x14090e400
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_278 {
+namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_HalfSpace {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -34301,10 +34301,10 @@ float CalculateDistance(const Capsule &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_278
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_HalfSpace
 
 // @f4 0x14090e770
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_279 {
+namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Point {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -34421,10 +34421,10 @@ float CalculateDistance(const Capsule &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_279
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Point
 
 // @f4 0x14090eae0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_280 {
+namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Sphere {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -34541,10 +34541,10 @@ float CalculateDistance(const Capsule &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_280
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Sphere
 
 // @f4 0x14090ee50
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_281 {
+namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_AABB_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -34661,10 +34661,10 @@ float CalculateDistance(const Capsule &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_281
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_AABB_2
 
 // @f4 0x14090f1c0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_282 {
+namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Box_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -34786,10 +34786,10 @@ float CalculateDistance(const Capsule &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_282
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Box_2
 
 // @f4 0x14090f530
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_283 {
+namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Cone_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -34906,10 +34906,10 @@ float CalculateDistance(const Capsule &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_283
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Cone_2
 
 // @f4 0x14090f8a0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_284 {
+namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_HalfSpace_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -35031,10 +35031,10 @@ float CalculateDistance(const Capsule &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_284
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_HalfSpace_2
 
 // @f4 0x140910670
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Capsule_CombatMathUtilities_Box {
+namespace ns_CombatMathUtilities_CalculateDistance_Capsule_Box {
 class NiPoint3 {
 public:
   union {
@@ -35243,10 +35243,10 @@ float CalculateDistance(const Capsule &arShape1, const Box &arShape2) {
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Capsule_CombatMathUtilities_Box
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_Box
 
 // @f4 0x140910b70
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Capsule_CombatMathUtilities_Cone {
+namespace ns_CombatMathUtilities_CalculateDistance_Capsule_Cone {
 class NiPoint3 {
 public:
   union {
@@ -35455,10 +35455,10 @@ float CalculateDistance(const Capsule &arShape1, const Cone &arShape2) {
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Capsule_CombatMathUtilities_Cone
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_Cone
 
 // @f4 0x140911070
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Capsule_CombatMathUtilities_HalfSpace {
+namespace ns_CombatMathUtilities_CalculateDistance_Capsule_HalfSpace {
 class NiPoint3 {
 public:
   union {
@@ -35667,10 +35667,10 @@ float CalculateDistance(const Capsule &arShape1, const HalfSpace &arShape2) {
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Capsule_CombatMathUtilities_HalfSpace
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_HalfSpace
 
 // @f4 0x140911570
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Cone_CombatMathUtilities_Cone {
+namespace ns_CombatMathUtilities_CalculateDistance_Cone {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -35818,10 +35818,10 @@ float CalculateDistance(const Cone &arShape1, const Cone &arShape2) {
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Cone_CombatMathUtilities_Cone
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Cone
 
 // @f4 0x1409119a0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_286 {
+namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_AABB {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -35938,10 +35938,10 @@ float CalculateDistance(const Cone &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_286
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_AABB
 
 // @f4 0x140911d10
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_287 {
+namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Box {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -36063,10 +36063,10 @@ float CalculateDistance(const Cone &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_287
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Box
 
 // @f4 0x140912080
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_288 {
+namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Capsule {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -36183,10 +36183,10 @@ float CalculateDistance(const Cone &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_288
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Capsule
 
 // @f4 0x1409123f0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_289 {
+namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -36302,10 +36302,10 @@ float CalculateDistance(const Cone &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_289
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape
 
 // @f4 0x140912760
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_290 {
+namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_HalfSpace {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -36422,10 +36422,10 @@ float CalculateDistance(const Cone &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_290
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_HalfSpace
 
 // @f4 0x140912ad0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_291 {
+namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Point {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -36547,10 +36547,10 @@ float CalculateDistance(const Cone &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_291
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Point
 
 // @f4 0x140912e40
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_292 {
+namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Sphere {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -36667,10 +36667,10 @@ float CalculateDistance(const Cone &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_292
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Sphere
 
 // @f4 0x1409131b0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_293 {
+namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_AABB_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -36787,10 +36787,10 @@ float CalculateDistance(const Cone &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_293
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_AABB_2
 
 // @f4 0x140913520
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_294 {
+namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Box_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -36907,10 +36907,10 @@ float CalculateDistance(const Cone &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_294
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Box_2
 
 // @f4 0x140913890
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_295 {
+namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Capsule_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -37027,10 +37027,10 @@ float CalculateDistance(const Cone &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_295
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Capsule_2
 
 // @f4 0x140913c00
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_296 {
+namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -37146,10 +37146,10 @@ float CalculateDistance(const Cone &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_296
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_2
 
 // @f4 0x140913f70
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_297 {
+namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_HalfSpace_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -37266,10 +37266,10 @@ float CalculateDistance(const Cone &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_297
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_HalfSpace_2
 
 // @f4 0x1409142e0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_298 {
+namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Point_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -37478,10 +37478,10 @@ float CalculateDistance(const Cone &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_298
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Point_2
 
 // @f4 0x140914bb0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Cone_CombatMathUtilities_Box {
+namespace ns_CombatMathUtilities_CalculateDistance_Cone_Box {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -37631,10 +37631,10 @@ float CalculateDistance(const Cone &arShape1, const Box &arShape2) {
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Cone_CombatMathUtilities_Box
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_Box
 
 // @f4 0x140915540
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Cone_CombatMathUtilities_HalfSpace {
+namespace ns_CombatMathUtilities_CalculateDistance_Cone_HalfSpace {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -37784,10 +37784,10 @@ float CalculateDistance(const Cone &arShape1, const HalfSpace &arShape2) {
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Cone_CombatMathUtilities_HalfSpace
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_HalfSpace
 
 // @f4 0x140915970
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_HalfSpace_CombatMathUtilities_HalfSpace {
+namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -37935,10 +37935,10 @@ float CalculateDistance(const HalfSpace &arShape1, const HalfSpace &arShape2) {
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_HalfSpace_CombatMathUtilities_HalfSpace
+}   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace
 
 // @f4 0x140915da0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_299 {
+namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_AABB {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -38055,10 +38055,10 @@ float CalculateDistance(const HalfSpace &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_299
+}   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_AABB
 
 // @f4 0x140916110
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_300 {
+namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Box {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -38180,10 +38180,10 @@ float CalculateDistance(const HalfSpace &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_300
+}   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Box
 
 // @f4 0x140916480
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_301 {
+namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Capsule {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -38305,10 +38305,10 @@ float CalculateDistance(const HalfSpace &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_301
+}   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Capsule
 
 // @f4 0x1409167f0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_302 {
+namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Cone {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -38425,10 +38425,10 @@ float CalculateDistance(const HalfSpace &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_302
+}   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Cone
 
 // @f4 0x140916b60
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_303 {
+namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -38550,10 +38550,10 @@ float CalculateDistance(const HalfSpace &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_303
+}   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape
 
 // @f4 0x140916ed0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_304 {
+namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Point {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -38670,10 +38670,10 @@ float CalculateDistance(const HalfSpace &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_304
+}   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Point
 
 // @f4 0x140917240
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_305 {
+namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Sphere {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -38790,10 +38790,10 @@ float CalculateDistance(const HalfSpace &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_305
+}   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Sphere
 
 // @f4 0x1409175b0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_306 {
+namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_AABB_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -38910,10 +38910,10 @@ float CalculateDistance(const HalfSpace &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_306
+}   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_AABB_2
 
 // @f4 0x140917920
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_307 {
+namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Box_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -39035,10 +39035,10 @@ float CalculateDistance(const HalfSpace &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_307
+}   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Box_2
 
 // @f4 0x140917c90
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_308 {
+namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Capsule_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -39155,10 +39155,10 @@ float CalculateDistance(const HalfSpace &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_308
+}   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Capsule_2
 
 // @f4 0x140918000
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_309 {
+namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Cone_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -39275,10 +39275,10 @@ float CalculateDistance(const HalfSpace &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_309
+}   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Cone_2
 
 // @f4 0x140918370
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_310 {
+namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -39394,10 +39394,10 @@ float CalculateDistance(const HalfSpace &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_310
+}   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_2
 
 // @f4 0x1409186e0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_311 {
+namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Point_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -39626,10 +39626,10 @@ float CalculateDistance(const HalfSpace &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_311
+}   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Point_2
 
 // @f4 0x140918fb0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_HalfSpace_CombatMathUtilities_Box {
+namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_Box {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -39779,10 +39779,10 @@ float CalculateDistance(const HalfSpace &arShape1, const Box &arShape2) {
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_HalfSpace_CombatMathUtilities_Box
+}   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_Box
 
 // @f4 0x140919940
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_HalfSpace_CombatMathUtilities_Cone {
+namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_Cone {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -39932,10 +39932,10 @@ float CalculateDistance(const HalfSpace &arShape1, const Cone &arShape2) {
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_HalfSpace_CombatMathUtilities_Cone
+}   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_Cone
 
 // @f4 0x14091a100
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_312 {
+namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_AABB {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -40057,10 +40057,10 @@ float CalculateDistance(const Point &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_312
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_AABB
 
 // @f4 0x14091a470
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_313 {
+namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Box {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -40177,10 +40177,10 @@ float CalculateDistance(const Point &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_313
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Box
 
 // @f4 0x14091a7e0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_314 {
+namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Capsule {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -40297,10 +40297,10 @@ float CalculateDistance(const Point &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_314
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Capsule
 
 // @f4 0x14091ab50
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_315 {
+namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Cone {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -40417,10 +40417,10 @@ float CalculateDistance(const Point &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_315
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Cone
 
 // @f4 0x14091aec0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_316 {
+namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_HalfSpace {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -40537,10 +40537,10 @@ float CalculateDistance(const Point &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_316
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_HalfSpace
 
 // @f4 0x14091b230
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_317 {
+namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -40656,10 +40656,10 @@ float CalculateDistance(const Point &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_317
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape
 
 // @f4 0x14091b5a0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_318 {
+namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Sphere {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -40776,10 +40776,10 @@ float CalculateDistance(const Point &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_318
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Sphere
 
 // @f4 0x14091b910
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_319 {
+namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_AABB_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -40896,10 +40896,10 @@ float CalculateDistance(const Point &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_319
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_AABB_2
 
 // @f4 0x14091bc80
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_320 {
+namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Box_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -41021,10 +41021,10 @@ float CalculateDistance(const Point &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_320
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Box_2
 
 // @f4 0x14091bff0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_321 {
+namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Capsule_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -41141,10 +41141,10 @@ float CalculateDistance(const Point &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_321
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Capsule_2
 
 // @f4 0x14091c360
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_322 {
+namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Cone_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -41261,10 +41261,10 @@ float CalculateDistance(const Point &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_322
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Cone_2
 
 // @f4 0x14091c6d0
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_323 {
+namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_HalfSpace_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -41381,10 +41381,10 @@ float CalculateDistance(const Point &arShape1,
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_323
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_HalfSpace_2
 
 // @f4 0x14091df50
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_7 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere {
 struct Point {
   float x, y, z;
   Point(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -41450,7 +41450,7 @@ struct SweptBoundsPair {
 };
 extern Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(const SweptBox &, const Point &);
 
-Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_7(const SweptBoundsPair &swept, const RoundedPatch &rounded,
+Point CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere(const SweptBoundsPair &swept, const RoundedPatch &rounded,
                     const Point &direction) {
   Point first = CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(swept.box, direction);
   if (swept.sweep.dot(direction) > 0.0f)
@@ -41465,10 +41465,10 @@ Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_7(const SweptBoun
   }
   return first - second;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_7
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere
 
 // @f4 0x140920070
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_26 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere {
 struct Point {
   float x, y, z;
   Point(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -41540,11 +41540,11 @@ struct SweptOrientedBox {
   Edge edges[2];
 };
 
-extern Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_Box_NiPoint3(const OrientedBox &box, const Point &direction);
+extern Point CombatMathUtilities_CalculateSupport_Box(const OrientedBox &box, const Point &direction);
 
-Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_26(const SweptOrientedBox &swept, const RoundedPatch &rounded,
+Point CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere(const SweptOrientedBox &swept, const RoundedPatch &rounded,
                     const Point &direction) {
-  Point first = CombatMathUtilities_CalculateSupport_CombatMathUtilities_Box_NiPoint3(swept.box, direction);
+  Point first = CombatMathUtilities_CalculateSupport_Box(swept.box, direction);
   const float axisY = direction.y;
   const float axisX = direction.x;
   const float axisZ = direction.z;
@@ -41562,10 +41562,10 @@ Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_26(const SweptOri
   first = first - second;
   return Point(first);
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_26
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere
 
 // @f4 0x140922600
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_45 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere {
 struct Point {
   float x, y, z;
   Point(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -41631,11 +41631,11 @@ struct SweptCapsule {
   Point edges[2];
 };
 
-extern Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_Capsule_NiPoint3(const Capsule &capsule, const Point &direction);
+extern Point CombatMathUtilities_CalculateSupport_Capsule(const Capsule &capsule, const Point &direction);
 
-Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_45(const SweptCapsule &swept, const RoundedPatch &rounded,
+Point CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere(const SweptCapsule &swept, const RoundedPatch &rounded,
                     const Point &direction) {
-  Point first = CombatMathUtilities_CalculateSupport_CombatMathUtilities_Capsule_NiPoint3(swept.capsule, direction);
+  Point first = CombatMathUtilities_CalculateSupport_Capsule(swept.capsule, direction);
   for (unsigned i = 0; i < 2; ++i) {
     const Point &edge = swept.edges[i];
     if (edge.dot(direction) > 0.0f)
@@ -41651,10 +41651,10 @@ Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_45(const SweptCap
   }
   return first - second;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_45
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere
 
 // @f4 0x140924a60
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_64 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere {
 struct Point {
   float x, y, z;
   Point(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -41728,11 +41728,11 @@ struct SweptCone {
   Point edges[2];
 };
 
-extern Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_Cone_NiPoint3(const TruncatedCone &cone, const Point &direction);
+extern Point CombatMathUtilities_CalculateSupport_Cone(const TruncatedCone &cone, const Point &direction);
 
-Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_64(const SweptCone &swept, const RoundedPatch &rounded,
+Point CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere(const SweptCone &swept, const RoundedPatch &rounded,
                     const Point &direction) {
-  Point first = CombatMathUtilities_CalculateSupport_CombatMathUtilities_Cone_NiPoint3(swept.cone, direction);
+  Point first = CombatMathUtilities_CalculateSupport_Cone(swept.cone, direction);
   for (unsigned i = 0; i < 2; ++i) {
     const Point &edge = swept.edges[i];
     if (edge.dot(direction) > 0.0f)
@@ -41748,10 +41748,10 @@ Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_64(const SweptCon
   }
   return first - second;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_64
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere
 
 // @f4 0x140926ec0
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_83 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere {
 struct Point {
   float x, y, z;
   Point(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -41818,12 +41818,12 @@ struct SweptPlane {
   Point edges[2];
 };
 
-extern Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_HalfSpace_NiPoint3(const Plane &plane,
+extern Point CombatMathUtilities_CalculateSupport_HalfSpace(const Plane &plane,
                                    const Point &direction);
 
-Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_83(const SweptPlane &swept, const RoundedPatch &rounded,
+Point CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere(const SweptPlane &swept, const RoundedPatch &rounded,
                     const Point &direction) {
-  Point first = CombatMathUtilities_CalculateSupport_CombatMathUtilities_HalfSpace_NiPoint3(swept.plane, direction);
+  Point first = CombatMathUtilities_CalculateSupport_HalfSpace(swept.plane, direction);
   for (unsigned i = 0; i < 2; ++i) {
     const Point &edge = swept.edges[i];
     if (edge.dot(direction) > 0.0f)
@@ -41839,10 +41839,10 @@ Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_83(const SweptPla
   }
   return first - second;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_83
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere
 
 // @f4 0x1409291f0
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_102 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Sphere {
 namespace PatchAgainstRoundedPatch {
 struct SupportPoint {
   float x, y, z;
@@ -41896,7 +41896,7 @@ struct Patch {
   SupportPoint normal, origin;
   SupportPoint edges[2];
 };
-SupportPoint CombatMathUtilities_CalculateSupport_CombatMathUtilities_102(const Patch &patch, const RoundedPatch &rounded,
+SupportPoint CombatMathUtilities_CalculateSupport_SweptShape_Point_Sphere(const Patch &patch, const RoundedPatch &rounded,
                            const SupportPoint &direction) {
   SupportPoint first = patch.origin;
   if (patch.edges[0].dot(direction) > 0.0f)
@@ -41912,10 +41912,10 @@ SupportPoint CombatMathUtilities_CalculateSupport_CombatMathUtilities_102(const 
   return first - second;
 }
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_102
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Sphere
 
 // @f4 0x14092a600
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_115 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere {
 namespace RoundedPatchPair {
 
 struct SupportPoint {
@@ -41970,7 +41970,7 @@ struct RoundedPatch {
   SupportPoint edges[2];
 };
 
-SupportPoint CombatMathUtilities_CalculateSupport_CombatMathUtilities_114(const RoundedPatch &rounded, const RoundedPatch &other,
+SupportPoint CombatMathUtilities_CalculateSupport_SweptShape_Sphere(const RoundedPatch &rounded, const RoundedPatch &other,
                            const SupportPoint &direction) {
   SupportPoint first = rounded.origin + rounded.radius * direction.normalized();
   if (rounded.edges[0].dot(direction) > 0.0f)
@@ -41986,10 +41986,10 @@ SupportPoint CombatMathUtilities_CalculateSupport_CombatMathUtilities_114(const 
   return first - second;
 }
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_115
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere
 
 // @f4 0x14092a8e0
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_116 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB {
 struct SupportPoint {
   float x, y, z;
   SupportPoint(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -42045,7 +42045,7 @@ struct SweptBox {
   SupportPoint minimum, maximum, edges[2];
 };
 
-SupportPoint CombatMathUtilities_CalculateSupport_CombatMathUtilities_115(const RoundedPatch &rounded, const SweptBox &box,
+SupportPoint CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB(const RoundedPatch &rounded, const SweptBox &box,
                            const SupportPoint &direction) {
   SupportPoint first = rounded.origin + direction.normalized() * rounded.radius;
   if (rounded.edges[0].dot(direction) > 0.0f)
@@ -42062,10 +42062,10 @@ SupportPoint CombatMathUtilities_CalculateSupport_CombatMathUtilities_115(const 
     second += box.edges[1];
   return first - second;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_116
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB
 
 // @f4 0x14092ab90
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_117 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box {
 struct Point {
   float x, y, z;
   Point(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -42137,9 +42137,9 @@ struct SweptOrientedBox {
   Edge edges[2];
 };
 
-extern Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_Box_NiPoint3(const OrientedBox &box, const Point &direction);
+extern Point CombatMathUtilities_CalculateSupport_Box(const OrientedBox &box, const Point &direction);
 
-Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_116(const RoundedPatch &rounded, const SweptOrientedBox &swept,
+Point CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box(const RoundedPatch &rounded, const SweptOrientedBox &swept,
                     const Point &direction) {
   Point first = rounded.origin + direction.normalized() * rounded.radius;
   if (rounded.edges[0].dot(direction) > 0.0f)
@@ -42147,7 +42147,7 @@ Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_116(const Rounded
   if (rounded.edges[1].dot(direction) > 0.0f)
     first += rounded.edges[1];
   const Point opposite = -direction;
-  Point second = CombatMathUtilities_CalculateSupport_CombatMathUtilities_Box_NiPoint3(swept.box, Point(opposite));
+  Point second = CombatMathUtilities_CalculateSupport_Box(swept.box, Point(opposite));
   for (unsigned i = 0; i < 2; ++i) {
     const Point &edge = swept.edges[i].value;
     if (edge.x * opposite.x + edge.y * opposite.y + edge.z * opposite.z > 0.0f)
@@ -42155,10 +42155,10 @@ Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_116(const Rounded
   }
   return first - second;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_117
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box
 
 // @f4 0x14092ae30
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_118 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule {
 struct Point {
   float x, y, z;
   Point(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -42220,9 +42220,9 @@ struct SweptCapsule {
   Point edges[2];
 };
 
-extern Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_Capsule_NiPoint3(const Capsule &capsule, const Point &direction);
+extern Point CombatMathUtilities_CalculateSupport_Capsule(const Capsule &capsule, const Point &direction);
 
-Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_117(const RoundedPatch &rounded, const SweptCapsule &swept,
+Point CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule(const RoundedPatch &rounded, const SweptCapsule &swept,
                     const Point &direction) {
   Point first = rounded.origin + direction.normalized() * rounded.radius;
   if (rounded.edges[0].dot(direction) > 0.0f)
@@ -42230,7 +42230,7 @@ Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_117(const Rounded
   if (rounded.edges[1].dot(direction) > 0.0f)
     first += rounded.edges[1];
   const Point opposite = -direction;
-  Point second = CombatMathUtilities_CalculateSupport_CombatMathUtilities_Capsule_NiPoint3(swept.capsule, Point(opposite));
+  Point second = CombatMathUtilities_CalculateSupport_Capsule(swept.capsule, Point(opposite));
   for (unsigned i = 0; i < 2; ++i) {
     const Point &edge = swept.edges[i];
     if (edge.x * opposite.x + edge.y * opposite.y + edge.z * opposite.z > 0.0f)
@@ -42238,10 +42238,10 @@ Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_117(const Rounded
   }
   return first - second;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_118
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule
 
 // @f4 0x14092b0b0
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_119 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone {
 struct Point {
   float x, y, z;
   Point(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -42311,9 +42311,9 @@ struct SweptCone {
   Point edges[2];
 };
 
-extern Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_Cone_NiPoint3(const TruncatedCone &cone, const Point &direction);
+extern Point CombatMathUtilities_CalculateSupport_Cone(const TruncatedCone &cone, const Point &direction);
 
-Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_118(const RoundedPatch &rounded, const SweptCone &swept,
+Point CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone(const RoundedPatch &rounded, const SweptCone &swept,
                     const Point &direction) {
   Point first = rounded.origin + direction.normalized() * rounded.radius;
   if (rounded.edges[0].dot(direction) > 0.0f)
@@ -42321,7 +42321,7 @@ Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_118(const Rounded
   if (rounded.edges[1].dot(direction) > 0.0f)
     first += rounded.edges[1];
   const Point opposite = -direction;
-  Point second = CombatMathUtilities_CalculateSupport_CombatMathUtilities_Cone_NiPoint3(swept.cone, Point(opposite));
+  Point second = CombatMathUtilities_CalculateSupport_Cone(swept.cone, Point(opposite));
   for (unsigned i = 0; i < 2; ++i) {
     const Point &edge = swept.edges[i];
     if (edge.x * opposite.x + edge.y * opposite.y + edge.z * opposite.z > 0.0f)
@@ -42329,10 +42329,10 @@ Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_118(const Rounded
   }
   return first - second;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_119
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone
 
 // @f4 0x14092b330
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_120 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace {
 class __declspec(align(16)) NiMatrix3 {
 public:
     float entry[3][4];
@@ -42512,10 +42512,10 @@ NiPoint3 CalculateSupport<
 }
 
 }  // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_120
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace
 
 // @f4 0x14092b5b0
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_121 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point {
 struct SupportPoint {
   float x, y, z;
   SupportPoint(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -42562,7 +42562,7 @@ struct Patch {
   SupportPoint normal, origin;
   SupportPoint edges[2];
 };
-SupportPoint CombatMathUtilities_CalculateSupport_CombatMathUtilities_120(const RoundedPatch &rounded, const Patch &patch,
+SupportPoint CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point(const RoundedPatch &rounded, const Patch &patch,
                            const SupportPoint &direction) {
   SupportPoint first = rounded.origin + direction.normalized() * rounded.radius;
   if (rounded.edges[0].dot(direction) > 0.0f)
@@ -42577,10 +42577,10 @@ SupportPoint CombatMathUtilities_CalculateSupport_CombatMathUtilities_120(const 
     second += patch.edges[1];
   return first - second;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_121
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point
 
 // @f4 0x14092b7f0
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_122 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_2 {
 struct SupportPoint {
   float x, y, z;
   SupportPoint(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -42636,7 +42636,7 @@ struct SweptBox {
   SupportPoint minimum, maximum, sweep;
 };
 
-SupportPoint CombatMathUtilities_CalculateSupport_CombatMathUtilities_121(const RoundedPatch &rounded, const SweptBox &box,
+SupportPoint CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_2(const RoundedPatch &rounded, const SweptBox &box,
                            const SupportPoint &direction) {
   SupportPoint first = rounded.origin + direction.normalized() * rounded.radius;
   if (rounded.edges[0].dot(direction) > 0.0f)
@@ -42652,10 +42652,10 @@ SupportPoint CombatMathUtilities_CalculateSupport_CombatMathUtilities_121(const 
   first = first - second;
   return SupportPoint(first);
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_122
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_2
 
 // @f4 0x14092ba60
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_123 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_2 {
 struct Point {
   float x, y, z;
   Point(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -42724,9 +42724,9 @@ struct SweptOrientedBox {
   Point sweep;
 };
 
-extern Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_Box_NiPoint3(const OrientedBox &box, const Point &direction);
+extern Point CombatMathUtilities_CalculateSupport_Box(const OrientedBox &box, const Point &direction);
 
-Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_122(const RoundedPatch &rounded, const SweptOrientedBox &swept,
+Point CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_2(const RoundedPatch &rounded, const SweptOrientedBox &swept,
                     const Point &direction) {
   Point first = rounded.origin + direction.normalized() * rounded.radius;
   if (rounded.edges[0].dot(direction) > 0.0f)
@@ -42734,16 +42734,16 @@ Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_122(const Rounded
   if (rounded.edges[1].dot(direction) > 0.0f)
     first += rounded.edges[1];
   const Point opposite = -direction;
-  Point second = CombatMathUtilities_CalculateSupport_CombatMathUtilities_Box_NiPoint3(swept.box, Point(opposite));
+  Point second = CombatMathUtilities_CalculateSupport_Box(swept.box, Point(opposite));
   const Point &edge = swept.sweep;
   if (edge.x * opposite.x + edge.y * opposite.y + edge.z * opposite.z > 0.0f)
     second += edge;
   return first - second;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_123
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_2
 
 // @f4 0x14092bca0
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_124 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_2 {
 struct Point {
   float x, y, z;
   Point(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -42805,9 +42805,9 @@ struct SweptCapsule {
   Point sweep;
 };
 
-extern Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_Capsule_NiPoint3(const Capsule &capsule, const Point &direction);
+extern Point CombatMathUtilities_CalculateSupport_Capsule(const Capsule &capsule, const Point &direction);
 
-Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_123(const RoundedPatch &rounded, const SweptCapsule &swept,
+Point CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_2(const RoundedPatch &rounded, const SweptCapsule &swept,
                     const Point &direction) {
   Point first = rounded.origin + direction.normalized() * rounded.radius;
   if (rounded.edges[0].dot(direction) > 0.0f)
@@ -42815,16 +42815,16 @@ Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_123(const Rounded
   if (rounded.edges[1].dot(direction) > 0.0f)
     first += rounded.edges[1];
   const Point opposite = -direction;
-  Point second = CombatMathUtilities_CalculateSupport_CombatMathUtilities_Capsule_NiPoint3(swept.capsule, Point(opposite));
+  Point second = CombatMathUtilities_CalculateSupport_Capsule(swept.capsule, Point(opposite));
   const Point &edge = swept.sweep;
   if (edge.x * opposite.x + edge.y * opposite.y + edge.z * opposite.z > 0.0f)
     second += edge;
   return first - second;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_124
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_2
 
 // @f4 0x14092bee0
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_125 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_2 {
 struct Point {
   float x, y, z;
   Point(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -42893,9 +42893,9 @@ struct SweptCone {
   Point sweep;
 };
 
-extern Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_Cone_NiPoint3(const TruncatedCone &cone, const Point &direction);
+extern Point CombatMathUtilities_CalculateSupport_Cone(const TruncatedCone &cone, const Point &direction);
 
-Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_124(const RoundedPatch &rounded, const SweptCone &swept,
+Point CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_2(const RoundedPatch &rounded, const SweptCone &swept,
                     const Point &direction) {
   Point first = rounded.origin + direction.normalized() * rounded.radius;
   if (rounded.edges[0].dot(direction) > 0.0f)
@@ -42903,16 +42903,16 @@ Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_124(const Rounded
   if (rounded.edges[1].dot(direction) > 0.0f)
     first += rounded.edges[1];
   const Point opposite = -direction;
-  Point second = CombatMathUtilities_CalculateSupport_CombatMathUtilities_Cone_NiPoint3(swept.cone, Point(opposite));
+  Point second = CombatMathUtilities_CalculateSupport_Cone(swept.cone, Point(opposite));
   const Point &edge = swept.sweep;
   if (edge.x * opposite.x + edge.y * opposite.y + edge.z * opposite.z > 0.0f)
     second += edge;
   return first - second;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_125
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_2
 
 // @f4 0x14092c120
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_126 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_2 {
 struct Point {
   float x, y, z;
   Point(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -42975,9 +42975,9 @@ struct SweptPlane {
   Point sweep;
 };
 
-extern Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_HalfSpace_NiPoint3(const Plane &plane, const Point &direction);
+extern Point CombatMathUtilities_CalculateSupport_HalfSpace(const Plane &plane, const Point &direction);
 
-Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_125(const RoundedPatch &rounded, const SweptPlane &swept,
+Point CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_2(const RoundedPatch &rounded, const SweptPlane &swept,
                     const Point &direction) {
   Point first = rounded.origin + direction.normalized() * rounded.radius;
   if (rounded.edges[0].dot(direction) > 0.0f)
@@ -42985,16 +42985,16 @@ Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_125(const Rounded
   if (rounded.edges[1].dot(direction) > 0.0f)
     first += rounded.edges[1];
   const Point opposite = -direction;
-  Point second = CombatMathUtilities_CalculateSupport_CombatMathUtilities_HalfSpace_NiPoint3(swept.plane, Point(opposite));
+  Point second = CombatMathUtilities_CalculateSupport_HalfSpace(swept.plane, Point(opposite));
   const Point &edge = swept.sweep;
   if (edge.x * opposite.x + edge.y * opposite.y + edge.z * opposite.z > 0.0f)
     second += edge;
   return first - second;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_126
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_2
 
 // @f4 0x14092c360
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_127 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point_2 {
 class NiMatrix3 {
 public:
     float entry[3][4];
@@ -43164,10 +43164,10 @@ NiPoint3 CalculateSupport<
 }
 
 }  // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_127
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point_2
 
 // @f4 0x14092c560
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_128 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_3 {
 class NiMatrix3 {
 public:
     float entry[3][4];
@@ -43337,10 +43337,10 @@ NiPoint3 CalculateSupport<
 }
 
 }  // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_128
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_3
 
 // @f4 0x14092c740
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_129 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_3 {
 class NiMatrix3 {
 public:
     float entry[3][4];
@@ -43510,10 +43510,10 @@ NiPoint3 CalculateSupport<
 }
 
 }  // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_129
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_3
 
 // @f4 0x14092c920
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_130 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_3 {
 class NiMatrix3 {
 public:
     float entry[3][4];
@@ -43683,10 +43683,10 @@ NiPoint3 CalculateSupport<
 }
 
 }  // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_130
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_3
 
 // @f4 0x14092cb00
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_131 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_3 {
 class NiMatrix3 {
 public:
     float entry[3][4];
@@ -43856,10 +43856,10 @@ NiPoint3 CalculateSupport<
 }
 
 }  // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_131
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_3
 
 // @f4 0x14092cce0
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_132 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_3 {
 class NiMatrix3 {
 public:
     float entry[3][4];
@@ -44029,10 +44029,10 @@ NiPoint3 CalculateSupport<
 }
 
 }  // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_132
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_3
 
 // @f4 0x14092cec0
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_133 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -44113,10 +44113,10 @@ NiPoint3 CalculateSupport<SweptShape<SweptShape<Sphere> >, Point>(
   return support - arShape2.position;
 }
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_133
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point_3
 
 // @f4 0x14092db10
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_142 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere_2 {
 class NiPoint3 {
 public:
     float x;
@@ -44242,10 +44242,10 @@ NiPoint3 CalculateSupport<
     return support1 - CalculateSupportInline(arShape2, -arDirection);
 }
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_142
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere_2
 
 // @f4 0x14092f480
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_162 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere_2 {
 struct Point {
   float x, y, z;
   Point(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -44318,11 +44318,11 @@ struct SweptOrientedBox {
   Point sweep;
 };
 
-extern Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_Box_NiPoint3(const OrientedBox &box, const Point &direction);
+extern Point CombatMathUtilities_CalculateSupport_Box(const OrientedBox &box, const Point &direction);
 
-Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_159(const SweptOrientedBox &swept, const RoundedPatch &rounded,
+Point CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere_2(const SweptOrientedBox &swept, const RoundedPatch &rounded,
                     const Point &direction) {
-  Point first = CombatMathUtilities_CalculateSupport_CombatMathUtilities_Box_NiPoint3(swept.box, direction);
+  Point first = CombatMathUtilities_CalculateSupport_Box(swept.box, direction);
   if (swept.sweep.dot(direction) > 0.0f)
     first += swept.sweep;
   Point opposite(direction);
@@ -44335,10 +44335,10 @@ Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_159(const SweptOr
   }
   return first - second;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_162
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere_2
 
 // @f4 0x140931410
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_182 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere_2 {
 struct Point {
   float x, y, z;
   Point(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -44404,11 +44404,11 @@ struct SweptCapsule {
   Point sweep;
 };
 
-extern Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_Capsule_NiPoint3(const Capsule &capsule, const Point &direction);
+extern Point CombatMathUtilities_CalculateSupport_Capsule(const Capsule &capsule, const Point &direction);
 
-Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_178(const SweptCapsule &swept, const RoundedPatch &rounded,
+Point CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere_2(const SweptCapsule &swept, const RoundedPatch &rounded,
                     const Point &direction) {
-  Point first = CombatMathUtilities_CalculateSupport_CombatMathUtilities_Capsule_NiPoint3(swept.capsule, direction);
+  Point first = CombatMathUtilities_CalculateSupport_Capsule(swept.capsule, direction);
   if (swept.sweep.dot(direction) > 0.0f)
     first += swept.sweep;
   Point opposite(direction);
@@ -44421,10 +44421,10 @@ Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_178(const SweptCa
   }
   return first - second;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_182
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere_2
 
 // @f4 0x1409333a0
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_202 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere_2 {
 struct Point {
   float x, y, z;
   Point(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -44497,11 +44497,11 @@ struct SweptCone {
   Point sweep;
 };
 
-extern Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_Cone_NiPoint3(const TruncatedCone &cone, const Point &direction);
+extern Point CombatMathUtilities_CalculateSupport_Cone(const TruncatedCone &cone, const Point &direction);
 
-Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_198(const SweptCone &swept, const RoundedPatch &rounded,
+Point CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere_2(const SweptCone &swept, const RoundedPatch &rounded,
                     const Point &direction) {
-  Point first = CombatMathUtilities_CalculateSupport_CombatMathUtilities_Cone_NiPoint3(swept.cone, direction);
+  Point first = CombatMathUtilities_CalculateSupport_Cone(swept.cone, direction);
   if (swept.sweep.dot(direction) > 0.0f)
     first += swept.sweep;
   Point opposite(direction);
@@ -44514,10 +44514,10 @@ Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_198(const SweptCo
   }
   return first - second;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_202
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere_2
 
 // @f4 0x140935330
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_222 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere_2 {
 struct Point {
   float x, y, z;
   Point(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -44584,11 +44584,11 @@ struct SweptPlane {
   Point sweep;
 };
 
-extern Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_HalfSpace_NiPoint3(const Plane &plane, const Point &direction);
+extern Point CombatMathUtilities_CalculateSupport_HalfSpace(const Plane &plane, const Point &direction);
 
-Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_218(const SweptPlane &swept, const RoundedPatch &rounded,
+Point CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere_2(const SweptPlane &swept, const RoundedPatch &rounded,
                     const Point &direction) {
-  Point first = CombatMathUtilities_CalculateSupport_CombatMathUtilities_HalfSpace_NiPoint3(swept.plane, direction);
+  Point first = CombatMathUtilities_CalculateSupport_HalfSpace(swept.plane, direction);
   if (swept.sweep.dot(direction) > 0.0f)
     first += swept.sweep;
   Point opposite(direction);
@@ -44601,10 +44601,10 @@ Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_218(const SweptPl
   }
   return first - second;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_222
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere_2
 
 // @f4 0x140937160
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_242 {
+namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Sphere_2 {
 class NiMatrix3 {
 public:
     float entry[3][4];
@@ -44774,3228 +44774,4 @@ NiPoint3 CalculateSupport<
 }
 
 }  // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_242
-
-// @f4 0x1409380e0
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_254 {
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
-
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-    NiPoint3 operator+(const NiPoint3& rhs) const {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-    NiPoint3 operator*(float s) const {
-        return NiPoint3(x * s, y * s, z * s);
-    }
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-    float Unitize() {
-        float len = sqrtf(x * x + y * y + z * z);
-        if (len > 1e-6f) {
-            float inv = 1.0f / len;
-            x *= inv;
-            y *= inv;
-            z *= inv;
-        } else {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
-        }
-        return len;
-    }
-};
-
-namespace CombatMathUtilities {
-
-template <class Derived>
-class ShapeT {
-public:
-    uint32_t typeTag;
-};
-
-class Point : public ShapeT<Point> {
-public:
-    NiPoint3 Position;
-};
-
-class Sphere : public ShapeT<Sphere> {
-public:
-    NiPoint3 Center;
-    float fRadius;
-};
-
-class AABB : public ShapeT<AABB> {
-public:
-    NiPoint3 Min;
-    NiPoint3 Max;
-};
-
-class Capsule : public ShapeT<Capsule> {
-public:
-    NiPoint3 P1;
-    NiPoint3 P2;
-    float fRadius;
-    NiPoint3 Axis;
-};
-
-class Cone : public ShapeT<Cone> {
-public:
-    NiPoint3 Apex;
-    NiPoint3 Axis;
-    float fAngleCos;
-    float fAngleSin;
-    float fLength;
-    float fRadius;
-};
-
-class HalfSpace : public ShapeT<HalfSpace> {
-public:
-    NiPoint3 Normal;
-    float fConstant;
-    NiPoint3 PointOnPlane;
-    float fRadius;
-};
-
-class __declspec(align(16)) Box : public ShapeT<Box> {
-public:
-    NiMatrix3 Orientation;
-    NiPoint3 Center;
-    NiPoint3 HalfExtents;
-};
-
-template <class T>
-class SweptShape : public ShapeT<SweptShape<T> > {
-public:
-    T mShape;
-    NiPoint3 Translation;
-};
-
-NiPoint3 CalculateSupport(const Box& arBox, const NiPoint3& arDirection);
-NiPoint3 CalculateSupport(const Capsule& arCapsule, const NiPoint3& arDirection);
-NiPoint3 CalculateSupport(const Cone& arCone, const NiPoint3& arDirection);
-NiPoint3 CalculateSupport(const HalfSpace& arHalfSpace, const NiPoint3& arDirection);
-
-__forceinline NiPoint3 CalculateSupport(const SweptShape<Point>& arSweptShape, const NiPoint3& arDirection) {
-    NiPoint3 pt = arSweptShape.mShape.Position;
-    if (arSweptShape.Translation.Dot(arDirection) > 0.0f) {
-        pt += arSweptShape.Translation;
-    }
-    return pt;
-}
-
-__forceinline NiPoint3 CalculateSupport(const Sphere& arSphere, const NiPoint3& arDirection) {
-    NiPoint3 dir = arDirection;
-    dir.Unitize();
-    return arSphere.Center + dir * arSphere.fRadius;
-}
-
-__forceinline NiPoint3 CalculateSupport(const AABB& arAABB, const NiPoint3& arDirection) {
-    return NiPoint3(
-        (arDirection.x > 0.0f) ? arAABB.Max.x : arAABB.Min.x,
-        (arDirection.y > 0.0f) ? arAABB.Max.y : arAABB.Min.y,
-        (arDirection.z > 0.0f) ? arAABB.Max.z : arAABB.Min.z);
-}
-
-template <class T>
-__forceinline NiPoint3 CalculateSupport(const SweptShape<T>& arSweptShape, const NiPoint3& arDirection) {
-    NiPoint3 pt = CalculateSupport(arSweptShape.mShape, arDirection);
-    if (arSweptShape.Translation.Dot(arDirection) > 0.0f) {
-        pt += arSweptShape.Translation;
-    }
-    return pt;
-}
-
-template <class S1, class S2>
-NiPoint3 CalculateSupport(const S1& arShape1, const S2& arShape2, const NiPoint3& arDirection);
-
-// src: PC_PDB_2019 0x1409380e0
-template <>
-NiPoint3 CalculateSupport<
-    SweptShape<Sphere>,
-    Sphere>(
-    const SweptShape<Sphere>& arShape1,
-    const Sphere& arShape2,
-    const NiPoint3& arDirection) {
-    NiPoint3 support1 = CalculateSupport(arShape1, arDirection);
-    NiPoint3 support2 = CalculateSupport(arShape2, -arDirection);
-    return support1 - support2;
-}
-
-}  // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_254
-
-// @f4 0x140938de0
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_261 {
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
-
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-    NiPoint3 operator+(const NiPoint3& rhs) const {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-    NiPoint3 operator*(float s) const {
-        return NiPoint3(x * s, y * s, z * s);
-    }
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-    float Unitize() {
-        float len = sqrtf(x * x + y * y + z * z);
-        if (len > 1e-6f) {
-            float inv = 1.0f / len;
-            x *= inv;
-            y *= inv;
-            z *= inv;
-        } else {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
-        }
-        return len;
-    }
-};
-
-namespace CombatMathUtilities {
-
-template <class Derived>
-class ShapeT {
-public:
-    uint32_t typeTag;
-};
-
-class Point : public ShapeT<Point> {
-public:
-    NiPoint3 Position;
-};
-
-class Sphere : public ShapeT<Sphere> {
-public:
-    NiPoint3 Center;
-    float fRadius;
-};
-
-class AABB : public ShapeT<AABB> {
-public:
-    NiPoint3 Min;
-    NiPoint3 Max;
-};
-
-class Capsule : public ShapeT<Capsule> {
-public:
-    NiPoint3 P1;
-    NiPoint3 P2;
-    float fRadius;
-    NiPoint3 Axis;
-};
-
-class Cone : public ShapeT<Cone> {
-public:
-    NiPoint3 Apex;
-    NiPoint3 Axis;
-    float fAngleCos;
-    float fAngleSin;
-    float fLength;
-    float fRadius;
-};
-
-class HalfSpace : public ShapeT<HalfSpace> {
-public:
-    NiPoint3 Normal;
-    float fConstant;
-    NiPoint3 PointOnPlane;
-    float fRadius;
-};
-
-class __declspec(align(16)) Box : public ShapeT<Box> {
-public:
-    NiMatrix3 Orientation;
-    NiPoint3 Center;
-    NiPoint3 HalfExtents;
-};
-
-template <class T>
-class SweptShape : public ShapeT<SweptShape<T> > {
-public:
-    T mShape;
-    NiPoint3 Translation;
-};
-
-NiPoint3 CalculateSupport(const Box& arBox, const NiPoint3& arDirection);
-NiPoint3 CalculateSupport(const Capsule& arCapsule, const NiPoint3& arDirection);
-NiPoint3 CalculateSupport(const Cone& arCone, const NiPoint3& arDirection);
-NiPoint3 CalculateSupport(const HalfSpace& arHalfSpace, const NiPoint3& arDirection);
-
-__forceinline NiPoint3 CalculateSupport(const SweptShape<Point>& arSweptShape, const NiPoint3& arDirection) {
-    NiPoint3 pt = arSweptShape.mShape.Position;
-    if (arSweptShape.Translation.Dot(arDirection) > 0.0f) {
-        pt += arSweptShape.Translation;
-    }
-    return pt;
-}
-
-__forceinline NiPoint3 CalculateSupport(const Sphere& arSphere, const NiPoint3& arDirection) {
-    NiPoint3 dir = arDirection;
-    dir.Unitize();
-    return arSphere.Center + dir * arSphere.fRadius;
-}
-
-__forceinline NiPoint3 CalculateSupport(const AABB& arAABB, const NiPoint3& arDirection) {
-    return NiPoint3(
-        (arDirection.x > 0.0f) ? arAABB.Max.x : arAABB.Min.x,
-        (arDirection.y > 0.0f) ? arAABB.Max.y : arAABB.Min.y,
-        (arDirection.z > 0.0f) ? arAABB.Max.z : arAABB.Min.z);
-}
-
-template <class T>
-__forceinline NiPoint3 CalculateSupport(const SweptShape<T>& arSweptShape, const NiPoint3& arDirection) {
-    NiPoint3 pt = CalculateSupport(arSweptShape.mShape, arDirection);
-    if (arSweptShape.Translation.Dot(arDirection) > 0.0f) {
-        pt += arSweptShape.Translation;
-    }
-    return pt;
-}
-
-template <class S1, class S2>
-NiPoint3 CalculateSupport(const S1& arShape1, const S2& arShape2, const NiPoint3& arDirection);
-
-// src: PC_PDB_2019 0x140938de0
-template <>
-NiPoint3 CalculateSupport<
-    AABB,
-    SweptShape<SweptShape<Sphere> >>(
-    const AABB& arShape1,
-    const SweptShape<SweptShape<Sphere> >& arShape2,
-    const NiPoint3& arDirection) {
-    NiPoint3 support1 = CalculateSupport(arShape1, arDirection);
-    NiPoint3 support2 = CalculateSupport(arShape2, -arDirection);
-    return support1 - support2;
-}
-
-}  // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_261
-
-// @f4 0x14093a5f0
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_276 {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    NiPoint3 operator-() const
-    {
-        return NiPoint3(-x, -y, -z);
-    }
-
-    NiPoint3 operator+(const NiPoint3& rhs) const
-    {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const
-    {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-
-    NiPoint3& operator+=(const NiPoint3& rhs)
-    {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-
-    NiPoint3 operator*(float s) const
-    {
-        return NiPoint3(x * s, y * s, z * s);
-    }
-
-    float Dot(const NiPoint3& rhs) const
-    {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-
-    NiPoint3 Unit() const
-    {
-        float lenSq = x * x + y * y + z * z;
-        float len = sqrtf(lenSq);
-        if (len > 1e-6f) {
-            float inv = 1.0f / len;
-            return NiPoint3(x * inv, y * inv, z * inv);
-        }
-        return NiPoint3(0.0f, 0.0f, 0.0f);
-    }
-};
-
-namespace CombatMathUtilities {
-template <class Derived>
-class ShapeT {
-public:
-    uint32_t typeTag;
-};
-
-class AABB : public ShapeT<AABB> {
-public:
-    NiPoint3 Min;
-    NiPoint3 Max;
-};
-
-class Box;
-class Capsule;
-class Cone;
-class HalfSpace;
-
-class Sphere : public ShapeT<Sphere> {
-public:
-    NiPoint3 Center;
-    float fRadius;
-};
-
-template <class T>
-class SweptShape : public ShapeT<SweptShape<T> > {
-public:
-    T mShape;
-    NiPoint3 Translation;
-};
-
-NiPoint3 CalculateSupport(const Box& arShape, const NiPoint3& arDirection);
-
-static __forceinline NiPoint3 CalculateSupport(const Sphere& arSphere, const NiPoint3& arDirection)
-{
-    return arSphere.Center + arDirection.Unit() * arSphere.fRadius;
-}
-
-template <class T>
-__forceinline NiPoint3 CalculateSupportInline(const SweptShape<T>& arSweptShape, const NiPoint3& arDirection)
-{
-    NiPoint3 pt = CalculateSupport(arSweptShape.mShape, arDirection);
-    if (arSweptShape.Translation.Dot(arDirection) > 0.0f) {
-        pt += arSweptShape.Translation;
-    }
-    return pt;
-}
-
-static __forceinline NiPoint3 CalculateSupport(const SweptShape<Sphere>& arSweptShape, const NiPoint3& arDirection)
-{
-    return CalculateSupportInline(arSweptShape, arDirection);
-}
-
-template <class S1, class S2>
-NiPoint3 CalculateSupport(const S1& arShape1, const S2& arShape2, const NiPoint3& arDirection);
-
-// src: PC_PDB_2019 0x14093a5f0
-template <>
-NiPoint3 CalculateSupport<
-    Box,
-    SweptShape<SweptShape<Sphere> >
->(
-    const Box& arShape1,
-    const SweptShape<SweptShape<Sphere> >& arShape2,
-    const NiPoint3& arDirection)
-{
-    NiPoint3 support1 = CalculateSupport(arShape1, arDirection);
-    return support1 - CalculateSupportInline(arShape2, -arDirection);
-}
-}
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_276
-
-// @f4 0x14093bbb0
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_291 {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    NiPoint3 operator-() const
-    {
-        return NiPoint3(-x, -y, -z);
-    }
-
-    NiPoint3 operator+(const NiPoint3& rhs) const
-    {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const
-    {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-
-    NiPoint3& operator+=(const NiPoint3& rhs)
-    {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-
-    NiPoint3 operator*(float s) const
-    {
-        return NiPoint3(x * s, y * s, z * s);
-    }
-
-    float Dot(const NiPoint3& rhs) const
-    {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-
-    NiPoint3 Unit() const
-    {
-        float lenSq = x * x + y * y + z * z;
-        float len = sqrtf(lenSq);
-        if (len > 1e-6f) {
-            float inv = 1.0f / len;
-            return NiPoint3(x * inv, y * inv, z * inv);
-        }
-        return NiPoint3(0.0f, 0.0f, 0.0f);
-    }
-};
-
-namespace CombatMathUtilities {
-template <class Derived>
-class ShapeT {
-public:
-    uint32_t typeTag;
-};
-
-class AABB : public ShapeT<AABB> {
-public:
-    NiPoint3 Min;
-    NiPoint3 Max;
-};
-
-class Box;
-class Capsule;
-class Cone;
-class HalfSpace;
-
-class Sphere : public ShapeT<Sphere> {
-public:
-    NiPoint3 Center;
-    float fRadius;
-};
-
-template <class T>
-class SweptShape : public ShapeT<SweptShape<T> > {
-public:
-    T mShape;
-    NiPoint3 Translation;
-};
-
-NiPoint3 CalculateSupport(const Capsule& arShape, const NiPoint3& arDirection);
-
-static __forceinline NiPoint3 CalculateSupport(const Sphere& arSphere, const NiPoint3& arDirection)
-{
-    return arSphere.Center + arDirection.Unit() * arSphere.fRadius;
-}
-
-template <class T>
-__forceinline NiPoint3 CalculateSupportInline(const SweptShape<T>& arSweptShape, const NiPoint3& arDirection)
-{
-    NiPoint3 pt = CalculateSupport(arSweptShape.mShape, arDirection);
-    if (arSweptShape.Translation.Dot(arDirection) > 0.0f) {
-        pt += arSweptShape.Translation;
-    }
-    return pt;
-}
-
-static __forceinline NiPoint3 CalculateSupport(const SweptShape<Sphere>& arSweptShape, const NiPoint3& arDirection)
-{
-    return CalculateSupportInline(arSweptShape, arDirection);
-}
-
-template <class S1, class S2>
-NiPoint3 CalculateSupport(const S1& arShape1, const S2& arShape2, const NiPoint3& arDirection);
-
-// src: PC_PDB_2019 0x14093bbb0
-template <>
-NiPoint3 CalculateSupport<
-    Capsule,
-    SweptShape<SweptShape<Sphere> >
->(
-    const Capsule& arShape1,
-    const SweptShape<SweptShape<Sphere> >& arShape2,
-    const NiPoint3& arDirection)
-{
-    NiPoint3 support1 = CalculateSupport(arShape1, arDirection);
-    return support1 - CalculateSupportInline(arShape2, -arDirection);
-}
-}
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_291
-
-// @f4 0x14093c320
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_297 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) {
-    x = rhs.x;
-    y = rhs.y;
-    z = rhs.z;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    return NiPoint3(x * scale, y * scale, z * scale);
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &rhs) const {
-    return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-  }
-  NiPoint3 operator-() const {
-    return NiPoint3(-x, -y, -z);
-  }
-  void Unitize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      const float inverse = 1.0f / length;
-      x *= inverse;
-      y *= inverse;
-      z *= inverse;
-    } else {
-      x = 0.0f;
-      y = 0.0f;
-      z = 0.0f;
-    }
-  }
-};
-
-namespace CombatMathUtilities {
-class Capsule;
-class Sphere {
-public:
-  unsigned short type;
-  unsigned char category, flags;
-  NiPoint3 center;
-  float radius;
-};
-
-template<class T> class SweptShape {
-public:
-  unsigned shapeType;
-  T shape;
-  NiPoint3 sweep;
-};
-
-extern NiPoint3 CalculateSupport(const Capsule& arCapsule, const NiPoint3& arDirection);
-
-inline NiPoint3 CalculateSupport(const Sphere& arSphere, const NiPoint3& arDirection) {
-  NiPoint3 unit(arDirection);
-  unit.Unitize();
-  return arSphere.center + unit * arSphere.radius;
-}
-
-inline NiPoint3 CalculateSupport(const SweptShape<Sphere>& shape, const NiPoint3& arDirection) {
-  NiPoint3 support = CalculateSupport(shape.shape, arDirection);
-  const NiPoint3& edge = shape.sweep;
-  if (edge.dot(arDirection) > 0.0f) {
-    support.x += edge.x;
-    support.y += edge.y;
-    support.z += edge.z;
-  }
-  return support;
-}
-
-template<class A, class B>
-NiPoint3 CalculateSupport(const A&, const B&, const NiPoint3&);
-
-template<>
-// src: PC_PDB_2019 0x14093c320
-NiPoint3 CalculateSupport<Capsule, SweptShape<Sphere> >(
-    const Capsule& arShape1, const SweptShape<Sphere>& arShape2,
-    const NiPoint3& arDirection)
-{
-  NiPoint3 support1 = CalculateSupport(arShape1, arDirection);
-  return support1 - CalculateSupport(arShape2, -arDirection);
-}
-}
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_297
-
-// @f4 0x14093c760
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_301 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) {
-    x = rhs.x;
-    y = rhs.y;
-    z = rhs.z;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    return NiPoint3(x * scale, y * scale, z * scale);
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &rhs) const {
-    NiPoint3 result(*this);
-    result.x -= rhs.x;
-    result.y -= rhs.y;
-    result.z -= rhs.z;
-    return result;
-  }
-  NiPoint3 operator-() const {
-    return NiPoint3(-x, -y, -z);
-  }
-  void Unitize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      const float inverse = 1.0f / length;
-      x *= inverse;
-      y *= inverse;
-      z *= inverse;
-    } else {
-      x = 0.0f;
-      y = 0.0f;
-      z = 0.0f;
-    }
-  }
-};
-
-namespace CombatMathUtilities {
-class Capsule;
-class Sphere {
-public:
-  unsigned short type;
-  unsigned char category, flags;
-  NiPoint3 center;
-  float radius;
-};
-
-extern NiPoint3 CalculateSupport(const Capsule& arCapsule, const NiPoint3& arDirection);
-
-inline NiPoint3 CalculateSupport(const Sphere& arSphere, const NiPoint3& arDirection) {
-  NiPoint3 unit(arDirection);
-  unit.Unitize();
-  return arSphere.center + unit * arSphere.radius;
-}
-
-template<class A, class B>
-NiPoint3 CalculateSupport(const A&, const B&, const NiPoint3&);
-
-template<>
-// src: PC_PDB_2019 0x14093c760
-NiPoint3 CalculateSupport<Capsule, Sphere>(const Capsule& arShape1, const Sphere& arShape2,
-                                         const NiPoint3& arDirection)
-{
-  NiPoint3 support1 = CalculateSupport(arShape1, arDirection);
-  return support1 - CalculateSupport(arShape2, -arDirection);
-}
-}
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_301
-
-// @f4 0x14093d2b0
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_308 {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    NiPoint3 operator-() const
-    {
-        return NiPoint3(-x, -y, -z);
-    }
-
-    NiPoint3 operator+(const NiPoint3& rhs) const
-    {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const
-    {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-
-    NiPoint3& operator+=(const NiPoint3& rhs)
-    {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-
-    NiPoint3 operator*(float s) const
-    {
-        return NiPoint3(x * s, y * s, z * s);
-    }
-
-    float Dot(const NiPoint3& rhs) const
-    {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-
-    NiPoint3 Unit() const
-    {
-        float lenSq = x * x + y * y + z * z;
-        float len = sqrtf(lenSq);
-        if (len > 1e-6f) {
-            float inv = 1.0f / len;
-            return NiPoint3(x * inv, y * inv, z * inv);
-        }
-        return NiPoint3(0.0f, 0.0f, 0.0f);
-    }
-};
-
-namespace CombatMathUtilities {
-template <class Derived>
-class ShapeT {
-public:
-    uint32_t typeTag;
-};
-
-class AABB : public ShapeT<AABB> {
-public:
-    NiPoint3 Min;
-    NiPoint3 Max;
-};
-
-class Box;
-class Capsule;
-class Cone;
-class HalfSpace;
-
-class Sphere : public ShapeT<Sphere> {
-public:
-    NiPoint3 Center;
-    float fRadius;
-};
-
-template <class T>
-class SweptShape : public ShapeT<SweptShape<T> > {
-public:
-    T mShape;
-    NiPoint3 Translation;
-};
-
-NiPoint3 CalculateSupport(const Cone& arShape, const NiPoint3& arDirection);
-
-static __forceinline NiPoint3 CalculateSupport(const Sphere& arSphere, const NiPoint3& arDirection)
-{
-    return arSphere.Center + arDirection.Unit() * arSphere.fRadius;
-}
-
-template <class T>
-__forceinline NiPoint3 CalculateSupportInline(const SweptShape<T>& arSweptShape, const NiPoint3& arDirection)
-{
-    NiPoint3 pt = CalculateSupport(arSweptShape.mShape, arDirection);
-    if (arSweptShape.Translation.Dot(arDirection) > 0.0f) {
-        pt += arSweptShape.Translation;
-    }
-    return pt;
-}
-
-static __forceinline NiPoint3 CalculateSupport(const SweptShape<Sphere>& arSweptShape, const NiPoint3& arDirection)
-{
-    return CalculateSupportInline(arSweptShape, arDirection);
-}
-
-template <class S1, class S2>
-NiPoint3 CalculateSupport(const S1& arShape1, const S2& arShape2, const NiPoint3& arDirection);
-
-// src: PC_PDB_2019 0x14093d2b0
-template <>
-NiPoint3 CalculateSupport<
-    Cone,
-    SweptShape<SweptShape<Sphere> >
->(
-    const Cone& arShape1,
-    const SweptShape<SweptShape<Sphere> >& arShape2,
-    const NiPoint3& arDirection)
-{
-    NiPoint3 support1 = CalculateSupport(arShape1, arDirection);
-    return support1 - CalculateSupportInline(arShape2, -arDirection);
-}
-}
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_308
-
-// @f4 0x14093de20
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_Cone_CombatMathUtilities_Sphere_NiPoint3 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) {
-    x = rhs.x;
-    y = rhs.y;
-    z = rhs.z;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    return NiPoint3(x * scale, y * scale, z * scale);
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &rhs) const {
-    NiPoint3 result(*this);
-    result.x -= rhs.x;
-    result.y -= rhs.y;
-    result.z -= rhs.z;
-    return result;
-  }
-  NiPoint3 operator-() const {
-    return NiPoint3(-x, -y, -z);
-  }
-  void Unitize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      const float inverse = 1.0f / length;
-      x *= inverse;
-      y *= inverse;
-      z *= inverse;
-    } else {
-      x = 0.0f;
-      y = 0.0f;
-      z = 0.0f;
-    }
-  }
-};
-
-namespace CombatMathUtilities {
-class Cone;
-class Sphere {
-public:
-  unsigned short type;
-  unsigned char category, flags;
-  NiPoint3 center;
-  float radius;
-};
-
-extern NiPoint3 CalculateSupport(const Cone& arCone, const NiPoint3& arDirection);
-
-inline NiPoint3 CalculateSupport(const Sphere& arSphere, const NiPoint3& arDirection) {
-  NiPoint3 unit(arDirection);
-  unit.Unitize();
-  return arSphere.center + unit * arSphere.radius;
-}
-
-template<class A, class B>
-NiPoint3 CalculateSupport(const A&, const B&, const NiPoint3&);
-
-template<>
-// src: PC_PDB_2019 0x14093de20
-NiPoint3 CalculateSupport<Cone, Sphere>(const Cone& arShape1, const Sphere& arShape2,
-                                         const NiPoint3& arDirection)
-{
-  NiPoint3 support1 = CalculateSupport(arShape1, arDirection);
-  return support1 - CalculateSupport(arShape2, -arDirection);
-}
-}
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_Cone_CombatMathUtilities_Sphere_NiPoint3
-
-// @f4 0x14093e970
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_324 {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    NiPoint3 operator-() const
-    {
-        return NiPoint3(-x, -y, -z);
-    }
-
-    NiPoint3 operator+(const NiPoint3& rhs) const
-    {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const
-    {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-
-    NiPoint3& operator+=(const NiPoint3& rhs)
-    {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-
-    NiPoint3 operator*(float s) const
-    {
-        return NiPoint3(x * s, y * s, z * s);
-    }
-
-    float Dot(const NiPoint3& rhs) const
-    {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-
-    NiPoint3 Unit() const
-    {
-        float lenSq = x * x + y * y + z * z;
-        float len = sqrtf(lenSq);
-        if (len > 1e-6f) {
-            float inv = 1.0f / len;
-            return NiPoint3(x * inv, y * inv, z * inv);
-        }
-        return NiPoint3(0.0f, 0.0f, 0.0f);
-    }
-};
-
-namespace CombatMathUtilities {
-template <class Derived>
-class ShapeT {
-public:
-    uint32_t typeTag;
-};
-
-class AABB : public ShapeT<AABB> {
-public:
-    NiPoint3 Min;
-    NiPoint3 Max;
-};
-
-class Box;
-class Capsule;
-class Cone;
-class HalfSpace;
-
-class Sphere : public ShapeT<Sphere> {
-public:
-    NiPoint3 Center;
-    float fRadius;
-};
-
-template <class T>
-class SweptShape : public ShapeT<SweptShape<T> > {
-public:
-    T mShape;
-    NiPoint3 Translation;
-};
-
-NiPoint3 CalculateSupport(const HalfSpace& arShape, const NiPoint3& arDirection);
-
-static __forceinline NiPoint3 CalculateSupport(const Sphere& arSphere, const NiPoint3& arDirection)
-{
-    return arSphere.Center + arDirection.Unit() * arSphere.fRadius;
-}
-
-template <class T>
-__forceinline NiPoint3 CalculateSupportInline(const SweptShape<T>& arSweptShape, const NiPoint3& arDirection)
-{
-    NiPoint3 pt = CalculateSupport(arSweptShape.mShape, arDirection);
-    if (arSweptShape.Translation.Dot(arDirection) > 0.0f) {
-        pt += arSweptShape.Translation;
-    }
-    return pt;
-}
-
-static __forceinline NiPoint3 CalculateSupport(const SweptShape<Sphere>& arSweptShape, const NiPoint3& arDirection)
-{
-    return CalculateSupportInline(arSweptShape, arDirection);
-}
-
-template <class S1, class S2>
-NiPoint3 CalculateSupport(const S1& arShape1, const S2& arShape2, const NiPoint3& arDirection);
-
-// src: PC_PDB_2019 0x14093e970
-template <>
-NiPoint3 CalculateSupport<
-    HalfSpace,
-    SweptShape<SweptShape<Sphere> >
->(
-    const HalfSpace& arShape1,
-    const SweptShape<SweptShape<Sphere> >& arShape2,
-    const NiPoint3& arDirection)
-{
-    NiPoint3 support1 = CalculateSupport(arShape1, arDirection);
-    return support1 - CalculateSupportInline(arShape2, -arDirection);
-}
-}
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_324
-
-// @f4 0x14093ff20
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_341 {
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
-
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-    NiPoint3 operator+(const NiPoint3& rhs) const {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-    NiPoint3 operator*(float s) const {
-        return NiPoint3(x * s, y * s, z * s);
-    }
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-    float Unitize() {
-        float len = sqrtf(x * x + y * y + z * z);
-        if (len > 1e-6f) {
-            float inv = 1.0f / len;
-            x *= inv;
-            y *= inv;
-            z *= inv;
-        } else {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
-        }
-        return len;
-    }
-};
-
-namespace CombatMathUtilities {
-
-template <class Derived>
-class ShapeT {
-public:
-    uint32_t typeTag;
-};
-
-class Point : public ShapeT<Point> {
-public:
-    NiPoint3 Position;
-};
-
-class Sphere : public ShapeT<Sphere> {
-public:
-    NiPoint3 Center;
-    float fRadius;
-};
-
-class AABB : public ShapeT<AABB> {
-public:
-    NiPoint3 Min;
-    NiPoint3 Max;
-};
-
-class Capsule : public ShapeT<Capsule> {
-public:
-    NiPoint3 P1;
-    NiPoint3 P2;
-    float fRadius;
-    NiPoint3 Axis;
-};
-
-class Cone : public ShapeT<Cone> {
-public:
-    NiPoint3 Apex;
-    NiPoint3 Axis;
-    float fAngleCos;
-    float fAngleSin;
-    float fLength;
-    float fRadius;
-};
-
-class HalfSpace : public ShapeT<HalfSpace> {
-public:
-    NiPoint3 Normal;
-    float fConstant;
-    NiPoint3 PointOnPlane;
-    float fRadius;
-};
-
-class __declspec(align(16)) Box : public ShapeT<Box> {
-public:
-    NiMatrix3 Orientation;
-    NiPoint3 Center;
-    NiPoint3 HalfExtents;
-};
-
-template <class T>
-class SweptShape : public ShapeT<SweptShape<T> > {
-public:
-    T mShape;
-    NiPoint3 Translation;
-};
-
-NiPoint3 CalculateSupport(const Box& arBox, const NiPoint3& arDirection);
-NiPoint3 CalculateSupport(const Capsule& arCapsule, const NiPoint3& arDirection);
-NiPoint3 CalculateSupport(const Cone& arCone, const NiPoint3& arDirection);
-NiPoint3 CalculateSupport(const HalfSpace& arHalfSpace, const NiPoint3& arDirection);
-
-__forceinline NiPoint3 CalculateSupport(const SweptShape<Point>& arSweptShape, const NiPoint3& arDirection) {
-    NiPoint3 pt = arSweptShape.mShape.Position;
-    if (arSweptShape.Translation.Dot(arDirection) > 0.0f) {
-        pt += arSweptShape.Translation;
-    }
-    return pt;
-}
-
-__forceinline NiPoint3 CalculateSupport(const Sphere& arSphere, const NiPoint3& arDirection) {
-    NiPoint3 dir = arDirection;
-    dir.Unitize();
-    return arSphere.Center + dir * arSphere.fRadius;
-}
-
-__forceinline NiPoint3 CalculateSupport(const AABB& arAABB, const NiPoint3& arDirection) {
-    return NiPoint3(
-        (arDirection.x > 0.0f) ? arAABB.Max.x : arAABB.Min.x,
-        (arDirection.y > 0.0f) ? arAABB.Max.y : arAABB.Min.y,
-        (arDirection.z > 0.0f) ? arAABB.Max.z : arAABB.Min.z);
-}
-
-template <class T>
-__forceinline NiPoint3 CalculateSupport(const SweptShape<T>& arSweptShape, const NiPoint3& arDirection) {
-    NiPoint3 pt = CalculateSupport(arSweptShape.mShape, arDirection);
-    if (arSweptShape.Translation.Dot(arDirection) > 0.0f) {
-        pt += arSweptShape.Translation;
-    }
-    return pt;
-}
-
-template <class S1, class S2>
-NiPoint3 CalculateSupport(const S1& arShape1, const S2& arShape2, const NiPoint3& arDirection);
-
-// src: PC_PDB_2019 0x14093ff20
-template <>
-NiPoint3 CalculateSupport<
-    Point,
-    SweptShape<SweptShape<Sphere> >>(
-    const Point& arShape1,
-    const SweptShape<SweptShape<Sphere> >& arShape2,
-    const NiPoint3& arDirection) {
-    NiPoint3 support1 = arShape1.Position;
-    NiPoint3 support2 = CalculateSupport(arShape2, -arDirection);
-    return support1 - support2;
-}
-
-}  // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_341
-
-// @f4 0x140940880
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_348 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) {
-    x = rhs.x;
-    y = rhs.y;
-    z = rhs.z;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    return NiPoint3(x * scale, y * scale, z * scale);
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &rhs) const {
-    NiPoint3 result(*this);
-    result.x -= rhs.x;
-    result.y -= rhs.y;
-    result.z -= rhs.z;
-    return result;
-  }
-  NiPoint3 operator-() const {
-    return NiPoint3(-x, -y, -z);
-  }
-  void Unitize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      const float inverse = 1.0f / length;
-      x *= inverse;
-      y *= inverse;
-      z *= inverse;
-    } else {
-      x = 0.0f;
-      y = 0.0f;
-      z = 0.0f;
-    }
-  }
-};
-
-namespace CombatMathUtilities {
-class Sphere {
-public:
-  unsigned short type;
-  unsigned char category, flags;
-  NiPoint3 center;
-  float radius;
-};
-
-
-inline NiPoint3 CalculateSupport(const Sphere& arSphere, const NiPoint3& arDirection) {
-  NiPoint3 unit(arDirection);
-  unit.Unitize();
-  return arSphere.center + unit * arSphere.radius;
-}
-
-template<class A, class B>
-NiPoint3 CalculateSupport(const A&, const B&, const NiPoint3&);
-
-template<>
-// src: PC_PDB_2019 0x140940880
-NiPoint3 CalculateSupport<Sphere, Sphere>(const Sphere& arShape1, const Sphere& arShape2,
-                                         const NiPoint3& arDirection)
-{
-  NiPoint3 support1 = CalculateSupport(arShape1, arDirection);
-  return support1 - CalculateSupport(arShape2, -arDirection);
-}
-}
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_348
-
-// @f4 0x14096cd40
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_AABB_CombatMathUtilities_Capsule {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) {
-    x = rhs.x;
-    y = rhs.y;
-    z = rhs.z;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    return NiPoint3(x * scale, y * scale, z * scale);
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &rhs) const {
-    NiPoint3 result(*this);
-    result.x -= rhs.x;
-    result.y -= rhs.y;
-    result.z -= rhs.z;
-    return result;
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  void Unitize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      const float inverse = 1.0f / length;
-      x *= inverse;
-      y *= inverse;
-      z *= inverse;
-    } else {
-      x = 0.0f;
-      y = 0.0f;
-      z = 0.0f;
-    }
-  }
-};
-
-namespace CombatMathUtilities {
-class AABB {
-public:
-  unsigned shapeType;
-  NiPoint3 minimum, maximum;
-  NiPoint3 Support(const NiPoint3 &dir) const {
-    return NiPoint3(dir.x > 0 ? maximum.x : minimum.x,
-                    dir.y > 0 ? maximum.y : minimum.y,
-                    dir.z > 0 ? maximum.z : minimum.z);
-  }
-};
-class Capsule {
-public:
-  unsigned int shapeType;
-  struct LineSegment {
-    NiPoint3 start, direction;
-    float lengthSquared;
-    const NiPoint3 &Start() const { return start; }
-    NiPoint3 End() const { return start + direction; }
-  } segment;
-  float radius;
-};
-} // namespace CombatMathUtilities
-
-class SmallAllocator48 {
-public:
-  unsigned int capacity : 31;
-  unsigned int local : 1;
-  union {
-    void *heap;
-    unsigned char buffer[48];
-  };
-  void *GetData() { return local ? buffer : heap; }
-  SmallAllocator48() {
-    capacity = 0;
-    local = 1;
-  }
-};
-
-extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
-extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
-extern void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator48 *) throw();
-extern const void *BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
-extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
-
-extern unsigned BSTArrayBase_AddUninitialized(BSTArrayBase *, BSTArrayBase::IAllocatorFunctor &,
-                              unsigned, unsigned) throw();
-struct SimplexFunctor {
-  const void *const *vtable;
-  SmallAllocator48 *allocator;
-};
-
-class Simplex : public SmallAllocator48, public BSTArrayBase {
-public:
-  Simplex() { BSTArrayBase_ctor(this); }
-  ~Simplex() {
-    if (GetData()) {
-      BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-      size = 0;
-    }
-    BSTArrayBase_dtor(this);
-  }
-  void Push(const NiPoint3 &p) {
-    SimplexFunctor functor;
-    functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-    functor.allocator = this;
-    unsigned int index = BSTArrayBase_AddUninitialized(
-        this, reinterpret_cast<BSTArrayBase::IAllocatorFunctor &>(functor),
-        capacity, 12);
-    functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    new (static_cast<NiPoint3 *>(GetData()) + index) NiPoint3(p);
-  }
-  NiPoint3 &Back() { return static_cast<NiPoint3 *>(GetData())[size - 1]; }
-};
-
-extern bool CombatMathUtilities_UpdateSimplex(Simplex &arSimplex, NiPoint3 &arDirection) throw();
-extern NiPoint3 NiPoint3_UNIT_X;
-
-namespace CombatMathUtilities {
-static __forceinline NiPoint3 Support(const Capsule &c, const NiPoint3 &d) {
-  NiPoint3 unit(d);
-  unit.Unitize();
-  return (unit.dot(c.segment.direction) > 0.0f ? c.segment.End()
-                                               : c.segment.Start()) +
-         unit * c.radius;
-}
-
-template <class A, class B>
-NiPoint3 CalculateSupport(const A &, const B &, const NiPoint3 &) throw();
-
-template <class A, class B> bool CheckIntersection(const A &, const B &);
-
-template <>
-// src: PC_PDB_2019 0x14096cd40
-bool CheckIntersection<AABB, Capsule>(const AABB &arShape1,
-                                      const Capsule &arShape2) {
-  Simplex simplex;
-  simplex.Push(CalculateSupport(arShape1, arShape2, NiPoint3_UNIT_X));
-  NiPoint3 dir = -simplex.Back();
-  char result = -1;
-  unsigned int i = 0;
-  do {
-    if (i >= 20)
-      break;
-    NiPoint3 boxPoint = arShape1.Support(dir);
-    simplex.Push(boxPoint - Support(arShape2, -dir));
-    if (!(simplex.Back().dot(dir) >= 0.0f))
-      result = 0;
-    else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
-      result = 1;
-    ++i;
-  } while (result == -1);
-  return result == 1;
-}
-} // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_AABB_CombatMathUtilities_Capsule
-
-// @f4 0x140970200
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Box_CombatMathUtilities_Capsule {
-class NiPoint3 {
-public:
-  union {
-    struct {
-      float x, y, z;
-    };
-    float component[3];
-  };
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) {
-    x = rhs.x;
-    y = rhs.y;
-    z = rhs.z;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    NiPoint3 p(*this);
-    p.x *= scale;
-    p.y *= scale;
-    p.z *= scale;
-    return p;
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &rhs) const {
-    NiPoint3 result(*this);
-    result.x -= rhs.x;
-    result.y -= rhs.y;
-    result.z -= rhs.z;
-    return result;
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  void Unitize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      const float inverse = 1.0f / length;
-      x *= inverse;
-      y *= inverse;
-      z *= inverse;
-    } else {
-      x = 0.0f;
-      y = 0.0f;
-      z = 0.0f;
-    }
-  }
-};
-
-namespace CombatMathUtilities {
-class Shape {
-public:
-  unsigned short usID;
-  unsigned char ucType, Flags;
-};
-class __declspec(align(16)) NiMatrix3 {
-public:
-  float m_pEntry[3][4];
-};
-class Box : public Shape {
-public:
-  NiMatrix3 Orientation;
-  NiPoint3 Center, HalfExtents;
-};
-inline NiPoint3 CalculateSupport(const Box &box, const NiPoint3 &direction) {
-  NiPoint3 result = box.Center;
-  for (int i = 0; i < 3; ++i) {
-    const float *row = box.Orientation.m_pEntry[i];
-    const NiPoint3 axis(row[0], row[1], row[2]);
-    float projection = direction.dot(axis);
-    float sign = projection > 0.0f ? 1.0f : projection < 0.0f ? -1.0f : 0.0f;
-    result += axis * box.HalfExtents.component[i] * sign;
-  }
-  return result;
-}
-
-class Capsule {
-public:
-  unsigned int shapeType;
-  struct LineSegment {
-    NiPoint3 start, direction;
-    float lengthSquared;
-    const NiPoint3 &Start() const { return start; }
-    NiPoint3 End() const { return direction + start; }
-  } segment;
-  float radius;
-};
-} // namespace CombatMathUtilities
-
-class SmallAllocator48 {
-public:
-  unsigned int capacity : 31;
-  unsigned int local : 1;
-  union {
-    void *heap;
-    unsigned char buffer[48];
-  };
-  void *GetData() { return local ? buffer : heap; }
-  SmallAllocator48() {
-    capacity = 0;
-    local = 1;
-  }
-};
-
-extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
-extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
-extern void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator48 *) throw();
-extern const void *BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
-extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
-
-extern unsigned BSTArrayBase_AddUninitialized(BSTArrayBase *, BSTArrayBase::IAllocatorFunctor &,
-                              unsigned, unsigned) throw();
-struct SimplexFunctor {
-  const void *const *vtable;
-  SmallAllocator48 *allocator;
-};
-
-class Simplex : public SmallAllocator48, public BSTArrayBase {
-public:
-  Simplex() { BSTArrayBase_ctor(this); }
-  ~Simplex() {
-    if (GetData()) {
-      BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-      size = 0;
-    }
-    BSTArrayBase_dtor(this);
-  }
-  void Push(const NiPoint3 &p) {
-    SimplexFunctor functor;
-    functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-    functor.allocator = this;
-    unsigned int index = BSTArrayBase_AddUninitialized(
-        this, reinterpret_cast<BSTArrayBase::IAllocatorFunctor &>(functor),
-        capacity, 12);
-    functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    new (static_cast<NiPoint3 *>(GetData()) + index) NiPoint3(p);
-  }
-  NiPoint3 &Back() { return static_cast<NiPoint3 *>(GetData())[size - 1]; }
-};
-
-extern bool CombatMathUtilities_UpdateSimplex(Simplex &arSimplex, NiPoint3 &arDirection) throw();
-extern NiPoint3 NiPoint3_UNIT_X;
-
-namespace CombatMathUtilities {
-static __forceinline NiPoint3 Support(const Capsule &c, const NiPoint3 &d) {
-  NiPoint3 unit(d);
-  unit.Unitize();
-  return (unit.dot(c.segment.direction) > 0.0f ? c.segment.End()
-                                               : c.segment.Start()) +
-         unit * c.radius;
-}
-
-NiPoint3 CalculateSupport(const Capsule &, const NiPoint3 &) throw();
-
-template <class A, class B> bool CheckIntersection(const A &, const B &);
-
-template <>
-// src: PC_PDB_2019 0x140970200
-bool CheckIntersection<Box, Capsule>(const Box &arShape1,
-                                     const Capsule &arShape2) {
-  Simplex simplex;
-  {
-    NiPoint3 first = CalculateSupport(arShape1, NiPoint3_UNIT_X);
-    NiPoint3 second = CalculateSupport(arShape2, -NiPoint3_UNIT_X);
-    simplex.Push(first - second);
-  }
-  NiPoint3 dir = -simplex.Back();
-  char result = -1;
-  unsigned int i = 0;
-  do {
-    if (i >= 20)
-      break;
-    NiPoint3 point = CalculateSupport(arShape1, dir);
-    NiPoint3 opposite = Support(arShape2, -dir);
-    simplex.Push(point - opposite);
-    if (!(simplex.Back().dot(dir) >= 0.0f))
-      result = 0;
-    else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
-      result = 1;
-    ++i;
-  } while (result == -1);
-  return result == 1;
-}
-} // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Box_CombatMathUtilities_Capsule
-
-// @f4 0x1409736b0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Capsule_CombatMathUtilities_AABB {
-class NiPoint3 {
-public:
-  union {
-    struct {
-      float x, y, z;
-    };
-    float component[3];
-  };
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) {
-    x = rhs.x;
-    y = rhs.y;
-    z = rhs.z;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    NiPoint3 p(*this);
-    p.x *= scale;
-    p.y *= scale;
-    p.z *= scale;
-    return p;
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &rhs) const {
-    NiPoint3 result(*this);
-    result.x -= rhs.x;
-    result.y -= rhs.y;
-    result.z -= rhs.z;
-    return result;
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  void Unitize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      const float inverse = 1.0f / length;
-      x *= inverse;
-      y *= inverse;
-      z *= inverse;
-    } else {
-      x = 0.0f;
-      y = 0.0f;
-      z = 0.0f;
-    }
-  }
-};
-
-namespace CombatMathUtilities {
-class AABB {
-public:
-  unsigned type;
-  NiPoint3 minimum, maximum;
-};
-inline NiPoint3 CalculateSupport(const AABB &box, const NiPoint3 &d) {
-  return NiPoint3(d.x > 0 ? box.maximum.x : box.minimum.x,
-                  d.y > 0 ? box.maximum.y : box.minimum.y,
-                  d.z > 0 ? box.maximum.z : box.minimum.z);
-}
-
-class Capsule {
-public:
-  unsigned int shapeType;
-  struct LineSegment {
-    NiPoint3 start, direction;
-    float lengthSquared;
-    const NiPoint3 &Start() const { return start; }
-    NiPoint3 End() const { return start + direction; }
-  } segment;
-  float radius;
-};
-} // namespace CombatMathUtilities
-
-class SmallAllocator48 {
-public:
-  unsigned int capacity : 31;
-  unsigned int local : 1;
-  union {
-    void *heap;
-    unsigned char buffer[48];
-  };
-  void *GetData() { return local ? buffer : heap; }
-  SmallAllocator48() {
-    capacity = 0;
-    local = 1;
-  }
-};
-
-extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
-extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
-extern void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator48 *) throw();
-extern const void *BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
-extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
-
-extern unsigned BSTArrayBase_AddUninitialized(BSTArrayBase *, BSTArrayBase::IAllocatorFunctor &,
-                              unsigned, unsigned) throw();
-struct SimplexFunctor {
-  const void *const *vtable;
-  SmallAllocator48 *allocator;
-};
-
-class Simplex : public SmallAllocator48, public BSTArrayBase {
-public:
-  Simplex() { BSTArrayBase_ctor(this); }
-  ~Simplex() {
-    if (GetData()) {
-      BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-      size = 0;
-    }
-    BSTArrayBase_dtor(this);
-  }
-  void Push(const NiPoint3 &p) {
-    SimplexFunctor functor;
-    functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-    functor.allocator = this;
-    unsigned int index = BSTArrayBase_AddUninitialized(
-        this, reinterpret_cast<BSTArrayBase::IAllocatorFunctor &>(functor),
-        capacity, 12);
-    functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    new (static_cast<NiPoint3 *>(GetData()) + index) NiPoint3(p);
-  }
-  NiPoint3 &Back() { return static_cast<NiPoint3 *>(GetData())[size - 1]; }
-};
-
-extern bool CombatMathUtilities_UpdateSimplex(Simplex &arSimplex, NiPoint3 &arDirection) throw();
-extern NiPoint3 NiPoint3_UNIT_X;
-
-namespace CombatMathUtilities {
-static __forceinline NiPoint3 Support(const Capsule &c, const NiPoint3 &d) {
-  NiPoint3 unit(d);
-  unit.Unitize();
-  float projection = unit.dot(c.segment.direction);
-  return (projection > 0.0f ? c.segment.End()
-                                               : c.segment.Start()) +
-         unit * c.radius;
-}
-
-NiPoint3 CalculateSupport(const Capsule &, const NiPoint3 &) throw();
-
-template <class A, class B> bool CheckIntersection(const A &, const B &);
-
-template <>
-// src: PC_PDB_2019 0x1409736b0
-bool CheckIntersection<Capsule, AABB>(const Capsule &arShape1,
-                                     const AABB &arShape2) {
-  Simplex simplex;
-  {
-    NiPoint3 first = CalculateSupport(arShape1, NiPoint3_UNIT_X);
-    NiPoint3 second = CalculateSupport(arShape2, -NiPoint3_UNIT_X);
-    simplex.Push(first - second);
-  }
-  NiPoint3 dir = -simplex.Back();
-  char result = -1;
-  unsigned int i = 0;
-  do {
-    if (i >= 20)
-      break;
-    NiPoint3 point = Support(arShape1, dir);
-    NiPoint3 opposite = CalculateSupport(arShape2, -dir);
-    simplex.Push(point - opposite);
-    if (!(simplex.Back().dot(dir) >= 0.0f))
-      result = 0;
-    else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
-      result = 1;
-    ++i;
-  } while (result == -1);
-  return result == 1;
-}
-} // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Capsule_CombatMathUtilities_AABB
-
-// @f4 0x140973b50
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Capsule_CombatMathUtilities_Box {
-class NiPoint3 {
-public:
-  union {
-    struct {
-      float x, y, z;
-    };
-    float component[3];
-  };
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) {
-    x = rhs.x;
-    y = rhs.y;
-    z = rhs.z;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    NiPoint3 p(*this);
-    p.x *= scale;
-    p.y *= scale;
-    p.z *= scale;
-    return p;
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &rhs) const {
-    NiPoint3 result(*this);
-    result.x -= rhs.x;
-    result.y -= rhs.y;
-    result.z -= rhs.z;
-    return result;
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  void Unitize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      const float inverse = 1.0f / length;
-      x *= inverse;
-      y *= inverse;
-      z *= inverse;
-    } else {
-      x = 0.0f;
-      y = 0.0f;
-      z = 0.0f;
-    }
-  }
-};
-
-namespace CombatMathUtilities {
-class Shape {
-public:
-  unsigned short usID;
-  unsigned char ucType, Flags;
-};
-class __declspec(align(16)) NiMatrix3 {
-public:
-  float m_pEntry[3][4];
-};
-class Box : public Shape {
-public:
-  NiMatrix3 Orientation;
-  NiPoint3 Center, HalfExtents;
-};
-inline NiPoint3 CalculateSupport(const Box &box, const NiPoint3 &direction) {
-  NiPoint3 result = box.Center;
-  for (int i = 0; i < 3; ++i) {
-    const float *row = box.Orientation.m_pEntry[i];
-    const NiPoint3 axis(row[0], row[1], row[2]);
-    float projection = direction.dot(axis);
-    float sign = projection > 0.0f ? 1.0f : projection < 0.0f ? -1.0f : 0.0f;
-    result += axis * box.HalfExtents.component[i] * sign;
-  }
-  return result;
-}
-
-class Capsule {
-public:
-  unsigned int shapeType;
-  struct LineSegment {
-    NiPoint3 start, direction;
-    float lengthSquared;
-    const NiPoint3 &Start() const { return start; }
-    NiPoint3 End() const { return start + direction; }
-  } segment;
-  float radius;
-};
-} // namespace CombatMathUtilities
-
-class SmallAllocator48 {
-public:
-  unsigned int capacity : 31;
-  unsigned int local : 1;
-  union {
-    void *heap;
-    unsigned char buffer[48];
-  };
-  void *GetData() { return local ? buffer : heap; }
-  SmallAllocator48() {
-    capacity = 0;
-    local = 1;
-  }
-};
-
-extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
-extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
-extern void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator48 *) throw();
-extern const void *BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
-extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
-
-extern unsigned BSTArrayBase_AddUninitialized(BSTArrayBase *, BSTArrayBase::IAllocatorFunctor &,
-                              unsigned, unsigned) throw();
-struct SimplexFunctor {
-  const void *const *vtable;
-  SmallAllocator48 *allocator;
-};
-
-class Simplex : public SmallAllocator48, public BSTArrayBase {
-public:
-  Simplex() { BSTArrayBase_ctor(this); }
-  ~Simplex() {
-    if (GetData()) {
-      BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-      size = 0;
-    }
-    BSTArrayBase_dtor(this);
-  }
-  void Push(const NiPoint3 &p) {
-    SimplexFunctor functor;
-    functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-    functor.allocator = this;
-    unsigned int index = BSTArrayBase_AddUninitialized(
-        this, reinterpret_cast<BSTArrayBase::IAllocatorFunctor &>(functor),
-        capacity, 12);
-    functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    new (static_cast<NiPoint3 *>(GetData()) + index) NiPoint3(p);
-  }
-  NiPoint3 &Back() { return static_cast<NiPoint3 *>(GetData())[size - 1]; }
-};
-
-extern bool CombatMathUtilities_UpdateSimplex(Simplex &arSimplex, NiPoint3 &arDirection) throw();
-extern NiPoint3 NiPoint3_UNIT_X;
-
-namespace CombatMathUtilities {
-static __forceinline NiPoint3 Support(const Capsule &c, const NiPoint3 &d) {
-  NiPoint3 unit(d);
-  unit.Unitize();
-  return (unit.dot(c.segment.direction) > 0.0f ? c.segment.End()
-                                               : c.segment.Start()) +
-         unit * c.radius;
-}
-
-NiPoint3 CalculateSupport(const Capsule &, const NiPoint3 &) throw();
-
-template <class A, class B> bool CheckIntersection(const A &, const B &);
-
-template <>
-// src: PC_PDB_2019 0x140973b50
-bool CheckIntersection<Capsule, Box>(const Capsule &arShape1,
-                                     const Box &arShape2) {
-  Simplex simplex;
-  {
-    NiPoint3 first = CalculateSupport(arShape1, NiPoint3_UNIT_X);
-    NiPoint3 second = CalculateSupport(arShape2, -NiPoint3_UNIT_X);
-    simplex.Push(first - second);
-  }
-  NiPoint3 dir = -simplex.Back();
-  char result = -1;
-  unsigned int i = 0;
-  do {
-    if (i >= 20)
-      break;
-    NiPoint3 point = Support(arShape1, dir);
-    NiPoint3 opposite = CalculateSupport(arShape2, -dir);
-    simplex.Push(point - opposite);
-    if (!(simplex.Back().dot(dir) >= 0.0f))
-      result = 0;
-    else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
-      result = 1;
-    ++i;
-  } while (result == -1);
-  return result == 1;
-}
-} // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Capsule_CombatMathUtilities_Box
-
-// @f4 0x140973fc0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Capsule_CombatMathUtilities_Cone {
-class NiPoint3 {
-public:
-  union {
-    struct {
-      float x, y, z;
-    };
-    float component[3];
-  };
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) {
-    x = rhs.x;
-    y = rhs.y;
-    z = rhs.z;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    NiPoint3 p(*this);
-    p.x *= scale;
-    p.y *= scale;
-    p.z *= scale;
-    return p;
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &rhs) const {
-    NiPoint3 result(*this);
-    result.x -= rhs.x;
-    result.y -= rhs.y;
-    result.z -= rhs.z;
-    return result;
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  NiPoint3 cross(const NiPoint3 &rhs) const {
-    return NiPoint3(y * rhs.z - z * rhs.y, z * rhs.x - x * rhs.z,
-                    x * rhs.y - y * rhs.x);
-  }
-  void Unitize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      const float inverse = 1.0f / length;
-      x *= inverse;
-      y *= inverse;
-      z *= inverse;
-    } else {
-      x = 0.0f;
-      y = 0.0f;
-      z = 0.0f;
-    }
-  }
-};
-
-namespace CombatMathUtilities {
-class Shape {
-public:
-  unsigned short usID;
-  unsigned char ucType, Flags;
-};
-struct LineSegment {
-  NiPoint3 Start, Vector;
-  float fSquaredLength;
-};
-class Cone : public Shape {
-public:
-  LineSegment Segment;
-  float fRadius1, fRadius2;
-};
-inline NiPoint3 CalculateSupport(const Cone &cone, const NiPoint3 &direction) {
-  NiPoint3 radial =
-      cone.Segment.Vector.cross(direction).cross(cone.Segment.Vector);
-  radial.Unitize();
-  const NiPoint3 base = cone.Segment.Start + radial * cone.fRadius1;
-  const NiPoint3 top =
-      radial * cone.fRadius2 + (cone.Segment.Start + cone.Segment.Vector);
-  return direction.dot(top - base) < 0.0f ? base : top;
-}
-class Capsule {
-public:
-  unsigned int shapeType;
-  struct LineSegment {
-    NiPoint3 start, direction;
-    float lengthSquared;
-    const NiPoint3 &Start() const { return start; }
-    NiPoint3 End() const { return start + direction; }
-  } segment;
-  float radius;
-};
-} // namespace CombatMathUtilities
-
-class SmallAllocator48 {
-public:
-  unsigned int capacity : 31;
-  unsigned int local : 1;
-  union {
-    void *heap;
-    unsigned char buffer[48];
-  };
-  void *GetData() { return local ? buffer : heap; }
-  SmallAllocator48() {
-    capacity = 0;
-    local = 1;
-  }
-};
-
-extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
-extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
-extern void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator48 *) throw();
-extern const void *BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
-extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
-
-extern unsigned BSTArrayBase_AddUninitialized(BSTArrayBase *, BSTArrayBase::IAllocatorFunctor &,
-                              unsigned, unsigned) throw();
-struct SimplexFunctor {
-  const void *const *vtable;
-  SmallAllocator48 *allocator;
-};
-
-class Simplex : public SmallAllocator48, public BSTArrayBase {
-public:
-  Simplex() { BSTArrayBase_ctor(this); }
-  ~Simplex() {
-    if (GetData()) {
-      BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-      size = 0;
-    }
-    BSTArrayBase_dtor(this);
-  }
-  void Push(const NiPoint3 &p) {
-    SimplexFunctor functor;
-    functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-    functor.allocator = this;
-    unsigned int index = BSTArrayBase_AddUninitialized(
-        this, reinterpret_cast<BSTArrayBase::IAllocatorFunctor &>(functor),
-        capacity, 12);
-    functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    new (static_cast<NiPoint3 *>(GetData()) + index) NiPoint3(p);
-  }
-  NiPoint3 &Back() { return static_cast<NiPoint3 *>(GetData())[size - 1]; }
-};
-
-extern bool CombatMathUtilities_UpdateSimplex(Simplex &arSimplex, NiPoint3 &arDirection) throw();
-extern NiPoint3 NiPoint3_UNIT_X;
-
-namespace CombatMathUtilities {
-static __forceinline NiPoint3 Support(const Capsule &c, const NiPoint3 &d) {
-  NiPoint3 unit(d);
-  unit.Unitize();
-  return (unit.dot(c.segment.direction) > 0.0f ? c.segment.End()
-                                               : c.segment.Start()) +
-         unit * c.radius;
-}
-
-NiPoint3 CalculateSupport(const Capsule &, const NiPoint3 &) throw();
-
-template <class A, class B> bool CheckIntersection(const A &, const B &);
-
-template <>
-// src: PC_PDB_2019 0x140973fc0
-bool CheckIntersection<Capsule, Cone>(const Capsule &arShape1,
-                                      const Cone &arShape2) {
-  Simplex simplex;
-  {
-    NiPoint3 first = CalculateSupport(arShape1, NiPoint3_UNIT_X);
-    NiPoint3 second = CalculateSupport(arShape2, -NiPoint3_UNIT_X);
-    simplex.Push(first - second);
-  }
-  NiPoint3 dir = -simplex.Back();
-  char result = -1;
-  unsigned int i = 0;
-  do {
-    if (i >= 20)
-      break;
-    NiPoint3 point = Support(arShape1, dir);
-    NiPoint3 opposite = CalculateSupport(arShape2, -dir);
-    simplex.Push(point - opposite);
-    if (!(simplex.Back().dot(dir) >= 0.0f))
-      result = 0;
-    else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
-      result = 1;
-    ++i;
-  } while (result == -1);
-  return result == 1;
-}
-} // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Capsule_CombatMathUtilities_Cone
-
-// @f4 0x140974430
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Capsule_CombatMathUtilities_HalfSpace {
-class NiPoint3 {
-public:
-  union {
-    struct {
-      float x, y, z;
-    };
-    float component[3];
-  };
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) {
-    x = rhs.x;
-    y = rhs.y;
-    z = rhs.z;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    NiPoint3 p(*this);
-    p.x *= scale;
-    p.y *= scale;
-    p.z *= scale;
-    return p;
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &rhs) const {
-    NiPoint3 result(*this);
-    result.x -= rhs.x;
-    result.y -= rhs.y;
-    result.z -= rhs.z;
-    return result;
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  NiPoint3 cross(const NiPoint3 &rhs) const {
-    return NiPoint3(y * rhs.z - z * rhs.y, z * rhs.x - x * rhs.z,
-                    x * rhs.y - y * rhs.x);
-  }
-  NiPoint3 UnitCross(const NiPoint3 &pt) const {
-    NiPoint3 result = cross(pt);
-    result.Unitize();
-    return result;
-  }
-
-  NiPoint3 &operator*=(float scale) {
-    x *= scale;
-    y *= scale;
-    z *= scale;
-    return *this;
-  }
-  void Unitize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      const float inverse = 1.0f / length;
-      x *= inverse;
-      y *= inverse;
-      z *= inverse;
-    } else {
-      x = 0.0f;
-      y = 0.0f;
-      z = 0.0f;
-    }
-  }
-};
-
-namespace CombatMathUtilities {
-class Shape {
-public:
-  unsigned short usID;
-  unsigned char ucType, Flags;
-};
-struct PlaneEquation {
-  NiPoint3 Normal;
-  float fPosition;
-};
-class HalfSpace : public Shape {
-public:
-  PlaneEquation m_Plane;
-  NiPoint3 Point;
-};
-extern const float real_46200000;
-extern const NiPoint3 NiPoint3_UNIT_Z;
-inline NiPoint3 CalculateSupport(const HalfSpace &plane,
-                                 const NiPoint3 &direction) {
-  NiPoint3 d = direction;
-  if (d.dot(plane.m_Plane.Normal) < 0.0f) {
-    NiPoint3 center = plane.Point;
-    center += d * (real_46200000 / sqrtf(d.dot(d)));
-    return center;
-  } else {
-    NiPoint3 right = plane.m_Plane.Normal.UnitCross(NiPoint3_UNIT_Z);
-    NiPoint3 forward = plane.m_Plane.Normal.cross(right);
-    forward.Unitize();
-    const float rightProjection = d.dot(right);
-    right *= real_46200000 * (rightProjection > 0.0f   ? 1.0f
-                              : rightProjection < 0.0f ? -1.0f
-                                                       : 0.0f);
-    const float forwardProjection = d.dot(forward);
-    forward *= real_46200000 * (forwardProjection > 0.0f   ? 1.0f
-                                : forwardProjection < 0.0f ? -1.0f
-                                                           : 0.0f);
-    return plane.Point + right + forward;
-  }
-}
-
-class Capsule {
-public:
-  unsigned int shapeType;
-  struct LineSegment {
-    NiPoint3 start, direction;
-    float lengthSquared;
-    const NiPoint3 &Start() const { return start; }
-    NiPoint3 End() const { return start + direction; }
-  } segment;
-  float radius;
-};
-} // namespace CombatMathUtilities
-
-class SmallAllocator48 {
-public:
-  unsigned int capacity : 31;
-  unsigned int local : 1;
-  union {
-    void *heap;
-    unsigned char buffer[48];
-  };
-  void *GetData() { return local ? buffer : heap; }
-  SmallAllocator48() {
-    capacity = 0;
-    local = 1;
-  }
-};
-
-extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
-extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
-extern void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator48 *) throw();
-extern const void *BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
-extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
-
-extern unsigned BSTArrayBase_AddUninitialized(BSTArrayBase *, BSTArrayBase::IAllocatorFunctor &,
-                              unsigned, unsigned) throw();
-struct SimplexFunctor {
-  const void *const *vtable;
-  SmallAllocator48 *allocator;
-};
-
-class Simplex : public SmallAllocator48, public BSTArrayBase {
-public:
-  Simplex() { BSTArrayBase_ctor(this); }
-  ~Simplex() {
-    if (GetData()) {
-      BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-      size = 0;
-    }
-    BSTArrayBase_dtor(this);
-  }
-  void Push(const NiPoint3 &p) {
-    SimplexFunctor functor;
-    functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-    functor.allocator = this;
-    unsigned int index = BSTArrayBase_AddUninitialized(
-        this, reinterpret_cast<BSTArrayBase::IAllocatorFunctor &>(functor),
-        capacity, 12);
-    functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    new (static_cast<NiPoint3 *>(GetData()) + index) NiPoint3(p);
-  }
-  NiPoint3 &Back() { return static_cast<NiPoint3 *>(GetData())[size - 1]; }
-};
-
-extern bool CombatMathUtilities_UpdateSimplex(Simplex &arSimplex, NiPoint3 &arDirection) throw();
-extern NiPoint3 NiPoint3_UNIT_X;
-
-namespace CombatMathUtilities {
-static __forceinline NiPoint3 Support(const Capsule &c, const NiPoint3 &d) {
-  NiPoint3 unit(d);
-  unit.Unitize();
-  return (unit.dot(c.segment.direction) > 0.0f ? c.segment.End()
-                                               : c.segment.Start()) +
-         unit * c.radius;
-}
-
-NiPoint3 CalculateSupport(const Capsule &, const NiPoint3 &) throw();
-
-template <class A, class B> bool CheckIntersection(const A &, const B &);
-
-template <>
-// src: PC_PDB_2019 0x140974430
-bool CheckIntersection<Capsule, HalfSpace>(const Capsule &arShape1,
-                                           const HalfSpace &arShape2) {
-  Simplex simplex;
-  {
-    NiPoint3 first = CalculateSupport(arShape1, NiPoint3_UNIT_X);
-    NiPoint3 second = CalculateSupport(arShape2, -NiPoint3_UNIT_X);
-    simplex.Push(first - second);
-  }
-  NiPoint3 dir = -simplex.Back();
-  char result = -1;
-  unsigned int i = 0;
-  do {
-    if (i >= 20)
-      break;
-    NiPoint3 point = Support(arShape1, dir);
-    NiPoint3 opposite = CalculateSupport(arShape2, -dir);
-    simplex.Push(point - opposite);
-    if (!(simplex.Back().dot(dir) >= 0.0f))
-      result = 0;
-    else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
-      result = 1;
-    ++i;
-  } while (result == -1);
-  return result == 1;
-}
-} // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Capsule_CombatMathUtilities_HalfSpace
-
-// @f4 0x140977a30
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Cone_CombatMathUtilities_Capsule {
-class NiPoint3 {
-public:
-  union {
-    struct {
-      float x, y, z;
-    };
-    float component[3];
-  };
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) {
-    x = rhs.x;
-    y = rhs.y;
-    z = rhs.z;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    NiPoint3 p(*this);
-    p.x *= scale;
-    p.y *= scale;
-    p.z *= scale;
-    return p;
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &rhs) const {
-    NiPoint3 result(*this);
-    result.x -= rhs.x;
-    result.y -= rhs.y;
-    result.z -= rhs.z;
-    return result;
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  NiPoint3 cross(const NiPoint3 &rhs) const {
-    return NiPoint3(y * rhs.z - z * rhs.y, z * rhs.x - x * rhs.z,
-                    x * rhs.y - y * rhs.x);
-  }
-  void Unitize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      const float inverse = 1.0f / length;
-      x *= inverse;
-      y *= inverse;
-      z *= inverse;
-    } else {
-      x = 0.0f;
-      y = 0.0f;
-      z = 0.0f;
-    }
-  }
-};
-
-namespace CombatMathUtilities {
-class Shape {
-public:
-  unsigned short usID;
-  unsigned char ucType, Flags;
-};
-struct LineSegment {
-  NiPoint3 Start, Vector;
-  float fSquaredLength;
-};
-class Cone : public Shape {
-public:
-  LineSegment Segment;
-  float fRadius1, fRadius2;
-};
-inline NiPoint3 CalculateSupport(const Cone &cone, const NiPoint3 &direction) {
-  NiPoint3 radial =
-      cone.Segment.Vector.cross(direction).cross(cone.Segment.Vector);
-  radial.Unitize();
-  const NiPoint3 base = cone.Segment.Start + radial * cone.fRadius1;
-  const NiPoint3 top =
-      radial * cone.fRadius2 + (cone.Segment.Start + cone.Segment.Vector);
-  return direction.dot(top - base) < 0.0f ? base : top;
-}
-class Capsule {
-public:
-  unsigned int shapeType;
-  struct LineSegment {
-    NiPoint3 start, direction;
-    float lengthSquared;
-    const NiPoint3 &Start() const { return start; }
-    NiPoint3 End() const { return start + direction; }
-  } segment;
-  float radius;
-};
-} // namespace CombatMathUtilities
-
-class SmallAllocator48 {
-public:
-  unsigned int capacity : 31;
-  unsigned int local : 1;
-  union {
-    void *heap;
-    unsigned char buffer[48];
-  };
-  void *GetData() { return local ? buffer : heap; }
-  SmallAllocator48() {
-    capacity = 0;
-    local = 1;
-  }
-};
-
-extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
-extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
-extern void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator48 *) throw();
-extern const void *BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
-extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
-
-extern unsigned BSTArrayBase_AddUninitialized(BSTArrayBase *, BSTArrayBase::IAllocatorFunctor &,
-                              unsigned, unsigned) throw();
-struct SimplexFunctor {
-  const void *const *vtable;
-  SmallAllocator48 *allocator;
-};
-
-class Simplex : public SmallAllocator48, public BSTArrayBase {
-public:
-  Simplex() { BSTArrayBase_ctor(this); }
-  ~Simplex() {
-    if (GetData()) {
-      BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-      size = 0;
-    }
-    BSTArrayBase_dtor(this);
-  }
-  void Push(const NiPoint3 &p) {
-    SimplexFunctor functor;
-    functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-    functor.allocator = this;
-    unsigned int index = BSTArrayBase_AddUninitialized(
-        this, reinterpret_cast<BSTArrayBase::IAllocatorFunctor &>(functor),
-        capacity, 12);
-    functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    new (static_cast<NiPoint3 *>(GetData()) + index) NiPoint3(p);
-  }
-  NiPoint3 &Back() { return static_cast<NiPoint3 *>(GetData())[size - 1]; }
-};
-
-extern bool CombatMathUtilities_UpdateSimplex(Simplex &arSimplex, NiPoint3 &arDirection) throw();
-extern NiPoint3 NiPoint3_UNIT_X;
-
-namespace CombatMathUtilities {
-static __forceinline NiPoint3 Support(const Capsule &c, const NiPoint3 &d) {
-  NiPoint3 unit(d);
-  unit.Unitize();
-  return (unit.dot(c.segment.direction) > 0.0f ? c.segment.End()
-                                               : c.segment.Start()) +
-         unit * c.radius;
-}
-
-NiPoint3 CalculateSupport(const Capsule &, const NiPoint3 &) throw();
-
-template <class A, class B> bool CheckIntersection(const A &, const B &);
-
-template <>
-// src: PC_PDB_2019 0x140977a30
-bool CheckIntersection<Cone, Capsule>(const Cone &arShape1,
-                                      const Capsule &arShape2) {
-  Simplex simplex;
-  {
-    NiPoint3 first = CalculateSupport(arShape1, NiPoint3_UNIT_X);
-    NiPoint3 second = CalculateSupport(arShape2, -NiPoint3_UNIT_X);
-    simplex.Push(first - second);
-  }
-  NiPoint3 dir = -simplex.Back();
-  char result = -1;
-  unsigned int i = 0;
-  do {
-    if (i >= 20)
-      break;
-    NiPoint3 point = CalculateSupport(arShape1, dir);
-    NiPoint3 opposite = Support(arShape2, -dir);
-    simplex.Push(point - opposite);
-    if (!(simplex.Back().dot(dir) >= 0.0f))
-      result = 0;
-    else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
-      result = 1;
-    ++i;
-  } while (result == -1);
-  return result == 1;
-}
-} // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Cone_CombatMathUtilities_Capsule
-
-// @f4 0x14097b320
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_HalfSpace_CombatMathUtilities_Capsule {
-class NiPoint3 {
-public:
-  union {
-    struct {
-      float x, y, z;
-    };
-    float component[3];
-  };
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) {
-    x = rhs.x;
-    y = rhs.y;
-    z = rhs.z;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    NiPoint3 p(*this);
-    p.x *= scale;
-    p.y *= scale;
-    p.z *= scale;
-    return p;
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &rhs) const {
-    NiPoint3 result(*this);
-    result.x -= rhs.x;
-    result.y -= rhs.y;
-    result.z -= rhs.z;
-    return result;
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  NiPoint3 cross(const NiPoint3 &rhs) const {
-    return NiPoint3(y * rhs.z - z * rhs.y, z * rhs.x - x * rhs.z,
-                    x * rhs.y - y * rhs.x);
-  }
-  NiPoint3 UnitCross(const NiPoint3 &pt) const {
-    NiPoint3 result = cross(pt);
-    result.Unitize();
-    return result;
-  }
-
-  NiPoint3 &operator*=(float scale) {
-    x *= scale;
-    y *= scale;
-    z *= scale;
-    return *this;
-  }
-  void Unitize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      const float inverse = 1.0f / length;
-      x *= inverse;
-      y *= inverse;
-      z *= inverse;
-    } else {
-      x = 0.0f;
-      y = 0.0f;
-      z = 0.0f;
-    }
-  }
-};
-
-namespace CombatMathUtilities {
-class Shape {
-public:
-  unsigned short usID;
-  unsigned char ucType, Flags;
-};
-struct PlaneEquation {
-  NiPoint3 Normal;
-  float fPosition;
-};
-class HalfSpace : public Shape {
-public:
-  PlaneEquation m_Plane;
-  NiPoint3 Point;
-};
-extern const float real_46200000;
-extern const NiPoint3 NiPoint3_UNIT_Z;
-inline NiPoint3 CalculateSupport(const HalfSpace &plane,
-                                 const NiPoint3 &direction) {
-  NiPoint3 d = direction;
-  if (d.dot(plane.m_Plane.Normal) < 0.0f) {
-    NiPoint3 center = plane.Point;
-    center += d * (real_46200000 / sqrtf(d.dot(d)));
-    return center;
-  } else {
-    NiPoint3 right = plane.m_Plane.Normal.UnitCross(NiPoint3_UNIT_Z);
-    NiPoint3 forward = plane.m_Plane.Normal.cross(right);
-    forward.Unitize();
-    const float rightProjection = d.dot(right);
-    right *= real_46200000 * (rightProjection > 0.0f   ? 1.0f
-                              : rightProjection < 0.0f ? -1.0f
-                                                       : 0.0f);
-    const float forwardProjection = d.dot(forward);
-    forward *= real_46200000 * (forwardProjection > 0.0f   ? 1.0f
-                                : forwardProjection < 0.0f ? -1.0f
-                                                           : 0.0f);
-    return plane.Point + right + forward;
-  }
-}
-
-class Capsule {
-public:
-  unsigned int shapeType;
-  struct LineSegment {
-    NiPoint3 start, direction;
-    float lengthSquared;
-    const NiPoint3 &Start() const { return start; }
-    NiPoint3 End() const { return direction + start; }
-  } segment;
-  float radius;
-};
-} // namespace CombatMathUtilities
-
-class SmallAllocator48 {
-public:
-  unsigned int capacity : 31;
-  unsigned int local : 1;
-  union {
-    void *heap;
-    unsigned char buffer[48];
-  };
-  void *GetData() { return local ? buffer : heap; }
-  SmallAllocator48() {
-    capacity = 0;
-    local = 1;
-  }
-};
-
-extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
-extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
-extern void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator48 *) throw();
-extern const void *BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
-extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
-
-extern unsigned BSTArrayBase_AddUninitialized(BSTArrayBase *, BSTArrayBase::IAllocatorFunctor &,
-                              unsigned, unsigned) throw();
-struct SimplexFunctor {
-  const void *const *vtable;
-  SmallAllocator48 *allocator;
-};
-
-class Simplex : public SmallAllocator48, public BSTArrayBase {
-public:
-  Simplex() { BSTArrayBase_ctor(this); }
-  ~Simplex() {
-    if (GetData()) {
-      BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-      size = 0;
-    }
-    BSTArrayBase_dtor(this);
-  }
-  void Push(const NiPoint3 &p) {
-    SimplexFunctor functor;
-    functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-    functor.allocator = this;
-    unsigned int index = BSTArrayBase_AddUninitialized(
-        this, reinterpret_cast<BSTArrayBase::IAllocatorFunctor &>(functor),
-        capacity, 12);
-    functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    new (static_cast<NiPoint3 *>(GetData()) + index) NiPoint3(p);
-  }
-  NiPoint3 &Back() { return static_cast<NiPoint3 *>(GetData())[size - 1]; }
-};
-
-extern bool CombatMathUtilities_UpdateSimplex(Simplex &arSimplex, NiPoint3 &arDirection) throw();
-extern NiPoint3 NiPoint3_UNIT_X;
-
-namespace CombatMathUtilities {
-static __forceinline NiPoint3 Support(const Capsule &c, const NiPoint3 &d) {
-  NiPoint3 unit(d);
-  unit.Unitize();
-  return (unit.dot(c.segment.direction) > 0.0f ? c.segment.End()
-                                               : c.segment.Start()) +
-         unit * c.radius;
-}
-
-NiPoint3 CalculateSupport(const Capsule &, const NiPoint3 &) throw();
-
-template <class A, class B> bool CheckIntersection(const A &, const B &);
-
-template <>
-// src: PC_PDB_2019 0x14097b320
-bool CheckIntersection<HalfSpace, Capsule>(const HalfSpace &arShape1,
-                                     const Capsule &arShape2) {
-  Simplex simplex;
-  {
-    NiPoint3 first = CalculateSupport(arShape1, NiPoint3_UNIT_X);
-    NiPoint3 second = CalculateSupport(arShape2, -NiPoint3_UNIT_X);
-    simplex.Push(first - second);
-  }
-  NiPoint3 dir = -simplex.Back();
-  char result = -1;
-  unsigned int i = 0;
-  do {
-    if (i >= 20)
-      break;
-    NiPoint3 point = CalculateSupport(arShape1, dir);
-    NiPoint3 opposite = Support(arShape2, -dir);
-    simplex.Push(point - opposite);
-    if (!(simplex.Back().dot(dir) >= 0.0f))
-      result = 0;
-    else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
-      result = 1;
-    ++i;
-  } while (result == -1);
-  return result == 1;
-}
-} // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_HalfSpace_CombatMathUtilities_Capsule
-
-// @f4 0x14098af90
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_CombatMathUtilities_10 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
-extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
-namespace CombatMathUtilities {
-struct ShapeData {
-  unsigned short type;
-  unsigned char category, flags;
-  ShapeData() : type(0), category(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), flags(0) {}
-};
-struct LineSegment {
-  NiPoint3 start, direction;
-  float lengthSquared;
-  LineSegment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
-};
-class Sphere {
-public:
-  ShapeData shape;
-  NiPoint3 center;
-  float radius;
-};
-class Capsule {
-public:
-  ShapeData shape;
-  LineSegment axis;
-  float radius;
-  Capsule(const Sphere& sphere, const NiPoint3& displacement)
-      : axis(sphere.center, sphere.center + displacement), radius(sphere.radius) {}
-
-};
-template<class T> class SweptShape {
-public:
-  ShapeData shape;
-  T baseShape;
-  NiPoint3 sweep;
-};
-template<class A, class B> class CalculateDistanceDispatcher2 {
-public:
-    static float CalculateDistance(const A&, const B&);
-};
-extern float CalculateDistanceSquared(const LineSegment& arSegment1, const LineSegment& arSegment2);
-
-template<>
-// src: PC_PDB_2019 0x14098af90
-float CalculateDistanceDispatcher2<SweptShape<Capsule>, Sphere>::CalculateDistance(
-    const SweptShape<Capsule>& arShape1, const Sphere& arShape2)
-{
-    Capsule capsule(arShape2, -arShape1.sweep);
-    float radius = capsule.radius;
-    float distanceSquared = CalculateDistanceSquared(arShape1.baseShape.axis, capsule.axis);
-    radius += arShape1.baseShape.radius;
-    if (!(distanceSquared > radius * radius))
-        return 0.0f;
-    return sqrtf(distanceSquared) - radius;
-}
-}
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_CombatMathUtilities_10
-
-// @f4 0x14098b610
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_CombatMathUtilities_13 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
-extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
-namespace CombatMathUtilities {
-struct ShapeData {
-  unsigned short type;
-  unsigned char category, flags;
-  ShapeData() : type(0), category(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), flags(0) {}
-};
-struct LineSegment {
-  NiPoint3 start, direction;
-  float lengthSquared;
-  LineSegment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
-};
-class Sphere {
-public:
-  ShapeData shape;
-  NiPoint3 center;
-  float radius;
-};
-class Capsule {
-public:
-  ShapeData shape;
-  LineSegment axis;
-  float radius;
-  Capsule(const Sphere& sphere, const NiPoint3& displacement)
-      : axis(sphere.center, sphere.center + displacement), radius(sphere.radius) {}
-
-};
-template<class T> class SweptShape {
-public:
-  ShapeData shape;
-  T baseShape;
-  NiPoint3 sweep;
-};
-class Point {
-public:
-    ShapeData shape;
-    NiPoint3 position;
-};
-template<class A, class B> class CalculateDistanceDispatcher2 {
-public:
-    static float CalculateDistance(const A&, const B&);
-};
-extern float CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_LineSegment_NiPoint3(const LineSegment& arSegment, const NiPoint3& arPoint);
-
-template<>
-// src: PC_PDB_2019 0x14098b610
-float CalculateDistanceDispatcher2<SweptShape<Point>, Sphere>::CalculateDistance(
-    const SweptShape<Point>& arShape1, const Sphere& arShape2)
-{
-    Capsule capsule(arShape2, -arShape1.sweep);
-    const float radius = capsule.radius;
-    const float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_LineSegment_NiPoint3(capsule.axis, arShape1.baseShape.position);
-    if (!(distanceSquared > radius * radius))
-        return 0.0f;
-    return static_cast<float>(sqrt(static_cast<double>(distanceSquared))) - radius;
-}
-}
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_CombatMathUtilities_13
-
-// @f4 0x14098b850
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_CombatMathUtilities_14 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
-extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
-namespace CombatMathUtilities {
-struct ShapeData {
-  unsigned short type;
-  unsigned char category, flags;
-  ShapeData() : type(0), category(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), flags(0) {}
-};
-struct LineSegment {
-  NiPoint3 start, direction;
-  float lengthSquared;
-  LineSegment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
-};
-class Sphere {
-public:
-  ShapeData shape;
-  NiPoint3 center;
-  float radius;
-};
-class Capsule {
-public:
-  ShapeData shape;
-  LineSegment axis;
-  float radius;
-  Capsule(const Sphere& sphere, const NiPoint3& displacement)
-      : axis(sphere.center, sphere.center + displacement), radius(sphere.radius) {}
-
-};
-template<class T> class SweptShape {
-public:
-  ShapeData shape;
-  T baseShape;
-  NiPoint3 sweep;
-};
-template<class A, class B> class CalculateDistanceDispatcher2 {
-public:
-    static float CalculateDistance(const A&, const B&);
-};
-extern float CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_LineSegment_NiPoint3(const LineSegment& arSegment, const NiPoint3& arPoint);
-
-template<>
-// src: PC_PDB_2019 0x14098b850
-float CalculateDistanceDispatcher2<SweptShape<Sphere>, Sphere>::CalculateDistance(
-    const SweptShape<Sphere>& arShape1, const Sphere& arShape2)
-{
-    Capsule capsule(arShape2, -arShape1.sweep);
-    float radius = capsule.radius;
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_LineSegment_NiPoint3(capsule.axis, arShape1.baseShape.center);
-    radius += arShape1.baseShape.radius;
-    if (!(distanceSquared > radius * radius))
-        return 0.0f;
-    return sqrtf(distanceSquared) - radius;
-}
-}
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_CombatMathUtilities_14
-
-// @f4 0x14098b950
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_CombatMathUtilities_AABB_CombatMathUtilities_AABB {
-float CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_AABB_CombatMathUtilities_AABB(const void* first, const void* second);  // squared distance between the two shapes
-
-// src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
-float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_CombatMathUtilities_AABB_CombatMathUtilities_AABB(const void* shapeA, const void* shapeB)
-{
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_AABB_CombatMathUtilities_AABB(shapeA, shapeB);
-    return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
-}
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_CombatMathUtilities_AABB_CombatMathUtilities_AABB
-
-// @f4 0x14098baa0
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_CombatMathUtilities_AABB_CombatMathUtilities_Point {
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
-float CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
-
-// src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
-float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_CombatMathUtilities_AABB_CombatMathUtilities_Point(const void* shape, PointShape* other)
-{
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_AABB_NiPoint3(shape, other->point);
-    return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
-}
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_CombatMathUtilities_AABB_CombatMathUtilities_Point
-
-// @f4 0x14098bad0
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_CombatMathUtilities_AABB_CombatMathUtilities_Sphere {
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
-float CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
-
-// src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
-float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_CombatMathUtilities_AABB_CombatMathUtilities_Sphere(const void* shape, SphereShape* sphere)
-{
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_AABB_NiPoint3(shape, sphere->center);
-    float radius = sphere->radius;
-    if (!(distanceSquared > radius * radius)) {
-        return 0.0f;
-    }
-    return sqrtf(distanceSquared) - radius;
-}
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_CombatMathUtilities_AABB_CombatMathUtilities_Sphere
+}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Sphere_2

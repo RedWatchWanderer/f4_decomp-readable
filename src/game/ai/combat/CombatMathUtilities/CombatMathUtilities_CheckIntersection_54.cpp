@@ -79,18 +79,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_288(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_Capsule_SweptShape_Sphere_2(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_284(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Sphere_2(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_288(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_Capsule_SweptShape_Sphere_2(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_288(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_Capsule_SweptShape_Sphere_2(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))

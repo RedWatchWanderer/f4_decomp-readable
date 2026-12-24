@@ -1,11 +1,13 @@
 // Functions of game/ai/combat/CombatTacticalUtilities in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include <intrin.h>
-#include "BSSpinLock.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
+#include "BSSpinLock.h"
 
 // @f4 0x1409b50a0
 namespace ns_CombatSuppressiveFireBehavior_StartedSuppression {
@@ -165,7 +167,7 @@ public:
                        int aiTopic, bool abForce, float afDelay) const;
 };
 
-extern CombatDialogueManager* BSTSingletonSDMBase_pinstanceS_113;
+extern CombatDialogueManager* BSTSingletonSDMBase_pinstanceS_CombatDialogueManager;
 extern float AITimer_fTimer;
 extern const float fCombatSuppressiveFirePathingWaitTime_uValue_str;
 extern const float fCombatSuppressiveFireOrderChance_uValue_str;
@@ -280,7 +282,7 @@ void CombatSuppressiveFireBehavior::StartedSuppression()
             if (QFlag(3))
             {
                 CombatHandlePtr<Actor> spRequester(hRequester);   // Q14: the resolved requester, kept for the bytes (the PDB lists no such local); 578 B with the named handles, 528 B with a temporary handle
-                BSTSingletonSDMBase_pinstanceS_113->StartDialogue(spsuppressor.getPtr(), spRequester.getPtr(), 3, DST_COMBAT_PROVIDE_SUPPORT,
+                BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(spsuppressor.getPtr(), spRequester.getPtr(), 3, DST_COMBAT_PROVIDE_SUPPORT,
                                              false, real_bf800000);
             }
             else
@@ -292,7 +294,7 @@ void CombatSuppressiveFireBehavior::StartedSuppression()
                     bool bStarted;   // Q14: the dialogue result kept across the requester release, kept for the bytes (the PDB lists no such local); 578 B with the named requester handles and this result local, 528 B with a temporary handle and the result passed straight to the flag setter
                     {
                         CombatHandlePtr<Actor> spRequester(hRequester);   // Q14: the resolved requester, kept for the bytes (the PDB lists no such local); 578 B with the named handles, 528 B with a temporary handle
-                        bStarted = BSTSingletonSDMBase_pinstanceS_113->StartDialogue(spsuppressor.getPtr(), spRequester.getPtr(),
+                        bStarted = BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(spsuppressor.getPtr(), spRequester.getPtr(),
                                                                 3, edialogueTopicArray[eSuppressionType],
                                                                 false, real_bf800000);
                     }
@@ -448,7 +450,7 @@ public:
   unsigned int uiRefCount;
 };
 
-extern void CombatObjectT_SaveGame_CombatObject_2(const void *self, BGSSaveGameBuffer *apSaveGameBuffer);
+extern void CombatObjectT_SaveGame_CombatSharedObject(const void *self, BGSSaveGameBuffer *apSaveGameBuffer);
 
 class CombatSuppressiveFireBehavior : public CombatSharedObject {
 public:
@@ -464,7 +466,7 @@ public:
 
 // src: PC_PDB_2019 0x1409b52f0
 void CombatSuppressiveFireBehavior::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
-  CombatObjectT_SaveGame_CombatObject_2(this, apSaveGameBuffer);
+  CombatObjectT_SaveGame_CombatSharedObject(this, apSaveGameBuffer);
   apSaveGameBuffer->SaveData(&ThreatLocation, sizeof(ThreatLocation));
   {
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor = hSuppressor;
@@ -484,10 +486,214 @@ void CombatSuppressiveFireBehavior::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer
 }
 }   // namespace ns_CombatSuppressiveFireBehavior_SaveGame
 
+// @f4 0x1409b6530
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_CombatTacticalUtilities_CheckPartnerMovement {
+// src: PC_PDB_2019 0x1409b6530 (the function name and its locals)
+// src: PDB 1.10.155 (class, members, methods, layouts and parameter names of the stand-in types; untouched ranges are gaps named by their offset)
+
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+class CombatBehaviorResource;
+class CombatBehaviorThread;
+class CombatController;
+class CombatBehaviorController;
+class CombatBlackboard;
+class Actor;
+class TESObjectREFR;
+
+// src: PDB 1.10.155 (the class template: the member, the constructors, the destructor, the assignment, the conversion, the dereference, Acquire and Release; the bodies as the game's own copies of the reference instance have them)
+template <class TObject>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
+    ~NiPointer() { Release(m_pObject); }
+
+    NiPointer& operator=(TObject* apObject)
+    {
+        if (m_pObject != apObject)
+        {
+            TObject* pOldObject = m_pObject;
+            m_pObject = Acquire(apObject);
+            Release(pOldObject);
+        }
+        return *this;
+    }
+
+    operator TObject*() const { return m_pObject; }
+    TObject* operator->() const { return m_pObject; }
+    TObject* getPtr() const { return m_pObject; }
+    bool operator!=(TObject* pObject) const { return m_pObject != pObject; }
+    bool operator==(TObject* pObject) const { return m_pObject == pObject; }
+
+protected:
+    TObject* Acquire(TObject* apObject)
+    {
+        if (apObject)
+            apObject->IncRefCount();
+        return apObject;
+    }
+
+    void Release(TObject* apObject)
+    {
+        if (apObject)
+            apObject->DecRefCount();
+    }
+
+    TObject* m_pObject;
+};
+
+// src: PDB 1.10.155 (the struct template, its members)
+template <class TFirst, class TSecond>
+struct BSTTuple
+{
+    TFirst First;
+    TSecond Second;
+};
+
+// src: PDB 1.10.155 (class over the kit's allocator and base, operator[] and GetLast)
+template <class TElement, class TArrayAllocator>
+class BSTArray : protected TArrayAllocator, public BSTArrayBase
+{
+public:
+    TElement& operator[](unsigned int auiIndex) { return static_cast<TElement*>(this->QBuffer())[auiIndex]; }
+    const TElement& operator[](unsigned int auiIndex) const { return static_cast<const TElement*>(this->QBuffer())[auiIndex]; }
+    TElement& GetLast() { return (*this)[this->size - 1]; }
+    const TElement& GetLast() const { return (*this)[this->size - 1]; }
+};
+
+// src: PDB 1.10.155 (class, members; the size, 0x18)
+class BGSWorldLocation
+{
+public:
+    NiPoint3 Point;          // 0x00
+    uint8_t unknown00c[0x4];
+    TESForm* pSpace;         // 0x10
+};
+
+// src: PDB 1.10.155 (class; the size, 0x50)
+class CombatBlackboard
+{
+public:
+    uint8_t unknown000[0x48];
+    unsigned int uiFlags;    // 0x48
+};
+
+// src: PDB 1.10.155 (base, member; the size, 0x58)
+class CombatBehaviorResource : public NiRefObject
+{
+public:
+    uint8_t unknown010[0x30];
+    BSTArray<BSTTuple<unsigned int, CombatBehaviorThread*>, BSTArrayHeapAllocator> ThreadArray;    // 0x40
+};
+
+// src: PDB 1.10.155 (class, GetResource with its parameters; the size, 0x78)
+class CombatBehaviorController
+{
+public:
+    bool GetResource(const BSFixedString& arResourceID, NiPointer<CombatBehaviorResource>& arspResource);
+
+    uint8_t unknown000[0x78];
+};
+
+// src: PDB 1.10.155 (class, members, CheckMovement with its parameters; the size, 0x190)
+class CombatController
+{
+public:
+    // CombatController::CheckMovement (src: PDB 1.10.155): the shared map has no name at this address.
+    bool CheckMovement(const BGSWorldLocation& arWorldLoc, float afRadius) const;
+
+    uint8_t unknown000[0x58];
+    CombatBlackboard* pCombatBlackboard;            // 0x58
+    CombatBehaviorController* pBehaviorController;  // 0x60
+    uint8_t unknown068[0x128];
+};
+
+// src: PDB 1.10.155 (base TESForm; the size, 0x110)
+class TESObjectREFR : public TESForm
+{
+public:
+    BGSWorldLocation GetWorldLocation() const;
+
+    uint8_t unknown020[0xf0];
+};
+
+// src: PDB 1.10.155 (base, members, the methods used; the size, 0x490)
+class Actor : public TESObjectREFR
+{
+public:
+    bool IsMobile() const;
+    unsigned char GetTraversalFlags() const;
+    unsigned char GetMobilityCrippled() const;
+
+    uint8_t unknown110[0x218];
+    CombatController* pCombatController;    // 0x328
+    uint8_t unknown330[0x160];
+};
+
+// src: PDB 1.10.155 (class; its size)
+class CombatTacticalUtilities
+{
+public:
+    static bool CheckPartnerMovement(Actor& arActor, Actor& arPartner);
+};
+
+extern unsigned int CombatBlackboardDisableMovementRequestFlag_uiFlag;
+extern BSFixedString CombatMovementResource;
+
+bool CombatTacticalUtilities::CheckPartnerMovement(Actor& arActor, Actor& arPartner)
+{
+    bool bResult = true;  // Q14: the running result, kept for the bytes (the PDB lists no such local); 279 B with it and without it (early returns), but without it the bytes differ from the first instruction
+    NiPointer<CombatBehaviorResource> spmovementResource;
+    if (arPartner.IsMobile())
+    {
+        if (arActor.GetTraversalFlags() == arPartner.GetTraversalFlags())
+        {
+            CombatController* pCombatController = arPartner.pCombatController;  // Q14: the partner's combat controller, kept for the bytes (the PDB lists no such local); 279 B with it, 276 B without
+            if (pCombatController->CheckMovement(arActor.GetWorldLocation(), 0.0f))
+            {
+                if (!arPartner.GetMobilityCrippled())
+                {
+                    if ((arPartner.pCombatController->pCombatBlackboard->uiFlags & CombatBlackboardDisableMovementRequestFlag_uiFlag) > 0)
+                        bResult = false;
+                    else if (arPartner.pCombatController->pBehaviorController->GetResource(CombatMovementResource, spmovementResource))
+                    {
+                        if (spmovementResource->ThreadArray.size != 0)
+                        {
+                            if (spmovementResource->ThreadArray.GetLast().First >= 1)
+                            {
+                                if (spmovementResource->ThreadArray.GetLast().First > 2)
+                                    bResult = false;
+                            }
+                            else
+                                bResult = false;
+                        }
+                        else
+                            bResult = false;
+                    }
+                }
+                else
+                    bResult = false;
+            }
+            else
+                bResult = false;
+        }
+        else
+            bResult = false;
+    }
+    else
+        bResult = false;
+    return bResult;
+}
+}   // namespace ns_CombatTacticalUtilities_CheckPartnerMovement
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+
 // @f4 0x1409b7a60
 namespace ns_CombatEventSource_IsRegistered_CombatSuppressiveFireRequest_CombatTacticalUtilities_2 {
 // CombatEventSource_IsRegistered_CombatSuppressiveFireRequest_CombatTacticalUtilities_2: under the object's spin lock, looks up the entry for the key in CombatEventT_CombatSuppressiveFireRequest_uiEventID and, when there is
-// one, returns what IsInArray_CombatController_2 says for its value and the argument; false otherwise. The shared BSSpinLock (scoped
+// one, returns what IsInArray_CombatDelegateBase says for its value and the argument; false otherwise. The shared BSSpinLock (scoped
 // lock and unlock after CommonLibF4's BSAutoLock); BSTScatterTable after CommonLibF4; the object, the table and the
 // value are private stand-ins.
 
@@ -524,12 +730,12 @@ private:
     BSSpinLock* lock;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);  // CalculateCRC32_32 (src: F4SE 0.6.23 GameUtilities.cpp)
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);  // CalculateCRC32_32 (src: F4SE 0.6.23 GameUtilities.cpp)
 
 inline uint32_t HashKey(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
@@ -584,7 +790,7 @@ class Argument;
 
 extern uint32_t CombatEventT_CombatSuppressiveFireRequest_uiEventID;
 
-bool IsInArray_CombatController_2(Value* value, Argument* argument);
+bool IsInArray_CombatDelegateBase(Value* value, Argument* argument);
 
 struct LockedTable
 {
@@ -602,7 +808,7 @@ bool LockedTable::CombatEventSource_IsRegistered_CombatSuppressiveFireRequest_Co
     uint32_t key = CombatEventT_CombatSuppressiveFireRequest_uiEventID;
     Value* value;
     if (table.GetAt(key, value))
-        result = IsInArray_CombatController_2(value, argument);
+        result = IsInArray_CombatDelegateBase(value, argument);
     return result;
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatSuppressiveFireRequest_CombatTacticalUtilities_2
@@ -613,11 +819,11 @@ struct Callback;
 struct CallbackTable;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
-void BSTArray_CopyTo_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384(void* list, void* array);
+void BSTArray_CopyTo_CombatDelegateBase(void* list, void* array);
 bool CombatEventSource_IsRegistered_CombatSuppressiveFireRequest_CombatTacticalUtilities(CallbackTable* table, Callback* callback);
 
 extern uint32_t CombatEventT_CombatSuppressiveFireRequest_uiEventID;
@@ -741,13 +947,13 @@ bool CombatEventSource_NotifyInternal_CombatSuppressiveFireRequest_CombatTactica
         uint32_t key = CombatEventT_CombatSuppressiveFireRequest_uiEventID;
         uint32_t stamp = table->stamp;
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
 
         TableLookup found = table->find(key, hash);
         if (found.found) {
             void* list = found.entry->value;
             CallbackArray callbacks;
-            BSTArray_CopyTo_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384(list, &callbacks);
+            BSTArray_CopyTo_CombatDelegateBase(list, &callbacks);
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];
@@ -768,11 +974,11 @@ struct Callback;
 struct CallbackTable;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
-void BSTArray_CopyTo_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384(void* list, void* array);
+void BSTArray_CopyTo_CombatDelegateBase(void* list, void* array);
 bool CombatEventSource_IsRegistered_CombatSuppressiveFireRequest_CombatTacticalUtilities_2(CallbackTable* table, Callback* callback);
 
 extern uint32_t CombatEventT_CombatSuppressiveFireRequest_uiEventID;
@@ -896,13 +1102,13 @@ bool CombatEventSource_NotifyInternal_CombatSuppressiveFireRequest_CombatTactica
         uint32_t key = CombatEventT_CombatSuppressiveFireRequest_uiEventID;
         uint32_t stamp = table->stamp;
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
 
         TableLookup found = table->find(key, hash);
         if (found.found) {
             void* list = found.entry->value;
             CallbackArray callbacks;
-            BSTArray_CopyTo_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384(list, &callbacks);
+            BSTArray_CopyTo_CombatDelegateBase(list, &callbacks);
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];

@@ -101,11 +101,11 @@ float NiPoint3::GetUnclampedZAngleFromVector() const
 
 // @f4 0x141b8fa80
 namespace ns_NiPoint3_InitSqrtTable {
-extern void* NiMalloc_u_int64(size_t bytes);
+extern void* NiMalloc_uint64(size_t bytes);
 
 unsigned* NiPoint3_InitSqrtTable()
 {
-    unsigned* table = static_cast<unsigned*>(NiMalloc_u_int64(256 * sizeof(unsigned)));
+    unsigned* table = static_cast<unsigned*>(NiMalloc_uint64(256 * sizeof(unsigned)));
     float sample;
     unsigned* bits = reinterpret_cast<unsigned*>(&sample);
     for (unsigned index = 0; index < 128; ++index) {

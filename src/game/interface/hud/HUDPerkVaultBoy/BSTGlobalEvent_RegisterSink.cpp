@@ -88,19 +88,19 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 };
 
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingPerkVaultBoyState > >::EventSource  // src: modding community (Buffout 4 PDB)
-BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingPerkVaultBoyState > >* BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoy_2(void* storage,
+BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingPerkVaultBoyState > >* BSTGlobalEvent_EventSource_ctor_ShowingPerkVaultBoyState(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingPerkVaultBoyState > >* BSTSingletonSDMBase_pinstanceS_204;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_103[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingPerkVaultBoyState > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingPerkVaultBoyState[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<BSTValueRequestEvent<ShowingPerkVaultBoyState > >(BSTEventSink<BSTValueRequestEvent<ShowingPerkVaultBoyState > >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_204) {
-        BSTSingletonSDMBase_pinstanceS_204 = BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoy_2(BSTSingletonSDMOpStaticBuffer_cBuffer_103, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState = BSTGlobalEvent_EventSource_ctor_ShowingPerkVaultBoyState(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingPerkVaultBoyState, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_204->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState->RegisterSink(sink);
 }

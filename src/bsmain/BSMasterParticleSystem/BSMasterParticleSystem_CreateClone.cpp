@@ -1,8 +1,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 // src: PC_PDB_2019 0x141cf9cb0
-extern __declspec(thread) int etMemContextS_2;
-struct MemoryCategory{int old;MemoryCategory():old(etMemContextS_2){etMemContextS_2=0x3b;}~MemoryCategory(){etMemContextS_2=old;}};
+extern __declspec(thread) int etMemContextS;
+struct MemoryCategory{int old;MemoryCategory():old(etMemContextS){etMemContextS=0x3b;}~MemoryCategory(){etMemContextS=old;}};
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void*MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 inline void*operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,16,true);}
 class NiCloningProcess;

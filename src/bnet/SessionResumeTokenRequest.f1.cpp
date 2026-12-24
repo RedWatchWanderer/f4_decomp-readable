@@ -30,7 +30,7 @@ struct BNetJsonVal {
     uint64_t f0;
     uint64_t f8;
     BNetJsonVal() : f0(0), f8(0) {}
-    BNetParsed bnet_JsonSubString_str_10() throw(...);
+    BNetParsed bnet_JsonSubString_str_40_1() throw(...);
 };
 
 struct BNetResponseData {
@@ -59,24 +59,24 @@ struct BNetHandler {
 };
 
 extern "C" {
-void bnet_HttpRequest_SetResponseInfo_26(BNetHandler* self, BNetHttpResponse* resp);
+void bnet_HttpRequest_SetResponseInfo_FixedString_40(BNetHandler* self, BNetHttpResponse* resp);
 uint32_t bnet_HttpResponse_GetCode(BNetHttpResponse* resp);
 uint64_t bnet_StatusCodeToUslError(uint32_t status, uint32_t sub);
 bool bnet_HttpResponse_HasError(BNetHttpResponse* resp);
 void* bnet_HttpResponse_GetData(BNetHttpResponse* resp);
 int bnet_ElementNode_GetString(void* json, const char* key, BNetJsonVal* outVal);
-void bnet_Callback_SetData_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(BNetResponseData* dst, const BNetParsed& src) throw(...);
-void bnet_impl_UniquePtrFactory_StaticCast_96(BNetResultPtr* out, BNetResponseData** src) throw(...);
+void bnet_Callback_SetData_FixedString_40(BNetResponseData* dst, const BNetParsed& src) throw(...);
+void bnet_impl_UniquePtrFactory_StaticCast_FixedString_40(BNetResultPtr* out, BNetResponseData** src) throw(...);
 }
 
 inline BNetResultPtr::BNetResultPtr(const BNetResultPtr& other) {
-    bnet_impl_UniquePtrFactory_StaticCast_96(this, (BNetResponseData**)&other);
+    bnet_impl_UniquePtrFactory_StaticCast_FixedString_40(this, (BNetResponseData**)&other);
 }
 
 // Parses a BNet JSON response payload, logs errors on failure, and stores the parsed object in the result holder.
 // src: reasoned name
 BNetResultPtr BNetHandler::HandleResponse(BNetHttpResponse* resp) {
-    bnet_HttpRequest_SetResponseInfo_26(this, resp);
+    bnet_HttpRequest_SetResponseInfo_FixedString_40(this, resp);
     uint32_t status = resp->statusCode;
     uint32_t sub = bnet_HttpResponse_GetCode(resp);
     uint64_t errCode = bnet_StatusCodeToUslError(status, sub);
@@ -91,7 +91,7 @@ BNetResultPtr BNetHandler::HandleResponse(BNetHttpResponse* resp) {
     }
 
     this->result->statusCode = errCode;
-    bnet_Callback_SetData_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(this->result, val.bnet_JsonSubString_str_10());
+    bnet_Callback_SetData_FixedString_40(this->result, val.bnet_JsonSubString_str_40_1());
     return *reinterpret_cast<BNetResultPtr*>(&this->result);
 }
 }   // namespace ns_bnet_SessionResumeTokenRequest_ApplyResponse

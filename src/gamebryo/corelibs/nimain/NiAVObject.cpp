@@ -11,6 +11,8 @@
 #include <stdint.h>
 #include <type_traits>
 #include "NiObject.h"
+#include <windows.h>
+#include <new>
 
 // @f4 0x141ba3730
 namespace ns_NiAVObject_CopyMembers {
@@ -106,7 +108,7 @@ struct NiPoint3
     float y;                     // +0x04
     float z;                     // +0x08
 
-    void NiPoint3_LoadBinary_NiStream(NiStream& kStream);
+    void NiPoint3_LoadBinary(NiStream& kStream);
 };
 
 struct NiMatrix3
@@ -201,7 +203,7 @@ void NiAVObject::LoadBinary(NiStream& kStream)
 
     m_uFlags.uiFlags = (m_uFlags.uiFlags & ~0xFFFFFFull) | (uiObjectFlags & 0xFFFFFF);
 
-    m_kLocal.kTranslate.NiPoint3_LoadBinary_NiStream(kStream);
+    m_kLocal.kTranslate.NiPoint3_LoadBinary(kStream);
     m_kLocal.kRot.NiMatrix3_LoadBinary(kStream);
 
     pIstr = kStream.m_pkIstr;
@@ -477,7 +479,7 @@ struct NiAVObject
 void __fastcall NiObjectNET_SaveBinary(NiAVObject *object, NiStream *stream);
 
 // NiPoint3::SaveBinary // src: PDB 1.10.155
-void __fastcall NiPoint3_SaveBinary_NiStream(NiPoint3 *point, NiStream *stream);
+void __fastcall NiPoint3_SaveBinary(NiPoint3 *point, NiStream *stream);
 
 // NiMatrix3::SaveBinary // src: PDB 1.10.155
 void __fastcall NiMatrix3_SaveBinary(NiMatrix3 *matrix, NiStream *stream);
@@ -491,7 +493,7 @@ void __fastcall NiAVObject_SaveBinary(NiAVObject *thisObj, NiStream *stream)
     NiBinaryStream *ostr = stream->m_pkOstr;
     ostr->m_uiAbsoluteCurrentPos += ((uint64_t (*)(NiBinaryStream *, const void *, uint32_t))((void **)ostr->vtbl)[0x30 / 8])(ostr, &uflags, 4u);
 
-    NiPoint3_SaveBinary_NiStream(&thisObj->m_kLocal.m_Translate, stream);
+    NiPoint3_SaveBinary(&thisObj->m_kLocal.m_Translate, stream);
     NiMatrix3_SaveBinary(&thisObj->m_kLocal.m_Rotate, stream);
 
     ostr = stream->m_pkOstr;
@@ -1293,7 +1295,7 @@ struct NiTransform {
     NiMatrix3 rotate;
     NiPoint3 translate;
     float scale;
-    NiTransform NiTransform_operator_mul_NiTransform(const NiTransform& rhs) const;
+    NiTransform NiTransform_operator_mul_BGSInteractionUtils(const NiTransform& rhs) const;
 };
 
 struct NiUpdateData {
@@ -1332,7 +1334,7 @@ void NiAVObject::UpdateWorldData(NiUpdateData* data) {
         if (inheritsParentTransform())
             world = parent->world;
         else
-            world = parent->world.NiTransform_operator_mul_NiTransform(local);
+            world = parent->world.NiTransform_operator_mul_BGSInteractionUtils(local);
     } else {
         world = local;
     }
@@ -2298,3 +2300,35 @@ __int64 NiPointer_NiCollisionObject_getPtr(const __int64* value)
     return *value;
 }
 }   // namespace ns_NiPointer_NiCollisionObject_getPtr
+
+// @f4 0x142aeec20
+namespace ns_init_NiAVObject_NullBoundS {
+extern float NiPoint3_ZERO;
+extern float NiPoint3_ZERO_y;
+extern float NiPoint3_ZERO_z;
+extern float NiAVObject_NullBoundS;
+extern float NiAVObject_NullBoundS_m_kCenter_y;
+extern float NiAVObject_NullBoundS_m_kCenter_z;
+
+void init_NiAVObject_NullBoundS()
+{
+    NiAVObject_NullBoundS = NiPoint3_ZERO;
+    NiAVObject_NullBoundS_m_kCenter_y = NiPoint3_ZERO_y;
+    NiAVObject_NullBoundS_m_kCenter_z = NiPoint3_ZERO_z;
+}
+}   // namespace ns_init_NiAVObject_NullBoundS
+
+// @f4 0x142aeec60
+namespace ns_init_NiAVObject_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiAVObject_ms_RTTI;
+extern TypeInfo NiObjectNET_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiAVObject type by name.  src: STRING "NiAVObject"
+void init_NiAVObject_ms_RTTI()
+{
+    NiRTTI_ctor(&NiAVObject_ms_RTTI, "NiAVObject", &NiObjectNET_ms_RTTI);
+}
+}   // namespace ns_init_NiAVObject_ms_RTTI

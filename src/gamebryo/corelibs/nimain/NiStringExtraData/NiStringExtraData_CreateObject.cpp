@@ -18,15 +18,15 @@ public:
 extern uint8_t NiStringExtraData_vftable;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
-uint8_t BSFixedString_ctor_void(uint8_t *);
-uint8_t NiExtraData_ctor_void(uint8_t *);
+uint8_t BSFixedString_ctor(uint8_t *);
+uint8_t NiExtraData_ctor(uint8_t *);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // src: PC_PDB_2019 0x141baa010
@@ -42,9 +42,9 @@ public:
     }
     self = ((uint8_t *)(((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false)));
     if (self != (uint8_t *)0x0) {
-        NiExtraData_ctor_void(self);
+        NiExtraData_ctor(self);
         *(uint8_t ***)self = (uint8_t **)(&NiStringExtraData_vftable);
-        BSFixedString_ctor_void((uint8_t *)(self + 0x18));
+        BSFixedString_ctor((uint8_t *)(self + 0x18));
         return (::NiObject *)((uint8_t *)self);
     }
     return (::NiObject *)((uint8_t *)0x0);

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x142321f90
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_MorphCharacter_2 {
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_AllocatorGH {
 // src: PC_PDB_2019 0x142321f90
 // Scaleform ArrayDataBase<Render::StrokeStyleType, AllocatorGH>::ResizeNoConstruct: shrinking destroys the dropped stroke styles
 // (last first) and gives memory back once under half the capacity; growing past the capacity reserves 25% extra;
@@ -88,4 +88,4 @@ void ArrayDataBase<StrokeStyle, AllocatorGH<StrokeStyle, 2>, ArrayDefaultPolicy>
     Size = newSize;
 }
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_MorphCharacter_2
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_AllocatorGH

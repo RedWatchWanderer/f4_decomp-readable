@@ -6,7 +6,7 @@
 #include <string.h>
 
 // @f4 0x14203e6d0
-namespace ns_Scaleform_HashSetBase_RemoveAlt_Scaleform_Thread {
+namespace ns_Scaleform_HashSetBase_RemoveAlt_Thread {
 namespace Scaleform
 {
     typedef uint64_t UPInt;
@@ -123,13 +123,13 @@ namespace Scaleform
         pTable->EntryCount--;
     }
 }
-}   // namespace ns_Scaleform_HashSetBase_RemoveAlt_Scaleform_Thread
+}   // namespace ns_Scaleform_HashSetBase_RemoveAlt_Thread
 
 // @f4 0x14203e7b0
-namespace ns_Scaleform_HashSetBase_add_void_Scaleform_Thread_u_int64 {
+namespace ns_Scaleform_HashSetBase_add_Thread {
 // src: PC_PDB_2019 0x14203e7b0
 
-extern void Scaleform_HashSetBase_setRawCapacity_SF_ThreadsWinAPI(void* self, void* out, unsigned long long newCap);
+extern void Scaleform_HashSetBase_setRawCapacity_Thread(void* self, void* out, unsigned long long newCap);
 
 struct Bucket {
     unsigned long long next;
@@ -147,12 +147,12 @@ struct Hash {
     Table* tab;
 };
 
-void fn_14203e7b0(Hash* self, void* out, unsigned long long* val, unsigned long long hash) {
+void LocalFn(Hash* self, void* out, unsigned long long* val, unsigned long long hash) {
     Table* t = self->tab;
     if (!t) {
-        Scaleform_HashSetBase_setRawCapacity_SF_ThreadsWinAPI(self, out, 8);
+        Scaleform_HashSetBase_setRawCapacity_Thread(self, out, 8);
     } else if (t->count * 5 > t->mask * 4 + 4) {
-        Scaleform_HashSetBase_setRawCapacity_SF_ThreadsWinAPI(self, out, t->mask * 2 + 2);
+        Scaleform_HashSetBase_setRawCapacity_Thread(self, out, t->mask * 2 + 2);
     }
     t = self->tab;
     hash &= t->mask;
@@ -199,7 +199,7 @@ void fn_14203e7b0(Hash* self, void* out, unsigned long long* val, unsigned long 
     b->key = hash;
     b->val = v;
 }
-}   // namespace ns_Scaleform_HashSetBase_add_void_Scaleform_Thread_u_int64
+}   // namespace ns_Scaleform_HashSetBase_add_Thread
 
 // @f4 0x14203e9b0
 namespace ns_Scaleform_Mutex_ctor {
@@ -211,8 +211,8 @@ extern "C" void Scaleform_Waitable_ctor(void* self, bool multiWait);  // Scalefo
 extern unsigned __int64 Scaleform_Memory_pGlobalHeap;
 
 // `vftable' of the Scaleform::Mutex / Scaleform::AcquireInterface subobject
-extern const unsigned char Scaleform_Mutex_vftable[];
-extern const unsigned char Scaleform_Mutex_vftable_2[];
+extern const unsigned char Scaleform_Mutex_vftable_Waitable[];
+extern const unsigned char Scaleform_Mutex_vftable_AcquireInterface[];
 
 // `vftable' of Scaleform::Mutex_AreadyLockedAcquireInterface
 extern const unsigned char Scaleform_Mutex_AreadyLockedAcquireInterface_vftable[];
@@ -300,8 +300,8 @@ Mutex::Mutex(bool recursive, bool multiWait)
 {
     Scaleform_Waitable_ctor(this, multiWait);
     // Q14: the two `vftable' pointers the constructor stores (for Scaleform::Mutex and for its AcquireInterface base).
-    this->Waitable::__vftable = Scaleform_Mutex_vftable;
-    this->AcquireInterface::__vftable = Scaleform_Mutex_vftable_2;
+    this->Waitable::__vftable = Scaleform_Mutex_vftable_Waitable;
+    this->AcquireInterface::__vftable = Scaleform_Mutex_vftable_AcquireInterface;
     pImpl = new MutexImpl(this, recursive);
 }
 
@@ -337,10 +337,10 @@ uint64_t Scaleform_MutexImpl_ctor(uint8_t* a0, uint64_t a1, uint8_t a2)
 }   // namespace ns_Scaleform_MutexImpl_ctor
 
 // @f4 0x14203eb20
-namespace ns_Scaleform_Thread_ctor_Scaleform_Thread_CreateParams {
+namespace ns_Scaleform_Thread_ctor_CreateParams {
 extern "C" {
-    extern uint8_t Scaleform_Thread_vftable[];
-    extern uint8_t Scaleform_Thread_vftable_2[];
+    extern uint8_t Scaleform_Thread_vftable_Waitable[];
+    extern uint8_t Scaleform_Thread_vftable_AcquireInterface[];
 }
 
 struct Object;
@@ -376,11 +376,11 @@ struct Source
 
 extern "C" void Scaleform_Waitable_ctor(Object* object, bool flag);
 
-Object* Scaleform_Thread_ctor_Scaleform_Thread_CreateParams(Object* object, const Source* source)
+Object* Scaleform_Thread_ctor_CreateParams(Object* object, const Source* source)
 {
     Scaleform_Waitable_ctor(object, true);
-    object->vptr = Scaleform_Thread_vftable;
-    object->unk18 = Scaleform_Thread_vftable_2;
+    object->vptr = Scaleform_Thread_vftable_Waitable;
+    object->unk18 = Scaleform_Thread_vftable_AcquireInterface;
     object->unk30;
     object->unk30;
     object->unk34;
@@ -403,12 +403,12 @@ Object* Scaleform_Thread_ctor_Scaleform_Thread_CreateParams(Object* object, cons
     }
     return object;
 }
-}   // namespace ns_Scaleform_Thread_ctor_Scaleform_Thread_CreateParams
+}   // namespace ns_Scaleform_Thread_ctor_CreateParams
 
 // @f4 0x14203ec60
-namespace ns_Scaleform_Thread_ctor_u_int64_int {
-extern uint8_t Scaleform_Thread_vftable[];
-extern uint8_t Scaleform_Thread_vftable_2[];
+namespace ns_Scaleform_Thread_ctor_uint64_int {
+extern uint8_t Scaleform_Thread_vftable_Waitable[];
+extern uint8_t Scaleform_Thread_vftable_AcquireInterface[];
 
 void Scaleform_Waitable_ctor(void* object, bool immediate, int kind);
 
@@ -430,11 +430,11 @@ struct FunctionObject
     uint32_t unk58;
 };
 
-FunctionObject* Scaleform_Thread_ctor_u_int64_int(FunctionObject* object, void* source, int kind)
+FunctionObject* Scaleform_Thread_ctor_uint64(FunctionObject* object, void* source, int kind)
 {
     Scaleform_Waitable_ctor(object, true, kind);
-    object->vtable = Scaleform_Thread_vftable;
-    object->secondaryVtable = Scaleform_Thread_vftable_2;
+    object->vtable = Scaleform_Thread_vftable_Waitable;
+    object->secondaryVtable = Scaleform_Thread_vftable_AcquireInterface;
     object->flags;
     object->flags;
     object->suspendCount;
@@ -451,7 +451,7 @@ FunctionObject* Scaleform_Thread_ctor_u_int64_int(FunctionObject* object, void* 
     object->priority = 3;
     return object;
 }
-}   // namespace ns_Scaleform_Thread_ctor_u_int64_int
+}   // namespace ns_Scaleform_Thread_ctor_uint64_int
 
 // @f4 0x14203ece0
 namespace ns_Scaleform_ThreadList_ctor {
@@ -545,7 +545,7 @@ void* Scaleform_WaitConditionImpl_ctor(Object* apArg1)
 }   // namespace ns_Scaleform_WaitConditionImpl_ctor
 
 // @f4 0x14203edc0
-namespace ns_Scaleform_HashSet_dtor_SF_ThreadsWinAPI {
+namespace ns_Scaleform_HashSet_dtor_Thread {
 struct Manager;
 
 class MemoryManager {
@@ -579,7 +579,7 @@ struct Table {
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_HashSet_dtor_SF_ThreadsWinAPI(Table** self)
+void Scaleform_HashSet_dtor_Thread(Table** self)
 {
     Table* table = *self;
     if (table) {
@@ -595,10 +595,10 @@ void Scaleform_HashSet_dtor_SF_ThreadsWinAPI(Table** self)
         *self = 0;
     }
 }
-}   // namespace ns_Scaleform_HashSet_dtor_SF_ThreadsWinAPI
+}   // namespace ns_Scaleform_HashSet_dtor_Thread
 
 // @f4 0x14203ee20
-namespace ns_Scaleform_HashSetBase_dtor_SF_ThreadsWinAPI {
+namespace ns_Scaleform_HashSetBase_dtor_Thread {
 struct Element
 {
     int64_t unknown000;
@@ -636,7 +636,7 @@ struct Allocator
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_HashSetBase_dtor_SF_ThreadsWinAPI(Object* object)
+void Scaleform_HashSetBase_dtor_Thread(Object* object)
 {
     if (object->buffer != NULL)
     {
@@ -651,14 +651,14 @@ void Scaleform_HashSetBase_dtor_SF_ThreadsWinAPI(Object* object)
         object->buffer = NULL;
     }
 }
-}   // namespace ns_Scaleform_HashSetBase_dtor_SF_ThreadsWinAPI
+}   // namespace ns_Scaleform_HashSetBase_dtor_Thread
 
 // @f4 0x14203ee80
 namespace ns_Scaleform_Mutex_dtor {
 extern "C" __declspec(dllimport) int CloseHandle(void *hObject);
 
-extern const unsigned char Scaleform_Mutex_vftable[];
-extern const unsigned char Scaleform_Mutex_vftable_2[];
+extern const unsigned char Scaleform_Mutex_vftable_Waitable[];
+extern const unsigned char Scaleform_Mutex_vftable_AcquireInterface[];
 extern const unsigned char Scaleform_AcquireInterface_vftable[];
 extern unsigned __int64 Scaleform_Memory_pGlobalHeap;
 
@@ -708,8 +708,8 @@ void Scaleform_Waitable_dtor(Scaleform__Waitable *pThis);
 void Scaleform__Mutex__dtor(Scaleform__Mutex *pThis) // src: PC_PDB_2019 0x14203ee80
 {
     Scaleform__MutexImpl *pImpl = pThis->pImpl;
-    pThis->vftable = (void *)Scaleform_Mutex_vftable;
-    pThis->AcquireInterface.pVtbl = (void *)Scaleform_Mutex_vftable_2;
+    pThis->vftable = (void *)Scaleform_Mutex_vftable_Waitable;
+    pThis->AcquireInterface.pVtbl = (void *)Scaleform_Mutex_vftable_AcquireInterface;
     if (pImpl != nullptr)
     {
         CloseHandle(pImpl->hHandle);
@@ -736,8 +736,8 @@ void Scaleform_MutexImpl_dtor(uint64_t *argument1)
 
 // @f4 0x14203ef30
 namespace ns_Scaleform_Thread_dtor {
-extern void* Scaleform_Thread_vftable;
-extern void* Scaleform_Thread_vftable_2;
+extern void* Scaleform_Thread_vftable_Waitable;
+extern void* Scaleform_Thread_vftable_AcquireInterface;
 extern void* Scaleform_AcquireInterface_vftable;
 extern void* imp_CloseHandle;
 void Scaleform_Waitable_dtor(void* object);
@@ -757,8 +757,8 @@ struct UnkObject {
 
 void Scaleform_Thread_dtor(UnkObject* object)
 {
-    object->vftable = &Scaleform_Thread_vftable;
-    object->vftable18 = &Scaleform_Thread_vftable_2;
+    object->vftable = &Scaleform_Thread_vftable_Waitable;
+    object->vftable18 = &Scaleform_Thread_vftable_AcquireInterface;
 
     HANDLE handle = object->handle;
     if (handle != 0) {
@@ -955,14 +955,14 @@ struct Object
 };
 
 extern unsigned char Scaleform_AcquireInterface_vftable[];
-void operator_delete_void(Object*, unsigned char);
+void operator_delete_BGSAIWorldLocation(Object*, unsigned char);
 
 void* Scaleform_Mutex_AreadyLockedAcquireInterface_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_AcquireInterface_vftable;
     if ((apArg2 & 1) != 0)
     {
-        operator_delete_void(apArg1, apArg2);
+        operator_delete_BGSAIWorldLocation(apArg1, apArg2);
     }
     return apArg1;
 }
@@ -1001,15 +1001,15 @@ struct Object2
 
 extern Object2* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_AcquireInterface_vftable[];
-extern unsigned char Scaleform_Thread_vftable[];
-extern unsigned char Scaleform_Thread_vftable_2[];
+extern unsigned char Scaleform_Thread_vftable_Waitable[];
+extern unsigned char Scaleform_Thread_vftable_AcquireInterface[];
 extern "C" __declspec(dllimport) void __stdcall CloseHandle(void*, int);
 void Scaleform_Waitable_dtor(void*);
 
 void* Scaleform_Thread_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
-    apArg1->m0 = Scaleform_Thread_vftable;
-    apArg1->m18 = Scaleform_Thread_vftable_2;
+    apArg1->m0 = Scaleform_Thread_vftable_Waitable;
+    apArg1->m18 = Scaleform_Thread_vftable_AcquireInterface;
     if (apArg1->m48 != 0)
     {
         CloseHandle(apArg1->m48, apArg2);
@@ -1124,7 +1124,7 @@ void Scaleform_Thread_CanAcquire(int64_t argument1)
 }   // namespace ns_Scaleform_Thread_CanAcquire
 
 // @f4 0x14203f480
-namespace ns_Scaleform_HashSetBase_CheckExpand_SF_ThreadsWinAPI {
+namespace ns_Scaleform_HashSetBase_CheckExpand_Thread {
 struct Data
 {
     uint64_t count;
@@ -1136,23 +1136,23 @@ struct Container
     Data* data;
 };
 
-void Scaleform_HashSetBase_setRawCapacity_SF_ThreadsWinAPI(Container* object, void* context, uint64_t size);
+void Scaleform_HashSetBase_setRawCapacity_Thread(Container* object, void* context, uint64_t size);
 
-void Scaleform_HashSetBase_CheckExpand_SF_ThreadsWinAPI(Container* object, void* context)
+void Scaleform_HashSetBase_CheckExpand_Thread(Container* object, void* context)
 {
     Data* data = object->data;
     if (data == NULL)
     {
-        Scaleform_HashSetBase_setRawCapacity_SF_ThreadsWinAPI(object, context, 8);
+        Scaleform_HashSetBase_setRawCapacity_Thread(object, context, 8);
         return;
     }
     uint64_t capacity = data->capacity;
     uint64_t count = data->count;
     if (count * 5 <= capacity * 4 + 4)
         return;
-    Scaleform_HashSetBase_setRawCapacity_SF_ThreadsWinAPI(object, context, capacity * 2 + 2);
+    Scaleform_HashSetBase_setRawCapacity_Thread(object, context, capacity * 2 + 2);
 }
-}   // namespace ns_Scaleform_HashSetBase_CheckExpand_SF_ThreadsWinAPI
+}   // namespace ns_Scaleform_HashSetBase_CheckExpand_Thread
 
 // @f4 0x14203f4d0
 namespace ns_Scaleform_Thread_CleanupSystemThread {
@@ -1182,7 +1182,7 @@ void Scaleform::Thread::CleanupSystemThread()
 }   // namespace ns_Scaleform_Thread_CleanupSystemThread
 
 // @f4 0x14203f500
-namespace ns_Scaleform_HashSetBase_Clear_SF_ThreadsWinAPI {
+namespace ns_Scaleform_HashSetBase_Clear_Thread {
 struct Element
 {
     int64_t unknown000;
@@ -1220,7 +1220,7 @@ struct Allocator
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_HashSetBase_Clear_SF_ThreadsWinAPI(Object* object)
+void Scaleform_HashSetBase_Clear_Thread(Object* object)
 {
     if (object->buffer != NULL)
     {
@@ -1235,7 +1235,7 @@ void Scaleform_HashSetBase_Clear_SF_ThreadsWinAPI(Object* object)
         object->buffer = NULL;
     }
 }
-}   // namespace ns_Scaleform_HashSetBase_Clear_SF_ThreadsWinAPI
+}   // namespace ns_Scaleform_HashSetBase_Clear_Thread
 
 // @f4 0x14203f5b0
 namespace ns_Scaleform_Mutex_DoLock {
@@ -1312,7 +1312,7 @@ void Scaleform_Thread_FinishAllThreads(void)
 }   // namespace ns_Scaleform_Thread_FinishAllThreads
 
 // @f4 0x14203f6a0
-namespace ns_Scaleform_ThreadList_FinishAllThreads_void {
+namespace ns_Scaleform_ThreadList_FinishAllThreads {
 namespace Scaleform {
 
 // Stand-in for the engine allocator; Free occupies vtable slot 12 (offset 0x60).
@@ -1370,7 +1370,7 @@ void Scaleform::ThreadList::FinishAllThreads()
         Scaleform_ThreadList_pRunningThreads = 0;
     }
 }
-}   // namespace ns_Scaleform_ThreadList_FinishAllThreads_void
+}   // namespace ns_Scaleform_ThreadList_FinishAllThreads
 
 // @f4 0x14203f7c0
 namespace ns_Scaleform_Mutex_GetAcquireInterface {
@@ -3279,7 +3279,7 @@ public:
 class ThreadSet_t {
 public:
     void* pTable;
-    __declspec(noalias) void Scaleform_HashSetBase_add_void_Scaleform_Thread_u_int64(void* pmemAddr, Thread* const& key, unsigned __int64 hashValue) throw();
+    __declspec(noalias) void Scaleform_HashSetBase_add_Thread(void* pmemAddr, Thread* const& key, unsigned __int64 hashValue) throw();
 };
 
 // src: PC_PDB_2019 (layout)
@@ -3295,14 +3295,14 @@ public:
 void ThreadList::addThread(Thread* pthread)
 {
     Mutex::Locker lock(&ThreadMutex);
-    ThreadSet.Scaleform_HashSetBase_add_void_Scaleform_Thread_u_int64(&ThreadSet, pthread, (reinterpret_cast<unsigned __int64>(pthread) >> 6) ^ reinterpret_cast<unsigned __int64>(pthread));
+    ThreadSet.Scaleform_HashSetBase_add_Thread(&ThreadSet, pthread, (reinterpret_cast<unsigned __int64>(pthread) >> 6) ^ reinterpret_cast<unsigned __int64>(pthread));
 }
 
 }
 }   // namespace ns_Scaleform_ThreadList_addThread
 
 // @f4 0x1420406c0
-namespace ns_Scaleform_ThreadList_finishAllThreads_SF_ThreadsWinAPI {
+namespace ns_Scaleform_ThreadList_finishAllThreads {
 namespace Scaleform {
 
 class Mutex;
@@ -3402,10 +3402,10 @@ void ThreadList::finishAllThreads() {
 }
 
 } // namespace Scaleform
-}   // namespace ns_Scaleform_ThreadList_finishAllThreads_SF_ThreadsWinAPI
+}   // namespace ns_Scaleform_ThreadList_finishAllThreads
 
 // @f4 0x1420407e0
-namespace ns_Scaleform_HashSetBase_setRawCapacity_SF_ThreadsWinAPI {
+namespace ns_Scaleform_HashSetBase_setRawCapacity_Thread {
 struct AllocInfo {
     uint32_t StatId;
 };
@@ -3643,4 +3643,4 @@ void TargetHashSet::setRawCapacity(void* pheapAddr, uint64_t newSize)
     pTable = newHash.pTable;
 }
 }
-}   // namespace ns_Scaleform_HashSetBase_setRawCapacity_SF_ThreadsWinAPI
+}   // namespace ns_Scaleform_HashSetBase_setRawCapacity_Thread

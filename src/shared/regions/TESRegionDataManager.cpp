@@ -23,12 +23,12 @@ TESRegionDataManager* TESRegionDataManager_ctor(TESRegionDataManager* self)
 
 // @f4 0x14028e050
 namespace ns_TESRegionDataManager_ConstructRegionData {
-extern __declspec(thread) uint32_t etMemContextS_2;                 // form type being loaded on this thread
+extern __declspec(thread) uint32_t etMemContextS;                 // form type being loaded on this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -71,7 +71,7 @@ public:
 class TESRegionDataSound : public TESRegionData
 {
 public:
-    TESRegionDataSound* TESRegionDataSound_ctor_void();                         // constructor (TESRegionDataSound::TESRegionDataSound), returns this
+    TESRegionDataSound* TESRegionDataSound_ctor();                         // constructor (TESRegionDataSound::TESRegionDataSound), returns this
 
     virtual bool Load(TESFile* file);                             // slot 8  src: reasoned name
 };
@@ -79,7 +79,7 @@ public:
 class TESRegionDataLandscape : public TESRegionData
 {
 public:
-    TESRegionDataLandscape* TESRegionDataLandscape_ctor_void();                     // constructor, returns this
+    TESRegionDataLandscape* TESRegionDataLandscape_ctor();                     // constructor, returns this
 
     virtual bool Load(TESFile* file);                             // slot 8  src: reasoned name
 };
@@ -87,7 +87,7 @@ public:
 class TESRegionDataGrass : public TESRegionData
 {
 public:
-    TESRegionDataGrass* TESRegionDataGrass_ctor_void();                         // constructor (TESRegionDataGrass::TESRegionDataGrass), returns this
+    TESRegionDataGrass* TESRegionDataGrass_ctor();                         // constructor (TESRegionDataGrass::TESRegionDataGrass), returns this
 
     virtual bool Load(TESFile* file);                             // slot 8  src: reasoned name
 };
@@ -95,7 +95,7 @@ public:
 class TESRegionDataWeather : public TESRegionData
 {
 public:
-    TESRegionDataWeather* TESRegionDataWeather_ctor_void();                       // constructor, returns this
+    TESRegionDataWeather* TESRegionDataWeather_ctor();                       // constructor, returns this
 
     virtual bool Load(TESFile* file, TESRegion* region);          // slot 8  src: reasoned name
 };
@@ -103,7 +103,7 @@ public:
 class TESRegionDataMap : public TESRegionData
 {
 public:
-    TESRegionDataMap* TESRegionDataMap_ctor_void();                           // constructor (TESRegionDataMap::TESRegionDataMap), returns this
+    TESRegionDataMap* TESRegionDataMap_ctor();                           // constructor (TESRegionDataMap::TESRegionDataMap), returns this
 
     bool TESRegionDataMap_LoadRegionDataMap(TESFile* file);                            // loads the RDMP map name
 };
@@ -138,31 +138,31 @@ TESRegionData* TESRegionDataManager::CreateData(uint32_t type)
     case 3: {
         void* memory = GetMemoryManager().Allocate(0x20, 0, false);
         if (memory)
-            data = static_cast<TESRegionDataWeather*>(memory)->TESRegionDataWeather_ctor_void();
+            data = static_cast<TESRegionDataWeather*>(memory)->TESRegionDataWeather_ctor();
         break;
     }
     case 4: {
         void* memory = GetMemoryManager().Allocate(0x18, 0, false);
         if (memory)
-            data = static_cast<TESRegionDataMap*>(memory)->TESRegionDataMap_ctor_void();
+            data = static_cast<TESRegionDataMap*>(memory)->TESRegionDataMap_ctor();
         break;
     }
     case 5: {
         void* memory = GetMemoryManager().Allocate(0x18, 0, false);
         if (memory)
-            data = static_cast<TESRegionDataLandscape*>(memory)->TESRegionDataLandscape_ctor_void();
+            data = static_cast<TESRegionDataLandscape*>(memory)->TESRegionDataLandscape_ctor();
         break;
     }
     case 6: {
         void* memory = GetMemoryManager().Allocate(0x18, 0, false);
         if (memory)
-            data = static_cast<TESRegionDataGrass*>(memory)->TESRegionDataGrass_ctor_void();
+            data = static_cast<TESRegionDataGrass*>(memory)->TESRegionDataGrass_ctor();
         break;
     }
     case 7: {
         void* memory = GetMemoryManager().Allocate(0x30, 0, false);
         if (memory)
-            data = static_cast<TESRegionDataSound*>(memory)->TESRegionDataSound_ctor_void();
+            data = static_cast<TESRegionDataSound*>(memory)->TESRegionDataSound_ctor();
         break;
     }
     }
@@ -416,12 +416,12 @@ public:
     bool GetChunkData(void* buffer, uint32_t size);              // reads the current chunk
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;                 // form type being loaded on this thread
+extern __declspec(thread) uint32_t etMemContextS;                 // form type being loaded on this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 

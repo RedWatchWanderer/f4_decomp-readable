@@ -87,10 +87,10 @@ public:
 };
 
 struct EventSmartPointer;
-extern EventSmartPointer* BSPointerHandleSmartPointer_scalar_deleting_dtor_Workshop(EventSmartPointer*, unsigned int);
+extern EventSmartPointer* BSPointerHandleSmartPointer_scalar_deleting_dtor_TESObjectREFR(EventSmartPointer*, unsigned int);
 
 struct EventSmartPointer {
-    ~EventSmartPointer() { BSPointerHandleSmartPointer_scalar_deleting_dtor_Workshop(this, 0); }
+    ~EventSmartPointer() { BSPointerHandleSmartPointer_scalar_deleting_dtor_TESObjectREFR(this, 0); }
     TESObjectREFR* pointer;
 };
 
@@ -415,32 +415,32 @@ struct RestartGraceCapture {
     bool operator()() const;
 };
 
-extern bool lambda_165293f3_operator_call(const ClearOldTargetCapture*);
-extern TargetSource lambda_80ecd673_operator_call(const CandidateSourceCapture*);
-extern bool lambda_fc4892b8_operator_call(const ReplaceTargetCapture*);
-extern bool lambda_52100ce3_operator_call(const RestartGraceCapture*);
-extern bool lambda_ede42fd1_operator_call(const ClearGraceCapture*);
-extern bool lambda_5dbb9043_operator_call(const ShowTargetCapture*);
+extern bool HUDTargetHealthModel_lambda_165293f3_operator_call(const ClearOldTargetCapture*);
+extern TargetSource HUDTargetHealthModel_lambda_80ecd673_operator_call(const CandidateSourceCapture*);
+extern bool HUDTargetHealthModel_lambda_fc4892b8_operator_call(const ReplaceTargetCapture*);
+extern bool HUDTargetHealthModel_lambda_52100ce3_operator_call(const RestartGraceCapture*);
+extern bool HUDTargetHealthModel_lambda_ede42fd1_operator_call(const ClearGraceCapture*);
+extern bool HUDTargetHealthModel_lambda_5dbb9043_operator_call(const ShowTargetCapture*);
 extern const BSFixedString& BSTCachedCalculation_lambda_db3130bb_operator_call(SelectedName*);
-extern float lambda_d21961f4_operator_call(const DisplayHealthCapture*);
-extern float lambda_3d413924_operator_call(const ActualHealthCapture*);
-extern bool lambda_f736af1e_operator_call(const DisplayHostilityCapture*);
+extern float HUDTargetHealthModel_lambda_d21961f4_operator_call(const DisplayHealthCapture*);
+extern float HUDTargetHealthModel_lambda_3d413924_operator_call(const ActualHealthCapture*);
+extern bool HUDTargetHealthModel_lambda_f736af1e_operator_call(const DisplayHostilityCapture*);
 extern const NiPointer<TESObjectREFR>& BSTCachedCalculation_lambda_bf069a7c_operator_call(SelectedRef*);
 extern Actor* GetAsActor_TESForm(TESObjectREFR*);
-extern bool lambda_c802a36f_operator_call(const SelectedActorCapture*);
+extern bool HUDTargetHealthModel_lambda_c802a36f_operator_call(const SelectedActorCapture*);
 extern uint64_t appTimer_uiLastTime;
 extern SettingT<GameSettingCollection> iEnemyHealthDisplayTime;
 
-inline bool ClearOldTargetCapture::operator()() const { return lambda_165293f3_operator_call(this); }
-inline TargetSource CandidateSourceCapture::operator()() const { return lambda_80ecd673_operator_call(this); }
-inline bool ReplaceTargetCapture::operator()() const { return lambda_fc4892b8_operator_call(this); }
+inline bool ClearOldTargetCapture::operator()() const { return HUDTargetHealthModel_lambda_165293f3_operator_call(this); }
+inline TargetSource CandidateSourceCapture::operator()() const { return HUDTargetHealthModel_lambda_80ecd673_operator_call(this); }
+inline bool ReplaceTargetCapture::operator()() const { return HUDTargetHealthModel_lambda_fc4892b8_operator_call(this); }
 inline Actor* SelectedRefCapture::operator()() const { return GetAsActor_TESForm(BSTCachedCalculation_lambda_bf069a7c_operator_call(ref).pointer); }
-inline bool ShowTargetCapture::operator()() const { return lambda_5dbb9043_operator_call(this); }
-inline bool DisplayHostilityCapture::operator()() const { return lambda_f736af1e_operator_call(this); }
-inline float DisplayHealthCapture::operator()() const { return lambda_d21961f4_operator_call(this); }
-inline float ActualHealthCapture::operator()() const { return lambda_3d413924_operator_call(this); }
-inline bool ClearGraceCapture::operator()() const { return lambda_ede42fd1_operator_call(this); }
-inline bool RestartGraceCapture::operator()() const { return lambda_52100ce3_operator_call(this); }
+inline bool ShowTargetCapture::operator()() const { return HUDTargetHealthModel_lambda_5dbb9043_operator_call(this); }
+inline bool DisplayHostilityCapture::operator()() const { return HUDTargetHealthModel_lambda_f736af1e_operator_call(this); }
+inline float DisplayHealthCapture::operator()() const { return HUDTargetHealthModel_lambda_d21961f4_operator_call(this); }
+inline float ActualHealthCapture::operator()() const { return HUDTargetHealthModel_lambda_3d413924_operator_call(this); }
+inline bool ClearGraceCapture::operator()() const { return HUDTargetHealthModel_lambda_ede42fd1_operator_call(this); }
+inline bool RestartGraceCapture::operator()() const { return HUDTargetHealthModel_lambda_52100ce3_operator_call(this); }
 
 class HUDTargetHealthModel {
 public:
@@ -564,7 +564,7 @@ void HUDTargetHealthModel::UpdateHUDModel()
         data.actualHealthPercent = actualHealth.evaluate();
         data.hostile = displayHostility.evaluate();
         data.legendary = ActorUtils::IsLegendaryNPC(*selectedActor.Get());
-        data.highLevel = lambda_c802a36f_operator_call(&highLevel.evaluate);
+        data.highLevel = HUDTargetHealthModel_lambda_c802a36f_operator_call(&highLevel.evaluate);
         displayEvent.SetValueIfDifferent(data);
     } else {
         target.Clear();
@@ -578,7 +578,7 @@ void HUDTargetHealthModel::UpdateHUDModel()
 #pragma pop_macro("DEFER")
 
 // @f4 0x140adac60
-namespace ns_lambda_ba986178_operator_call {
+namespace ns_HUDTargetHealthModel_lambda_ba986178_operator_call {
 template <uint32_t A, uint32_t B> class BSUntypedPointerHandle
 {
 public:
@@ -661,19 +661,19 @@ public:
 
 struct Closure
 {
-    NiPointer<TESObjectREFR> lambda_ba986178_operator_call() const;
+    NiPointer<TESObjectREFR> HUDTargetHealthModel_lambda_ba986178_operator_call() const;
     BSTCachedCalculation<HandleCalc>& rCachedHandle;
 };
 
 // <lambda_ba98617837fa1a780a8bad2ae1e3d4b8>::operator() (HUDTargetHealthModel.cpp; lambda closure stand-in)
-NiPointer<TESObjectREFR> Closure::lambda_ba986178_operator_call() const
+NiPointer<TESObjectREFR> Closure::HUDTargetHealthModel_lambda_ba986178_operator_call() const
 {
     ObjectRefHandle& hRef = rCachedHandle();
     NiPointer<TESObjectREFR> spRef;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRef, spRef);
     return spRef;
 }
-}   // namespace ns_lambda_ba986178_operator_call
+}   // namespace ns_HUDTargetHealthModel_lambda_ba986178_operator_call
 
 // @f4 0x140ade770
 namespace ns_BSTCachedCalculation_lambda_ab606b13_operator_call {

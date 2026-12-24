@@ -1,36 +1,141 @@
 // Functions of bnet/bnet in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <algorithm>
+#include <vector>
 #include <new>
 #include <stdint.h>
+#include <stdarg.h>
+#include <string.h>
+#include <string>
+#include <algorithm>
+#include <wchar.h>
+#include <stdio.h>
 #include <assert.h>
+#include <ctype.h>
+#include <windows.h>
 #include <intrin.h>
+#include <utility>
+#include "BSTArray.h"
+#include "BSSpinLock.h"
 #include <type_traits>
 #include <cstdint>
-#include <utility>
 #include "MemoryManager.h"
 #include <xmemory>
 #include <atomic>
 #include <memory>
 #include <chrono>
-#include <vector>
 #include <cstring>
-#include <stdarg.h>
-#include <string.h>
 #include <xutility>
-#include "BSSpinLock.h"
-#include "BSTArray.h"
+#include <cstdarg>
+#include <xmmintrin.h>
 #include <stdlib.h>
-#include <stdio.h>
-#include <wchar.h>
 #include <math.h>
 #include <stdexcept>
 #include <cassert>
-#include <bitset>
 #include <stddef.h>
-#include <cstdarg>
+#include <bitset>
+#include <Windows.h>
+#include <thr/xtimec.h>
+#include <random>
 #include <xmemory0>
-#include <ctype.h>
+
+// @f4 0x14259b490
+namespace ns_bnet_DefaultAssertHandler {
+uint64_t bnet_Logger_Log_bnet_BdkAssertLogT(uint32_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
+
+extern uint64_t bnet_Logger_s_logFct;
+extern uint32_t bnet_Logger_s_minSeverity;
+extern uint32_t bnet_Logger_s_maxDetail;
+extern unsigned char str_s_line_d_s_s[];
+
+uint8_t bnet_DefaultAssertHandler(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+{
+    const uint64_t value1 = bnet_Logger_s_logFct;
+    if (value1 == 0) {
+        return 0;
+    }
+    const uint32_t value2 = bnet_Logger_s_minSeverity;
+    if (static_cast<int32_t>(value2) > static_cast<int32_t>(6)) {
+        return 0;
+    }
+    const uint32_t value3 = bnet_Logger_s_maxDetail;
+    if (static_cast<int32_t>(value3) < static_cast<int32_t>(0)) {
+        return 0;
+    }
+    bnet_Logger_Log_bnet_BdkAssertLogT(6, reinterpret_cast<uintptr_t>(str_s_line_d_s_s), arg3, arg4, arg1, arg2);
+    return 0;
+}
+}   // namespace ns_bnet_DefaultAssertHandler
+
+// @f4 0x14259b540
+namespace ns_bnet_impl_OnAssertFail {
+extern "C" {
+    extern void* bnet_s_assertFct;
+}
+
+extern "C" void bnet_impl_OnAssertFail()
+{
+    void* func_ptr = bnet_s_assertFct;
+
+    if (func_ptr != nullptr)
+    {
+        void (*target_func)() = (void (*)())func_ptr;
+        target_func();
+    }
+}
+}   // namespace ns_bnet_impl_OnAssertFail
+
+// @f4 0x14259b5e0
+namespace ns_bnet_impl_implCompare_char_uint64 {
+int bnet_impl_implCompare_char_uint64(const void* first, const void* second, uint64_t length)
+{
+    if (length == 0)
+        return 0;
+
+    return memcmp(first, second, length);
+}
+}   // namespace ns_bnet_impl_implCompare_char_uint64
+
+// @f4 0x14259b5f0
+namespace ns_bnet_impl_implCompare_wchar_t {
+int bnet_impl_implCompare_wchar_t(const wchar_t* a, const wchar_t* b)
+{
+    typedef std::char_traits<wchar_t> Traits;
+    size_t lenA = Traits::length(a) + 1;
+    size_t lenB = Traits::length(b) + 1;
+    return Traits::compare(a, b, (std::min)(lenA, lenB));
+}
+}   // namespace ns_bnet_impl_implCompare_wchar_t
+
+// @f4 0x14259b690
+namespace ns_bnet_impl_implCompare_wchar_t_uint64 {
+int bnet_impl_implCompare_wchar_t_uint64(const wchar_t* a, const wchar_t* b, unsigned __int64 c)
+{
+    const wchar_t* p = a;
+    if (c == 0)
+    {
+        return 0;
+    }
+
+    while (c > 0)
+    {
+        if (*p != *b)
+        {
+            int result = 1;
+            unsigned int other = -1;
+            if (*p < *b)
+            {
+                result = (int)other;
+                other = 1;
+            }
+            return result;
+        }
+        p++;
+        b++;
+        c--;
+    }
+    return 0;
+}
+}   // namespace ns_bnet_impl_implCompare_wchar_t_uint64
 
 // @f4 0x1425abaa0
 namespace ns_bnet_CountryEnumToString {
@@ -281,7 +386,7 @@ const char* bnet_CountryEnumToString(int region) {
 
 // @f4 0x1425ac760
 namespace ns_bnet_Search {
-extern "C" int bnet_impl_StringUtil_Compare_char_char(char const*, char const*);
+extern "C" int bnet_impl_StringUtil_Compare_char(char const*, char const*);
 
 namespace bnet {
 enum Country {
@@ -303,10 +408,10 @@ struct FixedVector {
 
 struct Compare {
     bool operator()(const StringCountryPair& a, char const* b) const {
-        return bnet_impl_StringUtil_Compare_char_char(a.first, b) < 0;
+        return bnet_impl_StringUtil_Compare_char(a.first, b) < 0;
     }
     bool operator()(char const* a, const StringCountryPair& b) const {
-        return bnet_impl_StringUtil_Compare_char_char(a, b.first) < 0;
+        return bnet_impl_StringUtil_Compare_char(a, b.first) < 0;
     }
 };
 }
@@ -357,7 +462,7 @@ extern "C" const char str_Portuguese_Brazil[];
 extern "C" const char str_Russian[];
 extern "C" const char str_Spanish[];
 extern "C" const char str_Turkish[];
-extern "C" const char string_2[];
+extern "C" const char str_empty[];
 
 extern "C" const char* bnet_LanguageEnumToPrettyString(int32_t index)
 {
@@ -377,7 +482,7 @@ extern "C" const char* bnet_LanguageEnumToPrettyString(int32_t index)
     case 12: return str_Russian;
     case 13: return str_Spanish;
     case 14: return str_Turkish;
-    default: return string_2;
+    default: return str_empty;
     }
 }
 }   // namespace ns_bnet_LanguageEnumToPrettyString
@@ -395,7 +500,7 @@ extern const char bnet_LanguageEnumToString_data_8[];
 extern const char bnet_LanguageEnumToString_data_9[];
 extern const char bnet_LanguageEnumToString_data_10[];
 extern const char bnet_LanguageEnumToString_data_11[];
-extern const char string_2[];
+extern const char str_empty[];
 
 const char* bnet_LanguageEnumToString(int language)
 {
@@ -415,14 +520,14 @@ const char* bnet_LanguageEnumToString(int language)
     case 12: return bnet_LanguageEnumToString_data_9;
     case 13: return bnet_LanguageEnumToString_data_10;
     case 14: return bnet_LanguageEnumToString_data_11;
-    default: return string_2;
+    default: return str_empty;
     }
 }
 }   // namespace ns_bnet_LanguageEnumToString
 
 // @f4 0x1425acda0
 namespace ns_bnet_LanguageStringToEnum {
-extern int bnet_impl_StringUtil_AsciiCaseCompare_char_char(const char* left, const char* right);
+extern int bnet_impl_StringUtil_AsciiCaseCompare(const char* left, const char* right);
 
 enum class Language
 {
@@ -446,39 +551,61 @@ enum class Language
 
 Language bnet_LanguageStringToEnum(const char* name)
 {
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "zh-CN") == 0 || bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "Chinese, Simplified") == 0)
+    if (bnet_impl_StringUtil_AsciiCaseCompare(name, "zh-CN") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "Chinese, Simplified") == 0)
         return Language::ChineseSimplified;
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "zh-TW") == 0 || bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "Chinese, Traditional") == 0)
+    if (bnet_impl_StringUtil_AsciiCaseCompare(name, "zh-TW") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "Chinese, Traditional") == 0)
         return Language::ChineseTraditional;
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "en") == 0 || bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "English") == 0)
+    if (bnet_impl_StringUtil_AsciiCaseCompare(name, "en") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "English") == 0)
         return Language::English;
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "fr") == 0 || bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "French") == 0)
+    if (bnet_impl_StringUtil_AsciiCaseCompare(name, "fr") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "French") == 0)
         return Language::French;
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "de") == 0 || bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "German") == 0)
+    if (bnet_impl_StringUtil_AsciiCaseCompare(name, "de") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "German") == 0)
         return Language::German;
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "it") == 0 || bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "Italian") == 0)
+    if (bnet_impl_StringUtil_AsciiCaseCompare(name, "it") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "Italian") == 0)
         return Language::Italian;
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "ja") == 0 || bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "Japanese") == 0)
+    if (bnet_impl_StringUtil_AsciiCaseCompare(name, "ja") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "Japanese") == 0)
         return Language::Japanese;
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "ko") == 0 || bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "Korean") == 0)
+    if (bnet_impl_StringUtil_AsciiCaseCompare(name, "ko") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "Korean") == 0)
         return Language::Korean;
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "es-419") == 0 || bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "Latin American Spanish") == 0)
+    if (bnet_impl_StringUtil_AsciiCaseCompare(name, "es-419") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "Latin American Spanish") == 0)
         return Language::LatinAmericanSpanish;
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "pl") == 0 || bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "Polish") == 0)
+    if (bnet_impl_StringUtil_AsciiCaseCompare(name, "pl") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "Polish") == 0)
         return Language::Polish;
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "pt") == 0 || bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "Portuguese") == 0)
+    if (bnet_impl_StringUtil_AsciiCaseCompare(name, "pt") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "Portuguese") == 0)
         return Language::Portuguese;
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "pt-BR") == 0 || bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "Portuguese-Brazil") == 0)
+    if (bnet_impl_StringUtil_AsciiCaseCompare(name, "pt-BR") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "Portuguese-Brazil") == 0)
         return Language::BrazilianPortuguese;
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "ru") == 0 || bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "Russian") == 0)
+    if (bnet_impl_StringUtil_AsciiCaseCompare(name, "ru") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "Russian") == 0)
         return Language::Russian;
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "es") == 0 || bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "Spanish") == 0)
+    if (bnet_impl_StringUtil_AsciiCaseCompare(name, "es") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "Spanish") == 0)
         return Language::Spanish;
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "tr") == 0 || bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "Turkish") == 0)
+    if (bnet_impl_StringUtil_AsciiCaseCompare(name, "tr") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "Turkish") == 0)
         return Language::Turkish;
     return Language::Unknown;
 }
 }   // namespace ns_bnet_LanguageStringToEnum
+
+// @f4 0x1425ad1f0
+namespace ns_bnet_NameToCode {
+extern void* bnet_NAMES[8];
+extern int bnet_impl_StringUtil_Compare_char(void*, void*);
+
+// Stand-in (Q5 flagged until include/ has the class).
+class Cls {
+public:
+    uint8_t bnet_NameToCode();
+};
+
+uint8_t Cls::bnet_NameToCode()
+{
+    for (uint8_t i = 0; i < 8; ++i) {
+        if (bnet_impl_StringUtil_Compare_char(bnet_NAMES[i], this) != 0) {
+            return i;
+        }
+    }
+    return 8;
+}
+}   // namespace ns_bnet_NameToCode
 
 // @f4 0x1425afe90
 namespace ns_bnet_UniquePtr_bnet_Job_scalar_deleting_dtor {
@@ -507,13 +634,13 @@ void* Callback::bnet_UniquePtr_bnet_Job_scalar_deleting_dtor(uint32_t flags)
 // @f4 0x1425afed0
 namespace ns_bnet_EmptyTerminationCB_scalar_deleting_dtor {
 extern const void* const bnet_BaseCallback_vftable[];
-void operator_delete_void(void* storage);
+void operator_delete_BGSAIWorldLocation(void* storage);
 
 // src: RTTI bnetEmptyTerminationCB; REASONED destroys the object and conditionally releases its storage.
 void* DeletebnetEmptyTerminationCB(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = bnet_BaseCallback_vftable;
     if (flags & 1) {
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     }
     return object;
 }
@@ -596,7 +723,7 @@ uint32_t bnet_GetDefaultPlatform()
 // @f4 0x1425de660
 namespace ns_bnet_MakeCallback_lambda_bcae189c {
 // Virtual table of the callback wrapper (bnet::CallbackWrapper<...>::vftable).
-extern const unsigned char bnet_CallbackWrapper_vftable_3[];
+extern const unsigned char bnet_CallbackWrapper_vftable_lambda_bcae189c[];
 
 typedef volatile int64_t vint64;
 typedef volatile uint8_t vuint8;
@@ -635,7 +762,7 @@ CallbackObject* bnet_MakeCallback_lambda_bcae189c(CallbackObject* self, const vo
     self->field240 = 0;
     self->field248 = 0;
     vl.count = 0;
-    self->vtable = bnet_CallbackWrapper_vftable_3;
+    self->vtable = bnet_CallbackWrapper_vftable_lambda_bcae189c;
     return self;
 }
 }   // namespace ns_bnet_MakeCallback_lambda_bcae189c
@@ -643,7 +770,7 @@ CallbackObject* bnet_MakeCallback_lambda_bcae189c(CallbackObject* self, const vo
 // @f4 0x1425de6b0
 namespace ns_bnet_MakeCallback_lambda_c211967a {
 // Virtual table of the callback wrapper (bnet::CallbackWrapper<...>::vftable).
-extern const unsigned char bnet_CallbackWrapper_vftable_2[];
+extern const unsigned char bnet_CallbackWrapper_vftable_lambda_c211967a[];
 
 typedef volatile int64_t vint64;
 typedef volatile uint8_t vuint8;
@@ -682,100 +809,100 @@ CallbackObject* bnet_MakeCallback_lambda_c211967a(CallbackObject* self, const vo
     self->field240 = 0;
     self->field248 = 0;
     vl.count = 0;
-    self->vtable = bnet_CallbackWrapper_vftable_2;
+    self->vtable = bnet_CallbackWrapper_vftable_lambda_c211967a;
     return self;
 }
 }   // namespace ns_bnet_MakeCallback_lambda_c211967a
 
 // @f4 0x1425df730
-namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor {
+namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_bcae189c {
 extern const void* const bnet_BaseCallback_vftable[];
-void operator_delete_void(void* storage);
+void operator_delete_BGSAIWorldLocation(void* storage);
 
 // src: RTTI CallbackWrapper; REASONED destroys the object and conditionally releases its storage.
 void* DeleteCallbackWrapper(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = bnet_BaseCallback_vftable;
     if (flags & 1) {
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     }
     return object;
 }
-}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor
+}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_bcae189c
 
 // @f4 0x1425df760
-namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_2 {
+namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_c211967a {
 struct DispatchReleaser { const void* dispatch; };
 extern const char bnet_BaseCallback_vftable[];
-void operator_delete_void(DispatchReleaser* self);
+void operator_delete_BGSAIWorldLocation(DispatchReleaser* self);
 
-DispatchReleaser* bnet_CallbackWrapper_scalar_deleting_dtor(DispatchReleaser* self, uint32_t flags)
+DispatchReleaser* bnet_CallbackWrapper_scalar_deleting_dtor_lambda_c211967a(DispatchReleaser* self, uint32_t flags)
 {
     self->dispatch = bnet_BaseCallback_vftable;
     if ((flags & 1) != 0) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
-}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_2
+}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_c211967a
 
 // @f4 0x1425e9800
-namespace ns_bnet_ConfigurationEntryPool_scalar_deleting_dtor {
+namespace ns_bnet_ConfigurationEntryPool_scalar_deleting_dtor_ConfigurationEntryBoolean {
 // Reference: saved FNV deleting-destructor definitions and reviewed target family. Reference concrete class names are not target identities.
 // Each target has an address-specific symbol; vtable and direct-call displacements verified against the pinned private image.
 void FreeDefaultAlignedAllocation(void*);
 // src: original vtable symbols bnet::_impl::IPool and bnet::IDynamicVariableDeleter.
 extern const unsigned char bnet_impl_IPool_vftable[],bnet_IDynamicVariableDeleter_vftable[];
-struct Object {const void* vtable0;const void* vtable8;Object* bnet_ConfigurationEntryPool_scalar_deleting_dtor(unsigned);};
-Object* Object::bnet_ConfigurationEntryPool_scalar_deleting_dtor(unsigned flags){vtable8=bnet_impl_IPool_vftable;vtable0=bnet_IDynamicVariableDeleter_vftable;if(flags&1)FreeDefaultAlignedAllocation(this);return this;}
-}   // namespace ns_bnet_ConfigurationEntryPool_scalar_deleting_dtor
+struct Object {const void* vtable0;const void* vtable8;Object* bnet_ConfigurationEntryPool_scalar_deleting_dtor_ConfigurationEntryBoolean(unsigned);};
+Object* Object::bnet_ConfigurationEntryPool_scalar_deleting_dtor_ConfigurationEntryBoolean(unsigned flags){vtable8=bnet_impl_IPool_vftable;vtable0=bnet_IDynamicVariableDeleter_vftable;if(flags&1)FreeDefaultAlignedAllocation(this);return this;}
+}   // namespace ns_bnet_ConfigurationEntryPool_scalar_deleting_dtor_ConfigurationEntryBoolean
 
 // @f4 0x1425e9840
-namespace ns_bnet_ConfigurationEntryPool_scalar_deleting_dtor_2 {
+namespace ns_bnet_ConfigurationEntryPool_scalar_deleting_dtor_ConfigurationEntryFloat {
 // Reference: saved FNV deleting-destructor definitions and reviewed target family. Reference concrete class names are not target identities.
 // Each target has an address-specific symbol; vtable and direct-call displacements verified against the pinned private image.
 void FreeDefaultAlignedAllocation(void*);
 // src: original vtable symbols bnet::_impl::IPool and bnet::IDynamicVariableDeleter.
 extern const unsigned char bnet_impl_IPool_vftable[],bnet_IDynamicVariableDeleter_vftable[];
-struct Object {const void* vtable0;const void* vtable8;Object* bnet_ConfigurationEntryPool_scalar_deleting_dtor_2(unsigned);};
-Object* Object::bnet_ConfigurationEntryPool_scalar_deleting_dtor_2(unsigned flags){vtable8=bnet_impl_IPool_vftable;vtable0=bnet_IDynamicVariableDeleter_vftable;if(flags&1)FreeDefaultAlignedAllocation(this);return this;}
-}   // namespace ns_bnet_ConfigurationEntryPool_scalar_deleting_dtor_2
+struct Object {const void* vtable0;const void* vtable8;Object* bnet_ConfigurationEntryPool_scalar_deleting_dtor_ConfigurationEntryFloat(unsigned);};
+Object* Object::bnet_ConfigurationEntryPool_scalar_deleting_dtor_ConfigurationEntryFloat(unsigned flags){vtable8=bnet_impl_IPool_vftable;vtable0=bnet_IDynamicVariableDeleter_vftable;if(flags&1)FreeDefaultAlignedAllocation(this);return this;}
+}   // namespace ns_bnet_ConfigurationEntryPool_scalar_deleting_dtor_ConfigurationEntryFloat
 
 // @f4 0x1425e9880
-namespace ns_bnet_ConfigurationEntryPool_scalar_deleting_dtor_3 {
+namespace ns_bnet_ConfigurationEntryPool_scalar_deleting_dtor_ConfigurationEntryInteger {
 // Reference: saved FNV deleting-destructor definitions and reviewed target family. Reference concrete class names are not target identities.
 // Each target has an address-specific symbol; vtable and direct-call displacements verified against the pinned private image.
 void FreeDefaultAlignedAllocation(void*);
 // src: original vtable symbols bnet::_impl::IPool and bnet::IDynamicVariableDeleter.
 extern const unsigned char bnet_impl_IPool_vftable[],bnet_IDynamicVariableDeleter_vftable[];
-struct Object {const void* vtable0;const void* vtable8;Object* bnet_ConfigurationEntryPool_scalar_deleting_dtor_3(unsigned);};
-Object* Object::bnet_ConfigurationEntryPool_scalar_deleting_dtor_3(unsigned flags){vtable8=bnet_impl_IPool_vftable;vtable0=bnet_IDynamicVariableDeleter_vftable;if(flags&1)FreeDefaultAlignedAllocation(this);return this;}
-}   // namespace ns_bnet_ConfigurationEntryPool_scalar_deleting_dtor_3
+struct Object {const void* vtable0;const void* vtable8;Object* bnet_ConfigurationEntryPool_scalar_deleting_dtor_ConfigurationEntryInteger(unsigned);};
+Object* Object::bnet_ConfigurationEntryPool_scalar_deleting_dtor_ConfigurationEntryInteger(unsigned flags){vtable8=bnet_impl_IPool_vftable;vtable0=bnet_IDynamicVariableDeleter_vftable;if(flags&1)FreeDefaultAlignedAllocation(this);return this;}
+}   // namespace ns_bnet_ConfigurationEntryPool_scalar_deleting_dtor_ConfigurationEntryInteger
 
 // @f4 0x1425e98c0
-namespace ns_bnet_ConfigurationEntryPool_scalar_deleting_dtor_4 {
+namespace ns_bnet_ConfigurationEntryPool_scalar_deleting_dtor_ConfigurationEntryLong {
 // Reference: saved FNV deleting-destructor definitions and reviewed target family. Reference concrete class names are not target identities.
 // Each target has an address-specific symbol; vtable and direct-call displacements verified against the pinned private image.
 void FreeDefaultAlignedAllocation(void*);
 // src: original vtable symbols bnet::_impl::IPool and bnet::IDynamicVariableDeleter.
 extern const unsigned char bnet_impl_IPool_vftable[],bnet_IDynamicVariableDeleter_vftable[];
-struct Object {const void* vtable0;const void* vtable8;Object* bnet_ConfigurationEntryPool_scalar_deleting_dtor_4(unsigned);};
-Object* Object::bnet_ConfigurationEntryPool_scalar_deleting_dtor_4(unsigned flags){vtable8=bnet_impl_IPool_vftable;vtable0=bnet_IDynamicVariableDeleter_vftable;if(flags&1)FreeDefaultAlignedAllocation(this);return this;}
-}   // namespace ns_bnet_ConfigurationEntryPool_scalar_deleting_dtor_4
+struct Object {const void* vtable0;const void* vtable8;Object* bnet_ConfigurationEntryPool_scalar_deleting_dtor_ConfigurationEntryLong(unsigned);};
+Object* Object::bnet_ConfigurationEntryPool_scalar_deleting_dtor_ConfigurationEntryLong(unsigned flags){vtable8=bnet_impl_IPool_vftable;vtable0=bnet_IDynamicVariableDeleter_vftable;if(flags&1)FreeDefaultAlignedAllocation(this);return this;}
+}   // namespace ns_bnet_ConfigurationEntryPool_scalar_deleting_dtor_ConfigurationEntryLong
 
 // @f4 0x1425e9900
-namespace ns_bnet_ConfigurationEntryPool_scalar_deleting_dtor_5 {
+namespace ns_bnet_ConfigurationEntryPool_scalar_deleting_dtor_ConfigurationEntryString {
 // Reference: saved FNV deleting-destructor definitions and reviewed target family. Reference concrete class names are not target identities.
 // Each target has an address-specific symbol; vtable and direct-call displacements verified against the pinned private image.
 void FreeDefaultAlignedAllocation(void*);
 // src: original vtable symbols bnet::_impl::IPool and bnet::IDynamicVariableDeleter.
 extern const unsigned char bnet_impl_IPool_vftable[],bnet_IDynamicVariableDeleter_vftable[];
-struct Object {const void* vtable0;const void* vtable8;Object* bnet_ConfigurationEntryPool_scalar_deleting_dtor_5(unsigned);};
-Object* Object::bnet_ConfigurationEntryPool_scalar_deleting_dtor_5(unsigned flags){vtable8=bnet_impl_IPool_vftable;vtable0=bnet_IDynamicVariableDeleter_vftable;if(flags&1)FreeDefaultAlignedAllocation(this);return this;}
-}   // namespace ns_bnet_ConfigurationEntryPool_scalar_deleting_dtor_5
+struct Object {const void* vtable0;const void* vtable8;Object* bnet_ConfigurationEntryPool_scalar_deleting_dtor_ConfigurationEntryString(unsigned);};
+Object* Object::bnet_ConfigurationEntryPool_scalar_deleting_dtor_ConfigurationEntryString(unsigned flags){vtable8=bnet_impl_IPool_vftable;vtable0=bnet_IDynamicVariableDeleter_vftable;if(flags&1)FreeDefaultAlignedAllocation(this);return this;}
+}   // namespace ns_bnet_ConfigurationEntryPool_scalar_deleting_dtor_ConfigurationEntryString
 
 // @f4 0x1425e9940
 namespace ns_bnet_impl_FixedPool_432_50_scalar_deleting_dtor {
-void operator_delete_void(void *object);
+void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *bnet_impl_IPool_vftable;
 
@@ -788,7 +915,7 @@ UnkObject *bnet_impl_FixedPool_432_50_scalar_deleting_dtor(UnkObject *object, un
 {
     object->vftable = &bnet_impl_IPool_vftable;
     if (flags & 1)
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     return object;
 }
 }   // namespace ns_bnet_impl_FixedPool_432_50_scalar_deleting_dtor
@@ -797,13 +924,13 @@ UnkObject *bnet_impl_FixedPool_432_50_scalar_deleting_dtor(UnkObject *object, un
 namespace ns_bnet_impl_FixedPool_152_50_scalar_deleting_dtor {
 struct DispatchReleaser { const void* dispatch; };
 extern const char bnet_impl_IPool_vftable[];
-void operator_delete_void(DispatchReleaser* self);
+void operator_delete_BGSAIWorldLocation(DispatchReleaser* self);
 
 DispatchReleaser* bnet_impl_FixedPool_152_50_scalar_deleting_dtor(DispatchReleaser* self, uint32_t flags)
 {
     self->dispatch = bnet_impl_IPool_vftable;
     if ((flags & 1) != 0) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
@@ -954,13 +1081,13 @@ namespace bnet
 namespace ns_bnet_IDynamicVariableDeleter_scalar_deleting_dtor {
 struct DispatchReleaser { const void* dispatch; };
 extern const char bnet_IDynamicVariableDeleter_vftable[];
-void operator_delete_void(DispatchReleaser* self);
+void operator_delete_BGSAIWorldLocation(DispatchReleaser* self);
 
 DispatchReleaser* bnet_IDynamicVariableDeleter_scalar_deleting_dtor(DispatchReleaser* self, uint32_t flags)
 {
     self->dispatch = bnet_IDynamicVariableDeleter_vftable;
     if ((flags & 1) != 0) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
@@ -970,13 +1097,13 @@ DispatchReleaser* bnet_IDynamicVariableDeleter_scalar_deleting_dtor(DispatchRele
 namespace ns_bnet_impl_IPool_scalar_deleting_dtor {
 struct DispatchReleaser { const void* dispatch; };
 extern const char bnet_impl_IPool_vftable[];
-void operator_delete_void(DispatchReleaser* self);
+void operator_delete_BGSAIWorldLocation(DispatchReleaser* self);
 
 DispatchReleaser* bnet_impl_IPool_scalar_deleting_dtor(DispatchReleaser* self, uint32_t flags)
 {
     self->dispatch = bnet_impl_IPool_vftable;
     if ((flags & 1) != 0) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
@@ -1034,7 +1161,7 @@ void* bnet_impl_SharedMutex_scalar_deleting_dtor(bnet::_impl::SharedMutex* objec
 // @f4 0x1425ee690
 namespace ns_bnet_MakeCallback_lambda_9399aef1 {
 // Virtual table of the callback wrapper (bnet::CallbackWrapper<...>::vftable).
-extern const unsigned char bnet_CallbackWrapper_vftable_5[];
+extern const unsigned char bnet_CallbackWrapper_vftable_lambda_9399aef1[];
 
 typedef volatile int64_t vint64;
 typedef volatile uint8_t vuint8;
@@ -1073,7 +1200,7 @@ CallbackObject* bnet_MakeCallback_lambda_9399aef1(CallbackObject* self, const vo
     self->field240 = 0;
     self->field248 = 0;
     vl.count = 0;
-    self->vtable = bnet_CallbackWrapper_vftable_5;
+    self->vtable = bnet_CallbackWrapper_vftable_lambda_9399aef1;
     return self;
 }
 }   // namespace ns_bnet_MakeCallback_lambda_9399aef1
@@ -1081,7 +1208,7 @@ CallbackObject* bnet_MakeCallback_lambda_9399aef1(CallbackObject* self, const vo
 // @f4 0x1425ee6e0
 namespace ns_bnet_MakeCallback_lambda_d7c73fab {
 // Vtable installed on the callback wrapper.
-extern "C" char bnet_CallbackWrapper_vftable_4[];
+extern "C" char bnet_CallbackWrapper_vftable_lambda_d7c73fab[];
 
 struct CallbackBlock {
     void* vtable;            // 0x000
@@ -1117,33 +1244,33 @@ CallbackBlock* bnet_MakeCallback_lambda_d7c73fab(CallbackBlock* self)
     self->value248 = 0;
     CallbackScratch scratch;
     scratch.flag = 0;
-    self->vtable = bnet_CallbackWrapper_vftable_4;
+    self->vtable = bnet_CallbackWrapper_vftable_lambda_d7c73fab;
     return self;
 }
 }   // namespace ns_bnet_MakeCallback_lambda_d7c73fab
 
 // @f4 0x1425f30f0
-namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_3 {
+namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_9399aef1 {
 struct CallbackWrapper
 {
     const void* dispatch;
 };
 
 extern const void* bnet_BaseCallback_vftable[];
-void operator_delete_void(void* storage);
+void operator_delete_BGSAIWorldLocation(void* storage);
 
-CallbackWrapper* bnet_CallbackWrapper_scalar_deleting_dtor_2(CallbackWrapper* callback, uint32_t deletionFlags)
+CallbackWrapper* bnet_CallbackWrapper_scalar_deleting_dtor_lambda_9399aef1(CallbackWrapper* callback, uint32_t deletionFlags)
 {
     callback->dispatch = bnet_BaseCallback_vftable;
     if (deletionFlags & 1)
-        operator_delete_void(callback);
+        operator_delete_BGSAIWorldLocation(callback);
     return callback;
 }
-}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_3
+}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_9399aef1
 
 // @f4 0x1425f3120
-namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_4 {
-void operator_delete_void(void *object);
+namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_d7c73fab {
+void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *bnet_BaseCallback_vftable;
 
@@ -1152,29 +1279,29 @@ struct UnkObject {
 };
 
 // Releases the object when the delete flag is set.
-UnkObject *bnet_CallbackWrapper_scalar_deleting_dtor_3(UnkObject *object, unsigned char flags)
+UnkObject *bnet_CallbackWrapper_scalar_deleting_dtor_lambda_d7c73fab(UnkObject *object, unsigned char flags)
 {
     object->vftable = &bnet_BaseCallback_vftable;
     if (flags & 1)
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     return object;
 }
-}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_4
+}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_d7c73fab
 
 // @f4 0x1425f3150
-namespace ns_bnet_Caller_scalar_deleting_dtor {
+namespace ns_bnet_Caller_scalar_deleting_dtor_NetworkLoop {
 extern const void* const bnet_BaseCallback_vftable[];
-void operator_delete_void(void* storage);
+void operator_delete_BGSAIWorldLocation(void* storage);
 
 // src: RTTI BnetCallerVoidCdeclBnetNetworkLoopBnetNetworkLoop; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBnetCallerVoidCdeclBnetNetworkLoopBnetNetworkLoop(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = bnet_BaseCallback_vftable;
     if (flags & 1) {
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     }
     return object;
 }
-}   // namespace ns_bnet_Caller_scalar_deleting_dtor
+}   // namespace ns_bnet_Caller_scalar_deleting_dtor_NetworkLoop
 
 // @f4 0x1425f3180
 namespace ns_bnet_ConfigurationVariable_int_scalar_deleting_dtor {
@@ -1207,14 +1334,14 @@ namespace bnet
 typedef bnet::_impl::OneToManyObserver<bnet::ConfigurationEntry> ConfigurationObserver;
 
 void bnet_impl_OneToManyObserver_bnet_ConfigurationEntry_dtor(ConfigurationObserver* observer);
-void operator_delete_void(void* storage);
+void operator_delete_BGSAIWorldLocation(void* storage);
 
 ConfigurationObserver* bnet_impl_OneToManyObserver_bnet_ConfigurationEntry_scalar_deleting_dtor(ConfigurationObserver* observer, uint32_t flags)
 {
     bnet_impl_OneToManyObserver_bnet_ConfigurationEntry_dtor(observer);
     if (flags & 1)
     {
-        operator_delete_void(observer);
+        operator_delete_BGSAIWorldLocation(observer);
     }
     return observer;
 }
@@ -1222,7 +1349,7 @@ ConfigurationObserver* bnet_impl_OneToManyObserver_bnet_ConfigurationEntry_scala
 
 // @f4 0x1425f31e0
 namespace ns_bnet_UniquePtr_bnet_BaseCallback_scalar_deleting_dtor {
-extern "C" void operator_delete_void(void* ptr);
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
 struct Cls {
     void* unk00;
@@ -1237,7 +1364,7 @@ extern "C" Cls* bnet_UniquePtr_bnet_BaseCallback_scalar_deleting_dtor(Cls* self,
     }
     self->unk00 = nullptr;
     if (flags & 1) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
@@ -1247,13 +1374,13 @@ extern "C" Cls* bnet_UniquePtr_bnet_BaseCallback_scalar_deleting_dtor(Cls* self,
 namespace ns_bnet_IHeap_scalar_deleting_dtor {
 struct DispatchReleaser { const void* dispatch; };
 extern const char bnet_IHeap_vftable[];
-void operator_delete_void(DispatchReleaser* self);
+void operator_delete_BGSAIWorldLocation(DispatchReleaser* self);
 
 DispatchReleaser* bnet_IHeap_scalar_deleting_dtor(DispatchReleaser* self, uint32_t flags)
 {
     self->dispatch = bnet_IHeap_vftable;
     if ((flags & 1) != 0) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
@@ -1263,13 +1390,13 @@ DispatchReleaser* bnet_IHeap_scalar_deleting_dtor(DispatchReleaser* self, uint32
 namespace ns_bnet_IHttpConnectionProvider_scalar_deleting_dtor {
 struct DispatchReleaser { const void* dispatch; };
 extern const char bnet_IHttpConnectionProvider_vftable[];
-void operator_delete_void(DispatchReleaser* self);
+void operator_delete_BGSAIWorldLocation(DispatchReleaser* self);
 
 DispatchReleaser* bnet_IHttpConnectionProvider_scalar_deleting_dtor(DispatchReleaser* self, uint32_t flags)
 {
     self->dispatch = bnet_IHttpConnectionProvider_vftable;
     if ((flags & 1) != 0) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
@@ -1309,7 +1436,7 @@ void* bnet_Thread_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1425f8e50
 namespace ns_bnet_MakeCallback_lambda_ede56f28 {
-extern char bnet_CallbackWrapper_vftable_6[];
+extern char bnet_CallbackWrapper_vftable_lambda_ede56f28[];
 
 typedef volatile int32_t vint32;
 
@@ -1339,136 +1466,41 @@ WrapperLayout* bnet_MakeCallback_lambda_ede56f28(WrapperLayout* self) {
     self->f38 = 0;
     self->f240 = 0;
     self->f248 = 0;
-    self->vptr = bnet_CallbackWrapper_vftable_6;
+    self->vptr = bnet_CallbackWrapper_vftable_lambda_ede56f28;
     return self;
 }
 }   // namespace ns_bnet_MakeCallback_lambda_ede56f28
 
 // @f4 0x1425f9f90
-namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_5 {
+namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_ede56f28 {
 struct DispatchReleaser { const void* dispatch; };
 extern const char bnet_BaseCallback_vftable[];
-void operator_delete_void(DispatchReleaser* self);
+void operator_delete_BGSAIWorldLocation(DispatchReleaser* self);
 
-DispatchReleaser* bnet_CallbackWrapper_scalar_deleting_dtor_4(DispatchReleaser* self, uint32_t flags)
+DispatchReleaser* bnet_CallbackWrapper_scalar_deleting_dtor_lambda_ede56f28(DispatchReleaser* self, uint32_t flags)
 {
     self->dispatch = bnet_BaseCallback_vftable;
     if ((flags & 1) != 0) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
-}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_5
+}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_ede56f28
 
 // @f4 0x1425f9fc0
-namespace ns_bnet_Caller_scalar_deleting_dtor_2 {
+namespace ns_bnet_Caller_scalar_deleting_dtor_InternalBNet {
 extern const void* const bnet_BaseCallback_vftable[];
-void operator_delete_void(void* storage);
+void operator_delete_BGSAIWorldLocation(void* storage);
 
 // src: RTTI BnetCallerVoidCdeclBnetInternalBNetBnetInternalBNet; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBnetCallerVoidCdeclBnetInternalBNetBnetInternalBNet(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = bnet_BaseCallback_vftable;
     if (flags & 1) {
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     }
     return object;
 }
-}   // namespace ns_bnet_Caller_scalar_deleting_dtor_2
-
-// @f4 0x1425f9ff0
-namespace ns_bnet_Composite_bnet_ta_ThreadSafe_scalar_deleting_dtor {
-extern void bnet_detail_Composite_dtor(void*);
-extern void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor(void*);
-extern void eh_vector_destructor_iterator(void*,unsigned __int64,int,void(*)(void*));
-extern void FreeDefaultAlignedAllocation(void*);
-namespace bnet {
-class Job; template<class T> class UniquePtr;
-template<class T> class IProducerConsumerQueue { public: virtual ~IProducerConsumerQueue(){} unsigned __int64 field08; };
-}
-struct __declspec(novtable) CompositeStorage {  unsigned __int64 field08; unsigned __int64 field10; unsigned __int64 field18; unsigned __int64 field20; unsigned __int64 field28; unsigned __int64 field30; unsigned __int64 field38; unsigned __int64 field40; unsigned __int64 field48; unsigned __int64 field50; unsigned __int64 field58; unsigned __int64 field60; unsigned __int64 field68; unsigned __int64 field70; unsigned __int64 field78; unsigned __int64 field80; unsigned __int64 field88; unsigned __int64 field90; unsigned __int64 field98; unsigned __int64 fielda0; unsigned __int64 fielda8; unsigned __int64 fieldb0; unsigned __int64 fieldb8; unsigned __int64 fieldc0; unsigned __int64 fieldc8; unsigned __int64 fieldd0; unsigned __int64 fieldd8; unsigned __int64 fielde0; virtual ~CompositeStorage(){bnet_detail_Composite_dtor(this);} };
-struct QueueEntry { unsigned __int64 field00,field08,field10,field18,field20,field28,field30,field38; };
-struct Queue { bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job> > interface; QueueEntry entries[2]; ~Queue(){eh_vector_destructor_iterator(entries,sizeof(QueueEntry),2,bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor);} };
-struct Record { CompositeStorage composite; Queue queue; };
-void* bnet_Parallel_scalar_deleting_dtor(Record* object,unsigned int flags) {
- object->~Record(); if(flags&1) FreeDefaultAlignedAllocation(object); return object;
-}
-}   // namespace ns_bnet_Composite_bnet_ta_ThreadSafe_scalar_deleting_dtor
-
-// @f4 0x1425fa070
-namespace ns_bnet_Parallel_scalar_deleting_dtor {
-extern void bnet_detail_Composite_dtor(void*);
-extern void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor(void*);
-extern void eh_vector_destructor_iterator(void*,unsigned __int64,int,void(*)(void*));
-extern void FreeDefaultAlignedAllocation(void*);
-namespace bnet {
-class Job; template<class T> class UniquePtr;
-template<class T> class IProducerConsumerQueue { public: virtual ~IProducerConsumerQueue(){} unsigned __int64 field08; };
-}
-struct __declspec(novtable) CompositeStorage {  unsigned __int64 field08; unsigned __int64 field10; unsigned __int64 field18; unsigned __int64 field20; unsigned __int64 field28; unsigned __int64 field30; unsigned __int64 field38; unsigned __int64 field40; unsigned __int64 field48; unsigned __int64 field50; unsigned __int64 field58; unsigned __int64 field60; unsigned __int64 field68; unsigned __int64 field70; unsigned __int64 field78; unsigned __int64 field80; unsigned __int64 field88; unsigned __int64 field90; unsigned __int64 field98; unsigned __int64 fielda0; unsigned __int64 fielda8; unsigned __int64 fieldb0; unsigned __int64 fieldb8; unsigned __int64 fieldc0; unsigned __int64 fieldc8; unsigned __int64 fieldd0; unsigned __int64 fieldd8; unsigned __int64 fielde0; virtual ~CompositeStorage(){bnet_detail_Composite_dtor(this);} };
-struct QueueEntry { unsigned __int64 field00,field08,field10,field18,field20,field28,field30,field38; };
-struct Queue { bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job> > interface; QueueEntry entries[2]; ~Queue(){eh_vector_destructor_iterator(entries,sizeof(QueueEntry),2,bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor);} };
-struct Record { CompositeStorage composite; Queue queue; };
-void* bnet_Parallel_scalar_deleting_dtor(Record* object,unsigned int flags) {
- object->~Record(); if(flags&1) FreeDefaultAlignedAllocation(object); return object;
-}
-}   // namespace ns_bnet_Parallel_scalar_deleting_dtor
-
-// @f4 0x1425fa120
-namespace ns_bnet_JobProcessorCollection_scalar_deleting_dtor {
-extern void bnet_detail_Composite_dtor(void*);
-extern void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor(void*);
-extern void eh_vector_destructor_iterator(void*,unsigned __int64,int,void(*)(void*));
-extern void FreeDefaultAlignedAllocation(void*);
-namespace bnet {
-class Job; template<class T> class UniquePtr;
-template<class T> class IProducerConsumerQueue { public: virtual ~IProducerConsumerQueue(){} unsigned __int64 field08; };
-}
-struct __declspec(novtable) CompositeStorage {  unsigned __int64 field08; unsigned __int64 field10; unsigned __int64 field18; unsigned __int64 field20; unsigned __int64 field28; unsigned __int64 field30; unsigned __int64 field38; unsigned __int64 field40; unsigned __int64 field48; unsigned __int64 field50; unsigned __int64 field58; unsigned __int64 field60; unsigned __int64 field68; unsigned __int64 field70; unsigned __int64 field78; unsigned __int64 field80; unsigned __int64 field88; unsigned __int64 field90; unsigned __int64 field98; unsigned __int64 fielda0; unsigned __int64 fielda8; unsigned __int64 fieldb0; unsigned __int64 fieldb8; unsigned __int64 fieldc0; unsigned __int64 fieldc8; unsigned __int64 fieldd0; unsigned __int64 fieldd8; unsigned __int64 fielde0; virtual ~CompositeStorage(){bnet_detail_Composite_dtor(this);} };
-struct QueueEntry { unsigned __int64 field00,field08,field10,field18,field20,field28,field30,field38; };
-struct Queue { bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job> > interface; QueueEntry entries[2]; ~Queue(){eh_vector_destructor_iterator(entries,sizeof(QueueEntry),2,bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor);} };
-struct Record { CompositeStorage composite; Queue queue; };
-void* bnet_JobProcessorCollection_scalar_deleting_dtor(Record* object,unsigned int flags) {
- object->~Record(); if(flags&1) FreeDefaultAlignedAllocation(object); return object;
-}
-}   // namespace ns_bnet_JobProcessorCollection_scalar_deleting_dtor
-
-// @f4 0x1425fa1a0
-namespace ns_bnet_UserProcessorCollection_scalar_deleting_dtor {
-extern void bnet_detail_Composite_dtor(void*);
-extern void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor(void*);
-extern void eh_vector_destructor_iterator(void*,unsigned __int64,int,void(*)(void*));
-extern void FreeDefaultAlignedAllocation(void*);
-namespace bnet {
-class Job; template<class T> class UniquePtr;
-template<class T> class IProducerConsumerQueue { public: virtual ~IProducerConsumerQueue(){} unsigned __int64 field08; };
-}
-struct __declspec(novtable) CompositeStorage {  unsigned __int64 field08; unsigned __int64 field10; unsigned __int64 field18; unsigned __int64 field20; unsigned __int64 field28; unsigned __int64 field30; unsigned __int64 field38; unsigned __int64 field40; unsigned __int64 field48; unsigned __int64 field50; unsigned __int64 field58; unsigned __int64 field60; unsigned __int64 field68; unsigned __int64 field70; unsigned __int64 field78; unsigned __int64 field80; unsigned __int64 field88; unsigned __int64 field90; unsigned __int64 field98; unsigned __int64 fielda0; unsigned __int64 fielda8; unsigned __int64 fieldb0; unsigned __int64 fieldb8; unsigned __int64 fieldc0; unsigned __int64 fieldc8; unsigned __int64 fieldd0; unsigned __int64 fieldd8; unsigned __int64 fielde0; virtual ~CompositeStorage(){bnet_detail_Composite_dtor(this);} };
-struct QueueEntry { unsigned __int64 field00,field08,field10,field18,field20,field28,field30,field38; };
-struct Queue { bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job> > interface; QueueEntry entries[2]; ~Queue(){eh_vector_destructor_iterator(entries,sizeof(QueueEntry),2,bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor);} };
-struct Record { CompositeStorage composite; Queue queue; };
-void* bnet_UserProcessorCollection_scalar_deleting_dtor(Record* object,unsigned int flags) {
- object->~Record(); if(flags&1) FreeDefaultAlignedAllocation(object); return object;
-}
-}   // namespace ns_bnet_UserProcessorCollection_scalar_deleting_dtor
-
-// @f4 0x1425fa220
-namespace ns_bnet_UserQueue_scalar_deleting_dtor {
-extern void bnet_detail_Composite_dtor(void*);
-extern void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor(void*);
-extern void eh_vector_destructor_iterator(void*,unsigned __int64,int,void(*)(void*));
-extern void FreeDefaultAlignedAllocation(void*);
-namespace bnet {
-class Job; template<class T> class UniquePtr;
-template<class T> class IProducerConsumerQueue { public: virtual ~IProducerConsumerQueue(){} unsigned __int64 field08; };
-}
-struct __declspec(novtable) CompositeStorage {  unsigned __int64 field08; unsigned __int64 field10; unsigned __int64 field18; unsigned __int64 field20; unsigned __int64 field28; unsigned __int64 field30; unsigned __int64 field38; unsigned __int64 field40; unsigned __int64 field48; unsigned __int64 field50; unsigned __int64 field58; unsigned __int64 field60; unsigned __int64 field68; unsigned __int64 field70; unsigned __int64 field78; unsigned __int64 field80; unsigned __int64 field88; unsigned __int64 field90; unsigned __int64 field98; unsigned __int64 fielda0; unsigned __int64 fielda8; unsigned __int64 fieldb0; unsigned __int64 fieldb8; unsigned __int64 fieldc0; unsigned __int64 fieldc8; unsigned __int64 fieldd0; unsigned __int64 fieldd8; unsigned __int64 fielde0; virtual ~CompositeStorage(){bnet_detail_Composite_dtor(this);} };
-struct QueueEntry { unsigned __int64 field00,field08,field10,field18,field20,field28,field30,field38; };
-struct Queue { bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job> > interface; QueueEntry entries[2]; ~Queue(){eh_vector_destructor_iterator(entries,sizeof(QueueEntry),2,bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor);} };
-struct Record { CompositeStorage composite; Queue queue; };
-void* bnet_UserQueue_scalar_deleting_dtor(Record* object,unsigned int flags) {
- object->~Record(); if(flags&1) FreeDefaultAlignedAllocation(object); return object;
-}
-}   // namespace ns_bnet_UserQueue_scalar_deleting_dtor
+}   // namespace ns_bnet_Caller_scalar_deleting_dtor_InternalBNet
 
 // @f4 0x1425fc320
 namespace ns_bnet_Composite_bnet_ta_NonThreadSafe_scalar_deleting_dtor {
@@ -1526,7 +1558,7 @@ void* bnet_impl_Observable_scalar_deleting_dtor(ObservableStorage* object,unsign
 }   // namespace ns_bnet_impl_Observable_scalar_deleting_dtor
 
 // @f4 0x1425fc400
-namespace ns_bnet_Sequence_scalar_deleting_dtor {
+namespace ns_bnet_Sequence_scalar_deleting_dtor_NonThreadSafe {
 namespace bnet {
 class Job;
 template<class T> class UniquePtr;
@@ -1557,27 +1589,27 @@ struct WorkerThread : bnet_detail_Composite_dtor::WorkerBase {
 
 struct JobWorker : WorkerThread {
     JobQueue queue;
-    JobWorker* bnet_Sequence_scalar_deleting_dtor(unsigned flags);
+    JobWorker* bnet_Sequence_scalar_deleting_dtor_NonThreadSafe(unsigned flags);
 };
-JobWorker* JobWorker::bnet_Sequence_scalar_deleting_dtor(unsigned flags) {
+JobWorker* JobWorker::bnet_Sequence_scalar_deleting_dtor_NonThreadSafe(unsigned flags) {
     this->~JobWorker();
     if (flags & 1)
         FreeDefaultAlignedAllocation(this);
     return this;
 }
-}   // namespace ns_bnet_Sequence_scalar_deleting_dtor
+}   // namespace ns_bnet_Sequence_scalar_deleting_dtor_NonThreadSafe
 
 // @f4 0x1425fc4b0
 namespace ns_bnet_impl_AsyncOperation_scalar_deleting_dtor {
 struct DispatchReleaser { const void* dispatch; };
 extern const char bnet_impl_AsyncOperation_vftable[];
-void operator_delete_void(DispatchReleaser* self);
+void operator_delete_BGSAIWorldLocation(DispatchReleaser* self);
 
 DispatchReleaser* bnet_impl_AsyncOperation_scalar_deleting_dtor(DispatchReleaser* self, uint32_t flags)
 {
     self->dispatch = bnet_impl_AsyncOperation_vftable;
     if ((flags & 1) != 0) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
@@ -1602,7 +1634,7 @@ void* bnet_SuspendFlow_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x1425fd8f0
 namespace ns_bnet_MakeCallback_lambda_4a6a5efa {
 // Virtual table of the callback wrapper below (bnet::CallbackWrapper<...>::vftable).
-extern "C" const void* bnet_CallbackWrapper_vftable_8[];
+extern "C" const void* bnet_CallbackWrapper_vftable_lambda_4a6a5efa[];
 
 typedef volatile int64_t vint64;
 typedef volatile uint8_t vuint8;
@@ -1640,7 +1672,7 @@ CallbackObject* bnet_MakeCallback_lambda_4a6a5efa(CallbackObject* self, const in
     self->field240 = 0;
     self->field248 = 0;
     vl.count = 0;
-    self->vtable = bnet_CallbackWrapper_vftable_8;
+    self->vtable = bnet_CallbackWrapper_vftable_lambda_4a6a5efa;
     self->field448 = *source;
     return self;
 }
@@ -1649,7 +1681,7 @@ CallbackObject* bnet_MakeCallback_lambda_4a6a5efa(CallbackObject* self, const in
 // @f4 0x1425fd940
 namespace ns_bnet_MakeCallback_lambda_934f5db8 {
 // Virtual table of the callback wrapper below (bnet::CallbackWrapper<...>::vftable).
-extern "C" const void* bnet_CallbackWrapper_vftable_9[];
+extern "C" const void* bnet_CallbackWrapper_vftable_lambda_934f5db8[];
 
 typedef volatile int64_t vint64;
 typedef volatile uint8_t vuint8;
@@ -1687,7 +1719,7 @@ CallbackObject* bnet_MakeCallback_lambda_934f5db8(CallbackObject* self, const in
     self->field240 = 0;
     self->field248 = 0;
     vl.count = 0;
-    self->vtable = bnet_CallbackWrapper_vftable_9;
+    self->vtable = bnet_CallbackWrapper_vftable_lambda_934f5db8;
     self->field448 = *source;
     return self;
 }
@@ -1695,18 +1727,18 @@ CallbackObject* bnet_MakeCallback_lambda_934f5db8(CallbackObject* self, const in
 
 // @f4 0x1425fd990
 namespace ns_bnet_MakeCallback_lambda_2a3d0974 {
-void bnet_CallbackWrapper_ctor_lambda_2a3d0974(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
+void bnet_CallbackWrapper_ctor_2(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
 
 unsigned __int64 bnet_MakeCallback_lambda_2a3d0974(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
-	bnet_CallbackWrapper_ctor_lambda_2a3d0974(auiArg0, auiArg1, auiArg2, auiArg3, 0);
+	bnet_CallbackWrapper_ctor_2(auiArg0, auiArg1, auiArg2, auiArg3, 0);
 	return auiArg0;
 }
 }   // namespace ns_bnet_MakeCallback_lambda_2a3d0974
 
 // @f4 0x1425ff960
-namespace ns_bnet_Callback_scalar_deleting_dtor {
-// src: placeholder name bnet_Callback_scalar_deleting_dtor (scalar deleting destructor of a CallbackBind<Callback<SessionAuthResult, HttpResponseInfo>> in bnet)
+namespace ns_bnet_Callback_scalar_deleting_dtor_SessionAuthResult {
+// src: placeholder name bnet_Callback_scalar_deleting_dtor_SessionAuthResult (scalar deleting destructor of a CallbackBind<Callback<SessionAuthResult, HttpResponseInfo>> in bnet)
 // Scalar deleting destructor written as the real destructor chain: the Callback vtable is stored, the
 // bound member is destroyed, then the base step stores the BaseCallback vtable; free when the flag is set.
 extern void *bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
@@ -1729,7 +1761,7 @@ struct BoundCallback : BaseStep {
 	BoundMember bound;
 };
 
-void *bnet_Callback_scalar_deleting_dtor(BoundCallback *self, unsigned int flags)
+void *bnet_Callback_scalar_deleting_dtor_SessionAuthResult(BoundCallback *self, unsigned int flags)
 {
 	self->vtable = &bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
 	self->~BoundCallback();
@@ -1737,43 +1769,43 @@ void *bnet_Callback_scalar_deleting_dtor(BoundCallback *self, unsigned int flags
 		FreeDefaultAlignedAllocation(self);
 	return self;
 }
-}   // namespace ns_bnet_Callback_scalar_deleting_dtor
+}   // namespace ns_bnet_Callback_scalar_deleting_dtor_SessionAuthResult
 
 // @f4 0x1425ff9c0
-namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_6 {
+namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_4a6a5efa {
 struct DispatchReleaser { const void* dispatch; };
 extern const char bnet_BaseCallback_vftable[];
-void operator_delete_void(DispatchReleaser* self);
+void operator_delete_BGSAIWorldLocation(DispatchReleaser* self);
 
-DispatchReleaser* bnet_CallbackWrapper_scalar_deleting_dtor_5(DispatchReleaser* self, uint32_t flags)
+DispatchReleaser* bnet_CallbackWrapper_scalar_deleting_dtor_lambda_4a6a5efa(DispatchReleaser* self, uint32_t flags)
 {
     self->dispatch = bnet_BaseCallback_vftable;
     if ((flags & 1) != 0) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
-}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_6
+}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_4a6a5efa
 
 // @f4 0x1425ff9f0
-namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_7 {
+namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_934f5db8 {
 struct DispatchReleaser { const void* dispatch; };
 extern const char bnet_BaseCallback_vftable[];
-void operator_delete_void(DispatchReleaser* self);
+void operator_delete_BGSAIWorldLocation(DispatchReleaser* self);
 
-DispatchReleaser* bnet_CallbackWrapper_scalar_deleting_dtor_6(DispatchReleaser* self, uint32_t flags)
+DispatchReleaser* bnet_CallbackWrapper_scalar_deleting_dtor_lambda_934f5db8(DispatchReleaser* self, uint32_t flags)
 {
     self->dispatch = bnet_BaseCallback_vftable;
     if ((flags & 1) != 0) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
-}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_7
+}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_934f5db8
 
 // @f4 0x1425ffa20
-namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_8 {
-// src: placeholder name bnet_CallbackWrapper_scalar_deleting_dtor_7 (scalar deleting destructor of a CallbackBind<Callback<SessionAuthResult, HttpResponseInfo>> in bnet)
+namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_2a3d0974 {
+// src: placeholder name bnet_CallbackWrapper_scalar_deleting_dtor_lambda_2a3d0974 (scalar deleting destructor of a CallbackBind<Callback<SessionAuthResult, HttpResponseInfo>> in bnet)
 // Scalar deleting destructor written as the real destructor chain: the Callback vtable is stored, the
 // bound member is destroyed, then the base step stores the BaseCallback vtable; free when the flag is set.
 extern void *bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
@@ -1796,7 +1828,7 @@ struct BoundCallback : BaseStep {
 	BoundMember bound;
 };
 
-void *bnet_CallbackWrapper_scalar_deleting_dtor_7(BoundCallback *self, unsigned int flags)
+void *bnet_CallbackWrapper_scalar_deleting_dtor_lambda_2a3d0974(BoundCallback *self, unsigned int flags)
 {
 	self->vtable = &bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
 	self->~BoundCallback();
@@ -1804,7 +1836,7 @@ void *bnet_CallbackWrapper_scalar_deleting_dtor_7(BoundCallback *self, unsigned 
 		FreeDefaultAlignedAllocation(self);
 	return self;
 }
-}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_8
+}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_2a3d0974
 
 // @f4 0x1425ffa80
 namespace ns_bnet_ResumeFlow_scalar_deleting_dtor {
@@ -1822,9 +1854,150 @@ void* bnet_ResumeFlow_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_bnet_ResumeFlow_scalar_deleting_dtor
 
+// @f4 0x1426087e0
+namespace ns_bnet_MakeCallback_lambda_761a9567 {
+// Virtual table of the callback wrapper (bnet::CallbackWrapper<...>::vftable).
+extern const unsigned char bnet_CallbackWrapper_vftable_lambda_761a9567[];
+
+typedef volatile int64_t vint64;
+typedef volatile uint8_t vuint8;
+
+struct VolLocal { volatile uint32_t count; char rest[8]; };
+
+// bnet::CallbackWrapper<bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo>, <lambda> >
+// src: PDB 1.10.155
+struct CallbackObject
+{
+    const void* vtable;   // +0x000
+    vint64 operationId;   // +0x008
+    vuint8 dataSet;       // +0x010
+    char pad11[7];
+    vint64 field18;       // +0x018
+    vint64 field20;       // +0x020
+    vint64 pad28;
+    vint64 field30;       // +0x030
+    vuint8 field38;       // +0x038
+    char pad39[0x207];
+    vint64 field240;      // +0x240
+    vuint8 field248;      // +0x248
+    char pad249[0x1b7];
+};
+
+// bnet::MakeCallback<bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo>, <lambda> >  // src: PDB 1.10.155
+CallbackObject* bnet_MakeCallback_lambda_761a9567(CallbackObject* self, const void* lambda)
+{
+    VolLocal vl;
+    self->operationId = -1;
+    memset((void*)&self->dataSet, 0, 1);
+    self->field18 = 0;
+    self->field20 = -1;
+    self->field30 = 0;
+    self->field38 = 0;
+    self->field240 = 0;
+    self->field248 = 0;
+    vl.count = 0;
+    self->vtable = bnet_CallbackWrapper_vftable_lambda_761a9567;
+    return self;
+}
+}   // namespace ns_bnet_MakeCallback_lambda_761a9567
+
+// @f4 0x142608830
+namespace ns_bnet_MakeCallback_lambda_b03e91aa {
+// Virtual table of the callback wrapper (bnet::CallbackWrapper<...>::vftable).
+extern const unsigned char bnet_CallbackWrapper_vftable_lambda_b03e91aa[];
+
+typedef volatile int64_t vint64;
+typedef volatile uint8_t vuint8;
+
+struct VolLocal { volatile uint32_t count; char rest[8]; };
+
+// bnet::CallbackWrapper<bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo>, <lambda> >
+// src: PDB 1.10.155
+struct CallbackObject
+{
+    const void* vtable;   // +0x000
+    vint64 operationId;   // +0x008
+    vuint8 dataSet;       // +0x010
+    char pad11[7];
+    vint64 field18;       // +0x018
+    vint64 field20;       // +0x020
+    vint64 pad28;
+    vint64 field30;       // +0x030
+    vuint8 field38;       // +0x038
+    char pad39[0x207];
+    vint64 field240;      // +0x240
+    vuint8 field248;      // +0x248
+    char pad249[0x1b7];
+};
+
+// bnet::MakeCallback<bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo>, <lambda> >  // src: PDB 1.10.155
+CallbackObject* bnet_MakeCallback_lambda_b03e91aa(CallbackObject* self, const void* lambda)
+{
+    VolLocal vl;
+    self->operationId = -1;
+    memset((void*)&self->dataSet, 0, 1);
+    self->field18 = 0;
+    self->field20 = -1;
+    self->field30 = 0;
+    self->field38 = 0;
+    self->field240 = 0;
+    self->field248 = 0;
+    vl.count = 0;
+    self->vtable = bnet_CallbackWrapper_vftable_lambda_b03e91aa;
+    return self;
+}
+}   // namespace ns_bnet_MakeCallback_lambda_b03e91aa
+
+// @f4 0x142608880
+namespace ns_bnet_MakeCallback_lambda_cb01a838 {
+// Virtual table of the callback wrapper (bnet::CallbackWrapper<...>::vftable).
+extern const unsigned char bnet_CallbackWrapper_vftable_lambda_cb01a838[];
+
+typedef volatile int64_t vint64;
+typedef volatile uint8_t vuint8;
+
+struct VolLocal { volatile uint32_t count; char rest[8]; };
+
+// bnet::CallbackWrapper<bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo>, <lambda> >
+// src: PDB 1.10.155
+struct CallbackObject
+{
+    const void* vtable;   // +0x000
+    vint64 operationId;   // +0x008
+    vuint8 dataSet;       // +0x010
+    char pad11[7];
+    vint64 field18;       // +0x018
+    vint64 field20;       // +0x020
+    vint64 pad28;
+    vint64 field30;       // +0x030
+    vuint8 field38;       // +0x038
+    char pad39[0x207];
+    vint64 field240;      // +0x240
+    vuint8 field248;      // +0x248
+    char pad249[0x1b7];
+};
+
+// bnet::MakeCallback<bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo>, <lambda> >  // src: PDB 1.10.155
+CallbackObject* bnet_MakeCallback_lambda_cb01a838(CallbackObject* self, const void* lambda)
+{
+    VolLocal vl;
+    self->operationId = -1;
+    memset((void*)&self->dataSet, 0, 1);
+    self->field18 = 0;
+    self->field20 = -1;
+    self->field30 = 0;
+    self->field38 = 0;
+    self->field240 = 0;
+    self->field248 = 0;
+    vl.count = 0;
+    self->vtable = bnet_CallbackWrapper_vftable_lambda_cb01a838;
+    return self;
+}
+}   // namespace ns_bnet_MakeCallback_lambda_cb01a838
+
 // @f4 0x14260c740
-namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_9 {
-void operator_delete_void(void *object);
+namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_761a9567 {
+void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *bnet_BaseCallback_vftable;
 
@@ -1833,50 +2006,50 @@ struct UnkObject {
 };
 
 // Releases the object when the delete flag is set.
-UnkObject *bnet_CallbackWrapper_scalar_deleting_dtor_8(UnkObject *object, unsigned char flags)
+UnkObject *bnet_CallbackWrapper_scalar_deleting_dtor_lambda_761a9567(UnkObject *object, unsigned char flags)
 {
     object->vftable = &bnet_BaseCallback_vftable;
     if (flags & 1)
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     return object;
 }
-}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_9
+}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_761a9567
 
 // @f4 0x14260c770
-namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_10 {
+namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_b03e91aa {
 struct DispatchReleaser { const void* dispatch; };
 extern const char bnet_BaseCallback_vftable[];
-void operator_delete_void(DispatchReleaser* self);
+void operator_delete_BGSAIWorldLocation(DispatchReleaser* self);
 
-DispatchReleaser* bnet_CallbackWrapper_scalar_deleting_dtor_9(DispatchReleaser* self, uint32_t flags)
+DispatchReleaser* bnet_CallbackWrapper_scalar_deleting_dtor_lambda_b03e91aa(DispatchReleaser* self, uint32_t flags)
 {
     self->dispatch = bnet_BaseCallback_vftable;
     if ((flags & 1) != 0) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
-}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_10
+}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_b03e91aa
 
 // @f4 0x14260c7a0
-namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_11 {
+namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_cb01a838 {
 struct DispatchReleaser { const void* dispatch; };
 extern const char bnet_BaseCallback_vftable[];
-void operator_delete_void(DispatchReleaser* self);
+void operator_delete_BGSAIWorldLocation(DispatchReleaser* self);
 
-DispatchReleaser* bnet_CallbackWrapper_scalar_deleting_dtor_10(DispatchReleaser* self, uint32_t flags)
+DispatchReleaser* bnet_CallbackWrapper_scalar_deleting_dtor_lambda_cb01a838(DispatchReleaser* self, uint32_t flags)
 {
     self->dispatch = bnet_BaseCallback_vftable;
     if ((flags & 1) != 0) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
-}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_11
+}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_cb01a838
 
 // @f4 0x14260c7d0
 namespace ns_bnet_HttpHeader_scalar_deleting_dtor {
-uint64_t operator_delete_void(uint64_t);
+uint64_t operator_delete_BGSAIWorldLocation(uint64_t);
 extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper_address)(uint64_t);
 
 uint64_t bnet_HttpHeader_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
@@ -1896,14 +2069,14 @@ uint64_t bnet_HttpHeader_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
         *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
     }
     if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
-        operator_delete_void(arg1);
+        operator_delete_BGSAIWorldLocation(arg1);
     }
     return arg1;
 }
 }   // namespace ns_bnet_HttpHeader_scalar_deleting_dtor
 
 // @f4 0x14260c850
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_bnet_std {
 
 // src: PC_PDB_2019 (operator delete)
 void FreeDefaultAlignedAllocation(void* apMemory);
@@ -1928,14 +2101,14 @@ struct VoidHttpRequest : HttpRequestBase {
         callbackArgument = 0;
     }
 
-    void* bnet_HttpRequest_scalar_deleting_dtor(unsigned int auiFlags);
+    void* bnet_HttpRequest_scalar_deleting_dtor_bnet_std(unsigned int auiFlags);
 
     JsonBuilder jsonBuilder;             // +0x215d8
     void* callbackArgument;              // +0x22648
     void (*callbackFunction)(void*);     // +0x22650
 };
 
-void* VoidHttpRequest::bnet_HttpRequest_scalar_deleting_dtor(unsigned int auiFlags)
+void* VoidHttpRequest::bnet_HttpRequest_scalar_deleting_dtor_bnet_std(unsigned int auiFlags)
 {
     this->VoidHttpRequest::~VoidHttpRequest();
     if (auiFlags & 1)
@@ -1943,7 +2116,7 @@ void* VoidHttpRequest::bnet_HttpRequest_scalar_deleting_dtor(unsigned int auiFla
     return this;
 }
 
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_bnet_std
 
 // @f4 0x14260c8d0
 namespace ns_bnet_BaseHttpRequest_scalar_deleting_dtor {
@@ -1964,7 +2137,7 @@ void* bnet_BaseHttpRequest_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x142614620
 namespace ns_bnet_MakeCallback_lambda_52f20290 {
 // Virtual table of the callback wrapper below (bnet::CallbackWrapper<...>::vftable).
-extern "C" const void* bnet_CallbackWrapper_vftable_13[];
+extern "C" const void* bnet_CallbackWrapper_vftable_lambda_52f20290[];
 
 typedef volatile int64_t vint64;
 typedef volatile uint8_t vuint8;
@@ -2002,15 +2175,15 @@ CallbackObject* bnet_MakeCallback_lambda_52f20290(CallbackObject* self, const in
     self->field240 = 0;
     self->field248 = 0;
     vl.count = 0;
-    self->vtable = bnet_CallbackWrapper_vftable_13;
+    self->vtable = bnet_CallbackWrapper_vftable_lambda_52f20290;
     self->field448 = *source;
     return self;
 }
 }   // namespace ns_bnet_MakeCallback_lambda_52f20290
 
 // @f4 0x142614dd0
-namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_12 {
-void operator_delete_void(void *object);
+namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_52f20290 {
+void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *bnet_BaseCallback_vftable;
 
@@ -2019,14 +2192,14 @@ struct UnkObject {
 };
 
 // Releases the object when the delete flag is set.
-UnkObject *bnet_CallbackWrapper_scalar_deleting_dtor_11(UnkObject *object, unsigned char flags)
+UnkObject *bnet_CallbackWrapper_scalar_deleting_dtor_lambda_52f20290(UnkObject *object, unsigned char flags)
 {
     object->vftable = &bnet_BaseCallback_vftable;
     if (flags & 1)
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     return object;
 }
-}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_12
+}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_52f20290
 
 // @f4 0x142614e00
 namespace ns_bnet_LogoutFlow_scalar_deleting_dtor {
@@ -2047,66 +2220,47 @@ void* bnet_LogoutFlow_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x142616f10
 namespace ns_bnet_Callback_unsigned_int64_bnet_HttpResponseInfo_scalar_deleting_dtor {
 extern const void* const bnet_BaseCallback_vftable[];
-void operator_delete_void(void* storage);
+void operator_delete_BGSAIWorldLocation(void* storage);
 
 // src: RTTI BnetCallbackUnsignedInt64BnetHttpResponseInfo; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBnetCallbackUnsignedInt64BnetHttpResponseInfo(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = bnet_BaseCallback_vftable;
     if (flags & 1) {
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     }
     return object;
 }
 }   // namespace ns_bnet_Callback_unsigned_int64_bnet_HttpResponseInfo_scalar_deleting_dtor
 
 // @f4 0x142616f40
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_bnet_std_ChunkedUploadFlow {
 extern const void* const bnet_BaseCallback_vftable[];
-void operator_delete_void(void* storage);
+void operator_delete_BGSAIWorldLocation(void* storage);
 
 // src: RTTI BnetCallbackBindBnetCallbackBnet_stdVoid_tBnetHttpResponseInfoBnetChunkedUploadFlow; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBnetCallbackBindBnetCallbackBnet_stdVoid_tBnetHttpResponseInfoBnetChunkedUploadFlow(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = bnet_BaseCallback_vftable;
     if (flags & 1) {
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     }
     return object;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_bnet_std_ChunkedUploadFlow
 
 // @f4 0x142616f70
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_2 {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_uint64 {
 extern const void* const bnet_BaseCallback_vftable[];
-void operator_delete_void(void* storage);
+void operator_delete_BGSAIWorldLocation(void* storage);
 
 // src: RTTI BnetCallbackBindBnetCallbackUnsignedInt64BnetHttpResponseInfoBnetChunkedUploadFlow; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBnetCallbackBindBnetCallbackUnsignedInt64BnetHttpResponseInfoBnetChunkedUploadFlow(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = bnet_BaseCallback_vftable;
     if (flags & 1) {
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     }
     return object;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_2
-
-// @f4 0x142616fa0
-namespace ns_bnet_Sequence_scalar_deleting_dtor_2 {
-extern void bnet_detail_Composite_dtor(void*);
-extern void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor(void*);
-extern void eh_vector_destructor_iterator(void*,unsigned __int64,int,void(*)(void*));
-extern void FreeDefaultAlignedAllocation(void*);
-namespace bnet {
-class Job; template<class T> class UniquePtr;
-template<class T> class IProducerConsumerQueue { public: virtual ~IProducerConsumerQueue(){} unsigned __int64 field08; };
-}
-struct __declspec(novtable) CompositeStorage {  unsigned __int64 field08; unsigned __int64 field10; unsigned __int64 field18; unsigned __int64 field20; unsigned __int64 field28; unsigned __int64 field30; unsigned __int64 field38; unsigned __int64 field40; unsigned __int64 field48; unsigned __int64 field50; unsigned __int64 field58; unsigned __int64 field60; unsigned __int64 field68; unsigned __int64 field70; unsigned __int64 field78; unsigned __int64 field80; unsigned __int64 field88; unsigned __int64 field90; unsigned __int64 field98; unsigned __int64 fielda0; unsigned __int64 fielda8; unsigned __int64 fieldb0; unsigned __int64 fieldb8; unsigned __int64 fieldc0; unsigned __int64 fieldc8; unsigned __int64 fieldd0; unsigned __int64 fieldd8; unsigned __int64 fielde0; virtual ~CompositeStorage(){bnet_detail_Composite_dtor(this);} };
-struct QueueEntry { unsigned __int64 field00,field08,field10,field18,field20,field28,field30,field38; };
-struct Queue { bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job> > interface; QueueEntry entries[2]; ~Queue(){eh_vector_destructor_iterator(entries,sizeof(QueueEntry),2,bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor);} };
-struct Record { CompositeStorage composite; Queue queue; };
-void* bnet_Sequence_scalar_deleting_dtor_2(Record* object,unsigned int flags) {
- object->~Record(); if(flags&1) FreeDefaultAlignedAllocation(object); return object;
-}
-}   // namespace ns_bnet_Sequence_scalar_deleting_dtor_2
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_uint64
 
 // @f4 0x142617020
 namespace ns_bnet_ChunkedUploadFlow_scalar_deleting_dtor {
@@ -2141,7 +2295,7 @@ void* bnet_UgcChunkUploadResult_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_bnet_UgcChunkUploadResult_scalar_deleting_dtor
 
 // @f4 0x14261bfb0
-namespace ns_bnet_Callback_scalar_deleting_dtor_2 {
+namespace ns_bnet_Callback_scalar_deleting_dtor_CdpFileInfoResult {
 // src: PDB 1.10.155 ??_G?$Callback@V?$UniquePtr@VCdpFileInfoResult@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@UEAAPEAXI@Z
 
 void FreeDefaultAlignedAllocation(void* memory);
@@ -2185,10 +2339,10 @@ public:
 }  // namespace bnet
 
 template class bnet::Callback<bnet::UniquePtr<bnet::CdpFileInfoResult>, bnet::HttpResponseInfo>;
-}   // namespace ns_bnet_Callback_scalar_deleting_dtor_2
+}   // namespace ns_bnet_Callback_scalar_deleting_dtor_CdpFileInfoResult
 
 // @f4 0x14261c020
-namespace ns_bnet_Callback_scalar_deleting_dtor_3 {
+namespace ns_bnet_Callback_scalar_deleting_dtor_CdpKeyResult {
 namespace bnet {
 
 // src: PDB 1.10.155
@@ -2219,29 +2373,29 @@ public:
 template class Callback<UniquePtr<CdpKeyResult>, HttpResponseInfo>;
 
 }
-}   // namespace ns_bnet_Callback_scalar_deleting_dtor_3
+}   // namespace ns_bnet_Callback_scalar_deleting_dtor_CdpKeyResult
 
 // @f4 0x14261c090
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_3 {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_bnet_std_DownloadFlow {
 extern const void* const bnet_BaseCallback_vftable[];
-void operator_delete_void(void* storage);
+void operator_delete_BGSAIWorldLocation(void* storage);
 
 // src: RTTI BnetCallbackBindBnetCallbackBnet_stdVoid_tBnetHttpResponseInfoBnetDownloadFlow; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBnetCallbackBindBnetCallbackBnet_stdVoid_tBnetHttpResponseInfoBnetDownloadFlow(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = bnet_BaseCallback_vftable;
     if (flags & 1) {
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     }
     return object;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_3
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_bnet_std_DownloadFlow
 
 // @f4 0x14261c0c0
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_4 {
-// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor (scalar deleting destructor of a bnet Callback<UniquePtr<T>, HttpResponseInfo>; PC_PDB_2019 0x14261c0c0)
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_CdpFileInfoResult {
+// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_CdpFileInfoResult (scalar deleting destructor of a bnet Callback<UniquePtr<T>, HttpResponseInfo>; PC_PDB_2019 0x14261c0c0)
 // Store the Callback vtable, run the bound function once if one is set and clear its argument, store the
 // BaseCallback vtable, and free the object when the delete flag is set.
-extern void *bnet_Callback_vftable_18;
+extern void *bnet_Callback_vftable_CdpFileInfoResult;
 extern void *bnet_BaseCallback_vftable;
 void FreeDefaultAlignedAllocation(void *memory);
 
@@ -2266,18 +2420,18 @@ struct BoundCallback : BaseStep {
 	BoundFunction bound;
 };
 
-void *bnet_CallbackBind_scalar_deleting_dtor(BoundCallback *self, unsigned int flags)
+void *bnet_CallbackBind_scalar_deleting_dtor_CdpFileInfoResult(BoundCallback *self, unsigned int flags)
 {
-	self->vtable = &bnet_Callback_vftable_18;
+	self->vtable = &bnet_Callback_vftable_CdpFileInfoResult;
 	self->~BoundCallback();
 	if (flags & 1)
 		FreeDefaultAlignedAllocation(self);
 	return self;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_4
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_CdpFileInfoResult
 
 // @f4 0x14261c130
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_5 {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_CdpKeyResult {
 namespace bnet {
 
 class CdpKeyResult;
@@ -2313,7 +2467,7 @@ class Callback : public BaseCallback
 public:
     virtual ~Callback() {}
 
-    void* bnet_CallbackBind_scalar_deleting_dtor_2(uint32_t flags);
+    void* bnet_CallbackBind_scalar_deleting_dtor_CdpKeyResult(uint32_t flags);
 
     R m_data;                   // 0x18
 };
@@ -2324,18 +2478,18 @@ template class Callback<UniquePtr<CdpKeyResult>, HttpResponseInfo>;
 
 // src: PC_PDB_2019 0x14261c130
 template <class R, class A>
-void* bnet::Callback<R, A>::bnet_CallbackBind_scalar_deleting_dtor_2(uint32_t flags)
+void* bnet::Callback<R, A>::bnet_CallbackBind_scalar_deleting_dtor_CdpKeyResult(uint32_t flags)
 {
     this->Callback<R, A>::~Callback();
     if (flags & 1)
         operator delete(this);
     return this;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_5
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_CdpKeyResult
 
 // @f4 0x14261c1a0
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_6 {
-// bnet_CallbackBind_scalar_deleting_dtor_3: scalar deleting destructor for bnet::Callback.  // src: reasoned
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_FileChunk_DownloadFlow {
+// bnet_CallbackBind_scalar_deleting_dtor_FileChunk_DownloadFlow: scalar deleting destructor for bnet::Callback.  // src: reasoned
 
 namespace bnet {
 
@@ -2375,7 +2529,7 @@ bnet::Callback<T, U>::~Callback()
 
 // Force instantiation of the concrete destructor
 template bnet::Callback<bnet::UniquePtr<bnet::FileChunk>, bnet::HttpResponseInfo>::~Callback();
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_6
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_FileChunk_DownloadFlow
 
 // @f4 0x14261c210
 namespace ns_bnet_DownloadFlow_scalar_deleting_dtor {
@@ -2396,14 +2550,14 @@ void* bnet_DownloadFlow_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x14261c240
 namespace ns_bnet_FileChunk_scalar_deleting_dtor {
 void __fastcall bnet_FileChunk_dtor(void *thisPtr);
-void __fastcall operator_delete_void(void *ptr);
+void __fastcall operator_delete_BGSAIWorldLocation(void *ptr);
 
 void *__fastcall bnet_FileChunk_scalar_deleting_dtor(void *thisPtr, int flags)
 {
 	bnet_FileChunk_dtor(thisPtr);
 	if (flags & 1)
 	{
-		operator_delete_void(thisPtr);
+		operator_delete_BGSAIWorldLocation(thisPtr);
 	}
 	return thisPtr;
 }
@@ -2426,25 +2580,25 @@ void* bnet_FileDownloader_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_bnet_FileDownloader_scalar_deleting_dtor
 
 // @f4 0x142622d90
-namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor {
-void bnet_impl_FixedVector_dtor_15(void* apArg1, int apArg2);
+namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_UgcContent {
+void bnet_impl_FixedVector_dtor_UgcContent(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
-void* bnet_impl_FixedVector_scalar_deleting_dtor(void* apArg1, int apArg2)
+void* bnet_impl_FixedVector_scalar_deleting_dtor_UgcContent(void* apArg1, int apArg2)
 {
-    bnet_impl_FixedVector_dtor_15(apArg1, apArg2);
+    bnet_impl_FixedVector_dtor_UgcContent(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
         FreeDefaultAlignedAllocation(apArg1);
     }
     return apArg1;
 }
-}   // namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor
+}   // namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_UgcContent
 
 // @f4 0x142622dc0
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_2 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_UgcPagedContentListResult {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -2474,11 +2628,11 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_2
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_UgcPagedContentListResult
 
 // @f4 0x142622ec0
 namespace ns_bnet_MediaImage_scalar_deleting_dtor {
@@ -2498,7 +2652,7 @@ void* bnet_MediaImage_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x142622ef0
 namespace ns_bnet_MediaImageFile_scalar_deleting_dtor {
-extern "C" void operator_delete_void(void* ptr);
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 extern "C" void* bnet_impl_detail_ToValue_ctor_helper_address;
 
 struct bnet_MediaImageFile_scalar_deleting_dtor_Struct
@@ -2522,7 +2676,7 @@ extern "C" bnet_MediaImageFile_scalar_deleting_dtor_Struct* bnet_MediaImageFile_
     }
     if ((flags & 1) != 0)
     {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
@@ -2530,7 +2684,7 @@ extern "C" bnet_MediaImageFile_scalar_deleting_dtor_Struct* bnet_MediaImageFile_
 
 // @f4 0x142622f40
 namespace ns_bnet_MediaLink_scalar_deleting_dtor {
-uint64_t operator_delete_void(uint64_t);
+uint64_t operator_delete_BGSAIWorldLocation(uint64_t);
 extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper_address)(uint64_t);
 
 uint64_t bnet_MediaLink_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
@@ -2550,7 +2704,7 @@ uint64_t bnet_MediaLink_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
         *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
     }
     if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
-        operator_delete_void(arg1);
+        operator_delete_BGSAIWorldLocation(arg1);
     }
     return arg1;
 }
@@ -2559,7 +2713,7 @@ uint64_t bnet_MediaLink_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
 // @f4 0x142622fe0
 namespace ns_bnet_UgcBrowseRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -2589,7 +2743,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -2656,7 +2810,7 @@ void* bnet_UgcReleaseNote_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x142624ad0
 namespace ns_bnet_UgcArgLessRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -2686,7 +2840,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -2694,7 +2848,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 
 // @f4 0x142625e40
 namespace ns_bnet_Count_scalar_deleting_dtor {
-extern "C" void operator_delete_void(void* ptr);
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 extern "C" void* bnet_impl_detail_ToValue_ctor_helper_address;
 
 struct bnet_MediaImageFile_scalar_deleting_dtor_Struct
@@ -2718,21 +2872,21 @@ extern "C" bnet_MediaImageFile_scalar_deleting_dtor_Struct* bnet_Count_scalar_de
     }
     if ((flags & 1) != 0)
     {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
 }   // namespace ns_bnet_Count_scalar_deleting_dtor
 
 // @f4 0x142625e90
-namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_2 {
-extern void bnet_impl_FixedVector_ClearStaticBuffer_11(void*);
-extern void std_vector_clear_6(void*);
-extern void std_vector_Tidy_11(void*);
+namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_Count {
+extern void bnet_impl_FixedVector_ClearStaticBuffer_Count(void*);
+extern void std_vector_clear_Count(void*);
+extern void std_vector_Tidy_Count(void*);
 
 struct SBase {
     ~SBase() {
-        std_vector_Tidy_11(this);
+        std_vector_Tidy_Count(this);
     }
 };
 
@@ -2744,27 +2898,27 @@ struct S : SBase {
 
     ~S() {
         if (f0 == f8) {
-            bnet_impl_FixedVector_ClearStaticBuffer_11(this);
+            bnet_impl_FixedVector_ClearStaticBuffer_Count(this);
         } else {
-            std_vector_clear_6(this);
+            std_vector_clear_Count(this);
         }
         f18 = nullptr;
     }
 };
 
-void* bnet_impl_FixedVector_scalar_deleting_dtor_2(S* self, uint32_t flags) {
+void* bnet_impl_FixedVector_scalar_deleting_dtor_Count(S* self, uint32_t flags) {
     self->~S();
     if (flags & 1) {
         ::operator delete(self);
     }
     return self;
 }
-}   // namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_2
+}   // namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_Count
 
 // @f4 0x142625ef0
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_3 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_Count {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -2794,16 +2948,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_3
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_Count
 
 // @f4 0x142625f70
 namespace ns_bnet_UgcCategoryCountRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -2833,16 +2987,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
 }   // namespace ns_bnet_UgcCategoryCountRequest_scalar_deleting_dtor
 
 // @f4 0x1426281d0
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_4 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_UgcType {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -2872,11 +3026,11 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_4
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_UgcType
 
 // @f4 0x142628250
 namespace ns_bnet_UgcUploadRequest_scalar_deleting_dtor {
@@ -2927,13 +3081,13 @@ void* bnet_UgcImageUploadRequest_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_bnet_UgcImageUploadRequest_scalar_deleting_dtor
 
 // @f4 0x142628e90
-namespace ns_bnet_BuildUrl {
+namespace ns_bnet_BuildUrl_char {
 // bnet::Url, named after its destructor.
 class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
 
 void bnet_Url_ctor_char(Url* url, const char* text);
-void bnet_Url_AppendQuery_char_char(Url* url, const char* key, const char* value);
+void bnet_Url_AppendQuery(Url* url, const char* key, const char* value);
 
 class bnet_Url_dtor
 {
@@ -2958,17 +3112,17 @@ namespace UploadImageFile
 Url BuildUrl(const char* mediaId)
 {
     Url url("/ugc-content/upload-image");
-    bnet_Url_AppendQuery_char_char(&url, "media_id", mediaId);
+    bnet_Url_AppendQuery(&url, "media_id", mediaId);
     return url;
 }
 }
 }
-}   // namespace ns_bnet_BuildUrl
+}   // namespace ns_bnet_BuildUrl_char
 
 // @f4 0x142629040
 namespace ns_bnet_UgcAddVideoRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -2998,16 +3152,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
 }   // namespace ns_bnet_UgcAddVideoRequest_scalar_deleting_dtor
 
 // @f4 0x142629be0
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_5 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_UniquePtr_UgcContent {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -3037,16 +3191,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_5
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_UniquePtr_UgcContent
 
 // @f4 0x142629c60
 namespace ns_bnet_UgcContentRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -3076,16 +3230,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
 }   // namespace ns_bnet_UgcContentRequest_scalar_deleting_dtor
 
 // @f4 0x14262a9e0
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_6 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_UgcUploadDetails {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -3115,16 +3269,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_6
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_UgcUploadDetails
 
 // @f4 0x14262aa60
 namespace ns_bnet_UgcContentUploadDetailsRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -3154,7 +3308,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -3177,9 +3331,9 @@ void* bnet_UgcUploadDetails_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_bnet_UgcUploadDetails_scalar_deleting_dtor
 
 // @f4 0x14262cab0
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_7 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_UgcCreationResult {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member_14262cab0 {
@@ -3209,11 +3363,11 @@ struct HttpRequest_14262cab0 : public Base_14262cab0 {
 void* scalar_dtor_14262cab0(HttpRequest_14262cab0* p, unsigned int flags) {
     p->HttpRequest_14262cab0::~HttpRequest_14262cab0();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_7
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_UgcCreationResult
 
 // @f4 0x14262cb60
 namespace ns_bnet_UgcCreationRequest_scalar_deleting_dtor {
@@ -3254,20 +3408,20 @@ void* bnet_UgcCreationRequest_scalar_deleting_dtor(HttpRequestLayout* self, unsi
 }   // namespace ns_bnet_UgcCreationRequest_scalar_deleting_dtor
 
 // @f4 0x14262d300
-namespace ns_bnet_ToString_bnet_Platform {
+namespace ns_bnet_ToString_Platform {
 void bnet_PlatformEnumToString();
 
-void bnet_ToString_bnet_Platform(void)
+void bnet_ToString_Platform(void)
 {
     bnet_PlatformEnumToString();
     return;
 }
-}   // namespace ns_bnet_ToString_bnet_Platform
+}   // namespace ns_bnet_ToString_Platform
 
 // @f4 0x14262de20
 namespace ns_bnet_UgcEditRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -3297,7 +3451,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -3373,9 +3527,9 @@ void* bnet_UgcFlagRequest_scalar_deleting_dtor(
 }   // namespace ns_bnet_UgcFlagRequest_scalar_deleting_dtor
 
 // @f4 0x14262e6e0
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_8 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_UgcContent_25 {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -3405,16 +3559,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_8
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_UgcContent_25
 
 // @f4 0x14262e760
 namespace ns_bnet_UgcListContentRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -3444,16 +3598,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
 }   // namespace ns_bnet_UgcListContentRequest_scalar_deleting_dtor
 
 // @f4 0x14262fc80
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_9 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_UgcListCategoriesResult {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -3483,16 +3637,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_9
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_UgcListCategoriesResult
 
 // @f4 0x14262fd00
 namespace ns_bnet_UgcListCategoriesRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -3522,7 +3676,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -3535,7 +3689,7 @@ namespace ns_bnet_UgcListCategoriesResult_scalar_deleting_dtor {
 // buffer when nothing is in use), destroys the std::vector base and frees the object when asked to.
 
 void FreeDefaultAlignedAllocation(void* apMemory);   // operator delete
-void std_vector_Tidy_BSModsManager_3(void* apVector);                  // std::vector<...>::_Tidy (shared COMDAT)
+void std_vector_Tidy_FixedString_64(void* apVector);                  // std::vector<...>::_Tidy (shared COMDAT)
 
 namespace std
 {
@@ -3544,7 +3698,7 @@ namespace std
     class vector
     {
     public:
-        ~vector() { std_vector_Tidy_BSModsManager_3(this); }
+        ~vector() { std_vector_Tidy_FixedString_64(this); }
 
         bool empty() const { return _Myfirst == _Mylast; }
         void clear();
@@ -3610,14 +3764,14 @@ namespace _impl
 }   // namespace ns_bnet_UgcListCategoriesResult_scalar_deleting_dtor
 
 // @f4 0x142631f30
-namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_3 {
-extern void bnet_impl_FixedVector_ClearStaticBuffer_BSModsManager_2(void*);
-extern void std_vector_clear_BSModsManager_2(void*);
-extern void std_vector_Tidy_BSModsManager_2(void*);
+namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_32_16 {
+extern void bnet_impl_FixedVector_ClearStaticBuffer_32_16(void*);
+extern void std_vector_clear_FixedString_32(void*);
+extern void std_vector_Tidy_FixedString_32(void*);
 
 struct SBase {
     ~SBase() {
-        std_vector_Tidy_BSModsManager_2(this);
+        std_vector_Tidy_FixedString_32(this);
     }
 };
 
@@ -3629,27 +3783,27 @@ struct S : SBase {
 
     ~S() {
         if (f0 == f8) {
-            bnet_impl_FixedVector_ClearStaticBuffer_BSModsManager_2(this);
+            bnet_impl_FixedVector_ClearStaticBuffer_32_16(this);
         } else {
-            std_vector_clear_BSModsManager_2(this);
+            std_vector_clear_FixedString_32(this);
         }
         f18 = nullptr;
     }
 };
 
-void* bnet_impl_FixedVector_scalar_deleting_dtor_3(S* self, uint32_t flags) {
+void* bnet_impl_FixedVector_scalar_deleting_dtor_32_16(S* self, uint32_t flags) {
     self->~S();
     if (flags & 1) {
         ::operator delete(self);
     }
     return self;
 }
-}   // namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_3
+}   // namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_32_16
 
 // @f4 0x142631f90
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_10 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_32_16 {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -3679,16 +3833,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_10
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_32_16
 
 // @f4 0x142632010
 namespace ns_bnet_UgcListDlcRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -3718,14 +3872,14 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
 }   // namespace ns_bnet_UgcListDlcRequest_scalar_deleting_dtor
 
 // @f4 0x1426323d0
-namespace ns_bnet_BuildUrl_bnet_GlobalInfo {
+namespace ns_bnet_BuildUrl_GlobalInfo {
 // bnet::Url, named after its destructor.
 class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
@@ -3768,11 +3922,11 @@ Url BuildUrl(const GlobalInfo& info)
 }
 }
 }
-}   // namespace ns_bnet_BuildUrl_bnet_GlobalInfo
+}   // namespace ns_bnet_BuildUrl_GlobalInfo
 
 // @f4 0x142633da0
-namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_4 {
-extern "C" void operator_delete_void(void* ptr);
+namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_Platform {
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 extern "C" void* bnet_impl_detail_ToValue_ctor_helper;
 
 struct Cls {
@@ -3782,7 +3936,7 @@ struct Cls {
     void* unk18;
 };
 
-extern "C" Cls* bnet_impl_FixedVector_scalar_deleting_dtor_4(Cls* self, uint32_t flags)
+extern "C" Cls* bnet_impl_FixedVector_scalar_deleting_dtor_Platform(Cls* self, uint32_t flags)
 {
     void* p = self->data;
     if (p != self->end) {
@@ -3796,16 +3950,16 @@ extern "C" Cls* bnet_impl_FixedVector_scalar_deleting_dtor_4(Cls* self, uint32_t
         self->unk10 = nullptr;
     }
     if (flags & 1) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
-}   // namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_4
+}   // namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_Platform
 
 // @f4 0x142633e00
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_11 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_Platform {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -3835,69 +3989,69 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_11
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_Platform
 
 // @f4 0x142634440
 namespace ns_bnet_PlatformStringToEnum {
-extern int __fastcall bnet_impl_StringUtil_AsciiCaseCompare_char_char(const char* s1, const char* s2);
-extern const char string_2725[];
-extern const char string_2726[];
-extern const char string_2727[];
-extern const char string_2728[];
-extern const char string_2729[];
-extern const char string_2730[];
-extern const char string_2731[];
-extern const char string_2856[];
-extern const char string_2857[];
-extern const char string_2858[];
-extern const char string_2859[];
-extern const char string_2860[];
+extern int __fastcall bnet_impl_StringUtil_AsciiCaseCompare(const char* s1, const char* s2);
+extern const char str_WINDOWS[];
+extern const char str_LINUX[];
+extern const char str_BNET[];
+extern const char str_NINTENDONETWORK[];
+extern const char str_ANDROID[];
+extern const char str_XB1[];
+extern const char str_PS4[];
+extern const char str_GOOGLEPLAY[];
+extern const char str_XBOXLIVE[];
+extern const char str_PLAYSTATIONNETWORK[];
+extern const char str_APPLEGAMECENTER[];
+extern const char str_IOS[];
 
 int64_t __fastcall bnet_PlatformStringToEnum(char* platformString)  // src: PDB 1.10.155 (bnet::PlatformStringToEnum)
 {
 
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(platformString, string_2856) == 0)  // "GOOGLEPLAY"
+    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, str_GOOGLEPLAY) == 0)  // "GOOGLEPLAY"
         return 0;
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(platformString, string_2857) == 0)  // "XBOXLIVE"
+    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, str_XBOXLIVE) == 0)  // "XBOXLIVE"
         return 1;
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(platformString, string_2858) == 0)  // "PLAYSTATIONNETWORK"
+    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, str_PLAYSTATIONNETWORK) == 0)  // "PLAYSTATIONNETWORK"
         return 2;
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(platformString, string_2725) == 0)  // "WINDOWS"
+    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, str_WINDOWS) == 0)  // "WINDOWS"
         return 3;
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(platformString, string_2859) == 0)  // "APPLEGAMECENTER"
+    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, str_APPLEGAMECENTER) == 0)  // "APPLEGAMECENTER"
         return 4;
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(platformString, string_2726) == 0)  // "LINUX"
+    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, str_LINUX) == 0)  // "LINUX"
         return 5;
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(platformString, string_2727) == 0)  // "BNET"
+    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, str_BNET) == 0)  // "BNET"
         return 6;
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(platformString, string_2728) == 0)  // "NINTENDONETWORK"
+    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, str_NINTENDONETWORK) == 0)  // "NINTENDONETWORK"
         return 7;
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(platformString, string_2729) == 0)  // "ANDROID"
+    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, str_ANDROID) == 0)  // "ANDROID"
         return 0;
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(platformString, string_2730) == 0)  // "XB1"
+    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, str_XB1) == 0)  // "XB1"
         return 1;
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(platformString, string_2731) == 0)  // "PS4"
+    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, str_PS4) == 0)  // "PS4"
         return 2;
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(platformString, string_2725) == 0)  // "WINDOWS"
+    if (bnet_impl_StringUtil_AsciiCaseCompare(platformString, str_WINDOWS) == 0)  // "WINDOWS"
         return 3;
-    int result = bnet_impl_StringUtil_AsciiCaseCompare_char_char(platformString, string_2860) == 0 ? 4 : 8;  // "IOS"
+    int result = bnet_impl_StringUtil_AsciiCaseCompare(platformString, str_IOS) == 0 ? 4 : 8;  // "IOS"
     return result;
 }
 }   // namespace ns_bnet_PlatformStringToEnum
 
 // @f4 0x142635cb0
-namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_5 {
-extern void bnet_impl_FixedVector_ClearStaticBuffer_12(void*);
-extern void std_vector_clear_BSModsManager_4(void*);
-extern void std_vector_Tidy_BSModsManager_4(void*);
+namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_128_8 {
+extern void bnet_impl_FixedVector_ClearStaticBuffer_128_8(void*);
+extern void std_vector_clear_FixedString_128(void*);
+extern void std_vector_Tidy_FixedString_128(void*);
 
 struct SBase {
     ~SBase() {
-        std_vector_Tidy_BSModsManager_4(this);
+        std_vector_Tidy_FixedString_128(this);
     }
 };
 
@@ -3909,27 +4063,27 @@ struct S : SBase {
 
     ~S() {
         if (f0 == f8) {
-            bnet_impl_FixedVector_ClearStaticBuffer_12(this);
+            bnet_impl_FixedVector_ClearStaticBuffer_128_8(this);
         } else {
-            std_vector_clear_BSModsManager_4(this);
+            std_vector_clear_FixedString_128(this);
         }
         f18 = nullptr;
     }
 };
 
-void* bnet_impl_FixedVector_scalar_deleting_dtor_5(S* self, uint32_t flags) {
+void* bnet_impl_FixedVector_scalar_deleting_dtor_128_8(S* self, uint32_t flags) {
     self->~S();
     if (flags & 1) {
         ::operator delete(self);
     }
     return self;
 }
-}   // namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_5
+}   // namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_128_8
 
 // @f4 0x142635d10
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_12 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_128_8 {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -3959,15 +4113,15 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_12
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_128_8
 
 // @f4 0x142637780
-namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_6 {
-extern void bnet_impl_FixedVector_ClearStaticBuffer_13(void*);
+namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_UgcAuthor {
+extern void bnet_impl_FixedVector_ClearStaticBuffer_UgcAuthor(void*);
 extern void std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_clear(void*);
 extern void std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Tidy(void*);
 
@@ -3985,7 +4139,7 @@ struct S : SBase {
 
     ~S() {
         if (f0 == f8) {
-            bnet_impl_FixedVector_ClearStaticBuffer_13(this);
+            bnet_impl_FixedVector_ClearStaticBuffer_UgcAuthor(this);
         } else {
             std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_clear(this);
         }
@@ -3993,19 +4147,19 @@ struct S : SBase {
     }
 };
 
-void* bnet_impl_FixedVector_scalar_deleting_dtor_6(S* self, uint32_t flags) {
+void* bnet_impl_FixedVector_scalar_deleting_dtor_UgcAuthor(S* self, uint32_t flags) {
     self->~S();
     if (flags & 1) {
         ::operator delete(self);
     }
     return self;
 }
-}   // namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_6
+}   // namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_UgcAuthor
 
 // @f4 0x1426377e0
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_13 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_UgcAuthor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -4035,11 +4189,11 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_13
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_UgcAuthor
 
 // @f4 0x142637860
 namespace ns_bnet_UgcAuthor_scalar_deleting_dtor {
@@ -4077,7 +4231,7 @@ Holder* Holder::destroy(uint32_t flags)
 // @f4 0x1426378b0
 namespace ns_bnet_UgcListFollowedAuthorRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -4107,32 +4261,32 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
 }   // namespace ns_bnet_UgcListFollowedAuthorRequest_scalar_deleting_dtor
 
 // @f4 0x142638c20
-namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_7 {
-void bnet_impl_FixedVector_dtor_22(void* apArg1, int apArg2);
+namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_UgcNotification {
+void bnet_impl_FixedVector_dtor_UgcNotification(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
-void* bnet_impl_FixedVector_scalar_deleting_dtor_7(void* apArg1, int apArg2)
+void* bnet_impl_FixedVector_scalar_deleting_dtor_UgcNotification(void* apArg1, int apArg2)
 {
-    bnet_impl_FixedVector_dtor_22(apArg1, apArg2);
+    bnet_impl_FixedVector_dtor_UgcNotification(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
         FreeDefaultAlignedAllocation(apArg1);
     }
     return apArg1;
 }
-}   // namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_7
+}   // namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_UgcNotification
 
 // @f4 0x142638c50
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_14 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_UgcNotification {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -4162,16 +4316,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_14
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_UgcNotification
 
 // @f4 0x142638cd0
 namespace ns_bnet_UgcListNotificationRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -4201,7 +4355,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -4224,14 +4378,14 @@ void* bnet_UgcNotification_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_bnet_UgcNotification_scalar_deleting_dtor
 
 // @f4 0x14263b6f0
-namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_8 {
-extern void bnet_impl_FixedVector_ClearStaticBuffer_BSModsManager(void*);
-extern void std_vector_clear_BSModsManager(void*);
-extern void std_vector_Tidy_BSModsManager(void*);
+namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_10_16 {
+extern void bnet_impl_FixedVector_ClearStaticBuffer_10_16(void*);
+extern void std_vector_clear_FixedString_10(void*);
+extern void std_vector_Tidy_FixedString_10(void*);
 
 struct SBase {
     ~SBase() {
-        std_vector_Tidy_BSModsManager(this);
+        std_vector_Tidy_FixedString_10(this);
     }
 };
 
@@ -4243,27 +4397,27 @@ struct S : SBase {
 
     ~S() {
         if (f0 == f8) {
-            bnet_impl_FixedVector_ClearStaticBuffer_BSModsManager(this);
+            bnet_impl_FixedVector_ClearStaticBuffer_10_16(this);
         } else {
-            std_vector_clear_BSModsManager(this);
+            std_vector_clear_FixedString_10(this);
         }
         f18 = nullptr;
     }
 };
 
-void* bnet_impl_FixedVector_scalar_deleting_dtor_8(S* self, uint32_t flags) {
+void* bnet_impl_FixedVector_scalar_deleting_dtor_10_16(S* self, uint32_t flags) {
     self->~S();
     if (flags & 1) {
         ::operator delete(self);
     }
     return self;
 }
-}   // namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_8
+}   // namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_10_16
 
 // @f4 0x14263b750
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_15 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_10_16 {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -4293,16 +4447,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_15
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_10_16
 
 // @f4 0x14263b7d0
 namespace ns_bnet_UgcListBlacklistedRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -4332,20 +4486,20 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
 }   // namespace ns_bnet_UgcListBlacklistedRequest_scalar_deleting_dtor
 
 // @f4 0x14263bc40
-namespace ns_bnet_BuildUrl_bnet_GlobalInfo_bnet_Platform {
+namespace ns_bnet_BuildUrl_GlobalInfo_Platform {
 // bnet::Url, named after its destructor.
 class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
 
 void bnet_Url_ctor_char(Url* url, const char* text);
-void bnet_Url_AppendQuery_char_char(Url* url, const char* key, const char* value);
+void bnet_Url_AppendQuery(Url* url, const char* key, const char* value);
 
 class bnet_Url_dtor
 {
@@ -4383,18 +4537,18 @@ namespace WorkshopBlacklistFile
 Url BuildUrl(const GlobalInfo& info, Platform platform)
 {
     Url url("/ugc-workshop/blacklist");
-    bnet_Url_AppendQuery_char_char(&url, "platform", PlatformEnumToString(platform));
-    bnet_Url_AppendQuery_char_char(&url, "product", bnet_GlobalInfo_GetProduct(info));
+    bnet_Url_AppendQuery(&url, "platform", PlatformEnumToString(platform));
+    bnet_Url_AppendQuery(&url, "product", bnet_GlobalInfo_GetProduct(info));
     return url;
 }
 }
 }
-}   // namespace ns_bnet_BuildUrl_bnet_GlobalInfo_bnet_Platform
+}   // namespace ns_bnet_BuildUrl_GlobalInfo_Platform
 
 // @f4 0x14263cb70
 namespace ns_bnet_UgcListFeaturedContentRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -4424,14 +4578,14 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
 }   // namespace ns_bnet_UgcListFeaturedContentRequest_scalar_deleting_dtor
 
 // @f4 0x14263cdf0
-namespace ns_bnet_BuildUrl_bnet_GlobalInfo_char_bnet_Ugc_ListFeaturedParams {
+namespace ns_bnet_BuildUrl_Ugc {
 // Builds the featured-content URL for the given path: starts from the path,
 // then appends the product, the platform (the requested browse platform when
 // set, the current platform otherwise) and the two Creation Club flags as
@@ -4454,7 +4608,7 @@ public:
     ~bnet_Url_dtor();
 
     void bnet_Url_ctor_char(const char* path); // bnet_Url_dtor constructor (src: PDB 1.10.155)
-    void bnet_Url_AppendQuery_char_char(const char* key, const char* value); // AppendQuery (src: PDB 1.10.155)
+    void bnet_Url_AppendQuery(const char* key, const char* value); // AppendQuery (src: PDB 1.10.155)
 
 private:
     char m_url[0xfc0];
@@ -4494,33 +4648,33 @@ struct FeaturedParams
 
 bnet::Platform bnet_GetCurrentPlatform(); // GetCurrentPlatform (src: PDB 1.10.155)
 
-bnet_Url_dtor bnet_BuildUrl_bnet_GlobalInfo_char_bnet_Ugc_ListFeaturedParams(const GlobalInfo& info, const char* path, const FeaturedParams& params)
+bnet_Url_dtor bnet_BuildUrl_Ugc(const GlobalInfo& info, const char* path, const FeaturedParams& params)
 {
     bnet_Url_dtor url(path);
-    url.bnet_Url_AppendQuery_char_char("product", info.bnet_GlobalInfo_GetProduct());
+    url.bnet_Url_AppendQuery("product", info.bnet_GlobalInfo_GetProduct());
 
     bnet::Platform platform = bnet_GetCurrentPlatform();
     OptionalPlatformRef browsePlatform = params.BrowsePlatform;
     if (browsePlatform.m_hasData)
         platform = browsePlatform.m_data;
 
-    url.bnet_Url_AppendQuery_char_char("platform", bnet::PlatformEnumToString(platform));
-    url.bnet_Url_AppendQuery_char_char("cc_mods", params.CreationClubMod ? "true" : "false");
-    url.bnet_Url_AppendQuery_char_char("cc_studio_owner", params.CreationClubStudioOwner ? "true" : "false");
+    url.bnet_Url_AppendQuery("platform", bnet::PlatformEnumToString(platform));
+    url.bnet_Url_AppendQuery("cc_mods", params.CreationClubMod ? "true" : "false");
+    url.bnet_Url_AppendQuery("cc_studio_owner", params.CreationClubStudioOwner ? "true" : "false");
     return url;
 }
-}   // namespace ns_bnet_BuildUrl_bnet_GlobalInfo_char_bnet_Ugc_ListFeaturedParams
+}   // namespace ns_bnet_BuildUrl_Ugc
 
 // @f4 0x14263ced0
-namespace ns_bnet_BuildUrl_bnet_GlobalInfo_char_bnet_Platform {
+namespace ns_bnet_BuildUrl_GlobalInfo_char_Platform {
 // bnet::Url, named after its destructor.
 class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
 
 void bnet_Url_ctor_char(Url* url, const char* text);
-void bnet_Url_AppendQuery_char_char(Url* url, const char* key, const char* value);
-extern const char string_2853[];
-extern const char string_2863[];
+void bnet_Url_AppendQuery(Url* url, const char* key, const char* value);
+extern const char str_product[];
+extern const char str_platform[];
 
 class bnet_Url_dtor
 {
@@ -4558,18 +4712,18 @@ namespace ProductPlatformFile
 Url BuildUrl(const GlobalInfo& info, const char* basePath, Platform platform)
 {
     Url url(basePath);
-    bnet_Url_AppendQuery_char_char(&url, string_2853, bnet_GlobalInfo_GetProduct(info));
-    bnet_Url_AppendQuery_char_char(&url, string_2863, PlatformEnumToString(platform));
+    bnet_Url_AppendQuery(&url, str_product, bnet_GlobalInfo_GetProduct(info));
+    bnet_Url_AppendQuery(&url, str_platform, PlatformEnumToString(platform));
     return url;
 }
 }
 }
-}   // namespace ns_bnet_BuildUrl_bnet_GlobalInfo_char_bnet_Platform
+}   // namespace ns_bnet_BuildUrl_GlobalInfo_char_Platform
 
 // @f4 0x14263d550
 namespace ns_bnet_UgcListByEntitlementIdsRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -4599,7 +4753,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -4608,7 +4762,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x14263dca0
 namespace ns_bnet_UgcNotificationAcknowledgeRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -4638,7 +4792,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -4663,7 +4817,7 @@ void* bnet_UgcPreviewUploadRequest_scalar_deleting_dtor(void* apArg1, int apArg2
 // @f4 0x14263df60
 namespace ns_bnet_UgcQueryRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -4693,7 +4847,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -4702,7 +4856,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x14263e1d0
 namespace ns_bnet_UgcRateRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -4732,16 +4886,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
 }   // namespace ns_bnet_UgcRateRequest_scalar_deleting_dtor
 
 // @f4 0x14263ea00
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_16 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_UgcReleaseNote {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -4771,16 +4925,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_16
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_UgcReleaseNote
 
 // @f4 0x14263ea80
 namespace ns_bnet_UgcAddReleaseNoteRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -4810,7 +4964,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -4819,7 +4973,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x14263f710
 namespace ns_bnet_UgcUpdateReleaseNoteRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -4849,7 +5003,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -4910,17 +5064,77 @@ namespace bnet
 // @f4 0x1426427b0
 namespace ns_bnet_Job_scalar_deleting_dtor {
 extern const void* const bnet_Job_vftable[];
-void operator_delete_void(void* storage);
+void operator_delete_BGSAIWorldLocation(void* storage);
 
 // src: RTTI bnetJob; REASONED destroys the object and conditionally releases its storage.
 void* DeletebnetJob(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = bnet_Job_vftable;
     if (flags & 1) {
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     }
     return object;
 }
 }   // namespace ns_bnet_Job_scalar_deleting_dtor
+
+// @f4 0x142643780
+namespace ns_bnet_AcquirableFreeLessHeap_scalar_deleting_dtor {
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* memory);
+
+namespace bnet {
+struct IHeap {
+    virtual void slot0();
+    virtual void slot1();
+    virtual ~IHeap() {}
+};
+
+struct FreeLessHeap : IHeap {
+    void* backing;
+    virtual ~FreeLessHeap() { bnet_impl_detail_ToValue_ctor_helper(backing); }
+};
+
+// src: RTTI
+struct __declspec(novtable) AcquirableFreeLessHeap : IHeap {
+    FreeLessHeap heap;
+    virtual ~AcquirableFreeLessHeap() {}
+    AcquirableFreeLessHeap* bnet_AcquirableFreeLessHeap_scalar_deleting_dtor(uint32_t flags);
+};
+}
+
+bnet::AcquirableFreeLessHeap* bnet::AcquirableFreeLessHeap::bnet_AcquirableFreeLessHeap_scalar_deleting_dtor(uint32_t flags)
+{
+    this->AcquirableFreeLessHeap::~AcquirableFreeLessHeap();
+    if (flags & 1)
+        operator delete(this);
+    return this;
+}
+}   // namespace ns_bnet_AcquirableFreeLessHeap_scalar_deleting_dtor
+
+// @f4 0x1426437f0
+namespace ns_bnet_FreeLessHeap_scalar_deleting_dtor {
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* memory);
+
+namespace bnet {
+struct IHeap {
+    virtual void slot0();
+    virtual void slot1();
+    virtual ~IHeap() {}
+};
+
+struct FreeLessHeap : IHeap {
+    void* backing;
+    virtual ~FreeLessHeap() { bnet_impl_detail_ToValue_ctor_helper(backing); }
+    FreeLessHeap* bnet_FreeLessHeap_scalar_deleting_dtor(uint32_t flags);
+};
+}
+
+bnet::FreeLessHeap* bnet::FreeLessHeap::bnet_FreeLessHeap_scalar_deleting_dtor(uint32_t flags)
+{
+    this->FreeLessHeap::~FreeLessHeap();
+    if (flags & 1)
+        operator delete(this);
+    return this;
+}
+}   // namespace ns_bnet_FreeLessHeap_scalar_deleting_dtor
 
 // @f4 0x142645d80
 namespace ns_bnet_operator_ne {
@@ -4956,6 +5170,68 @@ void* bnet_NetworkLoop_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_bnet_NetworkLoop_scalar_deleting_dtor
 
+// @f4 0x142649d60
+namespace ns_bnet_MakeCallback_lambda_588386b9 {
+void bnet_CallbackWrapper_ctor_4(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
+
+unsigned __int64 bnet_MakeCallback_lambda_588386b9(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+{
+	bnet_CallbackWrapper_ctor_4(auiArg0, auiArg1, auiArg2, auiArg3, 0);
+	return auiArg0;
+}
+}   // namespace ns_bnet_MakeCallback_lambda_588386b9
+
+// @f4 0x14264a5f0
+namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_588386b9 {
+// src: placeholder name bnet_CallbackWrapper_scalar_deleting_dtor_lambda_588386b9 (scalar deleting destructor of a CallbackBind<Callback<SessionAuthResult, HttpResponseInfo>> in bnet)
+// Scalar deleting destructor written as the real destructor chain: the Callback vtable is stored, the
+// bound member is destroyed, then the base step stores the BaseCallback vtable; free when the flag is set.
+extern void *bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
+extern void *bnet_BaseCallback_vftable;
+void bnet_SessionAuthResult_dtor(void *member);
+void FreeDefaultAlignedAllocation(void *memory);
+
+struct BoundMember {
+	char storage[1];
+	~BoundMember() { bnet_SessionAuthResult_dtor(this); }
+};
+
+struct BaseStep {
+	void *vtable;
+	~BaseStep() { vtable = &bnet_BaseCallback_vftable; }
+};
+
+struct BoundCallback : BaseStep {
+	char pad[0x10];
+	BoundMember bound;
+};
+
+void *bnet_CallbackWrapper_scalar_deleting_dtor_lambda_588386b9(BoundCallback *self, unsigned int flags)
+{
+	self->vtable = &bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
+	self->~BoundCallback();
+	if (flags & 1)
+		FreeDefaultAlignedAllocation(self);
+	return self;
+}
+}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_588386b9
+
+// @f4 0x14264a650
+namespace ns_bnet_UserProcessor_scalar_deleting_dtor {
+void bnet_UserProcessor_dtor(void* apArg1, int apArg2);
+void FreeDefaultAlignedAllocation(void* apArg1);
+
+void* bnet_UserProcessor_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    bnet_UserProcessor_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        FreeDefaultAlignedAllocation(apArg1);
+    }
+    return apArg1;
+}
+}   // namespace ns_bnet_UserProcessor_scalar_deleting_dtor
+
 // @f4 0x14264c060
 namespace ns_bnet_GetWeakUser {
 std::weak_ptr<int> bnet_GetWeakUser(const std::weak_ptr<int>& other)
@@ -4966,7 +5242,7 @@ std::weak_ptr<int> bnet_GetWeakUser(const std::weak_ptr<int>& other)
 
 // @f4 0x14264c610
 namespace ns_bnet_SessionAuthTypeStringToEnum {
-int bnet_impl_StringUtil_AsciiCaseCompare_char_char(const char* name, const char* candidate);
+int bnet_impl_StringUtil_AsciiCaseCompare(const char* name, const char* candidate);
 
 namespace bnet
 {
@@ -5014,24 +5290,24 @@ namespace bnet
 // src: PDB 1.10.155 symbol bnet::SessionAuthTypeStringToEnum
 bnet::Optional<bnet::SessionAuthType, 1> bnet::SessionAuthTypeStringToEnum(const char* name)
 {
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "basic") == 0)
+    if (bnet_impl_StringUtil_AsciiCaseCompare(name, "basic") == 0)
         return SessionAuthType_Basic;
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "anonymous") == 0 || bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "anonymous-account") == 0)
+    if (bnet_impl_StringUtil_AsciiCaseCompare(name, "anonymous") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "anonymous-account") == 0)
         return SessionAuthType_Anonymous;
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "legal documents") == 0 || bnet_impl_StringUtil_AsciiCaseCompare_char_char(name, "legal-docs") == 0)
+    if (bnet_impl_StringUtil_AsciiCaseCompare(name, "legal documents") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "legal-docs") == 0)
         return SessionAuthType_LegalDocs;
     return NullOptT();
 }
 }   // namespace ns_bnet_SessionAuthTypeStringToEnum
 
 // @f4 0x14264ca30
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_17 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_bool {
 // HttpRequest vftable installed while the base subobjects are destroyed.  // src: PDB 1.10.155
 extern const unsigned char bnet_HttpRequest_bnet_Callback_bool_bnet_HttpResponseInfo_vftable[];
 
 extern "C" {
 // MemoryManager deallocation used by the deleting destructor path.
-void operator_delete_void(void* block);
+void operator_delete_BGSAIWorldLocation(void* block);
 // bnet::BaseHttpRequest::~BaseHttpRequest  // src: PDB 1.10.155
 void bnet_BaseHttpRequest_dtor(void* self);
 // bnet::_impl::JsonBuilder::~JsonBuilder  // src: PDB 1.10.155
@@ -5048,7 +5324,7 @@ struct HttpRequest {
 };
 
 // bnet::HttpRequest<bnet::Callback<bool,bnet::HttpResponseInfo>>::`scalar deleting destructor'  // src: PDB 1.10.155
-HttpRequest* bnet_HttpRequest_scalar_deleting_dtor_2(HttpRequest* self, int flags)
+HttpRequest* bnet_HttpRequest_scalar_deleting_dtor_bool(HttpRequest* self, int flags)
 {
     try {
         self->vftable = bnet_HttpRequest_bnet_Callback_bool_bnet_HttpResponseInfo_vftable;
@@ -5063,15 +5339,15 @@ HttpRequest* bnet_HttpRequest_scalar_deleting_dtor_2(HttpRequest* self, int flag
         bnet_BaseHttpRequest_dtor(self);
 
         if ((flags & 1) != 0)
-            operator_delete_void(self);
+            operator_delete_BGSAIWorldLocation(self);
 
         return self;
     } catch (...) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
         throw;
     }
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_17
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_bool
 
 // @f4 0x14264cab0
 namespace ns_bnet_AcceptLegalDocumentsRequest_scalar_deleting_dtor {
@@ -5132,19 +5408,19 @@ namespace bnet
 }   // namespace ns_bnet_AcceptLegalDocumentsRequest_scalar_deleting_dtor
 
 // @f4 0x14264ef50
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_7 {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_bnet_std_ListLegalDocumentsFlow {
 extern const void* const bnet_BaseCallback_vftable[];
-void operator_delete_void(void* storage);
+void operator_delete_BGSAIWorldLocation(void* storage);
 
 // src: RTTI BnetCallbackBindBnetCallbackBnet_stdVoid_tBnetHttpResponseInfoBnetListLegalDocumentsFlow; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBnetCallbackBindBnetCallbackBnet_stdVoid_tBnetHttpResponseInfoBnetListLegalDocumentsFlow(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = bnet_BaseCallback_vftable;
     if (flags & 1) {
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     }
     return object;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_7
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_bnet_std_ListLegalDocumentsFlow
 
 // @f4 0x14264eff0
 namespace ns_bnet_ListLegalDocumentsFlow_scalar_deleting_dtor {
@@ -5163,9 +5439,9 @@ void* bnet_ListLegalDocumentsFlow_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_bnet_ListLegalDocumentsFlow_scalar_deleting_dtor
 
 // @f4 0x142650720
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_18 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_AccountLinkingResult {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -5195,16 +5471,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_18
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_AccountLinkingResult
 
 // @f4 0x1426507a0
 namespace ns_bnet_AccountLinkingRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -5234,7 +5510,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -5243,7 +5519,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x142650820
 namespace ns_bnet_AccountLinkingResult_scalar_deleting_dtor {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* allocation);
-void operator_delete_void(void* allocation);
+void operator_delete_BGSAIWorldLocation(void* allocation);
 
 struct Buffer
 {
@@ -5277,13 +5553,13 @@ Workspace* Workspace::bnet_AccountLinkingResult_scalar_deleting_dtor(uint32_t de
     scratch.Release();
     primary.Release();
     if (deletionFlags & 1)
-        operator_delete_void(this);
+        operator_delete_BGSAIWorldLocation(this);
     return this;
 }
 }   // namespace ns_bnet_AccountLinkingResult_scalar_deleting_dtor
 
 // @f4 0x142652d40
-namespace ns_bnet_Callback_scalar_deleting_dtor_4 {
+namespace ns_bnet_Callback_scalar_deleting_dtor_BeamUserData {
 namespace bnet {
 
 // src: PDB 1.10.155
@@ -5314,11 +5590,11 @@ public:
 template class Callback<UniquePtr<BeamUserData>, HttpResponseInfo>;
 
 }
-}   // namespace ns_bnet_Callback_scalar_deleting_dtor_4
+}   // namespace ns_bnet_Callback_scalar_deleting_dtor_BeamUserData
 
 // @f4 0x142652db0
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_9 {
-// bnet_CallbackBind_scalar_deleting_dtor_5  // src: reasoned
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_LegalDocument_AccountQuickCreateFlow {
+// bnet_CallbackBind_scalar_deleting_dtor_FixedVector_AccountQuickCreateFlow  // src: reasoned
 
 void FreeDefaultAlignedAllocation(void*);
 
@@ -5362,10 +5638,10 @@ private:
 template class bnet::Callback<
     bnet::UniquePtr< bnet::_impl::FixedVector<bnet::LegalDocument, 5, 1, bnet::_impl::StdAllocator<bnet::LegalDocument> > >,
     bnet::HttpResponseInfo>;
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_9
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_LegalDocument_AccountQuickCreateFlow
 
 // @f4 0x142652e20
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_10 {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_BeamUserData {
 namespace bnet
 {
     class BaseCallback
@@ -5393,7 +5669,7 @@ namespace bnet
             m_object = 0;
         }
 
-        void* bnet_CallbackBind_scalar_deleting_dtor_6(uint32_t flags);
+        void* bnet_CallbackBind_scalar_deleting_dtor_BeamUserData(uint32_t flags);
 
         char pad08[0x10];
         void* m_object;                 // 0x18
@@ -5403,30 +5679,30 @@ namespace bnet
     typedef Callback<UniquePtr<BeamUserData>, HttpResponseInfo> BeamCallback;
 }
 
-void* bnet::BeamCallback::bnet_CallbackBind_scalar_deleting_dtor_6(uint32_t flags)
+void* bnet::BeamCallback::bnet_CallbackBind_scalar_deleting_dtor_BeamUserData(uint32_t flags)
 {
     this->Callback::~Callback();
     if (flags & 1)
         operator delete(this);
     return this;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_10
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_BeamUserData
 
 // @f4 0x142652e90
-namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_9 {
-void bnet_impl_FixedVector_dtor_23(void* apArg1, int apArg2);
+namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_LegalDocument {
+void bnet_impl_FixedVector_dtor_LegalDocument(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
-void* bnet_impl_FixedVector_scalar_deleting_dtor_9(void* apArg1, int apArg2)
+void* bnet_impl_FixedVector_scalar_deleting_dtor_LegalDocument(void* apArg1, int apArg2)
 {
-    bnet_impl_FixedVector_dtor_23(apArg1, apArg2);
+    bnet_impl_FixedVector_dtor_LegalDocument(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
         FreeDefaultAlignedAllocation(apArg1);
     }
     return apArg1;
 }
-}   // namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_9
+}   // namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_LegalDocument
 
 // @f4 0x142652ec0
 namespace ns_bnet_AccountQuickCreateFlow_scalar_deleting_dtor {
@@ -5461,11 +5737,11 @@ void* bnet_LegalDocument_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_bnet_LegalDocument_scalar_deleting_dtor
 
 // @f4 0x142653de0
-namespace ns_bnet_MakeCallback {
+namespace ns_bnet_MakeCallback_AnonymousAuthenticationFlow {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_37[];
-    void bnet_SessionAuthResult_ctor_void(void*);
+    extern void* bnet_CallbackBind_vftable_AnonymousAuthenticationFlow[];
+    void bnet_SessionAuthResult_ctor_2(void*);
 }
 
 struct MemFnPtr {
@@ -5475,7 +5751,7 @@ struct MemFnPtr {
 
 struct InnerObj {
     uint8_t buf[0xA28];
-    InnerObj() { bnet_SessionAuthResult_ctor_void(this); }
+    InnerObj() { bnet_SessionAuthResult_ctor_2(this); }
     ~InnerObj();
 };
 
@@ -5513,18 +5789,18 @@ struct CallbackBind : CallbackBase {
     MemFnPtr fn;
 
     CallbackBind(void* t, MemFnPtr f) : CallbackBase(), target(t), fn(f) {
-        vftable = bnet_CallbackBind_vftable_37;
+        vftable = bnet_CallbackBind_vftable_AnonymousAuthenticationFlow;
     }
 };
 
-CallbackBind bnet_MakeCallback(void* target, MemFnPtr fn) {
+CallbackBind bnet_MakeCallback_AnonymousAuthenticationFlow(void* target, MemFnPtr fn) {
     return CallbackBind(target, fn);
 }
-}   // namespace ns_bnet_MakeCallback
+}   // namespace ns_bnet_MakeCallback_AnonymousAuthenticationFlow
 
 // @f4 0x142654500
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_11 {
-// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_7 (scalar deleting destructor of a CallbackBind<Callback<SessionAuthResult, HttpResponseInfo>> in bnet)
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_AnonymousAuthenticationFlow {
+// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_AnonymousAuthenticationFlow (scalar deleting destructor of a CallbackBind<Callback<SessionAuthResult, HttpResponseInfo>> in bnet)
 // Scalar deleting destructor written as the real destructor chain: the Callback vtable is stored, the
 // bound member is destroyed, then the base step stores the BaseCallback vtable; free when the flag is set.
 extern void *bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
@@ -5547,7 +5823,7 @@ struct BoundCallback : BaseStep {
 	BoundMember bound;
 };
 
-void *bnet_CallbackBind_scalar_deleting_dtor_7(BoundCallback *self, unsigned int flags)
+void *bnet_CallbackBind_scalar_deleting_dtor_AnonymousAuthenticationFlow(BoundCallback *self, unsigned int flags)
 {
 	self->vtable = &bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
 	self->~BoundCallback();
@@ -5555,7 +5831,7 @@ void *bnet_CallbackBind_scalar_deleting_dtor_7(BoundCallback *self, unsigned int
 		FreeDefaultAlignedAllocation(self);
 	return self;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_11
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_AnonymousAuthenticationFlow
 
 // @f4 0x142654560
 namespace ns_bnet_AnonymousAuthenticationFlow_scalar_deleting_dtor {
@@ -5574,7 +5850,7 @@ void* bnet_AnonymousAuthenticationFlow_scalar_deleting_dtor(void* apArg1, int ap
 }   // namespace ns_bnet_AnonymousAuthenticationFlow_scalar_deleting_dtor
 
 // @f4 0x142654ef0
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_12 {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_SessionAnonymousCreateFlow {
 // `scalar deleting destructor' of bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>
 // (written out by hand: the compiler-generated one cannot be named per address).
 void FreeDefaultAlignedAllocation(void* p); // operator delete
@@ -5607,18 +5883,18 @@ public:
 
 }
 
-void* bnet_CallbackBind_scalar_deleting_dtor_8(bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>* p, unsigned int flags)
+void* bnet_CallbackBind_scalar_deleting_dtor_SessionAnonymousCreateFlow(bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>* p, unsigned int flags)
 {
     p->bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>::~Callback();
     if (flags & 1)
         FreeDefaultAlignedAllocation(p);
     return p;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_12
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_SessionAnonymousCreateFlow
 
 // @f4 0x142654f50
 namespace ns_bnet_SessionAnonymousCreateFlow_scalar_deleting_dtor {
-void operator_delete_void(void* allocation);
+void operator_delete_BGSAIWorldLocation(void* allocation);
 
 namespace bnet {
 class AuthenticationFlow {
@@ -5631,7 +5907,7 @@ AuthenticationFlow* AuthenticationFlow::bnet_SessionAnonymousCreateFlow_scalar_d
 {
     bnet_AuthenticationFlow_dtor();
     if (deleteFlags & 1) {
-        operator_delete_void(this);
+        operator_delete_BGSAIWorldLocation(this);
     }
     return this;
 }
@@ -5639,7 +5915,7 @@ AuthenticationFlow* AuthenticationFlow::bnet_SessionAnonymousCreateFlow_scalar_d
 }   // namespace ns_bnet_SessionAnonymousCreateFlow_scalar_deleting_dtor
 
 // @f4 0x142655960
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_13 {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_SessionQuickCreateFlow {
 // `scalar deleting destructor' of bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>
 // (written out by hand: the compiler-generated one cannot be named per address).
 void FreeDefaultAlignedAllocation(void* p); // operator delete
@@ -5672,14 +5948,14 @@ public:
 
 }
 
-void* bnet_CallbackBind_scalar_deleting_dtor_9(bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>* p, unsigned int flags)
+void* bnet_CallbackBind_scalar_deleting_dtor_SessionQuickCreateFlow(bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>* p, unsigned int flags)
 {
     p->bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>::~Callback();
     if (flags & 1)
         FreeDefaultAlignedAllocation(p);
     return p;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_13
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_SessionQuickCreateFlow
 
 // @f4 0x1426559c0
 namespace ns_bnet_SessionQuickCreateFlow_scalar_deleting_dtor {
@@ -5700,7 +5976,7 @@ void* bnet_SessionQuickCreateFlow_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x142655cd0
 namespace ns_bnet_AccountDeletionRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -5730,7 +6006,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -5739,7 +6015,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x142655f90
 namespace ns_bnet_AddFingerprintRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -5769,7 +6045,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -5778,7 +6054,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x142656260
 namespace ns_bnet_IsAccountLinkableRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -5808,18 +6084,18 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
 }   // namespace ns_bnet_IsAccountLinkableRequest_scalar_deleting_dtor
 
 // @f4 0x142656880
-namespace ns_bnet_MakeCallback_2 {
+namespace ns_bnet_MakeCallback_UserCredentialsAuthenticationFlow {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_41[];
-    void bnet_SessionAuthResult_ctor_void(void*);
+    extern void* bnet_CallbackBind_vftable_SessionAuthResult_UserCredentialsAuthenticationFlow[];
+    void bnet_SessionAuthResult_ctor_2(void*);
 }
 
 struct MemFnPtr {
@@ -5829,7 +6105,7 @@ struct MemFnPtr {
 
 struct InnerObj {
     uint8_t buf[0xA28];
-    InnerObj() { bnet_SessionAuthResult_ctor_void(this); }
+    InnerObj() { bnet_SessionAuthResult_ctor_2(this); }
     ~InnerObj();
 };
 
@@ -5867,17 +6143,17 @@ struct CallbackBind : CallbackBase {
     MemFnPtr fn;
 
     CallbackBind(void* t, MemFnPtr f) : CallbackBase(), target(t), fn(f) {
-        vftable = bnet_CallbackBind_vftable_41;
+        vftable = bnet_CallbackBind_vftable_SessionAuthResult_UserCredentialsAuthenticationFlow;
     }
 };
 
-CallbackBind bnet_MakeCallback_2(void* target, MemFnPtr fn) {
+CallbackBind bnet_MakeCallback_UserCredentialsAuthenticationFlow(void* target, MemFnPtr fn) {
     return CallbackBind(target, fn);
 }
-}   // namespace ns_bnet_MakeCallback_2
+}   // namespace ns_bnet_MakeCallback_UserCredentialsAuthenticationFlow
 
 // @f4 0x142657830
-namespace ns_bnet_Callback_scalar_deleting_dtor_5 {
+namespace ns_bnet_Callback_scalar_deleting_dtor_BeamAuthResult {
 namespace bnet {
 
 // src: PDB 1.10.155
@@ -5908,14 +6184,14 @@ public:
 template class Callback<UniquePtr<BeamAuthResult>, HttpResponseInfo>;
 
 }
-}   // namespace ns_bnet_Callback_scalar_deleting_dtor_5
+}   // namespace ns_bnet_Callback_scalar_deleting_dtor_BeamAuthResult
 
 // @f4 0x1426578a0
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_14 {
-// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_10 (scalar deleting destructor of a bnet Callback<UniquePtr<T>, HttpResponseInfo>; PC_PDB_2019 0x1426578a0)
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_BeamAuthResult_UserCredentialsAuthenticationFlow {
+// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_BeamAuthResult_UserCredentialsAuthenticationFlow (scalar deleting destructor of a bnet Callback<UniquePtr<T>, HttpResponseInfo>; PC_PDB_2019 0x1426578a0)
 // Store the Callback vtable, run the bound function once if one is set and clear its argument, store the
 // BaseCallback vtable, and free the object when the delete flag is set.
-extern void *bnet_Callback_vftable_21;
+extern void *bnet_Callback_vftable_BeamAuthResult;
 extern void *bnet_BaseCallback_vftable;
 void FreeDefaultAlignedAllocation(void *memory);
 
@@ -5940,19 +6216,19 @@ struct BoundCallback : BaseStep {
 	BoundFunction bound;
 };
 
-void *bnet_CallbackBind_scalar_deleting_dtor_10(BoundCallback *self, unsigned int flags)
+void *bnet_CallbackBind_scalar_deleting_dtor_BeamAuthResult_UserCredentialsAuthenticationFlow(BoundCallback *self, unsigned int flags)
 {
-	self->vtable = &bnet_Callback_vftable_21;
+	self->vtable = &bnet_Callback_vftable_BeamAuthResult;
 	self->~BoundCallback();
 	if (flags & 1)
 		FreeDefaultAlignedAllocation(self);
 	return self;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_14
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_BeamAuthResult_UserCredentialsAuthenticationFlow
 
 // @f4 0x142657910
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_15 {
-// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_11 (scalar deleting destructor of a CallbackBind<Callback<SessionAuthResult, HttpResponseInfo>> in bnet)
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_SessionAuthResult_UserCredentialsAuthenticationFlow {
+// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_SessionAuthResult_UserCredentialsAuthenticationFlow (scalar deleting destructor of a CallbackBind<Callback<SessionAuthResult, HttpResponseInfo>> in bnet)
 // Scalar deleting destructor written as the real destructor chain: the Callback vtable is stored, the
 // bound member is destroyed, then the base step stores the BaseCallback vtable; free when the flag is set.
 extern void *bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
@@ -5975,7 +6251,7 @@ struct BoundCallback : BaseStep {
 	BoundMember bound;
 };
 
-void *bnet_CallbackBind_scalar_deleting_dtor_11(BoundCallback *self, unsigned int flags)
+void *bnet_CallbackBind_scalar_deleting_dtor_SessionAuthResult_UserCredentialsAuthenticationFlow(BoundCallback *self, unsigned int flags)
 {
 	self->vtable = &bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
 	self->~BoundCallback();
@@ -5983,7 +6259,7 @@ void *bnet_CallbackBind_scalar_deleting_dtor_11(BoundCallback *self, unsigned in
 		FreeDefaultAlignedAllocation(self);
 	return self;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_15
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_SessionAuthResult_UserCredentialsAuthenticationFlow
 
 // @f4 0x142657970
 namespace ns_bnet_UserCredentialsAuthenticationFlow_scalar_deleting_dtor {
@@ -6002,7 +6278,7 @@ void* bnet_UserCredentialsAuthenticationFlow_scalar_deleting_dtor(void* apArg1, 
 }   // namespace ns_bnet_UserCredentialsAuthenticationFlow_scalar_deleting_dtor
 
 // @f4 0x1426582c0
-namespace ns_bnet_MakeCallback_3 {
+namespace ns_bnet_MakeCallback_bnet_std_ExternalAuthenticationFlow {
 namespace bnet_std
 {
 	struct void_t
@@ -6078,18 +6354,18 @@ typedef bnet::CallbackBind<bnet::Callback<bnet_std::void_t, bnet::HttpResponseIn
 
 // Builds the bound HTTP-response callback for ExternalAuthenticationFlow and returns it by value
 // (the caller's return slot is constructed in place; the dead [rsp] dword is its constructed flag).
-ExternalAuthenticationFlowCallback bnet_MakeCallback_3(bnet::ExternalAuthenticationFlow* a_object, ExternalAuthenticationFlowCallback::Method a_method)
+ExternalAuthenticationFlowCallback bnet_MakeCallback_bnet_std_ExternalAuthenticationFlow(bnet::ExternalAuthenticationFlow* a_object, ExternalAuthenticationFlowCallback::Method a_method)
 {
 	return ExternalAuthenticationFlowCallback(a_object, a_method);
 }
-}   // namespace ns_bnet_MakeCallback_3
+}   // namespace ns_bnet_MakeCallback_bnet_std_ExternalAuthenticationFlow
 
 // @f4 0x142658320
-namespace ns_bnet_MakeCallback_4 {
+namespace ns_bnet_MakeCallback_SessionAuthResult_ExternalAuthenticationFlow {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_43[];
-    void bnet_SessionAuthResult_ctor_void(void*);
+    extern void* bnet_CallbackBind_vftable_SessionAuthResult_ExternalAuthenticationFlow[];
+    void bnet_SessionAuthResult_ctor_2(void*);
 }
 
 struct MemFnPtr {
@@ -6099,7 +6375,7 @@ struct MemFnPtr {
 
 struct InnerObj {
     uint8_t buf[0xA28];
-    InnerObj() { bnet_SessionAuthResult_ctor_void(this); }
+    InnerObj() { bnet_SessionAuthResult_ctor_2(this); }
     ~InnerObj();
 };
 
@@ -6137,36 +6413,36 @@ struct CallbackBind : CallbackBase {
     MemFnPtr fn;
 
     CallbackBind(void* t, MemFnPtr f) : CallbackBase(), target(t), fn(f) {
-        vftable = bnet_CallbackBind_vftable_43;
+        vftable = bnet_CallbackBind_vftable_SessionAuthResult_ExternalAuthenticationFlow;
     }
 };
 
-CallbackBind bnet_MakeCallback_4(void* target, MemFnPtr fn) {
+CallbackBind bnet_MakeCallback_SessionAuthResult_ExternalAuthenticationFlow(void* target, MemFnPtr fn) {
     return CallbackBind(target, fn);
 }
-}   // namespace ns_bnet_MakeCallback_4
+}   // namespace ns_bnet_MakeCallback_SessionAuthResult_ExternalAuthenticationFlow
 
 // @f4 0x142659910
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_16 {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_bnet_std_ExternalAuthenticationFlow {
 extern const void* const bnet_BaseCallback_vftable[];
-void operator_delete_void(void* storage);
+void operator_delete_BGSAIWorldLocation(void* storage);
 
 // src: RTTI BnetCallbackBindBnetCallbackBnet_stdVoid_tBnetHttpResponseInfoBnetExternalAuthenticationFlow; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBnetCallbackBindBnetCallbackBnet_stdVoid_tBnetHttpResponseInfoBnetExternalAuthenticationFlow(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = bnet_BaseCallback_vftable;
     if (flags & 1) {
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     }
     return object;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_16
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_bnet_std_ExternalAuthenticationFlow
 
 // @f4 0x142659940
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_17 {
-// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_12 (scalar deleting destructor of a bnet Callback<UniquePtr<T>, HttpResponseInfo>; PC_PDB_2019 0x142659940)
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_BeamAuthResult_ExternalAuthenticationFlow {
+// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_BeamAuthResult_ExternalAuthenticationFlow (scalar deleting destructor of a bnet Callback<UniquePtr<T>, HttpResponseInfo>; PC_PDB_2019 0x142659940)
 // Store the Callback vtable, run the bound function once if one is set and clear its argument, store the
 // BaseCallback vtable, and free the object when the delete flag is set.
-extern void *bnet_Callback_vftable_21;
+extern void *bnet_Callback_vftable_BeamAuthResult;
 extern void *bnet_BaseCallback_vftable;
 void FreeDefaultAlignedAllocation(void *memory);
 
@@ -6191,18 +6467,18 @@ struct BoundCallback : BaseStep {
 	BoundFunction bound;
 };
 
-void *bnet_CallbackBind_scalar_deleting_dtor_12(BoundCallback *self, unsigned int flags)
+void *bnet_CallbackBind_scalar_deleting_dtor_BeamAuthResult_ExternalAuthenticationFlow(BoundCallback *self, unsigned int flags)
 {
-	self->vtable = &bnet_Callback_vftable_21;
+	self->vtable = &bnet_Callback_vftable_BeamAuthResult;
 	self->~BoundCallback();
 	if (flags & 1)
 		FreeDefaultAlignedAllocation(self);
 	return self;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_17
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_BeamAuthResult_ExternalAuthenticationFlow
 
 // @f4 0x1426599b0
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_18 {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_SessionAuthResult_ExternalAuthenticationFlow {
 extern void bnet_SessionAuthResult_dtor(void*);
 
 namespace bnet {
@@ -6233,21 +6509,21 @@ public:
 
 } // namespace bnet
 
-void* bnet_CallbackBind_scalar_deleting_dtor_13(bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>* obj, unsigned int flags) {
+void* bnet_CallbackBind_scalar_deleting_dtor_SessionAuthResult_ExternalAuthenticationFlow(bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>* obj, unsigned int flags) {
     obj->bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>::~Callback();
     if (flags & 1) {
         ::operator delete(obj);
     }
     return obj;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_18
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_SessionAuthResult_ExternalAuthenticationFlow
 
 // @f4 0x14265a340
-namespace ns_bnet_MakeCallback_5 {
+namespace ns_bnet_MakeCallback_GameCodeAuthenticationFlow {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_45[];
-    void bnet_SessionAuthResult_ctor_void(void*);
+    extern void* bnet_CallbackBind_vftable_GameCodeAuthenticationFlow[];
+    void bnet_SessionAuthResult_ctor_2(void*);
 }
 
 struct MemFnPtr {
@@ -6257,7 +6533,7 @@ struct MemFnPtr {
 
 struct InnerObj {
     uint8_t buf[0xA28];
-    InnerObj() { bnet_SessionAuthResult_ctor_void(this); }
+    InnerObj() { bnet_SessionAuthResult_ctor_2(this); }
     ~InnerObj();
 };
 
@@ -6295,18 +6571,18 @@ struct CallbackBind : CallbackBase {
     MemFnPtr fn;
 
     CallbackBind(void* t, MemFnPtr f) : CallbackBase(), target(t), fn(f) {
-        vftable = bnet_CallbackBind_vftable_45;
+        vftable = bnet_CallbackBind_vftable_GameCodeAuthenticationFlow;
     }
 };
 
-CallbackBind bnet_MakeCallback_5(void* target, MemFnPtr fn) {
+CallbackBind bnet_MakeCallback_GameCodeAuthenticationFlow(void* target, MemFnPtr fn) {
     return CallbackBind(target, fn);
 }
-}   // namespace ns_bnet_MakeCallback_5
+}   // namespace ns_bnet_MakeCallback_GameCodeAuthenticationFlow
 
 // @f4 0x14265aa20
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_19 {
-// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_14 (scalar deleting destructor of a CallbackBind<Callback<SessionAuthResult, HttpResponseInfo>> in bnet)
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_GameCodeAuthenticationFlow {
+// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_GameCodeAuthenticationFlow (scalar deleting destructor of a CallbackBind<Callback<SessionAuthResult, HttpResponseInfo>> in bnet)
 // Scalar deleting destructor written as the real destructor chain: the Callback vtable is stored, the
 // bound member is destroyed, then the base step stores the BaseCallback vtable; free when the flag is set.
 extern void *bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
@@ -6329,7 +6605,7 @@ struct BoundCallback : BaseStep {
 	BoundMember bound;
 };
 
-void *bnet_CallbackBind_scalar_deleting_dtor_14(BoundCallback *self, unsigned int flags)
+void *bnet_CallbackBind_scalar_deleting_dtor_GameCodeAuthenticationFlow(BoundCallback *self, unsigned int flags)
 {
 	self->vtable = &bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
 	self->~BoundCallback();
@@ -6337,7 +6613,7 @@ void *bnet_CallbackBind_scalar_deleting_dtor_14(BoundCallback *self, unsigned in
 		FreeDefaultAlignedAllocation(self);
 	return self;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_19
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_GameCodeAuthenticationFlow
 
 // @f4 0x14265aa80
 namespace ns_bnet_GameCodeAuthenticationFlow_scalar_deleting_dtor {
@@ -6356,7 +6632,7 @@ void* bnet_GameCodeAuthenticationFlow_scalar_deleting_dtor(void* apArg1, int apA
 }   // namespace ns_bnet_GameCodeAuthenticationFlow_scalar_deleting_dtor
 
 // @f4 0x14265c1d0
-namespace ns_bnet_Callback_scalar_deleting_dtor_6 {
+namespace ns_bnet_Callback_scalar_deleting_dtor_UpgradeTokenResult {
 namespace bnet {
 
 // src: PDB 1.10.155
@@ -6387,29 +6663,29 @@ public:
 template class Callback<UniquePtr<UpgradeTokenResult>, HttpResponseInfo>;
 
 }
-}   // namespace ns_bnet_Callback_scalar_deleting_dtor_6
+}   // namespace ns_bnet_Callback_scalar_deleting_dtor_UpgradeTokenResult
 
 // @f4 0x14265c240
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_20 {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_bnet_std_UnlinkAccountFlow {
 extern const void* const bnet_BaseCallback_vftable[];
-void operator_delete_void(void* storage);
+void operator_delete_BGSAIWorldLocation(void* storage);
 
 // src: RTTI BnetCallbackBindBnetCallbackBnet_stdVoid_tBnetHttpResponseInfoBnetUnlinkAccountFlow; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBnetCallbackBindBnetCallbackBnet_stdVoid_tBnetHttpResponseInfoBnetUnlinkAccountFlow(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = bnet_BaseCallback_vftable;
     if (flags & 1) {
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     }
     return object;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_20
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_bnet_std_UnlinkAccountFlow
 
 // @f4 0x14265c270
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_21 {
-// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_15 (scalar deleting destructor of a bnet Callback<UniquePtr<T>, HttpResponseInfo>; PC_PDB_2019 0x14265c270)
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_UpgradeTokenResult {
+// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_UpgradeTokenResult (scalar deleting destructor of a bnet Callback<UniquePtr<T>, HttpResponseInfo>; PC_PDB_2019 0x14265c270)
 // Store the Callback vtable, run the bound function once if one is set and clear its argument, store the
 // BaseCallback vtable, and free the object when the delete flag is set.
-extern void *bnet_Callback_vftable_22;
+extern void *bnet_Callback_vftable_UpgradeTokenResult;
 extern void *bnet_BaseCallback_vftable;
 void FreeDefaultAlignedAllocation(void *memory);
 
@@ -6434,15 +6710,15 @@ struct BoundCallback : BaseStep {
 	BoundFunction bound;
 };
 
-void *bnet_CallbackBind_scalar_deleting_dtor_15(BoundCallback *self, unsigned int flags)
+void *bnet_CallbackBind_scalar_deleting_dtor_UpgradeTokenResult(BoundCallback *self, unsigned int flags)
 {
-	self->vtable = &bnet_Callback_vftable_22;
+	self->vtable = &bnet_Callback_vftable_UpgradeTokenResult;
 	self->~BoundCallback();
 	if (flags & 1)
 		FreeDefaultAlignedAllocation(self);
 	return self;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_21
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_UpgradeTokenResult
 
 // @f4 0x14265c2e0
 namespace ns_bnet_UnlinkAccountFlow_scalar_deleting_dtor {
@@ -6463,7 +6739,7 @@ void* bnet_UnlinkAccountFlow_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x14265cca0
 namespace ns_bnet_UsernameValidationRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -6493,7 +6769,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -6502,7 +6778,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x14265d160
 namespace ns_bnet_VerifyFingerprintRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -6532,7 +6808,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -6591,9 +6867,9 @@ namespace bnet
 }   // namespace ns_bnet_VerifyLinkRequest_scalar_deleting_dtor
 
 // @f4 0x14265def0
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_19 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_TwitchAccountInfoResult {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -6623,16 +6899,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_19
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_TwitchAccountInfoResult
 
 // @f4 0x14265df70
 namespace ns_bnet_TwitchAccountInfoRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -6662,7 +6938,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -6687,7 +6963,7 @@ void* bnet_TwitchAccountInfoResult_scalar_deleting_dtor(void* apArg1, int apArg2
 // @f4 0x14265e830
 namespace ns_bnet_CheckEmailRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -6717,14 +6993,14 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
 }   // namespace ns_bnet_CheckEmailRequest_scalar_deleting_dtor
 
 // @f4 0x14265e9f0
-namespace ns_bnet_BuildUrl_3 {
+namespace ns_bnet_BuildUrl_char_2 {
 // bnet::Url, named after its destructor.
 class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
@@ -6760,12 +7036,12 @@ Url BuildUrl(const char* email)
 }
 }
 }
-}   // namespace ns_bnet_BuildUrl_3
+}   // namespace ns_bnet_BuildUrl_char_2
 
 // @f4 0x14265ec70
 namespace ns_bnet_RecoverPasswordRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -6795,7 +7071,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -6804,7 +7080,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x14265ecf0
 namespace ns_bnet_RecoverUsernameRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -6834,7 +7110,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -6843,7 +7119,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x14265f020
 namespace ns_bnet_ResendVerificationRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -6873,14 +7149,14 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
 }   // namespace ns_bnet_ResendVerificationRequest_scalar_deleting_dtor
 
 // @f4 0x14265f1c0
-namespace ns_bnet_BuildUrl_4 {
+namespace ns_bnet_BuildUrl_char_3 {
 // bnet::Url, named after its destructor.
 class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
@@ -6916,12 +7192,12 @@ Url BuildUrl(const char* account)
 }
 }
 }
-}   // namespace ns_bnet_BuildUrl_4
+}   // namespace ns_bnet_BuildUrl_char_3
 
 // @f4 0x14265f9d0
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_20 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_SessionValidateResult {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -6951,11 +7227,11 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_20
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_SessionValidateResult
 
 // @f4 0x14265fad0
 namespace ns_bnet_SessionValidateResult_scalar_deleting_dtor {
@@ -6974,9 +7250,9 @@ void* bnet_SessionValidateResult_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_bnet_SessionValidateResult_scalar_deleting_dtor
 
 // @f4 0x142660830
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_21 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_AccountInfoResult {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -7006,16 +7282,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_21
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_AccountInfoResult
 
 // @f4 0x1426608b0
 namespace ns_bnet_AccountInfoRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -7045,7 +7321,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -7068,7 +7344,7 @@ void* bnet_AccountInfoResult_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_bnet_AccountInfoResult_scalar_deleting_dtor
 
 // @f4 0x142661280
-namespace ns_bnet_MakeCallback_6 {
+namespace ns_bnet_MakeCallback_ExternalAccountInfo {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
 namespace bnet
@@ -7170,11 +7446,11 @@ typedef bnet::CallbackBind<
     AuthLegalDocsCallbackBind;
 
 // src: RTTI (bnet::CallbackBind for AuthenticationFlow)
-AuthLegalDocsCallbackBind bnet_MakeCallback_6(bnet::RetrieveExternalAccountJob* apOwner, bnet::MethodPtr aMethod)
+AuthLegalDocsCallbackBind bnet_MakeCallback_ExternalAccountInfo(bnet::RetrieveExternalAccountJob* apOwner, bnet::MethodPtr aMethod)
 {
     return AuthLegalDocsCallbackBind(apOwner, aMethod);
 }
-}   // namespace ns_bnet_MakeCallback_6
+}   // namespace ns_bnet_MakeCallback_ExternalAccountInfo
 
 // @f4 0x142661f20
 namespace ns_bnet_BaseCallbackJob_scalar_deleting_dtor {
@@ -7193,7 +7469,7 @@ void* bnet_BaseCallbackJob_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_bnet_BaseCallbackJob_scalar_deleting_dtor
 
 // @f4 0x142661f50
-namespace ns_bnet_Callback_scalar_deleting_dtor_7 {
+namespace ns_bnet_Callback_scalar_deleting_dtor_ExternalAccountInfo {
 namespace bnet {
 
 // src: PDB 1.10.155
@@ -7224,10 +7500,10 @@ public:
 template class Callback<UniquePtr<ExternalAccountInfo>, HttpResponseInfo>;
 
 }
-}   // namespace ns_bnet_Callback_scalar_deleting_dtor_7
+}   // namespace ns_bnet_Callback_scalar_deleting_dtor_ExternalAccountInfo
 
 // @f4 0x142661fc0
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_22 {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_ExternalAccountInfo {
 namespace bnet {
 
 class ExternalAccountInfo;
@@ -7262,12 +7538,12 @@ class CallbackBind : public C
 {
 public:
     virtual ~CallbackBind() {}
-    void* bnet_CallbackBind_scalar_deleting_dtor_16(unsigned int flags);
+    void* bnet_CallbackBind_scalar_deleting_dtor_ExternalAccountInfo(unsigned int flags);
     void* object;
 };
 
 template <class C, class T>
-void* CallbackBind<C, T>::bnet_CallbackBind_scalar_deleting_dtor_16(unsigned int flags)
+void* CallbackBind<C, T>::bnet_CallbackBind_scalar_deleting_dtor_ExternalAccountInfo(unsigned int flags)
 {
     this->CallbackBind::~CallbackBind();
     if (flags & 1)
@@ -7278,7 +7554,7 @@ void* CallbackBind<C, T>::bnet_CallbackBind_scalar_deleting_dtor_16(unsigned int
 template class CallbackBind<Callback<UniquePtr<ExternalAccountInfo>, HttpResponseInfo>, RetrieveExternalAccountJob>;
 
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_22
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_ExternalAccountInfo
 
 // @f4 0x142662030
 namespace ns_bnet_CallbackSequence_scalar_deleting_dtor {
@@ -7316,7 +7592,7 @@ void* bnet_RetrieveExternalAccountJob_scalar_deleting_dtor(Record* object,unsign
 namespace ns_bnet_operator_lt {
 // src: PC_PDB_2019 0x1426658d0 (declaration types; members are read and written at byte offsets)
 
-int bnet_impl_StringUtil_Compare_char_char(const char*, const char*);
+int bnet_impl_StringUtil_Compare_char(const char*, const char*);
 
 struct DynFixedString
 {
@@ -7337,28 +7613,28 @@ struct Entry
 
 bool bnet_operator_lt(const Entry* a, const Entry* b)
 {
-    return bnet_impl_StringUtil_Compare_char_char(a->m_name.c_str(), b->m_name.c_str()) < 0;
+    return bnet_impl_StringUtil_Compare_char(a->m_name.c_str(), b->m_name.c_str()) < 0;
 }
 }   // namespace ns_bnet_operator_lt
 
 // @f4 0x142665930
-namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_10 {
-void bnet_impl_FixedVector_dtor_25(void* apArg1, int apArg2);
+namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_ExternalIdAccountInfo {
+void bnet_impl_FixedVector_dtor_ExternalIdAccountInfo(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
-void* bnet_impl_FixedVector_scalar_deleting_dtor_10(void* apArg1, int apArg2)
+void* bnet_impl_FixedVector_scalar_deleting_dtor_ExternalIdAccountInfo(void* apArg1, int apArg2)
 {
-    bnet_impl_FixedVector_dtor_25(apArg1, apArg2);
+    bnet_impl_FixedVector_dtor_ExternalIdAccountInfo(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
         FreeDefaultAlignedAllocation(apArg1);
     }
     return apArg1;
 }
-}   // namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_10
+}   // namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_ExternalIdAccountInfo
 
 // @f4 0x142665960
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_22 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_ExternalIdAccountInfo {
 void FreeDefaultAlignedAllocation(void* memory);
 
 namespace bnet {
@@ -7384,7 +7660,7 @@ struct HttpRequestExternalIdAccounts : BaseHttpRequestState {
         }
         userData = 0;
     }
-    void* bnet_HttpRequest_scalar_deleting_dtor_3(unsigned int flags);
+    void* bnet_HttpRequest_scalar_deleting_dtor_FixedVector(unsigned int flags);
 
     HttpResponseState_bnet_impl_JsonBuilder_dtor response;       // +0x215D8
     void* userData;                   // +0x22648
@@ -7392,7 +7668,7 @@ struct HttpRequestExternalIdAccounts : BaseHttpRequestState {
 };
 
 // Scalar deleting destructor.
-void* HttpRequestExternalIdAccounts::bnet_HttpRequest_scalar_deleting_dtor_3(unsigned int flags)
+void* HttpRequestExternalIdAccounts::bnet_HttpRequest_scalar_deleting_dtor_FixedVector(unsigned int flags)
 {
     this->HttpRequestExternalIdAccounts::~HttpRequestExternalIdAccounts();
     if (flags & 1) {
@@ -7402,11 +7678,11 @@ void* HttpRequestExternalIdAccounts::bnet_HttpRequest_scalar_deleting_dtor_3(uns
 }
 
 } // namespace bnet
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_22
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_ExternalIdAccountInfo
 
 // @f4 0x1426659e0
 namespace ns_bnet_ExternalIdAccountInfo_scalar_deleting_dtor {
-extern "C" void operator_delete_void(void* ptr);
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 extern "C" void* bnet_impl_detail_ToValue_ctor_helper_address;
 
 struct Cls {
@@ -7441,7 +7717,7 @@ extern "C" Cls* bnet_ExternalIdAccountInfo_scalar_deleting_dtor(Cls* self, uint3
         self->unk10 = nullptr;
     }
     if ((flags & 1) != 0) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
@@ -7450,7 +7726,7 @@ extern "C" Cls* bnet_ExternalIdAccountInfo_scalar_deleting_dtor(Cls* self, uint3
 // @f4 0x142665a50
 namespace ns_bnet_ExternalServiceRetrieveAccountRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -7480,14 +7756,14 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
 }   // namespace ns_bnet_ExternalServiceRetrieveAccountRequest_scalar_deleting_dtor
 
 // @f4 0x1426660f0
-namespace ns_bnet_BuildUrl_bnet_AuthScheme {
+namespace ns_bnet_BuildUrl_AuthScheme {
 // bnet::Url, named after its destructor.
 class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
@@ -7544,36 +7820,36 @@ Url BuildUrl(AuthScheme scheme)
 }
 }
 }
-}   // namespace ns_bnet_BuildUrl_bnet_AuthScheme
+}   // namespace ns_bnet_BuildUrl_AuthScheme
 
 // @f4 0x1426667a0
-namespace ns_bnet_ToString_bnet_AuthScheme {
-extern char string_2;
-extern char string_2931;
-extern char string_2930;
+namespace ns_bnet_ToString_AuthScheme {
+extern char str_empty;
+extern char str_ps4;
+extern char str_xb1;
 
-const char *bnet_ToString_bnet_AuthScheme(int kind)
+const char *bnet_ToString_AuthScheme(int kind)
 {
     switch (kind)
     {
     case 0:
-        return &string_2930;
+        return &str_xb1;
     case 1:
-        return &string_2931;
+        return &str_ps4;
     case 2:
         return "steam";
     case 3:
         return "google";
     default:
-        return &string_2;
+        return &str_empty;
     }
 }
-}   // namespace ns_bnet_ToString_bnet_AuthScheme
+}   // namespace ns_bnet_ToString_AuthScheme
 
 // @f4 0x142667fd0
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_23 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_FixedString_2000 {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -7603,16 +7879,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_23
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_FixedString_2000
 
 // @f4 0x142668050
 namespace ns_bnet_AccountUpgradeAnonymousToQuickRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -7642,18 +7918,18 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
 }   // namespace ns_bnet_AccountUpgradeAnonymousToQuickRequest_scalar_deleting_dtor
 
 // @f4 0x142668850
-namespace ns_bnet_MakeCallback_7 {
+namespace ns_bnet_MakeCallback_GameAccountLinkFlow {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_49[];
-    void bnet_SessionAuthResult_ctor_void(void*);
+    extern void* bnet_CallbackBind_vftable_GameAccountLinkFlow[];
+    void bnet_SessionAuthResult_ctor_2(void*);
 }
 
 struct MemFnPtr {
@@ -7663,7 +7939,7 @@ struct MemFnPtr {
 
 struct InnerObj {
     uint8_t buf[0xA28];
-    InnerObj() { bnet_SessionAuthResult_ctor_void(this); }
+    InnerObj() { bnet_SessionAuthResult_ctor_2(this); }
     ~InnerObj();
 };
 
@@ -7701,18 +7977,18 @@ struct CallbackBind : CallbackBase {
     MemFnPtr fn;
 
     CallbackBind(void* t, MemFnPtr f) : CallbackBase(), target(t), fn(f) {
-        vftable = bnet_CallbackBind_vftable_49;
+        vftable = bnet_CallbackBind_vftable_GameAccountLinkFlow;
     }
 };
 
-CallbackBind bnet_MakeCallback_7(void* target, MemFnPtr fn) {
+CallbackBind bnet_MakeCallback_GameAccountLinkFlow(void* target, MemFnPtr fn) {
     return CallbackBind(target, fn);
 }
-}   // namespace ns_bnet_MakeCallback_7
+}   // namespace ns_bnet_MakeCallback_GameAccountLinkFlow
 
 // @f4 0x142668f50
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_23 {
-// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_17 (scalar deleting destructor of a CallbackBind<Callback<SessionAuthResult, HttpResponseInfo>> in bnet)
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_GameAccountLinkFlow {
+// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_GameAccountLinkFlow (scalar deleting destructor of a CallbackBind<Callback<SessionAuthResult, HttpResponseInfo>> in bnet)
 // Scalar deleting destructor written as the real destructor chain: the Callback vtable is stored, the
 // bound member is destroyed, then the base step stores the BaseCallback vtable; free when the flag is set.
 extern void *bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
@@ -7735,7 +8011,7 @@ struct BoundCallback : BaseStep {
 	BoundMember bound;
 };
 
-void *bnet_CallbackBind_scalar_deleting_dtor_17(BoundCallback *self, unsigned int flags)
+void *bnet_CallbackBind_scalar_deleting_dtor_GameAccountLinkFlow(BoundCallback *self, unsigned int flags)
 {
 	self->vtable = &bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
 	self->~BoundCallback();
@@ -7743,7 +8019,7 @@ void *bnet_CallbackBind_scalar_deleting_dtor_17(BoundCallback *self, unsigned in
 		FreeDefaultAlignedAllocation(self);
 	return self;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_23
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_GameAccountLinkFlow
 
 // @f4 0x142668fb0
 namespace ns_bnet_GameAccountLinkFlow_scalar_deleting_dtor {
@@ -7762,11 +8038,11 @@ void* bnet_GameAccountLinkFlow_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_bnet_GameAccountLinkFlow_scalar_deleting_dtor
 
 // @f4 0x142669310
-namespace ns_bnet_MakeCallback_8 {
+namespace ns_bnet_MakeCallback_GameAccountLinkConflictResolveFlow {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_50[];
-    void bnet_SessionAuthResult_ctor_void(void*);
+    extern void* bnet_CallbackBind_vftable_GameAccountLinkConflictResolveFlow[];
+    void bnet_SessionAuthResult_ctor_2(void*);
 }
 
 struct MemFnPtr {
@@ -7776,7 +8052,7 @@ struct MemFnPtr {
 
 struct InnerObj {
     uint8_t buf[0xA28];
-    InnerObj() { bnet_SessionAuthResult_ctor_void(this); }
+    InnerObj() { bnet_SessionAuthResult_ctor_2(this); }
     ~InnerObj();
 };
 
@@ -7814,17 +8090,17 @@ struct CallbackBind : CallbackBase {
     MemFnPtr fn;
 
     CallbackBind(void* t, MemFnPtr f) : CallbackBase(), target(t), fn(f) {
-        vftable = bnet_CallbackBind_vftable_50;
+        vftable = bnet_CallbackBind_vftable_GameAccountLinkConflictResolveFlow;
     }
 };
 
-CallbackBind bnet_MakeCallback_8(void* target, MemFnPtr fn) {
+CallbackBind bnet_MakeCallback_GameAccountLinkConflictResolveFlow(void* target, MemFnPtr fn) {
     return CallbackBind(target, fn);
 }
-}   // namespace ns_bnet_MakeCallback_8
+}   // namespace ns_bnet_MakeCallback_GameAccountLinkConflictResolveFlow
 
 // @f4 0x1426699c0
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_24 {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_GameAccountLinkConflictResolveFlow {
 namespace bnet {
 
 class HttpResponseInfo;
@@ -7849,7 +8125,7 @@ class Callback : public BaseCallback
 {
 public:
     virtual ~Callback() {}
-    void* bnet_CallbackBind_scalar_deleting_dtor_18(uint32_t flags);
+    void* bnet_CallbackBind_scalar_deleting_dtor_GameAccountLinkConflictResolveFlow(uint32_t flags);
     Target_bnet_SessionAuthResult_dtor m_target;      // 0x18
 };
 
@@ -7859,14 +8135,14 @@ typedef Callback<SessionAuthResult, HttpResponseInfo> SessionAuthCallback;
 
 // Scalar deleting destructor.
 template <>
-void* bnet::SessionAuthCallback::bnet_CallbackBind_scalar_deleting_dtor_18(uint32_t flags)
+void* bnet::SessionAuthCallback::bnet_CallbackBind_scalar_deleting_dtor_GameAccountLinkConflictResolveFlow(uint32_t flags)
 {
     this->bnet::SessionAuthCallback::~Callback();
     if (flags & 1)
         operator delete(this);
     return this;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_24
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_GameAccountLinkConflictResolveFlow
 
 // @f4 0x142669a20
 namespace ns_bnet_GameAccountLinkConflictResolveFlow_scalar_deleting_dtor {
@@ -7885,11 +8161,11 @@ void* bnet_GameAccountLinkConflictResolveFlow_scalar_deleting_dtor(void* apArg1,
 }   // namespace ns_bnet_GameAccountLinkConflictResolveFlow_scalar_deleting_dtor
 
 // @f4 0x142669d80
-namespace ns_bnet_MakeCallback_9 {
+namespace ns_bnet_MakeCallback_GameAccountExternalLinkConflictResolveFlow {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_51[];
-    void bnet_SessionAuthResult_ctor_void(void*);
+    extern void* bnet_CallbackBind_vftable_GameAccountExternalLinkConflictResolveFlow[];
+    void bnet_SessionAuthResult_ctor_2(void*);
 }
 
 struct MemFnPtr {
@@ -7899,7 +8175,7 @@ struct MemFnPtr {
 
 struct InnerObj {
     uint8_t buf[0xA28];
-    InnerObj() { bnet_SessionAuthResult_ctor_void(this); }
+    InnerObj() { bnet_SessionAuthResult_ctor_2(this); }
     ~InnerObj();
 };
 
@@ -7937,18 +8213,18 @@ struct CallbackBind : CallbackBase {
     MemFnPtr fn;
 
     CallbackBind(void* t, MemFnPtr f) : CallbackBase(), target(t), fn(f) {
-        vftable = bnet_CallbackBind_vftable_51;
+        vftable = bnet_CallbackBind_vftable_GameAccountExternalLinkConflictResolveFlow;
     }
 };
 
-CallbackBind bnet_MakeCallback_9(void* target, MemFnPtr fn) {
+CallbackBind bnet_MakeCallback_GameAccountExternalLinkConflictResolveFlow(void* target, MemFnPtr fn) {
     return CallbackBind(target, fn);
 }
-}   // namespace ns_bnet_MakeCallback_9
+}   // namespace ns_bnet_MakeCallback_GameAccountExternalLinkConflictResolveFlow
 
 // @f4 0x14266a430
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_25 {
-// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_19 (scalar deleting destructor of a CallbackBind<Callback<SessionAuthResult, HttpResponseInfo>> in bnet)
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_GameAccountExternalLinkConflictResolveFlow {
+// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_GameAccountExternalLinkConflictResolveFlow (scalar deleting destructor of a CallbackBind<Callback<SessionAuthResult, HttpResponseInfo>> in bnet)
 // Scalar deleting destructor written as the real destructor chain: the Callback vtable is stored, the
 // bound member is destroyed, then the base step stores the BaseCallback vtable; free when the flag is set.
 extern void *bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
@@ -7971,7 +8247,7 @@ struct BoundCallback : BaseStep {
 	BoundMember bound;
 };
 
-void *bnet_CallbackBind_scalar_deleting_dtor_19(BoundCallback *self, unsigned int flags)
+void *bnet_CallbackBind_scalar_deleting_dtor_GameAccountExternalLinkConflictResolveFlow(BoundCallback *self, unsigned int flags)
 {
 	self->vtable = &bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
 	self->~BoundCallback();
@@ -7979,7 +8255,7 @@ void *bnet_CallbackBind_scalar_deleting_dtor_19(BoundCallback *self, unsigned in
 		FreeDefaultAlignedAllocation(self);
 	return self;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_25
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_GameAccountExternalLinkConflictResolveFlow
 
 // @f4 0x14266a490
 namespace ns_bnet_GameAccountExternalLinkConflictResolveFlow_scalar_deleting_dtor {
@@ -7998,11 +8274,11 @@ void* bnet_GameAccountExternalLinkConflictResolveFlow_scalar_deleting_dtor(void*
 }   // namespace ns_bnet_GameAccountExternalLinkConflictResolveFlow_scalar_deleting_dtor
 
 // @f4 0x14266a900
-namespace ns_bnet_MakeCallback_10 {
+namespace ns_bnet_MakeCallback_GameAccountUserCredentialsAuthenticationFlow {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_53[];
-    void bnet_SessionAuthResult_ctor_void(void*);
+    extern void* bnet_CallbackBind_vftable_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow[];
+    void bnet_SessionAuthResult_ctor_2(void*);
 }
 
 struct MemFnPtr {
@@ -8012,7 +8288,7 @@ struct MemFnPtr {
 
 struct InnerObj {
     uint8_t buf[0xA28];
-    InnerObj() { bnet_SessionAuthResult_ctor_void(this); }
+    InnerObj() { bnet_SessionAuthResult_ctor_2(this); }
     ~InnerObj();
 };
 
@@ -8050,21 +8326,21 @@ struct CallbackBind : CallbackBase {
     MemFnPtr fn;
 
     CallbackBind(void* t, MemFnPtr f) : CallbackBase(), target(t), fn(f) {
-        vftable = bnet_CallbackBind_vftable_53;
+        vftable = bnet_CallbackBind_vftable_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow;
     }
 };
 
-CallbackBind bnet_MakeCallback_10(void* target, MemFnPtr fn) {
+CallbackBind bnet_MakeCallback_GameAccountUserCredentialsAuthenticationFlow(void* target, MemFnPtr fn) {
     return CallbackBind(target, fn);
 }
-}   // namespace ns_bnet_MakeCallback_10
+}   // namespace ns_bnet_MakeCallback_GameAccountUserCredentialsAuthenticationFlow
 
 // @f4 0x14266b610
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_26 {
-// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_20 (scalar deleting destructor of a bnet Callback<UniquePtr<T>, HttpResponseInfo>; PC_PDB_2019 0x14266b610)
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow {
+// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow (scalar deleting destructor of a bnet Callback<UniquePtr<T>, HttpResponseInfo>; PC_PDB_2019 0x14266b610)
 // Store the Callback vtable, run the bound function once if one is set and clear its argument, store the
 // BaseCallback vtable, and free the object when the delete flag is set.
-extern void *bnet_Callback_vftable_21;
+extern void *bnet_Callback_vftable_BeamAuthResult;
 extern void *bnet_BaseCallback_vftable;
 void FreeDefaultAlignedAllocation(void *memory);
 
@@ -8089,19 +8365,19 @@ struct BoundCallback : BaseStep {
 	BoundFunction bound;
 };
 
-void *bnet_CallbackBind_scalar_deleting_dtor_20(BoundCallback *self, unsigned int flags)
+void *bnet_CallbackBind_scalar_deleting_dtor_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow(BoundCallback *self, unsigned int flags)
 {
-	self->vtable = &bnet_Callback_vftable_21;
+	self->vtable = &bnet_Callback_vftable_BeamAuthResult;
 	self->~BoundCallback();
 	if (flags & 1)
 		FreeDefaultAlignedAllocation(self);
 	return self;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_26
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow
 
 // @f4 0x14266b680
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_27 {
-// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_21 (scalar deleting destructor of a CallbackBind<Callback<SessionAuthResult, HttpResponseInfo>> in bnet)
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_SessionAuthResult {
+// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_SessionAuthResult (scalar deleting destructor of a CallbackBind<Callback<SessionAuthResult, HttpResponseInfo>> in bnet)
 // Scalar deleting destructor written as the real destructor chain: the Callback vtable is stored, the
 // bound member is destroyed, then the base step stores the BaseCallback vtable; free when the flag is set.
 extern void *bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
@@ -8124,7 +8400,7 @@ struct BoundCallback : BaseStep {
 	BoundMember bound;
 };
 
-void *bnet_CallbackBind_scalar_deleting_dtor_21(BoundCallback *self, unsigned int flags)
+void *bnet_CallbackBind_scalar_deleting_dtor_SessionAuthResult(BoundCallback *self, unsigned int flags)
 {
 	self->vtable = &bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
 	self->~BoundCallback();
@@ -8132,7 +8408,7 @@ void *bnet_CallbackBind_scalar_deleting_dtor_21(BoundCallback *self, unsigned in
 		FreeDefaultAlignedAllocation(self);
 	return self;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_27
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_SessionAuthResult
 
 // @f4 0x14266b6e0
 namespace ns_bnet_GameAccountUserCredentialsAuthenticationFlow_scalar_deleting_dtor {
@@ -8151,11 +8427,11 @@ void* bnet_GameAccountUserCredentialsAuthenticationFlow_scalar_deleting_dtor(voi
 }   // namespace ns_bnet_GameAccountUserCredentialsAuthenticationFlow_scalar_deleting_dtor
 
 // @f4 0x14266bd70
-namespace ns_bnet_MakeCallback_11 {
+namespace ns_bnet_MakeCallback_bnet_std_GameAccountExternalAuthenticationFlow {
 // src: RTTI (bnet::CallbackBind over bnet::Callback<void, HttpResponseInfo>, bound to GameAccountExternalAuthenticationFlow)
 // Builds a callback bind: the member-function pointer is copied in, the flow reference is kept for the call.
 
-extern void* bnet_CallbackBind_vftable_55;
+extern void* bnet_CallbackBind_vftable_bnet_std_GameAccountExternalAuthenticationFlow;
 
 struct MemberFuncPtr {
     uint64_t address;
@@ -8215,24 +8491,24 @@ struct CallbackBind : public CallbackBase {
         : flow(inFlow),
           method(inMethod)
     {
-        vtable = &bnet_CallbackBind_vftable_55;
+        vtable = &bnet_CallbackBind_vftable_bnet_std_GameAccountExternalAuthenticationFlow;
     }
 
     ~CallbackBind();
 };
 
-CallbackBind bnet_MakeCallback_11(void* flow, MemberFuncPtr method)
+CallbackBind bnet_MakeCallback_bnet_std_GameAccountExternalAuthenticationFlow(void* flow, MemberFuncPtr method)
 {
     return CallbackBind(flow, method);
 }
-}   // namespace ns_bnet_MakeCallback_11
+}   // namespace ns_bnet_MakeCallback_bnet_std_GameAccountExternalAuthenticationFlow
 
 // @f4 0x14266bdd0
-namespace ns_bnet_MakeCallback_12 {
+namespace ns_bnet_MakeCallback_SessionAuthResult_GameAccountExternalAuthenticationFlow {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_54[];
-    void bnet_SessionAuthResult_ctor_void(void*);
+    extern void* bnet_CallbackBind_vftable_SessionAuthResult_GameAccountExternalAuthenticationFlow[];
+    void bnet_SessionAuthResult_ctor_2(void*);
 }
 
 struct MemFnPtr {
@@ -8242,7 +8518,7 @@ struct MemFnPtr {
 
 struct InnerObj {
     uint8_t buf[0xA28];
-    InnerObj() { bnet_SessionAuthResult_ctor_void(this); }
+    InnerObj() { bnet_SessionAuthResult_ctor_2(this); }
     ~InnerObj();
 };
 
@@ -8280,33 +8556,33 @@ struct CallbackBind : CallbackBase {
     MemFnPtr fn;
 
     CallbackBind(void* t, MemFnPtr f) : CallbackBase(), target(t), fn(f) {
-        vftable = bnet_CallbackBind_vftable_54;
+        vftable = bnet_CallbackBind_vftable_SessionAuthResult_GameAccountExternalAuthenticationFlow;
     }
 };
 
-CallbackBind bnet_MakeCallback_12(void* target, MemFnPtr fn) {
+CallbackBind bnet_MakeCallback_SessionAuthResult_GameAccountExternalAuthenticationFlow(void* target, MemFnPtr fn) {
     return CallbackBind(target, fn);
 }
-}   // namespace ns_bnet_MakeCallback_12
+}   // namespace ns_bnet_MakeCallback_SessionAuthResult_GameAccountExternalAuthenticationFlow
 
 // @f4 0x14266c9d0
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_28 {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_bnet_std_GameAccountExternalAuthenticationFlow {
 extern const void* const bnet_BaseCallback_vftable[];
-void operator_delete_void(void* storage);
+void operator_delete_BGSAIWorldLocation(void* storage);
 
 // src: RTTI BnetCallbackBindBnetCallbackBnet_stdVoid_tBnetHttpResponseInfoBnetGameAccountExternalAuthenticationFlow; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBnetCallbackBindBnetCallbackBnet_stdVoid_tBnetHttpResponseInfoBnetGameAccountExternalAuthenticationFlow(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = bnet_BaseCallback_vftable;
     if (flags & 1) {
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     }
     return object;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_28
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_bnet_std_GameAccountExternalAuthenticationFlow
 
 // @f4 0x14266ca00
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_29 {
-// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_22 (scalar deleting destructor of a CallbackBind<Callback<SessionAuthResult, HttpResponseInfo>> in bnet)
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_SessionAuthResult_GameAccountExternalAuthenticationFlow {
+// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_GameAccountExternalAuthenticationFlow (scalar deleting destructor of a CallbackBind<Callback<SessionAuthResult, HttpResponseInfo>> in bnet)
 // Scalar deleting destructor written as the real destructor chain: the Callback vtable is stored, the
 // bound member is destroyed, then the base step stores the BaseCallback vtable; free when the flag is set.
 extern void *bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
@@ -8329,7 +8605,7 @@ struct BoundCallback : BaseStep {
 	BoundMember bound;
 };
 
-void *bnet_CallbackBind_scalar_deleting_dtor_22(BoundCallback *self, unsigned int flags)
+void *bnet_CallbackBind_scalar_deleting_dtor_GameAccountExternalAuthenticationFlow(BoundCallback *self, unsigned int flags)
 {
 	self->vtable = &bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
 	self->~BoundCallback();
@@ -8337,14 +8613,14 @@ void *bnet_CallbackBind_scalar_deleting_dtor_22(BoundCallback *self, unsigned in
 		FreeDefaultAlignedAllocation(self);
 	return self;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_29
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_SessionAuthResult_GameAccountExternalAuthenticationFlow
 
 // @f4 0x14266d160
-namespace ns_bnet_MakeCallback_13 {
+namespace ns_bnet_MakeCallback_GameAccountExternalLinkFlow {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_56[];
-    void bnet_SessionAuthResult_ctor_void(void*);
+    extern void* bnet_CallbackBind_vftable_GameAccountExternalLinkFlow[];
+    void bnet_SessionAuthResult_ctor_2(void*);
 }
 
 struct MemFnPtr {
@@ -8354,7 +8630,7 @@ struct MemFnPtr {
 
 struct InnerObj {
     uint8_t buf[0xA28];
-    InnerObj() { bnet_SessionAuthResult_ctor_void(this); }
+    InnerObj() { bnet_SessionAuthResult_ctor_2(this); }
     ~InnerObj();
 };
 
@@ -8392,17 +8668,17 @@ struct CallbackBind : CallbackBase {
     MemFnPtr fn;
 
     CallbackBind(void* t, MemFnPtr f) : CallbackBase(), target(t), fn(f) {
-        vftable = bnet_CallbackBind_vftable_56;
+        vftable = bnet_CallbackBind_vftable_GameAccountExternalLinkFlow;
     }
 };
 
-CallbackBind bnet_MakeCallback_13(void* target, MemFnPtr fn) {
+CallbackBind bnet_MakeCallback_GameAccountExternalLinkFlow(void* target, MemFnPtr fn) {
     return CallbackBind(target, fn);
 }
-}   // namespace ns_bnet_MakeCallback_13
+}   // namespace ns_bnet_MakeCallback_GameAccountExternalLinkFlow
 
 // @f4 0x14266d890
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_30 {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_GameAccountExternalLinkFlow {
 namespace bnet {
 
 class HttpResponseInfo;
@@ -8427,7 +8703,7 @@ class Callback : public BaseCallback
 {
 public:
     virtual ~Callback();
-    void* bnet_CallbackBind_scalar_deleting_dtor_23(uint32_t flags);
+    void* bnet_CallbackBind_scalar_deleting_dtor_GameAccountExternalLinkFlow(uint32_t flags);
     Target_bnet_SessionAuthResult_dtor m_target;      // 0x18
 };
 
@@ -8442,7 +8718,7 @@ bnet::SessionAuthCallback::~Callback()
 
 // src: PC_PDB_2019 0x14266d890 (deleting destructor)
 template <>
-void* bnet::SessionAuthCallback::bnet_CallbackBind_scalar_deleting_dtor_23(uint32_t flags)
+void* bnet::SessionAuthCallback::bnet_CallbackBind_scalar_deleting_dtor_GameAccountExternalLinkFlow(uint32_t flags)
 {
     this->bnet::SessionAuthCallback::~Callback();
     if (flags & 1)
@@ -8451,7 +8727,7 @@ void* bnet::SessionAuthCallback::bnet_CallbackBind_scalar_deleting_dtor_23(uint3
 }
 
 template class bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>;
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_30
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_GameAccountExternalLinkFlow
 
 // @f4 0x14266d8f0
 namespace ns_bnet_GameAccountExternalLinkFlow_scalar_deleting_dtor {
@@ -8475,11 +8751,11 @@ ExternalLinkFlow* ExternalLinkFlow::bnet_GameAccountExternalLinkFlow_scalar_dele
 }   // namespace ns_bnet_GameAccountExternalLinkFlow_scalar_deleting_dtor
 
 // @f4 0x14266dc50
-namespace ns_bnet_MakeCallback_14 {
+namespace ns_bnet_MakeCallback_GameAccountGameCodeAuthenticationFlow {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_57[];
-    void bnet_SessionAuthResult_ctor_void(void*);
+    extern void* bnet_CallbackBind_vftable_GameAccountGameCodeAuthenticationFlow[];
+    void bnet_SessionAuthResult_ctor_2(void*);
 }
 
 struct MemFnPtr {
@@ -8489,7 +8765,7 @@ struct MemFnPtr {
 
 struct InnerObj {
     uint8_t buf[0xA28];
-    InnerObj() { bnet_SessionAuthResult_ctor_void(this); }
+    InnerObj() { bnet_SessionAuthResult_ctor_2(this); }
     ~InnerObj();
 };
 
@@ -8527,17 +8803,17 @@ struct CallbackBind : CallbackBase {
     MemFnPtr fn;
 
     CallbackBind(void* t, MemFnPtr f) : CallbackBase(), target(t), fn(f) {
-        vftable = bnet_CallbackBind_vftable_57;
+        vftable = bnet_CallbackBind_vftable_GameAccountGameCodeAuthenticationFlow;
     }
 };
 
-CallbackBind bnet_MakeCallback_14(void* target, MemFnPtr fn) {
+CallbackBind bnet_MakeCallback_GameAccountGameCodeAuthenticationFlow(void* target, MemFnPtr fn) {
     return CallbackBind(target, fn);
 }
-}   // namespace ns_bnet_MakeCallback_14
+}   // namespace ns_bnet_MakeCallback_GameAccountGameCodeAuthenticationFlow
 
 // @f4 0x14266e330
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_31 {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_GameAccountGameCodeAuthenticationFlow {
 namespace bnet {
 
 class HttpResponseInfo;
@@ -8562,7 +8838,7 @@ class Callback : public BaseCallback
 {
 public:
     virtual ~Callback();
-    void* bnet_CallbackBind_scalar_deleting_dtor_24(uint32_t flags);
+    void* bnet_CallbackBind_scalar_deleting_dtor_GameAccountGameCodeAuthenticationFlow(uint32_t flags);
     Target_bnet_SessionAuthResult_dtor m_target;      // 0x18
 };
 
@@ -8577,7 +8853,7 @@ bnet::SessionAuthCallback::~Callback()
 
 // src: PC_PDB_2019 0x14266e330 (deleting destructor)
 template <>
-void* bnet::SessionAuthCallback::bnet_CallbackBind_scalar_deleting_dtor_24(uint32_t flags)
+void* bnet::SessionAuthCallback::bnet_CallbackBind_scalar_deleting_dtor_GameAccountGameCodeAuthenticationFlow(uint32_t flags)
 {
     this->bnet::SessionAuthCallback::~Callback();
     if (flags & 1)
@@ -8586,7 +8862,7 @@ void* bnet::SessionAuthCallback::bnet_CallbackBind_scalar_deleting_dtor_24(uint3
 }
 
 template class bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>;
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_31
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_GameAccountGameCodeAuthenticationFlow
 
 // @f4 0x14266e390
 namespace ns_bnet_GameAccountGameCodeAuthenticationFlow_scalar_deleting_dtor {
@@ -8605,11 +8881,11 @@ void* bnet_GameAccountGameCodeAuthenticationFlow_scalar_deleting_dtor(void* apAr
 }   // namespace ns_bnet_GameAccountGameCodeAuthenticationFlow_scalar_deleting_dtor
 
 // @f4 0x14266e6e0
-namespace ns_bnet_MakeCallback_15 {
+namespace ns_bnet_MakeCallback_SessionResumeFlow {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_58[];
-    void bnet_SessionAuthResult_ctor_void(void*);
+    extern void* bnet_CallbackBind_vftable_SessionResumeFlow[];
+    void bnet_SessionAuthResult_ctor_2(void*);
 }
 
 struct MemFnPtr {
@@ -8619,7 +8895,7 @@ struct MemFnPtr {
 
 struct InnerObj {
     uint8_t buf[0xA28];
-    InnerObj() { bnet_SessionAuthResult_ctor_void(this); }
+    InnerObj() { bnet_SessionAuthResult_ctor_2(this); }
     ~InnerObj();
 };
 
@@ -8657,18 +8933,18 @@ struct CallbackBind : CallbackBase {
     MemFnPtr fn;
 
     CallbackBind(void* t, MemFnPtr f) : CallbackBase(), target(t), fn(f) {
-        vftable = bnet_CallbackBind_vftable_58;
+        vftable = bnet_CallbackBind_vftable_SessionResumeFlow;
     }
 };
 
-CallbackBind bnet_MakeCallback_15(void* target, MemFnPtr fn) {
+CallbackBind bnet_MakeCallback_SessionResumeFlow(void* target, MemFnPtr fn) {
     return CallbackBind(target, fn);
 }
-}   // namespace ns_bnet_MakeCallback_15
+}   // namespace ns_bnet_MakeCallback_SessionResumeFlow
 
 // @f4 0x14266edb0
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_32 {
-// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_25 (scalar deleting destructor of a CallbackBind<Callback<SessionAuthResult, HttpResponseInfo>> in bnet)
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_SessionResumeFlow {
+// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_SessionResumeFlow (scalar deleting destructor of a CallbackBind<Callback<SessionAuthResult, HttpResponseInfo>> in bnet)
 // Scalar deleting destructor written as the real destructor chain: the Callback vtable is stored, the
 // bound member is destroyed, then the base step stores the BaseCallback vtable; free when the flag is set.
 extern void *bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
@@ -8691,7 +8967,7 @@ struct BoundCallback : BaseStep {
 	BoundMember bound;
 };
 
-void *bnet_CallbackBind_scalar_deleting_dtor_25(BoundCallback *self, unsigned int flags)
+void *bnet_CallbackBind_scalar_deleting_dtor_SessionResumeFlow(BoundCallback *self, unsigned int flags)
 {
 	self->vtable = &bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
 	self->~BoundCallback();
@@ -8699,7 +8975,7 @@ void *bnet_CallbackBind_scalar_deleting_dtor_25(BoundCallback *self, unsigned in
 		FreeDefaultAlignedAllocation(self);
 	return self;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_32
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_SessionResumeFlow
 
 // @f4 0x14266ee10
 namespace ns_bnet_SessionResumeFlow_scalar_deleting_dtor {
@@ -8718,7 +8994,7 @@ void* bnet_SessionResumeFlow_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_bnet_SessionResumeFlow_scalar_deleting_dtor
 
 // @f4 0x14266f140
-namespace ns_bnet_MakeCallback_16 {
+namespace ns_bnet_MakeCallback_NewGameSessionFlow {
 namespace bnet_std
 {
 	struct void_t
@@ -8794,26 +9070,26 @@ typedef bnet::CallbackBind<bnet::Callback<bnet_std::void_t, bnet::HttpResponseIn
 
 // Builds the bound HTTP-response callback for NewGameSessionFlow and returns it by value
 // (the caller's return slot is constructed in place; the dead [rsp] dword is its constructed flag).
-NewGameSessionFlowCallback bnet_MakeCallback_16(bnet::NewGameSessionFlow* a_object, NewGameSessionFlowCallback::Method a_method)
+NewGameSessionFlowCallback bnet_MakeCallback_NewGameSessionFlow(bnet::NewGameSessionFlow* a_object, NewGameSessionFlowCallback::Method a_method)
 {
 	return NewGameSessionFlowCallback(a_object, a_method);
 }
-}   // namespace ns_bnet_MakeCallback_16
+}   // namespace ns_bnet_MakeCallback_NewGameSessionFlow
 
 // @f4 0x14266fab0
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_33 {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_NewGameSessionFlow {
 extern const void* const bnet_BaseCallback_vftable[];
-void operator_delete_void(void* storage);
+void operator_delete_BGSAIWorldLocation(void* storage);
 
 // src: RTTI BnetCallbackBindBnetCallbackBnet_stdVoid_tBnetHttpResponseInfoBnetNewGameSessionFlow; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBnetCallbackBindBnetCallbackBnet_stdVoid_tBnetHttpResponseInfoBnetNewGameSessionFlow(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = bnet_BaseCallback_vftable;
     if (flags & 1) {
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     }
     return object;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_33
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_NewGameSessionFlow
 
 // @f4 0x14266fae0
 namespace ns_bnet_NewGameSessionFlow_scalar_deleting_dtor {
@@ -8832,9 +9108,9 @@ void* bnet_NewGameSessionFlow_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_bnet_NewGameSessionFlow_scalar_deleting_dtor
 
 // @f4 0x142671350
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_24 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_Vector {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -8864,11 +9140,11 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_24
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_Vector
 
 // @f4 0x1426713d0
 namespace ns_bnet_impl_Vector_bnet_Entitlements_Item_scalar_deleting_dtor {
@@ -8936,9 +9212,9 @@ template void EmitDelete<int>(ItemVector*);
 }   // namespace ns_bnet_impl_Vector_bnet_Entitlements_Item_scalar_deleting_dtor
 
 // @f4 0x142673a20
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_25 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_ConsumeResponse {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -8968,11 +9244,11 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_25
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_ConsumeResponse
 
 // @f4 0x142677590
 namespace ns_bnet_CodeToHttpErrorCategory {
@@ -9643,7 +9919,7 @@ uint64_t ServiceErrorMapper::bnet_StatusCodeToGlobalUgcError(int error) {
 // @f4 0x142679670
 namespace ns_bnet_StatusCodeToGlobalUslError {
 // src: PC_PDB_2019 0x142679670
-unsigned long long fn_142679670(void* unused, int code) {
+unsigned long long LocalFn(void* unused, int code) {
     unsigned long long res = 0x1000000000000ULL;
     if (code) {
         switch (code) {
@@ -9927,8 +10203,8 @@ extern "C" uint64_t bnet_StatusCodeToVCCSError(uint32_t a, uint32_t b)
 }   // namespace ns_bnet_StatusCodeToVCCSError
 
 // @f4 0x142679dc0
-namespace ns_bnet_ToString_bnet_BNetError {
-const char* bnet_ToString_bnet_BNetError(uint64_t resultCode)
+namespace ns_bnet_ToString_BNetError {
+const char* bnet_ToString_BNetError(uint64_t resultCode)
 {
     switch (resultCode) {
     case 0x0000000000000000ull: return "Success";
@@ -10806,7 +11082,55 @@ const char* bnet_ToString_bnet_BNetError(uint64_t resultCode)
     default: return "Missing enum name";
     }
 }
-}   // namespace ns_bnet_ToString_bnet_BNetError
+}   // namespace ns_bnet_ToString_BNetError
+
+// @f4 0x14267f1e0
+namespace ns_bnet_CheckRandom {
+// bnet_CheckRandom  // src: reasoned
+
+extern "C" double real_41efffffffe00000;
+extern "C" double real_3ff0000000000000;
+extern "C" double bnet_CheckRandom_data;
+extern "C" double bnet_CheckRandom_data_2;
+
+bool bnet_CheckRandom(double x)
+{
+    unsigned int r = std::_Random_device();
+    double denom = real_41efffffffe00000 - 0.0 + real_3ff0000000000000;
+    double value = (double)r / denom * (bnet_CheckRandom_data_2 - bnet_CheckRandom_data) + bnet_CheckRandom_data;
+    return x >= value;
+}
+}   // namespace ns_bnet_CheckRandom
+
+// @f4 0x14267f4e0
+namespace ns_bnet_GetDelayDuration {
+namespace std {
+    __declspec(dllimport) unsigned int _Random_device();
+}
+
+extern double real_41efffffffe00000;
+extern double real_3ff0000000000000;
+
+struct RandomState {
+    uint8_t unk00[0x1a810];
+    double lowerBound;
+    double upperBound;
+};
+
+extern RandomState* bnet_g_bnet;
+
+uint64_t bnet_GetDelayDuration()
+{
+    RandomState* state = bnet_g_bnet;
+    double low = state->lowerBound;
+    double high = state->upperBound;
+    unsigned int randomBits = std::_Random_device();
+    double fraction = (double)randomBits;
+    double divisor = real_41efffffffe00000 - 0.0 + real_3ff0000000000000;
+    double value = fraction / divisor * (high - low) + low;
+    return (uint64_t)value;
+}
+}   // namespace ns_bnet_GetDelayDuration
 
 // @f4 0x1426822d0
 namespace ns_bnet_ElementNode_scalar_deleting_dtor {
@@ -10814,24 +11138,24 @@ struct Object {
     char pad00[0x28];
     char member[8];  // 28
 };
-void bnet_impl_Array_clear_2(void* member, void* value);
-void operator_delete_void(void* memory);
+void bnet_impl_Array_clear_ElementNode_CustomArrayAllocator(void* member, void* value);
+void operator_delete_BGSAIWorldLocation(void* memory);
 
-// Destroys the member at +0x28 (bnet_impl_Array_clear_2), freeing the object when flags bit 0 is set.
+// Destroys the member at +0x28 (bnet_impl_Array_clear_ElementNode_CustomArrayAllocator), freeing the object when flags bit 0 is set.
 Object* bnet_ElementNode_scalar_deleting_dtor(Object* object, uint32_t flags)
 {
-    bnet_impl_Array_clear_2(object->member, 0);
+    bnet_impl_Array_clear_ElementNode_CustomArrayAllocator(object->member, 0);
     if (flags & 1) {
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     }
     return object;
 }
 }   // namespace ns_bnet_ElementNode_scalar_deleting_dtor
 
 // @f4 0x142685200
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_26 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_Balance {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -10861,29 +11185,29 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_26
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_Balance
 
 // @f4 0x142689090
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_34 {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_bnet_std_UgcMtxPurchaseFlow {
 extern const void* const bnet_BaseCallback_vftable[];
-void operator_delete_void(void* storage);
+void operator_delete_BGSAIWorldLocation(void* storage);
 
 // src: RTTI BnetCallbackBindBnetCallbackBnet_stdVoid_tBnetHttpResponseInfoBnetUgcMtxPurchaseFlow; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBnetCallbackBindBnetCallbackBnet_stdVoid_tBnetHttpResponseInfoBnetUgcMtxPurchaseFlow(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = bnet_BaseCallback_vftable;
     if (flags & 1) {
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     }
     return object;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_34
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_bnet_std_UgcMtxPurchaseFlow
 
 // @f4 0x142689130
-namespace ns_bnet_impl_FixedString_scalar_deleting_dtor_u_int {
+namespace ns_bnet_impl_FixedString_scalar_deleting_dtor_32_0 {
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void* memory);   // free routine
 void FreeDefaultAlignedAllocation(void* p);
 
@@ -10902,21 +11226,21 @@ struct Buffer
     }
     static void operator delete(void* p) { FreeDefaultAlignedAllocation(p); }
 
-    void* bnet_impl_FixedString_scalar_deleting_dtor_u_int(uint32_t flags);
+    void* bnet_impl_FixedString_scalar_deleting_dtor_32_0(uint32_t flags);
 
     void* data;
     uint64_t size;
     uint64_t capacity;
 };
 
-void* Buffer::bnet_impl_FixedString_scalar_deleting_dtor_u_int(uint32_t flags)
+void* Buffer::bnet_impl_FixedString_scalar_deleting_dtor_32_0(uint32_t flags)
 {
     this->~Buffer();
     if (flags & 1)
         operator delete(this);
     return this;
 }
-}   // namespace ns_bnet_impl_FixedString_scalar_deleting_dtor_u_int
+}   // namespace ns_bnet_impl_FixedString_scalar_deleting_dtor_32_0
 
 // @f4 0x142689180
 namespace ns_bnet_UgcMtxPurchaseFlow_scalar_deleting_dtor {
@@ -10935,9 +11259,9 @@ void* bnet_UgcMtxPurchaseFlow_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_bnet_UgcMtxPurchaseFlow_scalar_deleting_dtor
 
 // @f4 0x14268c1e0
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_28 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_Catalog_Item {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -10967,16 +11291,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_28
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_Catalog_Item
 
 // @f4 0x142690ce0
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_29 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_ListItemsResult {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -11006,11 +11330,11 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_29
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_ListItemsResult
 
 // @f4 0x142690d60
 namespace ns_bnet_impl_Vector_bnet_VCCS_Catalog_Item_scalar_deleting_dtor {
@@ -11058,25 +11382,25 @@ void* Vec::bnet_impl_Vector_bnet_VCCS_Catalog_Item_scalar_deleting_dtor(uint32_t
 }   // namespace ns_bnet_impl_Vector_bnet_VCCS_Catalog_Item_scalar_deleting_dtor
 
 // @f4 0x142693b40
-namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_11 {
-void bnet_impl_FixedVector_dtor_31(void* apArg1, int apArg2);
+namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_CMS {
+void bnet_impl_FixedVector_dtor_CMS(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
-void* bnet_impl_FixedVector_scalar_deleting_dtor_11(void* apArg1, int apArg2)
+void* bnet_impl_FixedVector_scalar_deleting_dtor_CMS(void* apArg1, int apArg2)
 {
-    bnet_impl_FixedVector_dtor_31(apArg1, apArg2);
+    bnet_impl_FixedVector_dtor_CMS(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
         FreeDefaultAlignedAllocation(apArg1);
     }
     return apArg1;
 }
-}   // namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_11
+}   // namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_CMS
 
 // @f4 0x142693b70
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_30 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_CMS {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -11106,16 +11430,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_30
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_CMS
 
 // @f4 0x142695b10
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_31 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_Status {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -11145,11 +11469,11 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_31
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_Status
 
 // @f4 0x1426973f0
 namespace ns_bnet_SessionLogoutRequest_scalar_deleting_dtor {
@@ -11214,7 +11538,7 @@ namespace bnet
 // @f4 0x142697610
 namespace ns_bnet_UgcCancelUploadRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -11244,7 +11568,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -11295,9 +11619,9 @@ void* bnet_UgcChunkedUploadCompletionRequest_scalar_deleting_dtor(bnet::Request*
 }   // namespace ns_bnet_UgcChunkedUploadCompletionRequest_scalar_deleting_dtor
 
 // @f4 0x142697d20
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_32 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_uint64 {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -11327,16 +11651,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_32
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_uint64
 
 // @f4 0x142697da0
 namespace ns_bnet_UgcChunkedUploadInitiationRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -11366,7 +11690,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -11413,9 +11737,9 @@ Target* bnet_UgcChunkUploadRequest_scalar_deleting_dtor(Target* self, int flag)
 }   // namespace ns_bnet_UgcChunkUploadRequest_scalar_deleting_dtor
 
 // @f4 0x14269ae00
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_33 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_CdpFileInfoResult {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -11445,11 +11769,11 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_33
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_CdpFileInfoResult
 
 // @f4 0x14269ae80
 namespace ns_bnet_CdpChunk_scalar_deleting_dtor {
@@ -11460,7 +11784,7 @@ struct Object {
     void* last;   // 18
     void* end;    // 20
 };
-void operator_delete_void(void* memory);
+void operator_delete_BGSAIWorldLocation(void* memory);
 
 // Frees the object's block (through the function at 0x1465a34c0), freeing the object when flags bit 0 is set.
 Object* bnet_CdpChunk_scalar_deleting_dtor(Object* object, uint32_t flags)
@@ -11472,7 +11796,7 @@ Object* bnet_CdpChunk_scalar_deleting_dtor(Object* object, uint32_t flags)
         object->end = 0;
     }
     if (flags & 1) {
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     }
     return object;
 }
@@ -11481,7 +11805,7 @@ Object* bnet_CdpChunk_scalar_deleting_dtor(Object* object, uint32_t flags)
 // @f4 0x14269aed0
 namespace ns_bnet_CdpFileInfoRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -11511,7 +11835,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -11534,9 +11858,9 @@ void* bnet_CdpFileInfoResult_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_bnet_CdpFileInfoResult_scalar_deleting_dtor
 
 // @f4 0x14269d3f0
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_34 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_CdpKeyResult {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -11566,16 +11890,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_34
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_CdpKeyResult
 
 // @f4 0x14269d470
 namespace ns_bnet_CdpKeyRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -11605,7 +11929,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -11628,7 +11952,7 @@ void* bnet_CdpKeyResult_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_bnet_CdpKeyResult_scalar_deleting_dtor
 
 // @f4 0x14269e820
-namespace ns_bnet_Parallel_scalar_deleting_dtor_2 {
+namespace ns_bnet_Parallel_scalar_deleting_dtor_NonThreadSafe {
 namespace bnet {
 class Job;
 template<class T> class UniquePtr;
@@ -11659,15 +11983,15 @@ struct WorkerThread : bnet_detail_Composite_dtor::WorkerBase {
 
 struct JobWorker : WorkerThread {
     JobQueue queue;
-    JobWorker* bnet_Parallel_scalar_deleting_dtor_2(unsigned flags);
+    JobWorker* bnet_Parallel_scalar_deleting_dtor_NonThreadSafe(unsigned flags);
 };
-JobWorker* JobWorker::bnet_Parallel_scalar_deleting_dtor_2(unsigned flags) {
+JobWorker* JobWorker::bnet_Parallel_scalar_deleting_dtor_NonThreadSafe(unsigned flags) {
     this->~JobWorker();
     if (flags & 1)
         FreeDefaultAlignedAllocation(this);
     return this;
 }
-}   // namespace ns_bnet_Parallel_scalar_deleting_dtor_2
+}   // namespace ns_bnet_Parallel_scalar_deleting_dtor_NonThreadSafe
 
 // @f4 0x14269e8a0
 namespace ns_bnet_BaseFileDownloader_scalar_deleting_dtor {
@@ -11734,9 +12058,9 @@ void* bnet_WinHttpTransport_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_bnet_WinHttpTransport_scalar_deleting_dtor
 
 // @f4 0x1426b9c80
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_35 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_SessionAuthResult {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member_1426b9c80 {
@@ -11766,16 +12090,16 @@ struct HttpRequest_1426b9c80 : public Base_1426b9c80 {
 void* scalar_dtor_1426b9c80(HttpRequest_1426b9c80* p, unsigned int flags) {
     p->HttpRequest_1426b9c80::~HttpRequest_1426b9c80();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_35
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_SessionAuthResult
 
 // @f4 0x1426b9d00
 namespace ns_bnet_SessionRefreshRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member_1426b9d00 {
@@ -11805,7 +12129,7 @@ struct HttpRequest_1426b9d00 : public Base_1426b9d00 {
 void* scalar_dtor_1426b9d00(HttpRequest_1426b9d00* p, unsigned int flags) {
     p->HttpRequest_1426b9d00::~HttpRequest_1426b9d00();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -11814,7 +12138,7 @@ void* scalar_dtor_1426b9d00(HttpRequest_1426b9d00* p, unsigned int flags) {
 // @f4 0x1426b9ff0
 namespace ns_bnet_SessionResumeRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member_1426b9ff0 {
@@ -11844,19 +12168,19 @@ struct HttpRequest_1426b9ff0 : public Base_1426b9ff0 {
 void* scalar_dtor_1426b9ff0(HttpRequest_1426b9ff0* p, unsigned int flags) {
     p->HttpRequest_1426b9ff0::~HttpRequest_1426b9ff0();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
 }   // namespace ns_bnet_SessionResumeRequest_scalar_deleting_dtor
 
 // @f4 0x1426ba3f0
-namespace ns_bnet_ListRequiredUrl {
+namespace ns_bnet_ListRequiredUrl_Legal {
 // bnet::Url, named after its destructor.
 class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
 
-void bnet_Url_AppendQuery_char_char(Url* url, const char* key, const char* value);
+void bnet_Url_AppendQuery(Url* url, const char* key, const char* value);
 
 class bnet_Url_dtor
 {
@@ -11878,7 +12202,7 @@ enum Platform : int;
 enum Country : int;
 }
 
-Url bnet_ListRequiredUrl_char_bnet_Platform_char_bnet_Country(const char* basePath, bnet::Platform platform, const char* language, bnet::Country country);
+Url bnet_ListRequiredUrl(const char* basePath, bnet::Platform platform, const char* language, bnet::Country country);
 
 namespace bnet
 {
@@ -11905,24 +12229,24 @@ namespace ListRequiredFile
 // src: PDB 1.10.155 0x1426ba3f0
 Url ListRequiredUrl(const char* const basePath, Platform platform, const char* const language, const Legal::DocumentFormat& format, Country country)
 {
-    Url url = bnet_ListRequiredUrl_char_bnet_Platform_char_bnet_Country(basePath, platform, language, country);
+    Url url = bnet_ListRequiredUrl(basePath, platform, language, country);
     const char* name = format.first;
     if (format.limit - name == 0)
         name = format.local;
-    bnet_Url_AppendQuery_char_char(&url, "format", name);
+    bnet_Url_AppendQuery(&url, "format", name);
     return url;
 }
 }
 }
-}   // namespace ns_bnet_ListRequiredUrl
+}   // namespace ns_bnet_ListRequiredUrl_Legal
 
 // @f4 0x1426ba450
-namespace ns_bnet_ListRequiredUrl_char_bnet_Platform_char_bnet_Country {
+namespace ns_bnet_ListRequiredUrl {
 // bnet::Url, named after its destructor.
 class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
 
-void bnet_Url_AppendQuery_char_char(Url* url, const char* key, const char* value);
+void bnet_Url_AppendQuery(Url* url, const char* key, const char* value);
 
 class bnet_Url_dtor
 {
@@ -11944,7 +12268,7 @@ enum Platform : int;
 enum Country : int;
 }
 
-Url bnet_ListRequiredUrl_char_bnet_Platform_bnet_Country(const char* basePath, bnet::Platform platform, bnet::Country country);
+Url bnet_ListRequiredUrl_2(const char* basePath, bnet::Platform platform, bnet::Country country);
 
 namespace bnet
 {
@@ -11954,27 +12278,27 @@ namespace ListRequiredFile
 // src: PDB 1.10.155 0x1426ba450
 Url ListRequiredUrl(const char* const basePath, Platform platform, const char* const language, Country country)
 {
-    Url url = bnet_ListRequiredUrl_char_bnet_Platform_bnet_Country(basePath, platform, country);
-    bnet_Url_AppendQuery_char_char(&url, "language", language);
+    Url url = bnet_ListRequiredUrl_2(basePath, platform, country);
+    bnet_Url_AppendQuery(&url, "language", language);
     return url;
 }
 }
 }
-}   // namespace ns_bnet_ListRequiredUrl_char_bnet_Platform_char_bnet_Country
+}   // namespace ns_bnet_ListRequiredUrl
 
 // @f4 0x1426ba4b0
-namespace ns_bnet_ListRequiredUrl_char_bnet_Platform_bnet_Country {
+namespace ns_bnet_ListRequiredUrl_2 {
 // bnet::Url, named after its destructor.
 class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
 
-void bnet_Url_ctor_char_bnet_QuerySeparator(Url* url, const char* text, char separator);
-void bnet_Url_AppendQuery_char_char(Url* url, const char* key, const char* value);
+void bnet_Url_ctor_QuerySeparator(Url* url, const char* text, char separator);
+void bnet_Url_AppendQuery(Url* url, const char* key, const char* value);
 
 class bnet_Url_dtor
 {
 public:
-    bnet_Url_dtor(const char* text, char separator) { bnet_Url_ctor_char_bnet_QuerySeparator(this, text, separator); }
+    bnet_Url_dtor(const char* text, char separator) { bnet_Url_ctor_QuerySeparator(this, text, separator); }
     ~bnet_Url_dtor();
 
     char* first;
@@ -12003,20 +12327,20 @@ namespace ListRequiredFile
 Url ListRequiredUrl(const char* const basePath, Platform platform, Country country)
 {
     Url url(basePath, '&');
-    bnet_Url_AppendQuery_char_char(&url, "platform", PlatformEnumToString(platform));
-    bnet_Url_AppendQuery_char_char(&url, "country", bnet_CountryEnumToString(country));
+    bnet_Url_AppendQuery(&url, "platform", PlatformEnumToString(platform));
+    bnet_Url_AppendQuery(&url, "country", bnet_CountryEnumToString(country));
     return url;
 }
 }
 }
-}   // namespace ns_bnet_ListRequiredUrl_char_bnet_Platform_bnet_Country
+}   // namespace ns_bnet_ListRequiredUrl_2
 
 // @f4 0x1426badc0
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_36 {
-// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_27 (scalar deleting destructor of a bnet Callback<UniquePtr<T>, HttpResponseInfo>; PC_PDB_2019 0x1426badc0)
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_FileChunk_LegalDocument {
+// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_FileChunk_LegalDocument (scalar deleting destructor of a bnet Callback<UniquePtr<T>, HttpResponseInfo>; PC_PDB_2019 0x1426badc0)
 // Store the Callback vtable, run the bound function once if one is set and clear its argument, store the
 // BaseCallback vtable, and free the object when the delete flag is set.
-extern void *bnet_Callback_vftable_4;
+extern void *bnet_Callback_vftable_FileChunk;
 extern void *bnet_BaseCallback_vftable;
 void FreeDefaultAlignedAllocation(void *memory);
 
@@ -12041,15 +12365,15 @@ struct BoundCallback : BaseStep {
 	BoundFunction bound;
 };
 
-void *bnet_CallbackBind_scalar_deleting_dtor_27(BoundCallback *self, unsigned int flags)
+void *bnet_CallbackBind_scalar_deleting_dtor_FileChunk_LegalDocument(BoundCallback *self, unsigned int flags)
 {
-	self->vtable = &bnet_Callback_vftable_4;
+	self->vtable = &bnet_Callback_vftable_FileChunk;
 	self->~BoundCallback();
 	if (flags & 1)
 		FreeDefaultAlignedAllocation(self);
 	return self;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_36
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_FileChunk_LegalDocument
 
 // @f4 0x1426bae30
 namespace ns_bnet_LegalDocumentContent_scalar_deleting_dtor {
@@ -12068,9 +12392,9 @@ void* bnet_LegalDocumentContent_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_bnet_LegalDocumentContent_scalar_deleting_dtor
 
 // @f4 0x1426bbee0
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_36 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_LegalDocument {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -12100,16 +12424,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_36
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_LegalDocument
 
 // @f4 0x1426bbf60
 namespace ns_bnet_ListRequiredLegalDocumentsRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -12139,7 +12463,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -12148,7 +12472,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x1426bd2b0
 namespace ns_bnet_MakeCallback_lambda_bfa368bf {
 // Virtual table of the callback wrapper (bnet::CallbackWrapper<...>::vftable).
-extern const unsigned char bnet_CallbackWrapper_vftable_15[];
+extern const unsigned char bnet_CallbackWrapper_vftable_lambda_bfa368bf[];
 
 typedef volatile int64_t vint64;
 typedef volatile uint8_t vuint8;
@@ -12187,14 +12511,14 @@ CallbackObject* bnet_MakeCallback_lambda_bfa368bf(CallbackObject* self, const vo
     self->field240 = 0;
     self->field248 = 0;
     vl.count = 0;
-    self->vtable = bnet_CallbackWrapper_vftable_15;
+    self->vtable = bnet_CallbackWrapper_vftable_lambda_bfa368bf;
     return self;
 }
 }   // namespace ns_bnet_MakeCallback_lambda_bfa368bf
 
 // @f4 0x1426bd300
-namespace ns_bnet_MakeCallback_17 {
-// bnet_MakeCallback_17: builds the callback that AuthenticationFlow binds to one of its member functions for a request
+namespace ns_bnet_MakeCallback_FixedString {
+// bnet_MakeCallback_FixedString: builds the callback that AuthenticationFlow binds to one of its member functions for a request
 // whose result is a 40-character string, and returns it by value. Everything is constructed in place in the caller's
 // return slot: the Callback base (request id, done flag, its vtable), the string (an empty std::vector, size 0,
 // terminated inline buffer, end = begin), the response status, code and the two response buffers, then the owner,
@@ -12284,14 +12608,14 @@ class AuthenticationFlow : public AuthenticationFlowBase1, public Authentication
 
 typedef bnet::CallbackBind<bnet::Callback<bnet::_impl::FixedString<40, 1, 1, bnet::_impl::StdAllocator<char> >, bnet::HttpResponseInfo>, bnet::AuthenticationFlow> TokenCallbackBind;
 
-TokenCallbackBind bnet_MakeCallback_17(bnet::AuthenticationFlow* apOwner, TokenCallbackBind::Handler apHandler)
+TokenCallbackBind bnet_MakeCallback_FixedString(bnet::AuthenticationFlow* apOwner, TokenCallbackBind::Handler apHandler)
 {
     return TokenCallbackBind(apOwner, apHandler);
 }
-}   // namespace ns_bnet_MakeCallback_17
+}   // namespace ns_bnet_MakeCallback_FixedString
 
 // @f4 0x1426bd390
-namespace ns_bnet_MakeCallback_18 {
+namespace ns_bnet_MakeCallback_FixedVector {
 namespace bnet
 {
 class LegalDocument {};
@@ -12391,14 +12715,14 @@ typedef bnet::CallbackBind<
     AuthLegalDocsCallbackBind;
 
 // src: RTTI (bnet::CallbackBind for AuthenticationFlow)
-AuthLegalDocsCallbackBind bnet_MakeCallback_18(bnet::AuthenticationFlow* apOwner, bnet::MethodPtr aMethod)
+AuthLegalDocsCallbackBind bnet_MakeCallback_FixedVector(bnet::AuthenticationFlow* apOwner, bnet::MethodPtr aMethod)
 {
     return AuthLegalDocsCallbackBind(apOwner, aMethod);
 }
-}   // namespace ns_bnet_MakeCallback_18
+}   // namespace ns_bnet_MakeCallback_FixedVector
 
 // @f4 0x1426bf440
-namespace ns_bnet_Callback_scalar_deleting_dtor_8 {
+namespace ns_bnet_Callback_scalar_deleting_dtor_FixedString_40 {
 // bnet::Callback<bnet::_impl::FixedString<40,1,1,bnet::_impl::StdAllocator<char> >, bnet::HttpResponseInfo>::`scalar deleting destructor' (written out by hand)
 void FreeDefaultAlignedAllocation(void* p); // operator delete
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* p); // bnet free
@@ -12446,19 +12770,19 @@ public:
 
 }
 
-typedef bnet::Callback<bnet::_impl::FixedString<40, 1, 1, bnet::_impl::StdAllocator<char> >, bnet::HttpResponseInfo> Callback_1426bf440;
+typedef bnet::Callback<bnet::_impl::FixedString<40, 1, 1, bnet::_impl::StdAllocator<char> >, bnet::HttpResponseInfo> LocalCallback;
 
-void* bnet_Callback_scalar_deleting_dtor_2(Callback_1426bf440* p, unsigned int flags)
+void* bnet_Callback_scalar_deleting_dtor_FixedString(LocalCallback* p, unsigned int flags)
 {
-    p->Callback_1426bf440::~Callback();
+    p->LocalCallback::~Callback();
     if (flags & 1)
         FreeDefaultAlignedAllocation(p);
     return p;
 }
-}   // namespace ns_bnet_Callback_scalar_deleting_dtor_8
+}   // namespace ns_bnet_Callback_scalar_deleting_dtor_FixedString_40
 
 // @f4 0x1426bf4b0
-namespace ns_bnet_Callback_scalar_deleting_dtor_9 {
+namespace ns_bnet_Callback_scalar_deleting_dtor_CdpAuthenticationResult {
 namespace bnet {
 
 // src: PDB 1.10.155
@@ -12489,10 +12813,10 @@ public:
 template class Callback<UniquePtr<CdpAuthenticationResult>, HttpResponseInfo>;
 
 }
-}   // namespace ns_bnet_Callback_scalar_deleting_dtor_9
+}   // namespace ns_bnet_Callback_scalar_deleting_dtor_CdpAuthenticationResult
 
 // @f4 0x1426bf520
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_37 {
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_FixedString_40 {
 // bnet::Callback<bnet::_impl::FixedString<40,1,1,bnet::_impl::StdAllocator<char> >, bnet::HttpResponseInfo>::`scalar deleting destructor' (written out by hand)
 void FreeDefaultAlignedAllocation(void* p); // operator delete
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* p); // bnet free
@@ -12540,23 +12864,23 @@ public:
 
 }
 
-typedef bnet::Callback<bnet::_impl::FixedString<40, 1, 1, bnet::_impl::StdAllocator<char> >, bnet::HttpResponseInfo> Callback_1426bf520;
+typedef bnet::Callback<bnet::_impl::FixedString<40, 1, 1, bnet::_impl::StdAllocator<char> >, bnet::HttpResponseInfo> LocalCallback;
 
-void* bnet_CallbackBind_scalar_deleting_dtor_28(Callback_1426bf520* p, unsigned int flags)
+void* bnet_CallbackBind_scalar_deleting_dtor_FixedString(LocalCallback* p, unsigned int flags)
 {
-    p->Callback_1426bf520::~Callback();
+    p->LocalCallback::~Callback();
     if (flags & 1)
         FreeDefaultAlignedAllocation(p);
     return p;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_37
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_FixedString_40
 
 // @f4 0x1426bf590
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_38 {
-// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_29 (scalar deleting destructor of a bnet Callback<UniquePtr<T>, HttpResponseInfo>; PC_PDB_2019 0x1426bf590)
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_LegalDocument_AuthenticationFlow {
+// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_FixedVector_5 (scalar deleting destructor of a bnet Callback<UniquePtr<T>, HttpResponseInfo>; PC_PDB_2019 0x1426bf590)
 // Store the Callback vtable, run the bound function once if one is set and clear its argument, store the
 // BaseCallback vtable, and free the object when the delete flag is set.
-extern void *bnet_Callback_vftable_11;
+extern void *bnet_Callback_vftable_LegalDocument;
 extern void *bnet_BaseCallback_vftable;
 void FreeDefaultAlignedAllocation(void *memory);
 
@@ -12581,22 +12905,22 @@ struct BoundCallback : BaseStep {
 	BoundFunction bound;
 };
 
-void *bnet_CallbackBind_scalar_deleting_dtor_29(BoundCallback *self, unsigned int flags)
+void *bnet_CallbackBind_scalar_deleting_dtor_FixedVector_5(BoundCallback *self, unsigned int flags)
 {
-	self->vtable = &bnet_Callback_vftable_11;
+	self->vtable = &bnet_Callback_vftable_LegalDocument;
 	self->~BoundCallback();
 	if (flags & 1)
 		FreeDefaultAlignedAllocation(self);
 	return self;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_38
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_LegalDocument_AuthenticationFlow
 
 // @f4 0x1426bf600
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_39 {
-// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_30 (scalar deleting destructor of a bnet Callback<UniquePtr<T>, HttpResponseInfo>; PC_PDB_2019 0x1426bf600)
+namespace ns_bnet_CallbackBind_scalar_deleting_dtor_CdpAuthenticationResult {
+// src: placeholder name bnet_CallbackBind_scalar_deleting_dtor_CdpAuthenticationResult (scalar deleting destructor of a bnet Callback<UniquePtr<T>, HttpResponseInfo>; PC_PDB_2019 0x1426bf600)
 // Store the Callback vtable, run the bound function once if one is set and clear its argument, store the
 // BaseCallback vtable, and free the object when the delete flag is set.
-extern void *bnet_Callback_vftable_25;
+extern void *bnet_Callback_vftable_CdpAuthenticationResult;
 extern void *bnet_BaseCallback_vftable;
 void FreeDefaultAlignedAllocation(void *memory);
 
@@ -12621,19 +12945,19 @@ struct BoundCallback : BaseStep {
 	BoundFunction bound;
 };
 
-void *bnet_CallbackBind_scalar_deleting_dtor_30(BoundCallback *self, unsigned int flags)
+void *bnet_CallbackBind_scalar_deleting_dtor_CdpAuthenticationResult(BoundCallback *self, unsigned int flags)
 {
-	self->vtable = &bnet_Callback_vftable_25;
+	self->vtable = &bnet_Callback_vftable_CdpAuthenticationResult;
 	self->~BoundCallback();
 	if (flags & 1)
 		FreeDefaultAlignedAllocation(self);
 	return self;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_39
+}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_CdpAuthenticationResult
 
 // @f4 0x1426bf670
-namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_14 {
-void operator_delete_void(void *object);
+namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_bfa368bf {
+void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *bnet_BaseCallback_vftable;
 
@@ -12642,14 +12966,14 @@ struct UnkObject {
 };
 
 // Releases the object when the delete flag is set.
-UnkObject *bnet_CallbackWrapper_scalar_deleting_dtor_13(UnkObject *object, unsigned char flags)
+UnkObject *bnet_CallbackWrapper_scalar_deleting_dtor_lambda_bfa368bf(UnkObject *object, unsigned char flags)
 {
     object->vftable = &bnet_BaseCallback_vftable;
     if (flags & 1)
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     return object;
 }
-}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_14
+}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_bfa368bf
 
 // @f4 0x1426bf6a0
 namespace ns_bnet_AccountResult_scalar_deleting_dtor {
@@ -12754,9 +13078,9 @@ extern "C" float bnet_ProgressPerTask(void* arg, Vtbl* vtbl)
 }   // namespace ns_bnet_ProgressPerTask
 
 // @f4 0x1426c1ed0
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_37 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_BeamUserData {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -12786,16 +13110,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_37
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_BeamUserData
 
 // @f4 0x1426c1f50
 namespace ns_bnet_BeamQuickCreationRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -12825,7 +13149,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -12834,7 +13158,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x1426c26e0
 namespace ns_bnet_AnonymousAuthRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -12864,7 +13188,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -12873,7 +13197,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x1426c2890
 namespace ns_bnet_SessionAnonymousAccountCreateRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -12903,7 +13227,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -12912,7 +13236,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x1426c2c10
 namespace ns_bnet_SessionQuickCreateRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -12942,7 +13266,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -12951,7 +13275,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x1426c2e70
 namespace ns_bnet_SessionAuthRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -12981,16 +13305,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
 }   // namespace ns_bnet_SessionAuthRequest_scalar_deleting_dtor
 
 // @f4 0x1426c31e0
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_38 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_BeamAuthResult {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -13020,16 +13344,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_38
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_BeamAuthResult
 
 // @f4 0x1426c3260
 namespace ns_bnet_BeamUserCredentialsAuthenticationRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -13059,7 +13383,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -13068,7 +13392,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x1426c35d0
 namespace ns_bnet_BeamExternalAuthenticationRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -13098,7 +13422,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -13107,7 +13431,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x1426c3870
 namespace ns_bnet_SessionExternalAuthRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -13137,16 +13461,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
 }   // namespace ns_bnet_SessionExternalAuthRequest_scalar_deleting_dtor
 
 // @f4 0x1426c41c0
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_39 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_UpgradeTokenResult {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -13176,16 +13500,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_39
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_UpgradeTokenResult
 
 // @f4 0x1426c4240
 namespace ns_bnet_TokenUpgradeRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -13215,7 +13539,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -13223,7 +13547,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 
 // @f4 0x1426c42c0
 namespace ns_bnet_UpgradeTokenResult_scalar_deleting_dtor {
-extern "C" void operator_delete_void(void* ptr);
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 extern "C" void* bnet_impl_detail_ToValue_ctor_helper_address;
 
 struct bnet_MediaImageFile_scalar_deleting_dtor_Struct
@@ -13247,7 +13571,7 @@ extern "C" bnet_MediaImageFile_scalar_deleting_dtor_Struct* bnet_UpgradeTokenRes
     }
     if ((flags & 1) != 0)
     {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
@@ -13256,7 +13580,7 @@ extern "C" bnet_MediaImageFile_scalar_deleting_dtor_Struct* bnet_UpgradeTokenRes
 // @f4 0x1426c4bd0
 namespace ns_bnet_AccountUnlinkingRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -13286,7 +13610,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -13309,9 +13633,9 @@ void* bnet_BeamUserData_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_bnet_BeamUserData_scalar_deleting_dtor
 
 // @f4 0x1426c6db0
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_40 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_ExternalAccountInfo {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -13341,11 +13665,11 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_40
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_ExternalAccountInfo
 
 // @f4 0x1426c6e30
 namespace ns_bnet_ExternalAccountInfo_scalar_deleting_dtor {
@@ -13366,7 +13690,7 @@ void* bnet_ExternalAccountInfo_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x1426c6e60
 namespace ns_bnet_RetrieveExternalAccountRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -13396,7 +13720,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -13405,7 +13729,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x1426c7720
 namespace ns_bnet_GameAccountLinkRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -13435,7 +13759,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -13444,7 +13768,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x1426c7980
 namespace ns_bnet_GameAccountLinkConflictResolveRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -13474,7 +13798,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -13483,7 +13807,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x1426c7bd0
 namespace ns_bnet_GameAccountExternalLinkConflictResolveRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -13513,7 +13837,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -13522,7 +13846,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x1426c7e30
 namespace ns_bnet_GameAccountAuthenticationRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -13552,7 +13876,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -13561,7 +13885,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x1426c80d0
 namespace ns_bnet_GameAccountExternalAuthRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -13591,7 +13915,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -13600,7 +13924,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x1426c83a0
 namespace ns_bnet_GameAccountExternalLinkRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -13630,32 +13954,32 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
 }   // namespace ns_bnet_GameAccountExternalLinkRequest_scalar_deleting_dtor
 
 // @f4 0x1426cf5e0
-namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_12 {
-void bnet_impl_FixedVector_dtor_43(void* apArg1, int apArg2);
+namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_Entitlements {
+void bnet_impl_FixedVector_dtor_Entitlements(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
-void* bnet_impl_FixedVector_scalar_deleting_dtor_12(void* apArg1, int apArg2)
+void* bnet_impl_FixedVector_scalar_deleting_dtor_Entitlements(void* apArg1, int apArg2)
 {
-    bnet_impl_FixedVector_dtor_43(apArg1, apArg2);
+    bnet_impl_FixedVector_dtor_Entitlements(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
         FreeDefaultAlignedAllocation(apArg1);
     }
     return apArg1;
 }
-}   // namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_12
+}   // namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_Entitlements
 
 // @f4 0x1426da140
 namespace ns_bnet_SessionTokenRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -13685,7 +14009,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -13693,7 +14017,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 
 // @f4 0x1426daba0
 namespace ns_bnet_impl_FixedPool_163840_3_scalar_deleting_dtor {
-void operator_delete_void(void *object);
+void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *bnet_impl_IPool_vftable;
 
@@ -13706,15 +14030,15 @@ UnkObject *bnet_impl_FixedPool_163840_3_scalar_deleting_dtor(UnkObject *object, 
 {
     object->vftable = &bnet_impl_IPool_vftable;
     if (flags & 1)
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     return object;
 }
 }   // namespace ns_bnet_impl_FixedPool_163840_3_scalar_deleting_dtor
 
 // @f4 0x1426dc5a0
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_41 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_CdpAuthenticationResult {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -13744,16 +14068,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_41
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_CdpAuthenticationResult
 
 // @f4 0x1426dc620
 namespace ns_bnet_CdpAuthenticationRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -13783,7 +14107,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -13791,7 +14115,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 
 // @f4 0x1426dc6a0
 namespace ns_bnet_CdpAuthenticationResult_scalar_deleting_dtor {
-extern "C" void operator_delete_void(void* ptr);
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 extern "C" void* bnet_impl_detail_ToValue_ctor_helper;
 
 struct bnet_MediaImageFile_scalar_deleting_dtor_Struct
@@ -13815,7 +14139,7 @@ extern "C" bnet_MediaImageFile_scalar_deleting_dtor_Struct* bnet_CdpAuthenticati
     }
     if ((flags & 1) != 0)
     {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
@@ -13854,9 +14178,9 @@ void* bnet_User_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_bnet_User_scalar_deleting_dtor
 
 // @f4 0x1426dd800
-namespace ns_bnet_HttpRequest_scalar_deleting_dtor_42 {
+namespace ns_bnet_HttpRequest_scalar_deleting_dtor_FixedString_40 {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -13886,16 +14210,16 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
-}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_42
+}   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_FixedString_40
 
 // @f4 0x1426dd880
 namespace ns_bnet_SessionResumeTokenRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -13925,7 +14249,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -13934,7 +14258,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x1426ddfa0
 namespace ns_bnet_BeamAuthenticationRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -13964,7 +14288,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }

@@ -55,11 +55,11 @@ BnetString BnetString::bnet_CdpAuthenticationResult_MoveAccessToken() const
 
 // @f4 0x1426dc470
 namespace ns_bnet_CdpAuthenticationResult_ctor {
-void bnet_impl_detail_FixedString_ctor_31(void* apThis);
+void bnet_impl_detail_FixedString_ctor_char_1800(void* apThis);
 
 void* bnet_CdpAuthenticationResult_ctor(void* apThis)
 {
-	bnet_impl_detail_FixedString_ctor_31(apThis);
+	bnet_impl_detail_FixedString_ctor_char_1800(apThis);
 	return apThis;
 }
 }   // namespace ns_bnet_CdpAuthenticationResult_ctor

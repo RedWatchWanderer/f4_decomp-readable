@@ -64,7 +64,7 @@ struct Node {
     void* next;               // 00
     Owner* owner;   // 08
 };
-void operator_delete_void(void* memory);
+void operator_delete_BGSAIWorldLocation(void* memory);
 
 // Destroys the node: its owner gives up its object (slot 2), which is deleted; frees the node when flags bit 0 is set.
 Node* std_Fac_node_scalar_deleting_dtor(Node* node, uint32_t flags)
@@ -74,7 +74,7 @@ Node* std_Fac_node_scalar_deleting_dtor(Node* node, uint32_t flags)
         delete object;
     }
     if (flags & 1) {
-        operator_delete_void(node);
+        operator_delete_BGSAIWorldLocation(node);
     }
     return node;
 }

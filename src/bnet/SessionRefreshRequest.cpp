@@ -36,10 +36,10 @@ struct SessionRefreshRequest : _bnet_SessionTokenRequest_ctor
 
 extern const void* const bnet_SessionRefreshRequest_vftable[];
 extern const char str_refresh_session[];
-extern const char string_2936[];
-extern const char string_2973[];
+extern const char str_session_token[];
+extern const char str_client_id[];
 
-void bnet_impl_JsonBuilder_ObjectBegin_void(JsonBuilder* builder);
+void bnet_impl_JsonBuilder_ObjectBegin(JsonBuilder* builder);
 void bnet_impl_JsonBuilder_AddKeyValue_char(JsonBuilder* builder, const char* key, const char* value);
 void bnet_impl_JsonBuilder_ObjectEnd(JsonBuilder* builder);
 
@@ -48,11 +48,11 @@ SessionRefreshRequest::SessionRefreshRequest(char* token, GlobalInfo& info, char
     : _bnet_SessionTokenRequest_ctor(&info, str_refresh_session, callback)
 {
     vftable = bnet_SessionRefreshRequest_vftable;
-    bnet_impl_JsonBuilder_ObjectBegin_void(&m_builder);
-    bnet_impl_JsonBuilder_AddKeyValue_char(&m_builder, string_2936, token);
+    bnet_impl_JsonBuilder_ObjectBegin(&m_builder);
+    bnet_impl_JsonBuilder_AddKeyValue_char(&m_builder, str_session_token, token);
 
     if (clientId != 0 && *clientId != 0)
-        bnet_impl_JsonBuilder_AddKeyValue_char(&m_builder, string_2973, clientId);
+        bnet_impl_JsonBuilder_AddKeyValue_char(&m_builder, str_client_id, clientId);
 
     bnet_impl_JsonBuilder_ObjectEnd(&m_builder);
 }

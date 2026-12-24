@@ -38,11 +38,11 @@ struct ValueObject
 // Base cached-error-message constructor and destructor.  src: reasoned name
 extern "C" void BSScript_ICachedErrorMessage_ctor(void* pMessage);
 extern "C" void BSScript_ICachedErrorMessage_dtor(void* pMessage);
-extern "C" void BSFixedString_ctor_void(void* pString);
+extern "C" void BSFixedString_ctor(void* pString);
 
 // The CachedErrorMessageImpl<const char*> vtable and its message text.  src: reasoned name
 extern "C" void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern "C" uint8_t string_1220[];
+extern "C" uint8_t str_Cannot_set_the_value_of_a_constant_Globa[];
 
 // Reports one error through the object's error virtual.  src: reasoned name
 typedef void (*ReportErrorFn)(void* pThis, void* pMessage, uint32_t uiId, uint32_t uiSeverity);
@@ -63,9 +63,9 @@ void GameScript_mem_GlobalVariable_SetValue(void* pThis, uint32_t uiId, ValueObj
     uint8_t kError[0x18];
     BSScript_ICachedErrorMessage_ctor(kError);
     *(void**)kError = (void*)BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-    *(void**)(kError + 8) = (void*)string_1220;
+    *(void**)(kError + 8) = (void*)str_Cannot_set_the_value_of_a_constant_Globa;
     BSFixedString* pString = (BSFixedString*)(kError + 0x10);
-    BSFixedString_ctor_void(pString);
+    BSFixedString_ctor(pString);
 
     (*(ReportErrorFn*)((char*)*(void***)pThis + 0x1e0))(pThis, kError, uiId, 2);
 
@@ -115,8 +115,8 @@ float GameScript_BindTESGlobalToScript_mem_GlobalVariable_GetValue_GlobalVariabl
 
 // @f4 0x1413f0d00
 namespace ns_BSScript_NativeFunction0_TESGlobal_float_ctor {
-extern __declspec(thread) unsigned int etMemContextS_2;
-void BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
+extern __declspec(thread) unsigned int etMemContextS;
+void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
 extern void* BSScript_NativeFunction0_TESGlobal_float_vftable[];
 struct TypeInfo
 {
@@ -131,8 +131,8 @@ struct Param
 struct ContextScope
 {
 	unsigned int uiSaved;
-	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS_2; etMemContextS_2 = auiContext; }
-	~ContextScope() { etMemContextS_2 = uiSaved; }
+	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
+	~ContextScope() { etMemContextS = uiSaved; }
 };
 struct ParamArray
 {
@@ -151,7 +151,7 @@ struct NativeFunction
 
 NativeFunction* BSScript_NativeFunction0_TESGlobal_float_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(apThis, apName, apObject, false, 0);
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, false, 0);
 	apThis->pCallback = apCallback;
 	apThis->vptr = BSScript_NativeFunction0_TESGlobal_float_vftable;
 	{
@@ -164,13 +164,13 @@ NativeFunction* BSScript_NativeFunction0_TESGlobal_float_ctor(NativeFunction* ap
 
 // @f4 0x1413f0d80
 namespace ns_BSScript_NativeFunction1_TESGlobal_void_float_ctor {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -197,12 +197,12 @@ namespace BSScript
         TypeInfo type;   // 0x08
     };
 
-    // Stand-in for BSScript::NF_util::NativeFunctionBase (src: RTTI); its constructor is BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int.
-    class BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int_
+    // Stand-in for BSScript::NF_util::NativeFunctionBase (src: RTTI); its constructor is BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2.
+    class BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_
     {
     public:
-        BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int_(const char* name, const char* className, bool isStatic, uint32_t parameterCount);
-        virtual ~BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int_();
+        BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_(const char* name, const char* className, bool isStatic, uint32_t parameterCount);
+        virtual ~BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_();
 
         char pad08[0x20];
         TypeInfo returnType;         // 0x28
@@ -213,7 +213,7 @@ namespace BSScript
 
     // src: RTTI (vtable ??_7?$NativeFunction1@VObject@BSScript@@XMI@BSScript@@6B@)
     template <class Base, class R, class A1>
-    class NativeFunction1 : public BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int_
+    class NativeFunction1 : public BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_
     {
     public:
         NativeFunction1(const char* name, const char* className, void* function);
@@ -225,7 +225,7 @@ namespace BSScript
 
 template <>
 BSScript::NativeFunction1<TESGlobal, void, float>::NativeFunction1(const char* name, const char* className, void* function)
-    : BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int_(name, className, false, 1), callback(function)
+    : BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_(name, className, false, 1), callback(function)
 {
     ScopedMemoryContext context(0x12);
     TypeInfo* ret = &returnType;
@@ -282,10 +282,10 @@ void* BSScript_NativeFunction1_TESGlobal_void_float_scalar_deleting_dtor(void* a
 }   // namespace ns_BSScript_NativeFunction1_TESGlobal_void_float_scalar_deleting_dtor
 
 // @f4 0x1413f0fc0
-namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSTESGlobalBindings {
+namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESGlobal_float {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
-// BSScript_NativeFunction1_StubHandler_CallStub_BGSTESGlobalBindings: looks up the item for a context and hands it to a callback with one extra float; then the script
+// BSScript_NativeFunction1_StubHandler_CallStub_TESGlobal_float: looks up the item for a context and hands it to a callback with one extra float; then the script
 // result is reset to a copy of the empty value (a static built on first use). Returns false when no item is found.
 // Variable and TypeInfo are private stand-ins after CommonLibF4 (BSScript.h); the item and its source are opaque.
 
@@ -354,7 +354,7 @@ typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, float
 
 Item* BSScript_TypeTraits_TESGlobal_ExtractFromVariable(ItemSource* source, void* context);
 
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSTESGlobalBindings(ItemSource* source, ItemCallback callback, float extra, void* context, uint32_t argument,
+bool BSScript_NativeFunction1_StubHandler_CallStub_TESGlobal_float(ItemSource* source, ItemCallback callback, float extra, void* context, uint32_t argument,
                    Variable* result)
 {
     bool found = true;
@@ -367,7 +367,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSTESGlobalBindings(ItemSour
     empty.Swap(*result);
     return found;
 }
-}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSTESGlobalBindings
+}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESGlobal_float
 
 // @f4 0x1413f10a0
 namespace ns_BSScript_TypeTraits_TESGlobal_ExtractFromVariable {
@@ -520,7 +520,7 @@ public:
 }  // namespace BSScript
 
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTESGlobalBindings(BSScript::Variable& baseValue, BSScript::NativeFunction0<TESGlobal, float>::Callback callback,
+bool BSScript_NativeFunction0_StubHandler_CallStub_TESGlobal(BSScript::Variable& baseValue, BSScript::NativeFunction0<TESGlobal, float>::Callback callback,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 
 namespace BSScript {
@@ -531,7 +531,7 @@ bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtual
                                                    Variable& result, const StackFrame& frame) const
 {
     BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSTESGlobalBindings(baseValue, callback, vm, stackID, result);
+    return BSScript_NativeFunction0_StubHandler_CallStub_TESGlobal(baseValue, callback, vm, stackID, result);
 }
 
 template bool NativeFunction0<TESGlobal, float>::MarshallAndDispatch(
@@ -606,7 +606,7 @@ inline float UnpackFloat(BSScript::Variable* variable)
     return BSScript_TypeInfo_GetRawType(variable) == 4 ? variable->value.f : 0.0f;
 }
 
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSTESGlobalBindings(BSScript::Variable& baseValue, BSScript::NativeFunction1<TESGlobal, void, float>::Callback callback, float arg1,
+bool BSScript_NativeFunction1_StubHandler_CallStub_TESGlobal_float(BSScript::Variable& baseValue, BSScript::NativeFunction1<TESGlobal, void, float>::Callback callback, float arg1,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 
 namespace BSScript {
@@ -618,7 +618,7 @@ bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVir
 {
     uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
     A1 arg1 = 0 < frame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page)) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSTESGlobalBindings(baseValue, callback, arg1, vm, stackID, result);
+    return BSScript_NativeFunction1_StubHandler_CallStub_TESGlobal_float(baseValue, callback, arg1, vm, stackID, result);
 }
 
 template bool NativeFunction1<TESGlobal, void, float>::MarshallAndDispatch(
@@ -635,12 +635,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct _1413f1290_Mgr {
+struct Mgr {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" _1413f1290_Mgr* BSScript_Object_pHandlePolicy;
+extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -675,7 +675,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESGlobalBindings()
 
 // @f4 0x142adaa50
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESGlobalBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESGlobalBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -683,7 +683,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESGlobalBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESGlobalBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESGlobalBindings, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESGlobalBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESGlobalBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESGlobalBindings
@@ -722,7 +722,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESGlobalBindings()
 
 // @f4 0x142adaae0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESGlobalBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESGlobalBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -730,7 +730,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESGlobalBindings
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESGlobalBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESGlobalBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESGlobalBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESGlobalBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESGlobalBindings

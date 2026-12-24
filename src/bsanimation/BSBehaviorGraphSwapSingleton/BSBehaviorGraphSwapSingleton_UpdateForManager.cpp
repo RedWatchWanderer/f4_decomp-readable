@@ -6,7 +6,7 @@
 #include <intrin.h>
 
 extern "C" {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -17,7 +17,7 @@ class BShkbAnimationGraph;
 class hkbStateMachine;
 class hkbGenerator;
 
-extern BSSubBehaviorGraphSingleton* BSTSingletonSDMBase_pinstanceS_328; // src: PC_PDB_2019 pinstanceS
+extern BSSubBehaviorGraphSingleton* BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton; // src: PC_PDB_2019 pinstanceS
 
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
@@ -29,11 +29,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -160,10 +160,10 @@ public:
 };
 
 void BSAnimationGraphManager_ForEachAnimationGraph_lambda_9f609f42(const BSAnimationGraphManager& arManager, lambda_9f609f42a18d705985ccca5b40baa3d7& arFunctor);
-unsigned int TryRemoveBehaviorGraphSwap_BShkbAnimationGraph_BShkbAnimationGraphSwapData_u_int(const BShkbAnimationGraph& arGraph, BShkbAnimationGraphSwapData& arSwapData, unsigned int auiIndex);
-void SetupNewSharedData_BShkbAnimationGraph_BehaviorGraphSwapData(const BShkbAnimationGraph& arGraph, BehaviorGraphSwapData& arSwapData);
-void SetAnimationSkeletons_BSBehaviorGraphSwapSingleton(const BShkbAnimationGraph& arGraph, const SharedBehaviorGraphData* apSharedData);
-void RelinkGlobalTransitions_BSBehaviorGraphSwapSingleton(const BShkbAnimationGraph& arGraph, const BShkbAnimationGraphSwapData& arSwapData, hkRefPtr<hkbStateMachine>& arStateMachine);
+unsigned int TryRemoveBehaviorGraphSwap(const BShkbAnimationGraph& arGraph, BShkbAnimationGraphSwapData& arSwapData, unsigned int auiIndex);
+void SetupNewSharedData(const BShkbAnimationGraph& arGraph, BehaviorGraphSwapData& arSwapData);
+void SetAnimationSkeletons(const BShkbAnimationGraph& arGraph, const SharedBehaviorGraphData* apSharedData);
+void RelinkGlobalTransitions(const BShkbAnimationGraph& arGraph, const BShkbAnimationGraphSwapData& arSwapData, hkRefPtr<hkbStateMachine>& arStateMachine);
 void hkbStateMachine_addState(hkbStateMachine* apStateMachine, int aiStateId, hkbGenerator* apGenerator, const char* apName);
 
 // Priorities of the game's IO tasks; their names are not known here.
@@ -181,11 +181,11 @@ namespace
                                     hkbStateMachine* apSwapStateMachine, hkbBehaviorGraph* apLocalBehavior,
                                     const IO_TASK_PRIORITY& arPriority)
     {
-        arData.pSharedData = BSSubBehaviorGraphSingleton_GetDataIfLoaded(BSTSingletonSDMBase_pinstanceS_328, arData.SubgraphHandle, arPriority);
+        arData.pSharedData = BSSubBehaviorGraphSingleton_GetDataIfLoaded(BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton, arData.SubgraphHandle, arPriority);
         if (!arData.pSharedData)
             return false;
-        SetupNewSharedData_BShkbAnimationGraph_BehaviorGraphSwapData(arGraph, arData);
-        SetAnimationSkeletons_BSBehaviorGraphSwapSingleton(arGraph, arData.pSharedData);
+        SetupNewSharedData(arGraph, arData);
+        SetAnimationSkeletons(arGraph, arData.pSharedData);
         hkbBehaviorGraph* pRoot = arData.pSharedData->pRootSubGraph;
         if (pRoot && apSwapStateMachine && apLocalBehavior)
             hkbStateMachine_addState(apSwapStateMachine, aiStateIndex, reinterpret_cast<hkbGenerator*>(pRoot), pRoot->m_name.cString());
@@ -215,7 +215,7 @@ void BSBehaviorGraphSwapSingleton::UpdateForManager(const BSAnimationGraphManage
                 bool bChanged = false;
                 for (unsigned int i = 0; i < pSwapData->SubBehaviorA.size; ++i) {
                     if (static_cast<BehaviorGraphSwapData*>(pSwapData->SubBehaviorA.data)[i].IsInUse() && static_cast<BehaviorGraphSwapData*>(pSwapData->SubBehaviorA.data)[i].bWaitingForRemove) {
-                        bChanged = TryRemoveBehaviorGraphSwap_BShkbAnimationGraph_BShkbAnimationGraphSwapData_u_int(*pGraph, *pSwapData, i) != 0 || bChanged;
+                        bChanged = TryRemoveBehaviorGraphSwap(*pGraph, *pSwapData, i) != 0 || bChanged;
                     } else if (static_cast<BehaviorGraphSwapData*>(pSwapData->SubBehaviorA.data)[i].IsInUse() && !static_cast<BehaviorGraphSwapData*>(pSwapData->SubBehaviorA.data)[i].pSharedData) {
                         bChanged = RetrieveAndSetupSharedData(*pGraph, i + 1, static_cast<BehaviorGraphSwapData*>(pSwapData->SubBehaviorA.data)[i], pSwapData->spSwapStateMachineClone.val(),
                                                               pSwapData->spLocalBehavior.val(), static_cast<IO_TASK_PRIORITY>(7)) ||
@@ -227,7 +227,7 @@ void BSBehaviorGraphSwapSingleton::UpdateForManager(const BSAnimationGraphManage
             }
             if (pRelinkLock) {
                 BSAutoLock<BSSpinLock> kRelinkLock(pRelinkLock);
-                RelinkGlobalTransitions_BSBehaviorGraphSwapSingleton(*pGraph, *pSwapData, pSwapData->spSwapStateMachineClone);
+                RelinkGlobalTransitions(*pGraph, *pSwapData, pSwapData->spSwapStateMachineClone);
             }
         }
     }

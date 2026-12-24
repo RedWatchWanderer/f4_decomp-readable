@@ -518,7 +518,7 @@ static_assert(offsetof(BSShaderAccumulator, uiDepthPassIndex) == 0x580, "depth p
 static_assert(sizeof(BSShaderAccumulator) == 0x590, "accumulator size");
 ShadowSceneNode* GetShadowSceneNode(int aiIndex);
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 enum MEM_CONTEXT { ShadowContext = 27 };
 // Q14: CameraMemoryContext is our name for the inline thread context switch.
 // The accumulator uses the out-of-line context constructor and destructor.
@@ -526,8 +526,8 @@ class CameraMemoryContext
 {
 public:
     explicit CameraMemoryContext(MEM_CONTEXT context)
-        : uiPrevious(etMemContextS_2) { etMemContextS_2 = context; }
-    ~CameraMemoryContext() { etMemContextS_2 = uiPrevious; }
+        : uiPrevious(etMemContextS) { etMemContextS = context; }
+    ~CameraMemoryContext() { etMemContextS = uiPrevious; }
     unsigned int uiPrevious;
 };
 
@@ -670,7 +670,7 @@ template <class T> inline T Max(T aA, T aB) { return aA > aB ? aA : aB; }
 }
 
 // Q14: Name the folded array, smart pointer and camera accessors by address after inlining stops.
-extern ShadowMapData& BSTArray_operator_index_DrawWorld(ShadowMapArray*, unsigned int);
+extern ShadowMapData& BSTArray_operator_index_BSShadowLight(ShadowMapArray*, unsigned int);
 extern NiFrustumPlanes& NiCullingProcess_QCustomCullPlanes_BSShaderUtil(NiCullingProcess*);
 extern const NiFrustum& NiCamera_GetViewFrustum(const NiCamera*);
 extern BSShaderAccumulator* NiPointer_BSShaderAccumulator_operator_cast_BSShaderAccumulator(const NiPointer<BSShaderAccumulator>*);
@@ -679,9 +679,9 @@ extern BSShaderAccumulator* NiPointer_BSShaderAccumulator_operator_arrow(const N
 extern void BSShaderAccumulator_SetDepthPassIndex(BSShaderAccumulator*, unsigned int);
 
 // Q14: UpdateCamerasI's local statics kzero, kscalexy and ktranslate and their first-use flags, written out as file statics
-static const XMVECTOR kzero_BSShadowDirectionalLight = { 0.0f, 0.0f, 0.0f, 0.0f };   // kzero
-static XMVECTOR kscalexy_BSShadowDirectionalLight;                                              // kscalexy
-static XMVECTOR ktranslate_BSShadowDirectionalLight = { 0.5f, 0.5f, 0.0f, 0.0f };                 // ktranslate
+static const XMVECTOR kzero = { 0.0f, 0.0f, 0.0f, 0.0f };   // kzero
+static XMVECTOR kscalexy;                                              // kscalexy
+static XMVECTOR ktranslate = { 0.5f, 0.5f, 0.0f, 0.0f };                 // ktranslate
 static unsigned int S19_BSShadowDirectionalLight;                                          // bit 0: kscalexy is set, bit 1: ktranslate is set
 
 // Q14: edgeLength is our name. The unordered comparison keeps the infinity mask in a register in the hull routine.
@@ -904,15 +904,15 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
         if (!(S19_BSShadowDirectionalLight & 1))
         {
             S19_BSShadowDirectionalLight |= 1;
-            kscalexy_BSShadowDirectionalLight = XMVectorSet(0.00005f, 0.00005f, 1.0f, 0.0f);
+            kscalexy = XMVectorSet(0.00005f, 0.00005f, 1.0f, 0.0f);
         }
         if (!(S19_BSShadowDirectionalLight & 2))
         {
             S19_BSShadowDirectionalLight |= 2;
-            ktranslate_BSShadowDirectionalLight.m128_f32[2] = fMaxDistance;
-            ktranslate_BSShadowDirectionalLight.m128_f32[3] = 0.0f;
+            ktranslate.m128_f32[2] = fMaxDistance;
+            ktranslate.m128_f32[3] = 0.0f;
         }
-        XMMATRIX kshc = XMMatrixTransformation(kzero_BSShadowDirectionalLight, kzero_BSShadowDirectionalLight, kscalexy_BSShadowDirectionalLight, kzero_BSShadowDirectionalLight, kzero_BSShadowDirectionalLight, ktranslate_BSShadowDirectionalLight);
+        XMMATRIX kshc = XMMatrixTransformation(kzero, kzero, kscalexy, kzero, kzero, ktranslate);
         lightproj = XMMatrixMultiply(lightproj, kshc);
 
         // Q14: Keep the lower left overlap vector for both the near and far corners.
@@ -1091,21 +1091,21 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
         pCamera->Update(kupdate);
 
         // Replace the near plane with the far plane so closer shadow casters still count.
-        NiFrustumPlanes& kPlanes = NiCullingProcess_QCustomCullPlanes_BSShaderUtil(BSTArray_operator_index_DrawWorld(&lShadowMapData, i).pCullingProcess);
+        NiFrustumPlanes& kPlanes = NiCullingProcess_QCustomCullPlanes_BSShaderUtil(BSTArray_operator_index_BSShadowLight(&lShadowMapData, i).pCullingProcess);
         kPlanes.Set(NiCamera_GetViewFrustum(pCamera), pCamera->GetWorldTransform());
         kPlanes.DisablePlane(NiFrustumPlanes::NEAR_PLANE);
         kPlanes.SetPlane(NiFrustumPlanes::NEAR_PLANE, kPlanes.GetPlane(NiFrustumPlanes::FAR_PLANE));
-        BSTArray_operator_index_DrawWorld(&lShadowMapData, i).pCullingProcess->SetCustomCullPlanes(kPlanes);
-        BSTArray_operator_index_DrawWorld(&lShadowMapData, i).pCullingProcess->SetUseCustomCullPlanes(true);
+        BSTArray_operator_index_BSShadowLight(&lShadowMapData, i).pCullingProcess->SetCustomCullPlanes(kPlanes);
+        BSTArray_operator_index_BSShadowLight(&lShadowMapData, i).pCullingProcess->SetUseCustomCullPlanes(true);
 
-        if (!NiPointer_BSShaderAccumulator_operator_cast_BSShaderAccumulator(&BSTArray_operator_index_DrawWorld(&lShadowMapData, i).spAccumulator))
+        if (!NiPointer_BSShaderAccumulator_operator_cast_BSShaderAccumulator(&BSTArray_operator_index_BSShadowLight(&lShadowMapData, i).spAccumulator))
         {
             AutoMemContext tempMemContext24(ShadowContext, true, "BSShadowDirectionalLight.cpp", 862);
-            NiPointer_BSShaderAccumulator_operator_assign(&BSTArray_operator_index_DrawWorld(&lShadowMapData, i).spAccumulator, new BSShaderAccumulator(BCM_DEFAULT));
-            NiPointer_BSShaderAccumulator_operator_arrow(&BSTArray_operator_index_DrawWorld(&lShadowMapData, i).spAccumulator)->SetRenderMode(BSShaderManager::ShadowMapMode);
-            BSShaderAccumulator_SetDepthPassIndex(NiPointer_BSShaderAccumulator_operator_arrow(&BSTArray_operator_index_DrawWorld(&lShadowMapData, i).spAccumulator), i);
+            NiPointer_BSShaderAccumulator_operator_assign(&BSTArray_operator_index_BSShadowLight(&lShadowMapData, i).spAccumulator, new BSShaderAccumulator(BCM_DEFAULT));
+            NiPointer_BSShaderAccumulator_operator_arrow(&BSTArray_operator_index_BSShadowLight(&lShadowMapData, i).spAccumulator)->SetRenderMode(BSShaderManager::ShadowMapMode);
+            BSShaderAccumulator_SetDepthPassIndex(NiPointer_BSShaderAccumulator_operator_arrow(&BSTArray_operator_index_BSShadowLight(&lShadowMapData, i).spAccumulator), i);
         }
-        NiPointer_BSShaderAccumulator_operator_arrow(&BSTArray_operator_index_DrawWorld(&lShadowMapData, i).spAccumulator)->SetShadowSceneNode(GetShadowSceneNode(0));
+        NiPointer_BSShaderAccumulator_operator_arrow(&BSTArray_operator_index_BSShadowLight(&lShadowMapData, i).spAccumulator)->SetShadowSceneNode(GetShadowSceneNode(0));
         fStart = fEnd - BSShadowLight_fSunShadowBlend * 2.0f;
     }
 

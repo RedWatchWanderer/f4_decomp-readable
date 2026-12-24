@@ -92,7 +92,7 @@ struct LightManager {
   BSLight *sun;
 };
 extern LightManager *DrawWorld_pShadowSceneNode;
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 extern bool BSShaderManager_St_bInterior;
 extern LightNode *BSFadeNode_spNullFadeNode;
 extern BSLight *ShadowSceneNode_GetShadowLight(LightManager *, unsigned);
@@ -102,7 +102,7 @@ extern unsigned BSShaderPropertyLightData_CreateActiveLightList(void *, BSLight 
 NiPoint3 DrawWorld_GetWorldLightDirForDecal(NiAVObject *object) {
   NiPoint3 result;
 
-  result = NiPoint3_ZERO_2;
+  result = NiPoint3_ZERO;
   if (!BSShaderManager_St_bInterior) {
     result = DrawWorld_pShadowSceneNode->sun->light->direction;
   } else {

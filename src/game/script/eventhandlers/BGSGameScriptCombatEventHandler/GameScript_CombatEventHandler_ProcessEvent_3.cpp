@@ -250,17 +250,17 @@ void TESObjectREFR_ForEachAlias(TESObjectREFR*, IAliasFunctor*);  // TESObjectRE
 
 enum { MC_VM_SYSTEM = 18 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;   // this thread's memory context
+extern __declspec(thread) uint32_t etMemContextS;   // this thread's memory context
 
 // Switches the memory context until the end of the scope.
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(uint32_t context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(uint32_t context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
-    ~AutoMemContext() { etMemContextS_2 = previousContext; }
+    ~AutoMemContext() { etMemContextS = previousContext; }
 
 private:
     uint32_t previousContext;
@@ -346,7 +346,7 @@ namespace GameScript
         virtual void DeleteThis(bool deallocate);
     };
 
-    extern const void* const std_Func_impl_vftable_65[];   // the table of std::function's target for the lambda above
+    extern const void* const std_Func_impl_vftable_RadiationDamageRegistrationList[];   // the table of std::function's target for the lambda above
 
     // The wrapper std::function puts around a functor it stores.
     struct CallableObject
@@ -360,7 +360,7 @@ namespace GameScript
     struct RadiationCallbackTarget
     {
         RadiationCallbackTarget(const lambda_898abd2961a84fe7b4220d0b27c32717& functor, const BSTThreadScrapSTLAllocator<int>&)
-            : table(std_Func_impl_vftable_65), functor(functor)
+            : table(std_Func_impl_vftable_RadiationDamageRegistrationList), functor(functor)
         {
         }
 

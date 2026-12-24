@@ -5,7 +5,7 @@
 
 // @f4 0x1407cbac0
 namespace ns_BGSTerrainVisibilityDataDB_DBTraits_Create {
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 class MemoryManager;
@@ -20,8 +20,8 @@ inline MemoryManager *GetMemoryManager() throw() {
 
 struct MemoryContext {
   unsigned int uiPrevious;
-  explicit MemoryContext(unsigned int auiContext) throw() : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-  ~MemoryContext() throw() { etMemContextS_2 = uiPrevious; }
+  explicit MemoryContext(unsigned int auiContext) throw() : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+  ~MemoryContext() throw() { etMemContextS = uiPrevious; }
 };
 
 class BSBitFieldHeapAllocator;
@@ -130,11 +130,11 @@ void BGSTerrainVisibilityDataDB::DBTraits::Create(
 namespace ns_BGSTerrainVisibilityDataDB_InitSDM {
 // BGSTerrainVisibilityDataDB::InitSDM, ported from the BSVisDB twin 0x1427b6750
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct Scope {
-    Scope(uint32_t a_type) : saved(etMemContextS_2) { etMemContextS_2 = a_type; }
-    ~Scope() { etMemContextS_2 = saved; }
+    Scope(uint32_t a_type) : saved(etMemContextS) { etMemContextS = a_type; }
+    ~Scope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -144,17 +144,17 @@ struct EntryDB {
     void* root;
 };
 
-extern EntryDB* BSTSingletonSDMBase_pinstanceS_97;
-extern uint32_t BGSTerrainVisibilityDataDB_ExtensionID_part;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_18[];
+extern EntryDB* BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
+extern uint32_t BGSTerrainVisibilityDataDB_ExtensionID_at_4;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BGSTerrainVisibilityDataDB[];
 EntryDB* BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_ctor(void*);
 void BSResource_GetLocationRoot(void** out, bool flag);
 void BSResource_RegisterDBForExtension(uint32_t id, EntryDB* db);
 
 static inline void Help_1()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_97)
-        BSTSingletonSDMBase_pinstanceS_97 = BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_18);
+    if (!BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB)
+        BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB = BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BGSTerrainVisibilityDataDB);
 }
 
 void BGSTerrainVisibilityDataDB_InitSDM()
@@ -163,13 +163,13 @@ void BGSTerrainVisibilityDataDB_InitSDM()
     void* root = 0;
     Help_1();
     BSResource_GetLocationRoot(&root, false);
-    BSTSingletonSDMBase_pinstanceS_97->root = root;
-    BSResource_RegisterDBForExtension(BGSTerrainVisibilityDataDB_ExtensionID_part, BSTSingletonSDMBase_pinstanceS_97);
+    BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB->root = root;
+    BSResource_RegisterDBForExtension(BGSTerrainVisibilityDataDB_ExtensionID_at_4, BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB);
 }
 }   // namespace ns_BGSTerrainVisibilityDataDB_InitSDM
 
 // @f4 0x1407ce4c0
-namespace ns_BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityDataDB {
+namespace ns_BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityData {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
 struct Ring
@@ -177,7 +177,7 @@ struct Ring
     char storage[0x1000];
 };
 
-void* BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainVisibilityDataDB(Ring* ring);
+void* BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainVisibilityData(Ring* ring);
 
 struct Target
 {
@@ -232,8 +232,8 @@ struct SpinGuard
 
 struct Table
 {
-    bool BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityDataDB(Node** rejected);
-    void BSResource_Streamer_ScheduleRequest_BGSTerrainVisibilityDataDB(Node* node);
+    bool BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityData(Node** rejected);
+    void BSResource_Streamer_ScheduleRequest_BGSTerrainVisibilityData(Node* node);
 
     Node* slots[0x80];        // 0x0000
     char pad0400[0x1400 - 0x400];
@@ -244,19 +244,19 @@ struct Table
     uint32_t used;                      // 0x24a0
 };
 
-bool Table::BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityDataDB(Node** rejected)
+bool Table::BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityData(Node** rejected)
 {
     SpinGuard guard(&lock);
     bool added = false;
-    for (Node* node = (Node*)BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainVisibilityDataDB(&pending); node;
-         node = (Node*)BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainVisibilityDataDB(&pending))
+    for (Node* node = (Node*)BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainVisibilityData(&pending); node;
+         node = (Node*)BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainVisibilityData(&pending))
     {
         _mm_mfence();
         Target* target = node->target;
         uint32_t type = target ? target->flags & 0x70000000 : 0;
         if (target && type != 0x30000000 && type != 0x40000000 && type != 0x50000000)
         {
-            BSResource_Streamer_ScheduleRequest_BGSTerrainVisibilityDataDB(node);
+            BSResource_Streamer_ScheduleRequest_BGSTerrainVisibilityData(node);
             uint32_t index = ((uint64_t)node->target >> 4) & 0x7f;
             uint32_t found = 0x80;
             uint32_t remaining = 0x80;
@@ -284,7 +284,7 @@ bool Table::BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityDataDB(Nod
     }
     return added;
 }
-}   // namespace ns_BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityDataDB
+}   // namespace ns_BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityData
 
 // @f4 0x1407ce9e0
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BGSTerrainVisibilityDataDB {
@@ -624,7 +624,7 @@ bool BSResource::EntryDBBase<
 }   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BGSTerrainVisibilityDataDB
 
 // @f4 0x1407cf270
-namespace ns_BSResource_Streamer_PopBestRequest_BGSTerrainVisibilityDataDB {
+namespace ns_BSResource_Streamer_PopBestRequest_BGSTerrainVisibilityData {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -691,14 +691,14 @@ struct CArgs {
 
 } // namespace BSResource
 
-extern bool BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityDataDB(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_BGSTerrainVisibilityDataDB(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern void* BSFixedString_operator_assign_BSFixedString(void* dst, const void* src);
-extern void BSTIntrusiveRBTree_Remove_BGSTerrainVisibilityDataDB(BSResource::StreamRequest* pReq);
-extern void BSResource_Streamer_ReleaseRequestList_BGSTerrainVisibilityDataDB(void* streamer, BSResource::StreamRequest*& arpDeadHead);
+extern bool BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityData(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_BGSTerrainVisibilityData(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern void* BSFixedString_operator_assign(void* dst, const void* src);
+extern void BSTIntrusiveRBTree_Remove_BGSTerrainVisibilityData(BSResource::StreamRequest* pReq);
+extern void BSResource_Streamer_ReleaseRequestList_BGSTerrainVisibilityData(void* streamer, BSResource::StreamRequest*& arpDeadHead);
 
 inline BSResource::BSFixedString& BSResource::BSFixedString::operator=(const BSResource::BSFixedString& rhs) {
-    BSFixedString_operator_assign_BSFixedString(this, &rhs);
+    BSFixedString_operator_assign(this, &rhs);
     return *this;
 }
 
@@ -724,11 +724,11 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
     Entry* pResult = 0;
     StreamRequest* pDeadHead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityDataDB(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityData(this, &pDeadHead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSTerrainVisibilityDataDB(this, &pDeadHead);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSTerrainVisibilityData(this, &pDeadHead);
             if (pReq) {
                 pResult = pReq->pEntry;
                 apArgs->str = aArgs[(uint32_t)(pReq - aRequests)].str;
@@ -755,7 +755,7 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                     }
                     pBestNode = next;
                 }
-                BSTIntrusiveRBTree_Remove_BGSTerrainVisibilityDataDB(pReq);
+                BSTIntrusiveRBTree_Remove_BGSTerrainVisibilityData(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
                 StreamRequest* oldHead = pDeadHead;
@@ -765,14 +765,14 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityDataDB(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityData(this, &pDeadHead));
 
-    BSResource_Streamer_ReleaseRequestList_BGSTerrainVisibilityDataDB(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_BGSTerrainVisibilityData(this, pDeadHead);
     return pResult;
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_PopBestRequest_BGSTerrainVisibilityDataDB
+}   // namespace ns_BSResource_Streamer_PopBestRequest_BGSTerrainVisibilityData
 
 // @f4 0x1407cf420
 namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BGSTerrainVisibilityDataDB {
@@ -937,7 +937,7 @@ template bool BSResource::EntryDBBase<
 }   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BGSTerrainVisibilityDataDB
 
 // @f4 0x1407cf510
-namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BGSTerrainVisibilityDataDB {
+namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BGSTerrainVisibilityData {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -1004,14 +1004,14 @@ struct CArgs {
 
 } // namespace BSResource
 
-extern bool BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityDataDB(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_BGSTerrainVisibilityDataDB(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern void* BSFixedString_operator_assign_BSFixedString(void* dst, const void* src);
-extern void BSTIntrusiveRBTree_Remove_BGSTerrainVisibilityDataDB(BSResource::StreamRequest* pReq);
-extern void BSResource_Streamer_ReleaseRequestList_BGSTerrainVisibilityDataDB(void* streamer, BSResource::StreamRequest*& arpDeadHead);
+extern bool BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityData(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_BGSTerrainVisibilityData(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern void* BSFixedString_operator_assign(void* dst, const void* src);
+extern void BSTIntrusiveRBTree_Remove_BGSTerrainVisibilityData(BSResource::StreamRequest* pReq);
+extern void BSResource_Streamer_ReleaseRequestList_BGSTerrainVisibilityData(void* streamer, BSResource::StreamRequest*& arpDeadHead);
 
 inline BSResource::BSFixedString& BSResource::BSFixedString::operator=(const BSResource::BSFixedString& rhs) {
-    BSFixedString_operator_assign_BSFixedString(this, &rhs);
+    BSFixedString_operator_assign(this, &rhs);
     return *this;
 }
 
@@ -1037,11 +1037,11 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
     Entry* pResult = 0;
     StreamRequest* pDeadHead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityDataDB(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityData(this, &pDeadHead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSTerrainVisibilityDataDB(this, &pDeadHead);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSTerrainVisibilityData(this, &pDeadHead);
             if (pReq && (uint32_t)(pReq->uiKey >> 32) <= auiPriority) {
                 pResult = pReq->pEntry;
                 apArgs->str = aArgs[(uint32_t)(pReq - aRequests)].str;
@@ -1068,7 +1068,7 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
                     }
                     pBestNode = next;
                 }
-                BSTIntrusiveRBTree_Remove_BGSTerrainVisibilityDataDB(pReq);
+                BSTIntrusiveRBTree_Remove_BGSTerrainVisibilityData(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
                 StreamRequest* oldHead = pDeadHead;
@@ -1078,17 +1078,17 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityDataDB(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityData(this, &pDeadHead));
 
-    BSResource_Streamer_ReleaseRequestList_BGSTerrainVisibilityDataDB(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_BGSTerrainVisibilityData(this, pDeadHead);
     return pResult;
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BGSTerrainVisibilityDataDB
+}   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BGSTerrainVisibilityData
 
 // @f4 0x1407cfbc0
-namespace ns_BSResource_Streamer_ReleaseRequest_BGSTerrainVisibilityDataDB {
+namespace ns_BSResource_Streamer_ReleaseRequest_BGSTerrainVisibilityData {
 class BGSTerrainVisibilityData;
 class BSFixedString {
 public:
@@ -1148,14 +1148,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BGSTerrainVisibilityDataDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_97;
+extern "C" BSResource::EntryDB<BGSTerrainVisibilityDataDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_97;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -1196,10 +1196,10 @@ void BSResource::Streamer<BSResource::TargetHandle, 64>::ReleaseRequest(
 {
     ReleaseRequestImpl(apReq);
 }
-}   // namespace ns_BSResource_Streamer_ReleaseRequest_BGSTerrainVisibilityDataDB
+}   // namespace ns_BSResource_Streamer_ReleaseRequest_BGSTerrainVisibilityData
 
 // @f4 0x1407cfc70
-namespace ns_BSResource_Streamer_ReleaseRequestList_BGSTerrainVisibilityDataDB {
+namespace ns_BSResource_Streamer_ReleaseRequestList_BGSTerrainVisibilityData {
 class BGSTerrainVisibilityData;
 class BSFixedString {
 public:
@@ -1259,14 +1259,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BGSTerrainVisibilityDataDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_97;
+extern "C" BSResource::EntryDB<BGSTerrainVisibilityDataDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_97;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -1314,4 +1314,4 @@ void BSResource::Streamer<BSResource::TargetHandle, 64>::ReleaseRequestList(
     }
     apHead = 0;
 }
-}   // namespace ns_BSResource_Streamer_ReleaseRequestList_BGSTerrainVisibilityDataDB
+}   // namespace ns_BSResource_Streamer_ReleaseRequestList_BGSTerrainVisibilityData

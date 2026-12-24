@@ -32,11 +32,11 @@ void NiFloatInterpController::SynchronizePoseInterpolator(::NiInterpolator * pkI
         for (v2 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)a1 + 0x10)))(a1); v2 != (uint8_t *)0x0; v2 = *(uint8_t **)(v2 + 8)) {
             if (v2 == &NiFloatInterpolator_ms_RTTI) {
                 v1 = true;
-                goto LAB_141c56523;
+                goto LAB;
             }
         }
         v1 = false;
-LAB_141c56523:
+LAB:
         this_00 = (uint8_t *)0x0;
         if (v1) {
             this_00 = (uint8_t *)a1;

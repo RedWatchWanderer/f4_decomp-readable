@@ -1,10 +1,23 @@
 // Functions of game/interface/menus/VATSMenu in the original source (src: PDB 1.10.155).
+#define NIPOINT3A_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include <new>
 #include <stdlib.h>
 #include <math.h>
+#include "NiAVObject.h"
+#include "NiTransform.h"
+#include "Setting.h"
+#include <float.h>
+#include "NiRefObject.h"
+#include "NiPointer.h"
+#include "Actor.h"
+#include "BSTArray_inst.h"
+#include "NiPoint4.h"
 #include <intrin.h>
 
 // @f4 0x140bd3c90
@@ -17,7 +30,7 @@ public:
     bool GetMenuOpen(const BSFixedString& arMenuName);
 };
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 namespace InterfaceStrings
 {
@@ -67,7 +80,7 @@ protected:
 // src: PC_PDB_2019 0x140bd3c90
 void VATSMenu::HandleMenuButton(const ButtonEvent& arButtonEvent)
 {
-    UI* ui = BSTSingletonSDMBase_pinstanceS_26;
+    UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (!ui->GetMenuOpen(InterfaceStrings::QVATSMenu()) && VATSMenuPrivate::CanShowMenu())
     {
         if (arButtonEvent.fValue != 0.0f && arButtonEvent.fHeldDownSecs >= fVANSButtonHeldThreshold_uValue_str)
@@ -96,15 +109,15 @@ extern BSFixedString UserEvents_QZoomIn_ZoomInStr;
 
 struct MenuStateQuery;
 bool BSInputDeviceManager_QUsingGamepad(MenuStateQuery* query);
-extern MenuStateQuery* BSTSingletonSDMBase_pinstanceS_116;
+extern MenuStateQuery* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 
 struct CursorState;
 void MenuCursor_CenterCursor(CursorState* cursor);
-extern CursorState* BSTSingletonSDMBase_pinstanceS_254;
+extern CursorState* BSTSingletonSDMBase_pinstanceS_MenuCursor;
 
 struct InputQueue;
 void UI_RefreshCursor(InputQueue* queue);
-extern InputQueue* BSTSingletonSDMBase_pinstanceS_26;
+extern InputQueue* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 struct InputEvent {
     virtual ~InputEvent();
@@ -190,7 +203,7 @@ void ZoomHandler::VATSMenu_HandleEvent_ButtonEvent(InputEvent* event)
     }
     if (event->GetControlID()->pData != UserEvents_QZoomIn_ZoomInStr.pData)
         return;
-    if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_116))
+    if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager))
         return;
     if (owner->Mode() != 4)
         return;
@@ -198,11 +211,11 @@ void ZoomHandler::VATSMenu_HandleEvent_ButtonEvent(InputEvent* event)
         flags &= ~0x10404u;
     } else if (event->x == 0.0f && event->y >= 0.0f) {
         flags |= 0x10404;
-        MenuCursor_CenterCursor(BSTSingletonSDMBase_pinstanceS_254);
+        MenuCursor_CenterCursor(BSTSingletonSDMBase_pinstanceS_MenuCursor);
         if (owner->PendingState() != 0)
             owner->VATSMenuPrivate_VatsMenuObj_SetMenuState(3);
     }
-    UI_RefreshCursor(BSTSingletonSDMBase_pinstanceS_26);
+    UI_RefreshCursor(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
 }
 }   // namespace ns_VATSMenu_HandleEvent_ButtonEvent
 
@@ -384,13 +397,13 @@ class VATS {
 public:
   void QuitVATSPlayback(bool abForceQuit, bool abFinishCommandPlayback, bool abForceQuitNow) throw();
 };
-extern VATS *BSTSingletonSDMBase_pinstanceS_57;
+extern VATS *BSTSingletonSDMBase_pinstanceS_VATS;
 
 struct CursorState {
   char pad[0x28];
   int iCursorPosY;
 };
-extern CursorState *BSTSingletonSDMBase_pinstanceS_254;
+extern CursorState *BSTSingletonSDMBase_pinstanceS_MenuCursor;
 extern unsigned int BSGraphics_gState_uiBackBufferHeight;
 
 struct MenuStateInfo {
@@ -451,14 +464,14 @@ void VatsMenuObj::HandleEvent(const ButtonEvent *apEvent) throw() {
   if (userEvent == QCancel()) {
     if (bCancelHeld) {
       if (eStateIndex == 5)
-        BSTSingletonSDMBase_pinstanceS_57->QuitVATSPlayback(true, false, false);
+        BSTSingletonSDMBase_pinstanceS_VATS->QuitVATSPlayback(true, false, false);
       else if ((unsigned)(eStateIndex - 3) <= 1)
         CancelTargetSelect();
     }
     bCancelHeld = bDown;
   } else if (apEvent->IsUp() && userEvent == UserEvents::QClick() && (unsigned)(eStateIndex - 3) <= 1) {
     if (!MousePickTarget()) {
-      float fRatio = (float)BSTSingletonSDMBase_pinstanceS_254->iCursorPosY / (float)BSGraphics_gState_uiBackBufferHeight;
+      float fRatio = (float)BSTSingletonSDMBase_pinstanceS_MenuCursor->iCursorPosY / (float)BSGraphics_gState_uiBackBufferHeight;
       if (fRatio < 0.9f)
         QueueAction();
     }
@@ -828,14 +841,14 @@ struct WorldCameraState {
   NiCamera *pCamera;
 };
 extern WorldCameraState *Main_spWorldRoot;
-extern CursorState *BSTSingletonSDMBase_pinstanceS_254;
+extern CursorState *BSTSingletonSDMBase_pinstanceS_MenuCursor;
 extern unsigned int BSGraphics_gState_uiBackBufferWidth, BSGraphics_gState_uiBackBufferHeight;
 using namespace VATSMenuPrivate;
 // src: PC_PDB_2019 0x140bdb8b0
 bool VatsMenuObj::MousePickTarget() {
   NiCamera *camera = Main_spWorldRoot->pCamera;
   NiPoint3 dir, origin;
-  camera->WindowPointToRay(BSTSingletonSDMBase_pinstanceS_254->iCursorPosX, BSTSingletonSDMBase_pinstanceS_254->iCursorPosY, origin, dir,
+  camera->WindowPointToRay(BSTSingletonSDMBase_pinstanceS_MenuCursor->iCursorPosX, BSTSingletonSDMBase_pinstanceS_MenuCursor->iCursorPosY, origin, dir,
                            (float)BSGraphics_gState_uiBackBufferWidth, (float)BSGraphics_gState_uiBackBufferHeight);
   dir.Unitize();
   float bestZ = 3.402823466e+38f;
@@ -860,6 +873,243 @@ bool VatsMenuObj::MousePickTarget() {
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_MousePickTarget
 
+// @f4 0x140bdbab0
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+namespace ns_VATSMenuPrivate_VatsMenuObj_MousePickLimb {
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+
+class NiCamera {
+public:
+  bool WindowPointToRay(long lWx, long lWy, NiPoint3 &kOrigin, NiPoint3 &kDir,
+                        float afWindowWidth, float afWindowHeight) const;
+  bool WorldPtToScreenPt3(const NiPoint3 &kPt, float &fBx, float &fBy, float &fBz,
+                          float fZeroTolerance) const;
+};
+class CursorMoveEvent {
+public:
+  char input[0x38];
+  int iCursorPosX, iCursorPosY;
+};
+
+class BGSBodyPart;
+
+namespace VATSMenuPrivate {
+struct PartInfo {
+  const BGSBodyPart *pPart;
+  NiPointer<NiAVObject> spPartObj;
+  char selectionData[0x28];
+};
+
+struct PartStorage {
+  unsigned capacity;
+  union {
+    PartInfo *heap;
+    char buffer[16 * sizeof(PartInfo)];
+  };
+  PartInfo *data() {
+    return (capacity & 0x80000000u) ? reinterpret_cast<PartInfo *>(buffer) : heap;
+  }
+};
+struct PartArray : PartStorage, BSTArrayBase {
+  PartInfo &operator[](unsigned i) { return data()[i]; }
+};
+
+class VatsMenuObj {
+  void MousePickLimb(const CursorMoveEvent *apEvent);
+public:
+  void SelectPart(unsigned int auiPartIndex);
+private:
+  char state[0x310];
+  PartArray TargetBodyPartsA;
+  char selection[0x1234 - 0x6a0];
+  unsigned uiSelectedPartIndex, eStateIndex;
+};
+}
+
+struct SceneView {
+  char scene[0x140];
+  NiCamera *camera;
+};
+extern SceneView *Main_spWorldRoot;
+extern unsigned BSGraphics_gState_uiBackBufferWidth, BSGraphics_gState_uiBackBufferHeight;
+extern int BSGraphics_gState_uiScreenWidth, BSGraphics_gState_uiScreenHeight;
+extern SettingT<INISettingCollection> uVATSMouseLimbPickEdgeSwitch;
+extern SettingT<INISettingCollection> fVATSMouseLimbPickMinimumPrecision;
+extern float VatsEffectControl_ScreenEffects_fBurstState, VatsEffectControl_ScreenEffects_fBurstFadeRate, fVatsEffectBurstIntensity_uValue_str, fVatsEffectBurstFadeRate_uValue_str;
+
+// src: PC_PDB_2019 0x140bdbab0
+void VATSMenuPrivate::VatsMenuObj::MousePickLimb(const CursorMoveEvent *apEvent) {
+  if (!apEvent)
+    return;
+  if (eStateIndex != 3 || TargetBodyPartsA.size <= 0)
+    return;
+  int x = apEvent->iCursorPosX, y = apEvent->iCursorPosY;
+  int width = BSGraphics_gState_uiScreenWidth, height = BSGraphics_gState_uiScreenHeight;
+  NiCamera *camera = Main_spWorldRoot->camera;
+  NiPoint3 dir, origin;
+  camera->WindowPointToRay(x, y, origin, dir,
+                           static_cast<float>(BSGraphics_gState_uiBackBufferWidth),
+                           static_cast<float>(BSGraphics_gState_uiBackBufferHeight));
+  float best = -FLT_MAX;
+  unsigned selected = ~0u;
+  for (unsigned i = 0; i < TargetBodyPartsA.size; ++i) {
+    const int topEdge = static_cast<int>(uVATSMouseLimbPickEdgeSwitch.uValue.u);
+    NiAVObject *node = TargetBodyPartsA[i].spPartObj;
+    if (!node)
+      continue;
+    NiPoint3 worldTrans = node->m_kWorld.m_Translate;
+    if (y < topEdge) {
+      float screenX, screenY, screenZ;
+      camera->WorldPtToScreenPt3(worldTrans, screenX, screenY, screenZ, 0.00001f);
+      if (screenY > 1.0f) {
+        selected = i;
+        break;
+      }
+    } else if (y >= height - static_cast<int>(uVATSMouseLimbPickEdgeSwitch.uValue.u)) {
+      float screenX, screenY, screenZ;
+      camera->WorldPtToScreenPt3(worldTrans, screenX, screenY, screenZ, 0.00001f);
+      if (screenY < 0.0f) {
+        selected = i;
+        break;
+      }
+    } else if (x < static_cast<int>(uVATSMouseLimbPickEdgeSwitch.uValue.u)) {
+      float screenX, screenY, screenZ;
+      camera->WorldPtToScreenPt3(worldTrans, screenX, screenY, screenZ, 0.00001f);
+      if (screenX < 0.0f) {
+        selected = i;
+        break;
+      }
+    } else if (x >= width - static_cast<int>(uVATSMouseLimbPickEdgeSwitch.uValue.u)) {
+      float screenX, screenY, screenZ;
+      camera->WorldPtToScreenPt3(worldTrans, screenX, screenY, screenZ, 0.00001f);
+      if (screenX > 1.0f) {
+        selected = i;
+        break;
+      }
+    } else {
+      worldTrans -= origin;
+      worldTrans.Unitize();
+      float alignment = dir.Dot(worldTrans);
+      if (alignment > fVATSMouseLimbPickMinimumPrecision.Float() && alignment > best) {
+        best = alignment;
+        selected = i;
+      }
+    }
+  }
+  if (selected != ~0u && selected != uiSelectedPartIndex) {
+    SelectPart(selected);
+    VatsEffectControl_ScreenEffects_fBurstState = fVatsEffectBurstIntensity_uValue_str;
+    VatsEffectControl_ScreenEffects_fBurstFadeRate = fVatsEffectBurstFadeRate_uValue_str;
+  }
+}
+}   // namespace ns_VATSMenuPrivate_VatsMenuObj_MousePickLimb
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+
+// @f4 0x140bde7b0
+#pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
+namespace ns_VATSMenu_lambda_3cc52c5b_operator_call {
+#define NIPOINT3A_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
+
+namespace VATSMenuPrivate
+{
+class VatsMenuObj
+{
+  public:
+    unsigned char menuState[0x120];
+    unsigned char Camera[0xc0];
+    unsigned char SavedCameraState[0x40];
+    BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> TargetsA;
+
+    TESObjectREFR* GetTarget(unsigned index) const
+    {
+        return static_cast<const NiPointer<TESObjectREFR>*>(TargetsA.data)[index];
+    }
+};
+
+struct lambda_3cc52c5bc63062d21b6b33555d838b96
+{
+    int operator()(unsigned auiIndex1, unsigned auiIndex2) const;
+    VatsMenuObj* pThis;
+    NiPoint3* pcamPos;
+    NiPoint3* pcamVec;
+};
+}
+
+extern SettingT<INISettingCollection> fVATSInitialTargetAngleWeight;
+extern Actor* pPlayer_2;
+extern bool Actor_GetHostileToActor(Actor* self, Actor* apActor);
+
+static inline __m128 cameraPosition(const NiPoint3& point)
+{
+    // The fourth lane is padding in an aligned position.
+    NiPoint4 pos;
+    pos.v.x = point.x;
+    pos.v.y = point.y;
+    pos.v.z = point.z;
+    return _mm_load_ps(pos.m_pt);
+}
+
+static inline Actor* asActor(TESObjectREFR* ref)
+{
+    return ref->cFormType == 0x41 ? static_cast<Actor*>(ref) : 0;
+}
+
+static inline float viewAngle(float cosine)
+{
+    if (cosine > -1.0f)
+        return cosine < 1.0f ? acosf(cosine) : 0.0f;
+    return 3.14159265358979323846f;
+}
+
+// src: PC_PDB_2019 0x140bde7b0
+int VATSMenuPrivate::lambda_3cc52c5bc63062d21b6b33555d838b96::operator()(unsigned auiIndex1,
+                                                                         unsigned auiIndex2) const
+{
+    Actor* a = asActor(pThis->GetTarget(auiIndex1));
+    Actor* b = asActor(pThis->GetTarget(auiIndex2));
+    int priorityA = a && !Actor_GetHostileToActor(a, pPlayer_2) ? 1 : 0;
+    int priorityB = b && !Actor_GetHostileToActor(b, pPlayer_2) ? 1 : 0;
+    int difference = priorityA - priorityB;
+    if (!difference)
+    {
+        NiPoint3 deltaA = pThis->GetTarget(auiIndex1)->data.Location - NiPoint3A(cameraPosition(*pcamPos));
+        const TESObjectREFR* targetB = pThis->GetTarget(auiIndex2);
+        const NiPoint3& directionA = *pcamVec;
+        const __m128 origin = cameraPosition(*pcamPos);
+        // Location starts on a 16-byte boundary. The fourth lane is padding.
+        const NiPoint4 posB = reinterpret_cast<const NiPoint4&>(targetB->data.Location);
+        NiPoint3 deltaB = NiPoint3A(_mm_sub_ps(_mm_load_ps(posB.m_pt), origin));
+        float forwardA = deltaA.Dot(directionA);
+        float forwardB = deltaB.Dot(*pcamVec);
+        if (forwardA < 0.0f && forwardB >= 0.0f)
+            return 1;
+        if (forwardB < 0.0f && forwardA >= 0.0f)
+            return -1;
+
+        float lengthA = deltaA.Length();
+        float lengthB = deltaB.Length();
+        float angleA = lengthA > 0.0f ? viewAngle(forwardA / lengthA) : 3.14159265358979323846f;
+        float angleB = lengthB > 0.0f ? viewAngle(forwardB / lengthB) : 3.14159265358979323846f;
+        float cost = (fVATSInitialTargetAngleWeight.Float() * angleA + 1.0f) * lengthA -
+                     (fVATSInitialTargetAngleWeight.Float() * angleB + 1.0f) * lengthB;
+        if (cost < 0.0f)
+            return -1;
+        return cost > 0.0f ? 1 : 0;
+    }
+    return difference;
+}
+}   // namespace ns_VATSMenu_lambda_3cc52c5b_operator_call
+#pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
+
 // @f4 0x140bded20
 namespace ns_VATSMenuPrivate_TargetHeadingComparator {
 namespace VATSMenuPrivate {
@@ -883,7 +1133,7 @@ int VATSMenuPrivate_TargetHeadingComparator(const VATSMenuPrivate::TargetHeading
 }   // namespace ns_VATSMenuPrivate_TargetHeadingComparator
 
 // @f4 0x140be37c0
-namespace ns_VATSMenuPrivate_ActionInfo_ctor_VATSMenu {
+namespace ns_VATSMenuPrivate_ActionInfo_ctor_ActionPoints {
 float BSRandom_Float0To1();
 
 struct NiPointerTESObjectREFR {
@@ -958,4 +1208,4 @@ VATSMenuPrivate::ActionInfo::ActionInfo(int aeAction, NiPointerTESObjectREFR con
     }
     bAttackSuccess = false;
 }
-}   // namespace ns_VATSMenuPrivate_ActionInfo_ctor_VATSMenu
+}   // namespace ns_VATSMenuPrivate_ActionInfo_ctor_ActionPoints

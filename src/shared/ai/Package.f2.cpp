@@ -111,7 +111,7 @@ public:
 };
 
 // src: reasoned name (a base object the packages give the default radius, compared by pointer)
-extern TESForm* pXMarker_2;
+extern TESForm* pXMarker;
 
 class TESWorldSpace;
 
@@ -527,7 +527,7 @@ bool TESPackage::IsActorAtLocation(Actor* apActor, bool bignoredistance, float a
                                     loccoord = *apActor->currentProcess->GetFurnitureEntryPosition();
                                 iRadius = 20;
                                 bExactRadius = true;
-                            } else if (pRef->pObjectReference->vf1e() || pRef->pObjectReference == pXMarker_2) {
+                            } else if (pRef->pObjectReference->vf1e() || pRef->pObjectReference == pXMarker) {
                                 iRadius = 20;
                                 bExactRadius = true;
                             } else {
@@ -557,7 +557,7 @@ bool TESPackage::IsActorAtLocation(Actor* apActor, bool bignoredistance, float a
                             bExactRadius = true;
                         }
                     }
-                    if (GetLocationRadius(apActor) <= 20 && pRef && (pRef->pObjectReference->vf1e() || pRef->pObjectReference == pXMarker_2))
+                    if (GetLocationRadius(apActor) <= 20 && pRef && (pRef->pObjectReference->vf1e() || pRef->pObjectReference == pXMarker))
                         bExactRadius = true;
                     float fRadius;
                     if (iRadius)

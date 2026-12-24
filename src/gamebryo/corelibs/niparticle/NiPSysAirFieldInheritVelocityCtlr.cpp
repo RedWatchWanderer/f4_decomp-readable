@@ -14,11 +14,11 @@ namespace ns_NiPSysAirFieldInheritVelocityCtlr_CreateClone {
 // NiPSysAirFieldInheritVelocityCtlr::CreateClone (vtable slot 26): makes a new controller on the game
 // heap (memory context 0x3E) and copies the float-controller members into it.
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-void NiPSysModifierFloatCtlr_ctor_void(void* self);
+void NiPSysModifierFloatCtlr_ctor(void* self);
 void NiPSysModifierFloatCtlr_CopyMembers(void* self, void* clone, void* cloning);
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -29,8 +29,8 @@ struct NiCloningProcess;
 
 struct ContextSave_NiPSysAirFieldInheritVelocityCtlr_CreateClone
 {
-	explicit ContextSave_NiPSysAirFieldInheritVelocityCtlr_CreateClone(uint32_t a_context) : old(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = old; }
+	explicit ContextSave_NiPSysAirFieldInheritVelocityCtlr_CreateClone(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = old; }
 	uint32_t old;
 };
 
@@ -48,7 +48,7 @@ NiObject* NiPSysAirFieldInheritVelocityCtlr_CreateClone(NiPSysAirFieldInheritVel
 	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysAirFieldInheritVelocityCtlr), 0, false);
 	NiPSysAirFieldInheritVelocityCtlr* clone;
 	if (memory) {
-		NiPSysModifierFloatCtlr_ctor_void(memory);
+		NiPSysModifierFloatCtlr_ctor(memory);
 		clone = (NiPSysAirFieldInheritVelocityCtlr*)memory;
 		clone->vtbl = &NiPSysAirFieldInheritVelocityCtlr_vftable;
 	} else
@@ -137,26 +137,26 @@ CombatInventoryItem* CombatInventoryItem::NiPSysAirFieldInheritVelocityCtlr_ctor
 }   // namespace ns_NiPSysAirFieldInheritVelocityCtlr_ctor_char
 
 // @f4 0x141c68050
-namespace ns_NiPSysAirFieldInheritVelocityCtlr_ctor_void {
+namespace ns_NiPSysAirFieldInheritVelocityCtlr_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiPSysAirFieldInheritVelocityCtlr_vftable[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysAirFieldInheritVelocityCtlr_ctor_void();
+    CombatInventoryItem* NiPSysAirFieldInheritVelocityCtlr_ctor();
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor_void(CombatInventoryItem* item);
+void NiPSysModifierFloatCtlr_ctor(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysAirFieldInheritVelocityCtlr_ctor_void()
+CombatInventoryItem* CombatInventoryItem::NiPSysAirFieldInheritVelocityCtlr_ctor()
 {
-    NiPSysModifierFloatCtlr_ctor_void(this);
+    NiPSysModifierFloatCtlr_ctor(this);
     vftable = NiPSysAirFieldInheritVelocityCtlr_vftable;
     return this;
 }
-}   // namespace ns_NiPSysAirFieldInheritVelocityCtlr_ctor_void
+}   // namespace ns_NiPSysAirFieldInheritVelocityCtlr_ctor
 
 // @f4 0x141c68080
 namespace ns_NiPSysAirFieldInheritVelocityCtlr_InterpTargetIsCorrectType {

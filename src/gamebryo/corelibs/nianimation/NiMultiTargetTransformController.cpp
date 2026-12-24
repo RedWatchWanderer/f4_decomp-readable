@@ -371,7 +371,7 @@ extern char NiMultiTargetTransformController_vftable[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void NiTimeController_dtor(void*);
-void NiFree_void(void*);
+void NiFree_NiMemoryDefines(void*);
 
 struct Elem {
     virtual void Destroy(int flags);
@@ -404,7 +404,7 @@ void NiMultiTargetTransformController_dtor(NiMultiTargetTransformController* sel
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, hdr, 0);
         }
     }
-    NiFree_void(self->extra);
+    NiFree_NiMemoryDefines(self->extra);
     NiTimeController_dtor(self);
 }
 }   // namespace ns_NiMultiTargetTransformController_dtor
@@ -1210,7 +1210,7 @@ void CreateNS_NiMultiTargetTransformController_Create(void)
 }   // namespace ns_CreateNS_NiMultiTargetTransformController_Create
 
 // @f4 0x141c1d0f0
-namespace ns_NiMultiTargetTransformController_ctor_void {
+namespace ns_NiMultiTargetTransformController_ctor {
 struct Object
 {
 	void** pVtable;
@@ -1222,7 +1222,7 @@ struct Object
 extern void* NiMultiTargetTransformController_vftable[];
 void NiInterpController_ctor(Object* apThis);
 
-Object* NiMultiTargetTransformController_ctor_void(Object* apThis)
+Object* NiMultiTargetTransformController_ctor(Object* apThis)
 {
 	NiInterpController_ctor(apThis);
 	apThis->pVtable = NiMultiTargetTransformController_vftable;
@@ -1231,7 +1231,7 @@ Object* NiMultiTargetTransformController_ctor_void(Object* apThis)
 	apThis->u58 = 0;
 	return apThis;
 }
-}   // namespace ns_NiMultiTargetTransformController_ctor_void
+}   // namespace ns_NiMultiTargetTransformController_ctor
 
 // @f4 0x141c1d170
 namespace ns_NiBlendTransformInterpolator_vector_deleting_dtor {

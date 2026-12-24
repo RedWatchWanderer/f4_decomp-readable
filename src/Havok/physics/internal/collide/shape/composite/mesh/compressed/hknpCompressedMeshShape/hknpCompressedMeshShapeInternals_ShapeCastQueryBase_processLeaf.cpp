@@ -32,8 +32,8 @@ extern const hkIntVector hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int64_21_21
 extern const hkIntVector hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int_11_11_decode_maskX;
 extern const hkIntVector hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int_11_11_decode_maskY;
 extern const hkIntVector hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int_11_11_decode_maskZ;
-extern const hkVector4f hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_2;
-extern const hkVector4f hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_3;
+extern const hkVector4f hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint;
+extern const hkVector4f hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_ushort;
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
 struct hkcdStaticMeshTreeBase
@@ -710,7 +710,7 @@ namespace hknpCompressedMeshShapeInternals
 					const hkVector4f offset = aabb.m_min;
 					hkcdStaticMeshTreeBase::VertexDecoder decoder;
 					decoder.m_scale.setSub(aabb.m_max, offset);
-					decoder.m_scale.mul(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_2);
+					decoder.m_scale.mul(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint);
 					const hkUint32* data32 = reinterpret_cast<const hkUint32*>(&m_sharedVertices[dataOffset]);
 					int i = 0;
 					for (; i < count - 1; i += 2)
@@ -730,7 +730,7 @@ namespace hknpCompressedMeshShapeInternals
 					const hkVector4f offset = aabb.m_min;
 					hkcdStaticMeshTreeBase::VertexDecoder decoder;
 					decoder.m_scale.setSub(aabb.m_max, offset);
-					decoder.m_scale.mul(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_3);
+					decoder.m_scale.mul(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_ushort);
 					const hkUint16* data16 = reinterpret_cast<const hkUint16*>(&m_sharedVertices[dataOffset]);
 					int i = 0;
 					for (; i < count - 1; i += 2)

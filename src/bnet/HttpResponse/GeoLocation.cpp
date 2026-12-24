@@ -60,10 +60,10 @@ namespace _detail
 }
 
 // src: reasoned (the small bnet fixed string the record uses; its Append is unnamed)
-class FixedString_142682310
+class LocalFixedString
 {
 public:
-    FixedString_142682310(const FixedString_142682310& other) : m_length(0)
+    LocalFixedString(const LocalFixedString& other) : m_length(0)
     {
         m_buffer[0] = 0;
         Append(other.m_buffer, other.m_length);
@@ -84,13 +84,13 @@ namespace bnet_HttpResponse_GeoLocation_ctor
     {
         StringRecord(const StringRecord& other);
 
-        FixedString_142682310 sField00;                                                                   // 000
+        LocalFixedString sField00;                                                                   // 000
         bnet::_impl::_detail::FixedString<char, 32, 1, 1, bnet::_impl::StdAllocator<char> > sField18;    // 018
-        FixedString_142682310 sField58;                                                                   // 058
-        FixedString_142682310 sField70;                                                                   // 070
-        FixedString_142682310 sField88;                                                                   // 088
+        LocalFixedString sField58;                                                                   // 058
+        LocalFixedString sField70;                                                                   // 070
+        LocalFixedString sField88;                                                                   // 088
         bnet::_impl::_detail::FixedString<char, 64, 1, 1, bnet::_impl::StdAllocator<char> > sFieldA0;    // 0A0
-        FixedString_142682310 sField100;                                                                  // 100
+        LocalFixedString sField100;                                                                  // 100
     };
 }
 

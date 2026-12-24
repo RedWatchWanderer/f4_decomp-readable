@@ -38,11 +38,11 @@ public:
     long m_uiRefCount;
 };
 
-enum BSFileMode_BSFile_ctor_char_NiFile_OpenMode_u_int64_bool { BSFILE_READ = 0 };
+enum BSFileMode_BSFile_ctor_char { BSFILE_READ = 0 };
 // src: RTTI (BSFile)
 class BSFile {
 public:
-    BSFile(const char* name, BSFileMode_BSFile_ctor_char_NiFile_OpenMode_u_int64_bool mode, size_t bufferSize, bool text);
+    BSFile(const char* name, BSFileMode_BSFile_ctor_char mode, size_t bufferSize, bool text);
     virtual ~BSFile();
     virtual void Slot1();
     virtual void Slot2();

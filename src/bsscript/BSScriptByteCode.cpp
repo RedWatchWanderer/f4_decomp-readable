@@ -1,4 +1,5 @@
 // Functions of bsscript/BSScriptByteCode in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <stdint.h>
@@ -12,7 +13,7 @@
 // @f4 0x142788cb0
 namespace ns_BSScript_ByteCode_Argument_operator_assign_BSScriptByteCode {
 class BSFixedString;
-void BSFixedString_operator_assign_BSFixedString(BSFixedString* string, const BSFixedString* source) throw();
+void BSFixedString_operator_assign(BSFixedString* string, const BSFixedString* source) throw();
 
 // A pooled, shared string.  src: modding community
 class BSFixedString {
@@ -22,7 +23,7 @@ public:
 
     BSFixedString& operator=(const BSFixedString& other) throw()
     {
-        BSFixedString_operator_assign_BSFixedString(this, &other);
+        BSFixedString_operator_assign(this, &other);
         return *this;
     }
 
@@ -110,10 +111,10 @@ struct Object
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* BSFixedString_ctor_char(void*, void*);
-void BSFixedString_operator_assign_BSFixedString(void*, void*);
+void BSFixedString_operator_assign(void*, void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
@@ -124,13 +125,13 @@ void BSScript_ByteCode_Argument_GetVarName(Object* apArg1, void* apArg2)
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-            BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+            BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
-        BSFixedString_operator_assign_BSFixedString(apArg2, BSFixedString_QEmptyString_empty);
+        BSFixedString_operator_assign(apArg2, BSFixedString_QEmptyString_empty);
         return;
     }
-    BSFixedString_operator_assign_BSFixedString(apArg2, &apArg1->m4);
+    BSFixedString_operator_assign(apArg2, &apArg1->m4);
 }
 }   // namespace ns_BSScript_ByteCode_Argument_GetVarName
 
@@ -138,10 +139,10 @@ void BSScript_ByteCode_Argument_GetVarName(Object* apArg1, void* apArg2)
 namespace ns_BSScript_ByteCode_Argument_GetStringLiteral {
 extern "C" void BSFixedString_ctor_char(void* a, void* b);
 extern "C" void atexit_atonexit(void* a);
-extern "C" void BSFixedString_operator_assign_BSFixedString(void* a, void* b);
+extern "C" void BSFixedString_operator_assign(void* a, void* b);
 extern "C" int BSFixedString_QEmptyString_local_static_guard;
 extern "C" char BSFixedString_QEmptyString_empty;
-extern "C" char string_2;
+extern "C" char str_empty;
 extern "C" char atexit_BSFixedString_QEmptyString_empty_address;
 
 extern "C" void BSScript_ByteCode_Argument_GetStringLiteral(void* self, void* out)
@@ -150,12 +151,12 @@ extern "C" void BSScript_ByteCode_Argument_GetStringLiteral(void* self, void* ou
         int flags = BSFixedString_QEmptyString_local_static_guard;
         if ((flags & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard = flags | 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
         }
-        BSFixedString_operator_assign_BSFixedString(out, &BSFixedString_QEmptyString_empty);
+        BSFixedString_operator_assign(out, &BSFixedString_QEmptyString_empty);
     } else {
-        BSFixedString_operator_assign_BSFixedString(out, reinterpret_cast<char*>(self) + 4);
+        BSFixedString_operator_assign(out, reinterpret_cast<char*>(self) + 4);
     }
 }
 }   // namespace ns_BSScript_ByteCode_Argument_GetStringLiteral
@@ -171,10 +172,10 @@ struct Object
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* BSFixedString_ctor_char(void*, void*);
-void BSFixedString_operator_assign_BSFixedString(void*, void*);
+void BSFixedString_operator_assign(void*, void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
@@ -185,13 +186,13 @@ void BSScript_ByteCode_Argument_GetTypeName(Object* apArg1, void* apArg2)
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-            BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+            BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
-        BSFixedString_operator_assign_BSFixedString(apArg2, BSFixedString_QEmptyString_empty);
+        BSFixedString_operator_assign(apArg2, BSFixedString_QEmptyString_empty);
         return;
     }
-    BSFixedString_operator_assign_BSFixedString(apArg2, &apArg1->m4);
+    BSFixedString_operator_assign(apArg2, &apArg1->m4);
 }
 }   // namespace ns_BSScript_ByteCode_Argument_GetTypeName
 
@@ -292,44 +293,44 @@ struct Value {
     uint32_t data;   // 04
     uint32_t extra;  // 08
 };
-void BSFixedString_operator_assign_BSFixedString(void* data);
+void BSFixedString_operator_assign(void* data);
 
-// Initializes to type 1 and runs BSFixedString_operator_assign_BSFixedString on the payload.
+// Initializes to type 1 and runs BSFixedString_operator_assign on the payload.
 Value* BSScript_ByteCode_Argument_CreateVariable(Value* value)
 {
     uint32_t* data = &value->data;
     *reinterpret_cast<uint64_t*>(data) = 0;
     *data = 0;
     value->type = 1;
-    BSFixedString_operator_assign_BSFixedString(data);
+    BSFixedString_operator_assign(data);
     return value;
 }
 }   // namespace ns_BSScript_ByteCode_Argument_CreateVariable
 
 // @f4 0x142789020
 namespace ns_BSScript_ByteCode_Argument_CreateStringLiteral {
-uint64_t BSFixedString_operator_assign_BSFixedString(uint64_t);
+uint64_t BSFixedString_operator_assign(uint64_t);
 
 uint64_t BSScript_ByteCode_Argument_CreateStringLiteral(uint64_t arg1)
 {
     *reinterpret_cast<uint64_t*>((arg1 + 4)) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>((arg1 + 4)) = 0;
     *reinterpret_cast<uint32_t*>(arg1) = 2;
-    BSFixedString_operator_assign_BSFixedString((arg1 + 4));
+    BSFixedString_operator_assign((arg1 + 4));
     return arg1;
 }
 }   // namespace ns_BSScript_ByteCode_Argument_CreateStringLiteral
 
 // @f4 0x142789050
 namespace ns_BSScript_ByteCode_Argument_CreateTypeName {
-uint64_t BSFixedString_operator_assign_BSFixedString(uint64_t);
+uint64_t BSFixedString_operator_assign(uint64_t);
 
 uint64_t BSScript_ByteCode_Argument_CreateTypeName(uint64_t arg1)
 {
     *reinterpret_cast<uint64_t*>((arg1 + 4)) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>((arg1 + 4)) = 0;
     *reinterpret_cast<uint32_t*>(arg1) = 8;
-    BSFixedString_operator_assign_BSFixedString((arg1 + 4));
+    BSFixedString_operator_assign((arg1 + 4));
     return arg1;
 }
 }   // namespace ns_BSScript_ByteCode_Argument_CreateTypeName
@@ -442,7 +443,7 @@ struct FixedString
 };
 
 extern "C" void BSBitWriter_Write(void* writer, int64_t value, int64_t bits);
-extern "C" void BSFixedString_ctor_BSFixedString(FixedString* dest, const FixedString* src);
+extern "C" void BSFixedString_ctor_2(FixedString* dest, const FixedString* src);
 
 extern uint8_t lambda_1472f570_operator_call_helper[];
 
@@ -468,7 +469,7 @@ void Argument::WriteBitStream(BSBitWriter& arDest, Argument const& arArgument, u
     case 8:
     {
         FixedString uitempFixedStringStorage;
-        BSFixedString_ctor_BSFixedString(&uitempFixedStringStorage, (const FixedString*)arArgument.cValBuffer);
+        BSFixedString_ctor_2(&uitempFixedStringStorage, (const FixedString*)arArgument.cValBuffer);
         BSBitWriter_Write(&arDest, uitempFixedStringStorage.handle >> 2, 0x3e);
         break;
     }
@@ -803,170 +804,20 @@ uint32_t Argument::GetBitStreamSize(uint32_t auiLocalVarBits, uint32_t auiMember
 } // namespace BSScript
 }   // namespace ns_BSScript_ByteCode_Argument_GetBitStreamSize
 
-// @f4 0x1427898e0
-namespace ns_BSScript_ByteCode_Argument_WriteToStorage {
-namespace BSStorageDefs {
-enum ErrorCode { kNone = 0 };
-struct StreamBuffer {
-  size_t Capacity;
-  MemoryManager::AutoScrapBuffer Buffer;
-  unsigned char *pHead;
-};
-} // namespace BSStorageDefs
-
-class BSStorage {
-public:
-  virtual ~BSStorage();
-  virtual unsigned __int64 GetSize() const = 0;
-  virtual unsigned __int64 GetPosition() const = 0;
-  virtual int Seek(unsigned __int64, int) const = 0;
-  virtual int Read(unsigned __int64, unsigned char *) const = 0;
-  virtual int Write(unsigned __int64, const unsigned char *) = 0;
-  unsigned references;
-
-  BSStorageDefs::StreamBuffer *upStreamBuffer;
-  bool UseStreamBuffer;
-
-protected:
-  BSStorageDefs::ErrorCode PrepareStreamBuffer(unsigned __int64 aSize);
-
-public:
-  template <class T> BSStorageDefs::ErrorCode Write(T akValue);
-  template <class T> int WriteData(T value) {
-    int error;
-    if (UseStreamBuffer && upStreamBuffer) {
-      error = PrepareStreamBuffer(sizeof(T));
-      if (!error) {
-        BSStorageDefs::StreamBuffer *active = upStreamBuffer;
-        *reinterpret_cast<T *>(active->pHead) = value;
-        active->pHead += sizeof(T);
-      }
-    } else {
-      error = Write(sizeof(T), reinterpret_cast<const unsigned char *>(&value));
-    }
-    return error;
-  }
-};
-
-namespace BSScript {
-namespace Internal {
-class WritableStringTable {
-public:
-  bool WriteString(BSStorage &arOutput, const BSFixedString &aString) const;
-};
-} // namespace Internal
-
-} // namespace BSScript
-
-extern void BSFixedString_ctor_void(BSFixedString *);
-extern void BSFixedString_ctor_char(BSFixedString *, const char *);
-extern void BSFixedString_dtor(BSFixedString *);
-extern BSFixedString &BSFixedString_operator_assign_BSFixedString(BSFixedString *, const BSFixedString &);
-extern void atexit_BSFixedString_QEmptyString_empty();
-extern unsigned BSFixedString_QEmptyString_local_static_guard;
-extern BSFixedString BSFixedString_QEmptyString_empty;
-
-namespace BSScript {
-namespace ByteCode {
-struct ScopedString : BSFixedString {
-  ScopedString() { BSFixedString_ctor_void(this); }
-  ~ScopedString() { BSFixedString_dtor(this); }
-};
-
-class Argument {
-  enum Type {
-    None,
-    Identifier,
-    String,
-    Integer,
-    Float,
-    Boolean,
-    Local,
-    Member,
-    Property
-  };
-  Type kType;
-  char cValBuffer[8];
-  template <Type T> __forceinline void GetString(BSFixedString &out) const {
-    if (kType != T) {
-      if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
-        BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
-        atexit(atexit_BSFixedString_QEmptyString_empty);
-      }
-      BSFixedString_operator_assign_BSFixedString(&out, BSFixedString_QEmptyString_empty);
-    } else
-      BSFixedString_operator_assign_BSFixedString(&out, *reinterpret_cast<const BSFixedString *>(cValBuffer));
-  }
-
-public:
-  bool WriteToStorage(const Internal::WritableStringTable &, BSStorage &) const
-      throw(); // Q14: serialization has no unwind frame
-};
-
-// src: PC_PDB_2019 0x1427898e0
-bool Argument::WriteToStorage(
-    const Internal::WritableStringTable &akStringTable,
-    BSStorage &arkOutput) const throw() {
-  bool success = arkOutput.WriteData(static_cast<unsigned char>(kType)) == 0;
-  switch (kType) {
-  case None:
-    break;
-  case Identifier: {
-    ScopedString sstring;
-    GetString<Identifier>(sstring);
-    success = success && akStringTable.WriteString(arkOutput, sstring);
-    break;
-  }
-  case String: {
-    ScopedString sstring;
-    GetString<String>(sstring);
-    success = success && akStringTable.WriteString(arkOutput, sstring);
-    break;
-  }
-  case Property: {
-    ScopedString sstring;
-    GetString<Property>(sstring);
-    success = success && akStringTable.WriteString(arkOutput, sstring);
-    break;
-  }
-  case Integer:
-    success =
-        success && !arkOutput.Write(*reinterpret_cast<const int *>(cValBuffer));
-    break;
-  case Float:
-    success = success &&
-              !arkOutput.Write(*reinterpret_cast<const float *>(cValBuffer));
-    break;
-  case Boolean: {
-    bool value = *reinterpret_cast<const int *>(cValBuffer) != 0;
-    success =
-        success && !arkOutput.Write(static_cast<unsigned char>(value ? 1 : 0));
-    break;
-  }
-  default:
-    success = false;
-  }
-  return success;
-}
-} // namespace ByteCode
-} // namespace BSScript
-}   // namespace ns_BSScript_ByteCode_Argument_WriteToStorage
-
 // @f4 0x14278a040
-namespace ns_BSScript_ByteCode_PackedInstructionStream_ctor_void {
+namespace ns_BSScript_ByteCode_PackedInstructionStream_ctor_BSScriptByteCode {
 struct TwoPointers {
     void* first;
     void* second;
 };
 
-TwoPointers* BSScript_ByteCode_PackedInstructionStream_ctor_void(TwoPointers* ptr)
+TwoPointers* BSScript_ByteCode_PackedInstructionStream_ctor_BSScriptByteCode(TwoPointers* ptr)
 {
     ptr->first = nullptr;
     ptr->second = nullptr;
     return ptr;
 }
-}   // namespace ns_BSScript_ByteCode_PackedInstructionStream_ctor_void
+}   // namespace ns_BSScript_ByteCode_PackedInstructionStream_ctor_BSScriptByteCode
 
 // @f4 0x14278a060
 namespace ns_BSScript_ByteCode_PackedInstructionStream_dtor {
@@ -1168,7 +1019,7 @@ struct BitArrayView
     uint32_t BSScript_ByteCode_PackedInstructionStream_GetChecksum() const;
 };
 
-void BSCRC32_GenerateCRC_u_int_void_u_int_u_int(uint32_t* checksum, const void* data, uint32_t bytes, uint32_t seed);
+void BSCRC32_GenerateCRC(uint32_t* checksum, const void* data, uint32_t bytes, uint32_t seed);
 
 uint32_t BitArrayView::BSScript_ByteCode_PackedInstructionStream_GetChecksum() const
 {
@@ -1177,7 +1028,7 @@ uint32_t BitArrayView::BSScript_ByteCode_PackedInstructionStream_GetChecksum() c
     if (data && bitCount)
     {
         const uint32_t bytes = ((bitCount + 31) >> 3) & ~3u;
-        BSCRC32_GenerateCRC_u_int_void_u_int_u_int(&checksum, data, bytes, 0);
+        BSCRC32_GenerateCRC(&checksum, data, bytes, 0);
         return checksum;
     }
     return 0;
@@ -1185,7 +1036,7 @@ uint32_t BitArrayView::BSScript_ByteCode_PackedInstructionStream_GetChecksum() c
 }   // namespace ns_BSScript_ByteCode_PackedInstructionStream_GetChecksum
 
 // @f4 0x14278a640
-namespace ns_BSScript_ByteCode_PackedInstructionStream_ctor_void_u_int_u_int_u_int_u_int {
+namespace ns_BSScript_ByteCode_PackedInstructionStream_ctor_uint {
 struct Key {
     uint32_t id;     // 00
     uint16_t index;  // 04
@@ -1195,7 +1046,7 @@ struct Key {
 };
 
 // Fills in all the fields.
-Key* BSScript_ByteCode_PackedInstructionStream_ctor_void_u_int_u_int_u_int_u_int(Key* key, void* object, uint32_t id, uint16_t index, uint8_t a, uint8_t b)
+Key* BSScript_ByteCode_PackedInstructionStream_ctor_uint(Key* key, void* object, uint32_t id, uint16_t index, uint8_t a, uint8_t b)
 {
     key->id = id;
     key->index = index;
@@ -1204,7 +1055,7 @@ Key* BSScript_ByteCode_PackedInstructionStream_ctor_void_u_int_u_int_u_int_u_int
     key->b = b;
     return key;
 }
-}   // namespace ns_BSScript_ByteCode_PackedInstructionStream_ctor_void_u_int_u_int_u_int_u_int
+}   // namespace ns_BSScript_ByteCode_PackedInstructionStream_ctor_uint
 
 // @f4 0x14278a670
 namespace ns_BSScript_ByteCode_PackedInstructionStream_ScanInstruction {
@@ -1449,7 +1300,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptByteCode()
 
 // @f4 0x142b49130
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptByteCode {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptByteCode[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1457,7 +1308,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptByteCode();
 
 void init_BSScript_Constants_sEmptyStateNameC_BSScriptByteCode()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptByteCode, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptByteCode, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptByteCode);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptByteCode
@@ -1496,7 +1347,7 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptByteCode()
 
 // @f4 0x142b491c0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptByteCode {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptByteCode[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1504,10 +1355,49 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptByteCode();
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptByteCode()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptByteCode, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptByteCode, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptByteCode);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptByteCode
+
+// @f4 0x142c07b60
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+namespace ns_atexit_BSScript_ByteCode_Argument_NoneArgument {
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+
+// A value with its kind; three of the kinds keep a string.
+#pragma pack(push, 4)
+struct TypedValue
+{
+    enum { Kind_String1 = 1, Kind_String2 = 2, Kind_String8 = 8 };
+
+    ~TypedValue()
+    {
+        switch (kind)
+        {
+        case Kind_String1:
+        case Kind_String2:
+        case Kind_String8:
+            AsString().~BSFixedString();
+            break;
+        }
+    }
+
+    uint32_t kind;
+    uint64_t data;
+
+    BSFixedString& AsString() { return *reinterpret_cast<BSFixedString*>(&data); }
+};
+#pragma pack(pop)
+extern TypedValue BSScript_ByteCode_Argument_NoneArgument;
+
+// Exit-time destructor of the global value.
+void atexit_BSScript_ByteCode_Argument_NoneArgument()
+{
+    BSScript_ByteCode_Argument_NoneArgument.~TypedValue();
+}
+}   // namespace ns_atexit_BSScript_ByteCode_Argument_NoneArgument
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
 // @f4 0x142c07b90
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptByteCode {

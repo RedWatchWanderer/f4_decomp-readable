@@ -97,7 +97,7 @@ void BSGFxDisplayObjectScopedUpdate::SetYScale(float yscale)
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetYScale
 
 // @f4 0x14210def0
-namespace ns_BSGFxDisplayObjectScopedUpdate_SetAlpha_float {
+namespace ns_BSGFxDisplayObjectScopedUpdate_SetAlpha {
 namespace Scaleform
 {
     namespace GFx
@@ -176,7 +176,7 @@ void BSGFxDisplayObjectScopedUpdate::SetAlpha(float alpha)
         DisplayInfoUpdate.SetAlpha(alpha);
     }
 }
-}   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetAlpha_float
+}   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetAlpha
 
 // @f4 0x14210e020
 namespace ns_BSGFxDisplayObjectScopedUpdate_SetYRotation {
@@ -390,7 +390,7 @@ extern const float real_42c80000;  // the maximum
 
 struct ProgressValue
 {
-	void BSGFxDisplayObjectScopedUpdate_SetAlpha_float(float a_value);  // apply
+	void BSGFxDisplayObjectScopedUpdate_SetAlpha(float a_value);  // apply
 	float BSGFxDisplayObjectScopedUpdate_ModifyAlpha(float a_delta);
 
 	uint64_t unk00;  // 00
@@ -413,7 +413,7 @@ float ProgressValue::BSGFxDisplayObjectScopedUpdate_ModifyAlpha(float a_delta)
 		clamped = 0.0f;
 	else
 		clamped = result;
-	BSGFxDisplayObjectScopedUpdate_SetAlpha_float(clamped);
+	BSGFxDisplayObjectScopedUpdate_SetAlpha(clamped);
 	return clamped;
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_ModifyAlpha

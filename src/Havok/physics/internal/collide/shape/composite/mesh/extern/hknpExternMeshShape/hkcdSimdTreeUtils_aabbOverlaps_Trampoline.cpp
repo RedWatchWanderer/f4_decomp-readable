@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 
 // Tables and strings the shared map does not name; the PDB's names stand beside them.
-extern const char string_1401[];        // the path of the library's source file, for its error report
+extern const char str_P_P4_Other_DevRel_Clients_Bethesda_Insti_2[];        // the path of the library's source file, for its error report
 extern const int hkcdSimdTreeUtils_Tables_g_maskToBitCount[16];       // hkcdSimdTreeUtils::Tables: how many bits are set in a four-lane mask
 extern const __m128i hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[16];   // hkcdSimdTreeUtils::CompactAndCount_SSE_Base: byte shuffles that pack the marked lanes to the front
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];  // the leading bits of a shape key, by the number of bits in use
@@ -552,7 +552,7 @@ namespace hkcdSimdTreeUtils
 			char assertBuf[512];
 			hkErrStream ostr(assertBuf, sizeof(assertBuf));
 			ostr << "Stack overflow";
-			if (hkError::messageError(0xca3f6c0f, assertBuf, string_1401, 755))
+			if (hkError::messageError(0xca3f6c0f, assertBuf, str_P_P4_Other_DevRel_Clients_Bethesda_Insti_2, 755))
 			{
 				__debugbreak();
 			}

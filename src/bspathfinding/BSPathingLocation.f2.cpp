@@ -296,7 +296,7 @@ bool BSPathingLocation::ResolveNavMeshInfo(
 }   // namespace ns_BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter
 
 // @f4 0x14248b3f0
-namespace ns_BSPathingLocation_SetupData_BSPathingLocation_FindTriangleForLocationFilter {
+namespace ns_BSPathingLocation_SetupData_FindTriangleForLocationFilter {
 // src: PC_PDB_2019 0x14248b3f0
 
 struct BSTSmartPointerIntrusiveRefCount {};
@@ -361,7 +361,7 @@ extern "C" {
     extern BSPathingCellManager* BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS;
     extern BSPathing* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
     extern float real_c2800000;
-    void BSTSmartPointer_operator_assign_NavMesh(void* dst, void* src);
+    void BSTSmartPointer_operator_assign_BSPathingCell_NavMesh(void* dst, void* src);
 }
 
 void BSPathingLocation::SetupData(BSPathingLocation const& arHintLoc, FindTriangleForLocationFilter& arFilter)
@@ -383,7 +383,7 @@ void BSPathingLocation::SetupData(BSPathingLocation const& arHintLoc, FindTriang
                     usTriangle = hintTriangle;
                     pNavMesh = arHintLoc.pNavMesh;
                     pNavMeshes = 0;
-                    BSTSmartPointer_operator_assign_NavMesh(&spCell, (void*)&arHintLoc.spCell);
+                    BSTSmartPointer_operator_assign_BSPathingCell_NavMesh(&spCell, (void*)&arHintLoc.spCell);
                 }
             }
 
@@ -394,7 +394,7 @@ void BSPathingLocation::SetupData(BSPathingLocation const& arHintLoc, FindTriang
                     usTriangle = triangle;
                     pNavMesh = arHintLoc.pNavMesh;
                     pNavMeshes = 0;
-                    BSTSmartPointer_operator_assign_NavMesh(&spCell, (void*)&arHintLoc.spCell);
+                    BSTSmartPointer_operator_assign_BSPathingCell_NavMesh(&spCell, (void*)&arHintLoc.spCell);
                 }
             }
         }
@@ -416,4 +416,4 @@ void BSPathingLocation::SetupData(BSPathingLocation const& arHintLoc, FindTriang
             lastMesh->ReleaseRef(1);
     }
 }
-}   // namespace ns_BSPathingLocation_SetupData_BSPathingLocation_FindTriangleForLocationFilter
+}   // namespace ns_BSPathingLocation_SetupData_FindTriangleForLocationFilter

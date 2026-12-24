@@ -54,12 +54,12 @@ public:
     SysFile(const String& fileName, int flags, int mode);
 };
 
-class FileOpener_1422f0250 {
+class FileOpener {
 public:
     SysFile* OpenFile(const char* purl, int flags, int mode);
 };
 
-SysFile* FileOpener_1422f0250::OpenFile(const char* purl, int flags, int mode) {
+SysFile* FileOpener::OpenFile(const char* purl, int flags, int mode) {
     return new SysFile(purl, flags, mode);
 }
 

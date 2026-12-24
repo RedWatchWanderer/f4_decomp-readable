@@ -1,121 +1,63 @@
 // Functions of Havok/common/serialize/version/hkVersionUtil in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include <cstdint>
+#include <new>
+#include <stdint.h>
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include <intrin.h>
 
-// @f4 0x1417f9ef0
-namespace ns_hkVersionUtil_copyDefaults {
-struct hkResult { int m_enum; };
-
-class hkBool
+// @f4 0x1417f9e30
+namespace ns_hkVersionUtil_getCurrentVersion {
+const char* hkVersionUtil_getCurrentVersion()
 {
-public:
-    hkBool(bool b) throw() : m_bool(b ? 1 : 0) {}
-    char m_bool;
-};
-
-class hkClassMember
-{
-public:
-    const char* getName() const throw() { return m_name; }
-    int getOffset() const throw() { return m_offset; }
-    const char* m_name;
-    char pad08[0x1e - 8];
-    unsigned short m_offset;
-};
-
-class hkStreamWriter
-{
-public:
-    enum SeekWhence { STREAM_SET = 0, STREAM_CUR, STREAM_END };
-    virtual ~hkStreamWriter();
-    virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Slot4();
-    virtual void Slot5(); virtual void Slot6(); virtual void Slot7();
-    virtual hkResult seek(int offset, SeekWhence whence);
-    char pad08[0x28];
-};
-
-class hkBufferedStreamWriter : public hkStreamWriter
-{
-public:
-    hkBufferedStreamWriter(void* buf, int bufSize, hkBool ownBuf) throw();
-    virtual ~hkBufferedStreamWriter() throw();
-    virtual hkResult seek(int offset, SeekWhence whence);
-};
-
-class hkClass
-{
-public:
-    int getObjectSize() const;
-    int getNumMembers() const;
-    const hkClassMember& getMember(int i) const;
-    const hkClassMember* getMemberByName(const char* name) const;
-    hkResult getDefault(int memberIndex, hkStreamWriter* writer) const;
-};
-
-namespace hkVersionUtil {
-void copyDefaults(void* obj, const hkClass& oldClass, const hkClass& newClass);
+    return "hk_2014.1.0-r1";
 }
+}   // namespace ns_hkVersionUtil_getCurrentVersion
 
-// src: PC_PDB_2019 0x1417f9ef0
-void hkVersionUtil::copyDefaults(void* obj, const hkClass& oldClass, const hkClass& newClass)
-{
-    hkBufferedStreamWriter writer(obj, newClass.getObjectSize(), hkBool(false));
-    for (int i = 0; i < newClass.getNumMembers(); i++)
-    {
-        const hkClassMember& newMember = newClass.getMember(i);
-        if (oldClass.getMemberByName(newMember.getName()) == 0)
-        {
-            writer.seek(newMember.getOffset(), hkStreamWriter::STREAM_SET);
-            newClass.getDefault(i, &writer);
-        }
-    }
-}
-}   // namespace ns_hkVersionUtil_copyDefaults
-
-// @f4 0x1417f9fc0
-namespace ns_hkVersionUtil_recomputeClassMemberOffsets {
-// Havok 2014.1 hkClass.h
-class hkClass
-{
-public:
-	static void __cdecl updateMetadataInplace(hkClass** c, int sourceVersion);
+// @f4 0x1417f9e40
+namespace ns_hkVersionUtil_renameMember {
+struct Range {
+    uint8_t data[0x10];
 };
 
-// Havok 2014.1 hkStructureLayout.h
-class hkStructureLayout
+void hkClassMemberAccessor_ctor_hkVariant(Range* out, uint64_t first, uint64_t second);
+uint8_t* hkClassMemberAccessor_isOk(Range* range, uint8_t* out);
+void* hkClassMemberAccessor_getClassMember(Range* range);
+int hkClassMember_getSizeInBytes(void* value);
+void* hkClassMemberAccessor_asRaw(Range* range);
+void hkString_memCpy(void* second, void* first, int mode);
+
+void hkVersionUtil_renameMember(uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4)
 {
-public:
-	struct LayoutRules
-	{
-		hkUint8 m_bytesInPointer;
-		hkUint8 m_littleEndian;
-		hkUint8 m_reusePaddingOptimization;
-		hkUint8 m_emptyBaseClassOptimization;
-	};
+    Range rangeA;
+    Range rangeB;
+    uint8_t flag;
 
-	hkStructureLayout();
+    hkClassMemberAccessor_ctor_hkVariant(&rangeA, a1, a2);
+    hkClassMemberAccessor_ctor_hkVariant(&rangeB, a3, a4);
 
-	void computeMemberOffsetsInplace(hkClass& klass, hkPointerMap<const hkClass*, int>& classesDone, hkBool32 recurse = true) const;
+    if (!*hkClassMemberAccessor_isOk(&rangeA, &flag))
+        return;
+    if (!*hkClassMemberAccessor_isOk(&rangeB, &flag))
+        return;
 
-protected:
-	LayoutRules m_rules;
-};
-
-// Havok 2014.1 hkVersionUtil.h
-namespace hkVersionUtil
-{
-	void __cdecl recomputeClassMemberOffsets(hkClass*const* classes, int classVersion);
+    int mode = hkClassMember_getSizeInBytes(hkClassMemberAccessor_getClassMember(&rangeB));
+    void* first = hkClassMemberAccessor_asRaw(&rangeA);
+    void* second = hkClassMemberAccessor_asRaw(&rangeB);
+    hkString_memCpy(second, first, mode);
 }
+}   // namespace ns_hkVersionUtil_renameMember
 
-// src: PC_PDB_2019 0x1417f9fc0
-void __cdecl hkVersionUtil::recomputeClassMemberOffsets(hkClass*const* classes, int classVersion)
+// @f4 0x1417fa070
+namespace ns_hkPointerMap_hkClass_int_hkContainerHeapAllocator_dtor {
+extern unsigned char hkContainerHeapAllocator_s_alloc[];
+void hkMapBase_dtor_uint64(void*);
+void hkMapBase_clearAndDeallocate_uint64(void*, void*);
+
+void hkPointerMap_hkClass_int_hkContainerHeapAllocator_dtor(void* apArg1)
 {
-	hkClass::updateMetadataInplace(const_cast<hkClass**>(classes), classVersion);
-	hkStructureLayout layout;
-	hkPointerMap<const hkClass*, int> done;
-	for (int i = 0; classes[i] != 0; ++i)
-	{
-		layout.computeMemberOffsetsInplace(*classes[i], done);
-	}
+    hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkVersionUtil_recomputeClassMemberOffsets
+}   // namespace ns_hkPointerMap_hkClass_int_hkContainerHeapAllocator_dtor

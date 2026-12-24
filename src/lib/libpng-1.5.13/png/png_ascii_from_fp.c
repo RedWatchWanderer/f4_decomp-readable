@@ -4,21 +4,8 @@
 #include "f4_common.h"
 
 /* functions and tables the shared symbol map does not name yet */
-#define png_zfree                png_zfree_2
-#define png_get_io_ptr           png_get_io_ptr_2
-#define png_get_copyright        png_get_copyright_2
-#define png_get_header_ver       png_get_header_ver_2
-#define png_get_header_version   png_get_header_version_2
-#define png_reset_zstream        png_reset_zstream_2
-#define png_access_version_number png_access_version_number_2
-#define png_ascii_from_fp        png_ascii_from_fp_2
-#define png_ascii_from_fixed     png_ascii_from_fixed_2
-#define png_fixed                png_fixed_2
-#define png_get_libpng_ver       png_get_libpng_ver_2
-#define png_error                png_error_2
 #define png_benign_error         png_benign_error_2
 #define png_chunk_benign_error   png_chunk_benign_error_2
-#define png_fixed_error          png_fixed_error_2
 #ifndef PNGPRIV_H
 #define PNGPRIV_H
 

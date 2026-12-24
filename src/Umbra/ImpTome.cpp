@@ -6,6 +6,7 @@
 #include <emmintrin.h>
 #include <string.h>
 #include <float.h>
+#include <xmmintrin.h>
 #include <math.h>
 
 // @f4 0x1428a3cc0
@@ -618,14 +619,14 @@ int32_t* Umbra_ImpTome_getUserIDs_int(Object* object, int index)
 }   // namespace ns_Umbra_ImpTome_getUserIDs_int
 
 // @f4 0x1428a4e40
-namespace ns_Umbra_ImpTome_getUserIDs_void {
+namespace ns_Umbra_ImpTome_getUserIDs {
 struct Object {
     char pad00[0x50];
     uint32_t offset;  // 50
 };
 
 // Returns the address at the self-relative offset at +0x50, or null when it is 0.
-char* Umbra_ImpTome_getUserIDs_void(Object* object)
+char* Umbra_ImpTome_getUserIDs(Object* object)
 {
     uint32_t offset = object->offset;
     if (!offset) {
@@ -633,7 +634,7 @@ char* Umbra_ImpTome_getUserIDs_void(Object* object)
     }
     return reinterpret_cast<char*>(object) + offset;
 }
-}   // namespace ns_Umbra_ImpTome_getUserIDs_void
+}   // namespace ns_Umbra_ImpTome_getUserIDs
 
 // @f4 0x1428a4e80
 namespace ns_Umbra_ImpTome_getVersionMagic {
@@ -656,7 +657,7 @@ namespace ns_Umbra_ImpTome_computeCRC32 {
 // The part at 0x08: a block whose first word is its size including an 8-byte header.
 struct Umbra_ImpTome_computeCRC32_Block
 {
-    void Umbra_crc32Hash_u_int_u_int64(uint64_t payloadSize);
+    void Umbra_crc32Hash_uint(uint64_t payloadSize);
     uint32_t size; // 0x00
 };
 
@@ -671,7 +672,7 @@ struct Umbra_ImpTome_computeCRC32_Owner
 
 void Umbra_ImpTome_computeCRC32_Owner::Umbra_ImpTome_computeCRC32()
 {
-    block.Umbra_crc32Hash_u_int_u_int64((uint64_t)block.size - 8);
+    block.Umbra_crc32Hash_uint((uint64_t)block.size - 8);
 }
 }   // namespace ns_Umbra_ImpTome_computeCRC32
 
@@ -924,6 +925,47 @@ Desc Unk::Umbra_ImpTome_getTreeData() {
     return Desc(this, value, 4, ((count * 2 + 31) >> 5) + (Umbra_KDTree_getLUTSize(count) >> 2));
 }
 }   // namespace ns_Umbra_ImpTome_getTreeData
+
+// @f4 0x1429049f0
+namespace ns_Umbra_ImpTome_getTileBase {
+// Returns the pointer it is given (identity).
+void* Umbra_ImpTome_getTileBase(void* object)
+{
+    return object;
+}
+}   // namespace ns_Umbra_ImpTome_getTileBase
+
+// @f4 0x142904a00
+namespace ns_Umbra_ImpTome_getTilePaths {
+struct Object;
+struct Arg1;
+
+struct Object
+{
+	char pad00[0x90];
+	unsigned int u90;
+	unsigned int u94;
+	unsigned int u98;
+};
+
+struct Arg1
+{
+	Object* p0;
+	unsigned int u8;
+	unsigned int uc;
+	unsigned int u10;
+};
+
+Arg1* Umbra_ImpTome_getTilePaths(Object* apThis, Arg1* apArg1)
+{
+	unsigned int v0 = apThis->u98;
+	apArg1->p0 = apThis;
+	apArg1->uc = 4;
+	apArg1->u8 = v0;
+	apArg1->u10 = (int)((apThis->u94 * apThis->u90) + 0x1f) >> 5;
+	return apArg1;
+}
+}   // namespace ns_Umbra_ImpTome_getTilePaths
 
 // @f4 0x14290dc50
 namespace ns_Umbra_ImpTome_getClusterPortalCenter {

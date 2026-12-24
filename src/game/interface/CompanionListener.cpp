@@ -9,7 +9,7 @@
 #include "BSFixedString.h"
 
 // @f4 0x1409ff850
-namespace ns_lambda_3917b636_operator_call_CompanionListener {
+namespace ns_CompanionListener_lambda_3917b636_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -23,24 +23,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_operator_call_CompanionListener(const RegistryKey* key, RegistryItem* const& item)
+bool CompanionListener_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_CompanionListener
+}   // namespace ns_CompanionListener_lambda_3917b636_operator_call
 
 // @f4 0x1409ff8a0
-namespace ns_lambda_4b841932_operator_call_CompanionListener {
+namespace ns_CompanionListener_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -52,24 +52,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_CompanionListener(void* context, Entry** item)
+bool CompanionListener_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_CompanionListener
+}   // namespace ns_CompanionListener_lambda_4b841932_operator_call
 
 // @f4 0x1409ff8f0
 namespace ns_CompanionListener_UpdatePickRef {
@@ -93,7 +93,7 @@ public:
 };
 
 extern uint64_t CompanionDisableMenuAllDO_SC_pForm;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_58;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_ViewCaster;
 extern char CompanionListener_CompanionModeActiveS;
 extern uint32_t CompanionListener_CurrCompanion;
 extern uint8_t * pPlayer_2;
@@ -138,7 +138,7 @@ void CompanionListener_UpdatePickRef(uint8_t *self,uint8_t *a1)
     v8 = (uint8_t *)GetAsActor_TESForm(s28[0]);
     v3 = CompanionDisableMenuAllDO_SC_pForm;
     v9 = ((uint8_t *)(((PlayerCharacter *)(pPlayer_2))->GetActorDoingPlayerCommand()));
-    if ((((v8 != (uint8_t *)0x0) && (bit_26(*(uint32_t *)(v8 + 0x2d0)))) && (v8 == v9)) && (((v5 = ((PlayerCharacter *)(pPlayer_2))->ObjectCloseEnoughToPickUp((TESObjectREFR const *)(v4)), v5 && ((*(uint32_t *)(v8 + 0x130) & 0x1e0000) != 0xe0000)) && (v10 = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_58,(uint8_t *)(&home_20)), *(int *)v10 == CompanionListener_CurrCompanion)))) {
+    if ((((v8 != (uint8_t *)0x0) && (bit_26(*(uint32_t *)(v8 + 0x2d0)))) && (v8 == v9)) && (((v5 = ((PlayerCharacter *)(pPlayer_2))->ObjectCloseEnoughToPickUp((TESObjectREFR const *)(v4)), v5 && ((*(uint32_t *)(v8 + 0x130) & 0x1e0000) != 0xe0000)) && (v10 = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster,(uint8_t *)(&home_20)), *(int *)v10 == CompanionListener_CurrCompanion)))) {
         v11 = ((uint8_t *)(((ExtraDataList *)(*(uint8_t **)(v8 + 0x100)))->GetInstanceData()));
         v6 = (*(char (**)(uint8_t *, uint64_t, uint8_t *))(*(int64_t *)(v8 + 0x50) + 8))(v8 + 0x50,v3,v11);
         home_18 = true;
@@ -214,35 +214,35 @@ void CompanionListener::EndCompanionCommandState()
 }   // namespace ns_CompanionListener_EndCompanionCommandState
 
 // @f4 0x1409ffe50
-namespace ns_lambda_331fc8b9_operator_call {
+namespace ns_CompanionListener_lambda_331fc8b9_operator_call {
 class VisitedItem;
 
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(VisitedItem* item);  // handles one item
 
 // src: reasoned name (one instance of a visitor template). Hands the item to its handler and asks for the next.
-uint32_t lambda_331fc8b9_operator_call(VisitedItem* const& item)
+uint32_t CompanionListener_lambda_331fc8b9_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(item);
     return 1;
 }
-}   // namespace ns_lambda_331fc8b9_operator_call
+}   // namespace ns_CompanionListener_lambda_331fc8b9_operator_call
 
 // @f4 0x1409ffe80
-namespace ns_lambda_edcbb15f_operator_call {
+namespace ns_CompanionListener_lambda_edcbb15f_operator_call {
 class VisitedItem;
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // handles one item
 
 // src: reasoned name (one instance of a visitor template). Hands the item to its handler and asks for the next.
-uint32_t lambda_edcbb15f_operator_call(VisitedItem* const& item)
+uint32_t CompanionListener_lambda_edcbb15f_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(item);
     return 1;
 }
-}   // namespace ns_lambda_edcbb15f_operator_call
+}   // namespace ns_CompanionListener_lambda_edcbb15f_operator_call
 
 // @f4 0x1409ffeb0
-namespace ns_lambda_77fb6308_operator_call {
+namespace ns_CompanionListener_lambda_77fb6308_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -256,24 +256,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_77fb6308_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CompanionListener_lambda_77fb6308_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_77fb6308_operator_call
+}   // namespace ns_CompanionListener_lambda_77fb6308_operator_call
 
 // @f4 0x1409fff30
-namespace ns_lambda_7987a394_operator_call {
+namespace ns_CompanionListener_lambda_7987a394_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -287,24 +287,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_7987a394_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CompanionListener_lambda_7987a394_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_7987a394_operator_call
+}   // namespace ns_CompanionListener_lambda_7987a394_operator_call
 
 // @f4 0x1409fffb0
-namespace ns_lambda_ad8cf89e_operator_call {
+namespace ns_CompanionListener_lambda_ad8cf89e_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -318,24 +318,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_ad8cf89e_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CompanionListener_lambda_ad8cf89e_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_ad8cf89e_operator_call
+}   // namespace ns_CompanionListener_lambda_ad8cf89e_operator_call
 
 // @f4 0x140a00030
-namespace ns_lambda_ea2a1052_operator_call {
+namespace ns_CompanionListener_lambda_ea2a1052_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -349,24 +349,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_23;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSTextureDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_TES_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_ea2a1052_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CompanionListener_lambda_ea2a1052_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_ea2a1052_operator_call
+}   // namespace ns_CompanionListener_lambda_ea2a1052_operator_call
 
 // @f4 0x140a000b0
-namespace ns_lambda_fe98326c_operator_call {
+namespace ns_CompanionListener_lambda_fe98326c_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -380,24 +380,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_16;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_TES(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_fe98326c_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CompanionListener_lambda_fe98326c_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_TES(BSTSingletonSDMBase_pinstanceS_16->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_fe98326c_operator_call
+}   // namespace ns_CompanionListener_lambda_fe98326c_operator_call
 
 // @f4 0x140a00140
-namespace ns_lambda_300d56f4_operator_call {
+namespace ns_CompanionListener_lambda_300d56f4_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -409,27 +409,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_300d56f4_operator_call(void* context, Entry** item)
+bool CompanionListener_lambda_300d56f4_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_300d56f4_operator_call
+}   // namespace ns_CompanionListener_lambda_300d56f4_operator_call
 
 // @f4 0x140a00190
-namespace ns_lambda_300d56f4_helper_func_cdecl {
+namespace ns_CompanionListener_lambda_300d56f4_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -437,51 +437,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_300d56f4_helper_func_cdecl(ManagedObject* const& object)
+bool CompanionListener_lambda_300d56f4_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_300d56f4_helper_func_cdecl
+}   // namespace ns_CompanionListener_lambda_300d56f4_helper_func_cdecl
 
 // @f4 0x140a00210
-namespace ns_lambda_60618188_operator_call {
+namespace ns_CompanionListener_lambda_60618188_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_60618188_operator_call(void*, void** handle)
+bool CompanionListener_lambda_60618188_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_60618188_operator_call
+}   // namespace ns_CompanionListener_lambda_60618188_operator_call
 
 // @f4 0x140a00230
-namespace ns_lambda_60618188_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CompanionListener_lambda_60618188_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_60618188_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+bool CompanionListener_lambda_60618188_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_lambda_60618188_helper_func_cdecl
+}   // namespace ns_CompanionListener_lambda_60618188_helper_func_cdecl
 
 // @f4 0x140a00260
-namespace ns_lambda_8b5f5f1d_operator_call {
+namespace ns_CompanionListener_lambda_8b5f5f1d_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -493,27 +493,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_8b5f5f1d_operator_call(void* context, Entry** item)
+bool CompanionListener_lambda_8b5f5f1d_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_8b5f5f1d_operator_call
+}   // namespace ns_CompanionListener_lambda_8b5f5f1d_operator_call
 
 // @f4 0x140a002b0
-namespace ns_lambda_8b5f5f1d_helper_func_cdecl {
+namespace ns_CompanionListener_lambda_8b5f5f1d_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -521,76 +521,76 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_8b5f5f1d_helper_func_cdecl(ManagedObject* const& object)
+bool CompanionListener_lambda_8b5f5f1d_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_8b5f5f1d_helper_func_cdecl
+}   // namespace ns_CompanionListener_lambda_8b5f5f1d_helper_func_cdecl
 
 // @f4 0x140a00310
-namespace ns_lambda_e1f8f28b_operator_call {
+namespace ns_CompanionListener_lambda_e1f8f28b_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_e1f8f28b_operator_call(void*, void** handle)
+bool CompanionListener_lambda_e1f8f28b_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_e1f8f28b_operator_call
+}   // namespace ns_CompanionListener_lambda_e1f8f28b_operator_call
 
 // @f4 0x140a00330
-namespace ns_lambda_e1f8f28b_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_CompanionListener_lambda_e1f8f28b_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_e1f8f28b_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, object);
+bool CompanionListener_lambda_e1f8f28b_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, object);
     return true;
 }
-}   // namespace ns_lambda_e1f8f28b_helper_func_cdecl
+}   // namespace ns_CompanionListener_lambda_e1f8f28b_helper_func_cdecl
 
 // @f4 0x140a00360
-namespace ns_lambda_8c5f02ce_operator_call {
+namespace ns_CompanionListener_lambda_8c5f02ce_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_8c5f02ce_operator_call(void*, void** handle)
+bool CompanionListener_lambda_8c5f02ce_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_lambda_8c5f02ce_operator_call
+}   // namespace ns_CompanionListener_lambda_8c5f02ce_operator_call
 
 // @f4 0x140a00380
-namespace ns_lambda_8c5f02ce_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_16;
+namespace ns_CompanionListener_lambda_8c5f02ce_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_8c5f02ce_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, object);
+bool CompanionListener_lambda_8c5f02ce_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, object);
     return true;
 }
-}   // namespace ns_lambda_8c5f02ce_helper_func_cdecl
+}   // namespace ns_CompanionListener_lambda_8c5f02ce_helper_func_cdecl
 
 // @f4 0x140a003f0
-namespace ns_lambda_8aeb0580_operator_call {
+namespace ns_CompanionListener_lambda_8aeb0580_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -608,31 +608,31 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_8aeb0580_operator_call(TypeMatcher* matcher, Form** slot)
+int CompanionListener_lambda_8aeb0580_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_8aeb0580_operator_call
+}   // namespace ns_CompanionListener_lambda_8aeb0580_operator_call
 
 // @f4 0x140a00430
-namespace ns_lambda_85167c06_operator_call {
+namespace ns_CompanionListener_lambda_85167c06_operator_call {
 class VisitedItem;
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // handles one item
 
 // src: reasoned name (one instance of a visitor template). Hands the item its holder points at to the handler and
 // asks for the next.
-uint32_t lambda_85167c06_operator_call(VisitedItem* const* const& holder)
+uint32_t CompanionListener_lambda_85167c06_operator_call(VisitedItem* const* const& holder)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*holder);
     return 1;
 }
-}   // namespace ns_lambda_85167c06_operator_call
+}   // namespace ns_CompanionListener_lambda_85167c06_operator_call
 
 // @f4 0x140a00470
-namespace ns_lambda_92deb7ab_operator_call {
+namespace ns_CompanionListener_lambda_92deb7ab_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -650,23 +650,23 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_92deb7ab_operator_call(TypeMatcher* matcher, Form** slot)
+int CompanionListener_lambda_92deb7ab_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_92deb7ab_operator_call
+}   // namespace ns_CompanionListener_lambda_92deb7ab_operator_call
 
 // @f4 0x140a004e0
-namespace ns_Find_CompanionListener {
+namespace ns_Find_CompanionMenuEnabled_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_CompanionListener(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_CompanionMenuEnabled_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
 {
     int32_t index = -1;
     for (uint32_t i = start; i < array->size && index == -1; ++i) {
@@ -676,10 +676,10 @@ int32_t Find_CompanionListener(const PointerArray* array, void* const& item, uin
     }
     return index;
 }
-}   // namespace ns_Find_CompanionListener
+}   // namespace ns_Find_CompanionMenuEnabled_ArrayEqualFunctor
 
 // @f4 0x140a00530
-namespace ns_Find_CompanionListener_2 {
+namespace ns_Find_BSTEventSink_CompanionMenuEnabled {
 struct ListEntry;
 
 struct EntryList
@@ -689,10 +689,10 @@ struct EntryList
     uint32_t allocatorFlags;
     uint32_t count;
 
-    int32_t Find_CompanionListener_2(ListEntry* const& entry) const;
+    int32_t Find_BSTEventSink_CompanionMenuEnabled(ListEntry* const& entry) const;
 };
 
-int32_t EntryList::Find_CompanionListener_2(ListEntry* const& entry) const
+int32_t EntryList::Find_BSTEventSink_CompanionMenuEnabled(ListEntry* const& entry) const
 {
     int32_t foundIndex = -1;
     for (uint32_t index = 0; index < count; ++index)
@@ -708,58 +708,58 @@ int32_t EntryList::Find_CompanionListener_2(ListEntry* const& entry) const
     }
     return foundIndex;
 }
-}   // namespace ns_Find_CompanionListener_2
+}   // namespace ns_Find_BSTEventSink_CompanionMenuEnabled
 
 // @f4 0x140a00580
-namespace ns_BSTSingletonSDM_InitSDM_CompanionListener {
+namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_CompanionMenuEnabled {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
 LazyResult* BSTGlobalEvent_EventSource_CompanionMenuEnabled_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_27;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_123;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CompanionMenuEnabled;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_CompanionListener(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_CompanionMenuEnabled(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_123) {
-        BSTSingletonSDMBase_pinstanceS_123 = BSTGlobalEvent_EventSource_CompanionMenuEnabled_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_27, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled = BSTGlobalEvent_EventSource_CompanionMenuEnabled_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CompanionMenuEnabled, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_CompanionListener
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_CompanionMenuEnabled
 
 // @f4 0x140a005b0
-namespace ns_BSTSingletonSDMBase_InitSDM_CompanionListener {
+namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_CompanionMenuEnabled {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
 LazyResult* BSTGlobalEvent_EventSource_CompanionMenuEnabled_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_27;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_123;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CompanionMenuEnabled;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_CompanionListener(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_EventSource_CompanionMenuEnabled(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_123) {
-        BSTSingletonSDMBase_pinstanceS_123 = BSTGlobalEvent_EventSource_CompanionMenuEnabled_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_27, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled = BSTGlobalEvent_EventSource_CompanionMenuEnabled_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CompanionMenuEnabled, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_CompanionListener
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_CompanionMenuEnabled
 
 // @f4 0x140a005e0
-namespace ns_IsInArray_CompanionListener {
+namespace ns_IsInArray_CompanionMenuEnabled_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_CompanionListener(const PointerArray* array, void* const& item)
+bool IsInArray_CompanionMenuEnabled_ArrayEqualFunctor(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -769,16 +769,16 @@ bool IsInArray_CompanionListener(const PointerArray* array, void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_CompanionListener
+}   // namespace ns_IsInArray_CompanionMenuEnabled_ArrayEqualFunctor
 
 // @f4 0x140a00640
-namespace ns_IsInArray_CompanionListener_2 {
+namespace ns_IsInArray_BSTEventSink_CompanionMenuEnabled {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_CompanionListener_2(const PointerArray* array, void* const& item)
+bool IsInArray_BSTEventSink_CompanionMenuEnabled(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -788,22 +788,22 @@ bool IsInArray_CompanionListener_2(const PointerArray* array, void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_CompanionListener_2
+}   // namespace ns_IsInArray_BSTEventSink_CompanionMenuEnabled
 
 // @f4 0x140a006a0
 namespace ns_BSTGlobalEvent_Notify_CompanionMenuEnabled {
 // 0x140a006a0: lazy singleton accessor; stand-ins bind data by DAT_ symbols (L1/L10).
-extern "C" void* BSTSingletonSDMBase_pinstanceS_123;
-extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_27;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_8;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled;
+extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CompanionMenuEnabled;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern "C" void* BSTGlobalEvent_EventSource_CompanionMenuEnabled_ctor(void*, void*);
 extern "C" void BSTEventSource_CompanionMenuEnabled_Notify(void*, void*);
 
 void BSTGlobalEvent_Notify_CompanionMenuEnabled(void* self) {
-    void* p = BSTSingletonSDMBase_pinstanceS_123;
+    void* p = BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled;
     if (!p) {
-        p = BSTGlobalEvent_EventSource_CompanionMenuEnabled_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_27, (char*)BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_123 = p;
+        p = BSTGlobalEvent_EventSource_CompanionMenuEnabled_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CompanionMenuEnabled, (char*)BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled = p;
     }
     BSTEventSource_CompanionMenuEnabled_Notify((char*)p + 0x10, self);
 }
@@ -952,9 +952,9 @@ namespace ns_BSTGlobalEvent_EventSource_CompanionMenuEnabled_dtor {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 // The event source's singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_123;
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled;
 
-struct EventSource140a00a70 {
+struct LocalEventSource {
     const void* const* vftable;  // 00
     char pad08[8];
     char source[0x50];           // 10
@@ -965,11 +965,11 @@ struct EventSource140a00a70 {
 void BSTEventSource_CompanionMenuEnabled_dtor(void* source);
 
 // BSTGlobalEvent::EventSource<...> destructor: destroy the source, become a KillSDMEvent sink, clear the singleton.
-void EventSource140a00a70::BSTGlobalEvent_EventSource_CompanionMenuEnabled_dtor()
+void LocalEventSource::BSTGlobalEvent_EventSource_CompanionMenuEnabled_dtor()
 {
     BSTEventSource_CompanionMenuEnabled_dtor(source);
     vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_123 = NULL;
+    BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled = NULL;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_CompanionMenuEnabled_dtor
 
@@ -985,25 +985,25 @@ void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // The event source's singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_123;
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled;
 
-struct EventSource140a00b00 {
+struct LocalEventSource {
     const void* const* vftable;  // 00
     char pad08[8];
     char source[0x50];           // 10 (BSTEventSource)
 
-    EventSource140a00b00* BSTGlobalEvent_EventSource_CompanionMenuEnabled_scalar_deleting_dtor(uint32_t flags);
+    LocalEventSource* BSTGlobalEvent_EventSource_CompanionMenuEnabled_scalar_deleting_dtor(uint32_t flags);
 };
 // BSTEventSource destructor.
 void BSTEventSource_CompanionMenuEnabled_dtor(void* source);
 
 // src: RTTI - BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExperienceMeterDisplayEvent> >, virtual function
 // slot 0: scalar deleting destructor; clears the singleton.
-EventSource140a00b00* EventSource140a00b00::BSTGlobalEvent_EventSource_CompanionMenuEnabled_scalar_deleting_dtor(uint32_t flags)
+LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_CompanionMenuEnabled_scalar_deleting_dtor(uint32_t flags)
 {
     BSTEventSource_CompanionMenuEnabled_dtor(source);
     vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_123 = NULL;
+    BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled = NULL;
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1040,20 +1040,20 @@ uint32_t BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_Add(Po
 }   // namespace ns_BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_Add
 
 // @f4 0x140a00bd0
-namespace ns_BSTArray_AddUninitialized_CompanionListener {
+namespace ns_BSTArray_AddUninitialized_BSTEventSink_CompanionMenuEnabled {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
 // through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_CompanionListener(PointerArray* array)
+uint32_t BSTArray_AddUninitialized_CompanionMenuEnabled(PointerArray* array)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     return array->AddUninitialized(functor, capacity, sizeof(void*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_CompanionListener
+}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_CompanionMenuEnabled
 
 // @f4 0x140a00c10
 namespace ns_BSTValueEventSource_CompanionMenuEnabled_BroadcastEvent {
@@ -1123,18 +1123,18 @@ struct EventRegistry
     uint8_t sinks;
 };
 
-extern GlobalEventSource* BSTSingletonSDMBase_pinstanceS_123;
-extern GlobalEventSource BSTSingletonSDMOpStaticBuffer_cBuffer_27;
-extern EventRegistry* BSTSingletonSDMBase_pinstanceS_8;
+extern GlobalEventSource* BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled;
+extern GlobalEventSource BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CompanionMenuEnabled;
+extern EventRegistry* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 GlobalEventSource* BSTGlobalEvent_EventSource_CompanionMenuEnabled_ctor(GlobalEventSource* source, void* sinks);
 void BSTEventSource_CompanionMenuEnabled_Notify(EventSource* source, const StateChange& change);
 
 inline GlobalEventSource* GetEventSource()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_123)
-        BSTSingletonSDMBase_pinstanceS_123 = BSTGlobalEvent_EventSource_CompanionMenuEnabled_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_27, &BSTSingletonSDMBase_pinstanceS_8->sinks);
-    return BSTSingletonSDMBase_pinstanceS_123;
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled)
+        BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled = BSTGlobalEvent_EventSource_CompanionMenuEnabled_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CompanionMenuEnabled, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->sinks);
+    return BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled;
 }
 
 struct StatePublisher
@@ -1187,14 +1187,14 @@ void BSTEventSinkCompanionMenuEnabledPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140a00d60
-namespace ns_BSTSingletonSDM_KillSDM_CompanionListener {
+namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_CompanionMenuEnabled {
 // BSTGlobalEvent::EventSource<CompanionMenuEnabled>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceCompanionMenuEnabled {
 public:
     virtual ~BSTGlobalEvent_EventSourceCompanionMenuEnabled();
 };
 
-extern BSTGlobalEvent_EventSourceCompanionMenuEnabled* BSTSingletonSDMBase_pinstanceS_123_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceCompanionMenuEnabled* BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<CompanionMenuEnabled>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceCompanionMenuEnabledSingleton {
@@ -1205,22 +1205,22 @@ struct BSTGlobalEvent_EventSourceCompanionMenuEnabledSingleton {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceCompanionMenuEnabledSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_123_global) {
-        BSTSingletonSDMBase_pinstanceS_123_global->~BSTGlobalEvent_EventSourceCompanionMenuEnabled();
-        BSTSingletonSDMBase_pinstanceS_123_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled_global) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled_global->~BSTGlobalEvent_EventSourceCompanionMenuEnabled();
+        BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_CompanionListener
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_CompanionMenuEnabled
 
 // @f4 0x140a00d90
-namespace ns_BSTSingletonSDMBase_KillSDM_CompanionListener {
+namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_CompanionMenuEnabled {
 // BSTGlobalEvent::EventSource<CompanionMenuEnabled>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceCompanionMenuEnabled {
 public:
     virtual ~BSTGlobalEvent_EventSourceCompanionMenuEnabled();
 };
 
-extern BSTGlobalEvent_EventSourceCompanionMenuEnabled* BSTSingletonSDMBase_pinstanceS_123_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceCompanionMenuEnabled* BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<CompanionMenuEnabled>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<CompanionMenuEnabled>>>>
 struct BSTGlobalEvent_EventSourceCompanionMenuEnabledSDMBase {
@@ -1231,26 +1231,26 @@ struct BSTGlobalEvent_EventSourceCompanionMenuEnabledSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceCompanionMenuEnabledSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_123_global) {
-        BSTSingletonSDMBase_pinstanceS_123_global->~BSTGlobalEvent_EventSourceCompanionMenuEnabled();
-        BSTSingletonSDMBase_pinstanceS_123_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled_global) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled_global->~BSTGlobalEvent_EventSourceCompanionMenuEnabled();
+        BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_CompanionListener
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_CompanionMenuEnabled
 
 // @f4 0x140a00dc0
-namespace ns_BSTArray_MoveItems_CompanionListener {
+namespace ns_BSTArray_MoveItems_BSTEventSink_CompanionMenuEnabled {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
 // destIndex inside the block.
-void BSTArray_MoveItems_CompanionListener(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_CompanionMenuEnabled(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
 {
     array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(void*));
 }
-}   // namespace ns_BSTArray_MoveItems_CompanionListener
+}   // namespace ns_BSTArray_MoveItems_BSTEventSink_CompanionMenuEnabled
 
 // @f4 0x140a00df0
 namespace ns_BSTEventSource_CompanionMenuEnabled_Notify {
@@ -1455,7 +1455,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<CompanionMenuEnabled >* BSTSingletonSDMBase_pinstanceS_123;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<CompanionMenuEnabled >* BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -1463,17 +1463,17 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<CompanionMenuEnabled >::Process
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_123) {
-        BSTSingletonSDMBase_pinstanceS_123->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_123 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_CompanionMenuEnabled_ProcessEvent
 
 // @f4 0x140a011b0
-namespace ns_BSTArray_RemoveFast_CompanionListener {
-void BSTArray_RemoveFast_CompanionListener(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTEventSink_CompanionMenuEnabled {
+void BSTArray_RemoveFast_BSTEventSink_CompanionMenuEnabled(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -1486,7 +1486,7 @@ void BSTArray_RemoveFast_CompanionListener(void* storage, uint32_t first, uint32
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_CompanionListener
+}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_CompanionMenuEnabled
 
 // @f4 0x140a01280
 namespace ns_BSTValueEventSource_CompanionMenuEnabled_SetValueIfDifferent {
@@ -1609,70 +1609,70 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_CompanionListener
 
 // @f4 0x142a775e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CompanionListener {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CompanionListener {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CompanionListener;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CompanionListener()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CompanionListener()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CompanionListener);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CompanionListener
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CompanionListener
 
 // @f4 0x142a775f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CompanionListener {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_2;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CompanionListener;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CompanionListener()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_2);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CompanionListener);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CompanionListener
 
 // @f4 0x142a77600
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_CompanionListener {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_3;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_CompanionListener;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_CompanionListener()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_3);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_CompanionListener);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_CompanionListener
 
 // @f4 0x142a77610
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_4 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CompanionListener {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_4;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CompanionListener;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CompanionListener()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_4);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CompanionListener);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CompanionListener
 
 // @f4 0x142a77620
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_5 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_CompanionListener {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_5;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_CompanionListener;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_CompanionListener()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_5);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_CompanionListener);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_CompanionListener
 
 // @f4 0x142a77630
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_6 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_CompanionListener {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_6;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_CompanionListener;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_6()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_CompanionListener()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_6);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_CompanionListener);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_CompanionListener
 
 // @f4 0x142a77640
 namespace ns_init_DEG_15_CompanionListener {
@@ -1700,11 +1700,11 @@ void init_DEG_1_CompanionListener()
 // @f4 0x142a77680
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CompanionListener {
 extern unsigned char EmptyIdentifierSC_CompanionListener[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_CompanionListener()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_CompanionListener, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CompanionListener, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CompanionListener
 
@@ -1808,12 +1808,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -1825,55 +1825,55 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CompanionListener
 
 // @f4 0x142bc7a90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CompanionListener {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CompanionListener()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CompanionListener
 
 // @f4 0x142bc7aa0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CompanionListener {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CompanionListener()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CompanionListener
 
 // @f4 0x142bc7ab0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_CompanionListener {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_CompanionListener()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_CompanionListener
 
 // @f4 0x142bc7ac0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CompanionListener {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CompanionListener()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CompanionListener
 
 // @f4 0x142bc7ad0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_CompanionListener {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_CompanionListener()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_CompanionListener
 
 // @f4 0x142bc7ae0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_CompanionListener {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_CompanionListener()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CompanionListener_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_CompanionListener

@@ -5,15 +5,15 @@
 #include <stdint.h>
 
 // @f4 0x14296e990
-namespace ns_BSSHA1_Value_ctor_void_u_int64 {
+namespace ns_BSSHA1_Value_ctor_uint64 {
 void BSSHA1_Generate(void* apThis);
 
-void* BSSHA1_Value_ctor_void_u_int64(void* apThis)
+void* BSSHA1_Value_ctor_uint64(void* apThis)
 {
 	BSSHA1_Generate(apThis);
 	return apThis;
 }
-}   // namespace ns_BSSHA1_Value_ctor_void_u_int64
+}   // namespace ns_BSSHA1_Value_ctor_uint64
 
 // @f4 0x14296e9b0
 namespace ns_BSSHA1_Generate {

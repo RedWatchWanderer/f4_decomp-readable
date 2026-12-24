@@ -6,7 +6,7 @@
 #include <process.h>
 
 // @f4 0x14291c0a0
-namespace ns_Umbra_Semaphore_ctor_Umbra_String_int_int {
+namespace ns_Umbra_Semaphore_ctor_String {
 void* AllocateDefaultAlignedBytes(size_t size);
 
 namespace Umbra
@@ -55,10 +55,10 @@ Semaphore::Semaphore(const String& name, int initialCount, int maxCount)
     m_imp = new SemaphoreImp(name, initialCount, maxCount);
 }
 }
-}   // namespace ns_Umbra_Semaphore_ctor_Umbra_String_int_int
+}   // namespace ns_Umbra_Semaphore_ctor_String
 
 // @f4 0x14291c130
-namespace ns_Umbra_Semaphore_ctor_int_int {
+namespace ns_Umbra_Semaphore_ctor {
 extern "C" void* operator_new(uint64_t size);
 extern "C" __declspec(dllimport) void* __stdcall CreateSemaphoreA(void* attrs, long initial, long max, const char* name);
 
@@ -77,11 +77,11 @@ extern "C" SemaphoreHolder** Umbra_Semaphore_ctor(SemaphoreHolder** out, long in
     }
     return out;
 }
-}   // namespace ns_Umbra_Semaphore_ctor_int_int
+}   // namespace ns_Umbra_Semaphore_ctor
 
 // @f4 0x14291c350
 namespace ns_Umbra_Semaphore_dtor {
-void operator_delete_void(void* memory);
+void operator_delete_BGSAIWorldLocation(void* memory);
 
 // Closes and frees the held handle block, then clears the holder.
 void Umbra_Semaphore_dtor(HANDLE** holder)
@@ -90,7 +90,7 @@ void Umbra_Semaphore_dtor(HANDLE** holder)
     if (handle) {
         CloseHandle(*handle);
         *handle = 0;
-        operator_delete_void(handle);
+        operator_delete_BGSAIWorldLocation(handle);
     }
     *holder = 0;
 }

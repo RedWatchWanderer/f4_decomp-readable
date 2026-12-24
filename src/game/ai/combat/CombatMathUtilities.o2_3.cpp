@@ -1,49 +1,133 @@
 // Functions of game/ai/combat/CombatMathUtilities in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include <math.h>
 #include "BSTArray.h"
-#include <intrin.h>
+#include "BSSpinLock.h"
+#include <xmmintrin.h>
 
-// @f4 0x1409abd70
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_153 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_7;
+// @f4 0x14099c190
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_AABB_6 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_6();
 
-struct _1409abd70_Vec3 {
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_AABB_6(void)
+{
+    CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_6();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_AABB_6
+
+// @f4 0x14099c1a0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Box_6 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_6();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Box_6(void)
+{
+    CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_6();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Box_6
+
+// @f4 0x14099c1b0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Capsule_6 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_6();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Capsule_6(void)
+{
+    CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_6();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Capsule_6
+
+// @f4 0x14099c1c0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Cone_6 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_6();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Cone_6(void)
+{
+    CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_6();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Cone_6
+
+// @f4 0x14099c1d0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_HalfSpace_6 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_6();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_HalfSpace_6(void)
+{
+    CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_6();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_HalfSpace_6
+
+// @f4 0x14099c1e0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_6 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_SweptShape_Point_6();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_6(void)
+{
+    CombatMathUtilities_CalculateDistance_SweptShape_Point_6();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_6
+
+// @f4 0x14099c1f0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Sphere_6 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Point_Sphere_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Sphere_6(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Point_Sphere_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Sphere_6
+
+// @f4 0x14099c200
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_4 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Sphere_address;
+
+struct _14099c200_Vec3 {
     float x;
     float y;
     float z;
 };
 
-struct _1409abd70_InnerA {
+struct _14099c200_InnerA {
     uint32_t u04;
     float f08;
     float f0c;
     float f10;
     float f14;
-    float f18;
-    float f1c;
-    _1409abd70_Vec3 pos;
+    _14099c200_Vec3 pos;
 };
 
-struct _1409abd70_InnerB {
+struct _14099c200_InnerB {
     uint32_t u00;
-    uint8_t pad04[44];
-    _1409abd70_Vec3 pos;
+    uint8_t pad04[0x10];
+    _14099c200_Vec3 pos;
 };
 
-struct _1409abd70_ShapeA {
+struct _14099c200_ShapeA {
     uint8_t pad00[3];
     int8_t flags;
-    _1409abd70_InnerA inner;
+    _14099c200_InnerA inner;
 };
 
-struct _1409abd70_ShapeB {
+struct _14099c200_ShapeB {
     uint8_t pad00[3];
     int8_t flags;
-    _1409abd70_InnerB inner;
+    _14099c200_InnerB inner;
 };
 
-struct _1409abd70_Query {
+struct _14099c200_Query {
     uint16_t u00;
     uint8_t u02;
     uint8_t u03;
@@ -52,88 +136,82 @@ struct _1409abd70_Query {
     float f0c;
     float f10;
     float f14;
-    float f18;
-    float f1c;
-    _1409abd70_Vec3 pos;
+    _14099c200_Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_159(_1409abd70_Query* q, const _1409abd70_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_138(const _1409abd70_ShapeA* a, const _1409abd70_ShapeB* b);
+extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Sphere_2(_14099c200_Query* q, const _14099c200_InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_2(const _14099c200_ShapeA* a, const _14099c200_ShapeB* b);
 
-inline bool IsPairFlagSet(int8_t f) {
+inline bool IsPairFlagSet_14099c200(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
 }
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409abd70_ShapeA* a, const _1409abd70_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+uint64_t DispatchRelativeShapeQuery_14099c200(const _14099c200_ShapeA* a, const _14099c200_ShapeB* b) {
+    if (IsPairFlagSet_14099c200(a->flags) && IsPairFlagSet_14099c200(b->flags)) {
         float f08 = a->inner.f08;
         float f0c = a->inner.f0c;
-        _1409abd70_Vec3 diff;
+        _14099c200_Vec3 diff;
         diff.x = a->inner.pos.x - b->inner.pos.x;
         diff.y = a->inner.pos.y - b->inner.pos.y;
         diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409abd70_Query q;
+        _14099c200_Query q;
         q.u03 = 0;
         q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_7;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_address;
         q.u04 = a->inner.u04;
         q.f08 = f08;
         q.f0c = f0c;
         q.f10 = a->inner.f10;
         q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_159(&q, &b->inner);
+        return CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Sphere_2(&q, &b->inner);
     }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_138(a, b);
+    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_2(a, b);
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_153
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_4
 
-// @f4 0x1409abe40
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_154 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_7;
+// @f4 0x14099c2c0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_AABB_4 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Sphere_address;
 
-struct _1409abe40_Vec3 {
+struct _14099c2c0_Vec3 {
     float x;
     float y;
     float z;
 };
 
-struct _1409abe40_InnerA {
+struct _14099c2c0_InnerA {
     uint32_t u04;
     float f08;
     float f0c;
     float f10;
     float f14;
-    float f18;
-    float f1c;
-    _1409abe40_Vec3 pos;
+    _14099c2c0_Vec3 pos;
 };
 
-struct _1409abe40_InnerB {
+struct _14099c2c0_InnerB {
     uint32_t u00;
-    uint8_t pad04[28];
-    _1409abe40_Vec3 pos;
+    uint8_t pad04[40];
+    _14099c2c0_Vec3 pos;
 };
 
-struct _1409abe40_ShapeA {
+struct _14099c2c0_ShapeA {
     uint8_t pad00[3];
     int8_t flags;
-    _1409abe40_InnerA inner;
+    _14099c2c0_InnerA inner;
 };
 
-struct _1409abe40_ShapeB {
+struct _14099c2c0_ShapeB {
     uint8_t pad00[3];
     int8_t flags;
-    _1409abe40_InnerB inner;
+    _14099c2c0_InnerB inner;
 };
 
-struct _1409abe40_Query {
+struct _14099c2c0_Query {
     uint16_t u00;
     uint8_t u02;
     uint8_t u03;
@@ -142,179 +220,83 @@ struct _1409abe40_Query {
     float f0c;
     float f10;
     float f14;
-    float f18;
-    float f1c;
-    _1409abe40_Vec3 pos;
+    _14099c2c0_Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_160(_1409abe40_Query* q, const _1409abe40_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_139(const _1409abe40_ShapeA* a, const _1409abe40_ShapeB* b);
+extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_AABB_5(_14099c2c0_Query* q, const _14099c2c0_InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_AABB(const _14099c2c0_ShapeA* a, const _14099c2c0_ShapeB* b);
 
-inline bool IsPairFlagSet(int8_t f) {
+inline bool IsPairFlagSet_14099c2c0(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
 }
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409abe40_ShapeA* a, const _1409abe40_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+uint64_t DispatchRelativeShapeQuery_14099c2c0(const _14099c2c0_ShapeA* a, const _14099c2c0_ShapeB* b) {
+    if (IsPairFlagSet_14099c2c0(a->flags) && IsPairFlagSet_14099c2c0(b->flags)) {
         float f08 = a->inner.f08;
         float f0c = a->inner.f0c;
-        _1409abe40_Vec3 diff;
+        _14099c2c0_Vec3 diff;
         diff.x = a->inner.pos.x - b->inner.pos.x;
         diff.y = a->inner.pos.y - b->inner.pos.y;
         diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409abe40_Query q;
+        _14099c2c0_Query q;
         q.u03 = 0;
         q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_7;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_address;
         q.u04 = a->inner.u04;
         q.f08 = f08;
         q.f0c = f0c;
         q.f10 = a->inner.f10;
         q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_160(&q, &b->inner);
+        return CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_AABB_5(&q, &b->inner);
     }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_139(a, b);
+    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_AABB(a, b);
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_154
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_AABB_4
 
-// @f4 0x1409abf10
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_155 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_7;
+// @f4 0x14099c380
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Box_4 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Sphere_address;
 
-struct _1409abf10_Vec3 {
+struct _14099c380_Vec3 {
     float x;
     float y;
     float z;
 };
 
-struct _1409abf10_InnerA {
+struct _14099c380_InnerA {
     uint32_t u04;
     float f08;
     float f0c;
     float f10;
     float f14;
-    float f18;
-    float f1c;
-    _1409abf10_Vec3 pos;
+    _14099c380_Vec3 pos;
 };
 
-struct _1409abf10_InnerB {
+struct _14099c380_InnerB {
     uint32_t u00;
-    uint8_t pad04[32];
-    _1409abf10_Vec3 pos;
+    uint8_t pad04[124];
+    _14099c380_Vec3 pos;
 };
 
-struct _1409abf10_ShapeA {
+struct _14099c380_ShapeA {
     uint8_t pad00[3];
     int8_t flags;
-    _1409abf10_InnerA inner;
+    _14099c380_InnerA inner;
 };
 
-struct _1409abf10_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409abf10_InnerB inner;
-};
-
-struct _1409abf10_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    _1409abf10_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_161(_1409abf10_Query* q, const _1409abf10_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_140(const _1409abf10_ShapeA* a, const _1409abf10_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409abf10_ShapeA* a, const _1409abf10_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
-        _1409abf10_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409abf10_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_7;
-        q.u04 = a->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_161(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_140(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_155
-
-// @f4 0x1409abfe0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_156 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_7;
-
-struct _1409abfe0_Vec3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct _1409abfe0_InnerA {
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    _1409abfe0_Vec3 pos;
-};
-
-struct _1409abfe0_InnerB {
-    uint32_t u00;
-    uint8_t pad04[92];
-    _1409abfe0_Vec3 pos;
-};
-
-struct _1409abfe0_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409abfe0_InnerA inner;
-};
-
-struct _1409abfe0_ShapeB {
+struct _14099c380_ShapeB {
     uint8_t pad00[3];
     int8_t flags;
     uint8_t pad04[12];
-    _1409abfe0_InnerB inner;
+    _14099c380_InnerB inner;
 };
 
-struct _1409abfe0_Query {
+struct _14099c380_Query {
     uint16_t u00;
     uint8_t u02;
     uint8_t u03;
@@ -323,2248 +305,14104 @@ struct _1409abfe0_Query {
     float f0c;
     float f10;
     float f14;
-    float f18;
-    float f1c;
-    _1409abfe0_Vec3 pos;
+    _14099c380_Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_147(_1409abfe0_Query* q, const _1409abfe0_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_141(const _1409abfe0_ShapeA* a, const _1409abfe0_ShapeB* b);
+extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Box_5(_14099c380_Query* q, const _14099c380_InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Box(const _14099c380_ShapeA* a, const _14099c380_ShapeB* b);
 
-inline bool IsPairFlagSet(int8_t f) {
+inline bool IsPairFlagSet_14099c380(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
 }
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409abfe0_ShapeA* a, const _1409abfe0_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+uint64_t DispatchRelativeShapeQuery_14099c380(const _14099c380_ShapeA* a, const _14099c380_ShapeB* b) {
+    if (IsPairFlagSet_14099c380(a->flags) && IsPairFlagSet_14099c380(b->flags)) {
         float f08 = a->inner.f08;
         float f0c = a->inner.f0c;
-        _1409abfe0_Vec3 diff;
+        _14099c380_Vec3 diff;
         diff.x = a->inner.pos.x - b->inner.pos.x;
         diff.y = a->inner.pos.y - b->inner.pos.y;
         diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409abfe0_Query q;
+        _14099c380_Query q;
         q.u03 = 0;
         q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_7;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_address;
         q.u04 = a->inner.u04;
         q.f08 = f08;
         q.f0c = f0c;
         q.f10 = a->inner.f10;
         q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_CombatMathUtilities_147(&q, &b->inner);
+        return CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Box_5(&q, &b->inner);
     }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_141(a, b);
+    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Box(a, b);
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_156
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Box_4
 
-// @f4 0x1409ae0e0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_203 {
-extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
-extern uint8_t CombatMathUtilities_ShapeT_uiShapeType_5;
+// @f4 0x14099c440
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Capsule_4 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Sphere_address;
 
+struct _14099c440_Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct _14099c440_InnerA {
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    _14099c440_Vec3 pos;
+};
+
+struct _14099c440_InnerB {
+    uint32_t u00;
+    uint8_t pad04[48];
+    _14099c440_Vec3 pos;
+};
+
+struct _14099c440_ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    _14099c440_InnerA inner;
+};
+
+struct _14099c440_ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    _14099c440_InnerB inner;
+};
+
+struct _14099c440_Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    _14099c440_Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Capsule_5(_14099c440_Query* q, const _14099c440_InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Capsule(const _14099c440_ShapeA* a, const _14099c440_ShapeB* b);
+
+inline bool IsPairFlagSet_14099c440(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery_14099c440(const _14099c440_ShapeA* a, const _14099c440_ShapeB* b) {
+    if (IsPairFlagSet_14099c440(a->flags) && IsPairFlagSet_14099c440(b->flags)) {
+        float f08 = a->inner.f08;
+        float f0c = a->inner.f0c;
+        _14099c440_Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        _14099c440_Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_address;
+        q.u04 = a->inner.u04;
+        q.f08 = f08;
+        q.f0c = f0c;
+        q.f10 = a->inner.f10;
+        q.f14 = a->inner.f14;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Capsule_5(&q, &b->inner);
+    }
+    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Capsule(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Capsule_4
+
+// @f4 0x14099c500
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Cone_4 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Sphere_address;
+
+struct _14099c500_Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct _14099c500_InnerA {
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    _14099c500_Vec3 pos;
+};
+
+struct _14099c500_InnerB {
+    uint32_t u00;
+    uint8_t pad04[52];
+    _14099c500_Vec3 pos;
+};
+
+struct _14099c500_ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    _14099c500_InnerA inner;
+};
+
+struct _14099c500_ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    _14099c500_InnerB inner;
+};
+
+struct _14099c500_Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    _14099c500_Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Cone_5(_14099c500_Query* q, const _14099c500_InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Cone(const _14099c500_ShapeA* a, const _14099c500_ShapeB* b);
+
+inline bool IsPairFlagSet_14099c500(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery_14099c500(const _14099c500_ShapeA* a, const _14099c500_ShapeB* b) {
+    if (IsPairFlagSet_14099c500(a->flags) && IsPairFlagSet_14099c500(b->flags)) {
+        float f08 = a->inner.f08;
+        float f0c = a->inner.f0c;
+        _14099c500_Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        _14099c500_Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_address;
+        q.u04 = a->inner.u04;
+        q.f08 = f08;
+        q.f0c = f0c;
+        q.f10 = a->inner.f10;
+        q.f14 = a->inner.f14;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Cone_5(&q, &b->inner);
+    }
+    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Cone(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Cone_4
+
+// @f4 0x14099c5c0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_HalfSpace_4 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Sphere_address;
+
+struct _14099c5c0_Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct _14099c5c0_InnerA {
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    _14099c5c0_Vec3 pos;
+};
+
+struct _14099c5c0_InnerB {
+    uint32_t u00;
+    uint8_t pad04[44];
+    _14099c5c0_Vec3 pos;
+};
+
+struct _14099c5c0_ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    _14099c5c0_InnerA inner;
+};
+
+struct _14099c5c0_ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    _14099c5c0_InnerB inner;
+};
+
+struct _14099c5c0_Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    _14099c5c0_Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_HalfSpace_5(_14099c5c0_Query* q, const _14099c5c0_InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_HalfSpace(const _14099c5c0_ShapeA* a, const _14099c5c0_ShapeB* b);
+
+inline bool IsPairFlagSet_14099c5c0(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery_14099c5c0(const _14099c5c0_ShapeA* a, const _14099c5c0_ShapeB* b) {
+    if (IsPairFlagSet_14099c5c0(a->flags) && IsPairFlagSet_14099c5c0(b->flags)) {
+        float f08 = a->inner.f08;
+        float f0c = a->inner.f0c;
+        _14099c5c0_Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        _14099c5c0_Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_address;
+        q.u04 = a->inner.u04;
+        q.f08 = f08;
+        q.f0c = f0c;
+        q.f10 = a->inner.f10;
+        q.f14 = a->inner.f14;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_HalfSpace_5(&q, &b->inner);
+    }
+    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_HalfSpace(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_HalfSpace_4
+
+// @f4 0x14099c680
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Point_4 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Sphere_address;
+
+struct _14099c680_Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct _14099c680_InnerA {
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    _14099c680_Vec3 pos;
+};
+
+struct _14099c680_InnerB {
+    uint32_t u00;
+    uint8_t pad04[28];
+    _14099c680_Vec3 pos;
+};
+
+struct _14099c680_ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    _14099c680_InnerA inner;
+};
+
+struct _14099c680_ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    _14099c680_InnerB inner;
+};
+
+struct _14099c680_Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    _14099c680_Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Point_5(_14099c680_Query* q, const _14099c680_InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Point(const _14099c680_ShapeA* a, const _14099c680_ShapeB* b);
+
+inline bool IsPairFlagSet_14099c680(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery_14099c680(const _14099c680_ShapeA* a, const _14099c680_ShapeB* b) {
+    if (IsPairFlagSet_14099c680(a->flags) && IsPairFlagSet_14099c680(b->flags)) {
+        float f08 = a->inner.f08;
+        float f0c = a->inner.f0c;
+        _14099c680_Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        _14099c680_Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_address;
+        q.u04 = a->inner.u04;
+        q.f08 = f08;
+        q.f0c = f0c;
+        q.f10 = a->inner.f10;
+        q.f14 = a->inner.f14;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Point_5(&q, &b->inner);
+    }
+    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Point(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Point_4
+
+// @f4 0x14099c740
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_5 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Sphere_address;
+
+struct _14099c740_Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct _14099c740_InnerA {
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    _14099c740_Vec3 pos;
+};
+
+struct _14099c740_InnerB {
+    uint32_t u00;
+    uint8_t pad04[32];
+    _14099c740_Vec3 pos;
+};
+
+struct _14099c740_ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    _14099c740_InnerA inner;
+};
+
+struct _14099c740_ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    _14099c740_InnerB inner;
+};
+
+struct _14099c740_Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    _14099c740_Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_4(_14099c740_Query* q, const _14099c740_InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_3(const _14099c740_ShapeA* a, const _14099c740_ShapeB* b);
+
+inline bool IsPairFlagSet_14099c740(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery_14099c740(const _14099c740_ShapeA* a, const _14099c740_ShapeB* b) {
+    if (IsPairFlagSet_14099c740(a->flags) && IsPairFlagSet_14099c740(b->flags)) {
+        float f08 = a->inner.f08;
+        float f0c = a->inner.f0c;
+        _14099c740_Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        _14099c740_Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_address;
+        q.u04 = a->inner.u04;
+        q.f08 = f08;
+        q.f0c = f0c;
+        q.f10 = a->inner.f10;
+        q.f14 = a->inner.f14;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_4(&q, &b->inner);
+    }
+    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_3(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_5
+
+// @f4 0x14099c800
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_AABB_5 {
+class NiPoint3 {
+public:
+  float x, y, z;
+  NiPoint3 &operator=(const NiPoint3 &p) {
+    x = p.x;
+    y = p.y;
+    z = p.z;
+    return *this;
+  }
+  NiPoint3() {}
+  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
+  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
+  NiPoint3 operator+(const NiPoint3 &v) const {
+    return NiPoint3(x + v.x, y + v.y, z + v.z);
+  }
+  NiPoint3 operator-(const NiPoint3 &v) const {
+    return NiPoint3(x - v.x, y - v.y, z - v.z);
+  }
+  float LengthSquared() const { return x * x + y * y + z * z; }
+};
+extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+namespace CombatMathUtilities {
+
+class Shape {
+public:
+    unsigned short type;
+    unsigned char category;
+    signed char flags;
+    Shape() : type(0), category(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), flags(0) {}
+    bool HasFlag(unsigned index) const { return ((unsigned(flags) >> index) & 1) != 0; }
+};
+struct Segment {
+  NiPoint3 start, direction;
+  float lengthSquared;
+  Segment(const NiPoint3 &from, const NiPoint3 &to)
+      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+};
+class Sphere : public Shape {
+public:
+  NiPoint3 center;
+  float radius;
+};
+class Capsule : public Shape {
+public:
+  Segment axis;
+  float radius;
+  Capsule(const Sphere& sphere, const NiPoint3& displacement)
+      : axis(sphere.center, sphere.center + displacement), radius(sphere.radius) {}
+
+};
+template<class T> class SweptShape : public Shape {
+public:
+  T baseShape;
+  NiPoint3 sweep;
+  SweptShape(const SweptShape& original, const NiPoint3& displacement)
+      : Shape(original), baseShape(original.baseShape), sweep(displacement) {}
+};
+class AABB : public Shape {
+    NiPoint3 minimum, maximum;
+};
+template<class A, class B> class CalculateDistanceDispatcher {
+public:
+    static float CalculateDistance(const Shape&, const Shape&);
+};
+typedef SweptShape<Sphere> SweptSphere;
+typedef SweptShape<AABB> SweptAABB;
+extern float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_AABB_2(const SweptSphere&, const SweptAABB&);
+extern float CombatMathUtilities_CalculateDistance_Capsule_AABB(const Capsule&, const AABB&);
+
+template<>
+// src: PC_PDB_2019 0x14099c800
+float CalculateDistanceDispatcher<SweptSphere, SweptAABB>::CalculateDistance(
+    const Shape& arShape1, const Shape& arShape2)
+{
+    const SweptSphere& first = static_cast<const SweptSphere&>(arShape1);
+    const SweptAABB& second = static_cast<const SweptAABB&>(arShape2);
+    if (first.HasFlag(1) && second.HasFlag(1)) {
+        SweptSphere relative(first, first.sweep - second.sweep);
+        Capsule capsule(relative.baseShape, relative.sweep);
+        return CombatMathUtilities_CalculateDistance_Capsule_AABB(capsule, second.baseShape);
+    }
+    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_AABB_2(first, second);
+}
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_AABB_5
+
+// @f4 0x14099c920
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Box_5 {
+struct NiPoint3
+{
+	float x;
+	float y;
+	float z;
+
+	NiPoint3() {}
+	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
+	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
+	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
+	float SqrLength() const { return x * x + y * y + z * z; }
+};
+
+// A line segment: start, direction (end - start) and the direction's squared length.
+struct SegmentShape
+{
+	NiPoint3 m_start;
+	NiPoint3 m_direction;
+	float m_lengthSquared;
+
+	SegmentShape(const NiPoint3& a_start, const NiPoint3& a_end)
+	{
+		m_direction = a_end - a_start;
+		m_lengthSquared = m_direction.SqrLength();
+		m_start = a_start;
+	}
+};
+
+extern bool CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+
+// A shape header: kind, a flag from a global setting.
+struct ShapeHeader
+{
+	unsigned short m_kind;
+	bool m_flag;
+	bool m_unk03;
+
+	ShapeHeader() : m_kind(0), m_flag(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), m_unk03(false) {}
+};
+
+// A capsule built on the stack: the header, the segment and the radius.
+struct CapsuleShape : ShapeHeader
+{
+	SegmentShape m_segment;
+	float m_radius;
+
+	CapsuleShape(const NiPoint3& a_start, const NiPoint3& a_end, float a_radius) :
+		m_segment(a_start, a_end), m_radius(a_radius)
+	{
+	}
+};
+
+// The part of the target handed on to the query (at +0x10 in the target).
+struct QueryTarget70Part
+{
+	int m_unk00;  // 10 in the target
+	int m_unk04;  // 14 in the target
+	int m_unk08;  // 18 in the target
+	int m_unk0C;  // 1C in the target
+	int m_unk10;  // 20 in the target
+	int m_unk14;  // 24 in the target
+	int m_unk18;  // 28 in the target
+	int m_unk1C;  // 2C in the target
+	int m_unk20;  // 30 in the target
+	int m_unk24;  // 34 in the target
+	int m_unk28;  // 38 in the target
+	int m_unk2C;  // 3C in the target
+	int m_unk30;  // 40 in the target
+	int m_unk34;  // 44 in the target
+	int m_unk38;  // 48 in the target
+	int m_unk3C;  // 4C in the target
+	int m_unk40;  // 50 in the target
+	int m_unk44;  // 54 in the target
+	int m_unk48;  // 58 in the target
+	int m_unk4C;  // 5C in the target
+	int m_unk50;  // 60 in the target
+	int m_unk54;  // 64 in the target
+	int m_unk58;  // 68 in the target
+	int m_unk5C;  // 6C in the target
+};
+
+// The target: flag bits at +3, the part at +0x10, its position at +0x70.
+struct QueryTarget70
+{
+	unsigned char m_unk00;   // 00
+	unsigned char m_unk01;   // 01
+	unsigned char m_unk02;   // 02
+	char m_bits;             // 03
+	int m_unk04;             // 04
+	int m_unk08;             // 08
+	int m_unk0C;             // 0C
+	QueryTarget70Part m_part;  // 10
+	NiPoint3 m_position;     // 70
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+// A bounding sphere: centre and radius.
+struct NiBound
+{
+	NiPoint3 m_center;
+	float m_radius;
+
+	NiBound(const NiBound& a_other) : m_center(a_other.m_center), m_radius(a_other.m_radius) {}
+};
+
+// A capsule query shape: flag bits at +3 (bit 1: active), start at +8, radius at +0x14, end at +0x18.
+struct CapsuleQuery
+{
+	unsigned char m_unk00;   // 00
+	unsigned char m_unk01;   // 01
+	unsigned char m_unk02;   // 02
+	char m_bits;             // 03
+	int m_unk04;             // 04
+	NiBound m_bound;         // 08
+	NiPoint3 m_end;          // 18
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+void CombatMathUtilities_CalculateDistance_Capsule_Box(CapsuleShape* a_capsule, QueryTarget70Part* a_target);
+void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Box_2(CapsuleQuery* a_shape, QueryTarget70* a_target);
+
+// When both are active, queries a capsule from the shape's start to its end placed relative to the target (header
+// kind 0, flag from the global setting); otherwise falls back to CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Box_2.
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Box_5(CapsuleQuery* a_shape, QueryTarget70* a_target)
+{
+	if (a_shape->IsActive() && a_target->IsActive())
+	{
+		NiBound bound = a_shape->m_bound;
+		CapsuleShape capsule(bound.m_center, bound.m_center + (a_shape->m_end - a_target->m_position), bound.m_radius);
+		CombatMathUtilities_CalculateDistance_Capsule_Box(&capsule, &a_target->m_part);
+	}
+	else
+	{
+		CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Box_2(a_shape, a_target);
+	}
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Box_5
+
+// @f4 0x14099ca40
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Capsule_5 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Sphere;
+
+struct _14099ca40_Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct _14099ca40_InnerA {
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    _14099ca40_Vec3 pos;
+};
+
+struct _14099ca40_InnerB {
+    uint32_t u00;
+    uint8_t pad04[32];
+    _14099ca40_Vec3 pos;
+};
+
+struct _14099ca40_ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    _14099ca40_InnerA inner;
+};
+
+struct _14099ca40_ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    _14099ca40_InnerB inner;
+};
+
+struct _14099ca40_Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    _14099ca40_Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Capsule_3(_14099ca40_Query* q, const _14099ca40_InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Capsule_2(const _14099ca40_ShapeA* a, const _14099ca40_ShapeB* b);
+
+inline bool IsPairFlagSet_14099ca40(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery_14099ca40(const _14099ca40_ShapeA* a, const _14099ca40_ShapeB* b) {
+    if (IsPairFlagSet_14099ca40(a->flags) && IsPairFlagSet_14099ca40(b->flags)) {
+        float f08 = a->inner.f08;
+        float f0c = a->inner.f0c;
+        _14099ca40_Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        _14099ca40_Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere;
+        q.u04 = a->inner.u04;
+        q.f08 = f08;
+        q.f0c = f0c;
+        q.f10 = a->inner.f10;
+        q.f14 = a->inner.f14;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Capsule_3(&q, &b->inner);
+    }
+    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Capsule_2(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Capsule_5
+
+// @f4 0x14099cb00
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Cone_5 {
+class NiPoint3 {
+public:
+  float x, y, z;
+  NiPoint3 &operator=(const NiPoint3 &p) {
+    x = p.x;
+    y = p.y;
+    z = p.z;
+    return *this;
+  }
+  NiPoint3() {}
+  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
+  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
+  NiPoint3 operator+(const NiPoint3 &v) const {
+    return NiPoint3(x + v.x, y + v.y, z + v.z);
+  }
+  NiPoint3 operator-(const NiPoint3 &v) const {
+    return NiPoint3(x - v.x, y - v.y, z - v.z);
+  }
+  float LengthSquared() const { return x * x + y * y + z * z; }
+};
+extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+namespace CombatMathUtilities {
+
+class Shape {
+public:
+    unsigned short type;
+    unsigned char category;
+    signed char flags;
+    Shape() : type(0), category(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), flags(0) {}
+    bool HasFlag(unsigned index) const { return ((unsigned(flags) >> index) & 1) != 0; }
+};
+struct Segment {
+  NiPoint3 start, direction;
+  float lengthSquared;
+  Segment(const NiPoint3 &from, const NiPoint3 &to)
+      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+};
+class Sphere : public Shape {
+public:
+  NiPoint3 center;
+  float radius;
+};
+class Capsule : public Shape {
+public:
+  Segment axis;
+  float radius;
+  Capsule(const Sphere& sphere, const NiPoint3& displacement)
+      : axis(sphere.center, sphere.center + displacement), radius(sphere.radius) {}
+
+};
+template<class T> class SweptShape : public Shape {
+public:
+  T baseShape;
+  NiPoint3 sweep;
+  SweptShape(const SweptShape& original, const NiPoint3& displacement)
+      : Shape(original), baseShape(original.baseShape), sweep(displacement) {}
+};
+class Cone : public Shape {
+    NiPoint3 origin, axis;
+    float axisLength, baseRadius, topRadius;
+};
+template<class A, class B> class CalculateDistanceDispatcher {
+public:
+    static float CalculateDistance(const Shape&, const Shape&);
+};
+typedef SweptShape<Sphere> SweptSphere;
+typedef SweptShape<Cone> SweptCone;
+extern float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Cone_2(const SweptSphere&, const SweptCone&);
+extern float CombatMathUtilities_CalculateDistance_Capsule_Cone(const Capsule&, const Cone&);
+
+template<>
+// src: PC_PDB_2019 0x14099cb00
+float CalculateDistanceDispatcher<SweptSphere, SweptCone>::CalculateDistance(
+    const Shape& arShape1, const Shape& arShape2)
+{
+    const SweptSphere& first = static_cast<const SweptSphere&>(arShape1);
+    const SweptCone& second = static_cast<const SweptCone&>(arShape2);
+    if (first.HasFlag(1) && second.HasFlag(1)) {
+        SweptSphere relative(first, first.sweep - second.sweep);
+        Capsule capsule(relative.baseShape, relative.sweep);
+        return CombatMathUtilities_CalculateDistance_Capsule_Cone(capsule, second.baseShape);
+    }
+    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Cone_2(first, second);
+}
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Cone_5
+
+// @f4 0x14099cc20
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_HalfSpace_5 {
+class NiPoint3 {
+public:
+  float x, y, z;
+  NiPoint3 &operator=(const NiPoint3 &p) {
+    x = p.x;
+    y = p.y;
+    z = p.z;
+    return *this;
+  }
+  NiPoint3() {}
+  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
+  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
+  NiPoint3 operator+(const NiPoint3 &v) const {
+    return NiPoint3(x + v.x, y + v.y, z + v.z);
+  }
+  NiPoint3 operator-(const NiPoint3 &v) const {
+    return NiPoint3(x - v.x, y - v.y, z - v.z);
+  }
+  float LengthSquared() const { return x * x + y * y + z * z; }
+};
+extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+namespace CombatMathUtilities {
+
+class Shape {
+public:
+    unsigned short type;
+    unsigned char category;
+    signed char flags;
+    Shape() : type(0), category(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), flags(0) {}
+    bool HasFlag(unsigned index) const { return ((unsigned(flags) >> index) & 1) != 0; }
+};
+struct Segment {
+  NiPoint3 start, direction;
+  float lengthSquared;
+  Segment(const NiPoint3 &from, const NiPoint3 &to)
+      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+};
+class Sphere : public Shape {
+public:
+  NiPoint3 center;
+  float radius;
+};
+class Capsule : public Shape {
+public:
+  Segment axis;
+  float radius;
+  Capsule(const Sphere& sphere, const NiPoint3& displacement)
+      : axis(sphere.center, sphere.center + displacement), radius(sphere.radius) {}
+
+};
+template<class T> class SweptShape : public Shape {
+public:
+  T baseShape;
+  NiPoint3 sweep;
+  SweptShape(const SweptShape& original, const NiPoint3& displacement)
+      : Shape(original), baseShape(original.baseShape), sweep(displacement) {}
+};
+struct Plane { NiPoint3 normal; float constant; };
+class HalfSpace : public Shape {
+    Plane m_Plane;
+    NiPoint3 Point;
+};
+template<class A, class B> class CalculateDistanceDispatcher {
+public:
+    static float CalculateDistance(const Shape&, const Shape&);
+};
+typedef SweptShape<Sphere> SweptSphere;
+typedef SweptShape<HalfSpace> SweptHalfSpace;
+extern float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_HalfSpace_2(const SweptSphere&, const SweptHalfSpace&);
+extern float CombatMathUtilities_CalculateDistance_Capsule_HalfSpace(const Capsule&, const HalfSpace&);
+
+template<>
+// src: PC_PDB_2019 0x14099cc20
+float CalculateDistanceDispatcher<SweptSphere, SweptHalfSpace>::CalculateDistance(
+    const Shape& arShape1, const Shape& arShape2)
+{
+    const SweptSphere& first = static_cast<const SweptSphere&>(arShape1);
+    const SweptHalfSpace& second = static_cast<const SweptHalfSpace&>(arShape2);
+    if (first.HasFlag(1) && second.HasFlag(1)) {
+        SweptSphere relative(first, first.sweep - second.sweep);
+        Capsule capsule(relative.baseShape, relative.sweep);
+        return CombatMathUtilities_CalculateDistance_Capsule_HalfSpace(capsule, second.baseShape);
+    }
+    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_HalfSpace_2(first, second);
+}
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_HalfSpace_5
+
+// @f4 0x14099cd40
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Point_5 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Sphere_address;
+
+struct _14099cd40_Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct _14099cd40_InnerA {
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    _14099cd40_Vec3 pos;
+};
+
+struct _14099cd40_InnerB {
+    uint32_t u00;
+    uint8_t pad04[12];
+    _14099cd40_Vec3 pos;
+};
+
+struct _14099cd40_ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    _14099cd40_InnerA inner;
+};
+
+struct _14099cd40_ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    _14099cd40_InnerB inner;
+};
+
+struct _14099cd40_Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    _14099cd40_Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Point_3(_14099cd40_Query* q, const _14099cd40_InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Point_2(const _14099cd40_ShapeA* a, const _14099cd40_ShapeB* b);
+
+inline bool IsPairFlagSet_14099cd40(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery_14099cd40(const _14099cd40_ShapeA* a, const _14099cd40_ShapeB* b) {
+    if (IsPairFlagSet_14099cd40(a->flags) && IsPairFlagSet_14099cd40(b->flags)) {
+        float f08 = a->inner.f08;
+        float f0c = a->inner.f0c;
+        _14099cd40_Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        _14099cd40_Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_address;
+        q.u04 = a->inner.u04;
+        q.f08 = f08;
+        q.f0c = f0c;
+        q.f10 = a->inner.f10;
+        q.f14 = a->inner.f14;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Point_3(&q, &b->inner);
+    }
+    return CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Point_2(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Point_5
+
+// @f4 0x14099ce00
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_AABB_6 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_AABB_3();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_AABB_6(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_AABB_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_AABB_6
+
+// @f4 0x14099ce10
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Box_6 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Box_3();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Box_6(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Box_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Box_6
+
+// @f4 0x14099ce20
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Capsule_6 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Capsule_3();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Capsule_6(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Capsule_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Capsule_6
+
+// @f4 0x14099ce30
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Cone_6 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Cone_3();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Cone_6(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Cone_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Cone_6
+
+// @f4 0x14099ce40
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_HalfSpace_6 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_HalfSpace_3();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_HalfSpace_6(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_HalfSpace_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_HalfSpace_6
+
+// @f4 0x14099ce50
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Point_6 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Point_3();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Point_6(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Point_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Point_6
+
+// @f4 0x14099ce60
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_6 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Sphere_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_6(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Sphere_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_6
+
+// @f4 0x14099cea0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_AABB_SweptShape();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape(void)
+{
+    CombatMathUtilities_CalculateDistance_AABB_SweptShape();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape
+
+// @f4 0x14099ceb0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Box {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_AABB_SweptShape_Box();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Box(void)
+{
+    CombatMathUtilities_CalculateDistance_AABB_SweptShape_Box();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Box
+
+// @f4 0x14099cec0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Capsule {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_AABB_SweptShape_Capsule();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Capsule(void)
+{
+    CombatMathUtilities_CalculateDistance_AABB_SweptShape_Capsule();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Capsule
+
+// @f4 0x14099ced0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Cone {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_AABB_SweptShape_Cone();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Cone(void)
+{
+    CombatMathUtilities_CalculateDistance_AABB_SweptShape_Cone();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Cone
+
+// @f4 0x14099cee0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_HalfSpace {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_AABB_SweptShape_HalfSpace();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_HalfSpace(void)
+{
+    CombatMathUtilities_CalculateDistance_AABB_SweptShape_HalfSpace();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_HalfSpace
+
+// @f4 0x14099cef0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Point {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_AABB_SweptShape_Point();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Point(void)
+{
+    CombatMathUtilities_CalculateDistance_AABB_SweptShape_Point();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Point
+
+// @f4 0x14099cf00
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Sphere {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_AABB_SweptShape_Sphere();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Sphere(void)
+{
+    CombatMathUtilities_CalculateDistance_AABB_SweptShape_Sphere();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Sphere
+
+// @f4 0x14099cf10
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_AABB_SweptShape_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_2(void)
+{
+    CombatMathUtilities_CalculateDistance_AABB_SweptShape_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_2
+
+// @f4 0x14099cf20
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Box_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_AABB_SweptShape_Box_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Box_2(void)
+{
+    CombatMathUtilities_CalculateDistance_AABB_SweptShape_Box_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Box_2
+
+// @f4 0x14099cf30
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Capsule_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_AABB_SweptShape_Capsule_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Capsule_2(void)
+{
+    CombatMathUtilities_CalculateDistance_AABB_SweptShape_Capsule_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Capsule_2
+
+// @f4 0x14099cf40
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Cone_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_AABB_SweptShape_Cone_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Cone_2(void)
+{
+    CombatMathUtilities_CalculateDistance_AABB_SweptShape_Cone_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Cone_2
+
+// @f4 0x14099cf50
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_HalfSpace_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_AABB_SweptShape_HalfSpace_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_HalfSpace_2(void)
+{
+    CombatMathUtilities_CalculateDistance_AABB_SweptShape_HalfSpace_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_HalfSpace_2
+
+// @f4 0x14099cf60
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Point_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_AABB_SweptShape_Point_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Point_2(void)
+{
+    CombatMathUtilities_CalculateDistance_AABB_SweptShape_Point_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Point_2
+
+// @f4 0x14099cf70
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Sphere_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_AABB_SweptShape();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Sphere_2(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_AABB_SweptShape();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_SweptShape_Sphere_2
+
+// @f4 0x14099cf80
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Box {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_AABB_Box();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Box(void)
+{
+    CombatMathUtilities_CalculateDistance_AABB_Box();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Box
+
+// @f4 0x14099cf90
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Capsule {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_AABB_Capsule();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Capsule(void)
+{
+    CombatMathUtilities_CalculateDistance_AABB_Capsule();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Capsule
+
+// @f4 0x14099cfa0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Cone {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_AABB_Cone();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Cone(void)
+{
+    CombatMathUtilities_CalculateDistance_AABB_Cone();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Cone
+
+// @f4 0x14099cfb0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_HalfSpace {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_AABB_HalfSpace();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_HalfSpace(void)
+{
+    CombatMathUtilities_CalculateDistance_AABB_HalfSpace();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_HalfSpace
+
+// @f4 0x14099d030
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Box();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box(void)
+{
+    CombatMathUtilities_CalculateDistance_Box();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box
+
+// @f4 0x14099d040
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_AABB {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Box_SweptShape_AABB();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_AABB(void)
+{
+    CombatMathUtilities_CalculateDistance_Box_SweptShape_AABB();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_AABB
+
+// @f4 0x14099d050
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Box_SweptShape();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape(void)
+{
+    CombatMathUtilities_CalculateDistance_Box_SweptShape();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape
+
+// @f4 0x14099d060
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Capsule {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Box_SweptShape_Capsule();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Capsule(void)
+{
+    CombatMathUtilities_CalculateDistance_Box_SweptShape_Capsule();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Capsule
+
+// @f4 0x14099d070
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Cone {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Box_SweptShape_Cone();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Cone(void)
+{
+    CombatMathUtilities_CalculateDistance_Box_SweptShape_Cone();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Cone
+
+// @f4 0x14099d080
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_HalfSpace {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Box_SweptShape_HalfSpace();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_HalfSpace(void)
+{
+    CombatMathUtilities_CalculateDistance_Box_SweptShape_HalfSpace();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_HalfSpace
+
+// @f4 0x14099d090
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Point {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Box_SweptShape_Point();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Point(void)
+{
+    CombatMathUtilities_CalculateDistance_Box_SweptShape_Point();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Point
+
+// @f4 0x14099d0a0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Sphere {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Box_SweptShape_Sphere();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Sphere(void)
+{
+    CombatMathUtilities_CalculateDistance_Box_SweptShape_Sphere();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Sphere
+
+// @f4 0x14099d0b0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_AABB_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Box_SweptShape_AABB_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_AABB_2(void)
+{
+    CombatMathUtilities_CalculateDistance_Box_SweptShape_AABB_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_AABB_2
+
+// @f4 0x14099d0c0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Box_SweptShape_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_2(void)
+{
+    CombatMathUtilities_CalculateDistance_Box_SweptShape_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_2
+
+// @f4 0x14099d0d0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Capsule_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Box_SweptShape_Capsule_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Capsule_2(void)
+{
+    CombatMathUtilities_CalculateDistance_Box_SweptShape_Capsule_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Capsule_2
+
+// @f4 0x14099d0e0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Cone_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Box_SweptShape_Cone_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Cone_2(void)
+{
+    CombatMathUtilities_CalculateDistance_Box_SweptShape_Cone_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Cone_2
+
+// @f4 0x14099d0f0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_HalfSpace_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Box_SweptShape_HalfSpace_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_HalfSpace_2(void)
+{
+    CombatMathUtilities_CalculateDistance_Box_SweptShape_HalfSpace_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_HalfSpace_2
+
+// @f4 0x14099d100
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Point_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Box_SweptShape_Point_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Point_2(void)
+{
+    CombatMathUtilities_CalculateDistance_Box_SweptShape_Point_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Point_2
+
+// @f4 0x14099d110
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Sphere_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Box_SweptShape();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Sphere_2(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Box_SweptShape();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_Sphere_2
+
+// @f4 0x14099d120
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_AABB {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Box_AABB();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_AABB(void)
+{
+    CombatMathUtilities_CalculateDistance_Box_AABB();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_AABB
+
+// @f4 0x14099d130
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Capsule {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Box_Capsule();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Capsule(void)
+{
+    CombatMathUtilities_CalculateDistance_Box_Capsule();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Capsule
+
+// @f4 0x14099d140
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Cone {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Box_Cone();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Cone(void)
+{
+    CombatMathUtilities_CalculateDistance_Box_Cone();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Cone
+
+// @f4 0x14099d150
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_HalfSpace {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Box_HalfSpace();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_HalfSpace(void)
+{
+    CombatMathUtilities_CalculateDistance_Box_HalfSpace();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_HalfSpace
+
+// @f4 0x14099d230
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_AABB {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_AABB();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_AABB(void)
+{
+    CombatMathUtilities_CalculateDistance_Capsule_SweptShape_AABB();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_AABB
+
+// @f4 0x14099d240
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Box {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Box();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Box(void)
+{
+    CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Box();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Box
+
+// @f4 0x14099d250
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Capsule_SweptShape();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape(void)
+{
+    CombatMathUtilities_CalculateDistance_Capsule_SweptShape();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape
+
+// @f4 0x14099d260
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Cone {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Cone();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Cone(void)
+{
+    CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Cone();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Cone
+
+// @f4 0x14099d270
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_HalfSpace {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_HalfSpace();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_HalfSpace(void)
+{
+    CombatMathUtilities_CalculateDistance_Capsule_SweptShape_HalfSpace();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_HalfSpace
+
+// @f4 0x14099d280
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Point {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Point();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Point(void)
+{
+    CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Point();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Point
+
+// @f4 0x14099d290
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Sphere {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Sphere();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Sphere(void)
+{
+    CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Sphere();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Sphere
+
+// @f4 0x14099d2a0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_AABB_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_AABB_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_AABB_2(void)
+{
+    CombatMathUtilities_CalculateDistance_Capsule_SweptShape_AABB_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_AABB_2
+
+// @f4 0x14099d2b0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Box_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Box_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Box_2(void)
+{
+    CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Box_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Box_2
+
+// @f4 0x14099d2c0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_2 {
+// Same code as 0x141654f60 (matched). Original name unknown.
+
+void CombatMathUtilities_CalculateDistance_SweptShape_Capsule(void*, void*);
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_2(void* apArg1, void* apArg2)
+{
+    CombatMathUtilities_CalculateDistance_SweptShape_Capsule(apArg2, apArg1);
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_2
+
+// @f4 0x14099d2d0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Cone_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Cone_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Cone_2(void)
+{
+    CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Cone_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Cone_2
+
+// @f4 0x14099d2e0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_HalfSpace_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_HalfSpace_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_HalfSpace_2(void)
+{
+    CombatMathUtilities_CalculateDistance_Capsule_SweptShape_HalfSpace_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_HalfSpace_2
+
+// @f4 0x14099d2f0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Point_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Point_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Point_2(void)
+{
+    CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Point_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Point_2
+
+// @f4 0x14099d300
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Sphere_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Capsule_SweptShape();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Sphere_2(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Capsule_SweptShape();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_Sphere_2
+
+// @f4 0x14099d310
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_AABB {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Capsule_AABB();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_AABB(void)
+{
+    CombatMathUtilities_CalculateDistance_Capsule_AABB();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_AABB
+
+// @f4 0x14099d320
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_Box {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Capsule_Box();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_Box(void)
+{
+    CombatMathUtilities_CalculateDistance_Capsule_Box();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_Box
+
+// @f4 0x14099d330
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_Cone {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Capsule_Cone();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_Cone(void)
+{
+    CombatMathUtilities_CalculateDistance_Capsule_Cone();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_Cone
+
+// @f4 0x14099d340
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_HalfSpace {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Capsule_HalfSpace();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_HalfSpace(void)
+{
+    CombatMathUtilities_CalculateDistance_Capsule_HalfSpace();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_HalfSpace
+
+// @f4 0x14099d3f0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Cone();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone(void)
+{
+    CombatMathUtilities_CalculateDistance_Cone();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone
+
+// @f4 0x14099d400
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_AABB {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Cone_SweptShape_AABB();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_AABB(void)
+{
+    CombatMathUtilities_CalculateDistance_Cone_SweptShape_AABB();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_AABB
+
+// @f4 0x14099d410
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Box {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Cone_SweptShape_Box();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Box(void)
+{
+    CombatMathUtilities_CalculateDistance_Cone_SweptShape_Box();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Box
+
+// @f4 0x14099d420
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Capsule {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Cone_SweptShape_Capsule();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Capsule(void)
+{
+    CombatMathUtilities_CalculateDistance_Cone_SweptShape_Capsule();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Capsule
+
+// @f4 0x14099d430
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Cone_SweptShape();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape(void)
+{
+    CombatMathUtilities_CalculateDistance_Cone_SweptShape();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape
+
+// @f4 0x14099d440
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_HalfSpace {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Cone_SweptShape_HalfSpace();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_HalfSpace(void)
+{
+    CombatMathUtilities_CalculateDistance_Cone_SweptShape_HalfSpace();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_HalfSpace
+
+// @f4 0x14099d450
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Point {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Cone_SweptShape_Point();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Point(void)
+{
+    CombatMathUtilities_CalculateDistance_Cone_SweptShape_Point();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Point
+
+// @f4 0x14099d460
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Sphere {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Cone_SweptShape_Sphere();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Sphere(void)
+{
+    CombatMathUtilities_CalculateDistance_Cone_SweptShape_Sphere();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Sphere
+
+// @f4 0x14099d470
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_AABB_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Cone_SweptShape_AABB_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_AABB_2(void)
+{
+    CombatMathUtilities_CalculateDistance_Cone_SweptShape_AABB_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_AABB_2
+
+// @f4 0x14099d480
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Box_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Cone_SweptShape_Box_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Box_2(void)
+{
+    CombatMathUtilities_CalculateDistance_Cone_SweptShape_Box_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Box_2
+
+// @f4 0x14099d490
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Capsule_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Cone_SweptShape_Capsule_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Capsule_2(void)
+{
+    CombatMathUtilities_CalculateDistance_Cone_SweptShape_Capsule_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Capsule_2
+
+// @f4 0x14099d4a0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Cone_SweptShape_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_2(void)
+{
+    CombatMathUtilities_CalculateDistance_Cone_SweptShape_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_2
+
+// @f4 0x14099d4b0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_HalfSpace_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Cone_SweptShape_HalfSpace_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_HalfSpace_2(void)
+{
+    CombatMathUtilities_CalculateDistance_Cone_SweptShape_HalfSpace_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_HalfSpace_2
+
+// @f4 0x14099d4c0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Point_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Cone_SweptShape_Point_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Point_2(void)
+{
+    CombatMathUtilities_CalculateDistance_Cone_SweptShape_Point_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Point_2
+
+// @f4 0x14099d4d0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Sphere_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Cone_SweptShape();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Sphere_2(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Cone_SweptShape();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_SweptShape_Sphere_2
+
+// @f4 0x14099d4e0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_AABB {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Cone_AABB();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_AABB(void)
+{
+    CombatMathUtilities_CalculateDistance_Cone_AABB();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_AABB
+
+// @f4 0x14099d4f0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Box {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Cone_Box();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Box(void)
+{
+    CombatMathUtilities_CalculateDistance_Cone_Box();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Box
+
+// @f4 0x14099d500
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Capsule {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Cone_Capsule();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Capsule(void)
+{
+    CombatMathUtilities_CalculateDistance_Cone_Capsule();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Capsule
+
+// @f4 0x14099d510
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_HalfSpace {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Cone_HalfSpace();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_HalfSpace(void)
+{
+    CombatMathUtilities_CalculateDistance_Cone_HalfSpace();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_HalfSpace
+
+// @f4 0x14099d590
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_HalfSpace();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace(void)
+{
+    CombatMathUtilities_CalculateDistance_HalfSpace();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace
+
+// @f4 0x14099d5a0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_AABB {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_AABB();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_AABB(void)
+{
+    CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_AABB();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_AABB
+
+// @f4 0x14099d5b0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Box {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Box();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Box(void)
+{
+    CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Box();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Box
+
+// @f4 0x14099d5c0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Capsule {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Capsule();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Capsule(void)
+{
+    CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Capsule();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Capsule
+
+// @f4 0x14099d5d0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Cone {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Cone();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Cone(void)
+{
+    CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Cone();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Cone
+
+// @f4 0x14099d5e0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape(void)
+{
+    CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape
+
+// @f4 0x14099d5f0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Point {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Point();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Point(void)
+{
+    CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Point();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Point
+
+// @f4 0x14099d600
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Sphere {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Sphere();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Sphere(void)
+{
+    CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Sphere();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Sphere
+
+// @f4 0x14099d610
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_AABB_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_AABB_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_AABB_2(void)
+{
+    CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_AABB_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_AABB_2
+
+// @f4 0x14099d620
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Box_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Box_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Box_2(void)
+{
+    CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Box_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Box_2
+
+// @f4 0x14099d630
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Capsule_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Capsule_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Capsule_2(void)
+{
+    CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Capsule_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Capsule_2
+
+// @f4 0x14099d640
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Cone_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Cone_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Cone_2(void)
+{
+    CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Cone_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Cone_2
+
+// @f4 0x14099d650
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_2(void)
+{
+    CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_2
+
+// @f4 0x14099d660
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Point_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Point_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Point_2(void)
+{
+    CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Point_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Point_2
+
+// @f4 0x14099d670
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Sphere_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_HalfSpace_SweptShape();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Sphere_2(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_HalfSpace_SweptShape();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_SweptShape_Sphere_2
+
+// @f4 0x14099d680
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_AABB {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_HalfSpace_AABB();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_AABB(void)
+{
+    CombatMathUtilities_CalculateDistance_HalfSpace_AABB();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_AABB
+
+// @f4 0x14099d690
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_Box {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_HalfSpace_Box();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_Box(void)
+{
+    CombatMathUtilities_CalculateDistance_HalfSpace_Box();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_Box
+
+// @f4 0x14099d6a0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_Capsule {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_HalfSpace_Capsule();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_Capsule(void)
+{
+    CombatMathUtilities_CalculateDistance_HalfSpace_Capsule();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_Capsule
+
+// @f4 0x14099d6b0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_Cone {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_HalfSpace_Cone();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_Cone(void)
+{
+    CombatMathUtilities_CalculateDistance_HalfSpace_Cone();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_Cone
+
+// @f4 0x14099d6c0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_Point {
+namespace CombatMathUtilities {
+
+// A combat collision shape: a small header followed by the data of the concrete shape.
+class Shape
+{
+public:
+    uint16_t identifier;
+    uint8_t type;    // index into the table of shape functions
+    int8_t flags;
+};
+
+class HalfSpace : public Shape
+{
+public:
+    NiPoint3 normal;
+    float distance;    // of the plane, along the normal
+    NiPoint3 origin;
+};
+
+class Point : public Shape
+{
+public:
+    NiPoint3 position;
+};
+
+template <class ShapeA, class ShapeB>
+class CalculateDistanceDispatcher
+{
+public:
+    static float CalculateDistance(const Shape& shapeA, const Shape& shapeB);
+};
+
+// src: reasoned name (named versions of CalculateDistanceDispatcher<ShapeA, ShapeB>::CalculateDistance fill the same table; the pair follows from the entry)
+template <>
+float CalculateDistanceDispatcher<HalfSpace, Point>::CalculateDistance(const Shape& shapeA, const Shape& shapeB)
+{
+    const HalfSpace& halfSpace = static_cast<const HalfSpace&>(shapeA);
+    const Point& point = static_cast<const Point&>(shapeB);
+    const float distance = halfSpace.normal.Dot(point.position) - halfSpace.distance;
+    return distance > 0.0f ? distance : 0.0f;
+}
+
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_Point
+
+// @f4 0x14099d750
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Point();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point(void)
+{
+    CombatMathUtilities_CalculateDistance_Point();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point
+
+// @f4 0x14099d760
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_AABB {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Point_SweptShape_AABB();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_AABB(void)
+{
+    CombatMathUtilities_CalculateDistance_Point_SweptShape_AABB();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_AABB
+
+// @f4 0x14099d770
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Box {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Point_SweptShape_Box();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Box(void)
+{
+    CombatMathUtilities_CalculateDistance_Point_SweptShape_Box();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Box
+
+// @f4 0x14099d780
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Capsule {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Point_SweptShape_Capsule();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Capsule(void)
+{
+    CombatMathUtilities_CalculateDistance_Point_SweptShape_Capsule();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Capsule
+
+// @f4 0x14099d790
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Cone {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Point_SweptShape_Cone();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Cone(void)
+{
+    CombatMathUtilities_CalculateDistance_Point_SweptShape_Cone();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Cone
+
+// @f4 0x14099d7a0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_HalfSpace {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Point_SweptShape_HalfSpace();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_HalfSpace(void)
+{
+    CombatMathUtilities_CalculateDistance_Point_SweptShape_HalfSpace();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_HalfSpace
+
+// @f4 0x14099d7b0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Point_SweptShape();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape(void)
+{
+    CombatMathUtilities_CalculateDistance_Point_SweptShape();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape
+
+// @f4 0x14099d7c0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Sphere {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Point_SweptShape_Sphere();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Sphere(void)
+{
+    CombatMathUtilities_CalculateDistance_Point_SweptShape_Sphere();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Sphere
+
+// @f4 0x14099d7d0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_AABB_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Point_SweptShape_AABB_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_AABB_2(void)
+{
+    CombatMathUtilities_CalculateDistance_Point_SweptShape_AABB_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_AABB_2
+
+// @f4 0x14099d7e0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Box_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Point_SweptShape_Box_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Box_2(void)
+{
+    CombatMathUtilities_CalculateDistance_Point_SweptShape_Box_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Box_2
+
+// @f4 0x14099d7f0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Capsule_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Point_SweptShape_Capsule_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Capsule_2(void)
+{
+    CombatMathUtilities_CalculateDistance_Point_SweptShape_Capsule_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Capsule_2
+
+// @f4 0x14099d800
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Cone_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Point_SweptShape_Cone_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Cone_2(void)
+{
+    CombatMathUtilities_CalculateDistance_Point_SweptShape_Cone_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Cone_2
+
+// @f4 0x14099d810
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_HalfSpace_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Point_SweptShape_HalfSpace_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_HalfSpace_2(void)
+{
+    CombatMathUtilities_CalculateDistance_Point_SweptShape_HalfSpace_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_HalfSpace_2
+
+// @f4 0x14099d820
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistance_Point_SweptShape_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_2(void)
+{
+    CombatMathUtilities_CalculateDistance_Point_SweptShape_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_2
+
+// @f4 0x14099d830
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Sphere_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Point_SweptShape();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Sphere_2(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Point_SweptShape();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_SweptShape_Sphere_2
+
+// @f4 0x14099d910
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_HalfSpace {
+namespace CombatMathUtilities {
+
+// A combat collision shape: a small header followed by the data of the concrete shape.
+class Shape
+{
+public:
+    uint16_t identifier;
+    uint8_t type;    // index into the table of shape functions
+    int8_t flags;
+};
+
+class Point : public Shape
+{
+public:
+    NiPoint3 position;
+};
+
+class HalfSpace : public Shape
+{
+public:
+    NiPoint3 normal;
+    float distance;    // of the plane, along the normal
+    NiPoint3 origin;
+};
+
+template <class ShapeA, class ShapeB>
+class CalculateDistanceDispatcher
+{
+public:
+    static float CalculateDistance(const Shape& shapeA, const Shape& shapeB);
+};
+
+// src: reasoned name (named versions of CalculateDistanceDispatcher<ShapeA, ShapeB>::CalculateDistance fill the same table; the pair follows from the entry)
+template <>
+float CalculateDistanceDispatcher<Point, HalfSpace>::CalculateDistance(const Shape& shapeA, const Shape& shapeB)
+{
+    const Point& point = static_cast<const Point&>(shapeA);
+    const HalfSpace& halfSpace = static_cast<const HalfSpace&>(shapeB);
+    const float distance = halfSpace.normal.Dot(point.position) - halfSpace.distance;
+    return distance > 0.0f ? distance : 0.0f;
+}
+
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_HalfSpace
+
+// @f4 0x14099da00
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_AABB {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_AABB();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_AABB(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_AABB();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_AABB
+
+// @f4 0x14099da10
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Box {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Box();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Box(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Box();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Box
+
+// @f4 0x14099da20
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Capsule {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Capsule();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Capsule(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Capsule();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Capsule
+
+// @f4 0x14099da30
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Cone {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Cone();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Cone(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Cone();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Cone
+
+// @f4 0x14099da40
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_HalfSpace {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_HalfSpace();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_HalfSpace(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_HalfSpace();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_HalfSpace
+
+// @f4 0x14099da50
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Point {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Point();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Point(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Point();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Point
+
+// @f4 0x14099da60
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape
+
+// @f4 0x14099da70
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_AABB_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_AABB_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_AABB_2(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_AABB_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_AABB_2
+
+// @f4 0x14099da80
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Box_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Box_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Box_2(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Box_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Box_2
+
+// @f4 0x14099da90
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Capsule_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Capsule_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Capsule_2(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Capsule_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Capsule_2
+
+// @f4 0x14099daa0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Cone_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Cone_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Cone_2(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Cone_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Cone_2
+
+// @f4 0x14099dab0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_HalfSpace_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_HalfSpace_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_HalfSpace_2(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_HalfSpace_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_HalfSpace_2
+
+// @f4 0x14099dac0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Point_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Point_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Point_2(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Point_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_Point_2
+
+// @f4 0x14099dad0
+namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_2 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_2();
+
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_2(void)
+{
+    CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_2();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_SweptShape_2
+
+// @f4 0x14099e140
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_AABB_Sphere {
 struct NiPoint3 {
     float x;
     float y;
     float z;
 
     NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
     NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3 operator+(const NiPoint3& other) const {
-        return NiPoint3(x + other.x, y + other.y, z + other.z);
-    }
-
-    NiPoint3 operator-(const NiPoint3& other) const {
-        return NiPoint3(x - other.x, y - other.y, z - other.z);
-    }
+    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
+    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
 
     NiPoint3 operator-() const {
         return NiPoint3(-x, -y, -z);
     }
 
-    float SqrLength() const {
-        return x * x + y * y + z * z;
+    NiPoint3 operator+(const NiPoint3& rhs) const {
+        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
+    }
+
+    NiPoint3 operator-(const NiPoint3& rhs) const {
+        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
     }
 };
 
-namespace CombatMathUtilities {
-
-struct LineSegment {
-    NiPoint3 Start;
-    NiPoint3 Delta;
-    float fLengthSquared;
-
-    LineSegment() {}
-    LineSegment(const NiPoint3& arStart, const NiPoint3& arEnd)
-        : Start(arStart), Delta(arEnd - arStart), fLengthSquared(Delta.SqrLength()) {}
-};
-
-} // namespace CombatMathUtilities
-
-float CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities(const CombatMathUtilities::LineSegment& arSeg1, const CombatMathUtilities::LineSegment& arSeg2);
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 
 namespace CombatMathUtilities {
 
 class Shape {
 public:
-    uint16_t usID;
-    uint8_t ucType;
-    int8_t Flags;
+    uint16_t pad0;
+    uint8_t type;
+    uint8_t pad3;
 
-    Shape(uint8_t aucType) : usID(0), ucType(aucType), Flags(0) {}
-
-    bool HasFlag(int aiFlag) const {
-        return (static_cast<uint8_t>(static_cast<unsigned int>(static_cast<int>(Flags)) >> aiFlag) & 1) != 0;
-    }
+    explicit Shape(uint8_t aType) : pad0(0), type(aType), pad3(0) {}
 };
 
-class Sphere : public Shape {
+template <typename T>
+class ShapeT : public Shape {
+public:
+    explicit ShapeT(uint8_t aType) : Shape(aType) {}
+};
+
+class AABB : public ShapeT<AABB> {
+public:
+    NiPoint3 Min;
+    NiPoint3 Max;
+};
+
+template <typename T>
+class SweptShape : public ShapeT<SweptShape<T>> {
+public:
+    T mShape;
+    NiPoint3 Translation;
+};
+
+class Sphere : public ShapeT<Sphere> {
 public:
     NiPoint3 Center;
     float fRadius;
-
-    Sphere(const NiPoint3& arCenter, float afRadius)
-        : Shape(0), Center(arCenter), fRadius(afRadius) {}
 };
 
+class LineSegment {
+public:
+    NiPoint3 Start;
+    NiPoint3 Vector;
+    float fSquaredLength;
+    LineSegment(const NiPoint3& start, const NiPoint3& end) : Start(start), Vector(end - start) {
+        fSquaredLength = Vector.y * Vector.y + Vector.x * Vector.x + Vector.z * Vector.z;
+    }
+};
+class Capsule : public ShapeT<Capsule> {
+public:
+    LineSegment Segment;
+    float fRadius;
+    Capsule(const Sphere& sphere, const NiPoint3& translation)
+        : ShapeT<Capsule>(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(sphere.Center, sphere.Center + translation), fRadius(sphere.fRadius) {}
+};
+
+template <typename T1, typename T2>
+bool CheckIntersection(const T1& arShape1, const T2& arShape2);
+
+template <typename T1, typename T2>
+struct CheckIntersectionDispatcher2 {
+    static bool CheckIntersection(const T1& arShape1, const T2& arShape2);
+};
+
+// src: PC_PDB_2019 0x14099e140
+template <>
+bool CheckIntersectionDispatcher2<SweptShape<SweptShape<AABB>>, Sphere>::CheckIntersection(
+    const SweptShape<SweptShape<AABB>>& arShape1,
+    const Sphere& arShape2) {
+    const NiPoint3 negTrans(-arShape1.Translation.x, -arShape1.Translation.y, -arShape1.Translation.z);
+    Capsule capsule(arShape2, negTrans);
+    return CombatMathUtilities::CheckIntersection<SweptShape<AABB>, Capsule>(arShape1.mShape, capsule);
+}
+
+}  // namespace CombatMathUtilities
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_AABB_Sphere
+
+// @f4 0x14099e360
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Box_Sphere {
+class NiPoint3 {
+public:
+  float x, y, z;
+  NiPoint3() {}
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  NiPoint3 &operator=(const NiPoint3 &p) { x = p.x; y = p.y; z = p.z; return *this; }
+  NiPoint3 &operator+=(const NiPoint3 &p) { x += p.x; y += p.y; z += p.z; return *this; }
+  NiPoint3 &operator-=(const NiPoint3 &p) { x -= p.x; y -= p.y; z -= p.z; return *this; }
+  float dot(const NiPoint3 &rhs) const { return x * rhs.x + y * rhs.y + z * rhs.z; }
+  float SqrLength() const { return x * x + y * y + z * z; }
+  NiPoint3 operator+(const NiPoint3 &p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
+  NiPoint3 operator-(const NiPoint3 &p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
+  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+};
+
+extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;  // ShapeT<Capsule> type id
+
+namespace CombatMathUtilities {
+class Shape {
+public:
+  Shape(unsigned char aucType) : usID(0), ucType(aucType), Flags(0) {}
+  unsigned short usID;
+  unsigned char ucType, Flags;
+};
+class LineSegment {
+public:
+  LineSegment(const NiPoint3 &arStart, const NiPoint3 &arEnd)
+      : Start(arStart), Direction(arEnd - arStart), fLengthSquared(Direction.SqrLength()) {}
+  NiPoint3 Start;
+  NiPoint3 Direction;
+  float fLengthSquared;
+};
+class Point : public Shape {
+public:
+  NiPoint3 m_Point;
+};
+class AABB : public Shape {
+public:
+  NiPoint3 Min, Max;
+};
+class __declspec(align(16)) NiMatrix3 {
+public:
+  float m_pEntry[3][4];
+};
+class Box : public Shape {
+public:
+  NiMatrix3 Orientation;
+  NiPoint3 Center, HalfExtents;
+};
+class Cone : public Shape {
+public:
+  LineSegment Segment;
+  float fRadius1, fRadius2;
+};
+class HalfSpace : public Shape {
+public:
+  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
+  NiPoint3 m_PlaneNormal;
+  float m_fPlaneConstant;
+  NiPoint3 Point;
+};
+class Sphere : public Shape {
+public:
+  NiPoint3 Center;
+  float fRadius;
+};
 class Capsule : public Shape {
+public:
+  Capsule(const Sphere &arSphere, const NiPoint3 &arTranslation)
+      : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(arSphere.Center, arSphere.Center + arTranslation), fRadius(arSphere.fRadius) {}
+  LineSegment Segment;
+  float fRadius;
+};
+template <class T> class SweptShape : public Shape {
+public:
+  T mShape;
+  NiPoint3 Translation;
+};
+template <class A, class B> bool CheckIntersection(const A &, const B &);
+template <class A, class B> struct CheckIntersectionDispatcher2 {
+  static bool CheckIntersection(const A &arShape1, const B &arShape2);
+};
+
+template <>
+bool CheckIntersection<SweptShape<Box>, Capsule>(const SweptShape<Box> &arShape1, const Capsule &arShape2);
+
+template <>
+// src: PC_PDB_2019 0x14099e360
+bool CheckIntersectionDispatcher2<SweptShape<SweptShape<Box> >, Sphere>::CheckIntersection(
+    const SweptShape<SweptShape<Box> > &arShape1, const Sphere &arShape2) {
+  return CombatMathUtilities::CheckIntersection(arShape1.mShape, Capsule(arShape2, -arShape1.Translation));
+}
+} // namespace CombatMathUtilities
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Box_Sphere
+
+// @f4 0x14099e820
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Cone_Sphere {
+class NiPoint3 {
+public:
+  float x, y, z;
+  NiPoint3() {}
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  NiPoint3 &operator=(const NiPoint3 &p) { x = p.x; y = p.y; z = p.z; return *this; }
+  NiPoint3 &operator+=(const NiPoint3 &p) { x += p.x; y += p.y; z += p.z; return *this; }
+  NiPoint3 &operator-=(const NiPoint3 &p) { x -= p.x; y -= p.y; z -= p.z; return *this; }
+  float dot(const NiPoint3 &rhs) const { return x * rhs.x + y * rhs.y + z * rhs.z; }
+  float SqrLength() const { return x * x + y * y + z * z; }
+  NiPoint3 operator+(const NiPoint3 &p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
+  NiPoint3 operator-(const NiPoint3 &p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
+  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+};
+
+extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;  // ShapeT<Capsule> type id
+
+namespace CombatMathUtilities {
+class Shape {
+public:
+  Shape(unsigned char aucType) : usID(0), ucType(aucType), Flags(0) {}
+  unsigned short usID;
+  unsigned char ucType, Flags;
+};
+class LineSegment {
+public:
+  LineSegment(const NiPoint3 &arStart, const NiPoint3 &arEnd)
+      : Start(arStart), Direction(arEnd - arStart), fLengthSquared(Direction.SqrLength()) {}
+  NiPoint3 Start;
+  NiPoint3 Direction;
+  float fLengthSquared;
+};
+class Point : public Shape {
+public:
+  NiPoint3 m_Point;
+};
+class AABB : public Shape {
+public:
+  NiPoint3 Min, Max;
+};
+class __declspec(align(16)) NiMatrix3 {
+public:
+  float m_pEntry[3][4];
+};
+class Box : public Shape {
+public:
+  NiMatrix3 Orientation;
+  NiPoint3 Center, HalfExtents;
+};
+class Cone : public Shape {
+public:
+  LineSegment Segment;
+  float fRadius1, fRadius2;
+};
+class HalfSpace : public Shape {
+public:
+  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
+  NiPoint3 m_PlaneNormal;
+  float m_fPlaneConstant;
+  NiPoint3 Point;
+};
+class Sphere : public Shape {
+public:
+  NiPoint3 Center;
+  float fRadius;
+};
+class Capsule : public Shape {
+public:
+  Capsule(const Sphere &arSphere, const NiPoint3 &arTranslation)
+      : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(arSphere.Center, arSphere.Center + arTranslation), fRadius(arSphere.fRadius) {}
+  LineSegment Segment;
+  float fRadius;
+};
+template <class T> class SweptShape : public Shape {
+public:
+  T mShape;
+  NiPoint3 Translation;
+};
+template <class A, class B> bool CheckIntersection(const A &, const B &);
+template <class A, class B> struct CheckIntersectionDispatcher2 {
+  static bool CheckIntersection(const A &arShape1, const B &arShape2);
+};
+
+template <>
+bool CheckIntersection<SweptShape<Cone>, Capsule>(const SweptShape<Cone> &arShape1, const Capsule &arShape2);
+
+template <>
+// src: PC_PDB_2019 0x14099e820
+bool CheckIntersectionDispatcher2<SweptShape<SweptShape<Cone> >, Sphere>::CheckIntersection(
+    const SweptShape<SweptShape<Cone> > &arShape1, const Sphere &arShape2) {
+  return CombatMathUtilities::CheckIntersection(arShape1.mShape, Capsule(arShape2, -arShape1.Translation));
+}
+} // namespace CombatMathUtilities
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Cone_Sphere
+
+// @f4 0x14099ea40
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_HalfSpace_Sphere {
+class NiPoint3 {
+public:
+  float x, y, z;
+  NiPoint3() {}
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  NiPoint3 &operator=(const NiPoint3 &p) { x = p.x; y = p.y; z = p.z; return *this; }
+  NiPoint3 &operator+=(const NiPoint3 &p) { x += p.x; y += p.y; z += p.z; return *this; }
+  NiPoint3 &operator-=(const NiPoint3 &p) { x -= p.x; y -= p.y; z -= p.z; return *this; }
+  float dot(const NiPoint3 &rhs) const { return x * rhs.x + y * rhs.y + z * rhs.z; }
+  float SqrLength() const { return x * x + y * y + z * z; }
+  NiPoint3 operator+(const NiPoint3 &p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
+  NiPoint3 operator-(const NiPoint3 &p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
+  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+};
+
+extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;  // ShapeT<Capsule> type id
+
+namespace CombatMathUtilities {
+class Shape {
+public:
+  Shape(unsigned char aucType) : usID(0), ucType(aucType), Flags(0) {}
+  unsigned short usID;
+  unsigned char ucType, Flags;
+};
+class LineSegment {
+public:
+  LineSegment(const NiPoint3 &arStart, const NiPoint3 &arEnd)
+      : Start(arStart), Direction(arEnd - arStart), fLengthSquared(Direction.SqrLength()) {}
+  NiPoint3 Start;
+  NiPoint3 Direction;
+  float fLengthSquared;
+};
+class Point : public Shape {
+public:
+  NiPoint3 m_Point;
+};
+class AABB : public Shape {
+public:
+  NiPoint3 Min, Max;
+};
+class __declspec(align(16)) NiMatrix3 {
+public:
+  float m_pEntry[3][4];
+};
+class Box : public Shape {
+public:
+  NiMatrix3 Orientation;
+  NiPoint3 Center, HalfExtents;
+};
+class Cone : public Shape {
+public:
+  LineSegment Segment;
+  float fRadius1, fRadius2;
+};
+class HalfSpace : public Shape {
+public:
+  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
+  NiPoint3 m_PlaneNormal;
+  float m_fPlaneConstant;
+  NiPoint3 Point;
+};
+class Sphere : public Shape {
+public:
+  NiPoint3 Center;
+  float fRadius;
+};
+class Capsule : public Shape {
+public:
+  Capsule(const Sphere &arSphere, const NiPoint3 &arTranslation)
+      : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(arSphere.Center, arSphere.Center + arTranslation), fRadius(arSphere.fRadius) {}
+  LineSegment Segment;
+  float fRadius;
+};
+template <class T> class SweptShape : public Shape {
+public:
+  T mShape;
+  NiPoint3 Translation;
+};
+template <class A, class B> bool CheckIntersection(const A &, const B &);
+template <class A, class B> struct CheckIntersectionDispatcher2 {
+  static bool CheckIntersection(const A &arShape1, const B &arShape2);
+};
+
+template <>
+bool CheckIntersection<SweptShape<HalfSpace>, Capsule>(const SweptShape<HalfSpace> &arShape1, const Capsule &arShape2);
+
+template <>
+// src: PC_PDB_2019 0x14099ea40
+bool CheckIntersectionDispatcher2<SweptShape<SweptShape<HalfSpace> >, Sphere>::CheckIntersection(
+    const SweptShape<SweptShape<HalfSpace> > &arShape1, const Sphere &arShape2) {
+  return CombatMathUtilities::CheckIntersection(arShape1.mShape, Capsule(arShape2, -arShape1.Translation));
+}
+} // namespace CombatMathUtilities
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_HalfSpace_Sphere
+
+// @f4 0x14099ec60
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Point_Sphere {
+// addr: 0x14099ec60
+// src: public PC_PDB_2019 0x14099ec60 CombatMathUtilities::CheckIntersectionDispatcher2<SweptShape<SweptShape<Point> >,Sphere>::CheckIntersection
+
+extern const unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+
+class NiPoint3
+{
+public:
+    float x, y, z;
+    NiPoint3() {}
+    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
+    NiPoint3 operator+(const NiPoint3& a) const { return NiPoint3(x + a.x, y + a.y, z + a.z); }
+    NiPoint3 operator-(const NiPoint3& a) const { return NiPoint3(x - a.x, y - a.y, z - a.z); }
+    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+    float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
+};
+
+// common shape header: flags, shape type, padding
+class Shape
+{
+public:
+    uint16_t usFlags;
+    uint8_t ucType;
+    uint8_t ucPad;
+    Shape(uint8_t aType) : usFlags(0), ucType(aType), ucPad(0) {}
+};
+
+class LineSegment
+{
+public:
+    NiPoint3 Start;
+    NiPoint3 Direction;
+    float fLengthSquared;
+    LineSegment(const NiPoint3& aStart, const NiPoint3& aEnd)
+        : Start(aStart), Direction(aEnd - aStart)
+    {
+        fLengthSquared = Direction.Dot(Direction);
+    }
+};
+
+class LocalSphere
+{
+public:
+    uint32_t uiHeader;
+    NiPoint3 Center;
+    float fRadius;
+};
+
+class SweptPoint
+{
+public:
+    uint32_t uiHeader;
+    NiPoint3 mShape;
+    uint32_t uiPad;
+    NiPoint3 Translation;
+};
+
+class SweptSweptPoint
+{
+public:
+    uint32_t uiHeader;
+    SweptPoint mShape;
+    NiPoint3 Translation;
+};
+
+class LocalCapsule : public Shape
+{
+public:
+    LineSegment Segment;
+    float fRadius;
+    LocalCapsule(const NiPoint3& aStart, const NiPoint3& aTranslation, float aRadius)
+        : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(aStart, aStart + aTranslation), fRadius(aRadius) {}
+};
+
+// CombatMathUtilities::CheckIntersection(SweptShape<Point> const&, Capsule const&)
+extern bool CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_6(const SweptPoint& arShape1, const LocalCapsule& arShape2);
+
+class LocalCheckIntersectionDispatcher2
+{
+public:
+    static bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Point_Sphere(const SweptSweptPoint& arShape1, const LocalSphere& arShape2);
+};
+
+bool LocalCheckIntersectionDispatcher2::CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Point_Sphere(const SweptSweptPoint& arShape1, const LocalSphere& arShape2)
+{
+    // the outer sweep is folded into the sphere, which becomes a capsule along the reversed translation
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_6(arShape1.mShape, LocalCapsule(arShape2.Center, -arShape1.Translation, arShape2.fRadius));
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Point_Sphere
+
+// @f4 0x14099f140
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_AABB_Sphere_2 {
+class NiPoint3 {
+public:
+  float x, y, z;
+  NiPoint3() {}
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  NiPoint3 &operator=(const NiPoint3 &p) { x = p.x; y = p.y; z = p.z; return *this; }
+  NiPoint3 &operator+=(const NiPoint3 &p) { x += p.x; y += p.y; z += p.z; return *this; }
+  NiPoint3 &operator-=(const NiPoint3 &p) { x -= p.x; y -= p.y; z -= p.z; return *this; }
+  float dot(const NiPoint3 &rhs) const { return x * rhs.x + y * rhs.y + z * rhs.z; }
+  float SqrLength() const { return x * x + y * y + z * z; }
+  NiPoint3 operator+(const NiPoint3 &p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
+  NiPoint3 operator-(const NiPoint3 &p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
+  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+};
+
+extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;  // ShapeT<Capsule> type id
+
+namespace CombatMathUtilities {
+class Shape {
+public:
+  Shape(unsigned char aucType) : usID(0), ucType(aucType), Flags(0) {}
+  unsigned short usID;
+  unsigned char ucType, Flags;
+};
+class LineSegment {
+public:
+  LineSegment(const NiPoint3 &arStart, const NiPoint3 &arEnd)
+      : Start(arStart), Direction(arEnd - arStart), fLengthSquared(Direction.SqrLength()) {}
+  NiPoint3 Start;
+  NiPoint3 Direction;
+  float fLengthSquared;
+};
+class Point : public Shape {
+public:
+  NiPoint3 m_Point;
+};
+class AABB : public Shape {
+public:
+  NiPoint3 Min, Max;
+};
+class __declspec(align(16)) NiMatrix3 {
+public:
+  float m_pEntry[3][4];
+};
+class Box : public Shape {
+public:
+  NiMatrix3 Orientation;
+  NiPoint3 Center, HalfExtents;
+};
+class Cone : public Shape {
+public:
+  LineSegment Segment;
+  float fRadius1, fRadius2;
+};
+class HalfSpace : public Shape {
+public:
+  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
+  NiPoint3 m_PlaneNormal;
+  float m_fPlaneConstant;
+  NiPoint3 Point;
+};
+class Sphere : public Shape {
+public:
+  NiPoint3 Center;
+  float fRadius;
+};
+class Capsule : public Shape {
+public:
+  Capsule(const Sphere &arSphere, const NiPoint3 &arTranslation)
+      : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(arSphere.Center, arSphere.Center + arTranslation), fRadius(arSphere.fRadius) {}
+  LineSegment Segment;
+  float fRadius;
+};
+template <class T> class SweptShape : public Shape {
+public:
+  T mShape;
+  NiPoint3 Translation;
+};
+template <class A, class B> bool CheckIntersection(const A &, const B &);
+template <class A, class B> struct CheckIntersectionDispatcher2 {
+  static bool CheckIntersection(const A &arShape1, const B &arShape2);
+};
+
+template <>
+bool CheckIntersection<AABB, Capsule>(const AABB &arShape1, const Capsule &arShape2);
+
+template <>
+// src: PC_PDB_2019 0x14099f140
+bool CheckIntersectionDispatcher2<SweptShape<AABB>, Sphere>::CheckIntersection(
+    const SweptShape<AABB> &arShape1, const Sphere &arShape2) {
+  return CombatMathUtilities::CheckIntersection(arShape1.mShape, Capsule(arShape2, -arShape1.Translation));
+}
+} // namespace CombatMathUtilities
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_AABB_Sphere_2
+
+// @f4 0x14099f360
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Box_Sphere_2 {
+class NiPoint3 {
+public:
+  float x, y, z;
+  NiPoint3() {}
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  NiPoint3 &operator=(const NiPoint3 &p) { x = p.x; y = p.y; z = p.z; return *this; }
+  NiPoint3 &operator+=(const NiPoint3 &p) { x += p.x; y += p.y; z += p.z; return *this; }
+  NiPoint3 &operator-=(const NiPoint3 &p) { x -= p.x; y -= p.y; z -= p.z; return *this; }
+  float dot(const NiPoint3 &rhs) const { return x * rhs.x + y * rhs.y + z * rhs.z; }
+  float SqrLength() const { return x * x + y * y + z * z; }
+  NiPoint3 operator+(const NiPoint3 &p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
+  NiPoint3 operator-(const NiPoint3 &p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
+  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+};
+
+extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;  // ShapeT<Capsule> type id
+
+namespace CombatMathUtilities {
+class Shape {
+public:
+  Shape(unsigned char aucType) : usID(0), ucType(aucType), Flags(0) {}
+  unsigned short usID;
+  unsigned char ucType, Flags;
+};
+class LineSegment {
+public:
+  LineSegment(const NiPoint3 &arStart, const NiPoint3 &arEnd)
+      : Start(arStart), Direction(arEnd - arStart), fLengthSquared(Direction.SqrLength()) {}
+  NiPoint3 Start;
+  NiPoint3 Direction;
+  float fLengthSquared;
+};
+class Point : public Shape {
+public:
+  NiPoint3 m_Point;
+};
+class AABB : public Shape {
+public:
+  NiPoint3 Min, Max;
+};
+class __declspec(align(16)) NiMatrix3 {
+public:
+  float m_pEntry[3][4];
+};
+class Box : public Shape {
+public:
+  NiMatrix3 Orientation;
+  NiPoint3 Center, HalfExtents;
+};
+class Cone : public Shape {
+public:
+  LineSegment Segment;
+  float fRadius1, fRadius2;
+};
+class HalfSpace : public Shape {
+public:
+  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
+  NiPoint3 m_PlaneNormal;
+  float m_fPlaneConstant;
+  NiPoint3 Point;
+};
+class Sphere : public Shape {
+public:
+  NiPoint3 Center;
+  float fRadius;
+};
+class Capsule : public Shape {
+public:
+  Capsule(const Sphere &arSphere, const NiPoint3 &arTranslation)
+      : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(arSphere.Center, arSphere.Center + arTranslation), fRadius(arSphere.fRadius) {}
+  LineSegment Segment;
+  float fRadius;
+};
+template <class T> class SweptShape : public Shape {
+public:
+  T mShape;
+  NiPoint3 Translation;
+};
+template <class A, class B> bool CheckIntersection(const A &, const B &);
+template <class A, class B> struct CheckIntersectionDispatcher2 {
+  static bool CheckIntersection(const A &arShape1, const B &arShape2);
+};
+
+template <>
+bool CheckIntersection<Box, Capsule>(const Box &arShape1, const Capsule &arShape2);
+
+template <>
+// src: PC_PDB_2019 0x14099f360
+bool CheckIntersectionDispatcher2<SweptShape<Box>, Sphere>::CheckIntersection(
+    const SweptShape<Box> &arShape1, const Sphere &arShape2) {
+  return CombatMathUtilities::CheckIntersection(arShape1.mShape, Capsule(arShape2, -arShape1.Translation));
+}
+} // namespace CombatMathUtilities
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Box_Sphere_2
+
+// @f4 0x14099f580
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Capsule_Sphere_2 {
+// addr: 0x14099f580
+// src: public PC_PDB_2019 0x14099f580 CombatMathUtilities::CheckIntersectionDispatcher2<SweptShape<Capsule>,Sphere>::CheckIntersection
+
+extern const unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+
+class NiPoint3
+{
+public:
+    float x, y, z;
+    NiPoint3() {}
+    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
+    NiPoint3 operator+(const NiPoint3& a) const { return NiPoint3(x + a.x, y + a.y, z + a.z); }
+    NiPoint3 operator-(const NiPoint3& a) const { return NiPoint3(x - a.x, y - a.y, z - a.z); }
+    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+    float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
+};
+
+// common shape header: flags, shape type, padding
+class Shape
+{
+public:
+    uint16_t usFlags;
+    uint8_t ucType;
+    uint8_t ucPad;
+    Shape(uint8_t aType) : usFlags(0), ucType(aType), ucPad(0) {}
+};
+
+class LocalLineSegment
+{
+public:
+    NiPoint3 Start;
+    NiPoint3 Direction;
+    float fLengthSquared;
+    LocalLineSegment(const NiPoint3& aStart, const NiPoint3& aEnd)
+        : Start(aStart), Direction(aEnd - aStart)
+    {
+        fLengthSquared = Direction.Dot(Direction);
+    }
+};
+
+class LocalSphere
+{
+public:
+    uint32_t uiHeader;
+    NiPoint3 Center;
+    float fRadius;
+};
+
+class LocalCapsule : public Shape
+{
+public:
+    LocalLineSegment Segment;
+    float fRadius;
+    LocalCapsule(const NiPoint3& aStart, const NiPoint3& aTranslation, float aRadius)
+        : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(aStart, aStart + aTranslation), fRadius(aRadius) {}
+};
+
+class SweptCapsule
+{
+public:
+    uint32_t uiHeader;
+    LocalCapsule mShape;
+    NiPoint3 Translation;
+};
+
+// SegmentDistanceSquared(LineSegment const&, LineSegment const&)
+extern float CombatMathUtilities_CalculateDistanceSquared_LineSegment(const LocalLineSegment& arSeg1, const LocalLineSegment& arSeg2);
+
+// capsule against capsule: segment distance compared with the summed radii
+inline bool LocalCheckIntersection(const LocalCapsule& arShape1, const LocalCapsule& arShape2)
+{
+    float fRadius = arShape1.fRadius + arShape2.fRadius;
+    return CombatMathUtilities_CalculateDistanceSquared_LineSegment(arShape1.Segment, arShape2.Segment) <= fRadius * fRadius;
+}
+
+class LocalCheckIntersectionDispatcher2
+{
+public:
+    static bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Capsule_Sphere_2(const SweptCapsule& arShape1, const LocalSphere& arShape2);
+};
+
+bool LocalCheckIntersectionDispatcher2::CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Capsule_Sphere_2(const SweptCapsule& arShape1, const LocalSphere& arShape2)
+{
+    // the sweep is folded into the sphere, which becomes a capsule along the reversed translation
+    return LocalCheckIntersection(arShape1.mShape, LocalCapsule(arShape2.Center, -arShape1.Translation, arShape2.fRadius));
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Capsule_Sphere_2
+
+// @f4 0x14099f7b0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Cone_Sphere_2 {
+class NiPoint3 {
+public:
+  float x, y, z;
+  NiPoint3() {}
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  NiPoint3 &operator=(const NiPoint3 &p) { x = p.x; y = p.y; z = p.z; return *this; }
+  NiPoint3 &operator+=(const NiPoint3 &p) { x += p.x; y += p.y; z += p.z; return *this; }
+  NiPoint3 &operator-=(const NiPoint3 &p) { x -= p.x; y -= p.y; z -= p.z; return *this; }
+  float dot(const NiPoint3 &rhs) const { return x * rhs.x + y * rhs.y + z * rhs.z; }
+  float SqrLength() const { return x * x + y * y + z * z; }
+  NiPoint3 operator+(const NiPoint3 &p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
+  NiPoint3 operator-(const NiPoint3 &p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
+  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+};
+
+extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;  // ShapeT<Capsule> type id
+
+namespace CombatMathUtilities {
+class Shape {
+public:
+  Shape(unsigned char aucType) : usID(0), ucType(aucType), Flags(0) {}
+  unsigned short usID;
+  unsigned char ucType, Flags;
+};
+class LineSegment {
+public:
+  LineSegment(const NiPoint3 &arStart, const NiPoint3 &arEnd)
+      : Start(arStart), Direction(arEnd - arStart), fLengthSquared(Direction.SqrLength()) {}
+  NiPoint3 Start;
+  NiPoint3 Direction;
+  float fLengthSquared;
+};
+class Cone : public Shape {
+public:
+  LineSegment Segment;
+  float fRadius1, fRadius2;
+};
+class Sphere : public Shape {
+public:
+  NiPoint3 Center;
+  float fRadius;
+};
+class Capsule : public Shape {
+public:
+  Capsule(const NiPoint3 &arStart, const NiPoint3 &arEnd, float afRadius)
+      : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(arStart, arEnd), fRadius(afRadius) {}
+  Capsule(const Sphere &arSphere, const NiPoint3 &arTranslation)
+      : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(arSphere.Center, arSphere.Center + arTranslation), fRadius(arSphere.fRadius) {}
+  LineSegment Segment;
+  float fRadius;
+};
+template <class T> class SweptShape : public Shape {
+public:
+  T mShape;
+  NiPoint3 Translation;
+};
+template <class A, class B> bool CheckIntersection(const A &, const B &);
+template <>
+bool CheckIntersection<Cone, Capsule>(const Cone &arShape1, const Capsule &arShape2);
+
+template <class A, class B> struct CheckIntersectionDispatcher2 {
+  static bool CheckIntersection(const A &arShape1, const B &arShape2);
+};
+
+template <>
+// src: PC_PDB_2019 0x14099f7b0
+bool CheckIntersectionDispatcher2<SweptShape<Cone>, Sphere>::CheckIntersection(
+    const SweptShape<Cone> &arShape1, const Sphere &arShape2) {
+  return CombatMathUtilities::CheckIntersection(
+      arShape1.mShape,
+      Capsule(arShape2, -arShape1.Translation));
+}
+} // namespace CombatMathUtilities
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Cone_Sphere_2
+
+// @f4 0x14099f9d0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_HalfSpace_Sphere_2 {
+// addr: 0x14099ec60
+// src: public PC_PDB_2019 0x14099ec60 CombatMathUtilities::CheckIntersectionDispatcher2<SweptShape<SweptShape<Point> >,Sphere>::CheckIntersection
+
+extern const unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+
+class NiPoint3
+{
+public:
+    float x, y, z;
+    NiPoint3() {}
+    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
+    NiPoint3 operator+(const NiPoint3& a) const { return NiPoint3(x + a.x, y + a.y, z + a.z); }
+    NiPoint3 operator-(const NiPoint3& a) const { return NiPoint3(x - a.x, y - a.y, z - a.z); }
+    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+    float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
+};
+
+// common shape header: flags, shape type, padding
+class Shape
+{
+public:
+    uint16_t usFlags;
+    uint8_t ucType;
+    uint8_t ucPad;
+    Shape(uint8_t aType) : usFlags(0), ucType(aType), ucPad(0) {}
+};
+
+class LineSegment
+{
+public:
+    NiPoint3 Start;
+    NiPoint3 Direction;
+    float fLengthSquared;
+    LineSegment(const NiPoint3& aStart, const NiPoint3& aEnd)
+        : Start(aStart), Direction(aEnd - aStart)
+    {
+        fLengthSquared = Direction.Dot(Direction);
+    }
+};
+
+class LocalSphere
+{
+public:
+    uint32_t uiHeader;
+    NiPoint3 Center;
+    float fRadius;
+};
+
+class SweptPoint
+{
+public:
+    uint32_t uiHeader;
+    NiPoint3 mShape;
+    uint32_t uiPad;
+    NiPoint3 Translation;
+};
+
+class SweptSweptPoint
+{
+public:
+    uint32_t uiHeader;
+    SweptPoint mShape;
+    NiPoint3 Translation;
+};
+
+class LocalCapsule : public Shape
+{
+public:
+    LineSegment Segment;
+    float fRadius;
+    LocalCapsule(const NiPoint3& aStart, const NiPoint3& aTranslation, float aRadius)
+        : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(aStart, aStart + aTranslation), fRadius(aRadius) {}
+};
+
+// CombatMathUtilities::CheckIntersection(SweptShape<Point> const&, Capsule const&)
+extern bool CombatMathUtilities_CheckIntersection_HalfSpace_Capsule(const SweptPoint& arShape1, const LocalCapsule& arShape2);
+
+class LocalCheckIntersectionDispatcher2
+{
+public:
+    static bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_HalfSpace_Sphere_2(const SweptSweptPoint& arShape1, const LocalSphere& arShape2);
+};
+
+bool LocalCheckIntersectionDispatcher2::CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_HalfSpace_Sphere_2(const SweptSweptPoint& arShape1, const LocalSphere& arShape2)
+{
+    // the outer sweep is folded into the sphere, which becomes a capsule along the reversed translation
+    return CombatMathUtilities_CheckIntersection_HalfSpace_Capsule(arShape1.mShape, LocalCapsule(arShape2.Center, -arShape1.Translation, arShape2.fRadius));
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_HalfSpace_Sphere_2
+
+// @f4 0x14099fbf0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Point_Sphere_2 {
+class NiPoint3 {
+public:
+  float x, y, z;
+  NiPoint3() {}
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  NiPoint3 &operator=(const NiPoint3 &p) { x = p.x; y = p.y; z = p.z; return *this; }
+  NiPoint3 &operator+=(const NiPoint3 &p) { x += p.x; y += p.y; z += p.z; return *this; }
+  NiPoint3 &operator-=(const NiPoint3 &p) { x -= p.x; y -= p.y; z -= p.z; return *this; }
+  float dot(const NiPoint3 &rhs) const { return x * rhs.x + y * rhs.y + z * rhs.z; }
+  float SqrLength() const { return x * x + y * y + z * z; }
+  NiPoint3 operator+(const NiPoint3 &p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
+  NiPoint3 operator-(const NiPoint3 &p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
+  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+};
+
+extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;  // ShapeT<Capsule> type id
+
+namespace CombatMathUtilities {
+class Shape {
+public:
+  Shape(unsigned char aucType) : usID(0), ucType(aucType), Flags(0) {}
+  unsigned short usID;
+  unsigned char ucType, Flags;
+};
+class LineSegment {
+public:
+  LineSegment(const NiPoint3 &arStart, const NiPoint3 &arEnd)
+      : Start(arStart), Direction(arEnd - arStart), fLengthSquared(Direction.SqrLength()) {}
+  NiPoint3 Start;
+  NiPoint3 Direction;
+  float fLengthSquared;
+};
+class Point : public Shape {
+public:
+  NiPoint3 m_Point;
+};
+class AABB : public Shape {
+public:
+  NiPoint3 Min, Max;
+};
+class __declspec(align(16)) NiMatrix3 {
+public:
+  float m_pEntry[3][4];
+};
+class Box : public Shape {
+public:
+  NiMatrix3 Orientation;
+  NiPoint3 Center, HalfExtents;
+};
+class Cone : public Shape {
+public:
+  LineSegment Segment;
+  float fRadius1, fRadius2;
+};
+class HalfSpace : public Shape {
+public:
+  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
+  NiPoint3 m_PlaneNormal;
+  float m_fPlaneConstant;
+  NiPoint3 Point;
+};
+class Sphere : public Shape {
+public:
+  NiPoint3 Center;
+  float fRadius;
+};
+class Capsule : public Shape {
+public:
+  Capsule(const Sphere &arSphere, const NiPoint3 &arTranslation)
+      : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(arSphere.Center, arSphere.Center + arTranslation), fRadius(arSphere.fRadius) {}
+  LineSegment Segment;
+  float fRadius;
+};
+template <class T> class SweptShape : public Shape {
+public:
+  T mShape;
+  NiPoint3 Translation;
+};
+template <class A, class B> bool CheckIntersection(const A &, const B &);
+template <class A, class B> struct CheckIntersectionDispatcher2 {
+  static bool CheckIntersection(const A &arShape1, const B &arShape2);
+};
+
+float CalculateDistanceSquared(const LineSegment &arSegment, const NiPoint3 &arPoint);
+inline bool CheckIntersection(const Point &arPoint, const Capsule &arCapsule) {
+  float fRadius = arCapsule.fRadius;
+  return CalculateDistanceSquared(arCapsule.Segment, arPoint.m_Point) <= fRadius * fRadius;
+}
+
+template <>
+// src: PC_PDB_2019 0x14099fbf0
+bool CheckIntersectionDispatcher2<SweptShape<Point>, Sphere>::CheckIntersection(
+    const SweptShape<Point> &arShape1, const Sphere &arShape2) {
+  return CombatMathUtilities::CheckIntersection(arShape1.mShape, Capsule(arShape2, -arShape1.Translation));
+}
+} // namespace CombatMathUtilities
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Point_Sphere_2
+
+// @f4 0x14099fe10
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Sphere_2 {
+// src: PC_PDB_2019 0x14099fe10 (Game/AI/Combat/CombatMathUtilities.cpp)
+// CheckIntersectionDispatcher2<SweptShape<Sphere>, Sphere>::CheckIntersection: sweeps the static sphere backwards
+// along the moving sphere's translation (a capsule) and tests the moving sphere's centre against it.
+
+// src: modding community (NiPoint3)
+class NiPoint3
+{
+public:
+    NiPoint3() {}
+    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
+    NiPoint3(const NiPoint3& arPt) : x(arPt.x), y(arPt.y), z(arPt.z) {}
+
+    NiPoint3 operator+(const NiPoint3& arPt) const { return NiPoint3(x + arPt.x, y + arPt.y, z + arPt.z); }
+    NiPoint3 operator-(const NiPoint3& arPt) const { return NiPoint3(x - arPt.x, y - arPt.y, z - arPt.z); }
+    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+    float SqrLength() const { return x * x + y * y + z * z; }
+
+    float x;   // 00
+    float y;   // 04
+    float z;   // 08
+};
+
+namespace CombatMathUtilities
+{
+    // The shape kind of each shape class, set up at start-up.  Reasoned name.
+    extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;   // ShapeT<Capsule> kind
+
+    // src: PC_PDB_2019 (CombatMathUtilities::ShapeT<T>: the 4-byte shape header)
+    template <class T>
+    class ShapeT
+    {
+    public:
+        ShapeT(unsigned char aucKind) : usFlags(0), ucKind(aucKind), ucPad(0) {}
+
+        unsigned short usFlags;   // 00
+        unsigned char ucKind;     // 02
+        unsigned char ucPad;      // 03
+    };
+
+    // src: PC_PDB_2019 (CombatMathUtilities::LineSegment)
+    class LineSegment
+    {
+    public:
+        LineSegment(const NiPoint3& arStart, const NiPoint3& arEnd)
+            : Start(arStart), Direction(arEnd - arStart), fLengthSquared(Direction.SqrLength())
+        {
+        }
+
+        NiPoint3 Start;          // 00
+        NiPoint3 Direction;      // 0c
+        float fLengthSquared;    // 18
+    };
+
+    // src: PC_PDB_2019 (CombatMathUtilities::Capsule)
+    class Capsule : public ShapeT<Capsule>
+    {
+    public:
+        template <class T>
+        Capsule(const T& arShape, const NiPoint3& arTranslation)
+            : ShapeT<Capsule>(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(arShape.Center, arShape.Center + arTranslation), fRadius(arShape.fRadius)
+        {
+        }
+
+        LineSegment Segment;   // 04
+        float fRadius;         // 20
+    };
+
+    // src: PC_PDB_2019 (CombatMathUtilities::Sphere)
+    class Sphere
+    {
+    public:
+        unsigned int uiHeader;   // 00 (ShapeT<Sphere>)
+        NiPoint3 Center;         // 04
+        float fRadius;           // 10
+    };
+
+    // src: PC_PDB_2019 (CombatMathUtilities::SweptShape<T>)
+    template <class T>
+    class SweptShape
+    {
+    public:
+        unsigned int uiHeader;   // 00 (ShapeT<SweptShape<T> >)
+        T mShape;                // 04
+        NiPoint3 Translation;    // 18
+    };
+
+    float CalculateDistanceSquared(const LineSegment& arSegment, const NiPoint3& arPoint);
+
+    // src: PC_PDB_2019 (CombatMathUtilities::CheckIntersectionDispatcher2<T1, T2>)
+    template <class T1, class T2>
+    struct CheckIntersectionDispatcher2
+    {
+        static bool CheckIntersection(const T1& arShape1, const T2& arShape2);
+    };
+
+    // src: PC_PDB_2019 0x14099fe10
+    template <>
+    bool CheckIntersectionDispatcher2<SweptShape<Sphere>, Sphere>::CheckIntersection(const SweptShape<Sphere>& arShape1,
+        const Sphere& arShape2)
+    {
+        Capsule kCapsule(arShape2, -arShape1.Translation);
+        float fRadius = kCapsule.fRadius + arShape1.mShape.fRadius;
+        return CalculateDistanceSquared(kCapsule.Segment, arShape1.mShape.Center) <= fRadius * fRadius;
+    }
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Sphere_2
+
+// @f4 0x1409a00b0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_AABB_Sphere {
+// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
+struct SphereShape {
+    uint32_t unk00;   // 00
+    float center[3];  // 04
+    float radius;     // 10
+};
+
+float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
+
+// src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
+bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_AABB_Sphere(const void* shape, SphereShape* sphere)
+{
+    float radius = sphere->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(shape, sphere->center) <= radius * radius;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_AABB_Sphere
+
+// @f4 0x1409a0220
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Box_Sphere {
+// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
+struct SphereShape {
+    uint32_t unk00;   // 00
+    float center[3];  // 04
+    float radius;     // 10
+};
+
+float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
+
+// src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
+bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Box_Sphere(const void* shape, SphereShape* sphere)
+{
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(shape, sphere->center);
+    return distanceSquared <= sphere->radius * sphere->radius;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Box_Sphere
+
+// @f4 0x1409a0250
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Capsule {
+// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
+struct CapsuleShape {
+    uint32_t unk00;     // 00
+    float segment[6];   // 04  start point and direction
+    float unk1C;        // 1C
+    float radius;       // 20
+};
+
+float CombatMathUtilities_CalculateDistanceSquared_LineSegment(const float* first, const float* second);  // squared distance between the two segments
+
+// src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
+bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Capsule(CapsuleShape* capsuleFirst, CapsuleShape* capsuleSecond)
+{
+    float radius = capsuleFirst->radius + capsuleSecond->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_LineSegment(capsuleFirst->segment, capsuleSecond->segment) <= radius * radius;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Capsule
+
+// @f4 0x1409a03b0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Capsule_Point {
+// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
+struct CapsuleShape {
+    uint32_t unk00;     // 00
+    float segment[6];   // 04  start point and direction
+    float unk1C;        // 1C
+    float radius;       // 20
+};
+
+// src: reasoned name. A shape whose point starts at +4.
+struct PointShape {
+    uint32_t unk00;  // 00
+    float point[3];  // 04
+};
+
+float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
+
+// src: reasoned name (one instance of a shape-overlap template). True when the point lies inside the capsule
+// (squared distance to the segment at most the radius squared).
+bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Capsule_Point(CapsuleShape* capsule, PointShape* other)
+{
+    float radius = capsule->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule->segment, other->point) <= radius * radius;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Capsule_Point
+
+// @f4 0x1409a03e0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Capsule_Sphere {
+// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
+struct CapsuleShape {
+    uint32_t unk00;     // 00
+    float segment[6];   // 04  start point and direction
+    float unk1C;        // 1C
+    float radius;       // 20
+};
+
+// src: reasoned name. A shape whose point starts at +4.
+struct PointShape {
+    uint32_t unk00;  // 00
+    float point[3];  // 04
+};
+
+// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
+struct SphereShape {
+    uint32_t unk00;   // 00
+    float center[3];  // 04
+    float radius;     // 10
+};
+
+float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
+
+// src: reasoned name (one instance of a shape-test template). True when the capsule and the sphere overlap.
+bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Capsule_Sphere(CapsuleShape* capsule, SphereShape* sphere)
+{
+    float radius = capsule->radius + sphere->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule->segment, sphere->center) <= radius * radius;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Capsule_Sphere
+
+// @f4 0x1409a0560
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Cone_Sphere {
+// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
+struct SphereShape {
+    uint32_t unk00;   // 00
+    float center[3];  // 04
+    float radius;     // 10
+};
+
+float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
+
+// src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
+bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Cone_Sphere(const void* shape, SphereShape* sphere)
+{
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(shape, sphere->center);
+    return distanceSquared <= sphere->radius * sphere->radius;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Cone_Sphere
+
+// @f4 0x1409a0870
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Point_Capsule {
+// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
+struct CapsuleShape {
+    uint32_t unk00;     // 00
+    float segment[6];   // 04  start point and direction
+    float unk1C;        // 1C
+    float radius;       // 20
+};
+
+// src: reasoned name. A shape whose point starts at +4.
+struct PointShape {
+    uint32_t unk00;  // 00
+    float point[3];  // 04
+};
+
+// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
+struct SphereShape {
+    uint32_t unk00;   // 00
+    float center[3];  // 04
+    float radius;     // 10
+};
+
+float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
+
+// src: reasoned name (one instance of a shape-test template). True when the point lies inside the capsule.
+bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Point_Capsule(PointShape* other, CapsuleShape* capsule)
+{
+    float radius = capsule->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule->segment, other->point) <= radius * radius;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Point_Capsule
+
+// @f4 0x1409a0990
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_AABB {
+class NiPoint3 {
+public:
+  float x, y, z;
+  NiPoint3() {}
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  NiPoint3 &operator=(const NiPoint3 &p) { x = p.x; y = p.y; z = p.z; return *this; }
+  NiPoint3 &operator+=(const NiPoint3 &p) { x += p.x; y += p.y; z += p.z; return *this; }
+  NiPoint3 &operator-=(const NiPoint3 &p) { x -= p.x; y -= p.y; z -= p.z; return *this; }
+  float dot(const NiPoint3 &rhs) const { return x * rhs.x + y * rhs.y + z * rhs.z; }
+  float SqrLength() const { return x * x + y * y + z * z; }
+  NiPoint3 operator+(const NiPoint3 &p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
+  NiPoint3 operator-(const NiPoint3 &p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
+  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+};
+
+extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;  // ShapeT<Capsule> type id
+
+namespace CombatMathUtilities {
+class Shape {
+public:
+  Shape(unsigned char aucType) : usID(0), ucType(aucType), Flags(0) {}
+  unsigned short usID;
+  unsigned char ucType, Flags;
+};
+class LineSegment {
+public:
+  LineSegment(const NiPoint3 &arStart, const NiPoint3 &arEnd)
+      : Start(arStart), Direction(arEnd - arStart), fLengthSquared(Direction.SqrLength()) {}
+  NiPoint3 Start;
+  NiPoint3 Direction;
+  float fLengthSquared;
+};
+class Point : public Shape {
+public:
+  NiPoint3 m_Point;
+};
+class AABB : public Shape {
+public:
+  NiPoint3 Min, Max;
+};
+class __declspec(align(16)) NiMatrix3 {
+public:
+  float m_pEntry[3][4];
+};
+class Box : public Shape {
+public:
+  NiMatrix3 Orientation;
+  NiPoint3 Center, HalfExtents;
+};
+class Cone : public Shape {
+public:
+  LineSegment Segment;
+  float fRadius1, fRadius2;
+};
+class HalfSpace : public Shape {
+public:
+  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
+  NiPoint3 m_PlaneNormal;
+  float m_fPlaneConstant;
+  NiPoint3 Point;
+};
+class Sphere : public Shape {
+public:
+  NiPoint3 Center;
+  float fRadius;
+};
+class Capsule : public Shape {
+public:
+  Capsule(const Sphere &arSphere, const NiPoint3 &arTranslation)
+      : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(arSphere.Center, arSphere.Center + arTranslation), fRadius(arSphere.fRadius) {}
+  LineSegment Segment;
+  float fRadius;
+};
+template <class T> class SweptShape : public Shape {
+public:
+  T mShape;
+  NiPoint3 Translation;
+};
+template <class A, class B> bool CheckIntersection(const A &, const B &);
+template <class A, class B> struct CheckIntersectionDispatcher2 {
+  static bool CheckIntersection(const A &arShape1, const B &arShape2);
+};
+
+template <>
+bool CheckIntersection<Capsule, SweptShape<AABB> >(const Capsule &arShape1, const SweptShape<AABB> &arShape2);
+
+template <>
+// src: PC_PDB_2019 0x1409a0990
+bool CheckIntersectionDispatcher2<Sphere, SweptShape<SweptShape<AABB> > >::CheckIntersection(
+    const Sphere &arShape1, const SweptShape<SweptShape<AABB> > &arShape2) {
+  return CombatMathUtilities::CheckIntersection(Capsule(arShape1, -arShape2.Translation), arShape2.mShape);
+}
+} // namespace CombatMathUtilities
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_AABB
+
+// @f4 0x1409a0a70
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Box {
+class NiPoint3 {
+public:
+  float x, y, z;
+  NiPoint3() {}
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  NiPoint3 &operator=(const NiPoint3 &p) { x = p.x; y = p.y; z = p.z; return *this; }
+  NiPoint3 &operator+=(const NiPoint3 &p) { x += p.x; y += p.y; z += p.z; return *this; }
+  NiPoint3 &operator-=(const NiPoint3 &p) { x -= p.x; y -= p.y; z -= p.z; return *this; }
+  float dot(const NiPoint3 &rhs) const { return x * rhs.x + y * rhs.y + z * rhs.z; }
+  float SqrLength() const { return x * x + y * y + z * z; }
+  NiPoint3 operator+(const NiPoint3 &p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
+  NiPoint3 operator-(const NiPoint3 &p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
+  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+};
+
+extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;  // ShapeT<Capsule> type id
+
+namespace CombatMathUtilities {
+class Shape {
+public:
+  Shape(unsigned char aucType) : usID(0), ucType(aucType), Flags(0) {}
+  unsigned short usID;
+  unsigned char ucType, Flags;
+};
+class LineSegment {
+public:
+  LineSegment(const NiPoint3 &arStart, const NiPoint3 &arEnd)
+      : Start(arStart), Direction(arEnd - arStart), fLengthSquared(Direction.SqrLength()) {}
+  NiPoint3 Start;
+  NiPoint3 Direction;
+  float fLengthSquared;
+};
+class Point : public Shape {
+public:
+  NiPoint3 m_Point;
+};
+class AABB : public Shape {
+public:
+  NiPoint3 Min, Max;
+};
+class __declspec(align(16)) NiMatrix3 {
+public:
+  float m_pEntry[3][4];
+};
+class Box : public Shape {
+public:
+  NiMatrix3 Orientation;
+  NiPoint3 Center, HalfExtents;
+};
+class Cone : public Shape {
+public:
+  LineSegment Segment;
+  float fRadius1, fRadius2;
+};
+class HalfSpace : public Shape {
+public:
+  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
+  NiPoint3 m_PlaneNormal;
+  float m_fPlaneConstant;
+  NiPoint3 Point;
+};
+class Sphere : public Shape {
+public:
+  NiPoint3 Center;
+  float fRadius;
+};
+class Capsule : public Shape {
+public:
+  Capsule(const Sphere &arSphere, const NiPoint3 &arTranslation)
+      : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(arSphere.Center, arSphere.Center + arTranslation), fRadius(arSphere.fRadius) {}
+  LineSegment Segment;
+  float fRadius;
+};
+template <class T> class SweptShape : public Shape {
+public:
+  T mShape;
+  NiPoint3 Translation;
+};
+template <class A, class B> bool CheckIntersection(const A &, const B &);
+template <class A, class B> struct CheckIntersectionDispatcher2 {
+  static bool CheckIntersection(const A &arShape1, const B &arShape2);
+};
+
+template <>
+bool CheckIntersection<Capsule, SweptShape<Box> >(const Capsule &arShape1, const SweptShape<Box> &arShape2);
+
+template <>
+// src: PC_PDB_2019 0x1409a0a70
+bool CheckIntersectionDispatcher2<Sphere, SweptShape<SweptShape<Box> > >::CheckIntersection(
+    const Sphere &arShape1, const SweptShape<SweptShape<Box> > &arShape2) {
+  return CombatMathUtilities::CheckIntersection(Capsule(arShape1, -arShape2.Translation), arShape2.mShape);
+}
+} // namespace CombatMathUtilities
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Box
+
+// @f4 0x1409a0cb0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Cone {
+class NiPoint3 {
+public:
+  float x, y, z;
+  NiPoint3() {}
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  NiPoint3 &operator=(const NiPoint3 &p) { x = p.x; y = p.y; z = p.z; return *this; }
+  NiPoint3 &operator+=(const NiPoint3 &p) { x += p.x; y += p.y; z += p.z; return *this; }
+  NiPoint3 &operator-=(const NiPoint3 &p) { x -= p.x; y -= p.y; z -= p.z; return *this; }
+  float dot(const NiPoint3 &rhs) const { return x * rhs.x + y * rhs.y + z * rhs.z; }
+  float SqrLength() const { return x * x + y * y + z * z; }
+  NiPoint3 operator+(const NiPoint3 &p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
+  NiPoint3 operator-(const NiPoint3 &p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
+  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+};
+
+extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;  // ShapeT<Capsule> type id
+
+namespace CombatMathUtilities {
+class Shape {
+public:
+  Shape(unsigned char aucType) : usID(0), ucType(aucType), Flags(0) {}
+  unsigned short usID;
+  unsigned char ucType, Flags;
+};
+class LineSegment {
+public:
+  LineSegment(const NiPoint3 &arStart, const NiPoint3 &arEnd)
+      : Start(arStart), Direction(arEnd - arStart), fLengthSquared(Direction.SqrLength()) {}
+  NiPoint3 Start;
+  NiPoint3 Direction;
+  float fLengthSquared;
+};
+class Point : public Shape {
+public:
+  NiPoint3 m_Point;
+};
+class AABB : public Shape {
+public:
+  NiPoint3 Min, Max;
+};
+class __declspec(align(16)) NiMatrix3 {
+public:
+  float m_pEntry[3][4];
+};
+class Box : public Shape {
+public:
+  NiMatrix3 Orientation;
+  NiPoint3 Center, HalfExtents;
+};
+class Cone : public Shape {
+public:
+  LineSegment Segment;
+  float fRadius1, fRadius2;
+};
+class HalfSpace : public Shape {
+public:
+  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
+  NiPoint3 m_PlaneNormal;
+  float m_fPlaneConstant;
+  NiPoint3 Point;
+};
+class Sphere : public Shape {
+public:
+  NiPoint3 Center;
+  float fRadius;
+};
+class Capsule : public Shape {
+public:
+  Capsule(const Sphere &arSphere, const NiPoint3 &arTranslation)
+      : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(arSphere.Center, arSphere.Center + arTranslation), fRadius(arSphere.fRadius) {}
+  LineSegment Segment;
+  float fRadius;
+};
+template <class T> class SweptShape : public Shape {
+public:
+  T mShape;
+  NiPoint3 Translation;
+};
+template <class A, class B> bool CheckIntersection(const A &, const B &);
+template <class A, class B> struct CheckIntersectionDispatcher2 {
+  static bool CheckIntersection(const A &arShape1, const B &arShape2);
+};
+
+template <>
+bool CheckIntersection<Capsule, SweptShape<Cone> >(const Capsule &arShape1, const SweptShape<Cone> &arShape2);
+
+template <>
+// src: PC_PDB_2019 0x1409a0cb0
+bool CheckIntersectionDispatcher2<Sphere, SweptShape<SweptShape<Cone> > >::CheckIntersection(
+    const Sphere &arShape1, const SweptShape<SweptShape<Cone> > &arShape2) {
+  return CombatMathUtilities::CheckIntersection(Capsule(arShape1, -arShape2.Translation), arShape2.mShape);
+}
+} // namespace CombatMathUtilities
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Cone
+
+// @f4 0x1409a0d90
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_HalfSpace {
+// addr: 0x1409a0d90
+// src: public PC_PDB_2019 0x1409a0d90 CombatMathUtilities::CheckIntersectionDispatcher2<Sphere,SweptShape<SweptShape<HalfSpace> > >::CheckIntersection
+
+extern const unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+
+class NiPoint3
+{
+public:
+    float x, y, z;
+    NiPoint3() {}
+    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
+    NiPoint3 operator+(const NiPoint3& a) const { return NiPoint3(x + a.x, y + a.y, z + a.z); }
+    NiPoint3 operator-(const NiPoint3& a) const { return NiPoint3(x - a.x, y - a.y, z - a.z); }
+    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+    float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
+};
+
+// common shape header: flags, shape type, padding
+class Shape
+{
+public:
+    uint16_t usFlags;
+    uint8_t ucType;
+    uint8_t ucPad;
+    Shape(uint8_t aType) : usFlags(0), ucType(aType), ucPad(0) {}
+};
+
+class LineSegment
+{
+public:
+    NiPoint3 Start;
+    NiPoint3 Direction;
+    float fLengthSquared;
+    LineSegment(const NiPoint3& aStart, const NiPoint3& aEnd)
+        : Start(aStart), Direction(aEnd - aStart)
+    {
+        fLengthSquared = Direction.Dot(Direction);
+    }
+};
+
+class LocalSphere
+{
+public:
+    uint32_t uiHeader;
+    NiPoint3 Center;
+    float fRadius;
+};
+
+class LocalHalfSpace
+{
+public:
+    uint32_t uiHeader;
+    NiPoint3 Normal;
+    float fDistance;
+    char pad14[0x0c];
+};
+
+class SweptHalfSpace
+{
+public:
+    uint32_t uiHeader;
+    LocalHalfSpace mShape;
+    NiPoint3 Translation;
+};
+
+class SweptSweptHalfSpace
+{
+public:
+    uint32_t uiHeader;
+    SweptHalfSpace mShape;
+    NiPoint3 Translation;
+};
+
+class LocalCapsule : public Shape
+{
+public:
+    LineSegment Segment;
+    float fRadius;
+    LocalCapsule(const NiPoint3& aStart, const NiPoint3& aTranslation, float aRadius)
+        : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(aStart, aStart + aTranslation), fRadius(aRadius) {}
+};
+
+// CombatMathUtilities::CheckIntersection<Capsule,SweptShape<HalfSpace> >
+extern bool CombatMathUtilities_CheckIntersection_Capsule_SweptShape_HalfSpace_2(const LocalCapsule& arShape1, const SweptHalfSpace& arShape2);
+
+class LocalCheckIntersectionDispatcher2
+{
+public:
+    static bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_HalfSpace(const LocalSphere& arShape1, const SweptSweptHalfSpace& arShape2);
+};
+
+bool LocalCheckIntersectionDispatcher2::CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_HalfSpace(const LocalSphere& arShape1, const SweptSweptHalfSpace& arShape2)
+{
+    // the moving sphere is tested as a capsule swept along the reversed translation
+    LocalCapsule capsule(arShape1.Center, -arShape2.Translation, arShape1.fRadius);
+    return CombatMathUtilities_CheckIntersection_Capsule_SweptShape_HalfSpace_2(capsule, arShape2.mShape);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_HalfSpace
+
+// @f4 0x1409a0e70
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Point {
+class NiPoint3 {
+public:
+  float x, y, z;
+  NiPoint3() {}
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  NiPoint3 &operator=(const NiPoint3 &p) { x = p.x; y = p.y; z = p.z; return *this; }
+  NiPoint3 &operator+=(const NiPoint3 &p) { x += p.x; y += p.y; z += p.z; return *this; }
+  NiPoint3 &operator-=(const NiPoint3 &p) { x -= p.x; y -= p.y; z -= p.z; return *this; }
+  float dot(const NiPoint3 &rhs) const { return x * rhs.x + y * rhs.y + z * rhs.z; }
+  float SqrLength() const { return x * x + y * y + z * z; }
+  NiPoint3 operator+(const NiPoint3 &p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
+  NiPoint3 operator-(const NiPoint3 &p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
+  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+};
+
+extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;  // ShapeT<Capsule> type id
+
+namespace CombatMathUtilities {
+class Shape {
+public:
+  Shape(unsigned char aucType) : usID(0), ucType(aucType), Flags(0) {}
+  unsigned short usID;
+  unsigned char ucType, Flags;
+};
+class LineSegment {
+public:
+  LineSegment(const NiPoint3 &arStart, const NiPoint3 &arEnd)
+      : Start(arStart), Direction(arEnd - arStart), fLengthSquared(Direction.SqrLength()) {}
+  NiPoint3 Start;
+  NiPoint3 Direction;
+  float fLengthSquared;
+};
+class Point : public Shape {
+public:
+  NiPoint3 m_Point;
+};
+class AABB : public Shape {
+public:
+  NiPoint3 Min, Max;
+};
+class __declspec(align(16)) NiMatrix3 {
+public:
+  float m_pEntry[3][4];
+};
+class Box : public Shape {
+public:
+  NiMatrix3 Orientation;
+  NiPoint3 Center, HalfExtents;
+};
+class Cone : public Shape {
+public:
+  LineSegment Segment;
+  float fRadius1, fRadius2;
+};
+class HalfSpace : public Shape {
+public:
+  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
+  NiPoint3 m_PlaneNormal;
+  float m_fPlaneConstant;
+  NiPoint3 Point;
+};
+class Sphere : public Shape {
+public:
+  NiPoint3 Center;
+  float fRadius;
+};
+class Capsule : public Shape {
+public:
+  Capsule(const Sphere &arSphere, const NiPoint3 &arTranslation)
+      : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(arSphere.Center, arSphere.Center + arTranslation), fRadius(arSphere.fRadius) {}
+  LineSegment Segment;
+  float fRadius;
+};
+template <class T> class SweptShape : public Shape {
+public:
+  T mShape;
+  NiPoint3 Translation;
+};
+template <class A, class B> bool CheckIntersection(const A &, const B &);
+template <class A, class B> struct CheckIntersectionDispatcher2 {
+  static bool CheckIntersection(const A &arShape1, const B &arShape2);
+};
+
+template <>
+bool CheckIntersection<Capsule, SweptShape<Point> >(const Capsule &arShape1, const SweptShape<Point> &arShape2);
+
+template <>
+// src: PC_PDB_2019 0x1409a0e70
+bool CheckIntersectionDispatcher2<Sphere, SweptShape<SweptShape<Point> > >::CheckIntersection(
+    const Sphere &arShape1, const SweptShape<SweptShape<Point> > &arShape2) {
+  return CombatMathUtilities::CheckIntersection(Capsule(arShape1, -arShape2.Translation), arShape2.mShape);
+}
+} // namespace CombatMathUtilities
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Point
+
+// @f4 0x1409a10d0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_AABB_2 {
+class NiPoint3 {
+public:
+  float x, y, z;
+  NiPoint3() {}
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  NiPoint3 &operator=(const NiPoint3 &p) { x = p.x; y = p.y; z = p.z; return *this; }
+  NiPoint3 &operator+=(const NiPoint3 &p) { x += p.x; y += p.y; z += p.z; return *this; }
+  NiPoint3 &operator-=(const NiPoint3 &p) { x -= p.x; y -= p.y; z -= p.z; return *this; }
+  float dot(const NiPoint3 &rhs) const { return x * rhs.x + y * rhs.y + z * rhs.z; }
+  float SqrLength() const { return x * x + y * y + z * z; }
+  NiPoint3 operator+(const NiPoint3 &p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
+  NiPoint3 operator-(const NiPoint3 &p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
+  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+};
+
+extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;  // ShapeT<Capsule> type id
+
+namespace CombatMathUtilities {
+class Shape {
+public:
+  Shape(unsigned char aucType) : usID(0), ucType(aucType), Flags(0) {}
+  unsigned short usID;
+  unsigned char ucType, Flags;
+};
+class LineSegment {
+public:
+  LineSegment(const NiPoint3 &arStart, const NiPoint3 &arEnd)
+      : Start(arStart), Direction(arEnd - arStart), fLengthSquared(Direction.SqrLength()) {}
+  NiPoint3 Start;
+  NiPoint3 Direction;
+  float fLengthSquared;
+};
+class Point : public Shape {
+public:
+  NiPoint3 m_Point;
+};
+class AABB : public Shape {
+public:
+  NiPoint3 Min, Max;
+};
+class __declspec(align(16)) NiMatrix3 {
+public:
+  float m_pEntry[3][4];
+};
+class Box : public Shape {
+public:
+  NiMatrix3 Orientation;
+  NiPoint3 Center, HalfExtents;
+};
+class Cone : public Shape {
+public:
+  LineSegment Segment;
+  float fRadius1, fRadius2;
+};
+class HalfSpace : public Shape {
+public:
+  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
+  NiPoint3 m_PlaneNormal;
+  float m_fPlaneConstant;
+  NiPoint3 Point;
+};
+class Sphere : public Shape {
+public:
+  NiPoint3 Center;
+  float fRadius;
+};
+class Capsule : public Shape {
+public:
+  Capsule(const Sphere &arSphere, const NiPoint3 &arTranslation)
+      : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(arSphere.Center, arSphere.Center + arTranslation), fRadius(arSphere.fRadius) {}
+  LineSegment Segment;
+  float fRadius;
+};
+template <class T> class SweptShape : public Shape {
+public:
+  T mShape;
+  NiPoint3 Translation;
+};
+template <class A, class B> bool CheckIntersection(const A &, const B &);
+template <class A, class B> struct CheckIntersectionDispatcher2 {
+  static bool CheckIntersection(const A &arShape1, const B &arShape2);
+};
+
+template <>
+bool CheckIntersection<Capsule, AABB>(const Capsule &arShape1, const AABB &arShape2);
+
+template <>
+// src: PC_PDB_2019 0x1409a10d0
+bool CheckIntersectionDispatcher2<Sphere, SweptShape<AABB> >::CheckIntersection(
+    const Sphere &arShape1, const SweptShape<AABB> &arShape2) {
+  return CombatMathUtilities::CheckIntersection(Capsule(arShape1, -arShape2.Translation), arShape2.mShape);
+}
+} // namespace CombatMathUtilities
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_AABB_2
+
+// @f4 0x1409a11b0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Box_2 {
+class NiPoint3 {
+public:
+  float x, y, z;
+  NiPoint3() {}
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  NiPoint3 &operator=(const NiPoint3 &p) { x = p.x; y = p.y; z = p.z; return *this; }
+  NiPoint3 &operator+=(const NiPoint3 &p) { x += p.x; y += p.y; z += p.z; return *this; }
+  NiPoint3 &operator-=(const NiPoint3 &p) { x -= p.x; y -= p.y; z -= p.z; return *this; }
+  float dot(const NiPoint3 &rhs) const { return x * rhs.x + y * rhs.y + z * rhs.z; }
+  float SqrLength() const { return x * x + y * y + z * z; }
+  NiPoint3 operator+(const NiPoint3 &p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
+  NiPoint3 operator-(const NiPoint3 &p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
+  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+};
+
+extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;  // ShapeT<Capsule> type id
+
+namespace CombatMathUtilities {
+class Shape {
+public:
+  Shape(unsigned char aucType) : usID(0), ucType(aucType), Flags(0) {}
+  unsigned short usID;
+  unsigned char ucType, Flags;
+};
+class LineSegment {
+public:
+  LineSegment(const NiPoint3 &arStart, const NiPoint3 &arEnd)
+      : Start(arStart), Direction(arEnd - arStart), fLengthSquared(Direction.SqrLength()) {}
+  NiPoint3 Start;
+  NiPoint3 Direction;
+  float fLengthSquared;
+};
+class Point : public Shape {
+public:
+  NiPoint3 m_Point;
+};
+class AABB : public Shape {
+public:
+  NiPoint3 Min, Max;
+};
+class __declspec(align(16)) NiMatrix3 {
+public:
+  float m_pEntry[3][4];
+};
+class Box : public Shape {
+public:
+  NiMatrix3 Orientation;
+  NiPoint3 Center, HalfExtents;
+};
+class Cone : public Shape {
+public:
+  LineSegment Segment;
+  float fRadius1, fRadius2;
+};
+class HalfSpace : public Shape {
+public:
+  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
+  NiPoint3 m_PlaneNormal;
+  float m_fPlaneConstant;
+  NiPoint3 Point;
+};
+class Sphere : public Shape {
+public:
+  NiPoint3 Center;
+  float fRadius;
+};
+class Capsule : public Shape {
+public:
+  Capsule(const Sphere &arSphere, const NiPoint3 &arTranslation)
+      : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(arSphere.Center, arSphere.Center + arTranslation), fRadius(arSphere.fRadius) {}
+  LineSegment Segment;
+  float fRadius;
+};
+template <class T> class SweptShape : public Shape {
+public:
+  T mShape;
+  NiPoint3 Translation;
+};
+template <class A, class B> bool CheckIntersection(const A &, const B &);
+template <class A, class B> struct CheckIntersectionDispatcher2 {
+  static bool CheckIntersection(const A &arShape1, const B &arShape2);
+};
+
+template <>
+bool CheckIntersection<Capsule, Box>(const Capsule &arShape1, const Box &arShape2);
+
+template <>
+// src: PC_PDB_2019 0x1409a11b0
+bool CheckIntersectionDispatcher2<Sphere, SweptShape<Box> >::CheckIntersection(
+    const Sphere &arShape1, const SweptShape<Box> &arShape2) {
+  return CombatMathUtilities::CheckIntersection(Capsule(arShape1, -arShape2.Translation), arShape2.mShape);
+}
+} // namespace CombatMathUtilities
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Box_2
+
+// @f4 0x1409a1290
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Capsule_2 {
+class NiPoint3
+{
+public:
+	float x;
+	float y;
+	float z;
+
+	NiPoint3() {}
+	NiPoint3(const NiPoint3& arPt) : x(arPt.x), y(arPt.y), z(arPt.z) {}
+	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
+	NiPoint3 operator+(const NiPoint3& arPt) const { return NiPoint3(x + arPt.x, y + arPt.y, z + arPt.z); }
+	NiPoint3 operator-(const NiPoint3& arPt) const { return NiPoint3(x - arPt.x, y - arPt.y, z - arPt.z); }
+	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+	float SqrLength() const { return x * x + y * y + z * z; }
+};
+
+extern bool CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+
+namespace CombatMathUtilities
+{
+	template <class T> class ShapeT
+	{
+	public:
+		ShapeT() : usFlags(0), bDebugDraw(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), bDrawn(false) {}
+
+		unsigned short usFlags;
+		bool bDebugDraw;
+		bool bDrawn;
+	};
+
+	class LineSegment
+	{
+	public:
+		LineSegment(const NiPoint3& arStart, const NiPoint3& arEnd) :
+			Start(arStart), Direction(arEnd - arStart)
+		{
+			fLengthSquared = Direction.SqrLength();
+		}
+
+		NiPoint3 Start;
+		NiPoint3 Direction;
+		float fLengthSquared;
+	};
+
+	float CalculateDistanceSquared(const LineSegment& arSegment1, const LineSegment& arSegment2);
+
+	class Sphere : public ShapeT<Sphere>
+	{
+	public:
+		NiPoint3 Center;
+		float fRadius;
+	};
+
+	class Capsule : public ShapeT<Capsule>
+	{
+	public:
+		Capsule(const Sphere& arSphere, const NiPoint3& arTranslation) :
+			Segment(arSphere.Center, arSphere.Center + arTranslation), fRadius(arSphere.fRadius)
+		{
+		}
+
+		LineSegment Segment;
+		float fRadius;
+	};
+
+	template <class T> class SweptShape : public ShapeT<SweptShape<T> >
+	{
+	public:
+		T mShape;
+		NiPoint3 Translation;
+	};
+
+	template <class T1, class T2> struct CheckIntersectionDispatcher2
+	{
+		static bool CheckIntersection(const T1& arShape1, const T2& arShape2);
+	};
+
+	// src: PC_PDB_2019 0x1409a1290
+	template <>
+	bool CheckIntersectionDispatcher2<Sphere, SweptShape<Capsule> >::CheckIntersection(const Sphere& arShape1, const SweptShape<Capsule>& arShape2)
+	{
+		Capsule sweptSphere(arShape1, -arShape2.Translation);
+		float fRadius = sweptSphere.fRadius + arShape2.mShape.fRadius;
+		return CalculateDistanceSquared(sweptSphere.Segment, arShape2.mShape.Segment) <= fRadius * fRadius;
+	}
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Capsule_2
+
+// @f4 0x1409a1380
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Cone_2 {
+class NiPoint3 {
+public:
+  float x, y, z;
+  NiPoint3() {}
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  NiPoint3 &operator=(const NiPoint3 &p) { x = p.x; y = p.y; z = p.z; return *this; }
+  NiPoint3 &operator+=(const NiPoint3 &p) { x += p.x; y += p.y; z += p.z; return *this; }
+  NiPoint3 &operator-=(const NiPoint3 &p) { x -= p.x; y -= p.y; z -= p.z; return *this; }
+  float dot(const NiPoint3 &rhs) const { return x * rhs.x + y * rhs.y + z * rhs.z; }
+  float SqrLength() const { return x * x + y * y + z * z; }
+  NiPoint3 operator+(const NiPoint3 &p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
+  NiPoint3 operator-(const NiPoint3 &p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
+  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+};
+
+extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;  // ShapeT<Capsule> type id
+
+namespace CombatMathUtilities {
+class Shape {
+public:
+  Shape(unsigned char aucType) : usID(0), ucType(aucType), Flags(0) {}
+  unsigned short usID;
+  unsigned char ucType, Flags;
+};
+class LineSegment {
+public:
+  LineSegment(const NiPoint3 &arStart, const NiPoint3 &arEnd)
+      : Start(arStart), Direction(arEnd - arStart), fLengthSquared(Direction.SqrLength()) {}
+  NiPoint3 Start;
+  NiPoint3 Direction;
+  float fLengthSquared;
+};
+class Point : public Shape {
+public:
+  NiPoint3 m_Point;
+};
+class AABB : public Shape {
+public:
+  NiPoint3 Min, Max;
+};
+class __declspec(align(16)) NiMatrix3 {
+public:
+  float m_pEntry[3][4];
+};
+class Box : public Shape {
+public:
+  NiMatrix3 Orientation;
+  NiPoint3 Center, HalfExtents;
+};
+class Cone : public Shape {
+public:
+  LineSegment Segment;
+  float fRadius1, fRadius2;
+};
+class HalfSpace : public Shape {
+public:
+  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
+  NiPoint3 m_PlaneNormal;
+  float m_fPlaneConstant;
+  NiPoint3 Point;
+};
+class Sphere : public Shape {
+public:
+  NiPoint3 Center;
+  float fRadius;
+};
+class Capsule : public Shape {
+public:
+  Capsule(const Sphere &arSphere, const NiPoint3 &arTranslation)
+      : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(arSphere.Center, arSphere.Center + arTranslation), fRadius(arSphere.fRadius) {}
+  LineSegment Segment;
+  float fRadius;
+};
+template <class T> class SweptShape : public Shape {
+public:
+  T mShape;
+  NiPoint3 Translation;
+};
+template <class A, class B> bool CheckIntersection(const A &, const B &);
+template <class A, class B> struct CheckIntersectionDispatcher2 {
+  static bool CheckIntersection(const A &arShape1, const B &arShape2);
+};
+
+template <>
+bool CheckIntersection<Capsule, Cone>(const Capsule &arShape1, const Cone &arShape2);
+
+template <>
+// src: PC_PDB_2019 0x1409a1380
+bool CheckIntersectionDispatcher2<Sphere, SweptShape<Cone> >::CheckIntersection(
+    const Sphere &arShape1, const SweptShape<Cone> &arShape2) {
+  return CombatMathUtilities::CheckIntersection(Capsule(arShape1, -arShape2.Translation), arShape2.mShape);
+}
+} // namespace CombatMathUtilities
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Cone_2
+
+// @f4 0x1409a1460
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_HalfSpace_2 {
+class NiPoint3 {
+public:
+  float x, y, z;
+  NiPoint3() {}
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  NiPoint3 &operator=(const NiPoint3 &p) { x = p.x; y = p.y; z = p.z; return *this; }
+  NiPoint3 &operator+=(const NiPoint3 &p) { x += p.x; y += p.y; z += p.z; return *this; }
+  NiPoint3 &operator-=(const NiPoint3 &p) { x -= p.x; y -= p.y; z -= p.z; return *this; }
+  float dot(const NiPoint3 &rhs) const { return x * rhs.x + y * rhs.y + z * rhs.z; }
+  float SqrLength() const { return x * x + y * y + z * z; }
+  NiPoint3 operator+(const NiPoint3 &p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
+  NiPoint3 operator-(const NiPoint3 &p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
+  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+};
+
+extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;  // ShapeT<Capsule> type id
+
+namespace CombatMathUtilities {
+class Shape {
+public:
+  Shape(unsigned char aucType) : usID(0), ucType(aucType), Flags(0) {}
+  unsigned short usID;
+  unsigned char ucType, Flags;
+};
+class LineSegment {
+public:
+  LineSegment(const NiPoint3 &arStart, const NiPoint3 &arEnd)
+      : Start(arStart), Direction(arEnd - arStart), fLengthSquared(Direction.SqrLength()) {}
+  NiPoint3 Start;
+  NiPoint3 Direction;
+  float fLengthSquared;
+};
+class Point : public Shape {
+public:
+  NiPoint3 m_Point;
+};
+class AABB : public Shape {
+public:
+  NiPoint3 Min, Max;
+};
+class __declspec(align(16)) NiMatrix3 {
+public:
+  float m_pEntry[3][4];
+};
+class Box : public Shape {
+public:
+  NiMatrix3 Orientation;
+  NiPoint3 Center, HalfExtents;
+};
+class Cone : public Shape {
+public:
+  LineSegment Segment;
+  float fRadius1, fRadius2;
+};
+class HalfSpace : public Shape {
+public:
+  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
+  NiPoint3 m_PlaneNormal;
+  float m_fPlaneConstant;
+  NiPoint3 Point;
+};
+class Sphere : public Shape {
+public:
+  NiPoint3 Center;
+  float fRadius;
+};
+class Capsule : public Shape {
+public:
+  Capsule(const Sphere &arSphere, const NiPoint3 &arTranslation)
+      : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(arSphere.Center, arSphere.Center + arTranslation), fRadius(arSphere.fRadius) {}
+  LineSegment Segment;
+  float fRadius;
+};
+template <class T> class SweptShape : public Shape {
+public:
+  T mShape;
+  NiPoint3 Translation;
+};
+template <class A, class B> bool CheckIntersection(const A &, const B &);
+template <class A, class B> struct CheckIntersectionDispatcher2 {
+  static bool CheckIntersection(const A &arShape1, const B &arShape2);
+};
+
+template <>
+bool CheckIntersection<Capsule, HalfSpace>(const Capsule &arShape1, const HalfSpace &arShape2);
+
+template <>
+// src: PC_PDB_2019 0x1409a1460
+bool CheckIntersectionDispatcher2<Sphere, SweptShape<HalfSpace> >::CheckIntersection(
+    const Sphere &arShape1, const SweptShape<HalfSpace> &arShape2) {
+  return CombatMathUtilities::CheckIntersection(Capsule(arShape1, -arShape2.Translation), arShape2.mShape);
+}
+} // namespace CombatMathUtilities
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_HalfSpace_2
+
+// @f4 0x1409a1540
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Point_2 {
+class NiPoint3 {
+public:
+  float x, y, z;
+  NiPoint3() {}
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  NiPoint3 &operator=(const NiPoint3 &p) { x = p.x; y = p.y; z = p.z; return *this; }
+  NiPoint3 &operator+=(const NiPoint3 &p) { x += p.x; y += p.y; z += p.z; return *this; }
+  NiPoint3 &operator-=(const NiPoint3 &p) { x -= p.x; y -= p.y; z -= p.z; return *this; }
+  float dot(const NiPoint3 &rhs) const { return x * rhs.x + y * rhs.y + z * rhs.z; }
+  float SqrLength() const { return x * x + y * y + z * z; }
+  NiPoint3 operator+(const NiPoint3 &p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
+  NiPoint3 operator-(const NiPoint3 &p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
+  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+};
+
+extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;  // ShapeT<Capsule> type id
+
+namespace CombatMathUtilities {
+class Shape {
+public:
+  Shape(unsigned char aucType) : usID(0), ucType(aucType), Flags(0) {}
+  unsigned short usID;
+  unsigned char ucType, Flags;
+};
+class LineSegment {
+public:
+  LineSegment(const NiPoint3 &arStart, const NiPoint3 &arEnd)
+      : Start(arStart), Direction(arEnd - arStart), fLengthSquared(Direction.SqrLength()) {}
+  NiPoint3 Start;
+  NiPoint3 Direction;
+  float fLengthSquared;
+};
+class Point : public Shape {
+public:
+  NiPoint3 m_Point;
+};
+class AABB : public Shape {
+public:
+  NiPoint3 Min, Max;
+};
+class __declspec(align(16)) NiMatrix3 {
+public:
+  float m_pEntry[3][4];
+};
+class Box : public Shape {
+public:
+  NiMatrix3 Orientation;
+  NiPoint3 Center, HalfExtents;
+};
+class Cone : public Shape {
+public:
+  LineSegment Segment;
+  float fRadius1, fRadius2;
+};
+class HalfSpace : public Shape {
+public:
+  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
+  NiPoint3 m_PlaneNormal;
+  float m_fPlaneConstant;
+  NiPoint3 Point;
+};
+class Sphere : public Shape {
+public:
+  NiPoint3 Center;
+  float fRadius;
+};
+class Capsule : public Shape {
+public:
+  Capsule(const Sphere &arSphere, const NiPoint3 &arTranslation)
+      : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(arSphere.Center, arSphere.Center + arTranslation), fRadius(arSphere.fRadius) {}
+  LineSegment Segment;
+  float fRadius;
+};
+template <class T> class SweptShape : public Shape {
+public:
+  T mShape;
+  NiPoint3 Translation;
+};
+template <class A, class B> bool CheckIntersection(const A &, const B &);
+template <class A, class B> struct CheckIntersectionDispatcher2 {
+  static bool CheckIntersection(const A &arShape1, const B &arShape2);
+};
+
+float CalculateDistanceSquared(const LineSegment &arSegment, const NiPoint3 &arPoint);
+inline bool CheckIntersection(const Capsule &arCapsule, const Point &arPoint) {
+  float fRadius = arCapsule.fRadius;
+  return CalculateDistanceSquared(arCapsule.Segment, arPoint.m_Point) <= fRadius * fRadius;
+}
+
+template <>
+// src: PC_PDB_2019 0x1409a1540
+bool CheckIntersectionDispatcher2<Sphere, SweptShape<Point> >::CheckIntersection(
+    const Sphere &arShape1, const SweptShape<Point> &arShape2) {
+  return CombatMathUtilities::CheckIntersection(Capsule(arShape1, -arShape2.Translation), arShape2.mShape);
+}
+} // namespace CombatMathUtilities
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Point_2
+
+// @f4 0x1409a1620
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_2 {
+// addr: 0x1409a1620
+// src: public PC_PDB_2019 0x1409a1620 CombatMathUtilities::CheckIntersectionDispatcher2<Sphere,SweptShape<Sphere> >::CheckIntersection
+
+extern const unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+
+class LocalNiPoint3
+{
+public:
+    float x, y, z;
+    LocalNiPoint3() {}
+    LocalNiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    LocalNiPoint3(const LocalNiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
+    LocalNiPoint3 operator+(const LocalNiPoint3& a) const { return LocalNiPoint3(x + a.x, y + a.y, z + a.z); }
+    LocalNiPoint3 operator-(const LocalNiPoint3& a) const { return LocalNiPoint3(x - a.x, y - a.y, z - a.z); }
+    LocalNiPoint3 operator-() const { return LocalNiPoint3(-x, -y, -z); }
+    float Dot(const LocalNiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
+};
+
+// common shape header: flags, shape type, padding
+class Shape
+{
+public:
+    uint16_t usFlags;
+    uint8_t ucType;
+    uint8_t ucPad;
+    Shape(uint8_t aType) : usFlags(0), ucType(aType), ucPad(0) {}
+};
+
+class LocalLineSegment
+{
+public:
+    LocalNiPoint3 Start;
+    LocalNiPoint3 Direction;
+    float fLengthSquared;
+    LocalLineSegment(const LocalNiPoint3& aStart, const LocalNiPoint3& aEnd)
+        : Start(aStart), Direction(aEnd - aStart)
+    {
+        fLengthSquared = Direction.Dot(Direction);
+    }
+};
+
+class LocalSphere
+{
+public:
+    uint32_t uiHeader;
+    LocalNiPoint3 Center;
+    float fRadius;
+};
+
+class SweptSphere
+{
+public:
+    uint32_t uiHeader;
+    LocalSphere mShape;
+    LocalNiPoint3 Translation;
+};
+
+class Capsule : public Shape
+{
+public:
+    LocalLineSegment Segment;
+    float fRadius;
+    Capsule(const LocalNiPoint3& aStart, const LocalNiPoint3& aTranslation, float aRadius)
+        : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(aStart, aStart + aTranslation), fRadius(aRadius) {}
+};
+
+// CombatMathUtilities::CalculateDistanceSquared(LineSegment const&, NiPoint3 const&)
+extern float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const LocalLineSegment& arSegment, const LocalNiPoint3& arPoint);
+
+class LocalCheckIntersectionDispatcher2
+{
+public:
+    static bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_2(const LocalSphere& arShape1, const SweptSphere& arShape2);
+};
+
+bool LocalCheckIntersectionDispatcher2::CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_2(const LocalSphere& arShape1, const SweptSphere& arShape2)
+{
+    // the moving sphere is tested as a capsule swept along the reversed translation
+    Capsule capsule(arShape1.Center, -arShape2.Translation, arShape1.fRadius);
+    const float fRadius = capsule.fRadius + arShape2.mShape.fRadius;
+    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule.Segment, arShape2.mShape.Center) <= fRadius * fRadius;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_2
+
+// @f4 0x1409a1710
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_AABB {
+// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
+struct SphereShape {
+    uint32_t unk00;   // 00
+    float center[3];  // 04
+    float radius;     // 10
+};
+
+float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
+
+// src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
+bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_AABB(SphereShape* sphere, const void* shape)
+{
+    float radius = sphere->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(shape, sphere->center) <= radius * radius;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_AABB
+
+// @f4 0x1409a1750
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_Box {
+extern "C" {
+    float CombatMathUtilities_CalculateDistanceSquared_Box(void* param1, void* param2);
+}
+
+struct TargetObject {
+    uint8_t unk_0[16];
+    float unk_10;
+};
+
+bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_Box(TargetObject* self, void* param2) {
+    float result_val = CombatMathUtilities_CalculateDistanceSquared_Box(param2, (uint8_t*)self + 4);
+    float self_val = self->unk_10;
+    return (self_val * self_val) >= result_val;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_Box
+
+// @f4 0x1409a1780
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_Capsule {
+// The records touched by this routine: a bounded point and a capsule whose
+// segment is an origin, an axis and the length of that axis.
+struct RangePoint {
+    uint32_t kind;
+    float x;
+    float y;
+    float z;
+    float radius;
+};
+
+struct RangeCapsule {
+    uint32_t kind;
+    float x;
+    float y;
+    float z;
+    float axisX;
+    float axisY;
+    float axisZ;
+    float axisLength;
+    float radius;
+};
+
+// Squared distance from a point to a capsule; both arguments start at the
+// first coordinate of the corresponding geometry block.
+float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* capsule, const float* point);
+
+// No published symbol name is known at this address.
+bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_Capsule(const RangePoint* point, const RangeCapsule* capsule) {
+    float reach = capsule->radius + point->radius;
+    float distanceSq = CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(&capsule->x, &point->x);
+    return distanceSq <= reach * reach;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_Capsule
+
+// @f4 0x1409a17c0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_Cone {
+struct Point
+{
+    float x, y, z;
+};
+
+struct Target;
+
+float CombatMathUtilities_CalculateDistanceSquared_Cone(Target* target, const Point* point); // squared distance
+
+struct Sphere
+{
+    bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_Cone(Target* target);
+
+    uint32_t        unk00;
+    Point center; // 0x04
+    float           radius; // 0x10
+};
+
+// True when the target lies within the radius of the center.
+bool Sphere::CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_Cone(Target* target)
+{
+    float distance = CombatMathUtilities_CalculateDistanceSquared_Cone(target, &center);
+    return radius * radius >= distance;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_Cone
+
+// @f4 0x1409a1950
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_AABB_Sphere {
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Segment {
+    uint16_t flags;
+    uint8_t flag2;
+    uint8_t flag3;
+    Vector3 start;
+    Vector3 delta;
+    float lengthSquared;
+    float extra;
+};
+
+struct SegmentSource {
+    char header[8];
+    Vector3 origin;
+    float extra;
+    Vector3 extent;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_3(void* context, Segment* segment);
+
+// Builds a segment from an origin, an extent and a scalar, then passes it on.
+uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_AABB_Sphere(void* context, SegmentSource* source) {
+    Segment segment;
+    float startX = source->origin.x;
+    float startY = source->origin.y;
+    float startZ = source->origin.z;
+    float endX = startX + source->extent.x;
+    float endY = startY + source->extent.y;
+    float endZ = startZ + source->extent.z;
+    float dx = endX - startX;
+    float dy = endY - startY;
+    float dz = endZ - startZ;
+    segment.flags = 0;
+    segment.flag2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    segment.flag3 = 0;
+    segment.start.x = startX;
+    segment.start.y = startY;
+    segment.start.z = startZ;
+    segment.delta.x = dx;
+    segment.delta.y = dy;
+    segment.delta.z = dz;
+    segment.lengthSquared = dx * dx + dy * dy + dz * dz;
+    segment.extra = source->extra;
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_3(context, &segment);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_AABB_Sphere
+
+// @f4 0x1409a1b30
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Box_Sphere {
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Segment {
+    uint16_t flags;
+    uint8_t flag2;
+    uint8_t flag3;
+    Vector3 start;
+    Vector3 delta;
+    float lengthSquared;
+    float extra;
+};
+
+struct SegmentSource {
+    char header[8];
+    Vector3 origin;
+    float extra;
+    Vector3 extent;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_3(void* context, Segment* segment);
+
+// Builds a segment from an origin, an extent and a scalar, then passes it on.
+uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Box_Sphere(void* context, SegmentSource* source) {
+    Segment segment;
+    float startX = source->origin.x;
+    float startY = source->origin.y;
+    float startZ = source->origin.z;
+    float endX = startX + source->extent.x;
+    float endY = startY + source->extent.y;
+    float endZ = startZ + source->extent.z;
+    float dx = endX - startX;
+    float dy = endY - startY;
+    float dz = endZ - startZ;
+    segment.flags = 0;
+    segment.flag2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    segment.flag3 = 0;
+    segment.start.x = startX;
+    segment.start.y = startY;
+    segment.start.z = startZ;
+    segment.delta.x = dx;
+    segment.delta.y = dy;
+    segment.delta.z = dz;
+    segment.lengthSquared = dx * dx + dy * dy + dz * dz;
+    segment.extra = source->extra;
+    return CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_3(context, &segment);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Box_Sphere
+
+// @f4 0x1409a1d10
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Capsule_Sphere {
+extern bool CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+
+// src: modding community
+struct NiPoint3 {
+    float x;
+    float y;
+    float z;
+
+    NiPoint3 operator+(const NiPoint3& other) const
+    {
+        NiPoint3 result = { x + other.x, y + other.y, z + other.z };
+        return result;
+    }
+
+    NiPoint3 operator-(const NiPoint3& other) const
+    {
+        NiPoint3 result = { x - other.x, y - other.y, z - other.z };
+        return result;
+    }
+
+    float SqrLength() const { return x * x + y * y + z * z; }
+};
+
+struct SweepInput {
+    uint8_t unk00[0x8];
+    NiPoint3 start;
+    float radius;
+    NiPoint3 offset;
+};
+
+struct SweepQuery {
+    uint16_t flags;
+    bool useGlobalSetting;
+    bool flag3;
+    NiPoint3 start;
+    NiPoint3 delta;
+    float lengthSquared;
+    float radius;
+};
+
+struct World;
+bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_4(World* world, SweepQuery* query);
+
+// Sweeps a sphere from the input's start along its offset.
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Capsule_Sphere(World* world, const SweepInput* input)
+{
+    SweepQuery query;
+    query.flags = 0;
+    query.useGlobalSetting = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    query.flag3 = false;
+    query.start = input->start;
+    NiPoint3 end = query.start + input->offset;
+    query.delta = end - query.start;
+    query.lengthSquared = query.delta.SqrLength();
+    query.radius = input->radius;
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_4(world, &query);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Capsule_Sphere
+
+// @f4 0x1409a1ef0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Cone_Sphere {
+struct Point
+{
+    float x, y, z;
+
+    Point operator+(const Point& other) const
+    {
+        Point sum = { x + other.x, y + other.y, z + other.z };
+        return sum;
+    }
+
+    Point operator-(const Point& other) const
+    {
+        Point difference = { x - other.x, y - other.y, z - other.z };
+        return difference;
+    }
+
+    float LengthSquared() const { return x * x + y * y + z * z; }
+};
+
+struct SearchInput
+{
+    uintptr_t unknown00;
+    Point origin;
+    float radius;
+    Point offset;
+};
+
+struct SearchQuery
+{
+    uint16_t flags;
+    uint8_t mode;
+    uint8_t reserved;
+    Point origin;
+    Point direction;
+    float distanceSquared;
+    float radius;
+};
+
+struct SearchContext;
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_3(SearchContext* context, const SearchQuery* query);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Cone_Sphere(SearchContext* context, const SearchInput* input)
+{
+    const Point origin = input->origin;
+    SearchQuery query;
+    query.reserved = 0;
+    query.flags = 0;
+    query.mode = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    const Point end = origin + input->offset;
+    query.direction = end - origin;
+    query.origin = origin;
+    query.distanceSquared = query.direction.LengthSquared();
+    query.radius = input->radius;
+    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_3(context, &query);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Cone_Sphere
+
+// @f4 0x1409a20d0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_HalfSpace_Sphere {
+
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Segment {
+    uint16_t flags;
+    uint8_t flag2;
+    uint8_t flag3;
+    Vector3 start;
+    Vector3 delta;
+    float lengthSquared;
+    float extra;
+};
+
+struct SegmentSource {
+    char header[8];
+    Vector3 origin;
+    float extra;
+    Vector3 extent;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_3(void* context, Segment* segment);
+
+// Builds a segment from an origin, an extent and a scalar, then passes it on.
+uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_HalfSpace_Sphere(void* context, SegmentSource* source) {
+    Segment segment;
+    float startX = source->origin.x;
+    float startY = source->origin.y;
+    float startZ = source->origin.z;
+    float endX = startX + source->extent.x;
+    float endY = startY + source->extent.y;
+    float endZ = startZ + source->extent.z;
+    float dx = endX - startX;
+    float dy = endY - startY;
+    float dz = endZ - startZ;
+    segment.flags = 0;
+    segment.flag2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    segment.flag3 = 0;
+    segment.start.x = startX;
+    segment.start.y = startY;
+    segment.start.z = startZ;
+    segment.delta.x = dx;
+    segment.delta.y = dy;
+    segment.delta.z = dz;
+    segment.lengthSquared = dx * dx + dy * dy + dz * dz;
+    segment.extra = source->extra;
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_3(context, &segment);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_HalfSpace_Sphere
+
+// @f4 0x1409a22b0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Point_Sphere {
+struct Point
+{
+    float x, y, z;
+
+    Point operator+(const Point& other) const
+    {
+        Point sum = { x + other.x, y + other.y, z + other.z };
+        return sum;
+    }
+
+    Point operator-(const Point& other) const
+    {
+        Point difference = { x - other.x, y - other.y, z - other.z };
+        return difference;
+    }
+
+    float LengthSquared() const { return x * x + y * y + z * z; }
+};
+
+struct SearchInput
+{
+    uintptr_t searchDescriptor;
+    Point origin;
+    float radius;
+    Point offset;
+};
+
+struct SearchQuery
+{
+    uint16_t flags;
+    uint8_t mode;
+    uint8_t reserved;
+    Point origin;
+    Point direction;
+    float distanceSquared;
+    float radius;
+};
+
+struct SearchContext;
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+bool CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_3(SearchContext* context, const SearchQuery* query);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Point_Sphere(SearchContext* context, const SearchInput* input)
+{
+    const Point origin = input->origin;
+    SearchQuery query;
+    query.reserved = 0;
+    query.flags = 0;
+    query.mode = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    const Point end = origin + input->offset;
+    query.direction = end - origin;
+    query.origin = origin;
+    query.distanceSquared = query.direction.LengthSquared();
+    query.radius = input->radius;
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_3(context, &query);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Point_Sphere
+
+// @f4 0x1409a2490
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere {
+
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Segment {
+    uint16_t flags;
+    uint8_t flag2;
+    uint8_t flag3;
+    Vector3 start;
+    Vector3 delta;
+    float lengthSquared;
+    float extra;
+};
+
+struct SegmentSource {
+    char header[8];
+    Vector3 origin;
+    float extra;
+    Vector3 extent;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Capsule_3(void* context, Segment* segment);
+
+// Builds a segment from an origin, an extent and a scalar, then passes it on.
+uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere(void* context, SegmentSource* source) {
+    Segment segment;
+    float startX = source->origin.x;
+    float startY = source->origin.y;
+    float startZ = source->origin.z;
+    float endX = startX + source->extent.x;
+    float endY = startY + source->extent.y;
+    float endZ = startZ + source->extent.z;
+    float dx = endX - startX;
+    float dy = endY - startY;
+    float dz = endZ - startZ;
+    segment.flags = 0;
+    segment.flag2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    segment.flag3 = 0;
+    segment.start.x = startX;
+    segment.start.y = startY;
+    segment.start.z = startZ;
+    segment.delta.x = dx;
+    segment.delta.y = dy;
+    segment.delta.z = dz;
+    segment.lengthSquared = dx * dx + dy * dy + dz * dz;
+    segment.extra = source->extra;
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Capsule_3(context, &segment);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere
+
+// @f4 0x1409a2670
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_AABB_Sphere_2 {
+struct Point
+{
+    float x, y, z;
+
+    Point operator+(const Point& other) const
+    {
+        Point sum = { x + other.x, y + other.y, z + other.z };
+        return sum;
+    }
+
+    Point operator-(const Point& other) const
+    {
+        Point difference = { x - other.x, y - other.y, z - other.z };
+        return difference;
+    }
+
+    float LengthSquared() const { return x * x + y * y + z * z; }
+};
+
+struct SearchInput
+{
+    uintptr_t unknown00;
+    Point origin;
+    float radius;
+    Point offset;
+};
+
+struct SearchQuery
+{
+    uint16_t flags;
+    uint8_t mode;
+    uint8_t reserved;
+    Point origin;
+    Point direction;
+    float distanceSquared;
+    float radius;
+};
+
+struct SearchContext;
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+bool CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_6(SearchContext* context, const SearchQuery* query);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_AABB_Sphere_2(SearchContext* context, const SearchInput* input)
+{
+    const Point origin = input->origin;
+    SearchQuery query;
+    query.reserved = 0;
+    query.flags = 0;
+    query.mode = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    const Point end = origin + input->offset;
+    query.direction = end - origin;
+    query.origin = origin;
+    query.distanceSquared = query.direction.LengthSquared();
+    query.radius = input->radius;
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_6(context, &query);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_AABB_Sphere_2
+
+// @f4 0x1409a2850
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Box_Sphere_2 {
+
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Segment {
+    uint16_t flags;
+    uint8_t flag2;
+    uint8_t flag3;
+    Vector3 start;
+    Vector3 delta;
+    float lengthSquared;
+    float extra;
+};
+
+struct SegmentSource {
+    char header[8];
+    Vector3 origin;
+    float extra;
+    Vector3 extent;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_6(void* context, Segment* segment);
+
+// Builds a segment from an origin, an extent and a scalar, then passes it on.
+uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Box_Sphere_2(void* context, SegmentSource* source) {
+    Segment segment;
+    float startX = source->origin.x;
+    float startY = source->origin.y;
+    float startZ = source->origin.z;
+    float endX = startX + source->extent.x;
+    float endY = startY + source->extent.y;
+    float endZ = startZ + source->extent.z;
+    float dx = endX - startX;
+    float dy = endY - startY;
+    float dz = endZ - startZ;
+    segment.flags = 0;
+    segment.flag2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    segment.flag3 = 0;
+    segment.start.x = startX;
+    segment.start.y = startY;
+    segment.start.z = startZ;
+    segment.delta.x = dx;
+    segment.delta.y = dy;
+    segment.delta.z = dz;
+    segment.lengthSquared = dx * dx + dy * dy + dz * dz;
+    segment.extra = source->extra;
+    return CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_6(context, &segment);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Box_Sphere_2
+
+// @f4 0x1409a2ca0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Cone_Sphere_2 {
+struct QueryResult {
+    uint16_t unk00;
+    uint8_t flag;
+    uint8_t unk03;
+    float x;
+    float y;
+    float z;
+    float dx;
+    float dy;
+    float dz;
+    float distSq;
+    float extra;
+};
+
+struct QueryInput {
+    uint32_t unk00;
+    uint32_t unk04;
+    float x;
+    float y;
+    float z;
+    float extra;
+    float ex;
+    float ey;
+    float ez;
+};
+
+extern "C" uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+extern "C" void CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_6(void* self, QueryResult* result);
+
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Cone_Sphere_2(void* self, const QueryInput* in)
+{
+    float x = in->x;
+    float y = in->y;
+    float z = in->z;
+    float dx = (x + in->ex) - x;
+    float dy = (y + in->ey) - y;
+    float dz = (z + in->ez) - z;
+    float distSq = dy * dy + dx * dx + dz * dz;
+    float extra = in->extra;
+    QueryResult r = {0, CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType, 0, x, y, z, dx, dy, dz, distSq, extra};
+    CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_6(self, &r);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Cone_Sphere_2
+
+// @f4 0x1409a2e80
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_HalfSpace_Sphere_2 {
+
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Segment {
+    uint16_t flags;
+    uint8_t flag2;
+    uint8_t flag3;
+    Vector3 start;
+    Vector3 delta;
+    float lengthSquared;
+    float extra;
+};
+
+struct SegmentSource {
+    char header[8];
+    Vector3 origin;
+    float extra;
+    Vector3 extent;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_6(void* context, Segment* segment);
+
+// Builds a segment from an origin, an extent and a scalar, then passes it on.
+uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_HalfSpace_Sphere_2(void* context, SegmentSource* source) {
+    Segment segment;
+    float startX = source->origin.x;
+    float startY = source->origin.y;
+    float startZ = source->origin.z;
+    float endX = startX + source->extent.x;
+    float endY = startY + source->extent.y;
+    float endZ = startZ + source->extent.z;
+    float dx = endX - startX;
+    float dy = endY - startY;
+    float dz = endZ - startZ;
+    segment.flags = 0;
+    segment.flag2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    segment.flag3 = 0;
+    segment.start.x = startX;
+    segment.start.y = startY;
+    segment.start.z = startZ;
+    segment.delta.x = dx;
+    segment.delta.y = dy;
+    segment.delta.z = dz;
+    segment.lengthSquared = dx * dx + dy * dy + dz * dz;
+    segment.extra = source->extra;
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_6(context, &segment);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_HalfSpace_Sphere_2
+
+// @f4 0x1409a3060
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Point_Sphere_2 {
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Segment {
+    uint16_t flags;
+    uint8_t flag2;
+    uint8_t flag3;
+    Vector3 start;
+    Vector3 delta;
+    float lengthSquared;
+    float extra;
+};
+
+struct SegmentSource {
+    char header[8];
+    Vector3 origin;
+    float extra;
+    Vector3 extent;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_6(void* context, Segment* segment);
+
+// Builds a segment from an origin, an extent and a scalar, then passes it on.
+uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Point_Sphere_2(void* context, SegmentSource* source) {
+    Segment segment;
+    float startX = source->origin.x;
+    float startY = source->origin.y;
+    float startZ = source->origin.z;
+    float endX = startX + source->extent.x;
+    float endY = startY + source->extent.y;
+    float endZ = startZ + source->extent.z;
+    float dx = endX - startX;
+    float dy = endY - startY;
+    float dz = endZ - startZ;
+    segment.flags = 0;
+    segment.flag2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    segment.flag3 = 0;
+    segment.start.x = startX;
+    segment.start.y = startY;
+    segment.start.z = startZ;
+    segment.delta.x = dx;
+    segment.delta.y = dy;
+    segment.delta.z = dz;
+    segment.lengthSquared = dx * dx + dy * dy + dz * dz;
+    segment.extra = source->extra;
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_6(context, &segment);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Point_Sphere_2
+
+// @f4 0x1409a32d0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_AABB {
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Segment {
+    uint16_t flags;
+    uint8_t flag2;
+    uint8_t flag3;
+    Vector3 start;
+    Vector3 delta;
+    float lengthSquared;
+    float extra;
+};
+
+struct SegmentSource {
+    char header[8];
+    Vector3 origin;
+    float extra;
+    Vector3 extent;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_AABB(Segment* segment);
+
+// Builds a segment from an origin, an extent and a scalar, then passes it on.
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_AABB(SegmentSource* source) {
+    Segment segment;
+    float startX = source->origin.x;
+    float startY = source->origin.y;
+    float startZ = source->origin.z;
+    float endX = startX + source->extent.x;
+    float endY = startY + source->extent.y;
+    float endZ = startZ + source->extent.z;
+    float dx = endX - startX;
+    float dy = endY - startY;
+    float dz = endZ - startZ;
+    segment.flags = 0;
+    segment.flag2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    segment.flag3 = 0;
+    segment.start.x = startX;
+    segment.start.y = startY;
+    segment.start.z = startZ;
+    segment.delta.x = dx;
+    segment.delta.y = dy;
+    segment.delta.z = dz;
+    segment.lengthSquared = dx * dx + dy * dy + dz * dz;
+    segment.extra = source->extra;
+    CombatMathUtilities_CheckIntersection_Capsule_SweptShape_AABB(&segment);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_AABB
+
+// @f4 0x1409a3380
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Box {
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Segment {
+    uint16_t flags;
+    uint8_t flag2;
+    uint8_t flag3;
+    Vector3 start;
+    Vector3 delta;
+    float lengthSquared;
+    float extra;
+};
+
+struct SegmentSource {
+    char header[8];
+    Vector3 origin;
+    float extra;
+    Vector3 extent;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Box(Segment* segment);
+
+// Builds a segment from an origin, an extent and a scalar, then passes it on.
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Box(SegmentSource* source) {
+    Segment segment;
+    float startX = source->origin.x;
+    float startY = source->origin.y;
+    float startZ = source->origin.z;
+    float endX = startX + source->extent.x;
+    float endY = startY + source->extent.y;
+    float endZ = startZ + source->extent.z;
+    float dx = endX - startX;
+    float dy = endY - startY;
+    float dz = endZ - startZ;
+    segment.flags = 0;
+    segment.flag2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    segment.flag3 = 0;
+    segment.start.x = startX;
+    segment.start.y = startY;
+    segment.start.z = startZ;
+    segment.delta.x = dx;
+    segment.delta.y = dy;
+    segment.delta.z = dz;
+    segment.lengthSquared = dx * dx + dy * dy + dz * dz;
+    segment.extra = source->extra;
+    CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Box(&segment);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Box
+
+// @f4 0x1409a3430
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Capsule {
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Segment {
+    uint16_t flags;
+    uint8_t flag2;
+    uint8_t flag3;
+    Vector3 start;
+    Vector3 delta;
+    float lengthSquared;
+    float extra;
+};
+
+struct SegmentSource {
+    char header[8];
+    Vector3 origin;
+    float extra;
+    Vector3 extent;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+void CombatMathUtilities_CheckIntersection_Capsule_SweptShape(Segment* segment);
+
+// Builds a segment from an origin, an extent and a scalar, then passes it on.
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Capsule(SegmentSource* source) {
+    Segment segment;
+    float startX = source->origin.x;
+    float startY = source->origin.y;
+    float startZ = source->origin.z;
+    float endX = startX + source->extent.x;
+    float endY = startY + source->extent.y;
+    float endZ = startZ + source->extent.z;
+    float dx = endX - startX;
+    float dy = endY - startY;
+    float dz = endZ - startZ;
+    segment.flags = 0;
+    segment.flag2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    segment.flag3 = 0;
+    segment.start.x = startX;
+    segment.start.y = startY;
+    segment.start.z = startZ;
+    segment.delta.x = dx;
+    segment.delta.y = dy;
+    segment.delta.z = dz;
+    segment.lengthSquared = dx * dx + dy * dy + dz * dz;
+    segment.extra = source->extra;
+    CombatMathUtilities_CheckIntersection_Capsule_SweptShape(&segment);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Capsule
+
+// @f4 0x1409a34e0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Cone {
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Segment {
+    uint16_t flags;
+    uint8_t flag2;
+    uint8_t flag3;
+    Vector3 start;
+    Vector3 delta;
+    float lengthSquared;
+    float extra;
+};
+
+struct SegmentSource {
+    char header[8];
+    Vector3 origin;
+    float extra;
+    Vector3 extent;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Cone(Segment* segment);
+
+// Builds a segment from an origin, an extent and a scalar, then passes it on.
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Cone(SegmentSource* source) {
+    Segment segment;
+    float startX = source->origin.x;
+    float startY = source->origin.y;
+    float startZ = source->origin.z;
+    float endX = startX + source->extent.x;
+    float endY = startY + source->extent.y;
+    float endZ = startZ + source->extent.z;
+    float dx = endX - startX;
+    float dy = endY - startY;
+    float dz = endZ - startZ;
+    segment.flags = 0;
+    segment.flag2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    segment.flag3 = 0;
+    segment.start.x = startX;
+    segment.start.y = startY;
+    segment.start.z = startZ;
+    segment.delta.x = dx;
+    segment.delta.y = dy;
+    segment.delta.z = dz;
+    segment.lengthSquared = dx * dx + dy * dy + dz * dz;
+    segment.extra = source->extra;
+    CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Cone(&segment);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Cone
+
+// @f4 0x1409a3590
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_HalfSpace {
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Segment {
+    uint16_t flags;
+    uint8_t flag2;
+    uint8_t flag3;
+    Vector3 start;
+    Vector3 delta;
+    float lengthSquared;
+    float extra;
+};
+
+struct SegmentSource {
+    char header[8];
+    Vector3 origin;
+    float extra;
+    Vector3 extent;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_HalfSpace(Segment* segment);
+
+// Builds a segment from an origin, an extent and a scalar, then passes it on.
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_HalfSpace(SegmentSource* source) {
+    Segment segment;
+    float startX = source->origin.x;
+    float startY = source->origin.y;
+    float startZ = source->origin.z;
+    float endX = startX + source->extent.x;
+    float endY = startY + source->extent.y;
+    float endZ = startZ + source->extent.z;
+    float dx = endX - startX;
+    float dy = endY - startY;
+    float dz = endZ - startZ;
+    segment.flags = 0;
+    segment.flag2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    segment.flag3 = 0;
+    segment.start.x = startX;
+    segment.start.y = startY;
+    segment.start.z = startZ;
+    segment.delta.x = dx;
+    segment.delta.y = dy;
+    segment.delta.z = dz;
+    segment.lengthSquared = dx * dx + dy * dy + dz * dz;
+    segment.extra = source->extra;
+    CombatMathUtilities_CheckIntersection_Capsule_SweptShape_HalfSpace(&segment);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_HalfSpace
+
+// @f4 0x1409a3640
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Point {
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Segment {
+    uint16_t flags;
+    uint8_t flag2;
+    uint8_t flag3;
+    Vector3 start;
+    Vector3 delta;
+    float lengthSquared;
+    float extra;
+};
+
+struct SegmentSource {
+    char header[8];
+    Vector3 origin;
+    float extra;
+    Vector3 extent;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Point(Segment* segment);
+
+// Builds a segment from an origin, an extent and a scalar, then passes it on.
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Point(SegmentSource* source) {
+    Segment segment;
+    float startX = source->origin.x;
+    float startY = source->origin.y;
+    float startZ = source->origin.z;
+    float endX = startX + source->extent.x;
+    float endY = startY + source->extent.y;
+    float endZ = startZ + source->extent.z;
+    float dx = endX - startX;
+    float dy = endY - startY;
+    float dz = endZ - startZ;
+    segment.flags = 0;
+    segment.flag2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    segment.flag3 = 0;
+    segment.start.x = startX;
+    segment.start.y = startY;
+    segment.start.z = startZ;
+    segment.delta.x = dx;
+    segment.delta.y = dy;
+    segment.delta.z = dz;
+    segment.lengthSquared = dx * dx + dy * dy + dz * dz;
+    segment.extra = source->extra;
+    CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Point(&segment);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Point
+
+// @f4 0x1409a36f0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_3 {
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Segment {
+    uint16_t flags;
+    uint8_t flag2;
+    uint8_t flag3;
+    Vector3 start;
+    Vector3 delta;
+    float lengthSquared;
+    float extra;
+};
+
+struct SegmentSource {
+    char header[8];
+    Vector3 origin;
+    float extra;
+    Vector3 extent;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Sphere(Segment* segment);
+
+// Builds a segment from an origin, an extent and a scalar, then passes it on.
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_2(SegmentSource* source) {
+    Segment segment;
+    float startX = source->origin.x;
+    float startY = source->origin.y;
+    float startZ = source->origin.z;
+    float endX = startX + source->extent.x;
+    float endY = startY + source->extent.y;
+    float endZ = startZ + source->extent.z;
+    float dx = endX - startX;
+    float dy = endY - startY;
+    float dz = endZ - startZ;
+    segment.flags = 0;
+    segment.flag2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    segment.flag3 = 0;
+    segment.start.x = startX;
+    segment.start.y = startY;
+    segment.start.z = startZ;
+    segment.delta.x = dx;
+    segment.delta.y = dy;
+    segment.delta.z = dz;
+    segment.lengthSquared = dx * dx + dy * dy + dz * dz;
+    segment.extra = source->extra;
+    CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Sphere(&segment);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_3
+
+// @f4 0x1409a37a0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_AABB_2 {
+// A three-component vector used by the pathing code.
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+// The path query handed to the path builder: a start point, the segment
+// direction and its squared length, plus the radius of the search.
+struct PathingLocation {
+    uint16_t flags;
+    uint8_t layer;
+    uint8_t kind;
+    Vector3 start;
+    Vector3 end;
+    float lengthSq;
+    float radius;
+};
+
+// A source location: where the search starts, how far it reaches and which
+// way it faces.
+struct PathingSource {
+    uint32_t unk00;
+    uint32_t unk04;
+    Vector3 position;
+    float radius;
+    Vector3 direction;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_AABB_2(PathingLocation* location, void* target);
+
+// CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_AABB_2: builds the path query for a source location and starts the
+// path request.
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_AABB_2(const PathingSource* source, void* target) {
+    PathingLocation location;
+    location.kind = 0;
+    location.flags = 0;
+    location.layer = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    location.start = source->position;
+    Vector3 end;
+    end.x = location.start.x + source->direction.x;
+    end.y = location.start.y + source->direction.y;
+    end.z = location.start.z + source->direction.z;
+    location.end.x = end.x - location.start.x;
+    location.end.y = end.y - location.start.y;
+    location.end.z = end.z - location.start.z;
+    location.lengthSq = location.end.x * location.end.x + location.end.y * location.end.y +
+                        location.end.z * location.end.z;
+    location.radius = source->radius;
+    CombatMathUtilities_CheckIntersection_Capsule_SweptShape_AABB_2(&location, target);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_AABB_2
+
+// @f4 0x1409a3850
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Box_2 {
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Segment {
+    uint16_t flags;
+    uint8_t flag2;
+    uint8_t flag3;
+    Vector3 start;
+    Vector3 delta;
+    float lengthSquared;
+    float extra;
+};
+
+struct SegmentSource {
+    char header[8];
+    Vector3 origin;
+    float extra;
+    Vector3 extent;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Box_2(Segment* segment);
+
+// Builds a segment from an origin, an extent and a scalar, then passes it on.
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Box_2(SegmentSource* source) {
+    Segment segment;
+    float startX = source->origin.x;
+    float startY = source->origin.y;
+    float startZ = source->origin.z;
+    float endX = startX + source->extent.x;
+    float endY = startY + source->extent.y;
+    float endZ = startZ + source->extent.z;
+    float dx = endX - startX;
+    float dy = endY - startY;
+    float dz = endZ - startZ;
+    segment.flags = 0;
+    segment.flag2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    segment.flag3 = 0;
+    segment.start.x = startX;
+    segment.start.y = startY;
+    segment.start.z = startZ;
+    segment.delta.x = dx;
+    segment.delta.y = dy;
+    segment.delta.z = dz;
+    segment.lengthSquared = dx * dx + dy * dy + dz * dz;
+    segment.extra = source->extra;
+    CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Box_2(&segment);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Box_2
+
+// @f4 0x1409a3a40
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Cone_2 {
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Segment {
+    uint16_t flags;
+    uint8_t flag2;
+    uint8_t flag3;
+    Vector3 start;
+    Vector3 delta;
+    float lengthSquared;
+    float extra;
+};
+
+struct SegmentSource {
+    char header[8];
+    Vector3 origin;
+    float extra;
+    Vector3 extent;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Cone_2(Segment* segment);
+
+// Builds a segment from an origin, an extent and a scalar, then passes it on.
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Cone_2(SegmentSource* source) {
+    Segment segment;
+    float startX = source->origin.x;
+    float startY = source->origin.y;
+    float startZ = source->origin.z;
+    float endX = startX + source->extent.x;
+    float endY = startY + source->extent.y;
+    float endZ = startZ + source->extent.z;
+    float dx = endX - startX;
+    float dy = endY - startY;
+    float dz = endZ - startZ;
+    segment.flags = 0;
+    segment.flag2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    segment.flag3 = 0;
+    segment.start.x = startX;
+    segment.start.y = startY;
+    segment.start.z = startZ;
+    segment.delta.x = dx;
+    segment.delta.y = dy;
+    segment.delta.z = dz;
+    segment.lengthSquared = dx * dx + dy * dy + dz * dz;
+    segment.extra = source->extra;
+    CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Cone_2(&segment);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Cone_2
+
+// @f4 0x1409a3af0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_HalfSpace_2 {
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Segment {
+    uint16_t flags;
+    uint8_t flag2;
+    uint8_t flag3;
+    Vector3 start;
+    Vector3 delta;
+    float lengthSquared;
+    float extra;
+};
+
+struct SegmentSource {
+    char header[8];
+    Vector3 origin;
+    float extra;
+    Vector3 extent;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_HalfSpace_2(Segment* segment);
+
+// Builds a segment from an origin, an extent and a scalar, then passes it on.
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_HalfSpace_2(SegmentSource* source) {
+    Segment segment;
+    float startX = source->origin.x;
+    float startY = source->origin.y;
+    float startZ = source->origin.z;
+    float endX = startX + source->extent.x;
+    float endY = startY + source->extent.y;
+    float endZ = startZ + source->extent.z;
+    float dx = endX - startX;
+    float dy = endY - startY;
+    float dz = endZ - startZ;
+    segment.flags = 0;
+    segment.flag2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    segment.flag3 = 0;
+    segment.start.x = startX;
+    segment.start.y = startY;
+    segment.start.z = startZ;
+    segment.delta.x = dx;
+    segment.delta.y = dy;
+    segment.delta.z = dz;
+    segment.lengthSquared = dx * dx + dy * dy + dz * dz;
+    segment.extra = source->extra;
+    CombatMathUtilities_CheckIntersection_Capsule_SweptShape_HalfSpace_2(&segment);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_HalfSpace_2
+
+// @f4 0x1409a3ba0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Point_2 {
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Segment {
+    uint16_t flags;
+    uint8_t flag2;
+    uint8_t flag3;
+    Vector3 start;
+    Vector3 delta;
+    float lengthSquared;
+    float extra;
+};
+
+struct SegmentSource {
+    char header[8];
+    Vector3 origin;
+    float extra;
+    Vector3 extent;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Point_2(Segment* segment);
+
+// Builds a segment from an origin, an extent and a scalar, then passes it on.
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Point_2(SegmentSource* source) {
+    Segment segment;
+    float startX = source->origin.x;
+    float startY = source->origin.y;
+    float startZ = source->origin.z;
+    float endX = startX + source->extent.x;
+    float endY = startY + source->extent.y;
+    float endZ = startZ + source->extent.z;
+    float dx = endX - startX;
+    float dy = endY - startY;
+    float dz = endZ - startZ;
+    segment.flags = 0;
+    segment.flag2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    segment.flag3 = 0;
+    segment.start.x = startX;
+    segment.start.y = startY;
+    segment.start.z = startZ;
+    segment.delta.x = dx;
+    segment.delta.y = dy;
+    segment.delta.z = dz;
+    segment.lengthSquared = dx * dx + dy * dy + dz * dz;
+    segment.extra = source->extra;
+    CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Point_2(&segment);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Point_2
+
+// @f4 0x1409a3c50
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_AABB_3 {
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Segment {
+    uint16_t flags;
+    uint8_t flag2;
+    uint8_t flag3;
+    Vector3 start;
+    Vector3 delta;
+    float lengthSquared;
+    float extra;
+};
+
+struct SegmentSource {
+    char header[8];
+    Vector3 origin;
+    float extra;
+    Vector3 extent;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+void CombatMathUtilities_CheckIntersection_Capsule_AABB(Segment* segment);
+
+// Builds a segment from an origin, an extent and a scalar, then passes it on.
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_AABB_3(SegmentSource* source) {
+    Segment segment;
+    float startX = source->origin.x;
+    float startY = source->origin.y;
+    float startZ = source->origin.z;
+    float endX = startX + source->extent.x;
+    float endY = startY + source->extent.y;
+    float endZ = startZ + source->extent.z;
+    float dx = endX - startX;
+    float dy = endY - startY;
+    float dz = endZ - startZ;
+    segment.flags = 0;
+    segment.flag2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    segment.flag3 = 0;
+    segment.start.x = startX;
+    segment.start.y = startY;
+    segment.start.z = startZ;
+    segment.delta.x = dx;
+    segment.delta.y = dy;
+    segment.delta.z = dz;
+    segment.lengthSquared = dx * dx + dy * dy + dz * dz;
+    segment.extra = source->extra;
+    CombatMathUtilities_CheckIntersection_Capsule_AABB(&segment);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_AABB_3
+
+// @f4 0x1409a3d00
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Box_3 {
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Segment {
+    uint16_t flags;
+    uint8_t flag2;
+    uint8_t flag3;
+    Vector3 start;
+    Vector3 delta;
+    float lengthSquared;
+    float extra;
+};
+
+struct SegmentSource {
+    char header[8];
+    Vector3 origin;
+    float extra;
+    Vector3 extent;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+void CombatMathUtilities_CheckIntersection_Capsule_Box(Segment* segment);
+
+// Builds a segment from an origin, an extent and a scalar, then passes it on.
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Box_3(SegmentSource* source) {
+    Segment segment;
+    float startX = source->origin.x;
+    float startY = source->origin.y;
+    float startZ = source->origin.z;
+    float endX = startX + source->extent.x;
+    float endY = startY + source->extent.y;
+    float endZ = startZ + source->extent.z;
+    float dx = endX - startX;
+    float dy = endY - startY;
+    float dz = endZ - startZ;
+    segment.flags = 0;
+    segment.flag2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    segment.flag3 = 0;
+    segment.start.x = startX;
+    segment.start.y = startY;
+    segment.start.z = startZ;
+    segment.delta.x = dx;
+    segment.delta.y = dy;
+    segment.delta.z = dz;
+    segment.lengthSquared = dx * dx + dy * dy + dz * dz;
+    segment.extra = source->extra;
+    CombatMathUtilities_CheckIntersection_Capsule_Box(&segment);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Box_3
+
+// @f4 0x1409a3db0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Capsule_3 {
+struct LineSegment {
+    NiPoint3 Start;
+    NiPoint3 Vector;
+    float fSquaredLength;
+};
+
+float SegmentDistanceSquared(const LineSegment& a, const LineSegment& b);
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;     // capsule shape type
+
+namespace CombatMathUtilities {
+
+template <class T>
+class ShapeT {
+public:
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t ucFlags;
+};
+
+class Sphere : public ShapeT<Sphere> {
+public:
+    NiPoint3 Center;
+    float fRadius;
+};
+
+template <class T>
+class SweptShape : public ShapeT<SweptShape<T> > {
+public:
+    T mShape;
+    NiPoint3 Translation;
+};
+
+class Capsule : public ShapeT<Capsule> {
+public:
+    LineSegment Segment;
+    float fRadius;
+};
+
+template <class A, class B>
+struct CheckIntersectionDispatcher3 {
+    static bool CheckIntersection(const A& arShape1, const B& arShape2);
+};
+
+// Sweeps the sphere into a capsule and tests it against the capsule.
+// src: PC_PDB_2019 0x1409a3db0
+template <>
+bool CheckIntersectionDispatcher3<SweptShape<Sphere>, Capsule>::CheckIntersection(const SweptShape<Sphere>& arShape1, const Capsule& arShape2)
+{
+    const NiPoint3& start = arShape1.mShape.Center;
+    const NiPoint3& offset = arShape1.Translation;
+    Capsule capsule;
+    capsule.usID = 0;
+    capsule.ucType = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    capsule.ucFlags = 0;
+    NiPoint3 end;
+    end.x = start.x + offset.x;
+    end.y = start.y + offset.y;
+    end.z = start.z + offset.z;
+    capsule.Segment.Vector.x = end.x - start.x;
+    capsule.Segment.Vector.y = end.y - start.y;
+    capsule.Segment.Start = start;
+    capsule.Segment.Vector.z = end.z - start.z;
+    capsule.Segment.fSquaredLength = capsule.Segment.Vector.x * capsule.Segment.Vector.x
+        + capsule.Segment.Vector.y * capsule.Segment.Vector.y
+        + capsule.Segment.Vector.z * capsule.Segment.Vector.z;
+    capsule.fRadius = arShape1.mShape.fRadius;
+    float fRadiusSum = capsule.fRadius + arShape2.fRadius;
+    return SegmentDistanceSquared(capsule.Segment, arShape2.Segment) <= fRadiusSum * fRadiusSum;
+}
+
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Capsule_3
+
+// @f4 0x1409a3e80
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Cone_3 {
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Segment {
+    uint16_t flags;
+    uint8_t flag2;
+    uint8_t flag3;
+    Vector3 start;
+    Vector3 delta;
+    float lengthSquared;
+    float extra;
+};
+
+struct SegmentSource {
+    char header[8];
+    Vector3 origin;
+    float extra;
+    Vector3 extent;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+void CombatMathUtilities_CheckIntersection_Capsule_Cone(Segment* segment);
+
+// Builds a segment from an origin, an extent and a scalar, then passes it on.
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Cone_3(SegmentSource* source) {
+    Segment segment;
+    float startX = source->origin.x;
+    float startY = source->origin.y;
+    float startZ = source->origin.z;
+    float endX = startX + source->extent.x;
+    float endY = startY + source->extent.y;
+    float endZ = startZ + source->extent.z;
+    float dx = endX - startX;
+    float dy = endY - startY;
+    float dz = endZ - startZ;
+    segment.flags = 0;
+    segment.flag2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    segment.flag3 = 0;
+    segment.start.x = startX;
+    segment.start.y = startY;
+    segment.start.z = startZ;
+    segment.delta.x = dx;
+    segment.delta.y = dy;
+    segment.delta.z = dz;
+    segment.lengthSquared = dx * dx + dy * dy + dz * dz;
+    segment.extra = source->extra;
+    CombatMathUtilities_CheckIntersection_Capsule_Cone(&segment);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Cone_3
+
+// @f4 0x1409a3f30
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_HalfSpace_3 {
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Segment {
+    uint16_t flags;
+    uint8_t flag2;
+    uint8_t flag3;
+    Vector3 start;
+    Vector3 delta;
+    float lengthSquared;
+    float extra;
+};
+
+struct SegmentSource {
+    char header[8];
+    Vector3 origin;
+    float extra;
+    Vector3 extent;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+void CombatMathUtilities_CheckIntersection_Capsule_HalfSpace(Segment* segment);
+
+// Builds a segment from an origin, an extent and a scalar, then passes it on.
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_HalfSpace_3(SegmentSource* source) {
+    Segment segment;
+    float startX = source->origin.x;
+    float startY = source->origin.y;
+    float startZ = source->origin.z;
+    float endX = startX + source->extent.x;
+    float endY = startY + source->extent.y;
+    float endZ = startZ + source->extent.z;
+    float dx = endX - startX;
+    float dy = endY - startY;
+    float dz = endZ - startZ;
+    segment.flags = 0;
+    segment.flag2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    segment.flag3 = 0;
+    segment.start.x = startX;
+    segment.start.y = startY;
+    segment.start.z = startZ;
+    segment.delta.x = dx;
+    segment.delta.y = dy;
+    segment.delta.z = dz;
+    segment.lengthSquared = dx * dx + dy * dy + dz * dz;
+    segment.extra = source->extra;
+    CombatMathUtilities_CheckIntersection_Capsule_HalfSpace(&segment);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_HalfSpace_3
+
+// @f4 0x1409a3fe0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Point_3 {
+class NiPoint3 {
+public:
+  float x, y, z;
+  NiPoint3() {}
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  NiPoint3 &operator=(const NiPoint3 &p) { x = p.x; y = p.y; z = p.z; return *this; }
+  NiPoint3 &operator+=(const NiPoint3 &p) { x += p.x; y += p.y; z += p.z; return *this; }
+  NiPoint3 &operator-=(const NiPoint3 &p) { x -= p.x; y -= p.y; z -= p.z; return *this; }
+  float dot(const NiPoint3 &rhs) const { return x * rhs.x + y * rhs.y + z * rhs.z; }
+  float SqrLength() const { return x * x + y * y + z * z; }
+  NiPoint3 operator+(const NiPoint3 &p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
+  NiPoint3 operator-(const NiPoint3 &p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
+  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+};
+
+extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;  // ShapeT<Capsule> type id
+
+namespace CombatMathUtilities {
+class Shape {
+public:
+  Shape(unsigned char aucType) : usID(0), ucType(aucType), Flags(0) {}
+  unsigned short usID;
+  unsigned char ucType, Flags;
+};
+class LineSegment {
+public:
+  LineSegment(const NiPoint3 &arStart, const NiPoint3 &arEnd)
+      : Start(arStart), Direction(arEnd - arStart), fLengthSquared(Direction.SqrLength()) {}
+  NiPoint3 Start;
+  NiPoint3 Direction;
+  float fLengthSquared;
+};
+class Point : public Shape {
+public:
+  NiPoint3 m_Point;
+};
+class AABB : public Shape {
+public:
+  NiPoint3 Min, Max;
+};
+class __declspec(align(16)) NiMatrix3 {
+public:
+  float m_pEntry[3][4];
+};
+class Box : public Shape {
+public:
+  NiMatrix3 Orientation;
+  NiPoint3 Center, HalfExtents;
+};
+class Cone : public Shape {
+public:
+  LineSegment Segment;
+  float fRadius1, fRadius2;
+};
+class HalfSpace : public Shape {
+public:
+  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
+  NiPoint3 m_PlaneNormal;
+  float m_fPlaneConstant;
+  NiPoint3 Point;
+};
+class Sphere : public Shape {
+public:
+  NiPoint3 Center;
+  float fRadius;
+};
+class Capsule : public Shape {
+public:
+  Capsule(const Sphere &arSphere, const NiPoint3 &arTranslation)
+      : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(arSphere.Center, arSphere.Center + arTranslation), fRadius(arSphere.fRadius) {}
+  LineSegment Segment;
+  float fRadius;
+};
+template <class T> class SweptShape : public Shape {
+public:
+  T mShape;
+  NiPoint3 Translation;
+};
+template <class A, class B> bool CheckIntersection(const A &, const B &);
+template <class A, class B> struct CheckIntersectionDispatcher2 {
+  static bool CheckIntersection(const A &arShape1, const B &arShape2);
+};
+
+float CalculateDistanceSquared(const LineSegment &arSegment, const NiPoint3 &arPoint);
+inline bool CheckIntersection(const Capsule &arCapsule, const Point &arPoint) {
+  float fRadius = arCapsule.fRadius;
+  return CalculateDistanceSquared(arCapsule.Segment, arPoint.m_Point) <= fRadius * fRadius;
+}
+template <class A, class B> struct CheckIntersectionDispatcher3 {
+  static bool CheckIntersection(const A &arShape1, const B &arShape2);
+};
+
+template <>
+// src: PC_PDB_2019 0x1409a3fe0
+bool CheckIntersectionDispatcher3<SweptShape<Sphere>, Point>::CheckIntersection(
+    const SweptShape<Sphere> &arShape1, const Point &arShape2) {
+  return CombatMathUtilities::CheckIntersection(Capsule(arShape1.mShape, arShape1.Translation), arShape2);
+}
+} // namespace CombatMathUtilities
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Point_3
+
+// @f4 0x1409a41c0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_AABB_SweptShape {
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Segment {
+    uint16_t flags;
+    uint8_t flag2;
+    uint8_t flag3;
+    Vector3 start;
+    Vector3 delta;
+    float lengthSquared;
+    float extra;
+};
+
+struct SegmentSource {
+    char header[8];
+    Vector3 origin;
+    float extra;
+    Vector3 extent;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+uint64_t CombatMathUtilities_CheckIntersection_AABB_Capsule(void* context, Segment* segment);
+
+// Builds a segment from an origin, an extent and a scalar, then passes it on.
+uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_AABB_SweptShape(void* context, SegmentSource* source) {
+    Segment segment;
+    float startX = source->origin.x;
+    float startY = source->origin.y;
+    float startZ = source->origin.z;
+    float endX = startX + source->extent.x;
+    float endY = startY + source->extent.y;
+    float endZ = startZ + source->extent.z;
+    float dx = endX - startX;
+    float dy = endY - startY;
+    float dz = endZ - startZ;
+    segment.flags = 0;
+    segment.flag2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    segment.flag3 = 0;
+    segment.start.x = startX;
+    segment.start.y = startY;
+    segment.start.z = startZ;
+    segment.delta.x = dx;
+    segment.delta.y = dy;
+    segment.delta.z = dz;
+    segment.lengthSquared = dx * dx + dy * dy + dz * dz;
+    segment.extra = source->extra;
+    return CombatMathUtilities_CheckIntersection_AABB_Capsule(context, &segment);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_AABB_SweptShape
+
+// @f4 0x1409a42f0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_AABB_Sphere {
+// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
+struct SphereShape {
+    uint32_t unk00;   // 00
+    float center[3];  // 04
+    float radius;     // 10
+};
+
+float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
+
+// src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_AABB_Sphere(const void* shape, SphereShape* sphere)
+{
+    float radius = sphere->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(shape, sphere->center) <= radius * radius;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_AABB_Sphere
+
+// @f4 0x1409a4400
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Box_SweptShape {
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Segment {
+    uint16_t flags;
+    uint8_t flag2;
+    uint8_t flag3;
+    Vector3 start;
+    Vector3 delta;
+    float lengthSquared;
+    float extra;
+};
+
+struct SegmentSource {
+    char header[8];
+    Vector3 origin;
+    float extra;
+    Vector3 extent;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+uint64_t CombatMathUtilities_CheckIntersection_Box_Capsule(void* context, Segment* segment);
+
+// Builds a segment from an origin, an extent and a scalar, then passes it on.
+uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Box_SweptShape(void* context, SegmentSource* source) {
+    Segment segment;
+    float startX = source->origin.x;
+    float startY = source->origin.y;
+    float startZ = source->origin.z;
+    float endX = startX + source->extent.x;
+    float endY = startY + source->extent.y;
+    float endZ = startZ + source->extent.z;
+    float dx = endX - startX;
+    float dy = endY - startY;
+    float dz = endZ - startZ;
+    segment.flags = 0;
+    segment.flag2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    segment.flag3 = 0;
+    segment.start.x = startX;
+    segment.start.y = startY;
+    segment.start.z = startZ;
+    segment.delta.x = dx;
+    segment.delta.y = dy;
+    segment.delta.z = dz;
+    segment.lengthSquared = dx * dx + dy * dy + dz * dz;
+    segment.extra = source->extra;
+    return CombatMathUtilities_CheckIntersection_Box_Capsule(context, &segment);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Box_SweptShape
+
+// @f4 0x1409a4500
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Box_Sphere {
+// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
+struct SphereShape {
+    uint32_t unk00;   // 00
+    float center[3];  // 04
+    float radius;     // 10
+};
+
+float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
+
+// src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Box_Sphere(const void* shape, SphereShape* sphere)
+{
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(shape, sphere->center);
+    return distanceSquared <= sphere->radius * sphere->radius;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Box_Sphere
+
+// @f4 0x1409a4530
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Capsule {
+// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
+struct CapsuleShape {
+    uint32_t unk00;     // 00
+    float segment[6];   // 04  start point and direction
+    float unk1C;        // 1C
+    float radius;       // 20
+};
+
+float CombatMathUtilities_CalculateDistanceSquared_LineSegment(const float* first, const float* second);  // squared distance between the two segments
+
+// src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Capsule(CapsuleShape* capsuleFirst, CapsuleShape* capsuleSecond)
+{
+    float radius = capsuleFirst->radius + capsuleSecond->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_LineSegment(capsuleFirst->segment, capsuleSecond->segment) <= radius * radius;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Capsule
+
+// @f4 0x1409a4750
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Capsule_Point {
+// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
+struct CapsuleShape {
+    uint32_t unk00;     // 00
+    float segment[6];   // 04  start point and direction
+    float unk1C;        // 1C
+    float radius;       // 20
+};
+
+// src: reasoned name. A shape whose point starts at +4.
+struct PointShape {
+    uint32_t unk00;  // 00
+    float point[3];  // 04
+};
+
+float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
+
+// src: reasoned name (one instance of a shape-overlap template). True when the point lies inside the capsule
+// (squared distance to the segment at most the radius squared).
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Capsule_Point(CapsuleShape* capsule, PointShape* other)
+{
+    float radius = capsule->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule->segment, other->point) <= radius * radius;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Capsule_Point
+
+// @f4 0x1409a4780
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Capsule_Sphere {
+// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
+struct CapsuleShape {
+    uint32_t unk00;     // 00
+    float segment[6];   // 04  start point and direction
+    float unk1C;        // 1C
+    float radius;       // 20
+};
+
+// src: reasoned name. A shape whose point starts at +4.
+struct PointShape {
+    uint32_t unk00;  // 00
+    float point[3];  // 04
+};
+
+// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
+struct SphereShape {
+    uint32_t unk00;   // 00
+    float center[3];  // 04
+    float radius;     // 10
+};
+
+float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
+
+// src: reasoned name (one instance of a shape-test template). True when the capsule and the sphere overlap.
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Capsule_Sphere(CapsuleShape* capsule, SphereShape* sphere)
+{
+    float radius = capsule->radius + sphere->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule->segment, sphere->center) <= radius * radius;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Capsule_Sphere
+
+// @f4 0x1409a48a0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Cone_SweptShape {
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Segment {
+    uint16_t flags;
+    uint8_t flag2;
+    uint8_t flag3;
+    Vector3 start;
+    Vector3 delta;
+    float lengthSquared;
+    float extra;
+};
+
+struct SegmentSource {
+    char header[8];
+    Vector3 origin;
+    float extra;
+    Vector3 extent;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+uint64_t CombatMathUtilities_CheckIntersection_Cone_Capsule(void* context, Segment* segment);
+
+// Builds a segment from an origin, an extent and a scalar, then passes it on.
+uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Cone_SweptShape(void* context, SegmentSource* source) {
+    Segment segment;
+    float startX = source->origin.x;
+    float startY = source->origin.y;
+    float startZ = source->origin.z;
+    float endX = startX + source->extent.x;
+    float endY = startY + source->extent.y;
+    float endZ = startZ + source->extent.z;
+    float dx = endX - startX;
+    float dy = endY - startY;
+    float dz = endZ - startZ;
+    segment.flags = 0;
+    segment.flag2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    segment.flag3 = 0;
+    segment.start.x = startX;
+    segment.start.y = startY;
+    segment.start.z = startZ;
+    segment.delta.x = dx;
+    segment.delta.y = dy;
+    segment.delta.z = dz;
+    segment.lengthSquared = dx * dx + dy * dy + dz * dz;
+    segment.extra = source->extra;
+    return CombatMathUtilities_CheckIntersection_Cone_Capsule(context, &segment);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Cone_SweptShape
+
+// @f4 0x1409a49a0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Cone_Sphere {
+// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
+struct SphereShape {
+    uint32_t unk00;   // 00
+    float center[3];  // 04
+    float radius;     // 10
+};
+
+float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
+
+// src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Cone_Sphere(const void* shape, SphereShape* sphere)
+{
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(shape, sphere->center);
+    return distanceSquared <= sphere->radius * sphere->radius;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Cone_Sphere
+
+// @f4 0x1409a4ab0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_HalfSpace_SweptShape {
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Segment {
+    uint16_t flags;
+    uint8_t flag2;
+    uint8_t flag3;
+    Vector3 start;
+    Vector3 delta;
+    float lengthSquared;
+    float extra;
+};
+
+struct SegmentSource {
+    char header[8];
+    Vector3 origin;
+    float extra;
+    Vector3 extent;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+uint64_t CombatMathUtilities_CheckIntersection_HalfSpace_Capsule(void* context, Segment* segment);
+
+// Builds a segment from an origin, an extent and a scalar, then passes it on.
+uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_HalfSpace_SweptShape(void* context, SegmentSource* source) {
+    Segment segment;
+    float startX = source->origin.x;
+    float startY = source->origin.y;
+    float startZ = source->origin.z;
+    float endX = startX + source->extent.x;
+    float endY = startY + source->extent.y;
+    float endZ = startZ + source->extent.z;
+    float dx = endX - startX;
+    float dy = endY - startY;
+    float dz = endZ - startZ;
+    segment.flags = 0;
+    segment.flag2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    segment.flag3 = 0;
+    segment.start.x = startX;
+    segment.start.y = startY;
+    segment.start.z = startZ;
+    segment.delta.x = dx;
+    segment.delta.y = dy;
+    segment.delta.z = dz;
+    segment.lengthSquared = dx * dx + dy * dy + dz * dz;
+    segment.extra = source->extra;
+    return CombatMathUtilities_CheckIntersection_HalfSpace_Capsule(context, &segment);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_HalfSpace_SweptShape
+
+// @f4 0x1409a4cf0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Point_SweptShape {
+extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+
+namespace CombatMathUtilities
+{
+
+class LineSegment
+{
+public:
+    NiPoint3 Start;
+    NiPoint3 Vector;
+    float fSquaredLength;
+};
+
+float CalculateDistanceSquared(const LineSegment& arSegment, const NiPoint3& arPoint);
+
+template <class T>
+class ShapeT
+{
+public:
+    uint32_t header;    // 0x00
+};
+
+class Point : public ShapeT<Point>
+{
+public:
+    NiPoint3 m_Point;   // 0x04
+};
+
+class Sphere : public ShapeT<Sphere>
+{
+public:
+    NiPoint3 Center;    // 0x04
+    float fRadius;      // 0x10
+};
+
+template <class T>
+class SweptShape : public ShapeT<SweptShape<T> >
+{
+public:
+    T mShape;           // 0x04
+    NiPoint3 Translation;
+};
+
+struct Capsule
+{
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t Flags;
+    LineSegment Segment;
+    float fRadius;
+};
+
+template <class A, class B> struct CheckIntersectionDispatcher3
+{
+    static bool CheckIntersection(const A& arShape1, const B& arShape2);
+};
+
+// src: PC_PDB_2019 0x1409a4cf0
+template <>
+bool CheckIntersectionDispatcher3<Point, SweptShape<Sphere> >::CheckIntersection(const Point& arShape1, const SweptShape<Sphere>& arShape2)
+{
+    const Sphere& sphere = arShape2.mShape;
+    Capsule capsule;
+    capsule.usID = 0;
+    capsule.ucType = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    capsule.Flags = 0;
+    NiPoint3 end;
+    end.x = sphere.Center.x + arShape2.Translation.x;
+    end.y = sphere.Center.y + arShape2.Translation.y;
+    end.z = sphere.Center.z + arShape2.Translation.z;
+    capsule.Segment.Vector.x = end.x - sphere.Center.x;
+    capsule.Segment.Vector.y = end.y - sphere.Center.y;
+    capsule.Segment.Start = sphere.Center;
+    capsule.Segment.Vector.z = end.z - sphere.Center.z;
+    capsule.Segment.fSquaredLength = capsule.Segment.Vector.x * capsule.Segment.Vector.x
+        + capsule.Segment.Vector.y * capsule.Segment.Vector.y
+        + capsule.Segment.Vector.z * capsule.Segment.Vector.z;
+    float radius = sphere.fRadius;
+    capsule.fRadius = radius;
+    float distance = CalculateDistanceSquared(capsule.Segment, arShape1.m_Point);
+    return distance <= radius * radius;
+}
+
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Point_SweptShape
+
+// @f4 0x1409a4e00
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Point_Capsule {
+// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
+struct CapsuleShape {
+    uint32_t unk00;     // 00
+    float segment[6];   // 04  start point and direction
+    float unk1C;        // 1C
+    float radius;       // 20
+};
+
+// src: reasoned name. A shape whose point starts at +4.
+struct PointShape {
+    uint32_t unk00;  // 00
+    float point[3];  // 04
+};
+
+// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
+struct SphereShape {
+    uint32_t unk00;   // 00
+    float center[3];  // 04
+    float radius;     // 10
+};
+
+float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
+
+// src: reasoned name (one instance of a shape-test template). True when the point lies inside the capsule.
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Point_Capsule(PointShape* other, CapsuleShape* capsule)
+{
+    float radius = capsule->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule->segment, other->point) <= radius * radius;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Point_Capsule
+
+// @f4 0x1409a4f20
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_AABB {
+// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
+struct SphereShape {
+    uint32_t unk00;   // 00
+    float center[3];  // 04
+    float radius;     // 10
+};
+
+float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
+
+// src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_AABB(SphereShape* sphere, const void* shape)
+{
+    float radius = sphere->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(shape, sphere->center) <= radius * radius;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_AABB
+
+// @f4 0x1409a4f60
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_Box {
+extern "C" {
+    float CombatMathUtilities_CalculateDistanceSquared_Box(void* param1, void* param2);
+}
+
+struct TargetObject {
+    uint8_t unk_0[16];
+    float unk_10;
+};
+
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_Box(TargetObject* self, void* param2) {
+    float result_val = CombatMathUtilities_CalculateDistanceSquared_Box(param2, (uint8_t*)self + 4);
+    float self_val = self->unk_10;
+    return (self_val * self_val) >= result_val;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_Box
+
+// @f4 0x1409a4f90
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_Capsule {
+// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
+struct CapsuleShape {
+    uint32_t unk00;     // 00
+    float segment[6];   // 04  start point and direction
+    float unk1C;        // 1C
+    float radius;       // 20
+};
+
+// src: reasoned name. A shape whose point starts at +4.
+struct PointShape {
+    uint32_t unk00;  // 00
+    float point[3];  // 04
+};
+
+// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
+struct SphereShape {
+    uint32_t unk00;   // 00
+    float center[3];  // 04
+    float radius;     // 10
+};
+
+float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
+
+// src: reasoned name (one instance of a shape-test template). True when the sphere and the capsule overlap.
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_Capsule(SphereShape* sphere, CapsuleShape* capsule)
+{
+    float radius = capsule->radius + sphere->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule->segment, sphere->center) <= radius * radius;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_Capsule
+
+// @f4 0x1409a4fd0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_Cone {
+extern "C" {
+    float CombatMathUtilities_CalculateDistanceSquared_Cone(void* param1, void* param2);
+}
+
+struct TargetObject {
+    uint8_t unk_0[16];
+    float unk_10;
+};
+
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_Cone(TargetObject* self, void* param2) {
+    float result_val = CombatMathUtilities_CalculateDistanceSquared_Cone(param2, (uint8_t*)self + 4);
+    float self_val = self->unk_10;
+    return (self_val * self_val) >= result_val;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_Cone
+
+// @f4 0x1409a5090
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[40];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.f28 = a->inner.f28;
+        q.f2c = a->inner.f2c;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_2(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB
+
+// @f4 0x1409a5190
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[124];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    uint8_t pad04[12];
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.f28 = a->inner.f28;
+        q.f2c = a->inner.f2c;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_2(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box
+
+// @f4 0x1409a5290
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[48];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.f28 = a->inner.f28;
+        q.f2c = a->inner.f2c;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule_2(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule
+
+// @f4 0x1409a5390
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[52];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.f28 = a->inner.f28;
+        q.f2c = a->inner.f2c;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone_2(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone
+
+// @f4 0x1409a5490
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[44];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.f28 = a->inner.f28;
+        q.f2c = a->inner.f2c;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace_2(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace
+
+// @f4 0x1409a5590
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[28];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.f28 = a->inner.f28;
+        q.f2c = a->inner.f2c;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point_2(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point
+
+// @f4 0x1409a5690
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Sphere {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[32];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Sphere_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_Sphere(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.f28 = a->inner.f28;
+        q.f2c = a->inner.f2c;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Sphere_2(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Sphere(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Sphere
+
+// @f4 0x1409a5790
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[24];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_3(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_2(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.f28 = a->inner.f28;
+        q.f2c = a->inner.f2c;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_3(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_2(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_2
+
+// @f4 0x1409a5890
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_2 {
+// A shape's placement: a header, a 3x3 rotation and a translation.
+struct ShapeTransform
+{
+    uint16_t unk00;
+    uint8_t unk02;
+    int8_t flags;
+    uint32_t unk04;
+    uint32_t unk08;
+    float rotate[9];
+    NiPoint3 translate;
+
+    bool IsTransformed() const { return (static_cast<uint32_t>(flags) >> 1) & 1; }
+};
+
+struct ShapeOrigin;
+
+struct ShapeOwner
+{
+    uint8_t unk00;
+    uint8_t unk01;
+    uint8_t unk02;
+    int8_t flags;
+
+    bool IsTransformed() const { return (static_cast<uint32_t>(flags) >> 1) & 1; }
+    const ShapeOrigin* GetOrigin() const
+    {
+        return reinterpret_cast<const ShapeOrigin*>(reinterpret_cast<const uint8_t*>(this) + 0x10);
+    }
+};
+
+inline const NiPoint3& GetOriginCenter(const ShapeOrigin* origin)
+{
+    return *reinterpret_cast<const NiPoint3*>(reinterpret_cast<const uint8_t*>(origin) + 0x60);
+}
+
+extern uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+
+void CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_2(const ShapeTransform* shape, const ShapeOwner* owner);
+void CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_3(const ShapeTransform* shape, const ShapeOrigin* origin);
+
+// When both are transformed, runs the query with the shape moved into the owner's origin space.
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_2(const ShapeTransform* shape, const ShapeOwner* owner)
+{
+    if (shape->IsTransformed() && owner->IsTransformed())
+    {
+        const ShapeOrigin* origin = owner->GetOrigin();
+        const NiPoint3& center = GetOriginCenter(origin);
+        float x = shape->translate.x - center.x;
+        float y = shape->translate.y - center.y;
+        float z = shape->translate.z - center.z;
+        ShapeTransform local;
+        local.unk00 = 0;
+        local.unk02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+        local.flags = 0;
+        local.unk04 = shape->unk04;
+        local.unk08 = shape->unk08;
+        for (int i = 0; i < 9; ++i)
+            local.rotate[i] = shape->rotate[i];
+        local.translate.x = x;
+        local.translate.y = y;
+        local.translate.z = z;
+        CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_3(&local, origin);
+    }
+    else
+    {
+        CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_2(shape, owner);
+    }
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_2
+
+// @f4 0x1409a5990
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[32];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_3(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_2(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.f28 = a->inner.f28;
+        q.f2c = a->inner.f2c;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_3(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_2(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule_2
+
+// @f4 0x1409a5a90
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[36];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_3(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_2(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.f28 = a->inner.f28;
+        q.f2c = a->inner.f2c;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_3(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_2(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone_2
+
+// @f4 0x1409a5b90
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[28];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_3(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_2(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.f28 = a->inner.f28;
+        q.f2c = a->inner.f2c;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_3(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_2(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace_2
+
+// @f4 0x1409a5c90
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[12];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_3(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_2(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.f28 = a->inner.f28;
+        q.f2c = a->inner.f2c;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_3(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_2(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point_2
+
+// @f4 0x1409a5d90
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Sphere_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[16];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_AABB_Sphere(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_AABB_Sphere(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.f28 = a->inner.f28;
+        q.f2c = a->inner.f2c;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_AABB_Sphere(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_AABB_Sphere(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Sphere_2
+
+// @f4 0x1409a5e90
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_AABB_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_AABB_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_3
+
+// @f4 0x1409a5ea0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_3
+
+// @f4 0x1409a5eb0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule_3
+
+// @f4 0x1409a5ec0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone_3
+
+// @f4 0x1409a5ed0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace_3
+
+// @f4 0x1409a5ee0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point_3
+
+// @f4 0x1409a5ef0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Sphere_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_AABB_Sphere();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Sphere_3(void)
+{
+    CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_AABB_Sphere();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Sphere_3
+
+// @f4 0x1409a5f00
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box {
+class NiPoint3 {
+public:
+    float x, y, z;
+    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
+    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
+    NiPoint3 operator-(const NiPoint3& p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
+};
+
+struct NiMatrix3 {
+    __m128 rows[3];
+    NiMatrix3(const NiMatrix3& m) {
+        rows[0] = m.rows[0];
+        rows[1] = m.rows[1];
+        rows[2] = m.rows[2];
+    }
+};
+
+extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
+
+namespace CombatMathUtilities {
+struct ShapeFlags {
+    unsigned char flag0 : 1;
+    unsigned char moving : 1;
+    unsigned char remaining : 6;
+
+    ShapeFlags() : flag0(0), moving(0), remaining(0) {}
+};
+static_assert(sizeof(ShapeFlags) == 1, "Shape flags occupy one byte");
+
+class Shape {
+public:
+    unsigned short index;
+    unsigned char type;
+    ShapeFlags flags;
+
+    Shape(unsigned char shapeType) : index(0), type(shapeType), flags() {}
+    bool HasFlag(unsigned bit) const {
+        const char packed = *reinterpret_cast<const char*>(&flags);
+        return ((static_cast<unsigned>(packed) >> bit) & 1) != 0;
+    }
+    void SetMoving(bool enabled) { flags.moving = enabled; }
+};
+
+class Box : public Shape {
+public:
+    NiMatrix3 Orientation;
+    NiPoint3 Center, HalfExtents;
+};
+
+template<class T> class SweptShape : public Shape {
+public:
+    T shape;
+    NiPoint3 sweep;
+    SweptShape(const T& shape, const NiPoint3& sweep, bool abMoving = false);
+};
+
+template<>
+inline SweptShape<SweptShape<Box> >::SweptShape(
+    const SweptShape<Box>& baseShape, const NiPoint3& translation, bool abMoving)
+    : Shape(CombatMathUtilities_ShapeT_uiShapeType_Box), shape(baseShape), sweep(translation)
+{
+    SetMoving(abMoving);
+}
+
+template<class S1, class S2> class CalculateDistanceDispatcher {
+public:
+    static float CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box(const Shape& arShape1, const Shape& arShape2);
+};
+typedef SweptShape<SweptShape<Box> > SweptBox2;
+}
+
+extern float CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_2(const CombatMathUtilities::Shape&, const CombatMathUtilities::Shape&);
+extern float CombatMathUtilities_CheckIntersection_SweptShape_Box(const CombatMathUtilities::SweptBox2&, const CombatMathUtilities::SweptBox2&);
+
+namespace CombatMathUtilities {
+template<>
+// src: PC_PDB_2019 0x1409a5f00
+float CalculateDistanceDispatcher<SweptBox2, SweptBox2>::CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box(const Shape& arShape1, const Shape& arShape2)
+{
+    const SweptBox2& first = static_cast<const SweptBox2&>(arShape1);
+    const SweptBox2& second = static_cast<const SweptBox2&>(arShape2);
+    if (first.HasFlag(1) && second.HasFlag(1)) {
+        SweptBox2 relative(first.shape, first.sweep - second.sweep);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_2(relative, second.shape);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Box(first, second);
+}
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box
+
+// @f4 0x1409a6050
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_AABB {
+struct NiPoint3
+{
+	float x;
+	float y;
+	float z;
+
+	NiPoint3() {}
+	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
+	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
+	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
+	float SqrLength() const { return x * x + y * y + z * z; }
+};
+
+// A global setting byte that every new query shape of this kind takes as its flag.
+extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
+
+// The flag bits of a query shape (bit 1: active).
+struct QueryFlags
+{
+	union
+	{
+		char m_bits;
+		struct
+		{
+			bool m_bit0 : 1;
+			bool m_active : 1;
+			bool m_bit2 : 1;
+			bool m_bit3 : 1;
+			bool m_bit4 : 1;
+			bool m_bit5 : 1;
+			bool m_bit6 : 1;
+			bool m_bit7 : 1;
+		};
+	};
+
+	QueryFlags()
+	{
+		m_bit0 = false;
+		m_active = false;
+		m_bit2 = false;
+		m_bit3 = false;
+		m_bit4 = false;
+		m_bit5 = false;
+		m_bit6 = false;
+		m_bit7 = false;
+	}
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+// The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
+// (all clear when made).
+struct QueryHeader90
+{
+	unsigned short m_kind;  // 00
+	unsigned char m_flag;   // 02
+	QueryFlags m_flags;     // 03
+
+	QueryHeader90() : m_kind(0), m_flag(CombatMathUtilities_ShapeT_uiShapeType_Box), m_flags() {}
+};
+
+// A query shape with three __m128 rows at +0x30 and its position at +0x90.
+__declspec(align(16)) struct QueryShape90 : QueryHeader90
+{
+	int m_unk04;             // 04
+	int m_unk08;             // 08
+	int m_unk0C;             // 0C
+	int m_value10;           // 10
+	int m_unk14;             // 14
+	int m_unk18;             // 18
+	int m_unk1C;             // 1C
+	int m_value20;           // 20
+	int m_unk24;             // 24
+	int m_unk28;             // 28
+	int m_unk2C;             // 2C
+	__m128 m_row30;          // 30
+	__m128 m_row40;          // 40
+	__m128 m_row50;          // 50
+	float m_value60;         // 60
+	float m_value64;         // 64
+	float m_value68;         // 68
+	float m_value6C;         // 6C
+	float m_value70;         // 70
+	float m_value74;         // 74
+	int m_unk78;             // 78
+	int m_unk7C;             // 7C
+	float m_value80;         // 80
+	float m_value84;         // 84
+	float m_value88;         // 88
+	int m_unk8C;             // 8C
+	NiPoint3 m_position;     // 90
+
+	QueryShape90(const QueryShape90& a_source, const NiPoint3& a_position) :
+		QueryHeader90()
+	{
+		m_value10 = a_source.m_value10;
+		m_value20 = a_source.m_value20;
+		m_row30 = a_source.m_row30;
+		m_row40 = a_source.m_row40;
+		m_row50 = a_source.m_row50;
+		m_value60 = a_source.m_value60;
+		m_value64 = a_source.m_value64;
+		m_value68 = a_source.m_value68;
+		m_value6C = a_source.m_value6C;
+		m_value70 = a_source.m_value70;
+		m_value74 = a_source.m_value74;
+		m_value80 = a_source.m_value80;
+		m_value84 = a_source.m_value84;
+		m_value88 = a_source.m_value88;
+		m_position.x = a_position.x;
+		m_position.y = a_position.y;
+		m_position.z = a_position.z;
+		m_flags.m_active = false;
+	}
+	bool IsActive() const { return m_flags.IsActive(); }
+};
+
+// The part of the target handed on to the query (at +0x4 in the target).
+struct QueryTarget30Part
+{
+	int m_unk00;  // 04 in the target
+	int m_unk04;  // 08 in the target
+	int m_unk08;  // 0C in the target
+	int m_unk0C;  // 10 in the target
+	int m_unk10;  // 14 in the target
+	int m_unk14;  // 18 in the target
+	int m_unk18;  // 1C in the target
+	int m_unk1C;  // 20 in the target
+	int m_unk20;  // 24 in the target
+	int m_unk24;  // 28 in the target
+	int m_unk28;  // 2C in the target
+};
+
+// The target: flag bits at +3, the part at +0x4, its position at +0x30.
+struct QueryTarget30
+{
+	unsigned char m_unk00;   // 00
+	unsigned char m_unk01;   // 01
+	unsigned char m_unk02;   // 02
+	char m_bits;             // 03
+	QueryTarget30Part m_part;  // 04
+	NiPoint3 m_position;     // 30
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_AABB_2(QueryShape90* a_shape, QueryTarget30Part* a_target, QueryShape90* a_source);
+void CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB(QueryShape90* a_shape, QueryTarget30* a_target);
+
+// When both are active, queries a copy of the shape placed relative to the target (kind 0, flag from the global
+// setting, active bit cleared); otherwise falls back to CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB.
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_AABB(QueryShape90* a_shape, QueryTarget30* a_target)
+{
+	if (a_shape->IsActive() && a_target->IsActive())
+	{
+		QueryShape90 local(*a_shape, a_shape->m_position - a_target->m_position);
+		CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_AABB_2(&local, &a_target->m_part, a_shape);
+	}
+	else
+	{
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB(a_shape, a_target);
+	}
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_AABB
+
+// @f4 0x1409a61a0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Capsule {
+struct NiPoint3
+{
+	float x;
+	float y;
+	float z;
+
+	NiPoint3() {}
+	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
+	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
+	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
+	float SqrLength() const { return x * x + y * y + z * z; }
+};
+
+// A global setting byte that every new query shape of this kind takes as its flag.
+extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
+
+// The flag bits of a query shape (bit 1: active).
+struct QueryFlags
+{
+	union
+	{
+		char m_bits;
+		struct
+		{
+			bool m_bit0 : 1;
+			bool m_active : 1;
+			bool m_bit2 : 1;
+			bool m_bit3 : 1;
+			bool m_bit4 : 1;
+			bool m_bit5 : 1;
+			bool m_bit6 : 1;
+			bool m_bit7 : 1;
+		};
+	};
+
+	QueryFlags()
+	{
+		m_bit0 = false;
+		m_active = false;
+		m_bit2 = false;
+		m_bit3 = false;
+		m_bit4 = false;
+		m_bit5 = false;
+		m_bit6 = false;
+		m_bit7 = false;
+	}
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+// The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
+// (all clear when made).
+struct QueryHeader90
+{
+	unsigned short m_kind;  // 00
+	unsigned char m_flag;   // 02
+	QueryFlags m_flags;     // 03
+
+	QueryHeader90() : m_kind(0), m_flag(CombatMathUtilities_ShapeT_uiShapeType_Box), m_flags() {}
+};
+
+// A query shape with three __m128 rows at +0x30 and its position at +0x90.
+__declspec(align(16)) struct QueryShape90 : QueryHeader90
+{
+	int m_unk04;             // 04
+	int m_unk08;             // 08
+	int m_unk0C;             // 0C
+	int m_value10;           // 10
+	int m_unk14;             // 14
+	int m_unk18;             // 18
+	int m_unk1C;             // 1C
+	int m_value20;           // 20
+	int m_unk24;             // 24
+	int m_unk28;             // 28
+	int m_unk2C;             // 2C
+	__m128 m_row30;          // 30
+	__m128 m_row40;          // 40
+	__m128 m_row50;          // 50
+	float m_value60;         // 60
+	float m_value64;         // 64
+	float m_value68;         // 68
+	float m_value6C;         // 6C
+	float m_value70;         // 70
+	float m_value74;         // 74
+	int m_unk78;             // 78
+	int m_unk7C;             // 7C
+	float m_value80;         // 80
+	float m_value84;         // 84
+	float m_value88;         // 88
+	int m_unk8C;             // 8C
+	NiPoint3 m_position;     // 90
+
+	QueryShape90(const QueryShape90& a_source, const NiPoint3& a_position) :
+		QueryHeader90()
+	{
+		m_value10 = a_source.m_value10;
+		m_value20 = a_source.m_value20;
+		m_row30 = a_source.m_row30;
+		m_row40 = a_source.m_row40;
+		m_row50 = a_source.m_row50;
+		m_value60 = a_source.m_value60;
+		m_value64 = a_source.m_value64;
+		m_value68 = a_source.m_value68;
+		m_value6C = a_source.m_value6C;
+		m_value70 = a_source.m_value70;
+		m_value74 = a_source.m_value74;
+		m_value80 = a_source.m_value80;
+		m_value84 = a_source.m_value84;
+		m_value88 = a_source.m_value88;
+		m_position.x = a_position.x;
+		m_position.y = a_position.y;
+		m_position.z = a_position.z;
+		m_flags.m_active = false;
+	}
+	bool IsActive() const { return m_flags.IsActive(); }
+};
+
+// The part of the target handed on to the query (at +0x4 in the target).
+struct QueryTarget38Part
+{
+	int m_unk00;  // 04 in the target
+	int m_unk04;  // 08 in the target
+	int m_unk08;  // 0C in the target
+	int m_unk0C;  // 10 in the target
+	int m_unk10;  // 14 in the target
+	int m_unk14;  // 18 in the target
+	int m_unk18;  // 1C in the target
+	int m_unk1C;  // 20 in the target
+	int m_unk20;  // 24 in the target
+	int m_unk24;  // 28 in the target
+	int m_unk28;  // 2C in the target
+	int m_unk2C;  // 30 in the target
+	int m_unk30;  // 34 in the target
+};
+
+// The target: flag bits at +3, the part at +0x4, its position at +0x38.
+struct QueryTarget38
+{
+	unsigned char m_unk00;   // 00
+	unsigned char m_unk01;   // 01
+	unsigned char m_unk02;   // 02
+	char m_bits;             // 03
+	QueryTarget38Part m_part;  // 04
+	NiPoint3 m_position;     // 38
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Capsule_2(QueryShape90* a_shape, QueryTarget38Part* a_target, QueryShape90* a_source);
+void CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule(QueryShape90* a_shape, QueryTarget38* a_target);
+
+// When both are active, queries a copy of the shape placed relative to the target (kind 0, flag from the global
+// setting, active bit cleared); otherwise falls back to CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule.
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Capsule(QueryShape90* a_shape, QueryTarget38* a_target)
+{
+	if (a_shape->IsActive() && a_target->IsActive())
+	{
+		QueryShape90 local(*a_shape, a_shape->m_position - a_target->m_position);
+		CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Capsule_2(&local, &a_target->m_part, a_shape);
+	}
+	else
+	{
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule(a_shape, a_target);
+	}
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Capsule
+
+// @f4 0x1409a62f0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Cone {
+struct NiPoint3
+{
+	float x;
+	float y;
+	float z;
+
+	NiPoint3() {}
+	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
+	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
+	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
+	float SqrLength() const { return x * x + y * y + z * z; }
+};
+
+// A global setting byte that every new query shape of this kind takes as its flag.
+extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
+
+// The flag bits of a query shape (bit 1: active).
+struct QueryFlags
+{
+	union
+	{
+		char m_bits;
+		struct
+		{
+			bool m_bit0 : 1;
+			bool m_active : 1;
+			bool m_bit2 : 1;
+			bool m_bit3 : 1;
+			bool m_bit4 : 1;
+			bool m_bit5 : 1;
+			bool m_bit6 : 1;
+			bool m_bit7 : 1;
+		};
+	};
+
+	QueryFlags()
+	{
+		m_bit0 = false;
+		m_active = false;
+		m_bit2 = false;
+		m_bit3 = false;
+		m_bit4 = false;
+		m_bit5 = false;
+		m_bit6 = false;
+		m_bit7 = false;
+	}
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+// The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
+// (all clear when made).
+struct QueryHeader90
+{
+	unsigned short m_kind;  // 00
+	unsigned char m_flag;   // 02
+	QueryFlags m_flags;     // 03
+
+	QueryHeader90() : m_kind(0), m_flag(CombatMathUtilities_ShapeT_uiShapeType_Box), m_flags() {}
+};
+
+// A query shape with three __m128 rows at +0x30 and its position at +0x90.
+__declspec(align(16)) struct QueryShape90 : QueryHeader90
+{
+	int m_unk04;             // 04
+	int m_unk08;             // 08
+	int m_unk0C;             // 0C
+	int m_value10;           // 10
+	int m_unk14;             // 14
+	int m_unk18;             // 18
+	int m_unk1C;             // 1C
+	int m_value20;           // 20
+	int m_unk24;             // 24
+	int m_unk28;             // 28
+	int m_unk2C;             // 2C
+	__m128 m_row30;          // 30
+	__m128 m_row40;          // 40
+	__m128 m_row50;          // 50
+	float m_value60;         // 60
+	float m_value64;         // 64
+	float m_value68;         // 68
+	float m_value6C;         // 6C
+	float m_value70;         // 70
+	float m_value74;         // 74
+	int m_unk78;             // 78
+	int m_unk7C;             // 7C
+	float m_value80;         // 80
+	float m_value84;         // 84
+	float m_value88;         // 88
+	int m_unk8C;             // 8C
+	NiPoint3 m_position;     // 90
+
+	QueryShape90(const QueryShape90& a_source, const NiPoint3& a_position) :
+		QueryHeader90()
+	{
+		m_value10 = a_source.m_value10;
+		m_value20 = a_source.m_value20;
+		m_row30 = a_source.m_row30;
+		m_row40 = a_source.m_row40;
+		m_row50 = a_source.m_row50;
+		m_value60 = a_source.m_value60;
+		m_value64 = a_source.m_value64;
+		m_value68 = a_source.m_value68;
+		m_value6C = a_source.m_value6C;
+		m_value70 = a_source.m_value70;
+		m_value74 = a_source.m_value74;
+		m_value80 = a_source.m_value80;
+		m_value84 = a_source.m_value84;
+		m_value88 = a_source.m_value88;
+		m_position.x = a_position.x;
+		m_position.y = a_position.y;
+		m_position.z = a_position.z;
+		m_flags.m_active = false;
+	}
+	bool IsActive() const { return m_flags.IsActive(); }
+};
+
+// The part of the target handed on to the query (at +0x4 in the target).
+struct QueryTarget3CPart
+{
+	int m_unk00;  // 04 in the target
+	int m_unk04;  // 08 in the target
+	int m_unk08;  // 0C in the target
+	int m_unk0C;  // 10 in the target
+	int m_unk10;  // 14 in the target
+	int m_unk14;  // 18 in the target
+	int m_unk18;  // 1C in the target
+	int m_unk1C;  // 20 in the target
+	int m_unk20;  // 24 in the target
+	int m_unk24;  // 28 in the target
+	int m_unk28;  // 2C in the target
+	int m_unk2C;  // 30 in the target
+	int m_unk30;  // 34 in the target
+	int m_unk34;  // 38 in the target
+};
+
+// The target: flag bits at +3, the part at +0x4, its position at +0x3C.
+struct QueryTarget3C
+{
+	unsigned char m_unk00;   // 00
+	unsigned char m_unk01;   // 01
+	unsigned char m_unk02;   // 02
+	char m_bits;             // 03
+	QueryTarget3CPart m_part;  // 04
+	NiPoint3 m_position;     // 3C
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Cone_2(QueryShape90* a_shape, QueryTarget3CPart* a_target, QueryShape90* a_source);
+void CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone(QueryShape90* a_shape, QueryTarget3C* a_target);
+
+// When both are active, queries a copy of the shape placed relative to the target (kind 0, flag from the global
+// setting, active bit cleared); otherwise falls back to CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone.
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Cone(QueryShape90* a_shape, QueryTarget3C* a_target)
+{
+	if (a_shape->IsActive() && a_target->IsActive())
+	{
+		QueryShape90 local(*a_shape, a_shape->m_position - a_target->m_position);
+		CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Cone_2(&local, &a_target->m_part, a_shape);
+	}
+	else
+	{
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone(a_shape, a_target);
+	}
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Cone
+
+// @f4 0x1409a6440
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_HalfSpace {
+struct NiPoint3
+{
+	float x;
+	float y;
+	float z;
+
+	NiPoint3() {}
+	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
+	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
+	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
+	float SqrLength() const { return x * x + y * y + z * z; }
+};
+
+// A global setting byte that every new query shape of this kind takes as its flag.
+extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
+
+// The flag bits of a query shape (bit 1: active).
+struct QueryFlags
+{
+	union
+	{
+		char m_bits;
+		struct
+		{
+			bool m_bit0 : 1;
+			bool m_active : 1;
+			bool m_bit2 : 1;
+			bool m_bit3 : 1;
+			bool m_bit4 : 1;
+			bool m_bit5 : 1;
+			bool m_bit6 : 1;
+			bool m_bit7 : 1;
+		};
+	};
+
+	QueryFlags()
+	{
+		m_bit0 = false;
+		m_active = false;
+		m_bit2 = false;
+		m_bit3 = false;
+		m_bit4 = false;
+		m_bit5 = false;
+		m_bit6 = false;
+		m_bit7 = false;
+	}
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+// The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
+// (all clear when made).
+struct QueryHeader90
+{
+	unsigned short m_kind;  // 00
+	unsigned char m_flag;   // 02
+	QueryFlags m_flags;     // 03
+
+	QueryHeader90() : m_kind(0), m_flag(CombatMathUtilities_ShapeT_uiShapeType_Box), m_flags() {}
+};
+
+// A query shape with three __m128 rows at +0x30 and its position at +0x90.
+__declspec(align(16)) struct QueryShape90 : QueryHeader90
+{
+	int m_unk04;             // 04
+	int m_unk08;             // 08
+	int m_unk0C;             // 0C
+	int m_value10;           // 10
+	int m_unk14;             // 14
+	int m_unk18;             // 18
+	int m_unk1C;             // 1C
+	int m_value20;           // 20
+	int m_unk24;             // 24
+	int m_unk28;             // 28
+	int m_unk2C;             // 2C
+	__m128 m_row30;          // 30
+	__m128 m_row40;          // 40
+	__m128 m_row50;          // 50
+	float m_value60;         // 60
+	float m_value64;         // 64
+	float m_value68;         // 68
+	float m_value6C;         // 6C
+	float m_value70;         // 70
+	float m_value74;         // 74
+	int m_unk78;             // 78
+	int m_unk7C;             // 7C
+	float m_value80;         // 80
+	float m_value84;         // 84
+	float m_value88;         // 88
+	int m_unk8C;             // 8C
+	NiPoint3 m_position;     // 90
+
+	QueryShape90(const QueryShape90& a_source, const NiPoint3& a_position) :
+		QueryHeader90()
+	{
+		m_value10 = a_source.m_value10;
+		m_value20 = a_source.m_value20;
+		m_row30 = a_source.m_row30;
+		m_row40 = a_source.m_row40;
+		m_row50 = a_source.m_row50;
+		m_value60 = a_source.m_value60;
+		m_value64 = a_source.m_value64;
+		m_value68 = a_source.m_value68;
+		m_value6C = a_source.m_value6C;
+		m_value70 = a_source.m_value70;
+		m_value74 = a_source.m_value74;
+		m_value80 = a_source.m_value80;
+		m_value84 = a_source.m_value84;
+		m_value88 = a_source.m_value88;
+		m_position.x = a_position.x;
+		m_position.y = a_position.y;
+		m_position.z = a_position.z;
+		m_flags.m_active = false;
+	}
+	bool IsActive() const { return m_flags.IsActive(); }
+};
+
+// The part of the target handed on to the query (at +0x4 in the target).
+struct QueryTarget34Part
+{
+	int m_unk00;  // 04 in the target
+	int m_unk04;  // 08 in the target
+	int m_unk08;  // 0C in the target
+	int m_unk0C;  // 10 in the target
+	int m_unk10;  // 14 in the target
+	int m_unk14;  // 18 in the target
+	int m_unk18;  // 1C in the target
+	int m_unk1C;  // 20 in the target
+	int m_unk20;  // 24 in the target
+	int m_unk24;  // 28 in the target
+	int m_unk28;  // 2C in the target
+	int m_unk2C;  // 30 in the target
+};
+
+// The target: flag bits at +3, the part at +0x4, its position at +0x34.
+struct QueryTarget34
+{
+	unsigned char m_unk00;   // 00
+	unsigned char m_unk01;   // 01
+	unsigned char m_unk02;   // 02
+	char m_bits;             // 03
+	QueryTarget34Part m_part;  // 04
+	NiPoint3 m_position;     // 34
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_HalfSpace_2(QueryShape90* a_shape, QueryTarget34Part* a_target, QueryShape90* a_source);
+void CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace(QueryShape90* a_shape, QueryTarget34* a_target);
+
+// When both are active, queries a copy of the shape placed relative to the target (kind 0, flag from the global
+// setting, active bit cleared); otherwise falls back to CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace.
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_HalfSpace(QueryShape90* a_shape, QueryTarget34* a_target)
+{
+	if (a_shape->IsActive() && a_target->IsActive())
+	{
+		QueryShape90 local(*a_shape, a_shape->m_position - a_target->m_position);
+		CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_HalfSpace_2(&local, &a_target->m_part, a_shape);
+	}
+	else
+	{
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace(a_shape, a_target);
+	}
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_HalfSpace
+
+// @f4 0x1409a6590
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Point {
+struct NiPoint3
+{
+	float x;
+	float y;
+	float z;
+
+	NiPoint3() {}
+	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
+	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
+	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
+	float SqrLength() const { return x * x + y * y + z * z; }
+};
+
+// A global setting byte that every new query shape of this kind takes as its flag.
+extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
+
+// The flag bits of a query shape (bit 1: active).
+struct QueryFlags
+{
+	union
+	{
+		char m_bits;
+		struct
+		{
+			bool m_bit0 : 1;
+			bool m_active : 1;
+			bool m_bit2 : 1;
+			bool m_bit3 : 1;
+			bool m_bit4 : 1;
+			bool m_bit5 : 1;
+			bool m_bit6 : 1;
+			bool m_bit7 : 1;
+		};
+	};
+
+	QueryFlags()
+	{
+		m_bit0 = false;
+		m_active = false;
+		m_bit2 = false;
+		m_bit3 = false;
+		m_bit4 = false;
+		m_bit5 = false;
+		m_bit6 = false;
+		m_bit7 = false;
+	}
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+// The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
+// (all clear when made).
+struct QueryHeader90
+{
+	unsigned short m_kind;  // 00
+	unsigned char m_flag;   // 02
+	QueryFlags m_flags;     // 03
+
+	QueryHeader90() : m_kind(0), m_flag(CombatMathUtilities_ShapeT_uiShapeType_Box), m_flags() {}
+};
+
+// A query shape with three __m128 rows at +0x30 and its position at +0x90.
+__declspec(align(16)) struct QueryShape90 : QueryHeader90
+{
+	int m_unk04;             // 04
+	int m_unk08;             // 08
+	int m_unk0C;             // 0C
+	int m_value10;           // 10
+	int m_unk14;             // 14
+	int m_unk18;             // 18
+	int m_unk1C;             // 1C
+	int m_value20;           // 20
+	int m_unk24;             // 24
+	int m_unk28;             // 28
+	int m_unk2C;             // 2C
+	__m128 m_row30;          // 30
+	__m128 m_row40;          // 40
+	__m128 m_row50;          // 50
+	float m_value60;         // 60
+	float m_value64;         // 64
+	float m_value68;         // 68
+	float m_value6C;         // 6C
+	float m_value70;         // 70
+	float m_value74;         // 74
+	int m_unk78;             // 78
+	int m_unk7C;             // 7C
+	float m_value80;         // 80
+	float m_value84;         // 84
+	float m_value88;         // 88
+	int m_unk8C;             // 8C
+	NiPoint3 m_position;     // 90
+
+	QueryShape90(const QueryShape90& a_source, const NiPoint3& a_position) :
+		QueryHeader90()
+	{
+		m_value10 = a_source.m_value10;
+		m_value20 = a_source.m_value20;
+		m_row30 = a_source.m_row30;
+		m_row40 = a_source.m_row40;
+		m_row50 = a_source.m_row50;
+		m_value60 = a_source.m_value60;
+		m_value64 = a_source.m_value64;
+		m_value68 = a_source.m_value68;
+		m_value6C = a_source.m_value6C;
+		m_value70 = a_source.m_value70;
+		m_value74 = a_source.m_value74;
+		m_value80 = a_source.m_value80;
+		m_value84 = a_source.m_value84;
+		m_value88 = a_source.m_value88;
+		m_position.x = a_position.x;
+		m_position.y = a_position.y;
+		m_position.z = a_position.z;
+		m_flags.m_active = false;
+	}
+	bool IsActive() const { return m_flags.IsActive(); }
+};
+
+// The part of the target handed on to the query (at +0x4 in the target).
+struct QueryTarget24Part
+{
+	int m_unk00;  // 04 in the target
+	int m_unk04;  // 08 in the target
+	int m_unk08;  // 0C in the target
+	int m_unk0C;  // 10 in the target
+	int m_unk10;  // 14 in the target
+	int m_unk14;  // 18 in the target
+	int m_unk18;  // 1C in the target
+	int m_unk1C;  // 20 in the target
+};
+
+// The target: flag bits at +3, the part at +0x4, its position at +0x24.
+struct QueryTarget24
+{
+	unsigned char m_unk00;   // 00
+	unsigned char m_unk01;   // 01
+	unsigned char m_unk02;   // 02
+	char m_bits;             // 03
+	QueryTarget24Part m_part;  // 04
+	NiPoint3 m_position;     // 24
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Point_2(QueryShape90* a_shape, QueryTarget24Part* a_target, QueryShape90* a_source);
+void CombatMathUtilities_CheckIntersection_SweptShape_Box_Point(QueryShape90* a_shape, QueryTarget24* a_target);
+
+// When both are active, queries a copy of the shape placed relative to the target (kind 0, flag from the global
+// setting, active bit cleared); otherwise falls back to CombatMathUtilities_CheckIntersection_SweptShape_Box_Point.
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Point(QueryShape90* a_shape, QueryTarget24* a_target)
+{
+	if (a_shape->IsActive() && a_target->IsActive())
+	{
+		QueryShape90 local(*a_shape, a_shape->m_position - a_target->m_position);
+		CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Point_2(&local, &a_target->m_part, a_shape);
+	}
+	else
+	{
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_Point(a_shape, a_target);
+	}
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Point
+
+// @f4 0x1409a66e0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Sphere {
+struct NiPoint3
+{
+	float x;
+	float y;
+	float z;
+
+	NiPoint3() {}
+	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
+	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
+	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
+	float SqrLength() const { return x * x + y * y + z * z; }
+};
+
+// A global setting byte that every new query shape of this kind takes as its flag.
+extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
+
+// The flag bits of a query shape (bit 1: active).
+struct QueryFlags
+{
+	union
+	{
+		char m_bits;
+		struct
+		{
+			bool m_bit0 : 1;
+			bool m_active : 1;
+			bool m_bit2 : 1;
+			bool m_bit3 : 1;
+			bool m_bit4 : 1;
+			bool m_bit5 : 1;
+			bool m_bit6 : 1;
+			bool m_bit7 : 1;
+		};
+	};
+
+	QueryFlags()
+	{
+		m_bit0 = false;
+		m_active = false;
+		m_bit2 = false;
+		m_bit3 = false;
+		m_bit4 = false;
+		m_bit5 = false;
+		m_bit6 = false;
+		m_bit7 = false;
+	}
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+// The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
+// (all clear when made).
+struct QueryHeader90
+{
+	unsigned short m_kind;  // 00
+	unsigned char m_flag;   // 02
+	QueryFlags m_flags;     // 03
+
+	QueryHeader90() : m_kind(0), m_flag(CombatMathUtilities_ShapeT_uiShapeType_Box), m_flags() {}
+};
+
+// A query shape with three __m128 rows at +0x30 and its position at +0x90.
+__declspec(align(16)) struct QueryShape90 : QueryHeader90
+{
+	int m_unk04;             // 04
+	int m_unk08;             // 08
+	int m_unk0C;             // 0C
+	int m_value10;           // 10
+	int m_unk14;             // 14
+	int m_unk18;             // 18
+	int m_unk1C;             // 1C
+	int m_value20;           // 20
+	int m_unk24;             // 24
+	int m_unk28;             // 28
+	int m_unk2C;             // 2C
+	__m128 m_row30;          // 30
+	__m128 m_row40;          // 40
+	__m128 m_row50;          // 50
+	float m_value60;         // 60
+	float m_value64;         // 64
+	float m_value68;         // 68
+	float m_value6C;         // 6C
+	float m_value70;         // 70
+	float m_value74;         // 74
+	int m_unk78;             // 78
+	int m_unk7C;             // 7C
+	float m_value80;         // 80
+	float m_value84;         // 84
+	float m_value88;         // 88
+	int m_unk8C;             // 8C
+	NiPoint3 m_position;     // 90
+
+	QueryShape90(const QueryShape90& a_source, const NiPoint3& a_position) :
+		QueryHeader90()
+	{
+		m_value10 = a_source.m_value10;
+		m_value20 = a_source.m_value20;
+		m_row30 = a_source.m_row30;
+		m_row40 = a_source.m_row40;
+		m_row50 = a_source.m_row50;
+		m_value60 = a_source.m_value60;
+		m_value64 = a_source.m_value64;
+		m_value68 = a_source.m_value68;
+		m_value6C = a_source.m_value6C;
+		m_value70 = a_source.m_value70;
+		m_value74 = a_source.m_value74;
+		m_value80 = a_source.m_value80;
+		m_value84 = a_source.m_value84;
+		m_value88 = a_source.m_value88;
+		m_position.x = a_position.x;
+		m_position.y = a_position.y;
+		m_position.z = a_position.z;
+		m_flags.m_active = false;
+	}
+	bool IsActive() const { return m_flags.IsActive(); }
+};
+
+// The part of the target handed on to the query (at +0x4 in the target).
+struct QueryTarget28Part
+{
+	int m_unk00;  // 04 in the target
+	int m_unk04;  // 08 in the target
+	int m_unk08;  // 0C in the target
+	int m_unk0C;  // 10 in the target
+	int m_unk10;  // 14 in the target
+	int m_unk14;  // 18 in the target
+	int m_unk18;  // 1C in the target
+	int m_unk1C;  // 20 in the target
+	int m_unk20;  // 24 in the target
+};
+
+// The target: flag bits at +3, the part at +0x4, its position at +0x28.
+struct QueryTarget28
+{
+	unsigned char m_unk00;   // 00
+	unsigned char m_unk01;   // 01
+	unsigned char m_unk02;   // 02
+	char m_bits;             // 03
+	QueryTarget28Part m_part;  // 04
+	NiPoint3 m_position;     // 28
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Sphere_2(QueryShape90* a_shape, QueryTarget28Part* a_target, QueryShape90* a_source);
+void CombatMathUtilities_CheckIntersection_SweptShape_Box_Sphere(QueryShape90* a_shape, QueryTarget28* a_target);
+
+// When both are active, queries a copy of the shape placed relative to the target (kind 0, flag from the global
+// setting, active bit cleared); otherwise falls back to CombatMathUtilities_CheckIntersection_SweptShape_Box_Sphere.
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Sphere(QueryShape90* a_shape, QueryTarget28* a_target)
+{
+	if (a_shape->IsActive() && a_target->IsActive())
+	{
+		QueryShape90 local(*a_shape, a_shape->m_position - a_target->m_position);
+		CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Sphere_2(&local, &a_target->m_part, a_shape);
+	}
+	else
+	{
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_Sphere(a_shape, a_target);
+	}
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Sphere
+
+// @f4 0x1409a6830
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_AABB_2 {
+struct NiPoint3
+{
+	float x;
+	float y;
+	float z;
+
+	NiPoint3() {}
+	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
+	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
+	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
+	float SqrLength() const { return x * x + y * y + z * z; }
+};
+
+// A global setting byte that every new query shape of this kind takes as its flag.
+extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
+
+// The flag bits of a query shape (bit 1: active).
+struct QueryFlags
+{
+	union
+	{
+		char m_bits;
+		struct
+		{
+			bool m_bit0 : 1;
+			bool m_active : 1;
+			bool m_bit2 : 1;
+			bool m_bit3 : 1;
+			bool m_bit4 : 1;
+			bool m_bit5 : 1;
+			bool m_bit6 : 1;
+			bool m_bit7 : 1;
+		};
+	};
+
+	QueryFlags()
+	{
+		m_bit0 = false;
+		m_active = false;
+		m_bit2 = false;
+		m_bit3 = false;
+		m_bit4 = false;
+		m_bit5 = false;
+		m_bit6 = false;
+		m_bit7 = false;
+	}
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+// The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
+// (all clear when made).
+struct QueryHeader90
+{
+	unsigned short m_kind;  // 00
+	unsigned char m_flag;   // 02
+	QueryFlags m_flags;     // 03
+
+	QueryHeader90() : m_kind(0), m_flag(CombatMathUtilities_ShapeT_uiShapeType_Box), m_flags() {}
+};
+
+// A query shape with three __m128 rows at +0x30 and its position at +0x90.
+__declspec(align(16)) struct QueryShape90 : QueryHeader90
+{
+	int m_unk04;             // 04
+	int m_unk08;             // 08
+	int m_unk0C;             // 0C
+	int m_value10;           // 10
+	int m_unk14;             // 14
+	int m_unk18;             // 18
+	int m_unk1C;             // 1C
+	int m_value20;           // 20
+	int m_unk24;             // 24
+	int m_unk28;             // 28
+	int m_unk2C;             // 2C
+	__m128 m_row30;          // 30
+	__m128 m_row40;          // 40
+	__m128 m_row50;          // 50
+	float m_value60;         // 60
+	float m_value64;         // 64
+	float m_value68;         // 68
+	float m_value6C;         // 6C
+	float m_value70;         // 70
+	float m_value74;         // 74
+	int m_unk78;             // 78
+	int m_unk7C;             // 7C
+	float m_value80;         // 80
+	float m_value84;         // 84
+	float m_value88;         // 88
+	int m_unk8C;             // 8C
+	NiPoint3 m_position;     // 90
+
+	QueryShape90(const QueryShape90& a_source, const NiPoint3& a_position) :
+		QueryHeader90()
+	{
+		m_value10 = a_source.m_value10;
+		m_value20 = a_source.m_value20;
+		m_row30 = a_source.m_row30;
+		m_row40 = a_source.m_row40;
+		m_row50 = a_source.m_row50;
+		m_value60 = a_source.m_value60;
+		m_value64 = a_source.m_value64;
+		m_value68 = a_source.m_value68;
+		m_value6C = a_source.m_value6C;
+		m_value70 = a_source.m_value70;
+		m_value74 = a_source.m_value74;
+		m_value80 = a_source.m_value80;
+		m_value84 = a_source.m_value84;
+		m_value88 = a_source.m_value88;
+		m_position.x = a_position.x;
+		m_position.y = a_position.y;
+		m_position.z = a_position.z;
+		m_flags.m_active = false;
+	}
+	bool IsActive() const { return m_flags.IsActive(); }
+};
+
+// The part of the target handed on to the query (at +0x4 in the target).
+struct QueryTarget20Part
+{
+	int m_unk00;  // 04 in the target
+	int m_unk04;  // 08 in the target
+	int m_unk08;  // 0C in the target
+	int m_unk0C;  // 10 in the target
+	int m_unk10;  // 14 in the target
+	int m_unk14;  // 18 in the target
+	int m_unk18;  // 1C in the target
+};
+
+// The target: flag bits at +3, the part at +0x4, its position at +0x20.
+struct QueryTarget20
+{
+	unsigned char m_unk00;   // 00
+	unsigned char m_unk01;   // 01
+	unsigned char m_unk02;   // 02
+	char m_bits;             // 03
+	QueryTarget20Part m_part;  // 04
+	NiPoint3 m_position;     // 20
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+void CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB_3(QueryShape90* a_shape, QueryTarget20Part* a_target, QueryShape90* a_source);
+void CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB_2(QueryShape90* a_shape, QueryTarget20* a_target);
+
+// When both are active, queries a copy of the shape placed relative to the target (kind 0, flag from the global
+// setting, active bit cleared); otherwise falls back to CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB_2.
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_AABB_2(QueryShape90* a_shape, QueryTarget20* a_target)
+{
+	if (a_shape->IsActive() && a_target->IsActive())
+	{
+		QueryShape90 local(*a_shape, a_shape->m_position - a_target->m_position);
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB_3(&local, &a_target->m_part, a_shape);
+	}
+	else
+	{
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB_2(a_shape, a_target);
+	}
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_AABB_2
+
+// @f4 0x1409a6980
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_2 {
+struct NiPoint3
+{
+	float x;
+	float y;
+	float z;
+
+	NiPoint3() {}
+	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
+	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
+	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
+	float SqrLength() const { return x * x + y * y + z * z; }
+};
+
+// A global setting byte that every new query shape of this kind takes as its flag.
+extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
+
+// The flag bits of a query shape (bit 1: active).
+struct QueryFlags
+{
+	union
+	{
+		char m_bits;
+		struct
+		{
+			bool m_bit0 : 1;
+			bool m_active : 1;
+			bool m_bit2 : 1;
+			bool m_bit3 : 1;
+			bool m_bit4 : 1;
+			bool m_bit5 : 1;
+			bool m_bit6 : 1;
+			bool m_bit7 : 1;
+		};
+	};
+
+	QueryFlags()
+	{
+		m_bit0 = false;
+		m_active = false;
+		m_bit2 = false;
+		m_bit3 = false;
+		m_bit4 = false;
+		m_bit5 = false;
+		m_bit6 = false;
+		m_bit7 = false;
+	}
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+// The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
+// (all clear when made).
+struct QueryHeader90
+{
+	unsigned short m_kind;  // 00
+	unsigned char m_flag;   // 02
+	QueryFlags m_flags;     // 03
+
+	QueryHeader90() : m_kind(0), m_flag(CombatMathUtilities_ShapeT_uiShapeType_Box), m_flags() {}
+};
+
+// A query shape with three __m128 rows at +0x30 and its position at +0x90.
+__declspec(align(16)) struct QueryShape90 : QueryHeader90
+{
+	int m_unk04;             // 04
+	int m_unk08;             // 08
+	int m_unk0C;             // 0C
+	int m_value10;           // 10
+	int m_unk14;             // 14
+	int m_unk18;             // 18
+	int m_unk1C;             // 1C
+	int m_value20;           // 20
+	int m_unk24;             // 24
+	int m_unk28;             // 28
+	int m_unk2C;             // 2C
+	__m128 m_row30;          // 30
+	__m128 m_row40;          // 40
+	__m128 m_row50;          // 50
+	float m_value60;         // 60
+	float m_value64;         // 64
+	float m_value68;         // 68
+	float m_value6C;         // 6C
+	float m_value70;         // 70
+	float m_value74;         // 74
+	int m_unk78;             // 78
+	int m_unk7C;             // 7C
+	float m_value80;         // 80
+	float m_value84;         // 84
+	float m_value88;         // 88
+	int m_unk8C;             // 8C
+	NiPoint3 m_position;     // 90
+
+	QueryShape90(const QueryShape90& a_source, const NiPoint3& a_position) :
+		QueryHeader90()
+	{
+		m_value10 = a_source.m_value10;
+		m_value20 = a_source.m_value20;
+		m_row30 = a_source.m_row30;
+		m_row40 = a_source.m_row40;
+		m_row50 = a_source.m_row50;
+		m_value60 = a_source.m_value60;
+		m_value64 = a_source.m_value64;
+		m_value68 = a_source.m_value68;
+		m_value6C = a_source.m_value6C;
+		m_value70 = a_source.m_value70;
+		m_value74 = a_source.m_value74;
+		m_value80 = a_source.m_value80;
+		m_value84 = a_source.m_value84;
+		m_value88 = a_source.m_value88;
+		m_position.x = a_position.x;
+		m_position.y = a_position.y;
+		m_position.z = a_position.z;
+		m_flags.m_active = false;
+	}
+	bool IsActive() const { return m_flags.IsActive(); }
+};
+
+// The part of the target handed on to the query (at +0x10 in the target).
+struct QueryTarget70Part
+{
+	int m_unk00;  // 10 in the target
+	int m_unk04;  // 14 in the target
+	int m_unk08;  // 18 in the target
+	int m_unk0C;  // 1C in the target
+	int m_unk10;  // 20 in the target
+	int m_unk14;  // 24 in the target
+	int m_unk18;  // 28 in the target
+	int m_unk1C;  // 2C in the target
+	int m_unk20;  // 30 in the target
+	int m_unk24;  // 34 in the target
+	int m_unk28;  // 38 in the target
+	int m_unk2C;  // 3C in the target
+	int m_unk30;  // 40 in the target
+	int m_unk34;  // 44 in the target
+	int m_unk38;  // 48 in the target
+	int m_unk3C;  // 4C in the target
+	int m_unk40;  // 50 in the target
+	int m_unk44;  // 54 in the target
+	int m_unk48;  // 58 in the target
+	int m_unk4C;  // 5C in the target
+	int m_unk50;  // 60 in the target
+	int m_unk54;  // 64 in the target
+	int m_unk58;  // 68 in the target
+	int m_unk5C;  // 6C in the target
+};
+
+// The target: flag bits at +3, the part at +0x10, its position at +0x70.
+struct QueryTarget70
+{
+	unsigned char m_unk00;   // 00
+	unsigned char m_unk01;   // 01
+	unsigned char m_unk02;   // 02
+	char m_bits;             // 03
+	int m_unk04;             // 04
+	int m_unk08;             // 08
+	int m_unk0C;             // 0C
+	QueryTarget70Part m_part;  // 10
+	NiPoint3 m_position;     // 70
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+void CombatMathUtilities_CheckIntersection_SweptShape_Box_3(QueryShape90* a_shape, QueryTarget70Part* a_target, QueryShape90* a_source);
+void CombatMathUtilities_CheckIntersection_SweptShape_Box_2(QueryShape90* a_shape, QueryTarget70* a_target);
+
+// When both are active, queries a copy of the shape placed relative to the target (kind 0, flag from the global
+// setting, active bit cleared); otherwise falls back to CombatMathUtilities_CheckIntersection_SweptShape_Box_2.
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_2(QueryShape90* a_shape, QueryTarget70* a_target)
+{
+	if (a_shape->IsActive() && a_target->IsActive())
+	{
+		QueryShape90 local(*a_shape, a_shape->m_position - a_target->m_position);
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_3(&local, &a_target->m_part, a_shape);
+	}
+	else
+	{
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_2(a_shape, a_target);
+	}
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_2
+
+// @f4 0x1409a6ad0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Capsule_2 {
+struct NiPoint3
+{
+	float x;
+	float y;
+	float z;
+
+	NiPoint3() {}
+	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
+	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
+	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
+	float SqrLength() const { return x * x + y * y + z * z; }
+};
+
+// A global setting byte that every new query shape of this kind takes as its flag.
+extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
+
+// The flag bits of a query shape (bit 1: active).
+struct QueryFlags
+{
+	union
+	{
+		char m_bits;
+		struct
+		{
+			bool m_bit0 : 1;
+			bool m_active : 1;
+			bool m_bit2 : 1;
+			bool m_bit3 : 1;
+			bool m_bit4 : 1;
+			bool m_bit5 : 1;
+			bool m_bit6 : 1;
+			bool m_bit7 : 1;
+		};
+	};
+
+	QueryFlags()
+	{
+		m_bit0 = false;
+		m_active = false;
+		m_bit2 = false;
+		m_bit3 = false;
+		m_bit4 = false;
+		m_bit5 = false;
+		m_bit6 = false;
+		m_bit7 = false;
+	}
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+// The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
+// (all clear when made).
+struct QueryHeader90
+{
+	unsigned short m_kind;  // 00
+	unsigned char m_flag;   // 02
+	QueryFlags m_flags;     // 03
+
+	QueryHeader90() : m_kind(0), m_flag(CombatMathUtilities_ShapeT_uiShapeType_Box), m_flags() {}
+};
+
+// A query shape with three __m128 rows at +0x30 and its position at +0x90.
+__declspec(align(16)) struct QueryShape90 : QueryHeader90
+{
+	int m_unk04;             // 04
+	int m_unk08;             // 08
+	int m_unk0C;             // 0C
+	int m_value10;           // 10
+	int m_unk14;             // 14
+	int m_unk18;             // 18
+	int m_unk1C;             // 1C
+	int m_value20;           // 20
+	int m_unk24;             // 24
+	int m_unk28;             // 28
+	int m_unk2C;             // 2C
+	__m128 m_row30;          // 30
+	__m128 m_row40;          // 40
+	__m128 m_row50;          // 50
+	float m_value60;         // 60
+	float m_value64;         // 64
+	float m_value68;         // 68
+	float m_value6C;         // 6C
+	float m_value70;         // 70
+	float m_value74;         // 74
+	int m_unk78;             // 78
+	int m_unk7C;             // 7C
+	float m_value80;         // 80
+	float m_value84;         // 84
+	float m_value88;         // 88
+	int m_unk8C;             // 8C
+	NiPoint3 m_position;     // 90
+
+	QueryShape90(const QueryShape90& a_source, const NiPoint3& a_position) :
+		QueryHeader90()
+	{
+		m_value10 = a_source.m_value10;
+		m_value20 = a_source.m_value20;
+		m_row30 = a_source.m_row30;
+		m_row40 = a_source.m_row40;
+		m_row50 = a_source.m_row50;
+		m_value60 = a_source.m_value60;
+		m_value64 = a_source.m_value64;
+		m_value68 = a_source.m_value68;
+		m_value6C = a_source.m_value6C;
+		m_value70 = a_source.m_value70;
+		m_value74 = a_source.m_value74;
+		m_value80 = a_source.m_value80;
+		m_value84 = a_source.m_value84;
+		m_value88 = a_source.m_value88;
+		m_position.x = a_position.x;
+		m_position.y = a_position.y;
+		m_position.z = a_position.z;
+		m_flags.m_active = false;
+	}
+	bool IsActive() const { return m_flags.IsActive(); }
+};
+
+// The part of the target handed on to the query (at +0x4 in the target).
+struct QueryTarget28Part
+{
+	int m_unk00;  // 04 in the target
+	int m_unk04;  // 08 in the target
+	int m_unk08;  // 0C in the target
+	int m_unk0C;  // 10 in the target
+	int m_unk10;  // 14 in the target
+	int m_unk14;  // 18 in the target
+	int m_unk18;  // 1C in the target
+	int m_unk1C;  // 20 in the target
+	int m_unk20;  // 24 in the target
+};
+
+// The target: flag bits at +3, the part at +0x4, its position at +0x28.
+struct QueryTarget28
+{
+	unsigned char m_unk00;   // 00
+	unsigned char m_unk01;   // 01
+	unsigned char m_unk02;   // 02
+	char m_bits;             // 03
+	QueryTarget28Part m_part;  // 04
+	NiPoint3 m_position;     // 28
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+void CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_3(QueryShape90* a_shape, QueryTarget28Part* a_target, QueryShape90* a_source);
+void CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_2(QueryShape90* a_shape, QueryTarget28* a_target);
+
+// When both are active, queries a copy of the shape placed relative to the target (kind 0, flag from the global
+// setting, active bit cleared); otherwise falls back to CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_2.
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Capsule_2(QueryShape90* a_shape, QueryTarget28* a_target)
+{
+	if (a_shape->IsActive() && a_target->IsActive())
+	{
+		QueryShape90 local(*a_shape, a_shape->m_position - a_target->m_position);
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_3(&local, &a_target->m_part, a_shape);
+	}
+	else
+	{
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_2(a_shape, a_target);
+	}
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Capsule_2
+
+// @f4 0x1409a6c20
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Cone_2 {
+struct NiPoint3
+{
+	float x;
+	float y;
+	float z;
+
+	NiPoint3() {}
+	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
+	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
+	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
+	float SqrLength() const { return x * x + y * y + z * z; }
+};
+
+// A global setting byte that every new query shape of this kind takes as its flag.
+extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
+
+// The flag bits of a query shape (bit 1: active).
+struct QueryFlags
+{
+	union
+	{
+		char m_bits;
+		struct
+		{
+			bool m_bit0 : 1;
+			bool m_active : 1;
+			bool m_bit2 : 1;
+			bool m_bit3 : 1;
+			bool m_bit4 : 1;
+			bool m_bit5 : 1;
+			bool m_bit6 : 1;
+			bool m_bit7 : 1;
+		};
+	};
+
+	QueryFlags()
+	{
+		m_bit0 = false;
+		m_active = false;
+		m_bit2 = false;
+		m_bit3 = false;
+		m_bit4 = false;
+		m_bit5 = false;
+		m_bit6 = false;
+		m_bit7 = false;
+	}
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+// The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
+// (all clear when made).
+struct QueryHeader90
+{
+	unsigned short m_kind;  // 00
+	unsigned char m_flag;   // 02
+	QueryFlags m_flags;     // 03
+
+	QueryHeader90() : m_kind(0), m_flag(CombatMathUtilities_ShapeT_uiShapeType_Box), m_flags() {}
+};
+
+// A query shape with three __m128 rows at +0x30 and its position at +0x90.
+__declspec(align(16)) struct QueryShape90 : QueryHeader90
+{
+	int m_unk04;             // 04
+	int m_unk08;             // 08
+	int m_unk0C;             // 0C
+	int m_value10;           // 10
+	int m_unk14;             // 14
+	int m_unk18;             // 18
+	int m_unk1C;             // 1C
+	int m_value20;           // 20
+	int m_unk24;             // 24
+	int m_unk28;             // 28
+	int m_unk2C;             // 2C
+	__m128 m_row30;          // 30
+	__m128 m_row40;          // 40
+	__m128 m_row50;          // 50
+	float m_value60;         // 60
+	float m_value64;         // 64
+	float m_value68;         // 68
+	float m_value6C;         // 6C
+	float m_value70;         // 70
+	float m_value74;         // 74
+	int m_unk78;             // 78
+	int m_unk7C;             // 7C
+	float m_value80;         // 80
+	float m_value84;         // 84
+	float m_value88;         // 88
+	int m_unk8C;             // 8C
+	NiPoint3 m_position;     // 90
+
+	QueryShape90(const QueryShape90& a_source, const NiPoint3& a_position) :
+		QueryHeader90()
+	{
+		m_value10 = a_source.m_value10;
+		m_value20 = a_source.m_value20;
+		m_row30 = a_source.m_row30;
+		m_row40 = a_source.m_row40;
+		m_row50 = a_source.m_row50;
+		m_value60 = a_source.m_value60;
+		m_value64 = a_source.m_value64;
+		m_value68 = a_source.m_value68;
+		m_value6C = a_source.m_value6C;
+		m_value70 = a_source.m_value70;
+		m_value74 = a_source.m_value74;
+		m_value80 = a_source.m_value80;
+		m_value84 = a_source.m_value84;
+		m_value88 = a_source.m_value88;
+		m_position.x = a_position.x;
+		m_position.y = a_position.y;
+		m_position.z = a_position.z;
+		m_flags.m_active = false;
+	}
+	bool IsActive() const { return m_flags.IsActive(); }
+};
+
+// The part of the target handed on to the query (at +0x4 in the target).
+struct QueryTarget2CPart
+{
+	int m_unk00;  // 04 in the target
+	int m_unk04;  // 08 in the target
+	int m_unk08;  // 0C in the target
+	int m_unk0C;  // 10 in the target
+	int m_unk10;  // 14 in the target
+	int m_unk14;  // 18 in the target
+	int m_unk18;  // 1C in the target
+	int m_unk1C;  // 20 in the target
+	int m_unk20;  // 24 in the target
+	int m_unk24;  // 28 in the target
+};
+
+// The target: flag bits at +3, the part at +0x4, its position at +0x2C.
+struct QueryTarget2C
+{
+	unsigned char m_unk00;   // 00
+	unsigned char m_unk01;   // 01
+	unsigned char m_unk02;   // 02
+	char m_bits;             // 03
+	QueryTarget2CPart m_part;  // 04
+	NiPoint3 m_position;     // 2C
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+void CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone_3(QueryShape90* a_shape, QueryTarget2CPart* a_target, QueryShape90* a_source);
+void CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone_2(QueryShape90* a_shape, QueryTarget2C* a_target);
+
+// When both are active, queries a copy of the shape placed relative to the target (kind 0, flag from the global
+// setting, active bit cleared); otherwise falls back to CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone_2.
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Cone_2(QueryShape90* a_shape, QueryTarget2C* a_target)
+{
+	if (a_shape->IsActive() && a_target->IsActive())
+	{
+		QueryShape90 local(*a_shape, a_shape->m_position - a_target->m_position);
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone_3(&local, &a_target->m_part, a_shape);
+	}
+	else
+	{
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone_2(a_shape, a_target);
+	}
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Cone_2
+
+// @f4 0x1409a6d70
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_HalfSpace_2 {
+struct NiPoint3
+{
+	float x;
+	float y;
+	float z;
+
+	NiPoint3() {}
+	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
+	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
+	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
+	float SqrLength() const { return x * x + y * y + z * z; }
+};
+
+// A global setting byte that every new query shape of this kind takes as its flag.
+extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
+
+// The flag bits of a query shape (bit 1: active).
+struct QueryFlags
+{
+	union
+	{
+		char m_bits;
+		struct
+		{
+			bool m_bit0 : 1;
+			bool m_active : 1;
+			bool m_bit2 : 1;
+			bool m_bit3 : 1;
+			bool m_bit4 : 1;
+			bool m_bit5 : 1;
+			bool m_bit6 : 1;
+			bool m_bit7 : 1;
+		};
+	};
+
+	QueryFlags()
+	{
+		m_bit0 = false;
+		m_active = false;
+		m_bit2 = false;
+		m_bit3 = false;
+		m_bit4 = false;
+		m_bit5 = false;
+		m_bit6 = false;
+		m_bit7 = false;
+	}
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+// The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
+// (all clear when made).
+struct QueryHeader90
+{
+	unsigned short m_kind;  // 00
+	unsigned char m_flag;   // 02
+	QueryFlags m_flags;     // 03
+
+	QueryHeader90() : m_kind(0), m_flag(CombatMathUtilities_ShapeT_uiShapeType_Box), m_flags() {}
+};
+
+// A query shape with three __m128 rows at +0x30 and its position at +0x90.
+__declspec(align(16)) struct QueryShape90 : QueryHeader90
+{
+	int m_unk04;             // 04
+	int m_unk08;             // 08
+	int m_unk0C;             // 0C
+	int m_value10;           // 10
+	int m_unk14;             // 14
+	int m_unk18;             // 18
+	int m_unk1C;             // 1C
+	int m_value20;           // 20
+	int m_unk24;             // 24
+	int m_unk28;             // 28
+	int m_unk2C;             // 2C
+	__m128 m_row30;          // 30
+	__m128 m_row40;          // 40
+	__m128 m_row50;          // 50
+	float m_value60;         // 60
+	float m_value64;         // 64
+	float m_value68;         // 68
+	float m_value6C;         // 6C
+	float m_value70;         // 70
+	float m_value74;         // 74
+	int m_unk78;             // 78
+	int m_unk7C;             // 7C
+	float m_value80;         // 80
+	float m_value84;         // 84
+	float m_value88;         // 88
+	int m_unk8C;             // 8C
+	NiPoint3 m_position;     // 90
+
+	QueryShape90(const QueryShape90& a_source, const NiPoint3& a_position) :
+		QueryHeader90()
+	{
+		m_value10 = a_source.m_value10;
+		m_value20 = a_source.m_value20;
+		m_row30 = a_source.m_row30;
+		m_row40 = a_source.m_row40;
+		m_row50 = a_source.m_row50;
+		m_value60 = a_source.m_value60;
+		m_value64 = a_source.m_value64;
+		m_value68 = a_source.m_value68;
+		m_value6C = a_source.m_value6C;
+		m_value70 = a_source.m_value70;
+		m_value74 = a_source.m_value74;
+		m_value80 = a_source.m_value80;
+		m_value84 = a_source.m_value84;
+		m_value88 = a_source.m_value88;
+		m_position.x = a_position.x;
+		m_position.y = a_position.y;
+		m_position.z = a_position.z;
+		m_flags.m_active = false;
+	}
+	bool IsActive() const { return m_flags.IsActive(); }
+};
+
+// The part of the target handed on to the query (at +0x4 in the target).
+struct QueryTarget24Part
+{
+	int m_unk00;  // 04 in the target
+	int m_unk04;  // 08 in the target
+	int m_unk08;  // 0C in the target
+	int m_unk0C;  // 10 in the target
+	int m_unk10;  // 14 in the target
+	int m_unk14;  // 18 in the target
+	int m_unk18;  // 1C in the target
+	int m_unk1C;  // 20 in the target
+};
+
+// The target: flag bits at +3, the part at +0x4, its position at +0x24.
+struct QueryTarget24
+{
+	unsigned char m_unk00;   // 00
+	unsigned char m_unk01;   // 01
+	unsigned char m_unk02;   // 02
+	char m_bits;             // 03
+	QueryTarget24Part m_part;  // 04
+	NiPoint3 m_position;     // 24
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+void CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace_3(QueryShape90* a_shape, QueryTarget24Part* a_target, QueryShape90* a_source);
+void CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace_2(QueryShape90* a_shape, QueryTarget24* a_target);
+
+// When both are active, queries a copy of the shape placed relative to the target (kind 0, flag from the global
+// setting, active bit cleared); otherwise falls back to CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace_2.
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_HalfSpace_2(QueryShape90* a_shape, QueryTarget24* a_target)
+{
+	if (a_shape->IsActive() && a_target->IsActive())
+	{
+		QueryShape90 local(*a_shape, a_shape->m_position - a_target->m_position);
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace_3(&local, &a_target->m_part, a_shape);
+	}
+	else
+	{
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace_2(a_shape, a_target);
+	}
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_HalfSpace_2
+
+// @f4 0x1409a6ec0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Point_2 {
+struct NiPoint3
+{
+	float x;
+	float y;
+	float z;
+
+	NiPoint3() {}
+	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
+	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
+	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
+	float SqrLength() const { return x * x + y * y + z * z; }
+};
+
+// A global setting byte that every new query shape of this kind takes as its flag.
+extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
+
+// The flag bits of a query shape (bit 1: active).
+struct QueryFlags
+{
+	union
+	{
+		char m_bits;
+		struct
+		{
+			bool m_bit0 : 1;
+			bool m_active : 1;
+			bool m_bit2 : 1;
+			bool m_bit3 : 1;
+			bool m_bit4 : 1;
+			bool m_bit5 : 1;
+			bool m_bit6 : 1;
+			bool m_bit7 : 1;
+		};
+	};
+
+	QueryFlags()
+	{
+		m_bit0 = false;
+		m_active = false;
+		m_bit2 = false;
+		m_bit3 = false;
+		m_bit4 = false;
+		m_bit5 = false;
+		m_bit6 = false;
+		m_bit7 = false;
+	}
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+// The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
+// (all clear when made).
+struct QueryHeader90
+{
+	unsigned short m_kind;  // 00
+	unsigned char m_flag;   // 02
+	QueryFlags m_flags;     // 03
+
+	QueryHeader90() : m_kind(0), m_flag(CombatMathUtilities_ShapeT_uiShapeType_Box), m_flags() {}
+};
+
+// A query shape with three __m128 rows at +0x30 and its position at +0x90.
+__declspec(align(16)) struct QueryShape90 : QueryHeader90
+{
+	int m_unk04;             // 04
+	int m_unk08;             // 08
+	int m_unk0C;             // 0C
+	int m_value10;           // 10
+	int m_unk14;             // 14
+	int m_unk18;             // 18
+	int m_unk1C;             // 1C
+	int m_value20;           // 20
+	int m_unk24;             // 24
+	int m_unk28;             // 28
+	int m_unk2C;             // 2C
+	__m128 m_row30;          // 30
+	__m128 m_row40;          // 40
+	__m128 m_row50;          // 50
+	float m_value60;         // 60
+	float m_value64;         // 64
+	float m_value68;         // 68
+	float m_value6C;         // 6C
+	float m_value70;         // 70
+	float m_value74;         // 74
+	int m_unk78;             // 78
+	int m_unk7C;             // 7C
+	float m_value80;         // 80
+	float m_value84;         // 84
+	float m_value88;         // 88
+	int m_unk8C;             // 8C
+	NiPoint3 m_position;     // 90
+
+	QueryShape90(const QueryShape90& a_source, const NiPoint3& a_position) :
+		QueryHeader90()
+	{
+		m_value10 = a_source.m_value10;
+		m_value20 = a_source.m_value20;
+		m_row30 = a_source.m_row30;
+		m_row40 = a_source.m_row40;
+		m_row50 = a_source.m_row50;
+		m_value60 = a_source.m_value60;
+		m_value64 = a_source.m_value64;
+		m_value68 = a_source.m_value68;
+		m_value6C = a_source.m_value6C;
+		m_value70 = a_source.m_value70;
+		m_value74 = a_source.m_value74;
+		m_value80 = a_source.m_value80;
+		m_value84 = a_source.m_value84;
+		m_value88 = a_source.m_value88;
+		m_position.x = a_position.x;
+		m_position.y = a_position.y;
+		m_position.z = a_position.z;
+		m_flags.m_active = false;
+	}
+	bool IsActive() const { return m_flags.IsActive(); }
+};
+
+// The part of the target handed on to the query (at +0x4 in the target).
+struct QueryTarget14Part
+{
+	int m_unk00;  // 04 in the target
+	int m_unk04;  // 08 in the target
+	int m_unk08;  // 0C in the target
+	int m_unk0C;  // 10 in the target
+};
+
+// The target: flag bits at +3, the part at +0x4, its position at +0x14.
+struct QueryTarget14
+{
+	unsigned char m_unk00;   // 00
+	unsigned char m_unk01;   // 01
+	unsigned char m_unk02;   // 02
+	char m_bits;             // 03
+	QueryTarget14Part m_part;  // 04
+	NiPoint3 m_position;     // 14
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+void CombatMathUtilities_CheckIntersection_SweptShape_Box_Point_3(QueryShape90* a_shape, QueryTarget14Part* a_target, QueryShape90* a_source);
+void CombatMathUtilities_CheckIntersection_SweptShape_Box_Point_2(QueryShape90* a_shape, QueryTarget14* a_target);
+
+// When both are active, queries a copy of the shape placed relative to the target (kind 0, flag from the global
+// setting, active bit cleared); otherwise falls back to CombatMathUtilities_CheckIntersection_SweptShape_Box_Point_2.
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Point_2(QueryShape90* a_shape, QueryTarget14* a_target)
+{
+	if (a_shape->IsActive() && a_target->IsActive())
+	{
+		QueryShape90 local(*a_shape, a_shape->m_position - a_target->m_position);
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_Point_3(&local, &a_target->m_part, a_shape);
+	}
+	else
+	{
+		CombatMathUtilities_CheckIntersection_SweptShape_Box_Point_2(a_shape, a_target);
+	}
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Point_2
+
+// @f4 0x1409a7010
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Sphere_2 {
+struct NiPoint3
+{
+	float x;
+	float y;
+	float z;
+
+	NiPoint3() {}
+	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
+	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
+	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
+	float SqrLength() const { return x * x + y * y + z * z; }
+};
+
+// A global setting byte that every new query shape of this kind takes as its flag.
+extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
+
+// The flag bits of a query shape (bit 1: active).
+struct QueryFlags
+{
+	union
+	{
+		char m_bits;
+		struct
+		{
+			bool m_bit0 : 1;
+			bool m_active : 1;
+			bool m_bit2 : 1;
+			bool m_bit3 : 1;
+			bool m_bit4 : 1;
+			bool m_bit5 : 1;
+			bool m_bit6 : 1;
+			bool m_bit7 : 1;
+		};
+	};
+
+	QueryFlags()
+	{
+		m_bit0 = false;
+		m_active = false;
+		m_bit2 = false;
+		m_bit3 = false;
+		m_bit4 = false;
+		m_bit5 = false;
+		m_bit6 = false;
+		m_bit7 = false;
+	}
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+// The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
+// (all clear when made).
+struct QueryHeader90
+{
+	unsigned short m_kind;  // 00
+	unsigned char m_flag;   // 02
+	QueryFlags m_flags;     // 03
+
+	QueryHeader90() : m_kind(0), m_flag(CombatMathUtilities_ShapeT_uiShapeType_Box), m_flags() {}
+};
+
+// A query shape with three __m128 rows at +0x30 and its position at +0x90.
+__declspec(align(16)) struct QueryShape90 : QueryHeader90
+{
+	int m_unk04;             // 04
+	int m_unk08;             // 08
+	int m_unk0C;             // 0C
+	int m_value10;           // 10
+	int m_unk14;             // 14
+	int m_unk18;             // 18
+	int m_unk1C;             // 1C
+	int m_value20;           // 20
+	int m_unk24;             // 24
+	int m_unk28;             // 28
+	int m_unk2C;             // 2C
+	__m128 m_row30;          // 30
+	__m128 m_row40;          // 40
+	__m128 m_row50;          // 50
+	float m_value60;         // 60
+	float m_value64;         // 64
+	float m_value68;         // 68
+	float m_value6C;         // 6C
+	float m_value70;         // 70
+	float m_value74;         // 74
+	int m_unk78;             // 78
+	int m_unk7C;             // 7C
+	float m_value80;         // 80
+	float m_value84;         // 84
+	float m_value88;         // 88
+	int m_unk8C;             // 8C
+	NiPoint3 m_position;     // 90
+
+	QueryShape90(const QueryShape90& a_source, const NiPoint3& a_position) :
+		QueryHeader90()
+	{
+		m_value10 = a_source.m_value10;
+		m_value20 = a_source.m_value20;
+		m_row30 = a_source.m_row30;
+		m_row40 = a_source.m_row40;
+		m_row50 = a_source.m_row50;
+		m_value60 = a_source.m_value60;
+		m_value64 = a_source.m_value64;
+		m_value68 = a_source.m_value68;
+		m_value6C = a_source.m_value6C;
+		m_value70 = a_source.m_value70;
+		m_value74 = a_source.m_value74;
+		m_value80 = a_source.m_value80;
+		m_value84 = a_source.m_value84;
+		m_value88 = a_source.m_value88;
+		m_position.x = a_position.x;
+		m_position.y = a_position.y;
+		m_position.z = a_position.z;
+		m_flags.m_active = false;
+	}
+	bool IsActive() const { return m_flags.IsActive(); }
+};
+
+// The part of the target handed on to the query (at +0x4 in the target).
+struct QueryTarget18Part
+{
+	int m_unk00;  // 04 in the target
+	int m_unk04;  // 08 in the target
+	int m_unk08;  // 0C in the target
+	int m_unk0C;  // 10 in the target
+	int m_unk10;  // 14 in the target
+};
+
+// The target: flag bits at +3, the part at +0x4, its position at +0x18.
+struct QueryTarget18
+{
+	unsigned char m_unk00;   // 00
+	unsigned char m_unk01;   // 01
+	unsigned char m_unk02;   // 02
+	char m_bits;             // 03
+	QueryTarget18Part m_part;  // 04
+	NiPoint3 m_position;     // 18
+
+	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
+};
+
+void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Box_Sphere(QueryShape90* a_shape, QueryTarget18Part* a_target, QueryShape90* a_source);
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Box_Sphere(QueryShape90* a_shape, QueryTarget18* a_target);
+
+// When both are active, queries a copy of the shape placed relative to the target (kind 0, flag from the global
+// setting, active bit cleared); otherwise falls back to CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Box_Sphere.
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Sphere_2(QueryShape90* a_shape, QueryTarget18* a_target)
+{
+	if (a_shape->IsActive() && a_target->IsActive())
+	{
+		QueryShape90 local(*a_shape, a_shape->m_position - a_target->m_position);
+		CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Box_Sphere(&local, &a_target->m_part, a_shape);
+	}
+	else
+	{
+		CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Box_Sphere(a_shape, a_target);
+	}
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Sphere_2
+
+// @f4 0x1409a7160
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_AABB_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_AABB_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_AABB_3
+
+// @f4 0x1409a7170
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_Box_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_Box_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_3
+
+// @f4 0x1409a7180
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Capsule_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Capsule_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Capsule_3
+
+// @f4 0x1409a7190
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Cone_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Cone_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Cone_3
+
+// @f4 0x1409a71a0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_HalfSpace_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_HalfSpace_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_HalfSpace_3
+
+// @f4 0x1409a71b0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Point_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_Box_Point_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Point_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_Box_Point_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Point_3
+
+// @f4 0x1409a71c0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Sphere_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Box_Sphere();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Sphere_3(void)
+{
+    CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Box_Sphere();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Sphere_3
+
+// @f4 0x1409a71d0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
+
+struct BoundFlags
+{
+    char bits;
+
+    BoundFlags() : bits(0) {}
+    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
+};
+
+struct BoundHeader
+{
+    uint16_t type;
+    uint8_t group;
+    BoundFlags flags;
+
+    BoundHeader() : type(0), group(CombatMathUtilities_ShapeT_uiShapeType_Capsule_2) {}
+    bool IsActive() const { return flags.IsActive(); }
+};
+
+struct Offset3
+{
+    float x, y, z;
+    Offset3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+struct BoundTarget : BoundHeader
+{
+    float body[13];
+    float center[3];
+};
+
+struct ShapeBound : BoundHeader
+{
+    uint32_t id;
+    uint32_t kind;
+    float body[11];
+    float center[3];
+
+    ShapeBound(const ShapeBound& src, const Offset3& d)
+    {
+        id = src.id;
+        kind = src.kind;
+        body[0] = src.body[0];
+        body[1] = src.body[1];
+        body[2] = src.body[2];
+        body[3] = src.body[3];
+        body[4] = src.body[4];
+        body[5] = src.body[5];
+        body[6] = src.body[6];
+        body[7] = src.body[7];
+        body[8] = src.body[8];
+        body[9] = src.body[9];
+        body[10] = src.body[10];
+        center[0] = d.x;
+        center[1] = d.y;
+        center[2] = d.z;
+    }
+};
+
+bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_2(ShapeBound* a, BoundTarget* b);
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_2(ShapeBound* a, float* b);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule(ShapeBound* self, BoundTarget* other)
+{
+    if (self->IsActive() && other->IsActive())
+    {
+        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
+        ShapeBound local(*self, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_2(&local, other->body);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_2(self, other);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule
+
+// @f4 0x1409a72e0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_AABB {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
+
+struct BoundFlags
+{
+    char bits;
+
+    BoundFlags() : bits(0) {}
+    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
+};
+
+struct BoundHeader
+{
+    uint16_t type;
+    uint8_t group;
+    BoundFlags flags;
+
+    BoundHeader() : type(0), group(CombatMathUtilities_ShapeT_uiShapeType_Capsule_2) {}
+    bool IsActive() const { return flags.IsActive(); }
+};
+
+struct Offset3
+{
+    float x, y, z;
+    Offset3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+struct BoundTarget : BoundHeader
+{
+    float body[11];
+    float center[3];
+};
+
+struct ShapeBound : BoundHeader
+{
+    uint32_t id;
+    uint32_t kind;
+    float body[11];
+    float center[3];
+
+    ShapeBound(const ShapeBound& src, const Offset3& d)
+    {
+        id = src.id;
+        kind = src.kind;
+        body[0] = src.body[0];
+        body[1] = src.body[1];
+        body[2] = src.body[2];
+        body[3] = src.body[3];
+        body[4] = src.body[4];
+        body[5] = src.body[5];
+        body[6] = src.body[6];
+        body[7] = src.body[7];
+        body[8] = src.body[8];
+        body[9] = src.body[9];
+        body[10] = src.body[10];
+        center[0] = d.x;
+        center[1] = d.y;
+        center[2] = d.z;
+    }
+};
+
+bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB(ShapeBound* a, BoundTarget* b);
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_AABB_2(ShapeBound* a, float* b);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_AABB(ShapeBound* self, BoundTarget* other)
+{
+    if (self->IsActive() && other->IsActive())
+    {
+        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
+        ShapeBound local(*self, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_AABB_2(&local, other->body);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB(self, other);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_AABB
+
+// @f4 0x1409a73f0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Box {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
+
+struct BoundFlags
+{
+    char bits;
+
+    BoundFlags() : bits(0) {}
+    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
+};
+
+struct BoundHeader
+{
+    uint16_t type;
+    uint8_t group;
+    BoundFlags flags;
+
+    BoundHeader() : type(0), group(CombatMathUtilities_ShapeT_uiShapeType_Capsule_2) {}
+    bool IsActive() const { return flags.IsActive(); }
+};
+
+struct Offset3
+{
+    float x, y, z;
+    Offset3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+struct BoundTarget : BoundHeader
+{
+    uint32_t head[3];
+    float body[32];
+    float center[3];
+};
+
+struct ShapeBound : BoundHeader
+{
+    uint32_t id;
+    uint32_t kind;
+    float body[11];
+    float center[3];
+
+    ShapeBound(const ShapeBound& src, const Offset3& d)
+    {
+        id = src.id;
+        kind = src.kind;
+        body[0] = src.body[0];
+        body[1] = src.body[1];
+        body[2] = src.body[2];
+        body[3] = src.body[3];
+        body[4] = src.body[4];
+        body[5] = src.body[5];
+        body[6] = src.body[6];
+        body[7] = src.body[7];
+        body[8] = src.body[8];
+        body[9] = src.body[9];
+        body[10] = src.body[10];
+        center[0] = d.x;
+        center[1] = d.y;
+        center[2] = d.z;
+    }
+};
+
+bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box(ShapeBound* a, BoundTarget* b);
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Box_2(ShapeBound* a, float* b);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Box(ShapeBound* self, BoundTarget* other)
+{
+    if (self->IsActive() && other->IsActive())
+    {
+        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
+        ShapeBound local(*self, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Box_2(&local, other->body);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box(self, other);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Box
+
+// @f4 0x1409a7510
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Cone {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
+
+struct BoundFlags
+{
+    char bits;
+
+    BoundFlags() : bits(0) {}
+    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
+};
+
+struct BoundHeader
+{
+    uint16_t type;
+    uint8_t group;
+    BoundFlags flags;
+
+    BoundHeader() : type(0), group(CombatMathUtilities_ShapeT_uiShapeType_Capsule_2) {}
+    bool IsActive() const { return flags.IsActive(); }
+};
+
+struct Offset3
+{
+    float x, y, z;
+    Offset3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+struct BoundTarget : BoundHeader
+{
+    float body[14];
+    float center[3];
+};
+
+struct ShapeBound : BoundHeader
+{
+    uint32_t id;
+    uint32_t kind;
+    float body[11];
+    float center[3];
+
+    ShapeBound(const ShapeBound& src, const Offset3& d)
+    {
+        id = src.id;
+        kind = src.kind;
+        body[0] = src.body[0];
+        body[1] = src.body[1];
+        body[2] = src.body[2];
+        body[3] = src.body[3];
+        body[4] = src.body[4];
+        body[5] = src.body[5];
+        body[6] = src.body[6];
+        body[7] = src.body[7];
+        body[8] = src.body[8];
+        body[9] = src.body[9];
+        body[10] = src.body[10];
+        center[0] = d.x;
+        center[1] = d.y;
+        center[2] = d.z;
+    }
+};
+
+bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone(ShapeBound* a, BoundTarget* b);
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Cone_2(ShapeBound* a, float* b);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Cone(ShapeBound* self, BoundTarget* other)
+{
+    if (self->IsActive() && other->IsActive())
+    {
+        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
+        ShapeBound local(*self, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Cone_2(&local, other->body);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone(self, other);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Cone
+
+// @f4 0x1409a7620
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_HalfSpace {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
+
+struct BoundFlags
+{
+    char bits;
+
+    BoundFlags() : bits(0) {}
+    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
+};
+
+struct BoundHeader
+{
+    uint16_t type;
+    uint8_t group;
+    BoundFlags flags;
+
+    BoundHeader() : type(0), group(CombatMathUtilities_ShapeT_uiShapeType_Capsule_2) {}
+    bool IsActive() const { return flags.IsActive(); }
+};
+
+struct Offset3
+{
+    float x, y, z;
+    Offset3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+struct BoundTarget : BoundHeader
+{
+    float body[12];
+    float center[3];
+};
+
+struct ShapeBound : BoundHeader
+{
+    uint32_t id;
+    uint32_t kind;
+    float body[11];
+    float center[3];
+
+    ShapeBound(const ShapeBound& src, const Offset3& d)
+    {
+        id = src.id;
+        kind = src.kind;
+        body[0] = src.body[0];
+        body[1] = src.body[1];
+        body[2] = src.body[2];
+        body[3] = src.body[3];
+        body[4] = src.body[4];
+        body[5] = src.body[5];
+        body[6] = src.body[6];
+        body[7] = src.body[7];
+        body[8] = src.body[8];
+        body[9] = src.body[9];
+        body[10] = src.body[10];
+        center[0] = d.x;
+        center[1] = d.y;
+        center[2] = d.z;
+    }
+};
+
+bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace(ShapeBound* a, BoundTarget* b);
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_HalfSpace_2(ShapeBound* a, float* b);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_HalfSpace(ShapeBound* self, BoundTarget* other)
+{
+    if (self->IsActive() && other->IsActive())
+    {
+        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
+        ShapeBound local(*self, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_HalfSpace_2(&local, other->body);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace(self, other);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_HalfSpace
+
+// @f4 0x1409a7730
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Point {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
+
+struct BoundFlags
+{
+    char bits;
+
+    BoundFlags() : bits(0) {}
+    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
+};
+
+struct BoundHeader
+{
+    uint16_t type;
+    uint8_t group;
+    BoundFlags flags;
+
+    BoundHeader() : type(0), group(CombatMathUtilities_ShapeT_uiShapeType_Capsule_2) {}
+    bool IsActive() const { return flags.IsActive(); }
+};
+
+struct Offset3
+{
+    float x, y, z;
+    Offset3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+struct BoundTarget : BoundHeader
+{
+    float body[8];
+    float center[3];
+};
+
+struct ShapeBound : BoundHeader
+{
+    uint32_t id;
+    uint32_t kind;
+    float body[11];
+    float center[3];
+
+    ShapeBound(const ShapeBound& src, const Offset3& d)
+    {
+        id = src.id;
+        kind = src.kind;
+        body[0] = src.body[0];
+        body[1] = src.body[1];
+        body[2] = src.body[2];
+        body[3] = src.body[3];
+        body[4] = src.body[4];
+        body[5] = src.body[5];
+        body[6] = src.body[6];
+        body[7] = src.body[7];
+        body[8] = src.body[8];
+        body[9] = src.body[9];
+        body[10] = src.body[10];
+        center[0] = d.x;
+        center[1] = d.y;
+        center[2] = d.z;
+    }
+};
+
+bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point(ShapeBound* a, BoundTarget* b);
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Point_2(ShapeBound* a, float* b);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Point(ShapeBound* self, BoundTarget* other)
+{
+    if (self->IsActive() && other->IsActive())
+    {
+        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
+        ShapeBound local(*self, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Point_2(&local, other->body);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point(self, other);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Point
+
+// @f4 0x1409a7840
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Sphere {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
+
+struct BoundFlags
+{
+    char bits;
+
+    BoundFlags() : bits(0) {}
+    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
+};
+
+struct BoundHeader
+{
+    uint16_t type;
+    uint8_t group;
+    BoundFlags flags;
+
+    BoundHeader() : type(0), group(CombatMathUtilities_ShapeT_uiShapeType_Capsule_2) {}
+    bool IsActive() const { return flags.IsActive(); }
+};
+
+struct Offset3
+{
+    float x, y, z;
+    Offset3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+struct BoundTarget : BoundHeader
+{
+    float body[9];
+    float center[3];
+};
+
+struct ShapeBound : BoundHeader
+{
+    uint32_t id;
+    uint32_t kind;
+    float body[11];
+    float center[3];
+
+    ShapeBound(const ShapeBound& src, const Offset3& d)
+    {
+        id = src.id;
+        kind = src.kind;
+        body[0] = src.body[0];
+        body[1] = src.body[1];
+        body[2] = src.body[2];
+        body[3] = src.body[3];
+        body[4] = src.body[4];
+        body[5] = src.body[5];
+        body[6] = src.body[6];
+        body[7] = src.body[7];
+        body[8] = src.body[8];
+        body[9] = src.body[9];
+        body[10] = src.body[10];
+        center[0] = d.x;
+        center[1] = d.y;
+        center[2] = d.z;
+    }
+};
+
+bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Sphere(ShapeBound* a, BoundTarget* b);
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Sphere_2(ShapeBound* a, float* b);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Sphere(ShapeBound* self, BoundTarget* other)
+{
+    if (self->IsActive() && other->IsActive())
+    {
+        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
+        ShapeBound local(*self, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Sphere_2(&local, other->body);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Sphere(self, other);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Sphere
+
+// @f4 0x1409a7950
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_AABB_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
+
+struct BoundFlags
+{
+    char bits;
+
+    BoundFlags() : bits(0) {}
+    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
+};
+
+struct BoundHeader
+{
+    uint16_t type;
+    uint8_t group;
+    BoundFlags flags;
+
+    BoundHeader() : type(0), group(CombatMathUtilities_ShapeT_uiShapeType_Capsule_2) {}
+    bool IsActive() const { return flags.IsActive(); }
+};
+
+struct Offset3
+{
+    float x, y, z;
+    Offset3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+struct BoundTarget : BoundHeader
+{
+    float body[7];
+    float center[3];
+};
+
+struct ShapeBound : BoundHeader
+{
+    uint32_t id;
+    uint32_t kind;
+    float body[11];
+    float center[3];
+
+    ShapeBound(const ShapeBound& src, const Offset3& d)
+    {
+        id = src.id;
+        kind = src.kind;
+        body[0] = src.body[0];
+        body[1] = src.body[1];
+        body[2] = src.body[2];
+        body[3] = src.body[3];
+        body[4] = src.body[4];
+        body[5] = src.body[5];
+        body[6] = src.body[6];
+        body[7] = src.body[7];
+        body[8] = src.body[8];
+        body[9] = src.body[9];
+        body[10] = src.body[10];
+        center[0] = d.x;
+        center[1] = d.y;
+        center[2] = d.z;
+    }
+};
+
+bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_2(ShapeBound* a, BoundTarget* b);
+bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_3(ShapeBound* a, float* b);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_AABB_2(ShapeBound* self, BoundTarget* other)
+{
+    if (self->IsActive() && other->IsActive())
+    {
+        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
+        ShapeBound local(*self, d);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_3(&local, other->body);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_2(self, other);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_AABB_2
+
+// @f4 0x1409a7a60
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Box_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
+
+struct BoundFlags
+{
+    char bits;
+
+    BoundFlags() : bits(0) {}
+    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
+};
+
+struct BoundHeader
+{
+    uint16_t type;
+    uint8_t group;
+    BoundFlags flags;
+
+    BoundHeader() : type(0), group(CombatMathUtilities_ShapeT_uiShapeType_Capsule_2) {}
+    bool IsActive() const { return flags.IsActive(); }
+};
+
+struct Offset3
+{
+    float x, y, z;
+    Offset3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+struct BoundTarget : BoundHeader
+{
+    float head[3];
+    float body[24];
+    float center[3];
+};
+
+struct ShapeBound : BoundHeader
+{
+    uint32_t id;
+    uint32_t kind;
+    float body[11];
+    float center[3];
+
+    ShapeBound(const ShapeBound& src, const Offset3& d)
+    {
+        id = src.id;
+        kind = src.kind;
+        body[0] = src.body[0];
+        body[1] = src.body[1];
+        body[2] = src.body[2];
+        body[3] = src.body[3];
+        body[4] = src.body[4];
+        body[5] = src.body[5];
+        body[6] = src.body[6];
+        body[7] = src.body[7];
+        body[8] = src.body[8];
+        body[9] = src.body[9];
+        body[10] = src.body[10];
+        center[0] = d.x;
+        center[1] = d.y;
+        center[2] = d.z;
+    }
+};
+
+bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_2(ShapeBound* a, BoundTarget* b);
+bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_3(ShapeBound* a, float* b);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Box_2(ShapeBound* self, BoundTarget* other)
+{
+    if (self->IsActive() && other->IsActive())
+    {
+        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
+        ShapeBound local(*self, d);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_3(&local, other->body);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_2(self, other);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Box_2
+
+// @f4 0x1409a7b70
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
+
+struct BoundFlags
+{
+    char bits;
+
+    BoundFlags() : bits(0) {}
+    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
+};
+
+struct BoundHeader
+{
+    uint16_t type;
+    uint8_t group;
+    BoundFlags flags;
+
+    BoundHeader() : type(0), group(CombatMathUtilities_ShapeT_uiShapeType_Capsule_2) {}
+    bool IsActive() const { return flags.IsActive(); }
+};
+
+struct Offset3
+{
+    float x, y, z;
+    Offset3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+struct BoundTarget : BoundHeader
+{
+    float body[9];
+    float center[3];
+};
+
+struct ShapeBound : BoundHeader
+{
+    uint32_t id;
+    uint32_t kind;
+    float body[11];
+    float center[3];
+
+    ShapeBound(const ShapeBound& src, const Offset3& d)
+    {
+        id = src.id;
+        kind = src.kind;
+        body[0] = src.body[0];
+        body[1] = src.body[1];
+        body[2] = src.body[2];
+        body[3] = src.body[3];
+        body[4] = src.body[4];
+        body[5] = src.body[5];
+        body[6] = src.body[6];
+        body[7] = src.body[7];
+        body[8] = src.body[8];
+        body[9] = src.body[9];
+        body[10] = src.body[10];
+        center[0] = d.x;
+        center[1] = d.y;
+        center[2] = d.z;
+    }
+};
+
+bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_3(ShapeBound* a, BoundTarget* b);
+bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_4(ShapeBound* a, float* b);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_2(ShapeBound* self, BoundTarget* other)
+{
+    if (self->IsActive() && other->IsActive())
+    {
+        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
+        ShapeBound local(*self, d);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_4(&local, other->body);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_3(self, other);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_2
+
+// @f4 0x1409a7c80
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Cone_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
+
+struct BoundFlags
+{
+    char bits;
+
+    BoundFlags() : bits(0) {}
+    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
+};
+
+struct BoundHeader
+{
+    uint16_t type;
+    uint8_t group;
+    BoundFlags flags;
+
+    BoundHeader() : type(0), group(CombatMathUtilities_ShapeT_uiShapeType_Capsule_2) {}
+    bool IsActive() const { return flags.IsActive(); }
+};
+
+struct Offset3
+{
+    float x, y, z;
+    Offset3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+struct BoundTarget : BoundHeader
+{
+    float body[10];
+    float center[3];
+};
+
+struct ShapeBound : BoundHeader
+{
+    uint32_t id;
+    uint32_t kind;
+    float body[11];
+    float center[3];
+
+    ShapeBound(const ShapeBound& src, const Offset3& d)
+    {
+        id = src.id;
+        kind = src.kind;
+        body[0] = src.body[0];
+        body[1] = src.body[1];
+        body[2] = src.body[2];
+        body[3] = src.body[3];
+        body[4] = src.body[4];
+        body[5] = src.body[5];
+        body[6] = src.body[6];
+        body[7] = src.body[7];
+        body[8] = src.body[8];
+        body[9] = src.body[9];
+        body[10] = src.body[10];
+        center[0] = d.x;
+        center[1] = d.y;
+        center[2] = d.z;
+    }
+};
+
+bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_2(ShapeBound* a, BoundTarget* b);
+bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_3(ShapeBound* a, float* b);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Cone_2(ShapeBound* self, BoundTarget* other)
+{
+    if (self->IsActive() && other->IsActive())
+    {
+        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
+        ShapeBound local(*self, d);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_3(&local, other->body);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_2(self, other);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Cone_2
+
+// @f4 0x1409a7d90
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_HalfSpace_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
+
+struct BoundFlags
+{
+    char bits;
+
+    BoundFlags() : bits(0) {}
+    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
+};
+
+struct BoundHeader
+{
+    uint16_t type;
+    uint8_t group;
+    BoundFlags flags;
+
+    BoundHeader() : type(0), group(CombatMathUtilities_ShapeT_uiShapeType_Capsule_2) {}
+    bool IsActive() const { return flags.IsActive(); }
+};
+
+struct Offset3
+{
+    float x, y, z;
+    Offset3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+struct BoundTarget : BoundHeader
+{
+    float body[8];
+    float center[3];
+};
+
+struct ShapeBound : BoundHeader
+{
+    uint32_t id;
+    uint32_t kind;
+    float body[11];
+    float center[3];
+
+    ShapeBound(const ShapeBound& src, const Offset3& d)
+    {
+        id = src.id;
+        kind = src.kind;
+        body[0] = src.body[0];
+        body[1] = src.body[1];
+        body[2] = src.body[2];
+        body[3] = src.body[3];
+        body[4] = src.body[4];
+        body[5] = src.body[5];
+        body[6] = src.body[6];
+        body[7] = src.body[7];
+        body[8] = src.body[8];
+        body[9] = src.body[9];
+        body[10] = src.body[10];
+        center[0] = d.x;
+        center[1] = d.y;
+        center[2] = d.z;
+    }
+};
+
+bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_2(ShapeBound* a, BoundTarget* b);
+bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_3(ShapeBound* a, float* b);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_HalfSpace_2(ShapeBound* self, BoundTarget* other)
+{
+    if (self->IsActive() && other->IsActive())
+    {
+        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
+        ShapeBound local(*self, d);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_3(&local, other->body);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_2(self, other);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_HalfSpace_2
+
+// @f4 0x1409a7ea0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Point_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
+
+struct BoundFlags
+{
+    char bits;
+
+    BoundFlags() : bits(0) {}
+    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
+};
+
+struct BoundHeader
+{
+    uint16_t type;
+    uint8_t group;
+    BoundFlags flags;
+
+    BoundHeader() : type(0), group(CombatMathUtilities_ShapeT_uiShapeType_Capsule_2) {}
+    bool IsActive() const { return flags.IsActive(); }
+};
+
+struct Offset3
+{
+    float x, y, z;
+    Offset3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+struct BoundTarget : BoundHeader
+{
+    float body[4];
+    float center[3];
+};
+
+struct ShapeBound : BoundHeader
+{
+    uint32_t id;
+    uint32_t kind;
+    float body[11];
+    float center[3];
+
+    ShapeBound(const ShapeBound& src, const Offset3& d)
+    {
+        id = src.id;
+        kind = src.kind;
+        body[0] = src.body[0];
+        body[1] = src.body[1];
+        body[2] = src.body[2];
+        body[3] = src.body[3];
+        body[4] = src.body[4];
+        body[5] = src.body[5];
+        body[6] = src.body[6];
+        body[7] = src.body[7];
+        body[8] = src.body[8];
+        body[9] = src.body[9];
+        body[10] = src.body[10];
+        center[0] = d.x;
+        center[1] = d.y;
+        center[2] = d.z;
+    }
+};
+
+bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_2(ShapeBound* a, BoundTarget* b);
+bool CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_3(ShapeBound* a, float* b);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Point_2(ShapeBound* self, BoundTarget* other)
+{
+    if (self->IsActive() && other->IsActive())
+    {
+        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
+        ShapeBound local(*self, d);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_3(&local, other->body);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_2(self, other);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Point_2
+
+// @f4 0x1409a7fb0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Sphere_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
+
+struct BoundFlags
+{
+    char bits;
+
+    BoundFlags() : bits(0) {}
+    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
+};
+
+struct BoundHeader
+{
+    uint16_t type;
+    uint8_t group;
+    BoundFlags flags;
+
+    BoundHeader() : type(0), group(CombatMathUtilities_ShapeT_uiShapeType_Capsule_2) {}
+    bool IsActive() const { return flags.IsActive(); }
+};
+
+struct Offset3
+{
+    float x, y, z;
+    Offset3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+struct BoundTarget : BoundHeader
+{
+    float body[5];
+    float center[3];
+};
+
+struct ShapeBound : BoundHeader
+{
+    uint32_t id;
+    uint32_t kind;
+    float body[11];
+    float center[3];
+
+    ShapeBound(const ShapeBound& src, const Offset3& d)
+    {
+        id = src.id;
+        kind = src.kind;
+        body[0] = src.body[0];
+        body[1] = src.body[1];
+        body[2] = src.body[2];
+        body[3] = src.body[3];
+        body[4] = src.body[4];
+        body[5] = src.body[5];
+        body[6] = src.body[6];
+        body[7] = src.body[7];
+        body[8] = src.body[8];
+        body[9] = src.body[9];
+        body[10] = src.body[10];
+        center[0] = d.x;
+        center[1] = d.y;
+        center[2] = d.z;
+    }
+};
+
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Capsule_Sphere(ShapeBound* a, BoundTarget* b);
+bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Capsule_Sphere(ShapeBound* a, float* b);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Sphere_2(ShapeBound* self, BoundTarget* other)
+{
+    if (self->IsActive() && other->IsActive())
+    {
+        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
+        ShapeBound local(*self, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Capsule_Sphere(&local, other->body);
+    }
+    return CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Capsule_Sphere(self, other);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Sphere_2
+
+// @f4 0x1409a80c0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_AABB_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_AABB_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_AABB_3
+
+// @f4 0x1409a80d0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Box_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Box_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Box_3
+
+// @f4 0x1409a80e0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_Capsule_4();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_Capsule_4();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_3
+
+// @f4 0x1409a80f0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Cone_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Cone_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Cone_3
+
+// @f4 0x1409a8100
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_HalfSpace_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_HalfSpace_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_HalfSpace_3
+
+// @f4 0x1409a8110
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Point_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Point_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Point_3
+
+// @f4 0x1409a8120
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Sphere_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Capsule_Sphere();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Sphere_3(void)
+{
+    CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Capsule_Sphere();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Sphere_3
+
+// @f4 0x1409a8130
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
+
+struct BoundFlags
+{
+    char bits;
+
+    BoundFlags() : bits(0) {}
+    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
+};
+
+struct BoundHeader
+{
+    uint16_t type;
+    uint8_t group;
+    BoundFlags flags;
+
+    BoundHeader() : type(0), group(CombatMathUtilities_ShapeT_uiShapeType_Cone_2) {}
+    bool IsActive() const { return flags.IsActive(); }
+};
+
+struct Offset3
+{
+    float x, y, z;
+    Offset3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+struct BoundTarget : BoundHeader
+{
+    float body[14];
+    float center[3];
+};
+
+struct ShapeBound : BoundHeader
+{
+    uint32_t id;
+    uint32_t kind;
+    float body[12];
+    float center[3];
+
+    ShapeBound(const ShapeBound& src, const Offset3& d)
+    {
+        id = src.id;
+        kind = src.kind;
+        body[0] = src.body[0];
+        body[1] = src.body[1];
+        body[2] = src.body[2];
+        body[3] = src.body[3];
+        body[4] = src.body[4];
+        body[5] = src.body[5];
+        body[6] = src.body[6];
+        body[7] = src.body[7];
+        body[8] = src.body[8];
+        body[9] = src.body[9];
+        body[10] = src.body[10];
+        body[11] = src.body[11];
+        center[0] = d.x;
+        center[1] = d.y;
+        center[2] = d.z;
+    }
+};
+
+bool CombatMathUtilities_CheckIntersection_SweptShape_Cone(ShapeBound* a, BoundTarget* b);
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_2(ShapeBound* a, float* b);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone(ShapeBound* self, BoundTarget* other)
+{
+    if (self->IsActive() && other->IsActive())
+    {
+        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
+        ShapeBound local(*self, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_2(&local, other->body);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Cone(self, other);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone
+
+// @f4 0x1409a8250
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_AABB {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
+
+struct BoundFlags
+{
+    char bits;
+
+    BoundFlags() : bits(0) {}
+    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
+};
+
+struct BoundHeader
+{
+    uint16_t type;
+    uint8_t group;
+    BoundFlags flags;
+
+    BoundHeader() : type(0), group(CombatMathUtilities_ShapeT_uiShapeType_Cone_2) {}
+    bool IsActive() const { return flags.IsActive(); }
+};
+
+struct Offset3
+{
+    float x, y, z;
+    Offset3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+struct BoundTarget : BoundHeader
+{
+    float body[11];
+    float center[3];
+};
+
+struct ShapeBound : BoundHeader
+{
+    uint32_t id;
+    uint32_t kind;
+    float body[12];
+    float center[3];
+
+    ShapeBound(const ShapeBound& src, const Offset3& d)
+    {
+        id = src.id;
+        kind = src.kind;
+        body[0] = src.body[0];
+        body[1] = src.body[1];
+        body[2] = src.body[2];
+        body[3] = src.body[3];
+        body[4] = src.body[4];
+        body[5] = src.body[5];
+        body[6] = src.body[6];
+        body[7] = src.body[7];
+        body[8] = src.body[8];
+        body[9] = src.body[9];
+        body[10] = src.body[10];
+        body[11] = src.body[11];
+        center[0] = d.x;
+        center[1] = d.y;
+        center[2] = d.z;
+    }
+};
+
+bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB(ShapeBound* a, BoundTarget* b);
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_AABB_2(ShapeBound* a, float* b);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_AABB(ShapeBound* self, BoundTarget* other)
+{
+    if (self->IsActive() && other->IsActive())
+    {
+        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
+        ShapeBound local(*self, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_AABB_2(&local, other->body);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB(self, other);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_AABB
+
+// @f4 0x1409a8370
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Box {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
+
+struct BoundFlags
+{
+    char bits;
+
+    BoundFlags() : bits(0) {}
+    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
+};
+
+struct BoundHeader
+{
+    uint16_t type;
+    uint8_t group;
+    BoundFlags flags;
+
+    BoundHeader() : type(0), group(CombatMathUtilities_ShapeT_uiShapeType_Cone_2) {}
+    bool IsActive() const { return flags.IsActive(); }
+};
+
+struct Offset3
+{
+    float x, y, z;
+    Offset3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+struct BoundTarget : BoundHeader
+{
+    uint32_t head[3];
+    float body[32];
+    float center[3];
+};
+
+struct ShapeBound : BoundHeader
+{
+    uint32_t id;
+    uint32_t kind;
+    float body[12];
+    float center[3];
+
+    ShapeBound(const ShapeBound& src, const Offset3& d)
+    {
+        id = src.id;
+        kind = src.kind;
+        body[0] = src.body[0];
+        body[1] = src.body[1];
+        body[2] = src.body[2];
+        body[3] = src.body[3];
+        body[4] = src.body[4];
+        body[5] = src.body[5];
+        body[6] = src.body[6];
+        body[7] = src.body[7];
+        body[8] = src.body[8];
+        body[9] = src.body[9];
+        body[10] = src.body[10];
+        body[11] = src.body[11];
+        center[0] = d.x;
+        center[1] = d.y;
+        center[2] = d.z;
+    }
+};
+
+bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_Box(ShapeBound* a, BoundTarget* b);
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Box_2(ShapeBound* a, float* b);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Box(ShapeBound* self, BoundTarget* other)
+{
+    if (self->IsActive() && other->IsActive())
+    {
+        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
+        ShapeBound local(*self, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Box_2(&local, other->body);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Box(self, other);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Box
+
+// @f4 0x1409a8490
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Capsule {
+struct ShapeHeader
+{
+    uint16_t tag;
+    uint8_t format;
+    int8_t flags;
+
+    bool HasLocalOrigin() const
+    {
+        return (static_cast<uint8_t>(static_cast<uint32_t>(flags) >> 1) & 1) ? true : false;
+    }
+};
+
+struct Point3
+{
+    float x;
+    float y;
+    float z;
+
+    Point3 operator-(const Point3& other) const
+    {
+        Point3 difference = { x - other.x, y - other.y, z - other.z };
+        return difference;
+    }
+};
+
+struct ShapePayload
+{
+    uint32_t group;
+    uint32_t material;
+    Point3 lower;
+    Point3 upper;
+    Point3 orientation;
+    Point3 extent;
+    Point3 origin;
+};
+
+struct PlacedShape
+{
+    ShapeHeader header;
+    ShapePayload payload;
+};
+
+struct TargetPayload
+{
+    uint32_t geometryTag;
+    Point3 lower;
+    Point3 upper;
+    Point3 orientation;
+    Point3 extent;
+    Point3 origin;
+};
+
+struct TargetShape
+{
+    ShapeHeader header;
+    TargetPayload payload;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
+bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule(const PlacedShape* first, const TargetShape* second);
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Capsule_2(const PlacedShape* first, const TargetPayload* second);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Capsule(const PlacedShape* first, const TargetShape* second)
+{
+    if (first->header.HasLocalOrigin() && second->header.HasLocalOrigin())
+    {
+        const TargetPayload& relativeTo = second->payload;
+        const ShapePayload& source = first->payload;
+        const Point3 relativeOrigin = source.origin - relativeTo.origin;
+        PlacedShape local =
+        {
+            { 0, CombatMathUtilities_ShapeT_uiShapeType_Cone_2, 0 },
+            {
+                source.group, source.material,
+                { source.lower.x, source.lower.y, source.lower.z },
+                { source.upper.x, source.upper.y, source.upper.z },
+                { source.orientation.x, source.orientation.y, source.orientation.z },
+                { source.extent.x, source.extent.y, source.extent.z },
+                { relativeOrigin.x, relativeOrigin.y, relativeOrigin.z }
+            }
+        };
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Capsule_2(&local, &relativeTo);
+    }
+
+    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule(first, second);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Capsule
+
+// @f4 0x1409a85b0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_HalfSpace {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
+
+struct BoundFlags
+{
+    char bits;
+
+    BoundFlags() : bits(0) {}
+    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
+};
+
+struct BoundHeader
+{
+    uint16_t type;
+    uint8_t group;
+    BoundFlags flags;
+
+    BoundHeader() : type(0), group(CombatMathUtilities_ShapeT_uiShapeType_Cone_2) {}
+    bool IsActive() const { return flags.IsActive(); }
+};
+
+struct Offset3
+{
+    float x, y, z;
+    Offset3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+struct BoundTarget : BoundHeader
+{
+    float body[12];
+    float center[3];
+};
+
+struct ShapeBound : BoundHeader
+{
+    uint32_t id;
+    uint32_t kind;
+    float body[12];
+    float center[3];
+
+    ShapeBound(const ShapeBound& src, const Offset3& d)
+    {
+        id = src.id;
+        kind = src.kind;
+        body[0] = src.body[0];
+        body[1] = src.body[1];
+        body[2] = src.body[2];
+        body[3] = src.body[3];
+        body[4] = src.body[4];
+        body[5] = src.body[5];
+        body[6] = src.body[6];
+        body[7] = src.body[7];
+        body[8] = src.body[8];
+        body[9] = src.body[9];
+        body[10] = src.body[10];
+        body[11] = src.body[11];
+        center[0] = d.x;
+        center[1] = d.y;
+        center[2] = d.z;
+    }
+};
+
+bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace(ShapeBound* a, BoundTarget* b);
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_HalfSpace_2(ShapeBound* a, float* b);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_HalfSpace(ShapeBound* self, BoundTarget* other)
+{
+    if (self->IsActive() && other->IsActive())
+    {
+        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
+        ShapeBound local(*self, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_HalfSpace_2(&local, other->body);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace(self, other);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_HalfSpace
+
+// @f4 0x1409a86d0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Point {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
+
+struct BoundFlags
+{
+    char bits;
+
+    BoundFlags() : bits(0) {}
+    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
+};
+
+struct BoundHeader
+{
+    uint16_t type;
+    uint8_t group;
+    BoundFlags flags;
+
+    BoundHeader() : type(0), group(CombatMathUtilities_ShapeT_uiShapeType_Cone_2) {}
+    bool IsActive() const { return flags.IsActive(); }
+};
+
+struct Offset3
+{
+    float x, y, z;
+    Offset3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+struct BoundTarget : BoundHeader
+{
+    float body[8];
+    float center[3];
+};
+
+struct ShapeBound : BoundHeader
+{
+    uint32_t id;
+    uint32_t kind;
+    float body[12];
+    float center[3];
+
+    ShapeBound(const ShapeBound& src, const Offset3& d)
+    {
+        id = src.id;
+        kind = src.kind;
+        body[0] = src.body[0];
+        body[1] = src.body[1];
+        body[2] = src.body[2];
+        body[3] = src.body[3];
+        body[4] = src.body[4];
+        body[5] = src.body[5];
+        body[6] = src.body[6];
+        body[7] = src.body[7];
+        body[8] = src.body[8];
+        body[9] = src.body[9];
+        body[10] = src.body[10];
+        body[11] = src.body[11];
+        center[0] = d.x;
+        center[1] = d.y;
+        center[2] = d.z;
+    }
+};
+
+bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point(ShapeBound* a, BoundTarget* b);
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Point_2(ShapeBound* a, float* b);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Point(ShapeBound* self, BoundTarget* other)
+{
+    if (self->IsActive() && other->IsActive())
+    {
+        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
+        ShapeBound local(*self, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Point_2(&local, other->body);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point(self, other);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Point
+
+// @f4 0x1409a87f0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
+
+struct BoundFlags
+{
+    char bits;
+
+    BoundFlags() : bits(0) {}
+    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
+};
+
+struct BoundHeader
+{
+    uint16_t type;
+    uint8_t group;
+    BoundFlags flags;
+
+    BoundHeader() : type(0), group(CombatMathUtilities_ShapeT_uiShapeType_Cone_2) {}
+    bool IsActive() const { return flags.IsActive(); }
+};
+
+struct Offset3
+{
+    float x, y, z;
+    Offset3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+struct BoundTarget : BoundHeader
+{
+    float body[9];
+    float center[3];
+};
+
+struct ShapeBound : BoundHeader
+{
+    uint32_t id;
+    uint32_t kind;
+    float body[12];
+    float center[3];
+
+    ShapeBound(const ShapeBound& src, const Offset3& d)
+    {
+        id = src.id;
+        kind = src.kind;
+        body[0] = src.body[0];
+        body[1] = src.body[1];
+        body[2] = src.body[2];
+        body[3] = src.body[3];
+        body[4] = src.body[4];
+        body[5] = src.body[5];
+        body[6] = src.body[6];
+        body[7] = src.body[7];
+        body[8] = src.body[8];
+        body[9] = src.body[9];
+        body[10] = src.body[10];
+        body[11] = src.body[11];
+        center[0] = d.x;
+        center[1] = d.y;
+        center[2] = d.z;
+    }
+};
+
+bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_Sphere(ShapeBound* a, BoundTarget* b);
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere_2(ShapeBound* a, float* b);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere(ShapeBound* self, BoundTarget* other)
+{
+    if (self->IsActive() && other->IsActive())
+    {
+        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
+        ShapeBound local(*self, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere_2(&local, other->body);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Sphere(self, other);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere
+
+// @f4 0x1409a8910
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_AABB_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
+
+struct BoundFlags
+{
+    char bits;
+
+    BoundFlags() : bits(0) {}
+    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
+};
+
+struct BoundHeader
+{
+    uint16_t type;
+    uint8_t group;
+    BoundFlags flags;
+
+    BoundHeader() : type(0), group(CombatMathUtilities_ShapeT_uiShapeType_Cone_2) {}
+    bool IsActive() const { return flags.IsActive(); }
+};
+
+struct Offset3
+{
+    float x, y, z;
+    Offset3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+struct BoundTarget : BoundHeader
+{
+    float body[7];
+    float center[3];
+};
+
+struct ShapeBound : BoundHeader
+{
+    uint32_t id;
+    uint32_t kind;
+    float body[12];
+    float center[3];
+
+    ShapeBound(const ShapeBound& src, const Offset3& d)
+    {
+        id = src.id;
+        kind = src.kind;
+        body[0] = src.body[0];
+        body[1] = src.body[1];
+        body[2] = src.body[2];
+        body[3] = src.body[3];
+        body[4] = src.body[4];
+        body[5] = src.body[5];
+        body[6] = src.body[6];
+        body[7] = src.body[7];
+        body[8] = src.body[8];
+        body[9] = src.body[9];
+        body[10] = src.body[10];
+        body[11] = src.body[11];
+        center[0] = d.x;
+        center[1] = d.y;
+        center[2] = d.z;
+    }
+};
+
+bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_2(ShapeBound* a, BoundTarget* b);
+bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_3(ShapeBound* a, float* b);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_AABB_2(ShapeBound* self, BoundTarget* other)
+{
+    if (self->IsActive() && other->IsActive())
+    {
+        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
+        ShapeBound local(*self, d);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_3(&local, other->body);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_2(self, other);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_AABB_2
+
+// @f4 0x1409a8a30
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Box_2 {
+extern "C" uint32_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Sphere;
+extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Cone;
+extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Box;
+extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Box_2;
+extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Capsule;
+extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Point;
+extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
+
+class __declspec(align(16)) NiMatrix3 {
+public:
+    __m128 row[3];
+};
+
+class NiPoint3 {
+public:
+    float x;
+    float y;
+    float z;
+
+    NiPoint3() {}
+    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
+    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+    NiPoint3 operator+(const NiPoint3& rhs) const { return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z); }
+    NiPoint3 operator-(const NiPoint3& rhs) const { return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z); }
+    float SqrLength() const { return x * x + y * y + z * z; }
+};
+
+namespace CombatMathUtilities {
+
+class LineSegment {
+public:
+    NiPoint3 Point;
+    NiPoint3 Direction;
+    float fLengthSquared;
+
+    LineSegment() {}
+    LineSegment(const LineSegment& r) : Point(r.Point), Direction(r.Direction), fLengthSquared(r.fLengthSquared) {}
+    LineSegment(const NiPoint3& arP1, const NiPoint3& arP2)
+        : Point(arP1), Direction(arP2 - arP1) {
+        fLengthSquared = Direction.SqrLength();
+    }
+};
+
+class Shape {
+public:
+    uint16_t usUnk00;
+    uint8_t ucType;
+    union {
+        char cFlags;
+        struct {
+            bool bFlag0 : 1;
+            bool bMoved : 1;
+        };
+    };
+
+    Shape() {}
+    explicit Shape(uint32_t a_type) : usUnk00(0), ucType(static_cast<uint8_t>(a_type)), cFlags(0) {}
+    bool IsMoved() const { return ((static_cast<uint32_t>(cFlags) >> 1) & 1) != 0; }
+};
+
+template <class Derived>
+class ShapeT : public Shape {
+public:
+    ShapeT() {}
+    explicit ShapeT(uint32_t a_type) : Shape(a_type) {}
+};
+
+class Point : public ShapeT<Point> {
+public:
+    NiPoint3 Position;
+};
+
+class Sphere : public ShapeT<Sphere> {
+public:
+    NiPoint3 Center;
+    float fRadius;
+};
+
+class AABB : public ShapeT<AABB> {
+public:
+    NiPoint3 Min;
+    NiPoint3 Max;
+};
+
+class Capsule : public ShapeT<Capsule> {
 public:
     LineSegment Segment;
     float fRadius;
 
-    Capsule(const NiPoint3& arStart, const NiPoint3& arEnd, float afRadius)
-        : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(arStart, arEnd), fRadius(afRadius) {}
+    Capsule(const NiPoint3& arP1, const NiPoint3& arP2, float afRadius)
+        : ShapeT<Capsule>(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(arP1, arP2), fRadius(afRadius) {}
 };
+
+class Cone : public ShapeT<Cone> {
+public:
+    NiPoint3 Apex;
+    NiPoint3 Axis;
+    float fAngleCos;
+    float fAngleSin;
+    float fLength;
+};
+
+class HalfSpace : public ShapeT<HalfSpace> {
+public:
+    NiPoint3 Normal;
+    float fConstant;
+    NiPoint3 PointOnPlane;
+};
+
+class __declspec(align(16)) Box : public ShapeT<Box> {
+public:
+    NiMatrix3 Orientation;
+    NiPoint3 Center;
+    NiPoint3 HalfExtents;
+};
+
+template <class T> class SweptShape;
+
+namespace {
+template <class T> struct SweptTypeID;
+template <> struct SweptTypeID<Sphere> { static __forceinline uint32_t Get() { return CombatMathUtilities_ShapeT_uiShapeType_Sphere; } };
+template <> struct SweptTypeID<Cone> { static __forceinline uint32_t Get() { return CombatMathUtilities_ShapeT_uiShapeType_Cone; } };
+template <> struct SweptTypeID<Box> { static __forceinline uint32_t Get() { return CombatMathUtilities_ShapeT_uiShapeType_Box_2; } };
+template <> struct SweptTypeID<Capsule> { static __forceinline uint32_t Get() { return CombatMathUtilities_ShapeT_uiShapeType_Capsule; } };
+template <> struct SweptTypeID<Point> { static __forceinline uint32_t Get() { return CombatMathUtilities_ShapeT_uiShapeType_Point; } };
+template <> struct SweptTypeID<SweptShape<Cone> >;
+template <> struct SweptTypeID<SweptShape<Box> >;
+}  // namespace
 
 template <class T>
-class SweptShape : public Shape {
+class SweptShape : public ShapeT<SweptShape<T> > {
 public:
-    T InnerShape;
-    NiPoint3 Velocity;
+    T mShape;
+    NiPoint3 Translation;
 
-    SweptShape(const T& arShape, const NiPoint3& arVelocity)
-        : Shape(CombatMathUtilities_ShapeT_uiShapeType_5), InnerShape(arShape), Velocity(arVelocity) {}
+    SweptShape(const T& arShape, const NiPoint3& arTrans)
+        : ShapeT<SweptShape<T> >(SweptTypeID<T>::Get()), mShape(arShape), Translation(arTrans) {
+        this->bMoved = false;
+    }
 };
 
-template <class T1, class T2>
+namespace {
+template <> struct SweptTypeID<SweptShape<Cone> > { static __forceinline uint32_t Get() { return CombatMathUtilities_ShapeT_uiShapeType_Cone_2; } };
+template <> struct SweptTypeID<SweptShape<Box> > { static __forceinline uint32_t Get() { return CombatMathUtilities_ShapeT_uiShapeType_Box; } };
+}  // namespace
+
+class Parallelogram {
+public:
+    LineSegment Segment;
+    NiPoint3 Translation;
+
+    Parallelogram(const LineSegment& arSeg, const NiPoint3& arTrans)
+        : Segment(arSeg), Translation(arTrans) {}
+};
+
+float CalculateDistanceSquared(const LineSegment& arSeg1, const LineSegment& arSeg2);
+float CalculateDistanceSquared(const LineSegment& arSeg, const NiPoint3& arPt);
+float CalculateDistanceSquared(const Parallelogram& arPara, const LineSegment& arSeg);
+
+template <class S1, class S2>
+float CalculateDistance(const S1& arShape1, const S2& arShape2);
+
+template <class S1, class S2>
+struct CalculateDistanceDispatcher {
+    static float CalculateDistance(const Shape& arShape1, const Shape& arShape2);
+};
+
+template <class S1, class S2>
+bool CheckIntersection(const S1& arShape1, const S2& arShape2);
+
+template <>
+__forceinline bool CheckIntersection<Capsule, Capsule>(const Capsule& arC1, const Capsule& arC2) {
+    float r = arC1.fRadius + arC2.fRadius;
+    return r * r >= CalculateDistanceSquared(arC1.Segment, arC2.Segment);
+}
+
+template <>
+__forceinline bool CheckIntersection<Capsule, Point>(const Capsule& arC1, const Point& arP2) {
+    return arC1.fRadius * arC1.fRadius >= CalculateDistanceSquared(arC1.Segment, arP2.Position);
+}
+
+template <>
+__forceinline bool CheckIntersection<Point, Capsule>(const Point& arP1, const Capsule& arC2) {
+    return arC2.fRadius * arC2.fRadius >= CalculateDistanceSquared(arC2.Segment, arP1.Position);
+}
+
+template <>
+__forceinline bool CheckIntersection<Sphere, Capsule>(const Sphere& arS1, const Capsule& arC2) {
+    float r = arS1.fRadius + arC2.fRadius;
+    return r * r >= CalculateDistanceSquared(arC2.Segment, arS1.Center);
+}
+
+template <class S1, class S2>
 struct CheckIntersectionDispatcher3 {
-    static bool CheckIntersection(const T1& arShape1, const T2& arShape2);
+    static bool CheckIntersection(const S1& arShape1, const S2& arShape2);
 };
 
-template <class T1, class T2>
+template <class S1, class S2>
 struct CheckIntersectionDispatcher {
     static bool CheckIntersection(const Shape& arShape1, const Shape& arShape2);
 };
 
-inline bool CheckCapCapRev(const Capsule& arCap2, const Capsule& arCap1) {
-    float fRadiusSum = arCap1.fRadius + arCap2.fRadius;
-    float fDistSq = CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities(arCap1.Segment, arCap2.Segment);
-    if (fDistSq <= fRadiusSum * fRadiusSum) {
-        return true;
-    }
-    return false;
-}
-
-// src: PC_PDB_2019 0x1409ae0e0
+// src: PC_PDB_2019 0x1409a8a30
 template <>
-bool CheckIntersectionDispatcher<SweptShape<Capsule>, SweptShape<Sphere> >::CheckIntersection(
-    const Shape& arShape1,
-    const Shape& arShape2) {
-    const SweptShape<Capsule>& rSweptCapsule = static_cast<const SweptShape<Capsule>&>(arShape1);
-    const SweptShape<Sphere>& rSweptSphere = static_cast<const SweptShape<Sphere>&>(arShape2);
-
-    if (arShape1.HasFlag(1) && arShape2.HasFlag(1)) {
-        NiPoint3 kRelVel = rSweptCapsule.Velocity - rSweptSphere.Velocity;
-        return CheckCapCapRev(
-            Capsule(rSweptSphere.InnerShape.Center, rSweptSphere.InnerShape.Center + (-kRelVel), rSweptSphere.InnerShape.fRadius),
-            SweptShape<Capsule>(rSweptCapsule.InnerShape, kRelVel).InnerShape);
+bool CheckIntersectionDispatcher<SweptShape<SweptShape<Cone> >, SweptShape<Box> >::CheckIntersection(const Shape& arShape1, const Shape& arShape2) {
+    const SweptShape<SweptShape<Cone> >& s1 = static_cast<const SweptShape<SweptShape<Cone> >&>(arShape1);
+    const SweptShape<Box>& s2 = static_cast<const SweptShape<Box>&>(arShape2);
+    if (arShape1.IsMoved() && arShape2.IsMoved()) {
+        SweptShape<SweptShape<Cone> > rel(s1.mShape, s1.Translation - s2.Translation);
+        return CombatMathUtilities::CheckIntersection<SweptShape<SweptShape<Cone> >, Box>(rel, s2.mShape);
     }
-
-    return CheckIntersectionDispatcher3<SweptShape<Capsule>, SweptShape<Sphere> >::CheckIntersection(
-        rSweptCapsule,
-        rSweptSphere);
+    return CombatMathUtilities::CheckIntersection<SweptShape<SweptShape<Cone> >, SweptShape<Box> >(s1, s2);
 }
 
-} // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_203
+}  // namespace CombatMathUtilities
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Box_2
 
-// @f4 0x1409ae290
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_204 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersection_CombatMathUtilities_183();
+// @f4 0x1409a8b50
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Capsule_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_204(void)
+struct BoundFlags
 {
-    CombatMathUtilities_CheckIntersection_CombatMathUtilities_183();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_204
+    char bits;
 
-// @f4 0x1409ae2a0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_205 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersection_CombatMathUtilities_184();
+    BoundFlags() : bits(0) {}
+    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
+};
 
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_205(void)
+struct BoundHeader
 {
-    CombatMathUtilities_CheckIntersection_CombatMathUtilities_184();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_205
+    uint16_t type;
+    uint8_t group;
+    BoundFlags flags;
 
-// @f4 0x1409ae2b0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_206 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersection_CombatMathUtilities();
-
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_206(void)
-{
-    CombatMathUtilities_CheckIntersection_CombatMathUtilities();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_206
-
-// @f4 0x1409ae2c0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_207 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersection_CombatMathUtilities_185();
-
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_207(void)
-{
-    CombatMathUtilities_CheckIntersection_CombatMathUtilities_185();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_207
-
-// @f4 0x1409ae2d0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_208 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersection_CombatMathUtilities_186();
-
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_208(void)
-{
-    CombatMathUtilities_CheckIntersection_CombatMathUtilities_186();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_208
-
-// @f4 0x1409ae2e0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_209 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersection_CombatMathUtilities_187();
-
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_209(void)
-{
-    CombatMathUtilities_CheckIntersection_CombatMathUtilities_187();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_209
-
-// @f4 0x1409ae2f0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_210 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_10();
-
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_210(void)
-{
-    CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_10();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_210
-
-// @f4 0x1409ae300
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_211 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_2;
-
-struct _1409ae300_Vec3 {
-    float x;
-    float y;
-    float z;
+    BoundHeader() : type(0), group(CombatMathUtilities_ShapeT_uiShapeType_Cone_2) {}
+    bool IsActive() const { return flags.IsActive(); }
 };
 
-struct _1409ae300_InnerA {
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    _1409ae300_Vec3 pos;
-};
-
-struct _1409ae300_InnerB {
-    uint32_t u00;
-    uint8_t pad04[36];
-    _1409ae300_Vec3 pos;
-};
-
-struct _1409ae300_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409ae300_InnerA inner;
-};
-
-struct _1409ae300_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409ae300_InnerB inner;
-};
-
-struct _1409ae300_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    _1409ae300_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_204(_1409ae300_Query* q, const _1409ae300_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_188(const _1409ae300_ShapeA* a, const _1409ae300_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409ae300_ShapeA* a, const _1409ae300_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
-        _1409ae300_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409ae300_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_2;
-        q.u04 = a->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_CombatMathUtilities_204(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_188(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_211
-
-// @f4 0x1409ae3f0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_212 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_2;
-
-struct _1409ae3f0_Vec3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct _1409ae3f0_InnerA {
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    _1409ae3f0_Vec3 pos;
-};
-
-struct _1409ae3f0_InnerB {
-    uint32_t u00;
-    uint8_t pad04[40];
-    _1409ae3f0_Vec3 pos;
-};
-
-struct _1409ae3f0_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409ae3f0_InnerA inner;
-};
-
-struct _1409ae3f0_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409ae3f0_InnerB inner;
-};
-
-struct _1409ae3f0_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    _1409ae3f0_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_219(_1409ae3f0_Query* q, const _1409ae3f0_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_189(const _1409ae3f0_ShapeA* a, const _1409ae3f0_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409ae3f0_ShapeA* a, const _1409ae3f0_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
-        _1409ae3f0_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409ae3f0_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_2;
-        q.u04 = a->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_219(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_189(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_212
-
-// @f4 0x1409ae4e0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_213 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_2;
-
-struct _1409ae4e0_Vec3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct _1409ae4e0_InnerA {
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    _1409ae4e0_Vec3 pos;
-};
-
-struct _1409ae4e0_InnerB {
-    uint32_t u00;
-    uint8_t pad04[124];
-    _1409ae4e0_Vec3 pos;
-};
-
-struct _1409ae4e0_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409ae4e0_InnerA inner;
-};
-
-struct _1409ae4e0_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    uint8_t pad04[12];
-    _1409ae4e0_InnerB inner;
-};
-
-struct _1409ae4e0_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    _1409ae4e0_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_220(_1409ae4e0_Query* q, const _1409ae4e0_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_190(const _1409ae4e0_ShapeA* a, const _1409ae4e0_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409ae4e0_ShapeA* a, const _1409ae4e0_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
-        _1409ae4e0_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409ae4e0_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_2;
-        q.u04 = a->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_220(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_190(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_213
-
-// @f4 0x1409ae5e0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_214 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_2;
-
-struct _1409ae5e0_Vec3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct _1409ae5e0_InnerA {
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    _1409ae5e0_Vec3 pos;
-};
-
-struct _1409ae5e0_InnerB {
-    uint32_t u00;
-    uint8_t pad04[48];
-    _1409ae5e0_Vec3 pos;
-};
-
-struct _1409ae5e0_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409ae5e0_InnerA inner;
-};
-
-struct _1409ae5e0_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409ae5e0_InnerB inner;
-};
-
-struct _1409ae5e0_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    _1409ae5e0_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_221(_1409ae5e0_Query* q, const _1409ae5e0_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_191(const _1409ae5e0_ShapeA* a, const _1409ae5e0_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409ae5e0_ShapeA* a, const _1409ae5e0_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
-        _1409ae5e0_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409ae5e0_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_2;
-        q.u04 = a->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_221(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_191(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_214
-
-// @f4 0x1409ae6d0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_215 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_2;
-
-struct _1409ae6d0_Vec3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct _1409ae6d0_InnerA {
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    _1409ae6d0_Vec3 pos;
-};
-
-struct _1409ae6d0_InnerB {
-    uint32_t u00;
-    uint8_t pad04[52];
-    _1409ae6d0_Vec3 pos;
-};
-
-struct _1409ae6d0_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409ae6d0_InnerA inner;
-};
-
-struct _1409ae6d0_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409ae6d0_InnerB inner;
-};
-
-struct _1409ae6d0_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    _1409ae6d0_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_211(_1409ae6d0_Query* q, const _1409ae6d0_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_192(const _1409ae6d0_ShapeA* a, const _1409ae6d0_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409ae6d0_ShapeA* a, const _1409ae6d0_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
-        _1409ae6d0_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409ae6d0_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_2;
-        q.u04 = a->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_211(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_192(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_215
-
-// @f4 0x1409ae7c0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_216 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_2;
-
-struct _1409ae7c0_Vec3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct _1409ae7c0_InnerA {
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    _1409ae7c0_Vec3 pos;
-};
-
-struct _1409ae7c0_InnerB {
-    uint32_t u00;
-    uint8_t pad04[44];
-    _1409ae7c0_Vec3 pos;
-};
-
-struct _1409ae7c0_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409ae7c0_InnerA inner;
-};
-
-struct _1409ae7c0_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409ae7c0_InnerB inner;
-};
-
-struct _1409ae7c0_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    _1409ae7c0_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_222(_1409ae7c0_Query* q, const _1409ae7c0_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_193(const _1409ae7c0_ShapeA* a, const _1409ae7c0_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409ae7c0_ShapeA* a, const _1409ae7c0_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
-        _1409ae7c0_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409ae7c0_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_2;
-        q.u04 = a->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_222(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_193(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_216
-
-// @f4 0x1409ae8b0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_217 {
-struct Point3
+struct Offset3
 {
     float x, y, z;
+    Offset3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
 
-    Point3 RelativeTo(const Point3& origin) const
+struct BoundTarget : BoundHeader
+{
+    float body[9];
+    float center[3];
+};
+
+struct ShapeBound : BoundHeader
+{
+    uint32_t id;
+    uint32_t kind;
+    float body[12];
+    float center[3];
+
+    ShapeBound(const ShapeBound& src, const Offset3& d)
     {
-        const Point3 result = { x - origin.x, y - origin.y, z - origin.z };
-        return result;
+        id = src.id;
+        kind = src.kind;
+        body[0] = src.body[0];
+        body[1] = src.body[1];
+        body[2] = src.body[2];
+        body[3] = src.body[3];
+        body[4] = src.body[4];
+        body[5] = src.body[5];
+        body[6] = src.body[6];
+        body[7] = src.body[7];
+        body[8] = src.body[8];
+        body[9] = src.body[9];
+        body[10] = src.body[10];
+        body[11] = src.body[11];
+        center[0] = d.x;
+        center[1] = d.y;
+        center[2] = d.z;
     }
 };
 
-struct ShapeHeader
+bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_2(ShapeBound* a, BoundTarget* b);
+bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_3(ShapeBound* a, float* b);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Capsule_2(ShapeBound* self, BoundTarget* other)
 {
-    uint16_t category;
-    uint8_t mode;
-    int8_t flags;
-
-    bool HasLocalOrigin() const { return (flags & 2) ? true : false; }
-};
-
-struct Basis
-{
-    float xx, xy, xz;
-    float yx, yy, yz;
-    float zx, zy, zz;
-
-    void CopyFrom(const Basis& other)
+    if (self->IsActive() && other->IsActive())
     {
-        xx = other.xx;
-        xy = other.xy;
-        xz = other.xz;
-        yx = other.yx;
-        yy = other.yy;
-        yz = other.yz;
-        zx = other.zx;
-        zy = other.zy;
-        zz = other.zz;
+        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
+        ShapeBound local(*self, d);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_3(&local, other->body);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_2(self, other);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Capsule_2
+
+// @f4 0x1409a8c70
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_2 {
+extern "C" uint32_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Sphere;
+extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Cone;
+extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Box;
+extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Box_2;
+extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Capsule;
+extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Point;
+extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
+
+class __declspec(align(16)) NiMatrix3 {
+public:
+    __m128 row[3];
+};
+
+class NiPoint3 {
+public:
+    float x;
+    float y;
+    float z;
+
+    NiPoint3() {}
+    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
+    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+    NiPoint3 operator+(const NiPoint3& rhs) const { return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z); }
+    NiPoint3 operator-(const NiPoint3& rhs) const { return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z); }
+    float SqrLength() const { return x * x + y * y + z * z; }
+};
+
+namespace CombatMathUtilities {
+
+class LineSegment {
+public:
+    NiPoint3 Point;
+    NiPoint3 Direction;
+    float fLengthSquared;
+
+    LineSegment() {}
+    LineSegment(const LineSegment& r) : Point(r.Point), Direction(r.Direction), fLengthSquared(r.fLengthSquared) {}
+    LineSegment(const NiPoint3& arP1, const NiPoint3& arP2)
+        : Point(arP1), Direction(arP2 - arP1) {
+        fLengthSquared = Direction.SqrLength();
     }
 };
 
-struct Query
-{
-    ShapeHeader header;
-    uint32_t filter;
-    Basis basis;
-    Point3 position;
+class Shape {
+public:
+    uint16_t usUnk00;
+    uint8_t ucType;
+    union {
+        char cFlags;
+        struct {
+            bool bFlag0 : 1;
+            bool bMoved : 1;
+        };
+    };
+
+    Shape() {}
+    explicit Shape(uint32_t a_type) : usUnk00(0), ucType(static_cast<uint8_t>(a_type)), cFlags(0) {}
+    bool IsMoved() const { return ((static_cast<uint32_t>(cFlags) >> 1) & 1) != 0; }
 };
 
-struct TargetGeometry
-{
-    uint32_t filter;
-    Point3 lower;
-    Point3 upper;
-    float radius;
-    Point3 position;
+template <class Derived>
+class ShapeT : public Shape {
+public:
+    ShapeT() {}
+    explicit ShapeT(uint32_t a_type) : Shape(a_type) {}
 };
 
-struct Target
-{
-    ShapeHeader header;
-    TargetGeometry geometry;
+class Point : public ShapeT<Point> {
+public:
+    NiPoint3 Position;
 };
 
-extern uint8_t CombatMathUtilities_ShapeT_uiShapeType_2;
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_194(const Query* query, const Target* target);
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_223(const Query* query, const TargetGeometry* target);
+class Sphere : public ShapeT<Sphere> {
+public:
+    NiPoint3 Center;
+    float fRadius;
+};
 
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_217(const Query* query, const Target* target)
+class AABB : public ShapeT<AABB> {
+public:
+    NiPoint3 Min;
+    NiPoint3 Max;
+};
+
+class Capsule : public ShapeT<Capsule> {
+public:
+    LineSegment Segment;
+    float fRadius;
+
+    Capsule(const NiPoint3& arP1, const NiPoint3& arP2, float afRadius)
+        : ShapeT<Capsule>(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), Segment(arP1, arP2), fRadius(afRadius) {}
+};
+
+class Cone : public ShapeT<Cone> {
+public:
+    NiPoint3 Apex;
+    NiPoint3 Axis;
+    float fAngleCos;
+    float fAngleSin;
+    float fLength;
+};
+
+class HalfSpace : public ShapeT<HalfSpace> {
+public:
+    NiPoint3 Normal;
+    float fConstant;
+    NiPoint3 PointOnPlane;
+};
+
+class __declspec(align(16)) Box : public ShapeT<Box> {
+public:
+    NiMatrix3 Orientation;
+    NiPoint3 Center;
+    NiPoint3 HalfExtents;
+};
+
+template <class T> class SweptShape;
+
+namespace {
+template <class T> struct SweptTypeID;
+template <> struct SweptTypeID<Sphere> { static __forceinline uint32_t Get() { return CombatMathUtilities_ShapeT_uiShapeType_Sphere; } };
+template <> struct SweptTypeID<Cone> { static __forceinline uint32_t Get() { return CombatMathUtilities_ShapeT_uiShapeType_Cone; } };
+template <> struct SweptTypeID<Box> { static __forceinline uint32_t Get() { return CombatMathUtilities_ShapeT_uiShapeType_Box_2; } };
+template <> struct SweptTypeID<Capsule> { static __forceinline uint32_t Get() { return CombatMathUtilities_ShapeT_uiShapeType_Capsule; } };
+template <> struct SweptTypeID<Point> { static __forceinline uint32_t Get() { return CombatMathUtilities_ShapeT_uiShapeType_Point; } };
+template <> struct SweptTypeID<SweptShape<Cone> >;
+template <> struct SweptTypeID<SweptShape<Box> >;
+}  // namespace
+
+template <class T>
+class SweptShape : public ShapeT<SweptShape<T> > {
+public:
+    T mShape;
+    NiPoint3 Translation;
+
+    SweptShape(const T& arShape, const NiPoint3& arTrans)
+        : ShapeT<SweptShape<T> >(SweptTypeID<T>::Get()), mShape(arShape), Translation(arTrans) {
+        this->bMoved = false;
+    }
+};
+
+namespace {
+template <> struct SweptTypeID<SweptShape<Cone> > { static __forceinline uint32_t Get() { return CombatMathUtilities_ShapeT_uiShapeType_Cone_2; } };
+template <> struct SweptTypeID<SweptShape<Box> > { static __forceinline uint32_t Get() { return CombatMathUtilities_ShapeT_uiShapeType_Box; } };
+}  // namespace
+
+class Parallelogram {
+public:
+    LineSegment Segment;
+    NiPoint3 Translation;
+
+    Parallelogram(const LineSegment& arSeg, const NiPoint3& arTrans)
+        : Segment(arSeg), Translation(arTrans) {}
+};
+
+float CalculateDistanceSquared(const LineSegment& arSeg1, const LineSegment& arSeg2);
+float CalculateDistanceSquared(const LineSegment& arSeg, const NiPoint3& arPt);
+float CalculateDistanceSquared(const Parallelogram& arPara, const LineSegment& arSeg);
+
+template <class S1, class S2>
+float CalculateDistance(const S1& arShape1, const S2& arShape2);
+
+template <class S1, class S2>
+struct CalculateDistanceDispatcher {
+    static float CalculateDistance(const Shape& arShape1, const Shape& arShape2);
+};
+
+template <class S1, class S2>
+bool CheckIntersection(const S1& arShape1, const S2& arShape2);
+
+template <>
+__forceinline bool CheckIntersection<Capsule, Capsule>(const Capsule& arC1, const Capsule& arC2) {
+    float r = arC1.fRadius + arC2.fRadius;
+    return r * r >= CalculateDistanceSquared(arC1.Segment, arC2.Segment);
+}
+
+template <>
+__forceinline bool CheckIntersection<Capsule, Point>(const Capsule& arC1, const Point& arP2) {
+    return arC1.fRadius * arC1.fRadius >= CalculateDistanceSquared(arC1.Segment, arP2.Position);
+}
+
+template <>
+__forceinline bool CheckIntersection<Point, Capsule>(const Point& arP1, const Capsule& arC2) {
+    return arC2.fRadius * arC2.fRadius >= CalculateDistanceSquared(arC2.Segment, arP1.Position);
+}
+
+template <>
+__forceinline bool CheckIntersection<Sphere, Capsule>(const Sphere& arS1, const Capsule& arC2) {
+    float r = arS1.fRadius + arC2.fRadius;
+    return r * r >= CalculateDistanceSquared(arC2.Segment, arS1.Center);
+}
+
+template <class S1, class S2>
+struct CheckIntersectionDispatcher3 {
+    static bool CheckIntersection(const S1& arShape1, const S2& arShape2);
+};
+
+template <class S1, class S2>
+struct CheckIntersectionDispatcher {
+    static bool CheckIntersection(const Shape& arShape1, const Shape& arShape2);
+};
+
+// src: PC_PDB_2019 0x1409a8c70
+template <>
+bool CheckIntersectionDispatcher<SweptShape<SweptShape<Cone> >, SweptShape<Cone> >::CheckIntersection(const Shape& arShape1, const Shape& arShape2) {
+    const SweptShape<SweptShape<Cone> >& s1 = static_cast<const SweptShape<SweptShape<Cone> >&>(arShape1);
+    const SweptShape<Cone>& s2 = static_cast<const SweptShape<Cone>&>(arShape2);
+    if (arShape1.IsMoved() && arShape2.IsMoved()) {
+        SweptShape<SweptShape<Cone> > rel(s1.mShape, s1.Translation - s2.Translation);
+        return CombatMathUtilities::CheckIntersection<SweptShape<SweptShape<Cone> >, Cone>(rel, s2.mShape);
+    }
+    return CombatMathUtilities::CheckIntersection<SweptShape<SweptShape<Cone> >, SweptShape<Cone> >(s1, s2);
+}
+
+}  // namespace CombatMathUtilities
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_2
+
+// @f4 0x1409a8d90
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_HalfSpace_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
+
+struct BoundFlags
 {
-    if (query->header.HasLocalOrigin() && target->header.HasLocalOrigin())
+    char bits;
+
+    BoundFlags() : bits(0) {}
+    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
+};
+
+struct BoundHeader
+{
+    uint16_t type;
+    uint8_t group;
+    BoundFlags flags;
+
+    BoundHeader() : type(0), group(CombatMathUtilities_ShapeT_uiShapeType_Cone_2) {}
+    bool IsActive() const { return flags.IsActive(); }
+};
+
+struct Offset3
+{
+    float x, y, z;
+    Offset3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+struct BoundTarget : BoundHeader
+{
+    float body[8];
+    float center[3];
+};
+
+struct ShapeBound : BoundHeader
+{
+    uint32_t id;
+    uint32_t kind;
+    float body[12];
+    float center[3];
+
+    ShapeBound(const ShapeBound& src, const Offset3& d)
     {
-        const TargetGeometry& targetGeometry = target->geometry;
-        const Point3 relativePosition = query->position.RelativeTo(targetGeometry.position);
-        Query localQuery;
-        localQuery.header.category = 0;
-        localQuery.header.mode = CombatMathUtilities_ShapeT_uiShapeType_2;
-        localQuery.header.flags = 0;
-        localQuery.filter = query->filter;
-        localQuery.basis.CopyFrom(query->basis);
-        localQuery.position = relativePosition;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_223(&localQuery, &targetGeometry);
+        id = src.id;
+        kind = src.kind;
+        body[0] = src.body[0];
+        body[1] = src.body[1];
+        body[2] = src.body[2];
+        body[3] = src.body[3];
+        body[4] = src.body[4];
+        body[5] = src.body[5];
+        body[6] = src.body[6];
+        body[7] = src.body[7];
+        body[8] = src.body[8];
+        body[9] = src.body[9];
+        body[10] = src.body[10];
+        body[11] = src.body[11];
+        center[0] = d.x;
+        center[1] = d.y;
+        center[2] = d.z;
     }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_194(query, target);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_217
-
-// @f4 0x1409ae9a0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_218 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_2;
-
-struct _1409ae9a0_Vec3 {
-    float x;
-    float y;
-    float z;
 };
 
-struct _1409ae9a0_InnerA {
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    _1409ae9a0_Vec3 pos;
-};
+bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_2(ShapeBound* a, BoundTarget* b);
+bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_3(ShapeBound* a, float* b);
 
-struct _1409ae9a0_InnerB {
-    uint32_t u00;
-    uint8_t pad04[32];
-    _1409ae9a0_Vec3 pos;
-};
-
-struct _1409ae9a0_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409ae9a0_InnerA inner;
-};
-
-struct _1409ae9a0_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409ae9a0_InnerB inner;
-};
-
-struct _1409ae9a0_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    _1409ae9a0_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_224(_1409ae9a0_Query* q, const _1409ae9a0_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_195(const _1409ae9a0_ShapeA* a, const _1409ae9a0_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409ae9a0_ShapeA* a, const _1409ae9a0_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
-        _1409ae9a0_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409ae9a0_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_2;
-        q.u04 = a->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_224(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_195(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_218
-
-// @f4 0x1409aea90
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_219 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_2;
-
-struct _1409aea90_Vec3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct _1409aea90_InnerA {
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    _1409aea90_Vec3 pos;
-};
-
-struct _1409aea90_InnerB {
-    uint32_t u00;
-    uint8_t pad04[24];
-    _1409aea90_Vec3 pos;
-};
-
-struct _1409aea90_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409aea90_InnerA inner;
-};
-
-struct _1409aea90_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409aea90_InnerB inner;
-};
-
-struct _1409aea90_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    _1409aea90_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_201(_1409aea90_Query* q, const _1409aea90_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_196(const _1409aea90_ShapeA* a, const _1409aea90_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409aea90_ShapeA* a, const _1409aea90_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
-        _1409aea90_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409aea90_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_2;
-        q.u04 = a->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_CombatMathUtilities_201(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_196(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_219
-
-// @f4 0x1409aeb80
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_220 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_2;
-
-struct _1409aeb80_Vec3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct _1409aeb80_InnerA {
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    _1409aeb80_Vec3 pos;
-};
-
-struct _1409aeb80_InnerB {
-    uint32_t u00;
-    uint8_t pad04[92];
-    _1409aeb80_Vec3 pos;
-};
-
-struct _1409aeb80_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409aeb80_InnerA inner;
-};
-
-struct _1409aeb80_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    uint8_t pad04[12];
-    _1409aeb80_InnerB inner;
-};
-
-struct _1409aeb80_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    _1409aeb80_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_202(_1409aeb80_Query* q, const _1409aeb80_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_197(const _1409aeb80_ShapeA* a, const _1409aeb80_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409aeb80_ShapeA* a, const _1409aeb80_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
-        _1409aeb80_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409aeb80_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_2;
-        q.u04 = a->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_CombatMathUtilities_202(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_197(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_220
-
-// @f4 0x1409aec70
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_221 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_2;
-
-struct _1409aec70_Vec3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct _1409aec70_InnerA {
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    _1409aec70_Vec3 pos;
-};
-
-struct _1409aec70_InnerB {
-    uint32_t u00;
-    uint8_t pad04[32];
-    _1409aec70_Vec3 pos;
-};
-
-struct _1409aec70_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409aec70_InnerA inner;
-};
-
-struct _1409aec70_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409aec70_InnerB inner;
-};
-
-struct _1409aec70_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    _1409aec70_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_203(_1409aec70_Query* q, const _1409aec70_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_198(const _1409aec70_ShapeA* a, const _1409aec70_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409aec70_ShapeA* a, const _1409aec70_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
-        _1409aec70_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409aec70_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_2;
-        q.u04 = a->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_CombatMathUtilities_203(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_198(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_221
-
-// @f4 0x1409aed60
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_222 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_2;
-
-struct _1409aed60_Vec3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct _1409aed60_InnerA {
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    _1409aed60_Vec3 pos;
-};
-
-struct _1409aed60_InnerB {
-    uint32_t u00;
-    uint8_t pad04[28];
-    _1409aed60_Vec3 pos;
-};
-
-struct _1409aed60_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409aed60_InnerA inner;
-};
-
-struct _1409aed60_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409aed60_InnerB inner;
-};
-
-struct _1409aed60_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    _1409aed60_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_205(_1409aed60_Query* q, const _1409aed60_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_199(const _1409aed60_ShapeA* a, const _1409aed60_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409aed60_ShapeA* a, const _1409aed60_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
-        _1409aed60_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409aed60_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_2;
-        q.u04 = a->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_CombatMathUtilities_205(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_199(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_222
-
-// @f4 0x1409aee50
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_223 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_2;
-
-struct _1409aee50_Vec3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct _1409aee50_InnerA {
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    _1409aee50_Vec3 pos;
-};
-
-struct _1409aee50_InnerB {
-    uint32_t u00;
-    uint8_t pad04[12];
-    _1409aee50_Vec3 pos;
-};
-
-struct _1409aee50_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409aee50_InnerA inner;
-};
-
-struct _1409aee50_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409aee50_InnerB inner;
-};
-
-struct _1409aee50_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    _1409aee50_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_206(_1409aee50_Query* q, const _1409aee50_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_200(const _1409aee50_ShapeA* a, const _1409aee50_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409aee50_ShapeA* a, const _1409aee50_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
-        _1409aee50_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409aee50_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_2;
-        q.u04 = a->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_CombatMathUtilities_206(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_200(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_223
-
-// @f4 0x1409aef40
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_224 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_2;
-
-struct _1409aef40_Vec3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct _1409aef40_InnerA {
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    _1409aef40_Vec3 pos;
-};
-
-struct _1409aef40_InnerB {
-    uint32_t u00;
-    uint8_t pad04[16];
-    _1409aef40_Vec3 pos;
-};
-
-struct _1409aef40_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409aef40_InnerA inner;
-};
-
-struct _1409aef40_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409aef40_InnerB inner;
-};
-
-struct _1409aef40_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    _1409aef40_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_11(_1409aef40_Query* q, const _1409aef40_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_CombatMathUtilities_10(const _1409aef40_ShapeA* a, const _1409aef40_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409aef40_ShapeA* a, const _1409aef40_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
-        _1409aef40_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409aef40_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_2;
-        q.u04 = a->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.f24 = a->inner.f24;
-        q.f28 = a->inner.f28;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_11(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_CombatMathUtilities_10(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_224
-
-// @f4 0x1409af030
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_225 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersection_CombatMathUtilities_201();
-
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_225(void)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_HalfSpace_2(ShapeBound* self, BoundTarget* other)
 {
-    CombatMathUtilities_CheckIntersection_CombatMathUtilities_201();
+    if (self->IsActive() && other->IsActive())
+    {
+        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
+        ShapeBound local(*self, d);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_3(&local, other->body);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_2(self, other);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_HalfSpace_2
+
+// @f4 0x1409a8eb0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Point_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
+
+struct BoundFlags
+{
+    char bits;
+
+    BoundFlags() : bits(0) {}
+    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
+};
+
+struct BoundHeader
+{
+    uint16_t type;
+    uint8_t group;
+    BoundFlags flags;
+
+    BoundHeader() : type(0), group(CombatMathUtilities_ShapeT_uiShapeType_Cone_2) {}
+    bool IsActive() const { return flags.IsActive(); }
+};
+
+struct Offset3
+{
+    float x, y, z;
+    Offset3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+struct BoundTarget : BoundHeader
+{
+    float body[4];
+    float center[3];
+};
+
+struct ShapeBound : BoundHeader
+{
+    uint32_t id;
+    uint32_t kind;
+    float body[12];
+    float center[3];
+
+    ShapeBound(const ShapeBound& src, const Offset3& d)
+    {
+        id = src.id;
+        kind = src.kind;
+        body[0] = src.body[0];
+        body[1] = src.body[1];
+        body[2] = src.body[2];
+        body[3] = src.body[3];
+        body[4] = src.body[4];
+        body[5] = src.body[5];
+        body[6] = src.body[6];
+        body[7] = src.body[7];
+        body[8] = src.body[8];
+        body[9] = src.body[9];
+        body[10] = src.body[10];
+        body[11] = src.body[11];
+        center[0] = d.x;
+        center[1] = d.y;
+        center[2] = d.z;
+    }
+};
+
+bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_2(ShapeBound* a, BoundTarget* b);
+bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_3(ShapeBound* a, float* b);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Point_2(ShapeBound* self, BoundTarget* other)
+{
+    if (self->IsActive() && other->IsActive())
+    {
+        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
+        ShapeBound local(*self, d);
+        return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_3(&local, other->body);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_2(self, other);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Point_2
+
+// @f4 0x1409a8fd0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
+
+struct BoundFlags
+{
+    char bits;
+
+    BoundFlags() : bits(0) {}
+    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
+};
+
+struct BoundHeader
+{
+    uint16_t type;
+    uint8_t group;
+    BoundFlags flags;
+
+    BoundHeader() : type(0), group(CombatMathUtilities_ShapeT_uiShapeType_Cone_2) {}
+    bool IsActive() const { return flags.IsActive(); }
+};
+
+struct Offset3
+{
+    float x, y, z;
+    Offset3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+struct BoundTarget : BoundHeader
+{
+    float body[5];
+    float center[3];
+};
+
+struct ShapeBound : BoundHeader
+{
+    uint32_t id;
+    uint32_t kind;
+    float body[12];
+    float center[3];
+
+    ShapeBound(const ShapeBound& src, const Offset3& d)
+    {
+        id = src.id;
+        kind = src.kind;
+        body[0] = src.body[0];
+        body[1] = src.body[1];
+        body[2] = src.body[2];
+        body[3] = src.body[3];
+        body[4] = src.body[4];
+        body[5] = src.body[5];
+        body[6] = src.body[6];
+        body[7] = src.body[7];
+        body[8] = src.body[8];
+        body[9] = src.body[9];
+        body[10] = src.body[10];
+        body[11] = src.body[11];
+        center[0] = d.x;
+        center[1] = d.y;
+        center[2] = d.z;
+    }
+};
+
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Cone_Sphere(ShapeBound* a, BoundTarget* b);
+bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Cone_Sphere(ShapeBound* a, float* b);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere_2(ShapeBound* self, BoundTarget* other)
+{
+    if (self->IsActive() && other->IsActive())
+    {
+        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
+        ShapeBound local(*self, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Cone_Sphere(&local, other->body);
+    }
+    return CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Cone_Sphere(self, other);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere_2
+
+// @f4 0x1409a90f0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_AABB_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_AABB_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_3();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_225
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_AABB_3
 
-// @f4 0x1409af040
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_226 {
+// @f4 0x1409a9100
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Box_3 {
 // Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersection_CombatMathUtilities_202();
+void CombatMathUtilities_CheckIntersection_SweptShape_Cone_Box_2();
 
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_226(void)
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Box_3(void)
 {
-    CombatMathUtilities_CheckIntersection_CombatMathUtilities_202();
+    CombatMathUtilities_CheckIntersection_SweptShape_Cone_Box_2();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_226
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Box_3
 
-// @f4 0x1409af050
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_227 {
+// @f4 0x1409a9110
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Capsule_3 {
 // Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersection_CombatMathUtilities_203();
+void CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_3();
 
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_227(void)
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Capsule_3(void)
 {
-    CombatMathUtilities_CheckIntersection_CombatMathUtilities_203();
+    CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_3();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_227
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Capsule_3
 
-// @f4 0x1409af060
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_228 {
+// @f4 0x1409a9120
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_3 {
 // Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersection_CombatMathUtilities_204();
+void CombatMathUtilities_CheckIntersection_SweptShape_Cone_2();
 
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_228(void)
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_3(void)
 {
-    CombatMathUtilities_CheckIntersection_CombatMathUtilities_204();
+    CombatMathUtilities_CheckIntersection_SweptShape_Cone_2();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_228
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_3
 
-// @f4 0x1409af070
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_229 {
+// @f4 0x1409a9130
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_HalfSpace_3 {
 // Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersection_CombatMathUtilities_205();
+void CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_3();
 
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_229(void)
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_HalfSpace_3(void)
 {
-    CombatMathUtilities_CheckIntersection_CombatMathUtilities_205();
+    CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_3();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_229
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_HalfSpace_3
 
-// @f4 0x1409af080
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_230 {
+// @f4 0x1409a9140
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Point_3 {
 // Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersection_CombatMathUtilities_206();
+void CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_3();
 
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_230(void)
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Point_3(void)
 {
-    CombatMathUtilities_CheckIntersection_CombatMathUtilities_206();
+    CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_3();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_230
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Point_3
 
-// @f4 0x1409af090
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_231 {
+// @f4 0x1409a9150
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere_3 {
 // Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_11();
+void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Cone_Sphere();
 
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_231(void)
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere_3(void)
 {
-    CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_11();
+    CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Cone_Sphere();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_231
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere_3
 
-// @f4 0x1409af0a0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_232 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_8;
+// @f4 0x1409a9160
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
 
-struct _1409af0a0_Vec3 {
+struct Vec3 {
     float x;
     float y;
     float z;
 };
 
-struct _1409af0a0_InnerA {
+struct InnerA {
     uint32_t u04;
-    float f08;
+    uint32_t u08;
     float f0c;
     float f10;
     float f14;
     float f18;
     float f1c;
     float f20;
-    _1409af0a0_Vec3 pos;
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+    Vec3 pos;
 };
 
-struct _1409af0a0_InnerB {
-    uint32_t u00;
-    uint8_t pad04[28];
-    _1409af0a0_Vec3 pos;
-};
-
-struct _1409af0a0_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409af0a0_InnerA inner;
-};
-
-struct _1409af0a0_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409af0a0_InnerB inner;
-};
-
-struct _1409af0a0_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    _1409af0a0_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_224(_1409af0a0_Query* q, const _1409af0a0_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_207(const _1409af0a0_ShapeA* a, const _1409af0a0_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409af0a0_ShapeA* a, const _1409af0a0_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
-        _1409af0a0_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409af0a0_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_8;
-        q.u04 = a->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_CombatMathUtilities_224(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_207(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_232
-
-// @f4 0x1409af180
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_233 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_8;
-
-struct _1409af180_Vec3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct _1409af180_InnerA {
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    _1409af180_Vec3 pos;
-};
-
-struct _1409af180_InnerB {
-    uint32_t u00;
-    uint8_t pad04[40];
-    _1409af180_Vec3 pos;
-};
-
-struct _1409af180_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409af180_InnerA inner;
-};
-
-struct _1409af180_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409af180_InnerB inner;
-};
-
-struct _1409af180_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    _1409af180_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_240(_1409af180_Query* q, const _1409af180_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_208(const _1409af180_ShapeA* a, const _1409af180_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409af180_ShapeA* a, const _1409af180_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
-        _1409af180_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409af180_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_8;
-        q.u04 = a->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_240(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_208(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_233
-
-// @f4 0x1409af260
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_234 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_8;
-
-struct _1409af260_Vec3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct _1409af260_InnerA {
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    _1409af260_Vec3 pos;
-};
-
-struct _1409af260_InnerB {
-    uint32_t u00;
-    uint8_t pad04[124];
-    _1409af260_Vec3 pos;
-};
-
-struct _1409af260_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409af260_InnerA inner;
-};
-
-struct _1409af260_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    uint8_t pad04[12];
-    _1409af260_InnerB inner;
-};
-
-struct _1409af260_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    _1409af260_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_241(_1409af260_Query* q, const _1409af260_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_209(const _1409af260_ShapeA* a, const _1409af260_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409af260_ShapeA* a, const _1409af260_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
-        _1409af260_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409af260_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_8;
-        q.u04 = a->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_241(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_209(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_234
-
-// @f4 0x1409af340
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_235 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_8;
-
-struct _1409af340_Vec3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct _1409af340_InnerA {
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    _1409af340_Vec3 pos;
-};
-
-struct _1409af340_InnerB {
-    uint32_t u00;
-    uint8_t pad04[48];
-    _1409af340_Vec3 pos;
-};
-
-struct _1409af340_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409af340_InnerA inner;
-};
-
-struct _1409af340_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409af340_InnerB inner;
-};
-
-struct _1409af340_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    _1409af340_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_242(_1409af340_Query* q, const _1409af340_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_210(const _1409af340_ShapeA* a, const _1409af340_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409af340_ShapeA* a, const _1409af340_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
-        _1409af340_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409af340_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_8;
-        q.u04 = a->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_242(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_210(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_235
-
-// @f4 0x1409af420
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_236 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_8;
-
-struct _1409af420_Vec3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct _1409af420_InnerA {
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    _1409af420_Vec3 pos;
-};
-
-struct _1409af420_InnerB {
-    uint32_t u00;
-    uint8_t pad04[52];
-    _1409af420_Vec3 pos;
-};
-
-struct _1409af420_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409af420_InnerA inner;
-};
-
-struct _1409af420_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409af420_InnerB inner;
-};
-
-struct _1409af420_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    _1409af420_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_243(_1409af420_Query* q, const _1409af420_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_211(const _1409af420_ShapeA* a, const _1409af420_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409af420_ShapeA* a, const _1409af420_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
-        _1409af420_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409af420_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_8;
-        q.u04 = a->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_243(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_211(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_236
-
-// @f4 0x1409af500
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_237 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_8;
-
-struct _1409af500_Vec3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct _1409af500_InnerA {
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    _1409af500_Vec3 pos;
-};
-
-struct _1409af500_InnerB {
+struct InnerB {
     uint32_t u00;
     uint8_t pad04[44];
-    _1409af500_Vec3 pos;
+    Vec3 pos;
 };
 
-struct _1409af500_ShapeA {
+struct ShapeA {
     uint8_t pad00[3];
     int8_t flags;
-    _1409af500_InnerA inner;
+    InnerA inner;
 };
 
-struct _1409af500_ShapeB {
+struct ShapeB {
     uint8_t pad00[3];
     int8_t flags;
-    _1409af500_InnerB inner;
+    InnerB inner;
 };
 
-struct _1409af500_Query {
+struct Query {
     uint16_t u00;
     uint8_t u02;
     uint8_t u03;
     uint32_t u04;
-    float f08;
+    uint32_t u08;
     float f0c;
     float f10;
     float f14;
     float f18;
     float f1c;
     float f20;
-    _1409af500_Vec3 pos;
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+    Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_232(_1409af500_Query* q, const _1409af500_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_212(const _1409af500_ShapeA* a, const _1409af500_ShapeB* b);
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -2572,985 +14410,104 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409af500_ShapeA* a, const _1409af500_ShapeB* b) {
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
     if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
         float f0c = a->inner.f0c;
-        _1409af500_Vec3 diff;
+        float f10 = a->inner.f10;
+        Vec3 diff;
         diff.x = a->inner.pos.x - b->inner.pos.x;
         diff.y = a->inner.pos.y - b->inner.pos.y;
         diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409af500_Query q;
+        Query q;
         q.u03 = 0;
         q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_8;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
         q.u04 = a->inner.u04;
-        q.f08 = f08;
+        q.u08 = a->inner.u08;
         q.f0c = f0c;
-        q.f10 = a->inner.f10;
+        q.f10 = f10;
         q.f14 = a->inner.f14;
         q.f18 = a->inner.f18;
         q.f1c = a->inner.f1c;
         q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.f28 = a->inner.f28;
+        q.f2c = a->inner.f2c;
+        q.f30 = a->inner.f30;
         q.pos.x = diff.x;
         q.pos.y = diff.y;
         q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_232(&q, &b->inner);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_2(&q, &b->inner);
     }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_212(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace(a, b);
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_237
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace
 
-// @f4 0x1409af5e0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_238 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_8;
+// @f4 0x1409a9260
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_AABB {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
 
-struct _1409af5e0_Vec3 {
+struct Vec3 {
     float x;
     float y;
     float z;
 };
 
-struct _1409af5e0_InnerA {
+struct InnerA {
     uint32_t u04;
-    float f08;
+    uint32_t u08;
     float f0c;
     float f10;
     float f14;
     float f18;
     float f1c;
     float f20;
-    _1409af5e0_Vec3 pos;
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+    Vec3 pos;
 };
 
-struct _1409af5e0_InnerB {
-    uint32_t u00;
-    uint8_t pad04[28];
-    _1409af5e0_Vec3 pos;
-};
-
-struct _1409af5e0_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409af5e0_InnerA inner;
-};
-
-struct _1409af5e0_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409af5e0_InnerB inner;
-};
-
-struct _1409af5e0_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    _1409af5e0_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_244(_1409af5e0_Query* q, const _1409af5e0_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_213(const _1409af5e0_ShapeA* a, const _1409af5e0_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409af5e0_ShapeA* a, const _1409af5e0_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
-        _1409af5e0_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409af5e0_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_8;
-        q.u04 = a->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_244(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_213(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_238
-
-// @f4 0x1409af6c0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_239 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_8;
-
-struct _1409af6c0_Vec3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct _1409af6c0_InnerA {
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    _1409af6c0_Vec3 pos;
-};
-
-struct _1409af6c0_InnerB {
-    uint32_t u00;
-    uint8_t pad04[32];
-    _1409af6c0_Vec3 pos;
-};
-
-struct _1409af6c0_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409af6c0_InnerA inner;
-};
-
-struct _1409af6c0_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409af6c0_InnerB inner;
-};
-
-struct _1409af6c0_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    _1409af6c0_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_245(_1409af6c0_Query* q, const _1409af6c0_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_214(const _1409af6c0_ShapeA* a, const _1409af6c0_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409af6c0_ShapeA* a, const _1409af6c0_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
-        _1409af6c0_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409af6c0_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_8;
-        q.u04 = a->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_245(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_214(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_239
-
-// @f4 0x1409af7a0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_240 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_8;
-
-struct _1409af7a0_Vec3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct _1409af7a0_InnerA {
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    _1409af7a0_Vec3 pos;
-};
-
-struct _1409af7a0_InnerB {
-    uint32_t u00;
-    uint8_t pad04[24];
-    _1409af7a0_Vec3 pos;
-};
-
-struct _1409af7a0_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409af7a0_InnerA inner;
-};
-
-struct _1409af7a0_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409af7a0_InnerB inner;
-};
-
-struct _1409af7a0_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    _1409af7a0_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_220(_1409af7a0_Query* q, const _1409af7a0_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_215(const _1409af7a0_ShapeA* a, const _1409af7a0_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409af7a0_ShapeA* a, const _1409af7a0_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
-        _1409af7a0_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409af7a0_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_8;
-        q.u04 = a->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_CombatMathUtilities_220(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_215(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_240
-
-// @f4 0x1409af880
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_241 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_8;
-
-struct _1409af880_Vec3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct _1409af880_InnerA {
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    _1409af880_Vec3 pos;
-};
-
-struct _1409af880_InnerB {
-    uint32_t u00;
-    uint8_t pad04[92];
-    _1409af880_Vec3 pos;
-};
-
-struct _1409af880_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409af880_InnerA inner;
-};
-
-struct _1409af880_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    uint8_t pad04[12];
-    _1409af880_InnerB inner;
-};
-
-struct _1409af880_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    _1409af880_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_221(_1409af880_Query* q, const _1409af880_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_216(const _1409af880_ShapeA* a, const _1409af880_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409af880_ShapeA* a, const _1409af880_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
-        _1409af880_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409af880_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_8;
-        q.u04 = a->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_CombatMathUtilities_221(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_216(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_241
-
-// @f4 0x1409af960
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_242 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_8;
-
-struct _1409af960_Vec3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct _1409af960_InnerA {
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    _1409af960_Vec3 pos;
-};
-
-struct _1409af960_InnerB {
-    uint32_t u00;
-    uint8_t pad04[32];
-    _1409af960_Vec3 pos;
-};
-
-struct _1409af960_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409af960_InnerA inner;
-};
-
-struct _1409af960_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409af960_InnerB inner;
-};
-
-struct _1409af960_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    _1409af960_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_222(_1409af960_Query* q, const _1409af960_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_217(const _1409af960_ShapeA* a, const _1409af960_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409af960_ShapeA* a, const _1409af960_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
-        _1409af960_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409af960_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_8;
-        q.u04 = a->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_CombatMathUtilities_222(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_217(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_242
-
-// @f4 0x1409afa40
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_243 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_8;
-
-struct _1409afa40_Vec3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct _1409afa40_InnerA {
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    _1409afa40_Vec3 pos;
-};
-
-struct _1409afa40_InnerB {
-    uint32_t u00;
-    uint8_t pad04[36];
-    _1409afa40_Vec3 pos;
-};
-
-struct _1409afa40_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409afa40_InnerA inner;
-};
-
-struct _1409afa40_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409afa40_InnerB inner;
-};
-
-struct _1409afa40_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    _1409afa40_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_223(_1409afa40_Query* q, const _1409afa40_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_218(const _1409afa40_ShapeA* a, const _1409afa40_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409afa40_ShapeA* a, const _1409afa40_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
-        _1409afa40_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409afa40_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_8;
-        q.u04 = a->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_CombatMathUtilities_223(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_218(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_243
-
-// @f4 0x1409afb20
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_244 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_8;
-
-struct _1409afb20_Vec3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct _1409afb20_InnerA {
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    _1409afb20_Vec3 pos;
-};
-
-struct _1409afb20_InnerB {
-    uint32_t u00;
-    uint8_t pad04[12];
-    _1409afb20_Vec3 pos;
-};
-
-struct _1409afb20_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409afb20_InnerA inner;
-};
-
-struct _1409afb20_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409afb20_InnerB inner;
-};
-
-struct _1409afb20_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    _1409afb20_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_225(_1409afb20_Query* q, const _1409afb20_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_219(const _1409afb20_ShapeA* a, const _1409afb20_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409afb20_ShapeA* a, const _1409afb20_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
-        _1409afb20_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409afb20_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_8;
-        q.u04 = a->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersection_CombatMathUtilities_225(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_219(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_244
-
-// @f4 0x1409afc00
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_245 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_8;
-
-struct _1409afc00_Vec3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct _1409afc00_InnerA {
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    _1409afc00_Vec3 pos;
-};
-
-struct _1409afc00_InnerB {
-    uint32_t u00;
-    uint8_t pad04[16];
-    _1409afc00_Vec3 pos;
-};
-
-struct _1409afc00_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409afc00_InnerA inner;
-};
-
-struct _1409afc00_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409afc00_InnerB inner;
-};
-
-struct _1409afc00_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    _1409afc00_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_12(_1409afc00_Query* q, const _1409afc00_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_CombatMathUtilities_11(const _1409afc00_ShapeA* a, const _1409afc00_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409afc00_ShapeA* a, const _1409afc00_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        float f08 = a->inner.f08;
-        float f0c = a->inner.f0c;
-        _1409afc00_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409afc00_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_8;
-        q.u04 = a->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = a->inner.f10;
-        q.f14 = a->inner.f14;
-        q.f18 = a->inner.f18;
-        q.f1c = a->inner.f1c;
-        q.f20 = a->inner.f20;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
-        return CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_12(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_CombatMathUtilities_11(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_245
-
-// @f4 0x1409afce0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_246 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersection_CombatMathUtilities_220();
-
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_246(void)
-{
-    CombatMathUtilities_CheckIntersection_CombatMathUtilities_220();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_246
-
-// @f4 0x1409afcf0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_247 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersection_CombatMathUtilities_221();
-
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_247(void)
-{
-    CombatMathUtilities_CheckIntersection_CombatMathUtilities_221();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_247
-
-// @f4 0x1409afd00
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_248 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersection_CombatMathUtilities_222();
-
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_248(void)
-{
-    CombatMathUtilities_CheckIntersection_CombatMathUtilities_222();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_248
-
-// @f4 0x1409afd10
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_249 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersection_CombatMathUtilities_223();
-
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_249(void)
-{
-    CombatMathUtilities_CheckIntersection_CombatMathUtilities_223();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_249
-
-// @f4 0x1409afd20
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_250 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersection_CombatMathUtilities_224();
-
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_250(void)
-{
-    CombatMathUtilities_CheckIntersection_CombatMathUtilities_224();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_250
-
-// @f4 0x1409afd30
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_251 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersection_CombatMathUtilities_225();
-
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_251(void)
-{
-    CombatMathUtilities_CheckIntersection_CombatMathUtilities_225();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_251
-
-// @f4 0x1409afd40
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_252 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_12();
-
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_252(void)
-{
-    CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_12();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_252
-
-// @f4 0x1409afd50
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_253 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_6;
-
-struct _1409afd50_Vec3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct _1409afd50_InnerA {
-    uint32_t u04;
-    _1409afd50_Vec3 v08;
-    _1409afd50_Vec3 pos;
-};
-
-struct _1409afd50_InnerB;
-
-struct _1409afd50_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409afd50_InnerA inner;
-};
-
-struct _1409afd50_InnerB {
-    uint32_t u00;
-    uint8_t pad04[12];
-    _1409afd50_Vec3 pos;
-};
-
-struct _1409afd50_ShapeB {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409afd50_InnerB inner;
-};
-
-struct _1409afd50_Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
-    uint32_t u04;
-    _1409afd50_Vec3 v08;
-    _1409afd50_Vec3 pos;
-};
-
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_244(_1409afd50_Query* q, const _1409afd50_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_226(const _1409afd50_ShapeA* a, const _1409afd50_ShapeB* b);
-
-inline bool IsPairFlagSet(int8_t f) {
-    return ((uint32_t)(int32_t)f >> 1) & 1;
-}
-
-// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
-// src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409afd50_ShapeA* a, const _1409afd50_ShapeB* b) {
-    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        _1409afd50_Vec3 v08 = a->inner.v08;
-        _1409afd50_Vec3 diff;
-        diff.x = a->inner.pos.x - b->inner.pos.x;
-        diff.y = a->inner.pos.y - b->inner.pos.y;
-        diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409afd50_Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_6;
-        q.u04 = a->inner.u04;
-        q.v08 = v08;
-        q.pos = diff;
-        return CombatMathUtilities_CheckIntersection_CombatMathUtilities_244(&q, &b->inner);
-    }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_226(a, b);
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_253
-
-// @f4 0x1409afe00
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_254 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_6;
-
-struct _1409afe00_Vec3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct _1409afe00_InnerA {
-    uint32_t u04;
-    _1409afe00_Vec3 v08;
-    _1409afe00_Vec3 pos;
-};
-
-struct _1409afe00_InnerB;
-
-struct _1409afe00_ShapeA {
-    uint8_t pad00[3];
-    int8_t flags;
-    _1409afe00_InnerA inner;
-};
-
-struct _1409afe00_InnerB {
+struct InnerB {
     uint32_t u00;
     uint8_t pad04[40];
-    _1409afe00_Vec3 pos;
+    Vec3 pos;
 };
 
-struct _1409afe00_ShapeB {
+struct ShapeA {
     uint8_t pad00[3];
     int8_t flags;
-    _1409afe00_InnerB inner;
+    InnerA inner;
 };
 
-struct _1409afe00_Query {
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
     uint16_t u00;
     uint8_t u02;
     uint8_t u03;
     uint32_t u04;
-    _1409afe00_Vec3 v08;
-    _1409afe00_Vec3 pos;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+    Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_261(_1409afe00_Query* q, const _1409afe00_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_227(const _1409afe00_ShapeA* a, const _1409afe00_ShapeB* b);
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_AABB_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -3558,74 +14515,707 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409afe00_ShapeA* a, const _1409afe00_ShapeB* b) {
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
     if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        _1409afe00_Vec3 v08 = a->inner.v08;
-        _1409afe00_Vec3 diff;
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
         diff.x = a->inner.pos.x - b->inner.pos.x;
         diff.y = a->inner.pos.y - b->inner.pos.y;
         diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409afe00_Query q;
+        Query q;
         q.u03 = 0;
         q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_6;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
         q.u04 = a->inner.u04;
-        q.v08 = v08;
-        q.pos = diff;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_261(&q, &b->inner);
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.f28 = a->inner.f28;
+        q.f2c = a->inner.f2c;
+        q.f30 = a->inner.f30;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_AABB_2(&q, &b->inner);
     }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_227(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB(a, b);
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_254
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_AABB
 
-// @f4 0x1409afeb0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_255 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_6;
+// @f4 0x1409a9360
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Box {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
 
-struct _1409afeb0_Vec3 {
+struct BoundFlags
+{
+    char bits;
+
+    BoundFlags() : bits(0) {}
+    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
+};
+
+struct BoundHeader
+{
+    uint16_t type;
+    uint8_t group;
+    BoundFlags flags;
+
+    BoundHeader() : type(0), group(CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address) {}
+    bool IsActive() const { return flags.IsActive(); }
+};
+
+struct Offset3
+{
+    float x, y, z;
+    Offset3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+struct BoundTarget : BoundHeader
+{
+    uint32_t head[3];
+    float body[32];
+    float center[3];
+};
+
+struct ShapeBound : BoundHeader
+{
+    uint32_t id;
+    uint32_t kind;
+    float body[10];
+    float center[3];
+
+    ShapeBound(const ShapeBound& src, const Offset3& d)
+    {
+        id = src.id;
+        kind = src.kind;
+        body[0] = src.body[0];
+        body[1] = src.body[1];
+        body[2] = src.body[2];
+        body[3] = src.body[3];
+        body[4] = src.body[4];
+        body[5] = src.body[5];
+        body[6] = src.body[6];
+        body[7] = src.body[7];
+        body[8] = src.body[8];
+        body[9] = src.body[9];
+        center[0] = d.x;
+        center[1] = d.y;
+        center[2] = d.z;
+    }
+};
+
+bool CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box(ShapeBound* a, BoundTarget* b);
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Box_2(ShapeBound* a, float* b);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Box(ShapeBound* self, BoundTarget* other)
+{
+    if (self->IsActive() && other->IsActive())
+    {
+        Offset3 d(self->center[0] - other->center[0], self->center[1] - other->center[1], self->center[2] - other->center[2]);
+        ShapeBound local(*self, d);
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Box_2(&local, other->body);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box(self, other);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Box
+
+// @f4 0x1409a9470
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Capsule {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
+
+struct Vec3 {
     float x;
     float y;
     float z;
 };
 
-struct _1409afeb0_InnerA {
+struct InnerA {
     uint32_t u04;
-    _1409afeb0_Vec3 v08;
-    _1409afeb0_Vec3 pos;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+    Vec3 pos;
 };
 
-struct _1409afeb0_InnerB;
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[48];
+    Vec3 pos;
+};
 
-struct _1409afeb0_ShapeA {
+struct ShapeA {
     uint8_t pad00[3];
     int8_t flags;
-    _1409afeb0_InnerA inner;
+    InnerA inner;
 };
 
-struct _1409afeb0_InnerB {
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Capsule_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.f28 = a->inner.f28;
+        q.f2c = a->inner.f2c;
+        q.f30 = a->inner.f30;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Capsule_2(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Capsule
+
+// @f4 0x1409a9570
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Cone {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+    Vec3 pos;
+};
+
+struct InnerB {
     uint32_t u00;
-    uint8_t pad04[124];
-    _1409afeb0_Vec3 pos;
+    uint8_t pad04[52];
+    Vec3 pos;
 };
 
-struct _1409afeb0_ShapeB {
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Cone_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.f28 = a->inner.f28;
+        q.f2c = a->inner.f2c;
+        q.f30 = a->inner.f30;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Cone_2(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Cone
+
+// @f4 0x1409a9670
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Point {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[28];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Point_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.f28 = a->inner.f28;
+        q.f2c = a->inner.f2c;
+        q.f30 = a->inner.f30;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Point_2(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Point
+
+// @f4 0x1409a9770
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Sphere {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[32];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Sphere_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Sphere(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.f28 = a->inner.f28;
+        q.f2c = a->inner.f2c;
+        q.f30 = a->inner.f30;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Sphere_2(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Sphere(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Sphere
+
+// @f4 0x1409a9870
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_AABB_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[24];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_3(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_2(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.f28 = a->inner.f28;
+        q.f2c = a->inner.f2c;
+        q.f30 = a->inner.f30;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_3(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_2(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_AABB_2
+
+// @f4 0x1409a9970
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Box_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[92];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
     uint8_t pad00[3];
     int8_t flags;
     uint8_t pad04[12];
-    _1409afeb0_InnerB inner;
+    InnerB inner;
 };
 
-struct _1409afeb0_Query {
+struct Query {
     uint16_t u00;
     uint8_t u02;
     uint8_t u03;
     uint32_t u04;
-    _1409afeb0_Vec3 v08;
-    _1409afeb0_Vec3 pos;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+    Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_262(_1409afeb0_Query* q, const _1409afeb0_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_228(const _1409afeb0_ShapeA* a, const _1409afeb0_ShapeB* b);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_3(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_2(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -3633,73 +15223,953 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409afeb0_ShapeA* a, const _1409afeb0_ShapeB* b) {
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
     if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        _1409afeb0_Vec3 v08 = a->inner.v08;
-        _1409afeb0_Vec3 diff;
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
         diff.x = a->inner.pos.x - b->inner.pos.x;
         diff.y = a->inner.pos.y - b->inner.pos.y;
         diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409afeb0_Query q;
+        Query q;
         q.u03 = 0;
         q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_6;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2;
         q.u04 = a->inner.u04;
-        q.v08 = v08;
-        q.pos = diff;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_262(&q, &b->inner);
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.f28 = a->inner.f28;
+        q.f2c = a->inner.f2c;
+        q.f30 = a->inner.f30;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_3(&q, &b->inner);
     }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_228(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_2(a, b);
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_255
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Box_2
 
-// @f4 0x1409aff70
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_256 {
-extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_6;
+// @f4 0x1409a9a70
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Capsule_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
 
-struct _1409aff70_Vec3 {
+struct Vec3 {
     float x;
     float y;
     float z;
 };
 
-struct _1409aff70_InnerA {
+struct InnerA {
     uint32_t u04;
-    _1409aff70_Vec3 v08;
-    _1409aff70_Vec3 pos;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+    Vec3 pos;
 };
 
-struct _1409aff70_InnerB;
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[32];
+    Vec3 pos;
+};
 
-struct _1409aff70_ShapeA {
+struct ShapeA {
     uint8_t pad00[3];
     int8_t flags;
-    _1409aff70_InnerA inner;
+    InnerA inner;
 };
 
-struct _1409aff70_InnerB {
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_3(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_2(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.f28 = a->inner.f28;
+        q.f2c = a->inner.f2c;
+        q.f30 = a->inner.f30;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_3(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_2(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Capsule_2
+
+// @f4 0x1409a9b70
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Cone_2 {
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+// Transform block handed to the trail emitter: a signed flag byte at +3,
+// two dwords, ten floats and a position vector at +0x34.
+struct Xform {
+    unsigned short m00;        // +0x00
+    unsigned char m02;         // +0x02
+    signed char m03;           // +0x03
+    unsigned int m04;          // +0x04
+    unsigned int m08;          // +0x08
+    float f0c;                 // +0x0C
+    float f10;                 // +0x10
+    float f14;                 // +0x14
+    float f18;                 // +0x18
+    float f1c;                 // +0x1C
+    float f20;                 // +0x20
+    float f24;                 // +0x24
+    float f28;                 // +0x28
+    float f2c;                 // +0x2C
+    float f30;                 // +0x30
+    Vec3 pos;                  // +0x34
+
+    bool IsBlended() const { return (((unsigned int)m03 >> 1) & 1) != 0; }
+};
+
+extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
+
+void CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_3(Xform* xform, void* other);
+void CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_2(Xform* self, void* other);
+
+// Steps one trail segment between two transforms: the scratch transform takes
+// the header default, copies the ten floats and offsets its position by the
+// parameter triple.  Non-blended inputs go straight to the plain emitter.
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Cone_2(Xform* self, float* other)
+{
+    if (self->IsBlended() && ((const Xform*)other)->IsBlended()) {
+        ++other;
+        Vec3 delta;
+        delta.x = self->pos.x - other[10];
+        delta.y = self->pos.y - other[11];
+        delta.z = self->pos.z - other[12];
+
+        Xform x;
+        x.m00 = 0;
+        x.m02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
+        x.m03 = 0;
+        x.m04 = self->m04;
+        x.m08 = self->m08;
+        x.f0c = self->f0c;
+        x.f10 = self->f10;
+        x.f14 = self->f14;
+        x.f18 = self->f18;
+        x.f1c = self->f1c;
+        x.f20 = self->f20;
+        x.f24 = self->f24;
+        x.f28 = self->f28;
+        x.f2c = self->f2c;
+        x.f30 = self->f30;
+        x.pos = delta;
+
+        CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_3(&x, other);
+    } else {
+        CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_2(self, other);
+    }
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Cone_2
+
+// @f4 0x1409a9c70
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[28];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_3(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_2(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.f28 = a->inner.f28;
+        q.f2c = a->inner.f2c;
+        q.f30 = a->inner.f30;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_3(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_2(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_2
+
+// @f4 0x1409a9d70
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Point_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[12];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_3(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_2(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.f28 = a->inner.f28;
+        q.f2c = a->inner.f2c;
+        q.f30 = a->inner.f30;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_3(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_2(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Point_2
+
+// @f4 0x1409a9e70
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Sphere_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[16];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_HalfSpace_Sphere(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_HalfSpace_Sphere(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.f28 = a->inner.f28;
+        q.f2c = a->inner.f2c;
+        q.f30 = a->inner.f30;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_HalfSpace_Sphere(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_HalfSpace_Sphere(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Sphere_2
+
+// @f4 0x1409a9f70
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_AABB_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_AABB_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_AABB_3
+
+// @f4 0x1409a9f80
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Box_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Box_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Box_3
+
+// @f4 0x1409a9f90
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Capsule_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Capsule_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Capsule_3
+
+// @f4 0x1409a9fa0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Cone_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Cone_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Cone_3
+
+// @f4 0x1409a9fb0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_3
+
+// @f4 0x1409a9fc0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Point_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Point_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Point_3
+
+// @f4 0x1409a9fd0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Sphere_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_HalfSpace_Sphere();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Sphere_3(void)
+{
+    CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_HalfSpace_Sphere();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Sphere_3
+
+// @f4 0x1409a9fe0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Point_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[28];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_2(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point
+
+// @f4 0x1409aa0c0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_AABB {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Point_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[40];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_AABB_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_AABB_2(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_AABB
+
+// @f4 0x1409aa1a0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Box {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Point_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[124];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    uint8_t pad04[12];
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Box_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_Box(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Box_2(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point_Box(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Box
+
+// @f4 0x1409aa280
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Capsule {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Point_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    Vec3 pos;
+};
+
+struct InnerB {
     uint32_t u00;
     uint8_t pad04[48];
-    _1409aff70_Vec3 pos;
+    Vec3 pos;
 };
 
-struct _1409aff70_ShapeB {
+struct ShapeA {
     uint8_t pad00[3];
     int8_t flags;
-    _1409aff70_InnerB inner;
+    InnerA inner;
 };
 
-struct _1409aff70_Query {
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
     uint16_t u00;
     uint8_t u02;
     uint8_t u03;
     uint32_t u04;
-    _1409aff70_Vec3 v08;
-    _1409aff70_Vec3 pos;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    Vec3 pos;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_263(_1409aff70_Query* q, const _1409aff70_InnerB* bInner);
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_CombatMathUtilities_229(const _1409aff70_ShapeA* a, const _1409aff70_ShapeB* b);
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Capsule_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
     return ((uint32_t)(int32_t)f >> 1) & 1;
@@ -3707,1337 +16177,3754 @@ inline bool IsPairFlagSet(int8_t f) {
 
 // Dispatches a relative-offset shape query when both operands carry the fast-path bit.
 // src: reasoned name
-uint64_t DispatchRelativeShapeQuery(const _1409aff70_ShapeA* a, const _1409aff70_ShapeB* b) {
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
     if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        _1409aff70_Vec3 v08 = a->inner.v08;
-        _1409aff70_Vec3 diff;
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
         diff.x = a->inner.pos.x - b->inner.pos.x;
         diff.y = a->inner.pos.y - b->inner.pos.y;
         diff.z = a->inner.pos.z - b->inner.pos.z;
-        _1409aff70_Query q;
+        Query q;
         q.u03 = 0;
         q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_6;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
         q.u04 = a->inner.u04;
-        q.v08 = v08;
-        q.pos = diff;
-        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_263(&q, &b->inner);
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Capsule_2(&q, &b->inner);
     }
-    return CombatMathUtilities_CheckIntersection_CombatMathUtilities_229(a, b);
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule(a, b);
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_256
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Capsule
 
-// @f4 0x1409b2030
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_420 {
-namespace CombatMathUtilities {
+// @f4 0x1409aa360
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Cone {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Point_2;
 
-// A combat collision shape: a small header followed by the data of the concrete shape.
-class Shape
-{
-public:
-    uint16_t identifier;
-    uint8_t type;    // index into the table of shape functions
-    int8_t flags;
-};
-
-class Point : public Shape
-{
-public:
-    NiPoint3 position;
-};
-
-class Sphere : public Shape
-{
-public:
-    NiPoint3 center;
-    float radius;
-};
-
-template <class ShapeA, class ShapeB>
-class CheckIntersectionDispatcher
-{
-public:
-    static bool CheckIntersection(const Shape& shapeA, const Shape& shapeB);
-};
-
-// src: reasoned name (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
-template <>
-bool CheckIntersectionDispatcher<Point, Sphere>::CheckIntersection(const Shape& shapeA, const Shape& shapeB)
-{
-    const Point& point = static_cast<const Point&>(shapeA);
-    const Sphere& sphere = static_cast<const Sphere&>(shapeB);
-    const float offsetX = point.position.x - sphere.center.x;
-    const float offsetY = point.position.y - sphere.center.y;
-    const float offsetZ = point.position.z - sphere.center.z;
-    const float distanceSquared = offsetX * offsetX + offsetY * offsetY + offsetZ * offsetZ;
-    const float radius = sphere.radius;
-    return distanceSquared <= radius * radius;
-}
-
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_420
-
-// @f4 0x1409b2080
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_421 {
-namespace CombatMathUtilities {
-
-// A combat collision shape: a small header followed by the data of the concrete shape.
-class Shape
-{
-public:
-    uint16_t identifier;
-    uint8_t type;    // index into the table of shape functions
-    int8_t flags;
-};
-
-class Sphere : public Shape
-{
-public:
-    NiPoint3 center;
-    float radius;
-};
-
-template <class ShapeA, class ShapeB>
-class CheckIntersectionDispatcher
-{
-public:
-    static bool CheckIntersection(const Shape& shapeA, const Shape& shapeB);
-};
-
-// src: reasoned name (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
-template <>
-bool CheckIntersectionDispatcher<Sphere, Sphere>::CheckIntersection(const Shape& shapeA, const Shape& shapeB)
-{
-    const Sphere& sphere = static_cast<const Sphere&>(shapeA);
-    const Sphere& otherSphere = static_cast<const Sphere&>(shapeB);
-    const float offsetX = sphere.center.x - otherSphere.center.x;
-    const float offsetY = sphere.center.y - otherSphere.center.y;
-    const float offsetZ = sphere.center.z - otherSphere.center.z;
-    const float distanceSquared = offsetX * offsetX + offsetY * offsetY + offsetZ * offsetZ;
-    const float radius = sphere.radius + otherSphere.radius;
-    return distanceSquared <= radius * radius;
-}
-
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_421
-
-// @f4 0x1409b20d0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_422 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_15();
-
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_422(void)
-{
-    CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_15();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_422
-
-// @f4 0x1409b20e0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_423 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_16();
-
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_423(void)
-{
-    CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_16();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_423
-
-// @f4 0x1409b20f0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_424 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_17();
-
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_424(void)
-{
-    CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_17();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_424
-
-// @f4 0x1409b2100
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_425 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_18();
-
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_425(void)
-{
-    CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_18();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_425
-
-// @f4 0x1409b2110
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_426 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_19();
-
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_426(void)
-{
-    CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_19();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_426
-
-// @f4 0x1409b2120
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_427 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_20();
-
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_427(void)
-{
-    CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_20();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_427
-
-// @f4 0x1409b2130
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_428 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_21();
-
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_428(void)
-{
-    CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_21();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_428
-
-// @f4 0x1409b2140
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_429 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_22();
-
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_429(void)
-{
-    CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_22();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_429
-
-// @f4 0x1409b2150
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_430 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_23();
-
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_430(void)
-{
-    CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_23();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_430
-
-// @f4 0x1409b2160
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_431 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_24();
-
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_431(void)
-{
-    CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_24();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_431
-
-// @f4 0x1409b2170
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_432 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_25();
-
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_432(void)
-{
-    CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_25();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_432
-
-// @f4 0x1409b2180
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_433 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_26();
-
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_433(void)
-{
-    CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_26();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_433
-
-// @f4 0x1409b2190
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_434 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_27();
-
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_434(void)
-{
-    CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_27();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_434
-
-// @f4 0x1409b21a0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_435 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_28();
-
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_435(void)
-{
-    CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_CombatMathUtilities_28();
-    return;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_435
-
-// @f4 0x1409b21b0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_436 {
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
-float CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
-
-// src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_436(SphereShape* sphere, const void* shape)
-{
-    float radius = sphere->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_AABB_NiPoint3(shape, sphere->center) <= radius * radius;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_436
-
-// @f4 0x1409b21f0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_437 {
-extern "C" {
-    float CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_Box_NiPoint3(void* param1, void* param2);
-}
-
-struct TargetObject {
-    uint8_t unk_0[16];
-    float unk_10;
-};
-
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_437(TargetObject* self, void* param2) {
-    float result_val = CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_Box_NiPoint3(param2, (uint8_t*)self + 4);
-    float self_val = self->unk_10;
-    return (self_val * self_val) >= result_val;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_437
-
-// @f4 0x1409b2220
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_438 {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
-float CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
-
-// src: reasoned name (one instance of a shape-test template). True when the sphere and the capsule overlap.
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_438(SphereShape* sphere, CapsuleShape* capsule)
-{
-    float radius = capsule->radius + sphere->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_LineSegment_NiPoint3(capsule->segment, sphere->center) <= radius * radius;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_438
-
-// @f4 0x1409b2260
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_439 {
-extern "C" {
-    float CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_Cone_NiPoint3(void* param1, void* param2);
-}
-
-struct TargetObject {
-    uint8_t unk_0[16];
-    float unk_10;
-};
-
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_439(TargetObject* self, void* param2) {
-    float result_val = CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_Cone_NiPoint3(param2, (uint8_t*)self + 4);
-    float self_val = self->unk_10;
-    return (self_val * self_val) >= result_val;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_439
-
-// @f4 0x1409b22d0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_441 {
-namespace CombatMathUtilities {
-
-// A combat collision shape: a small header followed by the data of the concrete shape.
-class Shape
-{
-public:
-    uint16_t identifier;
-    uint8_t type;    // index into the table of shape functions
-    int8_t flags;
-};
-
-class Sphere : public Shape
-{
-public:
-    NiPoint3 center;
-    float radius;
-};
-
-class Point : public Shape
-{
-public:
-    NiPoint3 position;
-};
-
-template <class ShapeA, class ShapeB>
-class CheckIntersectionDispatcher
-{
-public:
-    static bool CheckIntersection(const Shape& shapeA, const Shape& shapeB);
-};
-
-// src: reasoned name (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
-template <>
-bool CheckIntersectionDispatcher<Sphere, Point>::CheckIntersection(const Shape& shapeA, const Shape& shapeB)
-{
-    const Sphere& sphere = static_cast<const Sphere&>(shapeA);
-    const Point& point = static_cast<const Point&>(shapeB);
-    const float offsetX = point.position.x - sphere.center.x;
-    const float offsetY = point.position.y - sphere.center.y;
-    const float offsetZ = point.position.z - sphere.center.z;
-    const float distanceSquared = offsetX * offsetX + offsetY * offsetY + offsetZ * offsetZ;
-    const float radius = sphere.radius;
-    return distanceSquared <= radius * radius;
-}
-
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_CombatMathUtilities_441
-
-// @f4 0x1409b23a0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Point_CombatMathUtilities_Capsule {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
-float CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
-
-// src: reasoned name (one instance of a shape-test template). True when the point lies inside the capsule.
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_Point_CombatMathUtilities_Capsule(PointShape* other, CapsuleShape* capsule)
-{
-    float radius = capsule->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_LineSegment_NiPoint3(capsule->segment, other->point) <= radius * radius;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Point_CombatMathUtilities_Capsule
-
-// @f4 0x1409b2470
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Sphere_CombatMathUtilities_AABB {
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
-float CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
-
-// src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_Sphere_CombatMathUtilities_AABB(SphereShape* sphere, const void* shape)
-{
-    float radius = sphere->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_AABB_NiPoint3(shape, sphere->center) <= radius * radius;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Sphere_CombatMathUtilities_AABB
-
-// @f4 0x1409b24b0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Sphere_CombatMathUtilities_Box {
-extern "C" {
-    float CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_Box_NiPoint3(void* param1, void* param2);
-}
-
-struct TargetObject {
-    uint8_t unk_0[16];
-    float unk_10;
-};
-
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_Sphere_CombatMathUtilities_Box(TargetObject* self, void* param2) {
-    float result_val = CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_Box_NiPoint3(param2, (uint8_t*)self + 4);
-    float self_val = self->unk_10;
-    return (self_val * self_val) >= result_val;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Sphere_CombatMathUtilities_Box
-
-// @f4 0x1409b24e0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Sphere_CombatMathUtilities_Capsule {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
-float CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
-
-// src: reasoned name (one instance of a shape-test template). True when the sphere and the capsule overlap.
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_Sphere_CombatMathUtilities_Capsule(SphereShape* sphere, CapsuleShape* capsule)
-{
-    float radius = capsule->radius + sphere->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_LineSegment_NiPoint3(capsule->segment, sphere->center) <= radius * radius;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Sphere_CombatMathUtilities_Capsule
-
-// @f4 0x1409b2520
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Sphere_CombatMathUtilities_Cone {
-extern "C" {
-    float CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_Cone_NiPoint3(void* param1, void* param2);
-}
-
-struct TargetObject {
-    uint8_t unk_0[16];
-    float unk_10;
-};
-
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_Sphere_CombatMathUtilities_Cone(TargetObject* self, void* param2) {
-    float result_val = CombatMathUtilities_CalculateDistanceSquared_CombatMathUtilities_Cone_NiPoint3(param2, (uint8_t*)self + 4);
-    float self_val = self->unk_10;
-    return (self_val * self_val) >= result_val;
-}
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Sphere_CombatMathUtilities_Cone
-
-// @f4 0x1409b25c0
-namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Clear {
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
-// up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
-// points at a heap block.
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;  // 00
-    uint32_t pad04;            // 04
-    union {
-        void* heapData;      // 08
-        char inlineData[N];  // 08
-    };
-};
-
-// A small array keeping up to 0x30 bytes inline (count after the inline space).
-struct SmallArray30 : public BSTSmallArrayHeapAllocator<0x30>, public BSTArrayBase {
-};
-
-void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);  // frees the heap block of a small array
-
-// src: reasoned name (BSTSmallArray<T>::clear, one instance of the template, written out as a free function; the
-// items need no destructor). Empties the array, freeing the heap block when asked to.
-void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Clear(SmallArray30* array, bool freeMemory)
-{
-    void* data = (array->capacityAndFlag & 0x80000000) ? array->inlineData : array->heapData;
-    if (data) {
-        if (freeMemory) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(array);
-        }
-        array->size = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Clear
-
-// @f4 0x1409b2600
-namespace ns_CombatMathUtilities_ShapeCollection_Clear {
-// src: reasoned name. A small array of items kept inline when the top bit of its capacity word is set, with its count
-// at +0x148.
-struct ClearedInlineArray148 {
-    uint32_t capacityAndFlag;  // 000
-    uint32_t pad004;           // 004
-    union {
-        void* heapItems;         // 008
-        char inlineItems[0x140]; // 008
-    };
-    uint32_t count;            // 148
-};
-
-void BSTSmallArrayHeapAllocatorCore_Deallocate(ClearedInlineArray148* array);  // frees the items
-
-// src: reasoned name (one instance of a clear template). Frees the items, when there are any, and empties the array.
-void CombatMathUtilities_ShapeCollection_Clear(ClearedInlineArray148* array)
-{
-    void* items = (array->capacityAndFlag & 0x80000000) ? array->inlineItems : array->heapItems;
-    if (items) {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(array);
-        array->count = 0;
-    }
-}
-}   // namespace ns_CombatMathUtilities_ShapeCollection_Clear
-
-// @f4 0x1409b2a20
-namespace ns_ActorState_IsAttackingFromCover {
-struct Object;
-
-struct Object
-{
-	char pad00[0xc];
-	unsigned int uc;
-};
-
-unsigned char ActorState_IsAttackingFromCover(Object* apThis)
-{
-	unsigned int v0 = apThis->uc;
-	unsigned int v1 = ((v0 >> 0xb) & 7) - 2;
-	if ((v1) <= 3)
-	{
-	if (!((((v0 >> 0xe) & 0xf) - 6) & 0xfffffffd))
-	{
-	return 1;
-	}
-	}
-	return 0;
-}
-}   // namespace ns_ActorState_IsAttackingFromCover
-
-// @f4 0x1409b2a50
-namespace ns_ActorState_IsInEdgeCover {
-// src: reasoned name. The fields this function touches.
-struct Record {
-    char unk0[0xc];
-    uint32_t bits;  // c
-};
-
-// src: reasoned name. Whether the 3-bit field at bits 11-13 is 4 or 5.
-bool ActorState_IsInEdgeCover(const Record* record)
-{
-    return ((record->bits >> 11) & 7) - 4 <= 1;
-}
-}   // namespace ns_ActorState_IsInEdgeCover
-
-// @f4 0x1409b2a70
-namespace ns_BSTArray_MoveItems_CombatMathUtilities {
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
-// up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
-// points at a heap block.
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;  // 00
-    uint32_t pad04;            // 04
-    union {
-        void* heapData;      // 08
-        char inlineData[N];  // 08
-    };
-};
-
-// A small array keeping up to 0x140 bytes inline (count after the inline space).
-struct SmallArray140 : public BSTSmallArrayHeapAllocator<0x140>, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTSmallArray<T>::MoveItems, one instance of the template). Moves count 0xa0-byte items
-// from srcIndex to destIndex within the array's storage (inline or heap).
-void BSTArray_MoveItems_CombatMathUtilities(SmallArray140* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    void* data = (array->capacityAndFlag & 0x80000000) ? static_cast<void*>(array->inlineData) : array->heapData;
-    array->MoveItems(data, destIndex, srcIndex, count, 0xa0);
-}
-}   // namespace ns_BSTArray_MoveItems_CombatMathUtilities
-
-// @f4 0x1409b2ab0
-namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_MoveItems {
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
-// up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
-// points at a heap block.
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;  // 00
-    uint32_t pad04;            // 04
-    union {
-        void* heapData;      // 08
-        char inlineData[N];  // 08
-    };
-};
-
-// A small array keeping up to 0x30 bytes inline (count after the inline space).
-struct SmallArray30 : public BSTSmallArrayHeapAllocator<0x30>, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTSmallArray<T>::MoveItems, one instance of the template). Moves count 0xc-byte items
-// from srcIndex to destIndex within the array's storage (inline or heap).
-void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_MoveItems(SmallArray30* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    void* data = (array->capacityAndFlag & 0x80000000) ? static_cast<void*>(array->inlineData) : array->heapData;
-    array->MoveItems(data, destIndex, srcIndex, count, 0xc);
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_MoveItems
-
-// @f4 0x1409b32d0
-namespace ns_BSTArray_Remove_CombatMathUtilities {
-// An element of 0xA0 bytes, opaque here.
-struct SmallArrayItemA0
-{
-    char bytes[0xA0];
-};
-
-// A BSTSmallArray of 0xA0-byte items with a 0x140-byte inline buffer (the capacity's high bit marks inline storage).
-// src: reasoned name (BSTSmallArrayHeapAllocator<0x140> is in the RTTI)
-struct BSTSmallArray320ItemA0
-{
-    SmallArrayItemA0* GetData() { return (capacity & 0x80000000) ? inlineItems : heapData; }
-    void RemoveItems(uint32_t index, uint32_t count);
-
-    uint32_t capacity;                         // 000
-    union {
-        SmallArrayItemA0* heapData;            // 008
-        SmallArrayItemA0 inlineItems[2];       // 008
-    };
-    BSTArrayBase base;                         // 148
-};
-
-// src: reasoned name (BSTArray::RemoveItems shape); removes count items starting at index
-void BSTSmallArray320ItemA0::RemoveItems(uint32_t index, uint32_t count)
-{
-    if (count == base.size) {
-        if (GetData())
-            base.size = 0;
-    } else {
-        uint32_t tailCount = base.size - index - count;
-        base.MoveItems(GetData(), index, index + count, tailCount, sizeof(SmallArrayItemA0));
-        base.size -= count;
-    }
-}
-}   // namespace ns_BSTArray_Remove_CombatMathUtilities
-
-// @f4 0x1409b3350
-namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove {
-// src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
-void EraseOrderedInlineRangeOfItemSizeC(uint8_t* fields, uint32_t first, uint32_t count) {
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x38);
-    uint32_t oldCount = entries->size;
-    if (count == oldCount) {
-        void* items = (*reinterpret_cast<const uint32_t*>(fields) & 0x80000000u)
-        ? fields + 8 : *reinterpret_cast<void**>(fields + 8);
-        if (items) {
-            entries->size = 0;
-        }
-        return;
-    }
-    uint32_t remaining = oldCount - first - count;
-    void* items = (*reinterpret_cast<const uint32_t*>(fields) & 0x80000000u)
-        ? fields + 8 : *reinterpret_cast<void**>(fields + 8);
-    entries->MoveItems(items, first, first + count, remaining, 0xc);
-    entries->size -= count;
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove
-
-// @f4 0x1409b38e0
-namespace ns_CombatMathUtilities_Box_TransformPoint {
-// Reference: saved FNV nicollisiontraversals.cpp InverseRotate; target additionally subtracts padded transform translation.
-struct Vector {float x,y,z;Vector(){}Vector(float a,float b,float c):x(a),y(b),z(c){}Vector& operator=(const Vector& b){x=b.x;y=b.y;z=b.z;return *this;}};
-struct Transform {void* field0;void* field8;float m00,m10,m20,field1c,m01,m11,m21,field2c,m02,m12,m22,field3c;Vector translation;Vector CombatMathUtilities_Box_TransformPoint(const Vector&)const;};
-Vector Transform::CombatMathUtilities_Box_TransformPoint(const Vector& input)const{float x=input.x-translation.x;float y=input.y-translation.y;float z=input.z-translation.z;Vector result;result.x=y*m10+m00*x+m20*z;result.y=x*m01+y*m11+m21*z;result.z=m02*x+m12*y+z*m22;return result;}
-}   // namespace ns_CombatMathUtilities_Box_TransformPoint
-
-// @f4 0x1409b3980
-namespace ns_CombatMathUtilities_Box_TransformVector {
-struct Vec3
-{
+struct Vec3 {
     float x;
     float y;
     float z;
-
-    Vec3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
 };
 
-struct Mat3
-{
-    float m[3][4];
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    Vec3 pos;
+};
 
-    Vec3 operator*(const Vec3& v) const
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[52];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Cone_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Cone_2(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Cone
+
+// @f4 0x1409aa440
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_HalfSpace {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Point_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[44];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_HalfSpace_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_HalfSpace_2(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_HalfSpace
+
+// @f4 0x1409aa520
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Sphere {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Point_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[32];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Sphere_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_Sphere(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Sphere_2(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point_Sphere(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Sphere
+
+// @f4 0x1409aa600
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_AABB_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Point_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[24];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_3(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_2(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_3(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_2(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_AABB_2
+
+// @f4 0x1409aa6e0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Box_2 {
+struct NiPoint3
+{
+    NiPoint3() {}
+    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
+    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
+
+    float x;
+    float y;
+    float z;
+};
+
+// A 48-byte location record; bit 1 of the flags byte marks a location given relative to a parent space.
+struct PathLocation
+{
+    bool IsRelative() const { return ((uint32_t)flags >> 1) & 1; }
+
+    uint16_t type;       // +0x00
+    uint8_t space;       // +0x02
+    int8_t flags;        // +0x03
+    uint32_t cellID;     // +0x04
+    uint32_t worldID;    // +0x08
+    float data[6];       // +0x0c
+    NiPoint3 position;   // +0x24
+};
+
+// The parent space a relative location is measured from.
+struct PathSpace
+{
+    char m_pad[0x60];
+    NiPoint3 origin;     // +0x60
+};
+
+struct PathSpaceOwner
+{
+    char m_pad[0x3];
+    int8_t flags;        // +0x03
+    char m_pad2[0xc];
+    PathSpace space;     // +0x10
+
+    bool IsRelative() const { return ((uint32_t)flags >> 1) & 1; }
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_uiShapeType_Point_2;
+void CombatMathUtilities_CheckIntersection_SweptShape_Point_Box_3(const PathLocation* location, const PathSpace* space);
+void CombatMathUtilities_CheckIntersection_SweptShape_Point_Box_2(const PathLocation* location, const PathSpaceOwner* owner);
+
+// src: reasoned name. When both sides are relative, re-expresses the location against the owner's space
+// before handing it on; otherwise passes it through unchanged.
+void ConvertPathLocation(const PathLocation* location, const PathSpaceOwner* owner)
+{
+    if (location->IsRelative() && owner->IsRelative())
     {
-        return Vec3(*(m + 0)[0] * v.x + m[0][1] * v.y + m[0][0x2] * v.z,
-                             *(1 + m)[0] * v.x + m[1][1u] * v.y + m[1][2u] * v.z,
-                             m[2][0] * v.x + m[2][1] * v.y + m[0x2][2] * v.z);
+        NiPoint3 offset = location->position - owner->space.origin;
+        PathLocation local;
+        local.type = 0;
+        local.space = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
+        local.flags = 0;
+        local.cellID = location->cellID;
+        local.worldID = location->worldID;
+        local.data[0] = location->data[0];
+        local.data[1] = location->data[1];
+        local.data[2] = location->data[2];
+        local.data[3] = location->data[3];
+        local.data[4] = location->data[4];
+        local.data[5] = location->data[5];
+        local.position = offset;
+        CombatMathUtilities_CheckIntersection_SweptShape_Point_Box_3(&local, &owner->space);
+    }
+    else
+    {
+        CombatMathUtilities_CheckIntersection_SweptShape_Point_Box_2(location, owner);
+    }
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Box_2
+
+// @f4 0x1409aa7c0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Capsule_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Point_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[32];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_3(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_2(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_3(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_2(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Capsule_2
+
+// @f4 0x1409aa8a0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Cone_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Point_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[36];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone_3(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone_2(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone_3(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone_2(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Cone_2
+
+// @f4 0x1409aa980
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_HalfSpace_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Point_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[28];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace_3(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace_2(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace_3(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace_2(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_HalfSpace_2
+
+// @f4 0x1409aaa60
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Point_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[12];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_3(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_2(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersection_SweptShape_Point_3(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point_2(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_2
+
+// @f4 0x1409aab40
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Sphere_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Point_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[16];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Point_Sphere(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Point_Sphere(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Point_Sphere(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Point_Sphere(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Sphere_2
+
+// @f4 0x1409aac20
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_AABB_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_AABB_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_AABB_3
+
+// @f4 0x1409aac30
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Box_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_Point_Box_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Box_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_Point_Box_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Box_3
+
+// @f4 0x1409aac40
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Capsule_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Capsule_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Capsule_3
+
+// @f4 0x1409aac50
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Cone_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Cone_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Cone_3
+
+// @f4 0x1409aac60
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_HalfSpace_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_HalfSpace_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_HalfSpace_3
+
+// @f4 0x1409aac70
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_Point_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_Point_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_3
+
+// @f4 0x1409aac80
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Sphere_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Point_Sphere();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Sphere_3(void)
+{
+    CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Point_Sphere();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Sphere_3
+
+// @f4 0x1409aac90
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[32];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Sphere(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_2(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere
+
+// @f4 0x1409aad70
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_AABB {
+struct ShapeHeader {
+    uint16_t kind;
+    uint8_t filter;
+    int8_t flags;
+
+    bool HasLocalOrigin() const
+    {
+        return (static_cast<uint8_t>(static_cast<uint32_t>(flags) >> 1) & 1) ? true : false;
     }
 };
 
-struct Box
-{
-    uint8_t pad0[0x10]; // +0x0
-    Mat3 Rotation; // +0x10
+struct Point3 {
+    float x, y, z;
 
-    Vec3 CombatMathUtilities_Box_TransformVector(const Vec3& arVector) const;
-};
-
-Vec3 Box::CombatMathUtilities_Box_TransformVector(const Vec3& arVector) const
-{
-    return Rotation * arVector;
-}
-}   // namespace ns_CombatMathUtilities_Box_TransformVector
-
-// @f4 0x142a72ab0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatMathUtilities {
-extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
-void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatMathUtilities();
-int atexit_atonexit(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatMathUtilities() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatMathUtilities);
-}
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatMathUtilities
-
-// @f4 0x142a72ae0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatMathUtilities {
-void BSReadWriteLock_ctor(void* object);
-extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
-
-void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatMathUtilities()
-{
-    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
-}
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatMathUtilities
-
-// @f4 0x142a72af0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatMathUtilities {
-void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_CombatMathUtilities;
-
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatMathUtilities()
-{
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_CombatMathUtilities);
-}
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatMathUtilities
-
-// @f4 0x142a72b00
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatMathUtilities_2 {
-void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_CombatMathUtilities_2;
-
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatMathUtilities_2()
-{
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_CombatMathUtilities_2);
-}
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatMathUtilities_2
-
-// @f4 0x142a72b10
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatMathUtilities_3 {
-void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_CombatMathUtilities_3;
-
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatMathUtilities_3()
-{
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_CombatMathUtilities_3);
-}
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatMathUtilities_3
-
-// @f4 0x142a72b20
-namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities {
-extern uint32_t uiShapeTypeCounter_CombatMathUtilities;
-extern uint32_t CombatMathUtilities_ShapeT_uiShapeType_13;
-
-void init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities()
-{
-    uint32_t value = uiShapeTypeCounter_CombatMathUtilities;
-    CombatMathUtilities_ShapeT_uiShapeType_13 = value;
-    uiShapeTypeCounter_CombatMathUtilities = value + 1;
-}
-}   // namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities
-
-// @f4 0x142a72b40
-namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_2 {
-extern uint32_t uiShapeTypeCounter_CombatMathUtilities;
-extern uint32_t CombatMathUtilities_ShapeT_uiShapeType_3;
-
-void init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_2()
-{
-    uint32_t value = uiShapeTypeCounter_CombatMathUtilities;
-    CombatMathUtilities_ShapeT_uiShapeType_3 = value;
-    uiShapeTypeCounter_CombatMathUtilities = value + 1;
-}
-}   // namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_2
-
-// @f4 0x142a72b60
-namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_3 {
-extern uint32_t uiShapeTypeCounter_CombatMathUtilities;
-extern uint32_t CombatMathUtilities_ShapeT_uiShapeType_11;
-
-void init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_3()
-{
-    uint32_t value = uiShapeTypeCounter_CombatMathUtilities;
-    CombatMathUtilities_ShapeT_uiShapeType_11 = value;
-    uiShapeTypeCounter_CombatMathUtilities = value + 1;
-}
-}   // namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_3
-
-// @f4 0x142a72b80
-namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_4 {
-// init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_4: hand out the next sequential slot, remembering the previous one.
-// The counter is copied to the "last issued" slot, then advanced and returned.
-extern int32_t uiShapeTypeCounter_CombatMathUtilities;
-extern int32_t CombatMathUtilities_ShapeT_uiShapeType_12;
-
-int32_t init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_4()
-{
-    CombatMathUtilities_ShapeT_uiShapeType_12 = uiShapeTypeCounter_CombatMathUtilities;
-    return ++uiShapeTypeCounter_CombatMathUtilities;
-}
-}   // namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_4
-
-// @f4 0x142a72ba0
-namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_5 {
-extern uint32_t uiShapeTypeCounter_CombatMathUtilities;
-extern uint32_t CombatMathUtilities_ShapeT_uiShapeType_14;
-
-void init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_5()
-{
-    uint32_t value = uiShapeTypeCounter_CombatMathUtilities;
-    CombatMathUtilities_ShapeT_uiShapeType_14 = value;
-    uiShapeTypeCounter_CombatMathUtilities = value + 1;
-}
-}   // namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_5
-
-// @f4 0x142a72bc0
-namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_6 {
-extern uint32_t uiShapeTypeCounter_CombatMathUtilities;
-extern uint32_t CombatMathUtilities_ShapeT_uiShapeType_9;
-
-void init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_6()
-{
-    uint32_t value = uiShapeTypeCounter_CombatMathUtilities;
-    CombatMathUtilities_ShapeT_uiShapeType_9 = value;
-    uiShapeTypeCounter_CombatMathUtilities = value + 1;
-}
-}   // namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_6
-
-// @f4 0x142a72be0
-namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_7 {
-extern uint32_t uiShapeTypeCounter_CombatMathUtilities;
-extern uint32_t CombatMathUtilities_ShapeT_uiShapeType_10;
-
-void init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_7()
-{
-    uint32_t value = uiShapeTypeCounter_CombatMathUtilities;
-    CombatMathUtilities_ShapeT_uiShapeType_10 = value;
-    uiShapeTypeCounter_CombatMathUtilities = value + 1;
-}
-}   // namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_7
-
-// @f4 0x142a72c00
-namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_8 {
-// The next free id.
-extern uint32_t uiShapeTypeCounter_CombatMathUtilities;
-// The id taken here.
-extern uint32_t CombatMathUtilities_ShapeT_uiShapeType_7;
-
-// Start-up step: takes the next free id for this global.
-void init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_8()
-{
-    CombatMathUtilities_ShapeT_uiShapeType_7 = uiShapeTypeCounter_CombatMathUtilities++;
-}
-}   // namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_8
-
-// @f4 0x142a72c20
-namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_9 {
-extern uint32_t uiShapeTypeCounter_CombatMathUtilities;
-extern uint32_t CombatMathUtilities_ShapeT_uiShapeType_4;
-
-void init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_9()
-{
-    uint32_t value = uiShapeTypeCounter_CombatMathUtilities;
-    CombatMathUtilities_ShapeT_uiShapeType_4 = value;
-    uiShapeTypeCounter_CombatMathUtilities = value + 1;
-}
-}   // namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_9
-
-// @f4 0x142a72c40
-namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_10 {
-extern uint32_t uiShapeTypeCounter_CombatMathUtilities;
-extern uint32_t CombatMathUtilities_ShapeT_uiShapeType_5;
-
-void init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_10()
-{
-    uint32_t value = uiShapeTypeCounter_CombatMathUtilities;
-    CombatMathUtilities_ShapeT_uiShapeType_5 = value;
-    uiShapeTypeCounter_CombatMathUtilities = value + 1;
-}
-}   // namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_10
-
-// @f4 0x142a72c60
-namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_11 {
-extern uint32_t uiShapeTypeCounter_CombatMathUtilities;
-extern uint32_t CombatMathUtilities_ShapeT_uiShapeType_2;
-
-void init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_11()
-{
-    uint32_t value = uiShapeTypeCounter_CombatMathUtilities;
-    CombatMathUtilities_ShapeT_uiShapeType_2 = value;
-    uiShapeTypeCounter_CombatMathUtilities = value + 1;
-}
-}   // namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_11
-
-// @f4 0x142a72c80
-namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_12 {
-extern uint32_t uiShapeTypeCounter_CombatMathUtilities;
-extern uint32_t CombatMathUtilities_ShapeT_uiShapeType_8;
-
-void init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_12()
-{
-    uint32_t value = uiShapeTypeCounter_CombatMathUtilities;
-    CombatMathUtilities_ShapeT_uiShapeType_8 = value;
-    uiShapeTypeCounter_CombatMathUtilities = value + 1;
-}
-}   // namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_12
-
-// @f4 0x142a72ca0
-namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_13 {
-extern uint32_t uiShapeTypeCounter_CombatMathUtilities;
-extern uint32_t CombatMathUtilities_ShapeT_uiShapeType_6;
-
-void init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_13()
-{
-    uint32_t value = uiShapeTypeCounter_CombatMathUtilities;
-    CombatMathUtilities_ShapeT_uiShapeType_6 = value;
-    uiShapeTypeCounter_CombatMathUtilities = value + 1;
-}
-}   // namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_13
-
-// @f4 0x142a72cc0
-namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_14 {
-extern uint32_t uiShapeTypeCounter_CombatMathUtilities;
-extern uint32_t CombatMathUtilities_ShapeT_uiShapeType;
-
-void init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_14()
-{
-    uint32_t value = uiShapeTypeCounter_CombatMathUtilities;
-    CombatMathUtilities_ShapeT_uiShapeType = value;
-    uiShapeTypeCounter_CombatMathUtilities = value + 1;
-}
-}   // namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_CombatMathUtilities_14
-
-// @f4 0x142a72ce0
-namespace ns_init_CombatMathUtilities_ShapeT_CombatMathUtilities_AABB_uiShapeType {
-extern uint32_t uiShapeTypeCounter_CombatMathUtilities;
-extern uint32_t CombatMathUtilities_ShapeT_CombatMathUtilities_AABB_uiShapeType;
-
-void init_CombatMathUtilities_ShapeT_CombatMathUtilities_AABB_uiShapeType()
-{
-    uint32_t value = uiShapeTypeCounter_CombatMathUtilities;
-    CombatMathUtilities_ShapeT_CombatMathUtilities_AABB_uiShapeType = value;
-    uiShapeTypeCounter_CombatMathUtilities = value + 1;
-}
-}   // namespace ns_init_CombatMathUtilities_ShapeT_CombatMathUtilities_AABB_uiShapeType
-
-// @f4 0x142a72d00
-namespace ns_init_CombatMathUtilities_ShapeT_CombatMathUtilities_Box_uiShapeType {
-extern uint32_t uiShapeTypeCounter_CombatMathUtilities;
-extern uint32_t CombatMathUtilities_ShapeT_CombatMathUtilities_Box_uiShapeType;
-
-void init_CombatMathUtilities_ShapeT_CombatMathUtilities_Box_uiShapeType()
-{
-    uint32_t value = uiShapeTypeCounter_CombatMathUtilities;
-    CombatMathUtilities_ShapeT_CombatMathUtilities_Box_uiShapeType = value;
-    uiShapeTypeCounter_CombatMathUtilities = value + 1;
-}
-}   // namespace ns_init_CombatMathUtilities_ShapeT_CombatMathUtilities_Box_uiShapeType
-
-// @f4 0x142a72d20
-namespace ns_init_CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType {
-extern uint32_t uiShapeTypeCounter_CombatMathUtilities;
-extern uint32_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
-
-void init_CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType()
-{
-    uint32_t value = uiShapeTypeCounter_CombatMathUtilities;
-    CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType = value;
-    uiShapeTypeCounter_CombatMathUtilities = value + 1;
-}
-}   // namespace ns_init_CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType
-
-// @f4 0x142a72d40
-namespace ns_init_CombatMathUtilities_ShapeT_CombatMathUtilities_Cone_uiShapeType {
-extern uint32_t uiShapeTypeCounter_CombatMathUtilities;
-extern uint32_t CombatMathUtilities_ShapeT_CombatMathUtilities_Cone_uiShapeType;
-
-void init_CombatMathUtilities_ShapeT_CombatMathUtilities_Cone_uiShapeType()
-{
-    uint32_t value = uiShapeTypeCounter_CombatMathUtilities;
-    CombatMathUtilities_ShapeT_CombatMathUtilities_Cone_uiShapeType = value;
-    uiShapeTypeCounter_CombatMathUtilities = value + 1;
-}
-}   // namespace ns_init_CombatMathUtilities_ShapeT_CombatMathUtilities_Cone_uiShapeType
-
-// @f4 0x142a72d60
-namespace ns_init_CombatMathUtilities_ShapeT_CombatMathUtilities_HalfSpace_uiShapeType {
-extern uint32_t uiShapeTypeCounter_CombatMathUtilities;
-extern uint32_t CombatMathUtilities_ShapeT_CombatMathUtilities_HalfSpace_uiShapeType;
-
-void init_CombatMathUtilities_ShapeT_CombatMathUtilities_HalfSpace_uiShapeType()
-{
-    uint32_t value = uiShapeTypeCounter_CombatMathUtilities;
-    CombatMathUtilities_ShapeT_CombatMathUtilities_HalfSpace_uiShapeType = value;
-    uiShapeTypeCounter_CombatMathUtilities = value + 1;
-}
-}   // namespace ns_init_CombatMathUtilities_ShapeT_CombatMathUtilities_HalfSpace_uiShapeType
-
-// @f4 0x142a72d80
-namespace ns_init_CombatMathUtilities_ShapeT_CombatMathUtilities_Point_uiShapeType {
-extern uint32_t uiShapeTypeCounter_CombatMathUtilities;
-extern uint32_t CombatMathUtilities_ShapeT_CombatMathUtilities_Point_uiShapeType;
-
-void init_CombatMathUtilities_ShapeT_CombatMathUtilities_Point_uiShapeType()
-{
-    uint32_t value = uiShapeTypeCounter_CombatMathUtilities;
-    CombatMathUtilities_ShapeT_CombatMathUtilities_Point_uiShapeType = value;
-    uiShapeTypeCounter_CombatMathUtilities = value + 1;
-}
-}   // namespace ns_init_CombatMathUtilities_ShapeT_CombatMathUtilities_Point_uiShapeType
-
-// @f4 0x142a72da0
-namespace ns_init_CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType {
-extern uint32_t uiShapeTypeCounter_CombatMathUtilities;
-extern uint32_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
-
-void init_CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType()
-{
-    uint32_t value = uiShapeTypeCounter_CombatMathUtilities;
-    CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType = value;
-    uiShapeTypeCounter_CombatMathUtilities = value + 1;
-}
-}   // namespace ns_init_CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType
-
-// @f4 0x142a72dc0
-namespace ns_init_DEG_15_CombatMathUtilities {
-extern float DEG_1_CombatMathUtilities;
-extern float real_41700000;
-extern float DEG_15_CombatMathUtilities;
-
-void init_DEG_15_CombatMathUtilities()
-{
-	DEG_15_CombatMathUtilities = real_41700000 * DEG_1_CombatMathUtilities;
-}
-}   // namespace ns_init_DEG_15_CombatMathUtilities
-
-// @f4 0x142a72de0
-namespace ns_init_DEG_1_CombatMathUtilities {
-extern float DEG_TO_RAD_CombatMathUtilities;
-extern float DEG_1_CombatMathUtilities;
-
-void init_DEG_1_CombatMathUtilities()
-{
-    DEG_1_CombatMathUtilities = DEG_TO_RAD_CombatMathUtilities;
-}
-}   // namespace ns_init_DEG_1_CombatMathUtilities
-
-// @f4 0x142a72e00
-namespace ns_init_DEG_360_CombatMathUtilities {
-extern float DEG_1_CombatMathUtilities;
-extern float real_43b40000;
-extern float DEG_360_CombatMathUtilities;
-
-void init_DEG_360_CombatMathUtilities()
-{
-	DEG_360_CombatMathUtilities = real_43b40000 * DEG_1_CombatMathUtilities;
-}
-}   // namespace ns_init_DEG_360_CombatMathUtilities
-
-// @f4 0x142a72e20
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatMathUtilities {
-extern unsigned char EmptyIdentifierSC_CombatMathUtilities[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
-
-void init_SubgraphDataUtils_EmptyIdentifierSC_CombatMathUtilities()
-{
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_CombatMathUtilities, 0);
-}
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatMathUtilities
-
-// @f4 0x142a72e30
-namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatMathUtilities {
-extern float fHk2BSScaleSC_CombatMathUtilities;
-extern float fBS2HkScaleSC_CombatMathUtilities;
-
-float init_bhkConvert_fBS2HkScaleSC_CombatMathUtilities()
-{
-    fBS2HkScaleSC_CombatMathUtilities = 1.0f / fHk2BSScaleSC_CombatMathUtilities;
-    return 1.0f / fHk2BSScaleSC_CombatMathUtilities;
-}
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatMathUtilities
-
-// @f4 0x142a72e50
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatMathUtilities {
-extern float DEG_15_CombatMathUtilities;
-extern float fMaxAngleToConsiderForwardC_CombatMathUtilities;
-
-void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatMathUtilities()
-{
-    fMaxAngleToConsiderForwardC_CombatMathUtilities = DEG_15_CombatMathUtilities;
-}
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatMathUtilities
-
-// @f4 0x142a72e70
-namespace ns_init_Movement_Constants_fSmallAngleS_CombatMathUtilities {
-extern float DEG_1_CombatMathUtilities;
-extern float fSmallAngleS_CombatMathUtilities;
-
-void init_Movement_Constants_fSmallAngleS_CombatMathUtilities()
-{
-    fSmallAngleS_CombatMathUtilities = DEG_1_CombatMathUtilities;
-}
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatMathUtilities
-
-// @f4 0x142a72e90
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatMathUtilities {
-extern float DEG_1_CombatMathUtilities;
-extern float fSmallAngleSpeedS_CombatMathUtilities;
-
-void init_Movement_Constants_fSmallAngleSpeedS_CombatMathUtilities()
-{
-    fSmallAngleSpeedS_CombatMathUtilities = DEG_1_CombatMathUtilities;
-}
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatMathUtilities
-
-// @f4 0x142a72eb0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatMathUtilities {
-extern float fBS2HkScaleSC_CombatMathUtilities;
-extern float vBS2HkScaleSC_CombatMathUtilities;
-extern float vBS2HkScaleSC_m128_f32_1_CombatMathUtilities;
-extern float vBS2HkScaleSC_m128_f32_2_CombatMathUtilities;
-
-void init_bhkConvert_vBS2HkScaleSC_CombatMathUtilities()
-{
-	vBS2HkScaleSC_CombatMathUtilities = fBS2HkScaleSC_CombatMathUtilities;
-	vBS2HkScaleSC_m128_f32_1_CombatMathUtilities = fBS2HkScaleSC_CombatMathUtilities;
-	vBS2HkScaleSC_m128_f32_2_CombatMathUtilities = fBS2HkScaleSC_CombatMathUtilities;
-}
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatMathUtilities
-
-// @f4 0x142a72ee0
-namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatMathUtilities {
-extern float fHk2BSScaleSC_CombatMathUtilities;
-extern float vHk2BSScaleSC_CombatMathUtilities;
-extern float vHk2BSScaleSC_m128_f32_1_CombatMathUtilities;
-extern float vHk2BSScaleSC_m128_f32_2_CombatMathUtilities;
-
-void init_bhkConvert_vHk2BSScaleSC_CombatMathUtilities()
-{
-	vHk2BSScaleSC_CombatMathUtilities = fHk2BSScaleSC_CombatMathUtilities;
-	vHk2BSScaleSC_m128_f32_1_CombatMathUtilities = fHk2BSScaleSC_CombatMathUtilities;
-	vHk2BSScaleSC_m128_f32_2_CombatMathUtilities = fHk2BSScaleSC_CombatMathUtilities;
-}
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatMathUtilities
-
-// @f4 0x142bc5c10
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatMathUtilities {
-// Handle-referenced object: the low 10 bits of the count are the reference count; slot 1 deletes it.
-class HandleObject
-{
-public:
-    virtual ~HandleObject();
-    virtual void DeleteThis();
-
-    volatile long handleRefCount;  // 0x08
-};
-
-// One slot of the global handle table: the object and its handle bookkeeping.
-struct HandleEntry
-{
-    HandleObject* object;
-    uint64_t bits;  // 0x08
-
-    ~HandleEntry()
+    Point3 operator-(const Point3& other) const
     {
-        HandleObject* held = object;
-        if (held && (_InterlockedDecrement(&held->handleRefCount) & 0x3ff) == 0)
-            held->DeleteThis();
+        Point3 difference = { x - other.x, y - other.y, z - other.z };
+        return difference;
     }
 };
 
-extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
+struct SourcePayload {
+    uint32_t shapeId;
+    uint32_t materialId;
+    float radius;
+    Point3 axis;
+    Point3 extent;
+    Point3 origin;
+};
 
-// Exit-time destructor of the global handle table, last entry first.
-void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatMathUtilities()
+struct SourceShape {
+    ShapeHeader header;
+    SourcePayload payload;
+};
+
+struct TargetPayload {
+    uint32_t geometryTag;
+    Point3 lower;
+    Point3 upper;
+    Point3 orientation;
+    float extentX;
+    Point3 origin;
+};
+
+struct TargetShape {
+    ShapeHeader header;
+    TargetPayload payload;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
+bool CombatMathUtilities_CheckIntersection_SweptShape_Sphere_AABB(const SourceShape*, const TargetShape*);
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_AABB_2(const SourceShape*, const TargetPayload*);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_AABB(const SourceShape* first, const TargetShape* second)
 {
-    int remaining = 0x200000 - 1;
-    HandleEntry* entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + 0x200000;
-    for (; remaining >= 0; --remaining)
-    {
-        --entry;
-        entry->~HandleEntry();
+    if (first->header.HasLocalOrigin() && second->header.HasLocalOrigin()) {
+        const TargetPayload& relativeTo = second->payload;
+        const SourcePayload& source = first->payload;
+        const Point3 relativeOrigin = source.origin - relativeTo.origin;
+        SourceShape local = {
+            { 0, CombatMathUtilities_ShapeT_uiShapeType_Sphere_2, 0 },
+            {
+                source.shapeId, source.materialId, source.radius,
+                { source.axis.x, source.axis.y, source.axis.z },
+                { source.extent.x, source.extent.y, source.extent.z },
+                { relativeOrigin.x, relativeOrigin.y, relativeOrigin.z }
+            }
+        };
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_AABB_2(&local, &relativeTo);
     }
+
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_AABB(first, second);
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatMathUtilities
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_AABB
 
-// @f4 0x142bc5c70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatMathUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// @f4 0x1409aae50
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Box {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatMathUtilities()
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[124];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    uint8_t pad04[12];
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Box_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Box(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Box_2(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Box(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Box
+
+// @f4 0x1409aaf40
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Capsule {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[48];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Capsule_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Capsule(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Capsule_2(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Capsule(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Capsule
+
+// @f4 0x1409ab020
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Cone {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[52];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Cone_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Cone(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Cone_2(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Cone(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Cone
+
+// @f4 0x1409ab100
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_HalfSpace {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[44];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_HalfSpace_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Sphere_HalfSpace(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_HalfSpace_2(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_HalfSpace(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_HalfSpace
+
+// @f4 0x1409ab1e0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Point {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[28];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Point_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Point(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Point_2(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Point(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Point
+
+// @f4 0x1409ab2c0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_AABB_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[24];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Sphere_AABB_3(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Sphere_AABB_2(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_AABB_3(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_AABB_2(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_AABB_2
+
+// @f4 0x1409ab3a0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Box_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[92];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    uint8_t pad04[12];
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Box_3(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Box_2(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Box_3(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Box_2(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Box_2
+
+// @f4 0x1409ab480
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Capsule_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[32];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Capsule_3(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Capsule_2(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Capsule_3(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Capsule_2(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Capsule_2
+
+// @f4 0x1409ab560
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Cone_2 {
+struct ShapeHeader {
+    uint16_t kind;
+    uint8_t filter;
+    int8_t flags;
+
+    bool HasLocalOrigin() const
+    {
+        return (static_cast<uint8_t>(static_cast<uint32_t>(flags) >> 1) & 1) ? true : false;
+    }
+};
+
+struct Point3 {
+    float x, y, z;
+
+    Point3 operator-(const Point3& other) const
+    {
+        Point3 difference = { x - other.x, y - other.y, z - other.z };
+        return difference;
+    }
+};
+
+struct SourcePayload {
+    uint32_t shapeId;
+    uint32_t materialId;
+    float radius;
+    Point3 axis;
+    Point3 extent;
+    Point3 origin;
+};
+
+struct SourceShape {
+    ShapeHeader header;
+    SourcePayload payload;
+};
+
+struct TargetPayload {
+    uint32_t geometryTag;
+    Point3 lower;
+    Point3 upper;
+    Point3 orientation;
+    Point3 origin;
+};
+
+struct TargetShape {
+    ShapeHeader header;
+    TargetPayload payload;
+};
+
+extern uint8_t CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
+bool CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Cone_2(const SourceShape*, const TargetShape*);
+bool CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Cone_3(const SourceShape*, const TargetPayload*);
+
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Cone_2(const SourceShape* first, const TargetShape* second)
 {
+    if (first->header.HasLocalOrigin() && second->header.HasLocalOrigin()) {
+        const TargetPayload& relativeTo = second->payload;
+        const SourcePayload& source = first->payload;
+        const Point3 relativeOrigin = source.origin - relativeTo.origin;
+        SourceShape local = {
+            { 0, CombatMathUtilities_ShapeT_uiShapeType_Sphere_2, 0 },
+            {
+                source.shapeId, source.materialId, source.radius,
+                { source.axis.x, source.axis.y, source.axis.z },
+                { source.extent.x, source.extent.y, source.extent.z },
+                { relativeOrigin.x, relativeOrigin.y, relativeOrigin.z }
+            }
+        };
+        return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Cone_3(&local, &relativeTo);
+    }
+
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Cone_2(first, second);
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatMathUtilities
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Cone_2
 
-// @f4 0x142bc5c80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatMathUtilities_2 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// @f4 0x1409ab640
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_HalfSpace_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatMathUtilities_2()
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[28];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Sphere_HalfSpace_3(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Sphere_HalfSpace_2(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_HalfSpace_3(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_HalfSpace_2(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_HalfSpace_2
+
+// @f4 0x1409ab720
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Point_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[12];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Point_3(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Point_2(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Point_3(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Point_2(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Point_2
+
+// @f4 0x1409ab800
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_2 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[16];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    uint32_t u08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Sphere(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f0c = a->inner.f0c;
+        float f10 = a->inner.f10;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
+        q.u04 = a->inner.u04;
+        q.u08 = a->inner.u08;
+        q.f0c = f0c;
+        q.f10 = f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.f20 = a->inner.f20;
+        q.f24 = a->inner.f24;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Sphere(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_2
+
+// @f4 0x1409ab8e0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_AABB_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_Sphere_AABB_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_AABB_3(void)
 {
+    CombatMathUtilities_CheckIntersection_SweptShape_Sphere_AABB_3();
+    return;
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatMathUtilities_2
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_AABB_3
 
-// @f4 0x142bc5c90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatMathUtilities_3 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// @f4 0x1409ab8f0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Box_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Box_3();
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatMathUtilities_3()
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Box_3(void)
 {
+    CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Box_3();
+    return;
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatMathUtilities_3
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Box_3
+
+// @f4 0x1409ab900
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Capsule_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Capsule_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Capsule_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Capsule_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Capsule_3
+
+// @f4 0x1409ab910
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Cone_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Cone_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Cone_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Cone_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Cone_3
+
+// @f4 0x1409ab920
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_HalfSpace_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_Sphere_HalfSpace_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_HalfSpace_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_Sphere_HalfSpace_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_HalfSpace_3
+
+// @f4 0x1409ab930
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Point_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Point_3();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Point_3(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Point_3();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Point_3
+
+// @f4 0x1409ab940
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_3 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Sphere();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_3(void)
+{
+    CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Sphere();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_3
+
+// @f4 0x1409ab950
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_4 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[24];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_6(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_4(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f08 = a->inner.f08;
+        float f0c = a->inner.f0c;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
+        q.u04 = a->inner.u04;
+        q.f08 = f08;
+        q.f0c = f0c;
+        q.f10 = a->inner.f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_6(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_4(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_4
+
+// @f4 0x1409aba20
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_5 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[40];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_4(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_5(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f08 = a->inner.f08;
+        float f0c = a->inner.f0c;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
+        q.u04 = a->inner.u04;
+        q.f08 = f08;
+        q.f0c = f0c;
+        q.f10 = a->inner.f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_4(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_5(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_5
+
+// @f4 0x1409abaf0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_4 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[124];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    uint8_t pad04[12];
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_5(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_4(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f08 = a->inner.f08;
+        float f0c = a->inner.f0c;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
+        q.u04 = a->inner.u04;
+        q.f08 = f08;
+        q.f0c = f0c;
+        q.f10 = a->inner.f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_5(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_4(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_4
+
+// @f4 0x1409abbd0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule_4 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[48];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule_5(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_4(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f08 = a->inner.f08;
+        float f0c = a->inner.f0c;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
+        q.u04 = a->inner.u04;
+        q.f08 = f08;
+        q.f0c = f0c;
+        q.f10 = a->inner.f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule_5(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_4(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule_4
+
+// @f4 0x1409abca0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone_4 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[52];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone_5(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_4(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f08 = a->inner.f08;
+        float f0c = a->inner.f0c;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
+        q.u04 = a->inner.u04;
+        q.f08 = f08;
+        q.f0c = f0c;
+        q.f10 = a->inner.f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone_5(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_4(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone_4
+
+// @f4 0x1409abd70
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace_4 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[44];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace_5(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_4(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f08 = a->inner.f08;
+        float f0c = a->inner.f0c;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
+        q.u04 = a->inner.u04;
+        q.f08 = f08;
+        q.f0c = f0c;
+        q.f10 = a->inner.f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace_5(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_4(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace_4
+
+// @f4 0x1409abe40
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point_4 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[28];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point_5(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_4(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f08 = a->inner.f08;
+        float f0c = a->inner.f0c;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
+        q.u04 = a->inner.u04;
+        q.f08 = f08;
+        q.f0c = f0c;
+        q.f10 = a->inner.f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point_5(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_4(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point_4
+
+// @f4 0x1409abf10
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Sphere_4 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[32];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Sphere_5(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_Sphere_2(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f08 = a->inner.f08;
+        float f0c = a->inner.f0c;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
+        q.u04 = a->inner.u04;
+        q.f08 = f08;
+        q.f0c = f0c;
+        q.f10 = a->inner.f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Sphere_5(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Sphere_2(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Sphere_4
+
+// @f4 0x1409abfe0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_5 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[92];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    uint8_t pad04[12];
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_6(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_5(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f08 = a->inner.f08;
+        float f0c = a->inner.f0c;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
+        q.u04 = a->inner.u04;
+        q.f08 = f08;
+        q.f0c = f0c;
+        q.f10 = a->inner.f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_6(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_5(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_5
+
+// @f4 0x1409ac0b0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule_5 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[32];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_6(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_5(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f08 = a->inner.f08;
+        float f0c = a->inner.f0c;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
+        q.u04 = a->inner.u04;
+        q.f08 = f08;
+        q.f0c = f0c;
+        q.f10 = a->inner.f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_6(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_5(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule_5
+
+// @f4 0x1409ac180
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone_5 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[36];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_6(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_5(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f08 = a->inner.f08;
+        float f0c = a->inner.f0c;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
+        q.u04 = a->inner.u04;
+        q.f08 = f08;
+        q.f0c = f0c;
+        q.f10 = a->inner.f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_6(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_5(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone_5
+
+// @f4 0x1409ac250
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace_5 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[28];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_6(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_5(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f08 = a->inner.f08;
+        float f0c = a->inner.f0c;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
+        q.u04 = a->inner.u04;
+        q.f08 = f08;
+        q.f0c = f0c;
+        q.f10 = a->inner.f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_6(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_5(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace_5
+
+// @f4 0x1409ac320
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point_5 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[12];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_6(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_5(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f08 = a->inner.f08;
+        float f0c = a->inner.f0c;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
+        q.u04 = a->inner.u04;
+        q.f08 = f08;
+        q.f0c = f0c;
+        q.f10 = a->inner.f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_6(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_5(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point_5
+
+// @f4 0x1409ac3f0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Sphere_5 {
+extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB;
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct InnerA {
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+struct InnerB {
+    uint32_t u00;
+    uint8_t pad04[16];
+    Vec3 pos;
+};
+
+struct ShapeA {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerA inner;
+};
+
+struct ShapeB {
+    uint8_t pad00[3];
+    int8_t flags;
+    InnerB inner;
+};
+
+struct Query {
+    uint16_t u00;
+    uint8_t u02;
+    uint8_t u03;
+    uint32_t u04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Vec3 pos;
+};
+
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_AABB_Sphere_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_AABB_Sphere_2(const ShapeA* a, const ShapeB* b);
+
+inline bool IsPairFlagSet(int8_t f) {
+    return ((uint32_t)(int32_t)f >> 1) & 1;
+}
+
+// Dispatches a relative-offset shape query when both operands carry the fast-path bit.
+// src: reasoned name
+uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
+    if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
+        float f08 = a->inner.f08;
+        float f0c = a->inner.f0c;
+        Vec3 diff;
+        diff.x = a->inner.pos.x - b->inner.pos.x;
+        diff.y = a->inner.pos.y - b->inner.pos.y;
+        diff.z = a->inner.pos.z - b->inner.pos.z;
+        Query q;
+        q.u03 = 0;
+        q.u00 = 0;
+        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_AABB;
+        q.u04 = a->inner.u04;
+        q.f08 = f08;
+        q.f0c = f0c;
+        q.f10 = a->inner.f10;
+        q.f14 = a->inner.f14;
+        q.f18 = a->inner.f18;
+        q.f1c = a->inner.f1c;
+        q.pos.x = diff.x;
+        q.pos.y = diff.y;
+        q.pos.z = diff.z;
+        return CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_AABB_Sphere_2(&q, &b->inner);
+    }
+    return CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_AABB_Sphere_2(a, b);
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Sphere_5
+
+// @f4 0x1409ac4c0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_6 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_AABB_6();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_6(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_AABB_6();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_6
+
+// @f4 0x1409ac4d0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_6 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_6();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_6(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_6();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_6
+
+// @f4 0x1409ac4e0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule_6 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_6();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule_6(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_6();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Capsule_6
+
+// @f4 0x1409ac4f0
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone_6 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_6();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone_6(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_6();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Cone_6
+
+// @f4 0x1409ac500
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace_6 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_6();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace_6(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_6();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_HalfSpace_6
+
+// @f4 0x1409ac510
+namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point_6 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_6();
+
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point_6(void)
+{
+    CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_6();
+    return;
+}
+}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point_6

@@ -145,7 +145,7 @@ struct TutorialEvents {
   char eventSources[0x120];
   BSTEventSource<TutorialEvent> tutorial;
 };
-extern TutorialEvents *BSTSingletonSDMBase_pinstanceS_26;
+extern TutorialEvents *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern float fRobotExpBase_uValue_str, fRobotExpMult_uValue_str, fRobotExpMax_uValue_str;
 namespace BGSMod {
 namespace Attachment {
@@ -313,7 +313,7 @@ void RobotModMenu::BuildConfirmed(bool __formal) {
     if (sprobot.m_pObject)
       sprobot.m_pObject->AddChange(static_cast<int>(0x80000000u));
     methods()->Refresh(this, false);
-    BSTEventSource_TutorialEvent_Notify(&BSTSingletonSDMBase_pinstanceS_26->tutorial, TutorialEvent(BSFixedString("ModdingSuccess")));
+    BSTEventSource_TutorialEvent_Notify(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->tutorial, TutorialEvent(BSFixedString("ModdingSuccess")));
     TESFurniture *bench;
     if (spWorkbenchRef.m_pObject &&
         spWorkbenchRef.m_pObject->data.pObjectReference->cFormType == 42)

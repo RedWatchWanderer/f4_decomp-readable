@@ -39,7 +39,7 @@ public:
 extern BSIMusicType *pCurrent_2;
 extern BSIMusicType NoMusicType;
 extern BSSpinLock MusicLock;
-extern unsigned BSTBinaryHeap_MoveDown_BSMusicManager(void *, unsigned);
+extern unsigned BSTBinaryHeap_MoveDown_BSIMusicType(void *, unsigned);
 struct MusicHeap {
   BSTArrayHeapAllocator allocator;
   BSTArrayBase count;
@@ -53,7 +53,7 @@ struct MusicHeap {
       item = last;
       last = tmp;
       --count.size;
-      BSTBinaryHeap_MoveDown_BSMusicManager(this, i);
+      BSTBinaryHeap_MoveDown_BSIMusicType(this, i);
     }
   }
   BSIMusicType **Items() const {

@@ -6,7 +6,7 @@
 #include <intrin.h>
 
 // @f4 0x142556ee0
-namespace ns_BSTArray_Add_BSPathingLocation_BSPathingSearchRayCast {
+namespace ns_BSTArray_Add_BSPathingNode_576 {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<576> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -29,7 +29,7 @@ class BSPathingCell;
 class MovementMessage;
 
 // The zero point (NiPoint3::ZERO).
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 // A place on the navmeshes.  src: PC_PDB_2019 BSPathingLocation (layout), f4decomp_symbols.json (constructor, destructor)
 class BSPathingLocation {
@@ -70,10 +70,10 @@ public:
         return pData;
     }
 
-    void ConstructItem(uint32_t index, BSPathingLocation a0) { new (&GetData()[index]) BSPathingNode(a0, NiPoint3_ZERO_2); }
+    void ConstructItem(uint32_t index, BSPathingLocation a0) { new (&GetData()[index]) BSPathingNode(a0, NiPoint3_ZERO); }
 
     // BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576> >::Add<BSPathingLocation>  src: PC_PDB_2019 0x142556ee0
-    uint32_t BSTArray_Add_BSPathingLocation_BSPathingSearchRayCast(BSPathingLocation aP0);
+    uint32_t BSTArray_Add_BSPathingNode_576(BSPathingLocation aP0);
 
     BSTSmallArrayHeapAllocatorCore allocator;
     union {
@@ -84,7 +84,7 @@ public:
 };
 
 // Adds a node at aP0.
-uint32_t Unknown_Array::BSTArray_Add_BSPathingLocation_BSPathingSearchRayCast(BSPathingLocation aP0)
+uint32_t Unknown_Array::BSTArray_Add_BSPathingNode_576(BSPathingLocation aP0)
 {
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_vftable;
@@ -96,10 +96,10 @@ uint32_t Unknown_Array::BSTArray_Add_BSPathingLocation_BSPathingSearchRayCast(BS
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSPathingLocation_BSPathingSearchRayCast
+}   // namespace ns_BSTArray_Add_BSPathingNode_576
 
 // @f4 0x142556fb0
-namespace ns_BSTArray_Add_BSPathingSearchRayCast {
+namespace ns_BSTArray_Add_576_MovementMessage {
 class BSPathingLocation {
 public:
     BSPathingLocation(const BSPathingLocation& other);
@@ -189,4 +189,4 @@ unsigned int BSTArray<T, Allocator>::Add(P0 aP0, P1 aP1) {
 }
 
 template unsigned int BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576> >::Add<BSPathingLocation, BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> >(BSPathingLocation, BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount>);
-}   // namespace ns_BSTArray_Add_BSPathingSearchRayCast
+}   // namespace ns_BSTArray_Add_576_MovementMessage

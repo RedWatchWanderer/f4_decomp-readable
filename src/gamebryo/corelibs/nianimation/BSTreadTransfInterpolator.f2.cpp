@@ -4,7 +4,7 @@
 #include <math.h>
 
 // @f4 0x141c4a3b0
-namespace ns_BSTreadTransfInterpolator_Update_float_NiObjectNET_NiQuatTransform {
+namespace ns_BSTreadTransfInterpolator_Update_NiQuatTransform {
 struct NiFloatData // src: PDB 1.10.155
 {
     char pad0[0x10];
@@ -36,7 +36,7 @@ extern const float real_3f800000;
 float __fastcall NiFloatKey_GenInterp(float afTime, void* pkKeys, int eType, unsigned int numKeys, unsigned int* pLastIdx, unsigned char ucSize); // NiFloatKey::GenInterp  // src: PDB 1.10.155
 
 // BSTreadTransfInterpolator::Update  // src: PC_PDB_2019 0x141c4a3b0
-bool __fastcall BSTreadTransfInterpolator_Update_float_NiObjectNET_NiQuatTransform(BSTreadTransfInterpolator* thisPtr, float afTime, void* pTarget, void* pValue)
+bool __fastcall BSTreadTransfInterpolator_Update_NiQuatTransform(BSTreadTransfInterpolator* thisPtr, float afTime, void* pTarget, void* pValue)
 {
     NiFloatData* data = thisPtr->spLerpData;
     unsigned int numKeys = data->m_uiNumKeys;
@@ -69,7 +69,7 @@ bool __fastcall BSTreadTransfInterpolator_Update_float_NiObjectNET_NiQuatTransfo
     thisPtr->m_fLastTime = currentTime;
     return true;
 }
-}   // namespace ns_BSTreadTransfInterpolator_Update_float_NiObjectNET_NiQuatTransform
+}   // namespace ns_BSTreadTransfInterpolator_Update_NiQuatTransform
 
 // @f4 0x142af1e60
 namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSTreadTransfInterpolator {

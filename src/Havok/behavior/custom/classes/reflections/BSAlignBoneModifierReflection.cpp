@@ -77,14 +77,14 @@ namespace ns_init_BSAlignBoneModifierClass {
 extern unsigned char BSAlignBoneModifierEnums[];
 extern unsigned char BSAlignBoneModifier_Default[];
 extern unsigned char BSAlignBoneModifier_Members[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char BSAlignBoneModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, void*, uint32_t, void*, uint32_t, void*, int64_t, int, uint32_t);
 
 void init_BSAlignBoneModifierClass()
 {
-    hkClass_ctor(BSAlignBoneModifierClass, "BSAlignBoneModifier", hkbModifierClass_2, 224, 0, 0, BSAlignBoneModifierEnums, 1, BSAlignBoneModifier_Members, 14, BSAlignBoneModifier_Default, 0, 0, 1);
+    hkClass_ctor(BSAlignBoneModifierClass, "BSAlignBoneModifier", hkbModifierClass, 224, 0, 0, BSAlignBoneModifierEnums, 1, BSAlignBoneModifier_Members, 14, BSAlignBoneModifier_Default, 0, 0, 1);
 }
 }   // namespace ns_init_BSAlignBoneModifierClass
 
@@ -96,8 +96,8 @@ extern void (*BSAlignBoneModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*BSAlignBoneModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSAlignBoneModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSAlignBoneModifierTypeInfo_m_size;
-extern char string_2108[];
-extern char string_2109[];
+extern char str_BSAlignBoneModifier[];
+extern char str_BSAlignBoneModifier_2[];
 void* getVtableBSAlignBoneModifier();
 void finishLoadedObjectBSAlignBoneModifier();
 void cleanupLoadedObjectBSAlignBoneModifier();
@@ -105,8 +105,8 @@ void cleanupLoadedObjectBSAlignBoneModifier();
 void init_BSAlignBoneModifierTypeInfo()
 {
 	void* pResult = getVtableBSAlignBoneModifier();
-	BSAlignBoneModifierTypeInfo = string_2108;
-	BSAlignBoneModifierTypeInfo_m_scopedName = string_2109;
+	BSAlignBoneModifierTypeInfo = str_BSAlignBoneModifier;
+	BSAlignBoneModifierTypeInfo_m_scopedName = str_BSAlignBoneModifier_2;
 	BSAlignBoneModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSAlignBoneModifier;
 	BSAlignBoneModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSAlignBoneModifier;
 	BSAlignBoneModifierTypeInfo_m_vtable = pResult;

@@ -3,6 +3,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include <new>
+#include <stdint.h>
 
 // @f4 0x141dfb220
 namespace ns_hclConvexPlanesShape_staticClass {
@@ -25,14 +26,14 @@ namespace ns_finishLoadedObjecthclConvexPlanesShape {
 extern void* hclConvexPlanesShape_vftable[]; // ??_7hclConvexPlanesShape@@6B@
 
 // src: RTTI (hclConvexPlanesShape, finished in place after loading: the type and the vtable)
-struct hclConvexPlanesShape_141dfb230
+struct LocalHclConvexPlanesShape
 {
     void**   vtable; // 0x00
     uint64_t unk08;
     uint32_t type;   // 0x10
 };
 
-void finishLoadedObjecthclConvexPlanesShape(hclConvexPlanesShape_141dfb230* shape)
+void finishLoadedObjecthclConvexPlanesShape(LocalHclConvexPlanesShape* shape)
 {
     if (shape)
     {
@@ -334,3 +335,43 @@ void hclConvexPlanesShape_getClosestPointVirtual(void)
     return;
 }
 }   // namespace ns_hclConvexPlanesShape_getClosestPointVirtual
+
+// @f4 0x142b0c490
+namespace ns_init_hclConvexPlanesShapeClass {
+extern unsigned char hclConvexPlanesShape_Members[];
+extern unsigned char hclShapeClass[];
+extern unsigned char hclConvexPlanesShapeClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hclConvexPlanesShapeClass()
+{
+    hkClass_ctor(hclConvexPlanesShapeClass, "hclConvexPlanesShape", hclShapeClass, 224, 0, 0, 0, 0, hclConvexPlanesShape_Members, 5, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hclConvexPlanesShapeClass
+
+// @f4 0x142b0c500
+namespace ns_init_hclConvexPlanesShapeTypeInfo {
+extern const void* hclConvexPlanesShapeTypeInfo;
+extern const void* hclConvexPlanesShapeTypeInfo_m_scopedName;
+extern void (*hclConvexPlanesShapeTypeInfo_m_finishLoadedObjectFunction)();
+extern void (*hclConvexPlanesShapeTypeInfo_m_cleanupLoadedObjectFunction)();
+extern void* hclConvexPlanesShapeTypeInfo_m_vtable;
+extern unsigned __int64 hclConvexPlanesShapeTypeInfo_m_size;
+extern char str_hclConvexPlanesShape[];
+extern char str_hclConvexPlanesShape_2[];
+void* getVtablehclConvexPlanesShape();
+void finishLoadedObjecthclConvexPlanesShape();
+void cleanupLoadedObjecthclConvexPlanesShape();
+
+void init_hclConvexPlanesShapeTypeInfo()
+{
+	void* pResult = getVtablehclConvexPlanesShape();
+	hclConvexPlanesShapeTypeInfo = str_hclConvexPlanesShape;
+	hclConvexPlanesShapeTypeInfo_m_scopedName = str_hclConvexPlanesShape_2;
+	hclConvexPlanesShapeTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclConvexPlanesShape;
+	hclConvexPlanesShapeTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclConvexPlanesShape;
+	hclConvexPlanesShapeTypeInfo_m_vtable = pResult;
+	hclConvexPlanesShapeTypeInfo_m_size = 0xe0;
+}
+}   // namespace ns_init_hclConvexPlanesShapeTypeInfo

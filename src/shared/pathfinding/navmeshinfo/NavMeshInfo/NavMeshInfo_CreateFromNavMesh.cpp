@@ -94,7 +94,7 @@ struct NiPoint3 {
     return *this;
   }
 };
-extern NiPoint3 NiPoint3_ZERO_2; // NiPoint3::ZERO
+extern NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO
 
 class BSCompressedNavmeshBounds {
   NiPoint3 BoundingBoxMin, BoundingBoxMax;
@@ -237,13 +237,13 @@ class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {};
 
 extern TESObjectCELL *NavMesh_GetParentCell(const NavMesh *self);
 class Pathing;
-extern bool Pathing_GetPathingCell_Pathfind_2(Pathing *self, TESObjectCELL *apCell, void *aspRetCell);
-extern Pathing *BSTSingletonSDMBase_pinstanceS_3;
+extern bool Pathing_GetPathingCell_TESObjectCELL(Pathing *self, TESObjectCELL *apCell, void *aspRetCell);
+extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
 extern bool BSNavmeshTriangleEdgePortal_IsValid(const BSNavmeshTriangleEdgePortal *self);
-extern const BSNavmeshTriangleDoorPortal *BSNavmesh_GetDoorPortalFromArray_BSNavmesh_2(const BSNavmesh *self, unsigned short aiDoorPortalIndex);
+extern const BSNavmeshTriangleDoorPortal *BSNavmesh_GetDoorPortalFromArray_2(const BSNavmesh *self, unsigned short aiDoorPortalIndex);
 class TESDataHandler;
 extern bool TESDataHandler_IsFormIDCreated(TESDataHandler *self, unsigned aiFormID);
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 struct BSNavmeshInfo {
   unsigned NavMeshID;
@@ -280,8 +280,8 @@ public:
 // src: PC_PDB_2019 0x14074c540
 void NavMeshInfo::CreateFromNavMesh(const NavMesh &arNavmesh) {
   NavMeshID = arNavmesh.formID;
-  Pathing *pathing = BSTSingletonSDMBase_pinstanceS_3;
-  Pathing_GetPathingCell_Pathfind_2(pathing, NavMesh_GetParentCell(&arNavmesh), &spCell);
+  Pathing *pathing = BSTSingletonSDMBase_pinstanceS_Pathing;
+  Pathing_GetPathingCell_TESObjectCELL(pathing, NavMesh_GetParentCell(&arNavmesh), &spCell);
   if (!spCell.ptr)
     return;
   delete[] pAdjacentMeshesA;
@@ -340,7 +340,7 @@ void NavMeshInfo::CreateFromNavMesh(const NavMesh &arNavmesh) {
   unsigned doorCount = arNavmesh.DoorPortals.size;
   BSScrapArray<BSTSmartPointer<BSPathingDoor> > newConnectedDoorsA;
   for (unsigned i = 0; i < doorCount; ++i) {
-    const BSNavmeshTriangleDoorPortal *doorPortal = BSNavmesh_GetDoorPortalFromArray_BSNavmesh_2(&arNavmesh, i);
+    const BSNavmeshTriangleDoorPortal *doorPortal = BSNavmesh_GetDoorPortalFromArray_2(&arNavmesh, i);
     if (doorPortal && doorPortal->spDoor.ptr) {
       if (newConnectedDoorsA.Find(doorPortal->spDoor) == 0xffffffff)
         newConnectedDoorsA.Add(doorPortal->spDoor);
@@ -357,7 +357,7 @@ void NavMeshInfo::CreateFromNavMesh(const NavMesh &arNavmesh) {
     pAdjacentMeshesA = new unsigned[usAdjacentMeshCount];
     memcpy_s(pAdjacentMeshesA, usAdjacentMeshCount * sizeof(unsigned), adjacentMeshes.data, adjacentMeshes.size * sizeof(unsigned));
   }
-  ApproxLocation = NiPoint3_ZERO_2;
+  ApproxLocation = NiPoint3_ZERO;
   unsigned vertexCount = arNavmesh.Vertices.size;
   if (vertexCount) {
     for (unsigned i = 0; i < vertexCount; ++i)
@@ -372,5 +372,5 @@ void NavMeshInfo::CreateFromNavMesh(const NavMesh &arNavmesh) {
   }
   if (count)
     fPreferredPercent = (float)preferredCount / (float)count;
-  SetFlag(0x80, TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_17, NavMeshID));
+  SetFlag(0x80, TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, NavMeshID));
 }

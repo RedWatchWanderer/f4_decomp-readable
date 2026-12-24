@@ -1058,7 +1058,7 @@ GFx::MovieImpl* ASVM::GetMovieImpl() const {
 return pMovieRoot->GetMovieImpl(); } }}}
 namespace Scaleform { namespace GFx { namespace AS3 {
 namespace Instances { namespace fl_events {
-Value Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(Object* v);
+Value Scaleform_GFx_AS3_Value_ctor_Object(Object* v);
 bool EventDispatcher::DispatchSingleEvent(Instances::fl_events::Event* evtObj, bool useCapture)
 {
     if (!pImpl)
@@ -1077,7 +1077,7 @@ bool EventDispatcher::DispatchSingleEvent(Instances::fl_events::Event* evtObj, b
             if (func.IsValidWeakRef())
             {
                 Value _this;
-                Value param = Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(evtObj);
+                Value param = Scaleform_GFx_AS3_Value_ctor_Object(evtObj);
                 Value result;
                 GetVM().ExecuteUnsafe(
                     func.IsWeakRef() ? Value(func, StrongRefValue) : func,
@@ -1115,7 +1115,7 @@ bool EventDispatcher::DispatchSingleEvent(Instances::fl_events::Event* evtObj, b
                 {
                     Value _this;
                     Value result;
-                    Value param = Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(evtObj);
+                    Value param = Scaleform_GFx_AS3_Value_ctor_Object(evtObj);
                     GetVM().ExecuteUnsafe(
                         func.IsWeakRef() ? Value(func, StrongRefValue) : func,
                         _this, result, 1, &param);

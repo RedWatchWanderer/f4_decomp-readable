@@ -4,7 +4,7 @@
 
 // @f4 0x140052f20
 namespace ns_BGSModelMaterialSwap_CopyComponent {
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct AutoMemContext
 {
@@ -12,13 +12,13 @@ struct AutoMemContext
 
     AutoMemContext(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 

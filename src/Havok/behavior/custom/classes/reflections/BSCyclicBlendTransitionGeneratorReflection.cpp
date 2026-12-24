@@ -88,8 +88,8 @@ extern void (*BSCyclicBlendTransitionGeneratorTypeInfo_m_finishLoadedObjectFunct
 extern void (*BSCyclicBlendTransitionGeneratorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSCyclicBlendTransitionGeneratorTypeInfo_m_vtable;
 extern unsigned __int64 BSCyclicBlendTransitionGeneratorTypeInfo_m_size;
-extern char string_2122[];
-extern char string_2123[];
+extern char str_BSCyclicBlendTransitionGenerator[];
+extern char str_BSCyclicBlendTransitionGenerator_2[];
 void* getVtableBSCyclicBlendTransitionGenerator();
 void finishLoadedObjectBSCyclicBlendTransitionGenerator();
 void cleanupLoadedObjectBSCyclicBlendTransitionGenerator();
@@ -97,8 +97,8 @@ void cleanupLoadedObjectBSCyclicBlendTransitionGenerator();
 void init_BSCyclicBlendTransitionGeneratorTypeInfo()
 {
 	void* pResult = getVtableBSCyclicBlendTransitionGenerator();
-	BSCyclicBlendTransitionGeneratorTypeInfo = string_2122;
-	BSCyclicBlendTransitionGeneratorTypeInfo_m_scopedName = string_2123;
+	BSCyclicBlendTransitionGeneratorTypeInfo = str_BSCyclicBlendTransitionGenerator;
+	BSCyclicBlendTransitionGeneratorTypeInfo_m_scopedName = str_BSCyclicBlendTransitionGenerator_2;
 	BSCyclicBlendTransitionGeneratorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSCyclicBlendTransitionGenerator;
 	BSCyclicBlendTransitionGeneratorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSCyclicBlendTransitionGenerator;
 	BSCyclicBlendTransitionGeneratorTypeInfo_m_vtable = pResult;

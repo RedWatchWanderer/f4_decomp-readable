@@ -38,7 +38,7 @@ namespace BSDismember
 // The visitor that clones every node it is given and collects the clones.
 struct CloneNodesVisitor
 {
-    BSContainer::ForEachResult lambda_cca81bb2_operator_call(NiAVObject* apObject);
+    BSContainer::ForEachResult BSDismember_lambda_cca81bb2_operator_call(NiAVObject* apObject);
 
     BSDismember::CloneBoneFunctor* pFunctor;
     const bool* pbFirst;
@@ -48,7 +48,7 @@ struct CloneNodesVisitor
 };
 
 // src: reasoned from the code (a visitor of BSDismember::CloneBoneFunctor)
-BSContainer::ForEachResult CloneNodesVisitor::lambda_cca81bb2_operator_call(NiAVObject* apObject)
+BSContainer::ForEachResult CloneNodesVisitor::BSDismember_lambda_cca81bb2_operator_call(NiAVObject* apObject)
 {
     NiNode* pNode = apObject->IsNode();
     if (pNode)

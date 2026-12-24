@@ -238,7 +238,7 @@ class ActorValueOwnerReference : public TESForm, public BSHandleRefObject, publi
 {
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_17;
+extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 void TESDataHandler_ForEachFormOfType_lambda_8d7b9fb9(void* apMap, unsigned int auiKey, void* apFunctor);
 
 // Wraps the caller's functor for the actor value map walk.
@@ -262,7 +262,7 @@ template <class F> void ActorValue::ForEachActorValue(const F& arFunctor, AVType
     else
     {
         ActorValueOfTypeFunctor<F> kFunctor = { &aeType, &arFunctor };
-        TESDataHandler_ForEachFormOfType_lambda_8d7b9fb9(BSTSingletonSDMBase_pinstanceS_17, 0x62, &kFunctor);
+        TESDataHandler_ForEachFormOfType_lambda_8d7b9fb9(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x62, &kFunctor);
     }
 }
 

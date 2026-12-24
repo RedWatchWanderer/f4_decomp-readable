@@ -1,96 +1,206 @@
 // Functions of game/ai/combat/CombatBehaviorUseCover in the original source (src: PDB 1.10.155).
-#define BSTARRAY_SPECIAL_MEMBERS
-#define NIPOINT3COPY_SPECIAL_MEMBERS
-#define NIPOINT3OPS_SPECIAL_MEMBERS
-#define NIREFOBJECTCTOR_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "NiPoint3.h"
-#include "NiRefObject.h"
-#include "NiPointer.h"
 #include "BSHandleRefObject.h"
-#include "AITimer.h"
-#include "AITimeStamp.h"
+#include "TESObjectREFR.h"
 #include "BSTArray.h"
 #include <intrin.h>
-#include <math.h>
-#include <new>
-#include <type_traits>
-#include <DirectXMath.h>
 
-// @f4 0x1411bfb20
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
-#pragma push_macro("NIREFOBJECTCTOR_SPECIAL_MEMBERS")
-namespace ns_CombatBehaviorChangeCoverPosition_Enter {
-// src: PC_PDB_2019 0x1411bfb20
-// CombatBehaviorChangeCoverPosition::Enter
+// @f4 0x1411bc0d0
+namespace ns_CombatBehaviorContextCover_RequestSuppressiveFire {
+// src: PC_PDB_2019 0x1411bc0d0
+// CombatBehaviorContextCover::RequestSuppressiveFire
 // Unit: Game/AI/Combat/CombatBehaviorUseCover.cpp (CombatBehaviorUseCover.obj)
 //
-// Moving from the cover the actor holds to a connected one: the cover has to be worth leaving and
-// the actor has to be able to walk, then a cover search is built for the band the target is still
-// worth covering against and the connected cover locations of the held cover are collected and
-// shuffled.  The first of them that is on another cover edge, or far enough along this one, and
-// that the search accepts becomes the new cover: cover on the same edge is reached by a straight
-// path, cover on another edge by a path whose search area is the half space beside the actor, with
-// a controller that carries the direction the actor leans while it runs.  A behaviour that does not
-// get a path started fails and the thread ascends.
+// Ask for a suppressive fire behaviour on a destination: take the combat attacker (the controller's
+// cached pointer when it has one, otherwise resolved from its actor handle into a smart pointer held
+// for the length of the call), and when the attacker may request suppressive fire at all and the
+// destination is further away than the minimum range, build a suppressive fire request for it -
+// marked as a first request while no cover attack has been made recently - and hand it to the
+// tactical utilities, storing the behaviour it returns.  The attacker's own suppressive fire bit is
+// cleared across the request and put back afterwards.  The call reports whether a behaviour is held.
 
-#define NIPOINT3COPY_SPECIAL_MEMBERS
-#define NIPOINT3OPS_SPECIAL_MEMBERS
-#define NIREFOBJECTCTOR_SPECIAL_MEMBERS
-#define BSTARRAY_SPECIAL_MEMBERS
-
-template <class T, class Allocator> class BSTArray;
-template <int iSize> class BSTSmallArrayHeapAllocator;
-template <class T, int iCount> class BSTSmallArray;
-
-// The engine's allocator: the combat objects below are built in its blocks.
-void* AllocateDefaultAlignedBytes(size_t auiSize);
-
-// Q14: helpers, the lanes of a four-lane value.
-inline float VectorX(__m128 aValue) { return _mm_cvtss_f32(aValue); }
-inline float VectorY(__m128 aValue) { return _mm_cvtss_f32(_mm_shuffle_ps(aValue, aValue, 0x55)); }
-inline float VectorZ(__m128 aValue) { return _mm_cvtss_f32(_mm_shuffle_ps(aValue, aValue, 0xaa)); }
-
-extern const __m128 DirectX_g_XMInfinity;
-
-// Q14: gamebryo's normalisation on the DirectXMath lanes: zero when the length is zero or infinite.
-inline __m128 Vector3Normalize(__m128 aValue)
-{
-    __m128 vLengthSq = _mm_mul_ps(aValue, aValue);
-    __m128 vTemp = _mm_shuffle_ps(vLengthSq, vLengthSq, 0x99);
-    vLengthSq = _mm_add_ss(vLengthSq, vTemp);
-    vTemp = _mm_shuffle_ps(vTemp, vTemp, 0x55);
-    vLengthSq = _mm_add_ss(vLengthSq, vTemp);
-    vLengthSq = _mm_shuffle_ps(vLengthSq, vLengthSq, 0);
-    const __m128 vLength = _mm_sqrt_ps(vLengthSq);
-    __m128 vResult = _mm_div_ps(aValue, vLength);
-    vResult = _mm_and_ps(vResult, _mm_cmpneq_ps(vLength, _mm_setzero_ps()));
-    return _mm_and_ps(vResult, _mm_cmpneq_ps(vLength, DirectX_g_XMInfinity));
-}
-
-// src: PC_PDB_2019 NiPoint3A  (gamebryo/corelibs/nimain/nipoint3.h): the 16 byte aligned point the
-// vector arithmetic runs on.
-class __declspec(align(16)) NiPoint3A : public NiPoint3
+// gamebryo/corelibs/nimain/nirefobject.h
+class NiRefObject
 {
 public:
-    NiPoint3A() { }
-    NiPoint3A(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; }
-    NiPoint3A(const __m128& kV) { *reinterpret_cast<__m128*>(this) = kV; }
-    const NiPoint3A& operator=(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; return *this; }
-    const NiPoint3A& operator=(const NiPoint3A& pt) { *reinterpret_cast<__m128*>(this) = pt; return *this; }
-    const NiPoint3A& operator=(const __m128& kV) { *reinterpret_cast<__m128*>(this) = kV; return *this; }
-    operator __m128() const { return *reinterpret_cast<const __m128*>(this); }
-    NiPoint3A operator+(const NiPoint3A& pt) const { NiPoint3A kResult; kResult = *this; kResult += pt; return kResult; }
-    NiPoint3A& operator+=(const NiPoint3A& pt) { *reinterpret_cast<__m128*>(this) = _mm_add_ps(*this, pt); return *this; }
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount()
+    {
+        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
+    }
+
+    // src: PC_PDB_2019 0x1400118f0 (NiRefObject::DecRefCount returns the new count)
+    unsigned int DecRefCount()
+    {
+        const unsigned int uiCount = static_cast<unsigned int>(
+            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
+
+        if (uiCount == 0)
+            DeleteThis();
+
+        return uiCount;
+    }
+
+    unsigned int m_uiRefCount;
 };
 
-template <unsigned int uiBits, unsigned int uiAgeBits>
+// src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) { }
+
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+
+    NiPointer& operator=(T* apObject)
+    {
+        T* pOldObject = m_pObject;
+        if (pOldObject != apObject)
+        {
+            if (apObject)
+                apObject->IncRefCount();
+
+            m_pObject = apObject;
+
+            if (pOldObject)
+                pOldObject->DecRefCount();
+        }
+        return *this;
+    }
+
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+
+private:
+    NiPointer(NiPointer&);
+};
+
+// src: PC_PDB_2019 NiPoint3  (gamebryo/corelibs/nimain/nipoint3.h)
+class NiPoint3
+{
+public:
+    NiPoint3() { }
+    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) { }
+    NiPoint3& operator=(const NiPoint3& arPoint)
+    {
+        x = arPoint.x;
+        y = arPoint.y;
+        z = arPoint.z;
+        return *this;
+    }
+
+    float x;
+    float y;
+    float z;
+};
+
+// src: PC_PDB_2019 AITimer  (game/ai/aitimer.h)
+// AITimer::fTimer, the AI clock the timers are stamped from, is a static member of AITimer; its
+// address is not in the shared symbol map, so it keeps its placeholder name.
+extern float AITimer_fTimer;
+
+class AITimer
+{
+public:
+    void Reset(float afTargetTime)
+    {
+        const float fCurrentTime = AITimer_fTimer;
+        fTargetTime = afTargetTime;
+        fStartTime = fCurrentTime;
+    }
+
+    float fStartTime;
+    float fTargetTime;
+};
+
+// src: PC_PDB_2019 AITimeStamp  (game/ai/aitimer.h)
+class AITimeStamp
+{
+public:
+    float GetElapsedTime() const { return AITimer_fTimer - fTimeStamp; }
+
+    float fTimeStamp;
+};
+
+class TESForm
+{
+public:
+    virtual ~TESForm();
+
+    uint64_t unk008;
+    uint64_t unk010;
+    uint64_t unk018;
+};
+
+class MagicTarget
+{
+public:
+    virtual ~MagicTarget();
+
+    uint64_t unk008;
+    uint64_t unk010;
+};
+
+class IMovementState
+{
+public:
+    virtual ~IMovementState();
+};
+
+// src: PC_PDB_2019 ActorState  (game/ai/actorstate.h)
+class ActorState : public IMovementState
+{
+public:
+    unsigned int nMoveMode : 14;
+    unsigned int nFlyState : 3;
+    unsigned int nLifeState : 4;
+    unsigned int nKnockState : 4;
+    unsigned int nMeleeAttackState : 3;
+    unsigned int bTalkingToPlayer : 1;
+    unsigned int bForceRun : 1;
+    unsigned int bForceSneak : 1;
+    unsigned int bHeadTracking : 1;
+
+    unsigned int bReanimating : 1;
+    unsigned int nWeaponState : 3;
+    unsigned int bWantBlocking : 1;
+    unsigned int bFlightBlocked : 1;
+    unsigned int nRecoil : 2;
+    unsigned int bAllowFlying : 1;
+    unsigned int bStaggered : 1;
+    unsigned int bInWrongProcessLevel : 1;
+    unsigned int nStance : 3;
+    unsigned int nGunState : 4;
+    unsigned int nInteractingState : 2;
+    unsigned int bHeadTrackRotation : 1;
+    unsigned int bInSyncAnim : 1;
+};
+
+// The actor's own flag word at +0x43c: bit 20 is the suppressive fire bit a request must not see.
+class Actor : public TESObjectREFR, public MagicTarget, public ActorState
+{
+public:
+    unsigned char unk138[0x304];
+
+    unsigned int unk43c_00 : 20;
+    unsigned int bSuppressiveFire : 1;
+    unsigned int unk43c_21 : 11;
+};
+
+// src: PC_PDB_2019 BSUntypedPointerHandle<21,5>  (bscore/bspointerhandlemanager.h)
+template <unsigned int FREE_LIST_BITS, unsigned int AGE_SHIFT>
 class BSUntypedPointerHandle
 {
 public:
-    BSUntypedPointerHandle() : iBits(0) { }
+    BSUntypedPointerHandle() { }
     BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : iBits(arHandle.iBits) { }
     BSUntypedPointerHandle& operator=(const BSUntypedPointerHandle& arHandle)
     {
@@ -114,151 +224,26 @@ public:
     }
 };
 
-class Actor;
-
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 class HandleManager;
 
-// One slot of the handle manager's table: the age and in-use bits of the handle, and the object.
-struct HandleEntry
-{
-    unsigned int uiBits;             // +0x00
-    BSHandleRefObject* pObject;      // +0x08
-};
-
-extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];  // HandleManager's handle table
-
-template <class T, class TManager>
+template <class T, class M>
 class BSPointerHandleManagerInterface
 {
 public:
-    // src: PC_PDB_2019 0x140023870 (inline in the engine header; the game keeps an out-of-line copy)
-    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& ahHandle,
-                                NiPointer<T>& aspObject)
-    {
-        const unsigned int uiHandle = ahHandle.iBits;
-        if (uiHandle)
-        {
-            const unsigned int uiIndex = uiHandle & 0x1fffff;
-            const unsigned int uiAge = uiHandle & 0x3e00000;
-            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-            aspObject = static_cast<T*>(rEntry.pObject);
-            if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3e00000) != uiAge
-                || (aspObject->m_uiRefCount >> 11) != uiIndex)
-            {
-                aspObject = 0;
-            }
-        }
-        else
-        {
-            aspObject = 0;
-        }
-        return aspObject != 0;
-    }
+    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle,
+                                NiPointer<T>& arspOut);
 };
+
+// BSPointerHandleManagerInterface<Actor,HandleManager>::GetSmartPointer under the placeholder
+// name the pack resolves by address: the resolve only reads the handle it is given and writes
+// the smart pointer it is handed, and it publishes neither to global state.
+__declspec(noalias) bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const ActorHandle& arHandle, NiPointer<Actor>& arspOut);
 
 // The null actor handle (BSUntypedPointerHandle<21,5>::hNull).
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 
-// src: modding community form layout
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-};
-
-class TESBoundObject;
-
-// The reference's angle and world position.
-struct OBJ_REFR
-{
-    NiPoint3A Angle;                // +0x00
-    NiPoint3A Location;             // +0x10
-    TESBoundObject* pBoundObject;   // +0x20
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    std::aligned_storage<0x90, 8>::type ReferenceData;   // +0x030
-    OBJ_REFR data;                                       // +0x0c0
-    std::aligned_storage<0x28, 8>::type MoveData;        // +0x0e8
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk008;
-    uint64_t unk010;
-};
-
-class IMovementState
-{
-public:
-    virtual ~IMovementState();
-};
-
-// src: PC_PDB_2019 ActorState  (game/ai/actorstate.h)
-class ActorState : public IMovementState
-{
-public:
-    unsigned int nStateFlags;
-    unsigned int uiStateFlags;
-};
-
-// src: PC_PDB_2019 Actor  (game/ai/actor.h)
-class Actor : public TESObjectREFR, public MagicTarget, public ActorState
-{
-};
-
-// A cached pointer, or the handle to look it up by when there is no cached pointer.
-template <class T>
-class CombatHandlePtrProxy
-{
-public:
-    CombatHandlePtrProxy(T* apPointer, BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > ahHandle)
-        : pPointer(apPointer), hHandle(apPointer ? BSUntypedPointerHandle_21_5_hNull : ahHandle) { }
-
-    T* pPointer;                                         // +0x00
-    BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > hHandle;  // +0x08
-};
-
-// Holds the object of a CombatHandlePtrProxy alive while it is used.
-template <class T>
-class CombatHandlePtr
-{
-public:
-    CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy)
-    {
-        if (arProxy.hHandle.iBits)
-        {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
-        }
-        else
-        {
-            pPointer = arProxy.pPointer;
-        }
-    }
-
-    operator T*() const { return pPointer; }
-    T* operator->() const { return pPointer; }
-
-    NiPointer<T> spPointer;   // +0x00
-    T* pPointer;              // +0x08
-};
-
-// Actor::GetWalkSpeed, Actor::GetRadius and Actor::IsMirrored (not declared by the shared Actor).
-float Actor_GetWalkSpeed(const Actor* apActor);
-float Actor_GetRadius(const Actor* apActor);
-bool Actor_IsMirrored(const Actor* apActor);
 // src: PC_PDB_2019 CombatFlagsT<T>  (game/ai/combat/combatdefs.h)
 template <class T>
 class CombatFlagsT
@@ -269,25 +254,6 @@ public:
     T Flags;
 };
 
-// src: PC_PDB_2019 CombatRange  (game/ai/combat/combatdefs.h)
-class CombatRange
-{
-public:
-    CombatRange() : fMinRange(0.0f), fMaxRange(0.0f) { }
-
-    // The band cannot reach past a range the actor has no reason to cover at.
-    void LimitTo(float afMaxRange)
-    {
-        if (fMaxRange >= afMaxRange)
-            fMaxRange = afMaxRange;
-        if (fMinRange >= fMaxRange)
-            fMinRange = fMaxRange;
-    }
-
-    float fMinRange;
-    float fMaxRange;
-};
-
 class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 
@@ -295,9 +261,6 @@ class BGSLoadGameBuffer;
 class CombatObject : public NiRefObject
 {
 public:
-    void* operator new(size_t auiSize) { return AllocateDefaultAlignedBytes(auiSize); }
-    void operator delete(void*, size_t) { }
-
     virtual int GetObjectType() const;
     virtual void SaveGame(BGSSaveGameBuffer* apBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer* apBuffer);
@@ -305,571 +268,93 @@ public:
     virtual void Queue();
 };
 
-// src: PC_PDB_2019 BSPathingLocation  (bspathfinding/bspathinglocation.h)
-class BSNavmeshInfo;
-class BSPathingCell;
-
-class BSPathingLocation
-{
-public:
-    ~BSPathingLocation();                                        // 0x1424891c0
-    BSPathingLocation& operator=(const BSPathingLocation& arLocation);   // 0x1424891f0
-
-    NiPoint3 Location;                                           // +0x00
-    unsigned int unk00c;
-    const BSNavmeshInfo* pNavMesh;                               // +0x10
-    const void* pNavMeshes;                                      // +0x18
-    BSPathingCell* spCell;                                       // +0x20
-    unsigned short usTriangle;                                   // +0x28
-    unsigned char uiFlags;                                       // +0x2a
-    unsigned char uiClientData;                                  // +0x2b
-    unsigned int unk02c;
-};
-
-// src: PC_PDB_2019 BSPathingStart  (bspathfinding/bspathingrequest.h)
-class BSPathingStart
-{
-public:
-    // Q14: helper, the new start location keeps the client data of the old one.
-    void SetLocation(const BSPathingLocation& arLocation)
-    {
-        const unsigned char uiClientData = Location.uiClientData;
-        Location = arLocation;
-        Location.uiClientData = uiClientData;
-    }
-
-    BSPathingLocation Location;                                  // +0x00
-    std::aligned_storage<0x8, 8>::type StartData;                // +0x30
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;
-};
-
-// src: PC_PDB_2019 BSPathingRequest  (bspathfinding/bspathingrequest.h)
-class BSPathingRequest : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~BSPathingRequest();
-
-    BSPathingStart Start;                                        // +0x010
-    std::aligned_storage<0x50, 8>::type Goal;                    // +0x048
-    std::aligned_storage<0x18, 8>::type Restrictions;            // +0x098
-    std::aligned_storage<0x10, 8>::type SearchParameters;        // +0x0b0
-    std::aligned_storage<0x20, 8>::type ActorAttributes;         // +0x0c0
-    std::aligned_storage<0x20, 8>::type ActorAvoidanceParameters;// +0x0e0
-    void* spDefaultParameters;                                   // +0x100
-    std::aligned_storage<0x18, 8>::type MeanderSettings;         // +0x108
-    std::aligned_storage<0x18, 8>::type OptionalStartArray;      // +0x120
-    bool bShouldMotionCorrectStartIdle;                          // +0x138
-    bool bRequiresPathStartIdle;                                 // +0x139
-    bool bDisablePathEndIdle;                                    // +0x13a
-};
-
-class CombatPathingSearchArea;
-class CombatMathUtilitiesGenericShape;
-
-// src: PC_PDB_2019 CombatMathUtilities  (game/ai/combat/combatmathutilities.h)
-class CombatMathUtilities
-{
-public:
-    // The shape kinds a search area can be given, each one copied into the generic block below.
-    class Shape
-    {
-    public:
-        Shape(unsigned char aucType) : usID(0), ucType(aucType), Flags(0) { }
-
-        unsigned short usID;                  // +0x00
-        unsigned char ucType;                 // +0x02
-        CombatFlagsT<char> Flags;             // +0x03
-    };
-
-    // CombatMathUtilities::Plane, under a different name here: a shared header already has a
-    // Plane of its own (hkcdPlanarGeometryPrimitives::Plane).
-    class PlaneShape
-    {
-    public:
-        PlaneShape(const NiPoint3A& arNormal, const NiPoint3A& arPoint)
-        {
-            Normal.x = arNormal.x;
-            Normal.y = arNormal.y;
-            Normal.z = arNormal.z;
-            Normal.Unitize();
-            fPosition = Normal.y * arPoint.y;
-            fPosition += Normal.x * arPoint.x;
-            fPosition += VectorZ(arPoint) * Normal.z;
-        }
-
-        NiPoint3 Normal;                      // +0x00
-        float fPosition;                      // +0x0c
-    };
-
-    class HalfSpace : public Shape
-    {
-    public:
-        HalfSpace(const NiPoint3A& arNormal, const NiPoint3A& arPoint);
-
-        PlaneShape m_Plane;                   // +0x04
-        NiPoint3 Point;                       // +0x14
-    };
-
-    // A shape of any kind, kept by value in a block big enough for the largest one.
-    class GenericShape
-    {
-    public:
-        template <class T>
-        GenericShape(const T& arShape)
-        {
-            memcpy_s(pBuffer, uiMaxShapeSize, &arShape, sizeof(T));
-        }
-
-        static const unsigned int uiMaxShapeSize = 160;
-
-        union
-        {
-            unsigned char pBuffer[uiMaxShapeSize];
-            void* pAlign;
-        };
-    };
-};
-
-// The shape kind of a half space (CombatMathUtilities::HalfSpace::ucShapeType).
-extern const unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_HalfSpace_uiShapeType;
-
-inline CombatMathUtilities::HalfSpace::HalfSpace(const NiPoint3A& arNormal, const NiPoint3A& arPoint)
-    : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_HalfSpace_uiShapeType), m_Plane(arNormal, arPoint)
-{
-    Point.x = arPoint.x;
-    Point.y = arPoint.y;
-    Point.z = VectorZ(arPoint);
-}
-
-// src: PC_PDB_2019 CombatPathingRequest  (game/ai/combat/combatpathingrequest.h)
-class CombatPathingRequest : public BSPathingRequest
-{
-public:
-    CombatPathingRequest();                                      // 0x1411ed6e0
-    virtual ~CombatPathingRequest();                             // 0x1411ed740
-
-    void AddSearchArea(const CombatMathUtilities::GenericShape& arShape, unsigned short ausID,
-                       bool abExclude);                          // 0x1411edee0
-
-    ActorHandle hActor;                                          // +0x140
-    CombatFlagsT<int> Flags;                                     // +0x144
-    float fTargetHeight;                                         // +0x148
-    float fSearchRadius;                                         // +0x14c
-    float fSearchDistance;                                       // +0x150
-    NiPointer<CombatPathingSearchArea> spSearchArea;             // +0x158
-    void* spUpdatingPath;                                        // +0x160
-};
-
-// src: PC_PDB_2019 CombatPath  (game/ai/combat/combatpath.h)
-class CombatPath : public CombatObject
-{
-public:
-    virtual void Start();
-    virtual void vf8();
-    virtual bool GetPathDestination(BSPathingLocation& arLocation) const;
-    virtual bool GetPathDistance(float& arDistance) const;
-    virtual bool CheckFinalPathSegment() const;
-    virtual bool CalculatePathLocation(float afDistance, NiPoint3& arLocation) const;
-    virtual void vf13();
-    virtual void vf14();
-    virtual void SetAccelerationDecelerationMult(float afAcceleration, float afDeceleration);
-    virtual void vf16();
-    virtual CombatPathingRequest* GetPathingRequest();
-};
-
-// src: PC_PDB_2019 CombatPathController  (game/ai/combat/combatpath.h)
-class CombatPathController : public CombatObject
-{
-public:
-    CombatPathController() : spNextController(0) { }
-
-    NiPointer<CombatPathController> spNextController;            // +0x10
-};
-
-// src: PC_PDB_2019 CombatChangePositionPathController
-//      (game/ai/combat/combatbehaviorusecover.cpp)
-class CombatChangePositionPathController : public CombatPathController
-{
-public:
-    CombatChangePositionPathController(unsigned int auiDirection) : uiDirection(auiDirection) { }
-
-    unsigned int uiDirection;                                    // +0x18
-};
-
-// CombatPath::AddPathController and CombatPath::SetSearchDistance under the placeholder names the
-// pack resolves by address, and the out of line NiPointer<CombatPath>::operator=.
-void CombatPath_AddPathController(CombatPath* apPath, CombatPathController* apController);
-void CombatPath_SetSearchDistance(CombatPath* apPath, float afDistance);
-void* NiPointer_CombatPath_operator_assign_CombatPath(NiPointer<CombatPath>* apspPath, CombatPath* apPath);
-
-// src: PC_PDB_2019 Pathing  (bspathfinding/bspathing.h)
-class Pathing;
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
-
-class Pathing
-{
-public:
-    static Pathing* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_3; }
-
-    BSPathingLocation MakePathingLocation(const Actor* apActor);  // 0x140768570
-};
-
-// src: PC_PDB_2019 CombatCoverData  (game/ai/combat/combatcoverutilities.h)
-class CombatCoverData
-{
-public:
-    int eCoverType;                                              // +0x00
-    unsigned char ucMinCoverHeight;                              // +0x04
-    unsigned char ucMaxCoverHeight;                              // +0x05
-    CombatFlagsT<short> Flags;                                   // +0x06
-};
-
-// src: PC_PDB_2019 BSNavmeshEdgeHandle  (bspathfinding/bsnavmesh.h)
-class BSNavmeshEdgeHandle
-{
-public:
-    uint64_t unk000;
-    uint64_t unk008;
-    unsigned int unk010;
-    unsigned int unk014;
-};
-
-// src: PC_PDB_2019 CombatCoverEdge  (game/ai/combat/combatcoverutilities.h)
-class CombatCoverEdge
-{
-public:
-    BSNavmeshEdgeHandle hEdge;                                   // +0x00
-    NiPoint3 VertexArray[2];                                     // +0x18
-    NiPoint3 Normal;                                             // +0x30
-    NiPoint3 EdgeVector;                                         // +0x3c
-    float fLength;                                               // +0x48
-    unsigned int uiCoverKey;                                     // +0x4c
-    unsigned short usCoverEdgeIndexArray[2];                     // +0x50
-    unsigned int unk054;
-};
-
-// src: PC_PDB_2019 CombatCoverEdgeSegment  (game/ai/combat/combatcoverutilities.h)
-class CombatCoverEdgeSegment : public CombatCoverData
-{
-public:
-    float fOffsetArray[2];                                       // +0x08
-    float fLOSOffsetArray[2];                                     // +0x10
-};
-
-// src: PC_PDB_2019 CombatCoverEdgeLocation  (game/ai/combat/combatcoverutilities.h)
-class CombatCoverEdgeLocation
-{
-public:
-    unsigned short usCoverEdgeIndex;                             // +0x00
-    unsigned short usCoverEdgeSegmentIndex;                      // +0x02
-    float fCoverOffset;                                          // +0x04
-};
-
-// src: PC_PDB_2019 CombatConnectedCoverLocation  (game/ai/combat/combatcoverutilities.h)
-class CombatConnectedCoverLocation : public CombatCoverEdgeLocation
-{
-public:
-    float fDistance;                                             // +0x08
-    unsigned char ucDirection;                                    // +0x0c
-    unsigned char unk00d[3];
-};
+class CombatCoverEdge;
+class CombatCoverEdgeSegment;
 
 // src: PC_PDB_2019 CombatCoverLocation  (game/ai/combat/combatcoverutilities.h)
 class CombatCoverLocation : public CombatObject
 {
 public:
-    bool CheckValid() const;                                     // 0x14100bda0
-    bool ReserveCoverLocation();                                 // 0x14100bdf0
-    void UnreserveCoverLocation();                               // 0x14100be50
-
-    // The point the actor stands at: the attack location while it is leaning out of the cover, the
-    // cover itself otherwise.
-    const NiPoint3& QLocation() const
-    {
-        switch (eActorStance)
-        {
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-            return AttackLocation;
-        default:
-            return CoverLocation;
-        }
-    }
-
-    CombatCoverEdge CoverEdge;                                   // +0x010
-    CombatCoverEdgeSegment CoverEdgeSegment;                     // +0x068
-    NiPoint3 CoverLocation;                                      // +0x080
-    NiPoint3 AttackLocation;                                     // +0x08c
-    NiPoint3 ThreatLocation;                                     // +0x098
-    ActorHandle hActor;                                          // +0x0a4
-    int eActorStance;                                            // +0x0a8
-    CombatFlagsT<int> Flags;                                     // +0x0ac
-    float fCoverOffset;                                          // +0x0b0
-    float fAttackOffset;                                         // +0x0b4
-    unsigned char ucMinHeight;                                   // +0x0b8
-    unsigned char ucMaxHeight;                                   // +0x0b9
-    unsigned short unk0ba;
-    unsigned int unk0bc;
-};
-
-// The out of line NiPointer<CombatCoverLocation>::operator= the pack resolves by address.
-void* NiPointer_CombatCoverLocation_operator_assign_CombatCoverLocation(NiPointer<CombatCoverLocation>* apspLocation, CombatCoverLocation* apLocation);
-
-// The heap backed array reaches its items through the block the allocator holds.
-template <class T>
-class BSTArray<T, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int auiIndex) const
-    {
-        return static_cast<T*>(data)[auiIndex];
-    }
-};
-
-// The small array's block: its own storage while the capacity fits, a heap block after that.
-class BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void Deallocate();                                           // 0x141b11be0
-
-    BSTSmallArrayHeapAllocatorCore()
-    {
-        BSTSmallArrayHeapAllocatorCore* ap[1] = { this };
-        ap[0]->uiCapacity = 0;
-        bLocal = 1;
-    }
-
-    unsigned int uiCapacity : 31;
-    unsigned int bLocal : 1;
-    unsigned int uiPad;
-};
-
-template <>
-class BSTSmallArrayHeapAllocator<256> : public BSTSmallArrayHeapAllocatorCore
-{
-public:
-
-    void* QBuffer() const
-    {
-        return bLocal ? const_cast<char*>(aLocal) : pHeap;
-    }
-
-    union
-    {
-        void* pHeap;
-        char aLocal[256];
-    };
-};
-
-// The engine's dynamic array on the small block: the allocator, then the element count.
-template <class T>
-class BSTArray<T, BSTSmallArrayHeapAllocator<256> > : public BSTSmallArrayHeapAllocator<256>, public BSTArrayBase
-{
-public:
-    BSTArray() { }
-    ~BSTArray()
-    {
-        if (this->QBuffer())
-        {
-            DestroyItems();
-            this->Deallocate();
-            this->size = 0;
-        }
-    }
-
-    T& operator[](unsigned int auiIndex) const
-    {
-        return static_cast<T*>(this->QBuffer())[auiIndex];
-    }
-
-    void DestroyItems()
-    {
-        T* pItem = static_cast<T*>(this->QBuffer());
-        for (size_t uiLeft = this->size; uiLeft != 0; --uiLeft)
-        {
-            pItem->~T();
-            ++pItem;
-        }
-    }
-};
-
-// Sixteen items of sixteen bytes kept in the array itself.
-template <class T>
-class BSTSmallArray<T, 16> : public BSTArray<T, BSTSmallArrayHeapAllocator<256> >
-{
-};
-
-// Shuffle<T,Allocator>, the free function that mixes the collected locations.
-template <class T, class Allocator>
-void Shuffle(BSTArray<T, Allocator>& arArray);                   // 0x1411c8c10
-
-class CombatAimController;
-class CombatController;
-
-// src: PC_PDB_2019 CombatCoverSearchData  (game/ai/combat/combatcoverutilities.h)
-class CombatCoverSearchData
-{
-public:
-    CombatCoverSearchData(CombatController* apController, CombatFlagsT<int> aFlags,
-                          const CombatRange& arOptimalRange,
-                          const CombatRange& arMaximumRange);    // 0x1410090e0
-    ~CombatCoverSearchData();                                    // 0x141009a60
-
-    ActorHandle hActor;                                          // +0x00
-    CombatFlagsT<int> Flags;                                     // +0x04
-    CombatRange OptimalRange;                                    // +0x08
-    CombatRange MaximumRange;                                    // +0x10
-    float fActorRadius;                                          // +0x18
-    float fActorHighAttackOffset;                                // +0x1c
-    float fActorLowAttackOffset;                                 // +0x20
-    float fActorSpeed;                                           // +0x24
-    unsigned char ucActorMinCoverHeight;                         // +0x28
-    unsigned char ucActorVeryLowCoverHeight;                     // +0x29
-    unsigned char ucActorLowCoverHeight;                         // +0x2a
-    unsigned char ucActorLowNarrowCoverHeight;                   // +0x2b
-    unsigned char ucActorMidCoverHeight;                         // +0x2c
-    unsigned char ucActorHighCoverHeight;                        // +0x2d
-    unsigned char ucActorStandCoverHeight;                       // +0x2e
-    unsigned char ucActorCrouchCoverHeight;                      // +0x2f
-    NiPoint3 ActorLocation;                                      // +0x30
-    NiPoint3 ThreatLocation;                                     // +0x3c
-    NiPoint3 ThreatAimLocation;                                  // +0x48
-    std::aligned_storage<0x18, 8>::type SecondaryThreatArray;    // +0x58
-    NiPointer<CombatAimController> spAimController;              // +0x70
-};
-
-class CombatCoverSearchResult;
-
-// src: PC_PDB_2019 CombatCoverSearch  (game/ai/combat/combatcoverutilities.h)
-class CombatCoverSearch : public CombatObject
-{
-public:
-    CombatCoverSearch(const CombatCoverSearchData& arData);      // 0x14100aa20
-
-    void FinishedSearch();                                       // 0x14100add0
-    void FinishedPath();                                         // 0x14100ade0
-    void SetRequest(const CombatPathingRequest* apRequest);      // 0x14100b1d0
-
-    CombatCoverSearchData SearchData;                            // +0x010
-    BSTArray<CombatCoverEdge, BSTArrayHeapAllocator> CoverEdgeArray;               // +0x088
-    BSTArray<CombatCoverEdgeSegment, BSTArrayHeapAllocator> CoverEdgeSegmentArray; // +0x0a0
-    BSTArray<CombatCoverEdgeLocation, BSTArrayHeapAllocator> CoverEdgeLocationArray;  // +0x0b8
-    std::aligned_storage<0x30, 8>::type CoverKeySet;             // +0x0d0
-    std::aligned_storage<0x30, 8>::type CoverLocationKeySet;     // +0x100
-    CombatCoverSearchResult* pCoverSearchResult;                 // +0x130
-    const CombatPathingRequest* pRequest;                        // +0x138
-    NiPointer<CombatPathingSearchArea> spSearchArea;             // +0x140
-    int eResult;                                                 // +0x148
-    NiPoint3 CoverLocation;                                      // +0x14c
-    NiPoint3 CurrentLocation;                                    // +0x158
-    float fCurrentDistance;                                      // +0x164
-    float fCurrentCoverOffset;                                   // +0x168
-    unsigned int ResultLock;                                     // +0x16c
-    unsigned int unk170;
-    unsigned int unk174;
-};
-
-// src: PC_PDB_2019 CombatCoverUtilities  (game/ai/combat/combatcoverutilities.h)
-class CombatCoverUtilities
-{
-public:
-    static CombatCoverLocation* CheckCoverLocation(const CombatCoverEdge& arEdge,
-                                                   const CombatCoverEdgeSegment& arSegment,
-                                                   float afCoverOffset,
-                                                   CombatCoverSearch* apSearch);   // 0x14100c530
-    static bool FindConnectedCoverLocations(
-        const CombatCoverLocation* apCoverLocation, CombatCoverSearch* apSearch, float afRadius,
-        BSTSmallArray<CombatConnectedCoverLocation, 16>& arArray);                 // 0x14100ce70
-    static unsigned int GetCoverOffsetDirection(float afCoverOffset);              // 0x14100dab0
-};
-
-// src: PC_PDB_2019 CombatInventory  (game/ai/combat/combatinventory.h)
-class CombatInventory
-{
-public:
-    std::aligned_storage<0x1b0, 8>::type InventoryData;   // +0x000
-    float fMaxRange;                                      // +0x1b0
-    float fOptimalMinRange;                               // +0x1b4
-    float fOptimalMaxRange;                               // +0x1b8
-    float fActorExtents;                                  // +0x1bc
+    uint64_t CoverEdge[11];              // +0x010  CombatCoverEdge
+    uint64_t CoverEdgeSegment[3];        // +0x068  CombatCoverEdgeSegment
+    NiPoint3 CoverLocation;              // +0x080
+    NiPoint3 AttackLocation;             // +0x08c
+    NiPoint3 ThreatLocation;             // +0x098
+    ActorHandle hActor;                  // +0x0a4
+    int eActorStance;                    // +0x0a8
+    CombatFlagsT<int> Flags;             // +0x0ac
+    float fCoverOffset;                  // +0x0b0
+    float fAttackOffset;                 // +0x0b4
+    unsigned char ucMinHeight;           // +0x0b8
+    unsigned char ucMaxHeight;           // +0x0b9
 };
 
 // src: PC_PDB_2019 CombatState  (game/ai/combat/combatstate.h)
 class CombatState
 {
 public:
-    const NiPoint3& GetTargetLocation() const;            // 0x14108d7a0
-
-    std::aligned_storage<0x18, 8>::type UnreachableTargetArray;   // +0x00
-    CombatController* pCombatController;                          // +0x18
-    bool bTargetDetected;                                         // +0x20
-    bool bTargetLost;                                             // +0x21
-    bool bTargetKnown;                                            // +0x22
-    bool bTargetSuspected;                                        // +0x23
-    bool bTargetInvestigated;                                     // +0x24
-    bool bTargetConfirmed;                                        // +0x25
-    bool bTargetLOS;                                              // +0x26
-    bool bTarget360LOS;                                           // +0x27
-    bool bTargetObstructed;                                       // +0x28
-    int eTargetLOSLocation;                                       // +0x2c
-    NiPoint3 TargetLastSeenLocation;                              // +0x30
-    NiPoint3 TargetLastVisibleLocation;                           // +0x3c
-    AITimeStamp fTargetLastSeenTimeStamp;                         // +0x48
-    AITimeStamp fTargetLastDetectedTimeStamp;                     // +0x4c
-    AITimeStamp fTargetLastObstructedTimeStamp;                   // +0x50
-    float fTargetVisibility;                                      // +0x54
-    AITimeStamp fLastAttackTimeStamp;                             // +0x58
-    AITimeStamp fLastAttackedTimeStamp;                           // +0x5c
-    AITimeStamp fLastDamagedTimeStamp;                            // +0x60
-    AITimeStamp fLastIncapacitatedTimeStamp;                      // +0x64
-    AITimeStamp fPathStartedTimeStamp;                            // +0x68
-    bool bInitializing;                                           // +0x6c
-    bool bFleeing;                                                // +0x6d
-    unsigned char cStartingConfidence;                            // +0x6e
-    unsigned char cCurrentConfidence;                             // +0x6f
-    float fThreatRatio;                                           // +0x70
-    float fConfidenceModifier;                                    // +0x74
-    float fContinuousDamageTaken;                                 // +0x78
-    float fThreatScore;                                           // +0x7c
-    std::aligned_storage<0x18, 8>::type AnticipatedThreatArray;   // +0x80
-    std::aligned_storage<0x18, 8>::type UnreachableLocations;     // +0x98
-    AITimer ThreatRatioUpdateTimer;                               // +0xb0
-    AITimer ThreatUpdateTimer;                                    // +0xb8
+    const NiPoint3& GetTargetLocation() const;     // 0x14108d7a0
 };
 
-class CombatBehaviorController;
-class CombatGroup;
-class CombatBlackboard;
-
 // src: PC_PDB_2019 CombatController  (game/ai/combat/combatcontroller.h)
+class CombatBehaviorController;
+
 class CombatController
 {
 public:
-    bool SetupPathingRequest(CombatPathingRequest* apRequest) const;   // 0x1408a1d80
-
-    uint64_t EventSource[8];                                 // +0x000
-    CombatGroup* pCombatGroup;                               // +0x040
-    CombatState* pCombatState;                               // +0x048
-    CombatInventory* pCombatInventory;                       // +0x050
-    CombatBlackboard* pCombatBlackboard;                     // +0x058
-    CombatBehaviorController* pBehaviorController;           // +0x060
-    ActorHandle hAttacker;                                   // +0x068
-    ActorHandle hTarget;                                     // +0x06c
-    std::aligned_storage<0x108, 8>::type TargetData;         // +0x070
-    NiPointer<Actor> spCachedAttacker;                       // +0x178
-    NiPointer<Actor> spCachedTarget;                         // +0x180
-
-    CombatHandlePtrProxy<Actor> GetAttacker() const
-    {
-        return CombatHandlePtrProxy<Actor>(spCachedAttacker, hAttacker);
-    }
+    uint64_t unk000;
+    uint64_t unk008;
+    uint64_t unk010;
+    uint64_t unk018;
+    uint64_t unk020;
+    uint64_t unk028;
+    uint64_t unk030;
+    uint64_t unk038;
+    uint64_t unk040;
+    CombatState* pCombatState;                       // +0x048
+    uint64_t unk050;
+    uint64_t unk058;
+    CombatBehaviorController* pBehaviorController;   // +0x060
+    ActorHandle hAttacker;                           // +0x068
+    ActorHandle hTarget;                             // +0x06c
+    ActorHandle hLastTarget;                         // +0x070
+    unsigned int unk074;
+    uint64_t unk078;
+    uint64_t unk080;
+    uint64_t unk088;
+    uint64_t unk090;
+    uint64_t unk098;
+    uint64_t unk0a0;
+    uint64_t unk0a8;
+    uint64_t unk0b0;
+    uint64_t unk0b8;
+    uint64_t unk0c0;
+    uint64_t unk0c8;
+    uint64_t unk0d0;
+    uint64_t unk0d8;
+    uint64_t unk0e0;
+    uint64_t unk0e8;
+    uint64_t unk0f0;
+    uint64_t unk0f8;
+    uint64_t unk100;
+    uint64_t unk108;
+    uint64_t unk110;
+    uint64_t unk118;
+    uint64_t unk120;
+    uint64_t unk128;
+    uint64_t unk130;
+    uint64_t unk138;
+    uint64_t unk140;
+    uint64_t unk148;
+    uint64_t unk150;
+    uint64_t unk158;
+    uint64_t unk160;
+    uint64_t unk168;
+    unsigned int uiCacheCount;                       // +0x170
+    unsigned int unk174;
+    NiPointer<Actor> spCachedAttacker;               // +0x178
+    NiPointer<Actor> spCachedTarget;                 // +0x180
+    bool bFirstUpdate;                               // +0x188
 };
 
 // src: PC_PDB_2019 CombatBehaviorStack  (game/ai/combat/combatbehaviorstack.h)
@@ -883,11 +368,40 @@ public:
 
 // src: PC_PDB_2019 BSTTuple<T1,T2>  (bscore/bsttuple.h)
 template <class T1, class T2>
-struct BSTTuple
+class BSTTuple
 {
 public:
     T1 First;
     T2 Second;
+};
+
+// The small array's block: its own storage while the capacity fits, a heap block after that.
+template <class T, unsigned int N>
+class BSTSmallArrayHeapAllocator
+{
+public:
+    T* QBuffer() const
+    {
+        return bLocal ? reinterpret_cast<T*>(const_cast<char*>(aLocal)) : pHeap;
+    }
+
+    unsigned int uiCapacity : 31;
+    unsigned int bLocal : 1;
+    unsigned int uiPad;
+    union
+    {
+        T* pHeap;
+        char aLocal[N * sizeof(T)];
+    };
+};
+
+template <class T, unsigned int N>
+class BSTSmallArray : public BSTSmallArrayHeapAllocator<T, N>
+{
+public:
+    const T& operator[](unsigned int auiIndex) const { return this->QBuffer()[auiIndex]; }
+
+    unsigned int uiSize;
 };
 
 class CombatBehaviorTreeNode;
@@ -907,9 +421,6 @@ public:
 
     static CombatBehaviorThread* GetCurrentThread();
 
-    void SetFailed(bool abFailed);      // 0x1410c7fd0
-    void Ascend();                      // 0x1410c7be0
-
     CombatBehaviorStack Stack;                                                      // +0x000
     BSTSmallArray<BSTTuple<const CombatBehaviorTreeNode*, unsigned int>, 16>
         StackFrameArray;                                                            // +0x010
@@ -924,6 +435,7 @@ public:
     unsigned int uiThreadID;                                                        // +0x154
     CombatBehaviorController* pController;                                          // +0x158
     CombatBehaviorThread* pParentThread;                                            // +0x160
+    BSTSmallArray<CombatBehaviorThread*, 4> ChildThreadArray;                       // +0x168
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -942,46 +454,149 @@ inline unsigned char* CombatBehaviorThread::ObjectPtr::GetObject() const
 class CombatBehaviorController
 {
 public:
-    std::aligned_storage<0x68, 8>::type ControllerData;      // +0x000
-    CombatController* pCombatController;                     // +0x068
+    uint64_t ResourceMap[6];                     // +0x000
+    uint64_t ThreadArray[3];                     // +0x030
+    uint64_t CurrentThreadStack[3];              // +0x048
+    CombatBehaviorThread* pDefaultThread;        // +0x060
+    CombatController* pCombatController;         // +0x068
+    unsigned int uiNextThreadID;                 // +0x070
+};
+
+// An actor named by the combat controller: its cached pointer, and the handle to resolve when
+// there is none.
+struct CombatActorRef
+{
+    Actor* pActor;
+    ActorHandle hActor;
+};
+
+// An actor held for the length of a behaviour step: the smart pointer that keeps a resolved actor
+// alive, and the pointer to use (the resolved one, or the controller's cached one).
+struct CombatActorPtr
+{
+    NiPointer<Actor> spActor;
+    Actor* volatile pActor;
 };
 
 class CombatBehaviorAccessors
 {
 public:
+    // src: PC_PDB_2019 0x1410ecfd0
+    static ActorHandle GetAttackerHandle()
+    {
+        return CombatBehaviorThread::GetCurrentThread()->pController->pCombatController->hAttacker;
+    }
+
+    static Actor* GetCachedAttacker()
+    {
+        return CombatBehaviorThread::GetCurrentThread()->pController->pCombatController
+            ->spCachedAttacker.m_pObject;
+    }
+
+    static Actor* GetAttacker(CombatActorPtr& arAttacker)
+    {
+        const ActorHandle hContext = GetAttackerHandle();
+        CombatActorRef kRef;
+        kRef.pActor = GetCachedAttacker();
+        kRef.hActor = kRef.pActor ? BSUntypedPointerHandle_21_5_hNull : hContext;
+
+        Actor* pAttacker = kRef.pActor;
+        if (kRef.hActor.iBits)
+        {
+            BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
+                kRef.hActor, arAttacker.spActor);
+            pAttacker = arAttacker.spActor.m_pObject;
+        }
+        arAttacker.pActor = pAttacker;
+        return pAttacker;
+    }
+
     static CombatController* GetCombatController()
     {
         return CombatBehaviorThread::GetCurrentThread()->pController->pCombatController;
     }
+    static CombatState* GetCombatState() { return GetCombatController()->pCombatState; }
+};
 
-    // src: PC_PDB_2019 0x140870280
-    static void Fail()
+// The engine's dynamic array on the shared bases.  The base and allocator destructors are the
+// game's own out-of-line ones, under the placeholder names the pack resolves by address.
+void BSTArrayBase_dtor(BSTArrayBase* apBase);                 // BSTArrayBase::~BSTArrayBase
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apAllocator);   // BSTArrayHeapAllocator::~BSTArrayHeapAllocator
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    ~BSTArray()
     {
-        CombatBehaviorThread* const pThread = CombatBehaviorThread::GetCurrentThread();
-        pThread->SetFailed(true);
-        pThread->Ascend();
+        if (this->data)
+        {
+            this->Deallocate();
+            this->size = 0;
+        }
+
+        BSTArrayBase_dtor(static_cast<BSTArrayBase*>(this));
+        BSTArrayHeapAllocator_dtor(static_cast<Allocator*>(this));
     }
 };
 
-class CombatBehavior : public CombatBehaviorAccessors
+class CombatSuppressiveFireBehavior : public NiRefObject
 {
 };
 
-// game/ai/combat/combatbehaviorcontext.h
-class CombatBehaviorAction : public CombatBehavior
+// src: PC_PDB_2019 CombatSuppressiveFireRequest  (game/ai/combat/combatsuppressivefire.h)
+// Built out of line by the game; only its members' destruction is this unit's code.
+class CombatSuppressiveFireRequest
 {
+public:
+    CombatSuppressiveFireRequest(Actor& arAttacker, const NiPoint3& arTargetLocation,
+                                 const NiPoint3& arDestination, CombatFlagsT<int> aFlags);
+
+    BSTArray<ActorHandle> ActorArray;              // +0x00
+    Actor* pAttacker;                              // +0x18
+    NiPoint3 kTargetLocation;                      // +0x20
+    NiPoint3 kDestination;                         // +0x2c
+    CombatFlagsT<int> Flags;                       // +0x38
+    unsigned int unk3c;
+    NiPointer<CombatCoverLocation> spCoverLocation; // +0x40
+    float fRadius;                                 // +0x48
+    unsigned int unk4c;
+
+private:
+    CombatSuppressiveFireRequest(const CombatSuppressiveFireRequest&);
+    CombatSuppressiveFireRequest& operator=(const CombatSuppressiveFireRequest&);
 };
 
-class CombatSuppressiveFireBehavior;
+class CombatTacticalUtilities
+{
+public:
+    static bool CanRequestSuppressiveFire(Actor* apActor);                             // 0x1409b5b90
+    static CombatSuppressiveFireBehavior* RequestSuppressiveFireBehavior(
+        CombatSuppressiveFireRequest& arRequest);                                      // 0x1409b5c40
+};
+
+class CombatUtilities
+{
+public:
+    static float CalculateDistanceSquared(const TESObjectREFR* apRef,
+                                          const NiPoint3& arPoint);                    // 0x1410b6b10
+};
+
+// The suppressive fire settings: the minimum range a request needs, and the time an attack from
+// cover keeps a request from counting as the first one.  Neither address is in the shared symbol
+// map, so both keep their placeholder names.
+extern float fCombatCoverSuppressiveFireMinTravelDistance_uValue_str;
+extern float fCombatCoverAttackedFromCoverRecently_uValue_str;
 
 // src: PC_PDB_2019 CombatBehaviorContextCover  (game/ai/combat/combatbehaviorusecover.h)
 class CombatBehaviorContextCover
 {
 public:
-    bool CheckSuppressiveFireAvailable() const;                         // 0x1411bbf50
+    bool RequestSuppressiveFire(const NiPoint3& arDestination,
+                                NiPointer<CombatSuppressiveFireBehavior>& arspBehavior) const;
 
     NiPointer<CombatCoverLocation> spCoverLocation;                     // +0x00
-    NiPointer<CombatSuppressiveFireBehavior> spSuppressiveFireBehavior; // +0x08
+    NiPointer<CombatSuppressiveFireBehavior> spSuppressiveFireBehavior;  // +0x08
     AITimer UpdateTimer;                                                // +0x10
     AITimeStamp fEnteredCoverTimeStamp;                                 // +0x18
     AITimeStamp fAttackedFromCoverTimeStamp;                            // +0x1c
@@ -990,244 +605,51 @@ public:
     bool bAttackLocationInvalid;                                        // +0x22
 };
 
-template <class TContext, class TParent>
-class CombatBehaviorContextChild : public TParent
+// src: PC_PDB_2019 0x1411bc0d0
+bool CombatBehaviorContextCover::RequestSuppressiveFire(
+    const NiPoint3& arDestination,
+    NiPointer<CombatSuppressiveFireBehavior>& arspBehavior) const
 {
-public:
-    TContext& QContext() const
+    CombatBehaviorController* const pController =
+        CombatBehaviorThread::GetCurrentThread()->pController;
+    CombatActorPtr spattacker;
+    CombatController* const pCombatController = pController->pCombatController;
+    const ActorHandle hContext = pCombatController->hAttacker;
+    CombatActorRef kRef;
+    kRef.pActor = pCombatController->spCachedAttacker.m_pObject;
+    kRef.hActor = kRef.pActor ? BSUntypedPointerHandle_21_5_hNull : hContext;
+    Actor* pAttacker = kRef.pActor;
+    if (kRef.hActor.iBits)
     {
-        return *reinterpret_cast<TContext*>(
-            CombatBehaviorThread::GetCurrentThread()->ContextPtr.GetObject());
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, spattacker.spActor);
+        pAttacker = spattacker.spActor.m_pObject;
     }
-};
+    spattacker.pActor = pAttacker;
 
-template <class TContext>
-class CombatBehaviorContextAction
-    : public CombatBehaviorContextChild<TContext, CombatBehaviorAction>
-{
-};
-
-class CombatUtilities
-{
-public:
-    static float CalculateDistanceSquared(const TESObjectREFR* apReference,
-                                          const NiPoint3& arLocation);        // 0x1410b6b10
-    static bool CheckStraightPath(TESObjectREFR* apReference, const NiPoint3& arStart,
-                                  NiPoint3& arEnd, float afTolerance,
-                                  float afStepHeight);                        // 0x1410b4950
-};
-
-class CombatAIFormulas
-{
-public:
-    static void CalcCoverRanges(Actor* apActor, const NiPoint3& arLocation,
-                                CombatRange& arRange);                        // 0x14123cb40
-};
-
-class CombatPathUtilities
-{
-public:
-    static CombatPath* CreatePath(Actor* apActor, const NiPoint3& arLocation, float afRadius,
-                                  CombatFlagsT<__int64> aFlags);              // 0x1411f7920
-    static CombatPath* CreateStraightPath(Actor* apActor, const NiPoint3& arLocation,
-                                          float afRadius,
-                                          CombatFlagsT<__int64> aFlags);      // 0x1411f84a0
-};
-
-// The largest float there is, the smallest cover band worth searching, the radius connected cover
-// is collected in, the direction the actor leans while it runs, and the search distance of the
-// path to cover on another edge.
-extern const float real_7f7fffff;
-extern const float fCombatCoverMinimumRangeSize_uValue_str;
-extern const float fCombatCoverChangePositionRadius_uValue_str;
-extern const float fCombatCoverChangePositionSearchDistanceMult_uValue_str;
-extern const float fCombatCoverChangePositionSearchDistanceMin_uValue_str;
-
-// The radius of the path to the new cover.
-extern const float CombatPath_DEFAULT_RADIUS;
-
-// src: PC_PDB_2019 CombatBehaviorChangeCoverPosition  (game/ai/combat/combatbehaviorusecover.h)
-__forceinline void AssignPoint3A_1(NiPoint3A& arDst, const NiPoint3& arSrc, unsigned int auiCond)
-{
-    arDst.x = arSrc.x;
-    arDst.y = arSrc.y;
-    if (auiCond & 1)
-        arDst.z = arSrc.z;
-    else
-        arDst.z = arSrc.z;
-}
-__forceinline void AssignPoint3A_2(NiPoint3A& arDst, const NiPoint3& arSrc, unsigned int auiCond)
-{
-    if (auiCond & 1)
+    if (CombatTacticalUtilities::CanRequestSuppressiveFire(pAttacker))
     {
-        arDst.x = arSrc.x;
-        arDst.y = arSrc.y;
-    }
-    else
-    {
-        arDst.x = arSrc.x;
-        arDst.y = arSrc.y;
-    }
-    arDst.z = arSrc.z;
-}
-class CombatBehaviorChangeCoverPosition
-    : public CombatBehaviorContextAction<CombatBehaviorContextCover>
-{
-public:
-    void Enter();
+        const float fMinRange = fCombatCoverSuppressiveFireMinTravelDistance_uValue_str;
 
-    NiPointer<CombatPath> spPath;                                       // +0x00
-    NiPointer<CombatCoverLocation> spCoverLocation;                     // +0x08
-    unsigned int uiConnectedCoverDirection;                             // +0x10
-    AITimer CheckCoverLocationTimer;                                    // +0x14
-};
-
-// src: PC_PDB_2019 0x1411bfb20
-void CombatBehaviorChangeCoverPosition::Enter()
-{
-    CombatHandlePtr<Actor> spattacker(GetCombatController()->GetAttacker());
-
-    CombatBehaviorContextCover& rContext = QContext();
-    if (rContext.spCoverLocation->CoverEdgeSegment.eCoverType >= 3
-        && Actor_GetWalkSpeed(spattacker.pPointer) > 0.0f
-        && rContext.spCoverLocation->CheckValid())
-    {
-        CombatState* const pCombatState = GetCombatController()->pCombatState;
-        const NiPoint3& rThreatLocation = pCombatState->GetTargetLocation();
-        const float fDistance =
-            sqrtf(CombatUtilities::CalculateDistanceSquared(spattacker.pPointer, rThreatLocation));
-
-        CombatRange coverRange;
-        CombatRange maximumCoverRange;
-        CombatAIFormulas::CalcCoverRanges(spattacker.pPointer, rThreatLocation, coverRange);
-
-        float fMaximumRange = GetCombatController()->pCombatInventory->fMaxRange;
-        if (fMaximumRange >= fDistance)
-            fMaximumRange = fDistance;
-        maximumCoverRange.fMaxRange =
-            fMaximumRange > coverRange.fMaxRange ? fMaximumRange : coverRange.fMaxRange;
-        maximumCoverRange.fMinRange = coverRange.fMinRange;
-
-        coverRange.LimitTo(pCombatState->bTargetKnown ? real_7f7fffff : fDistance);
+        if (CombatUtilities::CalculateDistanceSquared(pAttacker, arDestination) >
+            fMinRange * fMinRange)
         {
-            float fLim = pCombatState->bTargetKnown ? real_7f7fffff : fDistance;
-            float fMax = maximumCoverRange.fMaxRange;
-            if (fMax >= fLim)
-                fMax = fLim;
-            maximumCoverRange.fMaxRange = fMax;
-            if (maximumCoverRange.fMinRange >= fMax)
-                maximumCoverRange.fMinRange = fMax;
-        }
+            const bool bSuppressiveFire = pAttacker->bSuppressiveFire != 0;
+            pAttacker->bSuppressiveFire = 0;
 
-        if (coverRange.fMaxRange - coverRange.fMinRange >= fCombatCoverMinimumRangeSize_uValue_str)
-        {
-            NiPointer<CombatCoverSearch> spCoverSearch(new CombatCoverSearch(CombatCoverSearchData(
-                GetCombatController(), 0x201, coverRange, maximumCoverRange)));
+            CombatSuppressiveFireRequest request(
+                *pAttacker, CombatBehaviorAccessors::GetCombatState()->GetTargetLocation(), arDestination,
+                !spCoverLocation.m_pObject ||
+                    fAttackedFromCoverTimeStamp.GetElapsedTime() < fCombatCoverAttackedFromCoverRecently_uValue_str);
 
-            CombatPathingRequest request;
-            request.Start.SetLocation(Pathing::GetSingleton()->MakePathingLocation(spattacker.pPointer));
-            request.Flags.Flags |= 0x400000;
+            arspBehavior = CombatTacticalUtilities::RequestSuppressiveFireBehavior(request);
 
-            GetCombatController()->SetupPathingRequest(&request);
-            spCoverSearch->SetRequest(&request);
-            rContext.spCoverLocation->UnreserveCoverLocation();
-            const unsigned int uiCoverDirection = Actor_IsMirrored(spattacker.pPointer) ? 0 : 1;
-
-            BSTSmallArray<CombatConnectedCoverLocation, 16> connectedCoverLocationArray;
-            if (CombatCoverUtilities::FindConnectedCoverLocations(
-                    rContext.spCoverLocation, spCoverSearch, fCombatCoverChangePositionRadius_uValue_str,
-                    connectedCoverLocationArray))
-            {
-                Shuffle(connectedCoverLocationArray);
-
-                for (unsigned int uiIndex = 0;
-                     uiIndex < connectedCoverLocationArray.size && !spPath; ++uiIndex)
-                {
-                    const CombatConnectedCoverLocation& rConnected =
-                        connectedCoverLocationArray[uiIndex];
-                    const CombatCoverEdge& rEdge =
-                        spCoverSearch->CoverEdgeArray[rConnected.usCoverEdgeIndex];
-                    const CombatCoverEdgeSegment& rSegment =
-                        spCoverSearch->CoverEdgeSegmentArray[rConnected.usCoverEdgeSegmentIndex];
-
-                    if (rEdge.uiCoverKey == rContext.spCoverLocation->CoverEdge.uiCoverKey
-                        && fabsf(rConnected.fCoverOffset - rContext.spCoverLocation->fCoverOffset)
-                            < spCoverSearch->SearchData.fActorRadius * 2.0f
-                        && (rSegment.eCoverType < 5
-                            || uiCoverDirection == CombatCoverUtilities::GetCoverOffsetDirection(
-                                   rConnected.fCoverOffset)))
-                        continue;
-
-                    spCoverSearch->fCurrentDistance = rConnected.fDistance;
-                    NiPointer_CombatCoverLocation_operator_assign_CombatCoverLocation(&spCoverLocation,
-                                  CombatCoverUtilities::CheckCoverLocation(
-                                      rEdge, rSegment, rConnected.fCoverOffset,
-                                      spCoverSearch));
-                    if (!spCoverLocation)
-                        continue;
-
-                    uiConnectedCoverDirection = rConnected.ucDirection;
-                    NiPoint3 coverLocation(spCoverLocation->QLocation());
-                    if (spCoverLocation->CoverEdge.uiCoverKey
-                        != rContext.spCoverLocation->CoverEdge.uiCoverKey)
-                    {
-                        NiPointer_CombatPath_operator_assign_CombatPath(&spPath, CombatPathUtilities::CreatePath(
-                                                   spattacker.pPointer,
-                                                   spCoverLocation->QLocation(), CombatPath_DEFAULT_RADIUS,
-                                                   0x400402));
-
-                        NiPoint3A kUp; AssignPoint3A_1(kUp, uiConnectedCoverDirection == 0 ? NiPoint3::UNIT_Z : -NiPoint3::UNIT_Z, uiIndex);
-                        const NiPoint3& rLoc = spCoverLocation->QLocation();
-                        NiPoint3A kToCover;
-                        kToCover.x = rLoc.x - spattacker.pPointer->data.Location.x;
-                        kToCover.y = rLoc.y - spattacker.pPointer->data.Location.y;
-                        kToCover.z = rLoc.z - spattacker.pPointer->data.Location.z;
-                        NiPoint3A kNormal;
-                        kNormal = Vector3Normalize(DirectX::XMVector3Cross(kToCover, kUp));
-                        const float fRadius = Actor_GetRadius(spattacker.pPointer);
-                        const NiPoint3A kOffset(kNormal * fRadius * 2.0f);
-                        spPath->GetPathingRequest()->AddSearchArea(
-                            CombatMathUtilities::HalfSpace(kNormal, kOffset + spattacker.pPointer->data.Location), 0, false);
-
-                        float fSearchDistance = fCombatCoverChangePositionSearchDistanceMult_uValue_str * rConnected.fDistance;
-                        if (fSearchDistance <= fCombatCoverChangePositionSearchDistanceMin_uValue_str)
-                            fSearchDistance = fCombatCoverChangePositionSearchDistanceMin_uValue_str;
-                        CombatPath_SetSearchDistance(spPath, fSearchDistance);
-
-                        CombatPath_AddPathController(spPath,
-                                      new CombatChangePositionPathController(
-                                          uiConnectedCoverDirection));
-                        spPath->Queue();
-                    }
-                    else if (CombatUtilities::CheckStraightPath(
-                                 spattacker.pPointer, spattacker.pPointer->data.Location, coverLocation,
-                                 2.0f, -1.0f))
-                    {
-                        NiPointer_CombatPath_operator_assign_CombatPath(&spPath, CombatPathUtilities::CreateStraightPath(
-                                                   spattacker.pPointer,
-                                                   spCoverLocation->QLocation(),
-                                                   CombatPath_DEFAULT_RADIUS, 2));
-                        spPath->Queue();
-                    }
-                    else
-                    {
-                        spCoverLocation = 0;
-                        continue;
-                    }
-                }
-            }
-
-            rContext.spCoverLocation->ReserveCoverLocation();
-            spCoverSearch->FinishedSearch();
-            spCoverSearch->FinishedPath();
+            if (bSuppressiveFire)
+                pAttacker->bSuppressiveFire = 1;
+            else
+                pAttacker->bSuppressiveFire = 0;
         }
     }
 
-    if (!spPath)
-        CombatBehaviorAccessors::Fail();
+    return arspBehavior.m_pObject != 0;
 }
-}   // namespace ns_CombatBehaviorChangeCoverPosition_Enter
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
-#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
-#pragma pop_macro("NIREFOBJECTCTOR_SPECIAL_MEMBERS")
+}   // namespace ns_CombatBehaviorContextCover_RequestSuppressiveFire

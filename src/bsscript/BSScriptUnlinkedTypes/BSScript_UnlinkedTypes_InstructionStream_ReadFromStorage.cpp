@@ -22,14 +22,14 @@ extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_3215cdc
 struct MemoryContextScope
 {
     __forceinline MemoryContextScope(unsigned int auiContext)
-        : uiPrevious(etMemContextS_2)
+        : uiPrevious(etMemContextS)
     {
-        etMemContextS_2 = auiContext;
+        etMemContextS = auiContext;
     }
 
     __forceinline ~MemoryContextScope()
     {
-        etMemContextS_2 = uiPrevious;
+        etMemContextS = uiPrevious;
     }
 
     unsigned int uiPrevious;

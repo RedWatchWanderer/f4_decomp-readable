@@ -415,8 +415,8 @@ struct png_struct_def
 #define PNG_FLAG_CRC_CRITICAL_USE         0x0400
 #define PNG_CHUNK_ANCILLIARY(c)   (1 & ((c) >> 29))
 
-// png_read_data (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_read_data_2: the shared symbol map does not name it
-PNG_EXTERN void png_read_data_2 PNGARG((png_structp png_ptr, png_bytep data,
+// png_read_data (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_read_data: the shared symbol map does not name it
+PNG_EXTERN void png_read_data PNGARG((png_structp png_ptr, png_bytep data,
     png_size_t length));
 
 PNG_EXTERN void png_crc_read PNGARG((png_structp png_ptr, png_bytep buf,
@@ -434,7 +434,7 @@ png_crc_read(png_structp png_ptr, png_bytep buf, png_size_t length)
    if (png_ptr == NULL)
       return;
 
-   png_read_data_2(png_ptr, buf, length);
+   png_read_data(png_ptr, buf, length);
    png_calculate_crc(png_ptr, buf, length);
 }
 

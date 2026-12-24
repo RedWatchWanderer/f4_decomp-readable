@@ -157,7 +157,7 @@ bool CombatInventoryResourceManager::CheckResourceUnused(CombatInventoryItem* it
 
 // @f4 0x141046290
 namespace ns_CompareSortedItems {
-extern "C" uint32_t CompareSortedItems_CombatInventory(float* rcx, float* rdx)
+extern "C" uint32_t CompareSortedItems(float* rcx, float* rdx)
 {
     float val_rdx = *rdx;
     uint32_t result = 0xFFFFFFFFU;

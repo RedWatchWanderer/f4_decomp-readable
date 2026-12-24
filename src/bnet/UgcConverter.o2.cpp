@@ -33,22 +33,22 @@ struct UploadError {
 
 extern int bnet_ElementNode_GetString(const JsonObject *, const char *, EscapedStringView *);
 extern size_t bnet_impl_StringUtil_CodePointLength_char(const char *);
-extern int bnet_impl_StringUtil_Compare_char_char_u_int64(const char *, const char *, size_t);
-extern void bnet_impl_detail_FixedString_Append_14(UploadError *, const char *, size_t);
+extern int bnet_impl_StringUtil_Compare_char_uint64(const char *, const char *, size_t);
+extern void bnet_impl_detail_FixedString_Append_char_512_0_uint64(UploadError *, const char *, size_t);
 extern int bnet_ElementNode_GetInteger(const JsonObject *, const char *, unsigned *);
 extern int bnet_ElementNode_GetSizeType(const JsonObject *, const char *, unsigned __int64 *);
 extern int bnet_ElementNode_GetUnsignedLongLong(const JsonObject *, const char *, unsigned __int64 *);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(const EscapedStringView *, UploadString<40> *);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_65_1_1_bnet_impl_StdAllocator_char(const EscapedStringView *, UploadString<72> *);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char(const EscapedStringView *, UploadString<256> *);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char(const EscapedStringView *, UploadString<16> *);
-extern const char string_3060[], string_3061[], string_3062[],
-    string_3063[], string_3064[], string_3065[], string_3066[];
+extern void bnet_JsonSubString_CopyTo_33_1(const EscapedStringView *, UploadString<40> *);
+extern void bnet_JsonSubString_CopyTo_65_1(const EscapedStringView *, UploadString<72> *);
+extern void bnet_JsonSubString_CopyTo_256_1(const EscapedStringView *, UploadString<256> *);
+extern void bnet_JsonSubString_CopyTo_10_1(const EscapedStringView *, UploadString<16> *);
+extern const char str_Content_upload_detail_converter_type_not[], str_Content_upload_detail_converter_status_n[], str_Content_upload_detail_converter_start_dt[],
+    str_Content_upload_detail_converter_size_not[], str_Content_upload_detail_converter_filename[], str_Content_upload_detail_converter_upload_i[], str_Content_upload_detail_converter_content[];
 
 inline void UploadError::assign(const char *message) {
     length = 0;
     text[0] = 0;
-    bnet_impl_detail_FixedString_Append_14(this, message, bnet_impl_StringUtil_CodePointLength_char(message));
+    bnet_impl_detail_FixedString_Append_char_512_0_uint64(this, message, bnet_impl_StringUtil_CodePointLength_char(message));
 }
 
 void bnet_UgcConverter_ConvertUploadDetails(const JsonObject *object, Upload *upload,
@@ -56,34 +56,34 @@ void bnet_UgcConverter_ConvertUploadDetails(const JsonObject *object, Upload *up
     *result = 0x2000000000005ULL;
     EscapedStringView type;
     if (bnet_ElementNode_GetString(object, "type", &type))
-        return error->assign(string_3060);
+        return error->assign(str_Content_upload_detail_converter_type_not);
     bool multipart = type.size == bnet_impl_StringUtil_CodePointLength_char("multipart") &&
-                     bnet_impl_StringUtil_Compare_char_char_u_int64(type.data, "multipart", type.size) == 0;
+                     bnet_impl_StringUtil_Compare_char_uint64(type.data, "multipart", type.size) == 0;
     unsigned status;
     if (bnet_ElementNode_GetInteger(object, "status", &status))
-        return error->assign(string_3061);
+        return error->assign(str_Content_upload_detail_converter_status_n);
     upload->status = status;
     EscapedStringView start;
     if (bnet_ElementNode_GetString(object, "start_dt_tm", &start))
-        return error->assign(string_3062);
-    bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(&start, &upload->startTime);
+        return error->assign(str_Content_upload_detail_converter_start_dt);
+    bnet_JsonSubString_CopyTo_33_1(&start, &upload->startTime);
     unsigned __int64 size;
     if (bnet_ElementNode_GetSizeType(object, "size", &size))
-        return error->assign(string_3063);
+        return error->assign(str_Content_upload_detail_converter_size_not);
     upload->size = size;
     EscapedStringView checksum;
     bnet_ElementNode_GetString(object, "checksum", &checksum);
-    bnet_JsonSubString_CopyTo_bnet_impl_FixedString_65_1_1_bnet_impl_StdAllocator_char(&checksum, &upload->checksum);
+    bnet_JsonSubString_CopyTo_65_1(&checksum, &upload->checksum);
     EscapedStringView filename;
     if (bnet_ElementNode_GetString(object, "filename", &filename))
-        return error->assign(string_3064);
-    bnet_JsonSubString_CopyTo_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char(&filename, &upload->filename);
+        return error->assign(str_Content_upload_detail_converter_filename);
+    bnet_JsonSubString_CopyTo_256_1(&filename, &upload->filename);
     if (bnet_ElementNode_GetUnsignedLongLong(object, "upload_id", &upload->uploadId))
-        return error->assign(string_3065);
+        return error->assign(str_Content_upload_detail_converter_upload_i);
     EscapedStringView content;
     if (bnet_ElementNode_GetString(object, "content_id", &content))
-        return error->assign(string_3066);
-    bnet_JsonSubString_CopyTo_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char(&content, &upload->contentId);
+        return error->assign(str_Content_upload_detail_converter_content);
+    bnet_JsonSubString_CopyTo_10_1(&content, &upload->contentId);
     if (multipart) {
         unsigned __int64 bytesUploaded;
         bnet_ElementNode_GetUnsignedLongLong(object, "bytes_uploaded", &bytesUploaded);

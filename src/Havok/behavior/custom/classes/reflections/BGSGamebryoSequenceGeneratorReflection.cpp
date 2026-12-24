@@ -83,8 +83,8 @@ extern void (*BGSGamebryoSequenceGeneratorTypeInfo_m_finishLoadedObjectFunction)
 extern void (*BGSGamebryoSequenceGeneratorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BGSGamebryoSequenceGeneratorTypeInfo_m_vtable;
 extern unsigned __int64 BGSGamebryoSequenceGeneratorTypeInfo_m_size;
-extern char string_2104[];
-extern char string_2105[];
+extern char str_BGSGamebryoSequenceGenerator[];
+extern char str_BGSGamebryoSequenceGenerator_2[];
 void* getVtableBGSGamebryoSequenceGenerator();
 void finishLoadedObjectBGSGamebryoSequenceGenerator();
 void cleanupLoadedObjectBGSGamebryoSequenceGenerator();
@@ -92,8 +92,8 @@ void cleanupLoadedObjectBGSGamebryoSequenceGenerator();
 void init_BGSGamebryoSequenceGeneratorTypeInfo()
 {
 	void* pResult = getVtableBGSGamebryoSequenceGenerator();
-	BGSGamebryoSequenceGeneratorTypeInfo = string_2104;
-	BGSGamebryoSequenceGeneratorTypeInfo_m_scopedName = string_2105;
+	BGSGamebryoSequenceGeneratorTypeInfo = str_BGSGamebryoSequenceGenerator;
+	BGSGamebryoSequenceGeneratorTypeInfo_m_scopedName = str_BGSGamebryoSequenceGenerator_2;
 	BGSGamebryoSequenceGeneratorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBGSGamebryoSequenceGenerator;
 	BGSGamebryoSequenceGeneratorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBGSGamebryoSequenceGenerator;
 	BGSGamebryoSequenceGeneratorTypeInfo_m_vtable = pResult;

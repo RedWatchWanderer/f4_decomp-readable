@@ -290,7 +290,7 @@ struct NiPoint3
     }
 };
 
-extern NiPoint3 NiPoint3_ZERO_2; // NiPoint3::ZERO
+extern NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO
 
 struct NiOBBRoot
 {
@@ -327,8 +327,8 @@ struct NiCollisionGroup
         void* pvCallbackData1;
 
         Intersect()
-            : pkRoot0(0), pkRoot1(0), pkObj0(0), pkObj1(0), fTime(0.0f), kPoint(NiPoint3_ZERO_2),
-              kNormal0(NiPoint3_ZERO_2), kNormal1(NiPoint3_ZERO_2), pvCallbackData0(0), pvCallbackData1(0)
+            : pkRoot0(0), pkRoot1(0), pkObj0(0), pkObj1(0), fTime(0.0f), kPoint(NiPoint3_ZERO),
+              kNormal0(NiPoint3_ZERO), kNormal1(NiPoint3_ZERO), pvCallbackData0(0), pvCallbackData1(0)
         {
         }
     };
@@ -359,8 +359,8 @@ int NiOBBNode::BoxBoxCollision(NiOBBNode* pTestNode, NiAVObject* pkRoot0, NiAVOb
     const NiPoint3 kVelocity0 = m_box.m_pkRoot->m_kVelocity;
     const NiPoint3 kVelocity1 = pTestNode->m_box.m_pkRoot->m_kVelocity;
     int bIntersect;
-    if (kVelocity0.x == NiPoint3_ZERO_2.x && kVelocity0.y == NiPoint3_ZERO_2.y && kVelocity0.z == NiPoint3_ZERO_2.z
-        && kVelocity1.x == NiPoint3_ZERO_2.x && kVelocity1.y == NiPoint3_ZERO_2.y && kVelocity1.z == NiPoint3_ZERO_2.z)
+    if (kVelocity0.x == NiPoint3_ZERO.x && kVelocity0.y == NiPoint3_ZERO.y && kVelocity0.z == NiPoint3_ZERO.z
+        && kVelocity1.x == NiPoint3_ZERO.x && kVelocity1.y == NiPoint3_ZERO.y && kVelocity1.z == NiPoint3_ZERO.z)
     {
         intr.fTime = 0.0f;
         intr.kPoint = (pTestNode->m_box.m_kCenter + m_box.m_kCenter) * 0.5f;

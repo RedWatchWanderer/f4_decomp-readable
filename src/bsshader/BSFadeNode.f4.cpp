@@ -10,7 +10,7 @@
 #include "Setting.h"
 
 // @f4 0x1427d04c0
-namespace ns_BSFadeNode_ctor_void {
+namespace ns_BSFadeNode_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -104,7 +104,7 @@ BSFadeNode::BSFadeNode() : NiNode(0)
 {
     ResetSettingsDefaults(reinterpret_cast<Settings*>(this));
 }
-}   // namespace ns_BSFadeNode_ctor_void
+}   // namespace ns_BSFadeNode_ctor
 
 // @f4 0x1427d0560
 namespace ns_BSFadeNode_ctor_NiNode {
@@ -276,7 +276,7 @@ class NiObjectNET : public NiObject
     NiPointer<NiTimeController> m_spControllers;
     NiExtraDataContainer *pExtra;
 };
-extern void NiObjectNET_SetName_NiObjectNET(NiObjectNET *, const BSFixedString &);
+extern void NiObjectNET_SetName(NiObjectNET *, const BSFixedString &);
 
 // src: PC_PDB_2019 NiPoint4
 class NiPoint4
@@ -576,7 +576,7 @@ BSFadeNode::BSFadeNode(NiNode *apNode) : NiNode(0)
 {
     NiNode *originalNode = apNode;
     NiPointer<NiNode> shell;
-    NiObjectNET_SetName_NiObjectNET(this, apNode->m_kName);
+    NiObjectNET_SetName(this, apNode->m_kName);
     m_uFlags.SetBit(10, apNode->m_uFlags.GetBit(10));
     m_uFlags.SetBit(12, apNode->m_uFlags.GetBit(12));
     if (apNode->IsKindOf(&NiBillboardNode_ms_RTTI) || apNode->GetRTTI() == &BSMasterParticleSystem_ms_RTTI || apNode->IsKindOf(&BSMultiBoundNode_ms_RTTI))
@@ -585,7 +585,7 @@ BSFadeNode::BSFadeNode(NiNode *apNode) : NiNode(0)
         shell = new NiNode(0);
         apNode = shell.get();
         apNode->AttachChild(child, true);
-        NiObjectNET_SetName_NiObjectNET(child, *BSFadeNode_pFadeNodeAnimName);
+        NiObjectNET_SetName(child, *BSFadeNode_pFadeNodeAnimName);
     }
     else
     {
@@ -640,7 +640,7 @@ BSFadeNode::BSFadeNode(NiNode *apNode) : NiNode(0)
 namespace ns_BSFadeNode_InitSDM {
 // src: PC_PDB_2019 0x1427d1f80
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -745,10 +745,10 @@ extern NiPointer<BSFadeNode> BSFadeNode_spNullFadeNode;
 
 struct MemoryContextScope {
     MemoryContextScope(uint32_t auiContext) {
-        uiOldContext = etMemContextS_2;
-        etMemContextS_2 = auiContext;
+        uiOldContext = etMemContextS;
+        etMemContextS = auiContext;
     }
-    ~MemoryContextScope() { etMemContextS_2 = uiOldContext; }
+    ~MemoryContextScope() { etMemContextS = uiOldContext; }
     uint32_t uiOldContext;
 };
 
@@ -842,13 +842,13 @@ extern void BSShaderProperty_ClearRenderPasses(BSShaderProperty *);
 extern void BSMultiIndexTriShape_SetFadeNode(BSMultiIndexTriShape *, BSFadeNode *);
 extern NiAVObject *NiSwitchNode_GetActiveChild(const NiSwitchNode *);
 extern char BSOrderedNode_ms_RTTI;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  MemoryContext(unsigned value) : previous(etMemContextS_2) {
-    etMemContextS_2 = value;
+  MemoryContext(unsigned value) : previous(etMemContextS) {
+    etMemContextS = value;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 template <class T> struct NiPointer {
   T *ptr;

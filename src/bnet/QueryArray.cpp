@@ -33,9 +33,9 @@ struct Buffer
         const char* text = other.m_data.first;
         if (other.m_data.end == other.m_data.first)
             text = other.m_buffer;
-        bnet_impl_detail_FixedString_Append_38(text, count);
+        bnet_impl_detail_FixedString_Append_500_uint64(text, count);
     }
-    void bnet_impl_detail_FixedString_Append_38(const char* text, uint64_t length);
+    void bnet_impl_detail_FixedString_Append_500_uint64(const char* text, uint64_t length);
 
     TextBuffer m_data;      // +0x0
     uint64_t m_length;      // +0x18
@@ -85,21 +85,21 @@ void bnet_QueryArray_dtor(Object* apArg1)
 
 // @f4 0x1426b5500
 namespace ns_bnet_QueryArray_Close {
-extern char string_779[];
+extern char str_empty_35[];
 struct Writer {
     char pad00[0x218];
     size_t depth;   // 218
     char pad220;
     bool pretty;    // 221
 };
-void bnet_impl_detail_FixedString_Append_38(Writer* writer, const char* text, uint32_t count);
+void bnet_impl_detail_FixedString_Append_500_uint64(Writer* writer, const char* text, uint32_t count);
 
 // Closes one nesting level, writing the newline at 0x142d38004 when pretty-printing.
 void bnet_QueryArray_Close(Writer* writer)
 {
     if (writer->depth) {
         if (writer->pretty) {
-            bnet_impl_detail_FixedString_Append_38(writer, string_779, 1);
+            bnet_impl_detail_FixedString_Append_500_uint64(writer, str_empty_35, 1);
         }
         --writer->depth;
     }
@@ -108,24 +108,24 @@ void bnet_QueryArray_Close(Writer* writer)
 
 // @f4 0x1426b5540
 namespace ns_bnet_QueryArray_Open {
-extern char string_1362[];
-extern char string_3075[];
+extern char str_empty_46[];
+extern char str_empty_77[];
 struct Writer {
     char pad00[0x218];
     size_t depth;   // 218
     char pad220;
     bool pretty;    // 221
 };
-void bnet_impl_detail_FixedString_Append_38(Writer* writer, const char* text, uint32_t count);
+void bnet_impl_detail_FixedString_Append_500_uint64(Writer* writer, const char* text, uint32_t count);
 
 // Opens one nesting level, writing the separator (1 or 2 characters) first when pretty-printing.
 void bnet_QueryArray_Open(Writer* writer)
 {
     if (writer->pretty) {
         if (writer->pad220) {
-            bnet_impl_detail_FixedString_Append_38(writer, string_1362, 1);
+            bnet_impl_detail_FixedString_Append_500_uint64(writer, str_empty_46, 1);
         } else {
-            bnet_impl_detail_FixedString_Append_38(writer, string_3075, 2);
+            bnet_impl_detail_FixedString_Append_500_uint64(writer, str_empty_77, 2);
         }
     }
     ++writer->depth;
@@ -134,13 +134,13 @@ void bnet_QueryArray_Open(Writer* writer)
 }   // namespace ns_bnet_QueryArray_Open
 
 // @f4 0x1426b5590
-namespace ns_bnet_QueryArray_Push_bnet_QueryArray {
+namespace ns_bnet_QueryArray_Push {
 struct Writer;
 
 // The separator written between entries.  src: reasoned name
-extern const char string_60[];
+extern const char str_empty_14[];
 
-void bnet_impl_detail_FixedString_Append_38(Writer* writer, const char* text, uint64_t length);
+void bnet_impl_detail_FixedString_Append_500_uint64(Writer* writer, const char* text, uint64_t length);
 
 // src: reasoned name
 struct Writer {
@@ -159,17 +159,17 @@ struct Text {
 };
 
 // Writes a separator (unless first) and then the text.  src: reasoned name
-void bnet_QueryArray_Push_bnet_QueryArray(Writer* writer, Text* text)
+void bnet_QueryArray_Push(Writer* writer, Text* text)
 {
     if (!writer->stream)
         return;
     if (!writer->first)
-        bnet_impl_detail_FixedString_Append_38(writer, string_60, 1);
+        bnet_impl_detail_FixedString_Append_500_uint64(writer, str_empty_14, 1);
     writer->first = false;
     uint64_t length = text->length;
-    bnet_impl_detail_FixedString_Append_38(writer, text->end != text->data ? text->data : text->buffer, length);
+    bnet_impl_detail_FixedString_Append_500_uint64(writer, text->end != text->data ? text->data : text->buffer, length);
 }
-}   // namespace ns_bnet_QueryArray_Push_bnet_QueryArray
+}   // namespace ns_bnet_QueryArray_Push
 
 // @f4 0x1426b55f0
 namespace ns_bnet_QueryArray_Push_char {
@@ -179,12 +179,12 @@ struct JsonWriter;
 
 struct WritableValue
 {
-	void bnet_impl_StringUtil_PercentEncode_2(JsonWriter* a_writer);  // writes the value's text
+	void bnet_impl_StringUtil_PercentEncode_500(JsonWriter* a_writer);  // writes the value's text
 };
 
 struct JsonWriter
 {
-	void bnet_impl_detail_FixedString_Append_38(const char* a_text, uint32_t a_length);  // raw write
+	void bnet_impl_detail_FixedString_Append_500_uint64(const char* a_text, uint32_t a_length);  // raw write
 	void bnet_QueryArray_Push_char(WritableValue* a_value);
 
 	uint64_t unk000;  // 000
@@ -263,41 +263,41 @@ void JsonWriter::bnet_QueryArray_Push_char(WritableValue* a_value)
 	if (!output || !a_value)
 		return;
 	if (!firstItem)
-		bnet_impl_detail_FixedString_Append_38(",", 1);
+		bnet_impl_detail_FixedString_Append_500_uint64(",", 1);
 	firstItem = false;
-	bnet_impl_detail_FixedString_Append_38("\"", 1);
-	a_value->bnet_impl_StringUtil_PercentEncode_2(this);
-	bnet_impl_detail_FixedString_Append_38("\"", 1);
+	bnet_impl_detail_FixedString_Append_500_uint64("\"", 1);
+	a_value->bnet_impl_StringUtil_PercentEncode_500(this);
+	bnet_impl_detail_FixedString_Append_500_uint64("\"", 1);
 }
 }   // namespace ns_bnet_QueryArray_Push_char
 
 // @f4 0x1426b5680
-namespace ns_bnet_QueryArray_Push_char_bnet_NoQuotesT {
-extern char string_60[];
+namespace ns_bnet_QueryArray_Push_NoQuotesT {
+extern char str_empty_14[];
 struct Writer {
     char pad00[0x218];
     size_t depth;   // 218
     char pad220;
     bool pretty;    // 221
 };
-void bnet_impl_detail_FixedString_Append_38(Writer* writer, const char* text, uint32_t count);
-void bnet_impl_StringUtil_PercentEncode_2(void* value, Writer* writer);
+void bnet_impl_detail_FixedString_Append_500_uint64(Writer* writer, const char* text, uint32_t count);
+void bnet_impl_StringUtil_PercentEncode_500(void* value, Writer* writer);
 
-// Writes the value (bnet_impl_StringUtil_PercentEncode_2) inside an open level, with the separator at 0x142c5aa80 before all but the first.
-void bnet_QueryArray_Push_char_bnet_NoQuotesT(Writer* writer, void* value)
+// Writes the value (bnet_impl_StringUtil_PercentEncode_500) inside an open level, with the separator at 0x142c5aa80 before all but the first.
+void bnet_QueryArray_Push_NoQuotesT(Writer* writer, void* value)
 {
     if (writer->depth && value) {
         if (!writer->pad220) {
-            bnet_impl_detail_FixedString_Append_38(writer, string_60, 1);
+            bnet_impl_detail_FixedString_Append_500_uint64(writer, str_empty_14, 1);
         }
         writer->pad220 = 0;
-        bnet_impl_StringUtil_PercentEncode_2(value, writer);
+        bnet_impl_StringUtil_PercentEncode_500(value, writer);
     }
 }
-}   // namespace ns_bnet_QueryArray_Push_char_bnet_NoQuotesT
+}   // namespace ns_bnet_QueryArray_Push_NoQuotesT
 
 // @f4 0x1426b56e0
-namespace ns_bnet_QueryArray_Push_char_bool {
+namespace ns_bnet_QueryArray_Push_bool {
 struct Object;
 
 struct Object
@@ -307,12 +307,12 @@ struct Object
 	unsigned char u220;
 };
 
-extern char string_60[];
-extern char string_1357[];
-void bnet_impl_detail_FixedString_Append_38(Object*, void*, unsigned int);
-void bnet_impl_StringUtil_PercentEncode_2(unsigned __int64, Object*);
+extern char str_empty_14[];
+extern char str_empty_42[];
+void bnet_impl_detail_FixedString_Append_500_uint64(Object*, void*, unsigned int);
+void bnet_impl_StringUtil_PercentEncode_500(unsigned __int64, Object*);
 
-void bnet_QueryArray_Push_char_bool(Object* apThis, unsigned __int64 auiArg1, unsigned char auiArg2)
+void bnet_QueryArray_Push_bool(Object* apThis, unsigned __int64 auiArg1, unsigned char auiArg2)
 {
 	if (apThis->u218)
 	{
@@ -320,18 +320,18 @@ void bnet_QueryArray_Push_char_bool(Object* apThis, unsigned __int64 auiArg1, un
 	{
 	if (!apThis->u220)
 	{
-	bnet_impl_detail_FixedString_Append_38(apThis, string_60, 1);
+	bnet_impl_detail_FixedString_Append_500_uint64(apThis, str_empty_14, 1);
 	}
 	apThis->u220 = 0;
 	if ((unsigned char)((unsigned char)auiArg2))
 	{
-	bnet_impl_detail_FixedString_Append_38(apThis, string_1357, 1);
-	bnet_impl_StringUtil_PercentEncode_2(auiArg1, apThis);
-	bnet_impl_detail_FixedString_Append_38(apThis, string_1357, 1);
+	bnet_impl_detail_FixedString_Append_500_uint64(apThis, str_empty_42, 1);
+	bnet_impl_StringUtil_PercentEncode_500(auiArg1, apThis);
+	bnet_impl_detail_FixedString_Append_500_uint64(apThis, str_empty_42, 1);
 	return;
 	}
-	bnet_impl_StringUtil_PercentEncode_2(auiArg1, apThis);
+	bnet_impl_StringUtil_PercentEncode_500(auiArg1, apThis);
 	}
 	}
 }
-}   // namespace ns_bnet_QueryArray_Push_char_bool
+}   // namespace ns_bnet_QueryArray_Push_bool

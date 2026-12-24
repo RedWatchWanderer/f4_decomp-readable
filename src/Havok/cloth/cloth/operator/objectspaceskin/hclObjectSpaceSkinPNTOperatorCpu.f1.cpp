@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141e971d0
-namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_hclObjectSpaceSkinPNTOperatorCpu {
+namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockPNT_PackedBlockData_FloatComponent {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 // src: PC_PDB_2019 0x141e971d0
 
@@ -545,10 +545,10 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformCpu<
 	const hclObjectSpaceDeformer::LocalBlockPNT*,
 	const hkMatrix4f*,
 	const hclBuffer&) const;
-}   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_hclObjectSpaceSkinPNTOperatorCpu
+}   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockPNT_PackedBlockData_FloatComponent
 
 // @f4 0x141e97f00
-namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_hclObjectSpaceSkinPNTOperatorCpu_2 {
+namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 // src: PC_PDB_2019 0x141e97f00
 
@@ -1082,10 +1082,10 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformCpu<
 	const hclObjectSpaceDeformer::LocalBlockPNT*,
 	const hkMatrix4f*,
 	const hclBuffer&) const;
-}   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_hclObjectSpaceSkinPNTOperatorCpu_2
+}   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent
 
 // @f4 0x141e98b90
-namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_hclObjectSpaceSkinPNTOperatorCpu_3 {
+namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPNTO {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 // src: PC_PDB_2019 0x141e98b90
 
@@ -1614,10 +1614,10 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformCpu<
 	const hclObjectSpaceDeformer::LocalBlockPNT*,
 	const hkMatrix4f*,
 	const hclBuffer&) const;
-}   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_hclObjectSpaceSkinPNTOperatorCpu_3
+}   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPNTO
 
 // @f4 0x141e9a5e0
-namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_hclObjectSpaceSkinPNTOperatorCpu_5 {
+namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 // src: PC_PDB_2019 0x141e9a5e0
 
@@ -2139,10 +2139,10 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformCpu<
 	const hclObjectSpaceDeformer::LocalBlockUnpackedPNT*,
 	const hkMatrix4f*,
 	const hclBuffer&) const;
-}   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_hclObjectSpaceSkinPNTOperatorCpu_5
+}   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent
 
 // @f4 0x141e9b200
-namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_hclObjectSpaceSkinPNTOperatorCpu_6 {
+namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 // src: PC_PDB_2019 0x141e9b200
 
@@ -2667,10 +2667,10 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformCpu<
 	const hclObjectSpaceDeformer::LocalBlockUnpackedPNT*,
 	const hkMatrix4f*,
 	const hclBuffer&) const;
-}   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_hclObjectSpaceSkinPNTOperatorCpu_6
+}   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent
 
 // @f4 0x141e9bd90
-namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_hclObjectSpaceSkinPNTOperatorCpu_7 {
+namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_hclObjectSpaceSkinPNTOperatorCpu {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 // src: PC_PDB_2019 0x141e9bd90
 
@@ -3194,10 +3194,10 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformCpu<
 	const hclObjectSpaceDeformer::LocalBlockUnpackedPNT*,
 	const hkMatrix4f*,
 	const hclBuffer&) const;
-}   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_hclObjectSpaceSkinPNTOperatorCpu_7
+}   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_hclObjectSpaceSkinPNTOperatorCpu
 
 // @f4 0x141e9c970
-namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_hclObjectSpaceSkinPNTOperatorCpu_8 {
+namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_hclObjectSpaceSkinPNTOperatorCpu_2 {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 // src: PC_PDB_2019 0x141e9c970
 
@@ -3719,4 +3719,4 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformCpu<
 	const hclObjectSpaceDeformer::LocalBlockUnpackedPNT*,
 	const hkMatrix4f*,
 	const hclBuffer&) const;
-}   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_hclObjectSpaceSkinPNTOperatorCpu_8
+}   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_hclObjectSpaceSkinPNTOperatorCpu_2

@@ -8,7 +8,7 @@
 namespace ns_bnet_BeamUserData_MoveAccessToken {
 struct Object;
 
-void bnet_impl_detail_FixedString_ctor_16(Object* destination, const Object* source, void* unk3, void* unk4, uint32_t flags); // base copy
+void bnet_impl_detail_FixedString_ctor_char_1100(Object* destination, const Object* source, void* unk3, void* unk4, uint32_t flags); // base copy
 
 struct Object
 {
@@ -21,7 +21,7 @@ struct Object
 // Copies this object into the destination: the base part, then the field at 0x470.
 Object* Object::bnet_BeamUserData_MoveAccessToken(Object* destination, void* unk3, void* unk4) const
 {
-    bnet_impl_detail_FixedString_ctor_16(destination, this, unk3, unk4, 0);
+    bnet_impl_detail_FixedString_ctor_char_1100(destination, this, unk3, unk4, 0);
     destination->unk470 = unk470;
     return destination;
 }
@@ -33,12 +33,12 @@ struct Object {
     char pad00[0x478];
     char member[1];  // 478
 };
-void bnet_impl_detail_FixedString_ctor_28(void* result, void* member, void* a, void* b, uint32_t c);
+void bnet_impl_detail_FixedString_ctor_char_40(void* result, void* member, void* a, void* b, uint32_t c);
 
 // Builds the result from the member at +0x478.
 void* bnet_BeamUserData_MoveUserId(Object* object, void* result, void* a, void* b)
 {
-    bnet_impl_detail_FixedString_ctor_28(result, object->member, a, b, 0);
+    bnet_impl_detail_FixedString_ctor_char_40(result, object->member, a, b, 0);
     return result;
 }
 }   // namespace ns_bnet_BeamUserData_MoveUserId
@@ -49,12 +49,12 @@ struct Object {
     char pad00[0x4c0];
     char member[1];  // 4C0
 };
-void bnet_impl_detail_FixedString_ctor_BSModsManager(void* result, void* member, void* a, void* b, uint32_t c);
+void bnet_impl_detail_FixedString_ctor_char_64(void* result, void* member, void* a, void* b, uint32_t c);
 
 // Builds the result from the member at +0x4c0.
 void* bnet_BeamUserData_MoveUsername(Object* object, void* result, void* a, void* b)
 {
-    bnet_impl_detail_FixedString_ctor_BSModsManager(result, object->member, a, b, 0);
+    bnet_impl_detail_FixedString_ctor_char_64(result, object->member, a, b, 0);
     return result;
 }
 }   // namespace ns_bnet_BeamUserData_MoveUsername

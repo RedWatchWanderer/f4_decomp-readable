@@ -150,7 +150,7 @@ public:
     bool DemoteReference(TESObjectREFR* apRef, TESForm* apForm, bool abFlag);   // parameter names are guesses
 };
 
-extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS;   // BGSDynamicPersistenceManager* pInstanceS
+extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;   // BGSDynamicPersistenceManager* pInstanceS
 
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry
@@ -260,7 +260,7 @@ void CommandEffect::ClearTargetImpl()
         spcaster->InvalidateCommandedActorEffect(this);
     if (spcommanded && spcommanded != spcaster)
     {
-        BGSDynamicPersistenceManager* pManager = BSTSingletonExplicit_pInstanceS;
+        BGSDynamicPersistenceManager* pManager = BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
         pManager->DemoteReference(spcommanded, TESForm::GetFormByNumericID(0x294), false);
     }
     ActiveEffect::ClearTargetImpl();
@@ -728,7 +728,7 @@ public:
     bool PromoteReference(TESObjectREFR* apRef, TESForm* apOwner) throw();
 };
 
-extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS;   // BGSDynamicPersistenceManager::pInstanceS
+extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;   // BGSDynamicPersistenceManager::pInstanceS
 
 // src: PC_PDB_2019 (ActiveEffect: the caster's handle at 0x38)
 class ActiveEffect
@@ -764,7 +764,7 @@ void CommandEffect::Start()
     if (spcommanded && spcaster && spcommanded != spcaster)
     {
         spcommanded->InitCommandedActor(spcaster, this);
-        BGSDynamicPersistenceManager* pManager = BSTSingletonExplicit_pInstanceS;
+        BGSDynamicPersistenceManager* pManager = BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
         pManager->PromoteReference(spcommanded, TESForm::GetFormByNumericID(0x294));
     }
 }

@@ -1,13 +1,16 @@
 // Functions of game/ai/NonMorphFaceManagement in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <new>
+#include <string.h>
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 
 // @f4 0x1409c4890
-namespace ns_RetrieveInternalHandle_u_int {
+namespace ns_RetrieveInternalHandle_uint {
 extern char MemoryManager_Instance_cbuffer[];        // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;  // uiinitFence
 
@@ -58,21 +61,21 @@ namespace
     };
 }
 
-extern BSSpinLock ProtectInternalDataLock_3;                   // ProtectInternalDataLock
-extern NMFM_InternalInstanceData* pFreeList_2;   // pFreeList
-extern NMFM_InternalInstanceData* pUpdateList_2;   // pUpdateList
+extern BSSpinLock ProtectInternalDataLock_2;                   // ProtectInternalDataLock
+extern NMFM_InternalInstanceData* pFreeList;   // pFreeList
+extern NMFM_InternalInstanceData* pUpdateList;   // pUpdateList
 
 namespace
 {
 // src: PC_PDB_2019 0x1409c4890
 NMFM_InternalInstanceData* RetrieveInternalHandle(unsigned int auiNumChannels)
 {
-    BSAutoLock<BSSpinLock> guard(ProtectInternalDataLock_3);
+    BSAutoLock<BSSpinLock> guard(ProtectInternalDataLock_2);
     NMFM_InternalInstanceData* entry;
-    if (auiNumChannels <= 6 && pFreeList_2)
+    if (auiNumChannels <= 6 && pFreeList)
     {
-        entry = pFreeList_2;
-        pFreeList_2 = entry->next;
+        entry = pFreeList;
+        pFreeList = entry->next;
         entry->numChannels = auiNumChannels;
         memset(entry->channelValues, 0, auiNumChannels * sizeof(*entry->channelValues));
     }
@@ -91,12 +94,121 @@ NMFM_InternalInstanceData* RetrieveInternalHandle(unsigned int auiNumChannels)
                 new (entry->channelNames + i) BSFixedString;
         }
     }
-    entry->next = pUpdateList_2;
-    pUpdateList_2 = entry;
+    entry->next = pUpdateList;
+    pUpdateList = entry;
     return entry;
 }
 }
-}   // namespace ns_RetrieveInternalHandle_u_int
+}   // namespace ns_RetrieveInternalHandle_uint
+
+// @f4 0x1409c4b90
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+namespace ns_InitializeInternalHandleData {
+class LipSynchAnim;
+
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+
+class BSSoundHandle
+{
+public:
+    BSSoundHandle() : iSoundID(0xffffffff), bAssumeSuccess(false), eState(0) {}
+
+    unsigned int iSoundID;
+    bool bAssumeSuccess;
+    unsigned char eState;
+};
+
+class BSAnimationGraphManager;
+template <class T> struct BSTSmartPointerIntrusiveRefCount;
+
+template <class T, template <class> class Policy>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer() : pPtr(0) {}
+    ~BSTSmartPointer();
+    T* pPtr;
+};
+namespace LipSynchAnimDB
+{
+    struct DBTraits;
+}
+
+namespace BSResource
+{
+    template <class T>
+    class EntryDB;
+
+    template <class T, class TDB>
+    struct EntryDBTraits
+    {
+        struct CArgs;
+    };
+
+    template <class T, class TArgs>
+    class Entry;
+
+    template <class TEntry, class TEntryDB>
+    class RHandleType
+    {
+    public:
+        RHandleType() : pEntry(0) {}
+        RHandleType(TEntry* apEntry) : pEntry(apEntry) {}
+        ~RHandleType();
+
+        TEntry* pEntry;
+    };
+}
+
+typedef BSResource::Entry<LipSynchAnim*, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits> >::CArgs> LipEntry;
+typedef BSResource::RHandleType<LipEntry, BSResource::EntryDB<LipSynchAnimDB::DBTraits> > LipHandle;
+
+namespace
+{
+    struct NMFM_InternalInstanceData
+    {
+        NMFM_InternalInstanceData(unsigned int auiNumChannels)
+            : pNext(0), spGraphManager(), pChannelData(0), pChannelNames(0), hAnim(), hSound(), uiNumChannels(auiNumChannels)
+        {
+            pChannelData = reinterpret_cast<float*>(this + 1);
+            memset(pChannelData, 0, uiNumChannels * sizeof(float));
+            pChannelNames = reinterpret_cast<BSFixedString*>(pChannelData + uiNumChannels);
+            for (unsigned int i = 0; i < uiNumChannels; ++i)
+                new (&pChannelNames[i]) BSFixedString();
+        }
+        ~NMFM_InternalInstanceData();
+
+        NMFM_InternalInstanceData* pNext;
+        BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spGraphManager;
+        float* pChannelData;
+        BSFixedString* pChannelNames;
+        LipHandle hAnim;
+        BSSoundHandle hSound;
+        unsigned int uiNumChannels;
+        float fLipTime;
+    };
+}
+
+extern NMFM_InternalInstanceData* pFreeList;
+extern unsigned char InternalStore[32][128];
+
+namespace
+{
+
+    void InitializeInternalHandleData()
+    {
+        for (unsigned int i = 0; i < 32; ++i)
+        {
+            NMFM_InternalInstanceData* pData = new (InternalStore[i]) NMFM_InternalInstanceData(6);
+            memset(pData->pChannelData, 0, pData->uiNumChannels * sizeof(float));
+            if (i < 31)
+                pData->pNext = reinterpret_cast<NMFM_InternalInstanceData*>(InternalStore[i + 1]);
+        }
+        pFreeList = reinterpret_cast<NMFM_InternalInstanceData*>(InternalStore);
+    }
+}
+}   // namespace ns_InitializeInternalHandleData
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
 // @f4 0x1409c5010
 namespace ns_BSAnimationGraphManager_ForEachSubGraphManager_EachGraphMgrFunctor {
@@ -105,14 +217,14 @@ namespace ns_BSAnimationGraphManager_ForEachSubGraphManager_EachGraphMgrFunctor 
 
 template <class T0, class T1> class BSTArray;
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Files the allocations of its scope under a memory context and restores the previous one at scope exit.
 class MemoryContextScope
 {
 public:
-    explicit MemoryContextScope(uint32_t auiContext) : uiPreviousContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPreviousContext; }
+    explicit MemoryContextScope(uint32_t auiContext) : uiPreviousContext(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPreviousContext; }
 
 private:
     uint32_t uiPreviousContext;

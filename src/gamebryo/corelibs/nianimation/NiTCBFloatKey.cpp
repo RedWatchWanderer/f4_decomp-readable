@@ -118,7 +118,7 @@ inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
-void NiPoint3_LoadBinary_NiStream(NiPoint3* point, NiStream* stream);
+void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct Emitter
 {
 	char pad00[0x8];

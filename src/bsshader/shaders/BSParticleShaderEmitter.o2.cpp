@@ -1,100 +1,89 @@
 // Functions of bsshader/shaders/BSParticleShaderEmitter in the original source (src: PDB 1.10.155).
-#define NIPOINT3COPY_SPECIAL_MEMBERS
-#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "NiTransform.h"
+#include "NiPoint3.h"
+#include "NiRefObject.h"
 
-// @f4 0x14284af60
-#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+// @f4 0x14284c240
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_BSParticleShaderCollisionEmitter_Generate {
+namespace ns_BSParticleShaderEmitter_InitParticle {
 #define NIPOINT3_SPECIAL_MEMBERS
-#define NIPOINT3COPY_SPECIAL_MEMBERS
-#define NIPOINT3OPS_SPECIAL_MEMBERS
 
-namespace BSRandom {
-unsigned int UnsignedInt(unsigned int aMax);
-float Float0To1();
-float Float(float aMin, float aMax);
-} // namespace BSRandom
+extern const float real_3f800000;
+extern const float real_bf800000;
+extern const float real_3f000000;
 
-static inline float randomSigned() { return BSRandom::Float(-1.0f, 1.0f); }
+extern "C" float BSRandom_Float(float fMin, float fMax);
+extern "C" unsigned int BSRandom_UnsignedInt_uint_2(unsigned int uiMin, unsigned int uiMax);
 
-class NiNode;
-class NiAVObject;
-template <class T> class NiPointer;
+inline NiPoint3 operator+(const NiPoint3& a, const NiPoint3& b) { return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z); }
+inline NiPoint3 operator*(const NiPoint3& a, float f) { return NiPoint3(a.x * f, a.y * f, a.z * f); }
 
-template <> class NiPointer<NiNode> {
-  public:
-    NiNode *m_pObject;
+class BSParticleShaderProperty {
+public:
+    char pad000[0xa0];
+    float fInitialSpeed;
+    float fSpeedVariance;
+    char pad0a8[0xbc - 0xa8];
+    unsigned int uiAnimStartFrame;
+    unsigned int uiAnimStartFrameVariance;
+    char pad0c4[0xd0 - 0xc4];
+    unsigned int uiTextureFrame;
+    unsigned int uiTextureFrameVariance;
 };
 
-template <class T> class NiTObjectArray {
-  public:
-    const void *operations;
-    T *m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
+class BSParticleShaderEmitter : public NiRefObject {
+public:
+    struct TextureAnimInfo {
+        float fCurrentFrame;
+        unsigned int uiTotalFrames;
+    };
+
+    struct ParticleData {
+        NiPoint3 kPosition;
+        float fAge;
+        NiPoint3 kVelocity;
+        char pad1c[0x30 - 0x1c];
+    };
+
+private:
+    void InitParticle(unsigned int auiIndex, NiPoint3& arPos, NiPoint3& arVel);
+
+public:
+    BSParticleShaderProperty* pProperty;
+    unsigned short uiEmitterType;
+    unsigned short uiParticleCount;
+    float fAlpha;
+    float fGenerateRemainder;
+    float fMaxParticleRatio;
+    TextureAnimInfo* pTextureAnims;
+    ParticleData InstanceDataA[78];
 };
 
-class NiAVObject {
-  public:
-    unsigned char objectState[0x28];
-    NiNode *m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    unsigned char worldState[0x70];
-};
+// src: PC_PDB_2019 0x14284c240
+void BSParticleShaderEmitter::InitParticle(unsigned int auiIndex, NiPoint3& arPos, NiPoint3& arVel)
+{
+    ParticleData& kData = InstanceDataA[auiIndex];
+    float fRandom = BSRandom_Float(real_bf800000, real_3f800000);
+    float fSpeed = fRandom * pProperty->fSpeedVariance * real_3f000000 + pProperty->fInitialSpeed;
+    NiPoint3 kOffset = arVel * fSpeed;
+    kData.kPosition.x = kOffset.x + arPos.x;
+    kData.kPosition.y = kOffset.y + arPos.y;
+    kData.kPosition.z = kOffset.z + arPos.z;
+    kData.fAge = 0.0f;
+    kData.kVelocity.x = arVel.x;
+    kData.kVelocity.y = arVel.y;
+    kData.kVelocity.z = arVel.z;
 
-class NiNode : public NiAVObject {
-  public:
-    NiTObjectArray<NiPointer<NiAVObject>> m_kChildren;
-};
-
-class BSParticleShaderCollisionEmitter {
-  public:
-    virtual bool Generate(bool, NiPoint3 &, NiPoint3 &);
-    unsigned char emitterState[0xed8];
-    NiTObjectArray<NiPointer<NiNode>> Objects;
-};
-
-// src: PC_PDB_2019 0x14284af60
-bool BSParticleShaderCollisionEmitter::Generate(bool abWorldSpace, NiPoint3 &arOutPosition,
-                                                NiPoint3 &arOutNormal) {
-    if (Objects.m_usSize > 0u) {
-        NiNode *node;
-        do {
-            const unsigned draw = BSRandom::UnsignedInt(~0u);
-            const auto &list = Objects;
-            node = list.m_pBase[draw % list.m_usSize].m_pObject;
-        } while (!node);
-
-        if (node->m_kChildren.m_usESize > 0u && node->m_pkParent) {
-            const NiNode *parent = node->m_pkParent;
-            const float nodeWeight = BSRandom::Float0To1();
-            const float parentWeight = 1.0f - nodeWeight;
-            const NiPoint3 weightedParent = parent->m_kWorld.m_Translate * parentWeight;
-            const NiPoint3 weightedNode = node->m_kWorld.m_Translate * nodeWeight;
-            arOutPosition = NiPoint3(weightedNode.x + weightedParent.x, weightedParent.y + weightedNode.y,
-                                     weightedNode.z + weightedParent.z);
-
-            arOutNormal = NiPoint3(randomSigned(), 0.0f, randomSigned());
-            arOutNormal.Unitize();
-            arOutNormal = node->m_kWorld.m_Rotate * arOutNormal;
-        } else {
-            arOutPosition = node->m_kWorld.m_Translate;
-            arOutNormal = NiPoint3(randomSigned(), randomSigned(), randomSigned());
-            arOutNormal.Unitize();
-        }
-        return true;
+    if (pTextureAnims) {
+        unsigned __int64 uiFrame = pProperty->uiTextureFrame;
+        unsigned int uiRandom = BSRandom_UnsignedInt_uint_2(0, pProperty->uiTextureFrameVariance);
+        TextureAnimInfo* pAnims = pTextureAnims;
+        pAnims[auiIndex].uiTotalFrames = (unsigned int)(uiFrame + uiRandom);
+        unsigned int uiStart = pProperty->uiAnimStartFrame;
+        float fRandomFrame = BSRandom_Float(0.0f, static_cast<float>(pProperty->uiAnimStartFrameVariance));
+        pTextureAnims[auiIndex].fCurrentFrame = static_cast<float>(uiStart) + fRandomFrame;
     }
-    return false;
 }
-}   // namespace ns_BSParticleShaderCollisionEmitter_Generate
-#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+}   // namespace ns_BSParticleShaderEmitter_InitParticle
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

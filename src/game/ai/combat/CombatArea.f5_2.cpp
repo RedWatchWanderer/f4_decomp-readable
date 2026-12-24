@@ -102,7 +102,7 @@ public:
 // Interpolate shares the five-float entry point with MapRangeClamped.
 float MapRangeClamped(float value, float inputMin, float inputMax, float outputMin, float outputMax);
 // These direct calls take the actor or reference first. The shared classes omit the members.
-extern float Actor_CalculateViewDelta_NiPoint3(const Actor *self, const NiPoint3 &arPoint); // CalculateViewDelta
+extern float Actor_CalculateViewDelta(const Actor *self, const NiPoint3 &arPoint); // CalculateViewDelta
 extern TESForm *TESObjectREFR_GetSpace(const TESObjectREFR *self);               // GetSpace
 // The process level is compared with zero as a 32-bit enumeration.
 extern int Actor_GetProcessLevel(const Actor *self);                            // GetProcessLevel
@@ -175,7 +175,7 @@ void CombatAreaStandard::Update() {
         if (fLastAttackTime < fCombatAreaStandardAttackedUpdateTime_uValue_str || bWasTracking != bTracking || fBaseRadius <= 0.0f) {
             bRecalculate = true;
         } else {
-            float delta = Actor_CalculateViewDelta_NiPoint3(sptarget.actor, spattacker.actor->data.Location);
+            float delta = Actor_CalculateViewDelta(sptarget.actor, spattacker.actor->data.Location);
             if (delta < DEG_30_CombatArea) {
                 float range = MapRangeClamped(delta, 0.0f, DEG_30_CombatArea, fCombatAreaStandardCheckViewConeDistanceMax_uValue_str, fCombatAreaStandardCheckViewConeDistanceMin_uValue_str);
                 if (CombatUtilities::CheckRange(sptarget.actor, spattacker.actor) < range)

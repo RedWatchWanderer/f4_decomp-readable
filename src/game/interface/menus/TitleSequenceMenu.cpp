@@ -45,9 +45,9 @@ protected:
     unsigned char rootState[0x50];
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_52;
+extern void* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 void BSScaleformManager_LoadMovie(void* manager, MenuBase_GameMenuBase_ctor*, Movie**, const char*, const char*, int, float);
-extern const char string_2[];
+extern const char str_empty[];
 
 class TitleSequenceMenu : public MenuBase_GameMenuBase_ctor {
 public:
@@ -58,7 +58,7 @@ public:
 
 TitleSequenceMenu::TitleSequenceMenu()
 {
-    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_52, this, &movie, "Titles", string_2, 1, 0.0f);
+    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, this, &movie, "Titles", str_empty, 1, 0.0f);
     field64 = 10;
 }
 }   // namespace ns_TitleSequenceMenu_ctor
@@ -67,16 +67,16 @@ TitleSequenceMenu::TitleSequenceMenu()
 namespace ns_TitleSequenceMenu_StartSequence {
 char* InterfaceStrings_QTitleSequenceMenu();
 void BSUIMessageData_SendUIStringMessage(char*, uint32_t, char*);
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void TitleSequenceMenu_StartSequence(char* arg0)
 {
-    uint32_t value1 = etMemContextS_2;
-    etMemContextS_2 = 0x42;
+    uint32_t value1 = etMemContextS;
+    etMemContextS = 0x42;
     char* result2 = InterfaceStrings_QTitleSequenceMenu();
     BSUIMessageData_SendUIStringMessage(result2, 0, arg0);
-    etMemContextS_2 = value1;
+    etMemContextS = value1;
 }
 }   // namespace ns_TitleSequenceMenu_StartSequence
 
@@ -84,16 +84,16 @@ void TitleSequenceMenu_StartSequence(char* arg0)
 namespace ns_TitleSequenceMenuUtils_StartSequence {
 char* InterfaceStrings_QTitleSequenceMenu();
 void BSUIMessageData_SendUIStringMessage(char*, uint32_t, char*);
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void TitleSequenceMenuUtils_StartSequence(char* arg0)
 {
-    uint32_t value1 = etMemContextS_2;
-    etMemContextS_2 = 0x42;
+    uint32_t value1 = etMemContextS;
+    etMemContextS = 0x42;
     char* result2 = InterfaceStrings_QTitleSequenceMenu();
     BSUIMessageData_SendUIStringMessage(result2, 0, arg0);
-    etMemContextS_2 = value1;
+    etMemContextS = value1;
 }
 }   // namespace ns_TitleSequenceMenuUtils_StartSequence
 
@@ -105,7 +105,7 @@ struct Menu;
 struct Registration;
 struct Argument;
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern UIPool BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 UI* UI_ctor(UIPool* pool);
 Menu* TMenuFactory_TitleSequenceMenu_g_pTitleSequenceMenuNameA_CreateMenu(Argument* argument);
@@ -114,9 +114,9 @@ void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argum
 // Registers the TitleSequenceMenu creator with the UI, creating the UI on first use.  src: STRING "TitleSequenceMenu"
 Registration* TMenuFactory_TitleSequenceMenu_g_pTitleSequenceMenuNameA_ctor(Registration* registration, Argument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "TitleSequenceMenu", TMenuFactory_TitleSequenceMenu_g_pTitleSequenceMenuNameA_CreateMenu, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "TitleSequenceMenu", TMenuFactory_TitleSequenceMenu_g_pTitleSequenceMenuNameA_CreateMenu, argument);
     return registration;
 }
 }   // namespace ns_TMenuFactory_TitleSequenceMenu_g_pTitleSequenceMenuNameA_ctor
@@ -142,16 +142,16 @@ struct TitleSequenceMenu {
 };
 
 // vtables of TitleSequenceMenu and of its BSInputEventUser subobject (src: RTTI)
-extern const void* const TitleSequenceMenu_vftable[];
-extern const void* const TitleSequenceMenu_vftable_2[];
+extern const void* const TitleSequenceMenu_vftable_SWFToCodeFunctionHandler[];
+extern const void* const TitleSequenceMenu_vftable_BSInputEventUser[];
 // GameMenuBase destructor
 void GameMenuBase_dtor(TitleSequenceMenu* menu);
 
 // src: RTTI: scalar deleting destructor of TitleSequenceMenu (vtable slot 0)
 TitleSequenceMenu* TitleSequenceMenu_ScalarDeletingDestructor(TitleSequenceMenu* menu, uint32_t flags)
 {
-    menu->vtable = TitleSequenceMenu_vftable;
-    menu->inputEventUserVtable = TitleSequenceMenu_vftable_2;
+    menu->vtable = TitleSequenceMenu_vftable_SWFToCodeFunctionHandler;
+    menu->inputEventUserVtable = TitleSequenceMenu_vftable_BSInputEventUser;
     GameMenuBase_dtor(menu);
     if (flags & 1) {
         Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, menu);

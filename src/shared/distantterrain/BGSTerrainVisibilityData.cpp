@@ -6,19 +6,19 @@
 #include <stdint.h>
 
 // @f4 0x1407cb1a0
-namespace ns_BGSTerrainVisibilityData_ctor_BSBitField_BSBitFieldHeapAllocator {
-void* BGSTerrainVisibilityData_ctor_BSBitField_BSBitFieldHeapAllocator(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BGSTerrainVisibilityData_ctor_BSBitField_BSBitFieldHeapAllocator
+namespace ns_BGSTerrainVisibilityData_ctor_BSBitField {
+void* BGSTerrainVisibilityData_ctor_BSBitField(void** self, void* value) { *self = value; return self; }
+}   // namespace ns_BGSTerrainVisibilityData_ctor_BSBitField
 
 // @f4 0x1407cb1b0
-namespace ns_BGSTerrainVisibilityData_ctor_BGSTerrainVisibilityData {
+namespace ns_BGSTerrainVisibilityData_ctor {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 
 // MemoryManager's singleton allocator block and its initialization fence. // src: PDB 1.10.155
 extern void MemoryManager_UpdateInitState(unsigned char* aBuffer, unsigned* apFence);                  // MemoryManager::UpdateInitState
 extern void* MemoryManager_Allocate(void* aPool, unsigned aBytes, unsigned aFlags, bool aZero); // MemoryManager::Allocate
-extern void* BSBitField_BSBitFieldHeapAllocator_ctor_BSBitField_BSBitFieldHeapAllocator(void* apDest, void* apSource);                             // BSBitField copy constructor
+extern void* BSBitField_BSBitFieldHeapAllocator_ctor_BGSTerrainVisibilityData(void* apDest, void* apSource);                             // BSBitField copy constructor
 
 struct BSBitField; // BSBitField<BSBitFieldHeapAllocator> // src: PDB 1.10.155
 
@@ -28,7 +28,7 @@ struct BGSTerrainVisibilityData // src: PDB 1.10.155
 };
 
 // BGSTerrainVisibilityData::BGSTerrainVisibilityData // src: PDB 1.10.155
-BGSTerrainVisibilityData* BGSTerrainVisibilityData_ctor_BGSTerrainVisibilityData(BGSTerrainVisibilityData* apThis,
+BGSTerrainVisibilityData* BGSTerrainVisibilityData_ctor(BGSTerrainVisibilityData* apThis,
                                        BGSTerrainVisibilityData* apVisibilityData)
 {
     if (apVisibilityData == nullptr || apVisibilityData->pVisData == nullptr)
@@ -41,11 +41,11 @@ BGSTerrainVisibilityData* BGSTerrainVisibilityData_ctor_BGSTerrainVisibilityData
 
     BSBitField* allocated = (BSBitField*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x18, 0, false);
     apThis->pVisData = allocated
-        ? (BSBitField*)BSBitField_BSBitFieldHeapAllocator_ctor_BSBitField_BSBitFieldHeapAllocator(allocated, apVisibilityData->pVisData)
+        ? (BSBitField*)BSBitField_BSBitFieldHeapAllocator_ctor_BGSTerrainVisibilityData(allocated, apVisibilityData->pVisData)
         : allocated;
     return apThis;
 }
-}   // namespace ns_BGSTerrainVisibilityData_ctor_BGSTerrainVisibilityData
+}   // namespace ns_BGSTerrainVisibilityData_ctor
 
 // @f4 0x1407cb250
 namespace ns_BGSTerrainVisibilityData_dtor {
@@ -223,54 +223,54 @@ void BGSTerrainVisibilityData::BGSTerrainVisibilityData_SetVisible(void* apNode,
 }   // namespace ns_BGSTerrainVisibilityData_SetVisible
 
 // @f4 0x1407cb4a0
-namespace ns_lambda_319456fe_operator_call {
+namespace ns_BGSTerrainVisibilityData_lambda_319456fe_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_319456fe_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSTerrainVisibilityData_lambda_319456fe_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_319456fe_operator_call
+}   // namespace ns_BGSTerrainVisibilityData_lambda_319456fe_operator_call
 
 // @f4 0x1407cb590
-namespace ns_lambda_a57482d8_operator_call {
+namespace ns_BGSTerrainVisibilityData_lambda_a57482d8_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_a57482d8_operator_call(void*, void** handle)
+bool BGSTerrainVisibilityData_lambda_a57482d8_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_a57482d8_operator_call
+}   // namespace ns_BGSTerrainVisibilityData_lambda_a57482d8_operator_call
 
 // @f4 0x1407cb5b0
-namespace ns_lambda_a57482d8_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSTerrainVisibilityData_lambda_a57482d8_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_a57482d8_helper_func_cdecl(void* const& item)
+bool BGSTerrainVisibilityData_lambda_a57482d8_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_a57482d8_helper_func_cdecl
+}   // namespace ns_BGSTerrainVisibilityData_lambda_a57482d8_helper_func_cdecl
 
 // @f4 0x1407cb620
-namespace ns_BSBitField_BSBitFieldHeapAllocator_ctor_BSBitField_BSBitFieldHeapAllocator {
+namespace ns_BSBitField_BSBitFieldHeapAllocator_ctor_BGSTerrainVisibilityData {
 struct ArrayCopy {
     void* unk00;
     union {
@@ -282,7 +282,7 @@ struct ArrayCopy {
 
 void BSBitFieldHeapAllocator_Allocate(ArrayCopy* array, uint32_t count);
 
-ArrayCopy* BSBitField_BSBitFieldHeapAllocator_ctor_BSBitField_BSBitFieldHeapAllocator(ArrayCopy* dest, const ArrayCopy* source)
+ArrayCopy* BSBitField_BSBitFieldHeapAllocator_ctor_BGSTerrainVisibilityData(ArrayCopy* dest, const ArrayCopy* source)
 {
     dest->unk00 = 0;
     dest->data = 0;
@@ -299,13 +299,13 @@ ArrayCopy* BSBitField_BSBitFieldHeapAllocator_ctor_BSBitField_BSBitFieldHeapAllo
     dest->inlineValue = source->inlineValue;
     return dest;
 }
-}   // namespace ns_BSBitField_BSBitFieldHeapAllocator_ctor_BSBitField_BSBitFieldHeapAllocator
+}   // namespace ns_BSBitField_BSBitFieldHeapAllocator_ctor_BGSTerrainVisibilityData
 
 // @f4 0x1407cb690
-namespace ns_BSBitField_BSBitFieldHeapAllocator_ctor_u_int {
+namespace ns_BSBitField_BSBitFieldHeapAllocator_ctor_uint {
 uint64_t BSBitFieldHeapAllocator_Allocate(uint64_t, uint32_t);
 
-uint64_t BSBitField_BSBitFieldHeapAllocator_ctor_u_int(uint64_t arg1, uint64_t arg2)
+uint64_t BSBitField_BSBitFieldHeapAllocator_ctor_uint(uint64_t arg1, uint64_t arg2)
 {
     *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
@@ -318,7 +318,7 @@ uint64_t BSBitField_BSBitFieldHeapAllocator_ctor_u_int(uint64_t arg1, uint64_t a
     *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value5;
     return arg1;
 }
-}   // namespace ns_BSBitField_BSBitFieldHeapAllocator_ctor_u_int
+}   // namespace ns_BSBitField_BSBitFieldHeapAllocator_ctor_uint
 
 // @f4 0x1407cb6e0
 namespace ns_BSBitField_BSBitFieldHeapAllocator_dtor {

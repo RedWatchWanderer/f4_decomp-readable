@@ -39,49 +39,49 @@ void InitializePackInItem(BGSPackIn* form)
 }   // namespace ns_BGSPackIn_InitItemImpl
 
 // @f4 0x1402f9030
-namespace ns_lambda_b27cb0d3_ctor {
+namespace ns_BGSPackIn_lambda_b27cb0d3_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_b27cb0d3_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSPackIn_lambda_b27cb0d3_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_b27cb0d3_ctor
+}   // namespace ns_BGSPackIn_lambda_b27cb0d3_ctor
 
 // @f4 0x1402f9040
-namespace ns_lambda_b27cb0d3_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_BGSPackIn_lambda_b27cb0d3_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_b27cb0d3_operator_call(const uint32_t& key, void* const& item)
+bool BGSPackIn_lambda_b27cb0d3_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_b27cb0d3_operator_call
+}   // namespace ns_BGSPackIn_lambda_b27cb0d3_operator_call
 
 // @f4 0x1402f90c0
-namespace ns_lambda_bae68704_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSPackIn_lambda_bae68704_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_bae68704_operator_call(const uint32_t& key, void* const& item)
+bool BGSPackIn_lambda_bae68704_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_bae68704_operator_call
+}   // namespace ns_BGSPackIn_lambda_bae68704_operator_call
 
 // @f4 0x1402f9150
-namespace ns_lambda_95130e03_operator_call {
+namespace ns_BGSPackIn_lambda_95130e03_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -89,26 +89,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_95130e03_operator_call(void* context, ManagedObject* const& object)
+bool BGSPackIn_lambda_95130e03_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_95130e03_operator_call
+}   // namespace ns_BGSPackIn_lambda_95130e03_operator_call
 
 // @f4 0x1402f91a0
-namespace ns_lambda_95130e03_helper_func_cdecl {
+namespace ns_BGSPackIn_lambda_95130e03_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -116,48 +116,48 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_95130e03_helper_func_cdecl(ManagedObject* const& object)
+bool BGSPackIn_lambda_95130e03_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_95130e03_helper_func_cdecl
+}   // namespace ns_BGSPackIn_lambda_95130e03_helper_func_cdecl
 
 // @f4 0x1402f9220
-namespace ns_lambda_f831c2dc_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSPackIn_lambda_f831c2dc_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_f831c2dc_operator_call(void*, void* entry)
+bool BGSPackIn_lambda_f831c2dc_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_f831c2dc_operator_call
+}   // namespace ns_BGSPackIn_lambda_f831c2dc_operator_call
 
 // @f4 0x1402f9240
-namespace ns_lambda_f831c2dc_helper_func_cdecl {
+namespace ns_BGSPackIn_lambda_f831c2dc_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_f831c2dc_helper_func_cdecl(void** handle)
+bool BGSPackIn_lambda_f831c2dc_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_f831c2dc_helper_func_cdecl
+}   // namespace ns_BGSPackIn_lambda_f831c2dc_helper_func_cdecl
 
 // @f4 0x1402f92b0
 namespace ns_ConcreteFormFactory_BGSPackIn_139_ctor {
@@ -454,11 +454,11 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSPackIn_139_103_4_GetObjectTy
 // @f4 0x1429c21e0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackIn {
 extern unsigned char EmptyIdentifierSC_BGSPackIn[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackIn()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSPackIn, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSPackIn, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackIn
 

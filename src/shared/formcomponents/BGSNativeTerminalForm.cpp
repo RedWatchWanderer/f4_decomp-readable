@@ -82,13 +82,13 @@ void BGSNativeTerminalForm_InitComponent(uint64_t arg1, uint64_t arg2)
 }   // namespace ns_BGSNativeTerminalForm_InitComponent
 
 // @f4 0x140054590
-namespace ns_BGSNativeTerminalForm_CopyComponent_BaseFormComponent {
+namespace ns_BGSNativeTerminalForm_CopyComponent {
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 
 extern unsigned char BGSNativeTerminalForm_RTTI_Type_Descriptor[];
 extern unsigned char BaseFormComponent_RTTI_Type_Descriptor[];
 
-void BGSNativeTerminalForm_CopyComponent_BaseFormComponent(uint64_t arg1, uint64_t arg2)
+void BGSNativeTerminalForm_CopyComponent(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t callResult1 = RTDynamicCast(arg2, 0, reinterpret_cast<uintptr_t>(BaseFormComponent_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSNativeTerminalForm_RTTI_Type_Descriptor), 0);
     if (callResult1 == 0) {
@@ -98,10 +98,10 @@ void BGSNativeTerminalForm_CopyComponent_BaseFormComponent(uint64_t arg1, uint64
     *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value2;
     return;
 }
-}   // namespace ns_BGSNativeTerminalForm_CopyComponent_BaseFormComponent
+}   // namespace ns_BGSNativeTerminalForm_CopyComponent
 
 // @f4 0x1400545e0
-namespace ns_BGSNativeTerminalForm_CopyComponent_BaseFormComponent_TESForm {
+namespace ns_BGSNativeTerminalForm_CopyComponent_TESForm {
 struct FormComponent {
     virtual void Initialize();
     virtual uint32_t GetComponentType() const;
@@ -109,10 +109,10 @@ struct FormComponent {
 
 struct NativeTerminalForm : FormComponent {
     void* terminal;
-    void BGSNativeTerminalForm_CopyComponent_BaseFormComponent_TESForm(const FormComponent* source);
+    void BGSNativeTerminalForm_CopyComponent_TESForm(const FormComponent* source);
 };
 
-void NativeTerminalForm::BGSNativeTerminalForm_CopyComponent_BaseFormComponent_TESForm(const FormComponent* source)
+void NativeTerminalForm::BGSNativeTerminalForm_CopyComponent_TESForm(const FormComponent* source)
 {
     if (source) {
         const uint32_t sourceType = source->GetComponentType();
@@ -120,42 +120,42 @@ void NativeTerminalForm::BGSNativeTerminalForm_CopyComponent_BaseFormComponent_T
             terminal = static_cast<const NativeTerminalForm*>(source)->terminal;
     }
 }
-}   // namespace ns_BGSNativeTerminalForm_CopyComponent_BaseFormComponent_TESForm
+}   // namespace ns_BGSNativeTerminalForm_CopyComponent_TESForm
 
 // @f4 0x140054650
-namespace ns_lambda_af47a19a_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_BGSNativeTerminalForm_lambda_af47a19a_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_af47a19a_operator_call(const uint32_t& key, void* const& item)
+bool BGSNativeTerminalForm_lambda_af47a19a_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_af47a19a_operator_call
+}   // namespace ns_BGSNativeTerminalForm_lambda_af47a19a_operator_call
 
 // @f4 0x1400546d0
-namespace ns_lambda_d640e40f_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSNativeTerminalForm_lambda_d640e40f_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_d640e40f_operator_call(const uint32_t& key, void* const& item)
+bool BGSNativeTerminalForm_lambda_d640e40f_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_d640e40f_operator_call
+}   // namespace ns_BGSNativeTerminalForm_lambda_d640e40f_operator_call
 
 // @f4 0x140054780
-namespace ns_lambda_9cc23f7b_operator_call {
+namespace ns_BGSNativeTerminalForm_lambda_9cc23f7b_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -163,26 +163,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9cc23f7b_operator_call(void* context, ManagedObject* const& object)
+bool BGSNativeTerminalForm_lambda_9cc23f7b_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_9cc23f7b_operator_call
+}   // namespace ns_BGSNativeTerminalForm_lambda_9cc23f7b_operator_call
 
 // @f4 0x1400547d0
-namespace ns_lambda_9cc23f7b_helper_func_cdecl {
+namespace ns_BGSNativeTerminalForm_lambda_9cc23f7b_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -190,48 +190,48 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9cc23f7b_helper_func_cdecl(ManagedObject* const& object)
+bool BGSNativeTerminalForm_lambda_9cc23f7b_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_9cc23f7b_helper_func_cdecl
+}   // namespace ns_BGSNativeTerminalForm_lambda_9cc23f7b_helper_func_cdecl
 
 // @f4 0x140054850
-namespace ns_lambda_351b1729_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSNativeTerminalForm_lambda_351b1729_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_351b1729_operator_call(void*, void* entry)
+bool BGSNativeTerminalForm_lambda_351b1729_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_351b1729_operator_call
+}   // namespace ns_BGSNativeTerminalForm_lambda_351b1729_operator_call
 
 // @f4 0x140054870
-namespace ns_lambda_351b1729_helper_func_cdecl {
+namespace ns_BGSNativeTerminalForm_lambda_351b1729_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_351b1729_helper_func_cdecl(void** handle)
+bool BGSNativeTerminalForm_lambda_351b1729_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_351b1729_helper_func_cdecl
+}   // namespace ns_BGSNativeTerminalForm_lambda_351b1729_helper_func_cdecl
 
 // @f4 0x1400548c0
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -326,3 +326,47 @@ unsigned int BGSNativeTerminalForm_GetFormComponentType(const BGSNativeTerminalF
     return 0x52544e43u;
 }
 }   // namespace ns_BGSNativeTerminalForm_GetFormComponentType
+
+// @f4 0x1429a29f0
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSNativeTerminalForm {
+extern unsigned char EmptyIdentifierSC_BGSNativeTerminalForm[];
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_BGSNativeTerminalForm()
+{
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSNativeTerminalForm, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSNativeTerminalForm
+
+// @f4 0x142b528d0
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSNativeTerminalForm {
+class BSHandleRefObject {
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    volatile long referenceCountAndFlags;
+};
+
+struct ObjectHandleSlot {
+    BSHandleRefObject* object;
+    uint64_t handleState;
+};
+
+const int objectHandleSlotCount = 1 << 21;
+extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
+
+// src: reasoned name from releasing every object reference in the global handle table.
+void ReleaseObjectHandleTable()
+{
+    const long referenceCountMask = 0x3ff;
+    int remaining = objectHandleSlotCount - 1;
+    ObjectHandleSlot* slot = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + objectHandleSlotCount;
+    do {
+        BSHandleRefObject* object = (--slot)->object;
+        if (object && (_InterlockedDecrement(&object->referenceCountAndFlags) & referenceCountMask) == 0) {
+            object->DeleteThis();
+        }
+    } while (--remaining >= 0);
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSNativeTerminalForm

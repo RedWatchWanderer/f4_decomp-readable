@@ -98,7 +98,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting iDefaultRetryCountC;   // INISetting "iDefaultRetryCount:Pathfinding"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -109,11 +109,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "iDefaultRetryCount:Pathfinding" (the key of the setting at iDefaultRetryCountC)
 void InitINISetting_iDefaultRetryCount_Pathfinding()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&iDefaultRetryCountC);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_iDefaultRetryCountC);
 }
 }   // namespace ns_init_iDefaultRetryCountC

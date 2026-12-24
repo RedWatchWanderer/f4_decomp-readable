@@ -109,7 +109,7 @@ inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
-void NiPoint3_LoadBinary_NiStream(NiPoint3* point, NiStream* stream);
+void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysCollider
 {
 	char pad00[0x10];
@@ -553,7 +553,7 @@ public:
   long m_uiRefCount;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int &aiCRC, unsigned __int64 auiData,
+extern void BSCRC32_GenerateCRC_uint64(unsigned int &aiCRC, unsigned __int64 auiData,
                           unsigned int aInitialValue);
 extern void NiObject_ProcessClone(NiObject *self, NiCloningProcess &kCloning);
 class NiCloningProcess {
@@ -571,7 +571,7 @@ public:
 
   Node *Find(NiObject *const &key) const {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<unsigned __int64>(key), 0);
+    BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(key), 0);
     Node *found = 0;
     if (entries) {
       Node *node = entries + (hash & (capacity - 1));
@@ -634,7 +634,7 @@ void NiPSysCollider::ProcessClone(NiCloningProcess &kCloning) {
 }   // namespace ns_NiPSysCollider_ProcessClone
 
 // @f4 0x141c812b0
-namespace ns_NiPSysCollider_ctor_float_bool_bool_NiPSysSpawnModifier {
+namespace ns_NiPSysCollider_ctor_float {
 // src: PC_PDB_2019 0x141c812b0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -665,7 +665,7 @@ struct NiPointer_NiPSysCollider
     uint64_t unk00;   // 00
 };
 
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 
 class NiPSysCollider : public NiObject
 {
@@ -685,14 +685,14 @@ public:
 };
 
 NiPSysCollider::NiPSysCollider(float fBounce, bool bSpawnOnCollide, bool bDieOnCollide, NiPSysSpawnModifier* pkSpawnModifier)
-    : NiObject(), m_fBounce(fBounce), m_bSpawnOnCollide(bSpawnOnCollide), m_bDieOnCollide(bDieOnCollide), m_pkSpawnModifier(pkSpawnModifier), m_kCollisionPoint(NiPoint3_ZERO_2), m_fCollisionTime(0.0f), m_pkManager(0), m_spNext()
+    : NiObject(), m_fBounce(fBounce), m_bSpawnOnCollide(bSpawnOnCollide), m_bDieOnCollide(bDieOnCollide), m_pkSpawnModifier(pkSpawnModifier), m_kCollisionPoint(NiPoint3_ZERO), m_fCollisionTime(0.0f), m_pkManager(0), m_spNext()
 {
 }
-}   // namespace ns_NiPSysCollider_ctor_float_bool_bool_NiPSysSpawnModifier
+}   // namespace ns_NiPSysCollider_ctor_float
 
 // @f4 0x141c81350
-namespace ns_NiPSysCollider_ctor_void {
-extern float NiPoint3_ZERO_2;
+namespace ns_NiPSysCollider_ctor {
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
@@ -726,14 +726,14 @@ public:
 NiPSysCollider::NiPSysCollider() throw()
     : bounce(1.0f), spawnOnCollide(false), dieOnCollide(false), spawnModifier(0)
 {
-    normal[0] = NiPoint3_ZERO_2;
+    normal[0] = NiPoint3_ZERO;
     normal[1] = NiPoint3_ZERO_y;
     normal[2] = NiPoint3_ZERO_z;
     pad2c = 0;
     manager = 0;
     next = 0;
 }
-}   // namespace ns_NiPSysCollider_ctor_void
+}   // namespace ns_NiPSysCollider_ctor
 
 // @f4 0x141c813c0
 namespace ns_NiPSysCollider_scalar_deleting_dtor {

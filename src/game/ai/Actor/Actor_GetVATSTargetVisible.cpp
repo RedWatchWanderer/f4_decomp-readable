@@ -585,7 +585,7 @@ public:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetCommandingActor() const;
     bool IsRunningRunOnce() const;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > AIProcess_GetTarget() const;   // GetIdleTarget
-    TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2() const;   // GetPackageThatIsRunning
+    TESPackage* AIProcess_GetPackageThatIsRunning_2() const;   // GetPackageThatIsRunning
     bool AIProcess_GetCommandState() const;   // GetCommandWorkShopState
     ActorPackage* GetActorPackageThatIsRunning();
     void SetCurrentPackage(TESPackage* apPackage, Actor* apActor);
@@ -1147,9 +1147,9 @@ class PlayerCharacter : public Actor
 {
 };
 
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;            // PlayerCamera::pinstanceS
-extern bhkCollisionFilter* BSTSingletonSDMBase_pinstanceS_53;      // bhkCollisionFilter::pinstanceS
-extern COL_LAYER eFXColliderLayer_2;                // eFXColliderLayer
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;            // PlayerCamera::pinstanceS
+extern bhkCollisionFilter* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;      // bhkCollisionFilter::pinstanceS
+extern COL_LAYER eFXColliderLayer;                // eFXColliderLayer
 extern NiPointer<PlayerCharacter> pPlayer;
 extern SettingT<GameSettingCollection> fVATSSmartCameraCheckStepDistance;
 extern SettingT<GameSettingCollection> fVATSSmartCameraCheckStepCount;
@@ -1185,8 +1185,8 @@ namespace
             return;
         }
         NiPointer<TESObjectREFR> spcameraTarget;
-        if (BSTSingletonSDMBase_pinstanceS_6->QCameraEquals(12))
-            BSTSingletonSDMBase_pinstanceS_6->PlayerCamera_GetDialogueCameraPrimary(spcameraTarget);
+        if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(12))
+            BSTSingletonSDMBase_pinstanceS_PlayerCamera->PlayerCamera_GetDialogueCameraPrimary(spcameraTarget);
         else
             spcameraTarget = pCameraPathManager->pTarget;
         float fheading;
@@ -1269,7 +1269,7 @@ float Actor::GetVATSTargetVisible(TESObjectREFR* apTarget, float afAngle)
         float fdistance = fVATSSmartCameraCheckStepDistance.uValue.f * (i + 1);
         const __declspec(align(16)) NiPoint3A fromPos = offset * fdistance + cameraPosBase;
         CFilter filter((GetLoadedDataFlag(1) ? GetCollisionFilter().GetSystemGroup() : 6) << 16);
-        unsigned int uicount = BSTSingletonSDMBase_pinstanceS_6->QCameraEquals(12) ? 1 : 2;
+        unsigned int uicount = BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(12) ? 1 : 2;
         for (unsigned int j = 0; j < uicount; ++j)
         {
             __declspec(align(16)) NiPoint3A toPos = StoreAndLoad(j == 0 ? _mm_load_ps(&targetPos.x) : _mm_add_ps(offset * fdistance, _mm_load_ps(&targetPos.x)));
@@ -1278,14 +1278,14 @@ float Actor::GetVATSTargetVisible(TESObjectREFR* apTarget, float afAngle)
             hknpAllHitsCollector collector;
             pd.pnpCollector = &collector;
             pd.eCollectorType = bhkPickData::COLLECTOR_ALL_HITS;
-            if (eFXColliderLayer_2 == L_COUNT)
+            if (eFXColliderLayer == L_COUNT)
             {
                 // Q14: the filter singleton read before the name is built
-                const bhkCollisionFilter* pcollisionFilter = BSTSingletonSDMBase_pinstanceS_53;
-                if (!pcollisionFilter->FindLayerByName(BSFixedString("L_FXCOLLIDER"), eFXColliderLayer_2))
-                    eFXColliderLayer_2 = L_UNIDENTIFIED;
+                const bhkCollisionFilter* pcollisionFilter = BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
+                if (!pcollisionFilter->FindLayerByName(BSFixedString("L_FXCOLLIDER"), eFXColliderLayer))
+                    eFXColliderLayer = L_UNIDENTIFIED;
             }
-            pd.CustomCollideLayers = (1ull << eFXColliderLayer_2) | 0x1027413631full;
+            pd.CustomCollideLayers = (1ull << eFXColliderLayer) | 0x1027413631full;
             TESObjectCELL* pcell = pPlayer->pParentCell;
             pcell->GetbhkWorld()->PickObject(pd);
 
@@ -1297,7 +1297,7 @@ float Actor::GetVATSTargetVisible(TESObjectREFR* apTarget, float afAngle)
                 if (phit3D && !pd.IsHitTriggerVolume(rhit) && sphitRef != apTarget)
                 {
                     bblocked = true;
-                    if (!BSTSingletonSDMBase_pinstanceS_6->QCameraEquals(12))
+                    if (!BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(12))
                     {
                         float fhitFraction = pd.GetHitFraction(rhit);
                         if (fhitFraction > 0.85f)

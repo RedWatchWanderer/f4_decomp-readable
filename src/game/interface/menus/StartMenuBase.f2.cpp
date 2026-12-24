@@ -66,7 +66,7 @@ struct MenuClipArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_52;
+extern void* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 extern uint32_t StartMenuBase_DLC_DataVersion;
 extern uint32_t BSGraphics_gState_uiBackBufferWidth;
 extern uint32_t BSGraphics_gState_uiBackBufferHeight;
@@ -74,42 +74,42 @@ extern const float real_3fcccccd;
 extern const float real_38d1b717;
 extern const double real_4089100000000000;
 extern const double real_c044000000000000;
-extern "C" const char string_161[];
-extern "C" const char string_720[];
+extern "C" const char str_y[];
+extern "C" const char str_BackgroundAndBracketsHelpTopic_mc_HelpPa[];
 
 class MainMenu;
 
 bool BSScaleformManager_LoadMovie(void* manager, MainMenu* menu, void** movie, const char* name, const char* root, int scaleMode, float depth);
-void BSGFxObject_make_unique_ptr_LevelUpMenu_4(void* buttonBar, void* movie, const char* root);
+void BSGFxObject_make_unique_ptr_Movie_14(void* buttonBar, void* movie, const char* root);
 void StartMenuBase_SetUpPanelBackground(MainMenu* menu, void* clip);
 void GameMenuBase_SetUpButtonBar(MainMenu* menu, void* buttonBar, const char* name, int count);
 
-void BSGFxObject_make_unique_ptr_CreationClubMenu_4(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_PromptMenu(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_StartMenuBase_17(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_PauseMenu_5(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_LooksMenu(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_StartMenuBase_9(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_StartMenuBase_12(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_StartMenuBase_13(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_StartMenuBase_11(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_StartMenuBase_10(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_PauseMenu_3(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_StartMenuBase(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_StartMenuBase_15(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_PauseMenu_2(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_CreationClubMenu_3(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_StartMenuBase_2(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_StartMenuBase_4(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_StartMenuBase_14(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_StartMenuBase_6(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_StartMenuBase_7(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_CreationClubMenu_2(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_StartMenuBase_5(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_StartMenuBase_8(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_PauseMenu_4(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_StartMenuBase_16(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_StartMenuBase_3(void** out, ScaleformValue* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_13(void** out, ScaleformValue* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_36(void** out, ScaleformValue* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_15(void** out, ScaleformValue* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_48(void** out, ScaleformValue* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_46(void** out, ScaleformValue* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_35(void** out, ScaleformValue* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_41(void** out, ScaleformValue* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_47(void** out, ScaleformValue* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_40(void** out, ScaleformValue* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_39(void** out, ScaleformValue* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_43(void** out, ScaleformValue* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_17(void** out, ScaleformValue* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_12(void** out, ScaleformValue* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_33(void** out, ScaleformValue* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_11(void** out, ScaleformValue* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_18(void** out, ScaleformValue* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_20(void** out, ScaleformValue* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_57(void** out, ScaleformValue* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_27(void** out, ScaleformValue* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_28(void** out, ScaleformValue* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_16(void** out, ScaleformValue* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_23(void** out, ScaleformValue* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_29(void** out, ScaleformValue* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_45(void** out, ScaleformValue* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_14(void** out, ScaleformValue* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_19(void** out, ScaleformValue* parent, const char* name);
 
 struct ButtonHintBarHolder {
     void* bar;
@@ -191,7 +191,7 @@ public:
 
 void MainMenu::StartMenuBase_InitializeMovie()
 {
-    if (!BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_52, this, &uiMovie, "MainMenu", "root1.Menu_mc", 1, 0.0f))
+    if (!BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, this, &uiMovie, "MainMenu", "root1.Menu_mc", 1, 0.0f))
         return;
 
     ScaleformValue version;
@@ -203,90 +203,90 @@ void MainMenu::StartMenuBase_InitializeMovie()
         ScaleformValue loading;
         if (GetMember(&menuObj, "BlackLoading_mc", &loading)) {
             SetNumber(&loading, "height", real_4089100000000000);
-            SetNumber(&loading, string_161, real_c044000000000000);
+            SetNumber(&loading, str_y, real_c044000000000000);
         }
         ReleaseValue(&loading);
     }
 
-    BSGFxObject_make_unique_ptr_LevelUpMenu_4(&buttonHintBar, uiMovie, "root1.Menu_mc");
+    BSGFxObject_make_unique_ptr_Movie_14(&buttonHintBar, uiMovie, "root1.Menu_mc");
 
-    BSGFxObject_make_unique_ptr_CreationClubMenu_4(&mainPanel, &menuObj, "MainPanel_mc");
+    BSGFxObject_make_unique_ptr_Value_13(&mainPanel, &menuObj, "MainPanel_mc");
     clips.PushBack(mainPanel);
-    BSGFxObject_make_unique_ptr_PromptMenu(&mainPanelBackground, &menuObj, "MainPanel_mc.MainPanelBackground_mc");
+    BSGFxObject_make_unique_ptr_Value_36(&mainPanelBackground, &menuObj, "MainPanel_mc.MainPanelBackground_mc");
     StartMenuBase_SetUpPanelBackground(this, mainPanelBackground);
-    BSGFxObject_make_unique_ptr_StartMenuBase_17(&versionText, &menuObj, "VersionText_tf");
+    BSGFxObject_make_unique_ptr_Value_15(&versionText, &menuObj, "VersionText_tf");
     clips.PushBack(versionText);
-    BSGFxObject_make_unique_ptr_PauseMenu_5(&loadPanelBackground, &menuObj, "BackgroundAndBrackets_mc.LoadPanelBackground_mc");
+    BSGFxObject_make_unique_ptr_Value_48(&loadPanelBackground, &menuObj, "BackgroundAndBrackets_mc.LoadPanelBackground_mc");
     StartMenuBase_SetUpPanelBackground(this, loadPanelBackground);
-    BSGFxObject_make_unique_ptr_LooksMenu(&loadPanelBrackets, &menuObj, "BackgroundAndBrackets_mc.LoadPanelBrackets_mc");
+    BSGFxObject_make_unique_ptr_Value_46(&loadPanelBrackets, &menuObj, "BackgroundAndBrackets_mc.LoadPanelBrackets_mc");
     clips.PushBack(loadPanelBrackets);
-    BSGFxObject_make_unique_ptr_StartMenuBase_9(&saveLoadList, &menuObj, "SaveLoadHolder_mc.Panel_mc.List_mc");
+    BSGFxObject_make_unique_ptr_Value_35(&saveLoadList, &menuObj, "SaveLoadHolder_mc.Panel_mc.List_mc");
     clips.PushBack(saveLoadList);
-    BSGFxObject_make_unique_ptr_StartMenuBase_12(&playerInfoText, &menuObj, "SaveLoadHolder_mc.Panel_mc.PlayerInfo_tf");
+    BSGFxObject_make_unique_ptr_Value_41(&playerInfoText, &menuObj, "SaveLoadHolder_mc.Panel_mc.PlayerInfo_tf");
     clips.PushBack(playerInfoText);
-    BSGFxObject_make_unique_ptr_StartMenuBase_13(&confirmText, &menuObj, "ConfirmPanel_mc.Text_mc.TextPulse_mc.textField");
+    BSGFxObject_make_unique_ptr_Value_47(&confirmText, &menuObj, "ConfirmPanel_mc.Text_mc.TextPulse_mc.textField");
     clips.PushBack(confirmText);
-    BSGFxObject_make_unique_ptr_StartMenuBase_11(&levelText, &menuObj, "SaveLoadHolder_mc.Panel_mc.LevelText_tf");
+    BSGFxObject_make_unique_ptr_Value_40(&levelText, &menuObj, "SaveLoadHolder_mc.Panel_mc.LevelText_tf");
     clips.PushBack(levelText);
-    BSGFxObject_make_unique_ptr_StartMenuBase_10(&saveTimeText, &menuObj, "SaveLoadHolder_mc.Panel_mc.SaveTime_tf");
+    BSGFxObject_make_unique_ptr_Value_39(&saveTimeText, &menuObj, "SaveLoadHolder_mc.Panel_mc.SaveTime_tf");
     clips.PushBack(saveTimeText);
-    BSGFxObject_make_unique_ptr_PauseMenu_3(&locationText, &menuObj, "SaveLoadHolder_mc.Panel_mc.LocationText_tf");
+    BSGFxObject_make_unique_ptr_Value_43(&locationText, &menuObj, "SaveLoadHolder_mc.Panel_mc.LocationText_tf");
     clips.PushBack(locationText);
-    BSGFxObject_make_unique_ptr_StartMenuBase_12(&levelMeter, &menuObj, "SaveLoadHolder_mc.Panel_mc.LevelMeter_mc");
+    BSGFxObject_make_unique_ptr_Value_41(&levelMeter, &menuObj, "SaveLoadHolder_mc.Panel_mc.LevelMeter_mc");
     clips.PushBack(levelMeter);
     if (StartMenuBase_DLC_DataVersion >= 7) {
-        BSGFxObject_make_unique_ptr_StartMenuBase_12(&modsLoadedText, &menuObj, "SaveLoadHolder_mc.Panel_mc.ModsLoaded_tf");
+        BSGFxObject_make_unique_ptr_Value_41(&modsLoadedText, &menuObj, "SaveLoadHolder_mc.Panel_mc.ModsLoaded_tf");
         clips.PushBack(modsLoadedText);
     }
-    BSGFxObject_make_unique_ptr_StartMenuBase(&settingsPanel, &menuObj, "SettingsPanel_mc");
+    BSGFxObject_make_unique_ptr_Value_17(&settingsPanel, &menuObj, "SettingsPanel_mc");
     clips.PushBack(settingsPanel);
     if (StartMenuBase_DLC_DataVersion >= 2) {
-        BSGFxObject_make_unique_ptr_StartMenuBase_15(&dlcPanel, &menuObj, "DLCPanel_mc");
+        BSGFxObject_make_unique_ptr_Value_12(&dlcPanel, &menuObj, "DLCPanel_mc");
         clips.PushBack(dlcPanel);
     }
-    BSGFxObject_make_unique_ptr_PauseMenu_2(&optionsList, &menuObj, "OptionsPanel_mc.Fader_mc.List_mc");
+    BSGFxObject_make_unique_ptr_Value_33(&optionsList, &menuObj, "OptionsPanel_mc.Fader_mc.List_mc");
     clips.PushBack(optionsList);
-    BSGFxObject_make_unique_ptr_CreationClubMenu_3(&spinner, &menuObj, "Spinner_mc");
+    BSGFxObject_make_unique_ptr_Value_11(&spinner, &menuObj, "Spinner_mc");
     clips.PushBack(spinner);
-    BSGFxObject_make_unique_ptr_StartMenuBase_2(&colorReference, &menuObj, "ColorReference_mc");
+    BSGFxObject_make_unique_ptr_Value_18(&colorReference, &menuObj, "ColorReference_mc");
     clips.PushBack(colorReference);
-    BSGFxObject_make_unique_ptr_StartMenuBase_4(&splashScreenText, &menuObj, "SplashScreenText_tf");
+    BSGFxObject_make_unique_ptr_Value_20(&splashScreenText, &menuObj, "SplashScreenText_tf");
     clips.PushBack(splashScreenText);
-    BSGFxObject_make_unique_ptr_StartMenuBase(&controlsPanel, &menuObj, "ControlsPanel_mc");
+    BSGFxObject_make_unique_ptr_Value_17(&controlsPanel, &menuObj, "ControlsPanel_mc");
     clips.PushBack(controlsPanel);
-    BSGFxObject_make_unique_ptr_StartMenuBase_14(&helpPanel, &menuObj, string_720);
+    BSGFxObject_make_unique_ptr_Value_57(&helpPanel, &menuObj, str_BackgroundAndBracketsHelpTopic_mc_HelpPa);
     StartMenuBase_SetUpPanelBackground(this, helpPanel);
-    BSGFxObject_make_unique_ptr_StartMenuBase_6(&helpPanelBackground, &menuObj, "HelpPanel_mc.background_mc");
+    BSGFxObject_make_unique_ptr_Value_27(&helpPanelBackground, &menuObj, "HelpPanel_mc.background_mc");
     StartMenuBase_SetUpPanelBackground(this, helpPanelBackground);
-    BSGFxObject_make_unique_ptr_StartMenuBase_15(&gamerTag, &menuObj, "GamerTag_mc");
+    BSGFxObject_make_unique_ptr_Value_12(&gamerTag, &menuObj, "GamerTag_mc");
     clips.PushBack(gamerTag);
-    BSGFxObject_make_unique_ptr_StartMenuBase_7(&gamerTagText, &menuObj, "GamerTag_mc.GamerTagText_tf");
+    BSGFxObject_make_unique_ptr_Value_28(&gamerTagText, &menuObj, "GamerTag_mc.GamerTagText_tf");
     clips.PushBack(gamerTagText);
-    BSGFxObject_make_unique_ptr_CreationClubMenu_4(&gamerIcon, &menuObj, "GamerIcon_mc");
+    BSGFxObject_make_unique_ptr_Value_13(&gamerIcon, &menuObj, "GamerIcon_mc");
     clips.PushBack(gamerIcon);
-    BSGFxObject_make_unique_ptr_CreationClubMenu_2(&bethesdaLogo, &menuObj, "BethesdaLogo_mc");
+    BSGFxObject_make_unique_ptr_Value_16(&bethesdaLogo, &menuObj, "BethesdaLogo_mc");
     clips.PushBack(bethesdaLogo);
-    BSGFxObject_make_unique_ptr_StartMenuBase_5(&characterSelectList, &menuObj, "CharacterSelectList_mc");
+    BSGFxObject_make_unique_ptr_Value_23(&characterSelectList, &menuObj, "CharacterSelectList_mc");
     clips.PushBack(characterSelectList);
-    BSGFxObject_make_unique_ptr_StartMenuBase_17(&remapPrompt, &menuObj, "RemapPrompt_mc");
+    BSGFxObject_make_unique_ptr_Value_15(&remapPrompt, &menuObj, "RemapPrompt_mc");
     clips.PushBack(remapPrompt);
-    BSGFxObject_make_unique_ptr_StartMenuBase_8(&guideText, &menuObj, "OptionsPanel_mc.GuideText_tf");
+    BSGFxObject_make_unique_ptr_Value_29(&guideText, &menuObj, "OptionsPanel_mc.GuideText_tf");
     clips.PushBack(guideText);
-    BSGFxObject_make_unique_ptr_CreationClubMenu_2(&blackLoading, &menuObj, "BlackLoading_mc");
+    BSGFxObject_make_unique_ptr_Value_16(&blackLoading, &menuObj, "BlackLoading_mc");
     clips.PushBack(blackLoading);
     if (StartMenuBase_DLC_DataVersion >= 4) {
-        BSGFxObject_make_unique_ptr_StartMenuBase(&dlcImageSizer, &menuObj, "DLCImageSizer_mc");
+        BSGFxObject_make_unique_ptr_Value_17(&dlcImageSizer, &menuObj, "DLCImageSizer_mc");
         clips.PushBack(dlcImageSizer);
-        BSGFxObject_make_unique_ptr_PauseMenu_4(&dlcPanelBrackets, &menuObj, "BackgroundAndBrackets_mc.DLCPanelBrackets_mc");
+        BSGFxObject_make_unique_ptr_Value_45(&dlcPanelBrackets, &menuObj, "BackgroundAndBrackets_mc.DLCPanelBrackets_mc");
         clips.PushBack(dlcPanelBrackets);
     }
     if (StartMenuBase_DLC_DataVersion >= 3) {
-        BSGFxObject_make_unique_ptr_StartMenuBase_16(&modManager, &menuObj, "ModManager_mc");
+        BSGFxObject_make_unique_ptr_Value_14(&modManager, &menuObj, "ModManager_mc");
         clips.PushBack(modManager);
     }
-    BSGFxObject_make_unique_ptr_StartMenuBase_17(&loginHolder, &menuObj, "LoginHolder_mc");
+    BSGFxObject_make_unique_ptr_Value_15(&loginHolder, &menuObj, "LoginHolder_mc");
     clips.PushBack(loginHolder);
-    BSGFxObject_make_unique_ptr_StartMenuBase_3(&messageOfTheDay, &menuObj, "MessageOfTheDay_mc");
+    BSGFxObject_make_unique_ptr_Value_19(&messageOfTheDay, &menuObj, "MessageOfTheDay_mc");
     clips.PushBack(messageOfTheDay);
 
     GameMenuBase_SetUpButtonBar(this, buttonHintBar.bar, "ButtonHintBar_mc", 3);

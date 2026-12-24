@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x142b35dc0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_8 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_21 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -13,17 +13,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_strengthSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_473)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_21)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_8()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_21()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_473 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_strengthSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_21 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_strengthSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_8
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_21
 
 // @f4 0x142b35df0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_9 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_23 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -34,17 +34,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_typeSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_474)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_23)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_9()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_23()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_474 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_typeSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_23 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_typeSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_9
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_23
 
 // @f4 0x142b35e20
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_10 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_11 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -55,17 +55,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_highlightColorSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_468)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_11)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_10()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_11()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_468 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_highlightColorSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_11 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_highlightColorSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_10
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_11
 
 // @f4 0x142b35e50
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_11 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_13 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -76,17 +76,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_knockoutSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_469)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_13)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_11()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_13()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_469 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_knockoutSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_13 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_knockoutSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_11
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_13
 
 // @f4 0x142b35e80
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_12 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_15 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -97,17 +97,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualitySet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_470)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_15)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_12()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_15()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_470 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualitySet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_15 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualitySet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_12
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_15
 
 // @f4 0x142b35eb0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_13 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_BlurFilter {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -118,17 +118,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_blurXSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_475)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_BlurFilter)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_13()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_BlurFilter()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_475 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_blurXSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_BlurFilter = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_blurXSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_13
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_BlurFilter
 
 // @f4 0x142b35ee0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_14 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BlurFilter_3 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -139,17 +139,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_blurYSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_476)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_BlurFilter_3)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_14()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_BlurFilter_3()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_476 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_blurYSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_BlurFilter_3 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_blurYSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_14
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BlurFilter_3
 
 // @f4 0x142b35f10
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_15 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BlurFilter_5 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -160,17 +160,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_qualitySet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_477)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_BlurFilter_5)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_15()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_BlurFilter_5()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_477 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_qualitySet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_BlurFilter_5 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_qualitySet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_15
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BlurFilter_5
 
 // @f4 0x142b35f40
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_16 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ColorMatrixFilter {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -181,17 +181,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_matrixSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_478)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_ColorMatrixFilter)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_16()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ColorMatrixFilter()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_478 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_matrixSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_ColorMatrixFilter = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_matrixSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_16
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ColorMatrixFilter
 
 // @f4 0x142b35f70
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_17 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_DisplacementMapFilter {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -202,17 +202,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_alphaSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_479)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_DisplacementMapFilter)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_17()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_DisplacementMapFilter()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_479 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_alphaSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_DisplacementMapFilter = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_alphaSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_17
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_DisplacementMapFilter
 
 // @f4 0x142b35fa0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_18 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_3 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -223,17 +223,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_colorSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_480)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_3)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_18()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_3()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_480 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_colorSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_3 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_colorSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_18
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_3
 
 // @f4 0x142b35fd0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_19 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_5 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -244,17 +244,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_componentXSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_481)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_5)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_19()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_5()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_481 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_componentXSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_5 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_componentXSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_19
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_5
 
 // @f4 0x142b36000
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_20 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_7 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -265,17 +265,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_componentYSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_482)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_7)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_20()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_7()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_482 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_componentYSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_7 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_componentYSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_20
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_7
 
 // @f4 0x142b36030
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_21 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_BitmapData {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -286,17 +286,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapBitmapSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_483)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_BitmapData)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_21()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_BitmapData()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_483 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapBitmapSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_BitmapData = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapBitmapSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_21
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_BitmapData
 
 // @f4 0x142b36060
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_22 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_17 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -307,17 +307,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_scaleYSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_487)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_17)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_22()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_17()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_487 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_scaleYSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_17 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_scaleYSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_22
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_17
 
 // @f4 0x142b36090
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_23 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_Point {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -328,17 +328,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapPointSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_484)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_Point)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_23()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_Point()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_484 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapPointSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_Point = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapPointSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_23
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_Point
 
 // @f4 0x142b360c0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_24 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_13 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -349,17 +349,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_modeSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_485)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_13)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_24()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_13()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_485 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_modeSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_13 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_modeSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_24
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_13
 
 // @f4 0x142b360f0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_25 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_15 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -370,17 +370,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_scaleXSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_486)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_15)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_25()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_15()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_486 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_scaleXSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_15 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_scaleXSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_25
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_15
 
 // @f4 0x142b36120
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_26 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_DropShadowFilter {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -391,17 +391,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_alphaSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_488)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_DropShadowFilter)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_26()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_DropShadowFilter()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_488 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_alphaSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_DropShadowFilter = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_alphaSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_26
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_DropShadowFilter
 
 // @f4 0x142b36150
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_27 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_3 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -412,17 +412,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_angleSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_489)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_3)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_27()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_3()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_489 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_angleSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_3 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_angleSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_27
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_3
 
 // @f4 0x142b36180
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_28 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_5 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -433,17 +433,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_blurXSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_490)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_5)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_28()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_5()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_490 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_blurXSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_5 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_blurXSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_28
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_5
 
 // @f4 0x142b361b0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_29 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_7 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -454,17 +454,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_blurYSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_491)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_7)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_29()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_7()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_491 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_blurYSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_7 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_blurYSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_29
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_7
 
 // @f4 0x142b361e0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_30 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_9 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -475,17 +475,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_colorSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_492)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_9)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_30()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_9()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_492 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_colorSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_9 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_colorSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_30
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_9
 
 // @f4 0x142b36210
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_31 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_17 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -496,17 +496,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_knockoutSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_496)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_17)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_31()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_17()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_496 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_knockoutSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_17 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_knockoutSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_31
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_17
 
 // @f4 0x142b36240
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_32 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_19 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -517,17 +517,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_qualitySet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_497)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_19)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_32()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_19()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_497 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_qualitySet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_19 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_qualitySet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_32
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_19
 
 // @f4 0x142b36270
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_33 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_21 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -538,17 +538,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_strengthSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_498)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_21)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_33()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_21()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_498 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_strengthSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_21 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_strengthSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_33
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_21
 
 // @f4 0x142b362a0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_34 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_11 {
 struct CallbackReceiver;
 struct CallbackArguments;
 struct CallbackContext;
@@ -569,19 +569,19 @@ struct CallbackBinding
     CallbackState state;
 };
 
-extern CallbackBinding Scaleform_GFx_AS3_ThunkFunc1_Method_493;
+extern CallbackBinding Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_11;
 
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_34()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_11()
 {
     CallbackBinding binding;
     binding.state.index = 0;
     binding.invoke = Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_distanceSet;
-    Scaleform_GFx_AS3_ThunkFunc1_Method_493 = binding;
+    Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_11 = binding;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_34
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_11
 
 // @f4 0x142b362d0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_35 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_13 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -592,17 +592,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_hideObjectSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_494)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_13)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_35()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_13()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_494 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_hideObjectSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_13 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_hideObjectSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_35
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_13
 
 // @f4 0x142b36300
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_36 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_15 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -613,17 +613,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_innerSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_495)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_15)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_36()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_15()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_495 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_innerSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_15 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_innerSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_36
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_15
 
 // @f4 0x142b36330
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_37 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_GlowFilter {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -634,17 +634,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_alphaSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_499)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_GlowFilter)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_37()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_GlowFilter()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_499 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_alphaSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_GlowFilter = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_alphaSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_37
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_GlowFilter
 
 // @f4 0x142b36360
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_38 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_3 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -655,17 +655,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_blurXSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_500)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_3)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_38()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_3()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_500 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_blurXSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_3 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_blurXSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_38
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_3
 
 // @f4 0x142b36390
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_39 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_5 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -676,17 +676,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_blurYSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_501)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_5)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_39()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_5()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_501 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_blurYSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_5 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_blurYSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_39
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_5
 
 // @f4 0x142b363c0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_40 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_7 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -697,17 +697,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_colorSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_502)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_7)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_40()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_7()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_502 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_colorSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_7 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_colorSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_40
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_7
 
 // @f4 0x142b363f0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_41 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_9 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -718,17 +718,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_innerSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_503)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_9)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_41()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_9()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_503 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_innerSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_9 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_innerSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_41
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_9
 
 // @f4 0x142b36420
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_42 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_11 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -739,17 +739,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_knockoutSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_504)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_11)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_42()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_11()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_504 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_knockoutSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_11 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_knockoutSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_42
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_11
 
 // @f4 0x142b36450
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_43 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_13 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -760,17 +760,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_qualitySet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_505)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_13)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_43()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_13()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_505 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_qualitySet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_13 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_qualitySet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_43
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_13
 
 // @f4 0x142b36480
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_44 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_15 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -781,11 +781,11 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_strengthSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_506)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_15)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_44()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_15()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_506 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_strengthSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_15 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_strengthSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Filters_All_44
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_15

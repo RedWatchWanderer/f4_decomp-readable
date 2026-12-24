@@ -1578,7 +1578,7 @@ __forceinline hkUint32 hknpCompressedMeshShapeInternals::RayCastQuery<MODE>::pro
 }
 
 extern "C" {
-	extern const char string_1401[];
+	extern const char str_P_P4_Other_DevRel_Clients_Bethesda_Insti_2[];
 	extern const hkInt8 hkcdSimdTreeUtils_Tables_g_orderingTable[64][4];
 }
 
@@ -1772,7 +1772,7 @@ struct hkcdSimdTree : public hkBaseObject
 			char assertBuf[512];
 			hkErrStream ostr(assertBuf, sizeof(assertBuf));
 			ostr << "Stack overflow";
-			if (hkError::messageError(static_cast<int>(0xca3f6c0fu), assertBuf, string_1401, 1113))
+			if (hkError::messageError(static_cast<int>(0xca3f6c0fu), assertBuf, str_P_P4_Other_DevRel_Clients_Bethesda_Insti_2, 1113))
 			{
 				__debugbreak();
 			}

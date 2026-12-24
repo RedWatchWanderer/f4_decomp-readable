@@ -132,8 +132,8 @@ PNG_EXPORTA(94, png_voidp, png_malloc,
     PNG_ALLOCATED);
 PNG_EXPORT(97, void, png_free, (png_structp png_ptr, png_voidp ptr));
 
-// png_chunk_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_chunk_error_2: the shared symbol map does not name it
-PNG_EXPORTA(103, void, png_chunk_error_2, (png_structp png_ptr,
+// png_chunk_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_chunk_error: the shared symbol map does not name it
+PNG_EXPORTA(103, void, png_chunk_error, (png_structp png_ptr,
     png_const_charp error_message), PNG_NORETURN);
 
 PNG_EXPORT(105, void, png_warning, (png_structp png_ptr,
@@ -440,8 +440,8 @@ struct png_struct_def
 #define PNG_CHUNK_ANCILLIARY(c)   (1 & ((c) >> 29))
 #define PNG_CHUNK_CRITICAL(c)     (!PNG_CHUNK_ANCILLIARY(c))
 
-// png_read_data (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_read_data_2: the shared symbol map does not name it
-PNG_EXTERN void png_read_data_2 PNGARG((png_structp png_ptr, png_bytep data,
+// png_read_data (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_read_data: the shared symbol map does not name it
+PNG_EXTERN void png_read_data PNGARG((png_structp png_ptr, png_bytep data,
     png_size_t length));
 
 PNG_EXTERN void png_crc_read PNGARG((png_structp png_ptr, png_bytep buf,
@@ -465,7 +465,7 @@ png_crc_read(png_structp png_ptr, png_bytep buf, png_size_t length)
    if (png_ptr == NULL)
       return;
 
-   png_read_data_2(png_ptr, buf, length);
+   png_read_data(png_ptr, buf, length);
    png_calculate_crc(png_ptr, buf, length);
 }
 
@@ -517,7 +517,7 @@ png_handle_unknown(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
 #endif
           )
 #endif
-         png_chunk_error_2(png_ptr, "unknown critical chunk");
+         png_chunk_error(png_ptr, "unknown critical chunk");
    }
 
 #ifdef PNG_READ_UNKNOWN_CHUNKS_SUPPORTED
@@ -563,7 +563,7 @@ png_handle_unknown(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
              (png_ptr, &png_ptr->unknown_chunk);
 
          if (ret < 0)
-            png_chunk_error_2(png_ptr, "error in user chunk");
+            png_chunk_error(png_ptr, "error in user chunk");
 
          if (ret == 0)
          {
@@ -573,7 +573,7 @@ png_handle_unknown(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
                if (png_chunk_unknown_handling(png_ptr, png_ptr->chunk_name) !=
                    PNG_HANDLE_CHUNK_ALWAYS)
 #endif
-                  png_chunk_error_2(png_ptr, "unknown critical chunk");
+                  png_chunk_error(png_ptr, "unknown critical chunk");
             }
 
             png_set_unknown_chunks(png_ptr, info_ptr,

@@ -76,7 +76,7 @@ namespace ns_BSNavmeshSearchFilters_dtor {
 extern "C" void BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(void* self);
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* self);
 extern "C" void BSTArrayBase_dtor(void* self);
-extern "C" void BSTArray_dtor_NavMeshSearchClosePoint_3(void* self);
+extern "C" void BSTArray_dtor_BSNavmesh_256(void* self);
 extern "C" void INavmeshSearchFilterSet_dtor(void* self);
 
 struct Cls {
@@ -124,7 +124,7 @@ extern "C" void BSNavmeshSearchFilters_dtor(Cls* self)
         }
     }
 
-    BSTArray_dtor_NavMeshSearchClosePoint_3(reinterpret_cast<uint8_t*>(self) + 0x10);
+    BSTArray_dtor_BSNavmesh_256(reinterpret_cast<uint8_t*>(self) + 0x10);
     INavmeshSearchFilterSet_dtor(self);
 }
 }   // namespace ns_BSNavmeshSearchFilters_dtor

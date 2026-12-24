@@ -5,9 +5,9 @@ class BSFixedString;
 
 extern "C"
 {
-    void BSFixedString_ctor_void(BSFixedString *);
-    void BSTLocklessQueue_ObjQueueBase_ctor_BSTextureDB(void *);
-    extern unsigned char BSResource_Streamer_deadbeef_13[];
+    void BSFixedString_ctor(BSFixedString *);
+    void BSTLocklessQueue_ObjQueueBase_ctor_NiTexture(void *);
+    extern unsigned char BSResource_Streamer_deadbeef_NiTexture[];
 }
 
 class BSFixedString
@@ -17,7 +17,7 @@ class BSFixedString
 public:
     BSFixedString() throw()
     {
-        BSFixedString_ctor_void(this);
+        BSFixedString_ctor(this);
     }
 };
 
@@ -124,7 +124,7 @@ struct ObjQueueBase
 
     ObjQueueBase()
     {
-        BSTLocklessQueue_ObjQueueBase_ctor_BSTextureDB(this);
+        BSTLocklessQueue_ObjQueueBase_ctor_NiTexture(this);
     }
 };
 
@@ -193,7 +193,7 @@ template <>
 Streamer<::TextureHandle, 1024>::Streamer()
 {
     pRoot = nullptr;
-    pTombstone = reinterpret_cast<StreamRequest *>(BSResource_Streamer_deadbeef_13);
+    pTombstone = reinterpret_cast<StreamRequest *>(BSResource_Streamer_deadbeef_NiTexture);
     pLowest = nullptr;
     TableActive = 0;
     RescheduleSearchRequest.KeyHigh = 0;

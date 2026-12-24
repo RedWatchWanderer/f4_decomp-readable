@@ -16,7 +16,7 @@ void SettingT_INISettingCollection_InitCollection();
 
 void SettingT_INIPrefSettingCollection_InitCollection();
 uint8_t * SettingCollectionList_Setting_GetPtr(uint8_t *, char *);
-uint8_t BSFixedString_ctor_void(uint8_t *);
+uint8_t BSFixedString_ctor(uint8_t *);
 void BSFixedString_dtor(uint8_t *);
 
 uint8_t * Setting_operator_assign_char(uint8_t *, char *);
@@ -44,7 +44,7 @@ void GameScript_st_Utility_SetINIString(int64_t *a1,uint32_t a2,uint64_t a3,uint
         if (self == (uint8_t *)0x0) {
             v2 = ((char *)(((::BSFixedString *)(a4))->QString()));
             v3 = "INI setting \"%s\" does not exist";
-            goto LAB_1414523d5;
+            goto LAB;
         }
     }
     SVar1 = Setting_DataType(*(char **)(self + 0x10));
@@ -55,12 +55,12 @@ void GameScript_st_Utility_SetINIString(int64_t *a1,uint32_t a2,uint64_t a3,uint
     }
     v2 = ((char *)(((::BSFixedString *)(a4))->QString()));
     v3 = "INI setting \"%s\" is not a string";
-LAB_1414523d5:
+LAB:
     ::BSsprintf(s408, 0x400, (char const *)(v3), v2);
     BSScript_ICachedErrorMessage_ctor((uint8_t *)&m_s428.f0);
     m_s428.f0 = (uint8_t **)(&BSScript_Internal_CachedErrorMessageImpl_char_vftable_2);
     m_s428.f1 = s408;
-    BSFixedString_ctor_void(s418);
+    BSFixedString_ctor(s418);
     (*(vfunc_t *)(*(vfunc_t **)(*a1 + 0x1e0)))(a1,&m_s428.f0,a2,2);
     BSFixedString_dtor(s418);
     BSScript_ICachedErrorMessage_dtor((uint8_t *)&m_s428.f0);

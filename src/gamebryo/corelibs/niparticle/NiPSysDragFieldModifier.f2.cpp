@@ -1,6 +1,8 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysDragFieldModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include <cmath>
+#include <math.h>
 
 // @f4 0x141c6e2f0
 namespace ns_NiPSysDragFieldModifier_IsEqual {
@@ -49,7 +51,7 @@ struct NiPoint3 {
     NiPoint3(const NiPoint3 &v) : x(v.x), y(v.y), z(v.z) {}
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 struct __declspec(align(16)) PackedVector {
     float cells[4];
@@ -240,9 +242,48 @@ void NiPSysDragFieldModifier_UpdateNoAttenuationNoDir(const NiPSysDragFieldModif
                                 particle.velocity.z * factor);
                 particle.velocity = slowed;
             } else {
-                particle.velocity = NiPoint3_ZERO_2;
+                particle.velocity = NiPoint3_ZERO;
             }
         }
     }
 }
 }   // namespace ns_NiPSysDragFieldModifier_UpdateNoAttenuationNoDir
+
+// @f4 0x142af31d0
+namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysDragFieldModifier {
+extern "C" float real_3f758559;
+extern "C" float real_3f800a31;
+extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysDragFieldModifier;
+
+void init_ISQRT_ADDITIVE_CONSTANT_NiPSysDragFieldModifier()
+{
+    float val1 = real_3f758559;
+    float val2 = real_3f800a31;
+
+    float sqrt_val = std::sqrt(val1);
+    float result = val2 / sqrt_val;
+
+    ISQRT_ADDITIVE_CONSTANT_NiPSysDragFieldModifier = result;
+}
+}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysDragFieldModifier
+
+// @f4 0x142af31f0
+namespace ns_init_ISQRT_FACTOR_NiPSysDragFieldModifier {
+extern "C" float real_3f758559;
+extern "C" float real_bf000000;
+extern "C" float real_3f800a31;
+extern "C" float ISQRT_FACTOR_NiPSysDragFieldModifier;
+
+void init_ISQRT_FACTOR_NiPSysDragFieldModifier()
+{
+    float val1 = real_3f758559;
+    float val2 = real_bf000000;
+    float val3 = real_3f800a31;
+
+    float sqrt_val = std::sqrt(val1);
+    float product = sqrt_val * val1;
+    float result = (val2 / product) * val3;
+
+    ISQRT_FACTOR_NiPSysDragFieldModifier = result;
+}
+}   // namespace ns_init_ISQRT_FACTOR_NiPSysDragFieldModifier

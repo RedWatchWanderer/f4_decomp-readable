@@ -112,7 +112,7 @@ struct ResultOwner {
     ResultTarget* target;
 };
 
-void bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_3(ResultText* text, uint8_t* buffer, uint64_t length);
+void bnet_impl_detail_FixedString_Append_char_256_0_uint64(ResultText* text, uint8_t* buffer, uint64_t length);
 
 void bnet_SDKInternalErrorCB_Call(ResultOwner* owner, PendingResult* result)
 {
@@ -124,7 +124,7 @@ void bnet_SDKInternalErrorCB_Call(ResultOwner* owner, PendingResult* result)
         ResultText* text = &target->text;
         text->length = 0;
         text->terminator = 0;
-        bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_3(text, &result->buffer, result->length);
+        bnet_impl_detail_FixedString_Append_char_256_0_uint64(text, &result->buffer, result->length);
         result->length = 0;
         result->buffer = 0;
         owner->target->Release();

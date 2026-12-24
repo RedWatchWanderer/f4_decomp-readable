@@ -5,12 +5,12 @@
 #include "TESForm.h"
 #include <new>
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 class AutoMemContext {
 public:
-    AutoMemContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    AutoMemContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };

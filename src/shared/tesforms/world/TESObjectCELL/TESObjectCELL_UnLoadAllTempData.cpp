@@ -21,7 +21,7 @@ extern void BGSLocation_UnloadLocation(BGSLocation *self);
 extern void TESObjectCELL_RemoveObstaclesAndDoors(TESObjectCELL *self);
 extern class BSExtraData *BaseExtraList_GetExtraData(BaseExtraList const *self,
                                         unsigned char acType);
-extern void BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_TESObjectREFR(class TESObjectREFR *const &key,
+extern void BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_BSTSetKeyValuePolicy(class TESObjectREFR *const &key,
                           class TESObjectREFR *const &value);
 extern void TESObjectCELL_CellRefLockEnter(TESObjectCELL *self);
 extern bool TESObjectREFR_GetRefPersists(TESObjectREFR const *self);
@@ -30,10 +30,10 @@ extern bool TESFile_GetMaster(TESFile const *self);
 extern bool Actor_MovetoLow(Actor *self, bool bTempChangeListadd);
 struct ReferenceArray;
 struct ReferenceArena;
-extern void *BSTObjectArena_Reserve_TESObjectCELL_3(ReferenceArena *self);
-extern void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_RemoveFast_u_int_u_int(ReferenceArray *self, unsigned int aiIndex,
+extern void *BSTObjectArena_Reserve_TESObjectREFR_64(ReferenceArena *self);
+extern void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_RemoveFast_uint(ReferenceArray *self, unsigned int aiIndex,
                           unsigned int aiHowMany);
-extern bool BSTArray_CopyTo_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator(const ReferenceArray *self,
+extern bool BSTArray_CopyTo_NiPointer_TESObjectREFR(const ReferenceArray *self,
                           ReferenceArray &arDestArray);
 
 extern void RefUnloadHelper(class TESObjectREFR *apRef,
@@ -52,13 +52,13 @@ struct RefPromoteAutoLock {
   RefPromoteAutoLock() { BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(this); }
   ~RefPromoteAutoLock() { BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor(this); }
 };
-extern __declspec(thread) unsigned etMemContextS_2, BGSSaveLoadGame_iThreadSpecificFlags;
+extern __declspec(thread) unsigned etMemContextS, BGSSaveLoadGame_iThreadSpecificFlags;
 struct MemoryContext {
   unsigned previous;
-  MemoryContext(unsigned value) : previous(etMemContextS_2) {
-    etMemContextS_2 = value;
+  MemoryContext(unsigned value) : previous(etMemContextS) {
+    etMemContextS = value;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 struct UnloadFlag {
   unsigned *flags;
@@ -152,8 +152,8 @@ public:
   char state[0x360];
   unsigned iGlobalFlags;
 };
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
-extern BGSSaveLoadGame *pSaveLoadGame_2;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern BGSSaveLoadGame *pSaveLoadGame;
 struct ReferenceSet {
   struct Entry {
     TESObjectREFR *key;
@@ -167,7 +167,7 @@ struct ReferenceSet {
     if (Entry *entry = entries) {
       for (unsigned left = capacity; left--; ++entry) {
         if (entry->next) {
-          BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_TESObjectREFR(entry->key, entry->key);
+          BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_BSTSetKeyValuePolicy(entry->key, entry->key);
           entry->next = 0;
         }
       }
@@ -222,7 +222,7 @@ struct ArenaVisitor {
 struct SetVisitor {
   ArenaVisitor &visitor;
 };
-extern void BSTScatterTableBase_ForEachImpl_TESObjectCELL_4(ReferenceSet *, SetVisitor &);
+extern void BSTScatterTableBase_ForEachImpl_lambda_b592087f(ReferenceSet *, SetVisitor &);
 struct ArrayIteratorBase {
   ~ArrayIteratorBase() {}
 };
@@ -256,7 +256,7 @@ struct ReferenceArray : BSTArrayHeapAllocator, BSTArrayBase {
   RefIterator end() const { return RefIterator(!size ? 0 : items() + size); }
   RefIterator eraseFast(const RefIterator &it) {
     unsigned index = static_cast<unsigned>(it.p - items());
-    BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_RemoveFast_u_int_u_int(this, index, 1);
+    BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_RemoveFast_uint(this, index, 1);
     return RefIterator(items(), size, index);
   }
   template <class Visitor>
@@ -339,13 +339,13 @@ struct DelayUnload {
         actor = static_cast<Actor *>(ref.ptr);
       unload = true;
       if (actor && actor->pCurrentProcess &&
-          !hasBit(pSaveLoadGame_2->iGlobalFlags, 1) &&
-          !BSTSingletonSDMBase_pinstanceS_17->bClearingData) {
+          !hasBit(pSaveLoadGame->iGlobalFlags, 1) &&
+          !BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData) {
         Actor_MovetoLow(actor, true);
         unload = !TESObjectREFR_GetRefPersists(actor);
       }
       if (unload)
-        new (BSTObjectArena_Reserve_TESObjectCELL_3(&arena)) CellReference(ref);
+        new (BSTObjectArena_Reserve_TESObjectREFR_64(&arena)) CellReference(ref);
     }
     return Continue;
   }
@@ -373,8 +373,8 @@ static_assert(sizeof(ExtraCombinedRefs) == 0x90, "combined references layout");
 // src: PC_PDB_2019 0x1403bdd10
 void TESObjectCELL::UnLoadAllTempData() {
   MemoryContext context(0x67);
-  if ((sCellFlags & 16) && !hasBit(iFormFlags, 13) && BSTSingletonSDMBase_pinstanceS_17 &&
-      !BSTSingletonSDMBase_pinstanceS_17->bClearingData && hasBit(iFormFlags, 3)) {
+  if ((sCellFlags & 16) && !hasBit(iFormFlags, 13) && BSTSingletonSDMBase_pinstanceS_TESDataHandler &&
+      !BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData && hasBit(iFormFlags, 3)) {
     if (BGSLocation *loc = TESObjectCELL_GetLocation(this))
       BGSLocation_UnloadLocation(loc);
   }
@@ -388,7 +388,7 @@ void TESObjectCELL::UnLoadAllTempData() {
               spExtraList.pPtr->get(ExtraCombinedRefs::kType))) {
         ArenaVisitor capture = {DelayedUnloadA};
         SetVisitor visit = {capture};
-        BSTScatterTableBase_ForEachImpl_TESObjectCELL_4(&extra->CombinedRefSet.table, visit);
+        BSTScatterTableBase_ForEachImpl_lambda_b592087f(&extra->CombinedRefSet.table, visit);
         extra->CombinedRefSet.table.clear();
       }
     }
@@ -396,7 +396,7 @@ void TESObjectCELL::UnLoadAllTempData() {
     DelayUnload visit = {DelayedUnloadA};
     ReferencesA.ConditionalRemove(visit);
     ReferenceArray swapA(ReferencesA.size);
-    BSTArray_CopyTo_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator(&ReferencesA, swapA);
+    BSTArray_CopyTo_NiPointer_TESObjectREFR(&ReferencesA, swapA);
     ReferencesA.swap(swapA);
     for (CellReference &ref : DelayedUnloadA) {
       if (TESObjectREFR_GetRefPersists(ref.ptr))
@@ -420,7 +420,7 @@ void TESObjectCELL::UnLoadAllTempData() {
       TESFile *file = TESForm_GetFile(meshes->get(i).p, -1);
       if (!file || TESFile_GetMaster(file)) {
         NavMeshPtr nav = meshes->get(i);
-        BGSSaveLoadGame_UnloadForm(pSaveLoadGame_2, nav.p, false);
+        BGSSaveLoadGame_UnloadForm(pSaveLoadGame, nav.p, false);
         NavMeshArray_RemoveNavMeshByIndex(meshes, i);
         --i;
       }

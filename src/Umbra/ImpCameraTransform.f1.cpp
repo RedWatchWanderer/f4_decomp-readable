@@ -56,8 +56,8 @@ namespace Umbra
 }
 
 void UmbraMatrix4x4Transpose(float (*matrix)[4]);
-Umbra::Matrix4x4 Umbra_operator_mul_Umbra_Matrix4x4_Umbra_Matrix4x4(const Umbra::Matrix4x4& view, const Umbra::Matrix4x4& projection);
-void Umbra_Matrix4x4_invert_Umbra_Matrix4x4(Umbra::Matrix4x4* result, const Umbra::Matrix4x4* matrix);
+Umbra::Matrix4x4 Umbra_operator_mul_Matrix4x4(const Umbra::Matrix4x4& view, const Umbra::Matrix4x4& projection);
+void Umbra_Matrix4x4_invert(Umbra::Matrix4x4* result, const Umbra::Matrix4x4* matrix);
 
 // src: reasoned name, rebuilds the combined camera projection and position.
 void Umbra::ImpCameraTransform::update()
@@ -96,9 +96,9 @@ void Umbra::ImpCameraTransform::update()
         projection.elements[14] = 1.0f;
         projection.elements[15] = 0.0f;
 
-        worldToClip = Umbra_operator_mul_Umbra_Matrix4x4_Umbra_Matrix4x4(view, projection);
+        worldToClip = Umbra_operator_mul_Matrix4x4(view, projection);
 
-        Umbra_Matrix4x4_invert_Umbra_Matrix4x4(&view, &view);
+        Umbra_Matrix4x4_invert(&view, &view);
         const Vector3 position = {view.elements[3], view.elements[7], view.elements[11]};
         cameraPosition = position;
     }

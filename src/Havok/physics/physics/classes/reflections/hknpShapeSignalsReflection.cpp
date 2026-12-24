@@ -6,6 +6,8 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "BSTArray.h"
+#include "BSSpinLock.h"
 
 // @f4 0x141994780
 namespace ns_hknpShapeSignals_staticClass {
@@ -149,3 +151,17 @@ void* hknpShapeSignals_scalar_deleting_dtor(void* object, uint32_t flags)
     return object;
 }
 }   // namespace ns_hknpShapeSignals_scalar_deleting_dtor
+
+// @f4 0x142ae3c90
+namespace ns_init_hknpShapeSignalsClass {
+extern unsigned char hknpShapeSignalsEnums[];
+extern unsigned char hknpShapeSignalsClass_Members[];
+extern unsigned char hknpShapeSignalsClass[];
+
+void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, void*, uint32_t, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hknpShapeSignalsClass()
+{
+    hkClass_ctor(hknpShapeSignalsClass, "hknpShapeSignals", 0, 16, 0, 0, hknpShapeSignalsEnums, 1, hknpShapeSignalsClass_Members, 2, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hknpShapeSignalsClass

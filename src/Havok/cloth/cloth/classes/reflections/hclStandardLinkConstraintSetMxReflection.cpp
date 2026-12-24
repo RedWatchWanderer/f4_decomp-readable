@@ -101,7 +101,7 @@ hclStandardLinkConstraintSetMx::hclStandardLinkConstraintSetMx()
 }   // namespace ns_hclStandardLinkConstraintSetMx_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e026a0
-namespace ns_hkArray_dtor_hclStandardLinkConstraintSetMxReflection {
+namespace ns_hkArray_dtor_hclStandardLinkConstraintSetMx_Batch {
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -117,7 +117,7 @@ struct hkArray48 {
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_dtor_hclStandardLinkConstraintSetMxReflection(hkArray48* self) {
+void hkArray_dtor_hclStandardLinkConstraintSetMx_Batch(hkArray48* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -126,10 +126,10 @@ void hkArray_dtor_hclStandardLinkConstraintSetMxReflection(hkArray48* self) {
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_dtor_hclStandardLinkConstraintSetMxReflection
+}   // namespace ns_hkArray_dtor_hclStandardLinkConstraintSetMx_Batch
 
 // @f4 0x141e02700
-namespace ns_hkArray_dtor_hclStandardLinkConstraintSetMxReflection_2 {
+namespace ns_hkArray_dtor_hclStandardLinkConstraintSetMx_Single {
 struct PhysicsArrayStorage {
     void* data;
     int32_t size;
@@ -139,7 +139,7 @@ typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_dtor_hclStandardLinkConstraintSetMxReflection_2(PhysicsArrayStorage* array) {
+void hkArray_dtor_hclStandardLinkConstraintSetMx_Single(PhysicsArrayStorage* array) {
     const int32_t capacityAndFlags = array->capacityAndFlags;
     array->size = 0;
     if (capacityAndFlags >= 0) {
@@ -148,7 +148,7 @@ void hkArray_dtor_hclStandardLinkConstraintSetMxReflection_2(PhysicsArrayStorage
     array->data = nullptr;
     array->capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArray_dtor_hclStandardLinkConstraintSetMxReflection_2
+}   // namespace ns_hkArray_dtor_hclStandardLinkConstraintSetMx_Single
 
 // @f4 0x141e02780
 namespace ns_hclStandardLinkConstraintSetMx_dtor {
@@ -321,7 +321,7 @@ void Array::hkArrayBase_hclStandardLinkConstraintSetMx_Single_clearAndDeallocate
 }   // namespace ns_hkArrayBase_hclStandardLinkConstraintSetMx_Single_clearAndDeallocate
 
 // @f4 0x141e029b0
-namespace ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSetMxReflection {
+namespace ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSetMx_Batch {
 // Havok array clearAndDeallocate for 256-byte elements: empties the array, returns its buffer to the container heap
 // allocator unless the array does not own it, and leaves it empty and non-owning.
 
@@ -381,14 +381,14 @@ struct hkArrayOfElement256
 		DONT_DEALLOCATE_FLAG = 0x80000000
 	};
 
-	void hkArray_clearAndDeallocate_hclStandardLinkConstraintSetMxReflection();
+	void hkArray_clearAndDeallocate_hclStandardLinkConstraintSetMx_Batch();
 
 	hkArrayElement256* data;  // 00
 	int32_t size;              // 08
 	int32_t capacityAndFlags;  // 0C
 };
 
-void hkArrayOfElement256::hkArray_clearAndDeallocate_hclStandardLinkConstraintSetMxReflection()
+void hkArrayOfElement256::hkArray_clearAndDeallocate_hclStandardLinkConstraintSetMx_Batch()
 {
 	size = 0;
 	if ((capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
@@ -398,10 +398,10 @@ void hkArrayOfElement256::hkArray_clearAndDeallocate_hclStandardLinkConstraintSe
 	data = 0;
 	capacityAndFlags = DONT_DEALLOCATE_FLAG;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSetMxReflection
+}   // namespace ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSetMx_Batch
 
 // @f4 0x141e02a10
-namespace ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSetMxReflection_2 {
+namespace ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSetMx_Single {
 struct MemoryManager;
 
 struct MemoryManagerVtable {
@@ -421,7 +421,7 @@ struct Array16 {
 
 extern MemoryManager hkContainerHeapAllocator_s_alloc;
 
-void hkArray_clearAndDeallocate_hclStandardLinkConstraintSetMxReflection_2(Array16* array)
+void hkArray_clearAndDeallocate_hclStandardLinkConstraintSetMx_Single(Array16* array)
 {
     array->size = 0;
     if ((int)array->capacity >= 0) {
@@ -430,4 +430,75 @@ void hkArray_clearAndDeallocate_hclStandardLinkConstraintSetMxReflection_2(Array
     array->data = 0;
     array->capacity = 0x80000000;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSetMxReflection_2
+}   // namespace ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSetMx_Single
+
+// @f4 0x142b0eda0
+namespace ns_init_hclStandardLinkConstraintSetMxBatchClass {
+extern unsigned char hclStandardLinkConstraintSetMx_BatchClass_Members[];
+extern unsigned char hclStandardLinkConstraintSetMxBatchClass[];
+
+void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hclStandardLinkConstraintSetMxBatchClass()
+{
+    hkClass_ctor(hclStandardLinkConstraintSetMxBatchClass, "hclStandardLinkConstraintSetMxBatch", 0, 256, 0, 0, 0, 0, hclStandardLinkConstraintSetMx_BatchClass_Members, 5, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hclStandardLinkConstraintSetMxBatchClass
+
+// @f4 0x142b0ee00
+namespace ns_init_hclStandardLinkConstraintSetMxClass {
+extern unsigned char hclStandardLinkConstraintSetMxClass_Members[];
+extern unsigned char hclConstraintSetClass[];
+extern unsigned char hclStandardLinkConstraintSetMxClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hclStandardLinkConstraintSetMxClass()
+{
+    hkClass_ctor(hclStandardLinkConstraintSetMxClass, "hclStandardLinkConstraintSetMx", hclConstraintSetClass, 64, 0, 0, 0, 0, hclStandardLinkConstraintSetMxClass_Members, 2, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hclStandardLinkConstraintSetMxClass
+
+// @f4 0x142b0ee70
+namespace ns_init_hclStandardLinkConstraintSetMxSingleClass {
+extern "C" {
+    extern char hclStandardLinkConstraintSetMxSingleClass;
+    extern char hclStandardLinkConstraintSetMx_SingleClass_Members;
+    void hkClass_ctor(void* dst, const char* name, void* p, int a,
+                       unsigned long long a5, unsigned int a6,
+                       unsigned long long a7, unsigned int a8,
+                       void* a9, unsigned int a10,
+                       unsigned long long a11, unsigned long long a12,
+                       unsigned int a13, unsigned int a14);
+}
+
+void init_hclStandardLinkConstraintSetMxSingleClass()
+{
+    hkClass_ctor(&hclStandardLinkConstraintSetMxSingleClass, "hclStandardLinkConstraintSetMxSingle", 0, 0x10,
+                  0ULL, 0U, 0ULL, 0U, &hclStandardLinkConstraintSetMx_SingleClass_Members, 5U, 0ULL, 0ULL, 0U, 0U);
+}
+}   // namespace ns_init_hclStandardLinkConstraintSetMxSingleClass
+
+// @f4 0x142b0eed0
+namespace ns_init_hclStandardLinkConstraintSetMxTypeInfo {
+extern const char* hclStandardLinkConstraintSetMxTypeInfo;
+extern const char* hclStandardLinkConstraintSetMxTypeInfo_m_scopedName;
+extern void* hclStandardLinkConstraintSetMxTypeInfo_m_finishLoadedObjectFunction;
+extern void* hclStandardLinkConstraintSetMxTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hclStandardLinkConstraintSetMxTypeInfo_m_vtable;
+extern unsigned __int64 hclStandardLinkConstraintSetMxTypeInfo_m_size;
+void* getVtablehclStandardLinkConstraintSetMx();
+void finishLoadedObjecthclStandardLinkConstraintSetMx(void* apObject);
+void cleanupLoadedObjecthclStandardLinkConstraintSetMx(void* apObject);
+
+void init_hclStandardLinkConstraintSetMxTypeInfo()
+{
+	void* pType = getVtablehclStandardLinkConstraintSetMx();
+	hclStandardLinkConstraintSetMxTypeInfo = "hclStandardLinkConstraintSetMx";
+	hclStandardLinkConstraintSetMxTypeInfo_m_scopedName = "!hclStandardLinkConstraintSetMx";
+	hclStandardLinkConstraintSetMxTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclStandardLinkConstraintSetMx;
+	hclStandardLinkConstraintSetMxTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclStandardLinkConstraintSetMx;
+	hclStandardLinkConstraintSetMxTypeInfo_m_vtable = pType;
+	hclStandardLinkConstraintSetMxTypeInfo_m_size = 0x40;
+}
+}   // namespace ns_init_hclStandardLinkConstraintSetMxTypeInfo

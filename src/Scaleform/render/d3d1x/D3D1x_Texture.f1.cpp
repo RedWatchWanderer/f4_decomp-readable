@@ -269,7 +269,7 @@ bool Scaleform::Render::D3D1x::Texture::Initialize(ID3D11Texture2D* ptexture)
 }   // namespace ns_Scaleform_Render_D3D1x_Texture_Initialize_ID3D11Texture2D
 
 // @f4 0x142144020
-namespace ns_Scaleform_Render_D3D1x_Texture_Initialize_void {
+namespace ns_Scaleform_Render_D3D1x_Texture_Initialize {
 bool Scaleform_Render_D3D1x_IsD3DFormatMipGenCompatible(DXGI_FORMAT format);   // true when the format can have generated mipmaps (guess)
 
 namespace Scaleform {
@@ -511,4 +511,4 @@ failed:
 }
 }
 }
-}   // namespace ns_Scaleform_Render_D3D1x_Texture_Initialize_void
+}   // namespace ns_Scaleform_Render_D3D1x_Texture_Initialize

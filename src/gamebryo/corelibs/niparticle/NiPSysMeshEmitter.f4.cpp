@@ -185,12 +185,12 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -217,7 +217,7 @@ NiObject* NiPSysMeshEmitter::CreateObject()
 }   // namespace ns_NiPSysMeshEmitter_CreateObject
 
 // @f4 0x141c58e70
-namespace ns_NiPSysMeshEmitter_ctor_NiPSysMeshEmitter {
+namespace ns_NiPSysMeshEmitter_ctor_char {
 // NiPSysMeshEmitter constructor: emits particles from the surface of a list of meshes.
 
 class NiColorA
@@ -463,12 +463,12 @@ NiPSysMeshEmitter::NiPSysMeshEmitter(const char* name, BSTriShape* emitterMesh, 
     if (emitterMesh)
         emitterMeshes.Add(emitterMesh);
 }
-}   // namespace ns_NiPSysMeshEmitter_ctor_NiPSysMeshEmitter
+}   // namespace ns_NiPSysMeshEmitter_ctor_char
 
 // @f4 0x141c59160
 namespace ns_NiPSysMeshEmitter_ProcessClone {
 class BSTriShape : public NiObject {};
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &crc, unsigned __int64 data, unsigned initialValue);
+extern void BSCRC32_GenerateCRC_uint64(unsigned &crc, unsigned __int64 data, unsigned initialValue);
 class NiCloningProcess {
 public:
   struct Node {
@@ -484,7 +484,7 @@ public:
 
   Node *Find(NiObject *const &key) const {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<unsigned __int64>(key), 0);
+    BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(key), 0);
     Node *found = 0;
     if (entries) {
       Node *node = entries + (hash & (capacity - 1));
@@ -545,27 +545,27 @@ public:
 
 typedef NiPointer<BSTriShape> ShapePointer;
 typedef NiTNewInterface<ShapePointer> ShapeAllocator;
-extern ShapePointer NiTArray_tcmp_4;
-extern unsigned NiTArray_local_static_guard_4;
-extern void atexit_NiTArray_tcmp_NiPSysMeshEmitter();
+extern ShapePointer NiTArray_tcmp_BSTriShape;
+extern unsigned NiTArray_local_static_guard_BSTriShape;
+extern void atexit_NiTArray_tcmp_BSTriShape();
 
 // SetAt receives the array as its first argument and the shape reference as its third.
 // @f4-second-body 0x141c5c050
 void NiTArray_NiPointer_BSTriShape_NiTNewInterface_NiPointer_BSTriShape_SetAt(NiTArray<ShapePointer, ShapeAllocator> *slots, unsigned index,
                    const ShapePointer &element) {
-  if (!(NiTArray_local_static_guard_4 & 1)) {
-    NiTArray_local_static_guard_4 |= 1;
-    NiTArray_tcmp_4.m_pObject = 0;
-    atexit(atexit_NiTArray_tcmp_NiPSysMeshEmitter);
+  if (!(NiTArray_local_static_guard_BSTriShape & 1)) {
+    NiTArray_local_static_guard_BSTriShape |= 1;
+    NiTArray_tcmp_BSTriShape.m_pObject = 0;
+    atexit(atexit_NiTArray_tcmp_BSTriShape);
   }
   if (index >= slots->m_usSize) {
     slots->m_usSize = static_cast<unsigned short>(index + 1);
-    if (!(element == NiTArray_tcmp_4))
+    if (!(element == NiTArray_tcmp_BSTriShape))
       ++slots->m_usESize;
-  } else if (!(element == NiTArray_tcmp_4)) {
-    if (slots->m_pBase[index] == NiTArray_tcmp_4)
+  } else if (!(element == NiTArray_tcmp_BSTriShape)) {
+    if (slots->m_pBase[index] == NiTArray_tcmp_BSTriShape)
       ++slots->m_usESize;
-  } else if (!(slots->m_pBase[index] == NiTArray_tcmp_4)) {
+  } else if (!(slots->m_pBase[index] == NiTArray_tcmp_BSTriShape)) {
     --slots->m_usESize;
   }
   slots->m_pBase[index] = element;
@@ -573,7 +573,7 @@ void NiTArray_NiPointer_BSTriShape_NiTNewInterface_NiPointer_BSTriShape_SetAt(Ni
 
 // AddFirstEmpty receives the array and borrows the shape reference throughout insertion.
 // @f4-second-body 0x141c5b900
-unsigned NiTArray_AddFirstEmpty_NiPointer_BSTriShape(NiTArray<ShapePointer, ShapeAllocator> *slots, const ShapePointer &element) {
+unsigned NiTArray_AddFirstEmpty_BSTriShape(NiTArray<ShapePointer, ShapeAllocator> *slots, const ShapePointer &element) {
   if (element == 0)
     return ~0u;
   for (unsigned short i = 0; i < slots->m_usSize; ++i) {
@@ -609,7 +609,7 @@ class NiPSysMeshEmitter : public NiPSysEmitter {
 
   void AddGeometryEmitter(BSTriShape *shape) {
     if (shape) {
-      NiTArray_AddFirstEmpty_NiPointer_BSTriShape(&m_kGeomEmitterArray, shape);
+      NiTArray_AddFirstEmpty_BSTriShape(&m_kGeomEmitterArray, shape);
       bGeomListChanged = true;
     }
   }
@@ -639,7 +639,7 @@ void NiPSysMeshEmitter::ProcessClone(NiCloningProcess &kCloning) {
 }   // namespace ns_NiPSysMeshEmitter_ProcessClone
 
 // @f4 0x141c592d0
-namespace ns_NiPSysMeshEmitter_ctor_void {
+namespace ns_NiPSysMeshEmitter_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator& allocator);
 void BSTArrayBase_ctor(BSTArrayBase& array);
 
@@ -764,10 +764,10 @@ NiPSysMeshEmitter::NiPSysMeshEmitter()
     static_assert(sizeof(NiPSysEmitter) == 0x70, "NiPSysEmitter layout");
     static_assert(sizeof(NiPSysMeshEmitter) == 0x100, "NiPSysMeshEmitter layout");
 }
-}   // namespace ns_NiPSysMeshEmitter_ctor_void
+}   // namespace ns_NiPSysMeshEmitter_ctor
 
 // @f4 0x141c5c390
-namespace ns_NiTArray_SetSize_NiPSysMeshEmitter {
+namespace ns_NiTArray_SetSize_BSTriShape {
 // The base of Gamebryo's reference-counted objects.  src: RTTI
 class NiRefObject {
 public:
@@ -897,10 +897,10 @@ void NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShape> > >::
     }
     NiTNewInterface<NiPointer<BSTriShape> >::Deallocate(saved);
 }
-}   // namespace ns_NiTArray_SetSize_NiPSysMeshEmitter
+}   // namespace ns_NiTArray_SetSize_BSTriShape
 
 // @f4 0x141c5c4e0
-namespace ns_NiTArray_SetSize_NiPSysMeshEmitter_2 {
+namespace ns_NiTArray_SetSize_NiGeometry {
 // The base of Gamebryo's reference-counted objects.  src: RTTI
 class NiRefObject {
 public:
@@ -1030,4 +1030,4 @@ void NiTArray<NiPointer<NiGeometry>, NiTNewInterface<NiPointer<NiGeometry> > >::
     }
     NiTNewInterface<NiPointer<NiGeometry> >::Deallocate(saved);
 }
-}   // namespace ns_NiTArray_SetSize_NiPSysMeshEmitter_2
+}   // namespace ns_NiTArray_SetSize_NiGeometry

@@ -1,4 +1,6 @@
 // Functions of bsaudio/xaudio2/BSXAudio2Audio in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <xaudio2.h>
@@ -8,13 +10,14 @@
 #include "BSTArray.h"
 #include <string.h>
 #include "BSFixedString.h"
+#include "BSScrapArray.h"
 
 // @f4 0x141af1160
 namespace ns_BSXAudio2Audio_GetGameSound {
 extern "C" {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 }
 
 class MemoryManager {
@@ -77,12 +80,12 @@ struct AutoMemContext {
     uint32_t uiOldContext;
 
     AutoMemContext(uint32_t auiContext) {
-        uiOldContext = etMemContextS_2;
-        etMemContextS_2 = auiContext;
+        uiOldContext = etMemContextS;
+        etMemContextS = auiContext;
     }
 
     ~AutoMemContext() {
-        etMemContextS_2 = uiOldContext;
+        etMemContextS = uiOldContext;
     }
 };
 
@@ -99,12 +102,12 @@ BSGameSound* BSXAudio2Audio::GetGameSound(const BSResource::ID& arFile) {
 
 // @f4 0x141af1210
 namespace ns_BSXAudio2Audio_ReleaseGameSound {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -135,17 +138,17 @@ void Audio::BSXAudio2Audio_ReleaseGameSound(Object* object)
 // @f4 0x141af13c0
 namespace ns_BSXAudio2Audio_ReleaseSourceVoice {
 enum MEM_CONTEXT { kAudioContext = 47 };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext {
 public:
     AutoMemContext(MEM_CONTEXT context, bool, const char*, int)
-        : previousContext(etMemContextS_2)
+        : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
-    ~AutoMemContext() { etMemContextS_2 = previousContext; }
+    ~AutoMemContext() { etMemContextS = previousContext; }
 
 private:
     MEM_CONTEXT previousContext;
@@ -186,16 +189,16 @@ public:
 };
 
 enum MEM_CONTEXT { kAudioContext = 46 };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
-    ~AutoMemContext() { etMemContextS_2 = previousContext; }
+    ~AutoMemContext() { etMemContextS = previousContext; }
 
 private:
     MEM_CONTEXT previousContext;
@@ -275,15 +278,15 @@ extern "C" {
     __declspec(dllimport) void __stdcall CoUninitialize();
 }
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct BSAutoMemContext {
     uint32_t prev;
-    BSAutoMemContext(uint32_t ctx) : prev(etMemContextS_2) {
-        etMemContextS_2 = ctx;
+    BSAutoMemContext(uint32_t ctx) : prev(etMemContextS) {
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext() {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -360,8 +363,8 @@ struct BSTSmallArray {
     }
 };
 
-extern BSTSmallArray<BSXAudio2Monitor, 8> ActiveMonitorsA_2;
-extern BSTSmallArray<BSXAudio2Monitor, 8> InactiveMonitorsA_2;
+extern BSTSmallArray<BSXAudio2Monitor, 8> ActiveMonitorsA;
+extern BSTSmallArray<BSXAudio2Monitor, 8> InactiveMonitorsA;
 extern void* hXAudio2Dll;
 extern BSXAudio2Graph* spMainGraph;
 extern BSXAudio2Graph* spProtectedGraph;
@@ -396,7 +399,7 @@ void BSXAudio2Audio::Shutdown() {
         spProtectedGraph->pXAudio2->StopEngine();
     }
 
-    for (BSXAudio2Monitor* it = ActiveMonitorsA_2.begin(), *end = ActiveMonitorsA_2.end(); it != end; ++it) {
+    for (BSXAudio2Monitor* it = ActiveMonitorsA.begin(), *end = ActiveMonitorsA.end(); it != end; ++it) {
         if (it->pVoice1) {
             it->pVoice1->DestroyVoice();
         }
@@ -406,7 +409,7 @@ void BSXAudio2Audio::Shutdown() {
         }
     }
 
-    for (BSXAudio2Monitor* it = InactiveMonitorsA_2.begin(), *end = InactiveMonitorsA_2.end(); it != end; ++it) {
+    for (BSXAudio2Monitor* it = InactiveMonitorsA.begin(), *end = InactiveMonitorsA.end(); it != end; ++it) {
         if (it->pVoice1) {
             it->pVoice1->DestroyVoice();
         }
@@ -437,177 +440,6 @@ void BSXAudio2Audio::Shutdown() {
 }
 }   // namespace ns_BSXAudio2Audio_Shutdown
 
-// @f4 0x141af1880
-namespace ns_BSXAudio2Audio_CreateMonitor {
-struct MonitorAPO {
-  struct Methods {
-    void *operations[14];
-    void (*destroy)(MonitorAPO *, unsigned);
-  } *methods;
-  char state[40];
-  __int64 accumulated;
-  unsigned samples;
-  float decay;
-};
-struct Voice {
-  struct Methods {
-    void *ops[16];
-    long (*setOutputMatrix)(Voice *, Voice *, unsigned, unsigned, const float *,
-                            unsigned);
-  } *methods;
-};
-struct Monitor {
-  MonitorAPO *effect;
-  Voice *voice;
-};
-struct EffectDescriptor {
-  MonitorAPO *effect;
-  int enabled;
-  unsigned channels;
-};
-struct EffectChain {
-  unsigned count;
-  // The audio API places the descriptor pointer immediately after the count.
-  unsigned char effectDescriptors[sizeof(EffectDescriptor *)];
-  EffectChain(unsigned n, EffectDescriptor *descriptors) : count(n) {
-    memcpy(effectDescriptors, &descriptors, sizeof(descriptors));
-  }
-};
-struct Engine {
-  struct Methods {
-    void *ops[9];
-    long (*createSubmixVoice)(Engine *, Voice **, unsigned, unsigned, unsigned,
-                              unsigned, void *, const EffectChain *);
-  } *methods;
-};
-struct Backend {
-  void *context;
-  Engine *engine;
-};
-extern Backend *spMainGraph;
-extern BSSpinLock MonitorLock_2;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[], BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_vftable[];
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(void *, size_t, unsigned, bool);
-extern MonitorAPO *MonitorAPO_ctor(void *, float);
-extern void BSTArrayBase_ctor(BSTArrayBase *);
-extern void BSTArrayBase_dtor(BSTArrayBase *);
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase *, void *, unsigned, unsigned);
-struct BSScrapArrayAllocator {
-  void *pool;
-  float *data;
-  unsigned capacity;
-  void Deallocate();
-};
-struct Functor {
-  const void *table;
-  void *allocator;
-};
-struct ScrapFloats : BSScrapArrayAllocator, BSTArrayBase {
-  explicit ScrapFloats(unsigned count) {
-    pool = 0;
-    data = 0;
-    capacity = 0;
-    BSTArrayBase_ctor(static_cast<BSTArrayBase *>(this));
-    size = 0;
-    Functor reserve = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable,
-                       static_cast<BSScrapArrayAllocator *>(this)};
-    if (BSTArrayBase_InitialReserve(static_cast<BSTArrayBase *>(this), &reserve, count,
-                      sizeof(float)) &&
-        count)
-      size = count;
-    memset(data, 0, count * sizeof(float));
-  }
-  ~ScrapFloats() {
-    if (data) {
-      Deallocate();
-      size = 0;
-    }
-    BSTArrayBase_dtor(static_cast<BSTArrayBase *>(this));
-  }
-};
-struct MonitorArray {
-  unsigned capacity : 31;
-  unsigned isLocal : 1;
-  union {
-    Monitor *allocated;
-    Monitor local[8];
-  };
-  BSTArrayBase base;
-  Monitor *data() { return isLocal ? local : allocated; }
-};
-extern MonitorArray InactiveMonitorsA_2, ActiveMonitorsA_2;
-class BSXAudio2Audio {
-public:
-  virtual unsigned CreateMonitor(float afDecayHalflife);
-  char format[8];
-  unsigned channels;
-  unsigned speakerMask;
-  unsigned char X3DInstance[20];
-};
-
-// src: PC_PDB_2019 0x141af1880
-unsigned BSXAudio2Audio::CreateMonitor(float afDecayHalflife) {
-  unsigned index = ~0u;
-  BSAutoLock<BSSpinLock> lock(MonitorLock_2);
-  bool created = true;
-  Monitor newMonitor;
-  if (InactiveMonitorsA_2.base.size) {
-    newMonitor = InactiveMonitorsA_2.data()[0];
-    MonitorAPO *monitor = newMonitor.effect;
-    monitor->accumulated = 0;
-    monitor->samples = 0;
-    monitor->decay = afDecayHalflife > 0.001f ? afDecayHalflife : 0.001f;
-    const unsigned size = InactiveMonitorsA_2.base.size;
-    unsigned last = size - 1;
-    unsigned move = last < 1 ? last : 1;
-    unsigned source = size - move;
-    InactiveMonitorsA_2.base.MoveItems(InactiveMonitorsA_2.data(), 0, source, move,
-                                 sizeof(Monitor));
-    --InactiveMonitorsA_2.base.size;
-  } else {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void *storage = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MonitorAPO), 0, false);
-    newMonitor.effect = storage ? MonitorAPO_ctor(storage, afDecayHalflife) : 0;
-    EffectDescriptor effectsA = {newMonitor.effect, 1, 1};
-    EffectChain effectChain(1, &effectsA);
-    Engine *engine = spMainGraph->engine;
-    if (engine->methods->createSubmixVoice(engine, &newMonitor.voice, 1, 48000,
-                                           0, ~0u, 0, &effectChain) < 0) {
-      if (newMonitor.effect)
-        newMonitor.effect->methods->destroy(newMonitor.effect, 1);
-      created = false;
-    }
-  }
-  if (created) {
-    ScrapFloats outputMatrix(channels);
-    newMonitor.voice->methods->setOutputMatrix(newMonitor.voice, 0, 1, channels,
-                                               outputMatrix.data, 0);
-    for (unsigned i = 0; i < ActiveMonitorsA_2.base.size && index == ~0u; ++i) {
-      if (!ActiveMonitorsA_2.data()[i].effect) {
-        ActiveMonitorsA_2.data()[i] = newMonitor;
-        index = i;
-      }
-    }
-    if (index > ActiveMonitorsA_2.base.size) {
-      Functor functor = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_vftable, &ActiveMonitorsA_2};
-      index = ActiveMonitorsA_2.base.AddUninitialized(
-          reinterpret_cast<BSTArrayBase::IAllocatorFunctor &>(functor),
-          ActiveMonitorsA_2.capacity, sizeof(Monitor));
-      if (index != ~0u) {
-        Monitor *dest = ActiveMonitorsA_2.data() + index;
-        if (dest)
-          *dest = newMonitor;
-      }
-    }
-  }
-  return index;
-}
-}   // namespace ns_BSXAudio2Audio_CreateMonitor
-
 // @f4 0x141af1c20
 namespace ns_BSXAudio2Audio_ReleaseMonitor {
 namespace {
@@ -632,9 +464,9 @@ public:
     uint32_t uiSize;
 };
 
-extern BSSpinLock MonitorLock_2;              // MonitorLock
-extern XAudio2MonitorArray ActiveMonitorsA_2;     // ActiveMonitorsA
-extern unsigned char InactiveMonitorsA_2[];         // InactiveMonitorsA
+extern BSSpinLock MonitorLock;              // MonitorLock
+extern XAudio2MonitorArray ActiveMonitorsA;     // ActiveMonitorsA
+extern unsigned char InactiveMonitorsA[];         // InactiveMonitorsA
 void BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Add(void* apArray, XAudio2Monitor* apMonitor);  // BSTArray<XAudio2Monitor,...>::Add
 
 class BSXAudio2Audio {
@@ -645,12 +477,12 @@ public:
 // src: PC_PDB_2019 0x141af1c20
 void BSXAudio2Audio::ReleaseMonitor(uint32_t auiMonitorID)
 {
-    BSAutoLock<BSSpinLock> kLock(MonitorLock_2);
-    if (auiMonitorID < ActiveMonitorsA_2.uiSize) {
-        if (ActiveMonitorsA_2.GetData()[auiMonitorID].pSourceVoice && ActiveMonitorsA_2.GetData()[auiMonitorID].pCallback) {
-            BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Add(InactiveMonitorsA_2, &ActiveMonitorsA_2.GetData()[auiMonitorID]);
-            ActiveMonitorsA_2.GetData()[auiMonitorID].pSourceVoice = nullptr;
-            ActiveMonitorsA_2.GetData()[auiMonitorID].pCallback = nullptr;
+    BSAutoLock<BSSpinLock> kLock(MonitorLock);
+    if (auiMonitorID < ActiveMonitorsA.uiSize) {
+        if (ActiveMonitorsA.GetData()[auiMonitorID].pSourceVoice && ActiveMonitorsA.GetData()[auiMonitorID].pCallback) {
+            BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Add(InactiveMonitorsA, &ActiveMonitorsA.GetData()[auiMonitorID]);
+            ActiveMonitorsA.GetData()[auiMonitorID].pSourceVoice = nullptr;
+            ActiveMonitorsA.GetData()[auiMonitorID].pCallback = nullptr;
         }
     }
 }
@@ -827,3 +659,294 @@ void BSXAudio2Audio::InitSDM()
     registerBSXAudio2Audio = new AudioRegistration(XAudio2Name);
 }
 }   // namespace ns_BSXAudio2Audio_InitSDM
+
+// @f4 0x141af3170
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSXAudio2Graph_BuildSendList {
+// src: PC_PDB_2019 0x141af3170 (function name, parameter and local names, array types)
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// XAudio2 2.7 layout (DirectX SDK): the game uses the 0x34-byte 2.7 form.
+struct XAUDIO2FX_REVERB_I3DL2_PARAMETERS
+{
+    float WetDryMix;
+    int Room, RoomHF;
+    float RoomRolloffFactor, DecayTime, DecayHFRatio;
+    int Reflections;
+    float ReflectionsDelay;
+    int Reverb;
+    float ReverbDelay, Diffusion, Density, HFReference;
+};
+
+// Private copies of the array templates: the shared BSTArray_inst.h does not have these members yet.
+namespace AudioArrays
+{
+template <unsigned int N>
+class BSTSmallArrayHeapAllocator
+{
+public:
+    void* GetData() { return bLocal ? static_cast<void*>(&kData) : kData.pHeapBuffer; }
+    const void* GetData() const { return bLocal ? static_cast<const void*>(&kData) : kData.pHeapBuffer; }
+
+    uint32_t uiCapacity : 31;
+    uint32_t bLocal : 1;
+    union Data
+    {
+        void* pHeapBuffer;
+        char cLocalBuffer[N];
+    } kData;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    T& operator[](unsigned int index) { return static_cast<T*>(this->GetData())[index]; }
+    const T* begin() const
+    {
+        if (size == 0)
+            return 0;
+        return static_cast<const T*>(this->GetData());
+    }
+    const T* end() const
+    {
+        if (size == 0)
+            return 0;
+        return static_cast<const T*>(this->GetData()) + size;
+    }
+};
+
+template <class T, unsigned int N>
+class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> > {};
+
+template <class T>
+class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
+{
+public:
+    bool SetAllocSize(uint32_t count)
+    {
+        return BSTArrayBase::SetAllocSize(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(this), capacity, count, sizeof(T));
+    }
+    uint32_t AddUninitialized()
+    {
+        return BSTArrayBase::AddUninitialized(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(this), capacity, sizeof(T));
+    }
+    uint32_t Add(const T& item)
+    {
+        uint32_t index = AddUninitialized();
+        if (index != 0xFFFFFFFF)
+            new (static_cast<T*>(data) + index) T(item);
+        return index;
+    }
+};
+}
+
+namespace BSAudioMonitor
+{
+class Request
+{
+public:
+    uint32_t uiUnknown00;   // meaning unknown
+    uint16_t usIndex;       // slot in ActiveMonitorsA (ActiveMonitorsA)
+};
+}
+
+namespace
+{
+class MonitorAPO;
+
+struct XAudio2Monitor
+{
+    MonitorAPO* effect;
+    IXAudio2SubmixVoice* voice;
+};
+
+struct ReverbEntry
+{
+    XAUDIO2FX_REVERB_I3DL2_PARAMETERS kUnknownParams00;   // meaning unknown
+    XAUDIO2FX_REVERB_I3DL2_PARAMETERS targetParams;
+    IUnknown* effect;
+    IXAudio2SubmixVoice* voice;
+    uint64_t uiUnknown78;   // meaning unknown
+    uint64_t uiUnknown80;   // meaning unknown
+};
+
+class BSXAudio2Graph : public IXAudio2EngineCallback
+{
+public:
+    void BuildSendList(AudioArrays::BSScrapArray<XAUDIO2_SEND_DESCRIPTOR>& arSendsA,
+                       const AudioArrays::BSTSmallArray<BSAudioMonitor::Request, 3>& arMonitors,
+                       unsigned char aucDesiredReverb);
+
+    IXAudio2* engine;
+    IXAudio2MasteringVoice* masteringVoice;
+    ReverbEntry entries[2];
+    DWORD channelMask;
+    UINT32 channels;
+    bool callbacksRegistered;
+    bool valid;
+    bool monitorEnabled;
+};
+
+}
+
+extern AudioArrays::BSTSmallArray<XAudio2Monitor, 8> ActiveMonitorsA;   // ActiveMonitorsA
+
+namespace
+{
+
+// Reasoned name: the validity test QMonitorVoice and the game's other monitor users repeat on a slot index.
+inline bool QMonitorValid(unsigned int auiIndex)
+{
+    return ActiveMonitorsA[auiIndex].effect && ActiveMonitorsA[auiIndex].voice;
+}
+
+// src: PC_PDB_2019 0x141af4220 (name; body from the kept copy)
+inline IXAudio2SubmixVoice* QMonitorVoice(unsigned int auiIndex)
+{
+    return QMonitorValid(auiIndex) ? ActiveMonitorsA[auiIndex].voice : 0;
+}
+}
+
+// src: PC_PDB_2019 0x141af3170
+void BSXAudio2Graph::BuildSendList(AudioArrays::BSScrapArray<XAUDIO2_SEND_DESCRIPTOR>& arSendsA,
+                                   const AudioArrays::BSTSmallArray<BSAudioMonitor::Request, 3>& arMonitors,
+                                   unsigned char aucDesiredReverb)
+{
+    arSendsA.SetAllocSize(arMonitors.size + 2);
+
+    XAUDIO2_SEND_DESCRIPTOR temp;
+    temp.Flags = XAUDIO2_SEND_USEFILTER;
+    temp.pOutputVoice = masteringVoice;
+    arSendsA.Add(temp);
+
+    if (aucDesiredReverb >= 2)
+        aucDesiredReverb = 0;
+    if (entries[aucDesiredReverb].voice)
+    {
+        temp.Flags = XAUDIO2_SEND_USEFILTER;
+        temp.pOutputVoice = entries[aucDesiredReverb].voice;
+        arSendsA.Add(temp);
+    }
+
+    if (monitorEnabled)
+    {
+        temp.Flags = 0;
+        for (const BSAudioMonitor::Request* it = arMonitors.begin(), *end = arMonitors.end(); it != end; ++it)
+        {
+            if (QMonitorValid(it->usIndex))
+            {
+                temp.pOutputVoice = QMonitorVoice(it->usIndex);
+                arSendsA.Add(temp);
+            }
+        }
+    }
+}
+}   // namespace ns_BSXAudio2Graph_BuildSendList
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x141af35f0
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSXAudio2Graph_GetCompatableSourceVoice {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+struct IXAudio2SourceVoice;
+struct IXAudio2VoiceCallback;
+struct IXAudio2Voice;
+struct tWAVEFORMATEX { unsigned short wFormatTag, nChannels; };
+
+#pragma pack(push, 1)
+struct XAUDIO2_SEND_DESCRIPTOR { unsigned Flags; IXAudio2Voice* pOutputVoice; };
+struct XAUDIO2_VOICE_SENDS { unsigned SendCount; XAUDIO2_SEND_DESCRIPTOR* pSends; };
+#pragma pack(pop)
+
+struct IXAudio2 {
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
+    virtual void GetDeviceCount();
+    virtual void GetDeviceDetails();
+    virtual void Initialize();
+    virtual void RegisterForCallbacks();
+    virtual void UnregisterForCallbacks();
+    virtual long CreateSourceVoice(IXAudio2SourceVoice**, const tWAVEFORMATEX*, unsigned, float, IXAudio2VoiceCallback*, const XAUDIO2_VOICE_SENDS*, const void*);
+};
+template<class T> class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
+public:
+    ~BSScrapArray() {
+        if (data) {
+            Deallocate();
+            size = 0;
+        }
+    }
+};
+class BSAudioMonitor {
+public:
+    class Request { public: float fSendLevel; unsigned short usMonitorID; unsigned short flags; };
+};
+template<class T, unsigned N> class BSTSmallArray {
+public:
+    unsigned capacity;
+    union { T* heap; T local[N]; } storage;
+    unsigned size;
+    const T* data() const { return capacity & 0x80000000u ? storage.local : storage.heap; }
+    struct Iterator {
+        const T* item;
+        Iterator(const T* p) : item(p) {}
+        const T& operator*() const { return *item; }
+        Iterator& operator++() { ++item; return *this; }
+        bool operator!=(const T* end) const { return item != end; }
+    };
+    Iterator begin() const { if (!size) return 0; return data(); }
+    const T* end() const { if (!size) return 0; return data() + size; }
+};
+extern __declspec(thread) unsigned etMemContextS;
+struct MemoryContext {
+    unsigned previous;
+    explicit MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
+    ~MemoryContext() { etMemContextS = previous; }
+};
+extern BSSpinLock MonitorLock;
+class BSXAudio2Graph {
+public:
+    void* graphInterface;
+    IXAudio2* audio;
+    char graphState[0x122];
+    bool monitorsEnabled;
+    void BuildSendList(BSScrapArray<XAUDIO2_SEND_DESCRIPTOR>&, const BSTSmallArray<BSAudioMonitor::Request,3>&, unsigned char);
+    void SetReverbSendOnVoice(IXAudio2SourceVoice*, unsigned, float, unsigned char);
+    void SetMonitorSendOnVoice(IXAudio2SourceVoice*, unsigned, unsigned, float);
+    IXAudio2SourceVoice* GetCompatableSourceVoice(const tWAVEFORMATEX*, const BSTSmallArray<BSAudioMonitor::Request,3>&, IXAudio2VoiceCallback*, bool, unsigned char);
+};
+
+// src: PC_PDB_2019 0x141af35f0
+IXAudio2SourceVoice* BSXAudio2Graph::GetCompatableSourceVoice(const tWAVEFORMATEX* apFormat,
+    const BSTSmallArray<BSAudioMonitor::Request,3>& arMonitorsA, IXAudio2VoiceCallback* apCallbackInterface,
+    bool abMusicVoice, unsigned char aucDesiredReverb) {
+    MemoryContext context(47);
+    IXAudio2SourceVoice* presultVoice = 0;
+    if (apFormat) {
+        BSScrapArray<XAUDIO2_SEND_DESCRIPTOR> sendsA;
+        MonitorLock.Lock();
+        BuildSendList(sendsA, arMonitorsA, aucDesiredReverb);
+        XAUDIO2_VOICE_SENDS sendList = { sendsA.size, static_cast<XAUDIO2_SEND_DESCRIPTOR*>(sendsA.data) };
+        if (audio->CreateSourceVoice(&presultVoice, apFormat, 0, 2.0f, apCallbackInterface, &sendList, 0) >= 0) {
+            SetReverbSendOnVoice(presultVoice, apFormat->nChannels, 0.0f, aucDesiredReverb);
+            if (monitorsEnabled) {
+                auto it = arMonitorsA.begin();
+                const auto* end = arMonitorsA.end();
+                for (; it != end; ++it) {
+                    const auto& monitor = *it;
+                    SetMonitorSendOnVoice(presultVoice, apFormat->nChannels, monitor.usMonitorID, monitor.fSendLevel);
+                }
+            }
+        }
+        MonitorLock.Unlock();
+    }
+    return presultVoice;
+}
+}   // namespace ns_BSXAudio2Graph_GetCompatableSourceVoice
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

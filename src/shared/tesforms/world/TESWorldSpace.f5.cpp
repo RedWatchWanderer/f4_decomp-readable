@@ -11,12 +11,12 @@
 
 // @f4 0x140494440
 namespace ns_TESWorldSpace_AddMultiBoundRef {
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 class AutoMemContext {
 public:
-    AutoMemContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    AutoMemContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -282,8 +282,8 @@ public:
     static bool MultiBoundIntersectsCell(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, int aiX, int aiY);
 };
 
-extern TESBoundObject* pBoundMarker_2;
-extern TESBoundObject* pRoomMarker_2;
+extern TESBoundObject* pBoundMarker;
+extern TESBoundObject* pRoomMarker;
 
 class RefList : public BSSimpleList<TESObjectREFR*> {
 public:
@@ -359,7 +359,7 @@ void TESWorldSpace::AddMultiBoundRef(TESObjectREFR* apRef)
 {
     AutoMemContext context(0x68);
 
-    if (apRef && (apRef->GetObjectReference() == pBoundMarker_2 || apRef->GetObjectReference() == pRoomMarker_2)) {
+    if (apRef && (apRef->GetObjectReference() == pBoundMarker || apRef->GetObjectReference() == pRoomMarker)) {
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef = apRef->GetHandle();
         const NiPoint3& halfextent = apRef->GetMultiBoundHalfExtent();
         float fradius = sqrtf(halfextent.x * halfextent.x + halfextent.y * halfextent.y + halfextent.z * halfextent.z);
@@ -556,7 +556,7 @@ public:
 };
 
 // src: PC_PDB_2019 (ProcessLists::pinstanceS, the process lists singleton)
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 // src: RTTI (TES)
 class TES
@@ -593,7 +593,7 @@ bool FindClosestLandingZoneFunctor::IsLandingAreaClear(TESObjectREFR* apLandingM
     bool bClear = true;
     // Only a marker in a loaded cell can have actors around it.
     if (tes_2->IsCellLoaded(apLandingMarker->pParentCell, true)) {
-        ProcessLists* pLists = BSTSingletonSDMBase_pinstanceS_15;
+        ProcessLists* pLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
         for (uint32_t i = 0; i < pLists->HighActorHandleArray.size; ++i) {
             // Look each actor up; the holder drops the reference at the end of the pass.
         BSScopedHandleRef<Actor> spactor(LookupActorByHandle(pLists->HighActorHandleArray[i]));

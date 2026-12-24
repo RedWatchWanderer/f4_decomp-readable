@@ -97,7 +97,7 @@ public:
     void Deallocate(void* apMem);
 };
 
-extern const unsigned int uiCRCTable_BSCRC32[256];
+extern const unsigned int uiCRCTable[256];
 
 namespace BSCRC32
 {
@@ -105,14 +105,14 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& arCRC, uint64_t auiData, unsigned int auiStart)
     {
         uint64_t uiCRC = auiStart;
-        uiCRC = uiCRCTable_BSCRC32[static_cast<unsigned char>(uiCRC ^ auiData)] ^ (uiCRC >> 8);
-        uiCRC = uiCRCTable_BSCRC32[static_cast<unsigned char>(uiCRC ^ (auiData >> 8))] ^ (uiCRC >> 8);
-        uiCRC = uiCRCTable_BSCRC32[static_cast<unsigned char>(uiCRC ^ (auiData >> 16))] ^ (uiCRC >> 8);
-        uiCRC = uiCRCTable_BSCRC32[static_cast<unsigned char>(uiCRC ^ (auiData >> 24))] ^ (uiCRC >> 8);
-        uiCRC = uiCRCTable_BSCRC32[static_cast<unsigned char>(uiCRC ^ (auiData >> 32))] ^ (uiCRC >> 8);
-        uiCRC = uiCRCTable_BSCRC32[static_cast<unsigned char>(uiCRC ^ (auiData >> 40))] ^ (uiCRC >> 8);
-        uiCRC = uiCRCTable_BSCRC32[static_cast<unsigned char>(uiCRC ^ (auiData >> 48))] ^ (uiCRC >> 8);
-        uiCRC = uiCRCTable_BSCRC32[static_cast<unsigned char>(uiCRC ^ (auiData >> 56))] ^ (uiCRC >> 8);
+        uiCRC = uiCRCTable[static_cast<unsigned char>(uiCRC ^ auiData)] ^ (uiCRC >> 8);
+        uiCRC = uiCRCTable[static_cast<unsigned char>(uiCRC ^ (auiData >> 8))] ^ (uiCRC >> 8);
+        uiCRC = uiCRCTable[static_cast<unsigned char>(uiCRC ^ (auiData >> 16))] ^ (uiCRC >> 8);
+        uiCRC = uiCRCTable[static_cast<unsigned char>(uiCRC ^ (auiData >> 24))] ^ (uiCRC >> 8);
+        uiCRC = uiCRCTable[static_cast<unsigned char>(uiCRC ^ (auiData >> 32))] ^ (uiCRC >> 8);
+        uiCRC = uiCRCTable[static_cast<unsigned char>(uiCRC ^ (auiData >> 40))] ^ (uiCRC >> 8);
+        uiCRC = uiCRCTable[static_cast<unsigned char>(uiCRC ^ (auiData >> 48))] ^ (uiCRC >> 8);
+        uiCRC = uiCRCTable[static_cast<unsigned char>(uiCRC ^ (auiData >> 56))] ^ (uiCRC >> 8);
         arCRC = static_cast<unsigned int>(uiCRC);
     }
 }
@@ -121,8 +121,8 @@ namespace BSCRC32
 class ScopedMemoryContext
 {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiOldContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiOldContext; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiOldContext(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiOldContext; }
 
     uint32_t uiOldContext;
 };
@@ -469,7 +469,7 @@ template <class Key, class Value, class Storage, class Hash, class Allocator, un
     typedef Hash hash_type;
 };
 
-extern char BSTScatterTableKernel_deadbeef_24[];
+extern char BSTScatterTableKernel_deadbeef_TESLevCharacter[];
 
 // Q14: the scatter table with its scrap-heap entries, as the hash map builds it for a requested size
 template <class Traits>
@@ -489,7 +489,7 @@ public:
         while (uiNewSize < auiCount && uiBits-- != 0)
             uiNewSize += uiNewSize;
         uiSize = uiNewSize;
-        pSentinel = reinterpret_cast<entry_type*>(BSTScatterTableKernel_deadbeef_24);
+        pSentinel = reinterpret_cast<entry_type*>(BSTScatterTableKernel_deadbeef_TESLevCharacter);
         uiFree = uiNewSize;
         uiLastFree = uiNewSize;
         pHeap = MemoryManager::Instance().GetThreadScrapHeap();
@@ -704,7 +704,7 @@ struct ACTOR_BASE_DATA
 // TESForm::ReserveUnloadedFormID (a static member the shared TESForm header does not declare)
 void TESForm_ReserveUnloadedFormID(unsigned int auiFormID);
 
-extern void* pSaveLoadGame_2;
+extern void* pSaveLoadGame;
 extern __declspec(thread) uint32_t BGSSaveLoadGame_iThreadSpecificFlags;
 extern TESActorBase* FallBackLeveledActorBase_pForm;
 
@@ -812,7 +812,7 @@ void TESActorBaseData::CalcTemplateForRef(TESObjectREFR* apRef, bool abSkipInit)
         }
         ptemplateA[i] = static_cast<TESActorBase*>(ptemplate);
     }
-    if (!pSaveLoadGame_2 || !(static_cast<unsigned char>(BGSSaveLoadGame_iThreadSpecificFlags >> 2) & 1))
+    if (!pSaveLoadGame || !(static_cast<unsigned char>(BGSSaveLoadGame_iThreadSpecificFlags >> 2) & 1))
     {
         if (apRef->Get3D())
         {

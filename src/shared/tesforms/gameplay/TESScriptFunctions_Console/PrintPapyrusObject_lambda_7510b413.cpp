@@ -11,17 +11,17 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 
-extern const char string_108[];
-extern const char string_386[];
-extern const char string_389[];
-extern const char string_385[];
-extern const char string_384[];
-extern const char string_383[];
+extern const char str_s_2[];
+extern const char str_No_variables[];
+extern const char str_Variables[];
+extern const char str_No_auto_properties[];
+extern const char str_No_matching_auto_properties[];
+extern const char str_Script_state_s[];
 class ConsoleLog {
 public:
     void PrintLine(const char*, ...);
 };
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 struct BSTArrayIteratorBase { ~BSTArrayIteratorBase() {} };
 template<class T>
@@ -190,7 +190,7 @@ struct ObjectRef {
 }
 
 namespace GameScript { class TimerEventHandler; }
-extern GameScript::TimerEventHandler* BSTSingletonSDMBase_pinstanceS_88;
+extern GameScript::TimerEventHandler* BSTSingletonSDMBase_pinstanceS_TimerEventHandler;
 struct TimerCallback;
 struct TimerVTable {
     void* copy;
@@ -199,7 +199,7 @@ struct TimerVTable {
     void* targetType;
     void (*destroy)(TimerCallback*, bool);
 };
-extern const TimerVTable std_Func_impl_vftable_30, std_Func_impl_vftable_31;
+extern const TimerVTable std_Func_impl_vftable_lambda_8011a55e, std_Func_impl_vftable_lambda_eea0087e;
 struct TimerCallback {
     const TimerVTable* vtable;
     void* storage[2];
@@ -266,7 +266,7 @@ struct VariablePrinter {
 };
 typedef int CompareNames(const BSFixedString&, const BSFixedString&);
 extern CompareNames CaseInsensitiveCompare;
-extern void lambda_28a33824_operator_call(PrintContext&);
+extern void TESScriptFunctions_Console_lambda_28a33824_operator_call(PrintContext&);
 // Each timer visitor occupies three words of inline storage followed by its target.
 extern void GameScript_TimerEventHandler_ForEachTimer(GameScript::TimerEventHandler*, const BSScript::Object&, const TimerCallback&);
 // The game-time visitor has the same layout and a separate dispatch table.
@@ -274,14 +274,14 @@ extern void GameScript_TimerEventHandler_ForEachGameTimeTimer(GameScript::TimerE
 extern int BSScript_ObjectTypeInfo_ForEachVariable_lambda_2fa34c86(BSScript::ObjectTypeInfo*, const NameCollector&, int);
 
 // Both sort calls pass the scrap array and a reference to the comparison function.
-extern unsigned ArrayPartitionRecursive_TESScriptFunctions_Console_3(VariableNames&, CompareNames&, unsigned, unsigned);
-extern void ArrayQuickSortRecursive_TESScriptFunctions_Console_3(VariableNames&, CompareNames&, unsigned, unsigned);
+extern unsigned ArrayPartitionRecursive_BSFixedString_int(VariableNames&, CompareNames&, unsigned, unsigned);
+extern void ArrayQuickSortRecursive_BSFixedString_int(VariableNames&, CompareNames&, unsigned, unsigned);
 // The merge writes a heap array of single-pointer group references.
 extern void BSScript_ObjectTypeInfo_MergePropertyGroups(BSScript::ObjectTypeInfo*, BSScript::Groups&, int);
 // The visitor receives the merged array and references to all eight captures.
 extern int BSTArray_ForEach_lambda_a02cfc8e(BSScript::Groups*, const PropertyGroupPrinter4&);
-extern int lambda_bb6ebe36_operator_call(const PropertyPrinter&, const BSFixedString&);
-extern int lambda_b549ae88_operator_call(const VariablePrinter&, const BSFixedString&);
+extern int TESScriptFunctions_Console_lambda_bb6ebe36_operator_call(const PropertyPrinter&, const BSFixedString&);
+extern int TESScriptFunctions_Console_lambda_b549ae88_operator_call(const VariablePrinter&, const BSFixedString&);
 
 // The inlined header callback reads a flag reference and a context from the fourth argument.
 // src: REASONED 0x140542e80, script console visitor matching the property group traversal
@@ -298,12 +298,12 @@ bool PrintPapyrusObject(BSScript::Object* apObj, const VMPtr& apVM,
             printLocalHeader.printed = true;
             if (!printLocalHeader.object.printed) {
                 printLocalHeader.object.printed = true;
-                lambda_28a33824_operator_call(aPrintHeader.context);
+                TESScriptFunctions_Console_lambda_28a33824_operator_call(aPrintHeader.context);
             }
-            BSTSingletonSDMBase_pinstanceS_54->PrintLine(string_108, printLocalHeader.type.pPtr->sName.QString());
-            GameScript_TimerEventHandler_ForEachTimer(BSTSingletonSDMBase_pinstanceS_88, *apObj, TimerCallback(std_Func_impl_vftable_30));
-            GameScript_TimerEventHandler_ForEachGameTimeTimer(BSTSingletonSDMBase_pinstanceS_88, *apObj, TimerCallback(std_Func_impl_vftable_31));
-            BSTSingletonSDMBase_pinstanceS_54->PrintLine(string_383, apObj->sCurrentState.QString());
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_s_2, printLocalHeader.type.pPtr->sName.QString());
+            GameScript_TimerEventHandler_ForEachTimer(BSTSingletonSDMBase_pinstanceS_TimerEventHandler, *apObj, TimerCallback(std_Func_impl_vftable_lambda_8011a55e));
+            GameScript_TimerEventHandler_ForEachGameTimeTimer(BSTSingletonSDMBase_pinstanceS_TimerEventHandler, *apObj, TimerCallback(std_Func_impl_vftable_lambda_eea0087e));
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Script_state_s, apObj->sCurrentState.QString());
         }
         VariableNames svarNamesA;
         NameCollector collector = { svarNamesA };
@@ -329,11 +329,11 @@ bool PrintPapyrusObject(BSScript::Object* apObj, const VMPtr& apVM,
         if (svarNamesA.size > 1) {
             unsigned last = svarNamesA.size - 1;
             if (0 < last) {
-                unsigned pivot = ArrayPartitionRecursive_TESScriptFunctions_Console_3(svarNamesA, CaseInsensitiveCompare, 0, last);
+                unsigned pivot = ArrayPartitionRecursive_BSFixedString_int(svarNamesA, CaseInsensitiveCompare, 0, last);
                 if (pivot)
-                    ArrayQuickSortRecursive_TESScriptFunctions_Console_3(svarNamesA, CaseInsensitiveCompare, 0, pivot - 1);
+                    ArrayQuickSortRecursive_BSFixedString_int(svarNamesA, CaseInsensitiveCompare, 0, pivot - 1);
                 if (pivot < svarNamesA.size - 1)
-                    ArrayQuickSortRecursive_TESScriptFunctions_Console_3(svarNamesA, CaseInsensitiveCompare, pivot + 1, last);
+                    ArrayQuickSortRecursive_BSFixedString_int(svarNamesA, CaseInsensitiveCompare, pivot + 1, last);
             }
         }
         BSScript::Groups ppropertyGroupsA;
@@ -357,31 +357,31 @@ bool PrintPapyrusObject(BSScript::Object* apObj, const VMPtr& apVM,
                 BSFixedString* first = !properties.size ? 0 : properties.begin().current;
                 BSFixedString* end = !properties.size ? 0 : properties.end().current;
                 for (; first != end; ++first)
-                    if (lambda_bb6ebe36_operator_call(printer, *first) != 1)
+                    if (TESScriptFunctions_Console_lambda_bb6ebe36_operator_call(printer, *first) != 1)
                         break;
             }
             bprintedProperties = matched || bprintedProperties;
         }
         if (!bprintedProperties && blocalHeaderPrinted) {
             if (bfilteringForVariables)
-                BSTSingletonSDMBase_pinstanceS_54->PrintLine(string_384);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_No_matching_auto_properties);
             else
-                BSTSingletonSDMBase_pinstanceS_54->PrintLine(string_385);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_No_auto_properties);
         }
         bool bprintedVarHeader = false;
         VariableHeader variables = { bprintedVarHeader };
         if (!bfilteringForVariables) {
             bprintedVarHeader = true;
-            BSTSingletonSDMBase_pinstanceS_54->PrintLine(string_389);
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Variables);
         }
         bool bprintedVars = false;
         VariablePrinter printer = { bfilteringForVariables, asVarMatchPattern, printLocalHeader,
                                     variables, bprintedVars, spobj, ptype, apVM };
         for (BSFixedString& name : svarNamesA)
-            if (lambda_b549ae88_operator_call(printer, name) != 1)
+            if (TESScriptFunctions_Console_lambda_b549ae88_operator_call(printer, name) != 1)
                 break;
         if (!bprintedVars && bprintedVarHeader)
-            BSTSingletonSDMBase_pinstanceS_54->PrintLine(string_386);
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_No_variables);
         found = bprintedVars || bprintedProperties;
     }
     return found;

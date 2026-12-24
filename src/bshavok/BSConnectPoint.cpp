@@ -1,14 +1,15 @@
 // Functions of bshavok/BSConnectPoint in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <cstdint>
 #include "BSTArray.h"
 #include <stdlib.h>
 #include <new>
 #include <stdint.h>
-#include "NiObject.h"
-#include "NiPoint3.h"
-#include "NiRefObject.h"
 #include "BSFixedString.h"
+#include "NiPoint3.h"
+#include "NiObject.h"
+#include "NiRefObject.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
@@ -17,7 +18,12 @@
 #include <string.h>
 #include <atomic>
 #include <stddef.h>
+#include "BSSpinLock.h"
+#include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 #include "Setting.h"
+#include <windows.h>
 
 // @f4 0x141d66700
 namespace ns_BSConnectPoint_Children_CreateClone {
@@ -34,6 +40,212 @@ void BSConnectPoint_Children_CopyMembers()
 {
 }
 }   // namespace ns_BSConnectPoint_Children_CopyMembers
+
+// @f4 0x141d66720
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_BSConnectPoint_Children_LoadBinary {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+class NiObjectGroup;
+class NiSearchPath;
+class NiObject;
+
+// src: PC_PDB_2019 NiBinaryStream
+class NiBinaryStream
+{
+  public:
+    virtual ~NiBinaryStream();
+    virtual bool IsValid();
+    virtual void Seek(int64_t aiNumBytes);
+    virtual uint64_t GetPosition();
+    virtual void GetBufferInfo(void* arInfo);
+    virtual uint64_t DoRead(void* apvBuffer, uint64_t auiBytes);
+
+    // reads raw bytes and advances the stream position
+    uint64_t Read(void* apvBuffer, uint64_t auiBytes)
+    {
+        uint64_t uiRead = DoRead(apvBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiRead;
+        return uiRead;
+    }
+
+    uint64_t m_uiAbsoluteCurrentPos;
+};
+
+// src: PC_PDB_2019 BSStreamHeader
+struct BSStreamHeader
+{
+    unsigned int uiVersion;
+    char pAuthor[64];
+    char pProcessScript[64];
+    char pExportScript[64];
+    char pMaxFilePath[260];
+};
+
+// src: PC_PDB_2019 BSTSmallArray<NiObjectGroup *,4>
+struct NiObjectGroupSmallArray
+{
+    uint32_t uiCapacity;
+    NiObjectGroup* pLocal[4];
+    uint32_t uiSize;
+};
+
+// src: PC_PDB_2019 NiTLargeArray
+template <class T> struct NiTLargeArray
+{
+    virtual ~NiTLargeArray();
+    T* m_pBase;
+    uint32_t m_uiMaxSize;
+    uint32_t m_uiSize;
+    uint32_t m_uiESize;
+    uint32_t m_uiGrowBy;
+};
+
+// src: PC_PDB_2019 NiStream
+class NiStream
+{
+  public:
+    virtual ~NiStream();
+
+    void LoadCStringAsFixedString(BSFixedString& arString);
+    void ReadLinkID();
+
+    BSStreamHeader m_BSStreamHeader;
+    NiObjectGroupSmallArray m_kGroups;
+    unsigned int m_uiNifFileVersion;
+    unsigned int m_uiNifFileUserDefinedVersion;
+    char m_acFileName[260];
+    bool m_bSaveLittleEndian;
+    bool m_bSourceIsLittleEndian;
+    NiSearchPath* m_pkSearchPath;
+    NiTLargeArray<NiObject*> m_kObjects;
+    NiTLargeArray<unsigned int> m_kObjectSizes;
+    NiTLargeArray<NiObject*> m_kTopObjects;
+    NiTLargeArray<BSFixedString> m_kFixedStrings;
+    NiBinaryStream* m_pkIstr;
+    NiBinaryStream* m_pkOstr;
+};
+
+// reads one value of a plain type from the stream
+template <class T> inline void NiStreamLoadBinary(NiStream& arStream, T& arValue)
+{
+    arStream.m_pkIstr->Read(&arValue, sizeof(T));
+}
+
+// src: PC_PDB_2019 NiQuaternion
+class NiQuaternion
+{
+  public:
+    void LoadBinary(NiStream& arStream);
+
+    float w;
+    float x;
+    float y;
+    float z;
+};
+
+void NiPoint3_LoadBinary(NiPoint3* apPoint, NiStream* apStream);
+
+// src: PC_PDB_2019 NiPoint3::LoadBinary
+inline void LoadPoint(NiPoint3& arPoint, NiStream& arStream)
+{
+    NiPoint3_LoadBinary(&arPoint, &arStream);
+}
+
+// src: PC_PDB_2019 BSTArray
+template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase
+{
+  public:
+    bool SetSize(unsigned int auiSize);
+
+    class iterator
+    {
+      public:
+        iterator(T* apItem) : pItem(apItem) {}
+        T& operator*() const { return *pItem; }
+        iterator& operator++()
+        {
+            ++pItem;
+            return *this;
+        }
+        bool operator!=(const iterator& arOther) const { return pItem != arOther.pItem; }
+
+      private:
+        T* pItem;
+    };
+
+    iterator begin() { return iterator(this->size == 0 ? 0 : static_cast<T*>(this->QBuffer())); }
+    iterator end() { return iterator(this->size == 0 ? 0 : static_cast<T*>(this->QBuffer()) + this->size); }
+};
+
+// src: PC_PDB_2019 NiRefObject
+class NiRefObject
+{
+  public:
+    virtual ~NiRefObject();
+    unsigned int m_uiRefCount;
+};
+
+// src: PC_PDB_2019 NiExtraData
+class NiExtraData : public NiRefObject
+{
+  public:
+    void LoadBinary(NiStream& arStream);
+
+    BSFixedString m_kName;
+};
+
+namespace BSConnectPoint
+{
+// src: PC_PDB_2019 BSConnectPoint::Children
+class Children : public NiExtraData
+{
+  public:
+    void LoadBinary(NiStream& arStream);
+
+    BSTArray<BSFixedString, BSTArrayHeapAllocator> ChildA;
+    bool bSkinned;
+};
+}
+
+// src: PC_PDB_2019 BSConnectPoint::Children::LoadBinary
+void BSConnectPoint::Children::LoadBinary(NiStream& arStream)
+{
+    NiExtraData::LoadBinary(arStream);
+
+    if (arStream.m_BSStreamHeader.uiVersion >= 0x68)
+    {
+        bool bskinned;
+        NiStreamLoadBinary(arStream, bskinned);
+        bSkinned = bskinned;
+    }
+
+    unsigned int uipoints = 0;
+    NiStreamLoadBinary(arStream, uipoints);
+    ChildA.SetSize(uipoints);
+
+    for (BSFixedString& name : ChildA)
+    {
+        if (arStream.m_BSStreamHeader.uiVersion < 0x73)
+        {
+            if (arStream.m_BSStreamHeader.uiVersion > 0x69)
+                arStream.ReadLinkID();
+            arStream.LoadCStringAsFixedString(name);
+            NiQuaternion rot;
+            rot.LoadBinary(arStream);
+            NiPoint3 pos;
+            LoadPoint(pos, arStream);
+            // older files store a scale after the position; it is read over the unused position
+            NiStreamLoadBinary(arStream, pos.x);
+        }
+        else
+        {
+            arStream.LoadCStringAsFixedString(name);
+        }
+    }
+}
+}   // namespace ns_BSConnectPoint_Children_LoadBinary
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
 // @f4 0x141d66840
 namespace ns_BSConnectPoint_Children_LinkObject {
@@ -390,12 +602,12 @@ NiObject* BSConnectPoint::Children::CreateObject()
 }   // namespace ns_BSConnectPoint_Children_CreateObject
 
 // @f4 0x141d66a40
-namespace ns_BSConnectPoint_Children_ctor_u_int_BSFixedString {
-// BSConnectPoint_Children_ctor_u_int_BSFixedString: constructs a BSConnectPoint::Children record (src: RTTI — the
+namespace ns_BSConnectPoint_Children_ctor_uint {
+// BSConnectPoint_Children_ctor_uint: constructs a BSConnectPoint::Children record (src: RTTI — the
 // vftable of BSConnectPoint::Children installed at +0x00).  It builds an array
 // of referenced NiExtraData children and copy-assigns each supplied element
 // with the engine's refcounting store.
-// NiExtraData-like referenced object: refcount at +8 (src: BSFixedString_ctor_BSFixedString).
+// NiExtraData-like referenced object: refcount at +8 (src: BSFixedString_ctor_2).
 struct NiRefObject {
     void* vftable;
     uint32_t refCount;
@@ -411,7 +623,7 @@ void NiExtraData_ctor_BSFixedString(void* self, void* name, void* arg);
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* array);
 void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor* functor, uint32_t count, uint32_t itemSize);
-void BSFixedString_ctor_BSFixedString(NiRefObject** dest, NiRefObject** source);
+void BSFixedString_ctor_2(NiRefObject** dest, NiRefObject** source);
 }
 
 // Polymorphic allocator functor: the vftable is reinstalled for each use and
@@ -435,7 +647,7 @@ struct Children {
     uint8_t initialized;                    // +0x30
 };
 
-extern "C" Children* BSConnectPoint_Children_ctor_u_int_BSFixedString(Children* self, uint32_t count, NiRefObject** sources)
+extern "C" Children* BSConnectPoint_Children_ctor_uint(Children* self, uint32_t count, NiRefObject** sources)
 {
     NiRefObject** src = sources;
     NiExtraData_ctor_BSFixedString(self, &BSConnectPoint_Children_TagS, src);
@@ -460,14 +672,14 @@ extern "C" Children* BSConnectPoint_Children_ctor_u_int_BSFixedString(Children* 
         if (index == 0xFFFFFFFFu) continue;
         NiRefObject** slot = &((NiRefObject**)arr->allocator.data)[index];
         if (slot == nullptr) continue;
-        BSFixedString_ctor_BSFixedString(slot, &src[i]);
+        BSFixedString_ctor_2(slot, &src[i]);
     }
     return self;
 }
-}   // namespace ns_BSConnectPoint_Children_ctor_u_int_BSFixedString
+}   // namespace ns_BSConnectPoint_Children_ctor_uint
 
 // @f4 0x141d66bd0
-namespace ns_BSConnectPoint_Parent_ctor_BSConnectPoint_Parent {
+namespace ns_BSConnectPoint_Parent_ctor_2 {
 struct Object;
 struct Arg1;
 
@@ -522,16 +734,16 @@ struct Arg1
 	unsigned int u34;
 };
 
-void BSFixedString_ctor_void(void*);
-void BSFixedString_operator_assign_BSFixedString(void*, void*);
+void BSFixedString_ctor(void*);
+void BSFixedString_operator_assign(void*, void*);
 
 Object* BSConnectPoint_Parent_ctor(Object* apThis, Arg1* apArg1)
 {
 	apThis->u0 = 0;
-	BSFixedString_ctor_void(&apThis->k8);
-	BSFixedString_ctor_void(&apThis->k10);
-	BSFixedString_operator_assign_BSFixedString(&apThis->k8, &apArg1->k8);
-	BSFixedString_operator_assign_BSFixedString(&apThis->k10, &apArg1->k10);
+	BSFixedString_ctor(&apThis->k8);
+	BSFixedString_ctor(&apThis->k10);
+	BSFixedString_operator_assign(&apThis->k8, &apArg1->k8);
+	BSFixedString_operator_assign(&apThis->k10, &apArg1->k10);
 	apThis->u18 = apArg1->u18;
 	apThis->u1c = apArg1->u1c;
 	apThis->u20 = apArg1->u20;
@@ -542,14 +754,14 @@ Object* BSConnectPoint_Parent_ctor(Object* apThis, Arg1* apArg1)
 	apThis->u34 = apArg1->u34;
 	return apThis;
 }
-}   // namespace ns_BSConnectPoint_Parent_ctor_BSConnectPoint_Parent
+}   // namespace ns_BSConnectPoint_Parent_ctor_2
 
 // @f4 0x141d66c80
 namespace ns_BSConnectPoint_Parent_SaveBinary {
 uint64_t BSFixedString_QString(uint64_t);
 uint64_t NiStream_SaveCString(uint64_t, uint64_t);
 uint64_t NiQuaternion_SaveBinary(uint64_t, uint64_t);
-uint64_t NiPoint3_SaveBinary_NiStream(uint64_t, uint64_t);
+uint64_t NiPoint3_SaveBinary(uint64_t, uint64_t);
 class DispatchInterface_67 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -568,7 +780,7 @@ uint64_t BSConnectPoint_Parent_SaveBinary(uint64_t arg1, uint64_t arg2)
     const uint64_t callResult3 = BSFixedString_QString(arg1 + 0x10);
     NiStream_SaveCString(arg2, callResult3);
     NiQuaternion_SaveBinary(arg1 + 0x18, arg2);
-    NiPoint3_SaveBinary_NiStream(arg1 + 0x28, arg2);
+    NiPoint3_SaveBinary(arg1 + 0x28, arg2);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
     const uint64_t callResult7 = reinterpret_cast<DispatchInterface_67*>(value7)->Invoke(arg1 + 0x34, 4);
     *reinterpret_cast<uint64_t*>(value7 + 0x8) = (*reinterpret_cast<const uint64_t*>(value7 + 0x8) + callResult7);
@@ -589,7 +801,7 @@ struct NiStream {
     void LoadCStringAsFixedString(void*);
 };
 struct Part1 { void NiQuaternion_LoadBinary(NiStream*); };
-struct Part2 { void NiPoint3_LoadBinary_NiStream(NiStream*); };
+struct Part2 { void NiPoint3_LoadBinary(NiStream*); };
 struct Obj {
     char pad[8]; void* link1; void* link2; Part1 a; char pad2[0xf]; Part2 b; char pad3[0xb]; unsigned int value;
     void BSConnectPoint_Parent_LoadBinary(NiStream* s);
@@ -599,7 +811,7 @@ void Obj::BSConnectPoint_Parent_LoadBinary(NiStream* s) {
         if (s->version >= 0x6a) s->ReadLinkID();
         s->LoadCStringAsFixedString(&link2);
         a.NiQuaternion_LoadBinary(s);
-        b.NiPoint3_LoadBinary_NiStream(s);
+        b.NiPoint3_LoadBinary(s);
         BinaryStream* in = s->input;
         in->position += in->Read(&value, 4);
         s->LoadCStringAsFixedString(&link1);
@@ -607,7 +819,7 @@ void Obj::BSConnectPoint_Parent_LoadBinary(NiStream* s) {
         s->LoadCStringAsFixedString(&link1);
         s->LoadCStringAsFixedString(&link2);
         a.NiQuaternion_LoadBinary(s);
-        b.NiPoint3_LoadBinary_NiStream(s);
+        b.NiPoint3_LoadBinary(s);
         BinaryStream* in = s->input;
         in->position += in->Read(&value, 4);
     }
@@ -641,7 +853,7 @@ struct NodeNameSelector
 };
 
 uint32_t BSFixedString_QLength(const FixedString* string);
-void BSFixedString_ctor_void(FixedString* string);
+void BSFixedString_ctor(FixedString* string);
 void BSFixedString_dtor(FixedString* string);
 void BSConnectPoint_GetNewName(const FixedString* target, const char* suffix, FixedString* combined);
 SceneObject* BSUtilities_GetObjectByName(SceneObject* root, const FixedString& name, bool allowFallback, bool searchRoot);
@@ -652,7 +864,7 @@ SceneObject* NodeNameSelector::BSConnectPoint_Parent_FindParent(SceneObject* roo
     if (BSFixedString_QLength(&target))
     {
         FixedString name;
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
         BSConnectPoint_GetNewName(&target, suffix, &name);
 
         SceneObject* found = BSUtilities_GetObjectByName(root, name, true, true);
@@ -726,7 +938,7 @@ struct MarkerTransform {
 };
 extern NiNode *BSConnectPoint_Parent_FindParent(MarkerTransform *, NiAVObject *, void *, NiNode *);
 extern void NiQuaternion_ToRotation(const float *, NiMatrix3 *);
-extern void NiObjectNET_SetName_NiObjectNET(NiAVObject *, void **);
+extern void NiObjectNET_SetName(NiAVObject *, void **);
 extern void NiNode_ForEachChild_lambda_c623097b(NiAVObject *, NiTransform *const &);
 void BSConnectPoint_Parent_ConnectChild(MarkerTransform *marker, AttachRecord &record, bool bake) {
   NiNode *root = 0;
@@ -748,7 +960,7 @@ void BSConnectPoint_Parent_ConnectChild(MarkerTransform *marker, AttachRecord &r
   NiQuaternion_ToRotation(marker->rotation, &transform.rotate);
   transform.translate = marker->translation;
   transform.scale = marker->scale;
-  NiObjectNET_SetName_NiObjectNET(record.object, &marker->name);
+  NiObjectNET_SetName(record.object, &marker->name);
   destination->methods->attach(destination, record.object, true);
   if (bake) {
     if (record.object) {
@@ -873,7 +1085,7 @@ struct NamedEntry {
 const void* BSFixedString_QString(const void* string);
 void NiStream_SaveCString(NiStream* stream, const void* string);
 void NiQuaternion_SaveBinary(void* value, NiStream* stream);
-void NiPoint3_SaveBinary_NiStream(void* range, NiStream* stream);
+void NiPoint3_SaveBinary(void* range, NiStream* stream);
 
 // A forward iterator over an array.
 template <class T>
@@ -910,7 +1122,7 @@ void NamedEntryData::BSConnectPoint_Parents_SaveBinary(NiStream& stream) {
         NiStream_SaveCString(&stream, BSFixedString_QString(entry->name));
         NiStream_SaveCString(&stream, BSFixedString_QString(entry->label));
         NiQuaternion_SaveBinary(entry->value, &stream);
-        NiPoint3_SaveBinary_NiStream(entry->range, &stream);
+        NiPoint3_SaveBinary(entry->range, &stream);
         stream.output->Write(&entry->flags, sizeof(entry->flags));
     }
 }
@@ -928,7 +1140,7 @@ void BSConnectPoint_Parents_IsEqual(void)
 }   // namespace ns_BSConnectPoint_Parents_IsEqual
 
 // @f4 0x141d67870
-namespace ns_BSConnectPoint_Parents_ctor_void {
+namespace ns_BSConnectPoint_Parents_ctor {
 namespace BSStringPool { struct Entry; }
 class BSFixedString { const BSStringPool::Entry* entry; };
 
@@ -984,7 +1196,7 @@ static_assert(sizeof(BSConnectPoint::Parents) == 0x30, "Connect point parents la
 BSConnectPoint::Parents::Parents() : NiExtraData(BSConnectPoint_Parents_TagS)
 {
 }
-}   // namespace ns_BSConnectPoint_Parents_ctor_void
+}   // namespace ns_BSConnectPoint_Parents_ctor
 
 // @f4 0x141d67d10
 namespace ns_BSConnectPoint_ChildOrigin_CreateClone {
@@ -1107,12 +1319,12 @@ namespace ns_BSConnectPoint_ChangeSuffix {
 // fills and applies it. Real name unknown.
 
 class BSFixedString;
-void BSFixedString_ctor_void(BSFixedString* string) throw();   // BSFixedString()
+void BSFixedString_ctor(BSFixedString* string) throw();   // BSFixedString()
 
 class BSFixedString
 {
 public:
-    BSFixedString() { BSFixedString_ctor_void(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
     ~BSFixedString();
 
     const char* data;
@@ -1143,7 +1355,7 @@ void NamedObject::BSConnectPoint_ChangeSuffix(const char* name)
 }   // namespace ns_BSConnectPoint_ChangeSuffix
 
 // @f4 0x141d681c0
-namespace ns_lambda_aef4d95e_operator_call {
+namespace ns_BSConnectPoint_lambda_aef4d95e_operator_call {
 struct Object;
 struct Type1_0;
 struct Arg1;
@@ -1171,23 +1383,23 @@ struct Arg1
 };
 
 unsigned char BSConnectPoint_GetNewName(void*, unsigned __int64, unsigned __int64);
-void NiObjectNET_SetName_NiObjectNET(Arg1*, unsigned __int64);
+void NiObjectNET_SetName(Arg1*, unsigned __int64);
 
-unsigned int lambda_aef4d95e_operator_call(Object* apThis, Arg1* apArg1)
+unsigned int BSConnectPoint_lambda_aef4d95e_operator_call(Object* apThis, Arg1* apArg1)
 {
 	unsigned __int64 v0 = apThis->u8;
 	unsigned char r0 = BSConnectPoint_GetNewName(&apArg1->k10, apThis->p0->u0, v0);
 	if ((unsigned char)r0)
 	{
 	unsigned __int64 v1 = r0;
-	NiObjectNET_SetName_NiObjectNET(apArg1, apThis->u8);
+	NiObjectNET_SetName(apArg1, apThis->u8);
 	}
 	return 0;
 }
-}   // namespace ns_lambda_aef4d95e_operator_call
+}   // namespace ns_BSConnectPoint_lambda_aef4d95e_operator_call
 
 // @f4 0x141d68230
-namespace ns_lambda_d0ce573f_operator_call {
+namespace ns_BSConnectPoint_lambda_d0ce573f_operator_call {
 extern "C" void NiNode_ForEachChild_lambda_c6a322de(void* a, void* b);
 
 struct Cls {
@@ -1212,7 +1424,7 @@ struct Ctx {
     void* unk18;
 };
 
-extern "C" int lambda_d0ce573f_operator_call(Cls* self, void* obj, Inner* inner)
+extern "C" int BSConnectPoint_lambda_d0ce573f_operator_call(Cls* self, void* obj, Inner* inner)
 {
     if (obj != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(obj);
@@ -1237,12 +1449,12 @@ extern "C" int lambda_d0ce573f_operator_call(Cls* self, void* obj, Inner* inner)
     }
     return 1;
 }
-}   // namespace ns_lambda_d0ce573f_operator_call
+}   // namespace ns_BSConnectPoint_lambda_d0ce573f_operator_call
 
 // @f4 0x141d68300
-namespace ns_lambda_8e277268_operator_call {
-extern uint32_t BSTScatterTableKernel_deadbeef_38;
-extern uint32_t BSTScatterTableKernel_deadbeef_39;
+namespace ns_BSConnectPoint_lambda_8e277268_operator_call {
+extern uint32_t BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
+extern uint32_t BSTScatterTableKernel_deadbeef_NiObject_bool_256;
 extern float NiPoint3_UNIT_ALL;
 extern float NiPoint3_UNIT_ALL_y;
 extern float NiPoint3_UNIT_ALL_z;
@@ -1259,7 +1471,7 @@ struct SubA {
     uint64_t f20;
     uint64_t f28;
 
-    SubA() : f4(0), f8(0), fc(0), f10(&BSTScatterTableKernel_deadbeef_38), f20(0) {}
+    SubA() : f4(0), f8(0), fc(0), f10(&BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256), f20(0) {}
 };
 
 struct SubB {
@@ -1281,7 +1493,7 @@ struct SubB {
         : f4(0)
         , f8(0)
         , fc(0)
-        , f10(&BSTScatterTableKernel_deadbeef_39)
+        , f10(&BSTScatterTableKernel_deadbeef_NiObject_bool_256)
         , f20(0)
         , f28(NiObjectNET_ms_eCopyType)
         , f2c(NiObjectNET_ms_cAppendCharacter)
@@ -1418,13 +1630,13 @@ struct Arg2 {
     virtual InnerArg* vf10();
 };
 
-void BSTScatterTableBase_dtor_BGSGrassManager(SubA*);
-void BSTScatterTableBase_dtor_BGSGrassManager_2(SubB*);
+void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(SubA*);
+void BSTScatterTableBase_dtor_NiObject_bool_256(SubB*);
 ResultObj* BSSkin_Instance_MakeClone(void*, OuterParam*);
 void BSGeometry_SetSkinInstance(InnerArg*, ResultObj*);
-int lambda_41e9f0a5_operator_call(Visitor*, void*);
+int BSConnectPoint_lambda_41e9f0a5_operator_call(Visitor*, void*);
 
-int lambda_8e277268_operator_call(SelfObj* self, Arg2* arg2)
+int BSConnectPoint_lambda_8e277268_operator_call(SelfObj* self, Arg2* arg2)
 {
     if (arg2) {
         InnerArg* inner = arg2->vf10();
@@ -1444,7 +1656,7 @@ int lambda_8e277268_operator_call(SelfObj* self, Arg2* arg2)
                     void** it = res->begin();
                     void** end = res->end();
                     while (it != end) {
-                        if (lambda_41e9f0a5_operator_call(&visitor, *it) != 1)
+                        if (BSConnectPoint_lambda_41e9f0a5_operator_call(&visitor, *it) != 1)
                             break;
                         ++it;
                     }
@@ -1460,17 +1672,17 @@ int lambda_8e277268_operator_call(SelfObj* self, Arg2* arg2)
                 }
                 res->f48 = self->holder->target;
                 self->holder->target->vf58(inner, true);
-                BSTScatterTableBase_dtor_BGSGrassManager_2(&param.b);
-                BSTScatterTableBase_dtor_BGSGrassManager(&param.a);
+                BSTScatterTableBase_dtor_NiObject_bool_256(&param.b);
+                BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(&param.a);
             }
         }
     }
     return 1;
 }
-}   // namespace ns_lambda_8e277268_operator_call
+}   // namespace ns_BSConnectPoint_lambda_8e277268_operator_call
 
 // @f4 0x141d68530
-namespace ns_lambda_c6a322de_operator_call {
+namespace ns_BSConnectPoint_lambda_c6a322de_operator_call {
 // src: PC_PDB_2019 0x141b10830
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& crc, uint64_t value, uint32_t seed) throw();
@@ -1662,11 +1874,11 @@ struct AttachNewChild {
     NiNode* const& target;
     AttachedChildren& attachedChildren;
 
-    BSContainer::ForEachResult lambda_c6a322de_operator_call(NiAVObject* apChild) const;
+    BSContainer::ForEachResult BSConnectPoint_lambda_c6a322de_operator_call(NiAVObject* apChild) const;
 };
 
 // src: PC_PDB_2019 0x141d68530
-BSContainer::ForEachResult AttachNewChild::lambda_c6a322de_operator_call(NiAVObject* apChild) const
+BSContainer::ForEachResult AttachNewChild::BSConnectPoint_lambda_c6a322de_operator_call(NiAVObject* apChild) const
 {
     if (apChild && !oldBones->table.QContainsKey(apChild)) {
         target->AttachChild(apChild, true);
@@ -1674,10 +1886,10 @@ BSContainer::ForEachResult AttachNewChild::lambda_c6a322de_operator_call(NiAVObj
     }
     return BSContainer::kContinue;
 }
-}   // namespace ns_lambda_c6a322de_operator_call
+}   // namespace ns_BSConnectPoint_lambda_c6a322de_operator_call
 
 // @f4 0x141d68690
-namespace ns_lambda_41e9f0a5_operator_call {
+namespace ns_BSConnectPoint_lambda_41e9f0a5_operator_call {
 extern "C" unsigned char NiTransform_IDENTITY[];
 
 class NiNode;
@@ -1866,7 +2078,7 @@ struct BSFlattenedBoneRef
 };
 
 extern "C" bool BSFlattenedBoneTree_GetBoneByName(NiAVObject*, const BSFixedString*, BSFlattenedBoneRef*) throw(); // Q14: engine lookup has no unwind state.
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int*, unsigned __int64, unsigned int) throw(); // Q14: engine hash helper has no unwind state.
+extern "C" void BSCRC32_GenerateCRC_uint64(unsigned int*, unsigned __int64, unsigned int) throw(); // Q14: engine hash helper has no unwind state.
 
 // src: PDB 1.10.155
 class BSFlattenedBoneTree : public NiNode
@@ -1926,9 +2138,9 @@ struct BSTScatterTableEntry
     BSTScatterTableEntry* pNext;
 };
 
-extern "C" bool BSTScatterTableKernel_SetAt_BSConnectPoint(void*, void*, unsigned int, const void*,
+extern "C" bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint(void*, void*, unsigned int, const void*,
                                 BSFlattenedBoneRef*, NoOpPreviousValueFunctor*) throw(); // Q14: scatter insertion has no unwind state.
-extern "C" void BSTScatterTableBase_Rehash_BSConnectPoint(void*) throw(); // Q14: rehash has no unwind state.
+extern "C" void BSTScatterTableBase_Rehash_BSFlattenedBoneRef(void*) throw(); // Q14: rehash has no unwind state.
 
 // src: PDB 1.10.155
 struct BSTScatterTableKernel
@@ -2002,12 +2214,12 @@ BSContainer::ForEachResult lambda_41e9f0a51d718a593bea3a839c7dfa1d::operator()(
 
                 BSTScatterTableKernel* pKernel = &(*this->__this)->KillMap.table;
                 unsigned int aiCRC;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&aiCRC, reinterpret_cast<unsigned __int64>(apBone), 0);
+                BSCRC32_GenerateCRC_uint64(&aiCRC, reinterpret_cast<unsigned __int64>(apBone), 0);
                 unsigned int uiHashValue = aiCRC;
                 NoOpPreviousValueFunctor previousValue;
-                while (!BSTScatterTableKernel_SetAt_BSConnectPoint(pKernel, pKernel->pTable, uiHashValue, &sporiginalBone, &foundBone,
+                while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint(pKernel, pKernel->pTable, uiHashValue, &sporiginalBone, &foundBone,
                                       &previousValue))
-                    BSTScatterTableBase_Rehash_BSConnectPoint(pKernel);
+                    BSTScatterTableBase_Rehash_BSFlattenedBoneRef(pKernel);
             } else {
                 const_cast<NiAVObject*>(apBone)->SetAppCulled(false);
             }
@@ -2037,12 +2249,12 @@ BSContainer::ForEachResult lambda_41e9f0a51d718a593bea3a839c7dfa1d::operator()(
 
             BSTScatterTableKernel* pKernel = &(*this->__this)->KillMap.table;
             unsigned int auiHashValue;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&auiHashValue, reinterpret_cast<unsigned __int64>(apBone), 0);
+            BSCRC32_GenerateCRC_uint64(&auiHashValue, reinterpret_cast<unsigned __int64>(apBone), 0);
             unsigned int uiHashValue = auiHashValue;
             NoOpPreviousValueFunctor nextValue;
-            while (!BSTScatterTableKernel_SetAt_BSConnectPoint(pKernel, pKernel->pTable, uiHashValue, &sporiginalBone, &foundBone,
+            while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint(pKernel, pKernel->pTable, uiHashValue, &sporiginalBone, &foundBone,
                                   &nextValue))
-                BSTScatterTableBase_Rehash_BSConnectPoint(pKernel);
+                BSTScatterTableBase_Rehash_BSFlattenedBoneRef(pKernel);
         }
     } else {
         (*this->apParent)->AttachChild(const_cast<NiAVObject*>(apBone), true);
@@ -2059,7 +2271,7 @@ BSContainer::ForEachResult lambda_41e9f0a51d718a593bea3a839c7dfa1d::operator()(
 
     return BSContainer::Continue;
 }
-}   // namespace ns_lambda_41e9f0a5_operator_call
+}   // namespace ns_BSConnectPoint_lambda_41e9f0a5_operator_call
 
 // @f4 0x141d68940
 namespace ns_BSConnectPoint_FindRoot {
@@ -2106,7 +2318,7 @@ void* BSConnectPoint_FindRoot(Node* object)
 }   // namespace ns_BSConnectPoint_FindRoot
 
 // @f4 0x141d68a50
-namespace ns_lambda_9c565d60_operator_call {
+namespace ns_BSConnectPoint_lambda_9c565d60_operator_call {
 class DispatchInterface_14 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -2123,7 +2335,7 @@ uint64_t NiObjectNET_RemoveExtraData(uint64_t, uint64_t);
 
 extern unsigned char BSConnectPoint_ChildOrigin_TagS[];
 
-uint32_t lambda_9c565d60_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BSConnectPoint_lambda_9c565d60_operator_call(uint64_t arg1, uint64_t arg2)
 {
     if (arg2 == 0) {
         return 1;
@@ -2135,10 +2347,10 @@ uint32_t lambda_9c565d60_operator_call(uint64_t arg1, uint64_t arg2)
     NiObjectNET_RemoveExtraData(arg2, reinterpret_cast<uintptr_t>(BSConnectPoint_ChildOrigin_TagS));
     return 1;
 }
-}   // namespace ns_lambda_9c565d60_operator_call
+}   // namespace ns_BSConnectPoint_lambda_9c565d60_operator_call
 
 // @f4 0x141d68a90
-namespace ns_lambda_9c565d60_helper_func_cdecl {
+namespace ns_BSConnectPoint_lambda_9c565d60_helper_func_cdecl {
 extern "C" void* BSConnectPoint_ChildOrigin_TagS;
 extern "C" void NiObjectNET_RemoveExtraData(void* self, void* arg);
 
@@ -2151,7 +2363,7 @@ struct Obj {
     Vtbl* vtable;
 };
 
-extern "C" int lambda_9c565d60_helper_func_cdecl(Obj* self)
+extern "C" int BSConnectPoint_lambda_9c565d60_helper_func_cdecl(Obj* self)
 {
     if (self != nullptr) {
         void* r = self->vtable->fn40(self);
@@ -2161,10 +2373,10 @@ extern "C" int lambda_9c565d60_helper_func_cdecl(Obj* self)
     }
     return 1;
 }
-}   // namespace ns_lambda_9c565d60_helper_func_cdecl
+}   // namespace ns_BSConnectPoint_lambda_9c565d60_helper_func_cdecl
 
 // @f4 0x141d69050
-namespace ns_lambda_45517b40_operator_call {
+namespace ns_BSConnectPoint_lambda_45517b40_operator_call {
 // 0x141d69050
 
 class BSFixedString {
@@ -2246,7 +2458,7 @@ struct Visitor {
     BSConnectPoint::Parents** parents;
 };
 
-extern "C" uint32_t lambda_45517b40_operator_call(Visitor* self, const BSFixedString* str) {
+extern "C" uint32_t BSConnectPoint_lambda_45517b40_operator_call(Visitor* self, const BSFixedString* str) {
     const char* overrideName = self->src->overrideName;
     const char* s = str->QString() + 2;
 
@@ -2286,7 +2498,7 @@ done:
     *self->outParent = (*self->parents)->FindMatch(cpName);
     return self->outParent->ptr == nullptr;
 }
-}   // namespace ns_lambda_45517b40_operator_call
+}   // namespace ns_BSConnectPoint_lambda_45517b40_operator_call
 
 // @f4 0x141d691e0
 namespace ns_BSConnectPoint_ConnectToParent {
@@ -2406,7 +2618,7 @@ bool ConnectToParent(const ConnectData& arData, const Children& arChildren)
 }   // namespace ns_BSConnectPoint_ConnectToParent
 
 // @f4 0x141d692e0
-namespace ns_lambda_a7b8fb39_operator_call {
+namespace ns_BSConnectPoint_lambda_a7b8fb39_operator_call {
 struct Object;
 class Arg1;
 struct Type2_0;
@@ -2442,7 +2654,7 @@ struct Type3_8
 
 unsigned char BSConnectPoint_ConnectToParent(Type2_0*, unsigned __int64);
 
-unsigned int lambda_a7b8fb39_operator_call(Object* apThis, Arg1* apArg1)
+unsigned int BSConnectPoint_lambda_a7b8fb39_operator_call(Object* apThis, Arg1* apArg1)
 {
 	unsigned __int64 v0;
 	if (apArg1)
@@ -2463,7 +2675,7 @@ unsigned int lambda_a7b8fb39_operator_call(Object* apThis, Arg1* apArg1)
 	}
 	return !apThis->p8->u0;
 }
-}   // namespace ns_lambda_a7b8fb39_operator_call
+}   // namespace ns_BSConnectPoint_lambda_a7b8fb39_operator_call
 
 // @f4 0x141d69340
 namespace ns_BSConnectPoint_RegisterLoaders {
@@ -2494,7 +2706,7 @@ void BSConnectPoint_UnregisterLoaders()
 }   // namespace ns_BSConnectPoint_UnregisterLoaders
 
 // @f4 0x141d693f0
-namespace ns_lambda_439febf3_operator_call {
+namespace ns_BSConnectPoint_lambda_439febf3_operator_call {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -2590,13 +2802,13 @@ public:
 
 typedef Unknown_Array<uint32_t> Unknown_ValueArray;
 
-void BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BSTArray_u_int_BSScrapArrayAllocator(Unknown_ValueArray* array, const Unknown_ValueArray* other) throw();
+void BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BSDismemberUtils(Unknown_ValueArray* array, const Unknown_ValueArray* other) throw();
 
 // A key and the values gathered for it.
 struct Unknown_Entry {
     Unknown_Entry(const Unknown_Entry& other) : key(other.key)
     {
-        BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BSTArray_u_int_BSScrapArrayAllocator(&values, &other.values);
+        BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BSDismemberUtils(&values, &other.values);
     }
 
     void* key;
@@ -2605,7 +2817,7 @@ struct Unknown_Entry {
 
 class Unknown_EntryArray;
 
-void BSTArray_ConstructDefaultItems_TESAmmo(Unknown_EntryArray* array, uint32_t index, uint32_t count);
+void BSTArray_ConstructDefaultItems_bhkUtilFunctions(Unknown_EntryArray* array, uint32_t index, uint32_t count);
 
 // The entries, one per key.
 class Unknown_EntryArray : public Unknown_Array<Unknown_Entry> {
@@ -2624,13 +2836,13 @@ struct Unknown_Event {
 // Gathers the values of the events by key.
 class Unknown {
 public:
-    uint32_t lambda_439febf3_operator_call(const Unknown_Event* event);
+    uint32_t BSConnectPoint_lambda_439febf3_operator_call(const Unknown_Event* event);
 
     Unknown_EntryArray* entries;
 };
 
 // Adds the event's value to the values of its key, adding an entry for a new key.
-uint32_t Unknown::lambda_439febf3_operator_call(const Unknown_Event* event)
+uint32_t Unknown::BSConnectPoint_lambda_439febf3_operator_call(const Unknown_Event* event)
 {
     void* key = event->key;
     if (key) {
@@ -2647,7 +2859,7 @@ uint32_t Unknown::lambda_439febf3_operator_call(const Unknown_Event* event)
             Unknown_EntryArray* array = entries;
             index = array->AddUninitialized();
             if (index != 0xffffffff) {
-                BSTArray_ConstructDefaultItems_TESAmmo(array, index, 1);
+                BSTArray_ConstructDefaultItems_bhkUtilFunctions(array, index, 1);
             }
             entries->Data()[index].key = key;
         }
@@ -2656,10 +2868,10 @@ uint32_t Unknown::lambda_439febf3_operator_call(const Unknown_Event* event)
     }
     return 0;
 }
-}   // namespace ns_lambda_439febf3_operator_call
+}   // namespace ns_BSConnectPoint_lambda_439febf3_operator_call
 
 // @f4 0x141d695e0
-namespace ns_lambda_67436ce3_operator_call {
+namespace ns_BSConnectPoint_lambda_67436ce3_operator_call {
 class NiAVObject;
 class bhkNPPhysicsSystem;
 
@@ -2756,10 +2968,10 @@ int ConnectPointPhysicsVisitor::operator()(ConnectPointData& arData) const
     }
     return 1;
 }
-}   // namespace ns_lambda_67436ce3_operator_call
+}   // namespace ns_BSConnectPoint_lambda_67436ce3_operator_call
 
 // @f4 0x141d696c0
-namespace ns_lambda_778fbeb9_operator_call {
+namespace ns_BSConnectPoint_lambda_778fbeb9_operator_call {
 struct Object;
 struct Object2;
 struct Object3;
@@ -2865,7 +3077,7 @@ void* MemoryManager_Allocate(void*, int, int, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void* bhkNPCollisionObject_ctor(void*, int, void*);
 
-int lambda_778fbeb9_operator_call(Object* apArg1, Object3* apArg2)
+int BSConnectPoint_lambda_778fbeb9_operator_call(Object* apArg1, Object3* apArg2)
 {
     if ((void*)apArg2->m20 == (void*)apArg1->m0->m0)
     {
@@ -2910,7 +3122,7 @@ int lambda_778fbeb9_operator_call(Object* apArg1, Object3* apArg2)
     }
     return 0;
 }
-}   // namespace ns_lambda_778fbeb9_operator_call
+}   // namespace ns_BSConnectPoint_lambda_778fbeb9_operator_call
 
 // @f4 0x141d69790
 namespace ns_BSTArray_BSGeometry_BSScrapArrayAllocator_Add_BSTriShape {
@@ -2937,17 +3149,17 @@ uint32_t BSTArray_BSGeometry_BSScrapArrayAllocator_Add_BSTriShape(ScrapArray<voi
 }   // namespace ns_BSTArray_BSGeometry_BSScrapArrayAllocator_Add_BSTriShape
 
 // @f4 0x141d697f0
-namespace ns_BSTArray_Add_BSConnectPoint_Parent {
+namespace ns_BSTArray_Add_BSConnectPoint {
 // A reference-counted object the array keeps pointers to.
 struct ReferencedObject {
     long referenceCount;
 };
 
 // The array's element: keeps its object alive for as long as it is stored.
-struct ObjectPointer_141d697f0 {
+struct LocalObjectPointer {
     ReferencedObject* object;
 
-    explicit ObjectPointer_141d697f0(ReferencedObject* value) : object(value)
+    explicit LocalObjectPointer(ReferencedObject* value) : object(value)
     {
         if (value)
             _InterlockedIncrement(&value->referenceCount);
@@ -2960,22 +3172,22 @@ struct ObjectPointerArray : BSTArrayHeapAllocator {
 };
 
 // Appends an object pointer, growing the block when needed; returns its index, or -1.
-uint32_t BSTArray_Add_BSConnectPoint_Parent(ObjectPointerArray* array, ReferencedObject* object)
+uint32_t BSTArray_Add_BSConnectPoint(ObjectPointerArray* array, ReferencedObject* object)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    uint32_t index = array->base.AddUninitialized(allocator, array->capacity, sizeof(ObjectPointer_141d697f0));
+    uint32_t index = array->base.AddUninitialized(allocator, array->capacity, sizeof(LocalObjectPointer));
     if (index != uint32_t(-1))
-        new (static_cast<ObjectPointer_141d697f0*>(array->data) + index) ObjectPointer_141d697f0(object);
+        new (static_cast<LocalObjectPointer*>(array->data) + index) LocalObjectPointer(object);
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSConnectPoint_Parent
+}   // namespace ns_BSTArray_Add_BSConnectPoint
 
 // @f4 0x141d698c0
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_41e9f0a5 {
 struct Item;
 struct Context;
 
-uint32_t lambda_41e9f0a5_operator_call(Context* context, Item* item);
+uint32_t BSConnectPoint_lambda_41e9f0a5_operator_call(Context* context, Item* item);
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
 struct ItemArray {
@@ -2993,7 +3205,7 @@ uint32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_41e9f0a5(ItemA
     Item** end = items->end();
     uint32_t result = 1;
     while (it != end) {
-        result = lambda_41e9f0a5_operator_call(context, *it);
+        result = BSConnectPoint_lambda_41e9f0a5_operator_call(context, *it);
         if (result != 1)
             break;
         ++it;
@@ -3012,14 +3224,14 @@ struct ElementList {
     void** end() const { return base.size == 0 ? 0 : static_cast<void**>(allocator.data) + base.size; }
 };
 
-int lambda_45517b40_operator_call(void* context, void** element);
+int BSConnectPoint_lambda_45517b40_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
 int BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_45517b40(ElementList* list, void* context)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = lambda_45517b40_operator_call(context, &element);
+        result = BSConnectPoint_lambda_45517b40_operator_call(context, &element);
         if (result != 1)
             break;
     }
@@ -3126,7 +3338,7 @@ struct OuterFunctor {
     BSScrapArray<InnerItem*>* pItems;
 };
 
-int32_t lambda_778fbeb9_operator_call(TraverseContext* context, InnerNode* node);
+int32_t BSConnectPoint_lambda_778fbeb9_operator_call(TraverseContext* context, InnerNode* node);
 int32_t BSVisit_TraverseScenegraphNPCollision_lambda_778fbeb9(LeafItem* item, TraverseContext* context);
 
 inline void TraverseItem(InnerItem* pItem, TraverseContext& rCtx)
@@ -3138,7 +3350,7 @@ inline void TraverseItem(InnerItem* pItem, TraverseContext& rCtx)
     InnerNode* pNode = pItem->pNode;
     if (pNode && pNode->Probe())
     {
-        result = lambda_778fbeb9_operator_call(&rCtx, pNode);
+        result = BSConnectPoint_lambda_778fbeb9_operator_call(&rCtx, pNode);
         if (result == 2)
             return;
     }
@@ -3433,19 +3645,19 @@ template BSContainer::ForEachResult NiNode::ForEachChild<SetChildLocalTransformF
 }   // namespace ns_NiNode_ForEachChild_lambda_c623097b
 
 // @f4 0x141d6a130
-namespace ns_BSTScatterTableBase_ForEachImpl_lambda_d0ce573f {
-extern "C" uint32_t lambda_d0ce573f_operator_call(void* visitor, uint64_t key, void* val);
-struct _141d6a130_Entry {
+namespace ns_BSTScatterTableBase_ForEachImpl_BSFlattenedBoneRef {
+extern "C" uint32_t BSConnectPoint_lambda_d0ce573f_operator_call(void* visitor, uint64_t key, void* val);
+struct Entry {
     uint64_t key;
     uint64_t val[2];
-    _141d6a130_Entry* next;
+    Entry* next;
 };
 
-struct _141d6a130_Iter {
-    _141d6a130_Entry* cur;
-    _141d6a130_Entry* end;
+struct Iter {
+    Entry* cur;
+    Entry* end;
 
-    _141d6a130_Iter(_141d6a130_Entry* entries, uint32_t cap) : cur(0), end(0) {
+    Iter(Entry* entries, uint32_t cap) : cur(0), end(0) {
         if (entries) {
             cur = entries;
             end = entries + cap;
@@ -3467,36 +3679,36 @@ struct _141d6a130_Iter {
     }
 };
 
-struct _141d6a130_Table {
+struct Table {
     uint32_t pad0;
     uint32_t cap;
     uint8_t pad1[0x2010];
-    _141d6a130_Entry* entries;
+    Entry* entries;
 
-    _141d6a130_Iter Begin() const {
-        return _141d6a130_Iter(entries, cap);
+    Iter Begin() const {
+        return Iter(entries, cap);
     }
 
-    _141d6a130_Entry* End() const {
+    Entry* End() const {
         return entries ? entries + cap : 0;
     }
 };
 
 // Iterates occupied hash-table entries and invokes the entry callback.
 // src: PC_PDB_2019 0x141d6a130
-void _141d6a130_TraverseEntries(_141d6a130_Table* table, void* visitor) {
-    _141d6a130_Iter it = table->Begin();
-    _141d6a130_Entry* end = table->End();
+void TraverseEntries(Table* table, void* visitor) {
+    Iter it = table->Begin();
+    Entry* end = table->End();
     uint32_t cont = 1;
     while (it.cur != end && cont == 1) {
-        cont = lambda_d0ce573f_operator_call(visitor, it.cur->key, &it.cur->val);
+        cont = BSConnectPoint_lambda_d0ce573f_operator_call(visitor, it.cur->key, &it.cur->val);
         it.Advance();
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_d0ce573f
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_BSFlattenedBoneRef
 
 // @f4 0x141d6a220
-namespace ns_BSTScatterTableBase_KillTable_void_NiPointer_NiAVObject_BSFlattenedBoneRef_bool {
+namespace ns_BSTScatterTableBase_KillTable_BSFlattenedBoneRef {
 // src: PC_PDB_2019 0x141d6a220
 class NiAVObject {
 public:
@@ -3515,7 +3727,7 @@ struct Table {
     unsigned char pad0[4]; unsigned int uiSize,uiFree,uiLastFree;
     unsigned char pad10[0x2008]; Entry* pTable;
 };
-void BSTScatterTableBase_KillTable_void_NiPointer_NiAVObject_BSFlattenedBoneRef_bool(Table* self, void (&functor)(NiAVObject* const&, BSFlattenedBoneRef const&), bool freeMemory)
+void BSTScatterTableBase_KillTable_BSFlattenedBoneRef(Table* self, void (&functor)(NiAVObject* const&, BSFlattenedBoneRef const&), bool freeMemory)
 {
 
     Entry* p = self->pTable;
@@ -3546,7 +3758,7 @@ void BSTScatterTableBase_KillTable_void_NiPointer_NiAVObject_BSFlattenedBoneRef_
     self->uiFree = c;
     self->uiLastFree = c;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_NiPointer_NiAVObject_BSFlattenedBoneRef_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_BSFlattenedBoneRef
 
 // @f4 0x141d6a2e0
 namespace ns_bhkUtilFunctions_RecalcPhysicsSystem_BSScrapArray_NiAVObject {
@@ -3691,7 +3903,7 @@ bool bhkUtilFunctions_RecalcPhysicsSystem_BSScrapArray_NiAVObject(__int64 a0)
 }   // namespace ns_bhkUtilFunctions_RecalcPhysicsSystem_BSScrapArray_NiAVObject
 
 // @f4 0x141d6a420
-namespace ns_BSTScatterTableKernel_SetAt_BSConnectPoint {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint {
 struct NiObj {
     virtual ~NiObj();
     virtual void DeleteThis();
@@ -3740,9 +3952,9 @@ struct BoneRef {
 struct ScatterEntry;
 struct ScatterTable;
 
-extern "C" void BSTScatterTableKernel_ConstructEntry_BSConnectPoint(ScatterEntry* dst, ScatterEntry* next, const NiPtr* key, const BoneRef* value);
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSConnectPoint(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, const void* key, uint32_t seed);
+extern "C" void BSTScatterTableKernel_ConstructEntry_BSFlattenedBoneRef(ScatterEntry* dst, ScatterEntry* next, const NiPtr* key, const BoneRef* value);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSFlattenedBoneRef(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const void* key, uint32_t seed);
 
 struct ScatterEntry {
     NiPtr key;
@@ -3783,13 +3995,13 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const NiPtr* key,
                 cur = cur->next;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSConnectPoint(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFlattenedBoneRef(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key.ptr, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.ptr, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_BSConnectPoint(freeEntry, entry->next, key, value);
+                        BSTScatterTableKernel_ConstructEntry_BSFlattenedBoneRef(freeEntry, entry->next, key, value);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -3797,7 +4009,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const NiPtr* key,
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry_BSConnectPoint(entry, sentinel, key, value);
+                        BSTScatterTableKernel_ConstructEntry_BSFlattenedBoneRef(entry, sentinel, key, value);
                     }
                     result = true;
                 }
@@ -3806,26 +4018,26 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const NiPtr* key,
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSConnectPoint
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint
 
 // @f4 0x141d6a5d0
-namespace ns_BSTScatterTableBase_SetAtImpl_BSConnectPoint {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t value, uint32_t seed);
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint {
+void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 // The 32-bit hash of a 64-bit key.
 inline uint32_t HashKey(const uint64_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
     return hash;
 }
 
 struct TableEntry;
 
 struct Table {
-    void BSTScatterTableBase_SetAtImpl_BSConnectPoint(const uint64_t& key, void* value, TableEntry** result);
-    bool BSTScatterTableKernel_SetAt_BSConnectPoint(TableEntry* entries, uint32_t hash, const uint64_t& key, void* value, TableEntry** result);
-    void BSTScatterTableBase_Rehash_BSConnectPoint();
+    void BSTScatterTableBase_SetAtImpl_BSFlattenedBoneRef(const uint64_t& key, void* value, TableEntry** result);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint(TableEntry* entries, uint32_t hash, const uint64_t& key, void* value, TableEntry** result);
+    void BSTScatterTableBase_Rehash_BSFlattenedBoneRef();
 
     uint64_t unk00;
     uint64_t unk08;
@@ -4858,14 +5070,14 @@ struct Table {
 };
 
 // Inserts the key and value, growing the table until the insertion succeeds; `result` receives the entry.
-void Table::BSTScatterTableBase_SetAtImpl_BSConnectPoint(const uint64_t& key, void* value, TableEntry** result)
+void Table::BSTScatterTableBase_SetAtImpl_BSFlattenedBoneRef(const uint64_t& key, void* value, TableEntry** result)
 {
     uint32_t hash = HashKey(key);
-    while (!BSTScatterTableKernel_SetAt_BSConnectPoint(entries, hash, key, value, result)) {
-        BSTScatterTableBase_Rehash_BSConnectPoint();
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint(entries, hash, key, value, result)) {
+        BSTScatterTableBase_Rehash_BSFlattenedBoneRef();
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSConnectPoint
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint
 
 // @f4 0x141d6a670
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_aef4d95e {
@@ -4894,14 +5106,14 @@ struct Visitor {
 };
 
 bool BSConnectPoint_GetNewName(void* target, void* key, void* value);
-void NiObjectNET_SetName_NiObjectNET(Object* object, void* value);
+void NiObjectNET_SetName(Object* object, void* value);
 
 int BSVisit_TraverseScenegraphAVObjects_lambda_aef4d95e(Object* object, Visitor* visitor)
 {
     int result = 0;
     if (object) {
         if (BSConnectPoint_GetNewName((uint8_t*)object + 0x10, *visitor->unk00, visitor->unk08))
-            NiObjectNET_SetName_NiObjectNET(object, visitor->unk08);
+            NiObjectNET_SetName(object, visitor->unk08);
 
         if (Node* node = object->unk20()) {
             uint32_t count = node->count;
@@ -4939,7 +5151,7 @@ struct Node {
     unsigned short itemCount;
 };
 
-int lambda_439febf3_operator_call(Context* context, Node* node);
+int BSConnectPoint_lambda_439febf3_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
 int BSVisit_TraverseScenegraphNPCollision_lambda_439febf3(Node* node, Context* context)
@@ -4949,7 +5161,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_439febf3(Node* node, Context* c
     if (node) {
         Node* child = node->child;
         if (child && child->vtable->queryChild(child)) {
-            result = lambda_439febf3_operator_call(context, child);
+            result = BSConnectPoint_lambda_439febf3_operator_call(context, child);
         }
         if (result == 2) {
             result = 0;
@@ -4990,7 +5202,7 @@ struct Node {
     unsigned short itemCount;
 };
 
-int lambda_778fbeb9_operator_call(Context* context, Node* node);
+int BSConnectPoint_lambda_778fbeb9_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
 int BSVisit_TraverseScenegraphNPCollision_lambda_778fbeb9(Node* node, Context* context)
@@ -5000,7 +5212,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_778fbeb9(Node* node, Context* c
     if (node) {
         Node* child = node->child;
         if (child && child->vtable->queryChild(child)) {
-            result = lambda_778fbeb9_operator_call(context, child);
+            result = BSConnectPoint_lambda_778fbeb9_operator_call(context, child);
         }
         if (result == 2) {
             result = 0;
@@ -5080,7 +5292,7 @@ BSGeometryPtrScrapBSTArray* BSGeometryPtrScrapBSTArray::BSTArray(uint32_t count)
 }   // namespace ns_BSTArray_BSGeometry_BSScrapArrayAllocator_ctor
 
 // @f4 0x141d6a9c0
-namespace ns_BSTArray_ctor_BSConnectPoint {
+namespace ns_BSTArray_ctor_BSTSmartPointer_BSConnectPoint_Parent_BSTSmartPointerIntrusiveRefCount_uint {
 // One element of the pointer array: a single word.  src: reasoned name
 struct PointerEntry
 {
@@ -5099,7 +5311,7 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_ctor_BSConnectPoint(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTArray_ctor_BSTSmartPointer_BSConnectPoint_Parent_BSTSmartPointerIntrusiveRefCount_uint(PointerEntryArray* array, uint32_t capacity)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
@@ -5107,10 +5319,10 @@ PointerEntryArray* BSTArray_ctor_BSConnectPoint(PointerEntryArray* array, uint32
     BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
     return array;
 }
-}   // namespace ns_BSTArray_ctor_BSConnectPoint
+}   // namespace ns_BSTArray_ctor_BSTSmartPointer_BSConnectPoint_Parent_BSTSmartPointerIntrusiveRefCount_uint
 
 // @f4 0x141d6abf0
-namespace ns_BSConnectPoint_Children_ctor_void {
+namespace ns_BSConnectPoint_Children_ctor {
 struct FixedString;
 extern const FixedString BSConnectPoint_Children_TagS;
 extern const void* const BSConnectPoint_Children_vftable[];
@@ -5181,29 +5393,29 @@ struct ConnectPointChildren : ChildrenExtraData
         includesRoot = false;
     }
 
-    ConnectPointChildren* BSConnectPoint_Children_ctor_void();
+    ConnectPointChildren* BSConnectPoint_Children_ctor();
 };
 
-ConnectPointChildren* ConnectPointChildren::BSConnectPoint_Children_ctor_void()
+ConnectPointChildren* ConnectPointChildren::BSConnectPoint_Children_ctor()
 {
     this->ConnectPointChildren::ConnectPointChildren();
     return this;
 }
-}   // namespace ns_BSConnectPoint_Children_ctor_void
+}   // namespace ns_BSConnectPoint_Children_ctor
 
 // @f4 0x141d6ac40
-namespace ns_BSConnectPoint_ConnectPointName_ctor_BSFixedString {
+namespace ns_BSConnectPoint_ConnectPointName_ctor {
 void BSConnectPoint_ConnectPointName_Init(void* apThis);
 
-void* BSConnectPoint_ConnectPointName_ctor_BSFixedString(void* apThis)
+void* BSConnectPoint_ConnectPointName_ctor(void* apThis)
 {
 	BSConnectPoint_ConnectPointName_Init(apThis);
 	return apThis;
 }
-}   // namespace ns_BSConnectPoint_ConnectPointName_ctor_BSFixedString
+}   // namespace ns_BSConnectPoint_ConnectPointName_ctor
 
 // @f4 0x141d6ac60
-namespace ns_BSConnectPoint_ConnectPointName_ctor_BSFixedString_char {
+namespace ns_BSConnectPoint_ConnectPointName_ctor_char {
 struct Named
 {
     char pad00[0x80];
@@ -5212,7 +5424,7 @@ struct Named
 
 Named* BSConnectPoint_ConnectPointName_Init(Named* self, void* arg) throw();
 
-Named* BSConnectPoint_ConnectPointName_ctor_BSFixedString_char(Named* self, void* arg, const char* src)
+Named* BSConnectPoint_ConnectPointName_ctor_char(Named* self, void* arg, const char* src)
 {
     BSConnectPoint_ConnectPointName_Init(self, arg);
     if (src)
@@ -5229,7 +5441,7 @@ Named* BSConnectPoint_ConnectPointName_ctor_BSFixedString_char(Named* self, void
     }
     return self;
 }
-}   // namespace ns_BSConnectPoint_ConnectPointName_ctor_BSFixedString_char
+}   // namespace ns_BSConnectPoint_ConnectPointName_ctor_char
 
 // @f4 0x141d6ae40
 namespace ns_BSScrapArray_BSGeometry_dtor {
@@ -5294,7 +5506,7 @@ void AllocatorArray::BSTArray_BSGeometry_BSScrapArrayAllocator_dtor()
 }   // namespace ns_BSTArray_BSGeometry_BSScrapArrayAllocator_dtor
 
 // @f4 0x141d6aef0
-namespace ns_BSTScatterTableBase_dtor_BSConnectPoint {
+namespace ns_BSTScatterTableBase_dtor_BSFlattenedBoneRef {
 class NiRefObject
 {
 public:
@@ -5443,10 +5655,10 @@ BSTScatterTableBase<BoneMapTraits>::~BSTScatterTableBase()
 		uiLastFree = 0;
 	}
 }
-}   // namespace ns_BSTScatterTableBase_dtor_BSConnectPoint
+}   // namespace ns_BSTScatterTableBase_dtor_BSFlattenedBoneRef
 
 // @f4 0x141d6afa0
-namespace ns_BSTScatterTableDefaultKVStorage_dtor_BSConnectPoint {
+namespace ns_BSTScatterTableDefaultKVStorage_dtor_NiAVObject {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -5480,24 +5692,24 @@ public:
 	T* m_object;
 };
 
-// Two reference-counted pointers; BSTScatterTableDefaultKVStorage_dtor_BSConnectPoint releases both, the second first.
+// Two reference-counted pointers; BSTScatterTableDefaultKVStorage_dtor_NiAVObject releases both, the second first.
 struct PointerPair
 {
 	NiPointer<NiRefObject> m_first;   // 00
 	NiPointer<NiRefObject> m_second;  // 08
 
-	void BSTScatterTableDefaultKVStorage_dtor_BSConnectPoint();
+	void BSTScatterTableDefaultKVStorage_dtor_NiAVObject();
 };
 
-void PointerPair::BSTScatterTableDefaultKVStorage_dtor_BSConnectPoint()
+void PointerPair::BSTScatterTableDefaultKVStorage_dtor_NiAVObject()
 {
 	m_second.Release();
 	m_first.Release();
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_BSConnectPoint
+}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_NiAVObject
 
 // @f4 0x141d6aff0
-namespace ns_BSTScatterTableEntry_dtor_BSConnectPoint {
+namespace ns_BSTScatterTableEntry_dtor_NiAVObject {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -5530,7 +5742,7 @@ public:
 
 	T* m_object;
 };
-// Two reference-counted pointers and a value at +0x18; BSTScatterTableEntry_dtor_BSConnectPoint clears the value, then releases the pointers,
+// Two reference-counted pointers and a value at +0x18; BSTScatterTableEntry_dtor_NiAVObject clears the value, then releases the pointers,
 // the second first.
 struct PointerPairWithValue6aff0
 {
@@ -5539,16 +5751,16 @@ struct PointerPairWithValue6aff0
 	void*                  unk10;     // 10
 	void*                  m_value;   // 18
 
-	void BSTScatterTableEntry_dtor_BSConnectPoint();
+	void BSTScatterTableEntry_dtor_NiAVObject();
 };
 
-void PointerPairWithValue6aff0::BSTScatterTableEntry_dtor_BSConnectPoint()
+void PointerPairWithValue6aff0::BSTScatterTableEntry_dtor_NiAVObject()
 {
 	m_value = 0;
 	m_second.Release();
 	m_first.Release();
 }
-}   // namespace ns_BSTScatterTableEntry_dtor_BSConnectPoint
+}   // namespace ns_BSTScatterTableEntry_dtor_NiAVObject
 
 // @f4 0x141d6b070
 namespace ns_BSConnectPoint_Children_dtor {
@@ -5596,14 +5808,14 @@ void BSConnectPoint_Children_dtor(Holder* self)
 
 // @f4 0x141d6b100
 namespace ns_BSConnectPoint_Parents_dtor {
-uint64_t BSTArray_Clear_Workshop_4(uint64_t, uint8_t);
+uint64_t BSTArray_Clear_BSConnectPoint(uint64_t, uint8_t);
 uint64_t BSTArrayBase_dtor(uint64_t);
 uint64_t BSTArrayHeapAllocator_dtor(uint64_t);
 uint64_t NiExtraData_dtor(uint64_t);
 
 uint64_t BSConnectPoint_Parents_dtor(uint64_t arg1)
 {
-    BSTArray_Clear_Workshop_4((arg1 + 0x18), 1);
+    BSTArray_Clear_BSConnectPoint((arg1 + 0x18), 1);
     BSTArrayBase_dtor(arg1 + 0x28);
     BSTArrayHeapAllocator_dtor(arg1 + 0x18);
     return NiExtraData_dtor(arg1);
@@ -5612,7 +5824,7 @@ uint64_t BSConnectPoint_Parents_dtor(uint64_t arg1)
 
 // @f4 0x141d6b140
 namespace ns_BSConnectPoint_SkinAttach_dtor {
-uint64_t BSTScatterTableBase_dtor_BSConnectPoint(uint64_t);
+uint64_t BSTScatterTableBase_dtor_BSFlattenedBoneRef(uint64_t);
 class DispatchInterface_1e {
 public:
     virtual void ReservedSlot0() = 0;
@@ -5623,14 +5835,14 @@ uint64_t BSConnectPoint_SkinAttach_dtor(uint64_t arg1)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x2028);
     if (value1 == 0) {
-        return BSTScatterTableBase_dtor_BSConnectPoint(arg1 + 0x8);
+        return BSTScatterTableBase_dtor_BSFlattenedBoneRef(arg1 + 0x8);
     }
     const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x8)->fetch_sub(1) - 1);
     if (atomicValue2 != 0) {
-        return BSTScatterTableBase_dtor_BSConnectPoint(arg1 + 0x8);
+        return BSTScatterTableBase_dtor_BSFlattenedBoneRef(arg1 + 0x8);
     }
     reinterpret_cast<DispatchInterface_1e*>(value1)->Invoke();
-    return BSTScatterTableBase_dtor_BSConnectPoint(arg1 + 0x8);
+    return BSTScatterTableBase_dtor_BSFlattenedBoneRef(arg1 + 0x8);
 }
 }   // namespace ns_BSConnectPoint_SkinAttach_dtor
 
@@ -5691,7 +5903,7 @@ bool BSConnectPoint_ConnectPointName_operator_eq(const Rec* a, const Rec* b)
 }   // namespace ns_BSConnectPoint_ConnectPointName_operator_eq
 
 // @f4 0x141d6b2c0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSConnectPoint {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFlattenedBoneRef {
 struct Object;
 struct Object2;
 struct Object3;
@@ -5724,7 +5936,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BSConnectPoint(Object* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSFlattenedBoneRef(Object* apArg1, int apArg2)
 {
     apArg1->m18 = 0;
     if (apArg1->m8 != 0)
@@ -5754,7 +5966,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSConnectPoint(Object* apArg1, i
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSConnectPoint
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFlattenedBoneRef
 
 // @f4 0x141d6b350
 namespace ns_BSConnectPoint_Children_scalar_deleting_dtor {
@@ -5793,7 +6005,7 @@ struct Object
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* BSTArray_Clear_Workshop_4(void*, unsigned char);
+void* BSTArray_Clear_BSConnectPoint(void*, unsigned char);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
@@ -5802,7 +6014,7 @@ void* NiExtraData_dtor(void*);
 
 void* BSConnectPoint_Parents_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
-    BSTArray_Clear_Workshop_4(&apArg1->m18, 1);
+    BSTArray_Clear_BSConnectPoint(&apArg1->m18, 1);
     BSTArrayBase_dtor(&apArg1->m28);
     BSTArrayHeapAllocator_dtor(&apArg1->m18);
     NiExtraData_dtor(apArg1);
@@ -5875,8 +6087,8 @@ void NiCamera::BSTArray_BSGeometry_BSScrapArrayAllocator_Clear(bool enable)
 }   // namespace ns_BSTArray_BSGeometry_BSScrapArrayAllocator_Clear
 
 // @f4 0x141d6b550
-namespace ns_BSTScatterTableKernel_ConstructEntry_BSConnectPoint {
-void BSTScatterTableKernel_ConstructEntry_BSConnectPoint(int64_t *argument1,int64_t argument2,int64_t *argument3,int64_t *argument4)
+namespace ns_BSTScatterTableKernel_ConstructEntry_BSFlattenedBoneRef {
+void BSTScatterTableKernel_ConstructEntry_BSFlattenedBoneRef(int64_t *argument1,int64_t argument2,int64_t *argument3,int64_t *argument4)
 
 {
   int64_t value1;
@@ -5899,18 +6111,18 @@ void BSTScatterTableKernel_ConstructEntry_BSConnectPoint(int64_t *argument1,int6
   }
   return;
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSConnectPoint
+}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFlattenedBoneRef
 
 // @f4 0x141d6b590
-namespace ns_StaticAllocator_Deallocate_BSConnectPoint {
+namespace ns_StaticAllocator_Deallocate_NiPointer {
 // Does nothing (an empty override or callback).
-void StaticAllocator_Deallocate_BSConnectPoint()
+void StaticAllocator_Deallocate_NiPointer()
 {
 }
-}   // namespace ns_StaticAllocator_Deallocate_BSConnectPoint
+}   // namespace ns_StaticAllocator_Deallocate_NiPointer
 
 // @f4 0x141d6b5a0
-namespace ns_BSTScatterTableKernel_DestructEntry_BSConnectPoint {
+namespace ns_BSTScatterTableKernel_DestructEntry_NiAVObject {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -5943,7 +6155,7 @@ public:
 
 	T* m_object;
 };
-// Two reference-counted pointers and a value at +0x18; BSTScatterTableKernel_DestructEntry_BSConnectPoint clears the value, then releases the pointers,
+// Two reference-counted pointers and a value at +0x18; BSTScatterTableKernel_DestructEntry_NiAVObject clears the value, then releases the pointers,
 // the second first.
 struct PointerPairWithValue6b5a0
 {
@@ -5952,16 +6164,16 @@ struct PointerPairWithValue6b5a0
 	void*                  unk10;     // 10
 	void*                  m_value;   // 18
 
-	void BSTScatterTableKernel_DestructEntry_BSConnectPoint();
+	void BSTScatterTableKernel_DestructEntry_NiAVObject();
 };
 
-void PointerPairWithValue6b5a0::BSTScatterTableKernel_DestructEntry_BSConnectPoint()
+void PointerPairWithValue6b5a0::BSTScatterTableKernel_DestructEntry_NiAVObject()
 {
 	m_value = 0;
 	m_second.Release();
 	m_first.Release();
 }
-}   // namespace ns_BSTScatterTableKernel_DestructEntry_BSConnectPoint
+}   // namespace ns_BSTScatterTableKernel_DestructEntry_NiAVObject
 
 // @f4 0x141d6b680
 namespace ns_BSConnectPoint_ConnectPointName_GetFullName {
@@ -5972,8 +6184,8 @@ public:
     const char* data;
 };
 
-extern const char string_10[];
-extern const char string_2[];
+extern const char str_empty_5[];
+extern const char str_empty[];
 
 struct StringBuilder;
 void BSStringT_char_256_FixedLengthMemoryManagementPol_operator_add_assign(StringBuilder* builder, const char* text);
@@ -5982,7 +6194,7 @@ struct StringBuilder {
     StringBuilder() : data(0), length(0) {}
 
     void Append(const char* text) { BSStringT_char_256_FixedLengthMemoryManagementPol_operator_add_assign(this, text); }
-    const char* c_str() const { return data ? data : string_2; }
+    const char* c_str() const { return data ? data : str_empty; }
 
     char buffer[0x100];
     char* data;
@@ -6006,14 +6218,14 @@ BSFixedString ResourcePath::BSConnectPoint_ConnectPointName_GetFullName(const ch
     if (suffix) {
         builder.Append(suffix);
     }
-    builder.Append(string_10);
+    builder.Append(str_empty_5);
     builder.Append(name);
     return BSFixedString(builder.c_str());
 }
 }   // namespace ns_BSConnectPoint_ConnectPointName_GetFullName
 
 // @f4 0x141d6b730
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSConnectPoint {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BSFlattenedBoneRef {
 struct HashEntry
 {
     char field_0[0x18];
@@ -6029,7 +6241,7 @@ struct HashTable
 };
 
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
-HashEntry* BSTScatterTableKernel_GetNewEntry_BSConnectPoint(HashTable* table, HashEntry* entries)
+HashEntry* BSTScatterTableKernel_GetNewEntry_BSFlattenedBoneRef(HashTable* table, HashEntry* entries)
 {
     HashEntry* found = 0;
     uint32_t count = table->freeCount;
@@ -6045,11 +6257,11 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BSConnectPoint(HashTable* table, Ha
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSConnectPoint
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFlattenedBoneRef
 
 // @f4 0x141d6b780
-namespace ns_BSTScatterTableKernel_GetOccupied_BSConnectPoint {
-// BSTScatterTableKernel_GetOccupied_BSConnectPoint: the first entry in [a_begin, a_end) whose pointer at +0x18 is set (a_end when none is).
+namespace ns_BSTScatterTableKernel_GetOccupied_BSFlattenedBoneRef {
+// BSTScatterTableKernel_GetOccupied_BSFlattenedBoneRef: the first entry in [a_begin, a_end) whose pointer at +0x18 is set (a_end when none is).
 // src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
 struct Entry {
     uint64_t unk00;  // 00
@@ -6064,14 +6276,14 @@ static bool IsEmpty(const Entry* a_it, const Entry* a_end)
     return a_it < a_end && a_it->value == 0;
 }
 
-Entry* BSTScatterTableKernel_GetOccupied_BSConnectPoint(Entry* a_begin, Entry* a_end)
+Entry* BSTScatterTableKernel_GetOccupied_BSFlattenedBoneRef(Entry* a_begin, Entry* a_end)
 {
     while (IsEmpty(a_begin, a_end)) {
         ++a_begin;
     }
     return a_begin;
 }
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_BSConnectPoint
+}   // namespace ns_BSTScatterTableKernel_GetOccupied_BSFlattenedBoneRef
 
 // @f4 0x141d6b7a0
 namespace ns_BSConnectPoint_Children_GetRTTI {
@@ -6106,14 +6318,14 @@ const void* BGSProcedureRangeExecState::BSConnectPoint_Parents_GetRTTI() const
 }   // namespace ns_BSConnectPoint_Parents_GetRTTI
 
 // @f4 0x141d6b7c0
-namespace ns_BSTScatterTableKernel_HashToEntry_BSConnectPoint {
+namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint {
 struct TargetStruct
 {
     uint32_t unk00;
     uint32_t unk04;
 };
 
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSConnectPoint(TargetStruct* self, uint64_t base, uint32_t mask)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint(TargetStruct* self, uint64_t base, uint32_t mask)
 {
     uint32_t val = self->unk04;
     val -= 1;
@@ -6123,10 +6335,10 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSConnectPoint(TargetStruc
 
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSConnectPoint
+}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint
 
 // @f4 0x141d6b7e0
-namespace ns_BSTScatterTableKernel_HashToEntry_BSConnectPoint_2 {
+namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint_2 {
 // Hash-map kernel used by the BSConnectPoint bone parent/child tables
 // (BSTScatterTableKernel<...>::HashToEntry) // src: PDB 1.10.155
 
@@ -6142,22 +6354,22 @@ struct BSTScatterTableKernel { // src: PDB 1.10.155
 };
 
 // Returns the entry that a hash value maps to in the table.
-const BSTScatterTableEntry* BSTScatterTableKernel_HashToEntry_BSConnectPoint_2(const BSTScatterTableKernel* aKernel, // src: PDB 1.10.155
+const BSTScatterTableEntry* BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint_2(const BSTScatterTableKernel* aKernel, // src: PDB 1.10.155
                                           const BSTScatterTableEntry* apTable,  // src: PDB 1.10.155
                                           unsigned int auiHashValue)            // src: PDB 1.10.155
 {
     return &apTable[auiHashValue & (aKernel->uiSize - 1)];
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSConnectPoint_2
+}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint_2
 
 // @f4 0x141d6b800
-namespace ns_BSTScatterTableKernel_HashToIndex_BSConnectPoint {
+namespace ns_BSTScatterTableKernel_HashToIndex_BSFlattenedBoneRef {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BSConnectPoint(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_BSFlattenedBoneRef(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BSConnectPoint
+}   // namespace ns_BSTScatterTableKernel_HashToIndex_BSFlattenedBoneRef
 
 // @f4 0x141d6b810
 namespace ns_BSConnectPoint_ConnectPointName_Init {
@@ -6274,12 +6486,12 @@ bool BSConnectPoint_Parents_KeepForExport()
 }   // namespace ns_BSConnectPoint_Parents_KeepForExport
 
 // @f4 0x141d6bb30
-namespace ns_BSTScatterTableKernel_NoOpFunctor_NiPointer_NiAVObject_BSFlattenedBoneRef {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFlattenedBoneRef {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_NiPointer_NiAVObject_BSFlattenedBoneRef()
+void BSTScatterTableKernel_NoOpFunctor_BSFlattenedBoneRef()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiPointer_NiAVObject_BSFlattenedBoneRef
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFlattenedBoneRef
 
 // @f4 0x141d6bb40
 namespace ns_BSConnectPoint_ConnectPointName_QBaseName {
@@ -6291,7 +6503,7 @@ void* BSConnectPoint_ConnectPointName_QBaseName(void* object)
 }   // namespace ns_BSConnectPoint_ConnectPointName_QBaseName
 
 // @f4 0x141d6bb50
-namespace ns_BSTHashMapBase_QContainsKey_NiPointer_NiAVObject {
+namespace ns_BSTHashMapBase_QContainsKey_BSFlattenedBoneRef {
 struct Object;
 
 struct Object
@@ -6300,16 +6512,16 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_QContainsKeyImpl_NiPointer_NiAVObject(void*);
+void BSTScatterTableBase_QContainsKeyImpl_BSFlattenedBoneRef(void*);
 
-void BSTHashMapBase_QContainsKey_NiPointer_NiAVObject(Object* apArg1)
+void BSTHashMapBase_QContainsKey_BSFlattenedBoneRef(Object* apArg1)
 {
-    BSTScatterTableBase_QContainsKeyImpl_NiPointer_NiAVObject(&apArg1->m8);
+    BSTScatterTableBase_QContainsKeyImpl_BSFlattenedBoneRef(&apArg1->m8);
 }
-}   // namespace ns_BSTHashMapBase_QContainsKey_NiPointer_NiAVObject
+}   // namespace ns_BSTHashMapBase_QContainsKey_BSFlattenedBoneRef
 
 // @f4 0x141d6bb60
-namespace ns_BSTScatterTableKernel_QContainsKey_BSConnectPoint {
+namespace ns_BSTScatterTableKernel_QContainsKey_BSFlattenedBoneRef {
 struct NiPointer;
 
 struct BSTScatterTableEntry
@@ -6361,17 +6573,17 @@ bool BSTScatterTableKernel::QContainsKey(const BSTScatterTableEntry* apTable, ui
     }
     return found ? true : false;
 }
-}   // namespace ns_BSTScatterTableKernel_QContainsKey_BSConnectPoint
+}   // namespace ns_BSTScatterTableKernel_QContainsKey_BSFlattenedBoneRef
 
 // @f4 0x141d6bbb0
-namespace ns_BSTScatterTableBase_QContainsKeyImpl_NiPointer_NiAVObject {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t value, uint32_t seed);
+namespace ns_BSTScatterTableBase_QContainsKeyImpl_BSFlattenedBoneRef {
+void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 // The 32-bit hash of a 64-bit key.
 inline uint32_t HashKey(const uint64_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
     return hash;
 }
 
@@ -6385,7 +6597,7 @@ struct TableEntry {
 
 // A scatter table with its slots stored in place.  src: modding community (BSTScatterTable field names)
 struct Table {
-    bool BSTScatterTableBase_QContainsKeyImpl_NiPointer_NiAVObject(const uint64_t& key) const;
+    bool BSTScatterTableBase_QContainsKeyImpl_BSFlattenedBoneRef(const uint64_t& key) const;
 
     // Looks the key up by its hash; null when it is not in the table.
     TableEntry* Find(uint32_t hash, const uint64_t& key) const
@@ -7439,18 +7651,18 @@ struct Table {
 };
 
 // Whether the key is in the table.
-bool Table::BSTScatterTableBase_QContainsKeyImpl_NiPointer_NiAVObject(const uint64_t& key) const
+bool Table::BSTScatterTableBase_QContainsKeyImpl_BSFlattenedBoneRef(const uint64_t& key) const
 {
     return Find(HashKey(key), key) ? true : false;
 }
-}   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_NiPointer_NiAVObject
+}   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_BSFlattenedBoneRef
 
 // @f4 0x141d6bcc0
-namespace ns_BSTScatterTableBase_Rehash_BSConnectPoint {
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
-extern void BSTScatterTableKernel_SetAt_BSConnectPoint_2(void* table, void* entries, uint32_t hash, void* entry);
+namespace ns_BSTScatterTableBase_Rehash_BSFlattenedBoneRef {
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint_2(void* table, void* entries, uint32_t hash, void* entry);
 
-void BSTScatterTableBase_Rehash_BSConnectPoint(void* self)
+void BSTScatterTableBase_Rehash_BSFlattenedBoneRef(void* self)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t oldCap = *reinterpret_cast<uint32_t*>(base + 0x4);
@@ -7476,24 +7688,24 @@ void BSTScatterTableBase_Rehash_BSConnectPoint(void* self)
             --n;
             if (*reinterpret_cast<void**>(oldEntries + 0x18) != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *reinterpret_cast<uint64_t*>(oldEntries), 0);
-                BSTScatterTableKernel_SetAt_BSConnectPoint_2(self, *reinterpret_cast<void**>(base + 0x2018), hash, oldEntries);
+                BSCRC32_GenerateCRC_uint64(&hash, *reinterpret_cast<uint64_t*>(oldEntries), 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint_2(self, *reinterpret_cast<void**>(base + 0x2018), hash, oldEntries);
             }
             oldEntries += 0x20;
         } while (n != 0);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BSConnectPoint
+}   // namespace ns_BSTScatterTableBase_Rehash_BSFlattenedBoneRef
 
 // @f4 0x141d6bd70
 namespace ns_BSConnectPoint_SkinAttach_SaveOriginData {
-extern __declspec(thread) unsigned int etMemContextS_2;  // thread memory context
+extern __declspec(thread) unsigned int etMemContextS;  // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext {
-  explicit ScopedMemoryContext(unsigned int context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-  ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+  explicit ScopedMemoryContext(unsigned int context) throw() : saved(etMemContextS) { etMemContextS = context; }
+  ~ScopedMemoryContext() throw() { etMemContextS = saved; }
   unsigned int saved;
 };
 
@@ -7619,7 +7831,7 @@ void SkinAttach::SaveOriginData(NiObjectNET *apObject, NiNode *apOrigin, unsigne
 }   // namespace ns_BSConnectPoint_SkinAttach_SaveOriginData
 
 // @f4 0x141d6bf10
-namespace ns_BSTScatterTableKernel_SetAt_BSConnectPoint_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint_2 {
 struct SetEntry
 {
     uint64_t key;
@@ -7636,7 +7848,7 @@ struct SetTable
     SetEntry* chainEnd;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 {
@@ -7655,7 +7867,7 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSConnectPoint_2(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint_2(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
 {
     if (entries) {
     SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
@@ -7667,7 +7879,7 @@ bool BSTScatterTableKernel_SetAt_BSConnectPoint_2(SetTable* table, SetEntry* ent
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
         memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
@@ -7686,7 +7898,394 @@ bool BSTScatterTableKernel_SetAt_BSConnectPoint_2(SetTable* table, SetEntry* ent
     }
     return false;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSConnectPoint_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint_2
+
+// @f4 0x141d6c0b0
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint_2 {
+extern "C" {
+void __fastcall BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t val, uint32_t seed);
+bool __fastcall BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint(void* self, void* entries, uint32_t hash, const void* key, const void* val, void* functor);
+void __fastcall BSTScatterTableBase_Rehash_BSFlattenedBoneRef(void* self);
+}
+
+struct ScatterBaseNode {
+    uint8_t pad00[0x2018];
+    void* entries;
+
+    // src: PC_PDB_2019 0x141d6c0b0
+    bool SetAtImpl(const uint64_t* key, const void* val);
+};
+
+bool ScatterBaseNode::SetAtImpl(const uint64_t* key, const void* val) {
+    uint32_t hash;
+    uint8_t functor;
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    uint32_t h = hash;
+    bool ok = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint(this, entries, h, key, val, &functor);
+    while (!ok) {
+        BSTScatterTableBase_Rehash_BSFlattenedBoneRef(this);
+        ok = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint(this, entries, h, key, val, &functor);
+    }
+    return ok;
+}
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint_2
+
+// @f4 0x141d6c1e0
+namespace ns_BSTArray_SetSize_BSConnectPoint {
+extern "C" {
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern char MemoryManager_Instance_cbuffer[];
+void __fastcall MemoryManager_UpdateInitState(char*, uint32_t*);
+void __fastcall MemoryManager_Deallocate(void*, void*, bool);
+void __fastcall BSFixedString_dtor(void*);
+bool __fastcall BSTArrayHeapAllocator_Allocate(void*, uint32_t, uint32_t);
+bool __fastcall BSTArrayHeapAllocator_Reallocate(void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
+void __fastcall BSTArray_DestructItems_BSConnectPoint(void*, uint32_t, uint32_t);
+}
+
+struct RefObj {
+    volatile long refCount;
+};
+
+struct SmartPtr {
+    RefObj* ptr;
+    __forceinline SmartPtr() : ptr(0) {}
+    __forceinline ~SmartPtr() {
+        RefObj* p = ptr;
+        if (p) {
+            if (_InterlockedDecrement(&p->refCount) == 0) {
+                BSFixedString_dtor(reinterpret_cast<char*>(p) + 0x10);
+                BSFixedString_dtor(reinterpret_cast<char*>(p) + 0x8);
+                if (MemoryManager_Instance_uiinitFence != 2) {
+                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                }
+                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, false);
+            }
+        }
+    }
+};
+
+struct SmartPtrHeapAlloc {
+    SmartPtr* data;
+    uint32_t capacity;
+    uint32_t pad;
+};
+
+struct SmartPtrArray : public SmartPtrHeapAlloc {
+    uint32_t size;
+
+    __forceinline void ConstructItems(uint32_t start, uint32_t count) {
+        SmartPtr* p = &data[start];
+        if (count != 0) {
+            size_t i = count;
+            do {
+                new (p) SmartPtr();
+                ++p;
+            } while (--i);
+        }
+    }
+
+    __forceinline void Clear() {
+        if (data) {
+            SmartPtr* p = data;
+            uint32_t count = size;
+            if (count != 0) {
+                size_t i = count;
+                do {
+                    p->~SmartPtr();
+                    ++p;
+                } while (--i);
+            }
+            size = 0;
+        }
+    }
+
+    // src: PC_PDB_2019 0x141d6c1e0
+    bool BSTArray_SetSize_BSConnectPoint(uint32_t newSize);
+};
+
+bool SmartPtrArray::BSTArray_SetSize_BSConnectPoint(uint32_t newSize) {
+    bool ok = true;
+    if (newSize == 0) {
+        Clear();
+    } else if (newSize == size) {
+        ok = true;
+    } else if (newSize > capacity) {
+        if (capacity == 0) {
+            ok = BSTArrayHeapAllocator_Allocate(this, newSize, sizeof(SmartPtr));
+        } else {
+            ok = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, sizeof(SmartPtr));
+        }
+        if (ok) {
+            ConstructItems(size, newSize - size);
+        }
+    } else if (newSize < size) {
+        BSTArray_DestructItems_BSConnectPoint(this, newSize, size - newSize);
+    } else {
+        ConstructItems(size, newSize - size);
+    }
+    if (ok) {
+        size = newSize;
+    }
+    return ok;
+}
+}   // namespace ns_BSTArray_SetSize_BSConnectPoint
+
+// @f4 0x141d6c3c0
+namespace ns_BSTScatterTableDefaultKVStorage_SetValue_NiPointer {
+// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
+class NiRefObject
+{
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();
+
+	long DecRefCount()
+	{
+		long count = _InterlockedDecrement(&m_refCount);
+		if (count == 0) {
+			DeleteThis();
+		}
+		return count;
+	}
+
+	volatile long m_refCount;  // 08
+};
+
+template <class T>
+class NiPointer
+{
+public:
+	void Release()
+	{
+		if (m_object) {
+			m_object->DecRefCount();
+		}
+	}
+
+	T* m_object;
+};
+// The source of the copy: a reference-counted pointer and a 32-bit value.
+struct PointerWithValueSource6c3c0
+{
+	NiPointer<NiRefObject> m_object;  // 00
+	unsigned int           m_value;   // 08
+};
+
+// A reference-counted pointer at +8 and a 32-bit value at +0x10; BSTScatterTableDefaultKVStorage_SetValue_NiPointer copies both from a source, the pointer
+// as a counted assignment written out (new reference taken before the old one is dropped).
+struct PointerWithValue6c3c0
+{
+	void*                  unk00;     // 00
+	NiPointer<NiRefObject> m_object;  // 08
+	unsigned int           m_value;   // 10
+
+	void BSTScatterTableDefaultKVStorage_SetValue_NiPointer(const PointerWithValueSource6c3c0& a_source);
+};
+
+void PointerWithValue6c3c0::BSTScatterTableDefaultKVStorage_SetValue_NiPointer(const PointerWithValueSource6c3c0& a_source)
+{
+	NiRefObject* object = a_source.m_object.m_object;
+	NiRefObject* old = m_object.m_object;
+	if (old != object) {
+		if (object) {
+			_InterlockedIncrement(&object->m_refCount);
+		}
+		m_object.m_object = object;
+		if (old) {
+			old->DecRefCount();
+		}
+	}
+	m_value = a_source.m_value;
+}
+}   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_NiPointer
+
+// @f4 0x141d6c420
+namespace ns_BSTScatterTableEntry_SetValue_NiAVObject {
+// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
+class NiRefObject
+{
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();
+
+	long DecRefCount()
+	{
+		long count = _InterlockedDecrement(&m_refCount);
+		if (count == 0) {
+			DeleteThis();
+		}
+		return count;
+	}
+
+	volatile long m_refCount;  // 08
+};
+
+template <class T>
+class NiPointer
+{
+public:
+	void Release()
+	{
+		if (m_object) {
+			m_object->DecRefCount();
+		}
+	}
+
+	T* m_object;
+};
+// The source of the copy: a reference-counted pointer and a 32-bit value.
+struct PointerWithValueSource6c420
+{
+	NiPointer<NiRefObject> m_object;  // 00
+	unsigned int           m_value;   // 08
+};
+
+// A reference-counted pointer at +8 and a 32-bit value at +0x10; BSTScatterTableEntry_SetValue_NiAVObject copies both from a source, the pointer
+// as a counted assignment written out (new reference taken before the old one is dropped).
+struct PointerWithValue6c420
+{
+	void*                  unk00;     // 00
+	NiPointer<NiRefObject> m_object;  // 08
+	unsigned int           m_value;   // 10
+
+	void BSTScatterTableEntry_SetValue_NiAVObject(const PointerWithValueSource6c420& a_source);
+};
+
+void PointerWithValue6c420::BSTScatterTableEntry_SetValue_NiAVObject(const PointerWithValueSource6c420& a_source)
+{
+	NiRefObject* object = a_source.m_object.m_object;
+	NiRefObject* old = m_object.m_object;
+	if (old != object) {
+		if (object) {
+			_InterlockedIncrement(&object->m_refCount);
+		}
+		m_object.m_object = object;
+		if (old) {
+			old->DecRefCount();
+		}
+	}
+	m_value = a_source.m_value;
+}
+}   // namespace ns_BSTScatterTableEntry_SetValue_NiAVObject
+
+// @f4 0x141d6c480
+namespace ns_BSConnectPoint_ConnectPointName_SuffixEqual {
+struct NamedObject;
+
+// Returns the name stored inside object.
+inline const char* GetName(const NamedObject* object) {
+    return reinterpret_cast<const char*>(object) + 0x80;
+}
+
+// True when either name is empty or both name the same thing, ignoring case.
+bool BSConnectPoint_ConnectPointName_SuffixEqual(const NamedObject* first, const NamedObject* second) {
+    const char* firstName = GetName(first);
+    if (*firstName) {
+        const char* secondName = GetName(second);
+        if (*secondName) {
+            return _stricmp(firstName, secondName) == 0;
+        }
+    }
+    return true;
+}
+}   // namespace ns_BSConnectPoint_ConnectPointName_SuffixEqual
+
+// @f4 0x142af7300
+namespace ns_init_BSConnectPoint_ChildOrigin_TagS {
+class BSFixedString;
+
+extern BSFixedString BSConnectPoint_ChildOrigin_TagS;
+extern BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
+extern int atexit_atonexit(void (*callback)());
+extern void atexit_BSConnectPoint_ChildOrigin_TagS();
+
+// src: The initializer's string literal supplies the name.
+void InitializeChildOriginFixedString()
+{
+    BSFixedString_ctor_char(&BSConnectPoint_ChildOrigin_TagS, "ChildOrigin");
+    atexit_atonexit(atexit_BSConnectPoint_ChildOrigin_TagS);
+}
+}   // namespace ns_init_BSConnectPoint_ChildOrigin_TagS
+
+// @f4 0x142af7330
+namespace ns_init_BSConnectPoint_Children_TagS {
+class BSFixedString;
+
+extern BSFixedString BSConnectPoint_Children_TagS;
+extern BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
+extern int atexit_atonexit(void (*callback)());
+extern void atexit_BSConnectPoint_Children_TagS();
+
+// src: The initializer's string literal supplies the name.
+void InitializeCPTFixedString()
+{
+    BSFixedString_ctor_char(&BSConnectPoint_Children_TagS, "CPT");
+    atexit_atonexit(atexit_BSConnectPoint_Children_TagS);
+}
+}   // namespace ns_init_BSConnectPoint_Children_TagS
+
+// @f4 0x142af7360
+namespace ns_init_BSConnectPoint_Parents_TagS {
+class BSFixedString;
+
+extern BSFixedString BSConnectPoint_Parents_TagS;
+extern BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
+extern int atexit_atonexit(void (*callback)());
+extern void atexit_BSConnectPoint_Parents_TagS();
+
+// src: The initializer's string literal supplies the name.
+void InitializeCPAFixedString()
+{
+    BSFixedString_ctor_char(&BSConnectPoint_Parents_TagS, "CPA");
+    atexit_atonexit(atexit_BSConnectPoint_Parents_TagS);
+}
+}   // namespace ns_init_BSConnectPoint_Parents_TagS
+
+// @f4 0x142af7390
+namespace ns_init_BSConnectPoint_ChildOrigin_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration BSConnectPoint_ChildOrigin_ms_RTTI;
+extern TypeInfo NiExtraData_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the BSConnectPoint::ChildOrigin type by name.  src: STRING "BSConnectPoint::ChildOrigin"
+void init_BSConnectPoint_ChildOrigin_ms_RTTI()
+{
+    NiRTTI_ctor(&BSConnectPoint_ChildOrigin_ms_RTTI, "BSConnectPoint::ChildOrigin", &NiExtraData_ms_RTTI);
+}
+}   // namespace ns_init_BSConnectPoint_ChildOrigin_ms_RTTI
+
+// @f4 0x142af73b0
+namespace ns_init_BSConnectPoint_Children_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration BSConnectPoint_Children_ms_RTTI;
+extern TypeInfo NiExtraData_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the BSConnectPoint::Children type by name.  src: STRING "BSConnectPoint::Children"
+void init_BSConnectPoint_Children_ms_RTTI()
+{
+    NiRTTI_ctor(&BSConnectPoint_Children_ms_RTTI, "BSConnectPoint::Children", &NiExtraData_ms_RTTI);
+}
+}   // namespace ns_init_BSConnectPoint_Children_ms_RTTI
+
+// @f4 0x142af73d0
+namespace ns_init_BSConnectPoint_Parents_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration BSConnectPoint_Parents_ms_RTTI;
+extern TypeInfo NiExtraData_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the BSConnectPoint::Parents type by name.  src: STRING "BSConnectPoint::Parents"
+void init_BSConnectPoint_Parents_ms_RTTI()
+{
+    NiRTTI_ctor(&BSConnectPoint_Parents_ms_RTTI, "BSConnectPoint::Parents", &NiExtraData_ms_RTTI);
+}
+}   // namespace ns_init_BSConnectPoint_Parents_ms_RTTI
 
 // @f4 0x142bff9b0
 namespace ns_atexit_BSConnectPoint_ChildOrigin_TagS {

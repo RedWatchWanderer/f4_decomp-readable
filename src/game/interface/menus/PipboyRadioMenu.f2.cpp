@@ -3,18 +3,18 @@
 
 // @f4 0x140b9b250
 namespace ns_PipboyRadioMenu_ToggleRadioMode {
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct AllocationContextScope {
     int32_t previous;
 
     void Enter(int32_t context) {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
     void Leave() {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -64,8 +64,8 @@ public:
     void StopHolotape(BGSNote* note);
 };
 
-extern PlayerControls* BSTSingletonSDMBase_pinstanceS_85;
-extern PipboyManager* BSTSingletonSDMBase_pinstanceS_76;
+extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
+extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern PlayerCharacter* pPlayer_2;
 
 float BGSAudio_QPipboyRadioMinFrequency();
@@ -92,11 +92,11 @@ void PipboyRadioMenu::ToggleRadioMode()
     scope.Enter(0x42);
 
     if (bRadioModeOn) {
-        BSTSingletonSDMBase_pinstanceS_85->DoAction(kRadioModeOn, ActionInput::kPriorityMedium);
+        BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kRadioModeOn, ActionInput::kPriorityMedium);
     } else {
-        BSTSingletonSDMBase_pinstanceS_85->DoAction(kRadioModeOff, ActionInput::kPriorityMedium);
+        BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kRadioModeOff, ActionInput::kPriorityMedium);
         if (RadioManager::QCurrentPlayerFreq() == RadioManager::QInvalidStation()) {
-            PipboyRadioController& controller = BSTSingletonSDMBase_pinstanceS_76->radioController;
+            PipboyRadioController& controller = BSTSingletonSDMBase_pinstanceS_PipboyManager->radioController;
             float offset = (BGSAudio_QPipboyRadioMaxFrequency() - BGSAudio_QPipboyRadioMinFrequency()) * 0.5f;
             float freq = BGSAudio_QPipboyRadioMinFrequency() + offset;
             controller.SetRadioStation(freq, false);

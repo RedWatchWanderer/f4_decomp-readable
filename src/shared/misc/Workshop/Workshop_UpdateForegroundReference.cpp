@@ -573,10 +573,10 @@ ObjectRefHandle* TESObjectREFR_GetHandle(TESObjectREFR* apThis, ObjectRefHandle*
 extern const float real_43fa0000;
 extern const float fBS2HkScaleSC_Workshop;
 extern const float real_3dcccccd;
-extern float Workshop_UpdateForegroundReference_fcastLen;
-extern unsigned int Workshop_UpdateForegroundReference_local_static_guard;
-extern COL_LAYER Workshop_UpdateForegroundReference_enavCutLayer;
-extern unsigned __int64 Workshop_UpdateForegroundReference_ulCastCollisionSC;
+extern float Workshop_UpdateForegroundReference_fcastLen_FindMagnetismRefrenceAlongLook;
+extern unsigned int Workshop_UpdateForegroundReference_local_static_guard_FindMagnetismRefrenceAlongLook;
+extern COL_LAYER Workshop_UpdateForegroundReference_enavCutLayer_FindMagnetismRefrenceAlongLook;
+extern unsigned __int64 Workshop_UpdateForegroundReference_ulCastCollisionSC_FindMagnetismRefrenceAlongLook;
 
 namespace Workshop
 {
@@ -615,12 +615,12 @@ namespace Workshop
             return;
         }
 
-        if ((Workshop_UpdateForegroundReference_local_static_guard & 1u) == 0)
+        if ((Workshop_UpdateForegroundReference_local_static_guard_FindMagnetismRefrenceAlongLook & 1u) == 0)
         {
-            Workshop_UpdateForegroundReference_fcastLen = arFinder.QCastDistance();
-            Workshop_UpdateForegroundReference_local_static_guard |= 1u;
+            Workshop_UpdateForegroundReference_fcastLen_FindMagnetismRefrenceAlongLook = arFinder.QCastDistance();
+            Workshop_UpdateForegroundReference_local_static_guard_FindMagnetismRefrenceAlongLook |= 1u;
         }
-        float fCastDist = Workshop_UpdateForegroundReference_fcastLen;
+        float fCastDist = Workshop_UpdateForegroundReference_fcastLen_FindMagnetismRefrenceAlongLook;
 
         hkVector4f startPos;
         startPos(0) = arContext.LookPos.x * fBS2HkScaleSC_Workshop;
@@ -647,18 +647,18 @@ namespace Workshop
         hknpClosestUniqueBodyIdHitCollector collector(startPos);
         hknpShapeCastQuery query(*pSphere, startPos, endPos);
 
-        if (Workshop_UpdateForegroundReference_enavCutLayer == L_UNIDENTIFIED)
+        if (Workshop_UpdateForegroundReference_enavCutLayer_FindMagnetismRefrenceAlongLook == L_UNIDENTIFIED)
         {
-            GetNavcutCollisionLayer(Workshop_UpdateForegroundReference_enavCutLayer);
+            GetNavcutCollisionLayer(Workshop_UpdateForegroundReference_enavCutLayer_FindMagnetismRefrenceAlongLook);
         }
 
-        if ((Workshop_UpdateForegroundReference_local_static_guard & 2u) == 0)
+        if ((Workshop_UpdateForegroundReference_local_static_guard_FindMagnetismRefrenceAlongLook & 2u) == 0)
         {
-            Workshop_UpdateForegroundReference_local_static_guard |= 2u;
-            Workshop_UpdateForegroundReference_ulCastCollisionSC = ~((1ull << Workshop_UpdateForegroundReference_enavCutLayer) | (1ull << L_ACTORZONE));
+            Workshop_UpdateForegroundReference_local_static_guard_FindMagnetismRefrenceAlongLook |= 2u;
+            Workshop_UpdateForegroundReference_ulCastCollisionSC_FindMagnetismRefrenceAlongLook = ~((1ull << Workshop_UpdateForegroundReference_enavCutLayer_FindMagnetismRefrenceAlongLook) | (1ull << L_ACTORZONE));
         }
 
-        hknpBSCustomCollisionFilter filter(Workshop_UpdateForegroundReference_ulCastCollisionSC);
+        hknpBSCustomCollisionFilter filter(Workshop_UpdateForegroundReference_ulCastCollisionSC_FindMagnetismRefrenceAlongLook);
         query.m_filterData.m_collisionFilterInfo = 0x60000u;
         filter.SetupQueryForCustomFilter(query);
 

@@ -1,4 +1,5 @@
 // Functions of bsmain/BSMasterParticleSystem in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiObject.h"
@@ -29,12 +30,12 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -59,6 +60,78 @@ NiObject* BSMasterParticleSystem::CreateObject()
     return 0;
 }
 }   // namespace ns_BSMasterParticleSystem_CreateObject
+
+// @f4 0x141cfa070
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSMasterParticleSystem_ctor {
+// The shared header's own switch: it declares the array base's and the heap allocator's constructors, which the
+// game's code calls.
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x141cfa070 (function name)
+// src: PDB 1.10.155 (class, member and parameter names, the class constants, layouts)
+
+template <class T>
+class NiPointer;
+class NiAVObject;
+class NiParticles;
+
+// src: PDB 1.10.155 (the array over the shared BSTArray.h base types and its default constructor)
+template <class T, class BlockAllocator>
+class BSTArray : protected BlockAllocator, public BSTArrayBase
+{
+public:
+    BSTArray() {}
+};
+
+// src: PDB 1.10.155 (the constructor and its parameter, the virtual destructor); a private stand-in until include/
+// has it
+class NiNode
+{
+public:
+    NiNode(unsigned int uiNumChildren);
+    virtual ~NiNode();
+
+private:
+    uint8_t unknown008[0x138];
+};
+
+// src: PDB 1.10.155 (members, constants, the constructor and the virtual destructor); a private stand-in until
+// include/ has it
+class BSMasterParticleSystem : public NiNode
+{
+public:
+    static const unsigned short MAX_ACTIVE_EMITTER_COUNT_DEFAULT = 20;
+    static const unsigned int INVALID_INDEX = 0xFFFFFFFF;
+
+    BSMasterParticleSystem();
+    virtual ~BSMasterParticleSystem();
+
+private:
+    BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> lEmitterObjList;
+    BSTArray<NiParticles*, BSTArrayHeapAllocator> ChildParticles;
+    unsigned int uiIndex;
+    float fMasterPSysTime;
+    unsigned short usActiveEmitterObjCount;
+    unsigned short usMaxEmitterObj;
+    unsigned short usMaxParticlesPerFrame;
+    bool bDestroyWhenNotInUse;
+};
+
+// A master particle system with no children, empty emitter and particle lists, no index yet, its clock at zero and
+// the default emitter limit.
+BSMasterParticleSystem::BSMasterParticleSystem()
+    : NiNode(0),
+      uiIndex(INVALID_INDEX),
+      fMasterPSysTime(0.0f),
+      usActiveEmitterObjCount(0),
+      usMaxEmitterObj(MAX_ACTIVE_EMITTER_COUNT_DEFAULT),
+      usMaxParticlesPerFrame(0),
+      bDestroyWhenNotInUse(false)
+{
+}
+}   // namespace ns_BSMasterParticleSystem_ctor
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x141cfa180
 namespace ns_BSMasterParticleSystem_UpdateDownwardPass {
@@ -134,12 +207,12 @@ public:
 };
 
 // The memory context of the current thread; scopes set it while they run.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope {
 public:
-    explicit MemoryContextScope(uint32_t auiContext) : uiPreviousContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPreviousContext; }
+    explicit MemoryContextScope(uint32_t auiContext) : uiPreviousContext(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPreviousContext; }
 
 private:
     uint32_t uiPreviousContext;
@@ -149,7 +222,7 @@ private:
 struct EmitterObjectExpired {
 };
 
-void BSTArray_ConditionalRemove_lambda_48f64aaa_bool(BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>* apArray, const EmitterObjectExpired& arCondition,
+void BSTArray_ConditionalRemove_NiAVObject(BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>* apArray, const EmitterObjectExpired& arCondition,
                    bool abPreserveOrder);
 
 template <class T>
@@ -178,7 +251,7 @@ protected:
 void BSMasterParticleSystem::UpdateDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags) {
     MemoryContextScope kContext(62);
     EmitterObjectExpired kCondition;
-    BSTArray_ConditionalRemove_lambda_48f64aaa_bool(&lEmitterObjList, kCondition, true);
+    BSTArray_ConditionalRemove_NiAVObject(&lEmitterObjList, kCondition, true);
 
     usActiveEmitterObjCount = NiMin<unsigned short>(static_cast<unsigned short>(lEmitterObjList.GetSize()), usMaxEmitterObj);
 

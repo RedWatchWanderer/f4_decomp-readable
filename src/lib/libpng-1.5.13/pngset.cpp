@@ -97,9 +97,9 @@ struct Object
     int m34; // +0x34
 };
 
-void png_warning_2(void*, const char*, int);
+void png_warning(void*, const char*, int);
 
-void png_set_gAMA_fixed_2(void* apArg1, Object* apArg2, int apArg3, Tag)
+void png_set_gAMA_fixed(void* apArg1, Object* apArg2, int apArg3, Tag)
 {
     if (apArg1 != 0 && apArg2 != 0)
     {
@@ -109,14 +109,14 @@ void png_set_gAMA_fixed_2(void* apArg1, Object* apArg2, int apArg3, Tag)
             apArg2->m8 |= 1;
             return;
         }
-        png_warning_2(apArg1, "Out of range gamma value ignored", apArg3);
+        png_warning(apArg1, "Out of range gamma value ignored", apArg3);
     }
 }
 }   // namespace ns_png_set_gAMA_fixed
 
 // @f4 0x142467290
 namespace ns_png_set_oFFs {
-void png_set_oFFs_2(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+void png_set_oFFs(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
 {
     if (arg1 == 0) {
         return;
@@ -194,9 +194,9 @@ struct Arg1
 	unsigned char u38;
 };
 
-void png_set_cHRM_fixed_2(unsigned __int64, Arg1*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
+void png_set_cHRM_fixed(unsigned __int64, Arg1*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
 
-void png_set_sRGB_gAMA_and_cHRM_2(unsigned __int64 auiArg0, Arg1* apArg1, unsigned char auiArg2)
+void png_set_sRGB_gAMA_and_cHRM(unsigned __int64 auiArg0, Arg1* apArg1, unsigned char auiArg2)
 {
 	if (auiArg0)
 	{
@@ -205,7 +205,7 @@ void png_set_sRGB_gAMA_and_cHRM_2(unsigned __int64 auiArg0, Arg1* apArg1, unsign
 	apArg1->u8 = apArg1->u8 | 0x801;
 	apArg1->u38 = (unsigned char)auiArg2;
 	apArg1->u34 = 0xb18f;
-	png_set_cHRM_fixed_2(auiArg0, apArg1, 0x7a26, 0x8084, 0xfa00, 0x80e8, 0x7530, 0xea60, 0x3a98, 0x1770);
+	png_set_cHRM_fixed(auiArg0, apArg1, 0x7a26, 0x8084, 0xfa00, 0x80e8, 0x7530, 0xea60, 0x3a98, 0x1770);
 	}
 	}
 }
@@ -219,8 +219,8 @@ struct Tag {};
 
 // src: PC_PDB_2019 0x142467df0 (declaration types; members are read and written at byte offsets)
 
-extern uint8_t string_2657[];
-void png_warning_2(uint8_t*, uint8_t*);
+extern uint8_t str_Ignoring_invalid_time_value[];
+void png_warning(uint8_t*, uint8_t*);
 
 void png_set_tIME(uint8_t* a0, uint8_t* a1, uint8_t* a2, Tag)
 {
@@ -240,31 +240,31 @@ void png_set_tIME(uint8_t* a0, uint8_t* a1, uint8_t* a2, Tag)
                                             *(uint64_t*)(a1 + 0x50) = t0;
                                             return;
                                         } else {
-                                            png_warning_2(a0, string_2657);
+                                            png_warning(a0, str_Ignoring_invalid_time_value);
                                             return;
                                         }
                                     } else {
-                                        png_warning_2(a0, string_2657);
+                                        png_warning(a0, str_Ignoring_invalid_time_value);
                                         return;
                                     }
                                 } else {
-                                    png_warning_2(a0, string_2657);
+                                    png_warning(a0, str_Ignoring_invalid_time_value);
                                     return;
                                 }
                             } else {
-                                png_warning_2(a0, string_2657);
+                                png_warning(a0, str_Ignoring_invalid_time_value);
                                 return;
                             }
                         } else {
-                            png_warning_2(a0, string_2657);
+                            png_warning(a0, str_Ignoring_invalid_time_value);
                             return;
                         }
                     } else {
-                        png_warning_2(a0, string_2657);
+                        png_warning(a0, str_Ignoring_invalid_time_value);
                         return;
                     }
                 } else {
-                    png_warning_2(a0, string_2657);
+                    png_warning(a0, str_Ignoring_invalid_time_value);
                     return;
                 }
             } else {
@@ -281,7 +281,7 @@ void png_set_tIME(uint8_t* a0, uint8_t* a1, uint8_t* a2, Tag)
 
 // @f4 0x1424684b0
 namespace ns_png_set_rows {
-uint64_t png_free_data_2(uint64_t, uint64_t, uint32_t, uint32_t);
+uint64_t png_free_data(uint64_t, uint64_t, uint32_t, uint32_t);
 
 void png_set_rows(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
@@ -290,7 +290,7 @@ void png_set_rows(uint64_t arg1, uint64_t arg2, uint64_t arg3)
             const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arg2 + 0x130);
             if (!(value261 == 0)) {
                 if (!(value261 == arg3)) {
-                    png_free_data_2(arg1, arg2, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x40), 0);
+                    png_free_data(arg1, arg2, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x40), 0);
                 }
             }
             *reinterpret_cast<uint64_t*>(arg2 + 0x130) = arg3;
@@ -304,15 +304,15 @@ void png_set_rows(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 
 // @f4 0x142468510
 namespace ns_png_set_compression_buffer_size {
-// png_set_compression_buffer_size_2: png_set_compression_buffer_size (libpng): replaces the compression buffer,
+// png_set_compression_buffer_size: png_set_compression_buffer_size (libpng): replaces the compression buffer,
 // clamping the size to 0xFFFFFFFF with a warning, and resets the output stream state.
 // src: libpng (string "Attempt to set buffer size beyond max ignored")
 
 struct png_struct_def;
 
-void png_free_2(png_struct_def* a_png, void* a_ptr);
-void* png_malloc_2(png_struct_def* a_png, unsigned long long a_size);
-void png_warning_2(png_struct_def* a_png, const char* a_message);
+void png_free(png_struct_def* a_png, void* a_ptr);
+void* png_malloc(png_struct_def* a_png, unsigned long long a_size);
+void png_warning(png_struct_def* a_png, const char* a_message);
 
 struct png_struct_def
 {
@@ -326,20 +326,20 @@ struct png_struct_def
     unsigned int zbuf_size;
 };
 
-void png_set_compression_buffer_size_2(png_struct_def* a_png, unsigned long long a_size)
+void png_set_compression_buffer_size(png_struct_def* a_png, unsigned long long a_size)
 {
     if (a_png == 0) {
         return;
     }
-    png_free_2(a_png, a_png->zbuf);
+    png_free(a_png, a_png->zbuf);
     if (a_size > 0xffffffff) {
-        png_warning_2(a_png, "Attempt to set buffer size beyond max ignored");
+        png_warning(a_png, "Attempt to set buffer size beyond max ignored");
         a_png->zbuf_size = 0xffffffff;
         a_size = 0xffffffff;
     } else {
         a_png->zbuf_size = static_cast<unsigned int>(a_size);
     }
-    a_png->zbuf = static_cast<unsigned char*>(png_malloc_2(a_png, a_size));
+    a_png->zbuf = static_cast<unsigned char*>(png_malloc(a_png, a_size));
     a_png->next_out = a_png->zbuf;
     a_png->avail_out = 0;
     a_png->avail_in = 0;
@@ -348,18 +348,18 @@ void png_set_compression_buffer_size_2(png_struct_def* a_png, unsigned long long
 
 // @f4 0x142468630
 namespace ns_png_set_text {
-extern "C" void png_error_2(void* self, const char* message);
-extern "C" int  png_set_text_2_2(void* self, void* a, void* b, uint32_t c);
+extern "C" void png_error(void* self, const char* message);
+extern "C" int  png_set_text_2(void* self, void* a, void* b, uint32_t c);
 
 // src: reasoned name
 struct Self;
 
 // src: reasoned name — reports when the store failed.
-void png_set_text_3(Self* self, void* a, void* b, uint32_t c)
+void png_set_text(Self* self, void* a, void* b, uint32_t c)
 {
-    if (png_set_text_2_2(self, a, b, c))
+    if (png_set_text_2(self, a, b, c))
     {
-        png_error_2(self, "Insufficient memory to store text");
+        png_error(self, "Insufficient memory to store text");
         __debugbreak();
     }
 }

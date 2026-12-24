@@ -72,7 +72,7 @@ bool NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator_IsEqual(NiObject* 
 }   // namespace ns_NiBSplinePoint3Interpolator_IsEqual
 
 // @f4 0x141c38fa0
-namespace ns_NiBSplinePoint3Interpolator_Update_float_NiObjectNET_NiPoint3 {
+namespace ns_NiBSplinePoint3Interpolator_Update_NiPoint3 {
 struct Point {float x,y,z;Point& operator=(const Point& p){x=p.x;y=p.y;z=p.z;return *this;}};
 struct Spline {
     void NiBSplineData_GetValueDegree3(float time,Point* output,int dimension,void* data,unsigned int start);
@@ -89,9 +89,9 @@ struct Interpolator {
     unsigned int startIndex;
 
 
-    bool NiBSplinePoint3Interpolator_Update_float_NiObjectNET_NiPoint3(float time,void* object,Point* output);
+    bool NiBSplinePoint3Interpolator_Update_NiPoint3(float time,void* object,Point* output);
 };
-bool Interpolator::NiBSplinePoint3Interpolator_Update_float_NiObjectNET_NiPoint3(float time,void*,Point* output)
+bool Interpolator::NiBSplinePoint3Interpolator_Update_NiPoint3(float time,void*,Point* output)
 {
     if(lastTime==time){*output=cached;return true;}
     if(startIndex!=0xffff) {
@@ -107,4 +107,4 @@ bool Interpolator::NiBSplinePoint3Interpolator_Update_float_NiObjectNET_NiPoint3
     lastTime=time;
     return true;
 }
-}   // namespace ns_NiBSplinePoint3Interpolator_Update_float_NiObjectNET_NiPoint3
+}   // namespace ns_NiBSplinePoint3Interpolator_Update_NiPoint3

@@ -2,7 +2,7 @@
 
 void png_warning(void *png_ptr, const char *message);
 void png_write_chunk_header(void *png_ptr, unsigned int name, unsigned int length);
-void png_write_data_2(void *png_ptr, const unsigned char *data, size_t length);
+void png_write_data(void *png_ptr, const unsigned char *data, size_t length);
 void png_calculate_crc(void *png_ptr, const unsigned char *data, unsigned int length);
 
 struct png_time
@@ -53,7 +53,7 @@ void png_write_tIME(png_structp png_ptr, const struct png_time *mod_time)
         return;
 
     png_write_chunk_header(png_ptr, 0x74494d45U, 7);
-    png_write_data_2(png_ptr, buf, 7);
+    png_write_data(png_ptr, buf, 7);
     png_calculate_crc(png_ptr, buf, 7);
 
     png_ptr->io_state = 0x82;
@@ -62,5 +62,5 @@ void png_write_tIME(png_structp png_ptr, const struct png_time *mod_time)
     crc_buf[1] = (unsigned char)(crc >> 16);
     crc_buf[2] = (unsigned char)(crc >> 8);
     crc_buf[3] = (unsigned char)crc;
-    png_write_data_2(png_ptr, crc_buf, 4);
+    png_write_data(png_ptr, crc_buf, 4);
 }

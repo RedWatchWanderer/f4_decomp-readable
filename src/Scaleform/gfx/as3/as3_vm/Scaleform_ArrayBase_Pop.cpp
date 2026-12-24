@@ -46,7 +46,7 @@ struct ASStringNode {
     unsigned int RefCount; // +0x18
 };
 
-struct RefCountBaseGC_1420be580 {
+struct RefCountBaseGC {
     char pad00[0x20];
     unsigned int RefCount; // +0x20
 
@@ -102,13 +102,13 @@ public:
         case 14:
         case 15:
             if (value.V1) {
-                static_cast<RefCountBaseGC_1420be580*>(value.V1)->AddRef();
+                static_cast<RefCountBaseGC*>(value.V1)->AddRef();
             }
             break;
         case 16:
         case 17:
             if (value.V2) {
-                static_cast<RefCountBaseGC_1420be580*>(value.V2)->AddRef();
+                static_cast<RefCountBaseGC*>(value.V2)->AddRef();
             }
             break;
         default:
@@ -120,10 +120,10 @@ public:
 }
 }
 
-typedef ArrayDataBase<GFx::AS3::Value, AllocatorDH<GFx::AS3::Value, 2>, ArrayDefaultPolicy> ValueArray_1420be580;
+typedef ArrayDataBase<GFx::AS3::Value, AllocatorDH<GFx::AS3::Value, 2>, ArrayDefaultPolicy> ValueArray;
 
 template<>
-GFx::AS3::Value ValueArray_1420be580::Pop() {
+GFx::AS3::Value ValueArray::Pop() {
     GFx::AS3::Value r(Data[Size - 1]);
     Resize(Size - 1);
     return r;

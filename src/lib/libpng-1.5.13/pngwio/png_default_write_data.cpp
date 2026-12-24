@@ -10,16 +10,16 @@ struct png_struct {
 };
 
 // png_error: reports the message and does not return.
-void png_error_2(png_struct* png_ptr, const char* error_message);
+void png_error(png_struct* png_ptr, const char* error_message);
 
 // png_default_write_data: writes through the stdio FILE kept in io_ptr.
-void png_default_write_data_2(png_struct* png_ptr, unsigned char* data, size_t length) {
+void png_default_write_data(png_struct* png_ptr, unsigned char* data, size_t length) {
     if (png_ptr == 0) {
         return;
     }
     size_t check = fwrite(data, 1, length, static_cast<FILE*>(png_ptr->io_ptr));
     if (check != length) {
-        png_error_2(png_ptr, "Write Error");
+        png_error(png_ptr, "Write Error");
         __debugbreak();
     }
 }

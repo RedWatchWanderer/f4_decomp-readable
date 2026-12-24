@@ -300,9 +300,9 @@ public:
     static void CalculateAnticipatedLocation(TESObjectREFR* apRef, float afTime, NiPoint3& arLocation);
 };
 
-extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_5;
+extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Capsule;
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
-extern NiPoint3 NiPoint3_ZERO_2;   // NiPoint3::ZERO
+extern NiPoint3 NiPoint3_ZERO;   // NiPoint3::ZERO
 
 namespace CombatMathUtilities
 {
@@ -319,11 +319,11 @@ namespace CombatMathUtilities
     {
     public:
         SweptShape()
-            : usFlags0(0), ucType0(CombatMathUtilities_ShapeT_uiShapeType_5), ucPad3(0), usFlags4(0), ucType4(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), ucPad7(0), uiData20(0), uiData24(0)
+            : usFlags0(0), ucType0(CombatMathUtilities_ShapeT_uiShapeType_Capsule), ucPad3(0), usFlags4(0), ucType4(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), ucPad7(0), uiData20(0), uiData24(0)
         {
-            kStart = NiPoint3_ZERO_2;
-            kEnd = NiPoint3_ZERO_2;
-            kMovement = NiPoint3_ZERO_2;
+            kStart = NiPoint3_ZERO;
+            kEnd = NiPoint3_ZERO;
+            kMovement = NiPoint3_ZERO;
         }
 
         unsigned short usFlags0;   // 0x00
@@ -396,8 +396,8 @@ public:
 class lambda_9c04280e47993e33d810220192b6c744
 {
 public:
-    BSContainer::ForEachResult lambda_9c04280e_operator_call(unsigned int auiIndex, const NiPointer<CombatThreat>& arspThreat) const;   // operator()
-    BSContainer::ForEachResult operator()(unsigned int auiIndex, const NiPointer<CombatThreat>& arspThreat) const { return lambda_9c04280e_operator_call(auiIndex, arspThreat); }
+    BSContainer::ForEachResult CombatThreatMap_lambda_9c04280e_operator_call(unsigned int auiIndex, const NiPointer<CombatThreat>& arspThreat) const;   // operator()
+    BSContainer::ForEachResult operator()(unsigned int auiIndex, const NiPointer<CombatThreat>& arspThreat) const { return CombatThreatMap_lambda_9c04280e_operator_call(auiIndex, arspThreat); }
 
     const CombatThreat* const& rpIgnoredThreat;
     Actor* const& rpActor;

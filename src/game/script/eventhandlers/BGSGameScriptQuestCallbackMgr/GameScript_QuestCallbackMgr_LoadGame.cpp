@@ -124,7 +124,7 @@ public:
     }
 };
 
-extern char BSTScatterTableKernel_deadbeef_295[];
+extern char BSTScatterTableKernel_deadbeef_WaitingOnQuestStageItemScripts[];
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -230,16 +230,16 @@ public:
     Entry* sentinel;
 };
 
-void BSTScatterTableBase_KillTable_BGSGameScriptQuestCallbackMgr_2(void* apTable, void (*apCallback)(const unsigned int&, const void*), bool abRelease);
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptQuestCallbackMgr_2(const unsigned int&, const void*);
+void BSTScatterTableBase_KillTable_WaitingOnQuestStageItemScripts(void* apTable, void (*apCallback)(const unsigned int&, const void*), bool abRelease);
+void BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStageItemScripts(const unsigned int&, const void*);
 
 template <class Traits>
 class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::AllocatorType {
 public:
     typedef BSTScatterTableKernel<Traits> Kernel;
 
-    BSTScatterTableBase() : Kernel(reinterpret_cast<typename Kernel::Entry*>(BSTScatterTableKernel_deadbeef_295)) { this->entries = 0; }
-    ~BSTScatterTableBase() { BSTScatterTableBase_KillTable_BGSGameScriptQuestCallbackMgr_2(this, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptQuestCallbackMgr_2, true); }
+    BSTScatterTableBase() : Kernel(reinterpret_cast<typename Kernel::Entry*>(BSTScatterTableKernel_deadbeef_WaitingOnQuestStageItemScripts)) { this->entries = 0; }
+    ~BSTScatterTableBase() { BSTScatterTableBase_KillTable_WaitingOnQuestStageItemScripts(this, BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStageItemScripts, true); }
 
     __forceinline static unsigned int HashKey(const typename Kernel::Key& key)
     {

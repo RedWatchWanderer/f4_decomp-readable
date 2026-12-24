@@ -110,19 +110,19 @@ enum MEM_CONTEXT : int
     kRotAccumTransfInterpolator = 0x74
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:
@@ -241,7 +241,7 @@ void BSRotAccumTransfInterpolator_CopyMembers(Object* apThis, Arg1* apArg1)
 }   // namespace ns_BSRotAccumTransfInterpolator_CopyMembers
 
 // @f4 0x141c49550
-namespace ns_BSRotAccumTransfInterpolator_ctor_void {
+namespace ns_BSRotAccumTransfInterpolator_ctor {
 struct Object;
 
 struct Object
@@ -261,7 +261,7 @@ extern unsigned int NiQuaternion_IDENTITY_m_fZ;
 extern void* BSRotAccumTransfInterpolator_vftable[];
 void NiTransformInterpolator_ctor_NiTransformData(Object*, unsigned int);
 
-Object* BSRotAccumTransfInterpolator_ctor_void(Object* apThis)
+Object* BSRotAccumTransfInterpolator_ctor(Object* apThis)
 {
 	NiTransformInterpolator_ctor_NiTransformData(apThis, 0);
 	apThis->pVtable = BSRotAccumTransfInterpolator_vftable;
@@ -271,7 +271,7 @@ Object* BSRotAccumTransfInterpolator_ctor_void(Object* apThis)
 	apThis->u54 = NiQuaternion_IDENTITY_m_fZ;
 	return apThis;
 }
-}   // namespace ns_BSRotAccumTransfInterpolator_ctor_void
+}   // namespace ns_BSRotAccumTransfInterpolator_ctor
 
 // @f4 0x141c495a0
 namespace ns_BSRotAccumTransfInterpolator_ctor_NiTransformInterpolator {
@@ -480,59 +480,59 @@ const NiRTTI* BSRotAccumTransfInterpolator::GetRTTI() const
 }   // namespace ns_BSRotAccumTransfInterpolator_GetRTTI
 
 // @f4 0x141c49a50
-namespace ns_BSRotAccumTransfInterpolator_Update_float_NiObjectNET_float {
-void NiInterpolator_Update_float_NiObjectNET_float();
+namespace ns_BSRotAccumTransfInterpolator_Update {
+void NiInterpolator_Update();
 
-void BSRotAccumTransfInterpolator_Update_float_NiObjectNET_float(void)
+void BSRotAccumTransfInterpolator_Update(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_float();
+    NiInterpolator_Update();
     return;
 }
-}   // namespace ns_BSRotAccumTransfInterpolator_Update_float_NiObjectNET_float
+}   // namespace ns_BSRotAccumTransfInterpolator_Update
 
 // @f4 0x141c49a60
-namespace ns_BSRotAccumTransfInterpolator_Update_float_NiObjectNET_NiColorA {
-void NiInterpolator_Update_float_NiObjectNET_NiColorA();
+namespace ns_BSRotAccumTransfInterpolator_Update_NiColorA {
+void NiInterpolator_Update_NiColorA();
 
-void BSRotAccumTransfInterpolator_Update_float_NiObjectNET_NiColorA(void)
+void BSRotAccumTransfInterpolator_Update_NiColorA(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiColorA();
+    NiInterpolator_Update_NiColorA();
     return;
 }
-}   // namespace ns_BSRotAccumTransfInterpolator_Update_float_NiObjectNET_NiColorA
+}   // namespace ns_BSRotAccumTransfInterpolator_Update_NiColorA
 
 // @f4 0x141c49a70
-namespace ns_BSRotAccumTransfInterpolator_Update_float_NiObjectNET_NiPoint3 {
-void NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+namespace ns_BSRotAccumTransfInterpolator_Update_NiPoint3 {
+void NiInterpolator_Update_NiPoint3();
 
-void BSRotAccumTransfInterpolator_Update_float_NiObjectNET_NiPoint3(void)
+void BSRotAccumTransfInterpolator_Update_NiPoint3(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+    NiInterpolator_Update_NiPoint3();
     return;
 }
-}   // namespace ns_BSRotAccumTransfInterpolator_Update_float_NiObjectNET_NiPoint3
+}   // namespace ns_BSRotAccumTransfInterpolator_Update_NiPoint3
 
 // @f4 0x141c49a80
-namespace ns_BSRotAccumTransfInterpolator_Update_float_NiObjectNET_NiQuaternion {
-void NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+namespace ns_BSRotAccumTransfInterpolator_Update_NiQuaternion {
+void NiInterpolator_Update_NiQuaternion();
 
-void BSRotAccumTransfInterpolator_Update_float_NiObjectNET_NiQuaternion(void)
+void BSRotAccumTransfInterpolator_Update_NiQuaternion(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+    NiInterpolator_Update_NiQuaternion();
     return;
 }
-}   // namespace ns_BSRotAccumTransfInterpolator_Update_float_NiObjectNET_NiQuaternion
+}   // namespace ns_BSRotAccumTransfInterpolator_Update_NiQuaternion
 
 // @f4 0x141c49a90
-namespace ns_BSRotAccumTransfInterpolator_Update_float_NiObjectNET_bool {
-void NiInterpolator_Update_float_NiObjectNET_bool();
+namespace ns_BSRotAccumTransfInterpolator_Update_bool {
+void NiInterpolator_Update_bool();
 
-void BSRotAccumTransfInterpolator_Update_float_NiObjectNET_bool(void)
+void BSRotAccumTransfInterpolator_Update_bool(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_bool();
+    NiInterpolator_Update_bool();
     return;
 }
-}   // namespace ns_BSRotAccumTransfInterpolator_Update_float_NiObjectNET_bool
+}   // namespace ns_BSRotAccumTransfInterpolator_Update_bool
 
 // @f4 0x142af1dd0
 namespace ns_init_BSRotAccumTransfInterpolator_ms_RTTI {

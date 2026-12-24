@@ -1,4 +1,7 @@
 // Functions of bshavok/BSConnectPoint in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <math.h>
 #include "MemoryManager.h"
@@ -11,9 +14,13 @@
 #include <new>
 #include <stdlib.h>
 #include <string.h>
+#include "BSIntrusiveRefCounted.h"
+#include "NiExtraData.h"
+#include "NiRefObject.h"
+#include "BSScrapArray.h"
 
 // @f4 0x141d66b40
-namespace ns_BSConnectPoint_Parent_ctor_void {
+namespace ns_BSConnectPoint_Parent_ctor {
 class BSFixedString
 {
 public:
@@ -39,7 +46,7 @@ public:
     float x, y, z;
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2;      // NiPoint3::ZERO
+extern const NiPoint3 NiPoint3_ZERO;      // NiPoint3::ZERO
 
 class NiQuaternion
 {
@@ -65,296 +72,10 @@ namespace BSConnectPoint
 }
 
 // src: PC_PDB_2019 0x141d66b40
-BSConnectPoint::Parent::Parent() : Rot(NiQuaternion_IDENTITY), Pos(NiPoint3_ZERO_2), fScale(1.0f)
+BSConnectPoint::Parent::Parent() : Rot(NiQuaternion_IDENTITY), Pos(NiPoint3_ZERO), fScale(1.0f)
 {
 }
-}   // namespace ns_BSConnectPoint_Parent_ctor_void
-
-// @f4 0x141d66e10
-namespace ns_BSConnectPoint_Parent_FindOrCreateNode {
-// BSFixedString::BSFixedString()
-void BSFixedString_ctor_void(BSFixedString* apThis);
-// BSFixedString::~BSFixedString()
-void BSFixedString_dtor(BSFixedString* apThis);
-
-// A function-local string: built empty, released at scope exit.
-class BSFixedStringLocal : public BSFixedString
-{
-public:
-    BSFixedStringLocal() { BSFixedString_ctor_void(this); }
-    ~BSFixedStringLocal() { BSFixedString_dtor(this); }
-};
-
-template <class T>
-inline T NiAbs(T a)
-{
-    return a < 0 ? -a : a;
-}
-
-class NiPoint4
-{
-public:
-    NiPoint4& operator=(const NiPoint4& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        w = arPoint.w;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-class NiMatrix3
-{
-public:
-    NiPoint4 entry[3];
-    NiMatrix3& operator=(const NiMatrix3& arOther)
-    {
-        entry[0] = arOther.entry[0];
-        entry[1] = arOther.entry[1];
-        entry[2] = arOther.entry[2];
-        return *this;
-    }
-};
-
-class NiTransform
-{
-public:
-    NiTransform operator*(const NiTransform& arOther) const;
-    NiTransform& operator=(const NiTransform& arOther)
-    {
-        m_Rotate = arOther.m_Rotate;
-        m_fScale = arOther.m_fScale;
-        m_Translate.x = arOther.m_Translate.x;
-        m_Translate.y = arOther.m_Translate.y;
-        m_Translate.z = arOther.m_Translate.z;
-        return *this;
-    }
-
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-
-class NiQuaternion
-{
-public:
-    void ToRotation(NiMatrix3& arMatrix) const;
-
-    float w;
-    float x;
-    float y;
-    float z;
-};
-
-class NiBound
-{
-public:
-    NiPoint3 center;      // name is a guess
-    float fRadius;        // name is a guess
-};
-
-class NiCamera;
-
-class NiUpdateData
-{
-public:
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
-
-class NiNode;
-
-class NiAVObject
-{
-public:
-    // Slots 0x00-0x10 are not used here.
-    virtual void UnknownVirtual00();
-    virtual void UnknownVirtual08();
-    virtual void UnknownVirtual10();
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    // Slots 0x28-0x178 are not used here.
-    virtual void UnknownVirtual28();
-    virtual void UnknownVirtual30();
-    virtual void UnknownVirtual38();
-    virtual void UnknownVirtual40();
-    virtual void UnknownVirtual48();
-    virtual void UnknownVirtual50();
-    virtual void UnknownVirtual58();
-    virtual void UnknownVirtual60();
-    virtual void UnknownVirtual68();
-    virtual void UnknownVirtual70();
-    virtual void UnknownVirtual78();
-    virtual void UnknownVirtual80();
-    virtual void UnknownVirtual88();
-    virtual void UnknownVirtual90();
-    virtual void UnknownVirtual98();
-    virtual void UnknownVirtualA0();
-    virtual void UnknownVirtualA8();
-    virtual void UnknownVirtualB0();
-    virtual void UnknownVirtualB8();
-    virtual void UnknownVirtualC0();
-    virtual void UnknownVirtualC8();
-    virtual void UnknownVirtualD0();
-    virtual void UnknownVirtualD8();
-    virtual void UnknownVirtualE0();
-    virtual void UnknownVirtualE8();
-    virtual void UnknownVirtualF0();
-    virtual void UnknownVirtualF8();
-    virtual void UnknownVirtual100();
-    virtual void UnknownVirtual108();
-    virtual void UnknownVirtual110();
-    virtual void UnknownVirtual118();
-    virtual void UnknownVirtual120();
-    virtual void UnknownVirtual128();
-    virtual void UnknownVirtual130();
-    virtual void UnknownVirtual138();
-    virtual void UnknownVirtual140();
-    virtual void UnknownVirtual148();
-    virtual void UnknownVirtual150();
-    virtual void UnknownVirtual158();
-    virtual void UnknownVirtual160();
-    virtual void UnknownVirtual168();
-    virtual void UnknownVirtual170();
-    virtual void UnknownVirtual178();
-    virtual void UpdateDownwardPass(NiUpdateData& arData, unsigned int auiFlags);
-
-    static void* operator new(size_t uiSize)
-    {
-        return MemoryManager::Instance().Allocate(uiSize, 16, true);
-    }
-
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-    uint64_t uiUnknown20;   // meaning unknown
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    void* m_spCollisionObject;      // NiPointer<NiCollisionObject>, not used here
-    uint64_t m_uFlags;
-    uint64_t uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType;
-    unsigned char cMeshLODFadingLevel;
-    unsigned char ucCurrentMeshLODLevel;
-    unsigned char ucPreviousMeshLODLevel;
-};
-
-class NiNode : public NiAVObject
-{
-public:
-    NiNode(unsigned int auiChildArraySize);
-    // Slots 0x188-0x1c8 are not used here.
-    virtual void UnknownVirtual188();
-    virtual void UnknownVirtual190();
-    virtual void UnknownVirtual198();
-    virtual void UnknownVirtual1A0();
-    virtual void UnknownVirtual1A8();
-    virtual void UnknownVirtual1B0();
-    virtual void UnknownVirtual1B8();
-    virtual void UnknownVirtual1C0();
-    virtual void UnknownVirtual1C8();
-    virtual void AttachChild(NiAVObject* apChild, bool abFirstAvail);
-
-    // NiTObjectArray<NiPointer<NiAVObject> > m_kChildren (24 bytes), not used here.
-    uint64_t uiUnknown120;   // meaning unknown
-    uint64_t uiUnknown128;   // meaning unknown
-    uint64_t uiUnknown130;   // meaning unknown
-    unsigned int DirtyState;
-    float fMeshLODFadeAmount;
-};
-
-// NiObjectNET::SetName (not bound in the symbol map).
-void NiObjectNET_SetName_NiObjectNET(NiAVObject* apObject, const BSFixedString& arName);
-
-class BSUtilities
-{
-public:
-    static NiAVObject* GetObjectByName(NiAVObject* apRoot, const BSFixedString& arName, bool abTestScenegraph, bool abNoAllocate);
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;
-};
-
-namespace BSConnectPoint
-{
-bool GetNewName(const BSFixedString& arName, const char* apSuffix, BSFixedString& arNewName);
-
-class Parent : public BSIntrusiveRefCounted
-{
-public:
-    NiNode* FindParent(NiNode* apRoot, const char* apSuffix, NiNode* apAltSearchRoot) const;
-    NiNode* FindOrCreateNode(NiNode* apRoot, const char* apSuffix, NiNode* apAltSearchRoot, void (*aAttachFunc)(NiAVObject*, NiNode*)) const;
-
-    BSFixedString ParentName;
-    BSFixedString Name;
-    NiQuaternion Rot;
-    NiPoint3 Pos;
-    float fScale;
-};
-
-// src: PC_PDB_2019 0x141d66e10
-NiNode* Parent::FindOrCreateNode(NiNode* apRoot, const char* apSuffix, NiNode* apAltSearchRoot, void (*aAttachFunc)(NiAVObject*, NiNode*)) const
-{
-    NiNode* pNode = 0;
-    if (apRoot)
-    {
-        BSFixedStringLocal newName;
-        GetNewName(Name, apSuffix, newName);
-
-        NiAVObject* pObject = BSUtilities::GetObjectByName(apRoot, newName, true, true);
-        if (!pObject && apAltSearchRoot)
-            pObject = BSUtilities::GetObjectByName(apAltSearchRoot, newName, true, true);
-        if (pObject)
-            pNode = pObject->IsNode();
-
-        if (!pNode)
-        {
-            pNode = new NiNode(0);
-            NiObjectNET_SetName_NiObjectNET(pNode, Name);
-            Rot.ToRotation(pNode->m_kLocal.m_Rotate);
-            pNode->m_kLocal.m_Translate = Pos;
-            pNode->m_kLocal.m_fScale = NiAbs(fScale);
-
-            NiNode* pParent = FindParent(apRoot, apSuffix, apAltSearchRoot);
-            if (aAttachFunc)
-            {
-                aAttachFunc(pNode, pParent);
-                NiTransform newWorld = pParent->m_kWorld * pNode->m_kLocal;
-                pNode->m_kWorld = newWorld;
-            }
-            else
-            {
-                pParent->AttachChild(pNode, true);
-                NiUpdateData UpdateData;
-                UpdateData.fTime = 0.0f;
-                UpdateData.pCamera = 0;
-                UpdateData.Flags = 0;
-                UpdateData.RenderObjects = 0;
-                UpdateData.FadeNodeDepth = 0;
-                pParent->UpdateDownwardPass(UpdateData, 0);
-            }
-        }
-    }
-    return pNode;
-}
-}
-}   // namespace ns_BSConnectPoint_Parent_FindOrCreateNode
+}   // namespace ns_BSConnectPoint_Parent_ctor
 
 // @f4 0x141d67440
 namespace ns_BSConnectPoint_Parents_LoadBinary {
@@ -395,7 +116,7 @@ struct NiPoint3 {
     NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
 };
 extern const NiQuaternion NiQuaternion_IDENTITY;
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 class NiExtraData {
 public:
@@ -465,7 +186,7 @@ public:
     NiQuaternion Rot;
     NiPoint3 Pos;
     float fScale;
-    Parent() throw() : refCount(0), Rot(NiQuaternion_IDENTITY), Pos(NiPoint3_ZERO_2), fScale(1.0f) {}
+    Parent() throw() : refCount(0), Rot(NiQuaternion_IDENTITY), Pos(NiPoint3_ZERO), fScale(1.0f) {}
     void LoadBinary(NiStream& arStream) throw();
     static void* operator new(size_t n) throw() {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -497,196 +218,8 @@ void Parents::LoadBinary(NiStream& arStream) {
 }
 }   // namespace ns_BSConnectPoint_Parents_LoadBinary
 
-// @f4 0x141d677a0
-namespace ns_BSConnectPoint_Parents_CreateObject {
-class BSFixedString {
-public:
-    BSFixedString(const char*);
-    const char* data;
-};
-extern unsigned int MemoryManager_Instance_uiinitFence, BSFixedString_QEmptyString_local_static_guard;
-extern char MemoryManager_Instance_cbuffer[];
-extern BSFixedString BSFurnitureMarkerNode_TagS, BSFixedString_QEmptyString_empty;
-extern const char string_2[];
-extern void atexit_BSFixedString_QEmptyString_empty();
-class MemoryManager {
-public:
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-public:
-    static MemoryManager* GetInstance() {
-        if (MemoryManager_Instance_uiinitFence != 2) UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(uint64_t, unsigned int, bool);
-};
-class NiExtraData : public NiObject {
-public:
-    NiExtraData(const BSFixedString&);
-    const char* name;
-};
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
-void BSTArrayBase_ctor(BSTArrayBase*);
-extern BSFixedString BSConnectPoint_Parents_TagS;
-class NiExtraDataNamed : public NiObject {};
-namespace BSConnectPoint {
-struct ParentArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-    ParentArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-};
-class Parents : public NiExtraData {
-public:
-    ParentArray parents;
-    Parents();
-    virtual ~Parents();
-    static NiObject* CreateObject();
-};
-}namespace BSConnectPoint {
-inline Parents::Parents() : NiExtraData(BSConnectPoint_Parents_TagS) {}
-}
-void NiExtraData_SetName(NiExtraData*, const BSFixedString&);
-// src: PC_PDB_2019 0x141d677a0
-NiObject* BSConnectPoint::Parents::CreateObject() {
-    void* storage = MemoryManager::GetInstance()->Allocate(sizeof(Parents), 0, false);
-    Parents* node = storage ? new(storage) Parents : 0;
-    if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
-        BSFixedString_QEmptyString_local_static_guard |= 1;
-        new(&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
-        atexit(atexit_BSFixedString_QEmptyString_empty);
-    }
-    NiExtraData_SetName(node, BSFixedString_QEmptyString_empty);
-    return node;
-}
-}   // namespace ns_BSConnectPoint_Parents_CreateObject
-
-// @f4 0x141d678c0
-namespace ns_BSConnectPoint_Parents_ctor_u_int_BSConnectPoint_Parent {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator and BSTArrayBase::BSTArrayBase.  src: f4decomp_symbols.json
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator) throw();
-void BSTArrayBase_ctor(BSTArrayBase* base) throw();
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown_Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-// BSTArrayBase::InitialReserve.  src: f4decomp_symbols.json
-bool BSTArrayBase_InitialReserve(BSTArrayBase* base, Unknown_Functor& functor, uint32_t count, uint32_t itemSize);
-
-// The engine's pooled string handle.  src: PC_PDB_2019 BSFixedString
-class BSFixedString {
-public:
-    const char* data;
-};
-
-// The name the connect point parents are stored under.
-extern BSFixedString BSConnectPoint_Parents_TagS;
-
-// Named data attached to a scene graph object.  src: PC_PDB_2019 NiExtraData, f4decomp_symbols.json (NiExtraData ctor)
-class NiExtraData {
-public:
-    NiExtraData(const BSFixedString& arName);
-    virtual ~NiExtraData();
-
-    uint32_t m_uiRefCount;
-    BSFixedString m_kName;
-};
-
-namespace BSConnectPoint {
-
-// A point a part attaches to its parent at.  src: PC_PDB_2019 BSConnectPoint::Parent
-class Parent {
-public:
-    static void* operator new(size_t size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
-    }
-    static void operator delete(void* block);
-
-    Parent(const Parent& arParent);
-
-    uint32_t uiRefCount;
-    BSFixedString ParentName;
-    BSFixedString Name;
-    float Rot[4];
-    float Pos[3];
-    float fScale;
-};
-
-// A BSTArray<BSTSmartPointer<Parent>> on the heap allocator.
-struct Unknown_Array {
-    Unknown_Array()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    void Reserve(uint32_t count)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = &allocator;
-        BSTArrayBase_InitialReserve(&base, functor, count, 8);
-    }
-
-    void Add(Parent* apParent)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, 8);
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != 0xffffffff) {
-            Parent** slot = static_cast<Parent**>(allocator.data) + index;
-            if (slot) {
-                *slot = apParent;
-                if (apParent) {
-                    _InterlockedIncrement(reinterpret_cast<long*>(&apParent->uiRefCount));
-                }
-            }
-        }
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// The parents of a connect point set.  src: PC_PDB_2019 BSConnectPoint::Parents
-class Parents : public NiExtraData {
-public:
-    Parents(uint32_t auiParents, const Parent* apArray);
-    virtual ~Parents();
-
-    Unknown_Array pParentA;
-};
-
-// Builds the set from auiParents copies of the parents in apArray.  src: PC_PDB_2019 0x141d678c0
-Parents::Parents(uint32_t auiParents, const Parent* apArray) : NiExtraData(BSConnectPoint_Parents_TagS)
-{
-    pParentA.Reserve(auiParents);
-    for (uint32_t i = 0; i < auiParents; ++i) {
-        pParentA.Add(new Parent(apArray[i]));
-    }
-}
-
-}
-}   // namespace ns_BSConnectPoint_Parents_ctor_u_int_BSConnectPoint_Parent
-
 // @f4 0x141d67a30
-namespace ns_BSConnectPoint_Parents_FindMatch_BSFixedString_char {
+namespace ns_BSConnectPoint_Parents_FindMatch_BSFixedString {
 class BSFixedString {
 public:
     const char* QString() const;
@@ -765,10 +298,10 @@ ParentPtr Parents::FindMatch(const BSFixedString& name, const char* parentName) 
     return FindMatch(match);
 }
 }
-}   // namespace ns_BSConnectPoint_Parents_FindMatch_BSFixedString_char
+}   // namespace ns_BSConnectPoint_Parents_FindMatch_BSFixedString
 
 // @f4 0x141d67b50
-namespace ns_BSConnectPoint_Parents_FindMatch_BSConnectPoint_ConnectPointName {
+namespace ns_BSConnectPoint_Parents_FindMatch_ConnectPointName {
 class BSFixedString {
 public:
     const char* data;
@@ -869,7 +402,237 @@ ParentPtr Parents::FindMatch(const ConnectPointName& arName) const {
     return spResult;
 }
 }
-}   // namespace ns_BSConnectPoint_Parents_FindMatch_BSConnectPoint_ConnectPointName
+}   // namespace ns_BSConnectPoint_Parents_FindMatch_ConnectPointName
+
+// @f4 0x141d67e20
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+namespace ns_BSConnectPoint_FindOrCreateNode {
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+
+class NiAVObject;
+
+// src: PC_PDB_2019 BSTSmartPointerIntrusiveRefCount
+template <class T>
+struct BSTSmartPointerIntrusiveRefCount
+{
+    static void Acquire(T* apObj)
+    {
+        _InterlockedIncrement(reinterpret_cast<long*>(&apObj->uiRefCount));
+    }
+    static unsigned int Release(T* apObj)
+    {
+        return static_cast<unsigned int>(_InterlockedDecrement(reinterpret_cast<long*>(&apObj->uiRefCount)));
+    }
+};
+
+// src: PC_PDB_2019 BSTSmartPointer
+template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer() : pPtr(0) {}
+    // Q14: local copy after Release preserves the post-decrement reload without emitting a redundant null check
+    ~BSTSmartPointer()
+    {
+        if (pPtr && RefManager<T>::Release(pPtr) == 0)
+        {
+            T* p = pPtr;
+            p->~T();
+            MemoryManager::Instance().Deallocate(p, false);
+        }
+    }
+
+    BSTSmartPointer& operator=(const BSTSmartPointer& arOther)
+    {
+        if (pPtr != arOther.pPtr)
+        {
+            T* pOld = pPtr;
+            if (arOther.pPtr)
+                RefManager<T>::Acquire(arOther.pPtr);
+            pPtr = arOther.pPtr;
+            if (pOld && RefManager<T>::Release(pOld) == 0)
+            {
+                pOld->~T();
+                MemoryManager::Instance().Deallocate(pOld, false);
+            }
+        }
+        return *this;
+    }
+
+    T* operator->() const { return pPtr; }
+    operator bool() const { return pPtr != 0; }
+
+    T* pPtr;
+};
+
+// src: PC_PDB_2019 NiExtraData
+// src: PC_PDB_2019 NiObjectNET
+class NiObjectNET
+{
+public:
+    NiExtraData* GetExtraData(const BSFixedString& arKey) const;
+};
+
+// src: PC_PDB_2019 NiNode
+class NiNode : public NiObjectNET
+{
+};
+
+namespace BSConnectPoint
+{
+// src: PC_PDB_2019 BSConnectPoint::ConnectPointName
+class ConnectPointName
+{
+public:
+    ConnectPointName(const BSFixedString& arName)
+    {
+        Init(arName);
+    }
+
+    ConnectPointName(const BSFixedString& arName, const char* apSuffix)
+    {
+        Init(arName);
+        if (apSuffix)
+        {
+            char* pDest = SuffixA;
+            while (*apSuffix && pDest < SuffixA + sizeof(SuffixA))
+                *pDest++ = *apSuffix++;
+            *pDest = 0;
+        }
+    }
+
+    // Splits "XX<base>,<suffix>" (or '|') into the base name and suffix buffers.
+    // Q14: unsigned state and indexed scan match the switch lowering and register assignment.
+    void Init(const BSFixedString& arName)
+    {
+        const char* pSource = arName.QString();
+        char* pBase = BaseNameA;
+        char* pSuffix = SuffixA;
+        unsigned int iPart = 0;
+        size_t i = 2;
+        bool bDone = false;
+        while (!bDone)
+        {
+            char c = pSource[i++];
+            switch (iPart)
+            {
+            case 0:
+                if (c == ',' || c == '|')
+                {
+                    iPart = 1;
+                }
+                else
+                {
+                    *pBase++ = c;
+                    if (!c || pBase >= BaseNameA + sizeof(BaseNameA) - 1)
+                        bDone = true;
+                }
+                break;
+            case 1:
+                *pSuffix++ = c;
+                if (!c || pSuffix >= SuffixA + sizeof(SuffixA) - 1)
+                    bDone = true;
+                break;
+            default:
+                bDone = true;
+                break;
+            }
+        }
+        *pSuffix = 0;
+        *pBase = 0;
+    }
+
+    bool Match(const ConnectPointName& arOther) const
+    {
+        if (SuffixA[0] && arOther.SuffixA[0])
+        {
+            if (_stricmp(SuffixA, arOther.SuffixA) != 0)
+                return false;
+        }
+        return strcmp(BaseNameA, arOther.BaseNameA) == 0;
+    }
+
+    char BaseNameA[128];
+    char SuffixA[128];
+};
+
+// src: PC_PDB_2019 BSConnectPoint::Parent
+class Parent : public BSIntrusiveRefCounted
+{
+public:
+    NiNode* FindOrCreateNode(NiNode* apRoot, const char* apSuffix, NiNode* apAltSearchRoot,
+                             void (*aAttachFunc)(NiAVObject*, NiNode*)) const;
+
+    BSFixedString ParentName;
+    BSFixedString Name;
+    float fRotW;
+    float fRotX;
+    float fRotY;
+    float fRotZ;
+    NiPoint3 Pos;
+    float fScale;
+};
+
+// src: PC_PDB_2019 BSConnectPoint::Parents
+class Parents : public NiExtraData
+{
+public:
+    BSTSmartPointer<Parent, BSTSmartPointerIntrusiveRefCount> FindMatch(const ConnectPointName& arName) const;
+
+    BSTArrayHeapAllocator kPointsAlloc;
+    BSTArrayBase kPointsBase;
+};
+
+// Q14: Parents::FindMatch resides in the same translation unit above FindOrCreateNode;
+// its body allows escape analysis to keep spParent.pPtr in rbx across Parent::FindOrCreateNode.
+// @f4-second-body 0x141d67b50
+BSTSmartPointer<Parent, BSTSmartPointerIntrusiveRefCount> Parents::FindMatch(const ConnectPointName& arName) const
+{
+    BSTSmartPointer<Parent, BSTSmartPointerIntrusiveRefCount> spResult;
+    const BSTSmartPointer<Parent, BSTSmartPointerIntrusiveRefCount>* pData =
+        static_cast<const BSTSmartPointer<Parent, BSTSmartPointerIntrusiveRefCount>*>(kPointsAlloc.data);
+    const BSTSmartPointer<Parent, BSTSmartPointerIntrusiveRefCount>* pBegin = kPointsBase.size ? pData : 0;
+    const BSTSmartPointer<Parent, BSTSmartPointerIntrusiveRefCount>* pEnd =
+        kPointsBase.size ? pData + kPointsBase.size : 0;
+    for (const BSTSmartPointer<Parent, BSTSmartPointerIntrusiveRefCount>* pIt = pBegin; pIt != pEnd; ++pIt)
+    {
+        ConnectPointName pointName((*pIt)->Name);
+        if (pointName.Match(arName))
+        {
+            spResult = *pIt;
+            break;
+        }
+    }
+    return spResult;
+}
+
+NiNode* FindOrCreateNode(NiNode* apRoot, const BSFixedString& arName, const char* apSuffix, NiNode* apAltSearchRoot,
+                         void (*aAttachFunc)(NiAVObject*, NiNode*));
+}
+
+// Extra data key name for connect point parents ("CPA").
+extern BSFixedString BSConnectPoint_Parents_TagS;
+
+// src: PC_PDB_2019 0x141d67e20
+NiNode* BSConnectPoint::FindOrCreateNode(NiNode* apRoot, const BSFixedString& arName, const char* apSuffix,
+                                         NiNode* apAltSearchRoot, void (*aAttachFunc)(NiAVObject*, NiNode*))
+{
+    NiNode* pRet = 0;
+    if (apRoot)
+    {
+        const Parents* pcpa = static_cast<const Parents*>(apRoot->GetExtraData(BSConnectPoint_Parents_TagS));
+        if (pcpa)
+        {
+            ConnectPointName searchName(arName, apSuffix);
+            BSTSmartPointer<Parent, BSTSmartPointerIntrusiveRefCount> spParent = pcpa->FindMatch(searchName);
+            if (spParent)
+                pRet = spParent->FindOrCreateNode(apRoot, apSuffix, apAltSearchRoot, aAttachFunc);
+        }
+    }
+    return pRet;
+}
+}   // namespace ns_BSConnectPoint_FindOrCreateNode
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
 // @f4 0x141d68010
 namespace ns_BSConnectPoint_GetNewName {
@@ -915,222 +678,710 @@ bool BSConnectPoint_GetNewName(const BSFixedString& base, const char* name, BSFi
 }
 }   // namespace ns_BSConnectPoint_GetNewName
 
-// @f4 0x141d6b950
-namespace ns_BSConnectPoint_SkinAttach_KillOldBones {
+// @f4 0x141d69ba0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_NiNode_ForEachChild_lambda_8e277268 {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+
+namespace BSContainer {
+    enum ForEachResult {
+        kAbort = 0,
+        kContinue = 1
+    };
+}
+
+class NiObject : public NiRefObject {
+};
+
+template <class T>
+class NiPointer {
+public:
+    T* m_pObject;
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    typedef T* iterator;
+    iterator begin() {
+        T* p = 0;
+        if (size)
+            p = static_cast<T*>(Allocator::data);
+        return p;
+    }
+    iterator end() {
+        if (!size)
+            return 0;
+        return static_cast<T*>(Allocator::data) + size;
+    }
+};
+
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
+public:
+    uint32_t Add(const T& arItem) {
+        uint32_t uiIdx = BSTArrayBase::AddUninitialized(
+            BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(this),
+            BSScrapArrayAllocator::QAllocSize(),
+            sizeof(T));
+        if (uiIdx != 0xFFFFFFFFu) {
+            T* pSlot = static_cast<T*>(BSScrapArrayAllocator::QBuffer()) + uiIdx;
+            if (pSlot)
+                new (pSlot) T(arItem);
+        }
+        return uiIdx;
+    }
+};
+
+struct BSTScatterTableDefaultKVStorage {};
+
+template <class K>
+struct BSTScatterTableDefaultHashPolicy {};
+
+template <class K, class V, class Storage>
+struct BSTScatterTableEntry {};
+
+template <class Entry>
+struct BSTScatterTableHeapAllocator {};
+
+template <class K, class V, class Storage, class HashPolicy, class Allocator, uint32_t InitialSize>
+struct BSTScatterTableTraits {};
+
+template <class Traits>
+class BSTScatterTableBase {
+public:
+    BSTScatterTableBase(const uint32_t* apSentinel)
+        : uiSize(0)
+        , uiFreeCount(0)
+        , uiLastFree(0)
+        , pSentinel(apSentinel)
+        , pTable(0) {}
+
+protected:
+    ~BSTScatterTableBase();
+
+public:
+    uint32_t uiHeader;
+    uint32_t uiSize;
+    uint32_t uiFreeCount;
+    uint32_t uiLastFree;
+    const uint32_t* pSentinel;
+    uint64_t uiAllocState;
+    void* pTable;
+};
+
+extern const uint32_t BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
+extern const uint32_t BSTScatterTableKernel_deadbeef_NiObject_bool_256;
+extern uint32_t NiObjectNET_ms_eCopyType;
+extern float NiPoint3_UNIT_ALL;
+extern float NiPoint3_UNIT_ALL_y;
+extern float NiPoint3_UNIT_ALL_z;
+extern uint8_t NiObjectNET_ms_cAppendCharacter;
+
+typedef BSTScatterTableTraits<
+    NiObject*,
+    NiObject*,
+    BSTScatterTableDefaultKVStorage,
+    BSTScatterTableDefaultHashPolicy<NiObject*>,
+    BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiObject*, NiObject*, BSTScatterTableDefaultKVStorage> >,
+    256> NiCloneMapTraits;
+
+typedef BSTScatterTableTraits<
+    NiObject*,
+    bool,
+    BSTScatterTableDefaultKVStorage,
+    BSTScatterTableDefaultHashPolicy<NiObject*>,
+    BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiObject*, bool, BSTScatterTableDefaultKVStorage> >,
+    256> NiProcessMapTraits;
+
+class NiCloneMap : public BSTScatterTableBase<NiCloneMapTraits> {
+public:
+    NiCloneMap() : BSTScatterTableBase<NiCloneMapTraits>(&BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256) {}
+};
+
+class NiProcessMap : public BSTScatterTableBase<NiProcessMapTraits> {
+public:
+    NiProcessMap() : BSTScatterTableBase<NiProcessMapTraits>(&BSTScatterTableKernel_deadbeef_NiObject_bool_256) {}
+};
+
+class NiCloningProcess {
+public:
+    NiCloningProcess()
+        : kCloneMap()
+        , kProcessMap()
+        , uiCopyType(NiObjectNET_ms_eCopyType)
+        , cAppendChar(NiObjectNET_ms_cAppendCharacter)
+        , kAppendPos(NiPoint3_UNIT_ALL, NiPoint3_UNIT_ALL_y, NiPoint3_UNIT_ALL_z) {}
+
+    uint64_t uiCloneMapPrefix;
+    NiCloneMap kCloneMap;
+    uint64_t uiProcessMapPrefix;
+    NiProcessMap kProcessMap;
+    uint32_t uiCopyType;
+    uint8_t cAppendChar;
+    NiPoint3 kAppendPos;
+};
+
+class BSGeometry;
 class NiNode;
-class NiAVObject;
-class NiExtraData;
-class BSFixedString;
-class NiObjectNET {
+
+namespace BSSkin {
+    class Instance : public NiObject {
+    public:
+        Instance* MakeClone(NiCloningProcess& arCloning);
+
+        BSTArray<void*> aBones;
+        uint64_t aSkinState[4];
+        NiNode* pRootBone;
+    };
+}
+
+class NiAVObject : public NiObject {
 public:
-  virtual void ObjectMethod0();
-  virtual void ObjectMethod1();
-  virtual void ObjectMethod2();
-  virtual void ObjectMethod3();
-  virtual NiNode *IsNode() throw();
-  virtual void ObjectMethod5();
-  virtual void ObjectMethod6();
-  virtual void ObjectMethod7();
-  virtual void ObjectMethod8();
-  virtual void ObjectMethod9();
-  virtual void ObjectMethod10();
-  virtual void ObjectMethod11();
-  virtual void ObjectMethod12();
-  virtual void ObjectMethod13();
-  virtual void ObjectMethod14();
-  virtual void ObjectMethod15();
-  virtual void ObjectMethod16();
-  virtual void ObjectMethod17();
-  virtual void ObjectMethod18();
-  virtual void ObjectMethod19();
-  virtual void ObjectMethod20();
-  virtual void ObjectMethod21();
-  virtual void ObjectMethod22();
-  virtual void ObjectMethod23();
-  virtual void ObjectMethod24();
-  virtual void ObjectMethod25();
-  virtual void ObjectMethod26();
-  virtual void ObjectMethod27();
-  virtual void ObjectMethod28();
-  virtual void ObjectMethod29();
-  virtual void ObjectMethod30();
-  virtual void ObjectMethod31();
-  virtual void ObjectMethod32();
-  virtual void ObjectMethod33();
-  virtual void ObjectMethod34();
-  virtual void ObjectMethod35();
-  virtual void ObjectMethod36();
-  virtual void ObjectMethod37();
-  virtual void ObjectMethod38();
-  virtual void ObjectMethod39();
-  virtual void ObjectMethod40();
-  virtual void ObjectMethod41();
-  virtual void ObjectMethod42();
-  virtual void ObjectMethod43();
-  virtual void ObjectMethod44();
-  virtual void ObjectMethod45();
-  virtual void ObjectMethod46();
-  virtual void ObjectMethod47();
-  virtual void ObjectMethod48();
-  virtual void ObjectMethod49();
-  virtual void ObjectMethod50();
-  virtual void ObjectMethod51();
-  virtual void ObjectMethod52();
-  virtual void ObjectMethod53();
-  virtual void ObjectMethod54();
-  virtual void ObjectMethod55();
-  virtual void ObjectMethod56();
-  virtual void ObjectMethod57();
-  virtual void ObjectMethod58();
-  virtual void ObjectMethod59();
-  virtual void ObjectMethod60();
-  virtual void DetachChild(NiAVObject *apChild) throw();
-  NiExtraData *GetExtraData(const BSFixedString &kKey) const throw();
+    virtual void vslot02();
+    virtual void vslot03();
+    virtual void vslot04();
+    virtual void vslot05();
+    virtual void vslot06();
+    virtual void vslot07();
+    virtual void vslot08();
+    virtual void vslot09();
+    virtual BSGeometry* IsGeometry(); // slot 10 (+0x50)
+
+    uint64_t aAVState[34];
 };
-class NiAVObject : public NiObjectNET {
+
+class BSGeometry : public NiAVObject {
 public:
-  char objectData[0x28 - sizeof(NiObjectNET)];
-  NiNode *m_pkParent;
+    void SetSkinInstance(BSSkin::Instance* apInstance);
+
+    uint64_t aGeomState[4];
+    NiPointer<BSSkin::Instance> spSkinInstance;
 };
+
+template <class T>
+class NiTObjectArray {
+public:
+    virtual ~NiTObjectArray();
+
+    T* m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
+    uint16_t m_usESize;
+    uint16_t m_usGrowBy;
+};
+
 class NiNode : public NiAVObject {
 public:
-  char nodeData[0x134 - sizeof(NiAVObject)];
-  unsigned short m_usChildCount;
-};
-extern BSFixedString BSConnectPoint_Parents_TagS;
+    virtual void vslot11();
+    virtual void vslot12();
+    virtual void vslot13();
+    virtual void vslot14();
+    virtual void vslot15();
+    virtual void vslot16();
+    virtual void vslot17();
+    virtual void vslot18();
+    virtual void vslot19();
+    virtual void vslot20();
+    virtual void vslot21();
+    virtual void vslot22();
+    virtual void vslot23();
+    virtual void vslot24();
+    virtual void vslot25();
+    virtual void vslot26();
+    virtual void vslot27();
+    virtual void vslot28();
+    virtual void vslot29();
+    virtual void vslot30();
+    virtual void vslot31();
+    virtual void vslot32();
+    virtual void vslot33();
+    virtual void vslot34();
+    virtual void vslot35();
+    virtual void vslot36();
+    virtual void vslot37();
+    virtual void vslot38();
+    virtual void vslot39();
+    virtual void vslot40();
+    virtual void vslot41();
+    virtual void vslot42();
+    virtual void vslot43();
+    virtual void vslot44();
+    virtual void vslot45();
+    virtual void vslot46();
+    virtual void vslot47();
+    virtual void vslot48();
+    virtual void vslot49();
+    virtual void vslot50();
+    virtual void vslot51();
+    virtual void vslot52();
+    virtual void vslot53();
+    virtual void vslot54();
+    virtual void vslot55();
+    virtual void vslot56();
+    virtual void vslot57();
+    virtual void AttachChild(NiAVObject* apChild, bool abFirstAvail); // slot 58 (+0x1d0)
 
-extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
-extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase *, void *, unsigned, unsigned) throw();
-extern const void *BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-class BSScrapArrayAllocator {
-public:
-  void *heap;
-  void *data;
-  unsigned capacity;
-  BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}
-  void Deallocate() throw();
-};
-struct ScrapFunctor {
-  const void *const *vtable;
-  BSScrapArrayAllocator *allocator;
-};
-class BoneArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-  explicit BoneArray(unsigned reserve) throw() {
-    BSTArrayBase_ctor(this);
-    InitialReserve(reserve);
-  }
-  void InitialReserve(unsigned reserve) throw() {
-    ScrapFunctor functor = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, this};
-    BSTArrayBase_InitialReserve(this, &functor, reserve, sizeof(NiAVObject *));
-  }
-  ~BoneArray() throw() {
-    if (data) {
-      Deallocate();
-      size = 0;
-    }
-    BSTArrayBase_dtor(this);
-  }
-};
-extern bool bhkUtilFunctions_RecalcPhysicsSystem_BSScrapArray_NiAVObject(const BoneArray &arArray) throw();
+    template <class T>
+    BSContainer::ForEachResult ForEachChild(const T& aFunctor) const;
 
-struct BSFlattenedBoneRef {
-  NiAVObject *pObject;
-  int iIndex;
-};
-struct KillEntry {
-  NiAVObject *key;
-  BSFlattenedBoneRef value;
-  KillEntry *next;
-};
-struct KillMap {
-  char header[0xc];
-  unsigned capacity;
-  char storage[0x2020 - 0x10];
-  KillEntry *entries;
-  struct iterator {
-    KillEntry *cur, *end;
-    iterator(KillEntry *c, KillEntry *e) : cur(c), end(e) {}
-    KillEntry &operator*() const { return *cur; }
-    bool AtEmpty() const { return cur < end && !cur->next; }
-    void operator++() {
-      do
-        ++cur;
-      while (cur < end && !cur->next);
-    }
-    bool operator!=(const iterator &rhs) const { return cur != rhs.cur; }
-  };
-  iterator begin() const {
-    iterator it(0, 0);
-    if (entries) {
-      it.end = entries + capacity;
-      it.cur = entries;
-      while (it.AtEmpty())
-        ++it.cur;
-    }
-    return it;
-  }
-  iterator end() const {
-    KillEntry *last = entries ? entries + capacity : 0;
-    return iterator(last, last);
-  }
+    NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
+    uint32_t DirtyState;
+    float fMeshLODFadeAmount;
 };
 
-namespace BSConnectPoint {
-class SkinAttach;
-}
-struct KillBoneFunctor {
-  BSConnectPoint::SkinAttach *pThis;
-  BoneArray &physicsBoneA;
-};
-struct CollectBoneFunctor {
-  KillBoneFunctor *pOuter;
-  NiNode **ppTarget;
-  BoneArray &physicsBoneA;
-};
-extern void NiNode_ForEachChild_lambda_c6a322de(NiAVObject *apRoot, const CollectBoneFunctor &arFunctor) throw();
-
-namespace BSConnectPoint {
-class SkinAttach {
-public:
-  KillMap kKillMap;
-  void *spOriginData;
-  NiNode *KillOldBones(NiNode *apSource, bool &arbKeptAnyBones);
+struct BoneRemapFunctor {
+    NiNode** ppRootNode;
+    BSSkin::Instance** ppSkin;
+    uint32_t* pBoneIndex;
+    const void* pBoneMap;
 };
 
-// src: PC_PDB_2019 0x141d6b950
-NiNode *SkinAttach::KillOldBones(NiNode *apSource, bool &arbKeptAnyBones) {
-  BoneArray physicsBoneA(64);
-  arbKeptAnyBones = true;
-  {
-    KillBoneFunctor kill = {this, physicsBoneA};
-    for (KillEntry &entry : kKillMap) {
-      NiAVObject *pOld = entry.key;
-      if (pOld) {
-        NiNode *pOldNode = pOld->IsNode();
-        if (pOldNode && entry.value.iIndex < 0) {
-          NiNode *pNewNode = entry.value.pObject->IsNode();
-          if (pNewNode) {
-            CollectBoneFunctor collect = {&kill, &pNewNode, kill.physicsBoneA};
-            NiNode_ForEachChild_lambda_c6a322de(pOldNode, collect);
-          }
+BSContainer::ForEachResult BSConnectPoint_lambda_41e9f0a5_operator_call(BoneRemapFunctor* apFunctor, void* apBone);
+
+struct SkinAttachVisitor {
+    BSContainer::ForEachResult operator()(NiAVObject* pChild) const {
+        BSGeometry* pGeom = pChild->IsGeometry();
+        BSSkin::Instance* pSkin = pGeom ? pGeom->spSkinInstance.m_pObject : 0;
+        if (pSkin) {
+            NiCloningProcess kClone;
+            pSkin = pSkin->MakeClone(kClone);
+            pGeom->SetSkinInstance(pSkin);
+
+            uint32_t uiBoneIdx = 0;
+            BoneRemapFunctor kBoneFunc = { ppRootNode, &pSkin, &uiBoneIdx, &pBoneMap };
+            for (void* pBone : pSkin->aBones) {
+                if (BSConnectPoint_lambda_41e9f0a5_operator_call(&kBoneFunc, pBone) != BSContainer::kContinue)
+                    break;
+            }
+
+            pOutGeometries->Add(pGeom);
+            pSkin->pRootBone = *ppRootNode;
+            (*ppRootNode)->AttachChild(pGeom, true);
         }
-        NiNode *pParent = pOld->m_pkParent;
-        if (pParent)
-          pParent->DetachChild(pOld);
-      }
+        return BSContainer::kContinue;
     }
-  }
-  if (!apSource->m_usChildCount && !apSource->GetExtraData(BSConnectPoint_Parents_TagS)) {
-    NiNode *pParent = apSource->m_pkParent;
-    pParent->DetachChild(apSource);
-    apSource = pParent;
-    arbKeptAnyBones = false;
-  }
-  if (physicsBoneA.size)
-    bhkUtilFunctions_RecalcPhysicsSystem_BSScrapArray_NiAVObject(physicsBoneA);
-  return apSource;
+
+    NiNode** ppRootNode;
+    void* pBoneMap;
+    BSScrapArray<BSGeometry*>* pOutGeometries;
+};
+
+// src: PC_PDB_2019 0x141d69ba0
+template <>
+BSContainer::ForEachResult NiNode::ForEachChild<SkinAttachVisitor>(const SkinAttachVisitor& aFunctor) const {
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    uint32_t i = 0;
+    while (eResult == BSContainer::kContinue && i < m_kChildren.m_usSize) {
+        NiAVObject* pChild = m_kChildren.m_pBase[i].m_pObject;
+        if (pChild)
+            eResult = aFunctor(pChild);
+        ++i;
+    }
+    return eResult;
 }
-} // namespace BSConnectPoint
-}   // namespace ns_BSConnectPoint_SkinAttach_KillOldBones
+}   // namespace ns_NiNode_ForEachChild_lambda_8e277268
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
+// @f4 0x141d69fc0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_NiNode_ForEachChild_lambda_c6a322de {
+// The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
+// The lambda is the inner one of BSConnectPoint::SkinAttach::KillOldBones (inside the lambda it passes to its kill map).
+// The shared header's own switch: it declares the allocator functor's virtual destructor and const members, which
+// the game's code uses (the functor's vtable reset after each addition).
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// src: PDB 1.10.155 (function name; class, base, member, method, parameter and enumerator names, the closure's members,
+// layouts, virtual slots)
+
+// src: PDB 1.10.155 (enumerators)
+namespace BSContainer
+{
+enum ForEachResult
+{
+    Stop = 0,
+    Continue = 1,
+    SkipChildren = 2
+};
+}
+
+// src: PDB 1.10.155 (function and parameter names)
+namespace BSCRC32
+{
+void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
+}
+
+// src: PDB 1.10.155 (member, virtual slots 0 and 1, IncRefCount, DecRefCount); the decremented count in a named local
+// as CommonLibF4 NiRefObject.h spells it
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
+    void DecRefCount()
+    {
+        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
+        if (newRefCount == 0)
+            DeleteThis();
+    }
+
+    unsigned int m_uiRefCount;
+};
+
+// src: PDB 1.10.155 (member, the constructor from an object, the destructor, the conversion, the comparison, Acquire,
+// Release and their parameters)
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer(T* apObject) : m_pObject(Acquire(apObject)) {}
+    ~NiPointer() { Release(m_pObject); }
+
+    operator T*() const { return m_pObject; }
+    bool operator==(const NiPointer& ptr) const { return m_pObject == ptr.m_pObject; }
+
+    T* Acquire(T* apObject)
+    {
+        if (apObject)
+            apObject->IncRefCount();
+        return apObject;
+    }
+
+    void Release(T* apObject)
+    {
+        if (apObject)
+            apObject->DecRefCount();
+    }
+
+    T* m_pObject;
+};
+
+// src: PDB 1.10.155 (base); its virtual slots by their offset
+// src: PDB 1.10.155 (base; the size, 0x28)
+class NiObjectNET : public NiObject
+{
+private:
+    uint8_t unknown010[0x18];
+};
+
+// src: PDB 1.10.155 (base; the size, 0x120); its virtual slots by their offset
+class NiAVObject : public NiObjectNET
+{
+public:
+    virtual void unknown140();
+    virtual void unknown148();
+    virtual void unknown150();
+    virtual void unknown158();
+    virtual void unknown160();
+    virtual void unknown168();
+    virtual void unknown170();
+    virtual void unknown178();
+    virtual void unknown180();
+    virtual void unknown188();
+    virtual void unknown190();
+    virtual void unknown198();
+    virtual void unknown1A0();
+    virtual void unknown1A8();
+    virtual void unknown1B0();
+    virtual void unknown1B8();
+    virtual void unknown1C0();
+    virtual void unknown1C8();
+
+private:
+    uint8_t unknown028[0xF8];
+};
+
+template <class T>
+class NiTNewInterface;
+
+// src: PDB 1.10.155 (members, the virtual destructor, GetSize, GetAt and its parameter)
+template <class T, class Interface>
+class NiTArray
+{
+public:
+    virtual ~NiTArray();
+
+    unsigned int GetSize() const { return m_usSize; }
+    const T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
+
+protected:
+    T* m_pBase;
+    unsigned short m_usMaxSize;
+    unsigned short m_usSize;
+    unsigned short m_usESize;
+    unsigned short m_usGrowBy;
+};
+
+// src: PDB 1.10.155 (base)
+template <class T>
+class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> >
+{
+};
+
+// src: PDB 1.10.155 (base, member, AttachChild in slot 58 and its parameters, the member template ForEachChild and its
+// parameter); a private stand-in until include/ has it
+class NiNode : public NiAVObject
+{
+public:
+    virtual void AttachChild(NiAVObject* pkChild, bool bFirstAvail);
+
+    template <class ChildFunctor>
+    BSContainer::ForEachResult ForEachChild(const ChildFunctor& aFunctor) const;
+
+    NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
+};
+
+class ScrapHeap;
+
+// src: PDB 1.10.155 (members, QAllocSize and QBuffer); a private stand-in until include/ has it
+class BSScrapArrayAllocator
+{
+public:
+    unsigned int QAllocSize() const { return uiAllocSize; }
+    void* QBuffer() { return pBuffer; }
+
+    ScrapHeap* pScrapHeap;
+    void* pBuffer;
+    unsigned int uiAllocSize;
+};
+
+// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QAllocSize, Add and its parameter); Add with the
+// body of the game's own copy of this instance (0x1404294d0)
+template <class T, class BlockAllocator>
+class BSTArray : protected BlockAllocator, public BSTArrayBase
+{
+public:
+    unsigned int QAllocSize() const { return BlockAllocator::QAllocSize(); }
+
+    unsigned int Add(const T& aValue)
+    {
+        unsigned int index = AddUninitialized(BSTArrayAllocatorFunctor<BlockAllocator>(this), QAllocSize(), sizeof(T));
+        if (index != 0xFFFFFFFF)
+            new (static_cast<T*>(this->QBuffer()) + index) T(aValue);
+        return index;
+    }
+};
+
+// src: PDB 1.10.155 (base)
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+{
+};
+
+// src: PDB 1.10.155 (members)
+class BSFlattenedBoneRef
+{
+public:
+    NiPointer<NiAVObject> spBaseObj;
+    int iBone;
+};
+
+// src: PDB 1.10.155 (the hash policy instance, Hash and its parameter): an object pointer's hash is the CRC of the
+// smart pointer's eight bytes read as one integer, through the key's address, as the game's own copy of this policy
+// reads it (0x140175130)
+template <class KeyType>
+struct BSTScatterTableDefaultHashPolicy;
+
+template <>
+struct BSTScatterTableDefaultHashPolicy<NiPointer<NiAVObject> >
+{
+    unsigned int Hash(const NiPointer<NiAVObject>& aKey) const
+    {
+        unsigned int uiCRC;
+        BSCRC32::GenerateCRC(uiCRC, *reinterpret_cast<const unsigned __int64*>(&aKey), 0);
+        return uiCRC;
+    }
+};
+
+// src: PDB 1.10.155 (the scatter table's types, bases, members, methods and their parameters, layouts); a private
+// stand-in until include/ has it
+template <class KeyType, class StoredType>
+struct BSTScatterTableDefaultKVStorage
+{
+    const KeyType& QKey() const { return Key; }
+
+    KeyType Key;
+    StoredType Value;
+};
+
+template <class KeyType, class StoredType>
+struct BSTScatterTableEntry : protected BSTScatterTableDefaultKVStorage<KeyType, StoredType>
+{
+    const KeyType& QKey() const { return BSTScatterTableDefaultKVStorage<KeyType, StoredType>::QKey(); }
+
+    BSTScatterTableEntry* pNext;
+};
+
+template <class KeyType, class StoredType>
+struct BSTScatterTableTraits
+{
+};
+
+template <class KeyType, class StoredType>
+class BSTScatterTableKernel : public BSTScatterTableTraits<KeyType, StoredType>,
+                              public BSTScatterTableDefaultHashPolicy<KeyType>
+{
+public:
+    typedef BSTScatterTableEntry<KeyType, StoredType> Entry;
+
+    unsigned int HashToIndex(unsigned int auiHashValue) const { return auiHashValue & (uiSize - 1); }
+    const Entry* HashToEntry(const Entry* apTable, unsigned int auiHashValue) const
+    {
+        return &apTable[HashToIndex(auiHashValue)];
+    }
+
+    // the entry of aKey: its slot's chain is walked to the terminator; an empty slot has no next entry
+    const Entry* GetAt(const Entry* apTable, unsigned int aHashValue, const KeyType& aKey) const
+    {
+        const Entry* presult = 0;
+        if (apTable)
+        {
+            const Entry* pentry = HashToEntry(apTable, aHashValue);
+            if (pentry && pentry->pNext)
+            {
+                do
+                {
+                    if (pentry->QKey() == aKey)
+                    {
+                        presult = pentry;
+                        break;
+                    }
+                    pentry = pentry->pNext;
+                } while (pentry && pentry != pTerminator);
+            }
+        }
+        return presult;
+    }
+
+    bool QContainsKey(const Entry* apTable, unsigned int auiHashValue, const KeyType& aKey) const
+    {
+        return GetAt(apTable, auiHashValue, aKey) != 0;
+    }
+
+    unsigned int uiSize;
+    unsigned int uiFree;
+    unsigned int uiLastFree;
+    Entry* pTerminator;
+};
+
+template <class T, unsigned int ItemCount>
+struct StaticAllocator
+{
+    char Buffer[sizeof(T) * ItemCount];
+};
+
+template <class KeyType, class StoredType, class AllocatorType>
+class BSTScatterTableBase : protected BSTScatterTableKernel<KeyType, StoredType>, public AllocatorType
+{
+public:
+    bool QContainsKeyImpl(const KeyType& aKey) const { return this->QContainsKey(pTable, this->Hash(aKey), aKey); }
+
+    typename BSTScatterTableKernel<KeyType, StoredType>::Entry* pTable;
+};
+
+template <class KeyType, class StoredType, class AllocatorType>
+class BSTScatterTable : public BSTScatterTableBase<KeyType, StoredType, AllocatorType>
+{
+};
+
+template <class KeyType, class StoredType, unsigned int ItemCount>
+struct BSTStaticHashMapBase
+{
+    struct Allocator;
+    struct ScatterTableType;
+};
+
+// the nested types defined out of their class (the lint refuses the bare name Allocator inside it)
+template <class KeyType, class StoredType, unsigned int ItemCount>
+struct BSTStaticHashMapBase<KeyType, StoredType, ItemCount>::Allocator
+    : StaticAllocator<BSTScatterTableEntry<KeyType, StoredType>, ItemCount>
+{
+};
+
+template <class KeyType, class StoredType, unsigned int ItemCount>
+struct BSTStaticHashMapBase<KeyType, StoredType, ItemCount>::ScatterTableType
+    : BSTScatterTable<KeyType, StoredType, Allocator>
+{
+};
+
+template <class KeyType, class StoredType, class TableType>
+struct BSTHashMapTraits
+{
+};
+
+template <class KeyType, class StoredType, class TableType>
+class BSTHashMapBase : public BSTHashMapTraits<KeyType, StoredType, TableType>, private TableType
+{
+public:
+    bool QContainsKey(const KeyType& aKey) const { return this->QContainsKeyImpl(aKey); }
+};
+
+template <class KeyType, class StoredType, class TableType>
+class BSTHashMap : public BSTHashMapBase<KeyType, StoredType, TableType>
+{
+};
+
+template <class KeyType, class StoredType, unsigned int ItemCount>
+class BSTStaticHashMap
+    : public BSTHashMap<KeyType, StoredType, typename BSTStaticHashMapBase<KeyType, StoredType, ItemCount>::ScatterTableType>
+{
+};
+
+// src: PDB 1.10.155 (member); a private stand-in until include/ has it
+namespace BSConnectPoint
+{
+class SkinAttach
+{
+public:
+    BSTStaticHashMap<NiPointer<NiAVObject>, BSFlattenedBoneRef, 256> KillMap;
+};
+}
+
+// src: PDB 1.10.155 (the closure's members in its order and kind, its constructor, its call operator with its
+// parameter; the closure's name and the first member's name are ours): the inner lambda of KillOldBones' lambda, which
+// moves each child that is not itself a bone to kill onto the destination node and records it as a physics bone
+struct SurvivingChildMover
+{
+    SurvivingChildMover(BSConnectPoint::SkinAttach* const& skinAttach, NiNode*& pdestNode,
+                        BSScrapArray<NiAVObject*>& physicsBoneA)
+        : skinAttach(skinAttach), pdestNode(pdestNode), physicsBoneA(physicsBoneA)
+    {
+    }
+
+    BSContainer::ForEachResult operator()(NiAVObject* apChild) const
+    {
+        if (apChild && !skinAttach->KillMap.QContainsKey(apChild))
+        {
+            pdestNode->AttachChild(apChild, true);
+            physicsBoneA.Add(apChild);
+        }
+        return BSContainer::Continue;
+    }
+
+    BSConnectPoint::SkinAttach* const& skinAttach;
+    NiNode*& pdestNode;
+    BSScrapArray<NiAVObject*>& physicsBoneA;
+};
+
+// The instance is written as its explicit specialization; the body is the template's. Each child of the node is
+// passed to the functor while it answers Continue, and its last answer is returned.
+template <>
+BSContainer::ForEachResult NiNode::ForEachChild<SurvivingChildMover>(const SurvivingChildMover& aFunctor) const
+{
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    for (unsigned int i = 0; result == BSContainer::Continue && i < m_kChildren.GetSize(); ++i)
+    {
+        NiAVObject* child = m_kChildren.GetAt(i);
+        if (child)
+            result = aFunctor(child);
+    }
+    return result;
+}
+}   // namespace ns_NiNode_ForEachChild_lambda_c6a322de
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

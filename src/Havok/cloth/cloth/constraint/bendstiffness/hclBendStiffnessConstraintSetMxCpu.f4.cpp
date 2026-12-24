@@ -11,7 +11,7 @@ namespace ns_hclBendStiffnessConstraintSetMx_solveBatchesRestPoseConfig {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 
 // Q14: Keep the capacity check and timestamp in separate inline methods.
 // The timer method and its parameter and local names are ours.
@@ -47,7 +47,7 @@ public:
 struct hkTimeFunctionHelper {
     hkMonitorStream *m_stream;
     hkTimeFunctionHelper(hkMonitorStream *stream) : m_stream(stream) {}
-    ~hkTimeFunctionHelper() { m_stream->timer(string_92); }
+    ~hkTimeFunctionHelper() { m_stream->timer(str_Et); }
 };
 
 // Q14: hkLocalArray follows the Havok SDK, whose destructor tests `wasReallocated() != true`. A plain negation

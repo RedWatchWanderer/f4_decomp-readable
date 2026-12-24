@@ -6,7 +6,7 @@
 #include <float.h>
 
 // @f4 0x1428fbe00
-namespace ns_Umbra_Transformer_computeActivePlaneSet_Umbra_ActivePlaneSet_Umbra_ActivePlaneSet_m128_m128 {
+namespace ns_Umbra_Transformer_computeActivePlaneSet_2 {
 // A list of plane indices: how many, then the indices.
 struct PlaneIndexList
 {
@@ -23,7 +23,7 @@ public:
         MAX_PLANES = 22
     };
 
-    bool Umbra_Transformer_computeActivePlaneSet_Umbra_ActivePlaneSet_Umbra_ActivePlaneSet_m128_m128(PlaneIndexList* apOutside, const PlaneIndexList* apSubset, const __m128& arPositiveCorner, const __m128& arNegativeCorner) const;
+    bool Umbra_Transformer_computeActivePlaneSet_2(PlaneIndexList* apOutside, const PlaneIndexList* apSubset, const __m128& arPositiveCorner, const __m128& arNegativeCorner) const;
 
     uint8_t ucVolumeHeader[0x1e0];
     __m128 PlaneA[MAX_PLANES];
@@ -49,7 +49,7 @@ static inline __m128 HorizontalSum(const __m128& arVector)
 }
 
 // Collects the planes the box (given by its two corners) lies entirely behind; returns true if there are any.
-bool SIMDPlaneVolume::Umbra_Transformer_computeActivePlaneSet_Umbra_ActivePlaneSet_Umbra_ActivePlaneSet_m128_m128(PlaneIndexList* apOutside, const PlaneIndexList* apSubset, const __m128& arPositiveCorner, const __m128& arNegativeCorner) const
+bool SIMDPlaneVolume::Umbra_Transformer_computeActivePlaneSet_2(PlaneIndexList* apOutside, const PlaneIndexList* apSubset, const __m128& arPositiveCorner, const __m128& arNegativeCorner) const
 {
     float afDistances[MAX_PLANES];
 
@@ -79,7 +79,7 @@ bool SIMDPlaneVolume::Umbra_Transformer_computeActivePlaneSet_Umbra_ActivePlaneS
     apOutside->iCount = iOutside;
     return iOutside > 0;
 }
-}   // namespace ns_Umbra_Transformer_computeActivePlaneSet_Umbra_ActivePlaneSet_Umbra_ActivePlaneSet_m128_m128
+}   // namespace ns_Umbra_Transformer_computeActivePlaneSet_2
 
 // @f4 0x1428fbf10
 namespace ns_Umbra_Transformer_frustumShrinkBox {
@@ -275,7 +275,7 @@ class Matrix4x4 {
     }
     const Vector4 &getRow(int i) const { return m[i]; }
 };
-extern Matrix4x4 Umbra_operator_mul_Umbra_Matrix4x4_Umbra_Matrix4x4(const Matrix4x4 &, const Matrix4x4 &);
+extern Matrix4x4 Umbra_operator_mul_Matrix4x4(const Matrix4x4 &, const Matrix4x4 &);
 static inline __m128 selectVector(__m128 mask, __m128 on, __m128 off) {
     return _mm_or_ps(_mm_and_ps(on, mask), _mm_andnot_ps(mask, off));
 }
@@ -326,7 +326,7 @@ void Transformer::setScissor(const Vector4i &rect) {
     clip.m[1].v[1] = scaleY;
     clip.m[0].v[3] = (scaleX - 1.0f) - (2.0f * offsetX) * scaleX;
     clip.m[1].v[3] = (scaleY - 1.0f) - (2.0f * offsetY) * scaleY;
-    const Matrix4x4 transform = Umbra_operator_mul_Umbra_Matrix4x4_Umbra_Matrix4x4(matrices[0], clip);
+    const Matrix4x4 transform = Umbra_operator_mul_Matrix4x4(matrices[0], clip);
     const Vector4 a = transform.getRow(3);
     planes[2] = a - transform.getRow(0);
     planes[3] = a + transform.getRow(0);

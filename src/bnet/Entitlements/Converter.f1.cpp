@@ -28,17 +28,17 @@ struct StringRef {
     }
 
     // Copies into the in-game id or the annotation.
-    void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char(_impl::TextBuffer<0x100>* apText) const;
+    void bnet_JsonSubString_CopyTo_256_0(_impl::TextBuffer<0x100>* apText) const;
     // Copies into the name.
-    void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_50_1_1_bnet_impl_StdAllocator_char(_impl::TextBuffer<0x48>* apText) const;
+    void bnet_JsonSubString_CopyTo_50_1(_impl::TextBuffer<0x48>* apText) const;
     // Copies into the description.
-    void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_200_1_1_bnet_impl_StdAllocator_char(_impl::TextBuffer<0xd8>* apText) const;
+    void bnet_JsonSubString_CopyTo_200_1(_impl::TextBuffer<0xd8>* apText) const;
     // Copies into the business id.
-    void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_80_1_1_bnet_impl_StdAllocator_char(_impl::TextBuffer<0x60>* apText) const;
+    void bnet_JsonSubString_CopyTo_80_1(_impl::TextBuffer<0x60>* apText) const;
     // Copies into the buid.
-    void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(_impl::TextBuffer<0x38>* apText) const;
+    void bnet_JsonSubString_CopyTo_40_1(_impl::TextBuffer<0x38>* apText) const;
     // Reads the creation date.
-    void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(_impl::TextBuffer<0x38>* apDate) const;
+    void bnet_JsonSubString_CopyTo_33_1(_impl::TextBuffer<0x38>* apDate) const;
 
     const char* pText;
     size_t uiLength;
@@ -105,7 +105,7 @@ struct Unknown_ConvertInt {
 
 // Reads a bool child.
 struct Unknown_ConvertBool {
-    bool bnet_ConversionUtil_ConvertBoolT_operator_call_char_bool_bool(const char* apName, bool& arValue, bool abOptional) const;
+    bool bnet_ConversionUtil_ConvertBoolT_operator_call(const char* apName, bool& arValue, bool abOptional) const;
     const char* pFunction;
     const bnet::ElementNode* pNode;
     uint64_t* pError;
@@ -114,7 +114,7 @@ struct Unknown_ConvertBool {
 
 // Reads a 64-bit child.
 struct Unknown_ConvertUInt64 {
-    bool bnet_ConversionUtil_ConvertInteger64T_operator_call_char_int64_bool(const char* apName, uint64_t& arValue, bool abOptional) const;
+    bool bnet_ConversionUtil_ConvertInteger64T_operator_call_bool(const char* apName, uint64_t& arValue, bool abOptional) const;
     const char* pFunction;
     const bnet::ElementNode* pNode;
     uint64_t* pError;
@@ -132,7 +132,7 @@ struct Unknown_PlatformId;
 
 // Reads an array of enum children.
 struct Unknown_ConvertEnumArray {
-    bool bnet_ConversionUtil_ConvertArrayT_operator_call_4(const char* apName, bnet::Optional<int, 1> (*apParse)(const char*),
+    bool bnet_ConversionUtil_ConvertArrayT_operator_call_int_8(const char* apName, bnet::Optional<int, 1> (*apParse)(const char*),
         Unknown_PlatformIds* apValues, bool abOptional) const;
     const char* pFunction;
     const bnet::ElementNode* pNode;
@@ -182,42 +182,42 @@ bnet::Optional<int, 1> bnet_Entitlements_ConvertPlatformId(const char* apName);
 // Reads the platforms list.
 void bnet_Entitlements_ParsePlatformsOld_8(bnet::StringRef aPlatforms, char* apPlatforms);
 // Formats into the error text.
-void bnet_impl_detail_FixedString_format_8(bnet::ErrorText* apText, const char* apFormat, ...);
+void bnet_impl_detail_FixedString_format_512_0(bnet::ErrorText* apText, const char* apFormat, ...);
 
 // The reply's field names, the caller's name ("ConvertItem") and the "%s: \"%s\" not found in JSON" format.
-extern const char string_3104[];
-extern const char string_1715[];
-extern const char string_3105[];
-extern const char string_3106[];
-extern const char string_3107[];
-extern const char string_3108[];
-extern const char string_3109[];
-extern const char string_3110[];
-extern const char string_681[];
-extern const char string_643[];
-extern const char string_3111[];
-extern const char string_3103[];
-extern const char string_3102[];
-extern const char string_3101[];
-extern const char string_3100[];
-extern const char string_3112[];
-extern const char string_2946[];
-extern const char string_2493[];
-extern const char string_3113[];
-extern const char string_3114[];
-extern const char string_3115[];
-extern const char string_3116[];
-extern const char string_2963[];
-extern const char string_3117[];
-extern const char string_2838[];
-extern const char string_2967[];
+extern const char str_ConvertItem[];
+extern const char str_status[];
+extern const char str_entitlementID[];
+extern const char str_entitlementMappingID[];
+extern const char str_entitlementExpired[];
+extern const char str_entitlementNotYetValid[];
+extern const char str_mappingExpired[];
+extern const char str_mappingNotYetValid[];
+extern const char str_name[];
+extern const char str_description[];
+extern const char str_businessID[];
+extern const char str_franchiseID[];
+extern const char str_productID[];
+extern const char str_categoryID[];
+extern const char str_publisherID[];
+extern const char str_inGameID[];
+extern const char str_buid[];
+extern const char str_creationDate[];
+extern const char str_consumable[];
+extern const char str_stackable[];
+extern const char str_consumed[];
+extern const char str_quantity[];
+extern const char str_annotation[];
+extern const char str_platformIDs[];
+extern const char str_platforms[];
+extern const char str_s_s_not_found_in_JSON[];
 
 // Reads an entitlement item: ids, validity, names, flags, quantity and platforms.
 // src: reasoned from the code (bnet SDK ConvertItem, named by its own error text)
 void bnet_Entitlements_Converter_ConvertItem(const bnet::ElementNode* apNode, Unknown_Item* apItem, uint64_t* apError,
     bnet::ErrorText* apErrorText)
 {
-    const char* const pFunction = string_3104;
+    const char* const pFunction = str_ConvertItem;
     Unknown_ConvertInt kConvertInt = { pFunction, apNode, apError, apErrorText };
     Unknown_ConvertUInt64 kConvertUInt64 = { pFunction, apNode, apError, apErrorText };
     Unknown_ConvertBool kConvertBool = { pFunction, apNode, apError, apErrorText };
@@ -228,26 +228,26 @@ void bnet_Entitlements_Converter_ConvertItem(const bnet::ElementNode* apNode, Un
         kConvertArray.pNode = apNode;
         kConvertArray.pError = apError;
         kConvertArray.pErrorText = apErrorText;
-        if (!kConvertEnum(string_1715, bnet_Entitlements_ItemStatusStringToEnum, apItem->eStatus, false)) {
+        if (!kConvertEnum(str_status, bnet_Entitlements_ItemStatusStringToEnum, apItem->eStatus, false)) {
             return;
         }
     }
-    if (!kConvertInt.bnet_ConversionUtil_ConvertIntegerT_operator_call(string_3105, apItem->iEntitlementId, false)) {
+    if (!kConvertInt.bnet_ConversionUtil_ConvertIntegerT_operator_call(str_entitlementID, apItem->iEntitlementId, false)) {
         return;
     }
-    if (!kConvertInt.bnet_ConversionUtil_ConvertIntegerT_operator_call(string_3106, apItem->iMappingId, false)) {
+    if (!kConvertInt.bnet_ConversionUtil_ConvertIntegerT_operator_call(str_entitlementMappingID, apItem->iMappingId, false)) {
         return;
     }
     Unknown_ConvertValidity kConvertValidity = { kConvertBool, apError, apErrorText };
     {
-        bnet::Optional<int, 1> kValidity = kConvertValidity.bnet_Entitlements_Converter_ConvertItem_helper(string_3108, string_3107);
+        bnet::Optional<int, 1> kValidity = kConvertValidity.bnet_Entitlements_Converter_ConvertItem_helper(str_entitlementNotYetValid, str_entitlementExpired);
         if (!kValidity.IsSet()) {
             return;
         }
         apItem->iEntitlementValidity = kValidity.Get();
     }
     {
-        bnet::Optional<int, 1> kValidity = kConvertValidity.bnet_Entitlements_Converter_ConvertItem_helper(string_3110, string_3109);
+        bnet::Optional<int, 1> kValidity = kConvertValidity.bnet_Entitlements_Converter_ConvertItem_helper(str_mappingNotYetValid, str_mappingExpired);
         if (!kValidity.IsSet()) {
             return;
         }
@@ -255,69 +255,69 @@ void bnet_Entitlements_Converter_ConvertItem(const bnet::ElementNode* apNode, Un
     }
     {
         bnet::StringRef kValue;
-        if (apNode->GetString(string_681, &kValue) == bnet::ElementNode::kOK) {
-            kValue.bnet_JsonSubString_CopyTo_bnet_impl_FixedString_50_1_1_bnet_impl_StdAllocator_char(&apItem->kName);
+        if (apNode->GetString(str_name, &kValue) == bnet::ElementNode::kOK) {
+            kValue.bnet_JsonSubString_CopyTo_50_1(&apItem->kName);
             kValue.clear();
-            if (apNode->GetString(string_643, &kValue) == bnet::ElementNode::kOK) {
-                kValue.bnet_JsonSubString_CopyTo_bnet_impl_FixedString_200_1_1_bnet_impl_StdAllocator_char(&apItem->kDescription);
+            if (apNode->GetString(str_description, &kValue) == bnet::ElementNode::kOK) {
+                kValue.bnet_JsonSubString_CopyTo_200_1(&apItem->kDescription);
                 kValue.clear();
-                if (apNode->GetString(string_3111, &kValue) == bnet::ElementNode::kOK) {
-                    kValue.bnet_JsonSubString_CopyTo_bnet_impl_FixedString_80_1_1_bnet_impl_StdAllocator_char(&apItem->kBusinessId);
+                if (apNode->GetString(str_businessID, &kValue) == bnet::ElementNode::kOK) {
+                    kValue.bnet_JsonSubString_CopyTo_80_1(&apItem->kBusinessId);
                 }
-                if (!kConvertInt.bnet_ConversionUtil_ConvertIntegerT_operator_call(string_3103, apItem->iFranchiseId, false)) {
+                if (!kConvertInt.bnet_ConversionUtil_ConvertIntegerT_operator_call(str_franchiseID, apItem->iFranchiseId, false)) {
                     return;
                 }
-                if (!kConvertInt.bnet_ConversionUtil_ConvertIntegerT_operator_call(string_3102, apItem->iProductId, false)) {
+                if (!kConvertInt.bnet_ConversionUtil_ConvertIntegerT_operator_call(str_productID, apItem->iProductId, false)) {
                     return;
                 }
-                if (!kConvertInt.bnet_ConversionUtil_ConvertIntegerT_operator_call(string_3101, apItem->iCategoryId, false)) {
+                if (!kConvertInt.bnet_ConversionUtil_ConvertIntegerT_operator_call(str_categoryID, apItem->iCategoryId, false)) {
                     return;
                 }
-                if (!kConvertInt.bnet_ConversionUtil_ConvertIntegerT_operator_call(string_3100, apItem->iPublisherId, false)) {
+                if (!kConvertInt.bnet_ConversionUtil_ConvertIntegerT_operator_call(str_publisherID, apItem->iPublisherId, false)) {
                     return;
-                }
-                kValue.clear();
-                if (apNode->GetString(string_3112, &kValue) == bnet::ElementNode::kOK) {
-                    kValue.bnet_JsonSubString_CopyTo_bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char(&apItem->kInGameId);
                 }
                 kValue.clear();
-                if (apNode->GetString(string_2946, &kValue) == bnet::ElementNode::kOK) {
-                    kValue.bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(&apItem->kBuid);
+                if (apNode->GetString(str_inGameID, &kValue) == bnet::ElementNode::kOK) {
+                    kValue.bnet_JsonSubString_CopyTo_256_0(&apItem->kInGameId);
+                }
+                kValue.clear();
+                if (apNode->GetString(str_buid, &kValue) == bnet::ElementNode::kOK) {
+                    kValue.bnet_JsonSubString_CopyTo_40_1(&apItem->kBuid);
                     kValue.clear();
-                    if (apNode->GetString(string_2493, &kValue) == bnet::ElementNode::kOK) {
-                        kValue.bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(&apItem->kCreationDate);
-                        if (!kConvertBool.bnet_ConversionUtil_ConvertBoolT_operator_call_char_bool_bool(string_3113, apItem->bConsumable, false)) {
+                    if (apNode->GetString(str_creationDate, &kValue) == bnet::ElementNode::kOK) {
+                        kValue.bnet_JsonSubString_CopyTo_33_1(&apItem->kCreationDate);
+                        if (!kConvertBool.bnet_ConversionUtil_ConvertBoolT_operator_call(str_consumable, apItem->bConsumable, false)) {
                             return;
                         }
-                        if (!kConvertBool.bnet_ConversionUtil_ConvertBoolT_operator_call_char_bool_bool(string_3114, apItem->bStackable, false)) {
+                        if (!kConvertBool.bnet_ConversionUtil_ConvertBoolT_operator_call(str_stackable, apItem->bStackable, false)) {
                             return;
                         }
-                        kConvertBool.bnet_ConversionUtil_ConvertBoolT_operator_call_char_bool_bool(string_3115, apItem->bConsumed, true);
-                        kConvertUInt64.bnet_ConversionUtil_ConvertInteger64T_operator_call_char_int64_bool(string_3116, apItem->uiQuantity, true);
+                        kConvertBool.bnet_ConversionUtil_ConvertBoolT_operator_call(str_consumed, apItem->bConsumed, true);
+                        kConvertUInt64.bnet_ConversionUtil_ConvertInteger64T_operator_call_bool(str_quantity, apItem->uiQuantity, true);
                         kValue.clear();
-                        if (apNode->GetString(string_2963, &kValue) == bnet::ElementNode::kOK) {
-                            kValue.bnet_JsonSubString_CopyTo_bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char(&apItem->kAnnotation);
+                        if (apNode->GetString(str_annotation, &kValue) == bnet::ElementNode::kOK) {
+                            kValue.bnet_JsonSubString_CopyTo_256_0(&apItem->kAnnotation);
                         }
-                        kConvertArray.bnet_ConversionUtil_ConvertArrayT_operator_call_4(string_3117, bnet_Entitlements_ConvertPlatformId, &apItem->kPlatformIds, true);
+                        kConvertArray.bnet_ConversionUtil_ConvertArrayT_operator_call_int_8(str_platformIDs, bnet_Entitlements_ConvertPlatformId, &apItem->kPlatformIds, true);
                         kValue.clear();
-                        if (apNode->GetString(string_2838, &kValue) == bnet::ElementNode::kOK) {
+                        if (apNode->GetString(str_platforms, &kValue) == bnet::ElementNode::kOK) {
                             bnet_Entitlements_ParsePlatformsOld_8(kValue, apItem->acPlatforms);
                         }
                         *apError = 0;
                     } else {
-                        bnet_impl_detail_FixedString_format_8(apErrorText, string_2967, pFunction, string_2493);
+                        bnet_impl_detail_FixedString_format_512_0(apErrorText, str_s_s_not_found_in_JSON, pFunction, str_creationDate);
                         *apError = 0x0002000000000005ull;
                     }
                 } else {
-                    bnet_impl_detail_FixedString_format_8(apErrorText, string_2967, pFunction, string_2946);
+                    bnet_impl_detail_FixedString_format_512_0(apErrorText, str_s_s_not_found_in_JSON, pFunction, str_buid);
                     *apError = 0x0002000000000005ull;
                 }
             } else {
-                bnet_impl_detail_FixedString_format_8(apErrorText, string_2967, pFunction, string_643);
+                bnet_impl_detail_FixedString_format_512_0(apErrorText, str_s_s_not_found_in_JSON, pFunction, str_description);
                 *apError = 0x0002000000000005ull;
             }
         } else {
-            bnet_impl_detail_FixedString_format_8(apErrorText, string_2967, pFunction, string_681);
+            bnet_impl_detail_FixedString_format_512_0(apErrorText, str_s_s_not_found_in_JSON, pFunction, str_name);
             *apError = 0x0002000000000005ull;
         }
     }

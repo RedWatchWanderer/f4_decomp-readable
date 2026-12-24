@@ -5,7 +5,7 @@
 namespace ns_WorldToCellCoord {
 extern float real_3f800000;
 
-int WorldToCellCoord_float(float argument1)
+int WorldToCellCoord(float argument1)
 {
   float value1;
 

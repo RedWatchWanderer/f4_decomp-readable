@@ -35,7 +35,7 @@ public:
     uint32_t unk2c;
     float strength;
 
-    BSWindModifier* NiPSysModifier_ctor_void();
+    BSWindModifier* NiPSysModifier_ctor();
     void NiPSysModifier_CopyMembers(BSWindModifier* clone, NiCloningProcess& process);
 
     void CopyMembers(BSWindModifier* clone, NiCloningProcess& process)
@@ -58,7 +58,7 @@ BSWindModifier* BSWindModifier::CreateClone(NiCloningProcess& process)
     if (memory)
     {
         clone = static_cast<BSWindModifier*>(memory);
-        clone->NiPSysModifier_ctor_void();
+        clone->NiPSysModifier_ctor();
         clone->strength = 1.0f;
         clone->vtable = BSWindModifier_vftable;
         clone->order = 0xfa0;
@@ -215,7 +215,7 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSWindModifier_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void NiPSysModifier_ctor_void(Result1*);
+void NiPSysModifier_ctor(Result1*);
 
 Result1* BSWindModifier_CreateObject()
 {
@@ -226,7 +226,7 @@ Result1* BSWindModifier_CreateObject()
 	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false));
 	if (r1)
 	{
-	NiPSysModifier_ctor_void(r1);
+	NiPSysModifier_ctor(r1);
 	r1->u30 = 0x3f800000;
 	r1->pVtable = BSWindModifier_vftable;
 	r1->u18 = 0xfa0;
@@ -247,11 +247,11 @@ struct Object
 	unsigned int u30;
 };
 extern void* BSWindModifier_vftable[];
-void NiPSysModifier_ctor_void(Object* apThis);
+void NiPSysModifier_ctor(Object* apThis);
 
 Object* BSWindModifier_ctor(Object* apThis)
 {
-	NiPSysModifier_ctor_void(apThis);
+	NiPSysModifier_ctor(apThis);
 	apThis->pVtable = BSWindModifier_vftable;
 	apThis->u30 = 0x3f800000;
 	apThis->u18 = 0xfa0;
@@ -458,3 +458,33 @@ void BSWindModifier_SetStrength(Self* self, float value)
     self->value = value;
 }
 }   // namespace ns_BSWindModifier_SetStrength
+
+// @f4 0x142af4770
+namespace ns_init_BSWindModifier_WindDir {
+extern float NiPoint3_ZERO;
+extern float NiPoint3_ZERO_y;
+extern float NiPoint3_ZERO_z;
+extern float BSWindModifier_WindDir;
+extern float BSWindModifier_WindDir_y;
+extern float BSWindModifier_WindDir_z;
+
+void init_BSWindModifier_WindDir()
+{
+    BSWindModifier_WindDir = NiPoint3_ZERO;
+    BSWindModifier_WindDir_y = NiPoint3_ZERO_y;
+    BSWindModifier_WindDir_z = NiPoint3_ZERO_z;
+}
+}   // namespace ns_init_BSWindModifier_WindDir
+
+// @f4 0x142af47b0
+namespace ns_init_BSWindModifier_ms_RTTI {
+extern uint8_t BSWindModifier_ms_RTTI;
+extern uint8_t NiPSysModifier_ms_RTTI;
+
+void NiRTTI_ctor(void* owner, const char* name, void* info);
+
+// Tail-calls NiRTTI_ctor with two static records and the class name "BSWindModifier".
+void init_BSWindModifier_ms_RTTI() {
+    return NiRTTI_ctor(&BSWindModifier_ms_RTTI, "BSWindModifier", &NiPSysModifier_ms_RTTI);
+}
+}   // namespace ns_init_BSWindModifier_ms_RTTI

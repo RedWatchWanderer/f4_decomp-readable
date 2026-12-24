@@ -145,7 +145,7 @@ template <class Data, class Link> struct DefaultConstructNodeHelper {
 };
 struct NodeIndex;
 // The insertion passes the map policy and the addresses of both stack slots.
-extern bool BSTBTreePolicy_SetAtImpl_NavMeshSearchClosePoint_2(NodeIndex *self, const unsigned __int64 &arKey,
+extern bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchClosePoint_2(NodeIndex *self, const unsigned __int64 &arKey,
                           Node *const &arValue);
 struct NodeIndex {
   struct Entry {
@@ -250,7 +250,7 @@ protected:
     pnode = arHelper.Create();
     pnode->iKey = key;
     pnode->fCost = cost;
-    BSTBTreePolicy_SetAtImpl_NavMeshSearchClosePoint_2(&index, key, pnode);
+    BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchClosePoint_2(&index, key, pnode);
     return Created;
   }
   __forceinline NodeResult GetOrCreateAStarNode(unsigned __int64 aiKey,

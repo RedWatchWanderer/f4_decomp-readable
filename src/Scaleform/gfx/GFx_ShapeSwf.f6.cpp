@@ -92,8 +92,8 @@ struct TransformerWrapperData
     const void* vtable;
     const void* Tr;
 };
-extern const char Scaleform_Render_TransformerWrapper_vftable[];
-extern const char Scaleform_Render_TransformerWrapper_vftable_2[];
+extern const char Scaleform_Render_TransformerWrapper_vftable_Matrix2x4[];
+extern const char Scaleform_Render_TransformerWrapper_vftable_Scale9GridInfo[];
 
 class MeshProviderBase0
 {
@@ -170,8 +170,8 @@ bool    ShapeDataBase::DefPointTestLocal(Render::ShapeMeshProvider* pshapeMeshPr
         if (testShape)
         {
             TransformerBase* tr = 0;
-            TransformerWrapperData trAffine = { Scaleform_Render_TransformerWrapper_vftable, 0 };
-            TransformerWrapperData trScale9 = { Scaleform_Render_TransformerWrapper_vftable_2, 0 };
+            TransformerWrapperData trAffine = { Scaleform_Render_TransformerWrapper_vftable_Matrix2x4, 0 };
+            TransformerWrapperData trScale9 = { Scaleform_Render_TransformerWrapper_vftable_Scale9GridInfo, 0 };
 
             if (s9g)
             {

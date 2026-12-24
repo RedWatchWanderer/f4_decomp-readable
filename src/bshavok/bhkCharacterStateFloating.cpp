@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
+#include <stdint.h>
 
 // @f4 0x141e14ac0
 namespace ns_bhkCharacterStateFloating_ctor {
@@ -52,3 +53,15 @@ void* DeletebhkCharacterStateFloating(void* object, uint32_t flags) {
     return object;
 }
 }   // namespace ns_bhkCharacterStateFloating_scalar_deleting_dtor
+
+// @f4 0x142b146d0
+namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharacterStateFloating {
+extern float fHk2BSScaleSC_bhkCharacterStateFloating;
+extern float fBS2HkScaleSC_bhkCharacterStateFloating;
+
+// Derives one global setting from another at startup.
+void init_bhkConvert_fBS2HkScaleSC_bhkCharacterStateFloating()
+{
+    fBS2HkScaleSC_bhkCharacterStateFloating = 1.0f / fHk2BSScaleSC_bhkCharacterStateFloating;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharacterStateFloating

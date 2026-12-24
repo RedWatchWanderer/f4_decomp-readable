@@ -4,7 +4,11 @@
 #include <xmmintrin.h>
 #include "MemoryManager.h"
 #include <new>
+#include <stddef.h>
 #include <stdint.h>
+#include "BSFixedString.h"
+#include "NiObject.h"
+#include "Setting.h"
 
 // @f4 0x141bcfea0
 namespace ns_NiBinaryExtraData_CopyMembers {
@@ -26,7 +30,7 @@ struct Object
 };
 
 void NiExtraData_CopyMembers();
-unsigned __int64 NiMalloc_u_int64(unsigned __int64);
+unsigned __int64 NiMalloc_uint64(unsigned __int64);
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, size_t, const void*, size_t);
 
 void NiBinaryExtraData_CopyMembers(Object* apThis, Arg1* apArg1)
@@ -35,7 +39,7 @@ void NiBinaryExtraData_CopyMembers(Object* apThis, Arg1* apArg1)
 	unsigned int v0 = apThis->u20;
 	if (v0)
 	{
-	unsigned __int64 r1 = NiMalloc_u_int64(v0);
+	unsigned __int64 r1 = NiMalloc_uint64(v0);
 	apArg1->u18 = r1;
 	memcpy_s((void*)r1, apThis->u20, (const void*)apThis->u18, apThis->u20);
 	unsigned int v1 = apThis->u20;
@@ -80,7 +84,7 @@ struct NiBinaryExtraData
     uint32_t m_uiSize;
 };
 
-void* NiMalloc_u_int64(uint64_t);  // _NiMalloc (src: PDB 1.10.155)
+void* NiMalloc_uint64(uint64_t);  // _NiMalloc (src: PDB 1.10.155)
 void NiExtraData_LoadBinary(NiBinaryExtraData*, NiStream*);  // NiExtraData::LoadBinary (src: f4decomp symbol map)
 
 // src: PDB 1.10.155 (function name, parameter names, class names, member names)
@@ -96,7 +100,7 @@ void NiBinaryExtraData::LoadBinary(NiStream* stream)
     entry->unknown008 = entry->unknown008 + value;
     if (this->m_uiSize != 0)
     {
-        object = NiMalloc_u_int64((uint64_t)this->m_uiSize);
+        object = NiMalloc_uint64((uint64_t)this->m_uiSize);
         this->unknown018 = object;
         entry = stream->unknown398;
         value = entry->unknown028(object, this->m_uiSize);
@@ -188,6 +192,125 @@ void SaveBinary(BinaryExtraDataStreamView* data, PairStream& stream)
     }
 }
 }   // namespace ns_NiBinaryExtraData_SaveBinary
+
+// @f4 0x141bd0040
+namespace ns_NiBinaryExtraData_IsEqual {
+extern "C" int memcmp_2(const void* lhs, const void* rhs, size_t count);
+
+struct NiBinaryExtraData_IsEqual_Struct {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    const void* data;
+    uint32_t size;
+};
+
+extern "C" bool NiBinaryExtraData_IsEqual(NiBinaryExtraData_IsEqual_Struct* self, NiBinaryExtraData_IsEqual_Struct* other)
+{
+    if (other == nullptr) {
+        return false;
+    }
+    uint32_t size = self->size;
+    if (size != other->size) {
+        return false;
+    }
+    return memcmp_2(self->data, other->data, size) == 0;
+}
+}   // namespace ns_NiBinaryExtraData_IsEqual
+
+// @f4 0x141bd0150
+namespace ns_NiBinaryExtraData_ctor {
+struct Object
+{
+	void** pVtable;
+	char pad08[0x10];
+	unsigned __int64 u18;
+	unsigned int u20;
+};
+extern void* NiBinaryExtraData_vftable[];
+void NiExtraData_ctor(Object* apThis);
+
+Object* NiBinaryExtraData_ctor(Object* apThis)
+{
+	NiExtraData_ctor(apThis);
+	apThis->pVtable = NiBinaryExtraData_vftable;
+	apThis->u20 = 0;
+	apThis->u18 = 0;
+	return apThis;
+}
+}   // namespace ns_NiBinaryExtraData_ctor
+
+// @f4 0x141bd0180
+namespace ns_NiBinaryExtraData_dtor {
+extern "C" void* NiBinaryExtraData_vftable;
+extern "C" void NiFree_NiMemoryDefines(void* ptr);
+extern "C" void NiExtraData_dtor(void* self);
+
+struct NiBinaryExtraData_141bd0180 {
+    void* vtable;
+    uint64_t unk08;
+    uint64_t unk10;
+    void* unk18;
+};
+
+extern "C" void NiBinaryExtraData_dtor(NiBinaryExtraData_141bd0180* self)
+{
+    self->vtable = &NiBinaryExtraData_vftable;
+    NiFree_NiMemoryDefines(self->unk18);
+    self->unk18 = nullptr;
+    NiExtraData_dtor(self);
+}
+}   // namespace ns_NiBinaryExtraData_dtor
+
+// @f4 0x141bd01c0
+namespace ns_NiBinaryExtraData_scalar_deleting_dtor {
+extern "C" void* NiBinaryExtraData_vftable;
+extern "C" void NiFree_NiMemoryDefines(void* self);
+extern "C" void NiExtraData_dtor(void* self);
+extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
+extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
+extern "C" int MemoryManager_Instance_uiinitFence;
+extern "C" char MemoryManager_Instance_cbuffer;
+
+struct NiBinaryExtraData_141bd01c0 {
+    void* vtable;
+    uint64_t unk08;
+    uint64_t unk10;
+    void* ptr18;
+};
+
+extern "C" NiBinaryExtraData_141bd01c0* NiBinaryExtraData_scalar_deleting_dtor(NiBinaryExtraData_141bd01c0* self, uint32_t flags)
+{
+    self->vtable = &NiBinaryExtraData_vftable;
+    NiFree_NiMemoryDefines(self->ptr18);
+    self->ptr18 = nullptr;
+    NiExtraData_dtor(self);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+    }
+    return self;
+}
+}   // namespace ns_NiBinaryExtraData_scalar_deleting_dtor
+
+// @f4 0x141bd0240
+namespace ns_NiBinaryExtraData_GetRTTI {
+struct NiRTTI;
+extern const NiRTTI NiBinaryExtraData_ms_RTTI;
+
+class NiBinaryExtraData {
+public:
+    virtual const NiRTTI* GetRTTI() const;
+};
+
+// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
+const NiRTTI* NiBinaryExtraData::GetRTTI() const
+{
+    return &NiBinaryExtraData_ms_RTTI;
+}
+}   // namespace ns_NiBinaryExtraData_GetRTTI
 
 // @f4 0x142aefe30
 namespace ns_init_NiBinaryExtraData_ms_RTTI {

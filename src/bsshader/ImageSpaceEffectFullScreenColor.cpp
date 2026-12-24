@@ -87,7 +87,7 @@ void DestroyImageSpaceEffectFullScreenColor(ImageSpaceEffectFullScreenColor_Obje
 // @f4 0x1428a0ff0
 namespace ns_ImageSpaceEffectFullScreenColor_UpdateParams {
 extern "C" void ImageSpaceTexture_SetFilterMode(void* self, int flag);
-extern "C" void ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(void* self, int a, float b, float c, float d, float e);
+extern "C" void ImageSpaceShaderParam_SetPixelConstant_2(void* self, int a, float b, float c, float d, float e);
 extern "C" float ImageSpaceEffectFullScreenColor_FullScreenColorA;
 extern "C" float ImageSpaceEffectFullScreenColor_FullScreenColorA_1;
 extern "C" float ImageSpaceEffectFullScreenColor_FullScreenColorA_2;
@@ -105,7 +105,7 @@ extern "C" bool ImageSpaceEffectFullScreenColor_UpdateParams(Cls* self)
     void* p = *reinterpret_cast<void**>(static_cast<uint8_t*>(self->ptr48) + 8);
     ImageSpaceTexture_SetFilterMode(p, 1);
     void* q = *reinterpret_cast<void**>(self->ptr30);
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(q, 0, ImageSpaceEffectFullScreenColor_FullScreenColorA, ImageSpaceEffectFullScreenColor_FullScreenColorA_1, ImageSpaceEffectFullScreenColor_FullScreenColorA_2, ImageSpaceEffectFullScreenColor_FullScreenColorA_3);
+    ImageSpaceShaderParam_SetPixelConstant_2(q, 0, ImageSpaceEffectFullScreenColor_FullScreenColorA, ImageSpaceEffectFullScreenColor_FullScreenColorA_1, ImageSpaceEffectFullScreenColor_FullScreenColorA_2, ImageSpaceEffectFullScreenColor_FullScreenColorA_3);
     return true;
 }
 }   // namespace ns_ImageSpaceEffectFullScreenColor_UpdateParams

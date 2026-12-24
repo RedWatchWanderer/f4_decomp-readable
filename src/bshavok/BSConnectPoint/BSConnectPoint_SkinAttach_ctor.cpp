@@ -72,12 +72,12 @@ public:
     BSContainer::ForEachResult ForEachChild(const F& arFunctor) const;
 };
 
-extern const char BSTScatterTableKernel_deadbeef_371[];   // the empty-chain sentinel of the fixed hash tables
+extern const char BSTScatterTableKernel_deadbeef_BSFlattenedBoneRef[];   // the empty-chain sentinel of the fixed hash tables
 
 // BSTStaticHashMap<NiPointer<NiAVObject>, BSFlattenedBoneRef, 256>: a hash table with fixed storage: counts at 0x0c, its sentinel at 0x18, 8 KB of entries, the entry pointers after them.
 struct SkinAttachKillMap
 {
-    SkinAttachKillMap() : uiCapacity(0), uiFree(0), uiLastFree(0), pSentinel(BSTScatterTableKernel_deadbeef_371), pEntries(0) {}
+    SkinAttachKillMap() : uiCapacity(0), uiFree(0), uiLastFree(0), pSentinel(BSTScatterTableKernel_deadbeef_BSFlattenedBoneRef), pEntries(0) {}
 
     char cData00[0x0c];
     unsigned int uiCapacity;        // 0x0c

@@ -110,7 +110,7 @@ public:
     }
 };
 
-extern GameScript::AnimCallbackMgr* BSTSingletonSDMBase_pinstanceS_310;
+extern GameScript::AnimCallbackMgr* BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr;
 
 namespace GameScript {
 namespace {
@@ -157,7 +157,7 @@ bool latentMem_ObjectReference_PlaySyncedAnimationAndWaitSS(BSScript::IVirtualMa
                         }
                         new (static_cast<AnimCallbackMgr::AnimEvent*>(kevents.data) + uiIndex) AnimCallbackMgr::AnimEvent(kevent);
                     }
-                    if (!BSTSingletonSDMBase_pinstanceS_310->AddLatent(kevents, apVM, auiStackID))
+                    if (!BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr->AddLatent(kevents, apVM, auiStackID))
                         apVM->PostErrorToLogger(
                             "Failed to register for animation callbacks, but the animations were started. Returning immediately.",
                             auiStackID, BSScript::ErrorLogger::ERR_WARNING);

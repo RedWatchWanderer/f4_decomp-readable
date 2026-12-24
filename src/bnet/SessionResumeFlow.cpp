@@ -82,9 +82,9 @@ public:
     Info info;
 };
 typedef Callback<SessionAuthResult, HttpResponseInfo> AuthCallback;
-struct BoundCallback_bnet_MakeCallback_15 : AuthCallback {
+struct BoundCallback_bnet_MakeCallback_SessionResumeFlow : AuthCallback {
     typedef void (SessionResumeFlow::*Method)();
-    BoundCallback_bnet_MakeCallback_15(SessionResumeFlow*, Method);
+    BoundCallback_bnet_MakeCallback_SessionResumeFlow(SessionResumeFlow*, Method);
     SessionResumeFlow* flow;
     Method method;
 };
@@ -122,7 +122,7 @@ extern OwnedJob bnet_TransportFactory_Create(OwnedRequest&&, JobOptions);
 extern void bnet_detail_Composite_Push(IJobCollection*, const JobHandle_bnet_impl_UniquePtrFactory_StaticCast_bnet_Job_bnet_HttpTransport&);
 
 typedef bnet_SessionResumeRequest_ctor_ SessionResumeRequest;
-typedef BoundCallback_bnet_MakeCallback_15 BoundCallback;
+typedef BoundCallback_bnet_MakeCallback_SessionResumeFlow BoundCallback;
 typedef JobHandle_bnet_impl_UniquePtrFactory_StaticCast_bnet_Job_bnet_HttpTransport JobHandle;
 
 static inline SessionResumeRequest* makeRequest(

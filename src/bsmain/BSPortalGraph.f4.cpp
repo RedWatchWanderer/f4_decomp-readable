@@ -67,7 +67,7 @@ public:
 };
 class BSPortalGraph;
 class BSMultiBoundRoom;
-extern unsigned int BSTScatterTableKernel_deadbeef_368;
+extern unsigned int BSTScatterTableKernel_deadbeef_BSCompoundFrustum;
 class BSPortalGraphEntry : public NiRefObject {
 public:
     BSPortalGraph* pPortalGraph;
@@ -82,7 +82,7 @@ public:
     virtual ~BSPortalGraphEntry();
 };
 // src: PC_PDB_2019 0x141cbbce0
-BSPortalGraphEntry::BSPortalGraphEntry() : kVisibilityMap(&BSTScatterTableKernel_deadbeef_368)
+BSPortalGraphEntry::BSPortalGraphEntry() : kVisibilityMap(&BSTScatterTableKernel_deadbeef_BSCompoundFrustum)
 {
     pPortalGraph = 0;
     uiWorldID = 0;

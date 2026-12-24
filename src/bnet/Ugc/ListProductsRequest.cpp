@@ -9,7 +9,7 @@ namespace ns_bnet_Ugc_ListProductsRequest_ctor {
 struct Request;
 
 void bnet_BaseHttpRequest_AddBNETKey(Request* request);
-void bnet_HttpRequest_ctor_4(Request* request, int32_t method, void* client, const char* path, int32_t flags, void* callback, bool post);
+void bnet_HttpRequest_ctor_128_8(Request* request, int32_t method, void* client, const char* path, int32_t flags, void* callback, bool post);
 void bnet_BaseHttpRequest_AddFingerprint(Request* request);
 
 // src: RTTI ListProductsRequest
@@ -20,7 +20,7 @@ struct Request {
     void** vtable;
     Request(int32_t method, void* client, const char* path, int32_t flags, void* callback, bool post)
     {
-        bnet_HttpRequest_ctor_4(this, method, client, path, flags, callback, post);
+        bnet_HttpRequest_ctor_128_8(this, method, client, path, flags, callback, post);
     }
     ~Request();
 };

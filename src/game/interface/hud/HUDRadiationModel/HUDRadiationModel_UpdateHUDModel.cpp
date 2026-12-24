@@ -172,17 +172,17 @@ struct DisplayAmount {
 };
 
 // Each call receives the address of its captures in the first argument.
-extern bool lambda_96e7210c_operator_call(const EnvironmentalDisplay* capture);
-extern bool lambda_39c2a02e_operator_call(const WarningCondition* capture);
-extern float lambda_caf07508_operator_call(const DisplayAmount* capture);
+extern bool HUDRadiationModel_lambda_96e7210c_operator_call(const EnvironmentalDisplay* capture);
+extern bool HUDRadiationModel_lambda_39c2a02e_operator_call(const WarningCondition* capture);
+extern float HUDRadiationModel_lambda_caf07508_operator_call(const DisplayAmount* capture);
 
 struct CalculateDosage {
     DisplayAmount* amount;
-    float operator()() const { return lambda_caf07508_operator_call(amount); }
+    float operator()() const { return HUDRadiationModel_lambda_caf07508_operator_call(amount); }
 };
 
 inline bool EnvironmentalDisplay::operator()() const {
-    return lambda_96e7210c_operator_call(this);
+    return HUDRadiationModel_lambda_96e7210c_operator_call(this);
 }
 
 // src: PC_PDB_2019 0x140aaa390
@@ -215,7 +215,7 @@ void HUDRadiationModel::UpdateHUDModel()
     showRadiationWarning.state.hasValue = false;
     WarningCondition warning = { &hasInstantDamage, &showEnvironmentalDamage };
     showRadiationWarning.capture = warning;
-    if (lambda_39c2a02e_operator_call(&showRadiationWarning.capture)) {
+    if (HUDRadiationModel_lambda_39c2a02e_operator_call(&showRadiationWarning.capture)) {
         DisplayAmount getRadDisplayAmount = {
             &hasInstantDamage, &instantDamageValue, &showEnvironmentalDamage, &environmentalDamage
         };

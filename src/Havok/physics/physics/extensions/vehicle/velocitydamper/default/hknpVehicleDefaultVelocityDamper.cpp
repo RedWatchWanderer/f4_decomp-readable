@@ -6,7 +6,7 @@
 #include <emmintrin.h>
 
 // @f4 0x141f96f20
-namespace ns_hknpVehicleDefaultVelocityDamper_ctor_void {
+namespace ns_hknpVehicleDefaultVelocityDamper_ctor {
 // src: PC_PDB_2019 0x141f96f20 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -34,7 +34,7 @@ hknpVehicleDefaultVelocityDamper::hknpVehicleDefaultVelocityDamper()
     : m_normalSpinDamping(0.0f), m_collisionSpinDamping(0.0f), m_collisionThreshold(1.0f)
 {
 }
-}   // namespace ns_hknpVehicleDefaultVelocityDamper_ctor_void
+}   // namespace ns_hknpVehicleDefaultVelocityDamper_ctor
 
 // @f4 0x141f96f50
 namespace ns_hknpVehicleDefaultVelocityDamper_applyVelocityDamping {
@@ -44,7 +44,7 @@ void hknpVehicleDefaultVelocityDamper_applyVelocityDamping() {
 }   // namespace ns_hknpVehicleDefaultVelocityDamper_applyVelocityDamping
 
 // @f4 0x141f96f60
-namespace ns_hknpVehicleVelocityDamper_ctor_void {
+namespace ns_hknpVehicleVelocityDamper_ctor_hknpVehicleDefaultVelocityDamper {
 struct Object;
 
 struct Object
@@ -55,10 +55,10 @@ struct Object
 
 extern unsigned char hknpVehicleVelocityDamper_vftable[];
 
-Object* hknpVehicleVelocityDamper_ctor_void(Object* apArg1)
+Object* hknpVehicleVelocityDamper_ctor_hknpVehicleDefaultVelocityDamper(Object* apArg1)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hknpVehicleVelocityDamper_vftable;
     return apArg1;
 }
-}   // namespace ns_hknpVehicleVelocityDamper_ctor_void
+}   // namespace ns_hknpVehicleVelocityDamper_ctor_hknpVehicleDefaultVelocityDamper

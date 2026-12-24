@@ -1,9 +1,2232 @@
 // Functions of bshavok/bhkRagdollPenetrationUtil in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
-#include <new>
+#include <emmintrin.h>
+#include <xmmintrin.h>
 #include "BSTArray.h"
+#include "hkPlanarPrelude.h"
+#include <type_traits>
+#include <intrin.h>
+#include <new>
+#include "havok_base.h"
 #include <stdint.h>
 #include <windows.h>
+#include "BSSpinLock.h"
+
+// @f4 0x141db5330
+namespace ns_hkMath_quadReciprocal_bhkRagdollPenetrationUtil {
+// One Newton-Raphson step refining an approximate reciprocal of four floats.
+__m128 hkMath_quadReciprocal_bhkRagdollPenetrationUtil(const __m128* values)
+{
+    const __m128 estimate = _mm_rcp_ps(*values);
+    const __m128 product = _mm_mul_ps(*values, estimate);
+    return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
+}
+}   // namespace ns_hkMath_quadReciprocal_bhkRagdollPenetrationUtil
+
+// @f4 0x141db5350
+namespace ns_hkMath_quadReciprocalSquareRoot_bhkRagdollPenetrationUtil {
+struct Vector4
+{
+    __m128 value;
+};
+
+// Reciprocal square root of four values with one Newton-Raphson refinement step.
+__m128 hkMath_quadReciprocalSquareRoot_bhkRagdollPenetrationUtil(const Vector4* vector)
+{
+    const __m128 estimate = _mm_rsqrt_ps(vector->value);
+    const __m128 squared = _mm_mul_ps(_mm_mul_ps(vector->value, estimate), estimate);
+    const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
+    return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
+}
+}   // namespace ns_hkMath_quadReciprocalSquareRoot_bhkRagdollPenetrationUtil
+
+// @f4 0x141db5f70
+namespace ns_bhkRagdollPenetrationUtil_ResetSystems {
+extern const float real_447a0000;
+extern float BSPrecisionTimer_fFrequencyMS;
+extern float bhkRagdollPenetrationUtil_fDetectionUpdateTimeSec_uValue_str;
+
+// src: PDB 1.10.155
+struct RagdollDetector;
+
+// src: PDB 1.10.155
+struct RagdollConstrainedSystem {
+    void* pRoot3d;
+    void* spRagdollSystem;
+    RagdollDetector* pDetectionUtil;
+    char PenetratedBones[0x10];
+    bool bPenetrating;
+};
+
+// Layout of the ActiveSystems member: src: PDB 1.10.155
+struct ActiveSystemArray : BSTArrayHeapAllocator, BSTArrayBase {
+};
+
+extern void hkaNpRagdollPenetrationDetector_resetBoneStates(RagdollDetector* detector);
+extern int64_t BSPrecisionTimer_GetTimer();
+
+// src: PDB 1.10.155
+struct RagdollPenetrationUtil {
+    char BaseSubobjects[0x10];
+    ActiveSystemArray ActiveSystems;
+    const void* pWorld;
+    int64_t iStartTime;
+    int64_t iTargetTime;
+
+    // bhkRagdollPenetrationUtil::ResetSystems  // src: PDB 1.10.155
+    void bhkRagdollPenetrationUtil_ResetSystems();
+};
+
+void RagdollPenetrationUtil::bhkRagdollPenetrationUtil_ResetSystems()
+{
+    for (uint32_t i = 0; i < ActiveSystems.size; ++i) {
+        ((RagdollConstrainedSystem**)ActiveSystems.data)[i]->bPenetrating = true;
+        hkaNpRagdollPenetrationDetector_resetBoneStates(((RagdollConstrainedSystem**)ActiveSystems.data)[i]->pDetectionUtil);
+    }
+
+    float scaledUpdateTime = real_447a0000 * bhkRagdollPenetrationUtil_fDetectionUpdateTimeSec_uValue_str;
+    iStartTime = BSPrecisionTimer_GetTimer();
+    iTargetTime = (int64_t)(BSPrecisionTimer_fFrequencyMS * scaledUpdateTime);
+}
+}   // namespace ns_bhkRagdollPenetrationUtil_ResetSystems
+
+// @f4 0x141db6000
+#pragma push_macro("hkSse_floatTwo")
+namespace ns_bhkRagdollPenetrationUtil_castRay {
+// Bind the reciprocal constant to the copy used by this unit.
+#define hkSse_floatTwo hkMath_hkSse_floatTwo
+#undef hkSse_floatTwo
+
+
+class hknpCollisionFilter;
+
+// src: reasoned from the world collision-filter lookup
+class hknpModifierManager {
+public:
+    std::aligned_storage<0x5e8, 8>::type modifierState;
+    const hknpCollisionFilter* m_collisionFilter;
+};
+
+// src: PC_PDB_2019
+class hknpThreadSafetyCheck {
+public:
+    void acquireReadAccess();
+    void releaseReadAccess();
+
+    class ScopedReadAccess {
+    public:
+        __forceinline explicit ScopedReadAccess(hknpThreadSafetyCheck& check) : m_check(check)
+        {
+            m_check.acquireReadAccess();
+        }
+
+        __forceinline ~ScopedReadAccess()
+        {
+            m_check.releaseReadAccess();
+        }
+
+    private:
+        hknpThreadSafetyCheck& m_check;
+    };
+};
+
+// src: RTTI
+class hknpBSWorld {
+public:
+    std::aligned_storage<0x150, 8>::type worldState;
+    hknpModifierManager* m_modifierManager;
+    std::aligned_storage<0x538, 8>::type simulationState;
+    mutable hknpThreadSafetyCheck m_threadSafetyCheck;
+
+    __forceinline const hknpCollisionFilter* getCollisionFilter() const
+    {
+        hknpThreadSafetyCheck::ScopedReadAccess access(m_threadSafetyCheck);
+        return m_modifierManager->m_collisionFilter;
+    }
+};
+
+// src: PC_PDB_2019
+class hkaNpRagdollRaycastInterface {
+public:
+    virtual ~hkaNpRagdollRaycastInterface();
+    virtual hkBool castRay(const hkVector4f&, const hkVector4f&, hkVector4f&, hkVector4f&) = 0;
+};
+
+// src: PC_PDB_2019 (base and active systems field types)
+class BSIntrusiveRefCounted {
+    uint32_t refCount;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {};
+
+// src: PC_PDB_2019 (owner layout)
+class BSPrecisionTimer {
+    int64_t startTime;
+    int64_t elapsedTime;
+};
+
+extern const hkVector4f g_vectorfConstants_3_m128_f32_0;
+
+// src: reasoned from the material, collision filter and user-data fields
+struct hknpQueryFilterData {
+    uint16_t m_materialId;
+    uint32_t m_collisionFilterInfo;
+    uint64_t m_userData;
+
+    __forceinline hknpQueryFilterData()
+        : m_materialId(0xffff), m_collisionFilterInfo(0), m_userData(0)
+    {}
+};
+
+// src: reasoned from the ray origin, direction and cached reciprocal
+struct hkcdRay {
+    hkVector4f m_origin;
+    hkVector4f m_direction;
+    hkVector4f m_invDirection;
+
+    __forceinline hkcdRay() {}
+
+    __forceinline hkcdRay(const hkVector4f& from, const hkVector4f& to)
+    {
+        setEndPoints(from, to);
+    }
+
+    __forceinline void setEndPoints(const hkVector4f& from, const hkVector4f& to)
+    {
+        hkVector4f direction;
+        direction.setSub(to, from);
+        direction.setW(g_vectorfConstants_3_m128_f32_0);
+        m_origin = from;
+        direction.zeroIfTrue(direction.equalZero());
+        m_direction = direction;
+
+        hkVector4f inverse;
+        inverse.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_MAX>(direction);
+        const unsigned int positiveAxes =
+            direction.greaterEqualZero().getMask<hkVector4ComparisonMask::MASK_XYZ>();
+        inverse.m_quad.m128_u32[3] = 0x3f000000 | positiveAxes;
+        m_invDirection = inverse;
+    }
+};
+
+// src: PC_PDB_2019 (query type)
+struct hknpCollisionQuery {
+    const hknpCollisionFilter* m_filter;
+    hknpQueryFilterData m_filterData;
+
+    __forceinline hknpCollisionQuery()
+    {
+        m_filter = 0;
+    }
+};
+
+struct hknpRayCastQuery : hknpCollisionQuery {
+    uint8_t m_flags;
+    hkcdRay m_ray;
+    uint32_t m_rayCastFlags;
+
+    __forceinline hknpRayCastQuery(const hkVector4f& from, const hkVector4f& to)
+        : m_flags(0)
+    {
+        m_ray = hkcdRay(from, to);
+        m_rayCastFlags = 0;
+    }
+};
+
+bool CastRay(const hknpBSWorld*, const hknpRayCastQuery&, hkVector4f&, hkVector4f&);
+
+// src: PC_PDB_2019 0x141db6000
+class bhkRagdollPenetrationUtil : public hkaNpRagdollRaycastInterface, public BSIntrusiveRefCounted {
+public:
+    virtual hkBool castRay(const hkVector4f& arFromWS, const hkVector4f& arToWS,
+                           hkVector4f& arHitPointWS, hkVector4f& arHitNormalWS);
+
+private:
+    struct ConstrainedSystem;
+    BSTArray<ConstrainedSystem*, BSTArrayHeapAllocator> ActiveSystems;
+    const hknpBSWorld* pWorld;
+    BSPrecisionTimer DetectionTimer;
+    int iGroup;
+    unsigned int uiInitAttempts;
+    bool bAttemptToInitializeNextUpdate;
+};
+
+// src: PC_PDB_2019 0x141db6000
+hkBool bhkRagdollPenetrationUtil::castRay(const hkVector4f& arFromWS, const hkVector4f& arToWS,
+                                      hkVector4f& arHitPointWS, hkVector4f& arHitNormalWS)
+{
+    bool hit = false;
+    if (pWorld && arToWS.equal(arFromWS).getMask<hkVector4ComparisonMask::MASK_XYZ>() !=
+                      hkVector4ComparisonMask::MASK_XYZ) {
+        hknpRayCastQuery query(arFromWS, arToWS);
+        query.m_filter = pWorld->getCollisionFilter();
+        const uint32_t ragdollRayLayer = 0x20;
+        query.m_filterData.m_collisionFilterInfo = (static_cast<uint32_t>(iGroup) << 16) | ragdollRayLayer;
+
+        hit = CastRay(pWorld, query, arHitPointWS, arHitNormalWS);
+        if (!hit) {
+            query.m_ray = hkcdRay(arToWS, arFromWS);
+            hit = CastRay(pWorld, query, arHitPointWS, arHitNormalWS);
+        }
+    }
+    return hit;
+}
+}   // namespace ns_bhkRagdollPenetrationUtil_castRay
+#pragma pop_macro("hkSse_floatTwo")
+
+// @f4 0x141db64b0
+namespace ns_bhkRagdollPenetrationUtil_lambda_0feebe27_operator_call {
+struct Result0;
+struct Local18;
+struct Result1;
+
+struct Result0
+{
+	char pad00[0x40];
+	unsigned int u40;
+};
+
+struct Local18
+{
+	char pad00[0x8];
+};
+
+struct Result1
+{
+	unsigned int u0;
+};
+
+Result0* bhkNPCollisionObject_GetBody(unsigned __int64);
+Result1* bhkNPCollisionObject_GetBodyId(unsigned __int64, void*);
+unsigned __int64 bhkNPCollisionObject_AccessWorld(unsigned __int64);
+void hknpWorld_disableBodyFlags(unsigned __int64, unsigned int, unsigned int, unsigned int);
+
+unsigned int bhkRagdollPenetrationUtil_lambda_0feebe27_operator_call(void*, unsigned __int64 auiArg1)
+{
+	Local18 kLocal18;
+	Result0* r0 = bhkNPCollisionObject_GetBody(auiArg1);
+	if ((r0->u40 & 0x100))
+	{
+	Result1* r1 = bhkNPCollisionObject_GetBodyId(auiArg1, &kLocal18);
+	unsigned __int64 r2 = bhkNPCollisionObject_AccessWorld(auiArg1);
+	hknpWorld_disableBodyFlags(r2, r1->u0, 0x100, 0);
+	}
+	return 1;
+}
+}   // namespace ns_bhkRagdollPenetrationUtil_lambda_0feebe27_operator_call
+
+// @f4 0x141db6510
+namespace ns_bhkRagdollPenetrationUtil_lambda_0feebe27_helper_func_cdecl {
+struct Result0;
+struct Local10;
+struct Result1;
+
+struct Result0
+{
+	char pad00[0x40];
+	unsigned int u40;
+};
+
+struct Local10
+{
+	char pad00[0x8];
+};
+
+struct Result1
+{
+	unsigned int u0;
+};
+
+Result0* bhkNPCollisionObject_GetBody();
+Result1* bhkNPCollisionObject_GetBodyId(unsigned __int64, void*);
+unsigned __int64 bhkNPCollisionObject_AccessWorld(unsigned __int64);
+void hknpWorld_disableBodyFlags(unsigned __int64, unsigned int, unsigned int, unsigned int);
+
+unsigned int bhkRagdollPenetrationUtil_lambda_0feebe27_helper_func_cdecl(unsigned __int64 auiArg0)
+{
+	Local10 kLocal10;
+	Result0* r0 = bhkNPCollisionObject_GetBody();
+	if ((r0->u40 & 0x100))
+	{
+	Result1* r1 = bhkNPCollisionObject_GetBodyId(auiArg0, &kLocal10);
+	unsigned __int64 r2 = bhkNPCollisionObject_AccessWorld(auiArg0);
+	hknpWorld_disableBodyFlags(r2, r1->u0, 0x100, 0);
+	}
+	return 1;
+}
+}   // namespace ns_bhkRagdollPenetrationUtil_lambda_0feebe27_helper_func_cdecl
+
+// @f4 0x141db6590
+namespace ns_bhkRagdollPenetrationUtil_lambda_f184a036_operator_call {
+uint8_t bhkNPCollisionObject_IsBodyStaticOrKeyframed(void* source);
+
+// Stores bhkNPCollisionObject_IsBodyStaticOrKeyframed's byte for the source into the byte the holder points to; answers whether it is 0.
+bool bhkRagdollPenetrationUtil_lambda_f184a036_operator_call(uint8_t** holder, void* source)
+{
+    **holder = bhkNPCollisionObject_IsBodyStaticOrKeyframed(source);
+    return **holder == 0;
+}
+}   // namespace ns_bhkRagdollPenetrationUtil_lambda_f184a036_operator_call
+
+// @f4 0x141db65e0
+namespace ns_bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call {
+__int64 hkaPose_accessUnsyncedPoseModelSpace(__int64);
+__int64 bhkNPCollisionObject_GetCollisionFilterInfo(__int64, __int64);
+unsigned char bhkNPCollisionObject_IsAddedToWorld(__int64);
+
+int bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call(__int64 obj, int value, __int64 value2)
+{
+    short idx;
+    __int64 i;
+    __int64 ptr;
+    __int64 ptr2;
+    __int64 ptr3;
+    __int64 value6;
+    __m128 v;
+    __int64 ptr4;
+    __int64 value8;
+    if (bhkNPCollisionObject_IsAddedToWorld(value2) != 0) {
+        if (((unsigned char)((unsigned int)*(int*)bhkNPCollisionObject_GetCollisionFilterInfo(value2, (__int64)&value8) >> 14) & 1) == 0) goto done;
+    }
+    idx = *(short*)((char*)*(__int64*)((char*)*(__int64*)*(__int64*)obj + 0x18) + (__int64)value * 2);
+    if (idx != -1) {
+        i = idx;
+        ptr = hkaPose_accessUnsyncedPoseModelSpace(*(__int64*)((char*)obj + 8));
+        ptr2 = ((i + (i << 1)) << 4) + *(__int64*)ptr;
+        ptr3 = hkaPose_accessUnsyncedPoseModelSpace(*(__int64*)((char*)obj + 8));
+        value6 = (__int64)value + ((__int64)value << 1);
+        v = *(__m128*)ptr2;
+        ptr4 = (value6 << 4) + *(__int64*)ptr3;
+        *(__m128*)ptr4 = v;
+        *(__m128*)((char*)ptr4 + 0x10) = *(__m128*)((char*)ptr2 + 0x10);
+        *(__m128*)((char*)ptr4 + 0x20) = *(__m128*)((char*)ptr2 + 0x20);
+    }
+done:
+    return 1;
+}
+}   // namespace ns_bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call
+
+// @f4 0x141db6a60
+namespace ns_bhkRagdollPenetrationUtil_lambda_831599da_operator_call {
+// src: PC_PDB_2019 0x141db6a60
+
+class NiRTTI
+{
+public:
+    const char* pcName;
+    const NiRTTI* pBaseRTTI;
+};
+
+class NiAVObject;
+
+class NiObject
+{
+public:
+    virtual ~NiObject();
+    virtual void Unk1();
+    virtual const NiRTTI* GetRTTI() const;
+};
+
+extern const NiRTTI bhkRagdollSystem_ms_RTTI;
+
+static __forceinline bool IsKindOf(const NiRTTI& arRTTI, const NiObject* apObject)
+{
+    if (apObject)
+    {
+        for (const NiRTTI* pRTTI = apObject->GetRTTI(); pRTTI; pRTTI = pRTTI->pBaseRTTI)
+        {
+            if (pRTTI == &arRTTI)
+                return true;
+        }
+    }
+    return false;
+}
+
+class bhkPhysicsSystem : public NiObject
+{
+};
+
+class bhkRagdollSystem : public bhkPhysicsSystem
+{
+};
+
+class bhkNPCollisionObject
+{
+public:
+    char m_pad0[0x10];
+    NiAVObject* m_pSceneObject;
+    char m_pad18[0x8];
+    bhkPhysicsSystem* spSystem;
+};
+
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        Continue = 0,
+        Stop = 1
+    };
+}
+
+class BSTObjectArenaScrapAllocBase
+{
+public:
+    BSTObjectArenaScrapAllocBase();
+    void* pAllocator;
+};
+
+struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
+{
+};
+
+template <class T, class Alloc, unsigned int N>
+class BSTObjectArena : public Alloc
+{
+public:
+    struct Page
+    {
+        T aItems[N];
+        Page* pNext;
+    };
+
+    struct iterator
+    {
+        iterator(T* apCurrent, Page* apPage) : pCurrent(apCurrent), pPage(apPage) {}
+        bool operator!=(const iterator& arOther) const { return pCurrent != arOther.pCurrent; }
+        iterator& operator++()
+        {
+            T* pPageEnd = pPage->aItems + N;
+            ++pCurrent;
+            if (pCurrent >= pPageEnd) {
+                pPage = pPage->pNext;
+                if (pPage)
+                    pCurrent = pPage->aItems;
+            }
+            return *this;
+        }
+        T& operator*() const { return *pCurrent; }
+        T* pCurrent;
+        Page* pPage;
+    };
+
+    BSTObjectArena() : pHead(0), ppTail(&pHead), pTail(0), pFree(0), pEnd(0), pBegin(0), uiSize(0) {}
+    ~BSTObjectArena();
+
+    __forceinline iterator end() const
+    {
+        T* p = pEnd;
+        if (pTail) {
+            if (p >= pTail->aItems + N && pTail->pNext)
+                p = pTail->pNext->aItems;
+        }
+        return iterator(p, 0);
+    }
+
+    __forceinline iterator begin() const
+    {
+        return pBegin == pEnd ? end() : iterator(pHead ? pBegin : 0, pHead);
+    }
+
+    __forceinline void Add(T aItem)
+    {
+        new (Reserve()) T(aItem);
+    }
+
+    __forceinline int Find(const T& arItem) const
+    {
+        int iIndex = 0;
+        for (iterator it = begin(), itEnd = end(); it != itEnd; ++iIndex, ++it) {
+            if (*it == arItem)
+                return iIndex;
+        }
+        return -1;
+    }
+
+    Page* pHead;        // +08
+    Page** ppTail;      // +10
+    Page* pTail;        // +18
+    Page* pFree;        // +20
+    T* pEnd;            // +28
+    T* pBegin;          // +30
+    unsigned int uiSize; // +38
+
+private:
+    void* Reserve();
+};
+
+class lambda_831599da86f72e53b4a865b0c3cf2806
+{
+public:
+    BSContainer::ForEachResult operator()(bhkNPCollisionObject* apColObj) const;
+
+    BSTObjectArena<bhkRagdollSystem*, BSTObjectArenaScrapAlloc, 32>& rRagdollSystems;
+    BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>& rRootObjects;
+};
+
+BSContainer::ForEachResult lambda_831599da86f72e53b4a865b0c3cf2806::operator()(bhkNPCollisionObject* apColObj) const
+{
+    if (apColObj->m_pSceneObject && apColObj->spSystem)
+    {
+        bhkRagdollSystem* pRagdoll = static_cast<bhkRagdollSystem*>(apColObj->spSystem);
+        if (rRagdollSystems.Find(pRagdoll) == -1 && IsKindOf(bhkRagdollSystem_ms_RTTI, apColObj->spSystem))
+        {
+            rRagdollSystems.Add(static_cast<bhkRagdollSystem*>(apColObj->spSystem));
+            rRootObjects.Add(apColObj->m_pSceneObject);
+        }
+    }
+    return BSContainer::Continue;
+}
+}   // namespace ns_bhkRagdollPenetrationUtil_lambda_831599da_operator_call
+
+// @f4 0x141db6bc0
+#pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_CastRay {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
+
+class hknpCollisionQueryCollector;
+struct hknpRayCastQuery;
+class hknpWorld;
+class hknpBSWorld;
+
+class hknpWorld
+{
+public:
+    void castRay(const hknpRayCastQuery& arQuery, hknpCollisionQueryCollector* apCollector) const;
+};
+
+class hknpBSWorld : public hknpWorld
+{
+public:
+    char _pad0[0x6d0];
+    void* m_userData;
+};
+
+extern void hknpBSWorld_markForRead(hknpBSWorld* apWorld);
+extern void hknpBSWorld_unmarkForRead(hknpBSWorld* apWorld);
+extern void hknpBSWorld_unmarkForWrite(hknpBSWorld* apWorld);
+
+// The query-side pointer stored in the world's user data.
+struct hknpBSWorldUserData
+{
+    char _pad0[0x60];
+    hknpBSWorld* m_world;
+};
+
+struct hknpBodyInfo
+{
+    int m_bodyId;
+    unsigned short m_shapeMaterialId;
+    unsigned int m_shapeKey;
+    unsigned int m_shapeCollisionFilterInfo;
+    unsigned long long m_shapeUserData;
+};
+
+struct hknpCollisionResult
+{
+    hkVector4f m_position;
+    hkVector4f m_normal;
+    float m_fraction;
+    hknpBodyInfo m_queryBodyInfo;
+    hknpBodyInfo m_hitBodyInfo;
+    int m_queryType;
+    unsigned int m_hitResult;
+};
+
+struct hknpRagdollPenetrationHitCollector
+{
+    void** __vftable;
+    unsigned int m_hints;
+    char _pad1[4];
+    hkVector4f m_earlyOutThreshold;
+    hknpCollisionResult m_hit;
+    bool m_hasHit;
+    char _pad3[15];
+    hknpBSWorld* rWorld;
+};
+
+extern const hkVector4f g_vectorfConstants_34_m128_f32_0;
+extern const float real_7f7fffee;
+extern void* hknpRagdollPenetrationHitCollector_vftable[];
+extern __declspec(thread) unsigned char bhkAutoWorldMark_UseEmptyMarks;
+
+// src: PC_PDB_2019 0x141db6bc0
+bool CastRay(hknpBSWorld const& arWorld, hknpRayCastQuery const& arQuery, hkVector4f& arHitPointWS, hkVector4f& arHitNormalWS)
+{
+    hknpRagdollPenetrationHitCollector rayCollector;
+    rayCollector.m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
+    rayCollector.__vftable = hknpRagdollPenetrationHitCollector_vftable;
+    rayCollector.m_hit.m_fraction = real_7f7fffee;
+    rayCollector.m_hit.m_position.setZero();
+    rayCollector.m_hit.m_normal.setZero();
+    rayCollector.m_hints = 0;
+    rayCollector.rWorld = (hknpBSWorld*)&arWorld;
+    rayCollector.m_hit.m_queryType = 0;
+    rayCollector.m_hit.m_hitResult = 0;
+    rayCollector.m_hit.m_queryBodyInfo.m_bodyId = 0x7fffffff;
+    rayCollector.m_hit.m_queryBodyInfo.m_shapeKey = 0xffffffff;
+    rayCollector.m_hit.m_queryBodyInfo.m_shapeMaterialId = 0xffff;
+    rayCollector.m_hit.m_queryBodyInfo.m_shapeCollisionFilterInfo = 0;
+    rayCollector.m_hit.m_queryBodyInfo.m_shapeUserData = 0;
+    rayCollector.m_hit.m_hitBodyInfo.m_bodyId = 0x7fffffff;
+    rayCollector.m_hit.m_hitBodyInfo.m_shapeKey = 0xffffffff;
+    rayCollector.m_hit.m_hitBodyInfo.m_shapeMaterialId = 0xffff;
+    rayCollector.m_hit.m_hitBodyInfo.m_shapeCollisionFilterInfo = 0;
+    rayCollector.m_hit.m_hitBodyInfo.m_shapeUserData = 0;
+    rayCollector.m_hasHit = false;
+
+    int access = 0;
+    hknpBSWorld* world;
+    void* userData = &arWorld ? arWorld.m_userData : nullptr;
+    if (bhkAutoWorldMark_UseEmptyMarks == 0)
+    {
+        if (userData != nullptr)
+        {
+            world = ((hknpBSWorldUserData*)userData)->m_world;
+            if (world != nullptr)
+                hknpBSWorld_markForRead(world);
+        }
+        else
+        {
+            world = nullptr;
+        }
+    }
+    else
+    {
+        world = nullptr;
+        access = 2;
+    }
+
+    arWorld.castRay(arQuery, (hknpCollisionQueryCollector*)&rayCollector);
+
+    if (world != nullptr)
+    {
+        if (access == 0)
+            hknpBSWorld_unmarkForRead(world);
+        else
+            hknpBSWorld_unmarkForWrite(world);
+    }
+
+    if (rayCollector.m_hasHit)
+    {
+        arHitPointWS = rayCollector.m_hit.m_position;
+        arHitNormalWS = rayCollector.m_hit.m_normal;
+        return true;
+    }
+    return false;
+}
+}   // namespace ns_CastRay
+#pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x141db6d50
+namespace ns_BSTObjectArena_CopyTo_bhkRagdollPenetrationUtil {
+namespace bhkRagdollPenetrationUtil {
+struct ConstrainedSystem;
+}
+class ScrapHeap;
+
+// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+
+// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
+struct Unknown_Functor {
+    const void* const* vtable;
+    BSTArrayHeapAllocator* allocator;
+};
+
+// BSTArrayBase::SetAllocSize.  src: f4decomp_symbols.json
+bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, const Unknown_Functor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
+
+// A BSTArray<bhkRagdollPenetrationUtil::ConstrainedSystem*, BSTArrayHeapAllocator>.
+class Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    // src: f4decomp_symbols.json (BSTArray<bhkRagdollPenetrationUtil::ConstrainedSystem*,BSTArrayHeapAllocator>::SetSize)
+    bool BSTArray_SetSize_bhkRagdollPenetrationUtil(uint32_t auiSize);
+
+    uint32_t GetSize() const { return size; }
+    void Add(bhkRagdollPenetrationUtil::ConstrainedSystem* const& item)
+    {
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        functor.allocator = this;
+        uint32_t index = AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), capacity, sizeof(bhkRagdollPenetrationUtil::ConstrainedSystem*));
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (index != 0xffffffff) {
+            bhkRagdollPenetrationUtil::ConstrainedSystem** pSlot = static_cast<bhkRagdollPenetrationUtil::ConstrainedSystem**>(data) + index;
+            if (pSlot) {
+                *pSlot = item;
+            }
+        }
+    }
+    bool SetAllocSize(uint32_t auiSize)
+    {
+        if (capacity < auiSize) {
+            Unknown_Functor functor;
+            functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+            functor.allocator = this;
+            return BSTArrayBase_SetAllocSize(this, functor, capacity, auiSize, sizeof(bhkRagdollPenetrationUtil::ConstrainedSystem*));
+        }
+        return true;
+    }
+    bhkRagdollPenetrationUtil::ConstrainedSystem*& operator[](uint32_t auiIndex) { return static_cast<bhkRagdollPenetrationUtil::ConstrainedSystem**>(data)[auiIndex]; }
+};
+
+// The scrap-heap allocator of an object arena.  src: PC_PDB_2019 BSTObjectArenaScrapAllocBase
+class BSTObjectArenaScrapAllocBase {
+public:
+    ScrapHeap* pScrapHeap;
+};
+
+// src: PC_PDB_2019 BSTObjectArenaScrapAlloc
+struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
+};
+
+// BSTObjectArena<bhkRagdollPenetrationUtil::ConstrainedSystem*, BSTObjectArenaScrapAlloc, 32>: objects kept in pages of 32.
+// src: PC_PDB_2019 0x141db6d50
+class Unknown_Arena : public BSTObjectArenaScrapAlloc {
+public:
+    // src: PC_PDB_2019 (BSTObjectArena<...>::Page)
+    struct Page {
+        bhkRagdollPenetrationUtil::ConstrainedSystem* cBuffer[32];
+        Page* pNext;
+    };
+
+    // A position in the arena: the item and its page.
+    class const_iterator {
+    public:
+        const_iterator(bhkRagdollPenetrationUtil::ConstrainedSystem** apPos, Page* apPage) : pPos(apPos), pPage(apPage) {}
+
+        bhkRagdollPenetrationUtil::ConstrainedSystem* const& operator*() const { return *pPos; }
+        const_iterator& operator++()
+        {
+            bhkRagdollPenetrationUtil::ConstrainedSystem** pEnd = pPage->cBuffer + 32;
+            ++pPos;
+            if (pPos >= pEnd) {
+                pPage = pPage->pNext;
+                if (pPage) {
+                    pPos = pPage->cBuffer;
+                }
+            }
+            return *this;
+        }
+        bool operator!=(const const_iterator& other) const { return pPos != other.pPos; }
+
+        bhkRagdollPenetrationUtil::ConstrainedSystem** pPos;
+        Page* pPage;
+    };
+
+    const_iterator end() const
+    {
+        bhkRagdollPenetrationUtil::ConstrainedSystem** pPos = pCurrAddPos;
+        if (pCurr && pPos >= pCurr->cBuffer + 32) {
+            Page* pNext = pCurr->pNext;
+            if (pNext) {
+                pPos = pNext->cBuffer;
+            }
+        }
+        return const_iterator(pPos, nullptr);
+    }
+    const_iterator begin() const
+    {
+        return pCurrHeadPos == pCurrAddPos ? end() : const_iterator(pHead ? pCurrHeadPos : nullptr, pHead);
+    }
+
+    // Copies every object of the arena into arDestArray; false when arDestArray cannot grow.
+    bool BSTObjectArena_CopyTo_bhkRagdollPenetrationUtil(Unknown_Array& arDestArray) const;
+
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    bhkRagdollPenetrationUtil::ConstrainedSystem** pCurrAddPos;
+    bhkRagdollPenetrationUtil::ConstrainedSystem** pCurrHeadPos;
+    uint32_t Size;
+};
+
+bool Unknown_Arena::BSTObjectArena_CopyTo_bhkRagdollPenetrationUtil(Unknown_Array& arDestArray) const
+{
+    bool bResult = false;
+    if (arDestArray.GetSize() >= Size) {
+        uint32_t i = 0;
+        for (const_iterator it = begin(), last = end(); it != last; ++it) {
+            arDestArray[i++] = *it;
+        }
+        arDestArray.BSTArray_SetSize_bhkRagdollPenetrationUtil(Size);
+        bResult = true;
+    } else if (arDestArray.SetAllocSize(Size)) {
+        uint32_t i = 0;
+        uint32_t uiOldSize = arDestArray.GetSize();
+        for (const_iterator it = begin(), last = end(); it != last; ++it) {
+            if (i < uiOldSize) {
+                arDestArray[i++] = *it;
+            } else {
+                arDestArray.Add(*it);
+            }
+        }
+        bResult = true;
+    }
+    return bResult;
+}
+}   // namespace ns_BSTObjectArena_CopyTo_bhkRagdollPenetrationUtil
+
+// @f4 0x141db6fd0
+namespace ns_Find_bhkRagdollPenetrationUtil {
+// Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
+// src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
+struct PointerBlock {
+    void* items[32];
+    PointerBlock* next;
+};
+
+struct SegmentIterator {
+    void** current;
+    PointerBlock* block;
+
+    SegmentIterator(void** position, PointerBlock* owner) : current(position), block(owner) {}
+    SegmentIterator(const SegmentIterator& other) : current(other.current), block(other.block) {}
+};
+
+struct SegmentedPointerArray {
+    void* unk00;
+    PointerBlock* readBlock;
+    void* unk10;
+    PointerBlock* lastBlock;
+    void* unk20;
+    void** writeCursor;
+    void** readCursor;
+
+    inline void** Normalize(void** position) const
+    {
+        PointerBlock* block = lastBlock;
+        if (block && position >= block->items + 32) {
+            if (block->next)
+                position = (void**)block->next;
+        }
+        return position;
+    }
+
+    inline SegmentIterator Begin() const
+    {
+        return readCursor == writeCursor ? SegmentIterator(Normalize(writeCursor), 0)
+                                         : SegmentIterator(readBlock ? readCursor : 0, readBlock);
+    }
+};
+
+// src: reasoned name (index of the element equal to *value in read order, -1 when absent)
+int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value)
+{
+    int index = 0;
+    SegmentIterator it = array->Begin();
+    void** end = array->Normalize(array->writeCursor);
+    void** current = it.current;
+    PointerBlock* block = it.block;
+    while (current != end) {
+        if (*current == *value)
+            return index;
+        ++current;
+        ++index;
+        if (current >= block->items + 32) {
+            block = block->next;
+            if (block)
+                current = (void**)block;
+        }
+    }
+    return -1;
+}
+}   // namespace ns_Find_bhkRagdollPenetrationUtil
+
+// @f4 0x141db70b0
+namespace ns_Find_bhkRagdollSystem {
+// Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
+// src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
+struct PointerBlock {
+    void* items[32];
+    PointerBlock* next;
+};
+
+struct SegmentIterator {
+    void** current;
+    PointerBlock* block;
+
+    SegmentIterator(void** position, PointerBlock* owner) : current(position), block(owner) {}
+    SegmentIterator(const SegmentIterator& other) : current(other.current), block(other.block) {}
+};
+
+struct SegmentedPointerArray {
+    void* unk00;
+    PointerBlock* readBlock;
+    void* unk10;
+    PointerBlock* lastBlock;
+    void* unk20;
+    void** writeCursor;
+    void** readCursor;
+
+    inline void** Normalize(void** position) const
+    {
+        PointerBlock* block = lastBlock;
+        if (block && position >= block->items + 32) {
+            if (block->next)
+                position = (void**)block->next;
+        }
+        return position;
+    }
+
+    inline SegmentIterator Begin() const
+    {
+        return readCursor == writeCursor ? SegmentIterator(Normalize(writeCursor), 0)
+                                         : SegmentIterator(readBlock ? readCursor : 0, readBlock);
+    }
+};
+
+// src: reasoned name (index of the element equal to *value in read order, -1 when absent)
+int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value)
+{
+    int index = 0;
+    SegmentIterator it = array->Begin();
+    void** end = array->Normalize(array->writeCursor);
+    void** current = it.current;
+    PointerBlock* block = it.block;
+    while (current != end) {
+        if (*current == *value)
+            return index;
+        ++current;
+        ++index;
+        if (current >= block->items + 32) {
+            block = block->next;
+            if (block)
+                current = (void**)block;
+        }
+    }
+    return -1;
+}
+}   // namespace ns_Find_bhkRagdollSystem
+
+// @f4 0x141db7190
+namespace ns_bhkPhysicsSystem_ForEachBody_lambda_0feebe27 {
+// permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
+
+extern void hknpWorld_disableBodyFlags(uint64_t, uint64_t, uint64_t, uint64_t);
+extern uint64_t bhkNPCollisionObject_Getbhk_hknpBSWorld(uint64_t, uint64_t);
+extern uint64_t bhkNPCollisionObject_GetBody(uint64_t);
+extern uint64_t bhkNPCollisionObject_GetBodyId(uint64_t, uint64_t);
+extern uint64_t bhkNPCollisionObject_AccessWorld(uint64_t);
+
+void bhkPhysicsSystem_ForEachBody_lambda_0feebe27(int64_t argument1)
+{
+  int64_t value1;
+  uint64_t value2;
+  int64_t value3;
+  uint32_t * value4;
+  uint64_t value5;
+  int value6;
+  uint8_t buffer8 [8];
+
+  value1 = *(int64_t *)(argument1 + 0x18);
+  int64_t value1_copy = value1;
+  if ((value1) && (value6 = 0, 0 < *(int *)(value1 + 0x28))) {
+    do {
+      uint64_t arg2 = (uint64_t)(*(int64_t *)(value1 + 0x20) + (int64_t)value6 * 4);
+      uint64_t arg1 = *(uint64_t *)(*(int64_t *)(argument1 + 0x18) + 0x18);
+      value2 = bhkNPCollisionObject_Getbhk_hknpBSWorld(arg1, arg2);
+      if ((0 != value2) && (value3 = bhkNPCollisionObject_GetBody((uint64_t)(value2)), (*(uint32_t *)(value3 + 0x40) & 0x100) != 0)) {
+        value4 = (uint32_t *)bhkNPCollisionObject_GetBodyId((uint64_t)(value2), (uint64_t)(buffer8));
+        value5 = bhkNPCollisionObject_AccessWorld((uint64_t)(value2));
+        hknpWorld_disableBodyFlags((uint64_t)(value5), (uint64_t)(*value4), (uint64_t)(0x100), (uint64_t)(0));
+      }
+      value6 = value6 + 1;
+    } while (value6 < *(int *)(value1 + 0x28));
+  }
+  return;
+}
+}   // namespace ns_bhkPhysicsSystem_ForEachBody_lambda_0feebe27
+
+// @f4 0x141db7240
+namespace ns_bhkPhysicsSystem_ForEachBody_lambda_f184a036 {
+struct Container {
+    void* unk00;
+    void* unk08;
+    void* unk10;
+    void* lookup;
+    uint32_t* elements;
+    int count;
+};
+
+struct Self {
+    void* unk00;
+    void* unk08;
+    void* unk10;
+    Container* container;
+};
+
+struct Result {
+    bool* value;
+};
+
+void* bhkNPCollisionObject_Getbhk_hknpBSWorld(void* lookup, uint32_t* element);
+bool bhkNPCollisionObject_IsBodyStaticOrKeyframed(void* item);
+
+void bhkPhysicsSystem_ForEachBody_lambda_f184a036(Self* self, Result* result)
+{
+    Container* container = self->container;
+    if (!container)
+        return;
+
+    int proceed = 1;
+    for (int index = 0; index < container->count && proceed == 1; ++index)
+    {
+        uint32_t* element = &container->elements[index];
+        void* lookup = self->container->lookup;
+        void* item = bhkNPCollisionObject_Getbhk_hknpBSWorld(lookup, element);
+        if (item)
+        {
+            *result->value = bhkNPCollisionObject_IsBodyStaticOrKeyframed(item);
+            bool value = *result->value;
+            proceed = value == 0;
+        }
+    }
+}
+}   // namespace ns_bhkPhysicsSystem_ForEachBody_lambda_f184a036
+
+// @f4 0x141db72e0
+namespace ns_bhkRagdollSystem_ForEachBoneIdxAndBody_lambda_058319d3 {
+struct hknpBSWorld;
+
+struct hknpBodyIdBaseDiscriminant
+{
+};
+
+struct hknpBodyId
+    : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
+{
+    hknpBodyId();
+    explicit hknpBodyId(int value);
+    hknpBodyId(const hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>& handle);
+};
+
+class bhkNPCollisionObject;
+
+struct ForEachBoneLambda
+{
+    bool operator()(int boneIdx, bhkNPCollisionObject* body) const;
+};
+
+extern "C" bhkNPCollisionObject* bhkNPCollisionObject_Getbhk_hknpBSWorld(
+    const hknpBSWorld* apWorld, const hknpBodyId& aBodyId);
+
+extern "C" int bhkRagdollPenetrationUtil_lambda_058319d3_operator_call(
+    const ForEachBoneLambda* arFunctor, int boneIdx, bhkNPCollisionObject* body);
+
+struct SystemView
+{
+    uint8_t pad00[0x18];
+    hkRefPtr<hknpBSWorld> m_world;                               // 0x18
+    hkArray<hknpBodyId, hkContainerHeapAllocator> m_bodyIds;     // 0x20
+    uint8_t pad30[0x18];
+    hkArray<int, hkContainerHeapAllocator> m_boneIndices;        // 0x48
+};
+
+struct RagdollView
+{
+    uint8_t pad00[0x18];
+    hkRefPtr<SystemView> spSystemInstance;                       // 0x18
+};
+
+// src: PC_PDB_2019 0x141db72e0
+void bhkRagdollSystem_ForEachBoneIdxAndBody_lambda_058319d3(
+    RagdollView* this_,
+    bool aIncludeBodiesNotInSkeleton,
+    const ForEachBoneLambda& arFunctor)
+{
+    SystemView* system = this_->spSystemInstance;
+    if (system != 0) {
+        int result = 1;
+        int i = 0;
+        if (system->m_bodyIds.getSize() > 0) {
+            do {
+                if (result != 1)
+                    break;
+                bhkNPCollisionObject* body = bhkNPCollisionObject_Getbhk_hknpBSWorld(
+                    this_->spSystemInstance->m_world,
+                    system->m_bodyIds[i]);
+                if (body != 0) {
+                    const hknpBodyId bodyId = system->m_bodyIds[i];
+                    hkArray<hknpBodyId, hkContainerHeapAllocator>& ids = system->m_bodyIds;
+                    int bodyIdx = ids.indexOf(bodyId);
+                    int boneIdx = bodyIdx != -1
+                        ? system->m_boneIndices.indexOf(bodyIdx)
+                        : -1;
+                    if (boneIdx != -1 || aIncludeBodiesNotInSkeleton)
+                        result = bhkRagdollPenetrationUtil_lambda_058319d3_operator_call(&arFunctor, boneIdx, body);
+                }
+                ++i;
+            } while (i < system->m_bodyIds.getSize());
+        }
+    }
+}
+}   // namespace ns_bhkRagdollSystem_ForEachBoneIdxAndBody_lambda_058319d3
+
+// @f4 0x141db7400
+namespace ns_bhkRagdollSystem_ForEachBoneIdxAndBody_lambda_b0ca7cc4 {
+// twin propagate: copied from matched 0x141db72e0 (byte-identical normalised body), references renamed positionally
+
+struct hknpBSWorld;
+
+struct hknpBodyIdBaseDiscriminant
+{
+};
+
+struct hknpBodyId
+    : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
+{
+    hknpBodyId();
+    explicit hknpBodyId(int value);
+    hknpBodyId(const hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>& handle);
+};
+
+class bhkNPCollisionObject;
+
+struct ForEachBoneLambda
+{
+    bool operator()(int boneIdx, bhkNPCollisionObject* body) const;
+};
+
+extern "C" bhkNPCollisionObject* bhkNPCollisionObject_Getbhk_hknpBSWorld(
+    const hknpBSWorld* apWorld, const hknpBodyId& aBodyId);
+
+extern "C" int bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call(
+    const ForEachBoneLambda* arFunctor, int boneIdx, bhkNPCollisionObject* body);
+
+struct SystemView
+{
+    uint8_t pad00[0x18];
+    hkRefPtr<hknpBSWorld> m_world;                               // 0x18
+    hkArray<hknpBodyId, hkContainerHeapAllocator> m_bodyIds;     // 0x20
+    uint8_t pad30[0x18];
+    hkArray<int, hkContainerHeapAllocator> m_boneIndices;        // 0x48
+};
+
+struct RagdollView
+{
+    uint8_t pad00[0x18];
+    hkRefPtr<SystemView> spSystemInstance;                       // 0x18
+};
+
+// src: PC_PDB_2019 0x141db72e0
+void bhkRagdollSystem_ForEachBoneIdxAndBody_lambda_b0ca7cc4(
+    RagdollView* this_,
+    bool aIncludeBodiesNotInSkeleton,
+    const ForEachBoneLambda& arFunctor)
+{
+    SystemView* system = this_->spSystemInstance;
+    if (system != 0) {
+        int result = 1;
+        int i = 0;
+        if (system->m_bodyIds.getSize() > 0) {
+            do {
+                if (result != 1)
+                    break;
+                bhkNPCollisionObject* body = bhkNPCollisionObject_Getbhk_hknpBSWorld(
+                    this_->spSystemInstance->m_world,
+                    system->m_bodyIds[i]);
+                if (body != 0) {
+                    const hknpBodyId bodyId = system->m_bodyIds[i];
+                    hkArray<hknpBodyId, hkContainerHeapAllocator>& ids = system->m_bodyIds;
+                    int bodyIdx = ids.indexOf(bodyId);
+                    int boneIdx = bodyIdx != -1
+                        ? system->m_boneIndices.indexOf(bodyIdx)
+                        : -1;
+                    if (boneIdx != -1 || aIncludeBodiesNotInSkeleton)
+                        result = bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call(&arFunctor, boneIdx, body);
+                }
+                ++i;
+            } while (i < system->m_bodyIds.getSize());
+        }
+    }
+}
+}   // namespace ns_bhkRagdollSystem_ForEachBoneIdxAndBody_lambda_b0ca7cc4
+
+// @f4 0x141db7520
+namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_831599da {
+struct Node;
+struct Context;
+
+struct NodeVtable {
+    void* slots_00_1f[4];
+    Node* (*getOwner)(Node* self);
+    void* slots_28_c7[20];
+    void* (*queryChild)(Node* self);
+};
+
+struct Node {
+    NodeVtable* vtable;
+    char pad_08[0xf8];
+    Node* child;
+    char pad_108[0x20];
+    Node** items;
+    char pad_130[2];
+    unsigned short itemCount;
+};
+
+int bhkRagdollPenetrationUtil_lambda_831599da_operator_call(Context* context, Node* node);
+
+// Visits a node's child, then recurses through the items of its owner.
+int BSVisit_TraverseScenegraphNPCollision_lambda_831599da(Node* node, Context* context)
+{
+    unsigned int index = 0;
+    int result = 0;
+    if (node) {
+        Node* child = node->child;
+        if (child && child->vtable->queryChild(child)) {
+            result = bhkRagdollPenetrationUtil_lambda_831599da_operator_call(context, child);
+        }
+        if (result == 2) {
+            result = 0;
+        } else {
+            Node* owner = node->vtable->getOwner(node);
+            if (owner) {
+                unsigned int count = owner->itemCount;
+                for (; index < count && result != 1; ++index) {
+                    Node* item = owner->items[index];
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_831599da(item, context);
+                }
+            }
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_831599da
+
+// @f4 0x141db7600
+namespace ns_hkArrayUtil_destruct_hkaNpRagdollPenetrationDetector_BonePenetration {
+// src: PC_PDB_2019 0x0x
+class hkContainerHeapAllocator
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void Unknown03();
+	virtual void Free(void* p, int numBytes);
+};
+
+extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
+
+class hkStringPtr
+{
+public:
+	void* m_ptr;
+
+	~hkStringPtr();
+};
+
+class hkMemoryAllocator
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void Unknown03();
+	virtual void Free(void* p, int numBytes);
+};
+
+class hkSignal
+{
+public:
+	void* m_pThis;
+
+	void destroy();
+};
+
+struct hkStringMapOperations
+{
+};
+
+template <typename OPS, typename ALLOC>
+class hkCachedHashMap
+{
+public:
+	~hkCachedHashMap();
+
+	char m_pad[24];
+};
+
+namespace hkTrait
+{
+	template <int N>
+	struct TraitBool
+	{
+	};
+}
+
+class hkArrayUtil
+{
+public:
+	template <typename T>
+	static void destruct(T* p, int n, hkTrait::TraitBool<0> aTrait);
+};
+
+// src: PC_PDB_2019 0x0x
+template <typename T>
+void hkArrayUtil::destruct(T* p, int n, hkTrait::TraitBool<0>)
+{
+	for (int i = n - 1; i >= 0; --i)
+		p[i].~T();
+}
+namespace hkaNpRagdollPenetrationDetector
+{
+	class BonePenetration
+	{
+	public:
+		~BonePenetration();
+
+		char m_pad[48];
+	};
+}
+
+struct Elem
+{
+	hkaNpRagdollPenetrationDetector::BonePenetration m_data;
+};
+
+template void hkArrayUtil::destruct<Elem>(Elem* p, int n, hkTrait::TraitBool<0> aTrait);
+}   // namespace ns_hkArrayUtil_destruct_hkaNpRagdollPenetrationDetector_BonePenetration
+
+// @f4 0x141db7650
+namespace ns_BSTArray_ctor_bhkRagdollPenetrationUtil {
+extern "C" {
+void BSTArrayHeapAllocator_ctor(void* self);
+void BSTArrayBase_ctor(void* self);
+}
+
+// BSTArray_ctor_bhkRagdollPenetrationUtil: construct the array allocator and base, then return it.
+void* BSTArray_ctor_bhkRagdollPenetrationUtil(void* array)
+{
+    BSTArrayHeapAllocator_ctor(array);
+    BSTArrayBase_ctor((char*)array + 0x10);
+    return array;
+}
+}   // namespace ns_BSTArray_ctor_bhkRagdollPenetrationUtil
+
+// @f4 0x141db7670
+namespace ns_BSTObjectArena_ctor_bhkRagdollPenetrationUtil {
+void BSTObjectArenaScrapAllocBase_ctor(void*);
+
+struct Object
+{
+    uint8_t pad0[0x8];
+    void* field1;
+    void* field2;
+    void* field3;
+    void* field4;
+    void* field5;
+    void* field6;
+    int32_t field7;
+};
+
+void* BSTObjectArena_ctor_bhkRagdollPenetrationUtil(void* apArg1)
+{
+    BSTObjectArenaScrapAllocBase_ctor(apArg1);
+    Object* obj = static_cast<Object*>(apArg1);
+    obj->field3 = nullptr;
+    obj->field4 = nullptr;
+    obj->field1 = nullptr;
+    obj->field2 = (uint8_t*)apArg1 + 8;
+    obj->field5 = nullptr;
+    obj->field6 = nullptr;
+    obj->field7 = 0;
+    return apArg1;
+}
+}   // namespace ns_BSTObjectArena_ctor_bhkRagdollPenetrationUtil
+
+// @f4 0x141db76b0
+namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_ctor {
+void BSTObjectArenaScrapAllocBase_ctor(void*);
+
+struct Object
+{
+    uint8_t pad0[0x8];
+    void* field1;
+    void* field2;
+    void* field3;
+    void* field4;
+    void* field5;
+    void* field6;
+    int32_t field7;
+};
+
+void* BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
+{
+    BSTObjectArenaScrapAllocBase_ctor(apArg1);
+    Object* obj = static_cast<Object*>(apArg1);
+    obj->field3 = nullptr;
+    obj->field4 = nullptr;
+    obj->field1 = nullptr;
+    obj->field2 = (uint8_t*)apArg1 + 8;
+    obj->field5 = nullptr;
+    obj->field6 = nullptr;
+    obj->field7 = 0;
+    return apArg1;
+}
+}   // namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_ctor
+
+// @f4 0x141db7900
+namespace ns_BSTArray_dtor_bhkRagdollPenetrationUtil {
+struct BhkRagdollPenetrationUtil_ConstrainedSystem;  // bhkRagdollPenetrationUtil::ConstrainedSystem
+// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
+void BSTArrayBase_dtor(BSTArrayBase* array);
+// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+
+// BSTArray<bhkRagdollPenetrationUtil::ConstrainedSystem*, BSTArrayHeapAllocator>
+struct BhkRagdollPenetrationUtil_ConstrainedSystemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void BSTArray_dtor_bhkRagdollPenetrationUtil();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+};
+
+// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
+void BhkRagdollPenetrationUtil_ConstrainedSystemPtrArray::BSTArray_dtor_bhkRagdollPenetrationUtil()
+{
+    if (data) {
+        Deallocate();
+        size = 0;
+    }
+    BSTArrayBase_dtor(this);
+    BSTArrayHeapAllocator_dtor(this);
+}
+}   // namespace ns_BSTArray_dtor_bhkRagdollPenetrationUtil
+
+// @f4 0x141db7940
+namespace ns_BSTObjectArena_dtor_bhkRagdollPenetrationUtil {
+// One block of the arena: 32 slots, then the link to the next block.
+struct ArenaPage
+{
+    void* slots[32];
+    ArenaPage* next;
+};
+
+struct ObjectArena
+{
+    void* unknown00;
+    ArenaPage* head;        // 08: oldest block
+    ArenaPage** tailLink;   // 10
+    ArenaPage* current;     // 18: block being filled
+    ArenaPage* freePages;   // 20
+    void** writePos;        // 28
+    void** readPos;         // 30
+    uint32_t count;         // 38
+};
+
+void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
+void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
+
+inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
+{
+    if (page == arena->current) {
+        arena->writePos = 0;
+        arena->readPos = 0;
+        arena->tailLink = &arena->head;
+        arena->current = 0;
+    } else {
+        arena->readPos = next->slots;
+    }
+    BSTObjectArenaScrapAlloc_Deallocate(arena, page);
+    arena->head = next;
+}
+
+// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
+void BSTObjectArena_dtor_bhkRagdollPenetrationUtil(ObjectArena* arena)
+{
+    while (arena->count) {
+        ArenaPage* page = arena->head;
+        ++arena->readPos;
+        if (arena->readPos >= page->slots + 32) {
+            ArenaPage* next = page->next;
+            ReleaseHead(arena, page, next);
+        }
+        --arena->count;
+    }
+    while (arena->head) {
+        ArenaPage* next = arena->head->next;
+        ReleaseHead(arena, arena->head, next);
+    }
+    arena->current = 0;
+    arena->writePos = 0;
+    arena->readPos = 0;
+    arena->tailLink = &arena->head;
+    while (arena->freePages) {
+        ArenaPage* next = arena->freePages->next;
+        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
+        arena->freePages = next;
+    }
+    BSTObjectArenaScrapAllocBase_dtor(arena);
+}
+}   // namespace ns_BSTObjectArena_dtor_bhkRagdollPenetrationUtil
+
+// @f4 0x141db7a60
+namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_dtor {
+// One block of the arena: 32 slots, then the link to the next block.
+struct ArenaPage
+{
+    void* slots[32];
+    ArenaPage* next;
+};
+
+struct ObjectArena
+{
+    void* unknown00;
+    ArenaPage* head;        // 08: oldest block
+    ArenaPage** tailLink;   // 10
+    ArenaPage* current;     // 18: block being filled
+    ArenaPage* freePages;   // 20
+    void** writePos;        // 28
+    void** readPos;         // 30
+    uint32_t count;         // 38
+};
+
+void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
+void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
+
+inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
+{
+    if (page == arena->current) {
+        arena->writePos = 0;
+        arena->readPos = 0;
+        arena->tailLink = &arena->head;
+        arena->current = 0;
+    } else {
+        arena->readPos = next->slots;
+    }
+    BSTObjectArenaScrapAlloc_Deallocate(arena, page);
+    arena->head = next;
+}
+
+// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
+void BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_dtor(ObjectArena* arena)
+{
+    while (arena->count) {
+        ArenaPage* page = arena->head;
+        ++arena->readPos;
+        if (arena->readPos >= page->slots + 32) {
+            ArenaPage* next = page->next;
+            ReleaseHead(arena, page, next);
+        }
+        --arena->count;
+    }
+    while (arena->head) {
+        ArenaPage* next = arena->head->next;
+        ReleaseHead(arena, arena->head, next);
+    }
+    arena->current = 0;
+    arena->writePos = 0;
+    arena->readPos = 0;
+    arena->tailLink = &arena->head;
+    while (arena->freePages) {
+        ArenaPage* next = arena->freePages->next;
+        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
+        arena->freePages = next;
+    }
+    BSTObjectArenaScrapAllocBase_dtor(arena);
+}
+}   // namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_dtor
+
+// @f4 0x141db7ba0
+namespace ns_hkArray_dtor_BonePenetration {
+// src: PC_PDB_2019 0x141db7ba0
+class hkContainerHeapAllocator
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void Unknown03();
+	virtual void Free(void* p, int numBytes);
+};
+
+extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
+
+namespace hkaNpRagdollPenetrationDetector
+{
+	class BonePenetration
+	{
+	public:
+		~BonePenetration();
+
+		char m_pad[48];
+	};
+}
+
+template <typename T, typename A>
+class hkArrayOut
+{
+public:
+	T* m_data;
+	int m_size;
+	int m_capacityAndFlags;
+
+	~hkArrayOut();
+};
+
+// src: PC_PDB_2019 0x141db7ba0
+template <typename T, typename A>
+hkArrayOut<T, A>::~hkArrayOut()
+{
+	T* pData = m_data;
+	for (int i = m_size - 1; i >= 0; --i)
+		pData[i].~T();
+	m_size = 0;
+	if (m_capacityAndFlags >= 0)
+	{
+		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
+		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+	}
+	m_data = 0;
+	m_capacityAndFlags = 0x80000000;
+}
+template hkArrayOut<hkaNpRagdollPenetrationDetector::BonePenetration, hkContainerHeapAllocator>::~hkArrayOut();
+}   // namespace ns_hkArray_dtor_BonePenetration
+
+// @f4 0x141db7c40
+namespace ns_hkaNpRagdollPenetrationDetector_Output_dtor {
+// src: reasoned name unknown; kept as the placeholder.
+
+struct Elem;
+void hkaNpRagdollPenetrationDetector_BonePenetration_dtor(Elem* elem);
+
+// Element of 0x30 bytes whose destructor is hkaNpRagdollPenetrationDetector_BonePenetration_dtor.
+struct Elem {
+    uint8_t unk00[0x30];
+
+    ~Elem() { hkaNpRagdollPenetrationDetector_BonePenetration_dtor(this); }
+};
+
+// Global heap allocator; the fifth virtual frees a buffer of a given byte size.
+struct Allocator {
+    virtual ~Allocator();
+    virtual void* BlockAlloc(int32_t numBytes);
+    virtual void BlockFree(void* p, int32_t numBytes);
+    virtual void* BufAlloc(int32_t& reqNumBytes);
+    virtual void BufFree(void* p, int32_t numBytes);
+};
+
+extern Allocator hkContainerHeapAllocator_s_alloc;
+
+// Runs the destructors of count elements, last first.
+template <typename T>
+inline void DestructRange(T* t, int32_t count)
+{
+    for (int32_t i = count - 1; i >= 0; i--) {
+        t[i].~T();
+    }
+}
+
+// Array with data pointer, signed count and capacity; the capacity's top bit marks memory it does not own.
+struct LocalArray {
+    Elem* data;
+    int32_t size;
+    int32_t capacityAndFlags;
+
+    void Clear()
+    {
+        DestructRange(data, size);
+        size = 0;
+    }
+
+    int32_t GetCapacity() const { return capacityAndFlags & 0x3fffffff; }
+
+    void ClearAndDeallocate(Allocator& alloc)
+    {
+        Clear();
+        if ((capacityAndFlags & 0x80000000) == 0) {
+            alloc.BufFree(data, GetCapacity() * (int32_t)sizeof(Elem));
+        }
+        data = 0;
+        capacityAndFlags = 0x80000000;
+    }
+
+    void hkaNpRagdollPenetrationDetector_Output_dtor();
+};
+
+void LocalArray::hkaNpRagdollPenetrationDetector_Output_dtor()
+{
+    ClearAndDeallocate(hkContainerHeapAllocator_s_alloc);
+}
+}   // namespace ns_hkaNpRagdollPenetrationDetector_Output_dtor
+
+// @f4 0x141db7cf0
+namespace ns_hkaNpRagdollPenetrationDetector_operator_new {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
+void* hkaNpRagdollPenetrationDetector_operator_new(hk_size_t nbytes)
+{
+    return hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(nbytes));
+}
+}   // namespace ns_hkaNpRagdollPenetrationDetector_operator_new
+
+// @f4 0x141db7d20
+namespace ns_hkaNpRagdollPenetrationDetector_BonePenetration_operator_delete {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void hkaNpRagdollPenetrationDetector_BonePenetration_operator_delete(void* p)
+{
+    if (p)
+    {
+        hkMemoryRouter::getInstance().heap().blockFree(p, 0x30);
+    }
+}
+}   // namespace ns_hkaNpRagdollPenetrationDetector_BonePenetration_operator_delete
+
+// @f4 0x141db7d60
+namespace ns_bhkRagdollPenetrationUtil_operator_delete {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+void bhkRagdollPenetrationUtil_operator_delete(void* block)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
+}
+}   // namespace ns_bhkRagdollPenetrationUtil_operator_delete
+
+// @f4 0x141db7da0
+namespace ns_hkaNpRagdollRaycastInterface_operator_delete {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void hkaNpRagdollRaycastInterface_operator_delete(void* p)
+{
+    if (p)
+    {
+        hkMemoryRouter::getInstance().heap().blockFree(p, 8);
+    }
+}
+}   // namespace ns_hkaNpRagdollRaycastInterface_operator_delete
+
+// @f4 0x141db7de0
+namespace ns_hknpRagdollPenetrationHitCollector_operator_delete {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void hknpRagdollPenetrationHitCollector_operator_delete(void* p)
+{
+    if (p)
+    {
+        hkMemoryRouter::getInstance().heap().blockFree(p, 0xa0);
+    }
+}
+}   // namespace ns_hknpRagdollPenetrationHitCollector_operator_delete
+
+// @f4 0x141db7e20
+namespace ns_NiPointer_bhkRagdollSystem_operator_assign {
+// Private stand-ins (Q5 debt): reference-counted objects with the count at
+// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
+// with 1 in edx to free).
+struct RefCounted42a {
+    virtual void reset();
+    virtual void deleteSelf(unsigned long flags);
+    long count;                       // 0x08
+};
+
+struct RefCell42a {
+    RefCounted42a* held;              // 0x00
+};
+
+// Replaces the held pointer: raises the newcomer's count, stores it, then
+// drops the predecessor, freeing it when the count reaches zero.
+RefCell42a* NiPointer_bhkRagdollSystem_operator_assign(RefCell42a* self, RefCounted42a* next)
+{
+    RefCounted42a* prev = self->held;
+
+    if (prev != next) {
+        if (next != NULL) {
+            _InterlockedIncrement(&next->count);
+        }
+        self->held = next;
+        if (prev != NULL) {
+            if (_InterlockedDecrement(&prev->count) == 0) {
+                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+            }
+        }
+    }
+
+    return self;
+}
+}   // namespace ns_NiPointer_bhkRagdollSystem_operator_assign
+
+// @f4 0x141db7f90
+namespace ns_hkaNpRagdollPenetrationDetector_BonePenetration_scalar_deleting_dtor {
+struct Result1;
+class Type1_58;
+
+struct Result1
+{
+	char pad00[0x58];
+	Type1_58* p58;
+};
+
+class Type1_58
+{
+
+public:
+	virtual void V0();
+	virtual void V1();
+	virtual void V2(unsigned __int64, unsigned int);
+};
+
+extern unsigned int hkMemoryRouter_s_memoryRouter;
+void hkaNpRagdollPenetrationDetector_BonePenetration_dtor();
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+
+unsigned __int64 hkaNpRagdollPenetrationDetector_BonePenetration_scalar_deleting_dtor(unsigned __int64 auiArg0, unsigned int auiArg1)
+{
+	hkaNpRagdollPenetrationDetector_BonePenetration_dtor();
+	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	{
+	if (auiArg0)
+	{
+	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+	r1->p58->V2(auiArg0, 0x30);
+	}
+	}
+	return auiArg0;
+}
+}   // namespace ns_hkaNpRagdollPenetrationDetector_BonePenetration_scalar_deleting_dtor
+
+// @f4 0x141db7fe0
+namespace ns_bhkRagdollPenetrationUtil_ConstrainedSystem_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+void bhkRagdollPenetrationUtil_ConstrainedSystem_dtor(void*, int);
+
+void* bhkRagdollPenetrationUtil_ConstrainedSystem_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    bhkRagdollPenetrationUtil_ConstrainedSystem_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_bhkRagdollPenetrationUtil_ConstrainedSystem_scalar_deleting_dtor
 
 // @f4 0x141db8040
 namespace ns_bhkRagdollPenetrationUtil_scalar_deleting_dtor {
@@ -94,7 +2317,7 @@ uint64_t * hknpRagdollPenetrationHitCollector_scalar_deleting_dtor(uint64_t *arg
 }   // namespace ns_hknpRagdollPenetrationHitCollector_scalar_deleting_dtor
 
 // @f4 0x141db8170
-namespace ns_BSTArray_Add_bhkRagdollPenetrationUtil_ConstrainedSystem {
+namespace ns_BSTArray_Add_bhkRagdollPenetrationUtil {
 // bstarray-template.h: BSTArray<T, Allocator>, the engine's dynamic array template, written over the shared base
 // types of kit include/BSTArray.h (standards Q5: BSTArrayBase, BSTArrayHeapAllocator and BSTArrayAllocatorFunctor
 // come from there and are never redefined here).
@@ -252,13 +2475,13 @@ namespace bhkRagdollPenetrationUtil {
 
 // src: PC_PDB_2019 0x141db8170
 template uint32_t BSTArray<bhkRagdollPenetrationUtil::ConstrainedSystem*, BSTArrayHeapAllocator>::Add(bhkRagdollPenetrationUtil::ConstrainedSystem* const&);
-}   // namespace ns_BSTArray_Add_bhkRagdollPenetrationUtil_ConstrainedSystem
+}   // namespace ns_BSTArray_Add_bhkRagdollPenetrationUtil
 
 // @f4 0x141db81d0
-namespace ns_BSTObjectArena_Add_bhkRagdollPenetrationUtil_ConstrainedSystem {
+namespace ns_BSTObjectArena_Add_bhkRagdollPenetrationUtil {
 extern uint64_t BSTObjectArena_Reserve_bhkRagdollPenetrationUtil(void);
 
-int BSTObjectArena_Add_bhkRagdollPenetrationUtil_ConstrainedSystem(int64_t argument1,uint64_t *argument2)
+int BSTObjectArena_Add_bhkRagdollPenetrationUtil(int64_t argument1,uint64_t *argument2)
 {
   uint64_t *value1;
 
@@ -268,7 +2491,7 @@ int BSTObjectArena_Add_bhkRagdollPenetrationUtil_ConstrainedSystem(int64_t argum
   }
   return *(int *)(argument1 + 0x38) + -1;
 }
-}   // namespace ns_BSTObjectArena_Add_bhkRagdollPenetrationUtil_ConstrainedSystem
+}   // namespace ns_BSTObjectArena_Add_bhkRagdollPenetrationUtil
 
 // @f4 0x141db8200
 namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Add_bhkRagdollPenetrationUtil {
@@ -370,7 +2593,7 @@ Position PagedBuffer::BSTObjectArena_Begin_bhkRagdollPenetrationUtil() const
 }   // namespace ns_BSTObjectArena_Begin_bhkRagdollPenetrationUtil
 
 // @f4 0x141db8310
-namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Begin_void {
+namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Begin {
 // Returns the read position of a paged buffer: at the end of the current page, the start of the next page when
 // there is one; otherwise the current position with its owner.
 
@@ -399,7 +2622,7 @@ public:
         return where;
     }
 
-    Position BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Begin_void() const;
+    Position BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Begin() const;
 
     unsigned char unknown000[8];
     void* owner;
@@ -410,11 +2633,11 @@ public:
     unsigned char* current;
 };
 
-Position PagedBuffer::BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Begin_void() const
+Position PagedBuffer::BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Begin() const
 {
     return current == start ? Position(StartPosition(), 0) : Position(owner ? current : 0, owner);
 }
-}   // namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Begin_void
+}   // namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Begin
 
 // @f4 0x141db8380
 namespace ns_BSTArray_Clear_bhkRagdollPenetrationUtil {
@@ -806,7 +3029,7 @@ void BSTObjectArena_RemoveHeadPage_bhkRagdollPenetrationUtil(Arena* arena, bool 
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_bhkRagdollPenetrationUtil
 
 // @f4 0x141db8940
-namespace ns_BSTObjectArena_RemoveHeadPage_bhkRagdollPenetrationUtil_2 {
+namespace ns_BSTObjectArena_RemoveHeadPage_bhkRagdollSystem {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 struct ConstrainedSystem
@@ -831,7 +3054,7 @@ struct Arena
     ConstrainedSystem* unknown030;
 };
 
-void BSTObjectArena_RemoveHeadPage_bhkRagdollPenetrationUtil_2(Arena* arena, bool removeNow)
+void BSTObjectArena_RemoveHeadPage_bhkRagdollSystem(Arena* arena, bool removeNow)
 {
     ConstrainedSystem** headLink = &arena->head;
     ConstrainedSystem* head = *headLink;
@@ -860,7 +3083,7 @@ void BSTObjectArena_RemoveHeadPage_bhkRagdollPenetrationUtil_2(Arena* arena, boo
         arena->unknown020 = previousHead;
     }
 }
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_bhkRagdollPenetrationUtil_2
+}   // namespace ns_BSTObjectArena_RemoveHeadPage_bhkRagdollSystem
 
 // @f4 0x141db89c0
 namespace ns_BSTObjectArena_Reserve_bhkRagdollPenetrationUtil {
@@ -1158,7 +3381,7 @@ bool BSTArray<hkbVariableValue*, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewS
 }   // namespace ns_BSTArray_SetSize_bhkRagdollPenetrationUtil
 
 // @f4 0x141db8bb0
-namespace ns_hkArrayBase_clearAndDeallocate_bhkRagdollPenetrationUtil {
+namespace ns_hkArrayBase_clearAndDeallocate_BonePenetration {
 // src: PC_PDB_2019 0x141db8bb0
 class hkMemoryAllocator
 {
@@ -1206,7 +3429,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 	m_capacityAndFlags = 0x80000000;
 }
 template class hkArrayBase<hkaNpRagdollPenetrationDetector::BonePenetration>;
-}   // namespace ns_hkArrayBase_clearAndDeallocate_bhkRagdollPenetrationUtil
+}   // namespace ns_hkArrayBase_clearAndDeallocate_BonePenetration
 
 // @f4 0x141db8c40
 namespace ns_hknpRagdollPenetrationHitCollector_addHit {
@@ -1270,7 +3493,7 @@ void hknpRagdollPenetrationHitCollector::addHit(const hknpCollisionResult& hit)
 }   // namespace ns_hknpRagdollPenetrationHitCollector_addHit
 
 // @f4 0x141db8cb0
-namespace ns_BSTObjectArena_begin_void_bhkRagdollPenetrationUtil {
+namespace ns_BSTObjectArena_begin_bhkRagdollPenetrationUtil {
 struct Cursor {
     char* position;
     void* owner;
@@ -1311,15 +3534,15 @@ inline Cursor FilledCursor(Container* container)
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_begin_void_bhkRagdollPenetrationUtil(Container* container, Cursor* result)
+Cursor* BSTObjectArena_begin_bhkRagdollPenetrationUtil(Container* container, Cursor* result)
 {
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_begin_void_bhkRagdollPenetrationUtil
+}   // namespace ns_BSTObjectArena_begin_bhkRagdollPenetrationUtil
 
 // @f4 0x141db8d20
-namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_begin_bhkRagdollPenetrationUtil {
+namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_begin {
 struct Cursor {
     char* position;
     void* owner;
@@ -1360,12 +3583,12 @@ inline Cursor FilledCursor(Container* container)
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_begin_bhkRagdollPenetrationUtil(Container* container, Cursor* result)
+Cursor* BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
 {
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_begin_bhkRagdollPenetrationUtil
+}   // namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_begin
 
 // @f4 0x141db8d90
 namespace ns_hkArrayBase_hkaNpRagdollPenetrationDetector_BonePenetration_clear {
@@ -1422,7 +3645,7 @@ template void hkArrayBase<hkaNpRagdollPenetrationDetector::BonePenetration>::cle
 }   // namespace ns_hkArrayBase_hkaNpRagdollPenetrationDetector_BonePenetration_clear
 
 // @f4 0x141db8df0
-namespace ns_hkArray_clearAndDeallocate_bhkRagdollPenetrationUtil {
+namespace ns_hkArray_clearAndDeallocate_BonePenetration {
 // src: PC_PDB_2019 0x141db8df0
 class hkContainerHeapAllocator
 {
@@ -1475,4 +3698,118 @@ hkArrayOut<T, A>::~hkArrayOut()
 	m_capacityAndFlags = 0x80000000;
 }
 template hkArrayOut<hkaNpRagdollPenetrationDetector::BonePenetration, hkContainerHeapAllocator>::~hkArrayOut();
-}   // namespace ns_hkArray_clearAndDeallocate_bhkRagdollPenetrationUtil
+}   // namespace ns_hkArray_clearAndDeallocate_BonePenetration
+
+// @f4 0x142af8590
+namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkRagdollPenetrationUtil {
+extern float fHk2BSScaleSC_bhkRagdollPenetrationUtil;
+extern float fBS2HkScaleSC_bhkRagdollPenetrationUtil;
+
+// Derives one global setting from another at startup.
+void init_bhkConvert_fBS2HkScaleSC_bhkRagdollPenetrationUtil()
+{
+    fBS2HkScaleSC_bhkRagdollPenetrationUtil = 1.0f / fHk2BSScaleSC_bhkRagdollPenetrationUtil;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkRagdollPenetrationUtil
+
+// @f4 0x142af85b0
+namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkRagdollPenetrationUtil {
+extern float fBS2HkScaleSC_bhkRagdollPenetrationUtil;
+extern float vBS2HkScaleSC_bhkRagdollPenetrationUtil;
+extern float vBS2HkScaleSC_m128_f32_1_bhkRagdollPenetrationUtil;
+extern float vBS2HkScaleSC_m128_f32_2_bhkRagdollPenetrationUtil;
+
+void init_bhkConvert_vBS2HkScaleSC_bhkRagdollPenetrationUtil()
+{
+	vBS2HkScaleSC_bhkRagdollPenetrationUtil = fBS2HkScaleSC_bhkRagdollPenetrationUtil;
+	vBS2HkScaleSC_m128_f32_1_bhkRagdollPenetrationUtil = fBS2HkScaleSC_bhkRagdollPenetrationUtil;
+	vBS2HkScaleSC_m128_f32_2_bhkRagdollPenetrationUtil = fBS2HkScaleSC_bhkRagdollPenetrationUtil;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkRagdollPenetrationUtil
+
+// @f4 0x142c00370
+namespace ns_atexit_bhkRagdollPenetrationUtil_fDesiredVel {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
+class INISettingCollection
+{
+public:
+	virtual ~INISettingCollection();
+	virtual void Add(Setting* apSetting);
+	virtual void Remove(Setting* apSetting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+extern void* bhkRagdollPenetrationUtil_fDesiredVel;
+extern unsigned char SettingT_INISettingCollection_vftable[];
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(void* apSetting);
+
+// src: STRING "fDesiredVel:RagdollAnim" (the key of the setting at bhkRagdollPenetrationUtil_fDesiredVel)
+void DestroyINISetting_fDesiredVel_RagdollAnim()
+{
+	bhkRagdollPenetrationUtil_fDesiredVel = SettingT_INISettingCollection_vftable;
+	SettingT_INISettingCollection_InitCollection();
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bhkRagdollPenetrationUtil_fDesiredVel));
+	Setting_dtor(&bhkRagdollPenetrationUtil_fDesiredVel);
+}
+}   // namespace ns_atexit_bhkRagdollPenetrationUtil_fDesiredVel
+
+// @f4 0x142c003b0
+namespace ns_atexit_bhkRagdollPenetrationUtil_fDetectionUpdateTimeSec {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
+class INISettingCollection
+{
+public:
+	virtual ~INISettingCollection();
+	virtual void Add(Setting* apSetting);
+	virtual void Remove(Setting* apSetting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+extern void* bhkRagdollPenetrationUtil_fDetectionUpdateTimeSec;
+extern unsigned char SettingT_INISettingCollection_vftable[];
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(void* apSetting);
+
+// src: STRING "fDetectionUpdateTimeSec:RagdollAnim" (the key of the setting at bhkRagdollPenetrationUtil_fDetectionUpdateTimeSec)
+void DestroyINISetting_fDetectionUpdateTimeSec_RagdollAnim()
+{
+	bhkRagdollPenetrationUtil_fDetectionUpdateTimeSec = SettingT_INISettingCollection_vftable;
+	SettingT_INISettingCollection_InitCollection();
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bhkRagdollPenetrationUtil_fDetectionUpdateTimeSec));
+	Setting_dtor(&bhkRagdollPenetrationUtil_fDetectionUpdateTimeSec);
+}
+}   // namespace ns_atexit_bhkRagdollPenetrationUtil_fDetectionUpdateTimeSec
+
+// @f4 0x142c003f0
+namespace ns_atexit_bhkRagdollPenetrationUtil_fImpulseLimit {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
+class INISettingCollection
+{
+public:
+	virtual ~INISettingCollection();
+	virtual void Add(Setting* apSetting);
+	virtual void Remove(Setting* apSetting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+extern void* bhkRagdollPenetrationUtil_fImpulseLimit;
+extern unsigned char SettingT_INISettingCollection_vftable[];
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(void* apSetting);
+
+// src: STRING "fImpulseLimit:RagdollAnim" (the key of the setting at bhkRagdollPenetrationUtil_fImpulseLimit)
+void DestroyINISetting_fImpulseLimit_RagdollAnim()
+{
+	bhkRagdollPenetrationUtil_fImpulseLimit = SettingT_INISettingCollection_vftable;
+	SettingT_INISettingCollection_InitCollection();
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bhkRagdollPenetrationUtil_fImpulseLimit));
+	Setting_dtor(&bhkRagdollPenetrationUtil_fImpulseLimit);
+}
+}   // namespace ns_atexit_bhkRagdollPenetrationUtil_fImpulseLimit

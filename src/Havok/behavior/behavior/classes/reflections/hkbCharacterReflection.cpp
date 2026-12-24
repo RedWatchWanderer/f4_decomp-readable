@@ -89,21 +89,21 @@ struct hkTypeInfo
     size_t      size;
 };
 
-extern hkTypeInfo hkbCharacterTypeInfo_2; // hkbCharacterTypeInfo
+extern hkTypeInfo hkbCharacterTypeInfo; // hkbCharacterTypeInfo
 
 void        finishLoadedObjecthkbCharacter(void* object, int32_t finishing);
 void        cleanupLoadedObjecthkbCharacter(void* object);
-const void* getVtablehkbCharacter_hkbCharacterReflection(); // returns the hkbCharacter vtable
+const void* getVtablehkbCharacter(); // returns the hkbCharacter vtable
 
 // Start-up initialiser of the type registration record for hkbCharacter.
 void init_hkbCharacterTypeInfo()
 {
-    const void* vtable = getVtablehkbCharacter_hkbCharacterReflection();
-    hkbCharacterTypeInfo_2.typeName = "hkbCharacter";
-    hkbCharacterTypeInfo_2.scopedName = "!hkbCharacter";
-    hkbCharacterTypeInfo_2.finishLoadedObject = finishLoadedObjecthkbCharacter;
-    hkbCharacterTypeInfo_2.cleanupLoadedObject = cleanupLoadedObjecthkbCharacter;
-    hkbCharacterTypeInfo_2.vtable = vtable;
-    hkbCharacterTypeInfo_2.size = 0xD8;
+    const void* vtable = getVtablehkbCharacter();
+    hkbCharacterTypeInfo.typeName = "hkbCharacter";
+    hkbCharacterTypeInfo.scopedName = "!hkbCharacter";
+    hkbCharacterTypeInfo.finishLoadedObject = finishLoadedObjecthkbCharacter;
+    hkbCharacterTypeInfo.cleanupLoadedObject = cleanupLoadedObjecthkbCharacter;
+    hkbCharacterTypeInfo.vtable = vtable;
+    hkbCharacterTypeInfo.size = 0xD8;
 }
 }   // namespace ns_init_hkbCharacterTypeInfo

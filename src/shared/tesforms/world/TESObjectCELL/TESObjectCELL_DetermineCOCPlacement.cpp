@@ -56,13 +56,13 @@ public:
 // GetTeleport takes the reference as its only argument.
 extern DoorTeleportData* TESObjectREFR_GetTeleport(const TESObjectREFR* self);
 extern TESBoundObject* pCOCMarkerHeading;
-extern TESBoundObject* pXMarker_2;
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern TESBoundObject* pXMarker;
+extern __declspec(thread) unsigned int etMemContextS;
 
 struct MemoryContextScope {
     unsigned int saved;
-    explicit MemoryContextScope(unsigned int context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(unsigned int context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 };
 
 class TESObjectLAND : public TESForm {
@@ -149,7 +149,7 @@ void TESObjectCELL::DetermineCOCPlacement(NiPoint3& aOutPos, NiPoint3& aOutRot) 
             if (!cocMarker && ref->data.pObjectReference == pCOCMarkerHeading &&
                 (IsInterior() || IsPointInCellExterior(ref->data.Location)))
                 cocMarker = ref;
-            if (!mapMarker && ref->data.pObjectReference == pXMarker_2 &&
+            if (!mapMarker && ref->data.pObjectReference == pXMarker &&
                 (IsInterior() || IsPointInCellExterior(ref->data.Location)))
                 mapMarker = ref;
             if (!headingMarker && ref->data.pObjectReference->IsHeadingMarker() &&

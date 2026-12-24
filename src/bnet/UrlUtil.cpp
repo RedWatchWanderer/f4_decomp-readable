@@ -423,7 +423,7 @@ Range* bnet_UrlUtil_ImplFindProtocol_wchar_t(Range* result, const Range* source)
 }   // namespace ns_bnet_UrlUtil_ImplFindProtocol_wchar_t
 
 // @f4 0x1426b6270
-namespace ns_bnet_UrlUtil_FindDomain_bnet_BasicSubString_char {
+namespace ns_bnet_UrlUtil_FindDomain_char {
 struct Pair {
     uint64_t first;
     uint64_t second;
@@ -431,7 +431,7 @@ struct Pair {
 
 void bnet_UrlUtil_ImplFindDomain_char(Pair* self, Pair* src);
 
-Pair* bnet_UrlUtil_FindDomain_bnet_BasicSubString_char(Pair* self, const Pair* rhs)
+Pair* bnet_UrlUtil_FindDomain_char(Pair* self, const Pair* rhs)
 {
     Pair tmp;
     tmp.first = rhs->first;
@@ -439,10 +439,10 @@ Pair* bnet_UrlUtil_FindDomain_bnet_BasicSubString_char(Pair* self, const Pair* r
     bnet_UrlUtil_ImplFindDomain_char(self, &tmp);
     return self;
 }
-}   // namespace ns_bnet_UrlUtil_FindDomain_bnet_BasicSubString_char
+}   // namespace ns_bnet_UrlUtil_FindDomain_char
 
 // @f4 0x1426b62a0
-namespace ns_bnet_UrlUtil_FindDomain_bnet_BasicSubString_wchar_t {
+namespace ns_bnet_UrlUtil_FindDomain_wchar_t {
 struct Pair {
     uint64_t first;
     uint64_t second;
@@ -450,7 +450,7 @@ struct Pair {
 
 void bnet_UrlUtil_ImplFindDomain_wchar_t(Pair* self, Pair* src);
 
-Pair* bnet_UrlUtil_FindDomain_bnet_BasicSubString_wchar_t(Pair* self, const Pair* rhs)
+Pair* bnet_UrlUtil_FindDomain_wchar_t(Pair* self, const Pair* rhs)
 {
     Pair tmp;
     tmp.first = rhs->first;
@@ -458,10 +458,10 @@ Pair* bnet_UrlUtil_FindDomain_bnet_BasicSubString_wchar_t(Pair* self, const Pair
     bnet_UrlUtil_ImplFindDomain_wchar_t(self, &tmp);
     return self;
 }
-}   // namespace ns_bnet_UrlUtil_FindDomain_bnet_BasicSubString_wchar_t
+}   // namespace ns_bnet_UrlUtil_FindDomain_wchar_t
 
 // @f4 0x1426b62d0
-namespace ns_bnet_UrlUtil_FindEndpoint_bnet_BasicSubString_char {
+namespace ns_bnet_UrlUtil_FindEndpoint_char {
 struct Pair {
     uint64_t first;
     uint64_t second;
@@ -469,7 +469,7 @@ struct Pair {
 
 void bnet_UrlUtil_ImplFindEndpoint_char(Pair* self, Pair* src);
 
-Pair* bnet_UrlUtil_FindEndpoint_bnet_BasicSubString_char(Pair* self, const Pair* rhs)
+Pair* bnet_UrlUtil_FindEndpoint_char(Pair* self, const Pair* rhs)
 {
     Pair tmp;
     tmp.first = rhs->first;
@@ -477,10 +477,10 @@ Pair* bnet_UrlUtil_FindEndpoint_bnet_BasicSubString_char(Pair* self, const Pair*
     bnet_UrlUtil_ImplFindEndpoint_char(self, &tmp);
     return self;
 }
-}   // namespace ns_bnet_UrlUtil_FindEndpoint_bnet_BasicSubString_char
+}   // namespace ns_bnet_UrlUtil_FindEndpoint_char
 
 // @f4 0x1426b6300
-namespace ns_bnet_UrlUtil_FindEndpoint_bnet_BasicSubString_wchar_t {
+namespace ns_bnet_UrlUtil_FindEndpoint_wchar_t {
 struct Pair {
     uint64_t first;
     uint64_t second;
@@ -488,7 +488,7 @@ struct Pair {
 
 void bnet_UrlUtil_ImplFindEndpoint_wchar_t(Pair* self, Pair* src);
 
-Pair* bnet_UrlUtil_FindEndpoint_bnet_BasicSubString_wchar_t(Pair* self, const Pair* rhs)
+Pair* bnet_UrlUtil_FindEndpoint_wchar_t(Pair* self, const Pair* rhs)
 {
     Pair tmp;
     tmp.first = rhs->first;
@@ -496,10 +496,10 @@ Pair* bnet_UrlUtil_FindEndpoint_bnet_BasicSubString_wchar_t(Pair* self, const Pa
     bnet_UrlUtil_ImplFindEndpoint_wchar_t(self, &tmp);
     return self;
 }
-}   // namespace ns_bnet_UrlUtil_FindEndpoint_bnet_BasicSubString_wchar_t
+}   // namespace ns_bnet_UrlUtil_FindEndpoint_wchar_t
 
 // @f4 0x1426b6330
-namespace ns_bnet_UrlUtil_FindPort_bnet_BasicSubString_char {
+namespace ns_bnet_UrlUtil_FindPort_char {
 struct Pair {
     uint64_t first;
     uint64_t second;
@@ -507,7 +507,7 @@ struct Pair {
 
 void bnet_UrlUtil_ImplFindPort_char(Pair* self, Pair* src);
 
-Pair* bnet_UrlUtil_FindPort_bnet_BasicSubString_char(Pair* self, const Pair* rhs)
+Pair* bnet_UrlUtil_FindPort_char(Pair* self, const Pair* rhs)
 {
     Pair tmp;
     tmp.first = rhs->first;
@@ -515,10 +515,10 @@ Pair* bnet_UrlUtil_FindPort_bnet_BasicSubString_char(Pair* self, const Pair* rhs
     bnet_UrlUtil_ImplFindPort_char(self, &tmp);
     return self;
 }
-}   // namespace ns_bnet_UrlUtil_FindPort_bnet_BasicSubString_char
+}   // namespace ns_bnet_UrlUtil_FindPort_char
 
 // @f4 0x1426b6360
-namespace ns_bnet_UrlUtil_FindPort_bnet_BasicSubString_wchar_t {
+namespace ns_bnet_UrlUtil_FindPort_wchar_t {
 struct Pair {
     uint64_t first;
     uint64_t second;
@@ -526,7 +526,7 @@ struct Pair {
 
 void bnet_UrlUtil_ImplFindPort_wchar_t(Pair* self, Pair* src);
 
-Pair* bnet_UrlUtil_FindPort_bnet_BasicSubString_wchar_t(Pair* self, const Pair* rhs)
+Pair* bnet_UrlUtil_FindPort_wchar_t(Pair* self, const Pair* rhs)
 {
     Pair tmp;
     tmp.first = rhs->first;
@@ -534,10 +534,10 @@ Pair* bnet_UrlUtil_FindPort_bnet_BasicSubString_wchar_t(Pair* self, const Pair* 
     bnet_UrlUtil_ImplFindPort_wchar_t(self, &tmp);
     return self;
 }
-}   // namespace ns_bnet_UrlUtil_FindPort_bnet_BasicSubString_wchar_t
+}   // namespace ns_bnet_UrlUtil_FindPort_wchar_t
 
 // @f4 0x1426b6390
-namespace ns_bnet_UrlUtil_FindProtocol_bnet_BasicSubString_char {
+namespace ns_bnet_UrlUtil_FindProtocol_char {
 extern "C" void* bnet_UrlUtil_FindProtocol_data;
 extern "C" void* bnet_UrlUtil_FindProtocol_data_2;
 extern "C" void* std_search_char_wchar_t(void* begin, void* end, void* a, void* b);
@@ -552,7 +552,7 @@ struct Result {
     void* size;
 };
 
-extern "C" Result* bnet_UrlUtil_FindProtocol_bnet_BasicSubString_char(Result* result, Range* range)
+extern "C" Result* bnet_UrlUtil_FindProtocol_char(Result* result, Range* range)
 {
     uint8_t* begin = static_cast<uint8_t*>(range->begin);
     uint8_t* end = begin + reinterpret_cast<uintptr_t>(range->end);
@@ -569,10 +569,10 @@ extern "C" Result* bnet_UrlUtil_FindProtocol_bnet_BasicSubString_char(Result* re
     }
     return result;
 }
-}   // namespace ns_bnet_UrlUtil_FindProtocol_bnet_BasicSubString_char
+}   // namespace ns_bnet_UrlUtil_FindProtocol_char
 
 // @f4 0x1426b6400
-namespace ns_bnet_UrlUtil_FindProtocol_bnet_BasicSubString_wchar_t {
+namespace ns_bnet_UrlUtil_FindProtocol_wchar_t {
 struct Range
 {
     uint16_t* begin;
@@ -584,7 +584,7 @@ extern uint64_t bnet_UrlUtil_FindProtocol_data_2;
 
 uint16_t* std_search_wchar_t_wchar_t(uint16_t* firstBegin, uint16_t* firstEnd, uint16_t* secondBegin, uint16_t* secondEnd);
 
-Range* bnet_UrlUtil_FindProtocol_bnet_BasicSubString_wchar_t(Range* result, const Range* source)
+Range* bnet_UrlUtil_FindProtocol_wchar_t(Range* result, const Range* source)
 {
     uint16_t* begin = source->begin;
     uint64_t count = source->count;
@@ -605,4 +605,4 @@ Range* bnet_UrlUtil_FindProtocol_bnet_BasicSubString_wchar_t(Range* result, cons
     }
     return result;
 }
-}   // namespace ns_bnet_UrlUtil_FindProtocol_bnet_BasicSubString_wchar_t
+}   // namespace ns_bnet_UrlUtil_FindProtocol_wchar_t

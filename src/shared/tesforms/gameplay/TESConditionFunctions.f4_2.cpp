@@ -9,7 +9,7 @@ struct AIProcess;
 struct ConsoleLog {
     void PrintLine(const char* fmt, ...);
 };
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern struct TESObjectREFR* pPlayer_2;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
@@ -86,7 +86,7 @@ bool Script::IsGreetingPlayerConditionFunction(ConditionCheckParams& arData, voi
         }
     }
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("IsGreeting the player >> %.2f", afReturnValue);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsGreeting the player >> %.2f", afReturnValue);
     return true;
 }
 }   // namespace ns_Script_IsGreetingPlayerConditionFunction

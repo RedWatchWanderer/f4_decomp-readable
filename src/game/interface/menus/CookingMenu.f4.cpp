@@ -125,9 +125,9 @@ typedef BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> ExtraLi
 extern void TESObjectREFR_AddInventoryItem(TESObjectREFR*, TESBoundObject*, ExtraListPtr, unsigned, TESObjectREFR*, const void*, const TESObjectREFR*);
 struct TutorialEvent { BSFixedString eventName; TESForm* associatedForm; };
 struct TutorialEventSources { char otherSources[0x120]; char tutorialSource; };
-extern TutorialEventSources* BSTSingletonSDMBase_pinstanceS_26;
+extern TutorialEventSources* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern BSFixedString* BSFixedString_ctor_char(BSFixedString*, const char*);
-extern BSFixedString* BSFixedString_ctor_BSFixedString(BSFixedString*, const BSFixedString&);
+extern BSFixedString* BSFixedString_ctor_2(BSFixedString*, const BSFixedString&);
 extern void BSFixedString_dtor(BSFixedString*);
 extern void BSTEventSource_TutorialEvent_Notify(void*, const TutorialEvent&);
 extern void ItemCrafted_NotifyOfItemCrafted(const TESFurniture*, const BGSConstructibleObject*);
@@ -210,9 +210,9 @@ void CookingMenu::BuildConfirmed(bool)
         {
             BSFixedString name;
             TutorialEvent event;
-            BSFixedString_ctor_BSFixedString(&event.eventName, *BSFixedString_ctor_char(&name, "CookingSuccess"));
+            BSFixedString_ctor_2(&event.eventName, *BSFixedString_ctor_char(&name, "CookingSuccess"));
             event.associatedForm = 0;
-            BSTEventSource_TutorialEvent_Notify(&BSTSingletonSDMBase_pinstanceS_26->tutorialSource, event);
+            BSTEventSource_TutorialEvent_Notify(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->tutorialSource, event);
             BSFixedString_dtor(&event.eventName);
             BSFixedString_dtor(&name);
         }
@@ -625,8 +625,8 @@ namespace InventoryUserUIUtils {
 }
 
 // The movie's names ("InfoObj", "RefreshItemCard").  src: reasoned
-extern const char string_639[];
-extern const char string_640[];
+extern const char str_InfoObj[];
+extern const char str_RefreshItemCard[];
 
 // A menu.  src: PC_PDB_2019 (class name)
 class IMenu {
@@ -667,16 +667,16 @@ void CookingMenu::UpdateItemCard(bool abCompare)
     BSScrapArray<BSTTuple<const BGSInventoryItem*, unsigned int> > compareItems;
     if (bSelectedValidRecipe && GetModdedInventoryItem()) {
         Scaleform::GFx::Value infoObj;
-        ItemInfoList.GetMember(string_639, &infoObj);
+        ItemInfoList.GetMember(str_InfoObj, &infoObj);
         BGSInventoryItem emptyItem;
         InventoryUserUIUtils::PopulateItemCardInfo_Helper(infoObj, *GetModdedInventoryItem(), 0, compareItems, false);
-        menuObj.Invoke(string_640);
+        menuObj.Invoke(str_RefreshItemCard);
     } else {
         Scaleform::GFx::Value infoObj;
-        ItemInfoList.GetMember(string_639, &infoObj);
+        ItemInfoList.GetMember(str_InfoObj, &infoObj);
         BGSInventoryItem emptyItem;
         InventoryUserUIUtils::PopulateItemCardInfo_Helper(infoObj, emptyItem, 0, compareItems, false);
-        menuObj.Invoke(string_640);
+        menuObj.Invoke(str_RefreshItemCard);
     }
 }
 }   // namespace ns_CookingMenu_UpdateItemCard
@@ -832,11 +832,11 @@ struct ModChoiceLess
 // BGSTypedKeywordValueArray<9>::ForEachKeyword<lambda>
 void BGSTypedKeywordValueArray_9_ForEachKeyword_lambda_1a3c5b5d(BGSTypedKeywordValueArray9* pkeywords, AddRecipeModChoices& visitor);
 // ArrayPartitionRecursive<WorkbenchMenuBase::ModChoiceData, lambda, BSTArrayHeapAllocator>
-unsigned int ArrayPartitionRecursive_CookingMenu_3(BSTArray<WorkbenchMenuBase::ModChoiceData, BSTArrayHeapAllocator>& array, const ModChoiceLess& less, unsigned int uiLow, unsigned int uiHigh);
+unsigned int ArrayPartitionRecursive_lambda_139aa64f(BSTArray<WorkbenchMenuBase::ModChoiceData, BSTArrayHeapAllocator>& array, const ModChoiceLess& less, unsigned int uiLow, unsigned int uiHigh);
 // ArrayQuickSortRecursive<WorkbenchMenuBase::ModChoiceData, lambda, BSTArrayHeapAllocator>
-void ArrayQuickSortRecursive_CookingMenu_3(BSTArray<WorkbenchMenuBase::ModChoiceData, BSTArrayHeapAllocator>& array, const ModChoiceLess& less, unsigned int uiLow, unsigned int uiHigh);
+void ArrayQuickSortRecursive_lambda_139aa64f(BSTArray<WorkbenchMenuBase::ModChoiceData, BSTArrayHeapAllocator>& array, const ModChoiceLess& less, unsigned int uiLow, unsigned int uiHigh);
 // the entry-adding lambda's operator() of CookingMenu::UpdateModChoiceList
-int lambda_df302c8a_operator_call(AddModChoiceEntry* visitor, WorkbenchMenuBase::ModChoiceData& choice);
+int CookingMenu_lambda_df302c8a_operator_call(AddModChoiceEntry* visitor, WorkbenchMenuBase::ModChoiceData& choice);
 
 class ExamineMenu : public WorkbenchMenuBase
 {
@@ -887,11 +887,11 @@ inline void SortModChoices(BSTArray<WorkbenchMenuBase::ModChoiceData, BSTArrayHe
         unsigned int uiHigh = uiCount - 1;
         if (uiHigh != 0)
         {
-            unsigned int uiPivot = ArrayPartitionRecursive_CookingMenu_3(rArray, less, 0, uiHigh);
+            unsigned int uiPivot = ArrayPartitionRecursive_lambda_139aa64f(rArray, less, 0, uiHigh);
             if (uiPivot != 0)
-                ArrayQuickSortRecursive_CookingMenu_3(rArray, less, 0, uiPivot - 1);
+                ArrayQuickSortRecursive_lambda_139aa64f(rArray, less, 0, uiPivot - 1);
             if (uiPivot < rArray.size - 1)
-                ArrayQuickSortRecursive_CookingMenu_3(rArray, less, uiPivot + 1, uiHigh);
+                ArrayQuickSortRecursive_lambda_139aa64f(rArray, less, uiPivot + 1, uiHigh);
         }
     }
 }
@@ -951,7 +951,7 @@ void CookingMenu::UpdateModChoiceList()
         WorkbenchMenuBase::ModChoiceData* pchoiceEnd = !rModChoices.size ? nullptr : static_cast<WorkbenchMenuBase::ModChoiceData*>(rModChoices.data) + rModChoices.size;
         for (; pchoice != pchoiceEnd; ++pchoice)
         {
-            if (lambda_df302c8a_operator_call(&visitor, *pchoice) != 1)
+            if (CookingMenu_lambda_df302c8a_operator_call(&visitor, *pchoice) != 1)
                 break;
         }
     }
@@ -1151,10 +1151,10 @@ struct _lambda_a56343be926347fb7db98628a45fd6f6_ {
     Scaleform::GFx::Value& entryList;
     BSContainer::ForEachResult operator()(const BSTTuple<NiAVObject*, const BGSKeyword*>& slot)
     {
-        return lambda_a56343be_operator_call(slot);
+        return CookingMenu_lambda_a56343be_operator_call(slot);
     }
     // _lambda_a56343be926347fb7db98628a45fd6f6_::operator()  // src: PC_PDB_2019 0x140b125d0
-    BSContainer::ForEachResult lambda_a56343be_operator_call(BSTTuple<NiAVObject*, const BGSKeyword*> slot);
+    BSContainer::ForEachResult CookingMenu_lambda_a56343be_operator_call(BSTTuple<NiAVObject*, const BGSKeyword*> slot);
 };
 
 // The cooking station menu.  src: PC_PDB_2019 (class name)
@@ -1199,7 +1199,7 @@ void CookingMenu::UpdateModSlotList()
 }   // namespace ns_CookingMenu_UpdateModSlotList
 
 // @f4 0x140b11fb0
-namespace ns_lambda_1a3c5b5d_operator_call {
+namespace ns_CookingMenu_lambda_1a3c5b5d_operator_call {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -1474,7 +1474,7 @@ enum ForEachResult {
 // The cooking menu's lambda: adds a mod choice for the object when the keyword is the one it looks for.
 // src: PC_PDB_2019 0x140b11fb0
 struct Unknown_Lambda {
-    BSContainer::ForEachResult lambda_1a3c5b5d_operator_call(BGSKeyword* apKeyword) const;
+    BSContainer::ForEachResult CookingMenu_lambda_1a3c5b5d_operator_call(BGSKeyword* apKeyword) const;
 
     BGSKeyword** ppKeyword;
     BGSConstructibleObject** ppRecipe;
@@ -1482,7 +1482,7 @@ struct Unknown_Lambda {
     WorkbenchMenuBase* pMenu;
 };
 
-BSContainer::ForEachResult Unknown_Lambda::lambda_1a3c5b5d_operator_call(BGSKeyword* apKeyword) const
+BSContainer::ForEachResult Unknown_Lambda::CookingMenu_lambda_1a3c5b5d_operator_call(BGSKeyword* apKeyword) const
 {
     bool added = false;
     if (apKeyword == *ppKeyword) {
@@ -1492,10 +1492,10 @@ BSContainer::ForEachResult Unknown_Lambda::lambda_1a3c5b5d_operator_call(BGSKeyw
     }
     return added ? BSContainer::kStop : BSContainer::kContinue;
 }
-}   // namespace ns_lambda_1a3c5b5d_operator_call
+}   // namespace ns_CookingMenu_lambda_1a3c5b5d_operator_call
 
 // @f4 0x140b121b0
-namespace ns_lambda_df302c8a_operator_call {
+namespace ns_CookingMenu_lambda_df302c8a_operator_call {
 // src: symbol map
 class BSString;
 // src: RTTI
@@ -1635,24 +1635,24 @@ struct AddPerkEntry
 };
 
 extern void* pPlayer_2;
-extern void* BSTSingletonSDMBase_pinstanceS_121;
+extern void* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 
 void Scaleform_GFx_Movie_CreateObject(void* view, MenuValue* value, void* first, void* second, uint32_t count);
 void Scaleform_GFx_Movie_CreateArray(void* view, MenuValue* value);
 const char* TESFullName_GetFullName_TESForm(TESBoundObject* form);
 void UIUtils_CreateManagedString(void* view, MenuValue* value, const char* text);
 bool BGSConstructibleObject_ListHasRequiredItems(void* requirement, void* context, void* first, void* second);
-bool TESCondition_IsTrue_TESObjectREFR_TESObjectREFR(Conditions* conditions, void* subject, void* target);
+bool TESCondition_IsTrue_TESObjectREFR(Conditions* conditions, void* subject, void* target);
 bool FavoritesManager_IsModFavorite(void* manager, ItemInstance* instance);
 void ExamineMenu_FillPerkArrayForRecipe(PerkMenu* menu, PerkEntry* entry, MenuValue* value);
 
 static inline bool ConditionsPass(ItemInstance* instance)
 {
-    return !instance->conditions.head || TESCondition_IsTrue_TESObjectREFR_TESObjectREFR(&instance->conditions, pPlayer_2, pPlayer_2);
+    return !instance->conditions.head || TESCondition_IsTrue_TESObjectREFR(&instance->conditions, pPlayer_2, pPlayer_2);
 }
 
 // Builds one perk's display object and appends it to the menu's list.
-int lambda_df302c8a_operator_call(AddPerkEntry* context, PerkEntry* entry)
+int CookingMenu_lambda_df302c8a_operator_call(AddPerkEntry* context, PerkEntry* entry)
 {
     MenuValue perk;
     Scaleform_GFx_Movie_CreateObject(context->menu->view, &perk, 0, 0, 0);
@@ -1674,7 +1674,7 @@ int lambda_df302c8a_operator_call(AddPerkEntry* context, PerkEntry* entry)
     perk.SetMember("hasRequired", MenuValue(hasRequired));
 
     MenuValue tagged;
-    tagged.SetBoolean(FavoritesManager_IsModFavorite(BSTSingletonSDMBase_pinstanceS_121, entry->instance));
+    tagged.SetBoolean(FavoritesManager_IsModFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, entry->instance));
     perk.SetMember("modTaggedForSearch", tagged);
 
     MenuValue perkData;
@@ -1688,10 +1688,10 @@ int lambda_df302c8a_operator_call(AddPerkEntry* context, PerkEntry* entry)
     ++*context->index;
     return 1;
 }
-}   // namespace ns_lambda_df302c8a_operator_call
+}   // namespace ns_CookingMenu_lambda_df302c8a_operator_call
 
 // @f4 0x140b125d0
-namespace ns_lambda_a56343be_operator_call {
+namespace ns_CookingMenu_lambda_a56343be_operator_call {
 // src: PC_PDB_2019 0x140b125d0 (<lambda_a56343be926347fb7db98628a45fd6f6>::operator(), Game/Interface/Menus/CookingMenu.cpp)
 // Builds a Scaleform object {text, slotName, enabled} for one keyword entry and appends it to the captured array.
 
@@ -1770,9 +1770,9 @@ public:
 };
 
 // src: PC_PDB_2019 (the member-name strings "text", "slotName" and "enabled" in .rdata)
-extern const char string_609[];
-extern const char string_647[];
-extern const char string_314[];
+extern const char str_text[];
+extern const char str_slotName[];
+extern const char str_enabled[];
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer {
@@ -1792,24 +1792,24 @@ struct CookingKeywordEntry {
 // The lambda's captures: the menu and the array (by reference).
 struct AddKeywordLambda
 {
-    BSContainer::ForEachResult lambda_a56343be_operator_call(const CookingKeywordEntry& arEntry) const;
+    BSContainer::ForEachResult CookingMenu_lambda_a56343be_operator_call(const CookingKeywordEntry& arEntry) const;
 
     CookingMenu* pMenu;                // 00
     Scaleform::GFx::Value* pArray;     // 08
 };
 
-BSContainer::ForEachResult AddKeywordLambda::lambda_a56343be_operator_call(const CookingKeywordEntry& arEntry) const
+BSContainer::ForEachResult AddKeywordLambda::CookingMenu_lambda_a56343be_operator_call(const CookingKeywordEntry& arEntry) const
 {
     BGSKeyword* pKeyword = arEntry.pKeyword;
     Scaleform::GFx::Value tmpObj;
     pMenu->uiMovie->Scaleform_GFx_Movie_CreateObject(&tmpObj);
-    tmpObj.SetMember(string_609, Scaleform::GFx::Value(pKeyword->GetDisplayName()));
-    tmpObj.SetMember(string_647, Scaleform::GFx::Value(pKeyword->GetDisplayName()));
-    tmpObj.SetMember(string_314, Scaleform::GFx::Value(true));
+    tmpObj.SetMember(str_text, Scaleform::GFx::Value(pKeyword->GetDisplayName()));
+    tmpObj.SetMember(str_slotName, Scaleform::GFx::Value(pKeyword->GetDisplayName()));
+    tmpObj.SetMember(str_enabled, Scaleform::GFx::Value(true));
     pArray->PushBack(tmpObj);
     return BSContainer::kContinue;
 }
-}   // namespace ns_lambda_a56343be_operator_call
+}   // namespace ns_CookingMenu_lambda_a56343be_operator_call
 
 // @f4 0x140b13630
 namespace ns_BGSTypedKeywordValueArray_9_ForEachKeyword_lambda_1a3c5b5d {
@@ -2128,12 +2128,12 @@ void Unknown::BGSTypedKeywordValueArray_9_ForEachKeyword_lambda_1a3c5b5d(const U
 
 // @f4 0x140b14380
 namespace ns_TMenuFactory_CookingMenu_g_pCookingMenuNameA_CreateMenu {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -2160,10 +2160,10 @@ public:
     uint64_t field18;
 };
 
-class GameMenuBase_ExamineMenu_ctor_WorkbenchMenuBase_HighlightMode : public SWFToCodeFunctionHandler, public BSInputEventUser
+class GameMenuBase_ExamineMenu_ctor_WorkbenchMenuBase : public SWFToCodeFunctionHandler, public BSInputEventUser
 {
 public:
-    GameMenuBase_ExamineMenu_ctor_WorkbenchMenuBase_HighlightMode(uint32_t flag) throw();
+    GameMenuBase_ExamineMenu_ctor_WorkbenchMenuBase(uint32_t flag) throw();
     uint8_t pad[0x810 - 0x20];
 };
 
@@ -2187,10 +2187,10 @@ class Array : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_
 {
 };
 
-class CookingMenu : public GameMenuBase_ExamineMenu_ctor_WorkbenchMenuBase_HighlightMode
+class CookingMenu : public GameMenuBase_ExamineMenu_ctor_WorkbenchMenuBase
 {
 public:
-    CookingMenu() throw() : GameMenuBase_ExamineMenu_ctor_WorkbenchMenuBase_HighlightMode(1) { flags[0] = 0; flags[1] = 0; }
+    CookingMenu() throw() : GameMenuBase_ExamineMenu_ctor_WorkbenchMenuBase(1) { flags[0] = 0; flags[1] = 0; }
     static void* operator new(size_t size) throw() { return Scaleform_Memory_pGlobalHeap->Allocate(size, 0); }
     virtual void Dummy2();
 

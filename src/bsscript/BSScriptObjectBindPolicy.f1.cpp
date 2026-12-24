@@ -542,14 +542,14 @@ void std_swap_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char(String& 
 namespace ns_std_swap_bnet_MediaImageFile {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
-struct FixedString_1426a8e00 {
+struct FixedString {
     char* begin;
     char* cur;
     char* storage;
     unsigned long long size;
     char inlineChar;
-    FixedString_1426a8e00(FixedString_1426a8e00&& other);
-    ~FixedString_1426a8e00() { if (begin) bnet_impl_detail_ToValue_ctor_helper(begin); }
+    FixedString(FixedString&& other);
+    ~FixedString() { if (begin) bnet_impl_detail_ToValue_ctor_helper(begin); }
 };
 
 struct ScanState {
@@ -560,11 +560,11 @@ struct ScanState {
     void* second;
 };
 
-struct Scanner : FixedString_1426a8e00 {
-    char buffer[0x150 - sizeof(FixedString_1426a8e00)];
+struct Scanner : FixedString {
+    char buffer[0x150 - sizeof(FixedString)];
     ScanState state;
     Scanner(Scanner& other)
-        : FixedString_1426a8e00(static_cast<FixedString_1426a8e00&&>(other))
+        : FixedString(static_cast<FixedString&&>(other))
     {
         state.mode = other.state.mode;
         state.source = other.state.source;
@@ -575,8 +575,8 @@ struct Scanner : FixedString_1426a8e00 {
 };
 
 void bnet_MediaImageFile_operator_assign(Scanner* self, Scanner* out);
-void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(Scanner* out, FixedString_1426a8e00* text);
-void bnet_impl_detail_FixedString_Append_67(Scanner* out, char* data, unsigned long long size);
+void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(Scanner* out, FixedString* text);
+void bnet_impl_detail_FixedString_Append_300_uint64(Scanner* out, char* data, unsigned long long size);
 
 // reasoned name
 void std_swap_bnet_MediaImageFile(Scanner* self, Scanner* out)
@@ -590,7 +590,7 @@ void std_swap_bnet_MediaImageFile(Scanner* self, Scanner* out)
         std_vector_char_bnet_impl_StdAllocator_char_operator_assign(out, &snapshot);
         out->size = snapshot.size;
     } else {
-        bnet_impl_detail_FixedString_Append_67(out, &snapshot.inlineChar, snapshot.size);
+        bnet_impl_detail_FixedString_Append_300_uint64(out, &snapshot.inlineChar, snapshot.size);
     }
     snapshot.size = 0;
     snapshot.inlineChar = 0;
@@ -644,20 +644,20 @@ namespace _impl
 }
 }
 
-// src: shared symbol map (FixedString_1426a9130: Bethesda.net fixed-capacity string, 0x68 bytes; heap vector first)
-struct FixedString_1426a9130
+// src: shared symbol map (LocalFixedString: Bethesda.net fixed-capacity string, 0x68 bytes; heap vector first)
+struct LocalFixedString
 {
-    FixedString_1426a9130(FixedString_1426a9130&& other);
+    LocalFixedString(LocalFixedString&& other);
 
     std::vector<char, bnet::_impl::StdAllocator<char> > m_heap;   // 00
     size_t m_length;                                              // 18
     char m_local[0x48];                                           // 20
 };
 
-// src: shared symbol map (FixedString_1426a8e00: Bethesda.net fixed-capacity string, 0x150 bytes; heap vector first)
-struct FixedString_1426a8e00
+// src: shared symbol map (FixedString: Bethesda.net fixed-capacity string, 0x150 bytes; heap vector first)
+struct FixedString
 {
-    FixedString_1426a8e00(FixedString_1426a8e00&& other);
+    FixedString(FixedString&& other);
 
     std::vector<char, bnet::_impl::StdAllocator<char> > m_heap;   // 00
     size_t m_length;                                              // 18
@@ -668,17 +668,17 @@ struct FixedString_1426a8e00
 struct Record
 {
     Record(Record&& other)
-        : m_name(static_cast<FixedString_1426a9130&&>(other.m_name)),
+        : m_name(static_cast<LocalFixedString&&>(other.m_name)),
           m_type(other.m_type),
-          m_value(static_cast<FixedString_1426a8e00&&>(other.m_value))
+          m_value(static_cast<FixedString&&>(other.m_value))
     {
     }
 
     Record& operator=(Record&& other);
 
-    FixedString_1426a9130 m_name;    // 000
+    LocalFixedString m_name;    // 000
     int m_type;                      // 068
-    FixedString_1426a8e00 m_value;   // 070
+    FixedString m_value;   // 070
 };
 
 void bnet_MediaLink_operator_assign(Record* dest, Record* src);   // the record's move assignment
@@ -701,10 +701,10 @@ void std_swap_bnet_MediaLink(Record& a, Record& b)
 namespace ns_std_swap_bnet_VCCS_Price {
 extern unsigned __int64 bnet_impl_detail_ToValue_ctor_helper;
 
-extern void bnet_VCCS_Price_ctor_bnet_VCCS_Price(void* dest, const void* src);
+extern void bnet_VCCS_Price_ctor(void* dest, const void* src);
 extern void bnet_VCCS_Price_operator_assign(void* dest, const void* src);
 extern void bnet_VCCS_Currency_Info_dtor(void* info);
-extern void bnet_impl_FixedVector_dtor_11(void* vector);
+extern void bnet_impl_FixedVector_dtor_AssociatedMedia(void* vector);
 
 // src: PDB 1.10.155 bnet::_impl::FixedString<200,1,1>
 struct PriceTag
@@ -729,7 +729,7 @@ struct PriceMedia
 
     ~PriceMedia()
     {
-        bnet_impl_FixedVector_dtor_11(m_data);
+        bnet_impl_FixedVector_dtor_AssociatedMedia(m_data);
     }
 };
 
@@ -767,7 +767,7 @@ struct Price
 
     Price(const Price* other)
     {
-        bnet_VCCS_Price_ctor_bnet_VCCS_Price(this, other);
+        bnet_VCCS_Price_ctor(this, other);
     }
 };
 
@@ -852,14 +852,14 @@ struct JsonErrorSink
 };
 
 int bnet_ElementNode_GetInteger(JsonValue* object, const char* key, int32_t* seconds);
-JsonErrorMessage* bnet_impl_detail_FixedString_format_14(JsonErrorMessage* message, const char* format, ...);
-void bnet_impl_detail_FixedString_Append_19(JsonErrorSink* error, const char* text);
+JsonErrorMessage* bnet_impl_detail_FixedString_format_64_1(JsonErrorMessage* message, const char* format, ...);
+void bnet_impl_detail_FixedString_Append_char_512(JsonErrorSink* error, const char* text);
 
 inline void JsonErrorSink::Assign(const char* text)
 {
     length = 0;
     firstCharacter = '\0';
-    bnet_impl_detail_FixedString_Append_19(this, text);
+    bnet_impl_detail_FixedString_Append_char_512(this, text);
 }
 
 // src: reasoned
@@ -879,7 +879,7 @@ std::chrono::system_clock::time_point JsonLookup::bnet_SessionValidateConverter_
         return std::chrono::system_clock::now() + std::chrono::seconds(seconds);
     } else {
         JsonErrorMessage message;
-        error->Assign(bnet_impl_detail_FixedString_format_14(&message, "\"%s\" not found in Json", key)->c_str());
+        error->Assign(bnet_impl_detail_FixedString_format_64_1(&message, "\"%s\" not found in Json", key)->c_str());
     }
 
     return std::chrono::system_clock::time_point();
@@ -930,12 +930,12 @@ namespace bnet
     };
 
     // Formats into a string (printf style) and returns it.
-    SmallString& bnet_impl_detail_FixedString_format_9(SmallString& arString, const char* apFormat, ...);
+    SmallString& bnet_impl_detail_FixedString_format_16_1(SmallString& arString, const char* apFormat, ...);
 
     class ParameterSet;
 
     // Stores a named string value.
-    void bnet_Url_AppendQuery_char_char(ParameterSet* apSet, const char* apName, const char* apValue);
+    void bnet_Url_AppendQuery(ParameterSet* apSet, const char* apName, const char* apValue);
 
     struct CategoryOwner
     {
@@ -945,7 +945,7 @@ namespace bnet
     void bnet_Optional_int_1_Apply_lambda_0bdf1425_helper(CategoryOwner* apOwner, int aiCategoryID)
     {
         SmallString kValue;
-        bnet_Url_AppendQuery_char_char(apOwner->pParameters, "categoryID", bnet_impl_detail_FixedString_format_9(kValue, "%d", aiCategoryID).c_str());
+        bnet_Url_AppendQuery(apOwner->pParameters, "categoryID", bnet_impl_detail_FixedString_format_16_1(kValue, "%d", aiCategoryID).c_str());
     }
 }
 }   // namespace ns_bnet_Optional_int_1_Apply_lambda_0bdf1425_helper
@@ -975,7 +975,7 @@ public:
 		}
 	}
 
-	DynFixedString& bnet_impl_detail_FixedString_format_9(const char* apFormat, ...);
+	DynFixedString& bnet_impl_detail_FixedString_format_16_1(const char* apFormat, ...);
 
 	const char* c_str() const { return pHeapEnd != pHeap ? pHeap : Buffer; }
 
@@ -989,7 +989,7 @@ public:
 class QueryParams
 {
 public:
-	void bnet_Url_AppendQuery_char_char(const char* apName, const char* apValue);
+	void bnet_Url_AppendQuery(const char* apName, const char* apValue);
 };
 
 // A request builder holding its query parameters (no symbol yet).
@@ -1002,7 +1002,7 @@ struct PagedRequest
 
 void PagedRequest::bnet_Optional_int_1_Apply_lambda_81a30206_helper(int aiPage)
 {
-	pParams->bnet_Url_AppendQuery_char_char("page", DynFixedString().bnet_impl_detail_FixedString_format_9("%d", aiPage).c_str());
+	pParams->bnet_Url_AppendQuery("page", DynFixedString().bnet_impl_detail_FixedString_format_16_1("%d", aiPage).c_str());
 }
 }   // namespace ns_bnet_Optional_int_1_Apply_lambda_81a30206_helper
 
@@ -1050,12 +1050,12 @@ namespace bnet
     };
 
     // Formats into a string (printf style) and returns it.
-    SmallString& bnet_impl_detail_FixedString_format_9(SmallString& arString, const char* apFormat, ...);
+    SmallString& bnet_impl_detail_FixedString_format_16_1(SmallString& arString, const char* apFormat, ...);
 
     class ParameterSet;
 
     // Stores a named string value.
-    void bnet_Url_AppendQuery_char_char(ParameterSet* apSet, const char* apName, const char* apValue);
+    void bnet_Url_AppendQuery(ParameterSet* apSet, const char* apName, const char* apValue);
 
     struct SizeOwner
     {
@@ -1065,7 +1065,7 @@ namespace bnet
     void bnet_Optional_int_1_Apply_lambda_9a05dd94_helper(SizeOwner* apOwner, int aiSize)
     {
         SmallString kValue;
-        bnet_Url_AppendQuery_char_char(apOwner->pParameters, "size", bnet_impl_detail_FixedString_format_9(kValue, "%d", aiSize).c_str());
+        bnet_Url_AppendQuery(apOwner->pParameters, "size", bnet_impl_detail_FixedString_format_16_1(kValue, "%d", aiSize).c_str());
     }
 }
 }   // namespace ns_bnet_Optional_int_1_Apply_lambda_9a05dd94_helper
@@ -1073,7 +1073,7 @@ namespace bnet
 // @f4 0x1426cc9f0
 namespace ns_bnet_Optional_int_1_Apply_lambda_a9c20a15_helper {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* p); // bnet free
-extern char string_15; // format text
+extern char str_d; // format text
 
 // bnet fixed-capacity string layout
 struct Str
@@ -1092,13 +1092,13 @@ struct Str
     const char* c_str() const { return end == first ? buffer : first; }
 };
 
-Str& bnet_impl_detail_FixedString_format_9(Str* s, const char* fmt, unsigned int v);
-void bnet_Url_AppendQuery_char_char(void* obj, const char* name, const char* value);
+Str& bnet_impl_detail_FixedString_format_16_1(Str* s, const char* fmt, unsigned int v);
+void bnet_Url_AppendQuery(void* obj, const char* name, const char* value);
 
 void bnet_Optional_int_1_Apply_lambda_a9c20a15_helper(void** self, unsigned int v)
 {
     Str s;
-    bnet_Url_AppendQuery_char_char(*self, "platformID", bnet_impl_detail_FixedString_format_9(&s, &string_15, v).c_str());
+    bnet_Url_AppendQuery(*self, "platformID", bnet_impl_detail_FixedString_format_16_1(&s, &str_d, v).c_str());
 }
 }   // namespace ns_bnet_Optional_int_1_Apply_lambda_a9c20a15_helper
 
@@ -1110,8 +1110,8 @@ class DynFixedString;
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
-DynFixedString* bnet_impl_detail_FixedString_format_9(DynFixedString* self, const char* format, ...);
-void bnet_Url_AppendQuery_char_char(void* container, const char* key, const char* value);
+DynFixedString* bnet_impl_detail_FixedString_format_16_1(DynFixedString* self, const char* format, ...);
+void bnet_Url_AppendQuery(void* container, const char* key, const char* value);
 
 class DynFixedString
 {
@@ -1141,16 +1141,16 @@ public:
 void bnet_Optional_int_1_Apply_lambda_afd6c5bb_helper(void** container, unsigned int id)
 {
     DynFixedString str;
-    const char* value = bnet_impl_detail_FixedString_format_9(&str, "%d", id)->c_str();
-    bnet_Url_AppendQuery_char_char(*container, "productID", value);
+    const char* value = bnet_impl_detail_FixedString_format_16_1(&str, "%d", id)->c_str();
+    bnet_Url_AppendQuery(*container, "productID", value);
 }
 }   // namespace ns_bnet_Optional_int_1_Apply_lambda_afd6c5bb_helper
 
 // @f4 0x1426ccb10
 namespace ns_bnet_Optional_int_1_Apply_lambda_bd2b3f64_helper {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
-extern char string_15[];
-extern const char string_3103[];
+extern char str_d[];
+extern const char str_franchiseID[];
 
 struct Scratch
 {
@@ -1183,17 +1183,17 @@ struct Writer
     Sink* sink;
 };
 
-Entry* bnet_impl_detail_FixedString_format_9(Scratch* scratch, const char* name, int id);
-void bnet_Url_AppendQuery_char_char(Sink* sink, const char* key, const char* value);
+Entry* bnet_impl_detail_FixedString_format_16_1(Scratch* scratch, const char* name, int id);
+void bnet_Url_AppendQuery(Sink* sink, const char* key, const char* value);
 
 void bnet_Optional_int_1_Apply_lambda_bd2b3f64_helper(Writer* writer, int id)
 {
     Scratch scratch;
-    Entry* entry = bnet_impl_detail_FixedString_format_9(&scratch, string_15, id);
+    Entry* entry = bnet_impl_detail_FixedString_format_16_1(&scratch, str_d, id);
     const char* value = entry->begin;
     if (entry->end == value)
         value = entry->inlineBuf;
-    bnet_Url_AppendQuery_char_char(writer->sink, string_3103, value);
+    bnet_Url_AppendQuery(writer->sink, str_franchiseID, value);
 }
 }   // namespace ns_bnet_Optional_int_1_Apply_lambda_bd2b3f64_helper
 
@@ -1215,8 +1215,8 @@ struct SymmetricKey  // src: reasoned
 extern const RijndaelTestVector rijndael_test_data[];
 
 extern "C" void zeromem(void* buffer, size_t size);
-extern "C" int rijndael_setup_2(const unsigned char* key, int keylen, int numRounds, SymmetricKey* skey);
-extern "C" void rijndael_ecb_encrypt_2(const unsigned char* pt, unsigned char* ct, SymmetricKey* skey);
+extern "C" int rijndael_setup(const unsigned char* key, int keylen, int numRounds, SymmetricKey* skey);
+extern "C" void rijndael_ecb_encrypt(const unsigned char* pt, unsigned char* ct, SymmetricKey* skey);
 extern "C" void rijndael_ecb_decrypt(const unsigned char* ct, unsigned char* pt, SymmetricKey* skey);
 
 int rijndael_test()  // src: PDB 1.10.155
@@ -1228,10 +1228,10 @@ int rijndael_test()  // src: PDB 1.10.155
     for (int i = 0; i < 3; ++i)
     {
         zeromem(&key, sizeof(key));
-        if ((err = rijndael_setup_2(rijndael_test_data[i].key, rijndael_test_data[i].keylen, 0, &key)) != 0)
+        if ((err = rijndael_setup(rijndael_test_data[i].key, rijndael_test_data[i].keylen, 0, &key)) != 0)
             return err;
 
-        rijndael_ecb_encrypt_2(rijndael_test_data[i].pt, tmp[0], &key);
+        rijndael_ecb_encrypt(rijndael_test_data[i].pt, tmp[0], &key);
         rijndael_ecb_decrypt(tmp[0], tmp[1], &key);
         if (memcmp(tmp[0], rijndael_test_data[i].ct, 16) || memcmp(tmp[1], rijndael_test_data[i].pt, 16))
             return 5;
@@ -1239,7 +1239,7 @@ int rijndael_test()  // src: PDB 1.10.155
         for (y = 0; y < 16; ++y)
             tmp[0][y] = 0;
         for (y = 0; y < 1000; ++y)
-            rijndael_ecb_encrypt_2(tmp[0], tmp[0], &key);
+            rijndael_ecb_encrypt(tmp[0], tmp[0], &key);
         for (y = 0; y < 1000; ++y)
             rijndael_ecb_decrypt(tmp[0], tmp[0], &key);
         for (y = 0; y < 16; ++y)
@@ -1276,7 +1276,7 @@ struct JsonMessage
     const char* c_str() const { return m_end != m_begin ? m_begin : m_buf; }
 };
 
-JsonMessage& bnet_impl_detail_FixedString_format_14(JsonMessage& message, const char* format, const char* arg);
+JsonMessage& bnet_impl_detail_FixedString_format_64_1(JsonMessage& message, const char* format, const char* arg);
 int bnet_ElementNode_GetInteger(void* json, const char* key, int* value);
 
 struct JsonErrorSink
@@ -1305,7 +1305,7 @@ std::chrono::system_clock::time_point JsonReader::bnet_SessionTokenRequest_Apply
     if (bnet_ElementNode_GetInteger(m_json, key, &seconds) == 0)
         return std::chrono::system_clock::now() + std::chrono::seconds(seconds);
 
-    m_errors->Error(bnet_impl_detail_FixedString_format_14(JsonMessage(), "\"%s\" not found in Json", key).c_str());
+    m_errors->Error(bnet_impl_detail_FixedString_format_64_1(JsonMessage(), "\"%s\" not found in Json", key).c_str());
     return std::chrono::system_clock::time_point();
 }
 }   // namespace ns_bnet_SessionTokenRequest_ApplyResponse_helper

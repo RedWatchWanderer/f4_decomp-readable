@@ -414,8 +414,8 @@ static inline BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Get
     }
     return target;
 }
-extern ModelLoader* BSTSingletonSDMBase_pinstanceS_14;
-static inline ModelLoader* GetModelLoader() { return BSTSingletonSDMBase_pinstanceS_14; }
+extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
+static inline ModelLoader* GetModelLoader() { return BSTSingletonSDMBase_pinstanceS_ModelLoader; }
 static inline AIProcess* GetCurrentProcess(const Actor* apActor) { return apActor->pCurrentProcess; }
 static inline float GetDyingTimer(const AIProcess* apProcess) {
     return apProcess->pHigh ? apProcess->pHigh->fDyingTimer : 0.0f;
@@ -516,13 +516,13 @@ extern void AIProcess_PickPackageIdles(AIProcess* self, Actor* apActor);
 extern void AIProcess_ComputeLastTimeProcessed(AIProcess* self);
 extern void AIProcess_RandomlyPlaySpecialIdles(AIProcess* self, Actor* apActor);
 extern bool BGSAIOperationsMeter_CheckPermissionForUpdateDetection(BGSAIOperationsMeter* self);
-extern void AIProcess_UpdateDetection_Actor(AIProcess* self, Actor* apOwner);
+extern void AIProcess_UpdateDetection_AIProcess_High(AIProcess* self, Actor* apOwner);
 extern float BSRandom_Float(float aMin, float aMax);
-extern void Actor_SetLookAtTarget_NiPoint3_float_float_float(Actor* self, const NiPoint3& arPoint, float afAngleTolerance, float afNormalizedRotationSpeed,
+extern void Actor_SetLookAtTarget_NiPoint3(Actor* self, const NiPoint3& arPoint, float afAngleTolerance, float afNormalizedRotationSpeed,
                           float afNormalizedRotationAcceleration);
 extern bool Actor_IsInActiveCombat(const Actor* self);
 extern void AIProcess_SetIsAggressor(AIProcess* self, bool abFlag);
-extern TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess* self);
+extern TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* self);
 extern bool ActorState_DoGetMoveModeBits(const ActorState* self, unsigned short asBits);
 extern bool PlayerCharacter_IsImportantConversationRunning(PlayerCharacter* self);
 extern bool AIProcess_CheckIfThereSomeoneTalkWith(AIProcess* self, Actor* apActor);
@@ -569,7 +569,7 @@ extern void AIProcess_SetProcedureIndexRunning(AIProcess* self, int ainumb);
 extern TESObjectREFR* PackageLocation_GetLocReference(const PackageLocation* self);
 extern int PackageLocation_GetLocType(const PackageLocation* self);
 extern bool Actor_DidPathingFail(const Actor* self);
-extern bool Actor_RequestRotate_float_float(Actor* self, float afTargetAngle, float afAngleTolerance);
+extern bool Actor_RequestRotate(Actor* self, float afTargetAngle, float afAngleTolerance);
 extern bool AIProcess_CanProcessPackage(const AIProcess* self, Actor* apActor, TESPackage* apPackage);
 extern bool Actor_GetInjured(const Actor* self);
 extern TESObjectREFR* Actor_FindClosestLandingZone(Actor* self, const NiPoint3& arLocation, bool abLand, bool abCrash);
@@ -612,7 +612,7 @@ extern TESPackage* Actor_GetCurrentPackage(const Actor* self);
 extern int PackageTarget_GetTargValue(const PackageTarget* self);
 extern void Actor_StopMoving(Actor* self, float afDecelerationMult);
 extern void AIProcess_ProcessDialogue_MiddleHigh(AIProcess* self, Actor* apActor);
-extern bool AIProcess_ProcessGreet_Actor_TESTopic_TESTopicInfo_bool_bool_bool_bool(AIProcess* self, Actor* apActor, TESTopic* apGreetTopic, TESTopicInfo* apGreetTopicInfo,
+extern bool AIProcess_ProcessGreet_TESTopic(AIProcess* self, Actor* apActor, TESTopic* apGreetTopic, TESTopicInfo* apGreetTopicInfo,
                           bool abForceSub, bool abStop, bool abQue, bool abSayCallBack);
 extern void AIProcess_ProcessWarning_High(AIProcess* self, Actor* apActor);
 extern bool AIProcess_ProcessGetUp(AIProcess* self, Actor* apActor);
@@ -626,7 +626,7 @@ extern void AIProcess_ProcessFollow(AIProcess* self, Actor* apActor, bool abFlag
 extern void AIProcess_ProcessAlarm_High(AIProcess* self, Actor* apActor);
 extern bool Actor_IsProcessingTresPassAlarm(Actor* self);
 extern TESObjectREFR* MenuTopicManager_GetActorIsInDialogue(MenuTopicManager* self);
-extern bool AIProcess_ProcessGreet_AIProcess_High(AIProcess* self, Actor* apActor, int aeType, int aeSubtype, TESObjectREFR* apTarget,
+extern bool AIProcess_ProcessGreet_DIALOGUE_TYPE(AIProcess* self, Actor* apActor, int aeType, int aeSubtype, TESObjectREFR* apTarget,
                           BGSDialogueBranch* apBranch, bool abForceSub, bool abStop, bool abQue, bool abSayCallBack);
 extern void AIProcess_ProcessPursue(AIProcess* self, Actor* apActor, int aeMoveMode);
 extern void AIProcess_ProcessFlee(AIProcess* self, Actor* apActor);
@@ -652,25 +652,25 @@ extern bool AIProcess_GetCurrentActionComplete(const AIProcess* self);
 extern void AIProcess_SetCurrentRetrieveTarget(AIProcess* self, TESForm* apTarget, Actor* apActor);
 extern void AIProcess_HandleExtraArrow3DUpdate(AIProcess* self, Actor* apActor, bool abFade);
 
-extern float fSpecialIdleTime_2;   // fSpecialIdleTime
+extern float fSpecialIdleTime;   // fSpecialIdleTime
 extern float fSpecialIdlePickTime_uValue_str;
 extern int Main_iSceneIsComplex;
 extern PlayerCharacter* pPlayer_2;
-extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_7;
+extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern float fAIActivateReach_uValue_str;
 extern float appTimer_fDelta;
 extern TES* tes_2;
-extern BGSAIOperationsMeter* BSTSingletonSDMBase_pinstanceS_92;
+extern BGSAIOperationsMeter* BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
 extern float fDetectionUpdateTimeMin_uValue_str;
 extern float fDetectionUpdateTimeMax_uValue_str;
 extern float fDetectionUpdateTimeMinComplex_uValue_str;
 extern float fDetectionUpdateTimeMaxComplex_uValue_str;
 extern float fDistancetoPlayerforConversations_uValue_str;
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern float fFurnitureEntryHolsterDistance_uValue_str;
 extern float fAIDistanceTeammateDrawWeapon_uValue_str;
-extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_71;
+extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern float DEG_1_AIProcess_High; // DEG_1
 extern float fHeadingMarkerAngleTolerance_uValue_str;
 extern float DEG_TO_RAD_AIProcess_High;
@@ -689,8 +689,8 @@ extern const float real_42c80000; // 100.0f
 // AIProcess::UpdateHigh as a free function taking this (departs from the PDB member): the kit AIProcess declares
 // no member functions; the bytes are the same.
 // src: PC_PDB_2019 0x140e4bab0
-void AIProcess_UpdateHigh_Actor(AIProcess* self, Actor* apActor) {
-    fSpecialIdleTime_2 = fSpecialIdlePickTime_uValue_str;
+void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
+    fSpecialIdleTime = fSpecialIdlePickTime_uValue_str;
     if (AIProcess_GetEssentialDownTimer(self) > 0.0f && apActor->nLifeState != 7) {
         AIProcess_ModEssentialDownTimer(self);
         if (Actor_GetCanDoFavor(apActor, true) && AIProcess_GetEssentialDownTimer(self) < 0.0f)
@@ -711,10 +711,10 @@ void AIProcess_UpdateHigh_Actor(AIProcess* self, Actor* apActor) {
     }
     self->pHigh->fDistanceSqFromPlayer = TESObjectREFR_GetDistanceSqFromReference(apActor, pPlayer_2, false, false, true);
     if (self->pHigh->bQueuedActivation) {
-        if (GetLastSpeakerBits(BSTSingletonSDMBase_pinstanceS_7) != ACTORCALLS(apActor)->Actor_GetActorHandle().iBits) {
-            if (!BSTSingletonSDMBase_pinstanceS_7->bMenuOpen && !(fAIActivateReach_uValue_str * fAIActivateReach_uValue_str > self->pHigh->fDistanceSqFromPlayer)) {
+        if (GetLastSpeakerBits(BSTSingletonSDMBase_pinstanceS_MenuTopicManager) != ACTORCALLS(apActor)->Actor_GetActorHandle().iBits) {
+            if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen && !(fAIActivateReach_uValue_str * fAIActivateReach_uValue_str > self->pHigh->fDistanceSqFromPlayer)) {
                 DialogueMenuUtils_CloseMenu();
-                BSTSingletonSDMBase_pinstanceS_7->bMenuOpen = false;
+                BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen = false;
                 self->pHigh->bQueuedActivation = false;
                 self->pHigh->uiActivateTopicID = 0;
             } else if (REFRVIRT(apActor)->GetCurrentScene()) {
@@ -738,7 +738,7 @@ void AIProcess_UpdateHigh_Actor(AIProcess* self, Actor* apActor) {
                 }
                 return;
             }
-            if (BSTSingletonSDMBase_pinstanceS_7->bMenuOpen) {
+            if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen) {
                 if (Actor_IsPathing(apActor))
                     Actor_ClearPath(apActor);
                 return;
@@ -848,8 +848,8 @@ void AIProcess_UpdateHigh_Actor(AIProcess* self, Actor* apActor) {
         return;
     }
     if (AITimer_fTimer - self->pHigh->UpdateDetectionTimer.fStartTime >= self->pHigh->UpdateDetectionTimer.fTargetTime &&
-        BGSAIOperationsMeter_CheckPermissionForUpdateDetection(BSTSingletonSDMBase_pinstanceS_92)) {
-        AIProcess_UpdateDetection_Actor(self, apActor);
+        BGSAIOperationsMeter_CheckPermissionForUpdateDetection(BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter)) {
+        AIProcess_UpdateDetection_AIProcess_High(self, apActor);
         StartTimer(self->pHigh->UpdateDetectionTimer, Main_iSceneIsComplex ? BSRandom_Float(fDetectionUpdateTimeMinComplex_uValue_str, fDetectionUpdateTimeMaxComplex_uValue_str)
                                                                     : BSRandom_Float(fDetectionUpdateTimeMin_uValue_str, fDetectionUpdateTimeMax_uValue_str));
     }
@@ -861,11 +861,11 @@ void AIProcess_UpdateHigh_Actor(AIProcess* self, Actor* apActor) {
         NiPointer<TESObjectREFR> sppathlookattarg;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->pHigh->hPathLookAtTarget, sppathlookattarg);
         if (sppathlookattarg)
-            Actor_SetLookAtTarget_NiPoint3_float_float_float(apActor, sppathlookattarg->data.Location, real_00800000, 1.0f, 1.0f);
+            Actor_SetLookAtTarget_NiPoint3(apActor, sppathlookattarg->data.Location, real_00800000, 1.0f, 1.0f);
         bool bInCombat = Actor_IsInActiveCombat(apActor);
         if (!apActor->pCombatController)
             AIProcess_SetIsAggressor(self, false);
-        TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_AIProcess_2(self);
+        TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_2(self);
         NiPointer<TESObjectREFR> sptarget;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->hTarget, sptarget);
         if (apActor != TESObjectREFR_pPlayerRefr) {
@@ -884,15 +884,15 @@ void AIProcess_UpdateHigh_Actor(AIProcess* self, Actor* apActor) {
             self->pHigh->pSandBoxLocation = 0;
         bool bNewPackage = false;
         bool bForceNewPackage = false;
-        pPackage = AIProcess_GetPackageThatIsRunning_AIProcess_2(self);
+        pPackage = AIProcess_GetPackageThatIsRunning_2(self);
         if (self->pHigh->fScriptPackageEndTime != 0.0f &&
-            fabsf(Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34) - self->CurrentPackage.fPackageStartTime) * real_42c80000 >=
+            fabsf(Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar) - self->CurrentPackage.fPackageStartTime) * real_42c80000 >=
                 self->pHigh->fScriptPackageEndTime) {
             self->pHigh->fPackageEvalTimer = 0.0f;
             bForceNewPackage = true;
             AIProcess_AddToProcedureIndexRunning(self, apActor, 3);
             if (pPackage && TESPackage_GetOncePerDay(pPackage))
-                Actor_SetRunOnceExtraPackage(apActor, pPackage, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_34));
+                Actor_SetRunOnceExtraPackage(apActor, pPackage, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
         }
         if (self->CurrentPackage.pPackage)
             bForceNewPackage = TESPackage_IsNeverToRun(self->CurrentPackage.pPackage);
@@ -902,17 +902,17 @@ void AIProcess_UpdateHigh_Actor(AIProcess* self, Actor* apActor) {
             if (AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self))
                 bNewPackage = false;
         }
-        pPackage = AIProcess_GetPackageThatIsRunning_AIProcess_2(self);
+        pPackage = AIProcess_GetPackageThatIsRunning_2(self);
         if (apActor != pPlayer_2 && !bInCombat && (bNewPackage || (!pPackage && !Actor_IsPathingComplete(apActor)))) {
             AIProcess_ClearCurrentDataforProcess(self, apActor);
-            TESPackage* pNewPackage = AIProcess_GetPackageThatIsRunning_AIProcess_2(self);
+            TESPackage* pNewPackage = AIProcess_GetPackageThatIsRunning_2(self);
             if (pNewPackage) {
                 PackageTarget* pPackTarget = pNewPackage->pPackTarg;
                 if (pPackTarget && PackageTarget_GetTargType(pPackTarget) != 0 && PackageTarget_GetTargType(pPackTarget) != 3)
                     self->iNumberItemsActivate = TESPackage_GetInitialTargetCount(pNewPackage);
             }
         }
-        pPackage = AIProcess_GetPackageThatIsRunning_AIProcess_2(self);
+        pPackage = AIProcess_GetPackageThatIsRunning_2(self);
         if (bNewPackage) {
             Actor_AlertAccompanyToPackageChange(apActor);
             AIProcess_SetLocationForPackage(self, apActor, false);
@@ -927,7 +927,7 @@ void AIProcess_UpdateHigh_Actor(AIProcess* self, Actor* apActor) {
                     AIProcess_ClearRunOncePackage(self, *apActor);
                     AIProcess_ClearActionHeadTrackTarget(self, apActor, true);
                     AIProcess_ClearTarget(self);
-                    pPackage = AIProcess_GetPackageThatIsRunning_AIProcess_2(self);
+                    pPackage = AIProcess_GetPackageThatIsRunning_2(self);
                 } else {
                     self->pHigh->fAwarePlayerTimer -= appTimer_fDelta;
                 }
@@ -963,12 +963,12 @@ void AIProcess_UpdateHigh_Actor(AIProcess* self, Actor* apActor) {
                             BSScrapArray<EquippedItem> weaponArray;
                             AIProcess_ForEachEquippedItem_lambda_953a2414(self, 0x2b, &weaponArray);
                             if (self->pHigh->bFistsDrawn && !self->pHigh->bProcedureDoesEquip && weaponArray.size) {
-                                ActorEquipManager_UnequipItems(BSTSingletonSDMBase_pinstanceS_71, apActor, weaponArray, true);
+                                ActorEquipManager_UnequipItems(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apActor, weaponArray, true);
                             } else if (!weaponArray.size && !self->pHigh->bProcedureDoesEquip) {
                                 TESForm* pBestWeapon = ACTORCALLS(apActor)->TESObjectREFR_GetBestWeapon(7, -1, false, 0).pObject;
                                 if (pBestWeapon && !TESObjectREFR_WearingObject(apActor, static_cast<TESBoundObject*>(pBestWeapon), 0)) {
                                     BGSObjectInstance BestWeapon(pBestWeapon, 0);
-                                    ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_71, apActor, BestWeapon, 0, 1, 0, true, false, true, false,
+                                    ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apActor, BestWeapon, 0, 1, 0, true, false, true, false,
                                                   false);
                                 }
                             }
@@ -980,12 +980,12 @@ void AIProcess_UpdateHigh_Actor(AIProcess* self, Actor* apActor) {
                         BSScrapArray<EquippedItem> weaponArray;
                         AIProcess_ForEachEquippedItem_lambda_953a2414(self, 0x2b, &weaponArray);
                         if (self->pHigh->bFistsDrawn && !self->pHigh->bProcedureDoesEquip && weaponArray.size) {
-                            ActorEquipManager_UnequipItems(BSTSingletonSDMBase_pinstanceS_71, apActor, weaponArray, true);
+                            ActorEquipManager_UnequipItems(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apActor, weaponArray, true);
                         } else if (!weaponArray.size && !self->pHigh->bProcedureDoesEquip) {
                             TESForm* pBestWeapon = ACTORCALLS(apActor)->TESObjectREFR_GetBestWeapon(7, -1, false, 0).pObject;
                             if (pBestWeapon && !TESObjectREFR_WearingObject(apActor, static_cast<TESBoundObject*>(pBestWeapon), 0)) {
                                 BGSObjectInstance BestWeapon(pBestWeapon, 0);
-                                ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_71, apActor, BestWeapon, 0, 1, 0, true, false, true, false,
+                                ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apActor, BestWeapon, 0, 1, 0, true, false, true, false,
                                               false);
                             }
                         }
@@ -1026,7 +1026,7 @@ void AIProcess_UpdateHigh_Actor(AIProcess* self, Actor* apActor) {
                              PackageLocation_GetLocType(pPackage->pPackLoc) == 3) &&
                             !Actor_DidPathingFail(apActor) && eSitSleepState == 0 &&
                             fabsf(pLocRef->data.Angle.z - apActor->data.Angle.z) > DEG_1_AIProcess_High)
-                            Actor_RequestRotate_float_float(apActor, pLocRef->data.Angle.z, DEG_TO_RAD_AIProcess_High * fHeadingMarkerAngleTolerance_uValue_str);
+                            Actor_RequestRotate(apActor, pLocRef->data.Angle.z, DEG_TO_RAD_AIProcess_High * fHeadingMarkerAngleTolerance_uValue_str);
                     }
                 }
                 int eProcedure = Procedure_Action[GetProcedureType(pPackage)][AIProcess_GetProcedureIndexRunning(self)];
@@ -1139,7 +1139,7 @@ void AIProcess_UpdateHigh_Actor(AIProcess* self, Actor* apActor) {
                                                       static_cast<float>(PackageTarget_GetTargValue(pPackage->pPackTarg))))
                                         AIProcess_AddToProcedureIndexRunning(self, apActor, 1);
                                 } else if (pPackage->ePROCEDURE_TYPE == 0x14) {
-                                    float fHour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34);
+                                    float fHour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
                                     if (fHour >= self->pHigh->fDetectListTimer + fAIConversationExploreTime_uValue_str) {
                                         self->pHigh->fDetectListTimer = fHour;
                                         AIProcess_AddToProcedureIndexRunning(self, apActor, -1);
@@ -1158,7 +1158,7 @@ void AIProcess_UpdateHigh_Actor(AIProcess* self, Actor* apActor) {
                     AIProcess_ProcessDialogue_MiddleHigh(self, apActor);
                     break;
                 case 15:
-                    AIProcess_ProcessGreet_Actor_TESTopic_TESTopicInfo_bool_bool_bool_bool(self, apActor, 0, 0, false, false, true, false);
+                    AIProcess_ProcessGreet_TESTopic(self, apActor, 0, 0, false, false, true, false);
                     break;
                 case 20:
                     AIProcess_ProcessWarning_High(self, apActor);
@@ -1193,11 +1193,11 @@ void AIProcess_UpdateHigh_Actor(AIProcess* self, Actor* apActor) {
                     break;
                 case 14:
                     if (!Actor_IsProcessingTresPassAlarm(apActor) && GetGreetingTimer(self) < 0.0f) {
-                        if (!pPlayer_2->bGreetingPlayer && !MenuTopicManager_GetActorIsInDialogue(BSTSingletonSDMBase_pinstanceS_7)) {
+                        if (!pPlayer_2->bGreetingPlayer && !MenuTopicManager_GetActorIsInDialogue(BSTSingletonSDMBase_pinstanceS_MenuTopicManager)) {
                             NiPointer<TESObjectREFR> sptarget2;
                             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->hTarget, sptarget2);
                             if (sptarget2)
-                                AIProcess_ProcessGreet_AIProcess_High(self, apActor, 7, 0x62, sptarget2, 0, true, false, false, false);
+                                AIProcess_ProcessGreet_DIALOGUE_TYPE(self, apActor, 7, 0x62, sptarget2, 0, true, false, false, false);
                         }
                         if (self->pHigh)
                             self->pHigh->fGreetingTimer = fAIForceGreetingTimer_uValue_str;
@@ -1273,7 +1273,7 @@ void AIProcess_UpdateHigh_Actor(AIProcess* self, Actor* apActor) {
                         return;
                     }
                     if (TESPackage_GetOncePerDay(pPackage))
-                        Actor_SetRunOnceExtraPackage(apActor, pPackage, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_34));
+                        Actor_SetRunOnceExtraPackage(apActor, pPackage, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
                     if (pPackage->ePROCEDURE_TYPE == 2 || pPackage->ePROCEDURE_TYPE == 24) {
                         if (AIProcess_GetCurrentActionComplete(self)) {
                             if (!sptarget) {
@@ -1293,12 +1293,12 @@ void AIProcess_UpdateHigh_Actor(AIProcess* self, Actor* apActor) {
                     if (!(self->pHigh && self->pHigh->bContinuingPackageforPC)) {
                         if (AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self) && pPackage == AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self)) {
                             AIProcess_ClearRunOncePackage(self, *apActor);
-                            pPackage = AIProcess_GetPackageThatIsRunning_AIProcess_2(self);
+                            pPackage = AIProcess_GetPackageThatIsRunning_2(self);
                         } else if (TESPackage_GetIsCreated(pPackage)) {
                             if (TESPackage_IsInterruptPackage(pPackage)) {
                                 AIProcess_ClearCurrentPackage(self, *apActor);
                                 AIProcess_LoadPackageFromExtraData(self, apActor);
-                                pPackage = AIProcess_GetPackageThatIsRunning_AIProcess_2(self);
+                                pPackage = AIProcess_GetPackageThatIsRunning_2(self);
                             }
                             Actor_IsPathingComplete(apActor);
                         }
@@ -1321,7 +1321,7 @@ void AIProcess_UpdateHigh_Actor(AIProcess* self, Actor* apActor) {
                     break;
                 }
                 }
-                if (pPackage == AIProcess_GetPackageThatIsRunning_AIProcess_2(self)) {
+                if (pPackage == AIProcess_GetPackageThatIsRunning_2(self)) {
                     if (AIProcess_ShouldPickPackIdle(self, apActor))
                         AIProcess_PickPackageIdles(self, apActor);
                     if (self->pHigh->bPickNewIdle &&

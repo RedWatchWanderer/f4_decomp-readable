@@ -309,12 +309,12 @@ void* std_forward_std_default_delete_BSStorageDefs_StreamBuffer(void* value)
 }   // namespace ns_std_forward_std_default_delete_BSStorageDefs_StreamBuffer
 
 // @f4 0x140d0a710
-namespace ns_std_move_BGSSaveLoadStorageWrappers {
-void* std_move_BGSSaveLoadStorageWrappers(void* value)
+namespace ns_std_move_unique_ptr {
+void* std_move_unique_ptr(void* value)
 {
     return value;
 }
-}   // namespace ns_std_move_BGSSaveLoadStorageWrappers
+}   // namespace ns_std_move_unique_ptr
 
 // @f4 0x140d0a720
 namespace ns_std_unique_ptr_ctor {
@@ -323,14 +323,14 @@ void* std_unique_ptr_ctor(void** self, void* value) { *self = value; return self
 
 // @f4 0x140d0a730
 namespace ns_BSStorageDefs_StreamBuffer_ctor {
-void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(uint64_t, char*, uint32_t);
+void MemoryManager_AutoScrapBuffer_ctor_uint64(uint64_t, char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* BSStorageDefs_StreamBuffer_ctor(char* arg0, char* arg1)
 {
     *reinterpret_cast<char**>(arg0) = arg1;
     uint64_t value1 = reinterpret_cast<uint64_t>(arg0) + 8;
-    MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(value1, arg1, 8);
+    MemoryManager_AutoScrapBuffer_ctor_uint64(value1, arg1, 8);
     char* value3 = *reinterpret_cast<char**>((arg0 + 0x8));
     *reinterpret_cast<char**>((arg0 + 0x10)) = value3;
     return arg0;
@@ -338,20 +338,20 @@ char* BSStorageDefs_StreamBuffer_ctor(char* arg0, char* arg1)
 }   // namespace ns_BSStorageDefs_StreamBuffer_ctor
 
 // @f4 0x140d0a770
-namespace ns_std_unique_ptr_operator_assign_BGSSaveLoadStorageWrappers {
-void std_unique_ptr_reset_BSStorageDefs_StreamBuffer(char*, char*);
+namespace ns_std_unique_ptr_operator_assign_BSStorageDefs {
+void std_unique_ptr_reset_BSStorageDefs(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* std_unique_ptr_operator_assign_BGSSaveLoadStorageWrappers(char* arg0, char* arg1)
+char* std_unique_ptr_operator_assign_BSStorageDefs(char* arg0, char* arg1)
 {
     if (arg0 != arg1) {
         char* value1 = *reinterpret_cast<char**>(arg1);
         *reinterpret_cast<char**>(arg1) = 0;
-        std_unique_ptr_reset_BSStorageDefs_StreamBuffer(arg0, value1);
+        std_unique_ptr_reset_BSStorageDefs(arg0, value1);
     }
     return arg0;
 }
-}   // namespace ns_std_unique_ptr_operator_assign_BGSSaveLoadStorageWrappers
+}   // namespace ns_std_unique_ptr_operator_assign_BSStorageDefs
 
 // @f4 0x140d0a7a0
 namespace ns_LoadStorageWrapper_scalar_deleting_dtor {
@@ -435,7 +435,7 @@ uint64_t SaveStorageWrapper_scalar_deleting_dtor(uint8_t* a0, uint32_t a1)
 }   // namespace ns_SaveStorageWrapper_scalar_deleting_dtor
 
 // @f4 0x140d0a8c0
-namespace ns_std_unique_ptr_reset_BSStorageDefs_StreamBuffer {
+namespace ns_std_unique_ptr_reset_BSStorageDefs {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -444,7 +444,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void MemoryManager_AutoScrapBuffer_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void std_unique_ptr_reset_BSStorageDefs_StreamBuffer(char* arg0, char* arg1)
+void std_unique_ptr_reset_BSStorageDefs(char* arg0, char* arg1)
 {
     char* value1 = *reinterpret_cast<char**>(arg0);
     if (arg1 != value1) {
@@ -459,4 +459,4 @@ void std_unique_ptr_reset_BSStorageDefs_StreamBuffer(char* arg0, char* arg1)
         *reinterpret_cast<char**>(arg0) = arg1;
     }
 }
-}   // namespace ns_std_unique_ptr_reset_BSStorageDefs_StreamBuffer
+}   // namespace ns_std_unique_ptr_reset_BSStorageDefs

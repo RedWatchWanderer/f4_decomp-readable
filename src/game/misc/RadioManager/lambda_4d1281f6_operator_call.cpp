@@ -190,7 +190,7 @@ inline void PositionSoundForReceiver(BSSoundHandle& sound, const ObjectRefHandle
 }
 }
 
-extern "C" ReceiverData* pPipboyReceiver_2; // pPipboyReceiver
+extern "C" ReceiverData* pPipboyReceiver; // pPipboyReceiver
 
 // The table uses this receiver callback when synchronizing a scene.
 struct lambda_4d1281f606b1a74235cff0b5d9b32cf9 {
@@ -211,7 +211,7 @@ BSContainer::ForEachResult lambda_4d1281f606b1a74235cff0b5d9b32cf9::operator()(
         // Q14: Set the iteration result before publishing synchronization.
         result = BSContainer::kStop;
         synchronized = true;
-        bool bisPipboy = &receiver == pPipboyReceiver_2;
+        bool bisPipboy = &receiver == pPipboyReceiver;
         SceneChannel::Handles newHandles;
         BGSSoundCategory* pradioCat = bisPipboy ? BGSAudio_QPipboyRadioSoundCategory() : BGSAudio_QWorldRadioSoundCategory();
         // Q14: Name the enclosing references captured by both sound updates.

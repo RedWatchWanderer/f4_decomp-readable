@@ -4,6 +4,8 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "NiRefObject.h"
+#include "NiObject.h"
+#include <DirectXMath.h>
 
 // @f4 0x141c434e0
 namespace ns_NiQuaternionInterpolator_CopyMembers {
@@ -307,19 +309,19 @@ enum MEM_CONTEXT : int
     kQuaternionInterpolator = 0x74
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:
@@ -670,7 +672,7 @@ void NiQuaternionInterpolator_dtor(Object* apThis)
 }   // namespace ns_NiQuaternionInterpolator_dtor
 
 // @f4 0x141c43e30
-namespace ns_NiPointer_NiRotData_operator_assign_NiPointer_NiRotData {
+namespace ns_NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator {
 class OwnedRef {
 public:
     virtual ~OwnedRef();
@@ -679,7 +681,7 @@ public:
 };
 
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiRotData_operator_assign_NiPointer_NiRotData(OwnedRef** destination, OwnedRef* const* source) {
+OwnedRef** NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
     auto previous = *destination;
     if (previous != next) {
@@ -693,10 +695,10 @@ OwnedRef** NiPointer_NiRotData_operator_assign_NiPointer_NiRotData(OwnedRef** de
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiRotData_operator_assign_NiPointer_NiRotData
+}   // namespace ns_NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator
 
 // @f4 0x141c43e70
-namespace ns_NiPointer_NiRotData_operator_assign_NiRotData {
+namespace ns_NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -712,7 +714,7 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiRotData_operator_assign_NiRotData(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator_2(RefCell42a* self, RefCounted42a* next)
 {
     RefCounted42a* prev = self->held;
 
@@ -730,7 +732,7 @@ RefCell42a* NiPointer_NiRotData_operator_assign_NiRotData(RefCell42a* self, RefC
 
     return self;
 }
-}   // namespace ns_NiPointer_NiRotData_operator_assign_NiRotData
+}   // namespace ns_NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator_2
 
 // @f4 0x141c43ed0
 namespace ns_NiQuaternionInterpolator_scalar_deleting_dtor {
@@ -854,16 +856,91 @@ void NiQuaternionInterpolator_SetQuaternionData(RefHolder* holder, RefObject* in
 }
 }   // namespace ns_NiQuaternionInterpolator_SetQuaternionData
 
+// @f4 0x141c44010
+namespace ns_NiQuaternionInterpolator_Update {
+void NiInterpolator_Update();
+
+void NiQuaternionInterpolator_Update(void)
+{
+    NiInterpolator_Update();
+    return;
+}
+}   // namespace ns_NiQuaternionInterpolator_Update
+
+// @f4 0x141c44020
+namespace ns_NiQuaternionInterpolator_Update_NiColorA {
+void NiInterpolator_Update_NiColorA();
+
+void NiQuaternionInterpolator_Update_NiColorA(void)
+{
+    NiInterpolator_Update_NiColorA();
+    return;
+}
+}   // namespace ns_NiQuaternionInterpolator_Update_NiColorA
+
+// @f4 0x141c44030
+namespace ns_NiQuaternionInterpolator_Update_NiPoint3 {
+// src: PC_PDB_2019 0x141c44030
+class NiObjectNET;
+
+class NiInterpolator
+{
+public:
+    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, bool& bValue);
+};
+
+// The base Update overloads share one implementation.
+extern bool NiInterpolator_Update_NiPoint3(NiInterpolator* interpolator, float fTime, NiObjectNET* pkInterpTarget, bool& bValue);
+
+class NiKeyBasedInterpolator : public NiInterpolator
+{
+};
+
+class NiQuaternionInterpolator : public NiKeyBasedInterpolator
+{
+public:
+    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, bool& bValue) override;
+};
+
+// src: PC_PDB_2019 0x141c44030
+bool NiQuaternionInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, bool& bValue)
+{
+    return NiInterpolator_Update_NiPoint3(this, fTime, pkInterpTarget, bValue);
+}
+}   // namespace ns_NiQuaternionInterpolator_Update_NiPoint3
+
+// @f4 0x141c44040
+namespace ns_NiQuaternionInterpolator_Update_NiQuatTransform {
+void NiInterpolator_Update_NiQuatTransform();
+
+void NiQuaternionInterpolator_Update_NiQuatTransform(void)
+{
+    NiInterpolator_Update_NiQuatTransform();
+    return;
+}
+}   // namespace ns_NiQuaternionInterpolator_Update_NiQuatTransform
+
+// @f4 0x141c44050
+namespace ns_NiQuaternionInterpolator_Update_bool {
+void NiInterpolator_Update_bool();
+
+void NiQuaternionInterpolator_Update_bool(void)
+{
+    NiInterpolator_Update_bool();
+    return;
+}
+}   // namespace ns_NiQuaternionInterpolator_Update_bool
+
 // @f4 0x142af1b60
 namespace ns_init_NiQuaternionInterpolator_ms_RTTI {
 extern unsigned char NiQuaternionInterpolator_ms_RTTI[];  // NiKeyBasedInterpolator::ms_RTTI
-extern const char string_1944[];     // "NiQuaternionInterpolator"
+extern const char str_NiQuaternionInterpolator[];     // "NiQuaternionInterpolator"
 extern unsigned char NiKeyBasedInterpolator_ms_RTTI[];  // NiQuaternionInterpolator::ms_RTTI
 
 void *NiRTTI_ctor(void *thisPtr, const char *name, void *parentRTTI);
 
 void *init_NiQuaternionInterpolator_ms_RTTI(void)
 {
-    return NiRTTI_ctor(NiQuaternionInterpolator_ms_RTTI, string_1944, NiKeyBasedInterpolator_ms_RTTI);
+    return NiRTTI_ctor(NiQuaternionInterpolator_ms_RTTI, str_NiQuaternionInterpolator, NiKeyBasedInterpolator_ms_RTTI);
 }
 }   // namespace ns_init_NiQuaternionInterpolator_ms_RTTI

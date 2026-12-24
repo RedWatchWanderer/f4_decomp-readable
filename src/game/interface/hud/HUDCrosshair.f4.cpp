@@ -133,7 +133,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<HUDRolloverIsCrime>* BSTSingletonSDMBase_pinstanceS_146;
+extern BSTGlobalEvent::EventSource<HUDRolloverIsCrime>* BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverIsCrime;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -175,7 +175,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_146 = static_cast<BSTGlobalEvent::EventSource<HUDRolloverIsCrime>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverIsCrime = static_cast<BSTGlobalEvent::EventSource<HUDRolloverIsCrime>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -210,7 +210,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRolloverIsCrime> >* BSTSingletonSDMBase_pinstanceS_147;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRolloverIsCrime> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverIsCrime;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -252,7 +252,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_147 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRolloverIsCrime> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverIsCrime = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRolloverIsCrime> >*>(this);
 }
 
 // src: RTTI (vtable)
@@ -531,7 +531,7 @@ inline GFxValue::~GFxValue() throw() {
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(interface, this, object);
 }
 
-GFxValue* BSGFxObject_GetMember_char(GFxValue*, GFxValue&, const char*) throw();
+GFxValue* BSGFxObject_GetMember(GFxValue*, GFxValue&, const char*) throw();
 
 class __declspec(novtable) BSGFxDisplayObject {
 public:
@@ -549,28 +549,28 @@ public:
     virtual void ProcessEvent() = 0;
 };
 
-class BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_;
+class BSGFxShaderFXTarget_ctor_Scaleform_Value_;
 
 struct DisplayChildren {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase entries;
 
-    void Add(BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_* display) {
+    void Add(BSGFxShaderFXTarget_ctor_Scaleform_Value_* display) {
         const uint32_t capacity = allocator.capacity;
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocate(&allocator);
         const uint32_t index = entries.AddUninitialized(allocate, capacity, sizeof(display));
-        BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_** data =
-            static_cast<BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_**>(allocator.data);
-        BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_** slot = data + index;
+        BSGFxShaderFXTarget_ctor_Scaleform_Value_** data =
+            static_cast<BSGFxShaderFXTarget_ctor_Scaleform_Value_**>(allocator.data);
+        BSGFxShaderFXTarget_ctor_Scaleform_Value_** slot = data + index;
         if (slot)
             *slot = display;
     }
 };
 
-class __declspec(novtable) BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_
+class __declspec(novtable) BSGFxShaderFXTarget_ctor_Scaleform_Value_
     : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
-    BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_(const GFxValue&) throw();
+    BSGFxShaderFXTarget_ctor_Scaleform_Value_(const GFxValue&) throw();
 
     virtual void UpdateDisplay();
     virtual void ProcessEvent();
@@ -582,28 +582,28 @@ protected:
 };
 
 
-extern const char string_568[];
+extern const char str_Up[];
 
 namespace HUDCrosshair { namespace FXCrosshairBase {
-class FXCrosshairTicks : public BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_ { // src: named vtables
+class FXCrosshairTicks : public BSGFxShaderFXTarget_ctor_Scaleform_Value_ { // src: named vtables
 public:
     FXCrosshairTicks(const GFxValue& parent);
     virtual void UpdateDisplay();
     virtual void ProcessEvent();
 
 private:
-    BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_ up;
-    BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_ down;
-    BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_ left;
-    BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_ right;
+    BSGFxShaderFXTarget_ctor_Scaleform_Value_ up;
+    BSGFxShaderFXTarget_ctor_Scaleform_Value_ down;
+    BSGFxShaderFXTarget_ctor_Scaleform_Value_ left;
+    BSGFxShaderFXTarget_ctor_Scaleform_Value_ right;
 };
 
 FXCrosshairTicks::FXCrosshairTicks(const GFxValue& parent)
-    : BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_(parent),
-      up(*BSGFxObject_GetMember_char(&value, GFxValue().Storage(), string_568)),
-      down(*BSGFxObject_GetMember_char(&value, GFxValue().Storage(), "Down")),
-      left(*BSGFxObject_GetMember_char(&value, GFxValue().Storage(), "Left")),
-      right(*BSGFxObject_GetMember_char(&value, GFxValue().Storage(), "Right")) {
+    : BSGFxShaderFXTarget_ctor_Scaleform_Value_(parent),
+      up(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_Up)),
+      down(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "Down")),
+      left(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "Left")),
+      right(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "Right")) {
     children.Add(&up);
     children.Add(&down);
     children.Add(&left);
@@ -664,11 +664,11 @@ struct HUDRolloverIsCrime:public BSTValueEvent<bool> {};
 template<class T>class BSTEventSink {public:virtual ~BSTEventSink(){}};
 template<class T>class BSTEventSource {public:void UnregisterSink(BSTEventSink<T>*);};
 namespace BSTGlobalEvent {template<class T>class EventSource {unsigned char base[16];public:BSTEventSource<T> source;};}
-extern BSTGlobalEvent::EventSource<PlayerCrosshairModeEvent>* BSTSingletonSDMBase_pinstanceS_139;
-extern BSTGlobalEvent::EventSource<HUDRolloverIsCrime>* BSTSingletonSDMBase_pinstanceS_146;
+extern BSTGlobalEvent::EventSource<PlayerCrosshairModeEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent;
+extern BSTGlobalEvent::EventSource<HUDRolloverIsCrime>* BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverIsCrime;
 template<class T>BSTGlobalEvent::EventSource<T>* GlobalSource();
-template<>inline BSTGlobalEvent::EventSource<PlayerCrosshairModeEvent>* GlobalSource<PlayerCrosshairModeEvent>(){return BSTSingletonSDMBase_pinstanceS_139;}
-template<>inline BSTGlobalEvent::EventSource<HUDRolloverIsCrime>* GlobalSource<HUDRolloverIsCrime>(){return BSTSingletonSDMBase_pinstanceS_146;}
+template<>inline BSTGlobalEvent::EventSource<PlayerCrosshairModeEvent>* GlobalSource<PlayerCrosshairModeEvent>(){return BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent;}
+template<>inline BSTGlobalEvent::EventSource<HUDRolloverIsCrime>* GlobalSource<HUDRolloverIsCrime>(){return BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverIsCrime;}
 template<class T>class BSTValueEventSink:public BSTEventSink<T> {
 public:
     struct BSTEventValueData {BSTOptional<typename T::Value> OptionalValue;bool EventReceived;} EventDataStruct;

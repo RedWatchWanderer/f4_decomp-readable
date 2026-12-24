@@ -193,7 +193,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
 void* MemoryManager_Allocate(MemoryManager* pool, int size, int flags, int reserved);
-void NiBlendBoolInterpolator_ctor_bool_float_u_char(void* slot, uint8_t flag, float value, uint8_t extra);
+void NiBlendBoolInterpolator_ctor_bool(void* slot, uint8_t flag, float value, uint8_t extra);
 
 void NiPSysModifierBoolCtlr_CreateBlendInterpolator(void* object, uint32_t index, uint8_t flag, void* context, float value, uint8_t extra)
 {
@@ -202,7 +202,7 @@ void NiPSysModifierBoolCtlr_CreateBlendInterpolator(void* object, uint32_t index
 
     void* slot = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);
     if (slot != NULL)
-        NiBlendBoolInterpolator_ctor_bool_float_u_char(slot, flag, value, extra);
+        NiBlendBoolInterpolator_ctor_bool(slot, flag, value, extra);
 }
 }   // namespace ns_NiPSysModifierBoolCtlr_CreateBlendInterpolator
 
@@ -235,26 +235,26 @@ ParticleModifierController* NiPSysModifierBoolCtlr_ctor_char(ParticleModifierCon
 }   // namespace ns_NiPSysModifierBoolCtlr_ctor_char
 
 // @f4 0x141c80b90
-namespace ns_NiPSysModifierBoolCtlr_ctor_void {
+namespace ns_NiPSysModifierBoolCtlr_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiPSysModifierBoolCtlr_vftable[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysModifierBoolCtlr_ctor_void();
+    CombatInventoryItem* NiPSysModifierBoolCtlr_ctor();
 };
 // Base class constructor.
-void NiPSysModifierCtlr_ctor_void(CombatInventoryItem* item);
+void NiPSysModifierCtlr_ctor(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysModifierBoolCtlr_ctor_void()
+CombatInventoryItem* CombatInventoryItem::NiPSysModifierBoolCtlr_ctor()
 {
-    NiPSysModifierCtlr_ctor_void(this);
+    NiPSysModifierCtlr_ctor(this);
     vftable = NiPSysModifierBoolCtlr_vftable;
     return this;
 }
-}   // namespace ns_NiPSysModifierBoolCtlr_ctor_void
+}   // namespace ns_NiPSysModifierBoolCtlr_ctor
 
 // @f4 0x141c80bc0
 namespace ns_NiPSysModifierBoolCtlr_InterpolatorIsCorrectType {

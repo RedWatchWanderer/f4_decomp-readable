@@ -181,7 +181,7 @@ class EffectItem;
 class EffectSetting;
 class MagicItem;
 class bhkPickData;
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 extern const NiTransform NiTransform_IDENTITY;
 
 extern BSFixedString FixedStrings_strProjectileNode;
@@ -241,7 +241,7 @@ extern float Actor_GetAimLooking(Actor const *self);
 extern bool Actor_IsInActiveCombat(Actor const *self);
 extern NiPoint3 CombatUtilities_GetAngleToProjectedTarget(NiPoint3 aStartLocation, TESObjectREFR *apTarget, float afSpeed, float afGravity, int aeLOSLocation);
 extern bool CombatController_GetAimLocation(CombatController const *self, unsigned int auiOwnerID, NiPoint3 &arAimLocation);
-extern void CombatUtilities_GetAimAnglesFromVector_NiPoint3_float_float(NiPoint3 const &arVector, float &arfHorizontalAngle, float &arfVerticalAngle);
+extern void CombatUtilities_GetAimAnglesFromVector(NiPoint3 const &arVector, float &arfHorizontalAngle, float &arfVerticalAngle);
 extern int EffectItem_GetArea(EffectItem const *self);
 
 class BGSProjectile {
@@ -316,8 +316,8 @@ BGSProjectile *MagicCaster::FireProjectileFromSource() {
       NiPoint3 origin;
       RefSmartPointer sptargetObject(hDesiredTarget);
       BSFlattenedBoneRef magicNodeBone;
-      NiPoint3 angle(NiPoint3_ZERO_2);
-      NiPoint3 offset(NiPoint3_ZERO_2);
+      NiPoint3 angle(NiPoint3_ZERO);
+      NiPoint3 offset(NiPoint3_ZERO);
       NiTransform magicNodeTransform;
       magicNodeTransform.m_fScale = 1.0f;
       bool bHasNode = false;
@@ -370,13 +370,13 @@ BGSProjectile *MagicCaster::FireProjectileFromSource() {
       }
       if (pcasterActor != pPlayer_2 && pcasterActor && Actor_IsInActiveCombat(pcasterActor)) {
         CombatController *pController = pcasterActor->pCombatController;
-        NiPoint3 aimLocation(NiPoint3_ZERO_2);
+        NiPoint3 aimLocation(NiPoint3_ZERO);
         MagicItem *pOwnerSpell = pCurrentSpell;
         int iSource = GetCastingSource();
         if (CombatController_GetAimLocation(pController, (pOwnerSpell ? pOwnerSpell->iFormID << 8 : 0) | iSource, aimLocation) &&
             !pProjectile->GetFlag(10)) {
           NiPoint3 aimVector = aimLocation - origin;
-          CombatUtilities_GetAimAnglesFromVector_NiPoint3_float_float(aimVector, angle.z, angle.x);
+          CombatUtilities_GetAimAnglesFromVector(aimVector, angle.z, angle.x);
         }
       }
       CombatController *pCombatController = pcasterActor ? pcasterActor->pCombatController : 0;

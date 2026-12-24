@@ -54,10 +54,10 @@ typedef struct compile_data {
 const uschar *
 find_recurse(const uschar *code, BOOL utf8);
 
-// adjust_recurse (src: PCRE 8.21 pcre_compile.c): the shared symbol map does not name this function, so it is written under its placeholder adjust_recurse_2
+// adjust_recurse (src: PCRE 8.21 pcre_compile.c): the shared symbol map does not name this function, so it is written under its placeholder adjust_recurse
 /* PCRE declares this function static (file-local); it is written here with external linkage, because the checker cannot see a static function that nothing in this file calls. */
 void
-adjust_recurse_2(uschar *group, int adjust, BOOL utf8, compile_data *cd,
+adjust_recurse(uschar *group, int adjust, BOOL utf8, compile_data *cd,
   uschar *save_hwm)
 {
 uschar *ptr = group;

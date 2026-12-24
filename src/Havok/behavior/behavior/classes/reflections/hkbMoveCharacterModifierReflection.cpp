@@ -69,14 +69,14 @@ void* getVtablehkbMoveCharacterModifier()
 namespace ns_init_hkbMoveCharacterModifierClass {
 extern unsigned char hkbMoveCharacterModifier_Members[];
 extern unsigned char hkbMoveCharacterModifier_Default[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char hkbMoveCharacterModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, int);
 
 void init_hkbMoveCharacterModifierClass()
 {
-    hkClass_ctor(hkbMoveCharacterModifierClass, "hkbMoveCharacterModifier", hkbModifierClass_2, 128, 0, 0, 0, 0, hkbMoveCharacterModifier_Members, 2, hkbMoveCharacterModifier_Default, 0, 0, 0);
+    hkClass_ctor(hkbMoveCharacterModifierClass, "hkbMoveCharacterModifier", hkbModifierClass, 128, 0, 0, 0, 0, hkbMoveCharacterModifier_Members, 2, hkbMoveCharacterModifier_Default, 0, 0, 0);
 }
 }   // namespace ns_init_hkbMoveCharacterModifierClass
 
@@ -86,7 +86,7 @@ namespace ns_init_hkbMoveCharacterModifierTypeInfo {
 // registry.  // src: the strings "hkbMoveCharacterModifier" in the executable.
 
 extern "C" {
-void* getVtablehkbMoveCharacterModifier_hkbMoveCharacterModifierReflection();
+void* getVtablehkbMoveCharacterModifier();
 extern char finishLoadedObjecthkbMoveCharacterModifier;
 extern char cleanupLoadedObjecthkbMoveCharacterModifier;
 extern void* hkbMoveCharacterModifierTypeInfo;
@@ -98,7 +98,7 @@ extern void* hkbMoveCharacterModifierTypeInfo_m_size;
 }
 
 void init_hkbMoveCharacterModifierTypeInfo() {
-    void* obj = getVtablehkbMoveCharacterModifier_hkbMoveCharacterModifierReflection();
+    void* obj = getVtablehkbMoveCharacterModifier();
     hkbMoveCharacterModifierTypeInfo = (void*)"hkbMoveCharacterModifier";
     hkbMoveCharacterModifierTypeInfo_m_size = (void*)0x80;
     hkbMoveCharacterModifierTypeInfo_m_scopedName = (void*)"!hkbMoveCharacterModifier";

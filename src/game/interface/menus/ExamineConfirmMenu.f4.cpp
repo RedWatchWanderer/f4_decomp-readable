@@ -8,46 +8,46 @@
 #include <memory>
 
 // @f4 0x140b14dc0
-#pragma push_macro("BSInputEventUser_140b14dc0")
-#pragma push_macro("BSScaleformManager_140b14dc0")
-#pragma push_macro("ExamineConfirmMenu_140b14dc0")
+#pragma push_macro("LocalBSInputEventUser")
+#pragma push_macro("LocalBSScaleformManager")
+#pragma push_macro("LocalExamineConfirmMenu")
 #pragma push_macro("ExamineConfirmMenu_ctor")
-#pragma push_macro("GameMenuBase_140b14dc0")
-#pragma push_macro("IMenu_140b14dc0")
-#pragma push_macro("Movie_140b14dc0")
-#pragma push_macro("Ptr_140b14dc0")
-#pragma push_macro("SWFToCodeFunctionHandler_140b14dc0")
-#pragma push_macro("ScaleModeType_140b14dc0")
-#pragma push_macro("Value_140b14dc0")
+#pragma push_macro("LocalGameMenuBase")
+#pragma push_macro("LocalIMenu")
+#pragma push_macro("LocalMovie")
+#pragma push_macro("LocalPtr")
+#pragma push_macro("LocalSWFToCodeFunctionHandler")
+#pragma push_macro("LocalScaleModeType")
+#pragma push_macro("LocalValue")
 namespace ns_ExamineConfirmMenu_ctor {
 // addr: 0x140b14dc0
 // src: RTTI, PC_PDB_2019 0x140b14dc0
 
-#define Value_140b14dc0 Value
-#define Ptr_140b14dc0 Ptr
-#define ScaleModeType_140b14dc0 ScaleModeType
-#define Movie_140b14dc0 Movie
-#define GameMenuBase_140b14dc0 GameMenuBase
-#define IMenu_140b14dc0 IMenu
-#define BSScaleformManager_140b14dc0 BSScaleformManager
-#define SWFToCodeFunctionHandler_140b14dc0 SWFToCodeFunctionHandler
-#define BSInputEventUser_140b14dc0 BSInputEventUser
-#define ExamineConfirmMenu_140b14dc0 ExamineConfirmMenu
+#define LocalValue Value
+#define LocalPtr Ptr
+#define LocalScaleModeType ScaleModeType
+#define LocalMovie Movie
+#define LocalGameMenuBase GameMenuBase
+#define LocalIMenu IMenu
+#define LocalBSScaleformManager BSScaleformManager
+#define LocalSWFToCodeFunctionHandler SWFToCodeFunctionHandler
+#define LocalBSInputEventUser BSInputEventUser
+#define LocalExamineConfirmMenu ExamineConfirmMenu
 #define ExamineConfirmMenu_ctor ExamineConfirmMenu
 
 // ExamineConfirmMenu constructor: runs the base constructor, clears the confirm value,
 // sets the menu flags, loads the movie and plays the popup sound.
 
 namespace Scaleform {
-template <class T> class Ptr_140b14dc0 { public: T* pObject; };
+template <class T> class LocalPtr { public: T* pObject; };
 namespace GFx {
-class Movie_140b14dc0 {
+class LocalMovie {
 public:
-    enum ScaleModeType_140b14dc0 { SM_NoScale, SM_ShowAll, SM_ExactFit, SM_NoBorder };
+    enum LocalScaleModeType { SM_NoScale, SM_ShowAll, SM_ExactFit, SM_NoBorder };
 };
-class Value_140b14dc0 {
+class LocalValue {
 public:
-    Value_140b14dc0() : pObjectInterface(0), Type(0) {}
+    LocalValue() : pObjectInterface(0), Type(0) {}
     void* pObjectInterface;
     uint32_t Type;
     uint32_t pad;
@@ -55,22 +55,22 @@ public:
 };
 } }
 
-class SWFToCodeFunctionHandler_140b14dc0 {
+class LocalSWFToCodeFunctionHandler {
 public:
-    virtual ~SWFToCodeFunctionHandler_140b14dc0();
+    virtual ~LocalSWFToCodeFunctionHandler();
     uint64_t refCount;
 };
 
-class BSInputEventUser_140b14dc0 {
+class LocalBSInputEventUser {
 public:
-    virtual ~BSInputEventUser_140b14dc0();
+    virtual ~LocalBSInputEventUser();
     uint64_t inputEventHandlingEnabled;
 };
 
-class IMenu_140b14dc0 : public SWFToCodeFunctionHandler_140b14dc0, public BSInputEventUser_140b14dc0 {
+class LocalIMenu : public LocalSWFToCodeFunctionHandler, public LocalBSInputEventUser {
 public:
     uint8_t unk20[0x40 - 0x20];
-    Scaleform::Ptr_140b14dc0<Scaleform::GFx::Movie_140b14dc0> uiMovie;
+    Scaleform::LocalPtr<Scaleform::GFx::LocalMovie> uiMovie;
     uint8_t unk48[0x58 - 0x48];
     uint32_t menuFlags;
     uint8_t unk5c[0x64 - 0x5c];
@@ -78,54 +78,54 @@ public:
     uint8_t unk65[0x70 - 0x65];
 };
 
-class GameMenuBase_140b14dc0 : public IMenu_140b14dc0 {
+class LocalGameMenuBase : public LocalIMenu {
 public:
     uint8_t unk70[0xe0 - 0x70];
 protected:
-    GameMenuBase_140b14dc0();
+    LocalGameMenuBase();
 };
 
-class BSScaleformManager_140b14dc0 {
+class LocalBSScaleformManager {
 public:
-    bool LoadMovie(IMenu_140b14dc0& arMenu, Scaleform::Ptr_140b14dc0<Scaleform::GFx::Movie_140b14dc0>& arMovie, const char* apFileName, const char* apPathToMenu, Scaleform::GFx::Movie_140b14dc0::ScaleModeType_140b14dc0 aScaleMode, float afBackgroundAlpha);
+    bool LoadMovie(LocalIMenu& arMenu, Scaleform::LocalPtr<Scaleform::GFx::LocalMovie>& arMovie, const char* apFileName, const char* apPathToMenu, Scaleform::GFx::LocalMovie::LocalScaleModeType aScaleMode, float afBackgroundAlpha);
 };
 
 namespace UIUtils { void PlayMenuSound(const char* apSoundName); }
 
-extern BSScaleformManager_140b14dc0* BSTSingletonSDMBase_pinstanceS_52;
+extern LocalBSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 extern uint8_t nsExamineConfirmMenu_LastResult;
 
-class ExamineConfirmMenu_140b14dc0 : public GameMenuBase_140b14dc0 {
+class LocalExamineConfirmMenu : public LocalGameMenuBase {
 public:
-    Scaleform::GFx::Value_140b14dc0 ConfirmObj;
+    Scaleform::GFx::LocalValue ConfirmObj;
     uint8_t unk100[0x20];
     ExamineConfirmMenu_ctor();
-    virtual ~ExamineConfirmMenu_140b14dc0();
+    virtual ~LocalExamineConfirmMenu();
 };
 
-ExamineConfirmMenu_140b14dc0::ExamineConfirmMenu_ctor()
+LocalExamineConfirmMenu::ExamineConfirmMenu_ctor()
 {
     menuFlags |= 0x8419;
-    BSTSingletonSDMBase_pinstanceS_52->LoadMovie(*this, uiMovie, "ExamineConfirmMenu", "root1.Menu_mc", Scaleform::GFx::Movie::SM_NoBorder, 0.0f);
+    BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, uiMovie, "ExamineConfirmMenu", "root1.Menu_mc", Scaleform::GFx::Movie::SM_NoBorder, 0.0f);
     depthPriority = 0x11;
     nsExamineConfirmMenu_LastResult = 0;
     UIUtils::PlayMenuSound("UIMenuPopUpGeneric");
 }
 }   // namespace ns_ExamineConfirmMenu_ctor
-#pragma pop_macro("BSInputEventUser_140b14dc0")
-#pragma pop_macro("BSScaleformManager_140b14dc0")
-#pragma pop_macro("ExamineConfirmMenu_140b14dc0")
+#pragma pop_macro("LocalBSInputEventUser")
+#pragma pop_macro("LocalBSScaleformManager")
+#pragma pop_macro("LocalExamineConfirmMenu")
 #pragma pop_macro("ExamineConfirmMenu_ctor")
-#pragma pop_macro("GameMenuBase_140b14dc0")
-#pragma pop_macro("IMenu_140b14dc0")
-#pragma pop_macro("Movie_140b14dc0")
-#pragma pop_macro("Ptr_140b14dc0")
-#pragma pop_macro("SWFToCodeFunctionHandler_140b14dc0")
-#pragma pop_macro("ScaleModeType_140b14dc0")
-#pragma pop_macro("Value_140b14dc0")
+#pragma pop_macro("LocalGameMenuBase")
+#pragma pop_macro("LocalIMenu")
+#pragma pop_macro("LocalMovie")
+#pragma pop_macro("LocalPtr")
+#pragma pop_macro("LocalSWFToCodeFunctionHandler")
+#pragma pop_macro("LocalScaleModeType")
+#pragma pop_macro("LocalValue")
 
 // @f4 0x140b15730
-namespace ns_lambda_739269c8_operator_call {
+namespace ns_ExamineConfirmMenu_lambda_739269c8_operator_call {
 class TESForm;
 
 class TESFullName {
@@ -220,11 +220,11 @@ int ExamineConfirmClosure::operator()(const ExamineComponent& aComponent) const 
     host.pOI->Invoke(host.pObj, 0, "AddComponentSource", args, 4, isObject);
     return 1;
 }
-}   // namespace ns_lambda_739269c8_operator_call
+}   // namespace ns_ExamineConfirmMenu_lambda_739269c8_operator_call
 
 // @f4 0x140b15a70
-namespace ns_lambda_fb438109_operator_call {
-extern const char string_2[];
+namespace ns_ExamineConfirmMenu_lambda_fb438109_operator_call {
+extern const char str_empty[];
 
 class TESFullName
 {
@@ -482,7 +482,7 @@ BSContainer::ForEachResult lambda_fb438109b76026087756d29d044119a2::operator()(c
     if (apForm->IsBoundObject())
     {
         Scaleform::GFx::Value args[5];
-        args[0] = string_2;
+        args[0] = str_empty;
         args[1] = 1u;
         args[2] = TESFullName::GetFullName(apForm);
         args[3] = aNeeded;
@@ -493,7 +493,7 @@ BSContainer::ForEachResult lambda_fb438109b76026087756d29d044119a2::operator()(c
     }
     return BSContainer::FER_Continue;
 }
-}   // namespace ns_lambda_fb438109_operator_call
+}   // namespace ns_ExamineConfirmMenu_lambda_fb438109_operator_call
 
 // @f4 0x140b16ed0
 namespace ns_ExamineConfirmMenu_InitDataScrap_dtor {
@@ -599,12 +599,12 @@ public:
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

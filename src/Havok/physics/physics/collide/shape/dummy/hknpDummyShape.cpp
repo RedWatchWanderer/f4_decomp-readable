@@ -8,7 +8,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141e25090
-namespace ns_hknpDummyShape_ctor_void {
+namespace ns_hknpDummyShape_ctor {
 extern __m128 g_vectorfConstants_2_m128_f32_0;
 
 struct RefCount
@@ -78,7 +78,7 @@ hknpDummyShape::hknpDummyShape()
     m_aabb.m_max = g_vectorfConstants_2_m128_f32_0;
     header.values[1] = 1.0f;
 }
-}   // namespace ns_hknpDummyShape_ctor_void
+}   // namespace ns_hknpDummyShape_ctor
 
 // @f4 0x141e250e0
 namespace ns_hknpDummyShape_ctor_hkFinishLoadedObjectFlag {
@@ -158,11 +158,11 @@ void hknpDummyShape::setHalfExtents(const hkVector4f& halfExtents)
 
 // @f4 0x141e25250
 namespace ns_hknpDummyShape_calcAabb {
-void hkAabbUtil_calcAabb_hkTransformf_hkAabb_hkAabb(__int64, __int64);
+void hkAabbUtil_calcAabb_hkTransformf(__int64, __int64);
 
 float hknpDummyShape_calcAabb(__int64 obj, __int64 value, __int64 obj2)
 {
-    hkAabbUtil_calcAabb_hkTransformf_hkAabb_hkAabb(value, obj + 48);
+    hkAabbUtil_calcAabb_hkTransformf(value, obj + 48);
     __m128 value2 = _mm_load_ss((float*)((char*)obj + 0x14));
     __m128 value3 = *(__m128*)obj2;
     __m128 value4 = _mm_shuffle_ps(value2, value2, 0);
@@ -345,18 +345,18 @@ extern "C" int hknpDummyShape_getType(void* self)
 }   // namespace ns_hknpDummyShape_getType
 
 // @f4 0x141e25390
-namespace ns_hknpDummyShape_queryAabbImpl_hknpDummyShape {
+namespace ns_hknpDummyShape_queryAabbImpl_hkArray {
 // Empty stub: returns immediately without touching any state.
-void hknpDummyShape_queryAabbImpl_hknpDummyShape() {
+void hknpDummyShape_queryAabbImpl_hkArray() {
 }
-}   // namespace ns_hknpDummyShape_queryAabbImpl_hknpDummyShape
+}   // namespace ns_hknpDummyShape_queryAabbImpl_hkArray
 
 // @f4 0x141e253a0
-namespace ns_hknpDummyShape_queryAabbImpl_hknpDummyShape_2 {
+namespace ns_hknpDummyShape_queryAabbImpl_hknpCollisionQueryCollector {
 // Empty stub: returns immediately without touching any state.
-void hknpDummyShape_queryAabbImpl_hknpDummyShape_2() {
+void hknpDummyShape_queryAabbImpl_hknpCollisionQueryCollector() {
 }
-}   // namespace ns_hknpDummyShape_queryAabbImpl_hknpDummyShape_2
+}   // namespace ns_hknpDummyShape_queryAabbImpl_hknpCollisionQueryCollector
 
 // @f4 0x141e253b0
 namespace ns_hknpDummyShape_queryPointImpl {

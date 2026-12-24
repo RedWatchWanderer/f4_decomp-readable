@@ -6,7 +6,7 @@
 
 // @f4 0x14018a600
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BGSDecalNode_ctor_void {
+namespace ns_BGSDecalNode_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 class BSTempEffect;
@@ -67,5 +67,5 @@ BGSDecalNode::BGSDecalNode() : NiNode(0)
     else
         SetName(FixedStrings_strDecalNode);
 }
-}   // namespace ns_BGSDecalNode_ctor_void
+}   // namespace ns_BGSDecalNode_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

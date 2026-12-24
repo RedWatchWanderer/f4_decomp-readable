@@ -91,16 +91,16 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRolloverIsCrime > >* BSTGlobalEvent_EventSource_BSTValueRequestEvent_HUDRolloverIsCrime_ctor(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRolloverIsCrime > >* BSTSingletonSDMBase_pinstanceS_147;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_47[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRolloverIsCrime > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverIsCrime;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDRolloverIsCrime[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<BSTValueRequestEvent<HUDRolloverIsCrime > >(BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime > >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_147) {
-        BSTSingletonSDMBase_pinstanceS_147 = BSTGlobalEvent_EventSource_BSTValueRequestEvent_HUDRolloverIsCrime_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_47, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverIsCrime) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverIsCrime = BSTGlobalEvent_EventSource_BSTValueRequestEvent_HUDRolloverIsCrime_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDRolloverIsCrime, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_147->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverIsCrime->RegisterSink(sink);
 }

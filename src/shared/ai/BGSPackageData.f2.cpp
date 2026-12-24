@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x1406ad060
-namespace ns_BGSPackageDataBasicTemplate_Compare_BGSPackageData_3 {
+namespace ns_BGSPackageDataBasicTemplate_Compare_float {
 // src: PC_PDB_2019 (BSFixedString: one pool entry pointer; equal when the entries match, the low two bits aside)
 class BSFixedString
 {
@@ -65,4 +65,4 @@ bool BGSPackageDataBasicTemplate<T, DataT, TypeName, Default>::Compare(const IPa
 }
 
 template class BGSPackageDataBasicTemplate<IPackageData, float, kPackageDataFloatTypeName, &fPackageDataFloatDefault>;
-}   // namespace ns_BGSPackageDataBasicTemplate_Compare_BGSPackageData_3
+}   // namespace ns_BGSPackageDataBasicTemplate_Compare_float

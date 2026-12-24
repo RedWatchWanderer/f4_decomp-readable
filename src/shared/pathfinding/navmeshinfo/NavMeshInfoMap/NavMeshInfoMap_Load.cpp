@@ -12,13 +12,13 @@ public:
 
 extern unsigned char TESFile_GetTESForm(TESFile*);
 extern int TESFile_GetTESChunk(TESFile*);
-extern bool TESFile_GetChunkData_void_u_int(TESFile*, void*, unsigned);
+extern bool TESFile_GetChunkData_uint(TESFile*, void*, unsigned);
 extern bool TESFile_NextChunk(TESFile*);
 extern void TESForm_LoadForm(TESForm*, TESFile*);
 extern void TESForm_LoadVMData(const TESForm*, TESFile*);
 extern void TESForm_LoadSoundTagComponent(TESForm*, TESFile*);
 extern void* operator_new(size_t);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned&, unsigned, unsigned);
+extern void BSCRC32_GenerateCRC_2(unsigned&, unsigned, unsigned);
 
 namespace BGSMod {
 namespace Template {
@@ -46,10 +46,10 @@ public:
 
 struct MemoryContextScope {
     unsigned uiPrevious;
-    MemoryContextScope(unsigned uiContext) : uiPrevious(etMemContextS_2) {
-        etMemContextS_2 = uiContext;
+    MemoryContextScope(unsigned uiContext) : uiPrevious(etMemContextS) {
+        etMemContextS = uiContext;
     }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 };
 
 struct BSNavmesh {
@@ -125,15 +125,15 @@ struct InfoTable {
         void* allocator;
         void* entries;
         struct NoOp {};
-        __declspec(noalias) bool BSTScatterTableKernel_SetAt_NavMeshInfoMap(void*, unsigned, const unsigned&, NavMeshInfo* const&, NoOp&);
-        void BSTScatterTableBase_Rehash_NavMeshInfoMap();
+        __declspec(noalias) bool BSTScatterTableKernel_SetAt_NavMeshInfo_NoOpPreviousValueFunctor(void*, unsigned, const unsigned&, NavMeshInfo* const&, NoOp&);
+        void BSTScatterTableBase_Rehash_NavMeshInfo();
         __forceinline void SetAt(const unsigned& key, NavMeshInfo* const& value) {
             NoOp handler;
             unsigned crc;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(crc, key, 0);
+            BSCRC32_GenerateCRC_2(crc, key, 0);
             unsigned hash = crc;
-            while (!BSTScatterTableKernel_SetAt_NavMeshInfoMap(entries, hash, key, value, handler))
-                BSTScatterTableBase_Rehash_NavMeshInfoMap();
+            while (!BSTScatterTableKernel_SetAt_NavMeshInfo_NoOpPreviousValueFunctor(entries, hash, key, value, handler))
+                BSTScatterTableBase_Rehash_NavMeshInfo();
         }
     } kernel;
 };
@@ -165,7 +165,7 @@ bool NavMeshInfoMap::Load(TESFile* apFile) {
             unsigned size = apFile->uiChunkSize;
             MemoryManager::AutoScrapBuffer autoBuffer(size, 8);
             char* buffer = static_cast<char*>(autoBuffer.pPtr);
-            TESFile_GetChunkData_void_u_int(apFile, buffer, size);
+            TESFile_GetChunkData_uint(apFile, buffer, size);
             PathingStreamMasterFileRead readHelper(buffer, apFile);
             pnewInfo->Read(readHelper);
             NavMeshInfo* previous = GetNavMeshInfo(pnewInfo->NavMeshID);
@@ -191,7 +191,7 @@ bool NavMeshInfoMap::Load(TESFile* apFile) {
             MemoryContextScope editor(98);
             MemoryManager::AutoScrapBuffer autoBuffer(apFile->uiChunkSize, 8);
             char* buffer = static_cast<char*>(autoBuffer.pPtr);
-            TESFile_GetChunkData_void_u_int(apFile, buffer, apFile->uiChunkSize);
+            TESFile_GetChunkData_uint(apFile, buffer, apFile->uiChunkSize);
             SetFormEditorID(buffer);
             break;
         }
@@ -207,7 +207,7 @@ bool NavMeshInfoMap::Load(TESFile* apFile) {
             break;
         }
         case 'REVN':
-            TESFile_GetChunkData_void_u_int(apFile, &ifileVersionNumber, 4);
+            TESFile_GetChunkData_uint(apFile, &ifileVersionNumber, 4);
             if (ifileVersionNumber < 5)
                 bUpdateAll = true;
             break;
@@ -215,7 +215,7 @@ bool NavMeshInfoMap::Load(TESFile* apFile) {
             unsigned size = apFile->uiChunkSize;
             MemoryManager::AutoScrapBuffer autoBuffer(size, 8);
             char* buffer = static_cast<char*>(autoBuffer.pPtr);
-            TESFile_GetChunkData_void_u_int(apFile, buffer, size);
+            TESFile_GetChunkData_uint(apFile, buffer, size);
             PathingStreamMasterFileRead readHelper(buffer, apFile);
             paths.Read(readHelper);
             break;

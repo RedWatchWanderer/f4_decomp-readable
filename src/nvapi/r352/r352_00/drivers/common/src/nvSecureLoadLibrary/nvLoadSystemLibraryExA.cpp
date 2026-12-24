@@ -3,15 +3,15 @@
 typedef void* HMODULE;
 
 const wchar_t* CreateUnicodeStringFromAscii(const char* name);
-HMODULE __stdcall nvLoadSystemLibraryExW_nvSecureLoadLibrary(const wchar_t* name, uint32_t flags);
+HMODULE __stdcall nvLoadSystemLibraryExW(const wchar_t* name, uint32_t flags);
 extern void* (__stdcall *imp_LocalFree)(void* hMem);
 
-HMODULE nvLoadSystemLibraryExA_nvSecureLoadLibrary(const char* name, uint32_t flags)
+HMODULE nvLoadSystemLibraryExA(const char* name, uint32_t flags)
 {
     HMODULE hResult = 0;
     const wchar_t* unicodeFilePath = CreateUnicodeStringFromAscii(name);
     if (!name || unicodeFilePath)
-        hResult = nvLoadSystemLibraryExW_nvSecureLoadLibrary(unicodeFilePath, flags);
+        hResult = nvLoadSystemLibraryExW(unicodeFilePath, flags);
     imp_LocalFree((void*)unicodeFilePath);
     return hResult;
 }

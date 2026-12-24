@@ -113,7 +113,7 @@ typedef struct {
   int *scaffIndex;
 } DTD;
 void
-dtdDestroy_2(DTD *p, XML_Bool isDocEntity, const XML_Memory_Handling_Suite *ms);
+dtdDestroy(DTD *p, XML_Bool isDocEntity, const XML_Memory_Handling_Suite *ms);
 static void  hashTableDestroy(HASH_TABLE *);
 static void 
 hashTableIterInit(HASH_TABLE_ITER *, const HASH_TABLE *);
@@ -162,7 +162,7 @@ poolDestroy(STRING_POOL *pool)
 
 /* src: expat 2.1.0, the library's own source (name bound in the shared map) */
 void
-dtdDestroy_2(DTD *p, XML_Bool isDocEntity, const XML_Memory_Handling_Suite *ms)
+dtdDestroy(DTD *p, XML_Bool isDocEntity, const XML_Memory_Handling_Suite *ms)
 {
   HASH_TABLE_ITER iter;
   hashTableIterInit(&iter, &(p->elementTypes));

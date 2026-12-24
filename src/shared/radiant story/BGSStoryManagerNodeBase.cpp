@@ -56,12 +56,12 @@ namespace ns_BGSStoryManagerNodeBase_ClearData {
 
 // Private stand-ins until include/ has the types.
 class TESDataHandler;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;                  // TESDataHandler::singleton (src: CommonLibF4 TESDataHandler.h, id 711558)
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;                  // TESDataHandler::singleton (src: CommonLibF4 TESDataHandler.h, id 711558)
 
 class TESDataHandler
 {
 public:
-    static TESDataHandler* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_17; }   // src: CommonLibF4 TESDataHandler.h
+    static TESDataHandler* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_TESDataHandler; }   // src: CommonLibF4 TESDataHandler.h
 
     unsigned char unknown000[0x100D];
     bool clearingData;                   // src: CommonLibF4 TESDataHandler.h
@@ -154,7 +154,7 @@ void TESForm_AddCompileIndex(uint32_t&, TESFile*);
 void* TESForm_GetFormByNumericID(uint32_t);
 void TESForm_InitItem(void*);
 void BGSStoryManagerBranchNode_AddChild(BGSStoryManagerBranchNode*, BGSStoryManagerNodeBase*, int, bool);
-bool TESForm_IsDefaultForm_void(void*);
+bool TESForm_IsDefaultForm(void*);
 
 void BGSStoryManagerNodeBase::InitItemImpl()
 {
@@ -225,55 +225,55 @@ void BGSStoryManagerNodeBase::InitItemImpl()
         }
         else if (iparentID == 0)
         {
-            TESForm_IsDefaultForm_void(this);
+            TESForm_IsDefaultForm(this);
         }
     }
 }
 }   // namespace ns_BGSStoryManagerNodeBase_InitItemImpl
 
 // @f4 0x1407f2240
-namespace ns_lambda_4ddb3f53_operator_call {
+namespace ns_BGSStoryManagerNodeBase_lambda_4ddb3f53_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_4ddb3f53_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSStoryManagerNodeBase_lambda_4ddb3f53_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_4ddb3f53_operator_call
+}   // namespace ns_BGSStoryManagerNodeBase_lambda_4ddb3f53_operator_call
 
 // @f4 0x1407f22d0
-namespace ns_lambda_922721bf_operator_call {
+namespace ns_BGSStoryManagerNodeBase_lambda_922721bf_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_922721bf_operator_call(void*, void** handle)
+bool BGSStoryManagerNodeBase_lambda_922721bf_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_922721bf_operator_call
+}   // namespace ns_BGSStoryManagerNodeBase_lambda_922721bf_operator_call
 
 // @f4 0x1407f22f0
-namespace ns_lambda_922721bf_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSStoryManagerNodeBase_lambda_922721bf_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_922721bf_helper_func_cdecl(void* const& item)
+bool BGSStoryManagerNodeBase_lambda_922721bf_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_922721bf_helper_func_cdecl
+}   // namespace ns_BGSStoryManagerNodeBase_lambda_922721bf_helper_func_cdecl

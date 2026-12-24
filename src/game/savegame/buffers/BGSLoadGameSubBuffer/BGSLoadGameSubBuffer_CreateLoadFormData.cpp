@@ -18,10 +18,10 @@ class AutoMemContext
 public:
     void Enter(uint32_t aContext)
     {
-        iOldMemContext = etMemContextS_2;
-        etMemContextS_2 = aContext;
+        iOldMemContext = etMemContextS;
+        etMemContextS = aContext;
     }
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
 private:
     uint32_t iOldMemContext;

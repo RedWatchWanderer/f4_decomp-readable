@@ -43,8 +43,8 @@ typedef BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount
 extern RefHandle *TESObjectREFR_GetHandle(TESObjectREFR *self, RefHandle *result);
 extern bool TESContainer_ContainerCanHoldForm(const TESForm *form);
 extern bool TESObjectREFR_IsSpline(const TESObjectREFR *self);
-extern bool GetSpecialCoordinate_TESObjectREFR_BSFixedString_NiPoint3_float(const TESObjectREFR &, const BSFixedString &, NiPoint3 &, float *);
-extern bool GetSpecialSnapPoint_Workshop(const TESObjectREFR &, const BSFixedString &, SnapPoint &);
+extern bool GetSpecialCoordinate(const TESObjectREFR &, const BSFixedString &, NiPoint3 &, float *);
+extern bool GetSpecialSnapPoint(const TESObjectREFR &, const BSFixedString &, SnapPoint &);
 extern TESObjectREFR *TESObjectREFR_FindReferenceFor3D(NiAVObject *object);
 extern bool bhkNPCollisionObject_GetAabb(const bhkNPCollisionObject *self, hkAabb &bounds);
 extern TESBoundObject *TESObjectREFR_GetOriginalObjectReference(const TESObjectREFR *self);
@@ -112,8 +112,8 @@ public:
 };
 typedef BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32> BodyArena;
 extern void bhkUtilFunctions_GatherNPCollisionObjects(NiAVObject *, BodyArena &);
-extern void CreateDropProxy_Workshop(const BodyArena &, bool, float, BSTArray<hknpShape *, BSTArrayHeapAllocator> &);
-extern bool BSTObjectArena_CopyTo_BSTArray_bhkNPCollisionObject_BSTArrayHeapAllocator(const BodyArena *, BSTArray<bhkNPCollisionObject *, BSTArrayHeapAllocator> &);
+extern void CreateDropProxy(const BodyArena &, bool, float, BSTArray<hknpShape *, BSTArrayHeapAllocator> &);
+extern bool BSTObjectArena_CopyTo_bhkNPCollisionObject(const BodyArena *, BSTArray<bhkNPCollisionObject *, BSTArrayHeapAllocator> &);
 struct SnapVisitor {
     BSConnectPoint::Parent **previous;
     Workshop::PlacementItemData **item;
@@ -130,9 +130,9 @@ extern float fBS2HkScaleSC_Workshop;
 extern SettingT<GameSettingCollection> Workshop_fWorkshopItemConnectPointQueryRadius, Workshop_fWorkshopSnapIntersectTolerance, Workshop_fMinIntersectToleranceMult;
 extern BSFixedString FixedStrings_strOriginPointString, FixedStrings_strRotationPointString, FixedStrings_strSinkMaxPointString, FixedStrings_strForwardCastPointString, BSConnectPoint_Parents_TagS;
 extern const hkTransformf g_vectorfConstants_29_m128_f32_0;
-extern unsigned anonymous_namespace_ForEachConnectPoint_local_static_guard_7;
+extern unsigned anonymous_namespace_ForEachConnectPoint_local_static_guard_lambda_09033b36;
 extern BSFixedString anonymous_namespace_ForEachConnectPoint_lambda_09033b36_parentNameStr;
-extern void atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop();
+extern void atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_09033b36();
 
 template<class T>
 static inline bool Empty(const BSTArray<T, BSTArrayHeapAllocator> &items) { return items.size == 0; }
@@ -205,14 +205,14 @@ void Workshop::PlacementItemData::Set(TESObjectREFR &arPlacementItem) {
         return;
     NiPoint3 ground, sink;
     ground.z = arPlacementItem.data.Location.z;
-    GetSpecialCoordinate_TESObjectREFR_BSFixedString_NiPoint3_float(arPlacementItem, FixedStrings_strOriginPointString, ground, 0);
+    GetSpecialCoordinate(arPlacementItem, FixedStrings_strOriginPointString, ground, 0);
     float groundZ = ground.z;
     ZOffset = arPlacementItem.data.Location.z - groundZ;
-    if (GetSpecialCoordinate_TESObjectREFR_BSFixedString_NiPoint3_float(arPlacementItem, FixedStrings_strSinkMaxPointString, sink, 0))
+    if (GetSpecialCoordinate(arPlacementItem, FixedStrings_strSinkMaxPointString, sink, 0))
         SinkDepth = fabsf(sink.z - groundZ);
     if (!ClampUp) {
         SnapPoint forward = {0};
-        ForwardCast = GetSpecialSnapPoint_Workshop(arPlacementItem, FixedStrings_strForwardCastPointString, forward);
+        ForwardCast = GetSpecialSnapPoint(arPlacementItem, FixedStrings_strForwardCastPointString, forward);
         BSConnectPoint::Parent *point = forward.pPtr;
         if (ForwardCast && point) {
             NiMatrix3 rotation;
@@ -229,7 +229,7 @@ void Workshop::PlacementItemData::Set(TESObjectREFR &arPlacementItem) {
 
     BodyArena bodies;
     bhkUtilFunctions_GatherNPCollisionObjects(root, bodies);
-    CreateDropProxy_Workshop(bodies, ClampUp, ZOffset, DropProxyA);
+    CreateDropProxy(bodies, ClampUp, ZOffset, DropProxyA);
     DropProxyExtents.setEmpty();
     for (hknpShape **it = First(DropProxyA), **end = Last(DropProxyA); it != end; ++it) {
         if (*it) {
@@ -238,7 +238,7 @@ void Workshop::PlacementItemData::Set(TESObjectREFR &arPlacementItem) {
             DropProxyExtents.includeAabb(box);
         }
     }
-    BSTObjectArena_CopyTo_BSTArray_bhkNPCollisionObject_BSTArrayHeapAllocator(&bodies, BodyA);
+    BSTObjectArena_CopyTo_bhkNPCollisionObject(&bodies, BodyA);
     DropProxyIndex = 0;
     if (BodyA.size > 1) {
         float lowest = FLT_MAX;
@@ -295,15 +295,15 @@ void Workshop::PlacementItemData::Set(TESObjectREFR &arPlacementItem) {
         if (object) {
             ConnectPointData *data = static_cast<ConnectPointData *>(NiObjectNET_GetExtraData(object, BSConnectPoint_Parents_TagS));
             if (data) {
-                if (!(anonymous_namespace_ForEachConnectPoint_local_static_guard_7 & 1)) {
-                    anonymous_namespace_ForEachConnectPoint_local_static_guard_7 |= 1;
+                if (!(anonymous_namespace_ForEachConnectPoint_local_static_guard_lambda_09033b36 & 1)) {
+                    anonymous_namespace_ForEachConnectPoint_local_static_guard_lambda_09033b36 |= 1;
                     new (&anonymous_namespace_ForEachConnectPoint_lambda_09033b36_parentNameStr) BSFixedString("WorkshopConnectPoints");
-                    atexit(atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop);
+                    atexit(atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_09033b36);
                 }
                 SnapVisitor visitor = {&previous, &item};
                 BSTArray_ForEach_lambda_83bbf3b8(&data->points, visitor);
             }
         }
     }
-    Recenter = GetSpecialSnapPoint_Workshop(arPlacementItem, FixedStrings_strRotationPointString, spRecenterPoint);
+    Recenter = GetSpecialSnapPoint(arPlacementItem, FixedStrings_strRotationPointString, spRecenterPoint);
 }

@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 // @f4 0x140558150
-namespace ns_ScriptVariable_ctor_void {
+namespace ns_ScriptVariable_ctor_TESScriptVariable {
 struct Object
 {
 	unsigned __int64 u0;
@@ -14,7 +14,7 @@ struct Object
 };
 
 
-Object* ScriptVariable_ctor_void(Object* apThis)
+Object* ScriptVariable_ctor_TESScriptVariable(Object* apThis)
 {
 	apThis->u0 = 0;
 	apThis->u8 = 0;
@@ -22,10 +22,10 @@ Object* ScriptVariable_ctor_void(Object* apThis)
 	apThis->u18 = 0;
 	return apThis;
 }
-}   // namespace ns_ScriptVariable_ctor_void
+}   // namespace ns_ScriptVariable_ctor_TESScriptVariable
 
 // @f4 0x140558170
-namespace ns_ScriptVariable_ctor_ScriptVariable {
+namespace ns_ScriptVariable_ctor_TESScriptVariable_2 {
 struct DestString {
     char* data;
     unsigned int length;
@@ -53,10 +53,10 @@ struct Src {
 
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(DestString* str, const char* text, unsigned int length);
 
-extern const char string_2;
+extern const char str_empty;
 
 // Initializes a destination record from a source record and its text.
-Dest* ScriptVariable_ctor_ScriptVariable(Dest* dest, const Src* src) {
+Dest* ScriptVariable_ctor_TESScriptVariable_2(Dest* dest, const Src* src) {
     dest->a = 0;
     dest->b = 0;
     dest->c = 0;
@@ -66,29 +66,29 @@ Dest* ScriptVariable_ctor_ScriptVariable(Dest* dest, const Src* src) {
     dest->a = src->a;
     dest->b = src->b;
     dest->c = src->c;
-    const char* name = src->text ? src->text : &string_2;
+    const char* name = src->text ? src->text : &str_empty;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&dest->text, name, 0);
     return dest;
 }
-}   // namespace ns_ScriptVariable_ctor_ScriptVariable
+}   // namespace ns_ScriptVariable_ctor_TESScriptVariable_2
 
 // @f4 0x140558220
 namespace ns_ScriptVariable_Load {
 uint32_t TESFile_GetTESChunk(void*);
-void TESFile_GetChunkData_void_u_int(void*, void*, uint32_t);
+void TESFile_GetChunkData_uint(void*, void*, uint32_t);
 
 void ScriptVariable_Load(void* object, void* object2)
 {
     if (object2 != 0) {
         if (TESFile_GetTESChunk(object2) == 0x44534c53) {
-            TESFile_GetChunkData_void_u_int(object2, object, 12);
+            TESFile_GetChunkData_uint(object2, object, 12);
         }
     }
 }
 }   // namespace ns_ScriptVariable_Load
 
 // @f4 0x140558280
-namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_eq_BSStringT_char_1_DynamicMemoryManagementPol {
+namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_eq_TESScriptVariable {
 // Compares two nullable text pointers without regard to case. A null right-hand text
 // matches only a null left-hand text; an empty right-hand text matches any left-hand text.
 // src: reasoned name (no RTTI, symbol or string in the executable names this helper)
@@ -105,10 +105,10 @@ bool CompareNullableTextEqual(const char* const* lhs, const char* const* rhs)
 {
     return CompareNullableText(lhs, *rhs ? *rhs : "") == 0;
 }
-}   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_eq_BSStringT_char_1_DynamicMemoryManagementPol
+}   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_eq_TESScriptVariable
 
 // @f4 0x1405582e0
-namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_BSStringT_char_1_DynamicMemoryManagementPol {
+namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_TESScriptVariable {
 struct FixedString {
     const char* data;
 
@@ -116,7 +116,7 @@ struct FixedString {
 };
 
 // Whether two fixed strings differ, ignoring case.
-bool BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_BSStringT_char_1_DynamicMemoryManagementPol(const FixedString* left, const FixedString* right)
+bool BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_TESScriptVariable(const FixedString* left, const FixedString* right)
 {
     const char* rightText = right->c_str();
     const char* leftText = left->c_str();
@@ -127,4 +127,4 @@ bool BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_BSStringT_char_1_Dy
         result = left->data != 0;
     return result != 0;
 }
-}   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_BSStringT_char_1_DynamicMemoryManagementPol
+}   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_TESScriptVariable

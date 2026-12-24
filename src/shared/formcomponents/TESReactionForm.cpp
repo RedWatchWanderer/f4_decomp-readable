@@ -137,7 +137,7 @@ struct Reaction
     uint32_t classification;
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -174,11 +174,11 @@ struct AllocationContextScope
 
     void Enter(int32_t value)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = value;
+        previous = etMemContextS;
+        etMemContextS = value;
     }
 
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 void TESReactionForm::CopyComponent(BaseFormComponent* component)
@@ -269,14 +269,14 @@ extern "C"
 class BSMemoryContext
 {
 public:
-    BSMemoryContext(uint32_t auiContext) : m_uiPrevious(etMemContextS_2)
+    BSMemoryContext(uint32_t auiContext) : m_uiPrevious(etMemContextS)
     {
-        etMemContextS_2 = auiContext;
+        etMemContextS = auiContext;
     }
 
     ~BSMemoryContext()
     {
-        etMemContextS_2 = m_uiPrevious;
+        etMemContextS = m_uiPrevious;
     }
 
 private:
@@ -491,7 +491,7 @@ private:
 
 extern "C"
 {
-    void operator_delete_void(void* apMemory);
+    void operator_delete_BGSAIWorldLocation(void* apMemory);
     void BSSimpleList_GROUP_REACTION_Remove(BSSimpleList<GROUP_REACTION*>* apList,
                        GROUP_REACTION* const& arReaction,
                        void* apUnused1, void* apUnused2);
@@ -505,14 +505,14 @@ extern "C"
 class BSMemoryContext
 {
 public:
-    BSMemoryContext(uint32_t auiContext) : m_uiPrevious(etMemContextS_2)
+    BSMemoryContext(uint32_t auiContext) : m_uiPrevious(etMemContextS)
     {
-        etMemContextS_2 = auiContext;
+        etMemContextS = auiContext;
     }
 
     ~BSMemoryContext()
     {
-        etMemContextS_2 = m_uiPrevious;
+        etMemContextS = m_uiPrevious;
     }
 
 private:
@@ -561,7 +561,7 @@ void TESReactionForm::ModReaction(TESForm* apForm, int aiReaction)
             if (!pItem->reaction)
             {
                 BSSimpleList_GROUP_REACTION_Remove(pList, fr, 0, 0);
-                operator_delete_void(pItem);
+                operator_delete_BGSAIWorldLocation(pItem);
             }
             return;
         }
@@ -705,14 +705,14 @@ void TESReactionForm::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
 
 // @f4 0x140165e20
 namespace ns_TESReactionForm_LoadGame {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;                          // the memory manager
 extern int MemoryManager_Instance_uiinitFence;                           // its initialization state (2 = ready)
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -726,7 +726,7 @@ public:
     void Deallocate(void* memory, bool aligned) throw();
 };
 
-static inline void* Allocate_140165e20(size_t size)
+static inline void* LocalAllocate(size_t size)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -791,7 +791,7 @@ void ItemList::TESReactionForm_LoadGame(TESFile* file)
             uint64_t i = count;
             do
             {
-                Item* item = (Item*)Allocate_140165e20(sizeof(Item));
+                Item* item = (Item*)LocalAllocate(sizeof(Item));
                 uint32_t formID = 0;
                 BGSLoadGameBuffer_LoadFormID(file, &formID);
                 item->form = TESForm_GetFormByNumericID(formID);
@@ -801,7 +801,7 @@ void ItemList::TESReactionForm_LoadGame(TESFile* file)
                 {
                     if (head.item)
                     {
-                        void* memory = Allocate_140165e20(sizeof(ListNode));
+                        void* memory = LocalAllocate(sizeof(ListNode));
                         ListNode* node = memory ? new (memory) ListNode(head.item) : 0;
                         node->next = head.next;
                         head.next = node;
@@ -818,14 +818,14 @@ void ItemList::TESReactionForm_LoadGame(TESFile* file)
 
 // @f4 0x140165fd0
 namespace ns_TESReactionForm_RemoveReactionItem {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };

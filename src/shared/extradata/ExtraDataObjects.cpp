@@ -1,4 +1,8 @@
 // Functions of shared/extradata/ExtraDataObjects in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -6,40 +10,46 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <new>
+#include "AITimeStamp.h"
+#include "BSExtraData.h"
+#include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "BSTArray_inst.h"
 #include "BSSimpleList.h"
 #include <stddef.h>
-#include "BSExtraData.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "Actor.h"
-#include "BSPointerHandle.h"
 #include <string.h>
 #include "BSSpinLock.h"
 #include <atomic>
-#include "BSHandleRefObject.h"
-#include "Setting.h"
 #include <pshpack1.h>
 #include <poppack.h>
+#include <xmmintrin.h>
 #include "BSScrapArray.h"
+#include "Setting.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include <cstdint>
 
 // @f4 0x1400b7040
-namespace ns_lambda_3917b636_operator_call_ExtraDataObjects {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_ExtraDataObjects_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_ExtraDataObjects(const uint32_t& key, void* const& item)
+bool ExtraDataObjects_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_ExtraDataObjects
+}   // namespace ns_ExtraDataObjects_lambda_3917b636_operator_call
 
 // @f4 0x1400b7090
-namespace ns_lambda_4b841932_operator_call_ExtraDataObjects {
+namespace ns_ExtraDataObjects_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -47,26 +57,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_ExtraDataObjects(void* context, ManagedObject* const& object)
+bool ExtraDataObjects_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_ExtraDataObjects
+}   // namespace ns_ExtraDataObjects_lambda_4b841932_operator_call
 
 // @f4 0x1400b7100
-namespace ns_lambda_b4f61d57_operator_call_ExtraDataObjects {
+namespace ns_ExtraDataObjects_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -79,7 +89,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_ExtraDataObjects(FlagHolder14b5* self, void* unused, void* arg)
+int ExtraDataObjects_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -90,12 +100,12 @@ int lambda_b4f61d57_operator_call_ExtraDataObjects(FlagHolder14b5* self, void* u
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_ExtraDataObjects
+}   // namespace ns_ExtraDataObjects_lambda_b4f61d57_operator_call
 
 // @f4 0x1400b7160
-namespace ns_lambda_8070c6ed_operator_call_ExtraDataObjects {
+namespace ns_ExtraDataObjects_lambda_8070c6ed_operator_call {
 struct S { uint8_t* flag; void* obj; };
-int lambda_8070c6ed_operator_call_ExtraDataObjects(S* self, void* a, void* b) {
+int ExtraDataObjects_lambda_8070c6ed_operator_call(S* self, void* a, void* b) {
     if (b) {
         void* obj = self->obj;
         uint8_t* flag = self->flag;
@@ -105,7 +115,7 @@ int lambda_8070c6ed_operator_call_ExtraDataObjects(S* self, void* a, void* b) {
     }
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_ExtraDataObjects
+}   // namespace ns_ExtraDataObjects_lambda_8070c6ed_operator_call
 
 // @f4 0x1400b71a0
 namespace ns_ExtraAnimGraphManager_ctor {
@@ -376,7 +386,7 @@ bool List::Check()
 // @f4 0x1400b77a0
 namespace ns_ExtraDismemberedLimbs_CheckDismemberedLimbsIdentical {
 // Compares the payloads of two entries.  src: traced callee
-extern "C" bool CompareArrays_ExtraDataObjects_3(void* left, void* right);
+extern "C" bool CompareArrays_BGSObjectInstance(void* left, void* right);
 
 // One entry's payload: a key at +0x18 and four tag bytes at +0x24.
 // src: reasoned name
@@ -430,7 +440,7 @@ bool ExtraDismemberedLimbs_CheckDismemberedLimbsIdentical(EntryList* left, Entry
                 return false;
             if (a->key18 != b->key18)
                 return false;
-            if (!CompareArrays_ExtraDataObjects_3(a, b))
+            if (!CompareArrays_BGSObjectInstance(a, b))
                 return false;
         }
     }
@@ -439,7 +449,7 @@ bool ExtraDismemberedLimbs_CheckDismemberedLimbsIdentical(EntryList* left, Entry
 }   // namespace ns_ExtraDismemberedLimbs_CheckDismemberedLimbsIdentical
 
 // @f4 0x1400b7860
-namespace ns_ExtraCulledBone_ctor_BSFixedString_BSFixedString {
+namespace ns_ExtraCulledBone_ctor_BSFixedString {
 struct FixedString;
 
 struct BoneArrayStorage
@@ -462,15 +472,15 @@ struct ExtraCulledBone
     BoneArrayStorage storage;
     BoneArrayCount length;
 
-    ExtraCulledBone* ExtraCulledBone_ctor_BSFixedString_BSFixedString(const FixedString& nodeName, const FixedString& boneName);
+    ExtraCulledBone* ExtraCulledBone_ctor_BSFixedString(const FixedString& nodeName, const FixedString& boneName);
 };
 
 extern const void* const ExtraCulledBone_vftable[];
 BoneArrayStorage* BSTArrayHeapAllocator_ctor(BoneArrayStorage* storage);
 BoneArrayCount* BSTArrayBase_ctor(BoneArrayCount* count);
-uint32_t BSTArray_Add_BSFixedString_BSFixedString(BoneArrayStorage* storage, const FixedString& nodeName, const FixedString& boneName);
+uint32_t BSTArray_Add_BSTTuple_BSFixedString(BoneArrayStorage* storage, const FixedString& nodeName, const FixedString& boneName);
 
-ExtraCulledBone* ExtraCulledBone::ExtraCulledBone_ctor_BSFixedString_BSFixedString(const FixedString& nodeName, const FixedString& boneName)
+ExtraCulledBone* ExtraCulledBone::ExtraCulledBone_ctor_BSFixedString(const FixedString& nodeName, const FixedString& boneName)
 {
     type = 0xc1;
     next = 0;
@@ -478,10 +488,10 @@ ExtraCulledBone* ExtraCulledBone::ExtraCulledBone_ctor_BSFixedString_BSFixedStri
     vtable = ExtraCulledBone_vftable;
     BSTArrayHeapAllocator_ctor(&storage);
     BSTArrayBase_ctor(&length);
-    BSTArray_Add_BSFixedString_BSFixedString(&storage, nodeName, boneName);
+    BSTArray_Add_BSTTuple_BSFixedString(&storage, nodeName, boneName);
     return this;
 }
-}   // namespace ns_ExtraCulledBone_ctor_BSFixedString_BSFixedString
+}   // namespace ns_ExtraCulledBone_ctor_BSFixedString
 
 // @f4 0x1400b78e0
 namespace ns_ExtraCulledBone_dtor {
@@ -618,7 +628,7 @@ public:
 	BSTArray<BSTTuple<BSFixedString_0b7980, BSFixedString_0b7980>, BSTArrayHeapAllocator> m_kCulledBones;
 };
 
-void BSTArray_Remove_ExtraDataObjects(BSTArray<BSTTuple<BSFixedString_0b7980, BSFixedString_0b7980>, BSTArrayHeapAllocator>* array, unsigned int index, unsigned int count);
+void BSTArray_Remove_BSTTuple_BSFixedString(BSTArray<BSTTuple<BSFixedString_0b7980, BSFixedString_0b7980>, BSTArrayHeapAllocator>* array, unsigned int index, unsigned int count);
 
 void ExtraCulledBone::RemoveCulledBone(const BSFixedString_0b7980& arCulledBoneC)
 {
@@ -634,16 +644,16 @@ void ExtraCulledBone::RemoveCulledBone(const BSFixedString_0b7980& arCulledBoneC
 	}
 
 	if (uiIndex != (unsigned int)-1)
-		BSTArray_Remove_ExtraDataObjects(&bones, uiIndex, 1);
+		BSTArray_Remove_BSTTuple_BSFixedString(&bones, uiIndex, 1);
 }
 }   // namespace ns_ExtraCulledBone_RemoveCulledBone
 
 // @f4 0x1400b79e0
 namespace ns_ExtraCulledBone_RemoveCulledBonesForParent {
-extern "C" void BSTArray_ConditionalRemove_lambda_dcce5b1a_bool(void* self, void* arg, bool flag);
+extern "C" void BSTArray_ConditionalRemove_lambda_dcce5b1a(void* self, void* arg, bool flag);
 void ExtraCulledBone_RemoveCulledBonesForParent(void* self, void* arg) {
     void* local = arg;
-    BSTArray_ConditionalRemove_lambda_dcce5b1a_bool((char*)self + 0x18, &local, true);
+    BSTArray_ConditionalRemove_lambda_dcce5b1a((char*)self + 0x18, &local, true);
 }
 }   // namespace ns_ExtraCulledBone_RemoveCulledBonesForParent
 
@@ -655,7 +665,7 @@ namespace ns_ExtraCulledBone_SaveGame {
 
 uint8_t* BSFixedString_QString(uint8_t*);
 void BGSSaveGameBuffer_SaveString(uint8_t*, uint8_t*, uint32_t);
-void BGSSaveGameBuffer_SaveVariableSizedValue_u_int(uint8_t*, uint32_t);
+void BGSSaveGameBuffer_SaveVariableSizedValue(uint8_t*, uint32_t);
 
 void ExtraCulledBone_SaveGame(uint8_t* self, uint8_t* a1)
 {
@@ -669,7 +679,7 @@ void ExtraCulledBone_SaveGame(uint8_t* self, uint8_t* a1)
     uint8_t* r1;
     v0 = ((((uint64_t)(self + 0x18) != (uint64_t)0)) ? (*(uint32_t*)(self + 0x28)) : (0));
     v1 = ((((uint64_t)(self + 0x18) != (uint64_t)0)) ? ((self + 0x18)) : (0));
-    BGSSaveGameBuffer_SaveVariableSizedValue_u_int(a1, v0);
+    BGSSaveGameBuffer_SaveVariableSizedValue(a1, v0);
     if ((v0 != 0)) {
         v2 = 0;
         v3 = (uint64_t)v0;
@@ -693,7 +703,7 @@ void ExtraCulledBone_SaveGame(uint8_t* self, uint8_t* a1)
 namespace ns_ExtraCulledBone_LoadGame {
 extern "C" {
 uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(void* reader);
-void BSTArray_SetSize_ExtraDataObjects(BSTArrayHeapAllocator* allocator, uint32_t count);
+void BSTArray_SetSize_BSFixedString(BSTArrayHeapAllocator* allocator, uint32_t count);
 void BGSLoadGameBuffer_LoadStringA_BSFixedString(void* reader, void* entry);
 }
 
@@ -703,7 +713,7 @@ void ReadArrayEntries(void* owner, void* reader)
     const uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(reader);
     BSTArrayHeapAllocator* allocator =
         reinterpret_cast<BSTArrayHeapAllocator*>(static_cast<uint8_t*>(owner) + 0x18);
-    BSTArray_SetSize_ExtraDataObjects(allocator, count);
+    BSTArray_SetSize_BSFixedString(allocator, count);
 
     if (count != 0) {
         uint64_t remaining = count;
@@ -820,31 +830,31 @@ struct RefObject {
 };
 
 // NiPointer<T>: a counted reference.
-struct NiPointer1400b7c20 {
+struct LocalNiPointer {
     RefObject* object;
-    void Construct(const NiPointer1400b7c20& other) { object = other.object; RefObject* p = other.object; if (p) _InterlockedIncrement(&p->refCount); object = p; }
+    void Construct(const LocalNiPointer& other) { object = other.object; RefObject* p = other.object; if (p) _InterlockedIncrement(&p->refCount); object = p; }
 };
 
 // ExtraLight's light data: the light, its owner, and the flags.
 struct LightData {
-    NiPointer1400b7c20 light;   // 00
-    NiPointer1400b7c20 owner;   // 08
+    LocalNiPointer light;   // 00
+    LocalNiPointer owner;   // 08
     uint32_t flags;             // 10
 };
 
 // src: RTTI - ExtraLight (BSExtraData type 0x29).
-struct ExtraLight1400b7c20 {
+struct LocalExtraLight {
     const void* const* vftable;   // 00
     void* next;                   // 08
     uint16_t pad10;               // 10
     uint8_t type;                 // 12
     LightData data;      // 18
 
-    ExtraLight1400b7c20* ExtraLight_ctor(const LightData& lightData);
+    LocalExtraLight* ExtraLight_ctor(const LightData& lightData);
 };
 
 // src: RTTI - ExtraLight constructor from the light data.
-ExtraLight1400b7c20* ExtraLight1400b7c20::ExtraLight_ctor(const LightData& lightData)
+LocalExtraLight* LocalExtraLight::ExtraLight_ctor(const LightData& lightData)
 {
     type = 0x29;
     next = NULL;
@@ -922,7 +932,7 @@ void ExtraLightLayout::ExtraLight_dtor()
 
 // @f4 0x1400b7ce0
 namespace ns_ExtraFollower_RemoveNonFollowers {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct SavedContext
 {
@@ -936,7 +946,7 @@ struct ItemArray
     uint32_t pad0C;
     uint32_t size;
 
-    void BSTArray_ConditionalRemove_lambda_ffaf301c_bool(void* const& item, bool flag);
+    void BSTArray_ConditionalRemove_lambda_ffaf301c(void* const& item, bool flag);
 };
 
 struct ItemOwner
@@ -952,11 +962,11 @@ struct ItemOwner
 // Runs the array update for one item under memory context 0x5e.
 void ItemOwner::ExtraFollower_RemoveNonFollowers(void* item)
 {
-    SavedContext saved = { etMemContextS_2 };
-    etMemContextS_2 = 0x5e;
+    SavedContext saved = { etMemContextS };
+    etMemContextS = 0x5e;
     void* value = item;
-    items.BSTArray_ConditionalRemove_lambda_ffaf301c_bool(value, false);
-    etMemContextS_2 = saved.value;
+    items.BSTArray_ConditionalRemove_lambda_ffaf301c(value, false);
+    etMemContextS = saved.value;
 }
 }   // namespace ns_ExtraFollower_RemoveNonFollowers
 
@@ -1027,13 +1037,13 @@ int GetAdjustedLevel(const uint8_t* data, void* context)
 
 // @f4 0x1400b7e10
 namespace ns_REFR_LOCK_SetLocked {
-struct S_1400b7e10 {
+struct LocalS {
     unsigned char unk00[0x10];
     unsigned char flags;  // 0x10
     unsigned int unk14;   // 0x14
 };
 
-void REFR_LOCK_SetLocked(S_1400b7e10* self, bool set)
+void REFR_LOCK_SetLocked(LocalS* self, bool set)
 {
     if (set) {
         self->flags |= 1;
@@ -1424,16 +1434,16 @@ bool ExtraMapMarker::CompareImpl(const BSExtraData& other) const
 }   // namespace ns_ExtraMapMarker_CompareImpl
 
 // @f4 0x1400b8320
-namespace ns_ExtraAction_ctor_void {
+namespace ns_ExtraAction_ctor_ExtraDataObjects {
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
   BSExtraData(unsigned char t) : next(0), flags(0), type(t) {} };
 struct ExtraAction : BSExtraData { unsigned char m18; char pad0[7]; void* m20; ExtraAction(); virtual ~ExtraAction(); };
 ExtraAction::ExtraAction() : BSExtraData(0xd), m18(1), m20(0) {}
-}   // namespace ns_ExtraAction_ctor_void
+}   // namespace ns_ExtraAction_ctor_ExtraDataObjects
 
 // @f4 0x1400b8350
-namespace ns_ExtraAction_ctor_u_char {
+namespace ns_ExtraAction_ctor_uchar {
 template<class T> struct Field
 {
     T value;
@@ -1466,7 +1476,7 @@ public:
 
 ExtraAction::ExtraAction(uint8_t action) : BSExtraData(0xd), action(action), actionRef(0)
 {}
-}   // namespace ns_ExtraAction_ctor_u_char
+}   // namespace ns_ExtraAction_ctor_uchar
 
 // @f4 0x1400b8380
 namespace ns_ExtraAction_ctor_TESObjectREFR {
@@ -1501,7 +1511,7 @@ ExtraAction* ExtraAction_ctor_TESObjectREFR(ExtraAction* self, uint64_t a)
 }   // namespace ns_ExtraAction_ctor_TESObjectREFR
 
 // @f4 0x1400b83b0
-namespace ns_ExtraAction_ctor_u_char_TESObjectREFR {
+namespace ns_ExtraAction_ctor_uchar_TESObjectREFR {
 class ExtraAction  // src: RTTI ??_7ExtraAction@@6B@
 {
 public:
@@ -1520,7 +1530,7 @@ public:
     ExtraAction() {}
 };
 
-ExtraAction* ExtraAction_ctor_u_char_TESObjectREFR(ExtraAction* self, uint8_t a, uint64_t b)
+ExtraAction* ExtraAction_ctor_uchar_TESObjectREFR(ExtraAction* self, uint8_t a, uint64_t b)
 {
     self->type = 0xd;
     self->unk18 = a;
@@ -1530,7 +1540,7 @@ ExtraAction* ExtraAction_ctor_u_char_TESObjectREFR(ExtraAction* self, uint8_t a,
     self->unk20 = b;
     return self;
 }
-}   // namespace ns_ExtraAction_ctor_u_char_TESObjectREFR
+}   // namespace ns_ExtraAction_ctor_uchar_TESObjectREFR
 
 // @f4 0x1400b83e0
 namespace ns_ExtraAction_CompareImpl {
@@ -1655,7 +1665,7 @@ bool ExtraOriginalReference_CompareImpl(char* apA, char* apB)
 
 // @f4 0x1400b84d0
 namespace ns_ExtraOwnership_Load {
-extern "C" void TESFile_GetChunkData_void_u_int(void* reader, void* buffer, uint32_t size);
+extern "C" void TESFile_GetChunkData_uint(void* reader, void* buffer, uint32_t size);
 
 // src: reasoned name
 void ReadRecordFields(void* record, void* reader)
@@ -1665,7 +1675,7 @@ void ReadRecordFields(void* record, void* reader)
     fields[1] = 0;
     reinterpret_cast<uint8_t*>(fields)[8] = 0;
 
-    TESFile_GetChunkData_void_u_int(reader, fields, sizeof(fields));
+    TESFile_GetChunkData_uint(reader, fields, sizeof(fields));
 
     uint8_t* destination = static_cast<uint8_t*>(record);
     *reinterpret_cast<uint64_t*>(destination + 0x18) = fields[0];
@@ -1965,7 +1975,7 @@ bool ExtraCount::CompareImpl(const BSExtraData& compare) const
 }   // namespace ns_ExtraCount_CompareImpl
 
 // @f4 0x1400b8700
-namespace ns_ExtraGhost_ctor_void {
+namespace ns_ExtraGhost_ctor_ExtraDataObjects {
 class ExtraGhost  // src: RTTI ??_7ExtraGhost@@6B@
 {
 public:
@@ -1980,7 +1990,7 @@ public:
     ExtraGhost() {}
 };
 
-ExtraGhost* ExtraGhost_ctor_void(ExtraGhost* self)
+ExtraGhost* ExtraGhost_ctor_ExtraDataObjects(ExtraGhost* self)
 {
     self->type = 0x1f;
     self->unk18 = 0;
@@ -1989,7 +1999,7 @@ ExtraGhost* ExtraGhost_ctor_void(ExtraGhost* self)
     self->ExtraGhost::ExtraGhost();
     return self;
 }
-}   // namespace ns_ExtraGhost_ctor_void
+}   // namespace ns_ExtraGhost_ctor_ExtraDataObjects
 
 // @f4 0x1400b8730
 namespace ns_ExtraGhost_ctor_bool {
@@ -2257,7 +2267,7 @@ bool RecordBytesDiffer(const Record* left, const Record* right)
 }   // namespace ns_ExtraSeed_CompareImpl
 
 // @f4 0x1400b89b0
-namespace ns_ExtraPackageStartLocation_ctor_void {
+namespace ns_ExtraPackageStartLocation_ctor_ExtraDataObjects {
 struct ExtraPackageStartLocation {
     virtual void vf();
     uint64_t unk08;
@@ -2268,17 +2278,17 @@ struct ExtraPackageStartLocation {
     ExtraPackageStartLocation() {}
 };
 
-ExtraPackageStartLocation* ExtraPackageStartLocation_ctor_void(ExtraPackageStartLocation* self) {
+ExtraPackageStartLocation* ExtraPackageStartLocation_ctor_ExtraDataObjects(ExtraPackageStartLocation* self) {
     self->type12 = 0x18;
     self->unk08 = 0;
     self->unk10 = 0;
     self->ExtraPackageStartLocation::ExtraPackageStartLocation();
     return self;
 }
-}   // namespace ns_ExtraPackageStartLocation_ctor_void
+}   // namespace ns_ExtraPackageStartLocation_ctor_ExtraDataObjects
 
 // @f4 0x1400b89e0
-namespace ns_ExtraPackageStartLocation_ctor_TESWorldSpace_TESObjectCELL_NiPoint3_float {
+namespace ns_ExtraPackageStartLocation_ctor_TESWorldSpace {
 struct ExtraPackageStartLocation {
     virtual void vf();
     uint64_t unk08;
@@ -2294,7 +2304,7 @@ struct ExtraPackageStartLocation {
     ExtraPackageStartLocation() {}
 };
 
-ExtraPackageStartLocation* ExtraPackageStartLocation_ctor_TESWorldSpace_TESObjectCELL_NiPoint3_float(ExtraPackageStartLocation* self, void* a2, void* a3, uint32_t* a4, float a5) {
+ExtraPackageStartLocation* ExtraPackageStartLocation_ctor_TESWorldSpace(ExtraPackageStartLocation* self, void* a2, void* a3, uint32_t* a4, float a5) {
     self->type12 = 0x18;
     self->unk08 = 0;
     self->unk10 = 0;
@@ -2306,7 +2316,7 @@ ExtraPackageStartLocation* ExtraPackageStartLocation_ctor_TESWorldSpace_TESObjec
     self->unk2c = a5;
     return self;
 }
-}   // namespace ns_ExtraPackageStartLocation_ctor_TESWorldSpace_TESObjectCELL_NiPoint3_float
+}   // namespace ns_ExtraPackageStartLocation_ctor_TESWorldSpace
 
 // @f4 0x1400b8a30
 namespace ns_ExtraPackageStartLocation_CompareImpl {
@@ -2462,7 +2472,7 @@ ExtraMasterLocation* ExtraMasterLocation_ctor(ExtraMasterLocation* self, uint64_
 }   // namespace ns_ExtraMasterLocation_ctor
 
 // @f4 0x1400b8b30
-namespace ns_ExtraPackage_ctor_void {
+namespace ns_ExtraPackage_ctor_ExtraDataObjects {
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 struct ExtraPackage {
@@ -2492,10 +2502,10 @@ ExtraPackage* ExtraPackage_ctor(ExtraPackage* self) {
     self->unk2a = 0;
     return self;
 }
-}   // namespace ns_ExtraPackage_ctor_void
+}   // namespace ns_ExtraPackage_ctor_ExtraDataObjects
 
 // @f4 0x1400b8b70
-namespace ns_ExtraPackage_ctor_ExtraDataObjects {
+namespace ns_ExtraPackage_ctor_TESPackage {
 // A package attached to a reference as extra data.  The class names, the extra-data type value
 // (0x19) and the base vtable come from the executable's RTTI and vtables.  src: RTTI
 class TESPackage;
@@ -2543,7 +2553,7 @@ ExtraPackage::ExtraPackage(TESPackage* package, int32_t value, const PackageTag*
     m_flagB = flagB;
     m_flagC = flagC;
 }
-}   // namespace ns_ExtraPackage_ctor_ExtraDataObjects
+}   // namespace ns_ExtraPackage_ctor_TESPackage
 
 // @f4 0x1400b8bc0
 namespace ns_ExtraTresPassPackage_ctor {
@@ -2602,7 +2612,7 @@ void ExtraTresPassPackage_dtor(ExtraTrespassPackage* extra)
 }   // namespace ns_ExtraTresPassPackage_dtor
 
 // @f4 0x1400b8c40
-namespace ns_ExtraPlayerCrimeList_ctor_void {
+namespace ns_ExtraPlayerCrimeList_ctor_ExtraDataObjects {
 struct Object;
 struct Result1;
 
@@ -2627,7 +2637,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* ExtraPlayerCrimeList_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
 
-Object* ExtraPlayerCrimeList_ctor_void(Object* apThis)
+Object* ExtraPlayerCrimeList_ctor_ExtraDataObjects(Object* apThis)
 {
 	apThis->u12 = 0x34;
 	apThis->pVtable = ExtraPlayerCrimeList_vftable;
@@ -2648,7 +2658,7 @@ Object* ExtraPlayerCrimeList_ctor_void(Object* apThis)
 	apThis->p18 = 0;
 	return apThis;
 }
-}   // namespace ns_ExtraPlayerCrimeList_ctor_void
+}   // namespace ns_ExtraPlayerCrimeList_ctor_ExtraDataObjects
 
 // @f4 0x1400b8cd0
 namespace ns_ExtraPlayerCrimeList_dtor {
@@ -2802,13 +2812,13 @@ ExtraOutfitItem::ExtraOutfitItem(uint32_t item) : BSExtraData(0x8E), item(item)
 }   // namespace ns_ExtraOutfitItem_ctor
 
 // @f4 0x1400b8ec0
-namespace ns_ExtraPersistentCell_ctor_void {
+namespace ns_ExtraPersistentCell_ctor_ExtraDataObjects {
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
   BSExtraData(unsigned char t) : next(0), flags(0), type(t) {} };
 struct ExtraPersistentCell : BSExtraData { void* m18; ExtraPersistentCell(); virtual ~ExtraPersistentCell(); };
 ExtraPersistentCell::ExtraPersistentCell() : BSExtraData(0xb), m18(0) {}
-}   // namespace ns_ExtraPersistentCell_ctor_void
+}   // namespace ns_ExtraPersistentCell_ctor_ExtraDataObjects
 
 // @f4 0x1400b8ef0
 namespace ns_ExtraPersistentCell_ctor_TESObjectCELL {
@@ -2985,7 +2995,7 @@ struct Timer
     float value;
 };
 
-struct Actor_1400b9090
+struct LocalActor
 {
     ActorHandle Actor_GetActorHandle();
 };
@@ -2997,10 +3007,10 @@ struct MarkerUsedData_ctor
     uint32_t marker;
     Timer time;
 
-    MarkerUsedData_ctor(uint32_t a_marker, Actor_1400b9090* a_actor, float a_delay);
+    MarkerUsedData_ctor(uint32_t a_marker, LocalActor* a_actor, float a_delay);
 };
 
-MarkerUsedData_ctor::MarkerUsedData_ctor(uint32_t a_marker, Actor_1400b9090* a_actor, float a_delay)
+MarkerUsedData_ctor::MarkerUsedData_ctor(uint32_t a_marker, LocalActor* a_actor, float a_delay)
     : actor(a_actor ? a_actor->Actor_GetActorHandle() : BSUntypedPointerHandle_21_5_hNull), marker(a_marker)
 {
     time.Start(a_delay);
@@ -3089,6 +3099,61 @@ bool ExtraUsedMarkers::GetMarkerUsed(unsigned int auiMarkerIndex) const
 }
 }   // namespace ns_ExtraUsedMarkers_GetMarkerUsed
 
+// @f4 0x1400b9330
+#pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
+namespace ns_ExtraUsedMarkers_GetMarkerUser {
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+
+class Actor;
+
+struct BSPointerHandleEntry {
+    uint32_t uiFlags;
+    BSHandleRefObject* pPointer;
+};
+
+extern BSPointerHandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+struct MarkerUsedData {
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor;
+    unsigned int uiMarkerID;
+    AITimeStamp TimeStamp;
+};
+
+class ExtraUsedMarkers : public BSExtraData {
+public:
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetMarkerUser(unsigned int auiMarkerIndex) const;
+
+    BSTArray<MarkerUsedData, BSTArrayHeapAllocator> UsedMarkerArray;
+};
+
+static inline bool IsValidActorHandle(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > aHandle) {
+    bool bValid = false;
+    uint32_t uiIndex = aHandle.iBits & 0x1FFFFFu;
+    const BSPointerHandleEntry& kEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
+    if ((kEntry.uiFlags & 0x04000000u) != 0 &&
+        (kEntry.uiFlags & 0x03E00000u) == (aHandle.iBits & 0x03E00000u)) {
+        bValid = (kEntry.pPointer->m_uiRefCount >> 11) == uiIndex;
+    }
+    return bValid;
+}
+
+// src: PC_PDB_2019 0x1400b9330
+BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ExtraUsedMarkers::GetMarkerUser(unsigned int auiMarkerIndex) const {
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hReturn;
+    for (uint32_t i = 0; i < UsedMarkerArray.size; ++i) {
+        const MarkerUsedData& rEntry = static_cast<const MarkerUsedData*>(UsedMarkerArray.data)[i];
+        if (auiMarkerIndex == rEntry.uiMarkerID) {
+            if (IsValidActorHandle(rEntry.hActor)) {
+                hReturn = rEntry.hActor;
+            }
+            break;
+        }
+    }
+    return hReturn;
+}
+}   // namespace ns_ExtraUsedMarkers_GetMarkerUser
+#pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
+
 // @f4 0x1400b9400
 namespace ns_ExtraReservedMarkers_GetMarkerReserved {
 struct MarkerUsedData
@@ -3098,7 +3163,7 @@ struct MarkerUsedData
     float unk08;
 };
 
-struct ReservedMarkerArray_1400b9400
+struct LocalReservedMarkerArray
 {
     MarkerUsedData* data;
     uint32_t capacity;
@@ -3121,7 +3186,7 @@ public:
 private:
     uint64_t unk08;
     uint64_t unk10;
-    ReservedMarkerArray_1400b9400 ReservedMarkerArray;
+    LocalReservedMarkerArray ReservedMarkerArray;
 };
 
 extern float AITimer_fTimer;
@@ -3344,7 +3409,7 @@ __int64 ExtraRunOncePacks_dtor(__int64 obj)
 }   // namespace ns_ExtraRunOncePacks_dtor
 
 // @f4 0x1400b9a80
-namespace ns_ExtraDistantData_ctor_void {
+namespace ns_ExtraDistantData_ctor_ExtraDataObjects {
 // src: RTTI
 class BSExtraData {
 public:
@@ -3373,7 +3438,7 @@ public:
 ExtraDistantData::ExtraDistantData() : BSExtraData(0x13)
 {
 }
-}   // namespace ns_ExtraDistantData_ctor_void
+}   // namespace ns_ExtraDistantData_ctor_ExtraDataObjects
 
 // @f4 0x1400b9ab0
 namespace ns_ExtraDistantData_ctor_NiPoint3 {
@@ -3432,7 +3497,7 @@ struct ExtraPlacement : ExtraData
 };
 
 bool TESObjectLAND_IsLoaded(const NavigationMesh* mesh);
-bool TESObjectLAND_GetLandNormal_NiPoint3_NiPoint3_NiPoint3(NavigationMesh* mesh, const NavigationQuery& query, Position* position,
+bool TESObjectLAND_GetLandNormal_TESLand(NavigationMesh* mesh, const NavigationQuery& query, Position* position,
                    Position* alternatePosition);
 
 void ExtraDistantData_UpdateFromLand(ExtraPlacement* placement, NavigationMesh* mesh, const NavigationQuery& query)
@@ -3441,7 +3506,7 @@ void ExtraDistantData_UpdateFromLand(ExtraPlacement* placement, NavigationMesh* 
     {
         Position position;
         Position alternatePosition;
-        if (TESObjectLAND_GetLandNormal_NiPoint3_NiPoint3_NiPoint3(mesh, query, &position, &alternatePosition))
+        if (TESObjectLAND_GetLandNormal_TESLand(mesh, query, &position, &alternatePosition))
         {
             placement->position.x = position.x;
             placement->position.y = position.y;
@@ -3647,60 +3712,6 @@ struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short f
 struct ExtraAshPileRef : BSExtraData { W<unsigned int> m18; ExtraAshPileRef(); virtual ~ExtraAshPileRef(); };
 ExtraAshPileRef::ExtraAshPileRef() : BSExtraData(0x85), m18(0) {}
 }   // namespace ns_ExtraAshPileRef_ctor
-
-// @f4 0x1400b9d40
-namespace ns_ExtraLocationRefType_ctor {
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator); // constructor
-void BSTArrayBase_ctor(BSTArrayBase* base);               // constructor
-// Allocates room for the first items.
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// src: RTTI
-class BSExtraData
-{
-public:
-    BSExtraData() : next(NULL), unk10(0) {}
-    virtual ~BSExtraData() {}
-
-    BSExtraData* next;  // 0x08
-    uint16_t     unk10; // 0x10
-    uint8_t      type;  // 0x12
-};
-
-struct RefArray
-{
-    // Constructs the array with room for the given number of items.
-    void Construct(uint32_t count)
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-        BSTArrayBase_InitialReserve(&base, functor, count, 8);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase          base;
-};
-
-// src: RTTI
-class ExtraLocationRefType : public BSExtraData
-{
-public:
-    ExtraLocationRefType() { type = 0x8B; }
-    virtual ~ExtraLocationRefType() {}
-    ExtraLocationRefType* ExtraLocationRefType_ctor();
-
-    RefArray refTypes; // 0x18
-};
-
-// Constructor: an empty list with room for one item.
-ExtraLocationRefType* ExtraLocationRefType::ExtraLocationRefType_ctor()
-{
-    this->ExtraLocationRefType::ExtraLocationRefType();
-    refTypes.Construct(1);
-    return this;
-}
-}   // namespace ns_ExtraLocationRefType_ctor
 
 // @f4 0x1400b9dd0
 namespace ns_ExtraLocationRefType_CompareImpl {
@@ -4268,7 +4279,7 @@ bool ExtraLinkedRef_IsTransientLinkedRefKeyword(void* p) {
 namespace ns_ExtraLinkedRef_CompareImpl {
 extern "C" {
 void QuickSort_ExtraLinkedRef_LinkedRef_BSTSmallArrayHeapAllocator_16(void* data);
-bool CompareArrays_ExtraDataObjects_2(void* lhs, void* rhs);
+bool CompareArrays_ExtraLinkedRef(void* lhs, void* rhs);
 }
 
 // src: reasoned name
@@ -4280,7 +4291,7 @@ bool DifferInValueOrData(uint8_t* lhs, uint8_t* rhs)
         uint8_t* lhsData = lhs + 0x18;
         QuickSort_ExtraLinkedRef_LinkedRef_BSTSmallArrayHeapAllocator_16(lhsData);
         QuickSort_ExtraLinkedRef_LinkedRef_BSTSmallArrayHeapAllocator_16(rhs + 0x18);
-        different = !CompareArrays_ExtraDataObjects_2(lhsData, rhs + 0x18);
+        different = !CompareArrays_ExtraLinkedRef(lhsData, rhs + 0x18);
     }
     return different;
 }
@@ -4395,113 +4406,11 @@ Result* ResultSource::ExtraLinkedRef_GetReferenceFromData(const ResultEntry* ent
 }
 }   // namespace ns_ExtraLinkedRef_GetReferenceFromData
 
-// @f4 0x1400ba5c0
-namespace ns_ExtraPowerLinks_Load {
-// The engine's array template, cut down to what this function uses.
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t Add(const T& aItem)
-    {
-        BSTArrayAllocatorFunctor<Allocator> functor(this);
-        uint32_t uiIndex = AddUninitialized(functor, this->capacity, sizeof(T));
-        if (uiIndex != 0xFFFFFFFF) {
-            T* pSlot = static_cast<T*>(this->data) + uiIndex;
-            if (pSlot)
-                new (pSlot) T(aItem);
-        }
-        return uiIndex;
-    }
-};
-
-enum CHUNK_ID {
-    CHUNK_XPLK = 0x4B4C5058 // 'XPLK'
-};
-
-class BSFile;
-class TESBitArrayFile;
-class TESObjectCELL;
-
-// Only the fields up to the chunk size are modelled.  src: PC_PDB_2019
-class TESFile {
-public:
-    CHUNK_ID GetTESChunk();
-    bool GetChunkData(void* apBuffer, uint32_t auiSize);
-
-    uint32_t m_lastError;
-    TESFile* pThreadSafeParent;
-    uint64_t uiUnknown10; // the file map: meaning of its parts unknown here
-    uint64_t uiUnknown18;
-    uint64_t uiUnknown20;
-    uint64_t uiUnknown28;
-    uint64_t uiUnknown30;
-    uint64_t uiUnknown38;
-    void* spPageCache;
-    BSFile* m_pLockedFile;
-    BSFile* m_pFile;
-    TESBitArrayFile* pFormUserDataBitArray;
-    TESBitArrayFile* pFormVersionBitArray;
-    TESBitArrayFile* pFormIDBitArray;
-    char m_Filename[260]; // fixed-size path buffers in the real class
-    char m_Path[260];
-    char* m_pBuffer;
-    uint32_t m_uiBufferAllocSize;
-    uint32_t m_firstCellOffset;
-    uint32_t m_currCellOffset;
-    TESObjectCELL* m_pCurrCell;
-    uint32_t m_currRefOffset;
-    // m_currentform (FORM, 24 bytes): parts unknown
-    uint32_t uiUnknown29C;
-    uint32_t uiUnknown2A0;
-    uint32_t uiUnknown2A4;
-    uint32_t uiUnknown2A8;
-    uint32_t uiUnknown2AC;
-    uint32_t uiUnknown2B0;
-    CHUNK_ID m_currentchunkID;
-    uint32_t m_actualChunkSize;
-};
-
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    uint16_t uiUnknown10; // meaning unknown
-    uint8_t cType;
-};
-
-class ExtraPowerLinks : public BSExtraData {
-public:
-    struct Element {
-        Element() : uiUnknown0(0), uiUnknown4(0) {}
-        Element(const Element& aRhs) : uiUnknown0(aRhs.uiUnknown0), uiUnknown4(aRhs.uiUnknown4) {}
-        uint32_t uiUnknown0; // meaning unknown
-        uint32_t uiUnknown4; // meaning unknown
-    };
-
-    void Load(TESFile* apFile);
-
-    BSTArray<Element, BSTArrayHeapAllocator> PowerLinksA;
-};
-
-// src: PC_PDB_2019 0x1400ba5c0
-void ExtraPowerLinks::Load(TESFile* apFile)
-{
-    if (apFile->GetTESChunk() == CHUNK_XPLK) {
-        Element element;
-        if (apFile->m_actualChunkSize != 8)
-            apFile->GetChunkData(&element, 4);
-        else
-            apFile->GetChunkData(&element, 8);
-        PowerLinksA.Add(element);
-    }
-}
-}   // namespace ns_ExtraPowerLinks_Load
-
 // @f4 0x1400ba670
 namespace ns_ExtraPowerLinks_SaveGame {
 struct SaveBuffer;
-void BGSSaveGameBuffer_SaveVariableSizedValue_u_int(SaveBuffer* buffer, uint32_t count);
-void BGSSaveGameBuffer_SaveFormID_u_int_u_int(SaveBuffer* buffer, uint32_t formID, uint32_t flags);
+void BGSSaveGameBuffer_SaveVariableSizedValue(SaveBuffer* buffer, uint32_t count);
+void BGSSaveGameBuffer_SaveFormID(SaveBuffer* buffer, uint32_t formID, uint32_t flags);
 void BGSSaveGameBuffer_ExpandBuffer(SaveBuffer* buffer, uint32_t size);
 
 struct SaveBuffer {
@@ -4542,10 +4451,10 @@ struct FormCountOwner {
 void FormCountOwner::ExtraPowerLinks_SaveGame(SaveBuffer* buffer) {
     FormCountArray* array = &counts;
     uint32_t total = array ? counts.size : 0;
-    BGSSaveGameBuffer_SaveVariableSizedValue_u_int(buffer, total);
+    BGSSaveGameBuffer_SaveVariableSizedValue(buffer, total);
     for (uint32_t i = 0; i < total; ++i) {
         FormCount* items = array->data;
-        BGSSaveGameBuffer_SaveFormID_u_int_u_int(buffer, items[i].formID, 0);
+        BGSSaveGameBuffer_SaveFormID(buffer, items[i].formID, 0);
         buffer->WriteUInt32(items[i].count);
     }
 }
@@ -4643,7 +4552,7 @@ static void Free(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-void FreeActivateList_BSSimpleList_REF_ACTIVATE_DATA(PairTest* pair)
+void FreeActivateList(PairTest* pair)
 {
     if (pair)
     {
@@ -4709,13 +4618,13 @@ ExtraActivateRef::ExtraActivateRef() : BSExtraData(0x52)
 
 // @f4 0x1400baaa0
 namespace ns_ExtraActivateRef_dtor {
-extern "C" { void FreeActivateList_BSSimpleList_REF_ACTIVATE_DATA(void* a); void BSSimpleList_REF_ACTIVATE_DATA_dtor(void* a); }
+extern "C" { void FreeActivateList(void* a); void BSSimpleList_REF_ACTIVATE_DATA_dtor(void* a); }
 class ExtraActivateRef { public: virtual void f() {} char pad[8]; };
 class BSExtraData { public: virtual void g() {} char pad[8]; };
 void ExtraActivateRef_dtor(char* self)
 {
     ((ExtraActivateRef*)self)->ExtraActivateRef::ExtraActivateRef();
-    FreeActivateList_BSSimpleList_REF_ACTIVATE_DATA(self + 0x20);
+    FreeActivateList(self + 0x20);
     BSSimpleList_REF_ACTIVATE_DATA_dtor(self + 0x20);
     ((BSExtraData*)self)->BSExtraData::BSExtraData();
 }
@@ -4879,13 +4788,13 @@ ExtraActivateRefChildren::ExtraActivateRefChildren() : BSExtraData(0x53), m18(0)
 
 // @f4 0x1400baf10
 namespace ns_ExtraActivateRefChildren_dtor {
-extern "C" { void FreeActivateList_BSSimpleList_REF_ACTIVATE_DATA(void* a); void BSSimpleList_REF_ACTIVATE_DATA_dtor(void* a); }
+extern "C" { void FreeActivateList(void* a); void BSSimpleList_REF_ACTIVATE_DATA_dtor(void* a); }
 class ExtraActivateRefChildren { public: virtual void f() {} char pad[8]; };
 class BSExtraData { public: virtual void g() {} char pad[8]; };
 void ExtraActivateRefChildren_dtor(char* self)
 {
     ((ExtraActivateRefChildren*)self)->ExtraActivateRefChildren::ExtraActivateRefChildren();
-    FreeActivateList_BSSimpleList_REF_ACTIVATE_DATA(self + 0x18);
+    FreeActivateList(self + 0x18);
     BSSimpleList_REF_ACTIVATE_DATA_dtor(self + 0x18);
     ((BSExtraData*)self)->BSExtraData::BSExtraData();
 }
@@ -4894,13 +4803,13 @@ void ExtraActivateRefChildren_dtor(char* self)
 // @f4 0x1400bb0c0
 namespace ns_ExtraReflectedRefs_ClearReferenceData {
 // Thread-local marker at .tls + 0x9c0: the extra-data type currently being authored.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // Saves the thread-local marker on construction; the caller restores it when done.
 struct Marker
 {
     int saved;
-    Marker() : saved(etMemContextS_2) { etMemContextS_2 = 0x5e; }
+    Marker() : saved(etMemContextS) { etMemContextS = 0x5e; }
 };
 
 // Reflected-reference list: the heap block and the element count of a
@@ -4931,7 +4840,7 @@ void ExtraReflectedRefs::ClearReferenceData()
         pRefList->size = 0;
     }
 
-    etMemContextS_2 = marker.saved;
+    etMemContextS = marker.saved;
 }
 }   // namespace ns_ExtraReflectedRefs_ClearReferenceData
 
@@ -4944,7 +4853,7 @@ struct ReferenceHandle
 };
 
 ReferenceHandle* TESObjectREFR_GetHandle(ObjectReference* reference, ReferenceHandle* output);
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct AllocationContext
 {
@@ -4952,11 +4861,11 @@ struct AllocationContext
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 struct HandleArray
@@ -5008,15 +4917,15 @@ void ReferenceList::ExtraReflectedRefs_RemoveReference(ObjectReference* referenc
 
 // @f4 0x1400bb200
 namespace ns_ExtraReflectedRefs_AddReference {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 int* TESObjectREFR_GetHandle(void* key, void* out) throw();
-void BSTArray_Add_ExtraDataObjects_4(void* arr, void* value) throw();
+void BSTArray_Add_ExtraDataObjects(void* arr, void* value) throw();
 
 struct ContextGuard {
     int saved;
-    ContextGuard(int value) { saved = etMemContextS_2; etMemContextS_2 = value; }
-    ~ContextGuard() { etMemContextS_2 = saved; }
+    ContextGuard(int value) { saved = etMemContextS; etMemContextS = value; }
+    ~ContextGuard() { etMemContextS = saved; }
 };
 
 struct IntArray {
@@ -5043,7 +4952,7 @@ void ExtraReflectedRefs_AddReference(IntArray* a, void* b)
         }
         if (found == 0xffffffff) {
             int* k2 = TESObjectREFR_GetHandle(b, &tmp);
-            BSTArray_Add_ExtraDataObjects_4((uint8_t*)a + 0x18, k2);
+            BSTArray_Add_ExtraDataObjects((uint8_t*)a + 0x18, k2);
         }
     }
 }
@@ -5116,7 +5025,7 @@ struct ExtraArrayRecord
     void ExtraReflectorRefs_ClearReferenceData();
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct AllocationContextScope
 {
@@ -5124,11 +5033,11 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 void ExtraArrayRecord::ExtraReflectorRefs_ClearReferenceData()
@@ -5142,12 +5051,12 @@ void ExtraArrayRecord::ExtraReflectorRefs_ClearReferenceData()
 
 // @f4 0x1400bb630
 namespace ns_ExtraReflectorRefs_RemoveReference {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -5312,7 +5221,7 @@ struct PackageDataList
     PackageDataNode head;
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct AllocationContextScope
 {
@@ -5320,11 +5229,11 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 void ExtraWaterLightRefs_ClearReferenceData(PackageDataList* list);
@@ -5352,7 +5261,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 
 // Thread-local extra-data type marker, at TLS offset 0x9c0.  // src: PDB 1.10.155
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 struct TESObjectREFR;  // src: PDB 1.10.155
 
@@ -5383,7 +5292,7 @@ struct ExtraWaterLightRefs : BSExtraData {
 // src: PDB 1.10.155
 struct AllocationTagScope {
     int saved;
-    AllocationTagScope(int aTag) : saved(etMemContextS_2) { etMemContextS_2 = aTag; }
+    AllocationTagScope(int aTag) : saved(etMemContextS) { etMemContextS = aTag; }
 };
 
 extern void BSSimpleList_TESObjectREFR_RemoveAll(void* apList, void* apArg, void* apFunction);  // BSSimpleList<TESObjectREFR*>::RemoveAll
@@ -5419,7 +5328,7 @@ void ExtraWaterLightRefs::ClearReferenceData()
     }
 
     RefList.m_item = nullptr;
-    etMemContextS_2 = scope.saved;
+    etMemContextS = scope.saved;
 }
 }   // namespace ns_ExtraWaterLightRefs_ClearReferenceData
 
@@ -5438,15 +5347,15 @@ struct Object
 	Member18_Object k18;
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void BSSimpleList_TESObjectREFR_Remove(void*, void*, unsigned int, unsigned int);
 
 void ExtraWaterLightRefs_RemoveReference(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned int v0 = etMemContextS_2;
-	etMemContextS_2 = 0x5e;
+	unsigned int v0 = etMemContextS;
+	etMemContextS = 0x5e;
 	BSSimpleList_TESObjectREFR_Remove(&apThis->k18, &auiArg1, 0, 0);
-	etMemContextS_2 = v0;
+	etMemContextS = v0;
 }
 }   // namespace ns_ExtraWaterLightRefs_RemoveReference
 
@@ -5454,14 +5363,14 @@ void ExtraWaterLightRefs_RemoveReference(Object* apThis, unsigned __int64 auiArg
 namespace ns_ExtraWaterLightRefs_AddReference {
 class TESObjectREFR;
 
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -5594,12 +5503,12 @@ void ExtraLitWaterRefs_dtor(char* self)
 
 // @f4 0x1400bbfc0
 namespace ns_ExtraLitWaterRefs_Copy {
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct AllocContext
 {
-	AllocContext(int32_t a_context) : saved(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = saved; }
+	AllocContext(int32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = saved; }
 
 	int32_t saved;
 };
@@ -5651,7 +5560,7 @@ struct Obj {
 };
 
 // Per-thread guard: .tls + 0x9c0 (template VA 0x146a8c9c0).
-extern __declspec(thread) int etMemContextS_2[1];
+extern __declspec(thread) int etMemContextS[1];
 
 // Removes the entry whose key equals *key from the list; a nonzero callback is
 // invoked with the removed entry and the context instead of the default free.
@@ -5660,23 +5569,23 @@ extern void BSSimpleList_TESObjectREFR_Remove(void* list, const void* key, void 
 // src: reasoned name (guard-wrapped list removal, no RTTI provenance)
 void ExtraLitWaterRefs_RemoveReference(Obj* self, uint64_t key)
 {
-    int saved = etMemContextS_2[0];
-    etMemContextS_2[0] = 0x5e;
+    int saved = etMemContextS[0];
+    etMemContextS[0] = 0x5e;
     BSSimpleList_TESObjectREFR_Remove(&self->field18, &key, 0, 0);
-    etMemContextS_2[0] = saved;
+    etMemContextS[0] = saved;
 }
 }   // namespace ns_ExtraLitWaterRefs_RemoveReference
 
 // @f4 0x1400bc1a0
 namespace ns_ExtraLitWaterRefs_AddReference {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -5831,7 +5740,7 @@ float ExtraLevCreaModifier_GetMultiplier_LEV_CREA_MODIFIER(int idx) {
 }   // namespace ns_ExtraLevCreaModifier_GetMultiplier_LEV_CREA_MODIFIER
 
 // @f4 0x1400bc380
-namespace ns_ExtraLevCreaModifier_GetMultiplier_void {
+namespace ns_ExtraLevCreaModifier_GetMultiplier_ExtraDataObjects {
 // src: pLevCreaModMult is the table of four value-type records; +8 holds the float
 extern "C" char pLevCreaModMult[];
 // src: real_3f800000 is the default float returned for out-of-range indices
@@ -5849,13 +5758,13 @@ struct Holder380 {
 };
 
 // src: value-type table lookup, with a default for out-of-range indices
-float ExtraLevCreaModifier_GetMultiplier_void(Holder380* self) {
+float ExtraLevCreaModifier_GetMultiplier_ExtraDataObjects(Holder380* self) {
     int idx = self->idx;
     Record380** table = (Record380**)pLevCreaModMult;
     if ((unsigned)idx <= 3) return table[idx]->f08;
     return real_3f800000;
 }
-}   // namespace ns_ExtraLevCreaModifier_GetMultiplier_void
+}   // namespace ns_ExtraLevCreaModifier_GetMultiplier_ExtraDataObjects
 
 // @f4 0x1400bc3b0
 namespace ns_ExtraLevCreaModifier_GetAllBelowForce {
@@ -5893,8 +5802,8 @@ struct Global
     bool IsBit1() const { return (flags >> 1) & 1; }
 };
 
-extern Global* pSaveLoadGame_2;
-extern void* BSTSingletonSDMBase_pinstanceS_21;
+extern Global* pSaveLoadGame;
+extern void* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 
 bool TESForm_IsCreated(void* obj) throw();
 void BGSCreatedObjectManager_DecrementRef(void* manager, void* obj) throw();
@@ -5922,9 +5831,9 @@ ExtraPoison::~ExtraPoison() throw()
     {
         if (TESForm_IsCreated(poison))
         {
-            Global* g = pSaveLoadGame_2;
+            Global* g = pSaveLoadGame;
             if (!g || !g->IsBit1())
-                BGSCreatedObjectManager_DecrementRef(BSTSingletonSDMBase_pinstanceS_21, poison);
+                BGSCreatedObjectManager_DecrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, poison);
         }
         poison = 0;
     }
@@ -5963,8 +5872,8 @@ struct Type
 	unsigned int u360;
 };
 
-extern Type* pSaveLoadGame_2;
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_21;
+extern Type* pSaveLoadGame;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 unsigned char TESForm_IsCreated(unsigned __int64);
 void BGSCreatedObjectManager_DecrementRef(unsigned __int64, unsigned __int64);
 void BGSCreatedObjectManager_IncrementRef(unsigned __int64, unsigned __int64);
@@ -5979,10 +5888,10 @@ void ExtraPoison_SetPoison(Object* apThis, unsigned __int64 auiArg1)
 	unsigned char r0 = TESForm_IsCreated(v0);
 	if ((unsigned char)r0)
 	{
-	Type* v1 = pSaveLoadGame_2;
+	Type* v1 = pSaveLoadGame;
 	if (!v1 || !((unsigned char)(v1->u360 >> 1) & 1))
 	{
-	BGSCreatedObjectManager_DecrementRef(BSTSingletonSDMBase_pinstanceS_21, apThis->u20);
+	BGSCreatedObjectManager_DecrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, apThis->u20);
 	}
 	}
 	}
@@ -5992,10 +5901,10 @@ void ExtraPoison_SetPoison(Object* apThis, unsigned __int64 auiArg1)
 	unsigned char r2 = TESForm_IsCreated(auiArg1);
 	if ((unsigned char)r2)
 	{
-	Type* v2 = pSaveLoadGame_2;
-	if (!v2 || !((unsigned char)(pSaveLoadGame_2->u360 >> 1) & 1))
+	Type* v2 = pSaveLoadGame;
+	if (!v2 || !((unsigned char)(pSaveLoadGame->u360 >> 1) & 1))
 	{
-	BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_21, apThis->u20);
+	BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, apThis->u20);
 	}
 	}
 	}
@@ -6715,16 +6624,16 @@ struct Object
 	unsigned int u28;
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void ExtraFriendHits_RemoveOldHits(Object*);
 
 unsigned int ExtraFriendHits_GetHitCount(Object* apThis)
 {
-	unsigned int v0 = etMemContextS_2;
-	etMemContextS_2 = 0x5e;
+	unsigned int v0 = etMemContextS;
+	etMemContextS = 0x5e;
 	ExtraFriendHits_RemoveOldHits(apThis);
 	unsigned int v1 = apThis->u28;
-	etMemContextS_2 = v0;
+	etMemContextS = v0;
 	return v1;
 }
 }   // namespace ns_ExtraFriendHits_GetHitCount
@@ -6732,13 +6641,13 @@ unsigned int ExtraFriendHits_GetHitCount(Object* apThis)
 // @f4 0x1400bce40
 namespace ns_ExtraFriendHits_RemoveOldHits {
 // The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.  src: reasoned name
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -7251,7 +7160,7 @@ void ConstructBSExtraData(BSExtraData* object)
 }   // namespace ns_ExtraActivateLoopSound_dtor
 
 // @f4 0x1400bd350
-namespace ns_ExtraCanTalkToPlayer_ctor_void {
+namespace ns_ExtraCanTalkToPlayer_ctor_ExtraDataObjects {
 class ExtraCanTalkToPlayer  // src: RTTI ??_7ExtraCanTalkToPlayer@@6B@
 {
 public:
@@ -7264,7 +7173,7 @@ public:
     ExtraCanTalkToPlayer() {}
 };
 
-ExtraCanTalkToPlayer* ExtraCanTalkToPlayer_ctor_void(ExtraCanTalkToPlayer* self)
+ExtraCanTalkToPlayer* ExtraCanTalkToPlayer_ctor_ExtraDataObjects(ExtraCanTalkToPlayer* self)
 {
     self->type = 0x54;
     self->unk18 = 0;
@@ -7273,7 +7182,7 @@ ExtraCanTalkToPlayer* ExtraCanTalkToPlayer_ctor_void(ExtraCanTalkToPlayer* self)
     self->ExtraCanTalkToPlayer::ExtraCanTalkToPlayer();
     return self;
 }
-}   // namespace ns_ExtraCanTalkToPlayer_ctor_void
+}   // namespace ns_ExtraCanTalkToPlayer_ctor_ExtraDataObjects
 
 // @f4 0x1400bd380
 namespace ns_ExtraCanTalkToPlayer_ctor_bool {
@@ -7301,7 +7210,7 @@ ExtraCanTalkToPlayer* ExtraCanTalkToPlayer_ctor_bool(ExtraCanTalkToPlayer* self,
 }   // namespace ns_ExtraCanTalkToPlayer_ctor_bool
 
 // @f4 0x1400bd3d0
-namespace ns_ExtraFactionChanges_ctor_void {
+namespace ns_ExtraFactionChanges_ctor_ExtraDataObjects {
 class BSTArrayHeapAllocator_ctor_ : public BSTArrayHeapAllocator
 {
 public:
@@ -7340,10 +7249,10 @@ public:
 ExtraFactionChanges::ExtraFactionChanges() : ExtraDataBase(0x5b), flag18(0), field38(0)
 {
 }
-}   // namespace ns_ExtraFactionChanges_ctor_void
+}   // namespace ns_ExtraFactionChanges_ctor_ExtraDataObjects
 
 // @f4 0x1400bd430
-namespace ns_ExtraFactionChanges_ctor_ExtraFactionChanges {
+namespace ns_ExtraFactionChanges_ctor_ExtraDataObjects_2 {
 struct Object;
 struct Arg1;
 
@@ -7380,28 +7289,28 @@ struct Arg1
 };
 
 extern void* ExtraFactionChanges_vftable[];
-void BSTArray_FACTION_RANK_BSTArrayHeapAllocator_ctor_BSTArray_FACTION_RANK_BSTArrayHeapAllocator(void*, void*);
+void BSTArray_FACTION_RANK_BSTArrayHeapAllocator_ctor_ExtraDataObjects(void*, void*);
 
-Object* ExtraFactionChanges_ctor_ExtraFactionChanges(Object* apThis, Arg1* apArg1)
+Object* ExtraFactionChanges_ctor_ExtraDataObjects_2(Object* apThis, Arg1* apArg1)
 {
 	apThis->u12 = 0x5b;
 	apThis->u8 = 0;
 	apThis->u10 = 0;
 	apThis->pVtable = ExtraFactionChanges_vftable;
 	apThis->u18 = (unsigned char)apArg1->u18;
-	BSTArray_FACTION_RANK_BSTArrayHeapAllocator_ctor_BSTArray_FACTION_RANK_BSTArrayHeapAllocator(&apThis->k20, &apArg1->k20);
+	BSTArray_FACTION_RANK_BSTArrayHeapAllocator_ctor_ExtraDataObjects(&apThis->k20, &apArg1->k20);
 	apThis->u38 = apArg1->u38;
 	return apThis;
 }
-}   // namespace ns_ExtraFactionChanges_ctor_ExtraFactionChanges
+}   // namespace ns_ExtraFactionChanges_ctor_ExtraDataObjects_2
 
 // @f4 0x1400bd4f0
 namespace ns_ExtraFactionChanges_ExpelFromFaction {
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void ExtraFactionChanges_AddToFaction(void* heap, void* block, unsigned int flags) throw();
 struct ContextScope {
-    ContextScope(unsigned int context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ContextScope() { etMemContextS_2 = saved; }
+    ContextScope(unsigned int context) : saved(etMemContextS) { etMemContextS = context; }
+    ~ContextScope() { etMemContextS = saved; }
     unsigned int saved;
 };
 void ExtraFactionChanges_ExpelFromFaction(void* heap, void* block)
@@ -8402,7 +8311,7 @@ bool ExtraPortalRefData::CompareImpl(const BSExtraData& arCompare) const
 }   // namespace ns_ExtraPortalRefData_CompareImpl
 
 // @f4 0x1400bdf50
-namespace ns_ExtraRoomRefData_ctor_void {
+namespace ns_ExtraRoomRefData_ctor_ExtraDataObjects {
 class ExtraRoomRefData {
 public:
     virtual ~ExtraRoomRefData();
@@ -8412,7 +8321,7 @@ public:
     uint64_t field18;
 };
 
-ExtraRoomRefData* ExtraRoomRefData_ctor_void(ExtraRoomRefData* self)
+ExtraRoomRefData* ExtraRoomRefData_ctor_ExtraDataObjects(ExtraRoomRefData* self)
 {
     self->unk08 = nullptr;
     self->type12 = 0x77;
@@ -8421,7 +8330,7 @@ ExtraRoomRefData* ExtraRoomRefData_ctor_void(ExtraRoomRefData* self)
     self->field18 = 0;
     return self;
 }
-}   // namespace ns_ExtraRoomRefData_ctor_void
+}   // namespace ns_ExtraRoomRefData_ctor_ExtraDataObjects
 
 // @f4 0x1400bdf80
 namespace ns_ExtraRoomRefData_ctor_RoomRefData {
@@ -8573,49 +8482,6 @@ bool ExtraCollisionData_CompareImpl(const Object* left, const Object* right)
 }
 }   // namespace ns_ExtraCollisionData_CompareImpl
 
-// @f4 0x1400be150
-namespace ns_ExtraGuardedRefData_dtor {
-extern void BSTArrayBase_dtor(BSTArrayBase* base) throw();
-extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator) throw();
-
-struct GuardedRefArray {
-    ~GuardedRefArray()
-    {
-        if (allocator.data) {
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-        BSTArrayHeapAllocator_dtor(&allocator);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// src: RTTI
-class BSExtraData {
-public:
-    virtual ~BSExtraData() {}
-
-    BSExtraData* next;
-    uint64_t type;
-};
-
-// src: RTTI
-class ExtraGuardedRefData : public BSExtraData {
-public:
-    virtual ~ExtraGuardedRefData() throw();
-
-    GuardedRefArray guardedRefs;
-};
-
-// src: RTTI (ExtraGuardedRefData destructor)
-ExtraGuardedRefData::~ExtraGuardedRefData() throw()
-{
-}
-}   // namespace ns_ExtraGuardedRefData_dtor
-
 // @f4 0x1400be3b0
 namespace ns_ExtraGuardedRefData_IsEmpty {
 struct Obj {
@@ -8734,7 +8600,7 @@ void SavedFormEntry::ExtraGuardedRefData_GuardInfo_LoadGame(SaveReader* reader)
 namespace ns_ExtraGuardedRefData_GuardInfo_SaveGame {
 struct SaveBuffer;
 
-void BGSSaveGameBuffer_SaveFormID_u_int_u_int(SaveBuffer* buffer, uint32_t formId, uint32_t options);
+void BGSSaveGameBuffer_SaveFormID(SaveBuffer* buffer, uint32_t formId, uint32_t options);
 void BGSSaveGameBuffer_ExpandBuffer(SaveBuffer* buffer, uint32_t required);
 
 struct SaveBuffer
@@ -8764,7 +8630,7 @@ struct SavedReference
 
 void ExtraGuardedRefData_GuardInfo_SaveGame(const SavedReference* reference, SaveBuffer* buffer)
 {
-    BGSSaveGameBuffer_SaveFormID_u_int_u_int(buffer, reference->formId, 0);
+    BGSSaveGameBuffer_SaveFormID(buffer, reference->formId, 0);
     buffer->Write(reference->handle);
     buffer->Write(reference->flags);
 }
@@ -8858,7 +8724,7 @@ bool ExtraGuardedRefData::CompareImpl(BSExtraData const& arCompare) const
 }   // namespace ns_ExtraGuardedRefData_CompareImpl
 
 // @f4 0x1400be640
-namespace ns_ExtraSayTopicInfoOnceADay_ctor_void {
+namespace ns_ExtraSayTopicInfoOnceADay_ctor_ExtraDataObjects {
 struct Object;
 struct Result1;
 
@@ -8904,7 +8770,7 @@ Object* ExtraSayTopicInfoOnceADay_ctor(Object* apThis)
 	apThis->p18 = 0;
 	return apThis;
 }
-}   // namespace ns_ExtraSayTopicInfoOnceADay_ctor_void
+}   // namespace ns_ExtraSayTopicInfoOnceADay_ctor_ExtraDataObjects
 
 // @f4 0x1400be6d0
 namespace ns_ExtraSayTopicInfoOnceADay_ctor_SayOnceTopicInfos {
@@ -8970,7 +8836,7 @@ ExtraSayTopicInfoOnceADay::ExtraSayTopicInfoOnceADay(void* topic) {
 }   // namespace ns_ExtraSayTopicInfoOnceADay_ctor_SayOnceTopicInfos
 
 // @f4 0x1400be910
-namespace ns_ExtraSayToTopicInfo_ctor_void {
+namespace ns_ExtraSayToTopicInfo_ctor_ExtraDataObjects {
 // src: PC_PDB_2019 0x1400be910 (class layouts from the same build)
 class TESTopic;
 class DialogueItem;
@@ -9032,10 +8898,10 @@ ExtraSayToTopicInfo::ExtraSayToTopicInfo()
       fVoiceLengthTotal(0.0f), bVoicePaused(false), bVoiceDone(true), SoundID(0), pTalkingSequence(0)
 {
 }
-}   // namespace ns_ExtraSayToTopicInfo_ctor_void
+}   // namespace ns_ExtraSayToTopicInfo_ctor_ExtraDataObjects
 
 // @f4 0x1400be970
-namespace ns_ExtraSayToTopicInfo_ctor_DialogueItem_BGSSoundOutput_BGSSoundCategory {
+namespace ns_ExtraSayToTopicInfo_ctor_DialogueItem {
 // src: PC_PDB_2019 0x1400be970 (class layouts from the same build)
 class TESTopic;
 class DialogueItem;
@@ -9097,7 +8963,7 @@ ExtraSayToTopicInfo::ExtraSayToTopicInfo(DialogueItem* apItem, const BGSSoundOut
       fVoiceTimer(0.0f), fVoiceLengthTotal(0.0f), bVoicePaused(false), bVoiceDone(true), SoundID(0), pTalkingSequence(0)
 {
 }
-}   // namespace ns_ExtraSayToTopicInfo_ctor_DialogueItem_BGSSoundOutput_BGSSoundCategory
+}   // namespace ns_ExtraSayToTopicInfo_ctor_DialogueItem
 
 // @f4 0x1400bea70
 namespace ns_ExtraSayToTopicInfo_SetTopic {
@@ -9192,7 +9058,7 @@ struct NiPoint3
     float unk08;
 };
 
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 
 class ExtraFollowerSwimBreadcrumbs : public BSExtraData
 {
@@ -9206,7 +9072,7 @@ public:
 };
 
 ExtraFollowerSwimBreadcrumbs::ExtraFollowerSwimBreadcrumbs()
-    : eLeaderState(), LeaderLocation(NiPoint3_ZERO_2), LeaderNavMeshID(0)
+    : eLeaderState(), LeaderLocation(NiPoint3_ZERO), LeaderNavMeshID(0)
 {
     CrumbList.m_item = 0;
     CrumbList.m_pkNext = 0;
@@ -9280,14 +9146,14 @@ void ExtraFollowerSwimBreadcrumbs::ExtraFollowerSwimBreadcrumbs_dtor()
 
 // @f4 0x1400bebe0
 namespace ns_ExtraFollowerSwimBreadcrumbs_UpdateLeaderInfo {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -9568,7 +9434,7 @@ void ExtraAliasInstanceArray_dtor(ExtraAliasInstanceArray* apThis)
 
 // @f4 0x1400bf2a0
 namespace ns_ExtraAliasInstanceArray_RemoveAlias {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct BSReadWriteLock {
     volatile int32_t writerThread;
@@ -9590,8 +9456,8 @@ struct BSWriteLockerB0 {
 
 // Sets the thread's current memory context for the lifetime of the scope.
 struct ScopedMemoryContext {
-    ScopedMemoryContext(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() { etMemContextS_2 = saved; }
+    ScopedMemoryContext(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -9601,7 +9467,7 @@ struct LockedItemList {
     BSReadWriteLock lock;
 };
 
-void BSTArray_ConditionalRemove_lambda_dd78897c_bool(void* items, void** item, uint32_t flags) throw();
+void BSTArray_ConditionalRemove_BGSRefAliasInstanceData(void* items, void** item, uint32_t flags) throw();
 
 // src: reasoned name (adds an item to the list under its write lock, in memory context 0x5e)
 void ExtraAliasInstanceArray_RemoveAlias(LockedItemList* list, void* item)
@@ -9609,7 +9475,7 @@ void ExtraAliasInstanceArray_RemoveAlias(LockedItemList* list, void* item)
     ScopedMemoryContext context(0x5e);
     BSWriteLockerB0 locker(&list->lock);
     void* entry = item;
-    BSTArray_ConditionalRemove_lambda_dd78897c_bool(list->items, &entry, 0);
+    BSTArray_ConditionalRemove_BGSRefAliasInstanceData(list->items, &entry, 0);
 }
 }   // namespace ns_ExtraAliasInstanceArray_RemoveAlias
 
@@ -10570,7 +10436,7 @@ int ExtraAliasInstanceArray_PrioritySortFunc(S_0440* a, S_0440* b)
 
 // @f4 0x1400c0590
 namespace ns_ExtraPromotedRef_AddOwner {
-extern __declspec(thread) uint32_t etMemContextS_2; // the calling thread's current memory context
+extern __declspec(thread) uint32_t etMemContextS; // the calling thread's current memory context
 extern BSSpinLock ExtraPromotedRef_Lock;                  // guards the shared table
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw(); // lock
@@ -10579,8 +10445,8 @@ void AddUnique_TESForm_BSTArrayHeapAllocator(void* table, void** key) throw();
 // Switches the thread's memory context for the scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    MemoryContextScope(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -10645,7 +10511,7 @@ struct Result1
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
-extern char BSTScatterTableKernel_deadbeef_15[];
+extern char BSTScatterTableKernel_deadbeef_BGSActionData[];
 extern void* ExtraAnimationSequencer_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
 
@@ -10666,7 +10532,7 @@ Object* ExtraAnimationSequencer_ctor(Object* apThis)
 	r1->u14 = 0;
 	r1->u1c = 0;
 	r1->u30 = 0;
-	r1->p20 = BSTScatterTableKernel_deadbeef_15;
+	r1->p20 = BSTScatterTableKernel_deadbeef_BGSActionData;
 	apThis->p18 = r1;
 	return apThis;
 	}
@@ -10833,7 +10699,7 @@ extern "C" void __fastcall BSFixedStringCS_operator_shl(BSFixedStringCS* dest, c
 extern "C" void __fastcall MemoryManager_UpdateInitState(void* a, void* b);  // MemoryManager::UpdateInitState
 extern "C" void __fastcall MemoryManager_Deallocate(void* a, void* b, int c);  // MemoryManager::Deallocate
 
-extern "C" const char string_2[];
+extern "C" const char str_empty[];
 extern "C" unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 
@@ -10849,7 +10715,7 @@ const BSFixedStringCS* __fastcall ExtraTextDisplayData_GetDisplayName(ExtraTextD
         displayname.sLen = 0;
         displayname.sMaxLen = 0;
         ExtraTextDisplayData_BuildDisplayName(thisPtr, &displayname, apBaseObject);
-        const char* pString = string_2;
+        const char* pString = str_empty;
         if (displayname.pString != nullptr) {
             pString = displayname.pString;
         }
@@ -10871,12 +10737,12 @@ namespace ns_ExtraTextDisplayData_ClearCachedName {
 extern "C" {
 extern uint64_t BSFixedStringCS_QEmptyString_empty;
 extern uint32_t BSFixedStringCS_QEmptyString_local_static_guard;
-extern const char string_2[];
+extern const char str_empty[];
 void atexit_BSFixedStringCS_QEmptyString_empty();
 
 void BSFixedStringCS_ctor_char(uint64_t* string, const char* text);
 int atexit_atonexit(void (*callback)());
-void BSFixedStringCS_operator_assign_BSFixedString(void* destination, const uint64_t* source);
+void BSFixedStringCS_operator_assign(void* destination, const uint64_t* source);
 }
 
 // src: reasoned name from the fixed-string initialization and assignment calls.
@@ -10884,11 +10750,11 @@ void AssignStaticFixedString(void* object)
 {
     if ((BSFixedStringCS_QEmptyString_local_static_guard & 1u) == 0) {
         BSFixedStringCS_QEmptyString_local_static_guard |= 1u;
-        BSFixedStringCS_ctor_char(&BSFixedStringCS_QEmptyString_empty, string_2);
+        BSFixedStringCS_ctor_char(&BSFixedStringCS_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedStringCS_QEmptyString_empty);
     }
 
-    BSFixedStringCS_operator_assign_BSFixedString(static_cast<uint8_t*>(object) + 0x18, &BSFixedStringCS_QEmptyString_empty);
+    BSFixedStringCS_operator_assign(static_cast<uint8_t*>(object) + 0x18, &BSFixedStringCS_QEmptyString_empty);
 }
 }   // namespace ns_ExtraTextDisplayData_ClearCachedName
 
@@ -10911,14 +10777,14 @@ void InitializeTextIfEmpty(void* self, const char* text)
 }   // namespace ns_ExtraTextDisplayData_SetCustomName_char
 
 // @f4 0x1400c0b90
-namespace ns_ExtraTextDisplayData_SetCustomName_ExtraTextDisplayData {
+namespace ns_ExtraTextDisplayData_SetCustomName_ExtraDataObjects {
 extern void (*imp_strncpy_s)(__int64, __int64, __int64, int);
 void BSFixedStringCS_operator_shl(__int64, __int64);
-void BSFixedStringCS_operator_assign_BSFixedString(__int64, __int64);
+void BSFixedStringCS_operator_assign(__int64, __int64);
 __declspec(noalias) __int64 BSFixedStringCS_QString(__int64);
 unsigned int BSFixedStringCS_QLength(__int64);
 
-struct U_lframe { __int64 q[34]; U_lframe() {} }; void ExtraTextDisplayData_SetCustomName_ExtraTextDisplayData(__int64 a0, __int64 a1)
+struct U_lframe { __int64 q[34]; U_lframe() {} }; void ExtraTextDisplayData_SetCustomName_ExtraDataObjects(__int64 a0, __int64 a1)
 {
     U_lframe lframe;
     __int64 v1004;
@@ -10946,7 +10812,7 @@ struct U_lframe { __int64 q[34]; U_lframe() {} }; void ExtraTextDisplayData_SetC
             if ((int)*(int*)((char*)((__int64)(a1)) + 48) == (int)(-2)) {
                 v1006 = (__int64)((__int64)(a1) + (__int64)24);
                 v1007 = (__int64)((__int64)(a0) + (__int64)24);
-                BSFixedStringCS_operator_assign_BSFixedString((__int64)(v1007), (__int64)(v1006));
+                BSFixedStringCS_operator_assign((__int64)(v1007), (__int64)(v1006));
                 v1021 = (unsigned int)(*(unsigned short*)((char*)(v1004) + 64));
                 *(unsigned short*)((char*)(v1005) + 64) = (unsigned short)((unsigned short)(v1021));
                 if ((__int64)*(__int64*)((char*)(v1005) + 32) == (__int64)0) {
@@ -10981,7 +10847,7 @@ struct U_lframe { __int64 q[34]; U_lframe() {} }; void ExtraTextDisplayData_SetC
     }
     return;
 }
-}   // namespace ns_ExtraTextDisplayData_SetCustomName_ExtraTextDisplayData
+}   // namespace ns_ExtraTextDisplayData_SetCustomName_ExtraDataObjects
 
 // @f4 0x1400c0c70
 namespace ns_ExtraTextDisplayData_ReplaceTagsInString {
@@ -11048,6 +10914,241 @@ void* ExtraTextDisplayData_GetTextPairValue(Holder* holder, void** key)
     return result;
 }
 }   // namespace ns_ExtraTextDisplayData_GetTextPairValue
+
+// @f4 0x1400c1170
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_ExtraTextDisplayData_SaveGame {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x1400c1170 (function name, parameter and locals)
+// src: PDB 1.10.155 (class, struct, member, method, parameter, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
+
+// src: PDB 1.10.155 (class and its virtual destructor)
+class TESForm
+{
+public:
+    virtual ~TESForm();
+};
+
+// src: PDB 1.10.155 (class and base)
+class BGSMessage : public TESForm
+{
+};
+
+// src: PDB 1.10.155 (class and base)
+class BGSStoryManagerTreeForm : public TESForm
+{
+};
+
+// src: PDB 1.10.155 (class and base)
+class TESQuest : public BGSStoryManagerTreeForm
+{
+};
+
+class TESObjectREFR;
+class Actor;
+
+namespace BSStringPool
+{
+    class Entry;
+}
+
+// src: PDB 1.10.155 (class, member, QLength, QString, operator<< and their parameters)
+class BSFixedStringCS
+{
+public:
+    unsigned int QLength() const;
+    const char* QString() const;
+    BSFixedStringCS& operator<<(const char* apString);
+
+    BSStringPool::Entry* pData;
+};
+
+// src: PDB 1.10.155 (class, member, QString and its parameter)
+class BSFixedString
+{
+public:
+    const char* QString() const;
+
+    BSStringPool::Entry* pData;
+};
+
+// src: PDB 1.10.155 (struct template, members at their offsets, the size, 0x10)
+template <class TFirst, class TSecond>
+struct BSTTuple
+{
+    TFirst First;
+    TSecond Second;
+};
+
+// src: PDB 1.10.155 (class template, member and size, 0x8; the parameter name is ours)
+template <class T>
+class BSTArrayConstIterator
+{
+public:
+    BSTArrayConstIterator() : pCurrent(0) {}
+    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
+    const T* operator->() const { return pCurrent; }
+    const T& operator*() const { return *pCurrent; }
+    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
+    BSTArrayConstIterator& operator++() { ++pCurrent; return *this; }
+
+    const T* pCurrent;
+};
+
+// src: PDB 1.10.155 (class template over the kit's allocator and base: the element access)
+template <class T, class TAllocator>
+class BSTArray : protected TAllocator, public BSTArrayBase
+{
+public:
+    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
+    unsigned int QSize() const { return size; }
+    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(!size ? 0 : static_cast<const T*>(this->data)); }
+    BSTArrayConstIterator<T> end() const { return BSTArrayConstIterator<T>(!size ? 0 : static_cast<const T*>(this->data) + size); }
+};
+
+// src: PDB 1.10.155 (member)
+class BGSSaveLoadBuffer
+{
+public:
+    char* pBuffer;
+};
+
+// src: PDB 1.10.155 (member, the constructors, members at their offsets, the size, 0x3)
+struct BGSNumericIDIndex
+{
+    BGSNumericIDIndex();
+    uint8_t cData1;
+    uint8_t cData2;
+    uint8_t cData3;
+};
+
+// src: PDB 1.10.155 (member, the constructors, member at its offset, the size, 0x4)
+class BGSChangeFlags
+{
+public:
+    BGSChangeFlags(int aiFlags);
+    BGSChangeFlags();
+
+    int iFlags;
+};
+
+// src: PDB 1.10.155 (member, the constructor, member at its offset, the size, 0x1)
+struct BGSSaveLoadFormInfo
+{
+    BGSSaveLoadFormInfo();
+
+    unsigned char cData;
+};
+
+// src: PDB 1.10.155 (members): the form header is packed, as the PDB lays it out (the change flags at 3)
+struct BGSSaveLoadFormHeader
+{
+    BGSNumericIDIndex FormIDIndex;
+    BGSChangeFlags iChangeFlags;
+    BGSSaveLoadFormInfo FormInfo;
+    unsigned char cVersion;
+};
+
+// src: PDB 1.10.155 (base, the virtual destructor, SaveFormID, SaveString, SaveVariableSizedValue, ExpandBuffer and
+// their parameters, the SaveSimpleData template, members at their offsets, the size, 0x18); SaveSimpleData grows the
+// buffer when needed, as the game's own copies of it do
+class BGSSaveGameBuffer
+{
+public:
+    virtual ~BGSSaveGameBuffer();
+
+    void SaveFormID(const TESForm* apForm, unsigned int aiUnusuedMetaDataArg);
+    void SaveString(const char* apString, unsigned int aiUnusuedMetaDataArg);
+    void SaveVariableSizedValue(unsigned int aiVariableValue);
+    void SaveDataEndian(const void* apData, unsigned int auiSize, unsigned int auiElementSize, unsigned int aiUnusuedMetaDataArg);
+
+    void SaveData(const unsigned short* apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg)
+    {
+        if (auiSize == sizeof(unsigned short))
+            SaveSimpleData(*apData);
+        else
+            SaveDataEndian(apData, auiSize, sizeof(unsigned short), aiUnusuedMetaDataArg);
+    }
+
+    template <class T>
+    void SaveSimpleData(T aData)
+    {
+        unsigned int uiNewPosition = iBufferPosition + sizeof(T);
+        if (uiNewPosition > iBufferSize)
+            ExpandBuffer(uiNewPosition);
+        *reinterpret_cast<T*>(Buffer.pBuffer + iBufferPosition) = aData;
+        iBufferPosition = uiNewPosition;
+    }
+
+    BGSSaveLoadBuffer Buffer;
+    unsigned int iBufferSize;
+    unsigned int iBufferPosition;
+
+protected:
+    void ExpandBuffer(unsigned int auiMinSize);
+};
+
+// src: PDB 1.10.155 (base, the virtual slots, members at their offsets, the size, 0x30)
+class BGSSaveFormBuffer : public BGSSaveGameBuffer
+{
+public:
+    virtual TESForm* GetForm();
+    virtual class TESObjectREFR* GetReference();
+    virtual Actor* GetActor();
+
+    BGSSaveLoadFormHeader Header;
+    TESForm* pForm;
+};
+
+// src: PDB 1.10.155 (class, base, members at their offsets, the size, 0x48)
+class ExtraTextDisplayData : public BSExtraData
+{
+public:
+    void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
+
+    BSFixedStringCS DisplayName;
+    BGSMessage* pDisplayNameText;
+    TESQuest* pOwnerQuest;
+    unsigned int uiOwnerInstance;
+    BSTArray<BSTTuple<BSFixedString, TESForm*>, BSTArrayHeapAllocator>* pTextPairA;
+    unsigned short usCustomNameLength;
+};
+
+void ExtraTextDisplayData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
+{
+    apSaveGameBuffer->SaveFormID(pDisplayNameText, 0);
+    apSaveGameBuffer->SaveFormID(pOwnerQuest, 0);
+    apSaveGameBuffer->SaveSimpleData(uiOwnerInstance);
+    unsigned short uiflags = usFlags;
+    apSaveGameBuffer->SaveData(&uiflags, sizeof(uiflags), 0);
+
+    if (pDisplayNameText == 0 && pOwnerQuest == 0 && uiOwnerInstance == 0xfffffffe)
+    {
+        if (DisplayName.QLength() > usCustomNameLength)
+        {
+            char acBuffer[260];
+            size_t uiLength = (unsigned int)(usCustomNameLength >= sizeof(acBuffer) - 1 ? sizeof(acBuffer) - 1 : usCustomNameLength);
+            strncpy_s(acBuffer, uiLength + 1, DisplayName.QString(), uiLength);
+            acBuffer[uiLength] = '\0';
+            DisplayName << acBuffer;
+        }
+        apSaveGameBuffer->SaveString(DisplayName.QString(), 0);
+    }
+
+    unsigned int uiCount = pTextPairA ? pTextPairA->QSize() : 0; // Q14: the text-pair count, kept for the bytes (the PDB lists no such local)
+    apSaveGameBuffer->SaveVariableSizedValue(uiCount);
+    if (uiCount)
+    {
+        for (const BSTTuple<BSFixedString, TESForm*>& Item : *pTextPairA)
+        {
+            apSaveGameBuffer->SaveString(Item.First.QString(), 0);
+            apSaveGameBuffer->SaveFormID(Item.Second, 0);
+        }
+    }
+}
+}   // namespace ns_ExtraTextDisplayData_SaveGame
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
 // @f4 0x1400c1310
 namespace ns_ExtraTextDisplayData_BuildDisplayName {
@@ -11408,7 +11509,7 @@ struct BGSSaveFormBuffer
 };
 
 void* ExtraAttachedArrows3D_DataItem_SaveGame(void*, void*);
-void* BGSSaveGameBuffer_SaveVariableSizedValue_u_int(void*, int);
+void* BGSSaveGameBuffer_SaveVariableSizedValue(void*, int);
 void* BGSSaveGameBuffer_ExpandBuffer(void*, int);
 
 void ExtraAttachedArrows3D_SaveGame(ExtraAttachedArrows3D* apThis, BGSSaveFormBuffer* apSaveGameBuffer)
@@ -11422,7 +11523,7 @@ void ExtraAttachedArrows3D_SaveGame(ExtraAttachedArrows3D* apThis, BGSSaveFormBu
     {
         value = 0;
     }
-    BGSSaveGameBuffer_SaveVariableSizedValue_u_int(apSaveGameBuffer, value);
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, value);
     __int64 value7 = 0;
     unsigned __int64 value8 = value;
     if (value != 0)
@@ -11545,13 +11646,13 @@ namespace ns_ExtraAttachedArrows3D_DataItem_ReplaceWith {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 
 // The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -12575,8 +12676,614 @@ ExtraRefrPath* ExtraRefrPath_ctor(ExtraRefrPath* self)
 }
 }   // namespace ns_ExtraRefrPath_ctor
 
+// @f4 0x1400c3780
+namespace ns_ExtraRefrPath_LoadGame {
+// BGSLoadGameBuffer::LoadDataEndian
+void BGSLoadGameBuffer_LoadDataEndian(void* apLoadGameBuffer, void* apData, unsigned int auiDataSize, unsigned int auiElementSize);
+
+enum PATH_TYPE  // src: PDB 1.10.155
+{
+    PATH_TYPE_Path = 0,
+    PATH_TYPE_Rotate = 1
+};
+
+struct ExtraRefrPath  // src: PDB 1.10.155
+{
+    unsigned char base[0x18];  // BSExtraData
+    NiPoint3 StartPos;         // src: PDB 1.10.155
+    NiPoint3 StartTangent;     // src: PDB 1.10.155
+    NiPoint3 StartEuler;       // src: PDB 1.10.155
+    NiPoint3 GoalPos;          // src: PDB 1.10.155
+    NiPoint3 GoalTangent;      // src: PDB 1.10.155
+    NiPoint3 GoalEuler;        // src: PDB 1.10.155
+    float fSpeed;              // src: PDB 1.10.155
+    float fMaxRotSpeed;        // src: PDB 1.10.155
+    float fCurrentParameter;   // src: PDB 1.10.155
+    PATH_TYPE eType;           // src: PDB 1.10.155
+
+    void LoadGame(void* apLoadGameBuffer);
+};
+
+// ExtraRefrPath::LoadGame  // src: PDB 1.10.155
+// Restores the reference path from a save-game buffer.
+void ExtraRefrPath::LoadGame(void* apLoadGameBuffer)
+{
+    ExtraRefrPath* apThis = this;
+    unsigned int itype;
+
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->StartPos, sizeof(apThis->StartPos), sizeof(float));
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->StartTangent, sizeof(apThis->StartTangent), sizeof(float));
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->StartEuler, sizeof(apThis->StartEuler), sizeof(float));
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->GoalPos, sizeof(apThis->GoalPos), sizeof(float));
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->GoalTangent, sizeof(apThis->GoalTangent), sizeof(float));
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->GoalEuler, sizeof(apThis->GoalEuler), sizeof(float));
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->fSpeed, sizeof(apThis->fSpeed), sizeof(float));
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->fMaxRotSpeed, sizeof(apThis->fMaxRotSpeed), sizeof(float));
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->fCurrentParameter, sizeof(apThis->fCurrentParameter), sizeof(float));
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &itype, sizeof(itype), sizeof(float));
+    apThis->eType = (PATH_TYPE)itype;
+}
+}   // namespace ns_ExtraRefrPath_LoadGame
+
+// @f4 0x1400c3890
+namespace ns_ExtraRefrPath_SaveGame {
+// src: symbol map (BSPointerHandle<Actor>)
+struct ActorHandle
+{
+    uint32_t m_handle;
+};
+
+// src: symbol map (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
+bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle& handle, Actor*& actor);
+
+// src: reasoned name (counted actor pointer returned by a handle lookup)
+struct ActorPointer
+{
+    Actor* m_pointer;
+};
+
+// src: reasoned name (resolves an actor handle to a counted pointer)
+inline ActorPointer LookupActor(const ActorHandle& h)
+{
+    ActorHandle handle = h;
+    ActorPointer actor;
+    actor.m_pointer = 0;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, actor.m_pointer);
+    return actor;
+}
+
+// src: symbol map (BSPointerHandle<TESObjectREFR>)
+struct ObjectRefHandle
+{
+    uint32_t m_handle;
+};
+
+// src: symbol map (BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer)
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ObjectRefHandle& handle, TESObjectREFR*& ref);
+
+// src: reasoned name (counted reference pointer returned by a handle lookup)
+struct RefPointer
+{
+    TESObjectREFR* m_pointer;
+};
+
+// src: reasoned name (resolves a reference handle to a counted pointer)
+inline RefPointer LookupRef(const ObjectRefHandle& h)
+{
+    ObjectRefHandle handle = h;
+    RefPointer ref;
+    ref.m_pointer = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(handle, ref.m_pointer);
+    return ref;
+}
+
+// src: PC_PDB_2019 (NiPoint3)
+struct NiPoint3
+{
+    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
+    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
+
+    float x, y, z;
+};
+
+// src: PC_PDB_2019 (BGSSaveGameBuffer)
+class BGSSaveGameBuffer
+{
+public:
+    virtual ~BGSSaveGameBuffer();
+
+    void SaveFormID(const TESForm* form, uint32_t flags);
+    void SaveVariableSizedValue(uint32_t value);
+    void SaveDataEndian(const void* data, uint32_t size, uint32_t elementSize, uint32_t flags);
+
+    // writes count copies of value; values wider than 16 bytes go through SaveDataEndian
+    template <class T>
+    __forceinline void Write(const T& value, uint32_t count = 1)
+    {
+        for (uint32_t i = 0; i < count; ++i) {
+            if (sizeof(T) > 16) {
+                SaveDataEndian(&value, sizeof(T), sizeof(T), 0);
+            } else {
+                WriteValue(value);
+            }
+        }
+    }
+
+    // copies one value into the buffer
+    template <class T>
+    void WriteValue(T value)
+    {
+        const uint32_t size = m_size + sizeof(T);
+        if (size > m_capacity)
+            ExpandBuffer(size);
+        *(T*)(m_buffer + m_size) = value;
+        m_size = size;
+    }
+
+protected:
+    void ExpandBuffer(uint32_t size);
+
+public:
+    char* m_buffer;         // 08
+    uint32_t m_capacity;    // 10
+    uint32_t m_size;        // 14
+};
+
+
+// src: PC_PDB_2019 (BGSSaveFormBuffer)
+class BGSSaveFormBuffer : public BGSSaveGameBuffer
+{
+public:
+    uint8_t Header[0x10];   // 18
+    TESForm* pForm;         // 28
+};
+
+// src: RTTI (BSExtraData)
+class BSExtraData
+{
+public:
+    virtual ~BSExtraData();
+
+    BSExtraData* pNext;     // 08
+    uint8_t ucType;         // 10
+    uint8_t pad11[0x18 - 0x11];
+};
+
+// src: PC_PDB_2019 (ExtraRefrPath)
+class ExtraRefrPath : public BSExtraData
+{
+public:
+    // src: PC_PDB_2019 (ExtraRefrPath::PATH_TYPE)
+    enum PATH_TYPE
+    {
+    };
+
+    void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
+
+    NiPoint3 StartPos;          // 18
+    NiPoint3 StartTangent;      // 24
+    NiPoint3 StartEuler;        // 30
+    NiPoint3 GoalPos;           // 3c
+    NiPoint3 GoalTangent;       // 48
+    NiPoint3 GoalEuler;         // 54
+    float fSpeed;               // 60
+    float fMaxRotSpeed;         // 64
+    float fCurrentParameter;    // 68
+    PATH_TYPE eType;            // 6c
+};
+
+// src: PC_PDB_2019 0x1400c3890
+void ExtraRefrPath::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
+{
+    apSaveGameBuffer->Write(StartPos);
+    apSaveGameBuffer->Write(StartTangent);
+    apSaveGameBuffer->Write(StartEuler);
+    apSaveGameBuffer->Write(GoalPos);
+    apSaveGameBuffer->Write(GoalTangent);
+    apSaveGameBuffer->Write(GoalEuler);
+    apSaveGameBuffer->Write(fSpeed);
+    apSaveGameBuffer->Write(fMaxRotSpeed);
+    apSaveGameBuffer->Write(fCurrentParameter);
+    int32_t itype = eType;
+    apSaveGameBuffer->Write(itype);
+}
+}   // namespace ns_ExtraRefrPath_SaveGame
+
+// @f4 0x1400c3ae0
+namespace ns_ExtraDecalGroup_ctor {
+struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
+  BSExtraData(unsigned char t) : next(0), flags(0), type(t) {} };
+struct ExtraDecalGroup : BSExtraData { void* group; ExtraDecalGroup(); virtual ~ExtraDecalGroup(); };
+ExtraDecalGroup::ExtraDecalGroup() : BSExtraData(0xa2), group(0) {}
+}   // namespace ns_ExtraDecalGroup_ctor
+
+// @f4 0x1400c3ba0
+namespace ns_ExtraCellWaterEnvMap_CompareImpl {
+// src: reasoned name
+
+void* TESTexture_CompareComponent(void*, void*);
+
+void* ExtraCellWaterEnvMap_CompareImpl(char* rcx, char* rdx)
+{
+    return TESTexture_CompareComponent(rcx + 24, rdx + 24);
+}
+}   // namespace ns_ExtraCellWaterEnvMap_CompareImpl
+
+// @f4 0x1400c3c20
+namespace ns_ExtraInteraction_ctor {
+extern "C" {
+extern unsigned char ExtraInteraction_vftable[];
+extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
+void* BSTArrayHeapAllocator_ctor(void*, const void*);
+void* BSTArrayBase_ctor(void*);
+uint32_t BSTArrayBase_AddUninitialized(void*, void*, uint32_t, uint32_t);
+}
+
+struct BSTSmartPointerIntrusiveRefCount {};
+
+struct RefrInteraction {
+    uint8_t pad0[8];
+    volatile long refCount;
+};
+
+template <class T, class Policy>
+struct BSTSmartPointer {
+    T* ptr;
+
+    BSTSmartPointer& operator=(const BSTSmartPointer& other) {
+        ptr = other.ptr;
+        if (other.ptr != nullptr)
+            _InterlockedIncrement(&other.ptr->refCount);
+        return *this;
+    }
+};
+
+struct InteractionArray : public BSTArrayHeapAllocator, public BSTArrayBase {};
+
+struct Functor {
+    void* vtable;
+    void* allocator;
+};
+
+struct ExtraInteraction {
+    void* vtable;
+    void* field8;
+    uint16_t field10;
+    uint8_t field12;
+    uint8_t pad13[5];
+    InteractionArray InteractionsA;
+};
+
+ExtraInteraction* ExtraInteraction_ctor(ExtraInteraction* thisPtr, const BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>& arspInteraction)
+{
+    InteractionArray* interactions = (InteractionArray*)((uint8_t*)thisPtr + 0x18);
+    thisPtr->field8 = nullptr;
+    thisPtr->field10 = 0;
+    thisPtr->field12 = 0xa9;
+    thisPtr->vtable = ExtraInteraction_vftable;
+
+    BSTArrayHeapAllocator_ctor(interactions, &arspInteraction);
+    BSTArrayBase_ctor(&interactions->size);
+
+    uint32_t capacity = interactions->capacity;
+    Functor functor;
+    functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    functor.allocator = interactions;
+
+    uint32_t index = BSTArrayBase_AddUninitialized(&interactions->size, &functor, capacity, (uint32_t)sizeof(BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>));
+    if (index != 0xffffffffu)
+    {
+        BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>* slot =
+            ((BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>*)interactions->data) + index;
+        if (slot != nullptr)
+        {
+            *slot = arspInteraction;
+        }
+    }
+    return thisPtr;
+}
+}   // namespace ns_ExtraInteraction_ctor
+
+// @f4 0x1400c3ce0
+namespace ns_ExtraInteraction_ShouldSave {
+struct Localm18;
+struct Object;
+struct Local18;
+
+struct Localm18
+{
+	void* p0;
+	void* p8;
+};
+
+struct Member18_Object
+{
+	char data[0x8];
+};
+
+struct Object
+{
+	char pad00[0x18];
+	Member18_Object k18;
+};
+
+struct Local18
+{
+	unsigned char u0;
+};
+
+void BSTArray_ForEach_lambda_4842ca24(void*, void*);
+
+unsigned char ExtraInteraction_ShouldSave(Object* apThis, unsigned __int64 auiArg1)
+{
+	Localm18 kLocalm18;
+	Local18 kLocal18;
+	if (auiArg1)
+	{
+	kLocalm18.p0 = &auiArg1;
+	kLocal18.u0 = 1;
+	kLocalm18.p8 = &kLocal18;
+	BSTArray_ForEach_lambda_4842ca24(&apThis->k18, &kLocalm18);
+	return (unsigned char)kLocal18.u0;
+	}
+	return 0;
+}
+}   // namespace ns_ExtraInteraction_ShouldSave
+
+// @f4 0x1400c3d30
+namespace ns_ExtraInteraction_SaveGame {
+uint64_t RefrInteraction_SaveGame(uint64_t);
+
+void ExtraInteraction_SaveGame(uint64_t arg1)
+{
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x28);
+    if (!(value1 <= 0)) {
+        const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+        const uint64_t value101 = *reinterpret_cast<const uint64_t*>(value61);
+        RefrInteraction_SaveGame(value101);
+    }
+}
+}   // namespace ns_ExtraInteraction_SaveGame
+
+// @f4 0x1400c3d50
+namespace ns_ExtraInteraction_LoadGame {
+extern "C" void RefrInteraction_LoadGame(void* buffer);
+// src: PC_PDB_2019 0x1400c3d50
+void ExtraInteraction_LoadGame(void* buffer) { RefrInteraction_LoadGame(buffer); }
+}   // namespace ns_ExtraInteraction_LoadGame
+
+// @f4 0x1400c3d60
+namespace ns_ExtraInteraction_FinishLoadGame {
+inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
+
+struct Context;
+
+struct Item
+{
+    virtual void DeleteThis(int flags);
+    volatile long refCount;     // 0x08
+    uint32_t pad;
+    uint32_t id;                // 0x10
+};
+
+uint32_t* Actor_GetActorHandle(Context* context, uint32_t* out);
+void RefrInteraction_FinishLoadGame(Item* item);
+
+struct List
+{
+    char pad00[0x18];
+    Item** items;     // 0x18
+    char pad20[8];
+    uint32_t count;             // 0x28
+
+    void ExtraInteraction_FinishLoadGame(Context* context);
+};
+
+void List::ExtraInteraction_FinishLoadGame(Context* context)
+{
+    if (count > 0) {
+        Item* item = items[0];
+        if (item)
+            _InterlockedIncrement(&item->refCount);
+        if (context && item) {
+            uint32_t tmp;
+            uint32_t id = item->id;
+            if (*Actor_GetActorHandle(context, &tmp) == id)
+                RefrInteraction_FinishLoadGame(item);
+        }
+        if (item && AtomicDecrement(&item->refCount) == 0)
+            item->DeleteThis(1);
+    }
+}
+}   // namespace ns_ExtraInteraction_FinishLoadGame
+
+// @f4 0x1400c3df0
+namespace ns_ExtraInteraction_CompareImpl {
+// src: reasoned name
+bool CompareArrayEntryMismatches(const uint8_t* left, const uint8_t* right)
+{
+    const BSTArrayBase* leftArray = reinterpret_cast<const BSTArrayBase*>(left + 0x28);
+    const BSTArrayBase* rightArray = reinterpret_cast<const BSTArrayBase*>(right + 0x28);
+    const uint32_t count = leftArray->size;
+
+    if (count == rightArray->size) {
+        const BSTArrayHeapAllocator* leftAllocator =
+            reinterpret_cast<const BSTArrayHeapAllocator*>(left + 0x18);
+        const BSTArrayHeapAllocator* rightAllocator =
+            reinterpret_cast<const BSTArrayHeapAllocator*>(right + 0x18);
+
+        bool different = true;
+        for (uint32_t i = 0; i < count; ++i) {
+            if (!different)
+                break;
+
+            const uint64_t* rightItems = static_cast<const uint64_t*>(rightAllocator->data);
+            const uint64_t* leftItems = static_cast<const uint64_t*>(leftAllocator->data);
+            different = leftItems[i] != rightItems[i];
+        }
+        return different;
+    }
+
+    return false;
+}
+}   // namespace ns_ExtraInteraction_CompareImpl
+
+// @f4 0x1400c3e40
+namespace ns_ExtraWaterData_ctor {
+class RefTarget
+{
+public:
+    virtual ~RefTarget() throw();
+    volatile long refCount;
+};
+
+class Block;
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer(T* p) throw() : object(p) { if (object) _InterlockedIncrement((long*)&object->refCount); }
+    ~NiPointer() throw();
+    T* object;
+};
+
+class BSExtraData
+{
+public:
+    BSExtraData(uint8_t t) throw() : next(0), flags(0), type(t) {}
+    virtual ~BSExtraData() throw() {}
+
+    BSExtraData* next;      // 0x08
+    uint16_t flags;         // 0x10
+    uint8_t type;           // 0x12
+};
+
+// src: RTTI (class name)
+class ExtraWaterData : public BSExtraData
+{
+public:
+    ExtraWaterData(RefTarget* water) throw();
+    virtual ~ExtraWaterData() throw();
+
+    NiPointer<RefTarget> ref;      // 0x18
+    Block* block;        // 0x20
+};
+
+ExtraWaterData::ExtraWaterData(RefTarget* water) throw()
+    : BSExtraData(0xaa), ref(water), block(0)
+{
+}
+}   // namespace ns_ExtraWaterData_ctor
+
+// @f4 0x1400c3e80
+namespace ns_ExtraWaterData_dtor {
+extern char MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(void* manager, int* state);
+
+class RefTarget
+{
+public:
+	virtual ~RefTarget() throw();
+	volatile long refCount;
+};
+
+// Stand-in for the owned block; its destructor is BSCurrent_ActionArray_dtor.
+class Block_BSCurrent_ActionArray_dtor
+{
+public:
+	~Block_BSCurrent_ActionArray_dtor() throw();
+
+	static void operator delete(void* memory)
+	{
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
+	}
+
+	char data[16];
+};
+
+class BSExtraData
+{
+public:
+	virtual ~BSExtraData() throw() {}
+	char pad08[0x18 - 8];
+};
+
+// src: RTTI (class name)
+class ExtraWaterData : public BSExtraData
+{
+public:
+	virtual ~ExtraWaterData() throw();
+
+	RefTarget* ref;      // 0x18
+	Block_BSCurrent_ActionArray_dtor* block;    // 0x20
+};
+
+ExtraWaterData::~ExtraWaterData() throw()
+{
+	delete block;
+	RefTarget* r = ref;
+	if (r && _InterlockedDecrement((long*)&r->refCount) == 0)
+		delete r;
+}
+}   // namespace ns_ExtraWaterData_dtor
+
+// @f4 0x1400c3f10
+namespace ns_ExtraWaterData_CompareImpl {
+// src: PC_PDB_2019 0x1400c3f10
+
+// The water-current actions of a cell: a block of 16-byte vectors, the block's capacity and its element count.
+struct WaterActionArray {
+    __m128* pData;         // 0x00
+    uint32_t uiCapacity;   // 0x08
+    uint32_t uiSize;       // 0x0c
+};
+
+class BSExtraData {
+public:
+    virtual ~BSExtraData();
+    virtual bool CompareImpl(const BSExtraData& arCompare) const;
+    BSExtraData* pNext;        // 0x08
+    uint16_t usFlags;          // 0x10
+    uint8_t cEtype;            // 0x12
+};
+
+class ExtraWaterData : public BSExtraData {
+private:
+    virtual bool CompareImpl(const BSExtraData& arCompare) const;
+public:
+    void* spWater;                        // 0x18 (BSTSmartPointer<BGSWaterUpdateI>)
+    WaterActionArray* pCurrentArray;      // 0x20
+};
+
+// True when the two components hold different water currents: no array on one side only, a different element
+// count, or any action vector whose bytes differ.
+bool ExtraWaterData::CompareImpl(const BSExtraData& arCompare) const
+{
+    const ExtraWaterData& other = (const ExtraWaterData&)arCompare;
+    bool bDiff = false;
+    if (!pCurrentArray || !other.pCurrentArray) {
+        if (pCurrentArray || other.pCurrentArray)
+            bDiff = true;
+    } else if (pCurrentArray->uiSize != other.pCurrentArray->uiSize) {
+        bDiff = true;
+    } else {
+        for (uint32_t i = 0; !bDiff && i < pCurrentArray->uiSize; ++i) {
+            __m128 vcomp = pCurrentArray->pData[i];
+            __m128 vec = other.pCurrentArray->pData[i];
+            bDiff = memcmp(&vcomp, &vec, sizeof(vcomp)) ? 1 : bDiff;
+        }
+    }
+    return bDiff;
+}
+}   // namespace ns_ExtraWaterData_CompareImpl
+
 // @f4 0x1400c4000
-namespace ns_ExtraGroupConstraint_ctor_void {
+namespace ns_ExtraGroupConstraint_ctor_ExtraDataObjects {
 struct ExtraGroupConstraint;
 
 struct ExtraGroupConstraint
@@ -12603,12 +13310,12 @@ struct ExtraGroupConstraint
     ExtraGroupConstraint();
 };
 
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern unsigned char ExtraGroupConstraint_vftable[];
-void BSFixedString_ctor_void(void*);
+void BSFixedString_ctor(void*);
 
 ExtraGroupConstraint::ExtraGroupConstraint()
 {
@@ -12618,24 +13325,24 @@ ExtraGroupConstraint::ExtraGroupConstraint()
     this->m10 = 0;
     this->iConstraintType = 0;
     this->m1c = BSUntypedPointerHandle_21_5_hNull;
-    BSFixedString_ctor_void(&this->m20);
-    BSFixedString_ctor_void(&this->m28);
-    this->m30 = NiPoint3_ZERO_2;
+    BSFixedString_ctor(&this->m20);
+    BSFixedString_ctor(&this->m28);
+    this->m30 = NiPoint3_ZERO;
     this->m34 = NiPoint3_ZERO_y;
     this->m38 = NiPoint3_ZERO_z;
-    this->m3c = NiPoint3_ZERO_2;
+    this->m3c = NiPoint3_ZERO;
     this->m40 = NiPoint3_ZERO_y;
     (&this->m44)[0] = NiPoint3_ZERO_z;
     this->uiOriginalCollisionGroupB = 0;
     this->fDynamicMassScaleB = 1.0f;
 }
-}   // namespace ns_ExtraGroupConstraint_ctor_void
+}   // namespace ns_ExtraGroupConstraint_ctor_ExtraDataObjects
 
 // @f4 0x1400c40b0
-namespace ns_ExtraGroupConstraint_ctor_ExtraDataObjects {
+namespace ns_ExtraGroupConstraint_ctor_int {
 extern uint8_t ExtraGroupConstraint_vftable;
 
-void BSFixedString_ctor_BSFixedString(void* destination, const void* source);
+void BSFixedString_ctor_2(void* destination, const void* source);
 
 struct FixedString
 {
@@ -12682,8 +13389,8 @@ ConstraintState* ExtraGroupConstraint_ctor(ConstraintState* object, uint32_t val
     object->vtable = &ExtraGroupConstraint_vftable;
     object->mappedValue = *sourceValue;
 
-    BSFixedString_ctor_BSFixedString(&object->nameA, nameASource);
-    BSFixedString_ctor_BSFixedString(&object->nameB, nameBSource);
+    BSFixedString_ctor_2(&object->nameA, nameASource);
+    BSFixedString_ctor_2(&object->nameB, nameBSource);
 
     __m128 factorReg = _mm_load_ss(&factor);
 
@@ -12698,7 +13405,7 @@ ConstraintState* ExtraGroupConstraint_ctor(ConstraintState* object, uint32_t val
     _mm_store_ss(&object->factor, factorReg);
     return result;
 }
-}   // namespace ns_ExtraGroupConstraint_ctor_ExtraDataObjects
+}   // namespace ns_ExtraGroupConstraint_ctor_int
 
 // @f4 0x1400c4150
 namespace ns_ExtraGroupConstraint_LoadGame {
@@ -12977,49 +13684,6 @@ ExtraScriptedAnimDependence* ExtraScriptedAnimDependence::ExtraScriptedAnimDepen
 }
 }   // namespace ns_ExtraScriptedAnimDependence_ctor
 
-// @f4 0x1400c4440
-namespace ns_ExtraScriptedAnimDependence_dtor {
-extern void BSTArrayBase_dtor(BSTArrayBase* base) throw();
-extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator) throw();
-
-struct ScriptedAnimDependenceArray {
-    ~ScriptedAnimDependenceArray()
-    {
-        if (allocator.data) {
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-        BSTArrayHeapAllocator_dtor(&allocator);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// src: RTTI
-class BSExtraData {
-public: // members
-    virtual ~BSExtraData() {}
-
-    BSExtraData* next;
-    uint64_t type;
-};
-
-// src: RTTI
-class ExtraScriptedAnimDependence : public BSExtraData {
-public: // members
-    virtual ~ExtraScriptedAnimDependence() throw();
-
-    ScriptedAnimDependenceArray dependences;
-};
-
-// src: RTTI (ExtraScriptedAnimDependence destructor)
-ExtraScriptedAnimDependence::~ExtraScriptedAnimDependence() throw()
-{
-}
-}   // namespace ns_ExtraScriptedAnimDependence_dtor
-
 // @f4 0x1400c44a0
 namespace ns_ExtraScriptedAnimDependence_LoadGame {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -13131,7 +13795,7 @@ public:
 };
 
 // The value read with each reference.
-extern uint32_t uicount_2;
+extern uint32_t uicount;
 
 // The base of the extra data of a reference.  src: PC_PDB_2019 ExtraScriptedAnimDependence (base BSExtraData)
 class BSExtraData {
@@ -13157,15 +13821,15 @@ void ExtraScriptedAnimDependence::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
     uint32_t count = 0;
     apLoadGameBuffer->LoadDataEndian(&count, 4, 4);
     DependentManagerA.SetAllocSize(count);
-    uicount_2 = 0;
+    uicount = 0;
     for (uint32_t i = 0; i < count; ++i) {
         uint32_t formID = 0;
         apLoadGameBuffer->LoadFormID(formID);
         TESObjectREFR* ref = dynamic_cast<TESObjectREFR*>(TESForm::GetFormByNumericID(formID));
         Unknown_Handle refHandle = Unknown_GetHandle(ref);
         Unknown_Handle handle = refHandle;
-        apLoadGameBuffer->LoadDataEndian(&uicount_2, 4, 4);
-        DependentManagerA.Add(Unknown_Tuple(handle, uicount_2));
+        apLoadGameBuffer->LoadDataEndian(&uicount, 4, 4);
+        DependentManagerA.Add(Unknown_Tuple(handle, uicount));
     }
 }
 }   // namespace ns_ExtraScriptedAnimDependence_LoadGame
@@ -13420,7 +14084,7 @@ struct Table {
     EntryArray array;
 };
 
-void BSTArray_Add_ExtraDataObjects(EntryArray* array, uint32_t* key, int flags);
+void BSTArray_Add_BSPointerHandle_int(EntryArray* array, uint32_t* key, int flags);
 
 void ExtraScriptedAnimDependence_AddScriptedDependentManager(Table* table, uint32_t* key)
 {
@@ -13439,7 +14103,7 @@ void ExtraScriptedAnimDependence_AddScriptedDependentManager(Table* table, uint3
         ++array->entries[found].count;
     } else {
         uint32_t localKey = *key;
-        BSTArray_Add_ExtraDataObjects(array, &localKey, 1);
+        BSTArray_Add_BSPointerHandle_int(array, &localKey, 1);
     }
 }
 }   // namespace ns_ExtraScriptedAnimDependence_AddScriptedDependentManager
@@ -13604,8 +14268,8 @@ namespace ns_ExtraMagicCaster_ctor {
 uint64_t MagicCaster_ctor(uint64_t);
 
 extern unsigned char BSExtraData_vftable[];
-extern unsigned char ExtraMagicCaster_vftable[];
-extern unsigned char ExtraMagicCaster_vftable_2[];
+extern unsigned char ExtraMagicCaster_vftable_BSExtraData[];
+extern unsigned char ExtraMagicCaster_vftable_MagicCaster[];
 
 uint64_t ExtraMagicCaster_ctor(uint64_t arg1)
 {
@@ -13614,8 +14278,8 @@ uint64_t ExtraMagicCaster_ctor(uint64_t arg1)
     *reinterpret_cast<uint64_t*>((arg1 + 0x18) - 0x10) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint16_t*>((arg1 + 0x18) - 0x8) = static_cast<uint16_t>(0);
     MagicCaster_ctor((arg1 + 0x18));
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ExtraMagicCaster_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = reinterpret_cast<uintptr_t>(ExtraMagicCaster_vftable_2);
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ExtraMagicCaster_vftable_BSExtraData);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = reinterpret_cast<uintptr_t>(ExtraMagicCaster_vftable_MagicCaster);
     return arg1;
 }
 }   // namespace ns_ExtraMagicCaster_ctor
@@ -13628,15 +14292,15 @@ struct Object
 	char pad08[0x10];
 	void** pVtable18;
 };
-extern void* ExtraMagicCaster_vftable[];
-extern void* ExtraMagicCaster_vftable_2[];
+extern void* ExtraMagicCaster_vftable_BSExtraData[];
+extern void* ExtraMagicCaster_vftable_MagicCaster[];
 void MagicCaster_dtor(void* apThis);
 extern void* BSExtraData_vftable[];
 
 void ExtraMagicCaster_dtor(Object* apThis)
 {
-	apThis->pVtable = ExtraMagicCaster_vftable;
-	apThis->pVtable18 = ExtraMagicCaster_vftable_2;
+	apThis->pVtable = ExtraMagicCaster_vftable_BSExtraData;
+	apThis->pVtable18 = ExtraMagicCaster_vftable_MagicCaster;
 	MagicCaster_dtor(&apThis->pVtable18);
 	apThis->pVtable = BSExtraData_vftable;
 }
@@ -13654,7 +14318,7 @@ public:
     float z;
 };
 
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 
 class BSExtraData
 {
@@ -13688,7 +14352,7 @@ public:
 };
 
 ExtraBendableSplineParams::ExtraBendableSplineParams()  // src: RTTI
-    : BSExtraData(0xb4), offset(NiPoint3_ZERO_2), unk2C(false)
+    : BSExtraData(0xb4), offset(NiPoint3_ZERO), unk2C(false)
 {
 }
 }   // namespace ns_ExtraBendableSplineParams_ctor
@@ -13706,7 +14370,7 @@ struct Object
 	float f10;
 };
 
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
@@ -13714,7 +14378,7 @@ Object* ExtraBendableSplineParams_ParamData_Untilv13_ctor(Object* apThis)
 {
 	apThis->u0 = 0;
 	apThis->u4 = 0x41200000;
-	apThis->f8 = NiPoint3_ZERO_2;
+	apThis->f8 = NiPoint3_ZERO;
 	apThis->fc = NiPoint3_ZERO_y;
 	float v0 = NiPoint3_ZERO_z;
 	apThis->f10 = v0;
@@ -13747,7 +14411,7 @@ struct NiPoint3 {
 };
 
 // The point (0, 0, 0).  src: reasoned (.data)
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 
 namespace ExtraBendableSplineParams {
 // The spline settings saved before version 24.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
@@ -13764,7 +14428,7 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-ParamData_Untilv24::ParamData_Untilv24() : thickness(0), slack(10.0f), halfExtents(NiPoint3_ZERO_2), unknown14(0), unknown18(0), detached(false)
+ParamData_Untilv24::ParamData_Untilv24() : thickness(0), slack(10.0f), halfExtents(NiPoint3_ZERO), unknown14(0), unknown18(0), detached(false)
 {
 }
 }
@@ -13773,7 +14437,7 @@ ParamData_Untilv24::ParamData_Untilv24() : thickness(0), slack(10.0f), halfExten
 // @f4 0x1400c4d30
 namespace ns_ExtraBendableSplineParams_ParamData_ctor {
 extern "C" {
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 }
@@ -13784,7 +14448,7 @@ void* InitializeDefaultParameters(void* parameters)
     unsigned char* fields = static_cast<unsigned char*>(parameters);
     *reinterpret_cast<uint32_t*>(fields) = 0;
     *reinterpret_cast<float*>(fields + 4) = 10.0f;
-    *reinterpret_cast<float*>(fields + 8) = NiPoint3_ZERO_2;
+    *reinterpret_cast<float*>(fields + 8) = NiPoint3_ZERO;
     *reinterpret_cast<float*>(fields + 0xc) = NiPoint3_ZERO_y;
     *reinterpret_cast<float*>(fields + 0x10) = NiPoint3_ZERO_z;
     fields[0x14] = 0;
@@ -13794,7 +14458,7 @@ void* InitializeDefaultParameters(void* parameters)
 
 // @f4 0x1400c4d80
 namespace ns_ExtraBendableSplineParams_LoadGame {
-extern NiPoint3 NiPoint3_ZERO_2;    // the default spline half extents (a global NiPoint3)
+extern NiPoint3 NiPoint3_ZERO;    // the default spline half extents (a global NiPoint3)
 
 // src: PC_PDB_2019 (class key); only what this function needs
 class BGSLoadGameBuffer {
@@ -13837,7 +14501,7 @@ public:
 
     // The layout saved before version 25.  src: PC_PDB_2019 (class key; inline here, kept copy 0x1400c4ce0)
     struct ParamData_Untilv24 {
-        ParamData_Untilv24() : fThickness(0.0f), fDPI(10.0f), kHalfExtents(NiPoint3_ZERO_2), fUnused14(0.0f), fUnused18(0.0f), bDetached(false) {}
+        ParamData_Untilv24() : fThickness(0.0f), fDPI(10.0f), kHalfExtents(NiPoint3_ZERO), fUnused14(0.0f), fUnused18(0.0f), bDetached(false) {}
 
         float fThickness;         // 0x00
         float fDPI;               // 0x04
@@ -13898,7 +14562,7 @@ struct LockRef {
 };
 
 extern "C" {
-    int KeywordComparator_BGSKeyword_BSTTuple_BGSKeyword_bool(BGSKeyword const*, void const*);
+    int KeywordComparator(BGSKeyword const*, void const*);
 }
 
 struct KeywordOverride {
@@ -13936,7 +14600,7 @@ void ExtraKeywords::RemoveOverride(BGSKeyword const& arKeyword)
         while (lower <= upper && result == -1) {
             unsigned int middle = ((upper - lower) >> 1) + lower;
             KeywordOverride const* item = (KeywordOverride const*)Overrides.data + middle;
-            int comparison = KeywordComparator_BGSKeyword_BSTTuple_BGSKeyword_bool(&arKeyword, item);
+            int comparison = KeywordComparator(&arKeyword, item);
             if (comparison > 0) {
                 lower = middle + 1;
             } else if (comparison < 0) {
@@ -13995,7 +14659,7 @@ struct Data
     char data[8];
 };
 
-void BSTArray_CopyTo_BSTArray_BSTTuple_BGSKeyword_bool_BSTArrayHeapAllocator(Data* dest, Data* source) throw();
+void BSTArray_CopyTo_bool(Data* dest, Data* source) throw();
 
 struct Owner
 {
@@ -14010,9 +14674,226 @@ struct Owner
 void Owner::ExtraKeywords_Copy(Owner* other)
 {
     BSAutoWriteLock guard(&lock);
-    BSTArray_CopyTo_BSTArray_BSTTuple_BGSKeyword_bool_BSTArrayHeapAllocator(&other->data, &data);
+    BSTArray_CopyTo_bool(&other->data, &data);
 }
 }   // namespace ns_ExtraKeywords_Copy
+
+// @f4 0x1400c5560
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_ExtraKeywords_LoadGame {
+// ExtraKeywords::LoadGame: reads the saved keyword overrides back into the sorted override array under the write lock.
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+class BSReadWriteLock
+{
+public:
+    void LockForWrite();
+    void UnlockWrite();
+
+    uint32_t uiWriterThread;
+    volatile uint32_t uiLock;
+};
+
+// holds a write lock for a scope
+class BSAutoWriteLock
+{
+public:
+    explicit BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
+    ~BSAutoWriteLock()
+    {
+        if (pLock)
+            pLock->UnlockWrite();
+    }
+
+    BSReadWriteLock* pLock;
+};
+
+template <class T1, class T2>
+struct BSTTuple
+{
+    BSTTuple(const T1& aFirst, const T2& aSecond) : first(aFirst), second(aSecond) {}
+    BSTTuple(const BSTTuple& arOther) : first(arOther.first), second(arOther.second) {}
+
+    T1 first;
+    T2 second;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    BSTArray(uint32_t auiReserve)
+    {
+        InitialReserve(BSTArrayAllocatorFunctor<Allocator>(this), auiReserve, sizeof(T));
+    }
+    ~BSTArray()
+    {
+        if (this->QBuffer())
+        {
+            this->Deallocate();
+            size = 0;
+        }
+    }
+
+    uint32_t QSize() const { return size; }
+    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
+    T GetAt(uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
+
+    void Clear()
+    {
+        if (this->QBuffer())
+            size = 0;
+    }
+
+    // sets the item count, growing the block when it is too small (the new items are not constructed)
+    void SetSize(uint32_t auiSize)
+    {
+        if (auiSize && auiSize != size && auiSize > this->QAllocSize())
+        {
+            bool bResult = !this->QAllocSize() ? this->Allocate(auiSize, sizeof(T)) : this->Reallocate(auiSize, size, 0, 0, sizeof(T));
+            if (!bResult)
+                return;
+        }
+        size = auiSize;
+    }
+
+    uint32_t Add(const T& arItem)
+    {
+        uint32_t uiIndex = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), this->QAllocSize(), sizeof(T));
+        if (uiIndex != (uint32_t)-1)
+        {
+            T* pItem = static_cast<T*>(this->QBuffer()) + uiIndex;
+            if (pItem)
+                new (pItem) T(arItem);
+        }
+        return uiIndex;
+    }
+};
+
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+{
+public:
+    BSScrapArray(uint32_t auiReserve) : BSTArray<T, BSScrapArrayAllocator>(auiReserve) {}
+};
+
+template <class T, class Compare, class Allocator>
+uint32_t ArrayPartitionRecursive(BSTArray<T, Allocator>& arArray, const Compare& aCompare, uint32_t auiLow, uint32_t auiHigh);
+template <class T, class Compare, class Allocator>
+void ArrayQuickSortRecursive(BSTArray<T, Allocator>& arArray, const Compare& aCompare, uint32_t auiLow, uint32_t auiHigh);
+
+// the top level of ArrayQuickSortRecursive, which the game's code inlines here
+template <class T, class Compare, class Allocator>
+inline void ArrayQuickSort(BSTArray<T, Allocator>& arArray, const Compare& aCompare)
+{
+    if (arArray.QSize() > 1)
+    {
+        uint32_t uiHigh = arArray.QSize() - 1;
+        uint32_t uiLow = 0;
+        if (uiLow < uiHigh)
+        {
+            uint32_t uiPivot = ArrayPartitionRecursive<T, Compare, Allocator>(arArray, aCompare, uiLow, uiHigh);
+            if (uiPivot > uiLow)
+                ArrayQuickSortRecursive<T, Compare, Allocator>(arArray, aCompare, uiLow, uiPivot - 1);
+            if (uiPivot < arArray.QSize() - 1)
+                ArrayQuickSortRecursive<T, Compare, Allocator>(arArray, aCompare, uiPivot + 1, uiHigh);
+        }
+    }
+}
+
+class BaseFormComponent
+{
+public:
+    virtual ~BaseFormComponent();
+};
+
+class TESForm : public BaseFormComponent
+{
+public:
+    static TESForm* GetFormByNumericID(uint32_t auiFormID);
+};
+
+class BGSKeyword : public TESForm
+{
+};
+
+class BGSLoadGameBuffer
+{
+public:
+    bool LoadFormID(uint32_t& auiFormID);
+    uint32_t LoadVariableSizedValue();
+    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiCount);
+
+    // loads a form ID and looks the form up
+    template <class T>
+    void LoadFormPointer(T*& arpForm)
+    {
+        uint32_t uiFormID = 0;
+        LoadFormID(uiFormID);
+        arpForm = dynamic_cast<T*>(TESForm::GetFormByNumericID(uiFormID));
+    }
+};
+
+class BSExtraData
+{
+public:
+    virtual ~BSExtraData();
+
+    BSExtraData* pNext;     // 08
+    uint64_t uiUnk10;       // 10
+};
+
+typedef BSTTuple<const BGSKeyword*, bool> KeywordOverride;
+
+// `anonymous namespace'::KeywordComparator
+int KeywordComparatorTuple(const KeywordOverride& arLeft, const KeywordOverride& arRight);
+
+class ExtraKeywords : public BSExtraData
+{
+public:
+    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer) throw();
+
+    BSTArray<KeywordOverride, BSTArrayHeapAllocator> Overrides;   // 18
+    BSReadWriteLock KeywordLock;                                   // 30
+};
+
+// src: PC_PDB_2019 0x1400c5560
+void ExtraKeywords::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer) throw()
+{
+    BSAutoWriteLock kLock(&KeywordLock);
+    BSScrapArray<const BGSKeyword*> overrideKeywords(16);
+    BSScrapArray<bool> overrideValues(16);
+    Overrides.Clear();
+
+    uint32_t uiKeywordCount = apLoadGameBuffer->LoadVariableSizedValue();
+    overrideKeywords.SetSize(uiKeywordCount);
+    for (uint32_t i = 0; i < uiKeywordCount; ++i)
+        apLoadGameBuffer->LoadFormPointer(overrideKeywords[i]);
+
+    uint32_t uiValueCount = apLoadGameBuffer->LoadVariableSizedValue();
+    overrideValues.SetSize(uiValueCount);
+    for (uint32_t i = 0; i < uiValueCount; ++i)
+        apLoadGameBuffer->LoadDataEndian(&overrideValues[i], 1, 1);
+
+    const BSScrapArray<const BGSKeyword*>& kKeywords = overrideKeywords;
+    const BSScrapArray<bool>& kValues = overrideValues;
+    uint32_t uiCount = kKeywords.QSize() < kValues.QSize() ? kKeywords.QSize() : kValues.QSize();
+    for (uint32_t i = 0; i < uiCount; ++i)
+    {
+        const BGSKeyword* pKeyword = kKeywords.GetAt(i);
+        if (pKeyword)
+            Overrides.Add(KeywordOverride(pKeyword, kValues.GetAt(i)));
+    }
+    ArrayQuickSort(Overrides, KeywordComparatorTuple);
+}
+}   // namespace ns_ExtraKeywords_LoadGame
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1400c5b50
 namespace ns_ExtraKeywords_CompareImpl {
@@ -14083,16 +14964,16 @@ bool ExtraKeywords::CompareImpl(const ExtraKeywords* other) throw()
 }   // namespace ns_ExtraKeywords_CompareImpl
 
 // @f4 0x1400c5bf0
-namespace ns_ExtraInstanceData_ctor_void {
+namespace ns_ExtraInstanceData_ctor_ExtraDataObjects {
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
   BSExtraData(unsigned char t) : next(0), flags(0), type(t) {} };
 struct ExtraInstanceData : BSExtraData { void* m18; W<void*> m20; ExtraInstanceData(); virtual ~ExtraInstanceData(); };
 ExtraInstanceData::ExtraInstanceData() : BSExtraData(0xba), m18(0), m20(0) {}
-}   // namespace ns_ExtraInstanceData_ctor_void
+}   // namespace ns_ExtraInstanceData_ctor_ExtraDataObjects
 
 // @f4 0x1400c5c20
-namespace ns_ExtraInstanceData_ctor_TESBoundObject_TBO_InstanceData {
+namespace ns_ExtraInstanceData_ctor_TESBoundObject {
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -14100,7 +14981,7 @@ struct InterlockedWord4At8 {
 
 extern unsigned char ExtraInstanceData_vftable[];
 
-uint64_t ExtraInstanceData_ctor_TESBoundObject_TBO_InstanceData(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t ExtraInstanceData_ctor_TESBoundObject(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     *reinterpret_cast<uint8_t*>(arg1 + 0x12) = 0xba;
     *reinterpret_cast<uint64_t*>(arg1 + 0x18) = arg2;
@@ -14114,7 +14995,7 @@ uint64_t ExtraInstanceData_ctor_TESBoundObject_TBO_InstanceData(uint64_t arg1, u
     _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arg3)->value);
     return arg1;
 }
-}   // namespace ns_ExtraInstanceData_ctor_TESBoundObject_TBO_InstanceData
+}   // namespace ns_ExtraInstanceData_ctor_TESBoundObject
 
 // @f4 0x1400c5c60
 namespace ns_ExtraInstanceData_Copy {
@@ -14457,7 +15338,7 @@ void ExtraInputEnableLayer::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 namespace ns_ExtraInputEnableLayer_LoadGame {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern void* BSTSingletonSDMBase_pinstanceS_20;
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void BGSLoadGameBuffer_LoadDataEndian(void* source, int* out, int unused, int size);
@@ -14477,7 +15358,7 @@ void ExtraInputEnableLayer_LoadGame(Holder* holder, void* source)
     BGSLoadGameBuffer_LoadDataEndian(source, &id, 4, 4);
 
     if (id != -1) {
-        BSInputEnableManager_GetLayerFromIDAlways(BSTSingletonSDMBase_pinstanceS_20, id, &holder->unk18);
+        BSInputEnableManager_GetLayerFromIDAlways(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, id, &holder->unk18);
         return;
     }
 
@@ -14587,7 +15468,7 @@ bool ExtraSoundOutputOverride_CompareImpl(const Value& left, const Value& right)
 // @f4 0x1400c61c0
 namespace ns_ExtraRadioReceiver_SaveGame {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* buffer, uint32_t size);
-extern "C" void BGSSaveGameBuffer_SaveFormID_u_int_u_int(void* buffer, uint32_t value, uint32_t unused);
+extern "C" void BGSSaveGameBuffer_SaveFormID(void* buffer, uint32_t value, uint32_t unused);
 
 // The byte buffer being written.  src: reasoned name
 struct Writer
@@ -14637,7 +15518,7 @@ void ExtraRadioReceiver_SaveGame(Payload* self, Writer* writer)
     WriteValue(writer, self->m_bField28);
 
     uint32_t value = self->m_pField18 ? self->m_pField18->m_uField14 : 0;
-    BGSSaveGameBuffer_SaveFormID_u_int_u_int(writer, value, 0);
+    BGSSaveGameBuffer_SaveFormID(writer, value, 0);
 }
 }   // namespace ns_ExtraRadioReceiver_SaveGame
 
@@ -14773,7 +15654,7 @@ void __fastcall ExtraRadioRepeater_FinishLoadGame(ExtraRadioRepeater *a_this, TE
 // @f4 0x1400c65b0
 namespace ns_ExtraAnimSounds_SaveGame {
 extern "C" {
-void BGSSaveGameBuffer_SaveVariableSizedValue_u_int(void* output, uint32_t count);
+void BGSSaveGameBuffer_SaveVariableSizedValue(void* output, uint32_t count);
 void BSTScatterTableBase_ForEachImpl_lambda_16ee2c42(void* range, void*** outputRef);
 }
 
@@ -14781,7 +15662,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_16ee2c42(void* range, void*** output
 void CollectRangeEntries(void* self, void* output)
 {
     uint8_t* range = static_cast<uint8_t*>(self) + 0x20;
-    BGSSaveGameBuffer_SaveVariableSizedValue_u_int(output, *reinterpret_cast<uint32_t*>(range + 4)
+    BGSSaveGameBuffer_SaveVariableSizedValue(output, *reinterpret_cast<uint32_t*>(range + 4)
                        - *reinterpret_cast<uint32_t*>(range + 8));
     void** outputRef = &output;
     BSTScatterTableBase_ForEachImpl_lambda_16ee2c42(range, &outputRef);
@@ -14810,8 +15691,8 @@ namespace BSCRC32
 class BSFixedString
 {
 public:
-    void BSFixedString_ctor_void();                               // BSFixedString::BSFixedString()
-    void BSFixedString_ctor_BSFixedString(const BSFixedString& arOther);   // BSFixedString::BSFixedString(const BSFixedString&)
+    void BSFixedString_ctor();                               // BSFixedString::BSFixedString()
+    void BSFixedString_ctor_2(const BSFixedString& arOther);   // BSFixedString::BSFixedString(const BSFixedString&)
     void BSFixedString_dtor();                               // BSFixedString::~BSFixedString()
 
     const char* m_data;         // 00
@@ -14964,7 +15845,7 @@ public:
     // src: symbol map (body reconstructed from its out-of-line copy)
     static void ConstructEntry(Entry* apEntry, Entry* apNext, const Key& arKey, const Value& arValue)
     {
-        apEntry->key.BSFixedString_ctor_BSFixedString(arKey);
+        apEntry->key.BSFixedString_ctor_2(arKey);
         apEntry->value.m_pointer = arValue.m_pointer;
         if (arValue.m_pointer)
             _InterlockedIncrement(&arValue.m_pointer->m_refCount);
@@ -15039,7 +15920,7 @@ public:
         SoundData* Construct()
         {
             m_refCount = 0;
-            sSound.BSFixedString_ctor_void();
+            sSound.BSFixedString_ctor();
             fValue = 0;
             return this;
         }
@@ -15080,7 +15961,7 @@ void ExtraAnimSounds::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     const uint32_t uicount = apLoadGameBuffer->LoadVariableSizedValue();
     for (uint32_t i = 0; i < uicount; ++i) {
         BSFixedString soundKey;
-        soundKey.BSFixedString_ctor_void();
+        soundKey.BSFixedString_ctor();
         SoundDataPointer spdata;
         apLoadGameBuffer->LoadStringA(soundKey);
         void* pmemory = GetMemoryManager().Allocate(sizeof(SoundData), 0, false);
@@ -15178,7 +16059,7 @@ public:
 };
 
 // Looks one of this side's sounds up on the other side and records whether the two differ.
-extern int lambda_59bfd909_operator_call(void* apContext, const AnimSoundEntry* apEntry, const void* apValue);
+extern int ExtraDataObjects_lambda_59bfd909_operator_call(void* apContext, const AnimSoundEntry* apEntry, const void* apValue);
 
 struct AnimSoundCompareContext {
     bool* pbDifferent;                  // 0x00
@@ -15196,7 +16077,7 @@ bool ExtraAnimSounds::CompareImpl(const BSExtraData& arCompare) const
         AnimSoundMap::iterator end = SoundsMap.end();
         int bsame = 1;
         while (it != end && bsame == 1) {
-            bsame = lambda_59bfd909_operator_call(&context, &*it, &it->pValue);
+            bsame = ExtraDataObjects_lambda_59bfd909_operator_call(&context, &*it, &it->pValue);
             ++it;
         }
     }
@@ -15375,8 +16256,8 @@ public:
 class ScopedMemoryContext
 {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPreviousContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPreviousContext; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPreviousContext(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPreviousContext; }
 
 private:
     uint32_t uiPreviousContext;
@@ -15392,7 +16273,7 @@ public:
     BSTArray<TESForm*> kForms;   // 0x9f8
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;   // the data handler
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // the data handler
 
 namespace BreakableFXManager
 {
@@ -15403,10 +16284,10 @@ namespace BreakableFXManager
         {
             if (!apForm)
                 return BSContainer::Continue;
-            return lambda_41d616da_operator_call(apForm);
+            return ExtraDataObjects_lambda_41d616da_operator_call(apForm);
         }
 
-        BSContainer::ForEachResult lambda_41d616da_operator_call(TESForm* apForm) throw();   // registers one form
+        BSContainer::ForEachResult ExtraDataObjects_lambda_41d616da_operator_call(TESForm* apForm) throw();   // registers one form
     };
 
     void InitSDM();
@@ -15418,7 +16299,7 @@ void BreakableFXManager::InitSDM()
 {
     ScopedMemoryContext kContext(0x5c);
     FormVisitor kVisitor;
-    BSTSingletonSDMBase_pinstanceS_17->kForms.ForEach(kVisitor);
+    BSTSingletonSDMBase_pinstanceS_TESDataHandler->kForms.ForEach(kVisitor);
 }
 }   // namespace ns_BreakableFXManager_InitSDM
 
@@ -15494,7 +16375,7 @@ struct MaterialParticleEntry {
     MaterialParticleEntry* next;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_BGSMaterialType_BSTSmallArray_BSMagicShaderParticles_5(const BGSMaterialType* const& material, CachedParticles* const& particles);
+void BSTScatterTableKernel_NoOpFunctor_BSMagicShaderParticles(const BGSMaterialType* const& material, CachedParticles* const& particles);
 
 // src: reasoned from the material-to-particle scatter table
 struct MaterialParticleCache {
@@ -15515,7 +16396,7 @@ struct MaterialParticleCache {
                 do {
                     --remaining;
                     if (entry->next) {
-                        BSTScatterTableKernel_NoOpFunctor_BGSMaterialType_BSTSmallArray_BSMagicShaderParticles_5(entry->material, entry->particles);
+                        BSTScatterTableKernel_NoOpFunctor_BSMagicShaderParticles(entry->material, entry->particles);
                         entry->next = nullptr;
                     }
                     ++entry;
@@ -15539,7 +16420,7 @@ struct DestroyCachedParticles {
     void operator()(const BGSMaterialType* const& material, CachedParticles* const& particles) const;
 };
 
-void BSTScatterTableBase_ForEachImpl_lambda_843c60b0(MaterialParticleCache* cache, const DestroyCachedParticles& destroy);
+void BSTScatterTableBase_ForEachImpl_BGSMaterialType(MaterialParticleCache* cache, const DestroyCachedParticles& destroy);
 extern MaterialParticleCache BreakableFXManager_LoadedBreakableFXMap_at_8;
 
 // src: PC_PDB_2019 0x1400c6a30
@@ -15557,7 +16438,7 @@ namespace BreakableFXManager {
         BreakableFXManager_ActiveBreakableFXA.Clear();
 
         DestroyCachedParticles destroy;
-        BSTScatterTableBase_ForEachImpl_lambda_843c60b0(&BreakableFXManager_LoadedBreakableFXMap_at_8, destroy);
+        BSTScatterTableBase_ForEachImpl_BGSMaterialType(&BreakableFXManager_LoadedBreakableFXMap_at_8, destroy);
         BreakableFXManager_LoadedBreakableFXMap_at_8.Clear();
     }
 }
@@ -15608,7 +16489,7 @@ struct EffectBucket {
   EffectBucket *next;
 };
 extern EffectBucket *BreakableFXManager_LoadedBreakableFXMap_pTerminator, *BreakableFXManager_LoadedBreakableFXMap_pTable;
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &, unsigned __int64, unsigned);
+extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
 extern unsigned BSTArray_BSMagicShaderParticles_BSTSmallArrayHeapAllocator_40_Add(void *, BSMagicShaderParticles *const &);
 inline EffectIterator::EffectIterator(unsigned index) {
   current = !BreakableFXManager_ActiveBreakableFXA.count.size ? 0 : BreakableFXManager_ActiveBreakableFXA.data() + index;
@@ -15619,7 +16500,7 @@ struct UpdateEffect {
 };
 inline bool FindEffects(const unsigned __int64 &key, void *&result) {
   unsigned hash;
-  BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, key, 0);
+  BSCRC32_GenerateCRC_uint64(hash, key, 0);
   EffectBucket *found = 0;
   if (BreakableFXManager_LoadedBreakableFXMap_pTable) {
     EffectBucket *entry = BreakableFXManager_LoadedBreakableFXMap_pTable + ((BreakableFXManager_LoadedBreakableFXMap_uiSize - 1) & hash);
@@ -15904,6 +16785,637 @@ bool ExtraObjectBreakable::DamageBodyHealth(float afDamageAmount, const TESObjec
 }
 }   // namespace ns_ExtraObjectBreakable_DamageBodyHealth
 
+// @f4 0x1400c7130
+namespace ns_ExtraObjectBreakable_SaveGame {
+struct SaveBuffer;
+void BGSSaveGameBuffer_ExpandBuffer(SaveBuffer* buffer, uint32_t size);
+
+// A growable byte buffer for save data.
+struct SaveBuffer {
+    void WriteFloat(float value) {
+        uint32_t newSize = size + 4;
+        if (newSize > capacity) {
+            BGSSaveGameBuffer_ExpandBuffer(this, newSize);
+        }
+        *reinterpret_cast<float*>(data + size) = value;
+        size = newSize;
+    }
+
+    uint64_t unk00;
+    char* data;
+    uint32_t capacity;
+    uint32_t size;
+};
+
+void BGSSaveGameBuffer_SaveVariableSizedValue(SaveBuffer* buffer, uint32_t count);
+
+struct FloatArray {
+    float* data;
+    uint32_t capacity;
+    uint32_t unk0c;
+    uint32_t size;
+};
+
+struct FloatRecord {
+    void ExtraObjectBreakable_SaveGame(SaveBuffer* buffer);
+
+    uint8_t unk00[0x18];
+    FloatArray values;
+};
+
+// Saves the record's float values with their count.
+void FloatRecord::ExtraObjectBreakable_SaveGame(SaveBuffer* buffer) {
+    const FloatArray* array = &values;
+    uint32_t count = array ? values.size : 0;
+    BGSSaveGameBuffer_SaveVariableSizedValue(buffer, count);
+    for (uint32_t i = 0; i < count; ++i) {
+        buffer->WriteFloat(array->data[i]);
+    }
+}
+}   // namespace ns_ExtraObjectBreakable_SaveGame
+
+// @f4 0x1400c71e0
+namespace ns_ExtraObjectBreakable_LoadGame {
+// A save game being read.  src: f4decomp_symbols.json (BGSLoadGameBuffer members)
+class BGSLoadGameBuffer {
+public:
+    uint32_t LoadVariableSizedValue();
+    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
+};
+
+// The save game buffer of one form.  src: PC_PDB_2019 0x1400c71e0 (parameter type)
+class BGSLoadFormBuffer : public BGSLoadGameBuffer {
+};
+
+// The base of every extra data entry.  src: PC_PDB_2019 BSExtraData (layout)
+class BSExtraData {
+public:
+    virtual ~BSExtraData();
+
+    BSExtraData* pNext;
+    uint16_t usFlags;
+    uint8_t cEtype;
+};
+
+// A BSTArray<float> on the heap allocator.  src: f4decomp_symbols.json (FloatArray::SetSize)
+class FloatArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    bool SetSize(uint32_t auiSize);
+
+    float& operator[](uint32_t auiIndex) { return static_cast<float*>(data)[auiIndex]; }
+};
+
+// The health of each part of a breakable object.  src: PC_PDB_2019 ExtraObjectBreakable
+class ExtraObjectBreakable : public BSExtraData {
+public:
+    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+
+    FloatArray BodyHealthA;
+};
+
+// Reads the health of each body part from a save game.  src: PC_PDB_2019 0x1400c71e0
+void ExtraObjectBreakable::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    uint32_t uiCount = apLoadGameBuffer->LoadVariableSizedValue();
+    BodyHealthA.SetSize(uiCount);
+    for (uint32_t i = 0; i < uiCount; ++i) {
+        apLoadGameBuffer->LoadDataEndian(&BodyHealthA[i], 4, 4);
+    }
+}
+}   // namespace ns_ExtraObjectBreakable_LoadGame
+
+// @f4 0x1400c7260
+namespace ns_ExtraObjectBreakable_FinishLoadGame {
+struct I {
+    virtual void* f0();
+    virtual void* f1();
+    virtual void* f2();
+    virtual void* f3();
+    virtual void* f4();
+    virtual void* f5();
+    virtual void* f6();
+    virtual void* f7();
+    virtual void* f8();
+    virtual void* f9();
+    virtual void* f10();
+    virtual void* f11();
+    virtual void* f12();
+    virtual void* f13();
+    virtual void* f14();
+    virtual void* f15();
+    virtual void* f16();
+    virtual void* f17();
+    virtual void* f18();
+    virtual void* f19();
+    virtual void* f20();
+    virtual void* f21();
+    virtual void* f22();
+    virtual void* f23();
+    virtual void* f24();
+    virtual void* f25();
+    virtual void* f26();
+    virtual void* f27();
+    virtual void* f28();
+    virtual void* f29();
+    virtual void* f30();
+    virtual void* f31();
+    virtual void* f32();
+    virtual void* f33();
+    virtual void* f34();
+    virtual void* f35();
+    virtual void* f36();
+    virtual void* f37();
+    virtual void* f38();
+    virtual void* f39();
+    virtual void* f40();
+    virtual void* f41();
+    virtual void* f42();
+    virtual void* f43();
+    virtual void* f44();
+    virtual void* f45();
+    virtual void* f46();
+    virtual void* f47();
+    virtual void* f48();
+    virtual void* f49();
+    virtual void* f50();
+    virtual void* f51();
+    virtual void* f52();
+    virtual void* f53();
+    virtual void* f54();
+    virtual void* f55();
+    virtual void* f56();
+    virtual void* f57();
+    virtual void* f58();
+    virtual void* f59();
+    virtual void* f60();
+    virtual void* f61();
+    virtual void* f62();
+    virtual void* f63();
+    virtual void* f64();
+    virtual void* f65();
+    virtual void* f66();
+    virtual void* f67();
+    virtual void* f68();
+    virtual void* f69();
+    virtual void* f70();
+    virtual void* f71();
+    virtual void* f72();
+    virtual void* f73();
+    virtual void* f74();
+    virtual void* f75();
+    virtual void* f76();
+    virtual void* f77();
+    virtual void* f78();
+    virtual void* f79();
+    virtual void* f80();
+    virtual void* f81();
+    virtual void* f82();
+    virtual void* f83();
+    virtual void* f84();
+    virtual void* f85();
+    virtual void* f86();
+    virtual void* f87();
+    virtual void* f88();
+    virtual void* f89();
+    virtual void* f90();
+    virtual void* f91();
+    virtual void* f92();
+    virtual void* f93();
+    virtual void* f94();
+    virtual void* f95();
+    virtual void* f96();
+    virtual void* f97();
+    virtual void* f98();
+    virtual void* f99();
+    virtual void* f100();
+    virtual void* f101();
+    virtual void* f102();
+    virtual void* f103();
+    virtual void* f104();
+    virtual void* f105();
+    virtual void* f106();
+    virtual void* f107();
+    virtual void* f108();
+    virtual void* f109();
+    virtual void* f110();
+    virtual void* f111();
+    virtual void* f112();
+    virtual void* f113();
+    virtual void* f114();
+    virtual void* f115();
+    virtual void* f116();
+    virtual void* f117();
+    virtual void* f118();
+    virtual void* f119();
+    virtual void* f120();
+    virtual void* f121();
+    virtual void* f122();
+    virtual void* f123();
+    virtual void* f124();
+    virtual void* f125();
+    virtual void* f126();
+    virtual void* f127();
+    virtual void* f128();
+    virtual void* f129();
+    virtual void* f130();
+    virtual void* f131();
+    virtual void* f132();
+    virtual void* f133();
+    virtual void* f134();
+    virtual void* f135();
+    virtual void* f136();
+    virtual void* f137();
+    virtual void* f138();
+    virtual void* f139();
+    virtual void* f140();
+};
+extern void ExtraObjectBreakable_AttachBodiesBasedOnHealth(void*, void*);
+
+void ExtraObjectBreakable_FinishLoadGame(void* self, I* p)
+{
+    void* q = p->f140();
+    if (q)
+        ExtraObjectBreakable_AttachBodiesBasedOnHealth(self, q);
+}
+}   // namespace ns_ExtraObjectBreakable_FinishLoadGame
+
+// @f4 0x1400c72a0
+namespace ns_ExtraObjectBreakable_Revert {
+template <class T> class hkLocalArray : public hkArray<T> {
+public:
+  __forceinline hkLocalArray(int capacity) {
+    m_initialCapacity = capacity;
+    this->m_data = capacity ? hkAllocateStack<T>(capacity) : 0;
+    this->m_capacityAndFlags = capacity | hkArray<T>::DONT_DEALLOCATE_FLAG;
+    m_localMemory = this->m_data;
+  }
+  __forceinline ~hkLocalArray() {
+    if (m_localMemory == this->m_data) {
+      this->m_size = 0;
+    }
+    hkDeallocateStack(m_localMemory, m_initialCapacity);
+  }
+
+  T *m_localMemory;
+  int m_initialCapacity;
+};
+
+
+class NiNode;
+class BSFixedString;
+class NiAVObject {
+public:
+  virtual void ObjectMethod0();
+  virtual void ObjectMethod1();
+  virtual void ObjectMethod2();
+  virtual void ObjectMethod3();
+  virtual void ObjectMethod4();
+  virtual void ObjectMethod5();
+  virtual void ObjectMethod6();
+  virtual void ObjectMethod7();
+  virtual void ObjectMethod8();
+  virtual void ObjectMethod9();
+  virtual void ObjectMethod10();
+  virtual void ObjectMethod11();
+  virtual void ObjectMethod12();
+  virtual void ObjectMethod13();
+  virtual void ObjectMethod14();
+  virtual void ObjectMethod15();
+  virtual void ObjectMethod16();
+  virtual void ObjectMethod17();
+  virtual void ObjectMethod18();
+  virtual void ObjectMethod19();
+  virtual void ObjectMethod20();
+  virtual void ObjectMethod21();
+  virtual void ObjectMethod22();
+  virtual void ObjectMethod23();
+  virtual void ObjectMethod24();
+  virtual void ObjectMethod25();
+  virtual void ObjectMethod26();
+  virtual void ObjectMethod27();
+  virtual void ObjectMethod28();
+  virtual void ObjectMethod29();
+  virtual void ObjectMethod30();
+  virtual void ObjectMethod31();
+  virtual void ObjectMethod32();
+  virtual void ObjectMethod33();
+  virtual void ObjectMethod34();
+  virtual void ObjectMethod35();
+  virtual void ObjectMethod36();
+  virtual void ObjectMethod37();
+  virtual void ObjectMethod38();
+  virtual void ObjectMethod39();
+  virtual void ObjectMethod40();
+  virtual void ObjectMethod41();
+  virtual void ObjectMethod42();
+  virtual void ObjectMethod43();
+  virtual void ObjectMethod44();
+  virtual void ObjectMethod45();
+  virtual NiAVObject *GetObjectByName(const BSFixedString &) throw();
+};
+class TESObjectREFR {
+public:
+  virtual void RefMethod0();
+  virtual void RefMethod1();
+  virtual void RefMethod2();
+  virtual void RefMethod3();
+  virtual void RefMethod4();
+  virtual void RefMethod5();
+  virtual void RefMethod6();
+  virtual void RefMethod7();
+  virtual void RefMethod8();
+  virtual void RefMethod9();
+  virtual void RefMethod10();
+  virtual void RefMethod11();
+  virtual void RefMethod12();
+  virtual void RefMethod13();
+  virtual void RefMethod14();
+  virtual void RefMethod15();
+  virtual void RefMethod16();
+  virtual void RefMethod17();
+  virtual void RefMethod18();
+  virtual void RefMethod19();
+  virtual void RefMethod20();
+  virtual void RefMethod21();
+  virtual void RefMethod22();
+  virtual void RefMethod23();
+  virtual void RefMethod24();
+  virtual void RefMethod25();
+  virtual void RefMethod26();
+  virtual void RefMethod27();
+  virtual void RefMethod28();
+  virtual void RefMethod29();
+  virtual void RefMethod30();
+  virtual void RefMethod31();
+  virtual void RefMethod32();
+  virtual void RefMethod33();
+  virtual void RefMethod34();
+  virtual void RefMethod35();
+  virtual void RefMethod36();
+  virtual void RefMethod37();
+  virtual void RefMethod38();
+  virtual void RefMethod39();
+  virtual void RefMethod40();
+  virtual void RefMethod41();
+  virtual void RefMethod42();
+  virtual void RefMethod43();
+  virtual void RefMethod44();
+  virtual void RefMethod45();
+  virtual void RefMethod46();
+  virtual void RefMethod47();
+  virtual void RefMethod48();
+  virtual void RefMethod49();
+  virtual void RefMethod50();
+  virtual void RefMethod51();
+  virtual void RefMethod52();
+  virtual void RefMethod53();
+  virtual void RefMethod54();
+  virtual void RefMethod55();
+  virtual void RefMethod56();
+  virtual void RefMethod57();
+  virtual void RefMethod58();
+  virtual void RefMethod59();
+  virtual void RefMethod60();
+  virtual void RefMethod61();
+  virtual void RefMethod62();
+  virtual void RefMethod63();
+  virtual void RefMethod64();
+  virtual void RefMethod65();
+  virtual void RefMethod66();
+  virtual void RefMethod67();
+  virtual void RefMethod68();
+  virtual void RefMethod69();
+  virtual void RefMethod70();
+  virtual void RefMethod71();
+  virtual void RefMethod72();
+  virtual void RefMethod73();
+  virtual void RefMethod74();
+  virtual void RefMethod75();
+  virtual void RefMethod76();
+  virtual void RefMethod77();
+  virtual void RefMethod78();
+  virtual void RefMethod79();
+  virtual void RefMethod80();
+  virtual void RefMethod81();
+  virtual void RefMethod82();
+  virtual void RefMethod83();
+  virtual void RefMethod84();
+  virtual void RefMethod85();
+  virtual void RefMethod86();
+  virtual void RefMethod87();
+  virtual void RefMethod88();
+  virtual void RefMethod89();
+  virtual void RefMethod90();
+  virtual void RefMethod91();
+  virtual void RefMethod92();
+  virtual void RefMethod93();
+  virtual void RefMethod94();
+  virtual void RefMethod95();
+  virtual void RefMethod96();
+  virtual void RefMethod97();
+  virtual void RefMethod98();
+  virtual void RefMethod99();
+  virtual void RefMethod100();
+  virtual void RefMethod101();
+  virtual void RefMethod102();
+  virtual void RefMethod103();
+  virtual void RefMethod104();
+  virtual void RefMethod105();
+  virtual void RefMethod106();
+  virtual void RefMethod107();
+  virtual void RefMethod108();
+  virtual void RefMethod109();
+  virtual void RefMethod110();
+  virtual void RefMethod111();
+  virtual void RefMethod112();
+  virtual void RefMethod113();
+  virtual void RefMethod114();
+  virtual void RefMethod115();
+  virtual void RefMethod116();
+  virtual void RefMethod117();
+  virtual void RefMethod118();
+  virtual void RefMethod119();
+  virtual void RefMethod120();
+  virtual void RefMethod121();
+  virtual void RefMethod122();
+  virtual void RefMethod123();
+  virtual void RefMethod124();
+  virtual void RefMethod125();
+  virtual void RefMethod126();
+  virtual void RefMethod127();
+  virtual void RefMethod128();
+  virtual void RefMethod129();
+  virtual void RefMethod130();
+  virtual void RefMethod131();
+  virtual void RefMethod132();
+  virtual void RefMethod133();
+  virtual void RefMethod134();
+  virtual void RefMethod135();
+  virtual void RefMethod136();
+  virtual void RefMethod137();
+  virtual void RefMethod138();
+  virtual void RefMethod139();
+  virtual NiAVObject *Get3D() const throw();
+};
+extern BSFixedString DestructionNodeNameSC;
+extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
+struct hknpBodyId
+    : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
+class hknpBSWorld;
+struct CollectBodies {
+  hknpBSWorld *&world;
+  hkLocalArray<hknpBodyId> &bodies;
+  CollectBodies(hknpBSWorld *&w, hkLocalArray<hknpBodyId> &b)
+      : world(w), bodies(b) {}
+};
+extern void BSVisit_TraverseScenegraphNPCollision_lambda_e8289b39(NiAVObject *, const CollectBodies &) throw();
+extern void hknpBSWorld_markForWrite(const hknpBSWorld *) throw();
+extern void hknpBSWorld_unmarkForWrite(const hknpBSWorld *) throw();
+extern void hknpBSWorld_unmarkForRead(const hknpBSWorld *) throw();
+extern void hknpBSWorld_detachBodies(hknpBSWorld *, const hknpBodyId *, int, int) throw();
+
+class WorldLock {
+  enum Mode { Read, Write, None };
+  hknpBSWorld *world;
+  Mode mode;
+
+public:
+  explicit WorldLock(hknpBSWorld *w, Mode access = Write) throw()
+      : world(w), mode(access) {
+    if (!bhkAutoWorldMark_UseEmptyMarks) {
+      if (world) {
+        if (mode == Write)
+          hknpBSWorld_markForWrite(world);
+      }
+    } else {
+      world = 0;
+      mode = None;
+    }
+  }
+  ~WorldLock() throw() {
+    if (world) {
+      if (mode == Read)
+        hknpBSWorld_unmarkForRead(world);
+      else
+        hknpBSWorld_unmarkForWrite(world);
+    }
+  }
+};
+class BSExtraData {
+public:
+  virtual ~BSExtraData();
+  BSExtraData *next;
+  unsigned short flags;
+  unsigned char type;
+};
+class HealthArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+  void clear() throw() {
+    if (data) {
+      Deallocate();
+      size = 0;
+    }
+  }
+};
+class ExtraObjectBreakable : public BSExtraData {
+public:
+  HealthArray BodyHealthA;
+  void Revert(TESObjectREFR &arRefr) throw();
+};
+
+// src: PC_PDB_2019 0x1400c72a0
+void ExtraObjectBreakable::Revert(TESObjectREFR &arRefr) throw() {
+  BodyHealthA.clear();
+  NiAVObject *p3d = arRefr.Get3D();
+  if (p3d) {
+    NiAVObject *root = p3d->GetObjectByName(DestructionNodeNameSC);
+    hkLocalArray<hknpBodyId> bodyA(BodyHealthA.size);
+    hknpBSWorld *pphysicsWorld = 0;
+    BSVisit_TraverseScenegraphNPCollision_lambda_e8289b39(root, CollectBodies(pphysicsWorld, bodyA));
+    if (bodyA.getSize() && pphysicsWorld) {
+      WorldLock lock(pphysicsWorld);
+      hknpBSWorld_detachBodies(pphysicsWorld, bodyA.begin(), bodyA.getSize(), 2);
+    }
+  }
+}
+}   // namespace ns_ExtraObjectBreakable_Revert
+
+// @f4 0x1400c74b0
+namespace ns_ExtraObjectBreakable_CompareImpl {
+template<class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {};
+
+template<class Left, class Right>
+struct ArrayEqualFunctor {
+    bool operator()(const Left& left, const Right& right) const {
+        return left == right;
+    }
+};
+
+template<class T, class Compare, class LeftAllocator, class RightAllocator>
+bool CompareArrays(const BSTArray<T, LeftAllocator>& left, const BSTArray<T, RightAllocator>& right, const Compare& compare) {
+    if (left.size != right.size)
+        return false;
+    bool equal = true;
+    for (int i = 0; i < static_cast<int>(left.size) && equal; ++i) {
+        equal = compare(static_cast<const T*>(left.data)[i], static_cast<const T*>(right.data)[i]);
+    }
+    return equal;
+}
+
+class BSExtraData {
+public:
+    virtual ~BSExtraData();
+    BSExtraData* pNext;
+    unsigned short usFlags;
+    unsigned char cEtype;
+private:
+    virtual bool CompareImpl(const BSExtraData& arCompare) const = 0;
+};
+
+class ExtraObjectBreakable : public BSExtraData {
+    BSTArray<float, BSTArrayHeapAllocator> BodyHealthA;
+    virtual bool CompareImpl(const BSExtraData& arCompare) const;
+};
+
+// src: PC_PDB_2019 0x1400c74b0
+bool ExtraObjectBreakable::CompareImpl(const BSExtraData& arCompare) const {
+    const ExtraObjectBreakable& other = static_cast<const ExtraObjectBreakable&>(arCompare);
+    ArrayEqualFunctor<float, float> compare;
+    return CompareArrays(other.BodyHealthA, BodyHealthA, compare);
+}
+}   // namespace ns_ExtraObjectBreakable_CompareImpl
+
+// @f4 0x1400c7970
+namespace ns_ExtraObjectBreakable_Initialize {
+extern "C" {
+extern uint8_t DestructionNodeNameSC;
+void BSVisit_TraverseScenegraphNPCollision_lambda_75d33986(void* source, void** context);
+void ExtraObjectBreakable_AttachBodiesBasedOnHealth(void* self, void* owner);
+}
+
+// src: reasoned name
+bool ValidateAndProcessEntries(void* self, void* owner)
+{
+    typedef void* (*GetEntrySource)(void*, const void*);
+    GetEntrySource* slots = *static_cast<GetEntrySource**>(owner);
+    bool valid = true;
+    void* source = slots[46](owner, &DestructionNodeNameSC);
+
+    void* context[2] = { self, &valid };
+    BSVisit_TraverseScenegraphNPCollision_lambda_75d33986(source, context);
+
+    if (valid && *reinterpret_cast<const uint32_t*>(
+                     static_cast<const uint8_t*>(self) + 0x28) != 0) {
+        valid = true;
+        ExtraObjectBreakable_AttachBodiesBasedOnHealth(self, owner);
+        return valid;
+    }
+
+    return false;
+}
+}   // namespace ns_ExtraObjectBreakable_Initialize
+
 // @f4 0x1400c80a0
 namespace ns_ExtraObjectSavedDynamicIdles_StoreSavedIdles {
 struct Object;
@@ -15925,13 +17437,13 @@ struct Object
 	Member30_Object k30;
 };
 
-void BSFixedString_operator_assign_BSFixedString(void*);
-void BSTObjectArena_CopyTo_BSTArray_BSFixedString_BSTArrayHeapAllocator(unsigned __int64, void*);
+void BSFixedString_operator_assign(void*);
+void BSTObjectArena_CopyTo_BSFixedString_BSTArray(unsigned __int64, void*);
 
 void ExtraObjectSavedDynamicIdles_StoreSavedIdles(Object* apThis, void*, unsigned __int64 auiArg2)
 {
-	BSFixedString_operator_assign_BSFixedString(&apThis->k30);
-	BSTObjectArena_CopyTo_BSTArray_BSFixedString_BSTArrayHeapAllocator(auiArg2, &apThis->k18);
+	BSFixedString_operator_assign(&apThis->k30);
+	BSTObjectArena_CopyTo_BSFixedString_BSTArray(auiArg2, &apThis->k18);
 }
 }   // namespace ns_ExtraObjectSavedDynamicIdles_StoreSavedIdles
 
@@ -15956,12 +17468,12 @@ struct Object
 	Memberb0_Object kb0;
 };
 
-void BSTObjectArena_CopyTo_BSTArray_SubGraphData_BSTSmallArrayHeapAllocator_112(unsigned __int64, void*);
+void BSTObjectArena_CopyTo_SubGraphData(unsigned __int64, void*);
 
 void ExtraObjectSavedUnrecoverableSubgraphs_StoreSavedUnrecoverableSubgraphs(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
-	BSTObjectArena_CopyTo_BSTArray_SubGraphData_BSTSmallArrayHeapAllocator_112(auiArg1, &apThis->k18);
-	BSTObjectArena_CopyTo_BSTArray_SubGraphData_BSTSmallArrayHeapAllocator_112(auiArg2, &apThis->kb0);
+	BSTObjectArena_CopyTo_SubGraphData(auiArg1, &apThis->k18);
+	BSTObjectArena_CopyTo_SubGraphData(auiArg2, &apThis->kb0);
 }
 }   // namespace ns_ExtraObjectSavedUnrecoverableSubgraphs_StoreSavedUnrecoverableSubgraphs
 
@@ -15972,8 +17484,8 @@ struct Obj {
     char m_arr[1];
 };
 
-extern "C" void BSTObjectArena_CopyTo_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_8(unsigned __int64, void*);
-void ExtraObjectSavedUnrecoverableSubgraphs_StoreSavedActiveButReleasedSubgraphHandles(Obj* self, unsigned __int64 a) { BSTObjectArena_CopyTo_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_8(a, self->m_arr); }
+extern "C" void BSTObjectArena_CopyTo_SubgraphHandle(unsigned __int64, void*);
+void ExtraObjectSavedUnrecoverableSubgraphs_StoreSavedActiveButReleasedSubgraphHandles(Obj* self, unsigned __int64 a) { BSTObjectArena_CopyTo_SubgraphHandle(a, self->m_arr); }
 }   // namespace ns_ExtraObjectSavedUnrecoverableSubgraphs_StoreSavedActiveButReleasedSubgraphHandles
 
 // @f4 0x1400c8140
@@ -16131,1114 +17643,177 @@ void ExtraInteriorLODWorldspace_LoadFrom(Record* record, ByteStream* stream)
 }
 }   // namespace ns_ExtraInteriorLODWorldspace_LoadFrom
 
-// @f4 0x1400c83c0
-namespace ns_ExtraAnimGraphPreload_ctor {
-struct ExtraAnimGraphPreload;
-struct Object2;
-struct Object3;
-struct Object4;
-
-struct ExtraAnimGraphPreload
-{
-    void* m0;
-    void* m8;
-    unsigned short m10;
-    unsigned char m12;
-    uint8_t pad13[0x5];
-    void* m18;
-    uint8_t pad20[0x10];
-    unsigned char m30;
-    uint8_t pad31[0x17];
-    void* m48;
-    void* m50;
-    void* m58;
-    void* m60;
-    void* m68;
-    void* m70;
-    int m78;
-    uint8_t pad7c[0x4];
-    void* m80;
-    void* m88;
-    void* m90;
-    void* m98;
-    void* ma0;
-    void* ma8;
-    int mb0;
-    uint8_t padb4[0x4];
-    void* mb8;
-    void* mc0;
-    void* mc8;
-    void* md0;
-    void* md8;
-    void* me0;
-    int me8;
-    uint8_t padec[0x4];
-    unsigned int mf0;
-    uint8_t padf4[0x14];
-    unsigned char m108;
-    uint8_t pad109[0x7];
-    unsigned int m110;
-    uint8_t pad114[0x14];
-    unsigned char m128;
-    uint8_t pad129[0x7];
-    unsigned int m130;
-    uint8_t pad134[0x14];
-    unsigned char m148;
-    uint8_t pad149[0x7];
-    int m150;
-    unsigned short m154;
-    unsigned char m156;
-    uint8_t pad157[0x1];
-    void* pRace;
-    int m160;
-    unsigned char m164;
+// @f4 0x1400d8870
+namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_40_Allocate {
+struct Obj {
+    char m_pad_0x0[0x8];
+    void* m_value;
 };
 
-struct Object2
-{
-    void* m0;
-    uint8_t pad8[0x8];
-    unsigned char m10;
+extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_40_Allocate(Obj* self, int b, int c) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, b, c, 40); }
+}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_40_Allocate
+
+// @f4 0x1400d8880
+namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_Allocate {
+struct Obj {
+    char m_pad_0x0[0x8];
+    void* m_value;
 };
 
-struct Object3
-{
-    int m0;
+extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_Allocate(Obj* self, int b, int c) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, b, c, 112); }
+}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_Allocate
+
+// @f4 0x1400d8890
+namespace ns_BSTScatterTableHeapAllocator_Allocate_BSMagicShaderParticles {
+// MemoryManager: the game's heap.
+class MemoryManager {
+public:
+    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
+    static void UpdateInitState(char* object, uint32_t* state);
+    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
+    void* Allocate(size_t size, uint32_t alignment, bool aligned);
 };
 
-struct Object4
-{
-    unsigned int m0;
-};
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the MemoryManager singleton
+extern uint32_t MemoryManager_Instance_uiinitFence;       // its init state (2 when ready)
 
-struct Arena
+inline MemoryManager& GetMemoryManager()
 {
-    void* head;
-    void* self;
-    void* a;
-    void* b;
-    void* c;
-    void* d;
-    int e;
-};
-
-struct StackObj20
-{
-    void* m0;
-    void* m8;
-};
-
-extern unsigned char BSExtraData_vftable;
-extern unsigned char ExtraAnimGraphPreload_vftable;
-extern unsigned char ExtraAnimGraphPreload_vftable_2;
-extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-extern unsigned char BSTArrayBase_IAllocatorFunctor_vftable;
-void* SimpleAnimationGraphManagerHolder_ctor(void*, void*);
-void* BSTArrayBase_ctor(void*);
-unsigned char BSTArrayBase_InitialReserve(Object3*, void*, int, int);
-void* BSTArrayHeapAllocator_ctor(void*);
-
-void* ExtraAnimGraphPreload_ctor(ExtraAnimGraphPreload* apThis, void* apRace)
-{
-    StackObj20 tmp;
-    apThis->m12 = 0xce;
-    apThis->m0 = &BSExtraData_vftable;
-    apThis->m8 = 0;
-    apThis->m10 = 0;
-    SimpleAnimationGraphManagerHolder_ctor(&apThis->m18, apRace);
-    apThis->m0 = &ExtraAnimGraphPreload_vftable;
-    apThis->m18 = &ExtraAnimGraphPreload_vftable_2;
-    BSTArrayHeapAllocator_ctor(&apThis->m30);
-    Object2* sub = (Object2*)&apThis->m30;
-    BSTArrayBase_ctor(&sub->m10);
-    tmp.m0 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    Object3* sub2 = (Object3*)&sub->m10;
-    sub2->m0 = 0;
-    tmp.m8 = sub;
-    unsigned char result4 = BSTArrayBase_InitialReserve(sub2, &tmp, 0 + 7, 0 + 0x20);
-    tmp.m0 = &BSTArrayBase_IAllocatorFunctor_vftable;
-    if (result4 != 0)
-    {
-        void* value7 = sub->m0;
-        Object4* cur = (Object4*)value7;
-        unsigned __int64 cur2 = (unsigned int)(0 + 7);
-        do
-        {
-            if (cur != 0)
-            {
-                cur->m0 = 0x80000000;
-                BSTArrayBase_ctor((uint8_t*)cur + 0x18);
-            }
-            cur = (Object4*)((uint8_t*)cur + 0x20);
-            cur2 = cur2 - 1;
-        } while ((cur2) != 0);
-        sub2->m0 = 7;
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-    Arena* arena = (Arena*)&apThis->m48;
-    arena->head = 0;
-    arena->self = &arena->head;
-    arena->a = 0;
-    arena->b = 0;
-    arena->c = 0;
-    arena->d = 0;
-    arena->e = 0;
-    Arena* arena2 = (Arena*)&apThis->m80;
-    arena2->head = 0;
-    arena2->self = &arena2->head;
-    arena2->a = 0;
-    arena2->b = 0;
-    arena2->c = 0;
-    arena2->d = 0;
-    arena2->e = 0;
-    Arena* arena3 = (Arena*)&apThis->mb8;
-    arena3->head = 0;
-    arena3->self = &arena3->head;
-    arena3->a = 0;
-    arena3->b = 0;
-    arena3->c = 0;
-    arena3->d = 0;
-    arena3->e = 0;
-    apThis->mf0 = 0x80000000;
-    BSTArrayBase_ctor(&apThis->m108);
-    apThis->m110 = 0x80000000;
-    BSTArrayBase_ctor(&apThis->m128);
-    apThis->m130 = 0x80000000;
-    BSTArrayBase_ctor(&apThis->m148);
-    (&apThis->m150)[0] = 0;
-    apThis->pRace = apRace;
-    apThis->m154 = 0;
-    apThis->m156 = 0;
-    apThis->m160 = 0;
-    (&apThis->m164)[0] = 0;
-    return apThis;
+    return MemoryManager_Instance_cbuffer;
 }
-}   // namespace ns_ExtraAnimGraphPreload_ctor
 
-// @f4 0x1400c8590
-namespace ns_ExtraAnimGraphPreload_dtor {
-extern const unsigned char BSExtraData_vftable[];
-extern const unsigned char ExtraAnimGraphPreload_vftable[];
-extern const unsigned char ExtraAnimGraphPreload_vftable_2[];
-
-struct SimpleAnimationGraphManagerHolder;
-
-extern "C" void ExtraAnimGraphPreload_ReleaseInitialSubgraphs(void* preload);
-extern "C" void ExtraAnimGraphPreload_ReleaseFurnitureSubgraph(void* preload);
-extern "C" void BSTArray_BSTSmallArray_SubgraphHandle_2_BSTArrayHeapAllocator_dtor(void* array);
-extern "C" void BSTObjectArena_dtor_ExtraDataObjects(void* arena);
-extern "C" void SimpleAnimationGraphManagerHolder_dtor(SimpleAnimationGraphManagerHolder* holder);
-extern "C" void BSTArrayBase_dtor(BSTArrayBase* array);
-extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
-
-struct BSExtraDataVtbl;
-
-// Shared extra-data record header.  src: PDB 1.10.155
-struct BSExtraData
-{
-    BSExtraDataVtbl* __vftable;   // 00
-    BSExtraData* pNext;           // 08
-    unsigned __int16 usFlags;     // 10
-    unsigned __int8 cEtype;       // 12
+// BSTScatterTableEntry<BGSMaterialType*, BSTSmallArray<BSMagicShaderParticles*,5>*>: one slot of the hash table.
+struct BGSMaterialTypeBSTSmallArrayBSMagicShaderParticles5Entry {
+    void* key;
+    void* value;
+    BGSMaterialTypeBSTSmallArrayBSMagicShaderParticles5Entry* next;
 };
 
-// Interface subobject of the animation graph holder.  src: PDB 1.10.155
-struct IAnimationGraphManagerHolderVtbl;
-
-struct IAnimationGraphManagerHolder
-{
-    IAnimationGraphManagerHolderVtbl* __vftable;  // 00
+// BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSMaterialType*, BSTSmallArray<BSMagicShaderParticles*,5>*>>
+struct BGSMaterialTypeBSTSmallArrayBSMagicShaderParticles5EntryAllocator {
+    // BSTScatterTableHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
+    void* BSTScatterTableHeapAllocator_Allocate_BSMagicShaderParticles(uint32_t count);
 };
 
-// Holds the animation graph manager of an object.  src: PDB 1.10.155
-struct SimpleAnimationGraphManagerHolder
+// Allocates the entry block for count entries.
+void* BGSMaterialTypeBSTSmallArrayBSMagicShaderParticles5EntryAllocator::BSTScatterTableHeapAllocator_Allocate_BSMagicShaderParticles(uint32_t count)
 {
-    IAnimationGraphManagerHolderVtbl* __vftable;  // 00
-    void* spAnimationGraphManager;                // 08
-    void* spLoadingTask;                          // 10
-};
-
-// A subgraph id, an engine handle for one animation subgraph.  src: PDB 1.10.155
-struct SubgraphIdentifier
-{
-    unsigned __int64 ulIdentifier;
-};
-
-// BSTSmallArray<SubgraphIdentifier, 2>: two subgraph ids stored inline before the array spills to the heap.
-struct SubgraphIdArray
-{
-    unsigned int uiAllocSize : 31;             // 00
-    unsigned int uiUsingInternalBuffer : 1;    // 00:31
-    union
-    {
-        void* pExternal;                       // 08
-        SubgraphIdentifier Internal[2];
-    } Buffer;
-    BSTArrayBase base;                         // 18
-};
-
-// BSTArray<BSTSmallArray<SubgraphHandle, 2>, BSTArrayHeapAllocator>.  src: PDB 1.10.155
-struct SubGraphHandleArray
-{
-    void* pData;                // 00
-    unsigned int uiCapacity;    // 08
-    unsigned int uiPad;         // 0C
-    BSTArrayBase base;          // 10
-};
-
-// Page list of one object arena.  src: PDB 1.10.155
-struct BSTObjectArena
-{
-    struct Page* pHead;        // 00
-    struct Page** ppTail;      // 08
-    struct Page* pCurr;        // 10
-    struct Page* pAvail;       // 18
-    char* pCurrAddPos;         // 20
-    char* pCurrHeadPos;        // 28
-    unsigned int Size;         // 30
-};
-
-struct TESRace;
-
-// Preloads the animation graphs an extra-data record needs.  src: PDB 1.10.155
-struct ExtraAnimGraphPreload : BSExtraData, SimpleAnimationGraphManagerHolder
-{
-    SubGraphHandleArray SubGraphHandleA;      // 30
-    BSTObjectArena DefaultIdleManagerRootsA;  // 48
-    BSTObjectArena WeaponIdleManagerRootsA;   // 80
-    BSTObjectArena FurnitureIdleManagerRootsA; // B8
-    SubgraphIdArray DefaultSubGraphID;        // F0
-    SubgraphIdArray WeaponSubGraphID;         // 110
-    SubgraphIdArray FurnitureSubGraphID;      // 130
-    unsigned int hFurniture;                  // 150
-    bool bInitialGraphsSet;                   // 154
-    bool bFurnitureGraphSet;                  // 155
-    bool bUse;                                // 156
-    TESRace* pRace;                           // 158
-    unsigned int hActor;                      // 160
-    bool bTaskCompleted;                      // 164
-
-    // ExtraAnimGraphPreload::~ExtraAnimGraphPreload  src: PDB 1.10.155
-    void ExtraAnimGraphPreload_dtor();
-};
-
-void ExtraAnimGraphPreload::ExtraAnimGraphPreload_dtor()
-{
-    BSExtraData::__vftable = (BSExtraDataVtbl*)ExtraAnimGraphPreload_vftable;
-    SimpleAnimationGraphManagerHolder::__vftable = (IAnimationGraphManagerHolderVtbl*)ExtraAnimGraphPreload_vftable_2;
-
-    if (!bInitialGraphsSet)
-        ExtraAnimGraphPreload_ReleaseInitialSubgraphs(this);
-    if (!bFurnitureGraphSet)
-        ExtraAnimGraphPreload_ReleaseFurnitureSubgraph(this);
-
-    SubgraphIdArray* pArray = &FurnitureSubGraphID;
-    void* pBuffer = pArray->uiUsingInternalBuffer ? (void*)&pArray->Buffer : pArray->Buffer.pExternal;
-    if (pBuffer != nullptr)
-    {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(pArray);
-        pArray->base.size = 0;
-    }
-    BSTArrayBase_dtor(&pArray->base);
-
-    pArray = &WeaponSubGraphID;
-    pBuffer = pArray->uiUsingInternalBuffer ? (void*)&pArray->Buffer : pArray->Buffer.pExternal;
-    if (pBuffer != nullptr)
-    {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(pArray);
-        pArray->base.size = 0;
-    }
-    BSTArrayBase_dtor(&pArray->base);
-
-    pArray = &DefaultSubGraphID;
-    pBuffer = pArray->uiUsingInternalBuffer ? (void*)&pArray->Buffer : pArray->Buffer.pExternal;
-    if (pBuffer != nullptr)
-    {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(pArray);
-        pArray->base.size = 0;
-    }
-    BSTArrayBase_dtor(&pArray->base);
-
-    BSTObjectArena_dtor_ExtraDataObjects(&FurnitureIdleManagerRootsA);
-    BSTObjectArena_dtor_ExtraDataObjects(&WeaponIdleManagerRootsA);
-    BSTObjectArena_dtor_ExtraDataObjects(&DefaultIdleManagerRootsA);
-    BSTArray_BSTSmallArray_SubgraphHandle_2_BSTArrayHeapAllocator_dtor(&SubGraphHandleA);
-    SimpleAnimationGraphManagerHolder_dtor(this);
-    BSExtraData::__vftable = (BSExtraDataVtbl*)BSExtraData_vftable;
+    return GetMemoryManager().Allocate(count * sizeof(BGSMaterialTypeBSTSmallArrayBSMagicShaderParticles5Entry), 0, false);
 }
-}   // namespace ns_ExtraAnimGraphPreload_dtor
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSMagicShaderParticles
 
-// @f4 0x1400c86d0
-namespace ns_ExtraAnimGraphPreload_GetGraphVariableCacheSize {
-extern "C" int uiAnimationVariableCacheSizeS_uValue_str;
+// @f4 0x1400d88e0
+namespace ns_BSTScatterTableHeapAllocator_Allocate_ExtraAnimSounds {
+// MemoryManager: the game's heap.
+class MemoryManager {
+public:
+    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
+    static void UpdateInitState(char* object, uint32_t* state);
+    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
+    void* Allocate(size_t size, uint32_t alignment, bool aligned);
+};
 
-// src: reasoned - reads a global dword
-int ExtraAnimGraphPreload_GetGraphVariableCacheSize()
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the MemoryManager singleton
+extern uint32_t MemoryManager_Instance_uiinitFence;       // its init state (2 when ready)
+
+inline MemoryManager& GetMemoryManager()
 {
-    return uiAnimationVariableCacheSizeS_uValue_str;
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+    }
+    return MemoryManager_Instance_cbuffer;
 }
-}   // namespace ns_ExtraAnimGraphPreload_GetGraphVariableCacheSize
 
-// @f4 0x1400c8970
-namespace ns_ExtraAnimGraphPreload_IsFinishedLoading {
-// src: PC_PDB_2019 0x1400c8970
-
-enum IO_TASK_PRIORITY
-{
-    IO_TASK_PRIORITY_7 = 7
+// BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ExtraAnimSounds::SoundData,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
+struct BSFixedStringBSTSmartPointerExtraAnimSounds_SoundDataBSTSmartPointerIntrusiveRefCountEntry {
+    void* key;
+    void* value;
+    BSFixedStringBSTSmartPointerExtraAnimSounds_SoundDataBSTSmartPointerIntrusiveRefCountEntry* next;
 };
 
-struct BSExtraData
-{
-    virtual ~BSExtraData();
-    void* next;
-    uint16_t type;
-    char pad[6];
+// BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ExtraAnimSounds::SoundData,BSTSmartPointerIntrusiveRefCount>>>
+struct BSFixedStringBSTSmartPointerExtraAnimSounds_SoundDataBSTSmartPointerIntrusiveRefCountEntryAllocator {
+    // BSTScatterTableHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
+    void* BSTScatterTableHeapAllocator_Allocate_ExtraAnimSounds(uint32_t count);
 };
 
-struct BSTSmartPointerIntrusiveRefCount
+// Allocates the entry block for count entries.
+void* BSFixedStringBSTSmartPointerExtraAnimSounds_SoundDataBSTSmartPointerIntrusiveRefCountEntryAllocator::BSTScatterTableHeapAllocator_Allocate_ExtraAnimSounds(uint32_t count)
 {
-    template <class T>
-    static void Release(T* p) throw()
+    return GetMemoryManager().Allocate(count * sizeof(BSFixedStringBSTSmartPointerExtraAnimSounds_SoundDataBSTSmartPointerIntrusiveRefCountEntry), 0, false);
+}
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_ExtraAnimSounds
+
+// @f4 0x1400d8a00
+namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Begin {
+// Two-pointer value handed back by the cursor walk below.
+struct PointerPair {
+    void* first;
+    void* second;
+
+    PointerPair() {}
+    PointerPair(const PointerPair& other)
     {
-        if (p && _InterlockedDecrement(&p->m_refCount) == 0)
-        {
-            delete p;
+        first = other.first;
+        second = other.second;
+    }
+};
+
+// Cursor storage: seven pointer slots, of which the walk reads the four at
+// 0x08, 0x18, 0x28 and 0x30.
+struct UnkCursor {
+    void* unk00;
+    void* unk08;
+    void* unk10;
+    void* unk18;
+    void* unk20;
+    void* unk28;
+    void* unk30;
+};
+
+// The two markers are equal, so the walk stays on the current block: report
+// the block's position, or the link stored at the end of the block when the
+// position has reached it.
+static PointerPair AtEnd(UnkCursor* cursor)
+{
+    PointerPair pair;
+    void* position = cursor->unk28;
+
+    if (cursor->unk18) {
+        char* blockEnd = (char*)cursor->unk18 + 0xe00;
+        if (position >= (void*)blockEnd) {
+            void* link = *(void**)blockEnd;
+            if (link)
+                position = link;
         }
     }
-};
-
-class BSAnimationGraphManager
-{
-public:
-    virtual ~BSAnimationGraphManager() throw();
-    long m_refCount;
-};
-
-template <class T, class RefCounter = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer
-{
-public:
-    BSTSmartPointer() throw() : m_ptr(0) {}
-    ~BSTSmartPointer() throw()
-    {
-        RefCounter::Release(m_ptr);
-    }
-
-    T* m_ptr;
-};
-
-class SimpleAnimationGraphManagerHolder
-{
-public:
-    virtual ~SimpleAnimationGraphManagerHolder();
-    virtual void vt1();
-    virtual void vt2();
-    virtual void vt3();
-    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& aOut) const throw();
-
-    bool GetAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& aOut) const throw()
-    {
-        return GetAnimationGraphManagerImpl(aOut);
-    }
-
-    void* m_pad08;
-    void* m_pad10;
-};
-
-struct SubgraphHandle
-{
-    uint64_t handle;
-};
-
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t i) { return ((T*)Allocator::data)[i]; }
-    const T& operator[](uint32_t i) const { return ((const T*)Allocator::data)[i]; }
-};
-
-template <class T, unsigned int N>
-class BSTSmallArray
-{
-public:
-    char data[0x20];
-};
-
-template <class T, class HandleT>
-class BSPointerHandle
-{
-public:
-    uint32_t handle;
-    bool operator!=(const BSPointerHandle& rhs) const { return handle != rhs.handle; }
-};
-
-template <unsigned int A, unsigned int B>
-class BSUntypedPointerHandle
-{
-};
-
-namespace AnimationSystemUtils
-{
-    bool IsAnimationSubGraphLoaded(
-        const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& aMgr,
-        const BSTSmallArray<SubgraphHandle, 2>& aHandles,
-        const IO_TASK_PRIORITY& aPriority = IO_TASK_PRIORITY_7) throw();
+    pair.first = position;
+    pair.second = 0;
+    return pair;
 }
 
-extern "C" const BSPointerHandle<struct TESObjectREFR, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
-
-class ExtraAnimGraphPreload : public BSExtraData, public SimpleAnimationGraphManagerHolder
+// The two markers differ, so the walk reports the element marker together
+// with the pointer the cursor holds at 0x08; a null element yields a null
+// position.
+static PointerPair AtElement(UnkCursor* cursor)
 {
-public:
-    bool IsFinishedLoading() throw();
+    PointerPair pair;
+    void* element = cursor->unk08;
 
-    BSTArray<BSTSmallArray<SubgraphHandle, 2>, BSTArrayHeapAllocator> SubGraphHandleA;
-    char m_pad48[0x150 - 0x48];
-    BSPointerHandle<struct TESObjectREFR, BSUntypedPointerHandle<21, 5> > hFurniture;
-    bool bInitialGraphsSet;
-    bool bFurnitureGraphSet;
-    bool bUse;
-    void* pRace;
-    BSPointerHandle<struct Actor, BSUntypedPointerHandle<21, 5> > hActor;
-    bool bTaskCompleted;
-};
-
-bool ExtraAnimGraphPreload::IsFinishedLoading() throw()
-{
-    bool bFinished = false;
-    if (bTaskCompleted)
-    {
-        BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spanimGraphMgr;
-        if (GetAnimationGraphManager(spanimGraphMgr))
-        {
-            if (AnimationSystemUtils::IsAnimationSubGraphLoaded(spanimGraphMgr, SubGraphHandleA[0]))
-            {
-                if (AnimationSystemUtils::IsAnimationSubGraphLoaded(spanimGraphMgr, SubGraphHandleA[2]))
-                {
-                    bFinished = true;
-                    if (hFurniture != BSUntypedPointerHandle_21_5_hNull)
-                    {
-                        bFinished = AnimationSystemUtils::IsAnimationSubGraphLoaded(spanimGraphMgr, SubGraphHandleA[5]) != 0;
-                    }
-                }
-                else
-                {
-                    bFinished = false;
-                }
-            }
-            else
-            {
-                bFinished = false;
-            }
-        }
-    }
-    return bFinished;
+    pair.second = element;
+    pair.first = element ? cursor->unk30 : 0;
+    return pair;
 }
-}   // namespace ns_ExtraAnimGraphPreload_IsFinishedLoading
 
-// @f4 0x1400c8ba0
-namespace ns_ExtraAnimGraphPreload_ConstructAnimationGraph {
-struct ExtraAnimGraphPreload;
-struct Object2;
-struct Object3;
-struct Object4;
-struct Object5;
-struct Object6;
-
-struct ExtraAnimGraphPreload
+// Writes the current cursor position to out and returns out.
+PointerPair* BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Begin(UnkCursor* cursor, PointerPair* out)
 {
-    uint8_t pad0[0x148];
-    unsigned char m148; // +0x148
-};
-
-struct Object2
-{
-    Object4* m0; // +0x0
-};
-
-struct Object3
-{
-    uint8_t pad0[0x8];
-    int m8; // +0x8
-};
-
-struct Object4
-{
-    virtual void* vf0(int);
-    int m8; // +0x8
-};
-
-struct Object5
-{
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-struct Object6
-{
-    virtual void vf0() throw();
-    virtual void* vf1();
-    int m8; // +0x8
-};
-
-
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void*, void*);
-unsigned char Actor_DoesFly(void*);
-Object3* BShkbAnimationGraph_ctor(void*, void*, bool);
-void* MemoryManager_Allocate(void*, int, int, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-unsigned char ExtraAnimGraphPreload_ConstructAnimationGraph(ExtraAnimGraphPreload* apThis, Object2* aspAnimGraph)
-{
-    void* tmp;
-    tmp = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&apThis->m148, &tmp);
-    if (tmp != 0)
-    {
-        void* value4 = tmp;
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            void* value2 = tmp;
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            value4 = value2;
-        }
-        void* result3 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x3d0, 0x10, 1);
-        Object3* value8 = 0;
-        if (result3 != 0)
-        {
-            unsigned char result4;
-            result4 = Actor_DoesFly(value4);
-            Object3* result5 = (Object3*)(BShkbAnimationGraph_ctor(result3, value4, (0 == result4)));
-            value8 = result5;
-        }
-        Object5* value15 = (Object5*)value4;
-        if ((void*)value8 != (void*)aspAnimGraph->m0)
-        {
-            void* __restrict value10 = value4;
-            Object4* value11 = aspAnimGraph->m0;
-            if (value8 != 0)
-            {
-                void* value9 = aspAnimGraph->m0;
-                _InterlockedIncrement((long*)&value8->m8);
-                value10 = tmp;
-                value11 = (Object4*)value9;
-            }
-            void* value14 = value10;
-            aspAnimGraph->m0 = (Object4*)value8;
-            if (value11)
-            {
-                long result6 = _InterlockedExchangeAdd((long*)&value11->m8, -1);
-                if ((result6 - 1) == 0)
-                {
-                    value11->vf0(1);
-                }
-                value14 = tmp;
-            }
-            value15 = (Object5*)value14;
-        }
-        bool value17 = (aspAnimGraph->m0 != 0);
-        Object6* sub = (Object6*)&value15->m20;
-        long result8 = _InterlockedDecrement((long*)&sub->m8);
-        if ((0x3ff & (result8)) == 0)
-        {
-            sub->vf1();
-        }
-        return value17;
-    }
-    return 0;
+    *out = (cursor->unk30 == cursor->unk28) ? AtEnd(cursor) : AtElement(cursor);
+    return out;
 }
-}   // namespace ns_ExtraAnimGraphPreload_ConstructAnimationGraph
-
-// @f4 0x1400c8fb0
-namespace ns_ExtraAnimGraphPreload_ReleaseInitialSubgraphs {
-class Ref
-{
-public:
-    virtual void* DeletingDtor(uint32_t flags);
-    volatile long refCount;
-};
-
-class Source
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual bool Get(Ref** out);
-};
-
-struct Target
-{
-    char pad00[0x18];
-    Source source;    // 0x18
-    char pad20[0x30 - 0x18 - sizeof(void*)];
-    char* dest;                 // 0x30
-    char pad38[0x164 - 0x38];
-    bool enabled;               // 0x164
-};
-
-void AnimationSystemUtils_ReleaseSubGraph(Ref** ref, void* dest) throw();
-
-void ExtraAnimGraphPreload_ReleaseInitialSubgraphs(Target* self)
-{
-    if (self->enabled)
-    {
-        Ref* ref = 0;
-        if (self->source.Get(&ref))
-        {
-            AnimationSystemUtils_ReleaseSubGraph(&ref, self->dest);
-            AnimationSystemUtils_ReleaseSubGraph(&ref, self->dest + 0x40);
-        }
-        Ref* r = ref;
-        if (r && _InterlockedDecrement(&r->refCount) == 0)
-            r->DeletingDtor(1);
-    }
-}
-}   // namespace ns_ExtraAnimGraphPreload_ReleaseInitialSubgraphs
-
-// @f4 0x1400c9030
-namespace ns_ExtraAnimGraphPreload_ReleaseFurnitureSubgraph {
-// src: PDB 1.10.155
-struct BSExtraData {
-    virtual void CompareImpl(const BSExtraData* other) = 0;
-    void* next;
-    unsigned short flags;
-    unsigned char type;
-};
-
-// src: PDB 1.10.155
-struct AnimGraphManagerPtr;
-
-// src: PDB 1.10.155
-struct BSAnimationGraphManager {
-    virtual void DeletingDestructor(int flags) = 0;
-    volatile long refCount; // +8
-};
-
-// src: PDB 1.10.155
-struct AnimGraphManagerPtr {
-    BSAnimationGraphManager* pPtr; // +0
-};
-
-// src: PDB 1.10.155
-struct SubgraphHandle {
-    unsigned char data[0x20];
-};
-
-// src: PDB 1.10.155
-struct SubGraphHandleArray {
-    SubgraphHandle* pBuffer; // +0
-};
-
-// IAnimationGraphManagerHolder vtable order.  src: PDB 1.10.155
-struct IAnimationGraphManagerHolder {
-    virtual void Destroy() = 0;                                              // +0x00
-    virtual bool NotifyAnimationGraphImpl(const void* name) = 0;             // +0x08
-    virtual void EventSuccessfullyProcessed() = 0;                           // +0x10
-    virtual void ModifyInitialAnimationStateImpl(bool value) = 0;            // +0x18
-    virtual bool GetAnimationGraphManagerImpl(AnimGraphManagerPtr* out) = 0;  // +0x20
-};
-
-// src: PDB 1.10.155
-struct SimpleAnimationGraphManagerHolder : IAnimationGraphManagerHolder {
-    AnimGraphManagerPtr spAnimationGraphManager; // +0x08
-    void* spLoadingTask;                          // +0x10
-};
-
-// AnimationSystemUtils::ReleaseSubGraph  src: PDB 1.10.155
-extern void AnimationSystemUtils_ReleaseSubGraph(AnimGraphManagerPtr* anim, SubgraphHandle* subgraphs);
-
-// src: PDB 1.10.155
-struct ExtraAnimGraphPreload : BSExtraData, SimpleAnimationGraphManagerHolder {
-    SubGraphHandleArray SubGraphHandleA; // +0x30
-    char pad[0x12C];                     // +0x38
-    bool bTaskCompleted;                 // +0x164
-
-    // ReleaseFurnitureSubgraph  src: PDB 1.10.155
-    void ReleaseFurnitureSubgraph();
-};
-
-void ExtraAnimGraphPreload::ReleaseFurnitureSubgraph()
-{
-    if (bTaskCompleted)
-    {
-        AnimGraphManagerPtr spanimGraphMgr;
-        spanimGraphMgr.pPtr = nullptr;
-
-        if (GetAnimationGraphManagerImpl(&spanimGraphMgr))
-            AnimationSystemUtils_ReleaseSubGraph(&spanimGraphMgr, &SubGraphHandleA.pBuffer[5]);
-
-        BSAnimationGraphManager* manager = spanimGraphMgr.pPtr;
-        if (manager != nullptr)
-        {
-            if (_InterlockedDecrement(&manager->refCount) == 0)
-                manager->DeletingDestructor(1);
-        }
-    }
-}
-}   // namespace ns_ExtraAnimGraphPreload_ReleaseFurnitureSubgraph
-
-// @f4 0x1400c90a0
-namespace ns_ExtraEssentialProtected_SaveGame {
-void BGSSaveGameBuffer_SaveDataEndian(void*, void*, uint32_t, uint32_t, uint32_t);
-
-void ExtraEssentialProtected_SaveGame(char* self, void* arg)
-{
-    BGSSaveGameBuffer_SaveDataEndian(arg, self + 0x18, 1, 1, 0);
-    BGSSaveGameBuffer_SaveDataEndian(arg, self + 0x19, 1, 1, 0);
-}
-}   // namespace ns_ExtraEssentialProtected_SaveGame
-
-// @f4 0x1400c9100
-namespace ns_ExtraEssentialProtected_LoadGame {
-void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
-
-void ExtraEssentialProtected_LoadGame(char* self, void* arg)
-{
-    BGSLoadGameBuffer_LoadDataEndian(arg, self + 0x18, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(arg, self + 0x19, 1, 1);
-}
-}   // namespace ns_ExtraEssentialProtected_LoadGame
-
-// @f4 0x1400c9150
-namespace ns_ExtraInvestedGold_SaveGame {
-void BGSSaveGameBuffer_ExpandBuffer(void*, uint32_t);
-
-struct S {
-    char pad[8];
-    char* data;
-    uint32_t cap;
-    uint32_t pos;
-};
-
-void ExtraInvestedGold_SaveGame(uint32_t* src, S* arr)
-{
-    uint32_t pos = arr->pos;
-    uint32_t v = src[6];
-    uint32_t n = pos + 4;
-    if (n > arr->cap)
-        BGSSaveGameBuffer_ExpandBuffer(arr, n);
-    uint32_t p = arr->pos;
-    char* data = arr->data;
-    *(uint32_t*)(p + data) = v;
-    arr->pos = n;
-}
-}   // namespace ns_ExtraInvestedGold_SaveGame
-
-// @f4 0x1400c91a0
-namespace ns_ExtraInvestedGold_LoadGame {
-void BGSLoadGameBuffer_LoadDataEndian(void* a1, void* a2, uint32_t a3, uint32_t a4);
-
-void ExtraInvestedGold_LoadGame(char* a1, void* a2)
-{
-    BGSLoadGameBuffer_LoadDataEndian(a2, a1 + 0x18, 4, 4);
-}
-}   // namespace ns_ExtraInvestedGold_LoadGame
-
-// @f4 0x1400c9410
-namespace ns_ExtraVoiceType_SaveGame {
-struct ContainerObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* data;
-};
-
-void BGSSaveGameBuffer_SaveFormID_u_int_u_int(void* data, int count, int index);
-
-void ExtraVoiceType_SaveGame(ContainerObject* container, void* data) {
-    BGSSaveGameBuffer_SaveFormID_u_int_u_int(data, *(int*)((uint8_t*)container->data + 0x14), 0);
-}
-}   // namespace ns_ExtraVoiceType_SaveGame
-
-// @f4 0x1400c9430
-namespace ns_ExtraVoiceType_LoadGame {
-uint64_t BGSLoadGameBuffer_LoadFormID(uint64_t, uint64_t);
-uint64_t TESForm_GetFormByNumericID(uint32_t);
-uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
-
-extern unsigned char BGSVoiceType_RTTI_Type_Descriptor[];
-extern unsigned char TESForm_RTTI_Type_Descriptor[];
-
-uint64_t ExtraVoiceType_LoadGame(uint64_t arg1, uint64_t arg2)
-{
-    uint32_t outputValue1;
-    outputValue1 = 0;
-    BGSLoadGameBuffer_LoadFormID(arg2, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value3 = outputValue1;
-    const uint64_t callResult2 = TESForm_GetFormByNumericID(value3);
-    const uint64_t callResult3 = RTDynamicCast(callResult2, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSVoiceType_RTTI_Type_Descriptor), 0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = callResult3;
-    return callResult3;
-}
-}   // namespace ns_ExtraVoiceType_LoadGame
-
-// @f4 0x1400c94c0
-namespace ns_lambda_62d0652d_operator_call {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the given object when present; the owning cell is untouched.
-int lambda_62d0652d_operator_call(void* self, Closable21e* target)
-{
-    if (target != NULL) {
-        target->close();
-    }
-    return 1;
-}
-}   // namespace ns_lambda_62d0652d_operator_call
-
-// @f4 0x1400c94f0
-namespace ns_lambda_62d0652d_helper_func_cdecl {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_62d0652d_helper_func_cdecl(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace ns_lambda_62d0652d_helper_func_cdecl
-
-// @f4 0x1400c9530
-namespace ns_lambda_2cd2a253_operator_call {
-void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void*);
-
-int lambda_2cd2a253_operator_call(void** self)
-{
-    BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self);
-    return true;
-}
-}   // namespace ns_lambda_2cd2a253_operator_call
-
-// @f4 0x1400c9560
-namespace ns_lambda_ce265b39_operator_call {
-void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void*);
-
-int lambda_ce265b39_operator_call(void** self)
-{
-    BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*self);
-    return true;
-}
-}   // namespace ns_lambda_ce265b39_operator_call
-
-// @f4 0x1400c9610
-namespace ns_lambda_ffaf301c_operator_call {
-// src: PC_PDB_2019 0x1400c9610
-
-extern "C" bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const void* handle, void** out);
-extern "C" bool Actor_IsFollowing_Actor(const void* self, const void* other);
-
-struct Handle { void* opaque; };
-struct RefHeader { void** vtable; std::atomic<long> refCount; };
-struct Actor { char pad[0x20]; RefHeader hdr; };
-struct NiPointer { Actor* ptr; };
-struct Closure { Actor* target; };
-
-int lambda_ffaf301c_operator_call(Closure* self, Handle& iter, bool& abRemove)
-{
-        Handle* piter = &iter;
-
-    unsigned int remove = 0;
-    NiPointer spactor;
-    spactor.ptr = (Actor*)remove;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&iter, (void**)&spactor);
-    Actor* a = spactor.ptr;
-    if (a == nullptr || !Actor_IsFollowing_Actor(a, self->target))
-        remove = 1;
-    *((unsigned char*)&abRemove) = (unsigned char)remove;
-    if (a != nullptr)
-    {
-        RefHeader* hdr = &a->hdr;
-        long prev = hdr->refCount.fetch_sub(1) - 1;
-        if ((prev & 0x3ff) == 0) { void** vt=hdr->vtable; ((void(*)(RefHeader*))vt[1])(hdr); }
-    }
-    return 1;
-}
-}   // namespace ns_lambda_ffaf301c_operator_call
-
-// @f4 0x1400c9800
-namespace ns_GetActivateDataFromList_ExtraDataObjects_2 {
-// solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
-
-class TESObjectREFR;
-
-// The engine's pointer handle.  src: PC_PDB_2019
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& o) : m_handle(o.m_handle) {}
-    unsigned int m_handle;
-};
-
-// The typed pointer handle.  src: PC_PDB_2019
-template <class T, class H>
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& o) : m_handle(o.m_handle) {}
-    H m_handle;
-};
-
-// The activate data attached to a reference.  src: PC_PDB_2019
-struct REF_ACTIVATE_DATA
-{
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hActivateRef;   // 0x00
-    float fActivateDelay;   // 0x04
-};
-
-// The reference.  src: PC_PDB_2019
-class TESObjectREFR
-{
-public:
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHandle();
-};
-
-// Finds the activate data for the reference's handle.
-// src: PC_PDB_2019 0x1400c9800
-REF_ACTIVATE_DATA* GetActivateDataFromList(TESObjectREFR* apRef, BSSimpleList<REF_ACTIVATE_DATA*>* apList)
-{
-    if (apRef == NULL)
-        return NULL;
-
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > href = apRef->GetHandle();
-
-    if (apList == NULL)
-        return NULL;
-
-    BSSimpleList<REF_ACTIVATE_DATA*>* node = apList;
-    while (node && (node->m_pkNext || node->m_item))
-    {
-        REF_ACTIVATE_DATA* item = node->m_item;
-        if (item->hActivateRef.m_handle.m_handle == href.m_handle.m_handle)
-            return item;
-        node = node->m_pkNext;
-    }
-    return NULL;
-}
-}   // namespace ns_GetActivateDataFromList_ExtraDataObjects_2
-
-// @f4 0x1400c9900
-namespace ns_lambda_4842ca24_operator_call {
-struct RefCounted
-{
-    void** vtable;
-    long count;
-    uint32_t unk0c;
-    uint32_t unk10;
-};
-
-struct Context
-{
-    void** source;
-    bool* flag;
-};
-
-uint32_t* TESObjectREFR_GetHandle(void* container, uint32_t* key);
-
-int lambda_4842ca24_operator_call(Context* context, RefCounted** refPtr)
-{
-    RefCounted* ref = *refPtr;
-    if (ref != 0)
-    {
-        void** source = context->source;
-        uint32_t expected = ref->unk10;
-        uint32_t key;
-        uint32_t* found = TESObjectREFR_GetHandle(*source, &key);
-        if (expected == *found)
-            goto checked;
-    }
-    *context->flag = false;
-
-checked:
-    RefCounted* released = *refPtr;
-    int result = (*context->flag != 0);
-    if (released != 0)
-    {
-        if (_InterlockedDecrement(&released->count) == 0)
-            ((void (*)(RefCounted*, int))released->vtable[0])(released, 1);
-    }
-    return result;
-}
-}   // namespace ns_lambda_4842ca24_operator_call
-
-// @f4 0x1400c9980
-namespace ns_KeywordComparatorTuple {
-// src: reasoned (a form: id at 0x14)
-struct Form
-{
-    uint8_t  unk00[0x14];
-    uint32_t formID; // 0x14
-};
-
-// Orders forms by descending form id (0 when either is missing).
-int32_t KeywordComparatorTuple_BSTTuple_BGSKeyword_bool_BSTTuple_BGSKeyword_bool(Form* const* a, Form* const* b)
-{
-    int32_t result = 0;
-    if (*b && *a)
-    {
-        uint32_t x = (*b)->formID;
-        uint32_t y = (*a)->formID;
-        if (x > y)
-            return -1;
-        if (x < y)
-            result = 1;
-    }
-    return result;
-}
-}   // namespace ns_KeywordComparatorTuple
-
-// @f4 0x1400c99c0
-namespace ns_KeywordComparator {
-struct Item
-{
-    char pad[0x14];
-    uint32_t key;       // 0x14
-};
-
-int KeywordComparator_BGSKeyword_BSTTuple_BGSKeyword_bool(Item* lhs, Item** rhs)
-{
-    int result = 0;
-    if (*rhs && lhs)
-    {
-        uint32_t a = (*rhs)->key;
-        uint32_t b = lhs->key;
-        if (a > b)
-            return -1;
-        if (a < b)
-            result = 1;
-    }
-    return result;
-}
-}   // namespace ns_KeywordComparator
-
-// @f4 0x1400c9a00
-namespace ns_lambda_16ee2c42_ctor {
-void* lambda_16ee2c42_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_lambda_16ee2c42_ctor
+}   // namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Begin

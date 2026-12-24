@@ -9,8 +9,32 @@
 #include "Setting.h"
 #include <stdlib.h>
 
+// @f4 0x1425c2600
+namespace ns_bnet_impl_detail_FixedString_capacity_32_1 {
+// src: REASONED returns the last byte index, or the observed default for an empty range.
+size_t LastByteIndexOr1F(const unsigned char* const* fields) {
+    const size_t size = fields[2] - fields[0];
+    if (size) {
+        return size - 1;
+    }
+    return 0x1f;
+}
+}   // namespace ns_bnet_impl_detail_FixedString_capacity_32_1
+
+// @f4 0x1425c2620
+namespace ns_bnet_impl_detail_FixedString_capacity_1024_1 {
+// src: REASONED returns the last byte index, or the observed default for an empty range.
+size_t LastByteIndexOr3FF(const unsigned char* const* fields) {
+    const size_t size = fields[2] - fields[0];
+    if (size) {
+        return size - 1;
+    }
+    return 0x3ff;
+}
+}   // namespace ns_bnet_impl_detail_FixedString_capacity_1024_1
+
 // @f4 0x1425c2640
-namespace ns_bnet_impl_detail_FixedString_capacity_BSBNetAccountManager_3 {
+namespace ns_bnet_impl_detail_FixedString_capacity_96_1 {
 // src: REASONED returns the last byte index, or the observed default for an empty range.
 size_t LastByteIndexOr5F(const unsigned char* const* fields) {
     const size_t size = fields[2] - fields[0];
@@ -19,7 +43,7 @@ size_t LastByteIndexOr5F(const unsigned char* const* fields) {
     }
     return 0x5f;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_capacity_BSBNetAccountManager_3
+}   // namespace ns_bnet_impl_detail_FixedString_capacity_96_1
 
 // @f4 0x1425c2660
 namespace ns_bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_capacity {
@@ -53,7 +77,7 @@ int64_t std_vector_int_bnet_impl_StdAllocator_int_capacity(const ObjectWithRange
 }   // namespace ns_std_vector_int_bnet_impl_StdAllocator_int_capacity
 
 // @f4 0x1425c2690
-namespace ns_bnet_impl_FixedVector_cbegin_BSBNetAccountManager {
+namespace ns_bnet_impl_FixedVector_cbegin_LegalDocument {
 struct Entry;
 
 struct EntryBuffer
@@ -64,17 +88,17 @@ struct EntryBuffer
     size_t inlineCount;
     uint8_t inlineStorage[sizeof(void*)];
 
-    Entry* bnet_impl_FixedVector_cbegin_BSBNetAccountManager();
+    Entry* bnet_impl_FixedVector_cbegin_LegalDocument();
 };
 
-Entry* EntryBuffer::bnet_impl_FixedVector_cbegin_BSBNetAccountManager()
+Entry* EntryBuffer::bnet_impl_FixedVector_cbegin_LegalDocument()
 {
     Entry* first = begin;
     if (first == end)
         first = reinterpret_cast<Entry*>(inlineStorage);
     return first;
 }
-}   // namespace ns_bnet_impl_FixedVector_cbegin_BSBNetAccountManager
+}   // namespace ns_bnet_impl_FixedVector_cbegin_LegalDocument
 
 // @f4 0x1425c26a0
 namespace ns_std_vector_cbegin {
@@ -86,8 +110,8 @@ void* std_vector_cbegin(void* src, void* dst)
 }   // namespace ns_std_vector_cbegin
 
 // @f4 0x1425c26b0
-namespace ns_bnet_impl_FixedVector_cend_BSBNetAccountManager {
-uint64_t bnet_impl_FixedVector_cend_BSBNetAccountManager(uint64_t arg1)
+namespace ns_bnet_impl_FixedVector_cend_LegalDocument {
+uint64_t bnet_impl_FixedVector_cend_LegalDocument(uint64_t arg1)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
@@ -97,7 +121,7 @@ uint64_t bnet_impl_FixedVector_cend_BSBNetAccountManager(uint64_t arg1)
     }
     return (((value1 * 0x128) + 0x20) + arg1);
 }
-}   // namespace ns_bnet_impl_FixedVector_cend_BSBNetAccountManager
+}   // namespace ns_bnet_impl_FixedVector_cend_LegalDocument
 
 // @f4 0x1425c26d0
 namespace ns_std_vector_cend {
@@ -162,7 +186,7 @@ void std_vector_int_bnet_impl_StdAllocator_int_clear(Vector* vector)
 }   // namespace ns_std_vector_int_bnet_impl_StdAllocator_int_clear
 
 // @f4 0x1425c2790
-namespace ns_std_allocator_deallocate_BSBNetAccountManager {
+namespace ns_std_allocator_deallocate_lambda_fb41d256 {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -171,17 +195,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_BSBNetAccountManager(void*, void* block)
+void std_allocator_deallocate_lambda_fb41d256(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_std_allocator_deallocate_BSBNetAccountManager
+}   // namespace ns_std_allocator_deallocate_lambda_fb41d256
 
 // @f4 0x1425c27d0
-namespace ns_std_allocator_deallocate_BSBNetAccountManager_2 {
+namespace ns_std_allocator_deallocate_BSEntitlement {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -190,17 +214,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_BSBNetAccountManager_2(void*, void* block)
+void std_allocator_deallocate_BSEntitlement(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_std_allocator_deallocate_BSBNetAccountManager_2
+}   // namespace ns_std_allocator_deallocate_BSEntitlement
 
 // @f4 0x1425c2810
-namespace ns_std_allocator_deallocate_BSBNetAccountManager_3 {
+namespace ns_std_allocator_deallocate_BSBNetAccountManager_BSLegalDocument {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -209,17 +233,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_BSBNetAccountManager_3(void*, void* block)
+void std_allocator_deallocate_BSBNetAccountManager_BSLegalDocument(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_std_allocator_deallocate_BSBNetAccountManager_3
+}   // namespace ns_std_allocator_deallocate_BSBNetAccountManager_BSLegalDocument
 
 // @f4 0x1425c2850
-namespace ns_std_allocator_deallocate_BSBNetAccountManager_4 {
+namespace ns_std_allocator_deallocate_Bind_BSBNetAccountManager {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -228,14 +252,14 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_BSBNetAccountManager_4(void*, void* block)
+void std_allocator_deallocate_Bind_BSBNetAccountManager(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_std_allocator_deallocate_BSBNetAccountManager_4
+}   // namespace ns_std_allocator_deallocate_Bind_BSBNetAccountManager
 
 // @f4 0x1425c28c0
 namespace ns_BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_end {
@@ -262,32 +286,32 @@ extern "C" uint64_t* BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_end
 }   // namespace ns_BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_end
 
 // @f4 0x1425c28f0
-namespace ns_std_vector_end_BSBNetAccountManager {
+namespace ns_std_vector_end_Entitlements {
 struct PointerStruct {
     void* padding;
     void* data;
 };
 
-void* std_vector_end_BSBNetAccountManager(PointerStruct* src, void* dst)
+void* std_vector_end_Entitlements(PointerStruct* src, void* dst)
 {
     *(void**)dst = src->data;
     return dst;
 }
-}   // namespace ns_std_vector_end_BSBNetAccountManager
+}   // namespace ns_std_vector_end_Entitlements
 
 // @f4 0x1425c2900
-namespace ns_bnet_UniquePtr_get_BSBNetAccountManager {
+namespace ns_bnet_UniquePtr_get_LegalDocument {
 struct Object
 {
     uint64_t value; // 0x00
 };
 
 // Returns the 64-bit field at offset 0x0.
-uint64_t bnet_UniquePtr_get_BSBNetAccountManager(const Object* object)
+uint64_t bnet_UniquePtr_get_LegalDocument(const Object* object)
 {
     return object->value;
 }
-}   // namespace ns_bnet_UniquePtr_get_BSBNetAccountManager
+}   // namespace ns_bnet_UniquePtr_get_LegalDocument
 
 // @f4 0x1425c2910
 namespace ns_bnet_UniquePtr_bnet_impl_Vector_bnet_Entitlements_Item_get {
@@ -336,7 +360,7 @@ __int64 bnet_UniquePtr_bnet_User_get(const __int64* value)
 }   // namespace ns_bnet_UniquePtr_bnet_User_get
 
 // @f4 0x1425c2960
-namespace ns_bnet_impl_detail_FixedString_length_BSBNetAccountManager {
+namespace ns_bnet_impl_detail_FixedString_length_32 {
 // The block whose pointer field at offset 0x18 this accessor reads.
 struct OwnedBlockL {
     void* unk00;
@@ -346,14 +370,14 @@ struct OwnedBlockL {
 };
 
 // Returns the pointer stored at offset 0x18 of the block.
-void* bnet_impl_detail_FixedString_length_BSBNetAccountManager(OwnedBlockL* self)
+void* bnet_impl_detail_FixedString_length_32(OwnedBlockL* self)
 {
     return self->unk18;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_length_BSBNetAccountManager
+}   // namespace ns_bnet_impl_detail_FixedString_length_32
 
 // @f4 0x1425c2970
-namespace ns_bnet_impl_detail_FixedString_length_BSBNetAccountManager_2 {
+namespace ns_bnet_impl_detail_FixedString_length_1024 {
 // The block whose pointer field at offset 0x18 this accessor reads.
 struct OwnedBlockM {
     void* unk00;
@@ -363,14 +387,14 @@ struct OwnedBlockM {
 };
 
 // Returns the pointer stored at offset 0x18 of the block.
-void* bnet_impl_detail_FixedString_length_BSBNetAccountManager_2(OwnedBlockM* self)
+void* bnet_impl_detail_FixedString_length_1024(OwnedBlockM* self)
 {
     return self->unk18;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_length_BSBNetAccountManager_2
+}   // namespace ns_bnet_impl_detail_FixedString_length_1024
 
 // @f4 0x1425c2980
-namespace ns_bnet_impl_detail_FixedString_length_BSBNetAccountManager_3 {
+namespace ns_bnet_impl_detail_FixedString_length_96 {
 struct PointerView
 {
     void *field00;
@@ -379,11 +403,11 @@ struct PointerView
     void *value;
 };
 
-void *bnet_impl_detail_FixedString_length_BSBNetAccountManager_3(const PointerView *object)
+void *bnet_impl_detail_FixedString_length_96(const PointerView *object)
 {
     return object->value;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_length_BSBNetAccountManager_3
+}   // namespace ns_bnet_impl_detail_FixedString_length_96
 
 // @f4 0x1425c2990
 namespace ns_bnet_impl_StdAllocator_int_max_size {
@@ -423,7 +447,7 @@ uint64_t std_vector_int_bnet_impl_StdAllocator_int_max_size()
 
 // @f4 0x1425c29d0
 namespace ns_bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_push_back {
-extern "C" void bnet_impl_FixedVector_CopyStaticToDynamic_BSBNetAccountManager(void* self, uint64_t count);
+extern "C" void bnet_impl_FixedVector_CopyStaticToDynamic_int_16(void* self, uint64_t count);
 extern "C" void std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2(void* self, void* value);
 
 struct Cls {
@@ -441,7 +465,7 @@ extern "C" void bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_push_b
     if (self->begin == end) {
         uint64_t next = self->count + 1;
         if (next > 0x10) {
-            bnet_impl_FixedVector_CopyStaticToDynamic_BSBNetAccountManager(self, next);
+            bnet_impl_FixedVector_CopyStaticToDynamic_int_16(self, next);
             std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2(self, value);
             self->count = (reinterpret_cast<uint8_t*>(self->end) - reinterpret_cast<uint8_t*>(self->begin)) >> 2;
             return;
@@ -469,7 +493,7 @@ struct UIntVector {
     void std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager(const uint32_t& value);
 };
 // vector::_Reserve(count).
-void std_vector_int_bnet_impl_StdAllocator_int_Reserve_u_int64(UIntVector* vector, size_t count);
+void std_vector_int_bnet_impl_StdAllocator_int_Reserve(UIntVector* vector, size_t count);
 
 // src: VC11 <vector> - std::vector<uint32_t>::push_back (handles a value that lives inside the vector).
 void UIntVector::std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager(const uint32_t& value)
@@ -479,7 +503,7 @@ void UIntVector::std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccou
         size_t index = &value - first;
         if (last == end)
         {
-            std_vector_int_bnet_impl_StdAllocator_int_Reserve_u_int64(this, 1);
+            std_vector_int_bnet_impl_StdAllocator_int_Reserve(this, 1);
         }
         new (last) uint32_t(first[index]);
         ++last;
@@ -488,7 +512,7 @@ void UIntVector::std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccou
     {
         if (last == end)
         {
-            std_vector_int_bnet_impl_StdAllocator_int_Reserve_u_int64(this, 1);
+            std_vector_int_bnet_impl_StdAllocator_int_Reserve(this, 1);
         }
         new (last) uint32_t(value);
         ++last;
@@ -507,7 +531,7 @@ struct UIntVector {
     void std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2(const uint32_t& value);
 };
 // vector::_Reserve(count).
-void std_vector_int_bnet_impl_StdAllocator_int_Reserve_u_int64(UIntVector* vector, size_t count);
+void std_vector_int_bnet_impl_StdAllocator_int_Reserve(UIntVector* vector, size_t count);
 
 // src: VC11 <vector> - std::vector<uint32_t>::push_back (handles a value that lives inside the vector).
 void UIntVector::std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2(const uint32_t& value)
@@ -517,7 +541,7 @@ void UIntVector::std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccou
         size_t index = &value - first;
         if (last == end)
         {
-            std_vector_int_bnet_impl_StdAllocator_int_Reserve_u_int64(this, 1);
+            std_vector_int_bnet_impl_StdAllocator_int_Reserve(this, 1);
         }
         new (last) uint32_t(first[index]);
         ++last;
@@ -526,7 +550,7 @@ void UIntVector::std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccou
     {
         if (last == end)
         {
-            std_vector_int_bnet_impl_StdAllocator_int_Reserve_u_int64(this, 1);
+            std_vector_int_bnet_impl_StdAllocator_int_Reserve(this, 1);
         }
         new (last) uint32_t(value);
         ++last;
@@ -535,7 +559,7 @@ void UIntVector::std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccou
 }   // namespace ns_std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2
 
 // @f4 0x1425c2b70
-namespace ns_std_vector_int_bnet_impl_StdAllocator_int_reserve_BSBNetAccountManager {
+namespace ns_std_vector_int_bnet_impl_StdAllocator_int_reserve {
 struct IndexVector
 {
     uint32_t* begin;
@@ -545,7 +569,7 @@ struct IndexVector
 
 void std_vector_int_bnet_impl_StdAllocator_int_Reallocate(IndexVector* vector, size_t capacity);
 
-void std_vector_int_bnet_impl_StdAllocator_int_reserve_BSBNetAccountManager(IndexVector* vector, size_t capacity)
+void std_vector_int_bnet_impl_StdAllocator_int_reserve(IndexVector* vector, size_t capacity)
 {
     if (static_cast<size_t>(vector->capacityEnd - vector->begin) < capacity) {
         if (capacity > SIZE_MAX / sizeof(*vector->begin))
@@ -553,7 +577,7 @@ void std_vector_int_bnet_impl_StdAllocator_int_reserve_BSBNetAccountManager(Inde
         std_vector_int_bnet_impl_StdAllocator_int_Reallocate(vector, capacity);
     }
 }
-}   // namespace ns_std_vector_int_bnet_impl_StdAllocator_int_reserve_BSBNetAccountManager
+}   // namespace ns_std_vector_int_bnet_impl_StdAllocator_int_reserve
 
 // @f4 0x1425c2bb0
 namespace ns_bnet_UniquePtr_bnet_ExternalAuthInfo_reset {
@@ -595,72 +619,72 @@ void bnet_UniquePtr_bnet_SteamExternalAuthInfo_reset(CallbackSlot* slot) {
 }   // namespace ns_bnet_UniquePtr_bnet_SteamExternalAuthInfo_reset
 
 // @f4 0x1425c2c30
-namespace ns_bnet_UniquePtr_reset_BSBNetAccountManager {
+namespace ns_bnet_UniquePtr_reset_Callback_FixedVector_LegalDocument {
 // Clears a callback slot: runs the stored callback on the context, then clears the context.
 struct CallbackSlot {
   void* context;
   void (*callback)(void*);
 };
 
-void bnet_UniquePtr_reset_BSBNetAccountManager(CallbackSlot* slot) {
+void bnet_UniquePtr_reset_Callback_FixedVector_LegalDocument(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
     callback(slot->context);
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_BSBNetAccountManager
+}   // namespace ns_bnet_UniquePtr_reset_Callback_FixedVector_LegalDocument
 
 // @f4 0x1425c2c70
-namespace ns_bnet_UniquePtr_reset_BSBNetAccountManager_2 {
+namespace ns_bnet_UniquePtr_reset_Vector_Entitlements_Item_HttpResponseInfo {
 // Clears a callback slot: runs the stored callback on the context, then clears the context.
 struct CallbackSlot {
   void* context;
   void (*callback)(void*);
 };
 
-void bnet_UniquePtr_reset_BSBNetAccountManager_2(CallbackSlot* slot) {
+void bnet_UniquePtr_reset_Vector_Entitlements_Item_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
     callback(slot->context);
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_BSBNetAccountManager_2
+}   // namespace ns_bnet_UniquePtr_reset_Vector_Entitlements_Item_HttpResponseInfo
 
 // @f4 0x1425c2cb0
-namespace ns_bnet_UniquePtr_reset_BSBNetAccountManager_3 {
+namespace ns_bnet_UniquePtr_reset_AccountLinkingResult_HttpResponseInfo {
 // Clears a callback slot: runs the stored callback on the context, then clears the context.
 struct CallbackSlot {
   void* context;
   void (*callback)(void*);
 };
 
-void bnet_UniquePtr_reset_BSBNetAccountManager_3(CallbackSlot* slot) {
+void bnet_UniquePtr_reset_AccountLinkingResult_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
     callback(slot->context);
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_BSBNetAccountManager_3
+}   // namespace ns_bnet_UniquePtr_reset_AccountLinkingResult_HttpResponseInfo
 
 // @f4 0x1425c2cf0
-namespace ns_bnet_UniquePtr_reset_BSBNetAccountManager_4 {
+namespace ns_bnet_UniquePtr_reset_Callback_AccountResult_AccountAuthenticationStatus {
 // Clears a callback slot: runs the stored callback on the context, then clears the context.
 struct CallbackSlot {
   void* context;
   void (*callback)(void*);
 };
 
-void bnet_UniquePtr_reset_BSBNetAccountManager_4(CallbackSlot* slot) {
+void bnet_UniquePtr_reset_Callback_AccountResult_AccountAuthenticationStatus(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
     callback(slot->context);
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_BSBNetAccountManager_4
+}   // namespace ns_bnet_UniquePtr_reset_Callback_AccountResult_AccountAuthenticationStatus
 
 // @f4 0x1425c2d30
 namespace ns_bnet_UniquePtr_bnet_Callback_bool_bnet_HttpResponseInfo_reset {
@@ -680,123 +704,123 @@ void bnet_UniquePtr_bnet_Callback_bool_bnet_HttpResponseInfo_reset(CallbackSlot*
 }   // namespace ns_bnet_UniquePtr_bnet_Callback_bool_bnet_HttpResponseInfo_reset
 
 // @f4 0x1425c2d70
-namespace ns_bnet_UniquePtr_reset_BSBNetAccountManager_5 {
+namespace ns_bnet_UniquePtr_reset_bnet_std_BSBNetAccountManager {
 // Clears a callback slot: runs the stored callback on the context, then clears the context.
 struct CallbackSlot {
   void* context;
   void (*callback)(void*);
 };
 
-void bnet_UniquePtr_reset_BSBNetAccountManager_5(CallbackSlot* slot) {
+void bnet_UniquePtr_reset_bnet_std_BSBNetAccountManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
     callback(slot->context);
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_BSBNetAccountManager_5
+}   // namespace ns_bnet_UniquePtr_reset_bnet_std_BSBNetAccountManager
 
 // @f4 0x1425c2db0
-namespace ns_bnet_UniquePtr_reset_BSBNetAccountManager_6 {
+namespace ns_bnet_UniquePtr_reset_LegalDocument_BSBNetAccountManager {
 // Clears a callback slot: runs the stored callback on the context, then clears the context.
 struct CallbackSlot {
   void* context;
   void (*callback)(void*);
 };
 
-void bnet_UniquePtr_reset_BSBNetAccountManager_6(CallbackSlot* slot) {
+void bnet_UniquePtr_reset_LegalDocument_BSBNetAccountManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
     callback(slot->context);
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_BSBNetAccountManager_6
+}   // namespace ns_bnet_UniquePtr_reset_LegalDocument_BSBNetAccountManager
 
 // @f4 0x1425c2df0
-namespace ns_bnet_UniquePtr_reset_BSBNetAccountManager_7 {
+namespace ns_bnet_UniquePtr_reset_Vector_Entitlements_Item_BSBNetAccountManager {
 // Clears a callback slot: runs the stored callback on the context, then clears the context.
 struct CallbackSlot {
   void* context;
   void (*callback)(void*);
 };
 
-void bnet_UniquePtr_reset_BSBNetAccountManager_7(CallbackSlot* slot) {
+void bnet_UniquePtr_reset_Vector_Entitlements_Item_BSBNetAccountManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
     callback(slot->context);
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_BSBNetAccountManager_7
+}   // namespace ns_bnet_UniquePtr_reset_Vector_Entitlements_Item_BSBNetAccountManager
 
 // @f4 0x1425c2e30
-namespace ns_bnet_UniquePtr_reset_BSBNetAccountManager_8 {
+namespace ns_bnet_UniquePtr_reset_AccountLinkingResult_BSBNetAccountManager {
 // Clears a callback slot: runs the stored callback on the context, then clears the context.
 struct CallbackSlot {
   void* context;
   void (*callback)(void*);
 };
 
-void bnet_UniquePtr_reset_BSBNetAccountManager_8(CallbackSlot* slot) {
+void bnet_UniquePtr_reset_AccountLinkingResult_BSBNetAccountManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
     callback(slot->context);
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_BSBNetAccountManager_8
+}   // namespace ns_bnet_UniquePtr_reset_AccountLinkingResult_BSBNetAccountManager
 
 // @f4 0x1425c2e70
-namespace ns_bnet_UniquePtr_reset_BSBNetAccountManager_9 {
+namespace ns_bnet_UniquePtr_reset_AccountResult_AccountAuthenticationStatus_BSBNetAccountManager {
 // Clears a callback slot: runs the stored callback on the context, then clears the context.
 struct CallbackSlot {
   void* context;
   void (*callback)(void*);
 };
 
-void bnet_UniquePtr_reset_BSBNetAccountManager_9(CallbackSlot* slot) {
+void bnet_UniquePtr_reset_AccountResult_AccountAuthenticationStatus_BSBNetAccountManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
     callback(slot->context);
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_BSBNetAccountManager_9
+}   // namespace ns_bnet_UniquePtr_reset_AccountResult_AccountAuthenticationStatus_BSBNetAccountManager
 
 // @f4 0x1425c2eb0
-namespace ns_bnet_UniquePtr_reset_BSBNetAccountManager_10 {
+namespace ns_bnet_UniquePtr_reset_bool {
 // Clears a callback slot: runs the stored callback on the context, then clears the context.
 struct CallbackSlot {
   void* context;
   void (*callback)(void*);
 };
 
-void bnet_UniquePtr_reset_BSBNetAccountManager_10(CallbackSlot* slot) {
+void bnet_UniquePtr_reset_bool(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
     callback(slot->context);
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_BSBNetAccountManager_10
+}   // namespace ns_bnet_UniquePtr_reset_bool
 
 // @f4 0x1425c2ef0
-namespace ns_bnet_UniquePtr_reset_BSBNetAccountManager_11 {
+namespace ns_bnet_UniquePtr_reset_FixedVector_LegalDocument {
 // Clears a callback slot: runs the stored callback on the context, then clears the context.
 struct CallbackSlot {
   void* context;
   void (*callback)(void*);
 };
 
-void bnet_UniquePtr_reset_BSBNetAccountManager_11(CallbackSlot* slot) {
+void bnet_UniquePtr_reset_FixedVector_LegalDocument(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
     callback(slot->context);
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_BSBNetAccountManager_11
+}   // namespace ns_bnet_UniquePtr_reset_FixedVector_LegalDocument
 
 // @f4 0x1425c2f30
 namespace ns_bnet_UniquePtr_bnet_impl_Vector_bnet_Entitlements_Item_reset {

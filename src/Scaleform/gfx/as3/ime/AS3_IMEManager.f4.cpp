@@ -5,7 +5,7 @@
 // @f4 0x1424197d0
 namespace ns_Scaleform_GFx_ASIMEManager_ctor {
 extern void* Scaleform_GFx_ASIMEManager_vftable[];
-void Scaleform_String_ctor_void(void* subObject);
+void Scaleform_String_ctor_SF_String_2(void* subObject);
 
 namespace Scaleform {
 class RefCountImplCore {
@@ -51,8 +51,8 @@ public:
 ASIMEManager::ASIMEManager()
 {
     *(void***)this = Scaleform_GFx_ASIMEManager_vftable;
-    Scaleform_String_ctor_void(&unk10);
-    Scaleform_String_ctor_void(&unk18);
+    Scaleform_String_ctor_SF_String_2(&unk10);
+    Scaleform_String_ctor_SF_String_2(&unk18);
     unk28 = 0;
     unk30 = 0;
     unk58 = 0;
@@ -1517,7 +1517,7 @@ public:
 
 namespace AS3 {
 // The path of the movie variable ("_global.gfx_ime_candidate_list_state").  src: reasoned
-extern const char string_2646[];
+extern const char str_global_gfx_ime_candidate_list_state[];
 
 // The text input method support of the movies.  src: modding community (Buffout 4 PDB)
 class IMEManager {
@@ -1534,7 +1534,7 @@ bool IMEManager::IsCandidateListLoaded()
 {
     if (movie) {
         Value state;
-        if (!movie->GetVariable(&state, string_2646)) {
+        if (!movie->GetVariable(&state, str_global_gfx_ime_candidate_list_state)) {
             state.SetNumber(0.0);
         }
         return true;
@@ -1547,7 +1547,7 @@ bool IMEManager::IsCandidateListLoaded()
 }   // namespace ns_Scaleform_GFx_AS3_IMEManager_IsCandidateListLoaded
 
 // @f4 0x14241bb30
-namespace ns_Scaleform_GFx_AS3_IMEManager_IsTextFieldFocused_Scaleform_GFx_InteractiveObject {
+namespace ns_Scaleform_GFx_AS3_IMEManager_IsTextFieldFocused_InteractiveObject {
 namespace Scaleform {
 
 class MemoryHeap {
@@ -1702,10 +1702,10 @@ bool IMEManager::IsTextFieldFocused(InteractiveObject* ptf) const {
 
 } // namespace GFx
 } // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_IMEManager_IsTextFieldFocused_Scaleform_GFx_InteractiveObject
+}   // namespace ns_Scaleform_GFx_AS3_IMEManager_IsTextFieldFocused_InteractiveObject
 
 // @f4 0x14241bc10
-namespace ns_Scaleform_GFx_AS3_IMEManager_IsTextFieldFocused_void {
+namespace ns_Scaleform_GFx_AS3_IMEManager_IsTextFieldFocused {
 namespace Scaleform {
 
 typedef size_t UPInt;
@@ -1882,4 +1882,4 @@ bool IMEManager::IsTextFieldFocused() const
 } // namespace AS3
 } // namespace GFx
 } // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_IMEManager_IsTextFieldFocused_void
+}   // namespace ns_Scaleform_GFx_AS3_IMEManager_IsTextFieldFocused

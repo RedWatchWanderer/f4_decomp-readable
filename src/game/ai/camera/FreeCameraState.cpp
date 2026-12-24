@@ -39,13 +39,13 @@ struct FreeCameraPoint2 {
     float y;
 };
 
-extern FreeCameraSetting fTriggerDeadzone_G_2;  // the first setting the free camera overrides
-extern FreeCameraSetting fMovementAxisDeadzone_G_2;  // the second one
+extern FreeCameraSetting fTriggerDeadzone_G;  // the first setting the free camera overrides
+extern FreeCameraSetting fMovementAxisDeadzone_G;  // the second one
 extern float fFreeCameraTriggerDeadzone_G_uValue_str;              // the first setting's free-camera value
 extern float fSavedTriggerDeadzone;              // the saved values, restored when the camera ends
 extern float fSavedMovementDeadzone;
 extern FreeCameraPoint2 BSTPoint2_float_BSTPointDefaultOps_float_ZERO;   // NiPoint2::ZERO
-extern void* BSTSingletonSDMBase_pinstanceS_20;              // the player controls
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;              // the player controls
 
 void SettingHandlerMap_SettingUpdated(FreeCameraSetting* setting);              // reports a changed setting
 void BSInputEnableManager_ForceUserEventEnabled(void* controls, int context, bool enable);  // switches the input context
@@ -62,26 +62,26 @@ struct FreeCameraStateView {
 // two camera settings, resets the state's rotation, and switches to input context 3.
 void Begin(FreeCameraStateView* state)
 {
-    fSavedTriggerDeadzone = fTriggerDeadzone_G_2.value;
-    fTriggerDeadzone_G_2.value = fFreeCameraTriggerDeadzone_G_uValue_str;
-    SettingHandlerMap_SettingUpdated(&fTriggerDeadzone_G_2);
-    fSavedMovementDeadzone = fMovementAxisDeadzone_G_2.value;
-    fMovementAxisDeadzone_G_2.value = 0.0f;
-    SettingHandlerMap_SettingUpdated(&fMovementAxisDeadzone_G_2);
+    fSavedTriggerDeadzone = fTriggerDeadzone_G.value;
+    fTriggerDeadzone_G.value = fFreeCameraTriggerDeadzone_G_uValue_str;
+    SettingHandlerMap_SettingUpdated(&fTriggerDeadzone_G);
+    fSavedMovementDeadzone = fMovementAxisDeadzone_G.value;
+    fMovementAxisDeadzone_G.value = 0.0f;
+    SettingHandlerMap_SettingUpdated(&fMovementAxisDeadzone_G);
     state->unk54 = 0;
     state->rotation.x = BSTPoint2_float_BSTPointDefaultOps_float_ZERO.x;
     state->rotation.y = BSTPoint2_float_BSTPointDefaultOps_float_ZERO.y;
-    BSInputEnableManager_ForceUserEventEnabled(BSTSingletonSDMBase_pinstanceS_20, 3, true);
+    BSInputEnableManager_ForceUserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 3, true);
 }
 }   // namespace ns_FreeCameraState_Begin
 
 // @f4 0x141245370
 namespace ns_FreeCameraState_End {
-extern unsigned char fMovementAxisDeadzone_G_2[];
+extern unsigned char fMovementAxisDeadzone_G[];
 extern float fMovementAxisDeadzone_G_uValue_str;
-extern unsigned char fTriggerDeadzone_G_2[];
+extern unsigned char fTriggerDeadzone_G[];
 extern float fTriggerDeadzone_G_uValue_str;
-extern void* BSTSingletonSDMBase_pinstanceS_20;
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern float fSavedTriggerDeadzone;
 extern float fSavedMovementDeadzone;
 
@@ -91,10 +91,10 @@ void SettingHandlerMap_SettingUpdated(void*);
 void FreeCameraState_End()
 {
     fTriggerDeadzone_G_uValue_str = fSavedTriggerDeadzone;
-    SettingHandlerMap_SettingUpdated(fTriggerDeadzone_G_2);
+    SettingHandlerMap_SettingUpdated(fTriggerDeadzone_G);
     fMovementAxisDeadzone_G_uValue_str = fSavedMovementDeadzone;
-    SettingHandlerMap_SettingUpdated(fMovementAxisDeadzone_G_2);
-    BSInputEnableManager_ClearForcedState(BSTSingletonSDMBase_pinstanceS_20);
+    SettingHandlerMap_SettingUpdated(fMovementAxisDeadzone_G);
+    BSInputEnableManager_ClearForcedState(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager);
 }
 }   // namespace ns_FreeCameraState_End
 
@@ -192,7 +192,7 @@ struct GlobalState
     uint8_t flag;
 };
 
-extern GlobalState* BSTSingletonSDMBase_pinstanceS_6;
+extern GlobalState* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern uint8_t bUseDebugGamepad_uValue_str;
 extern uint32_t UserEvents_QRun_local_static_guard;
 extern uint64_t UserEvents_QRun_RunStr;
@@ -201,7 +201,7 @@ extern uint64_t strCameraZDown;
 extern uint64_t strWorldZUp;
 extern uint64_t strWorldZDown;
 extern uint64_t strLockToZPlane;
-extern const char string_469[];
+extern const char str_Run[];
 extern uint8_t atexit_UserEvents_QRun_RunStr[];
 
 void BSFixedString_ctor_char(uint64_t* storage, const char* text);
@@ -230,7 +230,7 @@ struct Object
 
 bool FreeCameraState_ShouldHandleEvent(void* unused, Object* object)
 {
-    if (BSTSingletonSDMBase_pinstanceS_6->flag != 0 && bUseDebugGamepad_uValue_str != 0 && object->flags == 1)
+    if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->flag != 0 && bUseDebugGamepad_uValue_str != 0 && object->flags == 1)
         return true;
 
     ResultObject* result = object->vtable->unk10(object);
@@ -239,7 +239,7 @@ bool FreeCameraState_ShouldHandleEvent(void* unused, Object* object)
     if ((flags & 1) == 0)
     {
         UserEvents_QRun_local_static_guard = flags | 1;
-        BSFixedString_ctor_char(&UserEvents_QRun_RunStr, string_469);
+        BSFixedString_ctor_char(&UserEvents_QRun_RunStr, str_Run);
         atexit_atonexit(atexit_UserEvents_QRun_RunStr);
     }
 
@@ -263,7 +263,7 @@ public:
     bool useGamepadForFreeCamera;
 };
 
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 class ThumbstickEvent {
 private:
@@ -305,7 +305,7 @@ private:
 
 // src: PC_PDB_2019 0x141245870
 void FreeCameraState::HandleEvent(const ThumbstickEvent* event) {
-    if (BSTSingletonSDMBase_pinstanceS_6->useGamepadForFreeCamera) {
+    if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->useGamepadForFreeCamera) {
         switch (event->thumbstick) {
         case ThumbstickEvent::kLeft:
             moveInput = NiPoint2(event->x, event->y);
@@ -388,7 +388,7 @@ extern "C" void FreeCameraState_SaveGame(Src* src, Dst* dst)
 
 // @f4 0x141245a00
 namespace ns_FreeCameraState_LoadGame {
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_6;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 // src: PDB 1.10.155 - BSTPoint2<float, BSTPointDefaultOps<float> >
 struct BSTPoint2Float
@@ -423,7 +423,7 @@ void FreeCameraState::LoadGame(void* apLoadGameBuffer)
     char tempData;
     bool* pLastData;
 
-    if (!PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_6, 3))
+    if (!PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 3))
     {
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->Translation, sizeof(this->Translation), sizeof(float));
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->Rotation, 8, 4);
@@ -526,7 +526,7 @@ class BSTPoint2 : public BSTPoint2Base<T>, private Ops
 };
 
 // NiPoint3::ZERO (src: PDB 1.10.155), not named in the shared map
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 // BSTPoint2<float, BSTPointDefaultOps<float> >::ZERO (src: PDB 1.10.155), the one instance this unit reads, not named
 // in the shared map
 extern const BSTPoint2<float, BSTPointDefaultOps<float> > BSTPoint2_float_BSTPointDefaultOps_float_ZERO;
@@ -579,7 +579,7 @@ void FreeCameraState::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     if (apLoadGameBuffer->GetRevertOnly())
     {
-        Translation = NiPoint3_ZERO_2;
+        Translation = NiPoint3_ZERO;
         Rotation = BSTPoint2_float_BSTPointDefaultOps_float_ZERO;
         UpDown = BSTPoint2_float_BSTPointDefaultOps_float_ZERO;
         iWorldZDirection = 0;

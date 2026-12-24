@@ -141,7 +141,7 @@ public:
     ChunkID GetTESChunk();                                      // type of the current chunk
     bool NextChunk();
     void TESFile_GetChunkData_char(char* buffer);                             // reads the chunk as a string
-    bool TESFile_GetChunkData_void_u_int(void* buffer, uint32_t size);             // reads the current chunk
+    bool TESFile_GetChunkData_uint(void* buffer, uint32_t size);             // reads the current chunk
     template <class T> bool GetChunkDataStructStream(T& data);
 
     uint8_t pad000[0x2b0];
@@ -158,18 +158,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size_t size, size_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -298,9 +298,9 @@ bool BGSDualCastData::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->TESFile_GetChunkData_void_u_int(editorID, file->m_chunkSize);
+            file->TESFile_GetChunkData_uint(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -430,23 +430,23 @@ void BGSDualCastData_InitItemImpl(BGSDualCastData* apThis)
 }   // namespace ns_BGSDualCastData_InitItemImpl
 
 // @f4 0x14006ba40
-namespace ns_lambda_470534c6_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_BGSDualCastData_lambda_470534c6_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_470534c6_operator_call(const uint32_t& key, void* const& item)
+bool BGSDualCastData_lambda_470534c6_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_470534c6_operator_call
+}   // namespace ns_BGSDualCastData_lambda_470534c6_operator_call
 
 // @f4 0x14006bab0
-namespace ns_lambda_9ee78ffb_operator_call {
+namespace ns_BGSDualCastData_lambda_9ee78ffb_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -454,26 +454,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9ee78ffb_operator_call(void* context, ManagedObject* const& object)
+bool BGSDualCastData_lambda_9ee78ffb_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_9ee78ffb_operator_call
+}   // namespace ns_BGSDualCastData_lambda_9ee78ffb_operator_call
 
 // @f4 0x14006bb00
-namespace ns_lambda_9ee78ffb_helper_func_cdecl {
+namespace ns_BGSDualCastData_lambda_9ee78ffb_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -481,29 +481,29 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9ee78ffb_helper_func_cdecl(ManagedObject* const& object)
+bool BGSDualCastData_lambda_9ee78ffb_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_9ee78ffb_helper_func_cdecl
+}   // namespace ns_BGSDualCastData_lambda_9ee78ffb_helper_func_cdecl
 
 // @f4 0x14006bb60
 namespace ns_TESFile_GetChunkDataStructStream_BGSDualCastDataDEF {
 extern "C" {
     void BSStreamer_ScrapAllocator_Allocate(void*);
-    uint8_t TESFile_GetChunkData_void_u_int(void*, void*, uint32_t);
+    uint8_t TESFile_GetChunkData_uint(void*, void*, uint32_t);
     void BGSDualCastDataDEF_LoadFrom(void*, void*);
     void BSStreamer_ScrapAllocator_Free(void*);
 }
@@ -524,7 +524,7 @@ uint8_t TESFile_GetChunkDataStructStream_BGSDualCastDataDEF(void* self, void* ar
     uint16_t w = *(uint16_t*)((char*)self + 0x2b0);
     loc.f10 = loc.f0;
     loc.f18 = w;
-    uint8_t r = TESFile_GetChunkData_void_u_int(self, loc.f0, loc.f8);
+    uint8_t r = TESFile_GetChunkData_uint(self, loc.f0, loc.f8);
     if (r)
         BGSDualCastDataDEF_LoadFrom(arg, &loc);
     BSStreamer_ScrapAllocator_Free(&loc);
@@ -535,7 +535,7 @@ uint8_t TESFile_GetChunkDataStructStream_BGSDualCastDataDEF(void* self, void* ar
 // @f4 0x14006bcd0
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSArtObject_DEFINED")
-namespace ns_TESForm_InitItemTT_BGSArtObject_u_int_TESForm {
+namespace ns_TESForm_InitItemTT_BGSArtObject {
 class TESFile;
 #ifndef F4_FORM_REFERENCE_BASE_DEFINED
 #define F4_FORM_REFERENCE_BASE_DEFINED
@@ -555,7 +555,7 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSArtObject_u_int_TESForm(FormReference<BGSArtObject>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSArtObject(FormReference<BGSArtObject>& reference, uint32_t& id, TESForm* owner)
 {
     bool resolved = true;
     id = reference.id;
@@ -567,14 +567,14 @@ bool TESForm_InitItemTT_BGSArtObject_u_int_TESForm(FormReference<BGSArtObject>& 
     }
     return resolved;
 }
-}   // namespace ns_TESForm_InitItemTT_BGSArtObject_u_int_TESForm
+}   // namespace ns_TESForm_InitItemTT_BGSArtObject
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSArtObject_DEFINED")
 
 // @f4 0x14006bd50
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSExplosion_DEFINED")
-namespace ns_TESForm_InitItemTT_BGSExplosion_u_int_TESForm {
+namespace ns_TESForm_InitItemTT_BGSExplosion {
 class TESFile;
 #ifndef F4_FORM_REFERENCE_BASE_DEFINED
 #define F4_FORM_REFERENCE_BASE_DEFINED
@@ -594,7 +594,7 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSExplosion_u_int_TESForm(FormReference<BGSExplosion>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSExplosion(FormReference<BGSExplosion>& reference, uint32_t& id, TESForm* owner)
 {
     bool resolved = true;
     id = reference.id;
@@ -606,14 +606,14 @@ bool TESForm_InitItemTT_BGSExplosion_u_int_TESForm(FormReference<BGSExplosion>& 
     }
     return resolved;
 }
-}   // namespace ns_TESForm_InitItemTT_BGSExplosion_u_int_TESForm
+}   // namespace ns_TESForm_InitItemTT_BGSExplosion
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSExplosion_DEFINED")
 
 // @f4 0x14006bdd0
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSImpactDataSet_DEFINED")
-namespace ns_TESForm_InitItemTT_BGSImpactDataSet_u_int_TESForm {
+namespace ns_TESForm_InitItemTT_BGSImpactDataSet {
 class TESFile;
 #ifndef F4_FORM_REFERENCE_BASE_DEFINED
 #define F4_FORM_REFERENCE_BASE_DEFINED
@@ -633,7 +633,7 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSImpactDataSet_u_int_TESForm(FormReference<BGSImpactDataSet>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSImpactDataSet(FormReference<BGSImpactDataSet>& reference, uint32_t& id, TESForm* owner)
 {
     bool resolved = true;
     id = reference.id;
@@ -645,14 +645,14 @@ bool TESForm_InitItemTT_BGSImpactDataSet_u_int_TESForm(FormReference<BGSImpactDa
     }
     return resolved;
 }
-}   // namespace ns_TESForm_InitItemTT_BGSImpactDataSet_u_int_TESForm
+}   // namespace ns_TESForm_InitItemTT_BGSImpactDataSet
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSImpactDataSet_DEFINED")
 
 // @f4 0x14006be50
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSProjectile_DEFINED")
-namespace ns_TESForm_InitItemTT_BGSProjectile_u_int_TESForm {
+namespace ns_TESForm_InitItemTT_BGSProjectile {
 class TESFile;
 #ifndef F4_FORM_REFERENCE_BASE_DEFINED
 #define F4_FORM_REFERENCE_BASE_DEFINED
@@ -672,7 +672,7 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSProjectile_u_int_TESForm(FormReference<BGSProjectile>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSProjectile(FormReference<BGSProjectile>& reference, uint32_t& id, TESForm* owner)
 {
     bool resolved = true;
     id = reference.id;
@@ -684,14 +684,14 @@ bool TESForm_InitItemTT_BGSProjectile_u_int_TESForm(FormReference<BGSProjectile>
     }
     return resolved;
 }
-}   // namespace ns_TESForm_InitItemTT_BGSProjectile_u_int_TESForm
+}   // namespace ns_TESForm_InitItemTT_BGSProjectile
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSProjectile_DEFINED")
 
 // @f4 0x14006bed0
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_TESEffectShader_DEFINED")
-namespace ns_TESForm_InitItemTT_TESEffectShader_u_int_TESForm {
+namespace ns_TESForm_InitItemTT_TESEffectShader {
 class TESFile;
 #ifndef F4_FORM_REFERENCE_BASE_DEFINED
 #define F4_FORM_REFERENCE_BASE_DEFINED
@@ -711,7 +711,7 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_TESEffectShader_u_int_TESForm(FormReference<TESEffectShader>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_TESEffectShader(FormReference<TESEffectShader>& reference, uint32_t& id, TESForm* owner)
 {
     bool resolved = true;
     id = reference.id;
@@ -723,7 +723,7 @@ bool TESForm_InitItemTT_TESEffectShader_u_int_TESForm(FormReference<TESEffectSha
     }
     return resolved;
 }
-}   // namespace ns_TESForm_InitItemTT_TESEffectShader_u_int_TESForm
+}   // namespace ns_TESForm_InitItemTT_TESEffectShader
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_TESEffectShader_DEFINED")
 

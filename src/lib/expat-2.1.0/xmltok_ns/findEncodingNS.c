@@ -77,8 +77,8 @@ struct encoding {
 };
 
 extern const ENCODING *const expat_encodingTableNS[];
-int streqci_2(const char *s1, const char *s2); /* streqci */
-int getEncodingIndex_2(const char *name); /* getEncodingIndex */
+int streqci(const char *s1, const char *s2); /* streqci */
+int getEncodingIndex(const char *name); /* getEncodingIndex */
 extern const char str_UTF_16[]; /* KW_UTF_16 */
 enum { UNKNOWN_ENC = -1, ENCODING_MAX = 128 };
 /* src: Expat 2.1.0 xmltok_ns.c */
@@ -92,9 +92,9 @@ findEncodingNS(const ENCODING *enc, const char *ptr, const char *end)
   if (ptr != end)
     return 0;
   *p = 0;
-  if (streqci_2(buf, str_UTF_16) && enc->minBytesPerChar == 2)
+  if (streqci(buf, str_UTF_16) && enc->minBytesPerChar == 2)
     return enc;
-  i = getEncodingIndex_2(buf);
+  i = getEncodingIndex(buf);
   if (i == UNKNOWN_ENC)
     return 0;
   return expat_encodingTableNS[i];

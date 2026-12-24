@@ -8,8 +8,8 @@
 #include <cmath>
 
 // @f4 0x141cd9200
-namespace ns_BSProceduralGeometry_BendableSpline_CreateInstance_BSProceduralGeometry {
-extern __declspec(thread) int etMemContextS_2;
+namespace ns_BSProceduralGeometry_BendableSpline_CreateInstance {
+extern __declspec(thread) int etMemContextS;
 
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
@@ -28,8 +28,8 @@ extern "C" void BSTArrayHeapAllocator_dtor(void*);
 extern "C" void BSScrapArrayAllocator_Deallocate(void*);
 extern "C" void BSProceduralGeometry_BendableSpline_GetMidpoint(const GenerationParams&, NiPoint3&);
 extern "C" void BSBezierCurve_ctor(void*);
-extern "C" void BSBezierCurve_GenerateCurve_BSScrapArray_NiPoint3_u_int(void*, void*, uint32_t);
-extern "C" void BSProceduralGeometry_BendableSpline_CreateInstance_BSProceduralGeometry_2(void*, const GenerationParams&, const void*, void*, bool, bool);
+extern "C" void BSBezierCurve_GenerateCurve_BSScrapArray(void*, void*, uint32_t);
+extern "C" void BSProceduralGeometry_BendableSpline_CreateInstance_BSBezierCurve(void*, const GenerationParams&, const void*, void*, bool, bool);
 
 struct Functor
 {
@@ -49,11 +49,11 @@ struct BSBezierCurve
 struct TlsGuard
 {
     int old;
-    TlsGuard(int value) : old(etMemContextS_2) { etMemContextS_2 = value; }
-    ~TlsGuard() { etMemContextS_2 = old; }
+    TlsGuard(int value) : old(etMemContextS) { etMemContextS = value; }
+    ~TlsGuard() { etMemContextS = old; }
 };
 
-void BSProceduralGeometry_BendableSpline_CreateInstance_BSProceduralGeometry(void* apParent, const GenerationParams& arParams, void* apTextureSet,
+void BSProceduralGeometry_BendableSpline_CreateInstance(void* apParent, const GenerationParams& arParams, void* apTextureSet,
                    bool aGeneratePositionData, bool aForceAnimatedSpline)
 {
     TlsGuard guard(0x2d);
@@ -121,8 +121,8 @@ void BSProceduralGeometry_BendableSpline_CreateInstance_BSProceduralGeometry(voi
         }
     }
 
-    BSBezierCurve_GenerateCurve_BSScrapArray_NiPoint3_u_int(&curve, &controlPoints, 0x30);
-    BSProceduralGeometry_BendableSpline_CreateInstance_BSProceduralGeometry_2(apParent, arParams, &curve, apTextureSet, aGeneratePositionData, aForceAnimatedSpline);
+    BSBezierCurve_GenerateCurve_BSScrapArray(&curve, &controlPoints, 0x30);
+    BSProceduralGeometry_BendableSpline_CreateInstance_BSBezierCurve(apParent, arParams, &curve, apTextureSet, aGeneratePositionData, aForceAnimatedSpline);
 
     if (controlPoints.data != 0)
     {
@@ -147,7 +147,7 @@ void BSProceduralGeometry_BendableSpline_CreateInstance_BSProceduralGeometry(voi
     BSTArrayBase_dtor(&curve.PointsA.size);
     BSTArrayHeapAllocator_dtor(&curve.PointsA);
 }
-}   // namespace ns_BSProceduralGeometry_BendableSpline_CreateInstance_BSProceduralGeometry
+}   // namespace ns_BSProceduralGeometry_BendableSpline_CreateInstance
 
 // @f4 0x141cda910
 namespace ns_BSProceduralGeometry_BendableSpline_GetMidpoint {
@@ -224,7 +224,7 @@ void GetMidpoint(const GenerationParams& arParams, NiPoint3& arMidpoint)
 }   // namespace ns_BSProceduralGeometry_BendableSpline_GetMidpoint
 
 // @f4 0x141cdae20
-namespace ns_BSProceduralGeometry_Lightning_operator_eq_BSProceduralGeometry_2 {
+namespace ns_BSProceduralGeometry_Lightning_operator_eq_ProcessParams {
 struct Params
 {
     float v0;                           // 0x00
@@ -236,15 +236,15 @@ struct Params
     uint8_t flag0;                      // 0x18
     uint8_t flag1;                      // 0x19
 
-    bool BSProceduralGeometry_Lightning_operator_eq_BSProceduralGeometry_2(const Params& o) const;
+    bool BSProceduralGeometry_Lightning_operator_eq_ProcessParams(const Params& o) const;
 };
 
-bool Params::BSProceduralGeometry_Lightning_operator_eq_BSProceduralGeometry_2(const Params& o) const
+bool Params::BSProceduralGeometry_Lightning_operator_eq_ProcessParams(const Params& o) const
 {
     return v0 == o.v0 && v1 == o.v1 && v2 == o.v2 && v3 == o.v3 && v4 == o.v4
         && flag0 == o.flag0 && flag1 == o.flag1;
 }
-}   // namespace ns_BSProceduralGeometry_Lightning_operator_eq_BSProceduralGeometry_2
+}   // namespace ns_BSProceduralGeometry_Lightning_operator_eq_ProcessParams
 
 // @f4 0x141cdc830
 namespace ns_BSProceduralGeometry_Lightning_OffsetHelper {

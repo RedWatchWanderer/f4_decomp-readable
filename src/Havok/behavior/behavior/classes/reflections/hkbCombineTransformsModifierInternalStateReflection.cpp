@@ -83,13 +83,13 @@ void* hkbCombineTransformsModifierInternalState_dtor(Object* apArg1)
 }   // namespace ns_hkbCombineTransformsModifierInternalState_dtor
 
 // @f4 0x141de0db0
-namespace ns_hkbCombineTransformsModifierInternalState_operator_new_u_int64_void {
+namespace ns_hkbCombineTransformsModifierInternalState_operator_new {
 // src: PC_PDB_2019 0x141de0db0  static void* hkbCombineTransformsModifierInternalState::operator new(unsigned __int64, void* p)
-void* hkbCombineTransformsModifierInternalState_operator_new_u_int64_void(unsigned __int64 size, void* p)
+void* hkbCombineTransformsModifierInternalState_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbCombineTransformsModifierInternalState_operator_new_u_int64_void
+}   // namespace ns_hkbCombineTransformsModifierInternalState_operator_new
 
 // @f4 0x141de0dc0
 namespace ns_hkbCombineTransformsModifierInternalState_operator_delete {

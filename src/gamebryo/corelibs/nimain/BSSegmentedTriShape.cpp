@@ -1,6 +1,8 @@
 // Functions of gamebryo/corelibs/nimain/BSSegmentedTriShape in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include <stdint.h>
+#include <xmmintrin.h>
 
 // @f4 0x141bc5080
 namespace ns_BSSegmentedTriShape_CopyMembers {
@@ -105,7 +107,7 @@ void BSSegmentedTriShape_IsEqual(void)
 namespace ns_BSSegmentedTriShape_CreateObject {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
@@ -117,18 +119,18 @@ public:
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
 
 // base class: ctor at 0x141bca4a0
-class BSTriShape_NiTriShape_ctor_void
+class BSTriShape_NiTriShape_ctor
 {
 public:
-    BSTriShape_NiTriShape_ctor_void() throw();
-    virtual ~BSTriShape_NiTriShape_ctor_void() throw();
+    BSTriShape_NiTriShape_ctor() throw();
+    virtual ~BSTriShape_NiTriShape_ctor() throw();
 
     static void* operator new(size_t size) throw()
     {
@@ -141,20 +143,20 @@ public:
 };
 
 // segment data member: ctor at 0x141b9c4b0
-struct Segments_BSGeometrySegmentData_ctor_void
+struct Segments_BSGeometrySegmentData_ctor
 {
-    Segments_BSGeometrySegmentData_ctor_void() throw();
+    Segments_BSGeometrySegmentData_ctor() throw();
 
     char data[0x40];
 };
 
 // src: RTTI
-class BSSegmentedTriShape : public BSTriShape_NiTriShape_ctor_void
+class BSSegmentedTriShape : public BSTriShape_NiTriShape_ctor
 {
 public:
     virtual ~BSSegmentedTriShape() throw();
 
-    Segments_BSGeometrySegmentData_ctor_void segments;    // 0x150
+    Segments_BSGeometrySegmentData_ctor segments;    // 0x150
 };
 
 BSSegmentedTriShape* BSSegmentedTriShape_CreateObject()
@@ -190,7 +192,7 @@ void BSSegmentedTriShape_dtor(Object* apThis)
 }   // namespace ns_BSSegmentedTriShape_dtor
 
 // @f4 0x141bc5390
-namespace ns_BSSegmentedTriShape_ctor_void {
+namespace ns_BSSegmentedTriShape_ctor {
 struct Member150
 {
 	char data[0x8];
@@ -202,18 +204,18 @@ struct Object
 	char pad08[0x148];
 	Member150 k150;
 };
-void NiTriShape_ctor_void(Object* apThis);
+void NiTriShape_ctor(Object* apThis);
 extern void* BSSegmentedTriShape_vftable[];
-void BSGeometrySegmentData_ctor_void(void* apThis);
+void BSGeometrySegmentData_ctor(void* apThis);
 
 Object* BSSegmentedTriShape_ctor(Object* apThis)
 {
-	NiTriShape_ctor_void(apThis);
+	NiTriShape_ctor(apThis);
 	apThis->pVtable = BSSegmentedTriShape_vftable;
-	BSGeometrySegmentData_ctor_void(&apThis->k150);
+	BSGeometrySegmentData_ctor(&apThis->k150);
 	return apThis;
 }
-}   // namespace ns_BSSegmentedTriShape_ctor_void
+}   // namespace ns_BSSegmentedTriShape_ctor
 
 // @f4 0x141bc5400
 namespace ns_BSSegmentedTriShape_scalar_deleting_dtor {
@@ -354,3 +356,17 @@ BSSegmentedTriShape* BSSegmentedTriShape_IsSegmentedTriShape(BSSegmentedTriShape
     return self;
 }
 }   // namespace ns_BSSegmentedTriShape_IsSegmentedTriShape
+
+// @f4 0x142aef680
+namespace ns_init_BSSegmentedTriShape_ms_RTTI {
+struct NiRTTI;
+
+extern NiRTTI BSSegmentedTriShape_ms_RTTI;
+extern const NiRTTI NiTriShape_ms_RTTI;
+NiRTTI* NiRTTI_ctor(NiRTTI* type, const char* name, const NiRTTI* baseType);
+
+NiRTTI* init_BSSegmentedTriShape_ms_RTTI()
+{
+    return NiRTTI_ctor(&BSSegmentedTriShape_ms_RTTI, "BSSegmentedTriShape", &NiTriShape_ms_RTTI);
+}
+}   // namespace ns_init_BSSegmentedTriShape_ms_RTTI

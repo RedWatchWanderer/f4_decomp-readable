@@ -42,7 +42,7 @@ class hkGeometryUtility {
 extern const float real_3c23d70a;
 bool getIsBoxGeometry(const hkArray<hkVector4f> &, hkVector4f &, hkTransformf &, float);
 static void makeOBBUsingAxes_hkGeometryUtility(const char *, int, int, hkVector4f *, const hkMatrix3f *, hkVector4f *);
-void getMeanAndCovariance_hkGeometryUtility(const char *, int, int, hkMatrix3f &, hkVector4f &, bool);
+void getMeanAndCovariance(const char *, int, int, hkMatrix3f &, hkVector4f &, bool);
 hkSimdFloat32 doSteepestDescent(const void *, int, int, const hkMatrix3f &, hkMatrix3f &, int);
 
 // src: PC_PDB_2019 0x14169e780
@@ -75,7 +75,7 @@ void hkGeometryUtility::calcObb(const hkStridedVertices &stridedVertsIn, hkVecto
         hkMatrix3f cov;
         hkVector4f mu;
 
-        getMeanAndCovariance_hkGeometryUtility(vertices, count, sizeof(hkVector4f), cov, mu, false);
+        getMeanAndCovariance(vertices, count, sizeof(hkVector4f), cov, mu, false);
         getAxesFromCovariance(cov, axesCov.getColumn<0>(), axesCov.getColumn<1>(), axesCov.getColumn<2>());
     }
     makeOBBUsingAxes_hkGeometryUtility(vertices, count, sizeof(hkVector4f), &halfExtentsCov, &axesCov, &positionCov);

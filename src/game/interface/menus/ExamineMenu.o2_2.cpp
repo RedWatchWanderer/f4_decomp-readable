@@ -46,7 +46,7 @@ class BGSInventoryInterface {
 public:
   const BGSInventoryItem *RequestInventoryItem(const unsigned &) const;
 };
-extern BGSInventoryInterface *BSTSingletonSDMBase_pinstanceS_49;
+extern BGSInventoryInterface *BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 class BSTSmallArrayHeapAllocatorCore {
 public:
   unsigned capacity : 31, local : 1;
@@ -244,7 +244,7 @@ struct SelectStack {
 };
 
 inline void VisitInventoryStacks(SelectStack &visitStack) {
-  const BGSInventoryItem *current = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(visitStack.entry.hInvHandle);
+  const BGSInventoryItem *current = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(visitStack.entry.hInvHandle);
   if (current) {
     visitStack.entryIndex = 0;
     unsigned stackIndex = 0;
@@ -265,7 +265,7 @@ void ExamineMenu::ScrapCurrentItem(unsigned aItemIndex) throw() {
                                     BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount>(),
                                     scrap.count, 0, 0, 0);
   InventoryUserUIInterfaceEntry &entry = InvInterface.GetEntry(aItemIndex);
-  const BGSInventoryItem *item = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(entry.hInvHandle);
+  const BGSInventoryItem *item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry.hInvHandle);
   unsigned uistackToUse = entry.usStackIndexA.data()[0];
   SelectStack visitStack(entry, uistackToUse);
   VisitInventoryStacks(visitStack);
@@ -274,7 +274,7 @@ void ExamineMenu::ScrapCurrentItem(unsigned aItemIndex) throw() {
   UpdateOptimizedAutoBuildInv();
   methods->UpdateItemList(this, false);
   Workshop::SendItemScrappedEvent();
-  if (!BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(InvInterface.GetEntry(GetSelectedIndex()).hInvHandle))
+  if (!BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(InvInterface.GetEntry(GetSelectedIndex()).hInvHandle))
     bQueueHide = true;
   methods->CreateModdedInventoryItem(this);
   methods->ShowCurrent3D(this);

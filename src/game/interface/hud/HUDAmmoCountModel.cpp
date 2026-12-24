@@ -10,7 +10,7 @@
 #include <atomic>
 
 // @f4 0x140a19b50
-namespace ns_lambda_3917b636_operator_call_HUDAmmoCountModel {
+namespace ns_HUDAmmoCountModel_lambda_3917b636_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -24,24 +24,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_operator_call_HUDAmmoCountModel(const RegistryKey* key, RegistryItem* const& item)
+bool HUDAmmoCountModel_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_HUDAmmoCountModel
+}   // namespace ns_HUDAmmoCountModel_lambda_3917b636_operator_call
 
 // @f4 0x140a19ba0
-namespace ns_lambda_4b841932_operator_call_HUDAmmoCountModel {
+namespace ns_HUDAmmoCountModel_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -53,24 +53,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_HUDAmmoCountModel(void* context, Entry** item)
+bool HUDAmmoCountModel_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_HUDAmmoCountModel
+}   // namespace ns_HUDAmmoCountModel_lambda_4b841932_operator_call
 
 // @f4 0x140a19bf0
 namespace ns_HUDAmmoCountModel_UpdateHUDModel {
@@ -84,35 +84,35 @@ void HUDAmmoCountModel_UpdateHUDModel(void)
 }   // namespace ns_HUDAmmoCountModel_UpdateHUDModel
 
 // @f4 0x140a19ee0
-namespace ns_lambda_8b77dad9_operator_call {
+namespace ns_HUDAmmoCountModel_lambda_8b77dad9_operator_call {
 class VisitedItem;
 
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(VisitedItem* item);  // handles one item
 
 // src: reasoned name (one instance of a visitor template). Hands the item to its handler and asks for the next.
-uint32_t lambda_8b77dad9_operator_call(VisitedItem* const& item)
+uint32_t HUDAmmoCountModel_lambda_8b77dad9_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(item);
     return 1;
 }
-}   // namespace ns_lambda_8b77dad9_operator_call
+}   // namespace ns_HUDAmmoCountModel_lambda_8b77dad9_operator_call
 
 // @f4 0x140a19f10
-namespace ns_lambda_ad5103b6_operator_call {
+namespace ns_HUDAmmoCountModel_lambda_ad5103b6_operator_call {
 class VisitedItem;
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // handles one item
 
 // src: reasoned name (one instance of a visitor template). Hands the item to its handler and asks for the next.
-uint32_t lambda_ad5103b6_operator_call(VisitedItem* const& item)
+uint32_t HUDAmmoCountModel_lambda_ad5103b6_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(item);
     return 1;
 }
-}   // namespace ns_lambda_ad5103b6_operator_call
+}   // namespace ns_HUDAmmoCountModel_lambda_ad5103b6_operator_call
 
 // @f4 0x140a19fe0
-namespace ns_lambda_5630a0e0_operator_call {
+namespace ns_HUDAmmoCountModel_lambda_5630a0e0_operator_call {
 namespace BSContainer {
     enum ForEachResult {
         kStop = 0,
@@ -257,10 +257,10 @@ BSContainer::ForEachResult EquippedAmmoCountLambda::operator()(const EquippedIte
     }
     return eResult;
 }
-}   // namespace ns_lambda_5630a0e0_operator_call
+}   // namespace ns_HUDAmmoCountModel_lambda_5630a0e0_operator_call
 
 // @f4 0x140a1a0e0
-namespace ns_lambda_261d0ee4_operator_call {
+namespace ns_HUDAmmoCountModel_lambda_261d0ee4_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -274,24 +274,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_261d0ee4_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDAmmoCountModel_lambda_261d0ee4_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_261d0ee4_operator_call
+}   // namespace ns_HUDAmmoCountModel_lambda_261d0ee4_operator_call
 
 // @f4 0x140a1a160
-namespace ns_lambda_3256bca7_operator_call {
+namespace ns_HUDAmmoCountModel_lambda_3256bca7_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -305,24 +305,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3256bca7_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDAmmoCountModel_lambda_3256bca7_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_3256bca7_operator_call
+}   // namespace ns_HUDAmmoCountModel_lambda_3256bca7_operator_call
 
 // @f4 0x140a1a1f0
-namespace ns_lambda_0e1b2de9_operator_call {
+namespace ns_HUDAmmoCountModel_lambda_0e1b2de9_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -330,26 +330,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0e1b2de9_operator_call(void* context, ManagedObject* const& object)
+bool HUDAmmoCountModel_lambda_0e1b2de9_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_0e1b2de9_operator_call
+}   // namespace ns_HUDAmmoCountModel_lambda_0e1b2de9_operator_call
 
 // @f4 0x140a1a240
-namespace ns_lambda_0e1b2de9_helper_func_cdecl {
+namespace ns_HUDAmmoCountModel_lambda_0e1b2de9_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -357,51 +357,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0e1b2de9_helper_func_cdecl(ManagedObject* const& object)
+bool HUDAmmoCountModel_lambda_0e1b2de9_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_0e1b2de9_helper_func_cdecl
+}   // namespace ns_HUDAmmoCountModel_lambda_0e1b2de9_helper_func_cdecl
 
 // @f4 0x140a1a2c0
-namespace ns_lambda_c2ccc60a_operator_call {
+namespace ns_HUDAmmoCountModel_lambda_c2ccc60a_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_c2ccc60a_operator_call(void*, void** handle)
+bool HUDAmmoCountModel_lambda_c2ccc60a_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_c2ccc60a_operator_call
+}   // namespace ns_HUDAmmoCountModel_lambda_c2ccc60a_operator_call
 
 // @f4 0x140a1a2e0
-namespace ns_lambda_c2ccc60a_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_HUDAmmoCountModel_lambda_c2ccc60a_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_c2ccc60a_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+bool HUDAmmoCountModel_lambda_c2ccc60a_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_lambda_c2ccc60a_helper_func_cdecl
+}   // namespace ns_HUDAmmoCountModel_lambda_c2ccc60a_helper_func_cdecl
 
 // @f4 0x140a1a350
-namespace ns_lambda_9a39de8e_operator_call {
+namespace ns_HUDAmmoCountModel_lambda_9a39de8e_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -419,31 +419,31 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_9a39de8e_operator_call(TypeMatcher* matcher, Form** slot)
+int HUDAmmoCountModel_lambda_9a39de8e_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_9a39de8e_operator_call
+}   // namespace ns_HUDAmmoCountModel_lambda_9a39de8e_operator_call
 
 // @f4 0x140a1a390
-namespace ns_lambda_3ea96881_operator_call {
+namespace ns_HUDAmmoCountModel_lambda_3ea96881_operator_call {
 class VisitedItem;
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // handles one item
 
 // src: reasoned name (one instance of a visitor template). Hands the item its holder points at to the handler and
 // asks for the next.
-uint32_t lambda_3ea96881_operator_call(VisitedItem* const* const& holder)
+uint32_t HUDAmmoCountModel_lambda_3ea96881_operator_call(VisitedItem* const* const& holder)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*holder);
     return 1;
 }
-}   // namespace ns_lambda_3ea96881_operator_call
+}   // namespace ns_HUDAmmoCountModel_lambda_3ea96881_operator_call
 
 // @f4 0x140a1a3c0
-namespace ns_lambda_b44a3bb1_operator_call {
+namespace ns_HUDAmmoCountModel_lambda_b44a3bb1_operator_call {
 struct Frame
 {
     __int64 q[2];
@@ -452,7 +452,7 @@ struct Frame
 extern unsigned char pPlayer_2[];
 void TESObjectREFR_ForEachEquippedItem_lambda_a4cafb46(__int64, __int64, __int64, __int64);
 
-int lambda_b44a3bb1_operator_call(__int64 a0, __int64 a1)
+int HUDAmmoCountModel_lambda_b44a3bb1_operator_call(__int64 a0, __int64 a1)
 {
     __int64 ammo = (__int64)(*(__int64*)((char*)((__int64)(a1))));
     __int64 inner = (__int64)(*(__int64*)((char*)((__int64)(a0))));
@@ -475,10 +475,10 @@ int lambda_b44a3bb1_operator_call(__int64 a0, __int64 a1)
     }
     return 1;
 }
-}   // namespace ns_lambda_b44a3bb1_operator_call
+}   // namespace ns_HUDAmmoCountModel_lambda_b44a3bb1_operator_call
 
 // @f4 0x140a1a440
-namespace ns_lambda_a69386e2_operator_call {
+namespace ns_HUDAmmoCountModel_lambda_a69386e2_operator_call {
 namespace BSContainer {
     enum ForEachResult {
         kAbort = 0,
@@ -550,10 +550,10 @@ BSContainer::ForEachResult lambda_a69386e269afbc3f7e6d92f89a32be26::operator()(c
     }
     return BSContainer::kContinue;
 }
-}   // namespace ns_lambda_a69386e2_operator_call
+}   // namespace ns_HUDAmmoCountModel_lambda_a69386e2_operator_call
 
 // @f4 0x140a1a4c0
-namespace ns_lambda_e7c9e8fe_operator_call {
+namespace ns_HUDAmmoCountModel_lambda_e7c9e8fe_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -571,16 +571,16 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_e7c9e8fe_operator_call(TypeMatcher* matcher, Form** slot)
+int HUDAmmoCountModel_lambda_e7c9e8fe_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_e7c9e8fe_operator_call
+}   // namespace ns_HUDAmmoCountModel_lambda_e7c9e8fe_operator_call
 
 // @f4 0x140a1a520
-namespace ns_lambda_2c0bdafe_operator_call {
+namespace ns_HUDAmmoCountModel_lambda_2c0bdafe_operator_call {
 extern "C" unsigned __int64 pPlayer_2;
 extern "C" void TESObjectREFR_ForEachEquippedItem_lambda_a4cafb46(void* player, void* functor);
 
@@ -621,7 +621,7 @@ struct EquippedItemVisitor {
 };
 
 // <lambda_2c0bdafe68678cb3d8bdd5788888d4ce>::operator()  // src: PC_PDB_2019 0x140a1a520
-int lambda_2c0bdafe_operator_call(EquippedItemVisitor* self, const EquippedWeapon* weapon)
+int HUDAmmoCountModel_lambda_2c0bdafe_operator_call(EquippedItemVisitor* self, const EquippedWeapon* weapon)
 {
     TESForm* object = weapon->pObject;
     if (object->formType == *self->formType)
@@ -644,7 +644,7 @@ int lambda_2c0bdafe_operator_call(EquippedItemVisitor* self, const EquippedWeapo
     }
     return 1;
 }
-}   // namespace ns_lambda_2c0bdafe_operator_call
+}   // namespace ns_HUDAmmoCountModel_lambda_2c0bdafe_operator_call
 
 // @f4 0x140a1a5a0
 namespace ns_ConditionalClearValue_BSTValueEventSource_PlayerAmmoCountEvent {
@@ -852,20 +852,20 @@ enum ForEachResult
 };
 
 // BGSInventoryItem::Stack, only the fields used here.
-class Stack_140a1a720
+class LocalStack
 {
 public:
     char m_pad00[0x10];
-    Stack_140a1a720* m_pNextStack;  // 0x10
+    LocalStack* m_pNextStack;  // 0x10
     void* m_pExtra;                 // 0x18
     uint32_t m_uiCount;             // 0x20
 };
 
-class BGSInventoryItem_140a1a720
+class LocalBGSInventoryItem
 {
 public:
     void* m_pObject;                 // 0x00
-    Stack_140a1a720* m_pStackData;   // 0x08
+    LocalStack* m_pStackData;   // 0x08
 };
 
 struct AmmoCount
@@ -875,7 +875,7 @@ struct AmmoCount
 };
 
 // Captures of the lambda, all by reference.
-struct Captures_140a1a720
+struct LocalCaptures
 {
     void** m_ppAmmo;
     AmmoCount* m_pCount;
@@ -883,7 +883,7 @@ struct Captures_140a1a720
 
 struct Lambda
 {
-    Captures_140a1a720* m_pCaptures;
+    LocalCaptures* m_pCaptures;
 };
 
 struct StackCounter
@@ -893,7 +893,7 @@ struct StackCounter
 
 struct ItemArray
 {
-    BGSInventoryItem_140a1a720* m_pData;  // 0x00
+    LocalBGSInventoryItem* m_pData;  // 0x00
     uint32_t m_uiCapacity;                // 0x08
     uint32_t m_uiPad0C;
     uint32_t m_uiSize;                    // 0x10
@@ -904,19 +904,19 @@ bool HasIndexedStackActivity(const void* apItem, unsigned int aiIndex);
 ForEachResult BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a69386e2(const ItemArray* apArray, Lambda& arFunctor)
 {
     ForEachResult eResult = kContinue;
-    BGSInventoryItem_140a1a720* pIter = apArray->m_uiSize == 0 ? 0 : apArray->m_pData;
-    BGSInventoryItem_140a1a720* pEnd = apArray->m_uiSize == 0 ? 0 : apArray->m_pData + apArray->m_uiSize;
+    LocalBGSInventoryItem* pIter = apArray->m_uiSize == 0 ? 0 : apArray->m_pData;
+    LocalBGSInventoryItem* pEnd = apArray->m_uiSize == 0 ? 0 : apArray->m_pData + apArray->m_uiSize;
     for (; pIter != pEnd; ++pIter)
     {
         eResult = kContinue;
         if (HasIndexedStackActivity(pIter, 0))
         {
-            Captures_140a1a720& rCap = *arFunctor.m_pCaptures;
+            LocalCaptures& rCap = *arFunctor.m_pCaptures;
             if (pIter->m_pObject == *rCap.m_ppAmmo)
             {
                 StackCounter kCounter = { rCap.m_pCount };
                 bool bContinue = true;
-                for (Stack_140a1a720* pStack = pIter->m_pStackData; bContinue && pStack; pStack = pStack->m_pNextStack)
+                for (LocalStack* pStack = pIter->m_pStackData; bContinue && pStack; pStack = pStack->m_pNextStack)
                 {
                     kCounter.m_pCount->m_uiCount += pStack->m_uiCount;
                     bContinue = true;
@@ -1084,20 +1084,20 @@ struct Source {
 };
 
 // The lazily created manager, the source it is built from, and the creator.
-extern Manager* BSTSingletonSDMBase_pinstanceS_134;
-extern Source* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_35[];
+extern Manager* BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData;
+extern Source* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_HUDExplosiveAmmoCounterData[];
 Manager* BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ctor(void* storage, void* source);
 void BSTEventSource_HUDExplosiveAmmoCounterData_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
 void BSTGlobalEvent_Notify_HUDExplosiveAmmoCounterData(void* item)
 {
-    Manager* manager = BSTSingletonSDMBase_pinstanceS_134;
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData;
     if (manager == NULL)
     {
-        manager = BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_35, BSTSingletonSDMBase_pinstanceS_8->data);
-        BSTSingletonSDMBase_pinstanceS_134 = manager;
+        manager = BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_HUDExplosiveAmmoCounterData, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
+        BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData = manager;
     }
     BSTEventSource_HUDExplosiveAmmoCounterData_Notify(manager->items, item);
 }
@@ -1118,18 +1118,18 @@ struct Owner {
     Part part;
 };
 
-extern Owner* BSTSingletonSDMBase_pinstanceS_135;
-extern Owner* BSTSingletonSDMBase_pinstanceS_8;
-extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_36;
+extern Owner* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent;
+extern Owner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerAmmoCountEvent;
 Owner* BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ctor(Pool* pool, Part* part);
 void BSTEventSource_PlayerAmmoCountEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
 void BSTGlobalEvent_Notify_PlayerAmmoCountEvent(Item* item)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_135)
-        BSTSingletonSDMBase_pinstanceS_135 = BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_36, &BSTSingletonSDMBase_pinstanceS_8->part);
-    BSTEventSource_PlayerAmmoCountEvent_Notify(&BSTSingletonSDMBase_pinstanceS_135->part, item);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent)
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent = BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerAmmoCountEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
+    BSTEventSource_PlayerAmmoCountEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent->part, item);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_PlayerAmmoCountEvent
 
@@ -1622,11 +1622,11 @@ void init_DEG_1_HUDAmmoCountModel()
 // @f4 0x142a786d0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDAmmoCountModel {
 extern unsigned char EmptyIdentifierSC_HUDAmmoCountModel[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_HUDAmmoCountModel()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_HUDAmmoCountModel, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDAmmoCountModel, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDAmmoCountModel
 
@@ -1729,12 +1729,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

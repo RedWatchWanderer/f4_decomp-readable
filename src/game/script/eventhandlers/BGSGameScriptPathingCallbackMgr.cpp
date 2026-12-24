@@ -14,7 +14,7 @@
 
 // @f4 0x14133fc10
 namespace ns_GameScript_Internal_LatentPathingCallback_Save {
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_45;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_GameVM;
 
 // src: PDB 1.10.155  BSStorage::PrepareStreamBuffer
 unsigned int __fastcall BSStorage_PrepareStreamBuffer(void* aStorage, unsigned int aSize);
@@ -61,7 +61,7 @@ struct LatentPathingCallback {
 bool __fastcall GameScript_Internal_LatentPathingCallback_Save(LatentPathingCallback* thisptr, BSStorage* arkStorage)
 {
     IVirtualMachine* vm = nullptr;
-    IVirtualMachine* current = ((GameVMHolder*)BSTSingletonSDMBase_pinstanceS_45)->pVM;
+    IVirtualMachine* current = ((GameVMHolder*)BSTSingletonSDMBase_pinstanceS_GameVM)->pVM;
     if (current)
     {
         vm = current;
@@ -111,7 +111,7 @@ public:
     volatile long refCount; // 0x08
 };
 
-// Object reached through the global pointer at BSTSingletonSDMBase_pinstanceS_45; only the
+// Object reached through the global pointer at BSTSingletonSDMBase_pinstanceS_GameVM; only the
 // pointer field at +0xB0 is read here.
 struct GlobalHolder
 {
@@ -140,17 +140,17 @@ struct GlobalHolder
     RefObject* fieldB0; // 0xB0
 };
 
-extern GlobalHolder* BSTSingletonSDMBase_pinstanceS_45;
+extern GlobalHolder* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 // Holder: stored int at +0x00, raw counted pointer at +0x08.
-struct Holder_14133fcd0
+struct LocalHolder
 {
     int value;                    // 0x00
     RefObject* ptr;     // 0x08
 };
 
 // Interface passed as arg2; only slot 4 (byte offset 0x20) is reached.
-struct Interface_14133fcd0
+struct LocalInterface
 {
     virtual void v00();
     virtual void v01();
@@ -160,10 +160,10 @@ struct Interface_14133fcd0
 };
 
 // Assigns the global's counted object into self, then asks arg2 for a value.
-bool GameScript_Internal_LatentPathingCallback_Load(Holder_14133fcd0* self, Interface_14133fcd0* arg2)
+bool GameScript_Internal_LatentPathingCallback_Load(LocalHolder* self, LocalInterface* arg2)
 {
     RefObject* old = self->ptr;
-    RefObject* np = BSTSingletonSDMBase_pinstanceS_45->fieldB0;
+    RefObject* np = BSTSingletonSDMBase_pinstanceS_GameVM->fieldB0;
 
     if (np != old)
     {
@@ -185,23 +185,23 @@ bool GameScript_Internal_LatentPathingCallback_Load(Holder_14133fcd0* self, Inte
 // @f4 0x14133fe10
 namespace ns_GameScript_PathingCallbackMgr_dtor {
 void BSTEventSource_BSPathEvent_UnregisterSink(char*, char*);
-void BSTScatterTableBase_dtor_BGSGameScriptPathingCallbackMgr(char*);
+void BSTScatterTableBase_dtor_LatentPathingCallback(char*);
 extern char BSTEventSink_BSPathEvent_vftable[];
 extern char GameScript_PathingCallbackMgr_vftable[];
-extern char* BSTSingletonSDMBase_pinstanceS_285;
-extern char* BSTSingletonSDMBase_pinstanceS_316;
+extern char* BSTSingletonSDMBase_pinstanceS_BSPathEventManager;
+extern char* BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void GameScript_PathingCallbackMgr_dtor(char* arg0)
 {
     *reinterpret_cast<char**>(arg0) = GameScript_PathingCallbackMgr_vftable;
-    char* value1 = BSTSingletonSDMBase_pinstanceS_285;
+    char* value1 = BSTSingletonSDMBase_pinstanceS_BSPathEventManager;
     if (value1 != 0) {
         BSTEventSource_BSPathEvent_UnregisterSink((value1 + 0x10), arg0);
     }
-    BSTScatterTableBase_dtor_BGSGameScriptPathingCallbackMgr((arg0 + 0x20));
+    BSTScatterTableBase_dtor_LatentPathingCallback((arg0 + 0x20));
     *reinterpret_cast<char**>(arg0) = BSTEventSink_BSPathEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_316 = 0;
+    BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr = 0;
 }
 }   // namespace ns_GameScript_PathingCallbackMgr_dtor
 
@@ -477,13 +477,13 @@ bool PathingCallbackMgr::SaveGame(BSStorage& arkStorage) const
 }   // namespace ns_GameScript_PathingCallbackMgr_SaveGame
 
 // @f4 0x141340890
-namespace ns_Find_BGSGameScriptPathingCallbackMgr {
+namespace ns_Find_BSPathEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_BGSGameScriptPathingCallbackMgr(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSPathEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -492,10 +492,10 @@ int32_t Find_BGSGameScriptPathingCallbackMgr(BSTPointerArray* array, void* const
     }
     return index;
 }
-}   // namespace ns_Find_BGSGameScriptPathingCallbackMgr
+}   // namespace ns_Find_BSPathEvent_ArrayEqualFunctor
 
 // @f4 0x1413408e0
-namespace ns_Find_BGSGameScriptPathingCallbackMgr_2 {
+namespace ns_Find_BSTEventSink_BSPathEvent {
 struct PointerArray
 {
     struct Storage
@@ -506,10 +506,10 @@ struct PointerArray
 
     uint32_t count;
 
-    int32_t Find_BGSGameScriptPathingCallbackMgr_2(void* const& value) const;
+    int32_t Find_BSTEventSink_BSPathEvent(void* const& value) const;
 };
 
-int32_t PointerArray::Find_BGSGameScriptPathingCallbackMgr_2(void* const& value) const
+int32_t PointerArray::Find_BSTEventSink_BSPathEvent(void* const& value) const
 {
     int32_t foundIndex = -1;
     uint32_t index = 0;
@@ -528,10 +528,10 @@ int32_t PointerArray::Find_BGSGameScriptPathingCallbackMgr_2(void* const& value)
     }
     return foundIndex;
 }
-}   // namespace ns_Find_BGSGameScriptPathingCallbackMgr_2
+}   // namespace ns_Find_BSTEventSink_BSPathEvent
 
 // @f4 0x141340940
-namespace ns_BSTScatterTableBase_ForEachImpl_GameScript_SavePathingCallbackFunctor {
+namespace ns_BSTScatterTableBase_ForEachImpl_LatentPathingCallback {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
 public:
@@ -606,7 +606,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<GameScript::`anonymous_namespace'::SavePathingCallbackFunctor>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_GameScript_SavePathingCallbackFunctor(F& functor);
+    void BSTScatterTableBase_ForEachImpl_LatentPathingCallback(F& functor);
 
     uint32_t pad00;
     uint32_t capacity;
@@ -628,7 +628,7 @@ struct SavePathingCallbackFunctor {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void PathingTable::BSTScatterTableBase_ForEachImpl_GameScript_SavePathingCallbackFunctor<GameScript::SavePathingCallbackFunctor>(GameScript::SavePathingCallbackFunctor& functor)
+void PathingTable::BSTScatterTableBase_ForEachImpl_LatentPathingCallback<GameScript::SavePathingCallbackFunctor>(GameScript::SavePathingCallbackFunctor& functor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -653,10 +653,10 @@ void PathingTable::BSTScatterTableBase_ForEachImpl_GameScript_SavePathingCallbac
         } while (entry < last && !entry->next);
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_GameScript_SavePathingCallbackFunctor
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_LatentPathingCallback
 
 // @f4 0x1413409e0
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptPathingCallbackMgr {
+namespace ns_BSTScatterTableKernel_GetAt_LatentPathingCallback {
 struct RefObject
 {
     virtual void Release(int flags) = 0;
@@ -689,7 +689,7 @@ struct Output
     RefObject* object;
 };
 
-bool BSTScatterTableKernel_GetAt_BGSGameScriptPathingCallbackMgr(Table* table, Node* buckets, uint32_t hash, const uint32_t* key, Output* output)
+bool BSTScatterTableKernel_GetAt_LatentPathingCallback(Table* table, Node* buckets, uint32_t hash, const uint32_t* key, Output* output)
 {
     Node* found = nullptr;
     if (buckets != nullptr)
@@ -729,11 +729,11 @@ bool BSTScatterTableKernel_GetAt_BGSGameScriptPathingCallbackMgr(Table* table, N
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptPathingCallbackMgr
+}   // namespace ns_BSTScatterTableKernel_GetAt_LatentPathingCallback
 
 // @f4 0x141340a80
-namespace ns_IsInArray_BGSGameScriptPathingCallbackMgr {
-// Private type for IsInArray_BGSGameScriptPathingCallbackMgr (shared headers do not define it yet — Q5 debt).
+namespace ns_IsInArray_BSPathEvent_ArrayEqualFunctor {
+// Private type for IsInArray_BSPathEvent (shared headers do not define it yet — Q5 debt).
 struct PointerArray {
     void** items;              // 0x000
     char pad0008[8];
@@ -742,7 +742,7 @@ struct PointerArray {
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_BGSGameScriptPathingCallbackMgr(PointerArray* self, void* const* candidate)
+bool IsInArray_BSPathEvent(PointerArray* self, void* const* candidate)
 {
     int found = -1;
 
@@ -757,10 +757,10 @@ bool IsInArray_BGSGameScriptPathingCallbackMgr(PointerArray* self, void* const* 
 
     return found != -1;
 }
-}   // namespace ns_IsInArray_BGSGameScriptPathingCallbackMgr
+}   // namespace ns_IsInArray_BSPathEvent_ArrayEqualFunctor
 
 // @f4 0x141340ae0
-namespace ns_IsInArray_BGSGameScriptPathingCallbackMgr_2 {
+namespace ns_IsInArray_BSTEventSink_BSPathEvent {
 struct BSTEventSinkBSPathEvent;  // BSTEventSink<BSPathEvent>
 
 // BSTArray<BSTEventSink<BSPathEvent>*, BSTArrayHeapAllocator>
@@ -779,10 +779,10 @@ bool IsInArray(BSTEventSinkBSPathEventPtrArray& array, BSTEventSinkBSPathEvent*&
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_BGSGameScriptPathingCallbackMgr_2
+}   // namespace ns_IsInArray_BSTEventSink_BSPathEvent
 
 // @f4 0x141340b40
-namespace ns_BSTScatterTableBase_KillTable_void_u_int_GameScript_Internal_LatentPathingCallback_bool {
+namespace ns_BSTScatterTableBase_KillTable_LatentPathingCallback {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -812,10 +812,10 @@ struct Table
 	char pad10[0x10];
 	Entry* entries;      // 0x20
 
-	void BSTScatterTableBase_KillTable_void_u_int_GameScript_Internal_LatentPathingCallback_bool(void (*destroyKey)(Entry*, void**), bool freeStorage);
+	void BSTScatterTableBase_KillTable_LatentPathingCallback(void (*destroyKey)(Entry*, void**), bool freeStorage);
 };
 
-void Table::BSTScatterTableBase_KillTable_void_u_int_GameScript_Internal_LatentPathingCallback_bool(void (*destroyKey)(Entry*, void**), bool freeStorage)
+void Table::BSTScatterTableBase_KillTable_LatentPathingCallback(void (*destroyKey)(Entry*, void**), bool freeStorage)
 {
 	Entry* entry = entries;
 	if (entry)
@@ -854,10 +854,10 @@ void Table::BSTScatterTableBase_KillTable_void_u_int_GameScript_Internal_LatentP
 	freeCount = capacity;
 	freeIndex = capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_u_int_GameScript_Internal_LatentPathingCallback_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_LatentPathingCallback
 
 // @f4 0x141340c20
-namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptPathingCallbackMgr {
+namespace ns_BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpPreviousValueFunctor {
 struct RefTarget {
     virtual ~RefTarget() = 0;
     volatile long refCount;
@@ -909,8 +909,8 @@ struct ScatterEntry {
 };
 
 extern "C" {
-ScatterEntry* __fastcall BSTScatterTableKernel_GetNewEntry_BGSGameScriptPathingCallbackMgr(void* table, ScatterEntry* entries);
-void __fastcall BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+ScatterEntry* __fastcall BSTScatterTableKernel_GetNewEntry_LatentPathingCallback(void* table, ScatterEntry* entries);
+void __fastcall BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 }
 
 struct ScatterTable {
@@ -948,10 +948,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey&
             if (found) {
                 inserted = true;
             } else {
-                ScatterEntry* spare = BSTScatterTableKernel_GetNewEntry_BGSGameScriptPathingCallbackMgr(this, entries);
+                ScatterEntry* spare = BSTScatterTableKernel_GetNewEntry_LatentPathingCallback(this, entries);
                 if (spare) {
                     uint32_t homeHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&homeHash, slot->key, 0);
+                    BSCRC32_GenerateCRC_2(&homeHash, slot->key, 0);
                     ScatterEntry* home = &entries[(capacity - 1) & homeHash];
                     if (slot == home) {
                         new (spare) ScatterEntry(key, val, slot->next);
@@ -972,10 +972,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey&
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptPathingCallbackMgr
+}   // namespace ns_BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpPreviousValueFunctor
 
 // @f4 0x141340e10
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptPathingCallbackMgr {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_GameScript_BGSGameScriptPathingCallbackMgr {
 struct Key {
     uint32_t value;
 };
@@ -985,20 +985,20 @@ struct Object {
     void* field_20;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptPathingCallbackMgr(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_BGSGameScriptPathingCallbackMgr(Object* object);
+void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
+bool BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpPreviousValueFunctor(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_LatentPathingCallback(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSGameScriptPathingCallbackMgr(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_GameScript_BGSGameScriptPathingCallbackMgr(Object* object, uint32_t* id, void* arg, void* extra)
 {
     Key key;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *id, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptPathingCallbackMgr(object, object->field_20, value, id, arg, extra))
-        BSTScatterTableBase_Rehash_BGSGameScriptPathingCallbackMgr(object);
+    while (!BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
+        BSTScatterTableBase_Rehash_LatentPathingCallback(object);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptPathingCallbackMgr
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_GameScript_BGSGameScriptPathingCallbackMgr
 
 // @f4 0x141341290
 namespace ns_GameScript_Internal_LatentPathingCallback_operator_assign {
@@ -1091,14 +1091,14 @@ public:
 };
 } }
 
-struct SavePathingCallbackFunctor_141341380
+struct LocalSavePathingCallbackFunctor
 {
     BSContainer::ForEachResult GameScript_SavePathingCallbackFunctor_operator_call(const unsigned int& auiPathingID, GameScript::Internal::LatentPathingCallback& arCallback);
     bool bSuccess;
     BSStorage* pStorage;
 };
 
-BSContainer::ForEachResult SavePathingCallbackFunctor_141341380::GameScript_SavePathingCallbackFunctor_operator_call(const unsigned int& auiPathingID, GameScript::Internal::LatentPathingCallback& arCallback)
+BSContainer::ForEachResult LocalSavePathingCallbackFunctor::GameScript_SavePathingCallbackFunctor_operator_call(const unsigned int& auiPathingID, GameScript::Internal::LatentPathingCallback& arCallback)
 {
     bSuccess = bSuccess && pStorage->Save(auiPathingID);
     bSuccess = bSuccess && arCallback.Save(*pStorage);
@@ -1141,7 +1141,7 @@ void* BSTEventSink<BSPathEvent>::BSTEventSink_BSPathEvent_scalar_deleting_dtor(u
 }   // namespace ns_BSTEventSink_BSPathEvent_scalar_deleting_dtor
 
 // @f4 0x141341490
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptPathingCallbackMgr {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_LatentPathingCallback {
 struct Object;
 struct Object2;
 
@@ -1164,7 +1164,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptPathingCallbackMgr(Object* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_LatentPathingCallback(Object* apArg1, int apArg2)
 {
     apArg1->m18 = 0;
     if (apArg1->m10 != 0)
@@ -1185,7 +1185,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptPathingCallbackMgr(
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptPathingCallbackMgr
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_LatentPathingCallback
 
 // @f4 0x141341510
 namespace ns_GameScript_PathingCallbackMgr_scalar_deleting_dtor {
@@ -1205,13 +1205,13 @@ struct Object2
     unsigned char m10; // +0x10
 };
 
-extern Object2* BSTSingletonSDMBase_pinstanceS_285;
+extern Object2* BSTSingletonSDMBase_pinstanceS_BSPathEventManager;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSTEventSink_BSPathEvent_vftable[];
 extern unsigned char GameScript_PathingCallbackMgr_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-extern void* BSTSingletonSDMBase_pinstanceS_316;
-void* BSTScatterTableBase_dtor_BGSGameScriptPathingCallbackMgr(void*);
+extern void* BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr;
+void* BSTScatterTableBase_dtor_LatentPathingCallback(void*);
 void* BSTEventSource_BSPathEvent_UnregisterSink(void*, void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
@@ -1219,13 +1219,13 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* GameScript_PathingCallbackMgr_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
     apArg1->m0 = GameScript_PathingCallbackMgr_vftable;
-    if (BSTSingletonSDMBase_pinstanceS_285 != 0)
+    if (BSTSingletonSDMBase_pinstanceS_BSPathEventManager != 0)
     {
-        BSTEventSource_BSPathEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_285->m10, apArg1);
+        BSTEventSource_BSPathEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_BSPathEventManager->m10, apArg1);
     }
-    BSTScatterTableBase_dtor_BGSGameScriptPathingCallbackMgr(&apArg1->m20);
+    BSTScatterTableBase_dtor_LatentPathingCallback(&apArg1->m20);
     apArg1->m0 = BSTEventSink_BSPathEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_316 = 0;
+    BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr = 0;
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1278,7 +1278,7 @@ uint32_t BSTEventSinkBSPathEventPtrArray::AddUninitialized()
 }   // namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x141341650
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptPathingCallbackMgr {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_LatentPathingCallback {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -1288,7 +1288,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptPathingCallbackMgr(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_LatentPathingCallback(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1296,10 +1296,10 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptPathingCallbackMgr(Arra
     const size_t elementSize = 32;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptPathingCallbackMgr
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_LatentPathingCallback
 
 // @f4 0x141341740
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptPathingCallbackMgr {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_LatentPathingCallback {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1308,21 +1308,21 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptPathingCallbackMgr(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_LatentPathingCallback(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptPathingCallbackMgr
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_LatentPathingCallback
 
 // @f4 0x1413417f0
-namespace ns_BSTHashMapBase_GetAt_u_int_GameScript_Internal_LatentPathingCallback {
-// BSTHashMapBase_GetAt_u_int_GameScript_Internal_LatentPathingCallback: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
+namespace ns_BSTHashMapBase_GetAt_LatentPathingCallback {
+// BSTHashMapBase_GetAt_LatentPathingCallback: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);  // hashes a 32-bit key
+void BSCRC32_GenerateCRC_2(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);  // hashes a 32-bit key
 
 struct Table
 {
@@ -1332,7 +1332,7 @@ struct Table
 	uint64_t unk18;
 	void*    entries;  // 20
 
-	void BSTScatterTableKernel_GetAt_BGSGameScriptPathingCallbackMgr(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* a_value);
+	void BSTScatterTableKernel_GetAt_LatentPathingCallback(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* a_value);
 };
 
 struct Owner
@@ -1340,23 +1340,23 @@ struct Owner
 	void*           vtbl;   // 00
 	Table table;  // 08
 
-	void BSTHashMapBase_GetAt_u_int_GameScript_Internal_LatentPathingCallback(const uint32_t& a_key, void* a_value);
+	void BSTHashMapBase_GetAt_LatentPathingCallback(const uint32_t& a_key, void* a_value);
 };
-void Owner::BSTHashMapBase_GetAt_u_int_GameScript_Internal_LatentPathingCallback(const uint32_t& a_key, void* a_value)
+void Owner::BSTHashMapBase_GetAt_LatentPathingCallback(const uint32_t& a_key, void* a_value)
 {
 	Table* t = &table;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, a_key, 0);
-	t->BSTScatterTableKernel_GetAt_BGSGameScriptPathingCallbackMgr(t->entries, hash, a_key, a_value);
+	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
+	t->BSTScatterTableKernel_GetAt_LatentPathingCallback(t->entries, hash, a_key, a_value);
 }
-}   // namespace ns_BSTHashMapBase_GetAt_u_int_GameScript_Internal_LatentPathingCallback
+}   // namespace ns_BSTHashMapBase_GetAt_LatentPathingCallback
 
 // @f4 0x1413418a0
-namespace ns_BSTScatterTableBase_GetAtImpl_u_int_GameScript_Internal_LatentPathingCallback {
-// BSTScatterTableBase_GetAtImpl_u_int_GameScript_Internal_LatentPathingCallback: hashes a 32-bit key and inserts (key, value) into this hash table.
+namespace ns_BSTScatterTableBase_GetAtImpl_LatentPathingCallback {
+// BSTScatterTableBase_GetAtImpl_LatentPathingCallback: hashes a 32-bit key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);  // hashes a 32-bit key
+void BSCRC32_GenerateCRC_2(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);  // hashes a 32-bit key
 
 struct Table
 {
@@ -1366,21 +1366,21 @@ struct Table
 	uint64_t unk18;
 	void*    entries;  // 20
 
-	void BSTScatterTableKernel_GetAt_BGSGameScriptPathingCallbackMgr(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* a_value);
-	void BSTScatterTableBase_GetAtImpl_u_int_GameScript_Internal_LatentPathingCallback(const uint32_t& a_key, void* a_value);
+	void BSTScatterTableKernel_GetAt_LatentPathingCallback(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* a_value);
+	void BSTScatterTableBase_GetAtImpl_LatentPathingCallback(const uint32_t& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_GetAtImpl_u_int_GameScript_Internal_LatentPathingCallback(const uint32_t& a_key, void* a_value)
+void Table::BSTScatterTableBase_GetAtImpl_LatentPathingCallback(const uint32_t& a_key, void* a_value)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, a_key, 0);
-	t->BSTScatterTableKernel_GetAt_BGSGameScriptPathingCallbackMgr(t->entries, hash, a_key, a_value);
+	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
+	t->BSTScatterTableKernel_GetAt_LatentPathingCallback(t->entries, hash, a_key, a_value);
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_u_int_GameScript_Internal_LatentPathingCallback
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_LatentPathingCallback
 
 // @f4 0x1413418f0
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptPathingCallbackMgr {
+namespace ns_BSTScatterTableKernel_GetNewEntry_LatentPathingCallback {
 struct Entry {
     uint64_t u0, u8, u10;
     Entry* next;
@@ -1391,7 +1391,7 @@ struct Table {
     uint32_t freeCount;
     uint32_t cursor;
 };
-Entry* BSTScatterTableKernel_GetNewEntry_BGSGameScriptPathingCallbackMgr(Table* t, Entry* entries) {
+Entry* BSTScatterTableKernel_GetNewEntry_LatentPathingCallback(Table* t, Entry* entries) {
     Entry* found = 0;
     if (t->freeCount) {
         uint32_t mask = t->cap - 1;
@@ -1406,10 +1406,10 @@ Entry* BSTScatterTableKernel_GetNewEntry_BGSGameScriptPathingCallbackMgr(Table* 
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptPathingCallbackMgr
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_LatentPathingCallback
 
 // @f4 0x141341940
-namespace ns_BSTScatterTableKernel_GetOccupied_BGSGameScriptPathingCallbackMgr {
+namespace ns_BSTScatterTableKernel_GetOccupied_Internal {
 // An entry in the scanned table: four qwords, the last one holding a handle.
 // src: reasoned from the 0x20-byte stride and the qword test at offset 0x18.
 struct ScanEntry {
@@ -1435,17 +1435,17 @@ ScanEntry* FindFirstMarkedEntry(ScanEntry* begin, ScanEntry* end) {
     } while (h == 0);
     return begin;
 }
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_BGSGameScriptPathingCallbackMgr
+}   // namespace ns_BSTScatterTableKernel_GetOccupied_Internal
 
 // @f4 0x141341960
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSGameScriptPathingCallbackMgr {
+namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_GameScript_Internal_BGSGameScriptPathingCallbackMgr {
 struct TargetStruct
 {
     uint32_t unk00;
     uint32_t unk04;
 };
 
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSGameScriptPathingCallbackMgr(TargetStruct* self, uint64_t base, uint32_t mask)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_GameScript_Internal_BGSGameScriptPathingCallbackMgr(TargetStruct* self, uint64_t base, uint32_t mask)
 {
     uint32_t val = self->unk04;
     val -= 1;
@@ -1455,17 +1455,17 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSGameScriptPathingCallba
 
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSGameScriptPathingCallbackMgr
+}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_GameScript_Internal_BGSGameScriptPathingCallbackMgr
 
 // @f4 0x141341980
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSGameScriptPathingCallbackMgr_2 {
+namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_GameScript_Internal_BGSGameScriptPathingCallbackMgr_2 {
 struct TargetStruct
 {
     uint32_t unk00;
     uint32_t unk04;
 };
 
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSGameScriptPathingCallbackMgr_2(TargetStruct* self, uint64_t base, uint32_t mask)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_GameScript_Internal_BGSGameScriptPathingCallbackMgr_2(TargetStruct* self, uint64_t base, uint32_t mask)
 {
     uint32_t val = self->unk04;
     val -= 1;
@@ -1475,19 +1475,19 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSGameScriptPathingCallba
 
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSGameScriptPathingCallbackMgr_2
+}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_GameScript_Internal_BGSGameScriptPathingCallbackMgr_2
 
 // @f4 0x1413419a0
-namespace ns_BSTScatterTableKernel_HashToIndex_BGSGameScriptPathingCallbackMgr {
+namespace ns_BSTScatterTableKernel_HashToIndex_GameScript {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BGSGameScriptPathingCallbackMgr(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_GameScript(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BGSGameScriptPathingCallbackMgr
+}   // namespace ns_BSTScatterTableKernel_HashToIndex_GameScript
 
 // @f4 0x1413419b0
-namespace ns_BSTScatterTableKernel_InitializeTable_BGSGameScriptPathingCallbackMgr {
+namespace ns_BSTScatterTableKernel_InitializeTable_GameScript {
 struct Entry20
 {
 	void* pA;
@@ -1496,14 +1496,14 @@ struct Entry20
 	void* pD;
 };
 
-void BSTScatterTableKernel_InitializeTable_BGSGameScriptPathingCallbackMgr(char* apThis, Entry20* apEntries)
+void BSTScatterTableKernel_InitializeTable_GameScript(char* apThis, Entry20* apEntries)
 {
 	if (!apEntries)
 		return;
 	for (int i = *reinterpret_cast<int*>(apThis + 4); i; --i, ++apEntries)
 		apEntries->pD = 0;
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_BGSGameScriptPathingCallbackMgr
+}   // namespace ns_BSTScatterTableKernel_InitializeTable_GameScript
 
 // @f4 0x1413419d0
 namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_MoveItems {
@@ -1519,78 +1519,78 @@ void BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_MoveItems(CharPtrAr
 }   // namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x141341a00
-namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_GameScript_Internal_LatentPathingCallback {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_LatentPathingCallback {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_u_int_GameScript_Internal_LatentPathingCallback()
+void BSTScatterTableKernel_NoOpFunctor_LatentPathingCallback()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_GameScript_Internal_LatentPathingCallback
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_LatentPathingCallback
 
 // @f4 0x141341a10
-namespace ns_BSTSingletonSDMBase_QInitialized_BGSGameScriptPathingCallbackMgr {
-extern void* BSTSingletonSDMBase_pinstanceS_285;
+namespace ns_BSTSingletonSDMBase_QInitialized_BSPathEventManager {
+extern void* BSTSingletonSDMBase_pinstanceS_BSPathEventManager;
 
-bool BSTSingletonSDMBase_QInitialized_BGSGameScriptPathingCallbackMgr()
+bool BSTSingletonSDMBase_QInitialized_BSPathEventManager()
 {
-    return BSTSingletonSDMBase_pinstanceS_285 != 0;
+    return BSTSingletonSDMBase_pinstanceS_BSPathEventManager != 0;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInitialized_BGSGameScriptPathingCallbackMgr
+}   // namespace ns_BSTSingletonSDMBase_QInitialized_BSPathEventManager
 
 // @f4 0x141341a20
-namespace ns_BSTSingletonSDMBase_QInstancePtr_BGSGameScriptPathingCallbackMgr {
-extern char BSTSingletonSDMBase_pinstanceS_316;
+namespace ns_BSTSingletonSDMBase_QInstancePtr_PathingCallbackMgr {
+extern char BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* BSTSingletonSDMBase_QInstancePtr_BGSGameScriptPathingCallbackMgr() const;
+    const void* BSTSingletonSDMBase_QInstancePtr_PathingCallbackMgr() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_BGSGameScriptPathingCallbackMgr() const
+const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_PathingCallbackMgr() const
 {
-    return &BSTSingletonSDMBase_pinstanceS_316;
+    return &BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_BGSGameScriptPathingCallbackMgr
+}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_PathingCallbackMgr
 
 // @f4 0x141341a30
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSGameScriptPathingCallbackMgr {
-void* BSTScatterTableDefaultKVStorage_QKey_BGSGameScriptPathingCallbackMgr(void* value)
+namespace ns_BSTScatterTableDefaultKVStorage_QKey_LatentPathingCallback {
+void* BSTScatterTableDefaultKVStorage_QKey_LatentPathingCallback(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSGameScriptPathingCallbackMgr
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_LatentPathingCallback
 
 // @f4 0x141341a40
-namespace ns_BSTScatterTableEntry_QKey_BGSGameScriptPathingCallbackMgr {
-void* BSTScatterTableEntry_QKey_BGSGameScriptPathingCallbackMgr(void* value)
+namespace ns_BSTScatterTableEntry_QKey_LatentPathingCallback {
+void* BSTScatterTableEntry_QKey_LatentPathingCallback(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSGameScriptPathingCallbackMgr
+}   // namespace ns_BSTScatterTableEntry_QKey_LatentPathingCallback
 
 // @f4 0x141341a50
-namespace ns_BSTHashMapBase_QSize_BGSGameScriptPathingCallbackMgr {
+namespace ns_BSTHashMapBase_QSize_LatentPathingCallback {
 struct Obj {
     char m_pad_0x0[0xc];
     int m_a;
     int m_b;
 };
-int BSTHashMapBase_QSize_BGSGameScriptPathingCallbackMgr(Obj* self) { return self->m_a - self->m_b; }
-}   // namespace ns_BSTHashMapBase_QSize_BGSGameScriptPathingCallbackMgr
+int BSTHashMapBase_QSize_LatentPathingCallback(Obj* self) { return self->m_a - self->m_b; }
+}   // namespace ns_BSTHashMapBase_QSize_LatentPathingCallback
 
 // @f4 0x141341a60
-namespace ns_BSTScatterTableBase_QSizeImpl_BGSGameScriptPathingCallbackMgr {
+namespace ns_BSTScatterTableBase_QSizeImpl_LatentPathingCallback {
 struct Record
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
 };
-unsigned int BSTScatterTableBase_QSizeImpl_BGSGameScriptPathingCallbackMgr(const Record* record)
+unsigned int BSTScatterTableBase_QSizeImpl_LatentPathingCallback(const Record* record)
 {
     return record->unk04 - record->unk08;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_BGSGameScriptPathingCallbackMgr
+}   // namespace ns_BSTScatterTableBase_QSizeImpl_LatentPathingCallback
 
 // @f4 0x141341a70
 namespace ns_GameScript_SavePathingCallbackFunctor_QSuccess {
@@ -1601,44 +1601,44 @@ unsigned char GameScript_SavePathingCallbackFunctor_QSuccess(const unsigned char
 }   // namespace ns_GameScript_SavePathingCallbackFunctor_QSuccess
 
 // @f4 0x141341a80
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSGameScriptPathingCallbackMgr {
-extern char BSTScatterTableKernel_deadbeef_291;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_LatentPathingCallback {
+extern char BSTScatterTableKernel_deadbeef_LatentPathingCallback;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_BGSGameScriptPathingCallbackMgr() const;
+    const void* BSTScatterTableKernel_QTerminatorAddr_LatentPathingCallback() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BGSGameScriptPathingCallbackMgr() const
+const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_LatentPathingCallback() const
 {
-    return &BSTScatterTableKernel_deadbeef_291;
+    return &BSTScatterTableKernel_deadbeef_LatentPathingCallback;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSGameScriptPathingCallbackMgr
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_LatentPathingCallback
 
 // @f4 0x141341a90
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSGameScriptPathingCallbackMgr {
+namespace ns_BSTScatterTableDefaultKVStorage_QValue_LatentPathingCallback {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableDefaultKVStorage_QValue_BGSGameScriptPathingCallbackMgr(UnkObject* self) {
+void* BSTScatterTableDefaultKVStorage_QValue_LatentPathingCallback(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSGameScriptPathingCallbackMgr
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_LatentPathingCallback
 
 // @f4 0x141341aa0
-namespace ns_BSTScatterTableEntry_QValue_BGSGameScriptPathingCallbackMgr {
+namespace ns_BSTScatterTableEntry_QValue_LatentPathingCallback {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_BGSGameScriptPathingCallbackMgr(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_LatentPathingCallback(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_BGSGameScriptPathingCallbackMgr
+}   // namespace ns_BSTScatterTableEntry_QValue_LatentPathingCallback
 
 // @f4 0x141341ab0
 namespace ns_BSTEventSource_BSPathEvent_RegisterSink {
@@ -1736,7 +1736,7 @@ void BSTEventSource::RegisterSink(BSTEventSink* sink) {
 }   // namespace ns_BSTEventSource_BSPathEvent_RegisterSink
 
 // @f4 0x141341c60
-namespace ns_BSTScatterTableBase_Rehash_BGSGameScriptPathingCallbackMgr {
+namespace ns_BSTScatterTableBase_Rehash_LatentPathingCallback {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
@@ -1747,18 +1747,18 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_BGSGameScriptPathingCallbackMgr
+struct Entry_BSTScatterTableBase_Rehash_LatentPathingCallback
 {
     unsigned int key;
     unsigned int pad04;
     void* value;
     void* value2;
-    Entry_BSTScatterTableBase_Rehash_BGSGameScriptPathingCallbackMgr* next;
+    Entry_BSTScatterTableBase_Rehash_LatentPathingCallback* next;
 };
 
-struct Table_BSTScatterTableBase_Rehash_BGSGameScriptPathingCallbackMgr
+struct Table_BSTScatterTableBase_Rehash_LatentPathingCallback
 {
     unsigned int pad00;
     unsigned int capacity;
@@ -1766,20 +1766,20 @@ struct Table_BSTScatterTableBase_Rehash_BGSGameScriptPathingCallbackMgr
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_BGSGameScriptPathingCallbackMgr* entries;
+    Entry_BSTScatterTableBase_Rehash_LatentPathingCallback* entries;
 };
 
-void BSTScatterTableKernel_SetAt_BGSGameScriptPathingCallbackMgr_2(Table_BSTScatterTableBase_Rehash_BGSGameScriptPathingCallbackMgr* table, Entry_BSTScatterTableBase_Rehash_BGSGameScriptPathingCallbackMgr* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_BGSGameScriptPathingCallbackMgr* source);
+void BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_LatentPathingCallback* table, Entry_BSTScatterTableBase_Rehash_LatentPathingCallback* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_LatentPathingCallback* source);
 
-void BSTScatterTableBase_Rehash_BGSGameScriptPathingCallbackMgr(Table_BSTScatterTableBase_Rehash_BGSGameScriptPathingCallbackMgr* table)
+void BSTScatterTableBase_Rehash_LatentPathingCallback(Table_BSTScatterTableBase_Rehash_LatentPathingCallback* table)
 {
     unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_BGSGameScriptPathingCallbackMgr* oldEntries = table->entries;
+    Entry_BSTScatterTableBase_Rehash_LatentPathingCallback* oldEntries = table->entries;
     unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_BGSGameScriptPathingCallbackMgr* entries = (Entry_BSTScatterTableBase_Rehash_BGSGameScriptPathingCallbackMgr*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_BGSGameScriptPathingCallbackMgr), 0, false);
+    Entry_BSTScatterTableBase_Rehash_LatentPathingCallback* entries = (Entry_BSTScatterTableBase_Rehash_LatentPathingCallback*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_LatentPathingCallback), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -1796,15 +1796,15 @@ void BSTScatterTableBase_Rehash_BGSGameScriptPathingCallbackMgr(Table_BSTScatter
 
     if (oldEntries)
     {
-        Entry_BSTScatterTableBase_Rehash_BGSGameScriptPathingCallbackMgr* e = oldEntries;
+        Entry_BSTScatterTableBase_Rehash_LatentPathingCallback* e = oldEntries;
         while (oldCapacity)
         {
             --oldCapacity;
             if (e->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_BGSGameScriptPathingCallbackMgr_2(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
+                BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_BSTScatterTableHeapAllocator(table, table->entries, hash, e);
             }
             ++e;
         }
@@ -1813,10 +1813,10 @@ void BSTScatterTableBase_Rehash_BGSGameScriptPathingCallbackMgr(Table_BSTScatter
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSGameScriptPathingCallbackMgr
+}   // namespace ns_BSTScatterTableBase_Rehash_LatentPathingCallback
 
 // @f4 0x141341d70
-namespace ns_BSTHashMapBase_Remove_BGSGameScriptPathingCallbackMgr {
+namespace ns_BSTHashMapBase_Remove_LatentPathingCallback {
 struct UnkMap
 {
     uint64_t unk00;
@@ -1832,29 +1832,29 @@ struct UnkOwner
     UnkMap map;  // 08
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptPathingCallbackMgr(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
+void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_LatentPathingCallback(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
 
-bool BSTHashMapBase_Remove_BGSGameScriptPathingCallbackMgr(UnkOwner* a_this, const uint32_t* a_key)
+bool BSTHashMapBase_Remove_LatentPathingCallback(UnkOwner* a_this, const uint32_t* a_key)
 {
     UnkMap* map = &a_this->map;
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *a_key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptPathingCallbackMgr(map, map->entries, hash, a_key, &result);
+    BSCRC32_GenerateCRC_2(&hash, *a_key, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_LatentPathingCallback(map, map->entries, hash, a_key, &result);
 }
-}   // namespace ns_BSTHashMapBase_Remove_BGSGameScriptPathingCallbackMgr
+}   // namespace ns_BSTHashMapBase_Remove_LatentPathingCallback
 
 // @f4 0x141341dc0
-namespace ns_BSTScatterTableKernel_Remove_BGSGameScriptPathingCallbackMgr {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptPathingCallbackMgr(void* self, void* a, void* b, void* c, void* scratch);
+namespace ns_BSTScatterTableKernel_Remove_LatentPathingCallback {
+uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_LatentPathingCallback(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_BGSGameScriptPathingCallbackMgr(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_LatentPathingCallback(void* self, void* a, void* b, void* c)
 {
     uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptPathingCallbackMgr(self, a, b, c, scratch);
+    return BSTScatterTableKernel_ConditionalRemoveAt_LatentPathingCallback(self, a, b, c, scratch);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_BGSGameScriptPathingCallbackMgr
+}   // namespace ns_BSTScatterTableKernel_Remove_LatentPathingCallback
 
 // @f4 0x141341de0
 namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_RemoveFast {
@@ -1874,7 +1874,7 @@ void BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_RemoveFast(void* st
 }   // namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x141341e40
-namespace ns_BSTScatterTableBase_RemoveImpl_BGSGameScriptPathingCallbackMgr {
+namespace ns_BSTScatterTableBase_RemoveImpl_LatentPathingCallback {
 struct UnkMap
 {
     uint64_t unk00;
@@ -1884,20 +1884,20 @@ struct UnkMap
     void* entries;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* out, uint32_t key, uint32_t seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptPathingCallbackMgr(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
+void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
+void* BSTScatterTableKernel_ConditionalRemoveAt_LatentPathingCallback(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
 
-void* BSTScatterTableBase_RemoveImpl_BGSGameScriptPathingCallbackMgr(UnkMap* map, const uint32_t* key)
+void* BSTScatterTableBase_RemoveImpl_LatentPathingCallback(UnkMap* map, const uint32_t* key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
     bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptPathingCallbackMgr(map, map->entries, hash, key, &found);
+    return BSTScatterTableKernel_ConditionalRemoveAt_LatentPathingCallback(map, map->entries, hash, key, &found);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSGameScriptPathingCallbackMgr
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_LatentPathingCallback
 
 // @f4 0x141341ea0
-namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptPathingCallbackMgr_2 {
+namespace ns_BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_BSTScatterTableHeapAllocator {
 struct SetEntry
 {
     uint32_t key;
@@ -1914,7 +1914,7 @@ struct SetTable
     SetEntry* chainEnd;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 {
@@ -1933,7 +1933,7 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BGSGameScriptPathingCallbackMgr_2(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
 {
     if (entries) {
     SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
@@ -1945,7 +1945,7 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptPathingCallbackMgr_2(SetTable* tab
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
         memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
@@ -1964,10 +1964,10 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptPathingCallbackMgr_2(SetTable* tab
     }
     return false;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptPathingCallbackMgr_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_BSTScatterTableHeapAllocator
 
 // @f4 0x141342030
-namespace ns_BSTScatterTableBase_SetAtImpl_u_int_GameScript_Internal_LatentPathingCallback {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_GameScript_BGSGameScriptPathingCallbackMgr_2 {
 // A hash map whose entry table sits at +0x20.
 struct HashMap
 {
@@ -1978,27 +1978,27 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptPathingCallbackMgr(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_BGSGameScriptPathingCallbackMgr(HashMap* map);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
+void BSTScatterTableBase_Rehash_LatentPathingCallback(HashMap* map);
 
 inline uint32_t CalcHash(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_u_int_GameScript_Internal_LatentPathingCallback(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_GameScript_BGSGameScriptPathingCallbackMgr_2(HashMap* map, const uint32_t* key, void* value)
 {
     uint32_t hash = CalcHash(*key);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptPathingCallbackMgr(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
     {
-        BSTScatterTableBase_Rehash_BGSGameScriptPathingCallbackMgr(map);
+        BSTScatterTableBase_Rehash_LatentPathingCallback(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_u_int_GameScript_Internal_LatentPathingCallback
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_GameScript_BGSGameScriptPathingCallbackMgr_2
 
 // @f4 0x141342150
 namespace ns_BSTEventSource_BSPathEvent_UnregisterSink {
@@ -2103,7 +2103,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptPathingCallbackMgr()
 // @f4 0x142ad3f60
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptPathingCallbackMgr {
 extern BSFixedString sEmptyStateNameC_BGSGameScriptPathingCallbackMgr;
-extern const char string_2[];  // ""
+extern const char str_empty[];  // ""
 
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
 int atexit_atonexit(void (*function)());
@@ -2112,7 +2112,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptPathingCallbackMgr(
 // Dynamic initializer: sets the global string to the empty string and registers its release at exit.
 void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptPathingCallbackMgr()
 {
-    BSFixedString_ctor_char(&sEmptyStateNameC_BGSGameScriptPathingCallbackMgr, string_2);
+    BSFixedString_ctor_char(&sEmptyStateNameC_BGSGameScriptPathingCallbackMgr, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptPathingCallbackMgr);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptPathingCallbackMgr
@@ -2151,7 +2151,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptPathingCallbackMgr()
 
 // @f4 0x142ad3ff0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptPathingCallbackMgr {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptPathingCallbackMgr[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -2159,7 +2159,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptPathing
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptPathingCallbackMgr()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptPathingCallbackMgr, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptPathingCallbackMgr, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptPathingCallbackMgr);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptPathingCallbackMgr

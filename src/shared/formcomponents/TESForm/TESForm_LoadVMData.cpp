@@ -10,18 +10,18 @@ public:
     void Deallocate(void* apMemory);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope
 {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
 
-extern const char string_44[9];
+extern const char str_ShowNext[9];
 
 namespace BSCoreMessage
 {
@@ -225,7 +225,7 @@ public:
      class BSTSmartPointerVM spVM;
 };
 
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 class TESDataHandler
 {
@@ -233,7 +233,7 @@ public:
     char pad0[0x1010];
     bool bBackgroundLoadVMData;
 };
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern bool bBackgroundLoadVMData_uValue_str;
 
 class IOTask
@@ -333,21 +333,21 @@ void TESForm::LoadVMData(TESFile* apFile) const
     MemoryContextScope context(0x16);
     if (apFile->m_currentform.sVersion >= 0x12)
     {
-        BSTSmartPointerVM pvm(BSTSingletonSDMBase_pinstanceS_45->spVM);
+        BSTSmartPointerVM pvm(BSTSingletonSDMBase_pinstanceS_GameVM->spVM);
         BSScript::ObjectBindPolicy& rbindPolicy = pvm->GetObjectBindPolicy();
         uint32_t uiSize = apFile->m_actualChunkSize;
         if (uiSize)
         {
             if (uiSize > 0x100000)
             {
-                BSCoreMessage::Command(string_44, 0, 0, 0);
+                BSCoreMessage::Command(str_ShowNext, 0, 0, 0);
             }
             else
             {
                 void* pbuffer = MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uiSize, 8);
                 uint64_t uiHandle = pvm->GetObjectHandlePolicy().GetHandleForObject(cFormType, this);
                 apFile->GetChunkData(pbuffer, uiSize);
-                if (bBackgroundLoadVMData_uValue_str && BSTSingletonSDMBase_pinstanceS_17->bBackgroundLoadVMData)
+                if (bBackgroundLoadVMData_uValue_str && BSTSingletonSDMBase_pinstanceS_TESDataHandler->bBackgroundLoadVMData)
                 {
                     BSVMLoadTask* ptask = new BSVMLoadTask(pbuffer, uiSize, uiHandle, apFile, Unk50() != 0);
                     pIOManager_2->AddTask(ptask);

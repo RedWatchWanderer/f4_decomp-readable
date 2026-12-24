@@ -134,7 +134,7 @@ class BSTHashMap
 class NiControllerSequence;
 
 // NiControllerSequence::StartBlend (src: PDB 1.10.155), called on the source sequence; not in the shared map
-bool NiControllerSequence_StartBlend_NiControllerSequence_2(NiControllerSequence* pkSourceSequence, NiControllerSequence* pkDestSequence, float fDuration,
+bool NiControllerSequence_StartBlend(NiControllerSequence* pkSourceSequence, NiControllerSequence* pkDestSequence, float fDuration,
     float fDestFrame, int iPriority, float fSourceWeight, float fDestWeight, NiControllerSequence* pkTimeSyncSeq);
 
 // src: PDB 1.10.155 (member, both BlendFromSequence overloads and their parameters)
@@ -148,7 +148,7 @@ public:
         float fDuration, float fDestFrame, int iPriority, float fSourceWeight, float fDestWeight,
         NiControllerSequence* pkTimeSyncSeq)
     {
-        return NiControllerSequence_StartBlend_NiControllerSequence_2(pkSourceSequence, pkDestSequence, fDuration, fDestFrame, iPriority, fSourceWeight,
+        return NiControllerSequence_StartBlend(pkSourceSequence, pkDestSequence, fDuration, fDestFrame, iPriority, fSourceWeight,
             fDestWeight, pkTimeSyncSeq);
     }
 

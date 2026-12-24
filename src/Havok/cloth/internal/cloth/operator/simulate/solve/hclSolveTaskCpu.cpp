@@ -6,7 +6,7 @@
 // @f4 0x141fb73c0
 namespace ns_hclSimulateOperator_solveTaskCpu {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 struct hkMonitorStream {
   struct TimerCommand {
     const char *name;
@@ -121,14 +121,14 @@ void hclSimulateOperator::_solveTaskCpu(const hclClothInstance *clothInstance,
     }
     _collideAndSolveTaskCpu(clothInstance, simClothInstance, timeStep);
   }
-  hkMonitorStream::getInstance().timer(string_92);
+  hkMonitorStream::getInstance().timer(str_Et);
 }
 }   // namespace ns_hclSimulateOperator_solveTaskCpu
 
 // @f4 0x141fb7640
 namespace ns_hclSimulateOperator_solveTaskOrderedCpu {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 struct hkMonitorStream {
   struct TimerCommand {
     const char *name;
@@ -260,6 +260,6 @@ void hclSimulateOperator::_solveTaskOrderedCpu(
       if (simClothInstance->m_simClothData->m_antiPinchConstraintSets[i]
               ->m_type == 19)
         simClothInstance->antiPinchData(i)->step(timeStep);
-  hkMonitorStream::getInstance().timer(string_92);
+  hkMonitorStream::getInstance().timer(str_Et);
 }
 }   // namespace ns_hclSimulateOperator_solveTaskOrderedCpu

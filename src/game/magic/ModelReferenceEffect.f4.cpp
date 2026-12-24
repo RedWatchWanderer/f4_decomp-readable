@@ -564,12 +564,12 @@ struct ModelQueue {
     unsigned lock;
     ModelEntry *head, **tail;
 };
-extern void BSResource_EntryQueue_Push_BGSDeferredPathHelper(void*, void*);
+extern void BSResource_EntryQueue_Push_NiNode(void*, void*);
 struct ReleaseQueue {
     ModelQueue buckets[512];
     volatile unsigned step;
     void PushAbsolute(ModelEntry* entry, unsigned n) {
-        BSResource_EntryQueue_Push_BGSDeferredPathHelper(&buckets[n % 512], entry);
+        BSResource_EntryQueue_Push_NiNode(&buckets[n % 512], entry);
     }
     void Push(ModelEntry* entry, unsigned delay) {
         PushAbsolute(entry, step + delay);
@@ -579,7 +579,7 @@ struct ModelDatabase {
     char cacheAndStreamer[0x88700];
     ReleaseQueue queue;
 };
-extern ModelDatabase* BSTSingletonSDMBase_pinstanceS_4;
+extern ModelDatabase* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void*);
 
 struct ModelHandle {
@@ -588,7 +588,7 @@ struct ModelHandle {
     ~ModelHandle() {
         ModelEntry* current = entry;
         if (current) {
-            ModelDatabase* db = BSTSingletonSDMBase_pinstanceS_4;
+            ModelDatabase* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
             if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(current))
                 db->queue.Push(current, 511);
         }
@@ -1001,11 +1001,11 @@ public:
     static __declspec(noalias) bool GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& pointer);
 };
 
-extern "C" __declspec(thread) int etMemContextS_2;
+extern "C" __declspec(thread) int etMemContextS;
 
 struct MemoryContextScope {
-    explicit MemoryContextScope(int context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    explicit MemoryContextScope(int context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 
 private:
     int previous;

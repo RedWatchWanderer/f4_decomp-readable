@@ -4,7 +4,7 @@
 
 // @f4 0x14262d080
 namespace ns_bnet_UgcLogT_GetName {
-extern char string_2836;
+extern char str_UGC;
 
 class BGSProcedureRangeExecState
 {
@@ -14,6 +14,6 @@ public:
 
 const void* BGSProcedureRangeExecState::bnet_UgcLogT_GetName() const
 {
-    return &string_2836;
+    return &str_UGC;
 }
 }   // namespace ns_bnet_UgcLogT_GetName

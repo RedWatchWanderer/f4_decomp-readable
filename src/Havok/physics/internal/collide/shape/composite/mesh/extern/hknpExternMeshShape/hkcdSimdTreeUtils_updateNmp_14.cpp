@@ -33,14 +33,14 @@ struct hkcdSimdTree
 namespace hkcdSimdTreeUtils
 {
 template <int Mask>
-void updateNmp_14168a630(const hkcdSimdTree::Node* node,
+void updateNmp(const hkcdSimdTree::Node* node,
     const hkcdSimdTree::TransposedAabb* __restrict aabb,
     hkcdSimdTree::TransposedAabb* __restrict nmp);
 }
 
 // src: PC_PDB_2019 0x14168a630
 template <>
-void hkcdSimdTreeUtils::updateNmp_14168a630<13>(const hkcdSimdTree::Node* node,
+void hkcdSimdTreeUtils::updateNmp<13>(const hkcdSimdTree::Node* node,
     const hkcdSimdTree::TransposedAabb* __restrict aabb,
     hkcdSimdTree::TransposedAabb* __restrict nmp)
 {

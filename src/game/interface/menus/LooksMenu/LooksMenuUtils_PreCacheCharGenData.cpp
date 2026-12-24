@@ -26,13 +26,13 @@ extern uint8_t * LooksMenuUtils_pVendor;
 extern uint8_t * LooksMenuUtils_pChargenUtils;
 extern uint32_t LooksMenuUtils_EditMode;
 extern uint8_t * pPlayer_2;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 uint64_t BGSChargenUtils_ctor(uint8_t *, uint8_t *, bool);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // src: PC_PDB_2019 0x140b42af0
@@ -45,7 +45,7 @@ void LooksMenuUtils::PreCacheCharGenData()
 
     MemoryContextScope ctx0(0x42);
     v3 = LooksMenuUtils_pChargenUtils;
-    if (v3 != (uint8_t *)0x0) goto LAB_140b42bdd;
+    if (v3 != (uint8_t *)0x0) goto LocalLAB;
     v3 = (uint8_t *)0x0;
     if (LooksMenuUtils_pTarget1 != (uint8_t *)0x0) {
         v2 = v3;
@@ -53,10 +53,10 @@ void LooksMenuUtils::PreCacheCharGenData()
             v2 = LooksMenuUtils_pTarget1;
         }
         v4 = LooksMenuUtils_pTarget1;
-        if (v2 == (uint8_t *)0x0) goto LAB_140b42b57;
+        if (v2 == (uint8_t *)0x0) goto LAB;
     }
     else {
-LAB_140b42b57:
+LAB:
         v4 = pPlayer_2;
     }
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -72,7 +72,7 @@ LAB_140b42b57:
     LooksMenuUtils_pChargenUtils = v3;
     ((::BGSChargenUtils *)(v3))->Initialize((::TESObjectREFR *)(LooksMenuUtils_pVendor), (::BGSChargenUtils::EditMode)(LooksMenuUtils_EditMode));
     v3 = LooksMenuUtils_pChargenUtils;
-LAB_140b42bdd:
+LocalLAB:
     ((::BGSChargenUtils *)(v3))->PreLoadAllPresetTextures();
     return;
 }

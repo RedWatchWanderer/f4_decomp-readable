@@ -179,15 +179,15 @@ struct FindTriangleForLocationTraversableFilter : FindTriangleForLocationFilter 
 };
 
 // The path queries construct, assign and destroy locations through out-of-line calls.
-extern void BSPathingLocation_ctor_void(BSPathingLocation*);
-extern void BSPathingLocation_ctor_BSPathingLocation(BSPathingLocation*, const BSPathingLocation&);
+extern void BSPathingLocation_ctor(BSPathingLocation*);
+extern void BSPathingLocation_ctor_2(BSPathingLocation*, const BSPathingLocation&);
 // The triangle constructor returns the new location for the following assignment.
-extern BSPathingLocation* BSPathingLocation_ctor_NiPoint3_BSNavmeshInfo_u_short(BSPathingLocation*, const NiPoint3&, const BSNavmeshInfo*, unsigned short);
-extern void BSPathingLocation_ctor_NiPoint3_BSPathingLocation(BSPathingLocation*, const NiPoint3&, const BSPathingLocation&);
+extern BSPathingLocation* BSPathingLocation_ctor_ushort(BSPathingLocation*, const NiPoint3&, const BSNavmeshInfo*, unsigned short);
+extern void BSPathingLocation_ctor_NiPoint3(BSPathingLocation*, const NiPoint3&, const BSPathingLocation&);
 extern void BSPathingLocation_dtor(BSPathingLocation*);
 extern BSPathingLocation& BSPathingLocation_operator_assign(BSPathingLocation*, const BSPathingLocation&);
 extern bool BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(BSPathingLocation*, FindTriangleForLocationFilter&);  // ResolveNavMeshInfo
-extern bool BSPathingLocation_ResolveNavMeshInfo_void(BSPathingLocation*);  // ResolveNavMeshInfo
+extern bool BSPathingLocation_ResolveNavMeshInfo(BSPathingLocation*);  // ResolveNavMeshInfo
 extern bool BSPathingLocation_GetFastNavMeshTriLocation(const BSPathingLocation*, BSFastNavmeshTriLocation&);  // GetFastNavMeshTriLocation
 extern float BSPathingLocation_GetNavMeshHeightOffset(BSPathingLocation*);  // GetNavMeshHeightOffset
 extern bool BSPathingLocation_HasNavMeshData(const BSPathingLocation*);  // HasNavMeshData
@@ -200,9 +200,9 @@ static inline bool IsWithinHeight(BSPathingLocation& location, float maxHeight)
 class PathingLocation {
 public:
     BSPathingLocation value;
-    PathingLocation() { BSPathingLocation_ctor_void(&value); }
-    PathingLocation(const PathingLocation& other) { BSPathingLocation_ctor_BSPathingLocation(&value, other.value); }
-    PathingLocation(const NiPoint3& at, const BSPathingLocation& base) { BSPathingLocation_ctor_NiPoint3_BSPathingLocation(&value, at, base); }
+    PathingLocation() { BSPathingLocation_ctor(&value); }
+    PathingLocation(const PathingLocation& other) { BSPathingLocation_ctor_2(&value, other.value); }
+    PathingLocation(const NiPoint3& at, const BSPathingLocation& base) { BSPathingLocation_ctor_NiPoint3(&value, at, base); }
     ~PathingLocation() { BSPathingLocation_dtor(&value); }
 };
 
@@ -213,7 +213,7 @@ public:
     PathingLocation MakePathingLocation(const Actor*);
     PathingLocation MakePathingLocation(const NiPoint3&, TESObjectREFR*);
 };
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 class TES {
 public:
@@ -261,22 +261,22 @@ struct BSNavmeshRaycast {
     const NiPoint3& rGoalLocation;
     BSNavmeshRaycast(const BSFastNavmeshEdgeLocation& s, const NiPoint3& g) : rStartLocation(s), rGoalLocation(g) {}
 };
-extern bool BSNavmeshRaycast_Cast_CombatUtilities_2(BSNavmeshRaycast* self, FindMatchingEdgeFunctorUseHandles& arFindMatchingEdgeFunctor,
+extern bool BSNavmeshRaycast_Cast_CheckStraightPathLineOfSightFilter(BSNavmeshRaycast* self, FindMatchingEdgeFunctorUseHandles& arFindMatchingEdgeFunctor,
                           const CombatNavmeshUtilities::CheckStraightPathLineOfSightFilter& arTraverseFunctor,
                           BSFastNavmeshEdgeLocation& arOutLocation);
-extern bool BSNavmeshRaycast_Cast_CombatUtilities(BSNavmeshRaycast* self, FindMatchingEdgeFunctorUseHandles& arFindMatchingEdgeFunctor,
+extern bool BSNavmeshRaycast_Cast_CheckNavmeshLineOfSightFilter(BSNavmeshRaycast* self, FindMatchingEdgeFunctorUseHandles& arFindMatchingEdgeFunctor,
                           const CombatNavmeshUtilities::CheckNavmeshLineOfSightFilter& arTraverseFunctor,
                           BSFastNavmeshEdgeLocation& arOutLocation);
 
 static inline bool Cast(BSNavmeshRaycast& r, FindMatchingEdgeFunctorUseHandles& m,
                         const CombatNavmeshUtilities::CheckStraightPathLineOfSightFilter& f, BSFastNavmeshEdgeLocation& o)
 {
-    return BSNavmeshRaycast_Cast_CombatUtilities_2(&r, m, f, o);
+    return BSNavmeshRaycast_Cast_CheckStraightPathLineOfSightFilter(&r, m, f, o);
 }
 static inline bool Cast(BSNavmeshRaycast& r, FindMatchingEdgeFunctorUseHandles& m,
                         const CombatNavmeshUtilities::CheckNavmeshLineOfSightFilter& f, BSFastNavmeshEdgeLocation& o)
 {
-    return BSNavmeshRaycast_Cast_CombatUtilities(&r, m, f, o);
+    return BSNavmeshRaycast_Cast_CheckNavmeshLineOfSightFilter(&r, m, f, o);
 }
 
 namespace CombatNavmeshUtilities {
@@ -286,7 +286,7 @@ __forceinline bool CheckNavmeshLineOfSight(BSPathingLocation& arStart, const NiP
                                            const Filter& arFilter, FindMatchingEdgeFunctorUseHandles& arMatcher)
 {
     bool clear = false;
-    if (BSPathingLocation_ResolveNavMeshInfo_void(&arStart) && BSPathingLocation_HasNavMeshData(&arStart)) {
+    if (BSPathingLocation_ResolveNavMeshInfo(&arStart) && BSPathingLocation_HasNavMeshData(&arStart)) {
         BSFastNavmeshEdgeLocation start;
         start.navmesh = arStart.pNavMesh->navmesh;
         start.triangle = arStart.usTriangle;
@@ -301,7 +301,7 @@ __forceinline bool CheckNavmeshLineOfSight(BSPathingLocation& arStart, const NiP
             hit.navmesh->ComputeTriangleZForLocation(hit.triangle, hit.location, hit.location.z);
         }
         BSPathingLocation location;
-        BSPathingLocation_operator_assign(&arIntersection, *BSPathingLocation_ctor_NiPoint3_BSNavmeshInfo_u_short(&location, hit.location, BSNavmesh_QNavmeshInfo(hit.navmesh), hit.triangle));
+        BSPathingLocation_operator_assign(&arIntersection, *BSPathingLocation_ctor_ushort(&location, hit.location, BSNavmesh_QNavmeshInfo(hit.navmesh), hit.triangle));
         BSPathingLocation_dtor(&location);
     } else {
         BSPathingLocation_operator_assign(&arIntersection, arStart);
@@ -365,8 +365,8 @@ bool CombatUtilities::CheckStraightPathNavmesh(TESObjectREFR* apRef, const NiPoi
 {
     Actor* pActor = AsActor(apRef);
     PathingLocation startPathingLocation((pActor && pActor->data.Location == arStartLocation)
-                                             ? BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(pActor)
-                                             : BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(arStartLocation, apRef));
+                                             ? BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pActor)
+                                             : BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(arStartLocation, apRef));
     __declspec(align(16)) NiPoint3A moveVector;
     moveVector = arEndLocation - arStartLocation;
     moveVector.z = 0.0f;

@@ -9,21 +9,21 @@ namespace ns_ConcreteObjectFormFactory_BGSAttractionRule_151_120_4_ctor {
 class BGSAttractionRule;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_1402a28f0 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_1402a28f0(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_1402a28f0();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_1402a28f0* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_1402a28f0 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_1402a28f0(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 
@@ -110,11 +110,11 @@ struct Object
 	Member30_Object k30;
 };
 
-void BSFixedString_operator_assign_BSFixedString_2(void*, const BSFixedString&);
+void BSFixedString_operator_assign_2(void*, const BSFixedString&);
 
 unsigned char BGSAttractionRule_SetFormEditorID(Object* apThis, const char* apArg1)
 {
-	BSFixedString_operator_assign_BSFixedString_2(&apThis->k30, BSFixedString(apArg1));
+	BSFixedString_operator_assign_2(&apThis->k30, BSFixedString(apArg1));
 	return 1;
 }
 }   // namespace ns_BGSAttractionRule_SetFormEditorID

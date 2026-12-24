@@ -49,7 +49,7 @@ struct png_struct_def {
 
 extern png_bytep png_malloc(png_structp, png_alloc_size_t);
 extern png_bytep png_calloc(png_structp, png_alloc_size_t);
-extern void png_zlib_claim_2(png_structp, int);
+extern void png_zlib_claim(png_structp, int);
 
 #define PNG_FILTER_SUB   0x10
 #define PNG_FILTER_UP    0x20
@@ -127,7 +127,7 @@ void png_write_start_row(png_structp png_ptr)
       png_ptr->usr_width = png_ptr->width;
    }
 
-   png_zlib_claim_2(png_ptr, 1);
+   png_zlib_claim(png_ptr, 1);
    png_ptr->avail_out = (png_uint_32)png_ptr->zbuf_size;
    png_ptr->next_out = png_ptr->zbuf;
 }

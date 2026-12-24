@@ -8,25 +8,25 @@
 // @f4 0x1413f2d30
 namespace ns_GameScript_BindTESLevItemToScript {
 extern "C" {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
-extern const char string_152[];
-extern const char string_1171[];
+extern const char str_LeveledItem[];
+extern const char str_AddForm[];
 void GameScript_mem_LeveledItem_AddForm();
-void* __fastcall BSScript_NativeFunction3_ctor_BGSTESLevItemBindings(void* obj, const char* fnName, const char* clsName, void (*cb)(), void* vmHolder);
-extern const char string_1172[];
+void* __fastcall BSScript_NativeFunction3_ctor_TESLevItem(void* obj, const char* fnName, const char* clsName, void (*cb)(), void* vmHolder);
+extern const char str_Revert[];
 extern void* BSScript_NativeFunction0_TESLevItem_void_vftable[];
 void GameScript_BindTESLevItemToScript_mem_LeveledItem_Revert_LeveledItem_Revert();
-void __fastcall BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(void* obj, const char* fnName, const char* clsName, bool isStatic, uint32_t numParams);
+void __fastcall BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* obj, const char* fnName, const char* clsName, bool isStatic, uint32_t numParams);
 }
 
 struct AutoTag {
     uint32_t prev;
-    AutoTag(uint32_t v) : prev(etMemContextS_2) { etMemContextS_2 = v; }
-    ~AutoTag() { etMemContextS_2 = prev; }
+    AutoTag(uint32_t v) : prev(etMemContextS) { etMemContextS = v; }
+    ~AutoTag() { etMemContextS = prev; }
 };
 
 struct ParamEntry {
@@ -45,7 +45,7 @@ struct NativeFn {
     void (*cb)();
 };
 
-struct VM_1413f2d30 {
+struct LocalVM {
     virtual void Pad0() = 0; virtual void Pad1() = 0; virtual void Pad2() = 0; virtual void Pad3() = 0;
     virtual void Pad4() = 0; virtual void Pad5() = 0; virtual void Pad6() = 0; virtual void Pad7() = 0;
     virtual void Pad8() = 0; virtual void Pad9() = 0; virtual void Pad10() = 0; virtual void Pad11() = 0;
@@ -59,7 +59,7 @@ struct VM_1413f2d30 {
 };
 
 struct VMHolder {
-    VM_1413f2d30* vm;
+    LocalVM* vm;
 };
 
 // Registers TESLevItem native functions with the Papyrus virtual machine.
@@ -71,7 +71,7 @@ void BindTESLevItemToScript(VMHolder* holder) {
     }
     NativeFn* obj0 = reinterpret_cast<NativeFn*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x58, 0, false));
     if (obj0) {
-        obj0 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction3_ctor_BGSTESLevItemBindings(obj0, string_1171, string_152, &GameScript_mem_LeveledItem_AddForm, holder));
+        obj0 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction3_ctor_TESLevItem(obj0, str_AddForm, str_LeveledItem, &GameScript_mem_LeveledItem_AddForm, holder));
     } else {
         obj0 = 0;
     }
@@ -81,15 +81,15 @@ void BindTESLevItemToScript(VMHolder* holder) {
     }
     NativeFn* obj1 = reinterpret_cast<NativeFn*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x58, 0, false));
     if (obj1) {
-        BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(obj1, string_1172, string_152, false, 0);
+        BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(obj1, str_Revert, str_LeveledItem, false, 0);
         obj1->vtbl = BSScript_NativeFunction0_TESLevItem_void_vftable;
         obj1->cb = &GameScript_BindTESLevItemToScript_mem_LeveledItem_Revert_LeveledItem_Revert;
         union { uint64_t raw; uint32_t lo; } ti;
         ti.raw = 0;
         ti.lo = 0;
-        uint32_t curTag = etMemContextS_2;
+        uint32_t curTag = etMemContextS;
         obj1->retType = ti.raw;
-        etMemContextS_2 = curTag;
+        etMemContextS = curTag;
     } else {
         obj1 = 0;
     }
@@ -98,7 +98,7 @@ void BindTESLevItemToScript(VMHolder* holder) {
 }   // namespace ns_GameScript_BindTESLevItemToScript
 
 // @f4 0x1413f2f30
-namespace ns_BSScript_NativeFunction3_ctor_BGSTESLevItemBindings {
+namespace ns_BSScript_NativeFunction3_ctor_TESLevItem {
 // src: PC_PDB_2019 0x1413f2f30
 
 struct BSIntrusiveRefCounted {
@@ -142,12 +142,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -380,4 +380,4 @@ template NativeFunction3<TESLevItem, void, TESForm*, unsigned int, unsigned int>
     const BSTSmartPointer<IVirtualMachine>&);
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction3_ctor_BGSTESLevItemBindings
+}   // namespace ns_BSScript_NativeFunction3_ctor_TESLevItem

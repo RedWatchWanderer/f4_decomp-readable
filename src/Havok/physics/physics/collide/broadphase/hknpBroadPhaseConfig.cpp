@@ -5,6 +5,9 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkAabb16.h"
+#include <stddef.h>
+#include <stdint.h>
 
 // @f4 0x141769dc0
 namespace ns_hknpBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag {
@@ -25,7 +28,7 @@ Object* hknpBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 }   // namespace ns_hknpBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141769de0
-namespace ns_hknpDefaultBroadPhaseConfig_ctor_void {
+namespace ns_hknpDefaultBroadPhaseConfig_ctor_hknpBroadPhaseConfig {
 extern "C" {
 extern uint8_t hknpDefaultBroadPhaseConfig_vftable[];
 }
@@ -46,10 +49,10 @@ struct hknpDefaultBroadPhaseConfig : hknpBroadPhaseConfig
 {
     Layer m_layers[4];
 
-    hknpDefaultBroadPhaseConfig* hknpDefaultBroadPhaseConfig_ctor_void();
+    hknpDefaultBroadPhaseConfig* hknpDefaultBroadPhaseConfig_ctor_hknpBroadPhaseConfig();
 };
 
-hknpDefaultBroadPhaseConfig* hknpDefaultBroadPhaseConfig::hknpDefaultBroadPhaseConfig_ctor_void()
+hknpDefaultBroadPhaseConfig* hknpDefaultBroadPhaseConfig::hknpDefaultBroadPhaseConfig_ctor_hknpBroadPhaseConfig()
 {
     m_memSizeAndFlags = 0xffff0001u;
     vftable = (void*)hknpDefaultBroadPhaseConfig_vftable;
@@ -64,7 +67,7 @@ hknpDefaultBroadPhaseConfig* hknpDefaultBroadPhaseConfig::hknpDefaultBroadPhaseC
     m_layers[1].m_enabled = (uint8_t)1;
     return result;
 }
-}   // namespace ns_hknpDefaultBroadPhaseConfig_ctor_void
+}   // namespace ns_hknpDefaultBroadPhaseConfig_ctor_hknpBroadPhaseConfig
 
 // @f4 0x141769e30
 namespace ns_hknpDefaultBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag {
@@ -146,7 +149,7 @@ hknpBroadPhaseConfig_Layer_ctor::hknpBroadPhaseConfig_Layer_ctor()
 }   // namespace ns_hknpBroadPhaseConfig_Layer_ctor
 
 // @f4 0x141769ef0
-namespace ns_hknpBroadPhaseConfig_ctor_void {
+namespace ns_hknpBroadPhaseConfig_ctor {
 struct Object;
 
 struct Object
@@ -157,13 +160,13 @@ struct Object
 
 extern unsigned char hknpBroadPhaseConfig_vftable[];
 
-Object* hknpBroadPhaseConfig_ctor_void(Object* apArg1)
+Object* hknpBroadPhaseConfig_ctor(Object* apArg1)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hknpBroadPhaseConfig_vftable;
     return apArg1;
 }
-}   // namespace ns_hknpBroadPhaseConfig_ctor_void
+}   // namespace ns_hknpBroadPhaseConfig_ctor
 
 // @f4 0x141769f10
 namespace ns_hknpBroadPhaseConfig_dtor {
@@ -316,3 +319,38 @@ hkObj* target(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace ns_hknpBroadPhaseConfig_scalar_deleting_dtor
+
+// @f4 0x14176a030
+namespace ns_hknpDefaultBroadPhaseConfig_scalar_deleting_dtor {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" void* hkBaseObject_vftable;
+
+struct Allocator {
+    virtual void v0();
+    virtual void v1();
+    virtual void Free(void* p, uint32_t size);
+};
+
+struct TlsBlock {
+    uint8_t unk00[0x58];
+    Allocator* alloc58;
+};
+
+struct hkObj {
+    void* vtbl;
+    uint16_t unk08;
+    uint16_t memSizeAndFlags;
+};
+
+hkObj* target(hkObj* self, uint32_t flags) {
+    self->vtbl = &hkBaseObject_vftable;
+    if (flags & 1) {
+        uint16_t sz = self->memSizeAndFlags;
+        uint32_t allocSize = (sz == 0xffff) ? 0x30 : sz;
+        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        tls->alloc58->Free(self, allocSize);
+    }
+    return self;
+}
+}   // namespace ns_hknpDefaultBroadPhaseConfig_scalar_deleting_dtor

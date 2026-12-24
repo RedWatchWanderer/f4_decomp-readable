@@ -20,10 +20,10 @@ public:
 extern uint8_t BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 extern uint8_t * tes_2;
 
-uint8_t * ReferenceEffect_InstantiateTransientHitEffect_TESObjectREFR(uint8_t *, uint8_t *, float, uint8_t *, bool, bool, uint8_t *, bool);
-uint8_t * ReferenceEffect_InstantiateTransientHitEffect_TESScriptFunctions(uint8_t *, uint8_t *, float, uint8_t *, bool, bool, uint8_t *, bool);
+uint8_t * ReferenceEffect_InstantiateTransientHitEffect_TESEffectShader(uint8_t *, uint8_t *, float, uint8_t *, bool, bool, uint8_t *, bool);
+uint8_t * ReferenceEffect_InstantiateTransientHitEffect_BGSArtObject(uint8_t *, uint8_t *, float, uint8_t *, bool, bool, uint8_t *, bool);
 
-uint8_t BSFixedString_ctor_void(uint8_t *);
+uint8_t BSFixedString_ctor(uint8_t *);
 void BSFixedString_dtor(uint8_t *);
 uint8_t BSScript_ICachedErrorMessage_ctor(uint8_t *);
 void BSScript_ICachedErrorMessage_dtor(uint8_t *);
@@ -47,10 +47,10 @@ void GameScript_mem_VisualEffect_Play(uint8_t *a1,uint32_t a2,uint8_t *a3,uint8_
                 }
                 v1 = *(uint8_t **)(a3 + 0x28);
                 if (*(uint8_t **)(a3 + 0x20) != (uint8_t *)0x0) {
-                    ReferenceEffect_InstantiateTransientHitEffect_TESScriptFunctions (a4,*(uint8_t **)(a3 + 0x20),a5,a6, (bool)((uint8_t)(*(uint32_t *)(a3 + 0x30) >> 1) & 1), (bool)((uint8_t)(*(uint32_t *)(a3 + 0x30) >> 2) & 1),(uint8_t *)0x0,false);
+                    ReferenceEffect_InstantiateTransientHitEffect_BGSArtObject (a4,*(uint8_t **)(a3 + 0x20),a5,a6, (bool)((uint8_t)(*(uint32_t *)(a3 + 0x30) >> 1) & 1), (bool)((uint8_t)(*(uint32_t *)(a3 + 0x30) >> 2) & 1),(uint8_t *)0x0,false);
                 }
                 if (v1 != (uint8_t *)0x0) {
-                    ReferenceEffect_InstantiateTransientHitEffect_TESObjectREFR (a4,v1,a5,a6,false,false,(uint8_t *)0x0,false);
+                    ReferenceEffect_InstantiateTransientHitEffect_TESEffectShader (a4,v1,a5,a6,false,false,(uint8_t *)0x0,false);
                 }
             }
             else {
@@ -65,7 +65,7 @@ void GameScript_mem_VisualEffect_Play(uint8_t *a1,uint32_t a2,uint8_t *a3,uint8_
         BSScript_ICachedErrorMessage_ctor((uint8_t *)&m_s28.f0);
         m_s28.f0 = (uint8_t **)(&BSScript_Internal_CachedErrorMessageImpl_char_vftable);
         m_s28.f1 = "Cannot play a visual effect on a None object";
-        BSFixedString_ctor_void(s18);
+        BSFixedString_ctor(s18);
         (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)a1 + 0x1e0)))(a1,&m_s28.f0,a2,2);
         BSFixedString_dtor(s18);
         BSScript_ICachedErrorMessage_dtor((uint8_t *)&m_s28.f0);

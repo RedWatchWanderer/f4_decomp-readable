@@ -91,11 +91,11 @@ class BGSMusicType : public TESForm, public BSIMusicType {};
 
 extern BGSMusicType *BGSAudio_QBattleMusic();
 
-extern const char string_2[];
+extern const char str_empty[];
 
 struct BSMusicEvent {
     BSMusicEvent(BSIMusicType *apMusicType, unsigned int auiEventType)
-        : pMusicType(apMusicType), uiEventType(auiEventType), pName(string_2) {}
+        : pMusicType(apMusicType), uiEventType(auiEventType), pName(str_empty) {}
     BSIMusicType *pMusicType;
     unsigned int uiEventType;
     const char *pName;
@@ -122,7 +122,7 @@ public:
     unsigned char pad_000[0x360];
     unsigned int uiFlags;  // 0x360
 };
-extern BGSSaveLoadGame *pSaveLoadGame_2;
+extern BGSSaveLoadGame *pSaveLoadGame;
 
 class CombatManager {
 public:
@@ -138,7 +138,7 @@ public:
 // src: PC_PDB_2019 0x1410856b0
 void CombatManager::UpdateCombatMusic() {
     bool bPlaying = fCombatMusicStartedTimeStamp != -FLT_MAX;
-    if (CombatMusicUpdateTimer.Elapsed() && !pSaveLoadGame_2->IsFlagSet()) {
+    if (CombatMusicUpdateTimer.Elapsed() && !pSaveLoadGame->IsFlagSet()) {
         CombatMusicUpdateTimer.Start(fCombatMusicUpdateTime_uValue_str);
         bool bShouldPlay = ShouldPlayCombatMusic();
         if (bPlaying != bShouldPlay) {
@@ -308,7 +308,7 @@ public:
 };
 
 // Visitor call operator inferred from the strength walk at 0x141088010.
-int lambda_f5130914_operator_call(const PlayerCombatStrengthCapture* capture, Actor* actor);
+int CombatManager_lambda_f5130914_operator_call(const PlayerCombatStrengthCapture* capture, Actor* actor);
 
 int CombatGroup_ForEachMemberT_lambda_92949aaf(CombatGroup* pGroup, const PlayerDetectedCapture& capture, Actor* pExcludedActor)
 {
@@ -333,7 +333,7 @@ int CombatGroup_ForEachMemberT_lambda_f5130914(CombatGroup* pGroup, const Player
         NiPointer<Actor> actor;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, actor);
         if (actor && actor.m_pObject != pExcludedActor)
-            result = lambda_f5130914_operator_call(&capture, actor);
+            result = CombatManager_lambda_f5130914_operator_call(&capture, actor);
     }
     return result;
 }

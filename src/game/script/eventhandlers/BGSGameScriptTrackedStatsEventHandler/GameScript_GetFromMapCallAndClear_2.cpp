@@ -362,7 +362,7 @@ struct UnregisterObjForEventVisit
 };
 
 // src: PDB 1.10.155 (GameScript::GetFromMapCallAndClear<BSFixedString, GameScript::Internal::StatsEventList, <lambda_f42dd06617fc23b9f4f6b11ee1a5c7d4> >)
-void GameScript_GetFromMapCallAndClear_BGSGameScriptTrackedStatsEventHandler_2(BSTHashMap<BSFixedString, BSTSmartPointer<GameScript::Internal::StatsEventList, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable>& arMap,
+void GameScript_GetFromMapCallAndClear_lambda_f42dd066(BSTHashMap<BSFixedString, BSTSmartPointer<GameScript::Internal::StatsEventList, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable>& arMap,
                    const BSFixedString& arKeyToFind,
                    const UnregisterObjForEventVisit& aFunctor)
 {

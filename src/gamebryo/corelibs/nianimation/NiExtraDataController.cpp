@@ -37,12 +37,12 @@ struct Arg1
 };
 
 void NiSingleInterpController_CopyMembers();
-void BSFixedString_operator_assign_BSFixedString(void*, void*);
+void BSFixedString_operator_assign(void*, void*);
 
 void NiExtraDataController_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiSingleInterpController_CopyMembers();
-	BSFixedString_operator_assign_BSFixedString(&apArg1->k50, &apThis->k50);
+	BSFixedString_operator_assign(&apArg1->k50, &apThis->k50);
 }
 }   // namespace ns_NiExtraDataController_CopyMembers
 
@@ -632,8 +632,8 @@ struct BSFixedString
 };
 
 void NiSingleInterpController_ctor(void* p);
-void BSFixedString_ctor_void(BSFixedString* p);
-void BSFixedString_operator_assign_BSFixedString(BSFixedString* p, const BSFixedString* src);
+void BSFixedString_ctor(BSFixedString* p);
+void BSFixedString_operator_assign(BSFixedString* p, const BSFixedString* src);
 
 // NiExtraDataController  // src: PDB 1.10.155
 struct NiExtraDataController
@@ -649,15 +649,15 @@ NiExtraDataController* NiExtraDataController_ctor_BSFixedString(NiExtraDataContr
 {
     NiSingleInterpController_ctor(self);
     self->vftable = NiExtraDataController_vftable;
-    BSFixedString_ctor_void(&self->m_kExtraDataName);
+    BSFixedString_ctor(&self->m_kExtraDataName);
     self->m_spExtraData = nullptr;
-    BSFixedString_operator_assign_BSFixedString(&self->m_kExtraDataName, name);
+    BSFixedString_operator_assign(&self->m_kExtraDataName, name);
     return self;
 }
 }   // namespace ns_NiExtraDataController_ctor_BSFixedString
 
 // @f4 0x141c553b0
-namespace ns_NiExtraDataController_ctor_void {
+namespace ns_NiExtraDataController_ctor {
 struct Member50
 {
 	char data[0x8];
@@ -672,17 +672,17 @@ struct Object
 };
 void NiSingleInterpController_ctor(Object* apThis);
 extern void* NiExtraDataController_vftable[];
-void BSFixedString_ctor_void(void* apThis);
+void BSFixedString_ctor(void* apThis);
 
-Object* NiExtraDataController_ctor_void(Object* apThis)
+Object* NiExtraDataController_ctor(Object* apThis)
 {
 	NiSingleInterpController_ctor(apThis);
 	apThis->pVtable = NiExtraDataController_vftable;
-	BSFixedString_ctor_void(&apThis->k50);
+	BSFixedString_ctor(&apThis->k50);
 	apThis->u58 = 0;
 	return apThis;
 }
-}   // namespace ns_NiExtraDataController_ctor_void
+}   // namespace ns_NiExtraDataController_ctor
 
 // @f4 0x141c553f0
 namespace ns_NiExtraDataController_InterpTargetIsCorrectType {
@@ -990,11 +990,11 @@ struct Object
     unsigned char m50; // +0x50
 };
 
-void BSFixedString_operator_assign_BSFixedString(void*);
+void BSFixedString_operator_assign(void*);
 
 void NiExtraDataController_SetExtraDataName(Object* apArg1)
 {
-    BSFixedString_operator_assign_BSFixedString(&apArg1->m50);
+    BSFixedString_operator_assign(&apArg1->m50);
 }
 }   // namespace ns_NiExtraDataController_SetExtraDataName
 

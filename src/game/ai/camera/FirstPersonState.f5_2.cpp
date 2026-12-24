@@ -282,8 +282,8 @@ protected:
     uint32_t stateID;
 };
 
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;              // VATS::pinstanceS
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;      // PlayerCamera::pinstanceS
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;              // VATS::pinstanceS
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;      // PlayerCamera::pinstanceS
 // the player singleton: an 8-byte pointer wrapper (as in the matched PlayerCamera functions)
 struct PlayerPointer {
     operator PlayerCharacter*() const { return pPlayer; }
@@ -295,10 +295,10 @@ extern float appTimer_fDelta;              // the frame delta
 extern const BGSEquipIndex BGSEquipIndex_INVALID;
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 extern float BSSceneGraph_fDefault1stPersonFOV_uValue_str;              // fDefault1stPersonFOV:Display
-extern const NiPoint3 NiPoint3_ZERO_2;     // NiPoint3::ZERO
-extern float f1stDampeningResetValue_FirstPersonState;              // f1stDampeningResetValue
-extern float fMaxMovementVelocityToDampen_FirstPersonState;              // fMaxMovementVelocityToDampen
-extern float fDampeningRampSpeed_FirstPersonState;              // fDampeningRampSpeed
+extern const NiPoint3 NiPoint3_ZERO;     // NiPoint3::ZERO
+extern float f1stDampeningResetValue;              // f1stDampeningResetValue
+extern float fMaxMovementVelocityToDampen;              // fMaxMovementVelocityToDampen
+extern float fDampeningRampSpeed;              // fDampeningRampSpeed
 extern const float TESObjectWEAP_fDefaultSightedTransitionSeconds;        // a const float (0.25) in TESObjectWEAP.cpp's data, next to its vftables: the sighted-transition default
 
 extern SettingT<INISettingCollection> f1stPitchOffsetTarget_G;
@@ -354,7 +354,7 @@ void FirstPersonState::Update(BSTSmartPointer<TESCameraState>&)
     static_cast<PlayerCamera*>(camera)->UpdateTargetLooking();
     UpdateSittingRotation();
 
-    if (BSTSingletonSDMBase_pinstanceS_57->eMode == 0) {
+    if (BSTSingletonSDMBase_pinstanceS_VATS->eMode == 0) {
         if (!bCameraPitchOverride && !pPlayer_2->IsAttacking(BGSEquipIndex_INVALID) && !pPlayer_2->GetBlocking() && !pPlayer_2->IsCasting(0)) {
             if (!bIsOffsettingPitch) {
                 bIsOffsettingPitch = true;
@@ -373,7 +373,7 @@ void FirstPersonState::Update(BSTSmartPointer<TESCameraState>&)
         }
     }
 
-    BSTSingletonSDMBase_pinstanceS_6->fWorldFOV = BSSceneGraph_fDefault1stPersonFOV_uValue_str;
+    BSTSingletonSDMBase_pinstanceS_PlayerCamera->fWorldFOV = BSSceneGraph_fDefault1stPersonFOV_uValue_str;
     UpdatePitchOffset();
 
     NiPoint3 newPosition;
@@ -384,17 +384,17 @@ void FirstPersonState::Update(BSTSmartPointer<TESCameraState>&)
     float fHorzSpring = 0.0f;
     const NiPoint3 kPlayerPos = pPlayer_2->kLocation;
     const NiPoint3 kDelta = LastPosition - kPlayerPos;
-    const bool bReset = sqrtf(kDelta.x * kDelta.x + kDelta.y * kDelta.y + kDelta.z * kDelta.z) > f1stDampeningResetValue_FirstPersonState;
+    const bool bReset = sqrtf(kDelta.x * kDelta.x + kDelta.y * kDelta.y + kDelta.z * kDelta.z) > f1stDampeningResetValue;
     const bool bControlsDriven = pPlayer_2->QMovementControllerNPC() && pPlayer_2->QMovementControllerNPC()->GetControlsDriven();
     const float fDelta = appTimer_fDelta;
 
     float fWeight;
-    if (!pPlayer_2->IsOnMovingObject(false) && !pPlayer_2->IsOnMount() && LastFrameSpringVelocity.Length() <= fMaxMovementVelocityToDampen_FirstPersonState && !bCameraOverride && bControlsDriven) {
-        fWeight = DampeningWeight + fDampeningRampSpeed_FirstPersonState * fDelta;
+    if (!pPlayer_2->IsOnMovingObject(false) && !pPlayer_2->IsOnMount() && LastFrameSpringVelocity.Length() <= fMaxMovementVelocityToDampen && !bCameraOverride && bControlsDriven) {
+        fWeight = DampeningWeight + fDampeningRampSpeed * fDelta;
         if (fWeight >= 1.0f)
             fWeight = 1.0f;
     } else {
-        fWeight = DampeningWeight - fDampeningRampSpeed_FirstPersonState * fDelta;
+        fWeight = DampeningWeight - fDampeningRampSpeed * fDelta;
         if (fWeight <= 0.0f)
             fWeight = 0.0f;
     }
@@ -402,7 +402,7 @@ void FirstPersonState::Update(BSTSmartPointer<TESCameraState>&)
 
     NiPoint3 kOffset;
     if (bReset) {
-        kOffset = NiPoint3_ZERO_2;
+        kOffset = NiPoint3_ZERO;
     } else {
         fHorzSpring = powf(f1stHorzDampeningSpringConstant_G.uValue.f, fDelta);
         kOffset = (kDelta * fHorzSpring + LastFrameSpringVelocity * (f1stHorzDampeningVelocityDampening_G.uValue.f * fDelta)) * fWeight;
@@ -411,7 +411,7 @@ void FirstPersonState::Update(BSTSmartPointer<TESCameraState>&)
     newPosition += kOffset;
     DampeningOffset = kOffset;
     LastPosition = NiPoint3(kPlayerPos.x + kOffset.x, kPlayerPos.y + kOffset.y, kPlayerPos.z + kOffset.z);
-    LastFrameSpringVelocity = (!bReset && fDelta != 0.0f) ? NiPoint3((kOffset.x - kDelta.x) / fDelta, (kOffset.y - kDelta.y) / fDelta, (kOffset.z - kDelta.z) / fDelta) : NiPoint3_ZERO_2;
+    LastFrameSpringVelocity = (!bReset && fDelta != 0.0f) ? NiPoint3((kOffset.x - kDelta.x) / fDelta, (kOffset.y - kDelta.y) / fDelta, (kOffset.z - kDelta.z) / fDelta) : NiPoint3_ZERO;
 
     pPlayer_2->Update1stPersonLights(DampeningOffset);
     newRotation = static_cast<PlayerCamera*>(camera)->ApplyCameraShake(newRotation);
@@ -430,7 +430,7 @@ void FirstPersonState::Update(BSTSmartPointer<TESCameraState>&)
     const bool bAdjusting = fIronSightsAnim > 0.0f && fabs(static_cast<PlayerCamera*>(camera)->fFOVAdjustCurrent) > 0.0f;
 
     if (!bDefaultFOV && pPlayer_2->IsInIronSights()) {
-        const float fDefaultFOV = BSTSingletonSDMBase_pinstanceS_6->GetDefaultFOV();
+        const float fDefaultFOV = BSTSingletonSDMBase_pinstanceS_PlayerCamera->GetDefaultFOV();
         static_cast<PlayerCamera*>(camera)->SetFOVAdjust(weapon.pObject->CalcSightsAdjustedFOV(fDefaultFOV, weapon.spInstanceData) - fDefaultFOV, fAnimSec);
     } else if (!pPlayer_2->IsInIronSights() && bPrevInIronSights && bAdjusting) {
         static_cast<PlayerCamera*>(camera)->SetFOVAdjust(0.0f, fAnimSec);
@@ -438,7 +438,7 @@ void FirstPersonState::Update(BSTSmartPointer<TESCameraState>&)
     bPrevInIronSights = pPlayer_2->IsInIronSights();
 
     const float fFrame = appTimer_fDelta;
-    const float fStep = fFrame * BSTSingletonSDMBase_pinstanceS_57->GetPlayerUpdateMult();
+    const float fStep = fFrame * BSTSingletonSDMBase_pinstanceS_VATS->GetPlayerUpdateMult();
     float fAnim = fIronSightsAnim + (bPrevInIronSights ? fStep / fAnimSec : -fStep / fAnimSec);
     fIronSightsAnim = NiClamp(fAnim, 0.0f, 1.0f);
 

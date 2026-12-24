@@ -46,13 +46,13 @@ public:
 };
 
 // Combines the two halves of a 64-bit value (a file-static helper, unnamed in the symbols).
-static hkUint64 s_combineHiLoDwords_hkWin32FileSystem(DWORD high, DWORD low)
+static hkUint64 s_combineHiLoDwords(DWORD high, DWORD low)
 {
     return (hkUint64(high) << 32) + low;
 }
 
 // A file time (100 ns since 1601) as nanoseconds since 1970 (a file-static helper, unnamed in the symbols).
-static hkUint64 s_convertWindowsFiletimeToUnixTime_hkWin32FileSystem(DWORD high, DWORD low)
+static hkUint64 s_convertWindowsFiletimeToUnixTime(DWORD high, DWORD low)
 {
     return ((hkUint64(high) << 32) + 0xfe624e212ac18000ULL + low) * 100;
 }
@@ -60,11 +60,11 @@ static hkUint64 s_convertWindowsFiletimeToUnixTime_hkWin32FileSystem(DWORD high,
 // s_entryFromFindData: fills a file system entry from a Win32 find result under a directory. It is file-static in the
 // game, so it carries no decorated name and keeps its placeholder name here.
 // src: PC_PDB_2019 0x1416dd640
-void s_entryFromFindData_hkWin32FileSystem(hkFileSystem::Entry& e, hkFileSystem* fs, const char* top, const WIN32_FIND_DATAW& f)
+void s_entryFromFindData(hkFileSystem::Entry& e, hkFileSystem* fs, const char* top, const WIN32_FIND_DATAW& f)
 {
     e.setAll(fs, hkStringBuf(top).pathAppend(hkUtf8::Utf8FromWide(f.cFileName)),
         (f.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) ? hkFileSystem::Entry::F_ISDIR : hkFileSystem::Entry::F_ISFILE,
-        s_convertWindowsFiletimeToUnixTime_hkWin32FileSystem(f.ftLastWriteTime.dwHighDateTime, f.ftLastWriteTime.dwLowDateTime),
-        s_combineHiLoDwords_hkWin32FileSystem(f.nFileSizeHigh, f.nFileSizeLow));
+        s_convertWindowsFiletimeToUnixTime(f.ftLastWriteTime.dwHighDateTime, f.ftLastWriteTime.dwLowDateTime),
+        s_combineHiLoDwords(f.nFileSizeHigh, f.nFileSizeLow));
 }
 }   // namespace ns_s_entryFromFindData

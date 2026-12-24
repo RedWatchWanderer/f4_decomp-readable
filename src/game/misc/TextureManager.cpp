@@ -10,25 +10,28 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include <windows.h>
 #include "NiPoint3.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include <stdlib.h>
+#include <xmmintrin.h>
 
 // @f4 0x140d69770
-namespace ns_lambda_3917b636_operator_call_TextureManager {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_TextureManager_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_TextureManager(unsigned int* apValue, void** appObject)
+bool TextureManager_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_TextureManager
+}   // namespace ns_TextureManager_lambda_3917b636_operator_call
 
 // @f4 0x140d697c0
-namespace ns_lambda_4b841932_operator_call_TextureManager {
+namespace ns_TextureManager_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -36,23 +39,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_TextureManager(void* context, ManagedObject* const& object)
+bool TextureManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_TextureManager
+}   // namespace ns_TextureManager_lambda_4b841932_operator_call
 
 // @f4 0x140d69810
 namespace ns_ProcessObjectsCheck_ctor {
@@ -61,8 +64,8 @@ extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, bool a, bool 
 extern "C" void BSTextureStreamer_TextureModifyBatch_ctor(void* self);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
-extern "C" void* ProcessObjectsLocal_vftable[];
-extern "C" void* ProcessObjectsLocal_vftable_2[];
+extern "C" void* ProcessObjectsLocal_vftable_TextureUpdateStage[];
+extern "C" void* ProcessObjectsLocal_vftable_BSShaderProperty[];
 
 struct Cls {
     void* vtable0;
@@ -90,8 +93,8 @@ extern "C" Result* ProcessObjectsCheck_ctor(Result* self)
         *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x18) = zero;
         *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 0x20) = 0;
         *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(obj) + 0x24) = 0x1000000ULL;
-        obj->vtable0 = ProcessObjectsLocal_vftable;
-        obj->vtable1 = ProcessObjectsLocal_vftable_2;
+        obj->vtable0 = ProcessObjectsLocal_vftable_TextureUpdateStage;
+        obj->vtable1 = ProcessObjectsLocal_vftable_BSShaderProperty;
         BSTextureStreamer_TextureModifyBatch_ctor(reinterpret_cast<uint8_t*>(obj) + 0x38);
         obj->unk50 = 0;
         obj->unk30 = zero;
@@ -264,9 +267,9 @@ extern int iTextureDegradeDistance0_uValue_str;               // iTextureDegrade
 extern int iTextureDegradeDistance1_uValue_str;               // iTextureDegradeDistance1
 extern int iTextureUpgradeDistance0_uValue_str;               // iTextureUpgradeDistance0
 extern int iTextureUpgradeDistance1_uValue_str;               // iTextureUpgradeDistance1
-extern float fLevelDistancesDegrade_2;             // fLevelDistancesDegrade[0]
+extern float fLevelDistancesDegrade;             // fLevelDistancesDegrade[0]
 extern float fLevelDistancesDegrade_1;             // fLevelDistancesDegrade[1]
-extern float fLevelDistancesUpgrade_2;             // fLevelDistancesUpgrade[0]
+extern float fLevelDistancesUpgrade;             // fLevelDistancesUpgrade[0]
 extern float fLevelDistancesUpgrade_1;             // fLevelDistancesUpgrade[1]
 extern unsigned char TextureUpdateStage_pTextureBatchForce[];   // pTextureBatchForce
 extern unsigned char* TextureUpdateStage_pCurTextureBatch;    // pCurTextureBatch
@@ -277,9 +280,9 @@ struct ArchiveCacheEvent {
     void* __vftable;
 };
 
-extern ArchiveCacheEvent* BSTSingletonSDMBase_pinstanceS_293;  // pinstanceS
+extern ArchiveCacheEvent* BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent;  // pinstanceS
 extern ArchiveCacheEvent BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer;   // the static instance buffer
-extern unsigned char CellWatcher_2[];     // CellWatcher
+extern unsigned char CellWatcher[];     // CellWatcher
 
 // src: PC_PDB_2019 0x141caed50
 void BSTextureStreamer_CreateTextureModifyBatchNoLimit(unsigned char* pBatch);
@@ -294,17 +297,17 @@ void Main::InitTextureUpdate()
 {
     BSTextureStreamer_CreateTextureModifyBatchNoLimit(TextureUpdateStage_pTextureBatchForce);
     TextureUpdateStage_pCurTextureBatch = TextureUpdateStage_TextureBatch;
-    fLevelDistancesDegrade_2 = (float)iTextureDegradeDistance0_uValue_str;
+    fLevelDistancesDegrade = (float)iTextureDegradeDistance0_uValue_str;
     fLevelDistancesDegrade_1 = (float)iTextureDegradeDistance1_uValue_str;
-    fLevelDistancesUpgrade_2 = (float)iTextureUpgradeDistance0_uValue_str;
+    fLevelDistancesUpgrade = (float)iTextureUpgradeDistance0_uValue_str;
     fLevelDistancesUpgrade_1 = (float)iTextureUpgradeDistance1_uValue_str;
-    if (BSTSingletonSDMBase_pinstanceS_293 == nullptr) {
-        BSTSingletonSDMBase_pinstanceS_293 = &BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer;
+    if (BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent == nullptr) {
+        BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent = &BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer;
         BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer.__vftable = ArchiveCacheEvent_vftable;
         BSTEventSource_BSResource_CacheEvent_RegisterSink(BSResource_QCacheEventSource(), &BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer);
-        BSTSingletonSDMBase_pinstanceS_293 = &BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer;
+        BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent = &BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer;
     }
-    CellAttachDetachEventSource_RegisterSink(CellWatcher_2);
+    CellAttachDetachEventSource_RegisterSink(CellWatcher);
 }
 }   // namespace ns_Main_InitTextureUpdate
 
@@ -321,8 +324,8 @@ extern "C" volatile unsigned TextureUpdateStage_uiTextureBatchTag;
 extern "C" unsigned __int64 TextureUpdateStage_pCurTextureBatch;
 extern "C" unsigned TextureUpdateStage_uiTextureBatchTagValue;
 extern "C" unsigned TextureUpdateStage_uiUpdateStageS;
-extern "C" TextureBatchSink* BSTSingletonSDMBase_pinstanceS_293;
-extern "C" unsigned char CellWatcher_2[];
+extern "C" TextureBatchSink* BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent;
+extern "C" unsigned char CellWatcher[];
 extern "C" TextureBatchSink* TextureUpdateStage_pTextureBatchForce;
 
 void BSTextureStreamer_ReleaseBatch(unsigned __int64 batch);
@@ -342,14 +345,14 @@ void Main_ShutdownTextureUpdate()
     }
     TextureUpdateStage_StartOver();
     ResetAllToggles();
-    TextureBatchSink* pending = BSTSingletonSDMBase_pinstanceS_293;
+    TextureBatchSink* pending = BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent;
     TextureUpdateStage_uiUpdateStageS = 0;
     if (pending != nullptr)
     {
         pending->release(0);
-        BSTSingletonSDMBase_pinstanceS_293 = nullptr;
+        BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent = nullptr;
     }
-    CellAttachDetachEventSource_UnregisterSink(CellWatcher_2);
+    CellAttachDetachEventSource_UnregisterSink(CellWatcher);
     TextureBatchSink* forced = TextureUpdateStage_pTextureBatchForce;
     if (forced != nullptr)
     {
@@ -473,7 +476,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 extern unsigned int TextureUpdateInProgress;
 extern volatile long TextureUpdateInProgress_uiLockCount;
-extern bool bForcedUpdate_2;
+extern bool bForcedUpdate;
 extern bool TextureUpdateStage_bNoUpgradeS;
 extern bool bCommitTexturesOnMenuLoad_uValue_str;
 extern bool TextureUpdateStage_bBatchSubmitted;
@@ -501,7 +504,7 @@ void Main::ForceUpdateTextures()
         TextureUpdateInProgress = threadId;
         _mm_mfence();
     }
-    bForcedUpdate_2 = true;
+    bForcedUpdate = true;
     TextureUpdateStage::Reset();
 
     bool wasEnabled = TextureUpdateStage_bNoUpgradeS;
@@ -528,7 +531,7 @@ void Main::ForceUpdateTextures()
     long count = TextureUpdateInProgress_uiLockCount;
     long after = count - 1;
     TextureUpdateStage_pCurTextureBatch = saved;
-    bForcedUpdate_2 = false;
+    bForcedUpdate = false;
     if (after == 0)
     {
         TextureUpdateInProgress = 0;
@@ -793,26 +796,26 @@ bool ProcessObjectsCheck::Main_UpgradeTexturesAndCheck(ProcessObjectsCheck& arPr
 }   // namespace ns_Main_UpgradeTexturesAndCheck
 
 // @f4 0x140d6a1e0
-namespace ns_lambda_16a078ab_operator_call {
-void ResetToggle_NiAVObject(void*, void*);
+namespace ns_TextureManager_lambda_16a078ab_operator_call {
+void ResetToggle(void*, void*);
 
-int lambda_16a078ab_operator_call(void* apArg1, void* apArg2)
+int TextureManager_lambda_16a078ab_operator_call(void* apArg1, void* apArg2)
 {
-    ResetToggle_NiAVObject(apArg2, apArg2);
+    ResetToggle(apArg2, apArg2);
     return 1;
 }
-}   // namespace ns_lambda_16a078ab_operator_call
+}   // namespace ns_TextureManager_lambda_16a078ab_operator_call
 
 // @f4 0x140d6a200
-namespace ns_lambda_16a078ab_helper_func_cdecl {
-void ResetToggle_NiAVObject();
+namespace ns_TextureManager_lambda_16a078ab_helper_func_cdecl {
+void ResetToggle();
 
-int lambda_16a078ab_helper_func_cdecl()
+int TextureManager_lambda_16a078ab_helper_func_cdecl()
 {
-    ResetToggle_NiAVObject();
+    ResetToggle();
     return 1;
 }
-}   // namespace ns_lambda_16a078ab_helper_func_cdecl
+}   // namespace ns_TextureManager_lambda_16a078ab_helper_func_cdecl
 
 // @f4 0x140d6a230
 namespace ns_TextureUpdateStage_Reset {
@@ -882,14 +885,14 @@ void TextureUpdateStage_WaitBatch()
 
 // @f4 0x140d6a4b0
 namespace ns_ResetAllToggles {
-extern "C" void ResetToggle_NiAVObject(void* obj);
+extern "C" void ResetToggle(void* obj);
 extern "C" int BSPortalGraph_GetAlwaysRenderArrayCount(void* obj);
 extern "C" void* BSPortalGraph_GetAlwaysRenderAt(void* obj, uint32_t index);
 
 extern "C" void* Main_pObjectLOD;
 extern "C" void* Main_pLandLOD;
 extern "C" void* BSShaderManager_St;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_29;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
 extern "C" uint8_t TextureUpdateStage_bRoundToggleS;
 
 struct Cls {
@@ -908,17 +911,17 @@ struct Cls_b {
 
 extern "C" void ResetAllToggles()
 {
-    ResetToggle_NiAVObject(Main_pObjectLOD);
-    ResetToggle_NiAVObject(Main_pLandLOD);
+    ResetToggle(Main_pObjectLOD);
+    ResetToggle(Main_pLandLOD);
 
     Cls* rdi = static_cast<Cls*>(BSShaderManager_St);
     uint32_t ebx = 0;
     if (rdi != nullptr) {
         if (rdi->unk132 > 8) {
-            ResetToggle_NiAVObject(rdi->unk128[8]);
+            ResetToggle(rdi->unk128[8]);
         }
         if (rdi->unk132 > 9) {
-            ResetToggle_NiAVObject(rdi->unk128[9]);
+            ResetToggle(rdi->unk128[9]);
         }
         void* rsi = rdi->unk238;
         if (rsi != nullptr) {
@@ -926,19 +929,19 @@ extern "C" void ResetAllToggles()
             if (BSPortalGraph_GetAlwaysRenderArrayCount(rsi) != 0) {
                 do {
                     void* item = BSPortalGraph_GetAlwaysRenderAt(rsi, edi);
-                    ResetToggle_NiAVObject(item);
+                    ResetToggle(item);
                     ++edi;
                 } while (edi < static_cast<uint32_t>(BSPortalGraph_GetAlwaysRenderArrayCount(rsi)));
             }
         }
     }
 
-    Cls_b* rax = static_cast<Cls_b*>(BSTSingletonSDMBase_pinstanceS_29);
+    Cls_b* rax = static_cast<Cls_b*>(BSTSingletonSDMBase_pinstanceS_BGSGrassManager);
     Cls* rdi2 = rax->unk60;
     if (static_cast<uint16_t>(ebx) < rdi2->unk132) {
         uint32_t count;
         do {
-            ResetToggle_NiAVObject(rdi2->unk128[ebx]);
+            ResetToggle(rdi2->unk128[ebx]);
             count = rdi2->unk132;
             ++ebx;
         } while (ebx < count);
@@ -949,7 +952,7 @@ extern "C" void ResetAllToggles()
 }   // namespace ns_ResetAllToggles
 
 // @f4 0x140d6a630
-namespace ns_lambda_5c1e66f3_ctor {
+namespace ns_TextureManager_lambda_5c1e66f3_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -957,16 +960,16 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* lambda_5c1e66f3_ctor(PairB220* self, void* first, void* second)
+PairB220* TextureManager_lambda_5c1e66f3_ctor(PairB220* self, void* first, void* second)
 {
     self->first = first;
     self->second = second;
     return self;
 }
-}   // namespace ns_lambda_5c1e66f3_ctor
+}   // namespace ns_TextureManager_lambda_5c1e66f3_ctor
 
 // @f4 0x140d6a650
-namespace ns_lambda_5c1e66f3_operator_call {
+namespace ns_TextureManager_lambda_5c1e66f3_operator_call {
 int ProcessObjects_UpdateRec(void* object);
 
 struct Context
@@ -975,16 +978,16 @@ struct Context
     void* unknown008;
 };
 
-bool lambda_5c1e66f3_operator_call(Context* context)
+bool TextureManager_lambda_5c1e66f3_operator_call(Context* context)
 {
     int result = ProcessObjects_UpdateRec(context->unknown008);
     *context->unknown000 = result;
     return *context->unknown000 == 0;
 }
-}   // namespace ns_lambda_5c1e66f3_operator_call
+}   // namespace ns_TextureManager_lambda_5c1e66f3_operator_call
 
 // @f4 0x140d6a6a0
-namespace ns_lambda_2968b4ad_operator_call {
+namespace ns_TextureManager_lambda_2968b4ad_operator_call {
 int ProcessObjects_UpdateRec(void* object);
 
 struct Context
@@ -993,13 +996,13 @@ struct Context
     void* unknown008;
 };
 
-bool lambda_2968b4ad_operator_call(Context* context)
+bool TextureManager_lambda_2968b4ad_operator_call(Context* context)
 {
     int result = ProcessObjects_UpdateRec(context->unknown008);
     *context->unknown000 = result;
     return *context->unknown000 == 0;
 }
-}   // namespace ns_lambda_2968b4ad_operator_call
+}   // namespace ns_TextureManager_lambda_2968b4ad_operator_call
 
 // @f4 0x140d6a6f0
 namespace ns_ProcessObjectsDecals_Run_DoDecal_operator_call {
@@ -1013,10 +1016,10 @@ class NiPoint3;
 class BSTempEffect;
 
 // src: PC_PDB_2019 (NiRefObject, only what this function uses)
-class NiTexture_140d6a6f0
+class LocalNiTexture
 {
 public:
-    virtual ~NiTexture_140d6a6f0();
+    virtual ~LocalNiTexture();
     virtual void DeleteThis();
 
     long m_uiRefCount;  // 08
@@ -1024,11 +1027,11 @@ public:
 
 // src: Gamebryo NiPointer
 template <class T>
-class NiPointer_140d6a6f0
+class LocalNiPointer
 {
 public:
-    NiPointer_140d6a6f0() : m_pObject(0) {}
-    ~NiPointer_140d6a6f0() throw()
+    LocalNiPointer() : m_pObject(0) {}
+    ~LocalNiPointer() throw()
     {
         T* pObject = m_pObject;
         if (pObject) {
@@ -1053,12 +1056,12 @@ namespace BSResource
 }
 
 // BSTextureDB::GetTextureFromHandle(NiPointer<NiTexture>&, RHandleType<...>&)
-void BSTextureDB_GetTextureFromHandle(NiPointer_140d6a6f0<NiTexture_140d6a6f0>& arTexture, BSResource::TextureHandle& arHandle) throw();
+void BSTextureDB_GetTextureFromHandle(LocalNiPointer<LocalNiTexture>& arTexture, BSResource::TextureHandle& arHandle) throw();
 
 namespace BSDeferredDecal
 {
     // src: PC_PDB_2019 (BSDFDecal, only what this function uses)
-    class BSDFDecal_140d6a6f0
+    class LocalBSDFDecal
     {
     public:
         char pad000[0x10];
@@ -1069,13 +1072,13 @@ namespace BSDeferredDecal
 }
 
 // src: PC_PDB_2019
-class BGSDecalManager_140d6a6f0
+class LocalBGSDecalManager
 {
 public:
-    BSDeferredDecal::BSDFDecal_140d6a6f0* BGSDecalManager_GetDecal(BSTempEffect* apEffect) const throw();  // GetDecal
+    BSDeferredDecal::LocalBSDFDecal* BGSDecalManager_GetDecal(BSTempEffect* apEffect) const throw();  // GetDecal
 };
 
-extern BGSDecalManager_140d6a6f0* BSTSingletonSDMBase_pinstanceS_48;  // BGSDecalManager::pinstanceS
+extern LocalBGSDecalManager* BSTSingletonSDMBase_pinstanceS_BGSDecalManager;  // BGSDecalManager::pinstanceS
 
 // src: PC_PDB_2019
 unsigned int GetDesiredDegradeLevel(const NiPoint3& arPosition, float afDistance) throw();
@@ -1085,11 +1088,11 @@ class TextureProcessor
 {
 public:
     virtual ~TextureProcessor();
-    virtual int Process(NiTexture_140d6a6f0* apTexture) throw();
+    virtual int Process(LocalNiTexture* apTexture) throw();
 };
 
 // src: PC_PDB_2019 (ProcessObjectsDecals, only what this function uses)
-struct ProcessObjectsDecals_140d6a6f0
+struct LocalProcessObjectsDecals
 {
     char pad00[0x8];
     TextureProcessor kProcessor;   // 08
@@ -1098,22 +1101,22 @@ struct ProcessObjectsDecals_140d6a6f0
 };
 
 // src: PC_PDB_2019 (`ProcessObjectsDecals::Run'::`2'::DoDecal, the local functor)
-struct DoDecal_140d6a6f0
+struct LocalDoDecal
 {
     int ProcessObjectsDecals_Run_DoDecal_operator_call(BSTempEffect* apDecal) throw();
 
-    ProcessObjectsDecals_140d6a6f0* pProcess;  // 00
+    LocalProcessObjectsDecals* pProcess;  // 00
     int iResult;                     // 08
 };
 
-int DoDecal_140d6a6f0::ProcessObjectsDecals_Run_DoDecal_operator_call(BSTempEffect* apDecal) throw()
+int LocalDoDecal::ProcessObjectsDecals_Run_DoDecal_operator_call(BSTempEffect* apDecal) throw()
 {
-    BSDeferredDecal::BSDFDecal_140d6a6f0* pDecal = BSTSingletonSDMBase_pinstanceS_48->BGSDecalManager_GetDecal(apDecal);
+    BSDeferredDecal::LocalBSDFDecal* pDecal = BSTSingletonSDMBase_pinstanceS_BGSDecalManager->BGSDecalManager_GetDecal(apDecal);
     pProcess->uiDegradeLevel = GetDesiredDegradeLevel(*(const NiPoint3*)((char*)pDecal + 0xa0), 0.0f);
     for (unsigned int i = 0; i < 10; ++i) {
         if (iResult != 1)
             break;
-        NiPointer_140d6a6f0<NiTexture_140d6a6f0> sptex;
+        LocalNiPointer<LocalNiTexture> sptex;
         BSTextureDB_GetTextureFromHandle(sptex, pDecal->hTextures[i]);
         iResult = pProcess->kProcessor.Process(sptex.get());
     }
@@ -1122,71 +1125,71 @@ int DoDecal_140d6a6f0::ProcessObjectsDecals_Run_DoDecal_operator_call(BSTempEffe
 }   // namespace ns_ProcessObjectsDecals_Run_DoDecal_operator_call
 
 // @f4 0x140d6a7a0
-namespace ns_lambda_a5847fce_operator_call {
+namespace ns_TextureManager_lambda_a5847fce_operator_call {
 struct Target;
 void ProcessObjectsLocal_UpdateRec(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_a5847fce_operator_call(Target** slot)
+int TextureManager_lambda_a5847fce_operator_call(Target** slot)
 {
     ProcessObjectsLocal_UpdateRec(*slot);
     return 1;
 }
-}   // namespace ns_lambda_a5847fce_operator_call
+}   // namespace ns_TextureManager_lambda_a5847fce_operator_call
 
 // @f4 0x140d6a7d0
-namespace ns_lambda_3a5b564d_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_TextureManager_lambda_3a5b564d_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3a5b564d_operator_call(unsigned int* apValue, void** appObject)
+bool TextureManager_lambda_3a5b564d_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3a5b564d_operator_call
+}   // namespace ns_TextureManager_lambda_3a5b564d_operator_call
 
 // @f4 0x140d6a850
-namespace ns_lambda_68269666_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_TextureManager_lambda_68269666_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_68269666_operator_call(unsigned int* apValue, void** appObject)
+bool TextureManager_lambda_68269666_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_68269666_operator_call
+}   // namespace ns_TextureManager_lambda_68269666_operator_call
 
 // @f4 0x140d6a8e0
-namespace ns_lambda_a0ba410c_operator_call {
+namespace ns_TextureManager_lambda_a0ba410c_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_a0ba410c_operator_call(void*, void** handle)
+bool TextureManager_lambda_a0ba410c_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_a0ba410c_operator_call
+}   // namespace ns_TextureManager_lambda_a0ba410c_operator_call
 
 // @f4 0x140d6a900
-namespace ns_lambda_a0ba410c_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TextureManager_lambda_a0ba410c_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_a0ba410c_helper_func_cdecl(void* apArg)
+bool TextureManager_lambda_a0ba410c_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_a0ba410c_helper_func_cdecl
+}   // namespace ns_TextureManager_lambda_a0ba410c_helper_func_cdecl
 
 // @f4 0x140d6a950
-namespace ns_lambda_ee346209_operator_call {
+namespace ns_TextureManager_lambda_ee346209_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -1198,27 +1201,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_ee346209_operator_call(void* context, Entry** item)
+bool TextureManager_lambda_ee346209_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_ee346209_operator_call
+}   // namespace ns_TextureManager_lambda_ee346209_operator_call
 
 // @f4 0x140d6a9a0
-namespace ns_lambda_ee346209_helper_func_cdecl {
+namespace ns_TextureManager_lambda_ee346209_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1226,32 +1229,32 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ee346209_helper_func_cdecl(ManagedObject* const& object)
+bool TextureManager_lambda_ee346209_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_ee346209_helper_func_cdecl
+}   // namespace ns_TextureManager_lambda_ee346209_helper_func_cdecl
 
 // @f4 0x140d6aa70
-namespace ns_Find_TextureManager {
+namespace ns_Find_BSResource_CacheEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_TextureManager(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSResource_CacheEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -1260,17 +1263,17 @@ int32_t Find_TextureManager(BSTPointerArray* array, void* const* key, uint32_t s
     }
     return index;
 }
-}   // namespace ns_Find_TextureManager
+}   // namespace ns_Find_BSResource_CacheEvent_ArrayEqualFunctor
 
 // @f4 0x140d6aac0
-namespace ns_Find_TextureManager_2 {
+namespace ns_Find_BSTEventSink_BSResource_CacheEvent {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_TextureManager_2(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSResource_CacheEvent(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -1280,10 +1283,10 @@ int32_t Find_TextureManager_2(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_TextureManager_2
+}   // namespace ns_Find_BSTEventSink_BSResource_CacheEvent
 
 // @f4 0x140d6ab10
-namespace ns_BSTArray_ForEach_virtual_ProcessObjectsDecals_Run_void_2_DoDecal {
+namespace ns_BSTArray_ForEach_ProcessObjectsDecals {
 struct Item;
 struct Context;
 
@@ -1299,7 +1302,7 @@ struct ItemArray {
 };
 
 // Calls a function on each element until one returns something other than 1.
-uint32_t BSTArray_ForEach_virtual_ProcessObjectsDecals_Run_void_2_DoDecal(ItemArray* items, Context* context)
+uint32_t BSTArray_ForEach_ProcessObjectsDecals(ItemArray* items, Context* context)
 {
     Item** it = items->begin();
     Item** end = items->end();
@@ -1312,7 +1315,7 @@ uint32_t BSTArray_ForEach_virtual_ProcessObjectsDecals_Run_void_2_DoDecal(ItemAr
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_virtual_ProcessObjectsDecals_Run_void_2_DoDecal
+}   // namespace ns_BSTArray_ForEach_ProcessObjectsDecals
 
 // @f4 0x140d6ab80
 namespace ns_NiNode_ForEachChild_lambda_2968b4ad {
@@ -1360,7 +1363,7 @@ struct Owner
     int NiNode_ForEachChild_lambda_16a078ab();
 };
 
-void ResetToggle_NiAVObject(Item* item);
+void ResetToggle(Item* item);
 
 int Owner::NiNode_ForEachChild_lambda_16a078ab()
 {
@@ -1373,7 +1376,7 @@ int Owner::NiNode_ForEachChild_lambda_16a078ab()
         else
         {
             if (items[i])
-                ResetToggle_NiAVObject(items[i]);
+                ResetToggle(items[i]);
             ++i;
         }
     }
@@ -1539,7 +1542,7 @@ BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_a5847fce<UpdateChi
 }   // namespace ns_NiNode_ForEachChild_lambda_a5847fce
 
 // @f4 0x140d6ad50
-namespace ns_IsInArray_TextureManager {
+namespace ns_IsInArray_BSResource_CacheEvent_ArrayEqualFunctor {
 struct BSTEventSinkBSResource_CacheEvent;  // BSTEventSink<BSResource::CacheEvent>
 
 // BSTArray<BSTEventSink<BSResource::CacheEvent>*, BSTArrayHeapAllocator>
@@ -1563,10 +1566,10 @@ bool IsInArray(BSTEventSinkBSResource_CacheEventPtrArray& array, BSTEventSinkBSR
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TextureManager
+}   // namespace ns_IsInArray_BSResource_CacheEvent_ArrayEqualFunctor
 
 // @f4 0x140d6adb0
-namespace ns_IsInArray_TextureManager_2 {
+namespace ns_IsInArray_BSTEventSink_BSResource_CacheEvent {
 struct BSTEventSinkBSResource_CacheEvent;  // BSTEventSink<BSResource::CacheEvent>
 
 // BSTArray<BSTEventSink<BSResource::CacheEvent>*, BSTArrayHeapAllocator>
@@ -1585,13 +1588,13 @@ bool IsInArray(BSTEventSinkBSResource_CacheEventPtrArray& array, BSTEventSinkBSR
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TextureManager_2
+}   // namespace ns_IsInArray_BSTEventSink_BSResource_CacheEvent
 
 // @f4 0x140d6ae90
 namespace ns_ArchiveCacheEvent_ctor {
 extern "C" void* BSTEventSink_BSResource_CacheEvent_vftable;
 extern "C" void* ArchiveCacheEvent_vftable;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_293;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent;
 extern "C" void* BSResource_QCacheEventSource();
 extern "C" void BSTEventSource_BSResource_CacheEvent_RegisterSink(void* a, void* b);
 
@@ -1605,9 +1608,9 @@ extern "C" ArchiveCacheEvent* ArchiveCacheEvent_ctor(ArchiveCacheEvent* self)
     self->vtable = &BSTEventSink_BSResource_CacheEvent_vftable;
     void* p = reinterpret_cast<uint8_t*>(self) + 8;
     if (p != nullptr) {
-        BSTSingletonSDMBase_pinstanceS_293 = reinterpret_cast<uint8_t*>(p) - 8;
+        BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent = reinterpret_cast<uint8_t*>(p) - 8;
     } else {
-        BSTSingletonSDMBase_pinstanceS_293 = nullptr;
+        BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent = nullptr;
     }
     self->vtable = &ArchiveCacheEvent_vftable;
     void* r = BSResource_QCacheEventSource();
@@ -1619,8 +1622,8 @@ extern "C" ArchiveCacheEvent* ArchiveCacheEvent_ctor(ArchiveCacheEvent* self)
 // @f4 0x140d6b0d0
 namespace ns_ProcessObjectsLocal_ctor {
 void BSTextureStreamer_TextureModifyBatch_ctor(char*);
-extern char ProcessObjectsLocal_vftable[];
-extern char ProcessObjectsLocal_vftable_2[];
+extern char ProcessObjectsLocal_vftable_TextureUpdateStage[];
+extern char ProcessObjectsLocal_vftable_BSShaderProperty[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* ProcessObjectsLocal_ctor(char* arg0, char* arg1, uint8_t arg2, uint8_t arg3)
@@ -1629,8 +1632,8 @@ char* ProcessObjectsLocal_ctor(char* arg0, char* arg1, uint8_t arg2, uint8_t arg
     *reinterpret_cast<char**>((arg0 + 0x10)) = 0;
     *reinterpret_cast<char**>((arg0 + 0x18)) = 0;
     *reinterpret_cast<uint32_t*>((arg0 + 0x20)) = 0;
-    *reinterpret_cast<char**>(((arg0 + 0x38) - 0x38)) = ProcessObjectsLocal_vftable;
-    *reinterpret_cast<char**>(((arg0 + 0x38) - 0x30)) = ProcessObjectsLocal_vftable_2;
+    *reinterpret_cast<char**>(((arg0 + 0x38) - 0x38)) = ProcessObjectsLocal_vftable_TextureUpdateStage;
+    *reinterpret_cast<char**>(((arg0 + 0x38) - 0x30)) = ProcessObjectsLocal_vftable_BSShaderProperty;
     BSTextureStreamer_TextureModifyBatch_ctor((arg0 + 0x38));
     *reinterpret_cast<uint8_t*>((arg0 + 0x50)) = arg2;
     *reinterpret_cast<uint8_t*>((arg0 + 0x51)) = arg3;
@@ -1648,7 +1651,7 @@ struct Object
 	void** pVtable;
 };
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_293;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent;
 extern void* ArchiveCacheEvent_vftable[];
 extern void* BSTEventSink_BSResource_CacheEvent_vftable[];
 unsigned __int64 BSResource_QCacheEventSource();
@@ -1659,7 +1662,7 @@ void ArchiveCacheEvent_dtor(Object* apThis)
 	apThis->pVtable = ArchiveCacheEvent_vftable;
 	unsigned __int64 r0 = BSResource_QCacheEventSource();
 	BSTEventSource_BSResource_CacheEvent_UnregisterSink(r0, apThis);
-	BSTSingletonSDMBase_pinstanceS_293 = 0;
+	BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent = 0;
 	apThis->pVtable = BSTEventSink_BSResource_CacheEvent_vftable;
 }
 }   // namespace ns_ArchiveCacheEvent_dtor
@@ -1785,7 +1788,7 @@ namespace BSTextureStreamer
     bool SubmitBatch(TextureModifyBatch& batch);
 }
 
-extern bool bForcedUpdate_2; // src: PC_PDB_2019 bForcedUpdate
+extern bool bForcedUpdate; // src: PC_PDB_2019 bForcedUpdate
 extern bool bForceUpdateDiffuseOnly_uValue_str;
 extern bool TextureUpdateStage_bBatchSubmitted;
 extern bool TextureUpdateStage_bRoundToggleS;
@@ -1828,7 +1831,7 @@ int ProcessObjects::operator()(NiTexture* apTexture)
             }
 
             bool useMaxDegradeLevel = false;
-            if (bForcedUpdate_2 && bForceUpdateDiffuseOnly_uValue_str)
+            if (bForcedUpdate && bForceUpdateDiffuseOnly_uValue_str)
             {
                 const unsigned int nameLength = apTexture->m_kName.QLength();
                 if (nameLength > 6)
@@ -1908,11 +1911,11 @@ namespace ns_ProcessObjectsLocal_operator_call {
 
 
 class NiAVObject;
-class NiObject_140d6b590 { public: virtual ~NiObject_140d6b590(); unsigned long long refCount; };
+class LocalNiObject { public: virtual ~LocalNiObject(); unsigned long long refCount; };
 namespace BSGraphics { struct Texture { char pad[0x3d]; unsigned char ready; }; }
 
 // src: reasoned, layout from public symbols
-class NiTexture : public NiObject_140d6b590 {
+class NiTexture : public LocalNiObject {
 public:
     bool GetFlag(int n) const { return ((uiFlags >> n) & 1) != 0; }
     void SetFlag(int n, bool b) { if (b) uiFlags |= (1u << n); else uiFlags &= ~(1u << n); }
@@ -2021,7 +2024,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSTEventSink_BSResource_CacheEvent_vftable[];
 extern unsigned char ArchiveCacheEvent_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-extern void* BSTSingletonSDMBase_pinstanceS_293;
+extern void* BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent;
 void* BSTEventSource_BSResource_CacheEvent_UnregisterSink(void*, void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
@@ -2032,7 +2035,7 @@ void* ArchiveCacheEvent_scalar_deleting_dtor(Object* apArg1, int apArg2)
     apArg1->m0 = ArchiveCacheEvent_vftable;
     void* result = BSResource_QCacheEventSource(apArg1, apArg2);
     BSTEventSource_BSResource_CacheEvent_UnregisterSink(result, apArg1);
-    BSTSingletonSDMBase_pinstanceS_293 = 0;
+    BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent = 0;
     apArg1->m0 = BSTEventSink_BSResource_CacheEvent_vftable;
     if ((apArg2 & 1) != 0)
     {
@@ -2469,7 +2472,7 @@ uint32_t BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_Add(P
 }   // namespace ns_BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x140d6bcc0
-namespace ns_BSTArray_AddUninitialized_TextureManager {
+namespace ns_BSTArray_AddUninitialized_CacheEvent {
 struct BSTEventSinkBSResource_CacheEvent;  // BSTEventSink<BSResource::CacheEvent>
 
 // BSTArray<BSTEventSink<BSResource::CacheEvent>*, BSTArrayHeapAllocator>
@@ -2484,7 +2487,7 @@ uint32_t BSTEventSinkBSResource_CacheEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSResource_CacheEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TextureManager
+}   // namespace ns_BSTArray_AddUninitialized_CacheEvent
 
 // @f4 0x140d6bd50
 namespace ns_TextureUpdateStage_CheckStop {
@@ -2514,21 +2517,21 @@ namespace ns_BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_Create {
 extern void* ArchiveCacheEvent_vftable[]; // ??_7ArchiveCacheEvent@?A0x7dc506ac@@6B@
 
 // src: RTTI (ArchiveCacheEvent sink in an anonymous namespace): a static event sink object.
-struct ArchiveCacheEvent_140d6bdb0
+struct LocalArchiveCacheEvent
 {
     void** vtable;
 };
 
-extern ArchiveCacheEvent_140d6bdb0  BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer; // the sink
-extern ArchiveCacheEvent_140d6bdb0* BSTSingletonSDMBase_pinstanceS_293; // pointer to it
+extern LocalArchiveCacheEvent  BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer; // the sink
+extern LocalArchiveCacheEvent* BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent; // pointer to it
 
 void* BSResource_QCacheEventSource(); // event source
-void  BSTEventSource_BSResource_CacheEvent_RegisterSink(void* source, ArchiveCacheEvent_140d6bdb0* sink); // register
+void  BSTEventSource_BSResource_CacheEvent_RegisterSink(void* source, LocalArchiveCacheEvent* sink); // register
 
 // Builds the static sink and registers it with the event source.
-ArchiveCacheEvent_140d6bdb0* BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_Create()
+LocalArchiveCacheEvent* BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_Create()
 {
-    BSTSingletonSDMBase_pinstanceS_293 = &BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer;
+    BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent = &BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer;
     BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer.vtable = ArchiveCacheEvent_vftable;
     BSTEventSource_BSResource_CacheEvent_RegisterSink(BSResource_QCacheEventSource(), &BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer);
     return &BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer;
@@ -2625,7 +2628,7 @@ void TextureUpdateStage_EndBatch()
 // @f4 0x140d6bf10
 namespace ns_BSTSingletonSDM_ArchiveCacheEvent_BSTSingletonSDMOpStaticBuffer_InitSDM {
 extern const unsigned char ArchiveCacheEvent_vftable[];
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_293;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent;
 extern unsigned __int64 BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer;
 
 void* BSResource_QCacheEventSource();
@@ -2634,38 +2637,38 @@ void BSTEventSource_BSResource_CacheEvent_RegisterSink(void* source, void* sink)
 // BSTSingletonSDM<ArchiveCacheEvent, BSTSingletonSDMOpStaticBuffer>::InitSDM  // src: PDB 1.10.155
 void BSTSingletonSDM_ArchiveCacheEvent_BSTSingletonSDMOpStaticBuffer_InitSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_293 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_293 = (unsigned __int64)&BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer;
+        BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent = (unsigned __int64)&BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer;
         BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer = (unsigned __int64)ArchiveCacheEvent_vftable;
         void* eventSource = BSResource_QCacheEventSource();
         BSTEventSource_BSResource_CacheEvent_RegisterSink(eventSource, &BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer);
-        BSTSingletonSDMBase_pinstanceS_293 = (unsigned __int64)&BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer;
+        BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent = (unsigned __int64)&BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer;
     }
 }
 }   // namespace ns_BSTSingletonSDM_ArchiveCacheEvent_BSTSingletonSDMOpStaticBuffer_InitSDM
 
 // @f4 0x140d6bf60
-namespace ns_BSTSingletonSDMBase_InitSDM_TextureManager {
+namespace ns_BSTSingletonSDMBase_InitSDM_ArchiveCacheEvent {
 extern "C" void* ArchiveCacheEvent_vftable;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_293;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent;
 extern "C" void* BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer;
 extern "C" void* BSResource_QCacheEventSource();
 extern "C" void BSTEventSource_BSResource_CacheEvent_RegisterSink(void* a, void* b);
 
-extern "C" void BSTSingletonSDMBase_InitSDM_TextureManager()
+extern "C" void BSTSingletonSDMBase_InitSDM_ArchiveCacheEvent()
 {
-    if (BSTSingletonSDMBase_pinstanceS_293 != nullptr) {
+    if (BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent != nullptr) {
         return;
     }
     void* rbx = &BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer;
-    BSTSingletonSDMBase_pinstanceS_293 = rbx;
+    BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent = rbx;
     BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer = &ArchiveCacheEvent_vftable;
     void* rax = BSResource_QCacheEventSource();
     BSTEventSource_BSResource_CacheEvent_RegisterSink(rax, rbx);
-    BSTSingletonSDMBase_pinstanceS_293 = rbx;
+    BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent = rbx;
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_TextureManager
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_ArchiveCacheEvent
 
 // @f4 0x140d6bfd0
 namespace ns_BSTSingletonSDM_ArchiveCacheEvent_BSTSingletonSDMOpStaticBuffer_KillSDM {
@@ -2675,7 +2678,7 @@ public:
     virtual ~Anonymous_namespace_ArchiveCacheEvent();
 };
 
-extern Anonymous_namespace_ArchiveCacheEvent* BSTSingletonSDMBase_pinstanceS_293_global;  // the singleton, constructed in a static buffer
+extern Anonymous_namespace_ArchiveCacheEvent* BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<`anonymous_namespace'::ArchiveCacheEvent,BSTSingletonSDMOpStaticBuffer>
 struct Anonymous_namespace_ArchiveCacheEventSDM {
@@ -2686,12 +2689,840 @@ struct Anonymous_namespace_ArchiveCacheEventSDM {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void Anonymous_namespace_ArchiveCacheEventSDM::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_293_global) {
-        BSTSingletonSDMBase_pinstanceS_293_global->~Anonymous_namespace_ArchiveCacheEvent();
-        BSTSingletonSDMBase_pinstanceS_293_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent_global->~Anonymous_namespace_ArchiveCacheEvent();
+        BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent_global = nullptr;
     }
 }
 }   // namespace ns_BSTSingletonSDM_ArchiveCacheEvent_BSTSingletonSDMOpStaticBuffer_KillSDM
+
+// @f4 0x140d6c000
+namespace ns_BSTSingletonSDMBase_KillSDM_ArchiveCacheEvent {
+// `anonymous_namespace'::ArchiveCacheEvent: the singleton object (destroyed through its virtual destructor).
+class Anonymous_namespace_ArchiveCacheEvent {
+public:
+    virtual ~Anonymous_namespace_ArchiveCacheEvent();
+};
+
+extern Anonymous_namespace_ArchiveCacheEvent* BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent;  // the singleton, constructed in a static buffer
+
+// BSTSingletonSDMBase<BSTSDMTraits<`anonymous_namespace'::ArchiveCacheEvent,BSTSingletonSDMOpStaticBuffer<`anonymous_namespace'::ArchiveCacheEvent>>>
+struct Anonymous_namespace_ArchiveCacheEventSDMBase {
+    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
+    static void KillSDM();
+};
+
+// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
+void Anonymous_namespace_ArchiveCacheEventSDMBase::KillSDM()
+{
+    if (BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent) {
+        BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent->~Anonymous_namespace_ArchiveCacheEvent();
+        BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent = nullptr;
+    }
+}
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_ArchiveCacheEvent
+
+// @f4 0x140d6c030
+namespace ns_BSTArray_MoveItems_CacheEvent {
+struct BSTEventSinkBSResource_CacheEvent;  // BSTEventSink<BSResource::CacheEvent>
+
+// BSTArray<BSTEventSink<BSResource::CacheEvent>*, BSTArrayHeapAllocator>
+struct BSTEventSinkBSResource_CacheEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+};
+
+// Moves count items from srcIndex to destIndex inside the block.
+void BSTEventSinkBSResource_CacheEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+{
+    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSResource_CacheEvent*));
+}
+}   // namespace ns_BSTArray_MoveItems_CacheEvent
+
+// @f4 0x140d6c070
+namespace ns_ArchiveCacheEvent_ProcessEvent {
+enum BSEventNotifyControl
+{
+	kContinue = 0,
+	kStop = 1
+};
+
+namespace BSResource
+{
+	struct CacheEvent
+	{
+		unsigned int eType;
+		unsigned int unk04;
+		BSFixedString* pName;
+		float fProgress;
+	};
+}
+
+template <class T> class BSTEventSource;
+
+extern unsigned char TextureUpdateStage_bRestrictedS;
+extern unsigned char TextureUpdateStage_bEnabledS;
+extern unsigned int anonymous_namespace_ArchiveCacheEvent_ProcessEvent_local_static_guard;
+extern BSFixedString anonymous_namespace_ArchiveCacheEvent_ProcessEvent_textures;
+void atexit_anonymous_namespace_ArchiveCacheEvent_ProcessEvent_textures();
+void BSFixedString_ctor_char(BSFixedString* apString, const char* apText);
+int atexit(void (*)());
+
+class ArchiveCacheEvent
+{
+public:
+	virtual BSEventNotifyControl ProcessEvent(const BSResource::CacheEvent& arEvt, BSTEventSource<BSResource::CacheEvent>* apSource);
+};
+
+// src: PC_PDB_2019 0x140d6c070
+BSEventNotifyControl ArchiveCacheEvent::ProcessEvent(const BSResource::CacheEvent& arEvt, BSTEventSource<BSResource::CacheEvent>* apSource)
+{
+	BSEventNotifyControl result = kContinue;
+	switch (arEvt.eType) {
+	case 1:
+		if (100.0f > arEvt.fProgress)
+			return result;
+		if (!(anonymous_namespace_ArchiveCacheEvent_ProcessEvent_local_static_guard & 1)) {
+			anonymous_namespace_ArchiveCacheEvent_ProcessEvent_local_static_guard |= 1;
+			BSFixedString_ctor_char(&anonymous_namespace_ArchiveCacheEvent_ProcessEvent_textures, "DATA\\SKYRIM - TEXTURES.BSA");
+			atexit(atexit_anonymous_namespace_ArchiveCacheEvent_ProcessEvent_textures);
+		}
+		{
+			unsigned char found = TextureUpdateStage_bEnabledS;
+			if (arEvt.pName->pData == anonymous_namespace_ArchiveCacheEvent_ProcessEvent_textures.pData)
+				found = 1;
+			TextureUpdateStage_bEnabledS = found;
+		}
+		return result;
+	case 4:
+		TextureUpdateStage_bRestrictedS = (unsigned char)result;
+		return result;
+	default:
+		return result;
+	}
+}
+}   // namespace ns_ArchiveCacheEvent_ProcessEvent
+
+// @f4 0x140d6c100
+namespace ns_CellDetachWatcher_ProcessEvent {
+// src: RTTI (CellDetachWatcher, anonymous namespace). Virtual slot 1, the event handler: for event kind 3 about a
+// reference that still has a parent cell (TESObjectCELL_Get3D), queues the reference's form id in one of two lists
+// (DetachedCellIDA, 0x18 bytes each) chosen by bit 43 of the cell's flags (+0x108). Always continues (returns 0).
+
+struct TESObjectCELL
+{
+    bool IsBit43Set() const { return (cellFlags >> 43) & 1; }
+
+    char unk000[0x108];
+    uint64_t cellFlags;   // 108
+};
+
+struct TESObjectREFR
+{
+    TESObjectCELL* TESObjectCELL_Get3D();   // parent cell
+
+    char unk00[0x14];
+    uint32_t formID;   // 14
+};
+
+struct FormIDList
+{
+    void AddUnique_unsigned_int_BSTArrayHeapAllocator(const uint32_t& formID);
+
+    char data[0x18];
+};
+
+extern FormIDList DetachedCellIDA[2];
+
+struct CellDetachEvent
+{
+    TESObjectREFR* reference;   // 00
+    uint32_t kind;                       // 08
+};
+
+class LocalCellDetachWatcher
+{
+public:
+    virtual ~LocalCellDetachWatcher();
+    virtual int ProcessEvent(const CellDetachEvent& event, void* source);   // slot 1
+};
+
+int LocalCellDetachWatcher::ProcessEvent(const CellDetachEvent& event, void* source)
+{
+    if (event.kind == 3 && event.reference->TESObjectCELL_Get3D()) {
+        uint32_t formID = event.reference->formID;
+        DetachedCellIDA[!event.reference->TESObjectCELL_Get3D()->IsBit43Set()].AddUnique_unsigned_int_BSTArrayHeapAllocator(formID);
+    }
+    return 0;
+}
+}   // namespace ns_CellDetachWatcher_ProcessEvent
+
+// @f4 0x140d6c290
+namespace ns_BSTEventSource_BSResource_CacheEvent_RegisterSink {
+void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
+
+// A BSTArray of pointers: heap block, then the count.
+struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
+{
+    uint32_t Find(void* item) const
+    {
+        uint32_t index = 0xFFFFFFFF;
+        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
+        {
+            if (static_cast<void**>(data)[i] == item)
+                index = i;
+        }
+        return index;
+    }
+
+    void RemoveAt(uint32_t index)
+    {
+        uint32_t after = size - index - 1;
+        uint32_t count = after < 1 ? after : 1;
+        MoveItems(data, index, size - count, count, sizeof(void*));
+        --size;
+    }
+};
+
+// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
+struct EventSinkLists
+{
+    BSSpinLock lock;
+    SinkArray sinks;
+    SinkArray pendingRegisters;
+    SinkArray pendingUnregisters;
+    uint8_t notifying;
+};
+
+// Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
+void BSTEventSource_BSResource_CacheEvent_RegisterSink(EventSinkLists* source, void* sink)
+{
+    if (!sink)
+        return;
+    BSSpinLock_Lock(&source->lock, 0);
+    if (source->notifying > 0)
+    {
+        SinkArray* list = &source->pendingRegisters;
+        if (list->Find(sink) == 0xFFFFFFFF)
+        {
+            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
+            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
+            if (slotIndex != 0xFFFFFFFF)
+            {
+                void** slot = &static_cast<void**>(list->data)[slotIndex];
+                if (slot)
+                    *slot = sink;
+            }
+        }
+    }
+    else
+    {
+        SinkArray* list = &source->sinks;
+        if (list->Find(sink) == 0xFFFFFFFF)
+        {
+            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
+            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
+            if (slotIndex != 0xFFFFFFFF)
+            {
+                void** slot = &static_cast<void**>(list->data)[slotIndex];
+                if (slot)
+                    *slot = sink;
+            }
+        }
+    }
+    uint32_t index = source->pendingUnregisters.Find(sink);
+    if (index != 0xFFFFFFFF)
+        source->pendingUnregisters.RemoveAt(index);
+    source->lock.Unlock();
+}
+}   // namespace ns_BSTEventSource_BSResource_CacheEvent_RegisterSink
+
+// @f4 0x140d6c440
+namespace ns_BSTArray_RemoveFast_CacheEvent {
+void BSTArray_RemoveFast_CacheEvent(void* storage, uint32_t first, uint32_t count)
+{
+    struct ArrayStorage {
+        BSTArrayHeapAllocator allocator;
+        BSTArrayBase elements;
+    };
+    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
+    const uint32_t remaining = array->elements.size - first - count;
+    const uint32_t moved = remaining < count ? remaining : count;
+    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+                              moved, 8);
+    array->elements.size -= count;
+}
+}   // namespace ns_BSTArray_RemoveFast_CacheEvent
+
+// @f4 0x140d6c4a0
+namespace ns_TextureUpdateStage_ResetBatch {
+extern "C" void* TextureUpdateStage_pCurTextureBatch;
+extern "C" void BSTextureStreamer_ReleaseBatch(void* p);
+extern "C" volatile uint32_t TextureUpdateStage_uiTextureBatchTag;
+extern "C" uint32_t TextureUpdateStage_uiTextureBatchTagValue;
+extern "C" volatile uint8_t TextureUpdateStage_bBatchSubmitted;
+
+void TextureUpdateStage_ResetBatch()
+{
+    BSTextureStreamer_ReleaseBatch(TextureUpdateStage_pCurTextureBatch);
+    TextureUpdateStage_uiTextureBatchTag = 0;
+    TextureUpdateStage_uiTextureBatchTagValue = TextureUpdateStage_uiTextureBatchTag;
+    TextureUpdateStage_bBatchSubmitted = 0;
+}
+}   // namespace ns_TextureUpdateStage_ResetBatch
+
+// @f4 0x140d6c4e0
+namespace ns_ProcessObjects_ResetFrame {
+class ProcessObjects_ResetFrame_Player {
+public:
+    virtual void Slot000();
+    virtual void Slot001();
+    virtual void Slot002();
+    virtual void Slot003();
+    virtual void Slot004();
+    virtual void Slot005();
+    virtual void Slot006();
+    virtual void Slot007();
+    virtual void Slot008();
+    virtual void Slot009();
+    virtual void Slot00A();
+    virtual void Slot00B();
+    virtual void Slot00C();
+    virtual void Slot00D();
+    virtual void Slot00E();
+    virtual void Slot00F();
+    virtual void Slot010();
+    virtual void Slot011();
+    virtual void Slot012();
+    virtual void Slot013();
+    virtual void Slot014();
+    virtual void Slot015();
+    virtual void Slot016();
+    virtual void Slot017();
+    virtual void Slot018();
+    virtual void Slot019();
+    virtual void Slot01A();
+    virtual void Slot01B();
+    virtual void Slot01C();
+    virtual void Slot01D();
+    virtual void Slot01E();
+    virtual void Slot01F();
+    virtual void Slot020();
+    virtual void Slot021();
+    virtual void Slot022();
+    virtual void Slot023();
+    virtual void Slot024();
+    virtual void Slot025();
+    virtual void Slot026();
+    virtual void Slot027();
+    virtual void Slot028();
+    virtual void Slot029();
+    virtual void Slot02A();
+    virtual void Slot02B();
+    virtual void Slot02C();
+    virtual void Slot02D();
+    virtual void Slot02E();
+    virtual void Slot02F();
+    virtual void Slot030();
+    virtual void Slot031();
+    virtual void Slot032();
+    virtual void Slot033();
+    virtual void Slot034();
+    virtual void Slot035();
+    virtual void Slot036();
+    virtual void Slot037();
+    virtual void Slot038();
+    virtual void Slot039();
+    virtual void Slot03A();
+    virtual void Slot03B();
+    virtual void Slot03C();
+    virtual void Slot03D();
+    virtual void Slot03E();
+    virtual void Slot03F();
+    virtual void Slot040();
+    virtual void Slot041();
+    virtual void Slot042();
+    virtual void Slot043();
+    virtual void Slot044();
+    virtual void Slot045();
+    virtual void Slot046();
+    virtual void Slot047();
+    virtual void Slot048();
+    virtual void Slot049();
+    virtual void Slot04A();
+    virtual void Slot04B();
+    virtual void Slot04C();
+    virtual void Slot04D();
+    virtual void Slot04E();
+    virtual void Slot04F();
+    virtual void Slot050();
+    virtual void Slot051();
+    virtual void Slot052();
+    virtual void Slot053();
+    virtual void Slot054();
+    virtual void Slot055();
+    virtual void Slot056();
+    virtual void Slot057();
+    virtual void Slot058();
+    virtual void Slot059();
+    virtual void Slot05A();
+    virtual void Slot05B();
+    virtual void Slot05C();
+    virtual void Slot05D();
+    virtual void Slot05E();
+    virtual void Slot05F();
+    virtual void Slot060();
+    virtual void Slot061();
+    virtual void Slot062();
+    virtual void Slot063();
+    virtual void Slot064();
+    virtual void Slot065();
+    virtual void Slot066();
+    virtual void Slot067();
+    virtual void Slot068();
+    virtual void Slot069();
+    virtual void Slot06A();
+    virtual void Slot06B();
+    virtual void Slot06C();
+    virtual void Slot06D();
+    virtual void Slot06E();
+    virtual void Slot06F();
+    virtual void Slot070();
+    virtual void Slot071();
+    virtual void Slot072();
+    virtual void Slot073();
+    virtual void Slot074();
+    virtual void Slot075();
+    virtual void Slot076();
+    virtual void Slot077();
+    virtual void Slot078();
+    virtual void Slot079();
+    virtual void Slot07A();
+    virtual void Slot07B();
+    virtual void Slot07C();
+    virtual void Slot07D();
+    virtual void Slot07E();
+    virtual void Slot07F();
+    virtual void Slot080();
+    virtual void Slot081();
+    virtual void Slot082();
+    virtual void Slot083();
+    virtual void Slot084();
+    virtual void Slot085();
+    virtual void Slot086();
+    virtual void Slot087();
+    virtual void Slot088();
+    virtual void Slot089();
+    virtual void Slot08A();
+    virtual void* GetHand(bool left);
+};
+
+struct ProcessObjects_ResetFrame_Object {
+    char unknown0[0x10];
+    void* first;
+    void* second;
+    uint32_t state;
+
+    void ProcessObjects_ResetFrame();
+};
+
+extern ProcessObjects_ResetFrame_Player* pPlayer_2;
+
+// Resets the state and caches both hand objects from the player.
+void ProcessObjects_ResetFrame_Object::ProcessObjects_ResetFrame()
+{
+    state = 0;
+    first = pPlayer_2->GetHand(false);
+    second = pPlayer_2->GetHand(true);
+}
+}   // namespace ns_ProcessObjects_ResetFrame
+
+// @f4 0x140d6c540
+namespace ns_ProcessObjects1_Run {
+extern void* Main_pObjectLOD;
+void ProcessObjects_UpdateRec(void*, void*);
+
+void ProcessObjects1_Run(void* apArg1)
+{
+    ProcessObjects_UpdateRec(apArg1, Main_pObjectLOD);
+}
+}   // namespace ns_ProcessObjects1_Run
+
+// @f4 0x140d6c550
+namespace ns_ProcessObjects2_Run {
+uint64_t ProcessObjects_UpdateRec(uint64_t, uint64_t, uint64_t, uint64_t);
+
+extern uint64_t BSShaderManager_St;
+
+uint64_t ProcessObjects2_Run(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+{
+    const uint64_t value1 = BSShaderManager_St;
+    if (!(value1 == 0)) {
+        const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0x132);
+        if (!(value2 <= 8)) {
+            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x128);
+            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x40);
+            return ProcessObjects_UpdateRec(arg1, value4, arg3, arg4);
+        }
+        return static_cast<uint64_t>(0);
+    }
+    return static_cast<uint64_t>(0);
+}
+}   // namespace ns_ProcessObjects2_Run
+
+// @f4 0x140d6c580
+namespace ns_ProcessObjects3_Run {
+uint64_t ProcessObjects_UpdateRec(uint64_t, uint64_t, uint64_t, uint64_t);
+
+extern uint64_t BSShaderManager_St;
+
+uint64_t ProcessObjects3_Run(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+{
+    const uint64_t value1 = BSShaderManager_St;
+    if (!(value1 == 0)) {
+        const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0x132);
+        if (!(value2 <= 9)) {
+            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x128);
+            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x48);
+            return ProcessObjects_UpdateRec(arg1, value4, arg3, arg4);
+        }
+        return static_cast<uint64_t>(0);
+    }
+    return static_cast<uint64_t>(0);
+}
+}   // namespace ns_ProcessObjects3_Run
+
+// @f4 0x140d6cc50
+namespace ns_ProcessObjectsDetached_Run {
+namespace BSVisit {
+enum BSVisitControl { Continue, Stop };
+}
+using BSVisit::BSVisitControl;
+
+class MemoryLevelManager {
+public:
+    char header[0x10];
+    bool bLowMemory;
+};
+template <class T> class BSTSingletonImplicit {
+public:
+    static T &QInstance() throw();
+};
+
+namespace BSGraphics {
+class Texture {
+public:
+    char data[0x3d];
+    unsigned char ucDegradeLevel;
+};
+}
+
+class NiTexture {
+public:
+    virtual ~NiTexture() throw();
+    unsigned int uiRefCount;
+    const char *name;
+    unsigned int uiFlags;
+    NiTexture *prev;
+    NiTexture *next;
+    void *stream;
+    BSGraphics::Texture *rendererTexture;
+    signed char desiredDegradeLevel;
+
+    enum { kQueued = 4, kVisited = 5, kWantDegrade = 6, kLocked = 10 };
+    bool TestFlag(unsigned int auiBit) const throw() { return ((uiFlags >> auiBit) & 1) != 0; }
+    void SetFlag(unsigned int auiBit) throw() { uiFlags |= 1u << auiBit; }
+};
+
+namespace BSTextureStreamer {
+struct TextureModifyBatch;
+bool TryAddToBatch(TextureModifyBatch &arBatch, NiTexture *apTexture, volatile unsigned int *apTag,
+                   unsigned int &aruiTagValue, unsigned int aPriorityOffset) throw();
+bool SubmitBatch(TextureModifyBatch &arBatch) throw();
+}
+
+extern bool TextureUpdateStage_bNoUpgradeS, TextureManagerDoDetachedDegrades, bDegradeDetachedTextures_uValue_str, bForcedUpdate, TextureUpdateStage_bRoundToggleS, TextureUpdateStage_bBatchSubmitted;
+extern NiTexture *NiTexture_ms_pkHead;
+extern BSTextureStreamer::TextureModifyBatch *TextureUpdateStage_pCurTextureBatch;
+extern volatile unsigned int TextureUpdateStage_uiTextureBatchTag;
+extern unsigned int TextureUpdateStage_uiTextureBatchTagValue;
+
+class TextureUpdateStage {
+public:
+    virtual ~TextureUpdateStage();
+    virtual BSVisitControl Run() = 0;
+};
+class ProcessObjects : public TextureUpdateStage {};
+class ProcessObjectsDetached : public ProcessObjects {
+private:
+    virtual BSVisitControl Run();
+};
+
+// src: PC_PDB_2019 0x140d6cc50
+BSVisitControl ProcessObjectsDetached::Run() {
+    BSVisitControl eResult = BSVisit::Continue;
+    bool bLowMemory = TextureUpdateStage_bNoUpgradeS || BSTSingletonImplicit<MemoryLevelManager>::QInstance().bLowMemory;
+    if (TextureManagerDoDetachedDegrades && bDegradeDetachedTextures_uValue_str && (bLowMemory || bForcedUpdate)) {
+        for (NiTexture *ptexture = NiTexture_ms_pkHead; ptexture; ptexture = ptexture->next) {
+            BSGraphics::Texture *prenderer = ptexture->rendererTexture;
+            if (prenderer && ptexture->TestFlag(NiTexture::kVisited) != TextureUpdateStage_bRoundToggleS &&
+                ptexture->TestFlag(NiTexture::kWantDegrade) && !ptexture->TestFlag(NiTexture::kQueued) &&
+                !ptexture->TestFlag(NiTexture::kLocked) && prenderer->ucDegradeLevel < 3) {
+                if (!BSTextureStreamer::TryAddToBatch(*TextureUpdateStage_pCurTextureBatch, ptexture, &TextureUpdateStage_uiTextureBatchTag, TextureUpdateStage_uiTextureBatchTagValue, 3)) {
+                    TextureUpdateStage_bBatchSubmitted |= BSTextureStreamer::SubmitBatch(*TextureUpdateStage_pCurTextureBatch);
+                    eResult = BSVisit::Stop;
+                    break;
+                }
+                if (bLowMemory)
+                    ptexture->desiredDegradeLevel = 3;
+                ptexture->SetFlag(NiTexture::kQueued);
+            } else if (prenderer && ptexture->TestFlag(NiTexture::kVisited) != TextureUpdateStage_bRoundToggleS &&
+                       !ptexture->TestFlag(NiTexture::kWantDegrade) && !ptexture->TestFlag(NiTexture::kQueued) &&
+                       !ptexture->TestFlag(NiTexture::kLocked) && prenderer->ucDegradeLevel > 0) {
+                if (!BSTextureStreamer::TryAddToBatch(*TextureUpdateStage_pCurTextureBatch, ptexture, &TextureUpdateStage_uiTextureBatchTag, TextureUpdateStage_uiTextureBatchTagValue, 0)) {
+                    TextureUpdateStage_bBatchSubmitted |= BSTextureStreamer::SubmitBatch(*TextureUpdateStage_pCurTextureBatch);
+                    eResult = BSVisit::Stop;
+                    break;
+                }
+                ptexture->desiredDegradeLevel = 0;
+                ptexture->SetFlag(NiTexture::kQueued);
+            }
+        }
+    }
+    return eResult;
+}
+}   // namespace ns_ProcessObjectsDetached_Run
+
+// @f4 0x140d6cdf0
+namespace ns_ProcessObjectsGrass_Run {
+class NiAVObject;
+
+// src: modding community (NiNode: the child array storage at +0x128 and its size at +0x132)
+struct GrassRootNode {
+    void* unk000;
+    void* unk008;
+    void* unk010;
+    void* unk018;
+    void* unk020;
+    void* unk028;
+    void* unk030;
+    void* unk038;
+    void* unk040;
+    void* unk048;
+    void* unk050;
+    void* unk058;
+    void* unk060;
+    void* unk068;
+    void* unk070;
+    void* unk078;
+    void* unk080;
+    void* unk088;
+    void* unk090;
+    void* unk098;
+    void* unk0A0;
+    void* unk0A8;
+    void* unk0B0;
+    void* unk0B8;
+    void* unk0C0;
+    void* unk0C8;
+    void* unk0D0;
+    void* unk0D8;
+    void* unk0E0;
+    void* unk0E8;
+    void* unk0F0;
+    void* unk0F8;
+    void* unk100;
+    void* unk108;
+    void* unk110;
+    void* unk118;
+    void* unk120;
+    NiAVObject** children;  // 128
+    uint16_t unk130;
+    uint16_t childCount;    // 132
+};
+
+// src: reasoned layout. The scene holder whose +0x60 is the grass root node.
+struct GrassSceneHolder {
+    void* unk000;
+    void* unk008;
+    void* unk010;
+    void* unk018;
+    void* unk020;
+    void* unk028;
+    void* unk030;
+    void* unk038;
+    void* unk040;
+    void* unk048;
+    void* unk050;
+    void* unk058;
+    GrassRootNode* root;    // 60
+};
+
+// src: reasoned layout. The settings object whose +0x58 switches the grass pass mode.
+struct GrassSettings {
+    void* unk000;
+    void* unk008;
+    void* unk010;
+    void* unk018;
+    void* unk020;
+    void* unk028;
+    void* unk030;
+    void* unk038;
+    void* unk040;
+    void* unk048;
+    void* unk050;
+    void* override;         // 58
+};
+
+extern GrassSettings* tes_2;
+extern GrassSceneHolder* BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
+
+// src: RTTI (.?AVProcessObjectsGrass@@); fields from this function
+class ProcessObjectsGrass {
+public:
+    virtual ~ProcessObjectsGrass();
+
+    void* unk08;
+    void* unk10;
+    void* unk18;
+    uint32_t mode;  // 20
+};
+
+void ProcessObjects_UpdateRec(ProcessObjectsGrass* process, NiAVObject* object);  // processes one object
+
+// src: RTTI (slot 1 of ProcessObjectsGrass's vtable) and a reasoned name. Picks the pass mode, then processes every
+// child of the grass root node.
+uint32_t Run(ProcessObjectsGrass* process)
+{
+    process->mode = tes_2->override ? 3 : 0;
+    GrassRootNode* root = BSTSingletonSDMBase_pinstanceS_BGSGrassManager->root;
+    for (uint32_t i = 0; i < root->childCount; ++i) {
+        NiAVObject* child = root->children[i];
+        if (child) {
+            ProcessObjects_UpdateRec(process, child);
+        }
+    }
+    return 0;
+}
+}   // namespace ns_ProcessObjectsGrass_Run
+
+// @f4 0x140d6ce70
+namespace ns_ProcessObjectsLOD_Run {
+class NiAVObject;
+
+namespace BSVisit {
+    enum BSVisitControl {
+        kContinue = 0,
+        kStop = 1
+    };
+}
+
+class ProcessObjects {
+protected:
+    BSVisit::BSVisitControl UpdateRec(NiAVObject* obj);
+public:
+    __forceinline BSVisit::BSVisitControl CallUpdateRec(NiAVObject* obj) {
+        return UpdateRec(obj);
+    }
+
+    uint8_t pad00[0x20];
+    int32_t mode;
+};
+
+extern "C" {
+extern uint8_t BGSTerrainManager_bUpgradeLODTextures;
+extern uint8_t BGSTerrainManager_bDegradeLODTextures;
+extern NiAVObject* Main_pLandLOD;
+}
+
+extern "C" BSVisit::BSVisitControl ProcessObjectsLOD_Run(ProcessObjects* self) {
+    self->mode = -1;
+    BSVisit::BSVisitControl res = BSVisit::kContinue;
+    if (BGSTerrainManager_bDegradeLODTextures) {
+        self->mode = 2;
+    }
+    if (BGSTerrainManager_bUpgradeLODTextures) {
+        self->mode = 0;
+    }
+    if (self->mode != -1) {
+        res = self->CallUpdateRec(Main_pLandLOD);
+        if (res == BSVisit::kContinue) {
+            BGSTerrainManager_bUpgradeLODTextures = 0;
+            BGSTerrainManager_bDegradeLODTextures = 0;
+        }
+    }
+    return res;
+}
+}   // namespace ns_ProcessObjectsLOD_Run
+
+// @f4 0x140d6ced0
+namespace ns_ProcessObjectsLocal_Run {
+class NiAVObject;
+
+extern volatile unsigned int LocalTag;
+extern unsigned int LocalTagValue;
+
+namespace BSVisit {
+enum BSVisitControl {
+	kContinue = 0,
+	kStop = 1
+};
+}
+
+namespace BSTextureStreamer {
+struct TextureModifyBatch {
+	void* pData;
+	uint64_t unk08;
+	uint64_t unk10;
+};
+void BeginBatch(TextureModifyBatch& arBatch);
+bool SubmitBatch(TextureModifyBatch& arBatch);
+}
+
+struct SpinWait {
+	SpinWait() : uiCount(0) {}
+	void Wait()
+	{
+		if (uiCount < 10000) {
+			++uiCount;
+			Sleep(0);
+		} else
+			Sleep(1);
+	}
+	unsigned int uiCount;
+};
+
+class ProcessObjectsLocal {
+public:
+	virtual BSVisit::BSVisitControl Run();
+	BSVisit::BSVisitControl UpdateRec(NiAVObject* apObject);
+
+	char unk08[0x18];
+	unsigned int uiProcessed;
+	unsigned int unk24;
+	uint64_t unk28;
+	NiAVObject* pRoot;
+	BSTextureStreamer::TextureModifyBatch Batch;
+	bool Undo;
+	bool Wait;
+};
+
+// src: PC_PDB_2019 0x140d6ced0
+BSVisit::BSVisitControl ProcessObjectsLocal::Run()
+{
+	if (pRoot) {
+		uiProcessed = 0;
+		LocalTag = 0;
+		LocalTagValue = 0;
+		BSTextureStreamer::BeginBatch(Batch);
+		UpdateRec(pRoot);
+		BSTextureStreamer::SubmitBatch(Batch);
+		SpinWait kWait;
+		while (Wait && LocalTag != LocalTagValue)
+			kWait.Wait();
+	}
+	return BSVisit::kContinue;
+}
+}   // namespace ns_ProcessObjectsLocal_Run
 
 // @f4 0x140d6d020
 namespace ns_TextureUpdateStage_StartOver {
@@ -2728,7 +3559,7 @@ extern float TextureUpdateStage_WorldCenter;              // WorldCenter.x
 extern float TextureUpdateStage_WorldCenter_y;              // WorldCenter.y
 extern float TextureUpdateStage_WorldCenter_z;              // WorldCenter.z
 extern const float fTextureUpgradeDisabledMinSpeed_uValue_str;        // fTextureUpgradeDisabledMinSpeed
-extern unsigned char NiPoint3_ZERO_2[];    // NiPoint3::ZERO
+extern unsigned char NiPoint3_ZERO[];    // NiPoint3::ZERO
 
 // The player pointer, handed out through a holder whose address the helper fills in.
 struct PlayerSlot
@@ -2762,7 +3593,7 @@ void TextureUpdateStage::StartOver()
     // into rcx and the this-adjustment would become an add.
     PlayerSlot slot;
     GetPlayerSlot(&slot);
-    NiPoint3* location = slot.Object ? &slot.Object->Location : (NiPoint3*)NiPoint3_ZERO_2;
+    NiPoint3* location = slot.Object ? &slot.Object->Location : (NiPoint3*)NiPoint3_ZERO;
     TextureUpdateStage_WorldCenter = location->x;
     TextureUpdateStage_WorldCenter_y = location->y;
     TextureUpdateStage_WorldCenter_z = location->z;
@@ -2818,7 +3649,7 @@ void TextureUpdateStage_TryAddToBatch(void* object, uint32_t value)
 namespace ns_BSTEventSource_BSResource_CacheEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TextureManager(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_CacheEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -2903,7 +3734,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_TextureManager(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_CacheEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -3168,6 +3999,625 @@ bool TextureUpdateStart::Update()
 }
 }   // namespace ns_TextureUpdateStart_Update
 
+// @f4 0x142aa4520
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TextureManager {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TextureManager();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TextureManager() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TextureManager);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TextureManager
+
+// @f4 0x142aa4550
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TextureManager {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
+void BSReadWriteLock_ctor(void*);
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TextureManager()
+{
+    BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TextureManager
+
+// @f4 0x142aa4560
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TextureManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TextureManager();
+int atexit_atonexit(void (*cleanup)());
+
+int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TextureManager()
+{
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TextureManager);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TextureManager
+
+// @f4 0x142aa4570
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TextureManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TextureManager();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TextureManager()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TextureManager);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TextureManager
+
+// @f4 0x142aa4580
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TextureManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TextureManager();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TextureManager()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TextureManager);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TextureManager
+
+// @f4 0x142aa4590
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TextureManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TextureManager();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TextureManager()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TextureManager);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TextureManager
+
+// @f4 0x142aa45a0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TextureManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TextureManager();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TextureManager()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TextureManager);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TextureManager
+
+// @f4 0x142aa45b0
+namespace ns_init_TextureUpdateStage_TextureBatch {
+extern unsigned char TextureUpdateStage_TextureBatch[];
+void BSTextureStreamer_TextureModifyBatch_ctor(void*);
+void atexit_atonexit(void (*)());
+void atexit_TextureUpdateStage_TextureBatch();
+
+void init_TextureUpdateStage_TextureBatch()
+{
+    BSTextureStreamer_TextureModifyBatch_ctor(TextureUpdateStage_TextureBatch);
+    atexit_atonexit(atexit_TextureUpdateStage_TextureBatch);
+}
+}   // namespace ns_init_TextureUpdateStage_TextureBatch
+
+// @f4 0x142aa45d0
+namespace ns_init_TextureUpdateStage_WorldCenter {
+extern float NiPoint3_ZERO;
+extern float NiPoint3_ZERO_y;
+extern float NiPoint3_ZERO_z;
+extern float TextureUpdateStage_WorldCenter;
+extern float TextureUpdateStage_WorldCenter_y;
+extern float TextureUpdateStage_WorldCenter_z;
+
+void init_TextureUpdateStage_WorldCenter()
+{
+    TextureUpdateStage_WorldCenter = NiPoint3_ZERO;
+    TextureUpdateStage_WorldCenter_y = NiPoint3_ZERO_y;
+    TextureUpdateStage_WorldCenter_z = NiPoint3_ZERO_z;
+}
+}   // namespace ns_init_TextureUpdateStage_WorldCenter
+
+// @f4 0x142aa4610
+namespace ns_init_TextureUpdateStage_bUseTextureUpgrade {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
+extern Setting TextureUpdateStage_bUseTextureUpgrade;   // INISetting "bUseTextureUpgrade:LOD"
+void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
+void atexit_TextureUpdateStage_bUseTextureUpgrade();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the INISetting "bUseTextureUpgrade:LOD": registers it with the INISettingCollection.
+// src: STRING "bUseTextureUpgrade:LOD" (the key of the setting at TextureUpdateStage_bUseTextureUpgrade)
+void InitINISetting_bUseTextureUpgrade_LOD()
+{
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(&TextureUpdateStage_bUseTextureUpgrade);
+    etMemContextS = uiSaved;
+    atexit_atonexit(atexit_TextureUpdateStage_bUseTextureUpgrade);
+}
+}   // namespace ns_init_TextureUpdateStage_bUseTextureUpgrade
+
+// @f4 0x142aa4670
+namespace ns_init_CellWatcher {
+void atexit_CellWatcher();
+int atexit_atonexit(void (*fn)());
+
+// src: RTTI (the destroyed object CellWatcher is statically initialised with the `anonymous namespace'::CellDetachWatcher vtable)
+// Registers the exit-time destructor of that `anonymous namespace'::CellDetachWatcher object.
+int RegisterExitDestructor_CellDetachWatcher()
+{
+    return atexit_atonexit(atexit_CellWatcher);
+}
+}   // namespace ns_init_CellWatcher
+
+// @f4 0x142aa4680
+namespace ns_init_DEG_15_TextureManager {
+extern float DEG_1_TextureManager;
+extern float real_41700000;
+extern float DEG_15_TextureManager;
+
+void init_DEG_15_TextureManager()
+{
+	DEG_15_TextureManager = real_41700000 * DEG_1_TextureManager;
+}
+}   // namespace ns_init_DEG_15_TextureManager
+
+// @f4 0x142aa46a0
+namespace ns_init_DEG_1_TextureManager {
+extern float DEG_TO_RAD_TextureManager;
+extern float DEG_1_TextureManager;
+
+void init_DEG_1_TextureManager()
+{
+    DEG_1_TextureManager = DEG_TO_RAD_TextureManager;
+}
+}   // namespace ns_init_DEG_1_TextureManager
+
+// @f4 0x142aa46c0
+namespace ns_init_DetachedCellIDA {
+// One element of the global array: an allocator block followed by the element
+// count (the BSTArray layout).  src: reasoned name
+struct GlobalArray
+{
+    uint8_t m_auAllocator[0x10];  // 0x00
+    uint8_t m_auBase[8];          // 0x10
+};
+
+// The global array being constructed.  src: reasoned name
+extern "C" uint8_t DetachedCellIDA[];
+
+// BSTArray constructors.  src: reasoned name
+extern "C" void BSTArrayHeapAllocator_ctor(void* allocator);
+extern "C" void BSTArrayBase_ctor(void* base);
+
+// The array's atexit destructor and the registration routine.  src: reasoned name
+extern "C" void atexit_DetachedCellIDA(void);
+extern "C" void atexit_atonexit(void (*function)(void));
+
+// src: reasoned name — constructs the two global arrays and registers their
+// destructor.
+void init_DetachedCellIDA()
+{
+    GlobalArray* array = (GlobalArray*)DetachedCellIDA;
+    int i = 1;
+    do
+    {
+        BSTArrayHeapAllocator_ctor(array->m_auAllocator);
+        BSTArrayBase_ctor(array->m_auBase);
+        ++array;
+    } while (--i >= 0);
+
+    atexit_atonexit(atexit_DetachedCellIDA);
+}
+}   // namespace ns_init_DetachedCellIDA
+
+// @f4 0x142aa4710
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TextureManager {
+extern unsigned char EmptyIdentifierSC_TextureManager[];
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_TextureManager()
+{
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TextureManager, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TextureManager
+
+// @f4 0x142aa4720
+namespace ns_init_TextureUpdateInProgress {
+extern int TextureUpdateInProgress_uiLockCount;
+
+void init_TextureUpdateInProgress()
+{
+    TextureUpdateInProgress_uiLockCount = 0;
+}
+}   // namespace ns_init_TextureUpdateInProgress
+
+// @f4 0x142aa4730
+namespace ns_init_UDObjects0 {
+void atexit_UDObjects0();
+int atexit_atonexit(void (*fn)());
+
+// src: RTTI (the destroyed object UDObjects0 is statically initialised with the ProcessObjectsDetached vtable)
+// Registers the exit-time destructor of that ProcessObjectsDetached object.
+int RegisterExitDestructor_ProcessObjectsDetached()
+{
+    return atexit_atonexit(atexit_UDObjects0);
+}
+}   // namespace ns_init_UDObjects0
+
+// @f4 0x142aa4740
+namespace ns_init_UDObjects1 {
+void atexit_UDObjects1();
+int atexit_atonexit(void (*fn)());
+
+// src: RTTI (the destroyed object UDObjects1 is statically initialised with the ProcessObjects1 vtable)
+// Registers the exit-time destructor of that ProcessObjects1 object.
+int RegisterExitDestructor_ProcessObjects1()
+{
+    return atexit_atonexit(atexit_UDObjects1);
+}
+}   // namespace ns_init_UDObjects1
+
+// @f4 0x142aa4750
+namespace ns_init_UDObjects2 {
+void atexit_UDObjects2();
+int atexit_atonexit(void (*fn)());
+
+// src: RTTI (the destroyed object UDObjects2 is statically initialised with the ProcessObjects2 vtable)
+// Registers the exit-time destructor of that ProcessObjects2 object.
+int RegisterExitDestructor_ProcessObjects2()
+{
+    return atexit_atonexit(atexit_UDObjects2);
+}
+}   // namespace ns_init_UDObjects2
+
+// @f4 0x142aa4760
+namespace ns_init_UDObjects3 {
+void atexit_UDObjects3();
+int atexit_atonexit(void (*fn)());
+
+// src: RTTI (the destroyed object UDObjects3 is statically initialised with the ProcessObjects3 vtable)
+// Registers the exit-time destructor of that ProcessObjects3 object.
+int RegisterExitDestructor_ProcessObjects3()
+{
+    return atexit_atonexit(atexit_UDObjects3);
+}
+}   // namespace ns_init_UDObjects3
+
+// @f4 0x142aa4770
+namespace ns_init_UDObjects4 {
+void atexit_UDObjects4();
+int atexit_atonexit(void (*fn)());
+
+// src: RTTI (the destroyed object UDObjects4 is statically initialised with the ProcessObjects4 vtable)
+// Registers the exit-time destructor of that ProcessObjects4 object.
+int RegisterExitDestructor_ProcessObjects4()
+{
+    return atexit_atonexit(atexit_UDObjects4);
+}
+}   // namespace ns_init_UDObjects4
+
+// @f4 0x142aa4780
+namespace ns_init_UDObjectsDecals {
+void atexit_UDObjectsDecals();
+int atexit_atonexit(void (*fn)());
+
+// src: RTTI (the destroyed object UDObjectsDecals is statically initialised with the ProcessObjectsDecals vtable)
+// Registers the exit-time destructor of that ProcessObjectsDecals object.
+int RegisterExitDestructor_ProcessObjectsDecals()
+{
+    return atexit_atonexit(atexit_UDObjectsDecals);
+}
+}   // namespace ns_init_UDObjectsDecals
+
+// @f4 0x142aa4790
+namespace ns_init_UDObjectsGrass {
+void atexit_UDObjectsGrass();
+int atexit_atonexit(void (*fn)());
+
+// src: RTTI (the destroyed object UDObjectsGrass is statically initialised with the ProcessObjectsGrass vtable)
+// Registers the exit-time destructor of that ProcessObjectsGrass object.
+int RegisterExitDestructor_ProcessObjectsGrass()
+{
+    return atexit_atonexit(atexit_UDObjectsGrass);
+}
+}   // namespace ns_init_UDObjectsGrass
+
+// @f4 0x142aa47a0
+namespace ns_init_UDObjectsLOD {
+void atexit_UDObjectsLOD();
+int atexit_atonexit(void (*fn)());
+
+// src: RTTI (the destroyed object UDObjectsLOD is statically initialised with the ProcessObjectsLOD vtable)
+// Registers the exit-time destructor of that ProcessObjectsLOD object.
+int RegisterExitDestructor_ProcessObjectsLOD()
+{
+    return atexit_atonexit(atexit_UDObjectsLOD);
+}
+}   // namespace ns_init_UDObjectsLOD
+
+// @f4 0x142aa47b0
+namespace ns_init_bDegradeDetachedTextures {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
+extern Setting bDegradeDetachedTextures;   // INISetting "bDegradeDetachedTextures:General"
+void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
+void atexit_bDegradeDetachedTextures();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the INISetting "bDegradeDetachedTextures:General": registers it with the INISettingCollection.
+// src: STRING "bDegradeDetachedTextures:General" (the key of the setting at bDegradeDetachedTextures)
+void InitINISetting_bDegradeDetachedTextures_General()
+{
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(&bDegradeDetachedTextures);
+    etMemContextS = uiSaved;
+    atexit_atonexit(atexit_bDegradeDetachedTextures);
+}
+}   // namespace ns_init_bDegradeDetachedTextures
+
+// @f4 0x142aa4810
+namespace ns_init_bForceUpdateDiffuseOnly {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
+extern Setting bForceUpdateDiffuseOnly;   // INISetting "bForceUpdateDiffuseOnly:General"
+void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
+void atexit_bForceUpdateDiffuseOnly();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the INISetting "bForceUpdateDiffuseOnly:General": registers it with the INISettingCollection.
+// src: STRING "bForceUpdateDiffuseOnly:General" (the key of the setting at bForceUpdateDiffuseOnly)
+void InitINISetting_bForceUpdateDiffuseOnly_General()
+{
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(&bForceUpdateDiffuseOnly);
+    etMemContextS = uiSaved;
+    atexit_atonexit(atexit_bForceUpdateDiffuseOnly);
+}
+}   // namespace ns_init_bForceUpdateDiffuseOnly
+
+// @f4 0x142aa4870
+namespace ns_init_bhkConvert_fBS2HkScaleSC_TextureManager {
+extern float fHk2BSScaleSC_TextureManager;
+extern float fBS2HkScaleSC_TextureManager;
+
+float init_bhkConvert_fBS2HkScaleSC_TextureManager()
+{
+    fBS2HkScaleSC_TextureManager = 1.0f / fHk2BSScaleSC_TextureManager;
+    return 1.0f / fHk2BSScaleSC_TextureManager;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TextureManager
+
+// @f4 0x142aa4890
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TextureManager {
+extern float DEG_15_TextureManager;
+extern float fMaxAngleToConsiderForwardC_TextureManager;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_TextureManager()
+{
+    fMaxAngleToConsiderForwardC_TextureManager = DEG_15_TextureManager;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TextureManager
+
+// @f4 0x142aa48b0
+namespace ns_init_Movement_Constants_fSmallAngleS_TextureManager {
+extern float DEG_1_TextureManager;
+extern float fSmallAngleS_TextureManager;
+
+void init_Movement_Constants_fSmallAngleS_TextureManager()
+{
+    fSmallAngleS_TextureManager = DEG_1_TextureManager;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_TextureManager
+
+// @f4 0x142aa48d0
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TextureManager {
+extern float DEG_1_TextureManager;
+extern float fSmallAngleSpeedS_TextureManager;
+
+void init_Movement_Constants_fSmallAngleSpeedS_TextureManager()
+{
+    fSmallAngleSpeedS_TextureManager = DEG_1_TextureManager;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TextureManager
+
+// @f4 0x142aa49d0
+namespace ns_init_iTextureDegradeDistance0 {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
+extern Setting iTextureDegradeDistance0;   // INISetting "iTextureDegradeDistance0:General"
+void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
+void atexit_iTextureDegradeDistance0();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the INISetting "iTextureDegradeDistance0:General": registers it with the INISettingCollection.
+// src: STRING "iTextureDegradeDistance0:General" (the key of the setting at iTextureDegradeDistance0)
+void InitINISetting_iTextureDegradeDistance0_General()
+{
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(&iTextureDegradeDistance0);
+    etMemContextS = uiSaved;
+    atexit_atonexit(atexit_iTextureDegradeDistance0);
+}
+}   // namespace ns_init_iTextureDegradeDistance0
+
+// @f4 0x142aa4a30
+namespace ns_init_iTextureDegradeDistance1 {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
+extern Setting iTextureDegradeDistance1;   // INISetting "iTextureDegradeDistance1:General"
+void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
+void atexit_iTextureDegradeDistance1();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the INISetting "iTextureDegradeDistance1:General": registers it with the INISettingCollection.
+// src: STRING "iTextureDegradeDistance1:General" (the key of the setting at iTextureDegradeDistance1)
+void InitINISetting_iTextureDegradeDistance1_General()
+{
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(&iTextureDegradeDistance1);
+    etMemContextS = uiSaved;
+    atexit_atonexit(atexit_iTextureDegradeDistance1);
+}
+}   // namespace ns_init_iTextureDegradeDistance1
+
+// @f4 0x142aa4a90
+namespace ns_init_iTextureUpgradeDistance0 {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
+extern Setting iTextureUpgradeDistance0;   // INISetting "iTextureUpgradeDistance0:General"
+void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
+void atexit_iTextureUpgradeDistance0();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the INISetting "iTextureUpgradeDistance0:General": registers it with the INISettingCollection.
+// src: STRING "iTextureUpgradeDistance0:General" (the key of the setting at iTextureUpgradeDistance0)
+void InitINISetting_iTextureUpgradeDistance0_General()
+{
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(&iTextureUpgradeDistance0);
+    etMemContextS = uiSaved;
+    atexit_atonexit(atexit_iTextureUpgradeDistance0);
+}
+}   // namespace ns_init_iTextureUpgradeDistance0
+
+// @f4 0x142aa4af0
+namespace ns_init_iTextureUpgradeDistance1 {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
+extern Setting iTextureUpgradeDistance1;   // INISetting "iTextureUpgradeDistance1:General"
+void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
+void atexit_iTextureUpgradeDistance1();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the INISetting "iTextureUpgradeDistance1:General": registers it with the INISettingCollection.
+// src: STRING "iTextureUpgradeDistance1:General" (the key of the setting at iTextureUpgradeDistance1)
+void InitINISetting_iTextureUpgradeDistance1_General()
+{
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(&iTextureUpgradeDistance1);
+    etMemContextS = uiSaved;
+    atexit_atonexit(atexit_iTextureUpgradeDistance1);
+}
+}   // namespace ns_init_iTextureUpgradeDistance1
+
+// @f4 0x142aa4b50
+namespace ns_init_bhkConvert_vBS2HkScaleSC_TextureManager {
+extern float fBS2HkScaleSC_TextureManager;
+extern float vBS2HkScaleSC_TextureManager;
+extern float vBS2HkScaleSC_m128_f32_1_TextureManager;
+extern float vBS2HkScaleSC_m128_f32_2_TextureManager;
+
+void init_bhkConvert_vBS2HkScaleSC_TextureManager()
+{
+	vBS2HkScaleSC_TextureManager = fBS2HkScaleSC_TextureManager;
+	vBS2HkScaleSC_m128_f32_1_TextureManager = fBS2HkScaleSC_TextureManager;
+	vBS2HkScaleSC_m128_f32_2_TextureManager = fBS2HkScaleSC_TextureManager;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TextureManager
+
+// @f4 0x142aa4b80
+namespace ns_init_bhkConvert_vHk2BSScaleSC_TextureManager {
+extern float fHk2BSScaleSC_TextureManager;
+extern float vHk2BSScaleSC_TextureManager;
+extern float vHk2BSScaleSC_m128_f32_1_TextureManager;
+extern float vHk2BSScaleSC_m128_f32_2_TextureManager;
+
+void init_bhkConvert_vHk2BSScaleSC_TextureManager()
+{
+	vHk2BSScaleSC_TextureManager = fHk2BSScaleSC_TextureManager;
+	vHk2BSScaleSC_m128_f32_1_TextureManager = fHk2BSScaleSC_TextureManager;
+	vHk2BSScaleSC_m128_f32_2_TextureManager = fHk2BSScaleSC_TextureManager;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TextureManager
+
 // @f4 0x142bdcb20
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TextureManager {
 struct NiRefObj {
@@ -3181,12 +4631,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -3198,49 +4648,49 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TextureManager
 
 // @f4 0x142bdcb80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TextureManager {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TextureManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TextureManager()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TextureManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TextureManager
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TextureManager
 
 // @f4 0x142bdcb90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TextureManager_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TextureManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TextureManager_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TextureManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TextureManager_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TextureManager
 
 // @f4 0x142bdcba0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TextureManager_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TextureManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TextureManager_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TextureManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TextureManager_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TextureManager
 
 // @f4 0x142bdcbb0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TextureManager_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TextureManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TextureManager_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TextureManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TextureManager_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TextureManager
 
 // @f4 0x142bdcbc0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TextureManager_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TextureManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TextureManager_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TextureManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TextureManager_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TextureManager
 
 // @f4 0x142bdcbd0
 namespace ns_atexit_TextureUpdateStage_TextureBatch {
@@ -3305,11 +4755,11 @@ namespace ns_atexit_CellWatcher {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char BSTEventSink_CellAttachDetachEvent_vftable;
-extern void* CellWatcher_2;
+extern void* CellWatcher;
 
 void atexit_CellWatcher()
 {
-    CellWatcher_2 = &BSTEventSink_CellAttachDetachEvent_vftable;
+    CellWatcher = &BSTEventSink_CellAttachDetachEvent_vftable;
 }
 }   // namespace ns_atexit_CellWatcher
 
@@ -3529,12 +4979,12 @@ public:
 };
 
 // The INI setting "bDegradeDetachedTextures:General".
-extern SettingT<INISettingCollection> bDegradeDetachedTextures_2;
+extern SettingT<INISettingCollection> bDegradeDetachedTextures;
 
 // Exit-time destructor of the INI setting "bDegradeDetachedTextures:General".  src: STRING "bDegradeDetachedTextures:General" (the setting's key)
 void DestroyINISetting_bDegradeDetachedTextures_General()
 {
-    bDegradeDetachedTextures_2.~SettingT();
+    bDegradeDetachedTextures.~SettingT();
 }
 }   // namespace ns_atexit_bDegradeDetachedTextures
 
@@ -3577,12 +5027,12 @@ public:
 };
 
 // The INI setting "bForceUpdateDiffuseOnly:General".
-extern SettingT<INISettingCollection> bForceUpdateDiffuseOnly_2;
+extern SettingT<INISettingCollection> bForceUpdateDiffuseOnly;
 
 // Exit-time destructor of the INI setting "bForceUpdateDiffuseOnly:General".  src: STRING "bForceUpdateDiffuseOnly:General" (the setting's key)
 void DestroyINISetting_bForceUpdateDiffuseOnly_General()
 {
-    bForceUpdateDiffuseOnly_2.~SettingT();
+    bForceUpdateDiffuseOnly.~SettingT();
 }
 }   // namespace ns_atexit_bForceUpdateDiffuseOnly
 
@@ -3625,12 +5075,12 @@ public:
 };
 
 // The INI setting "fTextureUpgradeDisabledMinSpeed:General".
-extern SettingT<INISettingCollection> fTextureUpgradeDisabledMinSpeed_2;
+extern SettingT<INISettingCollection> fTextureUpgradeDisabledMinSpeed;
 
 // Exit-time destructor of the INI setting "fTextureUpgradeDisabledMinSpeed:General".  src: STRING "fTextureUpgradeDisabledMinSpeed:General" (the setting's key)
 void DestroyINISetting_fTextureUpgradeDisabledMinSpeed_General()
 {
-    fTextureUpgradeDisabledMinSpeed_2.~SettingT();
+    fTextureUpgradeDisabledMinSpeed.~SettingT();
 }
 }   // namespace ns_atexit_fTextureUpgradeDisabledMinSpeed
 
@@ -3673,12 +5123,12 @@ public:
 };
 
 // The INI setting "fUpdateTextureTime:General".
-extern SettingT<INISettingCollection> fUpdateTextureTime_2;
+extern SettingT<INISettingCollection> fUpdateTextureTime;
 
 // Exit-time destructor of the INI setting "fUpdateTextureTime:General".  src: STRING "fUpdateTextureTime:General" (the setting's key)
 void DestroyINISetting_fUpdateTextureTime_General()
 {
-    fUpdateTextureTime_2.~SettingT();
+    fUpdateTextureTime.~SettingT();
 }
 }   // namespace ns_atexit_fUpdateTextureTime
 
@@ -3721,12 +5171,12 @@ public:
 };
 
 // The INI setting "iTextureDegradeDistance0:General".
-extern SettingT<INISettingCollection> iTextureDegradeDistance0_2;
+extern SettingT<INISettingCollection> iTextureDegradeDistance0;
 
 // Exit-time destructor of the INI setting "iTextureDegradeDistance0:General".  src: STRING "iTextureDegradeDistance0:General" (the setting's key)
 void DestroyINISetting_iTextureDegradeDistance0_General()
 {
-    iTextureDegradeDistance0_2.~SettingT();
+    iTextureDegradeDistance0.~SettingT();
 }
 }   // namespace ns_atexit_iTextureDegradeDistance0
 
@@ -3769,12 +5219,12 @@ public:
 };
 
 // The INI setting "iTextureDegradeDistance1:General".
-extern SettingT<INISettingCollection> iTextureDegradeDistance1_2;
+extern SettingT<INISettingCollection> iTextureDegradeDistance1;
 
 // Exit-time destructor of the INI setting "iTextureDegradeDistance1:General".  src: STRING "iTextureDegradeDistance1:General" (the setting's key)
 void DestroyINISetting_iTextureDegradeDistance1_General()
 {
-    iTextureDegradeDistance1_2.~SettingT();
+    iTextureDegradeDistance1.~SettingT();
 }
 }   // namespace ns_atexit_iTextureDegradeDistance1
 
@@ -3817,12 +5267,12 @@ public:
 };
 
 // The INI setting "iTextureUpgradeDistance0:General".
-extern SettingT<INISettingCollection> iTextureUpgradeDistance0_2;
+extern SettingT<INISettingCollection> iTextureUpgradeDistance0;
 
 // Exit-time destructor of the INI setting "iTextureUpgradeDistance0:General".  src: STRING "iTextureUpgradeDistance0:General" (the setting's key)
 void DestroyINISetting_iTextureUpgradeDistance0_General()
 {
-    iTextureUpgradeDistance0_2.~SettingT();
+    iTextureUpgradeDistance0.~SettingT();
 }
 }   // namespace ns_atexit_iTextureUpgradeDistance0
 
@@ -3865,12 +5315,12 @@ public:
 };
 
 // The INI setting "iTextureUpgradeDistance1:General".
-extern SettingT<INISettingCollection> iTextureUpgradeDistance1_2;
+extern SettingT<INISettingCollection> iTextureUpgradeDistance1;
 
 // Exit-time destructor of the INI setting "iTextureUpgradeDistance1:General".  src: STRING "iTextureUpgradeDistance1:General" (the setting's key)
 void DestroyINISetting_iTextureUpgradeDistance1_General()
 {
-    iTextureUpgradeDistance1_2.~SettingT();
+    iTextureUpgradeDistance1.~SettingT();
 }
 }   // namespace ns_atexit_iTextureUpgradeDistance1
 

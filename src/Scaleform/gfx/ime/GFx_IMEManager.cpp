@@ -5,7 +5,7 @@
 #include <new>
 
 // @f4 0x1422e1f00
-namespace ns_Scaleform_HashSetBase_FindAlt_Scaleform_GFx_Movie {
+namespace ns_Scaleform_HashSetBase_FindAlt_Movie {
 struct Object;
 
 struct Object
@@ -14,11 +14,11 @@ struct Object
     void* m8; // +0x8
 };
 
-void* Scaleform_HashSetBase_findIndexAlt_Scaleform_GFx_Movie(void*, void*, void*);
+void* Scaleform_HashSetBase_findIndexAlt_Movie(void*, void*, void*);
 
-void* Scaleform_HashSetBase_FindAlt_Scaleform_GFx_Movie(void* apArg1, Object* apArg2, void* apArg3)
+void* Scaleform_HashSetBase_FindAlt_Movie(void* apArg1, Object* apArg2, void* apArg3)
 {
-    void* result = Scaleform_HashSetBase_findIndexAlt_Scaleform_GFx_Movie(apArg1, apArg3, apArg3);
+    void* result = Scaleform_HashSetBase_findIndexAlt_Movie(apArg1, apArg3, apArg3);
     if ((__int64)result >= 0)
     {
         apArg2->m8 = result;
@@ -29,10 +29,10 @@ void* Scaleform_HashSetBase_FindAlt_Scaleform_GFx_Movie(void* apArg1, Object* ap
     apArg2->m8 = 0;
     return apArg2;
 }
-}   // namespace ns_Scaleform_HashSetBase_FindAlt_Scaleform_GFx_Movie
+}   // namespace ns_Scaleform_HashSetBase_FindAlt_Movie
 
 // @f4 0x1422e23c0
-namespace ns_Scaleform_HashSetBase_findIndexAlt_Scaleform_GFx_Movie {
+namespace ns_Scaleform_HashSetBase_findIndexAlt_Movie {
 struct Entry { __int64 next; unsigned __int64 hash; void* key; void* value; };
 struct Table { __int64 count; unsigned __int64 mask; Entry e[1]; };
 inline unsigned __int64 HashBytes(const void* data, unsigned __int64 size) {
@@ -55,16 +55,16 @@ struct HashSet {
         }
         return index;
     }
-    __int64 Scaleform_HashSetBase_findIndexAlt_Scaleform_GFx_Movie(void* const& key);
+    __int64 Scaleform_HashSetBase_findIndexAlt_Movie(void* const& key);
 };
-__int64 HashSet::Scaleform_HashSetBase_findIndexAlt_Scaleform_GFx_Movie(void* const& key) {
+__int64 HashSet::Scaleform_HashSetBase_findIndexAlt_Movie(void* const& key) {
     if (!table) return -1;
     return FindCore(key, HashBytes(&key, sizeof(key)) & table->mask);
 }
-}   // namespace ns_Scaleform_HashSetBase_findIndexAlt_Scaleform_GFx_Movie
+}   // namespace ns_Scaleform_HashSetBase_findIndexAlt_Movie
 
 // @f4 0x1422e2450
-namespace ns_Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_Movie_u_int64 {
+namespace ns_Scaleform_HashSetBase_findIndexCore_Movie {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 struct ShapeMeshProvider;
@@ -107,10 +107,10 @@ int64_t HashSetBase::findIndexCore(ShapeMeshProvider* const& key, uintptr_t hash
         entry = &table->entries[index];
     }
 }
-}   // namespace ns_Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_Movie_u_int64
+}   // namespace ns_Scaleform_HashSetBase_findIndexCore_Movie
 
 // @f4 0x1422e24b0
-namespace ns_Scaleform_Hash_ctor_GFx_IMEManager {
+namespace ns_Scaleform_Hash_ctor_GFx {
 struct Object;
 
 struct Object
@@ -119,12 +119,12 @@ struct Object
 };
 
 
-Object* Scaleform_Hash_ctor_GFx_IMEManager(Object* apArg1)
+Object* Scaleform_Hash_ctor_GFx(Object* apArg1)
 {
     apArg1->m0 = 0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_Hash_ctor_GFx_IMEManager
+}   // namespace ns_Scaleform_Hash_ctor_GFx
 
 // @f4 0x1422e24c0
 namespace ns_Scaleform_HashNode_ctor_GFx_IMEManager {
@@ -142,7 +142,7 @@ struct HashNodeX
 {
     GFx::Movie* First;
     Ptr<GFx::ASIMEManager> Second;
-    HashNodeX* Scaleform_HashNode_ctor_GFx_IMEManager(const HashNodeX& src)
+    HashNodeX* Scaleform_HashNode_ctor_Movie(const HashNodeX& src)
     {
         First = src.First;
         if (src.Second.pObject) Scaleform_RefCountImpl_AddRef(src.Second.pObject);
@@ -150,12 +150,12 @@ struct HashNodeX
         return this;
     }
 };
-HashNodeX* f(HashNodeX* a, const HashNodeX& b) { return a->Scaleform_HashNode_ctor_GFx_IMEManager(b); }
+HashNodeX* f(HashNodeX* a, const HashNodeX& b) { return a->Scaleform_HashNode_ctor_Movie(b); }
 }
 }   // namespace ns_Scaleform_HashNode_ctor_GFx_IMEManager
 
 // @f4 0x1422e2500
-namespace ns_Scaleform_HashNode_ctor_GFx_IMEManager_2 {
+namespace ns_Scaleform_HashNode_ctor_GFx_Movie_Ptr_ASIMEManager_FixedSizeHash_NodeRef {
 // src: PC_PDB_2019 0x1422e2500
 namespace Scaleform
 {
@@ -225,10 +225,10 @@ HashNode<Key, Value, HashFnc>::HashNode(const NodeRef& src)
 
 template class HashNode<GFx::Movie*, GFx::Ptr<GFx::ASIMEManager>, FixedSizeHash<GFx::Movie*> >;
 }
-}   // namespace ns_Scaleform_HashNode_ctor_GFx_IMEManager_2
+}   // namespace ns_Scaleform_HashNode_ctor_GFx_Movie_Ptr_ASIMEManager_FixedSizeHash_NodeRef
 
 // @f4 0x1422e2560
-namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_GFx_IMEManager {
+namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_GFx_Movie_Ptr_ASIMEManager_FixedSizeHash_int64 {
 struct Object;
 struct Object2;
 
@@ -248,7 +248,7 @@ struct Object2
 
 void Scaleform_RefCountImpl_AddRef(void*, Object2*, void*);
 
-Object* Scaleform_HashsetCachedNodeEntry_ctor_GFx_IMEManager(Object* apArg1, Object2* apArg2, void* apArg3)
+Object* Scaleform_HashsetCachedNodeEntry_ctor_Movie_Ptr_ASIMEManager_int64(Object* apArg1, Object2* apArg2, void* apArg3)
 {
     apArg1->m0 = apArg3;
     apArg1->m10 = apArg2->m0;
@@ -259,10 +259,10 @@ Object* Scaleform_HashsetCachedNodeEntry_ctor_GFx_IMEManager(Object* apArg1, Obj
     apArg1->m18 = apArg2->m8;
     return apArg1;
 }
-}   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_GFx_IMEManager
+}   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_GFx_Movie_Ptr_ASIMEManager_FixedSizeHash_int64
 
 // @f4 0x1422e25a0
-namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_GFx_IMEManager_2 {
+namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_Movie_Ptr_ASIMEManager_NodeRef {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 struct Source
@@ -279,7 +279,7 @@ struct Result
     void* unk18;
 };
 
-Result* Scaleform_HashsetCachedNodeEntry_ctor_GFx_IMEManager_2(Result* result, Source* source, void* value)
+Result* Scaleform_HashsetCachedNodeEntry_ctor_Movie_Ptr_ASIMEManager_NodeRef(Result* result, Source* source, void* value)
 {
     result->unk00 = value;
     result->unk10 = *source->unk00;
@@ -291,10 +291,10 @@ Result* Scaleform_HashsetCachedNodeEntry_ctor_GFx_IMEManager_2(Result* result, S
     result->unk18 = *slot;
     return result;
 }
-}   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_GFx_IMEManager_2
+}   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_Movie_Ptr_ASIMEManager_NodeRef
 
 // @f4 0x1422e25e0
-namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_GFx_IMEManager_3 {
+namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_GFx_IMEManager {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 struct CopyTarget
@@ -305,7 +305,7 @@ struct CopyTarget
     void* unk18;
 };
 
-CopyTarget* Scaleform_HashsetCachedNodeEntry_ctor_GFx_IMEManager_3(CopyTarget* destination, CopyTarget* source)
+CopyTarget* Scaleform_HashsetCachedNodeEntry_ctor_GFx_Movie_Ptr_ASIMEManager(CopyTarget* destination, CopyTarget* source)
 {
     destination->unk00 = source->unk00;
     destination->unk08 = source->unk08;
@@ -317,7 +317,7 @@ CopyTarget* Scaleform_HashsetCachedNodeEntry_ctor_GFx_IMEManager_3(CopyTarget* d
     destination->unk18 = source->unk18;
     return destination;
 }
-}   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_GFx_IMEManager_3
+}   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_GFx_IMEManager
 
 // @f4 0x1422e2630
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ASIMEManager_ctor_GFx_IMEManager {
@@ -339,7 +339,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_ctor_GFx_IMEManager(ObjectS
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ASIMEManager_ctor_GFx_IMEManager
 
 // @f4 0x1422e27c0
-namespace ns_Scaleform_HashSetBase_dtor_GFx_IMEManager {
+namespace ns_Scaleform_HashSetBase_dtor_Movie {
 class MemoryManager {
 public:
     virtual void unk00();
@@ -373,7 +373,7 @@ struct Table {
 };
 void* Scaleform_RefCountImpl_Release(void*);
 
-void Scaleform_HashSetBase_dtor_GFx_IMEManager(Table** self)
+void Scaleform_HashSetBase_dtor_Movie(Table** self)
 {
     Table* table = *self;
     if (table) {
@@ -393,7 +393,7 @@ void Scaleform_HashSetBase_dtor_GFx_IMEManager(Table** self)
         *self = 0;
     }
 }
-}   // namespace ns_Scaleform_HashSetBase_dtor_GFx_IMEManager
+}   // namespace ns_Scaleform_HashSetBase_dtor_Movie
 
 // @f4 0x1422e2880
 namespace ns_Scaleform_GFx_IMEManagerBase_dtor {
@@ -454,7 +454,7 @@ struct StringData {
 struct MovieIMEManagerHash {
     void* pTable;
 
-    void Scaleform_HashSetBase_dtor_GFx_IMEManager();
+    void Scaleform_HashSetBase_dtor_Movie();
 };
 
 // Vtables of IMEManagerBase and State.
@@ -487,7 +487,7 @@ void IMEManagerBase::Scaleform_GFx_IMEManagerBase_dtor()
         pASIMEManager->Scaleform_RefCountImpl_Release();
     pASIMEManager = 0;
 
-    MovieASIMEManagerHash.Scaleform_HashSetBase_dtor_GFx_IMEManager();
+    MovieASIMEManagerHash.Scaleform_HashSetBase_dtor_Movie();
 
     StringData* data = reinterpret_cast<StringData*>(CandidateSwfPath & ~static_cast<uintptr_t>(3));
     if (_InterlockedDecrement(&data->RefCount) == 0)
@@ -543,7 +543,7 @@ void* Scaleform_HashNode_operator_assign_GFx_IMEManager(Object2* apArg1, Object*
 }   // namespace ns_Scaleform_HashNode_operator_assign_GFx_IMEManager
 
 // @f4 0x1422e2950
-namespace ns_Scaleform_HashNode_operator_assign_GFx_IMEManager_2 {
+namespace ns_Scaleform_HashNode_operator_assign_GFx_Movie_Ptr_ASIMEManager_FixedSizeHash_NodeRef {
 void Scaleform_RefCountImpl_AddRef(void* object);
 void* Scaleform_RefCountImpl_Release(void*);
 
@@ -561,7 +561,7 @@ struct Dest {
     void* field1;
 };
 
-void* Scaleform_HashNode_operator_assign_GFx_IMEManager_2(Dest* self, const Source* source)
+void* Scaleform_HashNode_operator_assign_GFx_Movie_Ptr_ASIMEManager_FixedSizeHash_NodeRef(Dest* self, const Source* source)
 {
     self->field0 = source->first->object;
     RefSlot* second = source->second;
@@ -571,10 +571,10 @@ void* Scaleform_HashNode_operator_assign_GFx_IMEManager_2(Dest* self, const Sour
         Scaleform_RefCountImpl_Release(self->field1);
     return self->field1 = second->object;
 }
-}   // namespace ns_Scaleform_HashNode_operator_assign_GFx_IMEManager_2
+}   // namespace ns_Scaleform_HashNode_operator_assign_GFx_Movie_Ptr_ASIMEManager_FixedSizeHash_NodeRef
 
 // @f4 0x1422e29a0
-namespace ns_Scaleform_Ptr_Scaleform_GFx_ASIMEManager_operator_assign_Scaleform_Ptr_Scaleform_GFx_ASIMEManager {
+namespace ns_Scaleform_Ptr_Scaleform_GFx_ASIMEManager_operator_assign_GFx_IMEManager {
 struct Object;
 struct Object2;
 
@@ -591,7 +591,7 @@ struct Object2
 void Scaleform_RefCountImpl_AddRef(void*, Object*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_operator_assign_Scaleform_Ptr_Scaleform_GFx_ASIMEManager(Object2* apArg1, Object* apArg2)
+void* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_operator_assign_GFx_IMEManager(Object2* apArg1, Object* apArg2)
 {
     if (apArg2->m0 != 0)
     {
@@ -604,10 +604,10 @@ void* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_operator_assign_Scaleform_Ptr_Sca
     apArg1->m0 = apArg2->m0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ASIMEManager_operator_assign_Scaleform_Ptr_Scaleform_GFx_ASIMEManager
+}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ASIMEManager_operator_assign_GFx_IMEManager
 
 // @f4 0x1422e29e0
-namespace ns_Scaleform_Ptr_Scaleform_GFx_ASIMEManager_operator_assign_Scaleform_GFx_ASIMEManager {
+namespace ns_Scaleform_Ptr_Scaleform_GFx_ASIMEManager_operator_assign_GFx_IMEManager_2 {
 struct Object;
 
 struct Object
@@ -618,7 +618,7 @@ struct Object
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_operator_assign_Scaleform_GFx_ASIMEManager(Object* apArg1, void* apArg2)
+void* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_operator_assign_GFx_IMEManager_2(Object* apArg1, void* apArg2)
 {
     if (apArg2 != 0)
     {
@@ -631,7 +631,7 @@ void* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_operator_assign_Scaleform_GFx_ASI
     apArg1->m0 = apArg2;
     return apArg1;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ASIMEManager_operator_assign_Scaleform_GFx_ASIMEManager
+}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ASIMEManager_operator_assign_GFx_IMEManager_2
 
 // @f4 0x1422e2a20
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ASIMEManager_IMEFuncHandler_operator_assign {
@@ -670,7 +670,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ASIMEManager_IMEFuncHandler_operator_assign
 
 // @f4 0x1422e2a60
-namespace ns_Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_Scaleform_Ptr_Scaleform_GFx_TextField {
+namespace ns_Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_GFx_IMEManager {
 struct RefCounted
 {
     uint8_t unknown000[8];
@@ -684,7 +684,7 @@ struct Holder
 
 void Scaleform_RefCountNTSImpl_Release(RefCounted* object);
 
-Holder* Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_Scaleform_Ptr_Scaleform_GFx_TextField(Holder* destination, Holder* source)
+Holder* Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_GFx_IMEManager(Holder* destination, Holder* source)
 {
     RefCounted* replacement = source->object;
     if (replacement != NULL)
@@ -697,10 +697,10 @@ Holder* Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_Scaleform_Ptr_Scal
     destination->object = source->object;
     return destination;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_Scaleform_Ptr_Scaleform_GFx_TextField
+}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_GFx_IMEManager
 
 // @f4 0x1422e2aa0
-namespace ns_Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_Scaleform_GFx_TextField {
+namespace ns_Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_GFx_IMEManager_2 {
 struct RefCounted
 {
     uint8_t unknown000[8];
@@ -714,7 +714,7 @@ struct Holder
 
 void Scaleform_RefCountNTSImpl_Release(RefCounted* object);
 
-Holder* Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_Scaleform_GFx_TextField(Holder* holder, RefCounted* replacement)
+Holder* Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_GFx_IMEManager_2(Holder* holder, RefCounted* replacement)
 {
     if (replacement != NULL)
         ++replacement->refCount;
@@ -726,10 +726,10 @@ Holder* Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_Scaleform_GFx_Text
     holder->object = replacement;
     return holder;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_Scaleform_GFx_TextField
+}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_GFx_IMEManager_2
 
 // @f4 0x1422e2c30
-namespace ns_Scaleform_HashNode_scalar_deleting_dtor_GFx_IMEManager {
+namespace ns_Scaleform_HashNode_scalar_deleting_dtor_Movie {
 struct Object;
 
 struct Object
@@ -738,10 +738,10 @@ struct Object
     void* m8; // +0x8
 };
 
-void operator_delete_void(void*);
+void operator_delete_BGSAIWorldLocation(void*);
 void Scaleform_RefCountImpl_Release(void*, int);
 
-void* Scaleform_HashNode_scalar_deleting_dtor_GFx_IMEManager(Object* apArg1, int apArg2)
+void* Scaleform_HashNode_scalar_deleting_dtor_Movie(Object* apArg1, int apArg2)
 {
     if (apArg1->m8 != 0)
     {
@@ -749,11 +749,11 @@ void* Scaleform_HashNode_scalar_deleting_dtor_GFx_IMEManager(Object* apArg1, int
     }
     if ((apArg2 & 1) != 0)
     {
-        operator_delete_void(apArg1);
+        operator_delete_BGSAIWorldLocation(apArg1);
     }
     return apArg1;
 }
-}   // namespace ns_Scaleform_HashNode_scalar_deleting_dtor_GFx_IMEManager
+}   // namespace ns_Scaleform_HashNode_scalar_deleting_dtor_Movie
 
 // @f4 0x1422e2c70
 namespace ns_Scaleform_GFx_ASIMEManager_IMEFuncHandler_scalar_deleting_dtor {
@@ -834,18 +834,18 @@ void* Scaleform_GFx_IMEManagerBase_scalar_deleting_dtor(void* apArg1, int apArg2
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_scalar_deleting_dtor
 
 // @f4 0x1422e2d00
-namespace ns_Scaleform_Hash_Add_Scaleform_GFx_Movie_Scaleform_Ptr_Scaleform_GFx_ASIMEManager {
+namespace ns_Scaleform_Hash_Add_Movie {
 // Scaleform::Hash<...>::Add(const C& key, const U& value), key size 8
 // src: PC_PDB_2019 0x1422e2d00
 struct Key { char bytes[8]; };
 struct Value { void* p; };
 
 // HashNode<C, U, HashF>::NodeRef
-struct NodeRef_1422e2d00
+struct LocalNodeRef
 {
     const Key* pFirst;
     const Value* pSecond;
-    NodeRef_1422e2d00(const Key& f, const Value& s) : pFirst(&f), pSecond(&s) {}
+    LocalNodeRef(const Key& f, const Value& s) : pFirst(&f), pSecond(&s) {}
 };
 
 // Scaleform::FixedSizeHash<C>: SDBM hash of the key's bytes
@@ -864,26 +864,26 @@ inline unsigned __int64 SDBM_Hash(const void* dataIn, unsigned __int64 size)
 struct HashSet
 {
     void* pTable;
-    void Scaleform_HashSetBase_add_GFx_IMEManager(void* pheapAddr, const NodeRef_1422e2d00& key, unsigned __int64 hashValue); // HashSetBase::add<NodeRef>
+    void Scaleform_HashSetBase_add_Movie(void* pheapAddr, const LocalNodeRef& key, unsigned __int64 hashValue); // HashSetBase::add<NodeRef>
 };
 
-struct Hash_1422e2d00
+struct LocalHash
 {
     HashSet mHash;
-    void Scaleform_Hash_Add_Scaleform_GFx_Movie_Scaleform_Ptr_Scaleform_GFx_ASIMEManager(const Key& key, const Value& value);
+    void Scaleform_Hash_Add_Movie(const Key& key, const Value& value);
 };
 
-void Hash_1422e2d00::Scaleform_Hash_Add_Scaleform_GFx_Movie_Scaleform_Ptr_Scaleform_GFx_ASIMEManager(const Key& key, const Value& value)
+void LocalHash::Scaleform_Hash_Add_Movie(const Key& key, const Value& value)
 {
-    NodeRef_1422e2d00 e(key, value);
-    mHash.Scaleform_HashSetBase_add_GFx_IMEManager(this, e, SDBM_Hash(&key, sizeof(Key)));
+    LocalNodeRef e(key, value);
+    mHash.Scaleform_HashSetBase_add_Movie(this, e, SDBM_Hash(&key, sizeof(Key)));
 }
-}   // namespace ns_Scaleform_Hash_Add_Scaleform_GFx_Movie_Scaleform_Ptr_Scaleform_GFx_ASIMEManager
+}   // namespace ns_Scaleform_Hash_Add_Movie
 
 // @f4 0x1422e2d50
 namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastDisplayStatusWindow {
 typedef void (*Callback2V)(uint64_t, uint64_t);
-extern uint8_t string_2[];
+extern uint8_t str_empty[];
 
 void Scaleform_GFx_IMEManagerBase_BroadcastDisplayStatusWindow(int64_t argument1)
 {
@@ -893,7 +893,7 @@ void Scaleform_GFx_IMEManagerBase_BroadcastDisplayStatusWindow(int64_t argument1
   if (value1 == (int64_t *)0x0) {
     return;
   }
-                     ((Callback2V)(*(uint64_t *)(*value1 + 0x60)))((uint64_t)(value1), (uint64_t)(string_2));
+                     ((Callback2V)(*(uint64_t *)(*value1 + 0x60)))((uint64_t)(value1), (uint64_t)(str_empty));
   return;
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastDisplayStatusWindow
@@ -944,7 +944,7 @@ void Scaleform::GFx::IMEManagerBase::BroadcastIMEConversion(const wchar_t* pStri
 // @f4 0x1422e2d90
 namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastRemoveStatusWindow {
 typedef void (*Callback2V)(uint64_t, uint64_t);
-extern uint8_t string_2[];
+extern uint8_t str_empty[];
 
 void Scaleform_GFx_IMEManagerBase_BroadcastRemoveStatusWindow(int64_t argument1)
 {
@@ -954,7 +954,7 @@ void Scaleform_GFx_IMEManagerBase_BroadcastRemoveStatusWindow(int64_t argument1)
   if (value1 == (int64_t *)0x0) {
     return;
   }
-                     ((Callback2V)(*(uint64_t *)(*value1 + 0x58)))((uint64_t)(value1), (uint64_t)(string_2));
+                     ((Callback2V)(*(uint64_t *)(*value1 + 0x58)))((uint64_t)(value1), (uint64_t)(str_empty));
   return;
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastRemoveStatusWindow
@@ -1191,7 +1191,7 @@ void Scaleform_GFx_ASIMEManager_IMEFuncHandler_Call(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_ASIMEManager_IMEFuncHandler_Call
 
 // @f4 0x1422e2e80
-namespace ns_Scaleform_HashSetBase_CheckExpand_GFx_IMEManager {
+namespace ns_Scaleform_HashSetBase_CheckExpand_Movie {
 struct Data
 {
     uint64_t count;
@@ -1203,26 +1203,26 @@ struct Container
     Data* data;
 };
 
-void Scaleform_HashSetBase_setRawCapacity_GFx_IMEManager(Container* object, void* context, uint64_t size);
+void Scaleform_HashSetBase_setRawCapacity_Movie(Container* object, void* context, uint64_t size);
 
-void Scaleform_HashSetBase_CheckExpand_GFx_IMEManager(Container* object, void* context)
+void Scaleform_HashSetBase_CheckExpand_Movie(Container* object, void* context)
 {
     Data* data = object->data;
     if (data == NULL)
     {
-        Scaleform_HashSetBase_setRawCapacity_GFx_IMEManager(object, context, 8);
+        Scaleform_HashSetBase_setRawCapacity_Movie(object, context, 8);
         return;
     }
     uint64_t capacity = data->capacity;
     uint64_t count = data->count;
     if (count * 5 <= capacity * 4 + 4)
         return;
-    Scaleform_HashSetBase_setRawCapacity_GFx_IMEManager(object, context, capacity * 2 + 2);
+    Scaleform_HashSetBase_setRawCapacity_Movie(object, context, capacity * 2 + 2);
 }
-}   // namespace ns_Scaleform_HashSetBase_CheckExpand_GFx_IMEManager
+}   // namespace ns_Scaleform_HashSetBase_CheckExpand_Movie
 
 // @f4 0x1422e2ed0
-namespace ns_Scaleform_HashSetBase_Clear_GFx_IMEManager {
+namespace ns_Scaleform_HashSetBase_Clear_Movie {
 class MemoryManager {
 public:
     virtual void unk00();
@@ -1256,7 +1256,7 @@ struct Table {
 };
 void* Scaleform_RefCountImpl_Release(void*);
 
-void Scaleform_HashSetBase_Clear_GFx_IMEManager(Table** self)
+void Scaleform_HashSetBase_Clear_Movie(Table** self)
 {
     Table* table = *self;
     if (table) {
@@ -1276,10 +1276,10 @@ void Scaleform_HashSetBase_Clear_GFx_IMEManager(Table** self)
         *self = 0;
     }
 }
-}   // namespace ns_Scaleform_HashSetBase_Clear_GFx_IMEManager
+}   // namespace ns_Scaleform_HashSetBase_Clear_Movie
 
 // @f4 0x1422e2f60
-namespace ns_Scaleform_HashsetCachedNodeEntry_Clear_GFx_IMEManager {
+namespace ns_Scaleform_HashsetCachedNodeEntry_Clear_Movie {
 struct Object;
 
 struct Object
@@ -1291,7 +1291,7 @@ struct Object
 
 void Scaleform_RefCountImpl_Release(void*);
 
-void Scaleform_HashsetCachedNodeEntry_Clear_GFx_IMEManager(Object* apArg1)
+void Scaleform_HashsetCachedNodeEntry_Clear_Movie(Object* apArg1)
 {
     if (apArg1->m18 != 0)
     {
@@ -1299,11 +1299,11 @@ void Scaleform_HashsetCachedNodeEntry_Clear_GFx_IMEManager(Object* apArg1)
     }
     apArg1->m0 = -2;
 }
-}   // namespace ns_Scaleform_HashsetCachedNodeEntry_Clear_GFx_IMEManager
+}   // namespace ns_Scaleform_HashsetCachedNodeEntry_Clear_Movie
 
 // @f4 0x1422e2f90
 namespace ns_Scaleform_GFx_IMEManagerBase_ClearActiveMovie {
-struct ResourceHolder_1422e2f90
+struct ResourceHolder
 {
     void** vtable;
     uint64_t unk08;
@@ -1314,14 +1314,14 @@ struct ResourceHolder_1422e2f90
     void* allocatedObject;
 };
 
-void Scaleform_HashSetBase_RemoveAlt_Scaleform_GFx_Movie(void* owner, void* list);
+void Scaleform_HashSetBase_RemoveAlt_Movie(void* owner, void* list);
 void Scaleform_RefCountNTSImpl_Release(void* object);
 
-void Scaleform_GFx_IMEManagerBase_ClearActiveMovie(ResourceHolder_1422e2f90* holder)
+void Scaleform_GFx_IMEManagerBase_ClearActiveMovie(ResourceHolder* holder)
 {
     if (holder->pendingList != 0)
     {
-        Scaleform_HashSetBase_RemoveAlt_Scaleform_GFx_Movie((uint8_t*)holder + 0x50, &holder->pendingList);
+        Scaleform_HashSetBase_RemoveAlt_Movie((uint8_t*)holder + 0x50, &holder->pendingList);
 
         void* callback = holder->callbackObject;
         if (callback != 0)
@@ -1337,7 +1337,7 @@ void Scaleform_GFx_IMEManagerBase_ClearActiveMovie(ResourceHolder_1422e2f90* hol
         holder->allocatedObject = 0;
         holder->pendingList = 0;
         void** vtable = holder->vtable;
-        ((void (*)(ResourceHolder_1422e2f90*))vtable[0x17])(holder);
+        ((void (*)(ResourceHolder*))vtable[0x17])(holder);
     }
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_ClearActiveMovie
@@ -1664,7 +1664,7 @@ void IMEManagerBase::FinalizeComposition(const wchar_t* pstr, uint64_t len)
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_FinalizeComposition
 
 // @f4 0x1422e31a0
-namespace ns_Scaleform_Hash_Find_Scaleform_GFx_Movie {
+namespace ns_Scaleform_Hash_Find_Movie {
 struct Object;
 
 struct Object
@@ -1673,11 +1673,11 @@ struct Object
     void* m8; // +0x8
 };
 
-void* Scaleform_HashSetBase_findIndexAlt_Scaleform_GFx_Movie(void*, void*, void*);
+void* Scaleform_HashSetBase_findIndexAlt_Movie(void*, void*, void*);
 
-void* Scaleform_Hash_Find_Scaleform_GFx_Movie(void* apArg1, Object* apArg2, void* apArg3)
+void* Scaleform_Hash_Find_Movie(void* apArg1, Object* apArg2, void* apArg3)
 {
-    void* result = Scaleform_HashSetBase_findIndexAlt_Scaleform_GFx_Movie(apArg1, apArg3, apArg3);
+    void* result = Scaleform_HashSetBase_findIndexAlt_Movie(apArg1, apArg3, apArg3);
     if ((__int64)result >= 0)
     {
         apArg2->m8 = result;
@@ -1688,10 +1688,10 @@ void* Scaleform_Hash_Find_Scaleform_GFx_Movie(void* apArg1, Object* apArg2, void
     apArg2->m8 = 0;
     return apArg2;
 }
-}   // namespace ns_Scaleform_Hash_Find_Scaleform_GFx_Movie
+}   // namespace ns_Scaleform_Hash_Find_Movie
 
 // @f4 0x1422e31f0
-namespace ns_Scaleform_HashsetCachedNodeEntry_Free_GFx_IMEManager {
+namespace ns_Scaleform_HashsetCachedNodeEntry_Free_Movie {
 struct Object;
 
 struct Object
@@ -1703,7 +1703,7 @@ struct Object
 
 void Scaleform_RefCountImpl_Release(void*);
 
-void Scaleform_HashsetCachedNodeEntry_Free_GFx_IMEManager(Object* apArg1)
+void Scaleform_HashsetCachedNodeEntry_Free_Movie(Object* apArg1)
 {
     if (apArg1->m18 != 0)
     {
@@ -1711,7 +1711,7 @@ void Scaleform_HashsetCachedNodeEntry_Free_GFx_IMEManager(Object* apArg1)
     }
     apArg1->m0 = -2;
 }
-}   // namespace ns_Scaleform_HashsetCachedNodeEntry_Free_GFx_IMEManager
+}   // namespace ns_Scaleform_HashsetCachedNodeEntry_Free_Movie
 
 // @f4 0x1422e3220
 namespace ns_Scaleform_GFx_IMEManagerBase_GetActiveMovie {
@@ -1765,7 +1765,7 @@ void * Object20::Scaleform_GFx_IMEManagerBase_GetActiveMovie()
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_GetActiveMovie
 
 // @f4 0x1422e3230
-namespace ns_Scaleform_HashsetCachedNodeEntry_GetCachedHash_GFx_IMEManager {
+namespace ns_Scaleform_HashsetCachedNodeEntry_GetCachedHash_Movie {
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -1776,20 +1776,20 @@ class ConcreteFormFactory
 {
 public:
     virtual ~ConcreteFormFactory();
-    virtual void *Scaleform_HashsetCachedNodeEntry_GetCachedHash_GFx_IMEManager();
+    virtual void *Scaleform_HashsetCachedNodeEntry_GetCachedHash_Movie();
 
     void *form;
 };
 
-void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedNodeEntry_GetCachedHash_GFx_IMEManager()
+void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedNodeEntry_GetCachedHash_Movie()
 {
     return form;
 }
-}   // namespace ns_Scaleform_HashsetCachedNodeEntry_GetCachedHash_GFx_IMEManager
+}   // namespace ns_Scaleform_HashsetCachedNodeEntry_GetCachedHash_Movie
 
 // @f4 0x1422e3240
 namespace ns_Scaleform_GFx_IMEManagerBase_GetCandidateListErrorMsg {
-extern void Scaleform_String_operator_assign_Scaleform_String(uint64_t, uint64_t);
+extern void Scaleform_String_operator_assign_SF_String(uint64_t, uint64_t);
 extern uint64_t Scaleform_String_GetLength(uint64_t);
 
 bool Scaleform_GFx_IMEManagerBase_GetCandidateListErrorMsg(int64_t argument1,int64_t argument2)
@@ -1797,7 +1797,7 @@ bool Scaleform_GFx_IMEManagerBase_GetCandidateListErrorMsg(int64_t argument1,int
   int64_t value1;
 
   if (argument2 != 0) {
-    Scaleform_String_operator_assign_Scaleform_String((uint64_t)(argument2), (uint64_t)(*(int64_t *)(argument1 + 0x18) + 0x18));
+    Scaleform_String_operator_assign_SF_String((uint64_t)(argument2), (uint64_t)(*(int64_t *)(argument1 + 0x18) + 0x18));
   }
   value1 = Scaleform_String_GetLength((uint64_t)(*(int64_t *)(argument1 + 0x18) + 0x18));
   return value1 != 0;
@@ -2030,8 +2030,8 @@ bool Scaleform_GFx_IMEManagerBase_GetEnabled()
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_GetEnabled
 
 // @f4 0x1422e33a0
-namespace ns_Scaleform_HashNode_GetHash_GFx_IMEManager {
-int64_t Scaleform_HashNode_GetHash_GFx_IMEManager(int64_t argument1)
+namespace ns_Scaleform_HashNode_GetHash_Movie {
+int64_t Scaleform_HashNode_GetHash_Movie(int64_t argument1)
 {
   int64_t value1;
   int64_t value2;
@@ -2046,10 +2046,10 @@ int64_t Scaleform_HashNode_GetHash_GFx_IMEManager(int64_t argument1)
   } while (value3 != 0);
   return value2;
 }
-}   // namespace ns_Scaleform_HashNode_GetHash_GFx_IMEManager
+}   // namespace ns_Scaleform_HashNode_GetHash_Movie
 
 // @f4 0x1422e33d0
-namespace ns_Scaleform_HashNode_NodeRef_GetHash_GFx_IMEManager {
+namespace ns_Scaleform_HashNode_NodeRef_GetHash_Movie {
 namespace Scaleform
 {
     template <class T> class FixedSizeHash;
@@ -2092,26 +2092,26 @@ namespace Scaleform
     // src: PC_PDB_2019 0x1422e33d0
     template unsigned __int64 HashNode<GFx::Movie*, Ptr<GFx::ASIMEManager>, FixedSizeHash<GFx::Movie*> >::NodeRef::GetHash() const;
 }
-}   // namespace ns_Scaleform_HashNode_NodeRef_GetHash_GFx_IMEManager
+}   // namespace ns_Scaleform_HashNode_NodeRef_GetHash_Movie
 
 // @f4 0x1422e3400
 namespace ns_Scaleform_GFx_IMEManagerBase_GetInputLanguage {
-void Scaleform_String_ctor_char(void*, const char*);
+void Scaleform_String_ctor_char_SF_String_2(void*, const char*);
 
 void* Scaleform_GFx_IMEManagerBase_GetInputLanguage(void* apArg1, void* apArg2)
 {
-    Scaleform_String_ctor_char(apArg2, "UNKNOWN");
+    Scaleform_String_ctor_char_SF_String_2(apArg2, "UNKNOWN");
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_GetInputLanguage
 
 // @f4 0x1422e35c0
 namespace ns_Scaleform_GFx_IMEManagerBase_GetWindowsVersion {
-void Scaleform_String_ctor_char(void*, const char*);
+void Scaleform_String_ctor_char_SF_String_2(void*, const char*);
 
 void* Scaleform_GFx_IMEManagerBase_GetWindowsVersion(void* apArg1, void* apArg2)
 {
-    Scaleform_String_ctor_char(apArg2, "Unknown");
+    Scaleform_String_ctor_char_SF_String_2(apArg2, "Unknown");
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_GetWindowsVersion
@@ -2273,7 +2273,7 @@ bool Scaleform_GFx_IMEManagerBase_IsCandidateListLoaded(IMEManagerBase* object)
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_IsCandidateListLoaded
 
 // @f4 0x1422e36a0
-namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_GFx_IMEManager {
+namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_Movie {
 struct Object;
 
 struct Object
@@ -2282,14 +2282,14 @@ struct Object
 };
 
 
-bool Scaleform_HashsetCachedNodeEntry_IsEmpty_GFx_IMEManager(Object* apArg1)
+bool Scaleform_HashsetCachedNodeEntry_IsEmpty_Movie(Object* apArg1)
 {
     return ((unsigned __int64)apArg1->m0 == -2);
 }
-}   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_GFx_IMEManager
+}   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_Movie
 
 // @f4 0x1422e36b0
-namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_GFx_IMEManager {
+namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_Movie {
 struct Inner
 {
     uint8_t unknown000[8];
@@ -2307,17 +2307,17 @@ struct Outer
     int64_t unknown008;
 };
 
-bool Scaleform_HashSetBase_ConstIterator_IsEnd_GFx_IMEManager(Outer* object)
+bool Scaleform_HashSetBase_ConstIterator_IsEnd_Movie(Outer* object)
 {
     Middle* middle = object->middle;
     return middle == nullptr ||
            middle->inner == nullptr ||
            object->unknown008 > middle->inner->unknown008;
 }
-}   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_GFx_IMEManager
+}   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_Movie
 
 // @f4 0x1422e36d0
-namespace ns_Scaleform_HashsetCachedNodeEntry_IsEndOfChain_GFx_IMEManager {
+namespace ns_Scaleform_HashsetCachedNodeEntry_IsEndOfChain_Movie {
 struct Object;
 
 struct Object
@@ -2326,11 +2326,11 @@ struct Object
 };
 
 
-bool Scaleform_HashsetCachedNodeEntry_IsEndOfChain_GFx_IMEManager(Object* apArg1)
+bool Scaleform_HashsetCachedNodeEntry_IsEndOfChain_Movie(Object* apArg1)
 {
     return ((unsigned __int64)apArg1->m0 == -1);
 }
-}   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEndOfChain_GFx_IMEManager
+}   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEndOfChain_Movie
 
 // @f4 0x1422e36e0
 namespace ns_Scaleform_GFx_TextField_IsIMEDisabledFlag {
@@ -2560,15 +2560,15 @@ void Scaleform_GFx_IMEManagerBase_ReleaseComposition(Object* object)
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_ReleaseComposition
 
 // @f4 0x1422e3830
-namespace ns_Scaleform_Hash_Remove_Scaleform_GFx_Movie {
-void Scaleform_HashSetBase_RemoveAlt_Scaleform_GFx_Movie();
+namespace ns_Scaleform_Hash_Remove_GFx {
+void Scaleform_HashSetBase_RemoveAlt_Movie();
 
-void Scaleform_Hash_Remove_Scaleform_GFx_Movie(void)
+void Scaleform_Hash_Remove_GFx(void)
 {
-    Scaleform_HashSetBase_RemoveAlt_Scaleform_GFx_Movie();
+    Scaleform_HashSetBase_RemoveAlt_Movie();
     return;
 }
-}   // namespace ns_Scaleform_Hash_Remove_Scaleform_GFx_Movie
+}   // namespace ns_Scaleform_Hash_Remove_GFx
 
 // @f4 0x1422e3840
 namespace ns_Scaleform_GFx_IMEManagerBase_Reset {
@@ -2848,8 +2848,8 @@ struct MovieManagerHash
     Table* pTable;
 };
 
-intptr_t Scaleform_HashSetBase_findIndexAlt_Scaleform_GFx_Movie(const MovieManagerHash* hash, Movie* const& key);
-void Scaleform_HashSetBase_add_GFx_IMEManager(MovieManagerHash* hash, void* allocator, const MovieManagerHash::NodeRef& node, size_t hashValue);
+intptr_t Scaleform_HashSetBase_findIndexAlt_Movie(const MovieManagerHash* hash, Movie* const& key);
+void Scaleform_HashSetBase_add_Movie(MovieManagerHash* hash, void* allocator, const MovieManagerHash::NodeRef& node, size_t hashValue);
 
 // src: PC_PDB_2019 0x1422e38b0, with reasoned names for unresolved virtual hooks
 class __declspec(novtable) IMEManagerBase : public State
@@ -2916,7 +2916,7 @@ void IMEManagerBase::SetActiveMovie(Movie* pmovie)
     if (pmovie)
     {
         MovieManagerHash* managers = &MovieASIMEManagerHash;
-        intptr_t index = Scaleform_HashSetBase_findIndexAlt_Scaleform_GFx_Movie(managers, pmovie);
+        intptr_t index = Scaleform_HashSetBase_findIndexAlt_Movie(managers, pmovie);
         if (index >= 0 && managers && managers->pTable && index <= managers->pTable->SizeMask)
         {
             const MovieManagerHash::Entry& entry = managers->pTable->Entries[index];
@@ -2959,7 +2959,7 @@ void IMEManagerBase::SetActiveMovie(Movie* pmovie)
                     {
                         hash = hash * 65599 + bytes[--remaining];
                     } while (remaining);
-                    Scaleform_HashSetBase_add_GFx_IMEManager(managers, managers, node, hash);
+                    Scaleform_HashSetBase_add_Movie(managers, managers, node, hash);
                 }
             }
         }
@@ -3249,7 +3249,7 @@ void Scaleform_GFx_IMEManagerBase_SetWideCursor(Object* object)
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_SetWideCursor
 
 // @f4 0x1422e3db0
-namespace ns_Scaleform_HashSetBase_setRawCapacity_GFx_IMEManager {
+namespace ns_Scaleform_HashSetBase_setRawCapacity_Movie {
 // src: PC_PDB_2019 0x1422e3db0
 
 extern "C" void Scaleform_RefCountImpl_Release(void* p);
@@ -3481,7 +3481,7 @@ void SelfSet::setRawCapacity(void* pheapAddr, size_t newSize) {
     }
     pTable = newHash.pTable;
 }
-}   // namespace ns_Scaleform_HashSetBase_setRawCapacity_GFx_IMEManager
+}   // namespace ns_Scaleform_HashSetBase_setRawCapacity_Movie
 
 // @f4 0x142b24200
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_IMEManager {

@@ -19,7 +19,7 @@ namespace ns_MissileProjectile_ProcessBounce {
 
 extern "C" __declspec(thread) unsigned char bhkAutoWorldMark_UseEmptyMarks;   // per-thread flag: the physics world is already locked
 
-extern const NiPoint3 NiPoint3_ZERO_2;   // NiPoint3::ZERO  // src: PDB 1.10.155
+extern const NiPoint3 NiPoint3_ZERO;   // NiPoint3::ZERO  // src: PDB 1.10.155
 
 extern SettingT<GameSettingCollection> fArrowBounceLinearSpeed;   // src: PC_PDB_2019
 
@@ -255,7 +255,7 @@ bool MissileProjectile::ProcessBounce()
 
             // Reflect the incoming direction off the impact normal and scale it to the bounce speed.
             NiPoint3& normal = pImpact->normal;
-            NiPoint3 reflectedVelocity(NiPoint3_ZERO_2);
+            NiPoint3 reflectedVelocity(NiPoint3_ZERO);
             {
                 NiPoint3 force = MovementDirection * -1.0f;
                 NiPoint3_UnitizeVector(force);
@@ -268,7 +268,7 @@ bool MissileProjectile::ProcessBounce()
             reflectedVelocity *= speed;
 
             // Spin the arrow about the axis perpendicular to the normal (in the arrow's local frame).
-            NiPoint3 angularVelocity(NiPoint3_ZERO_2);
+            NiPoint3 angularVelocity(NiPoint3_ZERO);
             NiMatrix3 invrot;
             __vftable->Get3D(this)->m_kWorld.m_Rotate.Inverse(invrot);
             {

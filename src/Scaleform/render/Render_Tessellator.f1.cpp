@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x14236f680
-namespace ns_Scaleform_Alg_QuickSortSliced_Render_Tessellator {
+namespace ns_Scaleform_Alg_QuickSortSliced_uint_16_CmpScanbeams {
 namespace Scaleform {
 namespace Alg {
 
@@ -140,10 +140,10 @@ void QuickSortSliced(
 
 }  // namespace Alg
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_Alg_QuickSortSliced_Render_Tessellator
+}   // namespace ns_Scaleform_Alg_QuickSortSliced_uint_16_CmpScanbeams
 
 // @f4 0x14236fb90
-namespace ns_Scaleform_Alg_QuickSortSliced_Render_Tessellator_2 {
+namespace ns_Scaleform_Alg_QuickSortSliced_OuterEdgeType {
 namespace Scaleform {
 namespace Alg {
 struct OuterEdgeType { uint64_t a, b; };
@@ -267,10 +267,10 @@ void QuickSortSliced(
 
 }  // namespace Alg
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_Alg_QuickSortSliced_Render_Tessellator_2
+}   // namespace ns_Scaleform_Alg_QuickSortSliced_OuterEdgeType
 
 // @f4 0x142370070
-namespace ns_Scaleform_Alg_QuickSortSliced_Render_Tessellator_3 {
+namespace ns_Scaleform_Alg_QuickSortSliced_StrokerEdgeType {
 namespace Scaleform {
 namespace Alg {
 struct StrokerEdgeType { uint64_t a; };
@@ -394,10 +394,10 @@ void QuickSortSliced(
 
 }  // namespace Alg
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_Alg_QuickSortSliced_Render_Tessellator_3
+}   // namespace ns_Scaleform_Alg_QuickSortSliced_StrokerEdgeType
 
 // @f4 0x1423704e0
-namespace ns_Scaleform_Alg_QuickSortSliced_Render_Tessellator_4 {
+namespace ns_Scaleform_Alg_QuickSortSliced_TmpEdgeAAType {
 namespace Scaleform {
 namespace Alg {
 struct TmpEdgeAAType { uint64_t a, b, c; };
@@ -521,10 +521,10 @@ void QuickSortSliced(
 
 }  // namespace Alg
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_Alg_QuickSortSliced_Render_Tessellator_4
+}   // namespace ns_Scaleform_Alg_QuickSortSliced_TmpEdgeAAType
 
 // @f4 0x142370a70
-namespace ns_Scaleform_Alg_QuickSortSliced_Render_Tessellator_5 {
+namespace ns_Scaleform_Alg_QuickSortSliced_ArrayUnsafe_MonoChainType {
 namespace Scaleform {
 namespace Alg {
 struct MonoChainType;
@@ -636,10 +636,10 @@ void QuickSortSliced(
 
 }  // namespace Alg
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_Alg_QuickSortSliced_Render_Tessellator_5
+}   // namespace ns_Scaleform_Alg_QuickSortSliced_ArrayUnsafe_MonoChainType
 
 // @f4 0x142370cf0
-namespace ns_Scaleform_Alg_QuickSortSliced_Render_Tessellator_6 {
+namespace ns_Scaleform_Alg_QuickSortSliced_ArrayJagged {
 // src: PC_PDB_2019 0x142370cf0 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter, local and enumerator names, layouts, template arguments)
 namespace Scaleform
@@ -858,7 +858,7 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Alg_QuickSortSliced_Render_Tessellator_6
+}   // namespace ns_Scaleform_Alg_QuickSortSliced_ArrayJagged
 
 // @f4 0x1423822a0
 namespace ns_Scaleform_Render_Tessellator_sweepScanbeam {

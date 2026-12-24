@@ -414,7 +414,7 @@ public:
     bool bPOVScriptMode;     // 0x8a
 };
 
-extern PlayerControls* BSTSingletonSDMBase_pinstanceS_85;   // PlayerControls::pinstanceS
+extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;   // PlayerControls::pinstanceS
 
 class TESCameraState;
 
@@ -496,8 +496,8 @@ public:
     bool bFOVAdjusting;            // 0x1aa
 };
 
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;   // PlayerCamera::pinstanceS
-inline PlayerCamera* PlayerCamera::GetSingleton() { return BSTSingletonSDMBase_pinstanceS_6; }
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;   // PlayerCamera::pinstanceS
+inline PlayerCamera* PlayerCamera::GetSingleton() { return BSTSingletonSDMBase_pinstanceS_PlayerCamera; }
 
 class TESCameraState {
 public:
@@ -599,7 +599,7 @@ extern SettingT<INISettingCollection> f3rdPersonAimDist;
 extern SettingT<INISettingCollection> fMinCurrentZoom_G;
 extern const float BSSceneGraph_fDefaultWorldFOV_uValue_str;          // third-person world FOV
 extern const float DEG_360_ThirdPersonState;          // DEG_360
-extern const NiPoint3 NiPoint3_ZERO_2;       // NiPoint3::ZERO
+extern const NiPoint3 NiPoint3_ZERO;       // NiPoint3::ZERO
 extern const NiPoint2 NiPoint2_ZERO;       // NiPoint2::ZERO
 extern const NiPoint3 NiPoint3_UNIT_Z;       // NiPoint3::UNIT_Z
 extern const NiMatrix3 NiMatrix3_IDENTITY;      // NiMatrix3::IDENTITY
@@ -626,12 +626,12 @@ void ThirdPersonState::Update(BSTSmartPointer<TESCameraState>&)
         bShow3rdPersonModel = false;
     }
 
-    if (!BSTSingletonSDMBase_pinstanceS_85->bPOVScriptMode && !bAnimatorMode) {
+    if (!BSTSingletonSDMBase_pinstanceS_PlayerControls->bPOVScriptMode && !bAnimatorMode) {
         static_cast<PlayerCamera*>(camera)->UpdateTargetLooking();
-        HandleLookInput(BSTSingletonSDMBase_pinstanceS_85->kLookInputVec);
+        HandleLookInput(BSTSingletonSDMBase_pinstanceS_PlayerControls->kLookInputVec);
     }
-    if ((BSTSingletonSDMBase_pinstanceS_85->bPOVScriptMode && !bIronSights) || bAnimatorMode)
-        HandleFreeRotationInput(BSTSingletonSDMBase_pinstanceS_85->kLookInputVec);
+    if ((BSTSingletonSDMBase_pinstanceS_PlayerControls->bPOVScriptMode && !bIronSights) || bAnimatorMode)
+        HandleFreeRotationInput(BSTSingletonSDMBase_pinstanceS_PlayerControls->kLookInputVec);
 
     PlayerCamera::GetSingleton()->fWorldFOV = BSSceneGraph_fDefaultWorldFOV_uValue_str;
 
@@ -654,8 +654,8 @@ void ThirdPersonState::Update(BSTSmartPointer<TESCameraState>&)
     NiMatrix3 newRotMatrix;
     newRotation.ToRotation(newRotMatrix);
 
-    Translation = NiPoint3_ZERO_2;
-    PreCollisionTranslation = NiPoint3_ZERO_2;
+    Translation = NiPoint3_ZERO;
+    PreCollisionTranslation = NiPoint3_ZERO;
     UpdateAnimationDelta(Translation, newRotMatrix);
     Rotation.FromRotation(newRotMatrix);
 
@@ -670,7 +670,7 @@ void ThirdPersonState::Update(BSTSmartPointer<TESCameraState>&)
             } else {
                 pparent->m_kLocal.m_Rotate = NiMatrix3_IDENTITY;
             }
-            pparent->m_kLocal.m_Translate = NiPoint3_ZERO_2;
+            pparent->m_kLocal.m_Translate = NiPoint3_ZERO;
             if (p3rdPersonCameraObj)
                 fCameraHeightAdjust = p3rdPersonCameraObj->m_kLocal.m_Translate.z - pcamTarget->m_kLocal.m_Translate.z;
         }

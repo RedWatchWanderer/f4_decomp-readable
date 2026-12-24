@@ -1,4 +1,5 @@
 // Functions of bsanimation/AnimationSpeedInformationConcreteClasses in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -7,6 +8,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "BSTArray_inst.h"
+#include <intrin.h>
 
 // @f4 0x1416ef000
 namespace ns_IndividualClipAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionImpl {
@@ -160,7 +162,7 @@ extern unsigned char real_c0490fdb[];
 extern unsigned char real_40c90fdb[];
 extern unsigned char fMaxSpeedAdjustmentPercentS_uValue_str[];
 __int64 AnimationSpeedInformationTypes_RequestedSpeed_ctor_float(__int64, float);
-unsigned char BSTArray_Add_float_AnimationSpeedInformationTypes_RequestedSpeed(__int64, float, int);
+unsigned char BSTArray_Add_AnimationSpeedInformationConcreteClasses(__int64, float, int);
 int BSFixedString_QLength(__int64);
 float NiPoint3_GetZAngleFromVector(__int64);
 
@@ -215,7 +217,7 @@ unsigned char IndividualClipAnimationSpeedContour_CreateDirectionalMinAndMaxArra
     if (!(v1009 != (float)*(float*)((char*)(v1010)))) {
         if (!(v1009 != (float)*(float*)((char*)(v1010) + 4))) {
             v1013 = (unsigned char)((unsigned char)0);
-            goto L1416ef3c8;
+            goto LCopy;
         }
     }
     v1021 = (float)NiPoint3_GetZAngleFromVector((__int64)(v1010));
@@ -228,7 +230,7 @@ unsigned char IndividualClipAnimationSpeedContour_CreateDirectionalMinAndMaxArra
         v1039 = (float)fmodf((float)(v1031), (float)(v1030));
         v1045 = (float)(v1039);
         v1028 = (float)(v1045 - v1027);
-        goto L1416ef352;
+        goto LocalL;
     }
     v1046 = (float)((float)(*(float*)real_c0490fdb));
     if (!(v1028 >= v1046)) {
@@ -239,7 +241,7 @@ unsigned char IndividualClipAnimationSpeedContour_CreateDirectionalMinAndMaxArra
         v1063 = (float)(v1057);
         v1028 = (float)(v1063 + v1027);
     }
-    L1416ef352:;
+    LocalL:;
     v1064 = (__int64)(v1008 + (__int64)104);
     v1069 = (int)BSFixedString_QLength((__int64)(v1064));
     if (v1069 != (unsigned int)0) {
@@ -254,7 +256,7 @@ unsigned char IndividualClipAnimationSpeedContour_CreateDirectionalMinAndMaxArra
     v1096 = (float)(v1028);
     v1097 = (__int64)(v1012);
     v1098 = (unsigned int)(*(int*)((char*)(v1087)));
-    BSTArray_Add_float_AnimationSpeedInformationTypes_RequestedSpeed((__int64)(v1097), (float)(v1096), (int)((int)(v1098)));
+    BSTArray_Add_AnimationSpeedInformationConcreteClasses((__int64)(v1097), (float)(v1096), (int)((int)(v1098)));
     v1112 = (__int64)((__int64)&v_lh0);
     v1113 = (float)(v1078 + v1009);
     v1114 = (float)(v1113 * (float)*(float*)((char*)(v1008) + 112));
@@ -263,9 +265,9 @@ unsigned char IndividualClipAnimationSpeedContour_CreateDirectionalMinAndMaxArra
     v1129 = (float)(v1028);
     v1130 = (__int64)(v1011);
     v1131 = (unsigned int)(*(int*)((char*)(v1120)));
-    v1136 = (unsigned char)BSTArray_Add_float_AnimationSpeedInformationTypes_RequestedSpeed((__int64)(v1130), (float)(v1129), (int)((int)(v1131)));
+    v1136 = (unsigned char)BSTArray_Add_AnimationSpeedInformationConcreteClasses((__int64)(v1130), (float)(v1129), (int)((int)(v1131)));
     v1013 = (unsigned char)((unsigned char)1);
-    L1416ef3c8:;
+    LCopy:;
     return (unsigned char)(v1013);
 }
 }   // namespace ns_IndividualClipAnimationSpeedContour_CreateDirectionalMinAndMaxArraysImpl
@@ -416,7 +418,7 @@ public:
     }
 };
 extern const float real_40490fdb;
-extern float fDirectionAngleDifferenceToUseBinForSC_AnimationSpeedInformationConcreteClasses;
+extern float fDirectionAngleDifferenceToUseBinForSC;
 class AnimationSpeedContour {
 public:
     virtual ~AnimationSpeedContour();
@@ -439,7 +441,7 @@ bool SpeedSampledAnimationSpeedContour::GetOptimalSpeedsForDirectionImpl(float a
             direction = fmodf(direction - -3.1415927f, 6.2831855f) - real_40490fdb;
         else if (!(direction >= -3.1415927f))
             direction = fmodf(direction - -3.1415927f, 6.2831855f) + real_40490fdb;
-        if (fabsf(direction) < fDirectionAngleDifferenceToUseBinForSC_AnimationSpeedInformationConcreteClasses) {
+        if (fabsf(direction) < fDirectionAngleDifferenceToUseBinForSC) {
             arOptimalSpeedA.AddUnique(RequestedSpeed(optimal.second));
             result = true;
         }
@@ -605,6 +607,180 @@ bool SpeedSampledAnimationSpeedContour::CreateDirectionalMinAndMaxArraysImpl(Req
 }
 }   // namespace ns_SpeedSampledAnimationSpeedContour_CreateDirectionalMinAndMaxArraysImpl
 
+// @f4 0x1416efe90
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_CollectionAnimationSpeedContour_CreateDirectionalMinAndMaxArraysImpl {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+namespace AnimationSpeedInformationTypes {
+struct RequestedSpeed {
+    float fSpeed;
+    RequestedSpeed(float);
+};
+}
+
+template <class A, class B> struct BSTTuple {
+    A first;
+    B second;
+    BSTTuple(const BSTTuple &other) : first(other.first), second(other.second) {}
+};
+
+template <class T> class BSTArrayIterator {
+    const T *pCurrent;
+  public:
+    explicit BSTArrayIterator(const T *p) : pCurrent(p) {}
+    const T &operator*() const { return *pCurrent; }
+    BSTArrayIterator &operator++() { ++pCurrent; return *this; }
+    bool operator!=(const BSTArrayIterator &other) const { return pCurrent != other.pCurrent; }
+};
+
+template <class T> static inline BSTArrayIterator<T> begin(const BSTArray<T, BSTArrayHeapAllocator> &array) {
+    return BSTArrayIterator<T>(!array.size ? nullptr : static_cast<const T *>(array.QBuffer()));
+}
+
+template <class T> static inline BSTArrayIterator<T> end(const BSTArray<T, BSTArrayHeapAllocator> &array) {
+    return BSTArrayIterator<T>(!array.size ? nullptr : static_cast<const T *>(array.QBuffer()) + array.size);
+}
+
+template <class T> static inline T &At(BSTArray<T, BSTArrayHeapAllocator> &array, unsigned i) {
+    return static_cast<T *>(array.QBuffer())[i];
+}
+
+template <class T> static inline const T &At(const BSTArray<T, BSTArrayHeapAllocator> &array, unsigned i) {
+    return static_cast<const T *>(array.QBuffer())[i];
+}
+
+typedef BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed> DirectionSpeed;
+typedef BSTArray<DirectionSpeed, BSTArrayHeapAllocator> DirectionArray;
+// Append and copy pass the source as the first argument and the destination by reference.
+extern bool BSTArray_AppendTo_BSTTuple(const DirectionArray *, DirectionArray &);
+extern bool BSTArray_CopyTo_RequestedSpeed(const DirectionArray *, DirectionArray &);
+extern bool DirectionCloseEnough(const DirectionSpeed &, const DirectionSpeed &);
+extern bool BSTArray_Insert_AnimationSpeedInformationTypes(DirectionArray *, unsigned, const DirectionSpeed &);
+extern const void *BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
+extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
+
+static __forceinline unsigned InsertionIndex(const DirectionArray &array, unsigned count,
+                                             const float &direction) {
+    unsigned index = unsigned(-1);
+    if (!count)
+        return 0;
+    int low = 0;
+    int high = count - 1;
+    while (low <= high && index == unsigned(-1)) {
+        unsigned mid = low + ((high - low) >> 1);
+        if (!(direction > At(array, mid).first)) {
+            if (At(array, mid).first > direction)
+                high = mid - 1;
+            else
+                index = mid;
+        } else
+            low = mid + 1;
+    }
+    if (index == unsigned(-1))
+        index = low;
+    return index;
+}
+
+static __forceinline void InsertDirection(DirectionArray &array, unsigned index, const DirectionSpeed &value) {
+    // The allocator passes its table and heap pointer together and resets the table after insertion.
+    struct ArrayFunctor {
+        const void **vtable;
+        BSTArrayHeapAllocator *allocator;
+    } functor = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, &array};
+    bool inserted = array.InsertUninitialized(reinterpret_cast<const BSTArrayBase::IAllocatorFunctor &>(functor),
+                                              array.data, array.capacity, index, sizeof(DirectionSpeed));
+    functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+    if (inserted)
+        new (static_cast<DirectionSpeed *>(array.data) + index) DirectionSpeed(value);
+}
+
+template <bool Minimum>
+static __forceinline void MergeDirections(const DirectionArray &source, DirectionArray &output) {
+    for (const auto &entry : source) {
+        unsigned count = output.size;
+        unsigned found = unsigned(-1);
+        for (unsigned i = 0; i < count && found == unsigned(-1); ++i) {
+            if (DirectionCloseEnough(At(output, i), entry))
+                found = i;
+        }
+        if (found != unsigned(-1)) {
+            DirectionSpeed &current = At(output, found);
+            float a = current.second.fSpeed, b = entry.second.fSpeed;
+            current.second =
+                AnimationSpeedInformationTypes::RequestedSpeed(Minimum ? (a < b ? a : b) : (a > b ? a : b));
+        } else {
+            unsigned index = InsertionIndex(output, count, entry.first);
+            if (index != unsigned(-1)) {
+                if (Minimum)
+                    BSTArray_Insert_AnimationSpeedInformationTypes(&output, index, entry);
+                else
+                    InsertDirection(output, index, entry);
+            }
+        }
+    }
+}
+
+class AnimationSpeedContour {
+  public:
+    virtual ~AnimationSpeedContour();
+    volatile long uiRefCount;
+    DirectionArray DirectionMinA, DirectionMaxA;
+    char contourInfo[0x18];
+};
+
+template <class T> struct BSTSmartPointerIntrusiveRefCount;
+template <class T, template <class> class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
+  public:
+    T *pPtr;
+    operator T *() const { return pPtr; }
+    T *operator->() const { return pPtr; }
+};
+
+class CollectionAnimationSpeedContour : public AnimationSpeedContour {
+    BSTArray<BSTSmartPointer<AnimationSpeedContour>, BSTArrayHeapAllocator> ContourA;
+    bool bDirectionCollection;
+    virtual bool CreateDirectionalMinAndMaxArraysImpl(DirectionArray &arDirectionMinA,
+                                                      DirectionArray &arDirectionMaxA) const;
+};
+
+// src: PC_PDB_2019 0x1416efe90
+bool CollectionAnimationSpeedContour::CreateDirectionalMinAndMaxArraysImpl(
+    DirectionArray &arDirectionMinA, DirectionArray &arDirectionMaxA) const {
+    bool result = false;
+    const auto &contours = ContourA;
+    if (contours.size) {
+        if (bDirectionCollection) {
+            for (const auto &item : ContourA) {
+                // Keep the contour alive while either output array can grow.
+                AnimationSpeedContour *contour = item.pPtr;
+                if (item.pPtr)
+                    _InterlockedIncrement(&item.pPtr->uiRefCount);
+                if (contour) {
+                    if ((!arDirectionMinA.size && !arDirectionMaxA.size) ||
+                        (contour->DirectionMinA.size == 1 && contour->DirectionMaxA.size == 1)) {
+                        BSTArray_AppendTo_BSTTuple(&contour->DirectionMinA, arDirectionMinA);
+                        BSTArray_AppendTo_BSTTuple(&contour->DirectionMaxA, arDirectionMaxA);
+                    } else {
+                        MergeDirections<true>(contour->DirectionMinA, arDirectionMinA);
+                        MergeDirections<false>(contour->DirectionMaxA, arDirectionMaxA);
+                    }
+                    result = true;
+                    if (!_InterlockedDecrement(&contour->uiRefCount))
+                        delete contour;
+                }
+            }
+        } else if (At(contours, 0) && At(contours, ContourA.size - 1)) {
+            BSTArray_CopyTo_RequestedSpeed(&At(contours, 0)->DirectionMinA, arDirectionMinA);
+            BSTArray_CopyTo_RequestedSpeed(&At(contours, ContourA.size - 1)->DirectionMaxA, arDirectionMaxA);
+            result = true;
+        }
+    }
+    return result;
+}
+}   // namespace ns_CollectionAnimationSpeedContour_CreateDirectionalMinAndMaxArraysImpl
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+
 // @f4 0x1416f0340
 namespace ns_CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionForSpeedContourHelper {
 namespace AnimationSpeedInformationTypes
@@ -746,7 +922,7 @@ AnimationSpeedInformationTypes::GraphSpeedInputResponse CollectionAnimationSpeed
 
 // @f4 0x1416f0bf0
 namespace ns_DirectionCloseEnough {
-extern float fDirectionAngleDifferenceToUseBinForSC_AnimationSpeedInformationConcreteClasses;
+extern float fDirectionAngleDifferenceToUseBinForSC;
 
 bool DirectionCloseEnough(float* a, float* b)
 {
@@ -756,12 +932,12 @@ bool DirectionCloseEnough(float* a, float* b)
     } else if (d < -3.1415927f) {
         d = fmodf(d - -3.1415927f, 6.2831855f) + 3.1415927f;
     }
-    return fDirectionAngleDifferenceToUseBinForSC_AnimationSpeedInformationConcreteClasses > fabsf(d);
+    return fDirectionAngleDifferenceToUseBinForSC > fabsf(d);
 }
 }   // namespace ns_DirectionCloseEnough
 
 // @f4 0x1416f1200
-namespace ns_Find_AnimationSpeedInformationConcreteClasses_2 {
+namespace ns_Find_AnimationSpeedInformationTypes_RequestedSpeed {
 struct FloatArray
 {
     char pad00[8];
@@ -769,10 +945,10 @@ struct FloatArray
     char pad10[8];
     uint32_t size;          // 0x18
 
-    uint32_t Find_AnimationSpeedInformationConcreteClasses(const float* value, uint32_t start);
+    uint32_t Find_AnimationSpeedInformationTypes_RequestedSpeed(const float* value, uint32_t start);
 };
 
-uint32_t FloatArray::Find_AnimationSpeedInformationConcreteClasses(const float* value, uint32_t start)
+uint32_t FloatArray::Find_AnimationSpeedInformationTypes_RequestedSpeed(const float* value, uint32_t start)
 {
     uint32_t found = 0xffffffff;
     for (uint32_t i = start; i < size && found == 0xffffffff; ++i)
@@ -782,4 +958,4 @@ uint32_t FloatArray::Find_AnimationSpeedInformationConcreteClasses(const float* 
     }
     return found;
 }
-}   // namespace ns_Find_AnimationSpeedInformationConcreteClasses_2
+}   // namespace ns_Find_AnimationSpeedInformationTypes_RequestedSpeed

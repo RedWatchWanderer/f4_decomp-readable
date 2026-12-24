@@ -6,7 +6,7 @@
 
 // @f4 0x1418bb5a0
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbNode_ctor_hkbNode {
+namespace ns_hkbNode_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -324,5 +324,5 @@ hkbNode::hkbNode(const hkbNode& node) :
     m_name.setPointerAligned(node.m_name.cString());
     const_cast<hkbNode&>(node).m_cloneState = CLONE_STATE_TEMPLATE;
 }
-}   // namespace ns_hkbNode_ctor_hkbNode
+}   // namespace ns_hkbNode_ctor
 #pragma pop_macro("HK_FORCE_INLINE")

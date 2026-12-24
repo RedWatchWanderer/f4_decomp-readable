@@ -6,8 +6,8 @@
 
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -45,7 +45,7 @@ public:
     struct NoOpPreviousValueFunctor {
     };
 
-    bool BSTScatterTableKernel_SetAt_BGSRelationship(void* apEntries, unsigned int auiHash, const unsigned __int64& arKey, BGSRelationship* const& arValue, NoOpPreviousValueFunctor& arFunctor);
+    bool BSTScatterTableKernel_SetAt_uint64_BGSRelationship_NoOpPreviousValueFunctor(void* apEntries, unsigned int auiHash, const unsigned __int64& arKey, BGSRelationship* const& arValue, NoOpPreviousValueFunctor& arFunctor);
     void BSTScatterTableBase_Rehash_BGSRelationship();
 
     void Insert(const unsigned __int64& arKey, BGSRelationship* const& arValue)
@@ -54,7 +54,7 @@ public:
         BSCRC32::GenerateCRC(uiHash, arKey, 0);
         NoOpPreviousValueFunctor kFunctor;
         const unsigned int uiKeyHash = uiHash;
-        while (!BSTScatterTableKernel_SetAt_BGSRelationship(pEntries, uiKeyHash, arKey, arValue, kFunctor)) {
+        while (!BSTScatterTableKernel_SetAt_uint64_BGSRelationship_NoOpPreviousValueFunctor(pEntries, uiKeyHash, arKey, arValue, kFunctor)) {
             BSTScatterTableBase_Rehash_BGSRelationship();
         }
     }

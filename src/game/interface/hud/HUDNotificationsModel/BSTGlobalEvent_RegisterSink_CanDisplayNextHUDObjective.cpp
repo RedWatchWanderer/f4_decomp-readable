@@ -89,16 +89,16 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 BSTGlobalEvent::EventSource<CanDisplayNextHUDObjective >* BSTGlobalEvent_EventSource_CanDisplayNextHUDObjective_ctor(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<CanDisplayNextHUDObjective >* BSTSingletonSDMBase_pinstanceS_198;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_97[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<CanDisplayNextHUDObjective >* BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDObjective;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CanDisplayNextHUDObjective[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<CanDisplayNextHUDObjective >(BSTEventSink<CanDisplayNextHUDObjective >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_198) {
-        BSTSingletonSDMBase_pinstanceS_198 = BSTGlobalEvent_EventSource_CanDisplayNextHUDObjective_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_97, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDObjective) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDObjective = BSTGlobalEvent_EventSource_CanDisplayNextHUDObjective_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CanDisplayNextHUDObjective, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_198->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDObjective->RegisterSink(sink);
 }

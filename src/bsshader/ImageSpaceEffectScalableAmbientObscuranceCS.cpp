@@ -210,7 +210,7 @@ ShaderPass* ImageSpaceShaderParam_ctor(void* storage);
 
 void ImageSpaceEffect_SetEffectCount(ImageSpaceEffect*, unsigned passCount);
 void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(RenderTargets*, unsigned count);
-void ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(ImageSpaceEffect*, unsigned index, ImageEffectBase& shader, ShaderPass* pass, unsigned flags);
+void ImageSpaceEffect_SetEffect(ImageSpaceEffect*, unsigned index, ImageEffectBase& shader, ShaderPass* pass, unsigned flags);
 
 static inline ShaderPass* NewShaderPass() {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -238,10 +238,10 @@ void ImageSpaceTexture_SetTextureRenderTarget(RenderTarget*, int);
 void ImageSpaceTexture_SetTextureDepthBuffer(RenderTarget*, int);
 void ImageSpaceTexture_SetClampMode(RenderTarget*, unsigned);
 void ImageSpaceTexture_SetFilterMode(RenderTarget*, unsigned);
-void ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(ImageSpaceEffect*, unsigned, unsigned, unsigned);
-void ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_3(ImageSpaceEffect*, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned);
-void ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int_int_int(ImageSpaceEffect*, unsigned, ImageEffectBase&, ShaderPass*, unsigned, unsigned, unsigned);
-void ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int_int(ImageSpaceEffect*, unsigned, ImageEffectBase&, ShaderPass*, unsigned, unsigned);
+void ImageSpaceEffect_SetEffectInputs(ImageSpaceEffect*, unsigned, unsigned, unsigned);
+void ImageSpaceEffect_SetEffectInputs_4(ImageSpaceEffect*, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned);
+void ImageSpaceEffect_SetEffect_3(ImageSpaceEffect*, unsigned, ImageEffectBase&, ShaderPass*, unsigned, unsigned, unsigned);
+void ImageSpaceEffect_SetEffect_2(ImageSpaceEffect*, unsigned, ImageEffectBase&, ShaderPass*, unsigned, unsigned);
 
 // src: PC_PDB_2019 0x14286b320
 // Configures render targets, mip chain textures, and compute shader passes for
@@ -340,8 +340,8 @@ void ImageSpaceEffectScalableAmbientObscuranceCS::Setup(ImageSpaceManager* apMan
     ImageShader* shader = static_cast<ImageShader*>(apManager->effects[184]);
     shader->enabled = true;
     passes.SetAt(0, pass);
-    ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(this, 0, 2, 0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int_int_int(this, 0, *shader, pass, 6, 7, 8);
+    ImageSpaceEffect_SetEffectInputs(this, 0, 2, 0);
+    ImageSpaceEffect_SetEffect_3(this, 0, *shader, pass, 6, 7, 8);
     // Each downsample pass reads the previous output and writes the next two textures.
     unsigned tex = 9;
     for (unsigned i = 1; i < 5; ++i) {
@@ -349,39 +349,39 @@ void ImageSpaceEffectScalableAmbientObscuranceCS::Setup(ImageSpaceManager* apMan
         shader = static_cast<ImageShader*>(apManager->effects[185]);
         shader->enabled = true;
         passes.SetAt(i, pass);
-        ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(this, i, tex - 1, 0);
-        ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int_int(this, i, *shader, pass, tex, tex + 1);
+        ImageSpaceEffect_SetEffectInputs(this, i, tex - 1, 0);
+        ImageSpaceEffect_SetEffect_2(this, i, *shader, pass, tex, tex + 1);
         tex += 2;
     }
     pass = NewShaderPass();
     shader = static_cast<ImageShader*>(apManager->effects[186]);
     shader->enabled = true;
     passes.SetAt(5, pass);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_3(this, 5, 5, 3, 15, 4, 2, 0, 1, 1);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(this, 5, *shader, pass, 14);
+    ImageSpaceEffect_SetEffectInputs_4(this, 5, 5, 3, 15, 4, 2, 0, 1, 1);
+    ImageSpaceEffect_SetEffect(this, 5, *shader, pass, 14);
     pass = NewShaderPass();
     shader->enabled = true;
     passes.SetAt(6, pass);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_3(this, 6, 5, 3, 14, 4, 2, 0, 1, 1);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(this, 6, *shader, pass, 15);
+    ImageSpaceEffect_SetEffectInputs_4(this, 6, 5, 3, 14, 4, 2, 0, 1, 1);
+    ImageSpaceEffect_SetEffect(this, 6, *shader, pass, 15);
     pass = NewShaderPass();
     shader = static_cast<ImageShader*>(apManager->effects[187]);
     shader->enabled = true;
     passes.SetAt(7, pass);
-    ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(this, 7, 14, 0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(this, 7, *shader, pass, 16);
+    ImageSpaceEffect_SetEffectInputs(this, 7, 14, 0);
+    ImageSpaceEffect_SetEffect(this, 7, *shader, pass, 16);
     pass = NewShaderPass();
     shader = static_cast<ImageShader*>(apManager->effects[187]);
     shader->enabled = true;
     passes.SetAt(8, pass);
-    ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(this, 8, 15, 0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(this, 8, *shader, pass, 16);
+    ImageSpaceEffect_SetEffectInputs(this, 8, 15, 0);
+    ImageSpaceEffect_SetEffect(this, 8, *shader, pass, 16);
     pass = NewShaderPass();
     shader = static_cast<ImageShader*>(apManager->effects[188]);
     shader->enabled = true;
     passes.SetAt(9, pass);
-    ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(this, 9, 16, 0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(this, 9, *shader, pass, 17);
+    ImageSpaceEffect_SetEffectInputs(this, 9, 16, 0);
+    ImageSpaceEffect_SetEffect(this, 9, *shader, pass, 17);
 }
 }   // namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_Setup
 
@@ -716,7 +716,7 @@ struct ImageEffect {
 
 ShaderPass* ImageSpaceShaderParam_ctor(void* storage);
 void ImageSpaceShaderParam_ResizeConstantGroup(ShaderPass*, unsigned textures, unsigned targets);
-void ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(ImageEffect*, unsigned index, ImageEffectBase& shader, ShaderPass* pass, unsigned flags);
+void ImageSpaceEffect_SetEffect(ImageEffect*, unsigned index, ImageEffectBase& shader, ShaderPass* pass, unsigned flags);
 
 static inline ShaderPass* NewShaderPass() {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -726,9 +726,9 @@ static inline ShaderPass* NewShaderPass() {
 }
 
 extern ImageManager* ImageSpaceManager_pInstance;
-void ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_3(ImageEffect*, unsigned pass, unsigned inputs, unsigned input0, unsigned input1,
+void ImageSpaceEffect_SetEffectInputs_4(ImageEffect*, unsigned pass, unsigned inputs, unsigned input0, unsigned input1,
                    unsigned input2, unsigned input3, unsigned input4, unsigned mode, unsigned flags);
-void ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(ImageEffect*, unsigned pass, unsigned target, unsigned flags);
+void ImageSpaceEffect_SetEffectInputs(ImageEffect*, unsigned pass, unsigned target, unsigned flags);
 
 extern float ImageSpaceEffectScalableAmbientObscurance_fBias;
 
@@ -739,14 +739,14 @@ void ImageSpaceEffectScalableAmbientObscuranceCS_ActivateEditorMode(ImageEffect*
     ImageShader* shader = static_cast<ImageShader*>(ImageSpaceManager_pInstance->effects[186]);
     shader->active = true;
     effect->passes.SetAt(5, pass);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_3(effect, 5, 5, 3, 15, 4, 2, 0, 1, 1);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 5, *shader, pass, 14);
+    ImageSpaceEffect_SetEffectInputs_4(effect, 5, 5, 3, 15, 4, 2, 0, 1, 1);
+    ImageSpaceEffect_SetEffect(effect, 5, *shader, pass, 14);
 
     pass = NewShaderPass();
     shader->active = true;
     effect->passes.SetAt(6, pass);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_3(effect, 6, 5, 3, 14, 4, 2, 0, 1, 1);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 6, *shader, pass, 15);
+    ImageSpaceEffect_SetEffectInputs_4(effect, 6, 5, 3, 14, 4, 2, 0, 1, 1);
+    ImageSpaceEffect_SetEffect(effect, 6, *shader, pass, 15);
 
     pass = NewShaderPass();
     ImageEffectBase* const& entry = ImageSpaceManager_pInstance->effects[187];
@@ -754,8 +754,8 @@ void ImageSpaceEffectScalableAmbientObscuranceCS_ActivateEditorMode(ImageEffect*
     shader->active = true;
     ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
     effect->passes.SetAt(7, pass);
-    ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(effect, 7, 14, 0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 7, *shader, pass, 16);
+    ImageSpaceEffect_SetEffectInputs(effect, 7, 14, 0);
+    ImageSpaceEffect_SetEffect(effect, 7, *shader, pass, 16);
 
     pass = NewShaderPass();
     ImageEffectBase* const& entry2 = ImageSpaceManager_pInstance->effects[187];
@@ -763,16 +763,16 @@ void ImageSpaceEffectScalableAmbientObscuranceCS_ActivateEditorMode(ImageEffect*
     shader->active = true;
     ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
     effect->passes.SetAt(8, pass);
-    ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(effect, 8, 15, 0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 8, *shader, pass, 16);
+    ImageSpaceEffect_SetEffectInputs(effect, 8, 15, 0);
+    ImageSpaceEffect_SetEffect(effect, 8, *shader, pass, 16);
 
     pass = NewShaderPass();
     shader = static_cast<ImageShader*>(ImageSpaceManager_pInstance->effects[188]);
     shader->active = true;
     ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
     effect->passes.SetAt(9, pass);
-    ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(effect, 9, 16, 0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 9, *shader, pass, 17);
+    ImageSpaceEffect_SetEffectInputs(effect, 9, 16, 0);
+    ImageSpaceEffect_SetEffect(effect, 9, *shader, pass, 17);
     ImageSpaceEffectScalableAmbientObscurance_fBias = 5.0f;
     effect->initialized = true;
 }
@@ -833,7 +833,7 @@ struct ImageEffect {
 
 ShaderPass* ImageSpaceShaderParam_ctor(void* storage);
 void ImageSpaceShaderParam_ResizeConstantGroup(ShaderPass*, unsigned textures, unsigned targets);
-void ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(ImageEffect*, unsigned index, ImageEffectBase& shader, ShaderPass* pass, unsigned flags);
+void ImageSpaceEffect_SetEffect(ImageEffect*, unsigned index, ImageEffectBase& shader, ShaderPass* pass, unsigned flags);
 
 static inline ShaderPass* NewShaderPass() {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -843,9 +843,9 @@ static inline ShaderPass* NewShaderPass() {
 }
 
 extern ImageManager* ImageSpaceManager_pInstance;
-void ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_3(ImageEffect*, unsigned pass, unsigned inputs, unsigned input0, unsigned input1,
+void ImageSpaceEffect_SetEffectInputs_4(ImageEffect*, unsigned pass, unsigned inputs, unsigned input0, unsigned input1,
                    unsigned input2, unsigned input3, unsigned input4, unsigned mode, unsigned flags);
-void ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(ImageEffect*, unsigned pass, unsigned target, unsigned flags);
+void ImageSpaceEffect_SetEffectInputs(ImageEffect*, unsigned pass, unsigned target, unsigned flags);
 
 void ImageSpaceEffectScalableAmbientObscuranceCS_ActivateDownsample2X(ImageEffect* effect)
 {
@@ -854,39 +854,39 @@ void ImageSpaceEffectScalableAmbientObscuranceCS_ActivateDownsample2X(ImageEffec
     shader->active = true;
     ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
     effect->passes.SetAt(5, pass);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_3(effect, 5, 5, 3, 15, 4, 2, 0, 1, 1);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 5, *shader, pass, 14);
+    ImageSpaceEffect_SetEffectInputs_4(effect, 5, 5, 3, 15, 4, 2, 0, 1, 1);
+    ImageSpaceEffect_SetEffect(effect, 5, *shader, pass, 14);
 
     pass = effect->passes.entries[6];
     shader->active = true;
     ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
     effect->passes.SetAt(6, pass);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_3(effect, 6, 5, 3, 14, 4, 2, 0, 1, 1);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 6, *shader, pass, 15);
+    ImageSpaceEffect_SetEffectInputs_4(effect, 6, 5, 3, 14, 4, 2, 0, 1, 1);
+    ImageSpaceEffect_SetEffect(effect, 6, *shader, pass, 15);
 
     pass = NewShaderPass();
     shader = static_cast<ImageShader*>(ImageSpaceManager_pInstance->effects[187]);
     shader->active = true;
     ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
     effect->passes.SetAt(7, pass);
-    ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(effect, 7, 14, 0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 7, *shader, pass, 16);
+    ImageSpaceEffect_SetEffectInputs(effect, 7, 14, 0);
+    ImageSpaceEffect_SetEffect(effect, 7, *shader, pass, 16);
 
     pass = NewShaderPass();
     shader = static_cast<ImageShader*>(ImageSpaceManager_pInstance->effects[187]);
     shader->active = true;
     ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
     effect->passes.SetAt(8, pass);
-    ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(effect, 8, 15, 0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 8, *shader, pass, 16);
+    ImageSpaceEffect_SetEffectInputs(effect, 8, 15, 0);
+    ImageSpaceEffect_SetEffect(effect, 8, *shader, pass, 16);
 
     pass = NewShaderPass();
     shader = static_cast<ImageShader*>(ImageSpaceManager_pInstance->effects[188]);
     shader->active = true;
     ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
     effect->passes.SetAt(9, pass);
-    ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(effect, 9, 16, 0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 9, *shader, pass, 17);
+    ImageSpaceEffect_SetEffectInputs(effect, 9, 16, 0);
+    ImageSpaceEffect_SetEffect(effect, 9, *shader, pass, 17);
 }
 }   // namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_ActivateDownsample2X
 
@@ -945,7 +945,7 @@ struct ImageEffect {
 
 ShaderPass* ImageSpaceShaderParam_ctor(void* storage);
 void ImageSpaceShaderParam_ResizeConstantGroup(ShaderPass*, unsigned textures, unsigned targets);
-void ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(ImageEffect*, unsigned index, ImageEffectBase& shader, ShaderPass* pass, unsigned flags);
+void ImageSpaceEffect_SetEffect(ImageEffect*, unsigned index, ImageEffectBase& shader, ShaderPass* pass, unsigned flags);
 
 static inline ShaderPass* NewShaderPass() {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -955,9 +955,9 @@ static inline ShaderPass* NewShaderPass() {
 }
 
 extern ImageManager* ImageSpaceManager_pInstance;
-void ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_3(ImageEffect*, unsigned pass, unsigned inputs, unsigned input0, unsigned input1,
+void ImageSpaceEffect_SetEffectInputs_4(ImageEffect*, unsigned pass, unsigned inputs, unsigned input0, unsigned input1,
                    unsigned input2, unsigned input3, unsigned input4, unsigned mode, unsigned flags);
-void ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(ImageEffect*, unsigned pass, unsigned target, unsigned flags);
+void ImageSpaceEffect_SetEffectInputs(ImageEffect*, unsigned pass, unsigned target, unsigned flags);
 
 void ImageSpaceEffectScalableAmbientObscuranceCS_ActivateFullResolution(ImageEffect* effect)
 {
@@ -966,39 +966,39 @@ void ImageSpaceEffectScalableAmbientObscuranceCS_ActivateFullResolution(ImageEff
     shader->active = true;
     ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
     effect->passes.SetAt(5, pass);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_3(effect, 5, 5, 3, 12, 4, 2, 0, 1, 1);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 5, *shader, pass, 11);
+    ImageSpaceEffect_SetEffectInputs_4(effect, 5, 5, 3, 12, 4, 2, 0, 1, 1);
+    ImageSpaceEffect_SetEffect(effect, 5, *shader, pass, 11);
 
     pass = effect->passes.entries[6];
     shader->active = true;
     ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
     effect->passes.SetAt(6, pass);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_3(effect, 6, 5, 3, 11, 4, 2, 0, 1, 1);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 6, *shader, pass, 12);
+    ImageSpaceEffect_SetEffectInputs_4(effect, 6, 5, 3, 11, 4, 2, 0, 1, 1);
+    ImageSpaceEffect_SetEffect(effect, 6, *shader, pass, 12);
 
     pass = NewShaderPass();
     shader = static_cast<ImageShader*>(ImageSpaceManager_pInstance->effects[187]);
     shader->active = true;
     ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
     effect->passes.SetAt(7, pass);
-    ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(effect, 7, 11, 0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 7, *shader, pass, 13);
+    ImageSpaceEffect_SetEffectInputs(effect, 7, 11, 0);
+    ImageSpaceEffect_SetEffect(effect, 7, *shader, pass, 13);
 
     pass = NewShaderPass();
     shader = static_cast<ImageShader*>(ImageSpaceManager_pInstance->effects[187]);
     shader->active = true;
     ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
     effect->passes.SetAt(8, pass);
-    ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(effect, 8, 12, 0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 8, *shader, pass, 13);
+    ImageSpaceEffect_SetEffectInputs(effect, 8, 12, 0);
+    ImageSpaceEffect_SetEffect(effect, 8, *shader, pass, 13);
 
     pass = NewShaderPass();
     shader = static_cast<ImageShader*>(ImageSpaceManager_pInstance->effects[188]);
     shader->active = true;
     ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
     effect->passes.SetAt(9, pass);
-    ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(effect, 9, 13, 0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 9, *shader, pass, 0);
+    ImageSpaceEffect_SetEffectInputs(effect, 9, 13, 0);
+    ImageSpaceEffect_SetEffect(effect, 9, *shader, pass, 0);
 }
 }   // namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_ActivateFullResolution
 

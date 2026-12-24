@@ -3,6 +3,9 @@
 #include <random>
 #include <string.h>
 #include "MemoryManager.h"
+#include <stdint.h>
+#include <xmmintrin.h>
+#include <windows.h>
 
 // @f4 0x141b13a80
 namespace ns_BSTimer_Enable {
@@ -69,3 +72,14 @@ void BSTimer_Disable(TimerSnapshot* self)
     }
 }
 }   // namespace ns_BSTimer_Disable
+
+// @f4 0x142aecdb0
+namespace ns_init_appTimer {
+extern unsigned char appTimer[];
+void BSTimer_Init(void* apData, int aiValue);
+
+void init_appTimer()
+{
+	BSTimer_Init(appTimer, 0);
+}
+}   // namespace ns_init_appTimer

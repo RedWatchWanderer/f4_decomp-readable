@@ -853,7 +853,7 @@ FlashExplosiveIndicators::SingleExplosiveIndicator::SingleExplosiveIndicator(BSG
 }   // namespace ns_FlashExplosiveIndicators_SingleExplosiveIndicator_ctor
 
 // @f4 0x140b35e50
-namespace ns_BSGFxDisplayObject_AddChild_HUDFlashObjects {
+namespace ns_BSGFxDisplayObject_AddChild_FlashDirectionalHitIndicators {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
 public:
@@ -1136,7 +1136,7 @@ FlashDirectionalHitIndicators::SingleDirectionalHitIndicator& BSGFxDisplayObject
     children.Add(new FlashDirectionalHitIndicators::SingleDirectionalHitIndicator(*this, init));
     return *children[children.size - 1];
 }
-}   // namespace ns_BSGFxDisplayObject_AddChild_HUDFlashObjects
+}   // namespace ns_BSGFxDisplayObject_AddChild_FlashDirectionalHitIndicators
 
 // @f4 0x140b35fd0
 namespace ns_UsesBSGFXFunctionHandler_AddFunction_FlashHitIndicator {
@@ -1357,25 +1357,25 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
     ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign_BSFixedString(other); }
+    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
 
     // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS& other);
+    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
 
     // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS& other);
+    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 
@@ -1417,7 +1417,7 @@ public:
 }
 
 // The global source of ConditionBoyEvent, when it exists.  src: reasoned
-extern BSTGlobalEvent::EventSource<ConditionBoyEvent>* BSTSingletonSDMBase_pinstanceS_190;
+extern BSTGlobalEvent::EventSource<ConditionBoyEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent;
 
 // Receives a value event and keeps the latest value.  src: RTTI
 template <class Event>
@@ -1439,8 +1439,8 @@ public:
 template <>
 BSTValueEventSink<ConditionBoyEvent>::~BSTValueEventSink()
 {
-    if (BSTSingletonSDMBase_pinstanceS_190) {
-        BSTSingletonSDMBase_pinstanceS_190->source.UnregisterSink(this);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent->source.UnregisterSink(this);
     }
 }
 }   // namespace ns_BSTValueEventSink_ConditionBoyEvent_dtor

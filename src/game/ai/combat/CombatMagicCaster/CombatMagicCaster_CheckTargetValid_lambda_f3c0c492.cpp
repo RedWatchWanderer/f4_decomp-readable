@@ -125,10 +125,10 @@ public:
 };
 extern float fMagicUnitsPerFoot_uValue_str;
 struct TargetFilter;
-extern bool lambda_f3c0c492_operator_call(const TargetFilter*, Actor*, Actor*) throw();
+extern bool CombatMagicCaster_lambda_f3c0c492_operator_call(const TargetFilter*, Actor*, Actor*) throw();
 extern ActorHandleValue CombatMagicCaster_FindAreaEffectTarget_lambda_f3c0c492(const CombatController*, const CombatInventoryItemMagic*, const NiPoint3&, float, const TargetFilter&) throw();
 struct TargetFilter {
-  bool operator()(Actor* caster, Actor* target) const throw() { return lambda_f3c0c492_operator_call(this, caster, target); }
+  bool operator()(Actor* caster, Actor* target) const throw() { return CombatMagicCaster_lambda_f3c0c492_operator_call(this, caster, target); }
 };
 class CombatMagicCaster {
 public:

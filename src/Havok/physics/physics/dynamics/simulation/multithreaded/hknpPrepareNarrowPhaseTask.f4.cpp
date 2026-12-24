@@ -8,9 +8,9 @@
 
 // @f4 0x1418f9660
 namespace ns_hknpPrepareNarrowPhaseTask_process {
-extern unsigned long hkThreadNumber_2;
+extern unsigned long hkThreadNumber;
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 
 struct TimerRecord
 {
@@ -159,7 +159,7 @@ class hknpPrepareNarrowPhaseTask
 // src: PC_PDB_2019 0x1418f9660
 void hknpPrepareNarrowPhaseTask::process()
 {
-    int id = static_cast<int>(reinterpret_cast<hkLong>(TlsGetValue(hkThreadNumber_2)));
+    int id = static_cast<int>(reinterpret_cast<hkLong>(TlsGetValue(hkThreadNumber)));
     Monitor *monitor = static_cast<Monitor *>(TlsGetValue(hkMonitorStream_m_instance));
     if (id > 0)
     {
@@ -178,14 +178,14 @@ void hknpPrepareNarrowPhaseTask::process()
     void *memory = hkMemoryRouter::getInstance().heap().blockAlloc(0x160);
     simulation->solver =
         memory ? new (memory) hknpSolverData(thread, thread.persistent, thread.temp, numThreads, cells, links) : 0;
-    monitor->timer(string_92);
+    monitor->timer(str_Et);
     thread.range.begin(thread.commands->writer);
     monitor->timer("TtSortNewCaches");
     hknpCollisionCacheManager *manager = world->manager;
     hknpCollisionCacheManager_sortNewCaches(manager, thread);
     hknpThreadSafetyCheck_acquireReadAccess(&world->access);
     hknpThreadSafetyCheck_releaseReadAccess(&world->access);
-    monitor->timer(string_92);
+    monitor->timer(str_Et);
     Range &range = thread.range;
     hkBlockStreamBase_Range_setEndPoint(&range, &thread.commands->writer);
     StreamWriter &writer = thread.commands->writer;
@@ -215,11 +215,11 @@ void hknpPrepareNarrowPhaseTask::process()
     hknpNarrowPhaseTask_init(simulation->second, *context, simulation->solver, *manager, false);
     cursor = monitor->end;
     cap = monitor->limit;
-    monitor->timerAt(string_92, cursor, cap);
+    monitor->timerAt(str_Et, cursor, cap);
     if (id > 0)
     {
-        monitor->timerAt(string_92, monitor->end, cap);
-        monitor->timer(string_92);
+        monitor->timerAt(str_Et, monitor->end, cap);
+        monitor->timer(str_Et);
     }
 }
 }   // namespace ns_hknpPrepareNarrowPhaseTask_process

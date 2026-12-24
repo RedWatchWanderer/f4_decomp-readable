@@ -7,7 +7,7 @@
 
 // @f4 0x14255c4f0
 namespace ns_BSNavmeshObstacleCutter_UndoNavmeshCut {
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 extern char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[], BSTArrayBase_IAllocatorFunctor_vftable[];
 namespace BSCRC32 {
 void GenerateCRC(unsigned &, unsigned, unsigned);
@@ -19,8 +19,8 @@ struct RestoreFunctor {
 extern void BSTScatterTableBase_ForEachImpl_lambda_20d549fb(void *, const RestoreFunctor &);
 struct MemoryContext {
   unsigned previous;
-  MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 72; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  MemoryContext() : previous(etMemContextS) { etMemContextS = 72; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 typedef unsigned short Index;
 struct NavIteratorBase {

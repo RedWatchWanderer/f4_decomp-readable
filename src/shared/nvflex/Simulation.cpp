@@ -8,23 +8,23 @@
 #include <stdint.h>
 
 // @f4 0x14026b180
-namespace ns_lambda_3917b636_operator_call_Simulation {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_Simulation_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_Simulation(const uint32_t& key, void* const& item)
+bool Simulation_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_Simulation
+}   // namespace ns_Simulation_lambda_3917b636_operator_call
 
 // @f4 0x14026b1d0
-namespace ns_lambda_4b841932_operator_call_Simulation {
+namespace ns_Simulation_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -32,23 +32,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_Simulation(void* context, ManagedObject* const& object)
+bool Simulation_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_Simulation
+}   // namespace ns_Simulation_lambda_4b841932_operator_call
 
 // @f4 0x14026b780
 namespace ns_NVFlex_Simulation_dtor {
@@ -866,39 +866,39 @@ void NVFlex_Simulation_tick(Simulation* apThis, float dt)
 }   // namespace ns_NVFlex_Simulation_tick
 
 // @f4 0x14026e220
-namespace ns_lambda_18722f28_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_Simulation_lambda_18722f28_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_18722f28_operator_call(const uint32_t& key, void* const& item)
+bool Simulation_lambda_18722f28_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_18722f28_operator_call
+}   // namespace ns_Simulation_lambda_18722f28_operator_call
 
 // @f4 0x14026e2a0
-namespace ns_lambda_3b62c54d_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_Simulation_lambda_3b62c54d_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3b62c54d_operator_call(const uint32_t& key, void* const& item)
+bool Simulation_lambda_3b62c54d_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3b62c54d_operator_call
+}   // namespace ns_Simulation_lambda_3b62c54d_operator_call
 
 // @f4 0x14026e330
-namespace ns_lambda_5fd29bf4_operator_call {
+namespace ns_Simulation_lambda_5fd29bf4_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -906,26 +906,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_5fd29bf4_operator_call(void* context, ManagedObject* const& object)
+bool Simulation_lambda_5fd29bf4_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_5fd29bf4_operator_call
+}   // namespace ns_Simulation_lambda_5fd29bf4_operator_call
 
 // @f4 0x14026e380
-namespace ns_lambda_5fd29bf4_helper_func_cdecl {
+namespace ns_Simulation_lambda_5fd29bf4_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -933,51 +933,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_5fd29bf4_helper_func_cdecl(ManagedObject* const& object)
+bool Simulation_lambda_5fd29bf4_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_5fd29bf4_helper_func_cdecl
+}   // namespace ns_Simulation_lambda_5fd29bf4_helper_func_cdecl
 
 // @f4 0x14026e400
-namespace ns_lambda_b50b026b_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_Simulation_lambda_b50b026b_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_b50b026b_operator_call(void*, void* entry)
+bool Simulation_lambda_b50b026b_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_b50b026b_operator_call
+}   // namespace ns_Simulation_lambda_b50b026b_operator_call
 
 // @f4 0x14026e420
-namespace ns_lambda_b50b026b_helper_func_cdecl {
+namespace ns_Simulation_lambda_b50b026b_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_b50b026b_helper_func_cdecl(void** handle)
+bool Simulation_lambda_b50b026b_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_b50b026b_helper_func_cdecl
+}   // namespace ns_Simulation_lambda_b50b026b_helper_func_cdecl
 
 // @f4 0x14026e490
-namespace ns_BSTArray_ConstructItems_u_int_u_int_NVFlex_Simulation_Explosion {
+namespace ns_BSTArray_ConstructItems_Simulation_Explosion {
 // src: PC_PDB_2019 0x14026e490
 // BSTArray<NVFlex::Simulation::Explosion,BSTArrayHeapAllocator>::ConstructItems<NVFlex::Simulation::Explosion const&>
 // (Shared/NVFlex/Simulation.cpp)
@@ -1021,11 +1021,11 @@ void BSTArray<T, Allocator>::ConstructItems(unsigned int aiStartIndex, unsigned 
 }
 
 template void BSTArray<NVFlex::Simulation::Explosion, BSTArrayHeapAllocator>::ConstructItems<const NVFlex::Simulation::Explosion&>(unsigned int, unsigned int, const NVFlex::Simulation::Explosion&);
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_NVFlex_Simulation_Explosion
+}   // namespace ns_BSTArray_ConstructItems_Simulation_Explosion
 
 // @f4 0x14026e6d0
-namespace ns_BSTArray_ConstructItems_u_int_u_int_NVFlex_Simulation_Instance {
-// BSTArray_ConstructItems_u_int_u_int_NVFlex_Simulation_Instance: placement-copy loop of the NVFlex::Simulation::Instance array (heap allocator)
+namespace ns_BSTArray_ConstructItems_Instance {
+// BSTArray_ConstructItems_Simulation: placement-copy loop of the NVFlex::Simulation::Instance array (heap allocator)
 
 struct NiPoint3 {
     float x, y, z;
@@ -1072,10 +1072,10 @@ struct Instance {
 
 class InstanceArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
-    void BSTArray_ConstructItems_u_int_u_int_NVFlex_Simulation_Instance(unsigned int aiStartIndex, unsigned int aiCount, const NVFlex::Simulation::Instance& aP0);
+    void BSTArray_ConstructItems_Simulation(unsigned int aiStartIndex, unsigned int aiCount, const NVFlex::Simulation::Instance& aP0);
 };
 
-void InstanceArray::BSTArray_ConstructItems_u_int_u_int_NVFlex_Simulation_Instance(unsigned int aiStartIndex, unsigned int aiCount, const NVFlex::Simulation::Instance& aP0)
+void InstanceArray::BSTArray_ConstructItems_Simulation(unsigned int aiStartIndex, unsigned int aiCount, const NVFlex::Simulation::Instance& aP0)
 {
     NVFlex::Simulation::Instance* p = static_cast<NVFlex::Simulation::Instance*>(this->data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i) {
@@ -1083,7 +1083,7 @@ void InstanceArray::BSTArray_ConstructItems_u_int_u_int_NVFlex_Simulation_Instan
         ++p;
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_NVFlex_Simulation_Instance
+}   // namespace ns_BSTArray_ConstructItems_Instance
 
 // @f4 0x14026e770
 namespace ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_ConstructItems_hknpBodyId {
@@ -1142,7 +1142,7 @@ void hkIntVector_store_4(const __m128i* src, __m128i* dst)
 }   // namespace ns_hkIntVector_store_4
 
 // @f4 0x14026e7d0
-namespace ns_BSTArray_int_BSTArrayHeapAllocator_ctor_void {
+namespace ns_BSTArray_int_BSTArrayHeapAllocator_ctor_Simulation {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
@@ -1153,12 +1153,12 @@ Obj* BSTArray_int_BSTArrayHeapAllocator_ctor(Obj* self)
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_ctor_void
+}   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_ctor_Simulation
 
 // @f4 0x14026e7f0
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_NVFLEX_PINNED_ARRAY_ALLOCATOR_DECLARED")
-namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_ctor_u_int {
+namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_ctor_uint {
 #ifndef F4_NVFLEX_PINNED_ARRAY_ALLOCATOR_DECLARED
 #define F4_NVFLEX_PINNED_ARRAY_ALLOCATOR_DECLARED
 namespace NVFlex {
@@ -1185,7 +1185,7 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_int_NVFlex_PinnedArrayAllocator_ctor_u_int(ArrayStorage<NVFlex::PinnedArrayAllocator>* storage, uint32_t count)
+ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_int_NVFlex_PinnedArrayAllocator_ctor_uint(ArrayStorage<NVFlex::PinnedArrayAllocator>* storage, uint32_t count)
 {
     storage->allocator.data = 0;
     storage->allocator.capacity = 0;
@@ -1194,22 +1194,22 @@ ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_int_NVFlex_PinnedArrayAlloc
     BSTArrayBase_InitialReserve(&storage->array, allocate, count, 4);
     return storage;
 }
-}   // namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_ctor_u_int
+}   // namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_ctor_uint
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_NVFLEX_PINNED_ARRAY_ALLOCATOR_DECLARED")
 
 // @f4 0x14026e860
-namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_ctor_void {
+namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_ctor_Simulation {
 void BSTArrayBase_ctor(void*);
 
-void* BSTArray_int_NVFlex_PinnedArrayAllocator_ctor_void(void* apArg1)
+void* BSTArray_int_NVFlex_PinnedArrayAllocator_ctor_Simulation(void* apArg1)
 {
     *(uintptr_t*)((uint8_t*)apArg1 + 0) = 0;
     *(int*)((uint8_t*)apArg1 + 8) = 0;
     BSTArrayBase_ctor((uint8_t*)apArg1 + 0x10);
     return apArg1;
 }
-}   // namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_ctor_void
+}   // namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_ctor_Simulation
 
 // @f4 0x14026e890
 namespace ns_BSTArray_float_NVFlex_PinnedArrayAllocator_ctor {
@@ -1339,7 +1339,7 @@ Obj* BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_ctor(Obj* self)
 // @f4 0x14026e9e0
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_NVFLEX_PINNED_ARRAY_ALLOCATOR_DECLARED")
-namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_ctor_u_int {
+namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_ctor_uint {
 #ifndef F4_NVFLEX_PINNED_ARRAY_ALLOCATOR_DECLARED
 #define F4_NVFLEX_PINNED_ARRAY_ALLOCATOR_DECLARED
 namespace NVFlex {
@@ -1366,7 +1366,7 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_ctor_u_int(ArrayStorage<NVFlex::PinnedArrayAllocator>* storage, uint32_t count)
+ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_ctor_uint(ArrayStorage<NVFlex::PinnedArrayAllocator>* storage, uint32_t count)
 {
     storage->allocator.data = 0;
     storage->allocator.capacity = 0;
@@ -1375,22 +1375,22 @@ ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_NVFlex_Quaternion_NVFlex_Pi
     BSTArrayBase_InitialReserve(&storage->array, allocate, count, 16);
     return storage;
 }
-}   // namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_ctor_u_int
+}   // namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_ctor_uint
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_NVFLEX_PINNED_ARRAY_ALLOCATOR_DECLARED")
 
 // @f4 0x14026ea50
-namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_ctor_void {
+namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_ctor_Simulation {
 void BSTArrayBase_ctor(void*);
 
-void* BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_ctor_void(void* apArg1)
+void* BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_ctor_Simulation(void* apArg1)
 {
     *(uintptr_t*)((uint8_t*)apArg1 + 0) = 0;
     *(int*)((uint8_t*)apArg1 + 8) = 0;
     BSTArrayBase_ctor((uint8_t*)apArg1 + 0x10);
     return apArg1;
 }
-}   // namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_ctor_void
+}   // namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_ctor_Simulation
 
 // @f4 0x14026ea80
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
@@ -1452,7 +1452,7 @@ Obj* BSTArray_hknpBodyId_BSTArrayHeapAllocator_ctor(Obj* self)
 // @f4 0x14026eb10
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_NVFLEX_PINNED_ARRAY_ALLOCATOR_DECLARED")
-namespace ns_BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ctor_u_int {
+namespace ns_BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ctor_uint {
 #ifndef F4_NVFLEX_PINNED_ARRAY_ALLOCATOR_DECLARED
 #define F4_NVFLEX_PINNED_ARRAY_ALLOCATOR_DECLARED
 namespace NVFlex {
@@ -1479,7 +1479,7 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ctor_u_int(ArrayStorage<NVFlex::PinnedArrayAllocator>* storage, uint32_t count)
+ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ctor_uint(ArrayStorage<NVFlex::PinnedArrayAllocator>* storage, uint32_t count)
 {
     storage->allocator.data = 0;
     storage->allocator.capacity = 0;
@@ -1488,22 +1488,22 @@ ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_NiPoint3_NVFlex_PinnedArray
     BSTArrayBase_InitialReserve(&storage->array, allocate, count, 12);
     return storage;
 }
-}   // namespace ns_BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ctor_u_int
+}   // namespace ns_BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ctor_uint
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_NVFLEX_PINNED_ARRAY_ALLOCATOR_DECLARED")
 
 // @f4 0x14026eb80
-namespace ns_BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ctor_void {
+namespace ns_BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ctor_Simulation {
 void BSTArrayBase_ctor(void*);
 
-void* BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ctor_void(void* apArg1)
+void* BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ctor_Simulation(void* apArg1)
 {
     *(uintptr_t*)((uint8_t*)apArg1 + 0) = 0;
     *(int*)((uint8_t*)apArg1 + 8) = 0;
     BSTArrayBase_ctor((uint8_t*)apArg1 + 0x10);
     return apArg1;
 }
-}   // namespace ns_BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ctor_void
+}   // namespace ns_BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ctor_Simulation
 
 // @f4 0x14026ebb0
 namespace ns_BSTArray_NiPoint4_BSTArrayHeapAllocator_ctor {
@@ -1576,9 +1576,9 @@ namespace ns_NVFlex_CollisionGeometryCache_ctor {
 void BSTArrayBase_ctor(BSTArrayBase*);
 bool BSTArrayBase_InitialReserve(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor&, uint32_t, uint32_t);
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
-extern uint32_t BSTScatterTableKernel_deadbeef_51;
-extern uint32_t BSTScatterTableKernel_deadbeef_52;
-extern uint32_t BSTScatterTableKernel_deadbeef_53;
+extern uint32_t BSTScatterTableKernel_deadbeef_hknpBodyId_uint;
+extern uint32_t BSTScatterTableKernel_deadbeef_ShapeRef;
+extern uint32_t BSTScatterTableKernel_deadbeef_CachedShape;
 
 namespace NVFlex {
 
@@ -1657,7 +1657,7 @@ public:
 
 // src: PC_PDB_2019 0x14026ef60
 CollisionGeometryCache::CollisionGeometryCache()
-    : objectMap(&BSTScatterTableKernel_deadbeef_51), meshMap(&BSTScatterTableKernel_deadbeef_52), meshUsage(&BSTScatterTableKernel_deadbeef_53), updateCounter(0)
+    : objectMap(&BSTScatterTableKernel_deadbeef_hknpBodyId_uint), meshMap(&BSTScatterTableKernel_deadbeef_ShapeRef), meshUsage(&BSTScatterTableKernel_deadbeef_CachedShape), updateCounter(0)
 {
 }
 
@@ -2018,7 +2018,7 @@ uint64_t NVFlex_Simulation_Instance_operator_assign(uint64_t arg1, uint64_t arg2
 }   // namespace ns_NVFlex_Simulation_Instance_operator_assign
 
 // @f4 0x14026f8e0
-namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_Simulation {
+namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_NVFlex {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -2032,7 +2032,7 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_Simulation(PolymorphicObject* object, uint32_t flags)
+void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_NVFlex(PolymorphicObject* object, uint32_t flags)
 {
     object->vtable = &BSTArrayBase_IAllocatorFunctor_vftable;
 
@@ -2048,7 +2048,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_Simulation(PolymorphicObject
 
     return object;
 }
-}   // namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_Simulation
+}   // namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_NVFlex
 
 // @f4 0x14026f930
 #pragma push_macro("NI_REF_OBJECT_DECLARED")
@@ -2192,7 +2192,7 @@ template uint32_t BSTArray<FlexExtForceField, NVFlex::PinnedArrayAllocator>::Add
 
 // @f4 0x14026faf0
 namespace ns_BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_Add {
-uint64_t BSTArray_ConstructItems_u_int_u_int_NVFlex_Simulation_Instance(uint64_t, uint32_t, uint32_t, uint64_t);
+uint64_t BSTArray_ConstructItems_Simulation(uint64_t, uint32_t, uint32_t, uint64_t);
 
 uint32_t BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_Add(uint64_t arg1, uint64_t arg2)
 {
@@ -2200,7 +2200,7 @@ uint32_t BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_Add(uint64_t 
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(arg1));
     const uint32_t callResult571 = reinterpret_cast<BSTArrayBase*>((arg1 + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x40));
     if (!(callResult571 == 0xffffffffu)) {
-        BSTArray_ConstructItems_u_int_u_int_NVFlex_Simulation_Instance(arg1, callResult571, 1, arg2);
+        BSTArray_ConstructItems_Simulation(arg1, callResult571, 1, arg2);
     }
     return callResult571;
 }
@@ -2231,7 +2231,7 @@ uint32_t BSTArray_hknpBodyId_BSTArrayHeapAllocator_Add(UInt32Array* array, const
 }   // namespace ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_Add_Simulation
 
 // @f4 0x14026fbc0
-namespace ns_BSTArray_AddUninitialized_Simulation {
+namespace ns_BSTArray_AddUninitialized_Simulation_Explosion {
 struct NVFlex_Simulation_Explosion;  // NVFlex::Simulation::Explosion
 
 // BSTArray<NVFlex::Simulation::Explosion, BSTArrayHeapAllocator>
@@ -2246,7 +2246,7 @@ uint32_t NVFlex_Simulation_ExplosionArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 36  /* sizeof(NVFlex::Simulation::Explosion) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_Simulation
+}   // namespace ns_BSTArray_AddUninitialized_Simulation_Explosion
 
 // @f4 0x14026fc00
 namespace ns_BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_AddUninitialized {
@@ -2270,7 +2270,7 @@ uint64_t BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_AddUninitialized
 }   // namespace ns_BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_AddUninitialized
 
 // @f4 0x14026fc40
-namespace ns_BSTArray_AddUninitialized_Simulation_2 {
+namespace ns_BSTArray_AddUninitialized_Simulation_Instance {
 struct NVFlex_Simulation_Instance;  // NVFlex::Simulation::Instance
 
 // BSTArray<NVFlex::Simulation::Instance, BSTArrayHeapAllocator>
@@ -2285,7 +2285,7 @@ uint32_t NVFlex_Simulation_InstanceArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 64  /* sizeof(NVFlex::Simulation::Instance) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_Simulation_2
+}   // namespace ns_BSTArray_AddUninitialized_Simulation_Instance
 
 // @f4 0x14026fc80
 namespace ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_AddUninitialized {
@@ -2555,7 +2555,7 @@ void BSTArray_float_NVFlex_PinnedArrayAllocator_ConstructDefaultItems()
 }   // namespace ns_BSTArray_float_NVFlex_PinnedArrayAllocator_ConstructDefaultItems
 
 // @f4 0x140270020
-namespace ns_BSTArray_ConstructDefaultItems_Simulation {
+namespace ns_BSTArray_ConstructDefaultItems_NVFlex {
 struct Entry
 {
     uint64_t value0;
@@ -2570,7 +2570,7 @@ struct EntryArray
     Entry* entries;
 };
 
-void BSTArray_ConstructDefaultItems_Simulation(EntryArray* object, uint32_t start, uint32_t count)
+void BSTArray_ConstructDefaultItems_NVFlex(EntryArray* object, uint32_t start, uint32_t count)
 {
     Entry* entry = &object->entries[start];
     if (count != 0)
@@ -2589,7 +2589,7 @@ void BSTArray_ConstructDefaultItems_Simulation(EntryArray* object, uint32_t star
         } while (--remaining != 0);
     }
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_Simulation
+}   // namespace ns_BSTArray_ConstructDefaultItems_NVFlex
 
 // @f4 0x140270050
 namespace ns_BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_ConstructDefaultItems {
@@ -2750,17 +2750,17 @@ bool ReservePinnedArrayFor4ByteEntries(uint8_t* fields, uint32_t count) {
 }   // namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_InitialReserve
 
 // @f4 0x1402701d0
-namespace ns_BSTArray_InitialReserve_Simulation {
+namespace ns_BSTArray_InitialReserve_FlexCollisionGeometry {
 struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
-void BSTArray_InitialReserve_Simulation(void* self, uint32_t index)
+void BSTArray_InitialReserve_FlexCollisionGeometry(void* self, uint32_t index)
 {
     DispatchView view = { BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable, self };
     BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, index, 0x10);
 }
-}   // namespace ns_BSTArray_InitialReserve_Simulation
+}   // namespace ns_BSTArray_InitialReserve_FlexCollisionGeometry
 
 // @f4 0x140270210
 namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_InitialReserve {
@@ -2901,34 +2901,34 @@ uint32_t Object::CFilter_QNoCollision() const
 }   // namespace ns_CFilter_QNoCollision
 
 // @f4 0x140270420
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_Simulation {
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_CachedShape {
 // src: reasoned name
 
-extern unsigned char BSTScatterTableKernel_deadbeef_53[];
+extern unsigned char BSTScatterTableKernel_deadbeef_CachedShape[];
 
-void* BSTScatterTableKernel_QTerminatorAddr_Simulation()
+void* BSTScatterTableKernel_QTerminatorAddr_CachedShape()
 {
-    return BSTScatterTableKernel_deadbeef_53;
+    return BSTScatterTableKernel_deadbeef_CachedShape;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_Simulation
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_CachedShape
 
 // @f4 0x140270430
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_Simulation_2 {
-extern char BSTScatterTableKernel_deadbeef_52;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_ShapeRef {
+extern char BSTScatterTableKernel_deadbeef_ShapeRef;
 
-char *BSTScatterTableKernel_QTerminatorAddr_Simulation_2() { return &BSTScatterTableKernel_deadbeef_52; }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_Simulation_2
+char *BSTScatterTableKernel_QTerminatorAddr_ShapeRef() { return &BSTScatterTableKernel_deadbeef_ShapeRef; }
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_ShapeRef
 
 // @f4 0x140270440
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_Simulation_3 {
-extern void* BSTScatterTableKernel_deadbeef_51;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_hknpBodyId_uint {
+extern void* BSTScatterTableKernel_deadbeef_hknpBodyId_uint;
 
-// Returns the address of the global slot BSTScatterTableKernel_deadbeef_51.
-void** BSTScatterTableKernel_QTerminatorAddr_Simulation_3()
+// Returns the address of the global slot BSTScatterTableKernel_deadbeef_hknpBodyId_uint.
+void** BSTScatterTableKernel_QTerminatorAddr_hknpBodyId_uint()
 {
-    return &BSTScatterTableKernel_deadbeef_51;
+    return &BSTScatterTableKernel_deadbeef_hknpBodyId_uint;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_Simulation_3
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_hknpBodyId_uint
 
 // @f4 0x140270450
 namespace ns_BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_Reallocate {
@@ -3128,15 +3128,15 @@ inline void* operator new(size_t, void* apPlace) throw() { return apPlace; }
 inline void operator delete(void*, void*) throw() {}
 
 // NVFlex::Quaternion
-struct Quaternion_14025cae0
+struct LocalQuaternion
 {
-    Quaternion_14025cae0() : q0(0), q1(0) {}
+    LocalQuaternion() : q0(0), q1(0) {}
     uint64_t q0;
     uint64_t q1;
 };
 
 // NVFlex::PinnedArrayAllocator
-struct PinnedArrayAllocator_14025cae0
+struct LocalPinnedArrayAllocator
 {
     // Allocate
     bool BSTArrayHeapAllocator_Allocate(unsigned int auiCount, unsigned int auiElemSize);
@@ -3147,7 +3147,7 @@ struct PinnedArrayAllocator_14025cae0
 };
 
 // BSTArray of NVFlex::Quaternion with NVFlex::PinnedArrayAllocator
-struct QuatArray : public PinnedArrayAllocator_14025cae0
+struct QuatArray : public LocalPinnedArrayAllocator
 {
     unsigned int uiSize;
 
@@ -3155,14 +3155,14 @@ struct QuatArray : public PinnedArrayAllocator_14025cae0
     bool BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_SetSize(unsigned int aiNewSize);
 };
 
-static inline void ConstructItems(Quaternion_14025cae0* apItems, unsigned int auiCount)
+static inline void ConstructItems(LocalQuaternion* apItems, unsigned int auiCount)
 {
     if (auiCount)
     {
         size_t uiLeft = auiCount;
         do
         {
-            new (apItems) Quaternion_14025cae0;
+            new (apItems) LocalQuaternion;
             ++apItems;
         } while (--uiLeft);
     }
@@ -3192,20 +3192,20 @@ bool QuatArray::BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_SetSize(unsigne
             {
                 if (uiOldCapacity == 0)
                 {
-                    bResult = BSTArrayHeapAllocator_Allocate(aiNewSize, sizeof(Quaternion_14025cae0));
+                    bResult = BSTArrayHeapAllocator_Allocate(aiNewSize, sizeof(LocalQuaternion));
                 }
                 else
                 {
-                    bResult = BSTArrayHeapAllocator_Reallocate(aiNewSize, uiOldSize, 0, 0, sizeof(Quaternion_14025cae0));
+                    bResult = BSTArrayHeapAllocator_Reallocate(aiNewSize, uiOldSize, 0, 0, sizeof(LocalQuaternion));
                 }
                 if (bResult)
                 {
-                    ConstructItems((Quaternion_14025cae0*)pData + uiSize, aiNewSize - uiSize);
+                    ConstructItems((LocalQuaternion*)pData + uiSize, aiNewSize - uiSize);
                 }
             }
             else if (aiNewSize >= uiOldSize)
             {
-                ConstructItems((Quaternion_14025cae0*)pData + uiOldSize, aiNewSize - uiOldSize);
+                ConstructItems((LocalQuaternion*)pData + uiOldSize, aiNewSize - uiOldSize);
             }
         }
     }
@@ -3431,54 +3431,54 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Simulation
 
 // @f4 0x1429bdd40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Simulation {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_Simulation;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Simulation {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Simulation;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_Simulation(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_Simulation);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Simulation(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Simulation);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Simulation
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Simulation
 
 // @f4 0x1429bdd50
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Simulation_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_Simulation_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Simulation {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Simulation;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_Simulation_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_Simulation_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Simulation(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Simulation);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Simulation_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Simulation
 
 // @f4 0x1429bdd60
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Simulation_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_Simulation_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Simulation {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Simulation;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_Simulation_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_Simulation_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Simulation(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Simulation);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Simulation_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Simulation
 
 // @f4 0x1429bdd70
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Simulation_4 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_Simulation_4;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Simulation {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Simulation;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_Simulation_4(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_Simulation_4);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Simulation(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Simulation);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Simulation_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Simulation
 
 // @f4 0x1429bdd80
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Simulation_5 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_Simulation_5;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Simulation {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Simulation;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_Simulation_5(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_Simulation_5);
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Simulation(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Simulation);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Simulation_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Simulation
 
 // @f4 0x1429bdd90
 namespace ns_init_DEG_15_Simulation {
@@ -3506,11 +3506,11 @@ void init_DEG_1_Simulation()
 // @f4 0x1429bddd0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Simulation {
 extern unsigned char EmptyIdentifierSC_Simulation[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_Simulation()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_Simulation, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Simulation, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Simulation
 
@@ -3601,7 +3601,7 @@ float init_bhkConvert_fBS2HkScaleSC_Simulation()
 namespace ns_init_NVFlex_fKillRadius0 {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INIPrefSettingCollection_InitCollection();
 
 class INIPrefSettingCollection
@@ -3616,11 +3616,11 @@ extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
 
 inline void INIPrefSettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection();
     SettingT_INIPrefSettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting NVFlex_fKillRadius0;
@@ -3639,7 +3639,7 @@ void InitINIPrefSetting_fKillRadius0_NVFlex()
 namespace ns_init_NVFlex_fKillRadius1 {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INIPrefSettingCollection_InitCollection();
 
 class INIPrefSettingCollection
@@ -3654,11 +3654,11 @@ extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
 
 inline void INIPrefSettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection();
     SettingT_INIPrefSettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting NVFlex_fKillRadius1;
@@ -3677,7 +3677,7 @@ void InitINIPrefSetting_fKillRadius1_NVFlex()
 namespace ns_init_NVFlex_fKillRadius2 {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INIPrefSettingCollection_InitCollection();
 
 class INIPrefSettingCollection
@@ -3692,11 +3692,11 @@ extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
 
 inline void INIPrefSettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection();
     SettingT_INIPrefSettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting NVFlex_fKillRadius2;
@@ -3756,7 +3756,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton
 extern Setting NVFlex_iMaxNeighbors0;   // INIPrefSetting "iMaxNeighbors0:NVFlex"
 void SettingT_INIPrefSettingCollection_InitCollection();   // creates the INIPrefSettingCollection singleton on first use
@@ -3767,11 +3767,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "iMaxNeighbors0:NVFlex" (the key of the setting at NVFlex_iMaxNeighbors0)
 void InitINIPrefSetting_iMaxNeighbors0_NVFlex()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection();
     SettingT_INIPrefSettingCollection_pCollection->Add(&NVFlex_iMaxNeighbors0);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_NVFlex_iMaxNeighbors0);
 }
 }   // namespace ns_init_NVFlex_iMaxNeighbors0
@@ -3788,7 +3788,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton
 extern Setting NVFlex_iMaxNeighbors1;   // INIPrefSetting "iMaxNeighbors1:NVFlex"
 void SettingT_INIPrefSettingCollection_InitCollection();   // creates the INIPrefSettingCollection singleton on first use
@@ -3799,11 +3799,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "iMaxNeighbors1:NVFlex" (the key of the setting at NVFlex_iMaxNeighbors1)
 void InitINIPrefSetting_iMaxNeighbors1_NVFlex()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection();
     SettingT_INIPrefSettingCollection_pCollection->Add(&NVFlex_iMaxNeighbors1);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_NVFlex_iMaxNeighbors1);
 }
 }   // namespace ns_init_NVFlex_iMaxNeighbors1
@@ -3820,7 +3820,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton
 extern Setting NVFlex_iMaxNeighbors2;   // INIPrefSetting "iMaxNeighbors2:NVFlex"
 void SettingT_INIPrefSettingCollection_InitCollection();   // creates the INIPrefSettingCollection singleton on first use
@@ -3831,11 +3831,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "iMaxNeighbors2:NVFlex" (the key of the setting at NVFlex_iMaxNeighbors2)
 void InitINIPrefSetting_iMaxNeighbors2_NVFlex()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection();
     SettingT_INIPrefSettingCollection_pCollection->Add(&NVFlex_iMaxNeighbors2);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_NVFlex_iMaxNeighbors2);
 }
 }   // namespace ns_init_NVFlex_iMaxNeighbors2
@@ -3852,7 +3852,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton
 extern Setting NVFlex_iMaxParticles0;   // INIPrefSetting "iMaxParticles0:NVFlex"
 void SettingT_INIPrefSettingCollection_InitCollection();   // creates the INIPrefSettingCollection singleton on first use
@@ -3863,11 +3863,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "iMaxParticles0:NVFlex" (the key of the setting at NVFlex_iMaxParticles0)
 void InitINIPrefSetting_iMaxParticles0_NVFlex()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection();
     SettingT_INIPrefSettingCollection_pCollection->Add(&NVFlex_iMaxParticles0);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_NVFlex_iMaxParticles0);
 }
 }   // namespace ns_init_NVFlex_iMaxParticles0
@@ -3884,7 +3884,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton
 extern Setting NVFlex_iMaxParticles1;   // INIPrefSetting "iMaxParticles1:NVFlex"
 void SettingT_INIPrefSettingCollection_InitCollection();   // creates the INIPrefSettingCollection singleton on first use
@@ -3895,11 +3895,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "iMaxParticles1:NVFlex" (the key of the setting at NVFlex_iMaxParticles1)
 void InitINIPrefSetting_iMaxParticles1_NVFlex()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection();
     SettingT_INIPrefSettingCollection_pCollection->Add(&NVFlex_iMaxParticles1);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_NVFlex_iMaxParticles1);
 }
 }   // namespace ns_init_NVFlex_iMaxParticles1
@@ -3916,7 +3916,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton
 extern Setting NVFlex_iMaxParticles2;   // INIPrefSetting "iMaxParticles2:NVFlex"
 void SettingT_INIPrefSettingCollection_InitCollection();   // creates the INIPrefSettingCollection singleton on first use
@@ -3927,11 +3927,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "iMaxParticles2:NVFlex" (the key of the setting at NVFlex_iMaxParticles2)
 void InitINIPrefSetting_iMaxParticles2_NVFlex()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection();
     SettingT_INIPrefSettingCollection_pCollection->Add(&NVFlex_iMaxParticles2);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_NVFlex_iMaxParticles2);
 }
 }   // namespace ns_init_NVFlex_iMaxParticles2
@@ -3948,7 +3948,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton
 extern Setting NVFlex_iQuality;   // INIPrefSetting "iQuality:NVFlex"
 void SettingT_INIPrefSettingCollection_InitCollection();   // creates the INIPrefSettingCollection singleton on first use
@@ -3959,11 +3959,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "iQuality:NVFlex" (the key of the setting at NVFlex_iQuality)
 void InitINIPrefSetting_iQuality_NVFlex()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection();
     SettingT_INIPrefSettingCollection_pCollection->Add(&NVFlex_iQuality);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_NVFlex_iQuality);
 }
 }   // namespace ns_init_NVFlex_iQuality
@@ -4036,49 +4036,49 @@ void ReleaseObjectHandleTable()
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Simulation
 
 // @f4 0x142b610f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Simulation {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Simulation {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Simulation()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Simulation()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Simulation
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Simulation
 
 // @f4 0x142b61100
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Simulation_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Simulation {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Simulation_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Simulation()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Simulation_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Simulation
 
 // @f4 0x142b61110
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Simulation_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Simulation {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Simulation_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Simulation()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Simulation_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Simulation
 
 // @f4 0x142b61120
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Simulation_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Simulation {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Simulation_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Simulation()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Simulation_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Simulation
 
 // @f4 0x142b61130
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Simulation_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Simulation {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Simulation_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Simulation()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Simulation_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Simulation
 
 // @f4 0x142b61140
 namespace ns_atexit_NVFlex_fKillRadius0 {

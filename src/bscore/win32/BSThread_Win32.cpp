@@ -4,7 +4,7 @@
 // @f4 0x141b15970
 namespace ns_SetThreadName {
 // Does nothing (an empty override or callback).
-void SetThreadName_u_long_char()
+void SetThreadName_ulong_char()
 {
 }
 }   // namespace ns_SetThreadName
@@ -80,14 +80,14 @@ extern "C" __declspec(dllimport) unsigned long __stdcall ResumeThread(void* thre
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* apSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* apSection);
 
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 unsigned long __stdcall cThreadProc(void* param);
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };

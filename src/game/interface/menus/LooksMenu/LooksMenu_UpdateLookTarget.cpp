@@ -250,7 +250,7 @@ extern float LooksMenuUtils_HeadTrackYaw;                   // LooksMenuUtils::H
 extern float LooksMenuUtils_HeadTrackPitch;                   // LooksMenuUtils::HeadTrackPitch
 extern const float real_c2b40000;             // the -90 degree constant
 extern float DEG_TO_RAD_LooksMenu;                   // DEG_TO_RAD
-extern __declspec(align(16)) NiPoint3A InitialStickDirSC_LooksMenu;   // LooksMenuUtils::InitialStickDirSC
+extern __declspec(align(16)) NiPoint3A InitialStickDirSC;   // LooksMenuUtils::InitialStickDirSC
 
 // DirectXMath.h: the shuffle macro of its SSE bodies
 #define XM_PERMUTE_PS(v, c) _mm_shuffle_ps(v, v, c)
@@ -350,7 +350,7 @@ void LooksMenu::UpdateLookTarget()
         NiMatrix3 worldRotation = p3D->m_kWorld.m_Rotate;
         NiMatrix3 headRotation;
         headRotation.MakeZRotation(-90.0f * DEG_TO_RAD_LooksMenu);
-        __declspec(align(16)) NiPoint3A lookDir = InitialStickDirSC_LooksMenu;
+        __declspec(align(16)) NiPoint3A lookDir = InitialStickDirSC;
         NiMatrix3 pitchRotation;
         pitchRotation.MakeYRotation(LooksMenuUtils_HeadTrackPitch * DEG_TO_RAD_LooksMenu);
         NiMatrix3 yawRotation;

@@ -80,7 +80,7 @@ struct hkSimplexSolverInfo
 
 // src: PC_PDB_2019 0x141a8c9d0. Genuine retained one-plane body;
 // exact const/reference spelling follows measured reads and argument ABI.
-static void hkSimplexSolverSolve1d_hkSimplexSolver(hkSimplexSolverInfo& info, const hkSurfaceConstraintInfo& sci,
+static void hkSimplexSolverSolve1d(hkSimplexSolverInfo& info, const hkSurfaceConstraintInfo& sci,
     const hkVector4f& velocityIn, hkVector4f& velocityOut)
 {
     const hkSimdFloat32 zero = hkSimdFloat32::getConstant<HK_QUADREAL_0>();
@@ -220,13 +220,13 @@ void hkSimplexSolverSolve2d(hkSimplexSolverInfo& info, const hkSurfaceConstraint
 
         if (sci0.m_priority > sci1.m_priority)
         {
-            hkSimplexSolverSolve1d_hkSimplexSolver(info, sci1, velocityIn, velocityOut);
-            hkSimplexSolverSolve1d_hkSimplexSolver(info, sci0, velocityOut, velocityOut);
+            hkSimplexSolverSolve1d(info, sci1, velocityIn, velocityOut);
+            hkSimplexSolverSolve1d(info, sci0, velocityOut, velocityOut);
         }
         else
         {
-            hkSimplexSolverSolve1d_hkSimplexSolver(info, sci0, velocityIn, velocityOut);
-            hkSimplexSolverSolve1d_hkSimplexSolver(info, sci1, velocityOut, velocityOut);
+            hkSimplexSolverSolve1d(info, sci0, velocityIn, velocityOut);
+            hkSimplexSolverSolve1d(info, sci1, velocityOut, velocityOut);
         }
     }
 }

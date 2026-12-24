@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include <xmmintrin.h>
 #include <float.h>
 #include <math.h>
 
@@ -73,6 +74,108 @@ void bhkQuadOrientationController::ApplyRotationForBumpedCharacterImpl(
 }
 }   // namespace ns_bhkQuadOrientationController_ApplyRotationForBumpedCharacterImpl
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x141e16eb0
+namespace ns_bhkQuadOrientationController_CalculatePitchAndRollImpl {
+// bhkQuadOrientationController::CalculatePitchAndRollImpl  // src: PC_PDB_2019 0x141e16eb0
+
+extern "C" const float real_42200000;
+extern "C" const float real_41400000;
+
+class bhkCharacterController
+{
+public:
+    char pad0[0x300];
+    unsigned int uiFlags;      // 0x300
+    char pad1[0x30];
+    float fPitchAngle;         // 0x334
+    float fRollAngle;          // 0x338
+    float fPitchMult;          // 0x33c
+};
+
+class bhkQuadOrientationController
+{
+    // ComputeTiltUsingSupport  // src: PC_PDB_2019
+    float ComputeTiltUsingSupport(bhkCharacterController& arCharCon, int indexA, int indexB,
+                                  float angle, float mult, float maxAngle);
+    // CalculatePitchAndRollImpl  // src: PC_PDB_2019 0x141e16eb0
+    virtual void CalculatePitchAndRollImpl(bhkCharacterController& arCharCon);
+};
+
+void bhkQuadOrientationController::CalculatePitchAndRollImpl(bhkCharacterController& arCharCon)
+{
+    unsigned int flags = arCharCon.uiFlags;
+    unsigned char pitchFlag = (unsigned char)(flags >> 25);
+    bool bCharConStatic = ((flags >> 17) & 1) != 0;
+
+    if ((pitchFlag & 1) != 0)
+    {
+        float fMult = arCharCon.fPitchMult;
+        float fAngle = arCharCon.fPitchAngle;
+        float fMaxAngle = real_42200000;
+        arCharCon.fPitchAngle = ComputeTiltUsingSupport(arCharCon, 0, 1, fAngle, fMult, fMaxAngle);
+    }
+    else if (!bCharConStatic)
+    {
+        float fPitchAngle = arCharCon.fPitchAngle;
+        if (fPitchAngle != 0.0f)
+            arCharCon.fPitchAngle = fPitchAngle - fPitchAngle * arCharCon.fPitchMult;
+    }
+
+    unsigned char rollFlag = (unsigned char)(arCharCon.uiFlags >> 26);
+    if ((rollFlag & 1) != 0)
+    {
+        float fMult = arCharCon.fPitchMult;
+        float fAngle = arCharCon.fRollAngle;
+        float fMaxAngle = real_41400000;
+        arCharCon.fRollAngle = ComputeTiltUsingSupport(arCharCon, 2, 3, fAngle, fMult, fMaxAngle);
+    }
+    else if (!bCharConStatic)
+    {
+        float fRollAngle = arCharCon.fRollAngle;
+        if (fRollAngle != 0.0f)
+            arCharCon.fRollAngle = fRollAngle - fRollAngle * arCharCon.fPitchMult;
+    }
+}
+}   // namespace ns_bhkQuadOrientationController_CalculatePitchAndRollImpl
+
+// @f4 0x141e17080
+namespace ns_bhkQuadOrientationController_AddSupportHeight {
+extern const __m128 hkVector4fComparison_maskToComparison_16_bhkQuadOrientationController;
+extern const float real_00800000;
+
+struct hkVector4f
+{
+    __m128 m_quad;
+};
+
+class bhkQuadOrientationController
+{
+public:
+    virtual void v0();
+    char unk08[8];
+    hkVector4f SupportQueryPosA_WS[4];
+    hkVector4f SupportQueryPosA_BS[4];
+    hkVector4f SupportHeight[4];
+    unsigned int SupportHeightCount[4];
+    void AddSupportHeight(unsigned int aiIndex, const hkVector4f& arvContactPoint);
+};
+
+void bhkQuadOrientationController::AddSupportHeight(unsigned int aiIndex, const hkVector4f& arvContactPoint)
+{
+    __m128 cur = SupportHeight[aiIndex].m_quad;
+    __m128 a = _mm_and_ps(hkVector4fComparison_maskToComparison_16_bhkQuadOrientationController, cur);
+    a = _mm_or_ps(a, _mm_shuffle_ps(a, a, 0x4e));
+    a = _mm_or_ps(a, _mm_shuffle_ps(a, a, 0xb1));
+    __m128 nv;
+    if (_mm_cvtss_f32(a) != real_00800000)
+        nv = _mm_add_ps(arvContactPoint.m_quad, cur);
+    else
+        nv = arvContactPoint.m_quad;
+    SupportHeight[aiIndex].m_quad = nv;
+    ++SupportHeightCount[aiIndex];
+}
+}   // namespace ns_bhkQuadOrientationController_AddSupportHeight
 
 // @f4 0x141e17120
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

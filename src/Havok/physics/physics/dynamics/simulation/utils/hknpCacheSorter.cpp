@@ -1,7 +1,900 @@
 // Functions of Havok/physics/physics/dynamics/simulation/utils/hknpCacheSorter in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
+#include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include "hkAabb16.h"
 #include <windows.h>
 #include <cstdint>
+
+// @f4 0x1418ed640
+namespace ns_hknpCollisionCacheSorter_mergeCacheRanges {
+class hkThreadLocalBlockStreamAllocator;
+
+class hkBlockStreamBase
+{
+public:
+    class Stream;
+
+    struct Block
+    {
+        unsigned char m_header[32];
+        unsigned char m_data[4064];
+    };
+
+    class Range
+    {
+    public:
+        Block* m_startBlock;
+        unsigned short m_startByteOffset;
+        unsigned short m_startBlockCount;
+        int m_count;
+    };
+
+    class Reader
+    {
+    public:
+        void setToRange(const Range* range);
+
+        const void* advance(int size)
+        {
+            if (--m_remaining > 0)
+            {
+                const unsigned char* next = reinterpret_cast<const unsigned char*>(
+                    static_cast<ptrdiff_t>(size) + reinterpret_cast<ptrdiff_t>(m_current));
+                m_current = next;
+                return next;
+            }
+            return advanceToNewBlock();
+        }
+
+        const Block* m_block;
+        const unsigned char* m_current;
+        int m_remainingInRange;
+        int m_remaining;
+
+    protected:
+        const void* advanceToNewBlock();
+    };
+
+    class Writer
+    {
+    public:
+        Writer() : m_stream(0) {}
+        void setToEndOfStream(hkThreadLocalBlockStreamAllocator* allocator, Stream* stream);
+        void finalize();
+
+        void* reserve(int size)
+        {
+            if (m_offset + size <= sizeofData)
+                return m_block->m_data + m_offset;
+            return allocateAndAccessNewBlock();
+        }
+
+        void advance(int size)
+        {
+            m_offset += size;
+            ++m_count;
+        }
+
+    protected:
+        void* allocateAndAccessNewBlock();
+
+    private:
+        enum { sizeofData = 4064 };
+        Stream* m_stream;
+        Block* m_block;
+        int m_offset;
+        int m_count;
+        hkThreadLocalBlockStreamAllocator* m_allocator;
+    };
+};
+
+class hkBlockStreamBase::Stream {};
+class hknpCollisionCacheStream : public hkBlockStreamBase::Stream {};
+
+class hknpSimulationThreadContext
+{
+public:
+    unsigned char m_context[0x278];
+    hkThreadLocalBlockStreamAllocator* m_blockAllocator;
+};
+
+template <class T>
+class hknpGrid
+{
+public:
+    T* m_entries;
+    int m_size;
+};
+
+struct CollisionCacheHeader
+{
+    unsigned int m_bodyIdA;
+    unsigned int m_bodyIdB;
+    unsigned char m_type;
+    unsigned char m_sizeInQuads;
+};
+
+class hknpCollisionCacheSorter
+{
+public:
+    static void mergeCacheRanges(const hknpSimulationThreadContext& context,
+        hknpGrid<hkBlockStreamBase::Range>& ranges, hknpCollisionCacheStream& stream);
+};
+
+static void copyCacheQuads(void* destination, const void* source, int count)
+{
+    const __m128* input = static_cast<const __m128*>(source);
+    __m128* output = static_cast<__m128*>(destination);
+    do
+    {
+        *output++ = *input++;
+    } while (--count > 0);
+}
+
+// src: PC_PDB_2019 0x1418ed640
+void hknpCollisionCacheSorter::mergeCacheRanges(const hknpSimulationThreadContext& context,
+    hknpGrid<hkBlockStreamBase::Range>& ranges, hknpCollisionCacheStream& stream)
+{
+    hkBlockStreamBase::Writer writer;
+    writer.setToEndOfStream(context.m_blockAllocator, &stream);
+    for (int i = 0; i < ranges.m_size; ++i)
+    {
+        const hkBlockStreamBase::Range& range = ranges.m_entries[i];
+        if (range.m_count == 0)
+            continue;
+
+        hkBlockStreamBase::Reader reader;
+        reader.setToRange(&range);
+        const CollisionCacheHeader* cache = reinterpret_cast<const CollisionCacheHeader*>(reader.m_current);
+        while (cache)
+        {
+            const int size = cache->m_sizeInQuads << 4;
+            void* destination = writer.reserve(size);
+            copyCacheQuads(destination, cache, size >> 4);
+            writer.advance(size);
+            cache = static_cast<const CollisionCacheHeader*>(reader.advance(cache->m_sizeInQuads << 4));
+        }
+    }
+    writer.finalize();
+}
+}   // namespace ns_hknpCollisionCacheSorter_mergeCacheRanges
+
+// @f4 0x1418edc40
+namespace ns_hknpCacheSorter_sortCachesByLinkAndBodyId {
+struct hknpBodyId
+    : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
+struct hknpBodyIdPair {
+  hknpBodyId m_bodyA, m_bodyB;
+};
+struct CacheInfo {
+  int m_linkIndex;
+  hknpBodyIdPair m_bodyPair;
+  const void *m_data;
+  struct CompareLinks {};
+  struct CompareBodyIds {};
+};
+extern void hkAlgorithm_quickSortRecursive_CacheInfo_hkAlgorithm_less_CacheInfo(CacheInfo *, int, int, CacheInfo::CompareLinks);
+extern void hkAlgorithm_quickSortRecursive_CacheInfo(CacheInfo *, int, int, CacheInfo::CompareBodyIds);
+
+namespace hkAlgorithm {
+template <class Compare>
+inline void quickSort(CacheInfo *data, int count, Compare comp);
+template <>
+inline void quickSort(CacheInfo *data, int count,
+                      CacheInfo::CompareLinks comp) {
+  if (count > 1)
+    hkAlgorithm_quickSortRecursive_CacheInfo_hkAlgorithm_less_CacheInfo(data, 0, count - 1, comp);
+}
+template <>
+inline void quickSort(CacheInfo *data, int count,
+                      CacheInfo::CompareBodyIds comp) {
+  if (count > 1)
+    hkAlgorithm_quickSortRecursive_CacheInfo(data, 0, count - 1, comp);
+}
+
+} // namespace hkAlgorithm
+
+// src: PC_PDB_2019 0x1418edc40
+void hknpCacheSorter_sortCachesByLinkAndBodyId(CacheInfo *__restrict data,
+                                               int numData, int maxKey) {
+  if (numData < 50) {
+    hkAlgorithm::quickSort(data, numData, CacheInfo::CompareLinks());
+    return;
+  }
+  int *offsets = hkAllocateStack<int>(maxKey);
+  CacheInfo *__restrict temp = hkAllocateStack<CacheInfo>(numData);
+  for (int i = 0; i < maxKey; ++i)
+    offsets[i] = 0;
+  for (int i = 0; i < numData; ++i) {
+    ++offsets[data[i].m_linkIndex];
+    temp[i] = data[i];
+  }
+  int total = 0;
+  for (int i = 0; i < maxKey; ++i) {
+    int count = offsets[i];
+    offsets[i] = total;
+    total += count;
+  }
+  for (int i = 0; i < numData; ++i)
+    data[offsets[temp[i].m_linkIndex]++] = temp[i];
+  int start = 0;
+  for (int i = 0; i < maxKey; ++i) {
+    int end = offsets[i];
+    int n = end - start;
+    if (n)
+      hkAlgorithm::quickSort(data + start, n, CacheInfo::CompareBodyIds());
+    start = end;
+  }
+  hkDeallocateStack(temp, numData);
+  hkDeallocateStack(offsets, maxKey);
+}
+}   // namespace ns_hknpCacheSorter_sortCachesByLinkAndBodyId
+
+// @f4 0x1418eded0
+namespace ns_hknpCacheSorter_sortAndCopyDeactivatedCaches {
+class hkThreadLocalBlockStreamAllocator;
+class hknpModifierSharedData;
+struct hknpCollisionCache;
+
+// src: PC_PDB_2019 callee symbols
+class hkBlockStreamBase
+{
+public:
+    struct Block;
+    class Stream
+    {
+    public:
+        hkThreadLocalBlockStreamAllocator* m_allocator;
+        int m_numTotalElements;
+    };
+
+    class Writer
+    {
+    public:
+        Writer() : m_stream(0) {}
+
+        void setToEndOfStream(hkThreadLocalBlockStreamAllocator* allocator, Stream* stream);
+        void finalize();
+
+        void advanceToNewBlock()
+        {
+            if (m_currentByteOffset != 0) {
+                m_currentByteOffset = BLOCK_DATA_SIZE;
+                allocateAndAccessNewBlock();
+            }
+        }
+
+        Stream* m_stream;
+        Block* m_currentBlock;
+        int m_currentByteOffset;
+        int m_currentBlockNumElements;
+        hkThreadLocalBlockStreamAllocator* m_allocator;
+        Block* m_previousBlock;
+
+    protected:
+        void* allocateAndAccessNewBlock();
+
+    private:
+        enum { BLOCK_DATA_SIZE = 4096 - 32 };
+    };
+
+    class Range
+    {
+    public:
+        void setStartPoint(const Writer* __restrict writer)
+        {
+            int totalElements = writer->m_stream->m_numTotalElements;
+            const hkUint16 byteLocation = static_cast<hkUint16>(writer->m_currentByteOffset);
+            const hkUint16 elementIndex = static_cast<hkUint16>(writer->m_currentBlockNumElements);
+            Block* block = writer->m_currentBlock;
+            const int startCount = -totalElements - writer->m_currentBlockNumElements;
+            m_startBlock = block;
+            m_startByteLocation = byteLocation;
+            m_startBlockElementIndex = elementIndex;
+            m_numElements = startCount;
+        }
+
+        void setStartPointExclusive(Writer* __restrict writer)
+        {
+            writer->advanceToNewBlock();
+            setStartPoint(writer);
+        }
+
+        void setEndPoint(const Writer* __restrict writer);
+
+        void setEndPointExclusive(Writer* __restrict writer)
+        {
+            writer->advanceToNewBlock();
+            setEndPoint(writer);
+        }
+
+        Block* m_startBlock;
+        hkUint16 m_startByteLocation;
+        hkUint16 m_startBlockElementIndex;
+        int m_numElements;
+    };
+};
+
+class hknpCollisionCacheStream : public hkBlockStreamBase::Stream
+{
+};
+
+class hknpCollisionCacheWriter : public hkBlockStreamBase::Writer
+{
+};
+
+// src: reasoned names for the fields used when deactivating collision caches
+struct hknpBodyIdPair;
+
+class hknpDeactivatedIsland
+{
+public:
+    hkBlockStreamBase::Range m_collisionCaches;
+    hkBlockStreamBase::Range m_childCollisionCaches;
+    hkArray<hkUint32> m_bodyIds;
+    hkArray<hkUint32> m_activationInfo;
+    hkArray<hknpBodyIdPair> m_deletedCachePairs;
+    hkUint16 m_islandId;
+    hkUint16 m_unknown052;
+    hkUint32 m_unknown054;
+    hkBool m_useExclusiveCacheBlocks;
+};
+
+class hknpWorld
+{
+public:
+    hkUint64 m_unknown000;
+    hkUint64 m_unknown008;
+    hkUint64 m_unknown010;
+    hkUint64 m_unknown018;
+    hkUint64 m_unknown020;
+    hkUint64 m_unknown028;
+    hkUint64 m_unknown030;
+    hkUint64 m_unknown038;
+    hkUint64 m_unknown040;
+    hkUint64 m_unknown048;
+    hkUint64 m_unknown050;
+    hkUint64 m_unknown058;
+    hkUint64 m_unknown060;
+    hkUint64 m_unknown068;
+    hkUint64 m_unknown070;
+    hkUint64 m_unknown078;
+    hkUint64 m_unknown080;
+    hkUint64 m_unknown088;
+    hkUint64 m_unknown090;
+    hkUint64 m_unknown098;
+    hkUint64 m_unknown0a0;
+    hkUint64 m_unknown0a8;
+    hkUint64 m_unknown0b0;
+    hkUint64 m_unknown0b8;
+    hkUint64 m_unknown0c0;
+    hkUint64 m_unknown0c8;
+    hkUint64 m_unknown0d0;
+    hkUint64 m_unknown0d8;
+    hkUint64 m_unknown0e0;
+    hkUint64 m_unknown0e8;
+    hkUint64 m_unknown0f0;
+    hkUint64 m_unknown0f8;
+    hkUint64 m_unknown100;
+    hkUint64 m_unknown108;
+    hkUint64 m_unknown110;
+    hkUint64 m_unknown118;
+    hkUint64 m_unknown120;
+    hkUint64 m_unknown128;
+    hkUint64 m_unknown130;
+    hkUint64 m_unknown138;
+    hkUint64 m_unknown140;
+    hkUint64 m_unknown148;
+    hkUint64 m_unknown150;
+    hkUint64 m_unknown158;
+    hkUint64 m_unknown160;
+    hkUint64 m_unknown168;
+    hkUint64 m_unknown170;
+    hkUint64 m_unknown178;
+    hkUint64 m_unknown180;
+    hkUint64 m_unknown188;
+    hkUint64 m_unknown190;
+    hkUint64 m_unknown198;
+    hkUint64 m_unknown1a0;
+    hkUint64 m_unknown1a8;
+    hkUint64 m_unknown1b0;
+    hkUint64 m_unknown1b8;
+    hkUint64 m_unknown1c0;
+    hkUint64 m_unknown1c8;
+    hkUint64 m_unknown1d0;
+    hkUint64 m_unknown1d8;
+    hkUint64 m_unknown1e0;
+    hkUint64 m_unknown1e8;
+    hkUint64 m_unknown1f0;
+    hkUint64 m_unknown1f8;
+    hkUint64 m_unknown200;
+    hkUint64 m_unknown208;
+    hkUint64 m_unknown210;
+    hkUint64 m_unknown218;
+    hkUint64 m_unknown220;
+    hkUint64 m_unknown228;
+    hkUint64 m_unknown230;
+    hkUint64 m_unknown238;
+    hkUint64 m_unknown240;
+    hkUint64 m_unknown248;
+    hkUint64 m_unknown250;
+    hkUint64 m_unknown258;
+    hkUint64 m_unknown260;
+    hkUint64 m_unknown268;
+    hkUint64 m_unknown270;
+    hkUint64 m_unknown278;
+    hkUint64 m_unknown280;
+    hkUint64 m_unknown288;
+    hkUint64 m_unknown290;
+    hkUint64 m_unknown298;
+    hkUint64 m_unknown2a0;
+    hkUint64 m_unknown2a8;
+    hkUint64 m_unknown2b0;
+    hkUint64 m_unknown2b8;
+    hkUint64 m_unknown2c0;
+    hkUint64 m_unknown2c8;
+    hkUint64 m_unknown2d0;
+    hkUint64 m_unknown2d8;
+    hkUint64 m_unknown2e0;
+    hkUint64 m_unknown2e8;
+    hkUint64 m_unknown2f0;
+    hkUint64 m_unknown2f8;
+    hkUint64 m_unknown300;
+    hkUint64 m_unknown308;
+    hkUint64 m_unknown310;
+    hkUint64 m_unknown318;
+    hkUint64 m_unknown320;
+    hkUint64 m_unknown328;
+    hkUint64 m_unknown330;
+    hkUint64 m_unknown338;
+    hkUint64 m_unknown340;
+    hkUint64 m_unknown348;
+    hkUint64 m_unknown350;
+    hkUint64 m_unknown358;
+    hkUint64 m_unknown360;
+    hkUint64 m_unknown368;
+    hkUint64 m_unknown370;
+    hkUint64 m_unknown378;
+    hkUint64 m_unknown380;
+    hkUint64 m_unknown388;
+    hkUint64 m_unknown390;
+    hkUint64 m_unknown398;
+    hkUint64 m_unknown3a0;
+    hkUint64 m_unknown3a8;
+    hkUint64 m_unknown3b0;
+    hkUint64 m_unknown3b8;
+    hkUint64 m_unknown3c0;
+    hkUint64 m_unknown3c8;
+    hkUint64 m_unknown3d0;
+    hkUint64 m_unknown3d8;
+    hkUint64 m_unknown3e0;
+    hkUint64 m_unknown3e8;
+    hkUint64 m_unknown3f0;
+    hkUint64 m_unknown3f8;
+    hkUint64 m_unknown400;
+    hkUint64 m_unknown408;
+    hkUint64 m_unknown410;
+    hkUint64 m_unknown418;
+    hkUint64 m_unknown420;
+    hkUint64 m_unknown428;
+    hkUint64 m_unknown430;
+    hkUint64 m_unknown438;
+    hkUint64 m_unknown440;
+    hkUint64 m_unknown448;
+    hkUint64 m_unknown450;
+    hkUint64 m_unknown458;
+    hkUint64 m_unknown460;
+    hkUint64 m_unknown468;
+    hkUint64 m_unknown470;
+    hkUint64 m_unknown478;
+    hkUint64 m_unknown480;
+    hkUint64 m_unknown488;
+    hkUint64 m_unknown490;
+    hkUint64 m_unknown498;
+    hkUint64 m_unknown4a0;
+    hkBool m_deleteCachesOnDeactivation;
+};
+
+class hknpSimulationThreadContext
+{
+public:
+    hknpWorld* m_world;
+    hkUint64 m_unknown008;
+    hkUint64 m_unknown010;
+    hkUint64 m_unknown018;
+    hkUint64 m_unknown020;
+    hkUint64 m_unknown028;
+    hkUint64 m_unknown030;
+    hkUint64 m_unknown038;
+    hkUint64 m_unknown040;
+    hkUint64 m_unknown048;
+    hkUint64 m_unknown050;
+    hkUint64 m_unknown058;
+    hkUint64 m_unknown060;
+    hkUint64 m_unknown068;
+    hkUint64 m_unknown070;
+    hkUint64 m_unknown078;
+    hkUint64 m_unknown080;
+    hkUint64 m_unknown088;
+    hkUint64 m_unknown090;
+    hkUint64 m_unknown098;
+    hkUint64 m_unknown0a0;
+    hkUint64 m_unknown0a8;
+    hkUint64 m_unknown0b0;
+    hkUint64 m_unknown0b8;
+    hkUint64 m_unknown0c0;
+    hkUint64 m_unknown0c8;
+    hkUint64 m_unknown0d0;
+    hkUint64 m_unknown0d8;
+    hkUint64 m_unknown0e0;
+    hkUint64 m_unknown0e8;
+    hkUint64 m_unknown0f0;
+    hkUint64 m_unknown0f8;
+    hkUint64 m_unknown100;
+    hkUint64 m_unknown108;
+    hkUint64 m_unknown110;
+    hkUint64 m_unknown118;
+    hkUint64 m_unknown120;
+    hkUint64 m_unknown128;
+    hkUint64 m_unknown130;
+    hkUint64 m_unknown138;
+    hkUint64 m_unknown140;
+    hkUint64 m_unknown148;
+    hkUint64 m_unknown150;
+    hkUint64 m_unknown158;
+    hkUint64 m_unknown160;
+    hkUint64 m_unknown168;
+    hkUint64 m_unknown170;
+    hkUint64 m_unknown178;
+    hkUint64 m_unknown180;
+    hkUint64 m_unknown188;
+    hkUint64 m_unknown190;
+    hkUint64 m_unknown198;
+    hkUint64 m_unknown1a0;
+    hkUint64 m_unknown1a8;
+    hkUint64 m_unknown1b0;
+    hkUint64 m_unknown1b8;
+    hkUint64 m_unknown1c0;
+    hkUint64 m_unknown1c8;
+    hkUint64 m_unknown1d0;
+    hkUint64 m_unknown1d8;
+    hkUint64 m_unknown1e0;
+    hkUint64 m_unknown1e8;
+    hkUint64 m_unknown1f0;
+    hkUint64 m_unknown1f8;
+    hkUint64 m_unknown200;
+    hkUint64 m_unknown208;
+    hkUint64 m_unknown210;
+    hkUint64 m_unknown218;
+    hkUint64 m_unknown220;
+    hkUint64 m_unknown228;
+    hkUint64 m_unknown230;
+    hkUint64 m_unknown238;
+    hkUint64 m_unknown240;
+    hkUint64 m_unknown248;
+    hkUint64 m_unknown250;
+    hkUint64 m_unknown258;
+    hkUint64 m_unknown260;
+    hkUint64 m_unknown268;
+    hkUint64 m_unknown270;
+    hkThreadLocalBlockStreamAllocator* m_heapAllocator;
+};
+
+class hknpDeactivationManager
+{
+public:
+    static void deactivateCaches(const hknpSimulationThreadContext& tl, const hknpModifierSharedData& sharedData,
+                                 bool deleteCaches, const hknpCollisionCache* cache,
+                                 hknpCollisionCacheStream& mergedChildCacheStream,
+                                 hknpCollisionCacheWriter& writer, hknpCollisionCacheWriter& childWriter,
+                                 hkArray<hknpBodyIdPair>& deletedCachePairs);
+};
+
+namespace
+{
+// src: PC_PDB_2019 quickSortRecursive specialization
+struct CacheInfo
+{
+    hkUint32 m_islandId;
+    hkUint32 m_unknown004;
+    hkUint64 m_unknown008;
+    const hknpCollisionCache* m_cache;
+};
+
+struct CacheInfoLess
+{
+    bool operator()(const CacheInfo& left, const CacheInfo& right) const
+    {
+        return left.m_islandId < right.m_islandId;
+    }
+};
+}
+
+extern "C" void hkAlgorithm_quickSortRecursive_CacheInfo_hkAlgorithm_less_CacheInfo(CacheInfo* entries, int first, int last, CacheInfoLess less);
+
+namespace hkAlgorithm
+{
+// src: reasoned wrapper for the recursive quicksort
+inline void quickSort(CacheInfo* entries, int size, CacheInfoLess less)
+{
+    if (size > 1) {
+        hkAlgorithm_quickSortRecursive_CacheInfo_hkAlgorithm_less_CacheInfo(entries, 0, size - 1, less);
+    }
+}
+}
+
+// src: PC_PDB_2019 0x1418eded0
+void hknpCacheSorter_sortAndCopyDeactivatedCaches(const hknpSimulationThreadContext& tl,
+                                                 const hknpModifierSharedData& sharedData,
+                                                 hkArray<CacheInfo>& cacheInfos,
+                                                 hknpDeactivatedIsland** deactivatedIslands, int numIslands,
+                                                 hknpCollisionCacheStream& mergedChildCacheStreamIn,
+                                                 hknpCollisionCacheStream& inactiveCacheStreamOut,
+                                                 hknpCollisionCacheStream& inactiveChildCacheStreamOut)
+{
+    hkAlgorithm::quickSort(cacheInfos.begin(), cacheInfos.getSize(), CacheInfoLess());
+
+    hknpCollisionCacheWriter writer;
+    writer.setToEndOfStream(tl.m_heapAllocator, &inactiveCacheStreamOut);
+    hknpCollisionCacheWriter childWriter;
+    childWriter.setToEndOfStream(tl.m_heapAllocator, &inactiveChildCacheStreamOut);
+
+    int cacheIndex = 0;
+    const int numCaches = cacheInfos.getSize();
+    for (int islandIndex = 0; islandIndex < numIslands; ++islandIndex) {
+        hknpDeactivatedIsland* island = deactivatedIslands[islandIndex];
+        if (!island) {
+            continue;
+        }
+
+        if (island->m_useExclusiveCacheBlocks) {
+            island->m_collisionCaches.setStartPointExclusive(&writer);
+            island->m_childCollisionCaches.setStartPointExclusive(&childWriter);
+        } else {
+            island->m_collisionCaches.setStartPoint(&writer);
+            island->m_childCollisionCaches.setStartPoint(&childWriter);
+        }
+
+        while (cacheIndex < numCaches && cacheInfos[cacheIndex].m_islandId == island->m_islandId) {
+            hknpDeactivationManager::deactivateCaches(tl, sharedData, static_cast<bool>(tl.m_world->m_deleteCachesOnDeactivation),
+                                                      cacheInfos[cacheIndex].m_cache, mergedChildCacheStreamIn,
+                                                      writer, childWriter, island->m_deletedCachePairs);
+            ++cacheIndex;
+        }
+
+        if (island->m_useExclusiveCacheBlocks) {
+            island->m_collisionCaches.setEndPointExclusive(&writer);
+            island->m_childCollisionCaches.setEndPointExclusive(&childWriter);
+        } else {
+            island->m_collisionCaches.setEndPoint(&writer);
+            island->m_childCollisionCaches.setEndPoint(&childWriter);
+        }
+    }
+
+    childWriter.finalize();
+    writer.finalize();
+}
+}   // namespace ns_hknpCacheSorter_sortAndCopyDeactivatedCaches
+
+// @f4 0x1418ee160
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hknpCacheSorter_putCacheInfosIntoArrayForSorting {
+// src: PDB facts (PC_PDB_2019 via functions_linked/classes, hknpCacheSorter.obj) and
+// Havok 2013.2 SDK Common/Base/Container/BlockStream/hkBlockStreamBaseIterators.inl:30 (Reader::advanceAndAccessNext),
+// hkBlockStreamBaseIterators.inl:52 (Reader::access), hkBlockStream.inl:149 (Reader::advanceAndAccessNext(data));
+// hknpCacheSorter.cpp is not in the 2013.2/2014.1 SDK trees, so the hknp types below are standalone PDB layouts.
+#ifndef HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#endif
+
+struct hknpBodyIdBaseDiscriminant {};
+struct hknpMotionIdBaseDiscriminant {};
+struct hknpMaterialIdBaseDiscriminant {};
+struct hknpBodyQualityIdBaseDiscriminant {};
+
+struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
+{
+    hknpBodyId() {}
+    explicit hknpBodyId(int value) : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(value) {}
+    hknpBodyId(const hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>& handle) : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(handle) {}
+};
+
+struct hknpMotionId : public hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>
+{
+    hknpMotionId() {}
+    explicit hknpMotionId(int value) : hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>(value) {}
+    hknpMotionId(const hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>& handle) : hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>(handle) {}
+};
+
+struct hknpMaterialId : public hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>
+{
+    hknpMaterialId() {}
+    explicit hknpMaterialId(int value) : hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>(value) {}
+    hknpMaterialId(const hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>& handle) : hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>(handle) {}
+};
+
+struct hknpBodyQualityId : public hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant>
+{
+    hknpBodyQualityId() {}
+    explicit hknpBodyQualityId(int value) : hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant>(value) {}
+    hknpBodyQualityId(const hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant>& handle) : hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant>(handle) {}
+};
+
+struct hknpShape;
+class hknpMotionManager;
+
+struct hknpCollisionFlags : public hkFlags<void, int>
+{
+};
+
+class hknpBody
+{
+public:
+    hkTransformf m_transform; // 0x0
+    hknpCollisionFlags m_flags; // 0x40
+    unsigned int m_collisionFilterInfo; // 0x44
+    const hknpShape* m_shape; // 0x48
+    hkAabb16 m_aabb; // 0x50
+    hknpBodyId m_id; // 0x60
+    hknpBodyId m_nextAttachedBodyId; // 0x64
+    hknpMotionId m_motionId; // 0x68
+    unsigned int m_broadPhaseId; // 0x6c
+    hknpMaterialId m_materialId; // 0x70
+    hknpBodyQualityId m_qualityId; // 0x72
+    unsigned char m_timAngle; // 0x73
+    unsigned short m_maxTimDistance; // 0x74
+    unsigned short m_maxContactDistance; // 0x76
+    unsigned int m_indexIntoActiveListOrDeactivatedIslandId; // 0x78
+    unsigned char pad_007c[20]; // to 144 bytes
+};
+
+struct hknpBodyIdPair
+{
+    hknpBodyId m_bodyA; // 0x0
+    hknpBodyId m_bodyB; // 0x4
+};
+
+struct CacheInfo
+{
+    int m_linkIndex; // 0x0
+    hknpBodyIdPair m_bodyPair; // 0x4
+    const void* m_data; // 0x10
+};
+
+struct hknpCollisionCacheType
+{
+    enum Enum {};
+};
+
+struct hknpCollisionCache
+{
+    hknpBodyId m_bodyA; // 0x0
+    hknpBodyId m_bodyB; // 0x4
+    hkEnum<hknpCollisionCacheType::Enum, unsigned char> m_type; // 0x8
+    unsigned char m_sizeDiv16; // 0x9
+    unsigned char m_scratch[2]; // 0xa
+    unsigned short m_linearTim; // 0xc
+    hkFlags<void, unsigned short> m_qualityFlagsOrTriggerFlags; // 0xe
+    int getSizeInBytes() const { return m_sizeDiv16 << 4; }
+};
+
+namespace hkBlockStreamBase {
+struct Block;
+class Reader
+{
+public:
+    const void* access()
+    {
+        return (const void*)m_currentByteLocation;
+    }
+protected:
+    const void* advanceAndAccessNext(int thisElemSize)
+    {
+        m_numElementsToReadInThisBlock = m_numElementsToReadInThisBlock - 1;
+        if (m_numElementsToReadInThisBlock > 0)
+        {
+            const char* nextLocation = m_currentByteLocation + thisElemSize;
+            m_currentByteLocation = nextLocation;
+            return (const void*)nextLocation;
+        }
+        else
+        {
+            return advanceToNewBlock();
+        }
+    }
+    const void* advanceToNewBlock();
+    const Block* m_currentBlock;
+    const char* m_currentByteLocation;
+    int m_numElementsToReadInOtherBlocks;
+    int m_numElementsToReadInThisBlock;
+};
+}
+
+template<class T>
+class hkBlockStream
+{
+public:
+    class Reader : public hkBlockStreamBase::Reader
+    {
+    public:
+        const T* access() { return (const T*)hkBlockStreamBase::Reader::access(); }
+        const T* advanceAndAccessNext(const T* data) { return (const T*)hkBlockStreamBase::Reader::advanceAndAccessNext(data->getSizeInBytes()); }
+    };
+};
+
+class hknpThreadSafetyCheck
+{
+public:
+    void acquireReadAccess();
+    void releaseReadAccess();
+};
+
+class hknpWorld;
+
+class hknpBodyManager
+{
+public:
+    hknpWorld* m_world; // 0x0
+    hknpMotionManager* m_motionManager; // 0x8
+    hkArray<hknpBody, hkContainerHeapAllocator> m_bodies; // 0x10
+};
+
+class hknpWorld
+{
+public:
+    unsigned char pad_0000[16];
+    hknpBodyManager m_bodyManager; // 0x10
+    unsigned char pad_0030[0x660];
+    hknpThreadSafetyCheck m_threadSafetyCheck; // 0x690
+};
+
+class hknpSimulationThreadContext
+{
+public:
+    hkPadSpu<hknpWorld*> m_world; // 0x0
+};
+
+struct hkl_ReadCheck
+{
+    hknpThreadSafetyCheck* m_check;
+    hkl_ReadCheck(hknpThreadSafetyCheck* check) : m_check(check) { m_check->acquireReadAccess(); }
+    ~hkl_ReadCheck() { m_check->releaseReadAccess(); }
+};
+
+inline const hknpBody& hkl_getBody(hknpWorld* world, hknpBodyId bodyId)
+{
+    hkl_ReadCheck check(&world->m_threadSafetyCheck);
+    return world->m_bodyManager.m_bodies[(int)bodyId.value()];
+}
+
+void hknpCacheSorter_putCacheInfosIntoArrayForSorting(const hknpSimulationThreadContext& tl, hkArray<CacheInfo, hkContainerHeapAllocator>& cacheInfos, hkBlockStream<hknpCollisionCache>::Reader& reader)
+{
+    const hknpCollisionCache* cache = reader.access();
+    while (cache)
+    {
+        CacheInfo& cacheInfo = *cacheInfos.expandByUnchecked(1);
+        hknpBodyId bodyIdA = cache->m_bodyA;
+        hknpBodyId bodyIdB = cache->m_bodyB;
+        cacheInfo.m_bodyPair.m_bodyA = bodyIdA;
+        cacheInfo.m_bodyPair.m_bodyB = bodyIdB;
+        cacheInfo.m_data = cache;
+
+        const hknpBody& bodyA = hkl_getBody(tl.m_world, bodyIdA);
+        const hknpBody& bodyB = hkl_getBody(tl.m_world, bodyIdB);
+
+        if (0 == (bodyA.m_flags.get() & 9))
+            cacheInfo.m_linkIndex = (int)bodyA.m_indexIntoActiveListOrDeactivatedIslandId;
+        else
+            cacheInfo.m_linkIndex = (int)bodyB.m_indexIntoActiveListOrDeactivatedIslandId;
+
+        cache = reader.advanceAndAccessNext(cache);
+    }
+}
+}   // namespace ns_hknpCacheSorter_putCacheInfosIntoArrayForSorting
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1418ee2c0
 namespace ns_hkAllocateStack_CacheInfo {
@@ -89,13 +982,13 @@ struct Less
 };
 
 // The engine's recursive sorter, called by its original address.
-extern void hkAlgorithm_quickSortRecursive_CacheInfo_int_int_CacheInfo_CompareBodyIds(CacheInfo* pArr, int lo, int hi, Less cmpLess);
+extern void hkAlgorithm_quickSortRecursive_CacheInfo(CacheInfo* pArr, int lo, int hi, Less cmpLess);
 
 // Sorts the array through the recursive sorter.
 void hkAlgorithm_quickSort_CacheInfo_A0x00f55e97_CacheInfo_CompareBodyIds(CacheInfo* pArr, int iSize, Less cmpLess)
 {
     if (iSize > 1)
-        hkAlgorithm_quickSortRecursive_CacheInfo_int_int_CacheInfo_CompareBodyIds(pArr, 0, iSize - 1, cmpLess);
+        hkAlgorithm_quickSortRecursive_CacheInfo(pArr, 0, iSize - 1, cmpLess);
 }
 }   // namespace ns_hkAlgorithm_quickSort_CacheInfo_A0x00f55e97_CacheInfo_CompareBodyIds
 
@@ -124,7 +1017,7 @@ void hkAlgorithm_quickSort_CacheInfo_hkAlgorithm_less_CacheInfo(CacheInfo *pArr,
 }   // namespace ns_hkAlgorithm_quickSort_CacheInfo_hkAlgorithm_less_CacheInfo
 
 // @f4 0x1418ee3e0
-namespace ns_hkAlgorithm_quickSortRecursive_CacheInfo_int_int_CacheInfo_CompareBodyIds {
+namespace ns_hkAlgorithm_quickSortRecursive_CacheInfo {
 struct hknpBodyId
 {
 	unsigned int m_value;
@@ -154,7 +1047,7 @@ struct CompareBodyIds
 };
 
 // src: PC_PDB_2019 0x1418ee3e0
-void hkAlgorithm_quickSortRecursive_CacheInfo_int_int_CacheInfo_CompareBodyIds(CacheInfo* pArr, int d, int h, CompareBodyIds cmpLess)
+void hkAlgorithm_quickSortRecursive_CacheInfo(CacheInfo* pArr, int d, int h, CompareBodyIds cmpLess)
 {
 	int i, j;
 	__declspec(align(16)) CacheInfo str;
@@ -186,7 +1079,7 @@ begin:
 
 	if (d < i)
 	{
-		hkAlgorithm_quickSortRecursive_CacheInfo_int_int_CacheInfo_CompareBodyIds(pArr, d, i, cmpLess);
+		hkAlgorithm_quickSortRecursive_CacheInfo(pArr, d, i, cmpLess);
 	}
 
 	if (j < h)
@@ -195,7 +1088,7 @@ begin:
 		goto begin;
 	}
 }
-}   // namespace ns_hkAlgorithm_quickSortRecursive_CacheInfo_int_int_CacheInfo_CompareBodyIds
+}   // namespace ns_hkAlgorithm_quickSortRecursive_CacheInfo
 
 // @f4 0x1418ee560
 #pragma push_macro("HK_ALIGN16")
@@ -535,7 +1428,7 @@ public:
 };
 
 template <class T>
-void hkDeallocateStack1418ee900(T* p, int n)
+void LocalHkDeallocateStack(T* p, int n)
 {
     MemRouter::getInstance().stack().fastBlockFree(p, (n * (int)sizeof(T) + 127) & ~127);
 }
@@ -560,12 +1453,12 @@ struct Element
 
 // src: Havok (hkArrayBase<T> / hkArray<T, hkContainerHeapAllocator>)
 template <class T>
-class hkArray1418ee900
+class LocalHkArray
 {
 public:
     enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
 
-    ~hkArray1418ee900() { _clearAndDeallocate(hkContainerHeapAllocator_s_alloc); }
+    ~LocalHkArray() { _clearAndDeallocate(hkContainerHeapAllocator_s_alloc); }
 
     int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
     void clear() { m_size = 0; }
@@ -586,21 +1479,21 @@ public:
 
 // src: Havok (hkLocalArray<T>: an hkArray whose first buffer comes from the thread's LIFO allocator)
 template <class T>
-class hkLocalArray1418ee900 : public hkArray1418ee900<T>
+class LocalHkLocalArray : public LocalHkArray<T>
 {
 public:
-    ~hkLocalArray1418ee900()
+    ~LocalHkLocalArray()
     {
         if (m_localMemory == this->m_data)
             this->m_size = 0;
-        hkDeallocateStack1418ee900(m_localMemory, m_initialCapacity);
+        LocalHkDeallocateStack(m_localMemory, m_initialCapacity);
     }
 
     T* m_localMemory;          // 10
     int m_initialCapacity;     // 18
 };
 
-template class hkLocalArray1418ee900<Element>;
+template class LocalHkLocalArray<Element>;
 }   // namespace ns_hkLocalArray_CacheInfo_dtor
 
 // @f4 0x1418ee9c0
@@ -721,15 +1614,15 @@ template struct hkArray<Elem>;
 
 // @f4 0x1418eec40
 namespace ns_hkBlockStreamBase_Range_setEndPointExclusive {
-struct Data_1418eec40 {
+struct Data {
     uint8_t unk00[0x10];
     int32_t value10;
 };
 
-void hkBlockStreamBase_Writer_allocateAndAccessNewBlock(Data_1418eec40* data);
-void hkBlockStreamBase_Range_setEndPoint(void* object, Data_1418eec40* data);
+void hkBlockStreamBase_Writer_allocateAndAccessNewBlock(Data* data);
+void hkBlockStreamBase_Range_setEndPoint(void* object, Data* data);
 
-void hkBlockStreamBase_Range_setEndPointExclusive(void* object, Data_1418eec40* data)
+void hkBlockStreamBase_Range_setEndPointExclusive(void* object, Data* data)
 {
     if (data->value10 != 0) {
         data->value10 = 0xfe0;
@@ -741,7 +1634,7 @@ void hkBlockStreamBase_Range_setEndPointExclusive(void* object, Data_1418eec40* 
 
 // @f4 0x1418eec80
 namespace ns_hkBlockStreamBase_Range_setStartPointExclusive {
-struct Data_1418eec40;
+struct Data;
 
 struct Source {
     void* unk00;
@@ -756,14 +1649,14 @@ struct Result {
     uint16_t unk0a;
     int32_t unk0c;
 };
-void hkBlockStreamBase_Writer_allocateAndAccessNewBlock(Data_1418eec40*);
+void hkBlockStreamBase_Writer_allocateAndAccessNewBlock(Data*);
 
 void hkBlockStreamBase_Range_setStartPointExclusive(Result* result, Source* source)
 {
     if (source->unk10 != 0)
     {
         source->unk10 = 0xfe0;
-        hkBlockStreamBase_Writer_allocateAndAccessNewBlock((Data_1418eec40*)source);
+        hkBlockStreamBase_Writer_allocateAndAccessNewBlock((Data*)source);
     }
 
     int32_t offset = *(int32_t*)((uint8_t*)*(void**)source + 8);

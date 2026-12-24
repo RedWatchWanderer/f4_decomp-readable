@@ -16,7 +16,7 @@ struct AutoScrapBuffer
 
 extern "C"
 {
-	void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(AutoScrapBuffer* buffer, size_t size, size_t alignment);
+	void MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer* buffer, size_t size, size_t alignment);
 	void MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer* buffer);
 	void WildCard_MakeString(char* dst, const char* src, size_t count, unsigned int flags);
 	int WildCard_RecMatch(const char* first, const char* second, unsigned int flags);
@@ -29,7 +29,7 @@ namespace WildCard
 		bool matched = false;
 		size_t patternLength = strlen(apPattern) + 1;
 		AutoScrapBuffer buffer;
-		MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&buffer, patternLength, 8);
+		MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, patternLength, 8);
 		char* accumulated = buffer.pPtr;
 		*accumulated = 0;
 		unsigned int accumulatedLength = 0;
@@ -45,7 +45,7 @@ namespace WildCard
 				size_t stringLength = strlen(apString) + 1;
 				size_t bufferLength = strlen(accumulated) + 1;
 				AutoScrapBuffer combined;
-				MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&combined, stringLength + bufferLength, 8);
+				MemoryManager_AutoScrapBuffer_ctor_uint64(&combined, stringLength + bufferLength, 8);
 				char* first = combined.pPtr;
 				char* second = first + stringLength;
 				WildCard_MakeString(first, apString, stringLength, aFlags);
@@ -66,7 +66,7 @@ namespace WildCard
 					size_t stringLength = strlen(apString) + 1;
 					size_t bufferLength = strlen(accumulated) + 1;
 					AutoScrapBuffer combined;
-					MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&combined, stringLength + bufferLength, 8);
+					MemoryManager_AutoScrapBuffer_ctor_uint64(&combined, stringLength + bufferLength, 8);
 					char* first = combined.pPtr;
 					char* second = first + stringLength;
 					WildCard_MakeString(first, apString, stringLength, aFlags);

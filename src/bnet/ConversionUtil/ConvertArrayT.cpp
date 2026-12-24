@@ -7,7 +7,7 @@
 #include <xutility>
 
 // @f4 0x142692850
-namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_2 {
+namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_CMS_Message_5_2 {
 namespace std {
 // src: MSVC 2012 runtime
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char*);
@@ -54,12 +54,12 @@ public:
     __forceinline void reserve(size_t auiCount)
     {
         if (auiCount > capacity()) {
-            std_vector_reserve_25(auiCount);
+            std_vector_reserve_CMS(auiCount);
         }
     }
 
     // Moves to the heap (when needed) and reserves the count.
-    void std_vector_reserve_25(size_t auiCount);
+    void std_vector_reserve_CMS(size_t auiCount);
     // Appends a default element.
     void emplace_back();
     // The last element (LastSlotAddress).
@@ -189,13 +189,13 @@ template <size_t Capacity>
 class TextBuffer {
 public:
     // Appends text (FixedString::Append).
-    void bnet_impl_detail_FixedString_Append_14(const char* apText, size_t auiLength);
+    void bnet_impl_detail_FixedString_Append_char_512_0_uint64(const char* apText, size_t auiLength);
 
     TextBuffer& operator=(const char* apText)
     {
         m_uiSize = 0;
         m_acBuffer[0] = 0;
-        bnet_impl_detail_FixedString_Append_14(apText, bnet_impl_StringUtil_CodePointLength_char(apText));
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(apText, bnet_impl_StringUtil_CodePointLength_char(apText));
         return *this;
     }
 
@@ -250,10 +250,10 @@ struct Unknown_Context {
 };
 
 // "%s: \"%s\" not found in JSON".
-extern const char string_2967[];
+extern const char str_s_s_not_found_in_JSON[];
 
 // Formats into the error text.
-void bnet_impl_detail_FixedString_format_8(Unknown_ErrorText* apText, const char* apFormat, ...);
+void bnet_impl_detail_FixedString_format_512_0(Unknown_ErrorText* apText, const char* apFormat, ...);
 
 typedef bnet::_impl::FixedVector<const bnet::ElementNode*, 5, 1, bnet::_impl::StdAllocator<const bnet::ElementNode*> > ElementNodeArray;
 typedef bnet::_impl::FixedVector<bnet::Unknown_Item, 5, 1, bnet::_impl::StdAllocator<bnet::Unknown_Item> > Unknown_Array;
@@ -262,7 +262,7 @@ typedef bool (*Unknown_Parser)(const bnet::ElementNode* apNode, bnet::Unknown_It
 
 // Parses the named array of the reply with the given element parser; a missing array is an error unless optional.
 // src: reasoned from the code (bnet SDK reply array parser)
-bool bnet_ConversionUtil_ConvertArrayT_operator_call_2(const Unknown_Context& arContext, const char* apName, Unknown_Parser apParse,
+bool bnet_ConversionUtil_ConvertArrayT_operator_call_CMS_Message_5_2(const Unknown_Context& arContext, const char* apName, Unknown_Parser apParse,
     Unknown_Array& arItems, bool abOptional)
 {
     ElementNodeArray kNodes;
@@ -275,16 +275,16 @@ bool bnet_ConversionUtil_ConvertArrayT_operator_call_2(const Unknown_Context& ar
             }
         }
     } else if (!abOptional) {
-        bnet_impl_detail_FixedString_format_8(arContext.pErrorText, string_2967, arContext.pName, apName);
+        bnet_impl_detail_FixedString_format_512_0(arContext.pErrorText, str_s_s_not_found_in_JSON, arContext.pName, apName);
         *arContext.pError = static_cast<bnet::BNetError>(0x0002000000000005ull);
         return false;
     }
     return true;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_2
+}   // namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_CMS_Message_5_2
 
 // @f4 0x1426c87e0
-namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_4 {
+namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_int_8 {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);   // bnet allocation hook
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);     // bnet free hook
 
@@ -447,9 +447,9 @@ typedef void (*IntFn)(const bnet::ElementNode* apNode, int* apValue, uint64_t* a
 
 int* bnet_impl_FixedVector_int_8_1_bnet_impl_StdAllocator_int_emplace_back(bnet::IntVector* apArray);   // appends a zero item, returns it
 int* bnet_impl_FixedVector_int_8_1_bnet_impl_StdAllocator_int_back(bnet::IntVector* apArray);   // last item
-void* bnet_impl_detail_FixedString_format_8(void* apLog, const char* apFormat, ...);   // formatted log line
+void* bnet_impl_detail_FixedString_format_512_0(void* apLog, const char* apFormat, ...);   // formatted log line
 
-bool bnet_ConversionUtil_ConvertArrayT_operator_call_4(ParseContext* apCtx, const char* apName, IntFn apFn, bnet::IntVector* apArray, bool abQuiet)
+bool bnet_ConversionUtil_ConvertArrayT_operator_call_int_8(ParseContext* apCtx, const char* apName, IntFn apFn, bnet::IntVector* apArray, bool abQuiet)
 {
     bnet::ElementNodeVector kNodes;
     if (apCtx->pNode->GetElementNodeArray(apName, kNodes) == bnet::ElementNode::kOk)
@@ -470,20 +470,20 @@ bool bnet_ConversionUtil_ConvertArrayT_operator_call_4(ParseContext* apCtx, cons
 
     if (!abQuiet)
     {
-        bnet_impl_detail_FixedString_format_8(apCtx->pLog, "%s: \"%s\" not found in JSON", apCtx->pName, apName);
+        bnet_impl_detail_FixedString_format_512_0(apCtx->pLog, "%s: \"%s\" not found in JSON", apCtx->pName, apName);
         *apCtx->pErrorOut = 0x2000000000005ull;
         return false;
     }
     return true;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_4
+}   // namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_int_8
 
 // @f4 0x1426ce1b0
-namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_6 {
+namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_Entitlements_Mapping_bool {
 extern void* (__cdecl* bnet_impl_Memory_s_allocator)(uint64_t);
 extern void (__cdecl* bnet_impl_detail_ToValue_ctor_helper)(void*);
 
-void std_Uninit_move_10(const void* apFirst, const void* apLast, void* apDest);
+void std_Uninit_move_ElementNode(const void* apFirst, const void* apLast, void* apDest);
 
 namespace std { __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char*); }
 
@@ -540,7 +540,7 @@ namespace bnet
             void Reallocate(uint64_t auiCount)
             {
                 T* pNew = (T*)bnet_impl_Memory_s_allocator(auiCount * sizeof(T));
-                std_Uninit_move_10(pFirst, pLast, pNew);
+                std_Uninit_move_ElementNode(pFirst, pLast, pNew);
                 uint64_t uiOld = pLast - pFirst;
                 if (pFirst)
                     bnet_impl_detail_ToValue_ctor_helper(pFirst);
@@ -682,25 +682,25 @@ struct RecordArray
 
 typedef void (*RecordFn)(const bnet::ElementNode* apNode, uint64_t* apRecord, uint64_t* apErrorOut, void* apLog);
 
-void std_vector_reserve_40(RecordArray* apArray, uint64_t auiCount);
-void bnet_impl_FixedVector_emplace_back_2(RecordArray* apArray);
-void bnet_impl_detail_FixedString_format_8(void* apLog, const char* apFormat, const char* apA, const char* apB);
+void std_vector_reserve_Entitlements(RecordArray* apArray, uint64_t auiCount);
+void bnet_impl_FixedVector_emplace_back_Entitlements(RecordArray* apArray);
+void bnet_impl_detail_FixedString_format_512_0(void* apLog, const char* apFormat, const char* apA, const char* apB);
 uint64_t LastSlotAddressStride730(const uint64_t* apFirst);
 
-bool bnet_ConversionUtil_ConvertArrayT_operator_call_6(ParseContext* apCtx, const char* apName, RecordFn apFn, RecordArray* apArray, bool abQuiet)
+bool bnet_ConversionUtil_ConvertArrayT_operator_call_Entitlements_Mapping_bool(ParseContext* apCtx, const char* apName, RecordFn apFn, RecordArray* apArray, bool abQuiet)
 {
     bnet::ElementNodeVector kNodes;
     if (apCtx->pNode->GetElementNodeArray(apName, kNodes) == bnet::ElementNode::kOk)
     {
         uint64_t uiCapacity = (apArray->pBegin != apArray->pEnd) ? (uint64_t)((apArray->pCapacityEnd - apArray->pBegin) / 0x730) : 1;
         if (kNodes.uiSize > uiCapacity)
-            std_vector_reserve_40(apArray, kNodes.uiSize);
+            std_vector_reserve_Entitlements(apArray, kNodes.uiSize);
 
         const bnet::ElementNode** ppIt = kNodes.begin();
         const bnet::ElementNode** ppEnd = kNodes.end();
         for (; ppIt != ppEnd; ++ppIt)
         {
-            bnet_impl_FixedVector_emplace_back_2(apArray);
+            bnet_impl_FixedVector_emplace_back_Entitlements(apArray);
             apFn(*ppIt, (uint64_t*)LastSlotAddressStride730((const uint64_t*)apArray), apCtx->pErrorOut, apCtx->pLog);
             if (*apCtx->pErrorOut != 0)
                 return false;
@@ -710,16 +710,16 @@ bool bnet_ConversionUtil_ConvertArrayT_operator_call_6(ParseContext* apCtx, cons
 
     if (!abQuiet)
     {
-        bnet_impl_detail_FixedString_format_8(apCtx->pLog, "%s: \"%s\" not found in JSON", apCtx->pName, apName);
+        bnet_impl_detail_FixedString_format_512_0(apCtx->pLog, "%s: \"%s\" not found in JSON", apCtx->pName, apName);
         *apCtx->pErrorOut = 0x2000000000005ull;
         return false;
     }
     return true;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_6
+}   // namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_Entitlements_Mapping_bool
 
 // @f4 0x1426d0740
-namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_8 {
+namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_AssociatedMedia {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);   // bnet free hook
 
 namespace bnet {
@@ -787,10 +787,10 @@ struct Element
 
 typedef bnet::_impl::FixedVector<Element, 1, 1, bnet::_impl::StdAllocator<Element> > ElementArray;
 
-void std_vector_reserve_44(ElementArray* apArray, size_t auiCount);       // heap vector reserve
-void bnet_impl_FixedVector_emplace_back_3(ElementArray* apArray);                        // emplace_back
-Element* bnet_impl_FixedVector_back_8(ElementArray* apArray);          // back
-void bnet_impl_detail_FixedString_format_8(void* apLogger, const char* apFormat, ...);
+void std_vector_reserve_AssociatedMedia(ElementArray* apArray, size_t auiCount);       // heap vector reserve
+void bnet_impl_FixedVector_emplace_back_AssociatedMedia(ElementArray* apArray);                        // emplace_back
+Element* bnet_impl_FixedVector_back_AssociatedMedia(ElementArray* apArray);          // back
+void bnet_impl_detail_FixedString_format_512_0(void* apLogger, const char* apFormat, ...);
 
 // Parse state handed to every element reader.
 struct JsonContext
@@ -803,39 +803,39 @@ struct JsonContext
 
 typedef void (*ElementReader)(const bnet::ElementNode* apNode, Element* apOut, uint64_t* apError, void* apLogger);
 
-bool bnet_ConversionUtil_ConvertArrayT_operator_call_8(JsonContext* apContext, const char* apName, ElementReader apReader, ElementArray* apOut, bool abOptional)
+bool bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_AssociatedMedia(JsonContext* apContext, const char* apName, ElementReader apReader, ElementArray* apOut, bool abOptional)
 {
     NodeArray nodes;
     if (apContext->pNode->GetElementNodeArray(apName, nodes) == bnet::ElementNode::kErrorNone)
     {
         size_t uiCount = nodes.size();
         if (uiCount > apOut->capacity())
-            std_vector_reserve_44(apOut, uiCount);
+            std_vector_reserve_AssociatedMedia(apOut, uiCount);
 
         for (const bnet::ElementNode** it = nodes.begin(), **itEnd = nodes.end(); it != itEnd; ++it)
         {
-            bnet_impl_FixedVector_emplace_back_3(apOut);
-            apReader(*it, bnet_impl_FixedVector_back_8(apOut), apContext->pError, apContext->pLogger);
+            bnet_impl_FixedVector_emplace_back_AssociatedMedia(apOut);
+            apReader(*it, bnet_impl_FixedVector_back_AssociatedMedia(apOut), apContext->pError, apContext->pLogger);
             if (*apContext->pError != 0)
                 return false;
         }
     }
     else if (!abOptional)
     {
-        bnet_impl_detail_FixedString_format_8(apContext->pLogger, "%s: \"%s\" not found in JSON", apContext->pTypeName, apName);
+        bnet_impl_detail_FixedString_format_512_0(apContext->pLogger, "%s: \"%s\" not found in JSON", apContext->pTypeName, apName);
         *apContext->pError = 0x2000000000005ULL;
         return false;
     }
     return true;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_8
+}   // namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_AssociatedMedia
 
 // @f4 0x1426d08d0
-namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_10 {
+namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_Fulfillment_Item {
 extern void* (__cdecl* bnet_impl_Memory_s_allocator)(uint64_t);
 extern void (__cdecl* bnet_impl_detail_ToValue_ctor_helper)(void*);
 
-void std_Uninit_move_10(const void* apFirst, const void* apLast, void* apDest);
+void std_Uninit_move_ElementNode(const void* apFirst, const void* apLast, void* apDest);
 
 namespace bnet
 {
@@ -890,7 +890,7 @@ namespace bnet
             void Reallocate(uint64_t auiCount)
             {
                 T* pNew = (T*)bnet_impl_Memory_s_allocator(auiCount * sizeof(T));
-                std_Uninit_move_10(pFirst, pLast, pNew);
+                std_Uninit_move_ElementNode(pFirst, pLast, pNew);
                 uint64_t uiOld = pLast - pFirst;
                 if (pFirst)
                     bnet_impl_detail_ToValue_ctor_helper(pFirst);
@@ -1033,25 +1033,25 @@ struct RecordArray
 
 typedef void (*RecordFn)(const bnet::ElementNode* apNode, uint64_t* apRecord, uint64_t* apErrorOut, void* apLog);
 
-void std_vector_reserve_46(RecordArray* apArray, uint64_t auiCount);
-void bnet_impl_FixedVector_emplace_back_4(RecordArray* apArray);
-void bnet_impl_detail_FixedString_format_8(void* apLog, const char* apFormat, const char* apA, const char* apB);
+void std_vector_reserve_Fulfillment(RecordArray* apArray, uint64_t auiCount);
+void bnet_impl_FixedVector_emplace_back_Fulfillment(RecordArray* apArray);
+void bnet_impl_detail_FixedString_format_512_0(void* apLog, const char* apFormat, const char* apA, const char* apB);
 uint64_t LastSlotAddressStride298(const uint64_t* apFirst);
 
-bool bnet_ConversionUtil_ConvertArrayT_operator_call_10(ParseContext* apCtx, const char* apName, RecordFn apFn, RecordArray* apArray, bool abQuiet)
+bool bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_Fulfillment_Item(ParseContext* apCtx, const char* apName, RecordFn apFn, RecordArray* apArray, bool abQuiet)
 {
     bnet::ElementNodeVector kNodes;
     if (apCtx->pNode->GetElementNodeArray(apName, kNodes) == bnet::ElementNode::kOk)
     {
         uint64_t uiCapacity = (apArray->pBegin != apArray->pEnd) ? (uint64_t)((apArray->pCapacityEnd - apArray->pBegin) / 0x298) : 1;
         if (kNodes.uiSize > uiCapacity)
-            std_vector_reserve_46(apArray, kNodes.uiSize);
+            std_vector_reserve_Fulfillment(apArray, kNodes.uiSize);
 
         const bnet::ElementNode** ppIt = kNodes.begin();
         const bnet::ElementNode** ppEnd = kNodes.end();
         for (; ppIt != ppEnd; ++ppIt)
         {
-            bnet_impl_FixedVector_emplace_back_4(apArray);
+            bnet_impl_FixedVector_emplace_back_Fulfillment(apArray);
             apFn(*ppIt, (uint64_t*)LastSlotAddressStride298((const uint64_t*)apArray), apCtx->pErrorOut, apCtx->pLog);
             if (*apCtx->pErrorOut != 0)
                 return false;
@@ -1061,20 +1061,20 @@ bool bnet_ConversionUtil_ConvertArrayT_operator_call_10(ParseContext* apCtx, con
 
     if (!abQuiet)
     {
-        bnet_impl_detail_FixedString_format_8(apCtx->pLog, "%s: \"%s\" not found in JSON", apCtx->pName, apName);
+        bnet_impl_detail_FixedString_format_512_0(apCtx->pLog, "%s: \"%s\" not found in JSON", apCtx->pName, apName);
         *apCtx->pErrorOut = 0x2000000000005ull;
         return false;
     }
     return true;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_10
+}   // namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_Fulfillment_Item
 
 // @f4 0x1426d0a60
-namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_12 {
+namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_Price_8_bool {
 extern void* (__cdecl* bnet_impl_Memory_s_allocator)(uint64_t);
 extern void (__cdecl* bnet_impl_detail_ToValue_ctor_helper)(void*);
 
-void std_Uninit_move_10(const void* apFirst, const void* apLast, void* apDest);
+void std_Uninit_move_ElementNode(const void* apFirst, const void* apLast, void* apDest);
 
 namespace std { __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char*); }
 
@@ -1131,7 +1131,7 @@ namespace bnet
             void Reallocate(uint64_t auiCount)
             {
                 T* pNew = (T*)bnet_impl_Memory_s_allocator(auiCount * sizeof(T));
-                std_Uninit_move_10(pFirst, pLast, pNew);
+                std_Uninit_move_ElementNode(pFirst, pLast, pNew);
                 uint64_t uiOld = pLast - pFirst;
                 if (pFirst)
                     bnet_impl_detail_ToValue_ctor_helper(pFirst);
@@ -1274,25 +1274,25 @@ struct RecordArray
 
 typedef void (*RecordFn)(const bnet::ElementNode* apNode, uint64_t* apRecord, uint64_t* apErrorOut, void* apLog);
 
-void std_vector_reserve_34(RecordArray* apArray, uint64_t auiCount);
-void bnet_impl_FixedVector_emplace_back_5(RecordArray* apArray);
-void bnet_impl_detail_FixedString_format_8(void* apLog, const char* apFormat, const char* apA, const char* apB);
+void std_vector_reserve_Price(RecordArray* apArray, uint64_t auiCount);
+void bnet_impl_FixedVector_emplace_back_Price(RecordArray* apArray);
+void bnet_impl_detail_FixedString_format_512_0(void* apLog, const char* apFormat, const char* apA, const char* apB);
 uint64_t LastSlotAddressStride710(const uint64_t* apFirst);
 
-bool bnet_ConversionUtil_ConvertArrayT_operator_call_12(ParseContext* apCtx, const char* apName, RecordFn apFn, RecordArray* apArray, bool abQuiet)
+bool bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_Price_8_bool(ParseContext* apCtx, const char* apName, RecordFn apFn, RecordArray* apArray, bool abQuiet)
 {
     bnet::ElementNodeVector kNodes;
     if (apCtx->pNode->GetElementNodeArray(apName, kNodes) == bnet::ElementNode::kOk)
     {
         uint64_t uiCapacity = (apArray->pBegin != apArray->pEnd) ? (uint64_t)((apArray->pCapacityEnd - apArray->pBegin) / 0x710) : 8;
         if (kNodes.uiSize > uiCapacity)
-            std_vector_reserve_34(apArray, kNodes.uiSize);
+            std_vector_reserve_Price(apArray, kNodes.uiSize);
 
         const bnet::ElementNode** ppIt = kNodes.begin();
         const bnet::ElementNode** ppEnd = kNodes.end();
         for (; ppIt != ppEnd; ++ppIt)
         {
-            bnet_impl_FixedVector_emplace_back_5(apArray);
+            bnet_impl_FixedVector_emplace_back_Price(apArray);
             apFn(*ppIt, (uint64_t*)LastSlotAddressStride710((const uint64_t*)apArray), apCtx->pErrorOut, apCtx->pLog);
             if (*apCtx->pErrorOut != 0)
                 return false;
@@ -1302,10 +1302,10 @@ bool bnet_ConversionUtil_ConvertArrayT_operator_call_12(ParseContext* apCtx, con
 
     if (!abQuiet)
     {
-        bnet_impl_detail_FixedString_format_8(apCtx->pLog, "%s: \"%s\" not found in JSON", apCtx->pName, apName);
+        bnet_impl_detail_FixedString_format_512_0(apCtx->pLog, "%s: \"%s\" not found in JSON", apCtx->pName, apName);
         *apCtx->pErrorOut = 0x2000000000005ull;
         return false;
     }
     return true;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_12
+}   // namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_Price_8_bool

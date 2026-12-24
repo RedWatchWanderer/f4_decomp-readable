@@ -11,13 +11,13 @@ SettingT<GameSettingCollection> fVATSAPCostStimpak("fVATSAPCostStimpak", 20.0f);
 
 // @f4 0x142a8c910
 namespace ns_init_fVATSAPCostWeaponThrown {
-extern __declspec(thread) uint32_t etMemContextS_2;   // the thread's memory-context id
+extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory-context id
 
 // Sets the thread's memory context for its lifetime and restores the previous one.
 struct MemoryContextScope
 {
-	explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-	~MemoryContextScope() { etMemContextS_2 = saved; }
+	explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+	~MemoryContextScope() { etMemContextS = saved; }
 	uint32_t saved;
 };
 
@@ -30,18 +30,18 @@ public:
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;   // the singleton
-extern unsigned char fVATSAPCostWeaponThrown_2[];         // the setting object
+extern unsigned char fVATSAPCostWeaponThrown[];         // the setting object
 void SettingT_GameSettingCollection_InitCollection();                          // creates the singleton on first use
 void DestroyGameSetting_fVATSAPCostWeaponThrown();
 int atexit_atonexit(void (*function)());         // atexit
 
-// src: STRING "fVATSAPCostWeaponThrown" (the key of the setting at fVATSAPCostWeaponThrown_2)
+// src: STRING "fVATSAPCostWeaponThrown" (the key of the setting at fVATSAPCostWeaponThrown)
 void InitGameSetting_fVATSAPCostWeaponThrown()
 {
 	{
 		MemoryContextScope scope(0x63);
 		SettingT_GameSettingCollection_InitCollection();
-		SettingT_GameSettingCollection_pCollection->Add(fVATSAPCostWeaponThrown_2);
+		SettingT_GameSettingCollection_pCollection->Add(fVATSAPCostWeaponThrown);
 	}
 	atexit_atonexit(DestroyGameSetting_fVATSAPCostWeaponThrown);
 }

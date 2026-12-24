@@ -189,8 +189,8 @@ namespace BSContainer
     enum ForEachResult : int { Stop, Continue }; // src: reasoned name
 }
 
-void Actor_InitPackageLocations_bool(Actor* actor, bool forceInit) throw(); // Q14: Package initialization runs without unwinding.
-void Actor_InitPackageLocations_Actor(Actor* actor, bool forceInit, ClosePointRequestPtr* request) throw(); // Q14: Package initialization runs without unwinding.
+void Actor_InitPackageLocations(Actor* actor, bool forceInit) throw(); // Q14: Package initialization runs without unwinding.
+void Actor_InitPackageLocations_BSTSmartPointer(Actor* actor, bool forceInit, ClosePointRequestPtr* request) throw(); // Q14: Package initialization runs without unwinding.
 void* AllocateDefaultAlignedBytes(size_t size) throw(); // Q14: Allocation failure returns null. // src: PC_PDB_2019
 BSActorPathingMessageQueue* BSActorPathingMessageQueue_ctor(void* storage) throw(); // Q14: The queue constructor runs without unwinding.
 
@@ -243,12 +243,12 @@ BSContainer::ForEachResult InitializeActorPackageLocation(
             }
             else if (TES_bLoadingMenuOpen || pPlayer->IsSleepingorResting())
             {
-                Actor_InitPackageLocations_bool(actor, false);
+                Actor_InitPackageLocations(actor, false);
             }
             else
             {
                 ClosePointRequestPtr sptr;
-                Actor_InitPackageLocations_Actor(actor, false, &sptr);
+                Actor_InitPackageLocations_BSTSmartPointer(actor, false, &sptr);
                 if (sptr)
                 {
                     PackageLocationsAwaitingPaths data;

@@ -1,17 +1,21 @@
 // Functions of game/audio/TESAudio in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
+#include "BSScrapArray.h"
+#include "MemoryManager.h"
 #include <cstdint>
 #include "BSTEventSink.h"
-#include "MemoryManager.h"
 #include "Setting.h"
 #include "TESForm.h"
 #include <new>
-#include "BSScrapArray.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include <type_traits>
@@ -19,14 +23,14 @@
 
 // @f4 0x140c8be90
 namespace ns_TESAudio_InitSDM {
-extern __declspec(thread) unsigned etMemContextS_2;struct Tag{unsigned old;Tag(unsigned n):old(etMemContextS_2){etMemContextS_2=n;}~Tag(){etMemContextS_2=old;}};
-struct Events{void BSTEventSource_BGSActorCellEvent_RegisterSink(void*);};extern Events* pPlayerEventSource_2;extern char CellSpaceListener_2[];
+extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned n):old(etMemContextS){etMemContextS=n;}~Tag(){etMemContextS=old;}};
+struct Events{void BSTEventSource_BGSActorCellEvent_RegisterSink(void*);};extern Events* pPlayerEventSource;extern char CellSpaceListener[];
 struct Audio{void BSAudioManager_SetAudioThreadSleepTime(unsigned);};Audio* BSAudioManager_QInstance();extern unsigned uAudioThreadSleepTimeGameMode_uValue_str;
-struct Singleton{void** vtable;unsigned long long unk08;unsigned capacity,unk14;unsigned long long local18,local20;BSTArrayBase base;};extern Singleton BSTSingletonSDMOpStaticBuffer_cBuffer_155;extern Singleton* BSTSingletonSDMBase_pinstanceS_77;extern void* TESAudio_ScriptedMusicState_vftable[];void BSTArrayBase_ctor(BSTArrayBase*);
-void BGSSoundDescriptorForm_InitSDM();void MainStatus_RegisterForStageEvents(void*);void BGSSoundCategoryUtils_AddRemoveVolumeChangedSink(void*,bool);extern char InitialLoadListener_2[],CatPrefApplier_2[];
+struct Singleton{void** vtable;unsigned long long unk08;unsigned capacity,unk14;unsigned long long local18,local20;BSTArrayBase base;};extern Singleton BSTSingletonSDMOpStaticBuffer_cBuffer_TESAudio;extern Singleton* BSTSingletonSDMBase_pinstanceS_TESAudio;extern void* TESAudio_ScriptedMusicState_vftable[];void BSTArrayBase_ctor(BSTArrayBase*);
+void BGSSoundDescriptorForm_InitSDM();void MainStatus_RegisterForStageEvents(void*);void BGSSoundCategoryUtils_AddRemoveVolumeChangedSink(void*,bool);extern char InitialLoadListener[],CatPrefApplier[];
 void SettingHandlerMap_InstallSettingHandler(const char*,void(*)());
-extern char fASWeatherFadeOutSecs_2[];void HandleWeatherFadeOutIniChange();
-extern char fASWeatherFadeInSecs_2[];void HandleWeatherFadeInIniChange();
+extern char fASWeatherFadeOutSecs[];void HandleWeatherFadeOutIniChange();
+extern char fASWeatherFadeInSecs[];void HandleWeatherFadeInIniChange();
 extern char TESAudio_VoiceCategoryMgmt_fVoiceCategoryChangeFadeSecs[];void TESAudio_VoiceCategoryMgmt_HandleVoiceCatFadeINI();
 extern char TESAudio_VoiceCategoryMgmt_fDialogueDuckingCooldownSecs[];void TESAudio_VoiceCategoryMgmt_HandleDialogueCtrlrINI();
 extern char TESAudio_VoiceCategoryMgmt_fInterestingDuckingCooldownSecs[];void TESAudio_VoiceCategoryMgmt_HandleInterestingCtrlrINI();
@@ -35,9 +39,9 @@ extern char TESAudio_DuckingMgmt_fNonDialogVoiceDuckingFadeOut[];void TESAudio_D
 extern char TESAudio_DuckingMgmt_fNonDialogVoiceDuckingFadeIn[];void TESAudio_DuckingMgmt_HandleDuckingFadeInIniChange();
 struct Settings{void TESAudio_DuckingMgmt_DuckingAttenSettings_InstallSettingHandlers();};extern Settings TESAudio_DuckingMgmt_DialogueAttenSettings,TESAudio_DuckingMgmt_InterestingAttenSettings,TESAudio_DuckingMgmt_HolotapeAttenSettings,TESAudio_DuckingMgmt_HighlightAttenSettings;
 // src: PC_PDB_2019 0x140c8be90
-void TESAudio_InitSDM(Events* events){pPlayerEventSource_2=events;Tag tag(0x2f);events->BSTEventSource_BGSActorCellEvent_RegisterSink(CellSpaceListener_2);BSAudioManager_QInstance()->BSAudioManager_SetAudioThreadSleepTime(uAudioThreadSleepTimeGameMode_uValue_str);if(!BSTSingletonSDMBase_pinstanceS_77){BSTSingletonSDMBase_pinstanceS_77=&BSTSingletonSDMOpStaticBuffer_cBuffer_155;BSTSingletonSDMOpStaticBuffer_cBuffer_155.capacity=0x80000000;BSTSingletonSDMOpStaticBuffer_cBuffer_155.vtable=TESAudio_ScriptedMusicState_vftable;BSTArrayBase_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_155.base);BSTSingletonSDMBase_pinstanceS_77=&BSTSingletonSDMOpStaticBuffer_cBuffer_155;}BGSSoundDescriptorForm_InitSDM();MainStatus_RegisterForStageEvents(InitialLoadListener_2);BGSSoundCategoryUtils_AddRemoveVolumeChangedSink(CatPrefApplier_2,true);
-SettingHandlerMap_InstallSettingHandler(fASWeatherFadeOutSecs_2,HandleWeatherFadeOutIniChange);
-SettingHandlerMap_InstallSettingHandler(fASWeatherFadeInSecs_2,HandleWeatherFadeInIniChange);
+void TESAudio_InitSDM(Events* events){pPlayerEventSource=events;Tag tag(0x2f);events->BSTEventSource_BGSActorCellEvent_RegisterSink(CellSpaceListener);BSAudioManager_QInstance()->BSAudioManager_SetAudioThreadSleepTime(uAudioThreadSleepTimeGameMode_uValue_str);if(!BSTSingletonSDMBase_pinstanceS_TESAudio){BSTSingletonSDMBase_pinstanceS_TESAudio=&BSTSingletonSDMOpStaticBuffer_cBuffer_TESAudio;BSTSingletonSDMOpStaticBuffer_cBuffer_TESAudio.capacity=0x80000000;BSTSingletonSDMOpStaticBuffer_cBuffer_TESAudio.vtable=TESAudio_ScriptedMusicState_vftable;BSTArrayBase_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_TESAudio.base);BSTSingletonSDMBase_pinstanceS_TESAudio=&BSTSingletonSDMOpStaticBuffer_cBuffer_TESAudio;}BGSSoundDescriptorForm_InitSDM();MainStatus_RegisterForStageEvents(InitialLoadListener);BGSSoundCategoryUtils_AddRemoveVolumeChangedSink(CatPrefApplier,true);
+SettingHandlerMap_InstallSettingHandler(fASWeatherFadeOutSecs,HandleWeatherFadeOutIniChange);
+SettingHandlerMap_InstallSettingHandler(fASWeatherFadeInSecs,HandleWeatherFadeInIniChange);
 SettingHandlerMap_InstallSettingHandler(TESAudio_VoiceCategoryMgmt_fVoiceCategoryChangeFadeSecs,TESAudio_VoiceCategoryMgmt_HandleVoiceCatFadeINI);
 SettingHandlerMap_InstallSettingHandler(TESAudio_VoiceCategoryMgmt_fDialogueDuckingCooldownSecs,TESAudio_VoiceCategoryMgmt_HandleDialogueCtrlrINI);
 SettingHandlerMap_InstallSettingHandler(TESAudio_VoiceCategoryMgmt_fInterestingDuckingCooldownSecs,TESAudio_VoiceCategoryMgmt_HandleInterestingCtrlrINI);
@@ -49,16 +53,16 @@ TESAudio_DuckingMgmt_DialogueAttenSettings.TESAudio_DuckingMgmt_DuckingAttenSett
 
 // @f4 0x140c8c030
 namespace ns_TESAudio_KillSDM {
-extern __declspec(thread) int etMemContextS_2;  // thread-local allocation tag  // src: PDB 1.10.155
+extern __declspec(thread) int etMemContextS;  // thread-local allocation tag  // src: PDB 1.10.155
 
-extern void* pPlayerEventSource_2;          // BSTEventSource<BGSActorCellEvent> pPlayerEventSource
-extern void* BSTSingletonSDMBase_pinstanceS_17;          // TESDataHandler singleton
-extern void* BSTSingletonSDMBase_pinstanceS_26;          // UI singleton
-extern void* BSTSingletonSDMBase_pinstanceS_77;          // ScriptedMusicState singleton
-extern unsigned char CellSpaceListener_2[];  // CellSpaceListener
+extern void* pPlayerEventSource;          // BSTEventSource<BGSActorCellEvent> pPlayerEventSource
+extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;          // TESDataHandler singleton
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;          // UI singleton
+extern void* BSTSingletonSDMBase_pinstanceS_TESAudio;          // ScriptedMusicState singleton
+extern unsigned char CellSpaceListener[];  // CellSpaceListener
 extern unsigned char PlayerOPMMgr_TheHotloadRefresher[];  // PlayerOPMMgr::TheHotloadRefresher
 extern unsigned char MenuModeHandler_MenuListener[];  // MenuModeHandler::MenuListener
-extern unsigned char CatPrefApplier_2[];  // CatPrefApplier
+extern unsigned char CatPrefApplier[];  // CatPrefApplier
 extern unsigned char MemoryManager_Instance_cbuffer[];  // MemoryManager buffer
 extern unsigned int MemoryManager_Instance_uiinitFence;     // MemoryManager init fence
 extern void* CurrentRegionSounds_pTable;            // CurrentRegionSounds table
@@ -93,8 +97,8 @@ struct UIMenuModeEvents
 struct AllocationTagScope
 {
     int saved;
-    AllocationTagScope(int tag) : saved(etMemContextS_2) { etMemContextS_2 = tag; }
-    ~AllocationTagScope() { etMemContextS_2 = saved; }
+    AllocationTagScope(int tag) : saved(etMemContextS) { etMemContextS = tag; }
+    ~AllocationTagScope() { etMemContextS = saved; }
 };
 
 // The scripted-music state object; vtable slot 0 releases the load-game sink.  // src: PDB 1.10.155
@@ -110,8 +114,8 @@ void KillSDM()
 {
     AllocationTagScope tagScope(0x2f);
 
-    BSTEventSource_BGSActorCellEvent_UnregisterSink(pPlayerEventSource_2, CellSpaceListener_2);
-    BSTEventSource_BGSHotloadCompletedEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_17, PlayerOPMMgr_TheHotloadRefresher);
+    BSTEventSource_BGSActorCellEvent_UnregisterSink(pPlayerEventSource, CellSpaceListener);
+    BSTEventSource_BGSHotloadCompletedEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_TESDataHandler, PlayerOPMMgr_TheHotloadRefresher);
 
     RegionSoundEntry* table = (RegionSoundEntry*)CurrentRegionSounds_pTable;
     unsigned int uiSize;
@@ -148,17 +152,17 @@ void KillSDM()
     CurrentRegionSounds_uiFree = uiSize;
     CurrentRegionSounds_uiLastFree = uiSize;
 
-    BSTEventSource_MenuModeCounterChangedEvent_UnregisterSink(&((UIMenuModeEvents*)BSTSingletonSDMBase_pinstanceS_26)->source, MenuModeHandler_MenuListener);
+    BSTEventSource_MenuModeCounterChangedEvent_UnregisterSink(&((UIMenuModeEvents*)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)->source, MenuModeHandler_MenuListener);
 
-    TESObjectREFR_Events_UnregisterForLoadGame(BSTSingletonSDMBase_pinstanceS_77);
-    void* musicState = BSTSingletonSDMBase_pinstanceS_77;
+    TESObjectREFR_Events_UnregisterForLoadGame(BSTSingletonSDMBase_pinstanceS_TESAudio);
+    void* musicState = BSTSingletonSDMBase_pinstanceS_TESAudio;
     if (musicState != nullptr)
     {
         ((MusicStateSink*)musicState)->Release(0);
-        BSTSingletonSDMBase_pinstanceS_77 = nullptr;
+        BSTSingletonSDMBase_pinstanceS_TESAudio = nullptr;
     }
 
-    BGSSoundCategoryUtils_AddRemoveVolumeChangedSink(CatPrefApplier_2, false);
+    BGSSoundCategoryUtils_AddRemoveVolumeChangedSink(CatPrefApplier, false);
 }
 
 }
@@ -185,14 +189,14 @@ extern BSAudio& BSAudioManager_QInstance();
 extern const NiPoint3& BSAudioManager_GetListenerPosition(const BSAudioManager* self);
 extern bool PlayerCamera_QCameraEquals(const PlayerCamera* self, unsigned int auiState);
 
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern float TESAudio_VoiceCategoryMgmt_fNearbyHighlightRadius_uValue_str;
 extern float TESAudio_VoiceCategoryMgmt_fInterestingHighlightRadius_uValue_str;
 extern unsigned int MenuModeHandler_RadioPauseCounter;
-extern bool ESMLoaded_2;
+extern bool ESMLoaded;
 extern BSSpinLock TESAudio_VoiceCategoryMgmt_SpeechLock;
 struct SpeechArray : BSTArrayHeapAllocator, BSTArrayBase {
-    template <class F> void ForEach_BSTArray_ConditionalRemove_lambda_26f296d4_bool(const F& aFunctor, bool abAllowRemove);
+    template <class F> void ForEach_BSTArray_ConditionalRemove_TESAudio(const F& aFunctor, bool abAllowRemove);
 };
 extern SpeechArray TESAudio_VoiceCategoryMgmt_SpeakingA;
 
@@ -246,12 +250,12 @@ extern TESAudio::VoiceCategoryMgmt::DuckingModeManager TESAudio_VoiceCategoryMgm
 namespace TESAudio {
 // src: PC_PDB_2019 0x140c8c3b0
 void UpdateVoiceCategories() {
-    if (MenuModeHandler_RadioPauseCounter > 0 || !ESMLoaded_2)
+    if (MenuModeHandler_RadioPauseCounter > 0 || !ESMLoaded)
         return;
     const NiPoint3& listenerFront = BSAudioManager_GetListenerPosition(&BSAudioManager_QInstance());
     float voiceHighlightRadSq = TESAudio_VoiceCategoryMgmt_fNearbyHighlightRadius_uValue_str * TESAudio_VoiceCategoryMgmt_fNearbyHighlightRadius_uValue_str;
     float sceneHighlightRadSq = TESAudio_VoiceCategoryMgmt_fInterestingHighlightRadius_uValue_str * TESAudio_VoiceCategoryMgmt_fInterestingHighlightRadius_uValue_str;
-    bool isDialogueCamActive = PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_6, 12);
+    bool isDialogueCamActive = PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12);
     unsigned int playerCount = 0;
     unsigned int semiDialogueCount = 0;
     unsigned int interestingCount = 0;
@@ -273,7 +277,7 @@ void UpdateVoiceCategories() {
         float dx = listenerFront.x - apRef->data.x, dy = listenerFront.y - apRef->data.y, dz = listenerFront.z - apRef->data.z;
         return dx * dx + dy * dy + dz * dz <= sceneHighlightRadSq;
     };
-    TESAudio_VoiceCategoryMgmt_SpeakingA.ForEach_BSTArray_ConditionalRemove_lambda_26f296d4_bool([&playerCount, &semiDialogueCount, &listenerFront, &voiceHighlightRadSq, &highlightCount,
+    TESAudio_VoiceCategoryMgmt_SpeakingA.ForEach_BSTArray_ConditionalRemove_TESAudio([&playerCount, &semiDialogueCount, &listenerFront, &voiceHighlightRadSq, &highlightCount,
                          &interestingSceneCloseEnough, &interestingCount, &getSceneDistSq, &isDialogueCamActive](TESObjectREFR* apRef, bool abSemiDialogue) -> int {
         if (abSemiDialogue) {
             ++semiDialogueCount;
@@ -295,6 +299,490 @@ void UpdateVoiceCategories() {
 }
 }
 }   // namespace ns_TESAudio_UpdateVoiceCategories
+
+// @f4 0x140c8c6b0
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+namespace ns_TESAudio_UpdateRegionSounds {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
+
+class BSISoundDescriptor {
+public:
+  struct ExtraResolutionData;
+  virtual void vfunc0();
+  virtual void vfunc1();
+  virtual void vfunc2();
+  virtual bool CanPlay(float afDistance) const;
+};
+
+class BGSSoundDescriptorForm {
+public:
+  char formHeader[0x14];
+  unsigned formID;
+  char formTail[8];
+  BSISoundDescriptor descriptor;
+  unsigned GetFormID() const { return formID; }
+};
+
+struct TESRegionSound {
+  BGSSoundDescriptorForm *sound;
+  unsigned flags;
+  float chance;
+};
+
+class BSSoundHandle {
+public:
+  unsigned soundID;
+  bool assumeSuccess;
+  unsigned char state;
+  BSSoundHandle() : soundID(0xffffffff), assumeSuccess(false), state(0) {}
+  void *operator new(size_t size);
+};
+
+class BSAudioManager {
+public:
+  char pad[0x20c];
+  unsigned char flags;
+};
+
+class TESRegionData;
+class TESRegionDataList;
+class TESRegion {
+public:
+  char pad[0x20];
+  TESRegionDataList *dataList;
+};
+class BGSAcousticSpace {
+public:
+  char pad[0x70];
+  TESRegion *region;
+  TESRegion *QRegion() const { return region; }
+};
+class TESWeather {
+public:
+  char pad[0xa77];
+  unsigned char flags;
+};
+class Sky {
+public:
+  char pad[0x48];
+  TESWeather *currentWeather;
+};
+class TES {
+public:
+  char pad[0x98];
+  Sky *sky;
+};
+class PlayerRegionState;
+
+template <class T> class RegionSoundArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+  ~RegionSoundArray() {
+    if (data) {
+      Deallocate();
+      size = 0;
+    }
+  }
+  T *begin() { return static_cast<T *>(data); }
+  T *end() { return static_cast<T *>(data) + size; }
+};
+
+class BSTArrayIteratorBase {
+public:
+  ~BSTArrayIteratorBase() {}
+};
+
+template <class T> class ScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
+public:
+  ~ScrapArray() {
+    if (data) {
+      Deallocate();
+      size = 0;
+    }
+  }
+  class iterator : public BSTArrayIteratorBase {
+  public:
+    T *cur;
+    iterator(T *p) : cur(p) {}
+    bool operator!=(const iterator &o) const { return cur != o.cur; }
+    iterator &operator++() {
+      ++cur;
+      return *this;
+    }
+    T &operator*() const { return *cur; }
+  };
+  __forceinline iterator begin() {
+    T *p = static_cast<T *>(data);
+    if (!size)
+      p = 0;
+    return iterator(p);
+  }
+  __forceinline iterator end() {
+    T *p = 0;
+    if (size)
+      p = static_cast<T *>(data) + size;
+    return iterator(p);
+  }
+};
+
+class BSAudio : public BSAudioManager {};
+extern BSAudio &BSAudioManager_QInstance();
+extern unsigned int BSAudioManager_OutstandingIOTasks();
+extern void TESAudio_SetAcousticSpace(BGSAcousticSpace &arSpace);
+enum REGION_DATA_ID { kRegionSound = 7 };
+extern TESRegionData *TESRegionDataList_Find(TESRegionDataList *self, REGION_DATA_ID aFind);
+// The output array uses the heap allocator followed by the element count.
+extern void PlayerRegionState_GetRegionSoundsCopy(PlayerRegionState *self, RegionSoundArray<TESRegionSound *> &arOutSounds);
+extern unsigned int TESRegionSound_QWeatherFlags(TESRegionSound const *self);
+extern void BSCRC32_GenerateCRC_2(unsigned int &aiCRC, unsigned int auiData, unsigned int aInitialValue);
+extern void *operator_new(unsigned __int64 aSize);
+extern void operator_delete_BGSAIWorldLocation(void *apPtr);
+extern bool BSAudioManager_GetSoundHandle(BSAudioManager *self, BSSoundHandle &arHandle, BSISoundDescriptor const &arDescriptor,
+                          float afDistance, unsigned int auiUsageFlags, BSISoundDescriptor::ExtraResolutionData *apData);
+extern void BSSoundHandle_SetPriority(BSSoundHandle *self, unsigned char aiPriority);
+extern unsigned short BSAudioUtil_ClampFadeTimeSeconds(float afSeconds);
+extern bool BSSoundHandle_FadeInPlay(BSSoundHandle *self, unsigned short ausMilliseconds);
+extern bool BSSoundHandle_IsPlaying(BSSoundHandle const *self);
+extern bool BSSoundHandle_FadeOutAndRelease(BSSoundHandle *self, unsigned short ausMilliseconds);
+extern float BSRandom_Float0To1();
+extern NiPoint3 const &BSAudioManager_GetListenerPosition(BSAudioManager const *self);
+extern void RandomizeXZPosition(NiPoint3 &arPosition, float afMinAxisOffset, float afMaxAxisOffset);
+extern float BSAudioManager_GetListenerDistance(BSAudioManager const *self, NiPoint3 const &arEmitterPosition);
+extern bool BSSoundHandle_SetPosition(BSSoundHandle *self, NiPoint3 const &arPos);
+extern bool BSSoundHandle_Play(BSSoundHandle *self);
+__forceinline void *BSSoundHandle::operator new(size_t size) { return operator_new(size); }
+
+extern __declspec(thread) unsigned etMemContextS;
+struct MemoryContext {
+  unsigned previous;
+  MemoryContext() : previous(etMemContextS) { etMemContextS = 47; }
+  ~MemoryContext() { etMemContextS = previous; }
+};
+
+enum ForEachResult { kStop, kContinue };
+
+struct SoundHandleEntry {
+  unsigned key;
+  BSSoundHandle *value;
+  SoundHandleEntry *next;
+};
+
+// The table calls pass the map address and an opaque previous-value handler.
+extern bool BSTScatterTableKernel_SetAt_BSSoundHandle_NoOpPreviousValueFunctor(void *self, SoundHandleEntry *apTable, unsigned int auiHashValue, unsigned int const &aKey,
+                          BSSoundHandle *const &aValue, void *arPreviousValueHandler);
+extern void BSTScatterTableBase_Rehash_uint_BSSoundHandle(void *self);
+
+struct CopyValueFunctor {
+  BSSoundHandle *&out;
+  CopyValueFunctor(BSSoundHandle *&o) : out(o) {}
+  void operator()(BSSoundHandle *const &v) const { out = v; }
+};
+
+struct SoundHandleMap {
+  typedef SoundHandleEntry Entry;
+  struct NoOpPreviousValueFunctor {};
+  struct iterator {
+    Entry *cur;
+    Entry *last;
+    iterator(Entry *e) : cur(e), last(e) {}
+    bool IsFree() const { return cur < last && !cur->next; }
+    void Skip() {
+      while (IsFree())
+        ++cur;
+    }
+    iterator &operator++() {
+      do
+        ++cur;
+      while (cur < last && !cur->next);
+      return *this;
+    }
+    bool operator!=(const iterator &o) const { return cur != o.cur; }
+    Entry *operator->() const { return cur; }
+  };
+
+  unsigned pad;
+  unsigned uiSize, uiFree, uiLastFree;
+  Entry *pTerminator;
+  void *allocator;
+  Entry *pTable;
+
+  __forceinline iterator begin() {
+    Entry *table = pTable;
+    iterator it(0);
+    if (table) {
+      it.cur = table;
+      it.last = table + uiSize;
+      it.Skip();
+    }
+    return it;
+  }
+  __forceinline iterator end() {
+    return iterator(pTable ? pTable + uiSize : 0);
+  }
+
+  __forceinline const Entry *GetAt(const Entry *table, unsigned hash, const unsigned &key) const {
+    const Entry *found = 0;
+    if (table) {
+      const Entry *entry = table + (hash & (uiSize - 1));
+      if (entry && entry->next) {
+        do {
+          if (entry->key == key) {
+            found = entry;
+            break;
+          }
+          entry = entry->next;
+        } while (entry && entry != pTerminator);
+      }
+    }
+    return found;
+  }
+  __forceinline bool GetAt(const unsigned &key, BSSoundHandle *&value) const {
+    unsigned raw;
+    BSCRC32_GenerateCRC_2(raw, key, 0);
+    const Entry *found = GetAt(pTable, raw, key);
+    bool exists = found != 0;
+    if (exists)
+      value = found->value;
+    return exists;
+  }
+  __forceinline void SetAt(const unsigned &key, BSSoundHandle *const &value) {
+    NoOpPreviousValueFunctor previous;
+    unsigned crc;
+    BSCRC32_GenerateCRC_2(crc, key, 0);
+    unsigned hash = crc;
+    while (!BSTScatterTableKernel_SetAt_BSSoundHandle_NoOpPreviousValueFunctor(this, pTable, hash, key, value, &previous))
+      BSTScatterTableBase_Rehash_uint_BSSoundHandle(this);
+  }
+  __forceinline bool RemoveAt(const unsigned &key) {
+    unsigned hash;
+    BSCRC32_GenerateCRC_2(hash, key, 0);
+    if (pTable) {
+      Entry *entry = pTable + ((uiSize - 1) & size_t(hash));
+      if (entry->next) {
+        Entry *previous = 0;
+        do {
+          if (entry->key == key) {
+            Entry *next = entry->next;
+            if (next == pTerminator) {
+              if (previous)
+                previous->next = pTerminator;
+              entry->next = 0;
+            } else {
+              entry->next = 0;
+              memcpy_s(entry, sizeof(Entry), next, sizeof(Entry));
+              next->next = 0;
+            }
+            ++uiFree;
+            return true;
+          }
+          previous = entry;
+          entry = entry->next;
+        } while (entry != pTerminator);
+      }
+    }
+    return false;
+  }
+  __forceinline bool RemoveAt(const unsigned &key, BSSoundHandle *&value) {
+    unsigned hash;
+    BSCRC32_GenerateCRC_2(hash, key, 0);
+    if (pTable) {
+      Entry *entry = pTable + ((uiSize - 1) & size_t(hash));
+      if (entry->next) {
+        Entry *previous = 0;
+        do {
+          if (entry->key == key) {
+            Entry *next = entry->next;
+            CopyValueFunctor functor(value);
+            functor(entry->value);
+            if (next == pTerminator) {
+              if (previous)
+                previous->next = pTerminator;
+              entry->next = 0;
+            } else {
+              entry->next = 0;
+              memcpy_s(entry, sizeof(Entry), next, sizeof(Entry));
+              next->next = 0;
+            }
+            ++uiFree;
+            return true;
+          }
+          previous = entry;
+          entry = entry->next;
+        } while (entry != pTerminator);
+      }
+    }
+    return false;
+  }
+  template <class Functor> __forceinline void ForEach(Functor &f) {
+    iterator it = begin();
+    iterator last = end();
+    ForEachResult result = kContinue;
+    for (; it != last && result == kContinue; ++it)
+      result = f(it->key, it->value);
+  }
+  __forceinline void ReleaseAll() {
+    if (uiSize != uiFree) {
+      if (pTable) {
+        Entry *entry = pTable;
+        for (unsigned i = uiSize; i; ++entry) {
+          --i;
+          if (entry->next) {
+            BSSoundHandle *handle = entry->value;
+            if (handle) {
+              BSSoundHandle_FadeOutAndRelease(handle, 300);
+              MemoryManager::Instance().Deallocate(handle, false);
+            }
+            entry->next = 0;
+          }
+        }
+      } else {
+        uiSize = 0;
+      }
+      uiFree = uiSize;
+      uiLastFree = uiSize;
+    }
+  }
+};
+
+struct NotInRegionFinder {
+  ScrapArray<unsigned> ids;
+  RegionSoundArray<TESRegionSound *> *lookup;
+  NotInRegionFinder(RegionSoundArray<TESRegionSound *> *l) : lookup(l) {}
+  __forceinline ForEachResult operator()(unsigned auiID, BSSoundHandle *apValue);
+};
+
+extern ForEachResult NotInRegionFinder_operator_call(NotInRegionFinder *self, unsigned int auiID, BSSoundHandle *apValue);
+__forceinline ForEachResult NotInRegionFinder::operator()(unsigned auiID, BSSoundHandle *apValue) {
+  return NotInRegionFinder_operator_call(this, auiID, apValue);
+}
+
+struct RegionSoundData {
+  char pad[0x18];
+  RegionSoundArray<TESRegionSound *> sounds;
+};
+
+extern bool bRegionSoundsEnabled_uValue_str;
+extern int TESAudio_RegionSoundUpdateDisabler_iDisablerCount;
+extern PlayerRegionState *BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
+extern BSSpinLock SpaceLock;
+extern BGSAcousticSpace *pCurrentSpace;
+extern BGSAcousticSpace *pCurrentCellSpace;
+extern unsigned __int64 uiLastRegionUpdate;
+extern int uRegionSoundsAllowedPerUpdate_uValue_str;
+extern TES *tes_2;
+extern float fRegionSoundPlacementBase_uValue_str;
+extern float fRegionSoundPlacementRandomOffset_uValue_str;
+extern float fRegionSoundPlacementZOffset_uValue_str;
+extern float fRegionLoopFadeInTime_uValue_str;
+extern float fRegionLoopFadeOutTime_uValue_str;
+extern float fRegionUpdateTimeSecC;
+extern SoundHandleMap CurrentRegionSounds_at_8;
+
+static inline TESRegion *GetCurrentRegion() {
+  if (!pCurrentSpace && pCurrentCellSpace)
+    TESAudio_SetAcousticSpace(*pCurrentCellSpace);
+  return pCurrentSpace ? pCurrentSpace->QRegion() : 0;
+}
+
+struct SoundIter {
+  TESRegionSound **p;
+  SoundIter(TESRegionSound **q) : p(q) {}
+};
+
+namespace TESAudio {
+void UpdateRegionSounds();
+}
+
+// src: PC_PDB_2019 0x140c8c6b0
+void TESAudio::UpdateRegionSounds() {
+  MemoryContext context;
+  if ((BSAudioManager_QInstance().flags & 1) && bRegionSoundsEnabled_uValue_str && TESAudio_RegionSoundUpdateDisabler_iDisablerCount <= 0 && !BSAudioManager_OutstandingIOTasks() && BSTSingletonSDMBase_pinstanceS_PlayerRegionState) {
+    BSSoundHandle *phndle = 0;
+    RegionSoundArray<TESRegionSound *> *plookup = 0;
+    BSAutoLock<BSSpinLock> lock(SpaceLock);
+    TESRegion *region = GetCurrentRegion();
+    if (region) {
+      TESRegionData *data = TESRegionDataList_Find(region->dataList, kRegionSound);
+      if (data)
+        plookup = &reinterpret_cast<RegionSoundData *>(data)->sounds;
+    }
+    RegionSoundArray<TESRegionSound *> playerRegionSounds;
+    if (!plookup) {
+      PlayerRegionState_GetRegionSoundsCopy(BSTSingletonSDMBase_pinstanceS_PlayerRegionState, playerRegionSounds);
+      plookup = &playerRegionSounds;
+    }
+    unsigned __int64 now = GetTickCount64();
+    if (now - uiLastRegionUpdate > 500 && plookup->size) {
+      int count = uRegionSoundsAllowedPerUpdate_uValue_str;
+      NiPoint3 loc(NiPoint3::ZERO);
+      BSSoundHandle hndle;
+      Sky *sky = tes_2->sky;
+      TESRegionSound **last = plookup->end();
+      for (SoundIter it = plookup->begin(); it.p != last; ++it.p) {
+        TESRegionSound *regionSound = *it.p;
+        if (regionSound && regionSound->sound) {
+          BGSSoundDescriptorForm *sound = regionSound->sound;
+          bool canPlay = sound->descriptor.CanPlay(fRegionSoundPlacementBase_uValue_str);
+          bool looping = !(regionSound->chance < 1.0f);
+          if (canPlay && sky && sky->currentWeather) {
+            unsigned weather = sky->currentWeather->flags;
+            if (!(weather & TESRegionSound_QWeatherFlags(regionSound)))
+              canPlay = weather ? false : canPlay;
+          }
+          bool found = CurrentRegionSounds_at_8.GetAt(sound->GetFormID(), phndle);
+          if (looping && !found && canPlay) {
+            if (count) {
+              BSSoundHandle *pnew = new BSSoundHandle;
+              BSSoundHandle *created = pnew;
+              BSAudioManager *manager = &BSAudioManager_QInstance();
+              BSAudioManager_GetSoundHandle(manager, *created, sound->descriptor, fRegionSoundPlacementBase_uValue_str, 0x80, 0);
+              created->assumeSuccess = true;
+              CurrentRegionSounds_at_8.SetAt(sound->GetFormID(), pnew);
+              BSSoundHandle_SetPriority(created, 0xc0);
+              BSSoundHandle_FadeInPlay(created, BSAudioUtil_ClampFadeTimeSeconds(fRegionLoopFadeInTime_uValue_str));
+              --count;
+            }
+          } else if (looping && found && !canPlay && BSSoundHandle_IsPlaying(phndle)) {
+            BSSoundHandle_FadeOutAndRelease(phndle, BSAudioUtil_ClampFadeTimeSeconds(fRegionLoopFadeOutTime_uValue_str));
+            CurrentRegionSounds_at_8.RemoveAt(sound->GetFormID());
+            operator_delete_BGSAIWorldLocation(phndle);
+          } else if (count && !looping && canPlay) {
+            float chance = fRegionUpdateTimeSecC * regionSound->chance;
+            if (!(BSRandom_Float0To1() > chance)) {
+              loc = BSAudioManager_GetListenerPosition(&BSAudioManager_QInstance());
+              RandomizeXZPosition(loc, fRegionSoundPlacementBase_uValue_str, fRegionSoundPlacementRandomOffset_uValue_str);
+              loc.z += fRegionSoundPlacementZOffset_uValue_str;
+              float distance = BSAudioManager_GetListenerDistance(&BSAudioManager_QInstance(), loc);
+              BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), hndle, sound->descriptor, distance, 0x90, 0);
+              BSSoundHandle_SetPriority(&hndle, 0xc0);
+              BSSoundHandle_SetPosition(&hndle, loc);
+              BSSoundHandle_Play(&hndle);
+              --count;
+            }
+          }
+        }
+      }
+      NotInRegionFinder finder(plookup);
+      CurrentRegionSounds_at_8.ForEach(finder);
+      for (unsigned key : finder.ids) {
+        if (CurrentRegionSounds_at_8.RemoveAt(key, phndle))
+          operator_delete_BGSAIWorldLocation(phndle);
+      }
+      uiLastRegionUpdate = now;
+    } else if (!plookup || !plookup->size) {
+      CurrentRegionSounds_at_8.ReleaseAll();
+    }
+  }
+}
+}   // namespace ns_TESAudio_UpdateRegionSounds
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
 // @f4 0x140c8dcc0
 namespace ns_TESAudio_RemoveCategorySnapshot {
@@ -363,9 +851,9 @@ public:
 
 namespace BSAudioUtil { uint16_t ClampFadeTimeMS(uint32_t aFadeMS); }
 
-extern bool ESMLoaded_2;       // ESMLoaded
-extern int AllAudioPauseCount_2;        // AllAudioPauseCount
-extern BSSpinLock AllAudioPauseLock_2; // AllAudioPauseLock
+extern bool ESMLoaded;       // ESMLoaded
+extern int AllAudioPauseCount;        // AllAudioPauseCount
+extern BSSpinLock AllAudioPauseLock; // AllAudioPauseLock
 
 char* BGSAudio_QMasterSoundCategory() throw();
 
@@ -379,14 +867,14 @@ public:
 void TESAudio::PauseUnpauseAllAudio(bool abPause, unsigned int aFadeMS)
 {
     uint16_t fade = BSAudioUtil::ClampFadeTimeMS(aFadeMS);
-    BSAutoLock<BSSpinLock> guard(&AllAudioPauseLock_2);
-    int oldCount = AllAudioPauseCount_2;
-    AllAudioPauseCount_2 += abPause ? 1 : -1;
-    if (ESMLoaded_2)
+    BSAutoLock<BSSpinLock> guard(&AllAudioPauseLock);
+    int oldCount = AllAudioPauseCount;
+    AllAudioPauseCount += abPause ? 1 : -1;
+    if (ESMLoaded)
     {
         if (oldCount == 1)
         {
-            if (AllAudioPauseCount_2 == 0)
+            if (AllAudioPauseCount == 0)
             {
                 char* owner = BGSAudio_QMasterSoundCategory();
                 if (owner)
@@ -400,7 +888,7 @@ void TESAudio::PauseUnpauseAllAudio(bool abPause, unsigned int aFadeMS)
                 }
             }
         }
-        else if (oldCount == 0 && AllAudioPauseCount_2 == 1)
+        else if (oldCount == 0 && AllAudioPauseCount == 1)
         {
             char* owner = BGSAudio_QMasterSoundCategory();
             if (owner)
@@ -416,73 +904,6 @@ void TESAudio::PauseUnpauseAllAudio(bool abPause, unsigned int aFadeMS)
     }
 }
 }   // namespace ns_TESAudio_PauseUnpauseAllAudio
-
-// @f4 0x140c8eed0
-namespace ns_TESAudio_ScriptedMusicState_dtor {
-struct TESLoadGameEvent {};
-
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-};
-
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    void Deallocate();
-
-    uint32_t capacity;
-    uint32_t pad04;
-    union {
-        void* heapData;
-        uint8_t inlineData[0x10];
-    };
-
-    void* GetData() {
-        return (capacity & 0x80000000) ? static_cast<void*>(inlineData) : heapData;
-    }
-};
-
-extern "C" void BSTArrayBase_dtor(void*);
-
-struct SmallArrBase {
-    BSTSmallArrayHeapAllocatorCore alloc;
-    BSTArrayBase base;
-
-    void Clear() {
-        if (alloc.GetData()) {
-            alloc.Deallocate();
-            base.size = 0;
-        }
-    }
-    ~SmallArrBase() {
-        Clear();
-        BSTArrayBase_dtor(&base);
-    }
-};
-
-extern void* BSTSingletonSDMBase_pinstanceS_77;
-
-struct SingletonClear {
-    ~SingletonClear() {
-        BSTSingletonSDMBase_pinstanceS_77 = nullptr;
-    }
-};
-
-namespace TESAudio {
-    class ScriptedMusicState : public SingletonClear, public BSTEventSink<TESLoadGameEvent> {
-    public:
-        virtual ~ScriptedMusicState();
-
-        uint64_t pad08;
-        SmallArrBase arr10;
-    };
-
-    ScriptedMusicState::~ScriptedMusicState() {
-        arr10.Clear();
-    }
-}
-}   // namespace ns_TESAudio_ScriptedMusicState_dtor
 
 // @f4 0x140c8f5b0
 namespace ns_MenuModeHandler_MenuModeCounterListener_ProcessEvent {
@@ -514,10 +935,10 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS_2);
-        etMemContextS_2 = memContext;
+        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS);
+        etMemContextS = memContext;
     }
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
     MEM_CONTEXT iOldMemContext;
 };
@@ -609,7 +1030,7 @@ public:
     typedef typename TTraits::EntryType EntryType;
 
     // src: PDB 1.10.155 (BSTScatterTableKernel<...>::NoOpFunctor, the static member that does nothing; no map name)
-    static void BSTScatterTableKernel_NoOpFunctor_TESScriptFunctions_Console(const typename TTraits::LookupType&, const typename TTraits::StoredType&);
+    static void BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTSetKeyValuePolicy(const typename TTraits::LookupType&, const typename TTraits::StoredType&);
 
     unsigned int uiSize;
     unsigned int uiFree;
@@ -889,6 +1310,593 @@ namespace
 }
 }   // namespace ns_MenuModeHandler_MenuModeCounterListener_ProcessEvent
 
+// @f4 0x140c8f7f0
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_MenuModeHandler_InitSDM {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+// The engine's global deallocation, through its memory manager
+// src: PC_PDB_2019 0x140003110 (the parameter apPtr)
+inline void operator delete(void* apPtr)
+{
+    MemoryManager::Instance().Deallocate(apPtr, false);
+}
+
+// src: PC_PDB_2019 0x140c8f7f0 (function name and the local menusToCheck)
+// src: PDB 1.10.155 (class, struct, enumeration, enumerator, member, method and template argument names, the layouts of
+// the stand-in types and the names of the globals; untouched ranges are gaps named by their offset)
+
+namespace BSStringPool
+{
+    class Entry;
+}
+
+// src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator the code sets)
+enum MEM_CONTEXT
+{
+    MC_AUDIO_SOUND = 0x2f
+};
+
+// src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread's memory
+// context is set for the scope and the old one put back at its end; the other arguments do not change the code
+class AutoMemContext
+{
+public:
+    AutoMemContext(MEM_CONTEXT memContext, bool overridable, const char* apFile, int aiLine)
+    {
+        Enter(memContext, overridable, apFile, aiLine);
+    }
+    ~AutoMemContext() { Leave(); }
+
+    void Enter(MEM_CONTEXT memContext, bool, const char*, int)
+    {
+        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS);
+        etMemContextS = memContext;
+    }
+    void Leave() { etMemContextS = iOldMemContext; }
+
+    MEM_CONTEXT iOldMemContext;
+};
+
+// src: PC_PDB_2019 0x141b41d70, 0x141b41e60 (the copy constructor and the destructor); src: PDB 1.10.155 (its member)
+class BSFixedString
+{
+public:
+    BSFixedString(const BSFixedString& arString);
+    ~BSFixedString();
+
+    BSStringPool::Entry* pData;
+};
+
+// src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        Stop = 0,
+        Continue = 1,
+        SkipChildren = 2
+    };
+}
+
+// src: PDB 1.10.155 (enumeration BSEventNotifyControl)
+enum BSEventNotifyControl
+{
+    Continue = 0,
+    Stop = 1
+};
+
+class BGSSoundCategory;
+
+// src: PDB 1.10.155 (struct template BSTScatterTableDefaultHashPolicy)
+template <class TLookup>
+struct BSTScatterTableDefaultHashPolicy
+{
+};
+
+// src: PDB 1.10.155 (struct template BSTSetKeyValuePolicy: the item, the destructor, QKey and QValue)
+template <class TLookup, class TStored>
+struct BSTSetKeyValuePolicy
+{
+    ~BSTSetKeyValuePolicy() {}
+
+    const TLookup& QKey() const { return Item; }
+    const TStored& QValue() const { return Item; }
+
+    TLookup Item;
+};
+
+// src: PDB 1.10.155 (struct template BSTScatterTableEntry: the storage policy base, the link, the destructor, QKey and QValue)
+template <class TLookup, class TStored, template <class, class> class TStorage>
+struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
+{
+    ~BSTScatterTableEntry() { pNext = 0; }
+
+    const TLookup& QKey() const { return TStorage<TLookup, TStored>::QKey(); }
+    const TStored& QValue() const { return TStorage<TLookup, TStored>::QValue(); }
+
+    BSTScatterTableEntry* pNext;
+};
+
+// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator: Deallocate)
+template <class TEntry>
+struct BSTScatterTableHeapAllocator
+{
+    void Deallocate(TEntry* apBlock) const { MemoryManager::Instance().Deallocate(apBlock, false); }
+};
+
+// src: PDB 1.10.155 (struct template BSTScatterTableTraits; the typedef names are ours)
+template <class TLookup, class TStored, template <class, class> class TStorage, class THashPolicy, class TAllocator, unsigned int CHUNK>
+struct BSTScatterTableTraits
+{
+    typedef TLookup LookupType;
+    typedef TStored StoredType;
+    typedef BSTScatterTableEntry<TLookup, TStored, TStorage> EntryType;
+    typedef THashPolicy HashPolicyType;
+    typedef TAllocator AllocatorType;
+};
+
+// src: PDB 1.10.155 (class template BSTScatterTableKernel: the bases, the members and the static NoOpFunctor)
+template <class TTraits>
+class BSTScatterTableKernel : public TTraits, public TTraits::HashPolicyType
+{
+public:
+    typedef typename TTraits::EntryType EntryType;
+
+    // src: PDB 1.10.155 (BSTScatterTableKernel<...>::NoOpFunctor, the static member that does nothing; no map name)
+    static void BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTSetKeyValuePolicy(const typename TTraits::LookupType&, const typename TTraits::StoredType&);
+    // src: PC_PDB_2019 0x140c9c910 (the instance for BGSSoundCategory*)
+    static void NoOpFunctor(const typename TTraits::LookupType&, const typename TTraits::StoredType&);
+
+    unsigned int uiSize;
+    unsigned int uiFree;
+    unsigned int uiLastFree;
+    EntryType* pTerminator;
+};
+
+// src: PDB 1.10.155 (class template BSTScatterTableBase: the bases, the table, SetAtImpl, ClearImpl and KillTable)
+template <class TTraits>
+class BSTScatterTableBase : protected BSTScatterTableKernel<TTraits>, public TTraits::AllocatorType
+{
+public:
+    typedef typename TTraits::EntryType EntryType;
+
+protected:
+    // src: PC_PDB_2019 0x140551010 (the instance for BSFixedString)
+    bool SetAtImpl(const typename TTraits::LookupType& aKey, const typename TTraits::StoredType& aValue);
+
+    void ClearImpl(bool abFreeMemory) { KillTable(BSTScatterTableKernel<TTraits>::NoOpFunctor, abFreeMemory); }
+
+private:
+    // src: PC_PDB_2019 0x140541080 (the instance for BSFixedString)
+    template <class TFunctor>
+    void KillTable(TFunctor& aFunctor, bool abFreeMemory)
+    {
+        EntryType* pEntry = pTable;
+        if (pEntry)
+        {
+            unsigned int uiCount = this->uiSize;
+            while (uiCount--)
+            {
+                if (pEntry->pNext)
+                {
+                    aFunctor(pEntry->QKey(), pEntry->QValue());
+                    pEntry->~EntryType();
+                }
+                ++pEntry;
+            }
+            if (abFreeMemory)
+            {
+                this->Deallocate(pTable);
+                this->uiSize = 0;
+                pTable = 0;
+            }
+        }
+        else
+        {
+            this->uiSize = 0;
+        }
+        this->uiFree = this->uiSize;
+        this->uiLastFree = this->uiSize;
+    }
+
+public:
+    EntryType* pTable;
+};
+
+// src: PDB 1.10.155 (class template BSTScatterTable: the base)
+template <class TLookup, class TStored, template <class, class> class TStorage, template <class> class THashPolicy,
+          template <class> class TAllocator, unsigned int CHUNK>
+class BSTScatterTable : public BSTScatterTableBase<BSTScatterTableTraits<TLookup, TStored, TStorage, THashPolicy<TLookup>,
+                                                                             TAllocator<BSTScatterTableEntry<TLookup, TStored, TStorage> >, CHUNK> >
+{
+};
+
+// src: PDB 1.10.155 (struct template BSTSetTraits; the typedef name is ours)
+template <class TLookup, template <class> class THashPolicy, template <class> class TAllocator>
+struct BSTSetTraits
+{
+    typedef BSTScatterTable<TLookup, TLookup, BSTSetKeyValuePolicy, THashPolicy, TAllocator, 8> TableType;
+};
+
+// src: PDB 1.10.155 (class template BSTSetBase: the bases, GetIsElement, AddElement and Clear)
+template <class TTraits>
+class BSTSetBase : public TTraits, protected TTraits::TableType
+{
+public:
+    typedef typename TTraits::TableType::LookupType LookupType;
+
+    // src: PC_PDB_2019 0x140bc0830 (the instance for BSFixedString)
+    bool GetIsElement(const LookupType& arElem) const;
+
+    bool AddElement(const LookupType& arElem) { return this->SetAtImpl(arElem, arElem); }
+
+    void Clear(bool abFreeMemory) { this->ClearImpl(abFreeMemory); }
+};
+
+// src: PDB 1.10.155 (class template BSTSet: the base)
+template <class TLookup, template <class> class THashPolicy>
+class BSTSet : public BSTSetBase<BSTSetTraits<TLookup, THashPolicy, BSTScatterTableHeapAllocator> >
+{
+};
+
+// The string sets' instance of the kernel's NoOpFunctor has no shared-map name, so this instance's ClearImpl
+// names its placeholder (src: PDB 1.10.155 for ClearImpl and NoOpFunctor).
+template <>
+inline void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSFixedString, BSTSetKeyValuePolicy,
+                                                      BSTScatterTableDefaultHashPolicy<BSFixedString>,
+                                                      BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTSetKeyValuePolicy> >,
+                                                      8> >::ClearImpl(bool abFreeMemory)
+{
+    KillTable(BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, BSTSetKeyValuePolicy,
+                                                          BSTScatterTableDefaultHashPolicy<BSFixedString>,
+                                                          BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTSetKeyValuePolicy> >,
+                                                          8> >::BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTSetKeyValuePolicy,
+              abFreeMemory);
+}
+
+// src: PDB 1.10.155 (class template BSTArrayConstIterator: the member, the protected constructor the array uses, the
+// destructor, the comparison, the dereference and the increment)
+template <class T>
+class BSTArrayConstIterator
+{
+    template <class TElement, class TArrayAllocator>
+    friend class BSTArray;
+
+public:
+    ~BSTArrayConstIterator() {}
+
+    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
+    const T& operator*() const { return *pCurrent; }
+    BSTArrayConstIterator& operator++()
+    {
+        ++pCurrent;
+        return *this;
+    }
+
+protected:
+    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
+
+    const T* pCurrent;
+};
+
+// src: PDB 1.10.155 (class template BSTArrayIterator: the base, the protected constructor the array uses, the
+// destructor, the dereference and the increment)
+template <class T>
+class BSTArrayIterator : public BSTArrayConstIterator<T>
+{
+    template <class TElement, class TArrayAllocator>
+    friend class BSTArray;
+
+protected:
+    BSTArrayIterator(T* apItem) : BSTArrayConstIterator<T>(apItem) {}
+
+public:
+    ~BSTArrayIterator() {}
+
+    T& operator*() const { return *const_cast<T*>(this->pCurrent); }
+    BSTArrayIterator& operator++()
+    {
+        ++this->pCurrent;
+        return *this;
+    }
+};
+
+// src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: the constructor, the destructor, begin,
+// end, operator[], AddUninitialized, Add and Clear)
+template <class T, class TAllocator>
+class BSTArray : protected TAllocator, public BSTArrayBase
+{
+public:
+    BSTArray() {}
+    ~BSTArray() { Clear(true); }
+
+    BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->QBuffer())); }
+    BSTArrayIterator<T> end() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->QBuffer()) + size); }
+    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer())); }
+    BSTArrayConstIterator<T> end() const
+    {
+        return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size);
+    }
+
+    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
+
+    unsigned int AddUninitialized()
+    {
+        return BSTArrayBase::AddUninitialized(BSTArrayAllocatorFunctor<TAllocator>(this), this->QAllocSize(), sizeof(T));
+    }
+
+    unsigned int Add(const T& arItem)
+    {
+        const unsigned int uiIndex = AddUninitialized();
+        if (uiIndex != 0xffffffff) new (&(*this)[uiIndex]) T(arItem);
+        return uiIndex;
+    }
+
+    void Clear(bool abFreeMemory)
+    {
+        T* pElement = static_cast<T*>(this->QBuffer());
+        if (pElement)
+        {
+            const unsigned int uiCount = size;
+            for (unsigned int uiElement = 0; uiElement < uiCount; ++uiElement)
+            {
+                pElement->~T();
+                ++pElement;
+            }
+            if (abFreeMemory) this->Deallocate();
+            size = 0;
+        }
+    }
+};
+
+// BSScrapArrayAllocator is the shared header's scrap-heap allocator (BSScrapArray.h).
+
+// src: PDB 1.10.155 (class template BSScrapArray: the base)
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+{
+public:
+    BSScrapArray() {}
+};
+
+// src: PDB 1.10.155 (members, the constructor)
+class MenuModeCounterChangedEvent
+{
+public:
+    MenuModeCounterChangedEvent(const BSFixedString& arMenuName, bool abIncrementing) : MenuName(arMenuName), Incrementing(abIncrementing) {}
+
+    BSFixedString MenuName;
+    bool Incrementing;
+};
+
+struct MenuOpenCloseEvent;
+struct MenuModeChangeEvent;
+struct TutorialEvent;
+struct BGSHotloadCompletedEvent;
+
+// src: PDB 1.10.155 (class template BSTEventSource: the lock, the sink arrays and RegisterSink)
+template <class TEvent>
+class BSTEventSource
+{
+public:
+    // src: PC_PDB_2019 0x140c9d640 (the instance for MenuModeCounterChangedEvent)
+    void RegisterSink(BSTEventSink<TEvent>* apSink);
+
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink<TEvent>*, BSTArrayHeapAllocator> pSinksA;
+    BSTArray<BSTEventSink<TEvent>*, BSTArrayHeapAllocator> pPendingRegistersA;
+    BSTArray<BSTEventSink<TEvent>*, BSTArrayHeapAllocator> pPendingUnregistersA;
+    unsigned char cNotifying;
+};
+
+// src: PDB 1.10.155 (struct template BSTSingletonSDMOpStaticBuffer)
+template <class T>
+struct BSTSingletonSDMOpStaticBuffer
+{
+};
+
+// src: PDB 1.10.155 (struct template BSTSDMTraits; the typedef name is ours)
+template <class T, class TOperations>
+struct BSTSDMTraits
+{
+    typedef TOperations OperationsType;
+};
+
+// src: PDB 1.10.155 (struct template BSTSingletonSDMBase: its traits base and its private storage-operations base)
+template <class TTraits>
+struct BSTSingletonSDMBase : public TTraits, private TTraits::OperationsType
+{
+};
+
+// src: PDB 1.10.155 (struct template BSTSingletonSDM: the singleton base)
+template <class T, template <class> class TOperations>
+struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, TOperations<T> > >
+{
+};
+
+class InputEvent;
+
+// src: PDB 1.10.155 (the input receiver: its base, its member and its virtual function)
+class BSInputEventReceiver
+{
+public:
+    virtual void PerformInputProcessing(const InputEvent* apEvent) = 0;
+
+    unsigned int uiCurrInputTimeCount;
+};
+
+// src: PC_PDB_2019 0x142042160 (GetMenuOpen); src: PDB 1.10.155 (bases; the size, 0x250)
+class UI : public BSInputEventReceiver,
+           public BSTSingletonSDM<UI, BSTSingletonSDMOpStaticBuffer>,
+           public BSTEventSource<MenuOpenCloseEvent>,
+           public BSTEventSource<MenuModeChangeEvent>,
+           public BSTEventSource<MenuModeCounterChangedEvent>,
+           public BSTEventSource<TutorialEvent>
+{
+public:
+    bool GetMenuOpen(const BSFixedString& arMenuName);
+
+    uint8_t unknown178[0xd8];
+};
+
+class TESObjectList;
+
+// src: PDB 1.10.155 (bases, members; the form arrays)
+class TESDataHandler : public BSTEventSource<BGSHotloadCompletedEvent>,
+                       public BSTSingletonSDM<TESDataHandler, BSTSingletonSDMOpStaticBuffer>
+{
+public:
+    // src: PDB 1.10.155 (member template)
+    template <class TFunctor>
+    void ForEachFormOfType(ENUM_FORM_ID aeType, TFunctor& arFunc);
+
+    TESObjectList* pObjectList;
+    BSTArray<TESForm*, BSTArrayHeapAllocator> pFormArrayA[159];
+};
+
+namespace SettingHandlerMap
+{
+    // src: PC_PDB_2019 0x141c91bd0
+    void InstallSettingHandler(Setting* apSetting, void (*apHandler)(const Setting& arSetting));
+}
+
+namespace InterfaceStrings
+{
+    // src: PC_PDB_2019 0x14204aad0, 0x14204ab30, 0x14204bc10, 0x14204a830, 0x14204a890, 0x14204ab90, 0x14204b130,
+    // 0x14204b670, 0x14204b7f0, 0x14204c2d0, 0x14204c3f0, 0x14204c570, 0x14204c7b0, 0x14204b1f0, 0x14204b970,
+    // 0x14204bd90, 0x14204acb0, 0x14204ba90 (the menu name getters)
+    const BSFixedString& QConsole();
+    const BSFixedString& QConsoleNativeUIMenu();
+    const BSFixedString& QPauseMenu();
+    const BSFixedString& QBarterMenu();
+    const BSFixedString& QBookMenu();
+    const BSFixedString& QContainerMenu();
+    const BSFixedString& QExamineMenu();
+    const BSFixedString& QLevelUpMenu();
+    const BSFixedString& QLockpickingMenu();
+    const BSFixedString& QSleepWaitMenu();
+    const BSFixedString& QSPECIALMenu();
+    const BSFixedString& QTerminalMenu();
+    const BSFixedString& QTutorialMenu();
+    const BSFixedString& QFaderMenu();
+    const BSFixedString& QMainMenu();
+    const BSFixedString& QPipboyOpeningSequenceMenu();
+    const BSFixedString& QCreationClubMenu();
+    const BSFixedString& QMessageBoxMenu();
+}
+
+// Globals with no shared-map names, each read through its placeholder (src: PDB 1.10.155 for their names and types).
+extern BSTSet<BSFixedString, BSTScatterTableDefaultHashPolicy> MenuModeHandler_PausesRadio;  // MenuModeHandler::PausesRadio
+extern BSTSet<BSFixedString, BSTScatterTableDefaultHashPolicy> MenuModeHandler_PlayerIgnoresMenu;  // MenuModeHandler::PlayerIgnoresMenu
+extern BSTSet<BSFixedString, BSTScatterTableDefaultHashPolicy> MenuModeHandler_AudioIgnoresMenu;  // MenuModeHandler::AudioIgnoresMenu
+extern BSTSet<BGSSoundCategory*, BSTScatterTableDefaultHashPolicy> MenuModeHandler_PausableUICats;  // MenuModeHandler::PausableUICats
+extern SettingT<INISettingCollection> fMenuModeFadeOutTime;  // fMenuModeFadeOutTime
+extern SettingT<INISettingCollection> fMenuModeFadeInTime;  // fMenuModeFadeInTime
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;  // TESDataHandler's pinstanceS (src: PDB 1.10.155)
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;              // UI's pinstanceS (src: PDB 1.10.155)
+
+
+// The lambda of this function, written out as the closure the compiler generates (its constructor and its call operator), because the checker binds only placeholders.
+// src: PDB 1.10.155 (the lambda of InitSDM)
+struct SoundCategoryFormVisit
+{
+    SoundCategoryFormVisit() {}
+    BSContainer::ForEachResult TESAudio_lambda_7d06f4ab_operator_call(TESForm* apForm) const;
+};
+
+// src: PDB 1.10.155 (TESDataHandler::ForEachFormOfType, the instance for this function's lambda; the game inlines it)
+template <>
+inline void TESDataHandler::ForEachFormOfType<SoundCategoryFormVisit>(ENUM_FORM_ID aeType, SoundCategoryFormVisit& arFunc)
+{
+    for (TESForm* pForm : pFormArrayA[aeType])
+    {
+        if (pForm && arFunc.TESAudio_lambda_7d06f4ab_operator_call(pForm) == BSContainer::Stop)
+            break;
+    }
+}
+
+namespace
+{
+    namespace MenuModeHandler
+    {
+        // HandleMenuFadeOutIniChange (src: PDB 1.10.155): the shared map has no name at this address.
+        void MenuModeHandler_HandleMenuFadeOutIniChange(const Setting& arSetting);
+        // HandleMenuFadeInIniChange (src: PDB 1.10.155): the shared map has no name at this address.
+        void MenuModeHandler_HandleMenuFadeInIniChange(const Setting& arSetting);
+
+        // src: PDB 1.10.155 (base; the size, 0x8)
+        class MenuModeCounterListener : public BSTEventSink<MenuModeCounterChangedEvent>
+        {
+        public:
+            virtual BSEventNotifyControl ProcessEvent(const MenuModeCounterChangedEvent& aEvt,
+                                                      BSTEventSource<MenuModeCounterChangedEvent>* __formal);
+        };
+
+        extern MenuModeCounterListener MenuModeHandler_MenuListener;  // MenuModeHandler::MenuListener
+
+        // src: PC_PDB_2019 0x140c8f7f0
+        void InitSDM()
+        {
+            AutoMemContext memContext(MC_AUDIO_SOUND, false, __FILE__, __LINE__);
+
+            MenuModeHandler_PausesRadio.Clear(false);
+            MenuModeHandler_PausesRadio.AddElement(InterfaceStrings::QConsole());
+            MenuModeHandler_PausesRadio.AddElement(InterfaceStrings::QConsoleNativeUIMenu());
+            MenuModeHandler_PausesRadio.AddElement(InterfaceStrings::QPauseMenu());
+
+            MenuModeHandler_PlayerIgnoresMenu.Clear(false);
+            MenuModeHandler_PlayerIgnoresMenu.AddElement(InterfaceStrings::QBarterMenu());
+            MenuModeHandler_PlayerIgnoresMenu.AddElement(InterfaceStrings::QBookMenu());
+            MenuModeHandler_PlayerIgnoresMenu.AddElement(InterfaceStrings::QContainerMenu());
+            MenuModeHandler_PlayerIgnoresMenu.AddElement(InterfaceStrings::QExamineMenu());
+            MenuModeHandler_PlayerIgnoresMenu.AddElement(InterfaceStrings::QLevelUpMenu());
+            MenuModeHandler_PlayerIgnoresMenu.AddElement(InterfaceStrings::QLockpickingMenu());
+            MenuModeHandler_PlayerIgnoresMenu.AddElement(InterfaceStrings::QSleepWaitMenu());
+            MenuModeHandler_PlayerIgnoresMenu.AddElement(InterfaceStrings::QSPECIALMenu());
+            MenuModeHandler_PlayerIgnoresMenu.AddElement(InterfaceStrings::QTerminalMenu());
+            MenuModeHandler_PlayerIgnoresMenu.AddElement(InterfaceStrings::QTutorialMenu());
+
+            MenuModeHandler_AudioIgnoresMenu.Clear(false);
+            MenuModeHandler_AudioIgnoresMenu.AddElement(InterfaceStrings::QFaderMenu());
+            MenuModeHandler_AudioIgnoresMenu.AddElement(InterfaceStrings::QMainMenu());
+            MenuModeHandler_AudioIgnoresMenu.AddElement(InterfaceStrings::QPipboyOpeningSequenceMenu());
+            MenuModeHandler_AudioIgnoresMenu.AddElement(InterfaceStrings::QCreationClubMenu());
+
+            SettingHandlerMap::InstallSettingHandler(&fMenuModeFadeOutTime, &MenuModeHandler_HandleMenuFadeOutIniChange);
+            SettingHandlerMap::InstallSettingHandler(&fMenuModeFadeInTime, &MenuModeHandler_HandleMenuFadeInIniChange);
+
+            MenuModeHandler_PausableUICats.Clear(false);
+
+            BSTSingletonSDMBase_pinstanceS_TESDataHandler->ForEachFormOfType(static_cast<ENUM_FORM_ID>(134), SoundCategoryFormVisit());  // SNCT_ID
+
+            BSScrapArray<BSFixedString> menusToCheck;
+            menusToCheck.Add(InterfaceStrings::QConsole());
+            menusToCheck.Add(InterfaceStrings::QConsoleNativeUIMenu());
+            menusToCheck.Add(InterfaceStrings::QMessageBoxMenu());
+
+            for (BSFixedString& menuName : menusToCheck)
+            {
+                if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->GetMenuOpen(menuName))
+                {
+                    MenuModeCounterChangedEvent event(menuName, true);
+                    MenuModeHandler_MenuListener.ProcessEvent(event, 0);
+                }
+            }
+
+            BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->BSTEventSource<MenuModeCounterChangedEvent>::RegisterSink(&MenuModeHandler_MenuListener);
+        }
+    }
+}
+}   // namespace ns_MenuModeHandler_InitSDM
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x140c90be0
 namespace ns_RegisterAcousticChildMarker {
 // src: PC_PDB_2019 0x140c90be0
@@ -913,8 +1921,8 @@ public:
     BSPointerHandle(const BSPointerHandle& other) { this->handle = other.handle; }
 };
 
-extern char BSTScatterTableKernel_deadbeef_194[];
-extern BSSpinLock AcousticChildLock_2;
+extern char BSTScatterTableKernel_deadbeef_5[];
+extern BSSpinLock AcousticChildLock;
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -1100,7 +2108,7 @@ class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits:
 public:
     typedef BSTScatterTableKernel<Traits> Kernel;
 
-    BSTScatterTableBase() : BSTScatterTableKernel<Traits>(reinterpret_cast<typename Kernel::Entry*>(BSTScatterTableKernel_deadbeef_194)) { this->entries = 0; }
+    BSTScatterTableBase() : BSTScatterTableKernel<Traits>(reinterpret_cast<typename Kernel::Entry*>(BSTScatterTableKernel_deadbeef_5)) { this->entries = 0; }
 
     bool GetAtImpl(const typename Kernel::Key& key, typename Kernel::Value& value) const
     {
@@ -1236,7 +2244,7 @@ void RegisterAcousticChildMarker(BSPointerHandle<TESObjectREFR> aSpaceRef, BSPoi
         return;
 
     {
-        BSAutoLock<BSSpinLock> lock(AcousticChildLock_2);
+        BSAutoLock<BSSpinLock> lock(AcousticChildLock);
         if (!AcousticChildMarkerMap_at_8.GetAtImpl(aSpaceRef, spset)) {
             spset = new ChildMarkerSet();
             AcousticChildMarkerMap_at_8.SetAt(aSpaceRef, spset);
@@ -1292,12 +2300,12 @@ namespace
             unsigned int uiHash;
             BSCRC32::GenerateCRC(uiHash, akKey.iBits, 0);
             AlwaysMatchFunctor kFunctor;
-            return BSTScatterTableKernel_ConditionalRemoveAt_TESAudio_3(pEntries, uiHash, akKey, kFunctor);
+            return BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_BSTSetKeyValuePolicy(pEntries, uiHash, akKey, kFunctor);
         }
 
         unsigned int size() const { return uiCapacity - uiFree; }
 
-        bool BSTScatterTableKernel_ConditionalRemoveAt_TESAudio_3(Entry* apEntries, unsigned int auiHash, const BSPointerHandle<TESObjectREFR>& akKey, AlwaysMatchFunctor& arFunctor) throw();   // ConditionalRemoveAt<AlwaysMatchFunctor>
+        bool BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_BSTSetKeyValuePolicy(Entry* apEntries, unsigned int auiHash, const BSPointerHandle<TESObjectREFR>& akKey, AlwaysMatchFunctor& arFunctor) throw();   // ConditionalRemoveAt<AlwaysMatchFunctor>
 
         unsigned int uiPad00;      // 0x00
         unsigned int uiCapacity;   // 0x04
@@ -1382,7 +2390,7 @@ namespace
             unsigned int uiHash;
             BSCRC32::GenerateCRC(uiHash, akKey.iBits, 0);
             AlwaysMatchFunctor kFunctor;
-            return kTable.BSTScatterTableKernel_ConditionalRemoveAt_TESAudio_4(kTable.pEntries, uiHash, akKey, kFunctor);
+            return kTable.BSTScatterTableKernel_ConditionalRemoveAt_ChildMarkerSet(kTable.pEntries, uiHash, akKey, kFunctor);
         }
 
     private:
@@ -1412,7 +2420,7 @@ namespace
         class Kernel
         {
         public:
-            bool BSTScatterTableKernel_ConditionalRemoveAt_TESAudio_4(Entry* apEntries, unsigned int auiHash, const BSPointerHandle<TESObjectREFR>& akKey, AlwaysMatchFunctor& arFunctor) throw();   // ConditionalRemoveAt<AlwaysMatchFunctor>
+            bool BSTScatterTableKernel_ConditionalRemoveAt_ChildMarkerSet(Entry* apEntries, unsigned int auiHash, const BSPointerHandle<TESObjectREFR>& akKey, AlwaysMatchFunctor& arFunctor) throw();   // ConditionalRemoveAt<AlwaysMatchFunctor>
 
             unsigned int uiPad00;      // 0x00
             unsigned int uiCapacity;   // 0x04
@@ -1428,7 +2436,7 @@ namespace
     };
 }
 
-extern BSSpinLock AcousticChildLock_2;        // AcousticChildLock
+extern BSSpinLock AcousticChildLock;        // AcousticChildLock
 extern ChildMarkerMap AcousticChildMarkerMap;    // the child markers of each acoustic parent marker
 
 namespace
@@ -1438,7 +2446,7 @@ namespace
     void UnregisterAcousticChildMarker(BSPointerHandle<TESObjectREFR> aSpaceRef, BSPointerHandle<TESObjectREFR> aMarkerRef)
     {
         ChildMarkerSetPointer spChildren;
-        BSAutoLock<BSSpinLock> kLock(AcousticChildLock_2);
+        BSAutoLock<BSSpinLock> kLock(AcousticChildLock);
         if (AcousticChildMarkerMap.GetAt(aSpaceRef, spChildren))
         {
             spChildren.pObject->kChildren.Remove(aMarkerRef);
@@ -1506,7 +2514,7 @@ namespace
     };
 
     // BSTScatterTableBase<BSTSet<BSPointerHandle<TESObjectREFR>> traits>::ForEachImpl<SetForEachConstShimFunctor<lambda>>
-    void BSTScatterTableBase_ForEachImpl_TESAudio_2(void* apSet, const SetForEachConstShimFunctor& arFunctor) throw();
+    void BSTScatterTableBase_ForEachImpl_lambda_34daa4db(void* apSet, const SetForEachConstShimFunctor& arFunctor) throw();
 
     // src: PC_PDB_2019 (BSTSmartPointer<ChildMarkerSet, BSTSmartPointerIntrusiveRefCount>)
     class ChildMarkerSetPointer
@@ -1594,7 +2602,7 @@ namespace
     };
 }
 
-extern BSSpinLock AcousticChildLock_2;        // AcousticChildLock
+extern BSSpinLock AcousticChildLock;        // AcousticChildLock
 extern ChildMarkerMap AcousticChildMarkerMap;    // the child markers of each acoustic parent marker
 
 namespace
@@ -1604,12 +2612,12 @@ namespace
     void UpdateAcousticChildMarkers(BSPointerHandle<TESObjectREFR> aSpaceRef, bool aActivate)
     {
         ChildMarkerSetPointer spChildren;
-        BSAutoLock<BSSpinLock> kLock(AcousticChildLock_2);
+        BSAutoLock<BSSpinLock> kLock(AcousticChildLock);
         if (AcousticChildMarkerMap.GetAt(aSpaceRef, spChildren))
         {
             ActivateChildMarker kActivate = { &aActivate };
             SetForEachConstShimFunctor kShim = { &kActivate };
-            BSTScatterTableBase_ForEachImpl_TESAudio_2(spChildren.pObject->kChildren, kShim);
+            BSTScatterTableBase_ForEachImpl_lambda_34daa4db(spChildren.pObject->kChildren, kShim);
         }
     }
 }
@@ -1644,7 +2652,7 @@ struct MenuModeMessage {
 
 class MenuModeEventSource;
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern MenuModeEventSource MenuModeHandler_MenuListener;
 
 void MenuModeHandler_MenuModeCounterListener_ProcessEvent(MenuModeEventSource* source, const MenuModeMessage& message, bool defer);
@@ -1671,7 +2679,7 @@ public:
 
 struct NotifyOpenMenu {
     BSContainer::ForEachResult operator()(const BSFixedString& menu) const {
-        if (BSTSingletonSDMBase_pinstanceS_26->GetMenuOpen(menu)) {
+        if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->GetMenuOpen(menu)) {
             MenuModeMessage message(menu);
             MenuModeHandler_MenuModeCounterListener_ProcessEvent(&MenuModeHandler_MenuListener, message, false);
         }
@@ -1934,8 +2942,8 @@ namespace ns_TESAudioInitialLoadListener_ProcessEvent {
 class ScopedMemoryContext
 {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPreviousContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPreviousContext; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPreviousContext(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPreviousContext; }
 
     uint32_t uiPreviousContext;
 };
@@ -2081,15 +3089,15 @@ public:
     void ForEachFormOfType(unsigned int auiFormType, lambda_4d88665955b24f4419cc9141728c4f9c& arFunctor);
 };
 
-extern bool ESMLoaded_2;                                          // ESMLoaded
+extern bool ESMLoaded;                                          // ESMLoaded
 extern BSISoundCategory* NonDialogSubCategory_pNonDialogVoiceCategory;                             // NonDialogSubCategory::pNonDialogVoiceCategory
 extern BSTArray<BSISoundOutputModel*> PlayerOPMMgr_OPMArray;                // PlayerOPMMgr::OPMArray
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;                               // TESDataHandler::pinstanceS
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;                               // TESDataHandler::pinstanceS
 extern BSTEventSink<BGSHotloadCompletedEvent> PlayerOPMMgr_TheHotloadRefresher;        // PlayerOPMMgr::TheHotloadRefresher
-extern BSSpinLock AllAudioPauseLock_2;                                    // AllAudioPauseLock
-extern int AllAudioPauseCount_2;                                           // AllAudioPauseCount
-extern TESAudio::ScriptedMusicState* BSTSingletonSDMBase_pinstanceS_77;                 // TESAudio::ScriptedMusicState::pinstanceS
-extern void* pNoActivationSound_2;                                         // pNoActivationSound
+extern BSSpinLock AllAudioPauseLock;                                    // AllAudioPauseLock
+extern int AllAudioPauseCount;                                           // AllAudioPauseCount
+extern TESAudio::ScriptedMusicState* BSTSingletonSDMBase_pinstanceS_TESAudio;                 // TESAudio::ScriptedMusicState::pinstanceS
+extern void* pNoActivationSound;                                         // pNoActivationSound
 
 namespace
 {
@@ -2117,7 +3125,7 @@ namespace
         ScopedMemoryContext kContext(0x2f);
         if (akEvent.eStage == MainStatus::StageEvent::STAGE_DATA_LOADED)
         {
-            ESMLoaded_2 = true;
+            ESMLoaded = true;
             BSAudioManager_QInstance()->SetSpeedOfSound(BGSAudio::QPipboyRadioMinFrequency());
             BGSSoundCategory* pNonDialog = BGSAudio_QNonDialogVoiceSoundCategory();
             NonDialogSubCategory_pNonDialogVoiceCategory = pNonDialog ? &pNonDialog->kSoundCategory : 0;
@@ -2129,11 +3137,11 @@ namespace
             MenuModeHandler::InitSDM();
             PlayerOPMMgr_OPMArray.Clear();
             lambda_4d88665955b24f4419cc9141728c4f9c kAddOutputModel;
-            BSTSingletonSDMBase_pinstanceS_17->ForEachFormOfType(0x87, kAddOutputModel);
-            BSTSingletonSDMBase_pinstanceS_17->RegisterSink(&PlayerOPMMgr_TheHotloadRefresher);
+            BSTSingletonSDMBase_pinstanceS_TESDataHandler->ForEachFormOfType(0x87, kAddOutputModel);
+            BSTSingletonSDMBase_pinstanceS_TESDataHandler->RegisterSink(&PlayerOPMMgr_TheHotloadRefresher);
             {
-                BSAutoLock<BSSpinLock> kLock(AllAudioPauseLock_2);
-                if (AllAudioPauseCount_2 > 0)
+                BSAutoLock<BSSpinLock> kLock(AllAudioPauseLock);
+                if (AllAudioPauseCount > 0)
                 {
                     BGSSoundCategory* pMaster = BGSAudio_QMasterSoundCategory();
                     if (pMaster)
@@ -2147,8 +3155,8 @@ namespace
                     }
                 }
             }
-            TESObjectREFR_Events_RegisterForLoadGame(BSTSingletonSDMBase_pinstanceS_77);
-            pNoActivationSound_2 = 0;
+            TESObjectREFR_Events_RegisterForLoadGame(BSTSingletonSDMBase_pinstanceS_TESAudio);
+            pNoActivationSound = 0;
         }
         return BSEventNotifyControl_Continue;
     }

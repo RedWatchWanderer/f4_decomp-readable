@@ -60,7 +60,7 @@ void ImageSpaceModifierInstance_Stop(uint64_t arg1)
 }   // namespace ns_ImageSpaceModifierInstance_Stop
 
 // @f4 0x140396370
-namespace ns_ImageSpaceModifierInstanceForm_ctor_void {
+namespace ns_ImageSpaceModifierInstanceForm_ctor {
 extern "C" void NiObject_ctor(void* self);
 extern "C" void* ImageSpaceModifierInstanceForm_vftable;
 
@@ -95,10 +95,10 @@ extern "C" ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_ctor(I
     self->unk48 = 0;
     return self;
 }
-}   // namespace ns_ImageSpaceModifierInstanceForm_ctor_void
+}   // namespace ns_ImageSpaceModifierInstanceForm_ctor
 
 // @f4 0x1403963c0
-namespace ns_ImageSpaceModifierInstanceForm_ctor_TESImageSpaceModifier_float_NiAVObject {
+namespace ns_ImageSpaceModifierInstanceForm_ctor_TESImageSpaceModifier {
 // src: PC_PDB_2019 0x1403963c0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -144,7 +144,7 @@ ImageSpaceModifierInstanceForm::ImageSpaceModifierInstanceForm(TESImageSpaceModi
     (&spLastTarget.unk00)[0] = 0;
     fTransitionTime = 0.0f;
 }
-}   // namespace ns_ImageSpaceModifierInstanceForm_ctor_TESImageSpaceModifier_float_NiAVObject
+}   // namespace ns_ImageSpaceModifierInstanceForm_ctor_TESImageSpaceModifier
 
 // @f4 0x140396520
 namespace ns_ImageSpaceModifierInstanceForm_IsExpired {
@@ -171,7 +171,7 @@ extern "C" void ImageSpaceModifierInstanceForm_IsExpired(ImageSpaceModifierInsta
 
 // @f4 0x140396580
 namespace ns_ImageSpaceModifierInstanceForm_PrintInfo {
-extern "C" int BSsprintf_char_u_int64_char(char* buffer, uint64_t size, const char* format, ...);
+extern "C" int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* format, ...);
 
 struct Cls {
     uint8_t unk00[0x10];
@@ -194,7 +194,7 @@ extern "C" int ImageSpaceModifierInstanceForm_PrintInfo(Cls* self, char* buffer)
         void* p = self->unk30;
         void** vtbl2 = *reinterpret_cast<void***>(p);
         const char* r = reinterpret_cast<const char*(*)(void*)>(vtbl2[0x3a])(p);
-        return BSsprintf_char_u_int64_char(buffer, 0x800, "B %s %s", rdi, r);
+        return BSsprintf_char_uint64(buffer, 0x800, "B %s %s", rdi, r);
     }
     if (self->unk28 != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(self->unk28);
@@ -203,7 +203,7 @@ extern "C" int ImageSpaceModifierInstanceForm_PrintInfo(Cls* self, char* buffer)
         rdi = "(nullptr)";
     }
     double d = static_cast<double>(self->unk10);
-    return BSsprintf_char_u_int64_char(buffer, 0x800, "%s Str: %1.3f ", rdi, d);
+    return BSsprintf_char_uint64(buffer, 0x800, "%s Str: %1.3f ", rdi, d);
 }
 }   // namespace ns_ImageSpaceModifierInstanceForm_PrintInfo
 
@@ -377,7 +377,7 @@ extern TES *tes_2;
 class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-extern void *NiPointer_ImageSpaceModifierInstance_operator_assign_NiPointer_ImageSpaceModifierInstance(void *, void *);
+extern void *NiPointer_ImageSpaceModifierInstance_operator_assign_TES(void *, void *);
 extern void BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor(InstanceList *);
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
@@ -402,7 +402,7 @@ void ImageSpaceModifierInstanceForm::Stop(TESImageSpaceModifier *apMod) {
           if (node == head) {
             if (next) {
               head->m_pkNext = next->m_pkNext;
-              NiPointer_ImageSpaceModifierInstance_operator_assign_NiPointer_ImageSpaceModifierInstance(&head->m_item, &next->m_item);
+              NiPointer_ImageSpaceModifierInstance_operator_assign_TES(&head->m_item, &next->m_item);
               next->m_pkNext = 0;
               BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor(next);
               if (MemoryManager_Instance_uiinitFence != 2)
@@ -438,13 +438,13 @@ namespace ns_ImageSpaceModifierInstanceForm_Stop_BSFixedString {
 // src: public symbol name, PC_PDB_2019 0x140396df0
 
 // BSFixedString
-struct BSFixedString_140396df0
+struct LocalBSFixedString
 {
     const char* pData;
 };
 
 // TESImageSpaceModifier
-class TESImageSpaceModifier_140396df0
+class LocalTESImageSpaceModifier
 {
 public:
     virtual void unused0() = 0;
@@ -510,26 +510,26 @@ public:
 };
 
 // operator==(BSFixedString const&, char const*)
-bool operator_eq_BSFixedString_char(BSFixedString_140396df0 const& arLeft, const char* apRight);
+bool operator_eq_BSFixedString_char(LocalBSFixedString const& arLeft, const char* apRight);
 
 // ImageSpaceModifierInstanceForm::Stop(TESImageSpaceModifier*)
-void ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(TESImageSpaceModifier_140396df0* apMod);
+void ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(LocalTESImageSpaceModifier* apMod);
 
 // BSTArray<TESImageSpaceModifier*>
 struct ModArray
 {
-    TESImageSpaceModifier_140396df0** pData;
+    LocalTESImageSpaceModifier** pData;
     char pad[8];
     uint32_t uiCount;
 
-    TESImageSpaceModifier_140396df0** begin() const
+    LocalTESImageSpaceModifier** begin() const
     {
-        TESImageSpaceModifier_140396df0** p = nullptr;
+        LocalTESImageSpaceModifier** p = nullptr;
         if (uiCount)
             p = pData;
         return p;
     }
-    TESImageSpaceModifier_140396df0** end() const
+    LocalTESImageSpaceModifier** end() const
     {
         if (!uiCount)
             return nullptr;
@@ -538,32 +538,32 @@ struct ModArray
 };
 
 // TESDataHandler
-struct TESDataHandler_140396df0
+struct LocalTESDataHandler
 {
     char pad0[0x920];
     ModArray mods;
 };
 
-extern TESDataHandler_140396df0* BSTSingletonSDMBase_pinstanceS_17;
+extern LocalTESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // ImageSpaceModifierInstanceForm
-class ImageSpaceModifierInstanceForm_140396df0
+class LocalImageSpaceModifierInstanceForm
 {
 public:
     // Stop(BSFixedString const&)
-    static void ImageSpaceModifierInstanceForm_Stop_BSFixedString(BSFixedString_140396df0 const& arIModName);
+    static void ImageSpaceModifierInstanceForm_Stop_BSFixedString(LocalBSFixedString const& arIModName);
 };
 
-void ImageSpaceModifierInstanceForm_140396df0::ImageSpaceModifierInstanceForm_Stop_BSFixedString(BSFixedString_140396df0 const& arIModName)
+void LocalImageSpaceModifierInstanceForm::ImageSpaceModifierInstanceForm_Stop_BSFixedString(LocalBSFixedString const& arIModName)
 {
-    TESDataHandler_140396df0* pData = BSTSingletonSDMBase_pinstanceS_17;
-    TESImageSpaceModifier_140396df0* pFound = nullptr;
+    LocalTESDataHandler* pData = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+    LocalTESImageSpaceModifier* pFound = nullptr;
     ModArray const& mods = pData->mods;
-    TESImageSpaceModifier_140396df0** pFirst = mods.begin();
-    TESImageSpaceModifier_140396df0** pLast = mods.end();
+    LocalTESImageSpaceModifier** pFirst = mods.begin();
+    LocalTESImageSpaceModifier** pLast = mods.end();
     for (; pFirst != pLast; ++pFirst)
     {
-        TESImageSpaceModifier_140396df0* pMod = *pFirst;
+        LocalTESImageSpaceModifier* pMod = *pFirst;
         if (pMod != nullptr)
         {
             const char* pName = pMod->GetName();
@@ -969,11 +969,11 @@ void ImageSpaceModifierInstanceDOF::PrintInfo(char* buffer)
 }   // namespace ns_ImageSpaceModifierInstanceDOF_PrintInfo
 
 // @f4 0x1403975b0
-namespace ns_ImageSpaceModifierInstanceDOF_Trigger_ImageSpaceModifierInstance {
+namespace ns_ImageSpaceModifierInstanceDOF_Trigger {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
 void *MemoryManager_Allocate(MemoryManager *, size_t, size_t, bool);
 
@@ -1054,10 +1054,10 @@ struct ModifierList : HeapAllocated {
 };
 struct AllocationContext {
   unsigned previous;
-  AllocationContext(unsigned category) : previous(etMemContextS_2) {
-    etMemContextS_2 = category;
+  AllocationContext(unsigned category) : previous(etMemContextS) {
+    etMemContextS = category;
   }
-  void restore() const { etMemContextS_2 = previous; }
+  void restore() const { etMemContextS = previous; }
 };
 struct ModifierRegistry {
   char state[0xa0];
@@ -1093,21 +1093,21 @@ ImageSpaceModifierInstanceDOF *ImageSpaceModifierInstanceDOF_Trigger(float dista
   scope.restore();
   return result;
 }
-}   // namespace ns_ImageSpaceModifierInstanceDOF_Trigger_ImageSpaceModifierInstance
+}   // namespace ns_ImageSpaceModifierInstanceDOF_Trigger
 
 // @f4 0x1403977f0
-namespace ns_ImageSpaceModifierInstanceDOF_Trigger_ImageSpaceModifierInstance_2 {
+namespace ns_ImageSpaceModifierInstanceDOF_Trigger_NiAVObject {
 class MemoryManager;
 extern void MemoryManager_UpdateInitState(char*, unsigned*) throw();
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool) throw();
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 class MemoryContext {
     unsigned previous;
 public:
-    explicit MemoryContext(unsigned id) throw() : previous(etMemContextS_2) { etMemContextS_2 = id; }
-    ~MemoryContext() throw() { etMemContextS_2 = previous; }
+    explicit MemoryContext(unsigned id) throw() : previous(etMemContextS) { etMemContextS = id; }
+    ~MemoryContext() throw() { etMemContextS = previous; }
 };
 static inline void* Allocate(size_t size) throw() {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -1216,11 +1216,11 @@ ImageSpaceModifierInstanceDOF* ImageSpaceModifierInstanceDOF::Trigger(NiAVObject
     }
     return instance;
 }
-}   // namespace ns_ImageSpaceModifierInstanceDOF_Trigger_ImageSpaceModifierInstance_2
+}   // namespace ns_ImageSpaceModifierInstanceDOF_Trigger_NiAVObject
 
 // @f4 0x140397b00
 namespace ns_ImageSpaceModifierInstanceRB_PrintInfo {
-extern "C" const char string_175[];
+extern "C" const char str_RB_Rampup_f_Start_f_Rampdown_f_DownStart[];
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 struct TransformInfo {
@@ -1235,23 +1235,23 @@ struct TransformInfo {
 
 int ImageSpaceModifierInstanceRB_PrintInfo(TransformInfo* info, char* buffer)
 {
-    return FormatTextBuffer(buffer, 0x800, string_175, info->x4c, info->x50, info->x54, info->x58, info->x10);
+    return FormatTextBuffer(buffer, 0x800, str_RB_Rampup_f_Start_f_Rampdown_f_DownStart, info->x4c, info->x50, info->x54, info->x58, info->x10);
 }
 }   // namespace ns_ImageSpaceModifierInstanceRB_PrintInfo
 
 // @f4 0x140397d70
-namespace ns_ImageSpaceModifierInstanceRB_Trigger_float_float_float_float_float_NiPoint2_float {
+namespace ns_ImageSpaceModifierInstanceRB_Trigger_NiPoint2 {
 class MemoryManager;
 extern void MemoryManager_UpdateInitState(char*, unsigned*) throw();
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool) throw();
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 class MemoryContext {
     unsigned previous;
 public:
-    explicit MemoryContext(unsigned id) throw() : previous(etMemContextS_2) { etMemContextS_2 = id; }
-    ~MemoryContext() throw() { etMemContextS_2 = previous; }
+    explicit MemoryContext(unsigned id) throw() : previous(etMemContextS) { etMemContextS = id; }
+    ~MemoryContext() throw() { etMemContextS = previous; }
 };
 static inline void* Allocate(size_t size) throw() {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -1371,49 +1371,49 @@ ImageSpaceModifierInstanceRB* ImageSpaceModifierInstanceRB::Trigger(float afStre
     }
     return instance;
 }
-}   // namespace ns_ImageSpaceModifierInstanceRB_Trigger_float_float_float_float_float_NiPoint2_float
+}   // namespace ns_ImageSpaceModifierInstanceRB_Trigger_NiPoint2
 
 // @f4 0x140397f80
-namespace ns_lambda_0daa8d07_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_ImageSpaceModifierInstance_lambda_0daa8d07_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_0daa8d07_operator_call(const uint32_t& key, void* const& item)
+bool ImageSpaceModifierInstance_lambda_0daa8d07_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_0daa8d07_operator_call
+}   // namespace ns_ImageSpaceModifierInstance_lambda_0daa8d07_operator_call
 
 // @f4 0x140398010
-namespace ns_lambda_5c477bcd_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_ImageSpaceModifierInstance_lambda_5c477bcd_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_5c477bcd_operator_call(void*, void* entry)
+bool ImageSpaceModifierInstance_lambda_5c477bcd_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_5c477bcd_operator_call
+}   // namespace ns_ImageSpaceModifierInstance_lambda_5c477bcd_operator_call
 
 // @f4 0x140398030
-namespace ns_lambda_5c477bcd_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_ImageSpaceModifierInstance_lambda_5c477bcd_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_5c477bcd_helper_func_cdecl(void* const& item)
+bool ImageSpaceModifierInstance_lambda_5c477bcd_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_5c477bcd_helper_func_cdecl
+}   // namespace ns_ImageSpaceModifierInstance_lambda_5c477bcd_helper_func_cdecl
 
 // @f4 0x140398150
 namespace ns_ImageSpaceModifierInstance_ctor {
@@ -1505,7 +1505,7 @@ uint64_t ImageSpaceModifierInstance_dtor(uint64_t arg1)
 }   // namespace ns_ImageSpaceModifierInstance_dtor
 
 // @f4 0x140398250
-namespace ns_NiPointer_ImageSpaceModifierInstance_operator_assign_ImageSpaceModifierInstance {
+namespace ns_NiPointer_ImageSpaceModifierInstance_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1521,7 +1521,7 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_ImageSpaceModifierInstance_operator_assign_ImageSpaceModifierInstance(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_ImageSpaceModifierInstance_operator_assign(RefCell42a* self, RefCounted42a* next)
 {
     RefCounted42a* prev = self->held;
 
@@ -1539,7 +1539,7 @@ RefCell42a* NiPointer_ImageSpaceModifierInstance_operator_assign_ImageSpaceModif
 
     return self;
 }
-}   // namespace ns_NiPointer_ImageSpaceModifierInstance_operator_assign_ImageSpaceModifierInstance
+}   // namespace ns_NiPointer_ImageSpaceModifierInstance_operator_assign
 
 // @f4 0x1403982d0
 namespace ns_ImageSpaceModifierFinder_operator_call {

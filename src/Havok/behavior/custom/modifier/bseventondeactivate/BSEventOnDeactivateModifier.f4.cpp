@@ -3,7 +3,7 @@
 #include <intrin.h>
 
 // @f4 0x141f67130
-namespace ns_BSEventOnDeactivateModifier_ctor_BSEventOnDeactivateModifier {
+namespace ns_BSEventOnDeactivateModifier_ctor_2 {
 // BSEventOnDeactivateModifier copy constructor (src: RTTI vtable names stored). Copies the
 // event to send (id and payload).
 
@@ -66,18 +66,18 @@ struct hkbEventProperty {
     hkRefPtr payload;    // +0x08
 };
 
-class hkbNode_ctor_hkbNode_ {
+class hkbNode_ctor_ {
 public:
-    hkbNode_ctor_hkbNode_(const hkbNode_ctor_hkbNode_& o);
-    virtual ~hkbNode_ctor_hkbNode_();
+    hkbNode_ctor_(const hkbNode_ctor_& o);
+    virtual ~hkbNode_ctor_();
     uint8_t unk08[0x28];
     struct Flags { uint64_t bits; void Or(uint64_t m) { bits |= m; } } flags; // +0x30
     uint8_t unk38[0x18];
 };
 
-class hkbModifier : public hkbNode_ctor_hkbNode_ {
+class hkbModifier : public hkbNode_ctor_ {
 public:
-    hkbModifier(const hkbModifier& o) : hkbNode_ctor_hkbNode_(o) { enable = o.enable; }
+    hkbModifier(const hkbModifier& o) : hkbNode_ctor_(o) { enable = o.enable; }
     virtual ~hkbModifier();
     bool enable;         // +0x50
 };
@@ -105,4 +105,4 @@ BSEventOnDeactivateModifier::BSEventOnDeactivateModifier(const BSEventOnDeactiva
     }
     flags.Or(3);
 }
-}   // namespace ns_BSEventOnDeactivateModifier_ctor_BSEventOnDeactivateModifier
+}   // namespace ns_BSEventOnDeactivateModifier_ctor_2

@@ -2,6 +2,10 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include <xmmintrin.h>
+#include <locale.h>
+#include <windows.h>
 
 // @f4 0x1416de480
 namespace ns_hkFileSystem_Entry_getName {
@@ -200,13 +204,13 @@ struct Item8 {
     void* unk00;
 };
 
-void hkStringPtr_ctor_hkStringPtr(Item8* item, void* arg);
+void hkStringPtr_ctor_2(Item8* item, void* arg);
 
 void hkArrayUtil_constructWithCopy_hkStringPtr(Item8* items, int count, void* arg)
 {
     for (int i = 0; i < count; ++i) {
         if (items != 0) {
-            hkStringPtr_ctor_hkStringPtr(items, arg);
+            hkStringPtr_ctor_2(items, arg);
         }
         ++items;
     }
@@ -214,7 +218,7 @@ void hkArrayUtil_constructWithCopy_hkStringPtr(Item8* items, int count, void* ar
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkStringPtr
 
 // @f4 0x1416deba0
-namespace ns_hkFileSystem_Entry_ctor_hkFileSystem_Entry {
+namespace ns_hkFileSystem_Entry_ctor {
 struct Object;
 struct Object2;
 
@@ -238,21 +242,21 @@ struct Object2
     int m20; // +0x20
 };
 
-void hkStringPtr_ctor_hkStringPtr(void*, void*);
+void hkStringPtr_ctor_2(void*, void*);
 
-void* hkFileSystem_Entry_ctor_hkFileSystem_Entry(Object2* apArg1, Object* apArg2)
+void* hkFileSystem_Entry_ctor(Object2* apArg1, Object* apArg2)
 {
     apArg1->m0 = apArg2->m0;
-    hkStringPtr_ctor_hkStringPtr(&apArg1->m8, &apArg2->m8);
+    hkStringPtr_ctor_2(&apArg1->m8, &apArg2->m8);
     apArg1->m10 = apArg2->m10;
     apArg1->m18 = apArg2->m18;
     apArg1->m20 = apArg2->m20;
     return apArg1;
 }
-}   // namespace ns_hkFileSystem_Entry_ctor_hkFileSystem_Entry
+}   // namespace ns_hkFileSystem_Entry_ctor
 
 // @f4 0x1416debf0
-namespace ns_hkFileSystem_Entry_ctor_void {
+namespace ns_hkFileSystem_Entry_ctor_2 {
 struct Container
 {
     void* unk00;
@@ -262,18 +266,18 @@ struct Container
     uint32_t unk20;
 };
 
-void hkStringPtr_ctor_void(void* self);
+void hkStringPtr_ctor(void* self);
 
-Container* hkFileSystem_Entry_ctor_void(Container* self)
+Container* hkFileSystem_Entry_ctor_2(Container* self)
 {
     self->unk00 = 0;
-    hkStringPtr_ctor_void(&self->unk08);
+    hkStringPtr_ctor(&self->unk08);
     self->unk10 = 0;
     self->unk18 = -1;
     self->unk20 = 0;
     return self;
 }
-}   // namespace ns_hkFileSystem_Entry_ctor_void
+}   // namespace ns_hkFileSystem_Entry_ctor_2
 
 // @f4 0x1416dec40
 namespace ns_hkRefPtr_hkFileSystem_Iterator_Impl_dtor {
@@ -531,7 +535,7 @@ void hkBufferedStreamWriter_operator_new(unsigned long long value)
 }   // namespace ns_hkBufferedStreamWriter_operator_new
 
 // @f4 0x1416dee80
-namespace ns_hkRefPtr_hkFileSystem_Iterator_Impl_operator_assign_hkFileSystem_Iterator_Impl {
+namespace ns_hkRefPtr_hkFileSystem_Iterator_Impl_operator_assign {
 class hkReferencedObject {
 public:
     virtual ~hkReferencedObject();
@@ -595,10 +599,10 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
     }
     m_pntr = e;
 }
-}   // namespace ns_hkRefPtr_hkFileSystem_Iterator_Impl_operator_assign_hkFileSystem_Iterator_Impl
+}   // namespace ns_hkRefPtr_hkFileSystem_Iterator_Impl_operator_assign
 
 // @f4 0x1416def10
-namespace ns_hkRefPtr_hkFileSystem_Iterator_Impl_operator_assign_hkRefNew_hkFileSystem_Iterator_Impl {
+namespace ns_hkRefPtr_hkFileSystem_Iterator_Impl_operator_assign_hkRefNew {
 // src: reasoned 0x1416def10
 class hkRefObj {
 public:
@@ -627,7 +631,7 @@ void hkRefPtr_hkFileSystem_Iterator_Impl_operator_assign(hkRefPtr_x* self, hkRef
     }
     self->m_pntr = e.m_pntr;
 }
-}   // namespace ns_hkRefPtr_hkFileSystem_Iterator_Impl_operator_assign_hkRefNew_hkFileSystem_Iterator_Impl
+}   // namespace ns_hkRefPtr_hkFileSystem_Iterator_Impl_operator_assign_hkRefNew
 
 // @f4 0x1416defa0
 namespace ns_hkArrayBase_hkFileSystem_Entry_pushBack {
@@ -662,7 +666,7 @@ struct Object3
     int m20; // +0x20
 };
 
-void hkStringPtr_ctor_hkStringPtr(void*, void*);
+void hkStringPtr_ctor_2(void*, void*);
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
 void hkArrayBase_hkFileSystem_Entry_pushBack(Object* apArg1, void* apArg2, Object2* apArg3)
@@ -676,7 +680,7 @@ void hkArrayBase_hkFileSystem_Entry_pushBack(Object* apArg1, void* apArg2, Objec
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40);
         sub->m0 = apArg3->m0;
-        hkStringPtr_ctor_hkStringPtr(&sub->m8, &apArg3->m8);
+        hkStringPtr_ctor_2(&sub->m8, &apArg3->m8);
         sub->m10 = apArg3->m10;
         sub->m18 = apArg3->m18;
         sub->m20 = apArg3->m20;
@@ -685,3 +689,224 @@ void hkArrayBase_hkFileSystem_Entry_pushBack(Object* apArg1, void* apArg2, Objec
     ++apArg1->m8;
 }
 }   // namespace ns_hkArrayBase_hkFileSystem_Entry_pushBack
+
+// @f4 0x1416df030
+namespace ns_hkArrayBase_hkStringPtr_pushBack {
+struct Item8;
+
+struct Object {
+    void* items;
+    int32_t size;
+    uint32_t sizeAndFlags;
+};
+
+void hkArrayUtil_reserveMore(void* lock, Object* array, int32_t itemSize);
+void hkStringPtr_ctor_2(Item8*,void*);
+
+void hkArrayBase_hkStringPtr_pushBack(Object* array, void* lock, void* src)
+{
+    if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
+        hkArrayUtil_reserveMore(lock, array, 8);
+
+    void* slot = (char*)array->items + (int64_t)array->size * 8;
+    if (slot != 0)
+        hkStringPtr_ctor_2((Item8*)slot, src);
+
+    ++array->size;
+}
+}   // namespace ns_hkArrayBase_hkStringPtr_pushBack
+
+// @f4 0x1416df090
+namespace ns_hkFileSystem_DirectoryListing_addEntry {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    void* m0; // +0x0
+    int m8; // +0x8
+    int mc; // +0xc
+};
+
+struct Object2
+{
+    void* m0; // +0x0
+    unsigned char m8; // +0x8
+    uint8_t pad9[0x7];
+    void* m10; // +0x10
+    void* m18; // +0x18
+    int m20; // +0x20
+};
+
+struct Object3
+{
+    void* m0; // +0x0
+    unsigned char m8; // +0x8
+    uint8_t pad9[0x7];
+    void* m10; // +0x10
+    void* m18; // +0x18
+    int m20; // +0x20
+};
+
+extern unsigned char hkContainerHeapAllocator_s_alloc[];
+void hkStringPtr_ctor_2(void*, void*);
+void hkArrayUtil_reserveMore(void*, Object*, int);
+
+void hkFileSystem_DirectoryListing_addEntry(Object* apArg1, Object2* apArg2)
+{
+    if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
+    {
+        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, apArg1, 0x28);
+    }
+    Object3* value4 = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40);
+    if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40) != 0)
+    {
+        Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40);
+        sub->m0 = apArg2->m0;
+        hkStringPtr_ctor_2(&sub->m8, &apArg2->m8);
+        sub->m10 = apArg2->m10;
+        sub->m18 = apArg2->m18;
+        sub->m20 = apArg2->m20;
+        value4 = sub;
+    }
+    ++apArg1->m8;
+}
+}   // namespace ns_hkFileSystem_DirectoryListing_addEntry
+
+// @f4 0x1416df150
+namespace ns_hkArrayBase_hkStringPtr_popBack {
+class hkStringPtr
+{
+    char* m_string;
+
+public:
+    ~hkStringPtr();
+};
+
+template <class Element>
+class hkArrayBase
+{
+protected:
+    Element* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+
+public:
+    void popBack(int numToRemove);
+};
+
+// src: PC_PDB_2019 0x1416df150
+template <>
+void hkArrayBase<hkStringPtr>::popBack(int numToRemove)
+{
+    __int64 newSize = static_cast<__int64>(m_size) - numToRemove;
+    hkStringPtr* p = m_data + newSize;
+    for (int i = numToRemove - 1; i >= 0; --i)
+    {
+        p[i].~hkStringPtr();
+    }
+    m_size -= numToRemove;
+}
+}   // namespace ns_hkArrayBase_hkStringPtr_popBack
+
+// @f4 0x1416df1b0
+namespace ns_hkArray_hkFileSystem_Entry_hkContainerHeapAllocator_pushBack {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    void* m0; // +0x0
+    int m8; // +0x8
+    int mc; // +0xc
+};
+
+struct Object2
+{
+    void* m0; // +0x0
+    unsigned char m8; // +0x8
+    uint8_t pad9[0x7];
+    void* m10; // +0x10
+    void* m18; // +0x18
+    int m20; // +0x20
+};
+
+struct Object3
+{
+    void* m0; // +0x0
+    unsigned char m8; // +0x8
+    uint8_t pad9[0x7];
+    void* m10; // +0x10
+    void* m18; // +0x18
+    int m20; // +0x20
+};
+
+extern unsigned char hkContainerHeapAllocator_s_alloc[];
+void hkStringPtr_ctor_2(void*, void*);
+void hkArrayUtil_reserveMore(void*, Object*, int);
+
+void hkArray_hkFileSystem_Entry_hkContainerHeapAllocator_pushBack(Object* apArg1, Object2* apArg2)
+{
+    if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
+    {
+        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, apArg1, 0x28);
+    }
+    Object3* value4 = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40);
+    if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40) != 0)
+    {
+        Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40);
+        sub->m0 = apArg2->m0;
+        hkStringPtr_ctor_2(&sub->m8, &apArg2->m8);
+        sub->m10 = apArg2->m10;
+        sub->m18 = apArg2->m18;
+        sub->m20 = apArg2->m20;
+        value4 = sub;
+    }
+    ++apArg1->m8;
+}
+}   // namespace ns_hkArray_hkFileSystem_Entry_hkContainerHeapAllocator_pushBack
+
+// @f4 0x1416df240
+namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_pushBack {
+struct Item8;
+struct Object;
+
+struct LocalObject {
+    void* items;
+    int32_t size;
+    uint32_t sizeAndFlags;
+};
+
+extern uint8_t hkContainerHeapAllocator_s_alloc;
+void hkArrayUtil_reserveMore(void*,Object*,int32_t);
+void hkStringPtr_ctor_2(Item8*,void*);
+
+void hkArray_hkStringPtr_hkContainerHeapAllocator_pushBack(LocalObject* array, const void* item)
+{
+    if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
+        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (Object*)array, 8);
+
+    void* slot = (char*)array->items + (int64_t)array->size * 8;
+    if (slot != 0)
+        hkStringPtr_ctor_2((Item8*)slot, (void*)item);
+
+    ++array->size;
+}
+}   // namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_pushBack
+
+// @f4 0x142ae0c60
+namespace ns_init_hkSingletonRegisterhkFileSystem {
+extern "C" {
+    extern void* hkSingletonInitList_2;
+    extern void* hkSingletonRegisterhkFileSystem_m_next;
+    extern float hkSingletonRegisterhkFileSystem;
+}
+
+void init_hkSingletonRegisterhkFileSystem() {
+    void* temp = hkSingletonInitList_2;
+    hkSingletonRegisterhkFileSystem_m_next = temp;
+    hkSingletonInitList_2 = (void*)&hkSingletonRegisterhkFileSystem;
+}
+}   // namespace ns_init_hkSingletonRegisterhkFileSystem

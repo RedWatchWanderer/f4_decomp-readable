@@ -40,7 +40,7 @@ public:
     PipboyValue* pParentValue;
     PipboyValue(unsigned __int64 parentValue);
 };
-extern unsigned int BSTScatterTableKernel_deadbeef_12;
+extern unsigned int BSTScatterTableKernel_deadbeef_uint_BSTSetKeyValuePolicy;
 class PipboyArray : public PipboyValue {
 public:
     PipboyElementArray<PipboyValue*> Elements;
@@ -52,7 +52,7 @@ public:
 };
 // src: PC_PDB_2019 0x140c04160
 PipboyArray::PipboyArray(PipboyValue* apParent)
-    : PipboyValue(reinterpret_cast<unsigned __int64>(apParent)), AddedElementsIds(&BSTScatterTableKernel_deadbeef_12)
+    : PipboyValue(reinterpret_cast<unsigned __int64>(apParent)), AddedElementsIds(&BSTScatterTableKernel_deadbeef_uint_BSTSetKeyValuePolicy)
 {
     bNewlyCreated = true;
 }
@@ -85,13 +85,13 @@ public:
 };
 
 class BSTScatterTableBaseUInt;
-void BSTScatterTableBase_dtor_ExtraDataList(BSTScatterTableBaseUInt* table);
+void BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(BSTScatterTableBaseUInt* table);
 
 // The scatter table behind BSTSet<unsigned int>; its destructor is out of line.
 class BSTScatterTableBaseUInt
 {
 public:
-    ~BSTScatterTableBaseUInt() { BSTScatterTableBase_dtor_ExtraDataList(this); }
+    ~BSTScatterTableBaseUInt() { BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(this); }
 
     unsigned int uiSize;
     unsigned int uiFree;

@@ -10,23 +10,23 @@
 #include "BSTArray.h"
 
 // @f4 0x1404df740
-namespace ns_lambda_3917b636_operator_call_TESLoadScreen {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_TESLoadScreen_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_TESLoadScreen(const uint32_t& key, void* const& item)
+bool TESLoadScreen_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_TESLoadScreen
+}   // namespace ns_TESLoadScreen_lambda_3917b636_operator_call
 
 // @f4 0x1404df790
-namespace ns_lambda_4b841932_operator_call_TESLoadScreen {
+namespace ns_TESLoadScreen_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -46,27 +46,27 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_TESLoadScreen(void* unused, Record** recordSlot) {
+bool TESLoadScreen_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_TESLoadScreen
+}   // namespace ns_TESLoadScreen_lambda_4b841932_operator_call
 
 // @f4 0x1404df7e0
 namespace ns_TESLoadScreen_ctor {
 extern "C" void TESForm_ctor(void* self);
 extern "C" void TESCondition_ctor(void* self);
-extern "C" void BGSLocalizedString_ctor_void(void* self);
+extern "C" void BGSLocalizedString_ctor(void* self);
 extern "C" void TESForm_SetInitialized(void* self, bool flag);
 extern "C" void* TESLoadScreen_vftable;
 
@@ -86,7 +86,7 @@ extern "C" TESLoadScreen* TESLoadScreen_ctor(TESLoadScreen* self)
     self->vtable = &TESLoadScreen_vftable;
     TESCondition_ctor(&self->unk20);
     self->unk28 = 0;
-    BGSLocalizedString_ctor_void(&self->unk30);
+    BGSLocalizedString_ctor(&self->unk30);
     self->unk1a = 0x54;
     TESForm_SetInitialized(self, true);
     return self;
@@ -198,12 +198,12 @@ struct TESFile
     uint32_t chunkSize;          // +0x2b8
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextSave
 {
-    explicit ContextSave(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSave(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
@@ -275,8 +275,8 @@ void       TESForm_LoadForm(ExtraForm* form, TESFile* file);
 void       TESForm_SetInitialized(ExtraForm* form, uint32_t value);
 int32_t    TESFile_GetTESChunk(TESFile* file);
 bool       TESFile_NextChunk(TESFile* file);
-bool       TESFile_GetChunkData_void_u_int(TESFile* file, void* buffer, uint32_t size);
-void       MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
+bool       TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
+void       MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
 void       MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
 void       BGSLocalizedString_LoadChunk(void* list, TESFile* file);
 void       TESCondition_Load(void* conditions, TESFile* file);
@@ -289,7 +289,7 @@ void       TESForm_LoadSoundTagComponent(ExtraForm* form, TESFile* file);
 void       MemoryManager_UpdateInitState(void* heap, uint32_t* state);
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t  pfilename_TESLoadScreen;
+extern uint8_t  pfilename;
 
 bool ExtraForm::TESLoadScreen_Load(TESFile* file)
 {
@@ -310,8 +310,8 @@ bool ExtraForm::TESLoadScreen_Load(TESFile* file)
                     void* mem = AllocateDefaultAlignedBytes(0x50);
                     extra = mem ? TESLoadScreen_LoadNIFData_ctor(mem) : 0;
                 }
-                TESFile_GetChunkData_char(file, &pfilename_TESLoadScreen);
-                extra->model.SetModel(&pfilename_TESLoadScreen);
+                TESFile_GetChunkData_char(file, &pfilename);
+                extra->model.SetModel(&pfilename);
             }
             break;
         case 0x44414d56:
@@ -321,9 +321,9 @@ bool ExtraForm::TESLoadScreen_Load(TESFile* file)
             {
                 ContextSave context(0x62);
                 ScrapBuffer buffer;
-                MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&buffer, file->chunkSize, 8);
+                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
                 char* text = buffer.data;
-                TESFile_GetChunkData_void_u_int(file, text, file->chunkSize);
+                TESFile_GetChunkData_uint(file, text, file->chunkSize);
                 SetFormEditorID(text);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
                 context.Restore();
@@ -344,7 +344,7 @@ bool ExtraForm::TESLoadScreen_Load(TESFile* file)
         case 0x4d414e4e:
             {
                 uint32_t value = 0;
-                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                TESFile_GetChunkData_uint(file, &value, 4);
                 if (!extra) {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -361,12 +361,12 @@ bool ExtraForm::TESLoadScreen_Load(TESFile* file)
                     void* mem = MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
                     extra = mem ? TESLoadScreen_LoadNIFData_ctor(mem) : 0;
                 }
-            TESFile_GetChunkData_void_u_int(file, &extra->range, 4);
+            TESFile_GetChunkData_uint(file, &extra->range, 4);
             break;
         case 0x4d414e54:
             {
                 uint32_t value = 0;
-                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                TESFile_GetChunkData_uint(file, &value, 4);
                 if (!extra) {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -394,7 +394,7 @@ bool ExtraForm::TESLoadScreen_Load(TESFile* file)
                 }
                 extra = created;
             }
-            TESFile_GetChunkData_void_u_int(file, &extra->lower, 8);
+            TESFile_GetChunkData_uint(file, &extra->lower, 8);
             break;
         case 0x4e525450:
             LoadPattern(file);
@@ -550,11 +550,11 @@ void TESLoadScreen::InitItemImpl()
 // @f4 0x1404dff40
 namespace ns_TESLoadScreen_CanDisplay {
 extern unsigned __int64 pPlayer_2;
-void TESCondition_IsTrue_TESObjectREFR_TESObjectREFR(unsigned __int64, unsigned __int64, unsigned __int64);
+void TESCondition_IsTrue_TESObjectREFR(unsigned __int64, unsigned __int64, unsigned __int64);
 
 void TESLoadScreen_CanDisplay(unsigned __int64 auiArg0)
 {
-	TESCondition_IsTrue_TESObjectREFR_TESObjectREFR(auiArg0 + 0x20, pPlayer_2, pPlayer_2);
+	TESCondition_IsTrue_TESObjectREFR(auiArg0 + 0x20, pPlayer_2, pPlayer_2);
 }
 }   // namespace ns_TESLoadScreen_CanDisplay
 
@@ -611,75 +611,75 @@ void TESLoadScreen_GetLoadingText(Object* apArg1)
 }   // namespace ns_TESLoadScreen_GetLoadingText
 
 // @f4 0x1404dffb0
-namespace ns_lambda_1daff324_ctor {
+namespace ns_TESLoadScreen_lambda_1daff324_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_1daff324_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESLoadScreen_lambda_1daff324_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_1daff324_ctor
+}   // namespace ns_TESLoadScreen_lambda_1daff324_ctor
 
 // @f4 0x1404dffc0
-namespace ns_lambda_1daff324_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESLoadScreen_lambda_1daff324_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_1daff324_operator_call(const uint32_t& key, void* const& item)
+bool TESLoadScreen_lambda_1daff324_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_1daff324_operator_call
+}   // namespace ns_TESLoadScreen_lambda_1daff324_operator_call
 
 // @f4 0x1404e0040
-namespace ns_lambda_3009f38c_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_TESLoadScreen_lambda_3009f38c_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3009f38c_operator_call(const uint32_t& key, void* const& item)
+bool TESLoadScreen_lambda_3009f38c_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3009f38c_operator_call
+}   // namespace ns_TESLoadScreen_lambda_3009f38c_operator_call
 
 // @f4 0x1404e00d0
-namespace ns_lambda_f6caae38_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESLoadScreen_lambda_f6caae38_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_f6caae38_operator_call(void*, void* entry)
+bool TESLoadScreen_lambda_f6caae38_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_f6caae38_operator_call
+}   // namespace ns_TESLoadScreen_lambda_f6caae38_operator_call
 
 // @f4 0x1404e00f0
-namespace ns_lambda_f6caae38_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESLoadScreen_lambda_f6caae38_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_f6caae38_helper_func_cdecl(void* const& item)
+bool TESLoadScreen_lambda_f6caae38_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_f6caae38_helper_func_cdecl
+}   // namespace ns_TESLoadScreen_lambda_f6caae38_helper_func_cdecl
 
 // @f4 0x1404e0140
-namespace ns_lambda_10e2142b_operator_call {
+namespace ns_TESLoadScreen_lambda_10e2142b_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -699,24 +699,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_10e2142b_operator_call(void* unused, Record** recordSlot) {
+bool TESLoadScreen_lambda_10e2142b_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_10e2142b_operator_call
+}   // namespace ns_TESLoadScreen_lambda_10e2142b_operator_call
 
 // @f4 0x1404e0190
-namespace ns_lambda_10e2142b_helper_func_cdecl {
+namespace ns_TESLoadScreen_lambda_10e2142b_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -724,23 +724,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_10e2142b_helper_func_cdecl(ManagedObject* const& object)
+bool TESLoadScreen_lambda_10e2142b_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_10e2142b_helper_func_cdecl
+}   // namespace ns_TESLoadScreen_lambda_10e2142b_helper_func_cdecl
 
 // @f4 0x1404e0220
 namespace ns_ConcreteFormFactory_TESLoadScreen_84_ctor {
@@ -1051,7 +1051,7 @@ extern void* TESLoadScreen_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
 void TESForm_ctor(Result1*);
 void TESCondition_ctor(void*);
-void BGSLocalizedString_ctor_void(void*);
+void BGSLocalizedString_ctor(void*);
 void TESForm_SetInitialized(Result1*, unsigned char);
 
 Result1* ConcreteFormFactory_TESLoadScreen_84_Create()
@@ -1067,7 +1067,7 @@ Result1* ConcreteFormFactory_TESLoadScreen_84_Create()
 	r1->pVtable = TESLoadScreen_vftable;
 	TESCondition_ctor(&r1->k20);
 	r1->u28 = 0;
-	BGSLocalizedString_ctor_void(&r1->k30);
+	BGSLocalizedString_ctor(&r1->k30);
 	r1->u1a = 0x54;
 	TESForm_SetInitialized(r1, 1);
 	return r1;
@@ -1169,11 +1169,11 @@ void init_DEG_1_TESLoadScreen()
 // @f4 0x1429d13a0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESLoadScreen {
 extern unsigned char EmptyIdentifierSC_TESLoadScreen[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_TESLoadScreen()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TESLoadScreen, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESLoadScreen, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESLoadScreen
 
@@ -1285,12 +1285,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

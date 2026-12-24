@@ -161,7 +161,7 @@ extern "C" void BGSPackageDataObjectList_SortedInsert(BGSPackageDataObjectList_S
 }   // namespace ns_BGSPackageDataObjectList_SortedInsert
 
 // @f4 0x1406b0140
-namespace ns_FindFirstGreaterEqualSorted_BGSPackageDataObjectList_2 {
+namespace ns_FindFirstGreaterEqualSorted_ObjectListItem_ArrayQuickSortFunctor_bool {
 class TESObjectREFR;
 class TESBoundObject;
 
@@ -266,4 +266,4 @@ unsigned int FindFirstGreaterEqualSorted<ObjectListItem, ArrayQuickSortFunctor<O
     }
     return uiResult;
 }
-}   // namespace ns_FindFirstGreaterEqualSorted_BGSPackageDataObjectList_2
+}   // namespace ns_FindFirstGreaterEqualSorted_ObjectListItem_ArrayQuickSortFunctor_bool

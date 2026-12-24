@@ -46,14 +46,14 @@ public:
 
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 (BSTArray layout)
 template <class T>
-class Unknown140d2d160Array : public BSTArrayHeapAllocator, public BSTArrayBase {
+class Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // A primitive array.  src: PC_PDB_2019 (NiTPrimitiveArray layout, 24 bytes)
 template <class T>
-class Unknown140d2d160PrimitiveArray {
+class Unknown_PrimitiveArray {
 public:
-    virtual ~Unknown140d2d160PrimitiveArray();
+    virtual ~Unknown_PrimitiveArray();
 
     T* pBase;
     uint16_t usMaxSize;
@@ -64,7 +64,7 @@ public:
 
 // A pointer list.  src: PC_PDB_2019 (NiTList layout, 24 bytes)
 template <class T>
-class Unknown140d2d160List {
+class Unknown_List {
 public:
     void* pHead;
     void* pTail;
@@ -85,9 +85,9 @@ template <class T>
 class BSTEventSource {
 public:
     BSSpinLock lock;
-    Unknown140d2d160Array<BSTEventSink<T>*> sinks;
-    Unknown140d2d160Array<BSTEventSink<T>*> pendingRegisters;
-    Unknown140d2d160Array<BSTEventSink<T>*> pendingUnregisters;
+    Unknown_Array<BSTEventSink<T>*> sinks;
+    Unknown_Array<BSTEventSink<T>*> pendingRegisters;
+    Unknown_Array<BSTEventSink<T>*> pendingUnregisters;
     int8_t notifying;
 };
 
@@ -114,8 +114,8 @@ class TESFile;
 // The loaded plugin files, full and small.  src: PC_PDB_2019 TESFileCollection
 class TESFileCollection {
 public:
-    Unknown140d2d160Array<TESFile*> FileA;
-    Unknown140d2d160Array<TESFile*> SmallFileA;
+    Unknown_Array<TESFile*> FileA;
+    Unknown_Array<TESFile*> SmallFileA;
 };
 
 // The game's data: forms and plugin files; the members up to the load flags.  src: PC_PDB_2019 TESDataHandler
@@ -123,16 +123,16 @@ class TESDataHandler : public BSTEventSource<BGSHotloadCompletedEvent>,
                        public BSTSingletonSDM<TESDataHandler, BSTSingletonSDMOpStaticBuffer> {
 public:
     TESObjectList* pObjectList;
-    Unknown140d2d160Array<TESForm*> pFormArrayA[159];
+    Unknown_Array<TESForm*> pFormArrayA[159];
     TESRegionList* pRegionList;
-    Unknown140d2d160PrimitiveArray<TESObjectCELL*> arrayInteriorCells;
-    Unknown140d2d160PrimitiveArray<BGSAddonNode*> arrayAddonNodes;
-    Unknown140d2d160List<TESForm*> listBadForms;
+    Unknown_PrimitiveArray<TESObjectCELL*> arrayInteriorCells;
+    Unknown_PrimitiveArray<BGSAddonNode*> arrayAddonNodes;
+    Unknown_List<TESForm*> listBadForms;
     unsigned int iNextID;
     TESFile* pActiveFile;
     BSSimpleList<TESFile*> listFiles;
     TESFileCollection CompiledFileCollection;
-    Unknown140d2d160Array<unsigned int> ReleasedFormIDArray;
+    Unknown_Array<unsigned int> ReleasedFormIDArray;
     bool bMasterSave;
     bool bBlockSave;
     bool bSaveLoadGame;
@@ -142,7 +142,7 @@ public:
 };
 
 // The data handler singleton.
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
@@ -293,7 +293,7 @@ bool ReferenceHandleCleanupPolicy<Policy>::CleanupItem(const BSPointerHandle<TES
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arObj, spref);
     bool bResult = false;
     if (!spref || (spref->uiRefCount & 0x3ff) <= 2 || spref->GetRefPersists()) {
-        if (!spref || !spref->GetRefPersists() || !BSTSingletonSDMBase_pinstanceS_17 || BSTSingletonSDMBase_pinstanceS_17->bClearingData) {
+        if (!spref || !spref->GetRefPersists() || !BSTSingletonSDMBase_pinstanceS_TESDataHandler || BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData) {
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::Destroy(arObj);
         }
         bResult = true;

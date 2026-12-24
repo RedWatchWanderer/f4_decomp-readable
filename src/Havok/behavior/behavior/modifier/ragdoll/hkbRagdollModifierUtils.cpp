@@ -113,22 +113,22 @@ void* Obj::hkFlags_hkbGeneratorOutput_TrackFlags_signed_char_ctor()
 
 // @f4 0x141fcd380
 namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_ctor {
-void hkMapBase_ctor_hkMap(void*);
+void hkMapBase_ctor_uint64(void*);
 
 void* hkPointerMap_int_int_hkContainerHeapAllocator_ctor(void* apArg1)
 {
-    hkMapBase_ctor_hkMap(apArg1);
+    hkMapBase_ctor_uint64(apArg1);
     return apArg1;
 }
 }   // namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_ctor
 
 // @f4 0x141fcd3b0
 namespace ns_hkbRealToIntMap_ctor {
-void hkMapBase_ctor_hkMap(void*);
+void hkMapBase_ctor_uint64(void*);
 
 void* hkbRealToIntMap_ctor(void* apArg1)
 {
-    hkMapBase_ctor_hkMap(apArg1);
+    hkMapBase_ctor_uint64(apArg1);
     return apArg1;
 }
 }   // namespace ns_hkbRealToIntMap_ctor
@@ -136,13 +136,13 @@ void* hkbRealToIntMap_ctor(void* apArg1)
 // @f4 0x141fcd3d0
 namespace ns_hkbRealToIntMap_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void hkMapBase_dtor_hkMap(void*);
-void hkMapBase_clearAndDeallocate_hkMap(void*, void*);
+void hkMapBase_dtor_uint64(void*);
+void hkMapBase_clearAndDeallocate_uint64(void*, void*);
 
 void hkbRealToIntMap_dtor(void* apArg1)
 {
-    hkMapBase_clearAndDeallocate_hkMap(apArg1, hkContainerHeapAllocator_s_alloc);
-    hkMapBase_dtor_hkMap(apArg1);
+    hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor_uint64(apArg1);
 }
 }   // namespace ns_hkbRealToIntMap_dtor
 
@@ -162,7 +162,7 @@ struct RealIntMapStorage
 };
 
 extern "C" {
-Dummy* hkMapBase_findKey_u_int64(const RealIntMapStorage* map, unsigned __int64 key);
+Dummy* hkMapBase_findKey_uint64(const RealIntMapStorage* map, unsigned __int64 key);
 }
 
 union FloatBits
@@ -182,6 +182,6 @@ bool hkbRealToIntMap::hasKey(float key)
 {
     FloatBits u;
     u.f = key;
-    return (int)(__int64)hkMapBase_findKey_u_int64(&m_map, u.i) <= m_map.m_fieldC;
+    return (int)(__int64)hkMapBase_findKey_uint64(&m_map, u.i) <= m_map.m_fieldC;
 }
 }   // namespace ns_hkbRealToIntMap_hasKey

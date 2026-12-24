@@ -11,41 +11,41 @@ int hkMath_max2_int_int_hkMap(int apArg1, int apArg2)
 }   // namespace ns_hkMath_max2_int_int_hkMap
 
 // @f4 0x1416dc510
-namespace ns_hkMap_ctor_hkMap {
-void hkMapBase_ctor_hkMap(void*);
+namespace ns_hkMap_ctor_uint64 {
+void hkMapBase_ctor_uint64(void*);
 
-void* hkMap_ctor_hkMap(void* apArg1)
+void* hkMap_ctor_uint64(void* apArg1)
 {
-    hkMapBase_ctor_hkMap(apArg1);
+    hkMapBase_ctor_uint64(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkMap_ctor_hkMap
+}   // namespace ns_hkMap_ctor_uint64
 
 // @f4 0x1416dc550
-namespace ns_hkMapBase_ctor_hkMap {
-void hkMapBase_init_hkMap(void*);
+namespace ns_hkMapBase_ctor_uint64 {
+void hkMapBase_init_uint64(void*);
 
-void* hkMapBase_ctor_hkMap(void* apArg1)
+void* hkMapBase_ctor_uint64(void* apArg1)
 {
-    hkMapBase_init_hkMap(apArg1);
+    hkMapBase_init_uint64(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkMapBase_ctor_hkMap
+}   // namespace ns_hkMapBase_ctor_uint64
 
 // @f4 0x1416dc570
-namespace ns_hkMapBase_dtor_hkMap {
+namespace ns_hkMapBase_dtor_uint64 {
 struct U64MapBase
 {
-    void hkMapBase_dtor_hkMap();
+    void hkMapBase_dtor_uint64();
 };
 
-void U64MapBase::hkMapBase_dtor_hkMap()
+void U64MapBase::hkMapBase_dtor_uint64()
 {
 }
-}   // namespace ns_hkMapBase_dtor_hkMap
+}   // namespace ns_hkMapBase_dtor_uint64
 
 // @f4 0x1416dc580
-namespace ns_hkMap_operator_new_hkMap {
+namespace ns_hkMap_operator_new_hkMapOperations {
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
 typedef unsigned int hkUint32;
@@ -120,14 +120,14 @@ public:
     hkUint32 m_memSizeAndRefCount;
 };
 
-void* hkMap_operator_new_hkMap()
+void* hkMap_operator_new_hkMapOperations()
 {
     return hkMemoryRouter::getInstance().heap().blockAlloc(0x10);
 }
-}   // namespace ns_hkMap_operator_new_hkMap
+}   // namespace ns_hkMap_operator_new_hkMapOperations
 
 // @f4 0x1416dc5c0
-namespace ns_hkMapBase_operator_new_hkMap {
+namespace ns_hkMapBase_operator_new_hkMapOperations {
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
 typedef unsigned int hkUint32;
@@ -202,14 +202,14 @@ public:
     hkUint32 m_memSizeAndRefCount;
 };
 
-void* hkMapBase_operator_new_hkMap()
+void* hkMapBase_operator_new_hkMapOperations()
 {
     return hkMemoryRouter::getInstance().heap().blockAlloc(0x10);
 }
-}   // namespace ns_hkMapBase_operator_new_hkMap
+}   // namespace ns_hkMapBase_operator_new_hkMapOperations
 
 // @f4 0x1416dc610
-namespace ns_hkMap_operator_delete_hkMap {
+namespace ns_hkMap_operator_delete_hkMapOperations {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 template<typename T>
@@ -269,14 +269,14 @@ public:
     virtual ~hkReferencedObject() {}
 };
 
-void hkMap_operator_delete_hkMap(void* p, uint64_t __formal)
+void hkMap_operator_delete_hkMapOperations(void* p, uint64_t __formal)
 {
     hkReferencedObject::operator delete(p, __formal);
 }
-}   // namespace ns_hkMap_operator_delete_hkMap
+}   // namespace ns_hkMap_operator_delete_hkMapOperations
 
 // @f4 0x1416dc660
-namespace ns_hkMapBase_operator_delete_hkMap {
+namespace ns_hkMapBase_operator_delete_hkMapOperations {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 template<typename T>
@@ -336,15 +336,15 @@ public:
     virtual ~hkReferencedObject() {}
 };
 
-void hkMapBase_operator_delete_hkMap(void* p, uint64_t __formal)
+void hkMapBase_operator_delete_hkMapOperations(void* p, uint64_t __formal)
 {
     hkReferencedObject::operator delete(p, __formal);
 }
-}   // namespace ns_hkMapBase_operator_delete_hkMap
+}   // namespace ns_hkMapBase_operator_delete_hkMapOperations
 
 // @f4 0x1416dc6e0
-namespace ns_hkMapBase_clear_hkMap {
-void hkMapBase_clear_hkMap(int64_t *argument1)
+namespace ns_hkMapBase_clear_uint64 {
+void hkMapBase_clear_uint64(int64_t *argument1)
 {
   int value1;
   int64_t value2;
@@ -363,10 +363,10 @@ void hkMapBase_clear_hkMap(int64_t *argument1)
   *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument1 + 1) & 0x80000000;
   return;
 }
-}   // namespace ns_hkMapBase_clear_hkMap
+}   // namespace ns_hkMapBase_clear_uint64
 
 // @f4 0x1416dc710
-namespace ns_hkMapBase_clearAndDeallocate_hkMap {
+namespace ns_hkMapBase_clearAndDeallocate_uint64 {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/PointerMap/hkMap.h and hkMap.cxx,
 // Common/Base/Memory/Allocator/hkMemoryAllocator.h
 
@@ -423,11 +423,11 @@ void hkMapBase<KEY, VAL, OPS>::clearAndDeallocate(hkMemoryAllocator& alloc)
 
 template void hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> >::clearAndDeallocate(
     hkMemoryAllocator& alloc);
-}   // namespace ns_hkMapBase_clearAndDeallocate_hkMap
+}   // namespace ns_hkMapBase_clearAndDeallocate_uint64
 
 // @f4 0x1416dc770
-namespace ns_hkMapBase_findKey_u_int64 {
-uint64_t hkMapBase_findKey_u_int64(int64_t *argument1,uint64_t argument2)
+namespace ns_hkMapBase_findKey_uint64 {
+uint64_t hkMapBase_findKey_uint64(int64_t *argument1,uint64_t argument2)
 {
   uint32_t value1;
   uint64_t value2;
@@ -447,21 +447,21 @@ uint64_t hkMapBase_findKey_u_int64(int64_t *argument1,uint64_t argument2)
   }
   return (int64_t)(int)(value1 + 1);
 }
-}   // namespace ns_hkMapBase_findKey_u_int64
+}   // namespace ns_hkMapBase_findKey_uint64
 
 // @f4 0x1416dc7d0
-namespace ns_hkMap_findOrInsertKey_u_int64_u_int64 {
+namespace ns_hkMap_findOrInsertKey_uint64 {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_findOrInsertKey(void*, void*, void*, void*);
 
-void hkMap_findOrInsertKey_u_int64_u_int64(void* apArg1, void* apArg2, void* apArg3)
+void hkMap_findOrInsertKey_uint64(void* apArg1, void* apArg2, void* apArg3)
 {
     hkMapBase_findOrInsertKey(apArg1, hkContainerHeapAllocator_s_alloc, apArg2, apArg3);
 }
-}   // namespace ns_hkMap_findOrInsertKey_u_int64_u_int64
+}   // namespace ns_hkMap_findOrInsertKey_uint64
 
 // @f4 0x1416dc7f0
-namespace ns_hkMapBase_findOrInsertKey_hkMemoryAllocator_u_int64_u_int64 {
+namespace ns_hkMapBase_findOrInsertKey_uint64 {
 class Dummy;
 class hkMemoryAllocator;
 
@@ -513,10 +513,10 @@ Dummy* hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __
     }
     return (Dummy*)(size_t)i;
 }
-}   // namespace ns_hkMapBase_findOrInsertKey_hkMemoryAllocator_u_int64_u_int64
+}   // namespace ns_hkMapBase_findOrInsertKey_uint64
 
 // @f4 0x1416dc8b0
-namespace ns_hkMapBase_get_u_int64_u_int64 {
+namespace ns_hkMapBase_get_uint64 {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
 typedef int hkBool32;
@@ -629,7 +629,7 @@ public:
 };
 
 template hkResult hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> >::get(unsigned __int64 key, unsigned __int64* out) const;
-}   // namespace ns_hkMapBase_get_u_int64_u_int64
+}   // namespace ns_hkMapBase_get_uint64
 
 // @f4 0x1416dc940
 namespace ns_hkMapBase_getMemSize {
@@ -704,7 +704,7 @@ uint32_t hkMapBase_getSizeInBytesFor(int count)
 }   // namespace ns_hkMapBase_getSizeInBytesFor
 
 // @f4 0x1416dc990
-namespace ns_hkMapBase_getWithDefault_u_int64_u_int64 {
+namespace ns_hkMapBase_getWithDefault_uint64 {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
 typedef int hkBool32;
@@ -762,7 +762,7 @@ public:
 
 template unsigned __int64 hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> >::getWithDefault(
     unsigned __int64 key, unsigned __int64 def) const;
-}   // namespace ns_hkMapBase_getWithDefault_u_int64_u_int64
+}   // namespace ns_hkMapBase_getWithDefault_uint64
 
 // @f4 0x1416dc9f0
 namespace ns_hkMapOperations_unsigned_int64_hash {
@@ -774,7 +774,7 @@ uint32_t hkMapOperations_unsigned_int64_hash(uint64_t value, uint32_t mask)
 }   // namespace ns_hkMapOperations_unsigned_int64_hash
 
 // @f4 0x1416dca00
-namespace ns_hkMapBase_init_hkMap {
+namespace ns_hkMapBase_init_uint64 {
 struct FreeEntry
 {
     uint64_t unk00;
@@ -788,7 +788,7 @@ struct IndexPool
     uint32_t unk0c;
 };
 
-void hkMapBase_init_hkMap(IndexPool* pool, FreeEntry* entries, uint32_t byteCount)
+void hkMapBase_init_uint64(IndexPool* pool, FreeEntry* entries, uint32_t byteCount)
 {
     pool->entries = entries;
     int count = (int)(byteCount >> 4);
@@ -797,10 +797,10 @@ void hkMapBase_init_hkMap(IndexPool* pool, FreeEntry* entries, uint32_t byteCoun
     for (int i = 0; i < count; ++i)
         pool->entries[i].unk00 = 0xffffffffffffffff;
 }
-}   // namespace ns_hkMapBase_init_hkMap
+}   // namespace ns_hkMapBase_init_uint64
 
 // @f4 0x1416dca50
-namespace ns_hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64 {
+namespace ns_hkMapBase_insert_uint64 {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
 typedef int hkBool32;
@@ -924,10 +924,10 @@ public:
 };
 
 template hkUint32 hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> >::insert(hkMemoryAllocator& alloc, unsigned __int64 key, unsigned __int64 val);
-}   // namespace ns_hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64
+}   // namespace ns_hkMapBase_insert_uint64
 
 // @f4 0x1416dcb20
-namespace ns_hkMapBase_isOk_hkMap {
+namespace ns_hkMapBase_isOk_uint64 {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
 typedef int hkBool32;
@@ -1053,34 +1053,34 @@ public:
 };
 
 template hkBool hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> >::isOk() const;
-}   // namespace ns_hkMapBase_isOk_hkMap
+}   // namespace ns_hkMapBase_isOk_uint64
 
 // @f4 0x1416dcbc0
-namespace ns_hkMapBase_remove_u_int64 {
+namespace ns_hkMapBase_remove_uint64_hkMapOperations {
 struct LookupTable {
     uint8_t unk00[0xc];
     int count;
 };
 
-int64_t hkMapBase_findKey_u_int64(LookupTable* table, const void* key);
-void hkMapBase_remove_hkMap(LookupTable* table, int64_t index);
+int64_t hkMapBase_findKey_uint64(LookupTable* table, const void* key);
+void hkMapBase_remove_uint64_Dummy(LookupTable* table, int64_t index);
 
-int* hkMapBase_remove_u_int64(LookupTable* table, int* result, const void* key)
+int* hkMapBase_remove_uint64_hkMapOperations(LookupTable* table, int* result, const void* key)
 {
-    int64_t index = hkMapBase_findKey_u_int64(table, key);
+    int64_t index = hkMapBase_findKey_uint64(table, key);
     if ((int)index <= table->count)
     {
-        hkMapBase_remove_hkMap(table, index);
+        hkMapBase_remove_uint64_Dummy(table, index);
         *result = 0;
         return result;
     }
     *result = 1;
     return result;
 }
-}   // namespace ns_hkMapBase_remove_u_int64
+}   // namespace ns_hkMapBase_remove_uint64_hkMapOperations
 
 // @f4 0x1416dcc10
-namespace ns_hkMapBase_remove_hkMap {
+namespace ns_hkMapBase_remove_uint64_Dummy {
 template <class K> struct hkMapOperations {
     static unsigned hash(K key, unsigned mod) { return unsigned((key >> 4) * 2654435761U) & mod; }
     static void invalidate(K& key) { key = K(-1); }
@@ -1123,10 +1123,10 @@ void hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __in
         empty = i;
     }
 }
-}   // namespace ns_hkMapBase_remove_hkMap
+}   // namespace ns_hkMapBase_remove_uint64_Dummy
 
 // @f4 0x1416dcd00
-namespace ns_hkMapBase_reserve_hkMap {
+namespace ns_hkMapBase_reserve_uint64 {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 struct hkResult
@@ -1142,17 +1142,17 @@ struct hkMapOperations;
 template <typename K, typename V, typename Ops>
 struct hkMapBase;
 
-void hkMapBase_reserve_hkMap(hkMapBase<uint64_t, uint64_t, hkMapOperations<uint64_t>>* object, hkMemoryAllocator& allocator, int count);
+void hkMapBase_reserve_uint64(hkMapBase<uint64_t, uint64_t, hkMapOperations<uint64_t>>* object, hkMemoryAllocator& allocator, int count);
 
 template <typename K, typename V, typename Ops>
 struct hkMapBase
 {
-    friend void hkMapBase_reserve_hkMap(hkMapBase<uint64_t, uint64_t, hkMapOperations<uint64_t>>* object, hkMemoryAllocator& allocator, int count);
+    friend void hkMapBase_reserve_uint64(hkMapBase<uint64_t, uint64_t, hkMapOperations<uint64_t>>* object, hkMemoryAllocator& allocator, int count);
 protected:
     hkResult resizeTable(hkMemoryAllocator& allocator, int capacity);
 };
 
-void hkMapBase_reserve_hkMap(hkMapBase<uint64_t, uint64_t, hkMapOperations<uint64_t>>* object, hkMemoryAllocator& allocator, int count)
+void hkMapBase_reserve_uint64(hkMapBase<uint64_t, uint64_t, hkMapOperations<uint64_t>>* object, hkMemoryAllocator& allocator, int count)
 {
     int doubled = count + count;
     int capacity = 8;
@@ -1165,10 +1165,10 @@ void hkMapBase_reserve_hkMap(hkMapBase<uint64_t, uint64_t, hkMapOperations<uint6
     }
     object->resizeTable(allocator, capacity);
 }
-}   // namespace ns_hkMapBase_reserve_hkMap
+}   // namespace ns_hkMapBase_reserve_uint64
 
 // @f4 0x1416dcd30
-namespace ns_hkMapBase_resizeTable_hkMap {
+namespace ns_hkMapBase_resizeTable_uint64 {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
 typedef int hkBool32;
@@ -1289,39 +1289,39 @@ public:
 };
 
 template hkResult hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> >::resizeTable(hkMemoryAllocator& alloc, int newcap);
-}   // namespace ns_hkMapBase_resizeTable_hkMap
+}   // namespace ns_hkMapBase_resizeTable_uint64
 
 // @f4 0x1416dce90
-namespace ns_hkMap_tryInsert_u_int64_u_int64_hkResult {
+namespace ns_hkMap_tryInsert_uint64 {
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
-extern void hkMapBase_tryInsert_hkMemoryAllocator_u_int64_u_int64_hkResult(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
+extern void hkMapBase_tryInsert_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkMap_tryInsert_u_int64_u_int64_hkResult(uint64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4)
+void hkMap_tryInsert_uint64(uint64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4)
 {
-  hkMapBase_tryInsert_hkMemoryAllocator_u_int64_u_int64_hkResult((uint64_t)(argument1), (uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(argument4));
+  hkMapBase_tryInsert_uint64((uint64_t)(argument1), (uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(argument4));
   return;
 }
-}   // namespace ns_hkMap_tryInsert_u_int64_u_int64_hkResult
+}   // namespace ns_hkMap_tryInsert_uint64
 
 // @f4 0x1416dceb0
-namespace ns_hkMapBase_tryInsert_hkMemoryAllocator_u_int64_u_int64_hkResult {
+namespace ns_hkMapBase_tryInsert_uint64 {
 struct Map {
     uint64_t unk00;
     int32_t bucketCount;
     int32_t itemCount;
 };
 
-extern int* hkMapBase_resizeTable_hkMap(Map* map, int* local, void* key, int32_t newSize);
-extern int hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(Map* map, void* key, void* arg3, void* arg4);
+extern int* hkMapBase_resizeTable_uint64(Map* map, int* local, void* key, int32_t newSize);
+extern int hkMapBase_insert_uint64(Map* map, void* key, void* arg3, void* arg4);
 
-int hkMapBase_tryInsert_hkMemoryAllocator_u_int64_u_int64_hkResult(Map* map, void* key, void* arg3, void* arg4, int* out)
+int hkMapBase_tryInsert_uint64(Map* map, void* key, void* arg3, void* arg4, int* out)
 {
     int32_t capacity = (map->bucketCount & 0x7fffffff) * 2;
     int32_t count = map->itemCount;
     if (capacity > count)
     {
         int local;
-        int value = *hkMapBase_resizeTable_hkMap(map, &local, key, count * 2 + 2);
+        int value = *hkMapBase_resizeTable_uint64(map, &local, key, count * 2 + 2);
         *out = value;
         if (value != 0)
             return 0;
@@ -1330,6 +1330,6 @@ int hkMapBase_tryInsert_hkMemoryAllocator_u_int64_u_int64_hkResult(Map* map, voi
     {
         *out = 0;
     }
-    return hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(map, key, arg3, arg4);
+    return hkMapBase_insert_uint64(map, key, arg3, arg4);
 }
-}   // namespace ns_hkMapBase_tryInsert_hkMemoryAllocator_u_int64_u_int64_hkResult
+}   // namespace ns_hkMapBase_tryInsert_uint64

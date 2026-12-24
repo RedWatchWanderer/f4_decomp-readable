@@ -1,281 +1,173 @@
 // Functions of bspathfinding/BSPathBuilder in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSTArray.h"
-#include <math.h>
-#include <float.h>
+#include <xmmintrin.h>
+#include "BSScrapArray.h"
 #include "NiPoint3.h"
+#include <float.h>
+#include <math.h>
 
-// @f4 0x142525910
-namespace ns_BSPathBuilder_FindEntryPoint {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3 &operator+=(const NiPoint3 &p) {
-        x += p.x;
-        y += p.y;
-        z += p.z;
-        return *this;
-    }
-    NiPoint3 &operator*=(float k) {
-        x *= k;
-        y *= k;
-        z *= k;
-        return *this;
-    }
-    NiPoint3 operator+(const NiPoint3 &p) const {
-        return NiPoint3(x + p.x, y + p.y, z + p.z);
-    }
-    NiPoint3 operator-(const NiPoint3 &p) const {
-        return NiPoint3(x - p.x, y - p.y, z - p.z);
-    }
-    NiPoint3 operator*(float scale) const {
-        return NiPoint3(x * scale, y * scale, z * scale);
-    }
-    float Length() const { return sqrtf(x * x + y * y + z * z); }
+// @f4 0x142522500
+namespace ns_BSPathBuilder_BuildDetailedPath {
+class BSPathingSolution
+{
+public:
+    void ClearCurrentDetailedPath();
+    void SmoothHeights(const class BSPathingRequest* request);
+    char m_unused00[0x88];
+    uint32_t m_startIndex;
+    uint32_t m_endIndex;
+    char m_unused90[0x10];
+    uint32_t m_nodeCount;
 };
-class BSNavmeshInfo {
-  public:
-    unsigned NavMeshID;
-    NiPoint3 ApproxLocation;
-};
-class BSPathingLocation {
-  public:
-    NiPoint3 Location;
-    const BSNavmeshInfo *pNavMesh;
-    void *pNavMeshes, *spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags, uiClientData;
-    BSPathingLocation(const NiPoint3 &, const BSNavmeshInfo *,
-                      unsigned short) throw();
-    BSPathingLocation &operator=(const BSPathingLocation &) throw();
-    ~BSPathingLocation() throw();
-};
-class BSVirtualPathingNode {
-  public:
-    BSPathingLocation Location;
-};
-struct BSNavmeshTriangle {
-    unsigned short vertices[3], triangles[3];
-    float height;
-    unsigned triangleFlags;
-    unsigned char traversalFlags;
-};
-template <class T> struct NavmeshArray : BSTArrayHeapAllocator, BSTArrayBase {
-    const T &operator[](unsigned i) const {
-        return static_cast<const T *>(data)[i];
-    }
-};
-class BSNavmesh {
-  public:
-    void *vtable;
-    unsigned long long refCount;
-    NavmeshArray<NiPoint3> Vertices;
-    NavmeshArray<BSNavmeshTriangle> Triangles;
-    NiPoint3 GetCenter(unsigned short index) const {
-        const BSNavmeshTriangle &triangle = Triangles[index];
-        NiPoint3 center(Vertices[triangle.vertices[0]]);
-        center += Vertices[triangle.vertices[1]];
-        center += Vertices[triangle.vertices[2]];
-        center *= 0.333333f;
-        return center;
-    }
-};
+
 class IPathBuilderTracker {};
-class NullPathBuilderTracker : public IPathBuilderTracker {};
-struct BSPathingActorAttributes {
-    float fRadius;
+class NullPathBuilderTracker {};
+
+class BSPathingRequest
+{
+public:
+    IPathBuilderTracker& GetPathBuilderTracker() const;
+    char m_unused00[0x3b];
+    uint8_t m_flags3b;
+    char m_unused3c[0x54];
+    float m_distance;
+    char m_unused94[0x2c];
+    float m_curvature;
+    char m_unusedc4[0x18];
+    uint8_t m_flags;
 };
-class BSPathingRequest {
-  public:
-    char pathingParameters[192];
-    BSPathingActorAttributes ActorAttributes;
+
+class IPathBuilderTracker;
+extern "C" IPathBuilderTracker* BSTSingletonImplicit_NullPathBuilderTracker_QInstance();
+extern "C" void IPathBuilderTracker_Error(IPathBuilderTracker* tracker, const char* text, int start, int end);
+extern "C" bool BSPathing_AdjustPathStartTangent(void* pathing, BSPathingRequest* request, BSPathingSolution& solution);
+extern "C" bool BSPathing_AdjustPathEndTangent(void* pathing, BSPathingRequest* request, BSPathingSolution& solution);
+extern "C" bool BSPathing_ComputePathTangents(void* pathing, BSPathingSolution& solution, bool start, bool end);
+extern "C" void BSPathBuilder_ApplyMeanderSettings(void* builder);
+extern "C" const char str_Could_not_build_detailed_path_for_loaded[];
+extern char bUseTangentSmoothingSC_uValue_str;
+extern void* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
+
+struct RequestRef
+{
+    BSPathingRequest* m_ptr;
+    __forceinline BSPathingRequest* get() const { return m_ptr; }
 };
-class BSScrapArrayAllocator {
-  public:
-    void *pScrapHeap;
-    void *pBuffer;
-    unsigned uiAllocSize;
+
+class BSPathBuilder
+{
+public:
+    char m_unused00[0x38];
+    BSPathingRequest* m_request;
+    BSPathingSolution* m_solution;
+
+private:
+    bool BuildDetailedPath(uint32_t index);
+    bool FindLoadedNodeIndices(uint32_t index, int& start, int& end);
+    bool BuildDetailedPathForLoadedVirtualNodes();
+    bool ValidateCurvatureOrClearTangentAtNode(BSPathingSolution& solution, uint32_t node, float curvature);
 };
-extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
-extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
-extern bool BSPathingLocation_ResolveNavMeshInfoOnly(BSPathingLocation *self) throw();
-extern class BSNavmeshInfo const *
-BSPathingLocation_GetBestNavMeshInfo(BSPathingLocation const *self) throw();
-extern bool BSNavmeshInfo_GetNavMesh_BSNavmesh(BSNavmeshInfo const *self,
-                          class BSNavmesh *&aReturnNavMeshPtr) throw();
-extern bool BSNavmesh_FindClosestOpenEdgeForLocation(BSNavmesh *self, class NiPoint3 const &aLocation,
-                          float afRadius, unsigned short *apRetTriIndex,
-                          int *apRetEdgeIndex, bool abFlipForStartNode) throw();
-extern bool BSNavmesh_GetEdgeVertices_u_short_int_NiPoint3_NiPoint3(BSNavmesh *self, unsigned short ausTriIndex,
-                          int aiEdgeIndex, class NiPoint3 *apRetVert1,
-                          class NiPoint3 *apRetVert2) throw();
-extern class BSNavmeshInfo *BSNavmesh_QNavmeshInfo(BSNavmesh const *self) throw();
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase *self, void *arFunctor,
-                          unsigned int auiReserveSize,
-                          unsigned int auiElemSize) throw();
-extern bool BSNavmesh_FindPortalTriangles(BSNavmesh *self,
-                          class BSNavmeshInfo const *apNavMeshInfo,
-                          void *arOUTPortalTriangleIndicesA) throw();
-extern class IPathBuilderTracker &
-BSPathingRequest_GetPathBuilderTracker(BSPathingRequest const *self) throw();
-extern class NullPathBuilderTracker &BSTSingletonImplicit_NullPathBuilderTracker_QInstance() throw();
-extern void IPathBuilderTracker_Message(IPathBuilderTracker *self, char const *apFormatString,
-                          ...) throw();
-extern void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator *self) throw();
+
+// src: PC_PDB_2019 0x142522500
+bool BSPathBuilder::BuildDetailedPath(uint32_t index)
+{
+    m_solution->ClearCurrentDetailedPath();
+    int start = -1;
+    int end = -1;
+    if (!FindLoadedNodeIndices(index, start, end))
+        return true;
+
+    m_solution->m_startIndex = start;
+    m_solution->m_endIndex = end;
+    bool detailed = BuildDetailedPathForLoadedVirtualNodes();
+    if (!detailed)
+    {
+        BSPathingSolution* solution = m_solution;
+        IPathBuilderTracker* tracker = m_request ? &m_request->GetPathBuilderTracker() : BSTSingletonImplicit_NullPathBuilderTracker_QInstance();
+        IPathBuilderTracker_Error(tracker, str_Could_not_build_detailed_path_for_loaded, solution->m_startIndex, solution->m_endIndex);
+        if (m_solution->m_nodeCount < 2)
+            return false;
+    }
+
+    BSPathBuilder_ApplyMeanderSettings(this);
+    if (m_request->m_flags & 8)
+        m_solution->SmoothHeights(m_request);
+    bool startTangent = BSPathing_AdjustPathStartTangent(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, m_request, *m_solution);
+    bool endTangent = false;
+    if (detailed)
+        endTangent = BSPathing_AdjustPathEndTangent(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, m_request, *m_solution);
+
+    if (bUseTangentSmoothingSC_uValue_str)
+    {
+        BSPathing_ComputePathTangents(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *m_solution, startTangent, endTangent);
+        if (startTangent)
+        {
+            RequestRef ref = { m_request };
+            if (!(ref.get()->m_flags3b & 8))
+                ValidateCurvatureOrClearTangentAtNode(*m_solution, 0, ref.get()->m_curvature);
+        }
+        if (endTangent)
+        {
+            if (m_request->m_distance == 0.0f)
+                ValidateCurvatureOrClearTangentAtNode(*m_solution, m_solution->m_nodeCount - 1, m_request->m_curvature);
+        }
+    }
+    return detailed;
+}
+}   // namespace ns_BSPathBuilder_BuildDetailedPath
+
+// @f4 0x142526190
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_BSPathBuilder_FindExitPoint {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-  public:
-    BSScrapArray() {
-        pScrapHeap = 0;
-        pBuffer = 0;
-        uiAllocSize = 0;
-        BSTArrayBase_ctor(this);
-        size = 0;
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-        BSTArrayBase_InitialReserve(this, &functor, 0, sizeof(T));
-    }
-    ~BSScrapArray() {
-        if (pBuffer) {
-            BSScrapArrayAllocator_Deallocate(this);
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-    }
-    T &operator[](unsigned i) { return static_cast<T *>(pBuffer)[i]; }
-};
-class BSPathBuilder {
-    void *vtable;
-    BSPathingLocation StartLocation;
-    BSPathingRequest *spRequest;
-    bool FindEntryPoint(BSVirtualPathingNode *, BSVirtualPathingNode *,
-                        BSPathingLocation &);
-};
-
-// src: PC_PDB_2019 0x142525910
-bool BSPathBuilder::FindEntryPoint(BSVirtualPathingNode *apPrevNode,
-                                   BSVirtualPathingNode *apCurrentNode,
-                                   BSPathingLocation &aRetLocation) {
-    BSPathingLocation_ResolveNavMeshInfoOnly(&apCurrentNode->Location);
-    BSNavmesh *pcurrentMesh = 0;
-    if (!BSNavmeshInfo_GetNavMesh_BSNavmesh(BSPathingLocation_GetBestNavMeshInfo(&apCurrentNode->Location), pcurrentMesh))
-        return false;
-    if (apCurrentNode->Location.uiClientData & 2) {
-        const NiPoint3 &previous = apPrevNode->Location.Location;
-        const NiPoint3 &origin =
-            BSPathingLocation_GetBestNavMeshInfo(&apCurrentNode->Location)->ApproxLocation;
-        float dx = previous.x - origin.x;
-        float dy = previous.y - origin.y;
-        float dz = previous.z - origin.z;
-        float distance = sqrtf(dx * dx + dy * dy + dz * dz);
-        int iedge = -1;
-        unsigned short usTriIndex = 0xffff;
-        if (BSNavmesh_FindClosestOpenEdgeForLocation(pcurrentMesh, apPrevNode->Location.Location,
-                          distance * 2, &usTriIndex, &iedge, true)) {
-            NiPoint3 point1, point2;
-            BSNavmesh_GetEdgeVertices_u_short_int_NiPoint3_NiPoint3(pcurrentMesh, usTriIndex, iedge, &point1, &point2);
-            NiPoint3 center = pcurrentMesh->GetCenter(usTriIndex);
-            aRetLocation =
-                BSPathingLocation((point1 + point2) * 0.45f + center * 0.1f,
-                                  BSNavmesh_QNavmeshInfo(pcurrentMesh), usTriIndex);
-            return true;
-        }
-    } else {
-        BSScrapArray<int> portalTriangles;
-        BSNavmesh_FindPortalTriangles(pcurrentMesh, BSPathingLocation_GetBestNavMeshInfo(&apPrevNode->Location),
-                      &portalTriangles);
-        int bestTriangle = 0xffff;
-        const unsigned count = portalTriangles.size;
-        for (unsigned i = 0; i < count; ++i) {
-            if (spRequest->ActorAttributes.fRadius > 150 &&
-                (pcurrentMesh
-                     ->Triangles[static_cast<unsigned short>(
-                         portalTriangles[i])]
-                     .traversalFlags &
-                 1))
-                continue;
-            if ((pcurrentMesh->GetCenter(
-                     static_cast<unsigned short>(portalTriangles[i])) -
-                 StartLocation.Location)
-                    .Length() < FLT_MAX)
-                bestTriangle = portalTriangles[i];
-        }
-        if (bestTriangle != 0xffff) {
-            IPathBuilderTracker &tracker =
-                spRequest ? BSPathingRequest_GetPathBuilderTracker(spRequest) : BSTSingletonImplicit_NullPathBuilderTracker_QInstance();
-            IPathBuilderTracker_Message(&tracker, "Found valid portal");
-            unsigned short index = static_cast<unsigned short>(bestTriangle);
-            NiPoint3 center = pcurrentMesh->GetCenter(index);
-            aRetLocation = BSPathingLocation(
-                center, BSPathingLocation_GetBestNavMeshInfo(&apCurrentNode->Location), index);
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace ns_BSPathBuilder_FindEntryPoint
-
-// @f4 0x142526b10
-namespace ns_BSPathBuilder_FindClosestOpenEdge_BSVirtualPathingNode_NiPoint3_BSPathingLocation_bool {
-class NiPoint3 {
 public:
-  float x, y, z;
-  NiPoint3 &operator+=(const NiPoint3 &k) {
-    x += k.x;
-    y += k.y;
-    z += k.z;
-    return *this;
+  BSScrapArray() {
+    size = 0;
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
+    InitialReserve(allocator, 0, sizeof(T));
   }
-  NiPoint3 &operator-=(const NiPoint3 &k) {
-    x -= k.x;
-    y -= k.y;
-    z -= k.z;
-    return *this;
+  ~BSScrapArray() {
+    if (data) {
+      Deallocate();
+      size = 0;
+    }
   }
-  NiPoint3 &operator*=(float k) {
-    x *= k;
-    y *= k;
-    z *= k;
-    return *this;
-  }
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  T *Begin() { return static_cast<T *>(data); }
 };
-extern const NiPoint3 NiPoint3_ZERO_2, NiPoint3_INFINITY_POINT3;
 class BSNavmesh;
 class BSNavmeshInfo {
 public:
-  bool GetNavMesh(BSNavmesh *&) const throw();
+  unsigned NavMeshID;
+  NiPoint3 ApproxLocation;
+  bool GetNavMesh(BSNavmesh *&) const;
 };
-class BSPathingCell;
-struct BSTSmartPointerIntrusiveRefCount;
-template <class T, class P> class BSTSmartPointer {
-  T *ptr;
-};
-typedef BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>
-    CellPtr;
 class BSPathingLocation {
 public:
   NiPoint3 Location;
   const BSNavmeshInfo *pNavMesh;
-  const void *pNavMeshes;
+  void *pNavMeshes;
   void *spCell;
   unsigned short usTriangle;
   unsigned char uiFlags, uiClientData;
-  BSPathingLocation(const NiPoint3 &, const BSNavmeshInfo *,
-                    unsigned short) throw();
-  BSPathingLocation(const BSPathingLocation &) throw();
-  const CellPtr &GetCell() const throw();
-  BSPathingLocation(const NiPoint3 &, const CellPtr &) throw();
-  BSPathingLocation &operator=(const BSPathingLocation &) throw();
-  ~BSPathingLocation() throw();
+  BSPathingLocation(const NiPoint3 &, const BSNavmeshInfo *, unsigned short);
+  ~BSPathingLocation();
+  BSPathingLocation &operator=(const BSPathingLocation &);
+  const BSNavmeshInfo *GetBestNavMeshInfo() const;
+  bool ResolveNavMeshInfoOnly();
+};
+class BSVirtualPathingNode {
+public:
+  BSPathingLocation Location;
 };
 struct BSNavmeshTriangle {
   unsigned short Vertices[3], Triangles[3];
@@ -283,124 +175,159 @@ struct BSNavmeshTriangle {
   unsigned TriangleFlags;
   unsigned char ucTraversalFlags;
 };
-struct BSNavmeshEdgeVertices {
-  const NiPoint3 *start, *end;
+struct BSNavmeshVertex {
+  NiPoint3 location;
+};
+template <class T, class Allocator> struct BSTArray : Allocator, BSTArrayBase {
+  const T &operator[](unsigned index) const {
+    return static_cast<const T *>(data)[index];
+  }
 };
 class BSNavmesh {
 public:
-  BSNavmeshEdgeVertices GetEdgeVertices(unsigned short, int) throw();
-  void *methods;
-  size_t references;
-  NiPoint3 *Vertices;
-  size_t vertexCapacity, vertexCount;
-  BSNavmeshTriangle *Triangles;
+  __forceinline void GetCenter(unsigned short index, NiPoint3 &center) const {
+    const BSNavmeshTriangle &triangle = Triangles[index];
+    const NiPoint3 &first = Vertices[triangle.Vertices[0]].location;
+    center.x = first.x;
+    center.y = first.y;
+    center.z = first.z;
+    const NiPoint3 &second = Vertices[triangle.Vertices[1]].location;
+    center.x += second.x;
+    center.y += second.y;
+    center.z += second.z;
+    const NiPoint3 &third = Vertices[triangle.Vertices[2]].location;
+    center.x += third.x;
+    center.y += third.y;
+    center.z += third.z;
+    center.x *= 0.333333f;
+    center.y *= 0.333333f;
+    center.z *= 0.333333f;
+  }
+  virtual ~BSNavmesh();
+  virtual unsigned QNavmeshID() const = 0;
+  unsigned refCount;
+  BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator> Vertices;
+  BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> Triangles;
+  bool FindClosestOpenEdgeForLocation(const NiPoint3 &, float, unsigned short *,
+                                      int *, bool);
+  bool GetEdgeVertices(unsigned short, int, NiPoint3 *, NiPoint3 *);
+  bool FindPortalTriangles(const BSNavmeshInfo *, BSScrapArray<int> &);
 };
-class BSVirtualPathingNode {
+extern BSNavmeshInfo *BSNavmesh_QNavmeshInfo(const BSNavmesh *);
+class IPathBuilderTracker {
 public:
+  void Message(const char *, ...);
+};
+class NullPathBuilderTracker : public IPathBuilderTracker {};
+template <class T> class BSTSingletonImplicit {
+public:
+  static T &QInstance();
+};
+struct BSPathingActorAttributes {
+  float fRadius;
+};
+class BSPathingGoal {
+public:
+  NiPoint3 TargetPoint;
+  float fTargetAngleTolerance;
   BSPathingLocation Location;
-  void *spActionAtNode;
 };
-extern void BSTArrayBase_ctor(BSTArrayBase *) throw(),
-    BSTArrayBase_dtor(BSTArrayBase *) throw();
-class BSScrapArrayAllocator {
-public:
-  void *heap, *data;
-  unsigned capacity;
-  void Deallocate() throw();
-};
-struct InfoList : BSScrapArrayAllocator, BSTArrayBase {
-  InfoList() throw() {
-    heap = 0;
-    data = 0;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-  }
-  ~InfoList() throw() {
-    if (data) {
-      Deallocate();
-      size = 0;
-    }
-    BSTArrayBase_dtor(this);
-  }
-  const BSNavmeshInfo *const &operator[](unsigned i) const {
-    return static_cast<const BSNavmeshInfo **>(data)[i];
-  }
-};
-class IPathBuilderTracker;
 class BSPathingRequest {
 public:
-  char settings[140];
-  float fRadius;
-  IPathBuilderTracker &GetPathBuilderTracker() const throw();
+  char startData[0x48];
+  BSPathingGoal Goal;
+  char restrictionsAndSearch[0xc0 - 0x88];
+  BSPathingActorAttributes ActorAttributes;
+  IPathBuilderTracker &GetPathBuilderTracker() const;
 };
-extern IPathBuilderTracker &BSTSingletonImplicit_NullPathBuilderTracker_QInstance() throw();
-extern void IPathBuilderTracker_Error(IPathBuilderTracker *, const char *, ...) throw();
-extern bool BSPathingLocation_GetNavMeshInfos(const BSPathingLocation *, InfoList &) throw();
-extern bool BSNavmesh_FindClosestOpenEdgeForLocation(BSNavmesh *, const NiPoint3 &, float,
-                          unsigned short *, int *, bool) throw();
-extern bool BSNavmeshMath_Find2DIntersection_NiPoint3_NiPoint3_NiPoint3_NiPoint3_NiPoint3(const NiPoint3 &, const NiPoint3 &, const NiPoint3 &,
-                          const NiPoint3 &, NiPoint3 *) throw();
 class BSPathBuilder {
-  void *methods;
+  void *pathBuilderMethods;
   BSPathingLocation StartLocation;
   BSPathingRequest *spRequest;
-  bool FindClosestOpenEdge(BSVirtualPathingNode *, const NiPoint3 &,
-                           BSPathingLocation *, bool);
+  IPathBuilderTracker &Tracker() const {
+    return spRequest
+               ? spRequest->GetPathBuilderTracker()
+               : BSTSingletonImplicit<NullPathBuilderTracker>::QInstance();
+  }
+  bool FindExitPoint(BSVirtualPathingNode *, BSVirtualPathingNode *,
+                     BSPathingLocation &) throw();
 };
-// src: PC_PDB_2019 0x142526b10
-bool BSPathBuilder::FindClosestOpenEdge(BSVirtualPathingNode *apCurrentNode,
-                                        const NiPoint3 &apDestLocation,
-                                        BSPathingLocation *apRetPathingLocation,
-                                        bool abStartingLocation) {
-  NiPoint3 bestLoc(NiPoint3_ZERO_2);
-  float bestDist = FLT_MAX;
-  unsigned bestIndex = ~0u;
-  unsigned short bestTri = 0xffff;
-  BSPathingLocation tempLoc(apDestLocation, apCurrentNode->Location.GetCell());
-  InfoList infos;
-  BSPathingLocation_GetNavMeshInfos(&tempLoc, infos);
-  for (unsigned i = 0, n = infos.size; i < n; ++i) {
-    BSNavmesh *pmesh = 0;
-    unsigned short usTriIndex;
-    int iedge;
-    if (!infos[i]->GetNavMesh(pmesh) ||
-        !BSNavmesh_FindClosestOpenEdgeForLocation(pmesh, apDestLocation, spRequest->fRadius, &usTriIndex,
-                       &iedge, abStartingLocation))
-      continue;
-    BSNavmeshEdgeVertices verts = pmesh->GetEdgeVertices(usTriIndex, iedge);
-    const BSNavmeshTriangle &tri = pmesh->Triangles[usTriIndex];
-    NiPoint3 center(pmesh->Vertices[tri.Vertices[0]]);
-    center += pmesh->Vertices[tri.Vertices[1]];
-    center += pmesh->Vertices[tri.Vertices[2]];
-    center *= 0.333333f;
-    NiPoint3 loc(center);
-    if (BSNavmeshMath_Find2DIntersection_NiPoint3_NiPoint3_NiPoint3_NiPoint3_NiPoint3(apDestLocation, center, *verts.start, *verts.end, &loc)) {
-      NiPoint3 delta(center);
-      delta -= loc;
-      delta *= 0.1f;
-      loc += delta;
+inline NiPoint3 operator+(const NiPoint3 &a, const NiPoint3 &b) {
+  return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z);
+}
+inline NiPoint3 operator*(const NiPoint3 &a, float scale) {
+  return NiPoint3(a.x * scale, a.y * scale, a.z * scale);
+}
+inline float Distance(const NiPoint3 &a, const NiPoint3 &b) {
+  float x = a.x - b.x, y = a.y - b.y, z = a.z - b.z;
+  return sqrtf(x * x + y * y + z * z);
+}
+// src: PC_PDB_2019 0x142526190
+bool BSPathBuilder::FindExitPoint(BSVirtualPathingNode *apCurrentNode,
+                                  BSVirtualPathingNode *apNextNode,
+                                  BSPathingLocation &aRetLocation) throw() {
+  apCurrentNode->Location.ResolveNavMeshInfoOnly();
+  BSNavmesh *pcurrentMesh = 0;
+  if (!apCurrentNode->Location.GetBestNavMeshInfo()->GetNavMesh(pcurrentMesh))
+    return false;
+  if (apCurrentNode->Location.uiClientData & 2) {
+    float radius =
+        Distance(apNextNode->Location.Location,
+                 apCurrentNode->Location.GetBestNavMeshInfo()->ApproxLocation) *
+        2.0f;
+    unsigned short usTriIndex = 0xffff;
+    int iedge = -1;
+    if (pcurrentMesh->FindClosestOpenEdgeForLocation(
+            apNextNode->Location.Location, radius, &usTriIndex, &iedge,
+            false)) {
+      NiPoint3 point1, point2, center;
+      pcurrentMesh->GetEdgeVertices(usTriIndex, iedge, &point1, &point2);
+      pcurrentMesh->GetCenter(usTriIndex, center);
+      NiPoint3 loc = (point1 + point2) * 0.45f + center * 0.1f;
+      aRetLocation =
+          BSPathingLocation(loc, BSNavmesh_QNavmeshInfo(pcurrentMesh), usTriIndex);
+      return true;
     }
-    float x = loc.x - apDestLocation.x, y = loc.y - apDestLocation.y,
-          z = loc.z - apDestLocation.z;
-    float dist = x * x + y * y + z * z;
-    if (dist < bestDist) {
-      bestLoc = loc;
-      bestDist = dist;
-      bestIndex = i;
-      bestTri = usTriIndex;
+  } else {
+    unsigned nextID = apNextNode->Location.GetBestNavMeshInfo()->NavMeshID;
+    IPathBuilderTracker &tracker = Tracker();
+    tracker.Message("Searching through the list of Portals from navmesh %08x "
+                    "to navmesh %08x",
+                    pcurrentMesh->QNavmeshID(), nextID);
+    BSScrapArray<int> portalTriangles;
+    pcurrentMesh->FindPortalTriangles(apNextNode->Location.GetBestNavMeshInfo(),
+                                      portalTriangles);
+    int best = 0xffff;
+    int *first = portalTriangles.Begin();
+    for (unsigned i = 0; i < portalTriangles.size; ++i) {
+      const int &index = first[i];
+
+      if (spRequest->ActorAttributes.fRadius > 150.0f &&
+          (pcurrentMesh->Triangles[static_cast<unsigned short>(index)]
+               .ucTraversalFlags &
+           1))
+        continue;
+      NiPoint3 center;
+      pcurrentMesh->GetCenter(static_cast<unsigned short>(index), center);
+      if (Distance(center, spRequest->Goal.Location.Location) < FLT_MAX)
+        best = index;
+    }
+    if (best != 0xffff) {
+      Tracker().Message("Found valid portal");
+      NiPoint3 loc;
+      pcurrentMesh->GetCenter(static_cast<unsigned short>(best), loc);
+      aRetLocation =
+          BSPathingLocation(loc, apCurrentNode->Location.GetBestNavMeshInfo(),
+                            static_cast<unsigned short>(best));
+      return true;
     }
   }
-  if (bestIndex != ~0u) {
-    *apRetPathingLocation =
-        BSPathingLocation(bestLoc, infos[bestIndex], bestTri);
-    return true;
-  }
-  IPathBuilderTracker &tracker =
-      spRequest ? spRequest->GetPathBuilderTracker() : BSTSingletonImplicit_NullPathBuilderTracker_QInstance();
-  IPathBuilderTracker_Error(&tracker, "Could not find any open edges nearby");
   return false;
 }
-}   // namespace ns_BSPathBuilder_FindClosestOpenEdge_BSVirtualPathingNode_NiPoint3_BSPathingLocation_bool
+}   // namespace ns_BSPathBuilder_FindExitPoint
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x142527cb0
 namespace ns_CheckEndLocationAgainstHighLevelPath {

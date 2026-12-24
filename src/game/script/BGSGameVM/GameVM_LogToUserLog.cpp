@@ -12,7 +12,7 @@ namespace BSCRC32 {
     void GenerateCRC(uint32_t& outCrc, uint64_t val, uint32_t seed);
 }
 
-class ObjectBindPolicy_141372aa0;
+class LocalObjectBindPolicy;
 
 namespace BSScript {
 
@@ -28,7 +28,7 @@ public:
         kSeverity_0 = 0
     };
 private:
-    friend class ::ObjectBindPolicy_141372aa0;
+    friend class ::LocalObjectBindPolicy;
     void PostCachedError(const ICachedErrorMessage& msg, Severity severity);
 };
 
@@ -46,21 +46,21 @@ public:
 }  // namespace Internal
 }  // namespace BSScript
 
-struct ScatterEntry_141372aa0 {
+struct ScatterEntry {
     uint64_t key;
     BSScript::ErrorLogger* value;
-    ScatterEntry_141372aa0* next;
+    ScatterEntry* next;
 };
 
-struct ScatterTable_141372aa0 {
+struct ScatterTable {
     bool Find(const uint64_t& key, BSScript::ErrorLogger*& out) const {
         uint32_t crc;
         BSCRC32::GenerateCRC(crc, key, 0);
-        ScatterEntry_141372aa0* table = entries;
-        ScatterEntry_141372aa0* found = nullptr;
+        ScatterEntry* table = entries;
+        ScatterEntry* found = nullptr;
         if (table) {
             uint32_t idx = crc & (capacity - 1);
-            ScatterEntry_141372aa0* cur = &table[idx];
+            ScatterEntry* cur = &table[idx];
             if (cur && cur->next != nullptr) {
                 do {
                     if (cur->key == key) {
@@ -82,21 +82,21 @@ struct ScatterTable_141372aa0 {
     uint32_t m_unk08;
     uint32_t capacity;
     uint64_t m_unk10;
-    ScatterEntry_141372aa0* sentinel;
+    ScatterEntry* sentinel;
     uint64_t m_unk20;
-    ScatterEntry_141372aa0* entries;
+    ScatterEntry* entries;
 };
 
-class ObjectBindPolicy_141372aa0 {
+class LocalObjectBindPolicy {
 public:
-    bool PostError_141372aa0(const uint64_t& key, const char* msg, BSScript::ErrorLogger::Severity severity);
+    bool PostError(const uint64_t& key, const char* msg, BSScript::ErrorLogger::Severity severity);
 
     char m_unk00[0x8750];
     BSSpinLock m_lock;
-    ScatterTable_141372aa0 m_loggers;
+    ScatterTable m_loggers;
 };
 
-bool ObjectBindPolicy_141372aa0::PostError_141372aa0(const uint64_t& key, const char* msg, BSScript::ErrorLogger::Severity severity) {
+bool LocalObjectBindPolicy::PostError(const uint64_t& key, const char* msg, BSScript::ErrorLogger::Severity severity) {
     bool posted = false;
     BSAutoLock<BSSpinLock> guard(m_lock);
     BSScript::ErrorLogger* logger;

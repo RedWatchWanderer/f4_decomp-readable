@@ -7,14 +7,14 @@
 #include <new>
 
 // @f4 0x140a5d100
-namespace ns_BSTSingletonSDM_KillSDM_HUDDataModel_10 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_VATSCommandTargetEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSCommandTargetEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventVATSCommandTargetEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventVATSCommandTargetEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventVATSCommandTargetEvent* BSTSingletonSDMBase_pinstanceS_180;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventVATSCommandTargetEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSCommandTargetEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSCommandTargetEvent>>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventVATSCommandTargetEventSingleton {
@@ -25,22 +25,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventVATSCommandTargetEventSingl
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventVATSCommandTargetEventSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_180) {
-        BSTSingletonSDMBase_pinstanceS_180->~BSTGlobalEvent_EventSourceBSTValueRequestEventVATSCommandTargetEvent();
-        BSTSingletonSDMBase_pinstanceS_180 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSCommandTargetEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSCommandTargetEvent->~BSTGlobalEvent_EventSourceBSTValueRequestEventVATSCommandTargetEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSCommandTargetEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDDataModel_10
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_VATSCommandTargetEvent
 
 // @f4 0x140a5d130
-namespace ns_BSTSingletonSDM_KillSDM_HUDDataModel_11 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventVATSForcedEnemyHealthPercentEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventVATSForcedEnemyHealthPercentEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventVATSForcedEnemyHealthPercentEvent* BSTSingletonSDMBase_pinstanceS_185;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventVATSForcedEnemyHealthPercentEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent>>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventVATSForcedEnemyHealthPercentEventSingleton {
@@ -51,22 +51,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventVATSForcedEnemyHealthPercen
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventVATSForcedEnemyHealthPercentEventSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_185) {
-        BSTSingletonSDMBase_pinstanceS_185->~BSTGlobalEvent_EventSourceBSTValueRequestEventVATSForcedEnemyHealthPercentEvent();
-        BSTSingletonSDMBase_pinstanceS_185 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent->~BSTGlobalEvent_EventSourceBSTValueRequestEventVATSForcedEnemyHealthPercentEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDDataModel_11
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent
 
 // @f4 0x140a5d160
-namespace ns_BSTSingletonSDM_KillSDM_HUDDataModel_12 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ConditionBoyEvent {
 // BSTGlobalEvent::EventSource<ConditionBoyEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceConditionBoyEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceConditionBoyEvent();
 };
 
-extern BSTGlobalEvent_EventSourceConditionBoyEvent* BSTSingletonSDMBase_pinstanceS_190;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceConditionBoyEvent* BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<ConditionBoyEvent>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceConditionBoyEventSingleton {
@@ -77,22 +77,22 @@ struct BSTGlobalEvent_EventSourceConditionBoyEventSingleton {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceConditionBoyEventSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_190) {
-        BSTSingletonSDMBase_pinstanceS_190->~BSTGlobalEvent_EventSourceConditionBoyEvent();
-        BSTSingletonSDMBase_pinstanceS_190 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent->~BSTGlobalEvent_EventSourceConditionBoyEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDDataModel_12
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ConditionBoyEvent
 
 // @f4 0x140a5d190
-namespace ns_BSTSingletonSDM_KillSDM_HUDDataModel_13 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_FaderMenuDisplayState {
 // BSTGlobalEvent::EventSource<FaderMenuDisplayState>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceFaderMenuDisplayState {
 public:
     virtual ~BSTGlobalEvent_EventSourceFaderMenuDisplayState();
 };
 
-extern BSTGlobalEvent_EventSourceFaderMenuDisplayState* BSTSingletonSDMBase_pinstanceS_188;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceFaderMenuDisplayState* BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<FaderMenuDisplayState>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceFaderMenuDisplayStateSingleton {
@@ -103,22 +103,22 @@ struct BSTGlobalEvent_EventSourceFaderMenuDisplayStateSingleton {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceFaderMenuDisplayStateSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_188) {
-        BSTSingletonSDMBase_pinstanceS_188->~BSTGlobalEvent_EventSourceFaderMenuDisplayState();
-        BSTSingletonSDMBase_pinstanceS_188 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState->~BSTGlobalEvent_EventSourceFaderMenuDisplayState();
+        BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDDataModel_13
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_FaderMenuDisplayState
 
 // @f4 0x140a5d1c0
-namespace ns_BSTSingletonSDM_KillSDM_HUDDataModel_14 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PlayerActivatePickRefEvent {
 // BSTGlobalEvent::EventSource<PlayerActivatePickRefEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePlayerActivatePickRefEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourcePlayerActivatePickRefEvent();
 };
 
-extern BSTGlobalEvent_EventSourcePlayerActivatePickRefEvent* BSTSingletonSDMBase_pinstanceS_182;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourcePlayerActivatePickRefEvent* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<PlayerActivatePickRefEvent>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourcePlayerActivatePickRefEventSingleton {
@@ -129,22 +129,22 @@ struct BSTGlobalEvent_EventSourcePlayerActivatePickRefEventSingleton {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourcePlayerActivatePickRefEventSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_182) {
-        BSTSingletonSDMBase_pinstanceS_182->~BSTGlobalEvent_EventSourcePlayerActivatePickRefEvent();
-        BSTSingletonSDMBase_pinstanceS_182 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent->~BSTGlobalEvent_EventSourcePlayerActivatePickRefEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDDataModel_14
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PlayerActivatePickRefEvent
 
 // @f4 0x140a5d1f0
-namespace ns_BSTSingletonSDM_KillSDM_HUDDataModel_15 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PlayerAutoAimActorEvent {
 // BSTGlobalEvent::EventSource<PlayerAutoAimActorEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePlayerAutoAimActorEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourcePlayerAutoAimActorEvent();
 };
 
-extern BSTGlobalEvent_EventSourcePlayerAutoAimActorEvent* BSTSingletonSDMBase_pinstanceS_181;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourcePlayerAutoAimActorEvent* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<PlayerAutoAimActorEvent>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourcePlayerAutoAimActorEventSingleton {
@@ -155,22 +155,22 @@ struct BSTGlobalEvent_EventSourcePlayerAutoAimActorEventSingleton {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourcePlayerAutoAimActorEventSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_181) {
-        BSTSingletonSDMBase_pinstanceS_181->~BSTGlobalEvent_EventSourcePlayerAutoAimActorEvent();
-        BSTSingletonSDMBase_pinstanceS_181 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent->~BSTGlobalEvent_EventSourcePlayerAutoAimActorEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDDataModel_15
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PlayerAutoAimActorEvent
 
 // @f4 0x140a5d220
-namespace ns_BSTSingletonSDM_KillSDM_HUDDataModel_16 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_SaveLoadMessageStringEvent {
 // BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceSaveLoadMessageStringEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceSaveLoadMessageStringEvent();
 };
 
-extern BSTGlobalEvent_EventSourceSaveLoadMessageStringEvent* BSTSingletonSDMBase_pinstanceS_191;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceSaveLoadMessageStringEvent* BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceSaveLoadMessageStringEventSingleton {
@@ -181,22 +181,22 @@ struct BSTGlobalEvent_EventSourceSaveLoadMessageStringEventSingleton {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceSaveLoadMessageStringEventSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_191) {
-        BSTSingletonSDMBase_pinstanceS_191->~BSTGlobalEvent_EventSourceSaveLoadMessageStringEvent();
-        BSTSingletonSDMBase_pinstanceS_191 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent->~BSTGlobalEvent_EventSourceSaveLoadMessageStringEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDDataModel_16
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_SaveLoadMessageStringEvent
 
 // @f4 0x140a5d250
-namespace ns_BSTSingletonSDM_KillSDM_HUDDataModel_17 {
+namespace ns_BSTSingletonSDM_KillSDM_SaveLoadMessageTypeEvent {
 // BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceSaveLoadMessageTypeEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceSaveLoadMessageTypeEvent();
 };
 
-extern BSTGlobalEvent_EventSourceSaveLoadMessageTypeEvent* BSTSingletonSDMBase_pinstanceS_173;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceSaveLoadMessageTypeEvent* BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceSaveLoadMessageTypeEventSingleton {
@@ -207,22 +207,22 @@ struct BSTGlobalEvent_EventSourceSaveLoadMessageTypeEventSingleton {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceSaveLoadMessageTypeEventSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_173) {
-        BSTSingletonSDMBase_pinstanceS_173->~BSTGlobalEvent_EventSourceSaveLoadMessageTypeEvent();
-        BSTSingletonSDMBase_pinstanceS_173 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent) {
+        BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent->~BSTGlobalEvent_EventSourceSaveLoadMessageTypeEvent();
+        BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDDataModel_17
+}   // namespace ns_BSTSingletonSDM_KillSDM_SaveLoadMessageTypeEvent
 
 // @f4 0x140a5d280
-namespace ns_BSTSingletonSDM_KillSDM_HUDDataModel_18 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_VATSCommandTargetEvent {
 // BSTGlobalEvent::EventSource<VATSCommandTargetEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceVATSCommandTargetEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceVATSCommandTargetEvent();
 };
 
-extern BSTGlobalEvent_EventSourceVATSCommandTargetEvent* BSTSingletonSDMBase_pinstanceS_179;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceVATSCommandTargetEvent* BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<VATSCommandTargetEvent>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceVATSCommandTargetEventSingleton {
@@ -233,22 +233,22 @@ struct BSTGlobalEvent_EventSourceVATSCommandTargetEventSingleton {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceVATSCommandTargetEventSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_179) {
-        BSTSingletonSDMBase_pinstanceS_179->~BSTGlobalEvent_EventSourceVATSCommandTargetEvent();
-        BSTSingletonSDMBase_pinstanceS_179 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent->~BSTGlobalEvent_EventSourceVATSCommandTargetEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDDataModel_18
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_VATSCommandTargetEvent
 
 // @f4 0x140a5d2b0
-namespace ns_BSTSingletonSDM_KillSDM_HUDDataModel_19 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_VATSForcedEnemyHealthPercentEvent {
 // BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceVATSForcedEnemyHealthPercentEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceVATSForcedEnemyHealthPercentEvent();
 };
 
-extern BSTGlobalEvent_EventSourceVATSForcedEnemyHealthPercentEvent* BSTSingletonSDMBase_pinstanceS_184;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceVATSForcedEnemyHealthPercentEvent* BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceVATSForcedEnemyHealthPercentEventSingleton {
@@ -259,12 +259,12 @@ struct BSTGlobalEvent_EventSourceVATSForcedEnemyHealthPercentEventSingleton {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceVATSForcedEnemyHealthPercentEventSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_184) {
-        BSTSingletonSDMBase_pinstanceS_184->~BSTGlobalEvent_EventSourceVATSForcedEnemyHealthPercentEvent();
-        BSTSingletonSDMBase_pinstanceS_184 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent->~BSTGlobalEvent_EventSourceVATSForcedEnemyHealthPercentEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDDataModel_19
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_VATSForcedEnemyHealthPercentEvent
 
 // @f4 0x140a5d2e0
 namespace ns_BSTSingletonSDM_HUDDataModel_BSTSingletonSDMOpStaticBuffer_KillSDM {
@@ -275,27 +275,27 @@ public:
     virtual void Release(bool freeMemory);  // slot 1
 };
 
-extern CachedObject* BSTSingletonSDMBase_pinstanceS_143;  // the cached object
+extern CachedObject* BSTSingletonSDMBase_pinstanceS_HUDDataModel;  // the cached object
 
 // src: reasoned name. Releases the cached object, if any, and forgets it.
 void BSTSingletonSDM_HUDDataModel_BSTSingletonSDMOpStaticBuffer_KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_143) {
-        BSTSingletonSDMBase_pinstanceS_143->Release(false);
-        BSTSingletonSDMBase_pinstanceS_143 = 0;
+    if (BSTSingletonSDMBase_pinstanceS_HUDDataModel) {
+        BSTSingletonSDMBase_pinstanceS_HUDDataModel->Release(false);
+        BSTSingletonSDMBase_pinstanceS_HUDDataModel = 0;
     }
 }
 }   // namespace ns_BSTSingletonSDM_HUDDataModel_BSTSingletonSDMOpStaticBuffer_KillSDM
 
 // @f4 0x140a5d310
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel {
+namespace ns_BSTSingletonSDMBase_KillSDM_ColorUpdateEvent {
 // BSTGlobalEvent::EventSource<ColorUpdateEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceColorUpdateEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceColorUpdateEvent();
 };
 
-extern BSTGlobalEvent_EventSourceColorUpdateEvent* BSTSingletonSDMBase_pinstanceS_176;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceColorUpdateEvent* BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ColorUpdateEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ColorUpdateEvent>>>>
 struct BSTGlobalEvent_EventSourceColorUpdateEventSDMBase {
@@ -306,22 +306,22 @@ struct BSTGlobalEvent_EventSourceColorUpdateEventSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceColorUpdateEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_176) {
-        BSTSingletonSDMBase_pinstanceS_176->~BSTGlobalEvent_EventSourceColorUpdateEvent();
-        BSTSingletonSDMBase_pinstanceS_176 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent) {
+        BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent->~BSTGlobalEvent_EventSourceColorUpdateEvent();
+        BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_ColorUpdateEvent
 
 // @f4 0x140a5d340
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_2 {
+namespace ns_BSTSingletonSDMBase_KillSDM_DoBeforeNewOrLoadCompletedEvent {
 // BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceDoBeforeNewOrLoadCompletedEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceDoBeforeNewOrLoadCompletedEvent();
 };
 
-extern BSTGlobalEvent_EventSourceDoBeforeNewOrLoadCompletedEvent* BSTSingletonSDMBase_pinstanceS_174;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceDoBeforeNewOrLoadCompletedEvent* BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>>>>
 struct BSTGlobalEvent_EventSourceDoBeforeNewOrLoadCompletedEventSingleton {
@@ -332,22 +332,22 @@ struct BSTGlobalEvent_EventSourceDoBeforeNewOrLoadCompletedEventSingleton {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceDoBeforeNewOrLoadCompletedEventSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_174) {
-        BSTSingletonSDMBase_pinstanceS_174->~BSTGlobalEvent_EventSourceDoBeforeNewOrLoadCompletedEvent();
-        BSTSingletonSDMBase_pinstanceS_174 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent) {
+        BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent->~BSTGlobalEvent_EventSourceDoBeforeNewOrLoadCompletedEvent();
+        BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_2
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_DoBeforeNewOrLoadCompletedEvent
 
 // @f4 0x140a5d370
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_3 {
+namespace ns_BSTSingletonSDMBase_KillSDM_QueueSurvivalBumpDownMessage {
 // BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceQueueSurvivalBumpDownMessage {
 public:
     virtual ~BSTGlobalEvent_EventSourceQueueSurvivalBumpDownMessage();
 };
 
-extern BSTGlobalEvent_EventSourceQueueSurvivalBumpDownMessage* BSTSingletonSDMBase_pinstanceS_177;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceQueueSurvivalBumpDownMessage* BSTSingletonSDMBase_pinstanceS_QueueSurvivalBumpDownMessage;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage>>>>
 struct BSTGlobalEvent_EventSourceQueueSurvivalBumpDownMessageSDMBase {
@@ -358,22 +358,22 @@ struct BSTGlobalEvent_EventSourceQueueSurvivalBumpDownMessageSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceQueueSurvivalBumpDownMessageSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_177) {
-        BSTSingletonSDMBase_pinstanceS_177->~BSTGlobalEvent_EventSourceQueueSurvivalBumpDownMessage();
-        BSTSingletonSDMBase_pinstanceS_177 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_QueueSurvivalBumpDownMessage) {
+        BSTSingletonSDMBase_pinstanceS_QueueSurvivalBumpDownMessage->~BSTGlobalEvent_EventSourceQueueSurvivalBumpDownMessage();
+        BSTSingletonSDMBase_pinstanceS_QueueSurvivalBumpDownMessage = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_3
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_QueueSurvivalBumpDownMessage
 
 // @f4 0x140a5d3a0
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_4 {
+namespace ns_BSTSingletonSDMBase_KillSDM_RevertPlayerCharacterEvent {
 // BSTGlobalEvent::EventSource<RevertPlayerCharacterEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceRevertPlayerCharacterEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceRevertPlayerCharacterEvent();
 };
 
-extern BSTGlobalEvent_EventSourceRevertPlayerCharacterEvent* BSTSingletonSDMBase_pinstanceS_175;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceRevertPlayerCharacterEvent* BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<RevertPlayerCharacterEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<RevertPlayerCharacterEvent>>>>
 struct BSTGlobalEvent_EventSourceRevertPlayerCharacterEventSDMBase {
@@ -384,22 +384,22 @@ struct BSTGlobalEvent_EventSourceRevertPlayerCharacterEventSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceRevertPlayerCharacterEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_175) {
-        BSTSingletonSDMBase_pinstanceS_175->~BSTGlobalEvent_EventSourceRevertPlayerCharacterEvent();
-        BSTSingletonSDMBase_pinstanceS_175 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent) {
+        BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent->~BSTGlobalEvent_EventSourceRevertPlayerCharacterEvent();
+        BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_4
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_RevertPlayerCharacterEvent
 
 // @f4 0x140a5d3d0
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_5 {
+namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ConditionBoyEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ConditionBoyEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventConditionBoyEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventConditionBoyEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventConditionBoyEvent* BSTSingletonSDMBase_pinstanceS_189;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventConditionBoyEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ConditionBoyEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ConditionBoyEvent>>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ConditionBoyEvent>>>>>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventConditionBoyEventSDMBase {
@@ -410,22 +410,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventConditionBoyEventSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventConditionBoyEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_189) {
-        BSTSingletonSDMBase_pinstanceS_189->~BSTGlobalEvent_EventSourceBSTValueRequestEventConditionBoyEvent();
-        BSTSingletonSDMBase_pinstanceS_189 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ConditionBoyEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ConditionBoyEvent->~BSTGlobalEvent_EventSourceBSTValueRequestEventConditionBoyEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ConditionBoyEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_5
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ConditionBoyEvent
 
 // @f4 0x140a5d400
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_6 {
+namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_FaderMenuDisplayState {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<FaderMenuDisplayState>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventFaderMenuDisplayState {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventFaderMenuDisplayState();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventFaderMenuDisplayState* BSTSingletonSDMBase_pinstanceS_186;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventFaderMenuDisplayState* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<FaderMenuDisplayState>>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<FaderMenuDisplayState>>>>>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventFaderMenuDisplayStateSDMBase {
@@ -436,22 +436,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventFaderMenuDisplayStateSDMBas
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventFaderMenuDisplayStateSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_186) {
-        BSTSingletonSDMBase_pinstanceS_186->~BSTGlobalEvent_EventSourceBSTValueRequestEventFaderMenuDisplayState();
-        BSTSingletonSDMBase_pinstanceS_186 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState->~BSTGlobalEvent_EventSourceBSTValueRequestEventFaderMenuDisplayState();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_6
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_FaderMenuDisplayState
 
 // @f4 0x140a5d430
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_7 {
+namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PlayerActivatePickRefEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActivatePickRefEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerActivatePickRefEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerActivatePickRefEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerActivatePickRefEvent* BSTSingletonSDMBase_pinstanceS_183;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerActivatePickRefEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActivatePickRefEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActivatePickRefEvent>>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActivatePickRefEvent>>>>>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerActivatePickRefEventSDMBase {
@@ -462,22 +462,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerActivatePickRefEventS
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerActivatePickRefEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_183) {
-        BSTSingletonSDMBase_pinstanceS_183->~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerActivatePickRefEvent();
-        BSTSingletonSDMBase_pinstanceS_183 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActivatePickRefEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActivatePickRefEvent->~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerActivatePickRefEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActivatePickRefEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_7
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PlayerActivatePickRefEvent
 
 // @f4 0x140a5d460
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_8 {
+namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PlayerAutoAimActorEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAutoAimActorEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAutoAimActorEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAutoAimActorEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAutoAimActorEvent* BSTSingletonSDMBase_pinstanceS_178;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAutoAimActorEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAutoAimActorEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAutoAimActorEvent>>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAutoAimActorEvent>>>>>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAutoAimActorEventSDMBase {
@@ -488,22 +488,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAutoAimActorEventSDMB
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAutoAimActorEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_178) {
-        BSTSingletonSDMBase_pinstanceS_178->~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAutoAimActorEvent();
-        BSTSingletonSDMBase_pinstanceS_178 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAutoAimActorEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAutoAimActorEvent->~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAutoAimActorEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAutoAimActorEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_8
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PlayerAutoAimActorEvent
 
 // @f4 0x140a5d490
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_9 {
+namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_SaveLoadMessageStringEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<SaveLoadMessageStringEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventSaveLoadMessageStringEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventSaveLoadMessageStringEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventSaveLoadMessageStringEvent* BSTSingletonSDMBase_pinstanceS_187;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventSaveLoadMessageStringEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_SaveLoadMessageStringEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<SaveLoadMessageStringEvent>>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<SaveLoadMessageStringEvent>>>>>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventSaveLoadMessageStringEventSDMBase {
@@ -514,22 +514,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventSaveLoadMessageStringEventS
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventSaveLoadMessageStringEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_187) {
-        BSTSingletonSDMBase_pinstanceS_187->~BSTGlobalEvent_EventSourceBSTValueRequestEventSaveLoadMessageStringEvent();
-        BSTSingletonSDMBase_pinstanceS_187 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_SaveLoadMessageStringEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_SaveLoadMessageStringEvent->~BSTGlobalEvent_EventSourceBSTValueRequestEventSaveLoadMessageStringEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_SaveLoadMessageStringEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_9
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_SaveLoadMessageStringEvent
 
 // @f4 0x140a5d4c0
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_10 {
+namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_VATSCommandTargetEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSCommandTargetEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventVATSCommandTargetEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventVATSCommandTargetEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventVATSCommandTargetEvent* BSTSingletonSDMBase_pinstanceS_180;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventVATSCommandTargetEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSCommandTargetEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSCommandTargetEvent>>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSCommandTargetEvent>>>>>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventVATSCommandTargetEventSDMBase {
@@ -540,22 +540,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventVATSCommandTargetEventSDMBa
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventVATSCommandTargetEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_180) {
-        BSTSingletonSDMBase_pinstanceS_180->~BSTGlobalEvent_EventSourceBSTValueRequestEventVATSCommandTargetEvent();
-        BSTSingletonSDMBase_pinstanceS_180 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSCommandTargetEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSCommandTargetEvent->~BSTGlobalEvent_EventSourceBSTValueRequestEventVATSCommandTargetEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSCommandTargetEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_10
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_VATSCommandTargetEvent
 
 // @f4 0x140a5d4f0
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_11 {
+namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventVATSForcedEnemyHealthPercentEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventVATSForcedEnemyHealthPercentEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventVATSForcedEnemyHealthPercentEvent* BSTSingletonSDMBase_pinstanceS_185;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventVATSForcedEnemyHealthPercentEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent>>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent>>>>>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventVATSForcedEnemyHealthPercentEventSDMBase {
@@ -566,22 +566,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventVATSForcedEnemyHealthPercen
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventVATSForcedEnemyHealthPercentEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_185) {
-        BSTSingletonSDMBase_pinstanceS_185->~BSTGlobalEvent_EventSourceBSTValueRequestEventVATSForcedEnemyHealthPercentEvent();
-        BSTSingletonSDMBase_pinstanceS_185 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent->~BSTGlobalEvent_EventSourceBSTValueRequestEventVATSForcedEnemyHealthPercentEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_11
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent
 
 // @f4 0x140a5d520
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_12 {
+namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ConditionBoyEvent {
 // BSTGlobalEvent::EventSource<ConditionBoyEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceConditionBoyEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceConditionBoyEvent();
 };
 
-extern BSTGlobalEvent_EventSourceConditionBoyEvent* BSTSingletonSDMBase_pinstanceS_190;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceConditionBoyEvent* BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ConditionBoyEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ConditionBoyEvent>>>>
 struct BSTGlobalEvent_EventSourceConditionBoyEventSDMBase {
@@ -592,22 +592,22 @@ struct BSTGlobalEvent_EventSourceConditionBoyEventSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceConditionBoyEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_190) {
-        BSTSingletonSDMBase_pinstanceS_190->~BSTGlobalEvent_EventSourceConditionBoyEvent();
-        BSTSingletonSDMBase_pinstanceS_190 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent->~BSTGlobalEvent_EventSourceConditionBoyEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_12
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ConditionBoyEvent
 
 // @f4 0x140a5d550
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_13 {
+namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_FaderMenuDisplayState {
 // BSTGlobalEvent::EventSource<FaderMenuDisplayState>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceFaderMenuDisplayState {
 public:
     virtual ~BSTGlobalEvent_EventSourceFaderMenuDisplayState();
 };
 
-extern BSTGlobalEvent_EventSourceFaderMenuDisplayState* BSTSingletonSDMBase_pinstanceS_188;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceFaderMenuDisplayState* BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<FaderMenuDisplayState>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<FaderMenuDisplayState>>>>
 struct BSTGlobalEvent_EventSourceFaderMenuDisplayStateSDMBase {
@@ -618,22 +618,22 @@ struct BSTGlobalEvent_EventSourceFaderMenuDisplayStateSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceFaderMenuDisplayStateSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_188) {
-        BSTSingletonSDMBase_pinstanceS_188->~BSTGlobalEvent_EventSourceFaderMenuDisplayState();
-        BSTSingletonSDMBase_pinstanceS_188 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState->~BSTGlobalEvent_EventSourceFaderMenuDisplayState();
+        BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_13
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_FaderMenuDisplayState
 
 // @f4 0x140a5d580
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_14 {
+namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PlayerActivatePickRefEvent {
 // BSTGlobalEvent::EventSource<PlayerActivatePickRefEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePlayerActivatePickRefEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourcePlayerActivatePickRefEvent();
 };
 
-extern BSTGlobalEvent_EventSourcePlayerActivatePickRefEvent* BSTSingletonSDMBase_pinstanceS_182;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourcePlayerActivatePickRefEvent* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<PlayerActivatePickRefEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PlayerActivatePickRefEvent>>>>
 struct BSTGlobalEvent_EventSourcePlayerActivatePickRefEventSDMBase {
@@ -644,22 +644,22 @@ struct BSTGlobalEvent_EventSourcePlayerActivatePickRefEventSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourcePlayerActivatePickRefEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_182) {
-        BSTSingletonSDMBase_pinstanceS_182->~BSTGlobalEvent_EventSourcePlayerActivatePickRefEvent();
-        BSTSingletonSDMBase_pinstanceS_182 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent->~BSTGlobalEvent_EventSourcePlayerActivatePickRefEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_14
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PlayerActivatePickRefEvent
 
 // @f4 0x140a5d5b0
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_15 {
+namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PlayerAutoAimActorEvent {
 // BSTGlobalEvent::EventSource<PlayerAutoAimActorEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePlayerAutoAimActorEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourcePlayerAutoAimActorEvent();
 };
 
-extern BSTGlobalEvent_EventSourcePlayerAutoAimActorEvent* BSTSingletonSDMBase_pinstanceS_181;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourcePlayerAutoAimActorEvent* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<PlayerAutoAimActorEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PlayerAutoAimActorEvent>>>>
 struct BSTGlobalEvent_EventSourcePlayerAutoAimActorEventSDMBase {
@@ -670,22 +670,22 @@ struct BSTGlobalEvent_EventSourcePlayerAutoAimActorEventSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourcePlayerAutoAimActorEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_181) {
-        BSTSingletonSDMBase_pinstanceS_181->~BSTGlobalEvent_EventSourcePlayerAutoAimActorEvent();
-        BSTSingletonSDMBase_pinstanceS_181 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent->~BSTGlobalEvent_EventSourcePlayerAutoAimActorEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_15
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PlayerAutoAimActorEvent
 
 // @f4 0x140a5d5e0
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_16 {
+namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_SaveLoadMessageStringEvent {
 // BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceSaveLoadMessageStringEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceSaveLoadMessageStringEvent();
 };
 
-extern BSTGlobalEvent_EventSourceSaveLoadMessageStringEvent* BSTSingletonSDMBase_pinstanceS_191;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceSaveLoadMessageStringEvent* BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent>>>>
 struct BSTGlobalEvent_EventSourceSaveLoadMessageStringEventSDMBase {
@@ -696,22 +696,22 @@ struct BSTGlobalEvent_EventSourceSaveLoadMessageStringEventSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceSaveLoadMessageStringEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_191) {
-        BSTSingletonSDMBase_pinstanceS_191->~BSTGlobalEvent_EventSourceSaveLoadMessageStringEvent();
-        BSTSingletonSDMBase_pinstanceS_191 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent->~BSTGlobalEvent_EventSourceSaveLoadMessageStringEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_16
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_SaveLoadMessageStringEvent
 
 // @f4 0x140a5d610
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_17 {
+namespace ns_BSTSingletonSDMBase_KillSDM_SaveLoadMessageTypeEvent {
 // BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceSaveLoadMessageTypeEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceSaveLoadMessageTypeEvent();
 };
 
-extern BSTGlobalEvent_EventSourceSaveLoadMessageTypeEvent* BSTSingletonSDMBase_pinstanceS_173;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceSaveLoadMessageTypeEvent* BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>>>>
 struct BSTGlobalEvent_EventSourceSaveLoadMessageTypeEventSDMBase {
@@ -722,22 +722,22 @@ struct BSTGlobalEvent_EventSourceSaveLoadMessageTypeEventSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceSaveLoadMessageTypeEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_173) {
-        BSTSingletonSDMBase_pinstanceS_173->~BSTGlobalEvent_EventSourceSaveLoadMessageTypeEvent();
-        BSTSingletonSDMBase_pinstanceS_173 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent) {
+        BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent->~BSTGlobalEvent_EventSourceSaveLoadMessageTypeEvent();
+        BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_17
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_SaveLoadMessageTypeEvent
 
 // @f4 0x140a5d640
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_18 {
+namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_VATSCommandTargetEvent {
 // BSTGlobalEvent::EventSource<VATSCommandTargetEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceVATSCommandTargetEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceVATSCommandTargetEvent();
 };
 
-extern BSTGlobalEvent_EventSourceVATSCommandTargetEvent* BSTSingletonSDMBase_pinstanceS_179;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceVATSCommandTargetEvent* BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<VATSCommandTargetEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<VATSCommandTargetEvent>>>>
 struct BSTGlobalEvent_EventSourceVATSCommandTargetEventSDMBase {
@@ -748,22 +748,22 @@ struct BSTGlobalEvent_EventSourceVATSCommandTargetEventSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceVATSCommandTargetEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_179) {
-        BSTSingletonSDMBase_pinstanceS_179->~BSTGlobalEvent_EventSourceVATSCommandTargetEvent();
-        BSTSingletonSDMBase_pinstanceS_179 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent->~BSTGlobalEvent_EventSourceVATSCommandTargetEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_18
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_VATSCommandTargetEvent
 
 // @f4 0x140a5d670
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_19 {
+namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_VATSForcedEnemyHealthPercentEvent {
 // BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceVATSForcedEnemyHealthPercentEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceVATSForcedEnemyHealthPercentEvent();
 };
 
-extern BSTGlobalEvent_EventSourceVATSForcedEnemyHealthPercentEvent* BSTSingletonSDMBase_pinstanceS_184;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceVATSForcedEnemyHealthPercentEvent* BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>>>>
 struct BSTGlobalEvent_EventSourceVATSForcedEnemyHealthPercentEventSDMBase {
@@ -774,33 +774,33 @@ struct BSTGlobalEvent_EventSourceVATSForcedEnemyHealthPercentEventSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceVATSForcedEnemyHealthPercentEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_184) {
-        BSTSingletonSDMBase_pinstanceS_184->~BSTGlobalEvent_EventSourceVATSForcedEnemyHealthPercentEvent();
-        BSTSingletonSDMBase_pinstanceS_184 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent->~BSTGlobalEvent_EventSourceVATSForcedEnemyHealthPercentEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_19
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_VATSForcedEnemyHealthPercentEvent
 
 // @f4 0x140a5d6a0
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_20 {
+namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel {
 struct Object
 {
     virtual void unknown000();
     virtual void unknown008(bool value);
 };
 
-extern Object* BSTSingletonSDMBase_pinstanceS_143;
+extern Object* BSTSingletonSDMBase_pinstanceS_HUDDataModel;
 
 void BSTSingletonSDMBase_KillSDM_HUDDataModel()
 {
-    Object* object = BSTSingletonSDMBase_pinstanceS_143;
+    Object* object = BSTSingletonSDMBase_pinstanceS_HUDDataModel;
     if (object != NULL)
     {
         object->unknown008(false);
-        BSTSingletonSDMBase_pinstanceS_143 = NULL;
+        BSTSingletonSDMBase_pinstanceS_HUDDataModel = NULL;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel_20
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel
 
 // @f4 0x140a5d6d0
 namespace ns_BSTArray_BSTEventSink_ColorUpdateEvent_BSTArrayHeapAllocator_MoveItems {
@@ -819,7 +819,7 @@ void BSTEventSinkColorUpdateEventPtrArray::MoveItems(uint32_t destIndex, uint32_
 }   // namespace ns_BSTArray_BSTEventSink_ColorUpdateEvent_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140a5d700
-namespace ns_BSTArray_MoveItems_HUDDataModel {
+namespace ns_BSTArray_MoveItems_DoBeforeNewOrLoadCompletedEvent {
 struct BSTEventSinkDoBeforeNewOrLoadCompletedEvent;  // BSTEventSink<DoBeforeNewOrLoadCompletedEvent>
 
 // BSTArray<BSTEventSink<DoBeforeNewOrLoadCompletedEvent>*, BSTArrayHeapAllocator>
@@ -832,10 +832,10 @@ void BSTEventSinkDoBeforeNewOrLoadCompletedEventPtrArray::MoveItems(uint32_t des
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkDoBeforeNewOrLoadCompletedEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDDataModel
+}   // namespace ns_BSTArray_MoveItems_DoBeforeNewOrLoadCompletedEvent
 
 // @f4 0x140a5d730
-namespace ns_BSTArray_MoveItems_HUDDataModel_2 {
+namespace ns_BSTArray_MoveItems_QueueSurvivalBumpDownMessage {
 struct BSTEventSinkQueueSurvivalBumpDownMessage;  // BSTEventSink<QueueSurvivalBumpDownMessage>
 
 // BSTArray<BSTEventSink<QueueSurvivalBumpDownMessage>*, BSTArrayHeapAllocator>
@@ -848,10 +848,10 @@ void BSTEventSinkQueueSurvivalBumpDownMessagePtrArray::MoveItems(uint32_t destIn
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkQueueSurvivalBumpDownMessage*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDDataModel_2
+}   // namespace ns_BSTArray_MoveItems_QueueSurvivalBumpDownMessage
 
 // @f4 0x140a5d760
-namespace ns_BSTArray_MoveItems_HUDDataModel_3 {
+namespace ns_BSTArray_MoveItems_RevertPlayerCharacterEvent {
 struct BSTEventSinkRevertPlayerCharacterEvent;  // BSTEventSink<RevertPlayerCharacterEvent>
 
 // BSTArray<BSTEventSink<RevertPlayerCharacterEvent>*, BSTArrayHeapAllocator>
@@ -864,10 +864,10 @@ void BSTEventSinkRevertPlayerCharacterEventPtrArray::MoveItems(uint32_t destInde
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkRevertPlayerCharacterEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDDataModel_3
+}   // namespace ns_BSTArray_MoveItems_RevertPlayerCharacterEvent
 
 // @f4 0x140a5d790
-namespace ns_BSTArray_MoveItems_HUDDataModel_4 {
+namespace ns_BSTArray_MoveItems_ConditionBoyEvent {
 struct BSTEventSinkBSTValueRequestEventConditionBoyEvent;  // BSTEventSink<BSTValueRequestEvent<ConditionBoyEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<ConditionBoyEvent>>*, BSTArrayHeapAllocator>
@@ -880,10 +880,10 @@ void BSTEventSinkBSTValueRequestEventConditionBoyEventPtrArray::MoveItems(uint32
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventConditionBoyEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDDataModel_4
+}   // namespace ns_BSTArray_MoveItems_ConditionBoyEvent
 
 // @f4 0x140a5d7c0
-namespace ns_BSTArray_MoveItems_HUDDataModel_5 {
+namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_FaderMenuDisplayState {
 struct BSTEventSinkBSTValueRequestEventFaderMenuDisplayState;  // BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState>>*, BSTArrayHeapAllocator>
@@ -896,10 +896,10 @@ void BSTEventSinkBSTValueRequestEventFaderMenuDisplayStatePtrArray::MoveItems(ui
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventFaderMenuDisplayState*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDDataModel_5
+}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_FaderMenuDisplayState
 
 // @f4 0x140a5d7f0
-namespace ns_BSTArray_MoveItems_HUDDataModel_6 {
+namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerActivatePickRefEvent {
 struct BSTEventSinkBSTValueRequestEventPlayerActivatePickRefEvent;  // BSTEventSink<BSTValueRequestEvent<PlayerActivatePickRefEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerActivatePickRefEvent>>*, BSTArrayHeapAllocator>
@@ -912,10 +912,10 @@ void BSTEventSinkBSTValueRequestEventPlayerActivatePickRefEventPtrArray::MoveIte
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventPlayerActivatePickRefEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDDataModel_6
+}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerActivatePickRefEvent
 
 // @f4 0x140a5d820
-namespace ns_BSTArray_MoveItems_HUDDataModel_7 {
+namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerAutoAimActorEvent {
 struct BSTEventSinkBSTValueRequestEventPlayerAutoAimActorEvent;  // BSTEventSink<BSTValueRequestEvent<PlayerAutoAimActorEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerAutoAimActorEvent>>*, BSTArrayHeapAllocator>
@@ -928,10 +928,10 @@ void BSTEventSinkBSTValueRequestEventPlayerAutoAimActorEventPtrArray::MoveItems(
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventPlayerAutoAimActorEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDDataModel_7
+}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerAutoAimActorEvent
 
 // @f4 0x140a5d850
-namespace ns_BSTArray_MoveItems_HUDDataModel_8 {
+namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_SaveLoadMessageStringEvent {
 struct BSTEventSinkBSTValueRequestEventSaveLoadMessageStringEvent;  // BSTEventSink<BSTValueRequestEvent<SaveLoadMessageStringEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<SaveLoadMessageStringEvent>>*, BSTArrayHeapAllocator>
@@ -944,10 +944,10 @@ void BSTEventSinkBSTValueRequestEventSaveLoadMessageStringEventPtrArray::MoveIte
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventSaveLoadMessageStringEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDDataModel_8
+}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_SaveLoadMessageStringEvent
 
 // @f4 0x140a5d880
-namespace ns_BSTArray_MoveItems_HUDDataModel_9 {
+namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_VATSCommandTargetEvent {
 struct BSTEventSinkBSTValueRequestEventVATSCommandTargetEvent;  // BSTEventSink<BSTValueRequestEvent<VATSCommandTargetEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<VATSCommandTargetEvent>>*, BSTArrayHeapAllocator>
@@ -960,10 +960,10 @@ void BSTEventSinkBSTValueRequestEventVATSCommandTargetEventPtrArray::MoveItems(u
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventVATSCommandTargetEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDDataModel_9
+}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_VATSCommandTargetEvent
 
 // @f4 0x140a5d8b0
-namespace ns_BSTArray_MoveItems_HUDDataModel_10 {
+namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent {
 struct BSTEventSinkBSTValueRequestEventVATSForcedEnemyHealthPercentEvent;  // BSTEventSink<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent>>*, BSTArrayHeapAllocator>
@@ -976,7 +976,7 @@ void BSTEventSinkBSTValueRequestEventVATSForcedEnemyHealthPercentEventPtrArray::
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventVATSForcedEnemyHealthPercentEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDDataModel_10
+}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent
 
 // @f4 0x140a5d8e0
 namespace ns_BSTArray_BSTEventSink_ConditionBoyEvent_BSTArrayHeapAllocator_MoveItems {
@@ -995,7 +995,7 @@ void BSTEventSinkConditionBoyEventPtrArray::MoveItems(uint32_t destIndex, uint32
 }   // namespace ns_BSTArray_BSTEventSink_ConditionBoyEvent_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140a5d910
-namespace ns_BSTArray_MoveItems_HUDDataModel_11 {
+namespace ns_BSTArray_MoveItems_BSTEventSink_FaderMenuDisplayState {
 struct BSTEventSinkFaderMenuDisplayState;  // BSTEventSink<FaderMenuDisplayState>
 
 // BSTArray<BSTEventSink<FaderMenuDisplayState>*, BSTArrayHeapAllocator>
@@ -1008,10 +1008,10 @@ void BSTEventSinkFaderMenuDisplayStatePtrArray::MoveItems(uint32_t destIndex, ui
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkFaderMenuDisplayState*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDDataModel_11
+}   // namespace ns_BSTArray_MoveItems_BSTEventSink_FaderMenuDisplayState
 
 // @f4 0x140a5d940
-namespace ns_BSTArray_MoveItems_HUDDataModel_12 {
+namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerActivatePickRefEvent {
 struct BSTEventSinkPlayerActivatePickRefEvent;  // BSTEventSink<PlayerActivatePickRefEvent>
 
 // BSTArray<BSTEventSink<PlayerActivatePickRefEvent>*, BSTArrayHeapAllocator>
@@ -1024,10 +1024,10 @@ void BSTEventSinkPlayerActivatePickRefEventPtrArray::MoveItems(uint32_t destInde
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkPlayerActivatePickRefEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDDataModel_12
+}   // namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerActivatePickRefEvent
 
 // @f4 0x140a5d970
-namespace ns_BSTArray_MoveItems_HUDDataModel_13 {
+namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerAutoAimActorEvent {
 struct BSTEventSinkPlayerAutoAimActorEvent;  // BSTEventSink<PlayerAutoAimActorEvent>
 
 // BSTArray<BSTEventSink<PlayerAutoAimActorEvent>*, BSTArrayHeapAllocator>
@@ -1040,10 +1040,10 @@ void BSTEventSinkPlayerAutoAimActorEventPtrArray::MoveItems(uint32_t destIndex, 
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkPlayerAutoAimActorEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDDataModel_13
+}   // namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerAutoAimActorEvent
 
 // @f4 0x140a5d9a0
-namespace ns_BSTArray_MoveItems_HUDDataModel_14 {
+namespace ns_BSTArray_MoveItems_BSTEventSink_SaveLoadMessageStringEvent {
 struct BSTEventSinkSaveLoadMessageStringEvent;  // BSTEventSink<SaveLoadMessageStringEvent>
 
 // BSTArray<BSTEventSink<SaveLoadMessageStringEvent>*, BSTArrayHeapAllocator>
@@ -1056,10 +1056,10 @@ void BSTEventSinkSaveLoadMessageStringEventPtrArray::MoveItems(uint32_t destInde
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkSaveLoadMessageStringEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDDataModel_14
+}   // namespace ns_BSTArray_MoveItems_BSTEventSink_SaveLoadMessageStringEvent
 
 // @f4 0x140a5d9d0
-namespace ns_BSTArray_MoveItems_HUDDataModel_15 {
+namespace ns_BSTArray_MoveItems_SaveLoadMessageTypeEvent {
 struct BSTEventSinkSaveLoadMessageTypeEvent;  // BSTEventSink<SaveLoadMessageTypeEvent>
 
 // BSTArray<BSTEventSink<SaveLoadMessageTypeEvent>*, BSTArrayHeapAllocator>
@@ -1072,10 +1072,10 @@ void BSTEventSinkSaveLoadMessageTypeEventPtrArray::MoveItems(uint32_t destIndex,
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkSaveLoadMessageTypeEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDDataModel_15
+}   // namespace ns_BSTArray_MoveItems_SaveLoadMessageTypeEvent
 
 // @f4 0x140a5da00
-namespace ns_BSTArray_MoveItems_HUDDataModel_16 {
+namespace ns_BSTArray_MoveItems_BSTEventSink_VATSCommandTargetEvent {
 struct BSTEventSinkVATSCommandTargetEvent;  // BSTEventSink<VATSCommandTargetEvent>
 
 // BSTArray<BSTEventSink<VATSCommandTargetEvent>*, BSTArrayHeapAllocator>
@@ -1088,10 +1088,10 @@ void BSTEventSinkVATSCommandTargetEventPtrArray::MoveItems(uint32_t destIndex, u
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkVATSCommandTargetEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDDataModel_16
+}   // namespace ns_BSTArray_MoveItems_BSTEventSink_VATSCommandTargetEvent
 
 // @f4 0x140a5da30
-namespace ns_BSTArray_MoveItems_HUDDataModel_17 {
+namespace ns_BSTArray_MoveItems_BSTEventSink_VATSForcedEnemyHealthPercentEvent {
 struct BSTEventSinkVATSForcedEnemyHealthPercentEvent;  // BSTEventSink<VATSForcedEnemyHealthPercentEvent>
 
 // BSTArray<BSTEventSink<VATSForcedEnemyHealthPercentEvent>*, BSTArrayHeapAllocator>
@@ -1104,7 +1104,7 @@ void BSTEventSinkVATSForcedEnemyHealthPercentEventPtrArray::MoveItems(uint32_t d
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkVATSForcedEnemyHealthPercentEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDDataModel_17
+}   // namespace ns_BSTArray_MoveItems_BSTEventSink_VATSForcedEnemyHealthPercentEvent
 
 // @f4 0x140a5da60
 namespace ns_BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_Notify {
@@ -1743,7 +1743,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_VATSCommandTargetEvent_Notify(
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_VATSCommandTargetEvent_Notify
 
 // @f4 0x140a5e660
-namespace ns_BSTEventSource_Notify_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent {
+namespace ns_BSTEventSource_Notify_VATSForcedEnemyHealthPercentEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -1864,12 +1864,12 @@ public:
     BSTArray<UnknownSink*> pendingUnregisters;
     int8_t notifying;
 
-    void BSTEventSource_Notify_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent(const UnknownEvent* event);
+    void BSTEventSource_Notify_VATSForcedEnemyHealthPercentEvent(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_Notify_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent(const UnknownEvent* event)
+void Unknown::BSTEventSource_Notify_VATSForcedEnemyHealthPercentEvent(const UnknownEvent* event)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -1899,7 +1899,7 @@ void Unknown::BSTEventSource_Notify_BSTValueRequestEvent_VATSForcedEnemyHealthPe
     }
     lock.Unlock();
 }
-}   // namespace ns_BSTEventSource_Notify_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent
+}   // namespace ns_BSTEventSource_Notify_VATSForcedEnemyHealthPercentEvent
 
 // @f4 0x140a5e960
 namespace ns_BSTEventSource_ConditionBoyEvent_Notify {
@@ -3136,7 +3136,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ColorUpdateEvent >* BSTSingletonSDMBase_pinstanceS_176;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<ColorUpdateEvent >* BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3144,9 +3144,9 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ColorUpdateEvent >::ProcessEven
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_176) {
-        BSTSingletonSDMBase_pinstanceS_176->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_176 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent) {
+        BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
@@ -3196,7 +3196,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent >* BSTSingletonSDMBase_pinstanceS_174;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent >* BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3204,9 +3204,9 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_174) {
-        BSTSingletonSDMBase_pinstanceS_174->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_174 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent) {
+        BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
@@ -3256,7 +3256,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage >* BSTSingletonSDMBase_pinstanceS_177;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage >* BSTSingletonSDMBase_pinstanceS_QueueSurvivalBumpDownMessage;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3264,9 +3264,9 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage >:
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_177) {
-        BSTSingletonSDMBase_pinstanceS_177->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_177 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_QueueSurvivalBumpDownMessage) {
+        BSTSingletonSDMBase_pinstanceS_QueueSurvivalBumpDownMessage->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_QueueSurvivalBumpDownMessage = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
@@ -3316,7 +3316,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<RevertPlayerCharacterEvent >* BSTSingletonSDMBase_pinstanceS_175;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<RevertPlayerCharacterEvent >* BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3324,16 +3324,16 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<RevertPlayerCharacterEvent >::P
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_175) {
-        BSTSingletonSDMBase_pinstanceS_175->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_175 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent) {
+        BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_RevertPlayerCharacterEvent_ProcessEvent
 
 // @f4 0x140a5faf0
-namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDDataModel {
+namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ConditionBoyEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
     BSEventNotifyControl_Continue = 0,
@@ -3378,7 +3378,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ConditionBoyEvent > >* BSTSingletonSDMBase_pinstanceS_189;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ConditionBoyEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ConditionBoyEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3386,16 +3386,16 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ConditionB
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_189) {
-        BSTSingletonSDMBase_pinstanceS_189->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_189 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ConditionBoyEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ConditionBoyEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ConditionBoyEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDDataModel
+}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ConditionBoyEvent
 
 // @f4 0x140a5fb30
-namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDDataModel_2 {
+namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_FaderMenuDisplayState {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
     BSEventNotifyControl_Continue = 0,
@@ -3440,7 +3440,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<FaderMenuDisplayState > >* BSTSingletonSDMBase_pinstanceS_186;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<FaderMenuDisplayState > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3448,16 +3448,16 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<FaderMenuD
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_186) {
-        BSTSingletonSDMBase_pinstanceS_186->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_186 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDDataModel_2
+}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_FaderMenuDisplayState
 
 // @f4 0x140a5fb70
-namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDDataModel_3 {
+namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerActivatePickRefEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
     BSEventNotifyControl_Continue = 0,
@@ -3502,7 +3502,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActivatePickRefEvent > >* BSTSingletonSDMBase_pinstanceS_183;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActivatePickRefEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActivatePickRefEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3510,16 +3510,16 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActi
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_183) {
-        BSTSingletonSDMBase_pinstanceS_183->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_183 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActivatePickRefEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActivatePickRefEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActivatePickRefEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDDataModel_3
+}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerActivatePickRefEvent
 
 // @f4 0x140a5fbb0
-namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDDataModel_4 {
+namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerAutoAimActorEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
     BSEventNotifyControl_Continue = 0,
@@ -3564,7 +3564,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAutoAimActorEvent > >* BSTSingletonSDMBase_pinstanceS_178;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAutoAimActorEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAutoAimActorEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3572,16 +3572,16 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAuto
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_178) {
-        BSTSingletonSDMBase_pinstanceS_178->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_178 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAutoAimActorEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAutoAimActorEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAutoAimActorEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDDataModel_4
+}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerAutoAimActorEvent
 
 // @f4 0x140a5fbf0
-namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDDataModel_5 {
+namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_SaveLoadMessageStringEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
     BSEventNotifyControl_Continue = 0,
@@ -3626,7 +3626,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<SaveLoadMessageStringEvent > >* BSTSingletonSDMBase_pinstanceS_187;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<SaveLoadMessageStringEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_SaveLoadMessageStringEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3634,16 +3634,16 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<SaveLoadMe
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_187) {
-        BSTSingletonSDMBase_pinstanceS_187->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_187 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_SaveLoadMessageStringEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_SaveLoadMessageStringEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_SaveLoadMessageStringEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDDataModel_5
+}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_SaveLoadMessageStringEvent
 
 // @f4 0x140a5fc30
-namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDDataModel_6 {
+namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_VATSCommandTargetEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
     BSEventNotifyControl_Continue = 0,
@@ -3688,7 +3688,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSCommandTargetEvent > >* BSTSingletonSDMBase_pinstanceS_180;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSCommandTargetEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSCommandTargetEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3696,16 +3696,16 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSComman
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_180) {
-        BSTSingletonSDMBase_pinstanceS_180->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_180 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSCommandTargetEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSCommandTargetEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSCommandTargetEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDDataModel_6
+}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_VATSCommandTargetEvent
 
 // @f4 0x140a5fc70
-namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDDataModel_7 {
+namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
     BSEventNotifyControl_Continue = 0,
@@ -3750,7 +3750,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent > >* BSTSingletonSDMBase_pinstanceS_185;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3758,13 +3758,13 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSForced
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_185) {
-        BSTSingletonSDMBase_pinstanceS_185->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_185 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDDataModel_7
+}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent
 
 // @f4 0x140a5fcb0
 namespace ns_BSTGlobalEvent_EventSource_ConditionBoyEvent_ProcessEvent {
@@ -3810,7 +3810,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ConditionBoyEvent >* BSTSingletonSDMBase_pinstanceS_190;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<ConditionBoyEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3818,9 +3818,9 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ConditionBoyEvent >::ProcessEve
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_190) {
-        BSTSingletonSDMBase_pinstanceS_190->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_190 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
@@ -3870,7 +3870,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<FaderMenuDisplayState >* BSTSingletonSDMBase_pinstanceS_188;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<FaderMenuDisplayState >* BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3878,9 +3878,9 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<FaderMenuDisplayState >::Proces
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_188) {
-        BSTSingletonSDMBase_pinstanceS_188->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_188 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
@@ -3930,7 +3930,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<PlayerActivatePickRefEvent >* BSTSingletonSDMBase_pinstanceS_182;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<PlayerActivatePickRefEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3938,9 +3938,9 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PlayerActivatePickRefEvent >::P
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_182) {
-        BSTSingletonSDMBase_pinstanceS_182->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_182 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
@@ -3990,7 +3990,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<PlayerAutoAimActorEvent >* BSTSingletonSDMBase_pinstanceS_181;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<PlayerAutoAimActorEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3998,9 +3998,9 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PlayerAutoAimActorEvent >::Proc
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_181) {
-        BSTSingletonSDMBase_pinstanceS_181->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_181 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
@@ -4050,7 +4050,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent >* BSTSingletonSDMBase_pinstanceS_191;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -4058,9 +4058,9 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent >::P
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_191) {
-        BSTSingletonSDMBase_pinstanceS_191->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_191 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
@@ -4110,7 +4110,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent >* BSTSingletonSDMBase_pinstanceS_173;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent >* BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -4118,9 +4118,9 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent >::Pro
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_173) {
-        BSTSingletonSDMBase_pinstanceS_173->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_173 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent) {
+        BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
@@ -4170,7 +4170,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<VATSCommandTargetEvent >* BSTSingletonSDMBase_pinstanceS_179;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<VATSCommandTargetEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -4178,16 +4178,16 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<VATSCommandTargetEvent >::Proce
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_179) {
-        BSTSingletonSDMBase_pinstanceS_179->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_179 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_VATSCommandTargetEvent_ProcessEvent
 
 // @f4 0x140a5fe70
-namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDDataModel_8 {
+namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_VATSForcedEnemyHealthPercentEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
     BSEventNotifyControl_Continue = 0,
@@ -4230,7 +4230,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent >* BSTSingletonSDMBase_pinstanceS_184;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -4238,13 +4238,13 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEve
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_184) {
-        BSTSingletonSDMBase_pinstanceS_184->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_184 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDDataModel_8
+}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_VATSForcedEnemyHealthPercentEvent
 
 // @f4 0x140a607a0
 namespace ns_BSTEventSource_ColorUpdateEvent_RegisterSink {
@@ -4647,7 +4647,7 @@ void BSTEventSource_BSTValueRequestEvent_ConditionBoyEvent_RegisterSink(EventSin
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ConditionBoyEvent_RegisterSink
 
 // @f4 0x140a61010
-namespace ns_BSTEventSource_RegisterSink_BSTEventSink_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent {
+namespace ns_BSTEventSource_RegisterSink_HUDEnemyHealthDisplayEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
 // A BSTArray of pointers: heap block, then the count.
@@ -4684,7 +4684,7 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_RegisterSink_BSTEventSink_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(EventSinkLists* source, void* sink)
+void BSTEventSource_RegisterSink_HUDEnemyHealthDisplayEvent(EventSinkLists* source, void* sink)
 {
     if (!sink)
         return;
@@ -4724,7 +4724,7 @@ void BSTEventSource_RegisterSink_BSTEventSink_BSTValueRequestEvent_HUDEnemyHealt
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
 }
-}   // namespace ns_BSTEventSource_RegisterSink_BSTEventSink_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent
+}   // namespace ns_BSTEventSource_RegisterSink_HUDEnemyHealthDisplayEvent
 
 // @f4 0x140a611c0
 namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerAmmoCountEvent_RegisterSink {
@@ -4807,7 +4807,7 @@ void BSTEventSource_BSTValueRequestEvent_PlayerAmmoCountEvent_RegisterSink(Event
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerAmmoCountEvent_RegisterSink
 
 // @f4 0x140a61370
-namespace ns_BSTEventSource_RegisterSink_BSTEventSink_BSTValueRequestEvent_SaveLoadMessageStringEvent {
+namespace ns_BSTEventSource_RegisterSink_SaveLoadMessageStringEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
 // A BSTArray of pointers: heap block, then the count.
@@ -4844,7 +4844,7 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_RegisterSink_BSTEventSink_BSTValueRequestEvent_SaveLoadMessageStringEvent(EventSinkLists* source, void* sink)
+void BSTEventSource_RegisterSink_SaveLoadMessageStringEvent(EventSinkLists* source, void* sink)
 {
     if (!sink)
         return;
@@ -4884,7 +4884,7 @@ void BSTEventSource_RegisterSink_BSTEventSink_BSTValueRequestEvent_SaveLoadMessa
         source->pendingUnregisters.RemoveAt(index);
     source->lock.Unlock();
 }
-}   // namespace ns_BSTEventSource_RegisterSink_BSTEventSink_BSTValueRequestEvent_SaveLoadMessageStringEvent
+}   // namespace ns_BSTEventSource_RegisterSink_SaveLoadMessageStringEvent
 
 // @f4 0x140a61520
 namespace ns_BSTEventSource_FaderMenuDisplayState_RegisterSink {
@@ -5407,8 +5407,8 @@ void BSTArray_BSTEventSink_ColorUpdateEvent_BSTArrayHeapAllocator_RemoveFast(voi
 }   // namespace ns_BSTArray_BSTEventSink_ColorUpdateEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140a61fa0
-namespace ns_BSTArray_RemoveFast_HUDDataModel {
-void BSTArray_RemoveFast_HUDDataModel(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_DoBeforeNewOrLoadCompletedEvent {
+void BSTArray_RemoveFast_DoBeforeNewOrLoadCompletedEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -5421,11 +5421,11 @@ void BSTArray_RemoveFast_HUDDataModel(void* storage, uint32_t first, uint32_t co
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDDataModel
+}   // namespace ns_BSTArray_RemoveFast_DoBeforeNewOrLoadCompletedEvent
 
 // @f4 0x140a62000
-namespace ns_BSTArray_RemoveFast_HUDDataModel_2 {
-void BSTArray_RemoveFast_HUDDataModel_2(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_QueueSurvivalBumpDownMessage {
+void BSTArray_RemoveFast_QueueSurvivalBumpDownMessage(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -5438,11 +5438,11 @@ void BSTArray_RemoveFast_HUDDataModel_2(void* storage, uint32_t first, uint32_t 
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDDataModel_2
+}   // namespace ns_BSTArray_RemoveFast_QueueSurvivalBumpDownMessage
 
 // @f4 0x140a62060
-namespace ns_BSTArray_RemoveFast_HUDDataModel_3 {
-void BSTArray_RemoveFast_HUDDataModel_3(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_RevertPlayerCharacterEvent {
+void BSTArray_RemoveFast_RevertPlayerCharacterEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -5455,11 +5455,11 @@ void BSTArray_RemoveFast_HUDDataModel_3(void* storage, uint32_t first, uint32_t 
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDDataModel_3
+}   // namespace ns_BSTArray_RemoveFast_RevertPlayerCharacterEvent
 
 // @f4 0x140a620c0
-namespace ns_BSTArray_RemoveFast_HUDDataModel_4 {
-void BSTArray_RemoveFast_HUDDataModel_4(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_ConditionBoyEvent {
+void BSTArray_RemoveFast_ConditionBoyEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -5472,11 +5472,11 @@ void BSTArray_RemoveFast_HUDDataModel_4(void* storage, uint32_t first, uint32_t 
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDDataModel_4
+}   // namespace ns_BSTArray_RemoveFast_ConditionBoyEvent
 
 // @f4 0x140a62120
-namespace ns_BSTArray_RemoveFast_HUDDataModel_5 {
-void BSTArray_RemoveFast_HUDDataModel_5(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_FaderMenuDisplayState {
+void BSTArray_RemoveFast_BSTValueRequestEvent_FaderMenuDisplayState(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -5489,11 +5489,11 @@ void BSTArray_RemoveFast_HUDDataModel_5(void* storage, uint32_t first, uint32_t 
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDDataModel_5
+}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_FaderMenuDisplayState
 
 // @f4 0x140a62180
-namespace ns_BSTArray_RemoveFast_HUDDataModel_6 {
-void BSTArray_RemoveFast_HUDDataModel_6(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_PlayerActivatePickRefEvent {
+void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerActivatePickRefEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -5506,11 +5506,11 @@ void BSTArray_RemoveFast_HUDDataModel_6(void* storage, uint32_t first, uint32_t 
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDDataModel_6
+}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_PlayerActivatePickRefEvent
 
 // @f4 0x140a621e0
-namespace ns_BSTArray_RemoveFast_HUDDataModel_7 {
-void BSTArray_RemoveFast_HUDDataModel_7(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_PlayerAutoAimActorEvent {
+void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerAutoAimActorEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -5523,11 +5523,11 @@ void BSTArray_RemoveFast_HUDDataModel_7(void* storage, uint32_t first, uint32_t 
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDDataModel_7
+}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_PlayerAutoAimActorEvent
 
 // @f4 0x140a62240
-namespace ns_BSTArray_RemoveFast_HUDDataModel_8 {
-void BSTArray_RemoveFast_HUDDataModel_8(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_SaveLoadMessageStringEvent {
+void BSTArray_RemoveFast_BSTValueRequestEvent_SaveLoadMessageStringEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -5540,11 +5540,11 @@ void BSTArray_RemoveFast_HUDDataModel_8(void* storage, uint32_t first, uint32_t 
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDDataModel_8
+}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_SaveLoadMessageStringEvent
 
 // @f4 0x140a622a0
-namespace ns_BSTArray_RemoveFast_HUDDataModel_9 {
-void BSTArray_RemoveFast_HUDDataModel_9(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_VATSCommandTargetEvent {
+void BSTArray_RemoveFast_BSTValueRequestEvent_VATSCommandTargetEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -5557,11 +5557,11 @@ void BSTArray_RemoveFast_HUDDataModel_9(void* storage, uint32_t first, uint32_t 
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDDataModel_9
+}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_VATSCommandTargetEvent
 
 // @f4 0x140a62300
-namespace ns_BSTArray_RemoveFast_HUDDataModel_10 {
-void BSTArray_RemoveFast_HUDDataModel_10(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent {
+void BSTArray_RemoveFast_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -5574,7 +5574,7 @@ void BSTArray_RemoveFast_HUDDataModel_10(void* storage, uint32_t first, uint32_t
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDDataModel_10
+}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent
 
 // @f4 0x140a62360
 namespace ns_BSTArray_BSTEventSink_ConditionBoyEvent_BSTArrayHeapAllocator_RemoveFast {
@@ -5594,8 +5594,8 @@ void BSTArray_BSTEventSink_ConditionBoyEvent_BSTArrayHeapAllocator_RemoveFast(vo
 }   // namespace ns_BSTArray_BSTEventSink_ConditionBoyEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140a623c0
-namespace ns_BSTArray_RemoveFast_HUDDataModel_11 {
-void BSTArray_RemoveFast_HUDDataModel_11(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTEventSink_FaderMenuDisplayState {
+void BSTArray_RemoveFast_BSTEventSink_FaderMenuDisplayState(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -5608,11 +5608,11 @@ void BSTArray_RemoveFast_HUDDataModel_11(void* storage, uint32_t first, uint32_t
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDDataModel_11
+}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_FaderMenuDisplayState
 
 // @f4 0x140a62420
-namespace ns_BSTArray_RemoveFast_HUDDataModel_12 {
-void BSTArray_RemoveFast_HUDDataModel_12(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerActivatePickRefEvent {
+void BSTArray_RemoveFast_BSTEventSink_PlayerActivatePickRefEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -5625,11 +5625,11 @@ void BSTArray_RemoveFast_HUDDataModel_12(void* storage, uint32_t first, uint32_t
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDDataModel_12
+}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerActivatePickRefEvent
 
 // @f4 0x140a62480
-namespace ns_BSTArray_RemoveFast_HUDDataModel_13 {
-void BSTArray_RemoveFast_HUDDataModel_13(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerAutoAimActorEvent {
+void BSTArray_RemoveFast_BSTEventSink_PlayerAutoAimActorEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -5642,11 +5642,11 @@ void BSTArray_RemoveFast_HUDDataModel_13(void* storage, uint32_t first, uint32_t
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDDataModel_13
+}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerAutoAimActorEvent
 
 // @f4 0x140a624e0
-namespace ns_BSTArray_RemoveFast_HUDDataModel_14 {
-void BSTArray_RemoveFast_HUDDataModel_14(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTEventSink_SaveLoadMessageStringEvent {
+void BSTArray_RemoveFast_BSTEventSink_SaveLoadMessageStringEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -5659,11 +5659,11 @@ void BSTArray_RemoveFast_HUDDataModel_14(void* storage, uint32_t first, uint32_t
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDDataModel_14
+}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_SaveLoadMessageStringEvent
 
 // @f4 0x140a62540
-namespace ns_BSTArray_RemoveFast_HUDDataModel_15 {
-void BSTArray_RemoveFast_HUDDataModel_15(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_SaveLoadMessageTypeEvent {
+void BSTArray_RemoveFast_SaveLoadMessageTypeEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -5676,11 +5676,11 @@ void BSTArray_RemoveFast_HUDDataModel_15(void* storage, uint32_t first, uint32_t
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDDataModel_15
+}   // namespace ns_BSTArray_RemoveFast_SaveLoadMessageTypeEvent
 
 // @f4 0x140a625a0
-namespace ns_BSTArray_RemoveFast_HUDDataModel_16 {
-void BSTArray_RemoveFast_HUDDataModel_16(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTEventSink_VATSCommandTargetEvent {
+void BSTArray_RemoveFast_BSTEventSink_VATSCommandTargetEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -5693,11 +5693,11 @@ void BSTArray_RemoveFast_HUDDataModel_16(void* storage, uint32_t first, uint32_t
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDDataModel_16
+}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_VATSCommandTargetEvent
 
 // @f4 0x140a62600
-namespace ns_BSTArray_RemoveFast_HUDDataModel_17 {
-void BSTArray_RemoveFast_HUDDataModel_17(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTEventSink_VATSForcedEnemyHealthPercentEvent {
+void BSTArray_RemoveFast_BSTEventSink_VATSForcedEnemyHealthPercentEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -5710,14 +5710,14 @@ void BSTArray_RemoveFast_HUDDataModel_17(void* storage, uint32_t first, uint32_t
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDDataModel_17
+}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_VATSForcedEnemyHealthPercentEvent
 
 // @f4 0x140a62670
 namespace ns_BSTOptional_SaveLoadMessageStringData_SetValue {
-extern "C" void BSFixedStringCS_operator_assign_BSFixedString(void* self);
-extern "C" void BSFixedString_operator_assign_BSFixedString(void* a, void* b);
-extern "C" void BSFixedStringCS_ctor_BSFixedString(void* self);
-extern "C" void BSFixedString_ctor_BSFixedString(void* a, void* b);
+extern "C" void BSFixedStringCS_operator_assign(void* self);
+extern "C" void BSFixedString_operator_assign(void* a, void* b);
+extern "C" void BSFixedStringCS_ctor_2(void* self);
+extern "C" void BSFixedString_ctor_2(void* a, void* b);
 
 struct Cls {
     uint8_t unk00[0x8];
@@ -5728,12 +5728,12 @@ struct Cls {
 extern "C" void BSTOptional_SaveLoadMessageStringData_SetValue(Cls* self, Cls* other)
 {
     if (self->unk10 != 0) {
-        BSFixedStringCS_operator_assign_BSFixedString(self);
-        BSFixedString_operator_assign_BSFixedString(&self->unk08, &other->unk08);
+        BSFixedStringCS_operator_assign(self);
+        BSFixedString_operator_assign(&self->unk08, &other->unk08);
         return;
     }
-    BSFixedStringCS_ctor_BSFixedString(self);
-    BSFixedString_ctor_BSFixedString(&self->unk08, &other->unk08);
+    BSFixedStringCS_ctor_2(self);
+    BSFixedString_ctor_2(&self->unk08, &other->unk08);
     self->unk10 = 1;
 }
 }   // namespace ns_BSTOptional_SaveLoadMessageStringData_SetValue
@@ -5935,7 +5935,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 namespace ns_BSTEventSource_DoBeforeNewOrLoadCompletedEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDDataModel(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_DoBeforeNewOrLoadCompletedEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -6026,7 +6026,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDDataModel(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_DoBeforeNewOrLoadCompletedEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -6043,7 +6043,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 namespace ns_BSTEventSource_QueueSurvivalBumpDownMessage_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDDataModel_2(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_QueueSurvivalBumpDownMessage(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -6134,7 +6134,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDDataModel_2(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_QueueSurvivalBumpDownMessage(&sinks, sinkIdx, 1);
         }
     }
 
@@ -6151,7 +6151,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 namespace ns_BSTEventSource_RevertPlayerCharacterEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDDataModel_3(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_RevertPlayerCharacterEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -6242,7 +6242,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDDataModel_3(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_RevertPlayerCharacterEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -6259,7 +6259,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 namespace ns_BSTEventSource_BSTValueRequestEvent_ConditionBoyEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDDataModel_4(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_ConditionBoyEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -6343,7 +6343,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDDataModel_4(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_ConditionBoyEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -6357,10 +6357,10 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ConditionBoyEvent_UnregisterSink
 
 // @f4 0x140a631b0
-namespace ns_BSTEventSource_UnregisterSink_BSTEventSink_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent {
+namespace ns_BSTEventSource_UnregisterSink_HUDEnemyHealthDisplayEvent {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDEnemyHealthMeter(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -6444,7 +6444,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDEnemyHealthMeter(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -6455,13 +6455,13 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 
     UnlockSpinLock(lock);
 }
-}   // namespace ns_BSTEventSource_UnregisterSink_BSTEventSink_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent
+}   // namespace ns_BSTEventSource_UnregisterSink_HUDEnemyHealthDisplayEvent
 
 // @f4 0x140a63350
 namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerAmmoCountEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDAmmoCounter_2(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerAmmoCountEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -6545,7 +6545,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDAmmoCounter_2(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTValueRequestEvent_PlayerAmmoCountEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -6559,10 +6559,10 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerAmmoCountEvent_UnregisterSink
 
 // @f4 0x140a634f0
-namespace ns_BSTEventSource_UnregisterSink_BSTEventSink_BSTValueRequestEvent_SaveLoadMessageStringEvent {
+namespace ns_BSTEventSource_UnregisterSink_SaveLoadMessageStringEvent {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDDataModel_8(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTValueRequestEvent_SaveLoadMessageStringEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -6646,7 +6646,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDDataModel_8(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTValueRequestEvent_SaveLoadMessageStringEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -6657,13 +6657,13 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 
     UnlockSpinLock(lock);
 }
-}   // namespace ns_BSTEventSource_UnregisterSink_BSTEventSink_BSTValueRequestEvent_SaveLoadMessageStringEvent
+}   // namespace ns_BSTEventSource_UnregisterSink_SaveLoadMessageStringEvent
 
 // @f4 0x140a63690
 namespace ns_BSTEventSource_FaderMenuDisplayState_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDDataModel_11(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTEventSink_FaderMenuDisplayState(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -6747,7 +6747,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDDataModel_11(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_FaderMenuDisplayState(&sinks, sinkIdx, 1);
         }
     }
 
@@ -6764,7 +6764,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 namespace ns_BSTEventSource_PlayerActivatePickRefEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDDataModel_12(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTEventSink_PlayerActivatePickRefEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -6848,7 +6848,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDDataModel_12(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_PlayerActivatePickRefEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -6865,7 +6865,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 namespace ns_BSTEventSource_PlayerAutoAimActorEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDDataModel_13(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTEventSink_PlayerAutoAimActorEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -6949,7 +6949,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDDataModel_13(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_PlayerAutoAimActorEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -6966,7 +6966,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 namespace ns_BSTEventSource_SaveLoadMessageTypeEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDDataModel_15(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_SaveLoadMessageTypeEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -7050,7 +7050,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDDataModel_15(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_SaveLoadMessageTypeEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -7067,7 +7067,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 namespace ns_BSTEventSource_VATSCommandTargetEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDDataModel_16(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTEventSink_VATSCommandTargetEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -7151,7 +7151,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDDataModel_16(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_VATSCommandTargetEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -7168,7 +7168,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 namespace ns_BSTEventSource_VATSForcedEnemyHealthPercentEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDDataModel_17(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTEventSink_VATSForcedEnemyHealthPercentEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -7252,7 +7252,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDDataModel_17(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_VATSForcedEnemyHealthPercentEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -7291,11 +7291,11 @@ void init_DEG_1_HUDDataModel()
 // @f4 0x142a7fa30
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDDataModel {
 extern unsigned char EmptyIdentifierSC_HUDDataModel[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_HUDDataModel()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_HUDDataModel, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDDataModel, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDDataModel
 
@@ -7388,12 +7388,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

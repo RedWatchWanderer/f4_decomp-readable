@@ -803,7 +803,7 @@ struct Node;
 struct Graph;
 struct ErrorString {
     const char* text;
-    void hkStringPtr_ctor_void();
+    void hkStringPtr_ctor();
     void hkStringPtr_dtor();
 };
 struct Child { Node* nodeTemplate; Node* clone; void* edge; };
@@ -863,7 +863,7 @@ struct Node {
     }
 };
 struct Result { int value; Result(const Result& other) : value(other.value) {} };
-struct Map { Result hkMapBase_remove_u_int64(Node*); };
+struct Map { Result hkMapBase_remove_uint64_hkMapOperations(Node*); };
 struct Graph : Node {
     char generatorData[0x40];
     Array<uint16_t> uniqueIds;
@@ -901,7 +901,7 @@ void Graph::hkbBehaviorGraph_removeNodeReference(Context& context, Node* node) {
     NodeInfo* info = node->info;
     if (--info->referenceCount) return;
     ErrorString error;
-    error.hkStringPtr_ctor_void();
+    error.hkStringPtr_ctor();
     if (!checkValidity || node->IsValid(context.character, error)) {
         Graph* previousBehavior = context.currentBehavior;
         if (node->type == 1) context.SetBehavior(static_cast<Graph*>(node));
@@ -918,7 +918,7 @@ void Graph::hkbBehaviorGraph_removeNodeReference(Context& context, Node* node) {
         uniqueIds.Append(id);
     }
     if (templateMap) {
-        templateMap->hkMapBase_remove_u_int64(info->nodeTemplate);
+        templateMap->hkMapBase_remove_uint64_hkMapOperations(info->nodeTemplate);
         int index = recentlyCreated.Find(node);
         if (index != -1) recentlyCreated.RemoveAt(index);
         NodeInfo* old = node->info;

@@ -5,6 +5,8 @@
 #include <new>
 #include "TESForm.h"
 #include "BSFixedString.h"
+#include <intrin.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x14144e9b0
 namespace ns_GameScript_mem_Topic_Add {
@@ -44,8 +46,8 @@ void GameScript_BindTESTopicTypeToScript(Holder* holder)
 
 // @f4 0x14144eae0
 namespace ns_BSScript_NativeFunction0_TESTopic_void_ctor {
-extern __declspec(thread) unsigned int etMemContextS_2;
-void BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
+extern __declspec(thread) unsigned int etMemContextS;
+void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
 extern void* BSScript_NativeFunction0_TESTopic_void_vftable[];
 struct TypeInfo
 {
@@ -60,8 +62,8 @@ struct Param
 struct ContextScope
 {
 	unsigned int uiSaved;
-	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS_2; etMemContextS_2 = auiContext; }
-	~ContextScope() { etMemContextS_2 = uiSaved; }
+	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
+	~ContextScope() { etMemContextS = uiSaved; }
 };
 struct ParamArray
 {
@@ -80,7 +82,7 @@ struct NativeFunction
 
 NativeFunction* BSScript_NativeFunction0_TESTopic_void_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(apThis, apName, apObject, false, 0);
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, false, 0);
 	apThis->pCallback = apCallback;
 	apThis->vptr = BSScript_NativeFunction0_TESTopic_void_vftable;
 	{
@@ -117,10 +119,10 @@ NativeScriptFunction* BSScript_NativeFunction0_TESTopic_void_scalar_deleting_dto
 }   // namespace ns_BSScript_NativeFunction0_TESTopic_void_scalar_deleting_dtor
 
 // @f4 0x14144ebd0
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTESTopicBindings {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESTopic {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
-// BSScript_NativeFunction0_StubHandler_CallStub_BGSTESTopicBindings: looks up the item for a context and hands it to a callback; then the script result is reset to a
+// BSScript_NativeFunction0_StubHandler_CallStub_TESTopic: looks up the item for a context and hands it to a callback; then the script result is reset to a
 // copy of the empty value (a static built on first use). Returns false when no item is found.
 // Variable and TypeInfo are private stand-ins after CommonLibF4 (BSScript.h); the item and its source are opaque.
 
@@ -189,7 +191,7 @@ typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item);
 
 Item* BSScript_TypeTraits_TESTopic_ExtractFromVariable(ItemSource* source, void* context);
 
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTESTopicBindings(ItemSource* source, ItemCallback callback, void* context, uint32_t argument, Variable* result)
+bool BSScript_NativeFunction0_StubHandler_CallStub_TESTopic(ItemSource* source, ItemCallback callback, void* context, uint32_t argument, Variable* result)
 {
     bool found = true;
     Item* item = BSScript_TypeTraits_TESTopic_ExtractFromVariable(source, context);
@@ -201,7 +203,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTESTopicBindings(ItemSourc
     empty.Swap(*result);
     return found;
 }
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTESTopicBindings
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESTopic
 
 // @f4 0x14144ecb0
 namespace ns_BSScript_NativeFunction0_TESTopic_void_HasStub {
@@ -272,7 +274,7 @@ public:
 }  // namespace BSScript
 
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTESTopicBindings(BSScript::Variable& baseValue, BSScript::NativeFunction0<TESTopic, void>::Callback callback,
+bool BSScript_NativeFunction0_StubHandler_CallStub_TESTopic(BSScript::Variable& baseValue, BSScript::NativeFunction0<TESTopic, void>::Callback callback,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 
 namespace BSScript {
@@ -283,7 +285,7 @@ bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtual
                                                    Variable& result, const StackFrame& frame) const
 {
     BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSTESTopicBindings(baseValue, callback, vm, stackID, result);
+    return BSScript_NativeFunction0_StubHandler_CallStub_TESTopic(baseValue, callback, vm, stackID, result);
 }
 
 template bool NativeFunction0<TESTopic, void>::MarshallAndDispatch(
@@ -310,7 +312,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESTopicBindings()
 
 // @f4 0x142add140
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESTopicBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESTopicBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -318,7 +320,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESTopicBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESTopicBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESTopicBindings, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESTopicBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESTopicBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESTopicBindings
@@ -357,7 +359,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESTopicBindings()
 
 // @f4 0x142add1d0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESTopicBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESTopicBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -365,7 +367,57 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESTopicBindings(
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESTopicBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESTopicBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESTopicBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESTopicBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESTopicBindings
+
+// @f4 0x142bfb150
+namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESTopicBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sBaseObjectNameC_BGSTESTopicBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESTopicBindings() { BSFixedString_dtor(&sBaseObjectNameC_BGSTESTopicBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESTopicBindings
+
+// @f4 0x142bfb160
+namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESTopicBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sEmptyStateNameC_BGSTESTopicBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESTopicBindings() { BSFixedString_dtor(&sEmptyStateNameC_BGSTESTopicBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESTopicBindings
+
+// @f4 0x142bfb170
+namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESTopicBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sSelfVarNameC_BGSTESTopicBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sSelfVarNameC_BGSTESTopicBindings() { BSFixedString_dtor(&sSelfVarNameC_BGSTESTopicBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESTopicBindings
+
+// @f4 0x142bfb180
+namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESTopicBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sStateVarNameC_BGSTESTopicBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sStateVarNameC_BGSTESTopicBindings() { BSFixedString_dtor(&sStateVarNameC_BGSTESTopicBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESTopicBindings
+
+// @f4 0x142bfb190
+namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESTopicBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sUngroupedPropertyGroupNameC_BGSTESTopicBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESTopicBindings() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BGSTESTopicBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESTopicBindings

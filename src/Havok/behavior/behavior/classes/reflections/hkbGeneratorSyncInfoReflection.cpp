@@ -173,13 +173,13 @@ extern void* hkbReferencedGeneratorSyncInfoTypeInfo_m_finishLoadedObjectFunction
 extern void* hkbReferencedGeneratorSyncInfoTypeInfo_m_cleanupLoadedObjectFunction;
 extern void* hkbReferencedGeneratorSyncInfoTypeInfo_m_vtable;
 extern unsigned __int64 hkbReferencedGeneratorSyncInfoTypeInfo_m_size;
-void* getVtablehkbReferencedGeneratorSyncInfo_hkbGeneratorSyncInfoReflection();
+void* getVtablehkbReferencedGeneratorSyncInfo();
 void finishLoadedObjecthkbReferencedGeneratorSyncInfo(void* apObject);
 void cleanupLoadedObjecthkbReferencedGeneratorSyncInfo(void* apObject);
 
 void init_hkbReferencedGeneratorSyncInfoTypeInfo()
 {
-	void* pType = getVtablehkbReferencedGeneratorSyncInfo_hkbGeneratorSyncInfoReflection();
+	void* pType = getVtablehkbReferencedGeneratorSyncInfo();
 	hkbReferencedGeneratorSyncInfoTypeInfo = "hkbReferencedGeneratorSyncInfo";
 	hkbReferencedGeneratorSyncInfoTypeInfo_m_scopedName = "!hkbReferencedGeneratorSyncInfo";
 	hkbReferencedGeneratorSyncInfoTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbReferencedGeneratorSyncInfo;

@@ -4,15 +4,15 @@
 
 // @f4 0x141a9d920
 namespace ns_writeModuleInfo {
-extern uint64_t hkOstream_operator_shl_hkOStream_2(uint64_t, uint64_t);
+extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 
 void writeModuleInfo(uint64_t argument1,uint64_t argument2)
 {
   uint64_t value1;
 
-  value1 = hkOstream_operator_shl_hkOStream_2((uint64_t)(argument2), (uint64_t)("Module( str=r\'\'\'"));
-  value1 = hkOstream_operator_shl_hkOStream_2((uint64_t)(value1), (uint64_t)(argument1));
-  hkOstream_operator_shl_hkOStream_2((uint64_t)(value1), (uint64_t)("\'\'\' )\n"));
+  value1 = hkOstream_operator_shl_char_2((uint64_t)(argument2), (uint64_t)("Module( str=r\'\'\'"));
+  value1 = hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)(argument1));
+  hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)("\'\'\' )\n"));
   return;
 }
 }   // namespace ns_writeModuleInfo
@@ -34,13 +34,13 @@ struct StringRange {
     char* end;
 };
 
-extern char string_1886;
-extern char string_1887;
-extern char string_1888;
+extern char str_Location_loc;
+extern char str_str_r;
+extern char str_empty_65;
 
 int hkString_lastIndexOf(char* buffer, uint8_t radix, void** values, int64_t index);
-void* hkOstream_operator_shl_hkOStream_2(void* builder, const char* text);
-void* hkOstream_operator_shl_u_int64(void* builder, void* item);
+void* hkOstream_operator_shl_char_2(void* builder, const char* text);
+void* hkOstream_operator_shl_uint64(void* builder, void* item);
 void* operator_shl(void* builder, const StringRange* range);
 
 void writeStackTrace(char* text, Context* context)
@@ -55,11 +55,11 @@ void writeStackTrace(char* text, Context* context)
     range.begin = text;
     range.end = text + length;
 
-    void* builder = hkOstream_operator_shl_hkOStream_2(context->builder, &string_1886);
-    builder = hkOstream_operator_shl_u_int64(builder, item);
-    builder = hkOstream_operator_shl_hkOStream_2(builder, &string_1887);
+    void* builder = hkOstream_operator_shl_char_2(context->builder, &str_Location_loc);
+    builder = hkOstream_operator_shl_uint64(builder, item);
+    builder = hkOstream_operator_shl_char_2(builder, &str_str_r);
     builder = operator_shl(builder, &range);
-    hkOstream_operator_shl_hkOStream_2(builder, &string_1888);
+    hkOstream_operator_shl_char_2(builder, &str_empty_65);
 
     ++context->index;
 }
@@ -67,7 +67,7 @@ void writeStackTrace(char* text, Context* context)
 
 // @f4 0x141a9da00
 namespace ns_writeMemorySystemStats {
-extern const char string_1889[];
+extern const char str_empty_66[];
 
 class hkOstream
 {
@@ -95,7 +95,7 @@ void _writeMemorySystemStats(const hkTrackerScanSnapshot* scanSnapshot, hkOstrea
         {
             *stream << "Statistics( str='";
             stream->write(stats, (int)(eol - stats));
-            *stream << string_1889;
+            *stream << str_empty_66;
             stats = eol + 1;
             eol = hkString_strChr(stats, '\n');
         }
@@ -104,28 +104,28 @@ void _writeMemorySystemStats(const hkTrackerScanSnapshot* scanSnapshot, hkOstrea
 }   // namespace ns_writeMemorySystemStats
 
 // @f4 0x141a9db40
-namespace ns_hkPointerMap_dtor_hkVdbStreamReportUtil {
+namespace ns_hkPointerMap_dtor_hkTrackerScanSnapshot_Block_int {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void hkMapBase_dtor_hkMap(void*);
-void hkMapBase_clearAndDeallocate_hkMap(void*, void*);
+void hkMapBase_dtor_uint64(void*);
+void hkMapBase_clearAndDeallocate_uint64(void*, void*);
 
-void hkPointerMap_dtor_hkVdbStreamReportUtil(void* apArg1)
+void hkPointerMap_dtor_hkTrackerScanSnapshot_Block_int(void* apArg1)
 {
-    hkMapBase_clearAndDeallocate_hkMap(apArg1, hkContainerHeapAllocator_s_alloc);
-    hkMapBase_dtor_hkMap(apArg1);
+    hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_dtor_hkVdbStreamReportUtil
+}   // namespace ns_hkPointerMap_dtor_hkTrackerScanSnapshot_Block_int
 
 // @f4 0x141a9db70
 namespace ns_hkPointerMap_hkTrackerTypeTreeNode_int_hkContainerHeapAllocator_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void hkMapBase_dtor_hkMap(void*);
-void hkMapBase_clearAndDeallocate_hkMap(void*, void*);
+void hkMapBase_dtor_uint64(void*);
+void hkMapBase_clearAndDeallocate_uint64(void*, void*);
 
 void hkPointerMap_hkTrackerTypeTreeNode_int_hkContainerHeapAllocator_dtor(void* apArg1)
 {
-    hkMapBase_clearAndDeallocate_hkMap(apArg1, hkContainerHeapAllocator_s_alloc);
-    hkMapBase_dtor_hkMap(apArg1);
+    hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor_uint64(apArg1);
 }
 }   // namespace ns_hkPointerMap_hkTrackerTypeTreeNode_int_hkContainerHeapAllocator_dtor
 

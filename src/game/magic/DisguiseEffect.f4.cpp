@@ -425,7 +425,7 @@ bool DisguiseEffect::CheckTarget(ActiveEffectFactory::CheckTargetArgs& arArgs)
 }   // namespace ns_DisguiseEffect_CheckTarget
 
 // @f4 0x140c5bce0
-namespace ns_ProcessLists_ForHighProcessArray_DisguiseEffect_InitiatePlayerDetectionFunctor {
+namespace ns_ProcessLists_ForHighProcessArray_DisguiseEffect {
 // src: PC_PDB_2019 (NiPointer<Actor>, the one member); the special members are the engine's usual intrusive
 // reference counting, written out here.
 template <class T>
@@ -610,4 +610,4 @@ void ProcessLists::ForHighProcessArray<DisguiseEffect::InitiatePlayerDetectionFu
         bContinue = !spActor || aVisitor(spActor);
     }
 }
-}   // namespace ns_ProcessLists_ForHighProcessArray_DisguiseEffect_InitiatePlayerDetectionFunctor
+}   // namespace ns_ProcessLists_ForHighProcessArray_DisguiseEffect

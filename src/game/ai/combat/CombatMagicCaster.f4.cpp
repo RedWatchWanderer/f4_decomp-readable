@@ -165,7 +165,7 @@ bool CombatMagicItemData::GatherData() {
 }   // namespace ns_CombatMagicItemData_GatherData
 
 // @f4 0x1410546e0
-namespace ns_CombatMagicCaster_CheckCost_CombatController_CombatInventoryItemMagic {
+namespace ns_CombatMagicCaster_CheckCost_CombatInventoryItemMagic {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -382,10 +382,10 @@ bool CombatMagicCaster::CheckCost(const CombatController* apCombatController, co
     }
     return bResult;
 }
-}   // namespace ns_CombatMagicCaster_CheckCost_CombatController_CombatInventoryItemMagic
+}   // namespace ns_CombatMagicCaster_CheckCost_CombatInventoryItemMagic
 
 // @f4 0x141054800
-namespace ns_CombatMagicCaster_CheckTargetValid_CombatController_Actor_CombatInventoryItemMagic {
+namespace ns_CombatMagicCaster_CheckTargetValid_Actor {
 class HandleManager;
 
 class NiRefObject
@@ -837,7 +837,7 @@ bool CombatMagicCaster::CheckTargetValid(const CombatController* apCombatControl
     }
     return bValid;
 }
-}   // namespace ns_CombatMagicCaster_CheckTargetValid_CombatController_Actor_CombatInventoryItemMagic
+}   // namespace ns_CombatMagicCaster_CheckTargetValid_Actor
 
 // @f4 0x141054ae0
 namespace ns_CombatMagicCaster_FindAreaEffectTargets {
@@ -1018,7 +1018,7 @@ template <class T> class BSScrapArray : public BSScrapArrayAllocator {
 public:
   unsigned size;
 };
-extern unsigned BSTArray_Add_TESScriptFunctions_Console_2(BSScrapArray<ActorHandle> *self, ActorHandle &&amValue) throw();
+extern unsigned BSTArray_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_TESScriptFunctions_Console(BSScrapArray<ActorHandle> *self, ActorHandle &&amValue) throw();
 
 class CombatUtilities {
 public:
@@ -1045,7 +1045,7 @@ public:
     BSTArray_ForEach_lambda_edb3efbe(&highActorHandles, &pFunctor);
   }
 };
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 class CombatMagicCaster {
 protected:
@@ -1075,13 +1075,13 @@ struct CombatMagicCaster::AreaEffectTargetCheck {
       float fDistSq = CombatUtilities::CalculateDistanceSquared(apActor, arLocation);
       if (!(fDistSq >= afRadius * afRadius) && CheckTargetValid(apCombatController, apActor, apMagicItem) &&
           (!bcheckLOS || MagicCaster::RunExplosionLOSPick(arLocation, apActor)))
-        BSTArray_Add_TESScriptFunctions_Console_2(&arTargetArray, apActor->GetActorHandle());
+        BSTArray_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_TESScriptFunctions_Console(&arTargetArray, apActor->GetActorHandle());
     }
   }
 };
 
 template <class F> __forceinline void ForEachActor(const F &arFunctor) throw() {
-  ProcessLists *pLists = BSTSingletonSDMBase_pinstanceS_15;
+  ProcessLists *pLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
   arFunctor(pPlayer_2);
   pLists->ForEachHighActor(arFunctor);
 }
@@ -5600,7 +5600,7 @@ bool CombatMagicCasterParalyze::CheckShouldEquip(const CombatController* apContr
 }   // namespace ns_CombatMagicCasterParalyze_CheckShouldEquip
 
 // @f4 0x14105a590
-namespace ns_lambda_edb3efbe_operator_call {
+namespace ns_CombatMagicCaster_lambda_edb3efbe_operator_call {
 // src: RTTI (Actor)
 class Actor : public TESObjectREFR {
 };
@@ -5737,33 +5737,33 @@ enum ForEachResult {
 }
 
 // The visitor the handle lambda forwards each live actor to.
-struct Unknown14105a800Lambda {
+struct Unknown_Lambda {
     // src: PC_PDB_2019 0x14105a800 (a lambda's operator())
-    BSContainer::ForEachResult lambda_3e443665_operator_call(Actor& arActor) const;
+    BSContainer::ForEachResult CombatMagicCaster_lambda_3e443665_operator_call(Actor& arActor) const;
 };
 
 // The captures of the lambda: the actor visitor, by reference.
-struct Unknown14105a8b0Lambda {
+struct LocalUnknown_Lambda {
     // Visits the handle's actor, if it still exists.
-    BSContainer::ForEachResult lambda_edb3efbe_operator_call(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) const;
+    BSContainer::ForEachResult CombatMagicCaster_lambda_edb3efbe_operator_call(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) const;
 
-    Unknown14105a800Lambda& rFunctor;
+    Unknown_Lambda& rFunctor;
 };
 
 // src: PC_PDB_2019 0x14105a8b0 (a lambda's operator())
-BSContainer::ForEachResult Unknown14105a8b0Lambda::lambda_edb3efbe_operator_call(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) const
+BSContainer::ForEachResult LocalUnknown_Lambda::CombatMagicCaster_lambda_edb3efbe_operator_call(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) const
 {
     NiPointer<Actor> spactor;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(ahActor, spactor);
     if (spactor) {
-        return rFunctor.lambda_3e443665_operator_call(*spactor);
+        return rFunctor.CombatMagicCaster_lambda_3e443665_operator_call(*spactor);
     }
     return BSContainer::FOR_EACH_CONTINUE;
 }
-}   // namespace ns_lambda_edb3efbe_operator_call
+}   // namespace ns_CombatMagicCaster_lambda_edb3efbe_operator_call
 
 // @f4 0x14105a8b0
-namespace ns_lambda_ac43a502_operator_call {
+namespace ns_CombatMagicCaster_lambda_ac43a502_operator_call {
 // src: RTTI (Actor)
 class Actor : public TESObjectREFR {
 };
@@ -5900,30 +5900,30 @@ enum ForEachResult {
 }
 
 // The visitor the handle lambda forwards each live actor to.
-struct Unknown14105a800Lambda {
+struct Unknown_Lambda {
     // src: PC_PDB_2019 0x14105a800 (a lambda's operator())
-    BSContainer::ForEachResult lambda_046db60e_operator_call(Actor& arActor) const;
+    BSContainer::ForEachResult CombatMagicCaster_lambda_046db60e_operator_call(Actor& arActor) const;
 };
 
 // The captures of the lambda: the actor visitor, by reference.
-struct Unknown14105a8b0Lambda {
+struct LocalUnknown_Lambda {
     // Visits the handle's actor, if it still exists.
-    BSContainer::ForEachResult lambda_ac43a502_operator_call(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) const;
+    BSContainer::ForEachResult CombatMagicCaster_lambda_ac43a502_operator_call(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) const;
 
-    Unknown14105a800Lambda& rFunctor;
+    Unknown_Lambda& rFunctor;
 };
 
 // src: PC_PDB_2019 0x14105a8b0 (a lambda's operator())
-BSContainer::ForEachResult Unknown14105a8b0Lambda::lambda_ac43a502_operator_call(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) const
+BSContainer::ForEachResult LocalUnknown_Lambda::CombatMagicCaster_lambda_ac43a502_operator_call(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) const
 {
     NiPointer<Actor> spactor;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(ahActor, spactor);
     if (spactor) {
-        return rFunctor.lambda_046db60e_operator_call(*spactor);
+        return rFunctor.CombatMagicCaster_lambda_046db60e_operator_call(*spactor);
     }
     return BSContainer::FOR_EACH_CONTINUE;
 }
-}   // namespace ns_lambda_ac43a502_operator_call
+}   // namespace ns_CombatMagicCaster_lambda_ac43a502_operator_call
 
 // @f4 0x14105c8b0
 namespace ns_BSTArray_ForEach_lambda_ac43a502 {
@@ -6039,7 +6039,7 @@ struct lambda_046db60ea36cc45748cbc251cb19c566
 };
 
 // src: PC_PDB_2019 0x14105a800 (<lambda_046db60ea36cc45748cbc251cb19c566>::operator())
-BSContainer::ForEachResult lambda_046db60e_operator_call(const lambda_046db60ea36cc45748cbc251cb19c566* apThis, Actor* apActor);
+BSContainer::ForEachResult CombatMagicCaster_lambda_046db60e_operator_call(const lambda_046db60ea36cc45748cbc251cb19c566* apThis, Actor* apActor);
 
 // src: PC_PDB_2019 (<lambda_ac43a5024e63dc020ebdd3c33b873008>: looks each handle up and hands the actor on to the
 // lambda it captured by reference)
@@ -6051,7 +6051,7 @@ struct lambda_ac43a5024e63dc020ebdd3c33b873008
     {
         BSScopedHandleRef<Actor> spref(LookupActorByHandle(ahActor));
         if (spref)
-            return lambda_046db60e_operator_call(&rfunctor, spref);
+            return CombatMagicCaster_lambda_046db60e_operator_call(&rfunctor, spref);
         return BSContainer::kContinue;
     }
 };
@@ -6228,7 +6228,7 @@ namespace BSContainer
 struct lambda_3e44366572dffbf29d7070b448c653d1;
 
 // src: PC_PDB_2019 0x141059f10 (<lambda_3e44366572dffbf29d7070b448c653d1>::operator())
-BSContainer::ForEachResult lambda_3e443665_operator_call(const lambda_3e44366572dffbf29d7070b448c653d1& functor, Actor* apActor);
+BSContainer::ForEachResult CombatMagicCaster_lambda_3e443665_operator_call(const lambda_3e44366572dffbf29d7070b448c653d1& functor, Actor* apActor);
 
 // src: PC_PDB_2019 (the closure of a lambda in Game/AI/Combat/CombatMagicCaster.cpp: the actor callback captured by
 // reference)
@@ -6241,7 +6241,7 @@ struct lambda_edb3efbee7942f7c0519ee4c31165bbd
     {
         BSScopedHandleRef<Actor> spactor(LookupActorByHandle(ahActor));
         // A handle whose actor is gone is skipped; otherwise the actor callback decides.
-        return spactor ? lambda_3e443665_operator_call(actorFunctor, spactor) : BSContainer::kContinue;
+        return spactor ? CombatMagicCaster_lambda_3e443665_operator_call(actorFunctor, spactor) : BSContainer::kContinue;
     }
 };
 
@@ -6414,9 +6414,9 @@ uint32_t AIProcess::ForEachEquippedItem(uint8_t a_kind, const Functor& a_functor
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_766a347b
 
 // @f4 0x1410653f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_3 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterArmor_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -6429,7 +6429,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -6474,12 +6474,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterArmor>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_3
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterArmor_CombatMagicCaster_2
 
 // @f4 0x1410654f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_6 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -6492,7 +6492,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -6537,12 +6537,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterBoundItem>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_6
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_2
 
 // @f4 0x1410655f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_9 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_4 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -6555,7 +6555,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -6600,12 +6600,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterChameleon>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_9
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_4
 
 // @f4 0x1410656f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_12 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterCloak_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -6618,7 +6618,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -6663,12 +6663,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterCloak>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_12
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterCloak_CombatMagicCaster_2
 
 // @f4 0x1410657f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_15 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterDisarm_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -6681,7 +6681,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -6726,12 +6726,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterDisarm>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_15
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterDisarm_CombatMagicCaster_2
 
 // @f4 0x1410658f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_18 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_6 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -6744,7 +6744,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -6789,12 +6789,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterInvisibility>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_18
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_6
 
 // @f4 0x1410659f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_21 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterLight_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -6807,7 +6807,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -6852,12 +6852,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterLight>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_21
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterLight_CombatMagicCaster_2
 
 // @f4 0x141065af0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_24 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_8 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -6870,7 +6870,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -6915,12 +6915,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterOffensive>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_24
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_8
 
 // @f4 0x141065bf0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_27 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_10 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -6933,7 +6933,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -6978,12 +6978,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterParalyze>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_27
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_10
 
 // @f4 0x141065cf0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_30 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_12 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -6996,7 +6996,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -7041,12 +7041,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterReanimate>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_30
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_12
 
 // @f4 0x141065df0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_33 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterRestore_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -7059,7 +7059,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -7104,12 +7104,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterRestore>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_33
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterRestore_CombatMagicCaster_2
 
 // @f4 0x141065ef0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_36 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterScript_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -7122,7 +7122,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -7167,12 +7167,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterScript>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_36
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterScript_CombatMagicCaster_2
 
 // @f4 0x141065ff0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_39 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterStagger_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -7185,7 +7185,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -7230,12 +7230,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterStagger>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_39
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterStagger_CombatMagicCaster_2
 
 // @f4 0x1410660f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_42 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -7248,7 +7248,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -7293,12 +7293,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterSummon>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_42
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon_CombatMagicCaster_2
 
 // @f4 0x1410661f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_45 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_14 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -7311,7 +7311,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -7356,12 +7356,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterTargetEffect>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_45
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_14
 
 // @f4 0x1410663f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_51 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -7374,7 +7374,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -7419,12 +7419,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterArmor>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_51
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor_CombatMagicCaster_2
 
 // @f4 0x1410664f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_54 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_16 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -7437,7 +7437,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -7482,12 +7482,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterBoundItem>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_54
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_16
 
 // @f4 0x1410665f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_57 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_18 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -7500,7 +7500,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -7545,12 +7545,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterChameleon>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_57
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_18
 
 // @f4 0x1410666f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_60 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -7563,7 +7563,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -7608,12 +7608,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterCloak>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_60
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak_CombatMagicCaster_2
 
 // @f4 0x1410667f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_63 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -7626,7 +7626,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -7671,12 +7671,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterDisarm>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_63
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm_CombatMagicCaster_2
 
 // @f4 0x1410668f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_66 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_20 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -7689,7 +7689,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -7734,12 +7734,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterInvisibility>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_66
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_20
 
 // @f4 0x1410669f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_69 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterLight_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -7752,7 +7752,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -7797,12 +7797,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterLight>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_69
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterLight_CombatMagicCaster_2
 
 // @f4 0x141066af0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_72 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_22 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -7815,7 +7815,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -7860,12 +7860,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterOffensive>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_72
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_22
 
 // @f4 0x141066bf0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_75 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_24 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -7878,7 +7878,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -7923,12 +7923,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterParalyze>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_75
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_24
 
 // @f4 0x141066cf0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_78 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_26 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -7941,7 +7941,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -7986,12 +7986,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterReanimate>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_78
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_26
 
 // @f4 0x141066df0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_81 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_28 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -8004,7 +8004,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -8049,12 +8049,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterRestore>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_81
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_28
 
 // @f4 0x141066ff0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_87 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_30 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -8067,7 +8067,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -8112,12 +8112,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterStagger>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_87
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_30
 
 // @f4 0x1410670f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_90 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterSummon_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -8130,7 +8130,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -8175,12 +8175,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterSummon>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_90
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterSummon_CombatMagicCaster_2
 
 // @f4 0x1410671f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_93 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_32 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -8193,7 +8193,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -8238,12 +8238,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterTargetEffect>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_93
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_32
 
 // @f4 0x1410672f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_96 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterWard_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -8256,7 +8256,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -8301,12 +8301,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterWard>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_96
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterWard_CombatMagicCaster_2
 
 // @f4 0x1410674f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_102 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_34 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -8319,7 +8319,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -8364,12 +8364,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterBoundItem>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_102
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_34
 
 // @f4 0x1410675f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_105 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_36 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -8382,7 +8382,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -8427,12 +8427,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterChameleon>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_105
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_36
 
 // @f4 0x1410677f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_111 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterDisarm_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -8445,7 +8445,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -8490,12 +8490,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterDisarm>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_111
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterDisarm_CombatMagicCaster_2
 
 // @f4 0x1410678f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_114 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_38 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -8508,7 +8508,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -8553,12 +8553,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterInvisibility>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_114
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_38
 
 // @f4 0x141067af0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_120 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_40 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -8571,7 +8571,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -8616,12 +8616,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterOffensive>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_120
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_40
 
 // @f4 0x141067bf0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_123 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_42 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -8634,7 +8634,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -8679,12 +8679,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_123
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_42
 
 // @f4 0x141067cf0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_126 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_44 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -8697,7 +8697,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -8742,12 +8742,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterReanimate>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_126
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_44
 
 // @f4 0x141067df0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_129 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_46 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -8760,7 +8760,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -8805,12 +8805,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterRestore>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_129
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_46
 
 // @f4 0x141067ef0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_132 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterScript_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -8823,7 +8823,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -8868,12 +8868,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterScript>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_132
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterScript_CombatMagicCaster_2
 
 // @f4 0x141067ff0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_135 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_48 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -8886,7 +8886,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -8931,12 +8931,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterStagger>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_135
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_48
 
 // @f4 0x1410680f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_138 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterSummon_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -8949,7 +8949,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -8994,12 +8994,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterSummon>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_138
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterSummon_CombatMagicCaster_2
 
 // @f4 0x1410681f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_141 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_50 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -9012,7 +9012,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -9057,12 +9057,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterTargetEffect>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_141
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_50
 
 // @f4 0x1410682f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_144 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterWard_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -9075,7 +9075,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -9120,12 +9120,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterWard>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_144
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterWard_CombatMagicCaster_2
 
 // @f4 0x1410683f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_147 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterArmor_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -9138,7 +9138,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -9183,12 +9183,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterArmor>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_147
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterArmor_CombatMagicCaster_2
 
 // @f4 0x1410684f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_150 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_52 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -9201,7 +9201,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -9246,12 +9246,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterBoundItem>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_150
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_52
 
 // @f4 0x1410685f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_153 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_54 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -9264,7 +9264,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -9309,12 +9309,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterChameleon>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_153
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_54
 
 // @f4 0x1410686f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_156 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterCloak_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -9327,7 +9327,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -9372,12 +9372,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterCloak>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_156
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterCloak_CombatMagicCaster_2
 
 // @f4 0x1410687f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_159 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterDisarm_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -9390,7 +9390,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -9435,12 +9435,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterDisarm>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_159
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterDisarm_CombatMagicCaster_2
 
 // @f4 0x1410688f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_162 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_56 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -9453,7 +9453,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -9498,12 +9498,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterInvisibility>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_162
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_56
 
 // @f4 0x1410689f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_165 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterLight_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -9516,7 +9516,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -9561,12 +9561,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterLight>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_165
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterLight_CombatMagicCaster_2
 
 // @f4 0x141068bf0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_171 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_60 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -9579,7 +9579,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -9624,12 +9624,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterParalyze>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_171
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_60
 
 // @f4 0x141068cf0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_174 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_62 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -9642,7 +9642,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -9687,12 +9687,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterReanimate>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_174
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_62
 
 // @f4 0x141068df0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_177 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -9705,7 +9705,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -9750,12 +9750,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterRestore>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_177
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore_CombatMagicCaster_2
 
 // @f4 0x141068ff0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_183 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterStagger_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -9768,7 +9768,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -9813,12 +9813,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterStagger>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_183
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterStagger_CombatMagicCaster_2
 
 // @f4 0x1410690f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_186 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterSummon_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -9831,7 +9831,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -9876,12 +9876,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterSummon>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_186
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterSummon_CombatMagicCaster_2
 
 // @f4 0x1410691f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_189 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_64 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -9894,7 +9894,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -9939,12 +9939,12 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterTargetEffect>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_189
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_64
 
 // @f4 0x1410692f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_192 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterWard_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -9957,7 +9957,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -10002,10 +10002,10 @@ template <>
 CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard>::CombatInventoryItemMagicT()
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_192
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterWard_CombatMagicCaster_2
 
 // @f4 0x141069420
-namespace ns_CombatInventoryItemMagic_ctor_void {
+namespace ns_CombatInventoryItemMagic_ctor_CombatMagicCaster_2 {
 extern "C" long NiRefObject_ms_uiObjects;
 
 class TESForm;
@@ -10046,12 +10046,12 @@ public:
 CombatInventoryItemMagic::CombatInventoryItemMagic()
 {
 }
-}   // namespace ns_CombatInventoryItemMagic_ctor_void
+}   // namespace ns_CombatInventoryItemMagic_ctor_CombatMagicCaster_2
 
 // @f4 0x141069620
-namespace ns_CombatInventoryItemScroll_ctor_void {
+namespace ns_CombatInventoryItemScroll_ctor_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -10064,7 +10064,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -10099,12 +10099,12 @@ public:
 CombatInventoryItemScroll::CombatInventoryItemScroll() : i4c(0)
 {
 }
-}   // namespace ns_CombatInventoryItemScroll_ctor_void
+}   // namespace ns_CombatInventoryItemScroll_ctor_CombatMagicCaster_2
 
 // @f4 0x141069720
-namespace ns_CombatInventoryItemStaff_ctor_void {
+namespace ns_CombatInventoryItemStaff_ctor_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* apThis, void* apA, void* apB);
+void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
 
 class NiRefObject
 {
@@ -10117,7 +10117,7 @@ public:
 struct ItemData
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 struct Pair
 {
@@ -10152,7 +10152,7 @@ public:
 CombatInventoryItemStaff::CombatInventoryItemStaff() : i4c(0)
 {
 }
-}   // namespace ns_CombatInventoryItemStaff_ctor_void
+}   // namespace ns_CombatInventoryItemStaff_ctor_CombatMagicCaster_2
 
 // @f4 0x1410697c0
 namespace ns_CombatMagicCasterArmor_ctor {

@@ -9,20 +9,20 @@
 #include <new>
 
 // @f4 0x140fb6d60
-namespace ns_lambda_3917b636_operator_call_FlameProjectile {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_FlameProjectile_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_FlameProjectile(unsigned int* apValue, void** appObject)
+bool FlameProjectile_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_FlameProjectile
+}   // namespace ns_FlameProjectile_lambda_3917b636_operator_call
 
 // @f4 0x140fb6db0
-namespace ns_lambda_4b841932_operator_call_FlameProjectile {
+namespace ns_FlameProjectile_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -30,40 +30,40 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_FlameProjectile(void* context, ManagedObject* const& object)
+bool FlameProjectile_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_FlameProjectile
+}   // namespace ns_FlameProjectile_lambda_4b841932_operator_call
 
 // @f4 0x140fb6e00
-namespace ns_FlameProjectile_ctor_void {
+namespace ns_FlameProjectile_ctor {
 // addr: 0x140fb6e00
 // src: public symbol name, PC_PDB_2019 0x140fb6e00
 // FlameProjectile::FlameProjectile()
-extern void* FlameProjectile_vftable;
-extern void* FlameProjectile_vftable_2;
-extern void* FlameProjectile_vftable_3;
-extern void* FlameProjectile_vftable_4;
-extern void* FlameProjectile_vftable_5;
-extern void* FlameProjectile_vftable_6;
-extern void* FlameProjectile_vftable_7;
-extern void* FlameProjectile_vftable_8;
-void Projectile_ctor_void(void* self);
+extern void* FlameProjectile_vftable_TESForm;
+extern void* FlameProjectile_vftable_BSHandleRefObject;
+extern void* FlameProjectile_vftable_BSActiveGraphIfInactiveEvent;
+extern void* FlameProjectile_vftable_BSAnimationGraphEvent;
+extern void* FlameProjectile_vftable_BGSInventoryListEvent;
+extern void* FlameProjectile_vftable_IAnimationGraphManagerHolder;
+extern void* FlameProjectile_vftable_IKeywordFormBase;
+extern void* FlameProjectile_vftable_ActorValueOwner;
+void Projectile_ctor(void* self);
 
-struct FlameProjectile_140fb6e00
+struct LocalFlameProjectile
 {
     void* vtblTESForm;
     char pad08[0x12];
@@ -82,23 +82,23 @@ struct FlameProjectile_140fb6e00
     float fConeAngle;
 };
 
-FlameProjectile_140fb6e00* FlameProjectile_ctor_void(FlameProjectile_140fb6e00* self)
+LocalFlameProjectile* FlameProjectile_ctor(LocalFlameProjectile* self)
 {
-    Projectile_ctor_void(self);
-    self->vtblTESForm = &FlameProjectile_vftable;
-    self->vtblHandleRefObject = &FlameProjectile_vftable_2;
-    self->vtblActiveGraphSink = &FlameProjectile_vftable_3;
-    self->vtblAnimationGraphSink = &FlameProjectile_vftable_4;
-    self->vtblInventoryListSink = &FlameProjectile_vftable_5;
-    self->vtblAnimationGraphManagerHolder = &FlameProjectile_vftable_6;
-    self->vtblKeywordFormBase = &FlameProjectile_vftable_7;
-    self->vtblActorValueOwner = &FlameProjectile_vftable_8;
+    Projectile_ctor(self);
+    self->vtblTESForm = &FlameProjectile_vftable_TESForm;
+    self->vtblHandleRefObject = &FlameProjectile_vftable_BSHandleRefObject;
+    self->vtblActiveGraphSink = &FlameProjectile_vftable_BSActiveGraphIfInactiveEvent;
+    self->vtblAnimationGraphSink = &FlameProjectile_vftable_BSAnimationGraphEvent;
+    self->vtblInventoryListSink = &FlameProjectile_vftable_BGSInventoryListEvent;
+    self->vtblAnimationGraphManagerHolder = &FlameProjectile_vftable_IAnimationGraphManagerHolder;
+    self->vtblKeywordFormBase = &FlameProjectile_vftable_IKeywordFormBase;
+    self->vtblActorValueOwner = &FlameProjectile_vftable_ActorValueOwner;
     self->formType = 0x46;
     self->fExpirationTimer = 0.0f;
     self->fConeAngle = 0.0f;
     return self;
 }
-}   // namespace ns_FlameProjectile_ctor_void
+}   // namespace ns_FlameProjectile_ctor
 
 // @f4 0x140fb6e90
 namespace ns_FlameProjectile_ctor_ProjectileLaunchData {
@@ -275,7 +275,7 @@ struct FlameProjectileTracker {
     void* projectileB;  // 60
 };
 
-extern FlameProjectileTracker* BSTSingletonSDMBase_pinstanceS_57;
+extern FlameProjectileTracker* BSTSingletonSDMBase_pinstanceS_VATS;
 
 // src: RTTI (.?AVFlameProjectile@@, a Projectile); fields from this function
 struct FlameProjectileView {
@@ -288,7 +288,7 @@ struct FlameProjectileView {
 bool FlameProjectile_ShouldUseDesiredTarget(FlameProjectileView* projectile)
 {
     bool result = false;
-    FlameProjectileTracker* tracker = BSTSingletonSDMBase_pinstanceS_57;
+    FlameProjectileTracker* tracker = BSTSingletonSDMBase_pinstanceS_VATS;
     if (tracker->mode == 1 && (projectile == tracker->projectileA || projectile == tracker->projectileB)) {
         FlameShooterPointer shooter;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(FlameRefHandle(projectile->shooter), shooter);
@@ -440,33 +440,33 @@ void FlameProjectile::Revert(BGSLoadFormBuffer* buffer)
 }   // namespace ns_FlameProjectile_Revert
 
 // @f4 0x140fb82d0
-namespace ns_lambda_6516ef64_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_FlameProjectile_lambda_6516ef64_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_6516ef64_operator_call(unsigned int* apValue, void** appObject)
+bool FlameProjectile_lambda_6516ef64_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_6516ef64_operator_call
+}   // namespace ns_FlameProjectile_lambda_6516ef64_operator_call
 
 // @f4 0x140fb8350
-namespace ns_lambda_05606a4b_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_FlameProjectile_lambda_05606a4b_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_05606a4b_operator_call(unsigned int* apValue, void** appObject)
+bool FlameProjectile_lambda_05606a4b_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_05606a4b_operator_call
+}   // namespace ns_FlameProjectile_lambda_05606a4b_operator_call
 
 // @f4 0x140fb83e0
-namespace ns_lambda_7da2b396_operator_call {
+namespace ns_FlameProjectile_lambda_7da2b396_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -474,26 +474,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_7da2b396_operator_call(void* context, ManagedObject* const& object)
+bool FlameProjectile_lambda_7da2b396_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_7da2b396_operator_call
+}   // namespace ns_FlameProjectile_lambda_7da2b396_operator_call
 
 // @f4 0x140fb8430
-namespace ns_lambda_7da2b396_helper_func_cdecl {
+namespace ns_FlameProjectile_lambda_7da2b396_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -501,48 +501,48 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_7da2b396_helper_func_cdecl(ManagedObject* const& object)
+bool FlameProjectile_lambda_7da2b396_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_7da2b396_helper_func_cdecl
+}   // namespace ns_FlameProjectile_lambda_7da2b396_helper_func_cdecl
 
 // @f4 0x140fb84b0
-namespace ns_lambda_74c48a2e_operator_call {
+namespace ns_FlameProjectile_lambda_74c48a2e_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_74c48a2e_operator_call(void*, void** handle)
+bool FlameProjectile_lambda_74c48a2e_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_74c48a2e_operator_call
+}   // namespace ns_FlameProjectile_lambda_74c48a2e_operator_call
 
 // @f4 0x140fb84d0
-namespace ns_lambda_74c48a2e_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_FlameProjectile_lambda_74c48a2e_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_74c48a2e_helper_func_cdecl(void* entry)
+bool FlameProjectile_lambda_74c48a2e_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_74c48a2e_helper_func_cdecl
+}   // namespace ns_FlameProjectile_lambda_74c48a2e_helper_func_cdecl
 
 // @f4 0x140fb8548
 namespace ns_FlameProjectile_vector_deleting_dtor {
@@ -782,59 +782,59 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_F
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FlameProjectile
 
 // @f4 0x142ab5040
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FlameProjectile {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FlameProjectile();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FlameProjectile()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FlameProjectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FlameProjectile
 
 // @f4 0x142ab5050
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FlameProjectile {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FlameProjectile();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FlameProjectile()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FlameProjectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FlameProjectile
 
 // @f4 0x142ab5060
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FlameProjectile {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FlameProjectile();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FlameProjectile()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FlameProjectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FlameProjectile
 
 // @f4 0x142ab5070
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_4 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FlameProjectile {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_4();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FlameProjectile();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FlameProjectile()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FlameProjectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FlameProjectile
 
 // @f4 0x142ab5080
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_5 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FlameProjectile {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_5();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FlameProjectile();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FlameProjectile()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FlameProjectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FlameProjectile
 
 // @f4 0x142ab5090
 namespace ns_init_DEG_15_FlameProjectile {
@@ -862,11 +862,11 @@ void init_DEG_1_FlameProjectile()
 // @f4 0x142ab50d0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FlameProjectile {
 extern unsigned char EmptyIdentifierSC_FlameProjectile[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_FlameProjectile()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_FlameProjectile, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_FlameProjectile, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FlameProjectile
 
@@ -960,12 +960,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -977,46 +977,46 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FlameProjectile
 
 // @f4 0x142be8790
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FlameProjectile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FlameProjectile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FlameProjectile
 
 // @f4 0x142be87a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FlameProjectile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FlameProjectile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FlameProjectile
 
 // @f4 0x142be87b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FlameProjectile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FlameProjectile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FlameProjectile
 
 // @f4 0x142be87c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FlameProjectile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FlameProjectile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FlameProjectile
 
 // @f4 0x142be87d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FlameProjectile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FlameProjectile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FlameProjectile_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FlameProjectile

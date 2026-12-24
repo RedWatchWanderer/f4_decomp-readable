@@ -213,8 +213,8 @@ namespace BSScript
     };
 }
 
-extern const char string_1158[];
-extern const char string_1159[];
+extern const char str_Cannot_remove_alias_data_from_a_ref_whic[];
+extern const char str_Cannot_remove_alias_data_from_non_aliase[];
 
 namespace GameScript
 {
@@ -242,10 +242,10 @@ namespace GameScript
                     if (spref != arg1)
                         apSelf->RemoveFromRef(arg1->GetHandle());
                     else
-                        LogAliasError(apSelf, string_1158, apVM, auiStackID, BSScript::ErrorLogger::kError);
+                        LogAliasError(apSelf, str_Cannot_remove_alias_data_from_a_ref_whic, apVM, auiStackID, BSScript::ErrorLogger::kError);
                 } else {
                     // The alias does not allow removing its data this way.
-                    LogAliasError(apSelf, string_1159, apVM, auiStackID, BSScript::ErrorLogger::kError);
+                    LogAliasError(apSelf, str_Cannot_remove_alias_data_from_non_aliase, apVM, auiStackID, BSScript::ErrorLogger::kError);
                 }
             } else {
                 apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(
@@ -274,7 +274,7 @@ namespace ns_BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_ctor {
 
 
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 struct ScriptStateScope
 {
@@ -282,10 +282,10 @@ struct ScriptStateScope
 
 	ScriptStateScope()
 	{
-		m_savedState = etMemContextS_2;
-		etMemContextS_2 = 0x12;
+		m_savedState = etMemContextS;
+		etMemContextS = 0x12;
 	}
-	void Restore() { etMemContextS_2 = m_savedState; }
+	void Restore() { etMemContextS = m_savedState; }
 };
 
 // A script value type: the raw type code in the low dword of one pointer-sized word.
@@ -305,7 +305,7 @@ struct ScriptTypeInfo
 	}
 };
 
-ScriptTypeInfo BSScript_TypeInfo_ctor_BSScriptTypeInfo(void* a_objectType, bool a_isArray);
+ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
 
 // Reference-counted script object type information.
 struct ScriptObjectTypeInfo
@@ -366,7 +366,7 @@ struct ScriptNativeFunctionBase
 	bool m_isStatic;
 	void* m_docString;
 
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
+	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
 };
 
 extern const void* BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_vftable;
@@ -379,7 +379,7 @@ static ScriptTypeInfo RawParameterType(int a_rawType, bool a_isArray)
 static ScriptTypeInfo ObjectParameterType(ScriptVirtualMachine* a_vm, unsigned int a_formType)
 {
 	ScriptObjectTypePtr objectType;
-	return a_vm->GetScriptObjectType(a_formType, objectType) ? BSScript_TypeInfo_ctor_BSScriptTypeInfo(&objectType, false) : ScriptTypeInfo(1);
+	return a_vm->GetScriptObjectType(a_formType, objectType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&objectType, false) : ScriptTypeInfo(1);
 }
 
 // Native function of one object parameter of form type 0x40, returning no value.
@@ -392,7 +392,7 @@ struct ScriptNativeFunction1 : ScriptNativeFunctionBase
 
 ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(a_name, a_objectName, false, 1);
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 1);
 	m_callback = a_callback;
 	m_vtable = &BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_vftable;
 	ScriptStateScope stateScope;
@@ -404,7 +404,7 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_BGSRefAli
 }   // namespace ns_BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_ctor
 
 // @f4 0x1413b2960
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSRefAliasBindings {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSRefAlias_TESObjectREFR {
 // The object the native function is bound to.
 struct Self;
 // The object the native function returns.
@@ -426,12 +426,12 @@ struct TypeInfo
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct Variable_1413b2960
+struct LocalVariable
 {
-	~Variable_1413b2960() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~LocalVariable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	Variable_1413b2960& operator=(Variable_1413b2960&& arOther)
+	LocalVariable& operator=(LocalVariable&& arOther)
 	{
 		std::swap(arOther.kType, kType);
 		std::swap(arOther.uiValue, uiValue);
@@ -450,18 +450,18 @@ void* BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSBGSRefAliasBindings(
 
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSRefAliasBindings(Variable_1413b2960& arSelf,
+bool BSScript_NativeFunction0_StubHandler_CallStub_BGSRefAlias_TESObjectREFR(LocalVariable& arSelf,
 	Return* (*apStub)(IVirtualMachine*, unsigned int, Self*), VirtualMachine* apVM,
-	unsigned int auiStackID, Variable_1413b2960& arRetValue)
+	unsigned int auiStackID, LocalVariable& arRetValue)
 {
 	Self* pSelf = static_cast<Self*>(BSScript_TypeTraits_BGSRefAlias_ExtractFromVariable(&arSelf, apVM));
 	bool bSuccess = false;
 	if (pSelf) {
 		bSuccess = true;
-		Variable_1413b2960 kResult;
+		LocalVariable kResult;
 		BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSBGSRefAliasBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
 }
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSRefAliasBindings
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSRefAlias_TESObjectREFR

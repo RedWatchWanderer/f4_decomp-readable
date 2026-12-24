@@ -156,7 +156,7 @@ struct BNetHandler {
 };
 
 extern "C" {
-void __fastcall bnet_HttpRequest_SetResponseInfo_20(BNetHandler* self, BNetHttpResponse* resp);
+void __fastcall bnet_HttpRequest_SetResponseInfo_Status(BNetHandler* self, BNetHttpResponse* resp);
 uint32_t __fastcall bnet_HttpResponse_GetCode(BNetHttpResponse* resp);
 uint64_t __fastcall bnet_StatusCodeToUslError(uint32_t status, uint32_t sub);
 bool __fastcall bnet_HttpResponse_HasError(BNetHttpResponse* resp);
@@ -172,7 +172,7 @@ inline BNetScopedData::BNetScopedData(void* node, uint64_t* errCode, void* errBu
 // Parses a BNet JSON response payload, logs errors on failure, and stores the parsed object in the result holder.
 // src: reasoned name
 bnet::UniquePtr<bnet::BaseCallback> BNetHandler::HandleResponse(BNetHttpResponse* resp) {
-    bnet_HttpRequest_SetResponseInfo_20(this, resp);
+    bnet_HttpRequest_SetResponseInfo_Status(this, resp);
     uint32_t status = resp->statusCode;
     uint32_t sub = bnet_HttpResponse_GetCode(resp);
     uint64_t errCode = bnet_StatusCodeToUslError(status, sub);

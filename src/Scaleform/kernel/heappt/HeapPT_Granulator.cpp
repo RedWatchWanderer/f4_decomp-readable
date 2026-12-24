@@ -45,17 +45,17 @@ Cls* Cls::Scaleform_List_Scaleform_HeapPT_HdrPage_Scaleform_HeapPT_HdrPage_ctor(
 }   // namespace ns_Scaleform_List_Scaleform_HeapPT_HdrPage_Scaleform_HeapPT_HdrPage_ctor
 
 // @f4 0x14241d5b0
-namespace ns_Scaleform_RadixTree_ctor_HeapPT_Granulator {
+namespace ns_Scaleform_RadixTree_ctor_TreeSeg {
 struct Pointer {
     void* ptr;
 };
 
-Pointer* Scaleform_RadixTree_ctor_HeapPT_Granulator(Pointer* ptr)
+Pointer* Scaleform_RadixTree_ctor_TreeSeg(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_Scaleform_RadixTree_ctor_HeapPT_Granulator
+}   // namespace ns_Scaleform_RadixTree_ctor_TreeSeg
 
 // @f4 0x14241d6e0
 namespace ns_Scaleform_HeapPT_Granulator_Alloc {
@@ -103,7 +103,7 @@ void* Owner::Scaleform_HeapPT_Granulator_Alloc(void* a, void* b)
 }   // namespace ns_Scaleform_HeapPT_Granulator_Alloc
 
 // @f4 0x14241d7e0
-namespace ns_Scaleform_RadixTree_FindLeEq_HeapPT_Granulator {
+namespace ns_Scaleform_RadixTree_FindLeEq_TreeSeg {
 namespace Scaleform
 {
     typedef size_t UPInt;
@@ -246,7 +246,7 @@ namespace Scaleform
 
     template const HeapPT::TreeSeg* RadixTree<HeapPT::TreeSeg, HeapPT::Granulator::SegTreeAccessor>::FindLeEq(UPInt key) const;
 }
-}   // namespace ns_Scaleform_RadixTree_FindLeEq_HeapPT_Granulator
+}   // namespace ns_Scaleform_RadixTree_FindLeEq_TreeSeg
 
 // @f4 0x14241d890
 namespace ns_Scaleform_HeapPT_Granulator_Free {
@@ -263,13 +263,13 @@ struct Owner {
     bool Scaleform_HeapPT_Granulator_Free(void* a, void* b, void* c);
 };
 
-Node* Scaleform_RadixTree_FindLeEq_HeapPT_Granulator(void* self);
+Node* Scaleform_RadixTree_FindLeEq_HeapPT(void* self);
 void Scaleform_HeapPT_AllocLite_Free(void* self, Node* node, void* a, void* b, void* c);
 bool Scaleform_HeapPT_Granulator_freeSegment(Owner* self, Node* node);
 
 bool Owner::Scaleform_HeapPT_Granulator_Free(void* a, void* b, void* c)
 {
-    Node* node = Scaleform_RadixTree_FindLeEq_HeapPT_Granulator(first);
+    Node* node = Scaleform_RadixTree_FindLeEq_HeapPT(first);
     Scaleform_HeapPT_AllocLite_Free(second, node, a, b, c);
     if (--node->refCount == 0)
         return Scaleform_HeapPT_Granulator_freeSegment(this, node);
@@ -470,7 +470,7 @@ bool Granulator::ReallocInPlace(void* oldPtr, UPInt oldSize, UPInt newSize, UPIn
 }   // namespace ns_Scaleform_HeapPT_Granulator_ReallocInPlace
 
 // @f4 0x14241ddd0
-namespace ns_Scaleform_RadixTree_Remove_Scaleform_HeapPT_TreeSeg {
+namespace ns_Scaleform_RadixTree_Remove_TreeSeg {
 struct TreeNode
 {
     TreeNode* parent;
@@ -481,10 +481,10 @@ struct Tree
 {
     TreeNode* root;
 
-    void Scaleform_RadixTree_Remove_Scaleform_HeapPT_TreeSeg(TreeNode* node);
+    void Scaleform_RadixTree_Remove_TreeSeg(TreeNode* node);
 };
 
-void Tree::Scaleform_RadixTree_Remove_Scaleform_HeapPT_TreeSeg(TreeNode* node)
+void Tree::Scaleform_RadixTree_Remove_TreeSeg(TreeNode* node)
 {
     TreeNode** link = &node->child[1];
     TreeNode* leaf = *link;
@@ -545,7 +545,7 @@ void Tree::Scaleform_RadixTree_Remove_Scaleform_HeapPT_TreeSeg(TreeNode* node)
     node->child[0] = nullptr;
     node->parent = nullptr;
 }
-}   // namespace ns_Scaleform_RadixTree_Remove_Scaleform_HeapPT_TreeSeg
+}   // namespace ns_Scaleform_RadixTree_Remove_TreeSeg
 
 // @f4 0x14241dee0
 namespace ns_Scaleform_HeapPT_Granulator_VisitMem {
@@ -558,10 +558,10 @@ void Scaleform_HeapPT_Granulator_VisitMem(unsigned __int64 auiArg0, unsigned __i
 }   // namespace ns_Scaleform_HeapPT_Granulator_VisitMem
 
 // @f4 0x14241def0
-namespace ns_Scaleform_HeapPT_Granulator_VisitSegments_Scaleform_Heap_SegVisitor_u_int_u_int {
+namespace ns_Scaleform_HeapPT_Granulator_VisitSegments {
 // Stand-in owner for the target (Q5 flagged until include/ has the class): an unknown
 // body, the heap block whose data pointer is passed along, and the spin lock subobject.
-class Scaleform_HeapPT_Granulator_VisitSegments_Scaleform_Heap_SegVisitor_u_int_u_int_class {
+class Scaleform_HeapPT_Granulator_VisitSegments_class {
 public:
     uint64_t unk00;
     uint64_t unk08;
@@ -583,20 +583,20 @@ public:
     BSTArrayHeapAllocator m_heap;   // +0x88 (data at +0x88, capacity at +0x90)
     BSSpinLock m_lock;              // +0x98
 
-    void Scaleform_HeapPT_Granulator_VisitSegments_Scaleform_Heap_SegVisitor_u_int_u_int(void* arg2, uint32_t arg3, uint32_t arg4);
+    void Scaleform_HeapPT_Granulator_VisitSegments(void* arg2, uint32_t arg3, uint32_t arg4);
 };
 
-void Scaleform_HeapPT_Granulator_visitSegments_Scaleform_HeapPT_TreeSeg_Scaleform_Heap_SegVisitor_u_int(Scaleform_HeapPT_Granulator_VisitSegments_Scaleform_Heap_SegVisitor_u_int_u_int_class* self, void* data, void* arg2, uint32_t arg3);
+void Scaleform_HeapPT_Granulator_visitSegments(Scaleform_HeapPT_Granulator_VisitSegments_class* self, void* data, void* arg2, uint32_t arg3);
 void Scaleform_HeapPT_AllocLite_VisitUnused(BSSpinLock* lock, void* arg2, uint32_t arg4);
 
 // Hands the heap block's data to the first routine with the owner as context, then runs
 // the second routine on the lock member, forwarding the saved arguments.
-void Scaleform_HeapPT_Granulator_VisitSegments_Scaleform_Heap_SegVisitor_u_int_u_int_class::Scaleform_HeapPT_Granulator_VisitSegments_Scaleform_Heap_SegVisitor_u_int_u_int(void* arg2, uint32_t arg3, uint32_t arg4)
+void Scaleform_HeapPT_Granulator_VisitSegments_class::Scaleform_HeapPT_Granulator_VisitSegments(void* arg2, uint32_t arg3, uint32_t arg4)
 {
-    Scaleform_HeapPT_Granulator_visitSegments_Scaleform_HeapPT_TreeSeg_Scaleform_Heap_SegVisitor_u_int(this, m_heap.data, arg2, arg3);
+    Scaleform_HeapPT_Granulator_visitSegments(this, m_heap.data, arg2, arg3);
     return Scaleform_HeapPT_AllocLite_VisitUnused(&m_lock, arg2, arg4);
 }
-}   // namespace ns_Scaleform_HeapPT_Granulator_VisitSegments_Scaleform_Heap_SegVisitor_u_int_u_int
+}   // namespace ns_Scaleform_HeapPT_Granulator_VisitSegments
 
 // @f4 0x14241df40
 namespace ns_Scaleform_HeapPT_Granulator_allocSegment {
@@ -1113,7 +1113,7 @@ bool Granulator::freeSegment(TreeSeg* seg)
 }   // namespace ns_Scaleform_HeapPT_Granulator_freeSegment
 
 // @f4 0x14241e460
-namespace ns_Scaleform_HeapPT_Granulator_visitSegments_Scaleform_HeapPT_TreeSeg_Scaleform_Heap_SegVisitor_u_int {
+namespace ns_Scaleform_HeapPT_Granulator_visitSegments {
 // Scaleform HeapPT granulator segment visitor.
 
 namespace Scaleform
@@ -1176,4 +1176,4 @@ void Granulator::visitSegments(Segment* psegment, MemVisitor* pvisitor, int type
 
 }  // namespace HeapPT
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_HeapPT_Granulator_visitSegments_Scaleform_HeapPT_TreeSeg_Scaleform_Heap_SegVisitor_u_int
+}   // namespace ns_Scaleform_HeapPT_Granulator_visitSegments

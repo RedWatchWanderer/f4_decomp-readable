@@ -84,7 +84,7 @@ hkArrayBase_hkbCompiledExpressionSet_Token_ctor_hkFinishLoadedObjectFlag::hkArra
 }   // namespace ns_hkArrayBase_hkbCompiledExpressionSet_Token_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141de1050
-namespace ns_hkEnum_hkbCompiledExpressionSet_Token_Operator_signed_char_ctor_void {
+namespace ns_hkEnum_hkbCompiledExpressionSet_Token_Operator_signed_char_ctor_hkbCompiledExpressionSetReflection {
 // src: PC_PDB_2019 0x141de1050  hkbCompiledExpressionSet::Token::Token(hkFinishLoadedObjectFlag)
 struct hkEnum_hkbCompiledExpressionSet_Token_Operator_signed_char_ctor
 {
@@ -94,20 +94,20 @@ struct hkEnum_hkbCompiledExpressionSet_Token_Operator_signed_char_ctor
 hkEnum_hkbCompiledExpressionSet_Token_Operator_signed_char_ctor::hkEnum_hkbCompiledExpressionSet_Token_Operator_signed_char_ctor()
 {
 }
-}   // namespace ns_hkEnum_hkbCompiledExpressionSet_Token_Operator_signed_char_ctor_void
+}   // namespace ns_hkEnum_hkbCompiledExpressionSet_Token_Operator_signed_char_ctor_hkbCompiledExpressionSetReflection
 
 // @f4 0x141de1060
-namespace ns_hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char_ctor_void {
+namespace ns_hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char_ctor_hkbCompiledExpressionSetReflection {
 // src: PC_PDB_2019 0x141de1060  hkEnum<hkbCompiledExpressionSet::Token::TokenType,signed char>::hkEnum<hkbCompiledExpressionSet::Token::TokenType,signed char>()
-struct hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char_ctor_void
+struct hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char_ctor_hkbCompiledExpressionSetReflection
 {
-    hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char_ctor_void();
+    hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char_ctor_hkbCompiledExpressionSetReflection();
 };
 
-hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char_ctor_void::hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char_ctor_void()
+hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char_ctor_hkbCompiledExpressionSetReflection::hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char_ctor_hkbCompiledExpressionSetReflection()
 {
 }
-}   // namespace ns_hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char_ctor_void
+}   // namespace ns_hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char_ctor_hkbCompiledExpressionSetReflection
 
 // @f4 0x141de1070
 namespace ns_hkbCompiledExpressionSet_Token_ctor_hkFinishLoadedObjectFlag {
@@ -150,13 +150,13 @@ void* hkbCompiledExpressionSet_Token_operator_new(unsigned __int64 size, void* p
 }   // namespace ns_hkbCompiledExpressionSet_Token_operator_new
 
 // @f4 0x141de10a0
-namespace ns_hkbCompiledExpressionSet_operator_new_u_int64_void {
+namespace ns_hkbCompiledExpressionSet_operator_new_hkbCompiledExpressionSetReflection {
 // src: PC_PDB_2019 0x141de10a0  static void* hkbCompiledExpressionSet::operator new(unsigned __int64, void* p)
-void* hkbCompiledExpressionSet_operator_new_u_int64_void(unsigned __int64 size, void* p)
+void* hkbCompiledExpressionSet_operator_new_hkbCompiledExpressionSetReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbCompiledExpressionSet_operator_new_u_int64_void
+}   // namespace ns_hkbCompiledExpressionSet_operator_new_hkbCompiledExpressionSetReflection
 
 // @f4 0x142afa860
 namespace ns_init_hkbCompiledExpressionSetClass {
@@ -194,8 +194,8 @@ extern void (*hkbCompiledExpressionSetTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbCompiledExpressionSetTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbCompiledExpressionSetTypeInfo_m_vtable;
 extern unsigned __int64 hkbCompiledExpressionSetTypeInfo_m_size;
-extern char string_1589[];
-extern char string_2013[];
+extern char str_hkbCompiledExpressionSet[];
+extern char str_hkbCompiledExpressionSet_2[];
 void* getVtablehkbCompiledExpressionSet();
 void finishLoadedObjecthkbCompiledExpressionSet();
 void cleanupLoadedObjecthkbCompiledExpressionSet();
@@ -203,8 +203,8 @@ void cleanupLoadedObjecthkbCompiledExpressionSet();
 void init_hkbCompiledExpressionSetTypeInfo()
 {
 	void* pResult = getVtablehkbCompiledExpressionSet();
-	hkbCompiledExpressionSetTypeInfo = string_1589;
-	hkbCompiledExpressionSetTypeInfo_m_scopedName = string_2013;
+	hkbCompiledExpressionSetTypeInfo = str_hkbCompiledExpressionSet;
+	hkbCompiledExpressionSetTypeInfo_m_scopedName = str_hkbCompiledExpressionSet_2;
 	hkbCompiledExpressionSetTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbCompiledExpressionSet;
 	hkbCompiledExpressionSetTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbCompiledExpressionSet;
 	hkbCompiledExpressionSetTypeInfo_m_vtable = pResult;

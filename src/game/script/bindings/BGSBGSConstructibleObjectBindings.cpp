@@ -10,7 +10,7 @@
 // @f4 0x1413a6570
 namespace ns_GameScript_BindBGSConstructibleObjectTypeToScript {
 // The "ConstructibleObject" form type name, kept as a plain data blob.  src: string in the executable
-extern "C" char string_1143[];
+extern "C" char str_ConstructibleObject[];
 
 // The registry that receives a form type and its name.  src: reasoned name
 class FormTypeRegistry
@@ -35,7 +35,7 @@ struct FormTypeOwner
 // Registers the ConstructibleObject form type (0x8F) with the registry.  src: reasoned name
 void RegisterConstructibleObjectType(FormTypeOwner* pOwner)
 {
-    pOwner->m_pRegistry->RegisterType(0x8F, string_1143);
+    pOwner->m_pRegistry->RegisterType(0x8F, str_ConstructibleObject);
 }
 }   // namespace ns_GameScript_BindBGSConstructibleObjectTypeToScript
 
@@ -57,7 +57,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSConstructibleObjectBindings(
 
 // @f4 0x142ad66c0
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSConstructibleObjectBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSConstructibleObjectBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -65,7 +65,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSConstructibleObjectBinding
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSBGSConstructibleObjectBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSConstructibleObjectBindings, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSConstructibleObjectBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSConstructibleObjectBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSConstructibleObjectBindings
@@ -104,7 +104,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSConstructibleObjectBindings()
 
 // @f4 0x142ad6750
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSConstructibleObjectBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSConstructibleObjectBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -112,7 +112,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSConstructibleO
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSConstructibleObjectBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSConstructibleObjectBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSConstructibleObjectBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSConstructibleObjectBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSConstructibleObjectBindings

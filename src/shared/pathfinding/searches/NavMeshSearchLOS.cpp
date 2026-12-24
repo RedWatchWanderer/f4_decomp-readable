@@ -208,7 +208,7 @@ extern "C" void ArrayReverse_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator(Cls* 
 }   // namespace ns_ArrayReverse_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator
 
 // @f4 0x14078b890
-namespace ns_AStarSearch_GetPathToNode_NavMeshSearchLOS {
+namespace ns_AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3 {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -313,13 +313,13 @@ void Reverse_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator(Unknown_LinkArray& ar
 // The A* search over parent spaces.  src: PC_PDB_2019 AStarSearch<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle,3>
 class Unknown_Search {
 public:
-    void AStarSearch_GetPathToNode_NavMeshSearchLOS(const Unknown_Node* apFinalNode, Unknown_NodeArray& arReturnArray, Unknown_LinkArray& arReturnLinkArray);
+    void AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3(const Unknown_Node* apFinalNode, Unknown_NodeArray& arReturnArray, Unknown_LinkArray& arReturnLinkArray);
 };
 
 // Walks back from the final node to the start and returns the navmesh points passed through and the edges crossed, in
 // order from the start.
 // src: PC_PDB_2019 0x14078b890
-void Unknown_Search::AStarSearch_GetPathToNode_NavMeshSearchLOS(const Unknown_Node* apFinalNode, Unknown_NodeArray& arReturnArray, Unknown_LinkArray& arReturnLinkArray)
+void Unknown_Search::AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3(const Unknown_Node* apFinalNode, Unknown_NodeArray& arReturnArray, Unknown_LinkArray& arReturnLinkArray)
 {
     if (apFinalNode) {
         arReturnArray.Clear();
@@ -337,7 +337,7 @@ void Unknown_Search::AStarSearch_GetPathToNode_NavMeshSearchLOS(const Unknown_No
         Reverse_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator(arReturnLinkArray);
     }
 }
-}   // namespace ns_AStarSearch_GetPathToNode_NavMeshSearchLOS
+}   // namespace ns_AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3
 
 // @f4 0x14078ba70
 namespace ns_Reverse_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator {
@@ -379,11 +379,11 @@ void EntryArray::Reverse_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator()
 }   // namespace ns_Reverse_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator
 
 // @f4 0x14078bad0
-namespace ns_AStarSearch_Search_NavMeshSearchLOS {
+namespace ns_AStarSearch_Search_BSFastNavmeshTriLocation {
 bool BSPathManagerUtils_QIsTaskletThread();
 int64_t BSPrecisionTimer_GetTimer();
 
-struct Unk_14078bad0
+struct Unk
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -432,20 +432,20 @@ struct Unk_14078bad0
     bool unk160;
 };
 
-void AStarSearch_BuildPathStart_NavMeshSearchClosePoint(Unk_14078bad0* self);
-bool AStarSearch_BuildPathStep_NavMeshSearchClosePoint(Unk_14078bad0* self);
-void AStarSearch_GetPathToNode_NavMeshSearchLOS(Unk_14078bad0* self, void* item, void* arg1, void* arg2);
+void AStarSearch_BuildPathStart_BSFastNavmeshTriLocation(Unk* self);
+bool AStarSearch_BuildPathStep_BSFastNavmeshTriLocation(Unk* self);
+void AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3(Unk* self, void* item, void* arg1, void* arg2);
 
-bool AStarSearch_Search_NavMeshSearchLOS(Unk_14078bad0* self, void* arg1, void* arg2, bool force)
+bool AStarSearch_Search_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(Unk* self, void* arg1, void* arg2, bool force)
 {
     self->unk160 = BSPathManagerUtils_QIsTaskletThread();
-    AStarSearch_BuildPathStart_NavMeshSearchClosePoint(self);
+    AStarSearch_BuildPathStart_BSFastNavmeshTriLocation(self);
     bool result;
     void* item;
     do {
         if (!self->unk118 || (self->unk130 && BSPrecisionTimer_GetTimer() - self->unk128 > self->unk130))
             goto timeout;
-    } while (!AStarSearch_BuildPathStep_NavMeshSearchClosePoint(self));
+    } while (!AStarSearch_BuildPathStep_BSFastNavmeshTriLocation(self));
     item = self->unk110;
     if (item) {
         result = true;
@@ -460,10 +460,10 @@ timeout:
     }
 process:
     if (item && !self->unk118)
-        AStarSearch_GetPathToNode_NavMeshSearchLOS(self, item, arg1, arg2);
+        AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3(self, item, arg1, arg2);
     return result;
 }
-}   // namespace ns_AStarSearch_Search_NavMeshSearchLOS
+}   // namespace ns_AStarSearch_Search_BSFastNavmeshTriLocation
 
 // @f4 0x14078bbc0
 namespace ns_BSTSmartPointer_BSPathingLOSMap_BSTSmartPointerIntrusiveRefCount_dtor {
@@ -498,7 +498,7 @@ extern "C" void BSTSmartPointer_BSPathingLOSMap_BSTSmartPointerIntrusiveRefCount
 }   // namespace ns_BSTSmartPointer_BSPathingLOSMap_BSTSmartPointerIntrusiveRefCount_dtor
 
 // @f4 0x14078bc40
-namespace ns_BSTSmartPointer_operator_assign_BSPathingLOSMap {
+namespace ns_BSTSmartPointer_operator_assign_NavMeshSearchLOS {
 extern "C" void BSPathingLOSMap_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -514,7 +514,7 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" Cls* BSTSmartPointer_operator_assign_BSPathingLOSMap(Cls* self, void* value)
+extern "C" Cls* BSTSmartPointer_operator_assign_NavMeshSearchLOS(Cls* self, void* value)
 {
     void* old = self->ptr;
     if (value != old) {
@@ -534,10 +534,10 @@ extern "C" Cls* BSTSmartPointer_operator_assign_BSPathingLOSMap(Cls* self, void*
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BSPathingLOSMap
+}   // namespace ns_BSTSmartPointer_operator_assign_NavMeshSearchLOS
 
 // @f4 0x14078bcb0
-namespace ns_BSTSmartPointer_operator_assign_NavMeshSearchLOS {
+namespace ns_BSTSmartPointer_operator_assign_PathingRequestLOS {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
     virtual void DeleteThis(uint32_t flags);
@@ -548,11 +548,11 @@ struct RefCounted {
 struct SmartPointer {
     RefCounted* object;
 
-    SmartPointer* BSTSmartPointer_operator_assign_NavMeshSearchLOS(const SmartPointer& other);
+    SmartPointer* BSTSmartPointer_operator_assign_PathingRequestLOS(const SmartPointer& other);
 };
 
 // operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_NavMeshSearchLOS(const SmartPointer& other)
+SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_PathingRequestLOS(const SmartPointer& other)
 {
     RefCounted* newObject = other.object;
     RefCounted* oldObject = object;
@@ -570,7 +570,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_NavMeshSearchLOS(con
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_NavMeshSearchLOS
+}   // namespace ns_BSTSmartPointer_operator_assign_PathingRequestLOS
 
 // @f4 0x14078bd40
 namespace ns_BSPathingLOSMap_scalar_deleting_dtor {

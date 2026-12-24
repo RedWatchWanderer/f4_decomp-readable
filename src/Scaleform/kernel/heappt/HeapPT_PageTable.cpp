@@ -50,7 +50,7 @@ bool Scaleform_HeapPT_HeapHeader_AddRef_HeapPT_PageTable(ArrayState* state, void
 }   // namespace ns_Scaleform_HeapPT_HeapHeader_AddRef_HeapPT_PageTable
 
 // @f4 0x1422f14a0
-namespace ns_Scaleform_HeapPT_HeapHeader_AddRef_HeapPT_PageTable_2 {
+namespace ns_Scaleform_HeapPT_HeapHeader_AddRef_4096_HeapPT_PageTable {
 struct BufferHolder {
     uint8_t* buffer;
     uint64_t count;
@@ -58,7 +58,7 @@ struct BufferHolder {
 
 void* Scaleform_HeapPT_Starter_Alloc(void* allocator, uint32_t count, uint32_t size);
 
-bool Scaleform_HeapPT_HeapHeader_AddRef_HeapPT_PageTable_2(BufferHolder* holder, void* allocator)
+bool Scaleform_HeapPT_HeapHeader_AddRef_4096_HeapPT_PageTable(BufferHolder* holder, void* allocator)
 {
     if (holder->buffer == 0) {
         uint8_t* buffer = (uint8_t*)Scaleform_HeapPT_Starter_Alloc(allocator, 0x10000, 0x8000);
@@ -71,10 +71,10 @@ bool Scaleform_HeapPT_HeapHeader_AddRef_HeapPT_PageTable_2(BufferHolder* holder,
     ++holder->count;
     return true;
 }
-}   // namespace ns_Scaleform_HeapPT_HeapHeader_AddRef_HeapPT_PageTable_2
+}   // namespace ns_Scaleform_HeapPT_HeapHeader_AddRef_4096_HeapPT_PageTable
 
 // @f4 0x1422f14f0
-namespace ns_Scaleform_HeapPT_HeapHeader_AddRef_HeapPT_PageTable_3 {
+namespace ns_Scaleform_HeapPT_HeapHeader_AddRef_4096_HeapPT_PageTable_2 {
 struct BufferHolder {
     uint8_t* buffer;
     uint64_t count;
@@ -82,7 +82,7 @@ struct BufferHolder {
 
 void* Scaleform_HeapPT_Starter_Alloc(void* allocator, uint32_t count, uint32_t size);
 
-bool Scaleform_HeapPT_HeapHeader_AddRef_HeapPT_PageTable_3(BufferHolder* holder, void* allocator)
+bool Scaleform_HeapPT_HeapHeader_AddRef_4096_HeapPT_PageTable_2(BufferHolder* holder, void* allocator)
 {
     if (holder->buffer == 0) {
         uint8_t* buffer = (uint8_t*)Scaleform_HeapPT_Starter_Alloc(allocator, 0x10000, 0x8000);
@@ -95,7 +95,7 @@ bool Scaleform_HeapPT_HeapHeader_AddRef_HeapPT_PageTable_3(BufferHolder* holder,
     ++holder->count;
     return true;
 }
-}   // namespace ns_Scaleform_HeapPT_HeapHeader_AddRef_HeapPT_PageTable_3
+}   // namespace ns_Scaleform_HeapPT_HeapHeader_AddRef_4096_HeapPT_PageTable_2
 
 // @f4 0x1422f1540
 namespace ns_Scaleform_HeapPT_PageTable_Init {
@@ -327,7 +327,7 @@ void Scaleform_HeapPT_HeapHeader_Release_HeapPT_PageTable(uint64_t *argument1,ui
 }   // namespace ns_Scaleform_HeapPT_HeapHeader_Release_HeapPT_PageTable
 
 // @f4 0x1422f1a10
-namespace ns_Scaleform_HeapPT_HeapHeader_Release_HeapPT_PageTable_2 {
+namespace ns_Scaleform_HeapPT_HeapHeader_Release_4096_HeapPT_PageTable {
 struct RefCounted {
     void* data;
     int64_t refCount;
@@ -335,17 +335,17 @@ struct RefCounted {
 
 void Scaleform_HeapPT_Starter_Free(void* target, void* data, uint32_t size, uint32_t flags);
 
-void Scaleform_HeapPT_HeapHeader_Release_HeapPT_PageTable_2(RefCounted* self, void* target)
+void Scaleform_HeapPT_HeapHeader_Release_4096_HeapPT_PageTable(RefCounted* self, void* target)
 {
     if (--self->refCount == 0) {
         Scaleform_HeapPT_Starter_Free(target, self->data, 0x10000, 0x8000);
         self->data = 0;
     }
 }
-}   // namespace ns_Scaleform_HeapPT_HeapHeader_Release_HeapPT_PageTable_2
+}   // namespace ns_Scaleform_HeapPT_HeapHeader_Release_4096_HeapPT_PageTable
 
 // @f4 0x1422f1a50
-namespace ns_Scaleform_HeapPT_HeapHeader_Release_HeapPT_PageTable_3 {
+namespace ns_Scaleform_HeapPT_HeapHeader_Release_4096_HeapPT_PageTable_2 {
 struct RefCounted {
     void* data;
     int64_t refCount;
@@ -353,14 +353,14 @@ struct RefCounted {
 
 void Scaleform_HeapPT_Starter_Free(void* target, void* data, uint32_t size, uint32_t flags);
 
-void Scaleform_HeapPT_HeapHeader_Release_HeapPT_PageTable_3(RefCounted* self, void* target)
+void Scaleform_HeapPT_HeapHeader_Release_4096_HeapPT_PageTable_2(RefCounted* self, void* target)
 {
     if (--self->refCount == 0) {
         Scaleform_HeapPT_Starter_Free(target, self->data, 0x10000, 0x8000);
         self->data = 0;
     }
 }
-}   // namespace ns_Scaleform_HeapPT_HeapHeader_Release_HeapPT_PageTable_3
+}   // namespace ns_Scaleform_HeapPT_HeapHeader_Release_4096_HeapPT_PageTable_2
 
 // @f4 0x1422f1a90
 namespace ns_Scaleform_HeapPT_PageTable_RemapRange {

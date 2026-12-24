@@ -102,7 +102,7 @@ public:
 extern float fCombatPositionLOFMinimumRange_uValue_str;
 extern Actor *TESObjectREFR_pPlayerRefr;
 extern CameraAim *pPlayer_2;
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 class TESObjectREFR;
 extern float CombatUtilities_CalculateAttackRange(Actor *, TESObjectREFR *);
 extern bool CombatController_IsFighting(const CombatController *);
@@ -128,7 +128,7 @@ bool CombatPositionMap::CreateLOF(Actor *apActor, const NiPoint3 &arLocation,
   if (range < fCombatPositionLOFMinimumRange_uValue_str)
     return false;
   NiPoint3 lofLocation;
-  lofLocation = NiPoint3_ZERO_2;
+  lofLocation = NiPoint3_ZERO;
   if (apActor == TESObjectREFR_pPlayerRefr &&
       static_cast<int>(apActor->actorState.weaponState) >= 3)
     lofLocation = pPlayer_2->target;

@@ -159,9 +159,9 @@ extern float fCombatThreatTimedExplosionLength_uValue_str;
 extern float fCombatThreatDangerousObjectHealth_uValue_str;
 extern float fCombatThreatExplosiveObjectThreatTime_uValue_str;
 extern ShadowSceneNode* BSShaderManager_St;
-extern BGSSaveLoadGame* pSaveLoadGame_2;
+extern BGSSaveLoadGame* pSaveLoadGame;
 extern TES* tes_2;
-extern CombatThreatMap* BSTSingletonSDMBase_pinstanceS_46;
+extern CombatThreatMap* BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 
 float FloatCeil(float afValue); // FloatCeil (src: PC_PDB_2019 0x14013e930)
 namespace BSRandom { float Float(float afMin, float afMax); }
@@ -842,8 +842,8 @@ public:
 class AutoMemContext
 {
 public:
-    AutoMemContext(MEM_CONTEXT aeContext) : ePreviousContext(static_cast<MEM_CONTEXT>(etMemContextS_2)) { etMemContextS_2 = static_cast<unsigned int>(aeContext); }
-    ~AutoMemContext() { etMemContextS_2 = static_cast<unsigned int>(ePreviousContext); }
+    AutoMemContext(MEM_CONTEXT aeContext) : ePreviousContext(static_cast<MEM_CONTEXT>(etMemContextS)) { etMemContextS = static_cast<unsigned int>(aeContext); }
+    ~AutoMemContext() { etMemContextS = static_cast<unsigned int>(ePreviousContext); }
 private:
     MEM_CONTEXT ePreviousContext;
 };
@@ -982,7 +982,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
             apRef->Set3D(0, false);
             BSShaderManager_St->ProcessQueuedLights(0);
             if (bUnderwater) apRef->SetUnderwater(true);
-            pSaveLoadGame_2->SetThreadAllowChanges(bAllowChanges);
+            pSaveLoadGame->SetThreadAllowChanges(bAllowChanges);
             apRef->spExtraList->SetModelSwap(pModelSwap, apRef->data.pObjectReference);
             apRef->AddChange(0x80000000);
             apRef->spExtraList->RemoveSavedHavokData();
@@ -1155,8 +1155,8 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
         float fExplosionDamage = CalculateDangerousExplosionDamage(uiNewStagePercent, fDangerousObjectExplosionRadius_uValue_str, fDangerousObjectExplosionDamage_uValue_str, &pexplosion);
         if (fExplosionDamage < fCombatThreatDangerousObjectHealth_uValue_str) fDangerous = fCombatThreatExplosiveObjectThreatTime_uValue_str;
     }
-    if (fDangerous != -1.0f) BSTSingletonSDMBase_pinstanceS_46->AddThreat(apRef, pexplosion, fDangerous);
-    else BSTSingletonSDMBase_pinstanceS_46->RemoveThreat(apRef);
+    if (fDangerous != -1.0f) BSTSingletonSDMBase_pinstanceS_CombatThreatMap->AddThreat(apRef, pexplosion, fDangerous);
+    else BSTSingletonSDMBase_pinstanceS_CombatThreatMap->RemoveThreat(apRef);
 
     if (uiNewStage > uiOldStage)
     {

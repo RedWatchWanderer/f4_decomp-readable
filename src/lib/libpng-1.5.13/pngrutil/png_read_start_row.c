@@ -370,7 +370,7 @@ struct png_struct_def
 #define PNG_SIZE_MAX ((png_size_t)-1)
 enum { PNG_COLOR_TYPE_GRAY=0, PNG_COLOR_TYPE_RGB=2, PNG_COLOR_TYPE_PALETTE=3 };
 extern const png_byte png_write_pass_start[7], png_write_pass_inc[7]; /* png_pass_start, png_pass_inc */
-__declspec(noreturn) void png_error_2(png_structp, const char *); /* png_error */
+__declspec(noreturn) void png_error(png_structp, const char *); /* png_error */
 void png_free(png_structp, png_voidp);
 png_voidp png_malloc(png_structp, png_alloc_size_t);
 png_voidp png_calloc(png_structp, png_alloc_size_t);
@@ -534,7 +534,7 @@ png_read_start_row(png_structp png_ptr)
      png_ptr->old_big_row_buf_size = row_bytes + 48;
    }
    if (png_ptr->rowbytes > (PNG_SIZE_MAX - 1))
-      png_error_2(png_ptr, "Row has too many bytes to allocate in memory");
+      png_error(png_ptr, "Row has too many bytes to allocate in memory");
    memset(png_ptr->prev_row, 0, png_ptr->rowbytes + 1);
                                                ;
                                                  ;

@@ -409,7 +409,7 @@ struct HUDPerkVaultBoyData {
     bool DialogueSpeechChallengeAnim;
 };
 
-extern BSTGlobalEvent::EventSource<HUDPerkVaultBoySwfDisplayEvent>* BSTSingletonSDMBase_pinstanceS_205;
+extern BSTGlobalEvent::EventSource<HUDPerkVaultBoySwfDisplayEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent;
 
 template <class T>
 struct BSTValueEventTraits;
@@ -436,8 +436,8 @@ public:
 
 template <>
 inline BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>::~BSTValueEventSink() {
-    if (BSTSingletonSDMBase_pinstanceS_205) {
-        BSTSingletonSDMBase_pinstanceS_205->UnregisterSink(this);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent->UnregisterSink(this);
     }
 }
 
@@ -586,8 +586,8 @@ public:
 };
 
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;
-extern FavoritesManager* BSTSingletonSDMBase_pinstanceS_121;
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
+extern FavoritesManager* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 
 namespace VATSMenuPrivate {
     class VatsMenuObj;
@@ -725,10 +725,10 @@ void BSTArray<BSTSmallArray<VATSMenuPrivate::ActionInfo, 3>, BSTSmallArrayHeapAl
 VATSMenuPrivate::VatsMenuObj::~VatsMenuObj() {
     ASHandler.UnregisterCodeObject(*this);
     TaskQueueInterface_pInstance->QueueVATSEffectDisable();
-    if (BSTSingletonSDMBase_pinstanceS_57) {
-        BSTSingletonSDMBase_pinstanceS_57->DestroyVATSLight();
+    if (BSTSingletonSDMBase_pinstanceS_VATS) {
+        BSTSingletonSDMBase_pinstanceS_VATS->DestroyVATSLight();
     }
-    BSTSingletonSDMBase_pinstanceS_121->AllowStimpakUse = true;
+    BSTSingletonSDMBase_pinstanceS_FavoritesManager->AllowStimpakUse = true;
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

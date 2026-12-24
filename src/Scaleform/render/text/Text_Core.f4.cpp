@@ -455,7 +455,7 @@ namespace Scaleform { namespace Render { namespace Text {
 
 class ParagraphFormatSet {
 public:
-    void Scaleform_HashSetBase_RemoveAlt_Scaleform_Render_Text_ParagraphFormat(ParagraphFormat* const& key);
+    void Scaleform_HashSetBase_RemoveAlt_ParagraphFormat(ParagraphFormat* const& key);
 };
 
 class FormatAllocator {
@@ -465,7 +465,7 @@ public:
 
     void Remove(ParagraphFormat* pfmt)
     {
-        ParagraphFormatStorage.Scaleform_HashSetBase_RemoveAlt_Scaleform_Render_Text_ParagraphFormat(pfmt);
+        ParagraphFormatStorage.Scaleform_HashSetBase_RemoveAlt_ParagraphFormat(pfmt);
     }
 };
 
@@ -685,13 +685,13 @@ class String
 {
 public:
     UPInt HData;
-    static int Scaleform_String_CompareNoCase_char_char(const char* a, const char* b);
+    static int Scaleform_String_CompareNoCase_SF_String(const char* a, const char* b);
     UPInt Scaleform_String_GetLength() const;
-    void Scaleform_String_operator_assign_Scaleform_String(const String& src);
+    void Scaleform_String_operator_assign_SF_String(const String& src);
     inline const char* ToCStr() const { return ((StringData*)(HData & ~(UPInt)3))->Data; }
     inline UPInt GetLength() const { return Scaleform_String_GetLength(); }
-    inline int CompareNoCase(const String& str) const { return Scaleform_String_CompareNoCase_char_char(ToCStr(), str.ToCStr()); }
-    inline void operator=(const String& src) { Scaleform_String_operator_assign_Scaleform_String(src); }
+    inline int CompareNoCase(const String& str) const { return Scaleform_String_CompareNoCase_SF_String(ToCStr(), str.ToCStr()); }
+    inline void operator=(const String& src) { Scaleform_String_operator_assign_SF_String(src); }
     ~String()
     {
         StringData* d = (StringData*)(HData & ~(UPInt)3);
@@ -704,9 +704,9 @@ class StringDH : public String
 {
     IMemoryHeap* pHeap;
 public:
-    void Scaleform_StringDH_ctor_Scaleform_MemoryHeap(IMemoryHeap* heap);
+    void Scaleform_StringDH_ctor_MemoryHeap_SF_String(IMemoryHeap* heap);
     void Scaleform_StringDH_CopyConstructHelper(const String& src, IMemoryHeap* heap);
-    inline StringDH(IMemoryHeap* heap) { Scaleform_StringDH_ctor_Scaleform_MemoryHeap(heap); }
+    inline StringDH(IMemoryHeap* heap) { Scaleform_StringDH_ctor_MemoryHeap_SF_String(heap); }
     inline StringDH(IMemoryHeap* heap, const String& src) { Scaleform_StringDH_CopyConstructHelper(src, heap); }
     inline IMemoryHeap* GetHeap() const { return pHeap; }
     using String::operator=;
@@ -773,7 +773,7 @@ template<class T> inline bool PtrEq(T* a, T* b) { return a == b; }
 
 struct HashSetStub
 {
-    void Scaleform_HashSetBase_RemoveAlt_Scaleform_Render_Text_TextFormat(TextFormat* const& key);
+    void Scaleform_HashSetBase_RemoveAlt_TextFormat(TextFormat* const& key);
 };
 
 class TextAllocator
@@ -823,7 +823,7 @@ public:
     FontHandle* Scaleform_Render_Text_TextFormat_GetFontHandle() const;
     const String& Scaleform_Render_Text_TextFormat_GetFontList() const;
     HTMLImageTagDesc* Scaleform_Render_Text_TextFormat_GetImageDesc() const;
-    void Scaleform_Render_Text_TextFormat_SetFontList_Scaleform_String(const String& fontList);
+    void Scaleform_Render_Text_TextFormat_SetFontList_String(const String& fontList);
 
     inline TextFormat(IMemoryHeap* pheap)
     : pAllocator(0), RefCount(1),
@@ -912,7 +912,7 @@ public:
     }
     inline unsigned GetFontSizeInFixp() const { return FontSize; }
 
-    inline void SetFontList(const String& fontList) { Scaleform_Render_Text_TextFormat_SetFontList_Scaleform_String(fontList); }
+    inline void SetFontList(const String& fontList) { Scaleform_Render_Text_TextFormat_SetFontList_String(fontList); }
     inline const String& GetFontList() const { return Scaleform_Render_Text_TextFormat_GetFontList(); }
     inline void SetFontHandle(FontHandle* pfontHandle) { pFontHandle = pfontHandle; PresentMask |= PresentMask_FontHandle; }
     inline FontHandle* GetFontHandle() const { return Scaleform_Render_Text_TextFormat_GetFontHandle(); }
@@ -937,7 +937,7 @@ public:
     TextFormat Intersection(const TextFormat& fmt) const;
 };
 
-inline void TextAllocator::Remove(TextFormat* pfmt) { TextFormatSet.Scaleform_HashSetBase_RemoveAlt_Scaleform_Render_Text_TextFormat(pfmt); }
+inline void TextAllocator::Remove(TextFormat* pfmt) { TextFormatSet.Scaleform_HashSetBase_RemoveAlt_TextFormat(pfmt); }
 
 // src: PC_PDB_2019 0x142270110
 TextFormat TextFormat::Intersection(const TextFormat& fmt) const
@@ -1014,7 +1014,7 @@ namespace Scaleform { namespace Render { namespace Text {
 
 class ParagraphFormatSet {
 public:
-    void Scaleform_HashSetBase_RemoveAlt_Scaleform_Render_Text_ParagraphFormat(ParagraphFormat* const& key);
+    void Scaleform_HashSetBase_RemoveAlt_ParagraphFormat(ParagraphFormat* const& key);
 };
 
 class FormatAllocator {
@@ -1024,7 +1024,7 @@ public:
 
     void Remove(ParagraphFormat* pfmt)
     {
-        ParagraphFormatStorage.Scaleform_HashSetBase_RemoveAlt_Scaleform_Render_Text_ParagraphFormat(pfmt);
+        ParagraphFormatStorage.Scaleform_HashSetBase_RemoveAlt_ParagraphFormat(pfmt);
     }
 };
 
@@ -1247,7 +1247,7 @@ protected:
   String(NoInit) {}
 };
 extern unsigned S1_Text_Core;
-extern String emptyStr_Text_Core;
+extern String emptyStr;
 // Destroys the lazily constructed empty font list at shutdown.
 extern void atexit_Scaleform_Render_Text_TextFormat_GetFontList_emptyStr();
 class StringDH : public String {
@@ -1302,7 +1302,7 @@ struct TextAllocator {
   void *allocationData[2];
   void *TextFormatCache;
 };
-extern void Scaleform_HashSetBase_RemoveAlt_Scaleform_Render_Text_TextFormat(void *, TextFormat *const &);
+extern void Scaleform_HashSetBase_RemoveAlt_TextFormat(void *, TextFormat *const &);
 class TextFormat {
 public:
   TextAllocator *pAllocator;
@@ -1327,15 +1327,15 @@ public:
         FormatFlags(src.FormatFlags), PresentMask(src.PresentMask) {}
   __forceinline ~TextFormat() {
     if (pAllocator)
-      Scaleform_HashSetBase_RemoveAlt_Scaleform_Render_Text_TextFormat(&pAllocator->TextFormatCache, this);
+      Scaleform_HashSetBase_RemoveAlt_TextFormat(&pAllocator->TextFormatCache, this);
   }
   const String &GetFontList() const {
     if (!(S1_Text_Core & 1)) {
       S1_Text_Core |= 1;
-      new (&emptyStr_Text_Core) String;
+      new (&emptyStr) String;
       atexit(atexit_Scaleform_Render_Text_TextFormat_GetFontList_emptyStr);
     }
-    return IsSet(2) ? static_cast<const String &>(FontList) : emptyStr_Text_Core;
+    return IsSet(2) ? static_cast<const String &>(FontList) : emptyStr;
   }
   void SetFontList(const String &);
   bool IsSet(unsigned bit) const { return ((PresentMask >> bit) & 1) != 0; }

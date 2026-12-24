@@ -91,13 +91,13 @@ Object* hkbClipGeneratorInternalState_ctor(Object* apArg1)
 }   // namespace ns_hkbClipGeneratorInternalState_ctor
 
 // @f4 0x141de0cc0
-namespace ns_hkbClipGeneratorInternalState_operator_new_u_int64_void {
+namespace ns_hkbClipGeneratorInternalState_operator_new_hkbClipGeneratorInternalStateReflection {
 // src: PC_PDB_2019 0x141de0cc0  static void* hkbClipGeneratorInternalState::operator new(unsigned __int64, void* p)
-void* hkbClipGeneratorInternalState_operator_new_u_int64_void(unsigned __int64 size, void* p)
+void* hkbClipGeneratorInternalState_operator_new_hkbClipGeneratorInternalStateReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbClipGeneratorInternalState_operator_new_u_int64_void
+}   // namespace ns_hkbClipGeneratorInternalState_operator_new_hkbClipGeneratorInternalStateReflection
 
 // @f4 0x142afa510
 namespace ns_init_hkbClipGeneratorInternalStateClass {

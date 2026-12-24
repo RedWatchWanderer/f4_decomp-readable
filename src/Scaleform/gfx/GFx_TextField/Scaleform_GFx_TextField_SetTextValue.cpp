@@ -942,8 +942,8 @@ using namespace Scaleform::Render;
 using namespace Scaleform::GFx;
 
 // The two DocView::SetText overloads the game keeps as separate functions have no map name.
-void Scaleform_Render_Text_DocView_SetText_wchar_t_u_int64(Render::Text::DocView* pview, const wchar_t* ptext, UPInt len);
-void Scaleform_Render_Text_DocView_SetText_char_u_int64(Render::Text::DocView* pview, const char* ptext, UPInt len);
+void Scaleform_Render_Text_DocView_SetText_wchar_t(Render::Text::DocView* pview, const wchar_t* ptext, UPInt len);
+void Scaleform_Render_Text_DocView_SetText_char(Render::Text::DocView* pview, const char* ptext, UPInt len);
 
 // src: PC_PDB_2019 0x142295270 (function name)
 // @f4-second-body 0x142295270
@@ -1096,7 +1096,7 @@ bool TextField::SetTextValue(const char* pnewText, bool html, bool notifyVariabl
                     pDocument->GetStyledText()->SetDefaultParagraphFormat(pparaFmt);
 
                     // DocView::SetText(const wchar_t*, size_t): no map name
-                    Scaleform_Render_Text_DocView_SetText_wchar_t_u_int64(pDocument.GetPtr(), translateInfo.ResultBuf.ToWStr(), ~(UPInt)0);
+                    Scaleform_Render_Text_DocView_SetText_wchar_t(pDocument.GetPtr(), translateInfo.ResultBuf.ToWStr(), ~(UPInt)0);
                 }
                 doNotifyChanged = true;
             }
@@ -1127,7 +1127,7 @@ bool TextField::SetTextValue(const char* pnewText, bool html, bool notifyVariabl
         else
         {
             // DocView::SetText(const char*, size_t): no map name
-            Scaleform_Render_Text_DocView_SetText_char_u_int64(pDocument.GetPtr(), pnewText, ~(UPInt)0);
+            Scaleform_Render_Text_DocView_SetText_char(pDocument.GetPtr(), pnewText, ~(UPInt)0);
         }
     }
 

@@ -18,7 +18,7 @@ class MenuCursor;
 class UIMessage;
 class IMenu;
 
-extern void BSTEventSource_RegisterSink_DialogueMenu(void *self, void *pSink);
+extern void BSTEventSource_RegisterSink_ShowingDialogueSpeechChallengeAnim(void *self, void *pSink);
 extern void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent(void *self);
 extern bool BSScaleformManager_LoadMovie(BSScaleformManager *self, class IMenu &arMenu,
                           void *aspMovie, char const *apMenuName,
@@ -33,7 +33,7 @@ extern class HUDModeType const &HUDMode_QDialogueMode();
 extern void SendHUDMessage_SetHUDMode(class HUDModeType const &arHUDMode, bool aPush);
 extern void MenuCursor_ForceCenterCursor(MenuCursor *self);
 extern void TESAudio_ActivateCategoryDucking(int aeType);
-extern char *BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoyModel(void *, void *);
+extern char *BSTGlobalEvent_EventSource_ctor_ShowingDialogueSpeechChallengeAnim(void *, void *);
 
 class Value {
 public:
@@ -95,9 +95,9 @@ public:
 };
 template <class T> class BSTValueRequestEvent {};
 class ShowingDialogueSpeechChallengeAnim;
-extern char *BSTSingletonSDMBase_pinstanceS_8;
-extern char *BSTSingletonSDMBase_pinstanceS_212;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_111[];
+extern char *BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char *BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim[];
 template <class T>
 class BSTValueEventSource : public BSTEventSink<BSTValueRequestEvent<T>> {
 public:
@@ -114,9 +114,9 @@ template <>
 __forceinline BSTValueEventSource<
     ShowingDialogueSpeechChallengeAnim>::BSTValueEventSource()
     : value(false), engaged(true) {
-  if (!BSTSingletonSDMBase_pinstanceS_212)
-    BSTSingletonSDMBase_pinstanceS_212 = BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoyModel(BSTSingletonSDMOpStaticBuffer_cBuffer_111, BSTSingletonSDMBase_pinstanceS_8 + 16);
-  BSTEventSource_RegisterSink_DialogueMenu(BSTSingletonSDMBase_pinstanceS_212 + 16, this);
+  if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim)
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim = BSTGlobalEvent_EventSource_ctor_ShowingDialogueSpeechChallengeAnim(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 16);
+  BSTEventSource_RegisterSink_ShowingDialogueSpeechChallengeAnim(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim + 16, this);
   BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent(this);
 }
 
@@ -131,10 +131,10 @@ struct BSInputEnableLayerPtr {
   BSInputEnableLayerPtr() : ptr(0) {}
 };
 
-extern BSScaleformManager *BSTSingletonSDMBase_pinstanceS_52;
-extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_20;
+extern BSScaleformManager *BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
+extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern bool bUseDialogueCursor_uValue_str;
-extern MenuCursor *BSTSingletonSDMBase_pinstanceS_254;
+extern MenuCursor *BSTSingletonSDMBase_pinstanceS_MenuCursor;
 
 class DialogueMenu : public GameMenuBase {
 public:
@@ -167,12 +167,12 @@ public:
 DialogueMenu::DialogueMenu(const UIMessage &)
     : CurrentContext(34), IsLookingAtPlayer(false), AreButtonsShown(false) {
   menuFlags |= 0x18800;
-  BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_52, *this, &uiMovie, "DialogueMenu",
+  BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, *this, &uiMovie, "DialogueMenu",
                 "root1.Menu_mc", 1, 0.0f);
-  BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_20, &spInputLayer, "DialogueMenu Input Layer");
+  BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &spInputLayer, "DialogueMenu Input Layer");
   SetIsLookingAtPlayer(true);
   if (bUseDialogueCursor_uValue_str)
-    MenuCursor_ForceCenterCursor(BSTSingletonSDMBase_pinstanceS_254);
+    MenuCursor_ForceCenterCursor(BSTSingletonSDMBase_pinstanceS_MenuCursor);
   TESAudio_ActivateCategoryDucking(2);
 }
 }   // namespace ns_DialogueMenu_ctor
@@ -229,7 +229,7 @@ public:
   BSFixedString swfName;
   char eventData[0x10];
 };
-extern GlobalEvent<HUDPerkVaultBoySwfDisplayEvent> *BSTSingletonSDMBase_pinstanceS_205;
+extern GlobalEvent<HUDPerkVaultBoySwfDisplayEvent> *BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent;
 
 template <class E> class BSTValueEventSink : public BSTEventSink<E> {
   __declspec(align(8)) char value[sizeof(E)];
@@ -239,8 +239,8 @@ template <class E> class BSTValueEventSink : public BSTEventSink<E> {
 public:
   virtual int ProcessEvent(const E &, BSTEventSource<E> *);
   ~BSTValueEventSink() throw() {
-    if (BSTSingletonSDMBase_pinstanceS_205)
-      BSTSingletonSDMBase_pinstanceS_205->source.UnregisterSink(this);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent)
+      BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent->source.UnregisterSink(this);
     if (present) {
       reinterpret_cast<E *>(value)->~E();
       present = false;
@@ -308,8 +308,8 @@ template <class T> struct OwnedPtr {
 class ControlMap;
 class PlayerControls;
 class HUDModeType;
-extern ControlMap *BSTSingletonSDMBase_pinstanceS_84;
-extern PlayerControls *BSTSingletonSDMBase_pinstanceS_85;
+extern ControlMap *BSTSingletonSDMBase_pinstanceS_ControlMap;
+extern PlayerControls *BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern bool ControlMap_PopInputContext(ControlMap *self, int aeContext) throw();
 extern HUDModeType const &HUDMode_QDialogueMode() throw();
 extern void SendHUDMessage_PopHudMode(HUDModeType const &arHUDMode) throw();
@@ -332,13 +332,13 @@ public:
 
 // src: PC_PDB_2019 0x14126b350
 DialogueMenu::~DialogueMenu() {
-  if (BSTSingletonSDMBase_pinstanceS_84 && CurrentContext != 34)
-    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_84, CurrentContext);
+  if (BSTSingletonSDMBase_pinstanceS_ControlMap && CurrentContext != 34)
+    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, CurrentContext);
   SendHUDMessage_PopHudMode(HUDMode_QDialogueMode());
   spInputLayer = 0;
   TESAudio_DisableCategoryDucking(2);
-  if (BSTSingletonSDMBase_pinstanceS_85)
-    PlayerControls_SetCameraAutoRotation(BSTSingletonSDMBase_pinstanceS_85, 0.0f, 0.0f);
+  if (BSTSingletonSDMBase_pinstanceS_PlayerControls)
+    PlayerControls_SetCameraAutoRotation(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0.0f, 0.0f);
 }
 }   // namespace ns_DialogueMenu_dtor
 
@@ -472,13 +472,13 @@ public:
 };
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 class MemoryContextScope {
 public:
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -614,9 +614,9 @@ public:
     void SetCameraAutoRotation(float yaw, float pitch);
 };
 
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
-extern PlayerControls* BSTSingletonSDMBase_pinstanceS_85;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern unsigned int BSGraphics_gState_uiScreenWidth;
 extern unsigned int BSGraphics_gState_uiScreenHeight;
 extern SettingT<INISettingCollection> bUseDialogueCursor;
@@ -666,10 +666,10 @@ private:
 
 // src: PC_PDB_2019 0x14126b8c0
 void DialogueMenu::HandleEvent(const CursorMoveEvent* event) {
-    const BSTSmartPointer<TESCameraState> cameraState(BSTSingletonSDMBase_pinstanceS_6->currentState.get());
+    const BSTSmartPointer<TESCameraState> cameraState(BSTSingletonSDMBase_pinstanceS_PlayerCamera->currentState.get());
     bool cursorMenuOpen = false;
     if (useCursor && bUseDialogueCursor.uValue.b) {
-        UI* ui = BSTSingletonSDMBase_pinstanceS_26;
+        UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         cursorMenuOpen = ui->GetMenuOpen(InterfaceStrings::QCursorMenu());
     }
     if (cursorMenuOpen) {
@@ -697,9 +697,9 @@ void DialogueMenu::HandleEvent(const CursorMoveEvent* event) {
             vertical =
                 static_cast<float>(y - static_cast<int>(height) + bottom) / static_cast<float>(bottom) * -1.0f;
         const float pitch = fDialogueMaxCursorLookSpeed.uValue.f * vertical;
-        BSTSingletonSDMBase_pinstanceS_85->SetCameraAutoRotation(yaw, pitch);
+        BSTSingletonSDMBase_pinstanceS_PlayerControls->SetCameraAutoRotation(yaw, pitch);
     } else {
-        BSTSingletonSDMBase_pinstanceS_85->SetCameraAutoRotation(0.0f, 0.0f);
+        BSTSingletonSDMBase_pinstanceS_PlayerControls->SetCameraAutoRotation(0.0f, 0.0f);
     }
     event->handled = CursorMoveEvent::kHandled;
 }
@@ -964,19 +964,19 @@ struct HeapLayout
 	void* m_unk10;
 };
 
-extern ValueRequestEventSourceLayout* BSTSingletonSDMBase_pinstanceS_212;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_111[];
-extern HeapLayout* BSTSingletonSDMBase_pinstanceS_8;
+extern ValueRequestEventSourceLayout* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim[];
+extern HeapLayout* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
-ValueRequestEventSourceLayout* BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoyModel(void* a_storage, void* a_heap);
-void BSTEventSource_RegisterSink_DialogueMenu(void* a_sinks, void* a_sink);
+ValueRequestEventSourceLayout* BSTGlobalEvent_EventSource_ctor_ShowingDialogueSpeechChallengeAnim(void* a_storage, void* a_heap);
+void BSTEventSource_RegisterSink_ShowingDialogueSpeechChallengeAnim(void* a_sinks, void* a_sink);
 void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent(void* a_source);
 
 inline ValueRequestEventSourceLayout* GetRequestSource()
 {
-	if (!BSTSingletonSDMBase_pinstanceS_212)
-		BSTSingletonSDMBase_pinstanceS_212 = BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoyModel(BSTSingletonSDMOpStaticBuffer_cBuffer_111, &BSTSingletonSDMBase_pinstanceS_8->m_unk10);
-	return BSTSingletonSDMBase_pinstanceS_212;
+	if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim)
+		BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim = BSTGlobalEvent_EventSource_ctor_ShowingDialogueSpeechChallengeAnim(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->m_unk10);
+	return BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim;
 }
 
 template <class T>
@@ -994,7 +994,7 @@ template <>
 BSTValueEventSource<ShowingDialogueSpeechChallengeAnim>::BSTValueEventSource(const ShowingDialogueSpeechChallengeAnim& a_value) :
 	m_value(a_value)
 {
-	BSTEventSource_RegisterSink_DialogueMenu(&GetRequestSource()->m_sinks, this);
+	BSTEventSource_RegisterSink_ShowingDialogueSpeechChallengeAnim(&GetRequestSource()->m_sinks, this);
 	BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent(this);
 }
 }   // namespace ns_BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_ctor
@@ -1005,7 +1005,7 @@ namespace ns_BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_ClearValue {
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct Owner_14126c800 {
+struct Owner {
     uint64_t unk00;
     uint8_t unk08;
     bool pending;
@@ -1013,11 +1013,11 @@ struct Owner_14126c800 {
     BSSpinLock lock;
 };
 
-void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent(Owner_14126c800* self);
+void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent(Owner* self);
 
-struct Locker_14126c800 {
-    Locker_14126c800(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
-    ~Locker_14126c800()
+struct Locker {
+    Locker(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
+    ~Locker()
     {
         if (lock) {
             uint32_t count = lock->lockCount;
@@ -1034,9 +1034,9 @@ struct Locker_14126c800 {
     BSSpinLock* lock;
 };
 
-void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_ClearValue(Owner_14126c800* self)
+void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_ClearValue(Owner* self)
 {
-    Locker_14126c800 locker(&self->lock);
+    Locker locker(&self->lock);
     if (self->pending) {
         self->pending = false;
     }
@@ -1077,12 +1077,12 @@ public:
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -1127,30 +1127,30 @@ IMenu* TMenuFactory<DialogueMenu, &g_pDialogueMenuName>::CreateMenu(UIMessage& m
 namespace ns_BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_ProcessEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct ValueEvent_14126cbe0 {
+struct ValueEvent {
     uint8_t value;
     bool valid;
 
-    ValueEvent_14126cbe0() : valid(false) {}
-    explicit ValueEvent_14126cbe0(uint8_t a_value) : value(a_value), valid(true) {}
+    ValueEvent() : valid(false) {}
+    explicit ValueEvent(uint8_t a_value) : value(a_value), valid(true) {}
 };
 
-struct ValueSink_14126cbe0 {
-    virtual ~ValueSink_14126cbe0();
-    virtual int ProcessEvent(const ValueEvent_14126cbe0& event, void* source);
+struct ValueSink {
+    virtual ~ValueSink();
+    virtual int ProcessEvent(const ValueEvent& event, void* source);
 };
 
-struct ValueSource_14126cbe0 {
+struct ValueSource {
     uint64_t unk00;
     uint8_t value;
     bool hasValue;
     BSSpinLock lock;
 };
 
-struct LockScope_14126cbe0 {
+struct LockScope {
     BSSpinLock* lock;
-    explicit LockScope_14126cbe0(BSSpinLock* a_lock) : lock(a_lock) { BSSpinLock_Lock(lock, 0); }
-    ~LockScope_14126cbe0()
+    explicit LockScope(BSSpinLock* a_lock) : lock(a_lock) { BSSpinLock_Lock(lock, 0); }
+    ~LockScope()
     {
         if (lock) {
             uint32_t count = lock->lockCount;
@@ -1167,21 +1167,21 @@ struct LockScope_14126cbe0 {
 };
 
 // Sends the source's current value (or an empty event when it has none) to one sink under the source's lock.
-int BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_ProcessEvent(ValueSource_14126cbe0* self, ValueSink_14126cbe0** sink)
+int BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_ProcessEvent(ValueSource* self, ValueSink** sink)
 {
-    LockScope_14126cbe0 guard(&self->lock);
-    ValueSink_14126cbe0* target = *sink;
+    LockScope guard(&self->lock);
+    ValueSink* target = *sink;
     if (self->hasValue) {
-        target->ProcessEvent(ValueEvent_14126cbe0(self->value), 0);
+        target->ProcessEvent(ValueEvent(self->value), 0);
     } else {
-        target->ProcessEvent(ValueEvent_14126cbe0(), 0);
+        target->ProcessEvent(ValueEvent(), 0);
     }
     return 0;
 }
 }   // namespace ns_BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_ProcessEvent
 
 // @f4 0x14126d030
-namespace ns_BSTValueEventSource_SetValueIfDifferent_bool {
+namespace ns_BSTValueEventSource_SetValueIfDifferent_ShowingDialogueSpeechChallengeAnim {
 struct LockedValue
 {
     char field_0[8];
@@ -1216,7 +1216,7 @@ inline bool Matches(const LockedValue* object, uint8_t hasValue, uint8_t newValu
 }
 
 // Sets a cached byte under its lock; returns whether the value changed.
-bool BSTValueEventSource_SetValueIfDifferent_bool(LockedValue* object, const uint8_t* newValue)
+bool BSTValueEventSource_SetValueIfDifferent_ShowingDialogueSpeechChallengeAnim(LockedValue* object, const uint8_t* newValue)
 {
     SpinLockGuard guard(&object->lock);
     uint8_t hadValue = object->hasValue;
@@ -1229,7 +1229,7 @@ bool BSTValueEventSource_SetValueIfDifferent_bool(LockedValue* object, const uin
     }
     return changed;
 }
-}   // namespace ns_BSTValueEventSource_SetValueIfDifferent_bool
+}   // namespace ns_BSTValueEventSource_SetValueIfDifferent_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x142ac7ed0
 namespace ns_init_bUseDialogueCursor {

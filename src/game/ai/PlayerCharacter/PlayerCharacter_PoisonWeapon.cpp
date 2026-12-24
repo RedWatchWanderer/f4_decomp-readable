@@ -565,7 +565,7 @@ namespace PoisonedWeapon
 extern NiPointer<PlayerCharacter> pPlayer_2;
 
 // The created-object manager singleton's instance pointer, read at its use through its placeholder because the checker binds only placeholders (src: PDB 1.10.155)
-extern BGSCreatedObjectManager* BSTSingletonSDMBase_pinstanceS_21;
+extern BGSCreatedObjectManager* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 
@@ -593,7 +593,7 @@ void PlayerCharacter::PoisonWeapon(char acButtonPressed)
             PoisonedWeapon::QEventSource().Notify(poisonedEvent);
             UIUtils::PlayMenuSound("ITMPoisonUse");
             if (pPlayer_2->pPendingPoison->IsCreated())
-                BSTSingletonSDMBase_pinstanceS_21->DecrementRef(pPlayer_2->pPendingPoison);
+                BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager->DecrementRef(pPlayer_2->pPendingPoison);
         }
     }
     pPlayer_2->pPendingPoison = 0;

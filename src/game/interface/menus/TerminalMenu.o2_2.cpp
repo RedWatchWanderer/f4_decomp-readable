@@ -81,11 +81,11 @@ void init_DEG_1_TerminalMenu()
 // @f4 0x142a8c270
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TerminalMenu {
 extern unsigned char EmptyIdentifierSC_TerminalMenu[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_TerminalMenu()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TerminalMenu, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TerminalMenu, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TerminalMenu
 
@@ -145,13 +145,13 @@ extern char TerminalRunResultsCallback_sCallbackTypeC;
 extern void* TerminalRunResultsCallbackFactory;
 extern char TerminalRunResultsCallbackFactory_pType_0[0x50];
 extern void* TerminalRunResultsCallbackFactory_pNext;
-extern void* REFREventCallbacks_ConcreteEventCallbackFactory_vftable_6[];
+extern void* REFREventCallbacks_ConcreteEventCallbackFactory_vftable_TerminalRunResultsCallback[];
 
 // Static initializer: sets up the terminal-run-results callback factory with its event name and registers an exit handler.
 void init_TerminalRunResultsCallbackFactory()
 {
     const char* name = BSFixedString_QString(&TerminalRunResultsCallback_sCallbackTypeC);
-    TerminalRunResultsCallbackFactory = REFREventCallbacks_ConcreteEventCallbackFactory_vftable_6;
+    TerminalRunResultsCallbackFactory = REFREventCallbacks_ConcreteEventCallbackFactory_vftable_TerminalRunResultsCallback;
     TerminalRunResultsCallbackFactory_pNext = 0;
     strncpy_s(TerminalRunResultsCallbackFactory_pType_0, 0x50, name, 0x4f);
     REFREventCallbacks_IEventCallbackFactory_RegisterFactory(&TerminalRunResultsCallbackFactory);
@@ -234,7 +234,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TerminalMenu()
 
 // @f4 0x142a8c420
 namespace ns_init_g_TerminalMenuButtonsFactory {
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
@@ -242,35 +242,35 @@ void TMenuFactory_TerminalMenuButtons_g_pTerminalMenuButtonsNameA_CreateMenu();
 
 uint64_t init_g_TerminalMenuButtonsFactory()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "TerminalMenuButtons", (void*)&TMenuFactory_TerminalMenuButtons_g_pTerminalMenuButtonsNameA_CreateMenu, 0);
+    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "TerminalMenuButtons", (void*)&TMenuFactory_TerminalMenuButtons_g_pTerminalMenuButtonsNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_TerminalMenuButtonsFactory
 
 // @f4 0x142a8c460
 namespace ns_init_g_TerminalMenuFactory {
-struct UI142a8c460;
+struct LocalUI;
 // The UI singleton, its storage and creator.
-extern UI142a8c460* BSTSingletonSDMBase_pinstanceS_26;
+extern LocalUI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer[];
-UI142a8c460* UI_ctor(void* storage);
+LocalUI* UI_ctor(void* storage);
 // UI::RegisterMenu(name, create function, optional callback).
-void UI_RegisterMenu(UI142a8c460* ui, const char* menuName, void* (*create)(void*), void* callback);
+void UI_RegisterMenu(LocalUI* ui, const char* menuName, void* (*create)(void*), void* callback);
 // TerminalMenu's create function.
 void* TMenuFactory_TerminalMenu_g_pTerminalMenuNameA_CreateMenu(void* message);
 
 // src: string "TerminalMenu" - static initializer: register the menu with the UI.
 void init_g_TerminalMenuFactory()
 {
-    UI142a8c460* ui = BSTSingletonSDMBase_pinstanceS_26;
+    LocalUI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (ui == NULL)
     {
         ui = UI_ctor(BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-        BSTSingletonSDMBase_pinstanceS_26 = ui;
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = ui;
     }
     UI_RegisterMenu(ui, "TerminalMenu", TMenuFactory_TerminalMenu_g_pTerminalMenuNameA_CreateMenu, NULL);
 }
@@ -404,12 +404,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -596,7 +596,7 @@ void atexit_HackingGame_TerminalMenuObj()
 
 // @f4 0x142bd1030
 namespace ns_atexit_TerminalRunResultsCallbackFactory {
-extern unsigned char REFREventCallbacks_ConcreteEventCallbackFactory_vftable_6[];
+extern unsigned char REFREventCallbacks_ConcreteEventCallbackFactory_vftable_TerminalRunResultsCallback[];
 extern void* TerminalRunResultsCallbackFactory;
 
 void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(void* object);
@@ -604,7 +604,7 @@ void REFREventCallbacks_IEventCallbackFactory_dtor(void* object);
 
 void atexit_TerminalRunResultsCallbackFactory()
 {
-    TerminalRunResultsCallbackFactory = REFREventCallbacks_ConcreteEventCallbackFactory_vftable_6;
+    TerminalRunResultsCallbackFactory = REFREventCallbacks_ConcreteEventCallbackFactory_vftable_TerminalRunResultsCallback;
     REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(&TerminalRunResultsCallbackFactory);
     REFREventCallbacks_IEventCallbackFactory_dtor(&TerminalRunResultsCallbackFactory);
 }

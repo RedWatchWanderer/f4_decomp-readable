@@ -227,7 +227,7 @@ void BSTreadTransfInterpolator_IsEqual(void)
 }   // namespace ns_BSTreadTransfInterpolator_IsEqual
 
 // @f4 0x141c4a170
-namespace ns_BSTreadTransfInterpolator_ctor_void {
+namespace ns_BSTreadTransfInterpolator_ctor {
 struct Object
 {
 	void** pVtable;
@@ -240,7 +240,7 @@ struct Object
 extern void* BSTreadTransfInterpolator_vftable[];
 void NiKeyBasedInterpolator_ctor(Object* apThis);
 
-Object* BSTreadTransfInterpolator_ctor_void(Object* apThis)
+Object* BSTreadTransfInterpolator_ctor(Object* apThis)
 {
 	NiKeyBasedInterpolator_ctor(apThis);
 	apThis->pVtable = BSTreadTransfInterpolator_vftable;
@@ -250,15 +250,15 @@ Object* BSTreadTransfInterpolator_ctor_void(Object* apThis)
 	apThis->u30 = 0;
 	return apThis;
 }
-}   // namespace ns_BSTreadTransfInterpolator_ctor_void
+}   // namespace ns_BSTreadTransfInterpolator_ctor
 
 // @f4 0x141c4a1b0
-namespace ns_BSTreadTransfInterpolator_ctor_u_int_BSTreadTransfInterpolator_LinkInfo_NiFloatData {
+namespace ns_BSTreadTransfInterpolator_ctor_uint {
 extern uint8_t BSTreadTransfInterpolator_vftable[];
 void NiKeyBasedInterpolator_ctor();
 
 uint64_t *
-BSTreadTransfInterpolator_ctor_u_int_BSTreadTransfInterpolator_LinkInfo_NiFloatData(uint64_t *argument1,uint32_t argument2,uint64_t argument3,int64_t argument4)
+BSTreadTransfInterpolator_ctor_uint(uint64_t *argument1,uint32_t argument2,uint64_t argument3,int64_t argument4)
 
 {
   NiKeyBasedInterpolator_ctor();
@@ -273,7 +273,7 @@ BSTreadTransfInterpolator_ctor_u_int_BSTreadTransfInterpolator_LinkInfo_NiFloatD
   }
   return argument1;
 }
-}   // namespace ns_BSTreadTransfInterpolator_ctor_u_int_BSTreadTransfInterpolator_LinkInfo_NiFloatData
+}   // namespace ns_BSTreadTransfInterpolator_ctor_uint
 
 // @f4 0x141c4a220
 namespace ns_BSTreadTransfInterpolator_dtor {
@@ -693,7 +693,7 @@ extern uint32_t NiQuatTransform_INVALID_ROTATE_m_fX;
 extern uint32_t NiQuatTransform_INVALID_ROTATE_m_fY;
 extern uint32_t NiQuatTransform_INVALID_ROTATE_m_fZ;
 
-void* BSFixedString_ctor_void(void* self);
+void* BSFixedString_ctor(void* self);
 
 namespace BSTreadTransfInterpolator {
 class LinkInfo
@@ -726,7 +726,7 @@ BSTreadTransfInterpolator::LinkInfo::LinkInfo()
     End.unk14 = NiQuatTransform_INVALID_ROTATE_m_fY;
     End.unk18 = NiQuatTransform_INVALID_ROTATE_m_fZ;
     End.unk1C = NiQuatTransform_INVALID_SCALE;
-    BSFixedString_ctor_void(&Name);
+    BSFixedString_ctor(&Name);
 }
 }   // namespace ns_BSTreadTransfInterpolator_LinkInfo_ctor
 
@@ -771,59 +771,59 @@ const NiRTTI* BSTreadTransfInterpolator::GetRTTI() const
 }   // namespace ns_BSTreadTransfInterpolator_GetRTTI
 
 // @f4 0x141c4a6d0
-namespace ns_BSTreadTransfInterpolator_Update_float_NiObjectNET_float {
-void NiInterpolator_Update_float_NiObjectNET_float();
+namespace ns_BSTreadTransfInterpolator_Update {
+void NiInterpolator_Update();
 
-void BSTreadTransfInterpolator_Update_float_NiObjectNET_float(void)
+void BSTreadTransfInterpolator_Update(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_float();
+    NiInterpolator_Update();
     return;
 }
-}   // namespace ns_BSTreadTransfInterpolator_Update_float_NiObjectNET_float
+}   // namespace ns_BSTreadTransfInterpolator_Update
 
 // @f4 0x141c4a6e0
-namespace ns_BSTreadTransfInterpolator_Update_float_NiObjectNET_NiColorA {
-void NiInterpolator_Update_float_NiObjectNET_NiColorA();
+namespace ns_BSTreadTransfInterpolator_Update_NiColorA {
+void NiInterpolator_Update_NiColorA();
 
-void BSTreadTransfInterpolator_Update_float_NiObjectNET_NiColorA(void)
+void BSTreadTransfInterpolator_Update_NiColorA(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiColorA();
+    NiInterpolator_Update_NiColorA();
     return;
 }
-}   // namespace ns_BSTreadTransfInterpolator_Update_float_NiObjectNET_NiColorA
+}   // namespace ns_BSTreadTransfInterpolator_Update_NiColorA
 
 // @f4 0x141c4a6f0
-namespace ns_BSTreadTransfInterpolator_Update_float_NiObjectNET_NiPoint3 {
-void NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+namespace ns_BSTreadTransfInterpolator_Update_NiPoint3 {
+void NiInterpolator_Update_NiPoint3();
 
-void BSTreadTransfInterpolator_Update_float_NiObjectNET_NiPoint3(void)
+void BSTreadTransfInterpolator_Update_NiPoint3(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+    NiInterpolator_Update_NiPoint3();
     return;
 }
-}   // namespace ns_BSTreadTransfInterpolator_Update_float_NiObjectNET_NiPoint3
+}   // namespace ns_BSTreadTransfInterpolator_Update_NiPoint3
 
 // @f4 0x141c4a700
-namespace ns_BSTreadTransfInterpolator_Update_float_NiObjectNET_NiQuaternion {
-void NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+namespace ns_BSTreadTransfInterpolator_Update_NiQuaternion {
+void NiInterpolator_Update_NiQuaternion();
 
-void BSTreadTransfInterpolator_Update_float_NiObjectNET_NiQuaternion(void)
+void BSTreadTransfInterpolator_Update_NiQuaternion(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+    NiInterpolator_Update_NiQuaternion();
     return;
 }
-}   // namespace ns_BSTreadTransfInterpolator_Update_float_NiObjectNET_NiQuaternion
+}   // namespace ns_BSTreadTransfInterpolator_Update_NiQuaternion
 
 // @f4 0x141c4a710
-namespace ns_BSTreadTransfInterpolator_Update_float_NiObjectNET_bool {
-void NiInterpolator_Update_float_NiObjectNET_bool();
+namespace ns_BSTreadTransfInterpolator_Update_bool {
+void NiInterpolator_Update_bool();
 
-void BSTreadTransfInterpolator_Update_float_NiObjectNET_bool(void)
+void BSTreadTransfInterpolator_Update_bool(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_bool();
+    NiInterpolator_Update_bool();
     return;
 }
-}   // namespace ns_BSTreadTransfInterpolator_Update_float_NiObjectNET_bool
+}   // namespace ns_BSTreadTransfInterpolator_Update_bool
 
 // @f4 0x142af1e40
 namespace ns_init_BSTreadTransfInterpolator_ms_RTTI {

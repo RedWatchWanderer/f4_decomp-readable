@@ -23,7 +23,7 @@ struct BSLeafAnimNodeCloneView {
     uint8_t unk00[8];
 };
 
-void* BSLeafAnimNode_ctor_void(void* memory);   // the constructor; returns the object
+void* BSLeafAnimNode_ctor(void* memory);   // the constructor; returns the object
 void BSFadeNode_CopyMembers(BSLeafAnimNodeCloneView* object, BSLeafAnimNodeCloneView* clone, NiCloningProcess& process);  // copies the members
 
 // src: RTTI (slot 26 of BSLeafAnimNode's vtable) and Gamebryo (CreateClone): a new BSLeafAnimNode on the engine heap (0x1e0 bytes, 16-byte aligned) with the base members copied.
@@ -33,7 +33,7 @@ BSLeafAnimNodeCloneView* CreateClone(BSLeafAnimNodeCloneView* object, NiCloningP
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x1e0, 0x10, true);
-    BSLeafAnimNodeCloneView* clone = memory ? static_cast<BSLeafAnimNodeCloneView*>(BSLeafAnimNode_ctor_void(memory)) : 0;
+    BSLeafAnimNodeCloneView* clone = memory ? static_cast<BSLeafAnimNodeCloneView*>(BSLeafAnimNode_ctor(memory)) : 0;
     BSFadeNode_CopyMembers(object, clone, process);
     return clone;
 }
@@ -114,7 +114,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-BSLeafAnimNode* BSLeafAnimNode_ctor_void(BSLeafAnimNode* node);
+BSLeafAnimNode* BSLeafAnimNode_ctor(BSLeafAnimNode* node);
 
 BSLeafAnimNode* BSLeafAnimNode_CreateObject()
 {
@@ -126,14 +126,14 @@ BSLeafAnimNode* BSLeafAnimNode_CreateObject()
     BSLeafAnimNode* node = static_cast<BSLeafAnimNode*>(
         MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, nodeSize, nodeAlignment, true));
     if (node)
-        node = BSLeafAnimNode_ctor_void(node);
+        node = BSLeafAnimNode_ctor(node);
     return node;
 }
 }   // namespace ns_BSLeafAnimNode_CreateObject
 
 // @f4 0x1427d3a10
-namespace ns_BSLeafAnimNode_ctor_void {
-extern "C" void BSFadeNode_ctor_void(void* self);
+namespace ns_BSLeafAnimNode_ctor {
+extern "C" void BSFadeNode_ctor(void* self);
 extern "C" float BSRandom_FloatTwoPi();
 extern "C" void* BSLeafAnimNode_vftable;
 extern "C" float fDefaultLeafAmplitudeRef_uValue_str;
@@ -149,9 +149,9 @@ struct BSLeafAnimNode {
     uint32_t unk1d0;
 };
 
-extern "C" BSLeafAnimNode* BSLeafAnimNode_ctor_void(BSLeafAnimNode* self)
+extern "C" BSLeafAnimNode* BSLeafAnimNode_ctor(BSLeafAnimNode* self)
 {
-    BSFadeNode_ctor_void(self);
+    BSFadeNode_ctor(self);
     self->vtable = &BSLeafAnimNode_vftable;
     self->unk1c0 = 0;
     self->f1c4 = fDefaultLeafAmplitudeRef_uValue_str;
@@ -161,7 +161,7 @@ extern "C" BSLeafAnimNode* BSLeafAnimNode_ctor_void(BSLeafAnimNode* self)
     self->f1cc = f;
     return self;
 }
-}   // namespace ns_BSLeafAnimNode_ctor_void
+}   // namespace ns_BSLeafAnimNode_ctor
 
 // @f4 0x1427d3a80
 namespace ns_BSLeafAnimNode_ctor_NiNode {
@@ -290,7 +290,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
-void BSLeafAnimNode_ctor_void(void* object);
+void BSLeafAnimNode_ctor(void* object);
 
 void CreateNS_BSLeafAnimNode_Create()
 {
@@ -299,7 +299,7 @@ void CreateNS_BSLeafAnimNode_Create()
 
     void* slot = MemoryManager_Instance_cbuffer.Allocate(0x1e0, 0x10, true);
     if (slot != NULL)
-        BSLeafAnimNode_ctor_void(slot);
+        BSLeafAnimNode_ctor(slot);
 }
 }   // namespace ns_CreateNS_BSLeafAnimNode_Create
 
@@ -344,24 +344,24 @@ const NiRTTI* BSLeafAnimNode::GetRTTI() const
 }   // namespace ns_BSLeafAnimNode_GetRTTI
 
 // @f4 0x1427d3ca0
-namespace ns_BSLeafAnimNode_IsLeafAnimNode_BSLeafAnimNode {
+namespace ns_BSLeafAnimNode_IsLeafAnimNode {
 class BSLeafAnimNode;
 
-BSLeafAnimNode* BSLeafAnimNode_IsLeafAnimNode_BSLeafAnimNode(BSLeafAnimNode* self)
+BSLeafAnimNode* BSLeafAnimNode_IsLeafAnimNode(BSLeafAnimNode* self)
 {
     return self;
 }
-}   // namespace ns_BSLeafAnimNode_IsLeafAnimNode_BSLeafAnimNode
+}   // namespace ns_BSLeafAnimNode_IsLeafAnimNode
 
 // @f4 0x1427d3cb0
-namespace ns_BSLeafAnimNode_IsLeafAnimNode_BSLeafAnimNode_2 {
+namespace ns_BSLeafAnimNode_IsLeafAnimNode_2 {
 class BSLeafAnimNode;
 
-BSLeafAnimNode* BSLeafAnimNode_IsLeafAnimNode_BSLeafAnimNode_2(BSLeafAnimNode* self)
+BSLeafAnimNode* BSLeafAnimNode_IsLeafAnimNode_2(BSLeafAnimNode* self)
 {
     return self;
 }
-}   // namespace ns_BSLeafAnimNode_IsLeafAnimNode_BSLeafAnimNode_2
+}   // namespace ns_BSLeafAnimNode_IsLeafAnimNode_2
 
 // @f4 0x142b4ab80
 namespace ns_init_BSLeafAnimNode_ms_RTTI {

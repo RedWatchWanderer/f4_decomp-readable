@@ -1,14 +1,22 @@
 // Functions of game/ai/animation/AnimationEventHandlers in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "NiObject.h"
+#include "NiRefObject.h"
+#include "MemoryManager.h"
+#include "BSFixedString.h"
+#include <float.h>
 #include "Setting.h"
 #include "Actor.h"
 #include "TESObjectREFR.h"
 #include <stdlib.h>
 #include "BSTArray.h"
+#include <math.h>
+#include "hkPlanarPrelude.h"
 #include <new>
 
 // @f4 0x140f6b1d0
@@ -85,7 +93,7 @@ namespace BGSAudio
     void PlayOneShot(const BGSSoundDescriptorForm* apDescriptor, unsigned int auiFlags, const NiPoint3* apPosition, NiAVObject* apFollowObject);
 }
 
-__declspec(noalias) BGSEquipIndex GetMeleeEquipIndexFromPayload_AnimationEventHandlers();
+__declspec(noalias) BGSEquipIndex GetMeleeEquipIndexFromPayload();
 
 // src: PC_PDB_2019 (Actor: the virtual slots this function uses, its position at 0xd0)
 class Actor
@@ -377,7 +385,7 @@ inline BGSSoundDescriptorForm* GetAttackSound(const BGSObjectInstanceT<TESObject
 // src: PC_PDB_2019 0x140f6b1d0
 bool WeaponSwingHandler::executeHandler(Actor& arActor, const BSFixedString& arPayload)
 {
-    const BGSEquipIndex equipIndex = GetMeleeEquipIndexFromPayload_AnimationEventHandlers();
+    const BGSEquipIndex equipIndex = GetMeleeEquipIndexFromPayload();
     arActor.SetAttackState(equipIndex, ATTACK_STATE_SWING);
     const BGSObjectInstanceT<TESObjectWEAP> kWeapon = arActor.GetCurrentWeapon(equipIndex);
     if (kWeapon.pObject && GetAttackSound(kWeapon))
@@ -654,6 +662,264 @@ bool PlayerTerminalEnterHandler::executeHandler(Actor& arActor, const BSFixedStr
     return false;
 }
 }   // namespace ns_PlayerTerminalEnterHandler_executeHandler
+
+// @f4 0x140f6c690
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_FlightCrashLandStartHandler_executeHandler {
+#define NIPOINT3_SPECIAL_MEMBERS
+
+enum TEMP_EFFECT_TYPE {};
+class BSDynamicTriShape;
+class BSFadeNode;
+class BSGeometry;
+class BSLines;
+class BSMultiBoundNode;
+class BSSegmentedTriShape;
+class BSSubIndexTriShape;
+class BSTriShape;
+class NiCloningProcess;
+class NiControllerManager;
+class NiGeometry;
+class NiLight;
+class NiNode;
+class NiObjectGroup;
+class NiParticleSystem;
+class NiParticles;
+class NiRTTI;
+class NiStream;
+class NiSwitchNode;
+class NiTriBasedGeom;
+class NiTriShape;
+class NiTriStrips;
+struct bhkBlendCollisionObject;
+struct bhkLimitedHingeConstraint;
+class bhkNPCollisionObject;
+struct bhkNiCollisionObject;
+struct bhkRigidBody;
+class BGSLoadGameBuffer;
+class BGSSaveGameBuffer;
+class NiAVObject;
+class TESObjectCELL;
+class BSTempEffect : public NiObject
+{
+public:
+    virtual ~BSTempEffect();
+    virtual void Initialize();
+    virtual void Attach();
+    virtual void Detach();
+    virtual bool Update(float afTimeDelta);
+    virtual NiAVObject * Get3D() const;
+    virtual bool GetManagerHandlesSaveLoad() const;
+    virtual bool GetClearWhenCellIsUnloaded() const;
+    virtual TEMP_EFFECT_TYPE GetType() const;
+    virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer);
+    virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+    virtual void FinishLoadGame(BGSLoadGameBuffer * __formal);
+    virtual bool GetStackableMatch(BSTempEffect * __formal) const;
+    virtual void unresolved_vfunc_52();
+    virtual bool GetStackable() const;
+    virtual void Pop();
+    virtual void Push();
+    virtual void unresolved_vfunc_56();
+protected:
+    virtual void HandleDeferredDeleteImpl();
+public:
+    float fLifetime;
+    TESObjectCELL* pCell;
+    float fAge;
+    bool bInitialized;
+    unsigned int uiEffectID;
+};
+
+template<class T> class NiPointer {
+public:
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
+    NiPointer& operator=(T* p) {
+        T* old = m_pObject;
+        if (old != p) {
+            if (p) p->IncRefCount();
+            m_pObject = p;
+            if (old) old->DecRefCount();
+        }
+        return *this;
+    }
+    void reset() {
+        if (m_pObject) {
+            NiPointer<T> previous;
+            previous.m_pObject = m_pObject;
+            m_pObject = 0;
+        }
+    }
+    T* m_pObject;
+};
+template<int Bits, int Age> class BSUntypedPointerHandle {
+public:
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& rhs) : iBits(rhs.iBits) {}
+    unsigned iBits;
+};
+template<class T, class H> class BSPointerHandle : public H {};
+class TESObjectREFR;
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
+class BSHandleRefObject : public NiRefObject {
+public:
+    void DecRefCount() {
+        long remaining = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
+        if (!(remaining & 0x3ff)) DeleteThis();
+    }
+};
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+public:
+    RefHandle GetHandle();
+    void SetLocationOnReference(const NiPoint3&);
+    void SetAngleOnReference(const NiPoint3&);
+};
+template <class Handle> class BSPointerHandleManager {
+public:
+  struct Entry {
+    unsigned int iHandleEntryBits;
+    NiPointer<BSHandleRefObject> spPointer;
+  };
+};
+class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
+extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+template <class T, class Manager> class BSPointerHandleManagerInterface {
+public:
+  static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut);
+};
+// @f4-second-body 0x14000ac90
+template <class T, class Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut) {
+  const unsigned int iBits = aHandle.iBits;
+  if (iBits) {
+    const unsigned int iIndex = iBits & 0x1fffff;
+    const unsigned int iAge = iBits & 0x3e00000;
+    BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
+    if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
+        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
+      spSmartPointerOut = 0;
+    }
+  } else {
+    spSmartPointerOut.reset();
+  }
+  return spSmartPointerOut.m_pObject != 0;
+}
+typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefrHandles;
+
+class CFilter {
+public:
+    unsigned uiFilter;
+    unsigned GetGroup() const { return uiFilter >> 16; }
+};
+class Actor : public TESObjectREFR {
+public:
+    CFilter GetCollisionFilter() const;
+};
+class NiAVObject : public NiObject {};
+class NiNode : public NiAVObject {};
+class BSPathingLocation { public: NiPoint3 Location; };
+class BSPathingGoal {
+public:
+    NiPoint3 TargetPoint;
+    float fTargetAngleTolerance;
+    BSPathingLocation Location;
+    float GetZAngle(const NiPoint3&, float) const;
+    float GetZAngle() const { return GetZAngle(Location.Location, FLT_MAX); }
+};
+class BSPathingRequest {
+public:
+    virtual ~BSPathingRequest();
+    virtual unsigned GetType() const;
+    volatile long refCount;
+    unsigned char startData[0x48 - 12];
+    BSPathingGoal Goal;
+};
+class PathingRequestFlyLand : public BSPathingRequest {
+public:
+    unsigned char flightData[0x160 - sizeof(BSPathingRequest)];
+    RefHandle hLandingRef;
+    NiPoint3 GroundLocation;
+};
+template<class T> struct BSTSmartPointer {
+    T* ptr;
+    BSTSmartPointer() : ptr(0) {}
+    ~BSTSmartPointer() {
+        T* object = ptr;
+        if (object && !_InterlockedDecrement(&object->refCount)) delete object;
+    }
+};
+class BSTerrainEffect : public BSTempEffect {
+public:
+    BSTerrainEffect();
+    virtual bool SetupTerrainEffect(const char*, RefHandle, unsigned);
+    void SetFollowNode(NiAVObject*);
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    unsigned char terrainData[0x88 - sizeof(BSTempEffect)];
+    NiPointer<NiNode> spModel;
+    unsigned char modelData[0x28];
+};
+class ProcessLists;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
+extern const char* sDragonCrashEffectModel_uValue_str;
+extern bool Actor_GetCurrentPathingRequest(const Actor*, BSTSmartPointer<BSPathingRequest>&);
+extern unsigned PathingRequestFlyLand_GetClassType();
+extern bool TESObjectREFR_IsDragonCrashMarker(const TESObjectREFR*);
+extern void TESForm_SetInGameFormFlags(TESForm*, unsigned short, bool);
+extern BSFixedString* BSFixedString_ctor_char(BSFixedString*, const char*);
+extern void BSFixedString_dtor(BSFixedString*);
+extern void ProcessLists_AddTempEffect(ProcessLists*, BSTempEffect*);
+class BSUtilities {
+public:
+    static NiAVObject* GetObjectByName(NiAVObject*, const BSFixedString&, bool, bool);
+};
+template<class T, class Argument> class IHandlerFunctor {
+public:
+    virtual ~IHandlerFunctor();
+protected:
+    virtual bool executeHandler(T&, const Argument&) = 0;
+    unsigned int refCount;
+};
+class FlightCrashLandStartHandler : public IHandlerFunctor<Actor, BSFixedString> {
+protected:
+    virtual bool executeHandler(Actor&, const BSFixedString&);
+};
+
+// src: PC_PDB_2019 0x140f6c690
+bool FlightCrashLandStartHandler::executeHandler(Actor& arActor, const BSFixedString&) {
+    BSTSmartPointer<BSPathingRequest> sprequest;
+    Actor_GetCurrentPathingRequest(&arActor, sprequest);
+    if (sprequest.ptr && sprequest.ptr->GetType() == PathingRequestFlyLand_GetClassType()) {
+        PathingRequestFlyLand* request = static_cast<PathingRequestFlyLand*>(sprequest.ptr);
+        arActor.SetLocationOnReference(request->GroundLocation);
+        arActor.SetAngleOnReference(NiPoint3(0, 0, request->Goal.GetZAngle()));
+        const RefHandle landing = request->hLandingRef;
+        NiPointer<TESObjectREFR> splandingRef;
+        RefrHandles::GetSmartPointer(landing, splandingRef);
+        if (splandingRef.m_pObject && TESObjectREFR_IsDragonCrashMarker(splandingRef.m_pObject))
+            TESForm_SetInGameFormFlags(splandingRef.m_pObject, 0x10, true);
+    }
+    BSTerrainEffect* effect = new BSTerrainEffect;
+    unsigned group = arActor.GetCollisionFilter().GetGroup();
+    const char* fileName = sDragonCrashEffectModel_uValue_str;
+    if (effect->SetupTerrainEffect(fileName, arActor.GetHandle(), group)) {
+        NiPointer<NiAVObject> node;
+        NiAVObject* model = effect->spModel.m_pObject;
+        if (model) {
+            BSFixedString name;
+            node = BSUtilities::GetObjectByName(model, *BSFixedString_ctor_char(&name, "dragonMoveBone"), true, true);
+            BSFixedString_dtor(&name);
+            if (node.m_pObject) effect->SetFollowNode(node.m_pObject);
+        }
+        ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, effect);
+    } else {
+        delete effect;
+    }
+    return true;
+}
+}   // namespace ns_FlightCrashLandStartHandler_executeHandler
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140f6d030
 namespace ns_ActionActivateDoneHandler_executeHandler {
@@ -1243,8 +1509,8 @@ namespace ns_MotionDrivenHandler_executeHandler {
 
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -1370,8 +1636,8 @@ bool MotionDrivenHandler::executeHandler(Actor& arActor, const BSFixedString&)
 namespace ns_AnimationDrivenHandler_executeHandler {
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -1498,8 +1764,8 @@ bool AnimationDrivenHandler::executeHandler(Actor& arActor, const BSFixedString&
 namespace ns_AllowRotationHandler_executeHandler {
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -2473,8 +2739,8 @@ public:
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern PlayerCharacter* pPlayer_2;
 extern TESForm* StimpakObject_pForm;
-extern PipboyManager* BSTSingletonSDMBase_pinstanceS_76;
-extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_71;
+extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
+extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 
 bool IsTrackedFormActiveForOwner(void* pOwner);
 
@@ -2494,15 +2760,15 @@ bool UseStimpakHandler::executeHandler(Actor& arActor, const BSFixedString&)
     }
 
     if (IsTrackedFormActiveForOwner(&arActor)) {
-        if (&arActor != TESObjectREFR_pPlayerRefr || BSTSingletonSDMBase_pinstanceS_76->pCurrentItem != StimpakObject_pForm) {
+        if (&arActor != TESObjectREFR_pPlayerRefr || BSTSingletonSDMBase_pinstanceS_PipboyManager->pCurrentItem != StimpakObject_pForm) {
             BGSObjectInstance kInstance(StimpakObject_pForm, nullptr);
-            BSTSingletonSDMBase_pinstanceS_71->EquipObject(&arActor, kInstance, 0, 1, nullptr,
+            BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(&arActor, kInstance, 0, 1, nullptr,
                 false, true, true, false, false);
         }
     }
 
     if (&arActor == TESObjectREFR_pPlayerRefr)
-        BSTSingletonSDMBase_pinstanceS_76->pCurrentItem = nullptr;
+        BSTSingletonSDMBase_pinstanceS_PipboyManager->pCurrentItem = nullptr;
 
     return true;
 }
@@ -2606,8 +2872,1126 @@ bool WeaponAttachHandler::executeHandler(Actor& arActor, const BSFixedString& ar
 }
 }   // namespace ns_WeaponAttachHandler_executeHandler
 
+// @f4 0x140f70350
+namespace ns_FurnitureExitHelper {
+// Only the members this function needs. Base lists and offsets are from the PC_PDB_2019 layouts
+// (Actor) and the TESObjectREFR base list seen in the vtable symbols. Names marked "guess" are reasoned.
+
+class BGSKeyword;
+class TBO_InstanceData;
+class HandleManager;
+class TESForm;
+class BGSLocation;
+struct BSTSmartPointerIntrusiveRefCount;
+
+template <int INDEX_BITS, int AGE_BITS>
+class BSUntypedPointerHandle
+{
+public:
+    enum
+    {
+        INDEX_MASK = (1u << INDEX_BITS) - 1,
+        AGE_MASK = ((1u << AGE_BITS) - 1) << INDEX_BITS,
+        IN_USE_BIT = 1u << (INDEX_BITS + AGE_BITS)
+    };
+
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& rhs) : uiHandle(rhs.uiHandle) {}
+    bool operator==(const BSUntypedPointerHandle& rhs) const { return uiHandle == rhs.uiHandle; }
+
+    uint32_t uiHandle;   // name is a guess
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Handle
+{
+public:
+    BSPointerHandle(const Handle& aRhs) : Handle(aRhs) {}
+};
+
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    long uiRefCount;   // +08
+};
+
+// The low 10 bits of the count are references, the rest are handle data.
+class BSHandleRefObject : public NiRefObject
+{
+public:
+    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0)
+            DeleteThis();
+    }
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer(T* apObject = 0) : m_pObject(apObject)
+    {
+        if (m_pObject)
+            m_pObject->IncRefCount();
+    }
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    NiPointer& operator=(T* const& apObject)
+    {
+        if (m_pObject != apObject)
+        {
+            T* pOld = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
+            m_pObject = apObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+    T* operator->() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// One slot of the global reference handle table (names are guesses).
+struct HandleEntry
+{
+    uint32_t uiBits;             // +0x00 age bits and the in-use bit, as in a handle
+    BSHandleRefObject* pObject;  // +0x08
+};
+
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];  // the handle table of HandleManager
+
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    // Inline in the engine header; the game keeps an out-of-line copy of it per type.
+    static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
+    {
+        typedef BSUntypedPointerHandle<21, 5> Handle;
+        uint32_t uiHandle = ahHandle.uiHandle;
+        if (uiHandle)
+        {
+            uint32_t uiIndex = uiHandle & Handle::INDEX_MASK;
+            uint32_t uiAge = uiHandle & Handle::AGE_MASK;
+            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
+            aspObject = static_cast<T*>(rEntry.pObject);
+            // The handle index is kept in the upper bits of the object's reference count.
+            if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
+                || (static_cast<uint32_t>(aspObject->uiRefCount) >> 11) != uiIndex)
+                aspObject = 0;
+        }
+        else
+        {
+            aspObject = 0;
+        }
+        return aspObject != 0;
+    }
+};
+
+template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer() : pPtr(0) {}
+    ~BSTSmartPointer()
+    {
+        T* object = pPtr;
+        if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
+            delete object;
+    }
+    T* operator->() const { return pPtr; }
+
+    T* pPtr;
+};
+
+class TESObjectREFR;
+
+class SyncQueueObj
+{
+public:
+    virtual ~SyncQueueObj();
+
+    volatile long uiRefCount;   // +08
+};
+
+class RefrInteraction : public SyncQueueObj
+{
+public:
+    static void EndInteractionFinalize(TESObjectREFR& arRef);
+
+    uint32_t uiUnknown10;                       // +10 meaning unknown
+    BSPointerHandle<TESObjectREFR> hTargetRef;  // +14 guess: the reference being interacted with
+};
+
+class TESForm
+{
+public:
+    virtual ~TESForm();
+
+    void* SourceFiles;  // +08 a TESFileContainer, not used here
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
+};
+
+class __declspec(align(16)) NiPoint3A : public NiPoint3
+{
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+};
+
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();
+};
+
+template <class Event>
+class BSTEventSource
+{
+public:
+    BSSpinLock mLock;                                                                // +00
+    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pSinksA;                   // +08
+    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pPendingRegistersA;        // +20
+    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pPendingUnregistersA;      // +38
+    unsigned char cNotifying;                                                        // +50
+};
+
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();
+};
+
+class IKeywordFormBase
+{
+public:
+    virtual ~IKeywordFormBase();
+    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apInstanceData) const;
+};
+
+class ActorValueOwner
+{
+public:
+    virtual ~ActorValueOwner();
+};
+
+class BSActiveGraphIfInactiveEvent;
+class BSAnimationGraphEvent;
+namespace BGSInventoryListEvent { class Event; }
+namespace ActorValueEvents { class ActorValueChangedEvent; }
+class TESObjectCELL;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
+class TESBoundObject;
+
+struct OBJ_REFR
+{
+    NiPoint3A Angle;                    // +00 guess
+    NiPoint3A Location;                 // +10 guess
+    TESBoundObject* pObjectReference;   // +20 guess
+};
+
+class TESObjectREFR : public TESForm,
+                      public BSHandleRefObject,
+                      public BSTEventSink<BSActiveGraphIfInactiveEvent>,
+                      public BSTEventSink<BSAnimationGraphEvent>,
+                      public BSTEventSink<BGSInventoryListEvent::Event>,
+                      public IAnimationGraphManagerHolder,
+                      public IKeywordFormBase,
+                      public ActorValueOwner,
+                      public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
+{
+public:
+    bool GetInteraction(BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>& aspInteraction) const;
+
+    TESObjectCELL* pParentCell;                                                    // +B8
+    OBJ_REFR data;                                                                 // +C0
+    LOADED_REF_DATA* pLoadedData;                                                  // +F0
+    BGSInventoryList* pInventoryList;                                              // +F8
+    BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;  // +100
+    unsigned short usRefScale;                                                     // +108
+    unsigned char eModelState;                                                     // +10A
+    bool bPredestroyed;                                                            // +10B
+};
+
+class MagicTarget
+{
+public:
+    virtual ~MagicTarget();
+
+    void* pUnknown08;          // +08 meaning unknown
+    unsigned char ucUnknown10;  // +10 meaning unknown
+};
+
+class ActorState
+{
+public:
+    virtual ~ActorState();
+
+    unsigned int uiUnknown08;  // +08 meaning unknown
+    unsigned int uiUnknown0C;  // +0C meaning unknown
+};
+
+class BSMovementDataChangedEvent;
+class BSTransformDeltaEvent;
+class BSSubGraphActivationUpdate;
+class bhkCharacterMoveFinishEvent;
+class bhkNonSupportContactEvent;
+class bhkCharacterStateChangeEvent;
+class MovementMessageUpdateRequestImmediate;
+namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
+class ActorCPMEvent;
+
+class IPostAnimationChannelUpdateFunctor
+{
+public:
+    virtual ~IPostAnimationChannelUpdateFunctor();
+};
+
+template <class T, class Owner>
+class NiTFlags
+{
+public:
+    T uiFlags;   // name is a guess
+};
+
+class AIProcess;
+class ActorMover;
+
+class Actor : public TESObjectREFR,
+              public MagicTarget,
+              public ActorState,
+              public BSTEventSink<BSMovementDataChangedEvent>,
+              public BSTEventSink<BSTransformDeltaEvent>,
+              public BSTEventSink<BSSubGraphActivationUpdate>,
+              public BSTEventSink<bhkCharacterMoveFinishEvent>,
+              public BSTEventSink<bhkNonSupportContactEvent>,
+              public BSTEventSink<bhkCharacterStateChangeEvent>,
+              public IPostAnimationChannelUpdateFunctor,
+              public BSTEventSource<MovementMessageUpdateRequestImmediate>,
+              public BSTEventSource<PerkValueEvents::PerkValueChangedEvent>,
+              public BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent>,
+              public BSTEventSource<ActorCPMEvent>
+{
+public:
+    NiTFlags<unsigned int, Actor> m_uFlags;  // +2D0
+    float fUpdateTargetTimer;                // +2D4
+    NiPoint3 EditorLocCoord;                 // +2D8
+    NiPoint3 EditorLocRot;                   // +2E4
+    TESForm* pEditorLocForm;                 // +2F0
+    BGSLocation* pEditorLocation;            // +2F8
+    AIProcess* pCurrentProcess;              // +300
+};
+
+class AIProcess
+{
+public:
+    BSPointerHandle<TESObjectREFR> GetOccupiedFurniture() const;   // AIProcess::GetOccupiedFurniture
+};
+
+namespace PowerArmor
+{
+    void FinalizePowerArmorExit(Actor& arActor);
+}
+
+BGSKeyword* PowerArmor_GetFurnitureKeyword();   // PowerArmor::GetPipboyLightOverrideKeyword
+
+extern const BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;   // the invalid reference handle
+
+namespace
+{
+// src: PC_PDB_2019 0x140f70350
+void FurnitureExitHelper(Actor& arActor)
+{
+    BSPointerHandle<TESObjectREFR> hInteractionRef(BSUntypedPointerHandle_21_5_hNull);
+    BSTSmartPointer<RefrInteraction> spint;
+    if (arActor.GetInteraction(spint))
+        hInteractionRef = spint->hTargetRef;
+
+    if (arActor.pCurrentProcess && arActor.pCurrentProcess->GetOccupiedFurniture() == hInteractionRef)
+        RefrInteraction::EndInteractionFinalize(arActor);
+
+    BSPointerHandle<TESObjectREFR> hFurniture =
+        arActor.pCurrentProcess ? arActor.pCurrentProcess->GetOccupiedFurniture() : BSUntypedPointerHandle_21_5_hNull;
+    NiPointer<TESObjectREFR> spoccupiedFurniture;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hFurniture, spoccupiedFurniture);
+    if (spoccupiedFurniture && spoccupiedFurniture->HasKeyword(PowerArmor_GetFurnitureKeyword(), 0))
+        PowerArmor::FinalizePowerArmorExit(arActor);
+}
+}
+}   // namespace ns_FurnitureExitHelper
+
+// @f4 0x140f707e0
+namespace ns_GetControlFromActor {
+class IMovementMotionDrivenControl;
+struct BSTSmartPointerIntrusiveRefCount;
+extern char IMovementMotionDrivenControl_TypeString;
+
+class MovementControllerNPC
+{
+public:
+    virtual ~MovementControllerNPC();
+    volatile long uiRefCount;       // 0x08
+    virtual void* Slot1();
+    virtual void* Slot2();
+    virtual IMovementMotionDrivenControl* QueryInterface(const void* aId);
+};
+
+template <class T, class Policy>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer(const BSTSmartPointer& aOther) : pPtr(aOther.pPtr)
+    {
+        if (aOther.pPtr)
+            _InterlockedIncrement(&aOther.pPtr->uiRefCount);
+    }
+    ~BSTSmartPointer()
+    {
+        if (pPtr && _InterlockedDecrement(&pPtr->uiRefCount) == 0)
+            delete pPtr;
+    }
+    T* pPtr;
+};
+
+class Actor
+{
+public:
+    const BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount>& QMovementControllerNPC() const;
+};
+
+namespace
+{
+// src: PC_PDB_2019 0x140f707e0
+IMovementMotionDrivenControl* GetControlFromActor(const Actor& arActor)
+{
+    BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount> spController(arActor.QMovementControllerNPC());
+    if (spController.pPtr)
+        return spController.pPtr->QueryInterface(&IMovementMotionDrivenControl_TypeString);
+    return 0;
+}
+}
+}   // namespace ns_GetControlFromActor
+
+// @f4 0x140f70850
+namespace ns_GetUpStartImpl {
+// src: PC_PDB_2019 0x140f70850
+
+class BSFixedString;
+class NiAVObject;
+class bhkNPCollisionObject;
+
+extern const BSFixedString FixedStrings_strGetUpType;   // "iGetUpType"
+extern const BSFixedString FixedStrings_strSyncJumpState;   // graph bool cleared when the controller has a support body
+extern const hkVector4f g_vectorfConstants_2_m128_f32_0;      // zero angular velocity
+extern float bhkCharacterController_fCalculatePitchTimeOut;
+
+class hknpBSWorld
+{
+public:
+    void markForWrite();   // markForWrite
+    void hknpBSWorld_markForRead();   // markForRead
+    void unmarkForWrite();   // unmarkForWrite
+    void unmarkForRead();   // unmarkForRead
+};
+
+class bhkWorld
+{
+public:
+    hkUint8 pad00[0x60];
+    hknpBSWorld* pWorld;   // 60
+};
+
+extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
+
+class bhkAutoWorldMark
+{
+public:
+    enum MarkType
+    {
+        kRead = 0,
+        kWrite = 1,
+        kNone = 2
+    };
+
+    void Mark()
+    {
+        if (eMark == kRead)
+            pWorld->hknpBSWorld_markForRead();
+        else
+            pWorld->markForWrite();
+    }
+
+    bhkAutoWorldMark(bhkWorld* apWorld, MarkType aeMark) : eMark(aeMark)
+    {
+        if (!bhkAutoWorldMark_UseEmptyMarks)
+        {
+            if (apWorld)
+            {
+                pWorld = apWorld->pWorld;
+                if (pWorld)
+                    Mark();
+            }
+            else
+                pWorld = 0;
+        }
+        else
+        {
+            pWorld = 0;
+            eMark = kNone;
+        }
+    }
+
+    ~bhkAutoWorldMark()
+    {
+        if (pWorld)
+        {
+            if (eMark == kRead)
+                pWorld->unmarkForRead();
+            else
+                pWorld->unmarkForWrite();
+        }
+    }
+
+    hknpBSWorld* pWorld;
+    MarkType eMark;
+};
+
+class TESObjectCELL
+{
+public:
+    bhkWorld* GetHavokWorld();
+};
+
+class __declspec(align(16)) NiPoint3A : public NiPoint3
+{
+public:
+    float fPad;
+};
+
+struct hknpCharacterState
+{
+    enum hknpCharacterStateType
+    {
+        HKNP_CHARACTER_ON_GROUND = 0,
+        HKNP_CHARACTER_JUMPING,
+        HKNP_CHARACTER_IN_AIR,
+        HKNP_CHARACTER_CLIMBING,
+        HKNP_CHARACTER_FLYING,
+        HKNP_CHARACTER_SWIMMING,
+        HKNP_CHARACTER_USER_STATE_0
+    };
+};
+
+class bhkCharacterController
+{
+public:
+    void ApplyRotation(const hkQuaternionf& arRotation, bool abImmediate);
+    void SetPosition(const NiPoint3A& arPosition);
+    bool bhkNPCollisionObject_SetAngularVelocity(const hkVector4f& arVelocity);   // SetAngularVelocity
+    bhkNPCollisionObject* GetSupportBody() const;
+    void SetTrueState(hknpCharacterState::hknpCharacterStateType aeState);
+
+    hkUint8 pad000[0x304];
+    hknpCharacterState::hknpCharacterStateType eWantState;   // 304
+    hkUint8 pad308[0x314 - 0x308];
+    float fFallStartHeight;                                  // 314
+    hkUint8 pad318[0x334 - 0x318];
+    hkUint32 uiFlags334;                                     // 334
+    hkUint32 uiFlags338;                                     // 338
+};
+
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();
+    virtual void VirtualSlot1();
+    virtual void VirtualSlot2();
+    virtual void VirtualSlot3();
+    virtual void VirtualSlot4();
+    virtual void VirtualSlot5();
+    virtual void VirtualSlot6();
+    virtual void VirtualSlot7();
+    virtual void VirtualSlot8();
+    virtual void VirtualSlot9();
+    virtual void VirtualSlot10();
+    virtual void VirtualSlot11();
+    virtual void VirtualSlot12();
+    virtual void VirtualSlot13();
+    virtual void VirtualSlot14();
+    virtual void VirtualSlot15();
+    virtual void VirtualSlot16();
+    virtual void VirtualSlot17();
+    virtual void VirtualSlot18();
+    virtual void VirtualSlot19();
+    virtual bool GetGraphVariableImpl(const BSFixedString& arVariable, int& arValue) const;   // +0xa0
+
+    bool SetGraphVariable(const BSFixedString& arVariable, bool abValue);   // SetGraphVariable
+
+    void* pad08;
+};
+
+class TESRace
+{
+public:
+    bool GetSwims() const { return (uiFlags >> 2) & 1; }
+
+    hkUint8 pad000[0x1d8];
+    hkUint32 uiFlags;   // 1D8
+};
+
+class ActorState
+{
+public:
+    virtual ~ActorState();
+
+    hkUint32 moveMode : 14;
+    hkUint32 flyState : 3;
+    hkUint32 lifeState : 4;
+    hkUint32 knockState : 4;
+    hkUint32 meleeAttackState : 3;
+    hkUint32 talkingToPlayer : 1;
+    hkUint32 forceRun : 1;
+    hkUint32 forceSneak : 1;
+    hkUint32 headTracking : 1;
+    hkUint32 reanimating : 1;
+    hkUint32 rest : 31;
+};
+
+class TESObjectREFR
+{
+public:
+    hkUint8 pad000[0x48];
+    IAnimationGraphManagerHolder kGraphHolder;   // 48
+    hkUint8 pad058[0xb8 - 0x58];
+    TESObjectCELL* pParentCell;                  // B8
+    NiPoint3A kAngle;                            // C0
+    NiPoint3A kLocation;                         // D0
+    hkUint8 pad0e0[0x110 - 0xe0];
+};
+
+class Actor : public TESObjectREFR
+{
+public:
+    bhkCharacterController* GetCharController() const;
+
+    hkUint8 pad110[0x128 - 0x110];
+    ActorState kState;                           // 128
+    hkUint8 pad138[0x418 - 0x138];
+    TESRace* pRace;                              // 418
+    hkUint8 pad420[0x490 - 0x420];
+};
+
+namespace PowerArmor
+{
+    bool QActorInPowerArmor(const Actor& arActor);
+}
+
+namespace TESObjectREFR_Events
+{
+    void SendOnPlayerSwimming();
+}
+
+class TaskQueueInterface
+{
+public:
+    void QueueActorSetWorldCharController(Actor* __restrict apActor, bhkWorld* apWorld);
+};
+
+extern Actor* TESObjectREFR_pPlayerRefr;                 // PlayerCharacter singleton
+extern TaskQueueInterface* TaskQueueInterface_pInstance;    // TaskQueueInterface singleton
+
+namespace
+{
+bool GetUpStartImpl(Actor& arActor)
+{
+    int igetupType;
+    arActor.kGraphHolder.GetGraphVariableImpl(FixedStrings_strGetUpType, igetupType);
+    bhkWorld* pWorld = arActor.pParentCell ? arActor.pParentCell->GetHavokWorld() : 0;
+    bhkCharacterController* pController = arActor.GetCharController();
+    if (pController)
+    {
+        pController->uiFlags334 = 0;
+        pController->uiFlags338 = 0;
+
+        float fAngle = -arActor.kAngle.z;
+        float fHalfAngle = fAngle * 0.5f;
+        float fSin = sinf(fHalfAngle);
+        float fCos = cosf(fHalfAngle);
+        float afQuat[4] = { 0.0f, 0.0f, fSin, fCos };
+        hkQuaternionf rot;
+        rot.m_vec.m_quad.m128_f32[0] = afQuat[0];
+        rot.m_vec.m_quad.m128_f32[1] = afQuat[1];
+        rot.m_vec.m_quad.m128_f32[2] = afQuat[2];
+        rot.m_vec.m_quad.m128_f32[3] = afQuat[3];
+        pController->ApplyRotation(rot, true);
+        pController->SetPosition(arActor.kLocation);
+
+        hknpCharacterState::hknpCharacterStateType eState = hknpCharacterState::HKNP_CHARACTER_IN_AIR;
+        if (pWorld)
+        {
+            bhkAutoWorldMark mark(pWorld, bhkAutoWorldMark::kWrite);
+            pController->bhkNPCollisionObject_SetAngularVelocity(g_vectorfConstants_2_m128_f32_0);
+            if (pController->GetSupportBody())
+                arActor.kGraphHolder.SetGraphVariable(FixedStrings_strSyncJumpState, false);
+        }
+        pController->fFallStartHeight = bhkCharacterController_fCalculatePitchTimeOut;
+        if (!PowerArmor::QActorInPowerArmor(arActor))
+        {
+            if (arActor.pRace && arActor.pRace->GetSwims())
+            {
+                eState = hknpCharacterState::HKNP_CHARACTER_USER_STATE_0;
+                pController->SetTrueState(eState);
+            }
+            else if (igetupType == 2)
+            {
+                if (&arActor == TESObjectREFR_pPlayerRefr)
+                    TESObjectREFR_Events::SendOnPlayerSwimming();
+                eState = hknpCharacterState::HKNP_CHARACTER_SWIMMING;
+            }
+        }
+        pController->eWantState = eState;
+        TaskQueueInterface_pInstance->QueueActorSetWorldCharController(&arActor, pWorld);
+    }
+
+    switch (igetupType)
+    {
+    case 0:
+        arActor.kState.reanimating = 1;
+        break;
+    case 1:
+        arActor.kState.knockState = 6;
+        break;
+    case 2:
+        arActor.kState.knockState = 6;
+        break;
+    }
+    return true;
+}
+}
+}   // namespace ns_GetUpStartImpl
+
+// @f4 0x140f70c00
+namespace ns_HandleSightedStageChangeEvent {
+class HandleManager;
+class TESObjectWEAP;
+class TESObjectCELL;
+class ExtraDataList;
+
+// src: PC_PDB_2019 (BSStringPool::Entry)
+namespace BSStringPool
+{
+    class Entry;
+}
+
+// src: PC_PDB_2019 (BSFixedString: the pool entry of the string; two strings are equal when they share it)
+class BSFixedString
+{
+public:
+    bool operator==(const BSFixedString& arOther) const { return pData == arOther.pData; }
+
+    BSStringPool::Entry* pData; // 00
+};
+
+// src: PC_PDB_2019 (BSAnimationGraphEventUtils)
+namespace BSAnimationGraphEventUtils
+{
+    // src: PC_PDB_2019 0x14161b6b0
+    const BSFixedString& QStateEnterPayload();
+    // src: PC_PDB_2019 0x14161b710
+    const BSFixedString& QStateExitPayload();
+}
+
+// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
+template <int IndexBits, int AgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    uint32_t m_handle;
+};
+
+// src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle
+{
+public:
+    Handle m_handle;
+};
+
+// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
+// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
+    }
+
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
+    uint32_t QHandleIndex() const { return (uint32_t)m_uiRefCount >> 11; }
+
+    long m_uiRefCount;          // 08
+};
+
+class BSPointerHandleManagerEntry
+{
+public:
+    uint32_t m_handle;              // 00
+    BSHandleRefObject* m_pObject;   // 08
+};
+
+extern BSPointerHandleManagerEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+// src: PC_PDB_2019 (TESForm; 0x20 bytes)
+// src: modding-community layout (the members; 4a virtual functions, none of them used here, each carries its
+// slot number)
+class TESForm
+{
+public:
+    virtual ~TESForm();                     // 00
+    virtual void Virtual01(); virtual void Virtual02(); virtual void Virtual03(); virtual void Virtual04();
+    virtual void Virtual05(); virtual void Virtual06(); virtual void Virtual07(); virtual void Virtual08();
+    virtual void Virtual09(); virtual void Virtual0a(); virtual void Virtual0b(); virtual void Virtual0c();
+    virtual void Virtual0d(); virtual void Virtual0e(); virtual void Virtual0f(); virtual void Virtual10();
+    virtual void Virtual11(); virtual void Virtual12(); virtual void Virtual13(); virtual void Virtual14();
+    virtual void Virtual15(); virtual void Virtual16(); virtual void Virtual17(); virtual void Virtual18();
+    virtual void Virtual19(); virtual void Virtual1a(); virtual void Virtual1b(); virtual void Virtual1c();
+    virtual void Virtual1d(); virtual void Virtual1e(); virtual void Virtual1f(); virtual void Virtual20();
+    virtual void Virtual21(); virtual void Virtual22(); virtual void Virtual23(); virtual void Virtual24();
+    virtual void Virtual25(); virtual void Virtual26(); virtual void Virtual27(); virtual void Virtual28();
+    virtual void Virtual29(); virtual void Virtual2a(); virtual void Virtual2b(); virtual void Virtual2c();
+    virtual void Virtual2d(); virtual void Virtual2e(); virtual void Virtual2f(); virtual void Virtual30();
+    virtual void Virtual31(); virtual void Virtual32(); virtual void Virtual33(); virtual void Virtual34();
+    virtual void Virtual35(); virtual void Virtual36(); virtual void Virtual37(); virtual void Virtual38();
+    virtual void Virtual39(); virtual void Virtual3a(); virtual void Virtual3b(); virtual void Virtual3c();
+    virtual void Virtual3d(); virtual void Virtual3e(); virtual void Virtual3f(); virtual void Virtual40();
+    virtual void Virtual41(); virtual void Virtual42(); virtual void Virtual43(); virtual void Virtual44();
+    virtual void Virtual45(); virtual void Virtual46(); virtual void Virtual47(); virtual void Virtual48();
+    virtual void Virtual49();
+
+    void* sourceFiles;          // 08  container of the files that define or change the form
+    uint32_t formFlags;         // 10
+    uint32_t formID;            // 14
+    uint16_t inGameFormFlags;   // 18
+    uint8_t formType;           // 1a
+};
+
+// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
+// src: modding-community layout (its own virtual functions start at slot 4a of the primary virtual table; the
+// ones before slot 61 are not used here and carry their slot number)
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    virtual void Virtual4a(); virtual void Virtual4b(); virtual void Virtual4c(); virtual void Virtual4d();
+    virtual void Virtual4e(); virtual void Virtual4f(); virtual void Virtual50(); virtual void Virtual51();
+    virtual void Virtual52(); virtual void Virtual53(); virtual void Virtual54(); virtual void Virtual55();
+    virtual void Virtual56(); virtual void Virtual57(); virtual void Virtual58(); virtual void Virtual59();
+    virtual void Virtual5a(); virtual void Virtual5b(); virtual void Virtual5c(); virtual void Virtual5d();
+    virtual void Virtual5e(); virtual void Virtual5f(); virtual void Virtual60();
+    // src: reasoned name (virtual slot 61, called with false when the player enters the sighted state)
+    virtual void SetActorSightedState(bool abState);
+
+    // src: RTTI (further base sub-objects, each one virtual table pointer)
+    void* activeGraphIfInactiveEventSink;   // 30  BSTEventSink<BSActiveGraphIfInactiveEvent>
+    void* animationGraphEventSink;          // 38  BSTEventSink<BSAnimationGraphEvent>
+    void* inventoryListEventSink;           // 40  BSTEventSink<BGSInventoryListEvent::Event>
+    void* animationGraphManagerHolder;      // 48  IAnimationGraphManagerHolder
+    void* keywordFormBase;                  // 50  IKeywordFormBase
+    void* actorValueOwner;                  // 58  ActorValueOwner
+    // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
+    uint64_t unk60;                         // 60
+    uint64_t unk68;                         // 68
+    uint64_t unk70;                         // 70
+    uint64_t unk78;                         // 78
+    uint64_t unk80;                         // 80
+    uint64_t unk88;                         // 88
+    uint64_t unk90;                         // 90
+    uint64_t unk98;                         // 98
+    uint64_t unka0;                         // a0
+    uint64_t unka8;                         // a8
+    uint64_t unkb0;                         // b0
+    // src: modding-community layout (the parent cell, then a 16-byte rotation and a 16-byte position)
+    TESObjectCELL* parentCell;              // b8
+    uint64_t unkc0;                         // c0
+    uint64_t unkc8;                         // c8
+    uint64_t unkd0;                         // d0
+    uint64_t unkd8;                         // d8
+    // src: PC_PDB_2019 (TESObjectREFR is 0x110 bytes)
+    uint64_t unke0;                         // e0
+    uint64_t unke8;                         // e8
+    uint64_t unkf0;                         // f0
+    uint64_t unkf8;                         // f8
+    // src: PC_PDB_2019 (spExtraList, the reference's extra data)
+    ExtraDataList* spExtraList;             // 100
+    uint64_t unk108;                        // 108
+};
+
+// src: RTTI (MagicTarget: Actor base sub-object at 110, 0x18 bytes)
+class MagicTarget
+{
+public:
+    virtual ~MagicTarget();
+
+    uint64_t unk08;                         // 08
+    uint64_t unk10;                         // 10
+};
+
+// src: RTTI (ActorState, the base sub-object of Actor at 128; its IMovementState base is folded in)
+// src: modding-community layout (0x10 bytes; the virtual functions before slot 25 are not used here and carry
+// their slot number)
+class ActorState
+{
+public:
+    virtual ~ActorState();                  // 00
+    virtual void Unk01(); virtual void Unk02(); virtual void Unk03(); virtual void Unk04();
+    virtual void Unk05(); virtual void Unk06(); virtual void Unk07(); virtual void Unk08();
+    virtual void Unk09(); virtual void Unk0a(); virtual void Unk0b(); virtual void Unk0c();
+    virtual void Unk0d(); virtual void Unk0e(); virtual void Unk0f(); virtual void Unk10();
+    virtual void Unk11(); virtual void Unk12(); virtual void Unk13(); virtual void Unk14();
+    virtual void Unk15(); virtual void Unk16(); virtual void Unk17(); virtual void Unk18();
+    virtual void Unk19(); virtual void Unk1a(); virtual void Unk1b(); virtual void Unk1c();
+    virtual void Unk1d(); virtual void Unk1e(); virtual void Unk1f(); virtual void Unk20();
+    virtual void Unk21(); virtual void Unk22(); virtual void Unk23(); virtual void Unk24();
+    // src: reasoned name (virtual slot 25: turns the sighted state of the actor on or off)
+    virtual void SetSighted(bool abSighted);
+
+    uint32_t uiFlags08;         // 08
+    uint32_t uiFlags0C;         // 0c
+};
+
+// src: PC_PDB_2019 (BGSEquipIndex)
+class BGSEquipIndex
+{
+public:
+    uint32_t uiIndex;           // 00
+};
+
+// src: PC_PDB_2019 (TBO_InstanceData, the counted instance data of an object)
+// src: modding-community layout (a virtual destructor, then the reference count at 08)
+class TBO_InstanceData
+{
+public:
+    virtual ~TBO_InstanceData();
+
+    long uiRefCount;            // 08
+};
+
+// src: PC_PDB_2019 (BGSObjectInstanceT<TESObjectWEAP>: the object, then its counted instance data)
+template <class T>
+class BGSObjectInstanceT
+{
+public:
+    ~BGSObjectInstanceT()
+    {
+        TBO_InstanceData* pData = spInstanceData;
+        if (pData && _InterlockedDecrement(&pData->uiRefCount) == 0)
+            delete pData;
+    }
+
+    T* pObject;                         // 00
+    TBO_InstanceData* spInstanceData;   // 08
+};
+
+// src: RTTI (Actor: TESObjectREFR at 0, MagicTarget at 110, ActorState at 128)
+class Actor : public TESObjectREFR, public MagicTarget, public ActorState
+{
+public:
+    // src: PC_PDB_2019 0x140dffd00
+    BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeapon(BGSEquipIndex aEquipIndex) const;
+};
+
+// src: RTTI (PlayerCharacter: its Actor base is at 0)
+class PlayerCharacter : public Actor
+{
+public:
+    // src: PC_PDB_2019 0x140eb3790
+    BSPointerHandle<Actor> GetAutoAimActorSimple() const;
+};
+
+// src: PC_PDB_2019 (NiPointer<Actor>)
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+
+    NiPointer& operator=(T* apObject)
+    {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
+            m_pObject = apObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor,HandleManager>)
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    // src: PC_PDB_2019 0x140023870
+    static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer)
+    {
+        uint32_t uiHandle = arHandle.m_handle.m_handle;
+        if (uiHandle) {
+            uint32_t uiIndex = uiHandle & 0x1fffff;
+            uint32_t uiAge = uiHandle & 0x3e00000;
+            BSPointerHandleManagerEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
+            arSmartPointer = static_cast<T*>(static_cast<TESObjectREFR*>(entry.m_pObject));
+            if (!(entry.m_handle & 0x4000000) || (entry.m_handle & 0x3e00000) != uiAge ||
+                arSmartPointer->QHandleIndex() != uiIndex) {
+                arSmartPointer = 0;
+            }
+        } else {
+            arSmartPointer = 0;
+        }
+        return arSmartPointer != 0;
+    }
+};
+
+// src: reasoned name (owns the reference a handle lookup added and drops it when it goes out of scope)
+template <class T>
+class BSScopedHandleRef : public NiPointer<T>
+{
+public:
+    explicit BSScopedHandleRef(const NiPointer<T>& arPointer) : NiPointer<T>(arPointer) {}
+    ~BSScopedHandleRef()
+    {
+        this->m_pObject->DecRefCount();
+    }
+
+private:
+    BSScopedHandleRef(const BSScopedHandleRef&);
+    BSScopedHandleRef& operator=(const BSScopedHandleRef&);
+};
+
+// src: reasoned name (looks an actor up by its handle; the pointer holds a reference when the actor was found)
+inline NiPointer<Actor> LookupActorByHandle(const BSPointerHandle<Actor>& handle)
+{
+    NiPointer<Actor> spactor;
+    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, spactor);
+    return spactor;
+}
+
+// src: reasoned name (the index of the iron sights event among the story events)
+extern unsigned int BGSIronSights_uiIndex;
+
+// src: PC_PDB_2019 (BGSIronSights, the story event of an actor sighted through iron sights; 0x10 bytes)
+class BGSIronSights
+{
+public:
+    // src: PC_PDB_2019 0x1407e7f20
+    BGSIronSights(TESObjectREFR* apActor, TESObjectWEAP* apWeapon);
+
+    // src: reasoned name (the index of the iron sights event among the story events)
+    static unsigned int QEventIndex() { return BGSIronSights_uiIndex; }
+
+    uint64_t unk00;             // 00
+    uint64_t unk08;             // 08
+};
+
+// src: reasoned name (the player as a reference)
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
+// src: reasoned name (the player character singleton)
+extern PlayerCharacter* pPlayer_2;
+// src: reasoned name (the equip index of the weapon in the hands)
+extern BGSEquipIndex BGSEquipIndex_DEFAULT;
+
+// src: reasoned name (the iron sights event of an actor sighted through the current weapon of the player)
+inline BGSIronSights MakeIronSights(Actor* apActor)
+{
+    BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+    return BGSIronSights(apActor, weapon.pObject);
+}
+
+// src: PC_PDB_2019 (BGSStoryEventManager)
+class BGSStoryEventManager
+{
+public:
+    // src: reasoned name (hands a story event to the manager under the index of its event type)
+    template <class T>
+    unsigned int AddEvent(const T& arEvent)
+    {
+        return AddEvent(T::QEventIndex(), &arEvent);
+    }
+
+protected:
+    // src: PC_PDB_2019 0x1407ed840
+    unsigned int AddEvent(unsigned int auiEventIndex, const void* apEvent);
+};
+
+// src: PC_PDB_2019 (BSTSingletonImplicit<BGSStoryEventManager>)
+template <class T>
+class BSTSingletonImplicit
+{
+public:
+    // src: PC_PDB_2019 0x14038ad70
+    static T& QInstance();
+};
+
+namespace
+{
+    void HandleSightedStageChangeEvent(Actor& arActor, const BSFixedString& arPayload);
+}
+
+// src: PC_PDB_2019 0x140f70c00
+// Entering the sighted state turns the sighted state of the actor on; when the player does it with an auto-aim
+// target, the story manager is told that the target was sighted through the current weapon of the player.
+// Leaving the state turns it off.
+void HandleSightedStageChangeEvent(Actor& arActor, const BSFixedString& arPayload)
+{
+    if (arPayload == BSAnimationGraphEventUtils::QStateEnterPayload()) {
+        arActor.SetSighted(true);
+        if (&arActor == TESObjectREFR_pPlayerRefr) {
+            arActor.SetActorSightedState(false);
+            NiPointer<Actor> spfound(LookupActorByHandle(pPlayer_2->GetAutoAimActorSimple()));
+            if (spfound) {
+                BSScopedHandleRef<Actor> spactor(spfound);
+                BSTSingletonImplicit<BGSStoryEventManager>::QInstance().AddEvent(MakeIronSights(spactor));
+            }
+        }
+    } else if (arPayload == BSAnimationGraphEventUtils::QStateExitPayload()) {
+        arActor.SetSighted(false);
+    }
+}
+}   // namespace ns_HandleSightedStageChangeEvent
+
 // @f4 0x140f71b00
-namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_GetRagdollPhysicsWorldFunctor {
+namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor {
 struct Element { void* item; };
 
 struct ElementList {
@@ -2625,7 +4009,7 @@ struct Container {
     BSSpinLock lock;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 uint32_t RagdollSystemUtils_GetRagdollPhysicsWorldFunctor_operator_call(void* context, Element* element);
@@ -2644,12 +4028,12 @@ struct AutoLock {
 
 struct TagScope {
     uint32_t previous;
-    TagScope(uint32_t value) { previous = etMemContextS_2; etMemContextS_2 = value; }
-    ~TagScope() { etMemContextS_2 = previous; }
+    TagScope(uint32_t value) { previous = etMemContextS; etMemContextS = value; }
+    ~TagScope() { etMemContextS = previous; }
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_GetRagdollPhysicsWorldFunctor(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor(Container* container, void* context)
 {
     TagScope tag(0x73);
     {
@@ -2659,7 +4043,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_GetRagdoll
             result = RagdollSystemUtils_GetRagdollPhysicsWorldFunctor_operator_call(context, &container->list.begin()[index]);
     }
 }
-}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_GetRagdollPhysicsWorldFunctor
+}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor
 
 // @f4 0x140f71da0
 namespace ns_AIProcess_ForEachEquippedItem_lambda_75e11f0a {
@@ -2722,7 +4106,7 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<EquippedAttackVisitor>
 // @f4 0x140f72180
 namespace ns_CombatEventSource_IsRegistered_CombatMotionStateChangeEvent {
 // CombatEventSource_IsRegistered_CombatMotionStateChangeEvent: under the object's spin lock, looks up the entry for the key in CombatEventT_CombatMotionStateChangeEvent_uiEventID and, when there is
-// one, returns what IsInArray_CombatController_2 says for its value and the argument; false otherwise. The shared BSSpinLock (scoped
+// one, returns what IsInArray_CombatDelegateBase says for its value and the argument; false otherwise. The shared BSSpinLock (scoped
 // lock and unlock after CommonLibF4's BSAutoLock); BSTScatterTable after CommonLibF4; the object, the table and the
 // value are private stand-ins.
 
@@ -2759,12 +4143,12 @@ private:
     BSSpinLock* lock;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);  // CalculateCRC32_32 (src: F4SE 0.6.23 GameUtilities.cpp)
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);  // CalculateCRC32_32 (src: F4SE 0.6.23 GameUtilities.cpp)
 
 inline uint32_t HashKey(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
@@ -2819,7 +4203,7 @@ class Argument;
 
 extern uint32_t CombatEventT_CombatMotionStateChangeEvent_uiEventID;
 
-bool IsInArray_CombatController_2(Value* value, Argument* argument);
+bool IsInArray_CombatDelegateBase(Value* value, Argument* argument);
 
 struct LockedTable
 {
@@ -2837,7 +4221,7 @@ bool LockedTable::CombatEventSource_IsRegistered_CombatMotionStateChangeEvent(Ar
     uint32_t key = CombatEventT_CombatMotionStateChangeEvent_uiEventID;
     Value* value;
     if (table.GetAt(key, value))
-        result = IsInArray_CombatController_2(value, argument);
+        result = IsInArray_CombatDelegateBase(value, argument);
     return result;
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatMotionStateChangeEvent
@@ -2848,11 +4232,11 @@ struct Callback;
 struct CallbackTable;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
-void BSTArray_CopyTo_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384(void* list, void* array);
+void BSTArray_CopyTo_CombatDelegateBase(void* list, void* array);
 bool CombatEventSource_IsRegistered_CombatMotionStateChangeEvent(CallbackTable* table, Callback* callback);
 
 extern uint32_t CombatEventT_CombatMotionStateChangeEvent_uiEventID;
@@ -2976,13 +4360,13 @@ bool CombatEventSource_NotifyInternal_CombatMotionStateChangeEvent(CallbackTable
         uint32_t key = CombatEventT_CombatMotionStateChangeEvent_uiEventID;
         uint32_t stamp = table->stamp;
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
 
         TableLookup found = table->find(key, hash);
         if (found.found) {
             void* list = found.entry->value;
             CallbackArray callbacks;
-            BSTArray_CopyTo_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384(list, &callbacks);
+            BSTArray_CopyTo_CombatDelegateBase(list, &callbacks);
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];

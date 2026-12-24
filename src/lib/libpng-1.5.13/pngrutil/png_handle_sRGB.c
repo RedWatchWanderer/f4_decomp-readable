@@ -36,16 +36,15 @@ struct png_info_def {
 
 typedef char png_warning_parameters[8][32];
 
-extern void png_error_2(png_structp, const char *);
+extern void png_error(png_structp, const char *);
 extern void png_warning(png_structp, const char *);
 extern int png_crc_finish(png_structp, png_uint_32);
-extern void png_read_data_2(png_structp, png_bytep, png_size_t);
+extern void png_read_data(png_structp, png_bytep, png_size_t);
 extern png_uint_32 png_calculate_crc(png_structp, png_const_bytep, png_size_t);
 extern void png_warning_parameter_signed(png_warning_parameters, int, int, png_int_32);
 extern void png_formatted_warning(png_structp, png_warning_parameters, const char *);
 extern void png_set_sRGB_gAMA_and_cHRM(png_structp, png_infop, int);
 
-#define png_error png_error_2
 
 #define PNG_HAVE_IHDR 0x01
 #define PNG_HAVE_PLTE 0x02
@@ -91,7 +90,7 @@ void png_handle_sRGB(png_structp png_ptr, png_infop info_ptr, png_uint_32 length
       return;
    }
 
-   png_read_data_2(png_ptr, buf, 1);
+   png_read_data(png_ptr, buf, 1);
    png_calculate_crc(png_ptr, buf, 1);
 
    if (png_crc_finish(png_ptr, 0))

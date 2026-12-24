@@ -58,7 +58,7 @@ void CombatAIFormulas_CalcActiveCoverRanges(RangeSource* source, void* context, 
 
 // @f4 0x14123cea0
 namespace ns_CombatAIFormulas_CalcCoverBlindFireChance {
-// Computes a value from CombatAIFormulas_CalcDefensiveMultOffset, reshapes it with CombatAIFormulas_Interpolate_float_float_float_float and three settings, and scales it down when
+// Computes a value from CombatAIFormulas_CalcDefensiveMultOffset, reshapes it with CombatAIFormulas_Interpolate_3 and three settings, and scales it down when
 // the linked record's timestamp (+0x328 -> +0x48 -> +0x5c) is more recent than a settings window. Real name unknown.
 
 extern float fCombatCoverBlindFireChanceMin_uValue_str;   // setting
@@ -85,7 +85,7 @@ struct TimedLink
     TimedRecord* record;  // 48
 };
 
-float CombatAIFormulas_Interpolate_float_float_float_float(float value, float a, float b, float c);
+float CombatAIFormulas_Interpolate_3(float value, float a, float b, float c);
 
 struct Scored
 {
@@ -98,7 +98,7 @@ struct Scored
 
 float Scored::CombatAIFormulas_CalcCoverBlindFireChance()
 {
-    float result = CombatAIFormulas_Interpolate_float_float_float_float(CombatAIFormulas_CalcDefensiveMultOffset(), fCombatCoverBlindFireChanceMin_uValue_str, fCombatCoverBlindFireChanceMid_uValue_str, fCombatCoverBlindFireChanceMax_uValue_str);
+    float result = CombatAIFormulas_Interpolate_3(CombatAIFormulas_CalcDefensiveMultOffset(), fCombatCoverBlindFireChanceMin_uValue_str, fCombatCoverBlindFireChanceMid_uValue_str, fCombatCoverBlindFireChanceMax_uValue_str);
     if (link) {
         TimeStamp stamp = link->record->stamp;
         if (AITimer_fTimer - stamp.time < fCombatCoverBlindFireChanceBonusLastAttackedTime_uValue_str)

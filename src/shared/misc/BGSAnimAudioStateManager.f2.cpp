@@ -4,7 +4,7 @@
 #include <math.h>
 
 // @f4 0x14016d240
-namespace ns_lambda_0d39bfce_operator_call {
+namespace ns_BGSAnimAudioStateManager_lambda_0d39bfce_operator_call {
 // src: PC_PDB_2019 0x14016d240
 // Per-entry update functor from BGSAnimAudioStateManager (anonymous lambda in
 // the original source, written as a named functor here).
@@ -261,12 +261,12 @@ extern RefObject* TESObjectREFR_pPlayerRefr;
 
 enum ForEachResult { kStop = 0, kContinue = 1 };
 
-struct lambda_0d39bfce_operator_call {
+struct BGSAnimAudioStateManager_lambda_0d39bfce_operator_call {
     RefObject*& rpRef;
     ForEachResult operator()(void* __formal, AnimAudioEntry* const& arspEntry, bool& arRemoveEntry) const;
 };
 
-ForEachResult lambda_0d39bfce_operator_call::operator()(void*, AnimAudioEntry* const& arspEntry, bool& arRemoveEntry) const
+ForEachResult BGSAnimAudioStateManager_lambda_0d39bfce_operator_call::operator()(void*, AnimAudioEntry* const& arspEntry, bool& arRemoveEntry) const
 {
     if (arspEntry->bActive) {
     bool bHasName = arspEntry->NodeName.QLength() != 0;
@@ -295,4 +295,4 @@ ForEachResult lambda_0d39bfce_operator_call::operator()(void*, AnimAudioEntry* c
     }
     return kContinue;
 }
-}   // namespace ns_lambda_0d39bfce_operator_call
+}   // namespace ns_BGSAnimAudioStateManager_lambda_0d39bfce_operator_call

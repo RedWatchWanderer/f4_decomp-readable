@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <string.h>
 #include <new>
+#include <intrin.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1414813f0
 namespace ns_BSSystemUtility_QInstance {
@@ -191,62 +193,62 @@ int CCallback_GetCallbackSizeBytes()
 }   // namespace ns_CCallback_GetCallbackSizeBytes
 
 // @f4 0x1414815a0
-namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_void {
+namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_BSSystemUtility_Steam {
 // src: RTTI (CCallResult<BSSteamSystemUtility, EncryptedAppTicketResponse_t>); Steamworks SDK layout
-class BSSteamSystemUtility_1414815a0 {
+class LocalBSSteamSystemUtility {
 };
 
-typedef void (BSSteamSystemUtility_1414815a0::*CallResultFunc)(void* result, bool ioFailure);
+typedef void (LocalBSSteamSystemUtility::*CallResultFunc)(void* result, bool ioFailure);
 
 struct CCallResultView {
     void* vtable;                           // 00
     unsigned char callbackFlags;            // 08
     int callback;                           // 0c
     unsigned long long apiCall;             // 10
-    BSSteamSystemUtility_1414815a0* object; // 18
+    LocalBSSteamSystemUtility* object; // 18
     CallResultFunc func;          // 20
 };
 
 // src: RTTI (slot 1 of CCallResult<BSSteamSystemUtility, EncryptedAppTicketResponse_t>; Steamworks CCallResult::Run(void*))
-void CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_void(CCallResultView* call, void* result)
+void CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_BSSystemUtility_Steam(CCallResultView* call, void* result)
 {
     call->apiCall = 0;
     (call->object->*call->func)(result, false);
 }
-}   // namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_void
+}   // namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_BSSystemUtility_Steam
 
 // @f4 0x1414815c0
-namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_void_bool_u_int64 {
+namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_bool {
 // src: RTTI (CCallResult<BSSteamSystemUtility, EncryptedAppTicketResponse_t>); Steamworks SDK layout
-class BSSteamSystemUtility_1414815c0 {
+class LocalBSSteamSystemUtility {
 };
 
-typedef void (BSSteamSystemUtility_1414815c0::*CallResultFunc)(void* result, bool ioFailure);
+typedef void (LocalBSSteamSystemUtility::*CallResultFunc)(void* result, bool ioFailure);
 
 struct CCallResultView {
     void* vtable;                           // 00
     unsigned char callbackFlags;            // 08
     int callback;                           // 0c
     unsigned long long apiCall;             // 10
-    BSSteamSystemUtility_1414815c0* object; // 18
+    LocalBSSteamSystemUtility* object; // 18
     CallResultFunc func;          // 20
 };
 
 // src: RTTI (slot 0 of CCallResult<BSSteamSystemUtility, EncryptedAppTicketResponse_t>; Steamworks CCallResult::Run(void*, bool, SteamAPICall_t))
-void CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_void_bool_u_int64(CCallResultView* call, void* result, bool ioFailure, unsigned long long apiCall)
+void CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_bool(CCallResultView* call, void* result, bool ioFailure, unsigned long long apiCall)
 {
     if (apiCall == call->apiCall) {
         call->apiCall = 0;
         (call->object->*call->func)(result, ioFailure);
     }
 }
-}   // namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_void_bool_u_int64
+}   // namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_bool
 
 // @f4 0x1414815e0
-namespace ns_CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Run_void {
+namespace ns_CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Run_BSSystemUtility_Steam {
 struct Object
 {
-    void CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Run_void();
+    void CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Run_BSSystemUtility_Steam();
 
     uint8_t unk00[0x10];
     void* context; // 0x10
@@ -254,17 +256,17 @@ struct Object
 };
 
 // Calls the callback with the context.
-void Object::CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Run_void()
+void Object::CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Run_BSSystemUtility_Steam()
 {
     callback(context);
 }
-}   // namespace ns_CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Run_void
+}   // namespace ns_CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Run_BSSystemUtility_Steam
 
 // @f4 0x1414815f0
-namespace ns_CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Run_void_bool_u_int64 {
+namespace ns_CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Run_bool {
 struct Object
 {
-    void CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Run_void_bool_u_int64();
+    void CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Run_bool();
 
     uint8_t unk00[0x10];
     void* context; // 0x10
@@ -272,17 +274,17 @@ struct Object
 };
 
 // Calls the callback with the context.
-void Object::CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Run_void_bool_u_int64()
+void Object::CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Run_bool()
 {
     callback(context);
 }
-}   // namespace ns_CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Run_void_bool_u_int64
+}   // namespace ns_CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Run_bool
 
 // @f4 0x141481600
-namespace ns_CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Run_void {
+namespace ns_CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Run_BSSystemUtility_Steam {
 struct Object
 {
-    void CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Run_void();
+    void CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Run_BSSystemUtility_Steam();
 
     uint8_t unk00[0x10];
     void* context; // 0x10
@@ -290,17 +292,17 @@ struct Object
 };
 
 // Calls the callback with the context.
-void Object::CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Run_void()
+void Object::CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Run_BSSystemUtility_Steam()
 {
     callback(context);
 }
-}   // namespace ns_CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Run_void
+}   // namespace ns_CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Run_BSSystemUtility_Steam
 
 // @f4 0x141481610
-namespace ns_CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Run_void_bool_u_int64 {
+namespace ns_CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Run_bool {
 struct Object
 {
-    void CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Run_void_bool_u_int64();
+    void CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Run_bool();
 
     uint8_t unk00[0x10];
     void* context; // 0x10
@@ -308,11 +310,11 @@ struct Object
 };
 
 // Calls the callback with the context.
-void Object::CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Run_void_bool_u_int64()
+void Object::CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Run_bool()
 {
     callback(context);
 }
-}   // namespace ns_CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Run_void_bool_u_int64
+}   // namespace ns_CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Run_bool
 
 // @f4 0x141481620
 namespace ns_CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Unregister {
@@ -335,3 +337,41 @@ void CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Unregister(void* ca
     SteamAPI_UnregisterCallback(callback);
 }
 }   // namespace ns_CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Unregister
+
+// @f4 0x142bfbde0
+namespace ns_atexit_BSSystemUtility_QInstance_stutility {
+extern unsigned char CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_vftable[];
+extern unsigned char CCallback_BSSteamSystemUtility_DlcInstalled_t_0_vftable[];
+extern unsigned char CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_vftable[];
+extern unsigned char stutility[];
+extern unsigned char stutility_OverlayActivatedCallback_m_nCallbackFlags;
+extern unsigned char stutility_DlcInstalledCallback_m_nCallbackFlags;
+extern void* stutility_at_e8;
+extern void* stutility_at_108;
+extern void* stutility_at_130;
+extern void* stutility_UserAuthenticatedCallback_m_hAPICall;
+void BSSystemUtility_dtor(void*);
+extern "C" __declspec(dllimport) void __stdcall SteamAPI_UnregisterCallResult(void*, void*);
+extern "C" __declspec(dllimport) void __stdcall SteamAPI_UnregisterCallback(void*);
+
+void atexit_BSSystemUtility_QInstance_stutility()
+{
+    stutility_at_130 = CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_vftable;
+    if (stutility_UserAuthenticatedCallback_m_hAPICall != 0)
+    {
+        SteamAPI_UnregisterCallResult(&stutility_at_130, stutility_UserAuthenticatedCallback_m_hAPICall);
+        stutility_UserAuthenticatedCallback_m_hAPICall = 0;
+    }
+    stutility_at_108 = CCallback_BSSteamSystemUtility_DlcInstalled_t_0_vftable;
+    if ((stutility_DlcInstalledCallback_m_nCallbackFlags & 1) != 0)
+    {
+        SteamAPI_UnregisterCallback(&stutility_at_108);
+    }
+    stutility_at_e8 = CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_vftable;
+    if ((stutility_OverlayActivatedCallback_m_nCallbackFlags & 1) != 0)
+    {
+        SteamAPI_UnregisterCallback(&stutility_at_e8);
+    }
+    BSSystemUtility_dtor(stutility);
+}
+}   // namespace ns_atexit_BSSystemUtility_QInstance_stutility

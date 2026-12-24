@@ -93,7 +93,7 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QActivatePickRef() const;
 };
 
-extern ViewCasterBase* BSTSingletonSDMBase_pinstanceS_58;
+extern ViewCasterBase* BSTSingletonSDMBase_pinstanceS_ViewCaster;
 
 // src: PDB 1.10.155 (BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::Entry, size 0x10)
 template <class HandleType> class BSPointerHandleManager;
@@ -177,7 +177,7 @@ public:
 protected:
     TESObjectREFR* GetWorkshopPickRef() const
     {
-        NiPointer<TESObjectREFR> spPickRef = ResolvePickRef(BSTSingletonSDMBase_pinstanceS_58->QActivatePickRef());
+        NiPointer<TESObjectREFR> spPickRef = ResolvePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster->QActivatePickRef());
         return spPickRef;
     }
 private:
@@ -223,19 +223,19 @@ void WorkshopMenu::HandleEvent(const ThumbstickEvent* apEvent)
         }
     }
 
-    static TESObjectREFR* pworkshopPickRef_WorkshopMenu;   // pworkshopPickRef
+    static TESObjectREFR* pworkshopPickRef;   // pworkshopPickRef
     static unsigned int S6_WorkshopMenu;
     if ((S6_WorkshopMenu & 1) == 0)
     {
         S6_WorkshopMenu |= 1;
-        pworkshopPickRef_WorkshopMenu = GetWorkshopPickRef();
+        pworkshopPickRef = GetWorkshopPickRef();
     }
 
-    if (pworkshopPickRef_WorkshopMenu == GetWorkshopPickRef())
+    if (pworkshopPickRef == GetWorkshopPickRef())
         return;
 
-    pworkshopPickRef_WorkshopMenu = GetWorkshopPickRef();
+    pworkshopPickRef = GetWorkshopPickRef();
 
-    if (!pworkshopPickRef_WorkshopMenu || pworkshopPickRef_WorkshopMenu->IsActor() || TESObjectREFR::IsAshPile(*pworkshopPickRef_WorkshopMenu))
+    if (!pworkshopPickRef || pworkshopPickRef->IsActor() || TESObjectREFR::IsAshPile(*pworkshopPickRef))
         UpdateButtonText();
 }

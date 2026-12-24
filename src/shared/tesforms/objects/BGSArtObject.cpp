@@ -6,33 +6,33 @@
 #include <type_traits>
 
 // @f4 0x1402e5200
-namespace ns_lambda_3917b636_ctor_BGSArtObject {
+namespace ns_BGSArtObject_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor_BGSArtObject(unsigned int* self, const unsigned int* source)
+unsigned int* BGSArtObject_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_3917b636_ctor_BGSArtObject
+}   // namespace ns_BGSArtObject_lambda_3917b636_ctor
 
 // @f4 0x1402e5210
-namespace ns_lambda_3917b636_operator_call_BGSArtObject {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_BGSArtObject_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_BGSArtObject(const uint32_t& key, void* const& item)
+bool BGSArtObject_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSArtObject
+}   // namespace ns_BGSArtObject_lambda_3917b636_operator_call
 
 // @f4 0x1402e5260
-namespace ns_lambda_4b841932_operator_call_BGSArtObject {
+namespace ns_BGSArtObject_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -40,23 +40,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_BGSArtObject(void* context, ManagedObject* const& object)
+bool BGSArtObject_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSArtObject
+}   // namespace ns_BGSArtObject_lambda_4b841932_operator_call
 
 // @f4 0x1402e52b0
 namespace ns_BGSArtObject_ctor {
@@ -64,22 +64,22 @@ uint64_t TESBoundObject_ctor();
 uint64_t BGSKeywordForm_ctor(uint64_t);
 uint64_t BGSModelMaterialSwap_ctor(uint64_t);
 
-extern unsigned char BGSArtObject_vftable[];
-extern unsigned char BGSArtObject_vftable_2[];
-extern unsigned char BGSArtObject_vftable_3[];
-extern unsigned char BGSArtObject_vftable_4[];
+extern unsigned char BGSArtObject_vftable_TESBoundObject[];
+extern unsigned char BGSArtObject_vftable_BaseFormComponent[];
+extern unsigned char BGSArtObject_vftable_IKeywordFormBase[];
+extern unsigned char BGSArtObject_vftable_BGSModelMaterialSwap[];
 
 uint64_t BGSArtObject_ctor(uint64_t arg1)
 {
     TESBoundObject_ctor();
     BGSKeywordForm_ctor(arg1 + 0x68);
     BGSModelMaterialSwap_ctor(arg1 + 0x88);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSArtObject_vftable);
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSArtObject_vftable_TESBoundObject);
     *reinterpret_cast<uint8_t*>(arg1 + 0x1a) = 0x81;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(BGSArtObject_vftable_2);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(BGSArtObject_vftable_BaseFormComponent);
     *reinterpret_cast<uint32_t*>(arg1 + 0xc8) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x70) = reinterpret_cast<uintptr_t>(BGSArtObject_vftable_3);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x88) = reinterpret_cast<uintptr_t>(BGSArtObject_vftable_4);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x70) = reinterpret_cast<uintptr_t>(BGSArtObject_vftable_IKeywordFormBase);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x88) = reinterpret_cast<uintptr_t>(BGSArtObject_vftable_BGSModelMaterialSwap);
     return arg1;
 }
 }   // namespace ns_BGSArtObject_ctor
@@ -95,10 +95,10 @@ struct Object
 	char pad78[0x10];
 	void** pVtable88;
 };
-extern void* BGSArtObject_vftable[];
-extern void* BGSArtObject_vftable_2[];
-extern void* BGSArtObject_vftable_3[];
-extern void* BGSArtObject_vftable_4[];
+extern void* BGSArtObject_vftable_TESBoundObject[];
+extern void* BGSArtObject_vftable_BaseFormComponent[];
+extern void* BGSArtObject_vftable_IKeywordFormBase[];
+extern void* BGSArtObject_vftable_BGSModelMaterialSwap[];
 void TESForm_ClearData(Object* apThis);
 void BGSModelMaterialSwap_dtor(void* apThis);
 void BGSKeywordForm_dtor(void* apThis);
@@ -106,10 +106,10 @@ void TESBoundObject_dtor(Object* apThis);
 
 void BGSArtObject_dtor(Object* apThis)
 {
-	apThis->pVtable = BGSArtObject_vftable;
-	apThis->pVtable68 = BGSArtObject_vftable_2;
-	apThis->pVtable70 = BGSArtObject_vftable_3;
-	apThis->pVtable88 = BGSArtObject_vftable_4;
+	apThis->pVtable = BGSArtObject_vftable_TESBoundObject;
+	apThis->pVtable68 = BGSArtObject_vftable_BaseFormComponent;
+	apThis->pVtable70 = BGSArtObject_vftable_IKeywordFormBase;
+	apThis->pVtable88 = BGSArtObject_vftable_BGSModelMaterialSwap;
 	TESForm_ClearData(apThis);
 	BGSModelMaterialSwap_dtor(&apThis->pVtable88);
 	BGSKeywordForm_dtor(&apThis->pVtable68);
@@ -198,7 +198,7 @@ struct EntryBase {
 struct EntryBase;
 struct EntryQueue {
     char unknown000[0x18];
-    void BSResource_EntryQueue_Push_BGSDeferredPathHelper(EntryBase* entry);
+    void BSResource_EntryQueue_Push_NiNode(EntryBase* entry);
 };
 
 struct ModelDB {
@@ -227,9 +227,9 @@ struct ArtObject {
 
 struct CloneTask;
 
-extern "C" BSFixedString* BSFixedString_ctor_void(BSFixedString* s);
+extern "C" BSFixedString* BSFixedString_ctor(BSFixedString* s);
 extern "C" void BSFixedString_dtor(BSFixedString* s);
-extern ModelDB* BSTSingletonSDMBase_pinstanceS_4;
+extern ModelDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 extern "C" int TESModelDB_Request(void* model, ModelHandle* handle, CloneTask* file, const ModelArgs* args);
 extern "C" void BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_Add(CloneTask* task, ModelHandle* handle, bool pending, BSFixedString* name);
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryBase* entry);
@@ -252,17 +252,17 @@ void CloneTask::BGSArtObjectCloneTask_DoRequestHandles()
     int result = TESModelDB_Request(model, &handle, this, &args);
     if (result == 6 || result == 0) {
         BSFixedString name;
-        BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_Add(this, &handle, result == 6, BSFixedString_ctor_void(&name));
+        BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_Add(this, &handle, result == 6, BSFixedString_ctor(&name));
         BSFixedString_dtor(&name);
     }
     EntryBase* entry = handle.entry;
     if (entry) {
-        ModelDB* db = BSTSingletonSDMBase_pinstanceS_4;
+        ModelDB* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry)) {
             uint32_t prev = db->queueIndex;
             prev += 511;
             prev = ((prev & 511) ? prev : prev) & 511;
-            db->queues[prev].BSResource_EntryQueue_Push_BGSDeferredPathHelper(entry);
+            db->queues[prev].BSResource_EntryQueue_Push_NiNode(entry);
         }
     }
 }
@@ -270,7 +270,7 @@ void CloneTask::BGSArtObjectCloneTask_DoRequestHandles()
 
 // @f4 0x1402e5970
 namespace ns_BGSArtObjectCloneTask_DoOnCollectionFinished {
-extern "C" void* BSTSingletonSDMBase_pinstanceS_14;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern "C" void BackgroundProcessThread_AddTask(void* self, void* arg);
 
 struct BGSArtObjectCloneTask_DoOnCollectionFinished_Struct {
@@ -297,7 +297,7 @@ extern "C" void BGSArtObjectCloneTask_DoOnCollectionFinished(BGSArtObjectCloneTa
         return;
     if (self->unk34 == 6)
         return;
-    void* global = BSTSingletonSDMBase_pinstanceS_14;
+    void* global = BSTSingletonSDMBase_pinstanceS_ModelLoader;
     void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(global) + 0x1300);
     BackgroundProcessThread_AddTask(obj, self);
 }
@@ -372,7 +372,7 @@ struct BGSArtObject
     void* materialSwap;
 };
 
-extern "C" void BGSModelMaterialSwap_SwapMaterials_BGSModelMaterialSwap(void*, void*, void*, void*, void*);
+extern "C" void BGSModelMaterialSwap_SwapMaterials_BGSMaterialSwap(void*, void*, void*, void*, void*);
 extern "C" void BSFaceGenUtils_ApplyBlendedSkinTintToObject(void*);
 extern void* PlayerChildKeyword_pForm;
 
@@ -402,7 +402,7 @@ bool BGSArtObjectCloneTask::Process() throw()
             _InterlockedIncrement(&clone->refCount);
 
         void* swap = pArtObject ? &pArtObject->materialSwap : 0;
-        BGSModelMaterialSwap_SwapMaterials_BGSModelMaterialSwap(clone, swap, 0, 0, 0);
+        BGSModelMaterialSwap_SwapMaterials_BGSMaterialSwap(clone, swap, 0, 0, 0);
 
         void** faceVtbl = *(void***)((char*)pArtObject + 0x70);
         bool hasFaceGen = ((bool (*)(void*, void*, void*))faceVtbl[1])(
@@ -440,39 +440,39 @@ bool BGSArtObjectCloneTask::Process() throw()
 }   // namespace ns_BGSArtObjectCloneTask_Process
 
 // @f4 0x1402e5b00
-namespace ns_lambda_52f0f12f_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_BGSArtObject_lambda_52f0f12f_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_52f0f12f_operator_call(const uint32_t& key, void* const& item)
+bool BGSArtObject_lambda_52f0f12f_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_52f0f12f_operator_call
+}   // namespace ns_BGSArtObject_lambda_52f0f12f_operator_call
 
 // @f4 0x1402e5b80
-namespace ns_lambda_949c7b0e_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_BGSArtObject_lambda_949c7b0e_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_949c7b0e_operator_call(const uint32_t& key, void* const& item)
+bool BGSArtObject_lambda_949c7b0e_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_949c7b0e_operator_call
+}   // namespace ns_BGSArtObject_lambda_949c7b0e_operator_call
 
 // @f4 0x1402e5bf0
-namespace ns_lambda_9fb19220_operator_call {
+namespace ns_BGSArtObject_lambda_9fb19220_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -480,26 +480,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9fb19220_operator_call(void* context, ManagedObject* const& object)
+bool BGSArtObject_lambda_9fb19220_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_9fb19220_operator_call
+}   // namespace ns_BGSArtObject_lambda_9fb19220_operator_call
 
 // @f4 0x1402e5c40
-namespace ns_lambda_9fb19220_helper_func_cdecl {
+namespace ns_BGSArtObject_lambda_9fb19220_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -507,26 +507,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9fb19220_helper_func_cdecl(ManagedObject* const& object)
+bool BGSArtObject_lambda_9fb19220_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_9fb19220_helper_func_cdecl
+}   // namespace ns_BGSArtObject_lambda_9fb19220_helper_func_cdecl
 
 // @f4 0x1402e5cc0
-namespace ns_lambda_1be21d53_operator_call {
+namespace ns_BGSArtObject_lambda_1be21d53_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -534,26 +534,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_1be21d53_operator_call(void* context, ManagedObject* const& object)
+bool BGSArtObject_lambda_1be21d53_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_1be21d53_operator_call
+}   // namespace ns_BGSArtObject_lambda_1be21d53_operator_call
 
 // @f4 0x1402e5d10
-namespace ns_lambda_1be21d53_helper_func_cdecl {
+namespace ns_BGSArtObject_lambda_1be21d53_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -561,23 +561,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_1be21d53_helper_func_cdecl(ManagedObject* const& object)
+bool BGSArtObject_lambda_1be21d53_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_1be21d53_helper_func_cdecl
+}   // namespace ns_BGSArtObject_lambda_1be21d53_helper_func_cdecl
 
 // @f4 0x1402e5e20
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_52f0f12f {
@@ -613,8 +613,8 @@ struct RescheduleFunctor {
 };
 
 extern "C" {
-extern uint8_t* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apStreamer, ResourceEntry* apEntry, uint32_t auiPriority);
+extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apStreamer, ResourceEntry* apEntry, uint32_t auiPriority);
 }
 
 class BSQueuedResourceCollection {
@@ -640,7 +640,7 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles(const RescheduleFunctor&
             if (state == 0x10000000u || state == 0x20000000u) {
                 ResourceEntry* pResched = HandlesA.Data()[idx].pEntry;
                 if (pResched) {
-                    BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, pResched, aFunctor.uiPriority);
+                    BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, pResched, aFunctor.uiPriority);
                 }
                 pCur = &HandlesA.Data()[idx].uiNext;
                 idx = *pCur;
@@ -769,8 +769,8 @@ struct LoadArguments : CArgs {
 
 struct ModelLoadQueue;
 
-extern "C" ModelResource* BSResource_Streamer_PopMatchingEntry_BGSDeferredPathHelper(void* streamer, const ModelResource* resource, LoadArguments& args);
-extern "C" bool BSResource_EntryDBBase_LoadEntryFromQueue_BGSDeferredPathHelper(ModelLoadQueue* database, ModelResource* resource, const LoadArguments& args,
+extern "C" ModelResource* BSResource_Streamer_PopMatchingEntry_NiNode(void* streamer, const ModelResource* resource, LoadArguments& args);
+extern "C" bool BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(ModelLoadQueue* database, ModelResource* resource, const LoadArguments& args,
                             bool background);
 
 // src: reasoned from the database and streamer calls.
@@ -781,8 +781,8 @@ struct ModelLoadQueue {
         if (ModelResource::IsQueued(state)) {
             {
                 LoadArguments args;
-                if (BSResource_Streamer_PopMatchingEntry_BGSDeferredPathHelper(&streamer, resource, args)) {
-                    BSResource_EntryDBBase_LoadEntryFromQueue_BGSDeferredPathHelper(this, resource, args, false);
+                if (BSResource_Streamer_PopMatchingEntry_NiNode(&streamer, resource, args)) {
+                    BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(this, resource, args, false);
                 }
             }
             return resource->state;
@@ -800,7 +800,7 @@ struct ModelDatabase {
     ModelLoadQueue entryDatabase;
 };
 
-extern "C" ModelDatabase* BSTSingletonSDMBase_pinstanceS_4;
+extern "C" ModelDatabase* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 // src: PC_PDB_2019 0x1402e5f40
 uint32_t BSQueuedResourceCollection::ProcessBusyHandles()
@@ -811,7 +811,7 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles()
             ModelResource* resource = HandlesA.Entries()[index].resource;
             if (resource && resource->IsQueued()) {
                 resource = HandlesA.Entries()[index].resource;
-                ModelDatabase* database = BSTSingletonSDMBase_pinstanceS_4;
+                ModelDatabase* database = BSTSingletonSDMBase_pinstanceS_BSModelDB;
                 database->entryDatabase.LoadIfQueued(resource);
             }
             index = BusyList = HandlesA.Entries()[index].next;
@@ -825,8 +825,8 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles()
 // @f4 0x1402e60c0
 namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_ctor {
 // The texture collection's virtual table and the table stored in its 0x60 slot.
-extern const void* const BSQueuedResourceCollection_vftable_3[];
-extern const void* const BSQueuedResourceCollection_vftable_4[];
+extern const void* const BSQueuedResourceCollection_vftable_BSModelDB_1_QueuedFile[];
+extern const void* const BSQueuedResourceCollection_vftable_BSModelDB_1_IEntryDB[];
 
 struct UnkCollectionEntry
 {
@@ -861,15 +861,15 @@ struct UnkCollection
     uint32_t unkB0;            // 0xB0
 };
 
-void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY_QueuedFile_bool(UnkCollection* object);
+void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(UnkCollection* object);
 void* BSTArrayBase_ctor(uint32_t*);
 
 void* BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_ctor(UnkCollection* object)
 {
-    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY_QueuedFile_bool(object);
+    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(object);
 
-    object->vtable = BSQueuedResourceCollection_vftable_3;
-    object->unk60 = BSQueuedResourceCollection_vftable_4;
+    object->vtable = BSQueuedResourceCollection_vftable_BSModelDB_1_QueuedFile;
+    object->unk60 = BSQueuedResourceCollection_vftable_BSModelDB_1_IEntryDB;
     object->unk88 = 0x80000000;
     BSTArrayBase_ctor((uint32_t*)&object->unkA8);
     object->unkB0 = 0xffffffff;
@@ -879,28 +879,28 @@ void* BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_ctor(Un
 }   // namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_ctor
 
 // @f4 0x1402e6110
-namespace ns_BSTArray_ctor_BGSArtObject {
+namespace ns_BSTArray_ctor_BSModelDB_24 {
 void BSTArrayBase_ctor(void*);
 
-void* BSTArray_ctor_BGSArtObject(void* apArg1)
+void* BSTArray_ctor_BSModelDB_1(void* apArg1)
 {
     *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x20);
     return apArg1;
 }
-}   // namespace ns_BSTArray_ctor_BGSArtObject
+}   // namespace ns_BSTArray_ctor_BSModelDB_24
 
 // @f4 0x1402e6140
-namespace ns_BSTSmallArray_ctor_BGSArtObject {
+namespace ns_BSTSmallArray_ctor_BSModelDB_1 {
 void BSTArrayBase_ctor(void*);
 
-void* BSTSmallArray_ctor_BGSArtObject(void* apArg1)
+void* BSTSmallArray_ctor_BSModelDB_1(void* apArg1)
 {
     *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x20);
     return apArg1;
 }
-}   // namespace ns_BSTSmallArray_ctor_BGSArtObject
+}   // namespace ns_BSTSmallArray_ctor_BSModelDB_1
 
 // @f4 0x1402e6170
 namespace ns_ConcreteFormFactory_BGSArtObject_129_ctor {
@@ -947,7 +947,7 @@ ConcreteFormFactory<BGSArtObject, 129>::ConcreteFormFactory(const char* name)
 }   // namespace ns_ConcreteFormFactory_BGSArtObject_129_ctor
 
 // @f4 0x1402e61e0
-namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BGSArtObject {
+namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_1 {
 struct Object
 {
     uint64_t unknown000;
@@ -955,32 +955,32 @@ struct Object
     uint32_t unknown010;
 };
 
-void BSFixedString_ctor_BSFixedString_2(uint8_t* destination, uint8_t* source);
+void BSFixedString_ctor_3(uint8_t* destination, uint8_t* source);
 
-Object* BSQueuedResourceCollection_HandleEntry_ctor_BGSArtObject(Object* destination, Object* source)
+Object* BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_1(Object* destination, Object* source)
 {
     destination->unknown000 = source->unknown000;
     source->unknown000 = 0;
-    BSFixedString_ctor_BSFixedString_2(destination->unknown008, source->unknown008);
+    BSFixedString_ctor_3(destination->unknown008, source->unknown008);
     destination->unknown010 = source->unknown010;
     source->unknown010 = 0xffffffff;
     return destination;
 }
-}   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BGSArtObject
+}   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_1
 
 // @f4 0x1402e6230
-namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BGSArtObject_2 {
-void BSFixedString_ctor_BSFixedString_2(void* apThis, void* apArg);
+namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_1_NiPointer_NiNode {
+void BSFixedString_ctor_3(void* apThis, void* apArg);
 
-void** BSQueuedResourceCollection_HandleEntry_ctor_BGSArtObject_2(void** apThis, void** apOther, void* apArg)
+void** BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_1_NiPointer_NiNode(void** apThis, void** apOther, void* apArg)
 {
 	apThis[0] = *apOther;
 	*apOther = 0;
-	BSFixedString_ctor_BSFixedString_2(apThis + 1, apArg);
+	BSFixedString_ctor_3(apThis + 1, apArg);
 	*reinterpret_cast<int*>(apThis + 2) = -1;
 	return apThis;
 }
-}   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BGSArtObject_2
+}   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_1_NiPointer_NiNode
 
 // @f4 0x1402e6270
 namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_dtor {
@@ -988,7 +988,7 @@ struct Member60;
 struct ArrayCount;
 struct Member88;
 struct OwnerBase;
-void BSTArray_Clear_BGSArtObject(Member88* member, bool freeBlock) throw();
+void BSTArray_Clear_BSModelDB_1(Member88* member, bool freeBlock) throw();
 void BSTArrayBase_dtor(ArrayCount* count) throw();
 void BSResource_IEntryDB_PostFlushNotify_dtor(Member60* member) throw();
 void QueuedFile_dtor(OwnerBase* base) throw();
@@ -1009,7 +1009,7 @@ struct ArrayCount {
 struct Member88 {
     char unknown000[0x20];
     ArrayCount count;
-    ~Member88() { BSTArray_Clear_BGSArtObject(this, true); }
+    ~Member88() { BSTArray_Clear_BSModelDB_1(this, true); }
 };
 
 // src: reasoned name
@@ -1035,28 +1035,28 @@ Owner::~Owner()
 }   // namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_dtor
 
 // @f4 0x1402e62c0
-namespace ns_BSTArray_dtor_BGSArtObject {
-void BSTArray_Clear_BGSArtObject(void*, unsigned char);
+namespace ns_BSTArray_dtor_BSModelDB_1 {
+void BSTArray_Clear_BSModelDB_1(void*, unsigned char);
 void BSTArrayBase_dtor(void*);
 
-void BSTArray_dtor_BGSArtObject(void* apArg1)
+void BSTArray_dtor_BSModelDB_1(void* apArg1)
 {
-    BSTArray_Clear_BGSArtObject(apArg1, 1);
+    BSTArray_Clear_BSModelDB_1(apArg1, 1);
     BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x20));
 }
-}   // namespace ns_BSTArray_dtor_BGSArtObject
+}   // namespace ns_BSTArray_dtor_BSModelDB_1
 
 // @f4 0x1402e62e0
-namespace ns_BSTSmallArray_dtor_BGSArtObject {
-void BSTArray_Clear_BGSArtObject(void*, unsigned char);
+namespace ns_BSTSmallArray_dtor_BSModelDB_1 {
+void BSTArray_Clear_BSModelDB_1(void*, unsigned char);
 void BSTArrayBase_dtor(void*);
 
-void BSTSmallArray_dtor_BGSArtObject(void* apArg1)
+void BSTSmallArray_dtor_BSModelDB_1(void* apArg1)
 {
-    BSTArray_Clear_BGSArtObject(apArg1, 1);
+    BSTArray_Clear_BSModelDB_1(apArg1, 1);
     BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x20));
 }
-}   // namespace ns_BSTSmallArray_dtor_BGSArtObject
+}   // namespace ns_BSTSmallArray_dtor_BSModelDB_1
 
 // @f4 0x1402e6300
 namespace ns_ConcreteFormFactory_BGSArtObject_129_dtor {
@@ -1103,7 +1103,7 @@ ConcreteFormFactory<BGSArtObject, 129>::~ConcreteFormFactory()
 }   // namespace ns_ConcreteFormFactory_BGSArtObject_129_dtor
 
 // @f4 0x1402e6360
-namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BGSArtObject {
+namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_1 {
 // addr: 0x1402e6360
 // src: PC_PDB_2019 0x1402e6360
 // src: reasoned layout
@@ -1128,10 +1128,10 @@ struct BSFixedString {
     char unknown000[8];
 };
 
-extern ModelDB* BSTSingletonSDMBase_pinstanceS_4;
+extern ModelDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSFixedString_dtor(BSFixedString* str);
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryBase* entry);
-void BSResource_EntryQueue_Push_BGSDeferredPathHelper(EntryQueue* queue, EntryBase* entry);
+void BSResource_EntryQueue_Push_NiNode(EntryQueue* queue, EntryBase* entry);
 
 // Handle entry: resource handle, name, next busy index.
 struct HandleEntry {
@@ -1139,25 +1139,25 @@ struct HandleEntry {
     BSFixedString name;
     uint32_t nextBusy;
 
-    void BSQueuedResourceCollection_HandleEntry_dtor_BGSArtObject();
+    void BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_1();
 };
 
 // Releases the name, then pushes the entry onto the previous release queue when requested.
-void HandleEntry::BSQueuedResourceCollection_HandleEntry_dtor_BGSArtObject()
+void HandleEntry::BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_1()
 {
     BSFixedString_dtor(&name);
     EntryBase* entry = handle;
     if (entry) {
-        ModelDB* db = BSTSingletonSDMBase_pinstanceS_4;
+        ModelDB* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry)) {
             uint32_t prev = db->queueIndex;
             prev += 511;
             prev = ((prev & 511) ? prev : prev) & 511;
-            BSResource_EntryQueue_Push_BGSDeferredPathHelper(&db->queues[prev], entry);
+            BSResource_EntryQueue_Push_NiNode(&db->queues[prev], entry);
         }
     }
 }
-}   // namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BGSArtObject
+}   // namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_1
 
 // @f4 0x1402e63d0
 namespace ns_NiPointer_BGSArtObjectCloneTask_operator_assign {
@@ -1184,7 +1184,7 @@ RefCounted** NiPointer_BGSArtObjectCloneTask_operator_assign(RefCounted** apThis
 }   // namespace ns_NiPointer_BGSArtObjectCloneTask_operator_assign
 
 // @f4 0x1402e6470
-namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BGSArtObject {
+namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSModelDB_1 {
 // src: PC_PDB_2019 0x1402e6470
 // BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::scalar deleting destructor
 
@@ -1193,7 +1193,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* allocator, int* lockState) throw();
 void MemoryManager_Deallocate(void* allocator, void* block, bool aligned) throw();
-void BSTArray_Clear_BGSArtObject(void* state, bool flag) throw();
+void BSTArray_Clear_BSModelDB_1(void* state, bool flag) throw();
 void BSTArrayBase_dtor(void* array) throw();
 void BSResource_IEntryDB_PostFlushNotify_dtor(void* subObject) throw();
 void QueuedFile_dtor(void* object) throw();
@@ -1228,7 +1228,7 @@ struct PostFlushNotify {
 // src: PC_PDB_2019 HandlesA, a one-slot small array of handle entries
 struct HandleArray {
     ~HandleArray() throw() {
-        BSTArray_Clear_BGSArtObject(this, true);
+        BSTArray_Clear_BSModelDB_1(this, true);
         BSTArrayBase_dtor(&count);
     }
     uint64_t slot00;
@@ -1252,13 +1252,13 @@ static inline void HeapFree(void* block) {
 }
 
 // Destroys the queued collection and, when asked, returns its memory to the heap.
-ModelQueuedCollection* BSQueuedResourceCollection_scalar_deleting_dtor_BGSArtObject(ModelQueuedCollection* self, unsigned int flags) {
+ModelQueuedCollection* BSQueuedResourceCollection_scalar_deleting_dtor_BSModelDB_1(ModelQueuedCollection* self, unsigned int flags) {
     self->~ModelQueuedCollection();
     if (flags & 1)
         HeapFree(self);
     return self;
 }
-}   // namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BGSArtObject
+}   // namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSModelDB_1
 
 // @f4 0x1402e6500
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
@@ -1385,19 +1385,19 @@ void* BGSArtObjectCloneTask_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_BGSArtObjectCloneTask_scalar_deleting_dtor
 
 // @f4 0x1402e66a0
-namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BGSArtObject {
+namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSModelDB_1 {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
-void BSQueuedResourceCollection_HandleEntry_dtor_BGSArtObject(void* object);
+void BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_1(void* object);
 void MemoryManager_UpdateInitState(void* allocator, int* state);
 void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BGSArtObject(void* object, uint32_t flags)
+void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSModelDB_1(void* object, uint32_t flags)
 {
-    BSQueuedResourceCollection_HandleEntry_dtor_BGSArtObject(object);
+    BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_1(object);
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1406,10 +1406,10 @@ void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BGSArtObject(v
     }
     return object;
 }
-}   // namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BGSArtObject
+}   // namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSModelDB_1
 
 // @f4 0x1402e68d0
-namespace ns_BSTArray_AddUninitialized_BGSArtObject {
+namespace ns_BSTArray_AddUninitialized_BSModelDB_1 {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
 template <uint32_t N>
@@ -1423,17 +1423,17 @@ public:
 // src: modding community (BSTSmallArray layout)
 class Array : public BSTSmallArrayHeapAllocator<0x18>, public BSTArrayBase {
 public:
-    uint32_t BSTArray_AddUninitialized_BGSArtObject();
+    uint32_t BSTArray_AddUninitialized_BSModelDB_1();
 };
 
 // Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized_BGSArtObject()
+uint32_t Array::BSTArray_AddUninitialized_BSModelDB_1()
 {
     uint32_t oldCapacity = capacity & 0x7fffffff;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x18> > functor(this);
     return AddUninitialized(functor, oldCapacity, 24);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BGSArtObject
+}   // namespace ns_BSTArray_AddUninitialized_BSModelDB_1
 
 // @f4 0x1402e69f0
 namespace ns_ConcreteFormFactory_BGSArtObject_129_Create {
@@ -1474,29 +1474,29 @@ BGSArtObject* ConcreteFormFactory<BGSArtObject, static_cast<ENUM_FORM_ID>(129)>:
 }   // namespace ns_ConcreteFormFactory_BGSArtObject_129_Create
 
 // @f4 0x1402e6af0
-namespace ns_BSQueuedResourceCollection_DoClearHandles_BGSArtObject {
-void BSTArray_Clear_BGSArtObject(void*, bool);
+namespace ns_BSQueuedResourceCollection_DoClearHandles_BSModelDB_1 {
+void BSTArray_Clear_BSModelDB_1(void*, bool);
 
-void BSQueuedResourceCollection_DoClearHandles_BGSArtObject(void* apArg1)
+void BSQueuedResourceCollection_DoClearHandles_BSModelDB_1(void* apArg1)
 {
-    BSTArray_Clear_BGSArtObject((uint8_t*)apArg1 + 0x88, true);
+    BSTArray_Clear_BSModelDB_1((uint8_t*)apArg1 + 0x88, true);
 }
-}   // namespace ns_BSQueuedResourceCollection_DoClearHandles_BGSArtObject
+}   // namespace ns_BSQueuedResourceCollection_DoClearHandles_BSModelDB_1
 
 // @f4 0x1402e6b00
-namespace ns_BSQueuedResourceCollection_DoForceLoad_BGSArtObject {
+namespace ns_BSQueuedResourceCollection_DoForceLoad_BSModelDB_1 {
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_9fb19220(void* apThis, void* apOut);
 
-void BSQueuedResourceCollection_DoForceLoad_BGSArtObject(char* apThis)
+void BSQueuedResourceCollection_DoForceLoad_BSModelDB_1(char* apThis)
 {
 	char acBuffer[8];
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_9fb19220(apThis, acBuffer);
 	*reinterpret_cast<int*>(apThis + 0x78) = 0;
 }
-}   // namespace ns_BSQueuedResourceCollection_DoForceLoad_BGSArtObject
+}   // namespace ns_BSQueuedResourceCollection_DoForceLoad_BSModelDB_1
 
 // @f4 0x1402e6b20
-namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BGSArtObject {
+namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BSModelDB_1 {
 // addr: 0x1402e6b20
 // src: public symbol PC_PDB_2019 0x1402e6b20
 // BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::DoGetBusyHandleCount()
@@ -1522,7 +1522,7 @@ struct QueuedElementArray {
     };
 };
 
-struct BSQueuedResourceCollection_1402e6b20 {
+struct LocalBSQueuedResourceCollection {
     void* vtable;
     char pad08[0x70];
     uint32_t uiBusyCount;
@@ -1532,7 +1532,7 @@ struct BSQueuedResourceCollection_1402e6b20 {
     uint32_t BusyList;
 };
 
-unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount_BGSArtObject(BSQueuedResourceCollection_1402e6b20* self)
+unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount_BSModelDB_1(LocalBSQueuedResourceCollection* self)
 {
     uint32_t* pLink = &self->BusyList;
     uint32_t index;
@@ -1555,21 +1555,21 @@ unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount_BGSArtObject(BSQueu
     }
     return self->uiBusyCount;
 }
-}   // namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BGSArtObject
+}   // namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BSModelDB_1
 
 // @f4 0x1402e6bc0
-namespace ns_BSQueuedResourceCollection_DoOnRequeue_BGSArtObject {
+namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSModelDB_1 {
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_52f0f12f(void* apThis, int* apValue);
 
-void BSQueuedResourceCollection_DoOnRequeue_BGSArtObject(void* apThis, void* apUnused, int aiValue)
+void BSQueuedResourceCollection_DoOnRequeue_BSModelDB_1(void* apThis, void* apUnused, int aiValue)
 {
 	int iValue = aiValue;
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_52f0f12f(apThis, &iValue);
 }
-}   // namespace ns_BSQueuedResourceCollection_DoOnRequeue_BGSArtObject
+}   // namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSModelDB_1
 
 // @f4 0x1402e6be0
-namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_BGSArtObject {
+namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_BSModelDB_1 {
 struct Object
 {
     uint8_t unknown000[0xf];
@@ -1578,31 +1578,31 @@ struct Object
     uint8_t unknown060;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_IEntryDB_RegisterPostFlushNotify(void* manager, void* field, uint8_t flag);
 
-void BSQueuedResourceCollection_DoRegisterPostFlush_BGSArtObject(Object* object)
+void BSQueuedResourceCollection_DoRegisterPostFlush_BSModelDB_1(Object* object)
 {
     void* field = object ? &object->unknown060 : nullptr;
-    BSResource_IEntryDB_RegisterPostFlushNotify(BSTSingletonSDMBase_pinstanceS_4, field, object->unknown00f);
+    BSResource_IEntryDB_RegisterPostFlushNotify(BSTSingletonSDMBase_pinstanceS_BSModelDB, field, object->unknown00f);
 }
-}   // namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_BGSArtObject
+}   // namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_BSModelDB_1
 
 // @f4 0x1402e6c00
-namespace ns_BSQueuedResourceCollection_ForceLoad_BGSArtObject {
+namespace ns_BSQueuedResourceCollection_ForceLoad_BSModelDB_1 {
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_9fb19220(void* apThis, void* apOut);
 
-void BSQueuedResourceCollection_ForceLoad_BGSArtObject(char* apThis)
+void BSQueuedResourceCollection_ForceLoad_BSModelDB_1(char* apThis)
 {
 	char acBuffer[8];
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_9fb19220(apThis, acBuffer);
 	*reinterpret_cast<int*>(apThis + 0x78) = 0;
 }
-}   // namespace ns_BSQueuedResourceCollection_ForceLoad_BGSArtObject
+}   // namespace ns_BSQueuedResourceCollection_ForceLoad_BSModelDB_1
 
 // @f4 0x1402e6c20
-namespace ns_BSQueuedResourceCollection_GenerateKey_BGSArtObject {
+namespace ns_BSQueuedResourceCollection_GenerateKey_BSModelDB_1 {
 extern volatile long IOTask_iStaticCounter;
 extern volatile long IOTask_iStaticOffset;
 
@@ -1628,7 +1628,7 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::Ge
     const unsigned int serial = _InterlockedIncrement(&IOTask_iStaticOffset);
     key.value = static_cast<unsigned short>(sequence) + ((uint64_t(2) << 48) + ((int64_t(serial) << 16) + (uint64_t(priority) << 56)));
 }
-}   // namespace ns_BSQueuedResourceCollection_GenerateKey_BGSArtObject
+}   // namespace ns_BSQueuedResourceCollection_GenerateKey_BSModelDB_1
 
 // @f4 0x1402e6c70
 namespace ns_ConcreteFormFactory_BGSArtObject_129_GetFormID {
@@ -1691,12 +1691,12 @@ OBJECT_TYPE GetBGSArtObjectFactoryObjectType(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSArtObject_129_84_4_GetObjectType
 
 // @f4 0x1402e6cc0
-namespace ns_BSQueuedResourceCollection_OnErrorImpl_BGSArtObject {
+namespace ns_BSQueuedResourceCollection_OnErrorImpl_BSModelDB_1_NiNode {
 // Does nothing (an empty override or callback).
-void BSQueuedResourceCollection_OnErrorImpl_BGSArtObject()
+void BSQueuedResourceCollection_OnErrorImpl_BSModelDB_1_NiNode()
 {
 }
-}   // namespace ns_BSQueuedResourceCollection_OnErrorImpl_BGSArtObject
+}   // namespace ns_BSQueuedResourceCollection_OnErrorImpl_BSModelDB_1_NiNode
 
 // @f4 0x1402e6cd0
 namespace ns_BSQueuedResourceCollection_QRequestedHandles_BGSArtObject {
@@ -1723,11 +1723,11 @@ void ReleaseReferencedObject(void *context, ReferencedObject *object) {
 // @f4 0x1429c0f40
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSArtObject {
 extern unsigned char EmptyIdentifierSC_BGSArtObject[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSArtObject()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSArtObject, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSArtObject, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSArtObject
 

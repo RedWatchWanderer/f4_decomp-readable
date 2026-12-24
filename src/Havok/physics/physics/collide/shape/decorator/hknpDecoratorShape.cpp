@@ -914,7 +914,7 @@ void hknpDecoratorShape::queryAabbImpl(hknpCollisionQueryContext* queryContext, 
 }   // namespace ns_hknpDecoratorShape_queryPointImpl
 
 // @f4 0x1418979a0
-namespace ns_hknpDecoratorShape_queryAabbImpl_hknpDecoratorShape {
+namespace ns_hknpDecoratorShape_queryAabbImpl_hkArray {
 // src: PC_PDB_2019 0x1418979a0
 
 // The Havok collision shape classes are not part of the shared headers, so the part of them
@@ -992,10 +992,10 @@ void hknpDecoratorShape::queryAabbImpl(hknpCollisionQueryContext* queryContext, 
     m_coreShape->queryAabbImpl(queryContext, query, queryShapeInfo, targetShapeFilterData, targetShapeInfo, hits,
                                nmpInOut);
 }
-}   // namespace ns_hknpDecoratorShape_queryAabbImpl_hknpDecoratorShape
+}   // namespace ns_hknpDecoratorShape_queryAabbImpl_hkArray
 
 // @f4 0x1418979c0
-namespace ns_hknpDecoratorShape_queryAabbImpl_hknpDecoratorShape_2 {
+namespace ns_hknpDecoratorShape_queryAabbImpl_hknpCollisionQueryCollector {
 struct Target {
     virtual void vf00() = 0;
     virtual void vf01() = 0;
@@ -1027,8 +1027,8 @@ struct DecoratorShape {
     long long unk00, unk08, unk10, unk18, unk20, unk28;
     Target* target;
 };
-void hknpDecoratorShape_queryAabbImpl_hknpDecoratorShape_2(DecoratorShape* shape,int a,int b,int c,int d,int e) { shape->target->vf24(a,b,c,d,e); }
-}   // namespace ns_hknpDecoratorShape_queryAabbImpl_hknpDecoratorShape_2
+void hknpDecoratorShape_queryAabbImpl_hknpCollisionQueryCollector(DecoratorShape* shape,int a,int b,int c,int d,int e) { shape->target->vf24(a,b,c,d,e); }
+}   // namespace ns_hknpDecoratorShape_queryAabbImpl_hknpCollisionQueryCollector
 
 // @f4 0x1418979e0
 namespace ns_hknpDecoratorShape_buildMassProperties {

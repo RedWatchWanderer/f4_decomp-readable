@@ -486,7 +486,7 @@ extern void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1f523
                           const EatInventoryItemFunc &);
 extern int TESContainer_ForEachContainerObject_lambda_c57f90ee(TESContainer *, const EatContainerObjectFunc &);
 extern PlayerCharacter *pPlayer_2;
-extern ActorEquipManager *BSTSingletonSDMBase_pinstanceS_71;
+extern ActorEquipManager *BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern bool AIProcess_GetEating(AIProcess const *self);
 extern bool Actor_IsPathing(Actor const *self);
 extern bool PlayerCharacter_IsSleepingorResting(PlayerCharacter *self);
@@ -494,7 +494,7 @@ extern bool AIProcess_StopCurrentIdle(AIProcess *self, class Actor &arActor, boo
                           bool abKillFlavor);
 extern void AIProcess_SetEating(AIProcess *self, bool abFleeing);
 extern bool AIProcess_GetGreetingFlag(AIProcess const *self);
-extern class TESPackage *AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess *self);
+extern class TESPackage *AIProcess_GetPackageThatIsRunning_2(AIProcess *self);
 extern class TESContainer *TESObjectREFR_HasContainer(TESObjectREFR const *self);
 extern class BGSInventoryItem &BGSInventoryItem_GetScratchItem();
 extern bool ActorEquipManager_EquipObject(ActorEquipManager *self, class Actor *apActor,
@@ -509,7 +509,7 @@ extern void Actor_Eat(Actor *self, class TESBoundObject *apFood,
 extern void BGSProcessContext_SetNodeFailed(BGSProcessContext *self);
 extern class BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 extern unsigned int BGSListForm_QSizeOfArray(BGSListForm const *self);
-extern unsigned int BSRandom_UnsignedInt_u_int(unsigned int aMax);
+extern unsigned int BSRandom_UnsignedInt_uint(unsigned int aMax);
 extern class TESForm *BGSListForm_GetItemAtFormListIndex(BGSListForm *self, unsigned int auiIndex);
 extern void AIProcess_SetItemBeingUsed(AIProcess *self, class TESBoundObject *apobject);
 extern bool AIProcess_FindSpecialIdletoPlay(AIProcess *self, class Actor &arActor,
@@ -534,7 +534,7 @@ void BGSProcedureEatExecState::ProcessHigh(BGSProcessContext &arContext) {
   unsigned sitState = actor->GetSitSleepState();
   if (actor->IsTalking() || AIProcess_GetGreetingFlag(actor->pCurrentProcess) ||
       (sitState != 3 && (sitState != 0 || Actor_IsPathing(actor))) ||
-      PlayerCharacter_IsSleepingorResting(pPlayer_2) || !AIProcess_GetPackageThatIsRunning_AIProcess_2(process))
+      PlayerCharacter_IsSleepingorResting(pPlayer_2) || !AIProcess_GetPackageThatIsRunning_2(process))
     return;
   if (!bCreateFakeFood && !bAteRealFood) {
     bool bfoundItem = false;
@@ -549,7 +549,7 @@ void BGSProcedureEatExecState::ProcessHigh(BGSProcessContext &arContext) {
     if (bfoundItem) {
       {
         BGSObjectInstance foodInstance(pTargetFoodObject, 0);
-        ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_71, actor, foodInstance, 0, 1, 0, false, false,
+        ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, actor, foodInstance, 0, 1, 0, false, false,
                       true, false, false);
       }
       AIProcess_SetCurrentActionComplete(process, true);
@@ -567,7 +567,7 @@ void BGSProcedureEatExecState::ProcessHigh(BGSProcessContext &arContext) {
                  .pObjects[BGSDefaultObjectManager::kEatPackageDefaultFood];
     if (food && food->cFormType == BGSListForm::FORM_ID) {
       BGSListForm *list = static_cast<BGSListForm *>(food);
-      food = BGSListForm_GetItemAtFormListIndex(list, BSRandom_UnsignedInt_u_int(BGSListForm_QSizeOfArray(list)));
+      food = BGSListForm_GetItemAtFormListIndex(list, BSRandom_UnsignedInt_uint(BGSListForm_QSizeOfArray(list)));
     }
     if (food) {
       const ENUM_FORM_ID type = static_cast<ENUM_FORM_ID>(food->cFormType);

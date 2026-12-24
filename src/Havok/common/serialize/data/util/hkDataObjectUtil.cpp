@@ -1,10 +1,13 @@
 // Functions of Havok/common/serialize/data/util/hkDataObjectUtil in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include <stdint.h>
+#include "hkPlanarPrelude.h"
 #include <cstdint>
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "havok_base.h"
 
 // @f4 0x1417db800
 namespace ns_hkDataObjectUtil_toResource {
@@ -80,7 +83,7 @@ struct BasicTypeInfo
 	uint8_t pad03;        // 03
 };
 
-extern const BasicTypeInfo s_lut_hkDataObjectUtil[];  // per hkClassMember::Type
+extern const BasicTypeInfo s_lut[];  // per hkClassMember::Type
 
 class hkDataObjectUtil
 {
@@ -91,7 +94,7 @@ public:
 // src: PC_PDB_2019 0x1417dbc10
 hkTypeManager::Type* hkDataObjectUtil::getBasicType(hkTypeManager& typeManager, hkClassMember::Type type, const char* typeName)
 {
-	const BasicTypeInfo& info = s_lut_hkDataObjectUtil[type];
+	const BasicTypeInfo& info = s_lut[type];
 	switch (info.m_kind) {
 	case 1:
 		return typeManager.m_builtInTypes[info.m_subType];
@@ -148,13 +151,137 @@ hkTypeManager::Type* hkDataObjectUtil::getTypeFromMemberType(hkTypeManager& type
 }
 }   // namespace ns_hkDataObjectUtil_getTypeFromMemberType
 
+// @f4 0x1417dbd20
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hkDataObjectUtil_getTypeFromMemberTypeClassName {
+// src: Havok 2014 SDK Common/Serialize/Data/Util/hkDataObjectUtil.h (declaration), Common/Serialize/TypeManager/hkTypeManager.h:109-298; shape and layouts from PDB (PC_PDB_2019 1.10.155)
+#ifndef HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#endif
+
+// hkTypeManager.h:105-298
+class hkTypeManager
+{
+public:
+    enum SubType
+    {
+        SUB_TYPE_INVALID, SUB_TYPE_VOID, SUB_TYPE_BYTE, SUB_TYPE_REAL, SUB_TYPE_INT, SUB_TYPE_CSTRING,
+        SUB_TYPE_CLASS, SUB_TYPE_POINTER, SUB_TYPE_ARRAY, SUB_TYPE_TUPLE, SUB_TYPE_COUNT_OF
+    };
+    struct Type;
+    Type* addClass(const char* clsName);
+    Type* getSubType(SubType type) const { return m_builtInTypes[type]; }   // hkTypeManager.h:250
+    Type* makePointer(Type* type);
+    Type* makeArray(Type* type);
+    Type* makeTuple(Type* type, int tupleSize);
+    unsigned char m_pad[0x18];
+    Type* m_builtInTypes[SUB_TYPE_COUNT_OF];   // 0x18
+};
+
+namespace hkDataObjectUtil
+{
+    hkTypeManager::Type* getBasicType(hkTypeManager& typeManager, hkClassMember::Type type, const char* typeName);
+    hkTypeManager::Type* getTypeFromMemberTypeClassName(hkTypeManager& typeManager, hkClassMember::Type mtype, hkClassMember::Type stype, const char* typeName, int count);
+}
+
+namespace
+{
+struct TypeInfo
+{
+    enum
+    {
+        TYPE_INVALID,
+        TYPE_BASIC,
+        TYPE_ARRAY,
+        TYPE_ENUM,
+        TYPE_TUPLE,
+        TYPE_POINTER,
+        TYPE_CLASS,
+        TYPE_VARIANT,
+    };
+    unsigned char m_type;
+    unsigned char m_subType;
+    unsigned char m_tupleSize;
+    unsigned char _pad0;
+};
+}
+
+extern const TypeInfo s_lut[];   // the unit's file-static s_lut
+
+hkTypeManager::Type* hkDataObjectUtil::getTypeFromMemberTypeClassName(hkTypeManager& typeManager, hkClassMember::Type mtype, hkClassMember::Type stype, const char* typeName, int count)
+{
+    const TypeInfo& info = s_lut[mtype];
+
+    hkTypeManager::Type* type = 0;
+
+    switch (info.m_type)
+    {
+        case TypeInfo::TYPE_ENUM:
+        {
+            type = getBasicType(typeManager, stype, 0);
+            break;
+        }
+        case TypeInfo::TYPE_CLASS:
+        {
+            type = getBasicType(typeManager, mtype, typeName);
+            break;
+        }
+        case TypeInfo::TYPE_POINTER:
+        {
+            type = typeManager.makePointer(getBasicType(typeManager, stype, typeName));
+            break;
+        }
+        case TypeInfo::TYPE_ARRAY:
+        {
+            if (stype == hkClassMember::TYPE_STRUCT)
+            {
+                type = typeManager.addClass(typeName);
+            }
+            else
+            {
+                type = getBasicType(typeManager, stype, typeName);
+            }
+
+            if (count != 0)
+            {
+                type = typeManager.makeTuple(type, count);
+            }
+
+            return typeManager.makeArray(type);
+        }
+        case TypeInfo::TYPE_BASIC:
+        {
+            type = typeManager.getSubType(hkTypeManager::SubType(info.m_subType));
+            break;
+        }
+        case TypeInfo::TYPE_TUPLE:
+        {
+            type = typeManager.makeTuple(typeManager.getSubType(hkTypeManager::SubType(info.m_subType)), info.m_tupleSize);
+            break;
+        }
+        case TypeInfo::TYPE_VARIANT:
+        {
+            type = getBasicType(typeManager, mtype, typeName);
+            break;
+        }
+    }
+
+    if (count != 0)
+    {
+        type = typeManager.makeTuple(type, count);
+    }
+    return type;
+}
+}   // namespace ns_hkDataObjectUtil_getTypeFromMemberTypeClassName
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
 // @f4 0x1417dbe50
 namespace ns_hkDataObjectUtil_deepCopyWorld {
 extern char hkContainerHeapAllocator_s_alloc;
 
 void* hkDataWorldCloner_ctor(void* local);
 void hkDataWorldCloner_clone(void* context, void* object);
-void hkMapBase_clearAndDeallocate_hkDataObjectUtil_2(void* local, void* data);
+void hkMapBase_clearAndDeallocate_hkDataObject_Handle_hkMapOperations(void* local, void* data);
 
 void* hkDataObjectUtil_deepCopyWorld(void* object)
 {
@@ -163,7 +290,7 @@ void* hkDataObjectUtil_deepCopyWorld(void* object)
     void* context = hkDataWorldCloner_ctor(&buffer[0x00]);
     hkDataWorldCloner_clone(context, object);
 
-    hkMapBase_clearAndDeallocate_hkDataObjectUtil_2(&buffer[0x10], &hkContainerHeapAllocator_s_alloc);
+    hkMapBase_clearAndDeallocate_hkDataObject_Handle_hkMapOperations(&buffer[0x10], &hkContainerHeapAllocator_s_alloc);
 
     return object;
 }
@@ -173,7 +300,7 @@ void* hkDataObjectUtil_deepCopyWorld(void* object)
 namespace ns_hkMap_ctor_hkDataObjectUtil {
 extern char hkContainerHeapAllocator_s_alloc;
 
-void hkMapBase_reserve_hkDataObjectUtil(void* self, const char* name, uint32_t length);
+void hkMapBase_reserve_hkDataObject_Handle_hkMapOperations_hkDataObjectUtil(void* self, const char* name, uint32_t length);
 
 struct State
 {
@@ -189,7 +316,7 @@ State* hkMap_ctor_hkDataObjectUtil(State* self, uint32_t length)
     self->unk08 = 0;
 
     if (length != 0)
-        hkMapBase_reserve_hkDataObjectUtil(self, &hkContainerHeapAllocator_s_alloc, length);
+        hkMapBase_reserve_hkDataObject_Handle_hkMapOperations_hkDataObjectUtil(self, &hkContainerHeapAllocator_s_alloc, length);
 
     return self;
 }
@@ -199,7 +326,7 @@ State* hkMap_ctor_hkDataObjectUtil(State* self, uint32_t length)
 namespace ns_hkMap_ctor_hkDataObjectUtil_2 {
 extern char hkContainerHeapAllocator_s_alloc;
 
-void hkMapBase_reserve_hkDataObjectUtil_2(void* self, const char* name, uint32_t length);
+void hkMapBase_reserve_hkDataObject_Handle_hkMapOperations_hkDataObjectUtil_2(void* self, const char* name, uint32_t length);
 
 struct State
 {
@@ -215,28 +342,28 @@ State* hkMap_ctor_hkDataObjectUtil_2(State* self, uint32_t length)
     self->unk08 = 0;
 
     if (length != 0)
-        hkMapBase_reserve_hkDataObjectUtil_2(self, &hkContainerHeapAllocator_s_alloc, length);
+        hkMapBase_reserve_hkDataObject_Handle_hkMapOperations_hkDataObjectUtil_2(self, &hkContainerHeapAllocator_s_alloc, length);
 
     return self;
 }
 }   // namespace ns_hkMap_ctor_hkDataObjectUtil_2
 
 // @f4 0x1417dc240
-namespace ns_hkMap_ctor_void_int_hkDataObjectUtil {
+namespace ns_hkMap_ctor_hkDataObjectUtil_3 {
 void hkMapBase_ctor_hkDataObjectUtil(void*);
 
-void* hkMap_ctor_void_int_hkDataObjectUtil(void* apArg1)
+void* hkMap_ctor_hkDataObjectUtil_3(void* apArg1)
 {
     hkMapBase_ctor_hkDataObjectUtil(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkMap_ctor_void_int_hkDataObjectUtil
+}   // namespace ns_hkMap_ctor_hkDataObjectUtil_3
 
 // @f4 0x1417dc270
-namespace ns_hkMap_ctor_hkDataObjectUtil_3 {
+namespace ns_hkMap_ctor_Copier {
 extern char hkContainerHeapAllocator_s_alloc;
 
-void hkMapBase_reserve_hkDataObjectUtil_3(void* self, const char* name, uint32_t length);
+void hkMapBase_reserve_Copier(void* self, const char* name, uint32_t length);
 
 struct State
 {
@@ -245,18 +372,18 @@ struct State
     uint32_t unk0C;
 };
 
-State* hkMap_ctor_hkDataObjectUtil_3(State* self, uint32_t length)
+State* hkMap_ctor_Copier(State* self, uint32_t length)
 {
     self->unk0C = 0xffffffff;
     self->unk00 = 0;
     self->unk08 = 0;
 
     if (length != 0)
-        hkMapBase_reserve_hkDataObjectUtil_3(self, &hkContainerHeapAllocator_s_alloc, length);
+        hkMapBase_reserve_Copier(self, &hkContainerHeapAllocator_s_alloc, length);
 
     return self;
 }
-}   // namespace ns_hkMap_ctor_hkDataObjectUtil_3
+}   // namespace ns_hkMap_ctor_Copier
 
 // @f4 0x1417dc2e0
 namespace ns_hkMapBase_ctor_hkDataObjectUtil {
@@ -453,7 +580,7 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkDataObjectToNative_PointerInfo_hkContainerTempAllocator_dtor
 
 // @f4 0x1417dc610
-namespace ns_hkArray_dtor_hkDataObjectUtil {
+namespace ns_hkArray_dtor_hkDataObject_Handle {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1417dc610)
 
 struct hkMemoryAllocator {
@@ -488,7 +615,7 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_dtor_hkDataObjectUtil
+}   // namespace ns_hkArray_dtor_hkDataObject_Handle
 
 // @f4 0x1417dc670
 namespace ns_hkArray_hkDataObject_Handle_hkContainerHeapAllocator_dtor {
@@ -567,7 +694,7 @@ hkRefPtr::~hkRefPtr() {
 }   // namespace ns_hkRefPtr_hkPackfileData_dtor
 
 // @f4 0x1417dc7d0
-namespace ns_hkSerializeMultiMap_dtor_hkDataObjectUtil {
+namespace ns_hkSerializeMultiMap_dtor_hkDataObject_Handle {
 class Allocator {
 public:
     virtual void unk00();
@@ -579,7 +706,7 @@ public:
 
 extern char hkContainerHeapAllocator_s_alloc;
 
-void hkMapBase_clearAndDeallocate_hkDataObjectUtil(void* object, Allocator* allocator);
+void hkMapBase_clearAndDeallocate_int(void* object, Allocator* allocator);
 
 struct Object {
     void* data;
@@ -588,10 +715,10 @@ struct Object {
     uint8_t unk10[16];
 };
 
-void hkSerializeMultiMap_dtor_hkDataObjectUtil(Object* buffer)
+void hkSerializeMultiMap_dtor_hkDataObject_Handle(Object* buffer)
 {
     Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-    hkMapBase_clearAndDeallocate_hkDataObjectUtil(&buffer->unk10, allocator);
+    hkMapBase_clearAndDeallocate_int(&buffer->unk10, allocator);
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
@@ -603,7 +730,7 @@ void hkSerializeMultiMap_dtor_hkDataObjectUtil(Object* buffer)
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
 }
-}   // namespace ns_hkSerializeMultiMap_dtor_hkDataObjectUtil
+}   // namespace ns_hkSerializeMultiMap_dtor_hkDataObject_Handle
 
 // @f4 0x1417dc9c0
 namespace ns_hkDataObjectToNative_CopyInfoOut_dtor {
@@ -671,7 +798,7 @@ void hkDataObjectToNative_CopyInfoOut_dtor(DualBuffer* buffer)
 }   // namespace ns_hkDataObjectToNative_CopyInfoOut_dtor
 
 // @f4 0x1417dca60
-namespace ns_hkMap_operator_new_hkDataObjectUtil {
+namespace ns_hkMap_operator_new_hkDataObject_Handle_hkMapOperations {
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
 typedef unsigned int hkUint32;
@@ -746,14 +873,14 @@ public:
     hkUint32 m_memSizeAndRefCount;
 };
 
-void* hkMap_operator_new_hkDataObjectUtil()
+void* hkMap_operator_new_hkDataObject_Handle_hkMapOperations()
 {
     return hkMemoryRouter::getInstance().heap().blockAlloc(0x10);
 }
-}   // namespace ns_hkMap_operator_new_hkDataObjectUtil
+}   // namespace ns_hkMap_operator_new_hkDataObject_Handle_hkMapOperations
 
 // @f4 0x1417dcaa0
-namespace ns_hkMapBase_operator_new_hkDataObjectUtil {
+namespace ns_hkMapBase_operator_new_hkDataObject_Handle_hkMapOperations {
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
 typedef unsigned int hkUint32;
@@ -828,11 +955,11 @@ public:
     hkUint32 m_memSizeAndRefCount;
 };
 
-void* hkMapBase_operator_new_hkDataObjectUtil()
+void* hkMapBase_operator_new_hkDataObject_Handle_hkMapOperations()
 {
     return hkMemoryRouter::getInstance().heap().blockAlloc(0x10);
 }
-}   // namespace ns_hkMapBase_operator_new_hkDataObjectUtil
+}   // namespace ns_hkMapBase_operator_new_hkDataObject_Handle_hkMapOperations
 
 // @f4 0x1417dcae0
 namespace ns_hkObjectResource_operator_new {
@@ -895,7 +1022,7 @@ void hkPackfileData_operator_new(unsigned long long value)
 }   // namespace ns_hkPackfileData_operator_new
 
 // @f4 0x1417dcb50
-namespace ns_hkMap_operator_delete_hkDataObjectUtil {
+namespace ns_hkMap_operator_delete_hkDataObject_Handle_hkMapOperations {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 template<typename T>
@@ -955,14 +1082,14 @@ public:
     virtual ~hkReferencedObject() {}
 };
 
-void hkMap_operator_delete_hkDataObjectUtil(void* p, uint64_t __formal)
+void hkMap_operator_delete_hkDataObject_Handle_hkMapOperations(void* p, uint64_t __formal)
 {
     hkReferencedObject::operator delete(p, __formal);
 }
-}   // namespace ns_hkMap_operator_delete_hkDataObjectUtil
+}   // namespace ns_hkMap_operator_delete_hkDataObject_Handle_hkMapOperations
 
 // @f4 0x1417dcba0
-namespace ns_hkMapBase_operator_delete_hkDataObjectUtil {
+namespace ns_hkMapBase_operator_delete_hkDataObject_Handle_hkMapOperations {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 template<typename T>
@@ -1022,11 +1149,11 @@ public:
     virtual ~hkReferencedObject() {}
 };
 
-void hkMapBase_operator_delete_hkDataObjectUtil(void* p, uint64_t __formal)
+void hkMapBase_operator_delete_hkDataObject_Handle_hkMapOperations(void* p, uint64_t __formal)
 {
     hkReferencedObject::operator delete(p, __formal);
 }
-}   // namespace ns_hkMapBase_operator_delete_hkDataObjectUtil
+}   // namespace ns_hkMapBase_operator_delete_hkDataObject_Handle_hkMapOperations
 
 // @f4 0x1417dcbe0
 namespace ns_hkRefPtr_hkPackfileData_operator_assign {
@@ -1192,7 +1319,7 @@ template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkDataObjectToNative_PointerInfo_clearAndDeallocate
 
 // @f4 0x1417dce30
-namespace ns_hkArrayBase_clearAndDeallocate_hkDataObjectUtil {
+namespace ns_hkArrayBase_clearAndDeallocate_hkDataObject_Handle {
 // src: PC_PDB_2019 0x1417dce30
 
 struct hkMemoryAllocator {
@@ -1217,7 +1344,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
     self->m_data = nullptr;
     self->m_capacityAndFlags = 0x80000000u;
 }
-}   // namespace ns_hkArrayBase_clearAndDeallocate_hkDataObjectUtil
+}   // namespace ns_hkArrayBase_clearAndDeallocate_hkDataObject_Handle
 
 // @f4 0x1417dce80
 namespace ns_hkArrayBase_hkDataObject_Handle_clearAndDeallocate {
@@ -1255,7 +1382,7 @@ template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkDataObject_Handle_clearAndDeallocate
 
 // @f4 0x1417dcee0
-namespace ns_hkArrayBase_expandOne_hkDataObjectUtil {
+namespace ns_hkArrayBase_expandOne_hkDataObject_Handle {
 struct PointerArray;
 
 struct Object
@@ -1274,7 +1401,7 @@ struct Table
 };
 void hkArrayUtil_reserveMore(void*,PointerArray*,uint32_t);
 
-Object* hkArrayBase_expandOne_hkDataObjectUtil(Table* table, void* lock)
+Object* hkArrayBase_expandOne_hkDataObject_Handle(Table* table, void* lock)
 {
     if (table->size == (int32_t)(table->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, (PointerArray*)table, 0x18);
@@ -1285,7 +1412,7 @@ Object* hkArrayBase_expandOne_hkDataObjectUtil(Table* table, void* lock)
 
     return &table->entries[table->size++];
 }
-}   // namespace ns_hkArrayBase_expandOne_hkDataObjectUtil
+}   // namespace ns_hkArrayBase_expandOne_hkDataObject_Handle
 
 // @f4 0x1417dcf40
 namespace ns_hkArrayBase_hkPackfileData_Chunk_pushBack {
@@ -1410,14 +1537,14 @@ struct Object2
     void* m8; // +0x8
 };
 
-void hkMapBase_clear_hkDataObjectUtil_3(void*);
-void hkSerializeMultiMap_clear_hkDataObjectUtil(void*, void*);
+void hkMapBase_clear_Copier(void*);
+void hkSerializeMultiMap_clear_hkDataObject_Handle(void*, void*);
 
 void* Copier_abortDeepCopy(Object* apArg1, Object2* apArg2)
 {
-    hkSerializeMultiMap_clear_hkDataObjectUtil(&apArg1->m10, apArg2);
+    hkSerializeMultiMap_clear_hkDataObject_Handle(&apArg1->m10, apArg2);
     apArg1->m8 = 0;
-    hkMapBase_clear_hkDataObjectUtil_3(&apArg1->m38);
+    hkMapBase_clear_Copier(&apArg1->m38);
     apArg2->m0 = 0;
     apArg2->m8 = 0;
     return apArg2;
@@ -1579,8 +1706,8 @@ int64_t * hkDataObject_Value_asArray(uint64_t *argument1,int64_t *argument2)
 }   // namespace ns_hkDataObject_Value_asArray
 
 // @f4 0x1417dd200
-namespace ns_hkMapBase_clear_hkDataObjectUtil {
-void hkMapBase_clear_hkDataObjectUtil(int64_t *argument1)
+namespace ns_hkMapBase_clear_int {
+void hkMapBase_clear_int(int64_t *argument1)
 {
   int value1;
   int64_t value2;
@@ -1599,11 +1726,11 @@ void hkMapBase_clear_hkDataObjectUtil(int64_t *argument1)
   *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument1 + 1) & 0x80000000;
   return;
 }
-}   // namespace ns_hkMapBase_clear_hkDataObjectUtil
+}   // namespace ns_hkMapBase_clear_int
 
 // @f4 0x1417dd230
-namespace ns_hkMapBase_clear_hkDataObjectUtil_2 {
-void hkMapBase_clear_hkDataObjectUtil_2(int64_t *argument1)
+namespace ns_hkMapBase_clear_hkDataObject_Handle_hkMapOperations {
+void hkMapBase_clear_hkDataObject_Handle_hkMapOperations(int64_t *argument1)
 {
   int value1;
   int64_t value2;
@@ -1622,11 +1749,11 @@ void hkMapBase_clear_hkDataObjectUtil_2(int64_t *argument1)
   *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument1 + 1) & 0x80000000;
   return;
 }
-}   // namespace ns_hkMapBase_clear_hkDataObjectUtil_2
+}   // namespace ns_hkMapBase_clear_hkDataObject_Handle_hkMapOperations
 
 // @f4 0x1417dd260
-namespace ns_hkMapBase_clear_hkDataObjectUtil_3 {
-void hkMapBase_clear_hkDataObjectUtil_3(int64_t *argument1)
+namespace ns_hkMapBase_clear_Copier {
+void hkMapBase_clear_Copier(int64_t *argument1)
 {
   int value1;
   int64_t value2;
@@ -1645,10 +1772,10 @@ void hkMapBase_clear_hkDataObjectUtil_3(int64_t *argument1)
   *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument1 + 1) & 0x80000000;
   return;
 }
-}   // namespace ns_hkMapBase_clear_hkDataObjectUtil_3
+}   // namespace ns_hkMapBase_clear_Copier
 
 // @f4 0x1417dd290
-namespace ns_hkSerializeMultiMap_clear_hkDataObjectUtil {
+namespace ns_hkSerializeMultiMap_clear_hkDataObject_Handle {
 struct Object;
 
 struct Object
@@ -1661,18 +1788,18 @@ struct Object
     unsigned int m20; // +0x20
 };
 
-void hkMapBase_clear_hkDataObjectUtil(void*);
+void hkMapBase_clear_int(void*);
 
-void hkSerializeMultiMap_clear_hkDataObjectUtil(Object* apArg1)
+void hkSerializeMultiMap_clear_hkDataObject_Handle(Object* apArg1)
 {
     apArg1->m8 = 0;
-    hkMapBase_clear_hkDataObjectUtil(&apArg1->m10);
+    hkMapBase_clear_int(&apArg1->m10);
     apArg1->m20 = 0xffffffff;
 }
-}   // namespace ns_hkSerializeMultiMap_clear_hkDataObjectUtil
+}   // namespace ns_hkSerializeMultiMap_clear_hkDataObject_Handle
 
 // @f4 0x1417dd2c0
-namespace ns_hkArray_clearAndDeallocate_hkDataObjectUtil {
+namespace ns_hkArray_clearAndDeallocate_Alloc {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417dd2c0)
 
 struct hkMemoryAllocator {
@@ -1707,10 +1834,10 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hkDataObjectUtil
+}   // namespace ns_hkArray_clearAndDeallocate_Alloc
 
 // @f4 0x1417dd320
-namespace ns_hkArray_clearAndDeallocate_hkDataObjectUtil_2 {
+namespace ns_hkArray_clearAndDeallocate_PointerInfo {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417dd320)
 
 struct hkMemoryAllocator {
@@ -1745,10 +1872,10 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hkDataObjectUtil_2
+}   // namespace ns_hkArray_clearAndDeallocate_PointerInfo
 
 // @f4 0x1417dd380
-namespace ns_hkArray_clearAndDeallocate_hkDataObjectUtil_3 {
+namespace ns_hkArray_clearAndDeallocate_hkDataObject_Handle {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1417dd380)
 
 struct hkMemoryAllocator {
@@ -1783,7 +1910,7 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hkDataObjectUtil_3
+}   // namespace ns_hkArray_clearAndDeallocate_hkDataObject_Handle
 
 // @f4 0x1417dd3e0
 namespace ns_hkArray_hkDataObject_Handle_hkContainerHeapAllocator_clearAndDeallocate {
@@ -1824,7 +1951,7 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkDataObject_Handle_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x1417dd440
-namespace ns_hkMapBase_clearAndDeallocate_hkDataObjectUtil {
+namespace ns_hkMapBase_clearAndDeallocate_int {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/PointerMap/hkMap.h and hkMap.cxx,
 // Common/Base/Memory/Allocator/hkMemoryAllocator.h, Common/Serialize/Data/hkDataObjectDeclarations.h
 
@@ -1870,13 +1997,13 @@ protected:
 };
 
 // hkMapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle> >::clear (src: PDB 1.10.155)
-void hkMapBase_clear_hkDataObjectUtil(hkMapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle> >* map);
+void hkMapBase_clear_int(hkMapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle> >* map);
 
 // src: PC_PDB_2019 0x1417dd440 (function name)
 template <typename KEY, typename VAL, typename OPS>
 void hkMapBase<KEY, VAL, OPS>::clearAndDeallocate(hkMemoryAllocator& alloc)
 {
-    hkMapBase_clear_hkDataObjectUtil(this);
+    hkMapBase_clear_int(this);
     if ((m_numElems & DONT_DEALLOCATE_FLAG) == 0)
     {
         alloc.blockFree(m_elem, sizeof(Pair) * (m_hashMod + 1));
@@ -1888,10 +2015,10 @@ void hkMapBase<KEY, VAL, OPS>::clearAndDeallocate(hkMemoryAllocator& alloc)
 
 template void hkMapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle> >::clearAndDeallocate(
     hkMemoryAllocator& alloc);
-}   // namespace ns_hkMapBase_clearAndDeallocate_hkDataObjectUtil
+}   // namespace ns_hkMapBase_clearAndDeallocate_int
 
 // @f4 0x1417dd4a0
-namespace ns_hkMapBase_clearAndDeallocate_hkDataObjectUtil_2 {
+namespace ns_hkMapBase_clearAndDeallocate_hkDataObject_Handle_hkMapOperations {
 struct Writer {
     virtual void unk00();
     virtual void unk08();
@@ -1904,11 +2031,11 @@ struct Buffer {
     int count;
 };
 
-void hkMapBase_clear_hkDataObjectUtil_2(Buffer* buffer);
+void hkMapBase_clear_hkDataObject_Handle_hkMapOperations(Buffer* buffer);
 
-void hkMapBase_clearAndDeallocate_hkDataObjectUtil_2(Buffer* buffer, Writer* writer)
+void hkMapBase_clearAndDeallocate_hkDataObject_Handle_hkMapOperations(Buffer* buffer, Writer* writer)
 {
-    hkMapBase_clear_hkDataObjectUtil_2(buffer);
+    hkMapBase_clear_hkDataObject_Handle_hkMapOperations(buffer);
 
     if ((buffer->flags & 0x80000000) == 0) {
         uint32_t elementCount = (uint32_t)buffer->count;
@@ -1920,10 +2047,10 @@ void hkMapBase_clearAndDeallocate_hkDataObjectUtil_2(Buffer* buffer, Writer* wri
     buffer->data = 0;
     buffer->flags = 0;
 }
-}   // namespace ns_hkMapBase_clearAndDeallocate_hkDataObjectUtil_2
+}   // namespace ns_hkMapBase_clearAndDeallocate_hkDataObject_Handle_hkMapOperations
 
 // @f4 0x1417dd4f0
-namespace ns_hkMapBase_clearAndDeallocate_hkDataObjectUtil_3 {
+namespace ns_hkMapBase_clearAndDeallocate_Copier {
 struct BuilderState
 {
     void* buffer;
@@ -1938,11 +2065,11 @@ struct Sink
     virtual void unk10(void* buffer, uint32_t bytes) = 0;
 };
 
-void hkMapBase_clear_hkDataObjectUtil_3(BuilderState* state, Sink* sink);
+void hkMapBase_clear_Copier(BuilderState* state, Sink* sink);
 
-void hkMapBase_clearAndDeallocate_hkDataObjectUtil_3(BuilderState* state, Sink* sink)
+void hkMapBase_clearAndDeallocate_Copier(BuilderState* state, Sink* sink)
 {
-    hkMapBase_clear_hkDataObjectUtil_3(state, sink);
+    hkMapBase_clear_Copier(state, sink);
 
     if (!(state->flags & 0x80000000))
     {
@@ -1954,10 +2081,10 @@ void hkMapBase_clearAndDeallocate_hkDataObjectUtil_3(BuilderState* state, Sink* 
     state->buffer = 0;
     state->flags = 0;
 }
-}   // namespace ns_hkMapBase_clearAndDeallocate_hkDataObjectUtil_3
+}   // namespace ns_hkMapBase_clearAndDeallocate_Copier
 
 // @f4 0x1417dd8e0
-namespace ns_hkArray_expandOne_hkDataObjectUtil {
+namespace ns_hkArray_expandOne_hkDataObject_Handle {
 struct PointerArray;
 
 struct Object {
@@ -1976,7 +2103,7 @@ struct EntryArray {
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,PointerArray*,uint32_t);
 
-Object* hkArray_expandOne_hkDataObjectUtil(EntryArray* array)
+Object* hkArray_expandOne_hkDataObject_Handle(EntryArray* array)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (PointerArray*)array, 0x18);
@@ -1989,10 +2116,10 @@ Object* hkArray_expandOne_hkDataObjectUtil(EntryArray* array)
     ++array->size;
     return result;
 }
-}   // namespace ns_hkArray_expandOne_hkDataObjectUtil
+}   // namespace ns_hkArray_expandOne_hkDataObject_Handle
 
 // @f4 0x1417dd950
-namespace ns_hkMapBase_findKey_hkDataObjectUtil {
+namespace ns_hkMapBase_findKey_int {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
 typedef int hkBool32;
@@ -2067,10 +2194,10 @@ public:
 };
 
 template Dummy* hkMapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle> >::findKey(hkDataObject_Handle key) const;
-}   // namespace ns_hkMapBase_findKey_hkDataObjectUtil
+}   // namespace ns_hkMapBase_findKey_int
 
 // @f4 0x1417dd9b0
-namespace ns_hkMapBase_findKey_hkDataObjectUtil_2 {
+namespace ns_hkMapBase_findKey_hkDataObject_Handle_hkMapOperations {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
 typedef int hkBool32;
@@ -2145,10 +2272,10 @@ public:
 };
 
 template Dummy* hkMapBase<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations<hkDataObject_Handle> >::findKey(hkDataObject_Handle key) const;
-}   // namespace ns_hkMapBase_findKey_hkDataObjectUtil_2
+}   // namespace ns_hkMapBase_findKey_hkDataObject_Handle_hkMapOperations
 
 // @f4 0x1417dda10
-namespace ns_hkMapBase_findKey_hkDataObjectUtil_3 {
+namespace ns_hkMapBase_findKey_Copier {
 struct Slot {
     uint64_t key0;
     uint64_t key1;
@@ -2168,7 +2295,7 @@ struct Key {
     uint64_t key1;
 };
 
-int64_t hkMapBase_findKey_hkDataObjectUtil_2(HashTable* table, const Key* key)
+int64_t hkMapBase_findKey_Copier(HashTable* table, const Key* key)
 {
     int32_t mask = table->mask;
     if (mask > 0) {
@@ -2184,10 +2311,10 @@ int64_t hkMapBase_findKey_hkDataObjectUtil_2(HashTable* table, const Key* key)
     }
     return mask + 1;
 }
-}   // namespace ns_hkMapBase_findKey_hkDataObjectUtil_3
+}   // namespace ns_hkMapBase_findKey_Copier
 
 // @f4 0x1417dda70
-namespace ns_hkMap_findOrInsertKey_hkDataObject_Handle_hkDataObject_Handle {
+namespace ns_hkMap_findOrInsertKey_hkDataObject_Handle_hkMapOperations {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -2217,16 +2344,16 @@ class hkMap : public hkMapBase<Key, Value, Operations>
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-Dummy* hkMap_findOrInsertKey_hkDataObject_Handle_hkDataObject_Handle(hkMap<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations<hkDataObject_Handle>, hkContainerHeapAllocator>* const object, hkDataObject_Handle key, hkDataObject_Handle def)
+Dummy* hkMap_findOrInsertKey_hkDataObject_Handle_hkMapOperations(hkMap<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations<hkDataObject_Handle>, hkContainerHeapAllocator>* const object, hkDataObject_Handle key, hkDataObject_Handle def)
 {
     hkDataObject_Handle keyCopy = key;
     hkDataObject_Handle defCopy = def;
     return object->hkMapBase<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations<hkDataObject_Handle> >::findOrInsertKey((hkMemoryAllocator&)hkContainerHeapAllocator_s_alloc, keyCopy, defCopy);
 }
-}   // namespace ns_hkMap_findOrInsertKey_hkDataObject_Handle_hkDataObject_Handle
+}   // namespace ns_hkMap_findOrInsertKey_hkDataObject_Handle_hkMapOperations
 
 // @f4 0x1417ddaa0
-namespace ns_hkMapBase_findOrInsertKey_hkMemoryAllocator_hkDataObject_Handle_hkDataObject_Handle {
+namespace ns_hkMapBase_findOrInsertKey_hkDataObject_Handle_hkMapOperations {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
 typedef int hkBool32;
@@ -2360,10 +2487,10 @@ public:
 };
 
 template Dummy* hkMapBase<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations<hkDataObject_Handle> >::findOrInsertKey(hkMemoryAllocator& alloc, hkDataObject_Handle key, hkDataObject_Handle def);
-}   // namespace ns_hkMapBase_findOrInsertKey_hkMemoryAllocator_hkDataObject_Handle_hkDataObject_Handle
+}   // namespace ns_hkMapBase_findOrInsertKey_hkDataObject_Handle_hkMapOperations
 
 // @f4 0x1417dde40
-namespace ns_hkMapBase_get_hkDataObject_Handle_hkDataObject_Handle {
+namespace ns_hkMapBase_get_hkDataObject_Handle_hkMapOperations {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
 typedef int hkBool32;
@@ -2485,7 +2612,7 @@ public:
 };
 
 template hkResult hkMapBase<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations<hkDataObject_Handle> >::get(hkDataObject_Handle key, hkDataObject_Handle* out) const;
-}   // namespace ns_hkMapBase_get_hkDataObject_Handle_hkDataObject_Handle
+}   // namespace ns_hkMapBase_get_hkDataObject_Handle_hkMapOperations
 
 // @f4 0x1417ddf20
 namespace ns_hkSerializeMultiMap_getFirstIndex_hkDataObject_Handle {
@@ -2510,16 +2637,16 @@ public:
     hkMap m_indexMap;      // 0x10
 };
 
-extern "C" int hkMapBase_getWithDefault_hkDataObject_Handle_int(const void*, hkDataObject_Handle, int);
+extern "C" int hkMapBase_getWithDefault_hkDataObject_Handle(const void*, hkDataObject_Handle, int);
 
 extern "C" int hkSerializeMultiMap_getFirstIndex_hkDataObject_Handle(const hkSerializeMultiMap* self, hkDataObject_Handle k)
 {
-    return hkMapBase_getWithDefault_hkDataObject_Handle_int(&self->m_indexMap, k, -1);
+    return hkMapBase_getWithDefault_hkDataObject_Handle(&self->m_indexMap, k, -1);
 }
 }   // namespace ns_hkSerializeMultiMap_getFirstIndex_hkDataObject_Handle
 
 // @f4 0x1417ddf50
-namespace ns_hkSerializeMultiMap_getFreeIndex_hkDataObjectUtil {
+namespace ns_hkSerializeMultiMap_getFreeIndex_hkDataObject_Handle {
 class hkMemoryAllocator;
 
 // The container heap allocator object.
@@ -2602,4 +2729,2703 @@ int hkSerializeMultiMap<hkDataObject_Handle, Copier::PointerPatch, hkMap<hkDataO
     m_valueChain.m_size++;
     return index;
 }
-}   // namespace ns_hkSerializeMultiMap_getFreeIndex_hkDataObjectUtil
+}   // namespace ns_hkSerializeMultiMap_getFreeIndex_hkDataObject_Handle
+
+// @f4 0x1417de200
+namespace ns_hkMapBase_getWithDefault_int {
+typedef uint32_t hkUint32;
+typedef uint64_t hkUlong;
+typedef int hkBool32;
+
+struct hkDataObject_Handle
+{
+    void* p0;
+    void* p1;
+};
+
+template<typename KEY>
+struct hkMapOperations;
+
+template<>
+struct hkMapOperations<hkDataObject_Handle>
+{
+    static hkUint32 hash(const hkDataObject_Handle& key, hkUint32 mod)
+    {
+        return hkUint32(hkUlong(key.p0) >> 4) * 2654435761U & mod;
+    }
+
+    static hkBool32 isValid(const hkDataObject_Handle& key)
+    {
+        return key.p0 != reinterpret_cast<void*>(hkUlong(-1));
+    }
+
+    static hkBool32 equal(const hkDataObject_Handle& key0, const hkDataObject_Handle& key1)
+    {
+        return key0.p0 == key1.p0 && key0.p1 == key1.p1;
+    }
+};
+
+template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
+class hkMapBase
+{
+public:
+    struct Pair
+    {
+        KEY key;
+        VAL val;
+    };
+
+    // The value stored for key, or def when key is absent.
+    // src: PC_PDB_2019 0x1417de200
+    VAL getWithDefault(KEY key, VAL def) const
+    {
+        if (m_hashMod > 0)
+        {
+            for (hkUint32 i = OPS::hash(key, m_hashMod); OPS::isValid(m_elem[i].key); i = (i + 1) & m_hashMod)
+            {
+                if (OPS::equal(m_elem[i].key, key))
+                {
+                    return m_elem[i].val;
+                }
+            }
+        }
+        return def;
+    }
+
+    Pair* m_elem;
+    int   m_numElems;
+    int   m_hashMod;
+};
+
+template int hkMapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle> >::getWithDefault(
+    hkDataObject_Handle key, int def) const;
+}   // namespace ns_hkMapBase_getWithDefault_int
+
+// @f4 0x1417de290
+namespace ns_hkMapBase_getWithDefault_hkDataObject_Handle_hkMapOperations {
+typedef uint32_t hkUint32;
+typedef uint64_t hkUlong;
+typedef int hkBool32;
+
+struct hkDataObject_Handle
+{
+    void* p0;
+    void* p1;
+};
+
+template<typename KEY>
+struct hkMapOperations;
+
+template<>
+struct hkMapOperations<hkDataObject_Handle>
+{
+    static hkUint32 hash(const hkDataObject_Handle& key, hkUint32 mod)
+    {
+        return hkUint32(hkUlong(key.p0) >> 4) * 2654435761U & mod;
+    }
+
+    static hkBool32 isValid(const hkDataObject_Handle& key)
+    {
+        return key.p0 != reinterpret_cast<void*>(hkUlong(-1));
+    }
+
+    static hkBool32 equal(const hkDataObject_Handle& key0, const hkDataObject_Handle& key1)
+    {
+        return key0.p0 == key1.p0 && key0.p1 == key1.p1;
+    }
+};
+
+template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
+class hkMapBase
+{
+public:
+    struct Pair
+    {
+        KEY key;
+        VAL val;
+    };
+
+    // The value stored for key, or def when key is absent.
+    // src: PC_PDB_2019 0x1417de290
+    VAL getWithDefault(KEY key, VAL def) const
+    {
+        if (m_hashMod > 0)
+        {
+            for (hkUint32 i = OPS::hash(key, m_hashMod); OPS::isValid(m_elem[i].key); i = (i + 1) & m_hashMod)
+            {
+                if (OPS::equal(m_elem[i].key, key))
+                {
+                    return m_elem[i].val;
+                }
+            }
+        }
+        return def;
+    }
+
+    Pair* m_elem;
+    int   m_numElems;
+    int   m_hashMod;
+};
+
+template hkDataObject_Handle hkMapBase<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations<hkDataObject_Handle> >::getWithDefault(
+    hkDataObject_Handle key, hkDataObject_Handle def) const;
+}   // namespace ns_hkMapBase_getWithDefault_hkDataObject_Handle_hkMapOperations
+
+// @f4 0x1417de350
+namespace ns_hkMapBase_hasKey_hkDataObject_Handle_hkMapOperations {
+struct QueryContext
+{
+    uint64_t unk00;
+    uint32_t unk08;
+    int32_t limit;
+};
+
+extern "C" int hkMapBase_findKey_hkDataObject_Handle_hkMapOperations(QueryContext* context, void* data);
+
+bool* hkMapBase_hasKey_hkDataObject_Handle(QueryContext* context, bool* output, const void* data)
+{
+    __m128 scratch = _mm_loadu_ps((const float*)data);
+    int value = hkMapBase_findKey_hkDataObject_Handle_hkMapOperations(context, &scratch);
+    *output = value <= context->limit;
+    return output;
+}
+}   // namespace ns_hkMapBase_hasKey_hkDataObject_Handle_hkMapOperations
+
+// @f4 0x1417de3f0
+namespace ns_hkMapBase_init_hkDataObjectUtil {
+struct Slot {
+    uint64_t unk00;
+    uint8_t unk08[0x18];
+};
+
+struct Table {
+    Slot* slots;
+    uint32_t unk08;
+    uint32_t unk0c;
+};
+
+void hkMapBase_init_hkDataObjectUtil(Table* table, Slot* slots, uint32_t byteSize)
+{
+    uint32_t count = byteSize >> 5;
+    table->slots = slots;
+    table->unk08 = 0x80000000;
+    uint64_t remaining = count;
+    table->unk0c = count - 1;
+    if ((int32_t)count > 0)
+    {
+        uint64_t index = 0;
+        do {
+            table->slots[index].unk00 = ~0ull;
+            ++index;
+            --remaining;
+        } while (remaining != 0);
+    }
+}
+}   // namespace ns_hkMapBase_init_hkDataObjectUtil
+
+// @f4 0x1417de440
+namespace ns_hkMap_insert_int_hkMapOperations {
+// src: PC_PDB_2019 0x1417de440
+
+struct hkDataObject_Handle
+{
+    void* p0; // 0x00
+    void* p1; // 0x08
+};
+
+extern char hkContainerHeapAllocator_s_alloc;
+
+extern "C" unsigned int hkMapBase_insert_hkDataObject_Handle(const void*, void*, hkDataObject_Handle, int);
+
+extern "C" unsigned int hkMap_insert_hkMapOperations(const void* self, hkDataObject_Handle key, int val)
+{
+    return hkMapBase_insert_hkDataObject_Handle(self, &hkContainerHeapAllocator_s_alloc, key, val);
+}
+}   // namespace ns_hkMap_insert_int_hkMapOperations
+
+// @f4 0x1417de470
+namespace ns_hkMap_insert_hkDataObject_Handle_hkMapOperations {
+typedef uint32_t hkUint32;
+typedef hkUint32 hkBool32;
+
+enum hkResultEnum
+{
+    HK_SUCCESS = 0,
+    HK_FAILURE = 1
+};
+
+struct hkResult
+{
+    hkResultEnum m_enum;
+};
+
+class Dummy;
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+};
+
+struct hkDataObject_Handle
+{
+    void* p0;
+    void* p1;
+};
+
+
+template<typename KEY>
+struct hkMapOperations;
+
+template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
+class hkMapBase
+{
+public:
+    typedef Dummy* Iterator;
+
+    struct Pair
+    {
+        KEY key;
+        VAL val;
+    };
+
+    hkBool32 insert(hkMemoryAllocator& alloc, KEY key, VAL val);
+
+    Pair* m_elem;
+    int   m_numElems;
+    int   m_hashMod;
+};
+
+struct hkContainerHeapAllocator
+{
+    struct Allocator : public hkMemoryAllocator
+    {
+    };
+
+    static hkMemoryAllocator& get(const void*);
+};
+
+// hkContainerHeapAllocator::s_alloc
+extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
+
+inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
+{
+    return hkContainerHeapAllocator_s_alloc;
+}
+
+template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY>, typename Allocator = hkContainerHeapAllocator>
+class hkMap : public hkMapBase<KEY, VAL, OPS>
+{
+public:
+    typedef hkMapBase<KEY, VAL, OPS> ParentType;
+    typedef typename ParentType::Iterator Iterator;
+
+    // Inserts or overwrites key; true when key was new.
+    // src: PC_PDB_2019 0x1417de470
+    hkBool32 insert(KEY key, VAL val)
+    {
+        return ParentType::insert(Allocator::get(this), key, val);
+    }
+};
+
+template hkBool32 hkMap<hkDataObject_Handle, hkDataObject_Handle>::insert(hkDataObject_Handle key, hkDataObject_Handle val);
+}   // namespace ns_hkMap_insert_hkDataObject_Handle_hkMapOperations
+
+// @f4 0x1417de4a0
+namespace ns_hkMap_insert_Copier {
+class hkMemoryAllocator {
+public:
+    virtual void Slot0();
+};
+
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+
+class hkContainerHeapAllocator {
+public:
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+template <typename K> struct hkMapOperations {};
+
+struct hkVariant { void* m_object; void* m_class; };
+struct hkDataObject_Handle { void* p0; void* p1; };
+namespace Copier {
+struct LiveObjectInfo { hkVariant m_variant; int m_refCount; int m_size; };
+}
+
+template <typename K, typename V, typename Ops>
+class hkMapBase
+{
+public:
+    unsigned int insert(hkMemoryAllocator& alloc, K key, V val);
+
+    void* m_elem;
+    unsigned int m_numElems;
+    unsigned int m_hashMod;
+};
+
+template <typename K, typename V, typename Ops, typename A>
+class hkMap : public hkMapBase<K, V, Ops>
+{
+public:
+    unsigned int insert(K key, V val);
+};
+
+// src: PC_PDB_2019 0x1417de4a0
+template <>
+unsigned int hkMap<hkDataObject_Handle, Copier::LiveObjectInfo, hkMapOperations<hkDataObject_Handle>, hkContainerHeapAllocator>::insert(hkDataObject_Handle key, Copier::LiveObjectInfo val)
+{
+    return hkMapBase<hkDataObject_Handle, Copier::LiveObjectInfo, hkMapOperations<hkDataObject_Handle> >::insert(hkContainerHeapAllocator::get(), key, val);
+}
+}   // namespace ns_hkMap_insert_Copier
+
+// @f4 0x1417de4e0
+namespace ns_hkMapBase_insert_int {
+class hkMemoryAllocator;
+
+struct hkDataObject_Handle
+{
+    void* p0;
+    void* p1;
+};
+
+struct hkResult
+{
+    int m_enum;
+    hkResult() {}
+    hkResult(int e) : m_enum(e) {}
+};
+
+template <typename T> struct hkMapOperations {};
+
+template <typename K, typename V, typename Ops>
+class hkMapBase
+{
+public:
+    struct Pair
+    {
+        K key;
+        V value;
+    };
+    unsigned int insert(hkMemoryAllocator& alloc, K key, V val);
+
+protected:
+    hkResult resizeTable(hkMemoryAllocator& alloc, int numElems);
+
+
+public:
+    Pair* m_elem;
+    int m_numElems;
+    int m_hashMod;
+};
+
+static inline bool IsEmpty(const hkDataObject_Handle& k) { return k.p0 == (void*)-1; }
+static inline bool Equal(const hkDataObject_Handle& a, const hkDataObject_Handle& b) { return a.p0 == b.p0 && a.p1 == b.p1; }
+
+// src: PC_PDB_2019 0x1417de4e0
+template <>
+unsigned int hkMapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle> >::insert(hkMemoryAllocator& alloc, hkDataObject_Handle key, int val)
+{
+    if (((m_numElems & 0x7fffffff) * 2) > m_hashMod)
+        resizeTable(alloc, m_hashMod * 2 + 2);
+    uint32_t i = (((uint32_t)((uint64_t)key.p0 >> 4)) * 0x9e3779b1u) & m_hashMod;
+    unsigned int isNew = 1;
+    while (!IsEmpty(m_elem[i].key))
+    {
+        if (Equal(m_elem[i].key, key))
+        {
+            isNew = 0;
+            break;
+        }
+        i = (i + 1) & m_hashMod;
+    }
+    m_numElems += isNew;
+    m_elem[i].key = key;
+    m_elem[i].value = val;
+    return isNew;
+}
+}   // namespace ns_hkMapBase_insert_int
+
+// @f4 0x1417de5c0
+namespace ns_hkMapBase_insert_hkDataObject_Handle_hkMapOperations {
+class hkMemoryAllocator;
+
+struct hkDataObject_Handle
+{
+    void* p0;
+    void* p1;
+};
+
+struct hkResult
+{
+    int m_enum;
+    hkResult() {}
+    hkResult(int e) : m_enum(e) {}
+};
+
+template <typename T> struct hkMapOperations {};
+
+template <typename K, typename V, typename Ops>
+class hkMapBase
+{
+public:
+    struct Pair
+    {
+        K key;
+        V value;
+    };
+    unsigned int insert(hkMemoryAllocator& alloc, K key, V val);
+
+protected:
+    hkResult resizeTable(hkMemoryAllocator& alloc, int numElems);
+
+
+public:
+    Pair* m_elem;
+    int m_numElems;
+    int m_hashMod;
+};
+
+static inline bool IsEmpty(const hkDataObject_Handle& k) { return k.p0 == (void*)-1; }
+static inline bool Equal(const hkDataObject_Handle& a, const hkDataObject_Handle& b) { return a.p0 == b.p0 && a.p1 == b.p1; }
+
+// src: PC_PDB_2019 0x1417de5c0
+template <>
+unsigned int hkMapBase<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations<hkDataObject_Handle> >::insert(hkMemoryAllocator& alloc, hkDataObject_Handle key, hkDataObject_Handle val)
+{
+    if (((m_numElems & 0x7fffffff) * 2) > m_hashMod)
+        resizeTable(alloc, m_hashMod * 2 + 2);
+    uint32_t i = (((uint32_t)((uint64_t)key.p0 >> 4)) * 0x9e3779b1u) & m_hashMod;
+    unsigned int isNew = 1;
+    while (!IsEmpty(m_elem[i].key))
+    {
+        if (Equal(m_elem[i].key, key))
+        {
+            isNew = 0;
+            break;
+        }
+        i = (i + 1) & m_hashMod;
+    }
+    m_numElems += isNew;
+    m_elem[i].key = key;
+    m_elem[i].value = val;
+    return isNew;
+}
+}   // namespace ns_hkMapBase_insert_hkDataObject_Handle_hkMapOperations
+
+// @f4 0x1417de6a0
+namespace ns_hkMapBase_insert_Copier {
+typedef uint32_t hkUint32;
+typedef uint64_t hkUlong;
+typedef int hkBool32;
+
+class Dummy;
+
+enum hkResultEnum
+{
+    HK_SUCCESS = 0,
+    HK_FAILURE = 1
+};
+
+struct hkResult
+{
+    hkResult(hkResultEnum b) : m_enum(b) {}
+
+    hkResultEnum m_enum;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+};
+
+namespace hkMath
+{
+    template<typename T>
+    inline T max2(T x, T y)
+    {
+        return (x > y) ? x : y;
+    }
+}
+
+struct hkDataObject_Handle
+{
+    void* p0;
+    void* p1;
+};
+
+template<typename KEY>
+struct hkMapOperations;
+
+template<>
+struct hkMapOperations<hkDataObject_Handle>
+{
+    static hkUint32 hash(const hkDataObject_Handle& key, hkUint32 mod)
+    {
+        return hkUint32(hkUlong(key.p0) >> 4) * 2654435761U & mod;
+    }
+
+    static void invalidate(hkDataObject_Handle& key)
+    {
+        key.p0 = reinterpret_cast<void*>(hkUlong(-1));
+    }
+
+    static hkBool32 isValid(const hkDataObject_Handle& key)
+    {
+        return key.p0 != reinterpret_cast<void*>(hkUlong(-1));
+    }
+
+    static hkBool32 equal(const hkDataObject_Handle& key0, const hkDataObject_Handle& key1)
+    {
+        return key0.p0 == key1.p0 && key0.p1 == key1.p1;
+    }
+};
+
+class hkClass;
+
+class Copier
+{
+public:
+    struct LiveObjectInfo
+    {
+        void* m_object;
+        const hkClass* m_class;
+        hkUlong m_userData;
+    };
+};
+
+template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
+class hkMapBase
+{
+public:
+    struct Pair
+    {
+        KEY key;
+        VAL val;
+    };
+
+    typedef class Dummy* Iterator;
+
+    enum
+    {
+        DONT_DEALLOCATE_FLAG = 0x80000000,
+        s_minimumCapacity = 8
+    };
+
+    enum
+    {
+        NUM_ELEMS_MASK = 0x7FFFFFFF
+    };
+
+protected:
+    hkResult resizeTable(hkMemoryAllocator& alloc, int newcap);
+
+public:
+    // Inserts or overwrites key; returns whether the key was new.
+    // src: PC_PDB_2019 0x1417de6a0
+    hkUint32 insert(hkMemoryAllocator& alloc, KEY key, VAL val)
+    {
+        {
+            int numElems = m_numElems & static_cast<int>(NUM_ELEMS_MASK);
+            if ((numElems + numElems) > m_hashMod)
+            {
+                resizeTable(alloc, m_hashMod + m_hashMod + 2);
+            }
+        }
+
+        hkUint32 i;
+        hkBool32 isNewKey = true;
+        for (i = OPS::hash(key, m_hashMod); OPS::isValid(m_elem[i].key); i = (i + 1) & m_hashMod)
+        {
+            if (OPS::equal(m_elem[i].key, key))
+            {
+                isNewKey = false;
+                break;
+            }
+        }
+
+        m_numElems += isNewKey;
+
+        m_elem[i].key = key;
+        m_elem[i].val = val;
+        return isNewKey;
+    }
+
+    Pair* m_elem;
+    int   m_numElems;
+    int   m_hashMod;
+};
+
+template hkUint32 hkMapBase<hkDataObject_Handle, Copier::LiveObjectInfo, hkMapOperations<hkDataObject_Handle> >::insert(hkMemoryAllocator& alloc, hkDataObject_Handle key, Copier::LiveObjectInfo val);
+}   // namespace ns_hkMapBase_insert_Copier
+
+// @f4 0x1417de7b0
+namespace ns_hkSerializeMultiMap_insert_hkDataObject_Handle {
+typedef uint32_t hkUint32;
+typedef hkUint32 hkBool32;
+typedef unsigned __int64 hkUlong;
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+};
+
+struct hkDataObject_Handle
+{
+    void* p0;
+    void* p1;
+};
+
+template<typename KEY>
+struct hkMapOperations;
+
+template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
+class hkMapBase
+{
+public:
+    struct Pair
+    {
+        KEY key;
+        VAL val;
+    };
+
+    VAL getWithDefault(KEY key, VAL def) const;
+
+    hkBool32 insert(hkMemoryAllocator& alloc, KEY key, VAL val);
+
+    Pair* m_elem;
+    int   m_numElems;
+    int   m_hashMod;
+};
+
+struct hkContainerHeapAllocator
+{
+    struct Allocator : public hkMemoryAllocator
+    {
+    };
+
+    static hkMemoryAllocator& get(const void*);
+};
+
+// hkContainerHeapAllocator::s_alloc
+extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
+
+inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
+{
+    return hkContainerHeapAllocator_s_alloc;
+}
+
+template<typename KEY, typename VAL, typename OPS, typename Allocator>
+class hkMap : public hkMapBase<KEY, VAL, OPS>
+{
+public:
+    hkBool32 insert(KEY key, VAL val) { return hkMapBase<KEY, VAL, OPS>::insert(Allocator::get(this), key, val); }
+};
+
+template<typename T, typename Allocator>
+class hkArray
+{
+public:
+    T& operator[](int i) { return m_data[i]; }
+
+    T*  m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template<typename K, typename V, typename M>
+class hkSerializeMultiMap
+{
+public:
+    struct Value
+    {
+        V   value;
+        int next;
+    };
+
+    // Adds v to the front of the chain of k.
+    // src: PC_PDB_2019 0x1417de7b0
+    hkBool32 insert(K k, const V& v)
+    {
+        int next = m_indexMap.getWithDefault(k, -1);
+        int i = getFreeIndex();
+        Value& slot = m_valueChain[i];
+        slot.value = v;
+        slot.next = next;
+        return m_indexMap.insert(k, i);
+    }
+
+protected:
+    int getFreeIndex();
+
+public:
+    hkArray<Value, hkContainerHeapAllocator> m_valueChain;
+    M m_indexMap;
+    int m_freeChainStart;
+};
+
+class hkBool
+{
+public:
+    char m_bool;
+};
+
+class Copier
+{
+public:
+    struct PointerPatch
+    {
+        void*  m_addr;
+        hkBool m_isVariant;
+        hkBool m_isOwning;
+    };
+};
+
+template hkBool32 hkSerializeMultiMap<hkDataObject_Handle, Copier::PointerPatch, hkMap<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle>, hkContainerHeapAllocator> >::insert(hkDataObject_Handle k, const Copier::PointerPatch& v);
+}   // namespace ns_hkSerializeMultiMap_insert_hkDataObject_Handle
+
+// @f4 0x1417de870
+namespace ns_hkMapBase_isOk_hkDataObject_Handle_hkMapOperations {
+typedef uint32_t hkUint32;
+typedef uint64_t hkUlong;
+typedef int hkBool32;
+
+class Dummy;
+
+class hkBool
+{
+public:
+    hkBool(bool b) : m_bool(static_cast<char>(b)) {}
+
+    char m_bool;
+};
+
+enum hkResultEnum
+{
+    HK_SUCCESS = 0,
+    HK_FAILURE = 1
+};
+
+struct hkResult
+{
+    hkResult(hkResultEnum b) : m_enum(b) {}
+
+    hkResultEnum m_enum;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+};
+
+namespace hkMath
+{
+    template<typename T>
+    inline T max2(T x, T y)
+    {
+        return (x > y) ? x : y;
+    }
+}
+
+struct hkDataObject_Handle
+{
+    void* p0;
+    void* p1;
+};
+
+template<typename KEY>
+struct hkMapOperations;
+
+template<>
+struct hkMapOperations<hkDataObject_Handle>
+{
+    static hkUint32 hash(const hkDataObject_Handle& key, hkUint32 mod)
+    {
+        return hkUint32(hkUlong(key.p0) >> 4) * 2654435761U & mod;
+    }
+
+    static hkBool32 isValid(const hkDataObject_Handle& key)
+    {
+        return key.p0 != reinterpret_cast<void*>(hkUlong(-1));
+    }
+
+    static hkBool32 equal(const hkDataObject_Handle& key0, const hkDataObject_Handle& key1)
+    {
+        return key0.p0 == key1.p0 && key0.p1 == key1.p1;
+    }
+};
+
+template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
+class hkMapBase
+{
+public:
+    struct Pair
+    {
+        KEY key;
+        VAL val;
+    };
+
+    typedef class Dummy* Iterator;
+
+    enum
+    {
+        DONT_DEALLOCATE_FLAG = 0x80000000,
+        s_minimumCapacity = 8
+    };
+
+    enum
+    {
+        NUM_ELEMS_MASK = 0x7FFFFFFF
+    };
+
+protected:
+    hkResult resizeTable(hkMemoryAllocator& alloc, int newcap);
+
+public:
+    Iterator findKey(KEY key) const;
+
+    bool isValid(Iterator it) const { return static_cast<int>(reinterpret_cast<hkUlong>(it)) <= m_hashMod; }
+
+    VAL getValue(Iterator it) const { return m_elem[static_cast<int>(reinterpret_cast<hkUlong>(it))].val; }
+
+    // Checks that every entry can be reached from its hash.
+    // src: PC_PDB_2019 0x1417de870
+    hkBool isOk() const
+    {
+        for (int i = 0; i <= m_hashMod; ++i)
+        {
+            if (OPS::isValid(m_elem[i].key))
+            {
+                hkUint32 j = OPS::hash(m_elem[i].key, m_hashMod);
+                while (!OPS::equal(m_elem[j].key, m_elem[i].key))
+                {
+                    j = (j + 1) & m_hashMod;
+                }
+            }
+        }
+        return true;
+    }
+
+    Pair* m_elem;
+    int   m_numElems;
+    int   m_hashMod;
+};
+
+template hkBool hkMapBase<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations<hkDataObject_Handle> >::isOk() const;
+}   // namespace ns_hkMapBase_isOk_hkDataObject_Handle_hkMapOperations
+
+// @f4 0x1417de900
+namespace ns_Copier_isReferencedObject {
+extern uint8_t hkReferencedObjectClass_2[];
+extern uint64_t hkClass_isSuperClass(uint64_t, uint64_t, uint64_t);
+extern uint64_t hkClass_hasVtable(uint64_t, uint64_t);
+
+uint64_t Copier_isReferencedObject(uint64_t argument1,uint64_t argument2)
+{
+  char *value1;
+  uint8_t buffer18 [8];
+  uint8_t buffer20 [8];
+
+  value1 = (char *)hkClass_hasVtable((uint64_t)(argument2), (uint64_t)(buffer18));
+  if (*value1 != '\0') {
+    value1 = (char *)hkClass_isSuperClass((uint64_t)(hkReferencedObjectClass_2), (uint64_t)(buffer20), (uint64_t)(argument2));
+    if (*value1 != '\0') {
+      return 1;
+    }
+  }
+  return 0;
+}
+}   // namespace ns_Copier_isReferencedObject
+
+// @f4 0x1417dead0
+namespace ns_Copier_postFinishObjects {
+typedef void (*Callback1V)(uint64_t);
+extern uint64_t hkClass_getAttribute(uint64_t, uint64_t);
+
+void Copier_postFinishObjects(int64_t argument1)
+{
+  uint64_t value1;
+  uint64_t *value2;
+  uint64_t *value3;
+
+  value3 = *(uint64_t **)(argument1 + 0x58);
+  if (value3 < value3 + (int64_t)*(int *)(argument1 + 0x60) * 2) {
+    do {
+      value1 = *value3;
+      value2 = (uint64_t *)hkClass_getAttribute((uint64_t)(value3[1]), (uint64_t)("hk.PostFinish"));
+      ((Callback1V)(*(uint64_t *)*value2))((uint64_t)(value1));
+      value3 = value3 + 2;
+    } while (value3 < (uint64_t *)
+                      ((int64_t)*(int *)(argument1 + 0x60) * 0x10 + *(int64_t *)(argument1 + 0x58)));
+  }
+  return;
+}
+}   // namespace ns_Copier_postFinishObjects
+
+// @f4 0x1417deb40
+namespace ns_Copier_processPointersAndAllocations {
+// src: Havok 2013.2.0 SDK, Common/Serialize/Data/Util/hkDataObjectUtil.cpp
+
+class hkClassNameRegistry;
+class hkPackfileData;
+
+// hkDataObjectDeclarations.h
+struct hkDataObject_Handle
+{
+    void* p0;
+    void* p1;
+    hkBool32 operator==(const hkDataObject_Handle& h) const { return p0 == h.p0 && p1 == h.p1; }
+    hkBool32 operator!=(const hkDataObject_Handle& h) const { return p0 != h.p0 || p1 != h.p1; }
+};
+
+template <>
+struct hkMapOperations<hkDataObject_Handle>
+{
+    inline static unsigned hash(hkDataObject_Handle key, unsigned mod) { return unsigned(((hkUlong(key.p0) >> 4) * 2654435761U) & (unsigned)(-1)) & mod; }
+    inline static void invalidate(hkDataObject_Handle& key) { key.p0 = (void*)(hkUlong)(-1); key.p1 = (void*)(hkUlong)(-1); }
+    inline static hkBool32 isValid(hkDataObject_Handle key) { return key.p0 != (void*)(hkUlong)(-1); }
+    inline static hkBool32 equal(hkDataObject_Handle key0, hkDataObject_Handle key1) { return key0 == key1; }
+};
+
+// hkSerializeMultiMap.h (declarations only)
+template <typename KeyType, typename ItemType, typename IndexMapType>
+class hkSerializeMultiMap
+{
+public:
+    struct Value
+    {
+        ItemType value;
+        int next;
+    };
+
+    hkArray<Value> m_valueChain;
+    IndexMapType m_indexMap;
+    int m_freeChainStart;
+};
+
+// hkCachedHashMap.h, hkStringMap.h (declarations only)
+template <typename MapOps, typename MapAlloc>
+class hkCachedHashMap
+{
+protected:
+    struct Elem
+    {
+        hkUlong hash;
+        hkUlong key;
+        hkUlong value;
+    };
+
+    Elem* m_elem;
+    int m_numElems;
+    int m_hashMod;
+    MapOps m_ops;
+};
+
+struct hkStringMapOperations
+{
+};
+
+template <typename StoredData, typename MapAlloc = hkContainerHeapAllocator>
+class hkStringMap
+{
+private:
+    hkCachedHashMap<hkStringMapOperations, MapAlloc> m_map;
+};
+
+// hkResource.h, hkPackfileData.h (the members this function touches)
+class hkResource : public hkReferencedObject
+{
+public:
+    struct Export
+    {
+        const char* name;
+        void* data;
+    };
+
+    struct Import
+    {
+        const char* name;
+        void** location;
+    };
+};
+
+class hkPackfileData : public hkResource
+{
+public:
+    void addAllocation(void* p) { m_memory.pushBack(p); }
+    void addChunk(void* p, int n, HK_MEMORY_CLASS c) { m_chunks.pushBack(Chunk(p, n, c)); }
+
+protected:
+    struct Chunk
+    {
+        Chunk(void* p, int n, HK_MEMORY_CLASS c) : pointer(p), numBytes(n), memClass(c) {}
+        Chunk() {}
+        void* pointer;
+        int numBytes;
+        HK_MEMORY_CLASS memClass;
+    };
+
+    typedef hkPointerMap<void*, const char*> TrackedObjectMap;
+    typedef hkStringMap<const void*> TrackedTypeMap;
+
+    void* m_topLevelObject;
+    char* m_name;
+    TrackedObjectMap m_trackedObjects;
+    mutable TrackedTypeMap m_trackedTypes;
+    hkRefPtr<const hkClassNameRegistry> m_packfileClassRegistry;
+    hkBool32 m_destructorsEnabled;
+    hkArray<void*> m_memory;
+    hkArray<Chunk> m_chunks;
+    hkArray<Export> m_exports;
+    hkArray<Import> m_imports;
+    hkArray<hkVariant> m_postFinishObjects;
+};
+
+// hkDataObjectToNative.h
+class hkDataObjectToNative
+{
+public:
+    struct PointerInfo
+    {
+        hkDataObject_Handle m_handle;
+        void* m_addr;
+        hkBool m_isVariant;
+        hkBool m_isOwning;
+    };
+
+    struct Alloc
+    {
+        void* m_addr;
+        int m_size;
+    };
+
+    struct CopyInfoOut
+    {
+        hkArray<PointerInfo>::Temp pointersOut;
+        hkArray<Alloc>::Temp allocs;
+    };
+};
+
+struct Copier
+{
+    struct LiveObjectInfo
+    {
+        hkVariant m_variant;
+        int m_refCount;
+        int m_size;
+    };
+
+    struct PointerPatch
+    {
+        void* m_addr;
+        hkBool m_isVariant;
+        hkBool m_isOwning;
+    };
+
+    typedef hkMap<hkDataObject_Handle, int> IndexMapType;
+    typedef hkMap<hkDataObject_Handle, LiveObjectInfo> LiveObjectInfoFromHandle;
+
+    hkArray<hkDataObject_Handle> m_todos;
+    hkSerializeMultiMap<hkDataObject_Handle, PointerPatch, IndexMapType> m_pointerPatchesFromHandle;
+    LiveObjectInfoFromHandle m_liveInfoFromHandle;
+    hkArray<hkDataObject_Handle> m_copyStack;
+    hkArray<hkVariant> m_postFinishObjects;
+
+    hkRefPtr<const hkClassNameRegistry> m_classReg;
+    hkRefPtr<hkPackfileData> m_trackedData;
+    hkBool32 m_allocatedOnHeap;
+    hkBool32 m_destroyOnCopy;
+
+    hkResult resolvePointer(const PointerPatch& patch, const hkDataObject_Handle& handle);
+    hkResult processPointersAndAllocations(const hkDataObjectToNative::CopyInfoOut& infoOut);
+};
+
+hkResult Copier::processPointersAndAllocations(const hkDataObjectToNative::CopyInfoOut& infoOut)
+{
+    // remember any allocations
+    for (int i = 0; i < infoOut.allocs.getSize(); ++i)
+    {
+        const hkDataObjectToNative::Alloc& alloc = infoOut.allocs[i];
+        if (alloc.m_size != -1)
+        {
+            m_trackedData->addChunk(alloc.m_addr, alloc.m_size, HK_MEMORY_CLASS_SERIALIZE);
+        }
+        else
+        {
+            m_trackedData->addAllocation(alloc.m_addr);
+        }
+    }
+
+    // handle any pointers
+    for (int i = 0; i < infoOut.pointersOut.getSize(); ++i)
+    {
+        const hkDataObjectToNative::PointerInfo& info = infoOut.pointersOut[i];
+        PointerPatch patch = { info.m_addr, info.m_isVariant, info.m_isOwning };
+        if (resolvePointer(patch, info.m_handle) == HK_FAILURE)
+        {
+            return HK_FAILURE; // circular ref
+        }
+    }
+    return HK_SUCCESS;
+}
+}   // namespace ns_Copier_processPointersAndAllocations
+
+// @f4 0x1417deca0
+namespace ns_hkArray_void_hkContainerHeapAllocator_pushBack_hkDataObjectUtil {
+// pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
+// when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
+// stand-ins until include/ has them.
+
+// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+};
+
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // the allocator of container buffers
+
+inline hkMemoryAllocator& ContainerAllocator()
+{
+    return hkContainerHeapAllocator_s_alloc;
+}
+
+// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the plain-data overload)
+struct hkArrayUtil
+{
+    template <class T>
+    static void constructWithCopy(T* t, int n, const T& tcopy)
+    {
+        for (int i = 0; i < n; ++i)
+            t[i] = tcopy;
+    }
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and .inl
+template <class T>
+class hkArray
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = 0x3FFFFFFF
+    };
+
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+
+    void pushBack(const T& t);
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
+
+template <class T>
+void hkArray<T>::pushBack(const T& t)
+{
+    if (m_size == getCapacity())
+        hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    m_size++;
+}
+
+template void hkArray<uint64_t>::pushBack(const uint64_t& t);
+}   // namespace ns_hkArray_void_hkContainerHeapAllocator_pushBack_hkDataObjectUtil
+
+// @f4 0x1417ded00
+namespace ns_hkArray_hkPackfileData_Chunk_hkContainerHeapAllocator_pushBack {
+struct Entry
+{
+    uint64_t unknown000;
+    uint64_t unknown008;
+};
+
+struct Array
+{
+    Entry* entries;
+    int32_t count;
+    int32_t capacityAndFlags;
+};
+
+extern unsigned char hkContainerHeapAllocator_s_alloc[];
+
+void hkArrayUtil_reserveMore(unsigned char* allocator, Array* array, int entrySize);
+
+void hkArray_hkPackfileData_Chunk_hkContainerHeapAllocator_pushBack(Array* array, const Entry* source)
+{
+    if (array->count == (array->capacityAndFlags & 0x3fffffff))
+        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(Entry));
+    Entry* entry = array->entries + array->count;
+    if (entry != nullptr)
+    {
+        entry->unknown000 = source->unknown000;
+        entry->unknown008 = source->unknown008;
+    }
+    array->count++;
+}
+}   // namespace ns_hkArray_hkPackfileData_Chunk_hkContainerHeapAllocator_pushBack
+
+// @f4 0x1417ded60
+namespace ns_hkArray_hkDataObject_Handle_hkContainerHeapAllocator_pushBack {
+struct Entry
+{
+    uint64_t unknown000;
+    uint64_t unknown008;
+};
+
+struct Array
+{
+    Entry* entries;
+    int32_t count;
+    int32_t capacityAndFlags;
+};
+
+extern unsigned char hkContainerHeapAllocator_s_alloc[];
+
+void hkArrayUtil_reserveMore(unsigned char* allocator, Array* array, int entrySize);
+
+void hkArray_hkDataObject_Handle_hkContainerHeapAllocator_pushBack(Array* array, const Entry* source)
+{
+    if (array->count == (array->capacityAndFlags & 0x3fffffff))
+        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(Entry));
+    Entry* entry = array->entries + array->count;
+    if (entry != nullptr)
+    {
+        entry->unknown000 = source->unknown000;
+        entry->unknown008 = source->unknown008;
+    }
+    array->count++;
+}
+}   // namespace ns_hkArray_hkDataObject_Handle_hkContainerHeapAllocator_pushBack
+
+// @f4 0x1417dedc0
+namespace ns_hkMapBase_remove_hkDataObject_Handle_int_Dummy {
+typedef uint32_t hkUint32;
+typedef uint64_t hkUlong;
+typedef int hkBool32;
+
+class Dummy;
+
+struct hkDataObject_Handle
+{
+    void* p0;
+    void* p1;
+};
+
+template<typename KEY>
+struct hkMapOperations;
+
+template<>
+struct hkMapOperations<hkDataObject_Handle>
+{
+    static hkUint32 hash(const hkDataObject_Handle& key, hkUint32 mod)
+    {
+        return hkUint32(hkUlong(key.p0) >> 4) * 2654435761U & mod;
+    }
+
+    static void invalidate(hkDataObject_Handle& key)
+    {
+        key.p0 = reinterpret_cast<void*>(hkUlong(-1));
+    }
+
+    static hkBool32 isValid(const hkDataObject_Handle& key)
+    {
+        return key.p0 != reinterpret_cast<void*>(hkUlong(-1));
+    }
+
+    static hkBool32 equal(const hkDataObject_Handle& key0, const hkDataObject_Handle& key1)
+    {
+        return key0.p0 == key1.p0 && key0.p1 == key1.p1;
+    }
+};
+
+template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
+class hkMapBase
+{
+public:
+    struct Pair
+    {
+        KEY key;
+        VAL val;
+    };
+
+    typedef class Dummy* Iterator;
+
+    // Removes the entry at it, shifting later entries of the same run back to close the gap.
+    // src: PC_PDB_2019 0x1417dedc0
+    void remove(Iterator it)
+    {
+        hkUint32 i = static_cast<hkUint32>(reinterpret_cast<hkUlong>(it));
+
+        --m_numElems;
+        OPS::invalidate(m_elem[i].key);
+
+        // find lowest free slot
+        hkUint32 lo = (i + m_hashMod) & m_hashMod;
+        while (OPS::isValid(m_elem[lo].key))
+        {
+            lo = (lo + m_hashMod) & m_hashMod;
+        }
+        lo = (lo + 1) & m_hashMod;
+
+        // the slot which has become empty
+        hkUint32 empty = i;
+
+        // shift up, closing any gaps we find
+        for (i = (i + 1) & m_hashMod; OPS::isValid(m_elem[i].key); i = (i + 1) & m_hashMod)
+        {
+            hkUint32 hash = OPS::hash(m_elem[i].key, m_hashMod);
+            if ((i >= lo) && (hash > empty))
+            {
+                continue;
+            }
+            else if ((i < empty) && (hash > empty || hash <= i))
+            {
+                continue;
+            }
+            else if (hash > empty && hash < lo)
+            {
+                continue;
+            }
+            m_elem[empty].key = m_elem[i].key;
+            m_elem[empty].val = m_elem[i].val;
+            OPS::invalidate(m_elem[i].key);
+            empty = i;
+        }
+    }
+
+    Pair* m_elem;
+    int   m_numElems;
+    int   m_hashMod;
+};
+
+template void hkMapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle> >::remove(Dummy* it);
+}   // namespace ns_hkMapBase_remove_hkDataObject_Handle_int_Dummy
+
+// @f4 0x1417deee0
+namespace ns_hkMapBase_remove_hkDataObject_Handle_hkMapOperations {
+// src: Havok 2014.1.0 SDK, Common/Base/Container/PointerMap/hkMap.h and hkMap.cxx,
+// Common/Base/Types/hkBaseTypes.h, Common/Base/Types/hkBaseDefs.h, Common/Serialize/Data/hkDataObjectDeclarations.h
+
+typedef unsigned __int64 hkUlong;
+
+enum hkResultEnum
+{
+    HK_SUCCESS = 0,
+    HK_FAILURE = 1
+};
+
+struct hkResult
+{
+    hkResult() {}
+    hkResult(hkResultEnum b) { m_enum = b; }
+
+    hkResultEnum m_enum;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    operator bool() const { return m_bool != 0; }
+
+private:
+    char m_bool;
+};
+
+struct hkDataObject_Handle
+{
+    void* p0;
+    void* p1;
+};
+
+template <typename KEY>
+struct hkMapOperations;
+
+template <typename KEY, typename VAL, typename OPS>
+class hkMapBase
+{
+public:
+    typedef class Dummy* Iterator;
+
+    hkBool isValid(Iterator it) const;
+    // src: PC_PDB_2019 0x1417dd9b0
+    Iterator findKey(KEY key) const;
+    // src: PC_PDB_2019 0x1417def40
+    void remove(Iterator it);
+    // src: PC_PDB_2019 0x1417deee0
+    hkResult remove(KEY key);
+
+protected:
+    struct Pair
+    {
+        KEY key;
+        VAL val;
+    };
+
+    Pair* m_elem;
+    int m_numElems;
+    int m_hashMod;
+};
+
+template <typename KEY, typename VAL, typename OPS>
+inline hkBool hkMapBase<KEY, VAL, OPS>::isValid(Iterator it) const
+{
+    int i = static_cast<int>(reinterpret_cast<hkUlong>(it));
+    return i <= m_hashMod;
+}
+
+// src: PC_PDB_2019 0x1417deee0 (function name)
+template <typename KEY, typename VAL, typename OPS>
+hkResult hkMapBase<KEY, VAL, OPS>::remove(KEY key)
+{
+    Iterator it = findKey(key);
+    if (isValid(it))
+    {
+        remove(it);
+        return HK_SUCCESS;
+    }
+    return HK_FAILURE;
+}
+
+template hkResult hkMapBase<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations<hkDataObject_Handle> >::remove(
+    hkDataObject_Handle key);
+}   // namespace ns_hkMapBase_remove_hkDataObject_Handle_hkMapOperations
+
+// @f4 0x1417def40
+namespace ns_hkMapBase_remove_hkDataObject_Handle_Dummy {
+typedef uint32_t hkUint32;
+typedef uint64_t hkUlong;
+typedef int hkBool32;
+
+class Dummy;
+
+struct hkDataObject_Handle
+{
+    void* p0;
+    void* p1;
+};
+
+template<typename KEY>
+struct hkMapOperations;
+
+template<>
+struct hkMapOperations<hkDataObject_Handle>
+{
+    static hkUint32 hash(const hkDataObject_Handle& key, hkUint32 mod)
+    {
+        return hkUint32(hkUlong(key.p0) >> 4) * 2654435761U & mod;
+    }
+
+    static void invalidate(hkDataObject_Handle& key)
+    {
+        key.p0 = reinterpret_cast<void*>(hkUlong(-1));
+    }
+
+    static hkBool32 isValid(const hkDataObject_Handle& key)
+    {
+        return key.p0 != reinterpret_cast<void*>(hkUlong(-1));
+    }
+
+    static hkBool32 equal(const hkDataObject_Handle& key0, const hkDataObject_Handle& key1)
+    {
+        return key0.p0 == key1.p0 && key0.p1 == key1.p1;
+    }
+};
+
+template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
+class hkMapBase
+{
+public:
+    struct Pair
+    {
+        KEY key;
+        VAL val;
+    };
+
+    typedef class Dummy* Iterator;
+
+    // Removes the entry at it, shifting later entries of the same run back to close the gap.
+    // src: PC_PDB_2019 0x1417def40
+    void remove(Iterator it)
+    {
+        hkUint32 i = static_cast<hkUint32>(reinterpret_cast<hkUlong>(it));
+
+        --m_numElems;
+        OPS::invalidate(m_elem[i].key);
+
+        // find lowest free slot
+        hkUint32 lo = (i + m_hashMod) & m_hashMod;
+        while (OPS::isValid(m_elem[lo].key))
+        {
+            lo = (lo + m_hashMod) & m_hashMod;
+        }
+        lo = (lo + 1) & m_hashMod;
+
+        // the slot which has become empty
+        hkUint32 empty = i;
+
+        // shift up, closing any gaps we find
+        for (i = (i + 1) & m_hashMod; OPS::isValid(m_elem[i].key); i = (i + 1) & m_hashMod)
+        {
+            hkUint32 hash = OPS::hash(m_elem[i].key, m_hashMod);
+            if ((i >= lo) && (hash > empty))
+            {
+                continue;
+            }
+            else if ((i < empty) && (hash > empty || hash <= i))
+            {
+                continue;
+            }
+            else if (hash > empty && hash < lo)
+            {
+                continue;
+            }
+            m_elem[empty].key = m_elem[i].key;
+            m_elem[empty].val = m_elem[i].val;
+            OPS::invalidate(m_elem[i].key);
+            empty = i;
+        }
+    }
+
+    Pair* m_elem;
+    int   m_numElems;
+    int   m_hashMod;
+};
+
+template void hkMapBase<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations<hkDataObject_Handle> >::remove(Dummy* it);
+}   // namespace ns_hkMapBase_remove_hkDataObject_Handle_Dummy
+
+// @f4 0x1417df060
+namespace ns_hkSerializeMultiMap_removeKey_hkDataObject_Handle {
+typedef uint32_t hkUint32;
+typedef hkUint32 hkBool32;
+typedef unsigned __int64 hkUlong;
+
+class Dummy;
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+};
+
+struct hkDataObject_Handle
+{
+    void* p0;
+    void* p1;
+};
+
+template<typename KEY>
+struct hkMapOperations;
+
+template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
+class hkMapBase
+{
+public:
+    struct Pair
+    {
+        KEY key;
+        VAL val;
+    };
+
+    typedef Dummy* Iterator;
+
+    Iterator findKey(KEY key) const;
+
+    VAL getValue(Iterator it) const { return m_elem[static_cast<int>(reinterpret_cast<hkUlong>(it))].val; }
+
+    void remove(Iterator it);
+
+    Pair* m_elem;
+    int   m_numElems;
+    int   m_hashMod;
+};
+
+struct hkContainerHeapAllocator
+{
+    struct Allocator : public hkMemoryAllocator
+    {
+    };
+
+    static hkMemoryAllocator& get(const void*);
+};
+
+// hkContainerHeapAllocator::s_alloc
+extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
+
+inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
+{
+    return hkContainerHeapAllocator_s_alloc;
+}
+
+template<typename KEY, typename VAL, typename OPS, typename Allocator>
+class hkMap : public hkMapBase<KEY, VAL, OPS>
+{
+public:
+    typedef typename hkMapBase<KEY, VAL, OPS>::Iterator Iterator;
+};
+
+template<typename T, typename Allocator>
+class hkArray
+{
+public:
+    T& operator[](int i) { return m_data[i]; }
+
+    T*  m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template<typename K, typename V, typename M>
+class hkSerializeMultiMap
+{
+public:
+    struct Value
+    {
+        V   value;
+        int next;
+    };
+
+    // Removes key and every value chained to it; the chain goes onto the free list.
+    // src: PC_PDB_2019 0x1417df060
+    void removeKey(K key)
+    {
+        typename M::Iterator it = m_indexMap.findKey(key);
+        int index = m_indexMap.getValue(it);
+        m_indexMap.remove(it);
+        if (index != -1)
+        {
+            int last = index;
+            while (m_valueChain[last].next != -1)
+            {
+                last = m_valueChain[last].next;
+            }
+            m_valueChain[last].next = m_freeChainStart;
+            m_freeChainStart = index;
+        }
+    }
+
+protected:
+    int getFreeIndex();
+
+public:
+    hkArray<Value, hkContainerHeapAllocator> m_valueChain;
+    M m_indexMap;
+    int m_freeChainStart;
+};
+
+class hkBool
+{
+public:
+    char m_bool;
+};
+
+class Copier
+{
+public:
+    struct PointerPatch
+    {
+        void*  m_addr;
+        hkBool m_isVariant;
+        hkBool m_isOwning;
+    };
+};
+
+template void hkSerializeMultiMap<hkDataObject_Handle, Copier::PointerPatch, hkMap<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle>, hkContainerHeapAllocator> >::removeKey(hkDataObject_Handle key);
+}   // namespace ns_hkSerializeMultiMap_removeKey_hkDataObject_Handle
+
+// @f4 0x1417df100
+namespace ns_hkArray_reserve_hkDataObjectToNative {
+class hkMemoryAllocator {};
+struct hkResult {
+    int m_enum;
+    hkResult(int e = 0) : m_enum(e) {}
+};
+struct hkArrayUtil {
+    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
+};
+extern "C" hkMemoryAllocator hkContainerTempAllocator_s_alloc;
+struct LocalAlloc {
+    static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; }
+};
+struct Elem {
+    uint8_t unk00[32];
+};
+template <typename T>
+class hkArrayBase {
+public:
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+template <typename T, typename Alloc>
+class hkArray : public hkArrayBase<T> {
+public:
+    hkResult reserve(int n);
+};
+
+// src: PC_PDB_2019 0x1417df100
+template <>
+hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
+    int cap = m_capacityAndFlags & 0x3fffffff;
+    if (cap < n) {
+        int cap2 = 2 * cap;
+        int newCap = (n < cap2) ? cap2 : n;
+        return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
+    }
+    return hkResult(0);
+}
+}   // namespace ns_hkArray_reserve_hkDataObjectToNative
+
+// @f4 0x1417df190
+namespace ns_hkMapBase_reserve_hkDataObject_Handle_hkMapOperations_hkDataObjectUtil {
+// src: PC_PDB_2019 0x1417df190
+// Reserves map space by doubling a starting capacity of eight until it covers twice
+// the requested element count, then resizes the table through the helper.
+
+struct Allocator
+{
+    char unused[8];
+};
+
+struct Map
+{
+    char unused[16];
+};
+
+extern void hkMapBase_resizeTable_hkDataObject_Handle(Map* self, int* result, Allocator* alloc, int capacity);
+
+void hkMapBase_reserve_hkDataObject_Handle_hkMapOperations_hkDataObjectUtil(Map* self, Allocator* alloc, int numElements)
+{
+    int wanted = numElements + numElements;
+    int capacity = 8;
+    if (wanted > capacity)
+    {
+        do
+        {
+            capacity += capacity;
+        } while (capacity < wanted);
+    }
+    int result;
+    hkMapBase_resizeTable_hkDataObject_Handle(self, &result, alloc, capacity);
+}
+}   // namespace ns_hkMapBase_reserve_hkDataObject_Handle_hkMapOperations_hkDataObjectUtil
+
+// @f4 0x1417df1c0
+namespace ns_hkMapBase_reserve_hkDataObject_Handle_hkMapOperations_hkDataObjectUtil_2 {
+// hkMapBase: open-addressing hash map; reserve grows the table so that it can hold the
+// requested number of elements without rehashing.
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator() {}
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void  blockFree(void* p) = 0;
+};
+
+struct hkResult
+{
+    enum Result { RESULT_SUCCESS = 0, RESULT_FAILURE = 1 };
+
+    int m_result;
+};
+
+struct hkDataObject_Handle
+{
+    void* m_object;
+    void* m_owner;
+};
+
+template <typename T>
+struct hkMapOperations
+{
+    static unsigned int hash(const T& key);
+    static bool equal(const T& a, const T& b);
+};
+
+template <typename KEY, typename VALUE, typename OPS>
+class hkMapBase
+{
+public:
+    struct Pair
+    {
+        KEY   m_key;
+        VALUE m_value;
+    };
+
+    void reserve(hkMemoryAllocator& alloc, int numElements);
+
+protected:
+    hkResult resizeTable(hkMemoryAllocator& alloc, int newSize);
+
+    Pair* m_elem;
+    int   m_numElems;
+    int   m_hashMod;
+};
+
+// src: PC_PDB_2019 0x1417df1c0
+template <typename KEY, typename VALUE, typename OPS>
+void hkMapBase<KEY, VALUE, OPS>::reserve(hkMemoryAllocator& alloc, int numElements)
+{
+    numElements *= 2;
+
+    int newSize = 8;
+    while (newSize < numElements)
+        newSize *= 2;
+
+    resizeTable(alloc, newSize);
+}
+
+template void hkMapBase<hkDataObject_Handle, hkDataObject_Handle,
+                        hkMapOperations<hkDataObject_Handle> >::reserve(hkMemoryAllocator&, int);
+}   // namespace ns_hkMapBase_reserve_hkDataObject_Handle_hkMapOperations_hkDataObjectUtil_2
+
+// @f4 0x1417df1f0
+namespace ns_hkMapBase_reserve_Copier {
+class hkMemoryAllocator;
+struct hkResult { hkResult() {} int m_enum; };
+struct hkDataObject_Handle { void* p0; void* p1; };
+namespace Copier { struct LiveObjectInfo; }
+template <class K> struct hkMapOperations {};
+template <class K, class V, class Ops>
+class hkMapBase {
+public:
+    enum { s_minimumCapacity = 8 };
+    void reserve(hkMemoryAllocator& alloc, int numElements);
+protected:
+    hkResult resizeTable(hkMemoryAllocator& alloc, int capacity);
+};
+typedef hkMapBase<hkDataObject_Handle, Copier::LiveObjectInfo, hkMapOperations<hkDataObject_Handle> > LiveMap;
+
+// src: PC_PDB_2019 0x1417df1f0
+template <>
+void LiveMap::reserve(hkMemoryAllocator& alloc, int numElements) {
+    int minCap = numElements * 2;
+    int cap = s_minimumCapacity;
+    while (cap < minCap)
+        cap *= 2;
+    resizeTable(alloc, cap);
+}
+}   // namespace ns_hkMapBase_reserve_Copier
+
+// @f4 0x1417df220
+namespace ns_hkMapBase_resizeTable_hkDataObject_Handle_hkMapOperations_hkDataObjectUtil {
+typedef uint32_t hkUint32;
+typedef uint64_t hkUlong;
+typedef int hkBool32;
+
+class Dummy;
+
+enum hkResultEnum
+{
+    HK_SUCCESS = 0,
+    HK_FAILURE = 1
+};
+
+struct hkResult
+{
+    hkResult(hkResultEnum b) : m_enum(b) {}
+
+    hkResultEnum m_enum;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+};
+
+namespace hkMath
+{
+    template<typename T>
+    inline T max2(T x, T y)
+    {
+        return (x > y) ? x : y;
+    }
+}
+
+struct hkDataObject_Handle
+{
+    void* p0;
+    void* p1;
+};
+
+template<typename KEY>
+struct hkMapOperations;
+
+template<>
+struct hkMapOperations<hkDataObject_Handle>
+{
+    static hkUint32 hash(const hkDataObject_Handle& key, hkUint32 mod)
+    {
+        return hkUint32(hkUlong(key.p0) >> 4) * 2654435761U & mod;
+    }
+
+    static void invalidate(hkDataObject_Handle& key)
+    {
+        key.p0 = reinterpret_cast<void*>(hkUlong(-1));
+    }
+
+    static hkBool32 isValid(const hkDataObject_Handle& key)
+    {
+        return key.p0 != reinterpret_cast<void*>(hkUlong(-1));
+    }
+
+    static hkBool32 equal(const hkDataObject_Handle& key0, const hkDataObject_Handle& key1)
+    {
+        return key0.p0 == key1.p0 && key0.p1 == key1.p1;
+    }
+};
+
+template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
+class hkMapBase
+{
+public:
+    struct Pair
+    {
+        KEY key;
+        VAL val;
+    };
+
+    typedef class Dummy* Iterator;
+
+    enum
+    {
+        DONT_DEALLOCATE_FLAG = 0x80000000,
+        s_minimumCapacity = 8
+    };
+
+    hkUint32 insert(hkMemoryAllocator& alloc, KEY key, VAL val);
+
+    // Rehashes into a new table of max(newcap, 8) slots.
+    // src: PC_PDB_2019 0x1417df220
+    hkResult resizeTable(hkMemoryAllocator& alloc, int newcap)
+    {
+        newcap = hkMath::max2(newcap, static_cast<int>(s_minimumCapacity));
+        Pair* oldelem = m_elem;
+        int dontDeallocate = m_numElems & static_cast<int>(DONT_DEALLOCATE_FLAG);
+        int oldcap = m_hashMod + 1;
+        Pair* newelem = static_cast<Pair*>(alloc.blockAlloc(static_cast<int>(sizeof(Pair)) * newcap));
+        if (newelem == 0)
+        {
+            return HK_FAILURE;
+        }
+        m_elem = newelem;
+        for (int i = 0; i < newcap; i++)
+        {
+            OPS::invalidate(m_elem[i].key);
+        }
+        m_numElems = 0;
+        m_hashMod = newcap - 1;
+        for (int i = 0; i < oldcap; i++)
+        {
+            if (OPS::isValid(oldelem[i].key))
+            {
+                insert(alloc, oldelem[i].key, oldelem[i].val);
+            }
+        }
+        if (dontDeallocate == 0)
+        {
+            alloc.blockFree(oldelem, static_cast<int>(sizeof(Pair)) * oldcap);
+        }
+        return HK_SUCCESS;
+    }
+
+    Pair* m_elem;
+    int   m_numElems;
+    int   m_hashMod;
+};
+
+template hkResult hkMapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle> >::resizeTable(hkMemoryAllocator& alloc, int newcap);
+}   // namespace ns_hkMapBase_resizeTable_hkDataObject_Handle_hkMapOperations_hkDataObjectUtil
+
+// @f4 0x1417df340
+namespace ns_hkMapBase_resizeTable_hkDataObject_Handle_hkMapOperations_hkDataObjectUtil_2 {
+typedef uint32_t hkUint32;
+typedef uint64_t hkUlong;
+typedef int hkBool32;
+
+class Dummy;
+
+enum hkResultEnum
+{
+    HK_SUCCESS = 0,
+    HK_FAILURE = 1
+};
+
+struct hkResult
+{
+    hkResult(hkResultEnum b) : m_enum(b) {}
+
+    hkResultEnum m_enum;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+};
+
+namespace hkMath
+{
+    template<typename T>
+    inline T max2(T x, T y)
+    {
+        return (x > y) ? x : y;
+    }
+}
+
+struct hkDataObject_Handle
+{
+    void* p0;
+    void* p1;
+};
+
+template<typename KEY>
+struct hkMapOperations;
+
+template<>
+struct hkMapOperations<hkDataObject_Handle>
+{
+    static hkUint32 hash(const hkDataObject_Handle& key, hkUint32 mod)
+    {
+        return hkUint32(hkUlong(key.p0) >> 4) * 2654435761U & mod;
+    }
+
+    static void invalidate(hkDataObject_Handle& key)
+    {
+        key.p0 = reinterpret_cast<void*>(hkUlong(-1));
+    }
+
+    static hkBool32 isValid(const hkDataObject_Handle& key)
+    {
+        return key.p0 != reinterpret_cast<void*>(hkUlong(-1));
+    }
+
+    static hkBool32 equal(const hkDataObject_Handle& key0, const hkDataObject_Handle& key1)
+    {
+        return key0.p0 == key1.p0 && key0.p1 == key1.p1;
+    }
+};
+
+template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
+class hkMapBase
+{
+public:
+    struct Pair
+    {
+        KEY key;
+        VAL val;
+    };
+
+    typedef class Dummy* Iterator;
+
+    enum
+    {
+        DONT_DEALLOCATE_FLAG = 0x80000000,
+        s_minimumCapacity = 8
+    };
+
+    hkUint32 insert(hkMemoryAllocator& alloc, KEY key, VAL val);
+
+    // Rehashes into a new table of max(newcap, 8) slots.
+    // src: PC_PDB_2019 0x1417df340
+    hkResult resizeTable(hkMemoryAllocator& alloc, int newcap)
+    {
+        newcap = hkMath::max2(newcap, static_cast<int>(s_minimumCapacity));
+        Pair* oldelem = m_elem;
+        int dontDeallocate = m_numElems & static_cast<int>(DONT_DEALLOCATE_FLAG);
+        int oldcap = m_hashMod + 1;
+        Pair* newelem = static_cast<Pair*>(alloc.blockAlloc(static_cast<int>(sizeof(Pair)) * newcap));
+        if (newelem == 0)
+        {
+            return HK_FAILURE;
+        }
+        m_elem = newelem;
+        for (int i = 0; i < newcap; i++)
+        {
+            OPS::invalidate(m_elem[i].key);
+        }
+        m_numElems = 0;
+        m_hashMod = newcap - 1;
+        for (int i = 0; i < oldcap; i++)
+        {
+            if (OPS::isValid(oldelem[i].key))
+            {
+                insert(alloc, oldelem[i].key, oldelem[i].val);
+            }
+        }
+        if (dontDeallocate == 0)
+        {
+            alloc.blockFree(oldelem, static_cast<int>(sizeof(Pair)) * oldcap);
+        }
+        return HK_SUCCESS;
+    }
+
+    Pair* m_elem;
+    int   m_numElems;
+    int   m_hashMod;
+};
+
+template hkResult hkMapBase<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations<hkDataObject_Handle> >::resizeTable(hkMemoryAllocator& alloc, int newcap);
+}   // namespace ns_hkMapBase_resizeTable_hkDataObject_Handle_hkMapOperations_hkDataObjectUtil_2
+
+// @f4 0x1417df460
+namespace ns_hkMapBase_resizeTable_Copier {
+typedef uint32_t hkUint32;
+typedef uint64_t hkUlong;
+typedef int hkBool32;
+
+class Dummy;
+
+enum hkResultEnum
+{
+    HK_SUCCESS = 0,
+    HK_FAILURE = 1
+};
+
+struct hkResult
+{
+    hkResult(hkResultEnum b) : m_enum(b) {}
+
+    hkResultEnum m_enum;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+};
+
+namespace hkMath
+{
+    template<typename T>
+    inline T max2(T x, T y)
+    {
+        return (x > y) ? x : y;
+    }
+}
+
+struct hkDataObject_Handle
+{
+    void* p0;
+    void* p1;
+};
+
+template<typename KEY>
+struct hkMapOperations;
+
+template<>
+struct hkMapOperations<hkDataObject_Handle>
+{
+    static hkUint32 hash(const hkDataObject_Handle& key, hkUint32 mod)
+    {
+        return hkUint32(hkUlong(key.p0) >> 4) * 2654435761U & mod;
+    }
+
+    static void invalidate(hkDataObject_Handle& key)
+    {
+        key.p0 = reinterpret_cast<void*>(hkUlong(-1));
+    }
+
+    static hkBool32 isValid(const hkDataObject_Handle& key)
+    {
+        return key.p0 != reinterpret_cast<void*>(hkUlong(-1));
+    }
+
+    static hkBool32 equal(const hkDataObject_Handle& key0, const hkDataObject_Handle& key1)
+    {
+        return key0.p0 == key1.p0 && key0.p1 == key1.p1;
+    }
+};
+
+class hkClass;
+
+class Copier
+{
+public:
+    struct LiveObjectInfo
+    {
+        void* m_object;
+        const hkClass* m_class;
+        hkUlong m_userData;
+    };
+};
+
+template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
+class hkMapBase
+{
+public:
+    struct Pair
+    {
+        KEY key;
+        VAL val;
+    };
+
+    typedef class Dummy* Iterator;
+
+    enum
+    {
+        DONT_DEALLOCATE_FLAG = 0x80000000,
+        s_minimumCapacity = 8
+    };
+
+    hkUint32 insert(hkMemoryAllocator& alloc, KEY key, VAL val);
+
+    // Rehashes into a new table of max(newcap, 8) slots.
+    // src: PC_PDB_2019 0x1417df460
+    hkResult resizeTable(hkMemoryAllocator& alloc, int newcap)
+    {
+        newcap = hkMath::max2(newcap, static_cast<int>(s_minimumCapacity));
+        Pair* oldelem = m_elem;
+        int dontDeallocate = m_numElems & static_cast<int>(DONT_DEALLOCATE_FLAG);
+        int oldcap = m_hashMod + 1;
+        Pair* newelem = static_cast<Pair*>(alloc.blockAlloc(static_cast<int>(sizeof(Pair)) * newcap));
+        if (newelem == 0)
+        {
+            return HK_FAILURE;
+        }
+        m_elem = newelem;
+        for (int i = 0; i < newcap; i++)
+        {
+            OPS::invalidate(m_elem[i].key);
+        }
+        m_numElems = 0;
+        m_hashMod = newcap - 1;
+        for (int i = 0; i < oldcap; i++)
+        {
+            if (OPS::isValid(oldelem[i].key))
+            {
+                insert(alloc, oldelem[i].key, oldelem[i].val);
+            }
+        }
+        if (dontDeallocate == 0)
+        {
+            alloc.blockFree(oldelem, static_cast<int>(sizeof(Pair)) * oldcap);
+        }
+        return HK_SUCCESS;
+    }
+
+    Pair* m_elem;
+    int   m_numElems;
+    int   m_hashMod;
+};
+
+template hkResult hkMapBase<hkDataObject_Handle, Copier::LiveObjectInfo, hkMapOperations<hkDataObject_Handle> >::resizeTable(hkMemoryAllocator& alloc, int newcap);
+}   // namespace ns_hkMapBase_resizeTable_Copier
+
+// @f4 0x1417df5a0
+namespace ns_Copier_resolvePointer {
+struct hkDataObject_Handle {
+    void *p0, *p1;
+    bool operator==(const hkDataObject_Handle& h) const { return p0 == h.p0 && p1 == h.p1; }
+};
+class Dummy;
+extern Dummy* hkMapBase_findKey_Copier(void*, hkDataObject_Handle);
+extern int hkSerializeMultiMap_getFirstIndex_hkDataObject_Handle(void*, hkDataObject_Handle);
+extern unsigned hkSerializeMultiMap_insert_hkDataObject_Handle(void*, hkDataObject_Handle, const void*);
+struct Copier {
+    struct PointerPatch { void* m_addr; hkBool m_isVariant, m_isOwning; };
+    struct LiveObjectInfo { hkVariant m_variant; int m_refCount, m_size; };
+    struct Pending { PointerPatch value; int next; };
+    struct LivePair { hkDataObject_Handle key; LiveObjectInfo value; };
+    hkArray<hkDataObject_Handle> m_todos;
+    struct { Pending* nodes; char index[32]; } m_pointerPatchesFromHandle;
+    struct { LivePair* entries; int size, mask; } m_liveInfoFromHandle;
+    hkArray<hkDataObject_Handle> m_copyStack;
+    hkArray<hkVariant> m_postFinishObjects;
+    void* m_classReg;
+    void* m_trackedData;
+    unsigned m_allocatedOnHeap, m_destroyOnCopy;
+    hkResult resolvePointer(const PointerPatch& patch, const hkDataObject_Handle& handle);
+};
+
+// src: PC_PDB_2019 0x1417df5a0
+hkResult Copier::resolvePointer(const PointerPatch& patch, const hkDataObject_Handle& handle) {
+    if (m_allocatedOnHeap && patch.m_isOwning && m_copyStack.indexOf(handle) != -1) return HK_FAILURE;
+    int index = int(hkLong(hkMapBase_findKey_Copier(&m_liveInfoFromHandle, handle)));
+    if (index <= m_liveInfoFromHandle.mask) {
+        LiveObjectInfo info = m_liveInfoFromHandle.entries[index].value;
+        hkVariant* dest = static_cast<hkVariant*>(patch.m_addr);
+        if (patch.m_isVariant) *dest = info.m_variant;
+        else *static_cast<void**>(patch.m_addr) = info.m_variant.m_object;
+        info.m_refCount += patch.m_isOwning;
+        m_liveInfoFromHandle.entries[index].value = info;
+    } else {
+        if (hkSerializeMultiMap_getFirstIndex_hkDataObject_Handle(&m_pointerPatchesFromHandle, handle) == -1) {
+            if (patch.m_isOwning) m_todos.pushBack(handle);
+        } else if (patch.m_isOwning) {
+            int i = hkSerializeMultiMap_getFirstIndex_hkDataObject_Handle(&m_pointerPatchesFromHandle, handle);
+            for (; i != -1; i=m_pointerPatchesFromHandle.nodes[i].next)
+                if (m_pointerPatchesFromHandle.nodes[i].value.m_isOwning) break;
+            if (i == -1) m_todos.pushBack(handle);
+        }
+        hkSerializeMultiMap_insert_hkDataObject_Handle(&m_pointerPatchesFromHandle, handle, &patch);
+    }
+    return HK_SUCCESS;
+}
+}   // namespace ns_Copier_resolvePointer
+
+// @f4 0x1417df7d0
+namespace ns_hkRefPtr_hkPackfileData_setAndDontIncrementRefCount {
+class hkReferencedObject {
+public:
+    virtual ~hkReferencedObject();
+    virtual void calcContentStatistics();
+    virtual void getClassType();
+    virtual void deleteObj();
+
+    union {
+        struct {
+            uint16_t m_referenceCount;
+            uint16_t m_memSizeAndFlags;
+        };
+        long m_memSizeAndRefCount;
+    };
+
+    void removeReference() const {
+        if (m_memSizeAndFlags != 0) {
+            long* word = const_cast<long*>(&m_memSizeAndRefCount);
+            long oldVal;
+            long newVal;
+            do {
+                oldVal = *word;
+                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
+            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
+            if (static_cast<uint16_t>(newVal) == 0) {
+                const_cast<hkReferencedObject*>(this)->deleteObj();
+            }
+        }
+    }
+};
+
+struct Obj : public hkReferencedObject {};
+
+template <typename T>
+class hkRefPtr {
+public:
+    T* m_pntr;
+    void setAndDontIncrementRefCount(T* e);
+};
+
+// src: PC_PDB_2019 0x1417df7d0
+template <>
+void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
+    if (m_pntr && m_pntr != e) {
+        m_pntr->removeReference();
+    }
+    m_pntr = e;
+}
+}   // namespace ns_hkRefPtr_hkPackfileData_setAndDontIncrementRefCount
+
+// @f4 0x1417df910
+namespace ns_Copier_toObject {
+extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" void* (*imp_TlsGetValue)(uint32_t index);
+
+struct Allocator {
+    virtual void* LocalUnk00();
+    virtual void* allocate(uint32_t size);
+};
+
+struct ThreadData {
+    uint8_t unk00[0x58];
+    Allocator* allocator;
+};
+
+struct CountedObject {
+    virtual void LocalUnk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void release();
+
+    union {
+        uint32_t value;
+        struct {
+            uint16_t strong;
+            uint16_t weak;
+        };
+    } refCount;
+    uint8_t unk0c[0x44];
+    uint32_t unk50;
+    uint8_t unk54[0x0c];
+    uint32_t unk60;
+    uint8_t unk64[0x0c];
+    uint32_t unk70;
+};
+
+struct Variant {
+    void* object;
+    void* klass;
+};
+
+struct Copier {
+    uint8_t unk00[0x68];
+    const void* classReg;
+    CountedObject* trackedData;
+    uint32_t allocatedOnHeap;
+    uint32_t destroyOnCopy;
+};
+
+struct ObjectResource;
+
+CountedObject* hkPackfileData_ctor(void* memory, const void* registry);
+void Copier_deepCopyToNative(Copier* copier, Variant* result, const void* obj);
+void Copier_finishAndRefcountLiveObjects(Copier* copier, const void* typeReg);
+void Copier_postFinishObjects(Copier* copier);
+ObjectResource* hkObjectResource_ctor(void* memory, const Variant* variant);
+void hkObjectResource_setClassNameRegistry(ObjectResource* resource, const void* classReg);
+void hkObjectResource_setTypeInfoRegistry(ObjectResource* resource, const void* typeReg);
+
+static inline void* AllocateMemory(uint32_t size)
+{
+    ThreadData* threadData = (ThreadData*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    return threadData->allocator->allocate(size);
+}
+
+static inline void ReleaseRef(CountedObject* object)
+{
+    uint32_t newValue;
+    for (;;) {
+        uint32_t oldValue = object->refCount.value;
+        uint32_t diff = (oldValue - 1) ^ oldValue;
+        newValue = (diff & 0xffffu) ^ oldValue;
+        if (_InterlockedCompareExchange((long*)&object->refCount.value, (long)newValue, (long)oldValue) == (long)oldValue)
+            break;
+    }
+    if ((newValue & 0xffffu) == 0)
+        object->release();
+}
+
+// src: PC_PDB_2019 0x1417df910
+ObjectResource* Copier_toObject(Copier* copier, const void* obj, const void* typeReg)
+{
+    void* memory = AllocateMemory(0xa8);
+    CountedObject* data = memory ? hkPackfileData_ctor(memory, 0) : 0;
+
+    CountedObject* oldData = copier->trackedData;
+    if (oldData != 0 && oldData != data && oldData->refCount.weak != 0)
+        ReleaseRef(oldData);
+
+    copier->trackedData = data;
+
+    Variant result;
+    Copier_deepCopyToNative(copier, &result, obj);
+
+    if (result.object == 0) {
+        copier->trackedData->unk50 = 0;
+        CountedObject* old = copier->trackedData;
+        if (old != 0 && old->refCount.weak != 0)
+            ReleaseRef(old);
+        copier->trackedData = 0;
+        return 0;
+    }
+
+    Copier_finishAndRefcountLiveObjects(copier, typeReg);
+    Copier_postFinishObjects(copier);
+
+    void* resourceMemory = AllocateMemory(0x30);
+    ObjectResource* resource = resourceMemory ? hkObjectResource_ctor(resourceMemory, &result) : 0;
+
+    hkObjectResource_setClassNameRegistry(resource, copier->classReg);
+    hkObjectResource_setTypeInfoRegistry(resource, typeReg);
+
+    CountedObject* tracked = copier->trackedData;
+    tracked->unk50 = 0;
+    tracked->unk60 = 0;
+    tracked->unk70 = 0;
+    oldData = copier->trackedData;
+    if (oldData != 0 && oldData->refCount.weak != 0)
+        ReleaseRef(oldData);
+
+    copier->trackedData = 0;
+    return resource;
+}
+}   // namespace ns_Copier_toObject
+
+// @f4 0x1417dfcc0
+namespace ns_hkMap_tryInsert_hkDataObject_Handle_hkMapOperations {
+typedef uint32_t hkUint32;
+typedef hkUint32 hkBool32;
+
+enum hkResultEnum
+{
+    HK_SUCCESS = 0,
+    HK_FAILURE = 1
+};
+
+struct hkResult
+{
+    hkResultEnum m_enum;
+};
+
+class Dummy;
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+};
+
+struct hkDataObject_Handle
+{
+    void* p0;
+    void* p1;
+};
+
+
+template<typename KEY>
+struct hkMapOperations;
+
+template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
+class hkMapBase
+{
+public:
+    typedef Dummy* Iterator;
+
+    struct Pair
+    {
+        KEY key;
+        VAL val;
+    };
+
+    hkBool32 tryInsert(hkMemoryAllocator& alloc, KEY key, VAL val, hkResult& res);
+
+    Pair* m_elem;
+    int   m_numElems;
+    int   m_hashMod;
+};
+
+struct hkContainerHeapAllocator
+{
+    struct Allocator : public hkMemoryAllocator
+    {
+    };
+
+    static hkMemoryAllocator& get(const void*);
+};
+
+// hkContainerHeapAllocator::s_alloc
+extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
+
+inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
+{
+    return hkContainerHeapAllocator_s_alloc;
+}
+
+template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY>, typename Allocator = hkContainerHeapAllocator>
+class hkMap : public hkMapBase<KEY, VAL, OPS>
+{
+public:
+    typedef hkMapBase<KEY, VAL, OPS> ParentType;
+    typedef typename ParentType::Iterator Iterator;
+
+    // Inserts or overwrites key, reporting allocation failure in res.
+    // src: PC_PDB_2019 0x1417dfcc0
+    hkBool32 tryInsert(KEY key, VAL val, hkResult& res)
+    {
+        return ParentType::tryInsert(Allocator::get(this), key, val, res);
+    }
+};
+
+template hkBool32 hkMap<hkDataObject_Handle, hkDataObject_Handle>::tryInsert(hkDataObject_Handle key, hkDataObject_Handle val, hkResult& res);
+}   // namespace ns_hkMap_tryInsert_hkDataObject_Handle_hkMapOperations
+
+// @f4 0x1417dfd00
+namespace ns_hkMapBase_tryInsert_hkDataObject_Handle_hkMapOperations {
+typedef unsigned int hkBool32;
+
+enum hkResultEnum
+{
+    HK_SUCCESS = 0,
+    HK_FAILURE = 1
+};
+
+struct hkResult
+{
+    hkResult() {}
+    hkResult(hkResultEnum b) : m_enum(b) {}
+
+    hkResultEnum m_enum;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+};
+
+struct hkDataObject_Handle
+{
+    void* p0;
+    void* p1;
+};
+
+template<typename KEY>
+struct hkMapOperations;
+
+template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
+class hkMapBase
+{
+public:
+    enum
+    {
+        NUM_ELEMS_MASK = 0x7fffffff,
+        DONT_DEALLOCATE_FLAG = 0x80000000
+    };
+
+    struct Pair
+    {
+        KEY key;
+        VAL val;
+    };
+
+    hkBool32 insert(hkMemoryAllocator& alloc, KEY key, VAL val);
+
+    // Inserts key/val, first growing the table when it is more than half full; res reports the growth.
+    // src: PC_PDB_2019 0x1417dfd00
+    hkBool32 tryInsert(hkMemoryAllocator& alloc, KEY key, VAL val, hkResult& res)
+    {
+        if ((m_numElems & static_cast<int>(NUM_ELEMS_MASK)) * 2 > m_hashMod)
+        {
+            res = resizeTable(alloc, m_hashMod + m_hashMod + 2);
+            if (res.m_enum != HK_SUCCESS)
+            {
+                return 0;
+            }
+        }
+        else
+        {
+            res = HK_SUCCESS;
+        }
+        return insert(alloc, key, val);
+    }
+
+protected:
+    hkResult resizeTable(hkMemoryAllocator& alloc, int capacity);
+
+public:
+    Pair* m_elem;
+    int m_numElems;
+    int m_hashMod;
+};
+
+template hkBool32 hkMapBase<hkDataObject_Handle, hkDataObject_Handle>::tryInsert(hkMemoryAllocator& alloc, hkDataObject_Handle key, hkDataObject_Handle val, hkResult& res);
+}   // namespace ns_hkMapBase_tryInsert_hkDataObject_Handle_hkMapOperations

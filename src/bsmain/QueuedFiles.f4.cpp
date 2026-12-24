@@ -47,7 +47,7 @@ enum MEM_CONTEXT : __int32
 };
 
 // The current memory context lives in the thread-local storage block.
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 // src: PDB 1.10.155
 class QueuedFile;
@@ -130,7 +130,7 @@ QueuedFile::QueuedFile(IO_TASK_PRIORITY aePriority, QueuedFile* apParent, bool a
     if (spParent.m_pObject)
         spParent.m_pObject->AddChild(this);
 
-    eContext = etMemContextS_2;
+    eContext = etMemContextS;
 }
 }   // namespace ns_QueuedFile_ctor
 

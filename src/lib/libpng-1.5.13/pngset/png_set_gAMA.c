@@ -642,8 +642,8 @@ struct png_struct_def
 #  define PNG_EXTERN extern
 #  define PNGFAPI PNGAPI
 
-// png_fixed (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_fixed_2: the shared symbol map does not name it
-PNG_EXTERN png_fixed_point png_fixed_2 PNGARG((png_structp png_ptr, double fp,
+// png_fixed (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_fixed: the shared symbol map does not name it
+PNG_EXTERN png_fixed_point png_fixed PNGARG((png_structp png_ptr, double fp,
    png_const_charp text));
 
 // src: libpng 1.5.13 pngdebug.h
@@ -681,6 +681,6 @@ png_set_gAMA_fixed(png_structp png_ptr, png_infop info_ptr, png_fixed_point
 void PNGAPI
 png_set_gAMA(png_structp png_ptr, png_infop info_ptr, double file_gamma)
 {
-   png_set_gAMA_fixed(png_ptr, info_ptr, png_fixed_2(png_ptr, file_gamma,
+   png_set_gAMA_fixed(png_ptr, info_ptr, png_fixed(png_ptr, file_gamma,
        "png_set_gAMA"));
 }

@@ -10,19 +10,19 @@
 // @f4 0x142622920
 namespace ns_bnet_UgcContent_dtor {
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void*);
-void bnet_impl_FixedVector_ClearStaticBuffer_BSModsManager(void*);
-void bnet_impl_FixedVector_ClearStaticBuffer_BSModsManager_3(void*);
-void bnet_impl_FixedVector_ClearStaticBuffer_BSModsManager_4(void*);
-void std_vector_Tidy_BSModsManager(void*);
-void std_vector_Tidy_BSModsManager_3(void*);
-void std_vector_Tidy_BSModsManager_4(void*);
-void std_vector_clear_BSModsManager(void*);
-void std_vector_clear_BSModsManager_3(void*);
-void std_vector_clear_BSModsManager_4(void*);
-void bnet_impl_FixedVector_dtor_12(void*);
-void bnet_impl_FixedVector_dtor_13(void*);
-void bnet_impl_FixedVector_dtor_14(void*);
-void bnet_impl_FixedVector_dtor_16(void*);
+void bnet_impl_FixedVector_ClearStaticBuffer_10_16(void*);
+void bnet_impl_FixedVector_ClearStaticBuffer_64_40(void*);
+void bnet_impl_FixedVector_ClearStaticBuffer_128_16(void*);
+void std_vector_Tidy_FixedString_10(void*);
+void std_vector_Tidy_FixedString_64(void*);
+void std_vector_Tidy_FixedString_128(void*);
+void std_vector_clear_FixedString_10(void*);
+void std_vector_clear_FixedString_64(void*);
+void std_vector_clear_FixedString_128(void*);
+void bnet_impl_FixedVector_dtor_MediaImage(void*);
+void bnet_impl_FixedVector_dtor_MediaLink(void*);
+void bnet_impl_FixedVector_dtor_Price(void*);
+void bnet_impl_FixedVector_dtor_UgcReleaseNote(void*);
 
 template <int kPart>
 struct Vec3
@@ -70,7 +70,7 @@ struct VecBase128
     void* last;
     void* end;
     void* extra;
-    ~VecBase128() { std_vector_Tidy_BSModsManager_4(this); }
+    ~VecBase128() { std_vector_Tidy_FixedString_128(this); }
 };
 
 struct FixedVec128 : VecBase128
@@ -78,9 +78,9 @@ struct FixedVec128 : VecBase128
     ~FixedVec128()
     {
         if (first == last)
-            bnet_impl_FixedVector_ClearStaticBuffer_BSModsManager_4(this);
+            bnet_impl_FixedVector_ClearStaticBuffer_128_16(this);
         else
-            std_vector_clear_BSModsManager_4(this);
+            std_vector_clear_FixedString_128(this);
         extra = 0;
     }
 };
@@ -91,7 +91,7 @@ struct VecBase10
     void* last;
     void* end;
     void* extra;
-    ~VecBase10() { std_vector_Tidy_BSModsManager(this); }
+    ~VecBase10() { std_vector_Tidy_FixedString_10(this); }
 };
 
 struct FixedVec10 : VecBase10
@@ -99,9 +99,9 @@ struct FixedVec10 : VecBase10
     ~FixedVec10()
     {
         if (first == last)
-            bnet_impl_FixedVector_ClearStaticBuffer_BSModsManager(this);
+            bnet_impl_FixedVector_ClearStaticBuffer_10_16(this);
         else
-            std_vector_clear_BSModsManager(this);
+            std_vector_clear_FixedString_10(this);
         extra = 0;
     }
 };
@@ -112,7 +112,7 @@ struct VecBase64
     void* last;
     void* end;
     void* extra;
-    ~VecBase64() { std_vector_Tidy_BSModsManager_3(this); }
+    ~VecBase64() { std_vector_Tidy_FixedString_64(this); }
 };
 
 struct FixedVec64 : VecBase64
@@ -120,9 +120,9 @@ struct FixedVec64 : VecBase64
     ~FixedVec64()
     {
         if (first == last)
-            bnet_impl_FixedVector_ClearStaticBuffer_BSModsManager_3(this);
+            bnet_impl_FixedVector_ClearStaticBuffer_64_40(this);
         else
-            std_vector_clear_BSModsManager_3(this);
+            std_vector_clear_FixedString_64(this);
         extra = 0;
     }
 };
@@ -130,25 +130,25 @@ struct FixedVec64 : VecBase64
 struct Sub2380
 {
     uint8_t d;
-    ~Sub2380() { bnet_impl_FixedVector_dtor_12(this); }
+    ~Sub2380() { bnet_impl_FixedVector_dtor_MediaImage(this); }
 };
 
 struct Sub5500
 {
     uint8_t d;
-    ~Sub5500() { bnet_impl_FixedVector_dtor_13(this); }
+    ~Sub5500() { bnet_impl_FixedVector_dtor_MediaLink(this); }
 };
 
 struct Sub66a0
 {
     uint8_t d;
-    ~Sub66a0() { bnet_impl_FixedVector_dtor_16(this); }
+    ~Sub66a0() { bnet_impl_FixedVector_dtor_UgcReleaseNote(this); }
 };
 
 struct Sub8738
 {
     uint8_t d;
-    ~Sub8738() { bnet_impl_FixedVector_dtor_14(this); }
+    ~Sub8738() { bnet_impl_FixedVector_dtor_Price(this); }
 };
 
 struct UgcContent
@@ -204,11 +204,11 @@ UgcContent::~UgcContent()
 }   // namespace ns_bnet_UgcContent_dtor
 
 // @f4 0x142629670
-namespace ns_bnet_UgcContent_ctor_void {
+namespace ns_bnet_UgcContent_ctor {
 extern "C" {
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr) throw();
     const char* bnet_LanguageEnumToString(int idx);
-    void bnet_impl_detail_FixedString_Append_BSModsManager_7(void* dst, const char* src) throw(...);
+    void bnet_impl_detail_FixedString_Append_char_50(void* dst, const char* src) throw(...);
 }
 
 struct CharBlock
@@ -236,7 +236,7 @@ struct BNetStr {
     BNetStr(const char* s) : len(0) {
         flag = 0;
         block.cur = block.ptr;
-        bnet_impl_detail_FixedString_Append_BSModsManager_7(this, s);
+        bnet_impl_detail_FixedString_Append_char_50(this, s);
     }
 
     ~BNetStr();
@@ -332,26 +332,26 @@ BNetPayload::BNetPayload()
       b8730(0), dw8734(-1), v8738(), bbfd8(0)
 {
 }
-}   // namespace ns_bnet_UgcContent_ctor_void
+}   // namespace ns_bnet_UgcContent_ctor
 
 // @f4 0x1426a9c30
-namespace ns_bnet_UgcContent_ctor_bnet_UgcContent {
-extern "C" void bnet_impl_detail_FixedString_ctor_12(void*, void*) throw(...);
-extern "C" void bnet_impl_detail_FixedString_ctor_13(void*, void*) throw(...);
-extern "C" void bnet_impl_detail_FixedString_ctor_26(void*, void*) throw(...);
-extern "C" void bnet_impl_detail_FixedString_ctor_27(void*, void*) throw(...);
-extern "C" void bnet_impl_FixedVector_operator_assign_12(void*, void*) throw(...);
-extern "C" void bnet_impl_FixedVector_operator_assign_11(void*, void*) throw(...);
-extern "C" void bnet_impl_FixedVector_operator_assign_13(void*, void*) throw(...);
-extern "C" void bnet_impl_FixedVector_operator_assign_20(void*, void*) throw(...);
-extern "C" void bnet_impl_detail_FixedString_ctor_28(void*, void*) throw(...);
-extern "C" void bnet_impl_detail_FixedString_ctor_BSModsManager(void*, void*) throw(...);
-extern "C" void bnet_impl_detail_FixedString_ctor_23(void*, void*) throw(...);
-extern "C" void bnet_impl_FixedVector_operator_assign_14(void*, void*) throw(...);
-extern "C" void bnet_impl_FixedVector_operator_assign_17(void*, void*) throw(...);
-extern "C" void bnet_impl_FixedVector_operator_assign_19(void*, void*) throw(...);
-extern "C" void bnet_impl_FixedVector_operator_assign_18(void*, void*) throw(...);
-extern "C" void bnet_impl_detail_FixedString_Append_BSModsManager_8(void*, const char*, unsigned __int64) throw(...);
+namespace ns_bnet_UgcContent_ctor_2 {
+extern "C" void bnet_impl_detail_FixedString_ctor_char_10(void*, void*) throw(...);
+extern "C" void bnet_impl_detail_FixedString_ctor_char_128(void*, void*) throw(...);
+extern "C" void bnet_impl_detail_FixedString_ctor_char_512_1_0(void*, void*) throw(...);
+extern "C" void bnet_impl_detail_FixedString_ctor_char_33(void*, void*) throw(...);
+extern "C" void bnet_impl_FixedVector_operator_assign_64_40(void*, void*) throw(...);
+extern "C" void bnet_impl_FixedVector_operator_assign_FixedString_16(void*, void*) throw(...);
+extern "C" void bnet_impl_FixedVector_operator_assign_128_16(void*, void*) throw(...);
+extern "C" void bnet_impl_FixedVector_operator_assign_Platform_10(void*, void*) throw(...);
+extern "C" void bnet_impl_detail_FixedString_ctor_char_40(void*, void*) throw(...);
+extern "C" void bnet_impl_detail_FixedString_ctor_char_64(void*, void*) throw(...);
+extern "C" void bnet_impl_detail_FixedString_ctor_char_256(void*, void*) throw(...);
+extern "C" void bnet_impl_FixedVector_operator_assign_MediaImage(void*, void*) throw(...);
+extern "C" void bnet_impl_FixedVector_operator_assign_MediaLink(void*, void*) throw(...);
+extern "C" void bnet_impl_FixedVector_operator_assign_UgcReleaseNote(void*, void*) throw(...);
+extern "C" void bnet_impl_FixedVector_operator_assign_VCCS_Price_8_2(void*, void*) throw(...);
+extern "C" void bnet_impl_detail_FixedString_Append_50_uint64(void*, const char*, unsigned __int64) throw(...);
 
 namespace bnet
 {
@@ -396,7 +396,7 @@ namespace bnet
             {
                 static void Apply(void* destination, void* source)
                 {
-                    bnet_impl_detail_FixedString_ctor_12(destination, source);
+                    bnet_impl_detail_FixedString_ctor_char_10(destination, source);
                 }
             };
 
@@ -405,7 +405,7 @@ namespace bnet
             {
                 static void Apply(void* destination, void* source)
                 {
-                    bnet_impl_detail_FixedString_ctor_13(destination, source);
+                    bnet_impl_detail_FixedString_ctor_char_128(destination, source);
                 }
             };
 
@@ -414,7 +414,7 @@ namespace bnet
             {
                 static void Apply(void* destination, void* source)
                 {
-                    bnet_impl_detail_FixedString_ctor_26(destination, source);
+                    bnet_impl_detail_FixedString_ctor_char_512_1_0(destination, source);
                 }
             };
 
@@ -423,7 +423,7 @@ namespace bnet
             {
                 static void Apply(void* destination, void* source)
                 {
-                    bnet_impl_detail_FixedString_ctor_27(destination, source);
+                    bnet_impl_detail_FixedString_ctor_char_33(destination, source);
                 }
             };
 
@@ -432,7 +432,7 @@ namespace bnet
             {
                 static void Apply(void* destination, void* source)
                 {
-                    bnet_impl_detail_FixedString_ctor_28(destination, source);
+                    bnet_impl_detail_FixedString_ctor_char_40(destination, source);
                 }
             };
 
@@ -441,7 +441,7 @@ namespace bnet
             {
                 static void Apply(void* destination, void* source)
                 {
-                    bnet_impl_detail_FixedString_ctor_BSModsManager(destination, source);
+                    bnet_impl_detail_FixedString_ctor_char_64(destination, source);
                 }
             };
 
@@ -450,7 +450,7 @@ namespace bnet
             {
                 static void Apply(void* destination, void* source)
                 {
-                    bnet_impl_detail_FixedString_ctor_23(destination, source);
+                    bnet_impl_detail_FixedString_ctor_char_256(destination, source);
                 }
             };
 
@@ -499,7 +499,7 @@ namespace bnet
                     const char* text = other.m_dynamicBuffer._Myfirst;
                     if (other.m_dynamicBuffer._Myend == text)
                         text = other.m_buffer;
-                    bnet_impl_detail_FixedString_Append_BSModsManager_8(this, text, other.m_length);
+                    bnet_impl_detail_FixedString_Append_50_uint64(this, text, other.m_length);
                 }
 
                 ~FixedString();
@@ -565,7 +565,7 @@ namespace bnet
         {
             static void Apply(void* destination, void* source)
             {
-                bnet_impl_FixedVector_operator_assign_12(destination, source);
+                bnet_impl_FixedVector_operator_assign_64_40(destination, source);
             }
         };
 
@@ -574,7 +574,7 @@ namespace bnet
         {
             static void Apply(void* destination, void* source)
             {
-                bnet_impl_FixedVector_operator_assign_11(destination, source);
+                bnet_impl_FixedVector_operator_assign_FixedString_16(destination, source);
             }
         };
 
@@ -583,7 +583,7 @@ namespace bnet
         {
             static void Apply(void* destination, void* source)
             {
-                bnet_impl_FixedVector_operator_assign_13(destination, source);
+                bnet_impl_FixedVector_operator_assign_128_16(destination, source);
             }
         };
 
@@ -592,7 +592,7 @@ namespace bnet
         {
             static void Apply(void* destination, void* source)
             {
-                bnet_impl_FixedVector_operator_assign_20(destination, source);
+                bnet_impl_FixedVector_operator_assign_Platform_10(destination, source);
             }
         };
 
@@ -601,7 +601,7 @@ namespace bnet
         {
             static void Apply(void* destination, void* source)
             {
-                bnet_impl_FixedVector_operator_assign_14(destination, source);
+                bnet_impl_FixedVector_operator_assign_MediaImage(destination, source);
             }
         };
 
@@ -610,7 +610,7 @@ namespace bnet
         {
             static void Apply(void* destination, void* source)
             {
-                bnet_impl_FixedVector_operator_assign_17(destination, source);
+                bnet_impl_FixedVector_operator_assign_MediaLink(destination, source);
             }
         };
 
@@ -619,7 +619,7 @@ namespace bnet
         {
             static void Apply(void* destination, void* source)
             {
-                bnet_impl_FixedVector_operator_assign_19(destination, source);
+                bnet_impl_FixedVector_operator_assign_UgcReleaseNote(destination, source);
             }
         };
 
@@ -628,7 +628,7 @@ namespace bnet
         {
             static void Apply(void* destination, void* source)
             {
-                bnet_impl_FixedVector_operator_assign_18(destination, source);
+                bnet_impl_FixedVector_operator_assign_VCCS_Price_8_2(destination, source);
             }
         };
     }
@@ -784,7 +784,7 @@ namespace bnet
     {
     }
 }
-}   // namespace ns_bnet_UgcContent_ctor_bnet_UgcContent
+}   // namespace ns_bnet_UgcContent_ctor_2
 
 // @f4 0x1426ac5c0
 namespace ns_bnet_UgcContent_AddPlatform {
@@ -804,7 +804,7 @@ struct PlatformVectorHolder {
     PlatformFixedVector vector;
 };
 
-void bnet_impl_FixedVector_CopyStaticToDynamic_BSModsManager_2(PlatformFixedVector* vector, unsigned __int64 newSize);
+void bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(PlatformFixedVector* vector, unsigned __int64 newSize);
 void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager(PlatformFixedVector* vector, const unsigned int* value);
 
 // Real name (reasoned): PlatformVector::AddPlatform — appends a platform to the
@@ -818,7 +818,7 @@ unsigned __int64 bnet_UgcContent_AddPlatform(PlatformVectorHolder* holder, unsig
         unsigned __int64 newSize = vector->size + 1;
         if (newSize > 10)
         {
-            bnet_impl_FixedVector_CopyStaticToDynamic_BSModsManager_2(vector, newSize);
+            bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(vector, newSize);
         }
         else
         {

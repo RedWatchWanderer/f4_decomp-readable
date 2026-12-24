@@ -65,11 +65,11 @@ struct _141385390_VM {
 extern "C" {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-_141385390_VarType* BSScript_TypeInfo_ctor_BSScriptTypeInfo(_141385390_VarType* out, _141385390_TypePtr* ptr, bool arr);
+_141385390_VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(_141385390_VarType* out, _141385390_TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(_141385390_VarType* vt);
 const char* BSFixedString_QString(void* p);
 void BSScript_Internal_BindCObject_Actor_BGSActiveEffectBindings(void** objPtr, void* obj, _141385390_Policy* pol, _141385390_VM* vm);
-_141385390_VarType* BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(_141385390_VarType* out, uint8_t* info, bool arr);
+_141385390_VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(_141385390_VarType* out, uint8_t* info, bool arr);
 void BSScript_Variable_Cleanup(_141385390_Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(_141385390_Variable* dst, void** objPtr);
 int BSScript_Object_DecRef(void* p);
@@ -124,7 +124,7 @@ _141385390_Variable* BindScriptObject_141385390(_141385390_Variable* out, void* 
             _141385390_VarType def;
             _141385390_VarType* p;
             if (vm->ResolveType(0x41, &tp.ptr)) {
-                p = BSScript_TypeInfo_ctor_BSScriptTypeInfo(&tmp, &tp, false);
+                p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
                 def.raw = 1;
@@ -143,7 +143,7 @@ _141385390_Variable* BindScriptObject_141385390(_141385390_Variable* out, void* 
         }
         if (objPtr.ptr) {
             _141385390_VarType tmp2;
-            ResetVar_141385390(out, *BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(&tmp2, info, false));
+            ResetVar_141385390(out, *BSScript_TypeInfo_ctor_ObjectTypeInfo(&tmp2, info, false));
             BSScript_Variable_FromObject_BSScriptVariable(out, &objPtr.ptr);
         }
     }
@@ -162,7 +162,7 @@ public:
 struct MessageBase;
 void BSScript_ICachedErrorMessage_ctor(MessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(MessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* string);
+void BSFixedString_ctor(BSFixedString* string);
 
 struct MessageBase {
     void* vtable;
@@ -179,7 +179,7 @@ struct ErrorMessage : MessageBase {
     {
         vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         text = messageText;
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
     }
 };
 
@@ -259,7 +259,7 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_57(Handler* handler, const 
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_57
 
 // @f4 0x141385c20
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSActiveEffectBindings_2 {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_EffectSetting {
 // The object the native function is bound to.
 struct Self_141385c20;
 // The object the native function returns.
@@ -310,7 +310,7 @@ void* BSScript_Internal_CreateVarFromValue_EffectSetting_BGSActiveEffectBindings
 
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSActiveEffectBindings_2(Variable_141385c20& arSelf,
+bool BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_EffectSetting(Variable_141385c20& arSelf,
 	Return_141385c20* (*apStub)(IVirtualMachine_141385c20*, unsigned int, Self_141385c20*), VirtualMachine_141385c20* apVM,
 	unsigned int auiStackID, Variable_141385c20& arRetValue)
 {
@@ -324,27 +324,27 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_BGSActiveEffectBindings_2(Var
 	}
 	return bSuccess;
 }
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSActiveEffectBindings_2
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_EffectSetting
 
 // @f4 0x141386080
 namespace ns_BSScript_TypeTraits_EffectSetting_QTypeInfo_BGSActiveEffectBindings {
-struct _141386080_TypeInfo {
+struct TypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long refCount;
 };
 
-struct _141386080_TypePtr {
-    _141386080_TypeInfo* ptr;
-    _141386080_TypePtr() : ptr(0) {}
-    ~_141386080_TypePtr() {
-        _141386080_TypeInfo* p = ptr;
+struct TypePtr {
+    TypeInfo* ptr;
+    TypePtr() : ptr(0) {}
+    ~TypePtr() {
+        TypeInfo* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->DeleteThis(1);
         }
     }
 };
 
-struct _141386080_VM {
+struct LocalVM {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -354,25 +354,25 @@ struct _141386080_VM {
     virtual void v6();
     virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, _141386080_TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
 };
 
-struct _141386080_VarType {
+struct VarType {
     uint32_t raw;
     uint32_t pad;
 };
 
-extern "C" _141386080_VarType* BSScript_TypeInfo_ctor_BSScriptTypeInfo(_141386080_VarType* out, _141386080_TypePtr* ptr, bool arr);
+extern "C" VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 
 // Resolves script object type 0x15 with fallback to raw type 1.
 // src: reasoned name
-_141386080_VarType* ResolveScriptVarType(_141386080_VarType* out, _141386080_VM* vm) {
-    _141386080_TypePtr tp;
-    _141386080_VarType tmp;
-    _141386080_VarType def;
-    _141386080_VarType* p;
+VarType* ResolveScriptVarType(VarType* out, LocalVM* vm) {
+    TypePtr tp;
+    VarType tmp;
+    VarType def;
+    VarType* p;
     if (vm->ResolveType(0x15, &tp.ptr)) {
-        p = BSScript_TypeInfo_ctor_BSScriptTypeInfo(&tmp, &tp, false);
+        p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
     } else {
         *(uint64_t*)&def = 0;
         def.raw = 1;

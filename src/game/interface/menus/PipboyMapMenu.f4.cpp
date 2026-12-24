@@ -132,12 +132,12 @@ public:
 }  // namespace Scaleform
 
 // The thread's memory context.  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Files the thread's allocations under one memory context while it exists.  src: reasoned
 struct ScopedMemoryContext {
-    explicit ScopedMemoryContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() { etMemContextS_2 = previous; }
+    explicit ScopedMemoryContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -210,7 +210,7 @@ struct MapMenu { void* methods; MovieValue* display; };
 struct PipObject;
 struct MapData { unsigned char mapObjects[0x228]; PipObject* world; PipObject* local; };
 struct PipDataManager { unsigned char dataGroups[0x7f0]; MapData map; };
-extern PipDataManager* BSTSingletonSDMBase_pinstanceS_40;
+extern PipDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 struct PipNumber { unsigned char valueHeader[0x18]; float value; };
 extern FixedString PipboyMapData_MapExtentsNorthWestXKeySC, PipboyMapData_MapExtentsNorthWestYKeySC, PipboyMapData_MapExtentsNorthEastXKeySC, PipboyMapData_MapExtentsNorthEastYKeySC, PipboyMapData_MapExtentsSouthWestXKeySC, PipboyMapData_MapExtentsSouthWestYKeySC;
 PipNumber* PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(PipObject*, FixedString*);
@@ -231,7 +231,7 @@ void PipboyMapMenu_UpdateData(MapMenu* menu) {
     menu->display->Get(local ? "LocalMapMarkers" : "WorldMapMarkers", markers);
     if (markers.GetType() == MovieValue::Array)
         PipboyMapMenu_UpdateMarkers(menu, &markers, local ? 1u : 0u);
-    MapData* map = &BSTSingletonSDMBase_pinstanceS_40->map;
+    MapData* map = &BSTSingletonSDMBase_pinstanceS_PipboyDataManager->map;
     PipObject* coordinates = local ? map->local : map->world;
     MovieValue cornerNW;
     menu->display->Get(local ? "LocalMapNWCorner" : "WorldMapNWCorner", cornerNW);
@@ -759,8 +759,8 @@ public:
 // Q14: stand-ins for the two lambdas (their captures by reference; the call bodies are the game's own).
 struct AddTravelLocationMarker
 {
-    int operator()(unsigned __int64 key, const PipboyObject* value) { return lambda_ccbe45fa_operator_call(key, value); }
-    int lambda_ccbe45fa_operator_call(unsigned __int64 key, const PipboyObject* value);
+    int operator()(unsigned __int64 key, const PipboyObject* value) { return PipboyMapMenu_lambda_ccbe45fa_operator_call(key, value); }
+    int PipboyMapMenu_lambda_ccbe45fa_operator_call(unsigned __int64 key, const PipboyObject* value);
 
     Movie** papMovie;
     Value* psfTravelLocationMarker;
@@ -770,8 +770,8 @@ struct AddTravelLocationMarker
 
 struct UnlinkWorkshopLocation
 {
-    int operator()(unsigned __int64 key, const PipboyObject* value) { return lambda_f1f1bb7a_operator_call(key, value); }
-    int lambda_f1f1bb7a_operator_call(unsigned __int64 key, const PipboyObject* value);
+    int operator()(unsigned __int64 key, const PipboyObject* value) { return PipboyMapMenu_lambda_f1f1bb7a_operator_call(key, value); }
+    int PipboyMapMenu_lambda_f1f1bb7a_operator_call(unsigned __int64 key, const PipboyObject* value);
 
     TeleportPath* pretPath;
     int* pmarkerArrayIndex;
@@ -794,10 +794,10 @@ public:
 };
 
 extern TESForm* Workshop_WorkshopLocationShareResourcesKeyword_pForm;
-extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_40;
+extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 extern unsigned int hPlayer_2;
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
-extern "C" const char string_712[];
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
+extern "C" const char str_workshopLinkedLocs[];
 
 // Q14: the checked keyword cast of the default-object form (form type 4)
 static inline BGSKeyword* AsKeyword(TESForm* apForm)
@@ -821,7 +821,7 @@ void PipboyMapMenu::UpdateTravelLocationMarkers(Value& arMarkerArray, Movie* apM
     BGSLocation::GetLinkedLocations(*AsKeyword(Workshop_WorkshopLocationShareResourcesKeyword_pForm), linkedWorkshopLocs);
     {
         // Q14: restrict lets the table read move ahead of the functor stores
-        PipboyDataManager* __restrict pManager = BSTSingletonSDMBase_pinstanceS_40;
+        PipboyDataManager* __restrict pManager = BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
         AddTravelLocationMarker addMarker = { &apMovie, &sfTravelLocationMarker, &unmolestedLinkedWorkshopLocs, &arMarkerArray };
         PipboyObjectTable::iterator it = pManager->ObjectTable.begin();
         PipboyObjectTable::iterator last = pManager->ObjectTable.end();
@@ -870,7 +870,7 @@ void PipboyMapMenu::UpdateTravelLocationMarkers(Value& arMarkerArray, Movie* apM
                 unsigned int playerHandle = hPlayer_2;
                 PathingLockData playerLockData(&playerHandle, true);
                 TeleportPath retPath;
-                Pathing* pPathing = BSTSingletonSDMBase_pinstanceS_3;
+                Pathing* pPathing = BSTSingletonSDMBase_pinstanceS_Pathing;
                 pPathing->BuildTeleportDoorPath(pPathing->MakePathingLocation(spLinkedMarker),
                                                 pPathing->MakePathingLocation(pUnlinkedMarker), &retPath, BSPathing::TDPR_NONE, 0.0f,
                                                 &playerLockData, BSPathing::DLD_DEFAULT);
@@ -903,7 +903,7 @@ void PipboyMapMenu::UpdateTravelLocationMarkers(Value& arMarkerArray, Movie* apM
                 {
                     unsigned int uiRemoved = 0;
                     // Q14: restrict lets the table read move ahead of the functor stores
-                    PipboyDataManager* __restrict pManager = BSTSingletonSDMBase_pinstanceS_40;
+                    PipboyDataManager* __restrict pManager = BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
                     UnlinkWorkshopLocation unlink = { &retPath, &markerArrayIndex, &unmolestedLinkedWorkshopLocs, &index, &arMarkerArray, &uiRemoved };
                     PipboyObjectTable::iterator it = pManager->ObjectTable.begin();
                     PipboyObjectTable::iterator last = pManager->ObjectTable.end();
@@ -920,10 +920,10 @@ void PipboyMapMenu::UpdateTravelLocationMarkers(Value& arMarkerArray, Movie* apM
             Value markerObj;
             Value linkedLocArray;
             arMarkerArray.GetElement(unmolestedLinkedWorkshopLocs[index].first, &markerObj);
-            if (!markerObj.GetMember(string_712, &linkedLocArray))
+            if (!markerObj.GetMember(str_workshopLinkedLocs, &linkedLocArray))
             {
                 apMovie->CreateArray(&linkedLocArray);
-                markerObj.SetMember(string_712, linkedLocArray);
+                markerObj.SetMember(str_workshopLinkedLocs, linkedLocArray);
             }
             linkedLocArray.PushBack(Value(unmolestedLinkedWorkshopLocs[index].second));
         }
@@ -1094,9 +1094,9 @@ public:
     PipboyMapData MapData;
 };
 
-extern "C" const PipboyDataManager* BSTSingletonSDMBase_pinstanceS_40;
+extern "C" const PipboyDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 extern "C" const BSFixedString PipboyMapData_MarkerRotationKeySC;
-extern "C" const char string_2[];
+extern "C" const char str_empty[];
 
 class PipboyMapMenu {
 public:
@@ -1109,10 +1109,10 @@ public:
 // src: PC_PDB_2019 0x140b87140
 void PipboyMapMenu::UpdatePlayerMarker(Scaleform::GFx::Value& markers, Scaleform::GFx::Movie* movie,
                                       MapMarker::MARKER_SCOPE scope) {
-    const PipboyObject& marker = BSTSingletonSDMBase_pinstanceS_40->MapData.GetPlayerMarker(scope);
+    const PipboyObject& marker = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->MapData.GetPlayerMarker(scope);
     Scaleform::GFx::Value value;
     movie->CreateObject(&value);
-    UpdateMarker(value, marker, string_2, kPlayer);
+    UpdateMarker(value, marker, str_empty, kPlayer);
     value.SetMember("rotation", Scaleform::GFx::Value(marker.GetPrimitiveMember<float>(PipboyMapData_MarkerRotationKeySC)->Value));
     markers.PushBack(value);
 }
@@ -1529,7 +1529,7 @@ struct Unknown {
     PipboyMapMarkers mapMarkers;  // src: reasoned name
 };
 
-extern Unknown* BSTSingletonSDMBase_pinstanceS_40;
+extern Unknown* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 
 // src: RTTI (class name)
 class PipboyMapMenu {
@@ -1545,7 +1545,7 @@ public:
 void PipboyMapMenu::UpdateCustomMarker(Scaleform::GFx::Value& markers, Scaleform::GFx::Movie* movie,
                                        MapMarker::MARKER_SCOPE scope)
 {
-    PipboyObject* markerObject = PipboyMapData_GetCustomMarker(&BSTSingletonSDMBase_pinstanceS_40->mapMarkers, scope);
+    PipboyObject* markerObject = PipboyMapData_GetCustomMarker(&BSTSingletonSDMBase_pinstanceS_PipboyDataManager->mapMarkers, scope);
     PipboyValue* isSet = markerObject->GetMember(PipboyMapData_MarkerVisibleKeySC);
     if (static_cast<PipboyPrimitiveValue<bool>*>(isSet)->value) {
         Scaleform::GFx::Value marker;
@@ -1705,7 +1705,7 @@ public:
     PipboyMapData MapData;
 };
 
-extern "C" const PipboyDataManager* BSTSingletonSDMBase_pinstanceS_40;
+extern "C" const PipboyDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 extern "C" const BSFixedString PipboyMapData_MarkerVisibleKeySC;
 
 class PipboyMapMenu {
@@ -1719,7 +1719,7 @@ public:
 // src: PC_PDB_2019 0x140b87410
 void PipboyMapMenu::UpdatePowerArmorMarker(Scaleform::GFx::Value& markers, Scaleform::GFx::Movie* movie,
                                          MapMarker::MARKER_SCOPE scope) {
-    const PipboyObject& marker = BSTSingletonSDMBase_pinstanceS_40->MapData.GetPowerArmorMarker(scope);
+    const PipboyObject& marker = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->MapData.GetPowerArmorMarker(scope);
     if (marker.GetPrimitiveMember<bool>(PipboyMapData_MarkerVisibleKeySC)->Value) {
         Scaleform::GFx::Value value;
         movie->CreateObject(&value);
@@ -1735,7 +1735,7 @@ namespace ns_PipboyMapMenu_UpdateMarker {
 // present, height state) into a Scaleform object.
 
 struct GFxValue;
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const char* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 
 struct FixedText
 {
@@ -1792,7 +1792,7 @@ struct PipboyObject
     {
         MemberValue* result = 0;
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, name.data, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, name.data, 0);
         if (entries) {
             MemberEntry* entry = FindEntry(name.data, hash);
             if (entry)
@@ -1809,13 +1809,13 @@ struct ObjectWithValue28
 };
 
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const char* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 const char* BSFixedStringCS_QString(const FixedText* text);
 extern FixedText PipboyMapData_MarkerPositionXKeySC;
 extern FixedText PipboyMapData_MarkerPositionYKeySC;
 extern FixedText PipboyMapData_MarkerHeightStateKeySC;
-extern "C" const char string_162[];
-extern "C" const char string_161[];
+extern "C" const char str_x[];
+extern "C" const char str_y[];
 uint32_t PipboyValue_GetId(PipboyObject* object);
 
 
@@ -1824,14 +1824,14 @@ struct TextBase_BSFixedStringCS_dtor : FixedText
     ~TextBase_BSFixedStringCS_dtor();
 };
 
-struct TextCopy_BSFixedStringCS_ctor_BSFixedString : TextBase_BSFixedStringCS_dtor
+struct TextCopy_BSFixedStringCS_ctor_2 : TextBase_BSFixedStringCS_dtor
 {
-    TextCopy_BSFixedStringCS_ctor_BSFixedString(const TextCopy_BSFixedStringCS_ctor_BSFixedString& source);
+    TextCopy_BSFixedStringCS_ctor_2(const TextCopy_BSFixedStringCS_ctor_2& source);
 };
 
-struct TextRef_BSFixedStringCS_ctor_BSFixedString_2 : TextBase_BSFixedStringCS_dtor
+struct TextRef_BSFixedStringCS_ctor_3 : TextBase_BSFixedStringCS_dtor
 {
-    TextRef_BSFixedStringCS_ctor_BSFixedString_2(const FixedText& source);
+    TextRef_BSFixedStringCS_ctor_3(const FixedText& source);
     const char* c_str() const { return BSFixedStringCS_QString(this); }
 };
 void Scaleform_GFx_Movie_CreateObject(void* movie, GFxValue* out, const char* className, const GFxValue* args, uint32_t argCount);
@@ -1920,8 +1920,8 @@ void PipboyMapMenu_UpdateMarker(GFxValue* target, PipboyObject* object, const ch
     target->SetMember("arrayIndex", PipboyValue_GetId(object));
     target->SetMember("name", name);
     target->SetMember("type", type);
-    target->SetMember(string_162, (double)FindMember<float>(object, PipboyMapData_MarkerPositionXKeySC)->value);
-    target->SetMember(string_161, (double)FindMember<float>(object, PipboyMapData_MarkerPositionYKeySC)->value);
+    target->SetMember(str_x, (double)FindMember<float>(object, PipboyMapData_MarkerPositionXKeySC)->value);
+    target->SetMember(str_y, (double)FindMember<float>(object, PipboyMapData_MarkerPositionYKeySC)->value);
     PrimitiveValue<uint8_t>* height = FindMember<uint8_t>(object, PipboyMapData_MarkerHeightStateKeySC);
     if (height)
         target->SetMember("heightState", (uint32_t)height->value);
@@ -2067,14 +2067,14 @@ void PipboyMapMenu::SetPlayerMarker(float x, float y) {
 
 // @f4 0x140b88260
 namespace ns_PipboyMapMenu_OnLeftStickInput {
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 extern float appTimer_fRealTimeDelta;
 extern const float fMapMoveSpeedMult_G_uValue_str;
 
 class MemoryContextScope {
 public:
-    explicit MemoryContextScope(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    explicit MemoryContextScope(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 
 private:
     unsigned previous;
@@ -2142,14 +2142,14 @@ void PipboyMapMenu::OnLeftStickInput(float x, float y) {
 
 // @f4 0x140b883b0
 namespace ns_PipboyMapMenu_OnRightStickInput {
-extern const char string_698[];
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern const char str_OnRightStickInput[];
+extern __declspec(thread) uint32_t etMemContextS;
 
 class ScrapHeapContextScope
 {
 public:
-    ScrapHeapContextScope(uint32_t context) : uiPrevious(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScrapHeapContextScope() { etMemContextS_2 = uiPrevious; }
+    ScrapHeapContextScope(uint32_t context) : uiPrevious(etMemContextS) { etMemContextS = context; }
+    ~ScrapHeapContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -2226,7 +2226,7 @@ void PipboyMapMenu::OnRightStickInput(float a2, float a3)
     if ((uiState & 0x8f) == 0x0a)
     {
         Scaleform::GFx::Value args[2] = { Scaleform::GFx::Value(a2), Scaleform::GFx::Value(a3) };
-        pInterface->Invoke(pValue, 0, string_698, args, 2, (uiState & 0x8f) == 0x0a);
+        pInterface->Invoke(pValue, 0, str_OnRightStickInput, args, 2, (uiState & 0x8f) == 0x0a);
     }
 }
 }   // namespace ns_PipboyMapMenu_OnRightStickInput
@@ -2246,8 +2246,8 @@ public:
     void Notify(const T& a_event);
 };
 
-class BSTEventSource_140b88540 : public BSTEventSource<LocalMapCameraUpdate::Event> {};
-BSTEventSource_140b88540* GetEventSource();
+class LocalBSTEventSource : public BSTEventSource<LocalMapCameraUpdate::Event> {};
+LocalBSTEventSource* GetEventSource();
 
 extern BSSpinLock nsPipboy_LocalMap_RendererLock;
 extern LocalMapRenderer* nsPipboy_LocalMap_pMapRenderer;
@@ -2265,12 +2265,12 @@ void nsPipboy_LocalMap::CreateRenderer()
 }   // namespace ns_nsPipboy_LocalMap_CreateRenderer
 
 // @f4 0x140b89530
-namespace ns_lambda_ccbe45fa_operator_call {
+namespace ns_PipboyMapMenu_lambda_ccbe45fa_operator_call {
 // Fills a Scaleform object for one shown Pipboy map marker (name, type, state
 // flags, workshop numbers), fixes up marker indices and appends it to an array.
 
 struct GFxValue;
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const char* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 
 struct FixedText
 {
@@ -2327,7 +2327,7 @@ struct PipboyObject
     {
         MemberValue* result = 0;
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, name.data, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, name.data, 0);
         if (entries) {
             MemberEntry* entry = FindEntry(name.data, hash);
             if (entry)
@@ -2344,7 +2344,7 @@ struct ObjectWithValue28
 };
 
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const char* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 const char* BSFixedStringCS_QString(const FixedText* text);
 uint32_t BSFixedStringCS_QLength(const FixedText* text);
 
@@ -2354,14 +2354,14 @@ struct TextBase_BSFixedStringCS_dtor : FixedText
     ~TextBase_BSFixedStringCS_dtor();
 };
 
-struct TextCopy_BSFixedStringCS_ctor_BSFixedString : TextBase_BSFixedStringCS_dtor
+struct TextCopy_BSFixedStringCS_ctor_2 : TextBase_BSFixedStringCS_dtor
 {
-    TextCopy_BSFixedStringCS_ctor_BSFixedString(const TextCopy_BSFixedStringCS_ctor_BSFixedString& source);
+    TextCopy_BSFixedStringCS_ctor_2(const TextCopy_BSFixedStringCS_ctor_2& source);
 };
 
-struct TextRef_BSFixedStringCS_ctor_BSFixedString_2 : TextBase_BSFixedStringCS_dtor
+struct TextRef_BSFixedStringCS_ctor_3 : TextBase_BSFixedStringCS_dtor
 {
-    TextRef_BSFixedStringCS_ctor_BSFixedString_2(const FixedText& source);
+    TextRef_BSFixedStringCS_ctor_3(const FixedText& source);
     const char* c_str() const { return BSFixedStringCS_QString(this); }
 };
 void Scaleform_GFx_Movie_CreateObject(void* movie, GFxValue* out, const char* className, const GFxValue* args, uint32_t argCount);
@@ -2459,7 +2459,7 @@ struct MarkerContext
     GFxValue*       list;        // 18
 };
 
-PrimitiveValue<TextCopy_BSFixedStringCS_ctor_BSFixedString>* PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyLogMenu(PipboyObject* object, FixedText* name);
+PrimitiveValue<TextCopy_BSFixedStringCS_ctor_2>* PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyLogMenu(PipboyObject* object, FixedText* name);
 PrimitiveValue<uint32_t>* PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(PipboyObject* object, FixedText* name);
 PrimitiveValue<bool>* PipboyObject_GetPrimitiveMember_bool_ToggleRadioStationCommand(PipboyObject* object, FixedText* name);
 PrimitiveValue<float>* PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(PipboyObject* object, FixedText* name);
@@ -2475,14 +2475,14 @@ extern FixedText PipboyMapData_WorkshopPopulationSC;
 extern FixedText PipboyMapData_WorkshopHappinessPctSC;
 extern FixedText PipboyMapData_LocationFormIdKeySC;
 
-int lambda_ccbe45fa_operator_call(MarkerContext* ctx, void* key, PipboyObject* object)
+int PipboyMapMenu_lambda_ccbe45fa_operator_call(MarkerContext* ctx, void* key, PipboyObject* object)
 {
     if (FindMember<bool>(object, PipboyMapData_MarkerVisibleKeySC)->value) {
         Scaleform_GFx_Movie_CreateObject(*ctx->movie, ctx->entry, 0, 0, 0);
         {
-            TextCopy_BSFixedStringCS_ctor_BSFixedString name = PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyLogMenu(object, &PipboyMapData_MarkerNameKeySC)->GetValue();
+            TextCopy_BSFixedStringCS_ctor_2 name = PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyLogMenu(object, &PipboyMapData_MarkerNameKeySC)->GetValue();
             uint32_t type = PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(object, &PipboyMapData_MarkerIconTypeKeySC)->value;
-            PipboyMapMenu_UpdateMarker(ctx->entry, object, TextRef_BSFixedStringCS_ctor_BSFixedString_2(name).c_str(), type);
+            PipboyMapMenu_UpdateMarker(ctx->entry, object, TextRef_BSFixedStringCS_ctor_3(name).c_str(), type);
         }
         ctx->entry->SetMember("undiscovered", !PipboyObject_GetPrimitiveMember_bool_ToggleRadioStationCommand(object, &PipboyMapData_LocationDiscoveredFlagKeySC)->GetValue());
         PrimitiveValue<bool>* cleared = PipboyObject_GetPrimitiveMember_bool_ToggleRadioStationCommand(object, &PipboyMapData_DungeonClearedStatusSC);
@@ -2513,10 +2513,10 @@ int lambda_ccbe45fa_operator_call(MarkerContext* ctx, void* key, PipboyObject* o
     }
     return 1;
 }
-}   // namespace ns_lambda_ccbe45fa_operator_call
+}   // namespace ns_PipboyMapMenu_lambda_ccbe45fa_operator_call
 
 // @f4 0x140b89950
-namespace ns_lambda_f1f1bb7a_operator_call {
+namespace ns_PipboyMapMenu_lambda_f1f1bb7a_operator_call {
 // src: RTTI and the handle reference count's low ten bits
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -2741,10 +2741,10 @@ BSContainer::ForEachResult lambda_f1f1bb7acb73fefcb8df7877b23d295a::operator()(u
     }
     return BSContainer::kContinue;
 }
-}   // namespace ns_lambda_f1f1bb7a_operator_call
+}   // namespace ns_PipboyMapMenu_lambda_f1f1bb7a_operator_call
 
 // @f4 0x140b89b70
-namespace ns_lambda_8c8900bb_operator_call {
+namespace ns_PipboyMapMenu_lambda_8c8900bb_operator_call {
 // src: PC_PDB_2019 0x140b89b70
 
 namespace BSCRC32
@@ -2898,7 +2898,7 @@ struct DoorMarkerClosure
     Scaleform::GFx::Value& rMarkerArray;
 };
 
-int lambda_8c8900bb_operator_call(const DoorMarkerClosure& arClosure, const PipboyObject* apDoorMarker)
+int PipboyMapMenu_lambda_8c8900bb_operator_call(const DoorMarkerClosure& arClosure, const PipboyObject* apDoorMarker)
 {
     if (apDoorMarker->GetPrimitiveMember<bool>(PipboyMapData_MarkerVisibleKeySC)->Value) {
         Scaleform_GFx_Movie_CreateObject(arClosure.rpMovie, &arClosure.rMarker, 0, 0, 0);
@@ -2910,7 +2910,7 @@ int lambda_8c8900bb_operator_call(const DoorMarkerClosure& arClosure, const Pipb
     }
     return 1;
 }
-}   // namespace ns_lambda_8c8900bb_operator_call
+}   // namespace ns_PipboyMapMenu_lambda_8c8900bb_operator_call
 
 // @f4 0x142a87720
 namespace ns_init_uiLocalMapRenderDelay {

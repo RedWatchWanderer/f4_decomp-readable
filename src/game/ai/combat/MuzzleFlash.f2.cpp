@@ -3,7 +3,7 @@
 
 // @f4 0x140fc7b50
 namespace ns_MuzzleFlash_SpawnMuzzleFlash {
-extern __int64 BSTSingletonSDMBase_pinstanceS_15;
+extern __int64 BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern __int64 TESObjectREFR_pPlayerRefr;
 extern __int64 pPlayer_2;
 __int64 AIProcess_CreateMuzzleFlash(__int64, __int64, __int64);
@@ -33,7 +33,7 @@ void MuzzleFlash_SpawnMuzzleFlash(__int64 obj, __int64 value)
                 *(int*)((char*)ptr2 + 8) = (unsigned int)*(int*)((char*)ptr3 + 0xf8);
                 return;
             }
-            ProcessLists_SpawnReferenceMuzzleFlash(BSTSingletonSDMBase_pinstanceS_15, value, obj);
+            ProcessLists_SpawnReferenceMuzzleFlash(BSTSingletonSDMBase_pinstanceS_ProcessLists, value, obj);
             return;
         }
     }

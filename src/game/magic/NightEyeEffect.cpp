@@ -10,7 +10,7 @@
 #include "BSTArray.h"
 
 // @f4 0x140c76d90
-namespace ns_lambda_3763db3e_ctor_NightEyeEffect {
+namespace ns_NightEyeEffect_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -18,16 +18,16 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor_NightEyeEffect(PairB220* self, void* first, void* second)
+PairB220* NightEyeEffect_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
 {
     self->first = first;
     self->second = second;
     return self;
 }
-}   // namespace ns_lambda_3763db3e_ctor_NightEyeEffect
+}   // namespace ns_NightEyeEffect_lambda_3763db3e_ctor
 
 // @f4 0x140c76db0
-namespace ns_lambda_3763db3e_operator_call_NightEyeEffect {
+namespace ns_NightEyeEffect_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -37,10 +37,10 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_operator_call_NightEyeEffect(void **item);
+    bool NightEyeEffect_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::lambda_3763db3e_operator_call_NightEyeEffect(void **item)
+bool HolderStub::NightEyeEffect_lambda_3763db3e_operator_call(void **item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
     void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
@@ -50,7 +50,7 @@ bool HolderStub::lambda_3763db3e_operator_call_NightEyeEffect(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_NightEyeEffect
+}   // namespace ns_NightEyeEffect_lambda_3763db3e_operator_call
 
 // @f4 0x140c76df0
 namespace ns_NightEyeEffect_ctor {
@@ -61,14 +61,14 @@ struct ConstructedObject
 };
 
 // Base constructor of the object.
-void ValueModifierEffect_ctor_Actor_MagicItem_EffectItem(ConstructedObject* object);
+void ValueModifierEffect_ctor(ConstructedObject* object);
 
 extern const char NightEyeEffect_vftable;
 
 // Constructor: builds the base part, then installs this class's vtable.
 ConstructedObject* NightEyeEffect_ctor(ConstructedObject* object)
 {
-    ValueModifierEffect_ctor_Actor_MagicItem_EffectItem(object);
+    ValueModifierEffect_ctor(object);
     object->vtable = &NightEyeEffect_vftable;
     return object;
 }
@@ -77,35 +77,35 @@ ConstructedObject* NightEyeEffect_ctor(ConstructedObject* object)
 // @f4 0x140c76e20
 namespace ns_NightEyeEffect_Instantiate {
 extern "C" {
-    extern __declspec(thread) uint32_t etMemContextS_2;
+    extern __declspec(thread) uint32_t etMemContextS;
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
     extern void* NightEyeEffect_vftable[];
     void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
     void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
-    void* ValueModifierEffect_ctor_Actor_MagicItem_EffectItem(void* mem, void* a, void* b, void* c);
+    void* ValueModifierEffect_ctor(void* mem, void* a, void* b, void* c);
 }
 
-struct _140c76e20_Tls {
+struct Tls {
     uint32_t prev;
-    _140c76e20_Tls(uint32_t v) : prev(etMemContextS_2) { etMemContextS_2 = v; }
-    ~_140c76e20_Tls() { etMemContextS_2 = prev; }
+    Tls(uint32_t v) : prev(etMemContextS) { etMemContextS = v; }
+    ~Tls() { etMemContextS = prev; }
 };
 
-struct _140c76e20_Obj {
+struct Obj {
     void* vtbl;
 };
 
 // Allocates and constructs an active effect instance under guarded TLS state.
 // src: reasoned name
 void* CreateEffect(void* a, void* b, void* c) {
-    _140c76e20_Tls guard(0x5c);
+    Tls guard(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    _140c76e20_Obj* obj = (_140c76e20_Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xa8, 0, false);
+    Obj* obj = (Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xa8, 0, false);
     if (obj) {
-        ValueModifierEffect_ctor_Actor_MagicItem_EffectItem(obj, a, b, c);
+        ValueModifierEffect_ctor(obj, a, b, c);
         obj->vtbl = NightEyeEffect_vftable;
     } else {
         obj = 0;
@@ -180,33 +180,33 @@ void NightEyeEffect_Finish(char* arg0)
 }   // namespace ns_NightEyeEffect_Finish
 
 // @f4 0x140c76fa0
-namespace ns_lambda_5717fb0f_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_NightEyeEffect_lambda_5717fb0f_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_5717fb0f_operator_call(unsigned int* apValue, void** appObject)
+bool NightEyeEffect_lambda_5717fb0f_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_5717fb0f_operator_call
+}   // namespace ns_NightEyeEffect_lambda_5717fb0f_operator_call
 
 // @f4 0x140c77020
-namespace ns_lambda_2ecf57ab_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_NightEyeEffect_lambda_2ecf57ab_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_2ecf57ab_operator_call(unsigned int* apValue, void** appObject)
+bool NightEyeEffect_lambda_2ecf57ab_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_2ecf57ab_operator_call
+}   // namespace ns_NightEyeEffect_lambda_2ecf57ab_operator_call
 
 // @f4 0x140c770b0
-namespace ns_lambda_2f33a1c0_operator_call {
+namespace ns_NightEyeEffect_lambda_2f33a1c0_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -218,27 +218,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_2f33a1c0_operator_call(void* context, Entry** item)
+bool NightEyeEffect_lambda_2f33a1c0_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_2f33a1c0_operator_call
+}   // namespace ns_NightEyeEffect_lambda_2f33a1c0_operator_call
 
 // @f4 0x140c77100
-namespace ns_lambda_2f33a1c0_helper_func_cdecl {
+namespace ns_NightEyeEffect_lambda_2f33a1c0_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -246,52 +246,52 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_2f33a1c0_helper_func_cdecl(ManagedObject* const& object)
+bool NightEyeEffect_lambda_2f33a1c0_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_2f33a1c0_helper_func_cdecl
+}   // namespace ns_NightEyeEffect_lambda_2f33a1c0_helper_func_cdecl
 
 // @f4 0x140c77180
-namespace ns_lambda_2b6b1e87_operator_call {
+namespace ns_NightEyeEffect_lambda_2b6b1e87_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_2b6b1e87_operator_call(void*, void** handle)
+bool NightEyeEffect_lambda_2b6b1e87_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_2b6b1e87_operator_call
+}   // namespace ns_NightEyeEffect_lambda_2b6b1e87_operator_call
 
 // @f4 0x140c771a0
-namespace ns_lambda_2b6b1e87_helper_func_cdecl {
+namespace ns_NightEyeEffect_lambda_2b6b1e87_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_2b6b1e87_helper_func_cdecl(EventSink* sink)
+bool NightEyeEffect_lambda_2b6b1e87_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_2b6b1e87_helper_func_cdecl
+}   // namespace ns_NightEyeEffect_lambda_2b6b1e87_helper_func_cdecl
 
 // @f4 0x140c771e0
 namespace ns_NightEyeEffect_scalar_deleting_dtor {
@@ -351,37 +351,37 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_N
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NightEyeEffect
 
 // @f4 0x142a97370
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NightEyeEffect {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NightEyeEffect();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NightEyeEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NightEyeEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_NightEyeEffect()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NightEyeEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NightEyeEffect);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NightEyeEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NightEyeEffect
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NightEyeEffect
 
 // @f4 0x142a97380
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NightEyeEffect_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NightEyeEffect_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NightEyeEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NightEyeEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_NightEyeEffect_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NightEyeEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NightEyeEffect_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NightEyeEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NightEyeEffect_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NightEyeEffect
 
 // @f4 0x142a97390
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NightEyeEffect {
 extern unsigned char EmptyIdentifierSC_NightEyeEffect[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_NightEyeEffect()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_NightEyeEffect, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_NightEyeEffect, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NightEyeEffect
 
@@ -412,12 +412,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -429,19 +429,19 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NightEyeEffect
 
 // @f4 0x142bd5930
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NightEyeEffect {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NightEyeEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NightEyeEffect()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NightEyeEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NightEyeEffect
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NightEyeEffect
 
 // @f4 0x142bd5940
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NightEyeEffect_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NightEyeEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NightEyeEffect_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NightEyeEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NightEyeEffect_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NightEyeEffect

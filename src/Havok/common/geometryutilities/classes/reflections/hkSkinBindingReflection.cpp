@@ -74,8 +74,8 @@ extern void (*hkSkinBindingTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkSkinBindingTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkSkinBindingTypeInfo_m_vtable;
 extern unsigned __int64 hkSkinBindingTypeInfo_m_size;
-extern char string_2118[];
-extern char string_2119[];
+extern char str_hkSkinBinding[];
+extern char str_hkSkinBinding_2[];
 void* getVtablehkSkinBinding();
 void finishLoadedObjecthkSkinBinding();
 void cleanupLoadedObjecthkSkinBinding();
@@ -83,8 +83,8 @@ void cleanupLoadedObjecthkSkinBinding();
 void init_hkSkinBindingTypeInfo()
 {
 	void* pResult = getVtablehkSkinBinding();
-	hkSkinBindingTypeInfo = string_2118;
-	hkSkinBindingTypeInfo_m_scopedName = string_2119;
+	hkSkinBindingTypeInfo = str_hkSkinBinding;
+	hkSkinBindingTypeInfo_m_scopedName = str_hkSkinBinding_2;
 	hkSkinBindingTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkSkinBinding;
 	hkSkinBindingTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkSkinBinding;
 	hkSkinBindingTypeInfo_m_vtable = pResult;

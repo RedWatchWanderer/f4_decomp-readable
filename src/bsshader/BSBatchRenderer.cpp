@@ -1,4 +1,5 @@
 // Functions of bsshader/BSBatchRenderer in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -18,15 +19,15 @@ void MemoryManager_UpdateInitState(HeapManager*, unsigned*) throw();
 void* MemoryManager_Allocate(HeapManager*, size_t, unsigned, bool) throw();
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*) throw();
 void BSTArrayBase_ctor(BSTArrayBase*) throw();
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 extern __declspec(thread) unsigned BSBatchRenderer_iGroupingAlphas;
 extern unsigned BSGraphics_gState_uiFrameCount;
 
 // Geometry and render-pass allocations share a thread-local heap category.
 struct RenderHeapScope {
     unsigned previous;
-    RenderHeapScope() : previous(etMemContextS_2) { etMemContextS_2 = 30; }
-    ~RenderHeapScope() { etMemContextS_2 = previous; }
+    RenderHeapScope() : previous(etMemContextS) { etMemContextS = 30; }
+    ~RenderHeapScope() { etMemContextS = previous; }
 };
 
 struct BSRenderPass;
@@ -234,12 +235,12 @@ BSBatchRenderer::BSBatchRenderer(unsigned mode)
 
 // @f4 0x14287eb60
 namespace ns_BSBatchRenderer_ClearRenderPasses {
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct RenderHeapScope {
     unsigned previous;
-    RenderHeapScope() : previous(etMemContextS_2) { etMemContextS_2 = 30; }
-    ~RenderHeapScope() { etMemContextS_2 = previous; }
+    RenderHeapScope() : previous(etMemContextS) { etMemContextS = 30; }
+    ~RenderHeapScope() { etMemContextS = previous; }
 };
 class BSRenderPass {
 public:
@@ -310,7 +311,7 @@ void BSBatchRenderer::ClearRenderPasses(int aiShader, bool abReportUnrendered, b
 
 // @f4 0x14287ed20
 namespace ns_BSBatchRenderer_ClearPassGroups {
-extern __declspec(thread) int32_t etMemContextS_2; // current allocation context of this thread
+extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
 extern uint32_t BSTSmallIndexScatterTableUtil_uiInvalidTableA;                    // shared empty-table sentinel
 
 struct BSTSmallIndexScatterTableUtil
@@ -325,10 +326,10 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 struct PassGroupArray
@@ -471,8 +472,8 @@ struct DrawPass {
 extern RendererData BSGraphics_gRenderer;
 extern uint32_t BSGraphics_gState_uiFrameCount;
 
-void NVFlex_DebrisInstanceGroupPass_Render_void(DrawGroupList* list);
-void BSInstanceGroupPass_Render_void(DrawGroup* group);
+void NVFlex_DebrisInstanceGroupPass_Render(DrawGroupList* list);
+void BSInstanceGroupPass_Render(DrawGroup* group);
 VertexBuffer* BSGraphics_Renderer_GetParticlesDynamicTriShape(RendererData* renderer);
 void* BSGraphics_Renderer_MapDynamicTriShapeDynamicData(RendererData* renderer, RenderGeometry* geometry, VertexBuffer* buffer, BufferRange* range, uint32_t size);
 void BSGraphics_Utility_PackDynamicParticleData(uint32_t count, RenderGeometry* geometry, void* target);
@@ -482,11 +483,11 @@ void BSCombinedTriShape_SetupCombinedData(RenderGeometry* geometry);
 void BSGraphics_Renderer_VSSetStructuredBufferSR(RendererData* renderer, uint32_t slot, void* texture);
 void BSGraphics_Renderer_PSSetStructuredBufferSR(RendererData* renderer, uint32_t slot, void* texture);
 void BSGraphics_Renderer_DrawTriShapeLargeIndices(RendererData* renderer, VertexBuffer* buffer, uint32_t start, uint32_t count);
-void BSGraphics_Renderer_DrawTriShape_BSGraphics_TriShape_u_int_u_int(RendererData* renderer, VertexBuffer* buffer, uint32_t start, uint32_t count);
+void BSGraphics_Renderer_DrawTriShape_BSGraphicsRenderer(RendererData* renderer, VertexBuffer* buffer, uint32_t start, uint32_t count);
 void BSGraphics_Renderer_DrawLineShape(RendererData* renderer, VertexBuffer* buffer, uint32_t count);
 void* BSDynamicTriShape_LockDynamicDataForRead(RenderGeometry* geometry);
 void BSDynamicTriShape_UnlockDynamicData(RenderGeometry* geometry);
-void DrawSegmentedShape_BSTriShape_BSRenderPass_BSGraphics_DynamicTriShapeDrawData(RenderGeometry* geometry, DrawPass* pass, BufferRange* range);
+void DrawSegmentedShape(RenderGeometry* geometry, DrawPass* pass, BufferRange* range);
 void* BSGraphics_Renderer_MapDynamicLineShapeDynamicData(RendererData* renderer, VertexBuffer* buffer, uint32_t flags);
 void* BSDynamicLines_LockDynamicData(RenderGeometry* geometry);
 void BSGraphics_Renderer_UnmapDynamicLineShapeDynamicData(RendererData* renderer, VertexBuffer* buffer);
@@ -499,7 +500,7 @@ uint32_t BSMeshLODTriShape_GetNumPrimitivesAtLodMode(RenderGeometry* geometry, u
 uint32_t BSMeshLODTriShape_GetStartIndex(RenderGeometry* geometry, uint8_t level);
 uint32_t BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(RenderGeometry* geometry, uint8_t level, uint32_t all);
 uint32_t BSLODMultiIndexTriShape_GetStartIndex(RenderGeometry* geometry, uint8_t level, uint32_t all);
-void BSGraphics_Renderer_DrawTriShape_BSGraphics_TriShape_u_int_u_int_BSGraphics_IndexBuffer(RendererData* renderer, VertexBuffer* buffer, uint32_t start, uint32_t count, void* data);
+void BSGraphics_Renderer_DrawTriShape_IndexBuffer(RendererData* renderer, VertexBuffer* buffer, uint32_t start, uint32_t count, void* data);
 void* BSGeometry_GetVertexDesc(RenderGeometry* geometry);
 void BSGraphics_Renderer_DrawInstancedTriShape(RendererData* renderer, VertexBuffer* buffer, uint32_t base, uint32_t count, uint32_t start, void* bones, void* data);
 
@@ -507,11 +508,11 @@ void DrawPass::BSBatchRenderer_Draw()
 {
     RenderGeometry* geometry = GetGeometry();
     if (GetGroupList()) {
-        NVFlex_DebrisInstanceGroupPass_Render_void(GetGroupList());
+        NVFlex_DebrisInstanceGroupPass_Render(GetGroupList());
         return;
     }
     if (GetGroup()) {
-        BSInstanceGroupPass_Render_void(GetGroup());
+        BSInstanceGroupPass_Render(GetGroup());
         return;
     }
 
@@ -563,7 +564,7 @@ void DrawPass::BSBatchRenderer_Draw()
         break;
     }
     case 3:
-        BSGraphics_Renderer_DrawTriShape_BSGraphics_TriShape_u_int_u_int(&BSGraphics_gRenderer, geometry->GetBuffer(), 0, geometry->GetCount());
+        BSGraphics_Renderer_DrawTriShape_BSGraphicsRenderer(&BSGraphics_gRenderer, geometry->GetBuffer(), 0, geometry->GetCount());
         break;
     case 12:
         BSGraphics_Renderer_DrawLineShape(&BSGraphics_gRenderer, geometry->GetBuffer(), geometry->GetShortCount());
@@ -579,7 +580,7 @@ void DrawPass::BSBatchRenderer_Draw()
             BSDynamicTriShape_UnlockDynamicData(geometry);
             BSGraphics_Renderer_UnmapDynamicTriShapeDynamicData(&BSGraphics_gRenderer, buffer, geometry->GetRange());
         }
-        DrawSegmentedShape_BSTriShape_BSRenderPass_BSGraphics_DynamicTriShapeDrawData(geometry, this, geometry->GetRange());
+        DrawSegmentedShape(geometry, this, geometry->GetRange());
         break;
     }
     case 13: {
@@ -610,7 +611,7 @@ void DrawPass::BSBatchRenderer_Draw()
             start = BSMeshLODTriShape_GetStartIndex(geometry, GetLevel());
         }
         if (count)
-            BSGraphics_Renderer_DrawTriShape_BSGraphics_TriShape_u_int_u_int(&BSGraphics_gRenderer, geometry->GetBuffer(), start, count);
+            BSGraphics_Renderer_DrawTriShape_BSGraphicsRenderer(&BSGraphics_gRenderer, geometry->GetBuffer(), start, count);
         break;
     }
     case 6:
@@ -619,22 +620,22 @@ void DrawPass::BSBatchRenderer_Draw()
             VertexBuffer* buffer = geometry->GetBuffer();
             uint32_t count = BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(geometry, GetLevel(), 1);
             uint32_t start = BSLODMultiIndexTriShape_GetStartIndex(geometry, GetLevel(), 1);
-            BSGraphics_Renderer_DrawTriShape_BSGraphics_TriShape_u_int_u_int_BSGraphics_IndexBuffer(&BSGraphics_gRenderer, buffer, start, count, data);
+            BSGraphics_Renderer_DrawTriShape_IndexBuffer(&BSGraphics_gRenderer, buffer, start, count, data);
         } else {
             VertexBuffer* buffer = geometry->GetBuffer();
             uint32_t count = BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(geometry, GetLevel(), 0);
             uint32_t start = BSLODMultiIndexTriShape_GetStartIndex(geometry, GetLevel(), 0);
-            BSGraphics_Renderer_DrawTriShape_BSGraphics_TriShape_u_int_u_int(&BSGraphics_gRenderer, buffer, start, count);
+            BSGraphics_Renderer_DrawTriShape_BSGraphicsRenderer(&BSGraphics_gRenderer, buffer, start, count);
         }
         break;
     case 7:
         if (GetMode() == 0xc)
-            BSGraphics_Renderer_DrawTriShape_BSGraphics_TriShape_u_int_u_int_BSGraphics_IndexBuffer(&BSGraphics_gRenderer, geometry->GetBuffer(), 0, geometry->GetDataCount(), geometry->GetData());
+            BSGraphics_Renderer_DrawTriShape_IndexBuffer(&BSGraphics_gRenderer, geometry->GetBuffer(), 0, geometry->GetDataCount(), geometry->GetData());
         else
-            BSGraphics_Renderer_DrawTriShape_BSGraphics_TriShape_u_int_u_int(&BSGraphics_gRenderer, geometry->GetBuffer(), 0, geometry->GetCount());
+            BSGraphics_Renderer_DrawTriShape_BSGraphicsRenderer(&BSGraphics_gRenderer, geometry->GetBuffer(), 0, geometry->GetCount());
         break;
     case 8:
-        DrawSegmentedShape_BSTriShape_BSRenderPass_BSGraphics_DynamicTriShapeDrawData(geometry, this, 0);
+        DrawSegmentedShape(geometry, this, 0);
         break;
     case 10: {
         uint32_t itemCount = geometry->GetItemCount();
@@ -1825,12 +1826,12 @@ void BSBatchRenderer_GeometryGroup_dtor(ObjectHandle* handle) {
 namespace ns_BSBatchRenderer_GeometryGroup_ClearPasses {
 // src: PC_PDB_2019 0x1428806f0
 
-extern "C" __declspec(thread) int etMemContextS_2;
+extern "C" __declspec(thread) int etMemContextS;
 
 struct MemoryContextScope
 {
-    MemoryContextScope(int aiContext) : iOld(etMemContextS_2) { etMemContextS_2 = aiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = iOld; }
+    MemoryContextScope(int aiContext) : iOld(etMemContextS) { etMemContextS = aiContext; }
+    ~MemoryContextScope() { etMemContextS = iOld; }
     int iOld;
 };
 
@@ -1949,12 +1950,12 @@ void BSBatchRenderer::GeometryGroup::ClearPasses(int aiShader)
 namespace ns_BSBatchRenderer_GeometryGroup_ClearAndFreePasses {
 
 // Thread-local memory context at .tls + 0x9c0.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(int context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(int context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
     int saved;
 };
 
@@ -2684,6 +2685,194 @@ void Owner::BSBatchRenderer_RegisterGeometryGroupPassImpl(Item* item, int slot, 
 }
 }   // namespace ns_BSBatchRenderer_RegisterGeometryGroupPassImpl
 
+// @f4 0x142881b10
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_BSBatchRenderer_UpdateCommandBufferPasses {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+class BSRenderPass;
+
+// Frame counter used by the command-buffer pass cache.
+extern unsigned int BSGraphics_gState_uiFrameCount;
+// Last warning frame for a full command buffer (pdb data name).
+extern unsigned int uilastwarningframe;
+
+// BSTArray_inst.h supplies the layout only. The inline insertion uses the allocator
+// functor and element stride from the kept AddUninitialized body.
+template <class T, class Allocator>
+class BSTArray : protected Allocator, public BSTArrayBase
+{
+public:
+    unsigned int AddUninitialized()
+    {
+        BSTArrayAllocatorFunctor<Allocator> functor(this);
+        return BSTArrayBase::AddUninitialized(functor, this->QAllocSize(), sizeof(T));
+    }
+
+    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
+};
+
+// Scatter-table layout also appears in the BSShaderAccumulator renderer declaration.
+template <class Container, class Access> struct BSTSmallIndexScatterTableTraits { typedef Container ContainerType; };
+
+template <class Traits>
+class BSTSmallIndexScatterTable
+{
+public:
+    uint64_t uiUnknown00;  // meaning unknown
+    uint32_t* puiUnknown08; // meaning unknown
+    uint32_t uiUnknown10;  // meaning unknown
+    uint32_t uiUnknown14;  // meaning unknown
+    uint32_t uiUnknown18;  // meaning unknown
+    uint32_t uiUnknown1C;  // meaning unknown
+
+    void Insert(unsigned int auiIndex, const typename Traits::ContainerType& arArray);
+};
+// src: PC_PDB_2019 0x142881b10 (BSBatchRenderer and PassGroup layouts)
+class BSBatchRenderer
+{
+public:
+    class PassGroup
+    {
+    public:
+        BSRenderPass* pPassHead;            // 00
+        unsigned int uiPassEnum;            // 08
+        unsigned short usNextPassGroup;     // 0c
+        unsigned short usCommandBufferPasses;  // 0e
+    };
+
+    struct GeometryGroup;
+
+    // Command slots followed by the write cursor and frame stamp.
+    struct CommandBufferPassesData
+    {
+        char* apUnknown00[8192];          // meaning unknown; buffer of command pointers used below
+        char** ppUnknown10000;            // meaning unknown
+        uint64_t uiUnknown10008;          // meaning unknown
+        unsigned int uiUnknown10010;      // meaning unknown
+    };
+
+    struct CommandBufferPassesDataEntry
+    {
+        CommandBufferPassesData* pUnknown00;  // meaning unknown
+        unsigned __int64 uiUnknown08;          // meaning unknown
+    };
+
+    struct RenderPassMapAccess;
+    struct CommandBufferPassesMapAccess;
+
+    virtual ~BSBatchRenderer();
+
+private:
+    CommandBufferPassesData* AllocateCommandBufferPassesData(unsigned int auiIndex);
+    void UpdateCommandBufferPasses(unsigned int auiGroup, unsigned int auiPassEnum, char* apCommandBuffer,
+                                   PassGroup* apPassGroup);
+
+public:
+    BSTArray<PassGroup, BSTArrayHeapAllocator> RenderPassA[13];
+    BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<
+        BSTArray<PassGroup, BSTArrayHeapAllocator>, RenderPassMapAccess> > RenderPassMap[13];
+    unsigned int kActivePassIndexListA[13][2];  // PDB active-pass index lists
+    unsigned int uiCurrentFirstPass;
+    unsigned int uiCurrentLastPass;
+    bool bAutoClearPasses;
+    GeometryGroup* pGeometryGroupsA[23];
+    GeometryGroup* pAlphaGroup;
+    unsigned int uiGroupingAlphasGroupCount;
+    GeometryGroup* pGroupingAlphasGroup;
+    BSTArray<CommandBufferPassesDataEntry, BSTArrayHeapAllocator> CommandBufferPassesA;  // 428
+    BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<
+        BSTArray<CommandBufferPassesDataEntry, BSTArrayHeapAllocator>, CommandBufferPassesMapAccess> > CommandBufferPasses;
+};
+
+// src: PC_PDB_2019 0x142881b10
+void BSBatchRenderer::UpdateCommandBufferPasses(unsigned int auiGroup, unsigned int auiPassEnum,
+                                               char* apCommandBuffer, PassGroup* apPassGroup)
+{
+    CommandBufferPassesData* pData = 0;
+
+    if (auiGroup == 0xffffffff && apPassGroup && apPassGroup->usCommandBufferPasses != 0xffff)
+    {
+        unsigned short usIndex = apPassGroup->usCommandBufferPasses;
+        pData = CommandBufferPassesA[usIndex].pUnknown00;
+        if (!pData)
+            pData = AllocateCommandBufferPassesData(usIndex);
+        else
+        {
+            if (pData->uiUnknown10010 != BSGraphics_gState_uiFrameCount)
+            {
+                pData->ppUnknown10000 = pData->apUnknown00;
+                pData->uiUnknown10010 = BSGraphics_gState_uiFrameCount;
+            }
+        }
+    }
+    else
+    {
+        auto& rMap = CommandBufferPasses;  // Q14: preserves index register at insertion
+        unsigned int uiSlot = (auiPassEnum + auiGroup) & CommandBufferPasses.uiUnknown14;
+        unsigned int uiEntry = CommandBufferPasses.puiUnknown08[uiSlot];
+        unsigned __int64 uiKey = (static_cast<unsigned __int64>(auiGroup) << 32) | auiPassEnum;
+        unsigned int uiIndex = 0;
+
+        if ((uiEntry & 0xffff0000) != 0xffff0000)
+        {
+            uiIndex = uiEntry >> 16;
+            if (CommandBufferPassesA[uiIndex].uiUnknown08 == uiKey)
+                pData = CommandBufferPassesA[uiIndex].pUnknown00;
+            while (!pData && (uiEntry & 0xffff) != 0xffff)
+            {
+                uiEntry = CommandBufferPasses.puiUnknown08[uiEntry & 0xffff];
+                uiIndex = uiEntry >> 16;
+                if (CommandBufferPassesA[uiIndex].uiUnknown08 == uiKey)
+                {
+                    pData = CommandBufferPassesA[uiIndex].pUnknown00;
+                    if (!pData)
+                        pData = AllocateCommandBufferPassesData(uiIndex);
+                }
+            }
+        }
+
+        if (pData)
+        {
+            if (pData->uiUnknown10010 != BSGraphics_gState_uiFrameCount)
+            {
+                pData->ppUnknown10000 = pData->apUnknown00;
+                pData->uiUnknown10010 = BSGraphics_gState_uiFrameCount;
+            }
+        }
+        else
+        {
+            uiIndex = CommandBufferPassesA.AddUninitialized();
+            if (uiIndex != 0xffffffff)
+            {
+                const CommandBufferPassesDataEntry kEmptyEntry = { 0, 0 };
+                new (&CommandBufferPassesA[uiIndex]) CommandBufferPassesDataEntry(kEmptyEntry);
+            }
+            pData = AllocateCommandBufferPassesData(uiIndex);
+            CommandBufferPassesA[uiIndex].uiUnknown08 = uiKey;
+            rMap.Insert(uiIndex, CommandBufferPassesA);
+        }
+
+        if (auiGroup == 0xffffffff && apPassGroup)
+            apPassGroup->usCommandBufferPasses = static_cast<unsigned short>(uiIndex);
+    }
+
+    if (pData->ppUnknown10000 != &pData->apUnknown00[8192])
+    {
+        *pData->ppUnknown10000 = apCommandBuffer;
+        ++pData->ppUnknown10000;
+    }
+    else
+    {
+        unsigned int uiLastWarningFrame = uilastwarningframe;
+        if (BSGraphics_gState_uiFrameCount != uiLastWarningFrame)
+            uiLastWarningFrame = BSGraphics_gState_uiFrameCount;
+        uilastwarningframe = uiLastWarningFrame;
+    }
+}
+}   // namespace ns_BSBatchRenderer_UpdateCommandBufferPasses
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+
 // @f4 0x142881d90
 namespace ns_BSBatchRenderer_GetCommandBufferPasses {
 // BSBatchRenderer::GetCommandBufferPasses  // src: PDB 1.10.155
@@ -3141,7 +3330,7 @@ int GroupingAlphaCompare(const void* left, const void* right)
 }   // namespace ns_GroupingAlphaCompare
 
 // @f4 0x1428822b0
-namespace ns_lambda_252f7754_operator_call {
+namespace ns_BSBatchRenderer_lambda_252f7754_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -3152,46 +3341,46 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_23;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
-void BSResource_Streamer_RescheduleEntry_TES_2(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_252f7754_operator_call(HandleOwner* owner, void** handle)
+bool BSBatchRenderer_lambda_252f7754_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_TES_2((char*)BSTSingletonSDMBase_pinstanceS_23 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_252f7754_operator_call
+}   // namespace ns_BSBatchRenderer_lambda_252f7754_operator_call
 
 // @f4 0x142882340
-namespace ns_lambda_c45c5823_operator_call {
+namespace ns_BSBatchRenderer_lambda_c45c5823_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_c45c5823_operator_call(void*, void** handle)
+bool BSBatchRenderer_lambda_c45c5823_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_c45c5823_operator_call
+}   // namespace ns_BSBatchRenderer_lambda_c45c5823_operator_call
 
 // @f4 0x142882360
-namespace ns_lambda_c45c5823_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSBatchRenderer_lambda_c45c5823_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_c45c5823_helper_func_cdecl(void* apArg)
+bool BSBatchRenderer_lambda_c45c5823_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_c45c5823_helper_func_cdecl
+}   // namespace ns_BSBatchRenderer_lambda_c45c5823_helper_func_cdecl
 
 // @f4 0x142882390
 namespace ns_BSTArray_ctor_BSBatchRenderer {
@@ -3497,7 +3686,7 @@ void* BSBatchRenderer_PassGroup_scalar_deleting_dtor(void* apArg1, unsigned char
 }   // namespace ns_BSBatchRenderer_PassGroup_scalar_deleting_dtor
 
 // @f4 0x142882ac0
-namespace ns_BSTArray_Add_BSBatchRenderer {
+namespace ns_BSTArray_Add_CommandBufferPassesDataEntry {
 // BSBatchRenderer::CommandBufferPassesDataEntry  src: modding community (Buffout 4 PDB, name); layout src: reasoned (from the default constructor)
 struct CommandBufferPassesDataEntry {
     CommandBufferPassesDataEntry() : first(0), second(0) {}
@@ -3522,7 +3711,7 @@ uint32_t CommandBufferPassesDataEntryArray::Add()
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSBatchRenderer
+}   // namespace ns_BSTArray_Add_CommandBufferPassesDataEntry
 
 // @f4 0x142882b20
 namespace ns_BSTArray_BSBatchRenderer_PassGroup_BSTArrayHeapAllocator_Add {
@@ -3554,7 +3743,7 @@ uint32_t PassGroupArray::Add()
 }   // namespace ns_BSTArray_BSBatchRenderer_PassGroup_BSTArrayHeapAllocator_Add
 
 // @f4 0x142882bd0
-namespace ns_BSTArray_AddUninitialized_BSBatchRenderer {
+namespace ns_BSTArray_AddUninitialized_CommandBufferPassesDataEntry {
 struct BSBatchRenderer_CommandBufferPassesDataEntry;  // BSBatchRenderer::CommandBufferPassesDataEntry
 
 // BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator>
@@ -3569,10 +3758,10 @@ uint32_t BSBatchRenderer_CommandBufferPassesDataEntryArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSBatchRenderer::CommandBufferPassesDataEntry) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSBatchRenderer
+}   // namespace ns_BSTArray_AddUninitialized_CommandBufferPassesDataEntry
 
 // @f4 0x142882c10
-namespace ns_BSTArray_AddUninitialized_BSBatchRenderer_2 {
+namespace ns_BSTArray_AddUninitialized_PassGroup {
 struct BSBatchRenderer_PassGroup;  // BSBatchRenderer::PassGroup
 
 // BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>
@@ -3587,10 +3776,10 @@ uint32_t BSBatchRenderer_PassGroupArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSBatchRenderer::PassGroup) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSBatchRenderer_2
+}   // namespace ns_BSTArray_AddUninitialized_PassGroup
 
 // @f4 0x142882c60
-namespace ns_BSTSmallIndexScatterTable_BaseInsert_BSBatchRenderer {
+namespace ns_BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry {
 // Inserts an index into a small scatter table: each slot holds (index << 16) | next, 0xFFFFFFFF marks a free slot.
 
 template <class T, class Allocator>
@@ -3698,10 +3887,10 @@ bool BSTSmallIndexScatterTable<Traits>::BaseInsert(unsigned int index, const Con
 typedef BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator>, BSBatchRenderer::CommandBufferPassesMapAccess> > CommandBufferScatterTable;
 
 template bool CommandBufferScatterTable::BaseInsert(unsigned int, const BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator>&);
-}   // namespace ns_BSTSmallIndexScatterTable_BaseInsert_BSBatchRenderer
+}   // namespace ns_BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry
 
 // @f4 0x142882db0
-namespace ns_BSTSmallIndexScatterTable_BaseInsert_BSBatchRenderer_2 {
+namespace ns_BSTSmallIndexScatterTable_BaseInsert_PassGroup {
 // Inserts an index into a small scatter table: each slot holds (index << 16) | next, 0xFFFFFFFF marks a free slot.
 
 template <class T, class Allocator>
@@ -3807,7 +3996,7 @@ bool BSTSmallIndexScatterTable<Traits>::BaseInsert(unsigned int index, const Con
 typedef BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>, BSBatchRenderer::RenderPassMapAccess> > PassGroupScatterTable;
 
 template bool PassGroupScatterTable::BaseInsert(unsigned int, const BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>&);
-}   // namespace ns_BSTSmallIndexScatterTable_BaseInsert_BSBatchRenderer_2
+}   // namespace ns_BSTSmallIndexScatterTable_BaseInsert_PassGroup
 
 // @f4 0x142882f20
 namespace ns_BSTArray_Clear_BSBatchRenderer {
@@ -3924,7 +4113,7 @@ extern "C" void BSBatchRenderer_PassGroup_Clear(Node** self, uint32_t a, uint8_t
 }   // namespace ns_BSBatchRenderer_PassGroup_Clear
 
 // @f4 0x142883210
-namespace ns_BSTSmallIndexScatterTable_Insert_BSBatchRenderer {
+namespace ns_BSTSmallIndexScatterTable_Insert_CommandBufferPassesDataEntry {
 class IndexedHashEntries;
 
 struct IndexHashTable {
@@ -3938,8 +4127,8 @@ struct IndexHashTable {
 extern int32_t BSTSmallIndexScatterTableUtil_uiInvalidTableA[];
 
 int32_t* BSTSmallIndexScatterTableUtil_NewTable(uint32_t capacity);
-bool BSTSmallIndexScatterTable_BaseInsert_BSBatchRenderer(IndexHashTable* table, uint32_t index, const IndexedHashEntries* entries);
-void BSTSmallIndexScatterTable_Resize_BSBatchRenderer(IndexHashTable* table, const IndexedHashEntries* entries);
+bool BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry(IndexHashTable* table, uint32_t index, const IndexedHashEntries* entries);
+void BSTSmallIndexScatterTable_Resize_CommandBufferPassesDataEntry(IndexHashTable* table, const IndexedHashEntries* entries);
 
 // src: reasoned name from initializing empty buckets and retrying insertion after a grow.
 bool InsertHashIndexWithGrowth(IndexHashTable* table, uint32_t index, const IndexedHashEntries* entries)
@@ -3949,19 +4138,19 @@ bool InsertHashIndexWithGrowth(IndexHashTable* table, uint32_t index, const Inde
         table->capacity = 2;
         table->buckets = buckets;
     } else {
-        const bool inserted = BSTSmallIndexScatterTable_BaseInsert_BSBatchRenderer(table, index, entries);
+        const bool inserted = BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry(table, index, entries);
         if (inserted) {
             return inserted;
         }
-        BSTSmallIndexScatterTable_Resize_BSBatchRenderer(table, entries);
+        BSTSmallIndexScatterTable_Resize_CommandBufferPassesDataEntry(table, entries);
     }
 
-    return BSTSmallIndexScatterTable_BaseInsert_BSBatchRenderer(table, index, entries);
+    return BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry(table, index, entries);
 }
-}   // namespace ns_BSTSmallIndexScatterTable_Insert_BSBatchRenderer
+}   // namespace ns_BSTSmallIndexScatterTable_Insert_CommandBufferPassesDataEntry
 
 // @f4 0x142883280
-namespace ns_BSTSmallIndexScatterTable_Insert_BSBatchRenderer_2 {
+namespace ns_BSTSmallIndexScatterTable_Insert_PassGroup {
 class IndexedHashEntries;
 
 struct IndexHashTable {
@@ -3975,8 +4164,8 @@ struct IndexHashTable {
 extern int32_t BSTSmallIndexScatterTableUtil_uiInvalidTableA[];
 
 int32_t* BSTSmallIndexScatterTableUtil_NewTable(uint32_t capacity);
-bool BSTSmallIndexScatterTable_BaseInsert_BSBatchRenderer_2(IndexHashTable* table, uint32_t index, const IndexedHashEntries* entries);
-void BSTSmallIndexScatterTable_Resize_BSTArray_BSBatchRenderer_PassGroup_BSTArrayHeapAllocator(IndexHashTable* table, const IndexedHashEntries* entries);
+bool BSTSmallIndexScatterTable_BaseInsert_PassGroup(IndexHashTable* table, uint32_t index, const IndexedHashEntries* entries);
+void BSTSmallIndexScatterTable_Resize_PassGroup(IndexHashTable* table, const IndexedHashEntries* entries);
 
 // src: reasoned name from initializing empty buckets and retrying insertion after a grow.
 bool InsertHashIndexWithGrowth(IndexHashTable* table, uint32_t index, const IndexedHashEntries* entries)
@@ -3986,16 +4175,16 @@ bool InsertHashIndexWithGrowth(IndexHashTable* table, uint32_t index, const Inde
         table->capacity = 2;
         table->buckets = buckets;
     } else {
-        const bool inserted = BSTSmallIndexScatterTable_BaseInsert_BSBatchRenderer_2(table, index, entries);
+        const bool inserted = BSTSmallIndexScatterTable_BaseInsert_PassGroup(table, index, entries);
         if (inserted) {
             return inserted;
         }
-        BSTSmallIndexScatterTable_Resize_BSTArray_BSBatchRenderer_PassGroup_BSTArrayHeapAllocator(table, entries);
+        BSTSmallIndexScatterTable_Resize_PassGroup(table, entries);
     }
 
-    return BSTSmallIndexScatterTable_BaseInsert_BSBatchRenderer_2(table, index, entries);
+    return BSTSmallIndexScatterTable_BaseInsert_PassGroup(table, index, entries);
 }
-}   // namespace ns_BSTSmallIndexScatterTable_Insert_BSBatchRenderer_2
+}   // namespace ns_BSTSmallIndexScatterTable_Insert_PassGroup
 
 // @f4 0x1428833d0
 namespace ns_BSSimpleList_unsigned_int_RemoveAll {
@@ -4038,7 +4227,7 @@ void Node::BSSimpleList_unsigned_int_RemoveAll(NodeCallback callback, void* arg)
 }   // namespace ns_BSSimpleList_unsigned_int_RemoveAll
 
 // @f4 0x1428834d0
-namespace ns_BSTSmallIndexScatterTable_Resize_BSBatchRenderer {
+namespace ns_BSTSmallIndexScatterTable_Resize_CommandBufferPassesDataEntry {
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
@@ -4156,10 +4345,10 @@ void BSTSmallIndexScatterTable<
 
     DeleteTable(pOldTable);
 }
-}   // namespace ns_BSTSmallIndexScatterTable_Resize_BSBatchRenderer
+}   // namespace ns_BSTSmallIndexScatterTable_Resize_CommandBufferPassesDataEntry
 
 // @f4 0x142883680
-namespace ns_BSTSmallIndexScatterTable_Resize_BSTArray_BSBatchRenderer_PassGroup_BSTArrayHeapAllocator {
+namespace ns_BSTSmallIndexScatterTable_Resize_PassGroup {
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
@@ -4279,10 +4468,10 @@ void BSTSmallIndexScatterTable<
 
     DeleteTable(pOldTable);
 }
-}   // namespace ns_BSTSmallIndexScatterTable_Resize_BSTArray_BSBatchRenderer_PassGroup_BSTArrayHeapAllocator
+}   // namespace ns_BSTSmallIndexScatterTable_Resize_PassGroup
 
 // @f4 0x142883890
-namespace ns_BSBatchRenderer_ShaderSetup_BSRenderPass_BSShader {
+namespace ns_BSBatchRenderer_ShaderSetup {
 class Arg1;
 struct Object;
 
@@ -4309,17 +4498,17 @@ struct Object
 unsigned __int64 BSRenderPass_GetAlphaProperty(Object*);
 void BSShader_SetupGeometryAlphaBlending(Arg1*, unsigned __int64, unsigned __int64);
 
-void BSBatchRenderer_ShaderSetup_BSRenderPass_BSShader(Object* apThis, Arg1* apArg1)
+void BSBatchRenderer_ShaderSetup(Object* apThis, Arg1* apArg1)
 {
 	unsigned __int64 r0 = apArg1->V7(apThis);
 	unsigned __int64 v0 = r0;
 	unsigned __int64 r1 = BSRenderPass_GetAlphaProperty(apThis);
 	BSShader_SetupGeometryAlphaBlending(apArg1, r1, apThis->u10);
 }
-}   // namespace ns_BSBatchRenderer_ShaderSetup_BSRenderPass_BSShader
+}   // namespace ns_BSBatchRenderer_ShaderSetup
 
 // @f4 0x1428838d0
-namespace ns_BSBatchRenderer_ShaderSetup_BSRenderPass_BSShader_bool {
+namespace ns_BSBatchRenderer_ShaderSetup_bool {
 struct VisitState;
 struct VisitInfo;
 struct VisitOwner;
@@ -4351,10 +4540,10 @@ VisitInfo* BSRenderPass_GetAlphaProperty(VisitOwner* owner);
 void BSShader_SetupGeometryAlphaBlending(VisitedNode* node, VisitInfo* info, VisitState* state);
 
 // Records the visit (unless node is the shared placeholder or recording is off), then lets node accept the owner.
-void BSBatchRenderer_ShaderSetup_BSRenderPass_BSShader_bool(VisitOwner* owner, VisitedNode* node, bool record)
+void BSBatchRenderer_ShaderSetup_bool(VisitOwner* owner, VisitedNode* node, bool record)
 {
     if (node != BSSkyShader_pInstance && record)
         BSShader_SetupGeometryAlphaBlending(node, BSRenderPass_GetAlphaProperty(owner), owner->state);
     node->Accept(owner);
 }
-}   // namespace ns_BSBatchRenderer_ShaderSetup_BSRenderPass_BSShader_bool
+}   // namespace ns_BSBatchRenderer_ShaderSetup_bool

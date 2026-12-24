@@ -138,22 +138,22 @@ static inline unsigned RadioHash(unsigned key) {
 }
 typedef RadioMap<RangeInfo> RangeMap;
 struct NoOpPreviousValueFunctor {};
-extern bool BSTScatterTableBase_GetAtImpl_RadioManager(RangeMap::Storage *, const ObjectRefHandle &,
+extern bool BSTScatterTableBase_GetAtImpl_RangeInfo(RangeMap::Storage *, const ObjectRefHandle &,
                           RangeInfo *&);
 extern RangeInfo *StaticObjectCache_RangeInfo_256_Acquire(void *);
 extern char RangeInfoCache_2;
-extern bool BSTScatterTableKernel_SetAt_RadioManager_4(RangeMap::Storage *, RangeMap::Entry *, unsigned,
+extern bool BSTScatterTableKernel_SetAt_RadioManager(RangeMap::Storage *, RangeMap::Entry *, unsigned,
                           const ObjectRefHandle &, RangeInfo *const &,
                           NoOpPreviousValueFunctor &);
-extern void BSTScatterTableBase_Rehash_RadioManager_4(RangeMap::Storage *);
+extern void BSTScatterTableBase_Rehash_RangeInfo(RangeMap::Storage *);
 template <>
 __forceinline void
 RadioMap<RangeInfo>::Storage::Insert(const ObjectRefHandle &ahTransRef,
                                      RangeInfo *const &apCurrRange) {
   unsigned hash = RadioHash(ahTransRef.iBits);
   NoOpPreviousValueFunctor previous;
-  while (!BSTScatterTableKernel_SetAt_RadioManager_4(this, entries, hash, ahTransRef, apCurrRange, previous))
-    BSTScatterTableBase_Rehash_RadioManager_4(this);
+  while (!BSTScatterTableKernel_SetAt_RadioManager(this, entries, hash, ahTransRef, apCurrRange, previous))
+    BSTScatterTableBase_Rehash_RangeInfo(this);
 }
 extern TESWorldSpace *TESObjectREFR_GetWorldSpace(const TESObjectREFR *);
 // The range object arrives as the first argument and the comparisons only read
@@ -169,10 +169,10 @@ bool RangeInfo_LocationChanged(const RangeInfo *range, const NiPoint3 &arTransLo
 extern bool TESObjectREFR_Util_ExistInSameSpace(const TESObjectREFR *, const TESObjectREFR *, bool);
 extern float TESObjectREFR_GetDistanceFromReference(const TESObjectREFR *, const TESObjectREFR *, bool,
                            bool);
-extern void RequestDeferredTeleportDoorDistance_TESObjectREFR_TESObjectREFR_RangeInfo(const TESObjectREFR &, const TESObjectREFR &,
+extern void RequestDeferredTeleportDoorDistance(const TESObjectREFR &, const TESObjectREFR &,
                           RangeInfo *);
 extern const float fRadioStaleLocInterval_uValue_str, fRadioRadiusCheckInterval_uValue_str;
-extern unsigned uiPathSearchesThisFrame_2;
+extern unsigned uiPathSearchesThisFrame;
 extern const unsigned uMaxRadioPathSearchesPerFrame_uValue_str;
 
 struct RangeChange {
@@ -181,7 +181,7 @@ struct RangeChange {
   unsigned &transParent, &rcvrParent;
   bool &dataChanged;
 };
-extern void lambda_e937ea77_operator_call(const RangeChange *, float, float, float, float);
+extern void RadioManager_lambda_e937ea77_operator_call(const RangeChange *, float, float, float, float);
 struct ReceiverData {
   RangeMap ranges;
   void *receiverState;
@@ -191,7 +191,7 @@ struct ReceiverData {
   const RangeInfo &UpdateRangeInfo(ObjectRefHandle &, const RADIO_DATA &,
                                    ObjectRefHandle &, RangeInfo *);
 };
-extern bool CheckForDeferredTeleportDoorDistanceResults_ReceiverData_RADIO_DATA_RangeInfo(const ReceiverData *, const RADIO_DATA &,
+extern bool CheckForDeferredTeleportDoorDistanceResults(const ReceiverData *, const RADIO_DATA &,
                           RangeInfo *);
 struct RepeaterData {
   void *policy;
@@ -250,15 +250,15 @@ struct CollectRanges {
 struct VisitRanges {
   CollectRanges &collect;
 };
-extern void BSTScatterTableBase_ForEachImpl_RadioManager_5(RangeMap::Storage *, const VisitRanges &);
+extern void BSTScatterTableBase_ForEachImpl_lambda_689284be(RangeMap::Storage *, const VisitRanges &);
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  MemoryContext(unsigned context) : previous(etMemContextS_2) {
-    etMemContextS_2 = context;
+  MemoryContext(unsigned context) : previous(etMemContextS) {
+    etMemContextS = context;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 // src: PC_PDB_2019 0x140cc3b60
@@ -267,7 +267,7 @@ const RangeInfo &ReceiverData::UpdateRangeInfo(
     ObjectRefHandle &aRepeaterSourceRef, RangeInfo *apCurrRange) {
   MemoryContext context(47);
   if (!apCurrRange &&
-      !BSTScatterTableBase_GetAtImpl_RadioManager(&ranges.storage, ahTransRef, apCurrRange)) {
+      !BSTScatterTableBase_GetAtImpl_RangeInfo(&ranges.storage, ahTransRef, apCurrRange)) {
     apCurrRange = StaticObjectCache_RangeInfo_256_Acquire(&RangeInfoCache_2);
     ranges.storage.Insert(ahTransRef, apCurrRange);
   }
@@ -318,11 +318,11 @@ const RangeInfo &ReceiverData::UpdateRangeInfo(
                               transParent, rcvrParent, dataChanged};
         if (TESObjectREFR_Util_ExistInSameSpace(sptransRef, sprcvrRef, true)) {
           float distance = TESObjectREFR_GetDistanceFromReference(sprcvrRef, sptransRef, false, true);
-          lambda_e937ea77_operator_call(&change, distance, arRadioData.fMinWeakSignalRange,
+          RadioManager_lambda_e937ea77_operator_call(&change, distance, arRadioData.fMinWeakSignalRange,
                         arRadioData.fMaxWeakSignalRange, fRadioRadiusCheckInterval_uValue_str);
-        } else if (uiPathSearchesThisFrame_2 < uMaxRadioPathSearchesPerFrame_uValue_str) {
-          ++uiPathSearchesThisFrame_2;
-          RequestDeferredTeleportDoorDistance_TESObjectREFR_TESObjectREFR_RangeInfo(*sptransRef, *sprcvrRef, apCurrRange);
+        } else if (uiPathSearchesThisFrame < uMaxRadioPathSearchesPerFrame_uValue_str) {
+          ++uiPathSearchesThisFrame;
+          RequestDeferredTeleportDoorDistance(*sptransRef, *sprcvrRef, apCurrRange);
           apCurrRange->transLoc = transLoc;
           apCurrRange->recLoc = recLoc;
           apCurrRange->transParent = transParent;
@@ -335,7 +335,7 @@ const RangeInfo &ReceiverData::UpdateRangeInfo(
       }
     }
   } else if (apCurrRange->pendingTask &&
-             CheckForDeferredTeleportDoorDistanceResults_ReceiverData_RADIO_DATA_RangeInfo(this, arRadioData, apCurrRange)) {
+             CheckForDeferredTeleportDoorDistanceResults(this, arRadioData, apCurrRange)) {
     dataChanged = true;
   }
 
@@ -353,7 +353,7 @@ const RangeInfo &ReceiverData::UpdateRangeInfo(
         RangeUpdates RangesToUpdate(table.capacity - table.free);
         CollectRanges collect = {this, psourceRange, RangesToUpdate};
         VisitRanges visitor = {collect};
-        BSTScatterTableBase_ForEachImpl_RadioManager_5(&table, visitor);
+        BSTScatterTableBase_ForEachImpl_lambda_689284be(&table, visitor);
         for (RangeInfo *range : RangesToUpdate) {
           range->effectiveDistance = psourceRange->effectiveDistance;
           range->effectiveStrength = psourceRange->effectiveStrength;

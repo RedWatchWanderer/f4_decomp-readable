@@ -48,12 +48,12 @@ struct UI {
   BSTEventSource<MenuOpenCloseEvent> menuOpenClose;
   BSTEventSource<MenuModeChangeEvent> menuMode;
 };
-extern UI *BSTSingletonSDMBase_pinstanceS_26;
-extern GlobalEventSource<HUDModeEvent> *BSTSingletonSDMBase_pinstanceS_148;
-extern GlobalEventSource<OpenContainerMenuEventData> *BSTSingletonSDMBase_pinstanceS_222;
-extern GlobalEventSource<ClearQuickContainerEvent> *BSTSingletonSDMBase_pinstanceS_59;
-extern GlobalEventSource<IsPipboyActiveEvent> *BSTSingletonSDMBase_pinstanceS_226;
-extern GlobalEventSource<ViewCasterUpdateEvent> *BSTSingletonSDMBase_pinstanceS_118;
+extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern GlobalEventSource<HUDModeEvent> *BSTSingletonSDMBase_pinstanceS_HUDModeEvent;
+extern GlobalEventSource<OpenContainerMenuEventData> *BSTSingletonSDMBase_pinstanceS_OpenContainerMenuEventData;
+extern GlobalEventSource<ClearQuickContainerEvent> *BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent;
+extern GlobalEventSource<IsPipboyActiveEvent> *BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent;
+extern GlobalEventSource<ViewCasterUpdateEvent> *BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent;
 extern void TESObjectREFR_Events_UnregisterForContainerChanged(BSTEventSink<TESContainerChangedEvent> *);
 
 template <class T> struct BSTOptional {
@@ -75,8 +75,8 @@ public:
   BSSpinLock lock;
   virtual int ProcessEvent(const IsPipboyActiveEvent &, BSTEventSource<IsPipboyActiveEvent> *);
   virtual ~BSTValueEventSink() {
-    if (BSTSingletonSDMBase_pinstanceS_226)
-      BSTSingletonSDMBase_pinstanceS_226->source.UnregisterSink(this);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent)
+      BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent->source.UnregisterSink(this);
   }
 };
 struct ViewCasterData {
@@ -93,8 +93,8 @@ public:
   BSSpinLock lock;
   virtual int ProcessEvent(const ViewCasterUpdateEvent &, BSTEventSource<ViewCasterUpdateEvent> *);
   virtual ~BSTValueEventSink() {
-    if (BSTSingletonSDMBase_pinstanceS_118)
-      BSTSingletonSDMBase_pinstanceS_118->source.UnregisterSink(this);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent)
+      BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent->source.UnregisterSink(this);
   }
 };
 class BSFixedStringCS {
@@ -155,7 +155,7 @@ public:
   bool inputEnabled;
 };
 class ControlMap;
-extern ControlMap *BSTSingletonSDMBase_pinstanceS_84;
+extern ControlMap *BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern bool ControlMap_PopInputContext(ControlMap *, int);
 class HUDQuickContainerDataModel : public BSInputEventUser,
                                    public BSTEventSink<MenuOpenCloseEvent>,
@@ -189,20 +189,20 @@ public:
 };
 // src: PC_PDB_2019 0x140a90060
 HUDQuickContainerDataModel::~HUDQuickContainerDataModel() {
-  if (BSTSingletonSDMBase_pinstanceS_84 && QuickContainerState.QHasValue()) {
-    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_84, 25);
+  if (BSTSingletonSDMBase_pinstanceS_ControlMap && QuickContainerState.QHasValue()) {
+    ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 25);
     if (QuickContainerState.ButtonName.QLength())
-      ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_84, 28);
+      ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 28);
   }
-  BSTSingletonSDMBase_pinstanceS_26->menuMode.UnregisterSink(this);
-  if (BSTSingletonSDMBase_pinstanceS_59)
-    BSTSingletonSDMBase_pinstanceS_59->source.UnregisterSink(this);
+  BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->menuMode.UnregisterSink(this);
+  if (BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent)
+    BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent->source.UnregisterSink(this);
   TESObjectREFR_Events_UnregisterForContainerChanged(this);
-  if (BSTSingletonSDMBase_pinstanceS_222)
-    BSTSingletonSDMBase_pinstanceS_222->source.UnregisterSink(this);
-  if (BSTSingletonSDMBase_pinstanceS_148)
-    BSTSingletonSDMBase_pinstanceS_148->source.UnregisterSink(this);
-  BSTSingletonSDMBase_pinstanceS_26->menuOpenClose.UnregisterSink(this);
+  if (BSTSingletonSDMBase_pinstanceS_OpenContainerMenuEventData)
+    BSTSingletonSDMBase_pinstanceS_OpenContainerMenuEventData->source.UnregisterSink(this);
+  if (BSTSingletonSDMBase_pinstanceS_HUDModeEvent)
+    BSTSingletonSDMBase_pinstanceS_HUDModeEvent->source.UnregisterSink(this);
+  BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->menuOpenClose.UnregisterSink(this);
 }
 }   // namespace ns_HUDQuickContainerDataModel_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

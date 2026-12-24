@@ -99,7 +99,7 @@ struct BSTScatterTableTraits
 };
 
 // BSTScatterTableKernel<...SimpleValue...>::NoOpFunctor (shared code)
-void BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSScript_BoundScript_SimpleValue(const BSFixedString& aKey, BSScript::BoundScript::SimpleValue& aValue);
+void BSTScatterTableKernel_NoOpFunctor_SimpleValue(const BSFixedString& aKey, BSScript::BoundScript::SimpleValue& aValue);
 
 template <class TTraits>
 class BSTScatterTableKernel : public TTraits, public TTraits::HashPolicyType
@@ -131,7 +131,7 @@ public:
     typedef typename TTraits::ValueType ValueType;
     typedef typename TTraits::EntryType EntryType;
 
-    __forceinline explicit BSTScatterTableBase(unsigned int auiCount) { BSTScatterTableBase_ctor_BSScriptObjectBindPolicy_3(auiCount); }
+    __forceinline explicit BSTScatterTableBase(unsigned int auiCount) { BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(auiCount); }
 
     __forceinline void Clear()
     {
@@ -143,7 +143,7 @@ public:
                 --n;
                 if (pEntry->pNext)
                 {
-                    BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSScript_BoundScript_SimpleValue(pEntry->Key, pEntry->Value);
+                    BSTScatterTableKernel_NoOpFunctor_SimpleValue(pEntry->Key, pEntry->Value);
                     pEntry->pNext = 0;
                     pEntry->~EntryType();
                 }
@@ -181,7 +181,7 @@ protected:
     ~BSTScatterTableBase();
 
 private:
-    void BSTScatterTableBase_ctor_BSScriptObjectBindPolicy_3(unsigned int auiCount);   // constructor body
+    void BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(unsigned int auiCount);   // constructor body
     void Rehash();                        // Rehash
 
 public:

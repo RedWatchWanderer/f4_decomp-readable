@@ -1,4 +1,6 @@
 // Functions of bshavok/bhkRagdollPenetrationUtil in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
@@ -7,63 +9,149 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 #include <new>
+#include <intrin.h>
 
-// @f4 0x141db5430
-namespace ns_bhkRagdollPenetrationUtil_dtor {
-// Minimal stand-ins for the Havok/BS types this object is built from.
-struct hkaNpRagdollRaycastInterface {
-    virtual ~hkaNpRagdollRaycastInterface() {}
+// @f4 0x141db5380
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_bhkRagdollPenetrationUtil_ctor {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+// The shared header's own switch: it declares the array base's and the heap allocator's constructors, which the
+// game's code calls.
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x141db5380 (function name)
+// src: PDB 1.10.155 (class, base, member, method, parameter and enumerator names, layouts)
+
+// The heap allocator's buffer accessor, which BSTArray.h declares, with the body of the game's own copy
+// (0x140011fe0); the game's code inlines it.// src: PDB 1.10.155 (the memory context this function uses, with its literal value)
+enum MEM_CONTEXT
+{
+    MC_HAVOK_CONTROLLER = 0x38
 };
 
-struct BSIntrusiveRefCounted {
-    unsigned int uiRefCount;
-    unsigned int uiPadding;
+// etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does not name
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
+// src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread's memory
+// context is set for the scope and the old one put back at its end; the other arguments do not change the code (the
+// verified form of 0x141c95bc0 and 0x14031e300)
+class AutoMemContext
+{
+public:
+    AutoMemContext(MEM_CONTEXT memContext, bool overridable, const char* apFile, int aiLine)
+    {
+        Enter(memContext, overridable, apFile, aiLine);
+    }
+    ~AutoMemContext() { Leave(); }
+
+    void Enter(MEM_CONTEXT memContext, bool, const char*, int)
+    {
+        iOldMemContext = etMemContextS;
+        etMemContextS = memContext;
+    }
+    void Leave() { etMemContextS = iOldMemContext; }
+
+private:
+    MEM_CONTEXT iOldMemContext;
 };
 
-struct ConstrainedSystem;
+// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: the default constructor, Clear with its
+// parameter); Clear with its body as the template defines it
+template <class T, class BlockAllocator>
+class BSTArray : protected BlockAllocator, public BSTArrayBase
+{
+public:
+    BSTArray() {}
 
-// The array's allocator and base subobjects are destroyed by these out-of-line
-// helpers; the declarations in BSTArray.h leave them as free-function calls.
-extern void BSTArrayBase_dtor(BSTArrayBase* pBase);
-extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* pAllocator);
-
-// ActiveSystems: the heap allocator subobject precedes the array base.
-struct ActiveSystemsArray : BSTArrayHeapAllocator, BSTArrayBase {
-    ~ActiveSystemsArray() {
-        if (data != 0) {
-            Deallocate();
+    void Clear(bool abFreeMemory)
+    {
+        T* item = static_cast<T*>(this->QBuffer());
+        if (item)
+        {
+            unsigned int count = size;
+            for (unsigned int i = 0; i < count; ++i)
+            {
+                item->~T();
+                ++item;
+            }
+            if (abFreeMemory)
+                this->Deallocate();
             size = 0;
         }
-        BSTArrayBase_dtor(this);
-        BSTArrayHeapAllocator_dtor(this);
     }
 };
 
-class bhkRagdollPenetrationUtil : public hkaNpRagdollRaycastInterface,
-                                 public BSIntrusiveRefCounted {
-public:
-    virtual ~bhkRagdollPenetrationUtil();
+// src: PDB 1.10.155 (member, the constructor with the body of the game's own copy 0x14000d3e0)
+struct BSIntrusiveRefCounted
+{
+    BSIntrusiveRefCounted() : uiRefCount(0) {}
 
-    void Clear();
-
-    ActiveSystemsArray ActiveSystems;
-    const void* pWorld;
+    unsigned int uiRefCount;
 };
 
-// src: PC_PDB_2019 0x141db5430
-bhkRagdollPenetrationUtil::~bhkRagdollPenetrationUtil() {
-    Clear();
+// src: PDB 1.10.155 (members, the constructor and Clear with the bodies of the game's own copies 0x1400e9b00 and
+// 0x1411eb650)
+class BSPrecisionTimer
+{
+public:
+    BSPrecisionTimer() : iStartTime(0), iTargetTime(0) {}
+
+    void Clear() { iTargetTime = 0; }
+
+private:
+    __int64 iStartTime;
+    __int64 iTargetTime;
+};
+
+// src: PDB 1.10.155 (the virtual destructor in slot 0); the ragdoll's ray cast interface
+class hkaNpRagdollRaycastInterface
+{
+public:
+    virtual ~hkaNpRagdollRaycastInterface();
+};
+
+// src: PDB 1.10.155 (bases, members, the constructor and the virtual destructor); the world pointer and the
+// collision group are not used here; a private stand-in until include/ has it
+class bhkRagdollPenetrationUtil : public hkaNpRagdollRaycastInterface, public BSIntrusiveRefCounted
+{
+public:
+    class ConstrainedSystem;
+
+    bhkRagdollPenetrationUtil();
+    virtual ~bhkRagdollPenetrationUtil();
+
+private:
+    BSTArray<ConstrainedSystem*, BSTArrayHeapAllocator> ActiveSystems;
+    uint8_t unknown028[0x8];
+    BSPrecisionTimer DetectionTimer;
+    uint8_t unknown040[0x4];
+    unsigned int uiInitAttempts;
+    bool bAttemptToInitializeNextUpdate;
+};
+
+// A ragdoll penetration helper with no constrained systems, its detection timer cleared and no initialization
+// attempts yet; the systems' list is emptied in the Havok controller's memory context.
+bhkRagdollPenetrationUtil::bhkRagdollPenetrationUtil()
+    : uiInitAttempts(0),
+      bAttemptToInitializeNextUpdate(false)
+{
+    AutoMemContext memContext(MC_HAVOK_CONTROLLER, false, __FILE__, __LINE__);
+    ActiveSystems.Clear(true);
+    DetectionTimer.Clear();
 }
-}   // namespace ns_bhkRagdollPenetrationUtil_dtor
+}   // namespace ns_bhkRagdollPenetrationUtil_ctor
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x141db5490
 namespace ns_bhkRagdollPenetrationUtil_Initialize {
 struct ScopedMemoryContext {
   uint32_t saved;
-  explicit ScopedMemoryContext(uint32_t context) : saved(etMemContextS_2) {
-    etMemContextS_2 = context;
+  explicit ScopedMemoryContext(uint32_t context) : saved(etMemContextS) {
+    etMemContextS = context;
   }
-  ~ScopedMemoryContext() { etMemContextS_2 = saved; }
+  ~ScopedMemoryContext() { etMemContextS = saved; }
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -417,7 +505,7 @@ public:
   bool GetPoseWorldSpace(hkaPose &) const;
 };
 class bhkNPCollisionObject;
-extern bhkNPCollisionObject *bhkNPCollisionObject_Getbhk_hknpBSWorld_hknpBodyId(const hknpBSWorld *,
+extern bhkNPCollisionObject *bhkNPCollisionObject_Getbhk_hknpBSWorld(const hknpBSWorld *,
                                            const hknpBodyId &);
 extern bool bhkNPCollisionObject_IsBodyStaticOrKeyframed(const bhkNPCollisionObject *);
 extern void hknpBSWorld_markForRead(const hknpBSWorld *);
@@ -542,7 +630,7 @@ void bhkRagdollPenetrationUtil::Update() {
         for (int i = 0; i < instance->m_bodyIds.getSize() && keepGoing == 1;
              ++i) {
           bhkNPCollisionObject *obj =
-              bhkNPCollisionObject_Getbhk_hknpBSWorld_hknpBodyId(system->GetInstanceWorld(), instance->m_bodyIds[i]);
+              bhkNPCollisionObject_Getbhk_hknpBSWorld(system->GetInstanceWorld(), instance->m_bodyIds[i]);
           if (obj) {
             isStatic = bhkNPCollisionObject_IsBodyStaticOrKeyframed(obj);
             keepGoing = !isStatic;
@@ -597,3 +685,279 @@ void bhkRagdollPenetrationUtil::Update() {
   }
 }
 }   // namespace ns_bhkRagdollPenetrationUtil_Update
+
+// @f4 0x141db6240
+namespace ns_bhkRagdollPenetrationUtil_Clear {
+// src: PC_PDB_2019 0x141db6240
+
+extern "C" __declspec(thread) int etMemContextS;
+
+struct MemoryContextScope
+{
+    MemoryContextScope(int aiContext) : iOld(etMemContextS) { etMemContextS = aiContext; }
+    ~MemoryContextScope() { etMemContextS = iOld; }
+    int iOld;
+};
+
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
+{
+public:
+    T& operator[](uint32_t i) { return ((T*)data)[i]; }
+    uint32_t GetSize() const { return size; }
+    void Clear()
+    {
+        if (data)
+        {
+            BSTArrayHeapAllocator::Deallocate();
+            size = 0;
+        }
+    }
+};
+
+class BSPrecisionTimer
+{
+public:
+    void Reset() { uiElapsed = 0; }
+    unsigned __int64 uiStart;
+    unsigned __int64 uiElapsed;
+};
+
+class hknpBSWorld;
+
+class bhkRagdollPenetrationUtil
+{
+public:
+    class ConstrainedSystem
+    {
+    public:
+        ~ConstrainedSystem();
+        void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
+    };
+
+    void Clear();
+
+    void* vtable;
+    unsigned int uiRefCount;
+    BSTArray<ConstrainedSystem*> ActiveSystems;
+    const hknpBSWorld* pWorld;
+    BSPrecisionTimer DetectionTimer;
+    int iGroup;
+    unsigned int uiInitAttempts;
+    bool bAttemptToInitializeNextUpdate;
+};
+
+void bhkRagdollPenetrationUtil::Clear()
+{
+    MemoryContextScope context(0x38);
+    for (uint32_t i = 0; i < ActiveSystems.GetSize(); ++i)
+    {
+        delete ActiveSystems[i];
+    }
+    ActiveSystems.Clear();
+    DetectionTimer.Reset();
+}
+}   // namespace ns_bhkRagdollPenetrationUtil_Clear
+
+// @f4 0x141db6350
+namespace ns_bhkRagdollPenetrationUtil_ConstrainedSystem_dtor {
+// Marker slot in the Havok thread-local block.
+extern __declspec(thread) unsigned int etMemContextS;
+
+extern "C" void hkaNpRagdollPenetrationDetector_Output_dtor(void*);
+
+struct TlsMarker {
+    unsigned int saved;
+    TlsMarker() : saved(etMemContextS) { etMemContextS = 0x38; }
+    ~TlsMarker() { etMemContextS = saved; }
+};
+
+struct hkaNpRagdollPenetrationDetector {
+    void** m_vtable;
+    unsigned int m_memSizeAndRefCount;
+};
+
+struct bhkRagdollSystem {
+    void** m_vtable;
+    volatile long m_refCount;
+};
+
+struct PenetrationOutput {
+    void* unk00;
+    void* unk08;
+};
+
+namespace bhkRagdollPenetrationUtil {
+
+struct ConstrainedSystem {
+    void* pRoot3d;
+    bhkRagdollSystem* spRagdollSystem;
+    hkaNpRagdollPenetrationDetector* pDetectionUtil;
+    PenetrationOutput PenetratedBones;
+    bool bPenetrating;
+
+    ~ConstrainedSystem();
+};
+
+// src: PC_PDB_2019 0x141db6350
+ConstrainedSystem::~ConstrainedSystem()
+{
+    {
+        TlsMarker marker;
+
+        hkaNpRagdollPenetrationDetector* detector = pDetectionUtil;
+        if (detector != nullptr && (unsigned short)(detector->m_memSizeAndRefCount >> 16) != 0)
+        {
+            while (true)
+            {
+                unsigned int oldCount = detector->m_memSizeAndRefCount;
+                unsigned int diff = (oldCount - 1) ^ oldCount;
+                unsigned int newCount = (diff & 0xffffu) ^ oldCount;
+                if (_InterlockedCompareExchange((long*)&detector->m_memSizeAndRefCount,
+                                                (long)newCount,
+                                                (long)oldCount) == (long)oldCount)
+                {
+                    if ((unsigned short)newCount == 0)
+                        ((void (*)(hkaNpRagdollPenetrationDetector*))detector->m_vtable[3])(detector);
+                    break;
+                }
+            }
+        }
+    }
+
+    hkaNpRagdollPenetrationDetector_Output_dtor(&PenetratedBones);
+
+    bhkRagdollSystem* system = spRagdollSystem;
+    if (system != nullptr)
+    {
+        long newRefCount = _InterlockedDecrement(&system->m_refCount);
+        if (newRefCount == 0)
+            ((void (*)(bhkRagdollSystem*))system->m_vtable[1])(system);
+    }
+}
+
+}
+}   // namespace ns_bhkRagdollPenetrationUtil_ConstrainedSystem_dtor
+
+// @f4 0x141db6400
+namespace ns_bhkRagdollPenetrationUtil_ConstrainedSystem_ClearRagdollBodyCollideFlags {
+template <class T>
+class NiPointer
+{
+public:
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+    T& operator*() const { return *m_pObject; }
+
+    T* m_pObject;
+};
+
+class NiAVObject;
+class hkaNpRagdollPenetrationDetector;
+
+// stand-in for the Bethesda hknpWorld subclass (only the members used here)
+class hknpBSWorld
+{
+public:
+    void markForWrite();   // markForWrite
+    void hknpBSWorld_markForRead();   // markForRead
+    void unmarkForWrite();   // unmarkForWrite
+    void unmarkForRead();   // unmarkForRead
+};
+
+extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
+
+// stand-in for the scoped hknpBSWorld access lock (same form as verified 0x141d993f0 / 0x141dcb240)
+class bhkWorldLock
+{
+public:
+    enum LockType
+    {
+        kRead = 0,
+        kWrite = 1,
+        kNone = 2
+    };
+
+    void Lock()
+    {
+        if (eType == kRead)
+            pWorld->hknpBSWorld_markForRead();
+        else
+            pWorld->markForWrite();
+    }
+
+    bhkWorldLock(hknpBSWorld* apWorld, LockType aeType) : pWorld(apWorld), eType(aeType)
+    {
+        if (!bhkAutoWorldMark_UseEmptyMarks)
+        {
+            if (pWorld)
+                Lock();
+        }
+        else
+        {
+            pWorld = 0;
+            eType = kNone;
+        }
+    }
+
+    ~bhkWorldLock()
+    {
+        if (pWorld)
+        {
+            if (eType == kRead)
+                pWorld->unmarkForRead();
+            else
+                pWorld->unmarkForWrite();
+        }
+    }
+
+    hknpBSWorld* pWorld;
+    LockType eType;
+};
+
+// stand-in for the captureless lambda passed (as a temporary) to bhkPhysicsSystem::ForEachBody
+struct ClearCollideFlagsFunctor
+{
+    ClearCollideFlagsFunctor() {}
+};
+
+class bhkPhysicsSystem
+{
+public:
+    const hknpBSWorld* getWorld() const;                    // src: PC_PDB_2019 0x141d83de0
+    void ForEachBody(const ClearCollideFlagsFunctor& arFunc);    // ForEachBody<lambda>
+};
+
+class bhkRagdollSystem : public bhkPhysicsSystem
+{
+};
+
+namespace bhkRagdollPenetrationUtil
+{
+    struct hkaNpRagdollPenetrationDetectorOutput
+    {
+        unsigned char data[0x10];
+    };
+
+    struct ConstrainedSystem
+    {
+        NiAVObject* pRoot3d;                                  // 00
+        NiPointer<bhkRagdollSystem> spRagdollSystem;          // 08
+        hkaNpRagdollPenetrationDetector* pDetectionUtil;      // 10
+        hkaNpRagdollPenetrationDetectorOutput PenetratedBones; // 18
+        bool bPenetrating;                                    // 28
+
+        void ClearRagdollBodyCollideFlags();
+    };
+
+    // src: PC_PDB_2019 0x141db6400
+    void ConstrainedSystem::ClearRagdollBodyCollideFlags()
+    {
+        if (spRagdollSystem)
+        {
+            bhkWorldLock lock(const_cast<hknpBSWorld*>(spRagdollSystem->getWorld()), bhkWorldLock::kWrite);
+            spRagdollSystem->ForEachBody(ClearCollideFlagsFunctor());
+        }
+    }
+}
+}   // namespace ns_bhkRagdollPenetrationUtil_ConstrainedSystem_ClearRagdollBodyCollideFlags

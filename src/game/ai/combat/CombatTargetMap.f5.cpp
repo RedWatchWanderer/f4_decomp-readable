@@ -121,21 +121,21 @@ struct FindTriangleForLocationTraversableFilter : FindTriangleForLocationFilterC
 };
 
 // Each location constructor receives its destination first, followed by the source arguments.
-extern void BSPathingLocation_ctor_void(BSPathingLocation* self);
-extern void BSPathingLocation_ctor_BSPathingLocation(BSPathingLocation* self, const BSPathingLocation& arLoc);
+extern void BSPathingLocation_ctor(BSPathingLocation* self);
+extern void BSPathingLocation_ctor_2(BSPathingLocation* self, const BSPathingLocation& arLoc);
 extern void BSPathingLocation_ctor_BSFastNavmeshTriLocation(BSPathingLocation* self, const BSFastNavmeshTriLocation& arLoc);
-extern void BSPathingLocation_ctor_NiPoint3_BSPathingLocation(BSPathingLocation* self, const NiPoint3& arLocation, const BSPathingLocation& arLoc);
+extern void BSPathingLocation_ctor_NiPoint3(BSPathingLocation* self, const NiPoint3& arLocation, const BSPathingLocation& arLoc);
 extern void BSPathingLocation_dtor(BSPathingLocation* self);
 extern bool BSPathingLocation_HasNavMeshData(const BSPathingLocation* self);
 extern bool BSPathingLocation_ResolveNavMeshLocation_FindTriangleForLocationFilter(BSPathingLocation* self, FindTriangleForLocationFilter& arFilter);
 extern bool BSPathingLocation_GetFastNavMeshTriLocation(const BSPathingLocation* self, BSFastNavmeshTriLocation& arRetLocation);
 class PathingLocation : public BSPathingLocation {
 public:
-    PathingLocation() { BSPathingLocation_ctor_void(this); }
-    PathingLocation(const BSPathingLocation& arLoc) { BSPathingLocation_ctor_BSPathingLocation(this, arLoc); }
+    PathingLocation() { BSPathingLocation_ctor(this); }
+    PathingLocation(const BSPathingLocation& arLoc) { BSPathingLocation_ctor_2(this, arLoc); }
     PathingLocation(const BSFastNavmeshTriLocation& arLoc) { BSPathingLocation_ctor_BSFastNavmeshTriLocation(this, arLoc); }
     PathingLocation(const NiPoint3& arLocation, const BSPathingLocation& arLoc) {
-        BSPathingLocation_ctor_NiPoint3_BSPathingLocation(this, arLocation, arLoc);
+        BSPathingLocation_ctor_NiPoint3(this, arLocation, arLoc);
     }
     // Q14: Project is our name. Scale a planar direction and slope together,
     // then accumulate the displacement into a copy of the origin.
@@ -154,7 +154,7 @@ public:
 
 extern const float TWOPI_BGSProcedureActivate;
 // @f4-second-body 0x1406c7d90
-float GetAngleDelta_float_float(float afStartAngle, float afTargetAngle) {
+float GetAngleDelta_BGSProcedureActivate(float afStartAngle, float afTargetAngle) {
     float fSign = 0.0f;
     float fDelta = afTargetAngle - afStartAngle;
     if (fDelta != 0.0f) {
@@ -190,7 +190,7 @@ class CombatTargetLocationAngle {
 public:
     float fAngle, fWidth, fStart, fEnd;
     bool CheckAngle(float afAngle, float afAngleMult = 1.0f) const {
-        return fabsf(GetAngleDelta_float_float(fAngle, afAngle)) < fWidth * afAngleMult * 0.5f;
+        return fabsf(GetAngleDelta_BGSProcedureActivate(fAngle, afAngle)) < fWidth * afAngleMult * 0.5f;
     }
     CombatTargetLocationAngle(float afAngle, float afWidth) : fAngle(afAngle), fWidth(afWidth),
         fStart(WrapAngle(afAngle - afWidth * 0.5f, DEG_360_CombatTargetMap)),
@@ -284,20 +284,20 @@ public:
     unsigned int uiTargetID;
     HeapArray<CombatTargetArc> ArcArray;
 };
-extern bool BSTArray_CopyTo_BSTArray_CombatTargetArc_BSScrapArrayAllocator(const HeapArray<CombatTargetArc>* self, BSScrapArray<CombatTargetArc>& arDestArray);
-extern void CombatTargetReservationUtilities_ClearReservation_BSScrapArray_CombatTargetArc_u_int(BSScrapArray<CombatTargetArc>* arArray, unsigned auiIndex);
+extern bool BSTArray_CopyTo_CombatTargetArc_BSScrapArrayAllocator_CombatTargetMap(const HeapArray<CombatTargetArc>* self, BSScrapArray<CombatTargetArc>& arDestArray);
+extern void CombatTargetReservationUtilities_ClearReservation_BSScrapArray(BSScrapArray<CombatTargetArc>* arArray, unsigned auiIndex);
 
 // @f4-second-body 0x141094c50
 bool CombatTargetReservation_GetUnreservedAngle(const CombatTargetReservation* self, const ActorHandle& ahActor, float afAngle,
                    CombatTargetLocationAngle& arAngle) {
     BSScrapArray<CombatTargetArc> tempArray;
-    BSTArray_CopyTo_BSTArray_CombatTargetArc_BSScrapArrayAllocator(&self->ArcArray, tempArray);
+    BSTArray_CopyTo_CombatTargetArc_BSScrapArrayAllocator_CombatTargetMap(&self->ArcArray, tempArray);
     // Q14: Copy the owner handle, use signed subscripts and copy just the angle base on a hit.
     const ActorHandle actor = ahActor;
     for (unsigned i = 0; i < tempArray.size; ++i) {
         const CombatTargetArc& arc = static_cast<CombatTargetArc*>(tempArray.data)[static_cast<int>(i)];
         if (arc.pTargetLocation && arc.pTargetLocation->hOwner == actor) {
-            CombatTargetReservationUtilities_ClearReservation_BSScrapArray_CombatTargetArc_u_int(&tempArray, i);
+            CombatTargetReservationUtilities_ClearReservation_BSScrapArray(&tempArray, i);
             break;
         }
     }
@@ -394,35 +394,35 @@ extern bool CombatTargetMap_FindTargetReservations(const CombatTargetMap* self, 
                           unsigned int auiCount, BSScrapArray<CombatTargetLocationAngle>& arAngleArray);
 extern bool CombatTargetMap_GetReservedAngle(const CombatTargetMap* self, unsigned int auiTargetID, const ActorHandle& ahActor,
                           CombatTargetLocationAngle& arAngle);
-extern CombatTargetMap* BSTSingletonSDMBase_pinstanceS_303;
+extern CombatTargetMap* BSTSingletonSDMBase_pinstanceS_CombatTargetMap;
 
 extern float CombatUtilities_CalculatePathingHeightOffset(const NiPoint3& arLocation1, const NiPoint3& arLocation2, float afLocationHeight1,
                            float afLocationHeight2);
 extern float CombatUtilities_CalculateMovementAngle(const NiPoint3& arLocation, const NiPoint3& arDestination,
                            const NiPoint3& arReferenceLocation);
-extern bool CombatUtilities_CheckNavmeshLineOfSight_BSPathingLocation_NiPoint3_BSPathingLocation(BSPathingLocation& arStartLocation, const NiPoint3& arEndLocation,
+extern bool CombatUtilities_CheckNavmeshLineOfSight_2(BSPathingLocation& arStartLocation, const NiPoint3& arEndLocation,
                           BSPathingLocation& arIntersection);
-extern unsigned int BSTArray_Add_u_int_float_float_NiPoint3(BSTArray<CombatTargetLocationData, BSTArrayHeapAllocator>* self, unsigned int auiKey,
+extern unsigned int BSTArray_Add_CombatTargetLocationData(BSTArray<CombatTargetLocationData, BSTArrayHeapAllocator>* self, unsigned int auiKey,
                                   float afAngle, float afWidth, NiPoint3 aLocation);
 extern bool CombatPathBuilder_CheckNavmeshPath(CombatPathBuilder* self, BSPathingLocation& arStartLocation, BSPathingLocation& arEndLocation);
 
-extern Setting iCombatTargetLocationCount_2;
-extern Setting fCombatTargetLocationMinDistanceMult_2;
-extern Setting fCombatTargetLocationRepositionAngleMult_2;
-extern Setting fCombatTargetLocationCurrentReservationDistanceMult_2;
-extern Setting fCombatTargetLocationGoalDistanceOffsetAngle_2;
+extern Setting iCombatTargetLocationCount;
+extern Setting fCombatTargetLocationMinDistanceMult;
+extern Setting fCombatTargetLocationRepositionAngleMult;
+extern Setting fCombatTargetLocationCurrentReservationDistanceMult;
+extern Setting fCombatTargetLocationGoalDistanceOffsetAngle;
 extern float DEG_1_CombatTargetMap;
 extern float DEG_180_CombatTargetMap;
 extern float DEG_60_CombatTargetMap;
 
-extern Setting fCombatTargetLocationWidthMin_2;
-extern Setting fCombatTargetLocationWidthMax_2;
+extern Setting fCombatTargetLocationWidthMin;
+extern Setting fCombatTargetLocationWidthMax;
 
 // @f4-second-body 0x141093540
 float CombatTargetLocationSearch_CalculateActorWidth(float afActorSize, float afDistance) {
     float fWidth = afActorSize / afDistance;
-    float fMax = fCombatTargetLocationWidthMax_2.Float() * DEG_1_CombatTargetMap;
-    float fMin = fCombatTargetLocationWidthMin_2.Float() * DEG_1_CombatTargetMap;
+    float fMax = fCombatTargetLocationWidthMax.Float() * DEG_1_CombatTargetMap;
+    float fMin = fCombatTargetLocationWidthMin.Float() * DEG_1_CombatTargetMap;
     if (fWidth > fMax)
         return fMax;
     if (fWidth < fMin)
@@ -579,15 +579,15 @@ bool CombatTargetLocationSearch::CalculateGoalLocations(const CombatNavmeshSearc
                                             apSearch->spRequest->ActorAttributes.fHeight, apSearch->spRequest->fTargetHeight);
         if (fheightOffset < fDistance) {
             BSScrapArray<CombatTargetLocationAngle> angleArray;
-            if (CombatTargetMap_FindTargetReservations(BSTSingletonSDMBase_pinstanceS_303, uiTargetID, ActorHandle(hActor), iCombatTargetLocationCount_2.uValue.u, angleArray)) {
+            if (CombatTargetMap_FindTargetReservations(BSTSingletonSDMBase_pinstanceS_CombatTargetMap, uiTargetID, ActorHandle(hActor), iCombatTargetLocationCount.uValue.u, angleArray)) {
                 // Q14: Call the angle constructor explicitly for both reservations.
                 CombatTargetLocationAngle currentReservation;
                 CombatTargetLocationAngle_ctor(&currentReservation, -1.0f, 0.0f);
                 CombatTargetLocationAngle currentReservationUnreservedAngle;
                 CombatTargetLocationAngle_ctor(&currentReservationUnreservedAngle, -1.0f, 0.0f);
-                if (CombatTargetMap_GetReservedAngle(BSTSingletonSDMBase_pinstanceS_303, uiTargetID, ActorHandle(apSearch->spRequest->hActor),
+                if (CombatTargetMap_GetReservedAngle(BSTSingletonSDMBase_pinstanceS_CombatTargetMap, uiTargetID, ActorHandle(apSearch->spRequest->hActor),
                                   currentReservation)) {
-                    CombatTargetMap_GetUnreservedAngle(BSTSingletonSDMBase_pinstanceS_303, uiTargetID, ActorHandle(apSearch->spRequest->hActor),
+                    CombatTargetMap_GetUnreservedAngle(BSTSingletonSDMBase_pinstanceS_CombatTargetMap, uiTargetID, ActorHandle(apSearch->spRequest->hActor),
                                   currentReservation.fAngle, currentReservationUnreservedAngle);
                 }
                 float fdistance;
@@ -597,16 +597,16 @@ bool CombatTargetLocationSearch::CalculateGoalLocations(const CombatNavmeshSearc
                     fdistance = fDistance;
                 float fwidth = CombatTargetLocationSearch_CalculateActorWidth(fActorSize, fdistance);
                 float fsearchDistance = fActorSize + fdistance;
-                float fminDistance = fCombatTargetLocationMinDistanceMult_2.Float() * fdistance;
+                float fminDistance = fCombatTargetLocationMinDistanceMult.Float() * fdistance;
                 const NiPoint3& rstartLocation = apSearch->spRequest->Start.Location.Location;
                 float fmovementAngle;
                 unsigned int uiangleCount = angleArray.size;
-                if (uiangleCount == iCombatTargetLocationCount_2.uValue.u)
+                if (uiangleCount == iCombatTargetLocationCount.uValue.u)
                     fmovementAngle = DEG_180_CombatTargetMap;
                 else
                     fmovementAngle = CombatUtilities_CalculateMovementAngle(sptarget->data.Location, TargetLocation, rstartLocation);
                 // Q14: Select the preferred point by value so both branches share one destination.
-                const NiPoint3 preferred = fmovementAngle > fCombatTargetLocationGoalDistanceOffsetAngle_2.Float() * DEG_1_CombatTargetMap
+                const NiPoint3 preferred = fmovementAngle > fCombatTargetLocationGoalDistanceOffsetAngle.Float() * DEG_1_CombatTargetMap
                     ? rstartLocation
                     : TargetLocation + rstartLocation - sptarget->data.Location;
                 float fclosestDistanceSq = FLT_MAX;
@@ -623,7 +623,7 @@ bool CombatTargetLocationSearch::CalculateGoalLocations(const CombatNavmeshSearc
                     NiPoint3 point(targetPathingLocation.Project(direction, fsearchDistance));
                     PathingLocation intersection;
                     float fgoalDistance;
-                    if (CombatUtilities_CheckNavmeshLineOfSight_BSPathingLocation_NiPoint3_BSPathingLocation(targetPathingLocation, point, intersection)) {
+                    if (CombatUtilities_CheckNavmeshLineOfSight_2(targetPathingLocation, point, intersection)) {
                         fgoalDistance = fdistance;
                     } else {
                         NiPoint3 delta(intersection.Location - targetPathingLocation.Location);
@@ -639,7 +639,7 @@ bool CombatTargetLocationSearch::CalculateGoalLocations(const CombatNavmeshSearc
                     }
                     if (fgoalDistance > 0.0f) {
                         point = targetPathingLocation.Project(direction, fgoalDistance);
-                        CombatUtilities_CheckNavmeshLineOfSight_BSPathingLocation_NiPoint3_BSPathingLocation(targetPathingLocation, point, intersection);
+                        CombatUtilities_CheckNavmeshLineOfSight_2(targetPathingLocation, point, intersection);
                         BSFastNavmeshTriLocation triangleLocation;
                         if (intersection.GetFastNavMeshTriLocation(triangleLocation)) {
                             const unsigned int triangleID =
@@ -647,14 +647,14 @@ bool CombatTargetLocationSearch::CalculateGoalLocations(const CombatNavmeshSearc
                             // Q14: Give the sorted operations an addressable key and retain the ID for the goal.
                             unsigned int uitriangleKey = triangleID;
                             GoalTriangleKeyArray.SortedAddUnique(uitriangleKey);
-                            BSTArray_Add_u_int_float_float_NiPoint3(&GoalLocationArray, triangleID, rAngle.fAngle, fgoalWidth,
+                            BSTArray_Add_CombatTargetLocationData(&GoalLocationArray, triangleID, rAngle.fAngle, fgoalWidth,
                                           triangleLocation.Location);
                             NiPoint3 offset(preferred - triangleLocation.Location);
                             float fdistanceSq = offset.x * offset.x + offset.y * offset.y + offset.z * offset.z;
                             if (currentReservationUnreservedAngle.fWidth > 0.0f &&
                                 currentReservationUnreservedAngle.CheckAngle(rAngle.fAngle) &&
-                                fabsf(GetAngleDelta_float_float(currentReservation.fAngle, rAngle.fAngle)) < DEG_60_CombatTargetMap) {
-                                fdistanceSq *= fCombatTargetLocationCurrentReservationDistanceMult_2.Float() * fCombatTargetLocationCurrentReservationDistanceMult_2.Float();
+                                fabsf(GetAngleDelta_BGSProcedureActivate(currentReservation.fAngle, rAngle.fAngle)) < DEG_60_CombatTargetMap) {
+                                fdistanceSq *= fCombatTargetLocationCurrentReservationDistanceMult.Float() * fCombatTargetLocationCurrentReservationDistanceMult.Float();
                             }
                             if (fdistanceSq < fclosestDistanceSq) {
                                 closestTriangleLocation = triangleLocation;
@@ -676,7 +676,7 @@ bool CombatTargetLocationSearch::CalculateGoalLocations(const CombatNavmeshSearc
                             ReserveGoalLocation(uiclosestIndex)) {
                             NiPoint3 goalVec(rstartLocation - TargetLocation);
                             if (goalVec.x != 0.0f || goalVec.y != 0.0f) {
-                                float fwidthMult = fCombatTargetLocationRepositionAngleMult_2.Float();
+                                float fwidthMult = fCombatTargetLocationRepositionAngleMult.Float();
                                 // Q14: Load the array base before computing the heading and index it afterward.
                                 const CombatTargetLocationData* pGoals = GoalLocationArray.begin();
                                 const float fGoalAngle = goalVec.GetUnclampedZAngleFromVector();
@@ -708,3 +708,217 @@ bool CombatTargetLocationSearch::CalculateGoalLocations(const CombatNavmeshSearc
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
+// @f4 0x141095b40
+namespace ns_CombatTargetMap_GetUnreservedAngle {
+namespace BSCRC32
+{
+    void GenerateCRC(unsigned int& auiCRC, unsigned int auiData, unsigned int auiSeed);
+}
+
+template <class K, class V> struct BSTScatterTableDefaultKVStorage
+{
+    K key;
+    V value;
+};
+template <class K, class V, template <class, class> class S>
+struct BSTScatterTableEntry : S<K, V>
+{
+    BSTScatterTableEntry* pNext;
+};
+template <class K> struct BSTScatterTableDefaultHashPolicy
+{
+    unsigned int Hash(const K& akKey) const
+    {
+        unsigned int uiCRC;
+        BSCRC32::GenerateCRC(uiCRC, akKey, 0);
+        return uiCRC;
+    }
+};
+template <class E> struct BSTScatterTableHeapAllocator {};
+template <class K, class V, template <class, class> class S, class Hash, class Alloc, unsigned int N>
+struct BSTScatterTableTraits
+{
+    typedef K key_type;
+    typedef V value_type;
+    typedef BSTScatterTableEntry<K, V, S> entry_type;
+    typedef Hash hash_policy_type;
+    typedef Alloc allocator_type;
+};
+
+template <class Traits>
+class BSTScatterTableKernel : public Traits, public Traits::hash_policy_type
+{
+public:
+    typedef typename Traits::entry_type entry_type;
+
+    const entry_type* GetAt(const entry_type* apTable, unsigned int auiHashValue,
+                            const typename Traits::key_type& akKey) const
+    {
+        const entry_type* pResult = 0;
+        if (apTable)
+        {
+            const entry_type* pEntry = &apTable[auiHashValue & (uiSize - 1)];
+            if (pEntry && pEntry->pNext)
+            {
+                do
+                {
+                    if (pEntry->key == akKey)
+                    {
+                        pResult = pEntry;
+                        break;
+                    }
+                    pEntry = pEntry->pNext;
+                } while (pEntry && pEntry != pTerminator);
+            }
+        }
+        return pResult;
+    }
+
+    unsigned int uiSize;
+    unsigned int uiFree;
+    unsigned int uiLastFree;
+    entry_type* pTerminator;
+};
+
+template <class Traits>
+class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::allocator_type
+{
+public:
+    typedef typename Traits::entry_type entry_type;
+
+protected:
+    bool GetAtImpl(const typename Traits::key_type& akKey, typename Traits::value_type& arValue) const
+    {
+        const entry_type* pEntry = this->GetAt(pTable, this->Hash(akKey), akKey);
+        if (!pEntry)
+            return false;
+        arValue = pEntry->value;
+        return true;
+    }
+
+public:
+    entry_type* pTable;
+};
+
+template <class K, class V>
+struct BSTDefaultScatterTable
+{
+    typedef BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> entry_type;
+    typedef BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage,
+        BSTScatterTableDefaultHashPolicy<K>, BSTScatterTableHeapAllocator<entry_type>, 8> > type;
+};
+
+template <class K, class V, template <class, class> class Table>
+struct BSTHashMapTraits
+{
+    typedef K key_type;
+    typedef V value_type;
+    typedef typename Table<K, V>::type table_type;
+};
+
+template <class Traits>
+class BSTHashMapBase : public Traits, public Traits::table_type
+{
+public:
+    bool GetAt(const typename Traits::key_type& akKey, typename Traits::value_type& arValue) const
+    {
+        return this->GetAtImpl(akKey, arValue);
+    }
+};
+
+template <class K, class V, template <class, class> class Table>
+class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<K, V, Table> >
+{
+};
+
+class BSReadWriteLock
+{
+public:
+    void LockForRead();
+    void UnlockRead();
+
+    unsigned int uiWriterThread;     // name is a guess
+    volatile unsigned int uiLockCount;   // name is a guess
+};
+
+template <class T>
+struct BSAutoLockReadLockPolicy
+{
+    static void Lock(T& arLock) { arLock.LockForRead(); }
+    static void Unlock(T& arLock) { arLock.UnlockRead(); }
+};
+
+template <class T> struct BSTSingletonSDMOpStaticBuffer {};
+template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
+template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
+template <class T, template <class> class Storage>
+struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
+
+template <int IndexBits, int AgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : uiHandle(other.uiHandle) {}
+    uint32_t uiHandle; // name is a guess
+};
+
+template <class T, class H = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public H {};
+
+class Actor;
+extern const float DEG_360_CombatTargetMap; // DEG_360
+extern "C" float fmodf(float, float);
+
+class CombatTargetLocationAngle
+{
+public:
+    CombatTargetLocationAngle(float angle, float width)
+    {
+        const float fullCircle = DEG_360_CombatTargetMap;
+        fAngle = angle;
+        fWidth = width;
+        const float halfWidth = width * 0.5f;
+        float start = fmodf(angle - halfWidth, fullCircle);
+        if (start < 0.0f)
+            start += fullCircle;
+        fStart = start;
+        float end = fmodf(angle + halfWidth, fullCircle);
+        if (end < 0.0f)
+            end += fullCircle;
+        fEnd = end;
+    }
+
+    float fAngle, fWidth, fStart, fEnd;
+};
+
+class CombatTargetReservation
+{
+public:
+    bool GetUnreservedAngle(BSPointerHandle<Actor> ahActor, float afAngle, CombatTargetLocationAngle& arAngle) const;
+};
+
+class CombatTargetMap : public BSTSingletonSDM<CombatTargetMap, BSTSingletonSDMOpStaticBuffer>
+{
+public:
+    bool GetUnreservedAngle(unsigned int auiTargetID, BSPointerHandle<Actor> ahActor, float afAngle,
+                            CombatTargetLocationAngle& arAngle) const;
+
+    BSTHashMap<unsigned int, CombatTargetReservation*, BSTDefaultScatterTable> ReservationMap;
+    mutable BSReadWriteLock Lock;
+};
+
+// src: PC_PDB_2019 0x141095b40
+bool CombatTargetMap::GetUnreservedAngle(unsigned int auiTargetID, BSPointerHandle<Actor> ahActor,
+                                         float afAngle, CombatTargetLocationAngle& arAngle) const
+{
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(Lock);
+    bool available = true;
+    CombatTargetReservation* reservation;
+    if (ReservationMap.GetAt(auiTargetID, reservation) && reservation)
+        available = reservation->GetUnreservedAngle(ahActor, afAngle, arAngle);
+    else
+        arAngle = CombatTargetLocationAngle(afAngle, DEG_360_CombatTargetMap);
+    return available;
+}
+}   // namespace ns_CombatTargetMap_GetUnreservedAngle

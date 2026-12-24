@@ -155,7 +155,7 @@ extern unsigned int BSTArray_Add_bhkCharRigidBodyManager_HandleBumpedCharacterCm
 extern void bhkCharacterController_HandleBumpedCharacter(bhkCharacterController *self, class bhkCharacterController & arCharCon, class hkContactPoint const & arContact);
 extern bool bhkCharacterController_IsHurtfulBody(class hknpBody const & arBody, class hknpMotion const & arBodyMotion);
 extern void bhkCharacterController_ProcessHurtfulBody(bhkCharacterController *self, struct hknpBodyId const & arBodyId, class hkContactPoint const & arContactPointC);
-extern void bhkCharacterPointCollector_addHit_hknpCollisionResult_bool(bhkCharacterPointCollector *self, struct hknpCollisionResult const & arEvent, bool abFilterEdgeHitsOnAdd);
+extern void bhkCharacterPointCollector_addHit_bool(bhkCharacterPointCollector *self, struct hknpCollisionResult const & arEvent, bool abFilterEdgeHitsOnAdd);
 extern void bhkCharacterController_Reset(bhkCharacterController *self);
 extern void bhkCharRigidBodyController_CheckStickyCollisions(bhkCharRigidBodyController *self);
 extern void bhkCharacterPointCollector_filterOutEdgeHits(bhkCharacterPointCollector *self);
@@ -170,7 +170,7 @@ public:
     };
 };
 extern void bhkCharacterController_SetSupportMaterial(bhkCharacterController *self, const hknpCharacterProxy::Contact& arResultC);
-extern class bhkNPCollisionObject * bhkNPCollisionObject_Getbhk_bhkWorld_hknpBodyId(class bhkWorld const * apWorld, struct hknpBodyId const & aBodyId);
+extern class bhkNPCollisionObject * bhkNPCollisionObject_Getbhk_bhkWorld(class bhkWorld const * apWorld, struct hknpBodyId const & aBodyId);
 extern void bhkCharacterController_SetSupportBody(bhkCharacterController *self, class bhkNPCollisionObject * apSupportBody);
 extern void bhkCharacterPointCollector_GatherCollisionObjects(bhkCharacterPointCollector const *self, CollisionObjects& arColObjA);
 extern void bhkCharacterPointCollector_handleCollisions(bhkCharacterPointCollector *self);
@@ -320,7 +320,7 @@ struct BumpListener {
     virtual ~BumpListener();
     virtual void OnBump(bhkCharacterController*, bhkCharacterController*);
 };
-extern BumpListener* BSTSingletonExplicit_pInstanceS_27;
+extern BumpListener* BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler;
 struct bhkICharOrientationController {
     virtual ~bhkICharOrientationController();
     virtual void Reset();
@@ -467,8 +467,8 @@ void bhkCharRigidBodyController::PostCollide(hknpCharacterRigidBody* apCharacter
                         BSTArray_Add_bhkCharRigidBodyManager_HandleBumpedCharacterCmd(&character->pDeferredCommands->HandleBumpedCharacterCmdA, cmd);
                     } else {
                         bhkCharacterController_HandleBumpedCharacter(this, *other, contact.m_contactPoint);
-                        if (BSTSingletonExplicit_pInstanceS_27)
-                            BSTSingletonExplicit_pInstanceS_27->OnBump(this, other);
+                        if (BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler)
+                            BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler->OnBump(this, other);
                     }
                     if (other->iFlags & 0x10004000) {
                         contact.m_contactType = hknpCharacterRigidBody::VirtualContact;
@@ -501,7 +501,7 @@ void bhkCharRigidBodyController::PostCollide(hknpCharacterRigidBody* apCharacter
             contact.m_contactPoint.m_separatingNormal.setXYZ(adjustedStairNormal);
             arNewContactPointsA.pushBack(contact);
             hknpCollisionResult stairCollisionResult(apCharacterRB->m_bodyId, contact);
-            bhkCharacterPointCollector_addHit_hknpCollisionResult_bool(&PointCollector, stairCollisionResult, false);
+            bhkCharacterPointCollector_addHit_bool(&PointCollector, stairCollisionResult, false);
         }
     }
 
@@ -550,7 +550,7 @@ void bhkCharRigidBodyController::PostCollide(hknpCharacterRigidBody* apCharacter
         if (contact.m_contactPoint.m_separatingNormal(2) >= fMaxSlope &&
             stateUnchanged())
             iFlags |= 0x400;
-        bhkCharacterPointCollector_addHit_hknpCollisionResult_bool(&PointCollector, manifoldCollisionResult, false);
+        bhkCharacterPointCollector_addHit_bool(&PointCollector, manifoldCollisionResult, false);
     }
     bhkCharacterPointCollector_filterOutEdgeHits(&PointCollector);
     const hknpBody& body = apCharacterRB->m_world->getBody(apCharacterRB->m_bodyId);
@@ -575,7 +575,7 @@ void bhkCharRigidBodyController::PostCollide(hknpCharacterRigidBody* apCharacter
             contact.m_shapeKeyB = hit.m_hitBodyInfo.m_shapeKey;
             contact.m_collisionFilterInfoB = hit.m_hitBodyInfo.m_shapeCollisionFilterInfo;
             bhkCharacterController_SetSupportMaterial(this, contact);
-            bhkCharacterController_SetSupportBody(this, bhkNPCollisionObject_Getbhk_bhkWorld_hknpBodyId(GetWorldImpl(), hit.m_hitBodyInfo.m_bodyId));
+            bhkCharacterController_SetSupportBody(this, bhkNPCollisionObject_Getbhk_bhkWorld(GetWorldImpl(), hit.m_hitBodyInfo.m_bodyId));
             foundSupport = true;
             normal.add(hit.m_normal);
         }

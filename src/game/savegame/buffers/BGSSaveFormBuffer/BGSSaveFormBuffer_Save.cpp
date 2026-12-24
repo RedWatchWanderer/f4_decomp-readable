@@ -32,7 +32,7 @@ protected:
     bool bSimulatedMode;
 };
 
-extern BGSSaveLoadManager* pSaveLoadManager_2;
+extern BGSSaveLoadManager* pSaveLoadManager;
 
 // src: PC_PDB_2019 0x140cd9e20, 0x140cd9e40, 0x140cd9e60
 SIZE_TYPE GetSizeTypeForSize(uint32_t auiSize);
@@ -143,7 +143,7 @@ void BGSSaveFormBuffer::Save(BGSSaveLoadFile* apFile, bool aCompress)
     Header.FormInfo.SetSizeType(eSizeType);
     apFile->Write(&Header, sizeof(BGSSaveLoadFormHeader));
 
-    if (pSaveLoadManager_2->GetSimulatedMode()) {
+    if (pSaveLoadManager->GetSimulatedMode()) {
         apFile->Write(nullptr, uiSize + 2 * GetSizeTypeSize(eSizeType));
     } else if (aCompress) {
         BGSSaveLoadBuffer kBuffer = GetBuffer();

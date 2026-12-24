@@ -1,6 +1,9 @@
 // Functions of shared/tesforms/world/TESWaterForm in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint3.h"
+#include "NiRefObject.h"
 #include <intrin.h>
+#include <xmmintrin.h>
 #include <stdint.h>
 #include "Setting.h"
 #include <math.h>
@@ -8,6 +11,363 @@
 #include "MemoryManager.h"
 #include "BSSimpleList.h"
 #include <stdlib.h>
+
+// @f4 0x1404883f0
+namespace ns_TESWaterForm_lambda_3763db3e_ctor {
+// Private stand-in (Q5 debt): a two-pointer record.
+struct PairB220 {
+    void* first;
+    void* second;
+};
+
+// Initializes the record from the two arguments and returns it.
+PairB220* TESWaterForm_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+{
+    self->first = first;
+    self->second = second;
+    return self;
+}
+}   // namespace ns_TESWaterForm_lambda_3763db3e_ctor
+
+// @f4 0x140488410
+namespace ns_TESWaterForm_lambda_3763db3e_operator_call {
+extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
+
+struct HolderStub
+{
+    void **current;
+    void **slot;
+
+    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
+    // entry into the slot when the two picks agree.
+    bool TESWaterForm_lambda_3763db3e_operator_call(void **item);
+};
+
+bool HolderStub::TESWaterForm_lambda_3763db3e_operator_call(void **item)
+{
+    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+
+    if (incoming == existing)
+        *this->slot = item;
+
+    return *this->slot == 0;
+}
+}   // namespace ns_TESWaterForm_lambda_3763db3e_operator_call
+
+// @f4 0x140488450
+namespace ns_WaterShaderData_ctor {
+void WaterShaderData_Initialize(void* apThis);
+
+void* WaterShaderData_ctor(void* apThis)
+{
+	WaterShaderData_Initialize(apThis);
+	return apThis;
+}
+}   // namespace ns_WaterShaderData_ctor
+
+// @f4 0x140488470
+namespace ns_WaterShaderData_Initialize {
+// src: PC_PDB_2019 0x140488470
+
+class WaterShaderData
+{
+public:
+    void Initialize();
+
+    float         MaxDepth;                  // 0x00
+    unsigned int  ShallowWaterColor;         // 0x04
+    unsigned int  DeepWaterColor;            // 0x08
+    float         ShallowFogColorRange;      // 0x0c
+    float         DeepFogColorRange;         // 0x10
+    float         ShallowAlpha;              // 0x14
+    float         DeepAlpha;                 // 0x18
+    float         ShallowFogAlphaRange;      // 0x1c
+    float         DeepFogAlphaRange;         // 0x20
+    unsigned int  UnderwaterFogColor;        // 0x24
+    float         UnderwaterFogAmount;       // 0x28
+    float         UnderwaterFogDistNear;     // 0x2c
+    float         UnderwaterFogDistFar;      // 0x30
+    float         NormalMagnitude;           // 0x34
+    float         NormalFalloffShallow;      // 0x38
+    float         NormalFalloffDeep;         // 0x3c
+    float         ReflectionAmount;          // 0x40
+    float         FresnelAmount;             // 0x44
+    float         SurfaceEffectFalloff;      // 0x48
+    float         DisplacementForce;         // 0x4c
+    float         DisplacementVelocity;      // 0x50
+    float         DisplacementFalloff;       // 0x54
+    float         DisplacementDampener;      // 0x58
+    float         DisplacementSize;          // 0x5c
+    unsigned int  ReflectionWaterColor;      // 0x60
+    float         SunSpecularPower;          // 0x64
+    float         SunSpecularMagnitude;      // 0x68
+    float         SunSparklePower;           // 0x6c
+    float         SunSparkleMagnitude;       // 0x70
+    float         LightRadius;               // 0x74
+    float         LightBrightness;           // 0x78
+    float         Shininess;                 // 0x7c
+    float         NoiseWindDirectionA[3];    // 0x80
+    float         NoiseWindSpeedA[3];        // 0x8c
+    float         AmplitudeA[3];             // 0x98
+    float         UVScaleA[3];               // 0xa4
+    float         NoiseFalloff[3];           // 0xb0
+    float         SiltAmount;                // 0xbc
+    unsigned int  LightSiltColor;            // 0xc0
+    unsigned int  DarkSiltColor;             // 0xc4
+    bool          SsrEnabled;                // 0xc8
+};
+
+void WaterShaderData::Initialize()
+{
+    UnderwaterFogDistNear = 0.0f;
+    MaxDepth = 8192.0f;
+    ShallowWaterColor = 0x00808000;
+    DeepWaterColor = 0x00190000;
+    ShallowFogColorRange = 0.6f;
+    DeepFogColorRange = 0.3f;
+    ShallowAlpha = 0.0f;
+    DeepAlpha = 1.0f;
+    ShallowFogAlphaRange = 1.0f;
+    DeepFogAlphaRange = 0.5f;
+    UnderwaterFogColor = 0x00808000;
+    UnderwaterFogDistFar = 1000.0f;
+    UnderwaterFogAmount = 1.0f;
+    NormalMagnitude = 0.5f;
+    NormalFalloffShallow = 1.0f;
+    NormalFalloffDeep = 0.75f;
+    ReflectionAmount = 0.5f;
+    FresnelAmount = 0.025f;
+    SurfaceEffectFalloff = 0.9f;
+    DisplacementForce = 0.4f;
+    DisplacementVelocity = 0.6f;
+    DisplacementFalloff = 0.985f;
+    DisplacementDampener = 10.0f;
+    DisplacementSize = 0.05f;
+    ReflectionWaterColor = 0x00ffffff;
+    SunSpecularPower = 50.0f;
+    SunSpecularMagnitude = 1.0f;
+    SunSparklePower = 1.0f;
+    SunSparkleMagnitude = 1.0f;
+    LightRadius = 100000.0f;
+    LightBrightness = 1.0f;
+    Shininess = 100.0f;
+    NoiseWindDirectionA[1] = 0.0f;
+    NoiseWindDirectionA[2] = 0.0f;
+    NoiseWindDirectionA[0] = 0.0f;
+    NoiseWindSpeedA[1] = 0.0f;
+    NoiseWindSpeedA[2] = 0.0f;
+    NoiseWindSpeedA[0] = 0.0f;
+    AmplitudeA[1] = 0.0f;
+    AmplitudeA[2] = 0.0f;
+    AmplitudeA[0] = 0.0f;
+    UVScaleA[2] = 100.0f;
+    UVScaleA[1] = 100.0f;
+    UVScaleA[0] = 100.0f;
+    NoiseFalloff[2] = 300.0f;
+    NoiseFalloff[1] = 300.0f;
+    NoiseFalloff[0] = 300.0f;
+    SiltAmount = 0.0f;
+    LightSiltColor = 0xffffffff;
+    DarkSiltColor = 0;
+    SsrEnabled = true;
+}
+}   // namespace ns_WaterShaderData_Initialize
+
+// @f4 0x1404885d0
+namespace ns_WaterShaderData_LoadFrom {
+struct WaterVisualData {
+    float depthAmount;
+    uint32_t shallowColor;
+    uint32_t deepColor;
+    float shallowColorRange;
+    float deepColorRange;
+    float shallowAlpha;
+    float deepAlpha;
+    float shallowAlphaRange;
+    float deepAlphaRange;
+    uint32_t underwaterColor;
+    float underwaterFogAmount;
+    float underwaterFogNear;
+    float underwaterFogFar;
+    float normalMagnitude;
+    float shallowNormalFalloff;
+    float deepNormalFalloff;
+    float reflectivity;
+    float fresnel;
+    float surfaceEffectFalloff;
+    float displacementForce;
+    float displacementVelocity;
+    float displacementFalloff;
+    float displacementDamping;
+    float displacementStartSize;
+    uint32_t reflectionColor;
+    float sunSpecularPower;
+    float sunSpecularMagnitude;
+    float sunSparklePower;
+    float sunSparkleMagnitude;
+    float interiorSpecularRadius;
+    float interiorSpecularBrightness;
+    float interiorSpecularPower;
+    float layer1WindDirection;
+    float layer2WindDirection;
+    float layer3WindDirection;
+    float layer1WindSpeed;
+    float layer2WindSpeed;
+    float layer3WindSpeed;
+    float layer1Amplitude;
+    float layer2Amplitude;
+    float layer3Amplitude;
+    float layer1UvScale;
+    float layer2UvScale;
+    float layer3UvScale;
+    float layer1NoiseFalloff;
+    float layer2NoiseFalloff;
+    float layer3NoiseFalloff;
+    float siltAmount;
+    uint32_t siltLightColor;
+    uint32_t siltDarkColor;
+    uint8_t screenSpaceReflections;
+};
+
+struct WaterRecordReader {
+    const uint8_t* buffer;
+    uint32_t size;
+    const uint8_t* cursor;
+    uint16_t formVersion;
+
+    template <class T>
+    void Read(T& value)
+    {
+        uint8_t* bytes = reinterpret_cast<uint8_t*>(&value);
+        for (size_t index = 0; index < sizeof(value); ++index) {
+            bytes[index] = *cursor;
+            ++cursor;
+        }
+    }
+
+    void Skip(size_t count)
+    {
+        cursor += count;
+    }
+
+    bool HasData() const
+    {
+        return static_cast<uint32_t>(cursor - buffer) < size;
+    }
+};
+
+void WaterShaderData_LoadFrom(WaterVisualData* water, WaterRecordReader& reader)
+{
+    if (reader.formVersion < 120) {
+        reader.Skip(16);
+        reader.Read(water->sunSpecularPower);
+        reader.Read(water->reflectivity);
+        reader.Read(water->fresnel);
+        reader.Skip(12);
+        reader.Read(water->shallowColor);
+        reader.Read(water->deepColor);
+        reader.Read(water->reflectionColor);
+        // Skip the two-byte legacy header and its 22-byte payload.
+        const uint8_t* legacyCursor = reader.cursor;
+        for (size_t byte = 0; byte < sizeof(uint16_t); ++byte) {
+            reader.cursor = ++legacyCursor;
+        }
+        reader.cursor = legacyCursor + 22;
+        reader.Read(water->displacementForce);
+        reader.Read(water->displacementVelocity);
+        reader.Read(water->displacementFalloff);
+        reader.Read(water->displacementDamping);
+        reader.Read(water->displacementStartSize);
+        reader.Read(water->layer1NoiseFalloff);
+        reader.Read(water->layer1WindDirection);
+        reader.Read(water->layer2WindDirection);
+        reader.Read(water->layer3WindDirection);
+        reader.Read(water->layer1WindSpeed);
+        reader.Read(water->layer2WindSpeed);
+        reader.Read(water->layer3WindSpeed);
+        reader.Read(water->layer2NoiseFalloff);
+        reader.Read(water->layer3NoiseFalloff);
+        reader.Skip(8);
+        reader.Read(water->underwaterFogAmount);
+        reader.Read(water->underwaterFogNear);
+        reader.Read(water->underwaterFogFar);
+        reader.Skip(4);
+        reader.Read(water->interiorSpecularPower);
+        reader.Skip(4);
+        reader.Read(water->interiorSpecularRadius);
+        reader.Read(water->interiorSpecularBrightness);
+        reader.Read(water->layer1UvScale);
+        reader.Read(water->layer2UvScale);
+        reader.Read(water->layer3UvScale);
+        reader.Read(water->layer1Amplitude);
+        reader.Read(water->layer2Amplitude);
+        reader.Read(water->layer3Amplitude);
+        reader.Skip(4);
+        reader.Read(water->sunSparkleMagnitude);
+        reader.Read(water->sunSpecularMagnitude);
+        reader.Skip(16);
+        reader.Read(water->sunSparklePower);
+        return;
+    }
+
+    reader.Read(water->depthAmount);
+    reader.Read(water->shallowColor);
+    reader.Read(water->deepColor);
+    reader.Read(water->shallowColorRange);
+    reader.Read(water->deepColorRange);
+    reader.Read(water->shallowAlpha);
+    reader.Read(water->deepAlpha);
+    reader.Read(water->shallowAlphaRange);
+    reader.Read(water->deepAlphaRange);
+    reader.Read(water->underwaterColor);
+    reader.Read(water->underwaterFogAmount);
+    reader.Read(water->underwaterFogNear);
+    reader.Read(water->underwaterFogFar);
+    reader.Read(water->normalMagnitude);
+    reader.Read(water->shallowNormalFalloff);
+    reader.Read(water->deepNormalFalloff);
+    reader.Read(water->reflectivity);
+    reader.Read(water->fresnel);
+    reader.Read(water->surfaceEffectFalloff);
+    reader.Read(water->displacementForce);
+    reader.Read(water->displacementVelocity);
+    reader.Read(water->displacementFalloff);
+    reader.Read(water->displacementDamping);
+    reader.Read(water->displacementStartSize);
+    reader.Read(water->reflectionColor);
+    reader.Read(water->sunSpecularPower);
+    reader.Read(water->sunSpecularMagnitude);
+    reader.Read(water->sunSparklePower);
+    reader.Read(water->sunSparkleMagnitude);
+    reader.Read(water->interiorSpecularRadius);
+    reader.Read(water->interiorSpecularBrightness);
+    reader.Read(water->interiorSpecularPower);
+    reader.Read(water->layer1WindDirection);
+    reader.Read(water->layer2WindDirection);
+    reader.Read(water->layer3WindDirection);
+    reader.Read(water->layer1WindSpeed);
+    reader.Read(water->layer2WindSpeed);
+    reader.Read(water->layer3WindSpeed);
+    reader.Read(water->layer1Amplitude);
+    reader.Read(water->layer2Amplitude);
+    reader.Read(water->layer3Amplitude);
+    reader.Read(water->layer1UvScale);
+    reader.Read(water->layer2UvScale);
+    reader.Read(water->layer3UvScale);
+    reader.Read(water->layer1NoiseFalloff);
+    reader.Read(water->layer2NoiseFalloff);
+    reader.Read(water->layer3NoiseFalloff);
+
+    if (reader.HasData()) {
+        reader.Read(water->siltAmount);
+        reader.Read(water->siltLightColor);
+        reader.Read(water->siltDarkColor);
+        if (reader.HasData())
+            reader.Read(water->screenSpaceReflections);
+    }
+}
+}   // namespace ns_WaterShaderData_LoadFrom
 
 // @f4 0x140489cd0
 namespace ns_TESWaterForm_dtor {
@@ -71,16 +431,16 @@ struct Object6
 
 
 extern unsigned char BaseFormComponent_vftable[];
-extern unsigned char TESWaterForm_vftable[];
-extern unsigned char TESWaterForm_vftable_2[];
+extern unsigned char TESWaterForm_vftable_TESForm[];
+extern unsigned char TESWaterForm_vftable_TESFullName[];
 void TESForm_dtor(void*);
 void* TESTexture_dtor(void*);
 void* BSFixedStringCS_dtor(void*);
 
 void TESWaterForm_dtor(TESWaterForm* apThis)
 {
-    apThis->m0 = TESWaterForm_vftable;
-    apThis->m20 = TESWaterForm_vftable_2;
+    apThis->m0 = TESWaterForm_vftable_TESForm;
+    apThis->m20 = TESWaterForm_vftable_TESFullName;
     if (apThis->m1d0 != 0)
     {
         Object2* value = apThis->m1d0;
@@ -155,7 +515,7 @@ void TESWaterForm_dtor(TESWaterForm* apThis)
 
 // @f4 0x140489e30
 namespace ns_TESWaterForm_InitializeData {
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
@@ -253,7 +613,7 @@ void TESWaterForm_InitializeData(Object* object)
     object->unka8 = 0;
     object->unka0 = 0;
     object->sub.unk158 = 0;
-    object->sub.posX = NiPoint3_ZERO_2;
+    object->sub.posX = NiPoint3_ZERO;
     object->sub.posY = NiPoint3_ZERO_y;
     object->sub.posZ = NiPoint3_ZERO_z;
     (&object->sub.rawX)[0] = *(uint32_t*)&object->sub.posX;
@@ -395,13 +755,13 @@ struct Water : ObjectForm, FullName
     WaterVelocity linearVelocity, angularVelocity;
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 void TESForm_LoadForm(Water*, TESFile*);
 int32_t TESFile_GetTESChunk(TESFile*);
 bool TESFile_NextChunk(TESFile*);
-bool TESFile_GetChunkData_void_u_int(TESFile*, void*, uint32_t);
+bool TESFile_GetChunkData_uint(TESFile*, void*, uint32_t);
 void TESForm_LoadVMData(Water*, TESFile*);
-void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(ScratchChunk*, uint64_t, uint64_t);
+void MemoryManager_AutoScrapBuffer_ctor_uint64(ScratchChunk*, uint64_t, uint64_t);
 void MemoryManager_AutoScrapBuffer_dtor(ScratchChunk*);
 void BGSMod_Template_Items_Load(void*, TESFile*);
 void TESForm_LoadSoundTagComponent(Water*, TESFile*);
@@ -444,10 +804,10 @@ struct AllocationContext
     int32_t previous;
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 bool Water::TESWaterForm_Load(TESFile* file)
@@ -472,9 +832,9 @@ bool Water::TESWaterForm_Load(TESFile* file)
             AllocationContext context;
             context.Enter(98);
             ScratchChunk text;
-            MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&text, file->chunkSize, 8);
+            MemoryManager_AutoScrapBuffer_ctor_uint64(&text, file->chunkSize, 8);
             char* name = static_cast<char*>(text.data);
-            TESFile_GetChunkData_void_u_int(file, name, file->chunkSize);
+            TESFile_GetChunkData_uint(file, name, file->chunkSize);
             reinterpret_cast<SetEditorID>(ObjectForm::dispatch[59])(this, name);
             MemoryManager_AutoScrapBuffer_dtor(&text);
             context.Leave();
@@ -519,7 +879,7 @@ bool Water::TESWaterForm_Load(TESFile* file)
             break;
         case kNAM0: {
             WaterVelocity velocity;
-            TESFile_GetChunkData_void_u_int(file, &velocity, sizeof(velocity));
+            TESFile_GetChunkData_uint(file, &velocity, sizeof(velocity));
             linearVelocity.x = velocity.x;
             linearVelocity.y = velocity.y;
             linearVelocity.z = velocity.z;
@@ -527,51 +887,51 @@ bool Water::TESWaterForm_Load(TESFile* file)
         }
         case kNAM1: {
             WaterVelocity velocity;
-            TESFile_GetChunkData_void_u_int(file, &velocity, sizeof(velocity));
+            TESFile_GetChunkData_uint(file, &velocity, sizeof(velocity));
             angularVelocity.x = velocity.x;
             angularVelocity.y = velocity.y;
             angularVelocity.z = velocity.z;
             break;
         }
         case kANAM:
-            TESFile_GetChunkData_void_u_int(file, &opacity, sizeof(opacity));
+            TESFile_GetChunkData_uint(file, &opacity, sizeof(opacity));
             break;
         case kFNAM:
-            TESFile_GetChunkData_void_u_int(file, &flags, sizeof(flags));
+            TESFile_GetChunkData_uint(file, &flags, sizeof(flags));
             break;
         case kTNAM: {
             uint32_t formID = 0;
-            TESFile_GetChunkData_void_u_int(file, &formID, sizeof(formID));
+            TESFile_GetChunkData_uint(file, &formID, sizeof(formID));
             material = formID;
             break;
         }
         case kSNAM: {
             uint32_t formID = 0;
-            TESFile_GetChunkData_void_u_int(file, &formID, sizeof(formID));
+            TESFile_GetChunkData_uint(file, &formID, sizeof(formID));
             ambientSound = formID;
             break;
         }
         case kINAM: {
             uint32_t formID = 0;
-            TESFile_GetChunkData_void_u_int(file, &formID, sizeof(formID));
+            TESFile_GetChunkData_uint(file, &formID, sizeof(formID));
             imageSpace = formID;
             break;
         }
         case kXNAM: {
             uint32_t formID = 0;
-            TESFile_GetChunkData_void_u_int(file, &formID, sizeof(formID));
+            TESFile_GetChunkData_uint(file, &formID, sizeof(formID));
             consumeSpell = formID;
             break;
         }
         case kYNAM: {
             uint32_t formID = 0;
-            TESFile_GetChunkData_void_u_int(file, &formID, sizeof(formID));
+            TESFile_GetChunkData_uint(file, &formID, sizeof(formID));
             contactSpell = formID;
             break;
         }
         case kGNAM: {
             uint32_t formIDs[3];
-            TESFile_GetChunkData_void_u_int(file, formIDs, sizeof(formIDs));
+            TESFile_GetChunkData_uint(file, formIDs, sizeof(formIDs));
             variations[0] = formIDs[0];
             variations[1] = formIDs[1];
             variations[2] = formIDs[2];
@@ -642,7 +1002,7 @@ class BGSMaterialType : public TESForm {};
 PluginFile* TESForm_GetFile(TESForm* form, int index);
 void TESForm_AddCompileIndex(uint32_t* id, PluginFile* file);
 TESForm* TESForm_GetFormByNumericID(uint32_t id);
-SoundDescriptor* BGSAudio_GetSoundDescriptor_u_int(uint32_t id);
+SoundDescriptor* BGSAudio_GetSoundDescriptor_uint(uint32_t id);
 void TESForm_SetInitialized(TESForm* form, bool linked);
 
 template <class T>
@@ -753,7 +1113,7 @@ void TESWaterForm::TESWaterForm_InitItemImpl()
     if (formId)
     {
         TESForm_AddCompileIndex(&formId, TESForm_GetFile(this, -1));
-        ambientSound.form = BGSAudio_GetSoundDescriptor_u_int(formId);
+        ambientSound.form = BGSAudio_GetSoundDescriptor_uint(formId);
     }
     consumeSpell.Resolve(this);
     contactSpell.Resolve(this);
@@ -899,10 +1259,10 @@ private:
 class TESTexture : public BaseFormComponent {
 public:
     void SetTextureName(const char* apTexture) {
-        const uint32_t previousContext = etMemContextS_2;
-        etMemContextS_2 = 98;
+        const uint32_t previousContext = etMemContextS;
+        etMemContextS = 98;
         strTextureName = apTexture;
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 private:
     BSFixedString strTextureName; // name is a guess
@@ -1157,7 +1517,7 @@ void TESWaterForm::UpdateWaterMaterial(BSWaterShaderMaterial* material) const
 // @f4 0x14048b080
 namespace ns_TESWaterForm_SetWaterMaterial {
 extern "C" void BSMaterialManager_UnregisterMaterial(void* manager, void* ptr);
-extern "C" void* BSTSingletonSDMBase_pinstanceS_74;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 
 struct RefCounted {
     uint64_t unk00;
@@ -1170,7 +1530,7 @@ extern "C" void TESWaterForm_SetWaterMaterial(void* self, RefCounted* value)
     RefCounted* old = *reinterpret_cast<RefCounted**>(p + 0x1F8);
     if (old != value) {
         if (old != nullptr) {
-            BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_74, old);
+            BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, old);
         }
         *reinterpret_cast<RefCounted**>(p + 0x1F8) = value;
         if (value != nullptr) {
@@ -1182,7 +1542,7 @@ extern "C" void TESWaterForm_SetWaterMaterial(void* self, RefCounted* value)
 
 // @f4 0x14048b0d0
 namespace ns_TESWaterForm_TryReleaseWaterMaterial {
-extern "C" void* BSTSingletonSDMBase_pinstanceS_74;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 extern "C" void BSMaterialManager_UnregisterMaterial(void* self, void* ptr);
 
 struct Target {
@@ -1194,7 +1554,7 @@ extern "C" void TESWaterForm_TryReleaseWaterMaterial(Target* self)
 {
     void* ptr = self->unk1f8;
     if (ptr != nullptr && *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(ptr) + 8) == 1) {
-        BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_74, ptr);
+        BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, ptr);
         self->unk1f8 = nullptr;
     }
 }
@@ -1361,55 +1721,55 @@ bool TESWaterForm_Activate(Owner* owner, void* context, SourceObject* source)
 }   // namespace ns_TESWaterForm_Activate
 
 // @f4 0x14048b1a0
-namespace ns_lambda_b9636a3d_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_TESWaterForm_lambda_b9636a3d_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_b9636a3d_operator_call(const uint32_t& key, void* const& item)
+bool TESWaterForm_lambda_b9636a3d_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_b9636a3d_operator_call
+}   // namespace ns_TESWaterForm_lambda_b9636a3d_operator_call
 
 // @f4 0x14048b220
-namespace ns_lambda_9794e00d_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESWaterForm_lambda_9794e00d_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_9794e00d_operator_call(const uint32_t& key, void* const& item)
+bool TESWaterForm_lambda_9794e00d_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_9794e00d_operator_call
+}   // namespace ns_TESWaterForm_lambda_9794e00d_operator_call
 
 // @f4 0x14048b2a0
-namespace ns_lambda_f7abc91d_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_TESWaterForm_lambda_f7abc91d_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_f7abc91d_operator_call(const uint32_t& key, void* const& item)
+bool TESWaterForm_lambda_f7abc91d_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_f7abc91d_operator_call
+}   // namespace ns_TESWaterForm_lambda_f7abc91d_operator_call
 
 // @f4 0x14048b330
-namespace ns_lambda_65b077ff_operator_call {
+namespace ns_TESWaterForm_lambda_65b077ff_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -1429,24 +1789,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_65b077ff_operator_call(void* unused, Record** recordSlot) {
+bool TESWaterForm_lambda_65b077ff_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_65b077ff_operator_call
+}   // namespace ns_TESWaterForm_lambda_65b077ff_operator_call
 
 // @f4 0x14048b380
-namespace ns_lambda_65b077ff_helper_func_cdecl {
+namespace ns_TESWaterForm_lambda_65b077ff_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1454,52 +1814,52 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_65b077ff_helper_func_cdecl(ManagedObject* const& object)
+bool TESWaterForm_lambda_65b077ff_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_65b077ff_helper_func_cdecl
+}   // namespace ns_TESWaterForm_lambda_65b077ff_helper_func_cdecl
 
 // @f4 0x14048b400
-namespace ns_lambda_d88537a3_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESWaterForm_lambda_d88537a3_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_d88537a3_operator_call(void*, void* entry)
+bool TESWaterForm_lambda_d88537a3_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_d88537a3_operator_call
+}   // namespace ns_TESWaterForm_lambda_d88537a3_operator_call
 
 // @f4 0x14048b420
-namespace ns_lambda_d88537a3_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESWaterForm_lambda_d88537a3_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_d88537a3_helper_func_cdecl(void* const& item)
+bool TESWaterForm_lambda_d88537a3_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_d88537a3_helper_func_cdecl
+}   // namespace ns_TESWaterForm_lambda_d88537a3_helper_func_cdecl
 
 // @f4 0x14048b450
-namespace ns_lambda_42b07610_operator_call {
+namespace ns_TESWaterForm_lambda_42b07610_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -1519,24 +1879,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_42b07610_operator_call(void* unused, Record** recordSlot) {
+bool TESWaterForm_lambda_42b07610_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_42b07610_operator_call
+}   // namespace ns_TESWaterForm_lambda_42b07610_operator_call
 
 // @f4 0x14048b4a0
-namespace ns_lambda_42b07610_helper_func_cdecl {
+namespace ns_TESWaterForm_lambda_42b07610_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1544,28 +1904,28 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_42b07610_helper_func_cdecl(ManagedObject* const& object)
+bool TESWaterForm_lambda_42b07610_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_42b07610_helper_func_cdecl
+}   // namespace ns_TESWaterForm_lambda_42b07610_helper_func_cdecl
 
 // @f4 0x14048b5e0
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSMaterialType_DEFINED")
-namespace ns_TESForm_InitItemTT_BGSMaterialType_u_int_TESForm {
+namespace ns_TESForm_InitItemTT_BGSMaterialType {
 class TESFile;
 #ifndef F4_FORM_REFERENCE_BASE_DEFINED
 #define F4_FORM_REFERENCE_BASE_DEFINED
@@ -1585,7 +1945,7 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSMaterialType_u_int_TESForm(FormReference<BGSMaterialType>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSMaterialType(FormReference<BGSMaterialType>& reference, uint32_t& id, TESForm* owner)
 {
     bool resolved = true;
     id = reference.id;
@@ -1597,14 +1957,14 @@ bool TESForm_InitItemTT_BGSMaterialType_u_int_TESForm(FormReference<BGSMaterialT
     }
     return resolved;
 }
-}   // namespace ns_TESForm_InitItemTT_BGSMaterialType_u_int_TESForm
+}   // namespace ns_TESForm_InitItemTT_BGSMaterialType
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSMaterialType_DEFINED")
 
 // @f4 0x14048b660
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_TESImageSpace_DEFINED")
-namespace ns_TESForm_InitItemTT_TESImageSpace_u_int_TESForm {
+namespace ns_TESForm_InitItemTT_TESImageSpace {
 class TESFile;
 #ifndef F4_FORM_REFERENCE_BASE_DEFINED
 #define F4_FORM_REFERENCE_BASE_DEFINED
@@ -1624,7 +1984,7 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_TESImageSpace_u_int_TESForm(FormReference<TESImageSpace>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_TESImageSpace(FormReference<TESImageSpace>& reference, uint32_t& id, TESForm* owner)
 {
     bool resolved = true;
     id = reference.id;
@@ -1636,7 +1996,7 @@ bool TESForm_InitItemTT_TESImageSpace_u_int_TESForm(FormReference<TESImageSpace>
     }
     return resolved;
 }
-}   // namespace ns_TESForm_InitItemTT_TESImageSpace_u_int_TESForm
+}   // namespace ns_TESForm_InitItemTT_TESImageSpace
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_TESImageSpace_DEFINED")
 
@@ -2020,40 +2380,40 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESWaterForm
 
 // @f4 0x1429ce870
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESWaterForm {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESWaterForm();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWaterForm {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWaterForm();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_TESWaterForm()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWaterForm()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_TESWaterForm);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWaterForm);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESWaterForm
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWaterForm
 
 // @f4 0x1429ce880
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESWaterForm_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESWaterForm_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWaterForm {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWaterForm();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_TESWaterForm_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWaterForm()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_TESWaterForm_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWaterForm);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESWaterForm_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWaterForm
 
 // @f4 0x1429ce890
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESWaterForm_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESWaterForm_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWaterForm {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWaterForm();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_TESWaterForm_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWaterForm()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_TESWaterForm_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWaterForm);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESWaterForm_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWaterForm
 
 // @f4 0x1429ce8a0
 namespace ns_init_TESWaterForm_iWaterNoiseResolution {
@@ -2067,7 +2427,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting TESWaterForm_iWaterNoiseResolution;   // INISetting "iWaterNoiseResolution:Water"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -2078,11 +2438,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "iWaterNoiseResolution:Water" (the key of the setting at TESWaterForm_iWaterNoiseResolution)
 void InitINISetting_iWaterNoiseResolution_Water()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&TESWaterForm_iWaterNoiseResolution);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_TESWaterForm_iWaterNoiseResolution);
 }
 }   // namespace ns_init_TESWaterForm_iWaterNoiseResolution
@@ -2090,11 +2450,11 @@ void InitINISetting_iWaterNoiseResolution_Water()
 // @f4 0x1429ce900
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESWaterForm {
 extern unsigned char EmptyIdentifierSC_TESWaterForm[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_TESWaterForm()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TESWaterForm, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESWaterForm, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESWaterForm
 
@@ -2127,12 +2487,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -2144,31 +2504,31 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWaterForm
 
 // @f4 0x142b6ac50
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESWaterForm {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWaterForm {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESWaterForm()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWaterForm()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESWaterForm
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWaterForm
 
 // @f4 0x142b6ac60
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESWaterForm_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWaterForm {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESWaterForm_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWaterForm()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESWaterForm_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWaterForm
 
 // @f4 0x142b6ac70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESWaterForm_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWaterForm {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESWaterForm_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWaterForm()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESWaterForm_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWaterForm
 
 // @f4 0x142b6ac80
 namespace ns_atexit_TESWaterForm_iWaterNoiseResolution {

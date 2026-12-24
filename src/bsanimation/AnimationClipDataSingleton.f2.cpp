@@ -21,7 +21,7 @@ public:
     float w, x, y, z;
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2;      // NiPoint3::ZERO
+extern const NiPoint3 NiPoint3_ZERO;      // NiPoint3::ZERO
 extern const NiQuaternion NiQuaternion_IDENTITY;  // NiQuaternion::IDENTITY
 
 class BSFixedString {
@@ -68,7 +68,7 @@ namespace {
     struct AnimBoundDataTemp;
 
     // The overload that takes the animation name as text.
-    void BSTArray_Add_AnimationClipDataSingleton(BSScrapArray<AnimBoundDataTemp>& arBoundAnimationDataA, const char* apAnimationName,
+    void BSTArray_Add_AnimBoundDataTemp(BSScrapArray<AnimBoundDataTemp>& arBoundAnimationDataA, const char* apAnimationName,
                        float aAnimLength, BSScrapArray<BSTTuple<float, NiPoint3> >& arTranslationA,
                        BSScrapArray<BSTTuple<float, NiQuaternion> >& arQuaternionA,
                        BSScrapArray<BSTTuple<float, BSFixedString> >& arEventA);
@@ -80,18 +80,18 @@ namespace {
                                  BSScrapArray<BSTTuple<float, BSFixedString> >& arEventA,
                                  BSScrapArray<AnimBoundDataTemp>& arBoundAnimationDataA)
     {
-        if (arTranslationA.QSize() == 1 && arTranslationA[0].second == NiPoint3_ZERO_2)
+        if (arTranslationA.QSize() == 1 && arTranslationA[0].second == NiPoint3_ZERO)
             arTranslationA.Clear();
         if (arQuaternionA.QSize() == 1 && arQuaternionA[0].second == NiQuaternion_IDENTITY)
             arQuaternionA.Clear();
-        BSTArray_Add_AnimationClipDataSingleton(arBoundAnimationDataA, arAnimationName.QString(), aAnimLength, arTranslationA, arQuaternionA,
+        BSTArray_Add_AnimBoundDataTemp(arBoundAnimationDataA, arAnimationName.QString(), aAnimLength, arTranslationA, arQuaternionA,
                       arEventA);
     }
 }
 }   // namespace ns_AddDataToBoundAnimArray
 
 // @f4 0x141612d80
-namespace ns_ArrayPartitionRecursive_AnimationClipDataSingleton {
+namespace ns_ArrayPartitionRecursive_BSFixedString_FirstObjectSortingFunctor {
 class ScrapHeap;
 class BSFixedString {
     const char* data;
@@ -146,7 +146,7 @@ unsigned ArrayPartitionRecursive(BSTArray<StringEntry, BSScrapArrayAllocator>& a
     BSTArrayInternal_SwapElements(&arArray[aiLowIndex], &arArray[last], temporary, sizeof(temporary));
     return last;
 }
-}   // namespace ns_ArrayPartitionRecursive_AnimationClipDataSingleton
+}   // namespace ns_ArrayPartitionRecursive_BSFixedString_FirstObjectSortingFunctor
 
 // @f4 0x141617170
 namespace ns_NiQuaternion_operator_eq {

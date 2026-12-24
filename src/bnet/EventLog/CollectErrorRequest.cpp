@@ -104,16 +104,16 @@ struct Owner
     Target* target;
 };
 
-void bnet_HttpRequest_SetResponseInfo(Owner* owner, Input* input, Input* again, void* extra, int flags);
+void bnet_HttpRequest_SetResponseInfo_bnet_std(Owner* owner, Input* input, Input* again, void* extra, int flags);
 uint32_t bnet_HttpResponse_GetCode(Input* input);
 void* bnet_StatusCodeToUslError(uint32_t first, uint32_t second);
 char bnet_HttpResponse_HasError(Input* input);
-void bnet_impl_UniquePtrFactory_StaticCast_6(void* output, Target** target);
+void bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(void* output, Target** target);
 
 // Reads an input record, derives a value from it, then hands it to a virtual call or stores it in the target.
 void* bnet_EventLog_CollectErrorRequest_ApplyResponse(Owner* owner, void* output, Input* input, void* extra)
 {
-    bnet_HttpRequest_SetResponseInfo(owner, input, input, extra, 0);
+    bnet_HttpRequest_SetResponseInfo_bnet_std(owner, input, input, extra, 0);
     uint32_t first = input->field_4;
     uint32_t second = bnet_HttpResponse_GetCode(input);
     void* value = bnet_StatusCodeToUslError(first, second);
@@ -124,7 +124,7 @@ void* bnet_EventLog_CollectErrorRequest_ApplyResponse(Owner* owner, void* output
     else
     {
         owner->target->field_18 = value;
-        bnet_impl_UniquePtrFactory_StaticCast_6(output, &owner->target);
+        bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(output, &owner->target);
     }
     return output;
 }
@@ -137,7 +137,7 @@ class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
 
 void bnet_Url_ctor_char(Url* url, const char* text);
-void bnet_Url_AppendQuery_char_char(Url* url, const char* key, const char* value);
+void bnet_Url_AppendQuery(Url* url, const char* key, const char* value);
 
 class bnet_Url_dtor
 {
@@ -169,7 +169,7 @@ public:
 Url bnet::EventLog::CollectErrorRequest::BuildUrl(const char* signatureHash)
 {
     Url url("/log/collect_errordata");
-    bnet_Url_AppendQuery_char_char(&url, "signature_hash", signatureHash);
+    bnet_Url_AppendQuery(&url, "signature_hash", signatureHash);
     return url;
 }
 }   // namespace ns_bnet_EventLog_CollectErrorRequest_BuildUrl

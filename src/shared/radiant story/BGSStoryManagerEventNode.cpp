@@ -68,7 +68,7 @@ struct Object
 
 unsigned char BGSStoryManagerNodeBase_Load();
 unsigned int TESFile_GetTESChunk(unsigned __int64);
-void TESFile_GetChunkData_void_u_int(unsigned __int64, void*, unsigned int);
+void TESFile_GetChunkData_uint(unsigned __int64, void*, unsigned int);
 void TESFile_NextChunk(unsigned __int64);
 
 unsigned char BGSStoryManagerEventNode_Load(Object* apThis, unsigned __int64 auiArg1)
@@ -83,7 +83,7 @@ unsigned char BGSStoryManagerEventNode_Load(Object* apThis, unsigned __int64 aui
 	if ((unsigned int)r1 == 0x4d414e45)
 	{
 	kLocal18.u0 = 0;
-	TESFile_GetChunkData_void_u_int(auiArg1, &kLocal18, 4);
+	TESFile_GetChunkData_uint(auiArg1, &kLocal18, 4);
 	TESFile_NextChunk(auiArg1);
 	unsigned int v0 = kLocal18.u0;
 	apThis->u60 = (unsigned __int64)v0;
@@ -119,7 +119,7 @@ public:
     void AddEventNode(const BGSRegisteredStoryEvent* apEvent, BGSStoryManagerEventNode* apNode) throw();
 };
 
-extern BGSStoryManager* BSTSingletonSDMBase_pinstanceS_43;     // BGSStoryManager::pinstanceS
+extern BGSStoryManager* BSTSingletonSDMBase_pinstanceS_BGSStoryManager;     // BGSStoryManager::pinstanceS
 
 class BGSStoryManagerNodeBase
 {
@@ -179,7 +179,7 @@ void BGSStoryManagerEventNode::InitItemImpl()
     if (index != 0xFFFFFFFF)
     {
         pEvent = BSTSingletonImplicit<BGSStoryEventManager>::QInstance().GetEventData(index);
-        BSTSingletonSDMBase_pinstanceS_43->AddEventNode(pEvent, this);
+        BSTSingletonSDMBase_pinstanceS_BGSStoryManager->AddEventNode(pEvent, this);
     }
     else
     {

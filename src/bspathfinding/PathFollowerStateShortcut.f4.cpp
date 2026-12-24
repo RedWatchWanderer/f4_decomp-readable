@@ -15,8 +15,8 @@ struct Ref {
  void Drop() { if(flags) { long old,next; do { old=refs; next=(old&0xffff0000)|((old-1)&0xffff); } while(_InterlockedCompareExchange(&refs,next,old)!=old); if((unsigned short)next==0) Release(); } }
 };
 
-extern __declspec(thread) int etMemContextS_2;
-struct Context { int previous;Context(int value):previous(etMemContextS_2){etMemContextS_2=value;}~Context(){etMemContextS_2=previous;} };
+extern __declspec(thread) int etMemContextS;
+struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
 extern void* PathFollowerStateShortcut_vftable[];
 struct Object {void** vtable;void* unknown;Ref* ref;void IPathFollowerState_dtor();void PathFollowerStateShortcut_dtor();};

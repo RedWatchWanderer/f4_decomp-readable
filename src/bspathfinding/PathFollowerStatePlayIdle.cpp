@@ -4,6 +4,9 @@
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "NiPoint3.h"
+#include <xmmintrin.h>
+#include <emmintrin.h>
 
 // @f4 0x142567a40
 namespace ns_PathIdleData_Write {
@@ -149,17 +152,17 @@ extern "C" void PathFollowerStatePlayIdle_dtor(PathFollowerStatePlayIdle_142567b
 }   // namespace ns_PathFollowerStatePlayIdle_dtor
 
 // @f4 0x142567bd0
-namespace ns_PathFollowerStatePlayIdle_Init_PathFollowerStatePlayIdle {
-extern const float NiPoint3_ZERO_2[3];  // the zero point
+namespace ns_PathFollowerStatePlayIdle_Init {
+extern const float NiPoint3_ZERO[3];  // the zero point
 
-void PathFollowerStatePlayIdle_Init_PathFollowerStatePlayIdle_2(void* object, void* first, void* second, const float* offset, float radius, void* third);
+void PathFollowerStatePlayIdle_Init_NiPoint3(void* object, void* first, void* second, const float* offset, float radius, void* third);
 
-// Calls PathFollowerStatePlayIdle_Init_PathFollowerStatePlayIdle_2 with the zero point NiPoint3_ZERO_2 as the offset and a radius of 0.
-void PathFollowerStatePlayIdle_Init_PathFollowerStatePlayIdle(void* object, void* first, void* second, void* third)
+// Calls PathFollowerStatePlayIdle_Init_NiPoint3 with the zero point NiPoint3_ZERO as the offset and a radius of 0.
+void PathFollowerStatePlayIdle_Init(void* object, void* first, void* second, void* third)
 {
-    PathFollowerStatePlayIdle_Init_PathFollowerStatePlayIdle_2(object, first, second, NiPoint3_ZERO_2, 0.0f, third);
+    PathFollowerStatePlayIdle_Init_NiPoint3(object, first, second, NiPoint3_ZERO, 0.0f, third);
 }
-}   // namespace ns_PathFollowerStatePlayIdle_Init_PathFollowerStatePlayIdle
+}   // namespace ns_PathFollowerStatePlayIdle_Init
 
 // @f4 0x142567df0
 namespace ns_PathFollowerStatePlayIdle_OnPlayIdleResult {
@@ -368,6 +371,62 @@ void* BSPathingStreamRead_ReadEnum_PathFollowerStatePlayIdle_STATE(Source142567f
     return status;
 }
 }   // namespace ns_BSPathingStreamRead_ReadEnum_PathFollowerStatePlayIdle_STATE
+
+// @f4 0x142568010
+namespace ns_BSTSmartPointer_operator_assign_PathFollowerStatePlayIdle {
+// Counted-pointer assignment: when the object changes, adds a reference to the new one (count at +0x00), stores it
+// and releases the old one.
+
+struct CountedData
+{
+	long refCount;  // 00
+};
+
+void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(CountedData* a_object);
+
+struct CountedDataPtr
+{
+	CountedDataPtr* BSTSmartPointer_operator_assign_PathFollowerStatePlayIdle(const CountedDataPtr& a_rhs);
+
+	CountedData* ptr;  // 00
+};
+
+CountedDataPtr* CountedDataPtr::BSTSmartPointer_operator_assign_PathFollowerStatePlayIdle(const CountedDataPtr& a_rhs)
+{
+	CountedData* object = a_rhs.ptr;
+	CountedData* old = ptr;
+	if (object != old) {
+		if (object)
+			_InterlockedIncrement(&object->refCount);
+		ptr = object;
+		BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(old);
+	}
+	return this;
+}
+}   // namespace ns_BSTSmartPointer_operator_assign_PathFollowerStatePlayIdle
+
+// @f4 0x142568040
+namespace ns_PathFollowerStatePlayIdle_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+void PathFollowerStatePlayIdle_dtor(void*, int);
+
+void* PathFollowerStatePlayIdle_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    PathFollowerStatePlayIdle_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_PathFollowerStatePlayIdle_scalar_deleting_dtor
 
 // @f4 0x142b406b0
 namespace ns_init_DEG_15_PathFollowerStatePlayIdle {

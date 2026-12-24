@@ -13,20 +13,20 @@
 #include "MemoryManager.h"
 
 // @f4 0x1411ec530
-namespace ns_lambda_3917b636_operator_call_CombatPathingPolicy {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatPathingPolicy_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_CombatPathingPolicy(unsigned int* apValue, void** appObject)
+bool CombatPathingPolicy_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_CombatPathingPolicy
+}   // namespace ns_CombatPathingPolicy_lambda_3917b636_operator_call
 
 // @f4 0x1411ec580
-namespace ns_lambda_4b841932_operator_call_CombatPathingPolicy {
+namespace ns_CombatPathingPolicy_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -34,26 +34,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_CombatPathingPolicy(void* context, ManagedObject* const& object)
+bool CombatPathingPolicy_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_CombatPathingPolicy
+}   // namespace ns_CombatPathingPolicy_lambda_4b841932_operator_call
 
 // @f4 0x1411ec610
-namespace ns_lambda_50e2a419_operator_call {
+namespace ns_CombatPathingPolicy_lambda_50e2a419_operator_call {
 struct Node
 {
     uint8_t unk00;
@@ -71,7 +71,7 @@ struct NodeRef
     Node* node;
 };
 
-uint32_t lambda_50e2a419_operator_call(NodeRef* a_this, Node* a_node)
+uint32_t CombatPathingPolicy_lambda_50e2a419_operator_call(NodeRef* a_this, Node* a_node)
 {
     if ((a_node->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
@@ -80,10 +80,10 @@ uint32_t lambda_50e2a419_operator_call(NodeRef* a_this, Node* a_node)
     }
     return 0;
 }
-}   // namespace ns_lambda_50e2a419_operator_call
+}   // namespace ns_CombatPathingPolicy_lambda_50e2a419_operator_call
 
 // @f4 0x1411ec680
-namespace ns_lambda_c5a75d2a_operator_call {
+namespace ns_CombatPathingPolicy_lambda_c5a75d2a_operator_call {
 struct Node
 {
     uint8_t unk00;
@@ -101,7 +101,7 @@ struct NodeRef
     Node* node;
 };
 
-uint32_t lambda_c5a75d2a_operator_call(NodeRef* a_this, Node* a_node)
+uint32_t CombatPathingPolicy_lambda_c5a75d2a_operator_call(NodeRef* a_this, Node* a_node)
 {
     if ((a_node->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
@@ -110,15 +110,15 @@ uint32_t lambda_c5a75d2a_operator_call(NodeRef* a_this, Node* a_node)
     }
     return 0;
 }
-}   // namespace ns_lambda_c5a75d2a_operator_call
+}   // namespace ns_CombatPathingPolicy_lambda_c5a75d2a_operator_call
 
 // @f4 0x1411ec6f0
-namespace ns_lambda_9decd87b_operator_call {
-typedef bool (*lambda_9decd87b_operator_call_Test)(unsigned char* item, unsigned char* other);
+namespace ns_CombatPathingPolicy_lambda_9decd87b_operator_call {
+typedef bool (*CombatPathingPolicy_lambda_9decd87b_operator_call_Test)(unsigned char* item, unsigned char* other);
 
-extern lambda_9decd87b_operator_call_Test** CombatMathUtilities_pCheckIntersectionFunctionArray;
+extern CombatPathingPolicy_lambda_9decd87b_operator_call_Test** CombatMathUtilities_pCheckIntersectionFunctionArray;
 
-int lambda_9decd87b_operator_call(unsigned char** owner, unsigned char* item)
+int CombatPathingPolicy_lambda_9decd87b_operator_call(unsigned char** owner, unsigned char* item)
 {
     if (item[3] & 0x80)
     {
@@ -129,7 +129,7 @@ int lambda_9decd87b_operator_call(unsigned char** owner, unsigned char* item)
     }
     return 1;
 }
-}   // namespace ns_lambda_9decd87b_operator_call
+}   // namespace ns_CombatPathingPolicy_lambda_9decd87b_operator_call
 
 // @f4 0x1411ec750
 namespace ns_CombatPathingGoalPolicyLocation_SetupGoal {
@@ -658,63 +658,63 @@ void CombatPathingSearchPolicyStandard_LoadGame(OwnerObj* owner, SinkObj* sink)
 }   // namespace ns_CombatPathingSearchPolicyStandard_LoadGame
 
 // @f4 0x1411ed0b0
-namespace ns_lambda_9da8b514_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatPathingPolicy_lambda_9da8b514_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_9da8b514_operator_call(unsigned int* apValue, void** appObject)
+bool CombatPathingPolicy_lambda_9da8b514_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_9da8b514_operator_call
+}   // namespace ns_CombatPathingPolicy_lambda_9da8b514_operator_call
 
 // @f4 0x1411ed130
-namespace ns_lambda_38e1c352_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatPathingPolicy_lambda_38e1c352_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_38e1c352_operator_call(unsigned int* apValue, void** appObject)
+bool CombatPathingPolicy_lambda_38e1c352_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_38e1c352_operator_call
+}   // namespace ns_CombatPathingPolicy_lambda_38e1c352_operator_call
 
 // @f4 0x1411ed1c0
-namespace ns_lambda_05016cf5_operator_call {
+namespace ns_CombatPathingPolicy_lambda_05016cf5_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_05016cf5_operator_call(void*, void** handle)
+bool CombatPathingPolicy_lambda_05016cf5_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_05016cf5_operator_call
+}   // namespace ns_CombatPathingPolicy_lambda_05016cf5_operator_call
 
 // @f4 0x1411ed1e0
-namespace ns_lambda_05016cf5_helper_func_cdecl {
+namespace ns_CombatPathingPolicy_lambda_05016cf5_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_05016cf5_helper_func_cdecl(void* item)
+bool CombatPathingPolicy_lambda_05016cf5_helper_func_cdecl(void* item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_05016cf5_helper_func_cdecl
+}   // namespace ns_CombatPathingPolicy_lambda_05016cf5_helper_func_cdecl
 
 // @f4 0x1411ed230
-namespace ns_lambda_3518bb8d_operator_call {
-extern "C" char *BSTSingletonSDMBase_pinstanceS;
-extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void *table, void *form);
+namespace ns_CombatPathingPolicy_lambda_3518bb8d_operator_call {
+extern "C" char *BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void *table, void *form);
 
 struct FormStub
 {
@@ -727,20 +727,20 @@ struct FormStub
 bool RecordFormInFlagRange(void *a1, FormStub **a2)
 {
     FormStub *form = *a2;
-    char *table = BSTSingletonSDMBase_pinstanceS;
+    char *table = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     unsigned int bits = form->flags & 0x70000000;
 
     if (bits == 0x10000000 || bits == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(table + 0x100, form);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(table + 0x100, form);
         (void)form->flags;
     }
 
     return true;
 }
-}   // namespace ns_lambda_3518bb8d_operator_call
+}   // namespace ns_CombatPathingPolicy_lambda_3518bb8d_operator_call
 
 // @f4 0x1411ed280
-namespace ns_lambda_3518bb8d_helper_func_cdecl {
+namespace ns_CombatPathingPolicy_lambda_3518bb8d_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -748,23 +748,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_3518bb8d_helper_func_cdecl(ManagedObject* const& object)
+bool CombatPathingPolicy_lambda_3518bb8d_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_3518bb8d_helper_func_cdecl
+}   // namespace ns_CombatPathingPolicy_lambda_3518bb8d_helper_func_cdecl
 
 // @f4 0x142ac0580
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathingPolicy {
@@ -798,37 +798,37 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatPathingPolicy
 
 // @f4 0x142ac05c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatPathingPolicy {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathingPolicy {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathingPolicy();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathingPolicy();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatPathingPolicy()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathingPolicy()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathingPolicy);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathingPolicy);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatPathingPolicy
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathingPolicy
 
 // @f4 0x142ac05d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatPathingPolicy_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathingPolicy {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathingPolicy_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathingPolicy();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatPathingPolicy_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathingPolicy()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathingPolicy_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathingPolicy);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatPathingPolicy_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathingPolicy
 
 // @f4 0x142ac05e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatPathingPolicy_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathingPolicy {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathingPolicy_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathingPolicy();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatPathingPolicy_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathingPolicy()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathingPolicy_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathingPolicy);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatPathingPolicy_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathingPolicy
 
 // @f4 0x142ac05f0
 namespace ns_init_DEG_15_CombatPathingPolicy {
@@ -856,11 +856,11 @@ void init_DEG_1_CombatPathingPolicy()
 // @f4 0x142ac0630
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatPathingPolicy {
 extern unsigned char EmptyIdentifierSC_CombatPathingPolicy[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_CombatPathingPolicy()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_CombatPathingPolicy, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatPathingPolicy, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatPathingPolicy
 
@@ -952,12 +952,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -969,28 +969,28 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathingPolicy
 
 // @f4 0x142bed970
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathingPolicy {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathingPolicy {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathingPolicy()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathingPolicy()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathingPolicy
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathingPolicy
 
 // @f4 0x142bed980
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathingPolicy_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathingPolicy {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathingPolicy_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathingPolicy()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathingPolicy_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathingPolicy
 
 // @f4 0x142bed990
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathingPolicy_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathingPolicy {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathingPolicy_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathingPolicy()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathingPolicy_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathingPolicy

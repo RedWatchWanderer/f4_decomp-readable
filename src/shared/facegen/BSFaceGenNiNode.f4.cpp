@@ -11,14 +11,14 @@
 
 // @f4 0x1406851f0
 namespace ns_BSFaceGenNiNode_CreateClone {
-extern __declspec(thread) unsigned etMemContextS_2;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS_2){etMemContextS_2=v;}~Tag(){etMemContextS_2=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
+extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 // src: PC_PDB_2019 0x1406851f0
 class NiCloningProcess;class NiObject{public:virtual ~NiObject();virtual void slot1();virtual void slot2();virtual void slot3();virtual void slot4();virtual void slot5();virtual void slot6();virtual void slot7();virtual void slot8();virtual void slot9();virtual void slot10();virtual void slot11();virtual void slot12();virtual void slot13();virtual void slot14();virtual void slot15();virtual void slot16();virtual void slot17();virtual void slot18();virtual void slot19();virtual void slot20();virtual void slot21();virtual void slot22();virtual void slot23();virtual void slot24();virtual void slot25();virtual void slot26();virtual void slot27();virtual void slot28();virtual void slot29();virtual void slot30();virtual void slot31();virtual void ProcessClone(NiCloningProcess&);long refs;unsigned fC;};class __declspec(align(16)) NiNode:public NiObject{public:void*f10;void*f18;void*f20;void*f28;void*f30;void*f38;void*f40;void*f48;void*f50;void*f58;void*f60;void*f68;void*f70;void*f78;void*f80;void*f88;void*f90;void*f98;void*fa0;void*fa8;void*fb0;void*fb8;void*fc0;void*fc8;void*fd0;void*fd8;void*fe0;void*fe8;void*ff0;void*ff8;void*f100;void*f108;void*f110;void*f118;void*f120;void*f128;void*f130;void*f138;};class __declspec(align(16)) NiMatrix3{public:float rows[3][4];};class BSFaceGenNiNode:public NiNode{public:NiMatrix3 BaseRotation;void*spAnimationData;float fLastTime;unsigned short usFlags;void*SourceModel;BSFaceGenNiNode();void CopyMembers(BSFaceGenNiNode*,NiCloningProcess&);virtual NiObject*CreateClone(NiCloningProcess&);};
 NiObject* BSFaceGenNiNode::CreateClone(NiCloningProcess&arCloneData){Tag tag(0x4d);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void*memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(BSFaceGenNiNode),0x10,true);BSFaceGenNiNode*result=memory?new(memory)BSFaceGenNiNode:0;CopyMembers(result,arCloneData);ProcessClone(arCloneData);return result;}
 }   // namespace ns_BSFaceGenNiNode_CreateClone
 
 // @f4 0x140685720
-namespace ns_BSFaceGenNiNode_FixSkinInstances_NiNode_bool {
+namespace ns_BSFaceGenNiNode_FixSkinInstances {
 class BSFixedString;
 class BSTriShape;
 class NiAVObject;
@@ -82,7 +82,7 @@ protected:
     typename Traits::AllocatorType allocator;
 };
 
-extern "C" const uint32_t BSTScatterTableKernel_deadbeef_144;
+extern "C" const uint32_t BSTScatterTableKernel_deadbeef_NiAVObject_BSTScatterTableScrapAllocator;
 
 template <class Key, class Value> class BSTScrapHashMap
 {
@@ -97,7 +97,7 @@ template <class Key, class Value> class BSTScrapHashMap
         {
             const unsigned int bucketCount = RoundCapacity(minimumCapacity);
             this->capacity = bucketCount;
-            this->sentinel = &BSTScatterTableKernel_deadbeef_144;
+            this->sentinel = &BSTScatterTableKernel_deadbeef_NiAVObject_BSTScatterTableScrapAllocator;
             this->freeCount = bucketCount;
             this->freeIndex = bucketCount;
         }
@@ -186,7 +186,7 @@ void BSFaceGenNiNode::FixSkinInstances(NiNode* skeleton, bool update)
         }
     }
 }
-}   // namespace ns_BSFaceGenNiNode_FixSkinInstances_NiNode_bool
+}   // namespace ns_BSFaceGenNiNode_FixSkinInstances
 
 // @f4 0x140686040
 namespace ns_BSFaceGenNiNode_UpdateMorphing {
@@ -352,12 +352,12 @@ public:
     bool bUseGlobalTimeMultiplierTarget;
     unsigned char unknown03d[0x3];
 };
-extern BSTimer appTimer_2;
+extern BSTimer appTimer;
 enum MEM_CONTEXT
 {
     MC_FG_ANIM = 0x50
 };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 class AutoMemContext
 {
 public:
@@ -368,10 +368,10 @@ public:
     ~AutoMemContext() { Leave(); }
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = etMemContextS_2;
-        etMemContextS_2 = memContext;
+        iOldMemContext = etMemContextS;
+        etMemContextS = memContext;
     }
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 private:
     MEM_CONTEXT iOldMemContext;
 };
@@ -458,7 +458,7 @@ void BSFaceGenNiNode::UpdateMorphing(NiUpdateData& UpdateData)
     {
         spAnimationData->SetMustUpdate(false);
         spAnimationData->SetSex(GetSex());
-        bChanged = spAnimationData->Update(appTimer_2.QDeltaSeconds(), true);
+        bChanged = spAnimationData->Update(appTimer.QDeltaSeconds(), true);
     }
     else
     {

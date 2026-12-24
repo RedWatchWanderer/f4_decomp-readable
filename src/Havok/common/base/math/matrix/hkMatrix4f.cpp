@@ -199,11 +199,11 @@ void hkMatrix4f::get4x4RowMajor(hkFloat32* d) const
 
 // @f4 0x14197dc40
 namespace ns_hkMatrix4f_setInverse {
-void hkMatrix4UtilAlgo_setInverse_hkMatrix4f_hkMatrix4f_hkSimdFloat32(void*, void*, void*);
+void hkMatrix4UtilAlgo_setInverse_hkMatrix4f(void*, void*, void*);
 
 void* hkMatrix4f_setInverse(void* apArg1, void* apArg2, void* apArg3)
 {
-    hkMatrix4UtilAlgo_setInverse_hkMatrix4f_hkMatrix4f_hkSimdFloat32(apArg2, apArg3, apArg1);
+    hkMatrix4UtilAlgo_setInverse_hkMatrix4f(apArg2, apArg3, apArg1);
     return apArg2;
 }
 }   // namespace ns_hkMatrix4f_setInverse
@@ -235,7 +235,7 @@ void hkMatrix4f::transpose()
 }   // namespace ns_hkMatrix4f_transpose
 
 // @f4 0x14197dcc0
-namespace ns_hkMatrix4f_add_hkMatrix4f {
+namespace ns_hkMatrix4f_add {
 // src: Havok 2014.1.0 SDK, Common/Base/Math/Matrix/hkMatrix4f.h and hkMatrix4f.inl,
 // Common/Base/Math/Vector/hkVector4f.h and hkVector4f.inl, Common/Base/Math/Vector/Sse/hkSseVector4.inl,
 // Common/Base/Math/Types/Sse/hkSseMathTypes.h
@@ -302,7 +302,7 @@ void hkMatrix4f::add(const hkMatrix4f& a)
     m_col2.add(a.getColumn<2>());
     m_col3.add(a.getColumn<3>());
 }
-}   // namespace ns_hkMatrix4f_add_hkMatrix4f
+}   // namespace ns_hkMatrix4f_add
 
 // @f4 0x14197dd00
 namespace ns_hkMatrix4f_sub {

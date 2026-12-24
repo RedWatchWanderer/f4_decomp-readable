@@ -198,17 +198,17 @@ class TESDataHandler {
 public:
   bool IsFormIDCreated(unsigned int aiFormID);
 };
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 namespace BSCoreMessage {
 void Command(const char *apMessage, unsigned __int64 aParam0, unsigned __int64 aParam1, unsigned __int64 aParam2);
 }
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 struct MemoryContext {
   unsigned int previous;
-  explicit MemoryContext(unsigned int id) : previous(etMemContextS_2) { etMemContextS_2 = id; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  explicit MemoryContext(unsigned int id) : previous(etMemContextS) { etMemContextS = id; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 struct ThreadFlags {
   unsigned int flags;
@@ -315,7 +315,7 @@ bool TESObjectREFR_Load(TESObjectREFR *self, TESFile *apFile) {
       TESForm_AddCompileIndex(uirefID, apFile);
       TESBoundObject *pbase = dynamic_cast<TESBoundObject *>(TESForm_GetFormByNumericID(uirefID));
       if (!self->data.pObjectReference || !BGSSaveLoadGame_iThreadSpecificFlags.TestFlag(2) ||
-          !BSTSingletonSDMBase_pinstanceS_17->IsFormIDCreated(self->data.pObjectReference->GetFormID())) {
+          !BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(self->data.pObjectReference->GetFormID())) {
         self->data.pObjectReference = pbase;
         if (!pbase) {
           if (!apFile->GetMaster())

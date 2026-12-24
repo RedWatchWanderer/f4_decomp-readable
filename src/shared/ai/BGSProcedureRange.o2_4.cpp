@@ -1,228 +1,118 @@
 // Functions of shared/ai/BGSProcedureRange in the original source (src: PDB 1.10.155).
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include <new>
 #include "NiPoint3.h"
-#include "NiRefObject.h"
+#include "hkPlanarPrelude.h"
+#include <string.h>
+#include <intrin.h>
+#include "BSSpinLock.h"
+#include <xmmintrin.h>
 
-// @f4 0x140017e00
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BGSProcedureRangeExecState_dtor {
-#define BSTARRAY_SPECIAL_MEMBERS
-
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    long count = _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *pSourceFiles;
-  unsigned iFormFlags;
-  unsigned iFormID;
-  unsigned short sInGameFormFlags;
-  unsigned char cFormType;
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-class MovementMessageUpdateRequestImmediate;
-template <class T> class BSTEventSink {
-public:
-  virtual ~BSTEventSink() {}
-};
-template <class T> class BSTEventSource {
-public:
-  void UnregisterSink(BSTEventSink<T> *);
-};
-class Actor : public TESObjectREFR {
-public:
-  char referenceData[0x140];
-  BSTEventSource<MovementMessageUpdateRequestImmediate> immediateUpdates;
-};
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
-};
-
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs)
-      : iBits(aRhs.iBits) {}
-  unsigned int iBits;
-};
-template <class T, class Handle> class BSPointerHandle : public Handle {};
-
-template <class Handle> class BSPointerHandleManager {
-public:
-  struct Entry {
-    unsigned int iHandleEntryBits;
-    NiPointer<BSHandleRefObject> spPointer;
-  };
-};
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
-extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
-    BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-
-template <class T, class Manager> class BSPointerHandleManagerInterface {
-public:
-  static bool
-  GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
-                  NiPointer<T> &spSmartPointerOut);
-};
-template <class T, class Manager>
-bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
-    BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
-    NiPointer<T> &spSmartPointerOut) {
-  const unsigned int iBits = aHandle.iBits;
-  if (iBits) {
-    const unsigned int iIndex = iBits & 0x1fffff;
-    const unsigned int iAge = iBits & 0x3e00000;
-    BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry &rEntry =
-        BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
-    if (!(rEntry.iHandleEntryBits & 0x4000000) ||
-        (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
-      aHandle.iBits = 0;
-      spSmartPointerOut = 0;
-    }
-  } else {
-    spSmartPointerOut = 0;
-  }
-  return spSmartPointerOut.m_pObject != 0;
+// @f4 0x140026ac0
+namespace ns_BSTEventSource_MovementMessageUpdateRequestImmediate_UnregisterSink {
+extern "C" {
+void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
+void BSTArray_RemoveFast_MovementMessageUpdateRequestImmediate(void* array, uint32_t index, uint32_t count);
 }
 
-class NiNode : public NiRefObject {};
-class BSPathingLocation {
-public:
-  char location[48];
-  ~BSPathingLocation();
-};
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-  ~BSTArray() {
-    if (this->data) {
-      this->Deallocate();
-      this->size = 0;
-    }
-  }
-};
-class BSPathingRequest {
-public:
-  virtual ~BSPathingRequest();
-  long refCount;
-};
-class MovementParameters {
-public:
-  virtual ~MovementParameters();
-  long refCount;
-};
-class BSActorPathingMessageQueue;
-extern void *BSActorPathingMessageQueue_scalar_deleting_dtor(BSActorPathingMessageQueue *, unsigned);
-class BSActorPathingMessageQueue {
-public:
-  long refCount;
-  void Release() {
-    if (!_InterlockedDecrement(&refCount))
-      BSActorPathingMessageQueue_scalar_deleting_dtor(this, 1);
-  }
-};
-class BSPathingSolution;
-extern void BSPathingSolution_dtor(BSPathingSolution *);
-class BSPathingSolution {
-public:
-  long refCount;
-  void Release() {
-    if (!_InterlockedDecrement(&refCount)) {
-      BSPathingSolution_dtor(this);
-      MemoryManager::Instance().Deallocate(this, false);
-    }
-  }
-};
-template <class T> struct BSTSmartPointer {
-  T *ptr;
-  ~BSTSmartPointer() {
-    T *object = ptr;
-    if (object && !_InterlockedDecrement(&object->refCount))
-      delete object;
-  }
-};
-template <>
-inline BSTSmartPointer<BSActorPathingMessageQueue>::~BSTSmartPointer() {
-  if (ptr)
-    ptr->Release();
+static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
+    BSSpinLock_Lock(&lock, name);
 }
-template <> inline BSTSmartPointer<BSPathingSolution>::~BSTSmartPointer() {
-  if (ptr)
-    ptr->Release();
+
+static inline void UnlockSpinLock(BSSpinLock& lock) {
+    long count = static_cast<long>(lock.lockCount);
+    if (count - 1 == 0) {
+        lock.owningThread = 0;
+        _mm_mfence();
+        _InterlockedCompareExchange((long*)&lock.lockCount, 0, count);
+    } else {
+        _InterlockedDecrement((long*)&lock.lockCount);
+    }
 }
-class IProcedureTreeExecState {
+
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator {
 public:
-  virtual ~IProcedureTreeExecState() {}
-};
-template <class T, class Base> class BGSTypedItem : public Base {};
-class BGSProcedureRangeExecState
-    : public BGSTypedItem<BGSProcedureRangeExecState, IProcedureTreeExecState>,
-      public BSTEventSink<MovementMessageUpdateRequestImmediate> {
-public:
-  virtual ~BGSProcedureRangeExecState() throw();
-  virtual void RecycleChildren();
-  class WaypointRecord;
-  NiPointer<NiNode> spWaypointGeometry;
-  BSPathingLocation CurrentTargetLocation;
-  BSTArray<WaypointRecord, BSTArrayHeapAllocator> ValidWaypoints,
-      InvalidWaypoints;
-  char CurrentWaypoint[20], WarpUtil[12];
-  float fLastWaypointEvalTime;
-  BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> hActor;
-  BSTSmartPointer<BSPathingRequest> spRequest;
-  BSTSmartPointer<MovementParameters> spParameters;
-  BSTSmartPointer<BSActorPathingMessageQueue> spMessageQueue;
-  BSTSmartPointer<BSPathingRequest> spRequestFromLeaderToLocation;
-  int eState, eDestination;
-  BSTSmartPointer<BSPathingSolution> spSolution;
-  int iSpliceStartIndex, iSpliceEndIndex;
-  float MovementTimer, GoToLeaderCooldown, SideSwitchCooldown;
-  NiPoint3 IdleWanderPoint;
-  bool bDoSplice, bPreferRightSide, RequiresDirectPathFromLeader, IsVisible;
-  NiPointer<TESObjectREFR> spLeaderRef;
+    BSTArrayBase base;
+
+    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
+
+    T* Data() const {
+        return static_cast<T*>(data);
+    }
+
+    uint32_t Find(const T& value) const {
+        uint32_t found = kInvalidIndex;
+        uint32_t count = base.size;
+        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
+            if (Data()[i] == value) {
+                found = i;
+            }
+        }
+        return found;
+    }
+
+    void Push(const T& value) {
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
+        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
+        if (idx != kInvalidIndex) {
+            T* slot = Data() + idx;
+            if (slot != nullptr) {
+                ::new (slot) T(value);
+            }
+        }
+    }
+
+    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
+        uint32_t count = base.size;
+        uint32_t tailCount = count - index - removeCount;
+        uint32_t moveCount = removeCount;
+        if (tailCount < moveCount) {
+            moveCount = tailCount;
+        }
+        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
+        base.size -= removeCount;
+    }
 };
 
-// src: PC_PDB_2019 0x140017e00
-BGSProcedureRangeExecState::~BGSProcedureRangeExecState() throw() {
-  NiPointer<Actor> spactor;
-  BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
-      hActor, spactor);
-  Actor *actor = spactor.m_pObject;
-  if (actor)
-    actor->immediateUpdates.UnregisterSink(this);
-  RecycleChildren();
+struct BSTEventSink;
+
+// BSTEventSource<T>::UnregisterSink
+class BSTEventSource {
+public:
+    BSSpinLock lock;
+    BSTArray<BSTEventSink*> sinks;
+    BSTArray<BSTEventSink*> pendingRegisters;
+    BSTArray<BSTEventSink*> pendingUnregisters;
+    uint8_t notifying;
+
+    void UnregisterSink(BSTEventSink* sink);
+};
+
+void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
+    if (!sink) {
+        return;
+    }
+
+    LockSpinLock(lock);
+
+    if (notifying > 0) {
+        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pendingUnregisters.Push(sink);
+        }
+    } else {
+        uint32_t sinkIdx = sinks.Find(sink);
+        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
+            BSTArray_RemoveFast_MovementMessageUpdateRequestImmediate(&sinks, sinkIdx, 1);
+        }
+    }
+
+    uint32_t regIdx = pendingRegisters.Find(sink);
+    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
+        pendingRegisters.RemoveFast(regIdx);
+    }
+
+    UnlockSpinLock(lock);
 }
-}   // namespace ns_BGSProcedureRangeExecState_dtor
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_BSTEventSource_MovementMessageUpdateRequestImmediate_UnregisterSink

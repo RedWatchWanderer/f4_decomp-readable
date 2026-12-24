@@ -4,49 +4,49 @@
 
 // @f4 0x142a51be0
 namespace ns_init_fAllowedBlendLipMorphOutSpeedPerSecond {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fAllowedBlendLipMorphOutSpeedPerSecond();
-extern "C" uint8_t fAllowedBlendLipMorphOutSpeedPerSecond_2[];
+extern "C" uint8_t fAllowedBlendLipMorphOutSpeedPerSecond[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
 // src: reasoned name
 void RegisterGameSetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fAllowedBlendLipMorphOutSpeedPerSecond_2);
-    etMemContextS_2 = prev;
+    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fAllowedBlendLipMorphOutSpeedPerSecond);
+    etMemContextS = prev;
     atexit_atonexit(atexit_fAllowedBlendLipMorphOutSpeedPerSecond);
 }
 }   // namespace ns_init_fAllowedBlendLipMorphOutSpeedPerSecond
 
 // @f4 0x142a51c70
 namespace ns_init_fBlendInTimeAtStartOfLine {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fBlendInTimeAtStartOfLine();
-extern "C" uint8_t fBlendInTimeAtStartOfLine_2[];
+extern "C" uint8_t fBlendInTimeAtStartOfLine[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
 // src: reasoned name
 void RegisterGameSetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fBlendInTimeAtStartOfLine_2);
-    etMemContextS_2 = prev;
+    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fBlendInTimeAtStartOfLine);
+    etMemContextS = prev;
     atexit_atonexit(atexit_fBlendInTimeAtStartOfLine);
 }
 }   // namespace ns_init_fBlendInTimeAtStartOfLine
 
 // @f4 0x142a51ce0
 namespace ns_init_fBlendInTimeAtStartOfLineGenerated {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fBlendInTimeAtStartOfLineGenerated();
@@ -56,18 +56,18 @@ extern "C" void** SettingT_GameSettingCollection_pCollection;
 // Initializes and registers the static GameSetting entry.
 // src: reasoned name
 void RegisterGameSetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fBlendInTimeAtStartOfLineGenerated);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_fBlendInTimeAtStartOfLineGenerated);
 }
 }   // namespace ns_init_fBlendInTimeAtStartOfLineGenerated
 
 // @f4 0x142a51d50
 namespace ns_init_fBlendInTimeAtStartOfLineGeneratedLips {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
 {
@@ -77,7 +77,7 @@ public:
 };
 
 extern SettingCollection* SettingT_GameSettingCollection_pCollection;
-extern uint8_t fBlendInTimeAtStartOfLineGeneratedLips_2;
+extern uint8_t fBlendInTimeAtStartOfLineGeneratedLips;
 
 void SettingT_GameSettingCollection_InitCollection();
 void DestroyGameSetting_fBlendInTimeAtStartOfLineGeneratedLips();  // src: symbol name
@@ -86,18 +86,18 @@ int atexit_atonexit(void (*a_func)());
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
 int init_fBlendInTimeAtStartOfLineGeneratedLips()
 {
-	int32_t saved = etMemContextS_2;
-	etMemContextS_2 = 99;
+	int32_t saved = etMemContextS;
+	etMemContextS = 99;
 	SettingT_GameSettingCollection_InitCollection();
-	SettingT_GameSettingCollection_pCollection->Register(&fBlendInTimeAtStartOfLineGeneratedLips_2);
-	etMemContextS_2 = saved;
+	SettingT_GameSettingCollection_pCollection->Register(&fBlendInTimeAtStartOfLineGeneratedLips);
+	etMemContextS = saved;
 	return atexit_atonexit(DestroyGameSetting_fBlendInTimeAtStartOfLineGeneratedLips);
 }
 }   // namespace ns_init_fBlendInTimeAtStartOfLineGeneratedLips
 
 // @f4 0x142a51dc0
 namespace ns_init_fBlendOutTimeAtEndOfLine {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
 {
@@ -107,7 +107,7 @@ public:
 };
 
 extern SettingCollection* SettingT_GameSettingCollection_pCollection;
-extern uint8_t fBlendOutTimeAtEndOfLine_2;
+extern uint8_t fBlendOutTimeAtEndOfLine;
 
 void SettingT_GameSettingCollection_InitCollection();
 void DestroyGameSetting_fBlendOutTimeAtEndOfLine();  // src: symbol name
@@ -116,129 +116,129 @@ int atexit_atonexit(void (*a_func)());
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
 int init_fBlendOutTimeAtEndOfLine()
 {
-	int32_t saved = etMemContextS_2;
-	etMemContextS_2 = 99;
+	int32_t saved = etMemContextS;
+	etMemContextS = 99;
 	SettingT_GameSettingCollection_InitCollection();
-	SettingT_GameSettingCollection_pCollection->Register(&fBlendOutTimeAtEndOfLine_2);
-	etMemContextS_2 = saved;
+	SettingT_GameSettingCollection_pCollection->Register(&fBlendOutTimeAtEndOfLine);
+	etMemContextS = saved;
 	return atexit_atonexit(DestroyGameSetting_fBlendOutTimeAtEndOfLine);
 }
 }   // namespace ns_init_fBlendOutTimeAtEndOfLine
 
 // @f4 0x142a51e30
 namespace ns_init_fBlinkDelayMax {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fBlinkDelayMax();
-extern "C" uint8_t fBlinkDelayMax_2[];
+extern "C" uint8_t fBlinkDelayMax[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
 // src: reasoned name
 void RegisterGameSetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fBlinkDelayMax_2);
-    etMemContextS_2 = prev;
+    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fBlinkDelayMax);
+    etMemContextS = prev;
     atexit_atonexit(atexit_fBlinkDelayMax);
 }
 }   // namespace ns_init_fBlinkDelayMax
 
 // @f4 0x142a51ea0
 namespace ns_init_fBlinkDelayMin {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fBlinkDelayMin();
-extern "C" uint8_t fBlinkDelayMin_2[];
+extern "C" uint8_t fBlinkDelayMin[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
 // src: reasoned name
 void RegisterGameSetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fBlinkDelayMin_2);
-    etMemContextS_2 = prev;
+    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fBlinkDelayMin);
+    etMemContextS = prev;
     atexit_atonexit(atexit_fBlinkDelayMin);
 }
 }   // namespace ns_init_fBlinkDelayMin
 
 // @f4 0x142a51f10
 namespace ns_init_fBlinkDownTime {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fBlinkDownTime();
-extern "C" uint8_t fBlinkDownTime_2[];
+extern "C" uint8_t fBlinkDownTime[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
 // src: reasoned name
 void RegisterGameSetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fBlinkDownTime_2);
-    etMemContextS_2 = prev;
+    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fBlinkDownTime);
+    etMemContextS = prev;
     atexit_atonexit(atexit_fBlinkDownTime);
 }
 }   // namespace ns_init_fBlinkDownTime
 
 // @f4 0x142a51f80
 namespace ns_init_fBlinkUpTime {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fBlinkUpTime();
-extern "C" uint8_t fBlinkUpTime_2[];
+extern "C" uint8_t fBlinkUpTime[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
 // src: reasoned name
 void RegisterGameSetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fBlinkUpTime_2);
-    etMemContextS_2 = prev;
+    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fBlinkUpTime);
+    etMemContextS = prev;
     atexit_atonexit(atexit_fBlinkUpTime);
 }
 }   // namespace ns_init_fBlinkUpTime
 
 // @f4 0x142a51ff0
 namespace ns_init_fDefaultDialogueEmotionTransitionTime {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fDefaultDialogueEmotionTransitionTime();
-extern "C" uint8_t fDefaultDialogueEmotionTransitionTime_2[];
+extern "C" uint8_t fDefaultDialogueEmotionTransitionTime[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
 // src: reasoned name
 void RegisterGameSetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fDefaultDialogueEmotionTransitionTime_2);
-    etMemContextS_2 = prev;
+    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fDefaultDialogueEmotionTransitionTime);
+    etMemContextS = prev;
     atexit_atonexit(atexit_fDefaultDialogueEmotionTransitionTime);
 }
 }   // namespace ns_init_fDefaultDialogueEmotionTransitionTime
 
 // @f4 0x142a52060
 namespace ns_init_fDefaultEmotionTransitionTime {
-extern __declspec(thread) uint32_t etMemContextS_2;   // the thread's memory-context id
+extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory-context id
 
 // Sets the thread's memory context for its lifetime and restores the previous one.
 struct MemoryContextScope
 {
-	explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-	~MemoryContextScope() { etMemContextS_2 = saved; }
+	explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+	~MemoryContextScope() { etMemContextS = saved; }
 	uint32_t saved;
 };
 
@@ -251,18 +251,18 @@ public:
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;   // the singleton
-extern unsigned char fDefaultEmotionTransitionTime_2[];         // the setting object
+extern unsigned char fDefaultEmotionTransitionTime[];         // the setting object
 void SettingT_GameSettingCollection_InitCollection();                          // creates the singleton on first use
 void DestroyGameSetting_fDefaultEmotionTransitionTime();
 int atexit_atonexit(void (*function)());         // atexit
 
-// src: STRING "fDefaultEmotionTransitionTime" (the key of the setting at fDefaultEmotionTransitionTime_2)
+// src: STRING "fDefaultEmotionTransitionTime" (the key of the setting at fDefaultEmotionTransitionTime)
 void InitGameSetting_fDefaultEmotionTransitionTime()
 {
 	{
 		MemoryContextScope scope(0x63);
 		SettingT_GameSettingCollection_InitCollection();
-		SettingT_GameSettingCollection_pCollection->Add(fDefaultEmotionTransitionTime_2);
+		SettingT_GameSettingCollection_pCollection->Add(fDefaultEmotionTransitionTime);
 	}
 	atexit_atonexit(DestroyGameSetting_fDefaultEmotionTransitionTime);
 }
@@ -410,42 +410,42 @@ SettingT<GameSettingCollection> fEyeUpReleaseOnExtents("fEyeUpReleaseOnExtents",
 
 // @f4 0x142a52ca0
 namespace ns_init_fFGBlinkClosedValue {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fFGBlinkClosedValue();
-extern "C" uint8_t fFGBlinkClosedValue_2[];
+extern "C" uint8_t fFGBlinkClosedValue[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
 // src: reasoned name
 void RegisterGameSetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fFGBlinkClosedValue_2);
-    etMemContextS_2 = prev;
+    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fFGBlinkClosedValue);
+    etMemContextS = prev;
     atexit_atonexit(atexit_fFGBlinkClosedValue);
 }
 }   // namespace ns_init_fFGBlinkClosedValue
 
 // @f4 0x142a52d10
 namespace ns_init_fLidsFollowingEyesScale {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fLidsFollowingEyesScale();
-extern "C" uint8_t fLidsFollowingEyesScale_2[];
+extern "C" uint8_t fLidsFollowingEyesScale[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
 // src: reasoned name
 void RegisterGameSetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fLidsFollowingEyesScale_2);
-    etMemContextS_2 = prev;
+    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fLidsFollowingEyesScale);
+    etMemContextS = prev;
     atexit_atonexit(atexit_fLidsFollowingEyesScale);
 }
 }   // namespace ns_init_fLidsFollowingEyesScale
@@ -466,84 +466,84 @@ SettingT<GameSettingCollection> fMaxLeftRightEyeMovementPerSecondTexCoords("fMax
 
 // @f4 0x142a52ea0
 namespace ns_init_fMaxUpDownEyeMovementPerSecondTexCoords {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fMaxUpDownEyeMovementPerSecondTexCoords();
-extern "C" uint8_t fMaxUpDownEyeMovementPerSecondTexCoords_2[];
+extern "C" uint8_t fMaxUpDownEyeMovementPerSecondTexCoords[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
 // src: reasoned name
 void RegisterGameSetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fMaxUpDownEyeMovementPerSecondTexCoords_2);
-    etMemContextS_2 = prev;
+    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fMaxUpDownEyeMovementPerSecondTexCoords);
+    etMemContextS = prev;
     atexit_atonexit(atexit_fMaxUpDownEyeMovementPerSecondTexCoords);
 }
 }   // namespace ns_init_fMaxUpDownEyeMovementPerSecondTexCoords
 
 // @f4 0x142a52f50
 namespace ns_init_fSpeechDelay {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fSpeechDelay();
-extern "C" uint8_t fSpeechDelay_2[];
+extern "C" uint8_t fSpeechDelay[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
 // src: reasoned name
 void RegisterGameSetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fSpeechDelay_2);
-    etMemContextS_2 = prev;
+    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fSpeechDelay);
+    etMemContextS = prev;
     atexit_atonexit(atexit_fSpeechDelay);
 }
 }   // namespace ns_init_fSpeechDelay
 
 // @f4 0x142a52fc0
 namespace ns_init_fTimeBetweenHeadtrackSelectAndEyeMove {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fTimeBetweenHeadtrackSelectAndEyeMove();
-extern "C" uint8_t fTimeBetweenHeadtrackSelectAndEyeMove_2[];
+extern "C" uint8_t fTimeBetweenHeadtrackSelectAndEyeMove[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
 // src: reasoned name
 void RegisterGameSetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fTimeBetweenHeadtrackSelectAndEyeMove_2);
-    etMemContextS_2 = prev;
+    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fTimeBetweenHeadtrackSelectAndEyeMove);
+    etMemContextS = prev;
     atexit_atonexit(atexit_fTimeBetweenHeadtrackSelectAndEyeMove);
 }
 }   // namespace ns_init_fTimeBetweenHeadtrackSelectAndEyeMove
 
 // @f4 0x142a53030
 namespace ns_init_fVATSEmotionTransitionTime {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fVATSEmotionTransitionTime();
-extern "C" uint8_t fVATSEmotionTransitionTime_2[];
+extern "C" uint8_t fVATSEmotionTransitionTime[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
 // src: reasoned name
 void RegisterGameSetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fVATSEmotionTransitionTime_2);
-    etMemContextS_2 = prev;
+    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fVATSEmotionTransitionTime);
+    etMemContextS = prev;
     atexit_atonexit(atexit_fVATSEmotionTransitionTime);
 }
 }   // namespace ns_init_fVATSEmotionTransitionTime

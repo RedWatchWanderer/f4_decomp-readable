@@ -13,13 +13,13 @@
 
 // @f4 0x140597410
 namespace ns_BGSSceneAction_CreateAction {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ScopedMemoryContext {
-  explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) {
-    etMemContextS_2 = context;
+  explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) {
+    etMemContextS = context;
   }
-  ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+  ~ScopedMemoryContext() throw() { etMemContextS = saved; }
   uint32_t saved;
 };
 
@@ -249,12 +249,12 @@ struct OwnerWithTable
     void* table;
 };
 
-void* TESQuest_GetAlias_u_int(void* table, uint32_t index);
+void* TESQuest_GetAlias_uint(void* table, uint32_t index);
 
 void BGSSceneAction_InitItem(IndexedHandle* handle, OwnerWithTable* owner)
 {
     uint32_t index = handle->index;
-    void* entry = TESQuest_GetAlias_u_int(owner->table, index);
+    void* entry = TESQuest_GetAlias_uint(owner->table, index);
     uint32_t result = (entry != 0) ? index : 0xffffffff;
     handle->index = result;
 }
@@ -636,7 +636,7 @@ void BGSSceneAction::UpdateAction()
 }   // namespace ns_BGSSceneAction_UpdateAction
 
 // @f4 0x1405979a0
-namespace ns_lambda_38999ae0_operator_call {
+namespace ns_BGSSceneAction_lambda_38999ae0_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -649,17 +649,17 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int lambda_38999ae0_operator_call(void* self, Closable21e* target)
+int BGSSceneAction_lambda_38999ae0_operator_call(void* self, Closable21e* target)
 {
     if (target != NULL) {
         target->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_38999ae0_operator_call
+}   // namespace ns_BGSSceneAction_lambda_38999ae0_operator_call
 
 // @f4 0x1405979d0
-namespace ns_lambda_38999ae0_helper_func_cdecl {
+namespace ns_BGSSceneAction_lambda_38999ae0_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -672,53 +672,53 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_38999ae0_helper_func_cdecl(Closable221* self)
+int BGSSceneAction_lambda_38999ae0_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_38999ae0_helper_func_cdecl
+}   // namespace ns_BGSSceneAction_lambda_38999ae0_helper_func_cdecl
 
 // @f4 0x140597a10
-namespace ns_lambda_8aa6c39b_operator_call {
+namespace ns_BGSSceneAction_lambda_8aa6c39b_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_8aa6c39b_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSSceneAction_lambda_8aa6c39b_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_8aa6c39b_operator_call
+}   // namespace ns_BGSSceneAction_lambda_8aa6c39b_operator_call
 
 // @f4 0x140597a90
-namespace ns_lambda_c1d7e9cd_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSSceneAction_lambda_c1d7e9cd_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_c1d7e9cd_operator_call(const uint32_t& key, void* const& item)
+bool BGSSceneAction_lambda_c1d7e9cd_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_c1d7e9cd_operator_call
+}   // namespace ns_BGSSceneAction_lambda_c1d7e9cd_operator_call
 
 // @f4 0x140597b20
-namespace ns_lambda_45f1d5bf_operator_call {
+namespace ns_BGSSceneAction_lambda_45f1d5bf_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -738,24 +738,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_45f1d5bf_operator_call(void* unused, Record** recordSlot) {
+bool BGSSceneAction_lambda_45f1d5bf_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_45f1d5bf_operator_call
+}   // namespace ns_BGSSceneAction_lambda_45f1d5bf_operator_call
 
 // @f4 0x140597b70
-namespace ns_lambda_45f1d5bf_helper_func_cdecl {
+namespace ns_BGSSceneAction_lambda_45f1d5bf_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -763,52 +763,52 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_45f1d5bf_helper_func_cdecl(ManagedObject* const& object)
+bool BGSSceneAction_lambda_45f1d5bf_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_45f1d5bf_helper_func_cdecl
+}   // namespace ns_BGSSceneAction_lambda_45f1d5bf_helper_func_cdecl
 
 // @f4 0x140597bf0
-namespace ns_lambda_933c79b9_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSSceneAction_lambda_933c79b9_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_933c79b9_operator_call(void*, void* entry)
+bool BGSSceneAction_lambda_933c79b9_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_933c79b9_operator_call
+}   // namespace ns_BGSSceneAction_lambda_933c79b9_operator_call
 
 // @f4 0x140597c10
-namespace ns_lambda_933c79b9_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSSceneAction_lambda_933c79b9_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_933c79b9_helper_func_cdecl(void* const& item)
+bool BGSSceneAction_lambda_933c79b9_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_933c79b9_helper_func_cdecl
+}   // namespace ns_BGSSceneAction_lambda_933c79b9_helper_func_cdecl
 
 // @f4 0x140597c40
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneAction {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionDialogue {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -857,7 +857,7 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneAction
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionDialogue
 
 // @f4 0x140597d10
 namespace ns_BGSSceneActionDialogue_ctor {
@@ -953,7 +953,7 @@ extern uint8_t* imp_memcpy_s;
 uint32_t BSInputEnableLayer_DecRef(uint8_t*);
 void MemoryManager_Deallocate(uint8_t*, uint8_t*, bool);
 void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint8_t*, uint64_t, uint32_t);
+void BSCRC32_GenerateCRC_uint64(uint8_t*, uint64_t, uint32_t);
 void BSTArrayBase_dtor(uint8_t*);
 void BSTArrayHeapAllocator_Deallocate(uint8_t*);
 void BSTArrayHeapAllocator_dtor(uint8_t*);
@@ -980,7 +980,7 @@ void BGSSceneActionDialogue_dtor(uint8_t* a0)
     uint64_t t8;
     uint32_t r9;
     *(uint64_t*)(a0) = (uint64_t)BGSSceneActionDialogue_vftable;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int((uint8_t*)&h8, (uint64_t)a0, 0);
+    BSCRC32_GenerateCRC_uint64((uint8_t*)&h8, (uint64_t)a0, 0);
     t0 = BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_pTable;
     if ((t0 != (uint64_t)0)) {
         t1 = BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_uiSize;
@@ -1071,7 +1071,7 @@ extern "C" void* BGSSceneAction_vftable[];
 extern "C" void BSTArrayBase_dtor(void* p);
 extern "C" void BSTArrayHeapAllocator_dtor(void* p);
 
-struct _140597fc0_Arr {
+struct Arr {
     BSTArrayHeapAllocator alloc;
     BSTArrayBase base;
     uint32_t pad14;
@@ -1084,17 +1084,17 @@ struct _140597fc0_Arr {
     }
 };
 
-struct _140597fc0_ExtraObj {
+struct ExtraObj {
     void* vtbl;
     uint64_t pad08[12];
-    _140597fc0_Arr arr;
+    Arr arr;
 
     // Releases array storage and restores the base vtable.
     // src: reasoned name
-    ~_140597fc0_ExtraObj();
+    ~ExtraObj();
 };
 
-_140597fc0_ExtraObj::~_140597fc0_ExtraObj() {
+ExtraObj::~ExtraObj() {
     arr.Clear();
     BSTArrayBase_dtor(&arr.base);
     BSTArrayHeapAllocator_dtor(&arr.alloc);
@@ -1140,7 +1140,7 @@ _140598010_ExtraObj::~_140598010_ExtraObj() {
 }   // namespace ns_BGSSceneActionPackage_dtor
 
 // @f4 0x140598080
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSceneAction {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSceneActionDialogue {
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1155,10 +1155,10 @@ struct LinkedObject
     void* owner;
     void* link;
 
-    LinkedObject* BSTScatterTableEntry_scalar_deleting_dtor_BGSSceneAction(uint32_t deleteFlags);
+    LinkedObject* BSTScatterTableEntry_scalar_deleting_dtor_BGSSceneActionDialogue(uint32_t deleteFlags);
 };
 
-LinkedObject* LinkedObject::BSTScatterTableEntry_scalar_deleting_dtor_BGSSceneAction(uint32_t deleteFlags)
+LinkedObject* LinkedObject::BSTScatterTableEntry_scalar_deleting_dtor_BGSSceneActionDialogue(uint32_t deleteFlags)
 {
     link = 0;
     if (deleteFlags & 1)
@@ -1169,7 +1169,7 @@ LinkedObject* LinkedObject::BSTScatterTableEntry_scalar_deleting_dtor_BGSSceneAc
     }
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSceneAction
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSceneActionDialogue
 
 // @f4 0x1405980d0
 namespace ns_BGSSceneActionDialogue_scalar_deleting_dtor {
@@ -1329,29 +1329,29 @@ struct UnkOwner_1405982d0
     UnkTable_1405982d0 table;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneAction(UnkTable_1405982d0* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionDialogue(UnkTable_1405982d0* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
 void BSTHashMapBase_Remove_BGSSceneActionDialogue(UnkOwner_1405982d0* owner, uint64_t* key)
 {
     UnkTable_1405982d0* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneAction(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionDialogue(table, table->unk20, hash, key, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_BGSSceneActionDialogue
 
 // @f4 0x140598320
-namespace ns_BSTScatterTableKernel_Remove_BGSSceneAction {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneAction(void* self, void* a, void* b, void* c, void* scratch);
+namespace ns_BSTScatterTableKernel_Remove_BGSSceneActionDialogue {
+uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionDialogue(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_BGSSceneAction(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_BGSSceneActionDialogue(void* self, void* a, void* b, void* c)
 {
     uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneAction(self, a, b, c, scratch);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionDialogue(self, a, b, c, scratch);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_BGSSceneAction
+}   // namespace ns_BSTScatterTableKernel_Remove_BGSSceneActionDialogue
 
 // @f4 0x140598340
 namespace ns_BSTScatterTableBase_RemoveImpl_BGSSceneActionDialogue {
@@ -1364,63 +1364,63 @@ struct HashMap_140598340
 	void* entries;   // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneAction(HashMap_140598340* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionDialogue(HashMap_140598340* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
 bool BSTScatterTableBase_RemoveImpl_BGSSceneActionDialogue(HashMap_140598340* a_map, void** a_key)
 {
 	uint32_t hash;
 	bool result;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneAction(a_map, a_map->entries, hash, a_key, &result);
+	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
+	return BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionDialogue(a_map, a_map->entries, hash, a_key, &result);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSSceneActionDialogue
 
 // @f4 0x1429d4eb0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAction {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAction;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAction(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAction);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAction
 
 // @f4 0x1429d4ec0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneAction {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneAction;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneAction(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneAction);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneAction
 
 // @f4 0x1429d4ed0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneAction {
 extern unsigned char EmptyIdentifierSC_BGSSceneAction[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneAction()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSSceneAction, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSSceneAction, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneAction
 
 // @f4 0x142b6de40
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAction {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAction()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAction
 
 // @f4 0x142b6de50
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneAction {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneAction()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneAction

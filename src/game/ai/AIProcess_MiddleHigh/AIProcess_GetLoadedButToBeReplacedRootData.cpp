@@ -170,9 +170,9 @@ struct MiddleHighProcessData
 void BSTArray_ForEach_lambda_13756b5e(BSTArray<SubgraphIdentifier, BSTSmallArrayHeapAllocator<16> >* apIdentifiers, const void* apCollector);
 void BSTArray_ForEach_lambda_78bb82ff(BSTArray<SubgraphIdentifier, BSTSmallArrayHeapAllocator<16> >* apIdentifiers, const void* apCollector);
 void* BSTObjectArena_BGSBehaviorRootData_BSTObjectArenaScrapAlloc_32_Reserve(BSTObjectArena<BGSBehaviorRootData, BSTObjectArenaScrapAlloc, 32>* apRoots);
-void BGSBehaviorRootData_ctor_BSFixedString_BSFixedString_SubgraphIdentifier_bool(BGSBehaviorRootData* apRoot, const BSFixedString* apIdleManagerRootToUse, const BSFixedString* apBehaviorRootFilename,
+void BGSBehaviorRootData_ctor_BSFixedString(BGSBehaviorRootData* apRoot, const BSFixedString* apIdleManagerRootToUse, const BSFixedString* apBehaviorRootFilename,
                    const SubgraphIdentifier* apIdentifier, bool abFirstPerson);
-void BSFixedString_ctor_BSFixedString(BSFixedString* apName, const BSFixedString* apSource);
+void BSFixedString_ctor_2(BSFixedString* apName, const BSFixedString* apSource);
 namespace BehaviorNameRemappingSingleton
 {
 bool GetRemappedBehaviorName(BSFixedString& arName);  // src: PC_PDB_2019 0x14002af10
@@ -219,14 +219,14 @@ bool AIProcess_GetLoadedButToBeReplacedRootData(const AIProcess* apProcess, BSTO
             const size_t rootOffset = i * sizeof(SubGraphIdleRootData);
             const auto& idleRoot = GetIdleRoot(idleRoots, rootOffset);
             BSFixedString idleRootName;
-            BSFixedString_ctor_BSFixedString(&idleRootName, &idleRoot.IdleRootName);
+            BSFixedString_ctor_2(&idleRootName, &idleRoot.IdleRootName);
             BehaviorNameRemappingSingleton::GetRemappedBehaviorName(idleRootName);
 
             const auto& rootData = GetIdleRoot(apProcess->pMiddleHigh->SubGraphIdleManagerRootA.data, rootOffset);
             const bool bFirstPerson = rootData.bForFirstPerson;
             BGSBehaviorRootData* pBehaviorRootData = static_cast<BGSBehaviorRootData*>(BSTObjectArena_BGSBehaviorRootData_BSTObjectArenaScrapAlloc_32_Reserve(&arBehaviorRootA));
             if (pBehaviorRootData != nullptr)
-                BGSBehaviorRootData_ctor_BSFixedString_BSFixedString_SubgraphIdentifier_bool(pBehaviorRootData, &idleRootName, &rootData.IdleRootName, &rootData.SubGraphID,
+                BGSBehaviorRootData_ctor_BSFixedString(pBehaviorRootData, &idleRootName, &rootData.IdleRootName, &rootData.SubGraphID,
                               bFirstPerson);
 
             bLoadedButToBeReplaced = true;

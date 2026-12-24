@@ -192,7 +192,7 @@ struct ShapeTypeFunctions
 // src: reasoned name (the functions of every shape type)
 extern CombatMathUtilities::ShapeTypeFunctions* CombatMathUtilities_pShapeDataArray;
 // src: reasoned name (the centre of a shape without a type)
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 
 namespace CombatMathUtilities
 {
@@ -210,7 +210,7 @@ public:
         if (eType < 0xff)
             CombatMathUtilities_pShapeDataArray[eType].pGetCenter(this, &arCenter);
         else
-            arCenter = NiPoint3_ZERO_2;
+            arCenter = NiPoint3_ZERO;
         return IsValid();
     }
 

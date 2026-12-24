@@ -57,7 +57,7 @@ public:
     bool bClearingData;  // +0x100d
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // Scatter-table entry: key, value and the chain link.
 template <class K, class V>
@@ -159,13 +159,13 @@ BGSLocAlias::~BGSLocAlias()
 {
     delete pConditions;
     BGSBaseAlias_AllForceIntoMap.Remove(this);
-    if (!BSTSingletonSDMBase_pinstanceS_17->bClearingData)
+    if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData)
         RemoveFromLinkedExternalMap();
 }
 }   // namespace ns_BGSLocAlias_dtor
 
 // @f4 0x14056b7c0
-namespace ns_BGSBaseAlias_ctor_TESQuest_u_int {
+namespace ns_BGSBaseAlias_ctor_TESQuest_uint {
 // Constructor of a small object: vtable, a BSFixedString name at +0x08, then owner, id, flags and state.
 
 class BSFixedString {
@@ -188,9 +188,9 @@ public:
     }
 };
 
-BGSBaseAlias* BGSBaseAlias_ctor_TESQuest_u_int(BGSBaseAlias* self, void* o, int i)
+BGSBaseAlias* BGSBaseAlias_ctor_TESQuest(BGSBaseAlias* self, void* o, int i)
 {
     __assume(self != 0);
     return new (self) BGSBaseAlias(o, i);
 }
-}   // namespace ns_BGSBaseAlias_ctor_TESQuest_u_int
+}   // namespace ns_BGSBaseAlias_ctor_TESQuest_uint

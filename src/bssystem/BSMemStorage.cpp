@@ -763,7 +763,7 @@ ZEXTERN const char   * ZEXPORT zError           (int);
 ZEXTERN int            ZEXPORT inflateSyncPoint (z_streamp);
 ZEXTERN const z_crc_t FAR * ZEXPORT get_crc_table    (void);
 ZEXTERN int            ZEXPORT inflateUndermine (z_streamp, int);
-ZEXTERN int            ZEXPORT inflateResetKeep_2 (z_streamp);
+ZEXTERN int            ZEXPORT inflateResetKeep (z_streamp);
 ZEXTERN int            ZEXPORT deflateResetKeep (z_streamp);
 #if defined(_WIN32) && !defined(Z_SOLO)
 ZEXTERN gzFile         ZEXPORT gzopen_w (const wchar_t *path,
@@ -2038,7 +2038,7 @@ ZEXTERN const char   * ZEXPORT zError           (int);
 ZEXTERN int            ZEXPORT inflateSyncPoint (z_streamp);
 ZEXTERN const z_crc_t FAR * ZEXPORT get_crc_table    (void);
 ZEXTERN int            ZEXPORT inflateUndermine (z_streamp, int);
-ZEXTERN int            ZEXPORT inflateResetKeep_2 (z_streamp);
+ZEXTERN int            ZEXPORT inflateResetKeep (z_streamp);
 ZEXTERN int            ZEXPORT deflateResetKeep (z_streamp);
 #if defined(_WIN32) && !defined(Z_SOLO)
 ZEXTERN gzFile         ZEXPORT gzopen_w (const wchar_t *path,
@@ -3376,7 +3376,7 @@ ZEXTERN const char   * ZEXPORT zError           (int);
 ZEXTERN int            ZEXPORT inflateSyncPoint (z_streamp);
 ZEXTERN const z_crc_t FAR * ZEXPORT get_crc_table    (void);
 ZEXTERN int            ZEXPORT inflateUndermine (z_streamp, int);
-ZEXTERN int            ZEXPORT inflateResetKeep_2 (z_streamp);
+ZEXTERN int            ZEXPORT inflateResetKeep (z_streamp);
 ZEXTERN int            ZEXPORT deflateResetKeep (z_streamp);
 #if defined(_WIN32) && !defined(Z_SOLO)
 ZEXTERN gzFile         ZEXPORT gzopen_w (const wchar_t *path,
@@ -3985,7 +3985,7 @@ int32_t inflatePrime_2(BitSink* sink, int32_t bitCount, uint32_t value)
 
 // @f4 0x141b588f0
 namespace ns_inflateReset {
-int inflateResetKeep_2(void* owner, int zero);
+int inflateResetKeep(void* owner, int zero);
 
 // src: PC_PDB_2019 0x141b588f0
 int inflateReset_2(void* self)
@@ -3997,7 +3997,7 @@ int inflateReset_2(void* self)
         {
             *(void**)((char*)target + 0x2c) = 0;
             *(int*)((char*)target + 0x34) = 0;
-            return inflateResetKeep_2(self, 0);
+            return inflateResetKeep(self, 0);
         }
     }
     return -2;
@@ -4763,7 +4763,7 @@ ZEXTERN const char   * ZEXPORT zError           (int);
 ZEXTERN int            ZEXPORT inflateSyncPoint (z_streamp);
 ZEXTERN const z_crc_t FAR * ZEXPORT get_crc_table    (void);
 ZEXTERN int            ZEXPORT inflateUndermine (z_streamp, int);
-ZEXTERN int            ZEXPORT inflateResetKeep_2 (z_streamp);
+ZEXTERN int            ZEXPORT inflateResetKeep (z_streamp);
 ZEXTERN int            ZEXPORT deflateResetKeep (z_streamp);
 #if defined(_WIN32) && !defined(Z_SOLO)
 ZEXTERN gzFile         ZEXPORT gzopen_w (const wchar_t *path,
@@ -5065,7 +5065,7 @@ inline int inflateReset(z_streamp strm)
     state->wsize = 0;
     state->whave = 0;
     state->wnext = 0;
-    return inflateResetKeep_2(strm);
+    return inflateResetKeep(strm);
 }
 
 int ZEXPORT inflateReset2(z_streamp strm, int windowBits)
@@ -5388,7 +5388,7 @@ struct Object2
 };
 
 
-int inflateResetKeep_2(Object* apArg1)
+int inflateResetKeep(Object* apArg1)
 {
     if (apArg1 != 0)
     {
@@ -6179,7 +6179,7 @@ ZEXTERN const char   * ZEXPORT zError           (int);
 ZEXTERN int            ZEXPORT inflateSyncPoint (z_streamp);
 ZEXTERN const z_crc_t FAR * ZEXPORT get_crc_table    (void);
 ZEXTERN int            ZEXPORT inflateUndermine (z_streamp, int);
-ZEXTERN int            ZEXPORT inflateResetKeep_2 (z_streamp);
+ZEXTERN int            ZEXPORT inflateResetKeep (z_streamp);
 ZEXTERN int            ZEXPORT deflateResetKeep (z_streamp);
 #if defined(_WIN32) && !defined(Z_SOLO)
 ZEXTERN gzFile         ZEXPORT gzopen_w (const wchar_t *path,
@@ -7448,7 +7448,7 @@ ZEXTERN const char   * ZEXPORT zError           (int);
 ZEXTERN int            ZEXPORT inflateSyncPoint (z_streamp);
 ZEXTERN const z_crc_t FAR * ZEXPORT get_crc_table    (void);
 ZEXTERN int            ZEXPORT inflateUndermine (z_streamp, int);
-ZEXTERN int            ZEXPORT inflateResetKeep_2 (z_streamp);
+ZEXTERN int            ZEXPORT inflateResetKeep (z_streamp);
 ZEXTERN int            ZEXPORT deflateResetKeep (z_streamp);
 #if defined(_WIN32) && !defined(Z_SOLO)
 ZEXTERN gzFile         ZEXPORT gzopen_w (const wchar_t *path,
@@ -7750,7 +7750,7 @@ inline int inflateReset(z_streamp strm)
     state->wsize = 0;
     state->whave = 0;
     state->wnext = 0;
-    return inflateResetKeep_2(strm);
+    return inflateResetKeep(strm);
 }
 
 inline void fixedtables(struct inflate_state FAR *state)
@@ -8974,7 +8974,7 @@ ZEXTERN const char   * ZEXPORT zError           (int);
 ZEXTERN int            ZEXPORT inflateSyncPoint (z_streamp);
 ZEXTERN const z_crc_t FAR * ZEXPORT get_crc_table    (void);
 ZEXTERN int            ZEXPORT inflateUndermine (z_streamp, int);
-ZEXTERN int            ZEXPORT inflateResetKeep_2 (z_streamp);
+ZEXTERN int            ZEXPORT inflateResetKeep (z_streamp);
 ZEXTERN int            ZEXPORT deflateResetKeep (z_streamp);
 #if defined(_WIN32) && !defined(Z_SOLO)
 ZEXTERN gzFile         ZEXPORT gzopen_w (const wchar_t *path,
@@ -10227,7 +10227,7 @@ ZEXTERN const char   * ZEXPORT zError           (int);
 ZEXTERN int            ZEXPORT inflateSyncPoint (z_streamp);
 ZEXTERN const z_crc_t FAR * ZEXPORT get_crc_table    (void);
 ZEXTERN int            ZEXPORT inflateUndermine (z_streamp, int);
-ZEXTERN int            ZEXPORT inflateResetKeep_2 (z_streamp);
+ZEXTERN int            ZEXPORT inflateResetKeep (z_streamp);
 ZEXTERN int            ZEXPORT deflateResetKeep (z_streamp);
 #if defined(_WIN32) && !defined(Z_SOLO)
 ZEXTERN gzFile         ZEXPORT gzopen_w (const wchar_t *path,

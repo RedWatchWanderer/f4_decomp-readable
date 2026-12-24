@@ -93,13 +93,13 @@ extern void* hkcdDynamicAabbTreeTypeInfo_m_finishLoadedObjectFunction;
 extern void* hkcdDynamicAabbTreeTypeInfo_m_cleanupLoadedObjectFunction;
 extern void* hkcdDynamicAabbTreeTypeInfo_m_vtable;
 extern unsigned __int64 hkcdDynamicAabbTreeTypeInfo_m_size;
-void* getVtablehkcdDynamicAabbTree_hkcdDynamicAabbTreeReflection();
+void* getVtablehkcdDynamicAabbTree();
 void finishLoadedObjecthkcdDynamicAabbTree(void* apObject);
 void cleanupLoadedObjecthkcdDynamicAabbTree(void* apObject);
 
 void init_hkcdDynamicAabbTreeTypeInfo()
 {
-	void* pType = getVtablehkcdDynamicAabbTree_hkcdDynamicAabbTreeReflection();
+	void* pType = getVtablehkcdDynamicAabbTree();
 	hkcdDynamicAabbTreeTypeInfo = "hkcdDynamicAabbTree";
 	hkcdDynamicAabbTreeTypeInfo_m_scopedName = "!hkcdDynamicAabbTree";
 	hkcdDynamicAabbTreeTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkcdDynamicAabbTree;

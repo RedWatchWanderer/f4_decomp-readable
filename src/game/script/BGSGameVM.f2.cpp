@@ -38,9 +38,9 @@ extern "C" float BSPrecisionTimer_fFrequencyMS;
 extern "C" float BSPrecisionTimer_fFrequencyMSRecip;
 extern "C" float real_3dcccccd;
 
-extern "C" void* BSTSingletonSDMBase_pinstanceS_88;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_87;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_86;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_TimerEventHandler;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
 
 extern "C" void GameScript_TimerEventHandler_Update(void* mgr, uint32_t& out);
 extern "C" void GameScript_LOSEventHandler_Update(void* mgr, uint32_t& out);
@@ -93,9 +93,9 @@ void GameVM::Update(float dt) {
         uint32_t c0 = 0;
         uint32_t c1 = 0;
         uint32_t c2 = 0;
-        GameScript_TimerEventHandler_Update(BSTSingletonSDMBase_pinstanceS_88, c0);
-        GameScript_LOSEventHandler_Update(BSTSingletonSDMBase_pinstanceS_87, c1);
-        GameScript_DistanceEventHandler_Update(BSTSingletonSDMBase_pinstanceS_86, c2);
+        GameScript_TimerEventHandler_Update(BSTSingletonSDMBase_pinstanceS_TimerEventHandler, c0);
+        GameScript_LOSEventHandler_Update(BSTSingletonSDMBase_pinstanceS_LOSEventHandler, c1);
+        GameScript_DistanceEventHandler_Update(BSTSingletonSDMBase_pinstanceS_DistanceEventHandler, c2);
         uint32_t e = kLoggerCount_ec;
         uint32_t d;
         {

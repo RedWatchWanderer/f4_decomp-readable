@@ -3,10 +3,10 @@
 #include <intrin.h>
 
 // @f4 0x1413f1890
-namespace ns_BSScript_NativeFunction2_ctor_BGSTESImageSpaceModifierBindings {
+namespace ns_BSScript_NativeFunction2_ctor_TESImageSpaceModifier {
 
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 struct ScriptStateScope
 {
@@ -14,10 +14,10 @@ struct ScriptStateScope
 
 	ScriptStateScope()
 	{
-		m_savedState = etMemContextS_2;
-		etMemContextS_2 = 0x12;
+		m_savedState = etMemContextS;
+		etMemContextS = 0x12;
 	}
-	void Restore() { etMemContextS_2 = m_savedState; }
+	void Restore() { etMemContextS = m_savedState; }
 };
 
 // A script value type: the raw type code in the low dword of one pointer-sized word.
@@ -39,7 +39,7 @@ struct ScriptTypeInfo
 
 };
 
-ScriptTypeInfo BSScript_TypeInfo_ctor_BSScriptTypeInfo(void* a_objectType, bool a_isArray);
+ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
 
 // Reference-counted script object type information.
 struct ScriptObjectTypeInfo
@@ -99,10 +99,10 @@ struct ScriptNativeFunctionBase
 	bool m_isStatic;
 	void* m_docString;
 
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
+	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
 };
 
-extern const void* BSScript_NativeFunction2_vftable_14;
+extern const void* BSScript_NativeFunction2_vftable_TESImageSpaceModifier;
 
 static ScriptTypeInfo RawParameterType(int a_rawType, bool a_isArray)
 {
@@ -112,7 +112,7 @@ static ScriptTypeInfo RawParameterType(int a_rawType, bool a_isArray)
 static ScriptTypeInfo ObjectParameterType(ScriptVirtualMachine* a_vm, unsigned int a_formType)
 {
 	ScriptObjectTypePtr objectType;
-	return a_vm->GetScriptObjectType(a_formType, objectType) ? BSScript_TypeInfo_ctor_BSScriptTypeInfo(&objectType, false) : ScriptTypeInfo(1);
+	return a_vm->GetScriptObjectType(a_formType, objectType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&objectType, false) : ScriptTypeInfo(1);
 }
 
 // A native function of two parameters on an image-space modifier returning nothing.
@@ -120,14 +120,14 @@ struct ScriptNativeFunction2 : ScriptNativeFunctionBase
 {
 	void* m_callback;
 
-	ScriptNativeFunction2* BSScript_NativeFunction2_ctor_BGSTESImageSpaceModifierBindings(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
+	ScriptNativeFunction2* BSScript_NativeFunction2_ctor_TESImageSpaceModifier(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction2* ScriptNativeFunction2::BSScript_NativeFunction2_ctor_BGSTESImageSpaceModifierBindings(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm)
+ScriptNativeFunction2* ScriptNativeFunction2::BSScript_NativeFunction2_ctor_TESImageSpaceModifier(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(a_name, a_objectName, false, 2);
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 2);
 	m_callback = a_callback;
-	m_vtable = &BSScript_NativeFunction2_vftable_14;
+	m_vtable = &BSScript_NativeFunction2_vftable_TESImageSpaceModifier;
 	ScriptStateScope stateScope;
 	m_returnType = RawParameterType(0, false);
 	m_parameters[0].m_type = ObjectParameterType(*a_vm, 0x5d);
@@ -135,4 +135,4 @@ ScriptNativeFunction2* ScriptNativeFunction2::BSScript_NativeFunction2_ctor_BGST
 	stateScope.Restore();
 	return this;
 }
-}   // namespace ns_BSScript_NativeFunction2_ctor_BGSTESImageSpaceModifierBindings
+}   // namespace ns_BSScript_NativeFunction2_ctor_TESImageSpaceModifier

@@ -112,7 +112,7 @@ bool JoinAnimationPaths(
 }   // namespace ns_BSSubBehaviorUtils_JoinAnimationPaths
 
 // @f4 0x1414afe30
-namespace ns_BSSubBehaviorUtils_CreateID_char_SubgraphIdentifier {
+namespace ns_BSSubBehaviorUtils_CreateID {
 struct ScrapBuffer {
     __forceinline ScrapBuffer() {
         BSTObjectArenaScrapAllocBase_ctor();
@@ -141,20 +141,20 @@ struct QueryContext {
 };
 
 struct QuerySource {
-    bool BSSubBehaviorUtils_CreateID_BSSubBehaviorUtils(QueryContext* context, void* filter);
-    bool BSSubBehaviorUtils_CreateID_char_SubgraphIdentifier(void* filter);
+    bool BSSubBehaviorUtils_CreateID_BSTObjectArena(QueryContext* context, void* filter);
+    bool BSSubBehaviorUtils_CreateID(void* filter);
 };
 
 // Runs the query with a fresh context.
-bool QuerySource::BSSubBehaviorUtils_CreateID_char_SubgraphIdentifier(void* filter) {
+bool QuerySource::BSSubBehaviorUtils_CreateID(void* filter) {
     QueryContext context;
-    bool result = BSSubBehaviorUtils_CreateID_BSSubBehaviorUtils(&context, filter);
+    bool result = BSSubBehaviorUtils_CreateID_BSTObjectArena(&context, filter);
     return result;
 }
-}   // namespace ns_BSSubBehaviorUtils_CreateID_char_SubgraphIdentifier
+}   // namespace ns_BSSubBehaviorUtils_CreateID
 
 // @f4 0x1414afeb0
-namespace ns_BSSubBehaviorUtils_CreateID_BSSubBehaviorUtils {
+namespace ns_BSSubBehaviorUtils_CreateID_BSTObjectArena {
 class FixedLengthMemoryManagementPol {};
 
 template <class CharT, int Size, class AllocPolicy>
@@ -251,4 +251,4 @@ namespace BSSubBehaviorUtils {
         return arIdentifier.ulIdentifier != 0;
     }
 }
-}   // namespace ns_BSSubBehaviorUtils_CreateID_BSSubBehaviorUtils
+}   // namespace ns_BSSubBehaviorUtils_CreateID_BSTObjectArena

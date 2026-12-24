@@ -9,7 +9,7 @@
 #include <type_traits>
 
 // @f4 0x1425389f0
-namespace ns_MovementMessageJump_ctor_void {
+namespace ns_MovementMessageJump_ctor {
 // src: RTTI (MovementMessage subclasses; the word at +08 is a reference count)
 struct BSIntrusiveRefCounted
 {
@@ -45,7 +45,7 @@ public:
 MovementMessageJump::MovementMessageJump() : height(0)
 {
 }
-}   // namespace ns_MovementMessageJump_ctor_void
+}   // namespace ns_MovementMessageJump_ctor
 
 // @f4 0x142538a20
 namespace ns_MovementMessageJump_ctor_float {
@@ -87,7 +87,7 @@ MovementMessageJump::MovementMessageJump(float height) : height(height)
 }   // namespace ns_MovementMessageJump_ctor_float
 
 // @f4 0x142538a50
-namespace ns_MovementMessageJump_ctor_float_bool {
+namespace ns_MovementMessageJump_ctor_bool {
 // src: RTTI. MovementMessageJump is a MovementMessage with an IPathFollowerAction
 // base; the constructor stores the movement message vftables and the jump's float
 // and byte parameters. The plain-data Base sets the shared field8 first; the
@@ -138,7 +138,7 @@ MovementMessageJump::MovementMessageJump(float jumpHeight, unsigned char flags)
     this->jumpHeight = jumpHeight;
     this->flags = flags;
 }
-}   // namespace ns_MovementMessageJump_ctor_float_bool
+}   // namespace ns_MovementMessageJump_ctor_bool
 
 // @f4 0x142538a80
 namespace ns_MovementMessageJump_dtor {
@@ -148,15 +148,15 @@ struct Object
 	char pad08[0x8];
 	void** pVtable10;
 };
-extern void* MovementMessageJump_vftable[];
-extern void* MovementMessageJump_vftable_2[];
+extern void* MovementMessageJump_vftable_MovementMessage[];
+extern void* MovementMessageJump_vftable_IPathFollowerAction[];
 void IPathFollowerAction_dtor(void* apThis);
 void MovementMessage_dtor(Object* apThis);
 
 void MovementMessageJump_dtor(Object* apThis)
 {
-	apThis->pVtable = MovementMessageJump_vftable;
-	apThis->pVtable10 = MovementMessageJump_vftable_2;
+	apThis->pVtable = MovementMessageJump_vftable_MovementMessage;
+	apThis->pVtable10 = MovementMessageJump_vftable_IPathFollowerAction;
 	IPathFollowerAction_dtor(&apThis->pVtable10);
 	MovementMessage_dtor(apThis);
 }
@@ -167,7 +167,7 @@ namespace ns_MovementMessageJump_GetType {
 extern uint32_t icrc_MovementMessageJump;
 extern uint32_t S4_MovementMessageJump;
 
-uint32_t BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uint32_t* id, const char* name, uint32_t flags, void* context);
+uint32_t BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, uint32_t flags, void* context);
 
 uint32_t MovementMessageJump_GetType()
 {
@@ -175,7 +175,7 @@ uint32_t MovementMessageJump_GetType()
     if ((initializationFlags & 1) == 0)
     {
         S4_MovementMessageJump = initializationFlags | 1;
-        icrc_MovementMessageJump = BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_MovementMessageJump, "MovementMessageJump", 0, 0);
+        icrc_MovementMessageJump = BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageJump, "MovementMessageJump", 0, 0);
         return icrc_MovementMessageJump;
     }
     return icrc_MovementMessageJump;
@@ -187,13 +187,13 @@ namespace ns_MovementMessageJump_GetClassType {
 extern uint32_t icrc_MovementMessageJump;
 extern uint32_t S4_MovementMessageJump;
 
-uint32_t BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+uint32_t BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 uint32_t MovementMessageJump_GetClassType()
 {
     if ((S4_MovementMessageJump & 1) == 0) {
         S4_MovementMessageJump |= 1;
-        icrc_MovementMessageJump = BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_MovementMessageJump, "MovementMessageJump", 0, 0);
+        icrc_MovementMessageJump = BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageJump, "MovementMessageJump", 0, 0);
     }
     return icrc_MovementMessageJump;
 }
@@ -202,7 +202,7 @@ uint32_t MovementMessageJump_GetClassType()
 // @f4 0x142538b60
 namespace ns_MovementMessageJump_Write {
 // Virtual interface so Slot1 sits at vtable+8 and Slot10 at +0x50 (Q5 flagged).
-class V142538b60 {
+class LocalV {
 public:
     virtual void Slot0();
     virtual void Slot1(float);
@@ -226,10 +226,10 @@ public:
     float f18;
     uint8_t f1c;
 
-    void MovementMessageJump_Write(V142538b60* p2);
+    void MovementMessageJump_Write(LocalV* p2);
 };
 
-void Cls::MovementMessageJump_Write(V142538b60* p2)
+void Cls::MovementMessageJump_Write(LocalV* p2)
 {
     p2->Slot1(f18);
     p2->Slot10((uint32_t)f1c);
@@ -342,20 +342,20 @@ struct Creator
     const void* vftable;     // +0
 };
 
-extern const unsigned char AutoRegisterFactory_vftable_580[];  // AutoRegisterFactory vftable  // src: PDB 1.10.155
-extern const unsigned char AutoRegisterCreator_vftable_256[];  // AutoRegisterCreator vftable  // src: PDB 1.10.155
+extern const unsigned char AutoRegisterFactory_vftable_MovementMessageJump[];  // AutoRegisterFactory vftable  // src: PDB 1.10.155
+extern const unsigned char AutoRegisterCreator_vftable_MovementMessageJump[];  // AutoRegisterCreator vftable  // src: PDB 1.10.155
 
-extern "C" FactoryManager* BSTSingletonImplicit_QInstance_MovementControllerNPC();  // QInstance  // src: PDB 1.10.155
-extern "C" void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(void* table, unsigned int* id, Creator** outCreator);  // SetAtImpl  // src: PDB 1.10.155
+extern "C" FactoryManager* BSTSingletonImplicit_QInstance_MovementMessage();  // QInstance  // src: PDB 1.10.155
+extern "C" void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(void* table, unsigned int* id, Creator** outCreator);  // SetAtImpl  // src: PDB 1.10.155
 
 // AutoRegisterCreator<MovementMessageJump, BSTSmartPointerPathingFactoryManager<MovementMessage,64> >::AutoRegisterCreator  // src: PDB 1.10.155
 Creator* AutoRegisterCreator_ctor_MovementMessageJump(Creator* thisObj, unsigned int* arIdentifier)
 {
-    thisObj->vftable = AutoRegisterFactory_vftable_580;
+    thisObj->vftable = AutoRegisterFactory_vftable_MovementMessageJump;
     Creator* registeredCreator = thisObj;
-    FactoryManager* instance = BSTSingletonImplicit_QInstance_MovementControllerNPC();
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(&instance->factories, arIdentifier, &registeredCreator);
-    thisObj->vftable = AutoRegisterCreator_vftable_256;
+    FactoryManager* instance = BSTSingletonImplicit_QInstance_MovementMessage();
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(&instance->factories, arIdentifier, &registeredCreator);
+    thisObj->vftable = AutoRegisterCreator_vftable_MovementMessageJump;
     return thisObj;
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementMessageJump
@@ -384,7 +384,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -394,7 +394,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementControllerNPC();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementMessage();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -408,14 +408,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<MovementMessageJump, MovementMessage >, BSTSmartPointerPathingFactoryManager<MovementMessage, 64 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<MovementMessage>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementControllerNPC()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(key, creator);
+    BSTSingletonImplicit_QInstance_MovementMessage()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementMessageJump
 
 // @f4 0x142538e60
 namespace ns_AutoRegisterPathing_ctor_MovementMessageJump {
-extern const uint8_t AutoRegisterFactory_vftable_580;
-extern const uint8_t AutoRegisterPathing_vftable_12;
+extern const uint8_t AutoRegisterFactory_vftable_MovementMessageJump;
+extern const uint8_t AutoRegisterPathing_vftable_MovementMessageJump;
 
 struct Factory {
     const void* vtable;
@@ -431,11 +431,11 @@ struct FactoryInstance {
     FactoryManager manager;
 };
 
-FactoryInstance* BSTSingletonImplicit_QInstance_MovementControllerNPC();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-bool BSTScatterTableKernel_SetAt_MovementMessageActorCollision(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
+FactoryInstance* BSTSingletonImplicit_QInstance_MovementMessage();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
                    Factory** owner, bool* inserted);
-void BSTScatterTableBase_Rehash_MovementMessageActorCollision(FactoryManager* manager);
+void BSTScatterTableBase_Rehash_MovementMessage(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
 Factory* AutoRegisterPathing_ctor_MovementMessageJump(Factory* factory, uint32_t id)
@@ -446,14 +446,14 @@ Factory* AutoRegisterPathing_ctor_MovementMessageJump(Factory* factory, uint32_t
 
     owner = factory;
     uint32_t key = id;
-    factory->vtable = &AutoRegisterFactory_vftable_580;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementControllerNPC()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    factory->vtable = &AutoRegisterFactory_vftable_MovementMessageJump;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_MovementMessageActorCollision(manager, manager->registry, bucket, &id, &owner, &inserted)) {
-        BSTScatterTableBase_Rehash_MovementMessageActorCollision(manager);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+        BSTScatterTableBase_Rehash_MovementMessage(manager);
     }
-    factory->vtable = &AutoRegisterPathing_vftable_12;
+    factory->vtable = &AutoRegisterPathing_vftable_MovementMessageJump;
     return factory;
 }
 }   // namespace ns_AutoRegisterPathing_ctor_MovementMessageJump
@@ -609,17 +609,17 @@ struct MovementMessageJump {
 };
 
 // src: RTTI vtable ??_7MovementMessageJump@@6B@
-extern const void* const MovementMessageJump_vftable[];
+extern const void* const MovementMessageJump_vftable_MovementMessage[];
 // src: RTTI vtable ??_7MovementMessageJump@@6BIPathFollowerAction@@@
-extern const void* const MovementMessageJump_vftable_2[];
+extern const void* const MovementMessageJump_vftable_IPathFollowerAction[];
 void IPathFollowerAction_dtor(void* object);
 void MovementMessage_dtor(void* object);
 
 // src: RTTI (scalar deleting destructor, slot 0 of the MovementMessageJump vtable)
 MovementMessageJump* MovementMessageJump_ScalarDeletingDestructor(MovementMessageJump* object, uint32_t flags)
 {
-    object->vtable = MovementMessageJump_vftable;
-    object->vtableIPathFollowerAction = MovementMessageJump_vftable_2;
+    object->vtable = MovementMessageJump_vftable_MovementMessage;
+    object->vtableIPathFollowerAction = MovementMessageJump_vftable_IPathFollowerAction;
     IPathFollowerAction_dtor(&object->vtableIPathFollowerAction);
     MovementMessage_dtor(object);
     if (flags & 1) {
@@ -736,7 +736,7 @@ extern uint32_t icrc_MovementMessageJump;
 extern uint32_t S4_MovementMessageJump;
 
 void AutoRegisterPathing_ctor_MovementMessageJump(void*, uint32_t);
-uint32_t BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+uint32_t BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 void atexit_atonexit(void (*)());
 void atexit_autoRegisterMovementMessageJump();
 
@@ -744,7 +744,7 @@ void init_autoRegisterMovementMessageJump()
 {
     if ((S4_MovementMessageJump & 1) == 0) {
         S4_MovementMessageJump |= 1;
-        icrc_MovementMessageJump = BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_MovementMessageJump, "MovementMessageJump", 0, 0);
+        icrc_MovementMessageJump = BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageJump, "MovementMessageJump", 0, 0);
     }
     AutoRegisterPathing_ctor_MovementMessageJump(autoRegisterMovementMessageJump, icrc_MovementMessageJump);
     atexit_atonexit(atexit_autoRegisterMovementMessageJump);
@@ -811,17 +811,17 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* fDropDownLedgeMaxXYJumpDistance_2;
+extern void* fDropDownLedgeMaxXYJumpDistance;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "fDropDownLedgeMaxXYJumpDistance:Pathfinding" (the key of the setting at fDropDownLedgeMaxXYJumpDistance_2)
+// src: STRING "fDropDownLedgeMaxXYJumpDistance:Pathfinding" (the key of the setting at fDropDownLedgeMaxXYJumpDistance)
 void DestroyINISetting_fDropDownLedgeMaxXYJumpDistance_Pathfinding()
 {
-	fDropDownLedgeMaxXYJumpDistance_2 = SettingT_INISettingCollection_vftable;
+	fDropDownLedgeMaxXYJumpDistance = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fDropDownLedgeMaxXYJumpDistance_2));
-	Setting_dtor(&fDropDownLedgeMaxXYJumpDistance_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fDropDownLedgeMaxXYJumpDistance));
+	Setting_dtor(&fDropDownLedgeMaxXYJumpDistance);
 }
 }   // namespace ns_atexit_fDropDownLedgeMaxXYJumpDistance

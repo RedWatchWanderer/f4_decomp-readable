@@ -121,14 +121,14 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(Handle &handle
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefHandles;
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorHandles;
 
-struct SmartPtr_14000ac90;
-bool ResolveHandle_14000ac90(const unsigned int*, SmartPtr_14000ac90&);
-struct Owner_140e33e70;
+struct SmartPtr;
+bool ResolveHandle(const unsigned int*, SmartPtr&);
+struct Owner;
 
 class TESBoundObject : public TESForm {};
 class PackageLocation;
-struct Owner_140e33e70;
-Owner_140e33e70* ReleaseOwner(Owner_140e33e70*, unsigned int);
+struct Owner;
+Owner* ReleaseOwner(Owner*, unsigned int);
 bool AIProcess_ProcessEscortOneHour_MiddleHigh(AIProcess* apProcess, Actor* apActor);
 class PackageTarget
 {
@@ -189,12 +189,12 @@ struct PackageVirtuals {
 };
 
 extern Actor* pPlayer_2;
-extern TESBoundObject* pXMarker_2;
+extern TESBoundObject* pXMarker;
 extern const float fAIEscortWaitDistanceInterior_uValue_str;
 extern const float fAIEscortWaitDistanceExterior_uValue_str;
 extern const float real_bf800000;
 
-TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess*);
+TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess*);
 TESBoundObject* Actor_GetObjectBeingEscorted(Actor*, unsigned int*);
 bool TESObjectREFR_HasObjectId(const TESObjectREFR*, unsigned int, bool);
 bool AIProcess_SetTargetForPackage(AIProcess*, Actor*);
@@ -219,7 +219,7 @@ float TESObjectREFR_GetDistanceSqFromReference(const TESObjectREFR*, const TESOb
 TESWorldSpace* TESPackage_GetLocationWorld(TESPackage*, Actor*);
 TESObjectCELL* TESPackage_GetLocationCell(TESPackage*, Actor*);
 const NiPoint3 TESPackage_GetLocationCoord(TESPackage*, Actor*);
-bool Actor_SetPathfindingGoal_Actor_2(Actor*, const NiPoint3&, TESObjectCELL*, TESWorldSpace*, float, void*);
+bool Actor_SetPathfindingGoal_NiPoint3(Actor*, const NiPoint3&, TESObjectCELL*, TESWorldSpace*, float, void*);
 void* TESObjectREFR_HasContainer(TESObjectREFR*);
 bool Actor_IsPathingComplete(Actor*);
 
@@ -242,7 +242,7 @@ static __forceinline const NiPoint3* GetDropLocation(PackageLocation* apLocation
             pRef = apGeneric;
         if (pRef) {
             TESBoundObject* pBase = pRef->data.pObjectReference;
-            if (pBase == pXMarker_2 || pBase->IsHeadingMarker())
+            if (pBase == pXMarker || pBase->IsHeadingMarker())
                 pDropLoc = &pRef->data.Location;
         }
     }
@@ -267,7 +267,7 @@ static __forceinline bool IsInteriorCell(TESObjectCELL* apCell)
 // src: PC_PDB_2019 0x140e81f30 AIProcess::ProcessEscortOneHour_MiddleHigh
 bool AIProcess_ProcessEscortOneHour_MiddleHigh(AIProcess* apProcess, Actor* apActor)
 {
-    TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_AIProcess_2(apProcess);
+    TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_2(apProcess);
     if (!pPackage)
         return false;
     unsigned int uiCount = 0;
@@ -355,7 +355,7 @@ bool AIProcess_ProcessEscortOneHour_MiddleHigh(AIProcess* apProcess, Actor* apAc
                         AIProcess_SetTarget(apProcess, apActor, &hObject);
                         TESBoundObject* pItem = TESObjectREFR_GetInventoryObjectCount(apActor, apProcess->pAcquireObject->pObject) ? apProcess->pAcquireObject->pObject : nullptr;
                         if (apProcess->pAcquireObject)
-                            ReleaseOwner(reinterpret_cast<Owner_140e33e70*>(apProcess->pAcquireObject), 1);
+                            ReleaseOwner(reinterpret_cast<Owner*>(apProcess->pAcquireObject), 1);
                         apProcess->pAcquireObject = nullptr;
                         if (pDest && TESObjectREFR_HasContainer(pDest)) {
                             Actor_PutItemInReference(apActor, pItem, pDest, TESPackage_GetInitialTargetCount(pPackage), uiCount);
@@ -382,9 +382,9 @@ bool AIProcess_ProcessEscortOneHour_MiddleHigh(AIProcess* apProcess, Actor* apAc
             float fSpeedA = kSpeedA.Length();
             if (sqrtf(kDelta.x * kDelta.x + kDelta.y * kDelta.y + kDelta.z * kDelta.z) <= fRadius && !(fSpeedA > kSpeedB.Length())) {
                 AIProcess_AddToProcedureIndexRunning(apProcess, apActor, 1);
-                if (AIProcess_GetPackageThatIsRunning_AIProcess_2(pTargetActor->pCurrentProcess)) {
+                if (AIProcess_GetPackageThatIsRunning_2(pTargetActor->pCurrentProcess)) {
                     AIProcess_AddToProcedureIndexRunning(pTargetActor->pCurrentProcess, apActor, 1);
-                    if (TESPackage_GetIsCreated(AIProcess_GetPackageThatIsRunning_AIProcess_2(pTargetActor->pCurrentProcess))) {
+                    if (TESPackage_GetIsCreated(AIProcess_GetPackageThatIsRunning_2(pTargetActor->pCurrentProcess))) {
                         AIProcess_ClearCurrentPackage(pTargetActor->pCurrentProcess, *apActor);
                         AIProcess_SetCurrentActionComplete(apProcess, true);
                         AIProcess_CheckforNewPackage(apProcess, apActor, false);

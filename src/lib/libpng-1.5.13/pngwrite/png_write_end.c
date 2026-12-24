@@ -2,7 +2,7 @@
 
 /* src: PDB 1.10.155 — libpng 1.5.13 png_write_end */
 
-__declspec(noreturn) void png_error_2(void *png_ptr, const char *message);
+__declspec(noreturn) void png_error(void *png_ptr, const char *message);
 void png_benign_error_2(void *png_ptr, const char *message);
 void png_write_tIME(void *png_ptr, const void *mod_time);
 void png_write_iTXt(void *png_ptr, int compression, const char *key,
@@ -73,7 +73,7 @@ void png_write_end(png_structp png_ptr, png_infop info_ptr)
         return;
 
     if (!(png_ptr->mode & 4))
-        png_error_2(png_ptr, "No IDATs written into file");
+        png_error(png_ptr, "No IDATs written into file");
 
     if (png_ptr->num_palette_max > png_ptr->num_palette)
         png_benign_error_2(png_ptr, "Wrote palette index exceeding num_palette");

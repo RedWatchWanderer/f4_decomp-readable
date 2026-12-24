@@ -15,7 +15,7 @@ void fr2Error()
 namespace ns_fr2Assert {
 typedef uint64_t code_t(...);
 
-void fr2Assert_char_int(void)
+void fr2Assert(void)
 {
   return;
 }

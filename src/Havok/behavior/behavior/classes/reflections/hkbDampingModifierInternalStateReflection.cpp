@@ -81,7 +81,7 @@ void* hkbDampingModifierInternalState_dtor(Object* apArg1)
 }   // namespace ns_hkbDampingModifierInternalState_dtor
 
 // @f4 0x141de1780
-namespace ns_hkbDampingModifierInternalState_operator_new_u_int64_void {
+namespace ns_hkbDampingModifierInternalState_operator_new_hkbDampingModifierInternalStateReflectio {
 class hkbDampingModifierInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -91,7 +91,7 @@ void * hkbDampingModifierInternalState::operator new(unsigned __int64, void * ar
 {
     return arg1;
 }
-}   // namespace ns_hkbDampingModifierInternalState_operator_new_u_int64_void
+}   // namespace ns_hkbDampingModifierInternalState_operator_new_hkbDampingModifierInternalStateReflectio
 
 // @f4 0x141de1790
 namespace ns_hkbDampingModifierInternalState_operator_delete {
@@ -188,8 +188,8 @@ extern void (*hkbDampingModifierInternalStateTypeInfo_m_finishLoadedObjectFuncti
 extern void (*hkbDampingModifierInternalStateTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbDampingModifierInternalStateTypeInfo_m_vtable;
 extern unsigned __int64 hkbDampingModifierInternalStateTypeInfo_m_size;
-extern char string_2020[];
-extern char string_2021[];
+extern char str_hkbDampingModifierInternalState[];
+extern char str_hkbDampingModifierInternalState_2[];
 void* getVtablehkbDampingModifierInternalState();
 void finishLoadedObjecthkbDampingModifierInternalState();
 void cleanupLoadedObjecthkbDampingModifierInternalState();
@@ -197,8 +197,8 @@ void cleanupLoadedObjecthkbDampingModifierInternalState();
 void init_hkbDampingModifierInternalStateTypeInfo()
 {
 	void* pResult = getVtablehkbDampingModifierInternalState();
-	hkbDampingModifierInternalStateTypeInfo = string_2020;
-	hkbDampingModifierInternalStateTypeInfo_m_scopedName = string_2021;
+	hkbDampingModifierInternalStateTypeInfo = str_hkbDampingModifierInternalState;
+	hkbDampingModifierInternalStateTypeInfo_m_scopedName = str_hkbDampingModifierInternalState_2;
 	hkbDampingModifierInternalStateTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbDampingModifierInternalState;
 	hkbDampingModifierInternalStateTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbDampingModifierInternalState;
 	hkbDampingModifierInternalStateTypeInfo_m_vtable = pResult;

@@ -8,20 +8,20 @@
 
 // @f4 0x141cf9ab0
 namespace ns_BSNiNodeUtils_ReparentSkinInstances {
-void BSVisit_TraverseScenegraphAVObjects_NiAVObject_BSNiNodeUtils_ReparentSkinInstanceFunctor(void* object, void** item);
+void BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(void* object, void** item);
 
-// src: reasoned; BSVisit_TraverseScenegraphAVObjects_NiAVObject_BSNiNodeUtils_ReparentSkinInstanceFunctor with the address of a copy of the item, when there is one. Name unknown.
+// src: reasoned; BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils with the address of a copy of the item, when there is one. Name unknown.
 void BSNiNodeUtils_ReparentSkinInstances(void* object, void* item)
 {
     if (item) {
         void* local = item;
-        BSVisit_TraverseScenegraphAVObjects_NiAVObject_BSNiNodeUtils_ReparentSkinInstanceFunctor(object, &local);
+        BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(object, &local);
     }
 }
 }   // namespace ns_BSNiNodeUtils_ReparentSkinInstances
 
 // @f4 0x141cf9ad0
-namespace ns_BSVisit_TraverseScenegraphAVObjects_NiAVObject_BSNiNodeUtils_ReparentSkinInstanceFunctor {
+namespace ns_BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils {
 struct Node_141cf9ad0;
 struct Leaf_141cf9ad0;
 
@@ -50,7 +50,7 @@ struct Node_141cf9ad0 {
     uint16_t count;
 };
 
-int BSVisit_TraverseScenegraphAVObjects_NiAVObject_BSNiNodeUtils_ReparentSkinInstanceFunctor(Object_141cf9ad0* object, void** visitor)
+int BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(Object_141cf9ad0* object, void** visitor)
 {
     int result = 0;
     if (object) {
@@ -64,13 +64,13 @@ int BSVisit_TraverseScenegraphAVObjects_NiAVObject_BSNiNodeUtils_ReparentSkinIns
                 if (result == 1)
                     break;
                 Object_141cf9ad0* child = node->children[i];
-                result = BSVisit_TraverseScenegraphAVObjects_NiAVObject_BSNiNodeUtils_ReparentSkinInstanceFunctor(child, visitor);
+                result = BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(child, visitor);
             }
         }
     }
     return result;
 }
-}   // namespace ns_BSVisit_TraverseScenegraphAVObjects_NiAVObject_BSNiNodeUtils_ReparentSkinInstanceFunctor
+}   // namespace ns_BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils
 
 // @f4 0x141cf9ba0
 namespace ns_BSNiNodeUtils_ReparentSkinInstanceFunctor_operator_call {

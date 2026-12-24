@@ -147,7 +147,7 @@ struct AnimBoundDataTemp {
 typedef BSScrapArray<AnimBoundDataTemp> Animations;
 static_assert(sizeof(AnimBoundDataTemp)==112 && sizeof(Animations)==32,"animation");
 static_assert(sizeof(BSTTuple<float,NiPoint3>)==16 && sizeof(BSTTuple<float,NiQuaternion>)==20 && sizeof(BSTTuple<float,BSFixedString>)==16,"keys");
-void BSTArray_ConstructItems_AnimationClipDataSingleton(Animations*,unsigned,unsigned,const char*,float,Translations&,Rotations&,Events&);
+void BSTArray_ConstructItems_AnimBoundDataTemp(Animations*,unsigned,unsigned,const char*,float,Translations&,Rotations&,Events&);
 
 // src: PC_PDB_2019 0x141611860
 void ReadBoundAnimDataBinary(unsigned,BSResourceNiBinaryStream& file,Animations& output)
@@ -210,7 +210,7 @@ void ReadBoundAnimDataBinary(unsigned,BSResourceNiBinaryStream& file,Animations&
         const char* name=animationName.QString();
         unsigned index=output.Append();
         if (index!=unsigned(-1))
-            BSTArray_ConstructItems_AnimationClipDataSingleton(&output,index,1,name,length,translationArray,quaternionArray,eventA);
+            BSTArray_ConstructItems_AnimBoundDataTemp(&output,index,1,name,length,translationArray,quaternionArray,eventA);
     }
 }
 }   // namespace ns_ReadBoundAnimDataBinary
@@ -358,7 +358,7 @@ struct AnimBoundDataTemp {
 typedef BSScrapArray<AnimBoundDataTemp> Animations;
 static_assert(sizeof(AnimBoundDataTemp)==112 && sizeof(Animations)==32,"animation");
 static_assert(sizeof(BSTTuple<float,NiPoint3>)==16 && sizeof(BSTTuple<float,NiQuaternion>)==20 && sizeof(BSTTuple<float,BSFixedString>)==16,"keys");
-void BSTArray_ConstructItems_AnimationClipDataSingleton(Animations*,unsigned,unsigned,const char*,float,Translations&,Rotations&,Events&);
+void BSTArray_ConstructItems_AnimBoundDataTemp(Animations*,unsigned,unsigned,const char*,float,Translations&,Rotations&,Events&);
 
 static __forceinline void addAnimation(const BSFixedString& animName,Animations& output,float length,Translations& translationArray,Rotations& quaternionArray,Events& eventA) {
     if (translationArray.size==1) {
@@ -375,7 +375,7 @@ static __forceinline void addAnimation(const BSFixedString& animName,Animations&
     const char* name=animName.QString();
     unsigned index=output.Append();
     if (index!=unsigned(-1))
-      BSTArray_ConstructItems_AnimationClipDataSingleton(&output,index,1,name,length,translationArray,quaternionArray,eventA);
+      BSTArray_ConstructItems_AnimBoundDataTemp(&output,index,1,name,length,translationArray,quaternionArray,eventA);
 }
 
 // src: PC_PDB_2019 0x141611fc0

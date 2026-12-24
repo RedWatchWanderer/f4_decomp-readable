@@ -14,6 +14,7 @@
 #include "MemoryManager.h"
 #include <vector>
 #include <memory>
+#include <xmmintrin.h>
 
 // @f4 0x1428352a0
 namespace ns_NVFlex_DebrisInstanceGroup_dtor {
@@ -79,7 +80,7 @@ void NVFlex_DebrisInstanceGroup_dtor(Object* apArg1)
 
 // @f4 0x142835310
 namespace ns_NVFlex_DebrisInstanceGroup_CullInstances_BSCullingProcess {
-extern const void* std_Func_impl_vftable_211[];
+extern const void* std_Func_impl_vftable_lambda_0130c5f5[];
 
 struct DebrisPredicateStorage
 {
@@ -89,22 +90,22 @@ struct DebrisPredicateStorage
     DebrisPredicateStorage* implementation;
 };
 
-extern void NVFlex_DebrisInstanceGroup_CullInstances_function_bool_NVFlex_DebrisInstanceNode(void* collection, DebrisPredicateStorage* predicate);
+extern void NVFlex_DebrisInstanceGroup_CullInstances_function(void* collection, DebrisPredicateStorage* predicate);
 
 // src: reasoned name; constructs a captured debris predicate and visits the collection.
 void VisitDebrisWithCapturedPredicate(void* collection, void* capture)
 {
     DebrisPredicateStorage predicate;
-    predicate.vtable = std_Func_impl_vftable_211;
+    predicate.vtable = std_Func_impl_vftable_lambda_0130c5f5;
     predicate.capture = capture;
     predicate.implementation = &predicate;
-    NVFlex_DebrisInstanceGroup_CullInstances_function_bool_NVFlex_DebrisInstanceNode(collection, &predicate);
+    NVFlex_DebrisInstanceGroup_CullInstances_function(collection, &predicate);
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroup_CullInstances_BSCullingProcess
 
 // @f4 0x142835350
 namespace ns_NVFlex_DebrisInstanceGroup_CullInstances_BSCuller {
-extern const void* std_Func_impl_vftable_212[];
+extern const void* std_Func_impl_vftable_lambda_caa16e10[];
 
 struct DebrisPredicateStorage
 {
@@ -114,16 +115,16 @@ struct DebrisPredicateStorage
     DebrisPredicateStorage* implementation;
 };
 
-extern void NVFlex_DebrisInstanceGroup_CullInstances_function_bool_NVFlex_DebrisInstanceNode(void* collection, DebrisPredicateStorage* predicate);
+extern void NVFlex_DebrisInstanceGroup_CullInstances_function(void* collection, DebrisPredicateStorage* predicate);
 
 // src: reasoned name; constructs a captured debris predicate and visits the collection.
 void VisitDebrisWithCapturedFilter(void* collection, void* capture)
 {
     DebrisPredicateStorage predicate;
-    predicate.vtable = std_Func_impl_vftable_212;
+    predicate.vtable = std_Func_impl_vftable_lambda_caa16e10;
     predicate.capture = capture;
     predicate.implementation = &predicate;
-    NVFlex_DebrisInstanceGroup_CullInstances_function_bool_NVFlex_DebrisInstanceNode(collection, &predicate);
+    NVFlex_DebrisInstanceGroup_CullInstances_function(collection, &predicate);
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroup_CullInstances_BSCuller
 
@@ -347,14 +348,14 @@ void DebrisInstanceGroup::RemoveAll()
 }   // namespace ns_NVFlex_DebrisInstanceGroup_RemoveAll
 
 // @f4 0x142835570
-namespace ns_NVFlex_DebrisInstanceGroup_GetRenderPasses_u_int_BSShaderAccumulator {
+namespace ns_NVFlex_DebrisInstanceGroup_GetRenderPasses_uint {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-extern char std_Func_impl_vftable_213[];
+extern char std_Func_impl_vftable_lambda_8e243b3f[];
 
 void MemoryManager_UpdateInitState(void*, void*);
 void* MemoryManager_Allocate(void*, int, int, int);
-__declspec(noalias) void* NVFlex_DebrisInstanceGroup_GetRenderPasses_function_BSShaderProperty_RenderPassArray_void(void*, void*);
+__declspec(noalias) void* NVFlex_DebrisInstanceGroup_GetRenderPasses_function(void*, void*);
 
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc(void);
@@ -392,27 +393,27 @@ static inline Impl* AllocateImpl()
     return p;
 }
 
-void NVFlex_DebrisInstanceGroup_GetRenderPasses_u_int_BSShaderAccumulator(void* self, unsigned int auiRenderMode, void* apAccumulator)
+void NVFlex_DebrisInstanceGroup_GetRenderPasses_uint(void* self, unsigned int auiRenderMode, void* apAccumulator)
 {
     Callable c(self, auiRenderMode, &apAccumulator);
     FnObj fn;
     Impl* p = AllocateImpl();
     fn.impl = p;
-    p->vftable = std_Func_impl_vftable_213;
+    p->vftable = std_Func_impl_vftable_lambda_8e243b3f;
     (&p->callable)[0] = c;
-    NVFlex_DebrisInstanceGroup_GetRenderPasses_function_BSShaderProperty_RenderPassArray_void(self, &fn);
+    NVFlex_DebrisInstanceGroup_GetRenderPasses_function(self, &fn);
 }
-}   // namespace ns_NVFlex_DebrisInstanceGroup_GetRenderPasses_u_int_BSShaderAccumulator
+}   // namespace ns_NVFlex_DebrisInstanceGroup_GetRenderPasses_uint
 
 // @f4 0x142835620
 namespace ns_NVFlex_DebrisInstanceGroup_GetRenderPasses_ShadowMapOrMask {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-extern char std_Func_impl_vftable_214[];
+extern char std_Func_impl_vftable_lambda_cc5f5a55[];
 
 void MemoryManager_UpdateInitState(void*, void*);
 void* MemoryManager_Allocate(void*, int, int, int);
-__declspec(noalias) void* NVFlex_DebrisInstanceGroup_GetRenderPasses_function_BSShaderProperty_RenderPassArray_void(void*, void*);
+__declspec(noalias) void* NVFlex_DebrisInstanceGroup_GetRenderPasses_function(void*, void*);
 
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc(void);
@@ -456,9 +457,9 @@ void NVFlex_DebrisInstanceGroup_GetRenderPasses_ShadowMapOrMask(void* self, unsi
     FnObj fn;
     Impl* p = AllocateImpl();
     fn.impl = p;
-    p->vftable = std_Func_impl_vftable_214;
+    p->vftable = std_Func_impl_vftable_lambda_cc5f5a55;
     (&p->callable)[0] = c;
-    NVFlex_DebrisInstanceGroup_GetRenderPasses_function_BSShaderProperty_RenderPassArray_void(self, &fn);
+    NVFlex_DebrisInstanceGroup_GetRenderPasses_function(self, &fn);
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroup_GetRenderPasses_ShadowMapOrMask
 
@@ -497,7 +498,7 @@ extern "C" void NVFlex_DebrisInstanceGroupPass_dtor(Cls* self)
 }   // namespace ns_NVFlex_DebrisInstanceGroupPass_dtor
 
 // @f4 0x142835b50
-namespace ns_NVFlex_DebrisInstanceGroupPass_Render_BSShaderAccumulator_u_int {
+namespace ns_NVFlex_DebrisInstanceGroupPass_Render_BSShaderAccumulator {
 struct Object;
 struct Type1_10;
 struct Localm28;
@@ -522,29 +523,29 @@ struct Localm28
 	void* p18;
 };
 
-extern void* std_Func_impl_vftable_216[];
-void NVFlex_DebrisInstanceGroupPass_Render_function_void_u_int(Object*, void*);
+extern void* std_Func_impl_vftable_lambda_2e935399[];
+void NVFlex_DebrisInstanceGroupPass_Render_function(Object*, void*);
 
-void NVFlex_DebrisInstanceGroupPass_Render_BSShaderAccumulator_u_int(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
+void NVFlex_DebrisInstanceGroupPass_Render_BSShaderAccumulator(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
 {
 	Localm28 kLocalm28;
 	if (apThis->p10->u4c == (unsigned int)auiArg2)
 	{
-	kLocalm28.pVtable = std_Func_impl_vftable_216;
+	kLocalm28.pVtable = std_Func_impl_vftable_lambda_2e935399;
 	kLocalm28.p8 = &auiArg1;
 	kLocalm28.p18 = &kLocalm28;
-	NVFlex_DebrisInstanceGroupPass_Render_function_void_u_int(apThis, &kLocalm28);
+	NVFlex_DebrisInstanceGroupPass_Render_function(apThis, &kLocalm28);
 	}
 }
-}   // namespace ns_NVFlex_DebrisInstanceGroupPass_Render_BSShaderAccumulator_u_int
+}   // namespace ns_NVFlex_DebrisInstanceGroupPass_Render_BSShaderAccumulator
 
 // @f4 0x142835ba0
-namespace ns_NVFlex_DebrisInstanceGroupPass_Render_void {
-uint64_t NVFlex_DebrisInstanceGroupPass_Render_function_void_u_int(uint64_t, uint64_t);
+namespace ns_NVFlex_DebrisInstanceGroupPass_Render {
+uint64_t NVFlex_DebrisInstanceGroupPass_Render_function(uint64_t, uint64_t);
 
-extern unsigned char std_Func_impl_vftable_217[];
+extern unsigned char std_Func_impl_vftable_lambda_fc0b1edd[];
 
-uint64_t NVFlex_DebrisInstanceGroupPass_Render_void(uint64_t arg1)
+uint64_t NVFlex_DebrisInstanceGroupPass_Render(uint64_t arg1)
 {
     struct LocalRecord1 {
         uint64_t value0;
@@ -552,15 +553,15 @@ uint64_t NVFlex_DebrisInstanceGroupPass_Render_void(uint64_t arg1)
         uint64_t value18;
     };
     LocalRecord1 localRecord1;
-    localRecord1.value0 = reinterpret_cast<uintptr_t>(std_Func_impl_vftable_217);
+    localRecord1.value0 = reinterpret_cast<uintptr_t>(std_Func_impl_vftable_lambda_fc0b1edd);
     localRecord1.value18 = reinterpret_cast<uintptr_t>(&localRecord1);
-    const uint64_t callResult311 = NVFlex_DebrisInstanceGroupPass_Render_function_void_u_int(arg1, reinterpret_cast<uintptr_t>(&localRecord1));
+    const uint64_t callResult311 = NVFlex_DebrisInstanceGroupPass_Render_function(arg1, reinterpret_cast<uintptr_t>(&localRecord1));
     return callResult311;
 }
-}   // namespace ns_NVFlex_DebrisInstanceGroupPass_Render_void
+}   // namespace ns_NVFlex_DebrisInstanceGroupPass_Render
 
 // @f4 0x142835fa0
-namespace ns_lambda_0f372fe2_operator_call {
+namespace ns_DebrisInstanceGroup_lambda_0f372fe2_operator_call {
 struct Element {
     uint8_t data[0x90];
 };
@@ -588,7 +589,7 @@ void BSGraphics_Renderer_SetInstanceTransformConstants(void* buffer, const void*
 void BSBatchRenderer_RenderPassInstanceGroup(void* sink, uint32_t count);
 
 // Sends the elements in batches of up to 455 through the shared buffer, reporting each batch.
-void lambda_0f372fe2_operator_call(Uploader* uploader, ElementArray* elements)
+void DebrisInstanceGroup_lambda_0f372fe2_operator_call(Uploader* uploader, ElementArray* elements)
 {
     uint32_t done = 0;
     uint32_t left = elements->size;
@@ -603,45 +604,45 @@ void lambda_0f372fe2_operator_call(Uploader* uploader, ElementArray* elements)
         left = elements->size - done;
     }
 }
-}   // namespace ns_lambda_0f372fe2_operator_call
+}   // namespace ns_DebrisInstanceGroup_lambda_0f372fe2_operator_call
 
 // @f4 0x142836060
-namespace ns_lambda_1f72d51f_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_DebrisInstanceGroup_lambda_1f72d51f_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_1f72d51f_operator_call(unsigned int* apValue, void** appObject)
+bool DebrisInstanceGroup_lambda_1f72d51f_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_1f72d51f_operator_call
+}   // namespace ns_DebrisInstanceGroup_lambda_1f72d51f_operator_call
 
 // @f4 0x1428360f0
-namespace ns_lambda_12257d4a_operator_call {
+namespace ns_DebrisInstanceGroup_lambda_12257d4a_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_12257d4a_operator_call(void*, void** handle)
+bool DebrisInstanceGroup_lambda_12257d4a_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_12257d4a_operator_call
+}   // namespace ns_DebrisInstanceGroup_lambda_12257d4a_operator_call
 
 // @f4 0x142836110
-namespace ns_lambda_12257d4a_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_DebrisInstanceGroup_lambda_12257d4a_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_12257d4a_helper_func_cdecl(void* apArg)
+bool DebrisInstanceGroup_lambda_12257d4a_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_12257d4a_helper_func_cdecl
+}   // namespace ns_DebrisInstanceGroup_lambda_12257d4a_helper_func_cdecl
 
 // @f4 0x1428364b0
 namespace ns_std_function_ctor_lambda_0f372fe2 {
@@ -687,7 +688,7 @@ struct GameAllocator
 };
 
 // the _Func_impl vtable
-extern const void* const std_Func_impl_vftable_218[];
+extern const void* const std_Func_impl_vftable_lambda_0f372fe2[];
 
 // the lambda's captures
 struct DebrisDataLambda0f372fe2
@@ -698,7 +699,7 @@ struct DebrisDataLambda0f372fe2
 
 struct DebrisDataLambda0f372fe2FuncImpl
 {
-    DebrisDataLambda0f372fe2FuncImpl(const DebrisDataLambda0f372fe2& func) : vftable(std_Func_impl_vftable_218), callee(func) {}
+    DebrisDataLambda0f372fe2FuncImpl(const DebrisDataLambda0f372fe2& func) : vftable(std_Func_impl_vftable_lambda_0f372fe2), callee(func) {}
 
     const void* const* vftable;
     DebrisDataLambda0f372fe2 callee;
@@ -725,20 +726,20 @@ DebrisDataArrayFunction::DebrisDataArrayFunction(DebrisDataLambda0f372fe2&& func
 // @f4 0x1428365c0
 namespace ns_std_function_ctor_lambda_2f6d6b02 {
 class MemoryManager;
-int64_t std_function_ctor_lambda_2f6d6b02(int64_t a1,uint64_t *a2);
+int64_t std_function_ctor_NVFlex(int64_t a1,uint64_t *a2);
 class MemoryManager {
-    friend int64_t std_function_ctor_lambda_2f6d6b02(int64_t a1,uint64_t *a2);
+    friend int64_t std_function_ctor_NVFlex(int64_t a1,uint64_t *a2);
 public:
     void * Allocate(unsigned __int64, unsigned int, bool);
 protected:
     static void UpdateInitState(char *, unsigned int *);
 };
 
-extern uint8_t std_Func_impl_vftable_215;
+extern uint8_t std_Func_impl_vftable_lambda_2f6d6b02;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-int64_t std_function_ctor_lambda_2f6d6b02(int64_t a1,uint64_t *a2)
+int64_t std_function_ctor_NVFlex(int64_t a1,uint64_t *a2)
 {
     uint64_t *v1;
 
@@ -750,7 +751,7 @@ int64_t std_function_ctor_lambda_2f6d6b02(int64_t a1,uint64_t *a2)
 
         std::_Xbad_alloc();
     }
-    *v1 = (uint64_t)(&std_Func_impl_vftable_215);
+    *v1 = (uint64_t)(&std_Func_impl_vftable_lambda_2f6d6b02);
     v1[1] = *a2;
     v1[2] = a2[1];
     *(uint64_t **)(a1 + 0x18) = v1;
@@ -763,7 +764,7 @@ namespace ns_std_function_BSShaderProperty_RenderPassArray_cdecl_void_ctor_lambd
 // Globals and helpers referenced by this function, named by their addresses.
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern char std_Func_impl_vftable_213;   // vftable of the stored std::function implementation
+extern char std_Func_impl_vftable_lambda_8e243b3f;   // vftable of the stored std::function implementation
 
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* a, unsigned long long b, unsigned long long c, unsigned long long d);
@@ -781,7 +782,7 @@ void* std_function_BSShaderProperty_RenderPassArray_cdecl_void_ctor_lambda_8e243
         std::_Xbad_alloc();
 
     void** obj = (void**)raw;
-    obj[0] = (void*)&std_Func_impl_vftable_213;
+    obj[0] = (void*)&std_Func_impl_vftable_lambda_8e243b3f;
     obj[1] = ((void**)arg2)[0];
     obj[2] = ((void**)arg2)[1];
     obj[3] = ((void**)arg2)[2];
@@ -795,7 +796,7 @@ namespace ns_std_function_BSShaderProperty_RenderPassArray_cdecl_void_ctor_lambd
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
-extern const void* const std_Func_impl_vftable_214[];
+extern const void* const std_Func_impl_vftable_lambda_cc5f5a55[];
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
@@ -832,7 +833,7 @@ RenderPassFunction* RenderPassFunction::std_function_BSShaderProperty_RenderPass
     if (!implementation)
         std::_Xbad_alloc();
 
-    implementation->vtable = std_Func_impl_vftable_214;
+    implementation->vtable = std_Func_impl_vftable_lambda_cc5f5a55;
     implementation->capture = capture;
     callable = implementation;
     return this;
@@ -840,7 +841,7 @@ RenderPassFunction* RenderPassFunction::std_function_BSShaderProperty_RenderPass
 }   // namespace ns_std_function_BSShaderProperty_RenderPassArray_cdecl_void_ctor_lambda_cc5f5a55
 
 // @f4 0x142836900
-namespace ns_BSTArray_Add_NVFlex_DebrisInstanceNode {
+namespace ns_BSTArray_Add_DebrisInstanceNode {
 struct RefCounted {
     void* field_00;
     unsigned int refCount;
@@ -862,7 +863,7 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_Add_NVFlex_DebrisInstanceNode(RefArray* array, RefCounted* item)
+unsigned int BSTArray_Add_DebrisInstanceNode(RefArray* array, RefCounted* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
@@ -871,10 +872,10 @@ unsigned int BSTArray_Add_NVFlex_DebrisInstanceNode(RefArray* array, RefCounted*
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_NVFlex_DebrisInstanceNode
+}   // namespace ns_BSTArray_Add_DebrisInstanceNode
 
 // @f4 0x142836970
-namespace ns_BSTArray_ConstructItems_u_int_u_int_NVFlex_DebrisData {
+namespace ns_BSTArray_ConstructItems_DebrisData {
 namespace NVFlex {
 struct DebrisData {
     unsigned char storage[144];
@@ -905,10 +906,10 @@ void BSTArray<NVFlex::DebrisData, BSTAlignedHeapArrayAllocator<16>::Allocator>::
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) NVFlex::DebrisData(aP0);
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_NVFlex_DebrisData
+}   // namespace ns_BSTArray_ConstructItems_DebrisData
 
 // @f4 0x142836a80
-namespace ns_Find_DebrisInstanceGroup {
+namespace ns_Find_NiPointer_NVFlex_DebrisInstanceNode_ArrayEqualFunctor {
 struct Item;
 
 // BSTArray<Item*> on the game heap.
@@ -916,11 +917,11 @@ struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase
 {
     Item** items() const { return static_cast<Item**>(data); }
 
-    int32_t Find_DebrisInstanceGroup(Item* const& item, uint32_t start) const;
+    int32_t Find_NiPointer_NVFlex_DebrisInstanceNode_ArrayEqualFunctor(Item* const& item, uint32_t start) const;
 };
 
 // Returns the index of the first occurrence of item at or after start, or -1.
-int32_t ItemArray::Find_DebrisInstanceGroup(Item* const& item, uint32_t start) const
+int32_t ItemArray::Find_NiPointer_NVFlex_DebrisInstanceNode_ArrayEqualFunctor(Item* const& item, uint32_t start) const
 {
     int32_t found = -1;
     for (uint32_t i = start; i < size && found == -1; ++i)
@@ -930,10 +931,10 @@ int32_t ItemArray::Find_DebrisInstanceGroup(Item* const& item, uint32_t start) c
     }
     return found;
 }
-}   // namespace ns_Find_DebrisInstanceGroup
+}   // namespace ns_Find_NiPointer_NVFlex_DebrisInstanceNode_ArrayEqualFunctor
 
 // @f4 0x142836ad0
-namespace ns_Find_DebrisInstanceGroup_2 {
+namespace ns_Find_NiPointer_NVFlex_DebrisInstanceNode_BSTArray {
 struct Entry;
 struct EntryArray
 {
@@ -942,7 +943,7 @@ struct EntryArray
     uint32_t size;
 };
 
-int32_t Find_DebrisInstanceGroup_2(const EntryArray* array, Entry* const& entry)
+int32_t Find_NiPointer_NVFlex_DebrisInstanceNode_BSTArray(const EntryArray* array, Entry* const& entry)
 {
     int32_t result = -1;
     uint32_t index = 0;
@@ -963,11 +964,11 @@ int32_t Find_DebrisInstanceGroup_2(const EntryArray* array, Entry* const& entry)
     }
     return result;
 }
-}   // namespace ns_Find_DebrisInstanceGroup_2
+}   // namespace ns_Find_NiPointer_NVFlex_DebrisInstanceNode_BSTArray
 
 // @f4 0x142836b20
-namespace ns_std_Allocate_DebrisInstanceGroup {
-// std_Allocate_DebrisInstanceGroup: allocates room for a_count 24-byte items from the engine heap; throws bad_alloc when the size
+namespace ns_std_Allocate_lambda_0130c5f5 {
+// std_Allocate_lambda_0130c5f5: allocates room for a_count 24-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
@@ -990,7 +991,7 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_DebrisInstanceGroup(size_t a_count)
+Item* std_Allocate_lambda_0130c5f5(size_t a_count)
 {
     void* block = 0;
     if (a_count == 0) {
@@ -1000,11 +1001,11 @@ Item* std_Allocate_DebrisInstanceGroup(size_t a_count)
     }
     return static_cast<Item*>(block);
 }
-}   // namespace ns_std_Allocate_DebrisInstanceGroup
+}   // namespace ns_std_Allocate_lambda_0130c5f5
 
 // @f4 0x142836b90
-namespace ns_std_Allocate_DebrisInstanceGroup_2 {
-// std_Allocate_DebrisInstanceGroup_2: allocates room for a_count 32-byte items from the engine heap; throws bad_alloc when the size
+namespace ns_std_Allocate_lambda_0f372fe2 {
+// std_Allocate_lambda_0f372fe2: allocates room for a_count 32-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
@@ -1028,7 +1029,7 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_DebrisInstanceGroup_2(size_t a_count)
+Item* std_Allocate_lambda_0f372fe2(size_t a_count)
 {
     void* block = 0;
     if (a_count == 0) {
@@ -1038,11 +1039,11 @@ Item* std_Allocate_DebrisInstanceGroup_2(size_t a_count)
     }
     return static_cast<Item*>(block);
 }
-}   // namespace ns_std_Allocate_DebrisInstanceGroup_2
+}   // namespace ns_std_Allocate_lambda_0f372fe2
 
 // @f4 0x142836c00
-namespace ns_std_Allocate_DebrisInstanceGroup_3 {
-// std_Allocate_DebrisInstanceGroup_3: allocates room for a_count 24-byte items from the engine heap; throws bad_alloc when the size
+namespace ns_std_Allocate_lambda_2e935399 {
+// std_Allocate_lambda_2e935399: allocates room for a_count 24-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
@@ -1065,7 +1066,7 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_DebrisInstanceGroup_3(size_t a_count)
+Item* std_Allocate_lambda_2e935399(size_t a_count)
 {
     void* block = 0;
     if (a_count == 0) {
@@ -1075,11 +1076,11 @@ Item* std_Allocate_DebrisInstanceGroup_3(size_t a_count)
     }
     return static_cast<Item*>(block);
 }
-}   // namespace ns_std_Allocate_DebrisInstanceGroup_3
+}   // namespace ns_std_Allocate_lambda_2e935399
 
 // @f4 0x142836c70
-namespace ns_std_Allocate_DebrisInstanceGroup_4 {
-// std_Allocate_DebrisInstanceGroup_4: allocates room for a_count 32-byte items from the engine heap; throws bad_alloc when the size
+namespace ns_std_Allocate_lambda_2f6d6b02 {
+// std_Allocate_lambda_2f6d6b02: allocates room for a_count 32-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
@@ -1103,7 +1104,7 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_DebrisInstanceGroup_4(size_t a_count)
+Item* std_Allocate_lambda_2f6d6b02(size_t a_count)
 {
     void* block = 0;
     if (a_count == 0) {
@@ -1113,11 +1114,11 @@ Item* std_Allocate_DebrisInstanceGroup_4(size_t a_count)
     }
     return static_cast<Item*>(block);
 }
-}   // namespace ns_std_Allocate_DebrisInstanceGroup_4
+}   // namespace ns_std_Allocate_lambda_2f6d6b02
 
 // @f4 0x142836ce0
-namespace ns_std_Allocate_DebrisInstanceGroup_5 {
-// std_Allocate_DebrisInstanceGroup_5: allocates room for a_count 40-byte items from the engine heap; throws bad_alloc when the size
+namespace ns_std_Allocate_lambda_8e243b3f {
+// std_Allocate_lambda_8e243b3f: allocates room for a_count 40-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
@@ -1142,7 +1143,7 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_DebrisInstanceGroup_5(size_t a_count)
+Item* std_Allocate_lambda_8e243b3f(size_t a_count)
 {
     void* block = 0;
     if (a_count == 0) {
@@ -1152,10 +1153,10 @@ Item* std_Allocate_DebrisInstanceGroup_5(size_t a_count)
     }
     return static_cast<Item*>(block);
 }
-}   // namespace ns_std_Allocate_DebrisInstanceGroup_5
+}   // namespace ns_std_Allocate_lambda_8e243b3f
 
 // @f4 0x142836d50
-namespace ns_std_Allocate_DebrisInstanceGroup_6 {
+namespace ns_std_Allocate_lambda_caa16e10 {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -1176,7 +1177,7 @@ inline ArrayStorage* AllocateStorage(size_t count)
     return static_cast<ArrayStorage*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * sizeof(ArrayStorage), 0, false));
 }
 
-ArrayStorage* std_Allocate_DebrisInstanceGroup_6(size_t count)
+ArrayStorage* std_Allocate_lambda_caa16e10(size_t count)
 {
     ArrayStorage* storage = 0;
     if (count != 0)
@@ -1186,11 +1187,11 @@ ArrayStorage* std_Allocate_DebrisInstanceGroup_6(size_t count)
     }
     return storage;
 }
-}   // namespace ns_std_Allocate_DebrisInstanceGroup_6
+}   // namespace ns_std_Allocate_lambda_caa16e10
 
 // @f4 0x142836dc0
-namespace ns_std_Allocate_DebrisInstanceGroup_7 {
-// std_Allocate_DebrisInstanceGroup_7: allocates room for a_count 40-byte items from the engine heap; throws bad_alloc when the size
+namespace ns_std_Allocate_lambda_cc5f5a55 {
+// std_Allocate_lambda_cc5f5a55: allocates room for a_count 40-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
@@ -1215,7 +1216,7 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_DebrisInstanceGroup_7(size_t a_count)
+Item* std_Allocate_lambda_cc5f5a55(size_t a_count)
 {
     void* block = 0;
     if (a_count == 0) {
@@ -1225,11 +1226,11 @@ Item* std_Allocate_DebrisInstanceGroup_7(size_t a_count)
     }
     return static_cast<Item*>(block);
 }
-}   // namespace ns_std_Allocate_DebrisInstanceGroup_7
+}   // namespace ns_std_Allocate_lambda_cc5f5a55
 
 // @f4 0x142836e30
-namespace ns_std_Allocate_DebrisInstanceGroup_8 {
-// std_Allocate_DebrisInstanceGroup_8: allocates room for a_count 16-byte items from the engine heap; throws bad_alloc when the size
+namespace ns_std_Allocate_lambda_fc0b1edd {
+// std_Allocate_lambda_fc0b1edd: allocates room for a_count 16-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
@@ -1251,7 +1252,7 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_DebrisInstanceGroup_8(size_t a_count)
+Item* std_Allocate_lambda_fc0b1edd(size_t a_count)
 {
     void* block = 0;
     if (a_count == 0) {
@@ -1261,15 +1262,15 @@ Item* std_Allocate_DebrisInstanceGroup_8(size_t a_count)
     }
     return static_cast<Item*>(block);
 }
-}   // namespace ns_std_Allocate_DebrisInstanceGroup_8
+}   // namespace ns_std_Allocate_lambda_fc0b1edd
 
 // @f4 0x142836fa0
-namespace ns_std_Func_class_Do_alloc_DebrisInstanceGroup {
+namespace ns_std_Func_class_Do_alloc_lambda_0f372fe2 {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 // Vtable of the callback implementation class.
-extern char std_Func_impl_vftable_218;
+extern char std_Func_impl_vftable_lambda_0f372fe2;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
@@ -1297,28 +1298,28 @@ struct CallbackOwner
 };
 
 // Stores a new callback implementation holding a copy of the capture.
-void std_Func_class_Do_alloc_DebrisInstanceGroup(CallbackOwner* owner, const CallbackCapture* capture)
+void std_Func_class_Do_alloc_lambda_0f372fe2(CallbackOwner* owner, const CallbackCapture* capture)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CallbackImpl), 0, false));
     if (!impl)
         std::_Xbad_alloc();
-    impl->vtable = &std_Func_impl_vftable_218;
+    impl->vtable = &std_Func_impl_vftable_lambda_0f372fe2;
     impl->field_08 = capture->field_00;
     impl->field_10 = capture->field_08;
     owner->impl = impl;
 }
-}   // namespace ns_std_Func_class_Do_alloc_DebrisInstanceGroup
+}   // namespace ns_std_Func_class_Do_alloc_lambda_0f372fe2
 
 // @f4 0x142837050
-namespace ns_std_Func_class_Do_alloc_DebrisInstanceGroup_2 {
+namespace ns_std_Func_class_Do_alloc_lambda_2f6d6b02 {
 
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 // Vtable of the callback implementation class.
-extern char std_Func_impl_vftable_215;
+extern char std_Func_impl_vftable_lambda_2f6d6b02;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
@@ -1346,19 +1347,19 @@ struct CallbackOwner
 };
 
 // Stores a new callback implementation holding a copy of the capture.
-void std_Func_class_Do_alloc_DebrisInstanceGroup_2(CallbackOwner* owner, const CallbackCapture* capture)
+void std_Func_class_Do_alloc_lambda_2f6d6b02(CallbackOwner* owner, const CallbackCapture* capture)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CallbackImpl), 0, false));
     if (!impl)
         std::_Xbad_alloc();
-    impl->vtable = &std_Func_impl_vftable_215;
+    impl->vtable = &std_Func_impl_vftable_lambda_2f6d6b02;
     impl->field_08 = capture->field_00;
     impl->field_10 = capture->field_08;
     owner->impl = impl;
 }
-}   // namespace ns_std_Func_class_Do_alloc_DebrisInstanceGroup_2
+}   // namespace ns_std_Func_class_Do_alloc_lambda_2f6d6b02
 
 // @f4 0x142837270
 namespace ns_std_Func_class_Reset_lambda_0f372fe2 {
@@ -1367,7 +1368,7 @@ namespace ns_std_Func_class_Reset_lambda_0f372fe2 {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 // Vtable of the callback implementation class.
-extern char std_Func_impl_vftable_218;
+extern char std_Func_impl_vftable_lambda_0f372fe2;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
@@ -1402,7 +1403,7 @@ void std_Func_class_Reset_lambda_0f372fe2(CallbackOwner* owner, const CallbackCa
     CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CallbackImpl), 0, false));
     if (!impl)
         std::_Xbad_alloc();
-    impl->vtable = &std_Func_impl_vftable_218;
+    impl->vtable = &std_Func_impl_vftable_lambda_0f372fe2;
     impl->field_08 = capture->field_00;
     impl->field_10 = capture->field_08;
     owner->impl = impl;
@@ -1416,7 +1417,7 @@ namespace ns_std_Func_class_Reset_lambda_2f6d6b02 {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 // Vtable of the callback implementation class.
-extern char std_Func_impl_vftable_215;
+extern char std_Func_impl_vftable_lambda_2f6d6b02;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
@@ -1451,7 +1452,7 @@ void std_Func_class_Reset_lambda_2f6d6b02(CallbackOwner* owner, const CallbackCa
     CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CallbackImpl), 0, false));
     if (!impl)
         std::_Xbad_alloc();
-    impl->vtable = &std_Func_impl_vftable_215;
+    impl->vtable = &std_Func_impl_vftable_lambda_2f6d6b02;
     impl->field_08 = capture->field_00;
     impl->field_10 = capture->field_08;
     owner->impl = impl;
@@ -1459,13 +1460,13 @@ void std_Func_class_Reset_lambda_2f6d6b02(CallbackOwner* owner, const CallbackCa
 }   // namespace ns_std_Func_class_Reset_lambda_2f6d6b02
 
 // @f4 0x142837540
-namespace ns_std_Func_class_Reset_alloc_DebrisInstanceGroup {
+namespace ns_std_Func_class_Reset_alloc_lambda_0f372fe2 {
 
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 // Vtable of the callback implementation class.
-extern char std_Func_impl_vftable_218;
+extern char std_Func_impl_vftable_lambda_0f372fe2;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
@@ -1493,28 +1494,28 @@ struct CallbackOwner
 };
 
 // Stores a new callback implementation holding a copy of the capture.
-void std_Func_class_Reset_alloc_DebrisInstanceGroup(CallbackOwner* owner, const CallbackCapture* capture)
+void std_Func_class_Reset_alloc_lambda_0f372fe2(CallbackOwner* owner, const CallbackCapture* capture)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CallbackImpl), 0, false));
     if (!impl)
         std::_Xbad_alloc();
-    impl->vtable = &std_Func_impl_vftable_218;
+    impl->vtable = &std_Func_impl_vftable_lambda_0f372fe2;
     impl->field_08 = capture->field_00;
     impl->field_10 = capture->field_08;
     owner->impl = impl;
 }
-}   // namespace ns_std_Func_class_Reset_alloc_DebrisInstanceGroup
+}   // namespace ns_std_Func_class_Reset_alloc_lambda_0f372fe2
 
 // @f4 0x1428375f0
-namespace ns_std_Func_class_Reset_alloc_DebrisInstanceGroup_2 {
+namespace ns_std_Func_class_Reset_alloc_lambda_2f6d6b02 {
 
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 // Vtable of the callback implementation class.
-extern char std_Func_impl_vftable_215;
+extern char std_Func_impl_vftable_lambda_2f6d6b02;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
@@ -1542,19 +1543,19 @@ struct CallbackOwner
 };
 
 // Stores a new callback implementation holding a copy of the capture.
-void std_Func_class_Reset_alloc_DebrisInstanceGroup_2(CallbackOwner* owner, const CallbackCapture* capture)
+void std_Func_class_Reset_alloc_lambda_2f6d6b02(CallbackOwner* owner, const CallbackCapture* capture)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CallbackImpl), 0, false));
     if (!impl)
         std::_Xbad_alloc();
-    impl->vtable = &std_Func_impl_vftable_215;
+    impl->vtable = &std_Func_impl_vftable_lambda_2f6d6b02;
     impl->field_08 = capture->field_00;
     impl->field_10 = capture->field_08;
     owner->impl = impl;
 }
-}   // namespace ns_std_Func_class_Reset_alloc_DebrisInstanceGroup_2
+}   // namespace ns_std_Func_class_Reset_alloc_lambda_2f6d6b02
 
 // @f4 0x142837b10
 namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_ctor {
@@ -1624,7 +1625,7 @@ void ScrapArr::BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocato
 }   // namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_dtor
 
 // @f4 0x142838120
-namespace ns_std_Func_class_dtor_DebrisInstanceGroup {
+namespace ns_std_Func_class_dtor_BSShaderProperty {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -1645,7 +1646,7 @@ struct OwnerBlock239D {
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_DebrisInstanceGroup(OwnerBlock239D* self)
+void std_Func_class_dtor_BSShaderProperty(OwnerBlock239D* self)
 {
     OwnedBlock239D* block = self->owned;
 
@@ -1654,10 +1655,10 @@ void std_Func_class_dtor_DebrisInstanceGroup(OwnerBlock239D* self)
         self->owned = NULL;
     }
 }
-}   // namespace ns_std_Func_class_dtor_DebrisInstanceGroup
+}   // namespace ns_std_Func_class_dtor_BSShaderProperty
 
 // @f4 0x142838150
-namespace ns_std_Func_class_dtor_DebrisInstanceGroup_2 {
+namespace ns_std_Func_class_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -1678,7 +1679,7 @@ struct OwnerBlock239D {
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_DebrisInstanceGroup_2(OwnerBlock239D* self)
+void std_Func_class_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup(OwnerBlock239D* self)
 {
     OwnedBlock239D* block = self->owned;
 
@@ -1687,10 +1688,10 @@ void std_Func_class_dtor_DebrisInstanceGroup_2(OwnerBlock239D* self)
         self->owned = NULL;
     }
 }
-}   // namespace ns_std_Func_class_dtor_DebrisInstanceGroup_2
+}   // namespace ns_std_Func_class_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup
 
 // @f4 0x142838180
-namespace ns_std_Func_class_dtor_DebrisInstanceGroup_3 {
+namespace ns_std_Func_class_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2 {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -1711,7 +1712,7 @@ struct OwnerBlock239D {
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_DebrisInstanceGroup_3(OwnerBlock239D* self)
+void std_Func_class_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2(OwnerBlock239D* self)
 {
     OwnedBlock239D* block = self->owned;
 
@@ -1720,10 +1721,10 @@ void std_Func_class_dtor_DebrisInstanceGroup_3(OwnerBlock239D* self)
         self->owned = NULL;
     }
 }
-}   // namespace ns_std_Func_class_dtor_DebrisInstanceGroup_3
+}   // namespace ns_std_Func_class_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2
 
 // @f4 0x1428381b0
-namespace ns_std_Func_class_dtor_DebrisInstanceGroup_4 {
+namespace ns_std_Func_class_dtor_uint {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -1744,7 +1745,7 @@ struct OwnerBlock239D {
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_DebrisInstanceGroup_4(OwnerBlock239D* self)
+void std_Func_class_dtor_uint(OwnerBlock239D* self)
 {
     OwnedBlock239D* block = self->owned;
 
@@ -1753,10 +1754,10 @@ void std_Func_class_dtor_DebrisInstanceGroup_4(OwnerBlock239D* self)
         self->owned = NULL;
     }
 }
-}   // namespace ns_std_Func_class_dtor_DebrisInstanceGroup_4
+}   // namespace ns_std_Func_class_dtor_uint
 
 // @f4 0x1428381e0
-namespace ns_std_Func_class_dtor_DebrisInstanceGroup_5 {
+namespace ns_std_Func_class_dtor_DebrisInstanceNode {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -1777,7 +1778,7 @@ struct OwnerBlock239D {
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_DebrisInstanceGroup_5(OwnerBlock239D* self)
+void std_Func_class_dtor_DebrisInstanceNode(OwnerBlock239D* self)
 {
     OwnedBlock239D* block = self->owned;
 
@@ -1786,7 +1787,7 @@ void std_Func_class_dtor_DebrisInstanceGroup_5(OwnerBlock239D* self)
         self->owned = NULL;
     }
 }
-}   // namespace ns_std_Func_class_dtor_DebrisInstanceGroup_5
+}   // namespace ns_std_Func_class_dtor_DebrisInstanceNode
 
 // @f4 0x142838290
 namespace ns_std_function_BSShaderProperty_RenderPassArray_cdecl_void_dtor {
@@ -1827,7 +1828,7 @@ void ObjectStub::std_function_BSShaderProperty_RenderPassArray_cdecl_void_dtor()
 }   // namespace ns_std_function_BSShaderProperty_RenderPassArray_cdecl_void_dtor
 
 // @f4 0x1428382e0
-namespace ns_std_function_dtor_DebrisInstanceGroup {
+namespace ns_std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup {
 struct RefStub
 {
     virtual void v0();
@@ -1845,10 +1846,10 @@ struct ObjectStub
     RefStub *ref;
 
     // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_DebrisInstanceGroup();
+    void std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup();
 };
 
-void ObjectStub::std_function_dtor_DebrisInstanceGroup()
+void ObjectStub::std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup()
 {
     RefStub *held = this->ref;
     if (held != 0) {
@@ -1862,10 +1863,10 @@ void ObjectStub::std_function_dtor_DebrisInstanceGroup()
         this->ref = 0;
     }
 }
-}   // namespace ns_std_function_dtor_DebrisInstanceGroup
+}   // namespace ns_std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup
 
 // @f4 0x142838330
-namespace ns_std_function_dtor_DebrisInstanceGroup_2 {
+namespace ns_std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2 {
 struct RefStub
 {
     virtual void v0();
@@ -1883,10 +1884,10 @@ struct ObjectStub
     RefStub *ref;
 
     // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_DebrisInstanceGroup_2();
+    void std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2();
 };
 
-void ObjectStub::std_function_dtor_DebrisInstanceGroup_2()
+void ObjectStub::std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2()
 {
     RefStub *held = this->ref;
     if (held != 0) {
@@ -1900,7 +1901,7 @@ void ObjectStub::std_function_dtor_DebrisInstanceGroup_2()
         this->ref = 0;
     }
 }
-}   // namespace ns_std_function_dtor_DebrisInstanceGroup_2
+}   // namespace ns_std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2
 
 // @f4 0x142838380
 namespace ns_std_function_void_cdecl_unsigned_int_dtor {
@@ -1979,7 +1980,7 @@ void ObjectStub::std_function_bool_cdecl_NVFlex_DebrisInstanceNode_dtor()
 }   // namespace ns_std_function_bool_cdecl_NVFlex_DebrisInstanceNode_dtor
 
 // @f4 0x142838420
-namespace ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign_NiPointer_NVFlex_DebrisInstanceData {
+namespace ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup {
 class OwnedRef {
 public:
     virtual ~OwnedRef();
@@ -1988,7 +1989,7 @@ public:
 };
 
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NVFlex_DebrisInstanceData_operator_assign_NiPointer_NVFlex_DebrisInstanceData(OwnedRef** destination, OwnedRef* const* source) {
+OwnedRef** NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
     auto previous = *destination;
     if (previous != next) {
@@ -2002,24 +2003,24 @@ OwnedRef** NiPointer_NVFlex_DebrisInstanceData_operator_assign_NiPointer_NVFlex_
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign_NiPointer_NVFlex_DebrisInstanceData
+}   // namespace ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup
 
 // @f4 0x142838460
-namespace ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign_NVFlex_DebrisInstanceData {
-struct NiPointer_NVFlex_DebrisInstanceData_operator_assign_NVFlex_DebrisInstanceData_RefObject {
+namespace ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2 {
+struct NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_RefObject {
     virtual void Unknown00();
     virtual void Destroy();
     volatile long refCount;
 };
 
-struct NiPointer_NVFlex_DebrisInstanceData_operator_assign_NVFlex_DebrisInstanceData_Pointer {
-    NiPointer_NVFlex_DebrisInstanceData_operator_assign_NVFlex_DebrisInstanceData_RefObject* object;
+struct NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_Pointer {
+    NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_RefObject* object;
 };
 
 // Smart pointer assignment: takes a reference on the new object, then releases the previous one.
-NiPointer_NVFlex_DebrisInstanceData_operator_assign_NVFlex_DebrisInstanceData_Pointer* NiPointer_NVFlex_DebrisInstanceData_operator_assign_NVFlex_DebrisInstanceData(NiPointer_NVFlex_DebrisInstanceData_operator_assign_NVFlex_DebrisInstanceData_Pointer* pointer, NiPointer_NVFlex_DebrisInstanceData_operator_assign_NVFlex_DebrisInstanceData_RefObject* object)
+NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_Pointer* NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2(NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_Pointer* pointer, NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_RefObject* object)
 {
-    NiPointer_NVFlex_DebrisInstanceData_operator_assign_NVFlex_DebrisInstanceData_RefObject* previous = pointer->object;
+    NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_RefObject* previous = pointer->object;
     if (previous != object) {
         if (object) {
             _InterlockedIncrement(&object->refCount);
@@ -2031,7 +2032,7 @@ NiPointer_NVFlex_DebrisInstanceData_operator_assign_NVFlex_DebrisInstanceData_Po
     }
     return pointer;
 }
-}   // namespace ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign_NVFlex_DebrisInstanceData
+}   // namespace ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2
 
 // @f4 0x1428384a0
 namespace ns_NiPointer_NVFlex_DebrisInstanceGroupPass_operator_assign {
@@ -2071,7 +2072,7 @@ RefCell42a* NiPointer_NVFlex_DebrisInstanceGroupPass_operator_assign(RefCell42a*
 }   // namespace ns_NiPointer_NVFlex_DebrisInstanceGroupPass_operator_assign
 
 // @f4 0x1428385a0
-namespace ns_std_Func_class_operator_call_DebrisInstanceGroup {
+namespace ns_std_Func_class_operator_call_BSShaderProperty {
 namespace std
 {
 	__declspec(dllimport) __declspec(noreturn) void _Xbad_function_call();
@@ -2083,31 +2084,31 @@ struct Virtual3
 	virtual void F2();
 };
 
-void std_Func_class_operator_call_DebrisInstanceGroup(char* apThis)
+void std_Func_class_operator_call_BSShaderProperty(char* apThis)
 {
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
 	pImpl->F2();
 }
-}   // namespace ns_std_Func_class_operator_call_DebrisInstanceGroup
+}   // namespace ns_std_Func_class_operator_call_BSShaderProperty
 
 // @f4 0x1428385c0
-namespace ns_std_Func_class_operator_call_u_int {
+namespace ns_std_Func_class_operator_call_uint {
 // src: reasoned name. An object whose std::function callback (taking an int by reference) sits at its start.
 struct CallbackHolder {
     std::function<void(int&)> callback;
 };
 
 // Calls the holder's callback with value; an empty callback throws std::bad_function_call.
-void std_Func_class_operator_call_u_int(CallbackHolder* holder, int value)
+void std_Func_class_operator_call_uint(CallbackHolder* holder, int value)
 {
     holder->callback(value);
 }
-}   // namespace ns_std_Func_class_operator_call_u_int
+}   // namespace ns_std_Func_class_operator_call_uint
 
 // @f4 0x1428385f0
-namespace ns_std_Func_class_operator_call_NVFlex_DebrisInstanceNode {
+namespace ns_std_Func_class_operator_call_DebrisInstanceNode {
 namespace std
 {
 	__declspec(dllimport) __declspec(noreturn) void _Xbad_function_call();
@@ -2119,14 +2120,14 @@ struct Virtual3
 	virtual void F2();
 };
 
-void std_Func_class_operator_call_NVFlex_DebrisInstanceNode(char* apThis)
+void std_Func_class_operator_call_DebrisInstanceNode(char* apThis)
 {
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
 	pImpl->F2();
 }
-}   // namespace ns_std_Func_class_operator_call_NVFlex_DebrisInstanceNode
+}   // namespace ns_std_Func_class_operator_call_DebrisInstanceNode
 
 // @f4 0x142838610
 namespace ns_NiPointer_NVFlex_DebrisInstanceNode_scalar_deleting_dtor {
@@ -2158,9 +2159,9 @@ void* NiPointer_NVFlex_DebrisInstanceNode_scalar_deleting_dtor(void** self, uint
 }   // namespace ns_NiPointer_NVFlex_DebrisInstanceNode_scalar_deleting_dtor
 
 // @f4 0x142838680
-namespace ns_std_Func_base_scalar_deleting_dtor_DebrisInstanceGroup {
+namespace ns_std_Func_base_scalar_deleting_dtor_BSShaderProperty {
 // The event sink's virtual table.
-extern const void* const std_Func_base_vftable_53[];
+extern const void* const std_Func_base_vftable_BSShaderProperty[];
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -2173,9 +2174,9 @@ struct TriggerEnterEventSink
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, TriggerEnterEventSink* object, int mode);
 
-void* std_Func_base_scalar_deleting_dtor_DebrisInstanceGroup(TriggerEnterEventSink* sink, uint32_t flags)
+void* std_Func_base_scalar_deleting_dtor_BSShaderProperty(TriggerEnterEventSink* sink, uint32_t flags)
 {
-    sink->vtable = std_Func_base_vftable_53;
+    sink->vtable = std_Func_base_vftable_BSShaderProperty;
 
     if (flags & 1)
     {
@@ -2185,12 +2186,12 @@ void* std_Func_base_scalar_deleting_dtor_DebrisInstanceGroup(TriggerEnterEventSi
     }
     return sink;
 }
-}   // namespace ns_std_Func_base_scalar_deleting_dtor_DebrisInstanceGroup
+}   // namespace ns_std_Func_base_scalar_deleting_dtor_BSShaderProperty
 
 // @f4 0x1428386d0
-namespace ns_std_Func_base_scalar_deleting_dtor_DebrisInstanceGroup_2 {
+namespace ns_std_Func_base_scalar_deleting_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup {
 // vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
-extern const void* const std_Func_base_vftable_55[];
+extern const void* const std_Func_base_vftable_BSTArray_NVFlex_DebrisData[];
 
 // The global heap and its singleton state (2 = initialised).
 extern char MemoryManager_Instance_cbuffer[];
@@ -2204,13 +2205,13 @@ void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 struct EventSink {
     const void* const* vftable;
 
-    EventSink* std_Func_base_scalar_deleting_dtor_DebrisInstanceGroup_2(uint32_t flags);
+    EventSink* std_Func_base_scalar_deleting_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup(uint32_t flags);
 };
 
 // src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
-EventSink* EventSink::std_Func_base_scalar_deleting_dtor_DebrisInstanceGroup_2(uint32_t flags)
+EventSink* EventSink::std_Func_base_scalar_deleting_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup(uint32_t flags)
 {
-    vftable = std_Func_base_vftable_55;
+    vftable = std_Func_base_vftable_BSTArray_NVFlex_DebrisData;
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -2221,14 +2222,14 @@ EventSink* EventSink::std_Func_base_scalar_deleting_dtor_DebrisInstanceGroup_2(u
     }
     return this;
 }
-}   // namespace ns_std_Func_base_scalar_deleting_dtor_DebrisInstanceGroup_2
+}   // namespace ns_std_Func_base_scalar_deleting_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup
 
 // @f4 0x142838720
-namespace ns_std_Func_base_scalar_deleting_dtor_DebrisInstanceGroup_3 {
+namespace ns_std_Func_base_scalar_deleting_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_56[];
+extern uint8_t std_Func_base_vftable_BSTArray_NVFlex_DebrisData_2[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -2240,21 +2241,21 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_base_scalar_deleting_dtor_DebrisInstanceGroup_3(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_56;
+void* std_Func_base_scalar_deleting_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_BSTArray_NVFlex_DebrisData_2;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_base_scalar_deleting_dtor_DebrisInstanceGroup_3
+}   // namespace ns_std_Func_base_scalar_deleting_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2
 
 // @f4 0x142838770
-namespace ns_std_Func_base_scalar_deleting_dtor_DebrisInstanceGroup_4 {
+namespace ns_std_Func_base_scalar_deleting_dtor_DebrisInstanceGroup {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_54[];
+extern uint8_t std_Func_base_vftable_uint[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -2266,21 +2267,21 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_base_scalar_deleting_dtor_DebrisInstanceGroup_4(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_54;
+void* std_Func_base_scalar_deleting_dtor_DebrisInstanceGroup(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_uint;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_base_scalar_deleting_dtor_DebrisInstanceGroup_4
+}   // namespace ns_std_Func_base_scalar_deleting_dtor_DebrisInstanceGroup
 
 // @f4 0x1428387c0
-namespace ns_std_Func_base_scalar_deleting_dtor_DebrisInstanceGroup_5 {
+namespace ns_std_Func_base_scalar_deleting_dtor_DebrisInstanceNode {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_52[];
+extern uint8_t std_Func_base_vftable_DebrisInstanceNode[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -2292,21 +2293,21 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_base_scalar_deleting_dtor_DebrisInstanceGroup_5(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_52;
+void* std_Func_base_scalar_deleting_dtor_DebrisInstanceNode(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_DebrisInstanceNode;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_base_scalar_deleting_dtor_DebrisInstanceGroup_5
+}   // namespace ns_std_Func_base_scalar_deleting_dtor_DebrisInstanceNode
 
 // @f4 0x142838810
-namespace ns_std_Func_impl_scalar_deleting_dtor_DebrisInstanceGroup {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_0130c5f5 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_52[];
+extern uint8_t std_Func_base_vftable_DebrisInstanceNode[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -2318,21 +2319,21 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_impl_scalar_deleting_dtor_DebrisInstanceGroup(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_52;
+void* std_Func_impl_scalar_deleting_dtor_lambda_0130c5f5(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_DebrisInstanceNode;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_DebrisInstanceGroup
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_0130c5f5
 
 // @f4 0x142838860
-namespace ns_std_Func_impl_scalar_deleting_dtor_DebrisInstanceGroup_2 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_0f372fe2 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_56[];
+extern uint8_t std_Func_base_vftable_BSTArray_NVFlex_DebrisData_2[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -2344,19 +2345,19 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_impl_scalar_deleting_dtor_DebrisInstanceGroup_2(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_56;
+void* std_Func_impl_scalar_deleting_dtor_lambda_0f372fe2(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_BSTArray_NVFlex_DebrisData_2;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_DebrisInstanceGroup_2
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_0f372fe2
 
 // @f4 0x1428388b0
-namespace ns_std_Func_impl_scalar_deleting_dtor_DebrisInstanceGroup_3 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_2e935399 {
 // vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
-extern const void* const std_Func_base_vftable_54[];
+extern const void* const std_Func_base_vftable_uint[];
 
 // The global heap and its singleton state (2 = initialised).
 extern char MemoryManager_Instance_cbuffer[];
@@ -2370,13 +2371,13 @@ void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 struct EventSink {
     const void* const* vftable;
 
-    EventSink* std_Func_impl_scalar_deleting_dtor_DebrisInstanceGroup_3(uint32_t flags);
+    EventSink* std_Func_impl_scalar_deleting_dtor_lambda_2e935399(uint32_t flags);
 };
 
 // src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
-EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_DebrisInstanceGroup_3(uint32_t flags)
+EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_2e935399(uint32_t flags)
 {
-    vftable = std_Func_base_vftable_54;
+    vftable = std_Func_base_vftable_uint;
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -2387,14 +2388,14 @@ EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_DebrisInstanceGroup_3(u
     }
     return this;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_DebrisInstanceGroup_3
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_2e935399
 
 // @f4 0x142838900
-namespace ns_std_Func_impl_scalar_deleting_dtor_DebrisInstanceGroup_4 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_2f6d6b02 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_55[];
+extern uint8_t std_Func_base_vftable_BSTArray_NVFlex_DebrisData[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -2406,21 +2407,21 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_impl_scalar_deleting_dtor_DebrisInstanceGroup_4(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_55;
+void* std_Func_impl_scalar_deleting_dtor_lambda_2f6d6b02(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_BSTArray_NVFlex_DebrisData;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_DebrisInstanceGroup_4
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_2f6d6b02
 
 // @f4 0x142838950
-namespace ns_std_Func_impl_scalar_deleting_dtor_DebrisInstanceGroup_5 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_8e243b3f {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_53[];
+extern uint8_t std_Func_base_vftable_BSShaderProperty[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -2432,21 +2433,21 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_impl_scalar_deleting_dtor_DebrisInstanceGroup_5(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_53;
+void* std_Func_impl_scalar_deleting_dtor_lambda_8e243b3f(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_BSShaderProperty;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_DebrisInstanceGroup_5
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_8e243b3f
 
 // @f4 0x1428389a0
-namespace ns_std_Func_impl_scalar_deleting_dtor_DebrisInstanceGroup_6 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_caa16e10 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_52[];
+extern uint8_t std_Func_base_vftable_DebrisInstanceNode[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -2458,21 +2459,21 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_impl_scalar_deleting_dtor_DebrisInstanceGroup_6(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_52;
+void* std_Func_impl_scalar_deleting_dtor_lambda_caa16e10(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_DebrisInstanceNode;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_DebrisInstanceGroup_6
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_caa16e10
 
 // @f4 0x1428389f0
-namespace ns_std_Func_impl_scalar_deleting_dtor_DebrisInstanceGroup_7 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_cc5f5a55 {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
-extern const void* const std_Func_base_vftable_53[];
+extern const void* const std_Func_base_vftable_BSShaderProperty[];
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* initializationState);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
@@ -2481,12 +2482,12 @@ struct RenderPassFactoryBase
 {
     const void* const* dispatch;
 
-    RenderPassFactoryBase* std_Func_impl_scalar_deleting_dtor_DebrisInstanceGroup_7(uint32_t destructionFlags);
+    RenderPassFactoryBase* std_Func_impl_scalar_deleting_dtor_lambda_cc5f5a55(uint32_t destructionFlags);
 };
 
-RenderPassFactoryBase* RenderPassFactoryBase::std_Func_impl_scalar_deleting_dtor_DebrisInstanceGroup_7(uint32_t destructionFlags)
+RenderPassFactoryBase* RenderPassFactoryBase::std_Func_impl_scalar_deleting_dtor_lambda_cc5f5a55(uint32_t destructionFlags)
 {
-    dispatch = std_Func_base_vftable_53;
+    dispatch = std_Func_base_vftable_BSShaderProperty;
     if (destructionFlags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -2497,14 +2498,14 @@ RenderPassFactoryBase* RenderPassFactoryBase::std_Func_impl_scalar_deleting_dtor
     }
     return this;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_DebrisInstanceGroup_7
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_cc5f5a55
 
 // @f4 0x142838a40
-namespace ns_std_Func_impl_scalar_deleting_dtor_DebrisInstanceGroup_8 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_fc0b1edd {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_54[];
+extern uint8_t std_Func_base_vftable_uint[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -2516,14 +2517,14 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_impl_scalar_deleting_dtor_DebrisInstanceGroup_8(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_54;
+void* std_Func_impl_scalar_deleting_dtor_lambda_fc0b1edd(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_uint;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_DebrisInstanceGroup_8
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_fc0b1edd
 
 // @f4 0x142838a90
 namespace ns_NVFlex_DebrisInstanceGroup_scalar_deleting_dtor {
@@ -2603,7 +2604,7 @@ void* NVFlex_DebrisInstanceGroupPass_scalar_deleting_dtor(Object* apArg1, int ap
 
 // @f4 0x142838ba0
 namespace ns_BSTArray_NVFlex_DebrisData_BSTAlignedHeapArrayAllocator_16_Allocator_Add {
-extern void BSTArray_ConstructItems_u_int_u_int_NVFlex_DebrisData(uint8_t*, uint32_t, uint32_t, const void*);
+extern void BSTArray_ConstructItems_DebrisData(uint8_t*, uint32_t, uint32_t, const void*);
 extern const void* const BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
@@ -2613,14 +2614,14 @@ uint32_t InsertAlignedArrayValueOfSize90(uint8_t* fields, const void* value) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     uint32_t index = entries->AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x90);
     if (index != UINT32_MAX) {
-        BSTArray_ConstructItems_u_int_u_int_NVFlex_DebrisData(fields, index, 1, value);
+        BSTArray_ConstructItems_DebrisData(fields, index, 1, value);
     }
     return index;
 }
 }   // namespace ns_BSTArray_NVFlex_DebrisData_BSTAlignedHeapArrayAllocator_16_Allocator_Add
 
 // @f4 0x142838c10
-namespace ns_BSTArray_AddUninitialized_DebrisInstanceGroup {
+namespace ns_BSTArray_AddUninitialized_DebrisData {
 extern const void* const BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 
 // src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
@@ -2630,10 +2631,10 @@ uint32_t AppendAlignedEntryOfSize90(uint8_t* fields) {
     return reinterpret_cast<BSTArrayBase*>(fields + 0x10)->AddUninitialized(
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x90);
 }
-}   // namespace ns_BSTArray_AddUninitialized_DebrisInstanceGroup
+}   // namespace ns_BSTArray_AddUninitialized_DebrisData
 
 // @f4 0x142838c50
-namespace ns_BSTArray_AddUninitialized_DebrisInstanceGroup_2 {
+namespace ns_BSTArray_AddUninitialized_DebrisInstanceNode {
 struct NiPointerNVFlex_DebrisInstanceNode;  // NiPointer<NVFlex::DebrisInstanceNode>
 
 // BSTArray<NiPointer<NVFlex::DebrisInstanceNode>, BSTArrayHeapAllocator>
@@ -2648,7 +2649,7 @@ uint32_t NiPointerNVFlex_DebrisInstanceNodeArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<NVFlex::DebrisInstanceNode>) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_DebrisInstanceGroup_2
+}   // namespace ns_BSTArray_AddUninitialized_DebrisInstanceNode
 
 // @f4 0x142838c90
 namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_Clear {
@@ -2705,7 +2706,7 @@ void ScrapArr::BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocato
 }   // namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_Clear
 
 // @f4 0x142838d10
-namespace ns_BSTArray_DestructItems_DebrisInstanceGroup {
+namespace ns_BSTArray_DestructItems_DebrisInstanceNode {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -2713,7 +2714,7 @@ struct RefCounted
 	long iRefCount;
 };
 
-void BSTArray_DestructItems_DebrisInstanceGroup(RefCounted*** apThis, unsigned int auiStart, unsigned int auiCount)
+void BSTArray_DestructItems_DebrisInstanceNode(RefCounted*** apThis, unsigned int auiStart, unsigned int auiCount)
 {
 	RefCounted** ppEntry = *apThis + auiStart;
 	for (unsigned int i = 0; i < auiCount; ++i)
@@ -2723,7 +2724,7 @@ void BSTArray_DestructItems_DebrisInstanceGroup(RefCounted*** apThis, unsigned i
 			pObject->DeleteThis();
 	}
 }
-}   // namespace ns_BSTArray_DestructItems_DebrisInstanceGroup
+}   // namespace ns_BSTArray_DestructItems_DebrisInstanceNode
 
 // @f4 0x142838d60
 namespace ns_NVFlex_DebrisInstanceGroup_GetRTTI {
@@ -2742,7 +2743,7 @@ const void* BGSProcedureRangeExecState::NVFlex_DebrisInstanceGroup_GetRTTI() con
 }   // namespace ns_NVFlex_DebrisInstanceGroup_GetRTTI
 
 // @f4 0x142838d70
-namespace ns_BSTArray_MoveItems_DebrisInstanceGroup {
+namespace ns_BSTArray_MoveItems_NVFlex {
 struct NiPointerNVFlex_DebrisInstanceNode;  // NiPointer<NVFlex::DebrisInstanceNode>
 
 // BSTArray<NiPointer<NVFlex::DebrisInstanceNode>, BSTArrayHeapAllocator>
@@ -2755,10 +2756,10 @@ void NiPointerNVFlex_DebrisInstanceNodeArray::MoveItems(uint32_t destIndex, uint
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(NiPointer<NVFlex::DebrisInstanceNode>) */);
 }
-}   // namespace ns_BSTArray_MoveItems_DebrisInstanceGroup
+}   // namespace ns_BSTArray_MoveItems_NVFlex
 
 // @f4 0x142838e10
-namespace ns_BSTArray_RemoveFast_DebrisInstanceGroup {
+namespace ns_BSTArray_RemoveFast_NVFlex {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -2795,11 +2796,11 @@ public:
 // A BSTArray of counted pointers.
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
-	void BSTArray_RemoveFast_DebrisInstanceGroup(uint32_t a_index, uint32_t a_count);
+	void BSTArray_RemoveFast_NVFlex(uint32_t a_index, uint32_t a_count);
 };
 
 // Removes a_count elements from a_index: releases them, then moves the last elements of the array into the gap.
-void PointerArray::BSTArray_RemoveFast_DebrisInstanceGroup(uint32_t a_index, uint32_t a_count)
+void PointerArray::BSTArray_RemoveFast_NVFlex(uint32_t a_index, uint32_t a_count)
 {
 	uint32_t tail = size - a_index - a_count;
 	uint32_t moveCount = tail < a_count ? tail : a_count;
@@ -2809,17 +2810,17 @@ void PointerArray::BSTArray_RemoveFast_DebrisInstanceGroup(uint32_t a_index, uin
 	MoveItems(data, a_index, size - moveCount, moveCount, sizeof(NiPointer<NiRefObject>));
 	size -= a_count;
 }
-}   // namespace ns_BSTArray_RemoveFast_DebrisInstanceGroup
+}   // namespace ns_BSTArray_RemoveFast_NVFlex
 
 // @f4 0x142838f10
-namespace ns_std_Func_impl_Copy_DebrisInstanceGroup {
+namespace ns_std_Func_impl_Copy_lambda_0130c5f5 {
 // Stand-in for the block this routine fills in: a vtable pointer and one payload word.
 struct CopyableBlock {
     void* vtable;
     void* payload;
 };
 
-extern char std_Func_impl_vftable_211;
+extern char std_Func_impl_vftable_lambda_0130c5f5;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -2831,7 +2832,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Copy_DebrisInstanceGroup(CopyableBlock* source, CopyableBlock* where) {
+CopyableBlock* std_Func_impl_Copy_lambda_0130c5f5(CopyableBlock* source, CopyableBlock* where) {
     if (where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2841,17 +2842,17 @@ CopyableBlock* std_Func_impl_Copy_DebrisInstanceGroup(CopyableBlock* source, Cop
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_211;
+    where->vtable = &std_Func_impl_vftable_lambda_0130c5f5;
     where->payload = source->payload;
     return where;
 }
-}   // namespace ns_std_Func_impl_Copy_DebrisInstanceGroup
+}   // namespace ns_std_Func_impl_Copy_lambda_0130c5f5
 
 // @f4 0x142838f80
-namespace ns_std_Func_impl_Copy_DebrisInstanceGroup_2 {
+namespace ns_std_Func_impl_Copy_lambda_0f372fe2 {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern char std_Func_impl_vftable_218;
+extern char std_Func_impl_vftable_lambda_0f372fe2;
 extern void MemoryManager_UpdateInitState(char* scratch, int* flag);
 extern void* MemoryManager_Allocate(char* scratch, size_t size, size_t align, size_t hint);
 
@@ -2866,10 +2867,10 @@ struct FuncImpl
 	void* field08;
 	void* field10;
 
-	FuncImpl* std_Func_impl_Copy_DebrisInstanceGroup_2(FuncImpl* dest);
+	FuncImpl* std_Func_impl_Copy_lambda_0f372fe2(FuncImpl* dest);
 };
 
-FuncImpl* FuncImpl::std_Func_impl_Copy_DebrisInstanceGroup_2(FuncImpl* dest)
+FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_0f372fe2(FuncImpl* dest)
 {
 	if (dest == 0)
 	{
@@ -2881,15 +2882,15 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_DebrisInstanceGroup_2(FuncImpl* dest)
 			std::_Xbad_alloc();
 	}
 
-	dest->vftable = &std_Func_impl_vftable_218;
+	dest->vftable = &std_Func_impl_vftable_lambda_0f372fe2;
 	dest->field08 = this->field08;
 	dest->field10 = this->field10;
 	return dest;
 }
-}   // namespace ns_std_Func_impl_Copy_DebrisInstanceGroup_2
+}   // namespace ns_std_Func_impl_Copy_lambda_0f372fe2
 
 // @f4 0x142839000
-namespace ns_std_Func_impl_Copy_DebrisInstanceGroup_3 {
+namespace ns_std_Func_impl_Copy_lambda_2e935399 {
 // The one-time setup guard and the engine's scrap-heap manager.  src: modding community
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
@@ -2904,7 +2905,7 @@ namespace std {
 }
 
 // vtable of the std::function implementation that holds the callable.  src: RTTI/vtable
-extern void* std_Func_impl_vftable_216;
+extern void* std_Func_impl_vftable_lambda_2e935399;
 
 // Clone the stored callable into dest, or into a fresh block when dest is null.
 // src: RTTI (virtual slot 0 of std::_Func_impl for lambda_2e9353996ef31dba39c8029ef29317a4)
@@ -2918,17 +2919,17 @@ void* CloneStoredCallable(void* self, void* dest)
             std::_Xbad_alloc();
     }
     void** out = (void**)dest;
-    out[0] = &std_Func_impl_vftable_216;
+    out[0] = &std_Func_impl_vftable_lambda_2e935399;
     out[1] = ((void**)self)[1];
     return dest;
 }
-}   // namespace ns_std_Func_impl_Copy_DebrisInstanceGroup_3
+}   // namespace ns_std_Func_impl_Copy_lambda_2e935399
 
 // @f4 0x142839070
-namespace ns_std_Func_impl_Copy_DebrisInstanceGroup_4 {
+namespace ns_std_Func_impl_Copy_lambda_2f6d6b02 {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern char std_Func_impl_vftable_215;
+extern char std_Func_impl_vftable_lambda_2f6d6b02;
 extern void MemoryManager_UpdateInitState(char* scratch, int* flag);
 extern void* MemoryManager_Allocate(char* scratch, size_t size, size_t align, size_t hint);
 
@@ -2943,10 +2944,10 @@ struct FuncImpl
 	void* field08;
 	void* field10;
 
-	FuncImpl* std_Func_impl_Copy_DebrisInstanceGroup_3(FuncImpl* dest);
+	FuncImpl* std_Func_impl_Copy_lambda_2f6d6b02(FuncImpl* dest);
 };
 
-FuncImpl* FuncImpl::std_Func_impl_Copy_DebrisInstanceGroup_3(FuncImpl* dest)
+FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_2f6d6b02(FuncImpl* dest)
 {
 	if (dest == 0)
 	{
@@ -2958,15 +2959,15 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_DebrisInstanceGroup_3(FuncImpl* dest)
 			std::_Xbad_alloc();
 	}
 
-	dest->vftable = &std_Func_impl_vftable_215;
+	dest->vftable = &std_Func_impl_vftable_lambda_2f6d6b02;
 	dest->field08 = this->field08;
 	dest->field10 = this->field10;
 	return dest;
 }
-}   // namespace ns_std_Func_impl_Copy_DebrisInstanceGroup_4
+}   // namespace ns_std_Func_impl_Copy_lambda_2f6d6b02
 
 // @f4 0x1428390f0
-namespace ns_std_Func_impl_Copy_DebrisInstanceGroup_5 {
+namespace ns_std_Func_impl_Copy_lambda_8e243b3f {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -2983,9 +2984,9 @@ struct Object
 	unsigned __int64 u18;
 	char pad20[0x8];
 };
-extern void* std_Func_impl_vftable_213[];
+extern void* std_Func_impl_vftable_lambda_8e243b3f[];
 
-Object* std_Func_impl_Copy_DebrisInstanceGroup_4(Object* apThis, void* apWhere)
+Object* std_Func_impl_Copy_lambda_8e243b3f(Object* apThis, void* apWhere)
 {
 	if (!apWhere)
 	{
@@ -2996,23 +2997,23 @@ Object* std_Func_impl_Copy_DebrisInstanceGroup_4(Object* apThis, void* apWhere)
 			std::_Xbad_alloc();
 	}
 	Object* pObject = static_cast<Object*>(apWhere);
-	pObject->pVtable = std_Func_impl_vftable_213;
+	pObject->pVtable = std_Func_impl_vftable_lambda_8e243b3f;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
 	pObject->u18 = apThis->u18;
 	return pObject;
 }
-}   // namespace ns_std_Func_impl_Copy_DebrisInstanceGroup_5
+}   // namespace ns_std_Func_impl_Copy_lambda_8e243b3f
 
 // @f4 0x142839170
-namespace ns_std_Func_impl_Copy_DebrisInstanceGroup_6 {
+namespace ns_std_Func_impl_Copy_lambda_caa16e10 {
 // Stand-in for the block this routine fills in: a vtable pointer and one payload word.
 struct CopyableBlock {
     void* vtable;
     void* payload;
 };
 
-extern char std_Func_impl_vftable_212;
+extern char std_Func_impl_vftable_lambda_caa16e10;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -3024,7 +3025,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Copy_DebrisInstanceGroup_5(CopyableBlock* source, CopyableBlock* where) {
+CopyableBlock* std_Func_impl_Copy_lambda_caa16e10(CopyableBlock* source, CopyableBlock* where) {
     if (where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3034,14 +3035,14 @@ CopyableBlock* std_Func_impl_Copy_DebrisInstanceGroup_5(CopyableBlock* source, C
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_212;
+    where->vtable = &std_Func_impl_vftable_lambda_caa16e10;
     where->payload = source->payload;
     return where;
 }
-}   // namespace ns_std_Func_impl_Copy_DebrisInstanceGroup_6
+}   // namespace ns_std_Func_impl_Copy_lambda_caa16e10
 
 // @f4 0x1428391e0
-namespace ns_std_Func_impl_Copy_DebrisInstanceGroup_7 {
+namespace ns_std_Func_impl_Copy_lambda_cc5f5a55 {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -3058,9 +3059,9 @@ struct Object
 	unsigned __int64 u18;
 	char pad20[0x8];
 };
-extern void* std_Func_impl_vftable_214[];
+extern void* std_Func_impl_vftable_lambda_cc5f5a55[];
 
-Object* std_Func_impl_Copy_DebrisInstanceGroup_6(Object* apThis, void* apWhere)
+Object* std_Func_impl_Copy_lambda_cc5f5a55(Object* apThis, void* apWhere)
 {
 	if (!apWhere)
 	{
@@ -3071,16 +3072,16 @@ Object* std_Func_impl_Copy_DebrisInstanceGroup_6(Object* apThis, void* apWhere)
 			std::_Xbad_alloc();
 	}
 	Object* pObject = static_cast<Object*>(apWhere);
-	pObject->pVtable = std_Func_impl_vftable_214;
+	pObject->pVtable = std_Func_impl_vftable_lambda_cc5f5a55;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
 	pObject->u18 = apThis->u18;
 	return pObject;
 }
-}   // namespace ns_std_Func_impl_Copy_DebrisInstanceGroup_7
+}   // namespace ns_std_Func_impl_Copy_lambda_cc5f5a55
 
 // @f4 0x142839260
-namespace ns_std_Func_impl_Copy_DebrisInstanceGroup_8 {
+namespace ns_std_Func_impl_Copy_lambda_fc0b1edd {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -3094,9 +3095,9 @@ struct Object
 	void** pVtable;
 	char pad08[0x8];
 };
-extern void* std_Func_impl_vftable_217[];
+extern void* std_Func_impl_vftable_lambda_fc0b1edd[];
 
-Object* std_Func_impl_Copy_DebrisInstanceGroup_7(Object* apThis, void* apWhere)
+Object* std_Func_impl_Copy_lambda_fc0b1edd(Object* apThis, void* apWhere)
 {
 	if (!apWhere)
 	{
@@ -3107,13 +3108,13 @@ Object* std_Func_impl_Copy_DebrisInstanceGroup_7(Object* apThis, void* apWhere)
 			std::_Xbad_alloc();
 	}
 	Object* pObject = static_cast<Object*>(apWhere);
-	pObject->pVtable = std_Func_impl_vftable_217;
+	pObject->pVtable = std_Func_impl_vftable_lambda_fc0b1edd;
 	return pObject;
 }
-}   // namespace ns_std_Func_impl_Copy_DebrisInstanceGroup_8
+}   // namespace ns_std_Func_impl_Copy_lambda_fc0b1edd
 
 // @f4 0x1428392c0
-namespace ns_std_Func_impl_Delete_this_DebrisInstanceGroup {
+namespace ns_std_Func_impl_Delete_this_lambda_0130c5f5 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_0130c5f5...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
 // the MemoryManager).
@@ -3154,10 +3155,10 @@ void Lambda0130c5f5FuncImpl::_Delete_this(bool deallocate)
     if (deallocate)
         al.deallocate(this, 1);
 }
-}   // namespace ns_std_Func_impl_Delete_this_DebrisInstanceGroup
+}   // namespace ns_std_Func_impl_Delete_this_lambda_0130c5f5
 
 // @f4 0x142839320
-namespace ns_std_Func_impl_Delete_this_DebrisInstanceGroup_2 {
+namespace ns_std_Func_impl_Delete_this_lambda_0f372fe2 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_0f372fe2...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
 // the MemoryManager).
@@ -3198,10 +3199,10 @@ void Lambda0f372fe2FuncImpl::_Delete_this(bool deallocate)
     if (deallocate)
         al.deallocate(this, 1);
 }
-}   // namespace ns_std_Func_impl_Delete_this_DebrisInstanceGroup_2
+}   // namespace ns_std_Func_impl_Delete_this_lambda_0f372fe2
 
 // @f4 0x142839380
-namespace ns_std_Func_impl_Delete_this_DebrisInstanceGroup_3 {
+namespace ns_std_Func_impl_Delete_this_lambda_2e935399 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_2e935399...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
 // the MemoryManager).
@@ -3242,10 +3243,10 @@ void Lambda2e935399FuncImpl::_Delete_this(bool deallocate)
     if (deallocate)
         al.deallocate(this, 1);
 }
-}   // namespace ns_std_Func_impl_Delete_this_DebrisInstanceGroup_3
+}   // namespace ns_std_Func_impl_Delete_this_lambda_2e935399
 
 // @f4 0x1428393e0
-namespace ns_std_Func_impl_Delete_this_DebrisInstanceGroup_4 {
+namespace ns_std_Func_impl_Delete_this_lambda_2f6d6b02 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_2f6d6b02...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
 // the MemoryManager).
@@ -3286,10 +3287,10 @@ void Lambda2f6d6b02FuncImpl::_Delete_this(bool deallocate)
     if (deallocate)
         al.deallocate(this, 1);
 }
-}   // namespace ns_std_Func_impl_Delete_this_DebrisInstanceGroup_4
+}   // namespace ns_std_Func_impl_Delete_this_lambda_2f6d6b02
 
 // @f4 0x142839440
-namespace ns_std_Func_impl_Delete_this_DebrisInstanceGroup_5 {
+namespace ns_std_Func_impl_Delete_this_lambda_8e243b3f {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_8e243b3f...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
 // the MemoryManager).
@@ -3330,10 +3331,10 @@ void Lambda8e243b3fFuncImpl::_Delete_this(bool deallocate)
     if (deallocate)
         al.deallocate(this, 1);
 }
-}   // namespace ns_std_Func_impl_Delete_this_DebrisInstanceGroup_5
+}   // namespace ns_std_Func_impl_Delete_this_lambda_8e243b3f
 
 // @f4 0x1428394a0
-namespace ns_std_Func_impl_Delete_this_DebrisInstanceGroup_6 {
+namespace ns_std_Func_impl_Delete_this_lambda_caa16e10 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_caa16e10...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
 // the MemoryManager).
@@ -3374,10 +3375,10 @@ void Lambdacaa16e10FuncImpl::_Delete_this(bool deallocate)
     if (deallocate)
         al.deallocate(this, 1);
 }
-}   // namespace ns_std_Func_impl_Delete_this_DebrisInstanceGroup_6
+}   // namespace ns_std_Func_impl_Delete_this_lambda_caa16e10
 
 // @f4 0x142839500
-namespace ns_std_Func_impl_Delete_this_DebrisInstanceGroup_7 {
+namespace ns_std_Func_impl_Delete_this_lambda_cc5f5a55 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_cc5f5a55...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
 // the MemoryManager).
@@ -3418,10 +3419,10 @@ void Lambdacc5f5a55FuncImpl::_Delete_this(bool deallocate)
     if (deallocate)
         al.deallocate(this, 1);
 }
-}   // namespace ns_std_Func_impl_Delete_this_DebrisInstanceGroup_7
+}   // namespace ns_std_Func_impl_Delete_this_lambda_cc5f5a55
 
 // @f4 0x142839560
-namespace ns_std_Func_impl_Delete_this_DebrisInstanceGroup_8 {
+namespace ns_std_Func_impl_Delete_this_lambda_fc0b1edd {
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3449,20 +3450,20 @@ public:
     virtual void DeleteThis(bool deallocate);
     virtual ~StoredCallable();
 
-    void std_Func_impl_Delete_this_DebrisInstanceGroup(bool deallocate);
+    void std_Func_impl_Delete_this_uint(bool deallocate);
 };
 
 // Destroys the callable and, when asked to, returns its memory to the heap.
-void StoredCallable::std_Func_impl_Delete_this_DebrisInstanceGroup(bool deallocate)
+void StoredCallable::std_Func_impl_Delete_this_uint(bool deallocate)
 {
     this->~StoredCallable();
     if (deallocate)
         GameHeapFree(this);
 }
-}   // namespace ns_std_Func_impl_Delete_this_DebrisInstanceGroup_8
+}   // namespace ns_std_Func_impl_Delete_this_lambda_fc0b1edd
 
 // @f4 0x1428395c0
-namespace ns_std_Func_impl_Do_call_DebrisInstanceGroup {
+namespace ns_std_Func_impl_Do_call_lambda_0130c5f5 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_0130c5f5...>, std::allocator<...>,
 // bool (NVFlex::DebrisInstanceNode&)>, virtual slot 2: _Do_call (VS2012 <functional>:
 // invoke the stored lambda with the forwarded argument).
@@ -3522,10 +3523,10 @@ bool Lambda0130c5f5FuncImpl::_Do_call(NVFlex::DebrisInstanceNode& node)
 {
     return callee(node);
 }
-}   // namespace ns_std_Func_impl_Do_call_DebrisInstanceGroup
+}   // namespace ns_std_Func_impl_Do_call_lambda_0130c5f5
 
 // @f4 0x1428395e0
-namespace ns_std_Func_impl_Do_call_DebrisInstanceGroup_2 {
+namespace ns_std_Func_impl_Do_call_lambda_0f372fe2 {
 struct Object;
 
 struct Object
@@ -3534,24 +3535,24 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void lambda_0f372fe2_operator_call(void*);
+void DebrisInstanceGroup_lambda_0f372fe2_operator_call(void*);
 
-void std_Func_impl_Do_call_DebrisInstanceGroup(Object* apArg1)
+void std_Func_impl_Do_call_lambda_0f372fe2(Object* apArg1)
 {
-    lambda_0f372fe2_operator_call(&apArg1->m8);
+    DebrisInstanceGroup_lambda_0f372fe2_operator_call(&apArg1->m8);
 }
-}   // namespace ns_std_Func_impl_Do_call_DebrisInstanceGroup_2
+}   // namespace ns_std_Func_impl_Do_call_lambda_0f372fe2
 
 // @f4 0x1428395f0
-namespace ns_std_Func_impl_Do_call_DebrisInstanceGroup_3 {
+namespace ns_std_Func_impl_Do_call_lambda_2e935399 {
 // Does nothing (an empty override or callback).
-void std_Func_impl_Do_call_DebrisInstanceGroup_2()
+void std_Func_impl_Do_call_lambda_2e935399()
 {
 }
-}   // namespace ns_std_Func_impl_Do_call_DebrisInstanceGroup_3
+}   // namespace ns_std_Func_impl_Do_call_lambda_2e935399
 
 // @f4 0x142839600
-namespace ns_std_Func_impl_Do_call_DebrisInstanceGroup_4 {
+namespace ns_std_Func_impl_Do_call_lambda_2f6d6b02 {
 struct Object;
 
 struct Object
@@ -3560,16 +3561,16 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void lambda_2f6d6b02_operator_call(void*);
+void DebrisInstanceGroup_lambda_2f6d6b02_operator_call(void*);
 
-void std_Func_impl_Do_call_DebrisInstanceGroup_3(Object* apArg1)
+void std_Func_impl_Do_call_lambda_2f6d6b02(Object* apArg1)
 {
-    lambda_2f6d6b02_operator_call(&apArg1->m8);
+    DebrisInstanceGroup_lambda_2f6d6b02_operator_call(&apArg1->m8);
 }
-}   // namespace ns_std_Func_impl_Do_call_DebrisInstanceGroup_4
+}   // namespace ns_std_Func_impl_Do_call_lambda_2f6d6b02
 
 // @f4 0x142839610
-namespace ns_std_Func_impl_Do_call_DebrisInstanceGroup_5 {
+namespace ns_std_Func_impl_Do_call_lambda_8e243b3f {
 class RenderPassArray;
 
 // The renderer this callback asks for passes.
@@ -3640,13 +3641,13 @@ struct PassCallback {
 };
 
 // Runs the callback: asks the owner's renderer for the passes of its geometry.
-RenderPassArray* std_Func_impl_Do_call_void_DebrisInstanceGroup(PassCallback* callback) {
+RenderPassArray* std_Func_impl_Do_call_BSShaderProperty(PassCallback* callback) {
     return GetSource(callback->owner)->GetPasses(GetGeometry(callback->owner), *callback->technique, *callback->material);
 }
-}   // namespace ns_std_Func_impl_Do_call_DebrisInstanceGroup_5
+}   // namespace ns_std_Func_impl_Do_call_lambda_8e243b3f
 
 // @f4 0x142839640
-namespace ns_std_Func_impl_Do_call_DebrisInstanceGroup_6 {
+namespace ns_std_Func_impl_Do_call_lambda_caa16e10 {
 struct Source {
     char pad00[0x148];
     void* value;  // 148
@@ -3658,19 +3659,19 @@ struct Object {
 void BSCuller_TestSingle(void* target, void* value);
 
 // Calls BSCuller_TestSingle with the target at +8 and the source's value at +0x148.
-void std_Func_impl_Do_call_NVFlex_DebrisInstanceNode(Object* object, Source* source)
+void std_Func_impl_Do_call_DebrisInstanceNode(Object* object, Source* source)
 {
     BSCuller_TestSingle(object->target, source->value);
 }
-}   // namespace ns_std_Func_impl_Do_call_DebrisInstanceGroup_6
+}   // namespace ns_std_Func_impl_Do_call_lambda_caa16e10
 
 // @f4 0x142839680
-namespace ns_std_Func_impl_Do_call_DebrisInstanceGroup_8 {
+namespace ns_std_Func_impl_Do_call_lambda_fc0b1edd {
 // Does nothing (an empty override or callback).
-void std_Func_impl_Do_call_DebrisInstanceGroup_4()
+void std_Func_impl_Do_call_lambda_fc0b1edd()
 {
 }
-}   // namespace ns_std_Func_impl_Do_call_DebrisInstanceGroup_8
+}   // namespace ns_std_Func_impl_Do_call_lambda_fc0b1edd
 
 // @f4 0x142839690
 namespace ns_std_Callable_base_lambda_0130c5f5_0_Get_DebrisInstanceGroup {
@@ -3785,171 +3786,171 @@ void* std_Callable_base_lambda_fc0b1edd_0_Get_DebrisInstanceGroup_2(void* self) 
 }   // namespace ns_std_Callable_base_lambda_fc0b1edd_0_Get_DebrisInstanceGroup_2
 
 // @f4 0x142839790
-namespace ns_std_Func_impl_Get_DebrisInstanceGroup {
+namespace ns_std_Func_impl_Get_lambda_0130c5f5 {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* std_Func_impl_Get_DebrisInstanceGroup(UnkObject* self) {
+void* std_Func_impl_Get_lambda_0130c5f5(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_DebrisInstanceGroup
+}   // namespace ns_std_Func_impl_Get_lambda_0130c5f5
 
 // @f4 0x1428397a0
-namespace ns_std_Func_impl_Get_DebrisInstanceGroup_2 {
+namespace ns_std_Func_impl_Get_lambda_0f372fe2 {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* std_Func_impl_Get_DebrisInstanceGroup_2(UnkObject* self) {
+void* std_Func_impl_Get_lambda_0f372fe2(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_DebrisInstanceGroup_2
+}   // namespace ns_std_Func_impl_Get_lambda_0f372fe2
 
 // @f4 0x1428397b0
-namespace ns_std_Func_impl_Get_DebrisInstanceGroup_3 {
+namespace ns_std_Func_impl_Get_lambda_2e935399 {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* std_Func_impl_Get_DebrisInstanceGroup_3(UnkObject* self) {
+void* std_Func_impl_Get_lambda_2e935399(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_DebrisInstanceGroup_3
+}   // namespace ns_std_Func_impl_Get_lambda_2e935399
 
 // @f4 0x1428397c0
-namespace ns_std_Func_impl_Get_DebrisInstanceGroup_4 {
+namespace ns_std_Func_impl_Get_lambda_2f6d6b02 {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* std_Func_impl_Get_DebrisInstanceGroup_4(UnkObject* self) {
+void* std_Func_impl_Get_lambda_2f6d6b02(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_DebrisInstanceGroup_4
+}   // namespace ns_std_Func_impl_Get_lambda_2f6d6b02
 
 // @f4 0x1428397d0
-namespace ns_std_Func_impl_Get_DebrisInstanceGroup_5 {
+namespace ns_std_Func_impl_Get_lambda_8e243b3f {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* std_Func_impl_Get_DebrisInstanceGroup_5(UnkObject* self) {
+void* std_Func_impl_Get_lambda_8e243b3f(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_DebrisInstanceGroup_5
+}   // namespace ns_std_Func_impl_Get_lambda_8e243b3f
 
 // @f4 0x1428397e0
-namespace ns_std_Func_impl_Get_DebrisInstanceGroup_6 {
+namespace ns_std_Func_impl_Get_lambda_caa16e10 {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* std_Func_impl_Get_DebrisInstanceGroup_6(UnkObject* self) {
+void* std_Func_impl_Get_lambda_caa16e10(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_DebrisInstanceGroup_6
+}   // namespace ns_std_Func_impl_Get_lambda_caa16e10
 
 // @f4 0x1428397f0
-namespace ns_std_Func_impl_Get_DebrisInstanceGroup_7 {
+namespace ns_std_Func_impl_Get_lambda_cc5f5a55 {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* std_Func_impl_Get_DebrisInstanceGroup_7(UnkObject* self) {
+void* std_Func_impl_Get_lambda_cc5f5a55(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_DebrisInstanceGroup_7
+}   // namespace ns_std_Func_impl_Get_lambda_cc5f5a55
 
 // @f4 0x142839800
-namespace ns_std_Func_impl_Get_DebrisInstanceGroup_8 {
+namespace ns_std_Func_impl_Get_lambda_fc0b1edd {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* std_Func_impl_Get_DebrisInstanceGroup_8(UnkObject* self) {
+void* std_Func_impl_Get_lambda_fc0b1edd(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_DebrisInstanceGroup_8
+}   // namespace ns_std_Func_impl_Get_lambda_fc0b1edd
 
 // @f4 0x142839810
-namespace ns_std_Func_class_Local_DebrisInstanceGroup {
+namespace ns_std_Func_class_Local_BSShaderProperty {
 class NiPointer {
 public:
-    bool std_Func_class_Local_DebrisInstanceGroup();
+    bool std_Func_class_Local_BSShaderProperty();
 
     void* vtable;
     uint8_t pad8[0x10];
     void* pointer;
 };
 
-bool NiPointer::std_Func_class_Local_DebrisInstanceGroup()
+bool NiPointer::std_Func_class_Local_BSShaderProperty()
 {
     return pointer == this;
 }
-}   // namespace ns_std_Func_class_Local_DebrisInstanceGroup
+}   // namespace ns_std_Func_class_Local_BSShaderProperty
 
 // @f4 0x142839820
-namespace ns_std_Func_class_Local_DebrisInstanceGroup_2 {
+namespace ns_std_Func_class_Local_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup {
 class NiPointer {
 public:
-    bool std_Func_class_Local_DebrisInstanceGroup_2();
+    bool std_Func_class_Local_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup();
 
     void* vtable;
     uint8_t pad8[0x10];
     void* pointer;
 };
 
-bool NiPointer::std_Func_class_Local_DebrisInstanceGroup_2()
+bool NiPointer::std_Func_class_Local_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup()
 {
     return pointer == this;
 }
-}   // namespace ns_std_Func_class_Local_DebrisInstanceGroup_2
+}   // namespace ns_std_Func_class_Local_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup
 
 // @f4 0x142839830
-namespace ns_std_Func_class_Local_DebrisInstanceGroup_3 {
+namespace ns_std_Func_class_Local_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2 {
 class NiPointer {
 public:
-    bool std_Func_class_Local_DebrisInstanceGroup_3();
+    bool std_Func_class_Local_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2();
 
     void* vtable;
     uint8_t pad8[0x10];
     void* pointer;
 };
 
-bool NiPointer::std_Func_class_Local_DebrisInstanceGroup_3()
+bool NiPointer::std_Func_class_Local_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2()
 {
     return pointer == this;
 }
-}   // namespace ns_std_Func_class_Local_DebrisInstanceGroup_3
+}   // namespace ns_std_Func_class_Local_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2
 
 // @f4 0x142839840
-namespace ns_std_Func_class_Local_DebrisInstanceGroup_4 {
+namespace ns_std_Func_class_Local_uint {
 class NiPointer {
 public:
-    bool std_Func_class_Local_DebrisInstanceGroup_4();
+    bool std_Func_class_Local_uint();
 
     void* vtable;
     uint8_t pad8[0x10];
     void* pointer;
 };
 
-bool NiPointer::std_Func_class_Local_DebrisInstanceGroup_4()
+bool NiPointer::std_Func_class_Local_uint()
 {
     return pointer == this;
 }
-}   // namespace ns_std_Func_class_Local_DebrisInstanceGroup_4
+}   // namespace ns_std_Func_class_Local_uint
 
 // @f4 0x142839850
-namespace ns_std_Func_class_Local_DebrisInstanceGroup_5 {
+namespace ns_std_Func_class_Local_DebrisInstanceNode {
 class NiPointer {
 public:
     bool IsNull();
@@ -3963,17 +3964,17 @@ bool NiPointer::IsNull()
 {
     return pointer == this;
 }
-}   // namespace ns_std_Func_class_Local_DebrisInstanceGroup_5
+}   // namespace ns_std_Func_class_Local_DebrisInstanceNode
 
 // @f4 0x142839860
-namespace ns_std_Func_impl_Move_DebrisInstanceGroup {
+namespace ns_std_Func_impl_Move_lambda_0130c5f5 {
 // Stand-in for the block this routine fills in: a vtable pointer and one payload word.
 struct CopyableBlock {
     void* vtable;
     void* payload;
 };
 
-extern char std_Func_impl_vftable_211;
+extern char std_Func_impl_vftable_lambda_0130c5f5;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -3985,7 +3986,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Move_DebrisInstanceGroup(CopyableBlock* source, CopyableBlock* where) {
+CopyableBlock* std_Func_impl_Move_lambda_0130c5f5(CopyableBlock* source, CopyableBlock* where) {
     if (where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3995,17 +3996,17 @@ CopyableBlock* std_Func_impl_Move_DebrisInstanceGroup(CopyableBlock* source, Cop
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_211;
+    where->vtable = &std_Func_impl_vftable_lambda_0130c5f5;
     where->payload = source->payload;
     return where;
 }
-}   // namespace ns_std_Func_impl_Move_DebrisInstanceGroup
+}   // namespace ns_std_Func_impl_Move_lambda_0130c5f5
 
 // @f4 0x1428398d0
-namespace ns_std_Func_impl_Move_DebrisInstanceGroup_2 {
+namespace ns_std_Func_impl_Move_lambda_0f372fe2 {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern char std_Func_impl_vftable_218;
+extern char std_Func_impl_vftable_lambda_0f372fe2;
 extern void MemoryManager_UpdateInitState(char* scratch, int* flag);
 extern void* MemoryManager_Allocate(char* scratch, size_t size, size_t align, size_t hint);
 
@@ -4020,10 +4021,10 @@ struct FuncImpl
 	void* field08;
 	void* field10;
 
-	FuncImpl* std_Func_impl_Move_DebrisInstanceGroup_2(FuncImpl* dest);
+	FuncImpl* std_Func_impl_Move_lambda_0f372fe2(FuncImpl* dest);
 };
 
-FuncImpl* FuncImpl::std_Func_impl_Move_DebrisInstanceGroup_2(FuncImpl* dest)
+FuncImpl* FuncImpl::std_Func_impl_Move_lambda_0f372fe2(FuncImpl* dest)
 {
 	if (dest == 0)
 	{
@@ -4035,22 +4036,22 @@ FuncImpl* FuncImpl::std_Func_impl_Move_DebrisInstanceGroup_2(FuncImpl* dest)
 			std::_Xbad_alloc();
 	}
 
-	dest->vftable = &std_Func_impl_vftable_218;
+	dest->vftable = &std_Func_impl_vftable_lambda_0f372fe2;
 	dest->field08 = this->field08;
 	dest->field10 = this->field10;
 	return dest;
 }
-}   // namespace ns_std_Func_impl_Move_DebrisInstanceGroup_2
+}   // namespace ns_std_Func_impl_Move_lambda_0f372fe2
 
 // @f4 0x142839950
-namespace ns_std_Func_impl_Move_DebrisInstanceGroup_3 {
-// std_Func_impl_Move_DebrisInstanceGroup_3: virtual slot 1 of std::_Func_impl for the stateless lambda
+namespace ns_std_Func_impl_Move_lambda_2e935399 {
+// std_Func_impl_Move_lambda_2e935399: virtual slot 1 of std::_Func_impl for the stateless lambda
 // <lambda_2e9353996ef31dba39c8029ef29317a4>.  It produces a heap clone of the
 // functor, or initialises a caller supplied block when one is given.
 // src: RTTI (vtable and owner symbol of the function)
 extern char MemoryManager_Instance_cbuffer[];
 extern int  MemoryManager_Instance_uiinitFence;
-extern char std_Func_impl_vftable_216[];   // vtable of this _Func_impl
+extern char std_Func_impl_vftable_lambda_2e935399[];   // vtable of this _Func_impl
 
 void MemoryManager_UpdateInitState(void* manager, void* state);
 void* MemoryManager_Allocate(void* manager, uint32_t bytes, uint32_t count, uint32_t flags);
@@ -4064,7 +4065,7 @@ struct FuncImplClone {
     void* callable;
 };
 
-FuncImplClone* std_Func_impl_Move_DebrisInstanceGroup_3(FuncImplClone* self, FuncImplClone* block)
+FuncImplClone* std_Func_impl_Move_lambda_2e935399(FuncImplClone* self, FuncImplClone* block)
 {
     if (!block) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -4073,17 +4074,17 @@ FuncImplClone* std_Func_impl_Move_DebrisInstanceGroup_3(FuncImplClone* self, Fun
         if (!block)
             std::_Xbad_alloc();
     }
-    block->vptr = &std_Func_impl_vftable_216;
+    block->vptr = &std_Func_impl_vftable_lambda_2e935399;
     block->callable = self->callable;
     return block;
 }
-}   // namespace ns_std_Func_impl_Move_DebrisInstanceGroup_3
+}   // namespace ns_std_Func_impl_Move_lambda_2e935399
 
 // @f4 0x1428399c0
-namespace ns_std_Func_impl_Move_DebrisInstanceGroup_4 {
+namespace ns_std_Func_impl_Move_lambda_2f6d6b02 {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern char std_Func_impl_vftable_215;
+extern char std_Func_impl_vftable_lambda_2f6d6b02;
 extern void MemoryManager_UpdateInitState(char* scratch, int* flag);
 extern void* MemoryManager_Allocate(char* scratch, size_t size, size_t align, size_t hint);
 
@@ -4098,10 +4099,10 @@ struct FuncImpl
 	void* field08;
 	void* field10;
 
-	FuncImpl* std_Func_impl_Move_DebrisInstanceGroup_4(FuncImpl* dest);
+	FuncImpl* std_Func_impl_Move_lambda_2f6d6b02(FuncImpl* dest);
 };
 
-FuncImpl* FuncImpl::std_Func_impl_Move_DebrisInstanceGroup_4(FuncImpl* dest)
+FuncImpl* FuncImpl::std_Func_impl_Move_lambda_2f6d6b02(FuncImpl* dest)
 {
 	if (dest == 0)
 	{
@@ -4113,15 +4114,15 @@ FuncImpl* FuncImpl::std_Func_impl_Move_DebrisInstanceGroup_4(FuncImpl* dest)
 			std::_Xbad_alloc();
 	}
 
-	dest->vftable = &std_Func_impl_vftable_215;
+	dest->vftable = &std_Func_impl_vftable_lambda_2f6d6b02;
 	dest->field08 = this->field08;
 	dest->field10 = this->field10;
 	return dest;
 }
-}   // namespace ns_std_Func_impl_Move_DebrisInstanceGroup_4
+}   // namespace ns_std_Func_impl_Move_lambda_2f6d6b02
 
 // @f4 0x142839a40
-namespace ns_std_Func_impl_Move_DebrisInstanceGroup_5 {
+namespace ns_std_Func_impl_Move_lambda_8e243b3f {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -4138,9 +4139,9 @@ struct Object
 	unsigned __int64 u18;
 	char pad20[0x8];
 };
-extern void* std_Func_impl_vftable_213[];
+extern void* std_Func_impl_vftable_lambda_8e243b3f[];
 
-Object* std_Func_impl_Move_DebrisInstanceGroup_5(Object* apThis, void* apWhere)
+Object* std_Func_impl_Move_lambda_8e243b3f(Object* apThis, void* apWhere)
 {
 	if (!apWhere)
 	{
@@ -4151,23 +4152,23 @@ Object* std_Func_impl_Move_DebrisInstanceGroup_5(Object* apThis, void* apWhere)
 			std::_Xbad_alloc();
 	}
 	Object* pObject = static_cast<Object*>(apWhere);
-	pObject->pVtable = std_Func_impl_vftable_213;
+	pObject->pVtable = std_Func_impl_vftable_lambda_8e243b3f;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
 	pObject->u18 = apThis->u18;
 	return pObject;
 }
-}   // namespace ns_std_Func_impl_Move_DebrisInstanceGroup_5
+}   // namespace ns_std_Func_impl_Move_lambda_8e243b3f
 
 // @f4 0x142839ac0
-namespace ns_std_Func_impl_Move_DebrisInstanceGroup_6 {
+namespace ns_std_Func_impl_Move_lambda_caa16e10 {
 // Stand-in for the block this routine fills in: a vtable pointer and one payload word.
 struct CopyableBlock {
     void* vtable;
     void* payload;
 };
 
-extern char std_Func_impl_vftable_212;
+extern char std_Func_impl_vftable_lambda_caa16e10;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -4179,7 +4180,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Move_DebrisInstanceGroup_6(CopyableBlock* source, CopyableBlock* where) {
+CopyableBlock* std_Func_impl_Move_lambda_caa16e10(CopyableBlock* source, CopyableBlock* where) {
     if (where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4189,14 +4190,14 @@ CopyableBlock* std_Func_impl_Move_DebrisInstanceGroup_6(CopyableBlock* source, C
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_212;
+    where->vtable = &std_Func_impl_vftable_lambda_caa16e10;
     where->payload = source->payload;
     return where;
 }
-}   // namespace ns_std_Func_impl_Move_DebrisInstanceGroup_6
+}   // namespace ns_std_Func_impl_Move_lambda_caa16e10
 
 // @f4 0x142839b30
-namespace ns_std_Func_impl_Move_DebrisInstanceGroup_7 {
+namespace ns_std_Func_impl_Move_lambda_cc5f5a55 {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -4213,9 +4214,9 @@ struct Object
 	unsigned __int64 u18;
 	char pad20[0x8];
 };
-extern void* std_Func_impl_vftable_214[];
+extern void* std_Func_impl_vftable_lambda_cc5f5a55[];
 
-Object* std_Func_impl_Move_DebrisInstanceGroup_7(Object* apThis, void* apWhere)
+Object* std_Func_impl_Move_lambda_cc5f5a55(Object* apThis, void* apWhere)
 {
 	if (!apWhere)
 	{
@@ -4226,16 +4227,16 @@ Object* std_Func_impl_Move_DebrisInstanceGroup_7(Object* apThis, void* apWhere)
 			std::_Xbad_alloc();
 	}
 	Object* pObject = static_cast<Object*>(apWhere);
-	pObject->pVtable = std_Func_impl_vftable_214;
+	pObject->pVtable = std_Func_impl_vftable_lambda_cc5f5a55;
 	pObject->u8 = apThis->u8;
 	pObject->u10 = apThis->u10;
 	pObject->u18 = apThis->u18;
 	return pObject;
 }
-}   // namespace ns_std_Func_impl_Move_DebrisInstanceGroup_7
+}   // namespace ns_std_Func_impl_Move_lambda_cc5f5a55
 
 // @f4 0x142839bb0
-namespace ns_std_Func_impl_Move_DebrisInstanceGroup_8 {
+namespace ns_std_Func_impl_Move_lambda_fc0b1edd {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -4249,9 +4250,9 @@ struct Object
 	void** pVtable;
 	char pad08[0x8];
 };
-extern void* std_Func_impl_vftable_217[];
+extern void* std_Func_impl_vftable_lambda_fc0b1edd[];
 
-Object* std_Func_impl_Move_DebrisInstanceGroup_8(Object* apThis, void* apWhere)
+Object* std_Func_impl_Move_lambda_fc0b1edd(Object* apThis, void* apWhere)
 {
 	if (!apWhere)
 	{
@@ -4262,109 +4263,109 @@ Object* std_Func_impl_Move_DebrisInstanceGroup_8(Object* apThis, void* apWhere)
 			std::_Xbad_alloc();
 	}
 	Object* pObject = static_cast<Object*>(apWhere);
-	pObject->pVtable = std_Func_impl_vftable_217;
+	pObject->pVtable = std_Func_impl_vftable_lambda_fc0b1edd;
 	return pObject;
 }
-}   // namespace ns_std_Func_impl_Move_DebrisInstanceGroup_8
+}   // namespace ns_std_Func_impl_Move_lambda_fc0b1edd
 
 // @f4 0x142839c60
-namespace ns_std_Func_impl_Target_type_DebrisInstanceGroup {
+namespace ns_std_Func_impl_Target_type_lambda_0130c5f5 {
 // src: reasoned name
 
 extern unsigned char lambda_0130c5f5_RTTI_Type_Descriptor[];
 
-void* std_Func_impl_Target_type_DebrisInstanceGroup()
+void* std_Func_impl_Target_type_lambda_0130c5f5()
 {
     return lambda_0130c5f5_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_DebrisInstanceGroup
+}   // namespace ns_std_Func_impl_Target_type_lambda_0130c5f5
 
 // @f4 0x142839c70
-namespace ns_std_Func_impl_Target_type_DebrisInstanceGroup_2 {
+namespace ns_std_Func_impl_Target_type_lambda_0f372fe2 {
 // src: reasoned name
 
 extern unsigned char lambda_0f372fe2_RTTI_Type_Descriptor[];
 
-void* std_Func_impl_Target_type_DebrisInstanceGroup_2()
+void* std_Func_impl_Target_type_lambda_0f372fe2()
 {
     return lambda_0f372fe2_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_DebrisInstanceGroup_2
+}   // namespace ns_std_Func_impl_Target_type_lambda_0f372fe2
 
 // @f4 0x142839c80
-namespace ns_std_Func_impl_Target_type_DebrisInstanceGroup_3 {
+namespace ns_std_Func_impl_Target_type_lambda_2e935399 {
 // src: reasoned name
 
 extern unsigned char lambda_2e935399_RTTI_Type_Descriptor[];
 
-void* std_Func_impl_Target_type_DebrisInstanceGroup_3()
+void* std_Func_impl_Target_type_lambda_2e935399()
 {
     return lambda_2e935399_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_DebrisInstanceGroup_3
+}   // namespace ns_std_Func_impl_Target_type_lambda_2e935399
 
 // @f4 0x142839c90
-namespace ns_std_Func_impl_Target_type_DebrisInstanceGroup_4 {
+namespace ns_std_Func_impl_Target_type_lambda_2f6d6b02 {
 // A global singleton instance.
 extern char lambda_2f6d6b02_RTTI_Type_Descriptor[];
 
 // Returns the global instance at lambda_2f6d6b02_RTTI_Type_Descriptor.
-void* std_Func_impl_Target_type_DebrisInstanceGroup_4()
+void* std_Func_impl_Target_type_lambda_2f6d6b02()
 {
     return lambda_2f6d6b02_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_DebrisInstanceGroup_4
+}   // namespace ns_std_Func_impl_Target_type_lambda_2f6d6b02
 
 // @f4 0x142839ca0
-namespace ns_std_Func_impl_Target_type_DebrisInstanceGroup_5 {
+namespace ns_std_Func_impl_Target_type_lambda_8e243b3f {
 // src: reasoned name
 
 extern unsigned char lambda_8e243b3f_RTTI_Type_Descriptor[];
 
-void* std_Func_impl_Target_type_DebrisInstanceGroup_5()
+void* std_Func_impl_Target_type_lambda_8e243b3f()
 {
     return lambda_8e243b3f_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_DebrisInstanceGroup_5
+}   // namespace ns_std_Func_impl_Target_type_lambda_8e243b3f
 
 // @f4 0x142839cb0
-namespace ns_std_Func_impl_Target_type_DebrisInstanceGroup_6 {
+namespace ns_std_Func_impl_Target_type_lambda_caa16e10 {
 // src: reasoned name
 
 extern unsigned char lambda_caa16e10_RTTI_Type_Descriptor[];
 
-void* std_Func_impl_Target_type_DebrisInstanceGroup_6()
+void* std_Func_impl_Target_type_lambda_caa16e10()
 {
     return lambda_caa16e10_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_DebrisInstanceGroup_6
+}   // namespace ns_std_Func_impl_Target_type_lambda_caa16e10
 
 // @f4 0x142839cc0
-namespace ns_std_Func_impl_Target_type_DebrisInstanceGroup_7 {
+namespace ns_std_Func_impl_Target_type_lambda_cc5f5a55 {
 // src: reasoned name
 
 extern unsigned char lambda_cc5f5a55_RTTI_Type_Descriptor[];
 
-void* std_Func_impl_Target_type_DebrisInstanceGroup_7()
+void* std_Func_impl_Target_type_lambda_cc5f5a55()
 {
     return lambda_cc5f5a55_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_DebrisInstanceGroup_7
+}   // namespace ns_std_Func_impl_Target_type_lambda_cc5f5a55
 
 // @f4 0x142839cd0
-namespace ns_std_Func_impl_Target_type_DebrisInstanceGroup_8 {
+namespace ns_std_Func_impl_Target_type_lambda_fc0b1edd {
 // src: reasoned name
 
 extern unsigned char lambda_fc0b1edd_RTTI_Type_Descriptor[];
 
-void* std_Func_impl_Target_type_DebrisInstanceGroup_8()
+void* std_Func_impl_Target_type_lambda_fc0b1edd()
 {
     return lambda_fc0b1edd_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_DebrisInstanceGroup_8
+}   // namespace ns_std_Func_impl_Target_type_lambda_fc0b1edd
 
 // @f4 0x142839ce0
-namespace ns_std_Func_class_Tidy_DebrisInstanceGroup {
+namespace ns_std_Func_class_Tidy_BSShaderProperty {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -4385,7 +4386,7 @@ struct OwnerBlock239D {
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_DebrisInstanceGroup(OwnerBlock239D* self)
+void std_Func_class_Tidy_BSShaderProperty(OwnerBlock239D* self)
 {
     OwnedBlock239D* block = self->owned;
 
@@ -4394,10 +4395,10 @@ void std_Func_class_Tidy_DebrisInstanceGroup(OwnerBlock239D* self)
         self->owned = NULL;
     }
 }
-}   // namespace ns_std_Func_class_Tidy_DebrisInstanceGroup
+}   // namespace ns_std_Func_class_Tidy_BSShaderProperty
 
 // @f4 0x142839d10
-namespace ns_std_Func_class_Tidy_DebrisInstanceGroup_2 {
+namespace ns_std_Func_class_Tidy_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -4418,7 +4419,7 @@ struct OwnerBlock239D {
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_DebrisInstanceGroup_2(OwnerBlock239D* self)
+void std_Func_class_Tidy_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup(OwnerBlock239D* self)
 {
     OwnedBlock239D* block = self->owned;
 
@@ -4427,10 +4428,10 @@ void std_Func_class_Tidy_DebrisInstanceGroup_2(OwnerBlock239D* self)
         self->owned = NULL;
     }
 }
-}   // namespace ns_std_Func_class_Tidy_DebrisInstanceGroup_2
+}   // namespace ns_std_Func_class_Tidy_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup
 
 // @f4 0x142839d40
-namespace ns_std_Func_class_Tidy_DebrisInstanceGroup_3 {
+namespace ns_std_Func_class_Tidy_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2 {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -4451,7 +4452,7 @@ struct OwnerBlock239D {
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_DebrisInstanceGroup_3(OwnerBlock239D* self)
+void std_Func_class_Tidy_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2(OwnerBlock239D* self)
 {
     OwnedBlock239D* block = self->owned;
 
@@ -4460,10 +4461,10 @@ void std_Func_class_Tidy_DebrisInstanceGroup_3(OwnerBlock239D* self)
         self->owned = NULL;
     }
 }
-}   // namespace ns_std_Func_class_Tidy_DebrisInstanceGroup_3
+}   // namespace ns_std_Func_class_Tidy_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2
 
 // @f4 0x142839d70
-namespace ns_std_Func_class_Tidy_DebrisInstanceGroup_4 {
+namespace ns_std_Func_class_Tidy_uint {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -4484,7 +4485,7 @@ struct OwnerBlock239D {
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_DebrisInstanceGroup_4(OwnerBlock239D* self)
+void std_Func_class_Tidy_uint(OwnerBlock239D* self)
 {
     OwnedBlock239D* block = self->owned;
 
@@ -4493,10 +4494,10 @@ void std_Func_class_Tidy_DebrisInstanceGroup_4(OwnerBlock239D* self)
         self->owned = NULL;
     }
 }
-}   // namespace ns_std_Func_class_Tidy_DebrisInstanceGroup_4
+}   // namespace ns_std_Func_class_Tidy_uint
 
 // @f4 0x142839da0
-namespace ns_std_Func_class_Tidy_DebrisInstanceGroup_5 {
+namespace ns_std_Func_class_Tidy_DebrisInstanceNode {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -4517,7 +4518,7 @@ struct OwnerBlock239D {
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_DebrisInstanceGroup_5(OwnerBlock239D* self)
+void std_Func_class_Tidy_DebrisInstanceNode(OwnerBlock239D* self)
 {
     OwnedBlock239D* block = self->owned;
 
@@ -4526,10 +4527,10 @@ void std_Func_class_Tidy_DebrisInstanceGroup_5(OwnerBlock239D* self)
         self->owned = NULL;
     }
 }
-}   // namespace ns_std_Func_class_Tidy_DebrisInstanceGroup_5
+}   // namespace ns_std_Func_class_Tidy_DebrisInstanceNode
 
 // @f4 0x142839dd0
-namespace ns_std_allocator_allocate_DebrisInstanceGroup {
+namespace ns_std_allocator_allocate_lambda_0130c5f5 {
 class MemoryManager;
 class GameAllocator;
 
@@ -4557,11 +4558,11 @@ void* Allocate24ByteElements(GameAllocator*, size_t count)
     }
     return memory;
 }
-}   // namespace ns_std_allocator_allocate_DebrisInstanceGroup
+}   // namespace ns_std_allocator_allocate_lambda_0130c5f5
 
 // @f4 0x142839e40
-namespace ns_std_allocator_allocate_DebrisInstanceGroup_2 {
-// std_allocator_allocate_DebrisInstanceGroup: allocates room for a_count 32-byte items from the engine heap; throws bad_alloc when the size
+namespace ns_std_allocator_allocate_lambda_0f372fe2 {
+// std_allocator_allocate_lambda_0f372fe2: allocates room for a_count 32-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
@@ -4587,10 +4588,10 @@ inline void* HeapAllocate(size_t a_size)
 
 // The allocator object; this function does not use it.
 struct Allocator {
-    Item* std_allocator_allocate_DebrisInstanceGroup(size_t a_count);
+    Item* std_allocator_allocate_lambda_0f372fe2(size_t a_count);
 };
 
-Item* Allocator::std_allocator_allocate_DebrisInstanceGroup(size_t a_count)
+Item* Allocator::std_allocator_allocate_lambda_0f372fe2(size_t a_count)
 {
     void* block = 0;
     if (a_count == 0) {
@@ -4600,10 +4601,10 @@ Item* Allocator::std_allocator_allocate_DebrisInstanceGroup(size_t a_count)
     }
     return static_cast<Item*>(block);
 }
-}   // namespace ns_std_allocator_allocate_DebrisInstanceGroup_2
+}   // namespace ns_std_allocator_allocate_lambda_0f372fe2
 
 // @f4 0x142839eb0
-namespace ns_std_allocator_allocate_DebrisInstanceGroup_3 {
+namespace ns_std_allocator_allocate_lambda_2e935399 {
 class MemoryManager;
 class GameAllocator;
 
@@ -4631,11 +4632,11 @@ void* Allocate24ByteElements(GameAllocator*, size_t count)
     }
     return memory;
 }
-}   // namespace ns_std_allocator_allocate_DebrisInstanceGroup_3
+}   // namespace ns_std_allocator_allocate_lambda_2e935399
 
 // @f4 0x142839f20
-namespace ns_std_allocator_allocate_DebrisInstanceGroup_4 {
-// std_allocator_allocate_DebrisInstanceGroup_2: allocates room for a_count 32-byte items from the engine heap; throws bad_alloc when the size
+namespace ns_std_allocator_allocate_lambda_2f6d6b02 {
+// std_allocator_allocate_lambda_2f6d6b02: allocates room for a_count 32-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
@@ -4661,10 +4662,10 @@ inline void* HeapAllocate(size_t a_size)
 
 // The allocator object; this function does not use it.
 struct Allocator {
-    Item* std_allocator_allocate_DebrisInstanceGroup_2(size_t a_count);
+    Item* std_allocator_allocate_lambda_2f6d6b02(size_t a_count);
 };
 
-Item* Allocator::std_allocator_allocate_DebrisInstanceGroup_2(size_t a_count)
+Item* Allocator::std_allocator_allocate_lambda_2f6d6b02(size_t a_count)
 {
     void* block = 0;
     if (a_count == 0) {
@@ -4674,11 +4675,11 @@ Item* Allocator::std_allocator_allocate_DebrisInstanceGroup_2(size_t a_count)
     }
     return static_cast<Item*>(block);
 }
-}   // namespace ns_std_allocator_allocate_DebrisInstanceGroup_4
+}   // namespace ns_std_allocator_allocate_lambda_2f6d6b02
 
 // @f4 0x142839f90
-namespace ns_std_allocator_allocate_DebrisInstanceGroup_5 {
-// std_allocator_allocate_DebrisInstanceGroup_3: allocates room for a_count 40-byte items from the engine heap; throws bad_alloc when the size
+namespace ns_std_allocator_allocate_lambda_8e243b3f {
+// std_allocator_allocate_lambda_8e243b3f: allocates room for a_count 40-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
@@ -4705,10 +4706,10 @@ inline void* HeapAllocate(size_t a_size)
 
 // The allocator object; this function does not use it.
 struct Allocator {
-    Item* std_allocator_allocate_DebrisInstanceGroup_3(size_t a_count);
+    Item* std_allocator_allocate_lambda_8e243b3f(size_t a_count);
 };
 
-Item* Allocator::std_allocator_allocate_DebrisInstanceGroup_3(size_t a_count)
+Item* Allocator::std_allocator_allocate_lambda_8e243b3f(size_t a_count)
 {
     void* block = 0;
     if (a_count == 0) {
@@ -4718,7 +4719,284 @@ Item* Allocator::std_allocator_allocate_DebrisInstanceGroup_3(size_t a_count)
     }
     return static_cast<Item*>(block);
 }
-}   // namespace ns_std_allocator_allocate_DebrisInstanceGroup_5
+}   // namespace ns_std_allocator_allocate_lambda_8e243b3f
+
+// @f4 0x14283a000
+namespace ns_std_allocator_allocate_lambda_caa16e10 {
+struct MemoryManager;
+struct Allocator;
+struct RenderPassCapture
+{
+    void* shaderProperty;
+    void* renderContext;
+    void* renderPasses;
+};
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
+
+inline RenderPassCapture* AllocateCaptures(size_t count)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    return static_cast<RenderPassCapture*>(
+        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * sizeof(RenderPassCapture), 0, false));
+}
+
+RenderPassCapture* std_allocator_allocate_DebrisInstanceNode(Allocator*, size_t count)
+{
+    RenderPassCapture* captures = 0;
+    if (count)
+    {
+        if (count > static_cast<size_t>(-1) / sizeof(RenderPassCapture) ||
+            !(captures = AllocateCaptures(count)))
+        {
+            std::_Xbad_alloc();
+        }
+    }
+    return captures;
+}
+}   // namespace ns_std_allocator_allocate_lambda_caa16e10
+
+// @f4 0x14283a070
+namespace ns_std_allocator_allocate_lambda_cc5f5a55 {
+// std_allocator_allocate_lambda_cc5f5a55: allocates room for a_count 40-byte items from the engine heap; throws bad_alloc when the size
+// overflows or the heap has no room, returns null for a count of zero.
+// src: reasoned (the shape of an STL allocator's allocate over the engine heap)
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
+extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
+void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
+
+struct Item {
+    uint64_t unk00;  // 00
+    uint64_t unk08;  // 08
+    uint64_t unk10;  // 10
+    uint64_t unk18;  // 18
+    uint64_t unk20;  // 20
+};
+
+// The engine's allocation: start the heap if needed, then take the block from it.
+inline void* HeapAllocate(size_t a_size)
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+}
+
+// The allocator object; this function does not use it.
+struct Allocator {
+    Item* std_allocator_allocate_lambda_cc5f5a55(size_t a_count);
+};
+
+Item* Allocator::std_allocator_allocate_lambda_cc5f5a55(size_t a_count)
+{
+    void* block = 0;
+    if (a_count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
+               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+        std::_Xbad_alloc();
+    }
+    return static_cast<Item*>(block);
+}
+}   // namespace ns_std_allocator_allocate_lambda_cc5f5a55
+
+// @f4 0x14283a0e0
+namespace ns_std_allocator_allocate_lambda_fc0b1edd {
+// std_allocator_allocate_lambda_fc0b1edd: allocates room for a_count 16-byte items from the engine heap; throws bad_alloc when the size
+// overflows or the heap has no room, returns null for a count of zero.
+// src: reasoned (the shape of an STL allocator's allocate over the engine heap)
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
+extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
+void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
+
+struct Item {
+    uint64_t unk00;  // 00
+    uint64_t unk08;  // 08
+};
+
+// The engine's allocation: start the heap if needed, then take the block from it.
+inline void* HeapAllocate(size_t a_size)
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+}
+
+// The allocator object; this function does not use it.
+struct Allocator {
+    Item* std_allocator_allocate_lambda_fc0b1edd(size_t a_count);
+};
+
+Item* Allocator::std_allocator_allocate_lambda_fc0b1edd(size_t a_count)
+{
+    void* block = 0;
+    if (a_count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
+               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+        std::_Xbad_alloc();
+    }
+    return static_cast<Item*>(block);
+}
+}   // namespace ns_std_allocator_allocate_lambda_fc0b1edd
+
+// @f4 0x14283a170
+namespace ns_std_allocator_deallocate_lambda_0130c5f5 {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+void std_allocator_deallocate_lambda_0130c5f5(void*, void* block)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+}
+}   // namespace ns_std_allocator_deallocate_lambda_0130c5f5
+
+// @f4 0x14283a1b0
+namespace ns_std_allocator_deallocate_lambda_0f372fe2 {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+void std_allocator_deallocate_lambda_0f372fe2(void*, void* block)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+}
+}   // namespace ns_std_allocator_deallocate_lambda_0f372fe2
+
+// @f4 0x14283a1f0
+namespace ns_std_allocator_deallocate_lambda_2e935399 {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+void std_allocator_deallocate_lambda_2e935399(void*, void* block)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+}
+}   // namespace ns_std_allocator_deallocate_lambda_2e935399
+
+// @f4 0x14283a230
+namespace ns_std_allocator_deallocate_lambda_2f6d6b02 {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+void std_allocator_deallocate_lambda_2f6d6b02(void*, void* block)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+}
+}   // namespace ns_std_allocator_deallocate_lambda_2f6d6b02
+
+// @f4 0x14283a270
+namespace ns_std_allocator_deallocate_lambda_8e243b3f {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+void std_allocator_deallocate_lambda_8e243b3f(void*, void* block)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+}
+}   // namespace ns_std_allocator_deallocate_lambda_8e243b3f
+
+// @f4 0x14283a2b0
+namespace ns_std_allocator_deallocate_lambda_caa16e10 {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+void std_allocator_deallocate_lambda_caa16e10(void*, void* block)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+}
+}   // namespace ns_std_allocator_deallocate_lambda_caa16e10
+
+// @f4 0x14283a2f0
+namespace ns_std_allocator_deallocate_lambda_cc5f5a55 {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+void std_allocator_deallocate_lambda_cc5f5a55(void*, void* block)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+}
+}   // namespace ns_std_allocator_deallocate_lambda_cc5f5a55
+
+// @f4 0x14283a330
+namespace ns_std_allocator_deallocate_lambda_fc0b1edd {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+void std_allocator_deallocate_lambda_fc0b1edd(void*, void* block)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+}
+}   // namespace ns_std_allocator_deallocate_lambda_fc0b1edd
 
 // @f4 0x142b4bd90
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DebrisInstanceGroup {

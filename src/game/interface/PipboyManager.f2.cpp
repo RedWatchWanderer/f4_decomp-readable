@@ -1,10 +1,248 @@
 // Functions of game/interface/PipboyManager in the original source (src: PDB 1.10.155).
+#define NIPOINT2_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
+#include "BSFixedString.h"
+#include "BSPointerHandle.h"
+#include "BSTEventSink.h"
+#include "BSTSingletonSDM.h"
+#include "NiPointer_NiTexture.h"
+#include <math.h>
+#include <type_traits>
 #include "BSSpinLock.h"
 #include <cstdint>
-#include <math.h>
 #include <float.h>
 #include "Setting.h"
+
+// @f4 0x140c20210
+#pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
+namespace ns_PipboyManager_HandleEvent_MouseMoveEvent {
+#define NIPOINT2_SPECIAL_MEMBERS
+
+class ButtonEvent;
+class CharacterEvent;
+class MouseMoveEvent;
+class CursorMoveEvent;
+class ThumbstickEvent;
+class DeviceConnectEvent;
+class KinectEvent;
+
+// src: RTTI and reasoned event layout.
+class InputEvent
+{
+public:
+    enum HandledResult
+    {
+        kUnhandled,
+        kContinue,
+        kStop
+    };
+
+    virtual ~InputEvent();
+
+    int device;
+    int deviceID;
+    int eventType;
+    InputEvent* next;
+    float timeCode;
+    mutable HandledResult handledResult;
+};
+
+// src: PC_PDB_2019 0x140c20210 for the inheritance and mouse deltas. The ID fields are reasoned.
+class IDEvent : public InputEvent
+{
+public:
+    BSFixedString userEvent;
+    int idCode;
+};
+
+class MouseMoveEvent : public IDEvent
+{
+public:
+    int iMouseInputX;
+    int iMouseInputY;
+};
+
+// src: RTTI and the input callback slots.
+class BSInputEventUser
+{
+public:
+    virtual ~BSInputEventUser();
+    virtual bool ShouldHandleEvent(const InputEvent* apEvent);
+    virtual void HandleEvent(const ButtonEvent* apEvent);
+    virtual void HandleEvent(const CharacterEvent* apEvent);
+    virtual void HandleEvent(const MouseMoveEvent* apEvent);
+    virtual void HandleEvent(const CursorMoveEvent* apEvent);
+    virtual void HandleEvent(const ThumbstickEvent* apEvent);
+    virtual void HandleEvent(const DeviceConnectEvent* apEvent);
+    virtual void HandleEvent(const KinectEvent* apEvent);
+
+    bool inputEventHandlingEnabled;
+};
+
+// src: RTTI. The state after the input interface occupies the rest of the embedded manager.
+class Inventory3DManager : public BSInputEventUser
+{
+    std::aligned_storage<0x130, 8>::type modelState;
+};
+
+// src: PC_PDB_2019 0x140c20210 for the vector type. The component names are reasoned.
+template <class T>
+class BSTPointDefaultOps;
+
+template <class T, class Ops>
+class BSTPoint2
+{
+public:
+    T SqrLength() const { return x * x + y * y; }
+
+    T x;
+    T y;
+};
+
+// src: PC_PDB_2019 0x140c20210 for the member type. The handle fields are reasoned.
+struct BSSoundHandle
+{
+    unsigned int soundID;
+    unsigned int state;
+};
+
+// src: PC_PDB_2019 0x140c20210 for the controller and handle member types.
+class PipboyRadioController
+{
+    float stationFrequency;
+};
+
+namespace InventoryInterface
+{
+    class Handle
+    {
+        unsigned int itemID;
+    };
+}
+
+struct BSAnimationGraphEvent;
+class BSTriShape;
+class BGSNote;
+class BGSTerminal;
+class TESBoundObject;
+class TESObjectREFR;
+class BSInputDeviceManager;
+
+// src: PC_PDB_2019 0x140c20210 for the member type. The pointer layout follows the texture specialization.
+template <>
+class NiPointer<BSTriShape>
+{
+    BSTriShape* m_pObject;
+};
+
+extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
+bool BSInputDeviceManager_QUsingGamepad(BSInputDeviceManager* deviceManager); // src: PC_PDB_2019, IsGamepadConnected.
+
+extern float fPipboyMouseRotateSpeed_uValue_str;
+extern float fPipboyMouseAdjust_uValue_str;
+extern unsigned __int64 appTimer_uiLastTime;
+
+// src: PC_PDB_2019 0x140c20210
+class PipboyManager :
+    public BSTEventSink<BSAnimationGraphEvent>,
+    public BSInputEventUser,
+    public BSTSingletonSDM<PipboyManager, BSTSingletonSDMOpStaticBuffer>
+{
+public:
+    virtual void HandleEvent(const MouseMoveEvent* apEvent);
+
+protected:
+    void SmoothInput();
+    void SetInputGraphVariables();
+
+    typedef BSTPoint2<float, BSTPointDefaultOps<float> > InputPoint;
+
+    BSSoundHandle hPipboyHumSound;
+    InputPoint InputVector;
+    InputPoint NewInput;
+    NiPointer<BSTriShape> spDebugModeGeom;
+    Inventory3DManager _3DModelManager;
+    BGSNote* pHolotapeToLoad;
+    BGSTerminal* pTerminalToLoad;
+    BSFixedString strMenuToOpen;
+    BSFixedString strOpenAnimEvent;
+    BSFixedString strCloseAnimEvent;
+    int eLoweringReason;
+    PipboyRadioController RadioController;
+    TESBoundObject* pItemAnimOnClose;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > FastTravelLocation;
+    InventoryInterface::Handle hInspectRequestItem;
+    unsigned int InspectRequestStack;
+    bool bPipboyExamineMode;
+    bool bPipboyExamineDirtyFlag;
+};
+
+// src: PC_PDB_2019 0x140c20210
+void PipboyManager::HandleEvent(const MouseMoveEvent* apEvent)
+{
+    static_assert(offsetof(MouseMoveEvent, iMouseInputX) == 0x38, "Mouse input layout");
+    static_assert(offsetof(InputEvent, handledResult) == 0x24, "Input event layout");
+    static_assert(offsetof(PipboyManager, NewInput) == 0x2C, "Pipboy input layout");
+    static_assert(offsetof(PipboyManager, _3DModelManager) == 0x40, "Pipboy model layout");
+    static_assert(offsetof(PipboyManager, bPipboyExamineDirtyFlag) == 0x1C5, "Pipboy examine layout");
+
+    if (_3DModelManager.ShouldHandleEvent(apEvent))
+    {
+        _3DModelManager.HandleEvent(apEvent);
+        return;
+    }
+
+    if (!BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager))
+    {
+        NiPoint2 delta(static_cast<float>(apEvent->iMouseInputX),
+                         static_cast<float>(-apEvent->iMouseInputY));
+        const float scale = (static_cast<float>(appTimer_uiLastTime) * 0.001f) * fPipboyMouseRotateSpeed_uValue_str;
+        delta.x *= scale;
+        delta.y *= scale;
+
+        const float deltaLength = sqrtf(delta.SqrLength());
+        if (deltaLength > 1.0f)
+        {
+            const float inverseLength = 1.0f / deltaLength;
+            delta.x *= inverseLength;
+            delta.y *= inverseLength;
+        }
+
+        delta.x *= fPipboyMouseAdjust_uValue_str;
+        delta.y *= fPipboyMouseAdjust_uValue_str;
+
+        const float inputLength = sqrtf(NewInput.SqrLength());
+        if (inputLength > 1.0f)
+        {
+            const float inverseLength = 1.0f / inputLength;
+            NewInput.x *= inverseLength;
+            NewInput.y = inverseLength * NewInput.y;
+        }
+
+        // Q14: Calculate each squared component as its input is updated.
+        NewInput.x += delta.x;
+        float newInputLengthSquared = NewInput.x * NewInput.x;
+        NewInput.y += delta.y;
+        newInputLengthSquared += NewInput.y * NewInput.y;
+
+        const float newInputLength = sqrtf(newInputLengthSquared);
+        if (newInputLength > 1.0f)
+        {
+            const float inverseLength = 1.0f / newInputLength;
+            NewInput.x *= inverseLength;
+            NewInput.y *= inverseLength;
+        }
+
+        SmoothInput();
+        SetInputGraphVariables();
+
+        bPipboyExamineDirtyFlag = true;
+        apEvent->handledResult = InputEvent::kStop;
+    }
+}
+}   // namespace ns_PipboyManager_HandleEvent_MouseMoveEvent
+#pragma pop_macro("NIPOINT2_SPECIAL_MEMBERS")
 
 // @f4 0x140c20420
 namespace ns_PipboyManager_Update {
@@ -70,12 +308,12 @@ extern "C" {
     void PipboyRadioController_UpdateStationChase(void* p);
     extern float BSTPoint2_float_BSTPointDefaultOps_float_ZERO;
     extern float BSTPoint2_float_BSTPointDefaultOps_float_ZERO_y;
-    extern Global8D0898* BSTSingletonSDMBase_pinstanceS_26;
+    extern Global8D0898* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     extern GlobalAA4388* pPlayer_2;
     extern float appTimer_fRealTimeDelta;
-    extern float fCellAppTime_2;
-    extern GlobalEB28* BSTSingletonSDMBase_pinstanceS_6;
-    extern void* pSaveLoadManager_2;
+    extern float fCellAppTime;
+    extern GlobalEB28* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+    extern void* pSaveLoadManager;
     extern uint64_t appTimer_uiLastTime;
     extern uint64_t uiAutoSaveTime;
 }
@@ -95,7 +333,7 @@ void match(Target0C20420* self) {
             PipboyManager_SmoothInput(self);
             PipboyManager_SetInputGraphVariables(self);
         }
-        Global8D0898* g = BSTSingletonSDMBase_pinstanceS_26;
+        Global8D0898* g = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         if (g->m1e0 > 0 && !UI_GetMenuOpen_BSFixedString(g, InterfaceStrings_QPauseMenu())) {
             typedef void (*VFn4F8)(GlobalAA4388*, float);
             ((VFn4F8)pPlayer_2->vtbl[0x4f8 / 8])(pPlayer_2, appTimer_fRealTimeDelta);
@@ -103,18 +341,18 @@ void match(Target0C20420* self) {
             msg.pad08 = 0;
             msg.m10 = 1;
             msg.m18 = 0;
-            msg.f00 = fCellAppTime_2;
+            msg.f00 = fCellAppTime;
             typedef void* (*VFn458)(GlobalAA4388*, uint8_t);
             void* p = ((VFn458)pPlayer_2->vtbl[0x458 / 8])(pPlayer_2, 1);
             if (p) {
                 NiAVObject_Update(p, &msg);
             }
             typedef void (*VFn18)(GlobalEB28*);
-            ((VFn18)BSTSingletonSDMBase_pinstanceS_6->vtbl[0x18 / 8])(BSTSingletonSDMBase_pinstanceS_6);
+            ((VFn18)BSTSingletonSDMBase_pinstanceS_PlayerCamera->vtbl[0x18 / 8])(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
         }
     } else {
         if (self->m1e1) {
-            BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager_2, 1);
+            BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager, 1);
             uiAutoSaveTime = appTimer_uiLastTime;
             self->m1e1 = 0;
         }
@@ -172,7 +410,7 @@ extern PlayerReference *pPlayer_2;
 extern ParameterName strPipboyInputMagnitude, strPipboyInputX, strPipboyInputY, strPipboyInputXScaled,
     strPipboyInputYScaled, strZeroToOneAngle;
 extern float fPipboyRotationInputScalar_uValue_str;
-void IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_float(AnimationGraphHolder *, const ParameterName &, float);
+void IAnimationGraphManagerHolder_SetGraphVariable_float(AnimationGraphHolder *, const ParameterName &, float);
 
 // Publishes the Pip-Boy input axes and heading to the player animation graph.
 void PipboyManager_SetInputGraphVariables(StickInput *input) {
@@ -189,15 +427,15 @@ void PipboyManager_SetInputGraphVariables(StickInput *input) {
     }
   }
 
-  IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_float(&pPlayer_2->graph, strPipboyInputMagnitude, axis.length());
-  IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_float(&pPlayer_2->graph, strPipboyInputX, (axis.x - -1.0f) * 0.5f);
-  IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_float(&pPlayer_2->graph, strPipboyInputY, (axis.y - -1.0f) * 0.5f);
-  IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_float(&pPlayer_2->graph, strPipboyInputXScaled, fPipboyRotationInputScalar_uValue_str * axis.x);
-  IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_float(&pPlayer_2->graph, strPipboyInputYScaled, fPipboyRotationInputScalar_uValue_str * axis.y);
+  IAnimationGraphManagerHolder_SetGraphVariable_float(&pPlayer_2->graph, strPipboyInputMagnitude, axis.length());
+  IAnimationGraphManagerHolder_SetGraphVariable_float(&pPlayer_2->graph, strPipboyInputX, (axis.x - -1.0f) * 0.5f);
+  IAnimationGraphManagerHolder_SetGraphVariable_float(&pPlayer_2->graph, strPipboyInputY, (axis.y - -1.0f) * 0.5f);
+  IAnimationGraphManagerHolder_SetGraphVariable_float(&pPlayer_2->graph, strPipboyInputXScaled, fPipboyRotationInputScalar_uValue_str * axis.x);
+  IAnimationGraphManagerHolder_SetGraphVariable_float(&pPlayer_2->graph, strPipboyInputYScaled, fPipboyRotationInputScalar_uValue_str * axis.y);
 
   float angle;
   if (StickPoint(axis.x, axis.y).length() == 0.0f) {
-    IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_float(&pPlayer_2->graph, strZeroToOneAngle, 0.0f);
+    IAnimationGraphManagerHolder_SetGraphVariable_float(&pPlayer_2->graph, strZeroToOneAngle, 0.0f);
   } else {
     StickPoint direction = unitDirection(axis);
     angle =
@@ -206,7 +444,7 @@ void PipboyManager_SetInputGraphVariables(StickInput *input) {
       angle = fmodf(angle, 1.0f);
     else if (angle < 0.0f)
       angle = fmodf(angle, 1.0f) + 1.0f;
-    IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_float(&pPlayer_2->graph, strZeroToOneAngle, angle);
+    IAnimationGraphManagerHolder_SetGraphVariable_float(&pPlayer_2->graph, strZeroToOneAngle, angle);
   }
 }
 }   // namespace ns_PipboyManager_SetInputGraphVariables

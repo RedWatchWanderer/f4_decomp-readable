@@ -3,7 +3,7 @@
 #include <intrin.h>
 
 // @f4 0x141f676b0
-namespace ns_BSEventOnFalseToTrueModifier_ctor_BSEventOnFalseToTrueModifier {
+namespace ns_BSEventOnFalseToTrueModifier_ctor_2 {
 // BSEventOnFalseToTrueModifier copy constructor (src: RTTI vtable names stored). Copies the
 // three event slots (enable flag, test flag, event id and payload) and clears the
 // per-slot "active last frame" flags.
@@ -67,18 +67,18 @@ struct hkbEventProperty {
     hkRefPtr payload;    // +0x08
 };
 
-class hkbNode_ctor_hkbNode_ {
+class hkbNode_ctor_ {
 public:
-    hkbNode_ctor_hkbNode_(const hkbNode_ctor_hkbNode_& o);
-    virtual ~hkbNode_ctor_hkbNode_();
+    hkbNode_ctor_(const hkbNode_ctor_& o);
+    virtual ~hkbNode_ctor_();
     uint8_t unk08[0x28];
     struct Flags { uint64_t bits; void Or(uint64_t m) { bits |= m; } } flags; // +0x30
     uint8_t unk38[0x18];
 };
 
-class hkbModifier : public hkbNode_ctor_hkbNode_ {
+class hkbModifier : public hkbNode_ctor_ {
 public:
-    hkbModifier(const hkbModifier& o) : hkbNode_ctor_hkbNode_(o) { enable = o.enable; }
+    hkbModifier(const hkbModifier& o) : hkbNode_ctor_(o) { enable = o.enable; }
     virtual ~hkbModifier();
     bool enable;         // +0x50
 };
@@ -143,4 +143,4 @@ BSEventOnFalseToTrueModifier::BSEventOnFalseToTrueModifier(const BSEventOnFalseT
     slot2ActivatedLastFrame = false;
     slot3ActivatedLastFrame = false;
 }
-}   // namespace ns_BSEventOnFalseToTrueModifier_ctor_BSEventOnFalseToTrueModifier
+}   // namespace ns_BSEventOnFalseToTrueModifier_ctor_2

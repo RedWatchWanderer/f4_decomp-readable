@@ -76,7 +76,7 @@ struct ScrapHeap {
     char pad00[0x08];
 };
 
-extern "C" void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, uint64_t count, uint64_t itemSize);
+extern "C" void* ScrapHeap_Allocate(ScrapHeap* heap, uint64_t count, uint64_t itemSize);
 
 // A holder of the thread scrap heap.  src: reasoned name
 struct ScrapHeapRef {
@@ -86,7 +86,7 @@ struct ScrapHeapRef {
 // Allocates an array from the holder's scrap heap.
 void* BSTObjectArenaScrapAlloc_Allocate(ScrapHeapRef* self, uint32_t count)
 {
-    return ScrapHeap_Allocate_u_int64_u_int64(self->heap, count, 8);
+    return ScrapHeap_Allocate(self->heap, count, 8);
 }
 }   // namespace ns_BSTObjectArenaScrapAlloc_Allocate
 

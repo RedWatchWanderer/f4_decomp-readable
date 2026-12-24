@@ -12,7 +12,7 @@
 namespace ns_NiPSysColorModifier_CreateClone {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
@@ -24,8 +24,8 @@ public:
 
 struct ScopedMemoryContext_141c6d910
 {
-    explicit ScopedMemoryContext_141c6d910(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext_141c6d910() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext_141c6d910(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext_141c6d910() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -33,11 +33,11 @@ struct ScopedMemoryContext_141c6d910
 class NiCloningProcess;
 
 // base class NiPSysModifier (ctor at 0x141c65180)
-class NiPSysModifier_ctor_void_
+class NiPSysModifier_ctor_
 {
 public:
-    NiPSysModifier_ctor_void_() throw();
-    virtual ~NiPSysModifier_ctor_void_() throw();
+    NiPSysModifier_ctor_() throw();
+    virtual ~NiPSysModifier_ctor_() throw();
 
     static void* operator new(size_t size) throw()
     {
@@ -50,7 +50,7 @@ public:
 };
 
 // src: RTTI
-class NiPSysColorModifier : public NiPSysModifier_ctor_void_
+class NiPSysColorModifier : public NiPSysModifier_ctor_
 {
 public:
     NiPSysColorModifier() throw() : m_spColorData(0), m_fLoKeyTime(0), m_fHiKeyTime(0) {}
@@ -96,9 +96,9 @@ public:
     uint8_t keyStride;
 };
 
-class NiPSysModifier_ctor_BSFixedString_u_int_ {
+class NiPSysModifier_ctor_BSFixedString_ {
 public:
-    NiPSysModifier_ctor_BSFixedString_u_int_(const BSFixedString& name, uint32_t order) throw();
+    NiPSysModifier_ctor_BSFixedString_(const BSFixedString& name, uint32_t order) throw();
     virtual void Slot0();
     void* field08;
     void* field10;
@@ -127,7 +127,7 @@ public:
     NiColorData* p;
 };
 
-class NiPSysColorModifier : public NiPSysModifier_ctor_BSFixedString_u_int_ {
+class NiPSysColorModifier : public NiPSysModifier_ctor_BSFixedString_ {
 public:
     virtual void Slot0();
     ColorDataPtr colorData;
@@ -479,7 +479,7 @@ bool NiPSysColorModifier_IsEqual(NiPSysColorModifier* self, NiPSysColorModifier*
 }   // namespace ns_NiPSysColorModifier_IsEqual
 
 // @f4 0x141c6dcd0
-namespace ns_NiPSysColorModifier_ctor_char_NiColorData {
+namespace ns_NiPSysColorModifier_ctor_char {
 class BSFixedString {
 public:
     BSFixedString(const char* text) throw();
@@ -500,9 +500,9 @@ public:
     uint8_t keyStride;
 };
 
-class NiPSysModifier_ctor_BSFixedString_u_int_ {
+class NiPSysModifier_ctor_BSFixedString_ {
 public:
-    NiPSysModifier_ctor_BSFixedString_u_int_(const BSFixedString& name, uint32_t order) throw();
+    NiPSysModifier_ctor_BSFixedString_(const BSFixedString& name, uint32_t order) throw();
     virtual void Slot0();
     void* field08;
     void* field10;
@@ -530,7 +530,7 @@ public:
     NiColorData* p;
 };
 
-class NiPSysColorModifier : public NiPSysModifier_ctor_BSFixedString_u_int_ {
+class NiPSysColorModifier : public NiPSysModifier_ctor_BSFixedString_ {
 public:
     NiPSysColorModifier(const char* name, NiColorData* data) throw();
     virtual void Slot0();
@@ -540,7 +540,7 @@ public:
 };
 
 NiPSysColorModifier::NiPSysColorModifier(const char* name, NiColorData* data) throw()
-    : NiPSysModifier_ctor_BSFixedString_u_int_(BSFixedString(name), 0xbb8)
+    : NiPSysModifier_ctor_BSFixedString_(BSFixedString(name), 0xbb8)
 {
     firstKey = 0;
     lastKey = 0;
@@ -558,7 +558,7 @@ NiPSysColorModifier::NiPSysColorModifier(const char* name, NiColorData* data) th
         }
     }
 }
-}   // namespace ns_NiPSysColorModifier_ctor_char_NiColorData
+}   // namespace ns_NiPSysColorModifier_ctor_char
 
 // @f4 0x141c6dd90
 namespace ns_NiPSysColorModifier_Update {
@@ -724,7 +724,7 @@ bool NiPSysColorModifier::Update(float fTime, NiPSysData* pkData, NiPoint3* apPo
 }   // namespace ns_NiPSysColorModifier_Update
 
 // @f4 0x141c6df20
-namespace ns_NiPSysColorModifier_ctor_void {
+namespace ns_NiPSysColorModifier_ctor {
 struct Object
 {
 	void** pVtable;
@@ -733,17 +733,17 @@ struct Object
 	unsigned __int64 u38;
 };
 extern void* NiPSysColorModifier_vftable[];
-void NiPSysModifier_ctor_void(Object* apThis);
+void NiPSysModifier_ctor(Object* apThis);
 
 Object* NiPSysColorModifier_ctor(Object* apThis)
 {
-	NiPSysModifier_ctor_void(apThis);
+	NiPSysModifier_ctor(apThis);
 	apThis->pVtable = NiPSysColorModifier_vftable;
 	apThis->u30 = 0;
 	apThis->u38 = 0;
 	return apThis;
 }
-}   // namespace ns_NiPSysColorModifier_ctor_void
+}   // namespace ns_NiPSysColorModifier_ctor
 
 // @f4 0x141c6df60
 namespace ns_CreateNS_NiPSysColorModifier_Create {

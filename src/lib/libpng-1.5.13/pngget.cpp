@@ -13,7 +13,7 @@ struct Object
     uint32_t value;
 };
 
-uint32_t png_get_valid_2(Object* object, const Object* other, uint32_t mask)
+uint32_t png_get_valid(Object* object, const Object* other, uint32_t mask)
 {
     if (object == nullptr || other == nullptr)
         return 0;
@@ -29,7 +29,7 @@ struct Object
     void* result;
 };
 
-void* png_get_rowbytes_2(Object* object, Object* source)
+void* png_get_rowbytes(Object* object, Object* source)
 {
     if (object != nullptr)
     {
@@ -273,7 +273,7 @@ struct Local8
 	char pad04[0x4];
 };
 
-unsigned int png_muldiv_2(void*, unsigned int, unsigned int, unsigned int);
+unsigned int png_muldiv(void*, unsigned int, unsigned int, unsigned int);
 
 unsigned int png_get_pixel_aspect_ratio_fixed(unsigned __int64 auiArg0, Arg1* apArg1)
 {
@@ -294,7 +294,7 @@ unsigned int png_get_pixel_aspect_ratio_fixed(unsigned __int64 auiArg0, Arg1* ap
 	{
 	if (v1 <= 0x7fffffff)
 	{
-	unsigned int r0 = png_muldiv_2(&kLocal8, v1, 0x186a0, v0);
+	unsigned int r0 = png_muldiv(&kLocal8, v1, 0x186a0, v0);
 	if ((unsigned int)r0)
 	{
 	return kLocal8.u0;
@@ -312,11 +312,11 @@ unsigned int png_get_pixel_aspect_ratio_fixed(unsigned __int64 auiArg0, Arg1* ap
 
 // @f4 0x1424659e0
 namespace ns_ppi_from_ppm {
-extern "C" int png_muldiv_2(uint32_t* out, uint32_t value, int a3, int a4);
+extern "C" int png_muldiv(uint32_t* out, uint32_t value, int a3, int a4);
 
 uint32_t ppi_from_ppm(uint32_t arg) {
     uint32_t out;
-    if (arg > 0x7fffffffu || !png_muldiv_2(&out, arg, 0x7f, 0x1388))
+    if (arg > 0x7fffffffu || !png_muldiv(&out, arg, 0x7f, 0x1388))
         return 0;
     return out;
 }
@@ -324,7 +324,7 @@ uint32_t ppi_from_ppm(uint32_t arg) {
 
 // @f4 0x142465a20
 namespace ns_png_get_pixels_per_inch {
-int png_muldiv_2(__int64, int, int, int);
+int png_muldiv(__int64, int, int, int);
 
 int png_get_pixels_per_inch(__int64 value, __int64 obj)
 {
@@ -342,7 +342,7 @@ int png_get_pixels_per_inch(__int64 value, __int64 obj)
     done:
     value2 = 0;
     done2:
-    if ((unsigned int)png_muldiv_2((__int64)&value3, value2, 127, 5000) == 0) goto again;
+    if ((unsigned int)png_muldiv((__int64)&value3, value2, 127, 5000) == 0) goto again;
     return (unsigned int)(int)value3;
 }
 }   // namespace ns_png_get_pixels_per_inch
@@ -351,7 +351,7 @@ int png_get_pixels_per_inch(__int64 value, __int64 obj)
 namespace ns_png_get_x_pixels_per_inch {
 // src: reasoned name (resolves a form value from its runtime state).
 
-extern "C" int32_t png_muldiv_2(int32_t* result, uint32_t valueId, int32_t minValue,
+extern "C" int32_t png_muldiv(int32_t* result, uint32_t valueId, int32_t minValue,
                                  int32_t maxValue);
 
 struct FormState
@@ -373,12 +373,12 @@ int32_t png_get_x_pixels_per_inch(void* owner, FormState* state)
         uint32_t valueId = state->m_uValueId88;
         if (valueId > 0x7fffffff)
             return 0;
-        if (!png_muldiv_2(&value, valueId, 0x7f, 0x1388))
+        if (!png_muldiv(&value, valueId, 0x7f, 0x1388))
             goto fail;
     }
     else
     {
-        if (!png_muldiv_2(&value, 0, 0x7f, 0x1388))
+        if (!png_muldiv(&value, 0, 0x7f, 0x1388))
             goto fail;
     }
     return value;
@@ -390,7 +390,7 @@ fail:
 
 // @f4 0x142465ae0
 namespace ns_png_get_y_pixels_per_inch {
-int png_muldiv_2(__int64, int, int, int);
+int png_muldiv(__int64, int, int, int);
 
 int png_get_y_pixels_per_inch(__int64 value, __int64 obj)
 {
@@ -407,7 +407,7 @@ int png_get_y_pixels_per_inch(__int64 value, __int64 obj)
     done:
     value2 = 0;
     done2:
-    if ((unsigned int)png_muldiv_2((__int64)&value3, value2, 127, 5000) == 0) goto again;
+    if ((unsigned int)png_muldiv((__int64)&value3, value2, 127, 5000) == 0) goto again;
     return (unsigned int)(int)value3;
 }
 }   // namespace ns_png_get_y_pixels_per_inch
@@ -416,7 +416,7 @@ int png_get_y_pixels_per_inch(__int64 value, __int64 obj)
 namespace ns_png_get_gAMA {
 extern double real_3ee4f8b588e368f1;
 
-uint64_t png_get_gAMA_2(int64_t argument1,int64_t argument2,double *argument3)
+uint64_t png_get_gAMA(int64_t argument1,int64_t argument2,double *argument3)
 {
   if (((argument1 == 0) || (argument2 == 0)) || ((*(uint8_t *)(argument2 + 8) & 1) == 0)) {
     return 0;
@@ -635,9 +635,9 @@ struct Arg6
 	unsigned int u0;
 };
 
-void png_check_IHDR_2(unsigned __int64, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
+void png_check_IHDR(unsigned __int64, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
 
-unsigned int png_get_IHDR_2(unsigned __int64 auiArg0, Arg1* apArg1, Arg2* apArg2, Arg3* apArg3, Arg4* apArg4, Arg5* apArg5, Arg6* apArg6, Arg7* apArg7, Arg8* apArg8)
+unsigned int png_get_IHDR(unsigned __int64 auiArg0, Arg1* apArg1, Arg2* apArg2, Arg3* apArg3, Arg4* apArg4, Arg5* apArg5, Arg6* apArg6, Arg7* apArg7, Arg8* apArg8)
 {
 	if (auiArg0)
 	{
@@ -667,7 +667,7 @@ unsigned int png_get_IHDR_2(unsigned __int64 auiArg0, Arg1* apArg1, Arg2* apArg2
 	{
 	apArg6->u0 = apArg1->u28;
 	}
-	png_check_IHDR_2(auiArg0, apArg1->u0, apArg1->u4, apArg1->u24, apArg1->u25, apArg1->u28, apArg1->u26, apArg1->u27);
+	png_check_IHDR(auiArg0, apArg1->u0, apArg1->u4, apArg1->u24, apArg1->u25, apArg1->u28, apArg1->u26, apArg1->u27);
 	return 1;
 	}
 	}
@@ -709,7 +709,7 @@ uint32_t png_get_sCAL(void* context, NumericRangeInfo* info, uint32_t* rangeType
 
 // @f4 0x1424668a0
 namespace ns_png_get_sBIT {
-uint32_t png_get_sBIT_2(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t png_get_sBIT(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     if (!(arg1 == 0)) {
         if (!(arg2 == 0)) {

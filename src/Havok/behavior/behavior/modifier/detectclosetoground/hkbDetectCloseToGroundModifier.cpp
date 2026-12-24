@@ -5,7 +5,7 @@
 #include <new>
 
 // @f4 0x141ecf1c0
-namespace ns_hkbDetectCloseToGroundModifier_ctor_void {
+namespace ns_hkbDetectCloseToGroundModifier_ctor {
 enum hkbNodeType { HKB_NODE_TYPE_DETECT_CLOSE_TO_GROUND_MODIFIER = 0x5c };
 
 struct hkBool
@@ -85,10 +85,10 @@ hkbDetectCloseToGroundModifier::hkbDetectCloseToGroundModifier()
       m_isCloseToGround(false)
 {
 }
-}   // namespace ns_hkbDetectCloseToGroundModifier_ctor_void
+}   // namespace ns_hkbDetectCloseToGroundModifier_ctor
 
 // @f4 0x141ecf220
-namespace ns_hkbDetectCloseToGroundModifier_ctor_hkbDetectCloseToGroundModifier {
+namespace ns_hkbDetectCloseToGroundModifier_ctor_2 {
 struct Object;
 struct Object2;
 struct Object3;
@@ -122,11 +122,11 @@ struct Object3
 extern unsigned char hkbModifier_vftable[];
 extern unsigned char hkbDetectCloseToGroundModifier_vftable[];
 void hkString_memCpy(Object3*, void*, int);
-void hkbNode_ctor_hkbNode(void*, void*);
+void hkbNode_ctor(void*, void*);
 
-void* hkbDetectCloseToGroundModifier_ctor_hkbDetectCloseToGroundModifier(Object* apArg1, Object2* apArg2)
+void* hkbDetectCloseToGroundModifier_ctor(Object* apArg1, Object2* apArg2)
 {
-    hkbNode_ctor_hkbNode(apArg1, apArg2);
+    hkbNode_ctor(apArg1, apArg2);
     apArg1->m0 = hkbModifier_vftable;
     apArg1->m50 = apArg2->m50;
     apArg1->m0 = hkbDetectCloseToGroundModifier_vftable;
@@ -137,7 +137,7 @@ void* hkbDetectCloseToGroundModifier_ctor_hkbDetectCloseToGroundModifier(Object*
     hkString_memCpy(sub, &apArg2->m58, 0x20);
     return apArg1;
 }
-}   // namespace ns_hkbDetectCloseToGroundModifier_ctor_hkbDetectCloseToGroundModifier
+}   // namespace ns_hkbDetectCloseToGroundModifier_ctor_2
 
 // @f4 0x141ecf290
 namespace ns_hkbDetectCloseToGroundModifier_activate {
@@ -274,10 +274,10 @@ struct Resolver
     int16_t animBoneIndexField;
 };
 
-extern const char string_1587[];
-extern const char string_2022[];
-extern uint8_t string_2327;
-extern uint8_t string_2328;
+extern const char str_boneIndex[];
+extern const char str_animBoneIndex[];
+extern uint8_t str_You_must_specify_a_valid_bone_index_for;
+extern uint8_t str_You_cannot_specify_both_a_ragdoll_bone_a;
 
 void* hkbVariableBindingSet_findBindingByMemberPath(void* holder, const char* name);
 void hkStringPtr_operator_assign_char(void*,const char*);
@@ -286,15 +286,15 @@ bool hkbDetectCloseToGroundModifier_isValid(Resolver* object, void* unused, void
 {
     void* holder = object->holder;
     bool hasBone = object->boneIndexField >= 0
-        || (holder != 0 && hkbVariableBindingSet_findBindingByMemberPath(holder, string_1587) != 0);
+        || (holder != 0 && hkbVariableBindingSet_findBindingByMemberPath(holder, str_boneIndex) != 0);
     bool hasAnimBone = object->animBoneIndexField >= 0
-        || (holder != 0 && hkbVariableBindingSet_findBindingByMemberPath(holder, string_2022) != 0);
+        || (holder != 0 && hkbVariableBindingSet_findBindingByMemberPath(holder, str_animBoneIndex) != 0);
 
     if (!hasBone)
     {
         if (!hasAnimBone)
         {
-            hkStringPtr_operator_assign_char(target, (const char*)&string_2327);
+            hkStringPtr_operator_assign_char(target, (const char*)&str_You_must_specify_a_valid_bone_index_for);
             return false;
         }
     }
@@ -302,7 +302,7 @@ bool hkbDetectCloseToGroundModifier_isValid(Resolver* object, void* unused, void
     {
         if (hasAnimBone)
         {
-            hkStringPtr_operator_assign_char(target, (const char*)&string_2328);
+            hkStringPtr_operator_assign_char(target, (const char*)&str_You_cannot_specify_both_a_ragdoll_bone_a);
             return false;
         }
     }

@@ -3,6 +3,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <new>
+#include "BSTArray.h"
 
 // @f4 0x142b505f0
 namespace ns_init_std_Error_objects_int_Generic_object_BSSystemMonitorPCH {
@@ -38,7 +39,7 @@ void init_std_Error_objects_int_System_object_BSSystemMonitorPCH()
 }   // namespace ns_init_std_Error_objects_int_System_object_BSSystemMonitorPCH
 
 // @f4 0x142b50620
-namespace ns_init_std_num_put_id_BSSystemMonitorPCH {
+namespace ns_init_std_num_put_id_char_BSSystemMonitorPCH {
 // std::locale::id with dllimport constructor to force DLL import calls.
 // src: PDB 1.10.155
 namespace std {
@@ -53,16 +54,16 @@ namespace std {
 
 // Two adjacent facet id stamps built by the standard library's id constructor.
 // Declared as unsigned char[] per DECLS.txt; the real type is std::locale::id.
-extern unsigned char std_num_put_id[];
-extern unsigned char std_num_put_id_2[];
+extern unsigned char std_num_put_id_char[];
+extern unsigned char std_num_put_id_wchar_t[];
 
 // Dynamic initializer for 'std::num_put<char,std::back_insert_iterator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >::id'
 // src: PDB 1.10.155
-void init_std_num_put_id_BSSystemMonitorPCH()
+void init_std_num_put_id_char_BSSystemMonitorPCH()
 {
-    new (static_cast<void*>(std_num_put_id)) std::locale::id(0);
+    new (static_cast<void*>(std_num_put_id_char)) std::locale::id(0);
 }
-}   // namespace ns_init_std_num_put_id_BSSystemMonitorPCH
+}   // namespace ns_init_std_num_put_id_char_BSSystemMonitorPCH
 
 // @f4 0x142b50640
 namespace ns_init_DEG_10_BSSystemMonitorPCH {
@@ -242,3 +243,42 @@ void init_DEG_90_BSSystemMonitorPCH()
 	DEG_90_BSSystemMonitorPCH = real_42b40000 * DEG_1_BSSystemMonitorPCH;
 }
 }   // namespace ns_init_DEG_90_BSSystemMonitorPCH
+
+// @f4 0x142c0bcb0
+namespace ns_atexit_std_Error_objects_int_Generic_object_BSSystemMonitorPCH {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char std_error_category_vftable;
+extern void* std_Error_objects_int_Generic_object;
+
+void atexit_std_Error_objects_int_Generic_object_BSSystemMonitorPCH()
+{
+    std_Error_objects_int_Generic_object = &std_error_category_vftable;
+}
+}   // namespace ns_atexit_std_Error_objects_int_Generic_object_BSSystemMonitorPCH
+
+// @f4 0x142c0bcc0
+namespace ns_atexit_std_Error_objects_int_Iostream_object_BSSystemMonitorPCH {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char std_error_category_vftable;
+extern void* std_Error_objects_int_Iostream_object;
+
+void atexit_std_Error_objects_int_Iostream_object_BSSystemMonitorPCH()
+{
+    std_Error_objects_int_Iostream_object = &std_error_category_vftable;
+}
+}   // namespace ns_atexit_std_Error_objects_int_Iostream_object_BSSystemMonitorPCH
+
+// @f4 0x142c0bcd0
+namespace ns_atexit_std_Error_objects_int_System_object_BSSystemMonitorPCH {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char std_error_category_vftable;
+extern void* std_Error_objects_int_System_object;
+
+void atexit_std_Error_objects_int_System_object_BSSystemMonitorPCH()
+{
+    std_Error_objects_int_System_object = &std_error_category_vftable;
+}
+}   // namespace ns_atexit_std_Error_objects_int_System_object_BSSystemMonitorPCH

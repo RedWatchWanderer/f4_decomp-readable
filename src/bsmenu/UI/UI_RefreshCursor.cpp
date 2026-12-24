@@ -107,8 +107,8 @@ public:
     void UnlockRead();
 };
 
-extern BSReadWriteLock MenuStackRWLock_2;   // MenuStackRWLock
-extern BSReadWriteLock MenuMapRWLock_2;   // MenuMapRWLock
+extern BSReadWriteLock MenuStackRWLock;   // MenuStackRWLock
+extern BSReadWriteLock MenuMapRWLock;   // MenuMapRWLock
 
 template <class K, class V>
 struct BSTScatterTableDefaultKVStorage {
@@ -256,11 +256,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -283,7 +283,7 @@ public:
     bool HasMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeType) const;
 };
 
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;   // UIMessageQueue::pinstanceS
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;   // UIMessageQueue::pinstanceS
 
 class UI : public BSInputEventReceiver,
            public BSTSingletonSDM<UI, BSTSingletonSDMOpStaticBuffer>,
@@ -307,18 +307,18 @@ void UI::RefreshCursor()
 
     Scaleform::Ptr<IMenu> spTopMenu;
     UIMenuEntry cursorEntry;
-    MenuMapRWLock_2.LockForRead();
+    MenuMapRWLock.LockForRead();
     MenuMap.GetAt(InterfaceStrings::QCursorMenu(), cursorEntry);
-    MenuMapRWLock_2.UnlockRead();
+    MenuMapRWLock.UnlockRead();
 
-    MenuStackRWLock_2.LockForRead();
+    MenuStackRWLock.LockForRead();
     typedef BSTArray<Scaleform::Ptr<IMenu> >::iterator MenuIterator;
     for (MenuIterator it = MenuStack.rbegin(); !spTopMenu.pObject && it != MenuStack.rend(); --it) {
         IMenu* pMenu = (*it).pObject;
         if (pMenu->ucDepthPriority < 20 && !((pMenu->uiMenuFlags & 0x4000u) > 0))
             spTopMenu = *it;
     }
-    MenuStackRWLock_2.UnlockRead();
+    MenuStackRWLock.UnlockRead();
 
     IMenu* pTopMenu = spTopMenu.pObject;
     IMenu* pCursorMenu = cursorEntry.spUnknown00.pObject;
@@ -329,7 +329,7 @@ void UI::RefreshCursor()
     } else {
         bool bCursorOpen = GetMenuOpen(InterfaceStrings::QCursorMenu());
         if (!bCursorOpen) {
-            UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_35;
+            UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
             bCursorOpen = pQueue->HasMessage(InterfaceStrings::QCursorMenu(), static_cast<UI_MESSAGE_TYPE>(1));
         }
         if (!bCursorOpen)
@@ -339,7 +339,7 @@ void UI::RefreshCursor()
                 BSUIMessageData::SendUIStringUIntMessage(InterfaceStrings::QCursorMenu(), static_cast<UI_MESSAGE_TYPE>(0),
                                                          pTopMenu->CustomRendererName, pTopMenu->uiMenuFlags);
             } else {
-                UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_35;
+                UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
                 pQueue->AddMessage(InterfaceStrings::QCursorMenu(), static_cast<UI_MESSAGE_TYPE>(3));
             }
         }

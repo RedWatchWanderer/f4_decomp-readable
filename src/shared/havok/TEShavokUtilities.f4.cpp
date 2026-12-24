@@ -5,8 +5,347 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 
+// @f4 0x14063bfc0
+namespace ns_TESHavokUtilities_SetTelekinesisObject {
+struct hknpBodyId
+{
+    int m_serialAndIndex;
+    bool isValid() const { return m_serialAndIndex != 0x7fffffff; }
+};
+
+class hknpThreadSafetyCheck
+{
+public:
+    void acquireWriteAccess();
+    void releaseWriteAccess();
+};
+
+class hknpBodyManager
+{
+public:
+    template <class T>
+    void setProperty(hknpBodyId aBodyId, unsigned short aKey, const T& arValue);
+};
+
+class hknpWorld
+{
+public:
+    unsigned char pad00[0x10];
+    hknpBodyManager m_bodyManager;
+    unsigned char pad11[0x67f];
+    hknpThreadSafetyCheck m_threadSafetyCheck;
+
+    struct WriteGuard
+    {
+        hknpThreadSafetyCheck* check;
+        WriteGuard(hknpThreadSafetyCheck* c) : check(c) { check->acquireWriteAccess(); }
+        ~WriteGuard() { check->releaseWriteAccess(); }
+    };
+
+    template <class T>
+    void setBodyProperty(hknpBodyId aBodyId, unsigned short aKey, const T& arValue)
+    {
+        WriteGuard g(&m_threadSafetyCheck);
+        m_bodyManager.setProperty<T>(aBodyId, aKey, arValue);
+    }
+};
+
+class hknpBSWorld : public hknpWorld
+{
+};
+
+class bhkPhysicsSystem
+{
+public:
+    hknpBSWorld* accessWorld();
+};
+
+class bhkNPCollisionObject
+{
+public:
+    unsigned char pad00[0x20];
+    bhkPhysicsSystem* spSystem;
+
+    template <class T>
+    bool HasProperty(unsigned short aKey) const;
+
+    hknpBodyId GetBodyId() const;
+};
+
+namespace bhkTelekinesisListener
+{
+    void SubscribeForContacts(bhkNPCollisionObject* apBody);
+}
+
+namespace TESHavokUtilities
+{
+    // src: PC_PDB_2019 0x14063bfc0
+    void SetTelekinesisObject(bhkNPCollisionObject* apBody, float afValue)
+    {
+        if (apBody && !apBody->HasProperty<float>(0xcb2f))
+        {
+            hknpBodyId bodyId = apBody->GetBodyId();
+            if (bodyId.isValid())
+                apBody->spSystem->accessWorld()->setBodyProperty<float>(bodyId, 0xcb2f, afValue);
+            bhkTelekinesisListener::SubscribeForContacts(apBody);
+        }
+    }
+}
+}   // namespace ns_TESHavokUtilities_SetTelekinesisObject
+
+// @f4 0x14063c150
+namespace ns_TESHavokUtilities_PushTemporaryMass {
+struct hknpBodyId
+{
+    int m_serialAndIndex;
+    bool isValid() const { return m_serialAndIndex != 0x7fffffff; }
+};
+
+class hknpThreadSafetyCheck
+{
+public:
+    void acquireWriteAccess();
+    void releaseWriteAccess();
+};
+
+class hknpBodyManager
+{
+public:
+    template <class T>
+    void setProperty(hknpBodyId aBodyId, unsigned short aKey, const T& arValue);
+};
+
+class hknpWorld
+{
+public:
+    unsigned char pad00[0x10];
+    hknpBodyManager m_bodyManager;
+    unsigned char pad11[0x67f];
+    hknpThreadSafetyCheck m_threadSafetyCheck;
+
+    struct WriteGuard
+    {
+        hknpThreadSafetyCheck* check;
+        WriteGuard(hknpThreadSafetyCheck* c) : check(c) { check->acquireWriteAccess(); }
+        ~WriteGuard() { check->releaseWriteAccess(); }
+    };
+
+    template <class T>
+    void setBodyProperty(hknpBodyId aBodyId, unsigned short aKey, const T& arValue)
+    {
+        WriteGuard g(&m_threadSafetyCheck);
+        m_bodyManager.setProperty<T>(aBodyId, aKey, arValue);
+    }
+};
+
+class hknpBSWorld : public hknpWorld
+{
+};
+
+class bhkPhysicsSystem
+{
+public:
+    hknpBSWorld* accessWorld();
+};
+
+class bhkNPCollisionObject
+{
+public:
+    unsigned char pad00[0x20];
+    bhkPhysicsSystem* spSystem;
+
+    template <class T>
+    bool HasProperty(unsigned short aKey) const;
+
+    hknpBodyId GetBodyId() const;
+    float GetMass() const;
+    bool SetMass(float afMass);
+};
+
+namespace TESHavokUtilities
+{
+    // src: PC_PDB_2019 0x14063c150
+    void PushTemporaryMass(bhkNPCollisionObject* apBody, float afTemporaryMass)
+    {
+        if (apBody && !apBody->HasProperty<float>(0xcb30))
+        {
+            float fOldMass = apBody->GetMass();
+            hknpBodyId bodyId = apBody->GetBodyId();
+            if (bodyId.isValid())
+                apBody->spSystem->accessWorld()->setBodyProperty<float>(bodyId, 0xcb30, fOldMass);
+            apBody->SetMass(afTemporaryMass);
+        }
+    }
+}
+}   // namespace ns_TESHavokUtilities_PushTemporaryMass
+
+// @f4 0x14063c280
+namespace ns_TESHavokUtilities_SetNonSelfDamagingThrownObject {
+struct hknpBodyId
+{
+    int m_serialAndIndex;
+    bool isValid() const { return m_serialAndIndex != 0x7fffffff; }
+};
+
+class hknpThreadSafetyCheck
+{
+public:
+    void acquireWriteAccess();
+    void releaseWriteAccess();
+};
+
+class hknpBodyManager
+{
+public:
+    template <class T>
+    void setProperty(hknpBodyId aBodyId, unsigned short aKey, const T& arValue);
+};
+
+class hknpWorld
+{
+public:
+    unsigned char pad00[0x10];
+    hknpBodyManager m_bodyManager;
+    unsigned char pad11[0x67f];
+    hknpThreadSafetyCheck m_threadSafetyCheck;
+
+    struct WriteGuard
+    {
+        hknpThreadSafetyCheck* check;
+        WriteGuard(hknpThreadSafetyCheck* c) : check(c) { check->acquireWriteAccess(); }
+        ~WriteGuard() { check->releaseWriteAccess(); }
+    };
+
+    template <class T>
+    void setBodyProperty(hknpBodyId aBodyId, unsigned short aKey, const T& arValue)
+    {
+        WriteGuard g(&m_threadSafetyCheck);
+        m_bodyManager.setProperty<T>(aBodyId, aKey, arValue);
+    }
+};
+
+class hknpBSWorld : public hknpWorld
+{
+};
+
+class bhkPhysicsSystem
+{
+public:
+    hknpBSWorld* accessWorld();
+};
+
+class bhkNPCollisionObject
+{
+public:
+    unsigned char pad00[0x20];
+    bhkPhysicsSystem* spSystem;
+
+    template <class T>
+    bool HasProperty(unsigned short aKey) const;
+
+    hknpBodyId GetBodyId() const;
+};
+
+namespace TESHavokUtilities
+{
+    // src: PC_PDB_2019 0x14063c280
+    void SetNonSelfDamagingThrownObject(bhkNPCollisionObject* apBody, unsigned int aiSourceFormID)
+    {
+        if (apBody && !apBody->HasProperty<unsigned int>(0xcb31))
+        {
+            hknpBodyId bodyId = apBody->GetBodyId();
+            if (bodyId.isValid())
+                apBody->spSystem->accessWorld()->setBodyProperty<unsigned int>(bodyId, 0xcb31, aiSourceFormID);
+        }
+    }
+}
+}   // namespace ns_TESHavokUtilities_SetNonSelfDamagingThrownObject
+
+// @f4 0x14063c3e0
+namespace ns_TESHavokUtilities_SetPlayerGrabThrownObject {
+struct hknpBodyId
+{
+    int m_serialAndIndex;
+    bool isValid() const { return m_serialAndIndex != 0x7fffffff; }
+};
+
+class hknpThreadSafetyCheck
+{
+public:
+    void acquireWriteAccess();
+    void releaseWriteAccess();
+};
+
+class hknpBodyManager
+{
+public:
+    template <class T>
+    void setProperty(hknpBodyId aBodyId, unsigned short aKey, const T& arValue);
+};
+
+class hknpWorld
+{
+public:
+    unsigned char pad00[0x10];
+    hknpBodyManager m_bodyManager;
+    unsigned char pad11[0x67f];
+    hknpThreadSafetyCheck m_threadSafetyCheck;
+
+    struct WriteGuard
+    {
+        hknpThreadSafetyCheck* check;
+        WriteGuard(hknpThreadSafetyCheck* c) : check(c) { check->acquireWriteAccess(); }
+        ~WriteGuard() { check->releaseWriteAccess(); }
+    };
+
+    template <class T>
+    void setBodyProperty(hknpBodyId aBodyId, unsigned short aKey, const T& arValue)
+    {
+        WriteGuard g(&m_threadSafetyCheck);
+        m_bodyManager.setProperty<T>(aBodyId, aKey, arValue);
+    }
+};
+
+class hknpBSWorld : public hknpWorld
+{
+};
+
+class bhkPhysicsSystem
+{
+public:
+    hknpBSWorld* accessWorld();
+};
+
+class bhkNPCollisionObject
+{
+public:
+    unsigned char pad00[0x20];
+    bhkPhysicsSystem* spSystem;
+
+    template <class T>
+    bool HasProperty(unsigned short aKey) const;
+
+    hknpBodyId GetBodyId() const;
+};
+
+namespace TESHavokUtilities
+{
+    // src: PC_PDB_2019 0x14063c3e0
+    void SetPlayerGrabThrownObject(bhkNPCollisionObject* apBody)
+    {
+        if (apBody && !apBody->HasProperty<bool>(0xcb32))
+        {
+            bool bThrown = true;
+            hknpBodyId bodyId = apBody->GetBodyId();
+            if (bodyId.isValid())
+                apBody->spSystem->accessWorld()->setBodyProperty<bool>(bodyId, 0xcb32, bThrown);
+        }
+    }
+}
+}   // namespace ns_TESHavokUtilities_SetPlayerGrabThrownObject
+
 // @f4 0x14063e170
-namespace ns_lambda_4e443c26_operator_call {
+namespace ns_TEShavokUtilities_lambda_4e443c26_operator_call {
 // src: PC_PDB_2019 0x14063e170 (lambda in Shared/Havok/TEShavokUtilities.cpp)
 
 struct hknpBodyIdBaseDiscriminant;
@@ -207,7 +546,7 @@ struct ExplosionSource   // the captured object; only its type field at +0xd0 is
     int iType;   // D0
 };
 
-extern float pfExplosionMult_2[32];   // pfExplosionMult
+extern float pfExplosionMult[32];   // pfExplosionMult
 
 namespace BSVisit
 {
@@ -220,7 +559,7 @@ namespace BSVisit
 
 struct ApplyExplosionVelocityFunctor   // stand-in for the lambda's closure (captures by reference)
 {
-    BSVisit::BSVisitControl lambda_4e443c26_operator_call(bhkNPCollisionObject* apColObj) const;
+    BSVisit::BSVisitControl TEShavokUtilities_lambda_4e443c26_operator_call(bhkNPCollisionObject* apColObj) const;
 
     ExplosionSource*& pSource;
     float& fForce;
@@ -228,12 +567,12 @@ struct ApplyExplosionVelocityFunctor   // stand-in for the lambda's closure (cap
     bhkAutoWorldMark& kWriteMark;
 };
 
-BSVisit::BSVisitControl ApplyExplosionVelocityFunctor::lambda_4e443c26_operator_call(bhkNPCollisionObject* apColObj) const
+BSVisit::BSVisitControl ApplyExplosionVelocityFunctor::TEShavokUtilities_lambda_4e443c26_operator_call(bhkNPCollisionObject* apColObj) const
 {
     if (apColObj)
     {
         int iPart = apColObj->GetCollisionFilterInfo().GetBipedPart();
-        float fPartMult = pfExplosionMult_2[iPart];
+        float fPartMult = pfExplosionMult[iPart];
         if (pSource && pSource->iType == 1 && iPart == 1)
             fPartMult = 1.5f;
         float fMult = fPartMult * fForce;
@@ -260,10 +599,10 @@ BSVisit::BSVisitControl ApplyExplosionVelocityFunctor::lambda_4e443c26_operator_
     }
     return BSVisit::kContinue;
 }
-}   // namespace ns_lambda_4e443c26_operator_call
+}   // namespace ns_TEShavokUtilities_lambda_4e443c26_operator_call
 
 // @f4 0x14063e540
-namespace ns_lambda_f5df66df_operator_call {
+namespace ns_TEShavokUtilities_lambda_f5df66df_operator_call {
 extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMonitorStream_m_instance; // monitor stream TLS slot
 extern const hkSimdFloat32 g_vectorfConstants_34_m128_f32_0; // g_vectorfConstants[HK_QUADREAL_HIGH]
@@ -577,7 +916,7 @@ int lambda_f5df66dfe4da355a45664a0b453908c5::operator()(bhkNPCollisionObject *ap
     }
     return 0;
 }
-}   // namespace ns_lambda_f5df66df_operator_call
+}   // namespace ns_TEShavokUtilities_lambda_f5df66df_operator_call
 
 // @f4 0x14063eed0
 namespace ns_bhkNPCollisionObject_HasProperty_unsigned_int {

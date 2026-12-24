@@ -16,21 +16,21 @@ protected:
 
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_46;
-extern uint64_t BSTSingletonSDMBase_pinstanceS_82;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_112;
-extern uint64_t BSTSingletonSDMBase_pinstanceS_113;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_114;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_301;
-extern int64_t BSTSingletonSDMBase_pinstanceS_302;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_303;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_CombatDebugManager;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_CombatPathManager;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_CombatDialogueManager;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_CombatPositionMap;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_CombatCoverMap;
+extern int64_t BSTSingletonSDMBase_pinstanceS_CombatMagicEffectDataManager;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_CombatTargetMap;
 void CombatPositionMap_dtor(uint8_t *);
 void CombatBlackboard_dtor(uint8_t *);
 void CombatCoverMap_dtor(uint8_t *);
 void CombatGroup_dtor(uint8_t *);
-void BSTScatterTableBase_dtor_CombatMagicCaster(uint8_t *);
-void BSTScatterTableBase_dtor_CombatManager(uint8_t *);
-void BSTScatterTableKernel_NoOpFunctor_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_int64(uint8_t *, int64_t *);
+void BSTScatterTableBase_dtor_CombatMagicEffectData(uint8_t *);
+void BSTScatterTableBase_dtor_int64(uint8_t *);
+void BSTScatterTableKernel_NoOpFunctor_int64(uint8_t *, int64_t *);
 void CombatTargetMap_dtor(uint8_t *);
 void CombatThreatMap_dtor(uint8_t *);
 void CombatPathManager_dtor(uint8_t *);
@@ -63,31 +63,31 @@ void CombatManager::ClearData()
         (*(uint64_t **)(self + 0x10))[v4] = 0;
     }
     *(uint32_t *)(self + 0x1a) = 0;
-    if (BSTSingletonSDMBase_pinstanceS_301 != (uint8_t *)0x0) {
-        CombatCoverMap_dtor(BSTSingletonSDMBase_pinstanceS_301);
-        BSTSingletonSDMBase_pinstanceS_301 = (uint8_t *)0x0;
+    if (BSTSingletonSDMBase_pinstanceS_CombatCoverMap != (uint8_t *)0x0) {
+        CombatCoverMap_dtor(BSTSingletonSDMBase_pinstanceS_CombatCoverMap);
+        BSTSingletonSDMBase_pinstanceS_CombatCoverMap = (uint8_t *)0x0;
     }
-    if (BSTSingletonSDMBase_pinstanceS_46 != (uint8_t *)0x0) {
-        CombatThreatMap_dtor(BSTSingletonSDMBase_pinstanceS_46);
-        BSTSingletonSDMBase_pinstanceS_46 = (uint8_t *)0x0;
+    if (BSTSingletonSDMBase_pinstanceS_CombatThreatMap != (uint8_t *)0x0) {
+        CombatThreatMap_dtor(BSTSingletonSDMBase_pinstanceS_CombatThreatMap);
+        BSTSingletonSDMBase_pinstanceS_CombatThreatMap = (uint8_t *)0x0;
     }
-    if (BSTSingletonSDMBase_pinstanceS_303 != (uint8_t *)0x0) {
-        CombatTargetMap_dtor(BSTSingletonSDMBase_pinstanceS_303);
-        BSTSingletonSDMBase_pinstanceS_303 = (uint8_t *)0x0;
+    if (BSTSingletonSDMBase_pinstanceS_CombatTargetMap != (uint8_t *)0x0) {
+        CombatTargetMap_dtor(BSTSingletonSDMBase_pinstanceS_CombatTargetMap);
+        BSTSingletonSDMBase_pinstanceS_CombatTargetMap = (uint8_t *)0x0;
     }
-    if (BSTSingletonSDMBase_pinstanceS_114 != (uint8_t *)0x0) {
-        CombatPositionMap_dtor(BSTSingletonSDMBase_pinstanceS_114);
-        BSTSingletonSDMBase_pinstanceS_114 = (uint8_t *)0x0;
+    if (BSTSingletonSDMBase_pinstanceS_CombatPositionMap != (uint8_t *)0x0) {
+        CombatPositionMap_dtor(BSTSingletonSDMBase_pinstanceS_CombatPositionMap);
+        BSTSingletonSDMBase_pinstanceS_CombatPositionMap = (uint8_t *)0x0;
     }
-    BSTSingletonSDMBase_pinstanceS_113 = 0;
-    if (BSTSingletonSDMBase_pinstanceS_302 != 0) {
-        BSTScatterTableBase_dtor_CombatMagicCaster ((uint8_t *)(BSTSingletonSDMBase_pinstanceS_302 + 0x10));
-        BSTSingletonSDMBase_pinstanceS_302 = 0;
+    BSTSingletonSDMBase_pinstanceS_CombatDialogueManager = 0;
+    if (BSTSingletonSDMBase_pinstanceS_CombatMagicEffectDataManager != 0) {
+        BSTScatterTableBase_dtor_CombatMagicEffectData ((uint8_t *)(BSTSingletonSDMBase_pinstanceS_CombatMagicEffectDataManager + 0x10));
+        BSTSingletonSDMBase_pinstanceS_CombatMagicEffectDataManager = 0;
     }
-    BSTSingletonSDMBase_pinstanceS_82 = 0;
-    if (BSTSingletonSDMBase_pinstanceS_112 != (uint8_t *)0x0) {
-        CombatPathManager_dtor(BSTSingletonSDMBase_pinstanceS_112);
-        BSTSingletonSDMBase_pinstanceS_112 = (uint8_t *)0x0;
+    BSTSingletonSDMBase_pinstanceS_CombatDebugManager = 0;
+    if (BSTSingletonSDMBase_pinstanceS_CombatPathManager != (uint8_t *)0x0) {
+        CombatPathManager_dtor(BSTSingletonSDMBase_pinstanceS_CombatPathManager);
+        BSTSingletonSDMBase_pinstanceS_CombatPathManager = (uint8_t *)0x0;
     }
     v1 = *(int64_t *)(self + 0x20);
     v7 = *(uint32_t **)(v1 + 0x28);
@@ -97,7 +97,7 @@ void CombatManager::ClearData()
             v5 = v5 + -1;
             if (*(int64_t *)(v7 + 4) != 0) {
                 home_8[0] = *v7;
-                BSTScatterTableKernel_NoOpFunctor_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_int64((uint8_t *)home_8, (int64_t *)(v7 + 2));
+                BSTScatterTableKernel_NoOpFunctor_int64((uint8_t *)home_8, (int64_t *)(v7 + 2));
                 *(uint64_t *)(v7 + 4) = 0;
             }
             v7 = v7 + 6;
@@ -110,7 +110,7 @@ void CombatManager::ClearData()
     *(uint32_t *)(v1 + 0x14) = *(uint32_t *)(v1 + 0xc);
     v2 = *(uint8_t **)(self + 0x20);
     if (v2 != (uint8_t *)0x0) {
-        BSTScatterTableBase_dtor_CombatManager ((uint8_t *)((int64_t)v2 + 8));
+        BSTScatterTableBase_dtor_int64 ((uint8_t *)((int64_t)v2 + 8));
         if (MemoryManager_Instance_uiinitFence != 2) {
             ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
         }

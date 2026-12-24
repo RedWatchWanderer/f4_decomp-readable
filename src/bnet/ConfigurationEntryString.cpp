@@ -19,11 +19,11 @@ struct DynFixedString
     {
         m_local[0] = 0;
         m_heap.clear();
-        bnet_impl_detail_FixedString_Append_4(str);
+        bnet_impl_detail_FixedString_Append_char_256_1_0(str);
     }
 
     void Append(const char* str, size_t count);
-    void bnet_impl_detail_FixedString_Append_4(const char* str);    // appends a NUL-terminated string (logs a null one)
+    void bnet_impl_detail_FixedString_Append_char_256_1_0(const char* str);    // appends a NUL-terminated string (logs a null one)
 
     std::vector<char> m_heap;   // 00
     size_t m_length;            // 18
@@ -129,7 +129,7 @@ const char* bnet_ConfigurationEntryString_GetStringValue(ConfigurationEntryStrin
 // @f4 0x1425eac50
 namespace ns_bnet_ConfigurationEntryString_SetValue {
 struct Cursor;
-void bnet_impl_detail_FixedString_Append_4(Cursor* cursor);
+void bnet_impl_detail_FixedString_Append_char_256_1_0(Cursor* cursor);
 
 // A read cursor over a buffer.
 struct Cursor
@@ -139,7 +139,7 @@ struct Cursor
         unk18 = NULL;
         unk20 = false;
         range.Reset();
-        bnet_impl_detail_FixedString_Append_4(this);
+        bnet_impl_detail_FixedString_Append_char_256_1_0(this);
     }
 
     // The buffer and the read position in it.

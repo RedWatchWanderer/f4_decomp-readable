@@ -1,12 +1,14 @@
 // Functions of Havok/behavior/custom/modifier/bstweener/BSTweenerModifier in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include <intrin.h>
 #include <atomic>
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141f762e0
-namespace ns_BSTweenerModifier_ctor_void {
+namespace ns_BSTweenerModifier_ctor {
 struct Object;
 
 struct Object
@@ -35,7 +37,7 @@ extern "C" unsigned char BSTweenerModifier_vftable[];
 extern "C" __m128 xmm_3f800000000000000000000000000000;
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* BSTweenerModifier_ctor_void(Object* apArg1)
+void* BSTweenerModifier_ctor(Object* apArg1)
 {
 
 
@@ -66,7 +68,7 @@ void* BSTweenerModifier_ctor_void(Object* apArg1)
     (&apArg1->mc0)[0] = zeroInt;
     return apArg1;
 }
-}   // namespace ns_BSTweenerModifier_ctor_void
+}   // namespace ns_BSTweenerModifier_ctor
 
 // @f4 0x141f76360
 namespace ns_BSTweenerModifier_ctor_hkFinishLoadedObjectFlag {
@@ -106,7 +108,7 @@ bool BSTweenerModifier_isValid(const BSTweenerModifier*)
 namespace ns_BSTweenerModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSTweenerModifier_ctor_BSTweenerModifier(void* mem, void* arg);
+extern "C" void* BSTweenerModifier_ctor_2(void* mem, void* arg);
 
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
@@ -123,7 +125,7 @@ struct hkMemoryRouter {
 void* AllocAndConstruct(void* arg) {
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* mem = router->m_heap->blockAlloc(0xd0);
-    return mem ? BSTweenerModifier_ctor_BSTweenerModifier(mem, arg) : 0;
+    return mem ? BSTweenerModifier_ctor_2(mem, arg) : 0;
 }
 }   // namespace ns_BSTweenerModifier_cloneNode
 
@@ -175,22 +177,60 @@ void BSTweenerModifier_update(uint8_t* self, int unused, float delta) {
 }
 }   // namespace ns_BSTweenerModifier_update
 
+// @f4 0x141f765f0
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma push_macro("g_vectorfConstants")
+#pragma push_macro("hkSse_floatHalf")
+#pragma push_macro("hkSse_floatThree")
+#pragma push_macro("hkSse_floatTwo")
+namespace ns_BSTweenerModifier_InterpolateRotation {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define hkSse_floatTwo hkMath_hkSse_floatTwo
+#define hkSse_floatThree hkMath_hkSse_floatThree
+#define hkSse_floatHalf hkMath_hkSse_floatHalf
+#define g_vectorfConstants g_vectorfConstants_2
+
+
+class BSTweenerModifier {
+protected:
+    void InterpolateRotation(const hkQuaternionf& q0, const hkQuaternionf& q1, float t, hkQuaternionf& result);
+};
+
+// src: PC_PDB_2019 0x141f765f0
+void BSTweenerModifier::InterpolateRotation(const hkQuaternionf& q0, const hkQuaternionf& q1, float t, hkQuaternionf& result)
+{
+    float sign = 1.0f;
+    if (!(q1.m_vec.dot<4>(q0.m_vec).getReal() >= 0.0f))
+        sign = -1.0f;
+    hkVector4f r;
+    r.setMul(hkSimdFloat32(sign * t), q1.m_vec);
+    r.addMul(hkSimdFloat32(1.0f - t), q0.m_vec);
+    r.normalize<4>();
+    result.m_vec.set(r(0), r(1), r(2), r(3));
+}
+}   // namespace ns_BSTweenerModifier_InterpolateRotation
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma pop_macro("g_vectorfConstants")
+#pragma pop_macro("hkSse_floatHalf")
+#pragma pop_macro("hkSse_floatThree")
+#pragma pop_macro("hkSse_floatTwo")
+
 // @f4 0x141f766f0
-namespace ns_BSTweenerModifier_ctor_BSTweenerModifier {
+namespace ns_BSTweenerModifier_ctor_2 {
 typedef __m128 hkVector4;
 
-// Stand-in for hkbNode (src: RTTI); its copy constructor is hkbNode_ctor_hkbNode.
-class hkbNode_ctor_hkbNode_
+// Stand-in for hkbNode (src: RTTI); its copy constructor is hkbNode_ctor.
+class hkbNode_ctor_
 {
 public:
-    hkbNode_ctor_hkbNode_(const hkbNode_ctor_hkbNode_& other);
-    virtual ~hkbNode_ctor_hkbNode_();
+    hkbNode_ctor_(const hkbNode_ctor_& other);
+    virtual ~hkbNode_ctor_();
 
     char pad08[0x50 - 0x8];
 };
 
 // src: RTTI (class name)
-class hkbModifier : public hkbNode_ctor_hkbNode_
+class hkbModifier : public hkbNode_ctor_
 {
 public:
     virtual ~hkbModifier();
@@ -233,7 +273,7 @@ BSTweenerModifier::BSTweenerModifier(const BSTweenerModifier& other)
       time(other.time)
 {
 }
-}   // namespace ns_BSTweenerModifier_ctor_BSTweenerModifier
+}   // namespace ns_BSTweenerModifier_ctor_2
 
 // @f4 0x141f767b0
 namespace ns_BSTweenerModifier_operator_new {

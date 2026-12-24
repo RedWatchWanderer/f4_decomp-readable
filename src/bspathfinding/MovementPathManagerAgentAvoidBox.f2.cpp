@@ -47,7 +47,7 @@ public:
 
 extern BSPathing* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;            // BSPathing::pInstanceS
 extern const float DEG_90_MovementPathManagerAgentAvoidBox;           // DEG_90
-extern const float fValidDoorAngleRangeC_MovementPathManagerAgentAvoidBox;           // fValidDoorAngleRangeC
+extern const float fValidDoorAngleRangeC;           // fValidDoorAngleRangeC
 extern const DirectX::XMVECTORF32 DirectX_g_XMInfinity;  // DirectX::g_XMInfinity
 
 namespace MovementUtils
@@ -94,7 +94,7 @@ bool IsClosedDoorOnPath::ValidateDoorBetweenPoints(const BSTSmartPointer<BSPathi
         NiPoint3A doorDirection;
         MovementUtils::ComputeDirectionFromEulerAngles(doorAngle, doorDirection);
         XMVECTOR cosAngle = XMVector3Dot(NiPoint3A(SafeNormalize3(XMVectorSubtract(aNextNodeLoc, aPreviousNodeLoc))), NiPoint3A(SafeNormalize3(doorDirection)));
-        if (fabsf(NiACos(XMVectorGetX(cosAngle)) - DEG_90_MovementPathManagerAgentAvoidBox) > fValidDoorAngleRangeC_MovementPathManagerAgentAvoidBox)
+        if (fabsf(NiACos(XMVectorGetX(cosAngle)) - DEG_90_MovementPathManagerAgentAvoidBox) > fValidDoorAngleRangeC)
             bValid = true;
     }
     return bValid;

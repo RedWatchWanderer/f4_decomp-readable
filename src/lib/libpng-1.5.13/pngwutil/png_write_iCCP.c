@@ -29,11 +29,11 @@ typedef struct compression_state {
 
 extern png_size_t png_check_keyword(png_structp, png_const_charp, png_charp *);
 extern void png_warning(png_structp, const char *);
-extern int png_text_compress_2(png_structp, png_const_charp, png_size_t, int, compression_state *);
+extern int png_text_compress(png_structp, png_const_charp, png_size_t, int, compression_state *);
 extern void png_write_chunk_header(png_structp, png_uint_32, png_uint_32);
-extern void png_write_chunk_data_2(png_structp, png_const_bytep, png_size_t);
-extern void png_write_compressed_data_out_2(png_structp, compression_state *, png_size_t);
-extern void png_write_chunk_end_2(png_structp);
+extern void png_write_chunk_data(png_structp, png_const_bytep, png_size_t);
+extern void png_write_compressed_data_out(png_structp, compression_state *, png_size_t);
+extern void png_write_chunk_end(png_structp);
 extern void png_free(png_structp, void *);
 
 void png_write_iCCP(png_structp png_ptr, png_const_charp name, int compression_type,
@@ -93,7 +93,7 @@ void png_write_iCCP(png_structp png_ptr, png_const_charp name, int compression_t
    }
 
    if (profile_len)
-      profile_len = png_text_compress_2(png_ptr, profile,
+      profile_len = png_text_compress(png_ptr, profile,
           (png_size_t)profile_len, 0, &comp);
 
    png_write_chunk_header(png_ptr, 0x69434350,
@@ -104,15 +104,15 @@ void png_write_iCCP(png_structp png_ptr, png_const_charp name, int compression_t
 
    out_name[name_len + 1] = 0x00;
 
-   png_write_chunk_data_2(png_ptr, (png_bytep)out_name,
+   png_write_chunk_data(png_ptr, (png_bytep)out_name,
        (png_size_t)(name_len + 2));
 
    if (profile_len)
    {
-      png_write_compressed_data_out_2(png_ptr, &comp, profile_len);
+      png_write_compressed_data_out(png_ptr, &comp, profile_len);
    }
 
-   png_write_chunk_end_2(png_ptr);
+   png_write_chunk_end(png_ptr);
    png_free(png_ptr, out_name);
    }
 }

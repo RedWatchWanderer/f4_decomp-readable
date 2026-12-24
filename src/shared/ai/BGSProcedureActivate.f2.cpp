@@ -3,7 +3,7 @@
 #include <float.h>
 
 // @f4 0x1406c7d90
-namespace ns_GetAngleDelta_float_float {
+namespace ns_GetAngleDelta_BGSProcedureActivate {
 extern float TWOPI_BGSProcedureActivate; // 2 pi
 
 // The turn from angle a to angle b as a distance and a direction: returns distance * direction,
@@ -35,7 +35,7 @@ float GetAngleDelta(float a, float b)
     }
     return direction * diff;
 }
-}   // namespace ns_GetAngleDelta_float_float
+}   // namespace ns_GetAngleDelta_BGSProcedureActivate
 
 // @f4 0x1406c7e70
 namespace ns_BSPathingSpline_Interpolate {

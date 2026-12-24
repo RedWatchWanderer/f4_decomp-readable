@@ -89,16 +89,16 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 BSTGlobalEvent::EventSource<PowerArmorLightData >* BSTGlobalEvent_EventSource_PowerArmorLightData_ctor(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<PowerArmorLightData >* BSTSingletonSDMBase_pinstanceS_306;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_181[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<PowerArmorLightData >* BSTSingletonSDMBase_pinstanceS_PowerArmorLightData;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_PowerArmorLightData[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<PowerArmorLightData >(BSTEventSink<PowerArmorLightData >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_306) {
-        BSTSingletonSDMBase_pinstanceS_306 = BSTGlobalEvent_EventSource_PowerArmorLightData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_181, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_PowerArmorLightData) {
+        BSTSingletonSDMBase_pinstanceS_PowerArmorLightData = BSTGlobalEvent_EventSource_PowerArmorLightData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_PowerArmorLightData, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_306->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_PowerArmorLightData->RegisterSink(sink);
 }

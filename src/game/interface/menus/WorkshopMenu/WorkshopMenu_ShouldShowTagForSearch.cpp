@@ -124,7 +124,7 @@ public:
 };
 
 extern unsigned short Workshop_uiCurrentRow;
-extern FavoritesManager* BSTSingletonSDMBase_pinstanceS_121;
+extern FavoritesManager* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 
 unsigned int TESObjectREFR_GetInventoryObjectCount(const TESObjectREFR* container, const TESBoundObject* item);
 unsigned int TESObjectREFR_GetComponentItemCount(const TESObjectREFR* container, BGSComponent* component, bool includeInventory);
@@ -166,7 +166,7 @@ unsigned int WorkshopMenu::ShouldShowTagForSearch()
                                                    reinterpret_cast<BGSComponent*>(form), true);
             }
 
-            if (BSTSingletonSDMBase_pinstanceS_121->IsComponentFavorite(reinterpret_cast<TESBoundObject*>(form)))
+            if (BSTSingletonSDMBase_pinstanceS_FavoritesManager->IsComponentFavorite(reinterpret_cast<TESBoundObject*>(form)))
             {
                 showTagButton = 1;
                 return false;

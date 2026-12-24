@@ -137,7 +137,7 @@ public:
 extern PlayerCharacter* pPlayer_2;
 extern int iNumberActorsAllowedToFollowPlayer_uValue_str;
 extern const float real_bf800000;
-extern class TESPackage * AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess *self);
+extern class TESPackage * AIProcess_GetPackageThatIsRunning_2(AIProcess *self);
 extern bool PlayerCharacter_IsPlayerFollower(PlayerCharacter *self, class Actor * apActor);
 extern int PlayerCharacter_GetNumberOfFollowers(PlayerCharacter *self);
 extern void TESPackage_SetWaiting(TESPackage *self, bool abVal);
@@ -155,11 +155,11 @@ extern float TESObjectREFR_GetDistanceSqFromReference(TESObjectREFR const *self,
 extern bool Actor_IsPathing(Actor const *self);
 extern class TESWorldSpace * TESPackage_GetLocationWorld(TESPackage *self, class Actor * apActor);
 extern class TESObjectCELL * TESPackage_GetLocationCell(TESPackage *self, class Actor * apActor);
-extern bool Actor_SetPathfindingGoal_Actor_2(Actor *self, class NiPoint3 const & aGoalLocation, class TESObjectCELL * apCell, class TESWorldSpace * apWorldSpace, float afTargetRadius, class BSPathingAvoidNodeArray * apAvoidNodes);
+extern bool Actor_SetPathfindingGoal_NiPoint3(Actor *self, class NiPoint3 const & aGoalLocation, class TESObjectCELL * apCell, class TESWorldSpace * apWorldSpace, float afTargetRadius, class BSPathingAvoidNodeArray * apAvoidNodes);
 
 // src: PC_PDB_2019 0x140e50090
 bool AIProcess::ProcessFollowOneHour_High(Actor* apActor, bool abInterateIndex) throw() {
-    TESPackage* package = AIProcess_GetPackageThatIsRunning_AIProcess_2(this);
+    TESPackage* package = AIProcess_GetPackageThatIsRunning_2(this);
     if (!package) return false;
     if (package->IsWaiting()) {
         if (PlayerCharacter_IsPlayerFollower(pPlayer_2, apActor)) return false;
@@ -206,7 +206,7 @@ bool AIProcess::ProcessFollowOneHour_High(Actor* apActor, bool abInterateIndex) 
         float radius = TESPackage_GetPackageRadiusActorToRefTarget(package, apActor, false);
         if (TESObjectREFR_GetDistanceSqFromReference(apActor, target, false, false, true) > radius * radius &&
             (target != pPlayer_2 || !Actor_IsPathing(apActor))) {
-            Actor_SetPathfindingGoal_Actor_2(apActor, package->GetLocationCoord(apActor),
+            Actor_SetPathfindingGoal_NiPoint3(apActor, package->GetLocationCoord(apActor),
                 TESPackage_GetLocationCell(package, apActor), TESPackage_GetLocationWorld(package, apActor), radius, 0);
         }
     }

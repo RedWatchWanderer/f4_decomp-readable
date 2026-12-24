@@ -17,8 +17,8 @@ struct BSTSmartPointerIntrusiveRefCount;
 struct ConsoleLog {
     void PrintLine(const char* format, ...);
 };
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;
-extern void* std_Func_impl_vftable_19;
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
+extern void* std_Func_impl_vftable_lambda_3265f8f8;
 
 class BSFixedString {
 public:
@@ -116,7 +116,7 @@ struct StdFunc {
     CallableBase* impl;
 
     StdFunc(void* arg) {
-        storage.vtbl = &std_Func_impl_vftable_19;
+        storage.vtbl = &std_Func_impl_vftable_lambda_3265f8f8;
         storage.paramArray = arg;
         impl = reinterpret_cast<CallableBase*>(&storage);
     }
@@ -225,7 +225,7 @@ public:
     uint8_t unk00[0xb0];
     BSScript::IVirtualMachine* m_virtualMachine;
 };
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 struct LoopContext {
     BSTSmartPointer<BSScript::IFunction>* spfunction;
@@ -247,7 +247,7 @@ bool DispatchPapyrusFunction(uint64_t aTargetCObj, const char* const apScriptAnd
                              const Script* const apScript, const ScriptLocals* const apScriptLocals)
 {
     bool result = false;
-    BSTSmartPointer<BSScript::IVirtualMachine> vm(BSTSingletonSDMBase_pinstanceS_45->m_virtualMachine);
+    BSTSmartPointer<BSScript::IVirtualMachine> vm(BSTSingletonSDMBase_pinstanceS_GameVM->m_virtualMachine);
     BSTSmartPointer<BSScript::Object> spobject;
     BSTSmartPointer<BSScript::IFunction> spfunction;
 
@@ -304,7 +304,7 @@ bool DispatchPapyrusFunction(uint64_t aTargetCObj, const char* const apScriptAnd
             }
 
             if (!called)
-                BSTSingletonSDMBase_pinstanceS_54->PrintLine("Failed calling function %s for unknown reasons", spfunction->GetName()->QString());
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Failed calling function %s for unknown reasons", spfunction->GetName()->QString());
         }
     }
 

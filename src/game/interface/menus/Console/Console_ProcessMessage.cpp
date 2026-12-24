@@ -284,13 +284,13 @@ class MenuControls {
     char pad_0000[0x55];
     bool bConsoleOpen;
 };
-extern Main *appMain_2;
-inline Main *GetMain() { return appMain_2; }
-extern ControlMap *BSTSingletonSDMBase_pinstanceS_84;
+extern Main *appMain;
+inline Main *GetMain() { return appMain; }
+extern ControlMap *BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern PlayerCharacter *pPlayer_2;
-extern MenuControls *BSTSingletonSDMBase_pinstanceS_254;
+extern MenuControls *BSTSingletonSDMBase_pinstanceS_MenuCursor;
 class UI;
-extern UI *BSTSingletonSDMBase_pinstanceS_26;
+extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern ScriptCompiler *Console_pCompiler;
 extern bool Main_bGameDataLoaded;
 extern ObjectRefHandle Console_hPickRef; // Console's current pick reference
@@ -305,11 +305,11 @@ extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull; // the null handle
 extern void *ConsoleLogPrinter_vftable[];         // ConsoleLogPrinter vftable
 extern void *IStringForwarder_vftable[];         // IStringForwarder vftable
 
-extern Setting iConsoleSizeScreenPercent_2; // size
-extern Setting rConsoleTextColor_2; // textColor
-extern Setting iConsoleTextSize_2; // textSize
-extern Setting rConsoleHistoryTextColor_2; // historyTextColor
-extern Setting iConsoleHistoryCharBufferSize_2; // historyCharBufferSize
+extern Setting iConsoleSizeScreenPercent; // size
+extern Setting rConsoleTextColor; // textColor
+extern Setting iConsoleTextSize; // textSize
+extern Setting rConsoleHistoryTextColor; // historyTextColor
+extern Setting iConsoleHistoryCharBufferSize; // historyCharBufferSize
 extern Setting VertexTypeSizes_4; // command prompt
 
 extern void ControlMap_SetTextEntryMode(ControlMap *self, bool abAllow); // ControlMap::SetTextEntryMode
@@ -382,7 +382,7 @@ UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
             ConsoleData *pData = static_cast<ConsoleData *>(arMessage.QData());
             switch (pData->eType) {
             case ConsoleData::kProcessLog: {
-                UI *ui = BSTSingletonSDMBase_pinstanceS_26;
+                UI *ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
                 if (ui->GetMenuOpen(InterfaceStrings_QGenericMenu()))
                     GenericMenu_ProcessConsoleLog();
                 else
@@ -411,21 +411,21 @@ UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
         break;
     }
     case 1: {
-        menuObj.SetMember("size", Scaleform::GFx::MenuValue(iConsoleSizeScreenPercent_2.uValue.u));
-        menuObj.SetMember("textColor", Scaleform::GFx::MenuValue(rConsoleTextColor_2.uValue.u >> 8));
-        menuObj.SetMember("textSize", Scaleform::GFx::MenuValue(iConsoleTextSize_2.uValue.u));
-        menuObj.SetMember("historyTextColor", Scaleform::GFx::MenuValue(rConsoleHistoryTextColor_2.uValue.u >> 8));
-        menuObj.SetMember("historyCharBufferSize", Scaleform::GFx::MenuValue(iConsoleHistoryCharBufferSize_2.uValue.u));
+        menuObj.SetMember("size", Scaleform::GFx::MenuValue(iConsoleSizeScreenPercent.uValue.u));
+        menuObj.SetMember("textColor", Scaleform::GFx::MenuValue(rConsoleTextColor.uValue.u >> 8));
+        menuObj.SetMember("textSize", Scaleform::GFx::MenuValue(iConsoleTextSize.uValue.u));
+        menuObj.SetMember("historyTextColor", Scaleform::GFx::MenuValue(rConsoleHistoryTextColor.uValue.u >> 8));
+        menuObj.SetMember("historyCharBufferSize", Scaleform::GFx::MenuValue(iConsoleHistoryCharBufferSize.uValue.u));
         if (bMinimized) {
             menuObj.Invoke("Minimize");
         } else {
             menuObj.Invoke("Show");
-            ControlMap_SetTextEntryMode(BSTSingletonSDMBase_pinstanceS_84, true);
+            ControlMap_SetTextEntryMode(BSTSingletonSDMBase_pinstanceS_ControlMap, true);
             if (pPlayer_2)
                 pPlayer_2->UpdateTotalPlayingTime();
         }
         IMenu_SetMenuCanBeVisible(true);
-        BSTSingletonSDMBase_pinstanceS_254->bConsoleOpen = true;
+        BSTSingletonSDMBase_pinstanceS_MenuCursor->bConsoleOpen = true;
         pRumbleLock = new Rumble::AutoRumblePause();
         ProcessConsoleLog();
         returnVal = UI_MESSAGE_HANDLED;
@@ -444,10 +444,10 @@ UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
             }
         }
         if (returnVal != UI_MESSAGE_IGNORE) {
-            ControlMap_SetTextEntryMode(BSTSingletonSDMBase_pinstanceS_84, false);
+            ControlMap_SetTextEntryMode(BSTSingletonSDMBase_pinstanceS_ControlMap, false);
             if (pPlayer_2)
                 pPlayer_2->ResetPlayingTimeStart();
-            BSTSingletonSDMBase_pinstanceS_254->bConsoleOpen = false;
+            BSTSingletonSDMBase_pinstanceS_MenuCursor->bConsoleOpen = false;
         }
         delete pRumbleLock;
         pRumbleLock = 0;

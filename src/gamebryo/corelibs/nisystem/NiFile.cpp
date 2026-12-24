@@ -173,7 +173,7 @@ unsigned int NiFile_operator_cast_bool(UnkObject* self) {
 }   // namespace ns_NiFile_operator_cast_bool
 
 // @f4 0x141b407c0
-namespace ns_NiFile_Seek_int64 {
+namespace ns_NiFile_Seek {
 extern unsigned int NiFile_ms_iSeekCur;
 
 class Target {
@@ -189,11 +189,11 @@ public:
 };
 
 // src: reasoned; vtable slot 7 with the value and the global default flags. Name unknown.
-void* NiFile_Seek_int64(Target* target, void* value)
+void* NiFile_Seek(Target* target, void* value)
 {
     return target->Slot07(value, NiFile_ms_iSeekCur);
 }
-}   // namespace ns_NiFile_Seek_int64
+}   // namespace ns_NiFile_Seek
 
 // @f4 0x141b407e0
 namespace ns_NiFile_GetBuffer {
@@ -249,7 +249,7 @@ extern "C" void NiFile_GetBufferInfo(Cls* self, Out* out)
 namespace ns_NiFile_DefaultFileCreateFunc {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
-extern "C" void* NiFile_ctor_char_NiFile_OpenMode_u_int64(void* mem, void* src, uint32_t a, uint64_t b);
+extern "C" void* NiFile_ctor_char(void* mem, void* src, uint32_t a, uint64_t b);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
@@ -260,7 +260,7 @@ extern "C" void* NiFile_DefaultFileCreateFunc(void* src, uint32_t a, uint32_t b)
     }
     void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
     if (mem != nullptr) {
-        return NiFile_ctor_char_NiFile_OpenMode_u_int64(mem, src, a, b);
+        return NiFile_ctor_char(mem, src, a, b);
     }
     return nullptr;
 }
@@ -268,7 +268,7 @@ extern "C" void* NiFile_DefaultFileCreateFunc(void* src, uint32_t a, uint32_t b)
 
 // @f4 0x141b408e0
 namespace ns_NiFile_DefaultFileAccessFunc {
-void NiFile_ctor_char_NiFile_OpenMode_u_int64(void* file, const char* path, unsigned int mode, void* extra);
+void NiFile_ctor_char(void* file, const char* path, unsigned int mode, void* extra);
 void NiFile_dtor(void* file);
 
 // src: reasoned (NiFile: the open flag at +0x4c)
@@ -282,7 +282,7 @@ struct File {
 bool NiFile_DefaultFileAccessFunc(const char* path, unsigned int mode)
 {
     File file;
-    NiFile_ctor_char_NiFile_OpenMode_u_int64(&file, path, mode, 0);
+    NiFile_ctor_char(&file, path, mode, 0);
     bool open = file.open;
     NiFile_dtor(&file);
     return open;

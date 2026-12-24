@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141f2b040
-namespace ns_hkbMessageLog_ctor_void {
+namespace ns_hkbMessageLog_ctor {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
 struct Object {
@@ -24,7 +24,7 @@ struct Result {
     uint32_t capacity;
 };
 
-Result* hkbMessageLog_ctor_void(Result* result)
+Result* hkbMessageLog_ctor(Result* result)
 {
     result->size = 0x7fffffff;
 
@@ -43,7 +43,7 @@ Result* hkbMessageLog_ctor_void(Result* result)
 
     return result;
 }
-}   // namespace ns_hkbMessageLog_ctor_void
+}   // namespace ns_hkbMessageLog_ctor
 
 // @f4 0x141f2b0a0
 namespace ns_hkbMessageLog_dtor {

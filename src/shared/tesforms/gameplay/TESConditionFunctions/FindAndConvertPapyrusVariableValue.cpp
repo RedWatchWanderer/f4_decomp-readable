@@ -97,7 +97,7 @@ namespace BSScript
 }
 
 // src: PC_PDB_2019 0x1404da810
-bool FindAndConvertPapyrusVariableValue_TESConditionFunctions(unsigned __int64 ahObj,
+bool FindAndConvertPapyrusVariableValue(unsigned __int64 ahObj,
                    const BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>& apObjType,
                    const BSFixedString& asVarName, BSScript::IVirtualMachine& arkVM, float& arfValue)
 {

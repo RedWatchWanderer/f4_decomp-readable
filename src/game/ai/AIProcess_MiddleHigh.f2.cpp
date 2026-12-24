@@ -16,7 +16,7 @@ enum ACTOR_STANCE_MODIFIER { ACTOR_STANCE_MODIFIER_COUNT = 2 };
 unsigned int GetStanceKey(ACTOR_STANCE aeStance, ACTOR_STANCE_MODIFIER aeModifier);
 
 // AnimationStanceNodeLocationData<NiPoint3>'s unset location
-extern "C" NiPoint3 NiPoint3_ZERO_2;
+extern "C" NiPoint3 NiPoint3_ZERO;
 // the stance height used when an actor has no data for a stance
 extern "C" float real_bf800000;
 
@@ -287,8 +287,8 @@ void AIProcess::GenerateStanceData(const Actor& arActor) {
                         pLocation = &((AnimationStanceData*)pMH->StanceData.data)[uiIndex].LocationData.Location;
                     }
                 }
-                if (pLocation && (NiPoint3_ZERO_2.x != pLocation->x || NiPoint3_ZERO_2.y != pLocation->y ||
-                                  NiPoint3_ZERO_2.z != pLocation->z)) {
+                if (pLocation && (NiPoint3_ZERO.x != pLocation->x || NiPoint3_ZERO.y != pLocation->y ||
+                                  NiPoint3_ZERO.z != pLocation->z)) {
                     fValue = pMH->fStanceBaseHeight + pLocation->z;
                     if (fValue >= fHeight) fValue = fHeight;
                 } else {
@@ -453,10 +453,10 @@ extern float appTimer_fDelta;
 extern Settings* pPlayer_2;
 extern ActionSource* TaskQueueInterface_pInstance;
 
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_HasRagdollFunctor(AnimationGraph* graph, bool* hasRagdoll);
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_UpdateRagdollConstraints(AnimationGraph* graph, bool* constraintsUpdated);
-void* TESObjectREFR_Get3D_void(Actor* actor);
-SceneObject* ActorUtils_GetBodyPart3D_Actor_BGSBodyPartDefs_LIMB_ENUM_bool_bool(Actor* actor, const uint32_t* index, bool allowCached, uint32_t flags);
+void BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(AnimationGraph* graph, bool* hasRagdoll);
+void BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraints(AnimationGraph* graph, bool* constraintsUpdated);
+void* TESObjectREFR_Get3D(Actor* actor);
+SceneObject* ActorUtils_GetBodyPart3D_Actor(Actor* actor, const uint32_t* index, bool allowCached, uint32_t flags);
 const char* BSFixedString_QString(const FixedString* name);
 CollisionObject* TESObjectREFR_GetActorBone(Actor* actor, void* root, const char* name);
 bool bhkUtilFunctions_GetFaceUp(CollisionObject* collision, uint32_t mode);
@@ -467,7 +467,7 @@ uint32_t* TESObjectREFR_GetHandle(Actor* actor, uint32_t* form);
 bool Actor_IsRagdollAtRest(Actor* actor);
 void TaskQueueInterface_QueueGetUpFromKnock(ActionSource* source, Actor* actor);
 AnimationData* Actor_GetBodyPartData(Actor* actor);
-const FixedString* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs_LIMB_ENUM(AnimationData* data, uint32_t index);
+const FixedString* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(AnimationData* data, uint32_t index);
 void* BSUtilities_GetObjectByName(void* root, const FixedString* name, bool recurse, bool includeHidden);
 FaceGenAnimationData* AIProcess_GetFaceAnimationData(AIProcess* controller, Actor* actor);
 void BSFaceGenAnimationData_SetDead(FaceGenAnimationData* event, bool active, uint32_t flags);
@@ -485,7 +485,7 @@ void AIProcess::UpdateKnockState(Actor& arActor)
     bool hasRagdoll = false;
     AnimationGraph* graph = 0;
     if (arActor.graph.GetGraph(&graph))
-        BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_HasRagdollFunctor(graph, &hasRagdoll);
+        BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(graph, &hasRagdoll);
     if (graph)
         graph->Release();
 
@@ -494,14 +494,14 @@ void AIProcess::UpdateKnockState(Actor& arActor)
     case 5:
         if (!hasRagdoll)
         {
-            void* root = TESObjectREFR_Get3D_void(&arActor);
+            void* root = TESObjectREFR_Get3D(&arActor);
             const uint32_t parentIndex = 0x12;
-            SceneObject* parent = ActorUtils_GetBodyPart3D_Actor_BGSBodyPartDefs_LIMB_ENUM_bool_bool(&arActor, &parentIndex, false, 0);
+            SceneObject* parent = ActorUtils_GetBodyPart3D_Actor(&arActor, &parentIndex, false, 0);
             if (parent)
             {
                 SceneObject* child = parent->childCount <= 0 ? 0 : parent->children[0];
                 const uint32_t targetIndex = 1;
-                SceneObject* target = ActorUtils_GetBodyPart3D_Actor_BGSBodyPartDefs_LIMB_ENUM_bool_bool(&arActor, &targetIndex, false, 0);
+                SceneObject* target = ActorUtils_GetBodyPart3D_Actor(&arActor, &targetIndex, false, 0);
                 if (target)
                 {
                     const MiddleHighProcessData* current = pMiddleHigh;
@@ -532,7 +532,7 @@ void AIProcess::UpdateKnockState(Actor& arActor)
             bool constraintsUpdated = false;
             AnimationGraph* currentGraph = 0;
             if (arActor.graph.GetGraph(&currentGraph))
-                BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_UpdateRagdollConstraints(currentGraph, &constraintsUpdated);
+                BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraints(currentGraph, &constraintsUpdated);
             if (currentGraph)
                 currentGraph->Release();
 
@@ -570,7 +570,7 @@ void AIProcess::UpdateKnockState(Actor& arActor)
             AnimationData* animation = Actor_GetBodyPartData(&arActor);
             if (animation)
             {
-                const FixedString* name = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs_LIMB_ENUM(animation, 0);
+                const FixedString* name = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(animation, 0);
                 if (name && BSFixedString_QString(name))
                 {
                     void* root = arActor.operations->getAnimationRoot(&arActor);
@@ -721,7 +721,7 @@ void AIProcess_UpdateTimers(uint8_t* self, uint8_t* a1, float a2)
 
 // @f4 0x140e817d0
 namespace ns_AIProcess_ProcessMovementBlocked {
-extern void* BSTSingletonSDMBase_pinstanceS_34;
+extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern float fMovementBlockedTimer_uValue_str;
 
 struct Timing
@@ -761,7 +761,7 @@ static bool HasMoved(float now, float start)
 void AIProcess_ProcessMovementBlocked(Node* node, void* arg)
 {
     bool refresh = true;
-    if (Calendar_GetTimeScale(BSTSingletonSDMBase_pinstanceS_34) > 0.0f)
+    if (Calendar_GetTimeScale(BSTSingletonSDMBase_pinstanceS_Calendar) > 0.0f)
     {
         Parent* parent = node->parent;
         float start;
@@ -772,7 +772,7 @@ void AIProcess_ProcessMovementBlocked(Node* node, void* arg)
         }
         else
             start = node->timing.value;
-        float now = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34);
+        float now = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
         refresh = fabsf(now - start) >= fMovementBlockedTimer_uValue_str;
     }
     if (refresh)

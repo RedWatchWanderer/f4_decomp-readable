@@ -454,7 +454,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_ImageResizeFilter2x2
 
 // @f4 0x14242d760
-namespace ns_Scaleform_Render_ResizeImageTwoPass_Render_ResizeImage {
+namespace ns_Scaleform_Render_ResizeImageTwoPass_PixelFilterGray8 {
 // src: PDB 1.10.155 (class, struct, member, method, enumerator and parameter names, layouts, template arguments)
 namespace Scaleform
 {
@@ -658,10 +658,10 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Render_ResizeImageTwoPass_Render_ResizeImage
+}   // namespace ns_Scaleform_Render_ResizeImageTwoPass_PixelFilterGray8
 
 // @f4 0x14242da90
-namespace ns_Scaleform_Render_ResizeImageTwoPass_Render_ResizeImage_2 {
+namespace ns_Scaleform_Render_ResizeImageTwoPass_PixelFilterRGB24 {
 // src: PDB 1.10.155 (class, struct, member, method, enumerator and parameter names, layouts, template arguments)
 namespace Scaleform
 {
@@ -870,10 +870,10 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Render_ResizeImageTwoPass_Render_ResizeImage_2
+}   // namespace ns_Scaleform_Render_ResizeImageTwoPass_PixelFilterRGB24
 
 // @f4 0x14242ddd0
-namespace ns_Scaleform_Render_ResizeImageTwoPass_Render_ResizeImage_3 {
+namespace ns_Scaleform_Render_ResizeImageTwoPass_PixelFilterRGB24toRGBA32 {
 // src: PDB 1.10.155 (class, struct, member, method, enumerator and parameter names, layouts, template arguments)
 namespace Scaleform
 {
@@ -1082,10 +1082,10 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Render_ResizeImageTwoPass_Render_ResizeImage_3
+}   // namespace ns_Scaleform_Render_ResizeImageTwoPass_PixelFilterRGB24toRGBA32
 
 // @f4 0x14242e110
-namespace ns_Scaleform_Render_ResizeImageTwoPass_Render_ResizeImage_4 {
+namespace ns_Scaleform_Render_ResizeImageTwoPass_PixelFilterRGBA32 {
 // src: PDB 1.10.155 (class, struct, member, method, enumerator and parameter names, layouts, template arguments)
 namespace Scaleform
 {
@@ -1288,4 +1288,4 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Render_ResizeImageTwoPass_Render_ResizeImage_4
+}   // namespace ns_Scaleform_Render_ResizeImageTwoPass_PixelFilterRGBA32

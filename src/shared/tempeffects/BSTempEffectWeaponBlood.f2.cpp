@@ -88,7 +88,7 @@ extern float fWeaponBloodAlphaToRGBScale_uValue_str;
 
 extern char BSTempEffect_Update(void* pEffect, float fDelta);
 extern void BSEffectShader_SetBloodParams(float fFalloff, float fScale);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* pCRC, unsigned __int64 key, int iZero);
+extern void BSCRC32_GenerateCRC_uint64(unsigned int* pCRC, unsigned __int64 key, int iZero);
 extern void BSShaderUtil_SetWeaponBloodAmount(void* pWeapon, float fAmount);
 extern void BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectWeaponBlood(unsigned char* pTable, unsigned __int64 pData, unsigned int uCRC, void** ppKey, void* pFunctor);
 
@@ -141,7 +141,7 @@ char BSTempEffectWeaponBlood_Update(BSTempEffectWeaponBlood* pThis, float fDelta
 
         void* arKey = pThis->spWeapon;
         unsigned int aiCRC;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&aiCRC, (unsigned __int64)arKey, 0);
+        BSCRC32_GenerateCRC_uint64(&aiCRC, (unsigned __int64)arKey, 0);
 
         char arFunctor;
         BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectWeaponBlood(BSTempEffectWeaponBlood_EffectMap_at_8, BSTempEffectWeaponBlood_EffectMap_pTable, aiCRC, &arKey, &arFunctor);

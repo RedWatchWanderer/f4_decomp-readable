@@ -14,22 +14,22 @@ public:
     void operator=(const char* str);
 };
 
-struct InfoInner_142258040 {
+struct InfoInner {
     char pad00[0x38];
     int Type; // +0x38
 };
 
-struct InfoMid_142258040 {
+struct InfoMid {
     char pad00[0x18];
-    InfoInner_142258040* pInner; // +0x18
+    InfoInner* pInner; // +0x18
 };
 
-struct MovieDef_142258040 {
+struct MovieDef {
     char pad00[0x38];
-    InfoMid_142258040* pMid; // +0x38
+    InfoMid* pMid; // +0x38
 };
 
-struct DisplayObj_142258040 : RefCountNTSImpl {
+struct DisplayObj : RefCountNTSImpl {
     virtual void v08(); virtual void v10(); virtual void v18();
     virtual void v20(); virtual void v28(); virtual void v30(); virtual void v38();
     virtual void v40(); virtual void v48(); virtual void v50(); virtual void v58();
@@ -47,42 +47,42 @@ struct DisplayObj_142258040 : RefCountNTSImpl {
     virtual void v1c0(); virtual void v1c8(); virtual void v1d0(); virtual void v1d8();
     virtual void v1e0(); virtual void v1e8(); virtual void v1f0(); virtual void v1f8();
     virtual void v200(); virtual void v208();
-    virtual MovieDef_142258040* GetMovieDef() const; // +0x210
+    virtual MovieDef* GetMovieDef() const; // +0x210
 };
 
-struct Ptr_142258040 {
-    DisplayObj_142258040* pObject;
-    __forceinline Ptr_142258040(const Ptr_142258040& src) {
+struct Ptr {
+    DisplayObj* pObject;
+    __forceinline Ptr(const Ptr& src) {
         if (src.pObject) {
             ++src.pObject->RefCount;
         }
         pObject = src.pObject;
     }
-    __forceinline ~Ptr_142258040() {
+    __forceinline ~Ptr() {
         if (pObject) {
             pObject->Release();
         }
     }
-    operator DisplayObj_142258040*() const { return pObject; }
+    operator DisplayObj*() const { return pObject; }
 };
 
-struct Content_142258040 {
+struct Content {
     char pad00[0x60];
-    Ptr_142258040 pDispObj; // +0x60
+    Ptr pDispObj; // +0x60
 
-    __forceinline Ptr_142258040 GetDispObj() const { return pDispObj; }
+    __forceinline Ptr GetDispObj() const { return pDispObj; }
 };
 
-struct LoaderInfo_142258040 {
+struct LoaderInfo {
     char pad00[0x60];
-    Content_142258040* pContent; // +0x60
+    Content* pContent; // +0x60
 
-    void contentTypeGet_142258040(ASString& result);
+    void contentTypeGet(ASString& result);
 };
 
-void LoaderInfo_142258040::contentTypeGet_142258040(ASString& result) {
+void LoaderInfo::contentTypeGet(ASString& result) {
     if (pContent) {
-        DisplayObj_142258040* d = pContent ? static_cast<DisplayObj_142258040*>(pContent->GetDispObj()) : 0;
+        DisplayObj* d = pContent ? static_cast<DisplayObj*>(pContent->GetDispObj()) : 0;
         int type = d->GetMovieDef()->pMid->pInner->Type;
         if (type == 1) {
             result = "application/x-shockwave-flash";

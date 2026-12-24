@@ -81,8 +81,8 @@ extern void (*hkbParametricMotionGeneratorTypeInfo_m_finishLoadedObjectFunction)
 extern void (*hkbParametricMotionGeneratorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbParametricMotionGeneratorTypeInfo_m_vtable;
 extern unsigned __int64 hkbParametricMotionGeneratorTypeInfo_m_size;
-extern char string_2046[];
-extern char string_2047[];
+extern char str_hkbParametricMotionGenerator[];
+extern char str_hkbParametricMotionGenerator_2[];
 void* getVtablehkbParametricMotionGenerator();
 void finishLoadedObjecthkbParametricMotionGenerator();
 void cleanupLoadedObjecthkbParametricMotionGenerator();
@@ -90,8 +90,8 @@ void cleanupLoadedObjecthkbParametricMotionGenerator();
 void init_hkbParametricMotionGeneratorTypeInfo()
 {
 	void* pResult = getVtablehkbParametricMotionGenerator();
-	hkbParametricMotionGeneratorTypeInfo = string_2046;
-	hkbParametricMotionGeneratorTypeInfo_m_scopedName = string_2047;
+	hkbParametricMotionGeneratorTypeInfo = str_hkbParametricMotionGenerator;
+	hkbParametricMotionGeneratorTypeInfo_m_scopedName = str_hkbParametricMotionGenerator_2;
 	hkbParametricMotionGeneratorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbParametricMotionGenerator;
 	hkbParametricMotionGeneratorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbParametricMotionGenerator;
 	hkbParametricMotionGeneratorTypeInfo_m_vtable = pResult;

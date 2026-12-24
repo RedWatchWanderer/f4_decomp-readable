@@ -3,7 +3,7 @@
 #include <intrin.h>
 
 // @f4 0x14077d120
-namespace ns_lambda_61c32295_operator_call {
+namespace ns_TeleportDoorSearch_lambda_61c32295_operator_call {
 // src: PC_PDB_2019 0x14077d120
 // Shared/Pathfinding/Pathing/TeleportDoorSearch.cpp: the closure that checks one teleport door by ID.
 
@@ -65,10 +65,10 @@ struct TeleportDoorSearch
 struct TeleportDoorSearchClosure
 {
     TeleportDoorSearch* pSearch;
-    bool lambda_61c32295_operator_call(uint32_t aID) const;
+    bool TeleportDoorSearch_lambda_61c32295_operator_call(uint32_t aID) const;
 };
 
-bool TeleportDoorSearchClosure::lambda_61c32295_operator_call(uint32_t aID) const
+bool TeleportDoorSearchClosure::TeleportDoorSearch_lambda_61c32295_operator_call(uint32_t aID) const
 {
     bool bResult = false;
     if (pSearch->pChecker)
@@ -79,4 +79,4 @@ bool TeleportDoorSearchClosure::lambda_61c32295_operator_call(uint32_t aID) cons
     }
     return bResult;
 }
-}   // namespace ns_lambda_61c32295_operator_call
+}   // namespace ns_TeleportDoorSearch_lambda_61c32295_operator_call

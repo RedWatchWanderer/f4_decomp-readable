@@ -2,7 +2,7 @@
 #include <deque>
 
 // src: PDB 1.10.155
-extern "C" void operator_delete_void(void* block);
+extern "C" void operator_delete_BGSAIWorldLocation(void* block);
 
 namespace Json {
 namespace OurReader {
@@ -26,7 +26,7 @@ namespace OurReader {
 
         ~MyString() {
             if (this->_Myres >= 16) {
-                operator_delete_void(this->_Bx._Ptr);
+                operator_delete_BGSAIWorldLocation(this->_Bx._Ptr);
             }
             this->_Myres = 15;
             this->_Mysize = 0;

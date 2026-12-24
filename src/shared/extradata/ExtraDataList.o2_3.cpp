@@ -1,4 +1,5 @@
 // Functions of shared/extradata/ExtraDataList in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -9,7 +10,7 @@
 #include "MemoryManager.h"
 
 // @f4 0x1400b5a30
-namespace ns_BSTScatterTableKernel_SetAt_ExtraDataList_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 struct SetEntry
 {
     uint32_t key;
@@ -25,7 +26,7 @@ struct SetTable
     SetEntry* chainEnd;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 {
@@ -44,7 +45,7 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_ExtraDataList_2(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
 {
     if (entries) {
     SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
@@ -56,7 +57,7 @@ bool BSTScatterTableKernel_SetAt_ExtraDataList_2(SetTable* table, SetEntry* entr
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
         memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
@@ -75,7 +76,7 @@ bool BSTScatterTableKernel_SetAt_ExtraDataList_2(SetTable* table, SetEntry* entr
     }
     return false;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_ExtraDataList_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
 // @f4 0x1400b5bd0
 namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_ExtraDataList_2 {
@@ -168,7 +169,7 @@ bool BTree::BSTBTreePolicy_SetAtIfNotPresentImpl_ExtraDataList_2(void* key, void
 }   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_ExtraDataList_2
 
 // @f4 0x1400b5d00
-namespace ns_BSTScatterTableBase_SetAtImpl_u_int_u_int_ExtraDataList {
+namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 struct FormIdEntry
 {
     uint32_t id;
@@ -177,10 +178,10 @@ struct FormIdEntry
 
 struct FormIdSet;
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t id, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_ExtraDataList(FormIdSet* set, FormIdEntry* buckets, uint32_t hash,
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t id, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(FormIdSet* set, FormIdEntry* buckets, uint32_t hash,
                    const uint32_t& id, void* insertionContext, bool* inserted);
-void BSTScatterTableBase_Rehash_ExtraDataList(FormIdSet* set);
+void BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy(FormIdSet* set);
 
 struct FormIdSet
 {
@@ -192,19 +193,19 @@ struct FormIdSet
     void* allocator;
     FormIdEntry* buckets;
 
-    void BSTScatterTableBase_SetAtImpl_u_int_u_int_ExtraDataList(const uint32_t& id, void* insertionContext);
+    void BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(const uint32_t& id, void* insertionContext);
 };
 
-void FormIdSet::BSTScatterTableBase_SetAtImpl_u_int_u_int_ExtraDataList(const uint32_t& id, void* insertionContext)
+void FormIdSet::BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(const uint32_t& id, void* insertionContext)
 {
     uint32_t hashOutput;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hashOutput, id, 0);
+    BSCRC32_GenerateCRC_2(&hashOutput, id, 0);
     uint32_t hash = hashOutput;
     bool inserted;
-    while (!BSTScatterTableKernel_SetAt_ExtraDataList(this, buckets, hash, id, insertionContext, &inserted))
-        BSTScatterTableBase_Rehash_ExtraDataList(this);
+    while (!BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(this, buckets, hash, id, insertionContext, &inserted))
+        BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy(this);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_u_int_u_int_ExtraDataList
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
 // @f4 0x1400b5df0
 namespace ns_MagicCaster_SetDualCasting {
@@ -313,7 +314,7 @@ void BGSSaveFormBuffer_SetForm(UnkObject* self, void* value) {
 }   // namespace ns_BGSSaveFormBuffer_SetForm
 
 // @f4 0x1400b5e80
-namespace ns_BSTBTreePolicy_Node_SetFromAccum_ExtraDataList {
+namespace ns_BSTBTreePolicy_Node_SetFromAccum_BSPointerHandle {
 struct Src {
     unsigned int a;          // 0
     unsigned int unk04;      // 4
@@ -325,14 +326,14 @@ struct Self {
     unsigned long long arrB[8];      // 0x20
 };
 
-void BSTBTreePolicy_Node_SetFromAccum_ExtraDataList(Self* self, unsigned int index, Src* src)
+void BSTBTreePolicy_Node_SetFromAccum_BSPointerHandle(Self* self, unsigned int index, Src* src)
 {
     unsigned int* p = &self->arrA[index];
     if (p)
         *p = src->a;
     self->arrB[index + 1] = src->b;
 }
-}   // namespace ns_BSTBTreePolicy_Node_SetFromAccum_ExtraDataList
+}   // namespace ns_BSTBTreePolicy_Node_SetFromAccum_BSPointerHandle
 
 // @f4 0x1400b5ea0
 namespace ns_TESObjectREFR_SetHasAttachData {
@@ -382,12 +383,12 @@ void CollisionData_SetLayer(int* dst, int value)
 }   // namespace ns_CollisionData_SetLayer
 
 // @f4 0x1400b5ee0
-namespace ns_BSTBTreePolicy_Node_SetLeftEntryNode_ExtraDataList {
-void BSTBTreePolicy_Node_SetLeftEntryNode_ExtraDataList(unsigned __int64* values, unsigned int index, unsigned __int64 value)
+namespace ns_BSTBTreePolicy_Node_SetLeftEntryNode_BSPointerHandle {
+void BSTBTreePolicy_Node_SetLeftEntryNode_BSPointerHandle(unsigned __int64* values, unsigned int index, unsigned __int64 value)
 {
     values[static_cast<unsigned __int64>(index) + 4] = value;
 }
-}   // namespace ns_BSTBTreePolicy_Node_SetLeftEntryNode_ExtraDataList
+}   // namespace ns_BSTBTreePolicy_Node_SetLeftEntryNode_BSPointerHandle
 
 // @f4 0x1400b5ef0
 namespace ns_BSCurrent_Velocities_SetLinear3 {
@@ -412,12 +413,12 @@ void SetIndexedSlot34(unsigned __int64* values, int index, unsigned __int64 valu
 
 // @f4 0x1400b5f10
 namespace ns_BGSLoadFormData_SetLoadingPackageFromExtraData {
-struct S_1400b5f10 {
+struct LocalS {
     unsigned char unk00[0x20];
     unsigned short flags;   // 0x20
 };
 
-void BGSLoadFormData_SetLoadingPackageFromExtraData(S_1400b5f10* self, bool set)
+void BGSLoadFormData_SetLoadingPackageFromExtraData(LocalS* self, bool set)
 {
     if (set)
         self->flags |= 0x20;
@@ -561,12 +562,12 @@ void ExtraEssentialProtected_SetProtected(Owner* self, bool value) { self->value
 
 // @f4 0x1400b5fd0
 namespace ns_BGSLoadFormData_SetReconstructedForm {
-struct S_1400b5fd0 {
+struct LocalS {
     unsigned char unk00[0x20];
     unsigned short flags;   // 0x20
 };
 
-void BGSLoadFormData_SetReconstructedForm(S_1400b5fd0* self, bool set)
+void BGSLoadFormData_SetReconstructedForm(LocalS* self, bool set)
 {
     if (set)
         self->flags |= 8;
@@ -587,12 +588,12 @@ void ExtraOriginalReference_SetReference(Self* self, int* src) { self->value = *
 }   // namespace ns_ExtraOriginalReference_SetReference
 
 // @f4 0x1400b6000
-namespace ns_BSTBTreePolicy_Node_SetRightEntryNode_ExtraDataList {
-void BSTBTreePolicy_Node_SetRightEntryNode_ExtraDataList(unsigned __int64* values, unsigned int index, unsigned __int64 value)
+namespace ns_BSTBTreePolicy_Node_SetRightEntryNode_BSPointerHandle {
+void BSTBTreePolicy_Node_SetRightEntryNode_BSPointerHandle(unsigned __int64* values, unsigned int index, unsigned __int64 value)
 {
     values[static_cast<unsigned __int64>(index + 1u) + 4] = value;
 }
-}   // namespace ns_BSTBTreePolicy_Node_SetRightEntryNode_ExtraDataList
+}   // namespace ns_BSTBTreePolicy_Node_SetRightEntryNode_BSPointerHandle
 
 // @f4 0x1400b6010
 namespace ns_ExtraRoomRefData_SetRoomLinkedRefData {
@@ -936,7 +937,7 @@ bool BSTSmallArrayHeapAllocatorCore_Reallocate(SmallArrayCore* core, unsigned in
                    unsigned int alignment);
 
 // BSTArray<SubgraphHandle,BSTSmallArrayHeapAllocator<16>>::ConstructDefaultItems  // src: PDB 1.10.155
-void BSTArray_ConstructDefaultItems_ExtraDataList_3(SmallArrayCore* array, unsigned int startIndex, unsigned int count);
+void BSTArray_ConstructDefaultItems_SubgraphHandle_16(SmallArrayCore* array, unsigned int startIndex, unsigned int count);
 
 bool SubgraphHandleArray::BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_SetSize(unsigned int aiNewSize)
 {
@@ -974,13 +975,13 @@ bool SubgraphHandleArray::BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_
         if (!allocated)
             goto done;
         iSize = size;
-        BSTArray_ConstructDefaultItems_ExtraDataList_3(&ExtendedBuffer.Core, iSize, aiNewSize - iSize);
+        BSTArray_ConstructDefaultItems_SubgraphHandle_16(&ExtendedBuffer.Core, iSize, aiNewSize - iSize);
     }
     else
     {
         if (aiNewSize < iSize)
             goto applyNewSize;
-        BSTArray_ConstructDefaultItems_ExtraDataList_3(&ExtendedBuffer.Core, iSize, aiNewSize - iSize);
+        BSTArray_ConstructDefaultItems_SubgraphHandle_16(&ExtendedBuffer.Core, iSize, aiNewSize - iSize);
     }
 
 applyNewSize:
@@ -1136,6 +1137,149 @@ bool BSTArray_BGSObjectInstance::BSTArray_BGSObjectInstance_BSTArrayHeapAllocato
 }
 }   // namespace ns_BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_SetSize
 
+// @f4 0x1400b6710
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_BSTArray_ExtraAttachedArrows3D_DataItem_BSTArrayHeapAllocator_SetSize {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x1400b6710 (function name, parameter name)
+// src: PDB 1.10.155 (class, member, method and parameter names, layouts)
+
+// The heap allocator's two accessors, which BSTArray.h declares, with the bodies of the game's own copies
+// (0x140011fe0, 0x1400248d0); the game's code inlines them.// src: PDB 1.10.155 (members, virtual slots 0 and 1, DecRefCount); the decremented count in a named local
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void DecRefCount()
+    {
+        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
+        if (newRefCount == 0)
+            DeleteThis();
+    }
+
+protected:
+    unsigned int m_uiRefCount;
+};
+
+// src: PDB 1.10.155 (a reference-counted object; its own members are not used here)
+class NiAVObject : public NiRefObject
+{
+};
+
+// src: PDB 1.10.155 (member, the destructor)
+template <class T>
+class NiPointer
+{
+public:
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+
+    T* m_pObject;
+};
+
+// src: PDB 1.10.155 (the nested item type); a private stand-in until include/ has it
+class ExtraAttachedArrows3D
+{
+public:
+    class DataItem;
+};
+
+// src: PDB 1.10.155 (the size, 0x18, and the arrow's pointer, whose destructor the item's compiler-generated one
+// runs; the other members are not used here); a private stand-in until include/ has it
+class ExtraAttachedArrows3D::DataItem
+{
+public:
+    NiPointer<NiAVObject> spArrow3D;
+
+private:
+    uint8_t unknown008[0x10];
+};
+
+// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: SetSize, Clear, ConstructDefaultItems,
+// DestructItems and their parameters); Clear and DestructItems with their bodies as the template defines them
+template <class T, class BlockAllocator>
+class BSTArray : protected BlockAllocator, public BSTArrayBase
+{
+public:
+    bool SetSize(unsigned int aiNewSize);
+
+    void Clear(bool abFreeMemory)
+    {
+        T* item = static_cast<T*>(this->QBuffer());
+        if (item)
+        {
+            unsigned int count = size;
+            for (unsigned int i = 0; i < count; ++i)
+            {
+                item->~T();
+                ++item;
+            }
+            if (abFreeMemory)
+                this->Deallocate();
+            size = 0;
+        }
+    }
+
+private:
+    void ConstructDefaultItems(unsigned int aiStartIndex, unsigned int aiCount);
+
+    void DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
+    {
+        T* item = static_cast<T*>(this->QBuffer()) + aiStartIndex;
+        for (unsigned int i = 0; i < aiCount; ++i)
+        {
+            item->~T();
+            ++item;
+        }
+    }
+};
+
+// The instance is written as its explicit specialization, because the checker binds no explicit instantiation of a
+// class template's member; the body is the template's for this element and allocator. Size 0 empties the array; a
+// larger size than the block holds grows the block first (a first allocation or a reallocation that keeps the items)
+// and fails without changing the size when it cannot; new items are default-constructed, removed ones destroyed.
+template <>
+bool BSTArray<ExtraAttachedArrows3D::DataItem, BSTArrayHeapAllocator>::SetSize(unsigned int aiNewSize)
+{
+    bool result = true;
+    if (aiNewSize == 0)
+    {
+        Clear(false);
+    }
+    else if (aiNewSize == size)
+    {
+        result = true;
+    }
+    else if (aiNewSize > QAllocSize())
+    {
+        if (QAllocSize() == 0)
+            result = Allocate(aiNewSize, sizeof(ExtraAttachedArrows3D::DataItem));
+        else
+            result = Reallocate(aiNewSize, size, 0, 0, sizeof(ExtraAttachedArrows3D::DataItem));
+        if (result)
+            ConstructDefaultItems(size, aiNewSize - size);
+    }
+    else if (aiNewSize < size)
+    {
+        DestructItems(aiNewSize, size - aiNewSize);
+    }
+    else
+    {
+        ConstructDefaultItems(size, aiNewSize - size);
+    }
+    if (result)
+        size = aiNewSize;
+    return result;
+}
+}   // namespace ns_BSTArray_ExtraAttachedArrows3D_DataItem_BSTArrayHeapAllocator_SetSize
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+
 // @f4 0x1400b6800
 namespace ns_MagicCaster_SetSkipCheckCast {
 // Does nothing (an empty override or callback).
@@ -1157,7 +1301,7 @@ void ExtraSayToTopicInfo_SetSoundID(Owner* self, int value) { self->value = valu
 }   // namespace ns_ExtraSayToTopicInfo_SetSoundID
 
 // @f4 0x1400b6820
-namespace ns_BSTScatterTableKernel_SetTableCounters_ExtraDataList {
+namespace ns_BSTScatterTableKernel_SetTableCounters_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 struct ThreeInts {
     int first;
     int second;
@@ -1165,13 +1309,13 @@ struct ThreeInts {
     int fourth;
 };
 
-void BSTScatterTableKernel_SetTableCounters_ExtraDataList(ThreeInts* ptr, int value)
+void BSTScatterTableKernel_SetTableCounters_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(ThreeInts* ptr, int value)
 {
     ptr->second = value;
     ptr->third = value;
     ptr->fourth = value;
 }
-}   // namespace ns_BSTScatterTableKernel_SetTableCounters_ExtraDataList
+}   // namespace ns_BSTScatterTableKernel_SetTableCounters_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
 // @f4 0x1400b6830
 namespace ns_ExtraHeadingTarget_SetTarget {
@@ -1185,7 +1329,7 @@ void ExtraHeadingTarget_SetTarget(Self* self, int* src) { self->value = *src; }
 }   // namespace ns_ExtraHeadingTarget_SetTarget
 
 // @f4 0x1400b68f0
-namespace ns_BSTBTreePolicy_ShiftRight_ExtraDataList {
+namespace ns_BSTBTreePolicy_ShiftRight_BSPointerHandle {
 struct Object
 {
     uint32_t unknown000[10];
@@ -1194,7 +1338,7 @@ struct Object
 
 extern void (*imp_memmove_s)(void*, uint64_t, const void*, uint64_t);
 
-void BSTBTreePolicy_ShiftRight_ExtraDataList(Object* object, uint32_t first, uint32_t last)
+void BSTBTreePolicy_ShiftRight_BSPointerHandle(Object* object, uint32_t first, uint32_t last)
 {
     uint32_t count = last - first;
     if (count == 0)
@@ -1204,7 +1348,7 @@ void BSTBTreePolicy_ShiftRight_ExtraDataList(Object* object, uint32_t first, uin
     uint64_t otherBytes = (uint64_t)count * 8;
     imp_memmove_s(object->unknown028 + first + 1, otherBytes, object->unknown028 + first, otherBytes);
 }
-}   // namespace ns_BSTBTreePolicy_ShiftRight_ExtraDataList
+}   // namespace ns_BSTBTreePolicy_ShiftRight_BSPointerHandle
 
 // @f4 0x1400b69c0
 namespace ns_MagicCaster_SpellCast {
@@ -1318,7 +1462,7 @@ void* ExtraDataHolder::ExtraDataList_UnlinkExtra( uint8_t type )
 }   // namespace ns_ExtraDataList_UnlinkExtra
 
 // @f4 0x1400b6ca0
-namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_begin_ExtraDataList {
+namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_begin {
 struct IteratorOwner;
 
 struct EntryBlock
@@ -1347,7 +1491,7 @@ struct IteratorOwner
     void* current;
     void* limit;
 
-    EntryIterator BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_begin_ExtraDataList();
+    EntryIterator BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_begin();
 };
 
 inline void* ResolvePosition(EntryBlock* block, void* position)
@@ -1363,7 +1507,7 @@ inline void* ResolvePosition(EntryBlock* block, void* position)
     return position;
 }
 
-EntryIterator IteratorOwner::BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_begin_ExtraDataList()
+EntryIterator IteratorOwner::BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_begin()
 {
     void* end = limit;
     void* position = current;
@@ -1371,7 +1515,7 @@ EntryIterator IteratorOwner::BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_
         ? EntryIterator(ResolvePosition(block, position))
         : EntryIterator(end, nextOwner);
 }
-}   // namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_begin_ExtraDataList
+}   // namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_begin
 
 // @f4 0x1400b6fb0
 namespace ns_ourMemcpy {
@@ -1433,76 +1577,76 @@ void init_ExtraInteraction_Lock()
 }   // namespace ns_init_ExtraInteraction_Lock
 
 // @f4 0x1429a5f20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataList {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataList();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList()
+int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataList()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList);
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataList);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataList
 
 // @f4 0x1429a5f30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExtraDataList {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExtraDataList();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_2()
+int init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExtraDataList()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_2);
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExtraDataList);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExtraDataList
 
 // @f4 0x1429a5f40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraDataList {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraDataList();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_3()
+int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraDataList()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_3);
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraDataList);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraDataList
 
 // @f4 0x1429a5f50
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ExtraDataList {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ExtraDataList();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_4()
+int init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ExtraDataList()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_4);
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ExtraDataList);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ExtraDataList
 
 // @f4 0x1429a5f60
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_5 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_5();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExtraDataList {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExtraDataList();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_5()
+int init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExtraDataList()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_5);
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExtraDataList);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExtraDataList
 
 // @f4 0x1429a5f70
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_6 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_6();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExtraDataList {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExtraDataList();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_6()
+int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExtraDataList()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_6);
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExtraDataList);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExtraDataList
 
 // @f4 0x1429a5f80
 namespace ns_init_DEG_15_ExtraDataList {
@@ -1530,11 +1674,11 @@ void init_DEG_1_ExtraDataList()
 // @f4 0x1429a5fc0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ExtraDataList {
 extern unsigned char EmptyIdentifierSC_ExtraDataList[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_ExtraDataList()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_ExtraDataList, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ExtraDataList, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ExtraDataList
 
@@ -1662,58 +1806,58 @@ void ReleaseObjectHandleTable()
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExtraDataList
 
 // @f4 0x142b54380
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataList {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataList()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataList
 
 // @f4 0x142b54390
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExtraDataList {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExtraDataList()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExtraDataList
 
 // @f4 0x142b543a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraDataList {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraDataList()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraDataList
 
 // @f4 0x142b543b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ExtraDataList {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ExtraDataList()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ExtraDataList
 
 // @f4 0x142b543c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExtraDataList {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExtraDataList()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExtraDataList
 
 // @f4 0x142b543d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExtraDataList {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExtraDataList()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraDataList_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExtraDataList
 
 // @f4 0x142b543e0
 namespace ns_atexit_BGSLocalizedString_QEmptyString_empty {

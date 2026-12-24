@@ -5,7 +5,7 @@
 //  String::DataDesc::Release is inline in the SDK (Kernel/SF_String.h:99-103) and calls AtomicOps<SInt32>::ExchangeAdd_NoSync (Kernel/SF_Atomic.h:171 raw Win32 impl, :713 AtomicOps wrapper);
 //  it frees through the global heap pointer Scaleform_Memory_pGlobalHeap (Memory::Free, SF_Memory.h:~140; MemoryHeap virtual order SF_MemoryHeap.h:301-414). SetUniform/SetUniform0/SetMatrix as in Render_Shader.h:104-182.
 //  Only device left: explicit template instantiation at the end (owner-approved 2026-12-05). Scaleform_Memory_pGlobalHeap name is ours.
-//  DrawProcessedComplexMeshes: checkState/pmesh return precedes ScopedRenderEvent; no GetProfileFlag test; the fr setVertexArray call is after Finish at ShaderHAL slot 89 (setLinearStreamSource 91, setInstancedStreamSource 92, drawPrimitive 93, drawIndexedPrimitive 94, drawIndexedInstanced 95 in the game vtable); PrimitiveFill::IsSolid calls IsIndexAtMostTwo; RequiresBlend binds to the PDB name PrimitiveFillData_14214f210.
+//  DrawProcessedComplexMeshes: checkState/pmesh return precedes ScopedRenderEvent; no GetProfileFlag test; the fr setVertexArray call is after Finish at ShaderHAL slot 89 (setLinearStreamSource 91, setInstancedStreamSource 92, drawPrimitive 93, drawIndexedPrimitive 94, drawIndexedInstanced 95 in the game vtable); PrimitiveFill::IsSolid calls IsIndexAtMostTwo; RequiresBlend binds to the PDB name LocalPrimitiveFillData.
 #include <d3d11_1.h>
 #include <intrin.h>
 bool IsIndexAtMostTwo(unsigned index);
@@ -564,7 +564,7 @@ struct ImageFillMode
 };
 class PrimitiveFill;
 }}
-struct PrimitiveFillData_14214f210
+struct LocalPrimitiveFillData
 {
   Scaleform::Render::PrimitiveFillType Type;
   Scaleform::Render::Color             SolidColor;
@@ -582,11 +582,11 @@ struct PrimitiveFillData_14214f210
   bool RequiresBlend() const;
 };
 namespace Scaleform { namespace Render {
-typedef ::PrimitiveFillData_14214f210 PrimitiveFillData;
+typedef ::LocalPrimitiveFillData PrimitiveFillData;
 class PrimitiveFill : public RefCountBaseNTS<PrimitiveFill, StatRender_TreeCache_Mem>
 {
 protected:
-  const PrimitiveFillData_14214f210 Data;
+  const LocalPrimitiveFillData Data;
 public:
   PrimitiveFillType   GetType() const                     { return Data.Type; }
   Color               GetSolidColor() const               { return Data.SolidColor; }

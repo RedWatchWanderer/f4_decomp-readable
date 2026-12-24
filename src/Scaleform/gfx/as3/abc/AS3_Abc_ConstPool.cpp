@@ -34,7 +34,7 @@ struct Object
     void* mb0; // +0xb0
 };
 
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 
 Object* Scaleform_GFx_AS3_Abc_ConstPool_ctor(Object* apArg1)
 {
@@ -57,14 +57,14 @@ Object* Scaleform_GFx_AS3_Abc_ConstPool_ctor(Object* apArg1)
     apArg1->m90 = 0;
     apArg1->m98 = 0;
     (&apArg1->ma0)[0] = 0;
-    apArg1->ma8 = string_2;
+    apArg1->ma8 = str_empty;
     apArg1->mb0 = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_ConstPool_ctor
 
 // @f4 0x1421aff10
-namespace ns_Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor_Scaleform_GFx_AS3_Abc_NamespaceKind_Scaleform_StringDataPtr {
+namespace ns_Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor_NamespaceKind {
 struct Object;
 struct Object2;
 
@@ -83,14 +83,14 @@ struct Object2
 };
 
 
-Object* Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor_Scaleform_GFx_AS3_Abc_NamespaceKind_Scaleform_StringDataPtr(Object* apArg1, int apArg2, Object2* apArg3)
+Object* Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor_NamespaceKind(Object* apArg1, int apArg2, Object2* apArg3)
 {
     apArg1->m0 = apArg2;
     apArg1->m8 = apArg3->m0;
     apArg1->m10 = apArg3->m8;
     return apArg1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor_Scaleform_GFx_AS3_Abc_NamespaceKind_Scaleform_StringDataPtr
+}   // namespace ns_Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor_NamespaceKind
 
 // @f4 0x1421aff30
 namespace ns_Scaleform_GFx_AS3_Abc_ConstPool_GetDouble {
@@ -103,14 +103,14 @@ struct Holder {
     Element* elements;
 };
 
-float Scaleform_GFx_AS3_Abc_ReadDouble_unsigned_char_u_char(Element** element, uint64_t index);
+float Scaleform_GFx_AS3_Abc_ReadDouble_unsigned_char(Element** element, uint64_t index);
 
 float Scaleform_GFx_AS3_Abc_ConstPool_GetDouble(Holder* holder, uint64_t index)
 {
     if (index != 0)
     {
         Element* element = &holder->elements[index - 1];
-        return Scaleform_GFx_AS3_Abc_ReadDouble_unsigned_char_u_char(&element, index);
+        return Scaleform_GFx_AS3_Abc_ReadDouble_unsigned_char(&element, index);
     }
     return 0.0f;
 }
@@ -121,7 +121,7 @@ namespace ns_Scaleform_GFx_AS3_Abc_NamespaceSetInfo_GetSize {
 // src: PC_PDB_2019 0x1421aff70
 // Scaleform::GFx::AS3::Abc::NamespaceSetInfo::GetSize
 
-extern "C" int Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_u_char(const unsigned char*& p);
+extern "C" int Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(const unsigned char*& p);
 
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc {
 
@@ -139,7 +139,7 @@ private:
 unsigned __int64 Scaleform::GFx::AS3::Abc::NamespaceSetInfo::GetSize() const
 {
     const unsigned char* p = m_pData;
-    return static_cast<unsigned int>(Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_u_char(p));
+    return static_cast<unsigned int>(Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(p));
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_NamespaceSetInfo_GetSize
 
@@ -1038,9 +1038,9 @@ struct Object2
     void* m8; // +0x8
 };
 
-extern unsigned char string_2[];
-void Scaleform_GFx_AS3_Abc_ReadStringPtr_unsigned_char_u_char_u_int64(void*, void*, __int64);
-int Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_u_char(void*, Object2*);
+extern unsigned char str_empty[];
+void Scaleform_GFx_AS3_Abc_ReadStringPtr_unsigned_char(void*, void*, __int64);
+int Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(void*, Object2*);
 
 void* Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr(Object* apArg1, Object2* __restrict apArg2)
 {
@@ -1048,11 +1048,11 @@ void* Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr(Object* apArg1, Object2* 
     tmp = apArg1->m0;
     if (apArg1->m0 == 0)
     {
-        apArg2->m0 = string_2;
+        apArg2->m0 = str_empty;
         apArg2->m8 = 0;
         return apArg2;
     }
-    Scaleform_GFx_AS3_Abc_ReadStringPtr_unsigned_char_u_char_u_int64(apArg2, &tmp, (__int64)(Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_u_char(&tmp, apArg2)));
+    Scaleform_GFx_AS3_Abc_ReadStringPtr_unsigned_char(apArg2, &tmp, (__int64)(Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&tmp, apArg2)));
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr

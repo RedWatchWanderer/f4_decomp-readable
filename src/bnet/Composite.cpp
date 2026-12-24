@@ -6,6 +6,8 @@
 #include <algorithm>
 #include <cstring>
 #include <intrin.h>
+#include <windows.h>
+#include <assert.h>
 #include <atomic>
 #include "BSSpinLock.h"
 
@@ -29,15 +31,15 @@ public:
 };
 }
 
-struct _bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor {
+struct _bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job {
     uint8_t pad[0x40];
-    ~_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor();
+    ~_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job();
 };
 
 class JobQueueImpl : public bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job>> {
 public:
     uint64_t pad_08;
-    _bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor m_buffers[2];
+    _bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job m_buffers[2];
 };
 
 class _bnet_detail_Composite_dtor {
@@ -67,8 +69,8 @@ JobQueueHolder::~JobQueueHolder()
 // @f4 0x1425f92f0
 namespace ns_bnet_Composite_bnet_ta_ThreadSafe_ctor {
 void bnet_impl_WinSRWMutex_ctor(void* lock);
-void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_ctor_2(void* buffer);
-void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor(void* buffer);
+void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_ctor_Job(void* buffer);
+void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job(void* buffer);
 
 typedef void (*BufferLifetimeFunction)(void*);
 void eh_vector_constructor_iterator(void* buffers, size_t stride, int count,
@@ -132,7 +134,7 @@ namespace bnet
     public:
         ProducerConsumerQueue() : activeBuffer(0)
         {
-            eh_vector_constructor_iterator(buffers, sizeof(QueueBuffer), 2, bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_ctor_2, bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor);
+            eh_vector_constructor_iterator(buffers, sizeof(QueueBuffer), 2, bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_ctor_Job, bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job);
         }
 
         virtual ~ProducerConsumerQueue();
@@ -235,6 +237,142 @@ namespace ns_bnet_Composite_bnet_ta_ThreadSafe_GetUnconsumed_2 {
 struct Obj { char m_pad[1]; };
 Obj* bnet_Composite_bnet_ta_ThreadSafe_GetUnconsumed_2(Obj* self) { return (Obj*)((char*)self + 0xe8); }
 }   // namespace ns_bnet_Composite_bnet_ta_ThreadSafe_GetUnconsumed_2
+
+// @f4 0x1425fbc10
+namespace ns_bnet_Composite_bnet_ta_NonThreadSafe_ctor {
+
+struct Element {
+    Element();
+    ~Element();
+
+    void* a;
+    void* b;
+    void* c;
+};
+
+struct QueueInterface {
+    QueueInterface() {}
+    virtual ~QueueInterface();
+};
+
+struct Queue : QueueInterface {
+    __forceinline Queue() : state(0) {}
+    virtual ~Queue();
+
+    int state;           // +0x8
+    Element elems[2];    // +0x10
+};
+
+struct Job {
+    virtual ~Job();
+
+    char pad08[0x10];
+};
+
+struct Collector {
+    virtual ~Collector();
+
+    char pad20[0xc0];
+};
+
+struct Worker : Job, Collector {
+    Worker();
+    virtual ~Worker();
+};
+
+struct Composite : Worker {
+    __forceinline Composite() {}
+    virtual ~Composite();
+
+    Queue queue;         // +0xe0
+};
+
+// bnet_Composite_bnet_ta_NonThreadSafe_ctor: constructor of the non-thread-safe bnet job composite (src: RTTI vftables).
+void* bnet_Composite_bnet_ta_NonThreadSafe_ctor(Composite* self)
+{
+    self->Composite::Composite();
+    return self;
+}
+
+}   // namespace ns_bnet_Composite_bnet_ta_NonThreadSafe_ctor
+
+// @f4 0x1425fbee0
+namespace ns_bnet_Composite_bnet_ta_NonThreadSafe_dtor {
+// Bethesda.net client: destructor body of a job holding a two-slot producer/consumer queue of owned jobs
+// (queue vtable by RTTI: bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job>>). Real name unknown.
+
+namespace bnet
+{
+    class Job;
+
+    template <class T>
+    class UniquePtr
+    {
+    public:
+        ~UniquePtr();
+
+        T* pObject;
+        void (*pDeleter)(T*);
+        void* pContext;
+    };
+
+    template <class T>
+    class IProducerConsumerQueue
+    {
+    public:
+        virtual ~IProducerConsumerQueue() {}
+        virtual bool Push(T& arItem);
+    };
+
+    template <class T, class Slot, unsigned int N>
+    class __declspec(novtable) FixedProducerConsumerQueue : public IProducerConsumerQueue<T>
+    {
+    public:
+        unsigned int uiHead;
+        unsigned int uiTail;
+        Slot kItems[N];
+    };
+
+    class JobBase;
+}
+
+// One queue slot: an owned job (the slot destructor, at the address below, is not bound to a name yet).
+namespace bnet_ProducerConsumerQueue_QueueInternal_dtor
+{
+    struct JobSlot
+    {
+        ~JobSlot();
+
+        bnet::Job* pJob;
+        void (*pDeleter)(bnet::Job*);
+        void* pContext;
+    };
+}
+
+void bnet_detail_Composite_dtor(bnet::JobBase* apThis);
+
+namespace bnet
+{
+    class JobBase
+    {
+    public:
+        ~JobBase() { bnet_detail_Composite_dtor(this); }
+
+        char unk00[0xe0];
+    };
+
+    class QueuedJob : public JobBase
+    {
+    public:
+        FixedProducerConsumerQueue<UniquePtr<Job>, bnet_ProducerConsumerQueue_QueueInternal_dtor::JobSlot, 2> kQueue;   // e0
+    };
+}
+
+void bnet_Composite_bnet_ta_NonThreadSafe_dtor(bnet::QueuedJob* apThis)
+{
+    apThis->~QueuedJob();
+}
+}   // namespace ns_bnet_Composite_bnet_ta_NonThreadSafe_dtor
 
 // @f4 0x1425fcac0
 namespace ns_bnet_Composite_bnet_ta_NonThreadSafe_GetUnconsumed {

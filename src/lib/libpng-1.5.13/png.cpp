@@ -8,15 +8,15 @@
 
 // @f4 0x142458a20
 namespace ns_png_set_sig_bytes {
-void png_error_2(void*, const char*);
+void png_error(void*, const char*);
 
-void png_set_sig_bytes_2(void* aThis, int aByteCount)
+void png_set_sig_bytes(void* aThis, int aByteCount)
 {
     if (aThis != 0)
     {
         if (aByteCount > 8)
         {
-            png_error_2(aThis, "Too many bytes for PNG signature");
+            png_error(aThis, "Too many bytes for PNG signature");
             __assume(0);
         }
         uint8_t value = (uint8_t)aByteCount;
@@ -29,25 +29,25 @@ void png_set_sig_bytes_2(void* aThis, int aByteCount)
 
 // @f4 0x142458af0
 namespace ns_png_zalloc {
-extern "C" void png_warning_2(void* self, const char* msg);
-extern "C" void* png_malloc_2(void* self, uint64_t size);
-extern "C" const char string_2656[];
+extern "C" void png_warning(void* self, const char* msg);
+extern "C" void* png_malloc(void* self, uint64_t size);
+extern "C" const char str_Potential_overflow_in_png_zalloc[];
 
 struct Cls {
     uint8_t unk00[0x158];
     uint32_t unk158;
 };
 
-extern "C" void* png_zalloc_2(Cls* self, uint32_t count, uint32_t itemSize)
+extern "C" void* png_zalloc(Cls* self, uint32_t count, uint32_t itemSize)
 {
     uint32_t saved = self->unk158;
     uint32_t maxCount = 0xFFFFFFFFU / itemSize;
     if (count > maxCount) {
-        png_warning_2(self, string_2656);
+        png_warning(self, str_Potential_overflow_in_png_zalloc);
         return nullptr;
     }
     self->unk158 = saved | 0x100000U;
-    void* result = png_malloc_2(self, (uint64_t)count * itemSize);
+    void* result = png_malloc(self, (uint64_t)count * itemSize);
     self->unk158 = saved;
     return result;
 }
@@ -55,11 +55,11 @@ extern "C" void* png_zalloc_2(Cls* self, uint32_t count, uint32_t itemSize)
 
 // @f4 0x142458b60
 namespace ns_png_zfree {
-void png_free_2();
+void png_free();
 
-void png_zfree_2(void)
+void png_zfree(void)
 {
-    png_free_2();
+    png_free();
     return;
 }
 }   // namespace ns_png_zfree
@@ -69,7 +69,7 @@ namespace ns_png_reset_crc {
 struct Obj { uint8_t unknown0[0x254]; uint32_t f254; };
 int crc32_2(int a, int b, int c);
 // Stores the queried default into the field.
-void png_reset_crc_2(Obj* self)
+void png_reset_crc(Obj* self)
 {
     self->f254 = crc32_2(0, 0, 0);
 }
@@ -83,11 +83,11 @@ struct Tag {};
 
 // src: PC_PDB_2019 0x142458c50 (declaration types; members are read and written at byte offsets)
 
-uint64_t png_create_struct_3(uint32_t);
-void png_destroy_struct_3(uint64_t);
+uint64_t png_create_struct(uint32_t);
+void png_destroy_struct(uint64_t);
 void memset_2(uint64_t, uint32_t, uint32_t);
 
-void png_info_init_3_2(uint8_t* a0, uint64_t a1, Tag)
+void png_info_init_3(uint8_t* a0, uint64_t a1, Tag)
 {
     uint64_t v0;
     uint64_t t0;
@@ -95,8 +95,8 @@ void png_info_init_3_2(uint8_t* a0, uint64_t a1, Tag)
     t0 = *(uint64_t*)(a0);
     if ((t0 != (uint64_t)0)) {
         if ((a1 < (uint64_t)0x138)) {
-            png_destroy_struct_3(t0);
-            r1 = png_create_struct_3(2);
+            png_destroy_struct(t0);
+            r1 = png_create_struct(2);
             *(uint64_t*)(a0) = r1;
             v0 = r1;
         } else {
@@ -119,9 +119,9 @@ struct Object
     int me4; // +0xe4
 };
 
-void png_warning_2(void*, const char*, int, int);
+void png_warning(void*, const char*, int, int);
 
-void png_data_freer_2(void* apArg1, Object* apArg2, int apArg3, int apArg4, Tag)
+void png_data_freer(void* apArg1, Object* apArg2, int apArg3, int apArg4, Tag)
 {
     if (apArg1 != 0 && apArg2 != 0)
     {
@@ -135,7 +135,7 @@ void png_data_freer_2(void* apArg1, Object* apArg2, int apArg3, int apArg4, Tag)
             apArg2->me4 &= ~apArg4;
             return;
         }
-        png_warning_2(apArg1, "Unknown freer parameter in png_data_freer", apArg3, apArg4);
+        png_warning(apArg1, "Unknown freer parameter in png_data_freer", apArg3, apArg4);
     }
 }
 }   // namespace ns_png_data_freer
@@ -148,7 +148,7 @@ struct Obj
     void* field130;     // 0x130
 };
 
-void* png_get_io_ptr_2(Obj* self)
+void* png_get_io_ptr(Obj* self)
 {
     if (!self)
         return 0;
@@ -158,14 +158,14 @@ void* png_get_io_ptr_2(Obj* self)
 
 // @f4 0x1424591f0
 namespace ns_png_init_io {
-struct png_init_io_2_Object
+struct png_init_io_Object
 {
     uint8_t unk000[0x130];
     void*   value; // 0x130
 };
 
 // Reasoned: sets the value at 0x130 when there is an object.
-void png_init_io_2(png_init_io_2_Object* object, void* value)
+void png_init_io(png_init_io_Object* object, void* value)
 {
     if (object)
         object->value = value;
@@ -174,14 +174,14 @@ void png_init_io_2(png_init_io_2_Object* object, void* value)
 
 // @f4 0x1424599c0
 namespace ns_png_check_fp_string {
-int png_check_fp_number_2(void* buffer, uint64_t bufferSize, uint32_t* outValue, uint64_t* outIndex);
+int png_check_fp_number(void* buffer, uint64_t bufferSize, uint32_t* outValue, uint64_t* outIndex);
 
-uint32_t png_check_fp_string_2(uint8_t* buffer, uint64_t bufferSize)
+uint32_t png_check_fp_string(uint8_t* buffer, uint64_t bufferSize)
 {
     uint32_t value = 0;
     uint64_t index = 0;
 
-    if (png_check_fp_number_2(buffer, bufferSize, &value, &index))
+    if (png_check_fp_number(buffer, bufferSize, &value, &index))
     {
         if (index == bufferSize || buffer[index] == 0)
             return value;
@@ -219,9 +219,9 @@ int png_muldiv(int *result, int a, int b, int c)
 
 // @f4 0x14245a300
 namespace ns_png_muldiv_warn {
-uint8_t png_warning_2(uint64_t, char *);
+uint8_t png_warning(uint64_t, char *);
 
-int png_muldiv_warn_2(uint64_t a1,int a2,int a3,int a4)
+int png_muldiv_warn(uint64_t a1,int a2,int a3,int a4)
 {
     double v1;
 
@@ -237,7 +237,7 @@ int png_muldiv_warn_2(uint64_t a1,int a2,int a3,int a4)
             return (int)v1;
         }
     }
-    png_warning_2(a1,"fixed point overflow ignored");
+    png_warning(a1,"fixed point overflow ignored");
     return 0;
 }
 }   // namespace ns_png_muldiv_warn
@@ -265,7 +265,7 @@ extern "C" int png_product2(int a, int b)
 namespace ns_png_reciprocal2 {
 extern "C" double __cdecl floor(double);
 
-int png_reciprocal2_2(int a, int b)
+int png_reciprocal2(int a, int b)
 {
     double v = floor(1000000000000000.0 / a / b + 0.5);
     if (v <= 2147483647.0 && v >= -2147483648.0)
@@ -276,9 +276,9 @@ int png_reciprocal2_2(int a, int b)
 
 // @f4 0x14245a6a0
 namespace ns_png_gamma_significant {
-// png_gamma_significant_2: 1 when the value lies outside the range 95000..105000.
+// png_gamma_significant: 1 when the value lies outside the range 95000..105000.
 
-unsigned int png_gamma_significant_2(unsigned int a_value)
+unsigned int png_gamma_significant(unsigned int a_value)
 {
     return a_value - 95000 > 10000;
 }
@@ -412,34 +412,34 @@ enum
     PNG_FP_1 = 100000
 };
 
-void png_warning_2(const png_struct_def* png_ptr, const char* warning);
-void png_destroy_gamma_table_2(png_struct_def* png_ptr);
-int png_reciprocal2_2(int gamma, int screen_gamma);
+void png_warning(const png_struct_def* png_ptr, const char* warning);
+void png_destroy_gamma_table(png_struct_def* png_ptr);
+int png_reciprocal2(int gamma, int screen_gamma);
 int png_reciprocal(int gamma); // src: shared symbol map
-void png_build_8bit_table_2(png_struct_def* png_ptr, unsigned char** table, int gamma);
-void png_build_16to8_table_2(png_struct_def* png_ptr, uint16_t*** table, unsigned int shift, int gamma);
-void png_build_16bit_table_2(png_struct_def* png_ptr, uint16_t*** table, unsigned int shift, int gamma);
+void png_build_8bit_table(png_struct_def* png_ptr, unsigned char** table, int gamma);
+void png_build_16to8_table(png_struct_def* png_ptr, uint16_t*** table, unsigned int shift, int gamma);
+void png_build_16bit_table(png_struct_def* png_ptr, uint16_t*** table, unsigned int shift, int gamma);
 
 // src: libpng gamma lookup table construction
-void png_build_gamma_table_2(png_struct_def* png_ptr, int bit_depth)
+void png_build_gamma_table(png_struct_def* png_ptr, int bit_depth)
 {
     if (png_ptr->gamma_table != NULL || png_ptr->gamma_16_table != NULL)
     {
-        png_warning_2(png_ptr, "gamma table being rebuilt");
-        png_destroy_gamma_table_2(png_ptr);
+        png_warning(png_ptr, "gamma table being rebuilt");
+        png_destroy_gamma_table(png_ptr);
     }
 
     if (bit_depth <= 8)
     {
-        png_build_8bit_table_2(png_ptr, &png_ptr->gamma_table,
-            png_ptr->screen_gamma > 0 ? png_reciprocal2_2(png_ptr->gamma, png_ptr->screen_gamma) : PNG_FP_1);
+        png_build_8bit_table(png_ptr, &png_ptr->gamma_table,
+            png_ptr->screen_gamma > 0 ? png_reciprocal2(png_ptr->gamma, png_ptr->screen_gamma) : PNG_FP_1);
 
         if ((png_ptr->transformations & (PNG_COMPOSE | PNG_RGB_TO_GRAY)) != 0)
         {
             double inverse = floor(1E10 / png_ptr->gamma + .5);
             int to_linear = inverse <= 2147483647. && inverse >= -2147483648. ? static_cast<int>(inverse) : 0;
-            png_build_8bit_table_2(png_ptr, &png_ptr->gamma_to_1, to_linear);
-            png_build_8bit_table_2(png_ptr, &png_ptr->gamma_from_1,
+            png_build_8bit_table(png_ptr, &png_ptr->gamma_to_1, to_linear);
+            png_build_8bit_table(png_ptr, &png_ptr->gamma_from_1,
                 png_ptr->screen_gamma > 0 ? png_reciprocal(png_ptr->screen_gamma) : png_ptr->gamma);
         }
     }
@@ -479,18 +479,18 @@ void png_build_gamma_table_2(png_struct_def* png_ptr, int bit_depth)
             }
             else
                 gamma = PNG_FP_1;
-            png_build_16to8_table_2(png_ptr, &png_ptr->gamma_16_table, shift, gamma);
+            png_build_16to8_table(png_ptr, &png_ptr->gamma_16_table, shift, gamma);
         }
         else
-            png_build_16bit_table_2(png_ptr, &png_ptr->gamma_16_table, shift,
-                png_ptr->screen_gamma > 0 ? png_reciprocal2_2(png_ptr->gamma, png_ptr->screen_gamma) : PNG_FP_1);
+            png_build_16bit_table(png_ptr, &png_ptr->gamma_16_table, shift,
+                png_ptr->screen_gamma > 0 ? png_reciprocal2(png_ptr->gamma, png_ptr->screen_gamma) : PNG_FP_1);
 
         if ((png_ptr->transformations & (PNG_COMPOSE | PNG_RGB_TO_GRAY)) != 0)
         {
             double inverse = floor(1E10 / png_ptr->gamma + .5);
             int to_linear = inverse <= 2147483647. && inverse >= -2147483648. ? static_cast<int>(inverse) : 0;
-            png_build_16bit_table_2(png_ptr, &png_ptr->gamma_16_to_1, shift, to_linear);
-            png_build_16bit_table_2(png_ptr, &png_ptr->gamma_16_from_1, shift,
+            png_build_16bit_table(png_ptr, &png_ptr->gamma_16_to_1, shift, to_linear);
+            png_build_16bit_table(png_ptr, &png_ptr->gamma_16_from_1, shift,
                 png_ptr->screen_gamma > 0 ? png_reciprocal(png_ptr->screen_gamma) : png_ptr->gamma);
         }
     }
@@ -499,19 +499,19 @@ void png_build_gamma_table_2(png_struct_def* png_ptr, int bit_depth)
 
 // @f4 0x14245b190
 namespace ns_png_destroy_info_struct {
-uint64_t png_info_destroy_2(uint64_t, uint64_t, uint64_t, uint64_t);
-uint64_t png_destroy_struct_2_2(uint64_t, uint64_t, uint64_t);
+uint64_t png_info_destroy(uint64_t, uint64_t, uint64_t, uint64_t);
+uint64_t png_destroy_struct_2(uint64_t, uint64_t, uint64_t);
 
-void png_destroy_info_struct_2(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+void png_destroy_info_struct(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     if (!(arg1 == 0)) {
         if (!(arg2 == 0)) {
             const uint64_t value311 = *reinterpret_cast<const uint64_t*>(arg2);
             if (!(value311 == 0)) {
-                png_info_destroy_2(arg1, value311, arg3, arg4);
+                png_info_destroy(arg1, value311, arg3, arg4);
                 const uint64_t value471 = *reinterpret_cast<const uint64_t*>(arg1 + 0x430);
                 const uint64_t value541 = *reinterpret_cast<const uint64_t*>(arg1 + 0x440);
-                png_destroy_struct_2_2(value311, value541, value471);
+                png_destroy_struct_2(value311, value541, value471);
                 *reinterpret_cast<uint64_t*>(arg2) = 0;
             }
         }

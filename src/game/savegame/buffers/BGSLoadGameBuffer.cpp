@@ -45,28 +45,28 @@ void BGSLoadGameBuffer_dtor(uint64_t *argument1)
 }   // namespace ns_BGSLoadGameBuffer_dtor
 
 // @f4 0x140d06a10
-namespace ns_BGSLoadGameBuffer_Load_BGSSaveLoadFile {
+namespace ns_BGSLoadGameBuffer_Load {
 extern "C" void LoadGameDataFromFileFunction(void* self, void* src, uint32_t size);
-extern "C" void BGSLoadGameBuffer_Load_BGSSaveLoadFile_u_int(void* self, void* dst, uint32_t size);
+extern "C" void BGSLoadGameBuffer_Load_uint(void* self, void* dst, uint32_t size);
 
-extern "C" void BGSLoadGameBuffer_Load_BGSSaveLoadFile(void* self, void* dst)
+extern "C" void BGSLoadGameBuffer_Load(void* self, void* dst)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     LoadGameDataFromFileFunction(dst, p + 0x20, 4);
     uint32_t size = *reinterpret_cast<uint32_t*>(p + 0x20);
-    BGSLoadGameBuffer_Load_BGSSaveLoadFile_u_int(self, dst, size);
+    BGSLoadGameBuffer_Load_uint(self, dst, size);
 }
-}   // namespace ns_BGSLoadGameBuffer_Load_BGSSaveLoadFile
+}   // namespace ns_BGSLoadGameBuffer_Load
 
 // @f4 0x140d06a60
-namespace ns_BGSLoadGameBuffer_Load_BGSSaveLoadFile_u_int {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+namespace ns_BGSLoadGameBuffer_Load_uint {
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct Scope
 {
     uint32_t saved;
-    Scope(uint32_t v) throw() { saved = etMemContextS_2; etMemContextS_2 = v; }
-    ~Scope() throw() { etMemContextS_2 = saved; }
+    Scope(uint32_t v) throw() { saved = etMemContextS; etMemContextS = v; }
+    ~Scope() throw() { etMemContextS = saved; }
 };
 
 void BGSSaveLoadScrapBuffer_AllocateBuffer(void* buffer, uint32_t count) throw();
@@ -80,17 +80,17 @@ struct Obj
     uint64_t pad18;
     uint32_t count;
 
-    void BGSLoadGameBuffer_Load_BGSSaveLoadFile_u_int(void* dst, uint32_t n);
+    void BGSLoadGameBuffer_Load_uint(void* dst, uint32_t n);
 };
 
-void Obj::BGSLoadGameBuffer_Load_BGSSaveLoadFile_u_int(void* dst, uint32_t n)
+void Obj::BGSLoadGameBuffer_Load_uint(void* dst, uint32_t n)
 {
     Scope scope(0x58);
     count = n;
     BGSSaveLoadScrapBuffer_AllocateBuffer(&data, n);
     BGSSaveLoadFile_Read(dst, data, count);
 }
-}   // namespace ns_BGSLoadGameBuffer_Load_BGSSaveLoadFile_u_int
+}   // namespace ns_BGSLoadGameBuffer_Load_uint
 
 // @f4 0x140d06af0
 namespace ns_BGSLoadGameBuffer_SetBuffer {
@@ -157,12 +157,12 @@ void BGSLoadGameBuffer::SetBufferSize(unsigned int auiSize)
 
 // @f4 0x140d06ba0
 namespace ns_BGSLoadGameBuffer_GetVersion {
-extern void* pSaveLoadGame_2;
+extern void* pSaveLoadGame;
 void BGSSaveLoadGame_GetCurrentMinorVersion(void*);
 
 void BGSLoadGameBuffer_GetVersion()
 {
-    BGSSaveLoadGame_GetCurrentMinorVersion(pSaveLoadGame_2);
+    BGSSaveLoadGame_GetCurrentMinorVersion(pSaveLoadGame);
 }
 }   // namespace ns_BGSLoadGameBuffer_GetVersion
 
@@ -316,7 +316,7 @@ void BGSLoadFormBuffer::BGSLoadGameBuffer_LoadDataEndian(void* data, uint32_t si
 }   // namespace ns_BGSLoadGameBuffer_LoadDataEndian
 
 // @f4 0x140d06e60
-namespace ns_BGSLoadGameBuffer_LoadData_NiMatrix3_u_int {
+namespace ns_BGSLoadGameBuffer_LoadData_NiMatrix3 {
 // addr: 0x140d06e60
 // src: PC_PDB_2019 0x140d06e60
 // src: reasoned from the loader layout, reads packed quaternions and expands them to rotation matrices
@@ -334,7 +334,7 @@ struct BGSLoadGameBuffer
     unsigned int iBufferPosition;
 };
 
-void BGSLoadGameBuffer_LoadData_NiMatrix3_u_int(BGSLoadGameBuffer* self, NiMatrix3* out, unsigned int auiSize)
+void BGSLoadGameBuffer_LoadData_NiMatrix3(BGSLoadGameBuffer* self, NiMatrix3* out, unsigned int auiSize)
 {
     unsigned int n = (unsigned int)(auiSize / 0x30ULL);
     if (n)
@@ -351,10 +351,10 @@ void BGSLoadGameBuffer_LoadData_NiMatrix3_u_int(BGSLoadGameBuffer* self, NiMatri
         } while (--i);
     }
 }
-}   // namespace ns_BGSLoadGameBuffer_LoadData_NiMatrix3_u_int
+}   // namespace ns_BGSLoadGameBuffer_LoadData_NiMatrix3
 
 // @f4 0x140d06ee0
-namespace ns_BGSLoadGameBuffer_LoadData_NiPoint3A_u_int {
+namespace ns_BGSLoadGameBuffer_LoadData_NiPoint3A {
 // src: PC_PDB_2019 0x140d06ee0
 struct NiPoint3A { uint8_t pad[0xc]; };
 
@@ -378,10 +378,10 @@ void BGSLoadGameBuffer_LoadData(Buffer* self, NiPoint3A* apData, unsigned int au
         self->offset += 0xc;
     }
 }
-}   // namespace ns_BGSLoadGameBuffer_LoadData_NiPoint3A_u_int
+}   // namespace ns_BGSLoadGameBuffer_LoadData_NiPoint3A
 
 // @f4 0x140d06f20
-namespace ns_BGSLoadGameBuffer_LoadDataHalf_float_u_int {
+namespace ns_BGSLoadGameBuffer_LoadDataHalf_float {
 namespace BSUtilities
 {
 float BSUtilities_ConvertHalfToFloat(unsigned short half); // ConvertHalfToFloat
@@ -425,10 +425,10 @@ void BGSLoadGameBuffer::LoadDataHalf(float* apData, unsigned int auiSize)
         *apData++ = BSUtilities::BSUtilities_ConvertHalfToFloat(half);
     }
 }
-}   // namespace ns_BGSLoadGameBuffer_LoadDataHalf_float_u_int
+}   // namespace ns_BGSLoadGameBuffer_LoadDataHalf_float
 
 // @f4 0x140d06f80
-namespace ns_BGSLoadGameBuffer_LoadDataHalf_NiMatrix3_u_int {
+namespace ns_BGSLoadGameBuffer_LoadDataHalf_NiMatrix3 {
 class NiPoint4 {
 public:
     float x, y, z, w;
@@ -484,7 +484,7 @@ void BGSLoadGameBuffer::LoadDataHalf(NiMatrix3* apData, unsigned int)
     }
     NiQuaternion_ToRotation(&quat, apData);
 }
-}   // namespace ns_BGSLoadGameBuffer_LoadDataHalf_NiMatrix3_u_int
+}   // namespace ns_BGSLoadGameBuffer_LoadDataHalf_NiMatrix3
 
 // @f4 0x140d07000
 namespace ns_BGSLoadGameBuffer_LoadDataFromBuffer {
@@ -544,7 +544,7 @@ void* BGSLoadGameBuffer_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_BGSLoadGameBuffer_scalar_deleting_dtor
 
 // @f4 0x140d070f0
-namespace ns_BGSLoadGameBuffer_LoadDataHalf_NiQuaternion_u_int {
+namespace ns_BGSLoadGameBuffer_LoadDataHalf_NiQuaternion {
 namespace BSUtilities
 {
 float ConvertHalfToFloat(unsigned short half); // ConvertHalfToFloat
@@ -595,4 +595,4 @@ void BGSLoadGameBuffer::LoadDataHalf(NiQuaternion* apData, unsigned int auiSize)
         *components++ = BSUtilities::ConvertHalfToFloat(half);
     }
 }
-}   // namespace ns_BGSLoadGameBuffer_LoadDataHalf_NiQuaternion_u_int
+}   // namespace ns_BGSLoadGameBuffer_LoadDataHalf_NiQuaternion

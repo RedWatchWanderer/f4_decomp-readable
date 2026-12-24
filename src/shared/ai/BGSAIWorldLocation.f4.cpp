@@ -3,7 +3,7 @@
 #include <intrin.h>
 
 // @f4 0x140003b90
-namespace ns_BSResource_Streamer_ConsumeToSchedule_BGSAIWorldLocation {
+namespace ns_BSResource_Streamer_ConsumeToSchedule_BSStaticTriShapeDB {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -57,8 +57,8 @@ struct AutoLightLock {
 
 } // namespace BSResource
 
-extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BGSAIWorldLocation(void* queue);
-extern void BSResource_Streamer_ScheduleRequest_BGSAIWorldLocation(void* streamer, BSResource::StreamRequest* req);
+extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BSStaticTriShapeDB(void* queue);
+extern void BSResource_Streamer_ScheduleRequest_BSStaticTriShapeDB(void* streamer, BSResource::StreamRequest* req);
 
 namespace BSResource {
 
@@ -80,13 +80,13 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
     AutoLightLock guard(kLock);
     bool bScheduled = false;
 
-    for (StreamRequest* pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSAIWorldLocation(kQueue); pReq != 0; pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSAIWorldLocation(kQueue)) {
+    for (StreamRequest* pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BSStaticTriShapeDB(kQueue); pReq != 0; pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BSStaticTriShapeDB(kQueue)) {
         _mm_mfence();
         Entry* pEntry = pReq->pEntry;
         if (pEntry) {
             uint32_t state = pEntry->uiState & 0x70000000;
             if (state != 0x30000000 && state != 0x40000000 && state != 0x50000000) {
-                BSResource_Streamer_ScheduleRequest_BGSAIWorldLocation(this, pReq);
+                BSResource_Streamer_ScheduleRequest_BSStaticTriShapeDB(this, pReq);
                 uint32_t idx = (uint32_t)(((uintptr_t)pReq->pEntry >> 4) & 0x7FFF);
                 uint32_t slot = 0x8000;
                 uint32_t probes = 0x8000;
@@ -117,10 +117,10 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_ConsumeToSchedule_BGSAIWorldLocation
+}   // namespace ns_BSResource_Streamer_ConsumeToSchedule_BSStaticTriShapeDB
 
 // @f4 0x140003d00
-namespace ns_BSResource_Streamer_ConsumeToSchedule_BGSAIWorldLocation_2 {
+namespace ns_BSResource_Streamer_ConsumeToSchedule_BSAnimationDBData {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -174,8 +174,8 @@ struct AutoLightLock {
 
 } // namespace BSResource
 
-extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BGSAIWorldLocation_2(void* queue);
-extern void BSResource_Streamer_ScheduleRequest_BGSAIWorldLocation_2(void* streamer, BSResource::StreamRequest* req);
+extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BSAnimationDBData(void* queue);
+extern void BSResource_Streamer_ScheduleRequest_BSAnimationDBData(void* streamer, BSResource::StreamRequest* req);
 
 namespace BSResource {
 
@@ -197,13 +197,13 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
     AutoLightLock guard(kLock);
     bool bScheduled = false;
 
-    for (StreamRequest* pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSAIWorldLocation_2(kQueue); pReq != 0; pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSAIWorldLocation_2(kQueue)) {
+    for (StreamRequest* pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BSAnimationDBData(kQueue); pReq != 0; pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BSAnimationDBData(kQueue)) {
         _mm_mfence();
         Entry* pEntry = pReq->pEntry;
         if (pEntry) {
             uint32_t state = pEntry->uiState & 0x70000000;
             if (state != 0x30000000 && state != 0x40000000 && state != 0x50000000) {
-                BSResource_Streamer_ScheduleRequest_BGSAIWorldLocation_2(this, pReq);
+                BSResource_Streamer_ScheduleRequest_BSAnimationDBData(this, pReq);
                 uint32_t idx = (uint32_t)(((uintptr_t)pReq->pEntry >> 4) & 0x7ff);
                 uint32_t slot = 0x800;
                 uint32_t probes = 0x800;
@@ -234,15 +234,15 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_ConsumeToSchedule_BGSAIWorldLocation_2
+}   // namespace ns_BSResource_Streamer_ConsumeToSchedule_BSAnimationDBData
 
 // @f4 0x140004150
-namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation {
+namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BSStaticTriShapeDB {
 class BSFixedString;
-extern void BSFixedString_ctor_void(BSFixedString *string);
+extern void BSFixedString_ctor(BSFixedString *string);
 class BSFixedString {
 public:
-  BSFixedString() { BSFixedString_ctor_void(this); }
+  BSFixedString() { BSFixedString_ctor(this); }
   ~BSFixedString();
   const char *data;
 };
@@ -254,21 +254,21 @@ struct CachedRecordInfo {
   uint8_t type;
   BSFixedString name;
 };
-extern void *BSResource_Streamer_PopMatchingEntry_BGSAIWorldLocation(void *collection, const void *key,
+extern void *BSResource_Streamer_PopMatchingEntry_BSStaticTriShapeDB(void *collection, const void *key,
                            CachedRecordInfo *record);
-extern void BSResource_EntryDBBase_LoadEntryFromQueue_BGSAIWorldLocation(void *owner, const void *key,
+extern void BSResource_EntryDBBase_LoadEntryFromQueue_BSStaticTriShapeDB(void *owner, const void *key,
                            const CachedRecordInfo *record, uint32_t flags);
 
 // src: reasoned transfer of a cached record including its fixed-string name.
 void TransferCachedRecord(void *owner, const void *key) {
   CachedRecordInfo record;
-  if (BSResource_Streamer_PopMatchingEntry_BGSAIWorldLocation(static_cast<uint8_t *>(owner) + 0x100, key, &record))
-    BSResource_EntryDBBase_LoadEntryFromQueue_BGSAIWorldLocation(owner, key, &record, 0);
+  if (BSResource_Streamer_PopMatchingEntry_BSStaticTriShapeDB(static_cast<uint8_t *>(owner) + 0x100, key, &record))
+    BSResource_EntryDBBase_LoadEntryFromQueue_BSStaticTriShapeDB(owner, key, &record, 0);
 }
-}   // namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation
+}   // namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BSStaticTriShapeDB
 
 // @f4 0x140004930
-namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BGSAIWorldLocation {
+namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSStaticTriShapeDB {
 class BSFixedString {
 public:
     BSFixedString();
@@ -481,10 +481,10 @@ bool BSResource::EntryDBBase<
     }
     return bLoaded;
 }
-}   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BGSAIWorldLocation
+}   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSStaticTriShapeDB
 
 // @f4 0x140004ab0
-namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BGSAIWorldLocation_2 {
+namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BShkbHkxDB {
 class BSFixedString {
 public:
     BSFixedString();
@@ -697,10 +697,10 @@ bool BSResource::EntryDBBase<
     }
     return bLoaded;
 }
-}   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BGSAIWorldLocation_2
+}   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BShkbHkxDB
 
 // @f4 0x140006150
-namespace ns_BSResource_Streamer_ReleaseRequest_BGSAIWorldLocation_2 {
+namespace ns_BSResource_Streamer_ReleaseRequest_BSAnimationDBData {
 class BSAnimationDBData;
 class BSFixedString {
 public:
@@ -760,14 +760,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BShkbHkxDB::DBTraits>* BSTSingletonSDMBase_pinstanceS;
+extern "C" BSResource::EntryDB<BShkbHkxDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -809,10 +809,10 @@ void BSResource::Streamer<BSResource::TargetHandle, 1024>::ReleaseRequest(
 {
     ReleaseRequestImpl(apReq);
 }
-}   // namespace ns_BSResource_Streamer_ReleaseRequest_BGSAIWorldLocation_2
+}   // namespace ns_BSResource_Streamer_ReleaseRequest_BSAnimationDBData
 
 // @f4 0x140006210
-namespace ns_BSResource_Streamer_ReleaseRequestList_BGSAIWorldLocation {
+namespace ns_BSResource_Streamer_ReleaseRequestList_BSStaticTriShapeDB {
 class BSFixedString {
 public:
     const char* data;
@@ -871,14 +871,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_2;
+extern "C" BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_2;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -926,10 +926,10 @@ void BSResource::Streamer<BSResource::TargetHandle, 16384>::ReleaseRequestList(
     }
     apHead = 0;
 }
-}   // namespace ns_BSResource_Streamer_ReleaseRequestList_BGSAIWorldLocation
+}   // namespace ns_BSResource_Streamer_ReleaseRequestList_BSStaticTriShapeDB
 
 // @f4 0x140006310
-namespace ns_BSResource_Streamer_ReleaseRequestList_BGSAIWorldLocation_2 {
+namespace ns_BSResource_Streamer_ReleaseRequestList_BSAnimationDBData {
 class BSAnimationDBData;
 class BSFixedString {
 public:
@@ -989,14 +989,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BShkbHkxDB::DBTraits>* BSTSingletonSDMBase_pinstanceS;
+extern "C" BSResource::EntryDB<BShkbHkxDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -1045,4 +1045,4 @@ void BSResource::Streamer<BSResource::TargetHandle, 1024>::ReleaseRequestList(
     }
     apHead = 0;
 }
-}   // namespace ns_BSResource_Streamer_ReleaseRequestList_BGSAIWorldLocation_2
+}   // namespace ns_BSResource_Streamer_ReleaseRequestList_BSAnimationDBData

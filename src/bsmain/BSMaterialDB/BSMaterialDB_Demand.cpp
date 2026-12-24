@@ -268,7 +268,7 @@ namespace BSResource {
 
 }
 
-extern BSResource::EntryDB<BSMaterialDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_16;   // the material database instance
+extern BSResource::EntryDB<BSMaterialDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;   // the material database instance
 
 namespace BSResource {
     template <class E, class DB>
@@ -282,7 +282,7 @@ namespace BSResource {
             if (apRhs != pOldEntry) {
                 pEntry = apRhs;
                 if (pOldEntry) {
-                    DB* pDB = BSTSingletonSDMBase_pinstanceS_16;   // src: reasoned (database instance)
+                    DB* pDB = BSTSingletonSDMBase_pinstanceS_BSMaterialDB;   // src: reasoned (database instance)
                     if (EntryDBBaseUtil::ReleaseEntryAction(pOldEntry))
                         pDB->ReleaseQueue.Push(pOldEntry, 31);
                 }
@@ -293,7 +293,7 @@ namespace BSResource {
         {
             E* pOldEntry = pEntry;   // src: reasoned
             if (pOldEntry) {
-                DB* pDB = BSTSingletonSDMBase_pinstanceS_16;   // src: reasoned (database instance)
+                DB* pDB = BSTSingletonSDMBase_pinstanceS_BSMaterialDB;   // src: reasoned (database instance)
                 if (EntryDBBaseUtil::ReleaseEntryAction(pOldEntry))
                     pDB->ReleaseQueue.Push(pOldEntry, 31);
             }
@@ -326,7 +326,7 @@ namespace BSResource {
 }
 
 extern unsigned int BSMaterialDB_MaterialIDBGEM_uiExt;   // the effect material file extension id
-void BSResource_REntryCache_NoOpFunctor_BSMaterialDB(const BSResource::EntryDBBase<BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits> > >::EntryType& arEntry);   // the cache entry init callback
+void BSResource_REntryCache_NoOpFunctor_BSShaderData(const BSResource::EntryDBBase<BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits> > >::EntryType& arEntry);   // the cache entry init callback
 
 class BSShaderData {
 public:
@@ -345,17 +345,17 @@ namespace BSMaterialDB {
         BSResource::ID srcID(BSResource::PrepareName(ctx, sizeof(ctx), apNameText, "materials\\"));
         if (abForceReload) {
             HandleType old;   // src: reasoned
-            EntryType* pFound = BSTSingletonSDMBase_pinstanceS_16->ECache.AcquireIfAvailOrBusy(srcID);   // src: reasoned
+            EntryType* pFound = BSTSingletonSDMBase_pinstanceS_BSMaterialDB->ECache.AcquireIfAvailOrBusy(srcID);   // src: reasoned
             if (pFound) {
                 old.pEntry = pFound;
-                BSTSingletonSDMBase_pinstanceS_16->ECache.Remove(pFound);
+                BSTSingletonSDMBase_pinstanceS_BSMaterialDB->ECache.Remove(pFound);
             }
         }
-        BSResource::EntryDB<DBTraits>* pDB = BSTSingletonSDMBase_pinstanceS_16;   // src: reasoned
+        BSResource::EntryDB<DBTraits>* pDB = BSTSingletonSDMBase_pinstanceS_BSMaterialDB;   // src: reasoned
         DBTraits::ArgsType args;
         args.IsEffectMaterial = srcID.uiExt == BSMaterialDB_MaterialIDBGEM_uiExt;
         BSResource::ErrorCode result = BSResource::ErrorCode(1);   // src: reasoned
-        EntryType* pEntry = pDB->ECache.Acquire(srcID, BSResource_REntryCache_NoOpFunctor_BSMaterialDB);   // src: reasoned
+        EntryType* pEntry = pDB->ECache.Acquire(srcID, BSResource_REntryCache_NoOpFunctor_BSShaderData);   // src: reasoned
         if (pEntry) {
             if (arResult.pEntry == pEntry)
                 arResult = 0;

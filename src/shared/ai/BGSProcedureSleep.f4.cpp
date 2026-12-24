@@ -730,9 +730,9 @@ extern bool AIProcess_CalculateFurnitureEntryPointandAnimation(AIProcess *, Acto
 extern float AIProcess_GetFurnitureEntryAngle(const AIProcess *);
 extern const NiPoint3 &AIProcess_GetFurnitureEntryPosition(const AIProcess *);
 extern TESWorldSpace *TESObjectREFR_GetWorldSpace(const TESObjectREFR *);
-extern IAIWorldLocation *BGSAIWorldLocationPointRadius_Allocate_NiPoint3_TESObjectCELL_TESWorldSpace_float_float(const NiPoint3 &, TESObjectCELL *, TESWorldSpace *, float, float);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &, unsigned __int64, unsigned);
-extern void BGSProcedureActivateExecState_Init_IAITarget_int_TESBoundObject_IAIWorldLocation_bool(BGSProcedureActivateExecState *, IAITarget *, int, TESBoundObject *,
+extern IAIWorldLocation *BGSAIWorldLocationPointRadius_Allocate(const NiPoint3 &, TESObjectCELL *, TESWorldSpace *, float, float);
+extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
+extern void BGSProcedureActivateExecState_Init_IAIWorldLocation(BGSProcedureActivateExecState *, IAITarget *, int, TESBoundObject *,
                           const IAIWorldLocation *, bool);
 extern void BGSProcedureActivateExecState_SetPathRequest(BGSProcedureActivateExecState *, BSPathingRequest *const &);
 extern void AIProcess_SetLastSeenLocation(AIProcess *, const NiPoint3 &);
@@ -756,7 +756,7 @@ struct BSTFactoryManager {
   FactoryEntry *entries;
   __forceinline FactoryEntry *Find(const BSFixedString &name) {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<uintptr_t>(name.pData), 0);
+    BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<uintptr_t>(name.pData), 0);
     FactoryEntry *found = 0;
     if (entries) {
       FactoryEntry *e = entries + (hash & (capacity - 1));
@@ -773,14 +773,14 @@ struct BSTFactoryManager {
     return found;
   }
 };
-extern BSTFactoryManager &BSTSingletonImplicit_QInstance_BGSPackageProcedureSDM();
-extern BSFixedString BGSTypedItem_TypeName_13;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern BSTFactoryManager &BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
+extern BSFixedString BGSTypedItem_TypeName_BGSProcedureActivateExecState;
+extern __declspec(thread) unsigned etMemContextS;
 extern float fAIMarkerDestinationRadius_uValue_str;
 struct ScopedMemoryTag {
   unsigned saved;
-  ScopedMemoryTag() : saved(etMemContextS_2) { etMemContextS_2 = 0x4a; }
-  ~ScopedMemoryTag() { etMemContextS_2 = saved; }
+  ScopedMemoryTag() : saved(etMemContextS) { etMemContextS = 0x4a; }
+  ~ScopedMemoryTag() { etMemContextS = saved; }
 };
 
 // src: PC_PDB_2019 0x140700c00
@@ -818,11 +818,11 @@ void BGSProcedureSitSleepExecState::ProcessActivate(BGSProcessContext &arContext
   const NiPoint3 &position = exact ? AIProcess_GetFurnitureEntryPosition(process) : spfurniture.pObject->Location;
   TESObjectCELL *cell = spfurniture.pObject->pParentCell;
   IAIWorldLocation *location =
-      BGSAIWorldLocationPointRadius_Allocate_NiPoint3_TESObjectCELL_TESWorldSpace_float_float(position, cell, TESObjectREFR_GetWorldSpace(spfurniture.pObject), radius, orientation);
-  FactoryEntry *factory = BSTSingletonImplicit_QInstance_BGSPackageProcedureSDM().Find(BGSTypedItem_TypeName_13);
+      BGSAIWorldLocationPointRadius_Allocate(position, cell, TESObjectREFR_GetWorldSpace(spfurniture.pObject), radius, orientation);
+  FactoryEntry *factory = BSTSingletonImplicit_QInstance_IProcedureTreeExecState().Find(BGSTypedItem_TypeName_BGSProcedureActivateExecState);
   pActivateExecState =
       factory && factory->value ? static_cast<BGSProcedureActivateExecState *>(factory->value->Create()) : 0;
-  BGSProcedureActivateExecState_Init_IAITarget_int_TESBoundObject_IAIWorldLocation_bool(pActivateExecState, pFurniture, 1, pFurniture->GetAcquireObject(targContext), location,
+  BGSProcedureActivateExecState_Init_IAIWorldLocation(pActivateExecState, pFurniture, 1, pFurniture->GetAcquireObject(targContext), location,
                 exact);
   BGSProcedureActivateExecState_SetPathRequest(pActivateExecState, spPathRequest);
   AIProcess_SetLastSeenLocation(process, spfurniture.pObject->Location);

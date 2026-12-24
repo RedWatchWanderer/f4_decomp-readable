@@ -38,7 +38,7 @@ Result2880* Umbra_DepthmapReader_map(Result2880* __restrict result, Direction288
 }   // namespace ns_Umbra_DepthmapReader_map
 
 // @f4 0x1428b8eb0
-namespace ns_Umbra_DepthmapReader_testDirection_int_Umbra_Vector3i_Umbra_Vector4 {
+namespace ns_Umbra_DepthmapReader_testDirection_Vector3i {
 // src: reasoned names from the packed depth lookup and projected depth comparison
 struct DepthMapFace
 {
@@ -103,7 +103,7 @@ bool Umbra_DepthmapReader_testDirection(const CompressedDepthMaps* depthMaps, in
     const float projectedDepth = distance * projection.components[(face >> 1) & 3];
     return threshold.depth > static_cast<float>(fabs(static_cast<double>(projectedDepth)));
 }
-}   // namespace ns_Umbra_DepthmapReader_testDirection_int_Umbra_Vector3i_Umbra_Vector4
+}   // namespace ns_Umbra_DepthmapReader_testDirection_Vector3i
 
 // @f4 0x1428b8f70
 namespace ns_Umbra_DepthmapReader_testPosition {
@@ -181,7 +181,7 @@ bool Umbra_DepthmapReader_testPosition(CubeData* self, int idx, const NiPoint3* 
 }   // namespace ns_Umbra_DepthmapReader_testPosition
 
 // @f4 0x142916cb0
-namespace ns_Umbra_DepthmapReader_testDirection_int_Umbra_Vector3_Umbra_Vector4 {
+namespace ns_Umbra_DepthmapReader_testDirection_Vector3 {
 struct UmbraVisVec3 {
 	float x;
 	float y;
@@ -253,4 +253,4 @@ bool UmbraVisMap::TestPlaneVisibility(int index, const UmbraVisVec3& dir, const 
 	float threshold = *(const float*)&val32;
 	return threshold > (float)fabs(dot * plane[(faceIdx >> 1) & 3]);
 }
-}   // namespace ns_Umbra_DepthmapReader_testDirection_int_Umbra_Vector3_Umbra_Vector4
+}   // namespace ns_Umbra_DepthmapReader_testDirection_Vector3

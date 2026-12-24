@@ -60,7 +60,7 @@ public:
 };
 extern CombatBlackboardKey<NiPointer<CombatCoverLocation>> CombatCurrentCoverLocationKey;
 extern BSFixedString FixedStrings_strPartialCover;
-extern unsigned char StartEnteringCoverLocation_CombatCoverUtilities(Actor *, const CombatCoverLocation *);
+extern unsigned char StartEnteringCoverLocation(Actor *, const CombatCoverLocation *);
 extern bool CombatCoverLocation_QHasAttackLocation(CombatCoverLocation *);
 class CombatAnimation {
 public:
@@ -69,7 +69,7 @@ public:
 };
 
 // The third argument is masked and passed in its low byte only.
-extern bool IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_bool(IAnimationGraphManagerHolder *, const BSFixedString &,
+extern bool IAnimationGraphManagerHolder_SetGraphVariable_bool(IAnimationGraphManagerHolder *, const BSFixedString &,
                           bool);
 
 namespace CombatCoverActorUtilities {
@@ -77,7 +77,7 @@ namespace CombatCoverActorUtilities {
 bool EnterCoverLocation(Actor *apActor, CombatCoverLocation *apCoverLocation) {
   CombatController *controller = apActor->pCombatController;
   bool entered = true;
-  if (!controller || !StartEnteringCoverLocation_CombatCoverUtilities(apActor, apCoverLocation))
+  if (!controller || !StartEnteringCoverLocation(apActor, apCoverLocation))
     return false;
   if (apCoverLocation->IsAttackStance()) {
     if (apActor->nGunState == 6 || apActor->nGunState == 8) {
@@ -90,7 +90,7 @@ bool EnterCoverLocation(Actor *apActor, CombatCoverLocation *apCoverLocation) {
     entered =
         Actor_EnterCover(apActor, stance, direction, location, edge.GetHeading());
     if (entered) {
-      IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_bool(apActor, FixedStrings_strPartialCover, apCoverLocation->TestFlag(10));
+      IAnimationGraphManagerHolder_SetGraphVariable_bool(apActor, FixedStrings_strPartialCover, apCoverLocation->TestFlag(10));
       apActor->uiFlags |= 1u << 20;
       reinterpret_cast<unsigned &>(apActor->m_uFlags) |= 1u << 4;
     }

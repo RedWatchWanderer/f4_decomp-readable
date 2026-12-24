@@ -251,7 +251,7 @@ uint32_t BGSMod_Container_Data_GetSaveSize(S* self)
 }   // namespace ns_BGSMod_Container_Data_GetSaveSize
 
 // @f4 0x14004a580
-namespace ns_BGSMod_Container_ctor_BGSMod_Container {
+namespace ns_BGSMod_Container_ctor {
 struct S { void* f0; uint32_t f8; };
 struct Tmp { uint64_t a, b, c; };
 extern "C" void BGSMod_Container_GetData(void* p, Tmp* t);
@@ -264,10 +264,10 @@ S* BGSMod_Container_ctor(S* self, void* p) {
     BGSMod_Container_Set(self, &t);
     return self;
 }
-}   // namespace ns_BGSMod_Container_ctor_BGSMod_Container
+}   // namespace ns_BGSMod_Container_ctor
 
 // @f4 0x14004a5d0
-namespace ns_BGSMod_Container_ctor_BGSMod_Container_BGSMod_Container_Data {
+namespace ns_BGSMod_Container_ctor_Data {
 class BSDataBufferHeapAllocator;
 
 // Template parameter and field names are guesses.
@@ -350,7 +350,7 @@ BGSMod::Container::Container(const BGSMod::Container& arCopy, const BGSMod::Cont
     uicount = 0;
     BGSMod_Container_ForEachPropertyMod_lambda_1586e769(this, lambda_1586e76944aaf17bbb2946cb4482d236(&uicount, &copyData, &poModA));
 }
-}   // namespace ns_BGSMod_Container_ctor_BGSMod_Container_BGSMod_Container_Data
+}   // namespace ns_BGSMod_Container_ctor_Data
 
 // @f4 0x14004a6c0
 namespace ns_BGSMod_Container_Set {
@@ -676,7 +676,7 @@ namespace BGSMod
         uint32_t ucType : 8;
     };
 
-    class Container_14004b070
+    class LocalContainer
     {
     public:
         void* data;             // 0x00
@@ -729,7 +729,7 @@ namespace BGSMod
     };
 }
 
-void BGSMod::Container_14004b070::BGSMod_Container_SaveMods(BSStreamer::ScrapStreamer& arStream) const
+void BGSMod::LocalContainer::BGSMod_Container_SaveMods(BSStreamer::ScrapStreamer& arStream) const
 {
     BGSMod_Container_ForEachAttachment_lambda_06da87d9(SaveModFunctor(arStream));
 
@@ -1094,23 +1094,23 @@ void BGSMod::Container::Init(TESForm* apOwner) {
 }   // namespace ns_BGSMod_Container_Init
 
 // @f4 0x14004b460
-namespace ns_lambda_3917b636_operator_call_BGSMod_Container {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_BGSMod_Container_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_BGSMod_Container(const uint32_t& key, void* const& item)
+bool BGSMod_Container_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSMod_Container
+}   // namespace ns_BGSMod_Container_lambda_3917b636_operator_call
 
 // @f4 0x14004b4b0
-namespace ns_lambda_4b841932_operator_call_BGSMod_Container {
+namespace ns_BGSMod_Container_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1118,28 +1118,28 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_BGSMod_Container(void* context, ManagedObject* const& object)
+bool BGSMod_Container_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSMod_Container
+}   // namespace ns_BGSMod_Container_lambda_4b841932_operator_call
 
 // @f4 0x14004b520
-namespace ns_lambda_b4f61d57_operator_call_BGSMod_Container {
+namespace ns_BGSMod_Container_lambda_b4f61d57_operator_call {
 struct S { uint8_t* flag; void* obj; };
-int lambda_b4f61d57_operator_call_BGSMod_Container(S* self, void* a, void* b) {
+int BGSMod_Container_lambda_b4f61d57_operator_call(S* self, void* a, void* b) {
     if (b) {
         void* obj = self->obj;
         uint8_t* flag = self->flag;
@@ -1149,12 +1149,12 @@ int lambda_b4f61d57_operator_call_BGSMod_Container(S* self, void* a, void* b) {
     }
     return 1;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_BGSMod_Container
+}   // namespace ns_BGSMod_Container_lambda_b4f61d57_operator_call
 
 // @f4 0x14004b580
-namespace ns_lambda_8070c6ed_operator_call_BGSMod_Container {
+namespace ns_BGSMod_Container_lambda_8070c6ed_operator_call {
 struct S { uint8_t* flag; void* obj; };
-int lambda_8070c6ed_operator_call_BGSMod_Container(S* self, void* a, void* b) {
+int BGSMod_Container_lambda_8070c6ed_operator_call(S* self, void* a, void* b) {
     if (b) {
         void* obj = self->obj;
         uint8_t* flag = self->flag;
@@ -1164,16 +1164,16 @@ int lambda_8070c6ed_operator_call_BGSMod_Container(S* self, void* a, void* b) {
     }
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_BGSMod_Container
+}   // namespace ns_BGSMod_Container_lambda_8070c6ed_operator_call
 
 // @f4 0x14004b860
-namespace ns_lambda_cb3a2497_operator_call {
+namespace ns_BGSMod_Container_lambda_cb3a2497_operator_call {
 // src: PC_PDB_2019 0x14004b860 (declaration types; members are read and written at byte offsets)
 
 uint32_t BGSMod_Attachment_Mod_Data_GetSaveSize(uint8_t*);
 uint8_t* BGSMod_Container_GetData(uint8_t*, uint8_t*);
 
-uint32_t lambda_cb3a2497_operator_call(uint64_t a0, uint8_t* a1)
+uint32_t BGSMod_Container_lambda_cb3a2497_operator_call(uint64_t a0, uint8_t* a1)
 {
     uint64_t l28[4];
     uint64_t v0;
@@ -1205,54 +1205,54 @@ uint32_t lambda_cb3a2497_operator_call(uint64_t a0, uint8_t* a1)
     }
     return 1;
 }
-}   // namespace ns_lambda_cb3a2497_operator_call
+}   // namespace ns_BGSMod_Container_lambda_cb3a2497_operator_call
 
 // @f4 0x14004b930
-namespace ns_lambda_06da87d9_operator_call {
+namespace ns_BGSMod_Container_lambda_06da87d9_operator_call {
 extern void BGSMod_Attachment_Instance_Save(void*, void*);
 
-int lambda_06da87d9_operator_call(void** pp, void* b)
+int BGSMod_Container_lambda_06da87d9_operator_call(void** pp, void* b)
 {
     BGSMod_Attachment_Instance_Save(b, *pp);
     return 1;
 }
-}   // namespace ns_lambda_06da87d9_operator_call
+}   // namespace ns_BGSMod_Container_lambda_06da87d9_operator_call
 
 // @f4 0x14004b970
-namespace ns_lambda_a328e4c7_operator_call {
+namespace ns_BGSMod_Container_lambda_a328e4c7_operator_call {
 extern void BGSMod_Property_Mod_Save(void*, void*);
 
-int lambda_a328e4c7_operator_call(void** pp, void* b)
+int BGSMod_Container_lambda_a328e4c7_operator_call(void** pp, void* b)
 {
     BGSMod_Property_Mod_Save(b, *pp);
     return 1;
 }
-}   // namespace ns_lambda_a328e4c7_operator_call
+}   // namespace ns_BGSMod_Container_lambda_a328e4c7_operator_call
 
 // @f4 0x14004b9b0
-namespace ns_lambda_81a3423c_operator_call {
+namespace ns_BGSMod_Container_lambda_81a3423c_operator_call {
 void BGSMod_Attachment_Instance_Load(void*, void*);
 
-int lambda_81a3423c_operator_call(void* apArg1, void* apArg2)
+int BGSMod_Container_lambda_81a3423c_operator_call(void* apArg1, void* apArg2)
 {
     BGSMod_Attachment_Instance_Load(apArg2, *(void**)apArg1);
     return 1;
 }
-}   // namespace ns_lambda_81a3423c_operator_call
+}   // namespace ns_BGSMod_Container_lambda_81a3423c_operator_call
 
 // @f4 0x14004b9f0
-namespace ns_lambda_95fc2f7a_operator_call {
+namespace ns_BGSMod_Container_lambda_95fc2f7a_operator_call {
 void BGSMod_Property_Mod_Load(void*, void*);
 
-int lambda_95fc2f7a_operator_call(void* apArg1, void* apArg2)
+int BGSMod_Container_lambda_95fc2f7a_operator_call(void* apArg1, void* apArg2)
 {
     BGSMod_Property_Mod_Load(apArg2, *(void**)apArg1);
     return 1;
 }
-}   // namespace ns_lambda_95fc2f7a_operator_call
+}   // namespace ns_BGSMod_Container_lambda_95fc2f7a_operator_call
 
 // @f4 0x14004ba30
-namespace ns_lambda_4ee126a6_operator_call {
+namespace ns_BGSMod_Container_lambda_4ee126a6_operator_call {
 // src: PDB 1.10.155
 namespace BGSMod {
 namespace Attachment {
@@ -1275,26 +1275,26 @@ void BGSMod_Attachment_Instance_Init(BGSMod::Attachment::Instance* instance, TES
 
 // Copies the mod's form into the destination attachment instance.
 // src: PDB 1.10.155 (<lambda_4ee126a6629ff57b8bc8d17cdcbe0255>::operator())
-__int64 lambda_4ee126a6_operator_call(BGSMod::Attachment::Instance* arMod, BGSMod::Attachment::Instance* a2)
+__int64 BGSMod_Container_lambda_4ee126a6_operator_call(BGSMod::Attachment::Instance* arMod, BGSMod::Attachment::Instance* a2)
 {
     BGSMod_Attachment_Instance_Init(a2, (TESForm*)arMod->pMod->vftable);
     return 1;
 }
-}   // namespace ns_lambda_4ee126a6_operator_call
+}   // namespace ns_BGSMod_Container_lambda_4ee126a6_operator_call
 
 // @f4 0x14004ba70
-namespace ns_lambda_37a9abd6_operator_call {
+namespace ns_BGSMod_Container_lambda_37a9abd6_operator_call {
 extern void BGSMod_Property_Mod_Init(void*, void*);
 
-int lambda_37a9abd6_operator_call(void*** pp, void* b)
+int BGSMod_Container_lambda_37a9abd6_operator_call(void*** pp, void* b)
 {
     BGSMod_Property_Mod_Init(b, **pp);
     return 1;
 }
-}   // namespace ns_lambda_37a9abd6_operator_call
+}   // namespace ns_BGSMod_Container_lambda_37a9abd6_operator_call
 
 // @f4 0x14004c2a0
-namespace ns_lambda_4067664c_operator_call {
+namespace ns_BGSMod_Container_lambda_4067664c_operator_call {
 class BSScrapArrayAllocator;
 template <class T, class Allocator> class BSTArray;
 typedef BSTArray<void*, BSScrapArrayAllocator> ScrapPointerArray;
@@ -1308,10 +1308,10 @@ int CollectUniquePointer(ScrapPointerArray* const& entries, void* entry)
         AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(entries, entry);
     return 1;
 }
-}   // namespace ns_lambda_4067664c_operator_call
+}   // namespace ns_BGSMod_Container_lambda_4067664c_operator_call
 
 // @f4 0x14004c530
-namespace ns_lambda_d416128d_operator_call {
+namespace ns_BGSMod_Container_lambda_d416128d_operator_call {
 class BSScrapArrayAllocator;
 template <class T, class Allocator> class BSTArray;
 typedef BSTArray<void*, BSScrapArrayAllocator> ScrapPointerArray;
@@ -1325,10 +1325,10 @@ int CollectUniquePointer(ScrapPointerArray* const& entries, void* entry)
         AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(entries, entry);
     return 1;
 }
-}   // namespace ns_lambda_d416128d_operator_call
+}   // namespace ns_BGSMod_Container_lambda_d416128d_operator_call
 
 // @f4 0x14004c570
-namespace ns_lambda_d8d906d4_operator_call {
+namespace ns_BGSMod_Container_lambda_d8d906d4_operator_call {
 class BSScrapArrayAllocator;
 template <class T, class Allocator> class BSTArray;
 typedef BSTArray<void*, BSScrapArrayAllocator> ScrapPointerArray;
@@ -1341,42 +1341,42 @@ int RemovePointerFromCollection(ScrapPointerArray* const& entries, void* entry)
     RemoveFirstEqual_BGSKeyword_BSScrapArrayAllocator_BGSKeyword_BGSMod_Container(entries, entry);
     return 1;
 }
-}   // namespace ns_lambda_d8d906d4_operator_call
+}   // namespace ns_BGSMod_Container_lambda_d8d906d4_operator_call
 
 // @f4 0x14004c5b0
-namespace ns_lambda_8b4cec35_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_BGSMod_Container_lambda_8b4cec35_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_8b4cec35_operator_call(const uint32_t& key, void* const& item)
+bool BGSMod_Container_lambda_8b4cec35_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_8b4cec35_operator_call
+}   // namespace ns_BGSMod_Container_lambda_8b4cec35_operator_call
 
 // @f4 0x14004c630
-namespace ns_lambda_91d20124_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSMod_Container_lambda_91d20124_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_91d20124_operator_call(const uint32_t& key, void* const& item)
+bool BGSMod_Container_lambda_91d20124_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_91d20124_operator_call
+}   // namespace ns_BGSMod_Container_lambda_91d20124_operator_call
 
 // @f4 0x14004c6c0
-namespace ns_lambda_b9324350_operator_call {
+namespace ns_BGSMod_Container_lambda_b9324350_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1384,26 +1384,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b9324350_operator_call(void* context, ManagedObject* const& object)
+bool BGSMod_Container_lambda_b9324350_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_b9324350_operator_call
+}   // namespace ns_BGSMod_Container_lambda_b9324350_operator_call
 
 // @f4 0x14004c710
-namespace ns_lambda_b9324350_helper_func_cdecl {
+namespace ns_BGSMod_Container_lambda_b9324350_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1411,51 +1411,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b9324350_helper_func_cdecl(ManagedObject* const& object)
+bool BGSMod_Container_lambda_b9324350_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_b9324350_helper_func_cdecl
+}   // namespace ns_BGSMod_Container_lambda_b9324350_helper_func_cdecl
 
 // @f4 0x14004c790
-namespace ns_lambda_205a75fc_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSMod_Container_lambda_205a75fc_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool lambda_205a75fc_operator_call(void* context, void* const& item)
+bool BGSMod_Container_lambda_205a75fc_operator_call(void* context, void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_205a75fc_operator_call
+}   // namespace ns_BGSMod_Container_lambda_205a75fc_operator_call
 
 // @f4 0x14004c7b0
-namespace ns_lambda_205a75fc_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSMod_Container_lambda_205a75fc_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_205a75fc_helper_func_cdecl(void* const& item)
+bool BGSMod_Container_lambda_205a75fc_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_205a75fc_helper_func_cdecl
+}   // namespace ns_BGSMod_Container_lambda_205a75fc_helper_func_cdecl
 
 // @f4 0x14004c8a0
 namespace ns_AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container {
@@ -1586,7 +1586,7 @@ template unsigned int AddUnique<KeywordIndexPair, BSScrapArrayAllocator>(Keyword
 }   // namespace ns_AddUnique_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator
 
 // @f4 0x14004caf0
-namespace ns_Find_BGSMod_Container {
+namespace ns_Find_BSTTuple_BGSKeyword_ArrayEqualFunctor_BSScrapArrayAllocator {
 struct SearchEntry
 {
     void* value;
@@ -1608,7 +1608,7 @@ struct SearchValue
     uint32_t key;
 };
 
-int Find_BGSMod_Container(SearchArray* object, SearchValue* target, uint32_t startIndex)
+int Find_BSTTuple_BGSKeyword_ArrayEqualFunctor_BSScrapArrayAllocator(SearchArray* object, SearchValue* target, uint32_t startIndex)
 {
     uint32_t count = object->count;
     int result = -1;
@@ -1622,10 +1622,10 @@ int Find_BGSMod_Container(SearchArray* object, SearchValue* target, uint32_t sta
     }
     return result;
 }
-}   // namespace ns_Find_BGSMod_Container
+}   // namespace ns_Find_BSTTuple_BGSKeyword_ArrayEqualFunctor_BSScrapArrayAllocator
 
 // @f4 0x14004cb50
-namespace ns_Find_BGSMod_Container_2 {
+namespace ns_Find_BSTTuple_BGSKeyword_uint_BSScrapArrayAllocator {
 // Key of 16 bytes: a pointer-sized id and a 32-bit sub id.
 struct EntryKey
 {
@@ -1643,7 +1643,7 @@ struct EntryKeyList
 };
 
 // Returns the index of the entry equal to key, or 0xffffffff.
-uint32_t Find_BGSMod_Container_2(EntryKeyList* list, const EntryKey* key)
+uint32_t Find_BSTTuple_BGSKeyword_uint_BSScrapArrayAllocator(EntryKeyList* list, const EntryKey* key)
 {
     uint32_t found = (uint32_t)-1;
     for (uint32_t i = 0; i < list->count && found == (uint32_t)-1; ++i) {
@@ -1652,7 +1652,7 @@ uint32_t Find_BGSMod_Container_2(EntryKeyList* list, const EntryKey* key)
     }
     return found;
 }
-}   // namespace ns_Find_BGSMod_Container_2
+}   // namespace ns_Find_BSTTuple_BGSKeyword_uint_BSScrapArrayAllocator
 
 // @f4 0x14004cbb0
 namespace ns_BGSMod_Container_ForEachAttachment_lambda_06da87d9 {
@@ -1725,7 +1725,7 @@ namespace BGSMod
         uint32_t ucType : 8;
     };
 
-    class Container_14004cbb0
+    class LocalContainer
     {
     public:
         void* data;             // 0x00
@@ -1764,7 +1764,7 @@ namespace BGSMod
     };
 }
 
-BSContainer::ForEachResult BGSMod::Container_14004cbb0::BGSMod_Container_ForEachAttachment_lambda_06da87d9(const SaveAttachmentFunctor& arFunctor) const
+BSContainer::ForEachResult BGSMod::LocalContainer::BGSMod_Container_ForEachAttachment_lambda_06da87d9(const SaveAttachmentFunctor& arFunctor) const
 {
     const void* pData;
     uint32_t uiCount;
@@ -1920,7 +1920,7 @@ struct Instance
     uint64_t unk08;
 };
 
-struct Container_14004cdd0
+struct LocalContainer
 {
     const uint8_t* data;
     uint32_t chunkOffset;
@@ -1933,7 +1933,7 @@ struct Functor
     Instance** ppCursor;
 };
 
-ForEachResult BGSMod_Container_ForEachAttachment_lambda_505f0c71(const Container_14004cdd0* apThis, Functor& arFunctor)
+ForEachResult BGSMod_Container_ForEachAttachment_lambda_505f0c71(const LocalContainer* apThis, Functor& arFunctor)
 {
     // Locate the attachment chunk (type 0) in the chunk header table.
     const uint32_t* header = 0;
@@ -2221,7 +2221,7 @@ namespace BGSMod
         uint32_t ucType : 8;
     };
 
-    class Container_14004d020
+    class LocalContainer
     {
     public:
         void* data;             // 0x00
@@ -2260,7 +2260,7 @@ namespace BGSMod
     };
 }
 
-BSContainer::ForEachResult BGSMod::Container_14004d020::BGSMod_Container_ForEachAttachment_lambda_e0b977ee(const CopyAttachmentFunctor& arFunctor) const
+BSContainer::ForEachResult BGSMod::LocalContainer::BGSMod_Container_ForEachAttachment_lambda_e0b977ee(const CopyAttachmentFunctor& arFunctor) const
 {
     void* pData;
     uint32_t uiCount;
@@ -2934,7 +2934,7 @@ namespace BGSMod
 }   // namespace ns_BGSMod_Container_ForEachPropertyMod_lambda_bb92ab3f
 
 // @f4 0x14004d750
-namespace ns_TESForm_InitItemTT_BGSMod_Attachment_Mod_u_int_TESForm {
+namespace ns_TESForm_InitItemTT_BGSMod {
 class TESFile;
 
 class TESForm {
@@ -2951,7 +2951,7 @@ class Mod : public TESForm {
 }
 }
 
-union TESForm_InitItemTT_BGSMod_Attachment_Mod_u_int_TESForm_Slot {
+union TESForm_InitItemTT_BGSMod_Slot {
     uint32_t formId;
     BGSMod::Attachment::Mod* mod;
 };
@@ -2959,7 +2959,7 @@ union TESForm_InitItemTT_BGSMod_Attachment_Mod_u_int_TESForm_Slot {
 TESForm* TESForm_GetFormByNumericID(uint32_t formId);
 
 // Resolves a stored form id into a mod form, remapping the id through the owning file's compile index first.
-bool TESForm_InitItemTT_BGSMod_Attachment_Mod_u_int_TESForm(TESForm_InitItemTT_BGSMod_Attachment_Mod_u_int_TESForm_Slot* slot, uint32_t* resolvedId, TESForm* owner)
+bool TESForm_InitItemTT_BGSMod(TESForm_InitItemTT_BGSMod_Slot* slot, uint32_t* resolvedId, TESForm* owner)
 {
     uint32_t formId = slot->formId;
     *resolvedId = formId;
@@ -2971,7 +2971,7 @@ bool TESForm_InitItemTT_BGSMod_Attachment_Mod_u_int_TESForm(TESForm_InitItemTT_B
     }
     return true;
 }
-}   // namespace ns_TESForm_InitItemTT_BGSMod_Attachment_Mod_u_int_TESForm
+}   // namespace ns_TESForm_InitItemTT_BGSMod
 
 // @f4 0x14004d7e0
 namespace ns_RemoveFirstEqual_BGSMod_Container {
@@ -3075,7 +3075,7 @@ bool RemoveFirstEqual_BGSKeyword_BSScrapArrayAllocator_BGSKeyword_BGSMod_Contain
 // @f4 0x14004d960
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
-namespace ns_BSScrapArray_unsigned_int_ctor_u_int {
+namespace ns_BSScrapArray_unsigned_int_ctor_BGSMod_Container {
 #ifndef F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
 #define F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
 class ScrapHeap;
@@ -3097,7 +3097,7 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_unsigned_int_ctor_u_int(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
+ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_unsigned_int_ctor_BGSMod_Container(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
 {
     storage->allocator.heap = 0;
     storage->allocator.data = 0;
@@ -3107,7 +3107,7 @@ ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_unsigned_int_ctor_u_int(ArrayS
     BSTArrayBase_InitialReserve(&storage->array, allocate, count, 4);
     return storage;
 }
-}   // namespace ns_BSScrapArray_unsigned_int_ctor_u_int
+}   // namespace ns_BSScrapArray_unsigned_int_ctor_BGSMod_Container
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
@@ -3164,7 +3164,7 @@ Cls* Cls::BSScrapArray_BGSMod_Attachment_Instance_ctor()
 }   // namespace ns_BSScrapArray_BGSMod_Attachment_Instance_ctor
 
 // @f4 0x14004da30
-namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_u_int {
+namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BGSMod_Container {
 // The scrap heap a scratch array takes its blocks from.
 class ScrapHeap;
 
@@ -3178,7 +3178,7 @@ class UintScrapBSTArray : public BSScrapArrayAllocator, public BSTArrayBase
 };
 
 // Builds an empty array with room for count items and returns it.
-UintScrapBSTArray* BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_u_int(UintScrapBSTArray* array, uint32_t count)
+UintScrapBSTArray* BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BGSMod_Container(UintScrapBSTArray* array, uint32_t count)
 {
     array->heap = nullptr;
     array->data = nullptr;
@@ -3188,7 +3188,7 @@ UintScrapBSTArray* BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_u_int(UintSc
     BSTArrayBase_InitialReserve(static_cast<BSTArrayBase*>(array), &functor, count, sizeof(uint32_t));
     return array;
 }
-}   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_u_int
+}   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BGSMod_Container
 
 // @f4 0x14004daa0
 namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_ctor_BGSMod_Container {
@@ -3264,7 +3264,7 @@ S* BSTDataBuffer_2_BSDataBufferHeapAllocator_ctor(S* self)
 }   // namespace ns_BSTDataBuffer_2_BSDataBufferHeapAllocator_ctor
 
 // @f4 0x14004db20
-namespace ns_BSTObjectArena_ctor_BGSMod_Container {
+namespace ns_BSTObjectArena_ctor_Instance {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
 struct Object
@@ -3279,7 +3279,7 @@ struct Object
     int32_t field7;
 };
 
-void* BSTObjectArena_ctor_BGSMod_Container(void* apArg1)
+void* BSTObjectArena_ctor_Instance(void* apArg1)
 {
     BSTObjectArenaScrapAllocBase_ctor(apArg1);
     Object* obj = static_cast<Object*>(apArg1);
@@ -3292,43 +3292,43 @@ void* BSTObjectArena_ctor_BGSMod_Container(void* apArg1)
     obj->field7 = 0;
     return apArg1;
 }
-}   // namespace ns_BSTObjectArena_ctor_BGSMod_Container
+}   // namespace ns_BSTObjectArena_ctor_Instance
 
 // @f4 0x14004db80
-namespace ns_SettingT_GameSettingCollection_ctor_char_int {
+namespace ns_SettingT_GameSettingCollection_ctor_int {
 extern "C" {
     extern void* SettingT_GameSettingCollection_vftable[];
-    extern __declspec(thread) uint32_t etMemContextS_2;
+    extern __declspec(thread) uint32_t etMemContextS;
     extern void __fastcall SettingT_GameSettingCollection_InitCollection();
 }
 
-struct _14004db80_Coll {
+struct Coll {
     virtual void v0() = 0;
     virtual void __fastcall Register(void* setting) = 0;
 };
 
-extern "C" _14004db80_Coll* SettingT_GameSettingCollection_pCollection;
+extern "C" Coll* SettingT_GameSettingCollection_pCollection;
 
-struct _14004db80_Setting {
+struct Setting {
     void* vtbl;
     uint32_t name;
     uint32_t pad0c;
     void* defVal;
 
     // src: reasoned name
-    _14004db80_Setting(void* a2, uint32_t a3);
+    Setting(void* a2, uint32_t a3);
 };
 
-_14004db80_Setting::_14004db80_Setting(void* a2, uint32_t a3)
+Setting::Setting(void* a2, uint32_t a3)
     : defVal(a2), name(a3), vtbl(SettingT_GameSettingCollection_vftable)
 {
-    uint32_t saved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t saved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(this);
-    etMemContextS_2 = saved;
+    etMemContextS = saved;
 }
-}   // namespace ns_SettingT_GameSettingCollection_ctor_char_int
+}   // namespace ns_SettingT_GameSettingCollection_ctor_int
 
 // @f4 0x14004dca0
 namespace ns_BGSMod_Property_Mod_ctor {
@@ -3432,7 +3432,7 @@ void BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_dtor(S* self)
 }   // namespace ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_dtor
 
 // @f4 0x14004dde0
-namespace ns_BSTObjectArena_dtor_BGSMod_Container {
+namespace ns_BSTObjectArena_dtor_Instance {
 typedef uint64_t ArenaSlot[2];
 
 // One block of the arena: 32 slots, then the link to the next block.
@@ -3472,7 +3472,7 @@ inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
 }
 
 // Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_dtor_BGSMod_Container(ObjectArena* arena)
+void BSTObjectArena_dtor_Instance(ObjectArena* arena)
 {
     while (arena->count) {
         ArenaPage* page = arena->head;
@@ -3498,7 +3498,7 @@ void BSTObjectArena_dtor_BGSMod_Container(ObjectArena* arena)
     }
     BSTObjectArenaScrapAllocBase_dtor(arena);
 }
-}   // namespace ns_BSTObjectArena_dtor_BGSMod_Container
+}   // namespace ns_BSTObjectArena_dtor_Instance
 
 // @f4 0x14004dfe0
 namespace ns_TESForm_DefaultFormIDResolver_BGSMod_Attachment_Mod_operator_call {
@@ -3614,16 +3614,16 @@ uint32_t BGSMod_Attachment_InstanceArrayScrap::Add(const BGSMod_Attachment_Insta
 }   // namespace ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Add
 
 // @f4 0x14004e1b0
-namespace ns_BSTObjectArena_Add_BGSMod_Attachment_Instance {
-extern "C" void* BSTObjectArena_Reserve_BGSMod_Container(void*);
+namespace ns_BSTObjectArena_Add_Instance {
+extern "C" void* BSTObjectArena_Reserve_Instance(void*);
 struct S { char pad[0x38]; uint32_t field38; };
-uint32_t BSTObjectArena_Add_BGSMod_Attachment_Instance(S* self, uint64_t* value)
+uint32_t BSTObjectArena_Add_Instance(S* self, uint64_t* value)
 {
-    uint64_t* p = (uint64_t*)BSTObjectArena_Reserve_BGSMod_Container(self);
+    uint64_t* p = (uint64_t*)BSTObjectArena_Reserve_Instance(self);
     if (p) { p[0] = value[0]; p[1] = value[1]; }
     return self->field38 - 1;
 }
-}   // namespace ns_BSTObjectArena_Add_BGSMod_Attachment_Instance
+}   // namespace ns_BSTObjectArena_Add_Instance
 
 // @f4 0x14004e1f0
 namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_AddUninitialized {
@@ -3663,7 +3663,7 @@ uint32_t BSTTupleBGSKeywordUintArrayScrap::AddUninitialized()
 }   // namespace ns_BSTArray_AddUninitialized_BGSMod_Container
 
 // @f4 0x14004e270
-namespace ns_BSTArray_AddUninitialized_BGSMod_Container_2 {
+namespace ns_BSTArray_AddUninitialized_BGSMod_Attachment {
 struct BGSMod_Attachment_Instance;  // BGSMod::Attachment::Instance
 class ScrapHeap;
 
@@ -3679,10 +3679,10 @@ uint32_t BGSMod_Attachment_InstanceArrayScrap::AddUninitialized()
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BGSMod::Attachment::Instance) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BGSMod_Container_2
+}   // namespace ns_BSTArray_AddUninitialized_BGSMod_Attachment
 
 // @f4 0x14004e320
-namespace ns_BSTObjectArena_Begin_BGSMod_Container {
+namespace ns_BSTObjectArena_Begin_Instance {
 // Returns a pair of pointers taken from the object's cursor fields.
 struct CursorPair {
     void* first;
@@ -3701,7 +3701,7 @@ struct CursorRange {
     void* field_28;
     void* field_30;
 
-    CursorPair BSTObjectArena_Begin_BGSMod_Container();
+    CursorPair BSTObjectArena_Begin_Instance();
 };
 
 inline CursorPair CursorBeginPair(CursorRange* range) {
@@ -3723,10 +3723,10 @@ inline CursorPair CursorLinkPair(CursorRange* range) {
     return CursorPair(first, range->field_08);
 }
 
-CursorPair CursorRange::BSTObjectArena_Begin_BGSMod_Container() {
+CursorPair CursorRange::BSTObjectArena_Begin_Instance() {
     return field_30 == field_28 ? CursorBeginPair(this) : CursorLinkPair(this);
 }
-}   // namespace ns_BSTObjectArena_Begin_BGSMod_Container
+}   // namespace ns_BSTObjectArena_Begin_Instance
 
 // @f4 0x14004e390
 namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_Clear_BGSMod_Container {
@@ -3757,7 +3757,7 @@ void BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Clear(char* self,
 }   // namespace ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Clear
 
 // @f4 0x14004e3f0
-namespace ns_BSTObjectArena_Clear_BGSMod_Container {
+namespace ns_BSTObjectArena_Clear_Instance {
 typedef uint64_t ArenaSlot[2];
 
 // One block of the arena: 32 slots, then the link to the next block.
@@ -3801,7 +3801,7 @@ inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next, bo
 }
 
 // Drops every queued slot; blocks are freed when release is set, else kept on the spare list.
-void BSTObjectArena_Clear_BGSMod_Container(ObjectArena* arena, bool release)
+void BSTObjectArena_Clear_Instance(ObjectArena* arena, bool release)
 {
     while (arena->count) {
         ArenaPage* page = arena->head;
@@ -3828,10 +3828,10 @@ void BSTObjectArena_Clear_BGSMod_Container(ObjectArena* arena, bool release)
     }
     }
 }
-}   // namespace ns_BSTObjectArena_Clear_BGSMod_Container
+}   // namespace ns_BSTObjectArena_Clear_Instance
 
 // @f4 0x14004e540
-namespace ns_BSTObjectArena_ClearFront_BGSMod_Container {
+namespace ns_BSTObjectArena_ClearFront_Instance {
 // The page allocator of an object arena: pages from the scrap heap.  src: modding community (Buffout 4 PDB)
 class BSTObjectArenaScrapAlloc {
 public:
@@ -3898,7 +3898,7 @@ void BSTObjectArena<BGSMod_Attachment_InstanceItem, BSTObjectArenaScrapAlloc, 32
     }
     --size;
 }
-}   // namespace ns_BSTObjectArena_ClearFront_BGSMod_Container
+}   // namespace ns_BSTObjectArena_ClearFront_Instance
 
 // @f4 0x14004e630
 namespace ns_BSTDataBuffer_2_BSDataBufferHeapAllocator_FreeBuffer {
@@ -3951,7 +3951,7 @@ struct Data
     uint32_t uiPropertyModCount;    // 0x14
 };
 
-struct Container_14004e6a0
+struct LocalContainer
 {
     uint8_t* pData;                 // 0x00
     uint32_t uiHeaderOffset;        // 0x08
@@ -3990,7 +3990,7 @@ struct Container_14004e6a0
     Data& BGSMod_Container_GetData(Data& arDest) const;
 };
 
-Data& Container_14004e6a0::BGSMod_Container_GetData(Data& arDest) const
+Data& LocalContainer::BGSMod_Container_GetData(Data& arDest) const
 {
     arDest.AttachmentA = FindSection(0, arDest.uiAttachmentCount);
     arDest.PropertyModA = FindSection(1, arDest.uiPropertyModCount);
@@ -4065,7 +4065,7 @@ void BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Remove(ArrayStora
 }   // namespace ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Remove
 
 // @f4 0x14004e940
-namespace ns_BSTObjectArena_RemoveHeadPage_BGSMod_Container {
+namespace ns_BSTObjectArena_RemoveHeadPage_Instance {
 struct QueueRecord
 {
     uint64_t firstWord;
@@ -4091,7 +4091,7 @@ struct NodeQueue
 
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue);
 
-void BSTObjectArena_RemoveHeadPage_BGSMod_Container(NodeQueue* queue, bool releaseNode)
+void BSTObjectArena_RemoveHeadPage_Instance(NodeQueue* queue, bool releaseNode)
 {
     QueueNode*& front = queue->front;
     const unsigned shouldRelease = releaseNode;
@@ -4122,10 +4122,10 @@ void BSTObjectArena_RemoveHeadPage_BGSMod_Container(NodeQueue* queue, bool relea
         queue->freeList = recycled;
     }
 }
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_BGSMod_Container
+}   // namespace ns_BSTObjectArena_RemoveHeadPage_Instance
 
 // @f4 0x14004e9c0
-namespace ns_BSTObjectArena_Reserve_BGSMod_Container {
+namespace ns_BSTObjectArena_Reserve_Instance {
 struct Pool;
 
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(Pool* pool, unsigned int size);
@@ -4182,7 +4182,7 @@ void* PoolAlloc(Pool* pool)
     pool->cursor = result + 0x10;
     return result;
 }
-}   // namespace ns_BSTObjectArena_Reserve_BGSMod_Container
+}   // namespace ns_BSTObjectArena_Reserve_Instance
 
 // @f4 0x14004ea50
 namespace ns_BSTDataBuffer_2_BSDataBufferHeapAllocator_SetSize {
@@ -4307,49 +4307,49 @@ void BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(Buffer* buffer, ui
 }   // namespace ns_BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer
 
 // @f4 0x1429a2800
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSMod_Container {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSMod_Container();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMod_Container {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMod_Container();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BGSMod_Container()
+int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMod_Container()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSMod_Container);
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMod_Container);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSMod_Container
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMod_Container
 
 // @f4 0x1429a2810
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSMod_Container_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSMod_Container_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMod_Container {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMod_Container();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BGSMod_Container_2()
+int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMod_Container()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSMod_Container_2);
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMod_Container);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSMod_Container_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMod_Container
 
 // @f4 0x1429a2820
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSMod_Container_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSMod_Container_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMod_Container {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMod_Container();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BGSMod_Container_3()
+int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMod_Container()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSMod_Container_3);
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMod_Container);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSMod_Container_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMod_Container
 
 // @f4 0x1429a2830
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSMod_Container {
 extern unsigned char EmptyIdentifierSC_BGSMod_Container[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSMod_Container()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSMod_Container, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSMod_Container, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSMod_Container
 
@@ -4361,50 +4361,50 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
-extern unsigned char iLootJoyEpicCollectionLevelsAllowedBelow_2[];
+extern unsigned char iLootJoyEpicCollectionLevelsAllowedBelow[];
 void SettingT_GameSettingCollection_InitCollection();
 void atexit_iLootJoyEpicCollectionLevelsAllowedBelow();
 int atexit_atonexit(void (*callback)());
 
 // src: string iLootJoyEpicCollectionLevelsAllowedBelow; registers the game setting and its exit handler.
 int RegisterILootJoyEpicCollectionLevelsAllowedBelow() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(iLootJoyEpicCollectionLevelsAllowedBelow_2);
-    etMemContextS_2 = previousCategory;
+    SettingT_GameSettingCollection_pCollection->Register(iLootJoyEpicCollectionLevelsAllowedBelow);
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_iLootJoyEpicCollectionLevelsAllowedBelow);
 }
 }   // namespace ns_init_iLootJoyEpicCollectionLevelsAllowedBelow
 
 // @f4 0x142b527c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSMod_Container {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMod_Container {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSMod_Container()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMod_Container()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSMod_Container
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMod_Container
 
 // @f4 0x142b527d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSMod_Container_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMod_Container {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSMod_Container_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMod_Container()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSMod_Container_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMod_Container
 
 // @f4 0x142b527e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSMod_Container_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMod_Container {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSMod_Container_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMod_Container()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSMod_Container_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMod_Container
 
 // @f4 0x142b527f0
 namespace ns_atexit_iLootJoyEpicCollectionLevelsAllowedBelow {
@@ -4445,11 +4445,11 @@ public:
 };
 
 // The game setting "iLootJoyEpicCollectionLevelsAllowedBelow".
-extern SettingT<GameSettingCollection> iLootJoyEpicCollectionLevelsAllowedBelow_2;
+extern SettingT<GameSettingCollection> iLootJoyEpicCollectionLevelsAllowedBelow;
 
 // Exit-time destructor of the game setting "iLootJoyEpicCollectionLevelsAllowedBelow".  src: STRING "iLootJoyEpicCollectionLevelsAllowedBelow" (the setting's key)
 void DestroyGameSetting_iLootJoyEpicCollectionLevelsAllowedBelow()
 {
-    iLootJoyEpicCollectionLevelsAllowedBelow_2.~SettingT();
+    iLootJoyEpicCollectionLevelsAllowedBelow.~SettingT();
 }
 }   // namespace ns_atexit_iLootJoyEpicCollectionLevelsAllowedBelow

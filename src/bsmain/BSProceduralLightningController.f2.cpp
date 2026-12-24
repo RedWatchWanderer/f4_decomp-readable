@@ -38,7 +38,7 @@ struct Controller {
     bool animated,changed; Pending* pending; bool visible,alternate;
 };
 extern const float NiInterpController_INVALID_TIME;
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern void BSProceduralLightningController_UpdateGenerationParams(Controller*,float);
 extern void BSProceduralLightningController_UpdateProcessParams(Controller*,float);
 extern void BSProceduralLightningController_AddTasklet(Controller*);
@@ -47,12 +47,12 @@ extern void BSProceduralGeometry_Lightning_Instance_operator_assign(Sequence*,Se
 extern Template* BSProceduralLightningController_GetPropertyHolder(Controller*);
 extern void BSShaderProperty_ClearRenderPasses(void*);
 extern void BSGeometry_AttachProperty_NiShadeProperty(Child*,void*);
-extern void (*QueueAddGeom_NiAVObject_NiNode)(Child*,Node*);
+extern void (*QueueAddGeom)(Child*,Node*);
 extern void BSTEventSource_BSProceduralGeomEvent_Notify(void*,Child**);
 extern void BSProceduralGeometry_Lightning_Process(void*,Sequence*);
 extern void BSDynamicTriShape_UpdateDynamicPositions(Child*,void*,unsigned);
 
-struct AllocationContext { int previous; void Enter(int context) { previous=etMemContextS_2; etMemContextS_2=context; } void Leave() { etMemContextS_2=previous; } };
+struct AllocationContext { int previous; void Enter(int context) { previous=etMemContextS; etMemContextS=context; } void Leave() { etMemContextS=previous; } };
 void BSProceduralLightningController_Update(Controller* controller,const float* clock) {
     AllocationContext context;
     context.Enter(92);
@@ -95,7 +95,7 @@ void BSProceduralLightningController_Update(Controller* controller,const float* 
                 BSGeometry_AttachProperty_NiShadeProperty(child,model->material);
                 child->methods->SetProperty(child,model->property);
             }
-            if(QueueAddGeom_NiAVObject_NiNode) QueueAddGeom_NiAVObject_NiNode(child,node);
+            if(QueueAddGeom) QueueAddGeom(child,node);
             else node->methods->Attach(node,child,true);
             Child* current=child;
             BSTEventSource_BSProceduralGeomEvent_Notify(controller->children,&current);

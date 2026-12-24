@@ -712,7 +712,7 @@ TESContainer* TESObjectREFR_HasContainer(TESObjectREFR*);
 void TESContainer_ForEachContainerObject_lambda_d20464cd(TESContainer*, const LeveledItemVisitor&);
 bool TESObjectREFR_IsCellLoaded(TESObjectREFR*);
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern const char string_1230[];
+extern const char str_does_not_contain_valid_inventory_objects[];
 
 namespace GameScript
 {
@@ -821,7 +821,7 @@ void RemoveNonRefItem(TESObjectREFR* apContainer, TESForm* apItem,
             return BSContainer::kContinue;
         });
         if (!bFound)
-            LogFormError(apItem, string_1230, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
+            LogFormError(apItem, str_does_not_contain_valid_inventory_objects, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
     else
     {

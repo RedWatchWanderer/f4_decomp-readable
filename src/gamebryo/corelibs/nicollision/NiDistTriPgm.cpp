@@ -3,7 +3,7 @@
 #include <math.h>
 
 // @f4 0x141c02240
-namespace ns_NiSqrDistance_Compute_NiTrigon_NiParallelogram_float_float_float_float {
+namespace ns_NiSqrDistance_Compute_NiTrigon_NiParallelogram {
 struct NiPoint3 {
     float x, y, z;
     NiPoint3() {}
@@ -35,8 +35,8 @@ struct NiPoint3 {
 struct NiSegment { NiPoint3 origin, direction; };
 struct NiTrigon { NiPoint3 origin, edge0, edge1; };
 struct NiParallelogram { NiPoint3 origin, edge0, edge1; };
-float NiSqrDistance_Compute_NiSegment_NiParallelogram_float_float_float(const NiSegment&, const NiParallelogram&, float&, float&, float&);
-float NiSqrDistance_Compute_NiSegment_NiTrigon_float_float_float(const NiSegment&, const NiTrigon&, float&, float&, float&);
+float NiSqrDistance_Compute_NiParallelogram(const NiSegment&, const NiParallelogram&, float&, float&, float&);
+float NiSqrDistance_Compute_NiSegment_NiTrigon(const NiSegment&, const NiTrigon&, float&, float&, float&);
 namespace NiSqrDistance {
     float Compute(const NiTrigon&, const NiParallelogram&, float&, float&, float&, float&);
 }
@@ -49,11 +49,11 @@ float NiSqrDistance::Compute(const NiTrigon& tri, const NiParallelogram& pgm,
     NiSegment edge;
     edge.origin = tri.origin;
     edge.direction = tri.edge0;
-    float best = NiSqrDistance_Compute_NiSegment_NiParallelogram_float_float_float(edge, pgm, tri0, pgm0, pgm1);
+    float best = NiSqrDistance_Compute_NiParallelogram(edge, pgm, tri0, pgm0, pgm1);
     tri1 = 0.0f;
 
     edge.direction = tri.edge1;
-    float distance = NiSqrDistance_Compute_NiSegment_NiParallelogram_float_float_float(edge, pgm, t1, p0, p1);
+    float distance = NiSqrDistance_Compute_NiParallelogram(edge, pgm, t1, p0, p1);
     t0 = 0.0f;
     if (distance < best) {
         best = distance;
@@ -65,7 +65,7 @@ float NiSqrDistance::Compute(const NiTrigon& tri, const NiParallelogram& pgm,
 
     edge.origin += tri.edge0;
     edge.direction -= tri.edge0;
-    distance = NiSqrDistance_Compute_NiSegment_NiParallelogram_float_float_float(edge, pgm, t1, p0, p1);
+    distance = NiSqrDistance_Compute_NiParallelogram(edge, pgm, t1, p0, p1);
     t0 = 1.0f - t1;
     if (distance < best) {
         best = distance;
@@ -77,7 +77,7 @@ float NiSqrDistance::Compute(const NiTrigon& tri, const NiParallelogram& pgm,
 
     edge.origin = pgm.origin;
     edge.direction = pgm.edge0;
-    distance = NiSqrDistance_Compute_NiSegment_NiTrigon_float_float_float(edge, tri, p0, t0, t1);
+    distance = NiSqrDistance_Compute_NiSegment_NiTrigon(edge, tri, p0, t0, t1);
     p1 = 0.0f;
     if (distance < best) {
         best = distance;
@@ -88,7 +88,7 @@ float NiSqrDistance::Compute(const NiTrigon& tri, const NiParallelogram& pgm,
     }
 
     edge.direction = pgm.edge1;
-    distance = NiSqrDistance_Compute_NiSegment_NiTrigon_float_float_float(edge, tri, p1, t0, t1);
+    distance = NiSqrDistance_Compute_NiSegment_NiTrigon(edge, tri, p1, t0, t1);
     p0 = 0.0f;
     if (distance < best) {
         best = distance;
@@ -100,7 +100,7 @@ float NiSqrDistance::Compute(const NiTrigon& tri, const NiParallelogram& pgm,
 
     edge.origin = pgm.origin + pgm.edge1;
     edge.direction = pgm.edge0;
-    distance = NiSqrDistance_Compute_NiSegment_NiTrigon_float_float_float(edge, tri, p0, t0, t1);
+    distance = NiSqrDistance_Compute_NiSegment_NiTrigon(edge, tri, p0, t0, t1);
     p1 = 1.0f;
     if (distance < best) {
         best = distance;
@@ -112,7 +112,7 @@ float NiSqrDistance::Compute(const NiTrigon& tri, const NiParallelogram& pgm,
 
     edge.origin = pgm.origin + pgm.edge0;
     edge.direction = pgm.edge1;
-    distance = NiSqrDistance_Compute_NiSegment_NiTrigon_float_float_float(edge, tri, p1, t0, t1);
+    distance = NiSqrDistance_Compute_NiSegment_NiTrigon(edge, tri, p1, t0, t1);
     if (distance < best) {
         best = distance;
         tri0 = t0;
@@ -122,4 +122,4 @@ float NiSqrDistance::Compute(const NiTrigon& tri, const NiParallelogram& pgm,
     }
     return best;
 }
-}   // namespace ns_NiSqrDistance_Compute_NiTrigon_NiParallelogram_float_float_float_float
+}   // namespace ns_NiSqrDistance_Compute_NiTrigon_NiParallelogram

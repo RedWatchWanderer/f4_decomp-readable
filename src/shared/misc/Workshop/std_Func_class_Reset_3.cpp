@@ -8,7 +8,7 @@ struct MemoryManager
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern char std_Func_impl_vftable_2;
+extern char std_Func_impl_vftable_lambda_ad2bacf6;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 struct Closure
@@ -43,7 +43,7 @@ inline void* operator new(size_t size)
 void std_Func_class_Reset_lambda_ad2bacf6(Callback* callback, Closure& closure)
 {
     Implementation* object = std::allocator<Implementation>().allocate(1);
-    object->vtable = &std_Func_impl_vftable_2;
+    object->vtable = &std_Func_impl_vftable_lambda_ad2bacf6;
     object->closure = closure;
     callback->implementation = object;
 }

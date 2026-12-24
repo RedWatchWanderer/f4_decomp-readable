@@ -7,6 +7,8 @@
 #include <stdlib.h>
 #include <type_traits>
 #include <new>
+#include <stdint.h>
+#include <xmmintrin.h>
 
 // @f4 0x141bca800
 namespace ns_NiSkinPartition_LinkObject {
@@ -289,7 +291,7 @@ struct Object3
 
 
 extern Object3* IRendererResourceManager_pInstance;
-void NiFree_void(void*);
+void NiFree_NiMemoryDefines(void*);
 
 void NiSkinPartition_Partition_dtor(Object* apArg1)
 {
@@ -303,12 +305,12 @@ void NiSkinPartition_Partition_dtor(Object* apArg1)
             value->vf1();
         }
     }
-    NiFree_void(apArg1->m18);
-    NiFree_void(apArg1->m20);
-    NiFree_void(apArg1->m28);
-    NiFree_void(apArg1->m30);
-    NiFree_void(apArg1->m38);
-    NiFree_void(apArg1->m40);
+    NiFree_NiMemoryDefines(apArg1->m18);
+    NiFree_NiMemoryDefines(apArg1->m20);
+    NiFree_NiMemoryDefines(apArg1->m28);
+    NiFree_NiMemoryDefines(apArg1->m30);
+    NiFree_NiMemoryDefines(apArg1->m38);
+    NiFree_NiMemoryDefines(apArg1->m40);
     if (apArg1->m0 != 0)
     {
         IRendererResourceManager_pInstance->vf7(apArg1->m0);
@@ -372,7 +374,7 @@ struct MappedIndices {
     }
 };
 extern Renderer BSGraphics_gRenderer;
-MappedIndices* BSGraphics_Renderer_GetTriShapeDataAccess_BSGraphics_TriShape_bool(Renderer*, IndexBuffer*, bool readOnly);
+MappedIndices* BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(Renderer*, IndexBuffer*, bool readOnly);
 void BSGraphics_Renderer_ReleaseTriShapeDataAccess(Renderer*, MappedIndices*);
 
 struct NiSkinPartition {
@@ -437,7 +439,7 @@ void NiSkinPartition::Partition::SaveBinary(NiStream& stream, uint32_t) const
     stream.output->Write(globalVertexBuffer);
     stream.output->Write(vertexDesc);
 
-    MappedIndices* mapped = BSGraphics_Renderer_GetTriShapeDataAccess_BSGraphics_TriShape_bool(&BSGraphics_gRenderer, triangleBuffer, true);
+    MappedIndices* mapped = BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(&BSGraphics_gRenderer, triangleBuffer, true);
     stream.output->WriteArray(mapped->Data(), triangleCount * 3);
     BSGraphics_Renderer_ReleaseTriShapeDataAccess(&BSGraphics_gRenderer, mapped);
 
@@ -535,7 +537,7 @@ bool NiSkinPartition::Partition::IsEqual(Partition const& kPartition)
 
 // @f4 0x141bcb8e0
 namespace ns_NiSkinPartition_Partition_PostPrecache {
-extern "C" void NiFree_void(void* ptr);
+extern "C" void NiFree_NiMemoryDefines(void* ptr);
 
 struct Cls {
     uint8_t unk00[0x20];
@@ -547,16 +549,16 @@ struct Cls {
 
 extern "C" void NiSkinPartition_Partition_PostPrecache(Cls* self, uint8_t flag)
 {
-    NiFree_void(self->unk20);
+    NiFree_NiMemoryDefines(self->unk20);
     self->unk20 = nullptr;
     if (flag == 0) {
-        NiFree_void(self->unk28);
+        NiFree_NiMemoryDefines(self->unk28);
         self->unk28 = nullptr;
     }
-    NiFree_void(self->unk30);
+    NiFree_NiMemoryDefines(self->unk30);
     self->unk30 = nullptr;
     if (flag == 0) {
-        NiFree_void(self->unk38);
+        NiFree_NiMemoryDefines(self->unk38);
         self->unk38 = nullptr;
     }
 }
@@ -1058,7 +1060,7 @@ void NiSkinPartition_TriangleSet_AddTriangles(U16Array* self, uint32_t value, co
 }   // namespace ns_NiSkinPartition_TriangleSet_AddTriangles
 
 // @f4 0x141bcc450
-namespace ns_NiStreamLoadBinary_unsigned_char_NiStream_u_char_u_int {
+namespace ns_NiStreamLoadBinary_unsigned_char_uint {
 // A Gamebryo byte stream.  src: RTTI
 class NiBinaryStream {
 public:
@@ -1141,10 +1143,10 @@ void NiStreamLoadBinary<uint8_t>(NiStream& stream, uint8_t* values, uint32_t cou
 {
     NiBinaryStreamLoad(*stream.input, values, count);
 }
-}   // namespace ns_NiStreamLoadBinary_unsigned_char_NiStream_u_char_u_int
+}   // namespace ns_NiStreamLoadBinary_unsigned_char_uint
 
 // @f4 0x141bcc480
-namespace ns_NiStreamSaveBinary_unsigned_char_NiStream_u_char_u_int {
+namespace ns_NiStreamSaveBinary_unsigned_char_uint {
 // A Gamebryo byte stream.  src: RTTI
 class NiBinaryStream {
 public:
@@ -1227,7 +1229,7 @@ void NiStreamSaveBinary<uint8_t>(NiStream& stream, uint8_t* values, uint32_t cou
 {
     NiBinaryStreamSave(*stream.output, values, count);
 }
-}   // namespace ns_NiStreamSaveBinary_unsigned_char_NiStream_u_char_u_int
+}   // namespace ns_NiStreamSaveBinary_unsigned_char_uint
 
 // @f4 0x141bcc4c0
 namespace ns_NiSkinPartition_Partition_vector_deleting_dtor {
@@ -1428,8 +1430,8 @@ unsigned int NiSkinPartition_Partition_QGlobalVB(UnkObject* self) {
 
 // @f4 0x141bcc770
 namespace ns_NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc {
-extern "C" void* NiMalloc_u_int64(uint64_t size);
-extern "C" void NiFree_void(void* ptr);
+extern "C" void* NiMalloc_uint64(uint64_t size);
+extern "C" void NiFree_NiMemoryDefines(void* ptr);
 
 struct Cls {
     uint16_t* data;
@@ -1445,7 +1447,7 @@ extern "C" void NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc(
     uint16_t* rdi;
     uint32_t r9d;
     if (count != 0) {
-        rdi = static_cast<uint16_t*>(NiMalloc_u_int64(static_cast<uint64_t>(count) * 2));
+        rdi = static_cast<uint16_t*>(NiMalloc_uint64(static_cast<uint64_t>(count) * 2));
         r9d = 0;
         if (self->unk0c > 0) {
             do {
@@ -1458,8 +1460,23 @@ extern "C" void NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc(
         r9d = 0;
         rdi = nullptr;
     }
-    NiFree_void(self->data);
+    NiFree_NiMemoryDefines(self->data);
     self->data = rdi;
     self->unk08 = count;
 }
 }   // namespace ns_NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc
+
+// @f4 0x142aefbd0
+namespace ns_init_NiSkinPartition_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiSkinPartition_ms_RTTI;
+extern TypeInfo NiObject_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiSkinPartition type by name.  src: STRING "NiSkinPartition"
+void init_NiSkinPartition_ms_RTTI()
+{
+    NiRTTI_ctor(&NiSkinPartition_ms_RTTI, "NiSkinPartition", &NiObject_ms_RTTI);
+}
+}   // namespace ns_init_NiSkinPartition_ms_RTTI

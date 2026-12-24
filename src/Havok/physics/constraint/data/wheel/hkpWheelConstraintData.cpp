@@ -192,7 +192,7 @@ float sin(float r) {
 
 // @f4 0x14192da40
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkpWheelConstraintData_ctor_void {
+namespace ns_hkpWheelConstraintData_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -349,7 +349,7 @@ hkpWheelConstraintData::hkpWheelConstraintData()
     m_atoms.m_suspensionBase.m_transformB.setIdentity();
     m_atoms.m_2dAng.m_freeRotationAxis = 0;
 }
-}   // namespace ns_hkpWheelConstraintData_ctor_void
+}   // namespace ns_hkpWheelConstraintData_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x14192dba0
@@ -800,7 +800,7 @@ Object* hkpWheelConstraintData_Atoms_ctor(Object* apArg1)
 }   // namespace ns_hkpWheelConstraintData_Atoms_ctor
 
 // @f4 0x14192e630
-namespace ns_hkpLinConstraintAtom_ctor_void {
+namespace ns_hkpLinConstraintAtom_ctor_hkpWheelConstraintData {
 struct Object;
 
 struct Object
@@ -809,15 +809,15 @@ struct Object
 };
 
 
-Object* hkpLinConstraintAtom_ctor_void(Object* apArg1)
+Object* hkpLinConstraintAtom_ctor_hkpWheelConstraintData(Object* apArg1)
 {
     apArg1->m0 = 7;
     return apArg1;
 }
-}   // namespace ns_hkpLinConstraintAtom_ctor_void
+}   // namespace ns_hkpLinConstraintAtom_ctor_hkpWheelConstraintData
 
 // @f4 0x14192e640
-namespace ns_hkpLinLimitConstraintAtom_ctor_void {
+namespace ns_hkpLinLimitConstraintAtom_ctor_hkpWheelConstraintData {
 struct Object;
 
 struct Object
@@ -826,12 +826,12 @@ struct Object
 };
 
 
-Object* hkpLinLimitConstraintAtom_ctor_void(Object* apArg1)
+Object* hkpLinLimitConstraintAtom_ctor_hkpWheelConstraintData(Object* apArg1)
 {
     apArg1->m0 = 9;
     return apArg1;
 }
-}   // namespace ns_hkpLinLimitConstraintAtom_ctor_void
+}   // namespace ns_hkpLinLimitConstraintAtom_ctor_hkpWheelConstraintData
 
 // @f4 0x14192e650
 namespace ns_hkpLinSoftConstraintAtom_ctor {

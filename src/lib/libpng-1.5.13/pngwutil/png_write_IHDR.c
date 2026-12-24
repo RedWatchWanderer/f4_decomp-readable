@@ -203,8 +203,8 @@ PNG_EXPORT(17, void, png_write_chunk_end, (png_structp png_ptr));
 #define PNG_ALL_FILTERS (PNG_FILTER_NONE | PNG_FILTER_SUB | PNG_FILTER_UP | PNG_FILTER_AVG | PNG_FILTER_PAETH)
 #define PNG_FILTER_VALUE_LAST  5
 
-// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error_2: the shared symbol map does not name it
-PNG_EXPORTA(102, void, png_error_2,
+// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error: the shared symbol map does not name it
+PNG_EXPORTA(102, void, png_error,
     (png_structp png_ptr, png_const_charp error_message),
     PNG_NORETURN);
 
@@ -700,11 +700,11 @@ struct png_struct_def
 
 PNG_EXTERN PNG_FUNCTION(voidpf,png_zalloc,PNGARG((voidpf png_ptr, uInt items,
    uInt size)),PNG_ALLOCATED);
-// png_zfree (src: libpng 1.5.13 pngpriv.h), declared and used through its placeholder png_zfree_2: the shared symbol map calls this address gmtime
-PNG_EXTERN void png_zfree_2 PNGARG((voidpf png_ptr, voidpf ptr));
+// png_zfree (src: libpng 1.5.13 pngpriv.h), declared and used through its placeholder png_zfree: the shared symbol map calls this address gmtime
+PNG_EXTERN void png_zfree PNGARG((voidpf png_ptr, voidpf ptr));
 
-// png_write_data (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_write_data_2: the shared symbol map does not name it
-PNG_EXTERN void png_write_data_2 PNGARG((png_structp png_ptr,
+// png_write_data (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_write_data: the shared symbol map does not name it
+PNG_EXTERN void png_write_data PNGARG((png_structp png_ptr,
     png_const_bytep data, png_size_t length));
 
 PNG_EXTERN void png_calculate_crc PNGARG((png_structp png_ptr,
@@ -749,7 +749,7 @@ png_write_chunk_data(png_structp png_ptr, png_const_bytep data,
 
    if (data != NULL && length > 0)
    {
-      png_write_data_2(png_ptr, data, length);
+      png_write_data(png_ptr, data, length);
 
       /* Update the CRC after writing the data,
        * in case that the user I/O routine alters it.
@@ -777,7 +777,7 @@ png_write_chunk_end(png_structp png_ptr)
    /* Write the crc in a single operation */
    png_save_uint_32(buf, png_ptr->crc);
 
-   png_write_data_2(png_ptr, buf, (png_size_t)4);
+   png_write_data(png_ptr, buf, (png_size_t)4);
 }
 
 // src: libpng 1.5.13 pngwutil.c
@@ -799,20 +799,20 @@ png_write_complete_chunk(png_structp png_ptr, png_uint_32 chunk_name,
 
    /* On 64 bit architectures 'length' may not fit in a png_uint_32. */
    if (length > PNG_UINT_32_MAX)
-      png_error_2(png_ptr, "length exceeds PNG maxima");
+      png_error(png_ptr, "length exceeds PNG maxima");
 
    png_write_chunk_header(png_ptr, chunk_name, (png_uint_32)length);
    png_write_chunk_data(png_ptr, data, length);
    png_write_chunk_end(png_ptr);
 }
 
-// png_write_IHDR (src: libpng 1.5.13 pngwutil.c): the shared symbol map does not name this function, so it is written under its placeholder png_write_IHDR_2
+// png_write_IHDR (src: libpng 1.5.13 pngwutil.c): the shared symbol map does not name this function, so it is written under its placeholder png_write_IHDR
 /* Write the IHDR chunk, and update the png_struct with the necessary
  * information.  Note that the rest of this code depends upon this
  * information being correct.
  */
 void /* PRIVATE */
-png_write_IHDR_2(png_structp png_ptr, png_uint_32 width, png_uint_32 height,
+png_write_IHDR(png_structp png_ptr, png_uint_32 width, png_uint_32 height,
     int bit_depth, int color_type, int compression_type, int filter_type,
     int interlace_type)
 {
@@ -836,7 +836,7 @@ png_write_IHDR_2(png_structp png_ptr, png_uint_32 width, png_uint_32 height,
                png_ptr->channels = 1; break;
 
             default:
-               png_error_2(png_ptr,
+               png_error(png_ptr,
                    "Invalid bit depth for grayscale image");
          }
          break;
@@ -847,7 +847,7 @@ png_write_IHDR_2(png_structp png_ptr, png_uint_32 width, png_uint_32 height,
 #else
          if (bit_depth != 8)
 #endif
-            png_error_2(png_ptr, "Invalid bit depth for RGB image");
+            png_error(png_ptr, "Invalid bit depth for RGB image");
 
          png_ptr->channels = 3;
          break;
@@ -863,13 +863,13 @@ png_write_IHDR_2(png_structp png_ptr, png_uint_32 width, png_uint_32 height,
                break;
 
             default:
-               png_error_2(png_ptr, "Invalid bit depth for paletted image");
+               png_error(png_ptr, "Invalid bit depth for paletted image");
          }
          break;
 
       case PNG_COLOR_TYPE_GRAY_ALPHA:
          if (bit_depth != 8 && bit_depth != 16)
-            png_error_2(png_ptr, "Invalid bit depth for grayscale+alpha image");
+            png_error(png_ptr, "Invalid bit depth for grayscale+alpha image");
 
          png_ptr->channels = 2;
          break;
@@ -880,13 +880,13 @@ png_write_IHDR_2(png_structp png_ptr, png_uint_32 width, png_uint_32 height,
 #else
          if (bit_depth != 8)
 #endif
-            png_error_2(png_ptr, "Invalid bit depth for RGBA image");
+            png_error(png_ptr, "Invalid bit depth for RGBA image");
 
          png_ptr->channels = 4;
          break;
 
       default:
-         png_error_2(png_ptr, "Invalid image color type specified");
+         png_error(png_ptr, "Invalid image color type specified");
    }
 
    if (compression_type != PNG_COMPRESSION_TYPE_BASE)
@@ -961,7 +961,7 @@ png_write_IHDR_2(png_structp png_ptr, png_uint_32 width, png_uint_32 height,
 
    /* Initialize zlib with PNG info */
    png_ptr->zstream.zalloc = png_zalloc;
-   png_ptr->zstream.zfree = png_zfree_2;
+   png_ptr->zstream.zfree = png_zfree;
    png_ptr->zstream.opaque = (voidpf)png_ptr;
 
    if (!(png_ptr->do_filter))

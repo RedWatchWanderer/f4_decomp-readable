@@ -206,8 +206,8 @@ extern void (*hkaLosslessCompressedAnimationTypeInfo_m_finishLoadedObjectFunctio
 extern void (*hkaLosslessCompressedAnimationTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkaLosslessCompressedAnimationTypeInfo_m_vtable;
 extern unsigned __int64 hkaLosslessCompressedAnimationTypeInfo_m_size;
-extern char string_2284[];
-extern char string_2285[];
+extern char str_hkaLosslessCompressedAnimation[];
+extern char str_hkaLosslessCompressedAnimation_2[];
 void* getVtablehkaLosslessCompressedAnimation();
 void finishLoadedObjecthkaLosslessCompressedAnimation();
 void cleanupLoadedObjecthkaLosslessCompressedAnimation();
@@ -215,8 +215,8 @@ void cleanupLoadedObjecthkaLosslessCompressedAnimation();
 void init_hkaLosslessCompressedAnimationTypeInfo()
 {
 	void* pResult = getVtablehkaLosslessCompressedAnimation();
-	hkaLosslessCompressedAnimationTypeInfo = string_2284;
-	hkaLosslessCompressedAnimationTypeInfo_m_scopedName = string_2285;
+	hkaLosslessCompressedAnimationTypeInfo = str_hkaLosslessCompressedAnimation;
+	hkaLosslessCompressedAnimationTypeInfo_m_scopedName = str_hkaLosslessCompressedAnimation_2;
 	hkaLosslessCompressedAnimationTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkaLosslessCompressedAnimation;
 	hkaLosslessCompressedAnimationTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkaLosslessCompressedAnimation;
 	hkaLosslessCompressedAnimationTypeInfo_m_vtable = pResult;

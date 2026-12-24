@@ -2,12 +2,12 @@
 #include "f4_common.h"
 
 // @f4 0x14077d800
-namespace ns_AStarSearch_GetOrCreateAStarNode_TeleportDoorSearch {
-unsigned char BSTBTreePolicy_GetAtImpl_u_int64_AStarNode_ParentSpaceNode_TeleportLink(__int64, __int64, __int64);
-__int64 BSTObjectArena_Reserve_TeleportDoorSearch(__int64);
-void BSTBTreePolicy_SetAtImpl_u_int64_AStarNode_ParentSpaceNode_TeleportLink(__int64, __int64, __int64);
+namespace ns_AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstructNodeHelper {
+unsigned char BSTBTreePolicy_GetAtImpl_ParentSpaceNode(__int64, __int64, __int64);
+__int64 BSTObjectArena_Reserve_ParentSpaceNode(__int64);
+void BSTBTreePolicy_SetAtImpl_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch_2(__int64, __int64, __int64);
 
-int AStarSearch_GetOrCreateAStarNode_TeleportDoorSearch(__int64 value, __int64 value2, float x, __int64 obj, __int64 obj2)
+int AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstructNodeHelper(__int64 value, __int64 value2, float x, __int64 obj, __int64 obj2)
 {
     __int64 value3;
     __int64 ptr;
@@ -21,7 +21,7 @@ int AStarSearch_GetOrCreateAStarNode_TeleportDoorSearch(__int64 value, __int64 v
     __int64 ptr6;
     __int64 value6;
     value3 = value + 80;
-    if (BSTBTreePolicy_GetAtImpl_u_int64_AStarNode_ParentSpaceNode_TeleportLink(value3, (__int64)&value2, obj2) != 0) {
+    if (BSTBTreePolicy_GetAtImpl_ParentSpaceNode(value3, (__int64)&value2, obj2) != 0) {
         ptr = *(__int64*)obj2;
         if (!(x < *(float*)ptr)) {
             result = 2;
@@ -43,7 +43,7 @@ int AStarSearch_GetOrCreateAStarNode_TeleportDoorSearch(__int64 value, __int64 v
     }
     value4 = *(__int64*)obj;
     ptr4 = *(__int64*)((char*)obj + 8);
-    ptr5 = BSTObjectArena_Reserve_TeleportDoorSearch(value4);
+    ptr5 = BSTObjectArena_Reserve_ParentSpaceNode(value4);
     if (ptr5 != 0) {
         *(__int64*)ptr5 = 0;
         *(__int64*)((char*)ptr5 + 8) = *(__int64*)ptr4;
@@ -62,34 +62,34 @@ int AStarSearch_GetOrCreateAStarNode_TeleportDoorSearch(__int64 value, __int64 v
     ptr6 = *(__int64*)obj2;
     value6 = value3;
     *(float*)ptr6 = x;
-    BSTBTreePolicy_SetAtImpl_u_int64_AStarNode_ParentSpaceNode_TeleportLink(value6, (__int64)&value2, obj2);
+    BSTBTreePolicy_SetAtImpl_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch_2(value6, (__int64)&value2, obj2);
     result = 0;
     done:
     return result;
 }
-}   // namespace ns_AStarSearch_GetOrCreateAStarNode_TeleportDoorSearch
+}   // namespace ns_AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstructNodeHelper
 
 // @f4 0x14077f100
 namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_BuildPathStep {
-struct _14077f100_Node {
+struct Node {
     float f00;
     float f04;
     uint8_t pad08[0x38];
-    _14077f100_Node* parent;
-    _14077f100_Node** prev;
-    _14077f100_Node* next;
+    Node* parent;
+    Node** prev;
+    Node* next;
 };
 
-struct _14077f100_SmallArray {
+struct SmallArray {
     uint32_t capacityFlags;
     uint32_t pad04;
     union {
-        _14077f100_Node** heapData;
-        _14077f100_Node* inlineData;
+        Node** heapData;
+        Node* inlineData;
     };
     uint32_t size;
 
-    _14077f100_Node** Data() {
+    Node** Data() {
         return (capacityFlags & 0x80000000u) ? &inlineData : heapData;
     }
     void Clear() {
@@ -99,27 +99,27 @@ struct _14077f100_SmallArray {
     }
 };
 
-struct _14077f100_SearchCtx {
+struct SearchCtx {
     virtual void V0() = 0;
-    virtual void GetNeighbors(_14077f100_Node* n, _14077f100_SmallArray* out) = 0;
-    virtual bool IsGoal(_14077f100_Node* n) = 0;
+    virtual void GetNeighbors(Node* n, SmallArray* out) = 0;
+    virtual bool IsGoal(Node* n) = 0;
 
     uint8_t pad08[0x60];
     uint8_t bucketState68[8];
-    _14077f100_Node* buckets[20];
-    _14077f100_Node* bestNode;
-    _14077f100_Node* curNode;
+    Node* buckets[20];
+    Node* bestNode;
+    Node* curNode;
     uint8_t pad120[0x18];
-    _14077f100_SmallArray arr;
+    SmallArray arr;
 
     bool AdvanceSearch();
 };
 
-extern "C" void AStarQueue_ParentSpaceNode_TeleportLink_AddNode(void* ctx, _14077f100_Node* n);
+extern "C" void AStarQueue_ParentSpaceNode_TeleportLink_AddNode(void* ctx, Node* n);
 
 // Advances one search step over neighbors and selects the next open node.
 // src: reasoned name
-bool _14077f100_SearchCtx::AdvanceSearch() {
+bool SearchCtx::AdvanceSearch() {
     if (IsGoal(curNode)) {
         bestNode = curNode;
         curNode = 0;
@@ -128,7 +128,7 @@ bool _14077f100_SearchCtx::AdvanceSearch() {
     arr.Clear();
     GetNeighbors(curNode, &arr);
     for (uint32_t i = 0; i < arr.size; ++i) {
-        _14077f100_Node* n = arr.Data()[i];
+        Node* n = arr.Data()[i];
         float f0 = n->f00;
         float f1 = n->f04;
         if (n->prev) {
@@ -139,7 +139,7 @@ bool _14077f100_SearchCtx::AdvanceSearch() {
         }
         n->prev = 0;
         n->next = 0;
-        _14077f100_Node* cur = curNode;
+        Node* cur = curNode;
         if (cur->f00 > f0) {
             n->f00 = cur->f00;
         }
@@ -154,9 +154,9 @@ bool _14077f100_SearchCtx::AdvanceSearch() {
             bestNode = n;
         }
     }
-    _14077f100_Node* next = 0;
+    Node* next = 0;
     uint32_t i = 0;
-    _14077f100_Node** b = buckets;
+    Node** b = buckets;
     for (; i < 20; ++i, ++b) {
         if (*b) {
             next = *b;

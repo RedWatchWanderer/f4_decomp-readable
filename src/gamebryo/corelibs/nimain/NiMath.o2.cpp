@@ -12,8 +12,8 @@ extern const float NI_TWO_PI_NiMath;
 
 // src: reasoned name, number of samples in one full turn.
 enum { SinTableSize = 512 };
-extern float s_fSinTableA_2[SinTableSize];
-extern float s_fCosTableA_2[SinTableSize];
+extern float s_fSinTableA[SinTableSize];
+extern float s_fCosTableA[SinTableSize];
 
 // src: PC_PDB_2019 0x141ba88a0
 void CreateSinTable()
@@ -23,8 +23,8 @@ void CreateSinTable()
 
     for (unsigned int sample = 0; sample < SinTableSize; ++sample)
     {
-        s_fSinTableA_2[sample] = sinf(angle);
-        s_fCosTableA_2[sample] = cosf(angle);
+        s_fSinTableA[sample] = sinf(angle);
+        s_fCosTableA[sample] = cosf(angle);
         angle += angleStep;
     }
 }

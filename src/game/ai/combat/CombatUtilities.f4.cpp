@@ -1,7 +1,12 @@
 // Functions of game/ai/combat/CombatUtilities in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
+#include "havok_base.h"
+#include "BSFixedString.h"
+#include "NiRefObject.h"
+#include <xmmintrin.h>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "Setting.h"
@@ -177,8 +182,345 @@ float CombatUtilities::CalculateProjectileSpeed(Actor *apActor, BGSProjectile *a
 }
 }   // namespace ns_CombatUtilities_CalculateProjectileSpeed
 
+// @f4 0x1410b1af0
+namespace ns_CombatUtilities_CalculateExactLOS {
+class NiPoint3;
+class NiAVObject;
+class TESFile;
+
+class CFilter
+{
+public:
+    CFilter() : uiFilter(0) {}
+
+    unsigned int uiFilter;
+};
+
+class hknpWorld : public hkReferencedObject
+{
+};
+
+class hknpBSWorld : public hknpWorld
+{
+};
+
+struct hkcdRay
+{
+    hkVector4f m_origin;
+    hkVector4f m_direction;
+    hkVector4f m_invDirection;
+};
+
+// The symbols name both handle types. Their invalid values follow the query defaults.
+struct hknpMaterialId : hkHandle<hkUint16, 0xffff, struct hknpMaterialIdBaseDiscriminant>  // base tag inferred
+{
+    hknpMaterialId() {}
+    explicit hknpMaterialId(int value) : hkHandle(value) {}
+};
+
+struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, struct hknpBodyIdBaseDiscriminant>
+{
+    hknpBodyId() {}
+    explicit hknpBodyId(int value) : hkHandle(value) {}
+};
+
+struct hknpRayCastQuery
+{
+    hknpRayCastQuery()
+    {
+        materialId = hknpMaterialId(hknpMaterialId::InvalidValue);
+        uiFilterInfo = 0;
+        uiUnknown10 = 0;
+        pUnknown00 = 0;
+        ucUnknown18 = 0;
+        uiUnknown50 = 0;
+    }
+
+    void* pUnknown00;            // meaning unknown
+    hknpMaterialId materialId;       // name is a guess from the invalid value
+    hkUint32 uiFilterInfo;       // set from the CFilter argument
+    hkUint64 uiUnknown10;        // meaning unknown
+    hkUint8 ucUnknown18;         // meaning unknown
+    hkcdRay m_ray;
+    hkUint32 uiUnknown50;        // meaning unknown
+};
+
+struct hknpCollisionQueryType
+{
+    enum Enum { Unknown0 = 0 };  // meaning unknown
+};
+
+struct hknpCollisionResult
+{
+    struct BodyInfo
+    {
+        void reset()  // name is a guess
+        {
+            bodyId = hknpBodyId(hknpBodyId::InvalidValue);
+            uiUnknown08 = 0xffffffff;
+            materialId = hknpMaterialId(hknpMaterialId::InvalidValue);
+            uiUnknown0C = 0;
+            uiUnknown10 = 0;
+        }
+
+        hknpBodyId bodyId;       // field name inferred
+        hknpMaterialId materialId;   // name is a guess
+        hkUint32 uiUnknown08;    // meaning unknown
+        hkUint32 uiUnknown0C;    // meaning unknown
+        hkUint64 uiUnknown10;    // meaning unknown
+    };
+
+    hknpCollisionResult() { clear(); }
+
+    void clear()
+    {
+        m_queryType = hknpCollisionQueryType::Unknown0;
+        m_position.setZero();
+        m_normal.setZero();
+        m_fraction = 3.40282e+38f;
+        m_queryBodyInfo.reset();
+        m_hitBodyInfo.reset();
+        m_hitResult = 0;
+    }
+
+    hkVector4f m_position;
+    hkVector4f m_normal;
+    hkPadSpu<float> m_fraction;
+    BodyInfo m_queryBodyInfo;
+    BodyInfo m_hitBodyInfo;
+    hknpCollisionQueryType::Enum m_queryType;
+    hkPadSpu<hkUint32> m_hitResult;
+};
+
+struct hknpRayCastQueryResult : public hknpCollisionResult
+{
+};
+
+class hknpCollisionQueryCollector : public hkBaseObject
+{
+public:
+    hkUint32 uiHints;  // name inferred
+    hkSimdReal earlyOutHitFraction;  // name inferred
+};
+
+class hknpClosestHitCollector : public hknpCollisionQueryCollector
+{
+public:
+    hknpCollisionResult hit;  // name inferred
+    bool hasHitFlag;  // name inferred
+};
+
+class SpecificItemCollector : public hknpClosestHitCollector
+{
+public:
+    SpecificItemCollector(CFilter&);
+
+    CFilter filter;  // name inferred
+    hkUint32 uiUnknown94;  // meaning unknown
+};
+
+class bhkPickData
+{
+public:
+    enum COLLECTOR_TYPE
+    {
+        COLLECTOR_CLOSEST = 1, COLLECTOR_UNKNOWN3 = 3  // meaning unknown
+    };
+
+    bhkPickData() : CustomCollideLayers(0), pnpCollector(0), eCollectorType(COLLECTOR_UNKNOWN3),
+        IncrementPickTime(true), AllowFailedPicks(true), bPickFailed(false) {}
+
+    void SetStartEnd(const NiPoint3&, const NiPoint3&);
+
+    hknpRayCastQuery npCastQuery;
+    hknpRayCastQueryResult npResult;
+    hkRefPtr<const hknpBSWorld> spCastWorld;
+    unsigned __int64 CustomCollideLayers;
+    hknpCollisionQueryCollector* pnpCollector;
+    COLLECTOR_TYPE eCollectorType;
+    bool IncrementPickTime;
+    bool AllowFailedPicks;
+    bool bPickFailed;
+};
+
+struct TESFileContainer { TESFile** pFiles; };  // member name inferred
+
+class TESForm
+{
+public:
+    virtual ~TESForm();
+
+    TESFileContainer SourceFiles;     // +08
+    unsigned int iFormFlags;          // +10
+    unsigned int iFormID;             // +14
+    unsigned short sInGameFormFlags;  // +18
+    unsigned char cFormType;          // +1A
+};
+
+class TESObjectREFR : public TESForm
+{
+public:
+    static TESObjectREFR* FindReferenceFor3D(NiAVObject*);
+};
+
+class Actor : public TESObjectREFR
+{
+public:
+    CFilter GetCollisionFilter() const;
+};
+
+class TES
+{
+public:
+    NiAVObject* Pick(bhkPickData&);
+};
+
+// The TES singleton pointer (a data global with no name in the shared map).
+extern TES* tes_2;
+
+class CombatUtilities
+{
+public:
+    static bool CalculateExactLOS(Actor*, TESObjectREFR*, const NiPoint3&, const NiPoint3&, int);
+};
+
+// src: PC_PDB_2019 0x1410b1af0
+bool CombatUtilities::CalculateExactLOS(Actor* apAttacker, TESObjectREFR* apTarget,
+    const NiPoint3& arAttackerLOSLocation, const NiPoint3& arTargetLOSLocation, int aiCollisionLayer)
+{
+    bool clear = false;  // Q14: holds the outcome across the pick, kept for the bytes (the PDB lists no such local)
+    if (aiCollisionLayer == -1)
+        aiCollisionLayer = 41;
+    Actor* targetActor = apTarget ? (apTarget->cFormType == 65 ? static_cast<Actor*>(apTarget) : 0) : 0;  // Q14: the target as an actor, kept for the bytes
+    CFilter icolFilter = apAttacker ? apAttacker->GetCollisionFilter() :
+        (targetActor ? targetActor->GetCollisionFilter() : CFilter());
+    SpecificItemCollector collector(icolFilter);
+    bhkPickData pickData;
+    pickData.pnpCollector = &collector;
+    pickData.eCollectorType = bhkPickData::COLLECTOR_CLOSEST;
+    icolFilter.uiFilter = (icolFilter.uiFilter & ~127u) | (aiCollisionLayer & 127);
+    pickData.npCastQuery.uiFilterInfo = icolFilter.uiFilter;
+    pickData.SetStartEnd(arAttackerLOSLocation, arTargetLOSLocation);
+    NiAVObject* hit = tes_2->Pick(pickData);
+    if (!hit) {
+        clear = true;
+    } else {
+        TESObjectREFR* reference = TESObjectREFR::FindReferenceFor3D(hit);
+        if (apTarget && reference == apTarget)
+            clear = true;
+    }
+    return clear;
+}
+
+
+}   // namespace ns_CombatUtilities_CalculateExactLOS
+
+// @f4 0x1410b1da0
+namespace ns_CombatUtilities_IsActorUsingUnarmed {
+class TESForm
+{
+public:
+    virtual ~TESForm();
+};
+
+class TBO_InstanceData
+{
+public:
+    virtual ~TBO_InstanceData();
+
+    long iRefCount;
+};
+
+struct BSTSmartPointerIntrusiveRefCount
+{
+    template <class T>
+    static void Release(T* apObject)
+    {
+        if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0)
+            delete apObject;
+    }
+};
+
+template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer
+{
+public:
+    ~BSTSmartPointer() { RefManager::Release(pObject); }
+
+    T* pObject;
+};
+
+// An object form and its instance data.
+class BGSObjectInstance
+{
+public:
+    TESForm* pObject;
+    BSTSmartPointer<TBO_InstanceData> spInstanceData;
+};
+
+template <class T>
+class BGSObjectInstanceT : public BGSObjectInstance
+{
+};
+
+class BGSEquipSlot;
+
+class BaseFormComponent
+{
+public:
+    virtual ~BaseFormComponent();
+    virtual void VirtualSlot001();
+    virtual void VirtualSlot002();
+    virtual void VirtualSlot003();
+    virtual void VirtualSlot004();
+    virtual void VirtualSlot005();
+    virtual void CopyComponent(BaseFormComponent* apComponent);
+};
+
+class BGSEquipType : public BaseFormComponent
+{
+public:
+    // slot 7 (the name of the static GetEquipSlot that takes a BGSObjectInstance)
+    virtual BGSEquipSlot* GetEquipSlot(const TBO_InstanceData* apInstanceData) const;
+};
+
+class TESObjectWEAP : public TESForm
+{
+public:
+    // The BGSEquipType component (+0xf0).
+    BGSEquipType* QEquipType() { return reinterpret_cast<BGSEquipType*>(reinterpret_cast<char*>(this) + 0xf0); }
+};
+
+class AIProcess
+{
+public:
+    BGSObjectInstance GetEquippedItem(const BGSEquipSlot* apSlot) const;
+};
+
+class Actor
+{
+public:
+    BGSObjectInstanceT<TESObjectWEAP> GetUnarmedWeapon() const;
+    AIProcess* QCurrentProcess() const { return *reinterpret_cast<AIProcess* const*>(reinterpret_cast<const char*>(this) + 0x300); }
+};
+
+class CombatUtilities
+{
+public:
+    static bool IsActorUsingUnarmed(Actor* apActor);
+};
+
+// src: PC_PDB_2019 0x1410b1da0
+bool CombatUtilities::IsActorUsingUnarmed(Actor* apActor)
+{
+    BGSObjectInstanceT<TESObjectWEAP> kUnarmed = apActor->GetUnarmedWeapon();
+    BGSEquipSlot* pSlot = static_cast<TESObjectWEAP*>(kUnarmed.pObject)->QEquipType()->GetEquipSlot(kUnarmed.spInstanceData.pObject);
+    return pSlot && apActor->QCurrentProcess() && apActor->QCurrentProcess()->GetEquippedItem(pSlot).pObject == 0;
+}
+}   // namespace ns_CombatUtilities_IsActorUsingUnarmed
+
 // @f4 0x1410b3290
-namespace ns_CombatUtilities_CheckNavmeshLocation_CombatUtilities_2 {
+namespace ns_CombatUtilities_CheckNavmeshLocation_2 {
 // src: PC_PDB_2019 0x1410b3290
 class BSPathingLocation {
 public:
@@ -201,10 +543,10 @@ bool CombatUtilities::CheckNavmeshLocation(const BSPathingLocation& arLocation, 
     BSPathingLocation location(arLocation);
     return CheckNavmeshLocation(location, afRadius, aucTraversalFlags);
 }
-}   // namespace ns_CombatUtilities_CheckNavmeshLocation_CombatUtilities_2
+}   // namespace ns_CombatUtilities_CheckNavmeshLocation_2
 
 // @f4 0x1410b4720
-namespace ns_CombatUtilities_CheckNavmeshLineOfSight_BSPathingLocation_NiPoint3 {
+namespace ns_CombatUtilities_CheckNavmeshLineOfSight {
 class BSNavmeshInfo;
 
 class BSPathingLocation
@@ -262,7 +604,7 @@ bool CombatUtilities::CheckNavmeshLineOfSight(BSPathingLocation& arStartLocation
     }
     return result;
 }
-}   // namespace ns_CombatUtilities_CheckNavmeshLineOfSight_BSPathingLocation_NiPoint3
+}   // namespace ns_CombatUtilities_CheckNavmeshLineOfSight
 
 // @f4 0x1410b7f70
 namespace ns_CombatUtilities_CalculateItemDPS {
@@ -449,8 +791,416 @@ float CombatUtilities::CalculateItemDPS(Actor *apAttacker,
 }
 }   // namespace ns_CombatUtilities_CalculateItemDPS
 
+// @f4 0x1410b8e40
+#pragma push_macro("g_vectorfConstants")
+namespace ns_CalculateLOSInternal {
+#define g_vectorfConstants g_vectorfConstants_2
+
+class NiPoint3 {
+public:
+  float x, y, z;
+  NiPoint3() {}
+  NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
+  NiPoint3 operator-(const NiPoint3 &p) const {
+    return NiPoint3(x - p.x, y - p.y, z - p.z);
+  }
+  NiPoint3 operator+(const NiPoint3 &p) const {
+    return NiPoint3(x + p.x, y + p.y, z + p.z);
+  }
+  NiPoint3 operator*(float f) const { return NiPoint3(x * f, y * f, z * f); }
+  NiPoint3 &operator=(const NiPoint3 &p) {
+    x = p.x;
+    y = p.y;
+    z = p.z;
+    return *this;
+  }
+};
+struct hkcdRay {
+  hkVector4f m_origin, m_direction, m_invDirection;
+};
+class hknpBodyId {
+public:
+  unsigned m_serialAndIndex;
+  hknpBodyId() : m_serialAndIndex(0x7fffffffu) {}
+};
+typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdDiscriminant>
+    hknpMaterialId;
+class hknpCollisionFilter;
+struct hknpQueryFilterData {
+  hknpMaterialId m_materialId;
+  hkPadSpu<unsigned> m_collisionFilterInfo;
+  hkPadSpu<hkUlong> m_userData;
+  hknpQueryFilterData()
+      : m_materialId(hknpMaterialId::invalid()), m_collisionFilterInfo(0),
+        m_userData(0) {}
+};
+struct hknpCollisionQuery {
+  hkPadSpu<hknpCollisionFilter *> m_filter;
+  hknpQueryFilterData m_filterData;
+  hkUint8 m_levelOfDetail;
+  hknpCollisionQuery() {
+    m_filter = 0;
+    m_levelOfDetail = 0;
+  }
+};
+struct hknpCollisionResult {
+  struct BodyInfo {
+    hknpBodyId m_bodyId;
+    hknpMaterialId m_shapeMaterialId;
+    hkPadSpu<unsigned> m_shapeKey;
+    hkPadSpu<unsigned> m_shapeCollisionFilterInfo;
+    hkPadSpu<unsigned __int64> m_shapeUserData;
+    void reset() {
+      m_bodyId = hknpBodyId();
+      m_shapeKey = ~0u;
+      m_shapeMaterialId = hknpMaterialId::invalid();
+      m_shapeCollisionFilterInfo = 0;
+      m_shapeUserData = 0;
+    }
+  };
+  hkVector4f m_position;
+  hkVector4f m_normal;
+  hkPadSpu<float> m_fraction;
+  BodyInfo m_queryBodyInfo;
+  BodyInfo m_hitBodyInfo;
+  unsigned m_queryType;
+  hkPadSpu<unsigned> m_hitResult;
+  hknpCollisionResult() { reset(); }
+  void reset() {
+    m_queryType = 0;
+    m_hitResult = 0;
+    m_position.setZero();
+    m_normal.setZero();
+    m_fraction = 3.40282e38f;
+    m_queryBodyInfo.reset();
+    m_hitBodyInfo.reset();
+  }
+};
+
+struct hknpRayCastQueryResult : hknpCollisionResult {};
+struct hknpRayCastQuery : hknpCollisionQuery {
+  hkcdRay m_ray;
+  unsigned m_flags;
+  hknpRayCastQuery() : m_flags(0) {}
+};
+class bhkWorld;
+class hknpBSWorld : public hkReferencedObject {};
+extern const void *hknpClosestHitCollector_vftable[], *hkBaseObject_vftable[];
+struct hknpCollisionQueryCollector {
+  const void **vftable;
+  int m_hints;
+  hkSimdFloat32 m_earlyOutThreshold;
+  hknpCollisionQueryCollector(const void **table)
+      : vftable(table), m_hints(0),
+        m_earlyOutThreshold(hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>()) {}
+};
+struct hknpClosestHitCollector : hknpCollisionQueryCollector {
+  hknpCollisionResult m_hit;
+  hkBool m_hasHit;
+  hknpClosestHitCollector()
+      : hknpCollisionQueryCollector(hknpClosestHitCollector_vftable), m_hasHit(false) {}
+  ~hknpClosestHitCollector() { vftable = hkBaseObject_vftable; }
+};
+class bhkPickData {
+public:
+  hknpRayCastQuery npCastQuery;
+  hknpRayCastQueryResult npResult;
+  hkRefPtr<const hknpBSWorld> spCastWorld;
+  unsigned __int64 CustomCollideLayers;
+  hknpCollisionQueryCollector *pnpCollector;
+  unsigned eCollectorType;
+  bool IncrementPickTime, AllowFailedPicks, bPickFailed;
+  bhkPickData()
+      : CustomCollideLayers(0), pnpCollector(0), eCollectorType(3),
+        IncrementPickTime(true), AllowFailedPicks(true), bPickFailed(false) {}
+  void SetStartEnd(const NiPoint3 &, const NiPoint3 &);
+  float GetHitFraction() const;
+};
+class Actor {
+public:
+  unsigned GetCurrentCollisionGroup() const;
+};
+class NiAVObject;
+class TESObjectREFR {
+public:
+  static TESObjectREFR *FindReferenceFor3D(NiAVObject *);
+};
+class TES {
+public:
+  NiAVObject *Pick(bhkPickData &);
+};
+struct CollisionGroups {
+  char filterState[0x1c];
+  unsigned nextGroup;
+  unsigned Acquire() {
+    nextGroup = (nextGroup + 1) & 0xffff;
+    if (!nextGroup)
+      nextGroup = 10;
+    return nextGroup;
+  }
+};
+extern CollisionGroups *BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
+extern TES *tes_2;
+// src: PC_PDB_2019 0x1410b8e40
+bool CalculateLOSInternal(Actor *apActor, const NiPoint3 &arStartLocation,
+                          const NiPoint3 &arEndLocation,
+                          unsigned __int64 auiLayerFlags,
+                          NiPoint3 *apHitLocation, TESObjectREFR **apRefHit,
+                          float *apDistanceFraction) {
+  bhkPickData pickData;
+  hknpClosestHitCollector collector;
+  pickData.pnpCollector = &collector;
+  pickData.eCollectorType = 1;
+  unsigned group =
+      apActor ? apActor->GetCurrentCollisionGroup() : BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->Acquire();
+  pickData.npCastQuery.m_filterData.m_collisionFilterInfo = group << 16;
+  pickData.SetStartEnd(arStartLocation, arEndLocation);
+  pickData.CustomCollideLayers = auiLayerFlags;
+  NiAVObject *hit = tes_2->Pick(pickData);
+  if (hit) {
+    if (apRefHit)
+      *apRefHit = TESObjectREFR::FindReferenceFor3D(hit);
+    if (apHitLocation) {
+      NiPoint3 d = arEndLocation - arStartLocation;
+      *apHitLocation = arStartLocation + (d * pickData.GetHitFraction());
+    }
+    if (apDistanceFraction)
+      *apDistanceFraction = pickData.GetHitFraction();
+  }
+  return !hit;
+}
+}   // namespace ns_CalculateLOSInternal
+#pragma pop_macro("g_vectorfConstants")
+
+// @f4 0x1410b9200
+namespace ns_CalculateAnticipatedPathLocation {
+// src: PDB 1.10.155 (the function's name and parameter names; class, member, method and parameter names, layouts)
+
+
+// Private stand-ins until include/ has the types.
+
+// src: PDB 1.10.155 (members, the copy constructor and assignment it declares, operator+=)
+class NiPoint3
+{
+public:
+    NiPoint3() {}
+    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
+
+    NiPoint3& operator=(const NiPoint3& arOther)
+    {
+        x = arOther.x;
+        y = arOther.y;
+        z = arOther.z;
+        return *this;
+    }
+
+    NiPoint3& operator+=(const NiPoint3& pt)
+    {
+        x += pt.x;
+        y += pt.y;
+        z += pt.z;
+        return *this;
+    }
+
+    float x;
+    float y;
+    float z;
+};
+
+// src: PDB 1.10.155 (base, constructors, the conversion to __m128, operator-); a point held in one SSE register,
+// 16-byte aligned, as its size and the game's aligned copies show
+class __declspec(align(16)) NiPoint3A : public NiPoint3
+{
+public:
+    NiPoint3A(const __m128& aRhs) { _mm_store_ps(&x, aRhs); }
+
+    operator __m128() const { return _mm_load_ps(&x); }
+
+    NiPoint3A operator-(const NiPoint3A& pt) const { return NiPoint3A(_mm_sub_ps(*this, pt)); }
+};
+
+// src: PDB 1.10.155 (DecRefCount): the low ten bits of the count word are the references, which the game's own copy
+// of DecRefCount (0x14000aa20) tests
+class BSHandleRefObject : public NiRefObject
+{
+public:
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
+            DeleteThis();
+    }
+};
+
+// src: PDB 1.10.155 (member, the constructor, the destructor, the conversion)
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+
+    operator T*() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// src: PDB 1.10.155 (member, GetPtr, operator->)
+struct BSTSmartPointerIntrusiveRefCount;
+
+template <class T, class RefCountPolicy>
+class BSTSmartPointer
+{
+public:
+    T* GetPtr() const { return pPtr; }
+    T* operator->() const { return pPtr; }
+
+private:
+    T* pPtr;
+};
+
+// src: PDB 1.10.155 (the virtual destructor)
+struct IMovementInterface
+{
+    virtual ~IMovementInterface();
+};
+
+class BSPathingRequest;
+class BSPathingSolution;
+
+// src: PDB 1.10.155 (base, virtual slots 0-11, QClassType)
+class IMovementQueryPathFollowing : public IMovementInterface
+{
+public:
+    virtual bool QLastGoalReached() const = 0;
+    virtual bool QLastPathInterrupted() const = 0;
+    virtual float QCurrentPathParameter() const = 0;
+    virtual bool IsPathing() const = 0;
+    virtual bool IsMoving() const = 0;
+    virtual bool GetCurrentRequest(BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>&) const = 0;
+    virtual bool GetCurrentPath(BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>&) const = 0;
+    virtual bool GetCurrentGoalAndRadius(NiPoint3&, float&) const = 0;
+    virtual bool GetDistanceToCurrentGoal(float&) const = 0;
+    virtual bool HasCurrentGoalAngle() const;
+    virtual bool CalculateAnticipatedLocation(float, NiPoint3&) const;
+
+    // IMovementQueryPathFollowing::TypeString (src: PDB 1.10.155), the name the interface is registered under, which
+    // the shared map does not name: read through its placeholder
+    static const BSFixedString& QClassType();
+};
+
+extern const BSFixedString IMovementQueryPathFollowing_TypeString;
+
+inline const BSFixedString& IMovementQueryPathFollowing::QClassType()
+{
+    return IMovementQueryPathFollowing_TypeString;
+}
+
+// src: PDB 1.10.155 (virtual slots 0-4)
+class IMovementControllerRegisterInterface
+{
+public:
+    virtual ~IMovementControllerRegisterInterface();
+    virtual bool RegisterInterface(const BSFixedString&, IMovementInterface&) = 0;
+    virtual IMovementInterface* GetInterface(const BSFixedString&) = 0;
+    virtual const IMovementInterface* GetInterface(const BSFixedString&) const = 0;
+    virtual void UnregisterInterface(const BSFixedString&) = 0;
+};
+
+// src: PDB 1.10.155 (base, the overrides of slots 1-4, the GetInterface member template): an interface is looked up
+// by the name its class registers it under
+class MovementControllerAI : public IMovementControllerRegisterInterface
+{
+public:
+    virtual bool RegisterInterface(const BSFixedString&, IMovementInterface&);
+    virtual IMovementInterface* GetInterface(const BSFixedString&);
+    virtual const IMovementInterface* GetInterface(const BSFixedString&) const;
+    virtual void UnregisterInterface(const BSFixedString&);
+
+    template <class T>
+    T* GetInterface()
+    {
+        return static_cast<T*>(GetInterface(T::QClassType()));
+    }
+};
+
+// src: PDB 1.10.155 (base)
+class MovementControllerNPC : public MovementControllerAI
+{
+};
+
+// src: PDB 1.10.155 (members)
+struct OBJ_REFR
+{
+    NiPoint3A Angle;     // 00
+    NiPoint3A Location;  // 10
+    uint8_t unknown020[0x10];
+};
+
+// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
+class TESForm
+{
+public:
+    virtual ~TESForm();
+
+private:
+    uint8_t unknown008[0x18];
+};
+
+// src: PDB 1.10.155 (bases, member)
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    uint8_t unknown030[0x90];
+    OBJ_REFR data;  // C0
+};
+
+// src: PDB 1.10.155 (GetMount, IsMobile, QMovementControllerNPC)
+class Actor : public TESObjectREFR
+{
+public:
+    bool GetMount(NiPointer<Actor>&) const;
+    bool IsMobile() const;
+    const BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount>& QMovementControllerNPC() const;
+};
+
+// src: PC_PDB_2019 0x1410b91a0 (function name, parameter name); src: PDB 1.10.155 (local name)
+// The actor that moves for this one: its mount while it rides, else itself.
+static Actor* GetControllingActor(Actor* apActor)
+{
+    NiPointer<Actor> spmount;
+    return (apActor && apActor->GetMount(spmount)) ? spmount : apActor;
+}
+
+// CalculateAnticipatedPathLocation (src: PDB 1.10.155; file-static in the original, which the shared map does not
+// name). Where the actor is expected to be after afTime along the path it follows: asks the path-following interface
+// of the moving actor (its mount while it rides); a rider's location is the mount's, moved by the rider's offset from
+// the mount.
+bool CalculateAnticipatedPathLocation(Actor* apActor, float afTime, NiPoint3& arLocation)
+{
+    bool bResult = false;
+    Actor* pActor = GetControllingActor(apActor);
+    if (pActor && pActor->IsMobile() && pActor->QMovementControllerNPC().GetPtr())
+    {
+        IMovementQueryPathFollowing* pPathFollowing =
+            pActor->QMovementControllerNPC()->GetInterface<IMovementQueryPathFollowing>();
+        if (pPathFollowing && pPathFollowing->CalculateAnticipatedLocation(afTime, arLocation))
+        {
+            bResult = true;
+            if (apActor != pActor)
+                arLocation += apActor->data.Location - pActor->data.Location;
+        }
+    }
+    return bResult;
+}
+}   // namespace ns_CalculateAnticipatedPathLocation
+
 // @f4 0x1410bc5b0
-namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CombatUtilities {
+namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckNavmeshLineOfSightFilter_CombatUtilities {
 // The engine's reference-counted fixed string. The shared headers do not define it yet, so this
 // stand-in carries the size the original's temporary occupies; its contents are opaque.
 class BSFixedString;
@@ -466,21 +1216,21 @@ public:
 };
 
 // True when the name is well formed enough to look up.
-bool BSPathingLocation_ResolveNavMeshInfo_void(const BSFixedString& name);
+bool BSPathingLocation_ResolveNavMeshInfo(const BSFixedString& name);
 bool BSPathingLocation_HasNavMeshData(const BSFixedString& name);
 // Resolves the name through the table; writes the lookup record and reports success.
-bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CombatUtilities_2(const BSFixedString& name, void* table, void* result, void* context);
+bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckNavmeshLineOfSightFilter_BSFastNavmeshEdgeLocation(const BSFixedString& name, void* table, void* result, void* context);
 // Text behind a stored string handle.
 const char* BSNavmesh_QNavmeshInfo(void* data);
 // Builds the display string for one lookup record.
-BSFixedString BSPathingLocation_ctor_NiPoint3_BSNavmeshInfo_u_short(const void* source, const char* text, uint16_t index);
+BSFixedString BSPathingLocation_ctor_ushort(const void* source, const char* text, uint16_t index);
 // Assigns one fixed string to another.
 void BSPathingLocation_operator_assign(BSFixedString* dest, const BSFixedString& source);
 
-// CombatNavmeshUtilities_CheckNavmeshLineOfSight_CombatUtilities
-bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CombatUtilities(BSFixedString* name, void* table, BSFixedString* out, void* context)
+// CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckNavmeshLineOfSightFilter_CombatUtilities
+bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckNavmeshLineOfSightFilter_CombatUtilities(BSFixedString* name, void* table, BSFixedString* out, void* context)
 {
-    if (BSPathingLocation_ResolveNavMeshInfo_void(*name) && BSPathingLocation_HasNavMeshData(*name)) {
+    if (BSPathingLocation_ResolveNavMeshInfo(*name) && BSPathingLocation_HasNavMeshData(*name)) {
         struct LookupResult {
             void* data;
             uint16_t count;
@@ -489,18 +1239,18 @@ bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CombatUtilities(BSFixedStrin
             uint8_t tail[0x08];
         } result;
 
-        bool found = CombatNavmeshUtilities_CheckNavmeshLineOfSight_CombatUtilities_2(*name, table, &result, context);
+        bool found = CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckNavmeshLineOfSightFilter_BSFastNavmeshEdgeLocation(*name, table, &result, context);
         const char* text = BSNavmesh_QNavmeshInfo(result.data);
-        BSPathingLocation_operator_assign(out, BSPathingLocation_ctor_NiPoint3_BSNavmeshInfo_u_short(&result.source, text, result.count));
+        BSPathingLocation_operator_assign(out, BSPathingLocation_ctor_ushort(&result.source, text, result.count));
         return found;
     }
     BSPathingLocation_operator_assign(out, *name);
     return false;
 }
-}   // namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CombatUtilities
+}   // namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckNavmeshLineOfSightFilter_CombatUtilities
 
 // @f4 0x1410bc760
-namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CombatUtilities_3 {
+namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckPathingLineOfSightFilter_CombatUtilities {
 // The engine's reference-counted fixed string. The shared headers do not define it yet, so this
 // stand-in carries the size the original's temporary occupies; its contents are opaque.
 class BSFixedString;
@@ -516,21 +1266,21 @@ public:
 };
 
 // True when the name is well formed enough to look up.
-bool BSPathingLocation_ResolveNavMeshInfo_void(const BSFixedString& name);
+bool BSPathingLocation_ResolveNavMeshInfo(const BSFixedString& name);
 bool BSPathingLocation_HasNavMeshData(const BSFixedString& name);
 // Resolves the name through the table; writes the lookup record and reports success.
-bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CombatUtilities_4(const BSFixedString& name, void* table, void* result, void* context);
+bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckPathingLineOfSightFilter_BSFastNavmeshEdgeLocation(const BSFixedString& name, void* table, void* result, void* context);
 // Text behind a stored string handle.
 const char* BSNavmesh_QNavmeshInfo(void* data);
 // Builds the display string for one lookup record.
-BSFixedString BSPathingLocation_ctor_NiPoint3_BSNavmeshInfo_u_short(const void* source, const char* text, uint16_t index);
+BSFixedString BSPathingLocation_ctor_ushort(const void* source, const char* text, uint16_t index);
 // Assigns one fixed string to another.
 void BSPathingLocation_operator_assign(BSFixedString* dest, const BSFixedString& source);
 
-// CombatNavmeshUtilities_CheckNavmeshLineOfSight_CombatUtilities_3
-bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CombatUtilities_3(BSFixedString* name, void* table, BSFixedString* out, void* context)
+// CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckPathingLineOfSightFilter_CombatUtilities
+bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckPathingLineOfSightFilter_CombatUtilities(BSFixedString* name, void* table, BSFixedString* out, void* context)
 {
-    if (BSPathingLocation_ResolveNavMeshInfo_void(*name) && BSPathingLocation_HasNavMeshData(*name)) {
+    if (BSPathingLocation_ResolveNavMeshInfo(*name) && BSPathingLocation_HasNavMeshData(*name)) {
         struct LookupResult {
             void* data;
             uint16_t count;
@@ -539,16 +1289,16 @@ bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CombatUtilities_3(BSFixedStr
             uint8_t tail[0x08];
         } result;
 
-        bool found = CombatNavmeshUtilities_CheckNavmeshLineOfSight_CombatUtilities_4(*name, table, &result, context);
+        bool found = CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckPathingLineOfSightFilter_BSFastNavmeshEdgeLocation(*name, table, &result, context);
         const char* text = BSNavmesh_QNavmeshInfo(result.data);
-        BSPathingLocation_operator_assign(out, BSPathingLocation_ctor_NiPoint3_BSNavmeshInfo_u_short(&result.source, text, result.count));
+        BSPathingLocation_operator_assign(out, BSPathingLocation_ctor_ushort(&result.source, text, result.count));
         return found;
     }
     BSPathingLocation_operator_assign(out, *name);
     return false;
 }
 
-}   // namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CombatUtilities_3
+}   // namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckPathingLineOfSightFilter_CombatUtilities
 
 // @f4 0x1410bd660
 namespace ns_StaticAvoidNodeManager_ForEachAvoidNode_lambda_5d91e673 {

@@ -4,7 +4,7 @@
 
 // @f4 0x142aa5a00
 namespace ns_init_fDecapInitialSpeed {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fDecapInitialSpeed();
@@ -14,11 +14,11 @@ extern "C" void** SettingT_INISettingCollection_pCollection;
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fDecapInitialSpeed);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_fDecapInitialSpeed);
 }
 }   // namespace ns_init_fDecapInitialSpeed
@@ -32,28 +32,28 @@ SettingT<INISettingCollection> fElevatorFadeStartTime("fElevatorFadeStartTime:Ge
 
 // @f4 0x142aa5b10
 namespace ns_init_fFXPickMaxDistance {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fFXPickMaxDistance();
-extern "C" uint8_t fFXPickMaxDistance_2[];
+extern "C" uint8_t fFXPickMaxDistance[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fFXPickMaxDistance_2);
-    etMemContextS_2 = prev;
+    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fFXPickMaxDistance);
+    etMemContextS = prev;
     atexit_atonexit(atexit_fFXPickMaxDistance);
 }
 }   // namespace ns_init_fFXPickMaxDistance
 
 // @f4 0x142aa5b80
 namespace ns_init_fFollowerTeleportOffsetFudgeSC {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
 {
@@ -72,11 +72,11 @@ int atexit_atonexit(void (*a_func)());
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
 int init_fFollowerTeleportOffsetFudgeSC()
 {
-	int32_t saved = etMemContextS_2;
-	etMemContextS_2 = 99;
+	int32_t saved = etMemContextS;
+	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Register(&fFollowerTeleportOffsetFudgeSC);
-	etMemContextS_2 = saved;
+	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fFollowerTeleportOffsetFudge_Pathfinding);
 }
 }   // namespace ns_init_fFollowerTeleportOffsetFudgeSC
@@ -167,7 +167,7 @@ SettingT<INISettingCollection> fMinPathLookAtPointDistSC("fMinPathLookAtPointDis
 
 // @f4 0x142aa6170
 namespace ns_init_NavMeshMovement_fNotVisibleNavmeshMoveDist {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
 {
@@ -186,11 +186,11 @@ int atexit_atonexit(void (*a_func)());
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
 int init_NavMeshMovement_fNotVisibleNavmeshMoveDist()
 {
-	int32_t saved = etMemContextS_2;
-	etMemContextS_2 = 99;
+	int32_t saved = etMemContextS;
+	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Register(&NavMeshMovement_fNotVisibleNavmeshMoveDist);
-	etMemContextS_2 = saved;
+	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fNotVisibleNavmeshMoveDist_Actor);
 }
 }   // namespace ns_init_NavMeshMovement_fNotVisibleNavmeshMoveDist
@@ -246,28 +246,28 @@ SettingT<INISettingCollection> fUpdateDelaySecondsMax("fUpdateDelaySecondsMax:He
 
 // @f4 0x142aa6530
 namespace ns_init_fUpdateDelaySecondsMin {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fUpdateDelaySecondsMin();
-extern "C" uint8_t fUpdateDelaySecondsMin_2[];
+extern "C" uint8_t fUpdateDelaySecondsMin[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fUpdateDelaySecondsMin_2);
-    etMemContextS_2 = prev;
+    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fUpdateDelaySecondsMin);
+    etMemContextS = prev;
     atexit_atonexit(atexit_fUpdateDelaySecondsMin);
 }
 }   // namespace ns_init_fUpdateDelaySecondsMin
 
 // @f4 0x142aa65a0
 namespace ns_init_NavMeshMovement_fVisibleNavmeshMoveDist {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_NavMeshMovement_fVisibleNavmeshMoveDist();
@@ -277,11 +277,11 @@ extern "C" void** SettingT_INISettingCollection_pCollection;
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &NavMeshMovement_fVisibleNavmeshMoveDist);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_NavMeshMovement_fVisibleNavmeshMoveDist);
 }
 }   // namespace ns_init_NavMeshMovement_fVisibleNavmeshMoveDist

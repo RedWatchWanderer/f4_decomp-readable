@@ -1,144 +1,64 @@
 // Functions of shared/formcomponents/TESActorBaseData in the original source (src: PDB 1.10.155).
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include <intrin.h>
-#include "Setting.h"
 #include "BSTArray.h"
-#include "BaseFormComponent.h"
-#include "TESForm.h"
+#include <new>
 
-// @f4 0x140149dc0
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_TESActorBaseData_LoadGame {
-// TESActorBaseData::LoadGame (0x140149dc0): reads the actor base data and the faction list from a save.
-#define BSTARRAY_SPECIAL_MEMBERS
+// @f4 0x140148170
+namespace ns_TESActorBaseData_dtor {
+void BSTArrayBase_dtor(BSTArrayBase* base);
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
-struct MemoryContextScope
-{
-    MemoryContextScope(uint32_t c) : uiPrevious(etMemContextS_2) { etMemContextS_2 = c; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
-    uint32_t uiPrevious;
-};
-
-class BGSLoadFormData
+template <class T>
+class BSTArray
 {
 public:
-    uint8_t unk00[0x18];
-    uint32_t iChangeFlags;   // +0x18 (+0x40 in the buffer)
-    uint8_t unk1c[0x0c];
+    ~BSTArray()
+    {
+        if (allocator.data)
+        {
+            allocator.Deallocate();
+            base.size = 0;
+        }
+        BSTArrayBase_dtor(&base);
+        BSTArrayHeapAllocator_dtor(&allocator);
+    }
+
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
 };
 
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiCount);
-    bool LoadFormID(unsigned int& arFormID);
-    unsigned int LoadVariableSizedValue();
-    uint8_t unk00[0x28];
-};
-
-class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
-{
-public:
-    bool GetChanged(uint32_t uiFlag) const { return ((iChangeFlags >> uiFlag) & 1) != 0; }
-};
-
-struct BGSChangeFlags
-{
-    BGSChangeFlags(uint32_t f) : iFlags(f) {}
-    uint32_t iFlags;
-};
-
-class BGSSaveLoadGame
-{
-public:
-    bool GetChange(TESForm* apForm, BGSChangeFlags aFlags);
-};
-extern BGSSaveLoadGame* pSaveLoadGame_2;
-
-TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);   // TESForm::GetFormByNumericID
-
-class TESFaction : public TESForm {};
 class TESLevItem;
 class BGSVoiceType;
+class TESForm;
 class TESGlobal;
+struct FACTION_RANK;
 
-struct FACTION_RANK
+class BaseFormComponent
 {
-    TESFaction* pFaction;
-    int8_t cRank;
+public:
+    virtual ~BaseFormComponent() {}
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
 };
 
 struct ACTOR_BASE_DATA
 {
-    uint32_t iActorBaseFlags;
-    uint8_t unk04[0x10];
-};
-
-template <class T>
-class FactionArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-public:
-    class iterator
-    {
-    public:
-        iterator(T* p) : pCur(p) {}
-        ~iterator() {}
-        bool operator!=(const iterator& r) const { return pCur != r.pCur; }
-        T* operator->() const { return pCur; }
-        iterator& operator++() { ++pCur; return *this; }
-        T* pCur;
-    };
-    T* QData() const { return (T*)data; }
-    iterator begin() { T* p = 0; if (size) p = QData(); return iterator(p); }
-    iterator end() { return iterator(!size ? 0 : QData() + size); }
-    __forceinline void RemoveNull()
-    {
-        iterator it = begin();
-        while (it != end() && true)
-        {
-            if (!it->pFaction)
-                it = erase(it);
-            else
-                ++it;
-        }
-    }
-    void clear() { if (data) size = 0; }
-    void SetAllocSize(uint32_t n)
-    {
-        BSTArrayBase::SetAllocSize(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(this), capacity, n, sizeof(T));
-    }
-    void Add(const T& item)
-    {
-        uint32_t uiIndex;
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-            uiIndex = AddUninitialized(functor, capacity, sizeof(T));
-        }
-        if (uiIndex != 0xFFFFFFFF)
-        {
-            T* p = QData() + uiIndex;
-            if (p) *p = item;
-        }
-    }
-    iterator erase(iterator it)
-    {
-        uint32_t uiIndex = (uint32_t)(it.pCur - QData());
-        if (size == 1)
-            clear();
-        else
-        {
-            MoveItems(data, uiIndex, uiIndex + 1, size - uiIndex - 1, sizeof(T));
-            --size;
-        }
-        return iterator(!size ? 0 : QData() + uiIndex);
-    }
+    unsigned int uiFlags;
+    short sXPValueOffset;
+    unsigned short usLevel;
+    unsigned short usCalcLevelMin;
+    unsigned short usCalcLevelMax;
+    short sDispositionBase;
+    unsigned short usBaseTemplateUseFlags;
+    short sBleedoutOverride;
 };
 
 class TESActorBaseData : public BaseFormComponent
 {
 public:
-    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+    virtual ~TESActorBaseData();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
 
     ACTOR_BASE_DATA actorData;
     int iChangeFlags;
@@ -148,66 +68,119 @@ public:
     TESForm** ppTemplateFormA;
     TESGlobal* pLegendChance;
     TESForm* pLegendTemplate;
-    FactionArray<FACTION_RANK> FactionsA;
+    BSTArray<FACTION_RANK> FactionsA;
 };
 
-class TESBoundAnimObject : public TESForm
+// src: PC_PDB_2019 0x140148170
+TESActorBaseData::~TESActorBaseData()
+{
+    ClearDataComponent();
+}
+}   // namespace ns_TESActorBaseData_dtor
+
+// @f4 0x14014b8a0
+namespace ns_CALCED_OBJECT_scalar_deleting_dtor {
+// src: PC_PDB_2019 0x14014b8a0
+// Shared/FormComponents/TESActorBaseData.cpp
+
+class MemoryManager
 {
 public:
-    uint8_t unk20[0x48];
+    static MemoryManager& GetSingleton();
+    void Deallocate(void* pvMem, bool bAligned);
+
+protected:
+    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
 };
 
-class TESActorBase : public TESBoundAnimObject, public TESActorBaseData
-{
-};
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern unsigned int MemoryManager_Instance_uiinitFence;
 
-void TESActorBaseData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+inline MemoryManager& MemoryManager::GetSingleton()
 {
-    MemoryContextScope kScope(0x62);
-    if (apLoadGameBuffer->GetChanged(1))
-    {
-        bool bFlag = (bool)(actorData.iActorBaseFlags & 1);
-        apLoadGameBuffer->LoadDataEndian(&actorData, sizeof(ACTOR_BASE_DATA), 1);
-        if ((bool)(actorData.iActorBaseFlags & 1) != bFlag)
-        {
-            TESForm* pForm = dynamic_cast<TESForm*>(this);
-            if (pForm)
-            {
-                bool bChanged = pSaveLoadGame_2->GetChange(pForm, 0x1000000);
-                TESActorBase* pBase = static_cast<TESActorBase*>(this);
-                if (!bChanged)
-                {
-                    if (pBase) pBase->AddChange(0x1000000);
-                }
-                else
-                {
-                    if (pBase) pBase->RemoveChange(0x1000000);
-                }
-            }
-        }
-        if (bFlag)
-            actorData.iActorBaseFlags |= 1;
-        else
-            actorData.iActorBaseFlags &= ~1u;
-    }
-    if (apLoadGameBuffer->GetChanged(6))
-    {
-        uint32_t uiCount = apLoadGameBuffer->LoadVariableSizedValue();
-        FactionsA.clear();
-        FactionsA.SetAllocSize(uiCount);
-        for (uint32_t i = 0; i < uiCount; ++i)
-        {
-            FACTION_RANK factionRank;
-            factionRank.pFaction = 0;
-            factionRank.cRank = 0;
-            unsigned int uiFormID = 0;
-            apLoadGameBuffer->LoadFormID(uiFormID);
-            factionRank.pFaction = dynamic_cast<TESFaction*>(TESForm_GetFormByNumericID(uiFormID));
-            apLoadGameBuffer->LoadDataEndian(&factionRank.cRank, 1, 1);
-            FactionsA.Add(factionRank);
-        }
-        FactionsA.RemoveNull();
-    }
+    if (MemoryManager_Instance_uiinitFence != 2)
+        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Instance_cbuffer;
 }
-}   // namespace ns_TESActorBaseData_LoadGame
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// BSTArrayBase::~BSTArrayBase (protected in BSTArray.h; called through its placeholder)
+void BSTArrayBase_dtor(BSTArrayBase* pBase);
+
+class BSScrapArrayAllocator
+{
+public:
+    void Deallocate();
+
+    void* pScrapHeap;
+    void* pBuffer;
+    unsigned int uiCapacity;
+};
+
+template <class T>
+class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
+{
+public:
+    ~BSScrapArray()
+    {
+        if (pBuffer)
+        {
+            Deallocate();
+            size = 0;
+        }
+        BSTArrayBase_dtor(this);
+    }
+};
+
+template <class T1, class T2>
+struct BSTTuple
+{
+    T1 first;
+    T2 second;
+};
+
+class TESBoundObject;
+class TESForm;
+class TESGlobal;
+class BGSKeyword;
+
+struct ContainerItemExtra
+{
+    ~ContainerItemExtra();
+
+    // Reasoned from its constructor, Compare and Copy (0x14007e920, 0x14007ea90, 0x14007eac0); names after the Skyrim struct.
+    TESForm* pOwner;
+    union
+    {
+        TESGlobal* pGlobal;
+        int iRank;
+    } Conditional;
+    float fHealthPercent;
+};
+
+struct INSTANCE_FILTER
+{
+    unsigned int uiLevelOverride;
+    unsigned char cTierStartLevel;
+    unsigned char cAltLevelsPerTier;
+    bool bEpic;
+    BSScrapArray<BSTTuple<BGSKeyword*, unsigned int> > KeywordChanceA;
+};
+
+struct CALCED_OBJECT
+{
+    TESBoundObject* pObject;
+    const char* pOverrideName;
+    int iCount;
+    ContainerItemExtra ItemExtra;
+    INSTANCE_FILTER InstanceFilter;
+};
+
+// CALCED_OBJECT::`scalar deleting destructor'
+void* CALCED_OBJECT_scalar_deleting_dtor(CALCED_OBJECT* p, unsigned int uiFlags)
+{
+    p->CALCED_OBJECT::~CALCED_OBJECT();
+    if (uiFlags & 1)
+        MemoryManager::GetSingleton().Deallocate(p, false);
+    return p;
+}
+}   // namespace ns_CALCED_OBJECT_scalar_deleting_dtor

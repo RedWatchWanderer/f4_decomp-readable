@@ -349,7 +349,7 @@ public:
     size_t Size;
 };
 // the argument parser's messages
-extern const char string_2430[];
+extern const char str_ParseArguments_s_s_invalid_format_h_c[];
 namespace GFx
 {
 class ASStringManager;

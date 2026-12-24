@@ -3,14 +3,14 @@
 
 // @f4 0x140c835e0
 namespace ns_TimeNotAlreadySlowed {
-extern "C" void* BSTSingletonSDMBase_pinstanceS_57;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_VATS;
 extern "C" int uiSlowTimeNoRecastReason;
 extern "C" char SlowTimeEffect_GetNoRecastString;
 extern "C" int MagicSystem_RegisterNoCastReason(const char* name);
 
 extern "C" bool TimeNotAlreadySlowed(void* a, void* b, void* c, int* out)
 {
-    void* p = BSTSingletonSDMBase_pinstanceS_57;
+    void* p = BSTSingletonSDMBase_pinstanceS_VATS;
     if (0.0f == *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(p) + 0x84)) {
         return true;
     }

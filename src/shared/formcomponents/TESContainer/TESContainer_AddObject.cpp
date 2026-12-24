@@ -6,7 +6,7 @@ extern void *MemoryManager_Allocate(MemoryManager *self, size_t aSize, unsigned 
 extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired);
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 static inline MemoryManager *GetMemoryManager()
 {
@@ -22,8 +22,8 @@ inline void *operator new[](size_t size, HeapAllocation)
 struct MemoryContext
 {
     unsigned previous;
-    MemoryContext(unsigned value) : previous(etMemContextS_2) { etMemContextS_2 = value; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    MemoryContext(unsigned value) : previous(etMemContextS) { etMemContextS = value; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 class TESBoundObject;
 struct ContainerItemExtra;

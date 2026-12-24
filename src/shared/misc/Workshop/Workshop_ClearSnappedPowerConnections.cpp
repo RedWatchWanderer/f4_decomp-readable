@@ -99,7 +99,7 @@ struct ScrapSetNode
 };
 void BSTObjectArenaScrapAllocBase_ctor(void* apAllocator);
 void* BSTObjectArenaScrapAlloc_Allocate(void* apAllocator, unsigned int auiSize);
-void BSTBTreePolicy_dtor_HeightFieldCaster(void* apSet);
+void BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet(void* apSet);
 struct ScrapSet
 {
     ScrapSet()
@@ -114,7 +114,7 @@ struct ScrapSet
         pNode->pNodes[0] = nullptr;
         pRoot = pNode;
     }
-    ~ScrapSet() { BSTBTreePolicy_dtor_HeightFieldCaster(this); }
+    ~ScrapSet() { BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet(this); }
     void* pScrapHeap;
     unsigned int uiActiveEntry;
     unsigned int uiAllocatedSize;
@@ -235,8 +235,8 @@ struct PoweredBeforeShim
 {
     const PoweredBeforeLambda* rFunctor;
 };
-void BSTBTreePolicy_IterateNode_Workshop_6(ScrapSetNode* apNode, PoweredAfterShim* apShim);
-void BSTBTreePolicy_IterateNode_Workshop_3(ScrapSetNode* apNode, PoweredBeforeShim* apShim);
+void BSTBTreePolicy_IterateNode_lambda_da5f5823(ScrapSetNode* apNode, PoweredAfterShim* apShim);
+void BSTBTreePolicy_IterateNode_lambda_7d192be0(ScrapSetNode* apNode, PoweredBeforeShim* apShim);
 namespace Workshop
 {
     void ClearSnappedPowerConnections(TESObjectREFR& arItem)
@@ -305,14 +305,14 @@ namespace Workshop
                             PoweredAfterShim shimAfter;
                             shimAfter.rFunctor = &lambdaAfter;
                             if (poweredSetBefore.pRoot != nullptr)
-                                BSTBTreePolicy_IterateNode_Workshop_6(poweredSetBefore.pRoot, &shimAfter);
+                                BSTBTreePolicy_IterateNode_lambda_da5f5823(poweredSetBefore.pRoot, &shimAfter);
                             PoweredBeforeLambda lambdaBefore;
                             lambdaBefore.poweredSetBefore = &poweredSetBefore;
                             lambdaBefore.diffCount = &diffCount;
                             PoweredBeforeShim shimBefore;
                             shimBefore.rFunctor = &lambdaBefore;
                             if (poweredSetAfter.pRoot != nullptr)
-                                BSTBTreePolicy_IterateNode_Workshop_3(poweredSetAfter.pRoot, &shimBefore);
+                                BSTBTreePolicy_IterateNode_lambda_7d192be0(poweredSetAfter.pRoot, &shimBefore);
                             TerminalUtils_EstablishTerminalLinks(&arItem);
                         }
                     }

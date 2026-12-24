@@ -13,12 +13,12 @@ extern bool hkbLuaBase_hkQuaternion_isType(void *L, int i);
 extern class hkQuaternionf &hkbLuaBase_hkQuaternion_check(void *L, int i);
 extern int hkbInternal_lua_isnumber(void *s, int index);
 extern float hkbLuaBase_hkReal_check(void *L, int i);
-extern void hkQuaternionf_setAxisAngle_hkVector4f_float(hkQuaternionf *self, class hkVector4f const &axis,
+extern void hkQuaternionf_setAxisAngle_float(hkQuaternionf *self, class hkVector4f const &axis,
                           float angle);
 extern bool hkbLuaBase_hkReal_isType(void *L, int i);
 extern int hkbInternal_luaL_error(void *s, char const *fmt, ...);
 extern const hkQsTransformf hkQsTransformf_identityStorage_2;
-extern const char string_1688[];
+extern const char str_hkQsTranform_can_only_be_initialized_fro[];
 namespace hkbInternal {
 struct lua_State;
 }
@@ -41,13 +41,13 @@ int hkbLuaBase::hkQsTransform_new(hkbInternal::lua_State *L) {
       hkQsTransformf &t = hkbLuaBase_hkQsTransform_push(L, hkQsTransformf_identityStorage_2);
       t.m_rotation = hkbLuaBase_hkQuaternion_check(L, 1);
     } else
-      hkbInternal_luaL_error(L, string_1688);
+      hkbInternal_luaL_error(L, str_hkQsTranform_can_only_be_initialized_fro);
   } else if (argc == 2) {
     if (hkbInternal_lua_isnumber(L, 2)) {
       hkVector4f axis = hkbLuaBase_hkVector4_check(L, 1);
       float angle = hkbLuaBase_hkReal_check(L, 2);
       hkQsTransformf &t = hkbLuaBase_hkQsTransform_push(L, hkQsTransformf_identityStorage_2);
-      hkQuaternionf_setAxisAngle_hkVector4f_float(&t.m_rotation, axis, angle);
+      hkQuaternionf_setAxisAngle_float(&t.m_rotation, axis, angle);
     } else if (hkbLuaBase_hkQuaternion_isType(L, 2)) {
       hkVector4f pos = hkbLuaBase_hkVector4_check(L, 1);
       hkQuaternionf rot = hkbLuaBase_hkQuaternion_check(L, 2);
@@ -55,7 +55,7 @@ int hkbLuaBase::hkQsTransform_new(hkbInternal::lua_State *L) {
       t.m_translation = pos;
       t.m_rotation = rot;
     } else
-      hkbInternal_luaL_error(L, string_1688);
+      hkbInternal_luaL_error(L, str_hkQsTranform_can_only_be_initialized_fro);
   } else if (argc == 3) {
     if (hkbInternal_lua_isnumber(L, 1)) {
       float z = hkbLuaBase_hkReal_check(L, 3);
@@ -69,7 +69,7 @@ int hkbLuaBase::hkQsTransform_new(hkbInternal::lua_State *L) {
       float angle = hkbLuaBase_hkReal_check(L, 3);
       hkQsTransformf &t = hkbLuaBase_hkQsTransform_push(L, hkQsTransformf_identityStorage_2);
       t.m_translation = hkbLuaBase_hkVector4_check(L, 1);
-      hkQuaternionf_setAxisAngle_hkVector4f_float(&t.m_rotation, axis, angle);
+      hkQuaternionf_setAxisAngle_float(&t.m_rotation, axis, angle);
     } else if (hkbLuaBase_hkVector4_isType(L, 1) && hkbLuaBase_hkVector4_isType(L, 2) &&
                hkbLuaBase_hkVector4_isType(L, 3)) {
       hkVector4f pos = hkbLuaBase_hkVector4_check(L, 1);
@@ -80,13 +80,13 @@ int hkbLuaBase::hkQsTransform_new(hkbInternal::lua_State *L) {
       t.m_rotation = rot;
       t.m_scale = scale;
     } else
-      hkbInternal_luaL_error(L, string_1688);
+      hkbInternal_luaL_error(L, str_hkQsTranform_can_only_be_initialized_fro);
   } else if (argc == 4) {
     hkQuaternionf rot;
     rot.m_vec.set(hkbLuaBase_hkReal_check(L, 1), hkbLuaBase_hkReal_check(L, 2), hkbLuaBase_hkReal_check(L, 3),
                   hkbLuaBase_hkReal_check(L, 4));
     hkbLuaBase_hkQsTransform_push(L, hkQsTransformf_identityStorage_2).m_rotation = rot;
   } else
-    hkbInternal_luaL_error(L, string_1688);
+    hkbInternal_luaL_error(L, str_hkQsTranform_can_only_be_initialized_fro);
   return 1;
 }

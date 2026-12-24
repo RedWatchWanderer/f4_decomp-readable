@@ -103,7 +103,7 @@ hclCompressibleLinkConstraintSetMx::hclCompressibleLinkConstraintSetMx()
 }   // namespace ns_hclCompressibleLinkConstraintSetMx_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141dfa8c0
-namespace ns_hkArray_dtor_hclCompressibleLinkConstraintSetMxReflec {
+namespace ns_hkArray_dtor_hclCompressibleLinkConstraintSetMx_Batch {
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -119,7 +119,7 @@ struct hkArray48 {
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_dtor_hclCompressibleLinkConstraintSetMxReflec(hkArray48* self) {
+void hkArray_dtor_hclCompressibleLinkConstraintSetMx_Batch(hkArray48* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -128,10 +128,10 @@ void hkArray_dtor_hclCompressibleLinkConstraintSetMxReflec(hkArray48* self) {
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_dtor_hclCompressibleLinkConstraintSetMxReflec
+}   // namespace ns_hkArray_dtor_hclCompressibleLinkConstraintSetMx_Batch
 
 // @f4 0x141dfa920
-namespace ns_hkArray_dtor_hclCompressibleLinkConstraintSetMxReflec_2 {
+namespace ns_hkArray_dtor_hclCompressibleLinkConstraintSetMx_Single {
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -147,7 +147,7 @@ struct hkArray48 {
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_dtor_hclCompressibleLinkConstraintSetMxReflec_2(hkArray48* self) {
+void hkArray_dtor_hclCompressibleLinkConstraintSetMx_Single(hkArray48* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -156,7 +156,7 @@ void hkArray_dtor_hclCompressibleLinkConstraintSetMxReflec_2(hkArray48* self) {
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_dtor_hclCompressibleLinkConstraintSetMxReflec_2
+}   // namespace ns_hkArray_dtor_hclCompressibleLinkConstraintSetMx_Single
 
 // @f4 0x141dfa9a0
 namespace ns_hclCompressibleLinkConstraintSetMx_dtor {
@@ -424,7 +424,7 @@ void RecordArray::hkArrayBase_hclCompressibleLinkConstraintSetMx_Single_clearAnd
 }   // namespace ns_hkArrayBase_hclCompressibleLinkConstraintSetMx_Single_clearAndDeallocate
 
 // @f4 0x141dfabb0
-namespace ns_hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetMxReflec {
+namespace ns_hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetMx_Batch {
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -440,7 +440,7 @@ struct hkArray48 {
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetMxReflec(hkArray48* self) {
+void hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetMx_Batch(hkArray48* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -449,10 +449,10 @@ void hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetMxReflec(hkArray
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetMxReflec
+}   // namespace ns_hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetMx_Batch
 
 // @f4 0x141dfac10
-namespace ns_hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetMxReflec_2 {
+namespace ns_hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetMx_Single {
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -468,7 +468,7 @@ struct hkArray48 {
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetMxReflec_2(hkArray48* self) {
+void hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetMx_Single(hkArray48* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -477,4 +477,68 @@ void hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetMxReflec_2(hkArr
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetMxReflec_2
+}   // namespace ns_hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetMx_Single
+
+// @f4 0x142b0c160
+namespace ns_init_hclCompressibleLinkConstraintSetMxBatchClass {
+extern unsigned char hclCompressibleLinkConstraintSetMx_BatchClass_Members[];
+extern unsigned char hclCompressibleLinkConstraintSetMxBatchClass[];
+
+void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hclCompressibleLinkConstraintSetMxBatchClass()
+{
+    hkClass_ctor(hclCompressibleLinkConstraintSetMxBatchClass, "hclCompressibleLinkConstraintSetMxBatch", 0, 320, 0, 0, 0, 0, hclCompressibleLinkConstraintSetMx_BatchClass_Members, 6, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hclCompressibleLinkConstraintSetMxBatchClass
+
+// @f4 0x142b0c1c0
+namespace ns_init_hclCompressibleLinkConstraintSetMxClass {
+extern unsigned char hclCompressibleLinkConstraintSetMxClass_Members[];
+extern unsigned char hclConstraintSetClass[];
+extern unsigned char hclCompressibleLinkConstraintSetMxClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hclCompressibleLinkConstraintSetMxClass()
+{
+    hkClass_ctor(hclCompressibleLinkConstraintSetMxClass, "hclCompressibleLinkConstraintSetMx", hclConstraintSetClass, 64, 0, 0, 0, 0, hclCompressibleLinkConstraintSetMxClass_Members, 2, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hclCompressibleLinkConstraintSetMxClass
+
+// @f4 0x142b0c230
+namespace ns_init_hclCompressibleLinkConstraintSetMxSingleClass {
+extern unsigned char hclCompressibleLinkConstraintSetMx_SingleClass_Members[];
+extern unsigned char hclCompressibleLinkConstraintSetMxSingleClass[];
+
+void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hclCompressibleLinkConstraintSetMxSingleClass()
+{
+    hkClass_ctor(hclCompressibleLinkConstraintSetMxSingleClass, "hclCompressibleLinkConstraintSetMxSingle", 0, 20, 0, 0, 0, 0, hclCompressibleLinkConstraintSetMx_SingleClass_Members, 6, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hclCompressibleLinkConstraintSetMxSingleClass
+
+// @f4 0x142b0c290
+namespace ns_init_hclCompressibleLinkConstraintSetMxTypeInfo {
+extern const char* hclCompressibleLinkConstraintSetMxTypeInfo;
+extern const char* hclCompressibleLinkConstraintSetMxTypeInfo_m_scopedName;
+extern void* hclCompressibleLinkConstraintSetMxTypeInfo_m_finishLoadedObjectFunction;
+extern void* hclCompressibleLinkConstraintSetMxTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hclCompressibleLinkConstraintSetMxTypeInfo_m_vtable;
+extern unsigned __int64 hclCompressibleLinkConstraintSetMxTypeInfo_m_size;
+void* getVtablehclCompressibleLinkConstraintSetMx();
+void finishLoadedObjecthclCompressibleLinkConstraintSetMx(void* apObject);
+void cleanupLoadedObjecthclCompressibleLinkConstraintSetMx(void* apObject);
+
+void init_hclCompressibleLinkConstraintSetMxTypeInfo()
+{
+	void* pType = getVtablehclCompressibleLinkConstraintSetMx();
+	hclCompressibleLinkConstraintSetMxTypeInfo = "hclCompressibleLinkConstraintSetMx";
+	hclCompressibleLinkConstraintSetMxTypeInfo_m_scopedName = "!hclCompressibleLinkConstraintSetMx";
+	hclCompressibleLinkConstraintSetMxTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclCompressibleLinkConstraintSetMx;
+	hclCompressibleLinkConstraintSetMxTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclCompressibleLinkConstraintSetMx;
+	hclCompressibleLinkConstraintSetMxTypeInfo_m_vtable = pType;
+	hclCompressibleLinkConstraintSetMxTypeInfo_m_size = 0x40;
+}
+}   // namespace ns_init_hclCompressibleLinkConstraintSetMxTypeInfo

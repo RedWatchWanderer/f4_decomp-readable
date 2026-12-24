@@ -299,12 +299,12 @@ void BGSMusicType_DoClearDucking_List::BGSMusicType_DoClearDucking()
 // @f4 0x1404bb830
 namespace ns_BGSMusicType_ctor {
 // BGSMusicType constructor.  src: RTTI (??_7BGSMusicType@@6B@ and the BSIMusicType RTTI base)
-extern char BGSMusicType_vftable[];   // BGSMusicType primary vtable
-extern char BGSMusicType_vftable_2[];   // BGSMusicType secondary (BSIMusicType) vtable
+extern char BGSMusicType_vftable_TESForm[];   // BGSMusicType primary vtable
+extern char BGSMusicType_vftable_BSIMusicType[];   // BGSMusicType secondary (BSIMusicType) vtable
 
 void TESForm_ctor(void* object);
 void BSIMusicType_ctor(void* object);
-void BSFixedString_ctor_void(void* object);
+void BSFixedString_ctor(void* object);
 
 struct BGSMusicType
 {
@@ -334,9 +334,9 @@ BGSMusicType::BGSMusicType()
 {
     TESForm_ctor(this);
     BSIMusicType_ctor(&musicVftable);
-    vftable = BGSMusicType_vftable;
-    musicVftable = BGSMusicType_vftable_2;
-    BSFixedString_ctor_void(&unk70);
+    vftable = BGSMusicType_vftable_TESForm;
+    musicVftable = BGSMusicType_vftable_BSIMusicType;
+    BSFixedString_ctor(&unk70);
     formType = 0x71;
 }
 }   // namespace ns_BGSMusicType_ctor
@@ -364,8 +364,8 @@ struct MusicType
     void* string70;
 };
 
-extern void* BGSMusicType_vftable[];
-extern void* BGSMusicType_vftable_2[];
+extern void* BGSMusicType_vftable_TESForm[];
+extern void* BGSMusicType_vftable_BSIMusicType[];
 
 void BSFixedString_dtor(void* string);
 void BSIMusicType_dtor(void* musicType);
@@ -382,8 +382,8 @@ static inline void ClearArray(HeapArray* array)
 
 void BGSMusicType_dtor(MusicType* music)
 {
-    music->vtable = BGSMusicType_vftable;
-    music->vtable20 = BGSMusicType_vftable_2;
+    music->vtable = BGSMusicType_vftable_TESForm;
+    music->vtable20 = BGSMusicType_vftable_BSIMusicType;
 
     ClearArray(&music->array50);
     ClearArray(&music->array38);
@@ -488,18 +488,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size_t size, uint32_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, uint32_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -669,7 +669,7 @@ bool BGSMusicType::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
             file->GetChunkData(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
@@ -706,7 +706,7 @@ bool BGSMusicType::Load(TESFile* file)
             const uint32_t count = size >> 2;
             m_tracks.BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_SetSize(count);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(size, 8);
             uint32_t* formIDs = (uint32_t*)buffer.m_data;
             file->GetChunkData(formIDs, size);
             for (uint32_t i = 0; i < count; ++i)
@@ -844,7 +844,7 @@ void BGSMusicType::InitItemImpl() {
 namespace ns_BGSMusicType_GetFormEditorID {
 extern "C" {
     void* BSFixedString_QString(void* param_rcx);
-    extern void* string_2;
+    extern void* str_empty;
 }
 
 void* BGSMusicType_GetFormEditorID(void* param_rcx)
@@ -852,7 +852,7 @@ void* BGSMusicType_GetFormEditorID(void* param_rcx)
     void* param_rcx_adj = (void*)((uint8_t*)param_rcx + 0x70);
     void* param_rax = BSFixedString_QString(param_rcx_adj);
 
-    void* result = &string_2;
+    void* result = &str_empty;
     if (param_rax != nullptr)
     {
         result = param_rax;
@@ -880,7 +880,7 @@ bool BGSMusicType_SetFormEditorID(BGSMusicType* object)
 }   // namespace ns_BGSMusicType_SetFormEditorID
 
 // @f4 0x1404bbe30
-namespace ns_TESForm_InitItemTT_BGSMusicTrackFormWrapper_u_int_TESForm {
+namespace ns_TESForm_InitItemTT_BGSMusicTrackFormWrapper {
 class TESFile;
 
 class TESForm
@@ -900,7 +900,7 @@ public:
 
 TESForm* TESForm_GetFormByNumericID(unsigned int aFormID);
 
-bool TESForm_InitItemTT_BGSMusicTrackFormWrapper_u_int_TESForm(BGSMusicTrackFormWrapper** apSlot, unsigned int& aFormID, TESForm* apOwner)
+bool TESForm_InitItemTT_BGSMusicTrackFormWrapper(BGSMusicTrackFormWrapper** apSlot, unsigned int& aFormID, TESForm* apOwner)
 {
     aFormID = *reinterpret_cast<unsigned int*>(apSlot);
     if (aFormID && apOwner) {
@@ -911,10 +911,10 @@ bool TESForm_InitItemTT_BGSMusicTrackFormWrapper_u_int_TESForm(BGSMusicTrackForm
     }
     return true;
 }
-}   // namespace ns_TESForm_InitItemTT_BGSMusicTrackFormWrapper_u_int_TESForm
+}   // namespace ns_TESForm_InitItemTT_BGSMusicTrackFormWrapper
 
 // @f4 0x1404bbeb0
-namespace ns_IsInArray_BGSMusicType {
+namespace ns_IsInArray_uint_BSScrapArrayAllocator {
 struct SearchArray
 {
     uint8_t unknown000[0x8];
@@ -928,7 +928,7 @@ struct SearchValue
     uint32_t value;
 };
 
-bool IsInArray_BGSMusicType(SearchArray* array, SearchValue* target)
+bool IsInArray_uint_BSScrapArrayAllocator(SearchArray* array, SearchValue* target)
 {
     uint32_t count = array->count;
     int found = -1;
@@ -939,7 +939,7 @@ bool IsInArray_BGSMusicType(SearchArray* array, SearchValue* target)
     }
     return found != -1;
 }
-}   // namespace ns_IsInArray_BGSMusicType
+}   // namespace ns_IsInArray_uint_BSScrapArrayAllocator
 
 // @f4 0x1404bbf10
 namespace ns_IsInArray_unsigned_int_BSScrapArrayAllocator_unsigned_int {

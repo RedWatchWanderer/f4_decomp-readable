@@ -399,7 +399,7 @@ namespace GameScript
 }
 
 // a .data global with no name in the shared map: the quest manager singleton (src: PDB 1.10.155)
-extern GameScript::QuestCallbackMgr* BSTSingletonSDMBase_pinstanceS_317;
+extern GameScript::QuestCallbackMgr* BSTSingletonSDMBase_pinstanceS_QuestCallbackMgr;
 
 namespace GameScript
 {
@@ -418,12 +418,12 @@ namespace GameScript
                     if (rScript.bSetStageOnStart)
                     {
                         unsigned int uiStackID = rScript.uiStackID;
-                        bResumed = BSTSingletonSDMBase_pinstanceS_317->WaitForQuestStage(apQuestResumed->iFormID, uiStageToSet, uiStackID, rScript.pVM.GetPtr());
+                        bResumed = BSTSingletonSDMBase_pinstanceS_QuestCallbackMgr->WaitForQuestStage(apQuestResumed->iFormID, uiStageToSet, uiStackID, rScript.pVM.GetPtr());
                         if (bResumed)
                         {
                             bResumed = apQuestResumed->SetStage(static_cast<unsigned short>(uiStageToSet));
                             if (!bResumed)
-                                BSTSingletonSDMBase_pinstanceS_317->ClearStageWait(apQuestResumed->iFormID, uiStageToSet, rScript.uiStackID);
+                                BSTSingletonSDMBase_pinstanceS_QuestCallbackMgr->ClearStageWait(apQuestResumed->iFormID, uiStageToSet, rScript.uiStackID);
                             else
                                 continue;
                         }

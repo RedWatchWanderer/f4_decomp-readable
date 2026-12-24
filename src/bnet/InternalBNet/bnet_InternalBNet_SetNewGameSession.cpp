@@ -13,7 +13,7 @@ namespace std {
 }
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 struct FixedText40;
-void bnet_impl_detail_FixedString_Append_3(FixedText40*, const char*, size_t);
+void bnet_impl_detail_FixedString_Append_40_uint64(FixedText40*, const char*, size_t);
 
 struct FixedText40 {
     std::vector<char, bnet::_impl::StdAllocator<char> > heap;
@@ -33,7 +33,7 @@ struct FixedText40 {
             heap = std::move(src.heap);
             length = src.length;
         } else {
-            bnet_impl_detail_FixedString_Append_3(this, src.local, src.length);
+            bnet_impl_detail_FixedString_Append_40_uint64(this, src.local, src.length);
         }
         src.Clear();
     }
@@ -44,11 +44,11 @@ struct InlineText {
     unsigned char prefix[8];
     size_t length;
     char local[1];
-    void bnet_impl_detail_FixedString_Append_7(const char* text);
+    void bnet_impl_detail_FixedString_Append_char_257_0(const char* text);
     void Assign(const char* text) {
         length = 0;
         local[0] = 0;
-        bnet_impl_detail_FixedString_Append_7(text);
+        bnet_impl_detail_FixedString_Append_char_257_0(text);
     }
 };
 

@@ -148,9 +148,9 @@ public:
 };
 typedef int SortOrder(const NiAVObject *, const NiAVObject *);
 extern SortOrder BSTreeManager_SortBranches;
-extern unsigned ArrayPartitionRecursive_BSTreeManager(BSTArray<NiAVObject *, BSTArrayHeapAllocator> &, SortOrder &,
+extern unsigned ArrayPartitionRecursive_NiAVObject_int(BSTArray<NiAVObject *, BSTArrayHeapAllocator> &, SortOrder &,
                               unsigned, unsigned);
-extern void ArrayQuickSortRecursive_BSTreeManager(BSTArray<NiAVObject *, BSTArrayHeapAllocator> &, SortOrder &, unsigned,
+extern void ArrayQuickSortRecursive_NiAVObject_int(BSTArray<NiAVObject *, BSTArrayHeapAllocator> &, SortOrder &, unsigned,
                           unsigned);
 // SetLODMultType receives the fade node and the integer mode 4.
 extern void BSFadeNode_SetLODMultType(BSFadeNode *, int);
@@ -178,11 +178,11 @@ void BSTreeManager::AddSkinnedTree(BSTreeNode *apTreeNode) {
   if (branches.size > 1) {
     unsigned high = branches.size - 1;
     if (high) {
-      unsigned pivot = ArrayPartitionRecursive_BSTreeManager(branches, BSTreeManager_SortBranches, 0, high);
+      unsigned pivot = ArrayPartitionRecursive_NiAVObject_int(branches, BSTreeManager_SortBranches, 0, high);
       if (pivot > 0)
-        ArrayQuickSortRecursive_BSTreeManager(branches, BSTreeManager_SortBranches, 0, pivot - 1);
+        ArrayQuickSortRecursive_NiAVObject_int(branches, BSTreeManager_SortBranches, 0, pivot - 1);
       if (pivot < branches.size - 1)
-        ArrayQuickSortRecursive_BSTreeManager(branches, BSTreeManager_SortBranches, pivot + 1, high);
+        ArrayQuickSortRecursive_NiAVObject_int(branches, BSTreeManager_SortBranches, pivot + 1, high);
     }
   }
   if (!tree->pBaseData) {

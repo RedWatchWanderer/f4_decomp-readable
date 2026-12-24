@@ -62,7 +62,7 @@ public:
 class UnkTable
 {
 public:
-    UnkEntryPtr BSConnectPoint_Parents_FindMatch_BSFixedString_char(const BSFixedString& name, uint64_t arg);
+    UnkEntryPtr BSConnectPoint_Parents_FindMatch_BSFixedString(const BSFixedString& name, uint64_t arg);
 
     uint64_t unk00;
     uint64_t unk08;
@@ -129,7 +129,7 @@ public:
 UnkObject* BSUtilities_GetObjectByName(void* root, void* key, bool flag, bool flag2);
 UnkTable* NiObjectNET_GetExtraData(void* object, void* key);
 
-void GetWeaponGripConnectParent_BSAlignBoneModifierInterface(void* root, void* key, const char* text, void** out, UnkEntryPtr* result)
+void GetWeaponGripConnectParent(void* root, void* key, const char* text, void** out, UnkEntryPtr* result)
 {
     UnkObject* object = BSUtilities_GetObjectByName(root, key, true, true);
     UnkHolder* holder;
@@ -138,7 +138,7 @@ void GetWeaponGripConnectParent_BSAlignBoneModifierInterface(void* root, void* k
     {
         UnkTable* table = NiObjectNET_GetExtraData(*out, &BSConnectPoint_Parents_TagS);
         if (table && table->count != 0)
-            *result = table->BSConnectPoint_Parents_FindMatch_BSFixedString_char(BSFixedString(text), 0);
+            *result = table->BSConnectPoint_Parents_FindMatch_BSFixedString(BSFixedString(text), 0);
     }
 }
 }   // namespace ns_GetWeaponGripConnectParent

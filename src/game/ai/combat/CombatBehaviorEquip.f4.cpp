@@ -330,7 +330,7 @@ public:
 	bool EquipObject(Actor* apActor, const BGSObjectInstance& arInstance, unsigned int auiStackID, unsigned int auiCount, const BGSEquipSlot* apSlot, bool abQueue, bool abForce, bool abSounds, bool abApplyNow, bool abLocked);
 	bool UnequipSlot(Actor* apActor, const BGSEquipSlot* apSlot, bool abQueue, bool abSounds);
 };
-extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_71;
+extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern const BGSEquipIndex BGSEquipIndex_INVALID;
 
 class CombatBehaviorEquipContext
@@ -374,12 +374,12 @@ void CombatBehaviorEquipObject::Enter()
 			{
 				unsigned int uiStack = spattacker.pPointer->GetInventoryItemStack(newItem);
 				BGSObjectInstance kInstance(newItem.pObject, 0);
-				bResult = BSTSingletonSDMBase_pinstanceS_71->EquipObject(spattacker.pPointer, kInstance, uiStack, 1, pSlot, true, false, true, false, false);
+				bResult = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(spattacker.pPointer, kInstance, uiStack, 1, pSlot, true, false, true, false, false);
 			}
 		}
 		else
 		{
-			bResult = BSTSingletonSDMBase_pinstanceS_71->UnequipSlot(spattacker.pPointer, pSlot, true, false);
+			bResult = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipSlot(spattacker.pPointer, pSlot, true, false);
 		}
 	}
 	if (bResult)
@@ -1258,7 +1258,7 @@ public:
   bool EquipSpell(Actor *apActor, SpellItem *apSpell,
                   MagicSystem::CastingSource aeSource) throw();
 };
-extern ActorEquipManager *BSTSingletonSDMBase_pinstanceS_71;
+extern ActorEquipManager *BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern MagicSystem::CastingSource Actor_GetMagicCastingSource_BGSEquipSlot(const Actor *self, const BGSEquipSlot *apSlot) throw();
 class CombatBehaviorEquipSpell
     : public CombatBehaviorContextAction<CombatBehaviorEquipContext> {
@@ -1273,7 +1273,7 @@ void CombatBehaviorEquipSpell::Enter() {
   TESForm *pEquipped = spattacker.actor->pCurrentProcess->GetEquippedItem(context->GetItem()->GetEquipSlot()).pObject;
   TESForm *pSpell = context->GetItem()->GetInstance().pObject;
   if (pEquipped != pSpell)
-    BSTSingletonSDMBase_pinstanceS_71->EquipSpell(spattacker.actor, (SpellItem *)pSpell,
+    BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipSpell(spattacker.actor, (SpellItem *)pSpell,
                               Actor_GetMagicCastingSource_BGSEquipSlot(spattacker.actor, context->GetItem()->GetEquipSlot()));
   CurrentController()->pCombatInventory->Equip(context->uiSlot, context->GetItem());
   context->bEquipped = true;

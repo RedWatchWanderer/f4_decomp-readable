@@ -117,7 +117,7 @@ extern int Umbra_ImpTile_getCellIndex(const TreeDesc* desc, int index, void* tab
 struct Handle;
 extern void Umbra_PortalCuller_addStartCell(void* env, const Handle& arg, int index);
 extern void Umbra_QueryContext_visualizeCell(Host* host, const TreeDesc* desc, int index);
-extern bool Umbra_intersect_Umbra_AABB_Umbra_Quad(const float* box, const float* q);
+extern bool Umbra_intersect_AABB_Quad(const float* box, const float* q);
 extern void Umbra_KDTraverseStack_Umbra_NoUserData_pushChildren_1(Traverser* self, int axes, float split, bool visitBoth, unsigned char leftDepth,
                           unsigned char rightDepth);
 extern void Umbra_unmapArray(void* pool, const unsigned* ptr);
@@ -208,7 +208,7 @@ bool Umbra_StartCellFinder_findStartCells(Visitor* visitor, Handle handle, const
             inside = UmbraAABBOverlaps(&box.low.x, visitor->query->data);
             break;
         case 1:
-            inside = Umbra_intersect_Umbra_AABB_Umbra_Quad(&box.low.x, visitor->query->data);
+            inside = Umbra_intersect_AABB_Quad(&box.low.x, visitor->query->data);
             break;
         case 2: {
             const float* point = visitor->query->data;

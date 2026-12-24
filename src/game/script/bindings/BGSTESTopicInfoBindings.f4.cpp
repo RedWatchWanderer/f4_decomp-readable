@@ -64,11 +64,11 @@ struct _14144f010_VM {
 extern "C" {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-_14144f010_VarType* BSScript_TypeInfo_ctor_BSScriptTypeInfo(_14144f010_VarType* out, _14144f010_TypePtr* ptr, bool arr);
+_14144f010_VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(_14144f010_VarType* out, _14144f010_TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(_14144f010_VarType* vt);
 const char* BSFixedString_QString(void* p);
 void BSScript_Internal_BindCObject_TESQuest_BGSTESTopicInfoBindings(void** objPtr, void* obj, _14144f010_Policy* pol, _14144f010_VM* vm);
-_14144f010_VarType* BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(_14144f010_VarType* out, uint8_t* info, bool arr);
+_14144f010_VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(_14144f010_VarType* out, uint8_t* info, bool arr);
 void BSScript_Variable_Cleanup(_14144f010_Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(_14144f010_Variable* dst, void** objPtr);
 int BSScript_Object_DecRef(void* p);
@@ -123,7 +123,7 @@ _14144f010_Variable* BindScriptObject_14144f010(_14144f010_Variable* out, void* 
             _14144f010_VarType def;
             _14144f010_VarType* p;
             if (vm->ResolveType(0x50, &tp.ptr)) {
-                p = BSScript_TypeInfo_ctor_BSScriptTypeInfo(&tmp, &tp, false);
+                p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
                 def.raw = 1;
@@ -142,7 +142,7 @@ _14144f010_Variable* BindScriptObject_14144f010(_14144f010_Variable* out, void* 
         }
         if (objPtr.ptr) {
             _14144f010_VarType tmp2;
-            ResetVar_14144f010(out, *BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(&tmp2, info, false));
+            ResetVar_14144f010(out, *BSScript_TypeInfo_ctor_ObjectTypeInfo(&tmp2, info, false));
             BSScript_Variable_FromObject_BSScriptVariable(out, &objPtr.ptr);
         }
     }
@@ -296,7 +296,7 @@ void BSScript_Internal_BindCObject_TESQuest_BGSTESTopicInfoBindings(const BSTSma
 }   // namespace ns_BSScript_Internal_BindCObject_TESQuest_BGSTESTopicInfoBindings
 
 // @f4 0x14144f550
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTESTopicInfoBindings {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESTopicInfo_TESQuest {
 // The object the native function is bound to.
 struct Self_14144f550;
 // The object the native function returns.
@@ -347,7 +347,7 @@ void* BSScript_Internal_CreateVarFromValue_TESQuest_BGSTESTopicInfoBindings(void
 
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTESTopicInfoBindings(Variable_14144f550& arSelf,
+bool BSScript_NativeFunction0_StubHandler_CallStub_TESTopicInfo_TESQuest(Variable_14144f550& arSelf,
 	Return_14144f550* (*apStub)(IVirtualMachine_14144f550*, unsigned int, Self_14144f550*), VirtualMachine_14144f550* apVM,
 	unsigned int auiStackID, Variable_14144f550& arRetValue)
 {
@@ -361,4 +361,4 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTESTopicInfoBindings(Varia
 	}
 	return bSuccess;
 }
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTESTopicInfoBindings
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESTopicInfo_TESQuest

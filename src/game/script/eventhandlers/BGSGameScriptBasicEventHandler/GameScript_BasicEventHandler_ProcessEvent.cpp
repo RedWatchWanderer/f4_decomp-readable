@@ -184,13 +184,13 @@ namespace Workshop
 }
 
 // the per-thread memory context id
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // sets the thread's memory context for a scope
 struct MemoryContextScope
 {
-    explicit MemoryContextScope(uint32_t auiContext) : uiSaved(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiSaved; }
+    explicit MemoryContextScope(uint32_t auiContext) : uiSaved(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiSaved; }
 
     uint32_t uiSaved;
 };
@@ -492,8 +492,8 @@ BSTThreadScrapFunction<F>::BSTThreadScrapFunction(T&& aFunctor) : std::function<
 }
 
 
-extern const BSFixedString sOnEffectStartEventNameC_BGSGameScriptBasicEventHandler;    // sOnEffectStartEventNameC
-extern const BSFixedString sOnEffectFinishEventNameC_BGSGameScriptBasicEventHandler;    // sOnEffectFinishEventNameC
+extern const BSFixedString sOnEffectStartEventNameC;    // sOnEffectStartEventNameC
+extern const BSFixedString sOnEffectFinishEventNameC;    // sOnEffectFinishEventNameC
 
 // GameScript::HandlePolicy::GetHandleForActiveEffectID
 uint64_t GameScript_HandlePolicy_GetHandleForActiveEffectID(uint16_t ausUniqueID, uint32_t auiTargetFormID);
@@ -604,7 +604,7 @@ namespace BSScript
 }
 
 // vftable of the _Func_impl holding the active effect arguments lambda
-extern const void* const std_Func_impl_vftable_141[];
+extern const void* const std_Func_impl_vftable_lambda_0bc91e0e[];
 
 // the _Func_base whose vftable is set by hand
 template <class R, class A>
@@ -626,7 +626,7 @@ namespace std
 
         template <class _Other>
         _Func_impl(_Other&& _Val, const _Myalty& _Ax = _Myalty())
-            : ScrapFuncImplBase<bool, BSScrapArray<BSScript::Variable>&>(std_Func_impl_vftable_141), _Callee(std::forward<_Other>(_Val)), _Myal(_Ax)
+            : ScrapFuncImplBase<bool, BSScrapArray<BSScript::Variable>&>(std_Func_impl_vftable_lambda_0bc91e0e), _Callee(std::forward<_Other>(_Val)), _Myal(_Ax)
         {
         }
 
@@ -736,14 +736,14 @@ BSEventNotifyControl GameScript::BasicEventHandler::ProcessEvent(const TESActive
                 rObjectBindPolicy.InitScripts(hEffect);
                 ScrapFilterFunction kNoFilter;
                 ScrapArgsFunction kArgs(kSendArgs);
-                pVM->SendEvent(hEffect, sOnEffectStartEventNameC_BGSGameScriptBasicEventHandler, kArgs, kNoFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor>());
+                pVM->SendEvent(hEffect, sOnEffectStartEventNameC, kArgs, kNoFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor>());
             }
             else
             {
                 {
                     ScrapFilterFunction kNoFilter;
                     ScrapArgsFunction kArgs(kSendArgs);
-                    pVM->SendEvent(hEffect, sOnEffectFinishEventNameC_BGSGameScriptBasicEventHandler, kArgs, kNoFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor>());
+                    pVM->SendEvent(hEffect, sOnEffectFinishEventNameC, kArgs, kNoFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor>());
                 }
                 rGameVM.ForceReleaseObject(hEffect);
             }

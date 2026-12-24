@@ -68,13 +68,13 @@ public:
 
 extern PlayerCharacter *pPlayer_2;
 extern BSSceneGraph *Main_spWorldRoot;
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 extern TESWorldSpace *TESObjectREFR_GetWorldSpace(const TESObjectREFR *apThis);
 extern bool Actor_AdjustTeleportLocationForFollowers(Actor *apThis, TESObjectCELL *apCell, TESWorldSpace *apWorld, float afHeading, NiPoint3 &arInOutLocation);
 extern void Actor_WarpTo(Actor *apThis, const NiPoint3 &arPos, float fHeading, float fPitch, TESObjectCELL *apInterior, TESWorldSpace *apWorld, bool abUpdateData, bool abFromMount, bool abIgnorePlayerFollowerWarpRestrictions);
 extern void TESObjectDOOR_PlayerPullFollower();
-extern void UIUtils_PlayMenuSound_BGSSoundDescriptorForm_bool(const BGSSoundDescriptorForm *apSoundForm, bool abOverrideToUIOutputModel);
+extern void UIUtils_PlayMenuSound_BGSSoundDescriptorForm(const BGSSoundDescriptorForm *apSoundForm, bool abOverrideToUIOutputModel);
 extern DoorTeleportData *TESObjectREFR_GetTeleport(const TESObjectREFR *apThis);
 extern void TESObjectCELL_SkipVisibleDistantFadeForLoadedCells();
 extern BGSTerrainManager *TESWorldSpace_GetTerrainManager(TESWorldSpace *apThis, bool abAllowCreate);
@@ -102,7 +102,7 @@ void TESObjectDOOR::DoorTeleportPlayerArrivalCallback(__int64 aiArrivalData)
         TESObjectDOOR_PlayerPullFollower();
         BGSSoundDescriptorForm *pSound = reinterpret_cast<TESObjectDOOR *>(pDoor->data.pObjectReference)->pCloseSound;
         if (pSound)
-            UIUtils_PlayMenuSound_BGSSoundDescriptorForm_bool(pSound, true);
+            UIUtils_PlayMenuSound_BGSSoundDescriptorForm(pSound, true);
         if (TESObjectREFR_GetTeleport(pDoor))
             bAutosave = !TESObjectREFR_GetTeleport(pDoor)->GetNoAutosave();
     }
@@ -112,7 +112,7 @@ void TESObjectDOOR::DoorTeleportPlayerArrivalCallback(__int64 aiArrivalData)
             TESObjectCELL_SkipVisibleDistantFadeForLoadedCells();
             TESWorldSpace_GetTerrainManager(TESObjectREFR_GetWorldSpace(pPlayer_2), false)->Update(
                 Main_spWorldRoot->spCamera->m_kWorld.m_Translate, BGSTerrainManager::UT_2, false);
-        } else if (pCell->IsInterior() && BSTSingletonSDMBase_pinstanceS_15->bUpdateActorsInPlayerCell) {
+        } else if (pCell->IsInterior() && BSTSingletonSDMBase_pinstanceS_ProcessLists->bUpdateActorsInPlayerCell) {
             TESObjectCELL_ProcessActorsAnimPose(pPlayer_2->pParentCell);
         }
         if (bAutosave)

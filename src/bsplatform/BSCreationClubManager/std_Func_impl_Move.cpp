@@ -84,13 +84,13 @@ struct FuncImpl : ImplBase
 {
     virtual ~FuncImpl();
     __forceinline FuncImpl(const Lambda& val, const Alloc<FuncImpl>& ax = Alloc<FuncImpl>()) : _Callee(val), _Myal(ax) {}
-    FuncBase* std_Func_impl_Move_BSCreationClubManager_19(void* _Where);
+    FuncBase* std_Func_impl_Move_lambda_f0b55f18(void* _Where);
 
     Lambda _Callee;
     Alloc<FuncImpl> _Myal;
 };
 
-FuncBase* FuncImpl::std_Func_impl_Move_BSCreationClubManager_19(void* _Where)
+FuncBase* FuncImpl::std_Func_impl_Move_lambda_f0b55f18(void* _Where)
 {
     if (_Where == 0)
         _Where = _Myal.allocate(1);

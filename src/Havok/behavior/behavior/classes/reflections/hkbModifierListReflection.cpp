@@ -73,14 +73,14 @@ void* getVtablehkbModifierList()
 // @f4 0x142afdee0
 namespace ns_init_hkbModifierListClass {
 extern unsigned char hkbModifierListClass_Members[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char hkbModifierListClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbModifierListClass()
 {
-    hkClass_ctor(hkbModifierListClass, "hkbModifierList", hkbModifierClass_2, 104, 0, 0, 0, 0, hkbModifierListClass_Members, 1, 0, 0, 0, 0);
+    hkClass_ctor(hkbModifierListClass, "hkbModifierList", hkbModifierClass, 104, 0, 0, 0, 0, hkbModifierListClass_Members, 1, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkbModifierListClass
 
@@ -92,8 +92,8 @@ extern void (*hkbModifierListTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbModifierListTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbModifierListTypeInfo_m_vtable;
 extern unsigned __int64 hkbModifierListTypeInfo_m_size;
-extern char string_1584[];
-extern char string_2045[];
+extern char str_hkbModifierList[];
+extern char str_hkbModifierList_2[];
 void* getVtablehkbModifierList();
 void finishLoadedObjecthkbModifierList();
 void cleanupLoadedObjecthkbModifierList();
@@ -101,8 +101,8 @@ void cleanupLoadedObjecthkbModifierList();
 void init_hkbModifierListTypeInfo()
 {
 	void* pResult = getVtablehkbModifierList();
-	hkbModifierListTypeInfo = string_1584;
-	hkbModifierListTypeInfo_m_scopedName = string_2045;
+	hkbModifierListTypeInfo = str_hkbModifierList;
+	hkbModifierListTypeInfo_m_scopedName = str_hkbModifierList_2;
 	hkbModifierListTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbModifierList;
 	hkbModifierListTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbModifierList;
 	hkbModifierListTypeInfo_m_vtable = pResult;

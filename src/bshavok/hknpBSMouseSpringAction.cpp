@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141dc1f50
 namespace ns_hknpBSMouseSpringAction_ctor {
@@ -90,23 +91,23 @@ Object2* hknpBSMouseSpringAction_ctor(Object2* apArg1, Object* apArg2)
 }   // namespace ns_hknpBSMouseSpringAction_ctor
 
 // @f4 0x141dc2020
-namespace ns_hknpBSMouseSpringAction_applyAction_hknpWorld_float {
-void hknpBSMouseSpringAction_applyAction_hknpWorld_float_bool(void*, void*, void*, unsigned char);
+namespace ns_hknpBSMouseSpringAction_applyAction {
+void hknpBSMouseSpringAction_applyAction_bool(void*, void*, void*, unsigned char);
 
-int hknpBSMouseSpringAction_applyAction_hknpWorld_float(void* apArg1, void* apArg2, void* apArg3)
+int hknpBSMouseSpringAction_applyAction(void* apArg1, void* apArg2, void* apArg3)
 {
-    hknpBSMouseSpringAction_applyAction_hknpWorld_float_bool(apArg1, apArg2, apArg3, 1);
+    hknpBSMouseSpringAction_applyAction_bool(apArg1, apArg2, apArg3, 1);
     return 0;
 }
-}   // namespace ns_hknpBSMouseSpringAction_applyAction_hknpWorld_float
+}   // namespace ns_hknpBSMouseSpringAction_applyAction
 
 // @f4 0x141dc2040
 namespace ns_hknpBSMouseSpringAction_applyActionForPhysicsUpdate {
-void hknpBSMouseSpringAction_applyAction_hknpWorld_float_bool(void*, void*, void*, int);
+void hknpBSMouseSpringAction_applyAction_bool(void*, void*, void*, int);
 
 int hknpBSMouseSpringAction_applyActionForPhysicsUpdate(void* apArg1, void* apArg2, void* apArg3)
 {
-    hknpBSMouseSpringAction_applyAction_hknpWorld_float_bool(apArg1, apArg2, apArg3, 0);
+    hknpBSMouseSpringAction_applyAction_bool(apArg1, apArg2, apArg3, 0);
     return 0;
 }
 }   // namespace ns_hknpBSMouseSpringAction_applyActionForPhysicsUpdate
@@ -156,13 +157,13 @@ struct OutputObject
 };
 
 void hkTransformf_setMul(Float4x4* out, void* third, Float4x4* source);
-void hkMatrix3f_mul_hkMatrix3f(Float4x4* out, void* second);
+void hkMatrix3f_mul(Float4x4* out, void* second);
 
 void hknpBSMouseSpringAction_setGoalRotation(OutputObject* output, void* second, void* third)
 {
     Float4x4 local;
     hkTransformf_setMul(&local, third, &output->source);
-    hkMatrix3f_mul_hkMatrix3f(&local, second);
+    hkMatrix3f_mul(&local, second);
     output->result = local.rows;
 }
 }   // namespace ns_hknpBSMouseSpringAction_setGoalRotation
@@ -289,3 +290,30 @@ void* hknpBSMouseSpringAction_ScalarDeletingDestructor(hknpBSMouseSpringAction* 
     return self;
 }
 }   // namespace ns_hknpBSMouseSpringAction_scalar_deleting_dtor
+
+// @f4 0x142af8bc0
+namespace ns_init_bhkConvert_fBS2HkScaleSC_hknpBSMouseSpringAction {
+extern float fHk2BSScaleSC_hknpBSMouseSpringAction;
+extern float fBS2HkScaleSC_hknpBSMouseSpringAction;
+
+// Derives one global setting from another at startup.
+void init_bhkConvert_fBS2HkScaleSC_hknpBSMouseSpringAction()
+{
+    fBS2HkScaleSC_hknpBSMouseSpringAction = 1.0f / fHk2BSScaleSC_hknpBSMouseSpringAction;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_hknpBSMouseSpringAction
+
+// @f4 0x142af8be0
+namespace ns_init_bhkConvert_vBS2HkScaleSC_hknpBSMouseSpringAction {
+extern float fBS2HkScaleSC_hknpBSMouseSpringAction;
+extern float vBS2HkScaleSC_hknpBSMouseSpringAction;
+extern float vBS2HkScaleSC_m128_f32_1_hknpBSMouseSpringAction;
+extern float vBS2HkScaleSC_m128_f32_2_hknpBSMouseSpringAction;
+
+void init_bhkConvert_vBS2HkScaleSC_hknpBSMouseSpringAction()
+{
+	vBS2HkScaleSC_hknpBSMouseSpringAction = fBS2HkScaleSC_hknpBSMouseSpringAction;
+	vBS2HkScaleSC_m128_f32_1_hknpBSMouseSpringAction = fBS2HkScaleSC_hknpBSMouseSpringAction;
+	vBS2HkScaleSC_m128_f32_2_hknpBSMouseSpringAction = fBS2HkScaleSC_hknpBSMouseSpringAction;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_hknpBSMouseSpringAction

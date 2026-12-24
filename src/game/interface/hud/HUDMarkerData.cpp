@@ -10,27 +10,27 @@
 #include <intrin.h>
 
 // @f4 0x140a385e0
-namespace ns_lambda_3917b636_operator_call_HUDMarkerData {
+namespace ns_HUDMarkerData_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_HUDMarkerData(uint32_t* key, uint64_t* value) {
+bool HUDMarkerData_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_HUDMarkerData
+}   // namespace ns_HUDMarkerData_lambda_3917b636_operator_call
 
 // @f4 0x140a38630
-namespace ns_lambda_4b841932_operator_call_HUDMarkerData {
+namespace ns_HUDMarkerData_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -38,26 +38,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_HUDMarkerData(void* context, ManagedObject* const& object)
+bool HUDMarkerData_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_HUDMarkerData
+}   // namespace ns_HUDMarkerData_lambda_4b841932_operator_call
 
 // @f4 0x140a38680
-namespace ns_HUDMarkerData_ctor_void {
+namespace ns_HUDMarkerData_ctor {
 struct Object;
 
 struct Object
@@ -75,7 +75,7 @@ struct Object
 };
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern unsigned __int64 NiPoint2_ZERO;
@@ -83,7 +83,7 @@ extern unsigned __int64 NiPoint2_ZERO;
 Object* HUDMarkerData_ctor(Object* apThis)
 {
 	apThis->u0 = BSUntypedPointerHandle_21_5_hNull;
-	apThis->f4 = NiPoint3_ZERO_2;
+	apThis->f4 = NiPoint3_ZERO;
 	apThis->f8 = NiPoint3_ZERO_y;
 	float v0 = NiPoint3_ZERO_z;
 	apThis->fc = v0;
@@ -96,7 +96,7 @@ Object* HUDMarkerData_ctor(Object* apThis)
 	apThis->u34 = 0;
 	return apThis;
 }
-}   // namespace ns_HUDMarkerData_ctor_void
+}   // namespace ns_HUDMarkerData_ctor
 
 // @f4 0x140a38940
 namespace ns_HUDMarkerData_GetMajorFrame {
@@ -277,7 +277,7 @@ struct MapMarker {
 
 extern BSFixedString BSFixedStringCS_QEmptyString_empty;
 extern unsigned BSFixedStringCS_QEmptyString_local_static_guard;
-extern const char string_2[];
+extern const char str_empty[];
 void BSFixedStringCS_ctor_char(BSFixedString*, const char*);
 void atexit_BSFixedStringCS_QEmptyString_empty();
 int atexit_atonexit(void (*cleanup)());
@@ -466,7 +466,7 @@ const BSFixedString& HUDMarkerData_GetFlashSymbolNameForMapMarker(const MapMarke
     default:
         if (!(BSFixedStringCS_QEmptyString_local_static_guard & 1)) {
             BSFixedStringCS_QEmptyString_local_static_guard |= 1;
-            BSFixedStringCS_ctor_char(&BSFixedStringCS_QEmptyString_empty, string_2);
+            BSFixedStringCS_ctor_char(&BSFixedStringCS_QEmptyString_empty, str_empty);
             atexit_atonexit(atexit_BSFixedStringCS_QEmptyString_empty);
         }
         return BSFixedStringCS_QEmptyString_empty;
@@ -2355,7 +2355,7 @@ const FixedString* nsHUDMarkerData_QCSTeammateMarker()
 
 // @f4 0x140a3b540
 namespace ns_nsHUDMarkerData_QCSBottlingPlantMarker {
-extern int S94_HUDMarkerData;
+extern int S94;
 extern unsigned char BottlingPlantMarkerStr[];
 void BSFixedStringCS_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
@@ -2363,9 +2363,9 @@ void atexit_nsHUDMarkerData_QCSBottlingPlantMarker_BottlingPlantMarkerStr();
 
 void* nsHUDMarkerData_QCSBottlingPlantMarker()
 {
-    if ((S94_HUDMarkerData & 1) == 0)
+    if ((S94 & 1) == 0)
     {
-        S94_HUDMarkerData = S94_HUDMarkerData | 1;
+        S94 = S94 | 1;
         BSFixedStringCS_ctor_char(BottlingPlantMarkerStr, "BottlingPlantMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSBottlingPlantMarker_BottlingPlantMarkerStr);
     }
@@ -2375,7 +2375,7 @@ void* nsHUDMarkerData_QCSBottlingPlantMarker()
 
 // @f4 0x140a3b5a0
 namespace ns_nsHUDMarkerData_QCSGalacticMarker {
-extern int S95_HUDMarkerData;
+extern int S95;
 extern unsigned char GalacticMarkerStr[];
 void BSFixedStringCS_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
@@ -2383,9 +2383,9 @@ void atexit_nsHUDMarkerData_QCSGalacticMarker_GalacticMarkerStr();
 
 void* nsHUDMarkerData_QCSGalacticMarker()
 {
-    if ((S95_HUDMarkerData & 1) == 0)
+    if ((S95 & 1) == 0)
     {
-        S95_HUDMarkerData = S95_HUDMarkerData | 1;
+        S95 = S95 | 1;
         BSFixedStringCS_ctor_char(GalacticMarkerStr, "GalacticMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSGalacticMarker_GalacticMarkerStr);
     }
@@ -2395,7 +2395,7 @@ void* nsHUDMarkerData_QCSGalacticMarker()
 
 // @f4 0x140a3b600
 namespace ns_nsHUDMarkerData_QCSHubMarker {
-extern int S96_HUDMarkerData;
+extern int S96;
 extern unsigned char HubMarkerStr[];
 void BSFixedStringCS_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
@@ -2403,9 +2403,9 @@ void atexit_nsHUDMarkerData_QCSHubMarker_HubMarkerStr();
 
 void* nsHUDMarkerData_QCSHubMarker()
 {
-    if ((S96_HUDMarkerData & 1) == 0)
+    if ((S96 & 1) == 0)
     {
-        S96_HUDMarkerData = S96_HUDMarkerData | 1;
+        S96 = S96 | 1;
         BSFixedStringCS_ctor_char(HubMarkerStr, "HubMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSHubMarker_HubMarkerStr);
     }
@@ -2415,9 +2415,9 @@ void* nsHUDMarkerData_QCSHubMarker()
 
 // @f4 0x140a3b660
 namespace ns_nsHUDMarkerData_QCSKiddieKingdomeMarker {
-extern const char string_575[];  // "KiddieKingdomeMarker"
-extern unsigned char KiddieKingdomeMarkerStr_HUDMarkerData[];  // the static KiddieKingdomeMarkerStr
-extern unsigned S97_HUDMarkerData;         // its one-time-initialization guard
+extern const char str_KiddieKingdomeMarker[];  // "KiddieKingdomeMarker"
+extern unsigned char KiddieKingdomeMarkerStr[];  // the static KiddieKingdomeMarkerStr
+extern unsigned S97;         // its one-time-initialization guard
 
 void BSFixedStringCS_ctor_char(__int64, __int64);  // BSFixedStringCS::BSFixedStringCS(const char*)  // src: PDB 1.10.155
 void atexit_atonexit(__int64);           // register an atexit callback
@@ -2426,13 +2426,13 @@ void atexit_nsHUDMarkerData_QCSKiddieKingdomeMarker_KiddieKingdomeMarkerStr();  
 // nsHUDMarkerData::QCSKiddieKingdomeMarker  // src: PDB 1.10.155
 const unsigned char* nsHUDMarkerData_QCSKiddieKingdomeMarker()
 {
-	if ((S97_HUDMarkerData & 1) == 0)
+	if ((S97 & 1) == 0)
 	{
-		S97_HUDMarkerData |= 1;
-		BSFixedStringCS_ctor_char((__int64)KiddieKingdomeMarkerStr_HUDMarkerData, (__int64)string_575);
+		S97 |= 1;
+		BSFixedStringCS_ctor_char((__int64)KiddieKingdomeMarkerStr, (__int64)str_KiddieKingdomeMarker);
 		atexit_atonexit((__int64)&atexit_nsHUDMarkerData_QCSKiddieKingdomeMarker_KiddieKingdomeMarkerStr);
 	}
-	return KiddieKingdomeMarkerStr_HUDMarkerData;
+	return KiddieKingdomeMarkerStr;
 }
 }   // namespace ns_nsHUDMarkerData_QCSKiddieKingdomeMarker
 
@@ -2443,7 +2443,7 @@ struct MonorailMarkerName {
 };
 
 extern MonorailMarkerName MonorailMarkerStr;
-extern uint32_t S98_HUDMarkerData;
+extern uint32_t S98;
 
 void BSFixedStringCS_ctor_char(MonorailMarkerName* name, const char* text);
 void atexit_nsHUDMarkerData_QCSMonorailMarker_MonorailMarkerStr();
@@ -2452,10 +2452,10 @@ int atexit_atonexit(void (*callback)());
 // src: string "MonorailMarker" used to initialize the cached marker name.
 const MonorailMarkerName& GetMonorailMarkerName()
 {
-    const uint32_t flags = S98_HUDMarkerData;
+    const uint32_t flags = S98;
     MonorailMarkerName* name = &MonorailMarkerStr;
     if ((flags & 1) == 0) {
-        S98_HUDMarkerData = flags | 1;
+        S98 = flags | 1;
         BSFixedStringCS_ctor_char(name, "MonorailMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSMonorailMarker_MonorailMarkerStr);
     }
@@ -2465,7 +2465,7 @@ const MonorailMarkerName& GetMonorailMarkerName()
 
 // @f4 0x140a3b720
 namespace ns_nsHUDMarkerData_QCSRidesMarker {
-extern int S99_HUDMarkerData;
+extern int S99;
 extern unsigned char RidesMarkerStr[];
 void BSFixedStringCS_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
@@ -2473,9 +2473,9 @@ void atexit_nsHUDMarkerData_QCSRidesMarker_RidesMarkerStr();
 
 void* nsHUDMarkerData_QCSRidesMarker()
 {
-    if ((S99_HUDMarkerData & 1) == 0)
+    if ((S99 & 1) == 0)
     {
-        S99_HUDMarkerData = S99_HUDMarkerData | 1;
+        S99 = S99 | 1;
         BSFixedStringCS_ctor_char(RidesMarkerStr, "RidesMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSRidesMarker_RidesMarkerStr);
     }
@@ -2525,7 +2525,7 @@ void* nsHUDMarkerData_QCSWildWestMarker()
 
 // @f4 0x140a3b840
 namespace ns_nsHUDMarkerData_QCSPOIMarker {
-extern int S102_HUDMarkerData;
+extern int S102;
 extern unsigned char POIMarkerStr[];
 void BSFixedStringCS_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
@@ -2533,9 +2533,9 @@ void atexit_nsHUDMarkerData_QCSPOIMarker_POIMarkerStr();
 
 void* nsHUDMarkerData_QCSPOIMarker()
 {
-    if ((S102_HUDMarkerData & 1) == 0)
+    if ((S102 & 1) == 0)
     {
-        S102_HUDMarkerData = S102_HUDMarkerData | 1;
+        S102 = S102 | 1;
         BSFixedStringCS_ctor_char(POIMarkerStr, "POIMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSPOIMarker_POIMarkerStr);
     }
@@ -2551,7 +2551,7 @@ struct FixedString
     const char* data;
 };
 
-extern uint32_t S103_HUDMarkerData;
+extern uint32_t S103;
 extern FixedString DisciplesMarkerStr;
 
 void BSFixedStringCS_ctor_char(FixedString* string, const char* text);
@@ -2561,9 +2561,9 @@ void atexit_nsHUDMarkerData_QCSDisciplesMarker_DisciplesMarkerStr();
 // The marker name, built on first use and released at exit.
 const FixedString* nsHUDMarkerData_QCSDisciplesMarker()
 {
-    if (!(S103_HUDMarkerData & 1))
+    if (!(S103 & 1))
     {
-        S103_HUDMarkerData |= 1;
+        S103 |= 1;
         BSFixedStringCS_ctor_char(&DisciplesMarkerStr, "DisciplesMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSDisciplesMarker_DisciplesMarkerStr);
     }
@@ -2573,7 +2573,7 @@ const FixedString* nsHUDMarkerData_QCSDisciplesMarker()
 
 // @f4 0x140a3b900
 namespace ns_nsHUDMarkerData_QCSPackMarker {
-extern int S104_HUDMarkerData;
+extern int S104;
 extern unsigned char PackMarkerStr[];
 void BSFixedStringCS_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
@@ -2581,9 +2581,9 @@ void atexit_nsHUDMarkerData_QCSPackMarker_PackMarkerStr();
 
 void* nsHUDMarkerData_QCSPackMarker()
 {
-    if ((S104_HUDMarkerData & 1) == 0)
+    if ((S104 & 1) == 0)
     {
-        S104_HUDMarkerData = S104_HUDMarkerData | 1;
+        S104 = S104 | 1;
         BSFixedStringCS_ctor_char(PackMarkerStr, "PackMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSPackMarker_PackMarkerStr);
     }
@@ -2593,7 +2593,7 @@ void* nsHUDMarkerData_QCSPackMarker()
 
 // @f4 0x140a3b960
 namespace ns_nsHUDMarkerData_QCSOperatorsMarker {
-extern int S105_HUDMarkerData;
+extern int S105;
 extern unsigned char OperatorsMarkerStr[];
 void BSFixedStringCS_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
@@ -2601,9 +2601,9 @@ void atexit_nsHUDMarkerData_QCSOperatorsMarker_OperatorsMarkerStr();
 
 void* nsHUDMarkerData_QCSOperatorsMarker()
 {
-    if ((S105_HUDMarkerData & 1) == 0)
+    if ((S105 & 1) == 0)
     {
-        S105_HUDMarkerData = S105_HUDMarkerData | 1;
+        S105 = S105 | 1;
         BSFixedStringCS_ctor_char(OperatorsMarkerStr, "OperatorsMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSOperatorsMarker_OperatorsMarkerStr);
     }
@@ -2612,47 +2612,47 @@ void* nsHUDMarkerData_QCSOperatorsMarker()
 }   // namespace ns_nsHUDMarkerData_QCSOperatorsMarker
 
 // @f4 0x140a3b9d0
-namespace ns_lambda_89de7597_operator_call {
+namespace ns_HUDMarkerData_lambda_89de7597_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_89de7597_operator_call(uint32_t* key, uint64_t* value) {
+bool HUDMarkerData_lambda_89de7597_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_89de7597_operator_call
+}   // namespace ns_HUDMarkerData_lambda_89de7597_operator_call
 
 // @f4 0x140a3ba50
-namespace ns_lambda_696d31bf_operator_call {
+namespace ns_HUDMarkerData_lambda_696d31bf_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_696d31bf_operator_call(uint32_t* key, uint64_t* value) {
+bool HUDMarkerData_lambda_696d31bf_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_696d31bf_operator_call
+}   // namespace ns_HUDMarkerData_lambda_696d31bf_operator_call
 
 // @f4 0x140a3bae0
-namespace ns_lambda_a1da7e27_operator_call {
+namespace ns_HUDMarkerData_lambda_a1da7e27_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2660,26 +2660,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a1da7e27_operator_call(void* context, ManagedObject* const& object)
+bool HUDMarkerData_lambda_a1da7e27_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_a1da7e27_operator_call
+}   // namespace ns_HUDMarkerData_lambda_a1da7e27_operator_call
 
 // @f4 0x140a3bb30
-namespace ns_lambda_a1da7e27_helper_func_cdecl {
+namespace ns_HUDMarkerData_lambda_a1da7e27_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2687,48 +2687,48 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a1da7e27_helper_func_cdecl(ManagedObject* const& object)
+bool HUDMarkerData_lambda_a1da7e27_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_a1da7e27_helper_func_cdecl
+}   // namespace ns_HUDMarkerData_lambda_a1da7e27_helper_func_cdecl
 
 // @f4 0x140a3bbb0
-namespace ns_lambda_2b60c168_operator_call {
+namespace ns_HUDMarkerData_lambda_2b60c168_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_2b60c168_operator_call(void*, void** handle)
+bool HUDMarkerData_lambda_2b60c168_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_2b60c168_operator_call
+}   // namespace ns_HUDMarkerData_lambda_2b60c168_operator_call
 
 // @f4 0x140a3bbd0
-namespace ns_lambda_2b60c168_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_HUDMarkerData_lambda_2b60c168_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_2b60c168_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+bool HUDMarkerData_lambda_2b60c168_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_lambda_2b60c168_helper_func_cdecl
+}   // namespace ns_HUDMarkerData_lambda_2b60c168_helper_func_cdecl
 
 // @f4 0x142a7a630
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMarkerData {
@@ -2778,59 +2778,59 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDMarkerData
 
 // @f4 0x142a7a6c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerData {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerData;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerData()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerData);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerData
 
 // @f4 0x142a7a6d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HUDMarkerData {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_2;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HUDMarkerData;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HUDMarkerData()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_2);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HUDMarkerData);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HUDMarkerData
 
 // @f4 0x142a7a6e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerData {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_3;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerData;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerData()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_3);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerData);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerData
 
 // @f4 0x142a7a6f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_4 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HUDMarkerData {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_4;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HUDMarkerData;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HUDMarkerData()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_4);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HUDMarkerData);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HUDMarkerData
 
 // @f4 0x142a7a700
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_5 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerData {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_5;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerData;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerData()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_5);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerData);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerData
 
 // @f4 0x142a7a710
 namespace ns_init_HUDMarkerData_fMarkerFullAlphaDistanceSqr {
@@ -2882,11 +2882,11 @@ void init_DEG_1_HUDMarkerData()
 // @f4 0x142a7a790
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDMarkerData {
 extern unsigned char EmptyIdentifierSC_HUDMarkerData[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_HUDMarkerData()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_HUDMarkerData, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDMarkerData, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDMarkerData
 
@@ -2968,7 +2968,7 @@ void init_bhkConvert_vHk2BSScaleSC_HUDMarkerData()
 // @f4 0x142bc8da0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMarkerData {
 extern "C" {
-extern uint8_t BSTSingletonSDMBase_pinstanceS_3;
+extern uint8_t BSTSingletonSDMBase_pinstanceS_Pathing;
 long _InterlockedExchangeAdd(long* p, long value);
 }
 
@@ -2981,7 +2981,7 @@ struct Elem {
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMarkerData()
 {
     int i = 0x1fffff;
-    Elem* p = (Elem*)&BSTSingletonSDMBase_pinstanceS_3;
+    Elem* p = (Elem*)&BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         void* obj = p->obj;
@@ -2998,49 +2998,49 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMarkerData
 
 // @f4 0x142bc8e00
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerData {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerData()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerData
 
 // @f4 0x142bc8e10
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HUDMarkerData {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HUDMarkerData()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HUDMarkerData
 
 // @f4 0x142bc8e20
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerData {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerData()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerData
 
 // @f4 0x142bc8e30
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HUDMarkerData {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HUDMarkerData()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HUDMarkerData
 
 // @f4 0x142bc8e40
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerData {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerData()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMarkerData_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerData
 
 // @f4 0x142bc8e50
 namespace ns_atexit_nsHUDMarkerData_QCSAbovePlayer_AbovePlayerStr {
@@ -3476,10 +3476,10 @@ void atexit_nsHUDMarkerData_QCSJunkyardMarker_JunkyardMarkerStr() { BSFixedStrin
 namespace ns_atexit_nsHUDMarkerData_QCSKiddieKingdomeMarker_KiddieKingdomeMarkerStr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char KiddieKingdomeMarkerStr_HUDMarkerData;
+extern char KiddieKingdomeMarkerStr;
 void BSFixedStringCS_dtor(void *object);
 
-void atexit_nsHUDMarkerData_QCSKiddieKingdomeMarker_KiddieKingdomeMarkerStr() { BSFixedStringCS_dtor(&KiddieKingdomeMarkerStr_HUDMarkerData); }
+void atexit_nsHUDMarkerData_QCSKiddieKingdomeMarker_KiddieKingdomeMarkerStr() { BSFixedStringCS_dtor(&KiddieKingdomeMarkerStr); }
 }   // namespace ns_atexit_nsHUDMarkerData_QCSKiddieKingdomeMarker_KiddieKingdomeMarkerStr
 
 // @f4 0x142bc9110

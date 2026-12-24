@@ -1,12 +1,12 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
-struct ScopedMemoryContext_1414243b0
+struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext_1414243b0(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext_1414243b0() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -88,11 +88,11 @@ struct ParameterInfo
     TypeInfo type;   // 0x08
 };
 
-class BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int_
+class BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_
 {
 public:
-    BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int_(const char* name, const char* className, bool isStatic, uint32_t parameterCount);
-    virtual ~BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int_();
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_(const char* name, const char* className, bool isStatic, uint32_t parameterCount);
+    virtual ~BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_();
 
     char pad08[0x20];
     TypeInfo returnType;         // 0x28
@@ -101,7 +101,7 @@ public:
 };
 
 template <class Base, class R, class A1>
-class NativeFunction1 : public BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int_
+class NativeFunction1 : public BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_
 {
 public:
     typedef R (*Stub)(IVirtualMachine*, uint32_t, TESObjectREFR*, Actor*);
@@ -122,9 +122,9 @@ inline BSScript::TypeInfo QTypeInfoOf(BSScript::IVirtualMachine& arVM)
 // src: PC_PDB_2019 0x1414243b0
 template <>
 BSScript::NativeFunction1<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREFR*>, Actor*>::NativeFunction1(const char* asName, const char* asObjName, Stub apStub, const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount>& apVM)
-    : BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int_(asName, asObjName, false, 1), callback(apStub)
+    : BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_(asName, asObjName, false, 1), callback(apStub)
 {
-    ScopedMemoryContext_1414243b0 context(0x12);
+    ScopedMemoryContext context(0x12);
     TypeInfo ret = ArrayWrapper<TESObjectREFR*>::QTypeInfo(*apVM.pObject);
     returnType = ret;
     parameters[0].type = ::QTypeInfoOf(*apVM.pObject);

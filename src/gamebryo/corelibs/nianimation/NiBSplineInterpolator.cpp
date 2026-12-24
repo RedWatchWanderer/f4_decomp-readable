@@ -864,7 +864,7 @@ RefCell42a* NiPointer_NiBSplineBasisData_operator_assign(RefCell42a* self, RefCo
 }   // namespace ns_NiPointer_NiBSplineBasisData_operator_assign
 
 // @f4 0x141c55ff0
-namespace ns_NiPointer_NiBSplineData_operator_assign_NiPointer_NiBSplineData {
+namespace ns_NiPointer_NiBSplineData_operator_assign_NiBSplineInterpolator {
 class OwnedRef {
 public:
     virtual ~OwnedRef();
@@ -873,7 +873,7 @@ public:
 };
 
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiBSplineData_operator_assign_NiPointer_NiBSplineData(OwnedRef** destination, OwnedRef* const* source) {
+OwnedRef** NiPointer_NiBSplineData_operator_assign_NiBSplineInterpolator(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
     auto previous = *destination;
     if (previous != next) {
@@ -887,7 +887,7 @@ OwnedRef** NiPointer_NiBSplineData_operator_assign_NiPointer_NiBSplineData(Owned
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiBSplineData_operator_assign_NiPointer_NiBSplineData
+}   // namespace ns_NiPointer_NiBSplineData_operator_assign_NiBSplineInterpolator
 
 // @f4 0x141c56050
 namespace ns_NiBSplineInterpolator_scalar_deleting_dtor {

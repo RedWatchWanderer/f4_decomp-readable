@@ -9,22 +9,24 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include <new>
+#include <xmmintrin.h>
+#include <math.h>
 
 // @f4 0x140d19080
-namespace ns_lambda_3917b636_operator_call_BGSImpactManager {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSImpactManager_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_BGSImpactManager(unsigned int* apValue, void** appObject)
+bool BGSImpactManager_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSImpactManager
+}   // namespace ns_BGSImpactManager_lambda_3917b636_operator_call
 
 // @f4 0x140d190d0
-namespace ns_lambda_4b841932_operator_call_BGSImpactManager {
+namespace ns_BGSImpactManager_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -32,34 +34,34 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_BGSImpactManager(void* context, ManagedObject* const& object)
+bool BGSImpactManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSImpactManager
+}   // namespace ns_BGSImpactManager_lambda_4b841932_operator_call
 
 // @f4 0x140d19260
 namespace ns_BGSImpactManager_SoundHandlePool_PlayInstance {
 extern "C" __declspec(dllimport) unsigned long long __stdcall GetTickCount64();
 
-struct NiPoint3_140d19260
+struct LocalNiPoint3
 {
     float x, y, z;
-    NiPoint3_140d19260() {}
-    NiPoint3_140d19260(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3_140d19260 operator-(const NiPoint3_140d19260& other) const { return NiPoint3_140d19260(x - other.x, y - other.y, z - other.z); }
+    LocalNiPoint3() {}
+    LocalNiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    LocalNiPoint3 operator-(const LocalNiPoint3& other) const { return LocalNiPoint3(x - other.x, y - other.y, z - other.z); }
     float SqrLength() const { return x * x + y * y + z * z; }
 };
 
@@ -76,16 +78,16 @@ struct Slot
 
     bool BSSoundHandle_IsValid();                    // is the slot busy
     void BSSoundHandle_Stop();                    // stop the current source
-    void PlayOneShot_BGSImpactManager(Source* source, const NiPoint3_140d19260* position, Extra* extra, bool immediate);
+    void PlayOneShot(Source* source, const LocalNiPoint3* position, Extra* extra, bool immediate);
 };
 
 struct Listener
 {
-    const NiPoint3_140d19260* BSAudioManager_GetListenerPosition();   // listener position
+    const LocalNiPoint3* BSAudioManager_GetListenerPosition();   // listener position
 };
 Listener* BSAudioManager_QInstance();
 
-bool ImpactSoundDistanceTest(Source* source, const NiPoint3_140d19260* position);
+bool ImpactSoundDistanceTest(Source* source, const LocalNiPoint3* position);
 float BGSSoundDescriptorForm_GetMaxAudibleDistance(Source* source);  // falloff distance
 
 extern float real_3f800000;                  // minimum falloff distance
@@ -96,16 +98,16 @@ struct SlotPool
     char pad08[8];
     uint32_t count;                          // 0x10
 
-    bool BGSImpactManager_SoundHandlePool_PlayInstance(Source* source, const NiPoint3_140d19260* position, Extra* extra);
+    bool BGSImpactManager_SoundHandlePool_PlayInstance(Source* source, const LocalNiPoint3* position, Extra* extra);
 };
 
 // Assigns the source to a free slot, or steals the oldest slot whose source scores worse.
-bool SlotPool::BGSImpactManager_SoundHandlePool_PlayInstance(Source* source, const NiPoint3_140d19260* position, Extra* extra)
+bool SlotPool::BGSImpactManager_SoundHandlePool_PlayInstance(Source* source, const LocalNiPoint3* position, Extra* extra)
 {
     if (!source || !ImpactSoundDistanceTest(source, position))
         return false;
     Slot* best = 0;
-    NiPoint3_140d19260 listener = *BSAudioManager_QInstance()->BSAudioManager_GetListenerPosition();
+    LocalNiPoint3 listener = *BSAudioManager_QInstance()->BSAudioManager_GetListenerPosition();
     float dy = listener.y - position->y;
     float dx = listener.x - position->x;
     float dz = listener.z - position->z;
@@ -131,7 +133,7 @@ bool SlotPool::BGSImpactManager_SoundHandlePool_PlayInstance(Source* source, con
         best->lastUsed = GetTickCount64();
         best->score = score;
         best->BSSoundHandle_Stop();
-        best->PlayOneShot_BGSImpactManager(source, position, extra, false);
+        best->PlayOneShot(source, position, extra, false);
     }
     return true;
 }
@@ -158,7 +160,7 @@ struct BGSImpactData // src: PDB 1.10.155
     BGSSoundDescriptorForm* pSound2;
 };
 
-extern bool PlayOneShot_BGSImpactManager(BSSoundHandle*, BGSSoundDescriptorForm*, const NiPoint3&, NiAVObject*, bool);
+extern bool PlayOneShot(BSSoundHandle*, BGSSoundDescriptorForm*, const NiPoint3&, NiAVObject*, bool);
 extern bool BGSImpactManager_SoundHandlePool_PlayInstance(void*, BGSSoundDescriptorForm*, const NiPoint3&, NiAVObject*);
 
 struct BGSImpactManager
@@ -204,10 +206,10 @@ bool BGSImpactManager::PlayImpactDataSounds(ImpactSoundData& arSD, const ImpactS
         if (arSD.bPlaySound1)
         {
             BGSSoundDescriptorForm* sound = arSD.rImpactData.pSound1;
-            sound1Played = PlayOneShot_BGSImpactManager(pHandle1, sound, arSD.rLocation, arSD.pObjectToFollow, arSD.bLowPriority);
+            sound1Played = PlayOneShot(pHandle1, sound, arSD.rLocation, arSD.pObjectToFollow, arSD.bLowPriority);
         }
         if (arSD.bPlaySound2)
-            result = PlayOneShot_BGSImpactManager(pHandle2, arSD.rImpactData.pSound2, arSD.rLocation, arSD.pObjectToFollow, arSD.bLowPriority);
+            result = PlayOneShot(pHandle2, arSD.rImpactData.pSound2, arSD.rLocation, arSD.pObjectToFollow, arSD.bLowPriority);
         else
             return sound1Played;
     }
@@ -241,7 +243,7 @@ struct Worker {
     bool initialized;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 void BSTArray_BGSImpactManagerDebugDatum_BSTArrayHeapAllocator_SetSize(Worker* worker, uint32_t arg);
@@ -251,11 +253,11 @@ void BGSImpactManager_ImpactDebugDataManager_Enable(Worker* worker, uint32_t arg
     BSSpinLock* lock = &worker->lock;
     BSSpinLock_Lock(lock, 0);
     if (!worker->initialized) {
-        uint32_t saved = etMemContextS_2;
-        etMemContextS_2 = 8;
+        uint32_t saved = etMemContextS;
+        etMemContextS = 8;
         BSTArray_BGSImpactManagerDebugDatum_BSTArrayHeapAllocator_SetSize(worker, arg);
         worker->initialized = true;
-        etMemContextS_2 = saved;
+        etMemContextS = saved;
     }
     lock->Unlock();
 }
@@ -269,7 +271,7 @@ namespace ns_BGSImpactManager_ImpactDebugDataManager_ChangeDebugLogLevel {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();   // BSSpinLock::Lock
 
 // BSSpinLock::Unlock, inlined.  src: modding community
-inline void Unlock140d1b0e0(BSSpinLock& lock)
+inline void LocalUnlock(BSSpinLock& lock)
 {
     uint32_t count = lock.lockCount;
     if (count - 1 == 0) {
@@ -301,7 +303,7 @@ void LeveledObject::AdjustLevel(bool increase)
         if (level > 0)
             --level;
     }
-    Unlock140d1b0e0(lock);
+    LocalUnlock(lock);
 }
 }   // namespace ns_BGSImpactManager_ImpactDebugDataManager_ChangeDebugLogLevel
 
@@ -447,7 +449,7 @@ public:
 // Hands every element of the array to the harvester:
 // BSTArray<BGSImpactManagerDebugDatum, BSTArrayHeapAllocator>::ForEach<BGSImpactManager::IBGSImpactHarvester>
 // src: PC_PDB_2019 0x140d1c360
-void BSTArray_ForEach_BGSImpactManager_IBGSImpactHarvester(BSTArray<BGSImpactManager::BGSImpactManagerDebugDatum, BSTArrayHeapAllocator>& arArray,
+void BSTArray_ForEach_BGSImpactManagerDebugDatum(BSTArray<BGSImpactManager::BGSImpactManagerDebugDatum, BSTArrayHeapAllocator>& arArray,
                    BGSImpactManager::IBGSImpactHarvester& arHarvester);
 
 namespace BGSImpactManager {
@@ -474,7 +476,7 @@ void BGSImpactManager::ImpactDebugDataManager::Harvest(BGSImpactManager::IBGSImp
         // Drop what the tracker slot held and let the harvester rebuild it.
         BGSImpactManagerDebugDatum emptyDatum = { 0, 0, 0, 0 };
         DebugData[uiTrackerIndex] = emptyDatum;
-        BSTArray_ForEach_BGSImpactManager_IBGSImpactHarvester(DebugData, arHarvester);
+        BSTArray_ForEach_BGSImpactManagerDebugDatum(DebugData, arHarvester);
         bDataChanged = false;
     }
 
@@ -558,13 +560,13 @@ namespace ns_GetDefaultWaterMaterialID {
 extern unsigned char DefaultWaterName[];
 extern uint32_t uicrc_BGSImpactManager;
 
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, void*, uint32_t, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, void*, uint32_t, int);
 void* BSFixedString_QString(void*);
 
 uint32_t GetDefaultWaterMaterialID()
 {
     if (uicrc_BGSImpactManager == 0) {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&uicrc_BGSImpactManager, BSFixedString_QString(DefaultWaterName), 1, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&uicrc_BGSImpactManager, BSFixedString_QString(DefaultWaterName), 1, 0);
     }
     return uicrc_BGSImpactManager;
 }
@@ -673,7 +675,7 @@ struct FixedStringState {
 };
 
 extern WorldSpaceSourceState* tes_2;
-extern DataHandlerState* BSTSingletonSDMBase_pinstanceS_17;
+extern DataHandlerState* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern uint32_t uicrc_BGSImpactManager;
 extern FixedStringState DefaultWaterName;
 
@@ -681,11 +683,11 @@ WorldSpaceState* TES_GetWorldSpace(WorldSpaceSourceState* source);
 CellState* TESDataHandler_GetCellFromWorldCoord(DataHandlerState* handler, float x, float y, WorldSpaceState* world, bool useCached);
 float Actor_IsPointDeepUnderWater(Object* actor, LocationState* location, CellState* cell, void* handle);
 const char* BSFixedString_QString(FixedStringState* string);
-uint32_t BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uint32_t& crc, const char* __restrict text, uint32_t mode, uint32_t initial);
+uint32_t BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t& crc, const char* __restrict text, uint32_t mode, uint32_t initial);
 CharControllerState* Actor_GetCharController(Object* actor);
 LandState* TESObjectCELL_GetLand(CellState* cell);
 bool TESObjectLAND_GetCoordData(LandState* land, CoordData* data, LocationState* location, uint32_t flags);
-LandTextureState* TESObjectLAND_GetMainTexture_u_char_u_short(LandState* land, uint8_t surface, uint16_t texture);
+LandTextureState* TESObjectLAND_GetMainTexture_uchar(LandState* land, uint8_t surface, uint16_t texture);
 uint32_t TESLandTexture_GetHavokMaterialType(LandTextureState* texture);
 bool TESObjectCELL_GetLandHeight(CellState* cell, LocationState* location, float& height);
 
@@ -705,7 +707,7 @@ static inline uint32_t GetWaterMaterial(Object* actor)
     if (uicrc_BGSImpactManager == 0)
     {
         const char* name = BSFixedString_QString(&DefaultWaterName);
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uicrc_BGSImpactManager, name, 1u, 0u);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(uicrc_BGSImpactManager, name, 1u, 0u);
     }
     return uicrc_BGSImpactManager;
 }
@@ -718,7 +720,7 @@ void GetFootstepLocationDetails(Object* actor, uint32_t* material, LocationState
 
     if (!haveCell)
     {
-        DataHandlerState* handler = BSTSingletonSDMBase_pinstanceS_17;
+        DataHandlerState* handler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
         WorldSpaceState* world = TES_GetWorldSpace(source);
         cell = TESDataHandler_GetCellFromWorldCoord(handler, location->x, location->y, world, haveCell);
     }
@@ -754,7 +756,7 @@ afterMaterial:
 
     CoordData coord;
     TESObjectLAND_GetCoordData(land, &coord, location, 1u);
-    LandTextureState* texture = TESObjectLAND_GetMainTexture_u_char_u_short(land, coord.unk18, coord.unk3c);
+    LandTextureState* texture = TESObjectLAND_GetMainTexture_uchar(land, coord.unk18, coord.unk3c);
     if (texture)
         *material = TESLandTexture_GetHavokMaterialType(texture);
 
@@ -824,12 +826,12 @@ public:
     bool PlayImpactDataSounds(ImpactSoundData& arData, const ImpactSoundDebugData& arDebug);
 };
 
-extern BGSImpactManager* BSTSingletonSDMBase_pinstanceS_79; // BGSImpactManager::pinstanceS
-extern BGSImpactManager::SoundHandlePool CollisionPool_2; // CollisionPool
+extern BGSImpactManager* BSTSingletonSDMBase_pinstanceS_BGSImpactManager; // BGSImpactManager::pinstanceS
+extern BGSImpactManager::SoundHandlePool CollisionPool; // CollisionPool
 extern float fCollisionSoundHeavyThreshold_uValue_str; // 200.0f
 
 namespace {
-bool PlayCollisionSound_BGSMaterialType_BGSMaterialType_BGSCollisionSoundEvent(const BGSMaterialType& arMType1, BGSMaterialType& arMType2, const BGSCollisionSoundEvent& arEvt)
+bool PlayCollisionSound(const BGSMaterialType& arMType1, BGSMaterialType& arMType2, const BGSCollisionSoundEvent& arEvt)
 {
     BGSImpactDataSet* pSet = arMType1.pHavokImpactDataSet;
     if (pSet)
@@ -847,16 +849,16 @@ bool PlayCollisionSound_BGSMaterialType_BGSMaterialType_BGSCollisionSoundEvent(c
             soundData.bPlaySound1 = !bLoud;
             soundData.bPlaySound2 = bLoud;
             soundData.bFlag = true;
-            soundData.pPool = &CollisionPool_2;
+            soundData.pPool = &CollisionPool;
             BGSImpactManager::ImpactSoundDebugData debugData;
-            return BSTSingletonSDMBase_pinstanceS_79->PlayImpactDataSounds(soundData, debugData);
+            return BSTSingletonSDMBase_pinstanceS_BGSImpactManager->PlayImpactDataSounds(soundData, debugData);
         }
     }
     return false;
 }
 }
 
-bool (*keep)(const BGSMaterialType&, BGSMaterialType&, const BGSCollisionSoundEvent&) = &PlayCollisionSound_BGSMaterialType_BGSMaterialType_BGSCollisionSoundEvent;
+bool (*keep)(const BGSMaterialType&, BGSMaterialType&, const BGSCollisionSoundEvent&) = &PlayCollisionSound;
 }   // namespace ns_PlayCollisionSound
 
 // @f4 0x140d1bdc0
@@ -872,10 +874,10 @@ bool FootstepParticleDistanceTest(void* object, float distance)
 }   // namespace ns_FootstepParticleDistanceTest
 
 // @f4 0x140d1be10
-namespace ns_lambda_63bfefe3_operator_call {
+namespace ns_BGSImpactManager_lambda_63bfefe3_operator_call {
 extern "C" void AddUnique_BGSFootstepSet_BSScrapArrayAllocator(void* self, void* out);
 
-struct lambda_63bfefe3_operator_call_Struct {
+struct BGSImpactManager_lambda_63bfefe3_operator_call_Struct {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -944,11 +946,11 @@ struct lambda_63bfefe3_operator_call_Struct {
     uint64_t unk208;
 };
 
-extern "C" bool lambda_63bfefe3_operator_call(void** self, void* param_rdx, lambda_63bfefe3_operator_call_Struct* param_r8)
+extern "C" bool BGSImpactManager_lambda_63bfefe3_operator_call(void** self, void* param_rdx, BGSImpactManager_lambda_63bfefe3_operator_call_Struct* param_r8)
 {
-    lambda_63bfefe3_operator_call_Struct* ptr = reinterpret_cast<lambda_63bfefe3_operator_call_Struct*>(param_r8->unk18);
+    BGSImpactManager_lambda_63bfefe3_operator_call_Struct* ptr = reinterpret_cast<BGSImpactManager_lambda_63bfefe3_operator_call_Struct*>(param_r8->unk18);
     if (ptr != nullptr) {
-        lambda_63bfefe3_operator_call_Struct* inner = reinterpret_cast<lambda_63bfefe3_operator_call_Struct*>(ptr->unk208);
+        BGSImpactManager_lambda_63bfefe3_operator_call_Struct* inner = reinterpret_cast<BGSImpactManager_lambda_63bfefe3_operator_call_Struct*>(ptr->unk208);
         if (inner != nullptr) {
             void* arg = inner;
             AddUnique_BGSFootstepSet_BSScrapArrayAllocator(*self, &arg);
@@ -956,36 +958,36 @@ extern "C" bool lambda_63bfefe3_operator_call(void** self, void* param_rdx, lamb
     }
     return true;
 }
-}   // namespace ns_lambda_63bfefe3_operator_call
+}   // namespace ns_BGSImpactManager_lambda_63bfefe3_operator_call
 
 // @f4 0x140d1be60
-namespace ns_lambda_3622c9b0_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSImpactManager_lambda_3622c9b0_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3622c9b0_operator_call(unsigned int* apValue, void** appObject)
+bool BGSImpactManager_lambda_3622c9b0_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3622c9b0_operator_call
+}   // namespace ns_BGSImpactManager_lambda_3622c9b0_operator_call
 
 // @f4 0x140d1bee0
-namespace ns_lambda_48435483_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSImpactManager_lambda_48435483_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_48435483_operator_call(unsigned int* apValue, void** appObject)
+bool BGSImpactManager_lambda_48435483_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_48435483_operator_call
+}   // namespace ns_BGSImpactManager_lambda_48435483_operator_call
 
 // @f4 0x140d1bf70
-namespace ns_lambda_013217ad_operator_call {
+namespace ns_BGSImpactManager_lambda_013217ad_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -993,26 +995,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_013217ad_operator_call(void* context, ManagedObject* const& object)
+bool BGSImpactManager_lambda_013217ad_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_013217ad_operator_call
+}   // namespace ns_BGSImpactManager_lambda_013217ad_operator_call
 
 // @f4 0x140d1bfc0
-namespace ns_lambda_013217ad_helper_func_cdecl {
+namespace ns_BGSImpactManager_lambda_013217ad_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1020,48 +1022,48 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_013217ad_helper_func_cdecl(ManagedObject* const& object)
+bool BGSImpactManager_lambda_013217ad_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_013217ad_helper_func_cdecl
+}   // namespace ns_BGSImpactManager_lambda_013217ad_helper_func_cdecl
 
 // @f4 0x140d1c040
-namespace ns_lambda_cc19bfc3_operator_call {
+namespace ns_BGSImpactManager_lambda_cc19bfc3_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_cc19bfc3_operator_call(void*, void** handle)
+bool BGSImpactManager_lambda_cc19bfc3_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_cc19bfc3_operator_call
+}   // namespace ns_BGSImpactManager_lambda_cc19bfc3_operator_call
 
 // @f4 0x140d1c060
-namespace ns_lambda_cc19bfc3_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSImpactManager_lambda_cc19bfc3_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_cc19bfc3_helper_func_cdecl(void* apArg)
+bool BGSImpactManager_lambda_cc19bfc3_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_cc19bfc3_helper_func_cdecl
+}   // namespace ns_BGSImpactManager_lambda_cc19bfc3_helper_func_cdecl
 
 // @f4 0x140d1c0d0
 namespace ns_AddUnique_BGSFootstepSet_BSScrapArrayAllocator {
@@ -1118,7 +1120,7 @@ uint32_t AddUnique_BGSFootstepSet_BSScrapArrayAllocator(FunctorArray* array, Scr
 }   // namespace ns_AddUnique_BGSFootstepSet_BSScrapArrayAllocator
 
 // @f4 0x140d1c1b0
-namespace ns_Find_BGSImpactManager {
+namespace ns_Find_BGSFootstepSet {
 // src: reasoned name; searches indirect pointer storage from a supplied index.
 unsigned int FindIndirectPointerEntry(void* array, void* const* value, unsigned int start)
 {
@@ -1131,7 +1133,7 @@ unsigned int FindIndirectPointerEntry(void* array, void* const* value, unsigned 
     }
     return result;
 }
-}   // namespace ns_Find_BGSImpactManager
+}   // namespace ns_Find_BGSFootstepSet
 
 // @f4 0x140d1c200
 namespace ns_Find_BGSFootstepSet_BSScrapArrayAllocator_BGSFootstepSet {
@@ -1162,7 +1164,7 @@ int Find_BGSFootstepSet_BSScrapArrayAllocator_BGSFootstepSet(PointerArray* array
 }   // namespace ns_Find_BGSFootstepSet_BSScrapArrayAllocator_BGSFootstepSet
 
 // @f4 0x140d1c360
-namespace ns_BSTArray_ForEach_BGSImpactManager_IBGSImpactHarvester {
+namespace ns_BSTArray_ForEach_BGSImpactManagerDebugDatum {
 struct Element
 {
     uint8_t unknown000[0x20];
@@ -1178,14 +1180,14 @@ public:
 class ElementArray
 {
 public:
-    uint32_t BSTArray_ForEach_BGSImpactManager_IBGSImpactHarvester(Visitor* visitor) const;
+    uint32_t BSTArray_ForEach_BGSImpactManagerDebugDatum(Visitor* visitor) const;
 
     Element* data;
     uint8_t unknown008[0x8];
     uint32_t count;
 };
 
-uint32_t ElementArray::BSTArray_ForEach_BGSImpactManager_IBGSImpactHarvester(Visitor* visitor) const
+uint32_t ElementArray::BSTArray_ForEach_BGSImpactManagerDebugDatum(Visitor* visitor) const
 {
     uint32_t result = 1;
     Element* begin = count == 0 ? 0 : data;
@@ -1198,7 +1200,7 @@ uint32_t ElementArray::BSTArray_ForEach_BGSImpactManager_IBGSImpactHarvester(Vis
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_BGSImpactManager_IBGSImpactHarvester
+}   // namespace ns_BSTArray_ForEach_BGSImpactManagerDebugDatum
 
 // @f4 0x140d1c3d0
 namespace ns_BipedAnim_ForEachBipedObject_lambda_63bfefe3 {
@@ -1779,7 +1781,7 @@ uint32_t BSTArray_BGSFootstepSet_BSScrapArrayAllocator_Add(ScrapArray* array, vo
 }   // namespace ns_BSTArray_BGSFootstepSet_BSScrapArrayAllocator_Add
 
 // @f4 0x140d1cab0
-namespace ns_BSTArray_Add_BGSImpactManager_SoundHandlePool_HandleEntry {
+namespace ns_BSTArray_Add_BGSImpactManager {
 // The same machine code as BSTArray<CombatTargetArc,BSTArrayHeapAllocator>::Add(CombatTargetArc&&) (0x14109c230); the declarations below are named after that copy's types.
 
 // CombatTargetArc
@@ -1798,11 +1800,11 @@ struct CombatTargetArc {
 
 // BSTArray<CombatTargetArc, BSTArrayHeapAllocator>
 struct CombatTargetArcArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BGSImpactManager_SoundHandlePool_HandleEntry(CombatTargetArc&& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+    uint32_t BSTArray_Add_BGSImpactManager(CombatTargetArc&& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t CombatTargetArcArray::BSTArray_Add_BGSImpactManager_SoundHandlePool_HandleEntry(CombatTargetArc&& item)
+uint32_t CombatTargetArcArray::BSTArray_Add_BGSImpactManager(CombatTargetArc&& item)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
@@ -1810,10 +1812,10 @@ uint32_t CombatTargetArcArray::BSTArray_Add_BGSImpactManager_SoundHandlePool_Han
     new (&static_cast<CombatTargetArc*>(data)[index]) CombatTargetArc(static_cast<CombatTargetArc&&>(item));
     return index;
 }
-}   // namespace ns_BSTArray_Add_BGSImpactManager_SoundHandlePool_HandleEntry
+}   // namespace ns_BSTArray_Add_BGSImpactManager
 
 // @f4 0x140d1cb50
-namespace ns_BSTList_AddBack_BGSImpactManager_CollisionSoundHistoryItem {
+namespace ns_BSTList_AddBack_BGSImpactManager {
 // src: PC_PDB_2019 0x140d1cb50
 // Appends a copy of a collision-sound history item to the impact manager's circular list, creating the list's
 // sentinel node first when needed. False when an allocation fails.
@@ -1921,7 +1923,7 @@ namespace BGSImpactManager
 
 template bool BSTList<BGSImpactManager::CollisionSoundHistoryItem, BSTListHeapAllocator>::AddBack(
     const BGSImpactManager::CollisionSoundHistoryItem& aValue);
-}   // namespace ns_BSTList_AddBack_BGSImpactManager_CollisionSoundHistoryItem
+}   // namespace ns_BSTList_AddBack_BGSImpactManager
 
 // @f4 0x140d1cc40
 namespace ns_BSTArray_BGSFootstepSet_BSScrapArrayAllocator_AddUninitialized {
@@ -2055,7 +2057,7 @@ void BGSImpactManager_SoundHandlePool_HandleEntryArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_Clear_BGSImpactManager
 
 // @f4 0x140d1cdb0
-namespace ns_BSTArray_ConstructDefaultItems_BGSImpactManager {
+namespace ns_BSTArray_ConstructDefaultItems_BGSImpactManagerDebugDatum {
 struct Entry
 {
     void* unk00;
@@ -2069,7 +2071,7 @@ struct Owner
     Entry* entries;
 };
 
-void BSTArray_ConstructDefaultItems_BGSImpactManager(Owner* owner, uint32_t index, uint32_t count)
+void BSTArray_ConstructDefaultItems_BGSImpactManagerDebugDatum(Owner* owner, uint32_t index, uint32_t count)
 {
     Entry* entry = &owner->entries[index];
     for (uint32_t i = 0; i < count; ++i)
@@ -2084,7 +2086,7 @@ void BSTArray_ConstructDefaultItems_BGSImpactManager(Owner* owner, uint32_t inde
         ++entry;
     }
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_BGSImpactManager
+}   // namespace ns_BSTArray_ConstructDefaultItems_BGSImpactManagerDebugDatum
 
 // @f4 0x140d1cdf0
 namespace ns_BSTListNode_BGSImpactManager_CollisionSoundHistoryItem_ConstructT {
@@ -2136,7 +2138,7 @@ extern "C" bool BSTList_CreateList_BGSImpactManager(List* self)
 }   // namespace ns_BSTList_CreateList_BGSImpactManager
 
 // @f4 0x140d1ce70
-namespace ns_BSTList_CreateNode_BGSImpactManager_CollisionSoundHistoryItem {
+namespace ns_BSTList_CreateNode_BGSImpactManager {
 class MemoryManager
 {
 public:
@@ -2171,20 +2173,20 @@ struct HistoryNode
 
 struct HistoryList
 {
-    HistoryNode* BSTList_CreateNode_BGSImpactManager_CollisionSoundHistoryItem(const CollisionSoundHistoryItem& aP0);
+    HistoryNode* BSTList_CreateNode_BGSImpactManager(const CollisionSoundHistoryItem& aP0);
 };
 
-HistoryNode* HistoryList::BSTList_CreateNode_BGSImpactManager_CollisionSoundHistoryItem(const CollisionSoundHistoryItem& aP0)
+HistoryNode* HistoryList::BSTList_CreateNode_BGSImpactManager(const CollisionSoundHistoryItem& aP0)
 {
     HistoryNode* pNode = (HistoryNode*)MemoryManager::GetSingleton().Allocate(sizeof(HistoryNode), 0, false);
     if (pNode)
         new (&pNode->kItem) CollisionSoundHistoryItem(aP0);
     return pNode;
 }
-}   // namespace ns_BSTList_CreateNode_BGSImpactManager_CollisionSoundHistoryItem
+}   // namespace ns_BSTList_CreateNode_BGSImpactManager
 
 // @f4 0x140d1ced0
-namespace ns_BSTListHeapAllocator_Deallocate_BSTListNode_BGSImpactManager_CollisionSoundHistoryItem {
+namespace ns_BSTListHeapAllocator_Deallocate_BGSImpactManager {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2193,14 +2195,14 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTListHeapAllocator_Deallocate_BSTListNode_BGSImpactManager_CollisionSoundHistoryItem(void*, void* block)
+void BSTListHeapAllocator_Deallocate_BGSImpactManager(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTListHeapAllocator_Deallocate_BSTListNode_BGSImpactManager_CollisionSoundHistoryItem
+}   // namespace ns_BSTListHeapAllocator_Deallocate_BGSImpactManager
 
 // @f4 0x140d1cf40
 namespace ns_BSTArray_DestructItems_BGSImpactManager {
@@ -2344,6 +2346,146 @@ void Array::BSTArray_InitialReserve_BGSImpactManager(uint32_t count)
 }
 }   // namespace ns_BSTArray_InitialReserve_BGSImpactManager
 
+// @f4 0x140d1d010
+namespace ns_PlayOneShot {
+struct Object
+{
+    char pad00[0x20];
+    char member[1];             // 0x20
+};
+
+struct Subject
+{
+    char unknown[1];
+};
+
+struct Manager
+{
+    char unknown[1];
+};
+
+struct Context
+{
+    char unknown[1];
+};
+
+bool ImpactSoundDistanceTest(Object* object, Subject* subject);
+Manager* BSAudioManager_QInstance();
+float BSAudioManager_GetListenerDistance(Manager* manager, Subject* subject);
+void BSAudioManager_GetSoundHandle(Manager* manager, Context* context, void* member, float value, int flags, void* extra);
+void BSSoundHandle_SetObjectToFollow(Context* context, void* other);
+void BSSoundHandle_SetPosition(Context* context, Subject* subject);
+void BSSoundHandle_SetPriority(Context* context, uint8_t value);
+bool BSSoundHandle_Play(Context* context);
+
+bool PlayOneShot(Context* context, Object* object, Subject* subject, void* other, bool restore)
+{
+    if (object && ImpactSoundDistanceTest(object, subject))
+    {
+        float value = BSAudioManager_GetListenerDistance(BSAudioManager_QInstance(), subject);
+        BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), context, object->member, value, 0x10, 0);
+        if (other)
+            BSSoundHandle_SetObjectToFollow(context, other);
+        else
+            BSSoundHandle_SetPosition(context, subject);
+        if (restore)
+            BSSoundHandle_SetPriority(context, 0xff);
+        return BSSoundHandle_Play(context);
+    }
+    return false;
+}
+}   // namespace ns_PlayOneShot
+
+// @f4 0x140d1d160
+namespace ns_BSTList_RemoveAt {
+extern char MemoryManager_Instance_cbuffer;      // the memory manager
+extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
+
+void MemoryManager_UpdateInitState(void* manager, int* state);
+void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
+
+struct Node
+{
+    Node* next;       // 0x00
+    Node* prev;       // 0x08
+
+    static void operator delete(void* memory)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    }
+};
+
+struct Iterator
+{
+    Node* node;
+};
+
+struct List
+{
+    Iterator* BSTList_RemoveAt(Iterator* result, Iterator* position);
+};
+
+Iterator* List::BSTList_RemoveAt(Iterator* result, Iterator* position)
+{
+    Node* node = position->node;
+    Node* next = node->next;
+    node->prev->next = next;
+    node->next->prev = node->prev;
+    node->prev = 0;
+    node->next = 0;
+    delete node;
+    result->node = next;
+    return result;
+}
+}   // namespace ns_BSTList_RemoveAt
+
+// @f4 0x140d1d1e0
+namespace ns_BSTArray_BGSImpactManagerDebugDatum_BSTArrayHeapAllocator_SetSize {
+struct BGSImpactManagerDebugDatum;  // BGSImpactManagerDebugDatum
+// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
+bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
+// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
+bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
+
+// BSTArray<BGSImpactManagerDebugDatum, BSTArrayHeapAllocator>
+struct BGSImpactManagerDebugDatumArray : BSTArrayHeapAllocator, BSTArrayBase {
+    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
+    // BSTArray::ConstructItems  // src: modding community (Buffout 4 PDB)
+    void BSTArray_ConstructDefaultItems_BGSImpactManagerDebugDatum(uint32_t start, uint32_t count);
+};
+
+// Sets the item count, growing the block when needed and constructing the new items (the items need no
+// destructor); false when the block could not grow.
+bool BGSImpactManagerDebugDatumArray::SetSize(uint32_t newSize)
+{
+    bool result = true;
+    if (newSize == 0) {
+        if (data) {
+            size = 0;
+        }
+    } else if (newSize == size) {
+        result = true;
+    } else if (newSize > capacity) {
+        if (capacity == 0) {
+            result = BSTArrayHeapAllocator_Allocate(this, newSize, 32  /* sizeof(BGSImpactManagerDebugDatum) */);
+        } else {
+            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 32  /* sizeof(BGSImpactManagerDebugDatum) */);
+        }
+        if (result) {
+            BSTArray_ConstructDefaultItems_BGSImpactManagerDebugDatum(size, newSize - size);
+        }
+    } else if (newSize >= size) {
+        BSTArray_ConstructDefaultItems_BGSImpactManagerDebugDatum(size, newSize - size);
+    }
+    if (result) {
+        size = newSize;
+    }
+    return result;
+}
+}   // namespace ns_BSTArray_BGSImpactManagerDebugDatum_BSTArrayHeapAllocator_SetSize
+
 // @f4 0x142a9e480
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSImpactManager {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
@@ -2376,75 +2518,75 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSImpactManager
 
 // @f4 0x142a9e4c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSImpactManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSImpactManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSImpactManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSImpactManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSImpactManager
 
 // @f4 0x142a9e4d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSImpactManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSImpactManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSImpactManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSImpactManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSImpactManager
 
 // @f4 0x142a9e4e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSImpactManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSImpactManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSImpactManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSImpactManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSImpactManager
 
 // @f4 0x142a9e4f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSImpactManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSImpactManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSImpactManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSImpactManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSImpactManager
 
 // @f4 0x142a9e500
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_5 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_5();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSImpactManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSImpactManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSImpactManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSImpactManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSImpactManager
 
 // @f4 0x142a9e510
 namespace ns_init_CollisionPool {
-extern unsigned char CollisionPool_2[];
+extern unsigned char CollisionPool[];
 void BGSImpactManager_SoundHandlePool_ctor(void*, int);
 void atexit_atonexit(void (*)());
 void atexit_CollisionPool();
 
 void init_CollisionPool()
 {
-    BGSImpactManager_SoundHandlePool_ctor(CollisionPool_2, 6);
+    BGSImpactManager_SoundHandlePool_ctor(CollisionPool, 6);
     atexit_atonexit(atexit_CollisionPool);
 }
 }   // namespace ns_init_CollisionPool
@@ -2491,11 +2633,11 @@ void init_DefaultWaterName()
 // @f4 0x142a9e5b0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSImpactManager {
 extern unsigned char EmptyIdentifierSC_BGSImpactManager[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSImpactManager()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSImpactManager, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSImpactManager, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSImpactManager
 
@@ -2525,22 +2667,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
-extern Setting bFootstepSoundsEnabled_2;   // INISetting "bFootstepSoundsEnabled:Audio"
+extern Setting bFootstepSoundsEnabled;   // INISetting "bFootstepSoundsEnabled:Audio"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
 void atexit_bFootstepSoundsEnabled();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INISetting "bFootstepSoundsEnabled:Audio": registers it with the INISettingCollection.
-// src: STRING "bFootstepSoundsEnabled:Audio" (the key of the setting at bFootstepSoundsEnabled_2)
+// src: STRING "bFootstepSoundsEnabled:Audio" (the key of the setting at bFootstepSoundsEnabled)
 void InitINISetting_bFootstepSoundsEnabled_Audio()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&bFootstepSoundsEnabled_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INISettingCollection_pCollection->Add(&bFootstepSoundsEnabled);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_bFootstepSoundsEnabled);
 }
 }   // namespace ns_init_bFootstepSoundsEnabled
@@ -2633,12 +2775,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -2650,49 +2792,49 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSImpactManager
 
 // @f4 0x142bd8ea0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSImpactManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSImpactManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSImpactManager
 
 // @f4 0x142bd8eb0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSImpactManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSImpactManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSImpactManager
 
 // @f4 0x142bd8ec0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSImpactManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSImpactManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSImpactManager
 
 // @f4 0x142bd8ed0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSImpactManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSImpactManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSImpactManager
 
 // @f4 0x142bd8ee0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSImpactManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSImpactManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSImpactManager_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSImpactManager
 
 // @f4 0x142bd8ef0
 namespace ns_atexit_CollisionPool {
@@ -2702,7 +2844,7 @@ struct GlobalArray {
     BSTArrayBase base;
 };
 
-extern GlobalArray CollisionPool_2;
+extern GlobalArray CollisionPool;
 void BSTArray_DestructItems_BGSImpactManager(GlobalArray* array, uint32_t first, uint32_t count);
 // The array halves' destructors.  src: BSTArray.h note
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -2711,13 +2853,13 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 // Exit: destroys the elements, frees the block and tears the array down.
 void atexit_CollisionPool()
 {
-    if (CollisionPool_2.heap.data) {
-        BSTArray_DestructItems_BGSImpactManager(&CollisionPool_2, 0, CollisionPool_2.base.size);
-        CollisionPool_2.heap.Deallocate();
-        CollisionPool_2.base.size = 0;
+    if (CollisionPool.heap.data) {
+        BSTArray_DestructItems_BGSImpactManager(&CollisionPool, 0, CollisionPool.base.size);
+        CollisionPool.heap.Deallocate();
+        CollisionPool.base.size = 0;
     }
-    BSTArrayBase_dtor(&CollisionPool_2.base);
-    BSTArrayHeapAllocator_dtor(&CollisionPool_2.heap);
+    BSTArrayBase_dtor(&CollisionPool.base);
+    BSTArrayHeapAllocator_dtor(&CollisionPool.heap);
 }
 }   // namespace ns_atexit_CollisionPool
 
@@ -2774,15 +2916,15 @@ extern "C" SettingCollection *SettingT_INISettingCollection_pCollection;
 
 // src: STRING "bFootstepSoundsEnabled:Audio" - the setting object's key; resets its vptr, removes it from its collection
 // and tail-calls the setting destructor.
-extern "C" void *bFootstepSoundsEnabled_2;
+extern "C" void *bFootstepSoundsEnabled;
 
 void SettingDestructor_bFootstepSoundsEnabled_Audio()
 {
-    bFootstepSoundsEnabled_2 = &SettingT_INISettingCollection_vftable;
+    bFootstepSoundsEnabled = &SettingT_INISettingCollection_vftable;
 
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Remove(&bFootstepSoundsEnabled_2);
+    SettingT_INISettingCollection_pCollection->Remove(&bFootstepSoundsEnabled);
 
-    Setting_dtor(&bFootstepSoundsEnabled_2);
+    Setting_dtor(&bFootstepSoundsEnabled);
 }
 }   // namespace ns_atexit_bFootstepSoundsEnabled

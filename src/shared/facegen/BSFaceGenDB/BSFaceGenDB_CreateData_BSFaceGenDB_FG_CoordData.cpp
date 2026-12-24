@@ -8,12 +8,12 @@
 
 inline void __cdecl operator delete(void* apMemory) throw() { MemoryManager::Instance().Deallocate(apMemory, false); }
 
-extern __declspec(thread) int etMemContextS_2;   // current memory context
+extern __declspec(thread) int etMemContextS;   // current memory context
 
 struct AutoMemContext
 {
-	AutoMemContext(int aiContext) : iOld(etMemContextS_2) { etMemContextS_2 = aiContext; }
-	~AutoMemContext() { etMemContextS_2 = iOld; }
+	AutoMemContext(int aiContext) : iOld(etMemContextS) { etMemContextS = aiContext; }
+	~AutoMemContext() { etMemContextS = iOld; }
 	int iOld;
 };
 

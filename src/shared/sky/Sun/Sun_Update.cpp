@@ -67,11 +67,11 @@ static __forceinline void SetMatrixCol(NiMatrix3 &kMat, unsigned int uiCol, cons
     kMat.m_pEntry[uiCol].Set(kPt.x, kPt.y, kPt.z, 0.0f);
 }
 
-// Our RAII guard name for the thread memory context (etMemContextS_2).
+// Our RAII guard name for the thread memory context (etMemContextS).
 struct ScopedMemoryContext {
     uint32_t uiPrev;
-    explicit ScopedMemoryContext(uint32_t uiCtx) : uiPrev(etMemContextS_2) { etMemContextS_2 = uiCtx; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrev; }
+    explicit ScopedMemoryContext(uint32_t uiCtx) : uiPrev(etMemContextS) { etMemContextS = uiCtx; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrev; }
 };
 
 class NiRTTI;

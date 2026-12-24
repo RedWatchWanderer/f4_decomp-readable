@@ -145,7 +145,7 @@ public:
     char pad00[0x28];
 };
 
-extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_52;
+extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 extern unsigned int BSGraphics_gState_uiBackBufferWidth;
 extern unsigned int BSGraphics_gState_uiBackBufferHeight;
 
@@ -185,11 +185,11 @@ FaderMenu::FaderMenu(const UIMessage&)
 
     if (!(NiAbs(1.6f - (float)BSGraphics_gState_uiBackBufferWidth / (float)BSGraphics_gState_uiBackBufferHeight) > 0.0001f))
     {
-        BSTSingletonSDMBase_pinstanceS_52->LoadMovie(*this, uiMovie, "FaderMenu16x10", "root1.Menu_mc", Scaleform::GFx::Movie::SM_ExactFit, 0.0f);
+        BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, uiMovie, "FaderMenu16x10", "root1.Menu_mc", Scaleform::GFx::Movie::SM_ExactFit, 0.0f);
     }
     else
     {
-        BSTSingletonSDMBase_pinstanceS_52->LoadMovie(*this, uiMovie, "FaderMenu", "root1.Menu_mc", Scaleform::GFx::Movie::SM_ExactFit, 0.0f);
+        BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, uiMovie, "FaderMenu", "root1.Menu_mc", Scaleform::GFx::Movie::SM_ExactFit, 0.0f);
     }
 
     BSGFxObject::make_unique_ptr(filterHolder, uiMovieClip);
@@ -242,16 +242,16 @@ public:
     void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
 };
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 class MemoryContextScope {
 public:
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -338,7 +338,7 @@ void FaderMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
     if (static_cast<int>(reinterpret_cast<intptr_t>(params.pUserData)) == 0) {
         MemoryContextScope context(0x42);
         if (!bRemainVisible) {
-            UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+            UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
             queue->AddMessage(InterfaceStrings::QFaderMenu(), kMessage_Hide);
         }
         bFadeIsActive = false;
@@ -558,9 +558,9 @@ public:
     bool bRemainVisible;
 };
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
-inline UI* UI::GetSingleton() { return BSTSingletonSDMBase_pinstanceS_26; }
+inline UI* UI::GetSingleton() { return BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer; }
 
 // src: PC_PDB_2019 0x14126dbb0
 void FaderMenu::InitFade(const FaderData& arFaderData, bool abOnCreate)
@@ -667,16 +667,16 @@ public:
     void* eventSources;        // +0x10
 };
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;
-extern BSTGlobalEvent::EventSource<FaderMenuDisplayState>* BSTSingletonSDMBase_pinstanceS_188;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_87[];
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern BSTGlobalEvent::EventSource<FaderMenuDisplayState>* BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_FaderMenuDisplayState[];
 
 inline BSTGlobalEvent::EventSource<FaderMenuDisplayState>* GetFaderMenuDisplayStateSource()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_188) {
-        BSTSingletonSDMBase_pinstanceS_188 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_87) BSTGlobalEvent::EventSource<FaderMenuDisplayState>(&BSTSingletonSDMBase_pinstanceS_8->eventSources);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState = new (BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_FaderMenuDisplayState) BSTGlobalEvent::EventSource<FaderMenuDisplayState>(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->eventSources);
     }
-    return BSTSingletonSDMBase_pinstanceS_188;
+    return BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState;
 }
 
 template <class T> class BSTValueEventSource : public BSTEventSink<BSTValueRequestEvent<T> > {
@@ -856,12 +856,12 @@ public:
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

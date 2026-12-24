@@ -384,7 +384,7 @@ template<class TMapValue> class BSScrapArray : public BSTArray<TMapValue, BSScra
 
 NiAVObject* AIProcess_GetHeadNode(AIProcess* process); // AIProcess::GetHeadNode (src: PDB 1.10.155 0x140e78520)
 TESForm* PackageTarget_GetTargObject(PackageTarget* packageTarget); // PackageTarget::GetTargObject (src: PDB 1.10.155 0x140729530)
-IPackageData* BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(const void* parameterArray, unsigned int index, BGSPackageDataList* packageData); // BGSProcedureBase::ParameterArray::GetParam (src: PDB 1.10.155 0x1406c09e0)
+IPackageData* BGSProcedureBase_ParameterArray_GetParam_2(const void* parameterArray, unsigned int index, BGSPackageDataList* packageData); // BGSProcedureBase::ParameterArray::GetParam (src: PDB 1.10.155 0x1406c09e0)
 
 // Q14: the aligned point subtraction, storing its result through the SIMD store
 inline NiPoint3A SubtractPoints(const NiPoint3A& a, const NiPoint3A& b)
@@ -485,7 +485,7 @@ void BGSProcedurePlayIdle::ProcessHigh(BGSProcessContext& arContext) const
         return;
     }
 
-    IPackageData* pPackageData = BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(&params, 0, &arContext.QPackageData());
+    IPackageData* pPackageData = BGSProcedureBase_ParameterArray_GetParam_2(&params, 0, &arContext.QPackageData());
     PackageTarget* pPackageTarget = pPackageData ? pPackageData->unknown010 : 0;
     PACK_TARG_TYPE eTargType = static_cast<PACK_TARG_TYPE>(-1);
     if (pPackageTarget)

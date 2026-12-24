@@ -6,17 +6,17 @@
 #include "BSTArray.h"
 
 // @f4 0x140f3b140
-namespace ns_MovementMessageActorCollision_ctor_void {
+namespace ns_MovementMessageActorCollision_ctor {
 struct RC { unsigned int rc; RC() : rc(0) {} };
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 // src: RTTI
 struct MovementMessageActorCollision : RC { virtual ~MovementMessageActorCollision(); unsigned int pad0c; W<unsigned int> m10; MovementMessageActorCollision(); };
 // src: RTTI
 MovementMessageActorCollision::MovementMessageActorCollision() : m10(0) {}
-}   // namespace ns_MovementMessageActorCollision_ctor_void
+}   // namespace ns_MovementMessageActorCollision_ctor
 
 // @f4 0x140f3b160
-namespace ns_MovementMessageActorCollision_ctor_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5 {
+namespace ns_MovementMessageActorCollision_ctor_BSPointerHandle {
 struct Object;
 struct Arg1;
 
@@ -42,7 +42,7 @@ Object* MovementMessageActorCollision_ctor(Object* apThis, Arg1* apArg1)
 	apThis->u10 = apArg1->u0;
 	return apThis;
 }
-}   // namespace ns_MovementMessageActorCollision_ctor_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5
+}   // namespace ns_MovementMessageActorCollision_ctor_BSPointerHandle
 
 // @f4 0x140f3b180
 namespace ns_MovementMessageActorCollision_dtor {
@@ -62,13 +62,13 @@ namespace ns_MovementMessageActorCollision_GetType {
 extern uint32_t icrc_MovementMessageActorCollision;
 extern uint32_t S2_MovementMessageActorCollision;
 
-uint32_t BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+uint32_t BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 uint32_t MovementMessageActorCollision_GetType()
 {
     if ((S2_MovementMessageActorCollision & 1) == 0) {
         S2_MovementMessageActorCollision |= 1;
-        icrc_MovementMessageActorCollision = BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_MovementMessageActorCollision, "MovementMessageActorCollision", 0, 0);
+        icrc_MovementMessageActorCollision = BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageActorCollision, "MovementMessageActorCollision", 0, 0);
     }
     return icrc_MovementMessageActorCollision;
 }
@@ -79,13 +79,13 @@ namespace ns_MovementMessageActorCollision_GetClassType {
 extern uint32_t icrc_MovementMessageActorCollision;
 extern uint32_t S2_MovementMessageActorCollision;
 
-uint32_t BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+uint32_t BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 uint32_t MovementMessageActorCollision_GetClassType()
 {
     if ((S2_MovementMessageActorCollision & 1) == 0) {
         S2_MovementMessageActorCollision |= 1;
-        icrc_MovementMessageActorCollision = BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_MovementMessageActorCollision, "MovementMessageActorCollision", 0, 0);
+        icrc_MovementMessageActorCollision = BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageActorCollision, "MovementMessageActorCollision", 0, 0);
     }
     return icrc_MovementMessageActorCollision;
 }
@@ -122,7 +122,7 @@ void MovementMessageActorCollision_FixupNumericID(MovementMessageActorCollision*
 }   // namespace ns_MovementMessageActorCollision_FixupNumericID
 
 // @f4 0x140f3b270
-namespace ns_BSTScatterTableKernel_SetAt_MovementMessageActorCollision {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision {
 struct HashEntry
 {
     uint32_t key;
@@ -139,8 +139,8 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_MovementMessageActorCollision(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_MovementMessage(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uintptr_t* value)
 {
@@ -162,7 +162,7 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_MovementMessageActorCollision(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
 {
     bool inserted = false;
     if (entries) {
@@ -177,10 +177,10 @@ bool BSTScatterTableKernel_SetAt_MovementMessageActorCollision(HashTable* table,
                 found->value = *value;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_MovementMessageActorCollision(table, entries);
+                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_MovementMessage(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
                         Fill(freeEntry, bucket->next, key, value);
@@ -200,27 +200,27 @@ bool BSTScatterTableKernel_SetAt_MovementMessageActorCollision(HashTable* table,
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_MovementMessageActorCollision
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision
 
 // @f4 0x140f3b3e0
-namespace ns_BSTScatterTableBase_SetAtImpl_MovementMessageActorCollision {
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
-bool BSTScatterTableKernel_SetAt_MovementMessageActorCollision(char* map, void* entries, unsigned int hash, unsigned int* key, void* value, bool* inserted);
-void BSTScatterTableBase_Rehash_MovementMessageActorCollision(char* map);
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision {
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(char* map, void* entries, unsigned int hash, unsigned int* key, void* value, bool* inserted);
+void BSTScatterTableBase_Rehash_MovementMessage(char* map);
 
 // Inserts a key/value pair into the hash map, growing the table until the
 // insert succeeds.
-void BSTScatterTableBase_SetAtImpl_MovementMessageActorCollision(char* map, unsigned int* key, void* value, bool* inserted)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision(char* map, unsigned int* key, void* value, bool* inserted)
 {
     unsigned int hashOut;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hashOut, *key, 0);
+    BSCRC32_GenerateCRC_2(&hashOut, *key, 0);
     const unsigned int hash = hashOut;
-    while (!BSTScatterTableKernel_SetAt_MovementMessageActorCollision(map, *(void**)(map + 0x618), hash, key, value, inserted))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(map, *(void**)(map + 0x618), hash, key, value, inserted))
     {
-        BSTScatterTableBase_Rehash_MovementMessageActorCollision(map);
+        BSTScatterTableBase_Rehash_MovementMessage(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_MovementMessageActorCollision
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision
 
 // @f4 0x140f3b480
 namespace ns_AutoRegisterCreator_ctor_MovementMessageActorCollision {
@@ -246,7 +246,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -256,7 +256,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementControllerNPC();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementMessage();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -271,7 +271,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<MovementMessage>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementControllerNPC()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(key, creator);
+        BSTSingletonImplicit_QInstance_MovementMessage()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(key, creator);
     }
 };
 
@@ -316,7 +316,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -326,7 +326,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementControllerNPC();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementMessage();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -340,14 +340,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<MovementMessageActorCollision, MovementMessage >, BSTSmartPointerPathingFactoryManager<MovementMessage, 64 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<MovementMessage>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementControllerNPC()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(key, creator);
+    BSTSingletonImplicit_QInstance_MovementMessage()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementMessageActorCollision
 
 // @f4 0x140f3b520
 namespace ns_AutoRegisterPathing_ctor_MovementMessageActorCollision {
-extern const uint8_t AutoRegisterFactory_vftable_152;
-extern const uint8_t AutoRegisterPathing_vftable;
+extern const uint8_t AutoRegisterFactory_vftable_MovementMessageActorCollision;
+extern const uint8_t AutoRegisterPathing_vftable_MovementMessageActorCollision;
 
 struct Factory {
     const void* vtable;
@@ -363,11 +363,11 @@ struct FactoryInstance {
     FactoryManager manager;
 };
 
-FactoryInstance* BSTSingletonImplicit_QInstance_MovementControllerNPC();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-bool BSTScatterTableKernel_SetAt_MovementMessageActorCollision(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
+FactoryInstance* BSTSingletonImplicit_QInstance_MovementMessage();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
                    Factory** owner, bool* inserted);
-void BSTScatterTableBase_Rehash_MovementMessageActorCollision(FactoryManager* manager);
+void BSTScatterTableBase_Rehash_MovementMessage(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
 Factory* AutoRegisterPathing_ctor_MovementMessageActorCollision(Factory* factory, uint32_t id)
@@ -378,14 +378,14 @@ Factory* AutoRegisterPathing_ctor_MovementMessageActorCollision(Factory* factory
 
     owner = factory;
     uint32_t key = id;
-    factory->vtable = &AutoRegisterFactory_vftable_152;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementControllerNPC()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    factory->vtable = &AutoRegisterFactory_vftable_MovementMessageActorCollision;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_MovementMessageActorCollision(manager, manager->registry, bucket, &id, &owner, &inserted)) {
-        BSTScatterTableBase_Rehash_MovementMessageActorCollision(manager);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+        BSTScatterTableBase_Rehash_MovementMessage(manager);
     }
-    factory->vtable = &AutoRegisterPathing_vftable;
+    factory->vtable = &AutoRegisterPathing_vftable_MovementMessageActorCollision;
     return factory;
 }
 }   // namespace ns_AutoRegisterPathing_ctor_MovementMessageActorCollision
@@ -810,7 +810,7 @@ void MovementMessage_GetMessageType(__int64 a0)
 }   // namespace ns_MovementMessage_GetMessageType
 
 // @f4 0x140f3b9c0
-namespace ns_BSTScatterTableKernel_GetNewEntry_MovementMessageActorCollision {
+namespace ns_BSTScatterTableKernel_GetNewEntry_MovementMessage {
 // BSTScatterTableEntry<uint, IBSTCreator<MovementMessage>*>: one slot of the hash table.
 struct UintIBSTCreatorMovementMessageEntry {
     uint32_t key;
@@ -845,10 +845,10 @@ UintIBSTCreatorMovementMessageEntry* UintIBSTCreatorMovementMessageEntryKernel::
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_MovementMessageActorCollision
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_MovementMessage
 
 // @f4 0x140f3ba60
-namespace ns_BSTFactoryManager_RegisterFactory_u_int_IBSTCreator_MovementMessage {
+namespace ns_BSTFactoryManager_RegisterFactory_MovementMessage {
 struct Arg;
 
 // An object with a member at +0x08.  src: reasoned name
@@ -860,25 +860,25 @@ struct Holder {
     char unknown000[8];
     Member member;
 
-    bool BSTFactoryManager_RegisterFactory_u_int_IBSTCreator_MovementMessage(Arg* first, Arg* second);
+    bool BSTFactoryManager_RegisterFactory_MovementMessage(Arg* first, Arg* second);
 };
 
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(Member* member, Arg* first, Arg** second);
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(Member* member, Arg* first, Arg** second);
 
 // Hands both arguments to the member; always succeeds.
-bool Holder::BSTFactoryManager_RegisterFactory_u_int_IBSTCreator_MovementMessage(Arg* first, Arg* second)
+bool Holder::BSTFactoryManager_RegisterFactory_MovementMessage(Arg* first, Arg* second)
 {
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(&member, first, &second);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(&member, first, &second);
     return true;
 }
-}   // namespace ns_BSTFactoryManager_RegisterFactory_u_int_IBSTCreator_MovementMessage
+}   // namespace ns_BSTFactoryManager_RegisterFactory_MovementMessage
 
 // @f4 0x140f3ba80
-namespace ns_BSTScatterTableBase_Rehash_MovementMessageActorCollision {
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
-extern void BSTScatterTableKernel_SetAt_MovementMessageActorCollision_2(void* table, void* entries, uint32_t hash, void* entry);
+namespace ns_BSTScatterTableBase_Rehash_MovementMessage {
+extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision_2(void* table, void* entries, uint32_t hash, void* entry);
 
-void BSTScatterTableBase_Rehash_MovementMessageActorCollision(void* self)
+void BSTScatterTableBase_Rehash_MovementMessage(void* self)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t oldCap = *reinterpret_cast<uint32_t*>(base + 0x4);
@@ -904,17 +904,17 @@ void BSTScatterTableBase_Rehash_MovementMessageActorCollision(void* self)
             --n;
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *reinterpret_cast<uint32_t*>(oldEntries), 0);
-                BSTScatterTableKernel_SetAt_MovementMessageActorCollision_2(self, *reinterpret_cast<void**>(base + 0x618), hash, oldEntries);
+                BSCRC32_GenerateCRC_2(&hash, *reinterpret_cast<uint32_t*>(oldEntries), 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision_2(self, *reinterpret_cast<void**>(base + 0x618), hash, oldEntries);
             }
             oldEntries += 0x18;
         } while (n != 0);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_MovementMessageActorCollision
+}   // namespace ns_BSTScatterTableBase_Rehash_MovementMessage
 
 // @f4 0x140f3bb40
-namespace ns_BSTScatterTableKernel_SetAt_MovementMessageActorCollision_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision_2 {
 struct ScatterEntry
 {
     uint32_t key;
@@ -931,11 +931,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_MovementMessageActorCollision(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_MovementMessage(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_MovementMessageActorCollision_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -946,9 +946,9 @@ bool BSTScatterTableKernel_SetAt_MovementMessageActorCollision_2(ScatterTable* t
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_MovementMessageActorCollision(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_MovementMessage(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -968,27 +968,27 @@ bool BSTScatterTableKernel_SetAt_MovementMessageActorCollision_2(ScatterTable* t
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_MovementMessageActorCollision_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision_2
 
 // @f4 0x140f3bc90
-namespace ns_BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage {
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_hash, uint32_t a_value, uint32_t a_seed);
-bool BSTScatterTableKernel_SetAt_MovementMessageActorCollision(char* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, void* a_value, bool* a_inserted);
-void BSTScatterTableBase_Rehash_MovementMessageActorCollision(char* a_map);
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2 {
+void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_value, uint32_t a_seed);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(char* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, void* a_value, bool* a_inserted);
+void BSTScatterTableBase_Rehash_MovementMessage(char* a_map);
 
 // Inserts a key/value pair into the hash map, growing the table until the
 // insert succeeds.
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(char* a_map, const uint32_t* a_key, void* a_value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(char* a_map, const uint32_t* a_key, void* a_value)
 {
 	uint32_t hashOut;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&hashOut, *a_key, 0);
+	BSCRC32_GenerateCRC_2(&hashOut, *a_key, 0);
 	const uint32_t hash = hashOut;
 	bool inserted;
-	while (!BSTScatterTableKernel_SetAt_MovementMessageActorCollision(a_map, *reinterpret_cast<void**>(a_map + 0x618), hash, a_key, a_value, &inserted)) {
-		BSTScatterTableBase_Rehash_MovementMessageActorCollision(a_map);
+	while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(a_map, *reinterpret_cast<void**>(a_map + 0x618), hash, a_key, a_value, &inserted)) {
+		BSTScatterTableBase_Rehash_MovementMessage(a_map);
 	}
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2
 
 // @f4 0x142aaf660
 namespace ns_init_autoRegisterMovementMessageActorCollision {
@@ -997,7 +997,7 @@ extern uint32_t icrc_MovementMessageActorCollision;
 extern uint32_t S2_MovementMessageActorCollision;
 
 void AutoRegisterPathing_ctor_MovementMessageActorCollision(void*, uint32_t);
-uint32_t BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+uint32_t BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 void atexit_atonexit(void (*)());
 void atexit_autoRegisterMovementMessageActorCollision();
 
@@ -1005,7 +1005,7 @@ void init_autoRegisterMovementMessageActorCollision()
 {
     if ((S2_MovementMessageActorCollision & 1) == 0) {
         S2_MovementMessageActorCollision |= 1;
-        icrc_MovementMessageActorCollision = BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_MovementMessageActorCollision, "MovementMessageActorCollision", 0, 0);
+        icrc_MovementMessageActorCollision = BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageActorCollision, "MovementMessageActorCollision", 0, 0);
     }
     AutoRegisterPathing_ctor_MovementMessageActorCollision(autoRegisterMovementMessageActorCollision, icrc_MovementMessageActorCollision);
     atexit_atonexit(atexit_autoRegisterMovementMessageActorCollision);

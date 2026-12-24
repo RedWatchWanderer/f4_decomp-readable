@@ -43,12 +43,12 @@ typedef BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> BSPathi
 struct FindTriangleForLocationFilter;
 class BSNavmesh;
 // The constructor returns the location used as the assignment source.
-extern BSPathingLocation &BSPathingLocation_ctor_BSPathingLocation_2(BSPathingLocation *, const NiPoint3 &,
+extern BSPathingLocation &BSPathingLocation_ctor_BSTSmartPointer(BSPathingLocation *, const NiPoint3 &,
                                         const BSPathingCellPtr &);
 extern BSPathingLocation &BSPathingLocation_operator_assign(BSPathingLocation *, const BSPathingLocation &);
 extern void BSPathingLocation_dtor(BSPathingLocation *);
 extern bool BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(BSPathingLocation *, FindTriangleForLocationFilter &);
-extern bool BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(const BSPathingLocation *,
+extern bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(const BSPathingLocation *,
                           BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> &,
                           unsigned short &);
 
@@ -252,7 +252,7 @@ public:
 
 // The request overload receives the pathing service first and reads the request by reference.
 // @f4-second-body 0x1407692b0
-bool Pathing_FindSafeStraightLinePathPoint_Pathfind(Pathing *self,
+bool Pathing_FindSafeStraightLinePathPoint_BSTSmartPointer(Pathing *self,
                    const BSTSmartPointer<PathingRequestSafeStraightLine,
                                          BSTSmartPointerIntrusiveRefCount> &aspRequest,
                    NiPoint3 *apRetPt,
@@ -263,7 +263,7 @@ bool Pathing_FindSafeStraightLinePathPoint_Pathfind(Pathing *self,
     return false;
   BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> spstartNavMesh;
   unsigned short istartTri = 0xffff;
-  if (!BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(&aspRequest.ptr->Start.Location, spstartNavMesh, istartTri))
+  if (!BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(&aspRequest.ptr->Start.Location, spstartNavMesh, istartTri))
     return false;
   BSFastNavmeshTriLocation startNode(spstartNavMesh.ptr, istartTri,
                                      aspRequest.ptr->Start.Location.Location);
@@ -271,7 +271,7 @@ bool Pathing_FindSafeStraightLinePathPoint_Pathfind(Pathing *self,
     return false;
   BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> spgoalNavMesh;
   unsigned short sgoalTri = 0xffff;
-  if (!BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(&aspRequest.ptr->Goal.Location, spgoalNavMesh, sgoalTri))
+  if (!BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(&aspRequest.ptr->Goal.Location, spgoalNavMesh, sgoalTri))
     return false;
   BSFastNavmeshTriLocation goalNode(spgoalNavMesh.ptr, sgoalTri,
                                     aspRequest.ptr->Goal.Location.Location);
@@ -343,10 +343,10 @@ bool Pathing::FindSafeStraightLinePathPoint(TESObjectREFR *apStart, TESObjectREF
       BSPathingLocation start, goal;
     } locations;
     straightLineRequest.Start.SetLocation(
-        BSPathingLocation_ctor_BSPathingLocation_2(&locations.start, apStart->data.Location, spstartCell));
+        BSPathingLocation_ctor_BSTSmartPointer(&locations.start, apStart->data.Location, spstartCell));
     BSPathingLocation_dtor(&locations.start);
     straightLineRequest.Goal.SetLocation(
-        BSPathingLocation_ctor_BSPathingLocation_2(&locations.goal, apTarget->data.Location, sptargetCell));
+        BSPathingLocation_ctor_BSTSmartPointer(&locations.goal, apTarget->data.Location, sptargetCell));
     BSPathingLocation_dtor(&locations.goal);
     NiPoint3 boundMax;
     Bounds(apStart).GetBoundMax(apStart, &boundMax);
@@ -380,7 +380,7 @@ bool Pathing::FindSafeStraightLinePathPoint(TESObjectREFR *apStart, TESObjectREF
     straightLineRequest.fMaxDistance = startRadius + afDistance;
     const BSTSmartPointer<PathingRequestSafeStraightLine, BSTSmartPointerIntrusiveRefCount>
         spRequest(static_cast<PathingRequestSafeStraightLine *>(&straightLineRequest));
-    result = Pathing_FindSafeStraightLinePathPoint_Pathfind(this, spRequest, &apRetPt, 0);
+    result = Pathing_FindSafeStraightLinePathPoint_BSTSmartPointer(this, spRequest, &apRetPt, 0);
   }
   return result;
 }

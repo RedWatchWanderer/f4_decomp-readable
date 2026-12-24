@@ -53,9 +53,9 @@ struct png_struct_def {
 };
 
 extern int deflate(z_stream *, int);
-extern void png_write_IDAT_2(png_structp, png_bytep, png_size_t);
+extern void png_write_IDAT(png_structp, png_bytep, png_size_t);
 extern void png_zlib_release(png_structp);
-extern void png_error_2(png_structp, const char *);
+extern void png_error(png_structp, const char *);
 
 #define PNG_INTERLACE 0x02
 #define PNG_ROWBYTES(pixel_bits, width) ((pixel_bits) >= 8 ? ((png_size_t)(width) * (((png_size_t)(pixel_bits)) >> 3)) : ((((png_size_t)(width) * ((png_size_t)(pixel_bits))) + 7) >> 3))
@@ -129,7 +129,7 @@ void png_write_finish_row(png_structp png_ptr)
       {
          if (!(png_ptr->zstream.avail_out))
          {
-            png_write_IDAT_2(png_ptr, png_ptr->zbuf, png_ptr->zbuf_size);
+            png_write_IDAT(png_ptr, png_ptr->zbuf, png_ptr->zbuf_size);
             png_ptr->zstream.next_out = png_ptr->zbuf;
             png_ptr->zstream.avail_out = png_ptr->zbuf_size;
          }
@@ -139,13 +139,13 @@ void png_write_finish_row(png_structp png_ptr)
       {
          if (png_ptr->zstream.msg != NULL)
          {
-            png_error_2(png_ptr, png_ptr->zstream.msg);
+            png_error(png_ptr, png_ptr->zstream.msg);
             __assume(0);
          }
 
          else
          {
-            png_error_2(png_ptr, "zlib error");
+            png_error(png_ptr, "zlib error");
             __assume(0);
          }
       }
@@ -153,7 +153,7 @@ void png_write_finish_row(png_structp png_ptr)
 
    if (png_ptr->zstream.avail_out < png_ptr->zbuf_size)
    {
-      png_write_IDAT_2(png_ptr, png_ptr->zbuf,
+      png_write_IDAT(png_ptr, png_ptr->zbuf,
           (png_size_t)(png_ptr->zbuf_size - png_ptr->zstream.avail_out));
    }
 

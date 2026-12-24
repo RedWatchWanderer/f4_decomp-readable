@@ -577,7 +577,7 @@ struct AVStore
         return size == 0 ? 0 : (ActorValueInfo**)data + size;
     }
 };
-float Actor_GetActorValuePercentage_ActorValueInfo(...);
+float Actor_GetActorValuePercentage(...);
 
 struct Functor
 {
@@ -587,7 +587,7 @@ struct Functor
 
     void operator()(ActorValueInfo* info) const
     {
-        float value = Actor_GetActorValuePercentage_ActorValueInfo(actor, info);
+        float value = Actor_GetActorValuePercentage(actor, info);
         if (value < *flow)
         {
             *flow = value;
@@ -596,10 +596,10 @@ struct Functor
     }
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_17;
+extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 void* BSTSingletonImplicit_ActorValue_QInstance();
-extern "C" float Actor_GetActorValuePercentage_ActorValueInfo(void*, ActorValueInfo*);
-extern "C" float Actor_GetHealthPercentage_void(void*);
+extern "C" float Actor_GetActorValuePercentage(void*, ActorValueInfo*);
+extern "C" float Actor_GetHealthPercentage(void*);
 extern "C" void TESDataHandler_ForEachFormOfType_lambda_cebdbe90(void*, int, void*);
 
 static inline void ForEachActorValue(Functor const& functor, int aeType)
@@ -618,14 +618,14 @@ static inline void ForEachActorValue(Functor const& functor, int aeType)
         void* tmp[2];
         tmp[0] = &aeType;
         tmp[1] = (void*)&functor;
-        TESDataHandler_ForEachFormOfType_lambda_cebdbe90(BSTSingletonSDMBase_pinstanceS_17, 0x62, tmp);
+        TESDataHandler_ForEachFormOfType_lambda_cebdbe90(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x62, tmp);
     }
 }
 
 ActorValueInfo* AiFormulas_DetermineStimpakTarget(void* arTarget)
 {
     ActorValueInfo* presult = ((ActorValue*)BSTSingletonImplicit_ActorValue_QInstance())->pHEALTH;
-    float flowpct = Actor_GetHealthPercentage_void(arTarget);
+    float flowpct = Actor_GetHealthPercentage(arTarget);
     Functor functor = { arTarget, &flowpct, &presult };
     ForEachActorValue(functor, 5);
     return presult;
@@ -667,18 +667,18 @@ extern "C" float AiFormulas_AVDeriveRadHealthMax(void* self)
 }   // namespace ns_AiFormulas_AVDeriveRadHealthMax
 
 // @f4 0x14065e030
-namespace ns_lambda_785c366e_operator_call {
-extern "C" float Actor_GetActorValuePercentage_ActorValueInfo(void* self);
+namespace ns_AiFormulas_lambda_785c366e_operator_call {
+extern "C" float Actor_GetActorValuePercentage(void* self);
 
-struct lambda_785c366e_operator_call_Struct {
+struct AiFormulas_lambda_785c366e_operator_call_Struct {
     void* unk00;
     float* unk08;
     void** unk10;
 };
 
-extern "C" int lambda_785c366e_operator_call(lambda_785c366e_operator_call_Struct* self, void* value)
+extern "C" int AiFormulas_lambda_785c366e_operator_call(AiFormulas_lambda_785c366e_operator_call_Struct* self, void* value)
 {
-    float result = Actor_GetActorValuePercentage_ActorValueInfo(self->unk00);
+    float result = Actor_GetActorValuePercentage(self->unk00);
     float* threshold = self->unk08;
     if (result < *threshold) {
         *threshold = result;
@@ -687,10 +687,10 @@ extern "C" int lambda_785c366e_operator_call(lambda_785c366e_operator_call_Struc
     }
     return 1;
 }
-}   // namespace ns_lambda_785c366e_operator_call
+}   // namespace ns_AiFormulas_lambda_785c366e_operator_call
 
 // @f4 0x14065e340
-namespace ns_lambda_cebdbe90_operator_call {
+namespace ns_AiFormulas_lambda_cebdbe90_operator_call {
 struct SearchOrigin;
 
 // Candidate considered by the search.
@@ -703,7 +703,7 @@ struct Candidate
     bool IsExcluded() const { return (flags >> 1) & 1; }
 };
 
-float Actor_GetActorValuePercentage_ActorValueInfo(SearchOrigin* origin, Candidate* candidate);
+float Actor_GetActorValuePercentage(SearchOrigin* origin, Candidate* candidate);
 
 // Running closest-candidate result.
 struct ClosestResult
@@ -719,11 +719,11 @@ struct ClosestVisitor
     const uint32_t* wantedType;  // 0x00
     ClosestResult* result;       // 0x08
 
-    uint32_t lambda_cebdbe90_operator_call(Candidate* candidate);
+    uint32_t AiFormulas_lambda_cebdbe90_operator_call(Candidate* candidate);
 };
 
 // Considers one candidate; always continues the walk.
-uint32_t ClosestVisitor::lambda_cebdbe90_operator_call(Candidate* candidate)
+uint32_t ClosestVisitor::AiFormulas_lambda_cebdbe90_operator_call(Candidate* candidate)
 {
     if (candidate)
     {
@@ -731,7 +731,7 @@ uint32_t ClosestVisitor::lambda_cebdbe90_operator_call(Candidate* candidate)
         if ((type == 10 || candidate->type == type) && !candidate->IsExcluded())
         {
             ClosestResult* closest = result;
-            float distance = Actor_GetActorValuePercentage_ActorValueInfo(closest->origin, candidate);
+            float distance = Actor_GetActorValuePercentage(closest->origin, candidate);
             if (distance < *closest->bestDistance)
             {
                 *closest->bestDistance = distance;
@@ -741,10 +741,10 @@ uint32_t ClosestVisitor::lambda_cebdbe90_operator_call(Candidate* candidate)
     }
     return 1;
 }
-}   // namespace ns_lambda_cebdbe90_operator_call
+}   // namespace ns_AiFormulas_lambda_cebdbe90_operator_call
 
 // @f4 0x14065e3b0
-namespace ns_ArrayPartitionRecursive_AiFormulas {
+namespace ns_ArrayPartitionRecursive_FollowerDist {
 struct FollowerEntry {
   void *follower;
   float distanceSquared, followDistance;
@@ -768,7 +768,7 @@ struct FollowerEntries {
 extern void BSTArrayInternal_SwapElements(void *left, void *right, void *temporary,
                           unsigned itemSize);
 
-unsigned ArrayPartitionRecursive_AiFormulas(FollowerEntries &array, const FollowerOrder &order,
+unsigned ArrayPartitionRecursive_FollowerDist(FollowerEntries &array, const FollowerOrder &order,
                        unsigned first, unsigned end) {
   unsigned left = first;
   const FollowerEntry &pivot = array[first];
@@ -787,7 +787,7 @@ unsigned ArrayPartitionRecursive_AiFormulas(FollowerEntries &array, const Follow
                 sizeof(temporary));
   return last;
 }
-}   // namespace ns_ArrayPartitionRecursive_AiFormulas
+}   // namespace ns_ArrayPartitionRecursive_FollowerDist
 
 // @f4 0x14065e680
 namespace ns_ActorValue_ForEachActorValue_lambda_785c366e {
@@ -824,10 +824,10 @@ struct LambdaTmp
     void* m8;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_17;
+extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" void TESDataHandler_ForEachFormOfType_lambda_cebdbe90(void*, int, void*);
-extern "C" float Actor_GetActorValuePercentage_ActorValueInfo(void*, ActorValueInfo*);
+extern "C" float Actor_GetActorValuePercentage(void*, ActorValueInfo*);
 
 void ActorValue_ForEachActorValue_lambda_785c366e(GetMaxFunctor* arFunctor, int aeType)
 {
@@ -838,7 +838,7 @@ void ActorValue_ForEachActorValue_lambda_785c366e(GetMaxFunctor* arFunctor, int 
         {
             if (info != 0)
             {
-                float value = Actor_GetActorValuePercentage_ActorValueInfo(arFunctor->m_actor, info);
+                float value = Actor_GetActorValuePercentage(arFunctor->m_actor, info);
                 if (value < *arFunctor->m_max)
                 {
                     *arFunctor->m_max = value;
@@ -852,6 +852,6 @@ void ActorValue_ForEachActorValue_lambda_785c366e(GetMaxFunctor* arFunctor, int 
     LambdaTmp tmp;
     tmp.m8 = arFunctor;
     tmp.m0 = (void*)&aeType;
-    TESDataHandler_ForEachFormOfType_lambda_cebdbe90(BSTSingletonSDMBase_pinstanceS_17, 0x62, &tmp);
+    TESDataHandler_ForEachFormOfType_lambda_cebdbe90(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x62, &tmp);
 }
 }   // namespace ns_ActorValue_ForEachActorValue_lambda_785c366e

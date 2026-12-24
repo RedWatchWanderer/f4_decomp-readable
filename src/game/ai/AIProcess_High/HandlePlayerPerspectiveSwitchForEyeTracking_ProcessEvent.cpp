@@ -97,21 +97,21 @@ class NiPoint2;
 class TESNPC;
 extern void EyeTrackingService_RemoveEyeTarget(unsigned &, NiPoint2 *) throw();
 extern BSFaceGenAnimationData *AIProcess_GetFaceAnimationData(AIProcess *, Actor &) throw();
-extern void SetupEyeTrackingTarget_HighProcessData_Actor_NiAVObject_BSFaceGenAnimationData(HighProcessData &, const Actor *, NiAVObject *,
+extern void SetupEyeTrackingTarget(HighProcessData &, const Actor *, NiAVObject *,
                           BSFaceGenAnimationData *) throw();
 extern TESNPC *Actor_GetNPC(const Actor *) throw();
-extern BGSHeadPart *TESNPC_GetHeadPart_TESNPC_2(TESNPC *, int) throw();
+extern BGSHeadPart *TESNPC_GetHeadPart_2(TESNPC *, int) throw();
 extern NiAVObject *BSUtilities_GetObjectByName(NiAVObject *, const BSFixedString &, bool,
                                  bool) throw();
 extern void EyeTrackingService_ChangePlayersEye(const NiPointer<NiAVObject> &,
                           const NiPointer<NiAVObject> &) throw();
-extern void FindActorEyeObject_Actor_NiPointer_NiAVObject(const Actor *, NiPointer<NiAVObject> &) throw();
+extern void FindActorEyeObject(const Actor *, NiPointer<NiAVObject> &) throw();
 extern void EyeTrackingService_ChangeEyeTarget(unsigned, const NiPointer<NiAVObject> &) throw();
 inline void ResetEyes(AIProcess *process, Actor *actor) {
   if (process->pHigh) {
     if (process->pHigh->uiEyeTrackHandle != EyeTrackingService_uiInvalidEyeHandleC)
       EyeTrackingService_RemoveEyeTarget(process->pHigh->uiEyeTrackHandle, 0);
-    SetupEyeTrackingTarget_HighProcessData_Actor_NiAVObject_BSFaceGenAnimationData(*process->pHigh, actor, 0, AIProcess_GetFaceAnimationData(process, *actor));
+    SetupEyeTrackingTarget(*process->pHigh, actor, 0, AIProcess_GetFaceAnimationData(process, *actor));
   }
 }
 namespace FirstThirdPersonSwitch {
@@ -136,7 +136,7 @@ BSEventNotifyControl HandlePlayerPerspectiveSwitchForEyeTracking::ProcessEvent(
     ResetEyes(process, pPlayer_2);
     NiPointer<NiAVObject> spCamera(Main_spWorldRoot->camera);
     NiPointer<NiAVObject> sp3rdPersonEye;
-    BGSHeadPart *eyes = TESNPC_GetHeadPart_TESNPC_2(Actor_GetNPC(pPlayer_2), 2);
+    BGSHeadPart *eyes = TESNPC_GetHeadPart_2(Actor_GetNPC(pPlayer_2), 2);
     if (eyes)
       sp3rdPersonEye =
           BSUtilities_GetObjectByName(ReferenceMethods::Get3D(pPlayer_2, false),
@@ -154,7 +154,7 @@ BSEventNotifyControl HandlePlayerPerspectiveSwitchForEyeTracking::ProcessEvent(
                 ? static_cast<Actor *>(spdialogueTarget.m_pObject)
                 : 0;
         NiPointer<NiAVObject> speyeTarget;
-        FindActorEyeObject_Actor_NiPointer_NiAVObject(dialogueActor, speyeTarget);
+        FindActorEyeObject(dialogueActor, speyeTarget);
         if (speyeTarget)
           EyeTrackingService_ChangeEyeTarget(process->pHigh ? process->pHigh->uiEyeTrackHandle
                                        : EyeTrackingService_uiInvalidEyeHandleC,

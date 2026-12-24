@@ -94,11 +94,11 @@ struct PathTaskEntry {
     PathTaskEntry* next;
 };
 
-extern "C" const PathTaskEntry BSTScatterTableKernel_deadbeef_382; // Scatter table chain terminator.
+extern "C" const PathTaskEntry BSTScatterTableKernel_deadbeef_PathingTaskData; // Scatter table chain terminator.
 
 class ActivePathTasks {
 public:
-    ActivePathTasks() : capacity(0), freeCount(0), lastFree(0), terminator(&BSTScatterTableKernel_deadbeef_382), entries(0) {}
+    ActivePathTasks() : capacity(0), freeCount(0), lastFree(0), terminator(&BSTScatterTableKernel_deadbeef_PathingTaskData), entries(0) {}
 
 private:
     uint32_t padding;

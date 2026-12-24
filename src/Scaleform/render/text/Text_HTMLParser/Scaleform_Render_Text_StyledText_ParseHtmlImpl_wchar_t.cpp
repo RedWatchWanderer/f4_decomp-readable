@@ -1850,8 +1850,8 @@ protected:
 
     Paragraph* AppendNewParagraph(const ParagraphFormat* pdefParaFmt = 0);
 
-    Paragraph* Scaleform_Render_Text_StyledText_GetLastParagraph_Text_StyledText();
-    Paragraph* GetLastParagraph() { return Scaleform_Render_Text_StyledText_GetLastParagraph_Text_StyledText(); }
+    Paragraph* Scaleform_Render_Text_StyledText_GetLastParagraph();
+    Paragraph* GetLastParagraph() { return Scaleform_Render_Text_StyledText_GetLastParagraph(); }
 
     virtual void OnTextInserting(UPInt startPos, UPInt length, const wchar_t* ptxt);
     virtual void OnTextInserting(UPInt startPos, UPInt length, const char* ptxt);

@@ -6,6 +6,8 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "BSTArray.h"
+#include "BSSpinLock.h"
 
 // @f4 0x141994850
 namespace ns_finishLoadedObjecthkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFreeListArrayOperations {
@@ -19,11 +21,11 @@ namespace ns_cleanupLoadedObjecthkFreeListArrayhknpMaterialhknpMaterialId8hknpMa
 // src: PC_PDB_2019 0x141994860
 
 // The container's scalar deleting destructor releases a reflection-loaded object.
-extern "C" void hkFreeListArray_scalar_deleting_dtor_hkFreeListArrayReflection_2(void* p, int flags);
+extern "C" void hkFreeListArray_scalar_deleting_dtor_hknpMaterial(void* p, int flags);
 
 void cleanupLoadedObjecthkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFreeListArrayOperations(void* p)
 {
-    hkFreeListArray_scalar_deleting_dtor_hkFreeListArrayReflection_2(p, 0);
+    hkFreeListArray_scalar_deleting_dtor_hknpMaterial(p, 0);
 }
 }   // namespace ns_cleanupLoadedObjecthkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFreeListArrayOperations
 
@@ -78,23 +80,23 @@ void finishLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpSha
 
 // @f4 0x141994900
 namespace ns_cleanupLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant {
-extern void* hkFreeListArray_scalar_deleting_dtor_hkFreeListArrayReflection(void* object, unsigned int flags);
+extern void* hkFreeListArray_scalar_deleting_dtor_hknpShapeInstance(void* object, unsigned int flags);
 // src: PC_PDB_2019 0x141994900
-void cleanupLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8hknpShapeInstance(void* object) { hkFreeListArray_scalar_deleting_dtor_hkFreeListArrayReflection(object, 0); }
+void cleanupLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8hknpShapeInstance(void* object) { hkFreeListArray_scalar_deleting_dtor_hknpShapeInstance(object, 0); }
 }   // namespace ns_cleanupLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant
 
 // @f4 0x141994910
-namespace ns_hkArray_ctor_hkFreeListArrayReflection {
+namespace ns_hkArray_ctor_hkFreeListArrayElement {
 // src: PC_PDB_2019 0x141994910  hkFreeListArray<hknpMaterial,hknpMaterialId,8,hknpMaterial::FreeListArrayOperations>::hkFreeListArray<hknpMaterial,hknpMaterialId,8,hknpMaterial::FreeListArrayOperations>(hkFinishLoadedObjectFlag f)
-struct hkArray_ctor_hkFreeListArrayReflection
+struct hkArray_ctor_hkFreeListArrayElement
 {
-    hkArray_ctor_hkFreeListArrayReflection();
+    hkArray_ctor_hkFreeListArrayElement();
 };
 
-hkArray_ctor_hkFreeListArrayReflection::hkArray_ctor_hkFreeListArrayReflection()
+hkArray_ctor_hkFreeListArrayElement::hkArray_ctor_hkFreeListArrayElement()
 {
 }
-}   // namespace ns_hkArray_ctor_hkFreeListArrayReflection
+}   // namespace ns_hkArray_ctor_hkFreeListArrayElement
 
 // @f4 0x141994920
 namespace ns_hkArrayBase_hkFreeListArrayElement_hknpMaterial_ctor {
@@ -123,34 +125,34 @@ hkFreeListArray_ctor::hkFreeListArray_ctor()
 }   // namespace ns_hkFreeListArray_ctor
 
 // @f4 0x141994940
-namespace ns_hkFreeListArray_operator_new_hkFreeListArrayReflection {
+namespace ns_hkFreeListArray_operator_new_hknpShapeInstance {
 // src: PC_PDB_2019 0x141994940  static void* hkFreeListArray<hknpShapeInstance,hkHandle<short,32767,hknpShapeInstanceIdDiscriminant>,8,hknpShapeInstance>::operator new(unsigned __int64, void* p)
-void* hkFreeListArray_operator_new_hkFreeListArrayReflection(unsigned __int64 size, void* p)
+void* hkFreeListArray_operator_new_hknpShapeInstance(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkFreeListArray_operator_new_hkFreeListArrayReflection
+}   // namespace ns_hkFreeListArray_operator_new_hknpShapeInstance
 
 // @f4 0x141994950
-namespace ns_hkFreeListArray_operator_new_hkFreeListArrayReflection_2 {
+namespace ns_hkFreeListArray_operator_new_hknpMaterial {
 // src: PC_PDB_2019 0x141994950  static void* hkFreeListArray<hknpMotionProperties,hknpMotionPropertiesId,8,hknpMotionProperties::FreeListArrayOperations>::operator new(unsigned __int64, void* p)
-void* hkFreeListArray_operator_new_hkFreeListArrayReflection_2(unsigned __int64 size, void* p)
+void* hkFreeListArray_operator_new_hknpMaterial(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkFreeListArray_operator_new_hkFreeListArrayReflection_2
+}   // namespace ns_hkFreeListArray_operator_new_hknpMaterial
 
 // @f4 0x141994960
-namespace ns_hkFreeListArray_operator_new_hkFreeListArrayReflection_3 {
+namespace ns_hkFreeListArray_operator_new_hknpMotionProperties {
 // src: PC_PDB_2019 0x141994960  static void* hkFreeListArray<hknpMotionProperties,hknpMotionPropertiesId,8,hknpMotionProperties::FreeListArrayOperations>::operator new(unsigned __int64, void* p)
-void* hkFreeListArray_operator_new_hkFreeListArrayReflection_3(unsigned __int64 size, void* p)
+void* hkFreeListArray_operator_new_hknpMotionProperties(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkFreeListArray_operator_new_hkFreeListArrayReflection_3
+}   // namespace ns_hkFreeListArray_operator_new_hknpMotionProperties
 
 // @f4 0x141994970
-namespace ns_hkFreeListArray_operator_delete_hkFreeListArrayReflection {
+namespace ns_hkFreeListArray_operator_delete_hknpShapeInstance {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 template<typename T>
@@ -189,7 +191,7 @@ protected:
     uint32_t m_refObjLocalStore;
 };
 
-void hkFreeListArray_operator_delete_hkFreeListArrayReflection(void* p)
+void hkFreeListArray_operator_delete_hknpShapeInstance(void* p)
 {
     if (p)
     {
@@ -197,10 +199,10 @@ void hkFreeListArray_operator_delete_hkFreeListArrayReflection(void* p)
         router.heap().blockFree(p, 0x18);
     }
 }
-}   // namespace ns_hkFreeListArray_operator_delete_hkFreeListArrayReflection
+}   // namespace ns_hkFreeListArray_operator_delete_hknpShapeInstance
 
 // @f4 0x1419949b0
-namespace ns_hkFreeListArray_operator_delete_hkFreeListArrayReflection_2 {
+namespace ns_hkFreeListArray_operator_delete_hknpMaterial {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 template<typename T>
@@ -239,7 +241,7 @@ protected:
     uint32_t m_refObjLocalStore;
 };
 
-void hkFreeListArray_operator_delete_hkFreeListArrayReflection_2(void* p)
+void hkFreeListArray_operator_delete_hknpMaterial(void* p)
 {
     if (p)
     {
@@ -247,10 +249,10 @@ void hkFreeListArray_operator_delete_hkFreeListArrayReflection_2(void* p)
         router.heap().blockFree(p, 0x18);
     }
 }
-}   // namespace ns_hkFreeListArray_operator_delete_hkFreeListArrayReflection_2
+}   // namespace ns_hkFreeListArray_operator_delete_hknpMaterial
 
 // @f4 0x1419949f0
-namespace ns_hkFreeListArray_operator_delete_hkFreeListArrayReflection_3 {
+namespace ns_hkFreeListArray_operator_delete_hknpMotionProperties {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 template<typename T>
@@ -289,7 +291,7 @@ protected:
     uint32_t m_refObjLocalStore;
 };
 
-void hkFreeListArray_operator_delete_hkFreeListArrayReflection_3(void* p)
+void hkFreeListArray_operator_delete_hknpMotionProperties(void* p)
 {
     if (p)
     {
@@ -297,10 +299,10 @@ void hkFreeListArray_operator_delete_hkFreeListArrayReflection_3(void* p)
         router.heap().blockFree(p, 0x18);
     }
 }
-}   // namespace ns_hkFreeListArray_operator_delete_hkFreeListArrayReflection_3
+}   // namespace ns_hkFreeListArray_operator_delete_hknpMotionProperties
 
 // @f4 0x141994a30
-namespace ns_hkFreeListArray_scalar_deleting_dtor_hkFreeListArrayReflection {
+namespace ns_hkFreeListArray_scalar_deleting_dtor_hknpShapeInstance {
 extern "C" {
 __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -365,7 +367,7 @@ struct ArrayOwner {
     int32_t capAndFlags;
 };
 
-extern "C" ArrayOwner* hkFreeListArray_scalar_deleting_dtor_hkFreeListArrayReflection(ArrayOwner* self, uint32_t flags) {
+extern "C" ArrayOwner* hkFreeListArray_scalar_deleting_dtor_hknpShapeInstance(ArrayOwner* self, uint32_t flags) {
     for (int32_t i = 0; i < self->size; ++i) {
         ArrayElem* e = &self->data[i];
         if (!e->flag60) {
@@ -388,10 +390,10 @@ extern "C" ArrayOwner* hkFreeListArray_scalar_deleting_dtor_hkFreeListArrayRefle
     }
     return self;
 }
-}   // namespace ns_hkFreeListArray_scalar_deleting_dtor_hkFreeListArrayReflection
+}   // namespace ns_hkFreeListArray_scalar_deleting_dtor_hknpShapeInstance
 
 // @f4 0x141994c10
-namespace ns_hkFreeListArray_scalar_deleting_dtor_hkFreeListArrayReflection_3 {
+namespace ns_hkFreeListArray_scalar_deleting_dtor_hknpMotionProperties {
 struct hknpMotionProperties;
 struct hknpMotionPropertiesId;
 struct hkFreeListArrayElement_hknpMotionProperties;
@@ -458,4 +460,82 @@ void* hkFreeListArray_hknpMotionProperties_hknpMotionPropertiesId_8_ScalarDeleti
     }
     return self;
 }
-}   // namespace ns_hkFreeListArray_scalar_deleting_dtor_hkFreeListArrayReflection_3
+}   // namespace ns_hkFreeListArray_scalar_deleting_dtor_hknpMotionProperties
+
+// @f4 0x142ae3d00
+namespace ns_init_hkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFreeListArrayOperationsClass {
+// The dynamic initializer of a static object, written out as the function the compiler generates, because the
+// checker binds only placeholders.
+
+extern unsigned char hkFreeListArray_Members_hknpMaterial[];
+extern char str_hkFreeListArrayhknpMaterialhknpMaterialI[];
+extern unsigned char hkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFreeListArrayOperationsClass[];
+
+void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize,
+                   void* primary, int primaryFlags, void* secondary, int secondaryFlags,
+                   void* tertiary, int tertiaryFlags, void* auxiliary, void* context,
+                   int auxiliaryFlags, int contextFlags);
+
+void init_hkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFreeListArrayOperationsClass()
+{
+    hkClass_ctor(hkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFreeListArrayOperationsClass, str_hkFreeListArrayhknpMaterialhknpMaterialI, 0, 24,
+                  0, 0, 0, 0, hkFreeListArray_Members_hknpMaterial, 2, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFreeListArrayOperationsClass
+
+// @f4 0x142ae3d60
+namespace ns_init_hkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFreeListArrayOperationsClass {
+class hkClass;
+class hkClassEnum;
+class hkClassMember;
+class hkCustomAttributes;
+
+extern hkClass hkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFreeListArrayOperationsClass;
+extern hkClassMember const hkFreeListArray_Members_hknpMotionProperties[];
+
+// Constructs an hkClass in place (Havok reflection: name, parent, size, interfaces, enums, members, defaults,
+// attributes, flags, version).
+void hkClass_ctor(hkClass* cls, const char* className, const hkClass* parentClass, int objectSizeInBytes,
+                   const hkClass* const* implementedInterfaces, int numImplementedInterfaces,
+                   const hkClassEnum* declaredEnums, int numDeclaredEnums,
+                   const hkClassMember* declaredMembers, int numDeclaredMembers,
+                   const void* defaults, const hkCustomAttributes* attributes, uint32_t flags, uint32_t version);
+
+// src: string in the exe ("hkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFreeListArrayOperations"); named like the bound hkClassInit_ siblings
+void hkClassInit_hkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFreeListArrayOperations()
+{
+    hkClass_ctor(&hkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFreeListArrayOperationsClass, "hkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFreeListArrayOperations", 0, 24, 0, 0, 0, 0, hkFreeListArray_Members_hknpMotionProperties, 2, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFreeListArrayOperationsClass
+
+// @f4 0x142ae3dc0
+namespace ns_init_hkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8hknpShapeInstanceClass {
+extern char hkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8hknpShapeInstanceClass;
+extern char str_hkFreeListArrayhknpShapeInstancehkHandle;
+extern char hkFreeListArray_Members_hknpShapeInstance;
+
+extern void hkClass_ctor(
+    void*, void*, int, int,
+    uint64_t, uint32_t, uint64_t, uint32_t,
+    void*, uint32_t, uint64_t, uint64_t,
+    uint32_t, uint32_t);
+
+void init_hkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8hknpShapeInstanceClass()
+{
+    hkClass_ctor(
+        &hkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8hknpShapeInstanceClass,
+        &str_hkFreeListArrayhknpShapeInstancehkHandle,
+        0,
+        0x18,
+        0,
+        0,
+        0,
+        0,
+        &hkFreeListArray_Members_hknpShapeInstance,
+        2,
+        0,
+        0,
+        0,
+        0);
+}
+}   // namespace ns_init_hkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8hknpShapeInstanceClass

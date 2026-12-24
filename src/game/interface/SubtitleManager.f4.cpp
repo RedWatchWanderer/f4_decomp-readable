@@ -1,4 +1,5 @@
 // Functions of game/interface/SubtitleManager in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTSingletonSDM.h"
 #include "BSReadWriteLock.h"
@@ -34,11 +35,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -196,11 +197,11 @@ public:
         return *reinterpret_cast<const bool*>(reinterpret_cast<const char*>(this) + 0x4C);
     }
 };
-extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_7;   // MenuTopicManager::pinstanceS
+extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;   // MenuTopicManager::pinstanceS
 
 extern float real_7f7fffff;    // initial comparison distance
-extern Setting bGeneralSubtitles_G_2;   // a bool setting, name not known
-extern Setting bDialogueSubtitles_G_2;   // a bool setting, name not known
+extern Setting bGeneralSubtitles_G;   // a bool setting, name not known
+extern Setting bDialogueSubtitles_G;   // a bool setting, name not known
 
 // Removes the entries of priority 0 or less.  src: reasoned from the inlined predicate
 class RemoveLowPriority {
@@ -243,9 +244,9 @@ void SubtitleManager::ShowSubtitle(TESObjectREFR* apSpeaker, const BSFixedString
     bool shouldShow = true;
     {
         SpeakerHandle hspeaker = GetHandle(apSpeaker);
-        if (BSTSingletonSDMBase_pinstanceS_7->InDialogue()) {
+        if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->InDialogue()) {
             shouldShow = false;
-            if (!bDialogueSubtitles_G_2.uValue.b)
+            if (!bDialogueSubtitles_G.uValue.b)
                 return;
             if (hPlayer_2.iBits == hspeaker.iBits) {
                 shouldShow = true;
@@ -254,10 +255,10 @@ void SubtitleManager::ShowSubtitle(TESObjectREFR* apSpeaker, const BSFixedString
                 SceneSpeakerTest kFunctor = { shouldShow, pquest, hspeaker };
                 BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_28f16390(&pPlayer_2->GetCurrentScene()->GetActors(), kFunctor);
             } else {
-                shouldShow = BSTSingletonSDMBase_pinstanceS_7->CurrentSpeaker().iBits == hspeaker.iBits;
+                shouldShow = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->CurrentSpeaker().iBits == hspeaker.iBits;
             }
         } else {
-            shouldShow = bGeneralSubtitles_G_2.uValue.b;
+            shouldShow = bGeneralSubtitles_G.uValue.b;
         }
     }
     if (!shouldShow)
@@ -289,14 +290,14 @@ void SubtitleManager::ShowSubtitle(TESObjectREFR* apSpeaker, const BSFixedString
 namespace ns_SubtitleManager_HideSubtitle {
 class TESObjectREFR;
 
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 extern unsigned char nsSubtitleMgr_SubtitleLock[];
 
 extern void BSReadWriteLock_LockForWrite(void* apLock);
 extern void BSReadWriteLock_UnlockWrite(void* apLock);
 extern void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(unsigned* apHandle, TESObjectREFR* apSpeaker);
-extern void BSTArray_ConditionalRemove_lambda_a9ed18cf_bool(void* apArray, TESObjectREFR** apSpeaker, bool aRemoveAll);
+extern void BSTArray_ConditionalRemove_SubtitleInfo(void* apArray, TESObjectREFR** apSpeaker, bool aRemoveAll);
 extern void BSTValueEventSource_HUDSubtitleDisplayEvent_ClearValueIfHasValue(void* apSource);
 extern void AIProcess_ClearSubtitleItem(void* apProcess);
 
@@ -330,8 +331,8 @@ public:
 struct ContextScope
 {
 	int saved;
-	explicit ContextScope(unsigned aContext) : saved(etMemContextS_2) { etMemContextS_2 = (int)aContext; }
-	~ContextScope() { etMemContextS_2 = saved; }
+	explicit ContextScope(unsigned aContext) : saved(etMemContextS) { etMemContextS = (int)aContext; }
+	~ContextScope() { etMemContextS = saved; }
 };
 
 // src: PC_PDB_2019 0x1412b3220
@@ -348,7 +349,7 @@ void SubtitleManager::HideSubtitle(TESObjectREFR* apSpeaker)
 		hhideCaller = BSUntypedPointerHandle_21_5_hNull;
 
 	TESObjectREFR* apSpeakera = reinterpret_cast<TESObjectREFR*>(&hhideCaller);
-	BSTArray_ConditionalRemove_lambda_a9ed18cf_bool(subtitlePriorityArray, &apSpeakera, false);
+	BSTArray_ConditionalRemove_SubtitleInfo(subtitlePriorityArray, &apSpeakera, false);
 
 	if (hCurrentSpeaker == hhideCaller)
 	{
@@ -371,13 +372,13 @@ namespace ns_SubtitleManager_KillSubtitles {
 // void SubtitleManager::KillSubtitles() (Game/Interface/SubtitleManager.cpp): in the subtitle memory context and under
 // the subtitle lock, clears the displayed subtitle, drops every queued subtitle and forgets the current speaker.
 
-extern __declspec(thread) uint32_t etMemContextS_2;   // this thread's memory context
+extern __declspec(thread) uint32_t etMemContextS;   // this thread's memory context
 
 // Switches the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -702,8 +703,160 @@ void SubtitleManager::ApplyDistanceCheck()
 }
 }   // namespace ns_SubtitleManager_ApplyDistanceCheck
 
+// @f4 0x1412b4030
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSTArray_ConditionalRemove_lambda_a9ed18cf {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+
+class TESTopicInfo;
+
+class BSHandleRefObject : public NiRefObject {
+public:
+    void DecRefCount() {
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
+            DeleteThis();
+    }
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject {};
+
+template<class T> class NiPointer {
+public:
+    T* ptr;
+    NiPointer() : ptr(0) {}
+    ~NiPointer() {
+        if (ptr)
+            ptr->DecRefCount();
+    }
+};
+
+template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
+public:
+    unsigned value;
+};
+template<class T, class Handle> class BSPointerHandle : public Handle {};
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > SpeakerHandle;
+class HandleManager;
+template<class T, class Manager> class BSPointerHandleManagerInterface {
+public:
+    static bool GetSmartPointer(const SpeakerHandle&, NiPointer<T>&);
+};
+
+class BSFixedStringCS {
+public:
+    BSStringPool::Entry* pData;
+    ~BSFixedStringCS();
+};
+
+struct SubtitleInfo {
+    SpeakerHandle hSpeaker;
+    BSFixedStringCS strSubtitleText;
+    TESTopicInfo* pTopicInfo;
+    int ePriority;
+    float fDistFromPlayer;
+};
+
+namespace BSContainer {
+    enum ForEachResult { kStop, kContinue };
+}
+
+struct HideSubtitlePredicate {
+    const SpeakerHandle& hhideCaller;
+    BSContainer::ForEachResult operator()(const SubtitleInfo& arInfo, bool& abRemove) const {
+        abRemove = arInfo.hSpeaker.value == hhideCaller.value;
+        if (!abRemove) {
+            NiPointer<TESObjectREFR> speaker;
+            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arInfo.hSpeaker, speaker);
+            abRemove = !speaker.ptr;
+        }
+        return BSContainer::kContinue;
+    }
+};
+
+template<class T>
+class BSTArrayConstIterator {
+public:
+    const T* pCurrent;
+    BSTArrayConstIterator(const T* p) : pCurrent(p) {}
+    BSTArrayConstIterator(const BSTArrayConstIterator& other) : pCurrent(other.pCurrent) {}
+
+    ~BSTArrayConstIterator() {}
+    bool operator!=(const BSTArrayConstIterator& other) const {
+        return pCurrent != other.pCurrent;
+    }
+};
+
+template<class T>
+class BSTArrayIterator : public BSTArrayConstIterator<T> {
+public:
+    ~BSTArrayIterator() {}
+    BSTArrayIterator(T* p) : BSTArrayConstIterator<T>(p) {}
+    BSTArrayIterator(const BSTArrayIterator& other) : BSTArrayConstIterator<T>(other) {}
+    const BSTArrayIterator& operator=(const BSTArrayIterator& other) {
+        this->pCurrent = other.pCurrent;
+        return *this;
+    }
+    T& operator*() const { return *const_cast<T*>(this->pCurrent); }
+    BSTArrayIterator& operator++() { ++this->pCurrent; return *this; }
+};
+
+template<class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    typedef BSTArrayIterator<T> Iterator;
+    T* items() { return static_cast<T*>(this->data); }
+    Iterator begin() { return Iterator(size == 0 ? 0 : items()); }
+    Iterator end() { return Iterator(size == 0 ? 0 : items() + size); }
+public:
+    void Remove(unsigned index, unsigned count);
+    Iterator RemoveAt(Iterator where) {
+        unsigned index = static_cast<unsigned>(where.pCurrent - items());
+        Remove(index, 1);
+        if (size == 0)
+            return Iterator(0);
+        return Iterator(items() + index);
+    }
+    Iterator RemoveFast(Iterator where) {
+        unsigned index = static_cast<unsigned>(where.pCurrent - items());
+        unsigned remaining = size - index - 1;
+        unsigned moveCount = remaining < 1 ? remaining : 1;
+        items()[index].~T();
+        MoveItems(items(), index, size - moveCount, moveCount, sizeof(T));
+        --size;
+        if (size == 0)
+            return Iterator(0);
+        return Iterator(items() + index);
+    }
+public:
+    template<class F> void ConditionalRemove(const F&, bool);
+};
+
+// src: PC_PDB_2019 0x1412b4030
+template<> template<>
+void BSTArray<SubtitleInfo, BSTArrayHeapAllocator>::ConditionalRemove(
+    const HideSubtitlePredicate& aFunctor, bool abRemoveFast) {
+    Iterator curr = begin();
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    while (result == BSContainer::kContinue && curr != end()) {
+        bool remove = false;
+        result = aFunctor(*curr, remove);
+        if (remove) {
+            if (abRemoveFast)
+                curr = RemoveFast(curr);
+            else
+                curr = RemoveAt(curr);
+        } else {
+            ++curr;
+        }
+    }
+}
+
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_a9ed18cf
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x1412b41e0
-namespace ns_BSTArray_ConditionalRemove_lambda_dccd8e42_bool {
+namespace ns_BSTArray_ConditionalRemove_lambda_dccd8e42 {
 namespace BSContainer
 {
     enum ForEachResult
@@ -827,7 +980,7 @@ void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveF
 
 template void BSTArray<SubtitleInfo>::ConditionalRemove<lambda_dccd8e42b8d94ce7b3629da014785319>(
     const lambda_dccd8e42b8d94ce7b3629da014785319& aFunctor, bool abRemoveFast);
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_dccd8e42_bool
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_dccd8e42
 
 // @f4 0x1412b4310
 namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_ConstructItems_SubtitleInfo {
@@ -835,9 +988,9 @@ struct BSFixedString
 {
     const char* data;
 
-    BSFixedString(const BSFixedString& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedString(const BSFixedString& other) { BSFixedStringCS_ctor_2(other); }
 
-    void BSFixedStringCS_ctor_BSFixedString(const BSFixedString& other);
+    void BSFixedStringCS_ctor_2(const BSFixedString& other);
 };
 
 struct NamedEntry
@@ -1019,25 +1172,25 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
     ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign_BSFixedString(other); }
+    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
 
     // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS& other);
+    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
 
     // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS& other);
+    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 
@@ -1196,25 +1349,25 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
     ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign_BSFixedString(other); }
+    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
 
     // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS& other);
+    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
 
     // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS& other);
+    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 

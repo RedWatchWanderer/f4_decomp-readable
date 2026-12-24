@@ -7,50 +7,50 @@
 #include <intrin.h>
 
 // @f4 0x141eba730
-namespace ns_hclObjectSpaceMeshMeshDeformPNTBOperator_ctor_void {
+namespace ns_hclObjectSpaceMeshMeshDeformPNTBOperator_ctor {
 extern "C" {
     extern void* hclObjectSpaceMeshMeshDeformPNTBOperator_vftable[];
     void __fastcall hclObjectSpaceMeshMeshDeformOperator_ctor(void* p, uint32_t id);
     void __fastcall hkStringPtr_operator_assign_char(void* dst, const char* s);
 }
 
-struct _141eba730_Arr {
+struct Arr {
     void* data;
     uint32_t size;
     uint32_t cap;
-    _141eba730_Arr() : data(0), size(0), cap(0x80000000u) {}
+    Arr() : data(0), size(0), cap(0x80000000u) {}
 };
 
-struct _141eba730_Base {
+struct Base {
     void* vtbl;
     uint8_t pad08[8];
     uint8_t nameSlot[0x98];
-    _141eba730_Base(uint32_t id) { hclObjectSpaceMeshMeshDeformOperator_ctor(this, id); }
+    Base(uint32_t id) { hclObjectSpaceMeshMeshDeformOperator_ctor(this, id); }
 };
 
-struct _141eba730_Mid : public _141eba730_Base {
-    _141eba730_Mid(uint32_t id) : _141eba730_Base(id) {
+struct Mid : public Base {
+    Mid(uint32_t id) : Base(id) {
         vtbl = hclObjectSpaceMeshMeshDeformPNTBOperator_vftable;
     }
 };
 
-struct _141eba730_Op : public _141eba730_Mid {
-    _141eba730_Arr a1;
-    _141eba730_Arr a2;
+struct LocalOp : public Mid {
+    Arr a1;
+    Arr a2;
 
     // Constructs mesh operator with identifier, empty arrays, and operator name.
     // src: reasoned name
-    _141eba730_Op();
+    LocalOp();
 };
 
-_141eba730_Op::_141eba730_Op() : _141eba730_Mid(0x21) {
+LocalOp::LocalOp() : Mid(0x21) {
     hkStringPtr_operator_assign_char(nameSlot, "Object-Space Mesh Mesh Deform Operator (PNTB)");
 }
-}   // namespace ns_hclObjectSpaceMeshMeshDeformPNTBOperator_ctor_void
+}   // namespace ns_hclObjectSpaceMeshMeshDeformPNTBOperator_ctor
 
 // @f4 0x141eba7a0
 namespace ns_hclObjectSpaceMeshMeshDeformPNTBOperator_dtor {
-struct Operator_141eb7da0;
+struct Operator;
 
 // The engine's memory manager: releases a block of the given size.
 class MemoryAllocator {
@@ -69,7 +69,7 @@ struct HeapArray {
     uint32_t capacity;      // 0x0c
 };
 
-struct Operator_141eba7a0 {
+struct LocalOperator {
     const void* vtable;     // 0x00
     uint8_t unk08[0xa0];
     HeapArray second;   // 0xa8
@@ -78,7 +78,7 @@ struct Operator_141eba7a0 {
 
 extern const char hclObjectSpaceMeshMeshDeformPNTBOperator_vftable;
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
-void hclObjectSpaceMeshMeshDeformOperator_dtor(Operator_141eb7da0*);
+void hclObjectSpaceMeshMeshDeformOperator_dtor(Operator*);
 
 static inline MemoryAllocator* Allocator()
 {
@@ -95,12 +95,12 @@ static inline void Release(HeapArray* array, uint32_t stride)
     array->capacity = 0x80000000;
 }
 
-void hclObjectSpaceMeshMeshDeformPNTBOperator_dtor(Operator_141eba7a0* self)
+void hclObjectSpaceMeshMeshDeformPNTBOperator_dtor(LocalOperator* self)
 {
     self->vtable = &hclObjectSpaceMeshMeshDeformPNTBOperator_vftable;
     Release(&self->first, 1024);
     Release(&self->second, 512);
-    hclObjectSpaceMeshMeshDeformOperator_dtor((Operator_141eb7da0*)self);
+    hclObjectSpaceMeshMeshDeformOperator_dtor((Operator*)self);
 }
 }   // namespace ns_hclObjectSpaceMeshMeshDeformPNTBOperator_dtor
 
@@ -185,7 +185,7 @@ struct MonitorStream
 };
 
 extern uint32_t hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 // Stand-in (layout not in the pack): names from PDB 1.10.155. The flag at +0x10 is read here as a sign-extended
@@ -291,6 +291,6 @@ void hclObjectSpaceMeshMeshDeformPNTBOperator::executeCpu(const hclBuffer& input
         default: _executeCpu<LocalBlockUnpackedPNTB, UnpackedBlockData, FloatComponent, FloatComponent, FloatComponent, FloatComponent>(m_localUnpackedPNTBs.begin(), inputMesh, bufferOut); break;
         }
     }
-    stream->Record(string_92);
+    stream->Record(str_Et);
 }
 }   // namespace ns_hclObjectSpaceMeshMeshDeformPNTBOperator_executeCpu

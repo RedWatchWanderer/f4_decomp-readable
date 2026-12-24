@@ -25,7 +25,7 @@ struct FilterVisit {
         sneakHit(sneak), bashHit(bash), blockHit(block), policy(h) {}
 };
 struct FilterArray : BSTArrayHeapAllocator, BSTArrayBase {};
-extern void BSTArray_ConditionalRemove_lambda_d99059b8_bool(FilterArray *, const FilterVisit &, bool);
+extern void BSTArray_ConditionalRemove_lambda_d99059b8(FilterArray *, const FilterVisit &, bool);
 struct HitFilterSet {
   long references;
   FilterArray filters;
@@ -35,7 +35,7 @@ struct HitFilterSet {
                             const BSScript::IObjectHandlePolicy &policy) {
     bool passed = false;
 
-    BSTArray_ConditionalRemove_lambda_d99059b8_bool(&filters,
+    BSTArray_ConditionalRemove_lambda_d99059b8(&filters,
                   FilterVisit(passed, cause, source, projectile, powerHit,
                               sneakHit, bashHit, blockHit, policy),
                   true);
@@ -96,7 +96,7 @@ struct CallableMethods {
   void *operations[4];
   void (*destroy)(HitCallable *, bool);
 };
-extern CallableMethods std_Func_impl_vftable_60;
+extern CallableMethods std_Func_impl_vftable_lambda_c09462a9;
 
 class ScrapHeap {
 public:
@@ -118,7 +118,7 @@ struct HitCallable {
       : args(), allocator(a) {
     // Q14: Install the callback table before copying the captured references.
     CallableMethods *&dispatch = methods;
-    dispatch = &std_Func_impl_vftable_60;
+    dispatch = &std_Func_impl_vftable_lambda_c09462a9;
     args.target = values.target;
     args.vm = values.vm;
     args.cause = values.cause;

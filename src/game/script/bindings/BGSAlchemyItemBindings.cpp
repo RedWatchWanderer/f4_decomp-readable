@@ -45,7 +45,7 @@ bool GameScript_BindAlchemyItemToScript_mem_Potion_IsHostile_Potion_IsHostile(vo
 }   // namespace ns_GameScript_BindAlchemyItemToScript_mem_Potion_IsHostile_Potion_IsHostile
 
 // @f4 0x1413a5090
-namespace ns_lambda_17d3f0b8_operator_call {
+namespace ns_BGSAlchemyItemBindings_lambda_17d3f0b8_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -56,62 +56,62 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_2;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_17d3f0b8_operator_call(HandleOwner* owner, void** handle)
+bool BGSAlchemyItemBindings_lambda_17d3f0b8_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation((char*)BSTSingletonSDMBase_pinstanceS_2 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_17d3f0b8_operator_call
+}   // namespace ns_BGSAlchemyItemBindings_lambda_17d3f0b8_operator_call
 
 // @f4 0x1413a5110
-namespace ns_lambda_20407948_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSAlchemyItemBindings_lambda_20407948_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_20407948_operator_call(unsigned int* apValue, void** appObject)
+bool BGSAlchemyItemBindings_lambda_20407948_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_20407948_operator_call
+}   // namespace ns_BGSAlchemyItemBindings_lambda_20407948_operator_call
 
 // @f4 0x1413a51a0
-namespace ns_lambda_4ded5935_operator_call {
+namespace ns_BGSAlchemyItemBindings_lambda_4ded5935_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_4ded5935_operator_call(void*, void** handle)
+bool BGSAlchemyItemBindings_lambda_4ded5935_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_4ded5935_operator_call
+}   // namespace ns_BGSAlchemyItemBindings_lambda_4ded5935_operator_call
 
 // @f4 0x1413a51c0
-namespace ns_lambda_4ded5935_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSAlchemyItemBindings_lambda_4ded5935_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_4ded5935_helper_func_cdecl(void* entry)
+bool BGSAlchemyItemBindings_lambda_4ded5935_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_4ded5935_helper_func_cdecl
+}   // namespace ns_BGSAlchemyItemBindings_lambda_4ded5935_helper_func_cdecl
 
 // @f4 0x1413a51f0
-namespace ns_lambda_0133b0e9_operator_call {
+namespace ns_BGSAlchemyItemBindings_lambda_0133b0e9_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -123,27 +123,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_0133b0e9_operator_call(void* context, Entry** item)
+bool BGSAlchemyItemBindings_lambda_0133b0e9_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_0133b0e9_operator_call
+}   // namespace ns_BGSAlchemyItemBindings_lambda_0133b0e9_operator_call
 
 // @f4 0x1413a5240
-namespace ns_lambda_0133b0e9_helper_func_cdecl {
+namespace ns_BGSAlchemyItemBindings_lambda_0133b0e9_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -151,23 +151,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0133b0e9_helper_func_cdecl(ManagedObject* const& object)
+bool BGSAlchemyItemBindings_lambda_0133b0e9_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_0133b0e9_helper_func_cdecl
+}   // namespace ns_BGSAlchemyItemBindings_lambda_0133b0e9_helper_func_cdecl
 
 // @f4 0x1413a52a0
 namespace ns_BSScript_NativeFunction0_AlchemyItem_bool_ctor {
@@ -177,9 +177,9 @@ struct NativeAlchemyPredicate;
 typedef bool (*AlchemyPredicate)(AlchemyItem*);
 
 extern void* BSScript_NativeFunction0_AlchemyItem_bool_vftable;
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
-NativeAlchemyPredicate* BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(NativeAlchemyPredicate* function, const char* name,
+NativeAlchemyPredicate* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(NativeAlchemyPredicate* function, const char* name,
                                    const char* scriptClass, bool isStatic, uint32_t parameterCount);
 
 struct ScriptType
@@ -209,8 +209,8 @@ struct AllocationContextScope
 {
     int32_t previous;
 
-    void Enter() { previous = etMemContextS_2; }
-    void Leave() { etMemContextS_2 = previous; }
+    void Enter() { previous = etMemContextS; }
+    void Leave() { etMemContextS = previous; }
 };
 
 struct NativeAlchemyPredicate
@@ -235,7 +235,7 @@ struct NativeAlchemyPredicate
 NativeAlchemyPredicate* NativeAlchemyPredicate::BSScript_NativeFunction0_AlchemyItem_bool_ctor(const char* name, const char* scriptClass,
                                                           AlchemyPredicate callback)
 {
-    BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(this, name, scriptClass, false, 0);
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(this, name, scriptClass, false, 0);
     predicate = callback;
     dispatch = &BSScript_NativeFunction0_AlchemyItem_bool_vftable;
 
@@ -271,7 +271,7 @@ void* BSScript_NativeFunction0_AlchemyItem_bool_scalar_deleting_dtor(void* apArg
 }   // namespace ns_BSScript_NativeFunction0_AlchemyItem_bool_scalar_deleting_dtor
 
 // @f4 0x1413a5390
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSAlchemyItemBindings {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_AlchemyItem {
 // src: RTTI
 class Actor;
 
@@ -285,7 +285,7 @@ void BSScript_Variable_Cleanup(Variable* variable);
 struct IVirtualMachine;
 
 // The script variable as the unit's object lookup takes it; only passed on by reference here.
-struct Variable_14139e0e0;
+struct LocalVariable;
 
 namespace BSScript
 {
@@ -312,19 +312,19 @@ struct TypeInfo
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct Variable_1413a5390
+struct VariableCopy
 {
 	enum { kRawTypeBool = 5 };
 
 	// Builds a boolean variable.
-	explicit Variable_1413a5390(int abValue)
+	explicit VariableCopy(int abValue)
 	{
 		uiValue = 0;
 		VarType = TypeInfo(kRawTypeBool);
 		SetBool(static_cast<uint8_t>(abValue));
 	}
 
-	~Variable_1413a5390() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~VariableCopy() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Stores a boolean when the variable has the boolean type.
 	void SetBool(uint8_t abValue)
@@ -334,7 +334,7 @@ struct Variable_1413a5390
 	}
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	Variable_1413a5390& operator=(Variable_1413a5390&& arOther)
+	VariableCopy& operator=(VariableCopy&& arOther)
 	{
 		std::swap(arOther.VarType, VarType);
 		std::swap(arOther.uiValue, uiValue);
@@ -348,24 +348,24 @@ struct Variable_1413a5390
 };
 
 // Resolves the script variable holding the bound object to the native object, or null.
-Actor* BSScript_TypeTraits_AlchemyItem_ExtractFromVariable(const Variable_14139e0e0& arVariable, IVirtualMachine& arVM);
+Actor* BSScript_TypeTraits_AlchemyItem_ExtractFromVariable(const LocalVariable& arVariable, IVirtualMachine& arVM);
 
 // The native call stub for a no-argument script function on an actor that returns a boolean.
 // Resolves the bound object, calls the native stub on it and stores the boolean result in arRetValue.
 // Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSAlchemyItemBindings(Variable_14139e0e0& arSelf, bool (*apStub)(IVirtualMachine*, unsigned int, Actor*),
-	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, Variable_1413a5390& arRetValue)
+bool BSScript_NativeFunction0_StubHandler_CallStub_AlchemyItem(LocalVariable& arSelf, bool (*apStub)(IVirtualMachine*, unsigned int, Actor*),
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, VariableCopy& arRetValue)
 {
 	Actor* pSelf = BSScript_TypeTraits_AlchemyItem_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine*>(apVM));
 	bool bSuccess = false;
 	if (pSelf) {
 		bSuccess = true;
-		Variable_1413a5390 kResult(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf));
+		VariableCopy kResult(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
 }
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSAlchemyItemBindings
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_AlchemyItem
 
 // @f4 0x1413a5450
 namespace ns_BSScript_TypeTraits_AlchemyItem_ExtractFromVariable {
@@ -462,7 +462,7 @@ struct StackFrame
 typedef bool (*AlchemyItemCallback)();
 
 uint32_t BSScript_Stack_GetPageForFrame(VMStack* stack, StackFrame* frame);
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSAlchemyItemBindings(VMValue* result, AlchemyItemCallback callback, VirtualMachine* vm, uint32_t stackID, void* baseValue);
+bool BSScript_NativeFunction0_StubHandler_CallStub_AlchemyItem(VMValue* result, AlchemyItemCallback callback, VirtualMachine* vm, uint32_t stackID, void* baseValue);
 
 // Papyrus native function binding on an AlchemyItem taking no arguments and returning a bool.
 struct AlchemyItemNativeFunction
@@ -478,7 +478,7 @@ bool AlchemyItemNativeFunction::BSScript_NativeFunction0_AlchemyItem_bool_Marsha
                                               StackFrame* frame)
 {
     BSScript_Stack_GetPageForFrame(frame->stack, frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSAlchemyItemBindings(result, callback, vm, stackID, baseValue);
+    return BSScript_NativeFunction0_StubHandler_CallStub_AlchemyItem(result, callback, vm, stackID, baseValue);
 }
 }   // namespace ns_BSScript_NativeFunction0_AlchemyItem_bool_MarshallAndDispatch
 
@@ -490,12 +490,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct _1413a5590_Mgr {
+struct Mgr {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" _1413a5590_Mgr* BSScript_Object_pHandlePolicy;
+extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -530,7 +530,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSAlchemyItemBindings()
 
 // @f4 0x142ad6300
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSAlchemyItemBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSAlchemyItemBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -538,7 +538,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSAlchemyItemBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSAlchemyItemBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSAlchemyItemBindings, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSAlchemyItemBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSAlchemyItemBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSAlchemyItemBindings
@@ -577,7 +577,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSAlchemyItemBindings()
 
 // @f4 0x142ad6390
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSAlchemyItemBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSAlchemyItemBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -585,7 +585,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSAlchemyItemBindin
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSAlchemyItemBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSAlchemyItemBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSAlchemyItemBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSAlchemyItemBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSAlchemyItemBindings

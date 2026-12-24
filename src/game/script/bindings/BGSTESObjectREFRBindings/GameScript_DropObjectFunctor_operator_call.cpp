@@ -12,10 +12,10 @@ public:
   virtual void GetErrorMsg(BSFixedString &) const = 0;
 };
 }
-extern void BSFixedString_ctor_void(BSFixedString *);
+extern void BSFixedString_ctor(BSFixedString *);
 extern void BSFixedString_dtor(BSFixedString *);
 struct ErrorText : BSFixedString {
-  ErrorText() { BSFixedString_ctor_void(this); }
+  ErrorText() { BSFixedString_ctor(this); }
   ~ErrorText() { BSFixedString_dtor(this); }
 };
 namespace BSScript {
@@ -45,7 +45,7 @@ class BSTSmallArrayHeapAllocatorCore;
 class TESForm;
 extern class TESForm *TESForm_GetFormByNumericID(unsigned int aiSearchID);
 extern void BSScript_IVirtualMachine_PostErrorToLogger_char_26(void *self, const char *aFunctorOrString, unsigned int aStackID, int aSeverity);
-extern void GameScript_LogFormError_BGSGameScriptUtils(class TESForm const *apObj, char const *apError, void *apVM,
+extern void GameScript_LogFormError_TESForm(class TESForm const *apObj, char const *apError, void *apVM,
                           unsigned int aStackID, int aSeverity);
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
@@ -207,7 +207,7 @@ BSScript::Variable DropObjectFunctor::operator()() throw() {
       if (disable && dropped)
         RefActions::of(dropped).Disable(dropped);
     } else
-      GameScript_LogFormError_BGSGameScriptUtils(pitem, "cannot be dropped, it has no 3d", vm, stackID, 2);
+      GameScript_LogFormError_TESForm(pitem, "cannot be dropped, it has no 3d", vm, stackID, 2);
   }
   BSScript::Variable value;
   BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSTESObjectREFRBindings(&value, dropped, vm);

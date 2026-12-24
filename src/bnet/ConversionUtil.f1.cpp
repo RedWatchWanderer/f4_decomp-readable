@@ -4,7 +4,7 @@
 
 // @f4 0x14267fdd0
 namespace ns_bnet_ConversionUtil_HexDigest {
-extern char string_2489[8];
+extern char str_0123456789abcdef[8];
 extern char str_89abcdef[8];
 extern uint8_t bnet_ConversionUtil_HexDigest_data;
 
@@ -12,7 +12,7 @@ extern uint8_t bnet_ConversionUtil_HexDigest_data;
 bool bnet_ConversionUtil_HexDigest(const void* src, size_t len, void* dst, size_t dstSize)
 {
     char table[17];
-    memcpy(table, string_2489, 8);
+    memcpy(table, str_0123456789abcdef, 8);
     memcpy(table + 8, str_89abcdef, 8);
     table[16] = static_cast<char>(bnet_ConversionUtil_HexDigest_data);
 

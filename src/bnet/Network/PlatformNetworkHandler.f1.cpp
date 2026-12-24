@@ -34,9 +34,9 @@ struct BNetErrorResult {
 extern "C" __declspec(dllimport) int WSAStartup(unsigned short wVersionRequested, WsaData* lpWSAData);
 extern "C" unsigned __int64 bnet_WindowsToSDKError_GetWSAError(int errorCode);
 extern "C" unsigned __int64 bnet_impl_StringUtil_CodePointLength_char(const char* text);
-extern "C" void bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_3(FixedString* string, const char* text, unsigned __int64 length);
+extern "C" void bnet_impl_detail_FixedString_Append_char_256_0_uint64(FixedString* string, const char* text, unsigned __int64 length);
 extern "C" void bnet_OnInternalError_operator_call(void* callback, BNetErrorResult* error);
-extern "C" const char string_2800[];
+extern "C" const char str_Could_not_start_WSA[];
 
 // Platform network handler constructor: starts WSA and reports a startup failure.
 // src: PDB 1.10.155
@@ -52,8 +52,8 @@ bool* bnet_Network_PlatformNetworkHandler_ctor(bool* result, NetConfig* config, 
             error.error = bnet_WindowsToSDKError_GetWSAError(status);
             error.message.length = 0;
             error.message.buffer[0] = 0;
-            unsigned __int64 length = bnet_impl_StringUtil_CodePointLength_char(string_2800);
-            bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_3(&error.message, string_2800, length);
+            unsigned __int64 length = bnet_impl_StringUtil_CodePointLength_char(str_Could_not_start_WSA);
+            bnet_impl_detail_FixedString_Append_char_256_0_uint64(&error.message, str_Could_not_start_WSA, length);
             bnet_OnInternalError_operator_call(onInternalError, &error);
         } else {
             *result = true;

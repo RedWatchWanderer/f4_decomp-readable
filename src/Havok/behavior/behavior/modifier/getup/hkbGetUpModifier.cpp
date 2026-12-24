@@ -6,7 +6,7 @@
 
 // @f4 0x141ede200
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkbGetUpModifier_ctor_void {
+namespace ns_hkbGetUpModifier_ctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 class hkbBindable:public hkReferencedObject {public:hkRefPtr<class hkbVariableBindingSet> m_variableBindingSet;hkArray<hkbBindable*> m_cachedBindables;hkBool m_areBindablesCached,m_hasEnableChanged;};
 enum hkbNodeType {GET_UP=95};
@@ -15,24 +15,24 @@ class hkbModifier:public hkbNode {public:hkBool m_enable;hkbModifier(hkbNodeType
 class hkbGetUpModifier:public hkbModifier {public:hkVector4f m_groundNormal;float m_duration,m_alignWithGroundDuration;short m_rootBoneIndex,m_otherBoneIndex,m_anotherBoneIndex;float m_timeSinceBegin,m_timeStep;hkBool m_initNextModify;hkbGetUpModifier();virtual ~hkbGetUpModifier();};
 // src: PC_PDB_2019 0x141ede200
 hkbGetUpModifier::hkbGetUpModifier():hkbModifier(GET_UP),m_groundNormal(0,0,0,0),m_duration(1),m_alignWithGroundDuration(0),m_rootBoneIndex(-1),m_otherBoneIndex(-1),m_anotherBoneIndex(-1),m_timeSinceBegin(0),m_timeStep(0),m_initNextModify(false){}
-}   // namespace ns_hkbGetUpModifier_ctor_void
+}   // namespace ns_hkbGetUpModifier_ctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141ede260
-namespace ns_hkbGetUpModifier_ctor_hkbGetUpModifier {
-class hkbNode_ctor_hkbNode_
+namespace ns_hkbGetUpModifier_ctor_2 {
+class hkbNode_ctor_
 {
 public:
-    hkbNode_ctor_hkbNode_(const hkbNode_ctor_hkbNode_& other) throw();
-    virtual ~hkbNode_ctor_hkbNode_();
+    hkbNode_ctor_(const hkbNode_ctor_& other) throw();
+    virtual ~hkbNode_ctor_();
 
     char pad08[0x50 - 0x08];
 };
 
-class hkbModifier : public hkbNode_ctor_hkbNode_
+class hkbModifier : public hkbNode_ctor_
 {
 public:
-    hkbModifier(const hkbModifier& other) : hkbNode_ctor_hkbNode_(other), enable(other.enable) {}
+    hkbModifier(const hkbModifier& other) : hkbNode_ctor_(other), enable(other.enable) {}
     virtual ~hkbModifier();
 
     uint8_t enable;                 // 0x50
@@ -72,7 +72,7 @@ hkbGetUpModifier::hkbGetUpModifier(const hkbGetUpModifier& mod)
     m_initNextModify = false;
     hkString_memCpy(data60, mod.data60, 0x1e);
 }
-}   // namespace ns_hkbGetUpModifier_ctor_hkbGetUpModifier
+}   // namespace ns_hkbGetUpModifier_ctor_2
 
 // @f4 0x141ede2d0
 namespace ns_hkbGetUpModifier_activate {
@@ -127,7 +127,7 @@ namespace ns_hkbGetUpModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbGetUpModifier_ctor_hkbGetUpModifier(uint64_t, uint64_t);
+extern void hkbGetUpModifier_ctor(uint64_t, uint64_t);
 
 void hkbGetUpModifier_cloneNode(uint64_t argument1)
 {
@@ -138,7 +138,7 @@ void hkbGetUpModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbGetUpModifier_ctor_hkbGetUpModifier((uint64_t)(value1), (uint64_t)(argument1));
+  hkbGetUpModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
   return;
 }
 }   // namespace ns_hkbGetUpModifier_cloneNode

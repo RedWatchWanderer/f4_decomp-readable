@@ -11,11 +11,11 @@
 #include <bitset>
 
 // @f4 0x1425a7700
-namespace ns_bnet_ToString_bnet_LoggerSeverity {
-extern const char string_2[];
+namespace ns_bnet_ToString_LoggerSeverity {
+extern const char str_empty[];
 
 // Name of a log level (0 to 6); anything else gives the shared default string.
-const char* bnet_ToString_bnet_LoggerSeverity(int a_level)
+const char* bnet_ToString_LoggerSeverity(int a_level)
 {
 	switch (a_level)
 	{
@@ -27,9 +27,9 @@ const char* bnet_ToString_bnet_LoggerSeverity(int a_level)
 	case 5: return "Error";
 	case 6: return "Critical";
 	}
-	return string_2;
+	return str_empty;
 }
-}   // namespace ns_bnet_ToString_bnet_LoggerSeverity
+}   // namespace ns_bnet_ToString_LoggerSeverity
 
 // @f4 0x1425a7ed0
 namespace ns_bnet_NullReturningAllocator {
@@ -97,10 +97,10 @@ namespace BSPlatform {
 }   // namespace ns_bnet_GetDependencies
 
 // @f4 0x1425e6bf0
-namespace ns_bnet_ToString_bnet_BNetServer {
+namespace ns_bnet_ToString_BNetServer {
 // Returns the name of an online service from its id (the Bethesda.net service list: Main, Beam, Session, ...),
 // or an empty string for an id outside the list. Name unknown; the enum's real name is not known either.
-const char* bnet_ToString_bnet_BNetServer(int aiService)
+const char* bnet_ToString_BNetServer(int aiService)
 {
     switch (aiService)
     {
@@ -127,4 +127,4 @@ const char* bnet_ToString_bnet_BNetServer(int aiService)
     default: return "";
     }
 }
-}   // namespace ns_bnet_ToString_bnet_BNetServer
+}   // namespace ns_bnet_ToString_BNetServer

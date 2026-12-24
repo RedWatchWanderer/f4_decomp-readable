@@ -3,6 +3,8 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <new>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x1417c6360
 #pragma push_macro("HK_FORCE_INLINE")
@@ -508,9 +510,9 @@ public:
     LayoutRules m_rules;
 };
 // The class descriptions the writer always knows.  src: reasoned (the addresses the code inserts)
-extern const hkClass hkClassEnumClass_2;
+extern const hkClass hkClassEnumClass;
 extern const hkClass hkClassMemberClass_2;
-extern const hkClass hkClassClass_2;
+extern const hkClass hkClassClass;
 // Writes an object graph as a packfile.  src: PC_PDB_2019 0x1417c6360 (class, field names and types)
 class hkPackfileWriter : public hkReferencedObject {
 public:
@@ -555,9 +557,9 @@ hkPackfileWriter::hkPackfileWriter(const Options& options)
     : m_contentsPtrPWIndex(-1), m_contentsClassPWIndex(-1), m_numDataInstances(0), m_numClassInstances(0),
       m_startOptions(options)
 {
-    m_knownObjects.insert(&hkClassEnumClass_2, -1);
+    m_knownObjects.insert(&hkClassEnumClass, -1);
     m_knownObjects.insert(&hkClassMemberClass_2, -1);
-    m_knownObjects.insert(&hkClassClass_2, -1);
+    m_knownObjects.insert(&hkClassClass, -1);
 }
 }   // namespace ns_hkPackfileWriter_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
@@ -923,3 +925,55 @@ hkPackfileWriter::~hkPackfileWriter()
 }
 }   // namespace ns_hkPackfileWriter_dtor
 #pragma pop_macro("HK_FORCE_INLINE")
+
+// @f4 0x1417c7370
+namespace ns_chasePointers {
+class hkStructureLayout {
+public:
+    struct LayoutRules {
+        unsigned char m_bytesInPointer;
+        unsigned char m_littleEndian;
+        unsigned char m_reusePaddingOptimization;
+        unsigned char m_emptyBaseClassOptimization;
+    };
+    hkStructureLayout();
+    LayoutRules m_rules;
+};
+
+class hkOffsetOnlyStreamWriter : public hkStreamWriter {
+public:
+    hkOffsetOnlyStreamWriter();
+    virtual hkBool isOk() const;
+    virtual int write(const void*, int);
+    int m_offset;
+    int m_eofOffset;
+};
+class hkObjectWriter : public hkReferencedObject {};
+class hkObjectCopier {
+public:
+    enum ObjectCopierFlagBits { FLAG_NONE = 0, FLAG_RESPECT_SERIALIZE_IGNORED = 2 };
+};
+
+class hkRelocationInfo;
+class hkPlatformObjectWriter : public hkObjectWriter {
+public:
+    class Cache;
+    hkPlatformObjectWriter(const hkStructureLayout&, Cache*, hkFlags<hkObjectCopier::ObjectCopierFlagBits, unsigned int>);
+    virtual ~hkPlatformObjectWriter();
+    virtual hkResult writeObject(hkStreamWriter*, const void*, const hkClass&, hkRelocationInfo&);
+    hkObjectCopier* m_copier;
+    Cache* m_cache;
+};
+
+// src: PC_PDB_2019 0x1417c7370
+void chasePointers(const void* pointer, const hkClass& klass, hkRelocationInfo& reloc, hkBool writeSerializeIgnore) {
+    hkStructureLayout layout;
+    unsigned int flags = 0;
+    if (!writeSerializeIgnore)
+        flags = 2;
+    hkPlatformObjectWriter writer(layout, 0, flags);
+    hkOffsetOnlyStreamWriter stream;
+    writer.writeObject(&stream, pointer, klass, reloc);
+}
+
+}   // namespace ns_chasePointers

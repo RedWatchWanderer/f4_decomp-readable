@@ -11,12 +11,12 @@ private:
 };
 
 bool operator==(const BSFixedString&, const char*);
-extern "C" const char string_2[];
+extern "C" const char str_empty[];
 
 template <unsigned int N> class BSStaticStringT {
 public:
     BSStaticStringT() : data(nullptr), length(0) {}
-    const char* c_str() const { return data ? data : string_2; }
+    const char* c_str() const { return data ? data : str_empty; }
 
 private:
     char buffer[N];
@@ -85,8 +85,8 @@ extern const BSFixedString FixedStrings_strIsPlayer;
 extern const BSFixedString FixedStrings_strIsNPC;
 extern const BSFixedString FixedStrings_striIsPlayer;
 extern const BSFixedString FixedStrings_strIsFirstPerson;
-bool BShkbAnimationGraph_SetVariableImpl_BSFixedString_bool(BShkbAnimationGraph*, const BSFixedString&, bool);
-bool BShkbAnimationGraph_SetVariableImpl_BSFixedString_int(BShkbAnimationGraph*, const BSFixedString&, int);
+bool BShkbAnimationGraph_SetVariableImpl_bool(BShkbAnimationGraph*, const BSFixedString&, bool);
+bool BShkbAnimationGraph_SetVariableImpl_int(BShkbAnimationGraph*, const BSFixedString&, int);
 }
 
 // src: PC_PDB_2019 0x140ec0030
@@ -94,9 +94,9 @@ bool PlayerCharacter::InitializeAnimationGraphVariables(const GraphPtr& graph) c
 {
     Actor::InitializeAnimationGraphVariables(graph);
     if (graph.get()) {
-        BShkbAnimationGraph_SetVariableImpl_BSFixedString_bool(graph.get(), FixedStrings_strIsPlayer, true);
-        BShkbAnimationGraph_SetVariableImpl_BSFixedString_bool(graph.get(), FixedStrings_strIsNPC, false);
-        BShkbAnimationGraph_SetVariableImpl_BSFixedString_int(graph.get(), FixedStrings_striIsPlayer, 1);
+        BShkbAnimationGraph_SetVariableImpl_bool(graph.get(), FixedStrings_strIsPlayer, true);
+        BShkbAnimationGraph_SetVariableImpl_bool(graph.get(), FixedStrings_strIsNPC, false);
+        BShkbAnimationGraph_SetVariableImpl_int(graph.get(), FixedStrings_striIsPlayer, 1);
 
         BSStaticStringT<260> projectName;
         BSStaticStringT<260> unusedPathPart;
@@ -106,7 +106,7 @@ bool PlayerCharacter::InitializeAnimationGraphVariables(const GraphPtr& graph) c
             FilePathUtilities::SplitPath(firstPersonProject.QString(), unusedPathPart, projectName) &&
             FilePathUtilities::SplitExt(projectName.c_str(), projectName, unusedPathPart) &&
             graph->GetProjectNameImpl() == projectName.c_str()) {
-            BShkbAnimationGraph_SetVariableImpl_BSFixedString_bool(graph.get(), FixedStrings_strIsFirstPerson, true);
+            BShkbAnimationGraph_SetVariableImpl_bool(graph.get(), FixedStrings_strIsFirstPerson, true);
         }
         return true;
     }

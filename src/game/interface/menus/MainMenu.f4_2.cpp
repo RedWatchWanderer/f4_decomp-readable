@@ -1,185 +1,462 @@
 // Functions of game/interface/menus/MainMenu in the original source (src: PDB 1.10.155).
-#define BSTARRAYHEAP_SPECIAL_MEMBERS
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
-#include <string.h>
-#include <new>
+#include <intrin.h>
 
-// @f4 0x1412a5600
-#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSStringUtilities_Split_MainMenu {
-// Source: disassembly of 0x1412a5600 + PC_PDB_2019 facts: pdb_function name, params and locals (ptokContext, buff),
-// pdb_class BSStringT<char,-1,DynamicMemoryManagementPol> layout; shared BSTArray.h / MemoryManager.h; map callee names.
-#define BSTARRAY_SPECIAL_MEMBERS
-#define BSTARRAYHEAP_SPECIAL_MEMBERS
+// @f4 0x14129ff30
+namespace ns_MainMenu_ctor {
+// Supporting layout and member names: src: PDB 1.10.155
+class UIMessage;
+struct MenuOpenCloseEvent;
+struct NiTexture;
+struct UI;
+struct BackgroundScreenModel;
+struct MoviePlayer;
+struct MemoryManager;
 
-// src: PC_PDB_2019 DynamicMemoryManagementPol<char,-1> (empty policy base)
-template <class T, int N>
-class DynamicMemoryManagementPol {
-protected:
-    // src: PC_PDB_2019 DynamicMemoryManagementPol<char,-1>::Allocate (map ?Allocate@?$DynamicMemoryManagementPol@D$0?0@@IEAA_K_KAEAPEAD@Z)
-    uint64_t Allocate(uint64_t auiSize, T*& apString);
-    // src: reasoned (the policy's release of a string block, the pair of PC_PDB_2019 DynamicMemoryManagementPol::Allocate)
-    void Free(T* apString) { MemoryManager::Instance().Deallocate(apString, false); }
+namespace Scaleform {
+namespace GFx {
+class Value {
+public:
+    class ObjectInterface;
+    enum ValueType {
+        VT_Undefined = 0,
+        VT_Boolean = 2,
+        VT_DisplayObject = 10,
+        VTC_Managed = 0x40,
+        VTC_TypeMask = 0x8f
+    };
+    union ValueUnion {
+        bool BValue;
+        void* pData;
+    };
+
+    Value() : pObjectInterface(nullptr), Type(VT_Undefined) {}
+    Value(bool value);
+    Value(const Value& rhs);
+    ~Value();
+    Value& operator=(const Value& rhs);
+    void Invoke(const char* name, const Value* args = nullptr, size_t count = 0) const;
+    bool IsManaged() const { return (Type & VTC_Managed) != 0; }
+
+    ObjectInterface* pObjectInterface;
+    ValueType Type;
+    ValueUnion mValue;
+    uint64_t DataAux;
 };
-
-// src: PC_PDB_2019 DynamicMemoryManagementPol<char,-1>::Allocate (map name of 0x140043110), body from its disassembly
-// @f4-second-body 0x140043110
-template <class T, int N>
-uint64_t DynamicMemoryManagementPol<T, N>::Allocate(uint64_t auiSize, T*& apString)
-{
-    if (auiSize > (uint64_t)N)
-        auiSize = (uint64_t)N;
-    apString = static_cast<T*>(MemoryManager::Instance().Allocate(auiSize, 0, false));
-    return apString ? auiSize : 0;
+}
 }
 
-// src: PC_PDB_2019 BSStringT<char,-1,DynamicMemoryManagementPol> (bscore/bsstring.h:459, 16 bytes)
-template <class T, int N, template <class, int> class Pol>
-class BSStringT : public Pol<T, N> {
-public:
-    BSStringT(const T* apString) : pString(0), sLen(0), sMaxLen(0) { Set(apString, 0); }
-    BSStringT(BSStringT&& arString) : sLen(arString.sLen)
-    {
-        unsigned short usMaxLen = arString.sMaxLen;   // src: reasoned (the taken max length, held while the source is cleared) // Q14: source lengths cleared before the copy is stored, as the game does
-        arString.sLen = 0;
-        arString.sMaxLen = 0;
-        sMaxLen = usMaxLen;
-        T* pTemp = arString.pString;   // src: reasoned (the taken buffer, held while the source is cleared) // Q14: source pointer cleared before the copy is stored, as the game does
-        arString.pString = 0;
-        pString = pTemp;
-    }
-    ~BSStringT()
-    {
-        if (pString) {
-            this->Free(pString);
-            pString = 0;
-        }
-    }
-    bool Set(const T* apString, uint64_t auiLength);
+using Scaleform::GFx::Value;
 
-    T* pString;               // 0x00
-    unsigned short sLen;      // 0x08
-    unsigned short sMaxLen;   // 0x0a
+struct DynamicString {
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 };
 
-// src: PC_PDB_2019 bscore/bstarray.h:255 (BSTArray<T, Allocator> : Allocator, BSTArrayBase; flag-only copy of BSTArray_inst.h)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t Add(T&& arItem)
-    {
-        uint32_t uiIndex = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), Allocator::QAllocSize(), sizeof(T));
-        new (static_cast<T*>(Allocator::QBuffer()) + uiIndex) T(static_cast<T&&>(arItem));
-        return uiIndex;
-    }
-    void Clear(bool abFreeMemory)
-    {
-        if (Allocator::QBuffer()) {
-            DestructItems(0, size);
-            if (abFreeMemory)
-                Allocator::Deallocate();
-            size = 0;
-        }
-    }
+struct FixedString260 {
+    char pMemberString[260];
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
+};
 
-private:
-    void DestructItems(uint32_t auiStartIndex, uint32_t auiCount)
+struct VideoList : BSTArrayHeapAllocator, BSTArrayBase {
+    VideoList();
+    ~VideoList();
+};
+
+namespace BSTextureDB {
+struct NameContext {
+    char cBuff[260];
+    const char* pName;
+    explicit NameContext(const char* name);
+    ~NameContext();
+};
+}
+
+struct PlaybackSettings {
+    unsigned PreferredAudioTrack;
+    const char* pFilename;
+    const char* pSuffix;
+    unsigned char Options;
+    enum {
+        PRELOAD = 4,
+        MUTE_GAME_AUDIO = 16,
+        PAUSE_GAME_MUSIC = 32
+    };
+};
+
+struct BSSystemUtility {
+    unsigned char state[0xe4];
+    bool UserEngaged;
+};
+
+struct NiRefObject {
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+    volatile long m_uiRefCount;
+
+    uint32_t DecRefCount()
     {
-        if (auiCount) {
-            T* pItem = static_cast<T*>(Allocator::QBuffer()) + auiStartIndex;
-            for (uint32_t i = 0; i < auiCount; ++i, ++pItem)
-                pItem->~T();
-        }
+        uint32_t newRefCount = static_cast<uint32_t>(_InterlockedDecrement(&m_uiRefCount));
+        if (newRefCount == 0)
+            DeleteThis();
+        return newRefCount;
     }
 };
 
-// src: PC_PDB_2019 BSStringT<char,-1,DynamicMemoryManagementPol>::Set (map name of 0x140044040), body from its disassembly
-// @f4-second-body 0x140044040
-template <class T, int N, template <class, int> class Pol>
-bool BSStringT<T, N, Pol>::Set(const T* apString, uint64_t auiLength)
+struct NiTexture : NiRefObject {};
+
+struct TexturePtr {
+    NiTexture* m_pObject;
+    TexturePtr() : m_pObject(nullptr) {}
+    ~TexturePtr()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+};
+
+struct BSScaleformExternalTexture {
+    NiTexture* spGamebryoTexture;
+    unsigned uiRenderTarget;
+    const void* TexturePath;
+};
+
+struct StartMenuBase {
+    StartMenuBase();
+
+    const void* swfHandlerTable;
+    unsigned swfRefCount;
+    const void* inputEventUserTable;
+    bool inputEventEnabled;
+    Value MenuObj;
+    void* pUIMovie;
+    const void* CustomRendererName;
+    const void* MenuName;
+    unsigned uiMenuFlags;
+    unsigned AdvanceWithoutRenderCount;
+    bool bPassesTopMenuTest;
+    bool bMenuCanBeVisible;
+    bool bHasQuadsForCumstomRenderer;
+    bool bHasDoneFirstAdvanceMovie;
+    unsigned char ucDepthPriority;
+    unsigned eInputContext;
+    unsigned char menuState[0x1bc];
+};
+
+template <class Event>
+struct BSTEventSink {
+    const void* eventTable;
+};
+
+template <class Event>
+struct BSTEventSource {
+    const void* eventQueue;
+};
+
+struct UI {
+    unsigned char inputReceiver[0x18];
+    BSTEventSource<MenuOpenCloseEvent> openCloseEvents;
+};
+
+struct DLCSet {
+    unsigned char tablePolicy[12];
+    unsigned uiSize;
+    unsigned uiFree;
+    unsigned uiLastFree;
+    const void* pTerminator;
+    unsigned char allocatorPolicy[8];
+    void* pTable;
+
+    void Initialize(const void* terminator)
+    {
+        uiLastFree = uiFree = uiSize = 0;
+        pTable = nullptr;
+        pTerminator = terminator;
+    }
+};
+
+class MainMenu : public StartMenuBase, public BSTEventSink<MenuOpenCloseEvent> {
+public:
+    explicit MainMenu(const UIMessage&);
+    enum {
+        MMEC_NO_EXIT = 0,
+        kDisablePauseMenu = 0x80,
+        kUpdateUsesCursor = 0x400,
+        ICI_MAINMENU = 0x18,
+        kDLCCount = 7
+    };
+    unsigned eMainMenuExitCondition;
+    DLCSet OwnedDLC;
+    uint64_t CreationTime;
+    int iQueuedLoadIndex;
+    bool bChoseContinue;
+    bool bQueueStartNewGame;
+    bool bQueueContinueGame;
+    bool bCreditScreen;
+    bool UserEngaged;
+    bool bMainBinkShown;
+    bool bAllowSkip;
+    bool DebounceMainListPress;
+    bool NativeConsolePanelIsOpen;
+    bool ShouldDebounceMainListPress;
+    BSScaleformExternalTexture GamerIconTexture;
+    BSScaleformExternalTexture DLCImageTextures[kDLCCount * 2];
+};
+
+extern "C" {
+extern const char str_empty[];
+extern const char str_empty_15[];
+extern const char str_empty_32[];
+extern const unsigned char MainMenu_vftable_SWFToCodeFunctionHandler[];
+extern const unsigned char MainMenu_vftable_BSInputEventUser[];
+extern const unsigned char MainMenu_vftable[];
+extern const char str_UpdateBnetStatus[];
+extern const char str_SetToSplashScreen[];
+extern const char str_Grey[];
+extern const char str_Textures_Interface_DLCBannerDLC0_u_s_dds[];
+extern const char* const BSSysInfoSystemUtility_LanguageStringsA[];
+extern unsigned char BSTScatterTableKernel_deadbeef_uint_BSTSetKeyValuePolicy[];
+extern const char* sLanguage_uValue_str;
+extern const char* sStreamInstallVideoPlayList_uValue_str;
+extern const char* BGSMoviePlayer_sIntroSequence_uValue_str;
+extern float BGSMoviePlayer_fChancesToPlayAlternateIntro_uValue_str;
+extern bool LoginFunctions_bUpdateCreationClubAvailability;
+extern bool LoginFunctions_bCreationClubAvailable;
+extern bool nsMainMenu_bInitialLoad;
+extern bool MainMenu_bShowIntroBink;
+extern const char* sMainMenuMusic_uValue_str;
+extern unsigned short uMainMenuMusicAttnmB_uValue_str;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern unsigned MemoryManager_Instance_uiinitFence;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern BackgroundScreenModel* BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel;
+extern unsigned StartMenuBase_DLC_DataVersion;
+extern bool nsMainMenu_MenuReadyForInput;
+extern unsigned short nsMainMenu_MainMusicAttenuation;
+extern bool MainMenu_bNewGameSelected;
+extern bool MainMenu_bLoadFromMainMenu;
+extern FixedString260 nsMainMenu_strMainMenuMusicFilename;
+extern Value LoginFunctions_ManagerObj;
+extern MoviePlayer* pMoviePlayer;
+
+void BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(FixedString260*, const char*);
+void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(FixedString260*, const char*, uint32_t);
+int BSsprintf_char_uint64(char*, size_t, const char*, ...);
+void BSStringT_char_1_DynamicMemoryManagementPol_Set(DynamicString*, const char*, uint32_t);
+void BSTEventSource_MenuOpenCloseEvent_RegisterSink(BSTEventSource<MenuOpenCloseEvent>*, BSTEventSink<MenuOpenCloseEvent>*);
+void BackgroundScreenModel_Show(BackgroundScreenModel*, bool, bool);
+void BSTArray_dtor_CreationClubMenu(VideoList*);
+void StartMenuBase_InitializeMovie(StartMenuBase*);
+void MainMenu_ShowEngagementPrompt(MainMenu*);
+void MainMenu_ShowMenu(MainMenu*);
+void BSStringUtilities_Split(const char*, const char*, VideoList&, bool);
+BSSystemUtility* BSSystemUtility_QInstance();
+void MemoryManager_Deallocate(MemoryManager*, void*, bool);
+void MemoryManager_UpdateInitState(MemoryManager*, unsigned*);
+void BSTArrayBase_ctor(BSTArrayBase*);
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
+unsigned BSRandom_UnsignedInt_uint(unsigned);
+float BSRandom_Float0To1();
+int BSTextureDB_Demand(const char*, TexturePtr&, bool, bool, unsigned, bool, bool, bool);
+bool Scaleform_GFx_Value_ObjectInterface_Invoke(Value::ObjectInterface*, void*, Value*, const char*, const Value*, size_t, bool);
+void Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(Value::ObjectInterface*, Value*, void*);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Value::ObjectInterface*, Value*, void*);
+void BSScaleformExternalTexture_ctor(BSScaleformExternalTexture*);
+void BSScaleformExternalTexture_SetTexture(BSScaleformExternalTexture*, NiTexture*);
+PlaybackSettings* Movie_PlaybackSettings_Create(PlaybackSettings*, const char*, unsigned char, const char*, unsigned);
+void MoviePlayer_PlayBackground(MoviePlayer*, const PlaybackSettings&);
+void BSSysInfoSystemUtility_QInstance();
+int BSSysInfoSystemUtility_GetLanguage(const char*);
+unsigned BSSysInfoSystemUtility_GetEFIGSLanguage(int);
+}
+
+inline Value::Value(bool value) : pObjectInterface(nullptr), Type(VT_Boolean)
 {
-    uint64_t uiLen = apString ? strlen(apString) : 0;   // src: reasoned (length of the new text)
-    if (!auiLength)   // Q14: the length parameter reused as the wanted size, branch order as in the game
-        auiLength = uiLen + 1;
+    mValue.BValue = value;
+}
+
+inline Value::Value(const Value& rhs) : pObjectInterface(nullptr), Type(rhs.Type), mValue(rhs.mValue), DataAux(rhs.DataAux)
+{
+    if (rhs.IsManaged()) {
+        pObjectInterface = rhs.pObjectInterface;
+        Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(pObjectInterface, this, mValue.pData);
+    }
+}
+
+inline Value::~Value()
+{
+    if (IsManaged()) {
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.pData);
+        pObjectInterface = nullptr;
+    }
+    Type = VT_Undefined;
+}
+
+inline Value& Value::operator=(const Value& rhs)
+{
+    if (this != &rhs) {
+        if (IsManaged()) {
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.pData);
+            pObjectInterface = nullptr;
+        }
+        Type = rhs.Type;
+        mValue = rhs.mValue;
+        DataAux = rhs.DataAux;
+        if (rhs.IsManaged()) {
+            pObjectInterface = rhs.pObjectInterface;
+            Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(pObjectInterface, this, mValue.pData);
+        }
+    }
+    return *this;
+}
+
+inline void Value::Invoke(const char* name, const Value* args, size_t count) const
+{
+    Scaleform_GFx_Value_ObjectInterface_Invoke(pObjectInterface, mValue.pData, nullptr, name, args, count,
+        (Type & VTC_TypeMask) == VT_DisplayObject);
+}
+
+inline VideoList::VideoList()
+{
+    BSTArrayHeapAllocator_ctor(this);
+    BSTArrayBase_ctor(this);
+}
+
+inline VideoList::~VideoList()
+{
+    BSTArray_dtor_CreationClubMenu(this);
+}
+
+// src: PC_PDB_2019 0x14129ff30
+MainMenu::MainMenu(const UIMessage&)
+{
+    eMainMenuExitCondition = MMEC_NO_EXIT;
+    swfHandlerTable = MainMenu_vftable_SWFToCodeFunctionHandler;
+    inputEventUserTable = MainMenu_vftable_BSInputEventUser;
+    BSTEventSink<MenuOpenCloseEvent>* sink = this;
+    sink->eventTable = MainMenu_vftable;
+    OwnedDLC.Initialize(BSTScatterTableKernel_deadbeef_uint_BSTSetKeyValuePolicy);
+    CreationTime = 0;
+    iQueuedLoadIndex = -1;
+    bChoseContinue = false;
+    bQueueStartNewGame = false;
+    bQueueContinueGame = false;
+    bCreditScreen = false;
+    UserEngaged = false;
+    bMainBinkShown = false;
+    bAllowSkip = false;
+    DebounceMainListPress = false;
+    NativeConsolePanelIsOpen = false;
+    ShouldDebounceMainListPress = true;
+    BSScaleformExternalTexture* gamerIcon = &GamerIconTexture;
+    BSScaleformExternalTexture_ctor(gamerIcon);
+    BSScaleformExternalTexture* banner = DLCImageTextures;
+    for (int remaining = kDLCCount * 2 - 1; remaining >= 0; --remaining)
+        BSScaleformExternalTexture_ctor(banner++);
+
+    MainMenu_bNewGameSelected = false;
+    MainMenu_bLoadFromMainMenu = true;
+    nsMainMenu_MenuReadyForInput = false;
+    BSStringT_char_260_FixedLengthMemoryManagementPol_Set(&nsMainMenu_strMainMenuMusicFilename, sMainMenuMusic_uValue_str, 0);
+    nsMainMenu_MainMusicAttenuation = uMainMenuMusicAttnmB_uValue_str;
+    uiMenuFlags |= kDisablePauseMenu;
+    ucDepthPriority = 14;
+    eInputContext = ICI_MAINMENU;
+    if (!nsMainMenu_bInitialLoad)
+        uiMenuFlags |= kUpdateUsesCursor;
+    bAllowSkip = !(nsMainMenu_bInitialLoad && MainMenu_bShowIntroBink && nsMainMenu_bInitialLoad);
+    StartMenuBase_InitializeMovie(this);
+
+    Value& menu = MenuObj;
+    LoginFunctions_ManagerObj = menu;
+    Value args[2];
+    args[0] = Value(false);
+    args[1] = Value(false);
+    LoginFunctions_ManagerObj.Invoke(str_UpdateBnetStatus, args, 2);
+    LoginFunctions_bUpdateCreationClubAvailability = true;
+    LoginFunctions_bCreationClubAvailable = true;
+    if (BSSystemUtility_QInstance()->UserEngaged)
+        MainMenu_ShowMenu(this);
+    else if (!nsMainMenu_bInitialLoad)
+        MainMenu_ShowEngagementPrompt(this);
     else
-        ++auiLength;
-    uint64_t uiSize = auiLength;   // src: reasoned (bytes wanted, the null included)
-    T* pOldString = pString;   // src: reasoned (the buffer before a reallocation, freed after the copy)
-    if (uiSize > sMaxLen) {
-        uint64_t uiAllocated = this->Allocate(uiSize, pString);   // src: reasoned (bytes the policy gave back)
-        sMaxLen = (unsigned short)(uiAllocated <= 0xffff ? uiAllocated : 0xffff);   // Q14: clamp written in the game's compare order
-        if (sMaxLen < uiSize)
-            uiSize = sMaxLen;
-    }
-    if (uiSize <= uiLen)
-        uiLen = uiSize - 1;
-    if (pString) {
-        if (apString) {
-            if (sMaxLen >= 1) {
-                uint64_t uiDestSize = sMaxLen < uiLen ? sMaxLen : uiLen;   // src: reasoned (the size passed to the copy)
-                if (apString + uiLen > pString && pString + uiDestSize > apString)
-                    memmove_s(pString, uiDestSize, apString, uiLen);
-                else
-                    memcpy_s(pString, uiDestSize, apString, uiLen);
-                pString[uiLen] = 0;
-                sLen = (unsigned short)(uiLen <= 0xffff ? uiLen : 0xffff);
-            } else {
-                sLen = 0;
+        menu.Invoke(str_SetToSplashScreen);
+
+    if (MainMenu_bShowIntroBink && nsMainMenu_bInitialLoad) {
+        DynamicString videoToPlay;
+        videoToPlay.pString = nullptr;
+        videoToPlay.sLen = 0;
+        videoToPlay.sMaxLen = 0;
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(&videoToPlay, BGSMoviePlayer_sIntroSequence_uValue_str, 0);
+        const float alternateIntroChance = BGSMoviePlayer_fChancesToPlayAlternateIntro_uValue_str;
+        if (!(BSRandom_Float0To1() >= alternateIntroChance)) {
+            VideoList alternateVideoA;
+            BSStringUtilities_Split(sStreamInstallVideoPlayList_uValue_str, str_empty_32, alternateVideoA, false);
+            if (alternateVideoA.size) {
+                size_t index = BSRandom_UnsignedInt_uint(alternateVideoA.size);
+                const char* path = "";
+                const DynamicString* pick = reinterpret_cast<const DynamicString*>(
+                    static_cast<const char*>(alternateVideoA.data) + index * sizeof(DynamicString));
+                if (pick->pString)
+                    path = pick->pString;
+                BSStringT_char_1_DynamicMemoryManagementPol_Set(&videoToPlay, path, 0);
             }
-        } else if (uiSize) {
-            *pString = 0;
-            sLen = 0;
-        } else {
-            pString = 0;
-            sLen = 0;
-            sMaxLen = 0;
         }
-        if (pOldString != pString && pOldString)
-            this->Free(pOldString);
-    }
-    return uiLen != 0;
-}
 
-typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;   // src: reasoned (short name for the PDB string type)
-
-extern "C" const char string_2[];
-
-namespace BSStringUtilities {
-template <class String, class Allocator>
-void Split(const char* apString, const char* apSplitOn, BSTArray<String, Allocator>& arSplitStrings, bool abAllowEmptyFields);
-
-// src: PC_PDB_2019 0x1412a5600
-template <>
-void Split<BSString, BSTArrayHeapAllocator>(const char* apString, const char* apSplitOn, BSTArray<BSString, BSTArrayHeapAllocator>& arSplitStrings, bool abAllowEmptyFields)
-{
-    uint32_t uiLen = (uint32_t)strlen(apString) + 1;
-    MemoryManager::AutoScrapBuffer buff(uiLen, 8);
-    char* pBuffer = static_cast<char*>(buff.pPtr);
-    strcpy_s(pBuffer, uiLen, apString);
-    arSplitStrings.Clear(true);
-
-    if (abAllowEmptyFields && uiLen > 1 && apSplitOn && *apString == *apSplitOn)
-        arSplitStrings.Add(BSString(string_2));
-
-    char* ptokContext = 0;
-    for (char* pToken = strtok_s(pBuffer, apSplitOn, &ptokContext); pToken; pToken = strtok_s(0, apSplitOn, &ptokContext)) {
-        arSplitStrings.Add(BSString(pToken));
-        if (abAllowEmptyFields) {
-            for (; *ptokContext && strchr(apSplitOn, *ptokContext); ++ptokContext) {
-                *ptokContext = 0;
-                arSplitStrings.Add(BSString(ptokContext));
-            }
+        char* videoPath = videoToPlay.pString;
+        const uint16_t storedLength = videoToPlay.sLen;
+        unsigned length = storedLength == static_cast<uint16_t>(-1)
+            ? static_cast<unsigned>(strlen(videoPath))
+            : storedLength;
+        if (length) {
+            BSSystemUtility_QInstance();
+            BSSysInfoSystemUtility_QInstance();
+            int language = BSSysInfoSystemUtility_GetLanguage(sLanguage_uValue_str);
+            FixedString260 suffix;
+            suffix.pString = nullptr;
+            suffix.sLen = 0;
+            suffix.sMaxLen = 0;
+            BSStringT_char_260_FixedLengthMemoryManagementPol_Set(&suffix, str_empty_15, 0);
+            BSSystemUtility_QInstance();
+            BSSysInfoSystemUtility_QInstance();
+            BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&suffix, BSSysInfoSystemUtility_LanguageStringsA[language]);
+            BSSystemUtility_QInstance();
+            BSSysInfoSystemUtility_QInstance();
+            const char* languageSuffix = suffix.pString ? suffix.pString : "";
+            const char* filename = videoPath ? videoPath : str_empty;
+            unsigned audioTrack = BSSysInfoSystemUtility_GetEFIGSLanguage(language);
+            PlaybackSettings defaults;
+            PlaybackSettings settings = *Movie_PlaybackSettings_Create(&defaults, filename,
+                PlaybackSettings::PAUSE_GAME_MUSIC | PlaybackSettings::MUTE_GAME_AUDIO, languageSuffix, audioTrack);
+            settings.Options |= PlaybackSettings::PRELOAD;
+            MoviePlayer_PlayBackground(pMoviePlayer, settings);
+        }
+        MainMenu_bShowIntroBink = false;
+        if (videoPath) {
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, videoPath, false);
         }
     }
 
-    if (abAllowEmptyFields && uiLen > 1 && strchr(apSplitOn, apString[uiLen - 2]))
-        arSplitStrings.Add(BSString(string_2));
+    BackgroundScreenModel_Show(BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel, true, false);
+    BSScaleformExternalTexture_SetTexture(gamerIcon, nullptr);
+    if (StartMenuBase_DLC_DataVersion >= 4) {
+        TexturePtr sptexture;
+        for (unsigned index = 0; index < kDLCCount * 2; ++index) {
+            char filename[260];
+            unsigned dlc = index % kDLCCount + 1;
+            BSsprintf_char_uint64(filename, sizeof(filename), str_Textures_Interface_DLCBannerDLC0_u_s_dds, dlc,
+                index > dlc ? str_Grey : "");
+            BSTextureDB::NameContext ctx(filename);
+            if (BSTextureDB_Demand(ctx.pName, sptexture, true, false, 0, false, false, true) == 0)
+                BSScaleformExternalTexture_SetTexture(&DLCImageTextures[index], sptexture.m_pObject);
+        }
+    }
+    BSTEventSource_MenuOpenCloseEvent_RegisterSink(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->openCloseEvents, sink);
 }
-}
-}   // namespace ns_BSStringUtilities_Split_MainMenu
-#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_MainMenu_ctor

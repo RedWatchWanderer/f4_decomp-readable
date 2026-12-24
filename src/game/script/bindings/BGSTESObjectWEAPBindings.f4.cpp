@@ -223,16 +223,16 @@ void mem_Weapon_Fire(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, T
 
 // @f4 0x141446aa0
 namespace ns_GameScript_BindTESObjectWEAPToScript {
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 struct MemoryContextScope {
     unsigned int uiPrev;
     MemoryContextScope(unsigned int auiContext) {
-        uiPrev = etMemContextS_2;
-        etMemContextS_2 = auiContext;
+        uiPrev = etMemContextS;
+        etMemContextS = auiContext;
     }
     ~MemoryContextScope() {
-        etMemContextS_2 = uiPrev;
+        etMemContextS = uiPrev;
     }
 };
 
@@ -446,12 +446,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -686,7 +686,7 @@ template NativeFunction2<TESObjectWEAP, void, TESObjectREFR*, TESAmmo*>::NativeF
 }   // namespace ns_BSScript_NativeFunction2_TESObjectWEAP_void_TESObjectREFR_TESAmmo_ctor
 
 // @f4 0x1414474f0
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTESObjectWEAPBindings {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectWEAP {
 // The object the native function is bound to.
 struct Self;
 // The object the native function returns.
@@ -708,12 +708,12 @@ struct TypeInfo
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct Variable_1414474f0
+struct LocalVariable
 {
-	~Variable_1414474f0() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~LocalVariable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	Variable_1414474f0& operator=(Variable_1414474f0&& arOther)
+	LocalVariable& operator=(LocalVariable&& arOther)
 	{
 		std::swap(arOther.kType, kType);
 		std::swap(arOther.uiValue, uiValue);
@@ -732,18 +732,18 @@ void* BSScript_Internal_CreateVarFromValue_TESAmmo(void* apResult, void* apValue
 
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTESObjectWEAPBindings(Variable_1414474f0& arSelf,
+bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectWEAP(LocalVariable& arSelf,
 	Return* (*apStub)(IVirtualMachine*, unsigned int, Self*), VirtualMachine* apVM,
-	unsigned int auiStackID, Variable_1414474f0& arRetValue)
+	unsigned int auiStackID, LocalVariable& arRetValue)
 {
 	Self* pSelf = static_cast<Self*>(BSScript_TypeTraits_TESObjectWEAP_ExtractFromVariable(&arSelf, apVM));
 	bool bSuccess = false;
 	if (pSelf) {
 		bSuccess = true;
-		Variable_1414474f0 kResult;
+		LocalVariable kResult;
 		BSScript_Internal_CreateVarFromValue_TESAmmo(&kResult, apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
 }
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTESObjectWEAPBindings
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectWEAP

@@ -19,15 +19,15 @@ enum LandChunk {
 };
 enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_LAND = 5 };
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 extern __declspec(thread) bool TESDataHandler_bHotLoading;
 
 struct MemoryContext {
   unsigned previous;
-  explicit MemoryContext(unsigned id) : previous(etMemContextS_2) {
-    etMemContextS_2 = id;
+  explicit MemoryContext(unsigned id) : previous(etMemContextS) {
+    etMemContextS = id;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 class TESFile {
@@ -38,7 +38,7 @@ public:
 extern ENUM_FORM_ID TESFile_GetTESForm(TESFile *self);
 extern bool TESFile_GetActive(const TESFile *self);
 extern CHUNK_ID TESFile_GetTESChunk(TESFile *self);
-extern bool TESFile_GetChunkData_void_u_int(TESFile *self, void *apData, unsigned int auiMaxSize);
+extern bool TESFile_GetChunkData_uint(TESFile *self, void *apData, unsigned int auiMaxSize);
 extern bool TESFile_NextChunk(TESFile *self);
 extern bool TESObjectCELL_GetLoadingTempData();
 extern void *operator_new(unsigned __int64 aSize);
@@ -56,7 +56,7 @@ public:
   static void *operator new(size_t size) { return operator_new(size); }
   char data[0x60];
 };
-extern NiPointer<QueuedFile>& NiPointer_QueuedFile_operator_assign_QueuedFile(NiPointer<QueuedFile> *self,
+extern NiPointer<QueuedFile>& NiPointer_QueuedFile_operator_assign_ExtraDataObjects(NiPointer<QueuedFile> *self,
                                             QueuedFile *apObject);
 
 class TESLandTexture : public TESForm {
@@ -126,7 +126,7 @@ public:
   void AdjustTextureArrays();
   __forceinline void QueueTexture(TESLandTexture *apTexture) {
     if (!spQueuedTextures)
-      NiPointer_QueuedFile_operator_assign_QueuedFile(&spQueuedTextures,
+      NiPointer_QueuedFile_operator_assign_ExtraDataObjects(&spQueuedTextures,
                     new QueuedFile(IO_TASK_PRIORITY_LAND, 0, true));
     TESLandTexture_QueueTexture(apTexture, IO_TASK_PRIORITY_LAND, spQueuedTextures);
   }
@@ -153,12 +153,12 @@ struct HeightRowLoader {
   float &fLastHeight;
   signed char *&pData;
   float &fBlockHeight;
-  void lambda_1dca6b4e_operator_call(unsigned int auiCount);
+  void TESLand_lambda_1dca6b4e_operator_call(unsigned int auiCount);
 };
 
 // The row loader the game keeps out of line (a lambda in the original).
 // @f4-second-body 0x1403a9250
-void HeightRowLoader::lambda_1dca6b4e_operator_call(unsigned int auiCount) {
+void HeightRowLoader::TESLand_lambda_1dca6b4e_operator_call(unsigned int auiCount) {
   float *pheight = &pLand->pLoadedData->fHeights[uiBlock];
   for (unsigned int i = 0; i < auiCount; ++i) {
     fLastHeight += (float)*pData;
@@ -197,7 +197,7 @@ bool TESObjectLAND::Load(TESFile *pFile) {
     switch (static_cast<int>(TESFile_GetTESChunk(pFile))) {
     case CHUNK_DATA: {
       bool bold = Data.TestFlag(10);
-      TESFile_GetChunkData_void_u_int(pFile, &Data, sizeof(Data));
+      TESFile_GetChunkData_uint(pFile, &Data, sizeof(Data));
       Data.iFlags &= ~8u;
       if (bold)
         Data.iFlags |= 0x400;
@@ -208,7 +208,7 @@ bool TESObjectLAND::Load(TESFile *pFile) {
     case CHUNK_VNML:
       if (bcreate && (Data.iFlags & 1)) {
         LandNormal norms[33 * 33];
-        TESFile_GetChunkData_void_u_int(pFile, norms, sizeof(norms));
+        TESFile_GetChunkData_uint(pFile, norms, sizeof(norms));
         for (q = 0; q < 4; ++q) {
           int ioffset = (((unsigned)q >> 1) * 33 + (q & 1)) * 16;
           for (v = 0; v < 289; ++v)
@@ -219,7 +219,7 @@ bool TESObjectLAND::Load(TESFile *pFile) {
     case CHUNK_VHGT:
       if (bcreate && (Data.iFlags & 1)) {
         VHGT_DATA hgts;
-        if (TESFile_GetChunkData_void_u_int(pFile, &hgts, sizeof(hgts))) {
+        if (TESFile_GetChunkData_uint(pFile, &hgts, sizeof(hgts))) {
           HeightExtents extents = {FLT_MAX, -FLT_MAX};
           pLoadedData->Extents = extents;
           signed char *pdata = hgts.cData;
@@ -242,11 +242,11 @@ bool TESObjectLAND::Load(TESFile *pFile) {
             HeightRowLoader docols = {this, uiblock, flastHeight, pdata,
                                       fblockHeight};
             float frowHeight = (float)*pdata + flastHeight;
-            docols.lambda_1dca6b4e_operator_call(17);
+            docols.TESLand_lambda_1dca6b4e_operator_call(17);
             uiblock += 289;
             pLoadedData->fHeights[uiblock] = fblockHeight;
             ++uiblock;
-            docols.lambda_1dca6b4e_operator_call(16);
+            docols.TESLand_lambda_1dca6b4e_operator_call(16);
             flastHeight = frowHeight;
           }
           pLoadedData->fBaseHeight =
@@ -259,7 +259,7 @@ bool TESObjectLAND::Load(TESFile *pFile) {
     case CHUNK_VCLR:
       if (bcreate && (Data.iFlags & 2)) {
         LandColor clrarray[33 * 33];
-        TESFile_GetChunkData_void_u_int(pFile, clrarray, sizeof(clrarray));
+        TESFile_GetChunkData_uint(pFile, clrarray, sizeof(clrarray));
         for (q = 0; q < 4; ++q) {
           int ioffset = (((unsigned)q >> 1) * 33 + (q & 1)) * 16;
           for (v = 0; v < 289; ++v) {
@@ -275,7 +275,7 @@ bool TESObjectLAND::Load(TESFile *pFile) {
       if (bcreate) {
         TEX_DATA texdata;
         memset(&texdata, 0, sizeof(texdata));
-        TESFile_GetChunkData_void_u_int(pFile, &texdata, sizeof(texdata));
+        TESFile_GetChunkData_uint(pFile, &texdata, sizeof(texdata));
         TESForm_AddCompileIndex(texdata.fields.uiFormID, pFile);
         pLoadedData->pDefaultTextures[texdata.fields.cQuadrant] =
             dynamic_cast<TESLandTexture *>(TESForm_GetFormByNumericID(texdata.fields.uiFormID));
@@ -291,7 +291,7 @@ bool TESObjectLAND::Load(TESFile *pFile) {
       if (bcreate) {
         TEX_DATA texdata;
         memset(&texdata, 0, sizeof(texdata));
-        TESFile_GetChunkData_void_u_int(pFile, &texdata, sizeof(texdata));
+        TESFile_GetChunkData_uint(pFile, &texdata, sizeof(texdata));
         if (texdata.fields.sLayer > 11) {
           badjust = true;
           texdata.fields.sLayer = 11;
@@ -321,7 +321,7 @@ bool TESObjectLAND::Load(TESFile *pFile) {
           if (!(uisize & 7)) {
             MemoryManager::AutoScrapBuffer buffer(uisize, 8);
             VTXT_DATA *ptex = reinterpret_cast<VTXT_DATA *>(buffer.pPtr);
-            TESFile_GetChunkData_void_u_int(pFile, ptex, uisize);
+            TESFile_GetChunkData_uint(pFile, ptex, uisize);
             unsigned uicount = uisize >> 3;
             for (unsigned i = 0; i < uicount; ++i) {
               if (ptex[i].fPercent > 1.0f)

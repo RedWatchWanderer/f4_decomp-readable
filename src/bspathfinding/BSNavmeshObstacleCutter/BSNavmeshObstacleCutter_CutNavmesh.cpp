@@ -694,8 +694,8 @@ bool BSNavmeshObstacleCutter::ClipTriangle(BSNavmesh& arNavmesh, unsigned short 
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(uint32_t auiContext) : uiPreviousContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~AutoMemContext() { etMemContextS_2 = uiPreviousContext; }
+    explicit AutoMemContext(uint32_t auiContext) : uiPreviousContext(etMemContextS) { etMemContextS = auiContext; }
+    ~AutoMemContext() { etMemContextS = uiPreviousContext; }
 
     uint32_t uiPreviousContext;
 };

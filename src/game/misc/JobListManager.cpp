@@ -16,20 +16,20 @@
 #include <stdlib.h>
 
 // @f4 0x140cbc160
-namespace ns_lambda_3917b636_operator_call_JobListManager {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_JobListManager_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_JobListManager(unsigned int* apValue, void** appObject)
+bool JobListManager_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_JobListManager
+}   // namespace ns_JobListManager_lambda_3917b636_operator_call
 
 // @f4 0x140cbc1b0
-namespace ns_lambda_4b841932_operator_call_JobListManager {
+namespace ns_JobListManager_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -41,24 +41,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_JobListManager(void* context, Entry** item)
+bool JobListManager_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_JobListManager
+}   // namespace ns_JobListManager_lambda_4b841932_operator_call
 
 // @f4 0x140cbc220
 namespace ns_JobListManager_QNumJobListManagerThreads {
@@ -88,12 +88,12 @@ struct JobListManager_CheckState_State
     int32_t mode; // 0x68
 };
 
-extern JobListManager_CheckState_State* BSTSingletonSDMBase_pinstanceS_263;
+extern JobListManager_CheckState_State* BSTSingletonSDMBase_pinstanceS_JobListManager;
 
 // Reasoned: whether the current mode is the given one (0 means any mode).
 char JobListManager_CheckState(int32_t mode)
 {
-    JobListManager_CheckState_State* state = BSTSingletonSDMBase_pinstanceS_263;
+    JobListManager_CheckState_State* state = BSTSingletonSDMBase_pinstanceS_JobListManager;
     if (state)
     {
         if (mode == 0)
@@ -122,13 +122,13 @@ struct MenuManager {
     BSSpinLock messageLock;
 };
 
-extern JobListState* BSTSingletonSDMBase_pinstanceS_263;
-extern MenuManager* BSTSingletonSDMBase_pinstanceS_26;
+extern JobListState* BSTSingletonSDMBase_pinstanceS_JobListManager;
+extern MenuManager* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 void JobListManager_SetLoading(bool loading)
 {
     if (loading) {
-        JobListState* jobs = BSTSingletonSDMBase_pinstanceS_263;
+        JobListState* jobs = BSTSingletonSDMBase_pinstanceS_JobListManager;
         if (jobs->state == 0) {
             jobs->state = 2;
             SetEvent(jobs->wakeEvent);
@@ -136,31 +136,31 @@ void JobListManager_SetLoading(bool loading)
         return;
     }
 
-    MenuManager* menus = BSTSingletonSDMBase_pinstanceS_26;
+    MenuManager* menus = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     bool held = menus->messageLock.owningThread == GetCurrentThreadId();
     if (held) {
-        BSTSingletonSDMBase_pinstanceS_26->messageLock.Unlock();
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->messageLock.Unlock();
     }
-    JobListState* jobs = BSTSingletonSDMBase_pinstanceS_263;
+    JobListState* jobs = BSTSingletonSDMBase_pinstanceS_JobListManager;
     if (jobs->state == 2) {
         jobs->state = 0;
         WaitForSingleObjectEx(jobs->idleEvent, 0xffffffff, 0);
     }
     if (held) {
-        BSTSingletonSDMBase_pinstanceS_26->messageLock.Lock();
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->messageLock.Lock();
     }
 }
 }   // namespace ns_JobListManager_SetLoading
 
 // @f4 0x140cbcf70
 namespace ns_JobListManager_StartThreads {
-extern char* BSTSingletonSDMBase_pinstanceS_263;
+extern char* BSTSingletonSDMBase_pinstanceS_JobListManager;
 extern void* imp_SetEvent;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void JobListManager_StartThreads()
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_263;
+    char* value1 = BSTSingletonSDMBase_pinstanceS_JobListManager;
     if (value1 != 0) {
         uint32_t value2 = *reinterpret_cast<uint32_t*>((value1 + 0x68));
         if (value2 == 0) {
@@ -175,13 +175,13 @@ void JobListManager_StartThreads()
 
 // @f4 0x140cbcfa0
 namespace ns_JobListManager_WaitForThreads {
-extern char* BSTSingletonSDMBase_pinstanceS_263;
+extern char* BSTSingletonSDMBase_pinstanceS_JobListManager;
 extern void* imp_WaitForSingleObjectEx;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void JobListManager_WaitForThreads(char* arg0, uint32_t arg1)
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_263;
+    char* value1 = BSTSingletonSDMBase_pinstanceS_JobListManager;
     if (value1 != 0) {
         uint32_t value2 = *reinterpret_cast<uint32_t*>((value1 + 0x68));
         if (value2 == 1) {
@@ -236,13 +236,13 @@ uint64_t JobListManager_Reset()
 namespace ns_JobListManager_PlayerCharacterUpdateTimers {
 extern "C" float VATS_GetPlayerUpdateMult(void* self);
 extern "C" void PlayerCharacter_UpdateTimers(void* self, float value);
-extern "C" void* BSTSingletonSDMBase_pinstanceS_57;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_VATS;
 extern "C" void* pPlayer_2;
 extern "C" float appTimer_fDelta;
 
 extern "C" void JobListManager_PlayerCharacterUpdateTimers()
 {
-    void* a = BSTSingletonSDMBase_pinstanceS_57;
+    void* a = BSTSingletonSDMBase_pinstanceS_VATS;
     void* b = pPlayer_2;
     float scale = appTimer_fDelta;
     float v = VATS_GetPlayerUpdateMult(a) * scale;
@@ -270,17 +270,17 @@ namespace ns_JobListManager_ServingThread_RunSingleJob {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* h, unsigned long ms, int alertable);
 
 // BSJobs::JobList
-struct JobList_140cbd100 {
+struct LocalJobList {
     uint8_t pad00[8];
     void* hEvent;
     void (**pCallback)(void*);
     // GetNumPendingJobsInList
     unsigned int BSJobs_JobList_GetNumPendingJobsInList() const;
     // Submit
-    void BSJobs_JobList_Submit(JobList_140cbd100* apList, bool abFlag);
+    void BSJobs_JobList_Submit(LocalJobList* apList, bool abFlag);
 };
 
-extern JobList_140cbd100** JobListManager_pJobListA;
+extern LocalJobList** JobListManager_pJobListA;
 extern uint32_t JobListManager_pJobListA_iSize;
 
 struct ServingThread {
@@ -293,7 +293,7 @@ void ServingThread::JobListManager_ServingThread_RunSingleJob(uint32_t auiJobInd
     bProcessing = true;
     if (auiJobIndex < JobListManager_pJobListA_iSize) {
         if (JobListManager_pJobListA[auiJobIndex]->BSJobs_JobList_GetNumPendingJobsInList()) {
-            JobList_140cbd100* pList = JobListManager_pJobListA[auiJobIndex];
+            LocalJobList* pList = JobListManager_pJobListA[auiJobIndex];
             pList->BSJobs_JobList_Submit(0, false);
             WaitForSingleObjectEx(pList->hEvent, 0xFFFFFFFF, 0);
             if (pList->pCallback) (*pList->pCallback)(0);
@@ -308,14 +308,14 @@ void ServingThread::JobListManager_ServingThread_RunSingleJob(uint32_t auiJobInd
 // @f4 0x140cbd2b0
 namespace ns_JobListManager_WaterAudio {
 struct JobListManager_WaterAudio_Object;
-extern JobListManager_WaterAudio_Object* BSTSingletonSDMBase_pinstanceS_98; // a global singleton
+extern JobListManager_WaterAudio_Object* BSTSingletonSDMBase_pinstanceS_BGSWaterAudio; // a global singleton
 void BGSWaterAudio_UpdateExteriorAutoWaterAudio(JobListManager_WaterAudio_Object* object);
 
 // Reasoned: calls BGSWaterAudio_UpdateExteriorAutoWaterAudio on the singleton when it exists.
 void JobListManager_WaterAudio()
 {
-    if (BSTSingletonSDMBase_pinstanceS_98)
-        BGSWaterAudio_UpdateExteriorAutoWaterAudio(BSTSingletonSDMBase_pinstanceS_98);
+    if (BSTSingletonSDMBase_pinstanceS_BGSWaterAudio)
+        BGSWaterAudio_UpdateExteriorAutoWaterAudio(BSTSingletonSDMBase_pinstanceS_BGSWaterAudio);
 }
 }   // namespace ns_JobListManager_WaterAudio
 
@@ -332,11 +332,11 @@ void JobListManager_TextureUpdate()
 // @f4 0x140cbd2e0
 namespace ns_JobListManager_UIJob {
 extern unsigned char TES_bLoadingMenuOpen;
-extern void* BSTSingletonSDMBase_pinstanceS_26;
-extern void* BSTSingletonSDMBase_pinstanceS_37;
-extern void* BSTSingletonSDMBase_pinstanceS_76;
-extern void* BSTSingletonSDMBase_pinstanceS_120;
-extern void* BSTSingletonSDMBase_pinstanceS_254;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern void* BSTSingletonSDMBase_pinstanceS_MenuControls;
+extern void* BSTSingletonSDMBase_pinstanceS_PipboyManager;
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
+extern void* BSTSingletonSDMBase_pinstanceS_MenuCursor;
 void PipboyCompanionService_Update();
 void PipboyManager_Update(void*);
 void BSInputEventQueue_StartInputProcessing(void*, void*);
@@ -348,13 +348,13 @@ void JobListManager_UIJob()
 {
     if (TES_bLoadingMenuOpen == 0)
     {
-        BSInputEventQueue_StartInputProcessing(BSTSingletonSDMBase_pinstanceS_120, BSTSingletonSDMBase_pinstanceS_37);
-        BSInputEventQueue_StartInputProcessing(BSTSingletonSDMBase_pinstanceS_120, BSTSingletonSDMBase_pinstanceS_254);
-        BSInputEventQueue_StartInputProcessing(BSTSingletonSDMBase_pinstanceS_120, BSTSingletonSDMBase_pinstanceS_26);
-        PipboyManager_Update(BSTSingletonSDMBase_pinstanceS_76);
+        BSInputEventQueue_StartInputProcessing(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, BSTSingletonSDMBase_pinstanceS_MenuControls);
+        BSInputEventQueue_StartInputProcessing(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, BSTSingletonSDMBase_pinstanceS_MenuCursor);
+        BSInputEventQueue_StartInputProcessing(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
+        PipboyManager_Update(BSTSingletonSDMBase_pinstanceS_PipboyManager);
         PipboyCompanionService_Update();
-        UI_ProcessMessages(BSTSingletonSDMBase_pinstanceS_26);
-        UI_AdvanceMenus(BSTSingletonSDMBase_pinstanceS_26);
+        UI_ProcessMessages(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
+        UI_AdvanceMenus(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
     }
     BSThreadStagesManager_SetThreadStage(1);
 }
@@ -362,34 +362,34 @@ void JobListManager_UIJob()
 
 // @f4 0x140cbd370
 namespace ns_JobListManager_CombatManager {
-extern void* BSTSingletonSDMBase_pinstanceS_75;
+extern void* BSTSingletonSDMBase_pinstanceS_CombatManager;
 void CombatManager_Update(void*, int);
 
 void JobListManager_CombatManager()
 {
-    CombatManager_Update(BSTSingletonSDMBase_pinstanceS_75, 0);
+    CombatManager_Update(BSTSingletonSDMBase_pinstanceS_CombatManager, 0);
 }
 }   // namespace ns_JobListManager_CombatManager
 
 // @f4 0x140cbd390
 namespace ns_JobListManager_AnimationObjects {
-extern void* BSTSingletonSDMBase_pinstanceS_70;
+extern void* BSTSingletonSDMBase_pinstanceS_AnimationObjects;
 void AnimationObjects_Update(void*);
 
 void JobListManager_AnimationObjects()
 {
-    AnimationObjects_Update(BSTSingletonSDMBase_pinstanceS_70);
+    AnimationObjects_Update(BSTSingletonSDMBase_pinstanceS_AnimationObjects);
 }
 }   // namespace ns_JobListManager_AnimationObjects
 
 // @f4 0x140cbd3b0
 namespace ns_JobListManager_ClonePools {
-extern void* BSTSingletonSDMBase_pinstanceS_51;
+extern void* BSTSingletonSDMBase_pinstanceS_BSClonePools;
 void BSClonePools_Update(void*);
 
 void JobListManager_ClonePools()
 {
-    BSClonePools_Update(BSTSingletonSDMBase_pinstanceS_51);
+    BSClonePools_Update(BSTSingletonSDMBase_pinstanceS_BSClonePools);
 }
 }   // namespace ns_JobListManager_ClonePools
 
@@ -406,12 +406,12 @@ void JobListManager_BreakableFXManager(void)
 
 // @f4 0x140cbd3e0
 namespace ns_JobListManager_HazardManager {
-extern void* BSTSingletonSDMBase_pinstanceS_264;
-void Hazard_Manager_Update_void(void*);
+extern void* BSTSingletonSDMBase_pinstanceS_Hazard;
+void Hazard_Manager_Update(void*);
 
 void JobListManager_HazardManager()
 {
-    Hazard_Manager_Update_void(BSTSingletonSDMBase_pinstanceS_264);
+    Hazard_Manager_Update(BSTSingletonSDMBase_pinstanceS_Hazard);
 }
 }   // namespace ns_JobListManager_HazardManager
 
@@ -419,7 +419,7 @@ void JobListManager_HazardManager()
 namespace ns_JobListManager_NonActorMagicCaster {
 struct JobListManager_NonActorMagicCaster_Manager;
 struct JobListManager_NonActorMagicCaster_Entry;
-extern JobListManager_NonActorMagicCaster_Manager* BSTSingletonSDMBase_pinstanceS_261;
+extern JobListManager_NonActorMagicCaster_Manager* BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster;
 extern JobListManager_NonActorMagicCaster_Entry** JobListManager_pJobListA;
 extern uint32_t JobListManager_DynamicJobListIndex;
 void NonActorMagicCaster_Manager_Update(JobListManager_NonActorMagicCaster_Manager* manager, float time, JobListManager_NonActorMagicCaster_Entry* entry);
@@ -427,18 +427,18 @@ void NonActorMagicCaster_Manager_Update(JobListManager_NonActorMagicCaster_Manag
 // Reasoned: applies the current entry immediately.
 void JobListManager_NonActorMagicCaster()
 {
-    NonActorMagicCaster_Manager_Update(BSTSingletonSDMBase_pinstanceS_261, 0.0f, JobListManager_pJobListA[JobListManager_DynamicJobListIndex]);
+    NonActorMagicCaster_Manager_Update(BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster, 0.0f, JobListManager_pJobListA[JobListManager_DynamicJobListIndex]);
 }
 }   // namespace ns_JobListManager_NonActorMagicCaster
 
 // @f4 0x140cbd430
 namespace ns_JobListManager_Trees {
-extern void* appMain_2;
+extern void* appMain;
 void Main_OnIdle_TreeUpdate(void*);
 
 void JobListManager_Trees()
 {
-    Main_OnIdle_TreeUpdate(appMain_2);
+    Main_OnIdle_TreeUpdate(appMain);
 }
 }   // namespace ns_JobListManager_Trees
 
@@ -513,16 +513,16 @@ struct Params {
 };
 
 extern "C" float Main_fFrameAnimTime;
-extern "C" float fCellAppTime_2;
+extern "C" float fCellAppTime;
 extern "C" void** JobListManager_pJobListA;
 extern "C" uint32_t JobListManager_ActorProcessJobListIndex;
 extern "C" uint32_t JobListManager_DynamicJobListIndex;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_42;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_Projectile;
 extern "C" void* tes_2;
 
 extern "C" void JobListManager_UIJob();
 extern "C" void JobListManager_AsyncCollisionQuery();
-extern "C" char string_754[];
+extern "C" char str_UI[];
 
 extern "C" void BSJobs_JobList_AddJob(void* entry, void* callback, int32_t zero, void* data);
 extern "C" void Projectile_Manager_Update_RunAnimationsParams(void* owner, Params* params);
@@ -533,16 +533,16 @@ extern "C" void BSThreadStagesManager_SetThreadStage(int32_t eventId);
 // src: reasoned name
 void JobListManager_TESAnimations(void)
 {
-    Params params = { Main_fFrameAnimTime, fCellAppTime_2 };
+    Params params = { Main_fFrameAnimTime, fCellAppTime };
 
     void** table = JobListManager_pJobListA;
     params.p1 = table[JobListManager_ActorProcessJobListIndex];
     params.p2 = table[JobListManager_DynamicJobListIndex];
 
-    BSJobs_JobList_AddJob(params.p1, &JobListManager_UIJob, 0, string_754);
+    BSJobs_JobList_AddJob(params.p1, &JobListManager_UIJob, 0, str_UI);
     BSJobs_JobList_AddJob(params.p2, &JobListManager_AsyncCollisionQuery, 0, 0);
 
-    Projectile_Manager_Update_RunAnimationsParams(BSTSingletonSDMBase_pinstanceS_42, &params);
+    Projectile_Manager_Update_RunAnimationsParams(BSTSingletonSDMBase_pinstanceS_Projectile, &params);
     TES_RunAnimations(tes_2, &params);
     BSThreadStagesManager_SetThreadStage(2);
 }
@@ -550,19 +550,19 @@ void JobListManager_TESAnimations(void)
 
 // @f4 0x140cbd5b0
 namespace ns_JobListManager_AnimsAndEffects {
-extern void* appMain_2;
+extern void* appMain;
 void Main_OnIdle_UpdateAnimationsAndEffects(void*);
 
 void JobListManager_AnimsAndEffects()
 {
-    Main_OnIdle_UpdateAnimationsAndEffects(appMain_2);
+    Main_OnIdle_UpdateAnimationsAndEffects(appMain);
 }
 }   // namespace ns_JobListManager_AnimsAndEffects
 
 // @f4 0x140cbd5d0
 namespace ns_JobListManager_Dismemberments {
-extern void* BSTSingletonSDMBase_pinstanceS_48;
-extern void* BSTSingletonSDMBase_pinstanceS_50;
+extern void* BSTSingletonSDMBase_pinstanceS_BGSDecalManager;
+extern void* BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager;
 
 void BGSDismembermentManager_ProcessQueuedPostDismemberments(void*);
 void BGSDismembermentManager_ProcessQueuedDismemberments(void*);
@@ -577,16 +577,16 @@ struct DismembermentManager {
 
 void JobListManager_Dismemberments()
 {
-    if (BSTSingletonSDMBase_pinstanceS_50 != 0) {
-        BGSDismembermentManager_ProcessQueuedPostDismemberments(BSTSingletonSDMBase_pinstanceS_50);
-        BGSDismembermentManager_ProcessQueuedDismemberments(BSTSingletonSDMBase_pinstanceS_50);
-        if (BSTSingletonSDMBase_pinstanceS_48 != 0) {
+    if (BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager != 0) {
+        BGSDismembermentManager_ProcessQueuedPostDismemberments(BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager);
+        BGSDismembermentManager_ProcessQueuedDismemberments(BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager);
+        if (BSTSingletonSDMBase_pinstanceS_BGSDecalManager != 0) {
             std::atomic_signal_fence(std::memory_order_seq_cst);
-            DismembermentManager* mgr = (DismembermentManager*)BSTSingletonSDMBase_pinstanceS_50;
+            DismembermentManager* mgr = (DismembermentManager*)BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager;
             uint64_t a = mgr->field8340;
             uint64_t b = mgr->field82c0;
             if (a == b) {
-                return BGSDecalManager_ProcessQueuedSkinnedDecals(BSTSingletonSDMBase_pinstanceS_48);
+                return BGSDecalManager_ProcessQueuedSkinnedDecals(BSTSingletonSDMBase_pinstanceS_BGSDecalManager);
             }
         }
     }
@@ -605,59 +605,59 @@ void JobListManager_OkToRender()
 
 // @f4 0x140cbd650
 namespace ns_JobListManager_FootIKReset {
-extern void* BSTSingletonSDMBase_pinstanceS_72;
+extern void* BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB;
 void BGSFootIkRaycastInterfaceDB_ResetFootIKCastResults(void*);
 
 void JobListManager_FootIKReset()
 {
-    BGSFootIkRaycastInterfaceDB_ResetFootIKCastResults(BSTSingletonSDMBase_pinstanceS_72);
+    BGSFootIkRaycastInterfaceDB_ResetFootIKCastResults(BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB);
 }
 }   // namespace ns_JobListManager_FootIKReset
 
 // @f4 0x140cbd670
 namespace ns_JobListManager_SkyUD {
-extern void* appMain_2;
+extern void* appMain;
 void Main_OnIdle_UpdateSky(void*);
 
 void JobListManager_SkyUD()
 {
-    Main_OnIdle_UpdateSky(appMain_2);
+    Main_OnIdle_UpdateSky(appMain);
 }
 }   // namespace ns_JobListManager_SkyUD
 
 // @f4 0x140cbd690
 namespace ns_JobListManager_PollControls {
-extern void* appMain_2;
+extern void* appMain;
 void Main_OnIdle_PollControls(void*);
 
 void JobListManager_PollControls()
 {
-    Main_OnIdle_PollControls(appMain_2);
+    Main_OnIdle_PollControls(appMain);
 }
 }   // namespace ns_JobListManager_PollControls
 
 // @f4 0x140cbd6b0
 namespace ns_JobListManager_UpdatePlayer {
-extern void* appMain_2;
+extern void* appMain;
 void Main_OnIdle_UpdatePlayer(void*);
 
 void JobListManager_UpdatePlayer()
 {
-    Main_OnIdle_UpdatePlayer(appMain_2);
+    Main_OnIdle_UpdatePlayer(appMain);
 }
 }   // namespace ns_JobListManager_UpdatePlayer
 
 // @f4 0x140cbd6d0
 namespace ns_JobListManager_Detection {
-extern void* BSTSingletonSDMBase_pinstanceS_110;
+extern void* BSTSingletonSDMBase_pinstanceS_AttractionObjectLOSManager;
 extern void* pDetectionManager;
 void AttractionObjectLOSManager_ProcessAttractionObjectLOSQueue(void*);
-void DetectionManager_RunDetection_void(void*);
+void DetectionManager_RunDetection(void*);
 
 void JobListManager_Detection()
 {
-    DetectionManager_RunDetection_void(pDetectionManager);
-    AttractionObjectLOSManager_ProcessAttractionObjectLOSQueue(BSTSingletonSDMBase_pinstanceS_110);
+    DetectionManager_RunDetection(pDetectionManager);
+    AttractionObjectLOSManager_ProcessAttractionObjectLOSQueue(BSTSingletonSDMBase_pinstanceS_AttractionObjectLOSManager);
 }
 }   // namespace ns_JobListManager_Detection
 
@@ -720,7 +720,7 @@ namespace ns_JobListManager_QuestsForEvents {
 extern "C" {
     extern uint32_t JobListManager_AfterPhysicsJobListIndex;
     extern void* JobListManager_pJobListA;
-    extern void* BSTSingletonSDMBase_pinstanceS_19;
+    extern void* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 }
 
 extern "C" void BGSStoryTeller_FindQuestsForEventsAndUpdate(void* rcx, void* rdx);
@@ -728,7 +728,7 @@ extern "C" void BGSStoryTeller_FindQuestsForEventsAndUpdate(void* rcx, void* rdx
 void JobListManager_QuestsForEvents() {
     uint32_t index = JobListManager_AfterPhysicsJobListIndex;
     void** array = (void**)JobListManager_pJobListA;
-    void* rcx = BSTSingletonSDMBase_pinstanceS_19;
+    void* rcx = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
     void* rdx = array[index];
 
     BGSStoryTeller_FindQuestsForEventsAndUpdate(rcx, rdx);
@@ -737,12 +737,12 @@ void JobListManager_QuestsForEvents() {
 
 // @f4 0x140cbd7b0
 namespace ns_JobListManager_MovementAvoidBox {
-extern void* BSTSingletonSDMBase_pinstanceS_267;
+extern void* BSTSingletonSDMBase_pinstanceS_MovementAvoidBoxManager;
 void MovementAvoidBoxManager_Update(void*);
 
 void JobListManager_MovementAvoidBox()
 {
-    MovementAvoidBoxManager_Update(BSTSingletonSDMBase_pinstanceS_267);
+    MovementAvoidBoxManager_Update(BSTSingletonSDMBase_pinstanceS_MovementAvoidBoxManager);
 }
 }   // namespace ns_JobListManager_MovementAvoidBox
 
@@ -751,7 +751,7 @@ namespace ns_JobListManager_RagdollAnim {
 extern "C" {
     extern uint32_t JobListManager_ActorRagdollVelocityUpdateListIndex;
     extern void* JobListManager_pJobListA;
-    extern void* BSTSingletonSDMBase_pinstanceS_15;
+    extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 }
 
 extern "C" void ProcessLists_RunActorPrePhysicsUpdates(void* rcx, void* rdx);
@@ -759,7 +759,7 @@ extern "C" void ProcessLists_RunActorPrePhysicsUpdates(void* rcx, void* rdx);
 void JobListManager_RagdollAnim() {
     uint32_t index = JobListManager_ActorRagdollVelocityUpdateListIndex;
     void** array = (void**)JobListManager_pJobListA;
-    void* rcx = BSTSingletonSDMBase_pinstanceS_15;
+    void* rcx = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     void* rdx = array[index];
 
     ProcessLists_RunActorPrePhysicsUpdates(rcx, rdx);
@@ -791,20 +791,20 @@ void JobListManager_RunDeferredHavokPhysicsCommands(void)
 
 // @f4 0x140cbd830
 namespace ns_JobListManager_IO {
-extern void* appMain_2;
+extern void* appMain;
 void Main_OnIdle_UpdateIOManager(void*);
 void Main_OnIdle_UpdateMessageBox(void*);
 
 void JobListManager_IO()
 {
-    Main_OnIdle_UpdateMessageBox(appMain_2);
-    Main_OnIdle_UpdateIOManager(appMain_2);
+    Main_OnIdle_UpdateMessageBox(appMain);
+    Main_OnIdle_UpdateIOManager(appMain);
 }
 }   // namespace ns_JobListManager_IO
 
 // @f4 0x140cbd860
 namespace ns_JobListManager_VMUpdate {
-extern void* BSTSingletonSDMBase_pinstanceS_45;
+extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern uint32_t JobListManager_AfterPhysicsJobListIndex;
 extern void** JobListManager_pJobListA;
 
@@ -824,13 +824,13 @@ extern "C" void GameVM_Update(void* manager, float unused);
 
 void JobListManager_VMUpdate()
 {
-    void* manager = BSTSingletonSDMBase_pinstanceS_45;
+    void* manager = BSTSingletonSDMBase_pinstanceS_GameVM;
     GameVM_Update(manager, 0.0f);
 
     void* selected = JobListManager_pJobListA[JobListManager_AfterPhysicsJobListIndex];
     (void)selected;
 
-    Manager* mgr = (Manager*)BSTSingletonSDMBase_pinstanceS_45;
+    Manager* mgr = (Manager*)BSTSingletonSDMBase_pinstanceS_GameVM;
     SharedObject* object = nullptr;
     SharedObject* current = mgr->shared;
     if (current != nullptr) {
@@ -849,31 +849,31 @@ void JobListManager_VMUpdate()
 // @f4 0x140cbd8e0
 namespace ns_JobListManager_VMRenderSafe {
 void GameVM_DispatchRenderSafeCalls(char*, float);
-extern char* BSTSingletonSDMBase_pinstanceS_45;
+extern char* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void JobListManager_VMRenderSafe()
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_45;
+    char* value1 = BSTSingletonSDMBase_pinstanceS_GameVM;
     GameVM_DispatchRenderSafeCalls(value1, 0.0f);
 }
 }   // namespace ns_JobListManager_VMRenderSafe
 
 // @f4 0x140cbd900
 namespace ns_JobListManager_VMPostRender {
-extern void* BSTSingletonSDMBase_pinstanceS_45;
+extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
 void GameVM_DispatchPostRenderCalls(void*, float);
 
 void JobListManager_VMPostRender()
 {
-    GameVM_DispatchPostRenderCalls(BSTSingletonSDMBase_pinstanceS_45, 0.5f);
+    GameVM_DispatchPostRenderCalls(BSTSingletonSDMBase_pinstanceS_GameVM, 0.5f);
 }
 }   // namespace ns_JobListManager_VMPostRender
 
 // @f4 0x140cbd920
 namespace ns_JobListManager_VMTasksToJobsPostRender {
 extern "C" void GameVM_DispatchPostRenderCalls(void* self, float value);
-extern "C" void* BSTSingletonSDMBase_pinstanceS_45;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern "C" float real_3f000000;
 extern "C" uint32_t JobListManager_DynamicJobListIndex;
 extern "C" void** JobListManager_pJobListA;
@@ -885,8 +885,8 @@ struct RefCounted {
 
 extern "C" void JobListManager_VMTasksToJobsPostRender()
 {
-    GameVM_DispatchPostRenderCalls(BSTSingletonSDMBase_pinstanceS_45, real_3f000000);
-    void* rax = BSTSingletonSDMBase_pinstanceS_45;
+    GameVM_DispatchPostRenderCalls(BSTSingletonSDMBase_pinstanceS_GameVM, real_3f000000);
+    void* rax = BSTSingletonSDMBase_pinstanceS_GameVM;
     void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0xb0);
     void* rbx = nullptr;
     if (rcx != nullptr) {
@@ -917,49 +917,49 @@ struct InventoryDisplay
     }
 };
 
-extern InventoryDisplay* BSTSingletonSDMBase_pinstanceS_40;
+extern InventoryDisplay* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 void PipboyInventoryData_RepopulateItemCards(InventoryLookup* lookup, bool clearEntries);
 
 void JobListManager_RepopulatePipboyItemCards()
 {
-    PipboyInventoryData_RepopulateItemCards(&BSTSingletonSDMBase_pinstanceS_40->Lookup(), true);
+    PipboyInventoryData_RepopulateItemCards(&BSTSingletonSDMBase_pinstanceS_PipboyDataManager->Lookup(), true);
 }
 }   // namespace ns_JobListManager_RepopulatePipboyItemCards
 
 // @f4 0x140cbd9c0
 namespace ns_JobListManager_ApplyActorFootIKResults {
-extern void* BSTSingletonSDMBase_pinstanceS_15;
+extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 void ProcessLists_UpdateActorTransformWithFootIKResults(void*);
 
 void JobListManager_ApplyActorFootIKResults()
 {
-    ProcessLists_UpdateActorTransformWithFootIKResults(BSTSingletonSDMBase_pinstanceS_15);
+    ProcessLists_UpdateActorTransformWithFootIKResults(BSTSingletonSDMBase_pinstanceS_ProcessLists);
 }
 }   // namespace ns_JobListManager_ApplyActorFootIKResults
 
 // @f4 0x140cbd9e0
 namespace ns_JobListManager_MiddleHighProcessLists {
-extern void* appMain_2;
+extern void* appMain;
 void Main_OnIdle_UpdateProcessLists(void*);
 
 void JobListManager_MiddleHighProcessLists()
 {
-    Main_OnIdle_UpdateProcessLists(appMain_2);
+    Main_OnIdle_UpdateProcessLists(appMain);
 }
 }   // namespace ns_JobListManager_MiddleHighProcessLists
 
 // @f4 0x140cbda00
 namespace ns_JobListManager_LowProcessLists {
 extern "C" {
-    extern uint8_t* appMain_2;
+    extern uint8_t* appMain;
     extern uint32_t Main_iSceneIsComplex;
-    extern void* BSTSingletonSDMBase_pinstanceS_15;
+    extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
     extern void ProcessLists_UpdateLowList(void* rcx);
 }
 
 extern "C" void JobListManager_LowProcessLists(void)
 {
-    uint8_t* base = appMain_2;
+    uint8_t* base = appMain;
 
     if (base[0x1d0] != 0)
     {
@@ -976,7 +976,7 @@ extern "C" void JobListManager_LowProcessLists(void)
         return;
     }
 
-    void* arg = BSTSingletonSDMBase_pinstanceS_15;
+    void* arg = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     ProcessLists_UpdateLowList(arg);
 }
 }   // namespace ns_JobListManager_LowProcessLists
@@ -984,15 +984,15 @@ extern "C" void JobListManager_LowProcessLists(void)
 // @f4 0x140cbda40
 namespace ns_JobListManager_ProcessListsHelper {
 extern "C" {
-    extern uint8_t* appMain_2;
+    extern uint8_t* appMain;
     extern uint32_t Main_iSceneIsComplex;
-    extern void* BSTSingletonSDMBase_pinstanceS_15;
+    extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
     extern void ProcessLists_UpdateLowListHelp(void* rcx);
 }
 
 extern "C" void JobListManager_ProcessListsHelper(void)
 {
-    uint8_t* base = appMain_2;
+    uint8_t* base = appMain;
 
     if (base[0x1d0] != 0)
     {
@@ -1009,34 +1009,34 @@ extern "C" void JobListManager_ProcessListsHelper(void)
         return;
     }
 
-    void* arg = BSTSingletonSDMBase_pinstanceS_15;
+    void* arg = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     ProcessLists_UpdateLowListHelp(arg);
 }
 }   // namespace ns_JobListManager_ProcessListsHelper
 
 // @f4 0x140cbda80
 namespace ns_JobListManager_ProcessListsRemoveStaleHandles {
-extern void* BSTSingletonSDMBase_pinstanceS_15;
+extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 void ProcessLists_RemoveStaleHandles(void*);
 
 void JobListManager_ProcessListsRemoveStaleHandles()
 {
-    ProcessLists_RemoveStaleHandles(BSTSingletonSDMBase_pinstanceS_15);
+    ProcessLists_RemoveStaleHandles(BSTSingletonSDMBase_pinstanceS_ProcessLists);
 }
 }   // namespace ns_JobListManager_ProcessListsRemoveStaleHandles
 
 // @f4 0x140cbdaa0
 namespace ns_JobListManager_LowMovementMessages {
 extern "C" {
-    extern uint8_t* appMain_2;
+    extern uint8_t* appMain;
     extern uint32_t Main_iSceneIsComplex;
-    extern void* BSTSingletonSDMBase_pinstanceS_15;
+    extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
     extern void ProcessLists_LowMovementMessages(void* rcx);
 }
 
 extern "C" void JobListManager_LowMovementMessages(void)
 {
-    uint8_t* base = appMain_2;
+    uint8_t* base = appMain;
 
     if (base[0x1d0] != 0)
     {
@@ -1053,7 +1053,7 @@ extern "C" void JobListManager_LowMovementMessages(void)
         return;
     }
 
-    void* arg = BSTSingletonSDMBase_pinstanceS_15;
+    void* arg = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     ProcessLists_LowMovementMessages(arg);
 }
 }   // namespace ns_JobListManager_LowMovementMessages
@@ -1062,12 +1062,12 @@ extern "C" void JobListManager_LowMovementMessages(void)
 namespace ns_JobListManager_WaitMainSceneRenderFunc {
 void Main_OnIdle_AI(char*);
 void BSThreadStagesManager_WaitOnThreadStage(uint32_t, uint32_t);
-extern char* appMain_2;
+extern char* appMain;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void JobListManager_WaitMainSceneRenderFunc()
 {
-    char* value1 = appMain_2;
+    char* value1 = appMain;
     Main_OnIdle_AI(value1);
     uint32_t value3 = 3 - 2;
     BSThreadStagesManager_WaitOnThreadStage(value3, 3);
@@ -1091,17 +1091,17 @@ void* JobListManager_Garbage()
 // @f4 0x140cbdb30
 namespace ns_JobListManager_ObstacleManager {
 void NavMeshObstacleManager_Update(char*);
-extern __declspec(thread) uint32_t etMemContextS_2;
-extern char* BSTSingletonSDMBase_pinstanceS_41;
+extern __declspec(thread) uint32_t etMemContextS;
+extern char* BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void JobListManager_ObstacleManager()
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_41;
-    uint32_t value2 = etMemContextS_2;
-    etMemContextS_2 = 0x4B;
+    char* value1 = BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
+    uint32_t value2 = etMemContextS;
+    etMemContextS = 0x4B;
     NavMeshObstacleManager_Update(value1);
-    etMemContextS_2 = value2;
+    etMemContextS = value2;
 }
 }   // namespace ns_JobListManager_ObstacleManager
 
@@ -1111,31 +1111,31 @@ void DynamicNavmesh_Update(char*);
 void NavMeshObstacleManager_Update(char*);
 void Main_OnIdle_UpdatePathingAndNavMesh(char*, char*);
 void MovementNavmeshBoundsManager_Update(char*);
-extern __declspec(thread) uint32_t etMemContextS_2;
-extern char* BSTSingletonSDMBase_pinstanceS_41;
-extern char* BSTSingletonSDMBase_pinstanceS_55;
+extern __declspec(thread) uint32_t etMemContextS;
+extern char* BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
+extern char* BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
 extern char* JobListManager_pPostPhysicsUpdateJobList;
-extern char* BSTSingletonSDMBase_pinstanceS_268;
-extern char* appMain_2;
+extern char* BSTSingletonSDMBase_pinstanceS_MovementNavmeshBoundsManager;
+extern char* appMain;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void JobListManager_PathUpdates()
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_55;
+    char* value1 = BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
     DynamicNavmesh_Update(value1);
-    char* value3 = BSTSingletonSDMBase_pinstanceS_41;
-    uint32_t value4 = etMemContextS_2;
-    etMemContextS_2 = 0x4B;
+    char* value3 = BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
+    uint32_t value4 = etMemContextS;
+    etMemContextS = 0x4B;
     NavMeshObstacleManager_Update(value3);
     char* value6 = JobListManager_pPostPhysicsUpdateJobList;
-    char* value7 = appMain_2;
-    etMemContextS_2 = value4;
+    char* value7 = appMain;
+    etMemContextS = value4;
     Main_OnIdle_UpdatePathingAndNavMesh(value7, value6);
-    uint32_t value9 = etMemContextS_2;
-    char* value10 = BSTSingletonSDMBase_pinstanceS_268;
-    etMemContextS_2 = 0x4C;
+    uint32_t value9 = etMemContextS;
+    char* value10 = BSTSingletonSDMBase_pinstanceS_MovementNavmeshBoundsManager;
+    etMemContextS = 0x4C;
     MovementNavmeshBoundsManager_Update(value10);
-    etMemContextS_2 = value9;
+    etMemContextS = value9;
 }
 }   // namespace ns_JobListManager_PathUpdates
 
@@ -1143,19 +1143,19 @@ void JobListManager_PathUpdates()
 namespace ns_JobListManager_AvoidanceManager {
 // The per-thread flag that is briefly changed; it lives at offset 0x9c0 of the
 // module's thread-local block.  src: reasoned name
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 
 // The scrap array that is refreshed.  src: reasoned name
-extern "C" void* BSTSingletonSDMBase_pinstanceS_265;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_MovementAvoidanceManager;
 extern "C" void MovementAvoidanceManager_Update(void* array);
 
 // Refreshes the scrap array with the thread marked busy.  src: reasoned name
 void RefreshScrapArray()
 {
-    uint32_t saved = etMemContextS_2;
-    etMemContextS_2 = 0x4c;
-    MovementAvoidanceManager_Update(BSTSingletonSDMBase_pinstanceS_265);
-    etMemContextS_2 = saved;
+    uint32_t saved = etMemContextS;
+    etMemContextS = 0x4c;
+    MovementAvoidanceManager_Update(BSTSingletonSDMBase_pinstanceS_MovementAvoidanceManager);
+    etMemContextS = saved;
 }
 }   // namespace ns_JobListManager_AvoidanceManager
 
@@ -1180,7 +1180,7 @@ struct Singleton {
 	virtual void v1();
 	virtual void v2();
 };
-extern Singleton* BSTSingletonSDMBase_pinstanceS_22;
+extern Singleton* BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
 
 struct __declspec(align(128)) Context {
 	char data[0x80];
@@ -1198,27 +1198,27 @@ void JobListManager_MemCleanup_LipSynch()
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	MemoryManager_BeginBatchDeallocateCompactable(&MemoryManager_Instance_cbuffer, &ctx);
-	BSTSingletonSDMBase_pinstanceS_22->v2();
+	BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB->v2();
 	CompactingStore_BatchDeallocateOperation_dtor(&ctx);
 }
 }   // namespace ns_JobListManager_MemCleanup_LipSynch
 
 // @f4 0x140cbdce0
 namespace ns_JobListManager_MemCleanup_Terrain {
-extern char* BSTSingletonSDMBase_pinstanceS_94;
-extern char* BSTSingletonSDMBase_pinstanceS_95;
-extern char* BSTSingletonSDMBase_pinstanceS_96;
+extern char* BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
+extern char* BSTSingletonSDMBase_pinstanceS_BGSBttDB;
+extern char* BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void JobListManager_MemCleanup_Terrain()
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_94;
+    char* value1 = BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
     char* value2 = *reinterpret_cast<char**>(value1);
     (*reinterpret_cast<void (***)(char*)>(value1))[2](value1);
-    char* value4 = BSTSingletonSDMBase_pinstanceS_95;
+    char* value4 = BSTSingletonSDMBase_pinstanceS_BGSBttDB;
     char* value5 = *reinterpret_cast<char**>(value4);
     (*reinterpret_cast<void (***)(char*)>(value4))[2](value4);
-    char* value7 = BSTSingletonSDMBase_pinstanceS_96;
+    char* value7 = BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
     char* value8 = *reinterpret_cast<char**>(value7);
     (*reinterpret_cast<void (***)(char*)>(value7))[2](value7);
 }
@@ -1226,16 +1226,16 @@ void JobListManager_MemCleanup_Terrain()
 
 // @f4 0x140cbdd20
 namespace ns_JobListManager_MemCleanup_VisData {
-extern char* BSTSingletonSDMBase_pinstanceS_64;
-extern char* BSTSingletonSDMBase_pinstanceS_97;
+extern char* BSTSingletonSDMBase_pinstanceS_BSVisDB;
+extern char* BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void JobListManager_MemCleanup_VisData()
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_97;
+    char* value1 = BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
     char* value2 = *reinterpret_cast<char**>(value1);
     (*reinterpret_cast<void (***)(char*)>(value1))[2](value1);
-    char* value4 = BSTSingletonSDMBase_pinstanceS_64;
+    char* value4 = BSTSingletonSDMBase_pinstanceS_BSVisDB;
     char* value5 = *reinterpret_cast<char**>(value4);
     (*reinterpret_cast<void (***)(char*)>(value4))[2](value4);
 }
@@ -1269,12 +1269,12 @@ void JobListManager_MemCleanup_FaceGen()
 // @f4 0x140cbddc0
 namespace ns_JobListManager_MemCleanup_Models {
 void ModelLoader_ClearUnusedModels(char*, uint32_t);
-extern char* BSTSingletonSDMBase_pinstanceS_14;
+extern char* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void JobListManager_MemCleanup_Models()
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_14;
+    char* value1 = BSTSingletonSDMBase_pinstanceS_ModelLoader;
     if (value1 != 0) {
         ModelLoader_ClearUnusedModels(value1, 0);
     }
@@ -1323,7 +1323,7 @@ struct BaseRef {
 };
 
 // The global manager object.  src: data in the executable
-extern "C" void* BSTSingletonSDMBase_pinstanceS_16;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 
 // Runs the operation on the manager's sub-object.  src: traced callee
 extern "C" void BSResource_EntryBucketQueue_Process_lambda_8478b32b(void* pTarget, BaseRef* pRef);
@@ -1333,7 +1333,7 @@ void JobListManager_MemCleanup_Material(void* unused)
 {
     (void)unused;
 
-    char* pBase = (char*)BSTSingletonSDMBase_pinstanceS_16 + 0x100;
+    char* pBase = (char*)BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x100;
 
     BaseRef ref;
     ref.m_pBase = pBase;
@@ -1369,18 +1369,18 @@ void* JobListManager_ScriptClear()
 
 // @f4 0x140cbded0
 namespace ns_JobListManager_PostSwap {
-extern void* appMain_2;
+extern void* appMain;
 void Main_PostSwapProcess(void*);
 
 void JobListManager_PostSwap()
 {
-    Main_PostSwapProcess(appMain_2);
+    Main_PostSwapProcess(appMain);
 }
 }   // namespace ns_JobListManager_PostSwap
 
 // @f4 0x140cbdef0
 namespace ns_JobListManager_NonRendersafeAI {
-extern void* appMain_2;
+extern void* appMain;
 extern void* tes_2;
 void TES_RunReferenceMovement(void*);
 void Main_UpdateNonRenderSafeAITasks(void*);
@@ -1388,18 +1388,18 @@ void Main_UpdateNonRenderSafeAITasks(void*);
 void JobListManager_NonRendersafeAI()
 {
     TES_RunReferenceMovement(tes_2);
-    Main_UpdateNonRenderSafeAITasks(appMain_2);
+    Main_UpdateNonRenderSafeAITasks(appMain);
 }
 }   // namespace ns_JobListManager_NonRendersafeAI
 
 // @f4 0x140cbdf20
 namespace ns_JobListManager_UpdateHUDDataModel {
-extern void* BSTSingletonSDMBase_pinstanceS_172;
+extern void* BSTSingletonSDMBase_pinstanceS_GameUIModel;
 void GameUIModel_UpdateDataModels(void*);
 
 void JobListManager_UpdateHUDDataModel()
 {
-    GameUIModel_UpdateDataModels(BSTSingletonSDMBase_pinstanceS_172);
+    GameUIModel_UpdateDataModels(BSTSingletonSDMBase_pinstanceS_GameUIModel);
 }
 }   // namespace ns_JobListManager_UpdateHUDDataModel
 
@@ -1493,16 +1493,16 @@ bool JobListManager::NonPlayerClothFilter(BSClothUtils::BSTransformSet* apTransf
 
 // @f4 0x140cbdff0
 namespace ns_JobListManager_BuildClothJobs {
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct ThreadAllocContext {
     int32_t previous;
     void Enter(int32_t context) {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
     void Leave() {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -1600,7 +1600,7 @@ void BuildClothJobs(BSJobs::JobList* apJobList) {
 }   // namespace ns_JobListManager_BuildClothJobs
 
 // @f4 0x140cbf070
-namespace ns_lambda_d43844b9_operator_call {
+namespace ns_JobListManager_lambda_d43844b9_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -1612,27 +1612,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_27;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_TRI;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader_3(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_d43844b9_operator_call(void* context, Entry** item)
+bool JobListManager_lambda_d43844b9_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_27;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_TRI;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_ModelLoader_3(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_d43844b9_operator_call
+}   // namespace ns_JobListManager_lambda_d43844b9_operator_call
 
 // @f4 0x140cbf0c0
-namespace ns_lambda_d43844b9_helper_func_cdecl {
+namespace ns_JobListManager_lambda_d43844b9_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1640,23 +1640,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_27;
+extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 
-void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader_3(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_d43844b9_helper_func_cdecl(ManagedObject* const& object)
+bool JobListManager_lambda_d43844b9_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_27);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_TRI);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_ModelLoader_3(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_d43844b9_helper_func_cdecl
+}   // namespace ns_JobListManager_lambda_d43844b9_helper_func_cdecl
 
 // @f4 0x140cbf140
 namespace ns_JobListManager_JOBFUNC_Signal {
@@ -1675,14 +1675,14 @@ void JobListManager_JOBFUNC_Sync()
 }   // namespace ns_JobListManager_JOBFUNC_Sync
 
 // @f4 0x140cbf160
-namespace ns_lambda_051171c2_helper_func_cdecl {
+namespace ns_JobListManager_lambda_051171c2_helper_func_cdecl {
 void BSThreadStagesManager_WaitOnThreadStage(uint32_t, uint32_t);
 void BSJobs_JobList_Wait(char*);
 extern char* JobListManager_pPostPhysicsUpdateJobList;
 extern void* imp_WaitForSingleObjectEx;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void lambda_051171c2_helper_func_cdecl(char* arg0, uint32_t arg1)
+void JobListManager_lambda_051171c2_helper_func_cdecl(char* arg0, uint32_t arg1)
 {
     uint32_t value1 = 5 - 4;
     BSThreadStagesManager_WaitOnThreadStage(value1, 5);
@@ -1692,25 +1692,25 @@ void lambda_051171c2_helper_func_cdecl(char* arg0, uint32_t arg1)
     reinterpret_cast<void (*)(char*, uint32_t, uint32_t)>(imp_WaitForSingleObjectEx)(value4, value5, 0);
     BSJobs_JobList_Wait(value3);
 }
-}   // namespace ns_lambda_051171c2_helper_func_cdecl
+}   // namespace ns_JobListManager_lambda_051171c2_helper_func_cdecl
 
 // @f4 0x140cbf1a0
-namespace ns_lambda_1677db30_helper_func_cdecl {
+namespace ns_JobListManager_lambda_1677db30_helper_func_cdecl {
 extern "C" void BSRagdollContactListenerModifierInterface_ProcessQueue(void* self);
 extern "C" void BGSWaterCollisionManager_Update(float value);
 extern "C" void* TESObjectCELL_GetbhkWorld(void* self);
 extern "C" void hknpBSWorld_ProcessDeferredCommands();
 extern "C" void BSJobs_JobList_Submit(void* self, uint32_t a, uint32_t b);
 
-extern "C" void* BSTSingletonSDMBase_pinstanceS_68;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface;
 extern "C" float bhkWorld_fPhysicsUpdateTimeS;
 extern "C" void* tes_2;
 extern "C" void* BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
 extern "C" void* JobListManager_pPostPhysicsUpdateJobList;
 
-extern "C" void lambda_1677db30_helper_func_cdecl()
+extern "C" void JobListManager_lambda_1677db30_helper_func_cdecl()
 {
-    BSRagdollContactListenerModifierInterface_ProcessQueue(BSTSingletonSDMBase_pinstanceS_68);
+    BSRagdollContactListenerModifierInterface_ProcessQueue(BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface);
     BGSWaterCollisionManager_Update(bhkWorld_fPhysicsUpdateTimeS);
 
     void* cell = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(tes_2) + 0x58);
@@ -1729,34 +1729,34 @@ extern "C" void lambda_1677db30_helper_func_cdecl()
 
     BSJobs_JobList_Submit(JobListManager_pPostPhysicsUpdateJobList, 0, 0);
 }
-}   // namespace ns_lambda_1677db30_helper_func_cdecl
+}   // namespace ns_JobListManager_lambda_1677db30_helper_func_cdecl
 
 // @f4 0x140cbf220
-namespace ns_lambda_7f910135_helper_func_cdecl {
+namespace ns_JobListManager_lambda_7f910135_helper_func_cdecl {
 void TESObjectCELL_PerformQueuedChildAttaches();
 
-void lambda_7f910135_helper_func_cdecl(void)
+void JobListManager_lambda_7f910135_helper_func_cdecl(void)
 {
     TESObjectCELL_PerformQueuedChildAttaches();
     return;
 }
-}   // namespace ns_lambda_7f910135_helper_func_cdecl
+}   // namespace ns_JobListManager_lambda_7f910135_helper_func_cdecl
 
 // @f4 0x140cbf230
-namespace ns_lambda_aee5316a_helper_func_cdecl {
-void lambda_aee5316a_operator_call(int, void*);
+namespace ns_JobListManager_lambda_aee5316a_helper_func_cdecl {
+void JobListManager_lambda_aee5316a_operator_call(int, void*);
 
-void lambda_aee5316a_helper_func_cdecl(void* apArg1)
+void JobListManager_lambda_aee5316a_helper_func_cdecl(void* apArg1)
 {
-    lambda_aee5316a_operator_call(0, apArg1);
+    JobListManager_lambda_aee5316a_operator_call(0, apArg1);
 }
-}   // namespace ns_lambda_aee5316a_helper_func_cdecl
+}   // namespace ns_JobListManager_lambda_aee5316a_helper_func_cdecl
 
 // @f4 0x140cbf240
-namespace ns_BSTArray_ConstructItems_u_int_u_int_JobListManager_ManagerJL {
+namespace ns_BSTArray_ConstructItems_JobListManager {
 // Fills count consecutive pointer slots of an array's heap block, starting at index, with a copy of *value.
 
-void BSTArray_ConstructItems_u_int_u_int_JobListManager_ManagerJL(BSTArrayHeapAllocator* block, uint32_t index, uint32_t count, void* const* value)
+void BSTArray_ConstructItems_JobListManager(BSTArrayHeapAllocator* block, uint32_t index, uint32_t count, void* const* value)
 {
     void** slot = static_cast<void**>(block->data) + index;
     if (count != 0)
@@ -1769,7 +1769,7 @@ void BSTArray_ConstructItems_u_int_u_int_JobListManager_ManagerJL(BSTArrayHeapAl
         } while (--remaining != 0);
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_JobListManager_ManagerJL
+}   // namespace ns_BSTArray_ConstructItems_JobListManager
 
 // @f4 0x140cbf270
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_8478b32b {
@@ -1795,7 +1795,7 @@ struct NodeSink {
     void* target;
 };
 
-void BSResource_EntryDBBase_ReleaseEntry_JobListManager(void* target, QueueNode* node, uint32_t index);
+void BSResource_EntryDBBase_ReleaseEntry_BSMaterialDB(void* target, QueueNode* node, uint32_t index);
 
 // Takes the next slot of a ring, pops one node under that slot's lock and hands it on; repeats while nodes remain.
 void BSResource_EntryBucketQueue_Process_lambda_8478b32b(SlotRing* ring, NodeSink* sink)
@@ -1835,7 +1835,7 @@ void BSResource_EntryBucketQueue_Process_lambda_8478b32b(SlotRing* ring, NodeSin
         _InterlockedExchange(&slot->lock, 0);
         if (!found)
             break;
-        BSResource_EntryDBBase_ReleaseEntry_JobListManager(sink->target, node, index);
+        BSResource_EntryDBBase_ReleaseEntry_BSMaterialDB(sink->target, node, index);
     }
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_8478b32b
@@ -1978,7 +1978,7 @@ void JobListManager_ManagerJL_dtor(char* arg0)
 namespace ns_JobListManager_ServingThread_dtor {
 void BSThread_dtor(char*);
 extern char JobListManager_ServingThread_vftable[];
-extern char* BSTSingletonSDMBase_pinstanceS_263;
+extern char* BSTSingletonSDMBase_pinstanceS_JobListManager;
 extern void* imp_CloseHandle;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -1989,31 +1989,31 @@ void JobListManager_ServingThread_dtor(char* arg0)
     reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value1);
     char* value3 = *reinterpret_cast<char**>((arg0 + 0x58));
     reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value3);
-    BSTSingletonSDMBase_pinstanceS_263 = 0;
+    BSTSingletonSDMBase_pinstanceS_JobListManager = 0;
     BSThread_dtor(arg0);
 }
 }   // namespace ns_JobListManager_ServingThread_dtor
 
 // @f4 0x140cbf820
 namespace ns_std_unique_ptr_operator_assign_JobListManager {
-void std_unique_ptr_reset_JobListManager_ManagerJL(void*, int);
+void std_unique_ptr_reset_JobListManager(void*, int);
 
 void* std_unique_ptr_operator_assign_JobListManager(void* apArg1)
 {
-    std_unique_ptr_reset_JobListManager_ManagerJL(apArg1, 0);
+    std_unique_ptr_reset_JobListManager(apArg1, 0);
     return apArg1;
 }
 }   // namespace ns_std_unique_ptr_operator_assign_JobListManager
 
 // @f4 0x140cbf8e0
-namespace ns_lambda_051171c2_operator_call {
+namespace ns_JobListManager_lambda_051171c2_operator_call {
 void BSThreadStagesManager_WaitOnThreadStage(uint32_t, uint32_t);
 void BSJobs_JobList_Wait(char*);
 extern char* JobListManager_pPostPhysicsUpdateJobList;
 extern void* imp_WaitForSingleObjectEx;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void lambda_051171c2_operator_call(char* arg0, uint32_t arg1)
+void JobListManager_lambda_051171c2_operator_call(char* arg0, uint32_t arg1)
 {
     uint32_t value1 = 5 - 4;
     BSThreadStagesManager_WaitOnThreadStage(value1, 5);
@@ -2023,10 +2023,10 @@ void lambda_051171c2_operator_call(char* arg0, uint32_t arg1)
     reinterpret_cast<void (*)(char*, uint32_t, uint32_t)>(imp_WaitForSingleObjectEx)(value4, value5, 0);
     BSJobs_JobList_Wait(value3);
 }
-}   // namespace ns_lambda_051171c2_operator_call
+}   // namespace ns_JobListManager_lambda_051171c2_operator_call
 
 // @f4 0x140cbf920
-namespace ns_lambda_1677db30_operator_call {
+namespace ns_JobListManager_lambda_1677db30_operator_call {
 class bhkWorld;
 
 class TESObjectCELL {
@@ -2095,7 +2095,7 @@ struct HavokVTable {
     void (*dispatch)(void* self, int flags);
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_68;
+extern void* BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface;
 extern "C" void BSRagdollContactListenerModifierInterface_ProcessQueue(void* p);
 extern "C" void BGSWaterCollisionManager_Update(float amount);
 extern float bhkWorld_fPhysicsUpdateTimeS;
@@ -2107,8 +2107,8 @@ extern "C" void hknpBSWorld_ProcessDeferredCommands();
 extern "C" void BSJobs_JobList_Submit(void* target, int a, int b);
 
 // Named after its address; no provenance is known for this entry point.
-void lambda_1677db30_operator_call() {
-    BSRagdollContactListenerModifierInterface_ProcessQueue(BSTSingletonSDMBase_pinstanceS_68);
+void JobListManager_lambda_1677db30_operator_call() {
+    BSRagdollContactListenerModifierInterface_ProcessQueue(BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface);
     BGSWaterCollisionManager_Update(bhkWorld_fPhysicsUpdateTimeS);
 
     TESObjectCELL* cell = tes_2->cell;
@@ -2126,10 +2126,10 @@ void lambda_1677db30_operator_call() {
 
     return BSJobs_JobList_Submit(JobListManager_pPostPhysicsUpdateJobList, 0, 0);
 }
-}   // namespace ns_lambda_1677db30_operator_call
+}   // namespace ns_JobListManager_lambda_1677db30_operator_call
 
 // @f4 0x140cbf9b0
-namespace ns_lambda_aee5316a_operator_call {
+namespace ns_JobListManager_lambda_aee5316a_operator_call {
 struct Type;
 
 struct Type
@@ -2137,7 +2137,7 @@ struct Type
 	unsigned __int64 a0[1];
 };
 
-extern unsigned __int64 appMain_2;
+extern unsigned __int64 appMain;
 extern unsigned int JobListManager_ActorProcessJobListIndex;
 extern Type* JobListManager_pJobListA;
 extern unsigned int JobListManager_ActorRagdollVelocityUpdateListIndex;
@@ -2151,20 +2151,20 @@ void Main_OnIdle_PostThreadsProcess(unsigned __int64);
 void BSJobs_JobList_Wait(unsigned __int64);
 void Main_OnIdle_UpdateTimer(unsigned __int64);
 
-void lambda_aee5316a_operator_call()
+void JobListManager_lambda_aee5316a_operator_call()
 {
 	BSThreadStagesManager_SetThreadStage(1);
 	CELLJobs_Clear(0);
 	ProcessLists_ResetJobs();
 	ResetParticleUpdates();
-	Main_OnIdle_PostThreadsProcess(appMain_2);
+	Main_OnIdle_PostThreadsProcess(appMain);
 	BSJobs_JobList_Wait(JobListManager_pJobListA->a0[(unsigned __int64)JobListManager_ActorProcessJobListIndex]);
 	BSJobs_JobList_Wait(JobListManager_pJobListA->a0[(unsigned __int64)JobListManager_ActorRagdollVelocityUpdateListIndex]);
 	BSJobs_JobList_Wait(JobListManager_pJobListA->a0[(unsigned __int64)JobListManager_CellAttachJobListIndex]);
 	BSJobs_JobList_Wait(JobListManager_pJobListA->a0[(unsigned __int64)JobListManager_DynamicJobListIndex]);
-	Main_OnIdle_UpdateTimer(appMain_2);
+	Main_OnIdle_UpdateTimer(appMain);
 }
-}   // namespace ns_lambda_aee5316a_operator_call
+}   // namespace ns_JobListManager_lambda_aee5316a_operator_call
 
 // @f4 0x140cbfa50
 namespace ns_std_default_delete_JobListManager_ManagerJL_operator_call {
@@ -2192,14 +2192,14 @@ void std_default_delete_JobListManager_ManagerJL_operator_call(char* arg0, char*
 }   // namespace ns_std_default_delete_JobListManager_ManagerJL_operator_call
 
 // @f4 0x140cbfac0
-namespace ns_BSResource_Entry_scalar_deleting_dtor_JobListManager {
+namespace ns_BSResource_Entry_scalar_deleting_dtor_BSShaderData {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSResource_EntryBase_dtor(void*, int);
 
-void* BSResource_Entry_scalar_deleting_dtor_JobListManager(void* apArg1, int apArg2)
+void* BSResource_Entry_scalar_deleting_dtor_BSShaderData(void* apArg1, int apArg2)
 {
     BSResource_EntryBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -2212,7 +2212,7 @@ void* BSResource_Entry_scalar_deleting_dtor_JobListManager(void* apArg1, int apA
     }
     return apArg1;
 }
-}   // namespace ns_BSResource_Entry_scalar_deleting_dtor_JobListManager
+}   // namespace ns_BSResource_Entry_scalar_deleting_dtor_BSShaderData
 
 // @f4 0x140cbfb20
 namespace ns_JobListManager_ManagerJL_scalar_deleting_dtor {
@@ -2258,7 +2258,7 @@ struct Object
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char JobListManager_ServingThread_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-extern void* BSTSingletonSDMBase_pinstanceS_263;
+extern void* BSTSingletonSDMBase_pinstanceS_JobListManager;
 extern "C" __declspec(dllimport) void* __stdcall CloseHandle(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
@@ -2269,7 +2269,7 @@ void* JobListManager_ServingThread_scalar_deleting_dtor(Object* apArg1, int apAr
     apArg1->m0 = JobListManager_ServingThread_vftable;
     CloseHandle(apArg1->m60);
     CloseHandle(apArg1->m58);
-    BSTSingletonSDMBase_pinstanceS_263 = 0;
+    BSTSingletonSDMBase_pinstanceS_JobListManager = 0;
     BSThread_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
@@ -2284,7 +2284,7 @@ void* JobListManager_ServingThread_scalar_deleting_dtor(Object* apArg1, int apAr
 }   // namespace ns_JobListManager_ServingThread_scalar_deleting_dtor
 
 // @f4 0x140cbfc20
-namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add_JobListManager {
+namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add {
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -2296,7 +2296,7 @@ struct KeywordPointerArray
 };
 
 // Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add_JobListManager(KeywordPointerArray* array, Keyword* const& keyword)
+uint32_t BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, Keyword* const& keyword)
 {
     const uint32_t capacity = array->storage.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
@@ -2304,10 +2304,10 @@ uint32_t BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add_JobListMana
     new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
     return index;
 }
-}   // namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add_JobListManager
+}   // namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add
 
 // @f4 0x140cbfc80
-namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add_JobListManager_2 {
+namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add_2 {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2315,7 +2315,7 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add_JobListManager_2(PointerArray* array, void* const& item) {
+uint32_t BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add_2(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
@@ -2327,7 +2327,7 @@ uint32_t BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add_JobListMana
     }
     return index;
 }
-}   // namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add_JobListManager_2
+}   // namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add_2
 
 // @f4 0x140cbfce0
 namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_AddUninitialized {
@@ -2369,31 +2369,31 @@ void JobListManager_ManagerJLPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140cbfdd0
-namespace ns_BSResource_REntryCache_Destroy_JobListManager {
+namespace ns_BSResource_REntryCache_Destroy_BSShaderData {
 struct OwnedObject;
-struct OwnedObject_140cbfac0;
+struct LocalOwnedObject;
 
 // Allocator instance used for the block and the lock word that guards it.
 extern uint64_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-void BSResource_EntryBase_dtor(OwnedObject_140cbfac0*);
+void BSResource_EntryBase_dtor(LocalOwnedObject*);
 void MemoryManager_UpdateInitState(uint64_t*,int*);
 void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
 // Runs the finaliser and hands the block to the default allocator.
-void BSResource_REntryCache_Destroy_JobListManager(void* unused, void* object)
+void BSResource_REntryCache_Destroy_BSShaderData(void* unused, void* object)
 {
     if (object == nullptr)
         return;
 
-    BSResource_EntryBase_dtor((OwnedObject_140cbfac0*)object);
+    BSResource_EntryBase_dtor((LocalOwnedObject*)object);
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState((uint64_t*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate((uint64_t*)&MemoryManager_Instance_cbuffer, (OwnedObject*)object, false);
 }
-}   // namespace ns_BSResource_REntryCache_Destroy_JobListManager
+}   // namespace ns_BSResource_REntryCache_Destroy_BSShaderData
 
 // @f4 0x140cbfe20
 namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_DestructItems {
@@ -2404,43 +2404,43 @@ void BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_DestructItems()
 }   // namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140cc0000
-namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_JobListManager {
+namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BSMaterialDB {
 extern "C" void BSResource_EntryBucketQueue_Process_lambda_8478b32b(void* a, void* b);
 
 // Stores the incoming pointer in a stack local, then hands the pointer and its
 // address to the free-list helper at the referenced offset.  // src: reasoned from call target
-void BSResource_EntryDBBase_FlushReleaseQueue_JobListManager(char* p)
+void BSResource_EntryDBBase_FlushReleaseQueue_BSMaterialDB(char* p)
 {
     char* local = p;
     BSResource_EntryBucketQueue_Process_lambda_8478b32b(p + 0x100600, &local);
 }
-}   // namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_JobListManager
+}   // namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BSMaterialDB
 
 // @f4 0x140cc0020
 namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_FlushReleases_bool {
 extern "C" void BSResource_EntryBucketQueue_Process_lambda_8478b32b(void* target, void** pptr);
 
-struct _140cc0020_Inner {
+struct Inner {
     uint8_t arr[0x100600];
     uint64_t target;
 };
 
-struct _140cc0020_Obj {
+struct Obj {
     uint8_t pad00[0x100];
-    _140cc0020_Inner inner;
+    Inner inner;
 };
 
 // Flushes either all staged chunks or a single chunk from the inner buffer to the target sink.
 // src: reasoned name
-void FlushRange(_140cc0020_Obj* self, bool all) {
+void FlushRange(Obj* self, bool all) {
     if (all) {
-        _140cc0020_Inner* p = &self->inner;
+        Inner* p = &self->inner;
         void* ptr = p->arr;
         for (int i = 0; i < 0x20; ++i) {
             BSResource_EntryBucketQueue_Process_lambda_8478b32b(&p->target, &ptr);
         }
     } else {
-        _140cc0020_Inner* p = &self->inner;
+        Inner* p = &self->inner;
         void* ptr = p->arr;
         BSResource_EntryBucketQueue_Process_lambda_8478b32b(&p->target, &ptr);
     }
@@ -2451,15 +2451,15 @@ void FlushRange(_140cc0020_Obj* self, bool all) {
 namespace ns_BSTSingletonSDM_InitSDM_JobListManager {
 struct Singleton;
 struct SingletonSource;
-extern Singleton* BSTSingletonSDMBase_pinstanceS_263;
-extern SingletonSource BSTSingletonSDMOpStaticBuffer_cBuffer_156;
+extern Singleton* BSTSingletonSDMBase_pinstanceS_JobListManager;
+extern SingletonSource BSTSingletonSDMOpStaticBuffer_cBuffer_JobListManager;
 Singleton* JobListManager_ServingThread_ctor(SingletonSource* source);
 
 // Creates the global object on first use.
 void BSTSingletonSDM_InitSDM_JobListManager()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_263)
-        BSTSingletonSDMBase_pinstanceS_263 = JobListManager_ServingThread_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_156);
+    if (!BSTSingletonSDMBase_pinstanceS_JobListManager)
+        BSTSingletonSDMBase_pinstanceS_JobListManager = JobListManager_ServingThread_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_JobListManager);
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_JobListManager
 
@@ -2467,15 +2467,15 @@ void BSTSingletonSDM_InitSDM_JobListManager()
 namespace ns_BSTSingletonSDMBase_InitSDM_JobListManager {
 struct Singleton;
 struct SingletonSource;
-extern Singleton* BSTSingletonSDMBase_pinstanceS_263;
-extern SingletonSource BSTSingletonSDMOpStaticBuffer_cBuffer_156;
+extern Singleton* BSTSingletonSDMBase_pinstanceS_JobListManager;
+extern SingletonSource BSTSingletonSDMOpStaticBuffer_cBuffer_JobListManager;
 Singleton* JobListManager_ServingThread_ctor(SingletonSource* source);
 
 // Creates the global object on first use.
 void BSTSingletonSDMBase_InitSDM_JobListManager()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_263)
-        BSTSingletonSDMBase_pinstanceS_263 = JobListManager_ServingThread_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_156);
+    if (!BSTSingletonSDMBase_pinstanceS_JobListManager)
+        BSTSingletonSDMBase_pinstanceS_JobListManager = JobListManager_ServingThread_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_JobListManager);
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_JobListManager
 
@@ -2485,13 +2485,13 @@ class SharedObjectForShutdown {
 public:
     virtual void Destroy(bool releaseStorage);
 };
-extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_263;
+extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_JobListManager;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void BSTSingletonSDM_KillSDM_JobListManager() {
-    if (BSTSingletonSDMBase_pinstanceS_263) {
-        BSTSingletonSDMBase_pinstanceS_263->Destroy(false);
-        BSTSingletonSDMBase_pinstanceS_263 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_JobListManager) {
+        BSTSingletonSDMBase_pinstanceS_JobListManager->Destroy(false);
+        BSTSingletonSDMBase_pinstanceS_JobListManager = nullptr;
     }
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_JobListManager
@@ -2504,7 +2504,7 @@ public:
     virtual ~JobListManager_ServingThread();
 };
 
-extern JobListManager_ServingThread* BSTSingletonSDMBase_pinstanceS_263_global;  // the singleton, constructed in a static buffer
+extern JobListManager_ServingThread* BSTSingletonSDMBase_pinstanceS_JobListManager_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<JobListManager::ServingThread,BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>>>
 struct JobListManager_ServingThreadSDMBase {
@@ -2515,15 +2515,15 @@ struct JobListManager_ServingThreadSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void JobListManager_ServingThreadSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_263_global) {
-        BSTSingletonSDMBase_pinstanceS_263_global->~JobListManager_ServingThread();
-        BSTSingletonSDMBase_pinstanceS_263_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_JobListManager_global) {
+        BSTSingletonSDMBase_pinstanceS_JobListManager_global->~JobListManager_ServingThread();
+        BSTSingletonSDMBase_pinstanceS_JobListManager_global = nullptr;
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_JobListManager
 
 // @f4 0x140cc01d0
-namespace ns_BSResource_EntryQueue_Pop_JobListManager {
+namespace ns_BSResource_EntryQueue_Pop_BSShaderData {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
 struct QueueNode {
@@ -2539,7 +2539,7 @@ struct LockedQueue {
 };
 
 // Pops the head of a lock-protected queue into *out; returns whether one was taken.
-bool BSResource_EntryQueue_Pop_JobListManager(LockedQueue* queue, QueueNode** out)
+bool BSResource_EntryQueue_Pop_BSShaderData(LockedQueue* queue, QueueNode** out)
 {
     unsigned int spins = 0;
     while (_InterlockedCompareExchange(&queue->lock, 1, 0) != 0) {
@@ -2567,12 +2567,12 @@ bool BSResource_EntryQueue_Pop_JobListManager(LockedQueue* queue, QueueNode** ou
     _InterlockedExchange(&queue->lock, 0);
     return popped;
 }
-}   // namespace ns_BSResource_EntryQueue_Pop_JobListManager
+}   // namespace ns_BSResource_EntryQueue_Pop_BSShaderData
 
 // @f4 0x140cc0490
-namespace ns_BSResource_EntryDBBase_ReleaseEntry_JobListManager {
+namespace ns_BSResource_EntryDBBase_ReleaseEntry_BSMaterialDB {
 extern "C" {
-extern char BSResource_REntryCache_deadbeef_15;
+extern char BSResource_REntryCache_deadbeef_BSShaderData;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 bool __fastcall BSMaterialDB_DBTraits_IsReleasable(void* entry, void* data);
@@ -2580,7 +2580,7 @@ void __fastcall BSMaterialDB_DBTraits_Destroy(void* data);
 void __fastcall BSResource_EntryBase_dtor(void* entry);
 void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 void __fastcall MemoryManager_Deallocate(void* mgr, void* ptr, bool aligned);
-void __fastcall BSResource_EntryQueue_Push_BGSModelMaterialSwap(void* queue, void* entry);
+void __fastcall BSResource_EntryQueue_Push_BSShaderData(void* queue, void* entry);
 }
 
 namespace BSResource {
@@ -2638,7 +2638,7 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiSlot) {
                 do {
                     Entry* cur = table[idx];
                     if (cur == apEntry) {
-                        table[idx] = reinterpret_cast<Entry*>(&BSResource_REntryCache_deadbeef_15);
+                        table[idx] = reinterpret_cast<Entry*>(&BSResource_REntryCache_deadbeef_BSShaderData);
                         ++uiTombstones;
                         --uiCount;
                         res = 0;
@@ -2667,12 +2667,12 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiSlot) {
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apEntry, false);
         }
     } else {
-        BSResource_EntryQueue_Push_BGSModelMaterialSwap(&aQueues[(auiSlot - 1) & 0x1f], apEntry);
+        BSResource_EntryQueue_Push_BSShaderData(&aQueues[(auiSlot - 1) & 0x1f], apEntry);
     }
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_EntryDBBase_ReleaseEntry_JobListManager
+}   // namespace ns_BSResource_EntryDBBase_ReleaseEntry_BSMaterialDB
 
 // @f4 0x140cc0640
 namespace ns_JobListManager_ManagerJL_Run {
@@ -2856,7 +2856,7 @@ void std_unique_ptr_Delete_JobListManager(char* arg0)
 }   // namespace ns_std_unique_ptr_Delete_JobListManager
 
 // @f4 0x140cc0970
-namespace ns_std_unique_ptr_reset_JobListManager_ManagerJL {
+namespace ns_std_unique_ptr_reset_JobListManager {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer_address;  // the heap manager singleton
@@ -2866,7 +2866,7 @@ void BSJobs_JobList_dtor(char*);
 extern void* imp_CloseHandle;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void std_unique_ptr_reset_JobListManager_ManagerJL(char* arg0, char* arg1)
+void std_unique_ptr_reset_JobListManager(char* arg0, char* arg1)
 {
     char* value1 = *reinterpret_cast<char**>(arg0);
     if (arg1 != value1) {
@@ -2883,7 +2883,7 @@ void std_unique_ptr_reset_JobListManager_ManagerJL(char* arg0, char* arg1)
         *reinterpret_cast<char**>(arg0) = arg1;
     }
 }
-}   // namespace ns_std_unique_ptr_reset_JobListManager_ManagerJL
+}   // namespace ns_std_unique_ptr_reset_JobListManager
 
 // @f4 0x142a9b2d0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_JobListManager {
@@ -2933,223 +2933,223 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_JobListManager
 
 // @f4 0x142a9b360
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_JobListManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_JobListManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_JobListManager()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_JobListManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_JobListManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_JobListManager
 
 // @f4 0x142a9b370
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_JobListManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_JobListManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_JobListManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_JobListManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_JobListManager
 
 // @f4 0x142a9b380
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_JobListManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_JobListManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_JobListManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_JobListManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_JobListManager
 
 // @f4 0x142a9b390
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_JobListManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_JobListManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_JobListManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_JobListManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_JobListManager
 
 // @f4 0x142a9b3a0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_5 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_5();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_JobListManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_JobListManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_JobListManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_JobListManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_JobListManager
 
 // @f4 0x142a9b3b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_6 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_6();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_JobListManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_JobListManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_6()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_JobListManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_6);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_JobListManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_JobListManager
 
 // @f4 0x142a9b3c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_7 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_7();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_JobListManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_JobListManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_7()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_JobListManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_7);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_JobListManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_7
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_JobListManager
 
 // @f4 0x142a9b3d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_8 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_8();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_JobListManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_JobListManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_8()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_JobListManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_8);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_JobListManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_8
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_JobListManager
 
 // @f4 0x142a9b3e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_9 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_9();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_JobListManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_JobListManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_9()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_JobListManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_9);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_JobListManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_9
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_JobListManager
 
 // @f4 0x142a9b3f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_10 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_10();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_JobListManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_JobListManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_10()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_JobListManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_10);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_JobListManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_10
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_JobListManager
 
 // @f4 0x142a9b400
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_11 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_11();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_JobListManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_JobListManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_11()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_JobListManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_11);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_JobListManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_11
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_JobListManager
 
 // @f4 0x142a9b410
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_12 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_12();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_JobListManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_JobListManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_12()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_JobListManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_12);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_JobListManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_12
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_JobListManager
 
 // @f4 0x142a9b420
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_13 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_13();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_JobListManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_JobListManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_13()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_JobListManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_13);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_JobListManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_13
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_JobListManager
 
 // @f4 0x142a9b430
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_14 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_14();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_JobListManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_JobListManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_14()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_JobListManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_14);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_JobListManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_14
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_JobListManager
 
 // @f4 0x142a9b440
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_15 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_15();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_JobListManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_JobListManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_15()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_JobListManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_15);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_JobListManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_JobListManager_15
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_JobListManager
 
 // @f4 0x142a9b450
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_JobListManager {
-extern unsigned char BGSProcedureTyped_ProcedureTypeName[];
-void BSFixedString_ctor_void(void*);
+namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_JobListManager {
+extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes[];
+void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_JobListManager();
+void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_JobListManager();
 
-void init_BGSProcedureTyped_ProcedureTypeName_JobListManager()
+void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_JobListManager()
 {
-    BSFixedString_ctor_void(BGSProcedureTyped_ProcedureTypeName);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_JobListManager);
+    BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
+    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_JobListManager);
 }
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_JobListManager
+}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_JobListManager
 
 // @f4 0x142a9b470
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_JobListManager_2 {
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_4[];
-void BSFixedString_ctor_void(void*);
+namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_JobListManager {
+extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes[];
+void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_JobListManager_2();
+void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_JobListManager();
 
-void init_BGSProcedureTyped_ProcedureTypeName_JobListManager_2()
+void init_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_JobListManager()
 {
-    BSFixedString_ctor_void(BGSProcedureTyped_ProcedureTypeName_4);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_JobListManager_2);
+    BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes);
+    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_JobListManager);
 }
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_JobListManager_2
+}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_JobListManager
 
 // @f4 0x142a9b490
 namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_JobListManager {
 extern unsigned char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName[];
-void BSFixedString_ctor_void(void*);
+void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
 void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_JobListManager();
 
 void init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_JobListManager()
 {
-    BSFixedString_ctor_void(BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName);
+    BSFixedString_ctor(BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName);
     atexit_atonexit(atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_JobListManager);
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_JobListManager
@@ -3157,142 +3157,142 @@ void init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeNam
 // @f4 0x142a9b4b0
 namespace ns_init_BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_TypeName_JobListManager {
 extern unsigned char BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_TypeName[];
-void BSFixedString_ctor_void(void*);
+void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
 void atexit_BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_TypeName_JobListManager();
 
 void init_BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_TypeName_JobListManager()
 {
-    BSFixedString_ctor_void(BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_TypeName);
+    BSFixedString_ctor(BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_TypeName);
     atexit_atonexit(atexit_BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_TypeName_JobListManager);
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_TypeName_JobListManager
 
 // @f4 0x142a9b4d0
-namespace ns_init_BGSTypedItem_TypeName_JobListManager {
-extern unsigned char BGSTypedItem_TypeName[];
-void BSFixedString_ctor_void(void*);
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_JobListManager {
+extern unsigned char BGSTypedItem_TypeName_BGSProcedureTreeProcedure[];
+void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
-void atexit_BGSTypedItem_TypeName_JobListManager();
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_JobListManager();
 
-void init_BGSTypedItem_TypeName_JobListManager()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_JobListManager()
 {
-    BSFixedString_ctor_void(BGSTypedItem_TypeName);
-    atexit_atonexit(atexit_BGSTypedItem_TypeName_JobListManager);
+    BSFixedString_ctor(BGSTypedItem_TypeName_BGSProcedureTreeProcedure);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_JobListManager);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_JobListManager
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_JobListManager
 
 // @f4 0x142a9b4f0
 namespace ns_init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_JobListManager {
 extern unsigned char BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName[];
-void BSFixedString_ctor_void(void*);
+void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
 void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_JobListManager();
 
 void init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_JobListManager()
 {
-    BSFixedString_ctor_void(BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName);
+    BSFixedString_ctor(BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName);
     atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_JobListManager);
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_JobListManager
 
 // @f4 0x142a9b510
-namespace ns_init_BGSTypedItem_TypeName_JobListManager_2 {
-extern unsigned char BGSTypedItem_TypeName_6[];
-void BSFixedString_ctor_void(void*);
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_JobListManager {
+extern unsigned char BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState[];
+void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
-void atexit_BGSTypedItem_TypeName_JobListManager_2();
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_JobListManager();
 
-void init_BGSTypedItem_TypeName_JobListManager_2()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_JobListManager()
 {
-    BSFixedString_ctor_void(BGSTypedItem_TypeName_6);
-    atexit_atonexit(atexit_BGSTypedItem_TypeName_JobListManager_2);
+    BSFixedString_ctor(BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_JobListManager);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_JobListManager_2
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_JobListManager
 
 // @f4 0x142a9b530
 namespace ns_init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_JobListManager {
 extern unsigned char BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName[];
-void BSFixedString_ctor_void(void*);
+void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
 void atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_JobListManager();
 
 void init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_JobListManager()
 {
-    BSFixedString_ctor_void(BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName);
+    BSFixedString_ctor(BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName);
     atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_JobListManager);
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_JobListManager
 
 // @f4 0x142a9b550
-namespace ns_init_BGSTypedItem_TypeName_JobListManager_3 {
-extern unsigned char BGSTypedItem_TypeName_2[];
-void BSFixedString_ctor_void(void*);
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_JobListManager {
+extern unsigned char BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState[];
+void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
-void atexit_BGSTypedItem_TypeName_JobListManager_3();
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_JobListManager();
 
-void init_BGSTypedItem_TypeName_JobListManager_3()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_JobListManager()
 {
-    BSFixedString_ctor_void(BGSTypedItem_TypeName_2);
-    atexit_atonexit(atexit_BGSTypedItem_TypeName_JobListManager_3);
+    BSFixedString_ctor(BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_JobListManager);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_JobListManager_3
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_JobListManager
 
 // @f4 0x142a9b570
-namespace ns_init_BGSTypedItem_TypeName_JobListManager_4 {
-extern unsigned char BGSTypedItem_TypeName_4[];
-void BSFixedString_ctor_void(void*);
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_JobListManager {
+extern unsigned char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous[];
+void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
-void atexit_BGSTypedItem_TypeName_JobListManager_4();
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_JobListManager();
 
-void init_BGSTypedItem_TypeName_JobListManager_4()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_JobListManager()
 {
-    BSFixedString_ctor_void(BGSTypedItem_TypeName_4);
-    atexit_atonexit(atexit_BGSTypedItem_TypeName_JobListManager_4);
+    BSFixedString_ctor(BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_JobListManager);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_JobListManager_4
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_JobListManager
 
 // @f4 0x142a9b590
-namespace ns_init_BGSTypedItem_TypeName_JobListManager_5 {
-extern unsigned char BGSTypedItem_TypeName_5[];
-void BSFixedString_ctor_void(void*);
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_JobListManager {
+extern unsigned char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState[];
+void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
-void atexit_BGSTypedItem_TypeName_JobListManager_5();
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_JobListManager();
 
-void init_BGSTypedItem_TypeName_JobListManager_5()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_JobListManager()
 {
-    BSFixedString_ctor_void(BGSTypedItem_TypeName_5);
-    atexit_atonexit(atexit_BGSTypedItem_TypeName_JobListManager_5);
+    BSFixedString_ctor(BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_JobListManager);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_JobListManager_5
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_JobListManager
 
 // @f4 0x142a9b5b0
 namespace ns_init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_JobListManager {
 extern unsigned char BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName[];
-void BSFixedString_ctor_void(void*);
+void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
 void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_JobListManager();
 
 void init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_JobListManager()
 {
-    BSFixedString_ctor_void(BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName);
+    BSFixedString_ctor(BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName);
     atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_JobListManager);
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_JobListManager
 
 // @f4 0x142a9b5d0
-namespace ns_init_BGSTypedItem_TypeName_JobListManager_6 {
-extern unsigned char BGSTypedItem_TypeName_3[];
-void BSFixedString_ctor_void(void*);
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_JobListManager {
+extern unsigned char BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState[];
+void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
-void atexit_BGSTypedItem_TypeName_JobListManager_6();
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_JobListManager();
 
-void init_BGSTypedItem_TypeName_JobListManager_6()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_JobListManager()
 {
-    BSFixedString_ctor_void(BGSTypedItem_TypeName_3);
-    atexit_atonexit(atexit_BGSTypedItem_TypeName_JobListManager_6);
+    BSFixedString_ctor(BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_JobListManager);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_JobListManager_6
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_JobListManager
 
 // @f4 0x142a9b5f0
 namespace ns_init_DEG_15_JobListManager {
@@ -3320,11 +3320,11 @@ void init_DEG_1_JobListManager()
 // @f4 0x142a9b630
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_JobListManager {
 extern unsigned char EmptyIdentifierSC_JobListManager[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_JobListManager()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_JobListManager, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_JobListManager, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_JobListManager
 
@@ -3340,7 +3340,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting JobListManager_bMultiThreadMovement;   // INISetting "bMultiThreadMovement:General"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -3351,11 +3351,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "bMultiThreadMovement:General" (the key of the setting at JobListManager_bMultiThreadMovement)
 void InitINISetting_bMultiThreadMovement_General()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&JobListManager_bMultiThreadMovement);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_JobListManager_bMultiThreadMovement);
 }
 }   // namespace ns_init_JobListManager_bMultiThreadMovement
@@ -3464,7 +3464,7 @@ void init_BSScript_Constants_sBaseObjectNameC_JobListManager()
 
 // @f4 0x142a9b7a0
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_JobListManager {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_JobListManager[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -3472,7 +3472,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_JobListManager();
 
 void init_BSScript_Constants_sEmptyStateNameC_JobListManager()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_JobListManager, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_JobListManager, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_JobListManager);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_JobListManager
@@ -3511,7 +3511,7 @@ void init_BSScript_Constants_sStateVarNameC_JobListManager()
 
 // @f4 0x142a9b830
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_JobListManager {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_JobListManager[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -3519,7 +3519,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_JobListManager();
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_JobListManager()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_JobListManager, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_JobListManager, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_JobListManager);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_JobListManager
@@ -3595,159 +3595,159 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Job
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_JobListManager
 
 // @f4 0x142bd7690
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_JobListManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_JobListManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_JobListManager
 
 // @f4 0x142bd76a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_JobListManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_JobListManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_JobListManager
 
 // @f4 0x142bd76b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_JobListManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_JobListManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_JobListManager
 
 // @f4 0x142bd76c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_JobListManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_JobListManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_JobListManager
 
 // @f4 0x142bd76d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_JobListManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_JobListManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_JobListManager
 
 // @f4 0x142bd76e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_JobListManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_JobListManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_JobListManager
 
 // @f4 0x142bd76f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_7 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_JobListManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_7()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_JobListManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_7
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_JobListManager
 
 // @f4 0x142bd7700
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_8 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_JobListManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_8()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_JobListManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_8
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_JobListManager
 
 // @f4 0x142bd7710
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_9 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_JobListManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_9()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_JobListManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_9
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_JobListManager
 
 // @f4 0x142bd7720
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_10 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_JobListManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_10()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_JobListManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_10
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_JobListManager
 
 // @f4 0x142bd7730
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_11 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_JobListManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_11()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_JobListManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_11
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_JobListManager
 
 // @f4 0x142bd7740
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_12 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_JobListManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_12()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_JobListManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_12
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_JobListManager
 
 // @f4 0x142bd7750
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_13 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_JobListManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_13()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_JobListManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_13
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_JobListManager
 
 // @f4 0x142bd7760
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_14 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_JobListManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_14()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_JobListManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_14
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_JobListManager
 
 // @f4 0x142bd7770
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_15 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_JobListManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_15()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_JobListManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_JobListManager_15
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_JobListManager
 
 // @f4 0x142bd7780
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_JobListManager {
+namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_JobListManager {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BGSProcedureTyped_ProcedureTypeName;
+extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSProcedureTyped_ProcedureTypeName_JobListManager() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_JobListManager
+void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_JobListManager() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes); }
+}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_JobListManager
 
 // @f4 0x142bd7790
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_JobListManager_2 {
+namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_JobListManager {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BGSProcedureTyped_ProcedureTypeName_4;
+extern char BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSProcedureTyped_ProcedureTypeName_JobListManager_2() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_4); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_JobListManager_2
+void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_JobListManager() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes); }
+}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_JobListManager
 
 // @f4 0x142bd77a0
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_JobListManager {
@@ -3770,14 +3770,14 @@ void atexit_BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_Type
 }   // namespace ns_atexit_BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_TypeName_JobListManager
 
 // @f4 0x142bd77c0
-namespace ns_atexit_BGSTypedItem_TypeName_JobListManager {
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_JobListManager {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BGSTypedItem_TypeName;
+extern char BGSTypedItem_TypeName_BGSProcedureTreeProcedure;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSTypedItem_TypeName_JobListManager() { BSFixedString_dtor(&BGSTypedItem_TypeName); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_JobListManager
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_JobListManager() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeProcedure); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_JobListManager
 
 // @f4 0x142bd77d0
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_JobListManager {
@@ -3790,14 +3790,14 @@ void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_
 }   // namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_JobListManager
 
 // @f4 0x142bd77e0
-namespace ns_atexit_BGSTypedItem_TypeName_JobListManager_2 {
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_JobListManager {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BGSTypedItem_TypeName_6;
+extern char BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSTypedItem_TypeName_JobListManager_2() { BSFixedString_dtor(&BGSTypedItem_TypeName_6); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_JobListManager_2
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_JobListManager() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_JobListManager
 
 // @f4 0x142bd77f0
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_JobListManager {
@@ -3810,34 +3810,34 @@ void atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeNam
 }   // namespace ns_atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_JobListManager
 
 // @f4 0x142bd7800
-namespace ns_atexit_BGSTypedItem_TypeName_JobListManager_3 {
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_JobListManager {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BGSTypedItem_TypeName_2;
+extern char BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSTypedItem_TypeName_JobListManager_3() { BSFixedString_dtor(&BGSTypedItem_TypeName_2); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_JobListManager_3
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_JobListManager() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_JobListManager
 
 // @f4 0x142bd7810
-namespace ns_atexit_BGSTypedItem_TypeName_JobListManager_4 {
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_JobListManager {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BGSTypedItem_TypeName_4;
+extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSTypedItem_TypeName_JobListManager_4() { BSFixedString_dtor(&BGSTypedItem_TypeName_4); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_JobListManager_4
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_JobListManager() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_JobListManager
 
 // @f4 0x142bd7820
-namespace ns_atexit_BGSTypedItem_TypeName_JobListManager_5 {
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_JobListManager {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BGSTypedItem_TypeName_5;
+extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSTypedItem_TypeName_JobListManager_5() { BSFixedString_dtor(&BGSTypedItem_TypeName_5); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_JobListManager_5
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_JobListManager() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_JobListManager
 
 // @f4 0x142bd7830
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_JobListManager {
@@ -3850,14 +3850,14 @@ void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName
 }   // namespace ns_atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_JobListManager
 
 // @f4 0x142bd7840
-namespace ns_atexit_BGSTypedItem_TypeName_JobListManager_6 {
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_JobListManager {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BGSTypedItem_TypeName_3;
+extern char BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSTypedItem_TypeName_JobListManager_6() { BSFixedString_dtor(&BGSTypedItem_TypeName_3); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_JobListManager_6
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_JobListManager() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_JobListManager
 
 // @f4 0x142bd7850
 namespace ns_atexit_JobListManager_bMultiThreadMovement {

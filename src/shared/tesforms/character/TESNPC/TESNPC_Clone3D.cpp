@@ -80,7 +80,7 @@ public:
     virtual void Clone3D(TESObjectREFR*, NiPointer<NiAVObject>&);
 };
 extern bool TESObjectREFR_HasLeveledCreatureCalced(const TESObjectREFR*);
-extern void TESBoundObject_Clone3D_TESObjectREFR_NiPointer_NiAVObject_bool(TESBoundObject*, TESObjectREFR*, NiPointer<NiAVObject>&, bool);
+extern void TESBoundObject_Clone3D_bool(TESBoundObject*, TESObjectREFR*, NiPointer<NiAVObject>&, bool);
 extern void NiAVObject_Update(NiAVObject*, NiUpdateData&);
 
 // src: PC_PDB_2019 0x1405b8af0
@@ -102,7 +102,7 @@ void TESNPC::Clone3D(TESObjectREFR* apRef, NiPointer<NiAVObject>& arsp3d) {
         spBipedAnim.reset(new BipedAnim(ref, false));
         ReferenceMethods::Get(ref).SetBiped(ref, spBipedAnim);
     }
-    TESBoundObject_Clone3D_TESObjectREFR_NiPointer_NiAVObject_bool(this, ref, arsp3d, false);
+    TESBoundObject_Clone3D_bool(this, ref, arsp3d, false);
     if (arsp3d.pObject) {
         spBipedAnim.pPtr->InitRoot(*ref, *arsp3d.pObject);
         NiUpdateData UpdateData;

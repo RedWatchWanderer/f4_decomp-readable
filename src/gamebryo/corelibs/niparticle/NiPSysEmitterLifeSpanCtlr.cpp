@@ -7,11 +7,11 @@ namespace ns_NiPSysEmitterLifeSpanCtlr_CreateClone {
 // NiPSysEmitterLifeSpanCtlr::CreateClone (vtable slot 26): makes a new controller on the game
 // heap (memory context 0x3E) and copies the float-controller members into it.
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-void NiPSysModifierFloatCtlr_ctor_void(void* self);
+void NiPSysModifierFloatCtlr_ctor(void* self);
 void NiPSysModifierFloatCtlr_CopyMembers(void* self, void* clone, void* cloning);
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -23,8 +23,8 @@ struct NiCloningProcess;
 
 struct ContextSave_NiPSysEmitterLifeSpanCtlr_CreateClone
 {
-	explicit ContextSave_NiPSysEmitterLifeSpanCtlr_CreateClone(uint32_t a_context) : old(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = old; }
+	explicit ContextSave_NiPSysEmitterLifeSpanCtlr_CreateClone(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = old; }
 	uint32_t old;
 };
 
@@ -42,7 +42,7 @@ NiObject* NiPSysEmitterLifeSpanCtlr_CreateClone(NiPSysEmitterLifeSpanCtlr* self,
 	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysEmitterLifeSpanCtlr), 0, false);
 	NiPSysEmitterLifeSpanCtlr* clone;
 	if (memory) {
-		NiPSysModifierFloatCtlr_ctor_void(memory);
+		NiPSysModifierFloatCtlr_ctor(memory);
 		clone = (NiPSysEmitterLifeSpanCtlr*)memory;
 		clone->vtbl = &NiPSysEmitterLifeSpanCtlr_vftable;
 	} else
@@ -131,18 +131,18 @@ CombatInventoryItem* CombatInventoryItem::NiPSysEmitterLifeSpanCtlr_ctor_char()
 }   // namespace ns_NiPSysEmitterLifeSpanCtlr_ctor_char
 
 // @f4 0x141c70fa0
-namespace ns_NiPSysEmitterLifeSpanCtlr_ctor_void {
+namespace ns_NiPSysEmitterLifeSpanCtlr_ctor {
 struct DispatchObject { const void* dispatch; };
 extern const char NiPSysEmitterLifeSpanCtlr_vftable[];
-void NiPSysModifierFloatCtlr_ctor_void(DispatchObject* self);
+void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 
-DispatchObject* NiPSysEmitterLifeSpanCtlr_ctor_void(DispatchObject* self)
+DispatchObject* NiPSysEmitterLifeSpanCtlr_ctor(DispatchObject* self)
 {
-    NiPSysModifierFloatCtlr_ctor_void(self);
+    NiPSysModifierFloatCtlr_ctor(self);
     self->dispatch = NiPSysEmitterLifeSpanCtlr_vftable;
     return self;
 }
-}   // namespace ns_NiPSysEmitterLifeSpanCtlr_ctor_void
+}   // namespace ns_NiPSysEmitterLifeSpanCtlr_ctor
 
 // @f4 0x141c70fd0
 namespace ns_NiPSysEmitterLifeSpanCtlr_InterpTargetIsCorrectType {

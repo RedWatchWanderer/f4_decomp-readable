@@ -150,7 +150,7 @@ class AIProcess {
   }
   bool CheckforNewPackage_High(Actor *apActor, bool abFlag) throw();
 };
-extern Calendar *BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
 extern float fEvaluatePackageTimer_uValue_str, appTimer_fDelta;
 extern TESPackage *AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(AIProcess *);
 extern bool AIProcess_GetEndIdlesPlayed(const AIProcess *);
@@ -189,7 +189,7 @@ bool AIProcess::CheckforNewPackage_High(Actor *apActor, bool abFlag) throw() {
       if (type != 26 && type != 39)
         AIProcess_ClearRunOncePackage(this, *apActor);
     }
-    float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34);
+    float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
     if (abFlag || !CurrentPackage.pPackage ||
         pHigh->fPackageEvalTimer <= 0.0f ||
         pMiddleLow->iHourPackageEvaluated != static_cast<int>(hour)) {

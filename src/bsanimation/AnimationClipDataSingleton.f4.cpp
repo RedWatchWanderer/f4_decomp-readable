@@ -1,4 +1,7 @@
 // Functions of bsanimation/AnimationClipDataSingleton in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -182,9 +185,9 @@ struct BSTScatterTableTraits
     typedef Alloc allocator_type;
 };
 
-extern const uint32_t BSTScatterTableKernel_deadbeef_318;   // deadbeef (table end marker)
-extern const uint32_t BSTScatterTableKernel_deadbeef_319;   // deadbeef (table end marker)
-extern const uint32_t BSTScatterTableKernel_deadbeef_320;   // deadbeef (table end marker)
+extern const uint32_t BSTScatterTableKernel_deadbeef_LoadedGraphData;   // deadbeef (table end marker)
+extern const uint32_t BSTScatterTableKernel_deadbeef_BoundAnimationData;   // deadbeef (table end marker)
+extern const uint32_t BSTScatterTableKernel_deadbeef_SubgraphClipData;   // deadbeef (table end marker)
 
 template <class Traits>
 class BSTScatterTableKernel : public Traits, public Traits::hash_policy_type
@@ -308,12 +311,12 @@ struct LoadedGraphData;
 class BoundAnimationData;
 struct SubgraphClipData;
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;   // BSTGlobalEvent::pinstanceS
-extern BSTGlobalEvent::EventSource<AnimationDataSetupEvent>* BSTSingletonSDMBase_pinstanceS_10;     // EventSource<AnimationDataSetupEvent>::pinstanceS
-extern BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>* BSTSingletonSDMBase_pinstanceS_11;   // EventSource<AnimationDataCleanupEvent>::pinstanceS
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_2[];   // EventSource<AnimationDataSetupEvent> cBuffer
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_3[];   // EventSource<AnimationDataCleanupEvent> cBuffer
-extern BSFixedString SingleAnimationFilenameSC_AnimationClipDataSingleton;   // SingleAnimationFilenameSC
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;   // BSTGlobalEvent::pinstanceS
+extern BSTGlobalEvent::EventSource<AnimationDataSetupEvent>* BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent;     // EventSource<AnimationDataSetupEvent>::pinstanceS
+extern BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>* BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent;   // EventSource<AnimationDataCleanupEvent>::pinstanceS
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationDataSetupEvent[];   // EventSource<AnimationDataSetupEvent> cBuffer
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationDataCleanupEvent[];   // EventSource<AnimationDataCleanupEvent> cBuffer
+extern BSFixedString SingleAnimationFilenameSC;   // SingleAnimationFilenameSC
 
 class AnimationClipDataSingleton : public BSTEventSink<AnimationDataSetupEvent>,
                                    public BSTEventSink<AnimationDataCleanupEvent>,
@@ -336,23 +339,23 @@ protected:
     BSReadWriteLock ClipDataSingletonLock;
 };
 
-extern AnimationClipDataSingleton* BSTSingletonSDMBase_pinstanceS_18;   // AnimationClipDataSingleton::pinstanceS
+extern AnimationClipDataSingleton* BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;   // AnimationClipDataSingleton::pinstanceS
 
 template <>
 inline BSTSingletonSDM<AnimationClipDataSingleton, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM()
 {
-    BSTSingletonSDMBase_pinstanceS_18 = static_cast<AnimationClipDataSingleton*>(this);
+    BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton = static_cast<AnimationClipDataSingleton*>(this);
 }
 
 // src: PC_PDB_2019 0x14160e050
 AnimationClipDataSingleton::AnimationClipDataSingleton()
-    : mClipGeneratorData(&BSTScatterTableKernel_deadbeef_318), mAnimationOffsetData(&BSTScatterTableKernel_deadbeef_319), mSubgraphData(&BSTScatterTableKernel_deadbeef_320)
+    : mClipGeneratorData(&BSTScatterTableKernel_deadbeef_LoadedGraphData), mAnimationOffsetData(&BSTScatterTableKernel_deadbeef_BoundAnimationData), mSubgraphData(&BSTScatterTableKernel_deadbeef_SubgraphClipData)
 {
     BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(ClipDataSingletonLock);
 
     {
         BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spsingleFileStream;
-        BSResource::ID id(SingleAnimationFilenameSC_AnimationClipDataSingleton.QString());
+        BSResource::ID id(SingleAnimationFilenameSC.QString());
         if (BSResource::GetStream(id, spsingleFileStream) == BSResource::kErrorNone)
         {
             BSResourceNiBinaryStream dataFile(spsingleFileStream, false, true);
@@ -384,26 +387,26 @@ AnimationClipDataSingleton::AnimationClipDataSingleton()
         }
     }
 
-    BSTGlobalEvent::EventSource<AnimationDataSetupEvent>* pSetupSource = BSTSingletonSDMBase_pinstanceS_10;
+    BSTGlobalEvent::EventSource<AnimationDataSetupEvent>* pSetupSource = BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent;
     if (!pSetupSource)
     {
-        pSetupSource = new (BSTSingletonSDMOpStaticBuffer_cBuffer_2) BSTGlobalEvent::EventSource<AnimationDataSetupEvent>(&BSTSingletonSDMBase_pinstanceS_8->killSDMEventSource);
-        BSTSingletonSDMBase_pinstanceS_10 = pSetupSource;
+        pSetupSource = new (BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationDataSetupEvent) BSTGlobalEvent::EventSource<AnimationDataSetupEvent>(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMEventSource);
+        BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent = pSetupSource;
     }
     pSetupSource->source.RegisterSink(static_cast<BSTEventSink<AnimationDataSetupEvent>*>(this));
 
-    BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>* pCleanupSource = BSTSingletonSDMBase_pinstanceS_11;
+    BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>* pCleanupSource = BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent;
     if (!pCleanupSource)
     {
-        pCleanupSource = new (BSTSingletonSDMOpStaticBuffer_cBuffer_3) BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>(&BSTSingletonSDMBase_pinstanceS_8->killSDMEventSource);
-        BSTSingletonSDMBase_pinstanceS_11 = pCleanupSource;
+        pCleanupSource = new (BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationDataCleanupEvent) BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMEventSource);
+        BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent = pCleanupSource;
     }
     pCleanupSource->source.RegisterSink(static_cast<BSTEventSink<AnimationDataCleanupEvent>*>(this));
 }
 }   // namespace ns_AnimationClipDataSingleton_ctor
 
 // @f4 0x14160e690
-namespace ns_AnimationClipDataSingleton_ProcessEvent_AnimationClipDataSingleton {
+namespace ns_AnimationClipDataSingleton_ProcessEvent_AnimationDataSetupEvent {
 
 enum BSEventNotifyControl
 {
@@ -454,18 +457,18 @@ struct SubgraphArena;
 struct SubgraphMap;
 struct ClipDataDirectoryFunctor;
 
-extern uint8_t* BSTSingletonSDMBase_pinstanceS;
+extern uint8_t* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 extern "C"
 {
     void* AnimationSystemUtils_GetDirectoryFileID();
-    void BSResource_EntryDBBase_DirectoryForEachStream_u_int_lambda_725dab73(void* apEntryDB, uint32_t auiDirHash, const ClipDataDirectoryFunctor& arFunctor);
+    void BSResource_EntryDBBase_DirectoryForEachStream_lambda_725dab73(void* apEntryDB, uint32_t auiDirHash, const ClipDataDirectoryFunctor& arFunctor);
     void AnimationSystemUtils_RetrieveAnimationOffsetSubgraphsWithFiles(SubgraphArena* apArena);
     void BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor(SubgraphArena* apArena);
-    bool BSTScatterTableKernel_SetAt_AnimationClipDataSingleton(SubgraphMap* apMap, void* apTable, uint32_t auiHash,
+    bool BSTScatterTableKernel_SetAt_SubgraphIdentifier_SubgraphClipData_NoOpPreviousValueFunctor(SubgraphMap* apMap, void* apTable, uint32_t auiHash,
                        const SubgraphIdentifier& arKey, SubgraphClipData* const& apValue,
                        uint8_t* apFunctor);
-    void BSTScatterTableBase_Rehash_AnimationClipDataSingleton(SubgraphMap* apMap);
+    void BSTScatterTableBase_Rehash_SubgraphClipData(SubgraphMap* apMap);
 }
 
 struct BSAutoWriteLock
@@ -545,9 +548,9 @@ struct SubgraphMap
     {
         const uint32_t uiHash = SubgraphHashPolicy()(arKey);
         uint8_t noOpFunctor;
-        while (!BSTScatterTableKernel_SetAt_AnimationClipDataSingleton(this, Entries(), uiHash, arKey, apValue, &noOpFunctor))
+        while (!BSTScatterTableKernel_SetAt_SubgraphIdentifier_SubgraphClipData_NoOpPreviousValueFunctor(this, Entries(), uiHash, arKey, apValue, &noOpFunctor))
         {
-            BSTScatterTableBase_Rehash_AnimationClipDataSingleton(this);
+            BSTScatterTableBase_Rehash_SubgraphClipData(this);
         }
     }
 };
@@ -582,7 +585,7 @@ BSEventNotifyControl AnimationClipDataSingleton::ProcessEvent(
     BSAutoWriteLock lock(ClipDataSingletonLock());
 
     {
-        BSResource_EntryDBBase_DirectoryForEachStream_u_int_lambda_725dab73(BSTSingletonSDMBase_pinstanceS + 0x100,
+        BSResource_EntryDBBase_DirectoryForEachStream_lambda_725dab73(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x100,
                       BSResource::ID("Meshes\\AnimTextData\\ClipGeneratorData\\").uiDir,
                       ClipDataDirectoryFunctor(AnimationSystemUtils_GetDirectoryFileID(), this));
     }
@@ -612,7 +615,315 @@ BSEventNotifyControl AnimationClipDataSingleton::ProcessEvent(
 
     return kEventContinue;
 }
-}   // namespace ns_AnimationClipDataSingleton_ProcessEvent_AnimationClipDataSingleton
+}   // namespace ns_AnimationClipDataSingleton_ProcessEvent_AnimationDataSetupEvent
+
+// @f4 0x14160ea00
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_AnimationClipDataSingleton_GetClipInformation_2 {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+namespace BSStringPool { class Entry; }
+
+class BSFixedString
+{
+public:
+    BSFixedString();
+    ~BSFixedString();
+    BSFixedString& operator=(const BSFixedString& arString);
+    unsigned int QLength() const;
+    bool operator==(const BSFixedString& arString) const { return pData == arString.pData; }
+
+    BSStringPool::Entry* pData;
+};
+
+struct SubgraphIdentifier
+{
+    bool operator==(const SubgraphIdentifier& arIdentifier) const { return ulIdentifier == arIdentifier.ulIdentifier; }
+
+    unsigned __int64 ulIdentifier;
+};
+
+namespace BSCRC32 { void GenerateCRC(unsigned int& auiCRC, unsigned __int64 aulKey, unsigned int auiStart); }
+
+class BSReadWriteLock
+{
+public:
+    void LockForRead();
+    void LockForWrite();
+    void UnlockRead();
+    void UnlockWrite();
+
+    unsigned int uiWriterThread;
+    unsigned int uiLock;
+};
+
+template <class T>
+struct BSAutoLockReadLockPolicy {
+    static void Lock(T& arLock) { arLock.LockForRead(); }
+    static void Unlock(T& arLock) { arLock.UnlockRead(); }
+};
+
+template <class T>
+struct BSAutoLockWriteLockPolicy {
+    static void Lock(T& arLock) { arLock.LockForWrite(); }
+    static void Unlock(T& arLock) { arLock.UnlockWrite(); }
+};
+
+template <class Key, class Value>
+struct BSTScatterTableDefaultKVStorage
+{
+    Key key;
+    Value value;
+};
+
+template <class Key, class Value, template <class, class> class Storage>
+struct BSTScatterTableEntry : Storage<Key, Value>
+{
+    BSTScatterTableEntry* pNext;
+};
+
+template <class Key>
+struct BSTScatterTableDefaultHashPolicy
+{
+};
+
+template <class Entry>
+struct BSTScatterTableHeapAllocator
+{
+    uint64_t uiUnknown08;   // meaning unknown
+};
+
+template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator,
+          unsigned int N>
+struct BSTScatterTableTraits
+{
+    typedef Key key_type;
+    typedef Value value_type;
+    typedef BSTScatterTableEntry<Key, Value, Storage> entry_type;
+    typedef HashPolicy hash_policy_type;
+    typedef Allocator allocator_type;
+};
+
+template <class Traits>
+class BSTScatterTableKernel : public Traits, public Traits::hash_policy_type
+{
+public:
+    typedef typename Traits::entry_type entry_type;
+
+    const entry_type* GetAt(const entry_type* apTable, unsigned int auiHashValue,
+                            const typename Traits::key_type& aKey) const
+    {
+        const entry_type* pResult = 0;
+        if (apTable)
+        {
+            const entry_type* pEntry = &apTable[auiHashValue & (uiSize - 1)];
+            if (pEntry && pEntry->pNext)
+            {
+                do
+                {
+                    if (pEntry->key == aKey)
+                    {
+                        pResult = pEntry;
+                        break;
+                    }
+                    pEntry = pEntry->pNext;
+                } while (pEntry && pEntry != pTerminator);
+            }
+        }
+        return pResult;
+    }
+
+    unsigned int uiSize;
+    unsigned int uiFree;
+    unsigned int uiLastFree;
+    entry_type* pTerminator;
+};
+
+template <class Traits>
+class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::allocator_type
+{
+public:
+    bool GetAtImpl(const typename Traits::key_type& aKey, typename Traits::value_type& arValue) const
+    {
+        unsigned int uiHash;
+        BSCRC32::GenerateCRC(uiHash, reinterpret_cast<const unsigned __int64&>(aKey), 0);   // both key types are one 8-byte value
+        const typename Traits::entry_type* pEntry = this->GetAt(pTable, uiHash, aKey);
+        bool bFound = pEntry != 0;
+        if (bFound)
+            arValue = pEntry->value;
+        return bFound;
+    }
+
+    typename Traits::entry_type* pTable;
+};
+
+template <class Key, class Value>
+struct BSTDefaultScatterTable
+{
+    typedef BSTScatterTableEntry<Key, Value, BSTScatterTableDefaultKVStorage> entry_type;
+    typedef BSTScatterTableBase<BSTScatterTableTraits<Key, Value, BSTScatterTableDefaultKVStorage,
+        BSTScatterTableDefaultHashPolicy<Key>, BSTScatterTableHeapAllocator<entry_type>, 8> > type;
+};
+
+template <class K, class V, template <class, class> class Table>
+struct BSTHashMapTraits
+{
+    typedef K key_type;
+    typedef V value_type;
+    typedef typename Table<K, V>::type table_type;
+};
+
+template <class Traits>
+class BSTHashMapBase : public Traits, public Traits::table_type
+{
+public:
+    bool GetAt(const typename Traits::key_type& aKey, typename Traits::value_type& arValue) const
+    {
+        return this->GetAtImpl(aKey, arValue);
+    }
+};
+
+template <class K, class V, template <class, class> class Table>
+class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<K, V, Table> >
+{
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
+};
+
+struct BSTSmartPointerIntrusiveRefCount;
+template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer
+{
+public:
+    T* pPtr;
+};
+
+class BoundAnimationData;
+
+// Layout from the offsets this function reads; field names are guesses.
+class ClipGeneratorData
+{
+public:
+    BSFixedString animationName;   // 0x00
+    unsigned char ucUnknown08[10];   // meaning unknown
+    bool bUseClipName;             // 0x12
+};
+
+struct LoadedGraphData
+{
+    BSTHashMap<BSFixedString, const ClipGeneratorData*, BSTDefaultScatterTable> clipGenerators;   // 0x00
+};
+
+struct SubgraphClipData
+{
+    BSFixedString graphName;                                                       // 0x00
+    BSTHashMap<BSFixedString, BSFixedString, BSTDefaultScatterTable> animationNames;   // 0x08
+    BSTArray<BSTSmartPointer<BoundAnimationData, BSTSmartPointerIntrusiveRefCount> > boundAnimations;   // 0x38
+    bool bUnknown50;   // meaning unknown
+    bool bBound;       // 0x51
+};
+
+struct AnimationDataSetupEvent;
+struct AnimationDataCleanupEvent;
+
+template <class T>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();
+};
+
+template <class T> struct BSTSingletonSDMOpStaticBuffer {};
+template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
+template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
+template <class T, template <class> class Storage = BSTSingletonSDMOpStaticBuffer>
+struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > >
+{
+};
+
+class AnimationClipDataSingleton : public BSTEventSink<AnimationDataSetupEvent>,
+                                   public BSTEventSink<AnimationDataCleanupEvent>,
+                                   public BSTSingletonSDM<AnimationClipDataSingleton, BSTSingletonSDMOpStaticBuffer>
+{
+public:
+    class AnimationClipData
+    {
+    public:
+        const ClipGeneratorData* pClipData;
+        const BoundAnimationData* pAnimData;
+    };
+
+    bool GetClipInformation(const SubgraphIdentifier& arIdentifierC, const BSFixedString& arClipNameC,
+                            const BSFixedString& arAnimationNameC, AnimationClipData& arAnimClipData) const;
+
+private:
+    bool AddBoundAnimationDataHelper(BSTSmartPointer<BoundAnimationData, BSTSmartPointerIntrusiveRefCount>& arData) const;
+
+    BSTHashMap<BSFixedString, const LoadedGraphData*, BSTDefaultScatterTable> mClipGeneratorData;
+    BSTHashMap<BSFixedString, BoundAnimationData*, BSTDefaultScatterTable> mAnimationOffsetData;
+    BSTHashMap<SubgraphIdentifier, SubgraphClipData*, BSTDefaultScatterTable> mSubgraphData;
+    mutable BSReadWriteLock ClipDataSingletonLock;
+};
+
+// src: PC_PDB_2019 0x14160ea00
+bool AnimationClipDataSingleton::GetClipInformation(const SubgraphIdentifier& arIdentifierC,
+    const BSFixedString& arClipNameC, const BSFixedString& arAnimationNameC, AnimationClipData& arAnimClipData) const
+{
+    SubgraphClipData* pSubgraph = 0;
+    {
+        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(ClipDataSingletonLock);
+        mSubgraphData.GetAt(arIdentifierC, pSubgraph);
+    }
+
+    bool bResult = false;
+    if (pSubgraph)
+    {
+        if (!pSubgraph->bBound)
+        {
+            BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(ClipDataSingletonLock);
+            if (!pSubgraph->bBound)
+            {
+                for (unsigned int i = 0; i < pSubgraph->boundAnimations.size; ++i)
+                    AddBoundAnimationDataHelper(pSubgraph->boundAnimations[i]);
+                pSubgraph->bBound = true;
+            }
+        }
+
+        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(ClipDataSingletonLock);
+        const LoadedGraphData* pGraphData;
+        if (mClipGeneratorData.GetAt(pSubgraph->graphName, pGraphData) && pGraphData)
+        {
+            const ClipGeneratorData* pClipData;
+            if (pGraphData->clipGenerators.GetAt(arClipNameC, pClipData) && pClipData)
+            {
+                BSFixedString nameToQuery;
+                if (!pClipData->bUseClipName)
+                    pSubgraph->animationNames.GetAt(pClipData->animationName, nameToQuery);
+                else
+                    nameToQuery = arAnimationNameC;
+
+                if (nameToQuery.QLength())
+                {
+                    BoundAnimationData* pAnimData;
+                    if (mAnimationOffsetData.GetAt(nameToQuery, pAnimData) && pAnimData)
+                    {
+                        bResult = true;
+                        arAnimClipData.pClipData = pClipData;
+                        arAnimClipData.pAnimData = pAnimData;
+                    }
+                }
+            }
+        }
+    }
+    return bResult;
+}
+}   // namespace ns_AnimationClipDataSingleton_GetClipInformation_2
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
 // @f4 0x14160ed40
 namespace ns_AnimationClipDataSingleton_ContainsSubgraphAndOffsetData {
@@ -732,7 +1043,7 @@ bool AnimationClipDataSingleton::ContainsSubgraphAndOffsetData(const SubgraphIde
 }   // namespace ns_AnimationClipDataSingleton_ContainsSubgraphAndOffsetData
 
 // @f4 0x14160fa50
-namespace ns_AnimationClipDataSingleton_AddBoundAnimationDataHelper_AnimationClipDataSingleton {
+namespace ns_AnimationClipDataSingleton_AddBoundAnimationDataHelper_BSFixedString {
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(char* apBuffer, uint32_t* apFence);
@@ -961,7 +1272,7 @@ bool AnimationClipDataSingleton::AddBoundAnimationDataHelper(const BSFixedString
     return bResult;
 
 }
-}   // namespace ns_AnimationClipDataSingleton_AddBoundAnimationDataHelper_AnimationClipDataSingleton
+}   // namespace ns_AnimationClipDataSingleton_AddBoundAnimationDataHelper_BSFixedString
 
 // @f4 0x1416100f0
 namespace ns_AnimationClipDataSingleton_RemoveAnimationOffsetData {
@@ -1269,87 +1580,118 @@ ClipGeneratorData *ClipGeneratorData::Create(
 }
 }   // namespace ns_ClipGeneratorData_Create
 
-// @f4 0x141613660
-namespace ns_BSTArray_ConstructItems_AnimationClipDataSingleton {
-class BSFixedString;
-extern void BSFixedString_ctor_char(BSFixedString*, const char*);
-extern void BSTArrayBase_ctor(BSTArrayBase*);
+// @f4 0x141610410
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BoundAnimationData_Create {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+namespace BSStringPool {
+    class Entry;
+}
 
 class BSFixedString {
-    const char* data;
 public:
-    explicit BSFixedString(const char* name) { BSFixedString_ctor_char(this, name); }
+    BSFixedString(const BSFixedString& arOther);
+    BSStringPool::Entry* pData;
 };
 
-class ScrapHeap;
-class BSScrapArrayAllocator {
+class NiQuaternion {
 public:
-    ScrapHeap* pScrapHeap;
-    void* pBuffer;
-    unsigned uiAllocSize;
-    BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
+    float x, y, z, w;
 };
 
-template<class T, class A>
-class BSTArray : public A, public BSTArrayBase {
-    template<class P0, class P1, class P2, class P3, class P4>
-    void ConstructItems(unsigned, unsigned, P0, P1, P2, P3, P4);
-public:
-    BSTArray() { BSTArrayBase_ctor(this); }
+template <class T, class U>
+struct BSTTuple {
+    T first;
+    U second;
 };
 
-template<class T>
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    struct Range { const T* first; const T* last; };
+    Range GetRange() const {
+        Range r; r.last = 0; r.first = 0;
+        if (size) { r.first = static_cast<const T*>(data); r.last = r.first + size; }
+        return r;
+    }
+};
+
+template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
+};
+
+class BoundAnimationData {
 public:
-    void Swap(BSScrapArray& other) {
-        std::swap(this->size, other.size);
-        std::swap(this->pScrapHeap, other.pScrapHeap);
-        std::swap(this->pBuffer, other.pBuffer);
-        std::swap(this->uiAllocSize, other.uiAllocSize);
-    }
+    struct Event {
+        Event(const BSFixedString& arName, float afTime)
+            : Name(arName), Time(afTime), Flag(0)
+        {
+        }
+
+        BSFixedString Name;
+        float Time;
+        bool Flag;
+    };
+
+    static BoundAnimationData* Create(
+        const BSFixedString& arAnimationFilepathC,
+        float aDurationC,
+        const BSScrapArray<BSTTuple<float, NiPoint3> >& arTranslationDataAC,
+        const BSScrapArray<BSTTuple<float, NiQuaternion> >& arRotationDataAC,
+        const BSScrapArray<BSTTuple<float, BSFixedString> >& arEventAC,
+        bool abShouldBoundAnimationsAddToSingletonC);
+
+private:
+    BoundAnimationData(
+        const BSFixedString& arAnimationFilepathC,
+        float aDurationC,
+        const BSScrapArray<BSTTuple<float, NiPoint3> >& arTranslationDataAC,
+        const BSScrapArray<BSTTuple<float, NiQuaternion> >& arRotationDataAC,
+        unsigned char aucEventCount,
+        bool abShouldBoundAnimationsAddToSingletonC);
+
+    uint8_t pad00[0x38];
 };
 
-template<class K, class V> struct BSTTuple;
-class NiPoint3;
-class NiQuaternion;
-
-namespace {
-typedef BSScrapArray<BSTTuple<float, NiPoint3> > Translations;
-typedef BSScrapArray<BSTTuple<float, NiQuaternion> > Rotations;
-typedef BSScrapArray<BSTTuple<float, BSFixedString> > Events;
-
-struct AnimBoundDataTemp {
-    BSFixedString name;
-    float duration;
-    Translations translations;
-    Rotations rotations;
-    Events events;
-
-    AnimBoundDataTemp(const char* clipName, float clipDuration, Translations& positions,
-                      Rotations& orientations, Events& annotations)
-        : name(clipName), duration(clipDuration) {
-        translations.Swap(positions);
-        rotations.Swap(orientations);
-        events.Swap(annotations);
-    }
-};
-}
-
-template<> template<>
-// src: PC_PDB_2019 0x141613660
-void BSTArray<AnimBoundDataTemp, BSScrapArrayAllocator>::ConstructItems<
-    const char*, float, Translations&, Rotations&, Events&>(
-        unsigned aiStartIndex, unsigned aiCount, const char* aP0, float aP1,
-        Translations& aP2, Rotations& aP3, Events& aP4)
+// src: PC_PDB_2019 0x141610410
+BoundAnimationData* BoundAnimationData::Create(
+    const BSFixedString& arAnimationFilepathC,
+    float aDurationC,
+    const BSScrapArray<BSTTuple<float, NiPoint3> >& arTranslationDataAC,
+    const BSScrapArray<BSTTuple<float, NiQuaternion> >& arRotationDataAC,
+    const BSScrapArray<BSTTuple<float, BSFixedString> >& arEventAC,
+    bool abShouldBoundAnimationsAddToSingletonC)
 {
-    AnimBoundDataTemp* next = static_cast<AnimBoundDataTemp*>(pBuffer) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) AnimBoundDataTemp(aP0, aP1, aP2, aP3, aP4);
+    uint32_t uiEventCount = arEventAC.size;
+    uint32_t uiAllocSize = uiEventCount * sizeof(Event) + sizeof(BoundAnimationData);
+    void* pMem = MemoryManager::Instance().Allocate(uiAllocSize, 0, false);
+    BoundAnimationData* pResult = 0;
+    if (pMem) {
+        pResult = new (pMem) BoundAnimationData(
+            arAnimationFilepathC,
+            aDurationC,
+            arTranslationDataAC,
+            arRotationDataAC,
+            static_cast<unsigned char>(uiEventCount),
+            abShouldBoundAnimationsAddToSingletonC);
+
+        Event* pDest = reinterpret_cast<Event*>(pResult + 1);
+        BSScrapArray<BSTTuple<float, BSFixedString> >::Range r = arEventAC.GetRange();
+        for (const BSTTuple<float, BSFixedString>* pIt = r.first; pIt != r.last; ++pIt, ++pDest) {
+            new (pDest) Event(pIt->second, pIt->first);
+        }
+    }
+    return pResult;
 }
-}   // namespace ns_BSTArray_ConstructItems_AnimationClipDataSingleton
+}   // namespace ns_BoundAnimationData_Create
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x141613830
-namespace ns_BSResource_EntryDBBase_DirectoryForEachStream_u_int_lambda_725dab73 {
+namespace ns_BSResource_EntryDBBase_DirectoryForEachStream_lambda_725dab73 {
 struct RefCountedEntry
 {
     virtual void DeleteThis(uint32_t flags);
@@ -1392,7 +1734,7 @@ struct QueryRange
     uint32_t end;
 };
 
-QueryRange* BSResource_FileID_ctor_u_int_u_int(QueryRange* range, uint32_t begin, uint32_t end);
+QueryRange* BSResource_FileID_ctor_uint(QueryRange* range, uint32_t begin, uint32_t end);
 
 struct QueryKey
 {
@@ -1408,7 +1750,7 @@ struct QueryKey
 
     explicit QueryKey(uint32_t a_type)
     {
-        BSResource_FileID_ctor_u_int_u_int(&range, 0, 0);
+        BSResource_FileID_ctor_uint(&range, 0, 0);
         type = a_type;
     }
 };
@@ -1429,10 +1771,10 @@ struct Query
 
 
 void BSResource_SDirectory2_Goto(QueryData* data, QueryKey* filter);
-bool BSResource_SDirectory2_Next_BSResourceArchive2(QueryData* data, QueryKey* key, EntryPtr* entry);
-void lambda_725dab73_operator_call(void* target, QueryKey* key, EntryPtr* entry);
+bool BSResource_SDirectory2_Next_BSTSmartPointer(QueryData* data, QueryKey* key, EntryPtr* entry);
+void AnimationClipDataSingleton_lambda_725dab73_operator_call(void* target, QueryKey* key, EntryPtr* entry);
 
-uint32_t BSResource_EntryDBBase_DirectoryForEachStream_u_int_lambda_725dab73(void* self, uint32_t type, void* target)
+uint32_t BSResource_EntryDBBase_DirectoryForEachStream_lambda_725dab73(void* self, uint32_t type, void* target)
 {
     QueryKey key;
     EntryPtr entry;
@@ -1441,16 +1783,222 @@ uint32_t BSResource_EntryDBBase_DirectoryForEachStream_u_int_lambda_725dab73(voi
     QueryKey filter(type);
     BSResource_SDirectory2_Goto(query.data, &filter);
 
-    while (BSResource_SDirectory2_Next_BSResourceArchive2(query.data, &key, &entry) && key.type == type) {
-        lambda_725dab73_operator_call(target, &key, &entry);
+    while (BSResource_SDirectory2_Next_BSTSmartPointer(query.data, &key, &entry) && key.type == type) {
+        AnimationClipDataSingleton_lambda_725dab73_operator_call(target, &key, &entry);
         none = 0;
     }
     return none;
 }
-}   // namespace ns_BSResource_EntryDBBase_DirectoryForEachStream_u_int_lambda_725dab73
+}   // namespace ns_BSResource_EntryDBBase_DirectoryForEachStream_lambda_725dab73
+
+// @f4 0x1416161c0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_SubgraphClipData_ctor {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// Exchanges two values.
+template <class T>
+inline void BSSwap(T& arA, T& arB)
+{
+    T kTemp = arA;
+    arA = arB;
+    arB = kTemp;
+}
+
+extern char BSTScatterTableKernel_deadbeef_BSFixedString_BSTScatterTableHeapAllocator[];   // deadbeef: the shared empty-table sentinel
+
+namespace BSStringPool
+{
+    class Entry;
+}
+
+// src: PC_PDB_2019 (BSFixedString)
+class BSFixedString
+{
+public:
+    BSFixedString(const BSFixedString& arOther);
+    ~BSFixedString();
+
+    BSStringPool::Entry* pData;    // 0x00
+};
+
+// src: PC_PDB_2019 (BSTScatterTable: the kernel's counts, sentinel and entry block)
+class BSTScatterTableKernelData
+{
+public:
+    BSTScatterTableKernelData() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel(BSTScatterTableKernel_deadbeef_BSFixedString_BSTScatterTableHeapAllocator), pEntries(0) {}
+    ~BSTScatterTableKernelData();
+
+    // Exchanges the contents with another table.
+    void Swap(BSTScatterTableKernelData* apOther)
+    {
+        BSSwap(apOther->uiCapacity, uiCapacity);
+        BSSwap(apOther->uiFree, uiFree);
+        BSSwap(apOther->uiGood, uiGood);
+        BSSwap(apOther->pSentinel, pSentinel);
+        BSSwap(apOther->pEntries, pEntries);
+    }
+
+    unsigned int uiPad00;       // 0x00
+    unsigned int uiCapacity;    // 0x04
+    unsigned int uiFree;        // 0x08
+    unsigned int uiGood;        // 0x0c
+    void* pSentinel;            // 0x10
+    unsigned __int64 uiPad18;   // 0x18: the allocator
+    void* pEntries;             // 0x20
+};
+
+// The 8 bytes before a hash map's scatter table (BSTHashMapBase<BSTHashMapTraits<K, V, Table> >).
+// src: PC_PDB_2019 (BSTHashMap<BSFixedString, BSFixedString, BSTDefaultScatterTable>, 48 bytes)
+class BSTHashMapBase
+{
+public:
+    unsigned __int64 uiPad00;   // 0x00
+};
+
+template <class K, class V, template <class, class> class Table>
+class BSTHashMap : public BSTHashMapBase, public BSTScatterTableKernelData
+{
+};
+
+template <class K, class V> struct BSTDefaultScatterTable;
+
+template <class T, class RefCount> class BSTSmartPointer;
+class BoundAnimationData;
+struct BSTSmartPointerIntrusiveRefCount;
+
+// src: modding community (BSTArray over the shared allocator and base)
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    // Exchanges the contents with another array.
+    void Swap(BSTArray& arOther)
+    {
+        BSSwap(arOther.size, size);
+        BSSwap(arOther.capacity, this->capacity);
+        BSSwap(arOther.data, this->data);
+    }
+};
+
+// src: PC_PDB_2019 (SubgraphClipData, 88 bytes)
+class SubgraphClipData
+{
+public:
+    SubgraphClipData(const BSFixedString& arRootBehaviorC, BSTHashMap<BSFixedString, BSFixedString, BSTDefaultScatterTable>& rmAnimationToAnimationFilepath,
+        BSTArray<BSTSmartPointer<BoundAnimationData, BSTSmartPointerIntrusiveRefCount> >& aspBoundAnimHolder, bool abShouldBePermanent,
+        bool abBindingsAddedToSingletonC);
+
+    BSFixedString RootBehaviorName;                                                                         // 0x00
+    BSTHashMap<BSFixedString, BSFixedString, BSTDefaultScatterTable> mAnimationToAnimationFilepath;         // 0x08
+    BSTArray<BSTSmartPointer<BoundAnimationData, BSTSmartPointerIntrusiveRefCount> > spBoundAnimHolderA;    // 0x38
+    bool bPermanent;                                                                                        // 0x50
+    bool bBindingsAddedToSingleton;                                                                         // 0x51
+};
+
+// Names the root behavior and takes over the animation file map and the bound animations.
+// src: PC_PDB_2019 0x1416161c0
+SubgraphClipData::SubgraphClipData(const BSFixedString& arRootBehaviorC,
+    BSTHashMap<BSFixedString, BSFixedString, BSTDefaultScatterTable>& rmAnimationToAnimationFilepath,
+    BSTArray<BSTSmartPointer<BoundAnimationData, BSTSmartPointerIntrusiveRefCount> >& aspBoundAnimHolder, bool abShouldBePermanent,
+    bool abBindingsAddedToSingletonC)
+    : RootBehaviorName(arRootBehaviorC), bPermanent(abShouldBePermanent), bBindingsAddedToSingleton(abBindingsAddedToSingletonC)
+{
+    mAnimationToAnimationFilepath.Swap(&rmAnimationToAnimationFilepath);
+    spBoundAnimHolderA.Swap(aspBoundAnimHolder);
+}
+}   // namespace ns_SubgraphClipData_ctor
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x141616cf0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_AnimBoundDataTemp_dtor {
+// src: PC_PDB_2019 0x141616cf0
+#define BSTARRAY_SPECIAL_MEMBERS
+
+namespace BSStringPool {
+	class Entry;
+}
+
+// The engine's interned string handle (the kit header does not declare its destructor yet).  src: PC_PDB_2019 (layout)
+class BSFixedString
+{
+public:
+	~BSFixedString();
+
+	BSStringPool::Entry* pData;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+	~BSTArray()
+	{
+		T* pData = static_cast<T*>(Allocator::QBuffer());
+		if (pData)
+		{
+			DestructItems(pData, size);
+			Allocator::Deallocate();
+			size = 0;
+		}
+	}
+
+private:
+	static void DestructItems(T* apData, unsigned int auiCount)
+	{
+		for (unsigned int i = 0; i < auiCount; ++i)
+			apData[i].~T();
+	}
+};
+
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+{
+};
+
+namespace
+{
+	// Element types: only the size and the string at +8 of the third are known.
+	struct AnimBoundEntryA
+	{
+		uint64_t uiUnknown00;   // meaning unknown
+	};
+
+	struct AnimBoundEntryB
+	{
+		uint64_t uiUnknown00;   // meaning unknown
+	};
+
+	struct AnimBoundEntryC
+	{
+		uint64_t uiUnknown00;   // meaning unknown
+		BSFixedString strName;  // guess: name from type
+	};
+
+	struct AnimBoundDataTemp
+	{
+		~AnimBoundDataTemp();
+
+		BSFixedString strName;                       // 00
+		uint64_t uiUnknown08;                        // 08 meaning unknown
+		BSScrapArray<AnimBoundEntryA> kArrayA;       // 10
+		BSScrapArray<AnimBoundEntryB> kArrayB;       // 30
+		BSScrapArray<AnimBoundEntryC> kArrayC;       // 50
+	};
+
+	// src: PC_PDB_2019 0x141616cf0
+	AnimBoundDataTemp::~AnimBoundDataTemp()
+	{
+	}
+}
+
+void AnimBoundDataTemp_dtor_ref(AnimBoundDataTemp* p) { p->~AnimBoundDataTemp(); }
+}   // namespace ns_AnimBoundDataTemp_dtor
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1416182e0
-namespace ns_BSTScatterTableKernel_ConstructEntry_AnimationClipDataSingleton_2 {
+namespace ns_BSTScatterTableKernel_ConstructEntry_LoadedGraphData {
 // Placement-constructs a named entry: a BSFixedString name, a copied 8-byte value and an owner pointer.
 
 class BSFixedString
@@ -1475,8 +2023,8 @@ struct NamedEntry
     void* owner;
 };
 
-void BSTScatterTableKernel_ConstructEntry_AnimationClipDataSingleton_2(void* a_memory, void* a_owner, const BSFixedString& a_name, const uint64_t& a_value)
+void BSTScatterTableKernel_ConstructEntry_LoadedGraphData(void* a_memory, void* a_owner, const BSFixedString& a_name, const uint64_t& a_value)
 {
     new (a_memory) NamedEntry(a_owner, a_name, a_value);
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_AnimationClipDataSingleton_2
+}   // namespace ns_BSTScatterTableKernel_ConstructEntry_LoadedGraphData

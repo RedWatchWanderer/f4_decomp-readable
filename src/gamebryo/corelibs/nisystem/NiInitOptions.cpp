@@ -6,7 +6,7 @@
 #include <string.h>
 
 // @f4 0x141b3f8c0
-namespace ns_NiInitOptions_ctor_void {
+namespace ns_NiInitOptions_ctor {
 // src: PC_PDB_2019 0x141b3f8c0
 struct NiAllocator {
     virtual ~NiAllocator();
@@ -48,7 +48,7 @@ NiInitOptions::NiInitOptions()
     m_pkAllocator = new (pMem) NiStandardAllocator();
     m_bAllocatedInternally = true;
 }
-}   // namespace ns_NiInitOptions_ctor_void
+}   // namespace ns_NiInitOptions_ctor
 
 // @f4 0x141b3f930
 namespace ns_NiInitOptions_ctor_NiAllocator {

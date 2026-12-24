@@ -42,7 +42,7 @@ namespace bnet
     QueryString BuildUrl(const char* apAccount);
 
     class BaseHttpRequest;
-    class HttpRequestResendVerification_bnet_HttpRequest_ctor;
+    class HttpRequestResendVerification_bnet_HttpRequest_ctor_bnet_std;
     void bnet_BaseHttpRequest_AddBNETorBEAMKey(BaseHttpRequest* apThis);
 
     class __declspec(novtable) BaseHttpRequest
@@ -52,14 +52,14 @@ namespace bnet
     };
 
     // HttpRequest<Callback<...>> (its own name is not in the symbol map)
-    class __declspec(novtable) HttpRequestResendVerification_bnet_HttpRequest_ctor : public BaseHttpRequest
+    class __declspec(novtable) HttpRequestResendVerification_bnet_HttpRequest_ctor_bnet_std : public BaseHttpRequest
     {
     public:
-        HttpRequestResendVerification_bnet_HttpRequest_ctor(int aeKind, const Session* apSession, const char* apUrl, int aiFlags,
+        HttpRequestResendVerification_bnet_HttpRequest_ctor_bnet_std(int aeKind, const Session* apSession, const char* apUrl, int aiFlags,
             const ResendVerificationCallback& akCallback, bool abFlag);
     };
 
-    class ResendVerificationRequest : public HttpRequestResendVerification_bnet_HttpRequest_ctor
+    class ResendVerificationRequest : public HttpRequestResendVerification_bnet_HttpRequest_ctor_bnet_std
     {
     public:
         ResendVerificationRequest(const Session* apSession, const char* apAccount,
@@ -69,7 +69,7 @@ namespace bnet
 
     ResendVerificationRequest::ResendVerificationRequest(const Session* apSession, const char* apAccount,
         const ResendVerificationCallback& akCallback) :
-        HttpRequestResendVerification_bnet_HttpRequest_ctor(1, apSession, BuildUrl(apAccount).c_str(), 0, akCallback, false)
+        HttpRequestResendVerification_bnet_HttpRequest_ctor_bnet_std(1, apSession, BuildUrl(apAccount).c_str(), 0, akCallback, false)
     {
         bnet_BaseHttpRequest_AddBNETorBEAMKey(this);
     }

@@ -127,7 +127,7 @@ void hkbBehaviorGraph::setRootGenerator(hkbGenerator* rootGenerator)
 // @f4 0x14173ca50
 namespace ns_hkbBehaviorGraph_handleEvents {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 struct hkMonitorStream {
     struct TimerCommand {
         const char *name;
@@ -212,7 +212,7 @@ void hkbBehaviorGraph::handleEvents(const hkbContext &context, hkbEventQueue &ev
     const hkbEvent e = eventQueue.dequeue();
     handleEventInternal(context, e);
   }
-  hkMonitorStream::getInstance().timer(string_92);
+  hkMonitorStream::getInstance().timer(str_Et);
 }
 }   // namespace ns_hkbBehaviorGraph_handleEvents
 
@@ -1123,13 +1123,13 @@ struct Owner
     void* unk118;
 };
 
-void* hkMapBase_getWithDefault_u_int64_u_int64(void* target, void* arg, int flags);
+void* hkMapBase_getWithDefault_uint64(void* target, void* arg, int flags);
 
 void* hkbBehaviorGraph_getNodeClone(Owner* owner, void* arg)
 {
     void* target = owner->unk118;
     if (target != 0)
-        return hkMapBase_getWithDefault_u_int64_u_int64(target, arg, 0);
+        return hkMapBase_getWithDefault_uint64(target, arg, 0);
     return arg;
 }
 }   // namespace ns_hkbBehaviorGraph_getNodeClone
@@ -1605,7 +1605,7 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbNodeInfo_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x141747180
-namespace ns_hkArray_clearAndDeallocate_hkbBehaviorGraph {
+namespace ns_hkArray_clearAndDeallocate_GlobalTransitionData {
 // src: PC_PDB_2019 0x140060630 (twin 0x141747180)
 
 struct hkMemoryAllocator {
@@ -1640,7 +1640,7 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hkbBehaviorGraph
+}   // namespace ns_hkArray_clearAndDeallocate_GlobalTransitionData
 
 // @f4 0x1417471e0
 namespace ns_hkArray_hkbGenerateNodesJob_hkContainerHeapAllocator_clearAndDeallocate {
@@ -1857,7 +1857,7 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_void_hkContainerHeapAllocator_clearAndDeallocate_hkbBehaviorGraph
 
 // @f4 0x1417473c0
-namespace ns_hkArray_clearAndDeallocate_hkbBehaviorGraph_2 {
+namespace ns_hkArray_clearAndDeallocate_hkbUtils_NodeBehaviorPair_hkContainerTempAllocator {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417473c0)
 
 struct hkMemoryAllocator {
@@ -1892,7 +1892,7 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hkbBehaviorGraph_2
+}   // namespace ns_hkArray_clearAndDeallocate_hkbUtils_NodeBehaviorPair_hkContainerTempAllocator
 
 // @f4 0x141747420
 namespace ns_hkArray_hkRefVariant_hkContainerHeapAllocator_clearAndDeallocate {
@@ -2249,11 +2249,11 @@ struct Object2
     unsigned char m0; // +0x0
 };
 
-int hkMapBase_findKey_u_int64(void*, void*, void*);
+int hkMapBase_findKey_uint64(void*, void*, void*);
 
 void* hkPointerMap_hkbGenerator_int_hkContainerHeapAllocator_hasKey(Object* apArg1, Object2* apArg2, void* apArg3)
 {
-    apArg2->m0 = (hkMapBase_findKey_u_int64(apArg1, apArg3, apArg3) <= apArg1->mc);
+    apArg2->m0 = (hkMapBase_findKey_uint64(apArg1, apArg3, apArg3) <= apArg1->mc);
     return apArg2;
 }
 }   // namespace ns_hkPointerMap_hkbGenerator_int_hkContainerHeapAllocator_hasKey
@@ -2472,7 +2472,7 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkbNodeInfo_hkContainerHeapAllocator_pushBack
 
 // @f4 0x141747f70
-namespace ns_hkArray_pushBack_hkbBehaviorGraph_GlobalTransitionData {
+namespace ns_hkArray_pushBack_GlobalTransitionData {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
 // stand-ins until include/ has them.
@@ -2533,7 +2533,7 @@ void hkArray<T>::pushBack(const T& t)
 }
 
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
-}   // namespace ns_hkArray_pushBack_hkbBehaviorGraph_GlobalTransitionData
+}   // namespace ns_hkArray_pushBack_GlobalTransitionData
 
 // @f4 0x141747fd0
 namespace ns_hkArray_hkbGeneratorOutput_hkContainerHeapAllocator_pushBack {

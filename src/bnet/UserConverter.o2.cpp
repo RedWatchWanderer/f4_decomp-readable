@@ -41,11 +41,11 @@ struct ConvertContext
 };
 
 int bnet_ElementNode_GetString(const JsonObject* json, const char* key, JsonValue* value);   // finds a member
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(const JsonValue* value, void* id);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(const JsonValue* value, void* username);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_96_1_1_bnet_impl_StdAllocator_char(const JsonValue* value, void* emailAddress);
-void bnet_ConversionUtil_ConvertBoolT_operator_call_char_bool_bool(const ConvertContext* context, const char* key, bool* value, bool required);
-void bnet_impl_detail_FixedString_format_8(ErrorString* error, const char* format, ...);
+void bnet_JsonSubString_CopyTo_40_1(const JsonValue* value, void* id);
+void bnet_JsonSubString_CopyTo_64_1(const JsonValue* value, void* username);
+void bnet_JsonSubString_CopyTo_96_1(const JsonValue* value, void* emailAddress);
+void bnet_ConversionUtil_ConvertBoolT_operator_call(const ConvertContext* context, const char* key, bool* value, bool required);
+void bnet_impl_detail_FixedString_format_512_0(ErrorString* error, const char* format, ...);
 
 // src: string in the executable ("ConvertAccountInfoResult", the function name its error messages carry)
 // Converts the JSON answer of an account-info request into AccountInfo; a missing required field sets the error.
@@ -57,10 +57,10 @@ void ConvertAccountInfoResult(const JsonObject* json, AccountInfo* info, ResultC
     {
         JsonValue value;
         if (bnet_ElementNode_GetString(json, "id", &value) == 0)
-            bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(&value, info->id);
+            bnet_JsonSubString_CopyTo_40_1(&value, info->id);
         else
         {
-            bnet_impl_detail_FixedString_format_8(error, "%s: \"%s\" not found in JSON", function, "id");
+            bnet_impl_detail_FixedString_format_512_0(error, "%s: \"%s\" not found in JSON", function, "id");
             *result = RESULT_JSON_FIELD_MISSING;
             return;
         }
@@ -68,10 +68,10 @@ void ConvertAccountInfoResult(const JsonObject* json, AccountInfo* info, ResultC
     {
         JsonValue value;
         if (bnet_ElementNode_GetString(json, "username", &value) == 0)
-            bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(&value, info->username);
+            bnet_JsonSubString_CopyTo_64_1(&value, info->username);
         else
         {
-            bnet_impl_detail_FixedString_format_8(error, "%s: \"%s\" not found in JSON", function, "username");
+            bnet_impl_detail_FixedString_format_512_0(error, "%s: \"%s\" not found in JSON", function, "username");
             *result = RESULT_JSON_FIELD_MISSING;
             return;
         }
@@ -79,14 +79,14 @@ void ConvertAccountInfoResult(const JsonObject* json, AccountInfo* info, ResultC
     {
         JsonValue value;
         if (bnet_ElementNode_GetString(json, "email_address", &value) == 0)
-            bnet_JsonSubString_CopyTo_bnet_impl_FixedString_96_1_1_bnet_impl_StdAllocator_char(&value, info->emailAddress);
+            bnet_JsonSubString_CopyTo_96_1(&value, info->emailAddress);
         else
         {
-            bnet_impl_detail_FixedString_format_8(error, "%s: \"%s\" not found in JSON", function, "email_address");
+            bnet_impl_detail_FixedString_format_512_0(error, "%s: \"%s\" not found in JSON", function, "email_address");
             *result = RESULT_JSON_FIELD_MISSING;
             return;
         }
     }
-    bnet_ConversionUtil_ConvertBoolT_operator_call_char_bool_bool(&context, "verified", &info->verified, false);
+    bnet_ConversionUtil_ConvertBoolT_operator_call(&context, "verified", &info->verified, false);
 }
 }   // namespace ns_bnet_UserConverter_ConvertAccountInfoResult

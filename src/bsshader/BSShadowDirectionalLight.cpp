@@ -263,42 +263,42 @@ void BSShadowDirectionalLight_ResetShadowMapScale(Object* object)
 }   // namespace ns_BSShadowDirectionalLight_ResetShadowMapScale
 
 // @f4 0x1428cd090
-namespace ns_lambda_4c3908ae_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BSShadowDirectionalLight_lambda_4c3908ae_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_4c3908ae_operator_call(unsigned int* apValue, void** appObject)
+bool BSShadowDirectionalLight_lambda_4c3908ae_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_4c3908ae_operator_call
+}   // namespace ns_BSShadowDirectionalLight_lambda_4c3908ae_operator_call
 
 // @f4 0x1428cd120
-namespace ns_lambda_1a5743d2_operator_call {
+namespace ns_BSShadowDirectionalLight_lambda_1a5743d2_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_1a5743d2_operator_call(void*, void** handle)
+bool BSShadowDirectionalLight_lambda_1a5743d2_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_1a5743d2_operator_call
+}   // namespace ns_BSShadowDirectionalLight_lambda_1a5743d2_operator_call
 
 // @f4 0x1428cd140
-namespace ns_lambda_1a5743d2_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSShadowDirectionalLight_lambda_1a5743d2_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_1a5743d2_helper_func_cdecl(void* apArg)
+bool BSShadowDirectionalLight_lambda_1a5743d2_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_1a5743d2_helper_func_cdecl
+}   // namespace ns_BSShadowDirectionalLight_lambda_1a5743d2_helper_func_cdecl
 
 // @f4 0x1428cd190
 namespace ns_BSShadowDirectionalLight_operator_delete {
@@ -627,18 +627,18 @@ public:
 };
 
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
-extern void* fShadowDistance_2;
+extern void* fShadowDistance;
 extern unsigned char SettingT_INIPrefSettingCollection_vftable[];
 void SettingT_INIPrefSettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "fShadowDistance:Display" (the key of the setting at fShadowDistance_2)
+// src: STRING "fShadowDistance:Display" (the key of the setting at fShadowDistance)
 void DestroyINIPrefSetting_fShadowDistance_Display()
 {
-	fShadowDistance_2 = SettingT_INIPrefSettingCollection_vftable;
+	fShadowDistance = SettingT_INIPrefSettingCollection_vftable;
 	SettingT_INIPrefSettingCollection_InitCollection();
-	SettingT_INIPrefSettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fShadowDistance_2));
-	Setting_dtor(&fShadowDistance_2);
+	SettingT_INIPrefSettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fShadowDistance));
+	Setting_dtor(&fShadowDistance);
 }
 }   // namespace ns_atexit_fShadowDistance
 
@@ -656,17 +656,17 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* fSunUpdateThreshold_2;
+extern void* fSunUpdateThreshold;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "fSunUpdateThreshold:Display" (the key of the setting at fSunUpdateThreshold_2)
+// src: STRING "fSunUpdateThreshold:Display" (the key of the setting at fSunUpdateThreshold)
 void DestroyINISetting_fSunUpdateThreshold_Display()
 {
-	fSunUpdateThreshold_2 = SettingT_INISettingCollection_vftable;
+	fSunUpdateThreshold = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fSunUpdateThreshold_2));
-	Setting_dtor(&fSunUpdateThreshold_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fSunUpdateThreshold));
+	Setting_dtor(&fSunUpdateThreshold);
 }
 }   // namespace ns_atexit_fSunUpdateThreshold

@@ -1,11 +1,402 @@
 // Functions of Havok/behavior/behavior/generator/blender/layer/hkbLayerGenerator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 #include <cstdint>
 #include <stdint.h>
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
 #include <windows.h>
+
+// @f4 0x141eea350
+namespace ns_hkbLayerGenerator_collectBindables {
+struct Visitor {
+    virtual void unk00(void* arg);
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual void unk20(void* arg);
+};
+
+struct Visitable {
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual void unk20(void* arg);
+};
+
+struct Container {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    uint64_t unk78;
+    uint64_t unk80;
+    Visitable** items;
+    int count;
+};
+
+void hkbLayerGenerator_collectBindables(Container* container, Visitor* visitor)
+{
+    visitor->unk00(container);
+
+    int count = container->count;
+    for (int i = 0; i < count; ++i) {
+        Visitable* item = container->items[i];
+        item->unk20(visitor);
+    }
+}
+}   // namespace ns_hkbLayerGenerator_collectBindables
+
+// @f4 0x141eeaa40
+namespace ns_hkbLayerGenerator_getMaxNumChildren {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x90];
+    int m90; // +0x90
+    uint8_t pad94[0x8];
+    int m9c; // +0x9c
+};
+
+
+int hkbLayerGenerator_getMaxNumChildren(Object* apArg1, unsigned char apArg2)
+{
+    if ((apArg2 & 1) != 0)
+    {
+        return apArg1->m9c;
+    }
+    return apArg1->m90;
+}
+}   // namespace ns_hkbLayerGenerator_getMaxNumChildren
+
+// @f4 0x141eeaa60
+namespace ns_hkbLayerGenerator_getChildren {
+class hkbNode;
+struct hkbNodeChildInfo {
+  hkbNode *m_node;
+  hkbNode *m_nodeClone;
+  hkBool m_ignoreEvents, m_reset, m_syncToParent, m_stopped;
+  hkbNodeChildInfo()
+      : m_node(0), m_nodeClone(0), m_ignoreEvents(false), m_reset(false), m_syncToParent(false),
+        m_stopped(false) {}
+};
+class hkbNode : public hkReferencedObject {
+public:
+  struct ChildrenInfo {
+    hkArray<hkbNodeChildInfo> &m_childInfos;
+  };
+};
+class hkbGenerator : public hkbNode {
+  char m_generatorState[120];
+};
+class hkbLayer {
+public:
+  char m_layerPad[0x30];
+  hkbGenerator *m_generator;
+};
+struct LayerInternalState {
+  float m_weight;
+  float m_timeElapsed;
+  float m_onFraction;
+  char m_fadingState;
+  hkBool m_useMotion;
+  hkBool m_syncNextFrame;
+  hkBool m_isActive;
+};
+class hkbLayerGenerator : public hkbGenerator {
+public:
+  hkArray<hkbLayer *> m_layers;
+  short m_indexOfSyncMasterChild;
+  char m_flags;
+  int m_numActiveLayers;
+  hkArray<LayerInternalState> m_layerInternalStates;
+  virtual void getChildren(int flags, ChildrenInfo &childrenInfo);
+};
+
+// src: PC_PDB_2019 0x141eeaa60
+void hkbLayerGenerator::getChildren(int flags, ChildrenInfo &childrenInfo) {
+  unsigned int activeOnly = flags & 1;
+  if (activeOnly && m_layerInternalStates.getSize() != m_layers.getSize())
+    return;
+  int count = 0;
+  long long i = 0;
+  const long long n = m_layers.getSize();
+  for (; i < n; ++i) {
+    if (activeOnly && !m_layerInternalStates.begin()[i].m_isActive)
+      continue;
+    childrenInfo.m_childInfos.setSize(count + 1);
+    childrenInfo.m_childInfos[count++].m_node = m_layers.begin()[i]->m_generator;
+  }
+}
+}   // namespace ns_hkbLayerGenerator_getChildren
+
+// @f4 0x141eeae70
+namespace ns_hkbLayerGenerator_cloneNode {
+typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
+extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
+extern void hkbLayerGenerator_ctor(uint64_t, uint64_t);
+
+void hkbLayerGenerator_cloneNode(uint64_t argument1)
+{
+  int64_t value1;
+
+  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0xb8));
+  if (value1 == 0) {
+    return;
+  }
+  hkbLayerGenerator_ctor((uint64_t)(value1), (uint64_t)(argument1));
+  return;
+}
+}   // namespace ns_hkbLayerGenerator_cloneNode
+
+// @f4 0x141eeaec0
+namespace ns_hkbLayerGenerator_getActiveEvents {
+class Object;
+
+extern Object hkContainerHeapAllocator_s_alloc;
+
+void hkMapBase_insert_uint64(void* stream, const char* name, uint64_t value, int flag);
+
+struct LocalObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    int32_t field50;
+    int32_t field54;
+};
+
+struct Container {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    uint64_t unk78;
+    uint64_t unk80;
+    LocalObject** entries;
+    int32_t count;
+};
+
+void hkbLayerGenerator_getActiveEvents(Container* container, void* stream)
+{
+    int count = container->count;
+    for (int i = 0; i < count; ++i) {
+        LocalObject* entry = container->entries[i];
+        if (entry->field50 >= 0)
+            hkMapBase_insert_uint64(stream, reinterpret_cast<char*>(&hkContainerHeapAllocator_s_alloc), entry->field50, 1);
+        if (entry->field54 >= 0)
+            hkMapBase_insert_uint64(stream, reinterpret_cast<char*>(&hkContainerHeapAllocator_s_alloc), entry->field54, 1);
+    }
+}
+}   // namespace ns_hkbLayerGenerator_getActiveEvents
+
+// @f4 0x141eeaf70
+namespace ns_hkbLayerGenerator_generate {
+class hkaSkeleton;
+class hkQsTransformf;
+class hkbGeneratorOutput;
+struct hkbPoseData {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint32_t unk10;
+    int16_t m_poseOffset;   // 14
+    const hkQsTransformf* getPose() const { return reinterpret_cast<const hkQsTransformf*>(reinterpret_cast<const char*>(this) + m_poseOffset); }
+};
+struct hkbPoseHolder { const hkbPoseData* m_data; };
+struct hkbCharacterSetup {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    const hkaSkeleton* m_animationSkeleton;   // 20
+};
+class hkbCharacter {
+public:
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    const hkbPoseHolder* m_poseHolder;   // 30
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    const hkbCharacterSetup* m_setup;    // 78
+};
+class hkbContext { public: hkbCharacter* m_character; };
+class hkbGenerator {
+public:
+    virtual ~hkbGenerator();
+    virtual void generate(const hkbContext& context, const hkbGeneratorOutput** activeChildrenOutput, hkbGeneratorOutput& output, float timeOffset) const;
+};
+class hkbLayerGenerator : public hkbGenerator {
+public:
+    virtual void generate(const hkbContext& context, const hkbGeneratorOutput** activeChildrenOutput, hkbGeneratorOutput& output, float timeOffset) const;
+};
+class hkbLayerGeneratorUtils {
+public:
+    static void generateInternal(const hkbLayerGenerator& gen, const hkaSkeleton& skeleton, const hkQsTransformf& referencePose, const hkbGeneratorOutput** activeChildrenOutput, hkbGeneratorOutput& output);
+};
+
+// src: PC_PDB_2019 0x141eeaf70
+void hkbLayerGenerator::generate(const hkbContext& context, const hkbGeneratorOutput** activeChildrenOutput, hkbGeneratorOutput& output, float) const {
+    const hkbCharacter* character = context.m_character;
+    hkbLayerGeneratorUtils::generateInternal(*this, *character->m_setup->m_animationSkeleton, *character->m_poseHolder->m_data->getPose(), activeChildrenOutput, output);
+}
+}   // namespace ns_hkbLayerGenerator_generate
+
+// @f4 0x141eeafa0
+namespace ns_hkbLayerGenerator_canRecycleOutput {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x9c];
+    int m9c; // +0x9c
+};
+
+
+bool hkbLayerGenerator_canRecycleOutput(Object* apArg1)
+{
+    return (apArg1->m9c == 1);
+}
+}   // namespace ns_hkbLayerGenerator_canRecycleOutput
+
+// @f4 0x141eeba70
+namespace ns_hkbLayerGenerator_setLocalTime {
+struct Object;
+
+struct Object
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+};
+
+
+void hkbLayerGenerator_setLocalTime(Object* apArg1)
+{
+    apArg1->vf25();
+}
+}   // namespace ns_hkbLayerGenerator_setLocalTime
+
+// @f4 0x141eeba80
+namespace ns_hkbLayerGenerator_startEcho {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0xb0];
+    unsigned char mb0; // +0xb0
+};
+
+
+void hkbLayerGenerator_startEcho(Object* apArg1)
+{
+    apArg1->mb0 = 1;
+}
+}   // namespace ns_hkbLayerGenerator_startEcho
+
+// @f4 0x141eebff0
+namespace ns_hkArray_hkbLayer_hkContainerHeapAllocator_dtor {
+// src: PC_PDB_2019 0x140060630 (twin 0x141eebff0)
+
+struct hkMemoryAllocator {
+    virtual void V0() = 0;
+    virtual void* bufAlloc(int numBytes) = 0;
+    virtual void V2() = 0;
+    virtual void V3() = 0;
+    virtual void bufFree(void* p, int numBytes) = 0;
+};
+
+extern "C" void* hkContainerHeapAllocator_s_alloc;
+
+struct Elem {
+    uint64_t f;
+};
+
+template <typename T>
+struct hkArray {
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+
+    void clearAndDeallocate() {
+        m_size = 0;
+        if ((m_capacityAndFlags & 0x80000000) == 0) {
+            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
+                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+        }
+        m_data = nullptr;
+        m_capacityAndFlags = 0x80000000;
+    }
+};
+
+template struct hkArray<Elem>;
+}   // namespace ns_hkArray_hkbLayer_hkContainerHeapAllocator_dtor
 
 // @f4 0x141eec060
 namespace ns_hkbLayer_operator_new {
@@ -228,24 +619,24 @@ template void hkArrayBase<hkbLayer*>::_pushBack(hkMemoryAllocator& alloc, hkbLay
 
 // @f4 0x141eec240
 namespace ns_hkArrayBase_hkbLayer_reserve {
-struct HashSlot_141ee0a60;
-struct HashTable_141ee0a60;
+struct HashSlot;
+struct HashTable;
 
-struct HashSlot_141eec240
+struct LocalHashSlot
 {
     uint32_t value;
 };
 
-struct HashTable_141eec240
+struct LocalHashTable
 {
     int unk00;
     int unk04;
     int unk08;
     uint32_t count;
 };
-void hkArrayUtil_reserve(HashSlot_141ee0a60*,void*,HashTable_141ee0a60*,int,int);
+void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-HashSlot_141eec240* hkArrayBase_hkbLayer_reserve(HashTable_141eec240* table, HashSlot_141eec240* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkbLayer_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
 {
     const int count = table->count & 0x3FFFFFFF;
     if (count < capacity)
@@ -253,7 +644,7 @@ HashSlot_141eec240* hkArrayBase_hkbLayer_reserve(HashTable_141eec240* table, Has
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot_141ee0a60*)slot, key, (HashTable_141ee0a60*)table, capacity, 8);
+        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
     }
     else
     {
@@ -318,28 +709,28 @@ hkResult hkArrayStub::hkArrayBase_hkbLayer_reserveExactly(hkMemoryAllocator &all
 
 // @f4 0x141eec330
 namespace ns_hkArrayBase_hkbLayerGenerator_LayerInternalState_reserveExactly {
-struct HashSlot_141ee0a60;
-struct HashTable_141ee0a60;
+struct HashSlot;
+struct HashTable;
 
-struct HashSlot_141eec330
+struct LocalHashSlot
 {
     uint32_t value;
 };
 
-struct HashTable_141eec330
+struct LocalHashTable
 {
     int unk00;
     int unk04;
     int unk08;
     uint32_t count;
 };
-void hkArrayUtil_reserve(HashSlot_141ee0a60*,void*,HashTable_141ee0a60*,int,int);
+void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-HashSlot_141eec330* hkArrayBase_hkbLayerGenerator_LayerInternalState_reserveExactly(HashTable_141eec330* table, HashSlot_141eec330* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkbLayerGenerator_LayerInternalState_reserveExactly(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
 {
     const int count = table->count & 0x3FFFFFFF;
     if (count < capacity)
-        hkArrayUtil_reserve((HashSlot_141ee0a60*)slot, key, (HashTable_141ee0a60*)table, capacity, 0x10);
+        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 0x10);
     else
         slot->value = 0;
     return slot;
@@ -875,7 +1266,7 @@ struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
 extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct Alloc_141eec6b0 {
+struct LocalAlloc {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
 struct Elem {
@@ -896,12 +1287,12 @@ public:
 
 // src: PC_PDB_2019 0x141eec6b0
 template <>
-void hkArray<Elem, Alloc_141eec6b0>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int n) {
     int cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = 2 * cap;
         int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(Alloc_141eec6b0::get(), this, newCap, static_cast<int>(sizeof(Elem)));
+        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     m_size = n;
 }

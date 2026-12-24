@@ -144,8 +144,8 @@ class BSTriShape;
 class bhkNPCollisionObject;
 class NiAVObject;
 class NiObjectNET;
-extern "C" void NiObjectNET_SetName_NiObjectNET_2(NiObjectNET*, const BSFixedString&);
-extern "C" void NiObjectNET_SetName_NiObjectNET(NiObjectNET*, const BSFixedString&);
+extern "C" void NiObjectNET_SetName_2(NiObjectNET*, const BSFixedString&);
+extern "C" void NiObjectNET_SetName(NiObjectNET*, const BSFixedString&);
 
 class NiObject : public NiRefObject {
 public:
@@ -210,8 +210,8 @@ public:
     BSFixedString name;
     void* extraData;
     BSSimpleList<void*> controllers;
-    void SetName(BSFixedString&& newName) { NiObjectNET_SetName_NiObjectNET_2(this, newName); }
-    void SetName(const BSFixedString& newName) { NiObjectNET_SetName_NiObjectNET(this, newName); }
+    void SetName(BSFixedString&& newName) { NiObjectNET_SetName_2(this, newName); }
+    void SetName(const BSFixedString& newName) { NiObjectNET_SetName(this, newName); }
 };
 struct NiUpdateData {
     float time;
@@ -409,14 +409,14 @@ typedef BSTObjectArena<bhkNPCollisionObject*, BSTObjectArenaScrapAlloc, 64> Coll
 extern "C" void BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_64_dtor(CollisionArena*);
 template<> inline BSTObjectArena<bhkNPCollisionObject*, BSTObjectArenaScrapAlloc, 64>::~BSTObjectArena() { BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_64_dtor(this); }
 struct CollisionVisitor { bool& combine; CollisionArena& objects; void* context; };
-extern "C" VisitControl lambda_afb79482_operator_call(const CollisionVisitor&, bhkNPCollisionObject*);
+extern "C" VisitControl TESObjectCELL_lambda_afb79482_operator_call(const CollisionVisitor&, bhkNPCollisionObject*);
 extern "C" VisitControl BSVisit_TraverseScenegraphNPCollision_lambda_afb79482(NiAVObject*, const CollisionVisitor&);
 // Q14: first level of BSVisit::TraverseScenegraphNPCollision<lambda>, inlined in the game; deeper levels call its copy.
 static inline VisitControl VisitCollision(NiAVObject* source, const CollisionVisitor& visit) {
     VisitControl result = VisitContinue;
     if (source) {
         NiCollisionObject* object = source->collision;
-        if (object && object->AsNPCollisionObject()) result = lambda_afb79482_operator_call(visit, static_cast<bhkNPCollisionObject*>(object));
+        if (object && object->AsNPCollisionObject()) result = TESObjectCELL_lambda_afb79482_operator_call(visit, static_cast<bhkNPCollisionObject*>(object));
         if (result != VisitSkipChildren) {
             if (NiNode* node = source->AsNode()) {
                 const unsigned count = node->children.freeIndex;
@@ -452,9 +452,9 @@ struct BSTScatterTableTraits {
 typedef BSTScatterTableEntry<bhkPhysicsSystem*, bhkPhysicsSystem*, BSTScatterTableDefaultKVStorage> SystemEntry;
 typedef BSTScatterTableTraits<bhkPhysicsSystem*, bhkPhysicsSystem*, BSTScatterTableDefaultKVStorage,
     BSTScatterTableDefaultHashPolicy<bhkPhysicsSystem*>, BSTScatterTableScrapAllocator<SystemEntry>, 8> SystemTraits;
-extern unsigned BSTScatterTableKernel_deadbeef_91;
+extern unsigned BSTScatterTableKernel_deadbeef_bhkPhysicsSystem_BSTScatterTableScrapAllocator;
 namespace BSCRC32 { void GenerateCRC(unsigned&, uintptr_t, unsigned); }
-extern "C" void BSTScatterTableKernel_NoOpFunctor_bhkPhysicsSystem_bhkPhysicsSystem(bhkPhysicsSystem* const&, bhkPhysicsSystem* const&);
+extern "C" void BSTScatterTableKernel_NoOpFunctor_bhkPhysicsSystem_BSTScatterTableScrapAllocator(bhkPhysicsSystem* const&, bhkPhysicsSystem* const&);
 template<class Traits>
 class BSTScatterTableKernel {
 public:
@@ -463,7 +463,7 @@ public:
     typedef typename Traits::ValueType Value;
     struct NoOpPreviousValueFunctor { void operator()(const Value&) const {} };
     template<class Previous> bool SetAt(Entry*, unsigned, const Key&, const Value&, Previous&);
-    BSTScatterTableKernel() : capacity(0), freeCount(0), freeIndex(0), sentinel(reinterpret_cast<Entry*>(&BSTScatterTableKernel_deadbeef_91)) {}
+    BSTScatterTableKernel() : capacity(0), freeCount(0), freeIndex(0), sentinel(reinterpret_cast<Entry*>(&BSTScatterTableKernel_deadbeef_bhkPhysicsSystem_BSTScatterTableScrapAllocator)) {}
     unsigned allocatorState, capacity, freeCount, freeIndex;
     Entry* sentinel;
     bool GetAt(Entry* entries, unsigned hash, const Key& key, Value& result) const {
@@ -501,7 +501,7 @@ public:
             Entry* entry = entries;
             for (; left--; ++entry) {
                 if (entry->next) {
-                    BSTScatterTableKernel_NoOpFunctor_bhkPhysicsSystem_bhkPhysicsSystem(entry->key, entry->value);
+                    BSTScatterTableKernel_NoOpFunctor_bhkPhysicsSystem_BSTScatterTableScrapAllocator(entry->key, entry->value);
                     entry->next = 0;
                 }
             }
@@ -782,7 +782,7 @@ struct ChildVisitor {
 };
 struct BSXFlags : NiObject { BSFixedString name; unsigned flags; };
 struct CreateCollisionFlags {};
-extern "C" int BSsprintf_char_u_int64_char(char*, size_t, const char*, ...);
+extern "C" int BSsprintf_char_uint64(char*, size_t, const char*, ...);
 extern "C" BSXFlags* NiObjectNET_GetOrCreateExtraData_lambda_d3d174a3(NiAVObject*, const BSFixedString&, const CreateCollisionFlags&);
 extern BSFixedString BSXFlags_TagS;
 extern "C" void NiNode_ForEachChild_lambda_0693e0c7(NiNode*, const ChildVisitor&);
@@ -804,7 +804,7 @@ int lambda_d9f67374fabd858d6f53c7d65ae3d1a3::operator()(unsigned auiKey, MeshBui
     if (!arData.shapes.count && !arData.animNodes.count) return 1;
     NiPointer<BSFadeNode> ptoproot = new BSFadeNode;
     char pname[260];
-    BSsprintf_char_u_int64_char(pname, sizeof(pname), "%08X_%08X_OC", cell->GetFormID() & 0xffffff, auiKey);
+    BSsprintf_char_uint64(pname, sizeof(pname), "%08X_%08X_OC", cell->GetFormID() & 0xffffff, auiKey);
     ptoproot->SetName(BSFixedString(pname));
     BSMeshCombiner meshcombiner;
     for (auto shape : arData.shapes) AddGeometry(meshcombiner, shape);

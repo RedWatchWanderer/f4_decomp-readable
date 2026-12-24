@@ -102,7 +102,7 @@ extern "C" Pair* std_Tree_equal_range(void* key, Pair* out, void* extra)
 }   // namespace ns_std_Tree_equal_range
 
 // @f4 0x141494f90
-namespace ns_std_Tree_erase_jsoncpp_2 {
+namespace ns_std_Tree_erase_Tmap_traits_Json_Value_jsoncpp {
 struct TreeNode
 {
     TreeNode* left;
@@ -166,17 +166,17 @@ struct Tree
     TreeNode* head;
     size_t count;
 
-    void std_Tree_Erase_Tree_node_pair_Json_Value_CZString_Json_Value_void(TreeNode* node);
-    TreeIterator std_Tree_erase_jsoncpp_3(TreeIterator position);
-    TreeIterator std_Tree_erase_jsoncpp_2(TreeIterator first, TreeIterator last);
+    void std_Tree_Erase_Json(TreeNode* node);
+    TreeIterator std_Tree_erase_Tmap_traits_Json_Value_jsoncpp_2(TreeIterator position);
+    TreeIterator std_Tree_erase_Tmap_traits_Json_Value_jsoncpp(TreeIterator first, TreeIterator last);
 };
 
 // Erases the range [first, last) of a tree and returns the iterator after it.
-TreeIterator Tree::std_Tree_erase_jsoncpp_2(TreeIterator first, TreeIterator last)
+TreeIterator Tree::std_Tree_erase_Tmap_traits_Json_Value_jsoncpp(TreeIterator first, TreeIterator last)
 {
     if (first.node == head->left && last.node == head)
     {
-        std_Tree_Erase_Tree_node_pair_Json_Value_CZString_Json_Value_void(head->parent);
+        std_Tree_Erase_Json(head->parent);
         head->parent = head;
         head->left = head;
         head->right = head;
@@ -184,10 +184,10 @@ TreeIterator Tree::std_Tree_erase_jsoncpp_2(TreeIterator first, TreeIterator las
         return TreeIterator(head->left);
     }
     while (first != last)
-        std_Tree_erase_jsoncpp_3(first++);
+        std_Tree_erase_Tmap_traits_Json_Value_jsoncpp_2(first++);
     return first;
 }
-}   // namespace ns_std_Tree_erase_jsoncpp_2
+}   // namespace ns_std_Tree_erase_Tmap_traits_Json_Value_jsoncpp
 
 // @f4 0x14149bb70
 namespace ns_Json_OurReader_readComment {

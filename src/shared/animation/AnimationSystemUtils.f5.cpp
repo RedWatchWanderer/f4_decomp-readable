@@ -38,7 +38,7 @@ public:
     NiQuaternion &operator*=(const NiQuaternion &q);
     void ToRotation(NiMatrix3 &rot) const;
 };
-extern NiPoint3 NiPoint3_ZERO_2;        // NiPoint3::ZERO
+extern NiPoint3 NiPoint3_ZERO;        // NiPoint3::ZERO
 extern NiQuaternion NiQuaternion_IDENTITY;    // NiQuaternion::IDENTITY
 
 struct SubgraphIdentifier {
@@ -162,7 +162,7 @@ public:
     bool GetClipInformation(const SubgraphIdentifier &arIdentifierC, const BSFixedString &arClipNameC,
                             const BSFixedString &arAnimationNameC, AnimationClipData &arAnimClipData) const;
 };
-extern AnimationClipDataSingleton *BSTSingletonSDMBase_pinstanceS_18;
+extern AnimationClipDataSingleton *BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
 
 namespace AnimationSystemUtils {
 // src: PC_PDB_2019 0x140800740
@@ -176,19 +176,19 @@ bool GetDeltaTransform(const IAnimationGraphManagerHolder &arHolder, float afSca
     if (spgraphManager) {
         BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32> clipsA;
         if (spgraphManager->QueryAnimations(afDeltaTime, clipsA, -1)) {
-            arTranslate = NiPoint3_ZERO_2;
-            arEulerRotation = NiPoint3_ZERO_2;
+            arTranslate = NiPoint3_ZERO;
+            arEulerRotation = NiPoint3_ZERO;
             float ftotalWeight = 0.0f;
             for (const AnimationGraphData::WeightedClipData &clip : clipsA) {
                 AnimationClipDataSingleton::AnimationClipData clipData;
-                if (!BSTSingletonSDMBase_pinstanceS_18->GetClipInformation(clip.Identifier, clip.ClipName, clip.AnimationName, clipData))
+                if (!BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton->GetClipInformation(clip.Identifier, clip.ClipName, clip.AnimationName, clipData))
                     continue;
                 arbInBlendOnlyTransition = arbInBlendOnlyTransition ||
                     (clip.fWeight - clip.fPreviousWeight > FLT_EPSILON && clip.fPreviousWeight < 1.0f) ||
                     (clip.fWeight < FLT_EPSILON && clip.fPreviousWeight < FLT_EPSILON);
                 if (clipData.pBound && clipData.pClip && clip.fWeight > 0.0f) {
-                    NiPoint3 vorigtranslation = NiPoint3_ZERO_2;
-                    NiPoint3 vnewtranslation = NiPoint3_ZERO_2;
+                    NiPoint3 vorigtranslation = NiPoint3_ZERO;
+                    NiPoint3 vnewtranslation = NiPoint3_ZERO;
                     float ftime = clip.fCurrentTime;
                     if (ftime > clipData.pBound->fDuration)
                         ftime = clipData.pBound->fDuration;

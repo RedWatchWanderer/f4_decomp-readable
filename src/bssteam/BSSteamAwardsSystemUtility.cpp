@@ -103,16 +103,16 @@ typedef SteamUserStatsInterface* (__cdecl* SteamUserStatsFn)();
 
 extern SteamUserStatsFn imp_SteamUserStats;
 
-int BSsprintf_char_u_int64_char(char* buffer, size_t size, const char* format, ...);
+int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 
-extern const char string_1344[];
+extern const char str_NEW_ACHIEVEMENT_d_0[];
 
 void BSSteamAwardsSystemUtility_DoUnlockAward(int unused, int achievementIndex)
 {
     char name[0x20];
 
     if (imp_SteamUserStats() != 0) {
-        BSsprintf_char_u_int64_char(name, 0x20, string_1344, achievementIndex);
+        BSsprintf_char_uint64(name, 0x20, str_NEW_ACHIEVEMENT_d_0, achievementIndex);
         SteamUserStatsInterface* stats = imp_SteamUserStats();
         if (stats->unk38(name)) {
             imp_SteamUserStats()->unk50();

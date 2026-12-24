@@ -35,10 +35,10 @@ HttpRequest::~HttpRequest() {
 namespace ns_bnet_AccountLinkingRequest_GetAdditionalInfo {
 const char* bnet_BaseHttpRequest_GetAdditionalInfo(void* a, int b, int c);
 
-extern const char string_2918[];
-extern const char string_2919[];
-extern const char string_2920[];
-extern const char string_2921[];
+extern const char str_Possible_causes_Empty_or_malformed_JSON[];
+extern const char str_Possible_causes_Invalid_or_missing_X_Cli[];
+extern const char str_Possible_causes_External_authentication[];
+extern const char str_Possible_causes_Error_verifying_external[];
 
 struct SubData
 {
@@ -57,17 +57,17 @@ const char* bnet_AccountLinkingRequest_GetAdditionalInfo(DataOwner* self, int a,
     switch (a)
     {
     case 0x190:
-        return string_2918;
+        return str_Possible_causes_Empty_or_malformed_JSON;
     case 0x191:
-        return string_2919;
+        return str_Possible_causes_Invalid_or_missing_X_Cli;
     case 0x199:
-        return string_2920;
+        return str_Possible_causes_External_authentication;
     case 0x19c:
         is19c = true;
         break;
     }
     if (is19c)
-        return string_2921;
+        return str_Possible_causes_Error_verifying_external;
     if (self->sub != 0)
         return (const char*)(self->sub->body + 0x258);
     return (const char*)bnet_BaseHttpRequest_GetAdditionalInfo(self, a, b);
@@ -78,7 +78,7 @@ const char* bnet_AccountLinkingRequest_GetAdditionalInfo(DataOwner* self, int a,
 namespace ns_bnet_AccountLinkingRequest_SetBody {
 struct Writer
 {
-    void bnet_impl_JsonBuilder_ObjectBegin_void() throw();
+    void bnet_impl_JsonBuilder_ObjectBegin() throw();
     void bnet_impl_JsonBuilder_ObjectBegin_char(const char* name) throw();
     void bnet_impl_JsonBuilder_AddKeyValue_char(const char* name, void* value) throw();
     void bnet_impl_JsonBuilder_ObjectEnd() throw();
@@ -94,7 +94,7 @@ struct Owner
 
 void Owner::bnet_AccountLinkingRequest_SetBody(void* token)
 {
-    writer.bnet_impl_JsonBuilder_ObjectBegin_void();
+    writer.bnet_impl_JsonBuilder_ObjectBegin();
     writer.bnet_impl_JsonBuilder_ObjectBegin_char("payload");
     writer.bnet_impl_JsonBuilder_AddKeyValue_char("token", token);
     writer.bnet_impl_JsonBuilder_ObjectEnd();

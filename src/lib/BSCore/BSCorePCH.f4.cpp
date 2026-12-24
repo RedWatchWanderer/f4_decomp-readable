@@ -4,7 +4,7 @@
 #include <new>
 
 // @f4 0x142aece60
-namespace ns_init_std_num_put_id_BSCorePCH {
+namespace ns_init_std_num_put_id_char_BSCorePCH {
 // The imported constructor of std::locale::id (msvcp110), declared out of line so the call goes through the import.
 namespace std
 {
@@ -22,16 +22,16 @@ namespace std
 
 // Dynamic initializer of a std::locale::id object (a facet's static id), constructed with value 0.
 // Which facet's id it is cannot be read from the code. Name unknown.
-extern std::locale::id std_num_put_id;
+extern std::locale::id std_num_put_id_char;
 
-void init_std_num_put_id_BSCorePCH()
+void init_std_num_put_id_char_BSCorePCH()
 {
-    new (&std_num_put_id) std::locale::id(0);
+    new (&std_num_put_id_char) std::locale::id(0);
 }
-}   // namespace ns_init_std_num_put_id_BSCorePCH
+}   // namespace ns_init_std_num_put_id_char_BSCorePCH
 
 // @f4 0x142aece70
-namespace ns_init_std_num_put_id_BSCorePCH_2 {
+namespace ns_init_std_num_put_id_wchar_t_BSCorePCH {
 // The imported constructor of std::locale::id (msvcp110), declared out of line so the call goes through the import.
 namespace std
 {
@@ -49,10 +49,10 @@ namespace std
 
 // Dynamic initializer of a std::locale::id object (a facet's static id), constructed with value 0.
 // Which facet's id it is cannot be read from the code. Name unknown.
-extern std::locale::id std_num_put_id_2;
+extern std::locale::id std_num_put_id_wchar_t;
 
-void init_std_num_put_id_BSCorePCH_2()
+void init_std_num_put_id_wchar_t_BSCorePCH()
 {
-    new (&std_num_put_id_2) std::locale::id(0);
+    new (&std_num_put_id_wchar_t) std::locale::id(0);
 }
-}   // namespace ns_init_std_num_put_id_BSCorePCH_2
+}   // namespace ns_init_std_num_put_id_wchar_t_BSCorePCH

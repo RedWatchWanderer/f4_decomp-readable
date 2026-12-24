@@ -8,7 +8,7 @@ namespace ns_bnet_CdpFileInfoRequest_ctor {
 struct CbBase;
 struct Container;
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* apMemory);
-extern const char string_2949[];  // header name for the token value
+extern const char str_Authorization[];  // header name for the token value
 
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* apText);
 
@@ -88,11 +88,11 @@ struct FixedWString : WStringStorage {
     void Append(const FixedWString& arText);
 };
 
-void bnet_impl_detail_FixedString_Append_25(FixedWString* apString, const wchar_t* apText, size_t auiLength);
+void bnet_impl_detail_FixedString_Append_wchar_t_4048_uint64(FixedWString* apString, const wchar_t* apText, size_t auiLength);
 
 inline void FixedWString::Append(const FixedWString& arText)
 {
-    bnet_impl_detail_FixedString_Append_25(this, arText.c_str(), arText.size());
+    bnet_impl_detail_FixedString_Append_wchar_t_4048_uint64(this, arText.c_str(), arText.size());
 }
 
 void AppendKV(Container* apHeaders, const void* apKey, const void* apValue);
@@ -150,7 +150,7 @@ CdpFileInfoRequest::CdpFileInfoRequest(const void* apContext, const void* apSess
     bnet_BaseHttpRequest_AddServiceToken(this, 5);
     FixedWString kValue("Token ");
     kValue.Append(FixedWString(bnet_User_GetCdpAccessToken(apSession).c_str()));
-    AppendKV(reinterpret_cast<Container*>(this), string_2949, &kValue);
+    AppendKV(reinterpret_cast<Container*>(this), str_Authorization, &kValue);
 }
 }
 }   // namespace ns_bnet_CdpFileInfoRequest_ctor
@@ -209,7 +209,7 @@ struct StringRef {
     StringRef() : pText(0), uiLength(0) {}
 
     // Unescapes into a string.
-    void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char(_impl::HeapString<0x80>* apText) const;
+    void bnet_JsonSubString_CopyTo_128_1(_impl::HeapString<0x80>* apText) const;
 
     const char* pText;
     size_t uiLength;
@@ -366,13 +366,13 @@ struct HttpResp {
 // The bnet result of an HTTP status.  src: f4decomp_symbols.json
 uint64_t HttpStatusToResult(int aiStatus, int aiError, int aiUnused);
 // The result of a finished request.
-bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_82(Unknown_Callback** appCallback);
+bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_CdpFileInfoResult(Unknown_Callback** appCallback);
 
 // "depot_list", "storage_url" and their "not found" messages.
-extern const char string_2982[];
-extern const char string_2983[];
-extern const char string_2984[];
-extern const char string_2985[];
+extern const char str_depot_list[];
+extern const char str_depot_list_not_found_in_Json[];
+extern const char str_storage_url[];
+extern const char str_storage_url_not_found_in_Json[];
 
 // Parses a depot's file list; reports what is missing through its error hook.  src: f4decomp_symbols.json
 class FileListParser {
@@ -414,8 +414,8 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_CdpFileInfoRequest_ApplyRes
         return MakeResult(uiResult);
     }
     Unknown_Nodes kNodes;
-    if (apResp->bnet_HttpResponse_GetData()->GetElementNodeArray(string_2982, kNodes) != bnet::ElementNode::kOK) {
-        SetError(string_2983);
+    if (apResp->bnet_HttpResponse_GetData()->GetElementNodeArray(str_depot_list, kNodes) != bnet::ElementNode::kOK) {
+        SetError(str_depot_list_not_found_in_Json);
         return MakeResult(0x0002000000000005ull);
     }
     if (kNodes.size() != 1) {
@@ -423,19 +423,19 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_CdpFileInfoRequest_ApplyRes
     }
     bnet::UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_bnet_CdpFileInfoResult<Object> spInfo(new (bnet_impl_Memory_s_allocator(sizeof(Object))) Object);
     bnet::StringRef kStorageUrl;
-    if (apResp->bnet_HttpResponse_GetData()->GetString(string_2984, &kStorageUrl) != bnet::ElementNode::kOK) {
-        SetError(string_2985);
+    if (apResp->bnet_HttpResponse_GetData()->GetString(str_storage_url, &kStorageUrl) != bnet::ElementNode::kOK) {
+        SetError(str_storage_url_not_found_in_Json);
         return MakeResult(0x0002000000000005ull);
     }
     Object* pInfo = spInfo.m_pObject;
-    kStorageUrl.bnet_JsonSubString_CopyTo_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char(&pInfo->kStorageUrl);
+    kStorageUrl.bnet_JsonSubString_CopyTo_128_1(&pInfo->kStorageUrl);
     uint64_t uiError = ParseFileList(this, *kNodes.begin(), pInfo);
     if (uiError != 0) {
         return MakeResult(uiError);
     }
     m_pCallback->uiResult = uiResult;
     m_pCallback->kData = static_cast<bnet::UniquePtr<Object>&&>(spInfo);
-    return bnet_impl_UniquePtrFactory_StaticCast_82(&m_pCallback);
+    return bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_CdpFileInfoResult(&m_pCallback);
 }
 }   // namespace ns_bnet_CdpFileInfoRequest_ApplyResponse
 
@@ -444,7 +444,7 @@ namespace ns_bnet_CdpFileInfoRequest_ExtractFileInfoFromDepotNode {
 extern void* (__cdecl* bnet_impl_Memory_s_allocator)(uint64_t);
 extern void (__cdecl* bnet_impl_detail_ToValue_ctor_helper)(void*);
 
-void std_Uninit_move_10(const void* apFirst, const void* apLast, void* apDest);
+void std_Uninit_move_ElementNode(const void* apFirst, const void* apLast, void* apDest);
 
 namespace std { __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char*); }
 
@@ -501,7 +501,7 @@ namespace bnet
             void Reallocate(uint64_t auiCount)
             {
                 T* pNew = (T*)bnet_impl_Memory_s_allocator(auiCount * sizeof(T));
-                std_Uninit_move_10(pFirst, pLast, pNew);
+                std_Uninit_move_ElementNode(pFirst, pLast, pNew);
                 uint64_t uiOld = pLast - pFirst;
                 if (pFirst)
                     bnet_impl_detail_ToValue_ctor_helper(pFirst);
@@ -839,13 +839,13 @@ template <size_t Capacity>
 class TextBuffer {
 public:
     // Appends text (FixedString::Append).
-    void bnet_impl_detail_FixedString_Append_14(const char* apText, size_t auiLength);
+    void bnet_impl_detail_FixedString_Append_char_512_0_uint64(const char* apText, size_t auiLength);
 
     TextBuffer& operator=(const char* apText)
     {
         m_uiSize = 0;
         m_acBuffer[0] = 0;
-        bnet_impl_detail_FixedString_Append_14(apText, bnet_impl_StringUtil_CodePointLength_char(apText));
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(apText, bnet_impl_StringUtil_CodePointLength_char(apText));
         return *this;
     }
 
@@ -886,9 +886,9 @@ struct StringRef {
     StringRef() : pText(0), uiLength(0) {}
 
     // Copies into the file name.
-    void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_96_1_1_bnet_impl_StdAllocator_char(_impl::TextBuffer<0x110>* apName) const;
+    void bnet_JsonSubString_CopyTo_96_1(_impl::TextBuffer<0x110>* apName) const;
     // Copies into the hash text.
-    void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(_impl::TextBuffer<0x50>* apHash) const;
+    void bnet_JsonSubString_CopyTo_64_1(_impl::TextBuffer<0x50>* apHash) const;
 
     const char* pText;
     size_t uiLength;
@@ -929,73 +929,73 @@ typedef bnet::_impl::FixedVector<const bnet::ElementNode*, 32, 1, bnet::_impl::S
 uint64_t bnet_CdpFileInfoRequest_ExtractChunkInfoFromChunkNode(FileListParser* apParser, const bnet::ElementNode* apNode, FileChunk* apChunk);
 
 // "file_id".
-extern const char string_2986[];
+extern const char str_file_id[];
 // file_id message.
-extern const char string_2987[];
+extern const char str_file_id_not_found_in_Json[];
 // "name".
-extern const char string_681[];
+extern const char str_name[];
 // name message.
-extern const char string_2828[];
+extern const char str_name_not_found_in_Json[];
 // "sha".
-extern const char string_2988[];
+extern const char str_sha[];
 // sha message.
-extern const char string_2989[];
+extern const char str_sha_not_found_in_Json[];
 // "file_size".
-extern const char string_2990[];
+extern const char str_file_size[];
 // file_size message.
-extern const char string_2991[];
+extern const char str_file_size_not_found_in_Json[];
 // "chunk_count".
-extern const char string_2992[];
+extern const char str_chunk_count[];
 // chunk_count message.
-extern const char string_2993[];
+extern const char str_chunk_count_not_found_in_Json[];
 // negative chunk_count message.
-extern const char string_2994[];
+extern const char str_Negative_chunk_count_found_in_Json[];
 // "chunk_list".
-extern const char string_2995[];
+extern const char str_chunk_list[];
 // chunk_list message.
-extern const char string_2996[];
+extern const char str_chunk_list_not_found_in_Json[];
 
 // Parses one file element: id, name, hash, size and its chunk list.
 // src: reasoned from the code (bnet SDK depot file parser)
 uint64_t bnet_CdpFileInfoRequest_ExtractFileInfoFromFileNode(FileListParser* apParser, const bnet::ElementNode* apNode, FileInfo* apInfo)
 {
-    if (apNode->bnet_ElementNode_GetInteger(string_2986, &apInfo->iFileId) != bnet::ElementNode::kOK) {
-        apParser->SetError(string_2987);
+    if (apNode->bnet_ElementNode_GetInteger(str_file_id, &apInfo->iFileId) != bnet::ElementNode::kOK) {
+        apParser->SetError(str_file_id_not_found_in_Json);
         return 0x0002000000000005ull;
     }
     bnet::StringRef kName;
-    if (apNode->GetString(string_681, &kName) != bnet::ElementNode::kOK) {
-        apParser->SetError(string_2828);
+    if (apNode->GetString(str_name, &kName) != bnet::ElementNode::kOK) {
+        apParser->SetError(str_name_not_found_in_Json);
         return 0x0002000000000005ull;
     }
-    kName.bnet_JsonSubString_CopyTo_bnet_impl_FixedString_96_1_1_bnet_impl_StdAllocator_char(&apInfo->kName);
+    kName.bnet_JsonSubString_CopyTo_96_1(&apInfo->kName);
     bnet::StringRef kSha;
-    if (apNode->GetString(string_2988, &kSha) != bnet::ElementNode::kOK) {
-        apParser->SetError(string_2989);
+    if (apNode->GetString(str_sha, &kSha) != bnet::ElementNode::kOK) {
+        apParser->SetError(str_sha_not_found_in_Json);
         return 0x0002000000000005ull;
     }
-    kSha.bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(&apInfo->kSha);
+    kSha.bnet_JsonSubString_CopyTo_64_1(&apInfo->kSha);
     uint64_t uiFileSize = 0;
-    if (apNode->GetUnsignedLongLong(string_2990, &uiFileSize) != bnet::ElementNode::kOK) {
-        apParser->SetError(string_2991);
+    if (apNode->GetUnsignedLongLong(str_file_size, &uiFileSize) != bnet::ElementNode::kOK) {
+        apParser->SetError(str_file_size_not_found_in_Json);
         return 0x0002000000000005ull;
     }
     apInfo->uiFileSize = uiFileSize;
     int iChunkCount = 0;
-    if (apNode->bnet_ElementNode_GetInteger(string_2992, &iChunkCount) != bnet::ElementNode::kOK) {
-        apParser->SetError(string_2993);
+    if (apNode->bnet_ElementNode_GetInteger(str_chunk_count, &iChunkCount) != bnet::ElementNode::kOK) {
+        apParser->SetError(str_chunk_count_not_found_in_Json);
         return 0x0002000000000005ull;
     }
     if (iChunkCount < 0) {
-        apParser->SetError(string_2994);
+        apParser->SetError(str_Negative_chunk_count_found_in_Json);
         return 0x0002000000000006ull;
     }
     const size_t uiChunkCount = iChunkCount;
     FileChunkArray& rChunks = apInfo->kChunks;
     rChunks.resize(uiChunkCount);
     ElementNodeArray kNodes;
-    if (apNode->GetElementNodeArray(string_2995, kNodes) != bnet::ElementNode::kOK) {
-        apParser->SetError(string_2996);
+    if (apNode->GetElementNodeArray(str_chunk_list, kNodes) != bnet::ElementNode::kOK) {
+        apParser->SetError(str_chunk_list_not_found_in_Json);
         return 0x0002000000000005ull;
     }
     if (kNodes.size() != uiChunkCount) {

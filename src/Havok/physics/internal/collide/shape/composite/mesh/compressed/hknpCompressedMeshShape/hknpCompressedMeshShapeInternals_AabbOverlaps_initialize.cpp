@@ -67,7 +67,7 @@ struct hkcdSimdTree
     };
 };
 
-extern const __declspec(align(16)) float hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer[4]; // invBitScalesBuffer
+extern const __declspec(align(16)) float hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64[4]; // invBitScalesBuffer
 
 template <class Config, class DataRun>
 struct hkcdStaticMeshTree : hkcdStaticMeshTreeBase
@@ -92,7 +92,7 @@ struct hkcdStaticMeshTree : hkcdStaticMeshTreeBase
         static void getCodecParameters(const hkAabb& domain, CodecParameters& params)
         {
             hkVector4f invBitScales;
-            invBitScales.load<4>(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer);
+            invBitScales.load<4>(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64);
             domain.getExtents(params.m_scale);
             params.m_offset = domain.m_min;
             params.m_scale.mul(invBitScales);

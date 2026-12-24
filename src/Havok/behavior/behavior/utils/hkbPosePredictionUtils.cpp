@@ -103,9 +103,9 @@ struct hkbGeneratorOutputBuffer
     short m_transformOffset;    // 0x14
 };
 
-extern "C" void hkbContext_ctor_hkbCharacter_hkbPhysicsInterface_hkbAttachmentManager(hkbContext* context, hkbCharacter* character, void* physics, void* attachments);
-extern "C" void hkbGeneratorOutput_ctor_void(hkbGeneratorOutput* output);
-extern "C" void hkbBehaviorGraph_generate_hkbContext_hkbGeneratorOutput_bool_float_bool(hkbBehaviorGraph* graph, const hkbContext& context, hkbGeneratorOutput& output, bool a, float timeOffset, bool b);
+extern "C" void hkbContext_ctor_hkbCharacter(hkbContext* context, hkbCharacter* character, void* physics, void* attachments);
+extern "C" void hkbGeneratorOutput_ctor(hkbGeneratorOutput* output);
+extern "C" void hkbBehaviorGraph_generate_bool(hkbBehaviorGraph* graph, const hkbContext& context, hkbGeneratorOutput& output, bool a, float timeOffset, bool b);
 extern "C" void hkbContext_dtor(hkbContext* context);
 extern "C" void hkMemoryRouter_easyFree(void* allocator, void* p);
 
@@ -121,10 +121,10 @@ void hkbPosePredictionUtils::predictWorldFromModel(const hkbCharacter& character
     hkbContext tmpContext;
     hkbGeneratorOutput output;
 
-    hkbContext_ctor_hkbCharacter_hkbPhysicsInterface_hkbAttachmentManager(&tmpContext, const_cast<hkbCharacter*>(&character), 0, 0);
-    hkbGeneratorOutput_ctor_void(&output);
+    hkbContext_ctor_hkbCharacter(&tmpContext, const_cast<hkbCharacter*>(&character), 0, 0);
+    hkbGeneratorOutput_ctor(&output);
 
-    hkbBehaviorGraph_generate_hkbContext_hkbGeneratorOutput_bool_float_bool(character.m_behaviorGraph, tmpContext, output, false, timeOffset, false);
+    hkbBehaviorGraph_generate_bool(character.m_behaviorGraph, tmpContext, output, false, timeOffset, false);
 
     const hkbGeneratorOutputBuffer* buffer = static_cast<const hkbGeneratorOutputBuffer*>(output.m_buffer);
     const unsigned char* base = reinterpret_cast<const unsigned char*>(buffer);

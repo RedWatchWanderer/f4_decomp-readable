@@ -296,7 +296,7 @@ private:
 };
 
 // Value::Value(Object*) (defined in AS3_Value.cpp; the game calls it): constructs the returned Value from an object
-Value Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(Object* v);
+Value Scaleform_GFx_AS3_Value_ctor_Object(Object* v);
 
 typedef ArrayDH<Value> ValueArrayDH;
 
@@ -439,7 +439,7 @@ void Array::AS3every(bool& result, const Value& callback, const Value& thisObjec
         for (UPInt i = 0; i < GetSize(); ++i)
         {
             // Q14: the library writes Value(this); that constructor is reached by its address here
-            const Value argv[3] = {At(i), Value(i), Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(this)};
+            const Value argv[3] = {At(i), Value(i), Scaleform_GFx_AS3_Value_ctor_Object(this)};
             if (!callback.IsCallable())
                 break;
             Value result;

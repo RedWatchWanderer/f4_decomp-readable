@@ -203,11 +203,11 @@ public:
 
 extern void BSGraphics_CheckCurrentThread();
 // Both shader types use the same slot layout. The group reference returns as its data address.
-extern ConstantGroup *BSGraphics_Context_GetConstantBuffer_BSGraphics_VertexShader_BSGraphics_ConstantGroupLevel(RendererData *self, ShaderLayout *apShader, int aeLevel);
-extern ConstantGroup *BSGraphics_Context_GetConstantBuffer_BSGraphics_PixelShader_BSGraphics_ConstantGroupLevel(RendererData *self, ShaderLayout *apShader, int aeLevel);
+extern ConstantGroup *BSGraphics_Context_GetConstantBuffer_VertexShader(RendererData *self, ShaderLayout *apShader, int aeLevel);
+extern ConstantGroup *BSGraphics_Context_GetConstantBuffer_PixelShader(RendererData *self, ShaderLayout *apShader, int aeLevel);
 extern void BSParticleShader_GeometrySetupConstantWorldViewProj(BSParticleShader *self, unsigned int auiCurrentTechnique, ConstantGroup *apPerGeomVS, const NiTransform &aWorld);
 // The texture call takes the renderer singleton and the address mode as an integer.
-extern void BSGraphics_Renderer_SetTexture_u_int_BSGraphics_Texture_BSGraphics_TextureAddressMode(ShaderManager *self, unsigned int auiStage, RendererTexture *apTexture, int aeMode);
+extern void BSGraphics_Renderer_SetTexture_TextureAddressMode(ShaderManager *self, unsigned int auiStage, RendererTexture *apTexture, int aeMode);
 
 static inline RendererState &CurrentState() {
     RendererData *data = BSGraphics_pCurContext;
@@ -250,11 +250,11 @@ void BSParticleShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     ShaderLayout *layout = BSShader_pCurrentVertexShader;
     ParticleGeometry *geometry = apCurrentPass->geometry;
     BSGraphics_CheckCurrentThread();
-    ConstantGroup *vertex = BSGraphics_Context_GetConstantBuffer_BSGraphics_VertexShader_BSGraphics_ConstantGroupLevel(BSGraphics_pCurContext, layout, 2);
+    ConstantGroup *vertex = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, layout, 2);
     MapGroup(vertex);
     layout = BSShader_pCurrentPixelShader;
     BSGraphics_CheckCurrentThread();
-    ConstantGroup *pixel = BSGraphics_Context_GetConstantBuffer_BSGraphics_PixelShader_BSGraphics_ConstantGroupLevel(BSGraphics_pCurContext, layout, 2);
+    ConstantGroup *pixel = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, 2);
     MapGroup(pixel);
     BSParticleShader_GeometrySetupConstantWorldViewProj(this, technique, vertex, geometry->world);
     CubeEmitter *emitter;
@@ -262,7 +262,7 @@ void BSParticleShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     switch (technique) {
     case 1: case 2: case 3:
         if (property->gradient) {
-            BSGraphics_Renderer_SetTexture_u_int_BSGraphics_Texture_BSGraphics_TextureAddressMode(&BSGraphics_gRenderer, 1, property->gradient->rendererTexture, 0);
+            BSGraphics_Renderer_SetTexture_TextureAddressMode(&BSGraphics_gRenderer, 1, property->gradient->rendererTexture, 0);
             RendererData *data = BSGraphics_pCurContext;
             RendererState &state = data ? data->state : BSGraphics_pDefaultContext->state;
             if (state.filterMode[1] != 1) {

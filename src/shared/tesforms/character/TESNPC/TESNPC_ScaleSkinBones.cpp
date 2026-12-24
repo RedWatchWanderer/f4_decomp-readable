@@ -164,7 +164,7 @@ struct FacialBoneRegion {
   unsigned uiRegionID;
 };
 } // namespace BGSCharacterMorph
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 enum SEX { Male, Female };
 
 class TESRace {
@@ -183,7 +183,7 @@ public:
   }
   NiPoint3 GetNeckFatAdjustment(SEX sex) const {
     const FaceRelatedData *f = pFaceRelatedData[sex];
-    return f ? f->kNeckFatAdjustmentScales : NiPoint3_ZERO_2;
+    return f ? f->kNeckFatAdjustmentScales : NiPoint3_ZERO;
   }
 };
 
@@ -191,7 +191,7 @@ struct CollectUnderarmor {
   const BoneScaleMap *&scales;
   const TESNPC *npc;
   TESObjectARMO *&underarmor;
-  int lambda_f273d939_operator_call(BGSInventoryItem &) const;
+  int TESNPC_lambda_f273d939_operator_call(BGSInventoryItem &) const;
 };
 
 struct CollectBiped {
@@ -240,7 +240,7 @@ template <class F>
 __forceinline void BGSInventoryList::ForEach(const F &collect) const {
   BSAutoLock<BSReadWriteLock, ReadPolicy> guard(RWLock);
   for (BGSInventoryItem &item : DataA) {
-    if (item.IsEquipped(0) && collect.lambda_f273d939_operator_call(item) != 1)
+    if (item.IsEquipped(0) && collect.TESNPC_lambda_f273d939_operator_call(item) != 1)
       break;
   }
 }
@@ -268,14 +268,14 @@ void TESNPC::ScaleSkinBones(ObjectHandle &ahRequester, NiAVObject *apRoot,
   }
   const TESRace *race = pRace;
   NiPoint3 kneckFatAdjustment =
-      race ? race->GetNeckFatAdjustment(GetSex()) : NiPoint3_ZERO_2;
-  bool buseNeckFatAdjustment = kneckFatAdjustment != NiPoint3_ZERO_2;
+      race ? race->GetNeckFatAdjustment(GetSex()) : NiPoint3_ZERO;
+  bool buseNeckFatAdjustment = kneckFatAdjustment != NiPoint3_ZERO;
   if (buseNeckFatAdjustment && race) {
     const BGSCharacterMorph::FacialBoneRegion *region =
         race->GetNeckFatFacialBoneRegion(GetSex());
     if (region) {
-      BGSCharacterMorph::Transform ktransform = {NiPoint3_ZERO_2, NiPoint3_ZERO_2,
-                                                 NiPoint3_ZERO_2};
+      BGSCharacterMorph::Transform ktransform = {NiPoint3_ZERO, NiPoint3_ZERO,
+                                                 NiPoint3_ZERO};
       GetFacialBoneRegionTransform(region->uiRegionID, ktransform);
       if (ktransform.position.z > 0)
         kneckFatAdjustment *=

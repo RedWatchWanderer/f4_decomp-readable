@@ -74,11 +74,11 @@ public:
     void PrintLine(const char* format, ...);
 };
 
-extern PlayerControls* BSTSingletonSDMBase_pinstanceS_85;  // src: player controls singleton
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // src: console log singleton
+extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;  // src: player controls singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // src: console log singleton
 extern const float real_7f7fffff;  // src: unparsed graph coordinate sentinel
 extern const float real_3f800000;  // src: upper bound for graph coordinates
-extern const char string_287[];  // src: pair range error format
+extern const char str_Invalid_value_in_pair_u_Values_must_be_b[];  // src: pair range error format
 
 // src: PC_PDB_2019 0x140520e40
 bool Script::SetInputLerpGraph(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
@@ -125,23 +125,23 @@ bool Script::SetInputLerpGraph(const SCRIPT_PARAMETER* apParameters, const char*
 
             if (finputVal == unparsedValue ? fgraphVal != unparsedValue : fgraphVal == unparsedValue)
             {
-                BSTSingletonSDMBase_pinstanceS_54->PrintLine("Expected two values for pair %u", pair);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Expected two values for pair %u", pair);
                 success = false;
             }
             else if (!(finputVal >= 0.0f && finputVal <= upperBound && fgraphVal >= 0.0f && fgraphVal <= upperBound))
             {
-                BSTSingletonSDMBase_pinstanceS_54->PrintLine(string_287, pair);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Invalid_value_in_pair_u_Values_must_be_b, pair);
                 success = false;
             }
             else
             {
                 if (pair == 1)
                 {
-                    BSTSingletonSDMBase_pinstanceS_85->ClearLerpGraph(static_cast<PlayerControls::LERP_GRAPH>(graph));
+                    BSTSingletonSDMBase_pinstanceS_PlayerControls->ClearLerpGraph(static_cast<PlayerControls::LERP_GRAPH>(graph));
                 }
-                if (!BSTSingletonSDMBase_pinstanceS_85->AddLerpGraphPoint(static_cast<PlayerControls::LERP_GRAPH>(graph), finputVal, fgraphVal))
+                if (!BSTSingletonSDMBase_pinstanceS_PlayerControls->AddLerpGraphPoint(static_cast<PlayerControls::LERP_GRAPH>(graph), finputVal, fgraphVal))
                 {
-                    BSTSingletonSDMBase_pinstanceS_54->PrintLine("Too many pairs!");
+                    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Too many pairs!");
                     success = false;
                 }
             }
@@ -172,7 +172,7 @@ bool Script::SetInputLerpGraph(const SCRIPT_PARAMETER* apParameters, const char*
         {
             return success;
         }
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine(message);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(message);
     }
     return success;
 }

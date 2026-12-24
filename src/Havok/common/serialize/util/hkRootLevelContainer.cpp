@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include <xmmintrin.h>
+#include <emmintrin.h>
 
 // @f4 0x141748c50
 namespace ns_hkRootLevelContainer_ctor {
@@ -13,7 +15,7 @@ void* hkRootLevelContainer_ctor(void* value)
 }   // namespace ns_hkRootLevelContainer_ctor
 
 // @f4 0x141748c60
-namespace ns_hkRootLevelContainer_NamedVariant_ctor_char_void_hkClass {
+namespace ns_hkRootLevelContainer_NamedVariant_ctor_hkClass {
 struct ParseNode
 {
     uint64_t unk00;
@@ -21,16 +23,16 @@ struct ParseNode
     uint64_t unk10;
 };
 
-void hkStringPtr_ctor_void(void* node);
+void hkStringPtr_ctor(void* node);
 void hkStringPtr_operator_assign_char(void* node, void* value);
 void hkRefVariant_set(void* node, void* text, void* context);
 void* hkRefVariant_getClass(void* node);
 void* hkClass_getName(void* value);
 
-ParseNode* hkRootLevelContainer_NamedVariant_ctor_char_void_hkClass(ParseNode* node, void* first, void* text, void* context)
+ParseNode* hkRootLevelContainer_NamedVariant_ctor_char(ParseNode* node, void* first, void* text, void* context)
 {
-    hkStringPtr_ctor_void(node);
-    hkStringPtr_ctor_void(&node->unk08);
+    hkStringPtr_ctor(node);
+    hkStringPtr_ctor(&node->unk08);
     node->unk10 = 0;
     hkStringPtr_operator_assign_char(node, first);
     hkRefVariant_set(&node->unk10, text, context);
@@ -42,7 +44,7 @@ ParseNode* hkRootLevelContainer_NamedVariant_ctor_char_void_hkClass(ParseNode* n
     hkStringPtr_operator_assign_char(&node->unk08, converted);
     return node;
 }
-}   // namespace ns_hkRootLevelContainer_NamedVariant_ctor_char_void_hkClass
+}   // namespace ns_hkRootLevelContainer_NamedVariant_ctor_hkClass
 
 // @f4 0x141748eb0
 namespace ns_hkRootLevelContainer_findObjectByType {
@@ -179,7 +181,7 @@ namespace ns_hasRootLevelContainer {
 extern uint64_t hkClass_getName(uint64_t);
 extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 
-bool hasRootLevelContainer_hkVariant(int64_t argument1)
+bool hasRootLevelContainer(int64_t argument1)
 {
   uint64_t value1;
   int value2;
@@ -296,7 +298,7 @@ void hkRootLevelContainer_NamedVariant_operator_delete(void* p)
 }   // namespace ns_hkRootLevelContainer_NamedVariant_operator_delete
 
 // @f4 0x141749350
-namespace ns_hkRefVariant_operator_assign_hkRefVariant {
+namespace ns_hkRefVariant_operator_assign_hkRootLevelContainer {
 class hkReferencedObject
 {
 public:
@@ -365,7 +367,7 @@ void hkRefVariant::operator=(const hkRefVariant& other)
         m_pntr = newObject;
     }
 }
-}   // namespace ns_hkRefVariant_operator_assign_hkRefVariant
+}   // namespace ns_hkRefVariant_operator_assign_hkRootLevelContainer
 
 // @f4 0x141749400
 namespace ns_hkRootLevelContainer_NamedVariant_scalar_deleting_dtor {
@@ -467,7 +469,7 @@ void* hkRootLevelContainer_NamedVariant_getTypeName(State* state)
 }   // namespace ns_hkRootLevelContainer_NamedVariant_getTypeName
 
 // @f4 0x141749900
-namespace ns_hkRootLevelContainer_NamedVariant_set_char_void_hkClass {
+namespace ns_hkRootLevelContainer_NamedVariant_set_hkClass {
 void hkStringPtr_operator_assign_char(void* self, void* arg);
 void hkRefVariant_set(void* self, void* a, void* b);
 void* hkRefVariant_getClass(void* self);
@@ -489,4 +491,16 @@ void hkRootLevelContainer_NamedVariant_set(Obj* self, void* a, void* b, void* c)
     }
     hkStringPtr_operator_assign_char(&self->unk08, result);
 }
-}   // namespace ns_hkRootLevelContainer_NamedVariant_set_char_void_hkClass
+}   // namespace ns_hkRootLevelContainer_NamedVariant_set_hkClass
+
+// @f4 0x142ae17f0
+namespace ns_init_register_hasRootLevelContainer {
+extern unsigned char register_hasRootLevelContainer[];
+void hasRootLevelContainer();
+void hkContentPredicate_ctor(void*, int, const char*, void (*)());
+
+void init_register_hasRootLevelContainer()
+{
+    hkContentPredicate_ctor(register_hasRootLevelContainer, 0x14, "hasRootLevelContainer", hasRootLevelContainer);
+}
+}   // namespace ns_init_register_hasRootLevelContainer

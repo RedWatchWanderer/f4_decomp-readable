@@ -224,8 +224,8 @@ struct Object3
     void* m8;
 };
 
-extern unsigned char string_2956[];
-extern unsigned char string_556[];
+extern unsigned char str_platform_message[];
+extern unsigned char str_message[];
 void bnet_DataMap_Initialize(void*);
 int bnet_ElementNode_GetString(void*, const char*, void*);
 
@@ -250,7 +250,7 @@ Object2* Object::bnet_HttpResponse_GetErrorMessage(Object2* apData)
     void* value5 = (uint8_t*)this + 0x1de0;
 
     bnet_DataMap_Initialize(value4);
-    int result2 = bnet_ElementNode_GetString(value5, (const char*)string_2956, &value3);
+    int result2 = bnet_ElementNode_GetString(value5, (const char*)str_platform_message, &value3);
     if (result2 == 0)
     {
         (&result->m0)[0] = value3.m0;
@@ -259,7 +259,7 @@ Object2* Object::bnet_HttpResponse_GetErrorMessage(Object2* apData)
     }
 
     bnet_DataMap_Initialize(value4);
-    int result3 = bnet_ElementNode_GetString(value5, (const char*)string_556, &value3);
+    int result3 = bnet_ElementNode_GetString(value5, (const char*)str_message, &value3);
     if (0 == result3)
     {
         result->m0 = (&value3.m0)[0];
@@ -314,8 +314,8 @@ struct HttpResponse
 };
 
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* text);
-int bnet_impl_StringUtil_Compare_char_char_u_int64(const char* left, const char* right, size_t length);
-bool bnet_BasicSubString_char_operator_eq_char(const HttpHeader* header, const char* name);
+int bnet_impl_StringUtil_Compare_char_uint64(const char* left, const char* right, size_t length);
+bool bnet_BasicSubString_char_operator_eq_2(const HttpHeader* header, const char* name);
 
 // src: PDB 1.10.155, bnet::HttpResponse::GetHeaderValue.
 const HttpHeader::Value* bnet_HttpResponse_GetHeaderValue(const HttpResponse* response, const char* name)
@@ -336,7 +336,7 @@ const HttpHeader::Value* bnet_HttpResponse_GetHeaderValue(const HttpResponse* re
         const size_t nameLength = bnet_impl_StringUtil_CodePointLength_char(name);
         const size_t middleLength = middle->nameLength;
         const size_t& commonLength = nameLength < middleLength ? nameLength : middleLength;
-        int order = bnet_impl_StringUtil_Compare_char_char_u_int64(middle->name, name, commonLength);
+        int order = bnet_impl_StringUtil_Compare_char_uint64(middle->name, name, commonLength);
         if (order == 0 && middle->nameLength != nameLength)
             order = middle->nameLength > nameLength ? 1 : -1;
 
@@ -354,7 +354,7 @@ const HttpHeader::Value* bnet_HttpResponse_GetHeaderValue(const HttpResponse* re
     last = headers.allocated != headers.emptyBuffer
         ? headers.allocated + headers.count
         : headers.inlineHeaders + headers.count;
-    if (first != last && bnet_BasicSubString_char_operator_eq_char(first, name))
+    if (first != last && bnet_BasicSubString_char_operator_eq_2(first, name))
         return &first->value;
     return nullptr;
 }
@@ -380,12 +380,12 @@ bool bnet_HttpResponse_HasError(Object* object)
 
 // @f4 0x142682e60
 namespace ns_bnet_HttpResponse_IsSmaller {
-bool __cdecl bnet_BasicSubString_char_operator_lt_char(const void* value, const wchar_t* text);
+bool __cdecl bnet_BasicSubString_char_operator_lt_2(const void* value, const wchar_t* text);
 
 // src: reasoned tail-call wrapper for the wide-string match at 0x142682210
 bool __cdecl CompareWithWideStringThunk(const void* value, const wchar_t* text)
 {
-    return bnet_BasicSubString_char_operator_lt_char(value, text);
+    return bnet_BasicSubString_char_operator_lt_2(value, text);
 }
 }   // namespace ns_bnet_HttpResponse_IsSmaller
 
@@ -395,8 +395,8 @@ extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
 
-void bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(int severity, const char* format, ...);
-void bnet_impl_detail_FixedString_Append_19(void* destination, const char* text);
+void bnet_Logger_Log_bnet_BdkNetworkLogT_char(int severity, const char* format, ...);
+void bnet_impl_detail_FixedString_Append_char_512(void* destination, const char* text);
 
 struct HttpResponseHolder {
     int64_t unk00;
@@ -418,16 +418,16 @@ void bnet_HttpResponse_OnHeaderParseError(HttpResponseError* response, const cha
     if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 5)
     {
         if (bnet_Logger_s_maxDetail >= 1)
-            bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(5, "HttpResponse: Header Parse Error: Dump: %s", text);
+            bnet_Logger_Log_bnet_BdkNetworkLogT_char(5, "HttpResponse: Header Parse Error: Dump: %s", text);
         else
-            bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(5, "HttpResponse: Header Parse Error");
+            bnet_Logger_Log_bnet_BdkNetworkLogT_char(5, "HttpResponse: Header Parse Error");
     }
 
     HttpResponseHolder* holder = &response->holder;
     response->status = -102;
     holder->unk08 = 0;
     holder->unk10 = 0;
-    bnet_impl_detail_FixedString_Append_19(holder, text);
+    bnet_impl_detail_FixedString_Append_char_512(holder, text);
 }
 }   // namespace ns_bnet_HttpResponse_OnHeaderParseError
 
@@ -437,8 +437,8 @@ extern "C" {
     extern void* bnet_Logger_s_logFct;
     extern int bnet_Logger_s_minSeverity;
     extern int bnet_Logger_s_maxDetail;
-    void bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(int level, const char* message, ...);
-    void bnet_impl_detail_FixedString_Append_19(void* header, void* data);
+    void bnet_Logger_Log_bnet_BdkNetworkLogT_char(int level, const char* message, ...);
+    void bnet_impl_detail_FixedString_Append_char_512(void* header, void* data);
 }
 
 struct HttpResponseHeader
@@ -461,15 +461,15 @@ void bnet_HttpResponse_OnStatusParseError(HttpResponse* object, void* data)
     if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 5)
     {
         if (bnet_Logger_s_maxDetail >= 1)
-            bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(5, "HttpResponse: Status Parse Error: Dump: %s", data);
+            bnet_Logger_Log_bnet_BdkNetworkLogT_char(5, "HttpResponse: Status Parse Error: Dump: %s", data);
         else
-            bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(5, "HttpResponse: Status Parse Error");
+            bnet_Logger_Log_bnet_BdkNetworkLogT_char(5, "HttpResponse: Status Parse Error");
     }
     HttpResponseHeader* header = &object->unknown020;
     object->unknown018 = -101;
     header->unknown008 = 0;
     header->unknown010 = 0;
-    bnet_impl_detail_FixedString_Append_19(header, data);
+    bnet_impl_detail_FixedString_Append_char_512(header, data);
 }
 }   // namespace ns_bnet_HttpResponse_OnStatusParseError
 
@@ -483,14 +483,14 @@ struct HttpStatusLine
     size_t reasonLength;
 };
 
-const char* bnet_impl_StringUtil_FindChar_char_char(const char* text, char character);
+const char* bnet_impl_StringUtil_FindChar_char(const char* text, char character);
 const char* bnet_impl_StringUtil_FindString_2(const char* text, const char* fragment);
 void bnet_HttpResponse_OnStatusParseError(HttpStatusLine* status, const char* line);
 void bnet_HttpResponse_SetStatusCategory(HttpStatusLine* status, char firstDigit);
 
 const char* bnet_HttpResponse_ParseHttpStatusAndReason(HttpStatusLine* status, const char* line)
 {
-    const char* codeStart = bnet_impl_StringUtil_FindChar_char_char(line, ' ');
+    const char* codeStart = bnet_impl_StringUtil_FindChar_char(line, ' ');
     if (!codeStart)
     {
         bnet_HttpResponse_OnStatusParseError(status, line);
@@ -498,7 +498,7 @@ const char* bnet_HttpResponse_ParseHttpStatusAndReason(HttpStatusLine* status, c
     }
 
     ++codeStart;
-    const char* reasonStart = bnet_impl_StringUtil_FindChar_char_char(codeStart, ' ');
+    const char* reasonStart = bnet_impl_StringUtil_FindChar_char(codeStart, ' ');
     if (!reasonStart || reasonStart - codeStart != 3)
     {
         bnet_HttpResponse_OnStatusParseError(status, line);
@@ -530,11 +530,11 @@ extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
 extern void* bnet_Logger_s_logFct;
 
-void bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(int32_t, const char*, ...);
+void bnet_Logger_Log_bnet_BdkNetworkLogT_char(int32_t, const char*, ...);
 extern "C" size_t bnet_impl_StringUtil_CodePointLength_char(const char*);
-void bnet_impl_detail_FixedString_Append_14(void*, const char*, size_t);
+void bnet_impl_detail_FixedString_Append_char_512_0_uint64(void*, const char*, size_t);
 extern "C" char* bnet_impl_StringUtil_FindString_2(const char*, const char*);
-extern "C" int bnet_impl_StringUtil_AsciiCaseCompare_char_char_u_int64(const char*, const char*, size_t);
+extern "C" int bnet_impl_StringUtil_AsciiCaseCompare_uint64(const char*, const char*, size_t);
 
 const char* bnet_HttpResponse_ParseHttpStatusAndReason(uint64_t*, const char*);
 void bnet_HttpResponse_ParseHeaders(uint64_t*, const char*);
@@ -543,7 +543,7 @@ static inline void assign_str(uint64_t* dst, const char* s)
 {
     dst[1] = 0;
     *(uint8_t*)(dst + 2) = 0;
-    bnet_impl_detail_FixedString_Append_14(dst, s, bnet_impl_StringUtil_CodePointLength_char(s));
+    bnet_impl_detail_FixedString_Append_char_512_0_uint64(dst, s, bnet_impl_StringUtil_CodePointLength_char(s));
 }
 
 void bnet_HttpResponse_ParseResponseString(uint64_t* self, const char* apResponse)
@@ -554,11 +554,11 @@ void bnet_HttpResponse_ParseResponseString(uint64_t* self, const char* apRespons
         {
             if (bnet_Logger_s_maxDetail >= 1)
             {
-                bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(5, "HttpResponse: Status Parse Error: Dump: %s", "(null)");
+                bnet_Logger_Log_bnet_BdkNetworkLogT_char(5, "HttpResponse: Status Parse Error: Dump: %s", "(null)");
             }
             else
             {
-                bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(5, "HttpResponse: Status Parse Error");
+                bnet_Logger_Log_bnet_BdkNetworkLogT_char(5, "HttpResponse: Status Parse Error");
             }
         }
         *(uint32_t*)(self + 3) = 0xffffff9b;
@@ -567,7 +567,7 @@ void bnet_HttpResponse_ParseResponseString(uint64_t* self, const char* apRespons
     }
 
     char* crlf = bnet_impl_StringUtil_FindString_2(apResponse, "\r\n");
-    if (crlf != 0 && bnet_impl_StringUtil_AsciiCaseCompare_char_char_u_int64(crlf, "\r\n\r\nhttp", 8) == 0)
+    if (crlf != 0 && bnet_impl_StringUtil_AsciiCaseCompare_uint64(crlf, "\r\n\r\nhttp", 8) == 0)
     {
         apResponse = bnet_HttpResponse_ParseHttpStatusAndReason(self, apResponse);
         if (*(int32_t*)((uint8_t*)self + 4) != 200)
@@ -604,13 +604,13 @@ void bnet_HttpResponse_SetStatusCategory(int* result, char code)
 // @f4 0x1426b6c30
 namespace ns_bnet_HttpResponse_dtor {
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void* pBlock);
-void bnet_impl_Array_dtor_2(void* pObject);
+void bnet_impl_Array_dtor_ElementNode(void* pObject);
 
 struct ChannelSet
 {
     void* pFirst;
 
-    ~ChannelSet() { bnet_impl_Array_dtor_2(this); }
+    ~ChannelSet() { bnet_impl_Array_dtor_ElementNode(this); }
 };
 
 struct BlockArray

@@ -88,19 +88,19 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 };
 
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDSubtitleDisplayEvent > >::EventSource  // src: modding community (Buffout 4 PDB)
-BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDSubtitleDisplayEvent > >* BSTGlobalEvent_EventSource_ctor_HUDSubtitleText(void* storage,
+BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDSubtitleDisplayEvent > >* BSTGlobalEvent_EventSource_ctor_HUDSubtitleDisplayEvent(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDSubtitleDisplayEvent > >* BSTSingletonSDMBase_pinstanceS_251;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_149[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDSubtitleDisplayEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDSubtitleDisplayEvent;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDSubtitleDisplayEvent[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent > >(BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent > >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_251) {
-        BSTSingletonSDMBase_pinstanceS_251 = BSTGlobalEvent_EventSource_ctor_HUDSubtitleText(BSTSingletonSDMOpStaticBuffer_cBuffer_149, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDSubtitleDisplayEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDSubtitleDisplayEvent = BSTGlobalEvent_EventSource_ctor_HUDSubtitleDisplayEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDSubtitleDisplayEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_251->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDSubtitleDisplayEvent->RegisterSink(sink);
 }

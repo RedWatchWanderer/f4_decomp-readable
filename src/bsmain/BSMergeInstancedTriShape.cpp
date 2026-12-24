@@ -11,8 +11,8 @@
 // @f4 0x141cd7c60
 namespace ns_BSMergeInstancedTriShape_CopyMembers {
 uint64_t BSTriShape_CopyMembers();
-uint64_t BSGraphics_Renderer_IncRef_BSGraphics_ByteBuffer(uint64_t, uint64_t);
-uint64_t BSGraphics_Renderer_IncRef_BSGraphics_StructuredBuffer(uint64_t, uint64_t);
+uint64_t BSGraphics_Renderer_IncRef_ByteBuffer(uint64_t, uint64_t);
+uint64_t BSGraphics_Renderer_IncRef_StructuredBuffer(uint64_t, uint64_t);
 
 extern unsigned char BSGraphics_gRenderer[];
 
@@ -25,19 +25,19 @@ uint64_t BSMergeInstancedTriShape_CopyMembers(uint64_t arg1, uint64_t arg2)
         if (value3 == 0) {
             return callResult1;
         }
-        const uint64_t callResult2 = BSGraphics_Renderer_IncRef_BSGraphics_ByteBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value3);
+        const uint64_t callResult2 = BSGraphics_Renderer_IncRef_ByteBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value3);
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x178);
         *reinterpret_cast<uint64_t*>(arg2 + 0x178) = value5;
         return value5;
     }
-    const uint64_t callResult2 = BSGraphics_Renderer_IncRef_BSGraphics_StructuredBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value2);
+    const uint64_t callResult2 = BSGraphics_Renderer_IncRef_StructuredBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value2);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x170);
     *reinterpret_cast<uint64_t*>(arg2 + 0x170) = value4;
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x178);
     if (value6 == 0) {
         return value4;
     }
-    BSGraphics_Renderer_IncRef_BSGraphics_ByteBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value6);
+    BSGraphics_Renderer_IncRef_ByteBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value6);
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1 + 0x178);
     *reinterpret_cast<uint64_t*>(arg2 + 0x178) = value8;
     return value8;
@@ -95,7 +95,7 @@ bool BSMergeInstancedTriShape_IsEqual(const BSMergeInstancedTriShape*)
 }   // namespace ns_BSMergeInstancedTriShape_IsEqual
 
 // @f4 0x141cd7e00
-namespace ns_BSMergeInstancedTriShape_ctor_void {
+namespace ns_BSMergeInstancedTriShape_ctor {
 struct Object
 {
 	void** pVtable;
@@ -104,17 +104,17 @@ struct Object
 	unsigned __int64 u178;
 };
 extern void* BSMergeInstancedTriShape_vftable[];
-void BSTriShape_ctor_void(Object* apThis);
+void BSTriShape_ctor(Object* apThis);
 
-Object* BSMergeInstancedTriShape_ctor_void(Object* apThis)
+Object* BSMergeInstancedTriShape_ctor(Object* apThis)
 {
-	BSTriShape_ctor_void(apThis);
+	BSTriShape_ctor(apThis);
 	apThis->pVtable = BSMergeInstancedTriShape_vftable;
 	apThis->u170 = 0;
 	apThis->u178 = 0;
 	return apThis;
 }
-}   // namespace ns_BSMergeInstancedTriShape_ctor_void
+}   // namespace ns_BSMergeInstancedTriShape_ctor
 
 // @f4 0x141cd7e40
 namespace ns_BSMergeInstancedTriShape_ctor_BSTriShape {
@@ -122,8 +122,8 @@ extern char BSMergeInstancedTriShape_vftable;
 extern float NiPoint3_UNIT_ALL;
 extern float NiPoint3_UNIT_ALL_y;
 extern float NiPoint3_UNIT_ALL_z;
-extern char BSTScatterTableKernel_deadbeef_38;
-extern char BSTScatterTableKernel_deadbeef_39;
+extern char BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
+extern char BSTScatterTableKernel_deadbeef_NiObject_bool_256;
 extern uint32_t NiObjectNET_ms_eCopyType;
 extern uint8_t NiObjectNET_ms_cAppendCharacter;
 
@@ -170,14 +170,14 @@ struct StackData
     Local2 local2;
 };
 
-extern "C" void BSTriShape_ctor_void(ShapeObject* shape, void* record);
+extern "C" void BSTriShape_ctor(ShapeObject* shape, void* record);
 extern "C" void BSTriShape_CopyMembers(void* record, ShapeObject* shape, void* scratch);
-extern "C" void BSTScatterTableBase_dtor_BGSGrassManager_2(Local2* data);
-extern "C" void BSTScatterTableBase_dtor_BGSGrassManager(Local1* data);
+extern "C" void BSTScatterTableBase_dtor_NiObject_bool_256(Local2* data);
+extern "C" void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(Local1* data);
 
 ShapeObject* BSMergeInstancedTriShape_ctor_BSTriShape(ShapeObject* shape, void* record)
 {
-    BSTriShape_ctor_void(shape, record);
+    BSTriShape_ctor(shape, record);
     shape->vtable = &BSMergeInstancedTriShape_vftable;
     shape->unk170 = 0;
     shape->unk178 = 0;
@@ -189,9 +189,9 @@ ShapeObject* BSMergeInstancedTriShape_ctor_BSTriShape(ShapeObject* shape, void* 
     data.local2.unk30 = NiPoint3_UNIT_ALL;
     data.local2.unk34 = NiPoint3_UNIT_ALL_y;
     data.local2.unk38 = NiPoint3_UNIT_ALL_z;
-    data.local1.unk10 = &BSTScatterTableKernel_deadbeef_38;
+    data.local1.unk10 = &BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
     data.local1.unk20 = 0;
-    data.local2.unk10 = &BSTScatterTableKernel_deadbeef_39;
+    data.local2.unk10 = &BSTScatterTableKernel_deadbeef_NiObject_bool_256;
     data.local2.unk04 = 0;
     data.local2.unk08 = 0;
     data.local2.unk28 = NiObjectNET_ms_eCopyType;
@@ -200,8 +200,8 @@ ShapeObject* BSMergeInstancedTriShape_ctor_BSTriShape(ShapeObject* shape, void* 
     data.local2.unk2c = NiObjectNET_ms_cAppendCharacter;
 
     BSTriShape_CopyMembers(record, shape, &data.scratch);
-    BSTScatterTableBase_dtor_BGSGrassManager_2(&data.local2);
-    BSTScatterTableBase_dtor_BGSGrassManager(&data.local1);
+    BSTScatterTableBase_dtor_NiObject_bool_256(&data.local2);
+    BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(&data.local1);
     return shape;
 }
 }   // namespace ns_BSMergeInstancedTriShape_ctor_BSTriShape
@@ -223,8 +223,8 @@ extern "C" char BSMergeInstancedTriShape_vftable[];
 extern "C" char BSGraphics_gRenderer[];
 extern "C" char BSGraphics_gRenderer[];
 
-extern "C" void BSGraphics_Renderer_DecRef_BSGraphics_StructuredBuffer(void* allocator, void* block);
-extern "C" void BSGraphics_Renderer_DecRef_BSGraphics_ByteBuffer(void* allocator, void* block);
+extern "C" void BSGraphics_Renderer_DecRef_StructuredBuffer(void* allocator, void* block);
+extern "C" void BSGraphics_Renderer_DecRef_ByteBuffer(void* allocator, void* block);
 extern "C" void BSTriShape_dtor(Object* self);
 
 // Releases the two blocks and runs the base destructor.  src: reasoned name
@@ -234,13 +234,13 @@ void BSMergeInstancedTriShape_dtor(Object* self)
 
     if (self->field170 != NULL)
     {
-        BSGraphics_Renderer_DecRef_BSGraphics_StructuredBuffer(BSGraphics_gRenderer, self->field170);
+        BSGraphics_Renderer_DecRef_StructuredBuffer(BSGraphics_gRenderer, self->field170);
         self->field170 = NULL;
     }
 
     if (self->field178 != NULL)
     {
-        BSGraphics_Renderer_DecRef_BSGraphics_ByteBuffer(BSGraphics_gRenderer, self->field178);
+        BSGraphics_Renderer_DecRef_ByteBuffer(BSGraphics_gRenderer, self->field178);
         self->field178 = NULL;
     }
 
@@ -383,7 +383,7 @@ void BSMergeInstancedTriShape_SetupShapeIdLookupTable(Object* apThis, unsigned _
 
 // @f4 0x141cd8220
 namespace ns_BSMergeInstancedTriShape_OnVisible {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 struct Settings {
     uint8_t pad0[0x11d];
@@ -401,8 +401,8 @@ void BSGeometry_OnVisible(void* data, void* value) throw();
 
 struct ContextGuard {
     int saved;
-    ContextGuard(int value) { saved = etMemContextS_2; etMemContextS_2 = value; }
-    ~ContextGuard() { etMemContextS_2 = saved; }
+    ContextGuard(int value) { saved = etMemContextS; etMemContextS = value; }
+    ~ContextGuard() { etMemContextS = saved; }
 };
 
 class Data {
@@ -477,7 +477,7 @@ class NiRTTI;
 class BSMergeInstancedTriShape;
 extern const NiRTTI BSMergeInstancedTriShape_ms_RTTI;
 
-// src: RTTI identifies the receiver of BSMergeInstancedTriShape_GetRTTI_void. The modding community identifies slot 2 as GetRTTI.
+// src: RTTI identifies the receiver of BSMergeInstancedTriShape_GetRTTI_2. The modding community identifies slot 2 as GetRTTI.
 const NiRTTI* BSMergeInstancedTriShape_GetRTTI(const BSMergeInstancedTriShape*)
 {
     return &BSMergeInstancedTriShape_ms_RTTI;

@@ -1,16 +1,19 @@
 // Functions of shared/misc/BGSLocalizedString in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include "MemoryManager.h"
 #include <new>
 #include <stdlib.h>
 #include <string.h>
+#include "BSFixedString.h"
+#include <intrin.h>
 #include "BSSpinLock.h"
 
 // @f4 0x1401b3400
 namespace ns_BGSLocalizedStringDL_GetText {
-extern const char pTagPrefixC_BGSLocalizedString[];
-extern "C" __declspec(thread) int etMemContextS_2;
+extern const char pTagPrefixC[];
+extern "C" __declspec(thread) int etMemContextS;
 
 class TESFile;
 
@@ -55,7 +58,7 @@ using BGSLocalizedStrings::ScrapStringBuffer;
 bool TESFile_QDelocalized(TESFile& file);
 
 namespace {
-ScrapStringBuffer LoadTextFromTESFile_TESFile(TESFile& file);
+ScrapStringBuffer LoadTextFromTESFile(TESFile& file);
 }
 
 class BGSLocalizedStringDL {
@@ -70,15 +73,15 @@ private:
 
 struct AllocationTagScope {
     int saved;
-    explicit AllocationTagScope(int value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~AllocationTagScope() { etMemContextS_2 = saved; }
+    explicit AllocationTagScope(int value) : saved(etMemContextS) { etMemContextS = value; }
+    ~AllocationTagScope() { etMemContextS = saved; }
 };
 
 inline bool HasTagPrefix(const char* text)
 {
     bool tagged = false;
     if (text)
-        tagged = strncmp(text, pTagPrefixC_BGSLocalizedString, 4) == 0;
+        tagged = strncmp(text, pTagPrefixC, 4) == 0;
     return tagged;
 }
 
@@ -90,7 +93,7 @@ ScrapStringBuffer BGSLocalizedStringDL::GetText(TESFile& arFile) const
     if (TESFile_QDelocalized(arFile)) {
         result = ResolveID(arFile);
     } else {
-        result = LoadTextFromTESFile_TESFile(arFile);
+        result = LoadTextFromTESFile(arFile);
         const char* text = result.GetString();
         if (HasTagPrefix(text))
             result.Offset = 13;
@@ -99,14 +102,156 @@ ScrapStringBuffer BGSLocalizedStringDL::GetText(TESFile& arFile) const
 }
 }   // namespace ns_BGSLocalizedStringDL_GetText
 
+// @f4 0x1401b3520
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+namespace ns_BGSLocalizedStringDL_ResolveID {
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+
+struct MemoryContextScope {
+    MemoryContextScope(uint32_t c) : uiPrevious(etMemContextS) { etMemContextS = c; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
+    uint32_t uiPrevious;
+};
+
+namespace BSCRC32 {
+    void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 auiData, unsigned int auiInitial);
+}
+
+template<class T> __forceinline void Swap(T& a, T& b) { T t = a; a = b; b = t; }
+namespace BGSLocalizedStrings {
+    struct ScrapStringBuffer {
+        ScrapStringBuffer() : Offset(0) {}
+        ScrapStringBuffer(uint64_t auiSize) : Buffer(auiSize, 8), Offset(0) {}
+        ScrapStringBuffer(uint64_t auiSize, const char* apText) : Buffer(auiSize, 8), Offset(0) { strcpy_s(static_cast<char*>(Buffer.pPtr), auiSize, apText); }
+        ScrapStringBuffer& operator=(ScrapStringBuffer&& arRHS) {
+            Swap(arRHS.Buffer.pPtr, Buffer.pPtr);
+            Offset = arRHS.Offset;
+            return *this;
+        }
+        char* GetString() { return static_cast<char*>(Buffer.pPtr) + Offset; }
+        MemoryManager::AutoScrapBuffer Buffer;
+        unsigned __int64 Offset;
+    };
+}
+
+class TESFile {
+public:
+    int m_lastError;
+    TESFile* pThreadSafeParent;
+    char cPad10[0x60];
+    char m_Filename[260];
+};
+
+namespace {
+class StringFileInfo {
+public:
+    StringFileInfo(const char* apFilename, const char* apExt, bool abStoreStringBlock);
+    BGSLocalizedStrings::ScrapStringBuffer ResolveID(unsigned int auiID);
+    char cData[0x38];
+};
+}
+
+struct NoOpPreviousValueFunctor {};
+
+struct StringFileEntry {
+    BSFixedString kKey;
+    StringFileInfo* pValue;
+    StringFileEntry* pNext;
+};
+
+struct StringFileTable {
+    bool BSTScatterTableKernel_SetAt_BSFixedString_StringFileInfo_NoOpPreviousValueFunctor(StringFileEntry* apEntries, unsigned int auiHash, const BSFixedString& arKey, StringFileInfo* const& arValue, NoOpPreviousValueFunctor& arFunctor);
+    void BSTScatterTableBase_Rehash_StringFileInfo();
+
+    static unsigned int Hash(const BSFixedString& arKey) {
+        unsigned int uiHash;
+        BSCRC32::GenerateCRC(uiHash, reinterpret_cast<unsigned __int64>(arKey.pData), 0);
+        return uiHash;
+    }
+
+    bool GetAt(const BSFixedString& arKey, StringFileInfo*& arValue) const {
+        unsigned int uiHash = Hash(arKey);
+        StringFileEntry* pResult = 0;
+        if (pEntries) {
+            StringFileEntry* pEntry = &pEntries[uiHash & (uiCapacity - 1)];
+            if (pEntry && pEntry->pNext) {
+                do {
+                    if (pEntry->kKey.pData == arKey.pData) { pResult = pEntry; break; }
+                    pEntry = pEntry->pNext;
+                } while (pEntry && pEntry != pSentinel);
+            }
+        }
+        const bool bFound = pResult != 0;
+        if (bFound) { arValue = pResult->pValue; return true; }
+        return bFound;
+    }
+
+    void SetAt(const BSFixedString& arKey, StringFileInfo* apValue) {
+        unsigned int uiHash = Hash(arKey);
+        NoOpPreviousValueFunctor kFunctor;
+        while (!BSTScatterTableKernel_SetAt_BSFixedString_StringFileInfo_NoOpPreviousValueFunctor(pEntries, uiHash, arKey, apValue, kFunctor))
+            BSTScatterTableBase_Rehash_StringFileInfo();
+    }
+
+    unsigned int uiPad0;
+    unsigned int uiCapacity;
+    unsigned int uiFree;
+    unsigned int uiLastFree;
+    StringFileEntry* pSentinel;
+    void* pPad18;
+    StringFileEntry* pEntries;
+};
+
+extern StringFileTable DLInfoMap_at_8;
+extern const char* pDLStringsFileExtC;
+extern bool bKeepDLStringBlocksLoaded_uValue_str;
+extern const char str_empty[1];
+
+template<class T> __forceinline T Id(T v) { return v; }
+__forceinline StringFileInfo* CreateAt(void* pMemory, const BSFixedString& arName) {
+    bool bFlag = bKeepDLStringBlocksLoaded_uValue_str;
+    return ::new (pMemory) StringFileInfo(arName.QString(), pDLStringsFileExtC, bFlag);
+}
+class BGSLocalizedStringDL {
+    BGSLocalizedStrings::ScrapStringBuffer ResolveID(const TESFile& arFile) const;
+public:
+    unsigned int uiID;
+};
+
+// src: PC_PDB_2019 0x1401b3520
+BGSLocalizedStrings::ScrapStringBuffer BGSLocalizedStringDL::ResolveID(const TESFile& arFile) const
+{
+    MemoryContextScope kScope(0x61);
+    BGSLocalizedStrings::ScrapStringBuffer kResult;
+    if (!uiID) {
+        BGSLocalizedStrings::ScrapStringBuffer kEmpty(1);
+        strcpy_s(kEmpty.GetString(), 1, str_empty);
+        kResult = static_cast<BGSLocalizedStrings::ScrapStringBuffer&&>(kEmpty);
+    } else {
+        BSFixedString filename(arFile.m_Filename);
+        StringFileInfo* info;
+        bool bFound = DLInfoMap_at_8.GetAt(filename, info);
+        if (!bFound || !info) {
+            void* pMemory = MemoryManager::Instance().Allocate(0x38, 0, false);
+            StringFileInfo* pNew;
+            DLInfoMap_at_8.SetAt(filename, pMemory ? (pNew = CreateAt(pMemory, filename)) + 0 : (pNew = 0) + 0);
+            info = pNew;
+        }
+        if (uiID & 1) kResult = info->ResolveID(uiID); else kResult = info->ResolveID(uiID);
+    }
+    return kResult;
+}
+}   // namespace ns_BGSLocalizedStringDL_ResolveID
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+
 // @f4 0x1401b37a0
 namespace ns_BGSLocalizedStringIL_LoadChunk {
 // The thread's memory-context guard (the name is a guess): files the allocations made in its scope under one context.
 class MemoryContextScope
 {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -254,14 +399,14 @@ void StringFileInfo_ResolveID(BGSLocalizedStringFileMgr* apMgr, unsigned int aui
 // constructs the string-file manager for a file in apMemory and returns it
 BGSLocalizedStringFileMgr* StringFileInfo_ctor(void* apMemory, const char* apFilename, void* apLanguage, bool abFlag) throw();
 
-extern __declspec(thread) int etMemContextS_2;   // the thread's current memory context
+extern __declspec(thread) int etMemContextS;   // the thread's current memory context
 
 // restores the thread's memory context when it leaves scope
 class MemoryContextScope
 {
 public:
-    MemoryContextScope(int aiContext) : iprevious(etMemContextS_2) { etMemContextS_2 = aiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = iprevious; }
+    MemoryContextScope(int aiContext) : iprevious(etMemContextS) { etMemContextS = aiContext; }
+    ~MemoryContextScope() { etMemContextS = iprevious; }
 
     int iprevious;
 };
@@ -278,8 +423,8 @@ class FileMgrMap
 {
 public:
     // inserts at the hash; aruiSlot is the hash from the lookup; false when the table must grow first
-    bool BSTScatterTableKernel_SetAt_BGSLocalizedString_3(FileMgrEntry* apEntries, unsigned int auiCRC, const BSFixedString& arKey, BGSLocalizedStringFileMgr*& arValue, unsigned int& aruiSlot) throw();
-    void BSTScatterTableBase_Rehash_BGSLocalizedString_3() throw();   // grows the table
+    bool BSTScatterTableKernel_SetAt_BSFixedString_StringFileInfo_NoOpPreviousValueFunctor(FileMgrEntry* apEntries, unsigned int auiCRC, const BSFixedString& arKey, BGSLocalizedStringFileMgr*& arValue, unsigned int& aruiSlot) throw();
+    void BSTScatterTableBase_Rehash_StringFileInfo() throw();   // grows the table
 
     static unsigned int Hash(const BSFixedString& arKey)
     {
@@ -318,8 +463,8 @@ public:
     void SetAt(const BSFixedString& arKey, BGSLocalizedStringFileMgr*& arValue, unsigned int& uiSlot)
     {
         unsigned int uiCRC = Hash(arKey);
-        while (!BSTScatterTableKernel_SetAt_BGSLocalizedString_3(pEntries, uiCRC, arKey, arValue, uiSlot))
-            BSTScatterTableBase_Rehash_BGSLocalizedString_3();
+        while (!BSTScatterTableKernel_SetAt_BSFixedString_StringFileInfo_NoOpPreviousValueFunctor(pEntries, uiCRC, arKey, arValue, uiSlot))
+            BSTScatterTableBase_Rehash_StringFileInfo();
     }
 
     unsigned int uiPad00;          // 00
@@ -334,7 +479,7 @@ public:
 extern FileMgrMap ILInfoMap_at_8;
 extern unsigned int BSFixedStringCS_QEmptyString_local_static_guard;      // guard bits of the shared empty string below
 extern BSFixedStringCS BSFixedStringCS_QEmptyString_empty;   // the shared empty string
-extern const char string_2[];      // ""
+extern const char str_empty[];      // ""
 void __cdecl atexit_BSFixedStringCS_QEmptyString_empty();           // destroys BSFixedStringCS_QEmptyString_empty at exit
 extern void* pILStringsFileExtC;
 extern bool bKeepILStringBlocksLoaded_uValue_str;
@@ -354,7 +499,7 @@ void BGSLocalizedStringIL::ResolveID(const TESFile& arFile, unsigned int auiID)
         if (!(BSFixedStringCS_QEmptyString_local_static_guard & 1))
         {
             BSFixedStringCS_QEmptyString_local_static_guard |= 1;
-            new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS(string_2);
+            new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS(str_empty);
             atexit(atexit_BSFixedStringCS_QEmptyString_empty);
         }
         BSFixedStringCS::operator=(BSFixedStringCS_QEmptyString_empty);
@@ -389,8 +534,8 @@ namespace ns_UpdateTaggedString {
 class MemoryContextScope
 {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -484,7 +629,7 @@ void** AssignStringHandle(void** handle, const char* string);
 int ExtractID(const char* text);
 
 // Replaces the "<ID=XXXXXXXX>" prefix of the string with the given form ID (or adds one).
-bool TagifyString_BSFixedStringCS_u_int(BSFixedStringCS* string, uint32_t formID)
+bool TagifyString(BSFixedStringCS* string, uint32_t formID)
 {
     bool result = true;
     unsigned int size = string->QLength() + 14;
@@ -513,14 +658,258 @@ bool TagifyString_BSFixedStringCS_u_int(BSFixedStringCS* string, uint32_t formID
 }
 }   // namespace ns_TagifyString
 
-// @f4 0x1401b79d0
-namespace ns_StringFileInfo_ResolveID_u_int {
-extern const char string_2[];
-extern const char pTagPrefixC_BGSLocalizedString[];
-extern const char string_65[];
-extern const char* pEmptyString_2;
+// @f4 0x1401b5780
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+namespace ns_PersistentStringInfo_ctor {
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+template <class T> struct BSTSmartPointerIntrusiveRefCount;
+template <class T, template <class> class Policy> class BSTSmartPointer;
+
+namespace BSResource {
+enum class ErrorCode : unsigned { Success = 0 };
+enum class SeekMode : unsigned;
+struct Info;
+class StreamBase {
+  public:
+    virtual ~StreamBase();
+    virtual ErrorCode DoOpen() = 0;
+    virtual void DoClose() = 0;
+    virtual unsigned long long DoGetKey() const;
+    virtual ErrorCode DoGetInfo(Info &) const;
+    unsigned totalSize;
+    long flags;
+};
+class Stream : public StreamBase {
+  public:
+    virtual void DoClone(BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount> &) const = 0;
+    virtual ErrorCode DoRead(void *, size_t, size_t &) const = 0;
+    virtual ErrorCode DoReadAt(void *, size_t, size_t, size_t &) const;
+    virtual ErrorCode DoWrite(const void *, size_t, size_t &) const = 0;
+    virtual ErrorCode DoSeek(long long, SeekMode, size_t &) const = 0;
+    bool Open(bool eager) {
+        long mode = eager ? 14 : 10;
+        long before;
+        do {
+            before = flags;
+        } while (_InterlockedCompareExchange(&flags, before | mode, before) != before);
+        return DoOpen() == ErrorCode::Success;
+    }
+    bool Read(void *destination, size_t length, size_t &actual) {
+        return !(flags & 1) && DoRead(destination, length, actual) == ErrorCode::Success && actual == length;
+    }
+    void Close() {
+        long before;
+        do {
+            before = flags;
+        } while (_InterlockedCompareExchange(&flags, before & ~14L, before) != before);
+        DoClose();
+    }
+    void Release() {
+        long observed = flags, previous, next;
+        do {
+            previous = observed;
+            next = previous - 0x1000;
+            observed = _InterlockedCompareExchange(&flags, next, previous);
+        } while (observed != previous);
+        if (!(next & 0xfffff000u))
+            delete this;
+    }
+};
+} // namespace BSResource
+template <> class BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> {
+  public:
+    BSResource::Stream *stream;
+    BSTSmartPointer() : stream(0) {}
+    void reset() {
+        BSResource::Stream *old = stream;
+        if (old) {
+            stream = 0;
+            old->Release();
+        }
+    }
+    ~BSTSmartPointer() {
+        if (stream)
+            stream->Release();
+    }
+};
+namespace BSResource {
+class Location;
+ErrorCode GetOrCreateStream(const char *, BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount> &, bool,
+                            Location *);
+}
+
+extern const char str_s_s_s_s[];
+extern int BSsprintf(char *, size_t, const char *, ...);
+extern const char *sLanguage_uValue_str, *pStringsFileDirPathC;
+extern __declspec(thread) unsigned etMemContextS;
+extern const char str_empty[];
+inline const BSFixedString &BSShaderDataEmptyPath() {
+    static BSFixedString empty(str_empty);
+    return empty;
+}
+class BSFixedStringCS {
+  public:
+    BSFixedStringCS();
+    BSFixedStringCS(const BSFixedStringCS &);
+    ~BSFixedStringCS();
+    BSFixedStringCS &operator=(const BSFixedStringCS &);
+    BSFixedStringCS &operator<<(const char *);
+    BSStringPool::Entry *pData;
+};
+extern bool TagifyString(BSFixedStringCS &, unsigned);
 extern bool bReconstructIDTags_uValue_str;
-extern "C" __declspec(thread) int etMemContextS_2;
+namespace BSCRC32 {
+void GenerateCRC(unsigned &, unsigned, unsigned);
+}
+struct StringEntry {
+    unsigned key;
+    BSFixedStringCS value;
+    StringEntry *next;
+    StringEntry(unsigned id, const BSFixedStringCS &text, StringEntry *successor)
+        : key(id), value(text), next(successor) {}
+};
+extern StringEntry BSTScatterTableKernel_deadbeef_uint_BSFixedStringCS;
+struct StringScatterTable {
+    unsigned allocatorState, capacity, freeCount, freeIndex;
+    StringEntry *sentinel;
+    void *allocator;
+    StringEntry *entries;
+    void BSTScatterTableBase_ReserveImpl_BSFixedStringCS(unsigned);
+    void BSTScatterTableBase_Rehash_uint_BSFixedStringCS();
+    StringScatterTable() : capacity(0), freeCount(0), freeIndex(0), sentinel(&BSTScatterTableKernel_deadbeef_uint_BSFixedStringCS), entries(0) {}
+    static __forceinline void construct(StringEntry &entry, unsigned key, const BSFixedStringCS &value,
+                                        StringEntry *next) {
+        new (&entry) StringEntry(key, value, next);
+    }
+    static __forceinline unsigned Hash(const unsigned &key) {
+        unsigned crc;
+        BSCRC32::GenerateCRC(crc, key, 0);
+        return crc;
+    }
+    __forceinline unsigned HashToIndex(unsigned auiHashValue) const { return auiHashValue & (capacity - 1u); }
+    __forceinline StringEntry *HashToEntry(StringEntry *apTable, unsigned auiHashValue) const {
+        return &apTable[HashToIndex(auiHashValue)];
+    }
+    __forceinline bool SetAtImpl(const unsigned &aKey, const BSFixedStringCS &aValue) {
+        const unsigned hashValue = Hash(aKey);
+        while (!SetAt(entries, hashValue, aKey, aValue))
+            BSTScatterTableBase_Rehash_uint_BSFixedStringCS();
+        return true;
+    }
+    __forceinline bool SetAt(StringEntry *table, unsigned hashValue, const unsigned &key,
+                             const BSFixedStringCS &value) {
+        if (table) {
+            const unsigned mask = capacity - 1;
+            StringEntry *bucket = HashToEntry(table, hashValue);
+            if (!bucket->next) {
+                construct(*bucket, key, value, sentinel);
+                --freeCount;
+                return true;
+            }
+            StringEntry *entry = bucket;
+            do {
+                if (entry->key == key) {
+                    entry->value = value;
+                    return true;
+                }
+                entry = entry->next;
+            } while (entry != sentinel);
+            StringEntry *freeEntry = 0;
+            const unsigned available = freeCount;
+            if (!available)
+                return false;
+            while (!freeEntry) {
+                freeIndex = (freeIndex - 1) & mask;
+                if (!table[freeIndex].next)
+                    freeEntry = &table[freeIndex];
+            }
+            freeCount = available - 1;
+            StringEntry *previous = HashToEntry(table, Hash(bucket->key));
+            if (bucket == previous) {
+                construct(*freeEntry, key, value, bucket->next);
+                bucket->next = freeEntry;
+            } else {
+                while (previous->next != bucket)
+                    previous = previous->next;
+                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
+                previous->next = freeEntry;
+                construct(*bucket, key, value, sentinel);
+            }
+            return true;
+        }
+        return false;
+    }
+};
+namespace {
+struct PersistentStringInfo {
+    void *owner;
+    StringScatterTable strings;
+    BSFixedString fileName;
+    PersistentStringInfo(const char *apFilename, const char *apStringsFileExt);
+};
+}
+struct ScopedMemoryContext {
+    unsigned previous;
+    ScopedMemoryContext() : previous(etMemContextS) { etMemContextS = 97; }
+    ~ScopedMemoryContext() { etMemContextS = previous; }
+};
+struct StringDirectoryEntry {
+    unsigned id, offset;
+};
+
+// src: PC_PDB_2019 0x1401b5780
+PersistentStringInfo::PersistentStringInfo(const char *apFilename, const char *apStringsFileExt)
+    : fileName(BSShaderDataEmptyPath()) {
+    const char *language = sLanguage_uValue_str;
+    ScopedMemoryContext context;
+    char stem[260], path[260];
+    const char *stemName = apFilename;
+    const char *dot = strrchr(stemName, '.');
+    if (dot) {
+        size_t length = dot - apFilename;
+        strncpy_s(stem, length + 1, apFilename, length);
+        stem[length] = 0;
+        stemName = stem;
+    }
+    BSsprintf(path, sizeof(path), str_s_s_s_s, pStringsFileDirPathC, stemName, language, apStringsFileExt);
+    fileName << path;
+    unsigned count = 0, size = 0;
+    size_t actual = 0;
+    BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> handle;
+    if (BSResource::GetOrCreateStream(path, handle, false, 0) == BSResource::ErrorCode::Success &&
+        handle.stream->Open(true) && handle.stream->Read(&count, sizeof(count), actual))
+        handle.stream->Read(&size, sizeof(size), actual);
+    strings.BSTScatterTableBase_ReserveImpl_BSFixedStringCS(count);
+    unsigned directorySize = count * unsigned(sizeof(StringDirectoryEntry));
+    MemoryManager::AutoScrapBuffer directoryBuffer(directorySize, 8);
+    StringDirectoryEntry *directory = static_cast<StringDirectoryEntry *>(directoryBuffer.pPtr);
+    handle.stream->Read(directory, directorySize, actual);
+    MemoryManager::AutoScrapBuffer textBuffer(size, 8);
+    const char *text = static_cast<const char *>(textBuffer.pPtr);
+    handle.stream->Read(textBuffer.pPtr, size, actual);
+    handle.stream->Close();
+    handle.reset();
+    for (unsigned i = 0; i < count; ++i) {
+        unsigned id = directory[i].id;
+        unsigned offset = directory[i].offset;
+        BSFixedStringCS value;
+        value << (text + offset);
+        if (bReconstructIDTags_uValue_str)
+            TagifyString(value, id);
+        strings.SetAtImpl(id, value);
+    }
+}
+}   // namespace ns_PersistentStringInfo_ctor
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+
+// @f4 0x1401b79d0
+namespace ns_StringFileInfo_ResolveID_BGSLocalizedString {
+extern const char str_empty[];
+extern const char pTagPrefixC[];
+extern const char str_s_08X_c_s[];
+extern const char* pEmptyString;
+extern bool bReconstructIDTags_uValue_str;
+extern "C" __declspec(thread) int etMemContextS;
 
 struct BSFixedStringCS {
     const char* QString() const;
@@ -628,8 +1017,8 @@ struct StreamGuard {
 
 struct AllocationTagScope {
     int saved;
-    explicit AllocationTagScope(int value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~AllocationTagScope() { etMemContextS_2 = saved; }
+    explicit AllocationTagScope(int value) : saved(etMemContextS) { etMemContextS = value; }
+    ~AllocationTagScope() { etMemContextS = saved; }
 };
 
 // src: PC_PDB_2019 0x1401b79d0
@@ -638,7 +1027,7 @@ ScrapStringBuffer StringFileInfo::ResolveID(unsigned auiID)
     AllocationTagScope allocationTag(97);
     ScrapStringBuffer result;
     if (!auiID) {
-        result = ScrapStringBuffer(1, string_2);
+        result = ScrapStringBuffer(1, str_empty);
     } else {
         unsigned end = uiNumEntries;
         int index = -1;
@@ -661,7 +1050,7 @@ ScrapStringBuffer StringFileInfo::ResolveID(unsigned auiID)
             if (pStringBlock) {
                 const StringRecord* record = reinterpret_cast<const StringRecord*>(pStringBlock + pEntryArray[index].uiOffset);
                 const unsigned length = record->size;
-                const char* text = length > 1 ? record->text : pEmptyString_2;
+                const char* text = length > 1 ? record->text : pEmptyString;
                 const bool reconstructTags = bReconstructIDTags_uValue_str;
                 unsigned size = length > 1 ? length : 1;
                 if (reconstructTags)
@@ -669,12 +1058,12 @@ ScrapStringBuffer StringFileInfo::ResolveID(unsigned auiID)
                 if (size > 1) {
                     if (reconstructTags) {
                         result = ScrapStringBuffer(size);
-                        BSsprintf(result.Buffer.pPtr, size, string_65, pTagPrefixC_BGSLocalizedString, auiID, '>', text);
+                        BSsprintf(result.Buffer.pPtr, size, str_s_08X_c_s, pTagPrefixC, auiID, '>', text);
                     } else {
                         result = ScrapStringBuffer(size, text);
                     }
                 } else {
-                    result = ScrapStringBuffer(1, string_2);
+                    result = ScrapStringBuffer(1, str_empty);
                 }
             } else {
                 unsigned uistrSize = 0;
@@ -698,7 +1087,7 @@ ScrapStringBuffer StringFileInfo::ResolveID(unsigned auiID)
                     result = ScrapStringBuffer(uistrSize);
                     char* text = result.Buffer.pPtr;
                     if (bReconstructIDTags_uValue_str) {
-                        BSsprintf(text, uistrSize, string_65, pTagPrefixC_BGSLocalizedString, auiID, '>', string_2);
+                        BSsprintf(text, uistrSize, str_s_08X_c_s, pTagPrefixC, auiID, '>', str_empty);
                         text += 13;
                         uistrSize -= 13;
                     }
@@ -710,7 +1099,7 @@ ScrapStringBuffer StringFileInfo::ResolveID(unsigned auiID)
                                   ui64read == size;
                     }
                 } else {
-                    result = ScrapStringBuffer(1, string_2);
+                    result = ScrapStringBuffer(1, str_empty);
                 }
                 if (!success)
                     result = ErrorScrapString();
@@ -723,10 +1112,10 @@ ScrapStringBuffer StringFileInfo::ResolveID(unsigned auiID)
     return result;
 }
 }
-}   // namespace ns_StringFileInfo_ResolveID_u_int
+}   // namespace ns_StringFileInfo_ResolveID_BGSLocalizedString
 
 // @f4 0x1401b7e70
-namespace ns_StringFileInfo_ResolveID_u_int_BSFixedStringCS {
+namespace ns_StringFileInfo_ResolveID_BSFixedStringCS {
 class BSStringPool
 {
 public:
@@ -828,8 +1217,8 @@ bool TagifyString(BSFixedStringCS& arString, unsigned int auiID);
 // src: reasoned name (the engine's memory context of the current thread, as in the verified matches)
 struct MemoryContextScope
 {
-    MemoryContextScope(unsigned int auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(unsigned int auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     unsigned int uiPrevious;
 };
@@ -838,10 +1227,10 @@ struct MemoryContextScope
 // names), the missing-string text and the tagify switch (no map names).
 extern BSFixedStringCS BSFixedStringCS_QEmptyString_empty;
 extern unsigned int BSFixedStringCS_QEmptyString_local_static_guard;
-extern const char string_2[];
+extern const char str_empty[];
 void atexit_BSFixedStringCS_QEmptyString_empty();
 extern BSFixedStringCS ErrorStringC;
-extern const char* pEmptyString_2;
+extern const char* pEmptyString;
 extern bool bReconstructIDTags_uValue_str;
 
 // src: PC_PDB_2019 0x1401b7e70
@@ -854,7 +1243,7 @@ void StringFileInfo::ResolveID(unsigned int auiID, BSFixedStringCS& arString)
         if (!(BSFixedStringCS_QEmptyString_local_static_guard & 1))
         {
             BSFixedStringCS_QEmptyString_local_static_guard |= 1;
-            new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS(string_2);
+            new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS(str_empty);
             atexit(atexit_BSFixedStringCS_QEmptyString_empty);
         }
         arString = BSFixedStringCS_QEmptyString_empty;
@@ -889,7 +1278,7 @@ void StringFileInfo::ResolveID(unsigned int auiID, BSFixedStringCS& arString)
         {
             const StringRecord* pRecord = reinterpret_cast<const StringRecord*>(pStrings + pEntries[iFound].uiOffset);
             const unsigned int uiLength = pRecord->uiLength;
-            const char* pText = (uiLength > 1) ? pRecord->acText : pEmptyString_2;
+            const char* pText = (uiLength > 1) ? pRecord->acText : pEmptyString;
             if (uiLength > 1)
                 arString << pText;
             else
@@ -923,4 +1312,4 @@ void StringFileInfo::ResolveID(unsigned int auiID, BSFixedStringCS& arString)
     if (bReconstructIDTags_uValue_str)
         TagifyString(arString, auiID);
 }
-}   // namespace ns_StringFileInfo_ResolveID_u_int_BSFixedStringCS
+}   // namespace ns_StringFileInfo_ResolveID_BSFixedStringCS

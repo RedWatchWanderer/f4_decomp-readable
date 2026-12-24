@@ -10,10 +10,10 @@ namespace ns_GameScript_mem_VisualEffect_Stop {
 class BSFixedString {
 public:
     __forceinline BSFixedString() {
-        BSFixedString_ctor_void();
+        BSFixedString_ctor();
     }
     ~BSFixedString();
-    void BSFixedString_ctor_void();
+    void BSFixedString_ctor();
 
     void* data;
 };
@@ -119,7 +119,7 @@ public:
 
 class TESObjectREFR;
 struct VisualEffectManager;
-extern VisualEffectManager* BSTSingletonSDMBase_pinstanceS_15;
+extern VisualEffectManager* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 void ProcessLists_FinishModelEffect(VisualEffectManager* manager, TESObjectREFR* target, void* art);
 void ProcessLists_FinishShaderEffect(VisualEffectManager* manager, TESObjectREFR* target, void* shader);
 
@@ -135,10 +135,10 @@ void GameScript_mem_VisualEffect_Stop(BSScript::IVirtualMachine* vm, uint32_t st
         void* art = effect->artObject;
         void* shader = effect->effectShader;
         if (art) {
-            ProcessLists_FinishModelEffect(BSTSingletonSDMBase_pinstanceS_15, target, art);
+            ProcessLists_FinishModelEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, target, art);
         }
         if (shader) {
-            ProcessLists_FinishShaderEffect(BSTSingletonSDMBase_pinstanceS_15, target, shader);
+            ProcessLists_FinishShaderEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, target, shader);
         }
     } else {
         BSScript::Internal::CachedErrorMessageImpl<const char*> error("Cannot stop a visual effect on a None object");
@@ -163,16 +163,16 @@ protected:
 
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 uint8_t GameScript_mem_VisualEffect_Play();
 uint8_t GameScript_mem_VisualEffect_Stop();
 uint64_t BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_ctor(uint8_t *, char *, char *, vfunc_t *, uint8_t *);
-uint64_t BSScript_NativeFunction3_ctor_BGSBGSReferenceEffectBindings(uint8_t *, char *, char *, vfunc_t *, uint8_t *);
+uint64_t BSScript_NativeFunction3_ctor_BGSReferenceEffect(uint8_t *, char *, char *, vfunc_t *, uint8_t *);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 void GameScript_BindBGSReferenceEffectToScript(uint8_t *a1)
@@ -191,7 +191,7 @@ void GameScript_BindBGSReferenceEffectToScript(uint8_t *a1)
     self = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x58, 0, false)));
     v3 = 0;
     v2 = v3;
-    (*(void (**)(int64_t *, uint64_t))(**(int64_t **)a1 + 0xd8))(*(int64_t **)a1,(self != (uint8_t *)0x0 ? BSScript_NativeFunction3_ctor_BGSBGSReferenceEffectBindings (self,"Play","VisualEffect",(vfunc_t (__cdecl *))(GameScript_mem_VisualEffect_Play),a1) : v2));
+    (*(void (**)(int64_t *, uint64_t))(**(int64_t **)a1 + 0xd8))(*(int64_t **)a1,(self != (uint8_t *)0x0 ? BSScript_NativeFunction3_ctor_BGSReferenceEffect (self,"Play","VisualEffect",(vfunc_t (__cdecl *))(GameScript_mem_VisualEffect_Play),a1) : v2));
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
     }
@@ -219,7 +219,7 @@ namespace ns_BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_ctor
 
 
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 struct ScriptStateScope_1413b4fe0
 {
@@ -227,10 +227,10 @@ struct ScriptStateScope_1413b4fe0
 
 	ScriptStateScope_1413b4fe0()
 	{
-		m_savedState = etMemContextS_2;
-		etMemContextS_2 = 0x12;
+		m_savedState = etMemContextS;
+		etMemContextS = 0x12;
 	}
-	void Restore() { etMemContextS_2 = m_savedState; }
+	void Restore() { etMemContextS = m_savedState; }
 };
 
 // A script value type: the raw type code in the low dword of one pointer-sized word.
@@ -250,7 +250,7 @@ struct ScriptTypeInfo_1413b4fe0
 	}
 };
 
-ScriptTypeInfo_1413b4fe0 BSScript_TypeInfo_ctor_BSScriptTypeInfo(void* a_objectType, bool a_isArray);
+ScriptTypeInfo_1413b4fe0 BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
 
 // Reference-counted script object type information.
 struct ScriptObjectTypeInfo_1413b4fe0
@@ -311,7 +311,7 @@ struct ScriptNativeFunctionBase_1413b4fe0
 	bool m_isStatic;
 	void* m_docString;
 
-	ScriptNativeFunctionBase_1413b4fe0* BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
+	ScriptNativeFunctionBase_1413b4fe0* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
 };
 
 extern const void* BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_vftable;
@@ -324,7 +324,7 @@ static ScriptTypeInfo_1413b4fe0 RawParameterType(int a_rawType, bool a_isArray)
 static ScriptTypeInfo_1413b4fe0 ObjectParameterType(ScriptVirtualMachine_1413b4fe0* a_vm, unsigned int a_formType)
 {
 	ScriptObjectTypePtr_1413b4fe0 objectType;
-	return a_vm->GetScriptObjectType(a_formType, objectType) ? BSScript_TypeInfo_ctor_BSScriptTypeInfo(&objectType, false) : ScriptTypeInfo_1413b4fe0(1);
+	return a_vm->GetScriptObjectType(a_formType, objectType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&objectType, false) : ScriptTypeInfo_1413b4fe0(1);
 }
 
 // Native function of one object parameter of form type 0x40, returning no value.
@@ -337,7 +337,7 @@ struct ScriptNativeFunction1_1413b4fe0 : ScriptNativeFunctionBase_1413b4fe0
 
 ScriptNativeFunction1_1413b4fe0* ScriptNativeFunction1_1413b4fe0::BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine_1413b4fe0** a_vm)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(a_name, a_objectName, false, 1);
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 1);
 	m_callback = a_callback;
 	m_vtable = &BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_vftable;
 	ScriptStateScope_1413b4fe0 stateScope;
@@ -349,7 +349,7 @@ ScriptNativeFunction1_1413b4fe0* ScriptNativeFunction1_1413b4fe0::BSScript_Nativ
 }   // namespace ns_BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_ctor
 
 // @f4 0x1413b50e0
-namespace ns_BSScript_NativeFunction3_ctor_BGSBGSReferenceEffectBindings {
+namespace ns_BSScript_NativeFunction3_ctor_BGSReferenceEffect {
 // src: PC_PDB_2019 0x1413b50e0
 
 struct BSIntrusiveRefCounted {
@@ -387,12 +387,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -547,4 +547,4 @@ template NativeFunction3<BGSReferenceEffect, void, TESObjectREFR*, float, TESObj
     const BSTSmartPointer<IVirtualMachine>&);
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction3_ctor_BGSBGSReferenceEffectBindings
+}   // namespace ns_BSScript_NativeFunction3_ctor_BGSReferenceEffect

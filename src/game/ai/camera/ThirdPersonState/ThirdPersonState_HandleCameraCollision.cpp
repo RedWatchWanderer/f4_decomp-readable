@@ -12,7 +12,7 @@
 #include <nmmintrin.h>
 #include <cstddef>
 
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 extern float fCameraRecoveryMult_G_uValue_str;
 extern float f3rdPersonPowerArmorCameraAdjust_uValue_str;
 extern NiPoint3 NiPoint3_UNIT_Z;
@@ -102,7 +102,7 @@ public:
     void CollideAndFadeOutActor(NiPoint3& arPos, Actor*& apCollidedActor, bool abFade);
 };
 
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 namespace PowerArmor {
     bool QActorInPowerArmor(const Actor& arActor);
@@ -254,7 +254,7 @@ void ThirdPersonState::HandleCameraCollision(NiAVObject* apTargetBone) {
     float fYaw = sptarget.m_pObject->data.Angle.z;
     NiPoint3 targetPos = sptarget.m_pObject->data.Location;
     bhkWorld* pWorld = 0;
-    sideOffset = NiPoint3_ZERO_2;
+    sideOffset = NiPoint3_ZERO;
     casterhalfPoint = sideOffset;
     inverseActorRot.FromEulerAnglesZXY(-fYaw, 0.0f, 0.0f);
     actorRot.FromEulerAnglesZXY(fYaw, 0.0f, 0.0f);
@@ -341,7 +341,7 @@ void ThirdPersonState::HandleCameraCollision(NiAVObject* apTargetBone) {
             }
         }
 
-        fSavedCollisionPercent *= BSTSingletonSDMBase_pinstanceS_6->fCollisionZoomFactor;
+        fSavedCollisionPercent *= BSTSingletonSDMBase_pinstanceS_PlayerCamera->fCollisionZoomFactor;
         fCollisionRecoveryFactor = 0.0f;
         fallbackRate = _mm_cvtss_f32(_mm_set_ss(0.1f));
         SideOffsetCollisionBlend += (sideOffset - SideOffsetCollisionBlend) * fallbackRate;
@@ -357,14 +357,14 @@ void ThirdPersonState::HandleCameraCollision(NiAVObject* apTargetBone) {
             SideOffsetCollisionBlend = sideOffset;
             finalPos += sideOffset;
         } else {
-            SideOffsetCollisionBlend = NiPoint3_ZERO_2;
+            SideOffsetCollisionBlend = NiPoint3_ZERO;
         }
     }
 
     NiPoint3 rotated = VecMulMatrix(finalPos - targetPos, inverseActorRot);
 
     if (fSavedCollisionPercent > 0.99f)
-        rotated = NiPoint3_ZERO_2;
+        rotated = NiPoint3_ZERO;
 
     float blend = 1.0f - fSavedCollisionPercent;
     if (rotated.Length() == 0.0f || fSavedCollisionPercent > 0.95f)

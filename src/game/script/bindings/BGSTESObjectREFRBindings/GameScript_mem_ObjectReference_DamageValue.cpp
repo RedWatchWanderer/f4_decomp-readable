@@ -757,7 +757,7 @@ public:
 };
 
 // The default object ActionLegsCritical (src: PDB 1.10.155), read through its placeholder.
-extern BGSDefaultObject ActionLegsCritical_2;
+extern BGSDefaultObject ActionLegsCritical;
 
 namespace BGSBodyPartDefs
 {
@@ -949,7 +949,7 @@ namespace GameScript
                         {
                             if (pActor->IsKnockedDown())
                             {
-                                TESActionData action(ActionInput::AP_TRY, apSelf, static_cast<BGSAction*>(ActionLegsCritical_2.pForm), 0, ActionInput::Data(0.0f));
+                                TESActionData action(ActionInput::AP_TRY, apSelf, static_cast<BGSAction*>(ActionLegsCritical.pForm), 0, ActionInput::Data(0.0f));
                                 action.DoIt();
                             }
                             else if (pActor->CanMove())

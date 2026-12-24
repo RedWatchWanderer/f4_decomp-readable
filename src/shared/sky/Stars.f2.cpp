@@ -135,13 +135,13 @@ struct ModelHandle {
     BSResource::Entry *pEntry;
 };
 extern ModelHandle hStars;
-extern void *BSResource_RHandleType_operator_assign_BGSGrassManager_2(void *self, void *apRhs);
+extern void *BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(void *self, void *apRhs);
 
 class Calendar {
 public:
     unsigned GetDaysPassed() const;
 };
-extern Calendar *BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
 
 struct NiPoint3 {
     float x, y, z;
@@ -224,7 +224,7 @@ void Stars::Update(Sky *apSky, float afSecondsPassed) {
             } else if (pRoot) {
                 pRoot->uiFlags &= ~0x20ULL;
             }
-            BSResource_RHandleType_operator_assign_BGSGrassManager_2(&hStars, 0);
+            BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(&hStars, 0);
         }
         if (hStars.pEntry)
             return;
@@ -269,7 +269,7 @@ void Stars::Update(Sky *apSky, float afSecondsPassed) {
             }
         }
         float fCurrentHour = apSky->fHour;
-        float fTime = fCurrentHour * 0.0416666679f + (float)BSTSingletonSDMBase_pinstanceS_34->GetDaysPassed();
+        float fTime = fCurrentHour * 0.0416666679f + (float)BSTSingletonSDMBase_pinstanceS_Calendar->GetDaysPassed();
         float fRotateDays = fStarsRotateDays.uValue.f;
         float fAngle = fmodf(fTime, fRotateDays) * 6.2831855f / fRotateDays;
         NiPoint3 kAxis(fStarsRotateXAxis.uValue.f, fStarsRotateYAxis.uValue.f, fStarsRotateZAxis.uValue.f);

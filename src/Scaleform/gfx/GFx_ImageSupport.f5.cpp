@@ -18,7 +18,7 @@ namespace ns_Scaleform_GFx_MemoryBufferZlibImage_Decode {
 
 #define SF_ASSERT(p)    ((void)0)
 
-extern const char string_2[];   // the compiler's empty-string constant ("") used for the MemoryFile path
+extern const char str_empty[];   // the compiler's empty-string constant ("") used for the MemoryFile path
 
 namespace Scaleform {
 typedef size_t              UPInt;

@@ -111,7 +111,7 @@ public:
 // A view of a string in the reply.
 struct StringRef {
     // Copies into a short text.
-    __declspec(noalias) void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(_impl::TextBuffer<0x50>* apText) const;
+    __declspec(noalias) void bnet_JsonSubString_CopyTo_64_1(_impl::TextBuffer<0x50>* apText) const;
 
     const char* pText;
     size_t uiLength;
@@ -243,16 +243,16 @@ struct Unknown_NameIter {
 };
 
 // Copies a reply string into a short text.
-__declspec(noalias) void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(Unknown_NameIter aName, bnet::_impl::TextBuffer<0x50>* apText);
+__declspec(noalias) void bnet_JsonSubString_CopyTo_64_1(Unknown_NameIter aName, bnet::_impl::TextBuffer<0x50>* apText);
 
 // The bnet result of an HTTP status.
 uint64_t bnet_StatusCodeToUslError(int aiStatus, int aiError);
 // The result of a finished request.
-bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_29(Unknown_Callback** appCallback);
+bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcListCategoriesResult(Unknown_Callback** appCallback);
 
-// string_2825 and its "not found" message.
-extern const char string_2825[];
-extern const char string_2826[];
+// str_platform_response_categories and its "not found" message.
+extern const char str_platform_response_categories[];
+extern const char str_platform_response_categories_not_found_i[];
 
 // A request handler.  src: f4decomp_symbols.json (ReqHandler::OnHttpError)
 class ReqHandler {
@@ -285,8 +285,8 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_UgcListCategoriesRequest_Ap
         return MakeResult(uiResult);
     }
     bnet::StringRefArray kNames;
-    if (apResp->bnet_HttpResponse_GetData()->GetSubStringArray(string_2825, kNames) != bnet::ElementNode::kOK) {
-        SetError(string_2826);
+    if (apResp->bnet_HttpResponse_GetData()->GetSubStringArray(str_platform_response_categories, kNames) != bnet::ElementNode::kOK) {
+        SetError(str_platform_response_categories_not_found_i);
         return MakeResult(0x0002000000000005ull);
     }
     bnet::UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_bnet_UgcListCategoriesResult<Unknown_Categories> spCategories(
@@ -295,10 +295,10 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_UgcListCategoriesRequest_Ap
     Unknown_Categories* pCategories = spCategories.m_pObject;
     pCategories->resize(uiCount);
     for (size_t i = 0; i < uiCount; ++i) {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(Unknown_NameIter(&kNames[i]), &(*pCategories)[i]);
+        bnet_JsonSubString_CopyTo_64_1(Unknown_NameIter(&kNames[i]), &(*pCategories)[i]);
     }
     m_pCallback->uiResult = uiResult;
     m_pCallback->kData = static_cast<bnet::UniquePtr<Unknown_Categories>&&>(spCategories);
-    return bnet_impl_UniquePtrFactory_StaticCast_29(&m_pCallback);
+    return bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcListCategoriesResult(&m_pCallback);
 }
 }   // namespace ns_bnet_UgcListCategoriesRequest_ApplyResponse

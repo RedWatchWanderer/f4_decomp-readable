@@ -65,16 +65,16 @@ protected:
 };
 
 // pinstanceS
-extern bhkCollisionFilter* BSTSingletonSDMBase_pinstanceS_53;
+extern bhkCollisionFilter* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
 // pLayerNameAS
-extern const char* pLayerNameAS_2[47];
+extern const char* pLayerNameAS[47];
 // pBipPartNameAS
-extern const char* pBipPartNameAS_2[29];
+extern const char* pBipPartNameAS[29];
 
 template <>
 inline BSTSingletonSDM<bhkCollisionFilter>::BSTSingletonSDM()
 {
-    BSTSingletonSDMBase_pinstanceS_53 = static_cast<bhkCollisionFilter*>(this);
+    BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter = static_cast<bhkCollisionFilter*>(this);
 }
 
 // src: PC_PDB_2019 0x141d88d10
@@ -82,9 +82,9 @@ bhkCollisionFilter::bhkCollisionFilter()
     : hknpCollisionFilter(TYPE_USER), uiNextGroup(10), ulTriggerVolume(0), ulSensor(0)
 {
     for (int i = 0; i < 47; i++)
-        LayerNameA[i] = BSFixedString(pLayerNameAS_2[i]);
+        LayerNameA[i] = BSFixedString(pLayerNameAS[i]);
     for (int i = 0; i < 29; i++)
-        BipPartNameA[i] = BSFixedString(pBipPartNameAS_2[i]);
+        BipPartNameA[i] = BSFixedString(pBipPartNameAS[i]);
     InitFlags();
 }
 }   // namespace ns_bhkCollisionFilter_ctor

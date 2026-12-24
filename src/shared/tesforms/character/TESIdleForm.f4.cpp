@@ -16,14 +16,14 @@ extern class NiFormArray * TESIdleForm_CreateChildArray(TESIdleForm *self);
 extern unsigned int NiFormArray_GetIndexForForm(NiFormArray const *self, class TESForm * apForm);
 extern void TESIdleForm_FixNextIdles(TESIdleForm *self, class NiFormArray * apArray);
 extern class TESForm * NiFormArray_GetFormAt(NiFormArray const *self, unsigned int aiIndex);
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContextScope {
     unsigned previous;
-    explicit MemoryContextScope(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    explicit MemoryContextScope(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 };
 
-extern TESIdleManager* BSTSingletonSDMBase_pinstanceS_30;
+extern TESIdleManager* BSTSingletonSDMBase_pinstanceS_TESIdleManager;
 class TESForm {
 public:
     char formBase[16];
@@ -57,10 +57,10 @@ bool TESIdleForm::InitParents(bool abForcePrevOnNext)
     TESIdleForm* parent = pParentIdle;
     TESIdleForm* previous = pPrevIdle;
     if (data.flags & 1) {
-        NiFormArray* loose = TESIdleManager_GetLooseIdleArray(BSTSingletonSDMBase_pinstanceS_30, this);
+        NiFormArray* loose = TESIdleManager_GetLooseIdleArray(BSTSingletonSDMBase_pinstanceS_TESIdleManager, this);
         if (!loose) {
-            TESIdleManager_AddIdleAnimRoot_TESIdleForm(BSTSingletonSDMBase_pinstanceS_30, this);
-            loose = TESIdleManager_GetLooseIdleArray(BSTSingletonSDMBase_pinstanceS_30, this);
+            TESIdleManager_AddIdleAnimRoot_TESIdleForm(BSTSingletonSDMBase_pinstanceS_TESIdleManager, this);
+            loose = TESIdleManager_GetLooseIdleArray(BSTSingletonSDMBase_pinstanceS_TESIdleManager, this);
         }
         if (loose)
             NiFormArray_InsertFormAt(loose, loose->size, this);

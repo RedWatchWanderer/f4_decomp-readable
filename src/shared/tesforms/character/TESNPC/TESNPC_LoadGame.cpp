@@ -208,8 +208,8 @@ public:
     uint32_t uiSize, uiFree, uiHint;
     void* pSentinel;
 };
-extern char BSTScatterTableKernel_deadbeef_127, BSTScatterTableKernel_deadbeef_128;
-void BSTScatterTableKernel_NoOpFunctor_TESNPC(const uint32_t& arKey, const float& arValue);
+extern char BSTScatterTableKernel_deadbeef_Transform, BSTScatterTableKernel_deadbeef_uint_float;
+void BSTScatterTableKernel_NoOpFunctor_uint_float(const uint32_t& arKey, const float& arValue);
 
 template <class Traits> class BSTScatterTableBase : public BSTScatterTableKernel<Traits>
 {
@@ -275,11 +275,11 @@ namespace BGSCharacterMorph
         NiPoint3 Position, Rotation, Scale;
     };
 }
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 
-template <> inline void* BSTDefaultTraits<uint32_t, float>::type::Sentinel() { return &BSTScatterTableKernel_deadbeef_128; }
-template <> inline void* BSTDefaultTraits<uint32_t, BGSCharacterMorph::Transform>::type::Sentinel() { return &BSTScatterTableKernel_deadbeef_127; }
-template <> __forceinline void BSTScatterTableBase<BSTDefaultTraits<uint32_t, float>::type>::Visit(const uint32_t& k, const float& v) { BSTScatterTableKernel_NoOpFunctor_TESNPC(k, v); }
+template <> inline void* BSTDefaultTraits<uint32_t, float>::type::Sentinel() { return &BSTScatterTableKernel_deadbeef_uint_float; }
+template <> inline void* BSTDefaultTraits<uint32_t, BGSCharacterMorph::Transform>::type::Sentinel() { return &BSTScatterTableKernel_deadbeef_Transform; }
+template <> __forceinline void BSTScatterTableBase<BSTDefaultTraits<uint32_t, float>::type>::Visit(const uint32_t& k, const float& v) { BSTScatterTableKernel_NoOpFunctor_uint_float(k, v); }
 template <> __forceinline void BSTScatterTableBase<BSTDefaultTraits<uint32_t, BGSCharacterMorph::Transform>::type>::Visit(const uint32_t& k, const BGSCharacterMorph::Transform& v) { NoOpFunctor(k, v); }
 
 class BGSCharacterTint
@@ -413,7 +413,7 @@ public:
     unsigned char formArrays[0x4A0];
     BSTArray<TESForm*, BSTArrayHeapAllocator> NPCsA;
 };
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 inline TESNPC* CastToNPC(TESForm* apForm) { return apForm->cFormType == 0x2D ? static_cast<TESNPC*>(apForm) : 0; }
 
@@ -562,7 +562,7 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             {
                 uint32_t uiid = 0;
                 apLoadGameBuffer->LoadData(uiid);
-                BGSCharacterMorph::Transform ktransform(NiPoint3_ZERO_2);
+                BGSCharacterMorph::Transform ktransform(NiPoint3_ZERO);
                 apLoadGameBuffer->LoadDataEndian(&ktransform, sizeof(ktransform), 1);
                 pFacialBoneRegionSliderValues->SetAt(uiid, ktransform);
             }
@@ -633,7 +633,7 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
     if ((apLoadGameBuffer->uiChangeFlags & 0x1004800) || (apLoadGameBuffer->uiOldChangeFlags & 0x1004800))
     {
-        BSTArray<TESForm*, BSTArrayHeapAllocator>& npcsA = BSTSingletonSDMBase_pinstanceS_17->NPCsA;
+        BSTArray<TESForm*, BSTArrayHeapAllocator>& npcsA = BSTSingletonSDMBase_pinstanceS_TESDataHandler->NPCsA;
         for (auto it = npcsA.begin(), last = npcsA.end(); it != last; ++it)
         {
             if (*it)

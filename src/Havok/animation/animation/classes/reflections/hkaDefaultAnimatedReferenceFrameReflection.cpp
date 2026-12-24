@@ -123,7 +123,7 @@ hkaAnimatedReferenceFrame::hkaAnimatedReferenceFrame(hkFinishLoadedObjectFlag fl
 }   // namespace ns_hkaAnimatedReferenceFrame_ctor
 
 // @f4 0x141e128a0
-namespace ns_hkaDefaultAnimatedReferenceFrame_ctor_hkaDefaultAnimatedReferenceFrameReflecti {
+namespace ns_hkaDefaultAnimatedReferenceFrame_ctor_hkFinishLoadedObjectFlag {
 struct Object;
 
 struct Object
@@ -135,13 +135,13 @@ struct Object
 
 extern unsigned char hkaDefaultAnimatedReferenceFrame_vftable[];
 
-Object* hkaDefaultAnimatedReferenceFrame_ctor_hkaDefaultAnimatedReferenceFrameReflecti(Object* apArg1, void* apArg2, unsigned char apArg3)
+Object* hkaDefaultAnimatedReferenceFrame_ctor_hkFinishLoadedObjectFlag(Object* apArg1, void* apArg2, unsigned char apArg3)
 {
     apArg1->m10 = apArg3;
     apArg1->m0 = hkaDefaultAnimatedReferenceFrame_vftable;
     return apArg1;
 }
-}   // namespace ns_hkaDefaultAnimatedReferenceFrame_ctor_hkaDefaultAnimatedReferenceFrameReflecti
+}   // namespace ns_hkaDefaultAnimatedReferenceFrame_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e128c0
 namespace ns_hkaAnimatedReferenceFrame_dtor {
@@ -165,7 +165,7 @@ void* hkaAnimatedReferenceFrame_dtor(Object* apArg1)
 namespace ns_hkaDefaultAnimatedReferenceFrame_dtor {
 class Allocator;
 
-class Allocator_141e128d0 {
+class LocalAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -199,7 +199,7 @@ void hkaDefaultAnimatedReferenceFrame_dtor(Object* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 16;
-        Allocator_141e128d0* allocator = reinterpret_cast<Allocator_141e128d0*>(&hkContainerHeapAllocator_s_alloc);
+        LocalAllocator* allocator = reinterpret_cast<LocalAllocator*>(&hkContainerHeapAllocator_s_alloc);
         allocator->unk20(buffer->items, bytes);
     }
     buffer->items = 0;
@@ -318,3 +318,48 @@ hkObj* target(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace ns_hkaAnimatedReferenceFrame_scalar_deleting_dtor
+
+// @f4 0x142b13de0
+namespace ns_init_hkaDefaultAnimatedReferenceFrameClass {
+// The dynamic initializer of a static object, written out as the function the compiler generates, because the
+// checker binds only placeholders.
+
+extern unsigned char hkaDefaultAnimatedReferenceFrameClass_Members[];
+extern unsigned char hkaAnimatedReferenceFrameClass[];
+extern unsigned char hkaDefaultAnimatedReferenceFrameClass[];
+
+void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize,
+                   void* primary, int primaryFlags, void* secondary, int secondaryFlags,
+                   void* tertiary, int tertiaryFlags, void* auxiliary, void* context,
+                   int auxiliaryFlags, int contextFlags);
+
+void init_hkaDefaultAnimatedReferenceFrameClass()
+{
+    hkClass_ctor(hkaDefaultAnimatedReferenceFrameClass, "hkaDefaultAnimatedReferenceFrame", hkaAnimatedReferenceFrameClass, 96,
+                  0, 0, 0, 0, hkaDefaultAnimatedReferenceFrameClass_Members, 4, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkaDefaultAnimatedReferenceFrameClass
+
+// @f4 0x142b13e50
+namespace ns_init_hkaDefaultAnimatedReferenceFrameTypeInfo {
+extern const char* hkaDefaultAnimatedReferenceFrameTypeInfo;
+extern const char* hkaDefaultAnimatedReferenceFrameTypeInfo_m_scopedName;
+extern void* hkaDefaultAnimatedReferenceFrameTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkaDefaultAnimatedReferenceFrameTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkaDefaultAnimatedReferenceFrameTypeInfo_m_vtable;
+extern unsigned __int64 hkaDefaultAnimatedReferenceFrameTypeInfo_m_size;
+void* getVtablehkaDefaultAnimatedReferenceFrame();
+void finishLoadedObjecthkaDefaultAnimatedReferenceFrame(void* apObject);
+void cleanupLoadedObjecthkaDefaultAnimatedReferenceFrame(void* apObject);
+
+void init_hkaDefaultAnimatedReferenceFrameTypeInfo()
+{
+	void* pType = getVtablehkaDefaultAnimatedReferenceFrame();
+	hkaDefaultAnimatedReferenceFrameTypeInfo = "hkaDefaultAnimatedReferenceFrame";
+	hkaDefaultAnimatedReferenceFrameTypeInfo_m_scopedName = "!hkaDefaultAnimatedReferenceFrame";
+	hkaDefaultAnimatedReferenceFrameTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkaDefaultAnimatedReferenceFrame;
+	hkaDefaultAnimatedReferenceFrameTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkaDefaultAnimatedReferenceFrame;
+	hkaDefaultAnimatedReferenceFrameTypeInfo_m_vtable = pType;
+	hkaDefaultAnimatedReferenceFrameTypeInfo_m_size = 0x60;
+}
+}   // namespace ns_init_hkaDefaultAnimatedReferenceFrameTypeInfo

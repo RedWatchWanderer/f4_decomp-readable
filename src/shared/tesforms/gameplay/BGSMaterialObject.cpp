@@ -12,9 +12,9 @@ struct FormVTable;
 struct ModelVTable;
 struct MaterialVTable;
 
-extern FormVTable BGSMaterialObject_vftable;
-extern ModelVTable BGSMaterialObject_vftable_2;
-extern MaterialVTable BGSMaterialObject_vftable_3;
+extern FormVTable BGSMaterialObject_vftable_TESForm;
+extern ModelVTable BGSMaterialObject_vftable_TESModel;
+extern MaterialVTable BGSMaterialObject_vftable_BSMaterialObject;
 
 struct TESForm
 {
@@ -84,9 +84,9 @@ BGSMaterialObject* BGSMaterialObject::BGSMaterialObject_ctor()
     TESForm_ctor(&form);
     TESModel_ctor(&model);
     BSMaterialObject_ctor(&material);
-    form.vtable = &BGSMaterialObject_vftable;
-    model.vtable = &BGSMaterialObject_vftable_2;
-    material.vtable = &BGSMaterialObject_vftable_3;
+    form.vtable = &BGSMaterialObject_vftable_TESForm;
+    model.vtable = &BGSMaterialObject_vftable_TESModel;
+    material.vtable = &BGSMaterialObject_vftable_BSMaterialObject;
     overrides.Initialize();
     form.type = 0x82;
     return this;
@@ -110,9 +110,9 @@ struct Object
 	char pad58[0x48];
 	Membera0 ka0;
 };
-extern void* BGSMaterialObject_vftable[];
-extern void* BGSMaterialObject_vftable_2[];
-extern void* BGSMaterialObject_vftable_3[];
+extern void* BGSMaterialObject_vftable_TESForm[];
+extern void* BGSMaterialObject_vftable_TESModel[];
+extern void* BGSMaterialObject_vftable_BSMaterialObject[];
 void BGSMaterialObject_ClearData(Object* apThis);
 void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_dtor(void* apThis);
 void BSMaterialObject_dtor(void* apThis);
@@ -121,9 +121,9 @@ void TESForm_dtor(Object* apThis);
 
 void BGSMaterialObject_dtor(Object* apThis)
 {
-	apThis->pVtable = BGSMaterialObject_vftable;
-	apThis->pVtable20 = BGSMaterialObject_vftable_2;
-	apThis->pVtable50 = BGSMaterialObject_vftable_3;
+	apThis->pVtable = BGSMaterialObject_vftable_TESForm;
+	apThis->pVtable20 = BGSMaterialObject_vftable_TESModel;
+	apThis->pVtable50 = BGSMaterialObject_vftable_BSMaterialObject;
 	BGSMaterialObject_ClearData(apThis);
 	BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_dtor(&apThis->ka0);
 	BSMaterialObject_dtor(&apThis->pVtable50);
@@ -138,7 +138,7 @@ namespace ns_BGSMaterialObject_ClearData {
 // src: public symbol name, PC_PDB_2019 0x1404b17a0
 // BGSMaterialObject::ClearData -- release the file blocks and the shader references.
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 class MemoryManager
 {
@@ -157,8 +157,8 @@ extern "C" void MemoryManager_Deallocate(void* pManager, void* pMemory, bool ali
 struct StateGuard
 {
     unsigned int saved;
-    StateGuard(unsigned int value) throw() : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~StateGuard() throw() { etMemContextS_2 = saved; }
+    StateGuard(unsigned int value) throw() : saved(etMemContextS) { etMemContextS = value; }
+    ~StateGuard() throw() { etMemContextS = saved; }
 };
 
 struct FileData
@@ -179,7 +179,7 @@ struct Array : BSTArrayHeapAllocator, BSTArrayBase
 {
 };
 
-struct BGSMaterialObject_1404b17a0
+struct LocalBGSMaterialObject
 {
     virtual void Unused();
 
@@ -190,7 +190,7 @@ struct BGSMaterialObject_1404b17a0
     void BGSMaterialObject_ClearData() throw();
 };
 
-void BGSMaterialObject_1404b17a0::BGSMaterialObject_ClearData() throw()
+void LocalBGSMaterialObject::BGSMaterialObject_ClearData() throw()
 {
     StateGuard guard(0x62);
 
@@ -283,46 +283,46 @@ void MaterialPart::BGSMaterialObject_EnsureLoaded()
 }   // namespace ns_BGSMaterialObject_EnsureLoaded
 
 // @f4 0x1404b2040
-namespace ns_lambda_4c2219ac_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSMaterialObject_lambda_4c2219ac_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_4c2219ac_operator_call(const uint32_t& key, void* const& item)
+bool BGSMaterialObject_lambda_4c2219ac_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_4c2219ac_operator_call
+}   // namespace ns_BGSMaterialObject_lambda_4c2219ac_operator_call
 
 // @f4 0x1404b20d0
-namespace ns_lambda_eb6729d1_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSMaterialObject_lambda_eb6729d1_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_eb6729d1_operator_call(void*, void* entry)
+bool BGSMaterialObject_lambda_eb6729d1_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_eb6729d1_operator_call
+}   // namespace ns_BGSMaterialObject_lambda_eb6729d1_operator_call
 
 // @f4 0x1404b20f0
-namespace ns_lambda_eb6729d1_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSMaterialObject_lambda_eb6729d1_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_eb6729d1_helper_func_cdecl(void* const& item)
+bool BGSMaterialObject_lambda_eb6729d1_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_eb6729d1_helper_func_cdecl
+}   // namespace ns_BGSMaterialObject_lambda_eb6729d1_helper_func_cdecl
 
 // @f4 0x1404b2120
 namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add_NiAlphaProperty {
@@ -484,10 +484,10 @@ struct BSTArrayBase_ctor_ : public BSTArrayBase
 };
 
 template <class T>
-class BSTArray_1404b2440 : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_
+class LocalBSTArray : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_
 {
 public:
-    BSTArray_1404b2440() throw() {}
+    LocalBSTArray() throw() {}
 };
 
 struct Params
@@ -512,7 +512,7 @@ public:
 
     Params params;            // 0x08
     Tail tail;                // 0x2c
-    BSTArray_1404b2440<void*> array;    // 0x38
+    LocalBSTArray<void*> array;    // 0x38
 };
 
 BSMaterialObject::BSMaterialObject()
@@ -776,7 +776,7 @@ public:
     uint32_t m_unk1C;             // +0x1C
 };
 
-class BGSMaterialObject_1404b26e0 : public TESForm
+class LocalBGSMaterialObject : public TESForm
 {
 public:
     uint64_t m_unk20, m_unk28, m_unk30, m_unk38;
@@ -787,16 +787,16 @@ public:
 };
 
 // Frees the material properties of every material object form; always continues.
-struct PropertyFreeFunc_1404b26e0
+struct LocalPropertyFreeFunc
 {
     int BGSMaterialObject_PropertyFreeFunc_operator_call(TESForm* apForm);
 };
 
-int PropertyFreeFunc_1404b26e0::BGSMaterialObject_PropertyFreeFunc_operator_call(TESForm* apForm)
+int LocalPropertyFreeFunc::BGSMaterialObject_PropertyFreeFunc_operator_call(TESForm* apForm)
 {
     if (apForm && apForm->m_cFormType == 0x82)
     {
-        BGSMaterialObject_1404b26e0* pObject = static_cast<BGSMaterialObject_1404b26e0*>(apForm);
+        LocalBGSMaterialObject* pObject = static_cast<LocalBGSMaterialObject*>(apForm);
         pObject->m_properties.clear();
     }
 

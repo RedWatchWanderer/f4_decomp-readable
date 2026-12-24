@@ -7,7 +7,7 @@
 #include <new>
 
 extern "C" float BSPrecisionTimer_fFrequencyMS;
-extern "C" __declspec(thread) int etMemContextS_2;
+extern "C" __declspec(thread) int etMemContextS;
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned&, uint64_t, unsigned);
@@ -23,10 +23,10 @@ enum MEM_CONTEXT {
 
 class AutoMemContext {
 public:
-    explicit AutoMemContext(MEM_CONTEXT memContext) : iOldMemContext(etMemContextS_2) {
-        etMemContextS_2 = memContext;
+    explicit AutoMemContext(MEM_CONTEXT memContext) : iOldMemContext(etMemContextS) {
+        etMemContextS = memContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = iOldMemContext; }
+    ~AutoMemContext() { etMemContextS = iOldMemContext; }
 
     int iOldMemContext;
 };

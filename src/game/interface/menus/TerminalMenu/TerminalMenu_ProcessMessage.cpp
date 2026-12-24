@@ -28,13 +28,13 @@ class TerminalMenu;
 #define V16(n) V4(n##a) V4(n##b) V4(n##c) V4(n##d)
 
 // The per-thread memory context of the allocator.
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 // Tags allocations made in its scope.
 struct MemoryContextScope {
     unsigned int uiPrevious;
-    MemoryContextScope(unsigned int auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(unsigned int auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 };
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -359,7 +359,7 @@ extern void TerminalMenu_SetMode(TerminalMenu* self, int aeNewMode); // Terminal
 extern BSFixedString const& InterfaceStrings_QTerminalMenu(); // InterfaceStrings::QTerminalMenu
 extern bool BSSoundHandle_Stop(BSSoundHandle* self); // BSSoundHandle::Stop
 extern bool BSSoundHandle_Release(BSSoundHandle* self, bool abImmediate); // BSSoundHandle::Release
-extern BGSNote* TerminalMenuUtils_GetCurrentHolotape_TerminalMenu(ObjectRefHandle& arhHolotapeOriginalRef, unsigned int& aruiCurrentHolotapeBaseID, unsigned short& arusCurrentHolotapeRefID); // TerminalMenuUtils::GetCurrentHolotape
+extern BGSNote* TerminalMenuUtils_GetCurrentHolotape_BSPointerHandle(ObjectRefHandle& arhHolotapeOriginalRef, unsigned int& aruiCurrentHolotapeBaseID, unsigned short& arusCurrentHolotapeRefID); // TerminalMenuUtils::GetCurrentHolotape
 extern bool PlayerCharacter_IsHolotapePlaying(PlayerCharacter const* self, BGSNote* apHolotape); // PlayerCharacter::IsHolotapePlaying
 extern void PlayerCharacter_StopHolotape(PlayerCharacter* self, BGSNote* apHolotape); // PlayerCharacter::StopHolotape
 extern TESContainer* TESObjectREFR_HasContainer(TESObjectREFR const* self); // TESObjectREFR::HasContainer
@@ -380,7 +380,7 @@ extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPr
 extern void TESObjectREFR_Events_SendHolotapeChatter(MenuReference<TESObjectREFR>* const& aspRef, NiPointer<TESObjectREFR> const& aspTapeRef, unsigned int auiTapeBaseID, unsigned short ausTapeUniqueID, char const* apChatter, float afNumericData); // TESObjectREFR_Events::SendHolotapeChatter
 extern BSFixedString const& UserEvents_QCancel(); // UserEvents::QCancel
 extern bool TerminalMenu_OnHolotapeActivate(TerminalMenu* self); // TerminalMenu::OnHolotapeActivate
-extern int lambda_2b4f0ff9_operator_call(HolotapeInsertFunctor* self, BGSNote* apNote); // the holotape insert functor's call
+extern int TerminalMenu_lambda_2b4f0ff9_operator_call(HolotapeInsertFunctor* self, BGSNote* apNote); // the holotape insert functor's call
 extern void UIUtils_PlayMenuSound_char(char const* apSoundNameA); // UIUtils::PlayMenuSound
 extern void HolotapeMenuItemHandler_SetActiveHolotape(HolotapeMenuItemHandler* self, BGSNote* apHolotape); // HolotapeMenuItemHandler::SetActiveHolotape
 // Each key selects a 32-bit direction code.
@@ -397,29 +397,29 @@ extern bool UIUtils_GetMouseScreenPos(float& afU, float& afV); // UIUtils::GetMo
 extern bool UIUtils_GetRefractionOffset(float& aX, float& aY); // UIUtils::GetRefractionOffset
 
 extern Scaleform::GFx::Movie* TerminalMenuUtils_pHolotapeMovie;
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern MenuReference<TESObjectREFR>* TerminalMenuUtils_spTerminalRef;
 extern PlayerCharacter* pPlayer_2;
 extern void* TerminalMenuUtils_pDefaultTerminalObj;
-extern PipboyManager* BSTSingletonSDMBase_pinstanceS_76;
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
 extern BSFixedString TerminalRunResultsCallback_sCallbackTypeC;
 extern BSFixedString TerminalMenuUtils_strBackLevel;
 extern BSFixedString TerminalMenuUtils_strHolotapeActivate;
-extern NoteOwner* BSTSingletonSDMBase_pinstanceS_40;
+extern NoteOwner* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 extern HolotapeMenuItemHandler TerminalMenuUtils_holotapeMenuItemHandler;
 extern unsigned char HackingGame_ucFlags;
-extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_116;
+extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern CameraOwner* Main_spWorldRoot;
-extern PowerArmorGeometry* BSTSingletonSDMBase_pinstanceS_127;
+extern PowerArmorGeometry* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
 extern float fPipboyScreenGlassDepth_uValue_str;
 extern float fPipboyScreenGlassRefractStrength_uValue_str;
 extern float fPipboyScreenGlassDepth_PowerArmor_uValue_str;
 extern float fPipboyScreenGlassRefractStrength_PowerArmor_uValue_str;
 
-inline UIMessageQueue* GetUIMessageQueue() { return BSTSingletonSDMBase_pinstanceS_35; }
-inline UI* GetUI() { return BSTSingletonSDMBase_pinstanceS_26; }
+inline UIMessageQueue* GetUIMessageQueue() { return BSTSingletonSDMBase_pinstanceS_UIMessageQueue; }
+inline UI* GetUI() { return BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer; }
 
 class HolotapeMenuItemHandler {
 };
@@ -477,7 +477,7 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
         ObjectRefHandle htaperef;
         htaperef.iBits = 0;
         unsigned short ustapeuniqueID;
-        BGSNote* pHolotape = TerminalMenuUtils_GetCurrentHolotape_TerminalMenu(htaperef, uitapebaseID, ustapeuniqueID);
+        BGSNote* pHolotape = TerminalMenuUtils_GetCurrentHolotape_BSPointerHandle(htaperef, uitapebaseID, ustapeuniqueID);
         if (pHolotape) {
             if (PlayerCharacter_IsHolotapePlaying(pPlayer_2, pHolotape))
                 PlayerCharacter_StopHolotape(pPlayer_2, pHolotape);
@@ -512,12 +512,12 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
             if (pProcess && *AIProcess_GetOccupiedFurniture(pProcess, &hFurniture) == *TESObjectREFR_GetHandle(TerminalMenuUtils_spTerminalRef, &hTerminal))
                 TESFurniture_Activate(reinterpret_cast<TESFurniture*>(TerminalMenuUtils_spTerminalRef->data.pObjectReference), TerminalMenuUtils_spTerminalRef, pPlayer_2, 0, 0);
         } else if (TerminalMenuUtils_pDefaultTerminalObj) {
-            PipboyManager_PlayPipboyCloseAnim(BSTSingletonSDMBase_pinstanceS_76, true);
+            PipboyManager_PlayPipboyCloseAnim(BSTSingletonSDMBase_pinstanceS_PipboyManager, true);
         } else if (!GetUI()->GetMenuOpen(InterfaceStrings_QPipboyMenu())) {
             BSUIMessageData_SendUIBoolMessage(InterfaceStrings_QPipboyMenu(), kShow, true);
         }
         if (eMode == 1)
-            BSTEventSource_TutorialEvent_Notify(&BSTSingletonSDMBase_pinstanceS_26->tutorialSource, TutorialEvent(BSFixedString("HackingExited")));
+            BSTEventSource_TutorialEvent_Notify(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->tutorialSource, TutorialEvent(BSFixedString("HackingExited")));
         break;
     }
     case 12:
@@ -525,7 +525,7 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
             unsigned int uitapebaseID = 0;
             unsigned short ustapeuniqueID = 0;
             ObjectRefHandle htaperef = BSUntypedPointerHandle_21_5_hNull;
-            if (TerminalMenuUtils_GetCurrentHolotape_TerminalMenu(htaperef, uitapebaseID, ustapeuniqueID)) {
+            if (TerminalMenuUtils_GetCurrentHolotape_BSPointerHandle(htaperef, uitapebaseID, ustapeuniqueID)) {
                 BSUIMessageData* pmessageData = static_cast<BSUIMessageData*>(arMessage.QData());
                 NiPointer<TESObjectREFR> sptaperef;
                 BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(htaperef, sptaperef);
@@ -548,8 +548,8 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
                 } else {
                     RemoveItemData removeData;
                     HolotapeInsertFunctor kFunctor = { data, removeData };
-                    for (BGSNote* pNote : BSTSingletonSDMBase_pinstanceS_40->NoteA) {
-                        if (lambda_2b4f0ff9_operator_call(&kFunctor, pNote) != 1)
+                    for (BGSNote* pNote : BSTSingletonSDMBase_pinstanceS_PipboyDataManager->NoteA) {
+                        if (TerminalMenu_lambda_2b4f0ff9_operator_call(&kFunctor, pNote) != 1)
                             break;
                     }
                     if (removeData.pObject) {
@@ -584,7 +584,7 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
                 HackingGame_MoveSelection(eDirection);
                 break;
             }
-            if (!BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_116)) {
+            if (!BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
                 switch (pEvent->Type) {
                 case 1:
                 case 2:
@@ -605,7 +605,7 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
                         bFirstPerson = true;
                         pCamera = Main_spWorldRoot->pCamera;
                     } else {
-                        pRoot = PowerArmorGeometry_GetPipboyPAGeometry(BSTSingletonSDMBase_pinstanceS_127).m_pObject;
+                        pRoot = PowerArmorGeometry_GetPipboyPAGeometry(BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry).m_pObject;
                         Interface3D::Renderer* pRenderer = Interface3D_Renderer_GetByName(customRendererName);
                         if (pRenderer)
                             pCamera = pRenderer->pCamera;

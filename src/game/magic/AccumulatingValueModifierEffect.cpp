@@ -1,36 +1,81 @@
 // Functions of game/magic/AccumulatingValueModifierEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSTArray.h"
+#include <new>
+#include <windows.h>
+#include <intrin.h>
+#include "MemoryManager.h"
 #include <stdint.h>
 #include <stddef.h>
-#include "BSTArray.h"
-#include "MemoryManager.h"
-#include <intrin.h>
+
+// @f4 0x140c4cfc0
+namespace ns_AccumulatingValueModifierEffect_lambda_3763db3e_ctor {
+// Private stand-in (Q5 debt): a two-pointer record.
+struct PairB220 {
+    void* first;
+    void* second;
+};
+
+// Initializes the record from the two arguments and returns it.
+PairB220* AccumulatingValueModifierEffect_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+{
+    self->first = first;
+    self->second = second;
+    return self;
+}
+}   // namespace ns_AccumulatingValueModifierEffect_lambda_3763db3e_ctor
+
+// @f4 0x140c4cfe0
+namespace ns_AccumulatingValueModifierEffect_lambda_3763db3e_operator_call {
+extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
+
+struct HolderStub
+{
+    void **current;
+    void **slot;
+
+    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
+    // entry into the slot when the two picks agree.
+    bool AccumulatingValueModifierEffect_lambda_3763db3e_operator_call(void **item);
+};
+
+bool HolderStub::AccumulatingValueModifierEffect_lambda_3763db3e_operator_call(void **item)
+{
+    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+
+    if (incoming == existing)
+        *this->slot = item;
+
+    return *this->slot == 0;
+}
+}   // namespace ns_AccumulatingValueModifierEffect_lambda_3763db3e_operator_call
 
 // @f4 0x140c4d020
-namespace ns_lambda_3917b636_ctor_AccumulatingValueModifierEffect {
+namespace ns_AccumulatingValueModifierEffect_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor_AccumulatingValueModifierEffect(unsigned int* self, const unsigned int* source)
+unsigned int* AccumulatingValueModifierEffect_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_3917b636_ctor_AccumulatingValueModifierEffect
+}   // namespace ns_AccumulatingValueModifierEffect_lambda_3917b636_ctor
 
 // @f4 0x140c4d030
-namespace ns_lambda_3917b636_operator_call_AccumulatingValueModifierEffect {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_AccumulatingValueModifierEffect_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_AccumulatingValueModifierEffect(unsigned int* apValue, void** appObject)
+bool AccumulatingValueModifierEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_AccumulatingValueModifierEffect
+}   // namespace ns_AccumulatingValueModifierEffect_lambda_3917b636_operator_call
 
 // @f4 0x140c4d080
-namespace ns_lambda_4b841932_operator_call_AccumulatingValueModifierEffect {
+namespace ns_AccumulatingValueModifierEffect_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -38,23 +83,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_AccumulatingValueModifierEffect(void* context, ManagedObject* const& object)
+bool AccumulatingValueModifierEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_AccumulatingValueModifierEffect
+}   // namespace ns_AccumulatingValueModifierEffect_lambda_4b841932_operator_call
 
 // @f4 0x140c4d240
 namespace ns_AccumulatingValueModifierEffect_SaveGame {
@@ -527,75 +572,75 @@ void AccumulatingValueModifierEffect::ModifyOnFinish(Actor* caster, Actor* targe
 }   // namespace ns_AccumulatingValueModifierEffect_ModifyOnFinish
 
 // @f4 0x140c4d8d0
-namespace ns_lambda_76b6a4f5_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_AccumulatingValueModifierEffect_lambda_76b6a4f5_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_76b6a4f5_operator_call(unsigned int* apValue, void** appObject)
+bool AccumulatingValueModifierEffect_lambda_76b6a4f5_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_76b6a4f5_operator_call
+}   // namespace ns_AccumulatingValueModifierEffect_lambda_76b6a4f5_operator_call
 
 // @f4 0x140c4d950
-namespace ns_lambda_e9d48725_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_AccumulatingValueModifierEffect_lambda_e9d48725_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_e9d48725_operator_call(unsigned int* apValue, void** appObject)
+bool AccumulatingValueModifierEffect_lambda_e9d48725_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_e9d48725_operator_call
+}   // namespace ns_AccumulatingValueModifierEffect_lambda_e9d48725_operator_call
 
 // @f4 0x140c4d9d0
-namespace ns_lambda_9c5f314c_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_AccumulatingValueModifierEffect_lambda_9c5f314c_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_9c5f314c_operator_call(unsigned int* apValue, void** appObject)
+bool AccumulatingValueModifierEffect_lambda_9c5f314c_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_9c5f314c_operator_call
+}   // namespace ns_AccumulatingValueModifierEffect_lambda_9c5f314c_operator_call
 
 // @f4 0x140c4da60
-namespace ns_lambda_f7e28341_operator_call {
+namespace ns_AccumulatingValueModifierEffect_lambda_f7e28341_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_f7e28341_operator_call(void*, void** handle)
+bool AccumulatingValueModifierEffect_lambda_f7e28341_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_f7e28341_operator_call
+}   // namespace ns_AccumulatingValueModifierEffect_lambda_f7e28341_operator_call
 
 // @f4 0x140c4da80
-namespace ns_lambda_f7e28341_helper_func_cdecl {
+namespace ns_AccumulatingValueModifierEffect_lambda_f7e28341_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_f7e28341_helper_func_cdecl(EventSink* sink)
+bool AccumulatingValueModifierEffect_lambda_f7e28341_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_f7e28341_helper_func_cdecl
+}   // namespace ns_AccumulatingValueModifierEffect_lambda_f7e28341_helper_func_cdecl
 
 // @f4 0x140c4dad0
-namespace ns_lambda_64ec4c27_operator_call {
+namespace ns_AccumulatingValueModifierEffect_lambda_64ec4c27_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -607,27 +652,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_64ec4c27_operator_call(void* context, Entry** item)
+bool AccumulatingValueModifierEffect_lambda_64ec4c27_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_64ec4c27_operator_call
+}   // namespace ns_AccumulatingValueModifierEffect_lambda_64ec4c27_operator_call
 
 // @f4 0x140c4db20
-namespace ns_lambda_64ec4c27_helper_func_cdecl {
+namespace ns_AccumulatingValueModifierEffect_lambda_64ec4c27_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -635,26 +680,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_64ec4c27_helper_func_cdecl(ManagedObject* const& object)
+bool AccumulatingValueModifierEffect_lambda_64ec4c27_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_64ec4c27_helper_func_cdecl
+}   // namespace ns_AccumulatingValueModifierEffect_lambda_64ec4c27_helper_func_cdecl
 
 // @f4 0x140c4db80
-namespace ns_lambda_8bec9e97_operator_call {
+namespace ns_AccumulatingValueModifierEffect_lambda_8bec9e97_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -666,27 +711,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_8bec9e97_operator_call(void* context, Entry** item)
+bool AccumulatingValueModifierEffect_lambda_8bec9e97_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_8bec9e97_operator_call
+}   // namespace ns_AccumulatingValueModifierEffect_lambda_8bec9e97_operator_call
 
 // @f4 0x140c4dbd0
-namespace ns_lambda_8bec9e97_helper_func_cdecl {
+namespace ns_AccumulatingValueModifierEffect_lambda_8bec9e97_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -694,23 +739,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_8bec9e97_helper_func_cdecl(ManagedObject* const& object)
+bool AccumulatingValueModifierEffect_lambda_8bec9e97_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_8bec9e97_helper_func_cdecl
+}   // namespace ns_AccumulatingValueModifierEffect_lambda_8bec9e97_helper_func_cdecl
 
 // @f4 0x140c4dc60
 namespace ns_BSTArray_ForEach_FindMaxMagnitudeVisitor {
@@ -1140,37 +1185,37 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_AccumulatingValueModifierEffect
 
 // @f4 0x142a94120
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AccumulatingValueModifierEffect {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AccumulatingValueModifierEffect {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AccumulatingValueModifierEffect();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AccumulatingValueModifierEffect();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_AccumulatingValueModifierEffect()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AccumulatingValueModifierEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AccumulatingValueModifierEffect);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AccumulatingValueModifierEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AccumulatingValueModifierEffect
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AccumulatingValueModifierEffect
 
 // @f4 0x142a94130
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AccumulatingValueModifierEffect_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AccumulatingValueModifierEffect {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AccumulatingValueModifierEffect_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AccumulatingValueModifierEffect();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_AccumulatingValueModifierEffect_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AccumulatingValueModifierEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AccumulatingValueModifierEffect_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AccumulatingValueModifierEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AccumulatingValueModifierEffect_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AccumulatingValueModifierEffect
 
 // @f4 0x142a94140
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AccumulatingValueModifierEffect_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AccumulatingValueModifierEffect {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AccumulatingValueModifierEffect_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AccumulatingValueModifierEffect();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_AccumulatingValueModifierEffect_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AccumulatingValueModifierEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AccumulatingValueModifierEffect_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AccumulatingValueModifierEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AccumulatingValueModifierEffect_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AccumulatingValueModifierEffect
 
 // @f4 0x142a94150
 namespace ns_init_DEG_15_AccumulatingValueModifierEffect {
@@ -1198,11 +1243,11 @@ void init_DEG_1_AccumulatingValueModifierEffect()
 // @f4 0x142a94190
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AccumulatingValueModifierEffect {
 extern unsigned char EmptyIdentifierSC_AccumulatingValueModifierEffect[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_AccumulatingValueModifierEffect()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_AccumulatingValueModifierEffect, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AccumulatingValueModifierEffect, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AccumulatingValueModifierEffect
 
@@ -1308,12 +1353,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -1325,28 +1370,28 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AccumulatingValueModifierEffect
 
 // @f4 0x142bd4770
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AccumulatingValueModifierEffect {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AccumulatingValueModifierEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AccumulatingValueModifierEffect()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AccumulatingValueModifierEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AccumulatingValueModifierEffect
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AccumulatingValueModifierEffect
 
 // @f4 0x142bd4780
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AccumulatingValueModifierEffect_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AccumulatingValueModifierEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AccumulatingValueModifierEffect_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AccumulatingValueModifierEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AccumulatingValueModifierEffect_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AccumulatingValueModifierEffect
 
 // @f4 0x142bd4790
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AccumulatingValueModifierEffect_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AccumulatingValueModifierEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AccumulatingValueModifierEffect_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AccumulatingValueModifierEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AccumulatingValueModifierEffect_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AccumulatingValueModifierEffect

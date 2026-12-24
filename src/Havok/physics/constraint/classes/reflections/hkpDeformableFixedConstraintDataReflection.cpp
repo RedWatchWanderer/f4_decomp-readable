@@ -144,13 +144,13 @@ extern void* hkpDeformableFixedConstraintDataTypeInfo_m_finishLoadedObjectFuncti
 extern void* hkpDeformableFixedConstraintDataTypeInfo_m_cleanupLoadedObjectFunction;
 extern void* hkpDeformableFixedConstraintDataTypeInfo_m_vtable;
 extern unsigned __int64 hkpDeformableFixedConstraintDataTypeInfo_m_size;
-void* getVtablehkpDeformableFixedConstraintData_hkpDeformableFixedConstraintDataReflecti();
+void* getVtablehkpDeformableFixedConstraintData();
 void finishLoadedObjecthkpDeformableFixedConstraintData(void* apObject);
 void cleanupLoadedObjecthkpDeformableFixedConstraintData(void* apObject);
 
 void init_hkpDeformableFixedConstraintDataTypeInfo()
 {
-	void* pType = getVtablehkpDeformableFixedConstraintData_hkpDeformableFixedConstraintDataReflecti();
+	void* pType = getVtablehkpDeformableFixedConstraintData();
 	hkpDeformableFixedConstraintDataTypeInfo = "hkpDeformableFixedConstraintData";
 	hkpDeformableFixedConstraintDataTypeInfo_m_scopedName = "!hkpDeformableFixedConstraintData";
 	hkpDeformableFixedConstraintDataTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkpDeformableFixedConstraintData;

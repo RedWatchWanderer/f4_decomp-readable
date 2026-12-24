@@ -7,7 +7,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141f79880
-namespace ns_hclBendLinkConstraintSet_ctor_void {
+namespace ns_hclBendLinkConstraintSet_ctor {
 void hclConstraintSet_ctor_hclConstraintSetType(void* self, uint32_t type);
 
 extern const void* hclBendLinkConstraintSet_vftable[];
@@ -48,7 +48,7 @@ hclBendLinkConstraintSet* hclBendLinkConstraintSet::hclBendLinkConstraintSet_cto
     links.Init();
     return this;
 }
-}   // namespace ns_hclBendLinkConstraintSet_ctor_void
+}   // namespace ns_hclBendLinkConstraintSet_ctor
 
 // @f4 0x141f798c0
 namespace ns_hclBendLinkConstraintSet_spuSupported {
@@ -74,11 +74,11 @@ namespace ns_hclBendLinkConstraintSet_apply {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t   hkMonitorStream_m_instance;   // TLS slot of the thread's monitor stream
-extern const char string_92[]; // "Et" (end timer)
-extern const char string_2380[];         // "TtSolve Bend Links"
+extern const char str_Et[]; // "Et" (end timer)
+extern const char str_TtSolve_Bend_Links[];         // "TtSolve Bend Links"
 
 // src: Havok (hkMonitorStream: current write position at 0x08, end at 0x18)
-struct hkMonitorStream_141f798e0
+struct LocalHkMonitorStream
 {
     uint64_t unk00;
     char*    current; // 0x08
@@ -122,7 +122,7 @@ struct hclBendLinkConstraintSet_apply_Input
     void*                buffers; // 0x18
 };
 
-void solveBendLinkBatch_hclBendLinkConstraintSet(int32_t count, void* buffers, void* links, void* constraints, const __m128& dt);
+void solveBendLinkBatch(int32_t count, void* buffers, void* links, void* constraints, const __m128& dt);
 
 // src: Havok (hclBendLinkConstraintSet: the links at 0x20, their count at 0x28)
 struct hclBendLinkConstraintSet_apply_BendLinks
@@ -141,11 +141,11 @@ void hclBendLinkConstraintSet_apply_BendLinks::hclBendLinkConstraintSet_apply(hc
     {
         void* buffers = input->buffers;
         void* links = input->setup->links;
-        hkMonitorStream_141f798e0& stream = *static_cast<hkMonitorStream_141f798e0*>(TlsGetValue(hkMonitorStream_m_instance));
-        stream.Marker(string_2380);
+        LocalHkMonitorStream& stream = *static_cast<LocalHkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
+        stream.Marker(str_TtSolve_Bend_Links);
         __m128 step = _mm_set1_ps(dt);
-        solveBendLinkBatch_hclBendLinkConstraintSet(count, buffers, links, constraints, step);
-        stream.Marker(string_92);
+        solveBendLinkBatch(count, buffers, links, constraints, step);
+        stream.Marker(str_Et);
     }
 }
 }   // namespace ns_hclBendLinkConstraintSet_apply

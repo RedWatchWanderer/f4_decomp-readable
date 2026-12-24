@@ -113,8 +113,8 @@ struct SCRIPT_FUNCTION
 };
 
 extern SCRIPT_FUNCTION scriptBlocks[];
-extern const char string_394[];
-extern const char string_395[];
+extern const char str_Unknown_reference_object_for_function_s[];
+extern const char str_Unknown_reference_object_Execution_of_sc[];
 
 // src: PC_PDB_2019 GetFunctionDef declaration.
 class ScriptCompiler
@@ -204,9 +204,9 @@ bool ScriptRunner::InitActionList(Script* apScript, TESObjectREFR* apOwnerObject
             {
                 SCRIPT_FUNCTION* function = ScriptCompiler::GetFunctionDef(opcode);
                 if (function)
-                    ScriptError(apScript, string_394, function->name, apScript->GetFormEditorID());
+                    ScriptError(apScript, str_Unknown_reference_object_for_function_s, function->name, apScript->GetFormEditorID());
                 else
-                    ScriptError(apScript, string_395, apScript->GetFormEditorID());
+                    ScriptError(apScript, str_Unknown_reference_object_Execution_of_sc, apScript->GetFormEditorID());
                 apScript->header.dataLength = 0;
                 break;
             }
@@ -338,8 +338,8 @@ public:
 	char* m_data;
 };
 
-extern const char string_394_global[];
-extern const char string_395_global[];
+extern const char str_Unknown_reference_object_for_function_s_global[];
+extern const char str_Unknown_reference_object_Execution_of_sc_global[];
 
 class ScriptRunner
 {
@@ -411,13 +411,13 @@ bool ScriptRunner::GetNextLine(
 			{
 				ScriptError(
 					apScript,
-					string_394_global,
+					str_Unknown_reference_object_for_function_s_global,
 					pFunctionDef->pFunctionName,
 					apScript->GetName());
 			}
 			else
 			{
-				ScriptError(apScript, string_395_global, apScript->GetName());
+				ScriptError(apScript, str_Unknown_reference_object_Execution_of_sc_global, apScript->GetName());
 			}
 			return false;
 		}
@@ -536,8 +536,8 @@ protected:
     bool EndianNextLine(Script* apScript, SCRIPT_OUTPUT& aeNextExp, unsigned int& auiDataOffset, int& aiLineSize, TESObjectREFR** appRefObject);
 };
 
-extern const char string_394[];
-extern const char string_395[];
+extern const char str_Unknown_reference_object_for_function_s[];
+extern const char str_Unknown_reference_object_Execution_of_sc[];
 
 SCRIPT_REFERENCED_OBJECT* Script_GetReferencedObject(Script*, int32_t, void*);
 SCRIPT_FUNCTION* ScriptCompiler_GetFunctionDef(int32_t);
@@ -564,9 +564,9 @@ bool ScriptRunner::EndianNextLine(Script* apScript, SCRIPT_OUTPUT& aeNextExp, un
         if (*appRefObject == 0 && (found == 0 || found->uiVariableID == 0)) {
             SCRIPT_FUNCTION* func = ScriptCompiler_GetFunctionDef(aeNextExp);
             if (func != 0)
-                ScriptRunner_ScriptError_Script_char(this, apScript, string_394, func->pFunctionName, apScript->GetFormEditorID());
+                ScriptRunner_ScriptError_Script_char(this, apScript, str_Unknown_reference_object_for_function_s, func->pFunctionName, apScript->GetFormEditorID());
             else
-                ScriptRunner_ScriptError_Script_char(this, apScript, string_395, apScript->GetFormEditorID());
+                ScriptRunner_ScriptError_Script_char(this, apScript, str_Unknown_reference_object_Execution_of_sc, apScript->GetFormEditorID());
             return false;
         }
     } else {
@@ -894,7 +894,7 @@ void ScriptRunManager_Endian(ScriptRunner** runnerPtr, Script* script) {
 }   // namespace ns_ScriptRunManager_Endian
 
 // @f4 0x140557b60
-namespace ns_lambda_5d2862b5_operator_call {
+namespace ns_TESScriptRunManager_lambda_5d2862b5_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -907,17 +907,17 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int lambda_5d2862b5_operator_call(void* self, Closable21e* target)
+int TESScriptRunManager_lambda_5d2862b5_operator_call(void* self, Closable21e* target)
 {
     if (target != NULL) {
         target->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_5d2862b5_operator_call
+}   // namespace ns_TESScriptRunManager_lambda_5d2862b5_operator_call
 
 // @f4 0x140557b90
-namespace ns_lambda_5d2862b5_helper_func_cdecl {
+namespace ns_TESScriptRunManager_lambda_5d2862b5_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -930,79 +930,79 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_5d2862b5_helper_func_cdecl(Closable221* self)
+int TESScriptRunManager_lambda_5d2862b5_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_5d2862b5_helper_func_cdecl
+}   // namespace ns_TESScriptRunManager_lambda_5d2862b5_helper_func_cdecl
 
 // @f4 0x140557bd0
-namespace ns_lambda_a2723ad3_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESScriptRunManager_lambda_a2723ad3_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_a2723ad3_operator_call(const uint32_t& key, void* const& item)
+bool TESScriptRunManager_lambda_a2723ad3_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_a2723ad3_operator_call
+}   // namespace ns_TESScriptRunManager_lambda_a2723ad3_operator_call
 
 // @f4 0x140557c50
-namespace ns_lambda_ee1c6f23_operator_call {
+namespace ns_TESScriptRunManager_lambda_ee1c6f23_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_ee1c6f23_operator_call(uint32_t* key, uint64_t* value) {
+bool TESScriptRunManager_lambda_ee1c6f23_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_ee1c6f23_operator_call
+}   // namespace ns_TESScriptRunManager_lambda_ee1c6f23_operator_call
 
 // @f4 0x140557ce0
-namespace ns_lambda_e6c696ed_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESScriptRunManager_lambda_e6c696ed_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_e6c696ed_operator_call(void*, void* entry)
+bool TESScriptRunManager_lambda_e6c696ed_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_e6c696ed_operator_call
+}   // namespace ns_TESScriptRunManager_lambda_e6c696ed_operator_call
 
 // @f4 0x140557d00
-namespace ns_lambda_e6c696ed_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESScriptRunManager_lambda_e6c696ed_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_e6c696ed_helper_func_cdecl(void* const& item)
+bool TESScriptRunManager_lambda_e6c696ed_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_e6c696ed_helper_func_cdecl
+}   // namespace ns_TESScriptRunManager_lambda_e6c696ed_helper_func_cdecl
 
 // @f4 0x140557d50
-namespace ns_lambda_c4b33950_operator_call {
+namespace ns_TESScriptRunManager_lambda_c4b33950_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -1022,24 +1022,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_c4b33950_operator_call(void* unused, Record** recordSlot) {
+bool TESScriptRunManager_lambda_c4b33950_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_c4b33950_operator_call
+}   // namespace ns_TESScriptRunManager_lambda_c4b33950_operator_call
 
 // @f4 0x140557da0
-namespace ns_lambda_c4b33950_helper_func_cdecl {
+namespace ns_TESScriptRunManager_lambda_c4b33950_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1047,23 +1047,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c4b33950_helper_func_cdecl(ManagedObject* const& object)
+bool TESScriptRunManager_lambda_c4b33950_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_c4b33950_helper_func_cdecl
+}   // namespace ns_TESScriptRunManager_lambda_c4b33950_helper_func_cdecl
 
 // @f4 0x140557e40
 namespace ns_ScriptLocals_scalar_deleting_dtor {
@@ -1106,99 +1106,99 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESScriptRunManager
 
 // @f4 0x1429d23d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptRunManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptRunManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptRunManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptRunManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptRunManager
 
 // @f4 0x1429d23e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptRunManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptRunManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptRunManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptRunManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptRunManager
 
 // @f4 0x1429d23f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptRunManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptRunManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptRunManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptRunManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptRunManager
 
 // @f4 0x1429d2400
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptRunManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptRunManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptRunManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptRunManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptRunManager
 
 // @f4 0x1429d2410
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESScriptRunManager {
 extern unsigned char EmptyIdentifierSC_TESScriptRunManager[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_TESScriptRunManager()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TESScriptRunManager, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESScriptRunManager, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESScriptRunManager
 
 // @f4 0x142b6cb70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptRunManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptRunManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptRunManager
 
 // @f4 0x142b6cb80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptRunManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptRunManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptRunManager
 
 // @f4 0x142b6cb90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptRunManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptRunManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptRunManager
 
 // @f4 0x142b6cba0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptRunManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptRunManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptRunManager_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptRunManager
 
 // @f4 0x142b6cbb0
 namespace ns_atexit_ScriptRunManager_Instance_instance {

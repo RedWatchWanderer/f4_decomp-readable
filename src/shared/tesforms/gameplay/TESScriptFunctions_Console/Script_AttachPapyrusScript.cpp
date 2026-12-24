@@ -165,7 +165,7 @@ public:
     BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pImpl;
 };
 
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 // src: PC_PDB_2019 0x141262e90
 class ConsoleLog
@@ -174,7 +174,7 @@ public:
     void PrintLine(const char* format, ...);
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // src: PC_PDB_2019 0x1404e37d0 and 0x140528220
 class Script : public TESForm
@@ -204,7 +204,7 @@ bool Script::AttachPapyrusScript(const SCRIPT_PARAMETER* apParameters, const cha
     {
         if (apRefObject && papyrusScriptName[0])
         {
-            BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> vm(BSTSingletonSDMBase_pinstanceS_45->pImpl);
+            BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> vm(BSTSingletonSDMBase_pinstanceS_GameVM->pImpl);
             BSScript::IObjectHandlePolicy& handlePolicy = vm->GetObjectHandlePolicy();
             BSScript::ObjectBindPolicy& bindPolicy = vm->GetObjectBindPolicy();
             unsigned __int64 handle = handlePolicy.GetHandleForObject(apRefObject->cFormType, apRefObject);
@@ -226,19 +226,19 @@ bool Script::AttachPapyrusScript(const SCRIPT_PARAMETER* apParameters, const cha
                     if (dispatched)
                         attached = true;
                     else
-                        BSTSingletonSDMBase_pinstanceS_54->PrintLine("Could not make function call");
+                        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Could not make function call");
                 }
                 else
                     attached = true;
             }
             else
-                BSTSingletonSDMBase_pinstanceS_54->PrintLine("Could not create papyrus object");
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Could not create papyrus object");
         }
         else
-            BSTSingletonSDMBase_pinstanceS_54->PrintLine("No reference selected");
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("No reference selected");
     }
     else
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("Could not parse parameters");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Could not parse parameters");
 
     return attached;
 }

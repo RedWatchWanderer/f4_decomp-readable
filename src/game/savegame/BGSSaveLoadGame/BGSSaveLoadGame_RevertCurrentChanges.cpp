@@ -15,7 +15,7 @@ class TESBoundObject : public TESForm
 };
 
 // src: PC_PDB_2019 (TLS allocation tag)
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 // src: PC_PDB_2019 0x140152c90 TESForm::GetFormByNumericID
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
 
@@ -26,10 +26,10 @@ struct AllocationTagScope
     int previous;
     AllocationTagScope(int tag)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = tag;
+        previous = etMemContextS;
+        etMemContextS = tag;
     }
-    ~AllocationTagScope() { etMemContextS_2 = previous; }
+    ~AllocationTagScope() { etMemContextS = previous; }
 };
 
 // A loaded reference. src: PC_PDB_2019 class TESObjectREFR (size 0x110)
@@ -62,7 +62,7 @@ public:
     bool IsCellLoaded(TESObjectCELL* apCell, bool abUnloaded);
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern TES* tes_2;
 extern TESForm* pPlayer_2;
 
@@ -310,7 +310,7 @@ protected:
         TESObjectREFR* pRef = arpForm->IsReference();
         if (pRef && (aiUnrevertibleChanges.iFlags & 0xe) != 0)
         {
-            if (BSTSingletonSDMBase_pinstanceS_17->IsFormIDCreated(arpForm->GetFormID()) || pRef->MoveToEditorLocation(0, false))
+            if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(arpForm->GetFormID()) || pRef->MoveToEditorLocation(0, false))
             {
                 aiUnrevertibleChanges.iFlags &= 0xfffffff1;
                 Actor* pActor = (pRef->cFormType == 0x41) ? (Actor*)pRef : 0;
@@ -365,7 +365,7 @@ void BGSSaveLoadGame::RevertCurrentChanges(BGSSaveLoadChangesMap* apNewChangesMa
             TESForm* pform = TESForm_GetFormByNumericID(iformID);
             if (pform)
             {
-                if (BSTSingletonSDMBase_pinstanceS_17->IsFormIDCreated(iformID))
+                if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(iformID))
                 {
                     ClearForm(pform);
                     pChangesMap->RemoveChanges(iformID);

@@ -260,10 +260,10 @@ PREFIX(scanRef)(const ENCODING *enc, const char *ptr, const char *end,
   return XML_TOK_PARTIAL;
 }
 
-// normal_scanAtts (src: expat 2.1.0 xmltok_impl.c): the shared symbol map does not name this function, so it is written under its placeholder normal_scanAtts_2
+// normal_scanAtts (src: expat 2.1.0 xmltok_impl.c): the shared symbol map does not name this function, so it is written under its placeholder normal_scanAtts
 /* expat declares this function static (file-local); it is written here with external linkage, because the checker cannot see a static function that nothing in this file calls. */
 int PTRCALL
-normal_scanAtts_2(const ENCODING *enc, const char *ptr, const char *end,
+normal_scanAtts(const ENCODING *enc, const char *ptr, const char *end,
                  const char **nextTokPtr)
 {
 #ifdef XML_NS

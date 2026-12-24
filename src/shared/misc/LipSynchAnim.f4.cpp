@@ -5,7 +5,7 @@
 #include <intrin.h>
 
 // @f4 0x1401d6300
-namespace ns_LipSynchAnim_SaveToFile_BSOStream_bool_u_int_bool {
+namespace ns_LipSynchAnim_SaveToFile_BSOStream {
 struct StreamCore {
     uint64_t unk00;
 };
@@ -19,7 +19,7 @@ struct ScratchBuffer {
     char* data;
 };
 
-void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(ScratchBuffer* buffer, uint64_t size, uint64_t alignment);
+void MemoryManager_AutoScrapBuffer_ctor_uint64(ScratchBuffer* buffer, uint64_t size, uint64_t alignment);
 void MemoryManager_AutoScrapBuffer_dtor(ScratchBuffer* buffer);
 
 struct ScratchGuard {
@@ -27,7 +27,7 @@ struct ScratchGuard {
 
     explicit ScratchGuard(uint64_t size, uint64_t alignment)
     {
-        MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&buffer, size, alignment);
+        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, size, alignment);
     }
 
     ~ScratchGuard()
@@ -50,7 +50,7 @@ bool LipSynchAnim_Gather(const Anim* anim, char* buffer, uint32_t size, bool com
 bool LipSynchAnim_Compress(const Anim* anim, char* buffer, uint32_t& compressedSize);
 uint32_t BSIOStreamTraits_Write(StreamCore* stream, const void* data, uint32_t size);
 
-bool LipSynchAnim_SaveToFile_BSOStream_bool_u_int_bool(const Anim* anim, Stream* stream, bool compress,
+bool LipSynchAnim_SaveToFile_BSOStream(const Anim* anim, Stream* stream, bool compress,
                    uint32_t extra, bool adjust)
 {
     bool result = false;
@@ -114,17 +114,17 @@ bool LipSynchAnim_SaveToFile_BSOStream_bool_u_int_bool(const Anim* anim, Stream*
     }
     return result;
 }
-}   // namespace ns_LipSynchAnim_SaveToFile_BSOStream_bool_u_int_bool
+}   // namespace ns_LipSynchAnim_SaveToFile_BSOStream
 
 // @f4 0x1401d6af0
 namespace ns_LipSynchAnimDB_InitSDM {
 // LipSynchAnimDB::InitSDM, ported from the InitSDM twins 0x1427b6750 and 0x1407cbd30 (registers two extensions)
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct Scope {
-    Scope(uint32_t a_type) : saved(etMemContextS_2) { etMemContextS_2 = a_type; }
-    ~Scope() { etMemContextS_2 = saved; }
+    Scope(uint32_t a_type) : saved(etMemContextS) { etMemContextS = a_type; }
+    ~Scope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -134,18 +134,18 @@ struct EntryDB {
     void* root;
 };
 
-extern EntryDB* BSTSingletonSDMBase_pinstanceS_22;
-extern uint32_t LipSynchAnimDB_LipID_part;
+extern EntryDB* BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
+extern uint32_t LipSynchAnimDB_LipID_at_4;
 extern uint32_t LipSynchAnimDB_LipVoiceID_uiExt;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_6[];
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_LipSynchAnimDB[];
 EntryDB* BSResource_EntryDB_LipSynchAnimDB_DBTraits_ctor(void*);
 void BSResource_GetLocationRoot(void** out, bool flag);
 void BSResource_RegisterDBForExtension(uint32_t id, EntryDB* db);
 
 static inline void Help_1()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_22)
-        BSTSingletonSDMBase_pinstanceS_22 = BSResource_EntryDB_LipSynchAnimDB_DBTraits_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_6);
+    if (!BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB)
+        BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB = BSResource_EntryDB_LipSynchAnimDB_DBTraits_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_LipSynchAnimDB);
 }
 
 void LipSynchAnimDB_InitSDM()
@@ -154,14 +154,14 @@ void LipSynchAnimDB_InitSDM()
     void* root = 0;
     Help_1();
     BSResource_GetLocationRoot(&root, false);
-    BSTSingletonSDMBase_pinstanceS_22->root = root;
-    BSResource_RegisterDBForExtension(LipSynchAnimDB_LipID_part, BSTSingletonSDMBase_pinstanceS_22);
-    BSResource_RegisterDBForExtension(LipSynchAnimDB_LipVoiceID_uiExt, BSTSingletonSDMBase_pinstanceS_22);
+    BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB->root = root;
+    BSResource_RegisterDBForExtension(LipSynchAnimDB_LipID_at_4, BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB);
+    BSResource_RegisterDBForExtension(LipSynchAnimDB_LipVoiceID_uiExt, BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB);
 }
 }   // namespace ns_LipSynchAnimDB_InitSDM
 
 // @f4 0x1401d7010
-namespace ns_LipSynchAnimDB_Demand_LipSynchAnim {
+namespace ns_LipSynchAnimDB_Demand_ID {
 // LipSynchAnimDB::Demand
 // src: PC_PDB_2019 0x1401d7010
 
@@ -247,9 +247,9 @@ typedef BSResource::RHandleType<EntryType, EntryDBType> HandleType;
 
 extern "C" {
 extern uint8_t bEnableLipLookup_uValue_str;
-extern uint32_t LipSynchAnimDB_LipID_part;
+extern uint32_t LipSynchAnimDB_LipID_at_4;
 extern uint32_t LipSynchAnimDB_LipVoiceID_uiExt;
-extern LipSynchAnimDB::EntryDBType* BSTSingletonSDMBase_pinstanceS_22;
+extern LipSynchAnimDB::EntryDBType* BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
 
 LipSynchAnimDB::EntryType* BSResource_REntryCache_AcquireIfExist_LipSynchAnim(void* apCache, const BSResource::ID& arID);
 void BSResource_SDirectory2_HandlePolicy_ReleaseReader(BSResource::SDirectory2::Cursor* apCursor);
@@ -268,7 +268,7 @@ void EntryCache_Rehash(void* apCache, uint32_t aNewSize);
 
 // REntryCache::Acquire<CursorInitializer<Entry>> is a header-defined template whose
 // out-of-line body lets the compiler prove arInit does not escape into the returned Entry*.
-LipSynchAnimDB::EntryType* BSResource_REntryCache_Acquire_BSResource_ID_lambda_a586cead(
+LipSynchAnimDB::EntryType* BSResource_REntryCache_Acquire_lambda_a586cead(
     void* apCache,
     const BSResource::ID& arID,
     const BSResource::CursorInitializer<LipSynchAnimDB::EntryType>& arInit)
@@ -339,7 +339,7 @@ public:
         if (!pEntry) {
             BSTSmartPointer<SDirectory2::Cursor, SDirectory2::ReaderHandlePolicy> reader = SDirectory2::GetReader();
             if (SDirectory2::Exists(*reader.ptr, arID)) {
-                pEntry = BSResource_REntryCache_Acquire_BSResource_ID_lambda_a586cead(cache, arID, CursorInitializer<LipSynchAnimDB::EntryType>(reader));
+                pEntry = BSResource_REntryCache_Acquire_lambda_a586cead(cache, arID, CursorInitializer<LipSynchAnimDB::EntryType>(reader));
             }
         }
         return pEntry;
@@ -375,19 +375,19 @@ namespace LipSynchAnimDB {
 BSResource::ErrorCode Demand(const BSResource::ID& arID, HandleType& arHandle) {
     BSResource::ErrorCode err = BSResource::kNotExist;
     if (bEnableLipLookup_uValue_str) {
-        BSResource::ID id(arID.file, LipSynchAnimDB_LipID_part, arID.dir);
-        err = BSTSingletonSDMBase_pinstanceS_22->Demand(id, arHandle);
+        BSResource::ID id(arID.file, LipSynchAnimDB_LipID_at_4, arID.dir);
+        err = BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB->Demand(id, arHandle);
     }
     bool bTryLip = (err == BSResource::kNotExist) ? !LipSynchAnimDB_WavEquivExists(arID) : false;
     if (bTryLip) {
         BSResource::ID id(arID.file, LipSynchAnimDB_LipVoiceID_uiExt, arID.dir);
-        return BSTSingletonSDMBase_pinstanceS_22->Demand(id, arHandle);
+        return BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB->Demand(id, arHandle);
     }
     return err;
 }
 
 } // namespace LipSynchAnimDB
-}   // namespace ns_LipSynchAnimDB_Demand_LipSynchAnim
+}   // namespace ns_LipSynchAnimDB_Demand_ID
 
 // @f4 0x1401d7270
 namespace ns_LipSynchAnimDB_LipAudioInterface_Request {
@@ -599,7 +599,7 @@ class EntryDB<LipSynchAnimDB::DBTraits>
 
 } // namespace BSResource
 
-extern "C" BSResource::EntryDB<LipSynchAnimDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_22;
+extern "C" BSResource::EntryDB<LipSynchAnimDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
 
 namespace BSResource {
 
@@ -611,7 +611,7 @@ public:
     RHandleType() : pEntry(nullptr) {}
     ~RHandleType() {
         if (pEntry) {
-            DBT* db = BSTSingletonSDMBase_pinstanceS_22;
+            DBT* db = BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
             if (EntryDBBaseUtil::ReleaseEntryAction(pEntry)) {
                 db->ReleaseQueue.Push(pEntry);
             }
@@ -772,7 +772,7 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 }   // namespace ns_BSResource_Streamer_ConsumeToSchedule_LipSynchAnim
 
 // @f4 0x1401da1e0
-namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_LipSynchAnim {
+namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_LipSynchAnimDB {
 // src: PDB 1.10.155
 
 class BSFixedString {
@@ -858,10 +858,10 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,
         }
     }
 }
-}   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_LipSynchAnim
+}   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_LipSynchAnimDB
 
 // @f4 0x1401da780
-namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_LipSynchAnim {
+namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_LipSynchAnimDB {
 class BSFixedString {
 public:
     BSFixedString();
@@ -1083,7 +1083,7 @@ bool BSResource::EntryDBBase<
     }
     return bLoaded;
 }
-}   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_LipSynchAnim
+}   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_LipSynchAnimDB
 
 // @f4 0x1401daaa0
 namespace ns_BSResource_Streamer_PopBestRequest_LipSynchAnim {
@@ -1155,12 +1155,12 @@ struct CArgs {
 
 extern bool BSResource_Streamer_ConsumeToSchedule_LipSynchAnim(void* streamer, BSResource::StreamRequest** appDeadHead);
 extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_LipSynchAnim(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern void* BSFixedString_operator_assign_BSFixedString(void* dst, const void* src);
+extern void* BSFixedString_operator_assign(void* dst, const void* src);
 extern void BSTIntrusiveRBTree_Remove_LipSynchAnim(BSResource::StreamRequest* pReq);
 extern void BSResource_Streamer_ReleaseRequestList_LipSynchAnim(void* streamer, BSResource::StreamRequest*& arpDeadHead);
 
 inline BSResource::BSFixedString& BSResource::BSFixedString::operator=(const BSResource::BSFixedString& rhs) {
-    BSFixedString_operator_assign_BSFixedString(this, &rhs);
+    BSFixedString_operator_assign(this, &rhs);
     return *this;
 }
 
@@ -1306,12 +1306,12 @@ struct CArgs {
 
 extern bool BSResource_Streamer_ConsumeToSchedule_LipSynchAnim(void* streamer, BSResource::StreamRequest** appDeadHead);
 extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_LipSynchAnim(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern void* BSFixedString_operator_assign_BSFixedString(void* dst, const void* src);
+extern void* BSFixedString_operator_assign(void* dst, const void* src);
 extern void BSTIntrusiveRBTree_Remove_LipSynchAnim(BSResource::StreamRequest* pReq);
 extern void BSResource_Streamer_ReleaseRequestList_LipSynchAnim(void* streamer, BSResource::StreamRequest*& arpDeadHead);
 
 inline BSResource::BSFixedString& BSResource::BSFixedString::operator=(const BSResource::BSFixedString& rhs) {
-    BSFixedString_operator_assign_BSFixedString(this, &rhs);
+    BSFixedString_operator_assign(this, &rhs);
     return *this;
 }
 
@@ -1388,7 +1388,7 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
 }   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_LipSynchAnim
 
 // @f4 0x1401db230
-namespace ns_BSResource_EntryDBBase_QueueToStreamer_LipSynchAnim {
+namespace ns_BSResource_EntryDBBase_QueueToStreamer_LipSynchAnimDB {
 // A string whose storage is shared and lifetime-managed by the BSFixedString routines.
 class BSFixedString
 {
@@ -1454,10 +1454,10 @@ struct AnimDBBase
 };
 
 bool BSResource_Streamer_Request_LipSynchAnim(AnimStreamer* streamer, AnimEntry* entry, unsigned int priority, const StreamerArgs& args);
-bool BSResource_EntryDBBase_PopIfSameOrBetter_LipSynchAnim(AnimDBBase* self, unsigned int priority, bool sameOrBetter);
-void BSResource_EntryDBBase_LoadEntryFromQueue_LipSynchAnim(AnimDBBase* self, AnimEntry* entry, const StreamerArgs& args, bool fromQueue);
+bool BSResource_EntryDBBase_PopIfSameOrBetter_LipSynchAnimDB(AnimDBBase* self, unsigned int priority, bool sameOrBetter);
+void BSResource_EntryDBBase_LoadEntryFromQueue_LipSynchAnimDB(AnimDBBase* self, AnimEntry* entry, const StreamerArgs& args, bool fromQueue);
 
-int BSResource_EntryDBBase_QueueToStreamer_LipSynchAnim(AnimDBBase* self, const char* apNameText, AnimEntry* apEntry, unsigned int aPriority,
+int BSResource_EntryDBBase_QueueToStreamer_LipSynchAnimDB(AnimDBBase* self, const char* apNameText, AnimEntry* apEntry, unsigned int aPriority,
                   const LipSynchAnimArgs& arUserArgs)
 {
     StreamerArgs cargs(arUserArgs, BSFixedString(apNameText));
@@ -1468,9 +1468,9 @@ int BSResource_EntryDBBase_QueueToStreamer_LipSynchAnim(AnimDBBase* self, const 
     {
         do
         {
-            if (!BSResource_EntryDBBase_PopIfSameOrBetter_LipSynchAnim(self, lowerPriority, true))
+            if (!BSResource_EntryDBBase_PopIfSameOrBetter_LipSynchAnimDB(self, lowerPriority, true))
             {
-                BSResource_EntryDBBase_LoadEntryFromQueue_LipSynchAnim(self, apEntry, cargs, false);
+                BSResource_EntryDBBase_LoadEntryFromQueue_LipSynchAnimDB(self, apEntry, cargs, false);
                 result = (apEntry->Ctrl & kEntryCtrlStateMask) != kEntryCtrlStreaming;
                 break;
             }
@@ -1478,7 +1478,7 @@ int BSResource_EntryDBBase_QueueToStreamer_LipSynchAnim(AnimDBBase* self, const 
     }
     return result;
 }
-}   // namespace ns_BSResource_EntryDBBase_QueueToStreamer_LipSynchAnim
+}   // namespace ns_BSResource_EntryDBBase_QueueToStreamer_LipSynchAnimDB
 
 // @f4 0x1401db330
 namespace ns_BSResource_Streamer_ReleaseRequest_LipSynchAnim {
@@ -1541,14 +1541,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<LipSynchAnimDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_22;
+extern "C" BSResource::EntryDB<LipSynchAnimDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_22;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -1652,14 +1652,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<LipSynchAnimDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_22;
+extern "C" BSResource::EntryDB<LipSynchAnimDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_22;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }

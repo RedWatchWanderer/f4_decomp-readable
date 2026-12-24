@@ -734,7 +734,7 @@ bool HasOptionalByteAt8Offset4A8(const unsigned char* const* apProcess);
 
 extern "C" {
     extern Actor* TESObjectREFR_pPlayerRefr;
-    extern VATS* BSTSingletonSDMBase_pinstanceS_57;
+    extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 }
 
 // src: PC_PDB_2019 0x140dfeab0
@@ -744,7 +744,7 @@ bool Actor::ShouldAttackKillActor(Actor* apTarget) {
         if (!pCurrentProcess || !HasOptionalByteAt8Offset4A8(reinterpret_cast<const unsigned char* const*>(pCurrentProcess)) ||
             IsInActiveCombat()) {
             BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> spvatsCommand;
-            if (this == TESObjectREFR_pPlayerRefr && BSTSingletonSDMBase_pinstanceS_57->GetConditionFunctionAction(spvatsCommand)) {
+            if (this == TESObjectREFR_pPlayerRefr && BSTSingletonSDMBase_pinstanceS_VATS->GetConditionFunctionAction(spvatsCommand)) {
                 NiPointer<TESObjectREFR> spvatsTarget;
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
                     spvatsCommand->hTarget, spvatsTarget);

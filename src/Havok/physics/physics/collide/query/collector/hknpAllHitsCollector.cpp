@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "hkAabb16.h"
 
 // @f4 0x14151ed50
 namespace ns_hknpAllHitsCollector_sortHits {
@@ -41,9 +42,9 @@ void hknpAllHitsCollector_sortHits(CollisionList* list)
 
 // @f4 0x14151ed80
 namespace ns_hknpAllHitsCollector_addHit {
-class Object_141516280;
+class Object;
 
-struct Object_14151ed80
+struct LocalObject
 {
     __m128 unk00;
     __m128 unk10;
@@ -55,7 +56,7 @@ struct Object_14151ed80
 
 struct EntryArray
 {
-    Object_14151ed80* data;
+    LocalObject* data;
     int32_t size;
     uint32_t capacityBits;
 };
@@ -66,18 +67,18 @@ struct Owner
     EntryArray array;
 };
 
-extern Object_141516280 hkContainerHeapAllocator_s_alloc;
+extern Object hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 
-void hknpAllHitsCollector_addHit(Owner* owner, const Object_14151ed80* entry)
+void hknpAllHitsCollector_addHit(Owner* owner, const LocalObject* entry)
 {
     EntryArray* array = &owner->array;
 
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x60);
 
-    Object_14151ed80* slot = array->data + array->size;
+    LocalObject* slot = array->data + array->size;
     if (slot != 0)
         *slot = *entry;
 
@@ -86,7 +87,7 @@ void hknpAllHitsCollector_addHit(Owner* owner, const Object_14151ed80* entry)
 }   // namespace ns_hknpAllHitsCollector_addHit
 
 // @f4 0x14151ee80
-namespace ns_hkAlgorithm_quickSort_hknpCollisionResult_int_hkAlgorithm_less_hknpCollisionResult {
+namespace ns_hkAlgorithm_quickSort_hknpCollisionResult {
 struct hknpCollisionResult;
 
 namespace hkAlgorithm {
@@ -100,11 +101,83 @@ void quickSortRecursive(T* elements, int first, int last, Compare compare);
 
 }
 
-void hkAlgorithm_quickSort_hknpCollisionResult_int_hkAlgorithm_less_hknpCollisionResult(hknpCollisionResult* elements, int count, hkAlgorithm::less<hknpCollisionResult> compare)
+void hkAlgorithm_quickSort_hknpCollisionResult(hknpCollisionResult* elements, int count, hkAlgorithm::less<hknpCollisionResult> compare)
 {
     if (count <= 1)
         return;
 
     hkAlgorithm::quickSortRecursive<hknpCollisionResult, hkAlgorithm::less<hknpCollisionResult> >(elements, 0, count - 1, compare);
 }
-}   // namespace ns_hkAlgorithm_quickSort_hknpCollisionResult_int_hkAlgorithm_less_hknpCollisionResult
+}   // namespace ns_hkAlgorithm_quickSort_hknpCollisionResult
+
+// @f4 0x14151f1c0
+namespace ns_hkArrayBase_hknpCollisionResult_pushBack {
+struct Object
+{
+    __m128 unk00;
+    __m128 unk10;
+    __m128 unk20;
+    __m128 unk30;
+    __m128 unk40;
+    __m128 unk50;
+};
+
+struct EntryArray
+{
+    Object* data;
+    int32_t size;
+    uint32_t capacityBits;
+};
+
+void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
+
+void hkArrayBase_hknpCollisionResult_pushBack(EntryArray* array, void* lock, const Object* entry)
+{
+    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+        hkArrayUtil_reserveMore(lock, array, 0x60);
+
+    Object* slot = array->data + array->size;
+    if (slot != 0)
+        *slot = *entry;
+
+    array->size++;
+}
+}   // namespace ns_hkArrayBase_hknpCollisionResult_pushBack
+
+// @f4 0x14151f250
+namespace ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_pushBack {
+class Object;
+
+struct LocalObject
+{
+    __m128 unk00;
+    __m128 unk10;
+    __m128 unk20;
+    __m128 unk30;
+    __m128 unk40;
+    __m128 unk50;
+};
+
+struct EntryArray
+{
+    LocalObject* data;
+    int32_t size;
+    uint32_t capacityBits;
+};
+
+extern Object hkContainerHeapAllocator_s_alloc;
+
+void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
+
+void hkArray_hknpCollisionResult_hkContainerHeapAllocator_pushBack(EntryArray* array, const LocalObject* entry)
+{
+    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x60);
+
+    LocalObject* slot = array->data + array->size;
+    if (slot != 0)
+        *slot = *entry;
+
+    array->size++;
+}
+}   // namespace ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_pushBack

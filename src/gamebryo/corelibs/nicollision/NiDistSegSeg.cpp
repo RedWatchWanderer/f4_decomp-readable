@@ -3,7 +3,7 @@
 #include <math.h>
 
 // @f4 0x141bff550
-namespace ns_NiSqrDistance_Compute_NiSegment_NiSegment_float_float {
+namespace ns_NiSqrDistance_Compute_NiSegment {
 struct SegmentVector {
     float x, y, z;
 
@@ -29,7 +29,7 @@ struct Segment {
     SegmentVector origin, direction;
 };
 
-float NiSqrDistance_Compute_NiSegment_NiSegment_float_float(const Segment &first, const Segment &second, float &s, float &t) {
+float NiSqrDistance_Compute_NiSegment(const Segment &first, const Segment &second, float &s, float &t) {
     SegmentVector offset = first.origin;
     offset.x -= second.origin.x;
     offset.y -= second.origin.y;
@@ -229,4 +229,4 @@ float NiSqrDistance_Compute_NiSegment_NiSegment_float_float(const Segment &first
     t = -b0 / a01;
     return fabsf(t * (a11 * t + 2.0f * b1) + c);
 }
-}   // namespace ns_NiSqrDistance_Compute_NiSegment_NiSegment_float_float
+}   // namespace ns_NiSqrDistance_Compute_NiSegment

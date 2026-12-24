@@ -48,11 +48,11 @@ public:
   }
 };
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  MemoryContext() throw() : previous(etMemContextS_2) { etMemContextS_2 = 18; }
-  ~MemoryContext() throw() { etMemContextS_2 = previous; }
+  MemoryContext() throw() : previous(etMemContextS) { etMemContextS = 18; }
+  ~MemoryContext() throw() { etMemContextS = previous; }
 };
 extern void BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(void *);
 namespace GameScript {
@@ -104,7 +104,7 @@ struct StageTable {
 struct StageMap {
   void *traits;
   StageTable table;
-  bool BSTHashMapBase_Remove_BGSGameScriptQuestCallbackMgr_4(const unsigned &aKey) throw();
+  bool BSTHashMapBase_Remove_WaitingOnQuestStartScripts(const unsigned &aKey) throw();
 };
 } // namespace GameScript
 
@@ -152,7 +152,7 @@ class ScrapHeap {
 public:
   void Deallocate(void *);
 };
-extern void *ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap *, uint64_t, uint64_t);
+extern void *ScrapHeap_Allocate(ScrapHeap *, uint64_t, uint64_t);
 template <class T> class BSTThreadScrapSTLAllocator : public std::allocator<T> {
 public:
   template <class U> struct rebind {
@@ -164,7 +164,7 @@ public:
   ~BSTThreadScrapSTLAllocator() {}
   T *allocate(size_t count) {
     return static_cast<T *>(
-        ScrapHeap_Allocate_u_int64_u_int64(MemoryManager::Instance().GetThreadScrapHeap(),
+        ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(),
                       count * sizeof(T), __alignof(T)));
   }
   void deallocate(T *p, size_t) {
@@ -269,14 +269,14 @@ struct GameVM {
                                    const Callback &) const;
   void UnregisterForAllEvents(unsigned __int64);
 };
-extern GameVM *BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM *BSTSingletonSDMBase_pinstanceS_GameVM;
 extern const BSFixedString OnQuestShutdownEventC;
 extern TESForm *TESForm_GetFormByNumericID(unsigned);
 struct AliasVisitor {
   IObjectHandlePolicy &policy;
   GameVM &vm;
 };
-extern unsigned lambda_718d91b1_operator_call(AliasVisitor *, BGSBaseAlias *);
+extern unsigned BGSGameScriptQuestCallbackMgr_lambda_718d91b1_operator_call(AliasVisitor *, BGSBaseAlias *);
 
 // src: PC_PDB_2019 0x141349f00
 BSEventNotifyControl GameScript::QuestCallbackMgr::ProcessEvent(
@@ -286,7 +286,7 @@ BSEventNotifyControl GameScript::QuestCallbackMgr::ProcessEvent(
   if (form && form->cFormType == 0x50) {
     TESQuest *quest = static_cast<TESQuest *>(form);
     if (!aEvt.bStarted) {
-      GameVM *game = BSTSingletonSDMBase_pinstanceS_45;
+      GameVM *game = BSTSingletonSDMBase_pinstanceS_GameVM;
       BSTSmartPointer<BSScript::IVirtualMachine,
                       BSTSmartPointerIntrusiveRefCount>
           spVM;
@@ -304,13 +304,13 @@ BSEventNotifyControl GameScript::QuestCallbackMgr::ProcessEvent(
       AliasVisitor visitor = {*policy, *game};
       for (auto it = quest->pAliasesA.begin(), end = quest->pAliasesA.end();
            it != end; ++it)
-        if (lambda_718d91b1_operator_call(&visitor, *it) != 1)
+        if (BGSGameScriptQuestCallbackMgr_lambda_718d91b1_operator_call(&visitor, *it) != 1)
           break;
       game->UnregisterForAllEvents(handle);
       for (auto it = quest->pAliasesA.begin(), end = quest->pAliasesA.end();
            it != end; ++it)
         if (*it)
-          BSTSingletonSDMBase_pinstanceS_45->UnregisterForAllEvents(
+          BSTSingletonSDMBase_pinstanceS_GameVM->UnregisterForAllEvents(
               policy->methods->GetHandleForObject(policy, 160, *it));
     }
     BSAutoLock<BSSpinLock> lock(kWaitingOnQuestStartLock);
@@ -319,7 +319,7 @@ BSEventNotifyControl GameScript::QuestCallbackMgr::ProcessEvent(
         waiting.ptr) {
       MemoryContext context;
       waiting.ptr->ResumeAllScripts(quest, aEvt.bStarted, aEvt.bFailed);
-      kWaitingOnQuestStart.BSTHashMapBase_Remove_BGSGameScriptQuestCallbackMgr_4(aEvt.uiQuestFormID);
+      kWaitingOnQuestStart.BSTHashMapBase_Remove_WaitingOnQuestStartScripts(aEvt.uiQuestFormID);
     }
   }
   return kContinue;

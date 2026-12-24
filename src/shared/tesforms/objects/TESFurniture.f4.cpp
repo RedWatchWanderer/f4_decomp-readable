@@ -1,205 +1,341 @@
 // Functions of shared/tesforms/objects/TESFurniture in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSTArray.h"
+#include "BSScrapArray.h"
+#include "NiPoint3.h"
+#include "TESForm.h"
+#include "CHUNK_ID.h"
+#include "BSTArray_inst.h"
 #include "AIProcess.h"
 #include "Actor.h"
 #include "BSFixedString.h"
 #include "BSPointerHandle.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "IKeywordFormBase.h"
-#include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <string.h>
+#include "BSExtraData.h"
+#include <new>
 #include "Setting.h"
 
-// @f4 0x140314270
-namespace ns_TESFurniture_ctor {
-// A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
-// (CommonLibF4: the form type at +1A)
-class TESForm {
-public:
-    virtual ~TESForm();
-    // src: PC_PDB_2019 (bound name)
-    void SetInitialized(bool initialized);
-    uint8_t pad08[0x12];
-    uint8_t formType;   // +1A
-    uint8_t pad1B[0x15];
-};
-// A form with bounds.  src: PC_PDB_2019 (class name)
-class TESBoundObject : public TESForm {
-public:
-    uint8_t pad30[0x38];
-};
-// A form with bounds and animations.  src: PC_PDB_2019 (class name)
-class TESBoundAnimObject : public TESBoundObject {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundAnimObject();
-    virtual ~TESBoundAnimObject();
-};
-// The base of the forms' parts.  src: PC_PDB_2019 (class name)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-// A string from the string tables.  src: PC_PDB_2019 (class name)
-class BGSLocalizedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSLocalizedString();
-    ~BGSLocalizedString();
-    const char* data;
-};
-// A form's name.  src: PC_PDB_2019 (class name and field name)
-class TESFullName : public BaseFormComponent {
-public:
-    virtual ~TESFullName();
-    BGSLocalizedString fullName;   // +08
-};
-// A form's model with material swaps.  src: PC_PDB_2019 (class name)
-class BGSModelMaterialSwap : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSModelMaterialSwap();
-    virtual ~BGSModelMaterialSwap();
-    uint8_t pad08[0x38];
-};
-// A form that spells can target.  src: PC_PDB_2019 (class name)
-class TESMagicTargetForm {
-};
-// A form that can be destroyed.  src: PC_PDB_2019 (class name)
-class BGSDestructibleObjectForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSDestructibleObjectForm();
-    virtual ~BGSDestructibleObjectForm();
-    void* data;
-};
-// A form that opens and closes.  src: PC_PDB_2019 (class name)
-class BGSOpenCloseForm {
-public:
-    virtual ~BGSOpenCloseForm();
-};
-// The keyword lookups of a form.  src: PC_PDB_2019 (class name)
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
-// A form with keywords.  src: PC_PDB_2019 (class name)
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSKeywordForm();
-    virtual ~BGSKeywordForm();
-    uint8_t pad10[0x10];
-};
-// A form's property sheet.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class BGSPropertySheet : public BaseFormComponent {
-public:
-    BGSPropertySheet() : properties(0) {}
-    virtual ~BGSPropertySheet();
-    void* properties;   // +08
-};
-// A form's forced location reference type.  src: PC_PDB_2019 (class name)
-class BGSForcedLocRefType : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSForcedLocRefType();
-    virtual ~BGSForcedLocRefType();
-    void* forcedType;
-};
-// A form's terminal.  src: PC_PDB_2019 (class name)
-class BGSNativeTerminalForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSNativeTerminalForm();
-    virtual ~BGSNativeTerminalForm();
-    void* terminal;
+// @f4 0x140314640
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_TESFurniture_LoadFurnitureData {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+
+
+enum {
+  CHUNK_APPR = 0x52505041,
+  CHUNK_APGD = 0x44475041,
+  CHUNK_COCT = 0x54434f43,
+  CHUNK_CNTO = 0x4f544e43,
+  CHUNK_COED = 0x44454f43,
+  CHUNK_ENAM = 0x4d414e45,
+  CHUNK_FNAM = 0x4d414e46,
+  CHUNK_FNMK = 0x4b4d4e46,
+  CHUNK_KNAM = 0x4d414e4b,
+  CHUNK_MNAM = 0x4d414e4d,
+  CHUNK_NAM0 = 0x304d414e,
+  CHUNK_NAM1 = 0x314d414e,
+  CHUNK_RNAM = 0x4d414e52,
+  CHUNK_SNAM = 0x4d414e53,
+  CHUNK_WBDT = 0x54444257
 };
 
-// A form the navmesh can be cut by.  src: PC_PDB_2019 (class name); layout src: reasoned (one pointer, cleared)
-class BGSNavmeshableObject {
+extern __declspec(thread) unsigned etMemContextS;
+
+struct MemoryContext {
+  unsigned previous;
+  explicit MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
+  ~MemoryContext() { etMemContextS = previous; }
+};
+
+extern void *AllocateDefaultAlignedBytes(size_t);
+
+class TESFile {
 public:
-    BGSNavmeshableObject() : data(0) {}
-    void* data;
+  CHUNK_ID GetTESChunk();
+  bool GetChunkData(void *apData, unsigned auiMaxSize);
+  char fileState[0x2b0];
+  unsigned short formVersion;
+  char chunkHeader[6];
+  unsigned uiChunkSize;
 };
 
-class BGSSoundDescriptorForm;
-class TESWaterForm;
-// An activator.  src: PC_PDB_2019 (class name, bases and field names)
-class TESObjectACTI : public TESBoundAnimObject, public TESFullName, public BGSModelMaterialSwap, public TESMagicTargetForm,
-                      public BGSDestructibleObjectForm, public BGSOpenCloseForm, public BGSKeywordForm, public BGSPropertySheet,
-                      public BGSForcedLocRefType, public BGSNativeTerminalForm, public BGSNavmeshableObject {
+class ContainerItemExtra {
 public:
-    // src: PC_PDB_2019 (bound name)
-    TESObjectACTI();
-    virtual ~TESObjectACTI();
-    // src: PC_PDB_2019 (bound name)
-    virtual void InitializeData();
-
-    BGSSoundDescriptorForm* pSoundLoop;      // +128
-    BGSSoundDescriptorForm* pSoundActivate;  // +130
-    TESWaterForm* pWaterForm;                // +138
-    uint16_t uiFlags;                        // +140
+  static void *operator new(size_t n) { return AllocateDefaultAlignedBytes(n); }
+  ContainerItemExtra();
+  bool Load(TESFile *apFile);
+  char data[0x18];
 };
 
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-
-// A BSTArray on the heap (of EntryPointData, of BSFurnitureMarker).  src: PC_PDB_2019 (class name BSTArray)
-struct FurnitureArray {
-    FurnitureArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-    // Frees the block and empties the array.  src: reasoned (the game inlines BSTArray::clear)
-    void Clear() { if (allocator.data) { allocator.Deallocate(); base.size = 0; } }
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
+class ContainerObject {
+public:
+  int count;
+  void *pObject;
+  ContainerItemExtra *pItemExtra;
 };
-// The parents a form can attach to.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
+
+struct CONTAINER_OBJECT_FILE {
+  int iCount;
+  unsigned uiFormID;
+};
+
+extern ContainerObject *plastloaded_TESFurniture;
+
+class TESContainer {
+public:
+  void AllocateNewContainerArray(unsigned auiCount);
+  ContainerObject *AddObject(CONTAINER_OBJECT_FILE *apCOFile);
+  static bool IsContainerChunk(CHUNK_ID aeChunk) {
+    int id = static_cast<int>(aeChunk);
+    return id == CHUNK_COED || id == CHUNK_CNTO || id == CHUNK_COCT;
+  }
+  __forceinline void LoadContainerChunk(TESFile *apFile) {
+    MemoryContext context(0x62);
+    switch (static_cast<int>(apFile->GetTESChunk())) {
+    case CHUNK_COCT: {
+      unsigned uicount = 0;
+      apFile->GetChunkData(&uicount, 4);
+      if (uicount)
+        AllocateNewContainerArray(uicount);
+      break;
+    }
+    case CHUNK_CNTO: {
+      CONTAINER_OBJECT_FILE cfile = {};
+      apFile->GetChunkData(&cfile, 8);
+      plastloaded_TESFurniture = AddObject(&cfile);
+      break;
+    }
+    case CHUNK_COED:
+      if (plastloaded_TESFurniture) {
+        ContainerItemExtra *pExtra = new ContainerItemExtra();
+        plastloaded_TESFurniture->pItemExtra = pExtra;
+        pExtra->Load(apFile);
+        plastloaded_TESFurniture = 0;
+      }
+      break;
+    }
+  }
+};
+
 class BGSAttachParentArray {
 public:
-    // src: PC_PDB_2019 (bound name)
-    BGSAttachParentArray();
-    ~BGSAttachParentArray();
-    uint8_t pad00[0x18];
+  void Load(TESFile *apFile, TESForm *apOwner);
+  char data[0x18];
 };
 
-// A workbench's type.  src: PC_PDB_2019 (class name); layout src: reasoned (one byte, cleared)
 struct WorkbenchData {
-    WorkbenchData() : benchType(0) {}
-    uint8_t benchType;
+  unsigned char eBenchType;
+  unsigned char eUsesSkill;
 };
 
-// A piece of furniture.  src: PC_PDB_2019 (class name); bases src: the game's vtables
+class BGSKeyword;
+
+class BSFurnitureMarker {
+public:
+  NiPoint3 offset;
+  unsigned pad0c;
+  BGSKeyword *pKeyword;
+  float fHeading;
+  unsigned uiEntryProperties;
+};
+
+struct OldMarkerData {
+  NiPoint3 offset;
+  float fHeading;
+  unsigned uiKeyword;
+};
+
+struct NewMarkerData {
+  NiPoint3 offset;
+  float fHeading;
+  unsigned uiKeyword;
+  unsigned uiEntryProperties;
+};
+
+// SetSize receives the marker array itself in the first argument register.
+extern bool BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetSize(BSTArray<BSFurnitureMarker, BSTArrayHeapAllocator> *self, unsigned aiNewSize);
+
+class MarkerArray : public BSTArray<BSFurnitureMarker, BSTArrayHeapAllocator> {
+public:
+  bool SetSize(unsigned aiNewSize) { return BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetSize(this, aiNewSize); }
+  BSFurnitureMarker *GetData() { return static_cast<BSFurnitureMarker *>(data); }
+  BSFurnitureMarker &operator[](unsigned i) { return GetData()[i]; }
+};
+
+template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
+public:
+  __forceinline explicit BSScrapArray(unsigned count) {
+    size = 0;
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
+    if (InitialReserve(functor, count, sizeof(T)))
+      size = count ? count : size;
+  }
+  __forceinline ~BSScrapArray() {
+    if (data) {
+      Deallocate();
+      size = 0;
+    }
+  }
+  T &operator[](unsigned i) { return static_cast<T *>(QBuffer())[i]; }
+};
+
+class TESObjectACTI : public TESForm {
+public:
+  char pad20[0x128];
+  void LoadActivatorData(TESFile *apFile);
+};
+
 class TESFurniture : public TESObjectACTI {
 public:
-    // src: PC_PDB_2019 (bound name)
-    TESFurniture();
-    virtual ~TESFurniture();
+  struct EntryPointData;
+  BSTArray<EntryPointData, BSTArrayHeapAllocator> EntryPointDataArray;
+  BGSAttachParentArray AttachParents;
+  WorkbenchData WBData;
+  unsigned iFurnFlags;
+  TESForm *pAssociatedForm;
+  MarkerArray MarkersArray;
 
-    FurnitureArray EntryPointDataArray;   // +148  src: PC_PDB_2019 (layout)
-    BGSAttachParentArray AttachParents;   // +160  src: PC_PDB_2019 (layout)
-    WorkbenchData WBData;                 // +178  src: PC_PDB_2019 (layout)
-    uint32_t iFurnFlags;                  // +17C  src: PC_PDB_2019 (layout)
-    TESForm* pAssociatedForm;             // +180  src: PC_PDB_2019 (layout)
-    FurnitureArray MarkersArray;          // +188  src: PC_PDB_2019 (layout)
+protected:
+  TESContainer *GetOrAddContainer();
+
+public:
+  void SetEntryPointFlags(unsigned auiEntryPoint, unsigned auiFlags);
+  void LoadFurnitureData(TESFile *apFile);
 };
 
-// Builds empty furniture: no entry points or markers, then the activator's data defaults, and marks it initialized.
-// src: PC_PDB_2019 0x140314270
-TESFurniture::TESFurniture()
-{
-    formType = 0x2a;
-    iFurnFlags = 0;
-    pAssociatedForm = 0;
-    MarkersArray.Clear();
-    TESObjectACTI::InitializeData();
-    SetInitialized(true);
+// src: PC_PDB_2019 0x140314640
+void TESFurniture::LoadFurnitureData(TESFile *apFile) {
+  unsigned uimarker = (unsigned)-1;
+  MemoryContext context(0x62);
+  if (apFile) {
+    CHUNK_ID eChunk = apFile->GetTESChunk();
+    switch (static_cast<int>(eChunk)) {
+    case CHUNK_COED:
+    case CHUNK_CNTO:
+    case CHUNK_COCT: {
+      TESContainer *pContainer = GetOrAddContainer();
+      if (TESContainer::IsContainerChunk(eChunk))
+        pContainer->LoadContainerChunk(apFile);
+      break;
+    }
+    case CHUNK_NAM1: {
+      unsigned uitempint = 0;
+      apFile->GetChunkData(&uitempint, 4);
+      // Form IDs occupy the pointer fields until the file resolves its references.
+      pAssociatedForm = reinterpret_cast<TESForm *>(static_cast<uintptr_t>(uitempint));
+      break;
+    }
+    case CHUNK_FNAM:
+      if (uimarker == (unsigned)-1) {
+        LoadActivatorData(apFile);
+        break;
+      }
+      // Fall through for an entry that already has a marker.
+    case CHUNK_NAM0: {
+      unsigned uiflags;
+      apFile->GetChunkData(&uiflags, 4);
+      SetEntryPointFlags(uimarker, uiflags);
+      break;
+    }
+    case CHUNK_ENAM:
+      uimarker = uimarker == (unsigned)-1 ? 0 : uimarker;
+      apFile->GetChunkData(&uimarker, 4);
+      if (uimarker >= MarkersArray.size)
+        MarkersArray.SetSize(uimarker + 1);
+      break;
+    case CHUNK_KNAM:
+      if (apFile->formVersion >= 0x25) {
+        LoadActivatorData(apFile);
+        break;
+      }
+      // Older files store the keyword in KNAM.
+    case CHUNK_FNMK: {
+      unsigned uiload;
+      apFile->GetChunkData(&uiload, 4);
+      if (uimarker == (unsigned)-1)
+        uimarker = 0;
+      if (uimarker >= MarkersArray.size)
+        MarkersArray.SetSize(uimarker + 1);
+      MarkersArray[uimarker].pKeyword = reinterpret_cast<BGSKeyword *>(static_cast<uintptr_t>(uiload));
+      break;
+    }
+    case CHUNK_MNAM:
+      apFile->GetChunkData(&iFurnFlags, 4);
+      break;
+    case CHUNK_RNAM: {
+      if (MarkersArray.size <= 0)
+        MarkersArray.SetSize(1);
+      float ftemp[4];
+      apFile->GetChunkData(ftemp, 16);
+      MarkersArray[0].offset = NiPoint3(ftemp[0], ftemp[1], ftemp[2]);
+      MarkersArray[0].fHeading = ftemp[3];
+      break;
+    }
+    case CHUNK_SNAM: {
+      unsigned uicount = apFile->uiChunkSize / (apFile->formVersion >= 0x7d ? (unsigned)sizeof(NewMarkerData)
+                                                                            : (unsigned)sizeof(OldMarkerData));
+      MarkersArray.SetSize(uicount);
+      if (apFile->formVersion < 0x7d) {
+        BSScrapArray<OldMarkerData> oldData(uicount);
+        apFile->GetChunkData(oldData.QBuffer(), uicount * sizeof(OldMarkerData));
+        for (unsigned i = 0; i < uicount; ++i) {
+          MarkersArray[i].offset = oldData[i].offset;
+          MarkersArray[i].fHeading = oldData[i].fHeading;
+          MarkersArray[i].pKeyword = reinterpret_cast<BGSKeyword *>(static_cast<uintptr_t>(oldData[i].uiKeyword));
+          MarkersArray[i].uiEntryProperties = (unsigned)-1;
+        }
+      } else {
+        BSScrapArray<NewMarkerData> LoadedMarkerData(uicount);
+        apFile->GetChunkData(LoadedMarkerData.QBuffer(), uicount * sizeof(NewMarkerData));
+        for (unsigned i = 0; i < uicount; ++i) {
+          MarkersArray[i].offset = LoadedMarkerData[i].offset;
+          MarkersArray[i].fHeading = LoadedMarkerData[i].fHeading;
+          MarkersArray[i].pKeyword =
+              reinterpret_cast<BGSKeyword *>(static_cast<uintptr_t>(LoadedMarkerData[i].uiKeyword));
+          MarkersArray[i].uiEntryProperties = LoadedMarkerData[i].uiEntryProperties;
+        }
+      }
+      break;
+    }
+    case CHUNK_WBDT:
+      if (apFile->formVersion < 0x4e) {
+        WorkbenchData uitempint = {0, 0};
+        apFile->GetChunkData(&uitempint, 2);
+        WBData.eBenchType = uitempint.eBenchType;
+      } else {
+        apFile->GetChunkData(&WBData, 1);
+      }
+      break;
+    case CHUNK_APPR:
+    case CHUNK_APGD:
+      AttachParents.Load(apFile, this);
+      break;
+    default:
+      LoadActivatorData(apFile);
+      break;
+    }
+  }
 }
-}   // namespace ns_TESFurniture_ctor
+}   // namespace ns_TESFurniture_LoadFurnitureData
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140315610
 namespace ns_TESFurniture_Activate {
@@ -329,7 +465,7 @@ template <class T> class NiPointer
 };
 
 // src: PC_PDB_2019 ActionInput/ActionOutput/BGSActionData, Mathisto layout facts.
-extern "C" void BSFixedString_ctor_void(BSFixedString *);
+extern "C" void BSFixedString_ctor(BSFixedString *);
 extern "C" void BSFixedString_dtor(BSFixedString *);
 class ActionInput
 {
@@ -365,8 +501,8 @@ class ActionOutput
   public:
     ActionOutput()
     {
-        BSFixedString_ctor_void(&AnimEvent);
-        BSFixedString_ctor_void(&TargetAnimEvent);
+        BSFixedString_ctor(&AnimEvent);
+        BSFixedString_ctor(&TargetAnimEvent);
         iResult = 0;
         pSequence = nullptr;
         pAnimObjIdle = nullptr;
@@ -472,16 +608,16 @@ template <class T, class Manager> class BSPointerHandleManagerInterface
 extern PlayerCharacter *pPlayer_2;
 extern Actor *TESObjectREFR_pPlayerRefr;
 extern TESForm *KeywordCanUseThisFurnitureForCombatDO_SC_pForm;
-extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_6;
-extern TESIdleManager *BSTSingletonSDMBase_pinstanceS_30;
-extern MessageMenuManager *BSTSingletonSDMBase_pinstanceS_39;
+extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern TESIdleManager *BSTSingletonSDMBase_pinstanceS_TESIdleManager;
+extern MessageMenuManager *BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 extern const unsigned int BSUntypedPointerHandle_21_5_hNull;
 extern const char *sCombatCannotActivate_uValue_str;
 extern const char *sModMenuNoWeaponsToMod_uValue_str;
 extern const char *sModMenuNoArmorToMod_uValue_str;
 extern const char *sModMenuNoPowerArmorToMod_uValue_str;
 extern const char *sServeSentenceQuestion_uValue_str;
-extern const char string_2[];
+extern const char str_empty[];
 extern const void *const ServeJailTimeCallback_vftable[];
 
 extern "C" BGSKeyword *PowerArmor_GetFurnitureKeyword();
@@ -498,7 +634,7 @@ namespace SendHUDMessage
 {
 void ShowHUDMessage(const char *, const char *, bool, bool);
 }
-extern "C" bool AIProcess_ProcessGreet_AIProcess_High(AIProcess *apThis, Actor *apActor, int aeTopicType, int aeTopicSubtype,
+extern "C" bool AIProcess_ProcessGreet_DIALOGUE_TYPE(AIProcess *apThis, Actor *apActor, int aeTopicType, int aeTopicSubtype,
                               TESObjectREFR *apTarget, BGSDialogueBranch *apBranch, bool abUnk1, bool abUnk2,
                               bool abUnk3, bool abUnk4);
 extern "C" ObjectRefHandle *AIProcess_GetOccupiedFurniture(const AIProcess *apThis, ObjectRefHandle *apOut);
@@ -646,7 +782,7 @@ bool TESFurniture::Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apAct
             }
 
             if (pActor == TESObjectREFR_pPlayerRefr)
-                AIProcess_ProcessGreet_AIProcess_High(pActor->pCurrentProcess, pActor, 7, 0x79, apTarget, nullptr, false, false,
+                AIProcess_ProcessGreet_DIALOGUE_TYPE(pActor->pCurrentProcess, pActor, 7, 0x79, apTarget, nullptr, false, false,
                               false, false);
 
             bStartCamera = false;
@@ -657,7 +793,7 @@ bool TESFurniture::Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apAct
                     if (pPlayer_2->uiJailSentence > 0 && (pPlayer_2->ucPlayerFlags & 0x80u) == 0)
                     {
                         ServeJailTimeCallback *pCallback = new ServeJailTimeCallback;
-                        BSTSingletonSDMBase_pinstanceS_39->CreateYesNoMessage(string_2, sServeSentenceQuestion_uValue_str,
+                        BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateYesNoMessage(str_empty, sServeSentenceQuestion_uValue_str,
                                                           reinterpret_cast<IMessageBoxCallback *>(pCallback),
                                                           kWarningServeJailTime, false, false);
                     }
@@ -701,7 +837,7 @@ bool TESFurniture::Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apAct
                             BGSActionData actionInput(ActionInput::kPriorityTry, apTarget, pAction, nullptr,
                                                       0.0f);
 
-                            BSTSingletonSDMBase_pinstanceS_30->GetIdleToPlay(&actionInput);
+                            BSTSingletonSDMBase_pinstanceS_TESIdleManager->GetIdleToPlay(&actionInput);
                             if (BSFixedString_QLength(&actionInput.AnimEvent) != 0)
                                 NotifyAnimationGraph(&static_cast<IAnimationGraphManagerHolder &>(*apTarget),
                                                      actionInput.AnimEvent);
@@ -736,7 +872,7 @@ bool TESFurniture::Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apAct
                 {
                     TESObjectREFR_Events::SendOnPlayerUseWorkBench(NiPointer<TESObjectREFR>(apTarget));
                 }
-                BSTSingletonSDMBase_pinstanceS_6->StartFurnitureMode(apTarget);
+                BSTSingletonSDMBase_pinstanceS_PlayerCamera->StartFurnitureMode(apTarget);
             }
 
             bResult = true;
@@ -2049,6 +2185,325 @@ TESContainer* TESFurniture::GetOrAddContainer()
 }
 }   // namespace ns_TESFurniture_GetOrAddContainer
 
+// @f4 0x140317d50
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_dbb91358 {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+class BSDataBufferHeapAllocator;
+template <int N, class Allocator> class BSTDataBuffer {
+  struct Header {
+    unsigned bytes : 24;
+    unsigned kind : 8;
+  };
+
+public:
+  char *pBuffer;
+  unsigned uiSize;
+  template <class T> __forceinline void find(unsigned kind, const T *&data, unsigned &count) const {
+    if (pBuffer) {
+      const Header *entry = reinterpret_cast<const Header *>(pBuffer + uiSize);
+      if (entry) {
+        unsigned offset = 0;
+        for (unsigned i = 0; i < N; ++i, ++entry) {
+          if (entry->kind == kind) {
+            data = reinterpret_cast<const T *>(pBuffer + offset);
+            count = entry->bytes / sizeof(T);
+            return;
+          }
+          if (entry->kind == 255)
+            break;
+          offset += entry->bytes;
+        }
+      }
+    }
+    data = 0;
+    count = 0;
+  }
+};
+
+namespace BGSMod {
+namespace Property {
+enum Operation { Set, Multiply, Add, All };
+struct Mod {
+  unsigned __int64 Data;
+  unsigned uiTarget : 11;
+  unsigned eOp : 2;
+  unsigned eType : 3;
+  short sStep;
+};
+} // namespace Property
+class Container : public BSTDataBuffer<2, BSDataBufferHeapAllocator> {
+public:
+  __forceinline const Property::Mod *PropertyMods(unsigned &arCount) const {
+    const Property::Mod *data;
+    find(1, data, arCount);
+    return data;
+  }
+  template <class Visitor> __forceinline int ForEachPropertyMod(const Visitor &visitor) const {
+    unsigned count;
+    const Property::Mod *mods = PropertyMods(count);
+    int result = 1;
+    for (unsigned j = 0; result == 1 && j < count; ++j)
+      result = visitor(mods[j]);
+    return result;
+  }
+};
+namespace Template {
+class Item {
+public:
+  char fullName[16];
+  Container properties;
+};
+} // namespace Template
+namespace Attachment {
+class Mod : public TESForm {
+public:
+  char nameDescriptionAndModel[104];
+  Container properties;
+  char attachmentsAndKeywords[42];
+  unsigned char cTargetFormType, cMaxRank, cLvlsPerTierScaledOffset;
+  char cPriority;
+  __forceinline bool isCollection() const { return ((iFormFlags >> 7) & 1) != 0; }
+};
+} // namespace Attachment
+} // namespace BGSMod
+
+class BGSObjectInstanceExtra : public BSExtraData {
+public:
+  const BSTDataBuffer<1, BSDataBufferHeapAllocator> *pValues;
+  unsigned short usItemIndex;
+  template <class Callback> void ForEachModIndexData(const Callback &callback) const;
+  template <class Visitor> void ForEachMod(const Visitor &visitor) const;
+  template <class Visitor>
+  void ForEachAttachmentIndexAndRank(const Visitor &visitor, bool abIgnoreCollections) const;
+  template <class Visitor>
+  void ForEachObjectModPropertyModAndRank(const Visitor &arFunctor, const TESBoundObject *apObject,
+                                          bool abInOpOrder) const;
+};
+
+namespace BGSMod {
+struct ObjectIndexData {
+  unsigned uiObjectID;
+  unsigned char ucIndex, ucRank, bDisabled;
+};
+} // namespace BGSMod
+class PriorityArray : public BSTArray<char, BSScrapArrayAllocator> {
+public:
+  void reserve(unsigned count) {
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
+    InitialReserve(functor, count, sizeof(char));
+  }
+  void addZero() {
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
+    unsigned i = AddUninitialized(functor, capacity, sizeof(char));
+    new (static_cast<char *>(data) + i) char();
+  }
+  PriorityArray() {
+    reserve(32);
+    addZero();
+  }
+  __forceinline ~PriorityArray() {
+    if (data) {
+      Deallocate();
+      size = 0;
+    }
+  }
+};
+struct ModPriorityCollector {
+  PriorityArray &priorities;
+};
+struct PriorityVisit {
+  const bool &ignoreCollections;
+  const ModPriorityCollector &collector;
+};
+struct IndexVisit {
+  const PriorityVisit &visit;
+};
+
+// These calls pass the instance or item as the first argument and return an item pointer.
+extern const BGSMod::Template::Item *BGSObjectInstanceExtra_GetItem(const BGSObjectInstanceExtra *, const TESBoundObject &);
+extern const BGSMod::Template::Item *BGSMod_Template_Item_GetParentItem(const BGSMod::Template::Item *);
+extern BGSMod::Attachment::Mod *BGSObjectInstanceExtra_GetModFromID(unsigned);
+// The callback argument points to a capture that refers to the priority visitor.
+extern void BGSObjectInstanceExtra_ForEachModIndexData_lambda_218a9c1c(const BGSObjectInstanceExtra *, const IndexVisit &);
+struct PropertyVisitor;
+// The property callback receives the captured filter, operation flags, object, mod and rank by reference.
+extern int BGSMod_Container_ForEachPropertyMod_lambda_467e152c(const BGSMod::Container *, const PropertyVisitor &);
+
+class TESFurniture {
+public:
+  struct InstanceData;
+};
+struct FurniturePropertyVisitor {
+  TESFurniture::InstanceData *&instance;
+  const TESBoundObject *&object;
+  typedef void (*Apply)(TESFurniture::InstanceData &, const BGSMod::Property::Mod &, const TESBoundObject *,
+                        unsigned char);
+  struct Definition {
+    Apply pSetFunc;
+    const void *pGetFunc;
+    const char *pName;
+    const void *pDisplayName;
+    const void *pDisplayScale;
+    bool bHigherIsBad;
+  };
+  void operator()(const BGSMod::Property::Mod &property, const BGSMod::Attachment::Mod *mod,
+                  unsigned char rank) const;
+};
+extern const FurniturePropertyVisitor::Definition BGSMod_Property_Bridge_TESFurniture_InstanceData_PropertyA[];
+__forceinline void FurniturePropertyVisitor::operator()(const BGSMod::Property::Mod &property,
+                                                        const BGSMod::Attachment::Mod *mod,
+                                                        unsigned char rank) const {
+  if (mod && mod->cTargetFormType && mod->cTargetFormType != 42)
+    return;
+  unsigned target = property.uiTarget;
+  if (target < 1) {
+    Apply apply = BGSMod_Property_Bridge_TESFurniture_InstanceData_PropertyA[target].pSetFunc;
+    if (apply)
+      apply(*instance, property, object, rank);
+  }
+}
+
+using namespace BGSMod;
+struct PropertyVisitor {
+  Property::Operation &efilter;
+  bool &bfoundmul;
+  bool &bfoundadd;
+  const FurniturePropertyVisitor &arFunctor;
+  Attachment::Mod *&pcurrentmod;
+  unsigned char &ccurrentrank;
+  PropertyVisitor(Property::Operation &filter, bool &add, bool &mul, const FurniturePropertyVisitor &apply,
+                  Attachment::Mod *&mod, unsigned char &rank)
+      : efilter(filter), bfoundmul(mul), bfoundadd(add), arFunctor(apply), pcurrentmod(mod),
+        ccurrentrank(rank) {}
+  __forceinline int operator()(const Property::Mod &prop) const {
+    if (efilter != Property::All) {
+      if (prop.eOp == Property::Multiply)
+        bfoundmul = true;
+      else if (prop.eOp == Property::Add)
+        bfoundadd = true;
+    }
+    if (efilter == Property::All || prop.eOp == efilter)
+      arFunctor(prop, pcurrentmod, ccurrentrank);
+    return 1;
+  }
+};
+struct RankedModVisitor {
+  const bool &abInOpOrder;
+  const char &cpri;
+  Attachment::Mod *&pcurrentmod;
+  unsigned char &ccurrentrank;
+  const PropertyVisitor &propvisitor;
+  RankedModVisitor(const bool &ordered, const char &priority, Attachment::Mod *&mod, unsigned char &rank,
+                   PropertyVisitor &properties)
+      : abInOpOrder(ordered), cpri(priority), pcurrentmod(mod), ccurrentrank(rank), propvisitor(properties) {}
+  __forceinline int operator()(Attachment::Mod &mod, unsigned char rank) const {
+    if (!abInOpOrder || mod.cPriority == cpri) {
+      pcurrentmod = &mod;
+      ccurrentrank = rank;
+      BGSMod_Container_ForEachPropertyMod_lambda_467e152c(&mod.properties, propvisitor);
+      pcurrentmod = 0;
+      ccurrentrank = 1;
+    }
+    return 1;
+  }
+};
+
+struct ModIndexVisitor {
+  const bool &ignoreCollections;
+  const RankedModVisitor &visitor;
+  __forceinline int operator()(Attachment::Mod &mod, const ObjectIndexData &entry) const {
+    if (!entry.bDisabled && (!ignoreCollections || !mod.isCollection()))
+      return visitor(mod, entry.ucRank);
+    return 1;
+  }
+};
+template <class Callback>
+__forceinline void BGSObjectInstanceExtra::ForEachModIndexData(const Callback &callback) const {
+  if (pValues) {
+    unsigned count;
+    const ObjectIndexData *entries;
+    pValues->find(0, entries, count);
+    for (unsigned j = 0; j < count; ++j) {
+      const ObjectIndexData &entry = entries[j];
+      if (!callback(entry))
+        break;
+    }
+  }
+}
+template <class Visitor> struct ModLookupVisitor {
+  const Visitor &visitor;
+  __forceinline int operator()(const ObjectIndexData &entry) const {
+    Attachment::Mod *mod = BGSObjectInstanceExtra_GetModFromID(entry.uiObjectID);
+    if (mod)
+      return visitor(*mod, entry);
+    return 1;
+  }
+};
+template <class Visitor> __forceinline void BGSObjectInstanceExtra::ForEachMod(const Visitor &visitor) const {
+  ModLookupVisitor<Visitor> findMod = {visitor};
+  ForEachModIndexData(findMod);
+}
+template <class Visitor>
+__forceinline void BGSObjectInstanceExtra::ForEachAttachmentIndexAndRank(const Visitor &visitor,
+                                                                         bool abIgnoreCollections) const {
+  ModIndexVisitor callback = {abIgnoreCollections, visitor};
+  ForEachMod(callback);
+}
+
+// The named visitor represents the caller's anonymous type. Its two captures supply the instance and base
+// object. src: PC_PDB_2019 0x140317d50
+template <>
+void BGSObjectInstanceExtra::ForEachObjectModPropertyModAndRank<FurniturePropertyVisitor>(
+    const FurniturePropertyVisitor &arFunctor, const TESBoundObject *apObject, bool abInOpOrder) const {
+  if (!pValues && usItemIndex == 0xffff)
+    return;
+  Attachment::Mod *pcurrentmod = 0;
+  unsigned char ccurrentrank = 1;
+  Property::Operation efilter = abInOpOrder ? Property::Set : Property::All;
+  bool bfoundmul = false, bfoundadd = false;
+  PropertyVisitor propvisitor(efilter, bfoundadd, bfoundmul, arFunctor, pcurrentmod, ccurrentrank);
+  PriorityArray priorityA;
+  if (abInOpOrder) {
+    const bool ignoreCollections = true;
+    ModPriorityCollector collector = {priorityA};
+    PriorityVisit visit = {ignoreCollections, collector};
+    IndexVisit indexVisit = {visit};
+    BGSObjectInstanceExtra_ForEachModIndexData_lambda_218a9c1c(this, indexVisit);
+  }
+  for (unsigned i = 0; i < priorityA.size;) {
+    char cpri = static_cast<const char *>(priorityA.data)[i++];
+    efilter = abInOpOrder ? Property::Set : Property::All;
+    for (unsigned pass = 0; pass < 3;) {
+      if (apObject && cpri == 0) {
+        for (const Template::Item *item = BGSObjectInstanceExtra_GetItem(this, *apObject); item; item = BGSMod_Template_Item_GetParentItem(item)) {
+          item->properties.ForEachPropertyMod(propvisitor);
+        }
+      }
+      RankedModVisitor visit(abInOpOrder, cpri, pcurrentmod, ccurrentrank, propvisitor);
+      ForEachAttachmentIndexAndRank(visit, false);
+      if (!abInOpOrder)
+        break;
+      ++pass;
+      if (pass == 1 && !bfoundmul)
+        ++pass;
+      if (pass == 1)
+        efilter = Property::Multiply;
+      else if (pass == 2) {
+        if (!bfoundadd)
+          break;
+        efilter = Property::Add;
+      }
+    }
+  }
+}
+}   // namespace ns_BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_dbb91358
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x140318a80
 namespace ns_ConcreteObjectFormFactory_TESFurniture_42_22_3_ctor {
 // The constructor of ConcreteObjectFormFactory<TESFurniture, 42, 22, 3>: its ConcreteFormFactory part stores the name
@@ -2057,21 +2512,21 @@ namespace ns_ConcreteObjectFormFactory_TESFurniture_42_22_3_ctor {
 class TESFurniture;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_140318a80 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_140318a80(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_140318a80();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_140318a80* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_140318a80 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_140318a80(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 

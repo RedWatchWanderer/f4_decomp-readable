@@ -9,12 +9,12 @@
 #include "NiTransform.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContextScope {
     unsigned uiPrevious;
-    explicit MemoryContextScope(unsigned auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    explicit MemoryContextScope(unsigned auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 };
 
 #include "NiPointer.h"
@@ -303,16 +303,16 @@ struct LOADED_CELL_DATA {
     bool bRefsFullyLoaded;
 };
 
-extern ModelLoader *BSTSingletonSDMBase_pinstanceS_14;
+extern ModelLoader *BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern TES *tes_2;
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
-extern NavMeshObstacleManager *BSTSingletonSDMBase_pinstanceS_41;
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
-extern BGSSaveLoadGame *pSaveLoadGame_2;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
+extern NavMeshObstacleManager *BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern BGSSaveLoadGame *pSaveLoadGame;
 extern CameraOwner *Main_spWorldRoot;
-extern BSPrecomputedVisibility::MultiCellVisibilityData *BSTSingletonSDMBase_pinstanceS_31;
-extern Calendar *BSTSingletonSDMBase_pinstanceS_34;
-extern DetachSetting *appMain_2;
+extern BSPrecomputedVisibility::MultiCellVisibilityData *BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
+extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
+extern DetachSetting *appMain;
 
 class TESObjectCELL : public TESForm {
   public:
@@ -408,7 +408,7 @@ void TESObjectCELL::Detach(bool abDetachHavok, bool abDetachingDuringCellUnload)
         cCellState = 5;
         if (pCellLand && pCellLand->IsLoaded())
             pCellLand->UpdateCullState();
-        BSTSingletonSDMBase_pinstanceS_14->CancelReferencesForCell(this);
+        BSTSingletonSDMBase_pinstanceS_ModelLoader->CancelReferencesForCell(this);
         {
             BSAutoLock<BSSpinLock> lock(GrassTaskLock);
             NiPointer<AddCellGrassTask> sptask;
@@ -433,23 +433,23 @@ void TESObjectCELL::Detach(bool abDetachHavok, bool abDetachingDuringCellUnload)
                 DetachRefHelper(spref, obstaclesToRemove, doorsToRemove);
         }
         kSpinLock.Unlock();
-        BSTSingletonSDMBase_pinstanceS_15->RemoveTempEffectsForCell(this);
+        BSTSingletonSDMBase_pinstanceS_ProcessLists->RemoveTempEffectsForCell(this);
         for (RefArena::Iterator it = obstaclesToRemove.begin(), last = obstaclesToRemove.end();
              it.value != last.value; it.advance())
-            BSTSingletonSDMBase_pinstanceS_41->RemoveObstacleForReference(*it.value);
+            BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager->RemoveObstacleForReference(*it.value);
         for (RefArena::Iterator it = doorsToRemove.begin(), last = doorsToRemove.end(); it.value != last.value;
              it.advance())
-            BSTSingletonSDMBase_pinstanceS_41->OnDoorRemove(*it.value);
+            BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager->OnDoorRemove(*it.value);
         cCellState = 4;
         bCellDetached = true;
-        if (!abDetachingDuringCellUnload && BSTSingletonSDMBase_pinstanceS_17 && !BSTSingletonSDMBase_pinstanceS_17->bSaveLoadGame)
-            BSTSingletonSDMBase_pinstanceS_15->ChangeProcessLevel(this, true, true);
-        if (BSTSingletonSDMBase_pinstanceS_17->IsFormIDCreated(iFormID))
-            pSaveLoadGame_2->RemoveChanges(this);
+        if (!abDetachingDuringCellUnload && BSTSingletonSDMBase_pinstanceS_TESDataHandler && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->bSaveLoadGame)
+            BSTSingletonSDMBase_pinstanceS_ProcessLists->ChangeProcessLevel(this, true, true);
+        if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(iFormID))
+            pSaveLoadGame->RemoveChanges(this);
         if (!IsInterior() && pWorldSpace) {
             TESWorldSpace *pWorld = pWorldSpace;
             pWorld->LargeRefData.HandleCellAttachDetach(this, false);
-            if (!tes_2->pInteriorCell && !BSTSingletonSDMBase_pinstanceS_17->bSaveLoadGame) {
+            if (!tes_2->pInteriorCell && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->bSaveLoadGame) {
                 BGSTerrainManager *pTerrain = pWorld->GetTerrainManager(false);
                 if (pTerrain->bInitialUpdateDone)
                     pTerrain->Update(Main_spWorldRoot->pCameraNode->m_kWorld.m_Translate, BGSTerrainManager::DetachCell,
@@ -472,7 +472,7 @@ void TESObjectCELL::Detach(bool abDetachHavok, bool abDetachingDuringCellUnload)
                 for (auto object : pLoadedData->AttachedTransitionCellA) {
                     if (object) {
                         pPortalGraph->DetachQAlwaysRenderChild(object);
-                        BSTSingletonSDMBase_pinstanceS_31->UnregisterDynamicObject(object);
+                        BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->UnregisterDynamicObject(object);
                     }
                 }
             }
@@ -484,15 +484,15 @@ void TESObjectCELL::Detach(bool abDetachHavok, bool abDetachingDuringCellUnload)
             GetLand()->RemoveFromLandShaderBuffers();
         UnregisterCombinedObjectVisibility();
         if (IsVisibilityLoaded())
-            BSTSingletonSDMBase_pinstanceS_31->RemoveCellVisibilityData(iFormID);
+            BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->RemoveCellVisibilityData(iFormID);
         pLoadedData->RefsAttachedDelay = 0;
         pLoadedData->bRefsFullyLoaded = false;
     }
     DetachCombinedObjectArt();
     if (eOldState >= 4 && !TESForm_IsCreated(this)) {
-        unsigned uiHoursPassed = BSTSingletonSDMBase_pinstanceS_34->GetHoursPassed();
+        unsigned uiHoursPassed = BSTSingletonSDMBase_pinstanceS_Calendar->GetHoursPassed();
         if (uiHoursPassed != 0xffffffff || spExtraList.pPtr->GetDetachTime() != 0) {
-            if (!((pSaveLoadGame_2->GetSaveFlag() || appMain_2->bValue) && uiHoursPassed))
+            if (!((pSaveLoadGame->GetSaveFlag() || appMain->bValue) && uiHoursPassed))
                 spExtraList.pPtr->SetDetachTime(uiHoursPassed);
             if (uiHoursPassed) {
                 AddChange(0x40000000);

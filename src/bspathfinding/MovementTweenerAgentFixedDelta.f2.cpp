@@ -55,7 +55,7 @@ struct NiPoint3
     }
     float LengthSquared() const { return x * x + y * y + z * z; }
 };
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 extern float fSmallAngleSpeedS_MovementTweenerAgentFixedDelta;
 
 struct MovementAgent {
@@ -94,11 +94,11 @@ void SetFixedDeltaCorrection(MovementTweenerAgentFixedDelta& agent,
         agent.position = position;
         agent.velocity = velocity;
         if (velocity.LengthSquared() < 0.1f * 0.1f)
-            agent.velocity = NiPoint3_ZERO_2;
+            agent.velocity = NiPoint3_ZERO;
     } else {
-        agent.positionCorrection = NiPoint3_ZERO_2;
-        agent.position = NiPoint3_ZERO_2;
-        agent.velocity = NiPoint3_ZERO_2;
+        agent.positionCorrection = NiPoint3_ZERO;
+        agent.position = NiPoint3_ZERO;
+        agent.velocity = NiPoint3_ZERO;
         agent.positionStart = agent.positionEnd = 0.0f;
         agent.elapsed = 0.0f;
         agent.sampleTime = 0.0f;
@@ -113,11 +113,11 @@ void SetFixedDeltaCorrection(MovementTweenerAgentFixedDelta& agent,
         agent.rotation = rotation;
         agent.angularVelocity = angularVelocity;
         if (agent.angularVelocity.LengthSquared() < fSmallAngleSpeedS_MovementTweenerAgentFixedDelta * fSmallAngleSpeedS_MovementTweenerAgentFixedDelta)
-            agent.angularVelocity = NiPoint3_ZERO_2;
+            agent.angularVelocity = NiPoint3_ZERO;
     } else {
-        agent.rotationCorrection = NiPoint3_ZERO_2;
-        agent.rotation = NiPoint3_ZERO_2;
-        agent.angularVelocity = NiPoint3_ZERO_2;
+        agent.rotationCorrection = NiPoint3_ZERO;
+        agent.rotation = NiPoint3_ZERO;
+        agent.angularVelocity = NiPoint3_ZERO;
         agent.rotationStart = agent.rotationEnd = 0.0f;
     }
 }

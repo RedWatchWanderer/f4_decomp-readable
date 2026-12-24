@@ -6,7 +6,7 @@
 #include "MemoryManager.h"
 
 // @f4 0x140716ca0
-namespace ns_lambda_3763db3e_ctor_BGSProcessContext {
+namespace ns_BGSProcessContext_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -14,16 +14,16 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor_BGSProcessContext(PairB220* self, void* first, void* second)
+PairB220* BGSProcessContext_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
 {
     self->first = first;
     self->second = second;
     return self;
 }
-}   // namespace ns_lambda_3763db3e_ctor_BGSProcessContext
+}   // namespace ns_BGSProcessContext_lambda_3763db3e_ctor
 
 // @f4 0x140716cc0
-namespace ns_lambda_3763db3e_operator_call_BGSProcessContext {
+namespace ns_BGSProcessContext_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -33,10 +33,10 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_operator_call_BGSProcessContext(void **item);
+    bool BGSProcessContext_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::lambda_3763db3e_operator_call_BGSProcessContext(void **item)
+bool HolderStub::BGSProcessContext_lambda_3763db3e_operator_call(void **item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
     void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
@@ -46,40 +46,40 @@ bool HolderStub::lambda_3763db3e_operator_call_BGSProcessContext(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_BGSProcessContext
+}   // namespace ns_BGSProcessContext_lambda_3763db3e_operator_call
 
 // @f4 0x140716d00
-namespace ns_lambda_3917b636_ctor_BGSProcessContext {
+namespace ns_BGSProcessContext_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor_BGSProcessContext(unsigned int* self, const unsigned int* source)
+unsigned int* BGSProcessContext_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_3917b636_ctor_BGSProcessContext
+}   // namespace ns_BGSProcessContext_lambda_3917b636_ctor
 
 // @f4 0x140716d10
-namespace ns_lambda_3917b636_operator_call_BGSProcessContext {
+namespace ns_BGSProcessContext_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_BGSProcessContext(uint32_t* key, uint64_t* value) {
+bool BGSProcessContext_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSProcessContext
+}   // namespace ns_BGSProcessContext_lambda_3917b636_operator_call
 
 // @f4 0x140716d60
-namespace ns_lambda_4b841932_operator_call_BGSProcessContext {
+namespace ns_BGSProcessContext_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -87,23 +87,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_BGSProcessContext(void* context, ManagedObject* const& object)
+bool BGSProcessContext_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSProcessContext
+}   // namespace ns_BGSProcessContext_lambda_4b841932_operator_call
 
 // @f4 0x140716db0
 namespace ns_BGSVisitProceduresProcess_Visit {
@@ -171,8 +171,8 @@ typedef uint64_t (*StoredCallback1)(uint64_t);
 typedef void (*StoredCallback2)(uint64_t, uint64_t);
 extern uint8_t IVisitProcedures_vftable[];
 extern uint8_t BGSVisitProceduresInitActorLocation_vftable[];
-uint64_t BSTSingletonImplicit_QInstance_BGSAIWorldLocation();
-uint64_t BSTFactoryManager_GetFactory_BGSAIWorldLocation(uint64_t, uint64_t);
+uint64_t BSTSingletonImplicit_QInstance_IAIWorldLocation();
+uint64_t BSTFactoryManager_GetFactory_IAIWorldLocation(uint64_t, uint64_t);
 
 void BGSVisitProceduresInitActorLocation_dtor(uint64_t *argument1)
 
@@ -186,8 +186,8 @@ void BGSVisitProceduresInitActorLocation_dtor(uint64_t *argument1)
   *argument1 = (uint64_t)BGSVisitProceduresInitActorLocation_vftable;
   if (value1 != (int64_t *)0x0) {
     value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0xb8)))((uint64_t)(value1));
-    value3 = BSTSingletonImplicit_QInstance_BGSAIWorldLocation();
-    value4 = (int64_t *)BSTFactoryManager_GetFactory_BGSAIWorldLocation((uint64_t)(value3),(uint64_t)(value2));
+    value3 = BSTSingletonImplicit_QInstance_IAIWorldLocation();
+    value4 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(value3),(uint64_t)(value2));
     if (value4 != (int64_t *)0x0) {
       (*reinterpret_cast<const StoredCallback2*>((*value4 + 0x10)))((uint64_t)(value4), (uint64_t)(value1));
     }
@@ -248,7 +248,7 @@ public:
     void SetInitialLocation(IAIWorldLocation const * apLoc);
 };
 
-uint8_t * BSTSingletonImplicit_QInstance_BGSAIWorldLocation();
+uint8_t * BSTSingletonImplicit_QInstance_IAIWorldLocation();
 
 // src: PC_PDB_2019 0x140716ee0
 void BGSVisitProceduresInitActorLocation::SetInitialLocation(IAIWorldLocation const * apLoc)
@@ -264,7 +264,7 @@ void BGSVisitProceduresInitActorLocation::SetInitialLocation(IAIWorldLocation co
         v1 = *(int64_t **)(self + 8);
         if (v1 != (int64_t *)0x0) {
             p_Var2 = (uint64_t *)(*(uint64_t (**)(int64_t *))(*v1 + 0xb8))(v1);
-            v4 = (int64_t *)(((uint8_t *)(ScatterTableFindValue((Owner *)((uint8_t *)(BSTSingletonImplicit_QInstance_BGSAIWorldLocation())), *(unsigned __int64 const *)(p_Var2)))));
+            v4 = (int64_t *)(((uint8_t *)(ScatterTableFindValue((Owner *)((uint8_t *)(BSTSingletonImplicit_QInstance_IAIWorldLocation())), *(unsigned __int64 const *)(p_Var2)))));
             if (v4 != (int64_t *)0x0) {
                 (*(void (**)(int64_t *, int64_t *))(*v4 + 0x10))(v4,v1);
             }
@@ -579,74 +579,74 @@ uint64_t BGSVisitProceduresGetSandboxExecState_Visit(uint64_t arg1, uint64_t arg
 }   // namespace ns_BGSVisitProceduresGetSandboxExecState_Visit
 
 // @f4 0x140717160
-namespace ns_lambda_91f793ca_operator_call {
+namespace ns_BGSProcessContext_lambda_91f793ca_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_91f793ca_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSProcessContext_lambda_91f793ca_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_91f793ca_operator_call
+}   // namespace ns_BGSProcessContext_lambda_91f793ca_operator_call
 
 // @f4 0x1407171e0
-namespace ns_lambda_713c5051_operator_call {
+namespace ns_BGSProcessContext_lambda_713c5051_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_713c5051_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSProcessContext_lambda_713c5051_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_713c5051_operator_call
+}   // namespace ns_BGSProcessContext_lambda_713c5051_operator_call
 
 // @f4 0x140717270
-namespace ns_lambda_3a356778_operator_call {
+namespace ns_BGSProcessContext_lambda_3a356778_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_3a356778_operator_call(void*, void** handle)
+bool BGSProcessContext_lambda_3a356778_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_3a356778_operator_call
+}   // namespace ns_BGSProcessContext_lambda_3a356778_operator_call
 
 // @f4 0x140717290
-namespace ns_lambda_3a356778_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSProcessContext_lambda_3a356778_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_3a356778_helper_func_cdecl(void* const& item)
+bool BGSProcessContext_lambda_3a356778_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_3a356778_helper_func_cdecl
+}   // namespace ns_BGSProcessContext_lambda_3a356778_helper_func_cdecl
 
 // @f4 0x1407172e0
-namespace ns_lambda_476cef33_operator_call {
+namespace ns_BGSProcessContext_lambda_476cef33_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -658,27 +658,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_476cef33_operator_call(void* context, Entry** item)
+bool BGSProcessContext_lambda_476cef33_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_476cef33_operator_call
+}   // namespace ns_BGSProcessContext_lambda_476cef33_operator_call
 
 // @f4 0x140717330
-namespace ns_lambda_476cef33_helper_func_cdecl {
+namespace ns_BGSProcessContext_lambda_476cef33_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -686,23 +686,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_476cef33_helper_func_cdecl(ManagedObject* const& object)
+bool BGSProcessContext_lambda_476cef33_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_476cef33_helper_func_cdecl
+}   // namespace ns_BGSProcessContext_lambda_476cef33_helper_func_cdecl
 
 // @f4 0x1407173a0
 namespace ns_BGSVisitProceduresCheckGuardWarnTarget_scalar_deleting_dtor {
@@ -792,40 +792,40 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcessContext
 
 // @f4 0x142a62570
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcessContext {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcessContext();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcessContext {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcessContext();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSProcessContext()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcessContext()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcessContext);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcessContext);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcessContext
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcessContext
 
 // @f4 0x142a62580
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcessContext_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcessContext_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcessContext {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcessContext();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSProcessContext_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcessContext()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcessContext_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcessContext);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcessContext_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcessContext
 
 // @f4 0x142a62590
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcessContext_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcessContext_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcessContext {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcessContext();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSProcessContext_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcessContext()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcessContext_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcessContext);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcessContext_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcessContext
 
 // @f4 0x142a625a0
 namespace ns_init_DEG_15_BGSProcessContext {
@@ -853,11 +853,11 @@ void init_DEG_1_BGSProcessContext()
 // @f4 0x142a625e0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcessContext {
 extern unsigned char EmptyIdentifierSC_BGSProcessContext[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcessContext()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSProcessContext, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProcessContext, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcessContext
 
@@ -977,28 +977,28 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcessContext
 
 // @f4 0x142bbc780
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcessContext {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcessContext {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcessContext()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcessContext()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcessContext
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcessContext
 
 // @f4 0x142bbc790
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcessContext_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcessContext {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcessContext_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcessContext()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcessContext_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcessContext
 
 // @f4 0x142bbc7a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcessContext_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcessContext {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcessContext_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcessContext()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcessContext_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcessContext

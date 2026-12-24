@@ -66,7 +66,7 @@ struct Object7
 
 extern unsigned char NiTArray_bool_NiTMallocInterface_bool_vftable[];
 extern unsigned char ImageSpaceEffectBokehDepthOfField_vftable[];
-void NiFree_void(void*);
+void NiFree_NiMemoryDefines(void*);
 void ImageSpaceEffect_dtor(void*);
 
 // src: PC_PDB_2019 0x142874cf0
@@ -155,7 +155,7 @@ ImageSpaceEffectBokehDepthOfField::~ImageSpaceEffectBokehDepthOfField()
     }
     void* value11 = this->mb8;
     this->mb0 = NiTArray_bool_NiTMallocInterface_bool_vftable;
-    NiFree_void(value11);
+    NiFree_NiMemoryDefines(value11);
     ImageSpaceEffect_dtor(this);
 }
 }   // namespace ns_ImageSpaceEffectBokehDepthOfField_dtor
@@ -215,7 +215,7 @@ struct ImageEffect {
 ShaderPass* ImageSpaceShaderParam_ctor(void* storage);
 void ImageSpaceShaderParam_ResizeConstantGroup(ShaderPass*, unsigned textures, unsigned targets);
 void ImageSpaceEffect_SetEffectCount(ImageEffect*, unsigned passCount);
-void ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(ImageEffect*, unsigned index, ImageEffectBase& shader, ShaderPass* pass, unsigned flags);
+void ImageSpaceEffect_SetEffect(ImageEffect*, unsigned index, ImageEffectBase& shader, ShaderPass* pass, unsigned flags);
 
 static inline ShaderPass* NewShaderPass() {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -232,46 +232,46 @@ void ImageSpaceEffectBokehDepthOfField_Setup(ImageEffect* effect, ImageManager* 
         ImageShader* shader = static_cast<ImageShader*>(manager->effects[89]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(0, pass);
-        ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 0, *shader, pass, 0);
+        ImageSpaceEffect_SetEffect(effect, 0, *shader, pass, 0);
     }
     {
         ShaderPass* pass = NewShaderPass();
         ImageShader* shader = static_cast<ImageShader*>(manager->effects[90]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(1, pass);
-        ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 1, *shader, pass, 0);
+        ImageSpaceEffect_SetEffect(effect, 1, *shader, pass, 0);
     }
     {
         ShaderPass* pass = NewShaderPass();
         ImageShader* shader = static_cast<ImageShader*>(manager->effects[91]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(2, pass);
-        ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 2, *shader, pass, 0);
+        ImageSpaceEffect_SetEffect(effect, 2, *shader, pass, 0);
     }
     {
         ShaderPass* pass = NewShaderPass();
         ImageShader* shader = static_cast<ImageShader*>(manager->effects[92]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(3, pass);
-        ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 3, *shader, pass, 0);
+        ImageSpaceEffect_SetEffect(effect, 3, *shader, pass, 0);
     }
     {
         ShaderPass* pass = NewShaderPass();
         ImageShader* shader = static_cast<ImageShader*>(manager->effects[93]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(4, pass);
-        ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 4, *shader, pass, 0);
+        ImageSpaceEffect_SetEffect(effect, 4, *shader, pass, 0);
     }
 }
 }   // namespace ns_ImageSpaceEffectBokehDepthOfField_Setup
 
 // @f4 0x142875330
 namespace ns_ImageSpaceEffectBokehDepthOfField_IsActive {
-void DOFIsActive_ImageSpaceEffectBokehDepthOfField();
+void DOFIsActive();
 
 void ImageSpaceEffectBokehDepthOfField_IsActive(void)
 {
-    DOFIsActive_ImageSpaceEffectBokehDepthOfField();
+    DOFIsActive();
     return;
 }
 }   // namespace ns_ImageSpaceEffectBokehDepthOfField_IsActive
@@ -291,7 +291,7 @@ struct NiTArray_bool {
 // vtable of NiTArray<bool, NiTMallocInterface<bool>> (src: RTTI)
 extern const void* const NiTArray_bool_NiTMallocInterface_bool_vftable[];
 // NiTMallocInterface allocation (bytes)
-void* NiMalloc_u_int64(size_t count);
+void* NiMalloc_uint64(size_t count);
 
 // src: RTTI: constructor of NiTArray<bool, NiTMallocInterface<bool>>(maxSize, growBy)
 NiTArray_bool* ConstructNiTArray_bool(NiTArray_bool* array, uint16_t maxSize, uint16_t growBy)
@@ -302,7 +302,7 @@ NiTArray_bool* ConstructNiTArray_bool(NiTArray_bool* array, uint16_t maxSize, ui
     array->m_usSize = 0;
     array->m_usESize = 0;
     if (maxSize) {
-        array->m_pBase = (bool*)NiMalloc_u_int64(maxSize);
+        array->m_pBase = (bool*)NiMalloc_uint64(maxSize);
     } else {
         array->m_pBase = nullptr;
     }
@@ -314,13 +314,13 @@ NiTArray_bool* ConstructNiTArray_bool(NiTArray_bool* array, uint16_t maxSize, ui
 namespace ns_NiTPrimitiveArray_bool_ctor {
 struct NiTArray_bool { const void* const* vtable; void** m_pBase; uint16_t m_usMaxSize; uint16_t m_usSize; uint16_t m_usESize; uint16_t m_usGrowBy; };
 extern const void* const NiTArray_bool_NiTMallocInterface_bool_vftable[]; extern const void* const NiTPrimitiveArray_bool_vftable[];
-void* NiMalloc_u_int64(size_t count);
-NiTArray_bool* ConstructNiTPrimitiveArray_bool(NiTArray_bool* a, uint16_t maxSize, uint16_t growBy) { a->vtable = NiTArray_bool_NiTMallocInterface_bool_vftable; a->m_usMaxSize = maxSize; a->m_usGrowBy = growBy; a->m_usSize = 0; a->m_usESize = 0; if (maxSize) a->m_pBase = (void**)NiMalloc_u_int64(maxSize); else a->m_pBase = nullptr; a->vtable = NiTPrimitiveArray_bool_vftable; return a; }
+void* NiMalloc_uint64(size_t count);
+NiTArray_bool* ConstructNiTPrimitiveArray_bool(NiTArray_bool* a, uint16_t maxSize, uint16_t growBy) { a->vtable = NiTArray_bool_NiTMallocInterface_bool_vftable; a->m_usMaxSize = maxSize; a->m_usGrowBy = growBy; a->m_usSize = 0; a->m_usESize = 0; if (maxSize) a->m_pBase = (void**)NiMalloc_uint64(maxSize); else a->m_pBase = nullptr; a->vtable = NiTPrimitiveArray_bool_vftable; return a; }
 }   // namespace ns_NiTPrimitiveArray_bool_ctor
 
 // @f4 0x142875d40
 namespace ns_ImageSpaceEffectOption_ctor {
-void* NiMalloc_u_int64(size_t bytes);      // NiAlloc
+void* NiMalloc_uint64(size_t bytes);      // NiAlloc
 
 template <class T>
 class NiTMallocInterface
@@ -336,7 +336,7 @@ public:
         : maxSize(initialSize), size(0), usedSize(0), growBy(grow)
     {
         if (initialSize)
-            base = (T*)NiMalloc_u_int64(initialSize * sizeof(T));
+            base = (T*)NiMalloc_uint64(initialSize * sizeof(T));
         else
             base = 0;
     }
@@ -389,7 +389,7 @@ ImageSpaceEffectOption::ImageSpaceEffectOption() : options(0, 1)
 
 // @f4 0x142875dd0
 namespace ns_ImageSpaceEffectOption_dtor {
-uint64_t NiFree_void(uint64_t);
+uint64_t NiFree_NiMemoryDefines(uint64_t);
 uint64_t ImageSpaceEffect_dtor(uint64_t);
 
 extern unsigned char NiTArray_bool_NiTMallocInterface_bool_vftable[];
@@ -398,7 +398,7 @@ uint64_t ImageSpaceEffectOption_dtor(uint64_t arg1)
 {
     *reinterpret_cast<uint64_t*>(arg1 + 0xb0) = reinterpret_cast<uintptr_t>(NiTArray_bool_NiTMallocInterface_bool_vftable);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0xb8);
-    NiFree_void(value2);
+    NiFree_NiMemoryDefines(value2);
     return ImageSpaceEffect_dtor(arg1);
 }
 }   // namespace ns_ImageSpaceEffectOption_dtor
@@ -415,7 +415,7 @@ struct ArrayObject {
     void* items;
 };
 
-void NiFree_void(void* memory);
+void NiFree_NiMemoryDefines(void* memory);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
@@ -423,7 +423,7 @@ void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 void* NiTArray_bool_NiTMallocInterface_bool_scalar_deleting_dtor(ArrayObject* self, uint32_t flags)
 {
     self->vtable = &NiTArray_bool_NiTMallocInterface_bool_vftable;
-    NiFree_void(self->items);
+    NiFree_NiMemoryDefines(self->items);
 
     if ((flags & 1) != 0)
     {
@@ -451,7 +451,7 @@ struct ArrayObject {
     void* items;
 };
 
-void NiFree_void(void* memory);
+void NiFree_NiMemoryDefines(void* memory);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
@@ -459,7 +459,7 @@ void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 void* NiTPrimitiveArray_bool_scalar_deleting_dtor(ArrayObject* self, uint32_t flags)
 {
     self->vtable = &NiTArray_bool_NiTMallocInterface_bool_vftable;
-    NiFree_void(self->items);
+    NiFree_NiMemoryDefines(self->items);
 
     if ((flags & 1) != 0)
     {
@@ -514,13 +514,13 @@ extern unsigned char NiTArray_bool_NiTMallocInterface_bool_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* NiFree_void(void*, int);
+void* NiFree_NiMemoryDefines(void*, int);
 void* ImageSpaceEffect_dtor(void*);
 
 void* ImageSpaceEffectOption_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
     apArg1->mb0 = NiTArray_bool_NiTMallocInterface_bool_vftable;
-    NiFree_void(apArg1->mb8, apArg2);
+    NiFree_NiMemoryDefines(apArg1->mb8, apArg2);
     ImageSpaceEffect_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
@@ -537,7 +537,7 @@ void* ImageSpaceEffectOption_scalar_deleting_dtor(Object* apArg1, int apArg2)
 // @f4 0x1428760f0
 namespace ns_NiTArray_bool_NiTMallocInterface_bool_SetSize {
 void NiFree(void* memory);
-void* NiMalloc_u_int64(size_t bytes);      // NiAlloc
+void* NiMalloc_uint64(size_t bytes);      // NiAlloc
 
 // Gamebryo NiTPrimitiveArray (src: Gamebryo SDK layout): sizes are 16-bit.
 template <class T>
@@ -566,7 +566,7 @@ public:
         maxSize = newMaxSize;
         if (maxSize > 0)
         {
-            base = (T*)NiMalloc_u_int64(maxSize * sizeof(T));
+            base = (T*)NiMalloc_uint64(maxSize * sizeof(T));
             for (uint16_t i = 0; i < size; i++)
                 base[i] = saved[i];
             for (uint16_t i = size; i < maxSize; i++)

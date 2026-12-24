@@ -8,12 +8,12 @@
 
 // @f4 0x1407caaa0
 namespace ns_BGSTerrainUtils_BuildMeshTemporaryFileName {
-extern "C" int BSsprintf_char_u_int64_char(char* buffer, size_t size, const char* format, ...);
+extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 
 int BGSTerrainUtils_BuildMeshTemporaryFileName(char* buffer, uint32_t size, const char* name,
                   int16_t a4, int16_t a5, int a6)
 {
-    return BSsprintf_char_u_int64_char(buffer, size,
+    return BSsprintf_char_uint64(buffer, size,
         "Data\\Meshes\\Terrain\\Scratch\\%s.TMP.%u.%i,%i.HEM",
         name, a6, a4, a5);
 }
@@ -21,11 +21,11 @@ int BGSTerrainUtils_BuildMeshTemporaryFileName(char* buffer, uint32_t size, cons
 
 // @f4 0x1407caae0
 namespace ns_BGSTerrainUtils_BuildMeshFileName {
-int BSsprintf_char_u_int64_char(char* buffer, uint64_t bufferSize, const char* format, ...);
+int BSsprintf_char_uint64(char* buffer, uint64_t bufferSize, const char* format, ...);
 
 int BGSTerrainUtils_BuildMeshFileName(char* buffer, uint32_t size, const char* name, int16_t first, int16_t second, uint32_t count)
 {
-    return BSsprintf_char_u_int64_char(buffer, size, "Data\\Meshes\\Terrain\\%s\\%s.%u.%i.%i.BTR", name, name, count, first, second);
+    return BSsprintf_char_uint64(buffer, size, "Data\\Meshes\\Terrain\\%s\\%s.%u.%i.%i.BTR", name, name, count, first, second);
 }
 }   // namespace ns_BGSTerrainUtils_BuildMeshFileName
 
@@ -45,11 +45,11 @@ int FormatTerrainNormalMapPath(char* buf, uint32_t size, const char* name, int16
 namespace ns_BGSTerrainUtils_GetLandNoiseTextureFileName {
 // src: reasoned name
 
-extern unsigned char string_488[];
+extern unsigned char str_Textures_Terrain_Noise_dds[];
 
 void* BGSTerrainUtils_GetLandNoiseTextureFileName()
 {
-    return string_488;
+    return str_Textures_Terrain_Noise_dds;
 }
 }   // namespace ns_BGSTerrainUtils_GetLandNoiseTextureFileName
 
@@ -57,11 +57,11 @@ void* BGSTerrainUtils_GetLandNoiseTextureFileName()
 namespace ns_BGSTerrainUtils_GetLandDetailNormalTextureFileName {
 // src: reasoned name
 
-extern unsigned char string_489[];
+extern unsigned char str_Textures_Terrain_DetailNormals_dds[];
 
 void* BGSTerrainUtils_GetLandDetailNormalTextureFileName()
 {
-    return string_489;
+    return str_Textures_Terrain_DetailNormals_dds;
 }
 }   // namespace ns_BGSTerrainUtils_GetLandDetailNormalTextureFileName
 
@@ -87,11 +87,11 @@ uint32_t BGSTerrainUtils_QObjectDetailLevelForDimension(uint64_t arg1)
 namespace ns_BGSTerrainUtils_BuildLocalTerrainMeshFileName {
 int FormatTextBuffer(char* buffer, uint64_t bufferSize, const char* format, ...);
 
-extern const char string_490[];
+extern const char str_Data_Meshes_Terrain_s_Local_s_i_i_BLT[];
 
 void BGSTerrainUtils_BuildLocalTerrainMeshFileName(char* buffer, uint32_t bufferSize, const char* name, int16_t first, int16_t second)
 {
-    FormatTextBuffer(buffer, bufferSize, string_490, name, name, first, second);
+    FormatTextBuffer(buffer, bufferSize, str_Data_Meshes_Terrain_s_Local_s_i_i_BLT, name, name, first, second);
 }
 }   // namespace ns_BGSTerrainUtils_BuildLocalTerrainMeshFileName
 
@@ -215,60 +215,60 @@ int BGSTerrainUtils_BuildObjectSpecSourceTextureAtlasFileName(char* buffer, unsi
 namespace ns_BGSTerrainUtils_BuildVisDataFileName {
 int FormatTextBuffer(char* buffer, uint64_t bufferSize, const char* format, ...);
 
-extern const char string_492[];
+extern const char str_Data_Vis_s_s_i_i_VIS[];
 
 void BGSTerrainUtils_BuildVisDataFileName(char* buffer, uint32_t bufferSize, const char* name, int16_t first, int16_t second)
 {
-    FormatTextBuffer(buffer, bufferSize, string_492, name, name, first, second);
+    FormatTextBuffer(buffer, bufferSize, str_Data_Vis_s_s_i_i_VIS, name, name, first, second);
 }
 }   // namespace ns_BGSTerrainUtils_BuildVisDataFileName
 
 // @f4 0x1407cb050
-namespace ns_lambda_9851a495_operator_call {
+namespace ns_BGSTerrainUtils_lambda_9851a495_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_9851a495_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSTerrainUtils_lambda_9851a495_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_9851a495_operator_call
+}   // namespace ns_BGSTerrainUtils_lambda_9851a495_operator_call
 
 // @f4 0x1407cb120
-namespace ns_lambda_69bb7b41_operator_call {
+namespace ns_BGSTerrainUtils_lambda_69bb7b41_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_69bb7b41_operator_call(void*, void** handle)
+bool BGSTerrainUtils_lambda_69bb7b41_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_69bb7b41_operator_call
+}   // namespace ns_BGSTerrainUtils_lambda_69bb7b41_operator_call
 
 // @f4 0x1407cb140
-namespace ns_lambda_69bb7b41_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSTerrainUtils_lambda_69bb7b41_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_69bb7b41_helper_func_cdecl(void* const& item)
+bool BGSTerrainUtils_lambda_69bb7b41_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_69bb7b41_helper_func_cdecl
+}   // namespace ns_BGSTerrainUtils_lambda_69bb7b41_helper_func_cdecl
 
 // @f4 0x1407cb170
 namespace ns_BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_short {

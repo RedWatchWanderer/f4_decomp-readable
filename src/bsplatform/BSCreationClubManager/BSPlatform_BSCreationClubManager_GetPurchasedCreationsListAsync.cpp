@@ -348,16 +348,16 @@ bnet::UgcType::Order GetBDKSortOrder(BSSearchParams::SearchOrder order); // src:
 
 } // namespace BSPlatform
 
-void bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(bnet::AsyncOperationProxy* destination, bnet::AsyncOperationProxy& source);
+void bnet_AsyncOperationProxy_ctor(bnet::AsyncOperationProxy* destination, bnet::AsyncOperationProxy& source);
 bnet::Platform bnet_GetCurrentPlatform();
 const char* BSPlatform_GetProductName();
-bnet::AsyncOperationProxy bnet_Ugc_ListSubscribed_2(void* ugc, const bnet::UgcBrowseInfo& browseInfo,
+bnet::AsyncOperationProxy bnet_Ugc_ListSubscribed_UgcBrowseInfo(void* ugc, const bnet::UgcBrowseInfo& browseInfo,
                                        const bnet::UgcListCallback& callback);
 
 typedef std::_Func_class<void, BSPlatform::BNetResult, uint64_t,
                         const BSTArray<BSPlatform::BSCreation>&> PurchasedCreationsFunctionBase;
 
-void std_Func_class_Resetm_BSCreationClubManager_2(PurchasedCreationsFunctionBase* destination, PurchasedCreationsFunctionBase&& source);
+void std_Func_class_Resetm_BSTArray_BSCreation(PurchasedCreationsFunctionBase* destination, PurchasedCreationsFunctionBase&& source);
 
 namespace std {
 
@@ -365,7 +365,7 @@ namespace std {
 template <>
 inline void PurchasedCreationsFunctionBase::_Resetm(PurchasedCreationsFunctionBase&& source)
 {
-    std_Func_class_Resetm_BSCreationClubManager_2(this, std::move(source));
+    std_Func_class_Resetm_BSTArray_BSCreation(this, std::move(source));
 }
 
 } // namespace std
@@ -374,7 +374,7 @@ namespace bnet {
 
 inline AsyncOperationProxy::AsyncOperationProxy(AsyncOperationProxy&& other)
 {
-    bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(this, other);
+    bnet_AsyncOperationProxy_ctor(this, other);
 }
 
 } // namespace bnet
@@ -455,7 +455,7 @@ uint64_t BSCreationClubManager::GetPurchasedCreationsListAsync(const BSSearchPar
 
         typedef bnet::CallbackBind<bnet::UgcListCallback, BSCreationClubManager> Callback;
         bnet::AsyncOperationProxy asyncProxy =
-            bnet_Ugc_ListSubscribed_2(pAccountManager->GetUgc(), browseInfo,
+            bnet_Ugc_ListSubscribed_UgcBrowseInfo(pAccountManager->GetUgc(), browseInfo,
                           Callback(this, &BSCreationClubManager::OnGetPurchasedCreationsList));
         requestId = asyncProxy.requestId;
         if (requestId != uint64_t(-1)) {

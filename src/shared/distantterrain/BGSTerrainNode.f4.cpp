@@ -1,21 +1,24 @@
 // Functions of shared/distantterrain/BGSTerrainNode in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "BSScrapArray.h"
 #include "TESForm.h"
 #include <intrin.h>
 
 // @f4 0x1407c4e50
 namespace ns_BGSTerrainNode_ctor {
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 // Sets the thread's memory context for its lifetime.  src: reasoned
 class MemoryContextScope {
 public:
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -125,8 +128,8 @@ namespace ns_BGSTerrainNode_Update {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -475,8 +478,8 @@ namespace ns_BGSTerrainNode_UpdateTerrain {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -635,8 +638,8 @@ namespace ns_BGSTerrainNode_UpdateBlocks {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -902,15 +905,15 @@ struct TreeDatabase {
   char resourceBase[256];
   TreeCache cache;
 };
-extern TreeDatabase *BSTSingletonSDMBase_pinstanceS_95;
+extern TreeDatabase *BSTSingletonSDMBase_pinstanceS_BGSBttDB;
 extern void BSResource_EntryBucketQueue_Process_lambda_43a7d6e3(void *, TreeCache **);
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  MemoryContext(unsigned category) : previous(etMemContextS_2) {
-    etMemContextS_2 = category;
+  MemoryContext(unsigned category) : previous(etMemContextS) {
+    etMemContextS = category;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 extern float BGSTerrainNode_Settings_fTreeLoadDistanceSq;
 class BGSTerrainNode {
@@ -985,7 +988,7 @@ bool BGSTerrainNode::UpdateTrees(const NiPoint3 &aViewPosition,
       BGSDistantTreeBlock_Detach(TreeHandle->block);
       BSResource_RHandleType_operator_assign_BGSDistantTreeBlock(&TreeHandle, 0);
       {
-        TreeCache *cache = &BSTSingletonSDMBase_pinstanceS_95->cache;
+        TreeCache *cache = &BSTSingletonSDMBase_pinstanceS_BGSBttDB->cache;
         void *queue = cache->queue;
         for (unsigned i = 0; i < 128; ++i)
           BSResource_EntryBucketQueue_Process_lambda_43a7d6e3(queue, &cache);
@@ -1008,7 +1011,7 @@ bool BGSTerrainNode::UpdateTrees(const NiPoint3 &aViewPosition,
         }
       }
       {
-        TreeCache *cache = &BSTSingletonSDMBase_pinstanceS_95->cache;
+        TreeCache *cache = &BSTSingletonSDMBase_pinstanceS_BGSBttDB->cache;
         void *queue = cache->queue;
         for (unsigned i = 0; i < 128; ++i)
           BSResource_EntryBucketQueue_Process_lambda_43a7d6e3(queue, &cache);
@@ -1022,12 +1025,12 @@ bool BGSTerrainNode::UpdateTrees(const NiPoint3 &aViewPosition,
 // @f4 0x1407c5d30
 namespace ns_BGSTerrainNode_UnloadData {
 // The allocation context of the current thread.  src: reasoned
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 // Switches the thread's allocation context for one scope.  src: reasoned
 struct MemoryContextScope {
-    MemoryContextScope(int32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(int32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     int32_t saved;
 };
@@ -1064,7 +1067,7 @@ struct ResourceHandle {
 void BGSTerrainChunk_Detach(ResourceData* data);
 void BSResource_RHandleType_operator_assign_BGSTerrainChunk(ResourceHandle* handle, void* replacement);
 void BGSDistantObjectBlock_Detach(ResourceData* data);
-void BSResource_RHandleType_operator_assign_BGSDistantObjectBlock(ResourceHandle* handle, void* replacement);
+void BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(ResourceHandle* handle, void* replacement);
 void BGSDistantTreeBlock_Detach(ResourceData* data);
 void BSResource_RHandleType_operator_assign_BGSDistantTreeBlock(ResourceHandle* handle, void* replacement);
 
@@ -1102,7 +1105,7 @@ void StreamedResources::BGSTerrainNode_UnloadData(uint32_t which)
         if (second.entry && second->IsLoaded() && second->data) {
             BGSDistantObjectBlock_Detach(second->data);
         }
-        BSResource_RHandleType_operator_assign_BGSDistantObjectBlock(&second, 0);
+        BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(&second, 0);
         secondState = 1;
     }
     if (which & 0x10) {
@@ -1113,7 +1116,7 @@ void StreamedResources::BGSTerrainNode_UnloadData(uint32_t which)
         if (secondAlternate.entry && secondAlternate->IsLoaded() && secondAlternate->data->secondReady) {
             BGSDistantObjectBlock_Detach(secondAlternate->data);
         }
-        BSResource_RHandleType_operator_assign_BGSDistantObjectBlock(&secondAlternate, 0);
+        BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(&secondAlternate, 0);
     }
     if (which & 4) {
         if (third.entry && third->IsLoaded()) {
@@ -1125,379 +1128,140 @@ void StreamedResources::BGSTerrainNode_UnloadData(uint32_t which)
 }
 }   // namespace ns_BGSTerrainNode_UnloadData
 
-// @f4 0x1407c6370
-namespace ns_BGSTerrainNode_UpdateWaterVisibility {
-class BSScrapArrayAllocator
-{
-public:
-    void Deallocate();
+// @f4 0x1407c65a0
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BGSTerrainNode_UpdateBlockVisibility {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-    void* pHeap;
-    void* pBuffer;
-    uint32_t uiBufferSize;
+class TESObjectCELL : public TESForm {
+public:
+  char cellComponents[0x24];
+  unsigned char cCellState;
+  bool QReadyToHideLOD();
 };
-
-void BSTArrayBase_ctor(BSTArrayBase* apArray);
-void BSTArrayBase_dtor(BSTArrayBase* apArray);
-
-template <class T>
-class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
-{
+class BSGeometrySegmentData {
 public:
-    BSScrapArray()
-    {
-        pHeap = 0;
-        pBuffer = 0;
-        uiBufferSize = 0;
-        BSTArrayBase_ctor(this);
+  char segmentStorage[0x2c];
+  unsigned uiNumSegments;
+  char drawData[13];
+  bool bIgnoreSegments;
+  bool GetSegmentEnabled(unsigned, unsigned) const;
+  bool GetSegmentEmpty(unsigned, unsigned) const;
+  void EnableSegment(unsigned, unsigned, bool);
+  void DisableSegment(unsigned, unsigned, bool);
+  void EnableAllSegments();
+  void UpdateDrawData();
+};
+class BSSubIndexTriShape {
+public:
+  struct Methods {
+    void *geometryMethods[59];
+    BSGeometrySegmentData *(*GetSegmentData)(BSSubIndexTriShape *);
+  } *methods;
+};
+struct MeshNode {
+  char objectState[0x134];
+  unsigned short meshCount;
+};
+class BGSDistantObjectBlock {
+public:
+  void *pNode;
+  MeshNode *spNode;
+  BSSubIndexTriShape *GetMesh(const unsigned &) const;
+  void UpdateInstanceVisibility(bool);
+};
+template <class T>
+class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
+public:
+  ~BSScrapArray() {
+    if (data) {
+      Deallocate();
+      size = 0;
     }
-    ~BSScrapArray()
-    {
-        if (pBuffer)
-        {
-            BSScrapArrayAllocator::Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-    }
-    T& operator[](uint32_t auiIndex) { return ((T*)pBuffer)[auiIndex]; }
+  }
+  T &operator[](unsigned i) { return static_cast<T *>(data)[i]; }
 };
-
-class TESObjectCELL : public TESForm
-{
+struct BlockEntry {
+  char resource[12];
+  volatile unsigned flags;
+  char fileInfo[16];
+  BGSDistantObjectBlock *object;
+  bool Loaded() const {
+    unsigned state = flags & 0x70000000;
+    return state == 0x30000000 || state == 0x40000000;
+  }
 };
-
-class TES
-{
-public:
-    bool IsCellLoaded(TESObjectCELL* apCell, bool abIgnoreBuffered);
-
-    uint64_t unk00[0x58 / 8];
-    TESObjectCELL* pInteriorCell;   // 58
+struct TES {
+  char grid[0x58];
+  TESObjectCELL *pInteriorCell;
 };
-
-extern "C" TES* tes_2;
-
-namespace BSPrecomputedVisibility
-{
-    class MultiCellVisibilityData
-    {
-    public:
-        bool IsCellVisibilityActive(uint32_t auiCellID) const;
-    };
-}
-
-extern "C" BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_31;
-
-class BSGeometrySegmentData
-{
-public:
-    void EnableAllSegments();
-    void EnableSegment(uint32_t auiSegment, uint32_t auiSubSegment, bool abUpdate);
-    void DisableSegment(uint32_t auiSegment, uint32_t auiSubSegment, bool abUpdate);
-    bool GetSegmentEnabled(uint32_t auiSegment, uint32_t auiSubSegment) const;
-    bool GetSegmentEmpty(uint32_t auiSegment, uint32_t auiSubSegment) const;
-    void UpdateDrawData();
-
-    uint32_t GetNumSegments() const { return bSingleSegment ? 1 : uiNumSegments; }
-
-    uint64_t unk00[5];
-    uint32_t unk28;
-    uint32_t uiNumSegments;   // 2c
-    uint64_t unk30;
-    uint32_t unk38;
-    uint8_t unk3c;
-    bool bSingleSegment;      // 3d
-};
-
-class BSGeometry;
-
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual BSGeometry* IsGeometry();   // 68
-};
-
-class BSGeometry : public NiAVObject
-{
-public:
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35();
-    virtual void Unk36();
-    virtual void Unk37();
-    virtual void Unk38();
-    virtual void Unk39();
-    virtual void Unk40();
-    virtual void Unk41();
-    virtual void Unk42();
-    virtual void Unk43();
-    virtual void Unk44();
-    virtual void Unk45();
-    virtual void Unk46();
-    virtual void Unk47();
-    virtual void Unk48();
-    virtual void Unk49();
-    virtual void Unk50();
-    virtual void Unk51();
-    virtual void Unk52();
-    virtual void Unk53();
-    virtual void Unk54();
-    virtual void Unk55();
-    virtual void Unk56();
-    virtual void Unk57();
-    virtual void Unk58();
-    virtual BSGeometrySegmentData* GetSegmentData();   // 1d8
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
-
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-
-    uint16_t GetSize() const { return m_usESize; }
-    T& GetAt(uint32_t auiIndex) { return m_pBase[auiIndex]; }
-
-    T* m_pBase;            // 08
-    uint16_t m_usMaxSize;  // 10
-    uint16_t m_usSize;     // 12
-    uint16_t m_usESize;    // 14
-    uint16_t m_usGrowBy;   // 16
-};
-
-class NiNode : public NiAVObject
-{
-public:
-    uint64_t unk008[(0x120 - 8) / 8];
-    NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;   // 120
-};
-
-class BGSTerrainManager;
-
-class BGSTerrainNode
-{
-public:
-    void UpdateWaterVisibility(NiNode* apWaterNode);
-
-private:
-    void BuildCellCache(BSScrapArray<TESObjectCELL*>& arCellCache) const;
-
-    BGSTerrainManager* pManager;
-    void* ChunkHandle;
-    void* BlockHandle;
-    void* TreeHandle;
-    void* MapChunkHandle;
-    void* MapBlockHandle;
-    BGSTerrainNode* pChildren;
-    BGSTerrainNode* pParent;
-    uint32_t uiNodeState;     // 40
-    uint32_t uiNodeNumber;    // 44
-    int16_t sBaseCellX;
-    int16_t sBaseCellY;
-    float fFade;
-};
-
-// src: PC_PDB_2019 0x1407c6370
-void BGSTerrainNode::UpdateWaterVisibility(NiNode* apWaterNode)
-{
-    const bool& bwater = (uiNodeState >> 14) & 1;
-    bool bcullWater = bwater && !tes_2->pInteriorCell;
-    uint32_t uiChildCount = apWaterNode->m_kChildren.GetSize();
-    if (!bcullWater) {
-        for (uint32_t i = 0; i < uiChildCount; ++i)
-            apWaterNode->m_kChildren.GetAt(i)->IsGeometry()->GetSegmentData()->EnableAllSegments();
-    } else {
-        BSScrapArray<TESObjectCELL*> cellCache;
-        BuildCellCache(cellCache);
-        for (uint32_t i = 0; i < uiChildCount; ++i) {
-            BSGeometrySegmentData* psegmentData = apWaterNode->m_kChildren.GetAt(i)->IsGeometry()->GetSegmentData();
-            uint32_t uiNumSegments = psegmentData->GetNumSegments();
-            for (uint32_t j = 0; j < uiNumSegments; ++j) {
-                TESObjectCELL* pcell = cellCache[j];
-                bool benabled = psegmentData->GetSegmentEnabled(j, 0xff);
-                if (!psegmentData->GetSegmentEmpty(j, 0xff) && tes_2->IsCellLoaded(pcell, true)
-                    && BSTSingletonSDMBase_pinstanceS_31->IsCellVisibilityActive(pcell->iFormID)) {
-                    if (benabled)
-                        psegmentData->DisableSegment(j, 0xff, false);
-                } else if (!benabled) {
-                    psegmentData->EnableSegment(j, 0xff, false);
-                }
-            }
-            psegmentData->UpdateDrawData();
-        }
-    }
-}
-}   // namespace ns_BGSTerrainNode_UpdateWaterVisibility
-
-// @f4 0x1407c7720
-namespace ns_BGSTerrainNode_BuildCellCache {
-class TES;
-class TESWorldSpace;
-class TESObjectCELL;
-
-
-extern TES* tes_2;
-
-extern TESWorldSpace* TES_GetWorldSpace(const TES* self);
-extern TESObjectCELL* TESWorldSpace_GetCellFromKey(const TESWorldSpace* self, unsigned int auiKey);
-extern void BSTArrayBase_ctor(BSTArrayBase* self);
-extern void BSTArrayBase_dtor(BSTArrayBase* self);
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase* self, BSTArrayAllocatorFunctor<class BSScrapArrayAllocator>& arFunctor, unsigned int auiReserveSize, unsigned int auiElemSize);
-
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-};
-extern void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
-
-// BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
-struct Unknown_Functor {
-    const void* const* vtable;
-    BSScrapArrayAllocator* allocator;
-};
-
-template <class T>
-static __forceinline void Swap(T& a, T& b);
-
-template <class T>
-class BSScrapArray {
-public:
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    BSScrapArray() {
-        allocator.allocator = 0;
-        allocator.data = 0;
-        allocator.capacity = 0;
-        BSTArrayBase_ctor(&base);
-    }
-    ~BSScrapArray() {
-        if (allocator.data) {
-            BSScrapArrayAllocator_Deallocate(&allocator);
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-    }
-};
-
-template <class T>
-static __forceinline void Swap(T& a, T& b)
-{
-    T t = a;
-    a = b;
-    b = t;
-}
-
-static __forceinline TESObjectCELL* GetCell(const TESWorldSpace* ws, int x, int y)
-{
-    return TESWorldSpace_GetCellFromKey(ws, ((unsigned int)x << 16) | (y & 0xffff));
-}
-
-// Cell grid coordinate, low word of the cell key first.
-struct CellCoord {
-    int y;
-    int x;
-};
-
+extern TES *tes_2;
+extern bool BGSTerrainManager_bLoadScreen;
 class BGSTerrainNode {
 public:
-    void* pManager;
-    void* handles[5];
-    BGSTerrainNode* pChildren;
-    BGSTerrainNode* pParent;
-    unsigned int uiNodeState;
-    unsigned int uiNodeNumber;
-    short sBaseCellX;
-    short sBaseCellY;
-    float fFade;
+  void *pManager;
+  void *ChunkHandle;
+  BlockEntry *BlockHandle;
+  void *TreeHandle;
+  void *MapChunkHandle;
+  void *MapBlockHandle;
+  BGSTerrainNode *pChildren;
+  BGSTerrainNode *pParent;
+  unsigned uiNodeState;
+  bool HasState(unsigned n) const { return (uiNodeState >> n) & 1; }
+  void UpdateBlockVisibility();
 
-    void BuildCellCache(BSScrapArray<TESObjectCELL*>& arCellCache) const;
+private:
+  void BuildCellCache(BSScrapArray<TESObjectCELL *> &) const;
 };
-
-// src: PC_PDB_2019 0x1407c7720
-void BGSTerrainNode::BuildCellCache(BSScrapArray<TESObjectCELL*>& arCellCache) const
-{
-    unsigned int level = (uiNodeState >> 21) & 0x3fc;
-    TESWorldSpace* worldSpace = TES_GetWorldSpace(tes_2);
-    short baseY = sBaseCellY;
-    short baseX = sBaseCellX;
-    BSScrapArray<TESObjectCELL*> cellCache;
-    {
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&cellCache.allocator);
-        BSTArrayBase_InitialReserve(&cellCache.base, functor, 16, 8);
+// src: PC_PDB_2019 0x1407c65a0
+void BGSTerrainNode::UpdateBlockVisibility() {
+  if (!BlockHandle || !BlockHandle->Loaded())
+    return;
+  BGSDistantObjectBlock *block = BlockHandle->object;
+  if (!block)
+    return;
+  const bool &active = HasState(14);
+  const bool &hideLOD = active && !tes_2->pInteriorCell;
+  unsigned i;
+  unsigned meshCount = block->spNode->meshCount;
+  if (!hideLOD) {
+    for (unsigned i = 0; i < meshCount; ++i) {
+      BSSubIndexTriShape *mesh = block->GetMesh(i);
+      mesh->methods->GetSegmentData(mesh)->EnableAllSegments();
     }
-    unsigned int count = cellCache.allocator.capacity;
-    for (unsigned int i = 0; i < count; ++i) {
-        const div_t& d = div((int)i, (int)level);
-        CellCoord coord;
-        coord.x = baseX + d.quot;
-        coord.y = baseY + d.rem;
-        TESObjectCELL* cell = GetCell(worldSpace, coord.x, coord.y);
-        unsigned int cap = cellCache.allocator.capacity;
-        BSTArrayBase* base = &cellCache.base;
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        functor.allocator = &cellCache.allocator;
-        unsigned int index = base->AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), cap, 8);
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        new (static_cast<TESObjectCELL**>(cellCache.allocator.data) + index) TESObjectCELL*(cell);
+  } else {
+    bool force = BGSTerrainManager_bLoadScreen;
+    BSScrapArray<TESObjectCELL *> cellCache;
+    BuildCellCache(cellCache);
+    for (i = 0; i < meshCount; ++i) {
+      BSSubIndexTriShape *mesh = block->GetMesh(i);
+      BSGeometrySegmentData *segments = mesh->methods->GetSegmentData(mesh);
+      unsigned count = segments->bIgnoreSegments ? 1 : segments->uiNumSegments;
+      for (unsigned j = 0; j < count; ++j) {
+        TESObjectCELL *cell = cellCache[j];
+        bool enabled = segments->GetSegmentEnabled(j, 255);
+        if (cell && !segments->GetSegmentEmpty(j, 255) &&
+            (force || cell->QReadyToHideLOD()) && cell->cCellState == 8) {
+          if (enabled)
+            segments->DisableSegment(j, 255, false);
+        } else if (!enabled) {
+          segments->EnableSegment(j, 255, false);
+        }
+      }
+      segments->UpdateDrawData();
     }
-    Swap(cellCache.base.size, arCellCache.base.size);
-    Swap(cellCache.allocator.allocator, arCellCache.allocator.allocator);
-    Swap(cellCache.allocator.data, arCellCache.allocator.data);
-    Swap(cellCache.allocator.capacity, arCellCache.allocator.capacity);
+  }
+  block->UpdateInstanceVisibility(!hideLOD);
 }
-}   // namespace ns_BGSTerrainNode_BuildCellCache
+}   // namespace ns_BGSTerrainNode_UpdateBlockVisibility
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1407c7bd0
-namespace ns_BSResource_Replicate_BGSTerrainNode {
+namespace ns_BSResource_Replicate_BGSDistantObjectBlock {
 class BGSDistantObjectBlock;
 
 
@@ -1598,14 +1362,14 @@ namespace BSResource
     };
 }
 
-extern BSResource::EntryDB<BGSBtoDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_94;
+extern BSResource::EntryDB<BGSBtoDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
 
 namespace BSResource
 {
     template <class T_DBTraits>
     EntryDB<T_DBTraits>* EntryDB<T_DBTraits>::QInstance()
     {
-        return BSTSingletonSDMBase_pinstanceS_94;
+        return BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
     }
 
     template <class T_Entry, class T_EntryDB>
@@ -1663,10 +1427,10 @@ namespace BSResource
         arDest.Swap(arSource.pEntry ? TexHandle(arSource.pEntry) : TexHandle());
     }
 }
-}   // namespace ns_BSResource_Replicate_BGSTerrainNode
+}   // namespace ns_BSResource_Replicate_BGSDistantObjectBlock
 
 // @f4 0x1407c7cc0
-namespace ns_BSResource_Replicate_BGSTerrainNode_2 {
+namespace ns_BSResource_Replicate_BGSTerrainChunk {
 class BGSTerrainChunk;
 
 
@@ -1767,14 +1531,14 @@ namespace BSResource
     };
 }
 
-extern BSResource::EntryDB<BGSBtrDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_96;
+extern BSResource::EntryDB<BGSBtrDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
 
 namespace BSResource
 {
     template <class T_DBTraits>
     EntryDB<T_DBTraits>* EntryDB<T_DBTraits>::QInstance()
     {
-        return BSTSingletonSDMBase_pinstanceS_96;
+        return BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
     }
 
     template <class T_Entry, class T_EntryDB>
@@ -1832,7 +1596,7 @@ namespace BSResource
         arDest.Swap(arSource.pEntry ? TexHandle(arSource.pEntry) : TexHandle());
     }
 }
-}   // namespace ns_BSResource_Replicate_BGSTerrainNode_2
+}   // namespace ns_BSResource_Replicate_BGSTerrainChunk
 
 // @f4 0x142a67860
 namespace ns_init_bEnableCrossfading {

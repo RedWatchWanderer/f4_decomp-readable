@@ -12,7 +12,7 @@
 namespace ns_BSTreeNode_CreateClone {
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
 struct Clone;
-struct ArrayState {void* field0;void* field8;void* field10;void BSTArray_CopyTo_BSTArray_NiAVObject_BSTArrayHeapAllocator(ArrayState*);};
+struct ArrayState {void* field0;void* field8;void* field10;void BSTArray_CopyTo_NiAVObject(ArrayState*);};
 struct Object {
 void* field0;
 void* field8;
@@ -75,7 +75,7 @@ void* field1c8;
 void* field1d0;
 void* field1d8;
 int field1e0,field1e4,field1e8,field1ec;ArrayState first,second;Object* BSTreeNode_ctor();void BSLeafAnimNode_CopyMembers(Object*,Clone*);Object* BSTreeNode_CreateClone(Clone*);};
-Object* Object::BSTreeNode_CreateClone(Clone* clone){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);Object* result=(Object*)MemoryManager_Instance_cbuffer.Allocate(sizeof(Object),16,true);if(result)result=result->BSTreeNode_ctor();else result=0;BSLeafAnimNode_CopyMembers(result,clone);first.BSTArray_CopyTo_BSTArray_NiAVObject_BSTArrayHeapAllocator(&result->first);second.BSTArray_CopyTo_BSTArray_NiAVObject_BSTArrayHeapAllocator(&result->second);result->field1e0=field1e0;result->field1e4=field1e4;result->field1e8=field1e8;return result;}
+Object* Object::BSTreeNode_CreateClone(Clone* clone){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);Object* result=(Object*)MemoryManager_Instance_cbuffer.Allocate(sizeof(Object),16,true);if(result)result=result->BSTreeNode_ctor();else result=0;BSLeafAnimNode_CopyMembers(result,clone);first.BSTArray_CopyTo_NiAVObject(&result->first);second.BSTArray_CopyTo_NiAVObject(&result->second);result->field1e0=field1e0;result->field1e4=field1e4;result->field1e8=field1e8;return result;}
 }   // namespace ns_BSTreeNode_CreateClone
 
 // @f4 0x1427d3d90
@@ -83,13 +83,13 @@ namespace ns_BSTreeNode_CopyMembers {
 // Copy the base subobject, the two trailing arrays and the three scalar fields.
 
 void BSLeafAnimNode_CopyMembers(char* a, char* b);
-void BSTArray_CopyTo_BSTArray_NiAVObject_BSTArrayHeapAllocator(char* a, char* b);
+void BSTArray_CopyTo_NiAVObject(char* a, char* b);
 
 void BSTreeNode_CopyMembers(char* self, char* other)
 {
     BSLeafAnimNode_CopyMembers(self, other);
-    BSTArray_CopyTo_BSTArray_NiAVObject_BSTArrayHeapAllocator(self + 0x1f0, other + 0x1f0);
-    BSTArray_CopyTo_BSTArray_NiAVObject_BSTArrayHeapAllocator(self + 0x208, other + 0x208);
+    BSTArray_CopyTo_NiAVObject(self + 0x1f0, other + 0x1f0);
+    BSTArray_CopyTo_NiAVObject(self + 0x208, other + 0x208);
 
     int* s = (int*)(self + 0x1e0);
     int* o = (int*)(other + 0x1e0);
@@ -410,8 +410,8 @@ void BSTreeNode_CreateObject()
 }   // namespace ns_BSTreeNode_CreateObject
 
 // @f4 0x1427d4230
-namespace ns_BSTreeNode_ctor_void {
-extern "C" void BSLeafAnimNode_ctor_void(void* self);
+namespace ns_BSTreeNode_ctor {
+extern "C" void BSLeafAnimNode_ctor(void* self);
 extern "C" void BSTArrayHeapAllocator_ctor(void* self);
 extern "C" void BSTArrayBase_ctor(void* self);
 extern "C" void BSTArrayBase_InitialReserve(void* self, void* functor, uint32_t a, uint32_t b);
@@ -431,7 +431,7 @@ struct Cls {
 
 extern "C" void* BSTreeNode_ctor(Cls* self)
 {
-    BSLeafAnimNode_ctor_void(self);
+    BSLeafAnimNode_ctor(self);
     *reinterpret_cast<void**>(self) = BSTreeNode_vftable;
     self->unk1e0 = 0;
     self->unk1e8 = 0;
@@ -452,7 +452,7 @@ extern "C" void* BSTreeNode_ctor(Cls* self)
     self->unk108 &= 0xfffffffeffffffffULL;
     return self;
 }
-}   // namespace ns_BSTreeNode_ctor_void
+}   // namespace ns_BSTreeNode_ctor
 
 // @f4 0x1427d4310
 namespace ns_BSTreeNode_ctor_NiNode {
@@ -862,7 +862,7 @@ void* FindFirstBoneWithCollision(void* object)
 }   // namespace ns_FindFirstBoneWithCollision
 
 // @f4 0x1427d47e0
-namespace ns_BSTArray_CopyTo_BSTArray_NiAVObject_BSTArrayHeapAllocator {
+namespace ns_BSTArray_CopyTo_NiAVObject {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -948,7 +948,7 @@ public:
 
 // Copies the items of source into target, reusing target's items first and adding the rest; false when target
 // cannot be grown.
-bool BSTArray_CopyTo_BSTArray_NiAVObject_BSTArrayHeapAllocator(const Unknown_Array* source, Unknown_Array* target)
+bool BSTArray_CopyTo_NiAVObject(const Unknown_Array* source, Unknown_Array* target)
 {
     bool result = true;
     if (target->size >= source->size) {
@@ -973,7 +973,7 @@ bool BSTArray_CopyTo_BSTArray_NiAVObject_BSTArrayHeapAllocator(const Unknown_Arr
     }
     return result;
 }
-}   // namespace ns_BSTArray_CopyTo_BSTArray_NiAVObject_BSTArrayHeapAllocator
+}   // namespace ns_BSTArray_CopyTo_NiAVObject
 
 // @f4 0x1427d4970
 namespace ns_BSVisit_TraverseScenegraphAVObjects_DoFindBones {
@@ -1089,7 +1089,7 @@ VisitResult BSVisit_TraverseScenegraphNodes_DoFindBoneWithCollision(SceneObject*
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_DoFindBoneWithCollision
 
 // @f4 0x1427d4b10
-namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ctor_u_int {
+namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ctor_uint {
 // One element of the pointer array: a single word.  src: reasoned name
 struct PointerEntry
 {
@@ -1108,7 +1108,7 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_NiAVObject_BSTArrayHeapAllocator_ctor_u_int(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTArray_NiAVObject_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t capacity)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
@@ -1116,7 +1116,7 @@ PointerEntryArray* BSTArray_NiAVObject_BSTArrayHeapAllocator_ctor_u_int(PointerE
     BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
     return array;
 }
-}   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ctor_u_int
+}   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ctor_uint
 
 // @f4 0x1427d4bb0
 namespace ns_DoFindBones_operator_call {

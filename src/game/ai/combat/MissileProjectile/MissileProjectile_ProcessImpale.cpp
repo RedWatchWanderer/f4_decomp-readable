@@ -152,7 +152,7 @@ class NiNode : public NiAVObject
 {
 };
 
-void NiObjectNET_SetName_NiObjectNET(NiObjectNET* apObject, const BSFixedString& arName);   // NiObjectNET::SetName
+void NiObjectNET_SetName(NiObjectNET* apObject, const BSFixedString& arName);   // NiObjectNET::SetName
 void NiAVObject_Update(NiAVObject* apObject, NiUpdateData& arData);       // NiAVObject::Update
 
 class BSTArrayIteratorBase
@@ -323,7 +323,7 @@ void hknpBSWorld_markForWrite(hknpBSWorld* apWorld);
 void hknpBSWorld_unmarkForWrite(hknpBSWorld* apWorld);
 void hknpBSWorld_unmarkForRead(hknpBSWorld* apWorld);
 
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern BSFixedString FixedStrings_strPinnedLimb;
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
@@ -456,7 +456,7 @@ void MissileProjectile::ProcessImpale()
                     {
                         TESObjectREFR_SetLimbRemoved(pactor, rimpact.eDamageLimb, true);
                         AIProcess_StoreDismemberedLimbNode(pactor->pCurrentProcess, rimpact.eDamageLimb, 0);
-                        ProcessLists_RemoveParticleTempEffectsFor3D(BSTSingletonSDMBase_pinstanceS_15, splimbNode);
+                        ProcessLists_RemoveParticleTempEffectsFor3D(BSTSingletonSDMBase_pinstanceS_ProcessLists, splimbNode);
                         splimbNode->VSlot045(false);
                         NiUpdateData UpdateData;
                         NiAVObject_Update(splimbNode, UpdateData);
@@ -480,7 +480,7 @@ void MissileProjectile::ProcessImpale()
                         splimbNode->SetLocalRotate(DismemberedLimbRotation);
                         splimbNode->m_kLocal.m_Translate = DismemberedLimbOffset;
                         TaskQueueInterface_QueueNodeAttach(TaskQueueInterface_pInstance, splimbNode, pprojNode, true, false);
-                        NiObjectNET_SetName_NiObjectNET(splimbNode, FixedStrings_strPinnedLimb);
+                        NiObjectNET_SetName(splimbNode, FixedStrings_strPinnedLimb);
                         {
                             WorldWriteLocker kLocker(pworld);
                             bhkWorld::SetCollisionGroup(splimbNode, GetCollisionLayer(), true, true);

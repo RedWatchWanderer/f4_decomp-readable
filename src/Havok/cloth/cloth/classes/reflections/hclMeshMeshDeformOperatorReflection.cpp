@@ -69,7 +69,7 @@ hclMeshMeshDeformOperator::hclMeshMeshDeformOperator()
 }   // namespace ns_hclMeshMeshDeformOperator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141dfc7f0
-namespace ns_hkArray_dtor_hclMeshMeshDeformOperatorReflection {
+namespace ns_hkArray_dtor_hclMeshMeshDeformOperator {
 // The heap allocator of Havok containers.
 struct ContainerAllocator
 {
@@ -90,7 +90,7 @@ inline ContainerAllocator& GetAllocator()
 // A Havok-style array of 0x30-byte items: capacityAndFlags is negative when the storage is not owned.
 struct Array
 {
-    void hkArray_dtor_hclMeshMeshDeformOperatorReflection();
+    void hkArray_dtor_hclMeshMeshDeformOperator();
 
     void*   data;             // 0x00
     int32_t size;             // 0x08
@@ -98,7 +98,7 @@ struct Array
 };
 
 // Empties the array and frees its storage.
-void Array::hkArray_dtor_hclMeshMeshDeformOperatorReflection()
+void Array::hkArray_dtor_hclMeshMeshDeformOperator()
 {
     size = 0;
     if (capacityAndFlags >= 0)
@@ -108,7 +108,7 @@ void Array::hkArray_dtor_hclMeshMeshDeformOperatorReflection()
     data = NULL;
     capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_dtor_hclMeshMeshDeformOperatorReflection
+}   // namespace ns_hkArray_dtor_hclMeshMeshDeformOperator
 
 // @f4 0x141dfc860
 namespace ns_hclMeshMeshDeformOperator_dtor {
@@ -299,7 +299,7 @@ void* DeletehclMeshMeshDeformOperator(void* object, uint32_t flags) {
 }   // namespace ns_hclMeshMeshDeformOperator_scalar_deleting_dtor
 
 // @f4 0x141dfca10
-namespace ns_hkArrayBase_clearAndDeallocate_hclMeshMeshDeformOperatorReflection {
+namespace ns_hkArrayBase_clearAndDeallocate_hclMeshMeshDeformOperator {
 struct HavokAllocator;
 struct HavokAllocatorDispatch
 {
@@ -319,7 +319,7 @@ struct HavokBuffer
     int32_t capacityAndFlags;
 };
 
-void hkArrayBase_clearAndDeallocate_hclMeshMeshDeformOperatorReflection(HavokBuffer* buffer, HavokAllocator* allocator)
+void hkArrayBase_clearAndDeallocate_hclMeshMeshDeformOperator(HavokBuffer* buffer, HavokAllocator* allocator)
 {
     buffer->size = 0;
     const int32_t capacityAndFlags = buffer->capacityAndFlags;
@@ -331,10 +331,10 @@ void hkArrayBase_clearAndDeallocate_hclMeshMeshDeformOperatorReflection(HavokBuf
     buffer->data = 0;
     buffer->capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
-}   // namespace ns_hkArrayBase_clearAndDeallocate_hclMeshMeshDeformOperatorReflection
+}   // namespace ns_hkArrayBase_clearAndDeallocate_hclMeshMeshDeformOperator
 
 // @f4 0x141dfca70
-namespace ns_hkArray_clearAndDeallocate_hclMeshMeshDeformOperatorReflection {
+namespace ns_hkArray_clearAndDeallocate_hclMeshMeshDeformOperator {
 struct PhysicsBufferEntry
 {
     float transform[3][4];
@@ -361,7 +361,7 @@ struct PhysicsAllocator
 
 extern PhysicsAllocator hkContainerHeapAllocator_s_alloc;
 
-void hkArray_clearAndDeallocate_hclMeshMeshDeformOperatorReflection(PhysicsBuffer* buffer)
+void hkArray_clearAndDeallocate_hclMeshMeshDeformOperator(PhysicsBuffer* buffer)
 {
     const int32_t capacityAndFlags = buffer->capacityAndFlags;
     buffer->count = 0;
@@ -374,7 +374,7 @@ void hkArray_clearAndDeallocate_hclMeshMeshDeformOperatorReflection(PhysicsBuffe
     buffer->entries = 0;
     buffer->capacityAndFlags = INT_MIN;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclMeshMeshDeformOperatorReflection
+}   // namespace ns_hkArray_clearAndDeallocate_hclMeshMeshDeformOperator
 
 // @f4 0x142b0cb70
 namespace ns_init_hclMeshMeshDeformOperatorClass {
@@ -437,8 +437,8 @@ extern void (*hclMeshMeshDeformOperatorTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hclMeshMeshDeformOperatorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclMeshMeshDeformOperatorTypeInfo_m_vtable;
 extern unsigned __int64 hclMeshMeshDeformOperatorTypeInfo_m_size;
-extern char string_1603[];
-extern char string_2217[];
+extern char str_hclMeshMeshDeformOperator[];
+extern char str_hclMeshMeshDeformOperator_2[];
 void* getVtablehclMeshMeshDeformOperator();
 void finishLoadedObjecthclMeshMeshDeformOperator();
 void cleanupLoadedObjecthclMeshMeshDeformOperator();
@@ -446,8 +446,8 @@ void cleanupLoadedObjecthclMeshMeshDeformOperator();
 void init_hclMeshMeshDeformOperatorTypeInfo()
 {
 	void* pResult = getVtablehclMeshMeshDeformOperator();
-	hclMeshMeshDeformOperatorTypeInfo = string_1603;
-	hclMeshMeshDeformOperatorTypeInfo_m_scopedName = string_2217;
+	hclMeshMeshDeformOperatorTypeInfo = str_hclMeshMeshDeformOperator;
+	hclMeshMeshDeformOperatorTypeInfo_m_scopedName = str_hclMeshMeshDeformOperator_2;
 	hclMeshMeshDeformOperatorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclMeshMeshDeformOperator;
 	hclMeshMeshDeformOperatorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclMeshMeshDeformOperator;
 	hclMeshMeshDeformOperatorTypeInfo_m_vtable = pResult;

@@ -48,7 +48,7 @@ struct Location {
     void* space;
     unsigned short triangle;
     bool BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(Filter&);
-    bool BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(MeshPointer&, unsigned short&) const;
+    bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(MeshPointer&, unsigned short&) const;
 };
 struct Request {
     void* vtable;
@@ -102,14 +102,14 @@ typedef std::aligned_storage<0x200, 8>::type Search;
 void NavMeshSearchSLPoint_ctor(Search*, const Request&, const ScrapArray&, const ScrapArray&);
 void NavMeshSearchSLPoint_dtor(Search*);
 bool NavMeshSearchSLPoint_BuildPathToSafeStraightLine(Search*, TriLocation&, TriLocation&, ScrapArray&, ScrapArray&);
-struct VirtualNodes { unsigned BSTArray_Add_NiPoint3_BSNavmeshInfo(NiPoint3, const BSNavmeshInfo*); };
+struct VirtualNodes { unsigned BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(NiPoint3, const BSNavmeshInfo*); };
 struct Solution {
     void* base;
     VirtualNodes nodes;
     void BSPathingSolution_SetLoadedVirtualNodeIndices(int,int);
     void AddNode(const NiPoint3& point, BSNavmesh* mesh) {
         const BSNavmeshInfo* info = mesh->QNavmeshInfo();
-        nodes.BSTArray_Add_NiPoint3_BSNavmeshInfo(point, info);
+        nodes.BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(point, info);
     }
 };
 struct Pathing {
@@ -128,7 +128,7 @@ bool PathBuilderSafeStraightLine_BuildPathToSafeStraightLine(Request* const& req
     if (request->start.BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(filter)) {
         MeshPointer startMesh;
         unsigned short startTriangle = 0xffff;
-        if (request->start.BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(startMesh, startTriangle)) {
+        if (request->start.BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(startMesh, startTriangle)) {
             TriLocation start;
             start.mesh = startMesh.mesh;
             start.triangle = startTriangle;
@@ -136,7 +136,7 @@ bool PathBuilderSafeStraightLine_BuildPathToSafeStraightLine(Request* const& req
             if (request->goal.BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(filter)) {
                 MeshPointer goalMesh;
                 unsigned short goalTriangle = 0xffff;
-                if (request->goal.BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(goalMesh, goalTriangle)) {
+                if (request->goal.BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(goalMesh, goalTriangle)) {
                     TriLocation goal;
                     goal.mesh = goalMesh.mesh;
                     goal.triangle = goalTriangle;
@@ -184,7 +184,7 @@ bool PathBuilderSafeStraightLine_BuildPathToSafeStraightLine(Request* const& req
 }   // namespace ns_PathBuilderSafeStraightLine_BuildPathToSafeStraightLine
 
 // @f4 0x1407a6b10
-namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderSafeStraightLine {
+namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestSafeStraightLine {
 class PathingRequestSafeStraightLine;
 class PathBuilderSafeStraightLine
 {
@@ -192,10 +192,10 @@ public:
     class PathBuilderSafeStraightLinePath;
 };
 
-char* BSTSingletonImplicit_QInstance_QuestPathingRequest_2();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+char* BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase();
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 bool BSTScatterTableKernel_SetAt_QuestPathingRequest_2(char* registry, void* entries, unsigned int hash, unsigned int* key, void** factory, bool* inserted);
-void BSTScatterTableBase_Rehash_QuestPathingRequest_2(char* registry);
+void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(char* registry);
 
 // src: RTTI (AutoRegisterPathBuilderFactory<PathingRequestSafeStraightLine, PathBuilderSafeStraightLine::PathBuilderSafeStraightLinePath>)
 template <class Request, class Builder>
@@ -214,22 +214,22 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 {
     const unsigned int key = typeId;
     void* factory = this;
-    char* registry = BSTSingletonImplicit_QInstance_QuestPathingRequest_2() + 8;
+    char* registry = BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase() + 8;
     unsigned int hashOut;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hashOut, key, 0);
+    BSCRC32_GenerateCRC_2(&hashOut, key, 0);
     const unsigned int hash = hashOut;
     bool inserted;
     while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(registry, *(void**)(registry + 0x618), hash, &typeId, &factory, &inserted))
     {
-        BSTScatterTableBase_Rehash_QuestPathingRequest_2(registry);
+        BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(registry);
     }
 }
 
 template AutoRegisterPathBuilderFactory<PathingRequestSafeStraightLine, PathBuilderSafeStraightLine::PathBuilderSafeStraightLinePath>::AutoRegisterPathBuilderFactory(unsigned int);
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderSafeStraightLine
+}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestSafeStraightLine
 
 // @f4 0x1407a6c00
-namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderSafeStraightLine {
+namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestSafeStraightLine {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -243,7 +243,7 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderSafeStraightLine(PolymorphicObject* object, uint32_t flags)
+void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestSafeStraightLine(PolymorphicObject* object, uint32_t flags)
 {
     object->vtable = &IPathBuilderFactoryBase_vftable;
 
@@ -259,7 +259,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderSafeStraigh
 
     return object;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderSafeStraightLine
+}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestSafeStraightLine
 
 // @f4 0x142a66fc0
 namespace ns_init_DEG_15_PathBuilderSafeStraightLine {
@@ -288,13 +288,13 @@ void init_DEG_1_PathBuilderSafeStraightLine()
 namespace ns_init_PathBuilderSafeStraightLine_autoRegisterPathBuilderSafeStraightLinePath {
 extern char PathBuilderSafeStraightLine_autoRegisterPathBuilderSafeStraightLinePath;
 int PathingRequestSafeStraightLine_GetClassType();
-void AutoRegisterPathBuilderFactory_ctor_PathBuilderSafeStraightLine(void* apThis, int aiValue);
+void AutoRegisterPathBuilderFactory_ctor_PathingRequestSafeStraightLine(void* apThis, int aiValue);
 void atexit_PathBuilderSafeStraightLine_autoRegisterPathBuilderSafeStraightLinePath();
 int atexit_atonexit(void (*apFunc)());
 
 void init_PathBuilderSafeStraightLine_autoRegisterPathBuilderSafeStraightLinePath()
 {
-	AutoRegisterPathBuilderFactory_ctor_PathBuilderSafeStraightLine(&PathBuilderSafeStraightLine_autoRegisterPathBuilderSafeStraightLinePath, PathingRequestSafeStraightLine_GetClassType());
+	AutoRegisterPathBuilderFactory_ctor_PathingRequestSafeStraightLine(&PathBuilderSafeStraightLine_autoRegisterPathBuilderSafeStraightLinePath, PathingRequestSafeStraightLine_GetClassType());
 	atexit_atonexit(atexit_PathBuilderSafeStraightLine_autoRegisterPathBuilderSafeStraightLinePath);
 }
 }   // namespace ns_init_PathBuilderSafeStraightLine_autoRegisterPathBuilderSafeStraightLinePath

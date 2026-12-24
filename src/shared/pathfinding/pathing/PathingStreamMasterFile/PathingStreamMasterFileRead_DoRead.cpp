@@ -28,12 +28,12 @@ private:
 
 extern "C" {
     __declspec(dllimport) errno_t memcpy_s(void*, rsize_t, const void*, rsize_t);
-    void BSFixedString_operator_assign_BSFixedString_2(BSFixedString*, const BSFixedString&);
-    void BSFixedString_operator_assign_BSFixedString(BSFixedString*, const BSFixedString&);
+    void BSFixedString_operator_assign_2(BSFixedString*, const BSFixedString&);
+    void BSFixedString_operator_assign(BSFixedString*, const BSFixedString&);
     void atexit_atonexit(void*);
     extern BSFixedString BSFixedString_QEmptyString_empty;
     extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-    extern const char string_2[];
+    extern const char str_empty[];
     extern uint8_t atexit_BSFixedString_QEmptyString_empty;
 }
 
@@ -53,16 +53,16 @@ bool PathingStreamMasterFileRead::DoRead(BSFixedString& arRetText)
         uint32_t length = count < 259 ? count : 259;
         buffer[length] = 0;
         this->current += count;
-        BSFixedString_operator_assign_BSFixedString_2(&arRetText, BSFixedString(buffer));
+        BSFixedString_operator_assign_2(&arRetText, BSFixedString(buffer));
         return true;
     }
 
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign_BSFixedString(&arRetText, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&arRetText, BSFixedString_QEmptyString_empty);
     return true;
 }

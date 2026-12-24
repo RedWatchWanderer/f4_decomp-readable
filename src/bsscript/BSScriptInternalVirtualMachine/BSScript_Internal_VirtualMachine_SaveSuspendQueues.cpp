@@ -153,7 +153,7 @@ namespace BSScript
 }
 
 // BSTCommonStaticMessageQueue<SuspendedStack,128>::ForEach<`anonymous namespace'::WriteSuspendedStackFunctor>
-__declspec(noalias) void BSTCommonStaticMessageQueue_ForEach_BSScript_Internal_WriteSuspendedStackFunctor(const BSScript::Internal::SuspendedStackQueue* apQueue, BSScript::Internal::WriteSuspendedStackFunctor& arFunctor);
+__declspec(noalias) void BSTCommonStaticMessageQueue_ForEach_WriteSuspendedStackFunctor(const BSScript::Internal::SuspendedStackQueue* apQueue, BSScript::Internal::WriteSuspendedStackFunctor& arFunctor);
 
 __forceinline const BSScript::Internal::SuspendedStack* ArrayBegin(const BSScript::Internal::SuspendedStackArray& arArray)
 {
@@ -188,11 +188,11 @@ bool BSScript::Internal::VirtualMachine::SaveSuspendQueues(BSStorage& akStorage)
         kwriteFunctor.bSuccess = false;
     if (bOk)
     {
-        BSTCommonStaticMessageQueue_ForEach_BSScript_Internal_WriteSuspendedStackFunctor(pStacksToSuspend, kwriteFunctor);
+        BSTCommonStaticMessageQueue_ForEach_WriteSuspendedStackFunctor(pStacksToSuspend, kwriteFunctor);
         WriteOverflow(*pStacksToSuspendOverflow, kwriteFunctor);
         if (kwriteFunctor.bSuccess && akStorage.Write(pStacksToResume->GetCount() + pStacksToResumeOverflow->size) == BSStorageDefs::kSuccess)
         {
-            BSTCommonStaticMessageQueue_ForEach_BSScript_Internal_WriteSuspendedStackFunctor(pStacksToResume, kwriteFunctor);
+            BSTCommonStaticMessageQueue_ForEach_WriteSuspendedStackFunctor(pStacksToResume, kwriteFunctor);
             WriteOverflow(*pStacksToResumeOverflow, kwriteFunctor);
             bResult = kwriteFunctor.bSuccess;
         }

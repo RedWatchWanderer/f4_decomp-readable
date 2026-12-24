@@ -402,16 +402,16 @@ public:
 extern PlayerCharacter* pPlayer_2;
 extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer_2;
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
-extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_7;
-extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_73;
-extern PlayerControls* BSTSingletonSDMBase_pinstanceS_85;
+extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
+extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
+extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern float appTimer_fRealTimeDelta; // delta time
 
-extern bool bPlayerInputThisFrame_2;  // bPlayerInputThisFrame
-extern float fPlayerControlsTimer_2; // fPlayerControlsTimer
-extern float fBlendOutRotationCurrentTime_2; // fBlendOutRotationCurrentTime
-extern float fSkipShortLineCameraTime_2; // fSkipShortLineCameraTime
-extern DialogueResponse* pcurrentResponse_DialogueCameraState; // pcurrentResponse
+extern bool bPlayerInputThisFrame;  // bPlayerInputThisFrame
+extern float fPlayerControlsTimer; // fPlayerControlsTimer
+extern float fBlendOutRotationCurrentTime; // fBlendOutRotationCurrentTime
+extern float fSkipShortLineCameraTime; // fSkipShortLineCameraTime
+extern DialogueResponse* pcurrentResponse; // pcurrentResponse
 
 extern float fDialogueCameraNextSceneDelay_uValue_str; // fDialogueCameraNextSceneDelay
 extern float fDialogueCameraCutVoiceLength_uValue_str; // fDialogueCameraCutVoiceLength
@@ -449,9 +449,9 @@ void DialogueCameraState::Update(BSTSmartPointer<TESCameraState, BSTSmartPointer
         return;
 
     float fDelta = appTimer_fRealTimeDelta;
-    if (!bPlayerInputThisFrame_2 && fPlayerControlsTimer_2 > 0.0f)
-        fPlayerControlsTimer_2 = 0.0f;
-    bPlayerInputThisFrame_2 = false;
+    if (!bPlayerInputThisFrame && fPlayerControlsTimer > 0.0f)
+        fPlayerControlsTimer = 0.0f;
+    bPlayerInputThisFrame = false;
     fPlaybackTimer += fDelta;
 
     PlayerCharacter* pPlayer = pPlayer_2;
@@ -473,7 +473,7 @@ void DialogueCameraState::Update(BSTSmartPointer<TESCameraState, BSTSmartPointer
     }
     else
     {
-        MenuTopicManager* pTopicMgr = BSTSingletonSDMBase_pinstanceS_7;
+        MenuTopicManager* pTopicMgr = BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
         unsigned int uiMenuSpeaker = 0;
         if (pTopicMgr->bMenuOpen &&
             (uiMenuSpeaker = pTopicMgr->hSpeaker.iBits) != 0 &&
@@ -483,16 +483,16 @@ void DialogueCameraState::Update(BSTSmartPointer<TESCameraState, BSTSmartPointer
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spNewSpeaker(
                 pScene->GetLastSpeaker());
             if (spNewSpeaker)
-                BSTSingletonSDMBase_pinstanceS_7->SetSpeaker(spNewSpeaker);
+                BSTSingletonSDMBase_pinstanceS_MenuTopicManager->SetSpeaker(spNewSpeaker);
         }
         else
         {
-            if (fSkipShortLineCameraTime_2 > 0.0f)
+            if (fSkipShortLineCameraTime > 0.0f)
             {
-                if (fSkipShortLineCameraTime_2 - fDelta > 0.0f)
-                    fSkipShortLineCameraTime_2 -= fDelta;
+                if (fSkipShortLineCameraTime - fDelta > 0.0f)
+                    fSkipShortLineCameraTime -= fDelta;
                 else
-                    fSkipShortLineCameraTime_2 = 0.0f;
+                    fSkipShortLineCameraTime = 0.0f;
             }
 
             unsigned int uiSceneID = pScene->iFormID;
@@ -572,29 +572,29 @@ void DialogueCameraState::Update(BSTSmartPointer<TESCameraState, BSTSmartPointer
                         if (pGreet)
                         {
                             DialogueResponse* pResp = pGreet->GetCurrentResponse();
-                            if (pcurrentResponse_DialogueCameraState != pResp)
+                            if (pcurrentResponse != pResp)
                             {
                                 if (bPlayingEventCam)
                                 {
                                     bChangedSpeakerAndListener = false;
                                 }
-                                else if (pcurrentResponse_DialogueCameraState)
+                                else if (pcurrentResponse)
                                 {
-                                    if (fSkipShortLineCameraTime_2 == 0.0f)
+                                    if (fSkipShortLineCameraTime == 0.0f)
                                     {
                                         bNeedNewCamera = true;
                                     }
                                     else if (bDialogueCameraSkipShortLineResetTimer_uValue_str)
                                     {
-                                        fSkipShortLineCameraTime_2 = fDialogueCameraSkipShortLineCameraTimer_uValue_str;
+                                        fSkipShortLineCameraTime = fDialogueCameraSkipShortLineCameraTimer_uValue_str;
                                     }
                                 }
-                                pcurrentResponse_DialogueCameraState = pResp;
+                                pcurrentResponse = pResp;
                             }
                         }
                         else
                         {
-                            pcurrentResponse_DialogueCameraState = 0;
+                            pcurrentResponse = 0;
                         }
                     }
                 }
@@ -667,11 +667,11 @@ void DialogueCameraState::Update(BSTSmartPointer<TESCameraState, BSTSmartPointer
             !Actor_IsInSittingSleepingState(pPlayer_2, true))
         {
             unsigned int hSpeaker;
-            BGSSynchronizedAnimationManager* pSyncMgr1 = BSTSingletonSDMBase_pinstanceS_73;
+            BGSSynchronizedAnimationManager* pSyncMgr1 = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
             if (!BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(pSyncMgr1, TESObjectREFR_GetHandle(spDialogueSpeaker, &hSpeaker)))
             {
                 unsigned int hTarget;
-                BGSSynchronizedAnimationManager* pSyncMgr2 = BSTSingletonSDMBase_pinstanceS_73;
+                BGSSynchronizedAnimationManager* pSyncMgr2 = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
                 if (!BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(pSyncMgr2, TESObjectREFR_GetHandle(spDialogueTarget, &hTarget)))
                 {
                     bool bPlayerIsSpeaker = true;
@@ -829,7 +829,7 @@ void DialogueCameraState::Update(BSTSmartPointer<TESCameraState, BSTSmartPointer
         if (!pCamera->IsInitialized())
         {
             FreeRotation = NiPoint2_ZERO;
-            fSkipShortLineCameraTime_2 = fDialogueCameraSkipShortLineCameraTimer_uValue_str;
+            fSkipShortLineCameraTime = fDialogueCameraSkipShortLineCameraTimer_uValue_str;
             if (eDialogueCameraAction == pCamera->Data.eCameraAction ||
                 pCamera->Data.eCameraAction == BGSCameraShot::CA_ZOOM ||
                 (spDialogueEventCamRef && spDialogueEventCamTargetRef))
@@ -879,10 +879,10 @@ void DialogueCameraState::Update(BSTSmartPointer<TESCameraState, BSTSmartPointer
 
         if (bPlayerControlsReenabled)
         {
-            if (!BSTSingletonSDMBase_pinstanceS_85->bTogglePOV && !bAnimatorMode)
+            if (!BSTSingletonSDMBase_pinstanceS_PlayerControls->bTogglePOV && !bAnimatorMode)
             {
                 static_cast<PlayerCamera&>(rCamera).UpdateTargetLooking();
-                HandleLookInput(BSTSingletonSDMBase_pinstanceS_85->LookInputVec);
+                HandleLookInput(BSTSingletonSDMBase_pinstanceS_PlayerControls->LookInputVec);
             }
 
             if (pScene)
@@ -928,14 +928,14 @@ void DialogueCameraState::Update(BSTSmartPointer<TESCameraState, BSTSmartPointer
     else
         UpdateCamera();
 
-    if (fBlendOutRotationCurrentTime_2 != 0.0f)
+    if (fBlendOutRotationCurrentTime != 0.0f)
     {
-        fBlendOutRotationCurrentTime_2 -= fDelta;
-        if (fBlendOutRotationCurrentTime_2 > fDialogueCameraPlayerRotBlendOutTime_uValue_str)
-            fBlendOutRotationCurrentTime_2 = fDialogueCameraPlayerRotBlendOutTime_uValue_str;
-        else if (fBlendOutRotationCurrentTime_2 < 0.0f)
-            fBlendOutRotationCurrentTime_2 = 0.0f;
-        float fBlend = 1.0f - (fBlendOutRotationCurrentTime_2 / fDialogueCameraPlayerRotBlendOutTime_uValue_str);
+        fBlendOutRotationCurrentTime -= fDelta;
+        if (fBlendOutRotationCurrentTime > fDialogueCameraPlayerRotBlendOutTime_uValue_str)
+            fBlendOutRotationCurrentTime = fDialogueCameraPlayerRotBlendOutTime_uValue_str;
+        else if (fBlendOutRotationCurrentTime < 0.0f)
+            fBlendOutRotationCurrentTime = 0.0f;
+        float fBlend = 1.0f - (fBlendOutRotationCurrentTime / fDialogueCameraPlayerRotBlendOutTime_uValue_str);
         FreeRotation.x = LerpFloat(FreeRotation.x, 0.0f, fBlend);
         FreeRotation.y = LerpFloat(FreeRotation.y, 0.0f, fBlend);
     }

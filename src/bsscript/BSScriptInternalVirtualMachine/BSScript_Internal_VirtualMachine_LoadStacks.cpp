@@ -33,7 +33,7 @@ enum MEM_CONTEXT
 };
 
 // Current thread-local memory context.
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 // class AutoMemContext, member, the constructor, Enter and Leave
 class AutoMemContext
@@ -48,11 +48,11 @@ public:
 
     void Enter(MEM_CONTEXT aeMemContext, bool abOverridable, const char* apFile, int aiLine)
     {
-        iOldMemContext = etMemContextS_2;
-        etMemContextS_2 = aeMemContext;
+        iOldMemContext = etMemContextS;
+        etMemContextS = aeMemContext;
     }
 
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
     MEM_CONTEXT iOldMemContext;
 };

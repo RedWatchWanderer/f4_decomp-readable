@@ -98,9 +98,9 @@ public:
     Info info;
 };
 typedef Callback<SessionAuthResult, HttpResponseInfo> AuthCallback;
-struct BoundCallback_bnet_MakeCallback_13 : AuthCallback {
+struct BoundCallback_bnet_MakeCallback_GameAccountExternalLinkFlow : AuthCallback {
     typedef void (GameAccountExternalLinkFlow::*Method)();
-    BoundCallback_bnet_MakeCallback_13(GameAccountExternalLinkFlow*, Method);
+    BoundCallback_bnet_MakeCallback_GameAccountExternalLinkFlow(GameAccountExternalLinkFlow*, Method);
     GameAccountExternalLinkFlow* flow;
     Method method;
 };
@@ -145,7 +145,7 @@ extern OwnedJob bnet_TransportFactory_Create(OwnedRequest&&, JobOptions);
 extern void bnet_detail_Composite_Push(IJobCollection*, const JobHandle_bnet_impl_UniquePtrFactory_StaticCast_bnet_Job_bnet_HttpTransport&);
 
 typedef bnet_GameAccountExternalLinkRequest_ctor_ SessionExternalAuthRequest;
-typedef BoundCallback_bnet_MakeCallback_13 BoundCallback;
+typedef BoundCallback_bnet_MakeCallback_GameAccountExternalLinkFlow BoundCallback;
 typedef JobHandle_bnet_impl_UniquePtrFactory_StaticCast_bnet_Job_bnet_HttpTransport JobHandle;
 
 static inline SessionExternalAuthRequest* makeRequest(

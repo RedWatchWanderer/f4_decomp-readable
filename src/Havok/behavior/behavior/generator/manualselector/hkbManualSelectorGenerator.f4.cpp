@@ -6,7 +6,7 @@
 
 // @f4 0x141eecc60
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbManualSelectorGenerator_ctor_void {
+namespace ns_hkbManualSelectorGenerator_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -354,12 +354,12 @@ hkbManualSelectorGenerator::hkbManualSelectorGenerator() :
     m_generatorIndexAtActivate(0)
 {
 }
-}   // namespace ns_hkbManualSelectorGenerator_ctor_void
+}   // namespace ns_hkbManualSelectorGenerator_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x141eecd00
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbManualSelectorGenerator_ctor_hkbManualSelectorGenerator {
+namespace ns_hkbManualSelectorGenerator_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -624,7 +624,7 @@ hkbManualSelectorGenerator::hkbManualSelectorGenerator(const hkbManualSelectorGe
     if (m_generatorChangedTransitionEffect)
         m_generatorChangedTransitionEffect->addReference();
 }
-}   // namespace ns_hkbManualSelectorGenerator_ctor_hkbManualSelectorGenerator
+}   // namespace ns_hkbManualSelectorGenerator_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x141eecef0

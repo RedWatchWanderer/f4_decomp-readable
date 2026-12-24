@@ -1,880 +1,187 @@
 // Functions of shared/pathfinding/obstacle/NavMeshObstacleManager in the original source (src: PDB 1.10.155).
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "NiPoint3.h"
-#include "TESForm.h"
-#include <new>
-#include "BSTArray_inst.h"
-#include "BSSpinLock.h"
-#include "BSTSingletonSDM.h"
+#include "NiRefObject.h"
+#include <string.h>
 #include <intrin.h>
+#include <new>
+#include <xmmintrin.h>
 
-// @f4 0x140757450
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_NavMeshObstacleManager_OnDoorOpen {
-#define BSTARRAY_SPECIAL_MEMBERS
+// @f4 0x14075a7f0
+namespace ns_NavMeshObstacleManager_UpdateObstacle {
+extern const void *BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[], *BSTArrayBase_IAllocatorFunctor_vftable[];
 
-extern __declspec(thread) unsigned int etMemContextS_2;
-
-class AutoMemContext {
-public:
-    AutoMemContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
-
-    uint32_t previous;
-};
-
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
-class BSAutoWriteLock {
-public:
-    BSAutoWriteLock(BSReadWriteLock& target) : lock(&target) { lock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (lock)
-            lock->UnlockWrite();
+template <class T> struct EntryArray : BSTArrayHeapAllocator, BSTArrayBase {
+  void clearAndFree() {
+    if (data) {
+      Deallocate();
+      size = 0;
     }
-
-    BSReadWriteLock* lock;
-};
-
-namespace BSCRC32 {
-void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
-}
-
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t Add(const T& item)
-    {
-        uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, sizeof(T));
-        if (index != 0xffffffff)
-            new (static_cast<T*>(this->data) + index) T(item);
-        return index;
-    }
-
-    void RemoveFast(uint32_t index, uint32_t count)
-    {
-        uint32_t tail = size - index - count;
-        uint32_t moved = tail < count ? tail : count;
-        MoveItems(this->data, index, size - moved, moved, sizeof(T));
-        size -= count;
-    }
-
-    T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
-};
-
-template <class T, class Allocator, class U>
-uint32_t Find(BSTArray<T, Allocator>& array, const U& item)
-{
-    uint32_t found = 0xffffffff;
-    uint32_t count = array.size;
-    for (uint32_t i = 0; i < count && found == 0xffffffff; ++i) {
-        if (array[i] == item)
-            found = i;
-    }
-    return found;
-}
-
-// @f4-second-body 0x14021ed80
-template <class T, class Allocator>
-uint32_t AddUnique(BSTArray<T, Allocator>& array, const T& item)
-{
-    uint32_t index = Find(array, item);
-    if (index == 0xffffffff)
-        index = array.Add(item);
+  }
+  T *entries() const { return static_cast<T *>(data); }
+  const T &operator[](unsigned i) const { return entries()[i]; }
+  unsigned find(const T &object) const {
+    unsigned index = ~0u;
+    for (unsigned i = 0; i < size && index == ~0u; ++i)
+      if ((*this)[i] == object)
+        index = i;
     return index;
-}
-
-// @f4-second-body 0x140760bc0
-template <class T, class Allocator, class U>
-bool RemoveFirstEqualFast(BSTArray<T, Allocator>& array, const U& item)
-{
-    uint32_t index = Find(array, item);
-    if (index != 0xffffffff)
-        array.RemoveFast(index, 1);
-    return index != 0xffffffff;
-}
-
-struct BSTScatterTableDefaultKVStorage {
-};
-
-template <class K, class V, class Storage>
-struct BSTScatterTableEntry {
-    K first;
-    V second;
-    BSTScatterTableEntry* next;
-};
-
-template <class K>
-struct BSTScatterTableDefaultHashPolicy {
-    static unsigned int Hash(const K& key)
-    {
-        unsigned int hash;
-        BSCRC32::GenerateCRC(hash, key, 0);
-        return hash;
-    }
-};
-
-template <class E>
-struct BSTScatterTableHeapAllocator {
-    uint64_t unk00;
-    E* entries;
-};
-
-template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int MinSize>
-struct BSTScatterTableTraits {
-    typedef K Key;
-    typedef V Value;
-    typedef Allocator AllocatorType;
-    typedef HashPolicy Hasher;
-    typedef BSTScatterTableEntry<K, V, Storage> Entry;
-};
-
-template <class Traits>
-class BSTScatterTableKernel {
-public:
-    typedef typename Traits::Key Key;
-    typedef typename Traits::Value Value;
-    typedef typename Traits::Entry Entry;
-
-    Entry* GetEntry(Entry* table, unsigned int hash) const { return table + (hash & (size - 1)); }
-
-    Entry* GetAt(Entry* table, unsigned int hash, const Key& key) const
-    {
-        Entry* found = 0;
-        if (table) {
-            Entry* entry = GetEntry(table, hash);
-            if (entry && entry->next) {
-                do {
-                    if (entry->first == key) {
-                        found = entry;
-                        break;
-                    }
-                    entry = entry->next;
-                } while (entry && entry != sentinel);
-            }
-        }
-        return found;
-    }
-
-    uint32_t unk00;
-    uint32_t size;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    Entry* sentinel;
-};
-
-template <class Traits>
-class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::AllocatorType {
-public:
-    typedef BSTScatterTableKernel<Traits> Kernel;
-
-    bool HasKey(const typename Kernel::Key& key) const
-    {
-        unsigned int hash = Traits::Hasher::Hash(key);
-        return Kernel::GetAt(this->entries, hash, key) != 0;
-    }
-};
-
-template <class K, class V, template <class, class> class Table>
-class BSTHashMap {
-public:
-    bool HasKey(const K& key) const { return table.HasKey(key); }
-
-    uint64_t unk00;
-    BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<K>,
-        BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
-};
-
-class TESBoundObject : public TESForm {
-};
-
-class TESObjectDOOR : public TESBoundObject {
-public:
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint8_t cFlags;
-};
-
-__declspec(align(16)) class NiPoint3A : public NiPoint3 {
-};
-
-class OBJ_REFR {
-public:
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    TESBoundObject* pObjectReference;
-};
-
-class TESObjectREFR : public TESForm {
-public:
-    unsigned int GetFormID() const { return iFormID; }
-    TESBoundObject* GetObjectReference() const { return data.pObjectReference; }
-
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    class TESObjectCELL* pParentCell;
-    OBJ_REFR data;
-};
-
-class BSNavmeshReferenceObstacleArray;
-
-class NavMeshObstacleManager {
-public:
-    void OnDoorOpen(TESObjectREFR* apDoorRef);
-    void OnDoorClose(TESObjectREFR* apDoorRef);
-    void AddObstacleForReference(TESObjectREFR* apReference);
-    void RemoveObstacleForReference(TESObjectREFR* apReference);
-
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    BSTArray<TESObjectREFR*, BSTArrayHeapAllocator> QueuedClosedDoorA;
-    BSTArray<unsigned int, BSTArrayHeapAllocator> QueuedOpenDoorA;
-    BSTArray<unsigned int, BSTArrayHeapAllocator> QueuedRemovedDoorA;
-    BSTHashMap<unsigned int, NiPointer<BSNavmeshReferenceObstacleArray>, BSTDefaultScatterTable> OpenDoorMap;
-    BSTHashMap<unsigned int, NiPointer<BSNavmeshReferenceObstacleArray>, BSTDefaultScatterTable> ClosedDoorMap;
-};
-
-extern BSReadWriteLock UpdateLock_2;
-
-// src: PC_PDB_2019 0x140757450
-void NavMeshObstacleManager::OnDoorOpen(TESObjectREFR* apDoorRef)
-{
-    AutoMemContext context(0x4b);
-    BSAutoWriteLock lock(UpdateLock_2);
-
-    unsigned int id = apDoorRef->GetFormID();
-    TESBoundObject* object = apDoorRef->GetObjectReference();
-    if (object->cFormType == 0x20) {
-        if (!(static_cast<TESObjectDOOR*>(object)->cFlags & 0x10))
-            AddObstacleForReference(apDoorRef);
-        if (!ClosedDoorMap.HasKey(id))
-            RemoveFirstEqualFast(QueuedClosedDoorA, apDoorRef);
-        if (!OpenDoorMap.HasKey(id))
-            AddUnique(QueuedOpenDoorA, id);
-    }
-}
-}   // namespace ns_NavMeshObstacleManager_OnDoorOpen
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
-
-// @f4 0x1407575b0
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_NavMeshObstacleManager_OnDoorClose {
-#define BSTARRAY_SPECIAL_MEMBERS
-
-extern __declspec(thread) unsigned int etMemContextS_2;
-
-class AutoMemContext {
-public:
-    AutoMemContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
-
-    uint32_t previous;
-};
-
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
-class BSAutoWriteLock {
-public:
-    BSAutoWriteLock(BSReadWriteLock& target) : lock(&target) { lock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (lock)
-            lock->UnlockWrite();
-    }
-
-    BSReadWriteLock* lock;
-};
-
-namespace BSCRC32 {
-void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
-}
-
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t Add(const T& item)
-    {
-        uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, sizeof(T));
-        if (index != 0xffffffff)
-            new (static_cast<T*>(this->data) + index) T(item);
-        return index;
-    }
-
-    void RemoveFast(uint32_t index, uint32_t count)
-    {
-        uint32_t tail = size - index - count;
-        uint32_t moved = tail < count ? tail : count;
-        MoveItems(this->data, index, size - moved, moved, sizeof(T));
-        size -= count;
-    }
-
-    T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
-};
-
-template <class T, class Allocator, class U>
-uint32_t Find(BSTArray<T, Allocator>& array, const U& item)
-{
-    uint32_t found = 0xffffffff;
-    uint32_t count = array.size;
-    for (uint32_t i = 0; i < count && found == 0xffffffff; ++i) {
-        if (array[i] == item)
-            found = i;
-    }
-    return found;
-}
-
-// @f4-second-body 0x14021ef30
-template <class T, class Allocator>
-uint32_t AddUnique(BSTArray<T, Allocator>& array, const T& item)
-{
-    uint32_t index = Find(array, item);
-    if (index == 0xffffffff)
-        index = array.Add(item);
-    return index;
-}
-
-// @f4-second-body 0x140760a80
-template <class T, class Allocator, class U>
-bool RemoveFirstEqualFast(BSTArray<T, Allocator>& array, const U& item)
-{
-    uint32_t index = Find(array, item);
-    if (index != 0xffffffff)
-        array.RemoveFast(index, 1);
-    return index != 0xffffffff;
-}
-
-struct BSTScatterTableDefaultKVStorage {
-};
-
-template <class K, class V, class Storage>
-struct BSTScatterTableEntry {
-    K first;
-    V second;
-    BSTScatterTableEntry* next;
-};
-
-template <class K>
-struct BSTScatterTableDefaultHashPolicy {
-    static unsigned int Hash(const K& key)
-    {
-        unsigned int hash;
-        BSCRC32::GenerateCRC(hash, key, 0);
-        return hash;
-    }
-};
-
-template <class E>
-struct BSTScatterTableHeapAllocator {
-    uint64_t unk00;
-    E* entries;
-};
-
-template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int MinSize>
-struct BSTScatterTableTraits {
-    typedef K Key;
-    typedef V Value;
-    typedef Allocator AllocatorType;
-    typedef HashPolicy Hasher;
-    typedef BSTScatterTableEntry<K, V, Storage> Entry;
-};
-
-template <class Traits>
-class BSTScatterTableKernel {
-public:
-    typedef typename Traits::Key Key;
-    typedef typename Traits::Value Value;
-    typedef typename Traits::Entry Entry;
-
-    Entry* GetEntry(Entry* table, unsigned int hash) const { return table + (hash & (size - 1)); }
-
-    Entry* GetAt(Entry* table, unsigned int hash, const Key& key) const
-    {
-        Entry* found = 0;
-        if (table) {
-            Entry* entry = GetEntry(table, hash);
-            if (entry && entry->next) {
-                do {
-                    if (entry->first == key) {
-                        found = entry;
-                        break;
-                    }
-                    entry = entry->next;
-                } while (entry && entry != sentinel);
-            }
-        }
-        return found;
-    }
-
-    uint32_t unk00;
-    uint32_t size;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    Entry* sentinel;
-};
-
-template <class Traits>
-class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::AllocatorType {
-public:
-    typedef BSTScatterTableKernel<Traits> Kernel;
-
-    bool HasKey(const typename Kernel::Key& key) const
-    {
-        unsigned int hash = Traits::Hasher::Hash(key);
-        return Kernel::GetAt(this->entries, hash, key) != 0;
-    }
-};
-
-template <class K, class V, template <class, class> class Table>
-class BSTHashMap {
-public:
-    bool HasKey(const K& key) const { return table.HasKey(key); }
-
-    uint64_t unk00;
-    BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<K>,
-        BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
-};
-
-class TESBoundObject : public TESForm {
-};
-
-class TESObjectDOOR : public TESBoundObject {
-public:
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint8_t cFlags;
-};
-
-__declspec(align(16)) class NiPoint3A : public NiPoint3 {
-};
-
-class OBJ_REFR {
-public:
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    TESBoundObject* pObjectReference;
-};
-
-class TESObjectREFR : public TESForm {
-public:
-    unsigned int GetFormID() const { return iFormID; }
-    TESBoundObject* GetObjectReference() const { return data.pObjectReference; }
-
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    class TESObjectCELL* pParentCell;
-    OBJ_REFR data;
-};
-
-class BSNavmeshReferenceObstacleArray;
-
-class NavMeshObstacleManager {
-public:
-    void OnDoorOpen(TESObjectREFR* apDoorRef);
-    void OnDoorClose(TESObjectREFR* apDoorRef);
-    void AddObstacleForReference(TESObjectREFR* apReference);
-    void RemoveObstacleForReference(TESObjectREFR* apReference);
-
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    BSTArray<TESObjectREFR*, BSTArrayHeapAllocator> QueuedClosedDoorA;
-    BSTArray<unsigned int, BSTArrayHeapAllocator> QueuedOpenDoorA;
-    BSTArray<unsigned int, BSTArrayHeapAllocator> QueuedRemovedDoorA;
-    BSTHashMap<unsigned int, NiPointer<BSNavmeshReferenceObstacleArray>, BSTDefaultScatterTable> OpenDoorMap;
-    BSTHashMap<unsigned int, NiPointer<BSNavmeshReferenceObstacleArray>, BSTDefaultScatterTable> ClosedDoorMap;
-};
-
-extern BSReadWriteLock UpdateLock_2;
-
-// src: PC_PDB_2019 0x1407575b0
-void NavMeshObstacleManager::OnDoorClose(TESObjectREFR* apDoorRef)
-{
-    AutoMemContext context(0x4b);
-    BSAutoWriteLock lock(UpdateLock_2);
-
-    unsigned int id = apDoorRef->GetFormID();
-    TESBoundObject* object = apDoorRef->GetObjectReference();
-    if (object->cFormType == 0x20) {
-        if (!(static_cast<TESObjectDOOR*>(object)->cFlags & 0x10))
-            RemoveObstacleForReference(apDoorRef);
-        if (!OpenDoorMap.HasKey(id))
-            RemoveFirstEqualFast(QueuedOpenDoorA, id);
-        if (!ClosedDoorMap.HasKey(id))
-            AddUnique(QueuedClosedDoorA, apDoorRef);
-    }
-}
-}   // namespace ns_NavMeshObstacleManager_OnDoorClose
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
-
-// @f4 0x140759c60
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_NavMeshObstacleManager_QueueTasks {
-#define BSTARRAY_SPECIAL_MEMBERS
-
-extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-
-struct SafeSleep {
-  unsigned spins;
-  SafeSleep() : spins(0) {}
-  void Wait() {
-    if (spins < 10000) {
-      ++spins;
-      Sleep(0);
-    } else
-      Sleep(1);
+  }
+  void addUnique(const T &item) {
+    if (find(item) != ~0u)
+      return;
+    struct Functor {
+      const void **vtable;
+      BSTArrayHeapAllocator *allocator;
+    } functor = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, this};
+    unsigned index = AddUninitialized(
+        reinterpret_cast<IAllocatorFunctor &>(functor), capacity, sizeof(T));
+    functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+    if (index != ~0u)
+      new (entries() + index) T(item);
   }
 };
-class BSTaskJobber {
+class BSNavmeshInfo;
+class BSNavmeshObstacleData {
 public:
-  void Flush();
-
-  char data[0x58];
+  char geometryAndTransforms[224];
+  __m128 aabbMin, aabbMax;
+  __m128 Rotation;
+  unsigned __int64 iLastUpdateTime;
+  unsigned SourceFormID;
+  float SourceScale;
+  bool bActive, bExterior, bExternallyControlled;
+  EntryArray<BSNavmeshInfo *> Navmeshes;
 };
-
+template <class T> class NiPointer {
+public:
+  T *ptr;
+  T *operator->() const { return ptr; }
+};
+template <class T> class BSTSmartPointer {
+public:
+  T *ptr;
+  explicit BSTSmartPointer(T *p) : ptr(p) {
+    if (p)
+      _InterlockedIncrement(&p->references);
+  }
+  ~BSTSmartPointer() {
+    if (ptr)
+      ptr->release();
+  }
+  T *operator->() const { return ptr; }
+};
+class NavMeshObstacleManager;
 class ObstacleTaskData;
-// The folded cleanup call receives the key and value addresses of this task map.
-extern void BSTScatterTableKernel_NoOpFunctor_u_int_ObstacleTaskData(const uint32_t &key, ObstacleTaskData *const &value);
 
-class ObstacleTaskData {
-public:
-  virtual ~ObstacleTaskData();
-  virtual void Release();
+extern ObstacleTaskData *NavMeshObstacleManager_GetTaskForNavMesh(NavMeshObstacleManager *,
+                                       BSNavmeshInfo *);
+extern bool ObstacleTaskData_AddOperation(ObstacleTaskData *,
+                          const NiPointer<BSNavmeshObstacleData> &, int);
+class NavMeshObstacleManager {
+  void UpdateObstacle(NiPointer<BSNavmeshObstacleData> &spObstacle);
 };
-
-extern bool bBackgroundNavmeshUpdate_uValue_str;
-
-class ObstacleTaskArray : public BSTArray<ObstacleTaskData *, BSTArrayHeapAllocator> {
-public:
-  __forceinline void Push(ObstacleTaskData *task) {
-    uint32_t allocSize = capacity;
-    uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(this),
-                                      allocSize, sizeof(task));
-    if (index != 0xffffffff)
-      new (&static_cast<ObstacleTaskData **>(data)[index]) ObstacleTaskData *(task);
+class BSNavmesh;
+extern BSNavmeshInfo *BSNavmesh_QNavmeshInfo(const BSNavmesh *);
+struct NavMesh {
+  virtual ~NavMesh();
+  char formState[0x20];
+  void *navmeshMethods;
+  long references;
+  BSNavmeshInfo *info() const {
+    return BSNavmesh_QNavmeshInfo(reinterpret_cast<const BSNavmesh *>(&navmeshMethods));
+  }
+  void release() {
+    if (!_InterlockedDecrement(&references))
+      delete this;
   }
 };
-
-struct TaskEntry {
-  uint32_t key;
-  ObstacleTaskData *value;
-  TaskEntry *next;
-};
-
-struct TaskIterator {
-  TaskEntry *cur;
-  TaskEntry *limit;
-};
-static __forceinline void Advance(TaskEntry **cursor, TaskEntry *limit) {
-  TaskEntry *&cur = *cursor;
-  do {
-    ++cur;
-  } while (cur < limit && !cur->next);
-}
-class TaskTable {
-public:
-  __forceinline TaskIterator Begin() const {
-    TaskIterator iter = {0, 0};
-    if (entries) {
-      iter.limit = entries + capacity;
-      iter.cur = entries;
-      bool found = false;
-      while (!found && iter.cur < iter.limit) {
-        if (iter.cur->next)
-          found = true;
-        else
-          ++iter.cur;
+extern void BSTArrayBase_ctor(BSTArrayBase *);
+extern void BSTArrayBase_dtor(BSTArrayBase *);
+extern void BSScrapArrayAllocator_Deallocate(void *);
+struct MeshArray {
+  void *pScrapHeap;
+  NavMesh **data;
+  unsigned capacity;
+  unsigned char allocatorTail[4];
+  BSTArrayBase elements;
+  MeshArray() {
+    pScrapHeap = 0;
+    data = 0;
+    capacity = 0;
+    BSTArrayBase_ctor(&elements);
+  }
+  ~MeshArray() {
+    if (data) {
+      NavMesh **mesh = data;
+      if (elements.size) {
+        size_t left = elements.size;
+        do {
+          NavMesh *p = *mesh;
+          if (p)
+            p->release();
+          ++mesh;
+        } while (--left);
       }
+      BSScrapArrayAllocator_Deallocate(this);
+      elements.size = 0;
     }
-    return iter;
+    BSTArrayBase_dtor(&elements);
   }
-
-  __forceinline TaskIterator End() const {
-    TaskEntry *end = entries ? entries + capacity : 0;
-    TaskIterator iter = {end, end};
-    return iter;
+  struct IteratorBase {
+    ~IteratorBase() {}
+  };
+  struct Iterator : IteratorBase {
+    NavMesh **p;
+    Iterator(NavMesh **p) : p(p) {}
+    NavMesh *const &operator*() const { return *p; }
+    bool operator!=(const Iterator &rhs) const { return p != rhs.p; }
+    void operator++() { ++p; }
+  };
+  Iterator begin() {
+    NavMesh **p = data;
+    if (!elements.size)
+      p = 0;
+    return Iterator(p);
   }
-
-  __forceinline void Clear() {
-    if (entries) {
-      TaskEntry *entry = entries;
-      uint32_t remaining = capacity;
-      while (remaining) {
-        --remaining;
-        if (entry->next) {
-          BSTScatterTableKernel_NoOpFunctor_u_int_ObstacleTaskData(entry->key, entry->value);
-          entry->next = 0;
-        }
-        ++entry;
-      }
-    } else {
-      capacity = 0;
-    }
-    freeList = capacity;
-    freeCount = capacity;
+  Iterator end() {
+    NavMesh **p = 0;
+    if (elements.size)
+      p = data + elements.size;
+    return Iterator(p);
   }
-
-  char tablePolicies[12];
-  uint32_t capacity;
-  uint32_t freeList;
-  uint32_t freeCount;
-  void *sentinel;
-  void *allocator;
-  TaskEntry *entries;
 };
+extern bool GetNavMeshListForObstacle(const NiPointer<BSNavmeshObstacleData> &,
+                          MeshArray &);
+extern bool NavMeshObstacleManager_UpdateObstacleData(BSNavmeshObstacleData *);
+extern float fObstacleManagerMinHeightS_uValue_str, fObstacleManagerMinWidthS_uValue_str;
 
-static __forceinline void Acquire(BSSpinLock &lock) {
-  unsigned thread = GetCurrentThreadId();
-  long *count = reinterpret_cast<long *>(const_cast<uint32_t *>(&lock.lockCount));
-  if (lock.owningThread == thread) {
-    _InterlockedIncrement(count);
-  } else {
-    SafeSleep backoff;
-    while (_InterlockedCompareExchange(count, 1, 0))
-      backoff.Wait();
-    lock.owningThread = thread;
-    _mm_mfence();
+// src: PC_PDB_2019 0x14075a7f0
+void NavMeshObstacleManager::UpdateObstacle(
+    NiPointer<BSNavmeshObstacleData> &spObstacle) {
+  if (spObstacle->bActive) {
+    for (unsigned i = 0; i < spObstacle->Navmeshes.size; ++i)
+      ObstacleTaskData_AddOperation(NavMeshObstacleManager_GetTaskForNavMesh(this, spObstacle->Navmeshes[i]), spObstacle,
+                    33);
+    spObstacle->Navmeshes.clearAndFree();
+  }
+  NavMeshObstacleManager_UpdateObstacleData(spObstacle.ptr);
+  float minHeight = fObstacleManagerMinHeightS_uValue_str, minWidth = fObstacleManagerMinWidthS_uValue_str;
+  __m128 extent = _mm_sub_ps(spObstacle->aabbMax, spObstacle->aabbMin);
+  float height = extent.m128_f32[2];
+  spObstacle->bActive =
+      height >= 2.f * minHeight ||
+      (height >= minHeight &&
+       (extent.m128_f32[0] >= minWidth || extent.m128_f32[1] >= minWidth));
+  if (spObstacle->bActive) {
+    MeshArray navmeshes;
+    GetNavMeshListForObstacle(spObstacle, navmeshes);
+    for (MeshArray::Iterator it = navmeshes.begin(), end = navmeshes.end();
+         it != end; ++it) {
+      BSTSmartPointer<NavMesh> mesh(*it);
+      ObstacleTaskData_AddOperation(NavMeshObstacleManager_GetTaskForNavMesh(this, mesh->info()), spObstacle, 17);
+      spObstacle->Navmeshes.addUnique(mesh->info());
+    }
   }
 }
-
-class NavMeshObstacleManager
-    : public BSTSingletonSDM<NavMeshObstacleManager, BSTSingletonSDMOpStaticBuffer> {
-private:
-  bool PushTask(ObstacleTaskData *apTaskData);
-  void QueueTasks();
-
-  bool bUpdateAllObstacles;
-  char obstacleState[0x1e8 - 2];
-  BSTaskJobber ObstacleTaskletJobber;
-  TaskTable CurrentNavMeshTaskMap;
-  ObstacleTaskArray BackgroundTasks;
-  BSTArray<ObstacleTaskData *, BSTArrayHeapAllocator> ProcessedTasks;
-  BSSpinLock ProcessedTaskLock;
-};
-
-// src: PC_PDB_2019 0x140759c60
-void NavMeshObstacleManager::QueueTasks() {
-  TaskIterator end = CurrentNavMeshTaskMap.End();
-  ObstacleTaskData *task = 0;
-  TaskIterator begin = CurrentNavMeshTaskMap.Begin();
-  TaskIterator iter = {begin.cur, begin.limit};
-  while (iter.cur != end.cur) {
-    if (iter.cur)
-      task = iter.cur->value;
-    if (bBackgroundNavmeshUpdate_uValue_str) {
-      PushTask(task);
-    } else {
-      Acquire(ProcessedTaskLock);
-      BackgroundTasks.Push(task);
-      ProcessedTaskLock.Unlock();
-      task->Release();
-    }
-    Advance(&iter.cur, iter.limit);
-  }
-  ObstacleTaskletJobber.Flush();
-  CurrentNavMeshTaskMap.Clear();
-}
-}   // namespace ns_NavMeshObstacleManager_QueueTasks
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_NavMeshObstacleManager_UpdateObstacle

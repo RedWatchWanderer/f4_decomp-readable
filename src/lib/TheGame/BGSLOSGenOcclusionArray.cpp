@@ -5,24 +5,24 @@
 #include "BSTArray.h"
 
 // @f4 0x142a6b930
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenOcclusionArray {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenOcclusionArray;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenOcclusionArray {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenOcclusionArray;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenOcclusionArray(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenOcclusionArray);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenOcclusionArray(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenOcclusionArray);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenOcclusionArray
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenOcclusionArray
 
 // @f4 0x142a6b940
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenOcclusionArray_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenOcclusionArray_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenOcclusionArray {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenOcclusionArray;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenOcclusionArray_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenOcclusionArray_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenOcclusionArray(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenOcclusionArray);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenOcclusionArray_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenOcclusionArray
 
 // @f4 0x142a6b950
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSLOSGenOcclusionArray {
@@ -69,19 +69,19 @@ void init_bhkConvert_vHk2BSScaleSC_BGSLOSGenOcclusionArray()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSLOSGenOcclusionArray
 
 // @f4 0x142bc2380
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenOcclusionArray {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenOcclusionArray {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenOcclusionArray()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenOcclusionArray()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenOcclusionArray
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenOcclusionArray
 
 // @f4 0x142bc2390
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenOcclusionArray_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenOcclusionArray {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenOcclusionArray_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenOcclusionArray()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLOSGenOcclusionArray_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenOcclusionArray

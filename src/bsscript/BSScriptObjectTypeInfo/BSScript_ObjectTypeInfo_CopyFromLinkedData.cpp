@@ -35,7 +35,7 @@ enum MEM_CONTEXT
     MC_VM_TYPES = 0x15
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext
 {
@@ -50,12 +50,12 @@ public:
     }
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = etMemContextS_2;
-        etMemContextS_2 = memContext;
+        iOldMemContext = etMemContextS;
+        etMemContextS = memContext;
     }
     void Leave()
     {
-        etMemContextS_2 = iOldMemContext;
+        etMemContextS = iOldMemContext;
     }
 
 private:
@@ -328,7 +328,7 @@ inline const BSFixedString& BSShaderDataEmptyPath()
 
 extern "C"
 {
-    void BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(void*, const void*, unsigned int);
+    void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(void*, const void*, unsigned int);
 }
 
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char*, const char*);
@@ -614,7 +614,7 @@ bool BSScript::ObjectTypeInfo::CopyFromLinkedData(
         FormatTextBuffer(serrorText, sizeof(serrorText), "error: Trying to link class %s that's already linked. Ignoring second attempt. Use Clear(true) if you really want to replace the data.", sName.QString());
         {
             Internal::CachedErrorMessageImpl<char*> errorMessage(serrorText);
-            BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(&arErrorLogger, &errorMessage, 2);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&arErrorLogger, &errorMessage, 2);
         }
         isValid = false;
     }
@@ -656,7 +656,7 @@ bool BSScript::ObjectTypeInfo::CopyFromLinkedData(
         FormatTextBuffer(serrorText, sizeof(serrorText), "error: Class %s overflowed the user flag count field while linking. The class is marked as invalid. A programmer must adjust the bit field sizes", sName.QString());
         {
             Internal::CachedErrorMessageImpl<char*> errorMessage(serrorText);
-            BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(&arErrorLogger, &errorMessage, 2);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&arErrorLogger, &errorMessage, 2);
         }
         isValid = false;
     }
@@ -667,7 +667,7 @@ bool BSScript::ObjectTypeInfo::CopyFromLinkedData(
         FormatTextBuffer(serrorText, sizeof(serrorText), "error: Class %s overflowed the variable count field while linking. The class is marked as invalid. A programmer must adjust the bit field sizes", sName.QString());
         {
             Internal::CachedErrorMessageImpl<char*> errorMessage(serrorText);
-            BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(&arErrorLogger, &errorMessage, 2);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&arErrorLogger, &errorMessage, 2);
         }
         isValid = false;
     }
@@ -678,7 +678,7 @@ bool BSScript::ObjectTypeInfo::CopyFromLinkedData(
         FormatTextBuffer(serrorText, sizeof(serrorText), "error: Class %s overflowed the property count field while linking. The class is marked as invalid. A programmer must adjust the bit field sizes", sName.QString());
         {
             Internal::CachedErrorMessageImpl<char*> errorMessage(serrorText);
-            BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(&arErrorLogger, &errorMessage, 2);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&arErrorLogger, &errorMessage, 2);
         }
         isValid = false;
     }
@@ -689,7 +689,7 @@ bool BSScript::ObjectTypeInfo::CopyFromLinkedData(
         FormatTextBuffer(serrorText, sizeof(serrorText), "error: Class %s overflowed the static count field while linking. The class is marked as invalid. A programmer must adjust the bit field sizes", sName.QString());
         {
             Internal::CachedErrorMessageImpl<char*> errorMessage(serrorText);
-            BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(&arErrorLogger, &errorMessage, 2);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&arErrorLogger, &errorMessage, 2);
         }
         isValid = false;
     }
@@ -700,7 +700,7 @@ bool BSScript::ObjectTypeInfo::CopyFromLinkedData(
         FormatTextBuffer(serrorText, sizeof(serrorText), "error: Class %s overflowed the empty state function count field while linking. The class is marked as invalid. A programmer must adjust the bit field sizes", sName.QString());
         {
             Internal::CachedErrorMessageImpl<char*> errorMessage(serrorText);
-            BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(&arErrorLogger, &errorMessage, 2);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&arErrorLogger, &errorMessage, 2);
         }
         isValid = false;
     }
@@ -711,7 +711,7 @@ bool BSScript::ObjectTypeInfo::CopyFromLinkedData(
         FormatTextBuffer(serrorText, sizeof(serrorText), "error: Class %s overflowed the named state count field(s) while linking. The class is marked as invalid. A programmer must adjust the bit field sizes", sName.QString());
         {
             Internal::CachedErrorMessageImpl<char*> errorMessage(serrorText);
-            BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(&arErrorLogger, &errorMessage, 2);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&arErrorLogger, &errorMessage, 2);
         }
         isValid = false;
     }
@@ -722,7 +722,7 @@ bool BSScript::ObjectTypeInfo::CopyFromLinkedData(
         FormatTextBuffer(serrorText, sizeof(serrorText), "error: Class %s overflowed the initial value count field while linking. The class is marked as invalid. A programmer must adjust the bit field sizes", sName.QString());
         {
             Internal::CachedErrorMessageImpl<char*> errorMessage(serrorText);
-            BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(&arErrorLogger, &errorMessage, 2);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&arErrorLogger, &errorMessage, 2);
         }
         isValid = false;
     }
@@ -770,7 +770,7 @@ bool BSScript::ObjectTypeInfo::CopyFromLinkedData(
                              sName.QString(), sstateName.QString());
             {
                 Internal::CachedErrorMessageImpl<char*> errorMessage(serrorText);
-                BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(&arErrorLogger, &errorMessage, 2);
+                BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&arErrorLogger, &errorMessage, 2);
             }
             isValid = false;
         }

@@ -74,10 +74,10 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS_2);
-        etMemContextS_2 = memContext;
+        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS);
+        etMemContextS = memContext;
     }
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
     MEM_CONTEXT iOldMemContext;
 };
@@ -605,9 +605,9 @@ public:
     uint8_t unknown364[0xc];
 };
 
-extern BGSSaveLoadGame* pSaveLoadGame_2;              // pSaveLoadGame
-extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern BGSSaveLoadGame* pSaveLoadGame;              // pSaveLoadGame
+extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern BSFixedString BGSRefAlias_Type;                 // BGSRefAlias::Type
 extern BSFixedString BGSRefAlias_CollType;                 // BGSRefAlias::CollType
 
@@ -694,11 +694,11 @@ void TESQuest::StartUp()
                         }
                         else
                         {
-                            if (!pSaveLoadGame_2->GetSaveGameLoading())
+                            if (!pSaveLoadGame->GetSaveGameLoading())
                             {
                                 if (addedrefs.AddElementUnique(spref->GetFormID()))
                                 {
-                                    BSTSingletonExplicit_pInstanceS->PromoteReference(spref, this);
+                                    BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager->PromoteReference(spref, this);
                                     PromotedRefsArray.Add(href);
                                 }
                             }
@@ -707,7 +707,7 @@ void TESQuest::StartUp()
                                 addedrefs.AddElement(spref->GetFormID());
                             }
 
-                            if (BSTSingletonSDMBase_pinstanceS_17->IsFormIDCreated(spref->GetFormID()))
+                            if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(spref->GetFormID()))
                             {
                                 if (spref->GetLinkedRef(0))
                                 {
@@ -731,7 +731,7 @@ void TESQuest::StartUp()
         }
     }
 
-    if (!pSaveLoadGame_2->GetSaveGameLoading())
+    if (!pSaveLoadGame->GetSaveGameLoading())
         spPromoteTask->QueueMe();
 
     data.usFlags |= 1;

@@ -1,15 +1,613 @@
 // Functions of shared/misc/BGSAnimAudioStateManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "TESForm.h"
-#include <intrin.h>
 #include "BSTArray.h"
-#include "BSSpinLock.h"
 #include "BSScrapArray.h"
+#include "BSFixedString.h"
+#include "BSPointerHandle.h"
+#include "BSHandleRefObject.h"
+#include "BSSpinLock.h"
+#include "MemoryManager.h"
+#include "NiPoint3.h"
+#include "NiPointer.h"
+#include "Setting.h"
+#include <new.h>
 #include <string.h>
+#include <utility>
+#include <intrin.h>
+#include <emmintrin.h>
+#include "TESForm.h"
 #include <new>
 
+// @f4 0x14016c210
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BGSAnimSoundStateManager_ProcessEvent {
+// BGSAnimSoundStateManager::ProcessEvent (src: PC_PDB_2019 0x14016c210)
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+class NiAVObject {
+public:
+    unsigned char unknown000[0xa0];
+    NiPoint3 unknown0a0;
+};
+
+class TESObjectREFR;
+class BGSSoundDescriptorForm;
+class HandleManager;
+
+struct HandleEntry
+{
+    unsigned int flags;
+    unsigned char unknown004[4];
+    BSHandleRefObject* object;
+};
+extern "C" HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+template<class T, class Manager>
+class BSPointerHandleManagerInterface {
+public:
+    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21,5> >& handle, NiPointer<T>& smartPointer);
+};
+
+template<class Manager>
+class BSPointerHandleSmartPointer {
+public:
+    BSPointerHandleSmartPointer(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> >& handle)
+    {
+        ptr = 0;
+        Manager::GetSmartPointer(handle, reinterpret_cast<NiPointer<TESObjectREFR>&>(ptr));
+    }
+    ~BSPointerHandleSmartPointer()
+    {
+        if (ptr)
+            ptr->DecRefCount();
+    }
+
+    TESObjectREFR* ptr;
+};
+
+enum MEM_CONTEXT
+{
+    MC_ANIM_SOUND = 0x2f
+};
+
+class AutoMemContext
+{
+public:
+    AutoMemContext(MEM_CONTEXT memContext, bool overridable, const char* apFile, int aiLine)
+    {
+        Enter(memContext, overridable, apFile, aiLine);
+    }
+    ~AutoMemContext() { Leave(); }
+
+    void Enter(MEM_CONTEXT memContext, bool, const char*, int)
+    {
+        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS);
+        etMemContextS = memContext;
+    }
+    void Leave() { etMemContextS = iOldMemContext; }
+
+private:
+    MEM_CONTEXT iOldMemContext;
+};
+
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > TESObjectREFRHandle;
+
+class RefPrimaryBase {
+public:
+    virtual ~RefPrimaryBase();
+    virtual void unknownVirtual008();
+    virtual void unknownVirtual010();
+    virtual void unknownVirtual018();
+    virtual void unknownVirtual020();
+    virtual void unknownVirtual028();
+    virtual void unknownVirtual030();
+    virtual void unknownVirtual038();
+    virtual void unknownVirtual040();
+    virtual void unknownVirtual048();
+    virtual void unknownVirtual050();
+    virtual void unknownVirtual058();
+    virtual void unknownVirtual060();
+    virtual void unknownVirtual068();
+    virtual void unknownVirtual070();
+    virtual void unknownVirtual078();
+    virtual void unknownVirtual080();
+    virtual void unknownVirtual088();
+    virtual void unknownVirtual090();
+    virtual void unknownVirtual098();
+    virtual void unknownVirtual0a0();
+    virtual void unknownVirtual0a8();
+    virtual void unknownVirtual0b0();
+    virtual void unknownVirtual0b8();
+    virtual void unknownVirtual0c0();
+    virtual void unknownVirtual0c8();
+    virtual void unknownVirtual0d0();
+    virtual void unknownVirtual0d8();
+    virtual void unknownVirtual0e0();
+    virtual void unknownVirtual0e8();
+    virtual void unknownVirtual0f0();
+    virtual void unknownVirtual0f8();
+    virtual void unknownVirtual100();
+    virtual void unknownVirtual108();
+    virtual void unknownVirtual110();
+    virtual void unknownVirtual118();
+    virtual void unknownVirtual120();
+    virtual void unknownVirtual128();
+    virtual void unknownVirtual130();
+    virtual void unknownVirtual138();
+    virtual void unknownVirtual140();
+    virtual void unknownVirtual148();
+    virtual void unknownVirtual150();
+    virtual void unknownVirtual158();
+    virtual void unknownVirtual160();
+    virtual void unknownVirtual168();
+    virtual void unknownVirtual170();
+    virtual void unknownVirtual178();
+    virtual void unknownVirtual180();
+    virtual void unknownVirtual188();
+    virtual void unknownVirtual190();
+    virtual void unknownVirtual198();
+    virtual void unknownVirtual1a0();
+    virtual void unknownVirtual1a8();
+    virtual void unknownVirtual1b0();
+    virtual void unknownVirtual1b8();
+    virtual void unknownVirtual1c0();
+    virtual void unknownVirtual1c8();
+    virtual void unknownVirtual1d0();
+    virtual void unknownVirtual1d8();
+    virtual void unknownVirtual1e0();
+    virtual void unknownVirtual1e8();
+    virtual void unknownVirtual1f0();
+    virtual void unknownVirtual1f8();
+    virtual void unknownVirtual200();
+    virtual void unknownVirtual208();
+    virtual void unknownVirtual210();
+    virtual void unknownVirtual218();
+    virtual void unknownVirtual220();
+    virtual void unknownVirtual228();
+    virtual void unknownVirtual230();
+    virtual void unknownVirtual238();
+    virtual void unknownVirtual240();
+    virtual void unknownVirtual248();
+    virtual void unknownVirtual250();
+    virtual void unknownVirtual258();
+    virtual void unknownVirtual260();
+    virtual void unknownVirtual268();
+    virtual void unknownVirtual270();
+    virtual void unknownVirtual278();
+    virtual void unknownVirtual280();
+    virtual void unknownVirtual288();
+    virtual void unknownVirtual290();
+    virtual void unknownVirtual298();
+    virtual void unknownVirtual2a0();
+    virtual void unknownVirtual2a8();
+    virtual void unknownVirtual2b0();
+    virtual void unknownVirtual2b8();
+    virtual void unknownVirtual2c0();
+    virtual void unknownVirtual2c8();
+    virtual void unknownVirtual2d0();
+    virtual void unknownVirtual2d8();
+    virtual void unknownVirtual2e0();
+    virtual void unknownVirtual2e8();
+    virtual void unknownVirtual2f0();
+    virtual void unknownVirtual2f8();
+    virtual void unknownVirtual300();
+    virtual void unknownVirtual308();
+    virtual void unknownVirtual310();
+    virtual void unknownVirtual318();
+    virtual void unknownVirtual320();
+    virtual void unknownVirtual328();
+    virtual void unknownVirtual330();
+    virtual void unknownVirtual338();
+    virtual void unknownVirtual340();
+    virtual void unknownVirtual348();
+    virtual void unknownVirtual350();
+    virtual void unknownVirtual358();
+    virtual void unknownVirtual360();
+    virtual void unknownVirtual368();
+    virtual void unknownVirtual370();
+    virtual void unknownVirtual378();
+    virtual void unknownVirtual380();
+    virtual void unknownVirtual388();
+    virtual void unknownVirtual390();
+    virtual void unknownVirtual398();
+    virtual void unknownVirtual3a0();
+    virtual void unknownVirtual3a8();
+    virtual void unknownVirtual3b0();
+    virtual void unknownVirtual3b8();
+    virtual void unknownVirtual3c0();
+    virtual void unknownVirtual3c8();
+    virtual void unknownVirtual3d0();
+    virtual void unknownVirtual3d8();
+    virtual void unknownVirtual3e0();
+    virtual void unknownVirtual3e8();
+    virtual void unknownVirtual3f0();
+    virtual void unknownVirtual3f8();
+    virtual void unknownVirtual400();
+    virtual void unknownVirtual408();
+    virtual void unknownVirtual410();
+    virtual void unknownVirtual418();
+    virtual void unknownVirtual420();
+    virtual void unknownVirtual428();
+    virtual void unknownVirtual430();
+    virtual void unknownVirtual438();
+    virtual void unknownVirtual440();
+    virtual void unknownVirtual448();
+    virtual void unknownVirtual450();
+    virtual NiAVObject* Get3D() const;
+    virtual NiAVObject* Get3D(bool formal) const;
+    virtual void unknownVirtual468();
+
+    unsigned char unknown008[0x18];
+};
+
+class TESObjectREFR : public RefPrimaryBase, public BSHandleRefObject {
+public:
+    TESObjectREFRHandle GetHandle();
+    void AddAnimSound(const BSFixedString& soundName, const BSFixedString& nodeName, unsigned int descriptorId);
+    void RemoveAnimSound(const BSFixedString& soundName);
+
+    unsigned char unknown030[0xe0];
+};
+
+class BGSSoundDescriptorForm {
+public:
+    unsigned char unknown000[0x14];
+    unsigned int unknown014;
+};
+
+class BSSoundHandle {
+public:
+    bool Release(bool formal);
+    unsigned char unknown000[12];
+};
+
+struct BSTSmartPointerIntrusiveRefCount {
+    template<class T>
+    static void Release(T* ptr)
+    {
+        if (ptr && _InterlockedDecrement(&ptr->refCount) == 0)
+        {
+            ptr->~T();
+            MemoryManager::Instance().Deallocate(ptr, false);
+        }
+    }
+};
+
+template<class T, class Policy>
+class BSTSmartPointer {
+public:
+    BSTSmartPointer() : ptr(0) {}
+    BSTSmartPointer(const BSTSmartPointer& other) : ptr(other.ptr)
+    {
+        if (ptr)
+            _InterlockedIncrement(&ptr->refCount);
+    }
+    ~BSTSmartPointer() { Policy::Release(ptr); }
+    BSTSmartPointer& operator=(const BSTSmartPointer& other)
+    {
+        T* newPtr = other.ptr;
+        if (ptr != newPtr)
+        {
+            T* oldPtr = ptr;
+            ptr = newPtr;
+            if (newPtr)
+                _InterlockedIncrement(&newPtr->refCount);
+            if (oldPtr)
+                Policy::Release(oldPtr);
+        }
+        return *this;
+    }
+
+    T* ptr;
+};
+
+extern "C" void BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry();
+extern "C" void BSTScatterTableBase_KillTable_AnimSoundEntry(void* scatterTable, void* destroyValue, bool formal);
+extern "C" bool TESObjectREFR_IsCellAttached(TESObjectREFR* owner);
+extern "C" bool BGSSoundDescriptorForm_GetIsLoop(BGSSoundDescriptorForm* descriptor);
+extern "C" bool BSSoundHandle_Stop(void* soundHandle);
+extern "C" bool BSTScatterTableKernel_ConditionalRemoveAt_AnimSoundEntry(void* scatterTable, void* entries, unsigned int hash, const BSFixedString* key, void* outFunctor);
+extern "C" bool BSTScatterTableKernel_ConditionalRemoveAt_RefAnimSounds(void* scatterTable, void* entries, unsigned int hash, const void* key, void* outFunctor);
+
+namespace BSCRC32 {
+    void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
+    void GenerateCRC(unsigned int& crc, unsigned __int64 value, unsigned int seed);
+}
+
+namespace {
+
+class AnimSoundEntry {
+public:
+    long refCount;
+    BSSoundHandle soundHandle;
+    BSFixedString unknown010;
+    unsigned char unknown018[13];
+    bool unknown025;
+    unsigned char unknown026[2];
+};
+
+struct AnimSoundTable {
+    unsigned char unknown000[4];
+    unsigned int capacity;
+    unsigned char unknown008[8];
+    void* sentinel;
+    unsigned char unknown018[8];
+    void* entries;
+
+    ~AnimSoundTable() { BSTScatterTableBase_KillTable_AnimSoundEntry(this, reinterpret_cast<void*>(&BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry), true); }
+    __forceinline bool RemoveAt(const BSFixedString& key, BSTSmartPointer<AnimSoundEntry, BSTSmartPointerIntrusiveRefCount>& value)
+    {
+        unsigned int soundHash;
+        BSCRC32::GenerateCRC(soundHash, reinterpret_cast<unsigned __int64>(key.pData), 0);
+        struct OutFunctor { BSTSmartPointer<AnimSoundEntry, BSTSmartPointerIntrusiveRefCount>* outValue; };
+        OutFunctor outFunctor;
+        outFunctor.outValue = &value;
+        return BSTScatterTableKernel_ConditionalRemoveAt_AnimSoundEntry(this, entries, soundHash, &key, &outFunctor);
+    }
+};
+
+class RefAnimSounds {
+public:
+    void StopAllSounds();
+
+    unsigned char unknown000[8];
+    AnimSoundTable table;
+    long refCount;
+    unsigned char unknown034[4];
+};
+
+struct RefAnimSoundsTableEntry {
+    TESObjectREFRHandle key;
+    unsigned char unknown004[4];
+    BSTSmartPointer<RefAnimSounds, BSTSmartPointerIntrusiveRefCount> value;
+    RefAnimSoundsTableEntry* next;
+};
+
+struct RefAnimSoundsTable {
+    __forceinline bool GetAt(const TESObjectREFRHandle& key, BSTSmartPointer<RefAnimSounds, BSTSmartPointerIntrusiveRefCount>& value)
+    {
+        unsigned int hash;
+        BSCRC32::GenerateCRC(hash, key.iBits, 0);
+        RefAnimSoundsTableEntry* found = 0;
+        if (entries)
+        {
+            RefAnimSoundsTableEntry* entry = &entries[hash & (capacity - 1)];
+            if (entry && entry->next)
+            {
+                do
+                {
+                    if (entry->key.iBits == key.iBits)
+                    {
+                        found = entry;
+                        break;
+                    }
+                    entry = entry->next;
+                } while (entry && entry != sentinel);
+            }
+        }
+        bool result = found != 0;
+        if (result)
+            value = found->value;
+        return result;
+    }
+
+    __forceinline bool RemoveAt(const TESObjectREFRHandle& key, BSTSmartPointer<RefAnimSounds, BSTSmartPointerIntrusiveRefCount>& value)
+    {
+        unsigned int hash;
+        BSCRC32::GenerateCRC(hash, key.iBits, 0);
+        struct OutFunctor { BSTSmartPointer<RefAnimSounds, BSTSmartPointerIntrusiveRefCount>* outValue; };
+        OutFunctor outFunctor;
+        outFunctor.outValue = &value;
+        return BSTScatterTableKernel_ConditionalRemoveAt_RefAnimSounds(this, entries, hash, &key, &outFunctor);
+    }
+
+    unsigned char unknown000[4];
+    unsigned int capacity;
+    unsigned char unknown008[8];
+    RefAnimSoundsTableEntry* sentinel;
+    unsigned char unknown018[8];
+    RefAnimSoundsTableEntry* entries;
+};
+
+BGSSoundDescriptorForm* GetDescriptorForTag(TESObjectREFR& owner, const BSFixedString& tag);
+void PlayAnimSound(TESObjectREFR& owner, const BSFixedString& soundName, const BSFixedString& nodeName, NiAVObject& node, BGSSoundDescriptorForm& descriptor, bool formal);
+
+}
+
+template<class T>
+class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
+public:
+    ~BSScrapArray() { Clear(); }
+    void Clear()
+    {
+        if (data)
+        {
+            unsigned int n = size;
+            T* item = static_cast<T*>(data);
+            for (unsigned int i = 0; i < n; ++i)
+                item[i].~T();
+            Deallocate();
+            size = 0;
+        }
+    }
+    void Add(T&& value)
+    {
+        unsigned int index = AddUninitialized(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(this), capacity, sizeof(T));
+        new (static_cast<T*>(data) + index) T(std::move(value));
+    }
+    T& operator[](unsigned int index) { return static_cast<T*>(data)[index]; }
+};
+
+struct BGSAnimSoundEvent {
+    unsigned char unknown000[8];
+    BSFixedString tag;
+    unsigned char unknown010[8];
+    BSFixedString soundName;
+    TESObjectREFRHandle hOwner;
+    unsigned char unknown024[4];
+};
+
+extern "C" BSFixedString PlayTagC;
+extern "C" BSFixedString PlayAtTagC;
+extern "C" BSFixedString StopTagC;
+extern "C" BSFixedString ReleaseTagC;
+extern "C" BSFixedString ReleaseAllTagC;
+extern "C" BSSpinLock AnimSoundLock;
+extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
+extern "C" RefAnimSoundsTable AnimSoundMap_at_8;
+extern "C" char str_empty_2[];
+
+class BSUtilities {
+public:
+    static NiAVObject* GetObjectByName(NiAVObject* root, const BSFixedString& name, bool formal1, bool formal2);
+};
+
+namespace TESAudio {
+    bool SoundDistanceTest(const BGSSoundDescriptorForm& descriptor, const TESObjectREFR& owner, const NiPoint3* point);
+}
+
+enum BSEventNotifyControl { BSEventNotifyControl_Continue = 0 };
+
+
+template<class T, class Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21,5> >& handle, NiPointer<T>& smartPointer)
+{
+    if (handle.iBits != 0)
+    {
+        unsigned int index = handle.iBits & 0x1fffff;
+        unsigned int age = handle.iBits & 0x3e00000;
+        HandleEntry* entry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+        T* object = entry->object ? static_cast<T*>(entry->object) : static_cast<T*>(0);
+        smartPointer = object;
+        if (((entry->flags & 0x4000000) == 0) || ((entry->flags & 0x3e00000) != age) || ((static_cast<T*>(smartPointer)->GetRefCount() >> 11) != index))
+            smartPointer = static_cast<T*>(0);
+    }
+    else
+    {
+        smartPointer = static_cast<T*>(0);
+    }
+    return static_cast<T*>(smartPointer) != 0;
+}
+
+namespace BGSAnimSoundStateManager {
+
+BSEventNotifyControl ProcessEvent(const BGSAnimSoundEvent& arEvtC)
+{
+    AutoMemContext memContext(MC_ANIM_SOUND, false, __FILE__, __LINE__);
+    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spownerRef(arEvtC.hOwner);
+    if (spownerRef.ptr)
+    {
+        NiAVObject* node = spownerRef.ptr->Get3D();
+        if (node && (arEvtC.tag.pData == PlayTagC.pData || arEvtC.tag.pData == PlayAtTagC.pData))
+        {
+            BSFixedString nodeName;
+            BGSSoundDescriptorForm* descriptor = 0;
+            if (arEvtC.tag.pData == PlayTagC.pData)
+            {
+                descriptor = GetDescriptorForTag(*spownerRef.ptr, arEvtC.soundName);
+            }
+            else
+            {
+                BSScrapArray<BSFixedString> splitResults;
+                splitResults.InitialReserve(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&splitResults), 2, sizeof(BSFixedString));
+                const char* soundText = arEvtC.soundName.QString();
+                unsigned int textLength = static_cast<unsigned int>(strlen(soundText)) + 1;
+                {
+                    MemoryManager::AutoScrapBuffer buffer(textLength, 8);
+                    char* pBuf = static_cast<char*>(buffer.pPtr);
+                    strcpy_s(pBuf, textLength, soundText);
+                    splitResults.Clear();
+                    char* context = 0;
+                    char* token = strtok_s(pBuf, str_empty_2, &context);
+                    while (token)
+                    {
+                        splitResults.Add(BSFixedString(token));
+                        token = strtok_s(0, str_empty_2, &context);
+                    }
+                }
+                if (splitResults.size >= 2)
+                {
+                    descriptor = GetDescriptorForTag(*spownerRef.ptr, splitResults[0]);
+                    node = BSUtilities::GetObjectByName(node, splitResults[1], true, true);
+                    nodeName = splitResults[1];
+                }
+            }
+            if (descriptor && node && TESAudio::SoundDistanceTest(*descriptor, *spownerRef.ptr, &node->unknown0a0))
+            {
+                AnimSoundLock.Lock(0);
+                if (TESObjectREFR_IsCellAttached(spownerRef.ptr))
+                    PlayAnimSound(*spownerRef.ptr, arEvtC.soundName, nodeName, *node, *descriptor, spownerRef.ptr == TESObjectREFR_pPlayerRefr);
+                if (BGSSoundDescriptorForm_GetIsLoop(descriptor))
+                    spownerRef.ptr->AddAnimSound(arEvtC.soundName, nodeName, descriptor->unknown014);
+                AnimSoundLock.Unlock();
+            }
+        }
+        else if (arEvtC.tag.pData == StopTagC.pData)
+        {
+            AnimSoundLock.Lock(0);
+            {
+                BSTSmartPointer<AnimSoundEntry, BSTSmartPointerIntrusiveRefCount> spentry;
+                BSTSmartPointer<RefAnimSounds, BSTSmartPointerIntrusiveRefCount> sprefSounds;
+                if (AnimSoundMap_at_8.GetAt(spownerRef.ptr->GetHandle(), sprefSounds))
+                {
+                    if (sprefSounds.ptr->table.RemoveAt(arEvtC.soundName, spentry))
+                    {
+                        if (spentry.ptr->unknown025)
+                            spownerRef.ptr->RemoveAnimSound(arEvtC.soundName);
+                        BSSoundHandle_Stop(&spentry.ptr->soundHandle);
+                    }
+                }
+            }
+            AnimSoundLock.Unlock();
+        }
+        else if (arEvtC.tag.pData == ReleaseTagC.pData)
+        {
+            AnimSoundLock.Lock(0);
+            {
+                BSTSmartPointer<AnimSoundEntry, BSTSmartPointerIntrusiveRefCount> spentry;
+                BSTSmartPointer<RefAnimSounds, BSTSmartPointerIntrusiveRefCount> sprefSounds;
+                if (AnimSoundMap_at_8.GetAt(spownerRef.ptr->GetHandle(), sprefSounds))
+                {
+                    if (sprefSounds.ptr->table.RemoveAt(arEvtC.soundName, spentry))
+                    {
+                        if (spentry.ptr->unknown025)
+                            spownerRef.ptr->RemoveAnimSound(arEvtC.soundName);
+                        spentry.ptr->soundHandle.Release(true);
+                    }
+                }
+            }
+            AnimSoundLock.Unlock();
+        }
+        else if (arEvtC.tag.pData == ReleaseAllTagC.pData)
+        {
+            AnimSoundLock.Lock(0);
+            {
+                BSTSmartPointer<RefAnimSounds, BSTSmartPointerIntrusiveRefCount> sprefSounds;
+                if (AnimSoundMap_at_8.RemoveAt(spownerRef.ptr->GetHandle(), sprefSounds))
+                    sprefSounds.ptr->StopAllSounds();
+            }
+            AnimSoundLock.Unlock();
+        }
+    }
+
+    return BSEventNotifyControl_Continue;
+}
+
+}
+}   // namespace ns_BGSAnimSoundStateManager_ProcessEvent
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x14016d160
-namespace ns_lambda_0761635c_operator_call {
+namespace ns_BGSAnimAudioStateManager_lambda_0761635c_operator_call {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
 public:
@@ -163,8 +761,8 @@ enum ForEachResult {
 }
 
 // The captures of the lambda that drops the sounds the reference no longer plays: the reference, by reference.
-struct Unknown14016def0Lambda {
-    explicit Unknown14016def0Lambda(NiPointer<TESObjectREFR>& arspRef) : rspRef(arspRef) {}
+struct LocalUnknown_Lambda {
+    explicit LocalUnknown_Lambda(NiPointer<TESObjectREFR>& arspRef) : rspRef(arspRef) {}
 
     NiPointer<TESObjectREFR>& rspRef;
 };
@@ -173,7 +771,7 @@ struct Unknown14016def0Lambda {
 class Unknown_SoundTable {
 public:
     // src: PC_PDB_2019 0x14016def0 (BSTScatterTableBase<...>::ConditionalRemoveImpl<lambda>)
-    void BSTScatterTableBase_ConditionalRemoveImpl_lambda_0d39bfce(const Unknown14016def0Lambda& aFunctor);
+    void BSTScatterTableBase_ConditionalRemoveImpl_AnimSoundEntry(const LocalUnknown_Lambda& aFunctor);
 
     void* unk00;
     uint32_t unk08;
@@ -205,25 +803,25 @@ public:
 };
 
 // The lambda that updates the sounds of each reference; it has no captures.
-struct Unknown14016d160Lambda {
+struct Unknown_Lambda {
     // Drops the sounds a live reference no longer plays, or stops all of them and removes a reference that is gone.
-    BSContainer::ForEachResult lambda_0761635c_operator_call(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, BSTSmartPointer<Unknown_RefAnimSounds>& arspSounds, bool& arRemoveRef) const;
+    BSContainer::ForEachResult BGSAnimAudioStateManager_lambda_0761635c_operator_call(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, BSTSmartPointer<Unknown_RefAnimSounds>& arspSounds, bool& arRemoveRef) const;
 };
 
 // src: PC_PDB_2019 0x14016d160 (a lambda's operator())
-BSContainer::ForEachResult Unknown14016d160Lambda::lambda_0761635c_operator_call(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, BSTSmartPointer<Unknown_RefAnimSounds>& arspSounds, bool& arRemoveRef) const
+BSContainer::ForEachResult Unknown_Lambda::BGSAnimAudioStateManager_lambda_0761635c_operator_call(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, BSTSmartPointer<Unknown_RefAnimSounds>& arspSounds, bool& arRemoveRef) const
 {
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, spref);
     if (spref) {
-        arspSounds->kSounds.BSTScatterTableBase_ConditionalRemoveImpl_lambda_0d39bfce(Unknown14016def0Lambda(spref));
+        arspSounds->kSounds.BSTScatterTableBase_ConditionalRemoveImpl_AnimSoundEntry(LocalUnknown_Lambda(spref));
     } else {
         arspSounds->RefAnimSounds_StopAllSounds();
         arRemoveRef = true;
     }
     return BSContainer::FOR_EACH_CONTINUE;
 }
-}   // namespace ns_lambda_0761635c_operator_call
+}   // namespace ns_BGSAnimAudioStateManager_lambda_0761635c_operator_call
 
 // @f4 0x14016d490
 namespace ns_GetDescriptorForTag {
@@ -404,7 +1002,7 @@ struct Unknown_Functor {
 };
 
 // The empty string.
-extern const char string_2[];
+extern const char str_empty[];
 
 // The engine heap.  src: f4decomp_symbols.json (MemoryManager::AutoScrapBuffer members)
 class MemoryManager {
@@ -476,7 +1074,7 @@ void BSStringUtilities_Split_BSFixedString_BSScrapArrayAllocator(const char* apS
     strcpy_s(text, length, apString);
     arSplitStrings.Clear();
     if (abAllowEmptyFields && length > 1 && apSplitOn && *apString == *apSplitOn) {
-        arSplitStrings.BSTArray_BSFixedString_BSScrapArrayAllocator_Add_DynamicIdleDataSingleton(BSFixedString(string_2));
+        arSplitStrings.BSTArray_BSFixedString_BSScrapArrayAllocator_Add_DynamicIdleDataSingleton(BSFixedString(str_empty));
     }
     char* ptokContext = nullptr;
     for (char* token = strtok_s(text, apSplitOn, &ptokContext); token; token = strtok_s(nullptr, apSplitOn, &ptokContext)) {
@@ -490,13 +1088,13 @@ void BSStringUtilities_Split_BSFixedString_BSScrapArrayAllocator(const char* apS
         }
     }
     if (abAllowEmptyFields && length > 1 && strchr(apSplitOn, apString[length - 2])) {
-        arSplitStrings.BSTArray_BSFixedString_BSScrapArrayAllocator_Add_DynamicIdleDataSingleton(BSFixedString(string_2));
+        arSplitStrings.BSTArray_BSFixedString_BSScrapArrayAllocator_Add_DynamicIdleDataSingleton(BSFixedString(str_empty));
     }
 }
 }   // namespace ns_BSStringUtilities_Split_BSFixedString_BSScrapArrayAllocator
 
 // @f4 0x14016ff00
-namespace ns_BSTScatterTableKernel_ConstructEntry_BGSAnimAudioStateManager {
+namespace ns_BSTScatterTableKernel_ConstructEntry_AnimSoundEntry {
 // The engine's interned string; its copy constructor lives in the shared
 // symbol map.  src: reasoned name (shared symbol map)
 class BSFixedString {
@@ -540,4 +1138,4 @@ void InitTarget_Construct(InitTarget* self, void* value, const BSFixedString& na
 {
     new (self) InitTarget(value, name, pointer);
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSAnimAudioStateManager
+}   // namespace ns_BSTScatterTableKernel_ConstructEntry_AnimSoundEntry

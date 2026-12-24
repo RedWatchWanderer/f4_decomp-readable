@@ -336,7 +336,7 @@ bool BGSAttachParentArray::GetParentGroup(BGSKeyword* apParent, BSScrapArray<BGS
 }   // namespace ns_BGSAttachParentArray_GetParentGroup
 
 // @f4 0x140047740
-namespace ns_BGSAttachParentArray_Load_BSStreamer_ScrapStreamer_TESForm {
+namespace ns_BGSAttachParentArray_Load_BSStreamer {
 // src: PC_PDB_2019 0x140047740
 // Shared/FormComponents/BGSAttachParentArray.cpp
 
@@ -439,10 +439,10 @@ void BGSAttachParentArray::Load(BSStreamer::ScrapStreamer& arStream, TESForm* ap
         }
     }
 }
-}   // namespace ns_BGSAttachParentArray_Load_BSStreamer_ScrapStreamer_TESForm
+}   // namespace ns_BGSAttachParentArray_Load_BSStreamer
 
 // @f4 0x1400478b0
-namespace ns_BGSAttachParentArray_CopyComponent_BaseFormComponent_TESForm {
+namespace ns_BGSAttachParentArray_CopyComponent_TESForm {
 // src: PC_PDB_2019 0x1400478b0
 // Shared/FormComponents/BGSAttachParentArray.cpp
 
@@ -515,7 +515,7 @@ void BGSAttachParentArray::CopyComponent(BaseFormComponent* apCopyFC, TESForm* a
             SetParentGroupNumber(pKeyword, uiGroup);
     }
 }
-}   // namespace ns_BGSAttachParentArray_CopyComponent_BaseFormComponent_TESForm
+}   // namespace ns_BGSAttachParentArray_CopyComponent_TESForm
 
 // @f4 0x140047980
 namespace ns_FindGroupForParent {
@@ -572,11 +572,11 @@ uint32_t FindGroupForParent(const Form* form, const FormValues* values)
 }   // namespace ns_FindGroupForParent
 
 // @f4 0x140047a20
-namespace ns_lambda_930cf47e_operator_call {
+namespace ns_BGSAttachParentArray_lambda_930cf47e_operator_call {
 struct H_47a20 { void* f0; void* f8; };
 extern "C" uint32_t BGSAttachParentArray_GetParentGroupNumber(void*, void*);
 extern "C" void BGSAttachParentArray_SetParentGroupNumber(void*, void*, uint32_t);
-int lambda_930cf47e_operator_call(H_47a20* self, void* a2)
+int BGSAttachParentArray_lambda_930cf47e_operator_call(H_47a20* self, void* a2)
 {
     void** p = (void**)self->f0;
     uint32_t r = BGSAttachParentArray_GetParentGroupNumber(*p, a2);
@@ -584,16 +584,16 @@ int lambda_930cf47e_operator_call(H_47a20* self, void* a2)
         BGSAttachParentArray_SetParentGroupNumber(self->f8, a2, r);
     return 1;
 }
-}   // namespace ns_lambda_930cf47e_operator_call
+}   // namespace ns_BGSAttachParentArray_lambda_930cf47e_operator_call
 
 // @f4 0x140047a90
-namespace ns_lambda_a08bec8d_operator_call {
+namespace ns_BGSAttachParentArray_lambda_a08bec8d_operator_call {
 extern "C" void AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSAttachParentArray(void* p);
 
 struct S { void* p0; void* p8; void* p10; };
 struct T { char pad[8]; uint32_t f8; };
 
-int lambda_a08bec8d_operator_call(S* self, T* other)
+int BGSAttachParentArray_lambda_a08bec8d_operator_call(S* self, T* other)
 {
     uint32_t v = *(uint32_t*)self->p0;
     if (other->f8 == v) {
@@ -602,10 +602,10 @@ int lambda_a08bec8d_operator_call(S* self, T* other)
     }
     return 1;
 }
-}   // namespace ns_lambda_a08bec8d_operator_call
+}   // namespace ns_BGSAttachParentArray_lambda_a08bec8d_operator_call
 
 // @f4 0x140047b10
-namespace ns_BSTArray_Add_BGSAttachParentArray {
+namespace ns_BSTArray_Add_BSTTuple_BGSKeyword {
 struct Entry {
     void* field_00;
     uint32_t field_08;
@@ -616,7 +616,7 @@ struct ArrayWrapper {
     BSTArrayBase base;
 };
 
-uint32_t BSTArray_Add_BGSAttachParentArray(ArrayWrapper* array, void* a, uint32_t b)
+uint32_t BSTArray_Add_BSTTuple_BGSKeyword(ArrayWrapper* array, void* a, uint32_t b)
 {
     uint32_t capacity = array->allocator.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
@@ -630,7 +630,7 @@ uint32_t BSTArray_Add_BGSAttachParentArray(ArrayWrapper* array, void* a, uint32_
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BGSAttachParentArray
+}   // namespace ns_BSTArray_Add_BSTTuple_BGSKeyword
 
 // @f4 0x140047b80
 namespace ns_AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSAttachParentArray {
@@ -695,30 +695,30 @@ template uint32_t ScrapArray<Item*>::AddUnique_BGSKeyword_BSScrapArrayAllocator_
 }   // namespace ns_AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSAttachParentArray
 
 // @f4 0x140047c30
-namespace ns_BSCRC32_CRC_BGSAttachParentArray_BGSAttachParentArray_u_int {
+namespace ns_BSCRC32_CRC_BGSAttachParentArray {
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
-// BSCRC32_CRC_BGSAttachParentArray_BGSAttachParentArray_u_int: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BGSAttachParentArray_BGSAttachParentArray_u_int(uint64_t* value, uint32_t seed)
+// BSCRC32_CRC_BGSAttachParentArray: hash a 64-bit value with the supplied seed.
+uint32_t BSCRC32_CRC_BGSAttachParentArray(uint64_t* value, uint32_t seed)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BGSAttachParentArray_BGSAttachParentArray_u_int
+}   // namespace ns_BSCRC32_CRC_BGSAttachParentArray
 
 // @f4 0x140047c50
-namespace ns_BSCRC32_CRC_BGSAttachParentArray_BGSAttachParentArray_u_int_BSIntToType_8 {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t*, void*, uint32_t);
-uint32_t BSCRC32_CRC_BGSAttachParentArray_BGSAttachParentArray_u_int_BSIntToType_8(void** a1, uint32_t a2, uint32_t a3)
+namespace ns_BSCRC32_CRC_BGSAttachParentArray_BSIntToType {
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t*, void*, uint32_t);
+uint32_t BSCRC32_CRC_BGSAttachParentArray_BSIntToType(void** a1, uint32_t a2, uint32_t a3)
 {
     uint32_t out;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&out, *a1, a2);
+    BSCRC32_GenerateCRC_uint64(&out, *a1, a2);
     return out;
 }
-}   // namespace ns_BSCRC32_CRC_BGSAttachParentArray_BGSAttachParentArray_u_int_BSIntToType_8
+}   // namespace ns_BSCRC32_CRC_BGSAttachParentArray_BSIntToType
 
 // @f4 0x140047c70
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSAttachParentArray {
@@ -1010,7 +1010,7 @@ bool TESForm_InitItemTT_BGSKeyword_TESForm_DefaultFormIDResolver_BGSKeyword(Form
 
 // @f4 0x140048080
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_KillTable_BGSAttachParentArray {
+namespace ns_BSTScatterTableBase_KillTable_BGSAttachParentArray_BGSKeyword {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
@@ -1025,7 +1025,7 @@ struct ScatterTableCounts {
 };
 #endif
 
-void BSTScatterTableBase_KillTable_BGSAttachParentArray(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
+void BSTScatterTableBase_KillTable_BGSAttachParentArray_BGSKeyword(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
 {
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
@@ -1053,7 +1053,7 @@ void BSTScatterTableBase_KillTable_BGSAttachParentArray(unsigned char* table, vo
     counts.freeCount = counts.capacity;
     counts.freeOffset = counts.capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSAttachParentArray
+}   // namespace ns_BSTScatterTableBase_KillTable_BGSAttachParentArray_BGSKeyword
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
 // @f4 0x140048140
@@ -1073,8 +1073,8 @@ struct ScatterTableEntry {
 
 struct BSTScatterTable;
 
-extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSAttachParentArray(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void               BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSAttachParentArray_BGSKeyword(BSTScatterTable* table, ScatterTableEntry* entries);
+extern "C" void               BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct BSTScatterTable {
     uint32_t           flagsOrReserved;
@@ -1115,10 +1115,10 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSAttachParentArray(
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSAttachParentArray(this, entries);
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSAttachParentArray_BGSKeyword(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         freeEntry->Set(*key, *value, entry->next);
@@ -1164,15 +1164,15 @@ struct HashTable
     HashEntry* entries;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSAttachParentArray(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t& key,
                   void* const& value, bool* inserted);
-void BSTScatterTableBase_Rehash_BGSAttachParentArray(HashTable* table);
+void BSTScatterTableBase_Rehash_BGSAttachParentArray_BGSKeyword(HashTable* table);
 
 inline uint32_t HashKey(uint64_t key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
     return hash;
 }
 
@@ -1181,7 +1181,7 @@ void BSTScatterTableBase_SetAtImpl_BGSAttachParentArray(HashTable* table, const 
     const uint32_t hash = HashKey(key);
     while (!BSTScatterTableKernel_SetAt_BGSAttachParentArray(table, table->entries, hash, key, value, inserted))
     {
-        BSTScatterTableBase_Rehash_BGSAttachParentArray(table);
+        BSTScatterTableBase_Rehash_BGSAttachParentArray_BGSKeyword(table);
     }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSAttachParentArray
@@ -1256,7 +1256,7 @@ void BSTTupleBGSKeywordUintArray::BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSTA
 }   // namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSTArrayHeapAllocator_dtor
 
 // @f4 0x1400485f0
-namespace ns_BSTScatterTableBase_dtor_BGSAttachParentArray {
+namespace ns_BSTScatterTableBase_dtor_BGSAttachParentArray_BGSKeyword {
 struct Entry {
     void* value;
     void* owner;
@@ -1273,21 +1273,21 @@ struct Collection {
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_BGSAttachParentArray(Entry* entry, void** owner);
+void BSTScatterTableKernel_NoOpFunctor_BGSAttachParentArray_BGSKeyword(Entry* entry, void** owner);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_BGSAttachParentArray(Collection* object)
+void BSTScatterTableBase_dtor_BGSAttachParentArray_BGSKeyword(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
         uint32_t count = object->size;
         while (count-- != 0) {
             if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_BGSAttachParentArray(entry, &entry->owner);
+                BSTScatterTableKernel_NoOpFunctor_BGSAttachParentArray_BGSKeyword(entry, &entry->owner);
                 entry->data = 0;
             }
             ++entry;
@@ -1306,7 +1306,7 @@ void BSTScatterTableBase_dtor_BGSAttachParentArray(Collection* object)
     object->capacity = 0;
     object->flags = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_BGSAttachParentArray
+}   // namespace ns_BSTScatterTableBase_dtor_BGSAttachParentArray_BGSKeyword
 
 // @f4 0x140048790
 namespace ns_TESForm_DefaultFormIDResolver_BGSKeyword_operator_call {
@@ -1330,7 +1330,7 @@ BGSKeyword* KeywordLookup::TESForm_DefaultFormIDResolver_BGSKeyword_operator_cal
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSKeyword_operator_call
 
 // @f4 0x1400487e0
-namespace ns_BSTArray_scalar_deleting_dtor_BGSAttachParentArray {
+namespace ns_BSTArray_scalar_deleting_dtor_BGSKeyword {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
@@ -1347,7 +1347,7 @@ struct ArrayObject {
 
 // Releases the array contents, then frees the object itself when the
 // destructor flags ask for deallocation.
-void* BSTArray_scalar_deleting_dtor_BGSAttachParentArray(ArrayObject* object, uint32_t flags)
+void* BSTArray_scalar_deleting_dtor_BGSKeyword(ArrayObject* object, uint32_t flags)
 {
     if (object->allocator.data != 0) {
         object->allocator.Deallocate();
@@ -1362,10 +1362,10 @@ void* BSTArray_scalar_deleting_dtor_BGSAttachParentArray(ArrayObject* object, ui
     }
     return object;
 }
-}   // namespace ns_BSTArray_scalar_deleting_dtor_BGSAttachParentArray
+}   // namespace ns_BSTArray_scalar_deleting_dtor_BGSKeyword
 
 // @f4 0x140048860
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSAttachParentArray {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSAttachParentArray_BGSKeyword {
 // MemoryManager: the game's heap.
 class MemoryManager {
 public:
@@ -1393,11 +1393,11 @@ struct BGSAttachParentArrayBSTArrayBSTTupleBGSKeywordUintBSTArrayHeapAllocatorEn
     BGSAttachParentArrayBSTArrayBSTTupleBGSKeywordUintBSTArrayHeapAllocatorEntry* next;
 
     // BSTScatterTableEntry::`scalar deleting destructor'  // src: modding community (Buffout 4 PDB)
-    BGSAttachParentArrayBSTArrayBSTTupleBGSKeywordUintBSTArrayHeapAllocatorEntry* BSTScatterTableEntry_scalar_deleting_dtor_BGSAttachParentArray(uint32_t flags);
+    BGSAttachParentArrayBSTArrayBSTTupleBGSKeywordUintBSTArrayHeapAllocatorEntry* BSTScatterTableEntry_scalar_deleting_dtor_BGSAttachParentArray_BGSKeyword(uint32_t flags);
 };
 
 // Destroys the entry (it only clears its link) and frees it when bit 0 of flags is set.
-BGSAttachParentArrayBSTArrayBSTTupleBGSKeywordUintBSTArrayHeapAllocatorEntry* BGSAttachParentArrayBSTArrayBSTTupleBGSKeywordUintBSTArrayHeapAllocatorEntry::BSTScatterTableEntry_scalar_deleting_dtor_BGSAttachParentArray(uint32_t flags)
+BGSAttachParentArrayBSTArrayBSTTupleBGSKeywordUintBSTArrayHeapAllocatorEntry* BGSAttachParentArrayBSTArrayBSTTupleBGSKeywordUintBSTArrayHeapAllocatorEntry::BSTScatterTableEntry_scalar_deleting_dtor_BGSAttachParentArray_BGSKeyword(uint32_t flags)
 {
     next = nullptr;
     if (flags & 1) {
@@ -1405,7 +1405,7 @@ BGSAttachParentArrayBSTArrayBSTTupleBGSKeywordUintBSTArrayHeapAllocatorEntry* BG
     }
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSAttachParentArray
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSAttachParentArray_BGSKeyword
 
 // @f4 0x1400488b0
 namespace ns_BGSAttachParentArray_scalar_deleting_dtor {
@@ -1607,12 +1607,12 @@ void BSTTupleBGSKeywordUintArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140048cb0
-namespace ns_BGSAttachParentArray_CopyComponent_BaseFormComponent {
+namespace ns_BGSAttachParentArray_CopyComponent {
 // Does nothing (an empty override or callback).
 void BGSAttachParentArray_CopyComponent()
 {
 }
-}   // namespace ns_BGSAttachParentArray_CopyComponent_BaseFormComponent
+}   // namespace ns_BGSAttachParentArray_CopyComponent
 
 // @f4 0x140048cc0
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSAttachParentArray {
@@ -1681,7 +1681,7 @@ HashNode* BSTScatterTableKernel_GetAt_BGSAttachParentArray_2(HashTable* table, H
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSAttachParentArray_2
 
 // @f4 0x140048da0
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSAttachParentArray {
+namespace ns_BSTScatterTableBase_GetAtImpl_BGSAttachParentArray_BGSKeyword {
 struct Entry
 {
     const void* key;
@@ -1700,7 +1700,7 @@ struct ScatterTable
     Entry* entries;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const void* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const void* key, uint32_t seed);
 
 inline bool FindEntry(const ScatterTable* table, const uint32_t& hash,
                       const void* const& key, Entry*& found)
@@ -1727,10 +1727,10 @@ inline bool FindEntry(const ScatterTable* table, const uint32_t& hash,
     return found != 0;
 }
 
-bool BSTScatterTableBase_GetAtImpl_BGSAttachParentArray(const ScatterTable* table, const void* const& key, void*& value)
+bool BSTScatterTableBase_GetAtImpl_BGSAttachParentArray_BGSKeyword(const ScatterTable* table, const void* const& key, void*& value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
 
     Entry* found;
     const bool exists = FindEntry(table, hash, key, found);
@@ -1738,7 +1738,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSAttachParentArray(const ScatterTable* tabl
         value = found->value;
     return exists;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSAttachParentArray
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSAttachParentArray_BGSKeyword
 
 // @f4 0x140048e50
 namespace ns_BGSAttachParentArray_GetFormComponentType {
@@ -1769,7 +1769,7 @@ int BaseFormComponent::GetFormComponentType()
 }   // namespace ns_BaseFormComponent_GetFormComponentType
 
 // @f4 0x140048e70
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSAttachParentArray {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BGSAttachParentArray_BGSKeyword {
 // BSTScatterTableEntry<BGSAttachParentArray*, BSTArray<BSTTuple<BGSKeyword*,uint>,BSTArrayHeapAllocator>*>: one slot of the hash table.
 struct BGSAttachParentArrayBSTArrayBSTTupleBGSKeywordUintBSTArrayHeapAllocatorEntry {
     void* key;
@@ -1785,11 +1785,11 @@ struct BGSAttachParentArrayBSTArrayBSTTupleBGSKeywordUintBSTArrayHeapAllocatorEn
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BGSAttachParentArrayBSTArrayBSTTupleBGSKeywordUintBSTArrayHeapAllocatorEntry* BSTScatterTableKernel_GetNewEntry_BGSAttachParentArray(BGSAttachParentArrayBSTArrayBSTTupleBGSKeywordUintBSTArrayHeapAllocatorEntry* entries);
+    BGSAttachParentArrayBSTArrayBSTTupleBGSKeywordUintBSTArrayHeapAllocatorEntry* BSTScatterTableKernel_GetNewEntry_BGSAttachParentArray_BGSKeyword(BGSAttachParentArrayBSTArrayBSTTupleBGSKeywordUintBSTArrayHeapAllocatorEntry* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BGSAttachParentArrayBSTArrayBSTTupleBGSKeywordUintBSTArrayHeapAllocatorEntry* BGSAttachParentArrayBSTArrayBSTTupleBGSKeywordUintBSTArrayHeapAllocatorEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSAttachParentArray(BGSAttachParentArrayBSTArrayBSTTupleBGSKeywordUintBSTArrayHeapAllocatorEntry* entries)
+BGSAttachParentArrayBSTArrayBSTTupleBGSKeywordUintBSTArrayHeapAllocatorEntry* BGSAttachParentArrayBSTArrayBSTTupleBGSKeywordUintBSTArrayHeapAllocatorEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSAttachParentArray_BGSKeyword(BGSAttachParentArrayBSTArrayBSTTupleBGSKeywordUintBSTArrayHeapAllocatorEntry* entries)
 {
     BGSAttachParentArrayBSTArrayBSTTupleBGSKeywordUintBSTArrayHeapAllocatorEntry* entry = nullptr;
     if (freeCount) {
@@ -1804,15 +1804,15 @@ BGSAttachParentArrayBSTArrayBSTTupleBGSKeywordUintBSTArrayHeapAllocatorEntry* BG
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSAttachParentArray
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSAttachParentArray_BGSKeyword
 
 // @f4 0x140048ed0
 namespace ns_BSTScatterTableDefaultHashPolicy_BGSAttachParentArray_Hash {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(void* out, uint64_t x, int zero);
+extern "C" void BSCRC32_GenerateCRC_uint64(void* out, uint64_t x, int zero);
 int BSTScatterTableDefaultHashPolicy_BGSAttachParentArray_Hash(void* a, uint64_t* b)
 {
     int x;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&x, *b, 0);
+    BSCRC32_GenerateCRC_uint64(&x, *b, 0);
     return x;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSAttachParentArray_Hash
@@ -1875,7 +1875,7 @@ bool BSStreamer_BaseT_BSStreamer_ScrapAllocator_IsVersionGE(const Record* record
 }   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_IsVersionGE
 
 // @f4 0x140048f80
-namespace ns_BGSTypedKeywordValue_2_Load_u_int_TESForm {
+namespace ns_BGSTypedKeywordValue_2_Load_uint {
 struct SaveReader;
 
 class BGSKeyword : public TESForm
@@ -1887,7 +1887,7 @@ void TESForm_AddCompileIndex(uint32_t* formId, void* mapping);
 TESForm* TESForm_GetFormByNumericID(uint32_t formId);
 uint16_t BGSKeyword_GetIndexForTypedKeyword(const BGSKeyword* keyword, int32_t category);
 
-void BGSTypedKeywordValue_2_Load_u_int_TESForm(uint16_t* keywordIndex, uint32_t formId, SaveReader* reader)
+void BGSTypedKeywordValue_2_Load_uint(uint16_t* keywordIndex, uint32_t formId, SaveReader* reader)
 {
     BGSKeyword* keyword = reinterpret_cast<BGSKeyword*>(static_cast<uintptr_t>(formId));
     uint32_t adjustedFormId = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(keyword));
@@ -1899,10 +1899,10 @@ void BGSTypedKeywordValue_2_Load_u_int_TESForm(uint16_t* keywordIndex, uint32_t 
     if (keyword)
         *keywordIndex = BGSKeyword_GetIndexForTypedKeyword(keyword, 2);
 }
-}   // namespace ns_BGSTypedKeywordValue_2_Load_u_int_TESForm
+}   // namespace ns_BGSTypedKeywordValue_2_Load_uint
 
 // @f4 0x140049000
-namespace ns_BGSTypedKeywordValueArray_2_LoadData_BSStreamer_ScrapStreamer_TESForm {
+namespace ns_BGSTypedKeywordValueArray_2_LoadData_BSStreamer {
 class TESFile;
 class MemoryManager;
 class TESForm {
@@ -1975,10 +1975,10 @@ template <> void BGSTypedKeywordValueArray<2>::LoadData(BSStreamer::ScrapStreame
     }
   }
 }
-}   // namespace ns_BGSTypedKeywordValueArray_2_LoadData_BSStreamer_ScrapStreamer_TESForm
+}   // namespace ns_BGSTypedKeywordValueArray_2_LoadData_BSStreamer
 
 // @f4 0x140049370
-namespace ns_BSTArray_MoveItems_BGSAttachParentArray {
+namespace ns_BSTArray_MoveItems_BGSKeyword {
 struct BSTTupleBGSKeywordUint;  // BSTTuple<BGSKeyword*,uint>
 
 // BSTArray<BSTTuple<BGSKeyword*,uint>, BSTArrayHeapAllocator>
@@ -1991,14 +1991,14 @@ void BSTTupleBGSKeywordUintArray::MoveItems(uint32_t destIndex, uint32_t srcInde
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 16  /* sizeof(BSTTuple<BGSKeyword*,uint>) */);
 }
-}   // namespace ns_BSTArray_MoveItems_BGSAttachParentArray
+}   // namespace ns_BSTArray_MoveItems_BGSKeyword
 
 // @f4 0x1400493a0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSAttachParentArray {
-void BSTScatterTableKernel_NoOpFunctor_BGSAttachParentArray()
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSAttachParentArray_BGSKeyword {
+void BSTScatterTableKernel_NoOpFunctor_BGSAttachParentArray_BGSKeyword()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSAttachParentArray
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSAttachParentArray_BGSKeyword
 
 // @f4 0x1400493b0
 namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSAttachParentArray {
@@ -2010,13 +2010,13 @@ void* BSTScatterTableDefaultKVStorage_QKey_BGSAttachParentArray(void* self)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSAttachParentArray
 
 // @f4 0x1400493c0
-namespace ns_BSTScatterTableEntry_QKey_BGSAttachParentArray {
+namespace ns_BSTScatterTableEntry_QKey_BGSAttachParentArray_BSTTuple {
 // Returns the given object unchanged.
-void* BSTScatterTableEntry_QKey_BGSAttachParentArray(void* object)
+void* BSTScatterTableEntry_QKey_BGSAttachParentArray_BSTTuple(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSAttachParentArray
+}   // namespace ns_BSTScatterTableEntry_QKey_BGSAttachParentArray_BSTTuple
 
 // @f4 0x1400493d0
 namespace ns_MemoryManager_AutoScrapBuffer_QPtr {
@@ -2052,16 +2052,16 @@ uint32_t BSTScatterTableBase_QSizeImpl_BGSAttachParentArray(const F4Struct* obje
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_BGSAttachParentArray
 
 // @f4 0x140049400
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSAttachParentArray {
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSAttachParentArray_BSTTuple {
 // src: reasoned name
 
-extern unsigned char BSTScatterTableKernel_deadbeef_8[];
+extern unsigned char BSTScatterTableKernel_deadbeef_BGSAttachParentArray_BSTTuple[];
 
-void* BSTScatterTableKernel_QTerminatorAddr_BGSAttachParentArray()
+void* BSTScatterTableKernel_QTerminatorAddr_BGSAttachParentArray_BSTTuple()
 {
-    return BSTScatterTableKernel_deadbeef_8;
+    return BSTScatterTableKernel_deadbeef_BGSAttachParentArray_BSTTuple;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSAttachParentArray
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSAttachParentArray_BSTTuple
 
 // @f4 0x140049410
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSAttachParentArray {
@@ -2078,18 +2078,18 @@ void* BSTScatterTableDefaultKVStorage_QValue_BGSAttachParentArray(NodeLinks* sel
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSAttachParentArray
 
 // @f4 0x140049420
-namespace ns_BSTScatterTableEntry_QValue_BGSAttachParentArray {
+namespace ns_BSTScatterTableEntry_QValue_BGSAttachParentArray_BSTTuple {
 struct NodeLinksB
 {
     void* unk00;
     void* unk08;
 };
 
-void* BSTScatterTableEntry_QValue_BGSAttachParentArray(NodeLinksB* self)
+void* BSTScatterTableEntry_QValue_BGSAttachParentArray_BSTTuple(NodeLinksB* self)
 {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_BGSAttachParentArray
+}   // namespace ns_BSTScatterTableEntry_QValue_BGSAttachParentArray_BSTTuple
 
 // @f4 0x140049430
 namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_Read {
@@ -2112,13 +2112,13 @@ void BSStreamer_BaseT_BSStreamer_ScrapAllocator_Read(S* self, uint8_t* dst, uint
 // @f4 0x140049460
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_Rehash_BGSAttachParentArray {
+namespace ns_BSTScatterTableBase_Rehash_BGSAttachParentArray_BGSKeyword {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
 extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 extern bool BSTScatterTableKernel_SetAt_BGSAttachParentArray_2(unsigned char* table, void* entries, uint32_t hash, const void* item);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
@@ -2142,7 +2142,7 @@ struct ScatterGrowSlot {
 };
 #endif
 
-void BSTScatterTableBase_Rehash_BGSAttachParentArray(unsigned char* table)
+void BSTScatterTableBase_Rehash_BGSAttachParentArray_BGSKeyword(unsigned char* table)
 {
     typedef ScatterGrowSlot<uint64_t, 16> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
@@ -2169,7 +2169,7 @@ void BSTScatterTableBase_Rehash_BGSAttachParentArray(unsigned char* table)
         for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, slot->key, 0);
+                BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);
                 BSTScatterTableKernel_SetAt_BGSAttachParentArray_2(table, entries, hash, slot->item);
             }
         }
@@ -2179,7 +2179,7 @@ void BSTScatterTableBase_Rehash_BGSAttachParentArray(unsigned char* table)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSAttachParentArray
+}   // namespace ns_BSTScatterTableBase_Rehash_BGSAttachParentArray_BGSKeyword
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
@@ -2210,12 +2210,12 @@ namespace ns_BSTHashMapBase_Remove_BGSAttachParentArray {
 typedef unsigned int uint32_t;
 typedef unsigned long long uint64_t;
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);  // the engine's hash of a 64-bit key
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);  // the engine's hash of a 64-bit key
 
 inline uint32_t HashKey(const uint64_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
     return hash;
 }
 
@@ -2283,12 +2283,12 @@ namespace ns_BSTScatterTableBase_RemoveImpl_BGSAttachParentArray {
 typedef unsigned int uint32_t;
 typedef unsigned long long uint64_t;
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);  // the engine's hash of a 64-bit key
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);  // the engine's hash of a 64-bit key
 
 inline uint32_t HashKey(const uint64_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
     return hash;
 }
 
@@ -2333,8 +2333,8 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSAttachParentArray(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSAttachParentArray_BGSKeyword(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 bool BSTScatterTableKernel_SetAt_BGSAttachParentArray_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
@@ -2346,9 +2346,9 @@ bool BSTScatterTableKernel_SetAt_BGSAttachParentArray_2(HashTable* table, HashEn
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSAttachParentArray(table, entries);
+            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSAttachParentArray_BGSKeyword(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
@@ -2384,24 +2384,24 @@ struct AttachParentScatterTable
 
 struct NoOpPreviousValueFunctor {};       // src: PDB 1.10.155
 
-unsigned int* BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* out, unsigned __int64 data, unsigned int seed);  // src: PDB 1.10.155 (BSCRC32::GenerateCRC)
+unsigned int* BSCRC32_GenerateCRC_uint64(unsigned int* out, unsigned __int64 data, unsigned int seed);  // src: PDB 1.10.155 (BSCRC32::GenerateCRC)
 bool BSTScatterTableKernel_SetAt_BGSAttachParentArray(AttachParentScatterTable* self, void* table, unsigned int crc,
                    const BGSAttachParentArray** key, AttachParentValueArray** value,
                    NoOpPreviousValueFunctor* functor);  // src: PDB 1.10.155 (SetAt)
-void BSTScatterTableBase_Rehash_BGSAttachParentArray(AttachParentScatterTable* self);     // src: PDB 1.10.155 (Rehash)
+void BSTScatterTableBase_Rehash_BGSAttachParentArray_BGSKeyword(AttachParentScatterTable* self);     // src: PDB 1.10.155 (Rehash)
 
 // BSTScatterTableBase<...>::SetAtImpl  // src: PDB 1.10.155
 bool BSTScatterTableBase_SetAtImpl_BGSAttachParentArray_2(AttachParentScatterTable* self, const BGSAttachParentArray** aKey,
                    AttachParentValueArray** aValue)
 {
     unsigned int aiCRC;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&aiCRC, (unsigned __int64)*aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&aiCRC, (unsigned __int64)*aKey, 0);
     unsigned int v6 = aiCRC;
     NoOpPreviousValueFunctor functor;
     bool result = BSTScatterTableKernel_SetAt_BGSAttachParentArray(self, self->pTable, v6, aKey, aValue, &functor);
     while ( !result )
     {
-        BSTScatterTableBase_Rehash_BGSAttachParentArray(self);
+        BSTScatterTableBase_Rehash_BGSAttachParentArray_BGSKeyword(self);
         result = BSTScatterTableKernel_SetAt_BGSAttachParentArray(self, self->pTable, v6, aKey, aValue, &functor);
     }
     return result;
@@ -2425,7 +2425,7 @@ namespace ns_atexit_AttachParentGroupArrayMap {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char AttachParentGroupArrayMap_at_8;
-void BSTScatterTableBase_dtor_BGSAttachParentArray(void *object);
+void BSTScatterTableBase_dtor_BGSAttachParentArray_BGSKeyword(void *object);
 
-void atexit_AttachParentGroupArrayMap() { BSTScatterTableBase_dtor_BGSAttachParentArray(&AttachParentGroupArrayMap_at_8); }
+void atexit_AttachParentGroupArrayMap() { BSTScatterTableBase_dtor_BGSAttachParentArray_BGSKeyword(&AttachParentGroupArrayMap_at_8); }
 }   // namespace ns_atexit_AttachParentGroupArrayMap

@@ -24,10 +24,10 @@ struct BSTArrayBase_ctor_ : public BSTArrayBase
 };
 
 template <class T>
-class BSTArray_1404b0210 : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_
+class LocalBSTArray : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_
 {
 public:
-    BSTArray_1404b0210() throw() {}
+    LocalBSTArray() throw() {}
 };
 
 class TESForm_ctor_
@@ -49,7 +49,7 @@ public:
     BGSListForm();
     virtual ~BGSListForm();
 
-    BSTArray_1404b0210<void*> ArrayOfForms;     // 0x20
+    LocalBSTArray<void*> ArrayOfForms;     // 0x20
     void* pScriptAddedTempFormA;                // 0x38
     uint32_t iScriptAddedFormCount;             // 0x40
 };
@@ -66,14 +66,14 @@ BGSListForm::BGSListForm()
 
 // @f4 0x1404b02d0
 namespace ns_BGSListForm_ClearData {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -221,14 +221,14 @@ private:
 // src: PC_PDB_2019 (scoped memory context)
 class AutoMemContext {
 public:
-    explicit AutoMemContext(unsigned int context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(unsigned int context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     void Restore()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:
@@ -328,7 +328,7 @@ int BGSListForm::GetItemIndex(const TESForm* apForm) const {
 }   // namespace ns_BGSListForm_GetItemIndex
 
 // @f4 0x1404b0880
-namespace ns_BGSListForm_GetItemAtIndex_BGSListForm {
+namespace ns_BGSListForm_GetItemAtIndex {
 struct TESForm;
 
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
@@ -350,7 +350,7 @@ struct FormList {
     SimpleArray<uint32_t>* addedIDs;
 };
 
-TESForm* BGSListForm_GetItemAtIndex_BGSListForm(FormList* list, uint32_t index)
+TESForm* BGSListForm_GetItemAtIndex(FormList* list, uint32_t index)
 {
     TESForm* form = 0;
     uint32_t count = 0;
@@ -367,10 +367,10 @@ TESForm* BGSListForm_GetItemAtIndex_BGSListForm(FormList* list, uint32_t index)
         form = list->forms[index];
     return form;
 }
-}   // namespace ns_BGSListForm_GetItemAtIndex_BGSListForm
+}   // namespace ns_BGSListForm_GetItemAtIndex
 
 // @f4 0x1404b08e0
-namespace ns_BGSListForm_GetItemAtIndex_BGSListForm_2 {
+namespace ns_BGSListForm_GetItemAtIndex_2 {
 struct TESForm;
 
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
@@ -392,7 +392,7 @@ struct FormList {
     SimpleArray<uint32_t>* addedIDs;
 };
 
-TESForm* BGSListForm_GetItemAtIndex_BGSListForm_2(FormList* list, uint32_t index)
+TESForm* BGSListForm_GetItemAtIndex_2(FormList* list, uint32_t index)
 {
     TESForm* form = 0;
     uint32_t count = 0;
@@ -409,7 +409,7 @@ TESForm* BGSListForm_GetItemAtIndex_BGSListForm_2(FormList* list, uint32_t index
         form = list->forms[index];
     return form;
 }
-}   // namespace ns_BGSListForm_GetItemAtIndex_BGSListForm_2
+}   // namespace ns_BGSListForm_GetItemAtIndex_2
 
 // @f4 0x1404b0940
 namespace ns_BGSListForm_GetItemAtFormListIndex {
@@ -578,7 +578,7 @@ namespace ns_BGSListForm_SaveGame {
 // addr: 0x1404b0d50
 // src: public symbol (BGSListForm::SaveGame), PC_PDB_2019 0x1404b0d50
 
-struct TESForm_1404b0d50;
+struct LocalTESForm;
 
 #pragma pack(push, 1)
 struct BGSSaveFormBuffer
@@ -593,24 +593,24 @@ struct BGSSaveFormBuffer
 #pragma pack(pop)
 
 template <class T>
-struct BSTArray_1404b0d50 : BSTArrayHeapAllocator, BSTArrayBase
+struct LocalBSTArray : BSTArrayHeapAllocator, BSTArrayBase
 {
 };
 
-struct BGSListForm_1404b0d50
+struct LocalBGSListForm
 {
     char pad00[0x20];
-    BSTArray_1404b0d50<TESForm_1404b0d50*> ArrayOfForms;        // 0x20
-    BSTArray_1404b0d50<uint32_t>* pScriptAddedTempFormA;        // 0x38
+    LocalBSTArray<LocalTESForm*> ArrayOfForms;        // 0x20
+    LocalBSTArray<uint32_t>* pScriptAddedTempFormA;        // 0x38
     uint32_t iScriptAddedFormCount;                             // 0x40
 };
 
-void TESForm_SaveGame(BGSListForm_1404b0d50* form, BGSSaveFormBuffer* apSaveGameBuffer);
+void TESForm_SaveGame(LocalBGSListForm* form, BGSSaveFormBuffer* apSaveGameBuffer);
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t aiNewSize);
-void BGSSaveGameBuffer_SaveFormID_u_int_u_int(BGSSaveFormBuffer* buffer, uint32_t aiFormID, uint32_t aiMetaData);
-void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(BGSSaveFormBuffer* buffer, const TESForm_1404b0d50* apForm, uint32_t aiMetaData);
+void BGSSaveGameBuffer_SaveFormID(BGSSaveFormBuffer* buffer, uint32_t aiFormID, uint32_t aiMetaData);
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveFormBuffer* buffer, const LocalTESForm* apForm, uint32_t aiMetaData);
 
-void BGSListForm_SaveGame(BGSListForm_1404b0d50* form, BGSSaveFormBuffer* apSaveGameBuffer)
+void BGSListForm_SaveGame(LocalBGSListForm* form, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     TESForm_SaveGame(form, apSaveGameBuffer);
     if (apSaveGameBuffer->flags & 0x80000000)
@@ -624,7 +624,7 @@ void BGSListForm_SaveGame(BGSListForm_1404b0d50* form, BGSSaveFormBuffer* apSave
         uint32_t remaining = form->iScriptAddedFormCount;
         if (form->pScriptAddedTempFormA)
         {
-            BSTArray_1404b0d50<uint32_t>* temp = form->pScriptAddedTempFormA;
+            LocalBSTArray<uint32_t>* temp = form->pScriptAddedTempFormA;
             BSTArrayBase* base = temp;
             uint32_t count = base->size;
             uint32_t* it = 0;
@@ -635,11 +635,11 @@ void BGSListForm_SaveGame(BGSListForm_1404b0d50* form, BGSSaveFormBuffer* apSave
             if (n)
                 end = &((uint32_t*)temp->data)[n];
             for (; it != end; ++it)
-                BGSSaveGameBuffer_SaveFormID_u_int_u_int(apSaveGameBuffer, *it, 0);
+                BGSSaveGameBuffer_SaveFormID(apSaveGameBuffer, *it, 0);
             remaining -= count;
         }
         for (uint32_t i = form->ArrayOfForms.size - remaining; i < form->ArrayOfForms.size; ++i)
-            BGSSaveGameBuffer_SaveFormID_TESForm_u_int(apSaveGameBuffer, ((TESForm_1404b0d50**)form->ArrayOfForms.data)[i], 0);
+            BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, ((LocalTESForm**)form->ArrayOfForms.data)[i], 0);
     }
 }
 }   // namespace ns_BGSListForm_SaveGame
@@ -941,7 +941,7 @@ TESForm* BGSListForm_FindItemAtIndex(FormList* list, uint32_t index)
 }   // namespace ns_BGSListForm_FindItemAtIndex
 
 // @f4 0x1404b10a0
-namespace ns_lambda_ececaa8c_operator_call {
+namespace ns_BGSListForm_lambda_ececaa8c_operator_call {
 struct SaveReader;
 struct Form;
 
@@ -960,7 +960,7 @@ void* TESForm_GetFile(SaveReader* reader, int32_t index);
 void TESForm_AddCompileIndex(uint32_t* formId, void* mapping);
 Form* TESForm_GetFormByNumericID(uint32_t formId);
 
-int lambda_ececaa8c_operator_call(LoadContext* context, FormReference* reference, bool* missing)
+int BGSListForm_lambda_ececaa8c_operator_call(LoadContext* context, FormReference* reference, bool* missing)
 {
     uint32_t formId = reference->formId;
     void* mapping = TESForm_GetFile(context->reader, -1);
@@ -972,7 +972,7 @@ int lambda_ececaa8c_operator_call(LoadContext* context, FormReference* reference
         *missing = true;
     return 1;
 }
-}   // namespace ns_lambda_ececaa8c_operator_call
+}   // namespace ns_BGSListForm_lambda_ececaa8c_operator_call
 
 // @f4 0x1404b1110
 namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lambda_ececaa8c {
@@ -1038,13 +1038,13 @@ void RemovableArr::BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lamb
 }   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lambda_ececaa8c
 
 // @f4 0x1404b1280
-namespace ns_Find_TESForm_BSTArrayHeapAllocator_TESForm_BSTArray_TESForm_BSTArrayHeapAllocator_TESForm_u_int {
+namespace ns_Find_TESForm_BSTArrayHeapAllocator_TESForm_uint {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_TESForm_BSTArrayHeapAllocator_TESForm_BSTArray_TESForm_BSTArrayHeapAllocator_TESForm_u_int(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_TESForm_BSTArrayHeapAllocator_TESForm_uint(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -1053,7 +1053,7 @@ int32_t Find_TESForm_BSTArrayHeapAllocator_TESForm_BSTArray_TESForm_BSTArrayHeap
     }
     return index;
 }
-}   // namespace ns_Find_TESForm_BSTArrayHeapAllocator_TESForm_BSTArray_TESForm_BSTArrayHeapAllocator_TESForm_u_int
+}   // namespace ns_Find_TESForm_BSTArrayHeapAllocator_TESForm_uint
 
 // @f4 0x1404b12d0
 namespace ns_ConcreteFormFactory_BGSListForm_94_ctor {

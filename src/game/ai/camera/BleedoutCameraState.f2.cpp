@@ -105,13 +105,13 @@ public:
     float fRandHeading;      // 0x17c
 };
 
-extern NiPoint3 NiPoint3_ZERO_2;   // NiPoint3::ZERO
+extern NiPoint3 NiPoint3_ZERO;   // NiPoint3::ZERO
 
 // src: PC_PDB_2019 0x141242bf0
 bool BleedoutCameraState::UpdateTranslation(NiPoint3& arTranslation, const NiMatrix3& arRotation) const
 {
     GetTargetPos(arTranslation);
-    if (arTranslation == NiPoint3_ZERO_2)
+    if (arTranslation == NiPoint3_ZERO)
         return true;
     arTranslation += NiPoint3(0.0f, -fZoom, 0.0f) * arRotation;
     NiPoint3 casterOrigin = arTranslation;

@@ -1,437 +1,296 @@
 // Functions of Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <intrin.h>
-#include <new>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
-// @f4 0x1415d7f80
-namespace ns_hkLocalArray_dtor_hknpCompressedMeshShape {
-extern "C" void* (__stdcall* __imp_TlsGetValue)(unsigned long dwTlsIndex);
+// @f4 0x14157c800
+namespace ns_hknpCompressedMeshShape_queryAabbImpl_hkArray {
+struct hknpCompressedMeshShapeTree {
+  char m_nodes[16];
+  hkAabb m_domain;
+  int m_numPrimitiveKeys, m_bitsPerKey;
+};
+struct hkcdSimdTree {
+  struct Node {
+    char bounds[112];
+    __m128 lx, hx;
+  };
+  struct LeafCollector {
+    virtual ~LeafCollector() {}
+    virtual void addLeaves(const unsigned *, int) = 0;
+  };
+  int m_storage;
+  Node *m_nodes;
+};
+struct hknpCompressedMeshShapeData {
+  char m_reference[16];
+  hknpCompressedMeshShapeTree m_tree;
+  char m_sections[0xb0 - 0x10 - sizeof(hknpCompressedMeshShapeTree)];
+  hkcdSimdTree m_simdTree;
+};
+struct hknpCollisionQueryContext {
+  void *m_dispatcher, *m_shapeTagCodec;
+};
+struct hknpAabbQuery {
+  char m_filter[32];
+  hkAabb m_aabb;
+};
+struct hknpQueryFilterData;
+struct hknpShapeQueryInfo {
+  char m_shapeInfo[40];
+  void *m_shapeKeyMask;
+};
+class hknpCompressedMeshShape {
+  char m_shape[0x58];
+  hknpCompressedMeshShapeData *m_data;
 
-// src: PC_PDB_2019 0x1415d7f80
-extern unsigned int hkMemoryRouter_s_memoryRouter;
-
-class hkContainerHeapAllocator
-{
 public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
+  virtual void queryAabbImpl(hknpCollisionQueryContext *, const hknpAabbQuery &,
+                             const hknpShapeQueryInfo &,
+                             const hknpQueryFilterData &,
+                             const hknpShapeQueryInfo &, hkArray<unsigned> *,
+                             hkAabb *) const;
 };
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-class hkLifoAllocator
-{
+extern const __m128 hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64;
+struct MeshDecoder {
+  __m128 m_sharedParms[2], m_packedParms[2];
+  const hknpCompressedMeshShapeTree *m_mesh;
+  const void *m_section, *m_primitives, *m_packedVertices, *m_sharedVertices,
+      *m_sharedVerticesIndex, *m_primitiveDataRuns;
+  int m_firstSharedIndex, m_sectionIndex, m_nodeSectionIndex;
+  MeshDecoder() {
+    m_sharedParms[0] = _mm_setzero_ps();
+    m_sharedParms[1] = _mm_setzero_ps();
+    m_packedParms[0] = _mm_setzero_ps();
+    m_packedParms[1] = _mm_setzero_ps();
+    m_mesh = 0;
+    m_section = 0;
+    m_primitives = 0;
+    m_packedVertices = 0;
+    m_sharedVertices = 0;
+    m_sharedVerticesIndex = 0;
+    m_primitiveDataRuns = 0;
+    m_firstSharedIndex = 0;
+    m_sectionIndex = -1;
+    m_nodeSectionIndex = -1;
+  }
+  void initialize(const hknpCompressedMeshShapeTree &tree) {
+    m_mesh = &tree;
+    m_sharedParms[1] =
+        _mm_sub_ps(tree.m_domain.m_max.m_quad, tree.m_domain.m_min.m_quad);
+    m_sharedParms[0] = tree.m_domain.m_min.m_quad;
+    m_sharedParms[1] = _mm_mul_ps(m_sharedParms[1], hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64);
+  }
+};
+class hknpCompressedMeshShapeInternals {
 public:
-	static void free(void* p, int numBytes)
-	{
-		int iSize = (numBytes + 0x7F) & ~0x7F;
-		hkLifoAllocator* pAlloc = (hkLifoAllocator*)__imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-		int iSize16 = (iSize + 0xF) & ~0xF;
-		if (iSize <= pAlloc->m_iBlockSize
-			&& (char*)p + iSize16 == pAlloc->m_pCur
-			&& pAlloc->m_pBlockStart != p)
-		{
-			pAlloc->m_pCur = (char*)p;
-			return;
-		}
-		pAlloc->slowBlockFree(p, iSize16);
-	}
-
-	char m_pad0[0x10];
-	int m_iBlockSize;
-	char m_pad1[4];
-	char* m_pCur;
-	char m_pad2[8];
-	void* m_pBlockStart;
-
-protected:
-	void slowBlockFree(void* p, int numBytes);
+  template <class T> struct AabbOverlaps : hkcdSimdTree::LeafCollector {
+    MeshDecoder m_decoder;
+    int m_bitsShift;
+    void *m_mask;
+    hknpCollisionQueryContext *m_queryContext;
+    const hknpAabbQuery *m_query;
+    const hknpShapeQueryInfo *m_queryShapeInfo;
+    const hknpCompressedMeshShape *m_targetShape;
+    const hknpShapeQueryInfo *m_targetShapeInfo;
+    void *m_shapeTagCodec;
+    const hknpQueryFilterData *m_targetShapeFilterData;
+    T *m_collector;
+    virtual void addLeaves(const unsigned *, int);
+  };
 };
-
-struct Elem
-{
-	char m_pad[8];
+typedef hknpCompressedMeshShapeInternals::AabbOverlaps<hkArray<unsigned>>
+    MeshQuery;
+extern void hkcdTreeQueries_aabbOverlapsNearMiss_hknpCompressedMeshShapeTree_hknpCompressedMeshShapeInternals_hkArray(const hknpCompressedMeshShapeTree &, const hkAabb &,
+                          void *, hkAabb &);
+extern void hkcdSimdTree_aabbOverlaps_OutOfLine(const hkcdSimdTree *, const hkAabb &, void *,
+                          unsigned);
+extern void hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_hkArray(const hknpCompressedMeshShapeTree &, void *, void *);
+struct TreeSlot {
+  hkAabb m_bounds;
+  int m_index;
 };
+template <class T> class hkLocalArray : public hkArray<T> {
+  T *m_localMemory;
+  int m_initialCapacity;
 
-template <typename T, typename A>
-class hkArray
-{
 public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray()
-	{
-		m_size = 0;
-		if (m_capacityAndFlags >= 0)
-		{
-			A& alloc = hkContainerHeapAllocator_s_alloc;
-			alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-		}
-		m_data = 0;
-		m_capacityAndFlags = 0x80000000;
-	}
+  __forceinline hkLocalArray(int n) : m_initialCapacity(n) {
+    this->m_data = n ? hkAllocateStack<T>(n) : 0;
+    this->m_capacityAndFlags = n | this->DONT_DEALLOCATE_FLAG;
+    m_localMemory = this->m_data;
+  }
+  __forceinline ~hkLocalArray() {
+    if (m_localMemory == this->m_data)
+      this->clear();
+    hkDeallocateStack(m_localMemory, m_initialCapacity);
+  }
 };
-
-template <typename T>
-class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>
-{
-public:
-	T* m_pLocal;
-	int m_iLocalSize;
-
-	~hkLocalArray()
-	{
-		if (m_pLocal == this->m_data)
-			this->m_size = 0;
-
-		hkLifoAllocator::free(m_pLocal, m_iLocalSize * (int)sizeof(T));
-	}
+struct OverlapWrapper {
+  MeshQuery &m_query;
+  hkAabb m_aabb;
 };
-
-template class hkLocalArray<Elem>;
-}   // namespace ns_hkLocalArray_dtor_hknpCompressedMeshShape
-
-// @f4 0x1415d82e0
-namespace ns_hkcdStaticMeshTreeBase_BuildMapping_dtor {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytes);
-    virtual void bufFree(void* p, int numBytes);
-};
-extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkResult { hkResult() {} hkResult(int e) : m_enum(e) {} int m_enum; };
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void clear() { m_size = 0; }
-    static __forceinline void destruct(T* p, int n) {
-        for (int64_t i = n - 1; i >= 0; --i)
-            p[i].~T();
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    hkResult reserve(int n) {
-        const int cap = this->getCapacity();
-        if (cap < n) {
-            int cc = (n < 2 * cap) ? 2 * cap : n;
-            return hkArrayUtil::_reserve(Allocator::get(), this, cc, sizeof(T));
-        }
-        return hkResult(0);
-    }
-    void clearAndDeallocate();
-    __forceinline ~hkArray() {
-        this->m_size = 0;
-        releaseMemory();
-    }
-    void releaseMemory() {
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(this->m_data, this->getCapacity() * sizeof(T));
-        this->m_data = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
-};
-class hkcdStaticMeshTreeBase {
-public:
-    struct BuildMapping {
-        ~BuildMapping();
-        hkArray<int, hkContainerHeapAllocator> m_triangleMapping;   // 00
-        hkArray<int, hkContainerHeapAllocator> m_sectionMapping;    // 10
-        hkArray<uint8_t, hkContainerHeapAllocator> m_flags;         // 20
-    };
-};
-
-// src: PC_PDB_2019 0x1415d82e0
-hkcdStaticMeshTreeBase::BuildMapping::~BuildMapping() {
+// src: PC_PDB_2019 0x14157c800
+void hknpCompressedMeshShape::queryAabbImpl(
+    hknpCollisionQueryContext *queryContext, const hknpAabbQuery &query,
+    const hknpShapeQueryInfo &queryShapeInfo,
+    const hknpQueryFilterData &targetShapeFilterData,
+    const hknpShapeQueryInfo &targetShapeInfo, hkArray<unsigned> *hits,
+    hkAabb *nmpInOut) const {
+  MeshQuery cmsQuery;
+  const hknpCompressedMeshShapeTree &tree = m_data->m_tree;
+  cmsQuery.m_decoder.initialize(tree);
+  cmsQuery.m_bitsShift = 32 - tree.m_bitsPerKey;
+  cmsQuery.m_mask = targetShapeInfo.m_shapeKeyMask;
+  cmsQuery.m_queryContext = queryContext;
+  cmsQuery.m_query = &query;
+  cmsQuery.m_queryShapeInfo = &queryShapeInfo;
+  cmsQuery.m_targetShape = this;
+  cmsQuery.m_targetShapeInfo = &targetShapeInfo;
+  cmsQuery.m_shapeTagCodec = queryContext->m_shapeTagCodec;
+  cmsQuery.m_targetShapeFilterData = &targetShapeFilterData;
+  cmsQuery.m_collector = hits;
+  if (nmpInOut)
+    hkcdTreeQueries_aabbOverlapsNearMiss_hknpCompressedMeshShapeTree_hknpCompressedMeshShapeInternals_hkArray(tree, query.m_aabb, &cmsQuery, *nmpInOut);
+  else if (_mm_movemask_ps(_mm_cmple_ps(m_data->m_simdTree.m_nodes->lx,
+                                        m_data->m_simdTree.m_nodes->hx)))
+    hkcdSimdTree_aabbOverlaps_OutOfLine(&m_data->m_simdTree, query.m_aabb, &cmsQuery, 1);
+  else {
+    OverlapWrapper wrapper = {cmsQuery, query.m_aabb};
+    hkLocalArray<TreeSlot> stack(64);
+    hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_hkArray(tree, &stack, &wrapper);
+  }
 }
-}   // namespace ns_hkcdStaticMeshTreeBase_BuildMapping_dtor
+}   // namespace ns_hknpCompressedMeshShape_queryAabbImpl_hkArray
 
-// @f4 0x1415d8850
-namespace ns_hkcdStaticMeshTreeBase_dtor {
-// src: PC_PDB_2019 0x1415d8850
-
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void f08();
-    virtual void f10();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
+// @f4 0x1415e34a0
+namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_detachBranch {
+namespace hkcdDynamicTree {
+template <class Index> struct CodecRaw {
+  hkAabb m_aabb;
+  Index m_parent, m_children[2];
+  const hkAabb &getAabb() const { return m_aabb; }
+  Index getParent() const { return m_parent; }
+  void setAabb(const hkAabb &bounds) { m_aabb = bounds; }
+  void setParent(Index p) { m_parent = p; }
+  void setChild(int i, Index v) { m_children[i] = v; }
+  Index getChild(int i) const { return m_children[i]; }
+  hkBool32 isInternal() const { return static_cast<hkBool32>(m_children[0]); }
 };
-
-extern "C" char hkContainerHeapAllocator_s_alloc[];
-
-struct hkContainerHeapAllocator {
-    static __forceinline hkMemoryAllocator& get() {
-        return *reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
+struct CodecRawUlong : CodecRaw<hkUlong> {};
+struct AnisotropicMetric {};
+template <int Fixed, class Metric, class Node> struct DynamicStorage : Metric {
+  hkArray<Node> m_nodes;
+  hkUlong m_firstFree;
+  hkResult reserveNodes(int);
+  void releaseAll() {
+    m_nodes.clearAndDeallocate();
+    m_firstFree = 0;
+  }
+  hkUlong allocateNode() {
+    if (!m_firstFree)
+      reserveNodes(1);
+    hkUlong result = m_firstFree;
+    const Node &first = m_nodes[static_cast<int>(m_firstFree)];
+    m_firstFree = *reinterpret_cast<const hkUlong *>(&first.m_aabb);
+    return result;
+  }
+  void releaseNode(hkUlong id) {
+    *reinterpret_cast<hkUlong *>(&m_nodes[static_cast<int>(id)]) = m_firstFree;
+    m_firstFree = id;
+  }
+};
+struct DynamicStoragePtr : DynamicStorage<0, AnisotropicMetric, CodecRawUlong> {
+};
+template <class Storage> struct Tree : Storage {
+  unsigned m_numLeaves, m_path;
+  hkUlong m_root;
+  const CodecRawUlong *getNode(hkUlong index, bool useCache = true) const {
+    return m_nodes.begin() + index;
+  }
+  CodecRawUlong *getNode(hkUlong index, bool useCache = true) {
+    return m_nodes.begin() + index;
+  }
+  hkUlong next(hkUlong current, hkUlong root) {
+    if (!current)
+      return 0;
+    if (getNode(current)->isInternal())
+      return getNode(current)->m_children[0];
+    hkUlong previous = current, parent = getNode(current)->m_parent;
+    while (parent != root && getNode(parent)->m_children[1] == previous) {
+      previous = parent;
+      parent = getNode(previous)->m_parent;
     }
-};
-
-template <class T>
-struct hkPodArray {
-    T* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    __forceinline ~hkPodArray() {
-        int32_t cap = m_capacityAndFlags;
-        m_size = 0;
-        if ((cap & static_cast<int32_t>(0x80000000u)) == 0) {
-            hkContainerHeapAllocator::get().bufFree(m_data, (cap & 0x3fffffff) * static_cast<int32_t>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
+    hkUlong sibling = parent ? getNode(parent)->m_children[1] : previous;
+    return parent == root && sibling == previous ? 0 : sibling;
+  }
+  __forceinline void collectNodes(hkUlong node, hkArray<hkUlong> &nodes) {
+    if (node) {
+      nodes.pushBack(node);
+      if (getNode(node)->isInternal()) {
+        for (hkUlong current = getNode(node)->m_children[0]; current;
+             current = next(current, node))
+          nodes.pushBack(current);
+      }
     }
+  }
+  void cloneNode(hkUlong id, const CodecRawUlong &source) {
+    hkAabb bounds = source.getAabb();
+    CodecRawUlong *dest = getNode(id);
+    hkUlong parent = source.getParent();
+    hkUlong left = source.getChild(0);
+    hkUlong right = source.getChild(1);
+    dest->setAabb(bounds);
+    dest->setParent(parent);
+    dest->setChild(0, left);
+    dest->setChild(1, right);
+  }
+  void clear() {
+    Storage::releaseAll();
+    m_root = 0;
+    m_numLeaves = 0;
+    m_path = 0;
+  }
+  void detachBranch(hkUlong node, hkUlong leafData, Tree &branchOut);
 };
-
-template <class T>
-struct hkObjArray {
-    T* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    __forceinline ~hkObjArray() {
-        T* data = m_data;
-        for (int32_t i = m_size - 1; i >= 0; --i) {
-            data[i].~T();
-        }
-        int32_t cap = m_capacityAndFlags;
-        m_size = 0;
-        if ((cap & static_cast<int32_t>(0x80000000u)) == 0) {
-            hkContainerHeapAllocator::get().bufFree(m_data, (cap & 0x3fffffff) * static_cast<int32_t>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
+template <>
+// src: PC_PDB_2019 0x1415e34a0
+void Tree<DynamicStoragePtr>::detachBranch(hkUlong node, hkUlong leafData,
+                                           Tree &branchOut) {
+  branchOut.clear();
+  hkArray<hkUlong> nodes;
+  collectNodes(node, nodes);
+  hkPointerMap<int, int> indexMap;
+  indexMap.reserve(nodes.getSize());
+  for (int i = 0; i < nodes.getSize(); ++i) {
+    hkUlong oldIndex = nodes[i];
+    hkUlong newIndex = branchOut.allocateNode();
+    CodecRawUlong *nodePtr = getNode(oldIndex);
+    int leaf = !nodePtr->isInternal();
+    indexMap.insert(static_cast<int>(nodes[i]), static_cast<int>(newIndex));
+    branchOut.cloneNode(newIndex, *nodePtr);
+    branchOut.m_numLeaves += leaf;
+    m_numLeaves -= leaf;
+    if (i)
+      releaseNode(oldIndex);
+    else {
+      ++m_numLeaves;
+      nodePtr->setChild(1, leafData);
+      nodePtr->setChild(0, 0);
+      branchOut.m_root = newIndex;
     }
-};
-
-struct Elem5 {
-    uint8_t b[5];
-};
-
-struct Elem96 {
-    hkPodArray<uint32_t> m_unk00;
-    uint8_t unk10[0x50];
-};
-
-class hkcdStaticMeshTreeBase {
-public:
-    ~hkcdStaticMeshTreeBase();
-    hkPodArray<Elem5> m_unk00;            // +0x00
-    uint8_t unk10[0x30];                  // +0x10
-    hkObjArray<Elem96> m_unk40;           // +0x40
-    hkPodArray<uint32_t> m_unk50;         // +0x50
-    hkPodArray<uint16_t> m_unk60;         // +0x60
-};
-
-hkcdStaticMeshTreeBase::~hkcdStaticMeshTreeBase() {
+  }
+  for (int i = 0; i < nodes.getSize(); ++i) {
+    CodecRawUlong &n = *branchOut.getNode(
+        indexMap.getValue(indexMap.findKey(static_cast<int>(nodes[i]))));
+    n.setParent(indexMap.getWithDefault(static_cast<int>(n.getParent()), 0));
+    if (n.isInternal()) {
+      n.setChild(0, indexMap.getValue(
+                        indexMap.findKey(static_cast<int>(n.getChild(0)))));
+      n.setChild(1, indexMap.getValue(
+                        indexMap.findKey(static_cast<int>(n.getChild(1)))));
+    }
+  }
 }
-}   // namespace ns_hkcdStaticMeshTreeBase_dtor
-
-// @f4 0x1415db950
-namespace ns_hkArrayBase_hkPointerMap_int_int_hkContainerHeapAllocator_setSize {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
-
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    // (Havok declares these HK_FORCE_INLINE.)
-    template<typename T>
-    static __forceinline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-
-    template<typename T>
-    static __forceinline void construct(T* t, int n)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            new (t + i) T();
-        }
-    }
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc)
-    {
-        clear();
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        {
-            alloc.bufFree(m_data, getCapacity() * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    // Resizes to n elements, destroying removed ones and default-constructing new ones.
-    // src: PC_PDB_2019 0x1415db950
-    void _setSize(hkMemoryAllocator& alloc, int n)
-    {
-        _reserve(alloc, n);
-        hkArrayUtil::destruct(m_data + n, m_size - n);
-        hkArrayUtil::construct(m_data + m_size, n - m_size);
-        m_size = n;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-struct hkContainerHeapAllocator
-{
-    struct Allocator : public hkMemoryAllocator
-    {
-    };
-
-    static hkMemoryAllocator& get(const void*);
-};
-
-// hkContainerHeapAllocator::s_alloc
-extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
-
-inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    hkArray()
-    {
-        this->m_data = 0;
-        this->m_size = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
-
-    ~hkArray()
-    {
-        this->_clearAndDeallocate(Allocator::get(this));
-    }
-};
-
-typedef unsigned __int64 hkUlong;
-
-template<typename KEY>
-struct hkMapOperations
-{
-};
-
-template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
-class hkMapBase
-{
-public:
-    struct Pair
-    {
-        KEY key;
-        VAL val;
-    };
-
-    hkMapBase() : m_elem(0), m_numElems(0), m_hashMod(-1) {}
-    ~hkMapBase();
-
-    void clearAndDeallocate(hkMemoryAllocator& alloc);
-
-    Pair* m_elem;
-    int   m_numElems;
-    int   m_hashMod;
-};
-
-template<typename KEY, typename VAL, typename OPS, typename Allocator>
-class hkMap : public hkMapBase<KEY, VAL, OPS>
-{
-public:
-    ~hkMap()
-    {
-        this->clearAndDeallocate(Allocator::get(this));
-    }
-};
-
-template<typename K, typename V, typename Allocator>
-class hkPointerMap
-{
-public:
-    hkMap<hkUlong, hkUlong, hkMapOperations<hkUlong>, Allocator> m_map;
-};
-
-template void hkArrayBase<hkPointerMap<int, int, hkContainerHeapAllocator> >::_setSize(hkMemoryAllocator& alloc, int n);
-}   // namespace ns_hkArrayBase_hkPointerMap_int_int_hkContainerHeapAllocator_setSize
+} // namespace hkcdDynamicTree
+}   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_detachBranch

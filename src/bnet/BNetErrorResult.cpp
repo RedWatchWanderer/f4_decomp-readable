@@ -10,8 +10,8 @@
 #include <type_traits>
 
 // @f4 0x1425f1220
-namespace ns_bnet_BNetErrorResult_ctor_bnet_BNetErrorResult {
-extern "C" void bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_3(void* self, void* src, void* arg);
+namespace ns_bnet_BNetErrorResult_ctor {
+extern "C" void bnet_impl_detail_FixedString_Append_char_256_0_uint64(void* self, void* src, void* arg);
 
 struct Src {
     uint64_t unk00;
@@ -27,20 +27,20 @@ struct Dst {
     uint8_t unk18;
 };
 
-extern "C" Dst* bnet_BNetErrorResult_ctor_bnet_BNetErrorResult(Dst* self, Src* src)
+extern "C" Dst* bnet_BNetErrorResult_ctor(Dst* self, Src* src)
 {
     self->unk00 = src->unk00;
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 8;
     *reinterpret_cast<uint64_t*>(p + 8) = 0;
     *reinterpret_cast<uint8_t*>(p + 0x10) = 0;
-    bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_3(p, reinterpret_cast<uint8_t*>(src) + 0x18, reinterpret_cast<void*>(src->unk10));
+    bnet_impl_detail_FixedString_Append_char_256_0_uint64(p, reinterpret_cast<uint8_t*>(src) + 0x18, reinterpret_cast<void*>(src->unk10));
     return self;
 }
-}   // namespace ns_bnet_BNetErrorResult_ctor_bnet_BNetErrorResult
+}   // namespace ns_bnet_BNetErrorResult_ctor
 
 // @f4 0x1425f1260
-namespace ns_bnet_BNetErrorResult_ctor_bnet_BNetError_char {
-extern "C" void bnet_impl_detail_FixedString_Append_6(void* self, void* arg);
+namespace ns_bnet_BNetErrorResult_ctor_BNetError {
+extern "C" void bnet_impl_detail_FixedString_Append_char_256_0(void* self, void* arg);
 
 struct Cls {
     void* unk00;
@@ -49,7 +49,7 @@ struct Cls {
     uint8_t unk18;
 };
 
-extern "C" Cls* bnet_BNetErrorResult_ctor_bnet_BNetError_char(Cls* self, void* a, void* b)
+extern "C" Cls* bnet_BNetErrorResult_ctor_BNetError(Cls* self, void* a, void* b)
 {
     self->unk00 = a;
     void* p = &self->unk08;
@@ -57,10 +57,10 @@ extern "C" Cls* bnet_BNetErrorResult_ctor_bnet_BNetError_char(Cls* self, void* a
     std::atomic_signal_fence(std::memory_order_seq_cst);
     *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(p) + 0x10) = 0;
     void* arg = b;
-    bnet_impl_detail_FixedString_Append_6(p, arg);
+    bnet_impl_detail_FixedString_Append_char_256_0(p, arg);
     return self;
 }
-}   // namespace ns_bnet_BNetErrorResult_ctor_bnet_BNetError_char
+}   // namespace ns_bnet_BNetErrorResult_ctor_BNetError
 
 // @f4 0x1425f4490
 namespace ns_bnet_BNetErrorResult_GetError {

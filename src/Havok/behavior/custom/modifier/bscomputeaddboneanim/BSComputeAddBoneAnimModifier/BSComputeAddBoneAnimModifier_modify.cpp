@@ -4,7 +4,7 @@
 #include "havok_base.h"
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 
 class hkMonitorStream {
 public:
@@ -275,5 +275,5 @@ void BSComputeAddBoneAnimModifier::modify(const hkbContext& context, hkbGenerato
         }
         hkDeallocateStack(storage, bytes);
     }
-    TIMER_INTERN(string_92);
+    TIMER_INTERN(str_Et);
 }

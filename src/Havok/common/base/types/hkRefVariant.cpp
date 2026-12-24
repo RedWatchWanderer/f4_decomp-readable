@@ -40,7 +40,7 @@ RefPtr* hkRefVariant_ctor(RefPtr* self, Object** source)
 }   // namespace ns_hkRefVariant_ctor_hkVariant
 
 // @f4 0x1418e1ef0
-namespace ns_hkRefVariant_ctor_void_hkClass {
+namespace ns_hkRefVariant_ctor_hkClass {
 class hkClass;
 
 // A reference-counted object: the reference count in the low 16 bits, the memory size and flags in the high 16 bits.
@@ -88,7 +88,7 @@ hkRefVariant::hkRefVariant(void* o, hkClass const* k)
 		m_object = static_cast<hkReferencedObject*>(o);
 	}
 }
-}   // namespace ns_hkRefVariant_ctor_void_hkClass
+}   // namespace ns_hkRefVariant_ctor_hkClass
 
 // @f4 0x1418e1f40
 namespace ns_hkRefVariant_set {

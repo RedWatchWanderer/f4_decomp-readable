@@ -13,7 +13,7 @@ class BSPathingRequest;
 
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern BSPathEventManager* BSTSingletonSDMBase_pinstanceS_285;
+extern BSPathEventManager* BSTSingletonSDMBase_pinstanceS_BSPathEventManager;
 
 void MemoryManager_UpdateInitState(char* apManager, uint32_t* apInitState);
 void MemoryManager_Deallocate(char* apManager, void* apMemory, bool abAligned);
@@ -63,13 +63,13 @@ struct CallbackTableBase
     CallbackEntry* pEntries;
 };
 
-void BSTScatterTableBase_dtor_BSPathEventManager(CallbackTableBase* apTable);
+void BSTScatterTableBase_dtor_BSPathingRequest_BSTArray(CallbackTableBase* apTable);
 
 // Pathing request -> callback id list; owns the lists.
 class CallbackMap
 {
 public:
-    ~CallbackMap() { BSTScatterTableBase_dtor_BSPathEventManager(&table); }
+    ~CallbackMap() { BSTScatterTableBase_dtor_BSPathingRequest_BSTArray(&table); }
 
     uint64_t uiHashState;
     CallbackTableBase table;
@@ -89,7 +89,7 @@ struct PathEventSourceBase : PathEventSource
 
 struct PathEventManagerSingleton
 {
-    ~PathEventManagerSingleton() { BSTSingletonSDMBase_pinstanceS_285 = 0; }
+    ~PathEventManagerSingleton() { BSTSingletonSDMBase_pinstanceS_BSPathEventManager = 0; }
 
     uint8_t ucSingletonState;
 };

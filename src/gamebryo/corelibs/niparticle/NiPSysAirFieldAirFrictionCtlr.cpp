@@ -11,11 +11,11 @@ namespace ns_NiPSysAirFieldAirFrictionCtlr_CreateClone {
 // NiPSysAirFieldAirFrictionCtlr::CreateClone (vtable slot 26): makes a new controller on the game
 // heap (memory context 0x3E) and copies the float-controller members into it.
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-void NiPSysModifierFloatCtlr_ctor_void(void* self);
+void NiPSysModifierFloatCtlr_ctor(void* self);
 void NiPSysModifierFloatCtlr_CopyMembers(void* self, void* clone, void* cloning);
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -26,8 +26,8 @@ struct NiCloningProcess;
 
 struct ContextSave_NiPSysAirFieldAirFrictionCtlr_CreateClone
 {
-	explicit ContextSave_NiPSysAirFieldAirFrictionCtlr_CreateClone(uint32_t a_context) : old(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = old; }
+	explicit ContextSave_NiPSysAirFieldAirFrictionCtlr_CreateClone(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = old; }
 	uint32_t old;
 };
 
@@ -45,7 +45,7 @@ NiObject* NiPSysAirFieldAirFrictionCtlr_CreateClone(NiPSysAirFieldAirFrictionCtl
 	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysAirFieldAirFrictionCtlr), 0, false);
 	NiPSysAirFieldAirFrictionCtlr* clone;
 	if (memory) {
-		NiPSysModifierFloatCtlr_ctor_void(memory);
+		NiPSysModifierFloatCtlr_ctor(memory);
 		clone = (NiPSysAirFieldAirFrictionCtlr*)memory;
 		clone->vtbl = &NiPSysAirFieldAirFrictionCtlr_vftable;
 	} else
@@ -132,20 +132,20 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-extern __declspec(thread) uint32_t etMemContextS_2; // the calling thread's current memory context
+extern __declspec(thread) uint32_t etMemContextS; // the calling thread's current memory context
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    MemoryContextScope(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 
     uint32_t previous;
 };
 
 struct NiPSysAirFieldAirFrictionCtlr;
 
-void NiPSysModifierFloatCtlr_ctor_void(NiPSysAirFieldAirFrictionCtlr* controller) throw(); // base class constructor
+void NiPSysModifierFloatCtlr_ctor(NiPSysAirFieldAirFrictionCtlr* controller) throw(); // base class constructor
 
 // src: RTTI
 struct NiPSysAirFieldAirFrictionCtlr
@@ -165,7 +165,7 @@ NiPSysAirFieldAirFrictionCtlr* NiPSysAirFieldAirFrictionCtlr_CreateObject()
         static_cast<NiPSysAirFieldAirFrictionCtlr*>(MemoryManager_Allocate(&MemoryManager::GetSingleton(), sizeof(NiPSysAirFieldAirFrictionCtlr), 0, false));
     if (controller)
     {
-        NiPSysModifierFloatCtlr_ctor_void(controller);
+        NiPSysModifierFloatCtlr_ctor(controller);
         controller->NiPSysAirFieldAirFrictionCtlr::NiPSysAirFieldAirFrictionCtlr();
         return controller;
     }
@@ -196,26 +196,26 @@ CombatInventoryItem* CombatInventoryItem::NiPSysAirFieldAirFrictionCtlr_ctor_cha
 }   // namespace ns_NiPSysAirFieldAirFrictionCtlr_ctor_char
 
 // @f4 0x141c67c50
-namespace ns_NiPSysAirFieldAirFrictionCtlr_ctor_void {
+namespace ns_NiPSysAirFieldAirFrictionCtlr_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiPSysAirFieldAirFrictionCtlr_vftable[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysAirFieldAirFrictionCtlr_ctor_void();
+    CombatInventoryItem* NiPSysAirFieldAirFrictionCtlr_ctor();
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor_void(CombatInventoryItem* item);
+void NiPSysModifierFloatCtlr_ctor(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysAirFieldAirFrictionCtlr_ctor_void()
+CombatInventoryItem* CombatInventoryItem::NiPSysAirFieldAirFrictionCtlr_ctor()
 {
-    NiPSysModifierFloatCtlr_ctor_void(this);
+    NiPSysModifierFloatCtlr_ctor(this);
     vftable = NiPSysAirFieldAirFrictionCtlr_vftable;
     return this;
 }
-}   // namespace ns_NiPSysAirFieldAirFrictionCtlr_ctor_void
+}   // namespace ns_NiPSysAirFieldAirFrictionCtlr_ctor
 
 // @f4 0x141c67c80
 namespace ns_NiPSysAirFieldAirFrictionCtlr_InterpTargetIsCorrectType {

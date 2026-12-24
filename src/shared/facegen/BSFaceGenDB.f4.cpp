@@ -14,8 +14,8 @@ namespace ns_BSFaceGenDB_TRI_DBTraits_Create {
 
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -100,7 +100,7 @@ void BSFaceGenDB::TRI::DBTraits::Create(BSTSmartPointer<BSResource::Stream>& ars
 }   // namespace ns_BSFaceGenDB_TRI_DBTraits_Create
 
 // @f4 0x14066f0e0
-namespace ns_FR2MatrixVTC_float_ctor_void {
+namespace ns_FR2MatrixVTC_float_ctor_BSFaceGenDB {
 extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void *container);
 // src: reasoned — initializes empty vector storage and clears its iterator
 // ownership.
@@ -113,7 +113,7 @@ VectorStateStorage::VectorStateStorage() : state(0) {
   imp_Orphan_all_Container_base0_std_QEAAXXZ(&values);
   values.clear();
 }
-}   // namespace ns_FR2MatrixVTC_float_ctor_void
+}   // namespace ns_FR2MatrixVTC_float_ctor_BSFaceGenDB
 
 // @f4 0x140670900
 namespace ns_FanFgFileDataS_dtor {
@@ -321,14 +321,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>* BSTSingletonSDMBase_pinstanceS_27;
+extern "C" BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>* BSTSingletonSDMBase_pinstanceS_TRI;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_27;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_TRI;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -421,14 +421,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>* BSTSingletonSDMBase_pinstanceS_27;
+extern "C" BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>* BSTSingletonSDMBase_pinstanceS_TRI;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_27;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_TRI;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -554,7 +554,7 @@ void BSTArray_FffTriStatMorphS_BSTArrayHeapAllocator_Clear(NamedEntryArray* arra
 }   // namespace ns_BSTArray_FffTriStatMorphS_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140672c80
-namespace ns_BSResource_Streamer_ConsumeToSchedule_BSFaceGenDB {
+namespace ns_BSResource_Streamer_ConsumeToSchedule_CoordData {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -608,8 +608,8 @@ struct AutoLightLock {
 
 } // namespace BSResource
 
-extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BSFaceGenDB(void* queue);
-extern void BSResource_Streamer_ScheduleRequest_BSFaceGenDB(void* streamer, BSResource::StreamRequest* req);
+extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_CoordData(void* queue);
+extern void BSResource_Streamer_ScheduleRequest_CoordData(void* streamer, BSResource::StreamRequest* req);
 
 namespace BSResource {
 
@@ -631,13 +631,13 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
     AutoLightLock guard(kLock);
     bool bScheduled = false;
 
-    for (StreamRequest* pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BSFaceGenDB(kQueue); pReq != 0; pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BSFaceGenDB(kQueue)) {
+    for (StreamRequest* pReq = BSTLocklessQueue_PtrMultiProdCons_Next_CoordData(kQueue); pReq != 0; pReq = BSTLocklessQueue_PtrMultiProdCons_Next_CoordData(kQueue)) {
         _mm_mfence();
         Entry* pEntry = pReq->pEntry;
         if (pEntry) {
             uint32_t state = pEntry->uiState & 0x70000000;
             if (state != 0x30000000 && state != 0x40000000 && state != 0x50000000) {
-                BSResource_Streamer_ScheduleRequest_BSFaceGenDB(this, pReq);
+                BSResource_Streamer_ScheduleRequest_CoordData(this, pReq);
                 uint32_t idx = (uint32_t)(((uintptr_t)pReq->pEntry >> 4) & 0x3ff);
                 uint32_t slot = 0x400;
                 uint32_t probes = 0x400;
@@ -668,10 +668,10 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_ConsumeToSchedule_BSFaceGenDB
+}   // namespace ns_BSResource_Streamer_ConsumeToSchedule_CoordData
 
 // @f4 0x140673800
-namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSFaceGenDB {
+namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSFaceGenDB_FG {
 // src: PDB 1.10.155
 
 class BSFixedString {
@@ -764,10 +764,10 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSFaceGenDB::FG::DBTraits
         }
     }
 }
-}   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSFaceGenDB
+}   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSFaceGenDB_FG
 
 // @f4 0x1406738b0
-namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSFaceGenDB_2 {
+namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_TRI {
 class BSFixedString
 {
 public:
@@ -900,10 +900,10 @@ void BSResource::EntryDBBase<ThisTraits>::EmptyLoadQueue() {
       ReleaseQueue.Push(pEntry);
   }
 }
-}   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSFaceGenDB_2
+}   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_TRI
 
 // @f4 0x140673ba0
-namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BSFaceGenDB {
+namespace ns_BSResource_EntryDBBase_ForceLoadEntry_CoordData {
 class BSFixedString {
 public:
     void* pData;
@@ -1003,10 +1003,10 @@ void BSResource::EntryDBBase<FGTraits>::ForceLoadEntry(FGEntry* apEntry, IEntryD
         ReleaseQueue.aQueues[ruiPrev & 31].Push(apEntry);
     }
 }
-}   // namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BSFaceGenDB
+}   // namespace ns_BSResource_EntryDBBase_ForceLoadEntry_CoordData
 
 // @f4 0x140674240
-namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSFaceGenDB {
+namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_CoordData {
 class BSFixedString {
 public:
     BSFixedString();
@@ -1215,10 +1215,10 @@ bool BSResource::EntryDBBase<
     }
     return bLoaded;
 }
-}   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSFaceGenDB
+}   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_CoordData
 
 // @f4 0x140674750
-namespace ns_BSResource_Streamer_PopBestRequest_BSFaceGenDB {
+namespace ns_BSResource_Streamer_PopBestRequest_CoordData {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -1285,14 +1285,14 @@ struct CArgs {
 
 } // namespace BSResource
 
-extern bool BSResource_Streamer_ConsumeToSchedule_BSFaceGenDB(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_BSFaceGenDB(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern void* BSFixedString_operator_assign_BSFixedString(void* dst, const void* src);
-extern void BSTIntrusiveRBTree_Remove_BSFaceGenDB(BSResource::StreamRequest* pReq);
-extern void BSResource_Streamer_ReleaseRequestList_BSFaceGenDB(void* streamer, BSResource::StreamRequest*& arpDeadHead);
+extern bool BSResource_Streamer_ConsumeToSchedule_CoordData(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_CoordData(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern void* BSFixedString_operator_assign(void* dst, const void* src);
+extern void BSTIntrusiveRBTree_Remove_CoordData(BSResource::StreamRequest* pReq);
+extern void BSResource_Streamer_ReleaseRequestList_CoordData(void* streamer, BSResource::StreamRequest*& arpDeadHead);
 
 inline BSResource::BSFixedString& BSResource::BSFixedString::operator=(const BSResource::BSFixedString& rhs) {
-    BSFixedString_operator_assign_BSFixedString(this, &rhs);
+    BSFixedString_operator_assign(this, &rhs);
     return *this;
 }
 
@@ -1318,11 +1318,11 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
     Entry* pResult = 0;
     StreamRequest* pDeadHead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_BSFaceGenDB(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_CoordData(this, &pDeadHead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSFaceGenDB(this, &pDeadHead);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_CoordData(this, &pDeadHead);
             if (pReq) {
                 pResult = pReq->pEntry;
                 *apArgs = aArgs[(uint32_t)(pReq - aRequests)];
@@ -1349,7 +1349,7 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                     }
                     pBestNode = next;
                 }
-                BSTIntrusiveRBTree_Remove_BSFaceGenDB(pReq);
+                BSTIntrusiveRBTree_Remove_CoordData(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
                 StreamRequest* oldHead = pDeadHead;
@@ -1359,17 +1359,17 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BSFaceGenDB(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_CoordData(this, &pDeadHead));
 
-    BSResource_Streamer_ReleaseRequestList_BSFaceGenDB(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_CoordData(this, pDeadHead);
     return pResult;
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_PopBestRequest_BSFaceGenDB
+}   // namespace ns_BSResource_Streamer_PopBestRequest_CoordData
 
 // @f4 0x140674900
-namespace ns_BSResource_Streamer_PopBestRequest_BSFaceGenDB_2 {
+namespace ns_BSResource_Streamer_PopBestRequest_TRI {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -1435,11 +1435,11 @@ struct CArgs {
 
 } // namespace BSResource
 
-extern bool BSResource_Streamer_ConsumeToSchedule_ModelLoader_2(void* streamer, BSResource::StreamRequest** appDeadHead) throw();
-extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_BSFaceGenDB_2(void* streamer, BSResource::StreamRequest** appDeadHead) throw();
-extern BSResource::Entry* BSResource_Streamer_AcquireEntry_ModelLoader_2(void* streamer, BSResource::StreamRequest* pReq, BSResource::CArgs* apArgs);
-extern void BSTIntrusiveRBTree_Remove_ModelLoader_2(BSResource::StreamRequest* pReq);
-extern void BSResource_Streamer_ReleaseRequestList_ModelLoader_2(void* streamer, BSResource::StreamRequest*& arpDeadHead) throw();
+extern bool BSResource_Streamer_ConsumeToSchedule_TRI(void* streamer, BSResource::StreamRequest** appDeadHead) throw();
+extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_TRI(void* streamer, BSResource::StreamRequest** appDeadHead) throw();
+extern BSResource::Entry* BSResource_Streamer_AcquireEntry_TRI(void* streamer, BSResource::StreamRequest* pReq, BSResource::CArgs* apArgs);
+extern void BSTIntrusiveRBTree_Remove_TRI(BSResource::StreamRequest* pReq);
+extern void BSResource_Streamer_ReleaseRequestList_TRI(void* streamer, BSResource::StreamRequest*& arpDeadHead) throw();
 
 namespace BSResource {
 
@@ -1460,13 +1460,13 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
     Entry* pResult = 0;
     StreamRequest* pDeadHead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_ModelLoader_2(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_TRI(this, &pDeadHead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSFaceGenDB_2(this, &pDeadHead);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_TRI(this, &pDeadHead);
             if (pReq) {
-                pResult = BSResource_Streamer_AcquireEntry_ModelLoader_2(this, pReq, apArgs);
+                pResult = BSResource_Streamer_AcquireEntry_TRI(this, pReq, apArgs);
                 if (pReq == pBestNode) {
                     StreamRequest* cur = pReq;
                     StreamRequest* next = 0;
@@ -1488,7 +1488,7 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                     }
                     pBestNode = next;
                 }
-                BSTIntrusiveRBTree_Remove_ModelLoader_2(pReq);
+                BSTIntrusiveRBTree_Remove_TRI(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
                 StreamRequest* oldHead = pDeadHead;
@@ -1498,17 +1498,17 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_ModelLoader_2(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_TRI(this, &pDeadHead));
 
-    BSResource_Streamer_ReleaseRequestList_ModelLoader_2(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_TRI(this, pDeadHead);
     return pResult;
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_PopBestRequest_BSFaceGenDB_2
+}   // namespace ns_BSResource_Streamer_PopBestRequest_TRI
 
 // @f4 0x140674a90
-namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSFaceGenDB {
+namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSFaceGenDB_FG {
 // Pops streamer requests of at least the given priority and loads them until one load fails to complete
 // or the streamer has nothing left; returns whether any request was popped.
 
@@ -1672,10 +1672,10 @@ bool BSResource::EntryDBBase<Traits>::PopIfSameOrBetter(uint32_t aPriority, bool
 template bool BSResource::EntryDBBase<
     BSResource::EntryDBTraits<BSFaceGenDB::FG::DBTraits, BSResource::EntryDB<BSFaceGenDB::FG::DBTraits > > >::
     PopIfSameOrBetter(uint32_t aPriority, bool abSkipIfBusy);
-}   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSFaceGenDB
+}   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSFaceGenDB_FG
 
 // @f4 0x140674b70
-namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSFaceGenDB_2 {
+namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_TRI {
 // Pops streamer requests of at least the given priority and loads them until one load fails to complete
 // or the streamer has nothing left; returns whether any request was popped.
 
@@ -1850,10 +1850,10 @@ bool BSResource::EntryDBBase<Traits>::PopIfSameOrBetter(uint32_t aPriority, bool
 template bool BSResource::EntryDBBase<
     BSResource::EntryDBTraits<BSFaceGenDB::TRI::DBTraits, BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits > > >::
     PopIfSameOrBetter(uint32_t aPriority, bool abSkipIfBusy);
-}   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSFaceGenDB_2
+}   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_TRI
 
 // @f4 0x140674dd0
-namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BSFaceGenDB {
+namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_CoordData {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -1920,14 +1920,14 @@ struct CArgs {
 
 } // namespace BSResource
 
-extern bool BSResource_Streamer_ConsumeToSchedule_BSFaceGenDB(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_BSFaceGenDB(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern void* BSFixedString_operator_assign_BSFixedString(void* dst, const void* src);
-extern void BSTIntrusiveRBTree_Remove_BSFaceGenDB(BSResource::StreamRequest* pReq);
-extern void BSResource_Streamer_ReleaseRequestList_BSFaceGenDB(void* streamer, BSResource::StreamRequest*& arpDeadHead);
+extern bool BSResource_Streamer_ConsumeToSchedule_CoordData(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_CoordData(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern void* BSFixedString_operator_assign(void* dst, const void* src);
+extern void BSTIntrusiveRBTree_Remove_CoordData(BSResource::StreamRequest* pReq);
+extern void BSResource_Streamer_ReleaseRequestList_CoordData(void* streamer, BSResource::StreamRequest*& arpDeadHead);
 
 inline BSResource::BSFixedString& BSResource::BSFixedString::operator=(const BSResource::BSFixedString& rhs) {
-    BSFixedString_operator_assign_BSFixedString(this, &rhs);
+    BSFixedString_operator_assign(this, &rhs);
     return *this;
 }
 
@@ -1953,11 +1953,11 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
     Entry* pResult = 0;
     StreamRequest* pDeadHead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_BSFaceGenDB(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_CoordData(this, &pDeadHead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSFaceGenDB(this, &pDeadHead);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_CoordData(this, &pDeadHead);
             if (pReq && (uint32_t)(pReq->uiKey >> 32) <= auiPriority) {
                 pResult = pReq->pEntry;
                 *apArgs = aArgs[(uint32_t)(pReq - aRequests)];
@@ -1984,7 +1984,7 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
                     }
                     pBestNode = next;
                 }
-                BSTIntrusiveRBTree_Remove_BSFaceGenDB(pReq);
+                BSTIntrusiveRBTree_Remove_CoordData(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
                 StreamRequest* oldHead = pDeadHead;
@@ -1994,17 +1994,17 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BSFaceGenDB(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_CoordData(this, &pDeadHead));
 
-    BSResource_Streamer_ReleaseRequestList_BSFaceGenDB(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_CoordData(this, pDeadHead);
     return pResult;
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BSFaceGenDB
+}   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_CoordData
 
 // @f4 0x140674fb0
-namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BSFaceGenDB_2 {
+namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_TRI {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -2070,11 +2070,11 @@ struct CArgs {
 
 } // namespace BSResource
 
-extern bool BSResource_Streamer_ConsumeToSchedule_ModelLoader_2(void* streamer, BSResource::StreamRequest** appDeadHead) throw();
-extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_BSFaceGenDB_2(void* streamer, BSResource::StreamRequest** appDeadHead) throw();
-extern BSResource::Entry* BSResource_Streamer_AcquireEntry_ModelLoader_2(void* streamer, BSResource::StreamRequest* pReq, BSResource::CArgs* apArgs);
-extern void BSTIntrusiveRBTree_Remove_ModelLoader_2(BSResource::StreamRequest* pReq);
-extern void BSResource_Streamer_ReleaseRequestList_ModelLoader_2(void* streamer, BSResource::StreamRequest*& arpDeadHead) throw();
+extern bool BSResource_Streamer_ConsumeToSchedule_TRI(void* streamer, BSResource::StreamRequest** appDeadHead) throw();
+extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_TRI(void* streamer, BSResource::StreamRequest** appDeadHead) throw();
+extern BSResource::Entry* BSResource_Streamer_AcquireEntry_TRI(void* streamer, BSResource::StreamRequest* pReq, BSResource::CArgs* apArgs);
+extern void BSTIntrusiveRBTree_Remove_TRI(BSResource::StreamRequest* pReq);
+extern void BSResource_Streamer_ReleaseRequestList_TRI(void* streamer, BSResource::StreamRequest*& arpDeadHead) throw();
 
 namespace BSResource {
 
@@ -2095,13 +2095,13 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
     Entry* pResult = 0;
     StreamRequest* pDeadHead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_ModelLoader_2(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_TRI(this, &pDeadHead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSFaceGenDB_2(this, &pDeadHead);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_TRI(this, &pDeadHead);
             if (pReq && (uint32_t)(pReq->uiKey >> 32) <= auiPriority) {
-                pResult = BSResource_Streamer_AcquireEntry_ModelLoader_2(this, pReq, apArgs);
+                pResult = BSResource_Streamer_AcquireEntry_TRI(this, pReq, apArgs);
                 if (pReq == pBestNode) {
                     StreamRequest* cur = pReq;
                     StreamRequest* next = 0;
@@ -2123,7 +2123,7 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
                     }
                     pBestNode = next;
                 }
-                BSTIntrusiveRBTree_Remove_ModelLoader_2(pReq);
+                BSTIntrusiveRBTree_Remove_TRI(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
                 StreamRequest* oldHead = pDeadHead;
@@ -2133,17 +2133,17 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_ModelLoader_2(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_TRI(this, &pDeadHead));
 
-    BSResource_Streamer_ReleaseRequestList_ModelLoader_2(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_TRI(this, pDeadHead);
     return pResult;
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BSFaceGenDB_2
+}   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_TRI
 
 // @f4 0x140675990
-namespace ns_BSResource_Streamer_ReleaseRequest_BSFaceGenDB {
+namespace ns_BSResource_Streamer_ReleaseRequest_CoordData {
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class R> class BSTSmartPointer { public: T* pObject; };
 class BSFixedString {
@@ -2204,14 +2204,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BSFaceGenDB::FG::DBTraits>* BSTSingletonSDMBase_pinstanceS_91;
+extern "C" BSResource::EntryDB<BSFaceGenDB::FG::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSFaceGenDB_FG;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_91;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_BSFaceGenDB_FG;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -2252,10 +2252,10 @@ void BSResource::Streamer<BSResource::TargetHandle, 512>::ReleaseRequest(
 {
     ReleaseRequestImpl(apReq);
 }
-}   // namespace ns_BSResource_Streamer_ReleaseRequest_BSFaceGenDB
+}   // namespace ns_BSResource_Streamer_ReleaseRequest_CoordData
 
 // @f4 0x140675a40
-namespace ns_BSResource_Streamer_ReleaseRequestList_BSFaceGenDB {
+namespace ns_BSResource_Streamer_ReleaseRequestList_CoordData {
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class R> class BSTSmartPointer { public: T* pObject; };
 class BSFixedString {
@@ -2316,14 +2316,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BSFaceGenDB::FG::DBTraits>* BSTSingletonSDMBase_pinstanceS_91;
+extern "C" BSResource::EntryDB<BSFaceGenDB::FG::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSFaceGenDB_FG;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_91;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_BSFaceGenDB_FG;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -2371,10 +2371,10 @@ void BSResource::Streamer<BSResource::TargetHandle, 512>::ReleaseRequestList(
     }
     apHead = 0;
 }
-}   // namespace ns_BSResource_Streamer_ReleaseRequestList_BSFaceGenDB
+}   // namespace ns_BSResource_Streamer_ReleaseRequestList_CoordData
 
 // @f4 0x1406768c0
-namespace ns_BSResource_Streamer_Request_BSFaceGenDB_2 {
+namespace ns_BSResource_Streamer_Request_TRI {
 namespace BSStringPool { class Entry; }
 
 class BSFixedString {
@@ -2523,4 +2523,4 @@ bool BSResource::Streamer<BSResource::TriHandle, 512>::Request(Entry<BSTSmartPoi
     }
     return bResult;
 }
-}   // namespace ns_BSResource_Streamer_Request_BSFaceGenDB_2
+}   // namespace ns_BSResource_Streamer_Request_TRI

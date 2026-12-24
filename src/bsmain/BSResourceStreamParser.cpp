@@ -13,15 +13,15 @@ struct Object
 	char pad08[0x28];
 	void** pVtable30;
 };
-extern void* BSResourceStreamParser_vftable[];
-extern void* BSResourceStreamParser_vftable_2[];
+extern void* BSResourceStreamParser_vftable_BSResourceNiBinaryStream[];
+extern void* BSResourceStreamParser_vftable_BSStreamParserData[];
 void BSStreamParserData_dtor(void* apThis);
 void BSResourceNiBinaryStream_dtor(Object* apThis);
 
 void BSResourceStreamParser_dtor(Object* apThis)
 {
-	apThis->pVtable = BSResourceStreamParser_vftable;
-	apThis->pVtable30 = BSResourceStreamParser_vftable_2;
+	apThis->pVtable = BSResourceStreamParser_vftable_BSResourceNiBinaryStream;
+	apThis->pVtable30 = BSResourceStreamParser_vftable_BSStreamParserData;
 	BSStreamParserData_dtor(&apThis->pVtable30);
 	BSResourceNiBinaryStream_dtor(apThis);
 }

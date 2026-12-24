@@ -278,7 +278,7 @@ private:
 };
 
 // Q14: Value::Value(Object*) (0x142065d50) is called by address; it returns the new Value through the hidden result pointer, as the constructor does
-Value Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(Object* v);
+Value Scaleform_GFx_AS3_Value_ctor_Object(Object* v);
 
 // src: Scaleform GFx 4.3.28 Src/GFx/AS3/AS3_VM.h
 class VM
@@ -469,13 +469,13 @@ void BitmapData::draw(const Value& result, Instances::fl::Object* source, Instan
     if (!image)
         return Scaleform_GFx_AS3_VM_ThrowArgumentError(&GetVM(), VM::Error(VM::eArgumentError, GetVM()));
 
-    if ( GetVM().IsOfType(Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(source), GetClass().GetClassTraits()))
+    if ( GetVM().IsOfType(Scaleform_GFx_AS3_Value_ctor_Object(source), GetClass().GetClassTraits()))
     {
         Instances::fl_display::BitmapData* sourceBitmapData = static_cast<Instances::fl_display::BitmapData*>(source);
         DrawableImage* sourceImage = getDrawableImageFromBitmapData(sourceBitmapData);
         image->Draw(sourceImage, mtx, cx, blend, clipRect ? &clip : 0, smoothing);
     }
-    else if ( GetVM().IsOfType(Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(source), "flash.display.DisplayObject", GetVM().GetCurrentAppDomain()))
+    else if ( GetVM().IsOfType(Scaleform_GFx_AS3_Value_ctor_Object(source), "flash.display.DisplayObject", GetVM().GetCurrentAppDomain()))
     {
         // In the case we are drawing a DisplayObject, make sure to convert Twips -> Pixels.
         mtx.PrependScaling(Render::TwipsToPixels(1.0f));

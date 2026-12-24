@@ -25,8 +25,8 @@ struct BGSSoundDescriptorForm
     BGSSoundDescriptorForm();
 };
 
-extern "C" unsigned char BGSSoundDescriptorForm_vftable[];  // src: RTTI - BGSSoundDescriptorForm vtable
-extern "C" unsigned char BGSSoundDescriptorForm_vftable_2[];  // src: reasoned name - default sound data
+extern "C" unsigned char BGSSoundDescriptorForm_vftable_TESForm[];  // src: RTTI - BGSSoundDescriptorForm vtable
+extern "C" unsigned char BGSSoundDescriptorForm_vftable_BSISoundDescriptor[];  // src: reasoned name - default sound data
 extern "C" void TESForm_ctor(void* form);
 
 // Constructs the form: initializes the base form, installs the vtable and the
@@ -35,8 +35,8 @@ extern "C" void TESForm_ctor(void* form);
 BGSSoundDescriptorForm::BGSSoundDescriptorForm()
 {
     TESForm_ctor(this);
-    this->vtable = BGSSoundDescriptorForm_vftable;
-    this->field20 = BGSSoundDescriptorForm_vftable_2;
+    this->vtable = BGSSoundDescriptorForm_vftable_TESForm;
+    this->field20 = BGSSoundDescriptorForm_vftable_BSISoundDescriptor;
     this->field28 = 0;
     this->field1a = 0x84;
 }
@@ -50,16 +50,16 @@ struct Object
 	char pad08[0x18];
 	void** pVtable20;
 };
-extern void* BGSSoundDescriptorForm_vftable[];
-extern void* BGSSoundDescriptorForm_vftable_2[];
+extern void* BGSSoundDescriptorForm_vftable_TESForm[];
+extern void* BGSSoundDescriptorForm_vftable_BSISoundDescriptor[];
 void BGSSoundDescriptorForm_ClearData(Object* apThis);
 extern void* BSISoundDescriptor_vftable[];
 void TESForm_dtor(Object* apThis);
 
 void BGSSoundDescriptorForm_dtor(Object* apThis)
 {
-	apThis->pVtable = BGSSoundDescriptorForm_vftable;
-	apThis->pVtable20 = BGSSoundDescriptorForm_vftable_2;
+	apThis->pVtable = BGSSoundDescriptorForm_vftable_TESForm;
+	apThis->pVtable20 = BGSSoundDescriptorForm_vftable_BSISoundDescriptor;
 	BGSSoundDescriptorForm_ClearData(apThis);
 	apThis->pVtable20 = BSISoundDescriptor_vftable;
 	TESForm_dtor(apThis);
@@ -222,12 +222,12 @@ struct TESFile
     uint32_t chunkSize;          // +0x2b8
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextSave
 {
-    explicit ContextSave(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSave(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
@@ -236,12 +236,12 @@ struct ScrapBuffer
     char* data;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 static inline uint32_t HashKey(uint32_t key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
@@ -309,7 +309,7 @@ struct CategoryEntry
 
 struct CategorySet
 {
-    void BSTScatterTableBase_Rehash_ExtraDataList();
+    void BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy();
 
     CategoryEntry* GetFreeEntry()
     {
@@ -372,11 +372,11 @@ public:
 
 int32_t TESFile_GetTESChunk(TESFile* file);
 bool    TESFile_NextChunk(TESFile* file);
-bool    TESFile_GetChunkData_void_u_int(TESFile* file, void* buffer, uint32_t size);
-void    MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
+bool    TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
+void    MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
 void    MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
 void    BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
-DescriptorFactory* BSTSingletonImplicit_QInstance_BGSAutoWeaponSoundDef();
+DescriptorFactory* BSTSingletonImplicit_QInstance_BGSSoundDescriptor();
 
 bool BGSSoundDescriptorForm::Load(TESFile* file)
 {
@@ -392,9 +392,9 @@ bool BGSSoundDescriptorForm::Load(TESFile* file)
             {
                 ContextSave context(0x62);
                 ScrapBuffer buffer;
-                MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&buffer, file->chunkSize, 8);
+                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
                 char* text = buffer.data;
-                TESFile_GetChunkData_void_u_int(file, text, file->chunkSize);
+                TESFile_GetChunkData_uint(file, text, file->chunkSize);
                 SetFormEditorID(text);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
                 context.Restore();
@@ -421,9 +421,9 @@ bool BGSSoundDescriptorForm::Load(TESFile* file)
         case 'MANC':
             {
                 uint32_t type = 0;
-                TESFile_GetChunkData_void_u_int(file, &type, 4);
+                TESFile_GetChunkData_uint(file, &type, 4);
                 BSSoundDescriptor* created = 0;
-                CreatorEntry* found = BSTSingletonImplicit_QInstance_BGSAutoWeaponSoundDef()->Find(type);
+                CreatorEntry* found = BSTSingletonImplicit_QInstance_BGSSoundDescriptor()->Find(type);
                 if (found) {
                     DescriptorCreator* creator = found->creator;
                     if (creator)
@@ -474,7 +474,7 @@ bool BGSSoundDescriptorForm::Load(TESFile* file)
                             goto inserted;
                         }
                     }
-                    set->BSTScatterTableBase_Rehash_ExtraDataList();
+                    set->BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy();
                 }
             inserted:;
                 } else {
@@ -736,7 +736,7 @@ bool Owner::BGSSoundDescriptorForm_DoGetMultiResolves() const
 }   // namespace ns_BGSSoundDescriptorForm_DoGetMultiResolves
 
 // @f4 0x1404bf1c0
-namespace ns_lambda_68d59e00_operator_call {
+namespace ns_BGSSoundDescriptorForm_lambda_68d59e00_operator_call {
 struct PlayableForm;
 struct PlaybackManager;
 struct PlaybackCallback;
@@ -763,7 +763,7 @@ Form* TESForm_GetFormByNumericID(uint32_t formId);
 PlaybackManager* BSAudioManager_QInstance();
 void BSAudioManager_PrecacheDescriptor(PlaybackManager* manager, PlayableForm* playable, float delay, uint32_t flags, PlaybackCallback* callback);
 
-uint32_t lambda_68d59e00_operator_call(CommandContext*, uint32_t formId)
+uint32_t BGSSoundDescriptorForm_lambda_68d59e00_operator_call(CommandContext*, uint32_t formId)
 {
     Form* form = TESForm_GetFormByNumericID(formId);
     if (form && form->type == 0x84)
@@ -773,10 +773,10 @@ uint32_t lambda_68d59e00_operator_call(CommandContext*, uint32_t formId)
     }
     return 1;
 }
-}   // namespace ns_lambda_68d59e00_operator_call
+}   // namespace ns_BGSSoundDescriptorForm_lambda_68d59e00_operator_call
 
 // @f4 0x1404bf220
-namespace ns_lambda_68d59e00_helper_func_cdecl {
+namespace ns_BGSSoundDescriptorForm_lambda_68d59e00_helper_func_cdecl {
 struct Object;
 
 struct Object
@@ -791,7 +791,7 @@ Object* TESForm_GetFormByNumericID();
 void* BSAudioManager_QInstance();
 void BSAudioManager_PrecacheDescriptor(void*, void*, float, int, __int64);
 
-uint32_t lambda_68d59e00_helper_func_cdecl()
+uint32_t BGSSoundDescriptorForm_lambda_68d59e00_helper_func_cdecl()
 {
     Object* result = (Object*)TESForm_GetFormByNumericID();
     if (result != 0 && result->m1a == 0x84)
@@ -800,21 +800,21 @@ uint32_t lambda_68d59e00_helper_func_cdecl()
     }
     return 1;
 }
-}   // namespace ns_lambda_68d59e00_helper_func_cdecl
+}   // namespace ns_BGSSoundDescriptorForm_lambda_68d59e00_helper_func_cdecl
 
 // @f4 0x1404bf290
 namespace ns_BSTSetBase_ForEach_lambda_68d59e00 {
-void BSTScatterTableBase_ForEachImpl_BGSSoundDescriptorForm(void* self, void** value);
+void BSTScatterTableBase_ForEachImpl_lambda_68d59e00(void* self, void** value);
 
 void BSTSetBase_ForEach_lambda_68d59e00(void* self, void* value)
 {
     void* saved = value;
-    BSTScatterTableBase_ForEachImpl_BGSSoundDescriptorForm((uint8_t*)self + 8, &saved);
+    BSTScatterTableBase_ForEachImpl_lambda_68d59e00((uint8_t*)self + 8, &saved);
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_68d59e00
 
 // @f4 0x1404bf2b0
-namespace ns_BSTScatterTableBase_ForEachImpl_BGSSoundDescriptorForm {
+namespace ns_BSTScatterTableBase_ForEachImpl_lambda_68d59e00 {
 // src: PC_PDB_2019 0x1404bf2b0
 class BSISoundDescriptor { public: struct ExtraResolutionData; };
 class TESForm {
@@ -851,9 +851,9 @@ struct FormSet {
     unsigned capacity;
     char tableState[24];
     FormEntry* entries;
-    void BSTScatterTableBase_ForEachImpl_BGSSoundDescriptorForm(const void* functor) const;
+    void BSTScatterTableBase_ForEachImpl_lambda_68d59e00(const void* functor) const;
 };
-void FormSet::BSTScatterTableBase_ForEachImpl_BGSSoundDescriptorForm(const void*) const {
+void FormSet::BSTScatterTableBase_ForEachImpl_lambda_68d59e00(const void*) const {
     Iterator it;
     if (entries) it.Start(entries, entries + capacity);
     FormEntry* stop = entries ? entries + capacity : 0;
@@ -864,7 +864,7 @@ void FormSet::BSTScatterTableBase_ForEachImpl_BGSSoundDescriptorForm(const void*
         it.Advance();
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_BGSSoundDescriptorForm
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_68d59e00
 
 // @f4 0x1404bf380
 namespace ns_BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm {
@@ -1135,17 +1135,17 @@ struct BGSSoundDescriptorForm {
 // src: RTTI vtable ??_7BSISoundDescriptor@@6B@
 extern const void* const BSISoundDescriptor_vftable[];
 // src: RTTI vtable ??_7BGSSoundDescriptorForm@@6B@
-extern const void* const BGSSoundDescriptorForm_vftable[];
+extern const void* const BGSSoundDescriptorForm_vftable_TESForm[];
 // src: RTTI vtable ??_7BGSSoundDescriptorForm@@6BBSISoundDescriptor@@@
-extern const void* const BGSSoundDescriptorForm_vftable_2[];
+extern const void* const BGSSoundDescriptorForm_vftable_BSISoundDescriptor[];
 void BGSSoundDescriptorForm_ClearData(void* object);
 void TESForm_dtor(void* object);
 
 // src: RTTI (scalar deleting destructor, slot 0 of the BGSSoundDescriptorForm vtable)
 BGSSoundDescriptorForm* BGSSoundDescriptorForm_ScalarDeletingDestructor(BGSSoundDescriptorForm* object, uint32_t flags)
 {
-    object->vtable = BGSSoundDescriptorForm_vftable;
-    object->vtableBSISoundDescriptor = BGSSoundDescriptorForm_vftable_2;
+    object->vtable = BGSSoundDescriptorForm_vftable_TESForm;
+    object->vtableBSISoundDescriptor = BGSSoundDescriptorForm_vftable_BSISoundDescriptor;
     BGSSoundDescriptorForm_ClearData(object);
     object->vtableBSISoundDescriptor = BSISoundDescriptor_vftable;
     TESForm_dtor(object);
@@ -1170,14 +1170,14 @@ public:
     virtual void* Create();
 };
 
-FactoryManager* BSTSingletonImplicit_QInstance_BGSAutoWeaponSoundDef();
-FactoryCreator* BSTFactoryManager_GetFactory_BGSSoundDescriptorForm(FactoryManager* manager, const BSFixedString& name);
+FactoryManager* BSTSingletonImplicit_QInstance_BGSSoundDescriptor();
+FactoryCreator* BSTFactoryManager_GetFactory_BGSSoundDescriptor(FactoryManager* manager, const BSFixedString& name);
 
 // src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
 void* CreateByName(const BSFixedString& name)
 {
     void* result = 0;
-    FactoryCreator* creator = BSTFactoryManager_GetFactory_BGSSoundDescriptorForm(BSTSingletonImplicit_QInstance_BGSAutoWeaponSoundDef(), name);
+    FactoryCreator* creator = BSTFactoryManager_GetFactory_BGSSoundDescriptor(BSTSingletonImplicit_QInstance_BGSSoundDescriptor(), name);
     if (creator)
         result = creator->Create();
     return result;
@@ -1192,8 +1192,8 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
 void* MemoryManager_Allocate(HeapManager* heap, size_t size, uint32_t alignment, bool aligned);
 
-extern const void* BGSSoundDescriptorForm_vftable[];
-extern const void* BGSSoundDescriptorForm_vftable_2[];
+extern const void* BGSSoundDescriptorForm_vftable_TESForm[];
+extern const void* BGSSoundDescriptorForm_vftable_BSISoundDescriptor[];
 
 // A TESForm (0x20 bytes) followed by its BSISoundDescriptor interface.  src: RTTI
 class BGSSoundDescriptorForm {
@@ -1230,9 +1230,9 @@ BGSSoundDescriptorForm* ConcreteFormFactory<BGSSoundDescriptorForm, 132>::DoCrea
     if (form) {
         TESForm_ctor(form);
         form->impl = 0;
-        form->vtable = BGSSoundDescriptorForm_vftable;
+        form->vtable = BGSSoundDescriptorForm_vftable_TESForm;
         form->formType = 0x84;
-        form->soundDescriptorVtable = BGSSoundDescriptorForm_vftable_2;
+        form->soundDescriptorVtable = BGSSoundDescriptorForm_vftable_BSISoundDescriptor;
         return form;
     }
     return 0;
@@ -1269,14 +1269,14 @@ template <>
 class BSTFactoryManager<uint32_t, IBSTCreator<BGSSoundDescriptor>, 8, BSTSingletonImplicit> {
 public:
     // BSTFactoryManager::GetFactory  // src: modding community (Buffout 4 PDB)
-    IBSTCreator<BGSSoundDescriptor>* BSTFactoryManager_GetFactory_BGSSoundDescriptorForm(uint32_t& key);
+    IBSTCreator<BGSSoundDescriptor>* BSTFactoryManager_GetFactory_BGSSoundDescriptor(uint32_t& key);
 };
 
 template <>
 class BSTSingletonImplicit<BGSSoundDescriptorFactoryManager> {
 public:
     // BSTSingletonImplicit::QInstance  // src: modding community (Buffout 4 PDB)
-    static BGSSoundDescriptorFactoryManager* BSTSingletonImplicit_QInstance_BGSAutoWeaponSoundDef();
+    static BGSSoundDescriptorFactoryManager* BSTSingletonImplicit_QInstance_BGSSoundDescriptor();
 };
 
 // Creates and destroys objects through the creator registered for a key.  src: modding community (Buffout 4 PDB)
@@ -1291,7 +1291,7 @@ public:
 template <>
 void BSTCreateFactoryManager<uint32_t, BGSSoundDescriptor, 8>::Destroy(uint32_t& key, BGSSoundDescriptor* object)
 {
-    IBSTCreator<BGSSoundDescriptor>* factory = BSTSingletonImplicit<BGSSoundDescriptorFactoryManager>::BSTSingletonImplicit_QInstance_BGSAutoWeaponSoundDef()->BSTFactoryManager_GetFactory_BGSSoundDescriptorForm(key);
+    IBSTCreator<BGSSoundDescriptor>* factory = BSTSingletonImplicit<BGSSoundDescriptorFactoryManager>::BSTSingletonImplicit_QInstance_BGSSoundDescriptor()->BSTFactoryManager_GetFactory_BGSSoundDescriptor(key);
     if (factory) {
         factory->DestroyImpl(object);
     }
@@ -1342,13 +1342,13 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm_2(Entry*
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm_2
 
 // @f4 0x1404bf870
-namespace ns_BSTScatterTableBase_GetAtImpl_u_int_IBSTCreator_BGSSoundDescriptor {
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+namespace ns_BSTScatterTableBase_GetAtImpl_BGSSoundDescriptor {
+extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_u_int_IBSTCreator_BGSSoundDescriptor(const void* table, const uint32_t* key, uint64_t* outValue)
+bool BSTScatterTableBase_GetAtImpl_BGSSoundDescriptor(const void* table, const uint32_t* key, uint64_t* outValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
 
     const uint8_t* base = static_cast<const uint8_t*>(table);
     const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0xd8);
@@ -1374,11 +1374,11 @@ bool BSTScatterTableBase_GetAtImpl_u_int_IBSTCreator_BGSSoundDescriptor(const vo
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_u_int_IBSTCreator_BGSSoundDescriptor
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSSoundDescriptor
 
 // @f4 0x1404bf910
-namespace ns_BSTFactoryManager_GetFactory_BGSSoundDescriptorForm {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+namespace ns_BSTFactoryManager_GetFactory_BGSSoundDescriptor {
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 struct Entry { uint32_t key; void* value; Entry* next; };
 
@@ -1393,7 +1393,7 @@ struct Table {
     __forceinline Entry* find(const uint32_t& key)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
         Entry* result = 0;
         if (entries) {
             Entry* e = &entries[hash & (capacity - 1)];
@@ -1422,7 +1422,7 @@ void* ScatterTableFindValue(Owner* table, const uint32_t& key)
         value = e->value;
     return value;
 }
-}   // namespace ns_BSTFactoryManager_GetFactory_BGSSoundDescriptorForm
+}   // namespace ns_BSTFactoryManager_GetFactory_BGSSoundDescriptor
 
 // @f4 0x1404bf9a0
 namespace ns_ConcreteFormFactory_BGSSoundDescriptorForm_132_GetFormID {
@@ -1605,8 +1605,8 @@ void BGSSoundDescriptor_HasChildForm(__int64 a0)
 }   // namespace ns_BGSSoundDescriptor_HasChildForm
 
 // @f4 0x1404bfa40
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSSoundDescriptorForm {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundDescriptorForm(void* rcx, uint64_t rdx, uint32_t r8) {
+namespace ns_BSTScatterTableKernel_HashToEntry_BGSSoundDescriptor {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundDescriptor(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
     uint64_t mask = static_cast<uint64_t>(r8);
@@ -1616,7 +1616,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundDescriptorForm(voi
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSSoundDescriptorForm
+}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSSoundDescriptor
 
 // @f4 0x1404bfa60
 namespace ns_BSISoundDescriptor_MultiResolve {
@@ -1651,33 +1651,33 @@ namespace ns_AlternatesInitializer_ProcessEvent {
 // src: reasoned; PC_PDB_2019 0x1404bfa70 (anonymous namespace AlternatesInitializer::ProcessEvent)
 
 // The game's memory manager and the fence that tells whether it has been initialised.
-class MemoryManager_1404bfa70
+class LocalMemoryManager
 {
 public:
     void Deallocate(void* pMemory, bool aligned);
     static void UpdateInitState(char* pBuffer, unsigned int* pFence);
 };
 
-extern MemoryManager_1404bfa70 MemoryManager_Instance_cbuffer;
+extern LocalMemoryManager MemoryManager_Instance_cbuffer;
 extern "C" void MemoryManager_UpdateInitState(char* pBuffer, unsigned int* pFence);
 extern "C" void MemoryManager_Deallocate(void* pManager, void* pMemory, bool aligned);
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
 // The thread's current state slot.
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 // Sets the thread's state for the scope and puts the old one back on the way out.
 struct StateGuard
 {
     unsigned int m_saved;
-    StateGuard(unsigned int aState) throw() : m_saved(etMemContextS_2) { etMemContextS_2 = aState; }
-    ~StateGuard() throw() { etMemContextS_2 = m_saved; }
+    StateGuard(unsigned int aState) throw() : m_saved(etMemContextS) { etMemContextS = aState; }
+    ~StateGuard() throw() { etMemContextS = m_saved; }
 };
 
 // The set walker and the scatter table's trivial element destructor, both compiled
 // out of line in this build.
-extern "C" void BSTScatterTableBase_ForEachImpl_BGSSoundDescriptorForm(const void* aTable, const void* aShim);
-extern "C" void BSTScatterTableKernel_NoOpFunctor_u_int_u_int_ExtraDataList(const unsigned int& aKey, const unsigned int& aValue);
+extern "C" void BSTScatterTableBase_ForEachImpl_lambda_68d59e00(const void* aTable, const void* aShim);
+extern "C" void BSTScatterTableKernel_NoOpFunctor_uint_BSTSetKeyValuePolicy(const unsigned int& aKey, const unsigned int& aValue);
 
 // One slot of the alternate-forms set: the form id is both the key and the value of
 // the set, and the link is null while the slot is unused.
@@ -1696,7 +1696,7 @@ public:
     void ForEach(const Functor& aFunctor) const
     {
         const Functor* pFunctor = &aFunctor;
-        BSTScatterTableBase_ForEachImpl_BGSSoundDescriptorForm(this, &pFunctor);
+        BSTScatterTableBase_ForEachImpl_lambda_68d59e00(this, &pFunctor);
     }
 
     unsigned int m_size;            // 0x00
@@ -1744,14 +1744,14 @@ class BSTEventSource;
 
 // Watches the main loop's stage: when the game has finished loading, drop the set
 // of alternate sound descriptors and give its slots back.
-class AlternatesInitializer_1404bfa70
+class LocalAlternatesInitializer
 {
 public:
     virtual BSEventNotifyControl AlternatesInitializer_ProcessEvent(const MainStatus::StageEvent& akEvent,
                                               BSTEventSource<MainStatus::StageEvent>* apSource);
 };
 
-BSEventNotifyControl AlternatesInitializer_1404bfa70::AlternatesInitializer_ProcessEvent(const MainStatus::StageEvent& akEvent,
+BSEventNotifyControl LocalAlternatesInitializer::AlternatesInitializer_ProcessEvent(const MainStatus::StageEvent& akEvent,
                                                          BSTEventSource<MainStatus::StageEvent>* apSource)
 {
     StateGuard guard(0x2Fu);
@@ -1770,7 +1770,7 @@ BSEventNotifyControl AlternatesInitializer_1404bfa70::AlternatesInitializer_Proc
                 --remaining;
                 if (slot->m_next)
                 {
-                    BSTScatterTableKernel_NoOpFunctor_u_int_u_int_ExtraDataList(slot->m_id, slot->m_id);
+                    BSTScatterTableKernel_NoOpFunctor_uint_BSTSetKeyValuePolicy(slot->m_id, slot->m_id);
                     slot->m_next = 0;
                 }
                 ++slot;
@@ -1841,9 +1841,9 @@ namespace ns_atexit_AlternatesA {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char AlternatesA_at_8;
-void BSTScatterTableBase_dtor_ExtraDataList(void *object);
+void BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(void *object);
 
-void atexit_AlternatesA() { BSTScatterTableBase_dtor_ExtraDataList(&AlternatesA_at_8); }
+void atexit_AlternatesA() { BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(&AlternatesA_at_8); }
 }   // namespace ns_atexit_AlternatesA
 
 // @f4 0x142b6bfb0

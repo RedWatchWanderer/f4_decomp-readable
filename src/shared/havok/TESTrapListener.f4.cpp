@@ -1,10 +1,973 @@
 // Functions of shared/havok/TESTrapListener in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSTArray.h"
-#include "BSSpinLock.h"
-#include <emmintrin.h>
 #include <intrin.h>
+#include "hkPlanarPrelude.h"
+#include "NiObject.h"
+#include "TESForm.h"
+#include "NiPoint3.h"
+#include "BSSpinLock.h"
+#include "BSTArray.h"
+#include <emmintrin.h>
 #include "Setting.h"
+#include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include <xmmintrin.h>
+#include "NiPointer.h"
+#include <new>
+
+// @f4 0x1406409a0
+namespace ns_TrapTargetEntry_DataSetupFinished {
+// src: PC_PDB_2019 0x1406409a0
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+    volatile long m_uiRefCount;
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
+            DeleteThis();
+    }
+};
+
+class TESObjectREFR
+{
+public:
+    char pad00[0x20];
+    BSHandleRefObject kHandleRefObject; // +0x20
+};
+
+template <class T> class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer() { if (m_pObject) m_pObject->kHandleRefObject.DecRefCount(); }
+    operator T*() const { return m_pObject; }
+    T* m_pObject;
+};
+
+template <int A, int B> class BSUntypedPointerHandle
+{
+public:
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& rhs) : uiHandle(rhs.uiHandle) {}
+    unsigned int uiHandle;
+};
+template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H
+{
+public:
+    BSPointerHandle(const BSPointerHandle& rhs) : H(rhs) {}
+};
+
+// BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle<TESObjectREFR>& arHandle, NiPointer<TESObjectREFR>& arSmartPointer);
+
+
+namespace TESTrapHitEvent { enum TrapHitEventType { kHit = 0 }; }
+namespace hknpMotionPropertiesId { enum Preset { kInvalid = 0xffff }; }
+namespace TESObjectREFR_Events
+{
+    void SendTrapHit(TESTrapHitEvent::TrapHitEventType aeType, const NiPointer<TESObjectREFR>& arspTrap, const NiPointer<TESObjectREFR>& arspTarget,
+                     const hkVector4f& arLocation, const hkVector4f& arVelocity, unsigned int auiMaterial, bool abFlag, hknpMotionPropertiesId::Preset aePreset);
+}
+
+static __forceinline NiPointer<TESObjectREFR> GetRef(BSPointerHandle<TESObjectREFR> ahHandle)
+{
+    NiPointer<TESObjectREFR> sp;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(ahHandle, sp);
+    return sp;
+}
+
+class ZoneEntry
+{
+public:
+    char pad00[0x1c];
+    BSPointerHandle<TESObjectREFR> hRef; // +0x1c
+    void* pTargets;                      // +0x20
+};
+
+class TargetEntry
+{
+public:
+    virtual ~TargetEntry();
+    bool bFlag : 1;                      // +0x08
+    char pad09[0x13];
+    BSPointerHandle<TESObjectREFR> hRef; // +0x1c
+    char pad20[0x20];
+    unsigned int uiMaterial;             // +0x40
+};
+
+class TrapTargetEntry : public TargetEntry
+{
+public:
+    virtual void DataSetupFinished(ZoneEntry* apZone, bool abIsNewlyAdded);
+};
+
+void TrapTargetEntry::DataSetupFinished(ZoneEntry* apZone, bool abIsNewlyAdded)
+{
+    if (abIsNewlyAdded)
+    {
+        NiPointer<TESObjectREFR> spref = GetRef(hRef);
+        if (spref)
+        {
+            hkVector4f trapLoc; trapLoc.setZero();
+            hkVector4f trapVel; trapVel.setZero();
+            const bool bFlagCopy = bFlag;
+            const unsigned int uiMaterialCopy = uiMaterial;
+            TESObjectREFR_Events::SendTrapHit(TESTrapHitEvent::kHit, GetRef(apZone->hRef), spref, trapLoc, trapVel, uiMaterialCopy, bFlagCopy, hknpMotionPropertiesId::kInvalid);
+        }
+    }
+}
+}   // namespace ns_TrapTargetEntry_DataSetupFinished
+
+// @f4 0x140640ae0
+namespace ns_ActiveTriggers_ContactEvent {
+class HandleManager;
+
+// src: PC_PDB_2019 0x140411410 (handle type of TESObjectREFR::GetHandle)
+template <int IndexBits, int AgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    uint32_t m_handle;
+};
+
+// src: PC_PDB_2019 0x140411410
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle
+{
+public:
+    Handle m_handle;
+};
+
+// src: RTTI (BSHandleRefObject; reference count at 08, released through DeleteThis)
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
+    }
+
+    long m_uiRefCount;          // 08
+};
+
+// src: RTTI (TESObjectREFR : TESForm, BSHandleRefObject)
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    BSPointerHandle<TESObjectREFR> GetHandle();   // src: PC_PDB_2019 0x140411410
+};
+
+// src: PC_PDB_2019 0x140641870 (NiPointer<TESObjectREFR> parameter of BodyInTrigger)
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+
+    T* m_pObject;
+};
+
+// src: PC_PDB_2019 0x14000ac90
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    static bool GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& pointer);   // src: PC_PDB_2019 0x14000ac90
+};
+
+// src: modding-community layout (scoped owner of a reference looked up by handle; releases it at scope end)
+template <class T>
+class BSScopedHandleRef : public NiPointer<T>
+{
+public:
+    explicit BSScopedHandleRef(const BSPointerHandle<T>& arHandle)
+    {
+        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arHandle, *this);
+    }
+    ~BSScopedHandleRef()
+    {
+        if (this->m_pObject)
+            this->m_pObject->DecRefCount();
+    }
+
+private:
+    BSScopedHandleRef(const BSScopedHandleRef&);
+    BSScopedHandleRef& operator=(const BSScopedHandleRef&);
+};
+
+// src: PC_PDB_2019 0x14063baf0 (hknpBodyId is a struct; invalid value 0x7fffffff)
+struct hknpBodyId
+{
+    bool isValid() const { return m_serialAndIndex != 0x7fffffff; }
+    uint32_t value() const { return m_serialAndIndex; }
+
+    uint32_t m_serialAndIndex;                  // 00
+};
+
+// src: reasoned layout (Havok hknpBody: transform, then the body flags; 0x90 bytes per body)
+class hknpBody
+{
+public:
+    enum FlagsEnum { IS_STATIC = 1, IS_DYNAMIC = 2 };
+
+    // A body slot is in use when the body is static or dynamic.
+    unsigned int isValid() const { return m_flags & (IS_STATIC | IS_DYNAMIC); }
+
+    float m_rotation[3][4];                     // 00
+    float m_position[4];                        // 30
+    uint32_t m_flags;                           // 40
+    uint32_t m_collisionFilterInfo;             // 44
+    const void* m_shape;                        // 48
+    uint64_t unk50;                             // 50
+    uint64_t unk58;                             // 58
+    hknpBodyId m_id;                            // 60
+    uint32_t unk64;                             // 64
+    uint64_t unk68;                             // 68
+    uint64_t unk70;                             // 70
+    uint64_t unk78;                             // 78
+    uint64_t unk80;                             // 80
+    uint64_t unk88;                             // 88
+};
+
+// src: PC_PDB_2019 0x1414b2500
+class hknpThreadSafetyCheck
+{
+public:
+    void acquireReadAccess();   // src: PC_PDB_2019 0x1414b2500
+    void releaseReadAccess();   // src: PC_PDB_2019 0x1414b2640
+};
+
+// src: reasoned name (scoped read-access check on a world, released when it goes out of scope)
+class hknpReadAccessScope
+{
+public:
+    hknpReadAccessScope(hknpThreadSafetyCheck& arCheck) : m_check(arCheck) { m_check.acquireReadAccess(); }
+    ~hknpReadAccessScope() { m_check.releaseReadAccess(); }
+
+private:
+    hknpThreadSafetyCheck& m_check;
+};
+
+// src: reasoned layout (Havok hknpBodyManager: owning world, then the body array)
+struct hknpBodyManager
+{
+    // Number of body slots: the array capacity without its flag bits.
+    int getCapacity() const { return m_bodiesCapacityAndFlags & 0x3fffffff; }
+
+    class hknpWorld* m_world;                   // 00
+    uint64_t unk08;                             // 08
+    hknpBody* m_bodies;                         // 10
+    int m_bodiesSize;                           // 18
+    int m_bodiesCapacityAndFlags;               // 1c
+};
+
+// src: reasoned layout (Havok hknpWorld: body manager at 10, thread-safety check at 690)
+class hknpWorld
+{
+public:
+    // Whether a body id names a body slot that is in use, read under the world's read check.
+    __forceinline unsigned int isBodyInUse(hknpBodyId aBodyId)
+    {
+        hknpReadAccessScope access(m_threadSafetyCheck);
+        return aBodyId.value() < (uint32_t)m_bodyManager.getCapacity() &&
+            m_bodyManager.m_bodies[(int)aBodyId.value()].isValid();
+    }
+
+    // The body for a body id, read under the world's read check.
+    __forceinline const hknpBody& readBody(hknpBodyId aBodyId)
+    {
+        hknpReadAccessScope access(m_threadSafetyCheck);
+        return m_bodyManager.m_bodies[(int)aBodyId.value()];
+    }
+
+    virtual ~hknpWorld();                       // 00
+
+    uint32_t m_memSizeAndRefCount;              // 08
+    hknpBodyManager m_bodyManager;              // 10
+    uint64_t unk030, unk038, unk040, unk048, unk050, unk058;   // 30
+    uint64_t unk060, unk068, unk070, unk078, unk080, unk088;   // 60
+    uint64_t unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8;   // 90
+    uint64_t unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8;   // c0
+    uint64_t unk0f0, unk0f8, unk100, unk108, unk110, unk118;   // f0
+    uint64_t unk120, unk128, unk130, unk138, unk140, unk148;   // 120
+    uint64_t unk150, unk158, unk160, unk168, unk170, unk178;   // 150
+    uint64_t unk180, unk188, unk190, unk198, unk1a0, unk1a8;   // 180
+    uint64_t unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8;   // 1b0
+    uint64_t unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208;   // 1e0
+    uint64_t unk210, unk218, unk220, unk228, unk230, unk238;   // 210
+    uint64_t unk240, unk248, unk250, unk258, unk260, unk268;   // 240
+    uint64_t unk270, unk278, unk280, unk288, unk290, unk298;   // 270
+    uint64_t unk2a0, unk2a8, unk2b0, unk2b8, unk2c0, unk2c8;   // 2a0
+    uint64_t unk2d0, unk2d8, unk2e0, unk2e8, unk2f0, unk2f8;   // 2d0
+    uint64_t unk300, unk308, unk310, unk318, unk320, unk328;   // 300
+    uint64_t unk330, unk338, unk340, unk348, unk350, unk358;   // 330
+    uint64_t unk360, unk368, unk370, unk378, unk380, unk388;   // 360
+    uint64_t unk390, unk398, unk3a0, unk3a8, unk3b0, unk3b8;   // 390
+    uint64_t unk3c0, unk3c8, unk3d0, unk3d8, unk3e0, unk3e8;   // 3c0
+    uint64_t unk3f0, unk3f8, unk400, unk408, unk410, unk418;   // 3f0
+    uint64_t unk420, unk428, unk430, unk438, unk440, unk448;   // 420
+    uint64_t unk450, unk458, unk460, unk468, unk470, unk478;   // 450
+    uint64_t unk480, unk488, unk490, unk498, unk4a0, unk4a8;   // 480
+    uint64_t unk4b0, unk4b8, unk4c0, unk4c8, unk4d0, unk4d8;   // 4b0
+    uint64_t unk4e0, unk4e8, unk4f0, unk4f8, unk500, unk508;   // 4e0
+    uint64_t unk510, unk518, unk520, unk528, unk530, unk538;   // 510
+    uint64_t unk540, unk548, unk550, unk558, unk560, unk568;   // 540
+    uint64_t unk570, unk578, unk580, unk588, unk590, unk598;   // 570
+    uint64_t unk5a0, unk5a8, unk5b0, unk5b8, unk5c0, unk5c8;   // 5a0
+    uint64_t unk5d0, unk5d8, unk5e0, unk5e8, unk5f0, unk5f8;   // 5d0
+    uint64_t unk600, unk608, unk610, unk618, unk620, unk628;   // 600
+    uint64_t unk630, unk638, unk640, unk648, unk650, unk658;   // 630
+    uint64_t unk660, unk668, unk670, unk678, unk680, unk688;   // 660
+    hknpThreadSafetyCheck m_threadSafetyCheck;  // 690
+};
+
+// src: PC_PDB_2019 0x14063baf0
+class hknpBSWorld : public hknpWorld
+{
+};
+
+// src: PC_PDB_2019 0x140640ae0 (pdb layout)
+struct hknpEventHandlerInput
+{
+    hknpWorld* m_world;                         // 00
+    void* m_solverData;                         // 08
+    void* m_commandWriter;                      // 10
+    void* m_simulationThreadContext;            // 18
+    unsigned int m_bodiesAreReversed;           // 20
+};
+
+// src: reasoned layout (Havok hkCommand header, 6 bytes)
+struct hkCommand
+{
+    uint16_t m_sizePaddedTo16;                  // 00
+    uint16_t m_filterBits;                      // 02
+    uint16_t m_primaryType;                     // 04
+};
+
+// src: PC_PDB_2019 0x140640ae0 (pdb layout: hkCommand base, 6 bytes)
+struct hknpEvent : public hkCommand
+{
+};
+
+// src: reasoned layout (Havok hknpBinaryBodyEvent: the two bodies of the event)
+struct hknpBinaryBodyEvent : public hknpEvent
+{
+    hknpBodyId m_bodyIds[2];                    // 08
+};
+
+// src: reasoned layout (Havok hknpTriggerEvent: entered or left)
+struct hknpTriggerEvent : public hknpBinaryBodyEvent
+{
+    enum Type { ENTERED = 0, EXITED = 1 };
+
+    uint8_t unk10;                              // 10
+    uint8_t m_type;                             // 11
+};
+
+namespace TESHavokUtilities {
+    // src: PC_PDB_2019 0x14063baf0
+    TESObjectREFR* FindBodyIdRef(const hknpBSWorld& arWorld, hknpBodyId aBodyId);
+}
+
+namespace ActiveTriggers {
+    // src: PC_PDB_2019 0x140641870
+    void BodyInTrigger(const hknpBody& arBody, NiPointer<TESObjectREFR>& arTrapRef);
+    // src: PC_PDB_2019 0x140641c50
+    void BodyLeftTrigger(const hknpBody& arBody, NiPointer<TESObjectREFR>& arTrapRef);
+    void ContactEvent(const hknpEventHandlerInput& arInput, const hknpEvent& arEvent);
+}
+
+// src: PC_PDB_2019 0x140640ae0
+void ActiveTriggers::ContactEvent(const hknpEventHandlerInput& arInput, const hknpEvent& arEvent)
+{
+    const hknpTriggerEvent& triggerEvent = static_cast<const hknpTriggerEvent&>(arEvent);
+    // Q14: both body ids are read through one pointer to the id pair; indexing triggerEvent.m_bodyIds directly
+    // gives the event and the constant 1 (also the valid flag) each other's saved registers.
+    const hknpBodyId* pBodyIds = triggerEvent.m_bodyIds;
+
+    // The trap is the reference that owns the trigger body.
+    TESObjectREFR* pTrap = TESHavokUtilities::FindBodyIdRef(*static_cast<const hknpBSWorld*>(arInput.m_world),
+        pBodyIds[arInput.m_bodiesAreReversed]);
+    if (pTrap) {
+        // Q14: the holder looks the trap up in its constructor; a default holder handed to GetSmartPointer
+        // clears the pointer before the handle is fetched instead of after.
+        BSScopedHandleRef<TESObjectREFR> sptriggeredTrap(pTrap->GetHandle());
+
+        // The other body entered or left the trigger; tell the trap about it if that body still exists.
+        hknpBodyId otherBodyId = pBodyIds[1 - arInput.m_bodiesAreReversed];
+        if (otherBodyId.isValid() && arInput.m_world->isBodyInUse(otherBodyId)) {
+            if (triggerEvent.m_type == hknpTriggerEvent::ENTERED)
+                BodyInTrigger(arInput.m_world->readBody(otherBodyId), sptriggeredTrap);
+            else if (triggerEvent.m_type == hknpTriggerEvent::EXITED)
+                BodyLeftTrigger(arInput.m_world->readBody(otherBodyId), sptriggeredTrap);
+        }
+    }
+}
+}   // namespace ns_ActiveTriggers_ContactEvent
+
+// @f4 0x140640c60
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_ActiveTriggers_IsRefInTrigger {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+class TESObjectREFR;
+
+template <unsigned IndexBits, unsigned AgeBits>
+class BSUntypedPointerHandle {
+public:
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : value(other.value) {}
+    uint32_t value;
+};
+
+template <class T, class Handle>
+class BSPointerHandle : public Handle {};
+
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
+
+class BSPrecisionTimer {
+public:
+    static int64_t GetTimer();
+};
+
+class BSPrecisionTimeStamp {
+public:
+    BSPrecisionTimeStamp() { Reset(); }
+    void Reset() { ticks = BSPrecisionTimer::GetTimer(); }
+    int64_t ticks;
+};
+
+class BSTSmallArrayHeapAllocatorCore {
+public:
+    BSTSmallArrayHeapAllocatorCore() : capacity(0), local(1) {}
+    void Deallocate();
+    uint32_t capacity : 31;
+    uint32_t local : 1;
+    union {
+        void* heap;
+        uint32_t inlineBodyID;
+    };
+};
+
+class TriggerBodyArray : public BSTSmallArrayHeapAllocatorCore, public BSTArrayBase {
+public:
+    ~TriggerBodyArray() {
+        if (local || heap) {
+            Deallocate();
+            size = 0;
+        }
+    }
+};
+
+namespace ActiveTriggers {
+struct TrapTriggerInfo {
+    RefHandle trigger;
+    RefHandle ref;
+    TriggerBodyArray bodies;
+    BSPrecisionTimeStamp timestamp;
+
+    TrapTriggerInfo(RefHandle trigger, RefHandle ref) : trigger(trigger), ref(ref) {
+        timestamp.Reset();
+    }
+};
+
+bool CompareTrapTriggerInfo(const TrapTriggerInfo&, const TrapTriggerInfo&);
+}
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    const T* buffer() const { return static_cast<const T*>(data); }
+};
+
+template <class Key, class Compare, class Allocator, class T>
+inline uint32_t Find(const BSTArray<T, Allocator>& array, const Key& key, uint32_t start, Compare& compare) {
+    uint32_t found = UINT32_MAX;
+    const uint32_t count = array.size;
+    uint32_t i = start;
+    if (i < count) {
+        // Q14: Cache the entry buffer only for a nonempty search range.
+        const T* entries = array.buffer();
+        do {
+            if (found != UINT32_MAX)
+                break;
+            if (compare(entries[i], key))
+                found = i;
+        } while (++i < count);
+    }
+    return found;
+}
+
+extern BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator> ActiveTriggers_ActiveTriggersA;
+
+namespace ActiveTriggers {
+
+// src: PC_PDB_2019 0x140640c60
+bool IsRefInTrigger(RefHandle ahRef, RefHandle ahTrigger) {
+    TrapTriggerInfo temp(ahTrigger, ahRef);
+    return Find(ActiveTriggers_ActiveTriggersA, temp, 0, CompareTrapTriggerInfo) != UINT32_MAX;
+}
+}
+}   // namespace ns_ActiveTriggers_IsRefInTrigger
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x140640db0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_ActiveTriggers_GetNumRefsInTrigger {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+extern uint32_t BSUntypedPointerHandle_21_5_hNull;
+
+class TESObjectREFR;
+
+template <int OffsetBits, int AgeBits>
+class BSUntypedPointerHandle {
+public:
+    BSUntypedPointerHandle() : value(BSUntypedPointerHandle_21_5_hNull) {}
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : value(other.value) {}
+
+    uint32_t value;
+};
+
+template <class T, class Handle>
+class BSPointerHandle : public Handle {
+public:
+    BSPointerHandle() {}
+    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
+    bool operator==(const BSPointerHandle& other) const { return this->value == other.value; }
+};
+
+class BSPrecisionTimer {
+public:
+    static __int64 GetTimer();
+};
+
+class BSTSmallArrayHeapAllocatorCore {
+public:
+    void Deallocate();
+};
+
+template <int Bytes>
+class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
+public:
+    BSTSmallArrayHeapAllocator()
+    {
+        capacity = 0;
+        isLocal = 1;
+    }
+    void* QBuffer() { return isLocal ? inlineData : heapData; }
+
+    uint32_t capacity : 31;
+    uint32_t isLocal : 1;
+    union {
+        void* heapData;
+        char inlineData[Bytes];
+    };
+};
+
+struct hknpBodyId;
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    BSTArray() {}
+    BSTArray(const BSTArray& other);
+    ~BSTArray()
+    {
+        if (this->QBuffer()) {
+            this->Deallocate();
+            size = 0;
+        }
+    }
+};
+
+struct TrapInfo {
+    typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Handle;
+
+    TrapInfo(const Handle& handle) : trigger(handle), time(BSPrecisionTimer::GetTimer())
+    {
+        time = BSPrecisionTimer::GetTimer();
+    }
+
+    Handle trigger;
+    Handle reference;
+    BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4> > bodies;
+    __int64 time;
+};
+
+struct TrapInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
+    class iterator {
+    public:
+        iterator(TrapInfo* ap) : p(ap) {}
+        TrapInfo& operator*() const { return *p; }
+        iterator& operator++() { ++p; return *this; }
+        bool operator!=(const iterator& o) const { return p != o.p; }
+        TrapInfo* p;
+    };
+    iterator begin() { return iterator(size == 0 ? 0 : (TrapInfo*)data); }
+    iterator end() { return iterator(size == 0 ? 0 : (TrapInfo*)data + size); }
+};
+
+extern TrapInfoArray ActiveTriggers_ActiveTriggersA;
+
+namespace ActiveTriggers {
+
+// src: PC_PDB_2019 0x140640db0
+unsigned int GetNumRefsInTrigger(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTrigger)
+{
+    unsigned int count = 0;
+    TrapInfo temp(ahTrigger);
+    TrapInfoArray::iterator pIter = ActiveTriggers_ActiveTriggersA.begin();
+    TrapInfoArray::iterator pEnd = ActiveTriggers_ActiveTriggersA.end();
+    for (; pIter != pEnd; ++pIter) {
+        TrapInfo curInfo = *pIter;
+        if (curInfo.trigger == temp.trigger)
+            ++count;
+    }
+    return count;
+}
+
+}
+}   // namespace ns_ActiveTriggers_GetNumRefsInTrigger
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x140640f80
+namespace ns_TESTrapListener_GetListener_BSPointerHandle {
+// An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
+class BSHandleRefObject {
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
+            DeleteThis();
+        }
+    }
+
+    uint32_t uiRefCount;
+};
+
+class TESObjectCELL;
+class TESBoundObject;
+class ExtraDataList;
+class BGSInventoryList;
+struct LOADED_REF_DATA;
+
+// A NiPoint3 aligned to 16 bytes.  src: PC_PDB_2019 NiPoint3A
+class __declspec(align(16)) NiPoint3A : public NiPoint3 {
+};
+
+// The placement of a reference.  src: PC_PDB_2019 OBJ_REFR
+struct OBJ_REFR {
+    NiPoint3A Angle;
+    NiPoint3A Location;
+    TESBoundObject* pObjectReference;
+};
+
+// A BSTArray on the heap allocator.  src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator> layout)
+template <class T>
+struct Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
+    T& operator[](uint32_t index) { return static_cast<T*>(data)[index]; }
+};
+
+// An intrusive smart pointer.  src: PC_PDB_2019 BSTSmartPointer<T,BSTSmartPointerIntrusiveRefCount>
+template <class T>
+class Unknown_SmartPointer {
+public:
+    T* operator->() const { return pObj; }
+    operator T*() const { return pObj; }
+
+    T* pObj;
+};
+
+// A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases and layout)
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+public:
+    // event sinks and interfaces
+    const void* const* activeGraphSinkVtable;
+    const void* const* animationGraphSinkVtable;
+    const void* const* inventoryListSinkVtable;
+    const void* const* animationGraphHolderVtable;
+    const void* const* keywordFormBaseVtable;
+    const void* const* actorValueOwnerVtable;
+    // BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
+    BSSpinLock actorValueSourceLock;
+    Unknown_Array<void*> actorValueSinks;
+    Unknown_Array<void*> actorValuePendingRegisters;
+    Unknown_Array<void*> actorValuePendingUnregisters;
+    int8_t actorValueNotifying;
+    TESObjectCELL* pParentCell;
+    OBJ_REFR data;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
+    Unknown_SmartPointer<ExtraDataList> spExtraList;
+    uint16_t usRefScale;
+    uint8_t eModelState;
+    bool bPredestroyed;
+};
+
+// A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
+template <class T>
+class NiPointer {
+public:
+    NiPointer() : m_pObject(nullptr) {}
+    ~NiPointer()
+    {
+        if (m_pObject) {
+            m_pObject->DecRefCount();
+        }
+    }
+
+    NiPointer& operator=(T* apObject)
+    {
+        T* pOld = m_pObject;
+        if (pOld != apObject) {
+            if (apObject) {
+                apObject->IncRefCount();
+            }
+            m_pObject = apObject;
+            if (pOld) {
+                pOld->DecRefCount();
+            }
+        }
+        return *this;
+    }
+
+    T* operator->() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
+template <int I, int J>
+class BSUntypedPointerHandle {
+public:
+    BSUntypedPointerHandle() : iBits(0) {}
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& aHandle) : iBits(aHandle.iBits) {}
+
+    unsigned int iBits;
+};
+
+// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
+template <class T, class Handle>
+class BSPointerHandle : public Handle {
+};
+
+// The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
+template <class Handle>
+class BSPointerHandleManager {
+public:
+    // src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::Entry
+    struct Entry {
+        unsigned int iHandleEntryBits;
+        NiPointer<BSHandleRefObject> spPointer;
+    };
+};
+
+// src: PC_PDB_2019 HandleManager
+class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
+};
+
+// BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
+extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+// Turns handles into objects.  src: PC_PDB_2019 BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>
+template <class T, class Manager>
+class BSPointerHandleManagerInterface {
+public:
+    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);
+    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);
+};
+
+// Points the smart pointer at the handle's object; a null or stale handle gives nothing and a stale one is cleared.
+// src: PC_PDB_2019 0x14000ab60
+template <class T, class Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut)
+{
+    const unsigned int iBits = aHandle.iBits;
+    if (iBits) {
+        const unsigned int iIndex = iBits & 0x1fffff;
+        const unsigned int iAge = iBits & 0x3e00000;
+        BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
+            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            aHandle.iBits = 0;
+            spSmartPointerOut = nullptr;
+        }
+    } else {
+        spSmartPointerOut = nullptr;
+    }
+    return spSmartPointerOut.m_pObject != nullptr;
+}
+
+// Points the smart pointer at the handle's object, or at nothing when the handle is null or stale.
+// src: PC_PDB_2019 0x14000ac90
+template <class T, class Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut)
+{
+    const unsigned int iBits = aHandle.iBits;
+    if (iBits) {
+        const unsigned int iIndex = iBits & 0x1fffff;
+        const unsigned int iAge = iBits & 0x3e00000;
+        BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
+            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            spSmartPointerOut = nullptr;
+        }
+    } else {
+        spSmartPointerOut = nullptr;
+    }
+    return spSmartPointerOut.m_pObject != nullptr;
+}
+
+class hkTaskQueue;
+class hkbnpPhysicsInterface;
+class hknpBSWorld;
+class hclBSWorld;
+class bhkIWorldStepListener;
+class bhkCharProxyController;
+class bhkCharRigidBodyController;
+class bhkWorld;
+struct ZoneEntry;
+
+// A Havok reference-counted pointer.  src: PC_PDB_2019 hkRefPtr<T>
+template <class T>
+class Unknown_RefPtr {
+public:
+    T* m_pntr;
+};
+
+// The engine's reader/writer lock.  src: PC_PDB_2019 BSReadWriteLock
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
+};
+
+// A BSTHashMap.  src: PC_PDB_2019 (BSTHashMap<K,V,BSTDefaultScatterTable> layout, 0x30 bytes)
+struct Unknown_HashMap {
+    uint64_t uiPad00;
+    uint32_t uiPad08;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiGood;
+    const void* pSentinel;
+    uint64_t uiAllocatorPad;
+    void* pEntries;
+};
+
+// Gets told before and after each physics step.  src: PC_PDB_2019 bhkIWorldStepListener (16 bytes)
+class Unknown_WorldStepListener {
+public:
+    virtual ~Unknown_WorldStepListener();
+
+    void* pWorld;
+};
+
+// src: PC_PDB_2019 bhkCharProxyManager
+class bhkCharProxyManager : public Unknown_WorldStepListener {
+public:
+    Unknown_Array<bhkCharProxyController*> ProxyControllersA;
+    Unknown_HashMap mProxyControllerIndex;
+    // BSTArray<ThreadLocalCharRBDeferredCmds, BSTAlignedHeapArrayAllocator<16>::Allocator>
+    Unknown_Array<void*> DeferredCommandsA;
+};
+
+// src: PC_PDB_2019 bhkCharRigidBodyManager
+class bhkCharRigidBodyManager : public Unknown_WorldStepListener {
+public:
+    Unknown_Array<bhkCharRigidBodyController*> RigidBodyControllersA;
+    Unknown_HashMap mRigidBodyControllerIndex;
+    // BSTArray<ThreadLocalCharRBDeferredCmds, BSTAlignedHeapArrayAllocator<16>::Allocator>
+    Unknown_Array<void*> DeferredCommandsA;
+};
+
+// The base of every reference-counted scene object.  src: PC_PDB_2019 NiObject (NiRefObject)
+// src: PC_PDB_2019 bhkTrapListener
+class bhkTrapListener {
+public:
+    virtual ~bhkTrapListener();
+
+    const bhkWorld* pWorld;
+};
+
+// A physics world.  src: PC_PDB_2019 bhkWorld
+class bhkWorld : public NiObject {
+public:
+    Unknown_RefPtr<hkTaskQueue> spTaskQueue;
+    Unknown_Array<bhkIWorldStepListener*> StepListenerA;
+    Unknown_RefPtr<hkbnpPhysicsInterface> spBehaviorInterface;
+    BSReadWriteLock CharProxyManagerLock;
+    BSReadWriteLock CharRigidBodyManagerLock;
+    BSReadWriteLock StepListenerALock;
+    __m128 Origin;
+    Unknown_RefPtr<hknpBSWorld> spWorldNP;
+    bhkCharProxyManager CharProxyManager;
+    bhkCharRigidBodyManager CharRigidBodyManager;
+    Unknown_RefPtr<hclBSWorld> spClothWorld;
+    char* pClothStepBuffer;
+    int32_t iClothStepBufferSize;
+    int32_t eAdditionMode;
+    bhkTrapListener* pTrapListener;
+    float fOriginalTau;
+    float fOriginalDamping;
+    bool bGlobalWindActivated;
+    bool bAdded;
+    bool bEnabled;
+};
+
+// A cell.  src: PC_PDB_2019 TESObjectCELL
+class TESObjectCELL : public TESForm {
+public:
+    // src: f4decomp_symbols.json (TESObjectCELL::GetHavokWorld)
+    bhkWorld* GetHavokWorld();
+};
+
+// Tells zone targets when references enter.  src: PC_PDB_2019 BGSZoneTargetListener
+class BGSZoneTargetListener {
+public:
+    virtual ~BGSZoneTargetListener();
+
+    ZoneEntry* pZones;
+};
+
+// Watches trap collisions in a physics world.  src: PC_PDB_2019 TESTrapListener
+class TESTrapListener : public BGSZoneTargetListener, public bhkTrapListener {
+public:
+    static TESTrapListener* GetListener(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTrap);
+    static TESTrapListener* GetListener(TESObjectREFR* apTrap);
+
+    bool bForceUpdateAll;
+};
+
+// Returns the trap listener of the physics world the handle's reference is in.
+// src: PC_PDB_2019 0x140640f80
+TESTrapListener* TESTrapListener::GetListener(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTrap)
+{
+    NiPointer<TESObjectREFR> sptrap;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahTrap, sptrap);
+    TESTrapListener* pListener = nullptr;
+    if (sptrap && sptrap->pParentCell) {
+        bhkWorld* pWorld = sptrap->pParentCell->GetHavokWorld();
+        if (pWorld && pWorld->pTrapListener) {
+            pListener = static_cast<TESTrapListener*>(pWorld->pTrapListener);
+        }
+    }
+    return pListener;
+}
+}   // namespace ns_TESTrapListener_GetListener_BSPointerHandle
 
 // @f4 0x140641080
 namespace ns_TESTrapListener_Update {
@@ -376,391 +1339,468 @@ bool TESTrapListener::contactPointRemovedCallback(const hknpCollisionResult& arC
 }
 }   // namespace ns_TESTrapListener_contactPointRemovedCallback
 
-// @f4 0x140641870
-#pragma push_macro("VSLOT")
-#pragma push_macro("VSLOT10")
-namespace ns_ActiveTriggers_BodyInTrigger {
-void BSTArrayBase_ctor(BSTArrayBase* apArray);
-void BSTArrayBase_dtor(BSTArrayBase* apArray);
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if (((uint32_t)_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : uiHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiHandle(arHandle.uiHandle) {}
-
-    uint32_t uiHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
-
-class HandleManager;
-
-template <class T, class Manager>
-class BSPointerHandleManagerInterface
-{
-public:
-    static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspSmartPointerOut);
-};
-
-class BGSKeyword;
-class TBO_InstanceData;
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
-};
-
-class BSTEventSinkA_ { public: virtual void ProcessEventA_(); };
-class BSTEventSinkB_ { public: virtual void ProcessEventB_(); };
-class BSTEventSinkC_ { public: virtual void ProcessEventC_(); };
-class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t unk08[0x12];
-    uint8_t formType;
-    uint8_t unk1b[5];
-};
-
-class TESBoundObject : public TESForm
-{
-public:
-};
+// @f4 0x140641c50
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_ActiveTriggers_BodyLeftTrigger {
+// The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 class NiAVObject;
-
-class TESActorBaseData
+class hknpBody;
+class TESObjectREFR;
+class Actor;
+struct hknpBodyId
 {
-public:
-    uint8_t unk000[0x1ac];
-    int32_t iLevel;
+    hknpBodyId() {}
+    explicit hknpBodyId(uint32_t id) : value(id) {}
+    bool operator==(const hknpBodyId& other) const { return value == other.value; }
+    uint32_t value;
 };
 
-#define VSLOT(n) virtual void VSlot##n();
-#define VSLOT10(a) VSLOT(a##0) VSLOT(a##1) VSLOT(a##2) VSLOT(a##3) VSLOT(a##4) VSLOT(a##5) VSLOT(a##6) VSLOT(a##7) VSLOT(a##8) VSLOT(a##9)
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSinkA_, public BSTEventSinkB_, public BSTEventSinkC_, public IAnimationGraphManagerHolder, public IKeywordFormBase
+template <class THandleObject, class THandleType>
+class BSPointerHandle : public THandleType
 {
 public:
-    VSLOT10(0) VSLOT10(1) VSLOT10(2) VSLOT10(3) VSLOT10(4) VSLOT10(5) VSLOT10(6)
-    VSLOT10(7) VSLOT10(8) VSLOT10(9) VSLOT10(10) VSLOT10(11) VSLOT10(12) VSLOT10(13)
-    VSLOT(140) VSLOT(141) VSLOT(142) VSLOT(143)
-    virtual TESActorBaseData* GetActorBaseData() const;
-    VSLOT(145) VSLOT(146) VSLOT(147) VSLOT(148) VSLOT(149)
-    VSLOT10(15) VSLOT10(16) VSLOT10(17)
-    VSLOT(180) VSLOT(181) VSLOT(182) VSLOT(183) VSLOT(184) VSLOT(185) VSLOT(186) VSLOT(187) VSLOT(188) VSLOT(189) VSLOT(190)
-    virtual bool IsDead(bool abNotEssential) const;
+    BSPointerHandle() {}
+    BSPointerHandle(const BSPointerHandle& other) : THandleType(other) {}
+    bool operator==(const BSPointerHandle& other) const { return this->iBits == other.iBits; }
+    bool operator!=(const BSPointerHandle& other) const { return this->iBits != other.iBits; }
+};
 
-    static TESObjectREFR* FindReferenceFor3D(NiAVObject* apObject);
-    TESBoundObject* GetObjectReference() const { return pObjectReference; }
-    BSPointerHandle<TESObjectREFR> GetHandle();
 
-    uint8_t unk058[0x88];
-    TESBoundObject* pObjectReference;
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > TESHandle;
+
+class bhkNPCollisionObject
+{
+public:
+    static bhkNPCollisionObject* Getbhk(const hknpBody& body);
+
+    void* vtable;
+    uint64_t unk08;
+    NiAVObject* pSceneObject;
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    virtual void unknown250(), unknown258(), unknown260(), unknown268(), unknown270(), unknown278(), unknown280(), unknown288(), unknown290(), unknown298();
+    virtual void unknown2a0(), unknown2a8(), unknown2b0(), unknown2b8(), unknown2c0(), unknown2c8(), unknown2d0(), unknown2d8(), unknown2e0(), unknown2e8();
+    virtual void unknown2f0(), unknown2f8(), unknown300(), unknown308(), unknown310(), unknown318(), unknown320(), unknown328(), unknown330(), unknown338();
+    virtual void unknown340(), unknown348(), unknown350(), unknown358(), unknown360(), unknown368(), unknown370(), unknown378(), unknown380(), unknown388();
+    virtual void unknown390(), unknown398(), unknown3a0(), unknown3a8(), unknown3b0(), unknown3b8(), unknown3c0(), unknown3c8(), unknown3d0(), unknown3d8();
+    virtual void unknown3e0(), unknown3e8(), unknown3f0(), unknown3f8(), unknown400(), unknown408(), unknown410(), unknown418(), unknown420(), unknown428();
+    virtual void unknown430(), unknown438(), unknown440(), unknown448(), unknown450();
+    virtual NiAVObject* Get3D(bool backgroundLoad) const;
+    virtual NiAVObject* GetFullyLoaded3D() const;
+
+    static TESObjectREFR* FindReferenceFor3D(NiAVObject* object);
+    TESHandle GetHandle();
 };
 
 class Actor : public TESObjectREFR
 {
 public:
-    bool IsKnockedOut() const;
-    void HandleMustStopTrigger();
-};
-
-class TESObjectACTI
-{
-public:
-    static bool GetCanInteract(TESObjectREFR& arRef, TESObjectREFR& arActivator);
-};
-
-struct hknpBodyId
-{
-public:
-    uint32_t serialAndIndex;
+    bool ShouldBeRagdolled() const;
 };
 
 class hknpBody
 {
 public:
-    uint8_t unk00[0x44];
+    uint32_t GetCollisionLayer() const { return m_collisionFilterInfo & 0x7f; }
+
+    float m_transform[16];
+    uint32_t m_flags;
     uint32_t m_collisionFilterInfo;
-    uint8_t unk48[0x18];
+    const void* m_shape;
+    uint64_t m_aabbMin;
+    uint64_t m_aabbMax;
     hknpBodyId m_id;
 };
 
-class bhkNPCollisionObject
+class BSPrecisionTimer
 {
 public:
-    static bhkNPCollisionObject* Getbhk(const hknpBody& arBody);
+    static __int64 GetTimer();
+};
 
-    uint8_t unk00[0x10];
-    NiAVObject* pSceneObject;
+struct BSPrecisionTimeStamp
+{
+    BSPrecisionTimeStamp() : iTime(BSPrecisionTimer::GetTimer()) {}
+    void Reset() { iTime = BSPrecisionTimer::GetTimer(); }
+    __int64 iTime;
 };
 
 class BSTSmallArrayHeapAllocatorCore
 {
 public:
     void Deallocate();
-    const void* QBuffer() const { return bLocal ? (const void*)aBuffer : pHeap; }
 
     uint32_t uiAllocSize : 31;
-    uint32_t bLocal : 1;
+    uint32_t uiUsingInternalBuffer : 1;
     union
     {
-        void* pHeap;
-        char aBuffer[8];
-    };
+        unsigned char InternalA[8];
+        void* pExternal;
+    } Buffer;
 };
 
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
+template <int ByteCount>
+class BSTSmallArrayHeapAllocator;
+
+template <>
+class BSTSmallArrayHeapAllocator<4> : public BSTSmallArrayHeapAllocatorCore
 {
 public:
     BSTSmallArrayHeapAllocator()
     {
         uiAllocSize = 0;
-        bLocal = 1;
+        uiUsingInternalBuffer = 1;
     }
+    void* QBuffer() { return uiUsingInternalBuffer ? static_cast<void*>(Buffer.InternalA) : Buffer.pExternal; }
+    const void* QBuffer() const { return uiUsingInternalBuffer ? static_cast<const void*>(Buffer.InternalA) : Buffer.pExternal; }
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
+template <class TIteratorItem>
+struct BSTArrayIterator
+{
+    BSTArrayIterator(TIteratorItem* item) : current(item) {}
+
+    TIteratorItem* operator->() const { return current; }
+    BSTArrayIterator& operator++() { ++current; return *this; }
+    bool operator!=(const BSTArrayIterator& other) const { return current != other.current; }
+
+    TIteratorItem* current;
+};
+
+template <class TArrayItem, class TArrayAllocator>
+class BSTArray : public TArrayAllocator, public BSTArrayBase
 {
 public:
-    BSTArray() { BSTArrayBase_ctor(this); }
+    typedef BSTArrayIterator<TArrayItem> iterator;
+
     ~BSTArray()
     {
-        if (Allocator::QBuffer())
+        if (this->QBuffer())
         {
-            Allocator::Deallocate();
-            size = 0;
+            this->Deallocate();
+            this->size = 0;
         }
-        BSTArrayBase_dtor(this);
     }
-    uint32_t Add(const T& arItem);
-    T& operator[](uint32_t auiIndex) { return ((T*)Allocator::data)[auiIndex]; }
-};
-
-template <class T, class Allocator>
-uint32_t AddUnique(BSTArray<T, Allocator>& arArray, const T& arItem);
-
-class BSPrecisionTimer
-{
-public:
-    static int64_t GetTimer();
-};
-
-class BSPrecisionTimeStamp
-{
-public:
-    BSPrecisionTimeStamp() : iTime(BSPrecisionTimer::GetTimer()) {}
-    void Reset() { iTime = BSPrecisionTimer::GetTimer(); }
-    float ElapsedTime() const;
-
-    int64_t iTime;
-};
-
-namespace ActiveTriggers
-{
-    struct TrapTriggerInfo
+    TArrayItem& operator[](uint32_t index) { return static_cast<TArrayItem*>(this->QBuffer())[index]; }
+    const TArrayItem& operator[](uint32_t index) const { return static_cast<const TArrayItem*>(this->QBuffer())[index]; }
+    iterator begin() { return iterator(this->size == 0 ? 0 : static_cast<TArrayItem*>(this->QBuffer())); }
+    iterator at(uint32_t index) { if (this->size == 0) return iterator(0); return iterator(static_cast<TArrayItem*>(this->QBuffer()) + index); }
+    iterator end() { return iterator(this->size == 0 ? 0 : static_cast<TArrayItem*>(this->QBuffer()) + this->size); }
+    uint32_t Find(const TArrayItem& item, uint32_t start = 0) const
     {
-        TrapTriggerInfo(BSPointerHandle<TESObjectREFR> ahTrap, BSPointerHandle<TESObjectREFR> ahTriggered) : hTrap(ahTrap), hTriggered(ahTriggered)
+        uint32_t result = static_cast<uint32_t>(-1);
+        const uint32_t count = this->size;
+        for (uint32_t index = start; index < count && result == static_cast<uint32_t>(-1); ++index)
         {
-            Timer.Reset();
+            if ((*this)[index] == item)
+                result = index;
         }
+        return result;
+    }
+    uint32_t Add(const TArrayItem& item);
+    void RemoveFast(uint32_t index, uint32_t count)
+    {
+        const uint32_t oldSize = size;
+        uint32_t moveCount = count;
+        const uint32_t tailCount = oldSize - index - count;
+        if (tailCount < moveCount)
+            moveCount = tailCount;
+        const uint32_t sourceIndex = oldSize - moveCount;
+        MoveItems(this->QBuffer(), index, sourceIndex, moveCount, sizeof(TArrayItem));
+        size -= count;
+    }
+    void Remove(uint32_t index, uint32_t count);
+};
 
-        BSPointerHandle<TESObjectREFR> hTrap;
-        BSPointerHandle<TESObjectREFR> hTriggered;
-        BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4> > Bodies;
-        BSPrecisionTimeStamp Timer;
-    };
-
-    __declspec(noalias) bool CompareTrapTriggerInfo(const TrapTriggerInfo& arA, const TrapTriggerInfo& arB);
-    void BodyInTrigger(const hknpBody& arHitBody, NiPointer<TESObjectREFR>& arspTriggerRef);
+template <class TArrayItem, class TCompare, class TArrayAllocator, class TItem>
+uint32_t Find(const BSTArray<TArrayItem, TArrayAllocator>& array, const TItem& item, uint32_t start, TCompare& compare)
+{
+    uint32_t result = static_cast<uint32_t>(-1);
+    const uint32_t count = array.size;
+    for (uint32_t index = start; index < count && result == static_cast<uint32_t>(-1); ++index)
+    {
+        if (compare(array[index], item))
+            result = index;
+    }
+    return result;
 }
 
-template <>
-class BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase
+struct BSTObjectArenaScrapAllocBase
 {
-public:
-    uint32_t Add(const ActiveTriggers::TrapTriggerInfo& arItem);
-    ActiveTriggers::TrapTriggerInfo& operator[](uint32_t auiIndex) { return ((ActiveTriggers::TrapTriggerInfo*)data)[auiIndex]; }
+    BSTObjectArenaScrapAllocBase();
+    uint64_t unknown000;
 };
 
-class BGSDefaultObjectManager
+struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {
-public:
-    uint8_t unk000[0x690];
-    BGSKeyword* pMustStopKeyword;
 };
 
-template <class T>
-class BSTSingletonImplicit
+template <class TArenaItem, class TArenaAllocator, uint32_t ArenaChunks>
+class BSTObjectArena : public TArenaAllocator
 {
 public:
-    static T& QInstance();
-};
-
-class BGSDestructibleObjectForm
-{
-public:
-    struct Data
+    BSTObjectArena()
+        : unknown008(0), unknown010(&unknown008), unknown018(0), unknown030(0), unknown038(0)
     {
-        uint32_t uiHealth;
-        uint8_t cNumStages;
-        uint8_t cFlags;
+        unknown020.lanes = _mm_setzero_si128();
+    }
+
+
+    ~BSTObjectArena();
+
+    struct ChunkRange
+    {
+        __m128i lanes;
     };
 
-    static BGSDestructibleObjectForm* GetDestructionForm(TESForm* apForm);
 
-    void* pVTable;
-    Data* pData;
+    uint64_t unknown008;
+    void* unknown010;
+    uint64_t unknown018;
+    ChunkRange unknown020;
+    uint64_t unknown030;
+    uint32_t unknown038;
+    uint32_t unknown03c;
 };
 
-class TaskQueueInterface
+class HandleManager;
+
+template <class THandleObject, class THandleManagerType>
+class BSPointerHandleManagerInterface
 {
 public:
-    void QueueScriptFunctionCall(uint32_t auiFunction, TESObjectREFR* apRef, ...);
+    static bool GetSmartPointer(TESHandle& handle, NiPointer<TESObjectREFR>& smartPointer);
 };
 
 namespace TESObjectREFR_Events
 {
-    void SendTrigger(const NiPointer<TESObjectREFR>& arspTrap, const NiPointer<TESObjectREFR>& arspTriggered);
-    void SendTriggerEnter(const NiPointer<TESObjectREFR>& arspTrap, const NiPointer<TESObjectREFR>& arspTriggered);
+    void SendTriggerLeave(const NiPointer<TESObjectREFR>& triggerRef, const NiPointer<TESObjectREFR>& leaveRef);
 }
+
+struct hknpCollisionResult;
+
+namespace ActiveTriggers
+{
+
+struct TrapTriggerInfo
+{
+    TrapTriggerInfo(TESHandle triggerHandle, TESHandle hitHandle)
+        : hTriggerRef(triggerHandle), hHitRef(hitHandle)
+    {
+        kTriggerEventTimer.Reset();
+    }
+
+    TESHandle hTriggerRef;
+    TESHandle hHitRef;
+    BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4> > HitBodiesA;
+    BSPrecisionTimeStamp kTriggerEventTimer;
+};
+
+bool CompareTrapTriggerInfo(const TrapTriggerInfo& first, const TrapTriggerInfo& second)
+{
+    return first.hHitRef == second.hHitRef && first.hTriggerRef == second.hTriggerRef;
+}
+
+namespace
+{
+
+struct CollectorQuad
+{
+    CollectorQuad() : lanes(_mm_setzero_ps()) {}
+    CollectorQuad(float lane) : lanes(_mm_set1_ps(lane)) {}
+    __m128 lanes;
+};
+
+// The Havok query collector bases, as their constructors initialise them.
+struct hknpBodyInfo
+{
+    // Q14: the SDK's inline clear of a body info, as the result's constructor calls it
+    void clear()
+    {
+        m_bodyId = hknpBodyId(0x7fffffff);
+        m_materialId = 0xffff;
+        m_shapeKey = 0xffffffff;
+        m_collisionFilterInfo = 0;
+        m_userData = 0;
+    }
+
+
+    hknpBodyId m_bodyId;
+    uint16_t m_materialId;
+    uint16_t m_pad06;
+    uint32_t m_shapeKey;
+    uint32_t m_collisionFilterInfo;
+    uint64_t m_userData;
+};
+
+struct hknpCollisionResultStandIn
+{
+    hknpCollisionResultStandIn() : m_fraction(3.402820018375656e38f), m_hitResult(0)
+    {
+        m_queryBodyInfo.clear();
+        m_hitBodyInfo.clear();
+    }
+
+    CollectorQuad m_position;
+    CollectorQuad m_normal;
+    float m_fraction;
+    uint32_t m_pad24;
+    hknpBodyInfo m_queryBodyInfo;
+    hknpBodyInfo m_hitBodyInfo;
+    uint64_t m_hitResult;
+};
+
+class hknpCollisionQueryCollector
+{
+public:
+    hknpCollisionQueryCollector() : m_hints(0), m_earlyOutThreshold(1.8446726e+019f) {}
+    virtual ~hknpCollisionQueryCollector() {}
+    virtual void addHit(const hknpCollisionResult& result) = 0;
+    virtual bool hasHit() const = 0;
+
+    uint32_t m_hints;
+    CollectorQuad m_earlyOutThreshold;
+};
+
+class hknpClosestHitCollector : public hknpCollisionQueryCollector
+{
+public:
+    hknpClosestHitCollector() : m_hasHit(false) {}
+
+    hknpCollisionResultStandIn m_hit;
+    bool m_hasHit;
+    uint64_t m_unk88;
+};
+
+class hknpBSSpecificBodiesCollector : public hknpClosestHitCollector
+{
+public:
+    hknpBSSpecificBodiesCollector(BSTObjectArena<const hknpBody*, BSTObjectArenaScrapAlloc, 32>* bodies)
+        : m_pBodies(bodies)
+    {
+        m_hints = 1;
+    }
+    virtual void addHit(const hknpCollisionResult& result);
+    virtual bool hasHit() const;
+
+    BSTObjectArena<const hknpBody*, BSTObjectArenaScrapAlloc, 32>* m_pBodies;
+};
+
+}
+
+struct __declspec(align(16)) SpecificBodiesVisitor
+{
+    SpecificBodiesVisitor(hknpBSSpecificBodiesCollector* collector, Actor* actor) : collector(collector), actor(actor) {}
+
+    hknpBSSpecificBodiesCollector* collector;
+    Actor* actor;
+};
+
+typedef BSTObjectArena<const hknpBody*, BSTObjectArenaScrapAlloc, 32> BodyArena;
+
+void bhkUtilFunctions_GatherBodies(NiAVObject* object, BodyArena& bodies); // bhkUtilFunctions::GatherNPCollisionObjects
+void BSVisit_TraverseScenegraphNPCollision_lambda_aa2890f4(NiAVObject* object, const SpecificBodiesVisitor& visitor); // BSVisit::TraverseScenegraphNPCollision
+
+} // namespace ActiveTriggers
 
 extern BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator> ActiveTriggers_ActiveTriggersA;
 extern BSSpinLock ActiveTriggers_TriggerDataLock;
-extern Actor* TESObjectREFR_pPlayerRefr;
-extern TaskQueueInterface* TaskQueueInterface_pInstance;
-extern SettingT<INISettingCollection> fTriggerEventDelayMS;
+extern __declspec(thread) TESObjectREFR* ActiveTriggers_pIgnoreTriggerExitRefr;
 
-// src: PC_PDB_2019 0x140641870
-void ActiveTriggers::BodyInTrigger(const hknpBody& arHitBody, NiPointer<TESObjectREFR>& arspTriggerRef)
+namespace ActiveTriggers
 {
-    bhkNPCollisionObject* pcollision = bhkNPCollisionObject::Getbhk(arHitBody);
-    if (!pcollision)
-        return;
-    TESObjectREFR* pref = TESObjectREFR::FindReferenceFor3D(pcollision->pSceneObject);
-    if (!pref)
-        return;
-    if (arspTriggerRef->pObjectReference->formType == 0x1b && !TESObjectACTI::GetCanInteract(*pref, *arspTriggerRef))
-        return;
 
-    Actor* pactor = pref->formType == 0x41 ? static_cast<Actor*>(pref) : 0;
-    bool bcheckDead = pactor && (arHitBody.m_collisionFilterInfo & 0x7f) != 0x1e;
-    bool bdead = pref->IsDead(false) || (pactor && pactor->IsKnockedOut());
-    if (bcheckDead && !bdead)
-        return;
+// src: PC_PDB_2019 0x140641c50
+void BodyLeftTrigger(const hknpBody& arExitBody, NiPointer<TESObjectREFR>& arspTriggerRef)
+{
+    TESObjectREFR* exitRef = 0;
+    bhkNPCollisionObject* collisionObject = bhkNPCollisionObject::Getbhk(arExitBody);
+    if (collisionObject)
+        exitRef = TESObjectREFR::FindReferenceFor3D(collisionObject->pSceneObject);
 
-    BSAutoLock<BSSpinLock> locker(ActiveTriggers_TriggerDataLock);
-    BSPointerHandle<TESObjectREFR> htriggeredRef = pref->GetHandle();
-    TrapTriggerInfo temp(arspTriggerRef->GetHandle(), htriggeredRef);
-
-    uint32_t uiindex = (uint32_t)-1;
-    TrapTriggerInfo* pinfos = 0;
-    const uint32_t uisize = ActiveTriggers_ActiveTriggersA.size;
-    uint32_t i = 0;
-    if (uisize)
+    if (exitRef)
     {
-        pinfos = (TrapTriggerInfo*)ActiveTriggers_ActiveTriggersA.data;
-        for (; i < uisize; ++i)
+        ActiveTriggers_TriggerDataLock.Lock(0);
+        TESHandle hexitRef = exitRef->GetHandle();
         {
-            if (uiindex != (uint32_t)-1)
-                break;
-            if (CompareTrapTriggerInfo(pinfos[i], temp))
-                uiindex = i;
-        }
-    }
-
-    if (uiindex != (uint32_t)-1)
-    {
-        AddUnique(pinfos[uiindex].Bodies, arHitBody.m_id);
-        const float fdelay = fTriggerEventDelayMS.uValue.f;
-        if (ActiveTriggers_ActiveTriggersA[uiindex].Timer.ElapsedTime() > fdelay)
-        {
+            TrapTriggerInfo temp(arspTriggerRef->GetHandle(), hexitRef);
+            const uint32_t trapIndex = Find(ActiveTriggers_ActiveTriggersA, temp, 0, CompareTrapTriggerInfo);
+            if (trapIndex != static_cast<uint32_t>(-1))
             {
-                NiPointer<TESObjectREFR> sptriggered;
-                BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(htriggeredRef, sptriggered);
-                TESObjectREFR_Events::SendTrigger(arspTriggerRef, sptriggered);
+                const uint32_t bodyIndex = ActiveTriggers_ActiveTriggersA[trapIndex].HitBodiesA.Find(arExitBody.m_id);
+                if (bodyIndex != static_cast<uint32_t>(-1))
+                {
+                    Actor* actor = exitRef->cFormType == 0x41 ? static_cast<Actor*>(exitRef) : 0; // ACHR
+                    if (ActiveTriggers_ActiveTriggersA[trapIndex].HitBodiesA.size == 1 && arExitBody.GetCollisionLayer() == 0x1e && actor && actor->ShouldBeRagdolled())
+                    {
+                        BodyArena bodyA;
+                        bhkUtilFunctions_GatherBodies(actor->Get3D(false), bodyA);
+                        if (bodyA.unknown038 != 0)
+                        {
+                            hknpBSSpecificBodiesCollector collector(&bodyA);
+                            BSVisit_TraverseScenegraphNPCollision_lambda_aa2890f4(arspTriggerRef->GetFullyLoaded3D(), SpecificBodiesVisitor(&collector, actor));
+                            if (collector.m_hasHit)
+                                ActiveTriggers_ActiveTriggersA[trapIndex].HitBodiesA.Add(collector.m_hit.m_hitBodyInfo.m_bodyId);
+
+                        }
+                    }
+                    ActiveTriggers_ActiveTriggersA[trapIndex].HitBodiesA.RemoveFast(bodyIndex, 1);
+                }
+                if (ActiveTriggers_ActiveTriggersA[trapIndex].HitBodiesA.size == 0)
+                {
+                    ActiveTriggers_ActiveTriggersA.Remove(trapIndex, 1);
+                    NiPointer<TESObjectREFR> exitSmartPointer;
+                    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hexitRef, exitSmartPointer);
+                    TESObjectREFR_Events::SendTriggerLeave(arspTriggerRef, exitSmartPointer);
+                }
             }
-            ActiveTriggers_ActiveTriggersA[uiindex].Timer.Reset();
         }
+        ActiveTriggers_TriggerDataLock.Unlock();
     }
     else
     {
-        temp.Bodies.Add(arHitBody.m_id);
-        ActiveTriggers_ActiveTriggersA.Add(temp);
-        if (pactor && pactor == TESObjectREFR_pPlayerRefr)
+        TESHandle htrigger = arspTriggerRef->GetHandle();
+        ActiveTriggers_TriggerDataLock.Lock(0);
+        TESObjectREFR* tlsRef = ActiveTriggers_pIgnoreTriggerExitRefr;
+        BSTArray<TrapTriggerInfo, BSTArrayHeapAllocator>::iterator it(0);
+        (&it)[0] = ActiveTriggers_ActiveTriggersA.begin();
+        while (it != ActiveTriggers_ActiveTriggersA.end())
         {
-            BGSKeyword* pkeyword = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pMustStopKeyword;
-            if (pkeyword && arspTriggerRef->HasKeyword(pkeyword, 0))
-                pactor->HandleMustStopTrigger();
+            if (it->hTriggerRef == htrigger)
+            {
+                const uint32_t bodyIndex = it->HitBodiesA.Find(arExitBody.m_id);
+                if (bodyIndex != static_cast<uint32_t>(-1))
+                {
+                    it->HitBodiesA.RemoveFast(bodyIndex, 1);
+                    if (it->HitBodiesA.size == 0 && (!tlsRef || tlsRef->GetHandle() != it->hHitRef))
+                    {
+                        const uint32_t trapIndex = static_cast<uint32_t>(it.current - static_cast<TrapTriggerInfo*>(ActiveTriggers_ActiveTriggersA.QBuffer()));
+                        ActiveTriggers_ActiveTriggersA.Remove(trapIndex, 1);
+                        it = ActiveTriggers_ActiveTriggersA.at(trapIndex);
+                        continue;
+                    }
+                }
+            }
+            ++it;
         }
-        {
-            NiPointer<TESObjectREFR> sptriggered;
-            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(htriggeredRef, sptriggered);
-            TESObjectREFR_Events::SendTriggerEnter(arspTriggerRef, sptriggered);
-        }
-        if (pactor && pactor->GetActorBaseData()->iLevel >= 2)
-        {
-            BGSDestructibleObjectForm* pdestructible = BGSDestructibleObjectForm::GetDestructionForm(arspTriggerRef->GetObjectReference());
-            if (pdestructible && pdestructible->pData && (pdestructible->pData->cFlags & 2) > 0)
-                TaskQueueInterface_pInstance->QueueScriptFunctionCall(0x116c, arspTriggerRef, (double)(float)pdestructible->pData->uiHealth);
-        }
+        ActiveTriggers_TriggerDataLock.Unlock();
     }
 }
-}   // namespace ns_ActiveTriggers_BodyInTrigger
-#pragma pop_macro("VSLOT")
-#pragma pop_macro("VSLOT10")
+
+} // namespace ActiveTriggers
+}   // namespace ns_ActiveTriggers_BodyLeftTrigger
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1406423b0
-namespace ns_lambda_fcd86065_operator_call {
+namespace ns_TESTrapListener_lambda_fcd86065_operator_call {
 class BSHandleRefObject
 {
 public:
@@ -833,7 +1873,346 @@ int BodyLeftFunctor::operator()(BSPointerHandle<TESObjectREFR>& ahTrigger) const
     ActiveTriggers::BodyLeftTrigger(*pBody, spTrigger);
     return 1;
 }
-}   // namespace ns_lambda_fcd86065_operator_call
+}   // namespace ns_TESTrapListener_lambda_fcd86065_operator_call
+
+// @f4 0x140642710
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSTArray_ConditionalRemove_ActiveTriggers {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// The small-array allocator: a local buffer of N bytes until the array outgrows it.  src: PC_PDB_2019 (class names)
+class BSTSmallArrayHeapAllocatorCore
+{
+public:
+    void Deallocate();
+
+    unsigned int uiAllocSize : 31;
+    unsigned int uiLocal : 1;
+};
+
+template <int N>
+class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
+{
+public:
+    void* QBuffer() { return uiLocal ? static_cast<void*>(cLocalBuffer) : pHeapBuffer; }
+
+    union
+    {
+        void* pHeapBuffer;
+        char cLocalBuffer[N];
+    };
+};
+
+namespace BSContainer
+{
+// src: PC_PDB_2019 (BSContainer::ForEachResult)
+enum ForEachResult
+{
+    kStop = 0,
+    kContinue = 1
+};
+}
+
+// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
+class BSTIteratorBase
+{
+public:
+    ~BSTIteratorBase() {}
+};
+
+template <class T>
+class BSTArrayIterator : public BSTIteratorBase
+{
+public:
+    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
+    // The iterator to an index (null in an empty array).
+    template <class Array>
+    BSTArrayIterator(Array& arArray, uint32_t auiIndex)
+    {
+        if (!arArray.size)
+            pEntry = 0;
+        else
+            pEntry = static_cast<T*>(arArray.data) + auiIndex;
+    }
+    T& operator*() const { return *pEntry; }
+    BSTArrayIterator& operator++()
+    {
+        ++pEntry;
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
+
+    T* pEntry;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    typedef BSTArrayIterator<T> iterator;
+
+    ~BSTArray()
+    {
+        if (this->QBuffer())
+        {
+            this->Deallocate();
+            size = 0;
+        }
+    }
+
+    iterator begin() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data)); }
+    iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
+
+    void Remove(uint32_t auiIndex, uint32_t auiCount);
+
+    // Removes items by moving as many of the last ones into their place.
+    void RemoveFast(uint32_t auiIndex, uint32_t auiCount)
+    {
+        uint32_t uiMoveCount = auiCount;
+        const uint32_t uiAvailable = size - auiIndex - auiCount;
+        if (uiAvailable < uiMoveCount)
+            uiMoveCount = uiAvailable;
+        DestructItems(auiIndex, auiCount);
+        MoveItems(this->data, auiIndex, size - uiMoveCount, uiMoveCount, sizeof(T));
+        size -= auiCount;
+    }
+
+    // Removes the item at the iterator, keeping the order; gives the iterator to the item now at its place.
+    iterator RemoveAt(iterator aIter)
+    {
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
+        Remove(uiIndex, 1);
+        return iterator(*this, uiIndex);
+    }
+
+    // Removes the item at the iterator by moving the last item into its place.
+    iterator RemoveFast(iterator aIter)
+    {
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
+        RemoveFast(uiIndex, 1);
+        return iterator(*this, uiIndex);
+    }
+
+    // Removes every item the functor marks, until it says stop.
+    template <class F>
+    void ConditionalRemove(F& aFunctor, bool abRemoveFast)
+    {
+        iterator it = begin();
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        while (it != end() && eResult == BSContainer::kContinue)
+        {
+            bool bshouldDelete = false;
+            eResult = aFunctor(*it, bshouldDelete);
+            if (bshouldDelete)
+            {
+                if (abRemoveFast)
+                    it = RemoveFast(it);
+                else
+                    it = RemoveAt(it);
+            }
+            else
+            {
+                ++it;
+            }
+        }
+    }
+
+private:
+    void DestructItems(uint32_t auiIndex, uint32_t auiCount)
+    {
+        for (uint32_t i = 0; i < auiCount; ++i)
+            static_cast<T*>(this->data)[auiIndex + i].~T();
+    }
+};
+
+class HandleManager;
+class TESObjectREFR;
+
+// src: RTTI (BSHandleRefObject: the reference count of a form; the low 10 bits hold the references)
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0)
+            DeleteThis();
+    }
+    uint32_t QHandleEntryIndex() const { return (uint32_t)uiRefCount >> 11; }
+
+    long uiRefCount;  // 08
+};
+
+// src: PC_PDB_2019 (TESForm; 0x20 bytes; AsReference in virtual slots 0x32 and 0x33)
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    virtual void Virtual01(); virtual void Virtual02(); virtual void Virtual03(); virtual void Virtual04();
+    virtual void Virtual05(); virtual void Virtual06(); virtual void Virtual07(); virtual void Virtual08();
+    virtual void Virtual09(); virtual void Virtual0a(); virtual void Virtual0b(); virtual void Virtual0c();
+    virtual void Virtual0d(); virtual void Virtual0e(); virtual void Virtual0f(); virtual void Virtual10();
+    virtual void Virtual11(); virtual void Virtual12(); virtual void Virtual13(); virtual void Virtual14();
+    virtual void Virtual15(); virtual void Virtual16(); virtual void Virtual17(); virtual void Virtual18();
+    virtual void Virtual19(); virtual void Virtual1a(); virtual void Virtual1b(); virtual void Virtual1c();
+    virtual void Virtual1d(); virtual void Virtual1e(); virtual void Virtual1f(); virtual void Virtual20();
+    virtual void Virtual21(); virtual void Virtual22(); virtual void Virtual23(); virtual void Virtual24();
+    virtual void Virtual25(); virtual void Virtual26(); virtual void Virtual27(); virtual void Virtual28();
+    virtual void Virtual29(); virtual void Virtual2a(); virtual void Virtual2b(); virtual void Virtual2c();
+    virtual void Virtual2d(); virtual void Virtual2e(); virtual void Virtual2f(); virtual void Virtual30();
+    virtual void Virtual31();
+    virtual TESObjectREFR* AsReference();               // the overloads sit in reverse order: const at 0x32
+    virtual const TESObjectREFR* AsReference() const;   // 0x32
+
+    static TESForm* GetFormByNumericID(uint32_t auiFormID);  // src: PC_PDB_2019 0x140152c90
+
+    void* pSourceFiles;         // 08
+    uint32_t uiFormFlags;       // 10
+    uint32_t uiFormID;          // 14
+    uint16_t usInGameFormFlags; // 18
+    uint8_t ucFormType;         // 1a
+};
+
+// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+};
+
+// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
+template <int A, int B>
+class BSUntypedPointerHandle
+{
+public:
+    BSUntypedPointerHandle() {}
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& arRhs) : uiHandle(arRhs.uiHandle) {}
+
+    uint32_t uiHandle;
+};
+
+// src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
+template <class T, class H = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public H
+{
+};
+
+// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    NiPointer& operator=(T* apObject)
+    {
+        if (m_pObject != apObject)
+        {
+            T* pOld = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
+            m_pObject = apObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+    T* operator->() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// The handle manager's table entry, 0x10 bytes: the entry's handle bits, then the object.
+struct BSHandleEntry
+{
+    uint32_t uiBits;
+    BSHandleRefObject* pPointer;
+};
+extern BSHandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+// src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>)
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    typedef T ObjectType;
+
+    // src: PC_PDB_2019 0x14000ac90 (inline in the engine header; the game keeps one out-of-line copy)
+    static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arPtr)
+    {
+        const uint32_t uiBits = arHandle.uiHandle;
+        if (uiBits)
+        {
+            const uint32_t uiIndex = uiBits & 0x1FFFFF;
+            const uint32_t uiAge = uiBits & 0x3E00000;
+            BSHandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
+            arPtr = static_cast<T*>(rEntry.pPointer);
+            if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge || arPtr->QHandleEntryIndex() != uiIndex)
+                arPtr = 0;
+        }
+        else
+        {
+            arPtr = 0;
+        }
+        return arPtr != 0;
+    }
+};
+
+template <class T>
+inline bool operator==(const BSPointerHandle<T>& arLhs, const BSPointerHandle<T>& arRhs)
+{
+    return arLhs.uiHandle == arRhs.uiHandle;
+}
+
+namespace TESObjectREFR_Events
+{
+void SendTriggerLeave(const NiPointer<TESObjectREFR>& arspTrigger, const NiPointer<TESObjectREFR>& arspTarget);
+}
+
+namespace ActiveTriggers
+{
+// One trap trigger: the trigger, the reference inside it, and a small array (layout from the game's code; names reasoned).
+struct TrapTriggerInfo
+{
+    BSPointerHandle<TESObjectREFR> hTrigger;                                          // 0x00
+    BSPointerHandle<TESObjectREFR> hTarget;                                           // 0x04
+    BSTArray<BSPointerHandle<TESObjectREFR>, BSTSmallArrayHeapAllocator<8> > kData;   // 0x08
+    void* pUnknown20;                                                                 // 0x20 (not read here)
+};
+
+// Removes the entries of one trigger, telling the reference it left.  src: PC_PDB_2019 (RemoveFoundTrigger, hRemoveTrigger)
+struct RemoveFoundTrigger
+{
+    BSContainer::ForEachResult operator()(const TrapTriggerInfo& arInfo, bool& abShouldDelete)
+    {
+        abShouldDelete = arInfo.hTrigger == hRemoveTrigger;
+        if (abShouldDelete == true)
+        {
+            NiPointer<TESObjectREFR> spTrigger;
+            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arInfo.hTrigger, spTrigger);
+            NiPointer<TESObjectREFR> spTarget;
+            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arInfo.hTarget, spTarget);
+            if (spTrigger && spTarget)
+                TESObjectREFR_Events::SendTriggerLeave(spTrigger, spTarget);
+        }
+        return BSContainer::kContinue;
+    }
+
+    const BSPointerHandle<TESObjectREFR> hRemoveTrigger;
+};
+}
+
+// src: PC_PDB_2019 0x140642710
+template void BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator>::ConditionalRemove<ActiveTriggers::RemoveFoundTrigger>(
+    ActiveTriggers::RemoveFoundTrigger& aFunctor, bool abRemoveFast);
+}   // namespace ns_BSTArray_ConditionalRemove_ActiveTriggers
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1429d9f30
 namespace ns_init_fTrapHitEventDelayMS {

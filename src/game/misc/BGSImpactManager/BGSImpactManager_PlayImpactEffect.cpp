@@ -577,7 +577,7 @@ public:
     static bool IsValidDecalImpact(TESObjectREFR* apCollidee);
     void AddDecal(DECAL_CREATION_DATA& arDecalData, bool abForceAdd, BGSDecalGroup* apDecalGroup);
 };
-extern BGSDecalManager* BSTSingletonSDMBase_pinstanceS_48;
+extern BGSDecalManager* BSTSingletonSDMBase_pinstanceS_BGSDecalManager;
 
 class BSSoundHandle;
 class BGSImpactManager {
@@ -599,7 +599,7 @@ public:
                           const NiPoint3A& aPickDir, float afPickLength, bool abApplyNodeRotation, bool abUseNodeLocalRotation);
     bool PlayImpactDataSounds(ImpactSoundData& arSD, const ImpactSoundDebugData& arDD);
 };
-extern BGSImpactManager* BSTSingletonSDMBase_pinstanceS_79;
+extern BGSImpactManager* BSTSingletonSDMBase_pinstanceS_BGSImpactManager;
 
 // src: PC_PDB_2019 0x140d1a280
 bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* apRefObject, BGSImpactDataSet* apImpactDataSet, const BSFixedString& arNodeString,
@@ -674,7 +674,7 @@ bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* apRefObject, BGSImpactDat
                 BSTempEffectParticle::Spawn(apRefObject->pParentCell, pImpactData->Data.fEffectDuration, *pImpactData, effectVec, contactPoint);
                 ImpactSoundData soundData = { *pImpactData, contactPoint, 0, 0, 0, true, true, false, 0 };
                 ImpactSoundDebugData debugData;
-                BSTSingletonSDMBase_pinstanceS_79->PlayImpactDataSounds(soundData, debugData);
+                BSTSingletonSDMBase_pinstanceS_BGSImpactManager->PlayImpactDataSounds(soundData, debugData);
                 bResult = true;
                 BGSTextureSet* pDecalTextureSet = pImpactData->pDecalTextureSet;
                 if (pDecalTextureSet) {
@@ -712,7 +712,7 @@ bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* apRefObject, BGSImpactDat
                         decalData.ucParallaxOcclusionMaxPasses = pImpactData->DData.Data.cParallaxPasses;
                         decalData.fVertexColor = NiColor(ColorByte(pImpactData->DData.Data.iColor, 0) * 0.0039215689f, ColorByte(pImpactData->DData.Data.iColor, 1) * 0.0039215689f,
                                                          ColorByte(pImpactData->DData.Data.iColor, 2) * 0.0039215689f);
-                        BSTSingletonSDMBase_pinstanceS_48->AddDecal(decalData, true, 0);
+                        BSTSingletonSDMBase_pinstanceS_BGSDecalManager->AddDecal(decalData, true, 0);
                     }
                 }
             }

@@ -152,9 +152,9 @@ typedef struct {
 } DTD;
 
 /* expat declares copyEntityTable static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
-// copyEntityTable (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder copyEntityTable_2: the shared symbol map does not name it
+// copyEntityTable (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder copyEntityTable: the shared symbol map does not name it
 int
-copyEntityTable_2(XML_Parser oldParser,
+copyEntityTable(XML_Parser oldParser,
                 HASH_TABLE *, STRING_POOL *, const HASH_TABLE *);
 
 /* expat declares lookup static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
@@ -171,18 +171,18 @@ NAMED * FASTCALL hashTableIterNext(HASH_TABLE_ITER *);
 XML_Bool FASTCALL poolGrow(STRING_POOL *pool);
 
 /* expat declares poolCopyString static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
-// poolCopyString (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder poolCopyString_2: the shared symbol map does not name it
+// poolCopyString (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder poolCopyString: the shared symbol map does not name it
 const XML_Char * FASTCALL
-poolCopyString_2(STRING_POOL *pool, const XML_Char *s);
+poolCopyString(STRING_POOL *pool, const XML_Char *s);
 #define poolAppendChar(pool, c) (((pool)->ptr == (pool)->end && !poolGrow(pool)) ? 0 : ((*((pool)->ptr)++ = c), 1))
 
-// dtdCopy (src: expat 2.1.0 xmlparse.c): the shared symbol map does not name this function, so it is written under its placeholder dtdCopy_2
+// dtdCopy (src: expat 2.1.0 xmlparse.c): the shared symbol map does not name this function, so it is written under its placeholder dtdCopy
 /* expat declares this function static (file-local); it is written here with external linkage, because the checker cannot see a static function that nothing in this file calls. */
 /* Do a deep copy of the DTD. Return 0 for out of memory, non-zero otherwise.
    The new DTD has already been initialized.
 */
 int
-dtdCopy_2(XML_Parser oldParser, DTD *newDtd, const DTD *oldDtd, const XML_Memory_Handling_Suite *ms)
+dtdCopy(XML_Parser oldParser, DTD *newDtd, const DTD *oldDtd, const XML_Memory_Handling_Suite *ms)
 {
   HASH_TABLE_ITER iter;
 
@@ -194,7 +194,7 @@ dtdCopy_2(XML_Parser oldParser, DTD *newDtd, const DTD *oldDtd, const XML_Memory
     const PREFIX *oldP = (PREFIX *)hashTableIterNext(&iter);
     if (!oldP)
       break;
-    name = poolCopyString_2(&(newDtd->pool), oldP->name);
+    name = poolCopyString(&(newDtd->pool), oldP->name);
     if (!name)
       return 0;
     if (!lookup_2(oldParser, &(newDtd->prefixes), name, sizeof(PREFIX)))
@@ -215,7 +215,7 @@ dtdCopy_2(XML_Parser oldParser, DTD *newDtd, const DTD *oldDtd, const XML_Memory
     /* Remember to allocate the scratch byte before the name. */
     if (!poolAppendChar(&(newDtd->pool), XML_T('\0')))
       return 0;
-    name = poolCopyString_2(&(newDtd->pool), oldA->name);
+    name = poolCopyString(&(newDtd->pool), oldA->name);
     if (!name)
       return 0;
     ++name;
@@ -245,7 +245,7 @@ dtdCopy_2(XML_Parser oldParser, DTD *newDtd, const DTD *oldDtd, const XML_Memory
     const ELEMENT_TYPE *oldE = (ELEMENT_TYPE *)hashTableIterNext(&iter);
     if (!oldE)
       break;
-    name = poolCopyString_2(&(newDtd->pool), oldE->name);
+    name = poolCopyString(&(newDtd->pool), oldE->name);
     if (!name)
       return 0;
     newE = (ELEMENT_TYPE *)lookup_2(oldParser, &(newDtd->elementTypes), name,
@@ -273,7 +273,7 @@ dtdCopy_2(XML_Parser oldParser, DTD *newDtd, const DTD *oldDtd, const XML_Memory
       newE->defaultAtts[i].isCdata = oldE->defaultAtts[i].isCdata;
       if (oldE->defaultAtts[i].value) {
         newE->defaultAtts[i].value
-            = poolCopyString_2(&(newDtd->pool), oldE->defaultAtts[i].value);
+            = poolCopyString(&(newDtd->pool), oldE->defaultAtts[i].value);
         if (!newE->defaultAtts[i].value)
           return 0;
       }
@@ -283,14 +283,14 @@ dtdCopy_2(XML_Parser oldParser, DTD *newDtd, const DTD *oldDtd, const XML_Memory
   }
 
   /* Copy the entity tables. */
-  if (!copyEntityTable_2(oldParser,
+  if (!copyEntityTable(oldParser,
                        &(newDtd->generalEntities),
                        &(newDtd->pool),
                        &(oldDtd->generalEntities)))
       return 0;
 
 #ifdef XML_DTD
-  if (!copyEntityTable_2(oldParser,
+  if (!copyEntityTable(oldParser,
                        &(newDtd->paramEntities),
                        &(newDtd->pool),
                        &(oldDtd->paramEntities)))

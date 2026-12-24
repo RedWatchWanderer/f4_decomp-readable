@@ -17,7 +17,7 @@ extern unsigned char MemoryManager_Instance_cbuffer;
 extern void MemoryManager_UpdateInitState(void*, int*);
 extern void MemoryManager_Deallocate(void*, void*, bool);
 }
-extern bool writeCoordData_FanFgFile(FutBinaryFileC& file, unsigned int egmKey, unsigned int egtKey,
+extern bool writeCoordData(FutBinaryFileC& file, unsigned int egmKey, unsigned int egtKey,
                           unsigned int a4, unsigned int a5,
                           const FR2MatrixVTC<float>& m00, const FR2MatrixVTC<float>& m01,
                           const FR2MatrixVTC<float>& m10, const FR2MatrixVTC<float>& m11);
@@ -40,7 +40,7 @@ bool fanWriteFgFile(const std::string& fname, unsigned int egmKey, unsigned int 
     if (!bfile.openForOverwrite(fname))
         result = false;
     else
-        result = writeCoordData_FanFgFile(bfile, egmKey, egtKey, 0, 0,
+        result = writeCoordData(bfile, egmKey, egtKey, 0, 0,
                                coord[0][0], coord[0][1], coord[1][0], coord[1][1]);
     return result;
 }

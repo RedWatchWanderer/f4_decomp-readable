@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x141b138d0
-namespace ns_BSTimer_Update_u_int {
+namespace ns_BSTimer_Update_uint {
 extern float BSTimer_fGlobalTimeMultiplier;     // global time multiplier
 
 class BSTimer
@@ -56,7 +56,7 @@ void BSTimer::Update(unsigned int auiTime)
         fRealTimeDelta = 0.0f;
     }
 }
-}   // namespace ns_BSTimer_Update_u_int
+}   // namespace ns_BSTimer_Update_uint
 
 // @f4 0x141b139a0
 namespace ns_BSTimer_SetGlobalTimeMultiplier {

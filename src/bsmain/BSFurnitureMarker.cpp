@@ -46,7 +46,7 @@ uint32_t BSFurnitureMarkerUtils_GetFurnitureAnimationFilterTypeFromString(const 
 
 // @f4 0x141cc6750
 namespace ns_BSFurnitureMarker_LoadBinary {
-uint64_t NiPoint3_LoadBinary_NiStream();
+uint64_t NiPoint3_LoadBinary();
 class DispatchInterface141cc6750_31 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -69,7 +69,7 @@ public:
 uint64_t BSFurnitureMarker_LoadBinary(uint64_t arg1, uint64_t arg2)
 {
     uint32_t outputValue1;
-    NiPoint3_LoadBinary_NiStream();
+    NiPoint3_LoadBinary();
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface141cc6750_31*>(value2)->Invoke(arg1 + 0x18, 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
@@ -83,7 +83,7 @@ uint64_t BSFurnitureMarker_LoadBinary(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x141cc67d0
 namespace ns_BSFurnitureMarker_SaveBinary {
-uint64_t NiPoint3_SaveBinary_NiStream();
+uint64_t NiPoint3_SaveBinary();
 class DispatchInterface141cc67d0_31 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -108,7 +108,7 @@ public:
 uint64_t BSFurnitureMarker_SaveBinary(uint64_t arg1, uint64_t arg2)
 {
     uint32_t outputValue1;
-    NiPoint3_SaveBinary_NiStream();
+    NiPoint3_SaveBinary();
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface141cc67d0_31*>(value2)->Invoke(arg1 + 0x18, 4);
     outputValue1 = 0;
@@ -163,13 +163,13 @@ struct ExtraData_141cc6980 {
     Object_141cc6980* entries;
 };
 
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
 void NiExtraData_LoadBinary(void* object, void* stream);
 void BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetSize(Object_141cc6980** entries, uint32_t count);
-void NiPoint3_LoadBinary_NiStream(Object_141cc6980* entry, Stream_141cc6980* stream);
+void NiPoint3_LoadBinary(Object_141cc6980* entry, Stream_141cc6980* stream);
 
 void BSFurnitureMarkerNode_LoadBinary(ExtraData_141cc6980* self, Stream_141cc6980* stream)
 {
@@ -186,7 +186,7 @@ void BSFurnitureMarkerNode_LoadBinary(ExtraData_141cc6980* self, Stream_141cc698
 
     Object_141cc6980 item;
     item.unk1c = -1;
-    item.unk00 = NiPoint3_ZERO_2;
+    item.unk00 = NiPoint3_ZERO;
     item.unk04 = NiPoint3_ZERO_y;
     item.unk08 = NiPoint3_ZERO_z;
     item.unk10 = 0;
@@ -194,7 +194,7 @@ void BSFurnitureMarkerNode_LoadBinary(ExtraData_141cc6980* self, Stream_141cc698
 
     uint32_t index = 0;
     while (index < count) {
-        NiPoint3_LoadBinary_NiStream(&item, stream);
+        NiPoint3_LoadBinary(&item, stream);
 
         reader = stream->reader;
         reader->position += reader->unk28(&item.unk18, 4);
@@ -294,7 +294,7 @@ struct Marker_141cc6b10 {
     uint32_t unk1c;
 };
 
-void NiPoint3_SaveBinary_NiStream(Marker_141cc6b10* marker, NiStream* stream);
+void NiPoint3_SaveBinary(Marker_141cc6b10* marker, NiStream* stream);
 
 // src: RTTI
 class NiExtraData {
@@ -332,7 +332,7 @@ void BSFurnitureMarkerNode::BSFurnitureMarkerNode_SaveBinary(NiStream* stream)
     WriteBytes(stream, &count, 4);
     for (uint32_t i = 0; i < count; i++) {
         Marker_141cc6b10* marker = &markers[i];
-        NiPoint3_SaveBinary_NiStream(marker, stream);
+        NiPoint3_SaveBinary(marker, stream);
         WriteBytes(stream, &marker->value18, 4);
         WriteValue(stream, 0);
     }
@@ -424,7 +424,7 @@ void AllocateSufficient_BSFurnitureMarker_BSTArrayHeapAllocator(Arr* self, uint3
 }   // namespace ns_AllocateSufficient_BSFurnitureMarker_BSTArrayHeapAllocator
 
 // @f4 0x141cc6dc0
-namespace ns_BSTArray_ConstructItems_u_int_u_int_BSFurnitureMarker {
+namespace ns_BSTArray_ConstructItems_BSFurnitureMarker {
 class NiPoint3 {
 public:
     float x, y, z;
@@ -454,7 +454,7 @@ void BSTArray<BSFurnitureMarker, BSTArrayHeapAllocator>::ConstructItems<const BS
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) BSFurnitureMarker(aP0);
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_BSFurnitureMarker
+}   // namespace ns_BSTArray_ConstructItems_BSFurnitureMarker
 
 // @f4 0x141cc7040
 namespace ns_BSFurnitureMarkerNode_scalar_deleting_dtor {
@@ -476,10 +476,10 @@ struct BSTArrayBase_dtor_ : public BSTArrayBase
 };
 
 template <class T>
-class BSTArray_141cc7040 : public BSTArrayHeapAllocator_dtor_, public BSTArrayBase_dtor_
+class LocalBSTArray : public BSTArrayHeapAllocator_dtor_, public BSTArrayBase_dtor_
 {
 public:
-    ~BSTArray_141cc7040() throw()
+    ~LocalBSTArray() throw()
     {
         if (data)
         {
@@ -512,7 +512,7 @@ public:
         ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
     }
 
-    BSTArray_141cc7040<void*> markers;   // 0x18
+    LocalBSTArray<void*> markers;   // 0x18
 };
 
 void* BSFurnitureMarkerNode::BSFurnitureMarkerNode_scalar_deleting_dtor(uint32_t flags)
@@ -706,7 +706,7 @@ void init_BSFurnitureMarkerNode_ms_RTTI()
 
 // @f4 0x142af4a60
 namespace ns_init_BSFurnitureMarkerUtils_FurnitureAnimationFilterNames {
-extern "C" void BSFixedString_ctor_void(void* self);
+extern "C" void BSFixedString_ctor(void* self);
 extern "C" void atexit_BSFurnitureMarkerUtils_FurnitureAnimationFilterNames();
 extern "C" void atexit_atonexit(void* fn);
 extern "C" uint8_t BSFurnitureMarkerUtils_FurnitureAnimationFilterNames[];
@@ -716,7 +716,7 @@ extern "C" void init_BSFurnitureMarkerUtils_FurnitureAnimationFilterNames()
     uint8_t* p = BSFurnitureMarkerUtils_FurnitureAnimationFilterNames;
     int32_t count = 4;
     do {
-        BSFixedString_ctor_void(p);
+        BSFixedString_ctor(p);
         p += 8;
         --count;
     } while (count >= 0);

@@ -4,7 +4,7 @@
 
 // Compares two strings, terminators included (memcmp order).
 // Name unknown: no symbol for this address in the development build.
-int bnet_impl_implCompare_char_char_char(const char* apLeft, const char* apRight)
+int bnet_impl_implCompare_char(const char* apLeft, const char* apRight)
 {
     typedef std::char_traits<char> Traits;
     const size_t uiLeftSize = Traits::length(apLeft) + 1;

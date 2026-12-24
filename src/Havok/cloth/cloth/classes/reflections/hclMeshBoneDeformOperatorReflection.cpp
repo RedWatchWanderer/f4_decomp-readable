@@ -69,7 +69,7 @@ hclMeshBoneDeformOperator::hclMeshBoneDeformOperator()
 }   // namespace ns_hclMeshBoneDeformOperator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141dfc410
-namespace ns_hkArray_dtor_hclMeshBoneDeformOperatorReflection {
+namespace ns_hkArray_dtor_hclMeshBoneDeformOperator {
 struct hkMemoryAllocator;
 
 struct hkMemoryAllocatorVtbl {
@@ -110,7 +110,7 @@ void hkArray_Destroy(hkArray<hkArrayElement>* array)
 {
     array->~hkArray();
 }
-}   // namespace ns_hkArray_dtor_hclMeshBoneDeformOperatorReflection
+}   // namespace ns_hkArray_dtor_hclMeshBoneDeformOperator
 
 // @f4 0x141dfc480
 namespace ns_hclMeshBoneDeformOperator_dtor {
@@ -234,7 +234,7 @@ void* DeletehclMeshBoneDeformOperator(void* object, uint32_t flags) {
 }   // namespace ns_hclMeshBoneDeformOperator_scalar_deleting_dtor
 
 // @f4 0x141dfc5f0
-namespace ns_hkArrayBase_clearAndDeallocate_hclMeshBoneDeformOperatorReflection {
+namespace ns_hkArrayBase_clearAndDeallocate_hclMeshBoneDeformOperator {
 // Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
 class hkMemoryAllocator {
 public:
@@ -279,10 +279,10 @@ void hkArrayBase<hclMeshBoneDeformOperator::TriangleBonePair>::_clearAndDealloca
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
 }
-}   // namespace ns_hkArrayBase_clearAndDeallocate_hclMeshBoneDeformOperatorReflection
+}   // namespace ns_hkArrayBase_clearAndDeallocate_hclMeshBoneDeformOperator
 
 // @f4 0x141dfc650
-namespace ns_hkArray_clearAndDeallocate_hclMeshBoneDeformOperatorReflection {
+namespace ns_hkArray_clearAndDeallocate_hclMeshBoneDeformOperator {
 struct hkMemoryAllocator;
 
 struct hkMemoryAllocatorVtbl {
@@ -323,7 +323,7 @@ void hkArray_Destroy(hkArray<hkArrayElement>* array)
 {
     array->~hkArray();
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclMeshBoneDeformOperatorReflection
+}   // namespace ns_hkArray_clearAndDeallocate_hclMeshBoneDeformOperator
 
 // @f4 0x142b0ca40
 namespace ns_init_hclMeshBoneDeformOperatorClass {

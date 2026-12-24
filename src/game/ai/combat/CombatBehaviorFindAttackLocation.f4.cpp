@@ -1,13 +1,16 @@
 // Functions of game/ai/combat/CombatBehaviorFindAttackLocation in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "OBJ_REFR.h"
-#include "NiRefObject.h"
-#include "NiPoint3.h"
-#include <new>
 #include "MemoryManager.h"
+#include "NiPoint3.h"
+#include "NiRefObject.h"
+#include "Setting.h"
+#include "TESForm.h"
+#include <new>
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
@@ -535,6 +538,313 @@ void CombatBehaviorContextFindAttackLocation::Enter()
 }
 }   // namespace ns_CombatBehaviorContextFindAttackLocation_Enter
 
+// @f4 0x141107a40
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_CombatBehaviorFindLateralAttackLocation_Enter {
+#define NIPOINT3_SPECIAL_MEMBERS
+
+template <class T> class NiPointer {
+public:
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
+  NiPointer(T *apObject) : m_pObject(apObject) {
+    if (m_pObject)
+      m_pObject->IncRefCount();
+  }
+  ~NiPointer() {
+    if (m_pObject)
+      m_pObject->DecRefCount();
+  }
+  NiPointer &operator=(T *apObject) {
+    T *pOld = m_pObject;
+    if (pOld != apObject) {
+      if (apObject)
+        apObject->IncRefCount();
+      m_pObject = apObject;
+      if (pOld)
+        pOld->DecRefCount();
+    }
+    return *this;
+  }
+  T *operator->() const { return m_pObject; }
+};
+
+class BSHandleRefObject : public NiRefObject {
+public:
+  void DecRefCount() {
+    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff))
+      DeleteThis();
+  }
+};
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+public:
+  unsigned int QRefCount() const { return BSHandleRefObject::GetRefCount(); }
+  void IncRefCount() { BSHandleRefObject::IncRefCount(); }
+  void DecRefCount() { BSHandleRefObject::DecRefCount(); }
+  char referenceState[0xd0 - 0x30];
+  NiPoint3 Location;
+  char otherState[0x128 - 0xdc];
+};
+class IMovementState {
+public:
+  virtual ~IMovementState();
+  virtual void vf1();
+  virtual void vf2();
+  virtual void vf3();
+  virtual void vf4();
+  virtual void vf5();
+  virtual void vf6();
+  virtual void vf7();
+  virtual void vf8();
+  virtual void vf9();
+  virtual void vf10();
+  virtual void vf11();
+  virtual void vf12();
+  virtual void vf13();
+  virtual void vf14();
+  virtual void vf15();
+  virtual float DoGetLookingHeight() const;
+};
+class Actor : public TESObjectREFR, public IMovementState {
+public:
+  bool IsMovementAnimationDriven() const;
+  bool IsPointInAimCone(const NiPoint3 &arPoint, float afFOV) const;
+};
+template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
+public:
+  unsigned int iBits;
+};
+template <class T, class Handle> class BSPointerHandle : public Handle {
+public:
+  BSPointerHandle(const BSPointerHandle &aRhs) { this->iBits = aRhs.iBits; }
+};
+typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
+struct HandleEntry {
+  unsigned int uiState;
+  BSHandleRefObject *pObject;
+};
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+class HandleManager;
+template <class T, class Manager> class BSPointerHandleManagerInterface {
+public:
+  static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
+                              NiPointer<T> &spSmartPointerOut) {
+    if (aHandle.iBits) {
+      unsigned int uiIndex = aHandle.iBits & 0x1fffff;
+      unsigned int uiAge = aHandle.iBits & 0x3e00000;
+      HandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
+      spSmartPointerOut = static_cast<T *>(rEntry.pObject);
+      if (!(rEntry.uiState & 0x4000000) || (rEntry.uiState & 0x3e00000) != uiAge ||
+          (spSmartPointerOut->QRefCount() >> 11) != uiIndex) {
+        spSmartPointerOut = 0;
+      }
+    } else
+      spSmartPointerOut = 0;
+    return spSmartPointerOut.m_pObject != 0;
+  }
+};
+extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
+
+struct ActorSource {
+  Actor *direct;
+  ActorHandle handle;
+  ActorSource(Actor *ptr, const ActorHandle &h) : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
+};
+struct ActorRef {
+  NiPointer<Actor> held;
+  Actor *actor;
+  explicit ActorRef(const ActorSource &source) {
+    if (source.handle.iBits) {
+      BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(source.handle, held);
+      actor = held.m_pObject;
+    } else {
+      actor = source.direct;
+    }
+  }
+};
+
+template <class T> inline T Min(T a, T b) { return !(a >= b) ? a : b; }
+
+struct AITimer {
+  float fStartTime, fTargetTime;
+};
+extern float AITimer_fTimer;
+class CombatController;
+class CombatAimController : public NiRefObject {
+public:
+  enum PRIORITY { kPriority0, kPriority1, kPriority2 };
+  CombatAimController(CombatController *apCombatController, PRIORITY aePriority,
+                      const NiPoint3 &arAimLocation);
+  virtual void vf2();
+  virtual void vf3();
+  virtual void vf4();
+  virtual void vf5();
+  virtual void vf6();
+  virtual void vf7();
+  virtual void vf8();
+  virtual void vf9();
+  virtual void vf10();
+  virtual void vf11();
+  virtual void vf12();
+  virtual void Update();
+  void *operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
+  unsigned char IsFlagClear(unsigned int auiBit) const { return ~(unsigned char)(Flags >> auiBit) & 1; }
+  void CheckUpdate() {
+    if (AITimer_fTimer - UpdateTimer.fStartTime >= UpdateTimer.fTargetTime && IsFlagClear(1))
+      Update();
+  }
+  CombatController *pCombatController;
+  NiPoint3 AimLocation;
+  unsigned int hTarget;
+  PRIORITY ePriority, eCurrentPriority;
+  unsigned int uiOwnerID;
+  unsigned int Flags;
+  AITimer UpdateTimer;
+};
+class CombatInventory {
+public:
+  char inventoryState[0x1b0];
+  float fMaxRange, fOptimalMinRange, fOptimalMaxRange, fActorExtents;
+  char rangeState[0x1c];
+  float fDetectionRange;
+  float GetMaxRange() const { return Min(fMaxRange, fDetectionRange); }
+};
+class CombatState;
+class CombatController {
+public:
+  bool ChooseBestMovementDirection(const NiPoint3 &arDirection1, const NiPoint3 &arDirection2,
+                                   float afDirectionWeight) const;
+  char eventSource[0x48];
+  CombatState *pCombatState;
+  CombatInventory *pCombatInventory;
+  char behavior[0x10];
+  ActorHandle hAttacker, hTarget;
+  char updateState[0x40];
+  CombatAimController *pActiveAimController;
+  char controllerState[0xc0];
+  Actor *spCachedAttacker, *spCachedTarget;
+};
+class CombatBehaviorController {
+public:
+  char state[0x68];
+  CombatController *pCombatController;
+};
+class CombatBehaviorThread {
+public:
+  char state[0x158];
+  CombatBehaviorController *pController;
+  void SetFailed(bool abFailed);
+  void Ascend();
+};
+extern __declspec(thread) CombatBehaviorThread *CombatBehaviorController_pCurrentThread;
+inline CombatController *CurrentController() { return CombatBehaviorController_pCurrentThread->pController->pCombatController; }
+
+class CombatPath : public NiRefObject {
+public:
+  virtual void vf2();
+  virtual void vf3();
+  virtual void vf4();
+  virtual void Update();
+  virtual void Queue();
+  virtual void Start();
+};
+
+class BSPathingLocation {
+public:
+  NiPoint3 Location;
+  const void *pNavMesh, *pNavMeshes, *spCell;
+  unsigned short usTriangle;
+  unsigned char uiFlags, uiClientData;
+  ~BSPathingLocation();
+};
+class Pathing {
+public:
+  BSPathingLocation MakePathingLocation(const Actor *);
+};
+extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
+extern const NiPoint3 NiPoint3_UNIT_Z;
+extern const float DEG_60_CombatBehaviorFindAttackLocation, CombatPath_SMALL_RADIUS;
+extern SettingT<GameSettingCollection> fCombatFindLateralAttackLocationDistanceMax,
+    fCombatFindLateralAttackLocationDistanceMin, fCombatFindAttackLocationCheckLOSInitialTime;
+
+extern float CombatUtilities_CalculateDistanceSquared_NiPoint3(TESObjectREFR const *, NiPoint3 const &);
+
+extern float CombatPath_CalculateSpeed_DIRECTION(Actor *, int, int);
+template <class T> class CombatFlagsT {
+public:
+  T Flags;
+  CombatFlagsT(T flags) : Flags(flags) {}
+};
+extern bool CombatController_CheckStraightPath(CombatController const *, NiPoint3 &, float, float, CombatFlagsT<int>);
+extern CombatPath *CombatPathUtilities_CreateStraightPath(Actor *, NiPoint3 const &, float, CombatFlagsT<__int64>);
+inline NiPoint3 operator+(const NiPoint3 &a, const NiPoint3 &b) {
+  return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z);
+}
+inline NiPoint3 operator-(const NiPoint3 &a) { return NiPoint3(-a.x, -a.y, -a.z); }
+inline NiPoint3 operator*(float f, const NiPoint3 &a) { return NiPoint3(f * a.x, f * a.y, f * a.z); }
+extern NiPoint3 *NiPoint3_UnitCross(const NiPoint3 *, NiPoint3 *, const NiPoint3 &);
+class CombatBehaviorFindLateralAttackLocation {
+public:
+  NiPointer<CombatPath> spPath;
+  NiPointer<CombatAimController> spAimController;
+  AITimer CheckLOSTimer;
+  void Enter();
+};
+// src: PC_PDB_2019 0x141107a40
+void CombatBehaviorFindLateralAttackLocation::Enter() {
+  CombatController *pController = CurrentController();
+  ActorRef spattacker(ActorSource(pController->spCachedAttacker, ActorHandle(pController->hAttacker)));
+  pController = CurrentController();
+  ActorRef sptarget(ActorSource(pController->spCachedTarget, ActorHandle(pController->hTarget)));
+  pController = CurrentController();
+  if (pController->pActiveAimController) {
+    const NiPoint3 &aim = pController->pActiveAimController->AimLocation;
+    if (!spattacker.actor->IsMovementAnimationDriven() &&
+        spattacker.actor->IsPointInAimCone(aim, DEG_60_CombatBehaviorFindAttackLocation)) {
+      float range = pController->pCombatInventory->GetMaxRange();
+      if (!(CombatUtilities_CalculateDistanceSquared_NiPoint3(spattacker.actor, aim) >= range * range)) {
+        const NiPoint3 &start = spattacker.actor->Location;
+        BSPathingLocation attackerPathingLocation = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(spattacker.actor);
+        NiPoint3 targetVec;
+        targetVec.x = start.x - aim.x;
+        targetVec.y = start.y - aim.y;
+        targetVec.z = start.z - aim.z;
+        NiPoint3 leftVector;
+        NiPoint3_UnitCross(&targetVec, &leftVector, NiPoint3_UNIT_Z);
+        static const float directionWeight = 0.5f;
+        bool left = pController->ChooseBestMovementDirection(leftVector, -leftVector, directionWeight);
+        const float distance = fCombatFindLateralAttackLocationDistanceMax.uValue.f;
+        const CombatFlagsT<int> &flags = CombatFlagsT<int>(0x8000001b);
+        for (int i = 0; i < 2; ++i) {
+
+          NiPoint3 newLocation = start + distance * (left ? leftVector : -leftVector);
+          float speed = CombatPath_CalculateSpeed_DIRECTION(spattacker.actor, 2, left ? 2 : 3);
+          if (CombatController_CheckStraightPath(pController, newLocation, speed,
+                            fCombatFindLateralAttackLocationDistanceMin.uValue.f, flags)) {
+            spPath = CombatPathUtilities_CreateStraightPath(spattacker.actor, newLocation, CombatPath_SMALL_RADIUS, 2);
+            spPath->Start();
+            spAimController = new CombatAimController(
+                CurrentController(), CombatAimController::kPriority2,
+                NiPoint3(aim.x, aim.y, spattacker.actor->DoGetLookingHeight() + aim.z));
+            spAimController->CheckUpdate();
+            const float interval = fCombatFindAttackLocationCheckLOSInitialTime.uValue.f;
+            CheckLOSTimer.fStartTime = AITimer_fTimer;
+            CheckLOSTimer.fTargetTime = interval;
+          }
+          left = !left;
+        }
+      }
+    }
+  }
+  if (!spPath.m_pObject) {
+    CombatBehaviorThread *pThread = CombatBehaviorController_pCurrentThread;
+    pThread->SetFailed(true);
+    pThread->Ascend();
+  }
+}
+}   // namespace ns_CombatBehaviorFindLateralAttackLocation_Enter
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
 // @f4 0x141108c90
 namespace ns_CombatBehaviorFindAttackLocation_Update {
 class HandleManager;
@@ -898,7 +1208,7 @@ public:
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Descend_u_int(uint32_t child);
+    void CombatBehaviorThread_Descend_uint(uint32_t child);
 
     CombatBehaviorStack stack;
     uint8_t pad010[0x108];
@@ -943,17 +1253,17 @@ class BSTSingletonImplicit<CombatStaticBlackboardMemberArray<ContextBlackboard> 
 public:
     // BSTSingletonImplicit<CombatStaticBlackboardMemberArray<...CombatBehaviorContextFindAttackLocation...>>::QInstance(void)  // src: modding
     // community (Buffout 4 PDB)
-    static CombatStaticBlackboardMemberArray<ContextBlackboard>* BSTSingletonImplicit_QInstance_CombatBehaviorFindAttackLocation();
-    static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorFindAttackLocation(); }
+    static CombatStaticBlackboardMemberArray<ContextBlackboard>* BSTSingletonImplicit_QInstance_CombatBehaviorContextFindAttackLocation();
+    static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorContextFindAttackLocation(); }
 };
 
 // The context CombatBehaviorContextFindAttackLocation behaviors run in.  src: RTTI (name); layout src: reasoned (4 bytes)
 class CombatBehaviorContextFindAttackLocation {
 public:
-    CombatBehaviorContextFindAttackLocation() { CombatStaticBlackboard_ctor_CombatBehaviorFindAttackLocation(); }
+    CombatBehaviorContextFindAttackLocation() { CombatStaticBlackboard_ctor_CombatBehaviorContextFindAttackLocation(); }
 
     // CombatStaticBlackboard<...FindAttackLocation...>::CombatStaticBlackboard(void)  // src: modding community (Buffout 4 PDB)
-    CombatBehaviorContextFindAttackLocation* CombatStaticBlackboard_ctor_CombatBehaviorFindAttackLocation();
+    CombatBehaviorContextFindAttackLocation* CombatStaticBlackboard_ctor_CombatBehaviorContextFindAttackLocation();
 
     // CombatBehaviorContextFindAttackLocation::Enter(void)  // src: modding community (Buffout 4 PDB)
     void CombatBehaviorContextFindAttackLocation_Enter();
@@ -1062,7 +1372,7 @@ CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, C
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorFindAttackLocation_2
 
 // @f4 0x14110bf80
-namespace ns_BSTScatterTableKernel_SetAt_CombatBehaviorFindAttackLocation {
+namespace ns_BSTScatterTableKernel_SetAt_CombatNavmeshSearchNode_NoOpPreviousValueFunctor {
 typedef uint32_t ScatterKey;
 struct ScatterVal {
     uint64_t f00;
@@ -1095,9 +1405,9 @@ struct ScatterEntry {
 };
 
 extern "C" {
-ScatterEntry* __fastcall BSTScatterTableKernel_GetNewEntry_CombatBehaviorFindAttackLocation(void* table, ScatterEntry* entries);
-void __fastcall BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
-void __fastcall BSTScatterTableKernel_ConstructEntry_CombatBehaviorFindAttackLocation(ScatterEntry* dst, ScatterEntry* next, const ScatterKey& key, const ScatterVal& val);
+ScatterEntry* __fastcall BSTScatterTableKernel_GetNewEntry_CombatNavmeshSearchNode(void* table, ScatterEntry* entries);
+void __fastcall BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
+void __fastcall BSTScatterTableKernel_ConstructEntry_CombatNavmeshSearchNode(ScatterEntry* dst, ScatterEntry* next, const ScatterKey& key, const ScatterVal& val);
 }
 
 struct ScatterTable {
@@ -1108,10 +1418,10 @@ struct ScatterTable {
     ScatterEntry* sentinel;
 
     // src: PC_PDB_2019 0x14110bf80
-    bool BSTScatterTableKernel_SetAt_CombatBehaviorFindAttackLocation(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const ScatterVal& val, void* functor);
+    bool BSTScatterTableKernel_SetAt_CombatNavmeshSearchNode_NoOpPreviousValueFunctor(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const ScatterVal& val, void* functor);
 };
 
-bool ScatterTable::BSTScatterTableKernel_SetAt_CombatBehaviorFindAttackLocation(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const ScatterVal& val, void* functor) {
+bool ScatterTable::BSTScatterTableKernel_SetAt_CombatNavmeshSearchNode_NoOpPreviousValueFunctor(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const ScatterVal& val, void* functor) {
     (void)functor;
     bool inserted = false;
     if (entries) {
@@ -1135,13 +1445,13 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_CombatBehaviorFindAttackLocation(
             if (found) {
                 inserted = true;
             } else {
-                ScatterEntry* spare = BSTScatterTableKernel_GetNewEntry_CombatBehaviorFindAttackLocation(this, entries);
+                ScatterEntry* spare = BSTScatterTableKernel_GetNewEntry_CombatNavmeshSearchNode(this, entries);
                 if (spare) {
                     uint32_t homeHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&homeHash, slot->key, 0);
+                    BSCRC32_GenerateCRC_2(&homeHash, slot->key, 0);
                     ScatterEntry* home = &entries[(capacity - 1) & homeHash];
                     if (slot == home) {
-                        BSTScatterTableKernel_ConstructEntry_CombatBehaviorFindAttackLocation(spare, slot->next, key, val);
+                        BSTScatterTableKernel_ConstructEntry_CombatNavmeshSearchNode(spare, slot->next, key, val);
                         slot->next = spare;
                     } else {
                         ScatterEntry* prev = home;
@@ -1150,7 +1460,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_CombatBehaviorFindAttackLocation(
                         }
                         memcpy_s(spare, sizeof(ScatterEntry), slot, sizeof(ScatterEntry));
                         prev->next = spare;
-                        BSTScatterTableKernel_ConstructEntry_CombatBehaviorFindAttackLocation(slot, sentinel, key, val);
+                        BSTScatterTableKernel_ConstructEntry_CombatNavmeshSearchNode(slot, sentinel, key, val);
                     }
                     inserted = true;
                 }
@@ -1159,10 +1469,10 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_CombatBehaviorFindAttackLocation(
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_CombatBehaviorFindAttackLocation
+}   // namespace ns_BSTScatterTableKernel_SetAt_CombatNavmeshSearchNode_NoOpPreviousValueFunctor
 
 // @f4 0x14110d2c0
-namespace ns_CombatNavmeshSearchT_ctor_CombatBehaviorFindAttackLocation_2 {
+namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindAttackLocation {
 class CombatPathBuilder;
 class CombatNavmeshSearch;
 
@@ -1216,14 +1526,14 @@ public:
     char pad1cc[4];
 };
 
-extern NiPoint3 NiPoint3_ZERO_2;
-extern char BSTScatterTableKernel_deadbeef_266;
+extern NiPoint3 NiPoint3_ZERO;
+extern char BSTScatterTableKernel_deadbeef_CombatNavmeshSearchNode;
 
 struct BSTScatterTableBase
 {
     BSTScatterTableBase()
     {
-        pSentinel = &BSTScatterTableKernel_deadbeef_266;
+        pSentinel = &BSTScatterTableKernel_deadbeef_CombatNavmeshSearchNode;
         uiSize = 0;
         uiFree = 0;
         uiLastFree = 0;
@@ -1259,7 +1569,7 @@ class CombatPathingGoalPolicyFindAttackLocation
 public:
     CombatPathingGoalPolicyFindAttackLocation()
         : pUnk40(0), pUnk48(0),
-          kUnk50(NiPoint3_ZERO_2), kUnk5c(NiPoint3_ZERO_2)
+          kUnk50(NiPoint3_ZERO), kUnk5c(NiPoint3_ZERO)
     {
     }
     void Setup(CombatNavmeshSearch* apSearch);
@@ -1308,14 +1618,14 @@ CombatNavmeshSearchT<GoalPolicy, SearchPolicy>::CombatNavmeshSearchT(CombatPathB
 }
 
 template CombatNavmeshSearchT<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>::CombatNavmeshSearchT(CombatPathBuilder* apBuilder, const BSTSmartPointer<CombatPathingRequest>& arspRequest);
-}   // namespace ns_CombatNavmeshSearchT_ctor_CombatBehaviorFindAttackLocation_2
+}   // namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindAttackLocation
 
 // @f4 0x14110da50
 namespace ns_CombatPathT_ctor_CombatBehaviorFindAttackLocation_8 {
 extern "C" long NiRefObject_ms_uiObjects;
 
 struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
-extern "C" NiPoint3 NiPoint3_ZERO_2;
+extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
 class NiRefObject {
@@ -1368,7 +1678,7 @@ struct NullPtr_ { void* p; NullPtr_() : p(0) {} };
 struct Radius_ { float r; Radius_() : r(CombatPath_DEFAULT_RADIUS) {} };
 class CombatPathDestinationLocation {
 public:
-    CombatPathDestinationLocation() : location(NiPoint3_ZERO_2), radius(CombatPath_DEFAULT_RADIUS) {}
+    CombatPathDestinationLocation() : location(NiPoint3_ZERO), radius(CombatPath_DEFAULT_RADIUS) {}
     NiPoint3 location;
     NullPtr_ target;
     float radius;
@@ -1404,7 +1714,7 @@ CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAtta
 }   // namespace ns_CombatPathT_ctor_CombatBehaviorFindAttackLocation_8
 
 // @f4 0x141110d50
-namespace ns_CombatPathRequest_Build_CombatBehaviorFindAttackLocation {
+namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFindAttackLocation {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -1483,7 +1793,7 @@ struct Queue;
 struct Handler;
 
 extern Queue* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
-extern Handler* BSTSingletonSDMBase_pinstanceS_112;
+extern Handler* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
 bool BSPathing_BuildPath(Queue* queue, const SharedRef& target, const RequestRef& request);
 bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef& target,
@@ -1491,19 +1801,19 @@ bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef
 
 // Builds a new request and passes it, with the source's target, to the queue and then to the handler; true when
 // both accept it.
-bool CombatPathRequest_Build_CombatBehaviorFindAttackLocation(Source* source, void* argument)
+bool CombatPathRequest_Build_CombatPathingGoalPolicyFindAttackLocation(Source* source, void* argument)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     RequestRef request(memory ? BSPathingSolution_ctor(memory) : 0);
     bool queued = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
-    return queued ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_112, argument, source->target, request) : false;
+    return queued ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, argument, source->target, request) : false;
 }
-}   // namespace ns_CombatPathRequest_Build_CombatBehaviorFindAttackLocation
+}   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFindAttackLocation
 
 // @f4 0x141110ec0
-namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatBehaviorFindAttackLocation {
+namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindAttackLocation {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
@@ -1572,13 +1882,13 @@ struct Owner {
     char member[8];
 };
 
-int CombatPathingRequestGeneric_GetClassType_CombatBehaviorFindAttackLocation();
+int CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindAttackLocation();
 bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& pointer, SharedPointer& shared);
 
-bool AutoRegisterPathBuilderFactory_BuildPath_CombatBehaviorFindAttackLocation(Owner* owner, const CountedPointer& holder, SharedPointer& shared)
+bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindAttackLocation(Owner* owner, const CountedPointer& holder, SharedPointer& shared)
 {
     bool result;
-    if (holder.object && holder.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatBehaviorFindAttackLocation()) {
+    if (holder.object && holder.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindAttackLocation()) {
         CountedPointer local(holder);
         result = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), shared);
     } else {
@@ -1587,10 +1897,10 @@ bool AutoRegisterPathBuilderFactory_BuildPath_CombatBehaviorFindAttackLocation(O
     shared.Release();
     return result;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatBehaviorFindAttackLocation
+}   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindAttackLocation
 
 // @f4 0x141111e30
-namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorFindAttackLocation {
+namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorContextFindAttackLocation {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
 public:
@@ -1629,7 +1939,7 @@ public:
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Descend_u_int(uint32_t child);
+    void CombatBehaviorThread_Descend_uint(uint32_t child);
 
     CombatBehaviorStack stack;
     uint8_t pad010[0x108];
@@ -1674,17 +1984,17 @@ class BSTSingletonImplicit<CombatStaticBlackboardMemberArray<ContextBlackboard> 
 public:
     // BSTSingletonImplicit<CombatStaticBlackboardMemberArray<...CombatBehaviorContextFindAttackLocation...>>::QInstance(void)  // src: modding
     // community (Buffout 4 PDB)
-    static CombatStaticBlackboardMemberArray<ContextBlackboard>* BSTSingletonImplicit_QInstance_CombatBehaviorFindAttackLocation();
-    static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorFindAttackLocation(); }
+    static CombatStaticBlackboardMemberArray<ContextBlackboard>* BSTSingletonImplicit_QInstance_CombatBehaviorContextFindAttackLocation();
+    static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorContextFindAttackLocation(); }
 };
 
 // The context CombatBehaviorContextFindAttackLocation behaviors run in.  src: RTTI (name); layout src: reasoned (4 bytes)
 class CombatBehaviorContextFindAttackLocation {
 public:
-    CombatBehaviorContextFindAttackLocation() { CombatStaticBlackboard_ctor_CombatBehaviorFindAttackLocation(); }
+    CombatBehaviorContextFindAttackLocation() { CombatStaticBlackboard_ctor_CombatBehaviorContextFindAttackLocation(); }
 
     // CombatStaticBlackboard<...FindAttackLocation...>::CombatStaticBlackboard(void)  // src: modding community (Buffout 4 PDB)
-    CombatBehaviorContextFindAttackLocation* CombatStaticBlackboard_ctor_CombatBehaviorFindAttackLocation();
+    CombatBehaviorContextFindAttackLocation* CombatStaticBlackboard_ctor_CombatBehaviorContextFindAttackLocation();
 
     // CombatBehaviorContextFindAttackLocation::Enter(void)  // src: modding community (Buffout 4 PDB)
     void CombatBehaviorContextFindAttackLocation_Enter();
@@ -1715,7 +2025,7 @@ public:
         if (node == thread->activeNode) {
             context->Update();
             if (thread->state != 1) {
-                thread->CombatBehaviorThread_Descend_u_int(0);
+                thread->CombatBehaviorThread_Descend_uint(0);
             }
         }
     }
@@ -1734,7 +2044,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextFindAttackLocation
     new (thread->stack.buffer + object.offset) CombatBehaviorContextFindAttackLocation();
     EnterContext(thread, object);
 }
-}   // namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorFindAttackLocation
+}   // namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorContextFindAttackLocation
 
 // @f4 0x141112230
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindAttackLocation_Exit {
@@ -1820,7 +2130,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAttackLocation>::Exit(Co
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindAttackLocation_Exit
 
 // @f4 0x1411122d0
-namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorFindAttackLocation_3 {
+namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorFindLateralAttackLocation {
 // The base of reference-counted engine objects.  src: RTTI
 class NiRefObject {
 public:
@@ -1900,10 +2210,10 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindLateralAttackLocation>::
     context->~Context();
     stack.size -= popped;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorFindAttackLocation_3
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorFindLateralAttackLocation
 
 // @f4 0x141114830
-namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorFindAttackLocation {
+namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextFindAttackLocation {
 class BGSLoadGameBuffer {
 public:
     virtual ~BGSLoadGameBuffer();
@@ -1982,13 +2292,13 @@ public:
 
 struct SingletonArray { uint64_t aBase[3]; uint32_t uiDataSize; };
 SingletonArray* GetSingletonArray();
-struct _Obj_14110dc70 {
-    _Obj_14110dc70* InitFields();
+struct Obj {
+    Obj* InitFields();
 };
 class CombatBehaviorContextFindAttackLocation : public CombatBehaviorContextBase {
 public:
     __forceinline CombatBehaviorContextFindAttackLocation() {
-        reinterpret_cast<_Obj_14110dc70*>(this)->InitFields();
+        reinterpret_cast<Obj*>(this)->InitFields();
     }
     __forceinline void LoadGame(BGSLoadFormBuffer* apBuffer) {
         reinterpret_cast<CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextFindAttackLocation, CombatBehaviorContextBase> >*>(this)->LoadGame(apBuffer);
@@ -2052,10 +2362,10 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextFindAttackLocation
     pSaved->CopyFrom((&apThread->ContextPtr)[0]);
     apThread->ContextPtr = CombatBehaviorThread::ObjectPtr(apThread, apThread->uiStackFrameCount - 1);
 }
-}   // namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorFindAttackLocation
+}   // namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextFindAttackLocation
 
 // @f4 0x1411148f0
-namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindAttackLocation {
+namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindAllyAttackLocation {
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
 class BGSLoadGameBuffer {
 };
@@ -2245,10 +2555,10 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAllyAttackLocation>::Loa
     apThread->Stack.Allocate<CombatBehaviorFindAllyAttackLocation>();
     apThread->GetCurrentObject<CombatBehaviorFindAllyAttackLocation>()->LoadGame(apLoadGameBuffer);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindAttackLocation
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindAllyAttackLocation
 
 // @f4 0x141114a00
-namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindAttackLocation_3 {
+namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindHoldPositionAttackLocation {
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
 class BGSLoadGameBuffer {
 };
@@ -2438,10 +2748,10 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindHoldPositionAttackLocati
     apThread->Stack.Allocate<CombatBehaviorFindHoldPositionAttackLocation>();
     apThread->GetCurrentObject<CombatBehaviorFindHoldPositionAttackLocation>()->LoadGame(apLoadGameBuffer);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindAttackLocation_3
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindHoldPositionAttackLocation
 
 // @f4 0x141114b40
-namespace ns_CombatPathRequest_LoadGame_CombatBehaviorFindAttackLocation {
+namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindAttackLocation {
 struct RefCounted;
 
 struct RefCountedVtable
@@ -2512,17 +2822,17 @@ struct SourceScope
 };
 
 // Fetches a reference-counted object from a temporary source and stores it in a smart pointer.
-void CombatPathRequest_LoadGame_CombatBehaviorFindAttackLocation(RefPtr* destination)
+void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindAttackLocation(RefPtr* destination)
 {
     SourceScope scope;
     RefPtr fetched;
     scope.source.vtable->fetch(&scope.source, &fetched);
     *destination = fetched;
 }
-}   // namespace ns_CombatPathRequest_LoadGame_CombatBehaviorFindAttackLocation
+}   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindAttackLocation
 
 // @f4 0x141115bc0
-namespace ns_CombatPathRequestGeneric_SaveGame_CombatBehaviorFindAttackLocation {
+namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindAttackLocation {
 class RefCountedBase
 {
 public:
@@ -2596,7 +2906,7 @@ struct PathingStreamStorage
 
 struct SaveBuffer
 {
-	void CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(void* a_value);
+	void CombatObjectT_Save_CombatObject(void* a_value);
 };
 
 struct SavedField
@@ -2612,7 +2922,7 @@ struct SavedBlock
 // src: reasoned - saves the record: its object through a visitor, then its fields.
 struct SavedRecord
 {
-	void CombatPathRequestGeneric_SaveGame_CombatBehaviorFindAttackLocation(SaveBuffer* a_buffer);
+	void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindAttackLocation(SaveBuffer* a_buffer);
 
 	BSTSmartPointer<SavedObject> object;  // 00
 	uint64_t                     unk08;   // 08
@@ -2628,7 +2938,7 @@ struct SavedRecord
 	SavedBlock                   block;   // A0
 };
 
-void SavedRecord::CombatPathRequestGeneric_SaveGame_CombatBehaviorFindAttackLocation(SaveBuffer* a_buffer)
+void SavedRecord::CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindAttackLocation(SaveBuffer* a_buffer)
 {
 	{
 		PathingStreamStorage storage;
@@ -2637,15 +2947,15 @@ void SavedRecord::CombatPathRequestGeneric_SaveGame_CombatBehaviorFindAttackLoca
 		stream->Visit(object);
 		stream->PathingStreamSaveGame_dtor();
 	}
-	a_buffer->CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(value);
+	a_buffer->CombatObjectT_Save_CombatObject(value);
 	fieldA.CombatRange_SaveGame(a_buffer);
 	fieldB.CombatRange_SaveGame(a_buffer);
 	block.CombatPathingSearchPolicyStandard_SaveGame(a_buffer);
 }
-}   // namespace ns_CombatPathRequestGeneric_SaveGame_CombatBehaviorFindAttackLocation
+}   // namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindAttackLocation
 
 // @f4 0x141116ce0
-namespace ns_CombatPathRequest_Start_CombatBehaviorFindAttackLocation {
+namespace ns_CombatPathRequest_Start_CombatPathingGoalPolicyFindAttackLocation {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
 {
@@ -2854,4 +3164,4 @@ bool CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindAt
         bSuccess = false;
     return bSuccess;
 }
-}   // namespace ns_CombatPathRequest_Start_CombatBehaviorFindAttackLocation
+}   // namespace ns_CombatPathRequest_Start_CombatPathingGoalPolicyFindAttackLocation

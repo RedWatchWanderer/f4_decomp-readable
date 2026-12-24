@@ -25,6 +25,34 @@ extern "C" __m128i hkInt64Vector4Impl_vec2x64_max_hkcdPlanarGeometryWeldUtil(__m
 }
 }   // namespace ns_hkInt64Vector4Impl_vec2x64_max_hkcdPlanarGeometryWeldUtil
 
+// @f4 0x141ffdc60
+namespace ns_hkAlgorithm_binarySearch {
+typedef int (*CompareFunc)(void* element, void* context);
+
+int hkAlgorithm_binarySearch(void* context, void* base, int count, CompareFunc compare)
+{
+    int lo = 0;
+    int hi = count - 1;
+
+    while (hi > lo) {
+        int mid = (lo + hi) >> 1;
+        void* element = (char*)base + ((int64_t)mid << 4);
+        if (compare(element, context))
+            lo = mid + 1;
+        else
+            hi = mid;
+    }
+
+    if (lo == hi) {
+        void* element = (char*)base + ((int64_t)lo << 4);
+        if (!compare(element, context) && !compare(context, element))
+            return lo;
+    }
+
+    return -1;
+}
+}   // namespace ns_hkAlgorithm_binarySearch
+
 // @f4 0x141ffe300
 namespace ns_hkcdPlaneWeldUtilImpl_vectorLess {
 struct hkIntVectorData

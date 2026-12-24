@@ -40,7 +40,7 @@ struct GatherOperator : Operator { char selection[0x60]; int buffer; };
 struct ScatterOperator : Operator { char selection[0x90]; int buffer; };
 struct ErrorStream { char streamData[0x20]; };
 void hkErrStream_ctor(ErrorStream*, char* buffer, int size);
-void hkOstream_operator_shl_hkOStream_2(ErrorStream*, const char* message);
+void hkOstream_operator_shl_char_2(ErrorStream*, const char* message);
 int hkError_messageError(unsigned id, const char* message, const char* file, int line);
 void hkErrStream_dtor(ErrorStream*);
 
@@ -247,7 +247,7 @@ void hclOperatorDispatcher_dispatchCpu(Operator* op, const StepInput* input)
         char message[512];
         ErrorStream stream;
         hkErrStream_ctor(&stream, message, sizeof(message));
-        hkOstream_operator_shl_hkOStream_2(&stream, "Unknown operator");
+        hkOstream_operator_shl_char_2(&stream, "Unknown operator");
         if (hkError_messageError(0x20238843, message, "Operator\\hclOperatorDispatcherCpu.cpp", 346))
             __debugbreak();
         hkErrStream_dtor(&stream);

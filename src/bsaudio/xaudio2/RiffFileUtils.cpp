@@ -36,7 +36,7 @@ void ScanRiff(void* apRawBuffer, unsigned int auiBufferSize, unsigned int auiFil
 }
 
 // ParseChunk lives in an anonymous namespace (decorated ?ParseChunk@?A0xf866a25e@@...): called by address.
-bool ParseChunk_RiffChunkHeader_u_char_u_int_u_int_RiffFile_RiffMetaData(RiffChunkHeader& arHeader, unsigned char* apData, unsigned int auiSize, unsigned int auiOffset, RiffFile::RiffMetaData& arResults);
+bool ParseChunk_RiffChunkHeader_uchar(RiffChunkHeader& arHeader, unsigned char* apData, unsigned int auiSize, unsigned int auiOffset, RiffFile::RiffMetaData& arResults);
 
 void RiffFile::ScanRiff(void* apRawBuffer, unsigned int auiBufferSize, unsigned int auiFileOffset, RiffMetaData& arResults, unsigned int& aruiBytesParsed)
 {
@@ -60,7 +60,7 @@ void RiffFile::ScanRiff(void* apRawBuffer, unsigned int auiBufferSize, unsigned 
                 break;
             RiffChunkHeader* pHeader = (RiffChunkHeader*)((unsigned char*)apRawBuffer + uiParsed);
             uiParsed += sizeof(RiffChunkHeader);
-            bOk = ParseChunk_RiffChunkHeader_u_char_u_int_u_int_RiffFile_RiffMetaData(*pHeader, (unsigned char*)apRawBuffer + uiParsed, auiBufferSize - uiParsed, uiParsed + auiFileOffset, arResults);
+            bOk = ParseChunk_RiffChunkHeader_uchar(*pHeader, (unsigned char*)apRawBuffer + uiParsed, auiBufferSize - uiParsed, uiParsed + auiFileOffset, arResults);
             uiParsed += pHeader->uiSize;
         }
     }

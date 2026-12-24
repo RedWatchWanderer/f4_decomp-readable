@@ -104,10 +104,10 @@ enum {
     XML_TOK_PROLOG_S = 15
 };
 
-int declClose_2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* declClose */
+int declClose(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* declClose */
 int xmlrole_common(PROLOG_STATE *state, int tok);  /* common */
-int entity4_2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* entity4 */
-int entity3_2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* entity3 */
+int entity4(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* entity4 */
+int entity3(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* entity3 */
 
 /* src: Expat 2.1.0 xmlrole.c */
 int entity2(PROLOG_STATE *state,
@@ -121,16 +121,16 @@ int entity2(PROLOG_STATE *state,
     return XML_ROLE_ENTITY_NONE;
   case XML_TOK_NAME:
     if (enc->nameMatchesAscii(enc, ptr, end, "SYSTEM")) {
-      state->handler = entity4_2;
+      state->handler = entity4;
       return XML_ROLE_ENTITY_NONE;
     }
     if (enc->nameMatchesAscii(enc, ptr, end, "PUBLIC")) {
-      state->handler = entity3_2;
+      state->handler = entity3;
       return XML_ROLE_ENTITY_NONE;
     }
     break;
   case XML_TOK_LITERAL:
-    state->handler = declClose_2;
+    state->handler = declClose;
     state->role_none = XML_ROLE_ENTITY_NONE;
     return XML_ROLE_ENTITY_VALUE;
   }

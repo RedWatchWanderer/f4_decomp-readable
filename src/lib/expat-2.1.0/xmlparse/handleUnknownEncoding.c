@@ -33,10 +33,10 @@ struct XML_ParserStruct
    void *m_unknownEncodingRelease;
 };
 
-int XmlSizeOfUnknownEncoding_2(void);
-ENCODING *XmlInitUnknownEncoding_2(void *mem, const int *map,
+int XmlSizeOfUnknownEncoding(void);
+ENCODING *XmlInitUnknownEncoding(void *mem, const int *map,
     int (*convert)(void *data, const char *s), void *data);
-ENCODING *XmlInitUnknownEncodingNS_2(void *mem, const int *map,
+ENCODING *XmlInitUnknownEncodingNS(void *mem, const int *map,
     int (*convert)(void *data, const char *s), void *data);
 
 XML_Error handleUnknownEncoding(XML_Parser parser,
@@ -55,14 +55,14 @@ XML_Error handleUnknownEncoding(XML_Parser parser,
              parser->m_unknownEncodingHandlerData, encodingName, &info))
       {
          ENCODING *enc;
-         parser->m_unknownEncodingMem = parser->m_malloc(XmlSizeOfUnknownEncoding_2());
+         parser->m_unknownEncodingMem = parser->m_malloc(XmlSizeOfUnknownEncoding());
          if (!parser->m_unknownEncodingMem)
          {
             if (info.release)
                info.release(info.data);
             return 1;
          }
-         enc = (parser->m_ns ? XmlInitUnknownEncodingNS_2 : XmlInitUnknownEncoding_2)
+         enc = (parser->m_ns ? XmlInitUnknownEncodingNS : XmlInitUnknownEncoding)
              (parser->m_unknownEncodingMem, info.map, info.convert,
               info.data);
          if (enc)

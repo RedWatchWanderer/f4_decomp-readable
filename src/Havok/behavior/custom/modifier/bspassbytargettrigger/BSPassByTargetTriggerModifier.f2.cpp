@@ -6,7 +6,7 @@
 // @f4 0x141f71770
 namespace ns_BSPassByTargetTriggerModifier_modify {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 
 struct hkMonitorStream {
   struct TimerCommand {
@@ -121,6 +121,6 @@ void BSPassByTargetTriggerModifier::modify(const hkbContext &context, hkbGenerat
     } else {
         m_targetPassed = false;
     }
-    hkMonitorStream::getInstance().timer(string_92);
+    hkMonitorStream::getInstance().timer(str_Et);
 }
 }   // namespace ns_BSPassByTargetTriggerModifier_modify

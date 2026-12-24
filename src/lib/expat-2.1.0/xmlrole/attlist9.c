@@ -50,7 +50,7 @@ enum {
 };
 
 int xmlrole_common(PROLOG_STATE *state, int tok);  /* common */
-int attlist1_2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* attlist1 */
+int attlist1(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* attlist1 */
 
 /* src: Expat 2.1.0 xmlrole.c */
 int attlist9(PROLOG_STATE *state,
@@ -63,7 +63,7 @@ int attlist9(PROLOG_STATE *state,
   case XML_TOK_PROLOG_S:
     return XML_ROLE_ATTLIST_NONE;
   case XML_TOK_LITERAL:
-    state->handler = attlist1_2;
+    state->handler = attlist1;
     return XML_ROLE_FIXED_ATTRIBUTE_VALUE;
   }
   return xmlrole_common(state, tok);

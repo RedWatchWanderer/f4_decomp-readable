@@ -55,7 +55,7 @@ int checkPiTarget(const char *ptr, const char *end, int *tokPtr)
 
 // @f4 0x142440c50
 namespace ns_normal_scanCdataSection {
-int normal_scanCdataSection_2(const char* rcx, const char* __restrict rdx, const char** r8)
+int normal_scanCdataSection(const char* rcx, const char* __restrict rdx, const char** r8)
 {
     int ret_p2;
     {
@@ -91,7 +91,7 @@ enum : unsigned char {
 };
 
 // Continuation of the numeric scan after a leading 'x'.
-int normal_scanHexCharRef_2(void* self, const char* p, const char* end, const char** out);
+int normal_scanHexCharRef(void* self, const char* p, const char* end, const char** out);
 
 // Stand-in fields keep the class table at its in-game offset of 0x90.
 struct Scanner {
@@ -101,7 +101,7 @@ struct Scanner {
     unsigned char classTable[256];
 };
 
-int normal_scanCharRef_2(void* self, const char* p, const char* end, const char** out) {
+int normal_scanCharRef(void* self, const char* p, const char* end, const char** out) {
     const Scanner* scanner = static_cast<const Scanner*>(self);
 
     if (p == end)
@@ -109,7 +109,7 @@ int normal_scanCharRef_2(void* self, const char* p, const char* end, const char*
 
     unsigned char c = static_cast<unsigned char>(*p);
     if (c == 'x')
-        return normal_scanHexCharRef_2(self, p + 1, end, out);
+        return normal_scanHexCharRef(self, p + 1, end, out);
 
     if (scanner->classTable[c] != kDigitClass) {
         *out = p;

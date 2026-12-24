@@ -24,11 +24,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;  // src: reasoned
 };
@@ -72,7 +72,7 @@ public:
     NiPoint4 m_pEntry[3];  // src: reasoned (Gamebryo NiMatrix3 rows)
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2;   // all-zero point
+extern const NiPoint3 NiPoint3_ZERO;   // all-zero point
 extern const NiMatrix3 NiMatrix3_IDENTITY;  // identity rotation
 
 class BSMultiBoundShape : public NiObject
@@ -141,13 +141,13 @@ BSMultiBoundShape* BGSPrimitiveBox::MakeMultiBoundShape(const NiPoint3& akAngle)
         bRotated = true;
     if (bRotated)
     {
-        BSMultiBoundOBB* pOBB = new BSMultiBoundOBB(NiPoint3_ZERO_2, kRadii, NiMatrix3_IDENTITY);
+        BSMultiBoundOBB* pOBB = new BSMultiBoundOBB(NiPoint3_ZERO, kRadii, NiMatrix3_IDENTITY);
         NiMatrix3 mat;
         mat.FromEulerAnglesXYZ(akAngle.x, akAngle.y, akAngle.z);
         pOBB->kAxis = mat;
         return pOBB;
     }
-    return new BSMultiBoundAABB(NiPoint3_ZERO_2, kRadii);
+    return new BSMultiBoundAABB(NiPoint3_ZERO, kRadii);
 }
 }   // namespace ns_BGSPrimitiveBox_MakeMultiBoundShape
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

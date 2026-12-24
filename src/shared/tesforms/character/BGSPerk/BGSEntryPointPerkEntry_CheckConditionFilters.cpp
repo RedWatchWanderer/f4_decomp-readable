@@ -415,8 +415,8 @@ public:
     BSTSmartPointer<TBO_InstanceData> spInstanceData; // 0x8
 };
 
-extern BSSpinLock ConditionLock_2;               // ConditionLock
-extern NiPointer<TESObjectREFR> spTempConditionsRefG_2; // spTempConditionsRefG
+extern BSSpinLock ConditionLock;               // ConditionLock
+extern NiPointer<TESObjectREFR> spTempConditionsRefG; // spTempConditionsRefG
 
 class BGSEntryPointFunctionData;
 class BGSPerk;
@@ -461,7 +461,7 @@ bool BGSEntryPointPerkEntry::CheckConditionFilters(unsigned int aiNumFilterForms
     extraInstanceDataA.SetSize(aiNumFilterForms);
     unsigned int uiExtraIndex = 0;
     {
-        BSAutoLock<BSSpinLock> autoLock(ConditionLock_2);
+        BSAutoLock<BSSpinLock> autoLock(ConditionLock);
         for (unsigned int i = 0; i < aiNumFilterForms && bResult; ++i)
         {
             TESForm* pForm = apFilterForms[i] ? apFilterForms[i]->pObject : 0;
@@ -470,23 +470,23 @@ bool BGSEntryPointPerkEntry::CheckConditionFilters(unsigned int aiNumFilterForms
             {
                 if (pForm->IsBoundObject())
                 {
-                    if (!spTempConditionsRefG_2)
+                    if (!spTempConditionsRefG)
                     {
                         void* pStorage = MemoryManager::Instance().Allocate(sizeof(TESObjectREFR), 16, true);
-                        spTempConditionsRefG_2 = pStorage ? ::new (pStorage) TESObjectREFR : 0;
-                        spTempConditionsRefG_2->SetTemporary();
+                        spTempConditionsRefG = pStorage ? ::new (pStorage) TESObjectREFR : 0;
+                        spTempConditionsRefG->SetTemporary();
                     }
-                    spTempConditionsRefG_2->SetObjectReference(static_cast<TESBoundObject*>(pForm));
+                    spTempConditionsRefG->SetObjectReference(static_cast<TESBoundObject*>(pForm));
                     extraInstanceDataA[uiExtraIndex].spData = apFilterForms[i]->spInstanceData;
                     extraInstanceDataA[uiExtraIndex].pBase = static_cast<const TESBoundObject*>(pForm);
                     ExtraInstanceData* pExtraData = static_cast<ExtraInstanceData*>(extraInstanceDataA.QBuffer());
                     {
-                        ExtraDataList* pExtraList = spTempConditionsRefG_2->spExtraList.pPtr;
+                        ExtraDataList* pExtraList = spTempConditionsRefG->spExtraList.pPtr;
                         BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> autoExtraLock(pExtraList->ExtraRWLock);
                         pExtraList->ExtraData.AddExtra(&pExtraData[uiExtraIndex]);
                     }
                     ++uiExtraIndex;
-                    pReference = spTempConditionsRefG_2;
+                    pReference = spTempConditionsRefG;
                 }
                 else
                     pReference = pForm->IsReference();
@@ -494,9 +494,9 @@ bool BGSEntryPointPerkEntry::CheckConditionFilters(unsigned int aiNumFilterForms
             Script::ClearCachedValues();
             arConditionParams.pActionRef = pReference;
             bResult = pConditionsArray[i].IsTrue(arConditionParams);
-            if (spTempConditionsRefG_2)
+            if (spTempConditionsRefG)
             {
-                ExtraDataList* pExtraList = spTempConditionsRefG_2->spExtraList.pPtr;
+                ExtraDataList* pExtraList = spTempConditionsRefG->spExtraList.pPtr;
                 BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> autoExtraLock(pExtraList->ExtraRWLock);
                 pExtraList->ExtraData.RemoveAll(false);
             }

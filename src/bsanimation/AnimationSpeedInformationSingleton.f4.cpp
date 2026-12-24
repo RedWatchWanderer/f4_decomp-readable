@@ -290,13 +290,13 @@ private:
     BSResource::ErrorCode eLastError;
 };
 
-extern "C" const char string_2[];
+extern "C" const char str_empty[];
 
 template <unsigned int N>
 class BSStaticStringT {
 public:
     BSStaticStringT() : data(nullptr), length(0) {}
-    const char* c_str() const { return data ? data : string_2; }
+    const char* c_str() const { return data ? data : str_empty; }
 
 private:
     char buffer[N];
@@ -337,7 +337,7 @@ public:
     bool AddSpeedInformationForSubgraph(const SubgraphIdentifier&, const AnimationSpeedInformation*);
 };
 
-extern AnimationSpeedInformationHelperSingleton* BSTSingletonSDMBase_pinstanceS_325;
+extern AnimationSpeedInformationHelperSingleton* BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton;
 
 class BSAnimationDBData {
 public:
@@ -365,7 +365,7 @@ bool AnimationSpeedInformationDBData::LoadImpl(const char* filePath, ResourceStr
         FilePathUtilities::SplitPath(filePath, directory, filename);
         FilePathUtilities::SplitExt(filename.c_str(), filename, extension);
         subgraph = SubgraphIdentifier(_strtoui64(filename.c_str(), nullptr, 10));
-        loaded = BSTSingletonSDMBase_pinstanceS_325->AddSpeedInformationForSubgraph(subgraph, &speedInformation);
+        loaded = BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton->AddSpeedInformationForSubgraph(subgraph, &speedInformation);
     }
     return loaded;
 }

@@ -1,8 +1,8 @@
 #include "f4_common.h"
 
 // Render::D3D1x::TextureManager vftables (RefCountBase part, ImageUpdateSync part)
-extern const void* const Scaleform_Render_D3D1x_TextureManager_vftable[];
-extern const void* const Scaleform_Render_D3D1x_TextureManager_vftable_2[];
+extern const void* const Scaleform_Render_D3D1x_TextureManager_vftable_RefCountBase[];
+extern const void* const Scaleform_Render_D3D1x_TextureManager_vftable_ImageUpdateSync[];
 
 struct ID3D11SamplerState;
 struct ID3D11Resource;
@@ -178,7 +178,7 @@ namespace Scaleform
 
             // src: PC_PDB_2019 0x1421429e0
             TextureManager::TextureManager(ID3D11Device* pdevice, ID3D11DeviceContext* pcontext, void* renderThreadId, ThreadCommandQueue* commandQueue, TextureCache* texCache)
-                : Render::TextureManager(renderThreadId, commandQueue, texCache), pDevice(pdevice), pDeviceContext((vfptr = Scaleform_Render_D3D1x_TextureManager_vftable, vfptr10 = Scaleform_Render_D3D1x_TextureManager_vftable_2, pcontext))
+                : Render::TextureManager(renderThreadId, commandQueue, texCache), pDevice(pdevice), pDeviceContext((vfptr = Scaleform_Render_D3D1x_TextureManager_vftable_RefCountBase, vfptr10 = Scaleform_Render_D3D1x_TextureManager_vftable_ImageUpdateSync, pcontext))
             {
                 initTextureFormats();
                 memset(SamplerStates, 0, sizeof(SamplerStates));

@@ -5,15 +5,15 @@
 
 // @f4 0x1402f8410
 namespace ns_BGSOutfit_dtor {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 void BSTArrayBase_dtor(BSTArrayBase*) throw();
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*) throw();
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -65,8 +65,8 @@ BGSOutfit::~BGSOutfit()
 // @f4 0x1402f84c0
 namespace ns_BGSOutfit_ClearData {
 // The thread-local dword at TLS offset 0x9C0.  src: reasoned name
-// (the slot ScopedThreadValue swaps; etMemContextS_2 is the .tls template slot)
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+// (the slot ScopedThreadValue swaps; etMemContextS is the .tls template slot)
+extern "C" __declspec(thread) uint32_t etMemContextS;
 
 // Saves the thread marker and replaces it for the object's lifetime.
 // src: reasoned name (the engine's scoped thread value)
@@ -75,14 +75,14 @@ struct ScopedThreadValue {
 
     explicit ScopedThreadValue(uint32_t value)
     {
-        uint32_t* address = &etMemContextS_2;
+        uint32_t* address = &etMemContextS;
         saved = *address;
         *address = value;
     }
 
     ~ScopedThreadValue()
     {
-        etMemContextS_2 = saved;
+        etMemContextS = saved;
     }
 };
 
@@ -115,12 +115,12 @@ void BGSOutfit_ClearData(BGSOutfit* self)
 
 // @f4 0x1402f8530
 namespace ns_BGSOutfit_Load {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's allocation context for the lifetime of the scope.
 struct Unknown_ContextScope {
-    explicit Unknown_ContextScope(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~Unknown_ContextScope() { etMemContextS_2 = saved; }
+    explicit Unknown_ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
+    ~Unknown_ContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -507,12 +507,12 @@ public:
 void SetDwordBitAt10Mask8(uint32_t* form, bool initialized);
 
 enum MEM_CONTEXT { kFormMemoryContext = 0x62 };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
 private:
     MEM_CONTEXT previous;
@@ -578,21 +578,21 @@ namespace ns_ConcreteObjectFormFactory_BGSOutfit_128_83_1_ctor {
 class BGSOutfit;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_1402f8a40 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_1402f8a40(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_1402f8a40();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_1402f8a40* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_1402f8a40 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_1402f8a40(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 

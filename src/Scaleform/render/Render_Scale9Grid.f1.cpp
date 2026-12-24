@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x142368740
-namespace ns_Scaleform_Alg_QuickSortSliced_Render_Scale9Grid {
+namespace ns_Scaleform_Alg_QuickSortSliced_ArrayStaticBuffPOD {
 namespace Scaleform {
 namespace Alg {
 struct TmpVertexType {
@@ -117,10 +117,10 @@ void QuickSortSliced(
 
 }  // namespace Alg
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_Alg_QuickSortSliced_Render_Scale9Grid
+}   // namespace ns_Scaleform_Alg_QuickSortSliced_ArrayStaticBuffPOD
 
 // @f4 0x142368bf0
-namespace ns_Scaleform_Render_Scale9GridInfo_ctor_Render_Scale9Grid {
+namespace ns_Scaleform_Render_Scale9GridInfo_ctor_Rect {
 // src: PC_PDB_2019 0x142368bf0
 // Scaleform::Render::Scale9GridInfo::Scale9GridInfo, from
 // Scaleform/Render/Render_Scale9Grid.cpp.
@@ -263,10 +263,10 @@ Scale9GridInfo::Scale9GridInfo(const RectF& s9Rect,
 
 } // namespace Render
 } // namespace Scaleform
-}   // namespace ns_Scaleform_Render_Scale9GridInfo_ctor_Render_Scale9Grid
+}   // namespace ns_Scaleform_Render_Scale9GridInfo_ctor_Rect
 
 // @f4 0x142368fb0
-namespace ns_Scaleform_Render_Scale9GridInfo_ctor_Render_Scale9Grid_2 {
+namespace ns_Scaleform_Render_Scale9GridInfo_ctor_Scale9GridData {
 // src: PC_PDB_2019 0x142368fb0
 // Scaleform::Render::Scale9GridInfo::Scale9GridInfo, from
 // Scaleform/Render/Render_Scale9Grid.cpp.
@@ -421,4 +421,4 @@ Scale9GridInfo::Scale9GridInfo(const Scale9GridData* s9g, const Matrix2F& viewMt
 
 } // namespace Render
 } // namespace Scaleform
-}   // namespace ns_Scaleform_Render_Scale9GridInfo_ctor_Render_Scale9Grid_2
+}   // namespace ns_Scaleform_Render_Scale9GridInfo_ctor_Scale9GridData

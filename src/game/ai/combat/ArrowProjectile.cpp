@@ -16,20 +16,20 @@
 #include <new>
 
 // @f4 0x140fa1f90
-namespace ns_lambda_3917b636_operator_call_ArrowProjectile {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ArrowProjectile_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_ArrowProjectile(unsigned int* apValue, void** appObject)
+bool ArrowProjectile_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_ArrowProjectile
+}   // namespace ns_ArrowProjectile_lambda_3917b636_operator_call
 
 // @f4 0x140fa1fe0
-namespace ns_lambda_4b841932_operator_call_ArrowProjectile {
+namespace ns_ArrowProjectile_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -41,27 +41,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_ArrowProjectile(void* context, Entry** item)
+bool ArrowProjectile_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_ArrowProjectile
+}   // namespace ns_ArrowProjectile_lambda_4b841932_operator_call
 
 // @f4 0x140fa2030
-namespace ns_ArrowProjectile_ctor_void {
+namespace ns_ArrowProjectile_ctor {
 struct Object
 {
 	void** pVtable;
@@ -79,32 +79,32 @@ struct Object
 	char pad60[0x260];
 	unsigned __int64 u2c0;
 };
-extern void* ArrowProjectile_vftable[];
-void MissileProjectile_ctor_void(Object* apThis);
-extern void* ArrowProjectile_vftable_2[];
-extern void* ArrowProjectile_vftable_3[];
-extern void* ArrowProjectile_vftable_4[];
-extern void* ArrowProjectile_vftable_5[];
-extern void* ArrowProjectile_vftable_6[];
-extern void* ArrowProjectile_vftable_7[];
-extern void* ArrowProjectile_vftable_8[];
+extern void* ArrowProjectile_vftable_TESForm[];
+void MissileProjectile_ctor(Object* apThis);
+extern void* ArrowProjectile_vftable_BSHandleRefObject[];
+extern void* ArrowProjectile_vftable_BSActiveGraphIfInactiveEvent[];
+extern void* ArrowProjectile_vftable_BSAnimationGraphEvent[];
+extern void* ArrowProjectile_vftable_BGSInventoryListEvent[];
+extern void* ArrowProjectile_vftable_IAnimationGraphManagerHolder[];
+extern void* ArrowProjectile_vftable_IKeywordFormBase[];
+extern void* ArrowProjectile_vftable_ActorValueOwner[];
 
-Object* ArrowProjectile_ctor_void(Object* apThis)
+Object* ArrowProjectile_ctor(Object* apThis)
 {
-	MissileProjectile_ctor_void(apThis);
-	apThis->pVtable = ArrowProjectile_vftable;
+	MissileProjectile_ctor(apThis);
+	apThis->pVtable = ArrowProjectile_vftable_TESForm;
 	apThis->u2c0 = 0;
-	apThis->pVtable20 = ArrowProjectile_vftable_2;
+	apThis->pVtable20 = ArrowProjectile_vftable_BSHandleRefObject;
 	apThis->u1a = 0x43;
-	apThis->pVtable30 = ArrowProjectile_vftable_3;
-	apThis->pVtable38 = ArrowProjectile_vftable_4;
-	apThis->pVtable40 = ArrowProjectile_vftable_5;
-	apThis->pVtable48 = ArrowProjectile_vftable_6;
-	apThis->pVtable50 = ArrowProjectile_vftable_7;
-	apThis->pVtable58 = ArrowProjectile_vftable_8;
+	apThis->pVtable30 = ArrowProjectile_vftable_BSActiveGraphIfInactiveEvent;
+	apThis->pVtable38 = ArrowProjectile_vftable_BSAnimationGraphEvent;
+	apThis->pVtable40 = ArrowProjectile_vftable_BGSInventoryListEvent;
+	apThis->pVtable48 = ArrowProjectile_vftable_IAnimationGraphManagerHolder;
+	apThis->pVtable50 = ArrowProjectile_vftable_IKeywordFormBase;
+	apThis->pVtable58 = ArrowProjectile_vftable_ActorValueOwner;
 	return apThis;
 }
-}   // namespace ns_ArrowProjectile_ctor_void
+}   // namespace ns_ArrowProjectile_ctor
 
 // @f4 0x140fa20c0
 namespace ns_ArrowProjectile_ctor_ProjectileLaunchData {
@@ -138,17 +138,17 @@ extern "C" {
 
     extern void* TESObjectREFR_pPlayerRefr;
     extern void* AmmoSyringer_DO_pForm;
-    extern GlobalSettings* pSaveLoadGame_2;
-    extern void* BSTSingletonSDMBase_pinstanceS_21;
+    extern GlobalSettings* pSaveLoadGame;
+    extern void* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 
-    extern char ArrowProjectile_vftable[1];
-    extern char ArrowProjectile_vftable_2[1];
-    extern char ArrowProjectile_vftable_3[1];
-    extern char ArrowProjectile_vftable_4[1];
-    extern char ArrowProjectile_vftable_5[1];
-    extern char ArrowProjectile_vftable_6[1];
-    extern char ArrowProjectile_vftable_7[1];
-    extern char ArrowProjectile_vftable_8[1];
+    extern char ArrowProjectile_vftable_TESForm[1];
+    extern char ArrowProjectile_vftable_BSHandleRefObject[1];
+    extern char ArrowProjectile_vftable_BSActiveGraphIfInactiveEvent[1];
+    extern char ArrowProjectile_vftable_BSAnimationGraphEvent[1];
+    extern char ArrowProjectile_vftable_BGSInventoryListEvent[1];
+    extern char ArrowProjectile_vftable_IAnimationGraphManagerHolder[1];
+    extern char ArrowProjectile_vftable_IKeywordFormBase[1];
+    extern char ArrowProjectile_vftable_ActorValueOwner[1];
 }
 
 class MissileProjectile {
@@ -179,15 +179,15 @@ private:
 ArrowProjectile::ArrowProjectile(const ProjectileLaunchData& arLaunchData)
     : MissileProjectile(arLaunchData)
 {
-    vtable0 = ArrowProjectile_vftable;
+    vtable0 = ArrowProjectile_vftable_TESForm;
     formType = 0x43;
-    vtable1 = ArrowProjectile_vftable_2;
-    vtable2 = ArrowProjectile_vftable_3;
-    vtable3 = ArrowProjectile_vftable_4;
-    vtable4 = ArrowProjectile_vftable_5;
-    vtable5 = ArrowProjectile_vftable_6;
-    vtable6 = ArrowProjectile_vftable_7;
-    vtable7 = ArrowProjectile_vftable_8;
+    vtable1 = ArrowProjectile_vftable_BSHandleRefObject;
+    vtable2 = ArrowProjectile_vftable_BSActiveGraphIfInactiveEvent;
+    vtable3 = ArrowProjectile_vftable_BSAnimationGraphEvent;
+    vtable4 = ArrowProjectile_vftable_BGSInventoryListEvent;
+    vtable5 = ArrowProjectile_vftable_IAnimationGraphManagerHolder;
+    vtable6 = ArrowProjectile_vftable_IKeywordFormBase;
+    vtable7 = ArrowProjectile_vftable_ActorValueOwner;
 
     void* shooter = arLaunchData.pShooter;
     if (shooter && shooter == TESObjectREFR_pPlayerRefr) {
@@ -203,9 +203,9 @@ ArrowProjectile::ArrowProjectile(const ProjectileLaunchData& arLaunchData)
     }
 
     if (pPoison && TESForm_IsCreated(pPoison)) {
-        GlobalSettings* gs = pSaveLoadGame_2;
+        GlobalSettings* gs = pSaveLoadGame;
         if (!gs || (((uint8_t)(gs->flags >> 1)) & 1) == 0)
-            BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_21, pPoison);
+            BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, pPoison);
     }
 }
 }   // namespace ns_ArrowProjectile_ctor_ProjectileLaunchData
@@ -216,27 +216,27 @@ uint64_t MissileProjectile_dtor(uint64_t);
 uint64_t TESForm_IsCreated(uint64_t);
 uint64_t BGSCreatedObjectManager_DecrementRef(uint64_t, uint64_t);
 
-extern unsigned char ArrowProjectile_vftable[];
-extern unsigned char ArrowProjectile_vftable_2[];
-extern unsigned char ArrowProjectile_vftable_3[];
-extern unsigned char ArrowProjectile_vftable_4[];
-extern unsigned char ArrowProjectile_vftable_5[];
-extern unsigned char ArrowProjectile_vftable_6[];
-extern unsigned char ArrowProjectile_vftable_7[];
-extern unsigned char ArrowProjectile_vftable_8[];
-extern uint64_t pSaveLoadGame_2;
-extern uint64_t BSTSingletonSDMBase_pinstanceS_21;
+extern unsigned char ArrowProjectile_vftable_TESForm[];
+extern unsigned char ArrowProjectile_vftable_BSHandleRefObject[];
+extern unsigned char ArrowProjectile_vftable_BSActiveGraphIfInactiveEvent[];
+extern unsigned char ArrowProjectile_vftable_BSAnimationGraphEvent[];
+extern unsigned char ArrowProjectile_vftable_BGSInventoryListEvent[];
+extern unsigned char ArrowProjectile_vftable_IAnimationGraphManagerHolder[];
+extern unsigned char ArrowProjectile_vftable_IKeywordFormBase[];
+extern unsigned char ArrowProjectile_vftable_ActorValueOwner[];
+extern uint64_t pSaveLoadGame;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 
 uint64_t ArrowProjectile_dtor(uint64_t arg1)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ArrowProjectile_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(ArrowProjectile_vftable_2);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(ArrowProjectile_vftable_3);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x38) = reinterpret_cast<uintptr_t>(ArrowProjectile_vftable_4);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x40) = reinterpret_cast<uintptr_t>(ArrowProjectile_vftable_5);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x48) = reinterpret_cast<uintptr_t>(ArrowProjectile_vftable_6);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x50) = reinterpret_cast<uintptr_t>(ArrowProjectile_vftable_7);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x58) = reinterpret_cast<uintptr_t>(ArrowProjectile_vftable_8);
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ArrowProjectile_vftable_TESForm);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(ArrowProjectile_vftable_BSHandleRefObject);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(ArrowProjectile_vftable_BSActiveGraphIfInactiveEvent);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x38) = reinterpret_cast<uintptr_t>(ArrowProjectile_vftable_BSAnimationGraphEvent);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x40) = reinterpret_cast<uintptr_t>(ArrowProjectile_vftable_BGSInventoryListEvent);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x48) = reinterpret_cast<uintptr_t>(ArrowProjectile_vftable_IAnimationGraphManagerHolder);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x50) = reinterpret_cast<uintptr_t>(ArrowProjectile_vftable_IKeywordFormBase);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x58) = reinterpret_cast<uintptr_t>(ArrowProjectile_vftable_ActorValueOwner);
     const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1 + 0x2c0);
     if (value9 == 0) {
         return MissileProjectile_dtor(arg1);
@@ -245,10 +245,10 @@ uint64_t ArrowProjectile_dtor(uint64_t arg1)
     if (static_cast<uint8_t>(callResult1) == 0) {
         return MissileProjectile_dtor(arg1);
     }
-    const uint64_t value11 = pSaveLoadGame_2;
+    const uint64_t value11 = pSaveLoadGame;
     if (value11 == 0) {
         const uint64_t value12 = *reinterpret_cast<const uint64_t*>(arg1 + 0x2c0);
-        const uint64_t value13 = BSTSingletonSDMBase_pinstanceS_21;
+        const uint64_t value13 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
         const uint64_t callResult2 = BGSCreatedObjectManager_DecrementRef(value13, value12);
         return MissileProjectile_dtor(arg1);
     }
@@ -257,7 +257,7 @@ uint64_t ArrowProjectile_dtor(uint64_t arg1)
         return MissileProjectile_dtor(arg1);
     }
     const uint64_t value13 = *reinterpret_cast<const uint64_t*>(arg1 + 0x2c0);
-    const uint64_t value14 = BSTSingletonSDMBase_pinstanceS_21;
+    const uint64_t value14 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
     const uint64_t callResult2 = BGSCreatedObjectManager_DecrementRef(value14, value13);
     return MissileProjectile_dtor(arg1);
 }
@@ -279,8 +279,8 @@ struct ArrowProjectileImpactView {
 
 class ProjectileManager;
 class ProjectileImpactManager;
-extern ProjectileManager* BSTSingletonSDMBase_pinstanceS_42;         // notified for state 4
-extern ProjectileImpactManager* BSTSingletonSDMBase_pinstanceS_46;   // told about every handled impact
+extern ProjectileManager* BSTSingletonSDMBase_pinstanceS_Projectile;         // notified for state 4
+extern ProjectileImpactManager* BSTSingletonSDMBase_pinstanceS_CombatThreatMap;   // told about every handled impact
 void Projectile_TurnOffParticles(ArrowProjectileImpactView* arrow, bool flag);                       // the projectile's impact step
 void Projectile_Manager_AddWobbleControl(ProjectileManager* manager, ArrowProjectileImpactView* arrow);       // the state-4 notification
 void CombatThreatMap_RemoveThreat(ProjectileImpactManager* manager, ArrowProjectileImpactView* arrow);  // the impact notification
@@ -293,9 +293,9 @@ void ArrowProjectile_ProcessImpacts(ArrowProjectileImpactView* arrow)
     if (!arrow->TestFlag(22) && arrow->unk120) {
         Projectile_TurnOffParticles(arrow, true);
         if (arrow->unk2B8 == 4 && !arrow->TestFlag(25)) {
-            Projectile_Manager_AddWobbleControl(BSTSingletonSDMBase_pinstanceS_42, arrow);
+            Projectile_Manager_AddWobbleControl(BSTSingletonSDMBase_pinstanceS_Projectile, arrow);
         }
-        CombatThreatMap_RemoveThreat(BSTSingletonSDMBase_pinstanceS_46, arrow);
+        CombatThreatMap_RemoveThreat(BSTSingletonSDMBase_pinstanceS_CombatThreatMap, arrow);
     }
     MissileProjectile_ProcessImpacts(arrow);
 }
@@ -534,7 +534,7 @@ bool ArrowProjectile_GetStopMainSoundAfterImpact(const ArrowProjectile*)
 namespace ns_ArrowProjectile_SaveGame {
 extern "C" void MissileProjectile_SaveGame(void* self);
 extern "C" bool TESForm_IsCreated(void* self);
-extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(void* self, void* a, uint32_t b);
+extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(void* self, void* a, uint32_t b);
 
 extern "C" void ArrowProjectile_SaveGame(void* self, void* arg)
 {
@@ -545,7 +545,7 @@ extern "C" void ArrowProjectile_SaveGame(void* self, void* arg)
             p = nullptr;
         }
     }
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(arg, p, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(arg, p, 0);
 }
 }   // namespace ns_ArrowProjectile_SaveGame
 
@@ -819,46 +819,46 @@ void ArrowProjectile::Handle3DLoaded()
 }   // namespace ns_ArrowProjectile_Handle3DLoaded
 
 // @f4 0x140fa28f0
-namespace ns_lambda_a12294b9_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ArrowProjectile_lambda_a12294b9_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_a12294b9_operator_call(unsigned int* apValue, void** appObject)
+bool ArrowProjectile_lambda_a12294b9_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_a12294b9_operator_call
+}   // namespace ns_ArrowProjectile_lambda_a12294b9_operator_call
 
 // @f4 0x140fa2970
-namespace ns_lambda_999347d0_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ArrowProjectile_lambda_999347d0_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_999347d0_operator_call(unsigned int* apValue, void** appObject)
+bool ArrowProjectile_lambda_999347d0_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_999347d0_operator_call
+}   // namespace ns_ArrowProjectile_lambda_999347d0_operator_call
 
 // @f4 0x140fa29f0
-namespace ns_lambda_7c703644_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ArrowProjectile_lambda_7c703644_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_7c703644_operator_call(unsigned int* apValue, void** appObject)
+bool ArrowProjectile_lambda_7c703644_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_7c703644_operator_call
+}   // namespace ns_ArrowProjectile_lambda_7c703644_operator_call
 
 // @f4 0x140fa2a80
-namespace ns_lambda_1b961a4c_operator_call {
+namespace ns_ArrowProjectile_lambda_1b961a4c_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -866,26 +866,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_1b961a4c_operator_call(void* context, ManagedObject* const& object)
+bool ArrowProjectile_lambda_1b961a4c_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_1b961a4c_operator_call
+}   // namespace ns_ArrowProjectile_lambda_1b961a4c_operator_call
 
 // @f4 0x140fa2ad0
-namespace ns_lambda_1b961a4c_helper_func_cdecl {
+namespace ns_ArrowProjectile_lambda_1b961a4c_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -893,51 +893,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_1b961a4c_helper_func_cdecl(ManagedObject* const& object)
+bool ArrowProjectile_lambda_1b961a4c_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_1b961a4c_helper_func_cdecl
+}   // namespace ns_ArrowProjectile_lambda_1b961a4c_helper_func_cdecl
 
 // @f4 0x140fa2b50
-namespace ns_lambda_57e6d097_operator_call {
+namespace ns_ArrowProjectile_lambda_57e6d097_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_57e6d097_operator_call(void*, void** handle)
+bool ArrowProjectile_lambda_57e6d097_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_57e6d097_operator_call
+}   // namespace ns_ArrowProjectile_lambda_57e6d097_operator_call
 
 // @f4 0x140fa2b70
-namespace ns_lambda_57e6d097_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_ArrowProjectile_lambda_57e6d097_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_57e6d097_helper_func_cdecl(void* entry)
+bool ArrowProjectile_lambda_57e6d097_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_57e6d097_helper_func_cdecl
+}   // namespace ns_ArrowProjectile_lambda_57e6d097_helper_func_cdecl
 
 // @f4 0x140fa2ba0
-namespace ns_lambda_787385b6_operator_call {
+namespace ns_ArrowProjectile_lambda_787385b6_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -945,26 +945,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_787385b6_operator_call(void* context, ManagedObject* const& object)
+bool ArrowProjectile_lambda_787385b6_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_787385b6_operator_call
+}   // namespace ns_ArrowProjectile_lambda_787385b6_operator_call
 
 // @f4 0x140fa2bf0
-namespace ns_lambda_787385b6_helper_func_cdecl {
+namespace ns_ArrowProjectile_lambda_787385b6_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -972,23 +972,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_787385b6_helper_func_cdecl(ManagedObject* const& object)
+bool ArrowProjectile_lambda_787385b6_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_787385b6_helper_func_cdecl
+}   // namespace ns_ArrowProjectile_lambda_787385b6_helper_func_cdecl
 
 // @f4 0x140fa2c60
 namespace ns_ArrowProjectile_vector_deleting_dtor {
@@ -1254,37 +1254,37 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ArrowProjectile
 
 // @f4 0x142ab45f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ArrowProjectile {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ArrowProjectile {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ArrowProjectile();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ArrowProjectile();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ArrowProjectile()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ArrowProjectile()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ArrowProjectile);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ArrowProjectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ArrowProjectile
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ArrowProjectile
 
 // @f4 0x142ab4600
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ArrowProjectile_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ArrowProjectile {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ArrowProjectile_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ArrowProjectile();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ArrowProjectile_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ArrowProjectile()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ArrowProjectile_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ArrowProjectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ArrowProjectile_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ArrowProjectile
 
 // @f4 0x142ab4610
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ArrowProjectile_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ArrowProjectile {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ArrowProjectile_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ArrowProjectile();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ArrowProjectile_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ArrowProjectile()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ArrowProjectile_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ArrowProjectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ArrowProjectile_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ArrowProjectile
 
 // @f4 0x142ab4620
 namespace ns_init_DEG_15_ArrowProjectile {
@@ -1312,11 +1312,11 @@ void init_DEG_1_ArrowProjectile()
 // @f4 0x142ab4660
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ArrowProjectile {
 extern unsigned char EmptyIdentifierSC_ArrowProjectile[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_ArrowProjectile()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_ArrowProjectile, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ArrowProjectile, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ArrowProjectile
 
@@ -1410,12 +1410,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -1427,28 +1427,28 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ArrowProjectile
 
 // @f4 0x142be82d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ArrowProjectile {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ArrowProjectile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ArrowProjectile()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ArrowProjectile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ArrowProjectile
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ArrowProjectile
 
 // @f4 0x142be82e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ArrowProjectile_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ArrowProjectile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ArrowProjectile_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ArrowProjectile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ArrowProjectile_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ArrowProjectile
 
 // @f4 0x142be82f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ArrowProjectile_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ArrowProjectile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ArrowProjectile_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ArrowProjectile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ArrowProjectile_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ArrowProjectile

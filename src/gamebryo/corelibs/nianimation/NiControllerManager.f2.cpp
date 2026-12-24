@@ -5,7 +5,7 @@
 
 // @f4 0x141c0f030
 namespace ns_NiControllerManager_SetSumWeight {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* crc, const void* value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* crc, const void* value, uint32_t seed);
 
 // A node the map holds; the class is not identified yet.
 struct Unknown_Node {
@@ -44,7 +44,7 @@ struct Unknown_Map {
     bool Find(const Unknown_Key& key, Unknown_Node*& value)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key.data, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, key.data, 0);
         Unknown_Entry* found = nullptr;
         if (entries) {
             Unknown_Entry* entry = &entries[hash & (capacity - 1)];

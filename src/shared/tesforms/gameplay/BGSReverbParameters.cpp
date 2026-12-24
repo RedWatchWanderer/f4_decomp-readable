@@ -7,7 +7,7 @@
 #include <stdlib.h>
 
 // @f4 0x1404bc6f0
-namespace ns_lambda_b4f61d57_operator_call_BGSReverbParameters {
+namespace ns_BGSReverbParameters_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -20,7 +20,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_BGSReverbParameters(FlagHolder14b5* self, void* unused, void* arg)
+int BGSReverbParameters_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -31,10 +31,10 @@ int lambda_b4f61d57_operator_call_BGSReverbParameters(FlagHolder14b5* self, void
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_BGSReverbParameters
+}   // namespace ns_BGSReverbParameters_lambda_b4f61d57_operator_call
 
 // @f4 0x1404bc750
-namespace ns_lambda_8070c6ed_operator_call_BGSReverbParameters {
+namespace ns_BGSReverbParameters_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -53,26 +53,26 @@ struct CheckAll {
 };
 
 // Folds the checker's answer for the item into the result; always continues.
-int lambda_8070c6ed_operator_call_BGSReverbParameters(CheckAll* state, Unused* unused, Item* item)
+int BGSReverbParameters_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* item)
 {
     if (item)
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_BGSReverbParameters
+}   // namespace ns_BGSReverbParameters_lambda_8070c6ed_operator_call
 
 // @f4 0x1404bc790
 namespace ns_BGSReverbParameters_ctor {
 struct Base { void* vtable; uint64_t id; uint64_t flags; uint16_t extra; uint8_t formType; };
 struct BGSReverbParameters : Base { void* data; uint32_t first; uint32_t second; uint32_t third; uint8_t fourth; uint32_t fifth; };
-extern void* BGSReverbParameters_vftable_2;
-extern void* BGSReverbParameters_vftable;
+extern void* BGSReverbParameters_vftable_BSIReverbType;
+extern void* BGSReverbParameters_vftable_TESForm;
 void TESForm_ctor(Base*);
 BGSReverbParameters* BGSReverbParameters_ctor(BGSReverbParameters* reverb) {
     TESForm_ctor(reverb);
-    reverb->vtable = &BGSReverbParameters_vftable;
+    reverb->vtable = &BGSReverbParameters_vftable_TESForm;
     reverb->formType = 0x8a;
-    reverb->data = &BGSReverbParameters_vftable_2;
+    reverb->data = &BGSReverbParameters_vftable_BSIReverbType;
     reverb->first = 0x032004e2;
     reverb->second = 0x6464;
     reverb->third = 0x64000064;
@@ -158,7 +158,7 @@ public:
     uint32_t GetTESForm();                                      // form type of the current record
     ChunkID GetTESChunk();                                      // type of the current chunk
     bool NextChunk();
-    bool TESFile_GetChunkData_void_u_int(void* buffer, uint32_t size);             // reads the current chunk
+    bool TESFile_GetChunkData_uint(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
     uint16_t m_formVersion; // 2b0
@@ -174,18 +174,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(uint32_t size, uint32_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(uint32_t size, uint32_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -306,9 +306,9 @@ bool BGSReverbParameters::Load(TESFile* file)
             case CHUNK_EDID: {
                 FormTypeScope scope(0x62);
                 ScrapBuffer buffer;
-                buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+                buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
                 char* editorID = buffer.m_data;
-                file->TESFile_GetChunkData_void_u_int(editorID, file->m_chunkSize);
+                file->TESFile_GetChunkData_uint(editorID, file->m_chunkSize);
                 SetFormEditorID(editorID);
                 buffer.MemoryManager_AutoScrapBuffer_dtor();
                 scope.Restore();
@@ -326,7 +326,7 @@ bool BGSReverbParameters::Load(TESFile* file)
                 break;
             }
             case CHUNK_DATA:
-                result = file->TESFile_GetChunkData_void_u_int(&m_data, sizeof(m_data));
+                result = file->TESFile_GetChunkData_uint(&m_data, sizeof(m_data));
                 if (m_data.m_decayTime > 20000)
                     m_data.m_decayTime = 20000;
                 else if (m_data.m_decayTime < 100)
@@ -337,7 +337,7 @@ bool BGSReverbParameters::Load(TESFile* file)
                     m_data.m_hfReference = 20;
                 break;
             case CHUNK_ANAM:
-                file->TESFile_GetChunkData_void_u_int(&m_reverbClass, sizeof(m_reverbClass));
+                file->TESFile_GetChunkData_uint(&m_reverbClass, sizeof(m_reverbClass));
                 break;
             case CHUNK_STCP:
                 LoadSoundTagComponent(file);
@@ -919,11 +919,11 @@ float BGSReverbParameters::DoGetHFReference() const
 
 // @f4 0x1404bcc80
 namespace ns_TESFile_GetChunkDataStruct_BGSReverbParameters_ReverbParams {
-void TESFile_GetChunkData_void_u_int(void*, void*, int);
+void TESFile_GetChunkData_uint(void*, void*, int);
 
 void TESFile_GetChunkDataStruct_BGSReverbParameters_ReverbParams(void* apArg1, void* apArg2)
 {
-    TESFile_GetChunkData_void_u_int(apArg1, apArg2, 0xe);
+    TESFile_GetChunkData_uint(apArg1, apArg2, 0xe);
 }
 }   // namespace ns_TESFile_GetChunkDataStruct_BGSReverbParameters_ReverbParams
 
@@ -1086,16 +1086,16 @@ struct BGSReverbParameters {
 };
 
 // src: RTTI vtable ??_7BGSReverbParameters@@6B@
-extern const void* const BGSReverbParameters_vftable[];
+extern const void* const BGSReverbParameters_vftable_TESForm[];
 // src: RTTI vtable ??_7BGSReverbParameters@@6BBSIReverbType@@@
-extern const void* const BGSReverbParameters_vftable_2[];
+extern const void* const BGSReverbParameters_vftable_BSIReverbType[];
 void TESForm_dtor(void* object);
 
 // src: RTTI (scalar deleting destructor, slot 0 of the BGSReverbParameters vtable)
 BGSReverbParameters* BGSReverbParameters_ScalarDeletingDestructor(BGSReverbParameters* object, uint32_t flags)
 {
-    object->vtable = BGSReverbParameters_vftable;
-    object->vtableBSIReverbType = BGSReverbParameters_vftable_2;
+    object->vtable = BGSReverbParameters_vftable_TESForm;
+    object->vtableBSIReverbType = BGSReverbParameters_vftable_BSIReverbType;
     TESForm_dtor(object);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1113,8 +1113,8 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
 // Vtables (src: PDB 1.10.155)
-extern char BGSReverbParameters_vftable;
-extern char BGSReverbParameters_vftable_2;
+extern char BGSReverbParameters_vftable_TESForm;
+extern char BGSReverbParameters_vftable_BSIReverbType;
 
 // Callees (src: PDB 1.10.155)
 extern void MemoryManager_UpdateInitState(void* apBuffer, int* apInitFence);
@@ -1160,9 +1160,9 @@ BGSReverbParameters* ConcreteFormFactory_BGSReverbParameters_138_Create(void* ap
     {
         TESForm_ctor(pForm);
         pForm->pad_1a = 0x8a;
-        pForm->__vftable = &BGSReverbParameters_vftable;
+        pForm->__vftable = &BGSReverbParameters_vftable_TESForm;
         pForm->Data_28 = 0x32004e2;
-        pForm->vftable_20 = &BGSReverbParameters_vftable_2;
+        pForm->vftable_20 = &BGSReverbParameters_vftable_BSIReverbType;
         pForm->Data_2c = 0x6464;
         pForm->Data_30 = 0x64000064;
         pForm->Data_34 = 0x64;
@@ -1241,20 +1241,20 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
-extern unsigned char sReverbClassNames_2[];
+extern unsigned char sReverbClassNames[];
 void SettingT_GameSettingCollection_InitCollection();
 void atexit_sReverbClassNames();
 int atexit_atonexit(void (*callback)());
 
 // src: string sReverbClassNames; registers the game setting and its exit handler.
 int RegisterSReverbClassNames() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sReverbClassNames_2);
-    etMemContextS_2 = previousCategory;
+    SettingT_GameSettingCollection_pCollection->Register(sReverbClassNames);
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sReverbClassNames);
 }
 }   // namespace ns_init_sReverbClassNames
@@ -1283,20 +1283,20 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
-extern unsigned char uiReverbClassCount_2[];
+extern unsigned char uiReverbClassCount[];
 void SettingT_GameSettingCollection_InitCollection();
 void atexit_uiReverbClassCount();
 int atexit_atonexit(void (*callback)());
 
 // src: string uiReverbClassCount; registers the game setting and its exit handler.
 int RegisteruiReverbClassCount() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(uiReverbClassCount_2);
-    etMemContextS_2 = previousCategory;
+    SettingT_GameSettingCollection_pCollection->Register(uiReverbClassCount);
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_uiReverbClassCount);
 }
 }   // namespace ns_init_uiReverbClassCount
@@ -1319,17 +1319,17 @@ void SettingT_GameSettingCollection_InitCollection();
 void Setting_dtor(Setting* setting);
 
 extern const unsigned char SettingT_GameSettingCollection_vftable[];  // the setting type's vtable
-extern Setting sReverbClassNames_2;
+extern Setting sReverbClassNames;
 extern SettingCollection* SettingT_GameSettingCollection_pCollection;
 
 // The destructor of a static setting object, written out as the function the compiler generates; its first line is
 // the vtable reset the compiler performs. It then removes the setting from its collection and runs the base destructor.
 void atexit_sReverbClassNames()
 {
-    sReverbClassNames_2.vtable = SettingT_GameSettingCollection_vftable;
+    sReverbClassNames.vtable = SettingT_GameSettingCollection_vftable;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Remove(&sReverbClassNames_2);
-    Setting_dtor(&sReverbClassNames_2);
+    SettingT_GameSettingCollection_pCollection->Remove(&sReverbClassNames);
+    Setting_dtor(&sReverbClassNames);
 }
 }   // namespace ns_atexit_sReverbClassNames
 
@@ -1349,15 +1349,15 @@ extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
 
 // src: STRING "uiReverbClassCount" - the setting object's key; resets its vptr, removes it from its collection
 // and tail-calls the setting destructor.
-extern "C" void *uiReverbClassCount_2;
+extern "C" void *uiReverbClassCount;
 
 void SettingDestructor_uiReverbClassCount()
 {
-    uiReverbClassCount_2 = &SettingT_GameSettingCollection_vftable;
+    uiReverbClassCount = &SettingT_GameSettingCollection_vftable;
 
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Remove(&uiReverbClassCount_2);
+    SettingT_GameSettingCollection_pCollection->Remove(&uiReverbClassCount);
 
-    Setting_dtor(&uiReverbClassCount_2);
+    Setting_dtor(&uiReverbClassCount);
 }
 }   // namespace ns_atexit_uiReverbClassCount

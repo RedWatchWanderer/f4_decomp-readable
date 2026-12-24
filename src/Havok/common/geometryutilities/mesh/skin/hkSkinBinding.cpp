@@ -237,9 +237,9 @@ int hkSkinBinding::findBone(const char* name) const
 
 // @f4 0x141f62780
 namespace ns_hkSkinBinding_dtor {
-class Allocator_141f66250;
+class LocalAllocator;
 
-class Allocator_141f62780 {
+class Allocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -298,14 +298,14 @@ struct Object {
     SmallArray smallArray;
 };
 
-extern Allocator_141f66250 hkContainerHeapAllocator_s_alloc;
+extern LocalAllocator hkContainerHeapAllocator_s_alloc;
 extern "C" uint8_t hkBaseObject_vftable[];
 
 void hkStringPtr_dtor(SmallElement* element);
 
-static inline Allocator_141f62780* GlobalAllocator()
+static inline Allocator* GlobalAllocator()
 {
-    return reinterpret_cast<Allocator_141f62780*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
+    return reinterpret_cast<Allocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
 }
 
 void hkSkinBinding_dtor(Object* object)

@@ -1,32 +1,1823 @@
 // Functions of game/ai/animation/BSRagdollContactListenerModifierInterface in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
-#include <new>
-#include <string.h>
+#include <emmintrin.h>
+#include "NiPoint3.h"
+#include <xmmintrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "hkPlanarPrelude.h"
+#include <stdint.h>
+#include <new>
+#include <string.h>
 #include "NiObject.h"
 #include <atomic>
 #include "MemoryManager.h"
-#include <stdint.h>
 #include <cstdlib>
 #include <cstring>
 
-// @f4 0x140f9d070
-namespace ns_lambda_f23b2d73_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+// @f4 0x140f9bc80
+namespace ns_BSRagdollContactListenerModifierInterface_ctor {
+class BSRagdollContactListenerModifierInterface;
 
-bool lambda_f23b2d73_operator_call(unsigned int* apValue, void** appObject)
+extern BSRagdollContactListenerModifierInterface* BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface;
+extern const void* BSRagdollContactListenerModifierInterface_vftable[];
+
+class BSIRagdollContactListenerModifierSingleton {
+public:
+    const void* const* vtable;
+
+    BSIRagdollContactListenerModifierSingleton* BSIRagdollContactListenerModifierSingleton_ctor();
+};
+
+struct SingletonRegistration {
+    void Register();
+};
+
+// Class names: src: RTTI (vtables stored by this constructor and its base constructor).
+class BSRagdollContactListenerModifierInterface : public BSIRagdollContactListenerModifierSingleton,
+                                                  public SingletonRegistration {
+public:
+    BSRagdollContactListenerModifierInterface* BSRagdollContactListenerModifierInterface_ctor();
+};
+
+// Publishes the object that owns this registration as the singleton instance.
+inline void SingletonRegistration::Register()
+{
+    BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface = static_cast<BSRagdollContactListenerModifierInterface*>(this);
+}
+
+// Constructs the interface: base part, singleton registration, then the vtable.
+BSRagdollContactListenerModifierInterface* BSRagdollContactListenerModifierInterface::BSRagdollContactListenerModifierInterface_ctor()
+{
+    BSIRagdollContactListenerModifierSingleton_ctor();
+    Register();
+    vtable = BSRagdollContactListenerModifierInterface_vftable;
+    return this;
+}
+}   // namespace ns_BSRagdollContactListenerModifierInterface_ctor
+
+// @f4 0x140f9bd00
+namespace ns_BSRagdollContactListenerModifierInterface_KillSDM {
+// src: PC_PDB_2019 0x140f9bd00
+// static void BSRagdollContactListenerModifierInterface::KillSDM()
+// (Game/AI/Animation/BSRagdollContactListenerModifierInterface.cpp): forgets the modifier singleton, destroys the
+// instance in its static buffer, and clears the contact listener data.
+
+// src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
+class BSTSmallArrayHeapAllocatorCore
+{
+public:
+    void Deallocate();
+
+    unsigned int uiCapacity : 31;    // 00
+    unsigned int bLocal : 1;
+};
+
+// src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>: N bytes of local storage, heap beyond that)
+template <unsigned int N>
+class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
+{
+public:
+    void* GetBuffer() const { return bLocal ? (void*)Local : pHeap; }
+
+    union
+    {
+        void* pHeap;
+        char Local[N];
+    };                               // 08
+};
+
+// src: PC_PDB_2019 (BSTArray<T, Allocator>)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    void Clear(bool abFreeMemory)
+    {
+        if (this->GetBuffer()) {
+            T* items = (T*)this->GetBuffer();
+            unsigned int count = this->size;
+            for (unsigned int i = 0; i < count; ++i)
+                items[i].~T();
+            if (abFreeMemory)
+                this->Deallocate();
+            this->size = 0;
+        }
+    }
+};
+
+// src: PC_PDB_2019 (BSTSmallArray<T, N>)
+template <class T, unsigned int N>
+class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> >
+{
+};
+
+// Per-contact listener data (anonymous namespace in the original; destructor ContactListenerData_dtor).
+struct ContactListenerData
+{
+    ~ContactListenerData() { ContactListenerData_dtor(); }
+    void ContactListenerData_dtor();
+
+    char data[0x58];
+};
+
+extern BSTSmallArray<ContactListenerData, 20> ContactListenerDataA_2;   // ContactListenerDataA
+
+// src: PC_PDB_2019 (BSIRagdollContactListenerModifierSingleton)
+class BSIRagdollContactListenerModifierSingleton
+{
+public:
+    virtual ~BSIRagdollContactListenerModifierSingleton();
+};
+
+extern BSIRagdollContactListenerModifierSingleton* BSIRagdollContactListenerModifierSingleton_pInstanceS;   // the registered modifier
+
+class BSRagdollContactListenerModifierInterface;
+extern BSRagdollContactListenerModifierInterface* BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface;      // pinstanceS
+
+// src: PC_PDB_2019 (BSRagdollContactListenerModifierInterface)
+class BSRagdollContactListenerModifierInterface : public BSIRagdollContactListenerModifierSingleton
+{
+public:
+    static void KillSDM();
+
+    void* pSingletonSDM;   // 08 (BSTSingletonSDM part)
+};
+
+void BSRagdollContactListenerModifierInterface::KillSDM()
+{
+    BSIRagdollContactListenerModifierSingleton_pInstanceS = 0;
+    if (BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface) {
+        BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface->~BSRagdollContactListenerModifierInterface();
+        BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface = 0;
+    }
+    ContactListenerDataA_2.Clear(true);
+}
+}   // namespace ns_BSRagdollContactListenerModifierInterface_KillSDM
+
+// @f4 0x140f9bdb0
+namespace ns_BSRagdollContactListenerModifierInterface_ProcessQueue {
+// Does nothing (an empty override or callback).
+void BSRagdollContactListenerModifierInterface_ProcessQueue()
+{
+}
+}   // namespace ns_BSRagdollContactListenerModifierInterface_ProcessQueue
+
+// @f4 0x140f9bdc0
+namespace ns_BSRagdollContactListenerModifierInterface_ReleaseRagdoll {
+// Types the shared headers do not carry yet.  src: PC_PDB_2019 (class names and layouts).
+
+class NiAVObject;
+class bhkPhysicsSystem;
+
+// The arena the ragdoll set's nodes come from.  src: PC_PDB_2019
+class BSTObjectArenaScrapAllocBase {
+public:
+    BSTObjectArenaScrapAllocBase();
+
+    void* m_pScrap;
+};
+
+class BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
+public:
+    void* Allocate(unsigned int auiSize) const;
+    void Deallocate(void* apBlock) const;
+};
+
+// One node of the set's tree: six subtree links, the six entries they bound (the seventh holds the upper key)
+// and the entry count.  src: PC_PDB_2019 (BSTScrapSet<bhkPhysicsSystem*>::Entry, node stride 0x80)
+struct RagdollSetNode {
+    RagdollSetNode* m_apSubtree[6];
+    bhkPhysicsSystem* m_apEntry[7];
+    unsigned int m_uiEntryCount;
+    unsigned int m_uiDepth;
+    RagdollSetNode* m_pNextNode;
+    void* m_pSpare;
+};
+
+// The physics systems whose ragdoll is still referenced by something else than the object being released.
+// src: PC_PDB_2019 (BSTScrapSet<bhkPhysicsSystem*>)
+class BSTScrapSet {
+public:
+    BSTScrapSet() : m_uiSize(0), m_uiUnits(6), m_pRoot(0), m_pNodes(0) {
+        RagdollSetNode* pNewNode = static_cast<RagdollSetNode*>(m_alloc.Allocate(sizeof(RagdollSetNode)));
+        pNewNode->m_uiEntryCount = 0;
+        pNewNode->m_apEntry[0] = 0;
+        m_pRoot = pNewNode;
+    }
+
+    bool Contains(bhkPhysicsSystem* apSystem) const;
+    void Add(bhkPhysicsSystem* apSystem);
+
+    BSTObjectArenaScrapAlloc m_alloc;
+    unsigned int m_uiSize;
+    unsigned int m_uiUnits;
+    RagdollSetNode* m_pRoot;
+    RagdollSetNode* m_pNodes;
+};
+
+// One registered contact listener.  src: PC_PDB_2019 (element stride 0x58)
+struct ContactListenerData {
+    bhkPhysicsSystem* pPhysicsSystem;
+    NiAVObject* pObject;
+};
+
+// Helpers of this translation unit that the shared map does not bind yet.
+bool BSVisit_TraverseScenegraphNPCollision_lambda_79390127(NiAVObject* apObject, void* apFunctor);
+bool BSTArray_ConditionalRemove_lambda_fc862017(void* apArray, void* apPredicate, bool abMoveUp);
+void BSTBTreePolicy_dtor_bhkPhysicsSystem(void* apSet);
+
+// Visitor that files one ragdoll physics system into the set being released.
+struct CollectPhysicsSystem {
+    void operator()(bhkPhysicsSystem* apSystem) const { pSet->Add(apSystem); }
+
+    BSTScrapSet* pSet;
+};
+
+// Predicate that drops the listener entries of the released object whose physics system has not been collected.
+struct RemoveReleasedListener {
+    bool operator()(ContactListenerData& arData) const {
+        if (arData.pObject != pObject)
+            return false;
+        if (pSet->Contains(arData.pPhysicsSystem))
+            return false;
+        *pReleased = true;
+        return true;
+    }
+
+    bool* pReleased;
+    BSTScrapSet* pSet;
+    NiAVObject* pObject;
+};
+
+class BSRagdollContactListenerModifierInterface {
+public:
+    static bool ReleaseRagdoll(NiAVObject* ap3d);
+};
+
+extern char ContactListenerDataA_2;
+extern BSSpinLock QueueLock;
+
+// src: PC_PDB_2019 0x140f9bdc0
+bool BSRagdollContactListenerModifierInterface::ReleaseRagdoll(NiAVObject* ap3d)
+{
+    bool releasedRagdoll = false;
+
+    // Collect every ragdoll physics system the object still has.
+    BSTScrapSet physicsSystemSet;
+    CollectPhysicsSystem collectSystem;
+    collectSystem.pSet = &physicsSystemSet;
+    BSVisit_TraverseScenegraphNPCollision_lambda_79390127(ap3d, &collectSystem);
+
+    // The object itself leaves the listener list; its ragdoll is released once no collected system survives.
+    bool bReleasedRagdoll;
+    {
+        QueueLock.Lock();
+        RemoveReleasedListener removeListener;
+        removeListener.pReleased = &releasedRagdoll;
+        removeListener.pSet = &physicsSystemSet;
+        removeListener.pObject = ap3d;
+        BSTArray_ConditionalRemove_lambda_fc862017(&ContactListenerDataA_2, &removeListener, false);
+        bReleasedRagdoll = releasedRagdoll;
+        QueueLock.Unlock();
+    }
+
+    BSTBTreePolicy_dtor_bhkPhysicsSystem(&physicsSystemSet);
+    return bReleasedRagdoll;
+}
+}   // namespace ns_BSRagdollContactListenerModifierInterface_ReleaseRagdoll
+
+// @f4 0x140f9c370
+namespace ns_BSRagdollContactListenerModifierInterface_ShouldBodiesCollideImpl {
+// Reasoned: whether two ids differ in their high 16 bits (the owner is not used).
+struct BSRagdollContactListenerModifierInterface_ShouldBodiesCollideImpl_Owner
+{
+    bool BSRagdollContactListenerModifierInterface_ShouldBodiesCollideImpl(uint32_t a, uint32_t b) const;
+};
+
+bool BSRagdollContactListenerModifierInterface_ShouldBodiesCollideImpl_Owner::BSRagdollContactListenerModifierInterface_ShouldBodiesCollideImpl(uint32_t a, uint32_t b) const
+{
+    return ((a ^ b) & 0xFFFF0000) != 0;
+}
+}   // namespace ns_BSRagdollContactListenerModifierInterface_ShouldBodiesCollideImpl
+
+// @f4 0x140f9c390
+namespace ns_ShouldBodiesCollide {
+struct hknpBody;
+struct bhkNPCollisionObject { char pad[0x10]; void* node; };
+struct BSFadeNode;
+struct TESObjectREFR;
+struct ExtraDataList;
+struct BSPointerHandle_TESObjectREFR { uint32_t m0; };
+
+extern "C" {
+bhkNPCollisionObject* bhkNPCollisionObject_Getbhk_hknpBody(const hknpBody& body);
+bool bhkNPCollisionObject_IsTrigger(const bhkNPCollisionObject* object);
+BSFadeNode* BSFadeNode_FindParentFadeNode(void* node);
+TESObjectREFR* TESObjectREFR_FindReferenceFor3D(void* node);
+bool ExtraDataList_HasExtra(const ExtraDataList* list, uint8_t index);
+void* TESObjectREFR_GetHandle(TESObjectREFR* ref, uint32_t* out);
+void* ExtraDataList_GetItemDropper(const ExtraDataList* list, uint32_t* out);
+}
+
+// src: PC_PDB_2019 0x140f9c390
+bool ShouldBodiesCollide(const hknpBody& arRagdollBody, const hknpBody& arOtherBody)
+{
+    bhkNPCollisionObject* bhk1 = bhkNPCollisionObject_Getbhk_hknpBody(arRagdollBody);
+    bhkNPCollisionObject* bhk2 = bhkNPCollisionObject_Getbhk_hknpBody(arOtherBody);
+    BSFadeNode* fade1 = bhk1 ? BSFadeNode_FindParentFadeNode(bhk1->node) : 0;
+    BSFadeNode* fade2 = bhk2 ? BSFadeNode_FindParentFadeNode(bhk2->node) : 0;
+    bool result = true;
+    if (fade1 && fade2 && fade1 == fade2) {
+        result = false;
+    } else if (bhk2 && bhkNPCollisionObject_IsTrigger(bhk2)) {
+        result = false;
+    } else {
+        TESObjectREFR* ref1 = TESObjectREFR_FindReferenceFor3D(fade1);
+        TESObjectREFR* ref2 = TESObjectREFR_FindReferenceFor3D(fade2);
+        if (!ref1 || !ref2 || ref2 == ref1) {
+        } else if (!ExtraDataList_HasExtra(*(ExtraDataList**)((uint8_t*)ref2 + 0x100), 0x38)) {
+        } else {
+            ExtraDataList* extra2 = *(ExtraDataList**)((uint8_t*)ref2 + 0x100);
+            uint32_t h1[2]; uint32_t h2[2];
+            uint32_t* p1 = (uint32_t*)TESObjectREFR_GetHandle(ref1, h1);
+            uint32_t* p2 = (uint32_t*)ExtraDataList_GetItemDropper(extra2, h2);
+            result = *p2 != *p1;
+        }
+    }
+    return result;
+}
+}   // namespace ns_ShouldBodiesCollide
+
+// @f4 0x140f9c4a0
+namespace ns_onManifoldEvent {
+// src: PC_PDB_2019 0x140f9c4a0 (function name and the parameter names)
+// src: PDB 1.10.155 (class, struct, member, method, enumeration and template argument names of the stand-in types,
+// and the layouts of the stand-in types whose members are named; untouched ranges are gaps named by their offset);
+// the hknp classes are in source files the Havok 2014.1.0 SDK does not ship
+
+class bhkPhysicsSystem;
+class hknpBody;
+class hknpWorld;
+class hknpRagdoll;
+struct hknpBinaryBodyEvent;
+struct hknpManifoldProcessedEvent;
+struct hknpMotionManager;
+struct hknpPhysicsSystemData;
+struct hknpBodyIdBaseDiscriminant;
+struct hknpConstraintIdDiscriminant;
+
+// src: PDB 1.10.155
+struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
+{
+};
+
+namespace BSContainer
+{
+// src: PDB 1.10.155 (enumeration, the enumerators)
+enum ForEachResult
+{
+    Stop = 0,
+    Continue = 1,
+    SkipChildren = 2
+};
+}
+
+// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+    NiPointer(T* apObject) : m_pObject(apObject)
+    {
+        if (m_pObject) m_pObject->IncRefCount();
+    }
+    ~NiPointer()
+    {
+        if (m_pObject) m_pObject->DecRefCount();
+    }
+
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// src: PDB 1.10.155
+struct hknpCollisionFlags : public hkFlags<void, int>
+{
+    hknpCollisionFlags() {}
+    hknpCollisionFlags(const int& other) : hkFlags<void, int>(other) {}
+};
+
+// src: PDB 1.10.155
+class hknpBody
+{
+public:
+    uint8_t unknown000[0x40];
+    hknpCollisionFlags m_flags;
+    unsigned int m_collisionFilterInfo;
+    uint8_t unknown048[0x90 - 0x48];
+};
+
+// src: PDB 1.10.155
+class hknpThreadSafetyCheck
+{
+public:
+    template <int TMode>
+    struct Accessor
+    {
+        Accessor(hknpThreadSafetyCheck& owner) : m_owner(owner)
+        {
+            if (TMode)
+                m_owner.acquireReadAccess();
+            else
+                m_owner.acquireWriteAccess();
+        }
+        ~Accessor()
+        {
+            if (TMode)
+                m_owner.releaseReadAccess();
+            else
+                m_owner.releaseWriteAccess();
+        }
+
+        hknpThreadSafetyCheck& m_owner;
+    };
+
+    void acquireReadAccess();
+    void releaseReadAccess();
+    void acquireWriteAccess();
+    void releaseWriteAccess();
+
+    uint8_t unknown000[0x38];
+};
+
+// src: PDB 1.10.155
+class hknpBodyManager
+{
+public:
+    hknpWorld* m_world;
+    hknpMotionManager* m_motionManager;
+    hkArray<hknpBody, hkContainerHeapAllocator> m_bodies;
+    uint8_t unknown020[0xc8 - 0x20];
+};
+
+// src: PDB 1.10.155
+class hknpWorld
+{
+public:
+    const hknpBody& getBodyUnchecked(hknpBodyId bodyId) const
+    {
+        hknpThreadSafetyCheck::Accessor<1> readAccess(m_threadSafetyCheck);
+        return m_bodyManager.m_bodies[static_cast<int>(bodyId.valueUnchecked())];
+    }
+
+    uint8_t unknown000[0x10];
+    hknpBodyManager m_bodyManager;
+    uint8_t unknown0d8[0x690 - 0xd8];
+    mutable hknpThreadSafetyCheck m_threadSafetyCheck;
+    uint8_t unknown6c8[0x6d0 - 0x6c8];
+};
+
+// src: PDB 1.10.155
+class hkCommand
+{
+public:
+    unsigned short m_sizePaddedTo16;
+    unsigned char m_filterBits;
+    unsigned char m_primaryType;
+    unsigned short m_secondaryType;
+};
+
+// src: PDB 1.10.155
+struct hknpEvent : public hkCommand
+{
+    const hknpBinaryBodyEvent& asBinaryBodyEvent() const { return *reinterpret_cast<const hknpBinaryBodyEvent*>(this); }
+    const hknpManifoldProcessedEvent& asManifoldProcessedEvent() const { return *reinterpret_cast<const hknpManifoldProcessedEvent*>(this); }
+};
+
+// src: PDB 1.10.155
+struct hknpBinaryBodyEvent : public hknpEvent
+{
+    hknpBodyId m_bodyIds[2];
+};
+
+// src: PDB 1.10.155
+struct hknpEventHandlerInput
+{
+    hknpBodyId getThisBody(const hknpBinaryBodyEvent& event) const { return event.m_bodyIds[m_bodiesAreReversed]; }
+    hknpBodyId getOtherBody(const hknpBinaryBodyEvent& event) const { return event.m_bodyIds[1 - m_bodiesAreReversed]; }
+
+    hknpWorld* m_world;
+    uint8_t unknown008[0x18];
+    unsigned int m_bodiesAreReversed;
+    uint8_t unknown024[0x28 - 0x24];
+};
+
+// src: PDB 1.10.155
+struct hkcdManifold4
+{
+    hkSimdFloat32 getMinimumDistance() const { return hkSimdFloat32::fromFloat(m_minimumDistance); }
+
+    int m_numPoints;
+    float m_minimumDistance;
+    uint8_t unknown008[0x10 - 0x8];
+    hkVector4f m_normal;
+    hkVector4f m_weldNormal;
+    float m_distances[4];
+    hkVector4f m_positions[4];
+};
+
+// src: PDB 1.10.155
+struct hknpManifoldProcessedEvent : public hknpBinaryBodyEvent
+{
+    void getManifold(const hknpWorld& arWorld, hkcdManifold4& arManifold) const;
+
+    uint8_t unknown010[0x30 - 0x10];
+    hkcdManifold4 m_manifold;
+};
+
+// src: PDB 1.10.155
+class hknpPhysicsSystem
+{
+public:
+    uint8_t unknown000[0x10];
+    hkRefPtr<hknpPhysicsSystemData const> m_data;
+    hkRefPtr<hknpWorld> m_world;
+    hkArray<hknpBodyId, hkContainerHeapAllocator> m_bodyIds;
+    uint8_t unknown030[0x40 - 0x30];
+};
+
+// src: PDB 1.10.155
+class hknpRagdoll : public hknpPhysicsSystem
+{
+public:
+    uint8_t unknown040[0x58 - 0x40];
+};
+
+// src: PDB 1.10.155
+class BSRagdollContactListenerModifier
+{
+public:
+    uint8_t unknown000[0x70];
+    hkBool m_throwEvent;
+    uint8_t unknown071[0x78 - 0x71];
+};
+
+// src: PDB 1.10.155
+class hkBitField
+{
+public:
+    uint8_t unknown000[0x18];
+};
+
+// The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
+// [&systemContainsBody, ragdollBodyId](const NiPointer<bhkPhysicsSystem>& arspPhysicsSystem) -> BSContainer::ForEachResult
+// The function is `anonymous namespace'::onManifoldEvent.
+// src: PDB 1.10.155 (the closure class, its captures and its call operator)
+class lambda_0290a2ceee75dec5baaa9e9fad7fd72e
+{
+public:
+    lambda_0290a2ceee75dec5baaa9e9fad7fd72e(bool& _SystemContainsBody, const hknpBodyId& _RagdollBodyId)
+        : systemContainsBody(_SystemContainsBody), ragdollBodyId(_RagdollBodyId)
+    {
+    }
+
+    bool& systemContainsBody;
+    const hknpBodyId ragdollBodyId;
+
+    BSContainer::ForEachResult operator()(const NiPointer<bhkPhysicsSystem>& arspPhysicsSystem) const;
+};
+
+// src: PDB 1.10.155 (struct template BSTSetKeyValuePolicy: the member)
+template <class TSetLookup, class TSetStored>
+struct BSTSetKeyValuePolicy
+{
+    TSetLookup Item;
+};
+
+// src: PDB 1.10.155 (struct template BSTScatterTableEntry: the protected key-value policy base, pNext)
+template <class TLookup, class TStored, template <class, class> class TStorage>
+struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
+{
+    BSTScatterTableEntry* pNext;
+};
+
+// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
+template <class TEntry>
+struct BSTScatterTableHeapAllocator
+{
+};
+
+// src: PDB 1.10.155 (struct template BSTScatterTableDefaultHashPolicy)
+template <class TLookup>
+struct BSTScatterTableDefaultHashPolicy
+{
+};
+
+// src: PDB 1.10.155 (struct template BSTScatterTableTraits; the typedef names are ours)
+template <class TLookup, class TStored, template <class, class> class TStorage, class THashPolicy, class TTableAllocator, unsigned int CHUNK>
+struct BSTScatterTableTraits
+{
+    typedef BSTScatterTableEntry<TLookup, TStored, TStorage> EntryType;
+    typedef THashPolicy HashPolicyType;
+    typedef TTableAllocator AllocatorType;
+};
+
+// src: PDB 1.10.155 (class template BSTScatterTableKernel: the bases and the members)
+template <class TTraits>
+class BSTScatterTableKernel : public TTraits, public TTraits::HashPolicyType
+{
+protected:
+    unsigned int uiSize;
+    unsigned int uiFree;
+    unsigned int uiLastFree;
+    typename TTraits::EntryType* pTerminator;
+};
+
+template <class TLookup, class TStored, template <class, class> class TStorage, template <class> class THashPolicy, template <class> class TTableAllocator, unsigned int CHUNK>
+class BSTScatterTable;
+
+// src: PDB 1.10.155 (BSTSetBase's nested class template SetForEachConstShimFunctor: the member, the constructor with
+// its parameter, the call operator); declared at namespace scope because the scatter table's placeholder member that
+// takes it is declared before the set template can be complete
+template <class TFunctor>
+class SetForEachConstShimFunctor
+{
+public:
+    SetForEachConstShimFunctor(const TFunctor& arFunctor) : rFunctor(arFunctor) {}
+
+    BSContainer::ForEachResult operator()(const NiPointer<bhkPhysicsSystem>&, const NiPointer<bhkPhysicsSystem>&) const;
+
+    const TFunctor& rFunctor;
+};
+
+// src: PDB 1.10.155 (struct template BSTSetTraits; the typedef name is ours)
+template <class TSetLookup, template <class> class TSetHashPolicy, template <class> class TSetAllocator>
+struct BSTSetTraits
+{
+    typedef BSTScatterTable<TSetLookup, TSetLookup, BSTSetKeyValuePolicy, TSetHashPolicy, TSetAllocator, 8> TableType;
+};
+
+// src: PDB 1.10.155 (class template BSTSetBase: the bases and ForEach)
+template <class TSetTraits>
+class BSTSetBase : public TSetTraits, protected TSetTraits::TableType
+{
+public:
+    template <class TFunctor>
+    void ForEach(const TFunctor& arFunctor) const
+    {
+        this->ForEachImpl(SetForEachConstShimFunctor<TFunctor>(arFunctor));
+    }
+};
+
+// src: PDB 1.10.155 (class template BSTScatterTableBase: the bases, the table; the ForEachImpl instance the set visit
+// calls, under its placeholder name)
+template <class TTraits>
+class BSTScatterTableBase : protected BSTScatterTableKernel<TTraits>, public TTraits::AllocatorType
+{
+public:
+    // BSTScatterTableBase<...>::ForEachImpl<BSTSetBase<...>::SetForEachConstShimFunctor<lambda_0290a2ceee75dec5baaa9e9fad7fd72e>>
+    // (src: PDB 1.10.155): the shared map has no name at this address.
+    void ForEachImpl(const SetForEachConstShimFunctor<lambda_0290a2ceee75dec5baaa9e9fad7fd72e>& arFunctor) const;
+
+private:
+    typename TTraits::EntryType* pTable;
+};
+
+// src: PDB 1.10.155 (class template BSTScatterTable: base)
+template <class TLookup, class TStored, template <class, class> class TStorage, template <class> class THashPolicy, template <class> class TTableAllocator, unsigned int CHUNK>
+class BSTScatterTable : public BSTScatterTableBase<BSTScatterTableTraits<TLookup, TStored, TStorage, THashPolicy<TLookup>, TTableAllocator<BSTScatterTableEntry<TLookup, TStored, TStorage> >, CHUNK> >
+{
+};
+
+// src: PDB 1.10.155 (class template BSTSet: base)
+template <class TSetLookup, template <class> class TSetHashPolicy>
+class BSTSet : public BSTSetBase<BSTSetTraits<TSetLookup, TSetHashPolicy, BSTScatterTableHeapAllocator> >
+{
+};
+
+// src: PDB 1.10.155 (members; QBuffer): the buffer is the allocator's own storage while uiUsingInternalBuffer is set,
+// else the heap block it points to
+class BSTSmallArrayHeapAllocatorCore
+{
+public:
+    void* QBuffer() { return uiUsingInternalBuffer ? Buffer.InternalA : Buffer.pExternal; }
+
+    unsigned int uiAllocSize : 31;
+    unsigned int uiUsingInternalBuffer : 1;
+    union
+    {
+        unsigned char InternalA[8];
+        void* pExternal;
+    } Buffer;
+};
+
+// src: PDB 1.10.155 (the buffer union and QBuffer); the union's byte view is not used here
+template <unsigned int BufferBytes>
+class BSTSmallArrayHeapAllocator
+{
+public:
+    void* QBuffer() { return ExtendedBuffer.Core.QBuffer(); }
+
+    union
+    {
+        BSTSmallArrayHeapAllocatorCore Core;
+        uint8_t unknown000[BufferBytes + 0x8];
+    } ExtendedBuffer;
+};
+
+// src: PDB 1.10.155 (member, the constructors and the destructor with their parameters); the copy constructor
+// member-wise and the destructor empty
+template <class T>
+class BSTArrayConstIterator
+{
+public:
+    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
+    BSTArrayConstIterator(const BSTArrayConstIterator& aIt) : pCurrent(aIt.pCurrent) {}
+
+    bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
+
+protected:
+    const T* pCurrent;
+};
+
+// src: PDB 1.10.155 (base, the constructors, the destructor and dereference with their parameters); the copy
+// constructor member-wise and the destructor empty
+template <class T>
+class BSTArrayIterator : public BSTArrayConstIterator<T>
+{
+public:
+    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
+    BSTArrayIterator(const BSTArrayIterator& aIt) : BSTArrayConstIterator<T>(aIt) {}
+
+    T& operator*() const { return const_cast<T&>(*this->pCurrent); }
+    BSTArrayIterator& operator++()
+    {
+        ++this->pCurrent;
+        return *this;
+    }
+};
+
+// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QEmpty, begin, end with their bodies as the
+// template defines them); an empty array gives a null iterator
+template <class T, class BlockAllocator>
+class BSTArray : protected BlockAllocator, public BSTArrayBase
+{
+public:
+    bool QEmpty() const { return size == 0; }
+
+    BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(QEmpty() ? 0 : static_cast<T*>(this->QBuffer())); }
+    BSTArrayIterator<T> end() { return BSTArrayIterator<T>(QEmpty() ? 0 : static_cast<T*>(this->QBuffer()) + size); }
+};
+
+template <class T, unsigned int ItemCount>
+class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * ItemCount> >
+{
+};
+
+namespace
+{
+// src: PDB 1.10.155 (struct, members; the size, 0x58)
+struct ContactListenerData
+{
+    BSTSet<NiPointer<bhkPhysicsSystem>, BSTScatterTableDefaultHashPolicy> SystemSet;
+    hkRefPtr<hknpRagdoll> spRagdoll;
+    hkRefPtr<BSRagdollContactListenerModifier> spModifier;
+    hkBitField ManifoldProcessedFlagSet;
+};
+
+// src: PDB 1.10.155 (ShouldBodiesCollide with its parameters, in the anonymous namespace)
+bool ShouldBodiesCollide(const hknpBody& arRagdollBody, const hknpBody& arOtherBody);
+}
+
+// ContactListenerDataA (src: PDB 1.10.155), the contact listeners' data, in the anonymous namespace; the shared map
+// does not name it, so it is read through its address
+extern BSTSmallArray<ContactListenerData, 20> ContactListenerDataA_2;
+
+namespace
+{
+// src: PC_PDB_2019 0x140f9c4a0
+void onManifoldEvent(const hknpEventHandlerInput& arInput, const hknpEvent& arEvent)
+{
+    const hknpManifoldProcessedEvent& manifoldEvent = arEvent.asManifoldProcessedEvent(); // Q14: the event viewed as a manifold-processed event at the function's start, kept for the bytes (the PDB lists no such local); without it (the cast at each use, after the world test) the function is the same 524 B but the saved register and the set visitor's shim exchange their two parameter home slots (4 B differ)
+    if (!arInput.m_world)
+        return;
+
+    hkcdManifold4 manifold;
+    manifoldEvent.getManifold(*arInput.m_world, manifold);
+    if (manifold.getMinimumDistance().isGreaterZero())
+        return;
+
+    const hknpBodyId ragdollBodyId = arInput.getThisBody(manifoldEvent);
+    const hknpBody& ragdollBody = arInput.m_world->getBodyUnchecked(ragdollBodyId);
+    const hknpBody& otherBody = arInput.m_world->getBodyUnchecked(arInput.getOtherBody(manifoldEvent));
+    if (static_cast<unsigned short>(ragdollBody.m_collisionFilterInfo >> 16) ==
+        static_cast<unsigned short>(otherBody.m_collisionFilterInfo >> 16))
+        return;
+
+    for (BSTArrayIterator<ContactListenerData> it = ContactListenerDataA_2.begin(), itEnd = ContactListenerDataA_2.end(); it != itEnd; ++it)
+    {
+        ContactListenerData& data = *it;
+        if (data.spRagdoll)
+        {
+            if (data.spRagdoll->m_bodyIds.indexOf(ragdollBodyId) != -1)
+                data.spModifier->m_throwEvent = ShouldBodiesCollide(ragdollBody, otherBody);
+        }
+        else
+        {
+            bool systemContainsBody = false;
+            data.SystemSet.ForEach(lambda_0290a2ceee75dec5baaa9e9fad7fd72e(systemContainsBody, ragdollBodyId));
+            if (systemContainsBody &&
+                ((ragdollBody.m_collisionFilterInfo >> 8) & 0x1f) != 10 &&
+                ((ragdollBody.m_collisionFilterInfo >> 8) & 0x1f) != 16)
+                data.spModifier->m_throwEvent = ShouldBodiesCollide(ragdollBody, otherBody);
+        }
+    }
+}
+}
+}   // namespace ns_onManifoldEvent
+
+// @f4 0x140f9c6e0
+namespace ns_BSRagdollContactListenerModifierInterfac_lambda_0290a2ce_operator_call {
+uint64_t bhkPhysicsSystem_ContainsBodyId(uint64_t, uint32_t);
+
+bool BSRagdollContactListenerModifierInterfac_lambda_0290a2ce_operator_call(uint64_t arg1, uint64_t arg2)
+{
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t callResult1 = bhkPhysicsSystem_ContainsBodyId(value2, value1);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
+    *reinterpret_cast<uint8_t*>(value4) = static_cast<uint8_t>(callResult1);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint8_t value7 = *reinterpret_cast<const uint8_t*>(value6);
+    return value7 == static_cast<uint8_t>(0);
+}
+}   // namespace ns_BSRagdollContactListenerModifierInterfac_lambda_0290a2ce_operator_call
+
+// @f4 0x140f9c720
+namespace ns_SubscribeToBodyContact {
+// src: PC_PDB_2019 0x140f9c720 (function name and the parameter names)
+// src: PDB 1.10.155 (class, struct, member, method, enumeration and template argument names of the stand-in types,
+// and the layouts of the stand-in types whose members are named; untouched ranges are gaps named by their offset);
+// the hknp classes are in source files the Havok 2014.1.0 SDK does not ship
+
+class hknpBody;
+struct hknpEvent;
+struct hknpEventHandlerInput;
+struct hknpMotionManager;
+class hknpWorld;
+
+struct hknpBodyIdBaseDiscriminant;
+
+// src: PDB 1.10.155 (struct, base hkHandle and its template arguments); the hknp source is not shipped with the Havok 2014.1.0 SDK
+struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
+{
+};
+
+// src: PDB 1.10.155 (struct and its enumeration with the enumerators); the hknp source is not shipped with the Havok 2014.1.0 SDK
+struct hknpEventType
+{
+    enum Enum
+    {
+        TRIGGER = 0,
+        MANIFOLD_STATUS = 1,
+        MANIFOLD_PROCESSED = 2,
+        CONTACT_IMPULSE = 3,
+        CONTACT_IMPULSE_CLIPPED = 4,
+        BINARY_BODY_DEBUG_EVENT = 5,
+        USER_BINARY_0 = 6,
+        USER_BINARY_1 = 7,
+        USER_BINARY_2 = 8,
+        USER_BINARY_3 = 9,
+        END_OF_BINARY_BODY_EVENT = 10,
+        BODY_ACTIVATION = 11,
+        BODY_EXITED_BROAD_PHASE = 12,
+        LINEAR_INTEGRATION_CLIPPED = 13,
+        BODY_BREACHED_EXPANDED_AABB = 14,
+        UNARY_BODY_DEBUG_EVENT = 15,
+        USER_UNARY_0 = 0x10,
+        USER_UNARY_1 = 0x11,
+        USER_UNARY_2 = 0x12,
+        USER_UNARY_3 = 0x13,
+        END_OF_UNARY_BODY_EVENTS = 0x14,
+        CONSTRAINT_FORCE = 0x15,
+        CONSTRAINT_FORCE_EXCEEDED = 0x16,
+        RESERVED_0 = 0x17,
+        RESERVED_1 = 0x18,
+        RESERVED_2 = 0x19,
+        RESERVED_3 = 0x1a
+    };
+};
+
+// src: PDB 1.10.155 (struct, base hkFlags, the constructors); the hknp source is not shipped with the Havok 2014.1.0 SDK
+struct hknpCollisionFlags : public hkFlags<void, int>
+{
+    hknpCollisionFlags() {}
+    hknpCollisionFlags(const int& other) : hkFlags<void, int>(other) {}
+};
+
+// src: PDB 1.10.155 (class, members m_flags and m_collisionFilterInfo, isValid; the layout, 0x90); the hknp source is not shipped with the Havok 2014.1.0 SDK
+class hknpBody
+{
+public:
+    unsigned int isValid() const { return m_flags.anyIsSet(3); }
+
+    uint8_t unknown000[0x40];
+    hknpCollisionFlags m_flags;
+    unsigned int m_collisionFilterInfo;
+    uint8_t unknown048[0x90 - 0x48];
+};
+
+// src: PDB 1.10.155 (class, nested template Accessor, the four access methods; the layout, 0x38); the hknp source is not shipped with the Havok 2014.1.0 SDK
+class hknpThreadSafetyCheck
+{
+public:
+    template <int T0>
+    struct Accessor
+    {
+        Accessor(hknpThreadSafetyCheck& owner) : m_owner(owner)
+        {
+            if (T0)
+                m_owner.acquireReadAccess();
+            else
+                m_owner.acquireWriteAccess();
+        }
+        ~Accessor()
+        {
+            if (T0)
+                m_owner.releaseReadAccess();
+            else
+                m_owner.releaseWriteAccess();
+        }
+
+        hknpThreadSafetyCheck& m_owner;
+    };
+
+    void acquireReadAccess();
+    void releaseReadAccess();
+    void acquireWriteAccess();
+    void releaseWriteAccess();
+
+    uint8_t unknown000[0x38];
+};
+
+// src: PDB 1.10.155 (class template, nested Slot, subscribe; the template parameter names are ours); the hknp source is not shipped with the Havok 2014.1.0 SDK
+template <class TA, class TB>
+class hkSignal2
+{
+public:
+    struct Slot;
+
+    template <class TC>
+    Slot* subscribe(TC aFunc, const char* apName);
+};
+
+// src: PDB 1.10.155 (struct on hkSignal2); the hknp source is not shipped with the Havok 2014.1.0 SDK
+struct hknpEventSignal : public hkSignal2<const hknpEventHandlerInput&, const hknpEvent&>
+{
+};
+
+// src: PDB 1.10.155 (class, members m_world, m_motionManager and m_bodies; the layout, 0xc8); the hknp source is not shipped with the Havok 2014.1.0 SDK
+class hknpBodyManager
+{
+public:
+    hknpWorld* m_world;
+    hknpMotionManager* m_motionManager;
+    hkArray<hknpBody, hkContainerHeapAllocator> m_bodies;
+    uint8_t unknown020[0xc8 - 0x20];
+};
+
+// src: PDB 1.10.155 (class, enumeration RebuildCachesMode, methods, members m_bodyManager and m_threadSafetyCheck; the layout, 0x6d0); the hknp source is not shipped with the Havok 2014.1.0 SDK
+class hknpWorld
+{
+public:
+    enum RebuildCachesMode
+    {
+        REBUILD_COLLISION_CACHES = 0,
+        KEEP_COLLISION_CACHES = 1
+    };
+
+    unsigned int isBodyValid(hknpBodyId bodyId) const
+    {
+        hknpThreadSafetyCheck::Accessor<1> readAccess(m_threadSafetyCheck);
+        return (bodyId.isValid() &&
+                bodyId.valueUnchecked() < static_cast<unsigned int>(m_bodyManager.m_bodies.getCapacity()) &&
+                m_bodyManager.m_bodies[static_cast<int>(bodyId.value())].isValid()) ? 1 : 0;
+    }
+
+    // __forceinline: the game inlines this accessor here and keeps its own copy (82 B, equal to this body); with plain inline the function
+    // compiles to 231 bytes against 285, and the PDB records the function with no inline site
+    __forceinline const hknpBody& getBodyUnchecked(hknpBodyId bodyId) const
+    {
+        hknpThreadSafetyCheck::Accessor<1> readAccess(m_threadSafetyCheck);
+        return m_bodyManager.m_bodies[static_cast<int>(bodyId.valueUnchecked())];
+    }
+
+    hknpEventSignal& getEventSignal(hknpEventType::Enum aeType, hknpBodyId aBodyId);
+    void enableBodyFlags(hknpBodyId aBodyId, hknpCollisionFlags aFlags, RebuildCachesMode aeMode);
+
+    uint8_t unknown000[0x10];
+    hknpBodyManager m_bodyManager;
+    uint8_t unknown0d8[0x690 - 0xd8];
+    mutable hknpThreadSafetyCheck m_threadSafetyCheck;
+    uint8_t unknown6c8[0x6d0 - 0x6c8];
+};
+
+// src: PDB 1.10.155 (class, base hknpWorld; the layout, 0x730); the hknp source is not shipped with the Havok 2014.1.0 SDK
+class hknpBSWorld : public hknpWorld
+{
+public:
+    uint8_t unknown6d0[0x730 - 0x6d0];
+};
+
+namespace
+{
+// src: PC_PDB_2019 0x140f9c4a0 (function name and the parameter names)
+void onManifoldEvent(const hknpEventHandlerInput& arInput, const hknpEvent& arEvent);
+
+// src: PC_PDB_2019 0x140f9c720
+bool SubscribeToBodyContact(hknpBodyId aBodyId, hknpBSWorld* apWorld)
+{
+    if (!apWorld || !aBodyId.isValid())
+        return false;
+    if (apWorld->isBodyValid(aBodyId))
+    {
+        apWorld->getEventSignal(hknpEventType::MANIFOLD_PROCESSED, aBodyId)
+            .subscribe(&onManifoldEvent, "BSRagdollContactListenerModifierInterface");
+        if (!apWorld->getBodyUnchecked(aBodyId).m_flags.anyIsSet(0x40))
+        {
+            apWorld->enableBodyFlags(aBodyId, hknpCollisionFlags(0x4000040), hknpWorld::REBUILD_COLLISION_CACHES);
+            return true;
+        }
+    }
+    return false;
+}
+}
+}   // namespace ns_SubscribeToBodyContact
+
+// @f4 0x140f9c850
+namespace ns_UnsubscribeFromBodyContact {
+struct hknpBodyId
+{
+    uint32_t m_serialAndIndex;
+
+    bool isValid() const { return m_serialAndIndex != 0x7fffffff; }
+    int32_t getIndex() const { return static_cast<int32_t>(m_serialAndIndex); }
+};
+
+struct hknpCollisionFlags
+{
+    uint32_t m_value;
+};
+
+struct hknpEventType
+{
+    enum Enum
+    {
+        kContact = 2
+    };
+};
+
+struct hknpThreadSafetyCheck
+{
+    void acquireReadAccess();
+    void releaseReadAccess();
+
+    struct ReadAccess
+    {
+        hknpThreadSafetyCheck& m_check;
+        ReadAccess(hknpThreadSafetyCheck& check) : m_check(check) { m_check.acquireReadAccess(); }
+        ~ReadAccess() { m_check.releaseReadAccess(); }
+    };
+};
+
+struct hkSignal
+{
+    hkBool unsubscribeInternal(void* object, const void* func, int funcSize);
+};
+
+struct hknpEventSignal : hkSignal
+{
+};
+
+struct hknpBody
+{
+    uint64_t unk00[8];
+    uint8_t m_flags;
+    uint8_t unk41[0x4f];
+};
+
+struct hknpWorld
+{
+    enum RebuildCachesMode
+    {
+        kRebuildNone = 0
+    };
+
+    uint64_t unk00[4];
+    hknpBody* m_bodies;
+    uint32_t m_bodySize;
+    uint32_t m_bodyCapacityAndFlags;
+    uint8_t unk30[0x660];
+    hknpThreadSafetyCheck m_threadSafety;
+
+    hknpEventSignal& getEventSignal(hknpEventType::Enum type, hknpBodyId bodyId);
+    void disableBodyFlags(hknpBodyId bodyId, hknpCollisionFlags flags, RebuildCachesMode mode);
+
+    int isBodyValid(hknpBodyId bodyId)
+    {
+        hknpThreadSafetyCheck::ReadAccess guard(m_threadSafety);
+        return bodyId.isValid()
+            && static_cast<uint32_t>(bodyId.getIndex()) < (m_bodyCapacityAndFlags & 0x3fffffff)
+            && (m_bodies[bodyId.getIndex()].m_flags & 3) != 0;
+    }
+};
+
+class hknpBSWorld : public hknpWorld
+{
+};
+
+extern "C" void onManifoldEvent_hknpEventHandlerInput_hknpEvent();
+
+namespace
+{
+// src: PC_PDB_2019 0x140f9c850
+void UnsubscribeFromBodyContact(hknpBodyId aBodyId, hknpBSWorld* apWorld, bool aDisableBodyFlag)
+{
+    if (!apWorld)
+    {
+        return;
+    }
+    if (!aBodyId.isValid())
+    {
+        return;
+    }
+    if (!apWorld->isBodyValid(aBodyId))
+    {
+        return;
+    }
+    hknpEventSignal& signal = apWorld->getEventSignal(hknpEventType::kContact, aBodyId);
+    void (*fn)() = &onManifoldEvent_hknpEventHandlerInput_hknpEvent;
+    signal.unsubscribeInternal(0, &fn, sizeof(fn));
+    if (aDisableBodyFlag)
+    {
+        hknpCollisionFlags flags;
+        flags.m_value = 0x4000040;
+        apWorld->disableBodyFlags(aBodyId, flags, hknpWorld::kRebuildNone);
+    }
+}
+}
+}   // namespace ns_UnsubscribeFromBodyContact
+
+// @f4 0x140f9c940
+namespace ns_RevertRagdollState {
+namespace BSCRC32
+{
+    void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
+}
+
+// src: PC_PDB_2019 (BSTHashMap<short, short>: the capacity at 0x0c, the end-of-chain entry at 0x18, the entries at 0x28)
+class BoneIndexMap
+{
+public:
+    struct Entry
+    {
+        short sKey;
+        short sValue;
+        Entry* pNext;
+    };
+
+    // The entry of the key, or null.
+    __forceinline Entry* Find(const short& arKey) const
+    {
+        unsigned int uiCRC;
+        BSCRC32::GenerateCRC(uiCRC, static_cast<unsigned short>(arKey), 0);
+        Entry* pFound = 0;
+        if (pEntries)
+        {
+            Entry* pEntry = &pEntries[uiCRC & (uiCapacity - 1)];
+            if (pEntry && pEntry->pNext)
+            {
+                do
+                {
+                    if (pEntry->sKey == arKey)
+                    {
+                        pFound = pEntry;
+                        break;
+                    }
+                    pEntry = pEntry->pNext;
+                } while (pEntry && pEntry != pSentinel);
+            }
+        }
+        return pFound;
+    }
+
+    // Copies the key's value to arValue; whether the key is in the map.
+    __forceinline bool GetAt(const short& arKey, short& arValue) const
+    {
+        Entry* pEntry = Find(arKey);
+        const bool bFound = pEntry != 0;
+        if (bFound)
+            arValue = pEntry->sValue;
+        return bFound;
+    }
+
+    char cData00[0x0c];
+    unsigned int uiCapacity;   // 0x0c
+    unsigned int uiFree;       // 0x10
+    char cData14[0x04];
+    Entry* pSentinel;          // 0x18
+    char cData20[0x08];
+    Entry* pEntries;           // 0x28
+};
+
+
+// src: PC_PDB_2019 (NiAVObject)
+class NiAVObject;
+
+// src: PC_PDB_2019 (hkClass)
+class hkClass;
+
+// src: PC_PDB_2019 (hknpBodyId: the body's serial and index)
+struct hknpBodyId
+{
+    enum
+    {
+        INVALID = 0x7fffffff,
+    };
+
+    hknpBodyId(unsigned int auiSerialAndIndex) : uiSerialAndIndex(auiSerialAndIndex) {}
+
+    unsigned int uiSerialAndIndex;
+};
+
+// src: PC_PDB_2019 (hknpBSWorld)
+class hknpBSWorld;
+
+// An object attached to the ragdoll; one kind of them remaps bones (names assumed).
+class RagdollExtension
+{
+public:
+    virtual ~RagdollExtension();
+    virtual void unresolved_vfunc_001();
+    virtual const hkClass* GetClassType() const;   // slot 2
+
+    char cData08[0x10 - 0x08];
+    BoneIndexMap kBoneRemap;   // 0x10
+};
+
+extern const hkClass hkbnpRagdollSkeletonRemapDataClass_sInstance;   // the class of the bone-remapping extension
+
+// The ragdoll's extensions: entries at 0x60, count at 0x68 (names assumed).
+struct RagdollExtensionList
+{
+    char cData00[0x60];
+    RagdollExtension** ppExtensions;   // 0x60
+    int iExtensionCount;               // 0x68
+};
+
+// The ragdoll: its extensions, its world and the body of each bone (names assumed).
+struct RagdollInstance
+{
+    // The body of a bone, or the invalid body.
+    hknpBodyId GetBodyId(short asBone) const
+    {
+        const int iBody = pBoneToBody[asBone];
+        return iBody != -1 ? pBodies[iBody] : hknpBodyId(hknpBodyId::INVALID);
+    }
+
+    char cData00[0x10];
+    RagdollExtensionList* pExtensionList;   // 0x10
+    hknpBSWorld* pWorld;                    // 0x18
+    hknpBodyId* pBodies;                    // 0x20
+    char cData28[0x48 - 0x28];
+    int* pBoneToBody;                       // 0x48
+};
+
+// The bones in contact: an array of shorts at 0x30, its count at 0x38 (names assumed).
+struct ContactBoneList
+{
+    char cData00[0x30];
+    short* pBones;       // 0x30
+    int iBoneCount;      // 0x38
+};
+
+struct ContactSource
+{
+    char cData00[0x68];
+    ContactBoneList* pBoneList;   // 0x68
+};
+
+namespace
+{
+    // src: PC_PDB_2019 (struct ContactListenerData)
+    struct ContactListenerData
+    {
+        bool IsSubscribed(int aiBone) const { return ((puiSubscribedBits[aiBone >> 5] >> (aiBone & 0x1f)) & 1) != 0; }
+
+        char cData00[0x30];
+        RagdollInstance* pRagdoll;          // 0x30
+        ContactSource* pSource;             // 0x38
+        unsigned int* puiSubscribedBits;    // 0x40: a bit per bone
+    };
+
+    void UnsubscribeFromBodyContact(hknpBodyId aBodyId, hknpBSWorld* apWorld, bool abSubscribed);
+    void RevertRagdollState(ContactListenerData& arContactListenerData, NiAVObject* ap3D);
+}
+
+// The state handed to the ragdoll's scene graph walk (name assumed).
+struct RagdollVisitState
+{
+    bool bValue;
+};
+
+void BSVisit_TraverseScenegraphNPCollision_lambda_b2dc7135(NiAVObject* apObject, RagdollVisitState& arState);
+
+// Stops listening for contacts on the ragdoll's bodies of the contact's bones.
+// src: PC_PDB_2019 0x140f9c940
+void RevertRagdollState(ContactListenerData& arContactListenerData, NiAVObject* ap3D)
+{
+    ContactBoneList* pBoneList = arContactListenerData.pSource->pBoneList;
+    RagdollInstance* pRagdoll = arContactListenerData.pRagdoll;
+    if (pRagdoll)
+    {
+        hknpBSWorld* pWorld = pRagdoll->pWorld;
+        RagdollExtensionList* pExtensionList = pRagdoll->pExtensionList;
+        RagdollExtension* pRemap = 0;
+        for (int i = 0; i < pExtensionList->iExtensionCount && !pRemap; ++i)
+        {
+            RagdollExtension* pExtension = pExtensionList->ppExtensions[i];
+            if (pExtension && pExtension->GetClassType() == &hkbnpRagdollSkeletonRemapDataClass_sInstance)
+                pRemap = pExtensionList->ppExtensions[i];
+        }
+
+        for (short* pBone = pBoneList->pBones, *pEnd = pBoneList->pBones + pBoneList->iBoneCount; pBone != pEnd; ++pBone)
+        {
+            short sBone = *pBone;
+            short sRemapped;
+            if (pRemap && pRemap->kBoneRemap.GetAt(sBone, sRemapped))
+                sBone = sRemapped;
+            const hknpBodyId kBodyId = arContactListenerData.pRagdoll->GetBodyId(sBone);
+            UnsubscribeFromBodyContact(kBodyId, pWorld, arContactListenerData.IsSubscribed(sBone));
+        }
+    }
+    else if (ap3D)
+    {
+        RagdollVisitState kState = RagdollVisitState();
+        BSVisit_TraverseScenegraphNPCollision_lambda_b2dc7135(ap3D, kState);
+    }
+}
+}   // namespace ns_RevertRagdollState
+
+// @f4 0x140f9cb00
+namespace ns_BSRagdollContactListenerModifierInterfac_lambda_b2dc7135_operator_call {
+struct Local18;
+struct Result0;
+
+struct Local18
+{
+	char pad00[0x8];
+};
+
+struct Result0
+{
+	unsigned int u0;
+};
+
+Result0* bhkNPCollisionObject_GetBodyId(unsigned __int64, void*);
+unsigned __int64 bhkNPCollisionObject_AccessWorld(unsigned __int64);
+void UnsubscribeFromBodyContact_hknpBodyId_hknpBSWorld(unsigned int, unsigned __int64, unsigned char);
+
+unsigned int BSRagdollContactListenerModifierInterfac_lambda_b2dc7135_operator_call(void*, unsigned __int64 auiArg1)
+{
+	Local18 kLocal18;
+	Result0* r0 = bhkNPCollisionObject_GetBodyId(auiArg1, &kLocal18);
+	unsigned __int64 r1 = bhkNPCollisionObject_AccessWorld(auiArg1);
+	UnsubscribeFromBodyContact_hknpBodyId_hknpBSWorld(r0->u0, r1, 1);
+	return 0;
+}
+}   // namespace ns_BSRagdollContactListenerModifierInterfac_lambda_b2dc7135_operator_call
+
+// @f4 0x140f9cb50
+namespace ns_BSRagdollContactListenerModifierInterfac_lambda_b2dc7135_helper_func_cdecl {
+struct Obj
+{
+    int BSRagdollContactListenerModifierInterfac_lambda_b2dc7135_helper_func_cdecl();
+};
+
+uint32_t* bhkNPCollisionObject_GetBodyId(Obj* self, uint64_t* param);
+void* bhkNPCollisionObject_AccessWorld(Obj* self);
+void UnsubscribeFromBodyContact_hknpBodyId_hknpBSWorld(uint32_t id, void* target, bool flag);
+
+int Obj::BSRagdollContactListenerModifierInterfac_lambda_b2dc7135_helper_func_cdecl()
+{
+    uint64_t param;
+    uint32_t* id = bhkNPCollisionObject_GetBodyId(this, &param);
+    UnsubscribeFromBodyContact_hknpBodyId_hknpBSWorld(*id, bhkNPCollisionObject_AccessWorld(this), true);
+    return 0;
+}
+}   // namespace ns_BSRagdollContactListenerModifierInterfac_lambda_b2dc7135_helper_func_cdecl
+
+// @f4 0x140f9cbd0
+namespace ns_BSRagdollContactListenerModifierInterfac_lambda_500810f2_operator_call {
+struct Object;
+struct Object2;
+struct Object3;
+struct Object4;
+struct Object5;
+struct Object6;
+
+struct Object
+{
+    uint8_t pad0[0x20];
+    Object2* m20; // +0x20
+};
+
+struct Object2
+{
+    virtual void vf0();
+    virtual void* vf1();
+    int m8; // +0x8
+};
+
+struct Object3
+{
+    uint8_t pad0[0x8];
+    Object4* m8; // +0x8
+};
+
+struct Object4
+{
+    uint8_t pad0[0x8];
+    unsigned char m8; // +0x8
+};
+
+struct Object5
+{
+    uint8_t pad0[0x20];
+    void* m20; // +0x20
+};
+
+struct Object6
+{
+    int m0; // +0x0
+};
+
+
+void* SubscribeToBodyContact_hknpBodyId_hknpBSWorld(int, void*);
+int BSTScatterTableKernel_SetAtIfNotPresent_NiPointer(void*, void*, int, void*, void*, void*);
+void* BSTScatterTableBase_Rehash_NiPointer_bhkPhysicsSystem(void*);
+void* BSCRC32_GenerateCRC_uint64(void*, void*, int);
+Object6* bhkNPCollisionObject_GetBodyId(Object*, void*);
+void* bhkNPCollisionObject_AccessWorld(Object*);
+
+int BSRagdollContactListenerModifierInterfac_lambda_500810f2_operator_call(Object3* apArg1, Object* apArg2)
+{
+    void* tmp;
+    int tmp2;
+    char tmp3;
+    int tmp4;
+    tmp = apArg2->m20;
+    Object2* value2 = apArg2->m20;
+    if (apArg2->m20 != 0)
+    {
+        void* value = apArg2->m20;
+        _InterlockedIncrement((long*)&apArg2->m20->m8);
+        value2 = (Object2*)value;
+    }
+    Object5* value3 = (Object5*)&apArg1->m8->m8;
+    BSCRC32_GenerateCRC_uint64(&tmp2, value2, 0);
+    int value5 = tmp2;
+    int result2 = BSTScatterTableKernel_SetAtIfNotPresent_NiPointer(value3, value3->m20, tmp2, &tmp, &tmp, &tmp3);
+    if (result2 == 0)
+    {
+        int result4;
+        do
+        {
+            BSTScatterTableBase_Rehash_NiPointer_bhkPhysicsSystem(value3);
+            result4 = BSTScatterTableKernel_SetAtIfNotPresent_NiPointer(value3, value3->m20, value5, &tmp, &tmp, &tmp3);
+        } while (result4 == 0);
+    }
+    if (value2 != 0)
+    {
+        if (_InterlockedDecrement((long*)&value2->m8) == 0)
+        {
+            value2->vf1();
+        }
+    }
+    Object6* result6 = (Object6*)(bhkNPCollisionObject_GetBodyId(apArg2, &tmp4));
+    void* result7 = bhkNPCollisionObject_AccessWorld(apArg2);
+    SubscribeToBodyContact_hknpBodyId_hknpBSWorld(result6->m0, result7);
+    return 0;
+}
+}   // namespace ns_BSRagdollContactListenerModifierInterfac_lambda_500810f2_operator_call
+
+// @f4 0x140f9cce0
+namespace ns_BSRagdollContactListenerModifierInterfac_lambda_ef047d21_operator_call {
+struct Object
+{
+    void* m0;
+    void* m8;
+};
+
+struct Object2
+{
+    uint8_t pad0[0x30];
+    void* m30;
+    void* m38;
+};
+
+struct Object3
+{
+    uint8_t m0;
+};
+
+extern "C" void RevertRagdollState_ContactListenerData_NiAVObject(void*, void*);
+extern "C" void* BShkbAnimationGraph_GetTargetImpl(void*);
+extern "C" void* BShkbAnimationGraphHelpers_GetGraphFromContext(void*);
+
+unsigned int BSRagdollContactListenerModifierInterfac_lambda_ef047d21_operator_call(Object* apArg1, Object2* apArg2, Object3* apArg3)
+{
+    bool equal = apArg2->m38 == apArg1->m0;
+    apArg3->m0 = equal;
+    if (equal)
+    {
+        if (apArg2->m30 != 0)
+        {
+            RevertRagdollState_ContactListenerData_NiAVObject(apArg2, nullptr);
+        }
+        else
+        {
+            void* graph = BShkbAnimationGraphHelpers_GetGraphFromContext(apArg1->m8);
+            RevertRagdollState_ContactListenerData_NiAVObject(apArg2, graph ? BShkbAnimationGraph_GetTargetImpl(graph) : nullptr);
+        }
+    }
+    return apArg3->m0 == 0;
+}
+}   // namespace ns_BSRagdollContactListenerModifierInterfac_lambda_ef047d21_operator_call
+
+// @f4 0x140f9cd70
+namespace ns_BSRagdollContactListenerModifierInterfac_lambda_79390127_operator_call {
+uint64_t BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_BSTScrapSet(uint64_t, uint64_t, uint64_t);
+
+uint32_t BSRagdollContactListenerModifierInterfac_lambda_79390127_operator_call(uint64_t arg1, uint64_t arg2)
+{
+    uint64_t outputValue1;
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x20);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    outputValue1 = value1;
+    BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_BSTScrapSet(value2, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue1));
+    return 0;
+}
+}   // namespace ns_BSRagdollContactListenerModifierInterfac_lambda_79390127_operator_call
+
+// @f4 0x140f9cdc0
+namespace ns_BSRagdollContactListenerModifierInterfac_lambda_fc862017_operator_call {
+struct Object;
+struct Object2;
+struct Object3;
+struct Object4;
+struct Object5;
+
+struct Object
+{
+    unsigned char m0; // +0x0
+};
+
+struct Object2
+{
+    void* m0; // +0x0
+    Object3* __restrict m8; // +0x8
+    void* m10; // +0x10
+};
+
+struct Object3
+{
+    uint8_t pad0[0x10];
+    Object4* m10; // +0x10
+};
+
+struct Object4
+{
+    uint8_t pad0[0x30];
+    unsigned char m30; // +0x30
+    uint8_t pad31[0x37];
+    int m68; // +0x68
+};
+
+struct Object5
+{
+    void* m0; // +0x0
+};
+
+struct StackObj20
+{
+    void* m0; // +0x0
+    void* m8; // +0x8
+    void* m10; // +0x10
+    void* __restrict m18; // +0x18
+};
+
+int BSRagdollContactListenerModifierInterfac_lambda_b0481963_operator_call(void*, void*);
+int BSTBTreePolicy_IterateNode_bhkPhysicsSystem(void*, void*);
+
+bool BSRagdollContactListenerModifierInterfac_lambda_fc862017_operator_call(Object2* apArg1, void* apArg2, Object* apArg3)
+{
+    void* value2;
+    StackObj20 tmp;
+    void* tmp2;
+    void* value;
+    void* value3;
+    int32_t value10;
+    __int64 value4;
+    int value5;
+    Object5* cur;
+    void* value6;
+    (&apArg3->m0)[0] = 0;
+    int cur2;
+    (&tmp.m8)[0] = apArg3;
+    value = apArg1->m0;
+    value2 = (&apArg1->m10)[0];
+    (&tmp.m0)[0] = value;
+    (&tmp.m10)[0] = apArg2;
+    tmp.m18 = value2;
+    tmp2 = &tmp;
+    if (nullptr != (&apArg1->m8->m10)[0])
+    {
+        value10 = (&apArg1->m8->m10->m68)[0];
+        if (0 != (&apArg1->m8->m10->m68)[0])
+        {
+            value3 = apArg1->m8;
+            unsigned char* hoist0;
+            hoist0 = &apArg1->m8->m10->m30;
+            value5 = apArg1->m8->m10->m68;
+            value6 = hoist0;
+            cur = (Object5*)value6;
+            value4 = ((uint8_t*)apArg1->m8->m10) - ((uint8_t*)hoist0);
+            cur2 = value5;
+            do
+            {
+                if (!((!cur->m0 || BSTBTreePolicy_IterateNode_bhkPhysicsSystem((&cur->m0)[0], &tmp2) == 1) && (BSRagdollContactListenerModifierInterfac_lambda_b0481963_operator_call(tmp2, (*(void**)((uint8_t*)cur + value4)))) == 1))
+                {
+                    goto L_9a;
+                }
+                cur = (Object5*)(0x8 + ((uint8_t*)cur));
+                cur2 = cur2 - 1;
+            } while (0 != (cur2));
+            if ((&cur->m0)[0] != 0)
+            {
+                BSTBTreePolicy_IterateNode_bhkPhysicsSystem((&cur->m0)[0], &tmp2);
+                L_9a: ;
+            }
+            value10 = cur2;
+        }
+    }
+    auto t1 = (&apArg3->m0)[0];
+    return (0 == ((t1)));
+}
+}   // namespace ns_BSRagdollContactListenerModifierInterfac_lambda_fc862017_operator_call
+
+// @f4 0x140f9ceb0
+namespace ns_BSRagdollContactListenerModifierInterfac_lambda_b0481963_operator_call {
+inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
+
+class NiRefObject {
+public:
+    virtual ~NiRefObject() throw();
+    virtual void DeleteThis() throw();
+    long refCount;
+};
+
+template <class T>
+struct NiPointer {
+    NiPointer(T* object) throw() : ptr(object)
+    {
+        if (ptr)
+            _InterlockedIncrement(&ptr->refCount);
+    }
+    ~NiPointer() throw()
+    {
+        if (ptr && AtomicDecrement(&ptr->refCount) == 0)
+            ptr->DeleteThis();
+    }
+    T* ptr;
+};
+
+struct Entry {
+    NiRefObject* key;
+    Entry* next;
+};
+
+struct Table {
+    uint32_t pad00;
+    uint32_t capacity;                  // 0x04
+    uint32_t freeCount;                 // 0x08
+    uint32_t pad0c;
+    Entry* sentinel;          // 0x10
+    uint64_t pad18;
+    Entry* entries;           // 0x20
+
+    Entry* Find(uint32_t hash, NiRefObject* key)
+    {
+        Entry* found = 0;
+        if (entries) {
+            Entry* entry = &entries[hash & (capacity - 1)];
+            if (entry && entry->next) {
+                do {
+                    if (entry->key == key) {
+                        found = entry;
+                        break;
+                    }
+                    entry = entry->next;
+                } while (entry && entry != sentinel);
+            }
+        }
+        return found;
+    }
+};
+
+class hknpPhysicsSystem;
+
+struct Owner {
+    uint64_t pad00;
+    Table table;              // 0x08
+    hknpPhysicsSystem* pFilter;         // 0x30
+};
+
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, NiRefObject* key, uint32_t seed) throw();
+class bhkPhysicsSystem : public NiRefObject {
+public:
+    bool IsSameInstance(hknpPhysicsSystem* apSystem) const throw();
+};
+void RevertRagdollState_ContactListenerData_NiAVObject(Owner* owner, void* argument) throw();
+
+struct Visitor {
+    uint32_t BSRagdollContactListenerModifierInterfac_lambda_b0481963_operator_call(bhkPhysicsSystem* object);
+
+    bool* done;                         // 0x00
+    bool* found;                        // 0x08
+    Owner* owner;             // 0x10
+    void* argument;                     // 0x18
+};
+
+// src: PC_PDB_2019 0x140f9ceb0 (lambda operator()(apPhysicsSystem) in BSRagdollContactListenerModifierInterface.cpp;
+// the lambda's captures are modelled as a plain functor struct)
+uint32_t Visitor::BSRagdollContactListenerModifierInterfac_lambda_b0481963_operator_call(bhkPhysicsSystem* object)
+{
+    hknpPhysicsSystem* filter = owner->pFilter;
+    if (filter) {
+        *found = object->IsSameInstance(filter);
+    } else {
+        NiPointer<NiRefObject> key(object);
+        Owner* target = owner;
+        uint32_t hash;
+        BSCRC32_GenerateCRC_uint64(&hash, object, 0);
+        Entry* entry = target->table.Find(hash, object);
+        bool contains = entry != 0;
+        if (contains)
+            NiPointer<NiRefObject> value(entry->key);
+        *found = contains;
+    }
+    if (*found) {
+        *done = true;
+        RevertRagdollState_ContactListenerData_NiAVObject(owner, argument);
+    }
+    return *found == 0;
+}
+}   // namespace ns_BSRagdollContactListenerModifierInterfac_lambda_b0481963_operator_call
+
+// @f4 0x140f9cff0
+namespace ns_BSRagdollContactListenerModifierInterfac_lambda_3a0ba48c_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
+
+bool BSRagdollContactListenerModifierInterfac_lambda_3a0ba48c_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_f23b2d73_operator_call
+}   // namespace ns_BSRagdollContactListenerModifierInterfac_lambda_3a0ba48c_operator_call
+
+// @f4 0x140f9d070
+namespace ns_BSRagdollContactListenerModifierInterfac_lambda_f23b2d73_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
+
+bool BSRagdollContactListenerModifierInterfac_lambda_f23b2d73_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_BSRagdollContactListenerModifierInterfac_lambda_f23b2d73_operator_call
 
 // @f4 0x140f9d100
-namespace ns_lambda_ac5c38d7_operator_call {
+namespace ns_BSRagdollContactListenerModifierInterfac_lambda_ac5c38d7_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -38,27 +1829,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_ac5c38d7_operator_call(void* context, Entry** item)
+bool BSRagdollContactListenerModifierInterfac_lambda_ac5c38d7_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_ac5c38d7_operator_call
+}   // namespace ns_BSRagdollContactListenerModifierInterfac_lambda_ac5c38d7_operator_call
 
 // @f4 0x140f9d150
-namespace ns_lambda_ac5c38d7_helper_func_cdecl {
+namespace ns_BSRagdollContactListenerModifierInterfac_lambda_ac5c38d7_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -66,85 +1857,85 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ac5c38d7_helper_func_cdecl(ManagedObject* const& object)
+bool BSRagdollContactListenerModifierInterfac_lambda_ac5c38d7_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_ac5c38d7_helper_func_cdecl
+}   // namespace ns_BSRagdollContactListenerModifierInterfac_lambda_ac5c38d7_helper_func_cdecl
 
 // @f4 0x140f9d1d0
-namespace ns_lambda_2e8c79bf_operator_call {
+namespace ns_BSRagdollContactListenerModifierInterfac_lambda_2e8c79bf_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_2e8c79bf_operator_call(void*, void** handle)
+bool BSRagdollContactListenerModifierInterfac_lambda_2e8c79bf_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_2e8c79bf_operator_call
+}   // namespace ns_BSRagdollContactListenerModifierInterfac_lambda_2e8c79bf_operator_call
 
 // @f4 0x140f9d1f0
-namespace ns_lambda_2e8c79bf_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BSRagdollContactListenerModifierInterfac_lambda_2e8c79bf_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_2e8c79bf_helper_func_cdecl(void* entry)
+bool BSRagdollContactListenerModifierInterfac_lambda_2e8c79bf_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_2e8c79bf_helper_func_cdecl
+}   // namespace ns_BSRagdollContactListenerModifierInterfac_lambda_2e8c79bf_helper_func_cdecl
 
 // @f4 0x140f9d220
-namespace ns_BSCRC32_CRC_NiPointer_bhkPhysicsSystem_NiPointer_bhkPhysicsSystem_u_int {
+namespace ns_BSCRC32_CRC_NiPointer_bhkPhysicsSystem_BSRagdollContactListenerModifierInterfac {
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
-// BSCRC32_CRC_NiPointer_bhkPhysicsSystem_NiPointer_bhkPhysicsSystem_u_int: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_NiPointer_bhkPhysicsSystem_NiPointer_bhkPhysicsSystem_u_int(uint64_t* value, uint32_t seed)
+// BSCRC32_CRC_NiPointer_bhkPhysicsSystem_BSRagdollContactListenerModifierInterfac: hash a 64-bit value with the supplied seed.
+uint32_t BSCRC32_CRC_NiPointer_bhkPhysicsSystem_BSRagdollContactListenerModifierInterfac(uint64_t* value, uint32_t seed)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_NiPointer_bhkPhysicsSystem_NiPointer_bhkPhysicsSystem_u_int
+}   // namespace ns_BSCRC32_CRC_NiPointer_bhkPhysicsSystem_BSRagdollContactListenerModifierInterfac
 
 // @f4 0x140f9d240
-namespace ns_BSCRC32_CRC_NiPointer_bhkPhysicsSystem_NiPointer_bhkPhysicsSystem_u_int_BSIntToType_8 {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t*, uint64_t, uint32_t);
+namespace ns_BSCRC32_CRC_NiPointer_bhkPhysicsSystem_BSIntToType {
+void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
-uint32_t BSCRC32_CRC_NiPointer_bhkPhysicsSystem_NiPointer_bhkPhysicsSystem_u_int_BSIntToType_8(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_NiPointer_bhkPhysicsSystem_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
 {
     uint32_t value;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&value, *source, scale);
+    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
     return value;
 }
-}   // namespace ns_BSCRC32_CRC_NiPointer_bhkPhysicsSystem_NiPointer_bhkPhysicsSystem_u_int_BSIntToType_8
+}   // namespace ns_BSCRC32_CRC_NiPointer_bhkPhysicsSystem_BSIntToType
 
 // @f4 0x140f9d260
-namespace ns_BSTBTreePolicy_ClearEachImpl_BSRagdollContactListenerModifierInterfac {
-extern void BSTBTreePolicy_ClearNode_BSRagdollContactListenerModifierInterfac(void* self, void* a2, void* arg, bool flag);
+namespace ns_BSTBTreePolicy_ClearEachImpl_bhkPhysicsSystem {
+extern void BSTBTreePolicy_ClearNode_bhkPhysicsSystem(void* self, void* a2, void* arg, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
-void BSTBTreePolicy_ClearEachImpl_BSRagdollContactListenerModifierInterfac(void* self, void* arg, bool freeNodes)
+void BSTBTreePolicy_ClearEachImpl_bhkPhysicsSystem(void* self, void* arg, bool freeNodes)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
-    BSTBTreePolicy_ClearNode_BSRagdollContactListenerModifierInterfac(self, base + 0x10, arg, freeNodes);
+    BSTBTreePolicy_ClearNode_bhkPhysicsSystem(self, base + 0x10, arg, freeNodes);
     if (freeNodes) {
         for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
             uint8_t* cur = node;
@@ -154,10 +1945,10 @@ void BSTBTreePolicy_ClearEachImpl_BSRagdollContactListenerModifierInterfac(void*
     }
     *reinterpret_cast<uint32_t*>(base + 0x8) = 0;
 }
-}   // namespace ns_BSTBTreePolicy_ClearEachImpl_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTBTreePolicy_ClearEachImpl_bhkPhysicsSystem
 
 // @f4 0x140f9d2c0
-namespace ns_BSTBTreePolicy_ClearNode_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTBTreePolicy_ClearNode_bhkPhysicsSystem {
 struct TreeNode;
 
 struct TreeOwner {
@@ -176,7 +1967,7 @@ struct TreeNode {
 extern void BSTObjectArenaScrapAlloc_Deallocate(TreeOwner* owner, TreeNode* node);
 
 // Recursively releases a node and its children, either freeing or recycling it.
-void BSTBTreePolicy_ClearNode_BSRagdollContactListenerModifierInterfac(TreeOwner* owner, TreeNode** slot, void* context, bool release)
+void BSTBTreePolicy_ClearNode_bhkPhysicsSystem(TreeOwner* owner, TreeNode** slot, void* context, bool release)
 {
     TreeNode* node = *slot;
     if (node != 0) {
@@ -184,11 +1975,11 @@ void BSTBTreePolicy_ClearNode_BSRagdollContactListenerModifierInterfac(TreeOwner
         if (count != 0) {
             TreeNode** child = node->children;
             do {
-                BSTBTreePolicy_ClearNode_BSRagdollContactListenerModifierInterfac(owner, child, context, release);
+                BSTBTreePolicy_ClearNode_bhkPhysicsSystem(owner, child, context, release);
                 ++child;
                 --count;
             } while (count != 0);
-            BSTBTreePolicy_ClearNode_BSRagdollContactListenerModifierInterfac(owner, child, context, release);
+            BSTBTreePolicy_ClearNode_bhkPhysicsSystem(owner, child, context, release);
         }
         if (release) {
             BSTObjectArenaScrapAlloc_Deallocate(owner, node);
@@ -201,7 +1992,7 @@ void BSTBTreePolicy_ClearNode_BSRagdollContactListenerModifierInterfac(TreeOwner
     }
     *slot = 0;
 }
-}   // namespace ns_BSTBTreePolicy_ClearNode_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTBTreePolicy_ClearNode_bhkPhysicsSystem
 
 // @f4 0x140f9d7b0
 namespace ns_BSTScrapSet_bhkPhysicsSystem_ForEach_lambda_b0481963 {
@@ -222,8 +2013,8 @@ struct SlotOwner {
     SlotNode* node;                     // 0x10
 };
 
-int BSTBTreePolicy_IterateNode_BSRagdollContactListenerModifierInterfac(void* object, void** value);
-int lambda_b0481963_operator_call(void* value, void* object);
+int BSTBTreePolicy_IterateNode_bhkPhysicsSystem(void* object, void** value);
+int BSRagdollContactListenerModifierInterfac_lambda_b0481963_operator_call(void* value, void* object);
 
 void BSTScrapSet_bhkPhysicsSystem_ForEach_lambda_b0481963(SlotOwner* owner, void* initialValue)
 {
@@ -236,18 +2027,18 @@ void BSTScrapSet_bhkPhysicsSystem_ForEach_lambda_b0481963(SlotOwner* owner, void
             void** leading = &node->leadingSlot;
             do {
                 if (*slot != nullptr) {
-                    if (BSTBTreePolicy_IterateNode_BSRagdollContactListenerModifierInterfac(*slot, &value) != 1) {
+                    if (BSTBTreePolicy_IterateNode_bhkPhysicsSystem(*slot, &value) != 1) {
                         return;
                     }
                 }
-                if (lambda_b0481963_operator_call(value, *leading) != 1) {
+                if (BSRagdollContactListenerModifierInterfac_lambda_b0481963_operator_call(value, *leading) != 1) {
                     return;
                 }
                 ++slot;
                 ++leading;
             } while (--remaining != 0);
             if (*slot != nullptr) {
-                BSTBTreePolicy_IterateNode_BSRagdollContactListenerModifierInterfac(*slot, &value);
+                BSTBTreePolicy_IterateNode_bhkPhysicsSystem(*slot, &value);
             }
         }
     }
@@ -255,18 +2046,18 @@ void BSTScrapSet_bhkPhysicsSystem_ForEach_lambda_b0481963(SlotOwner* owner, void
 }   // namespace ns_BSTScrapSet_bhkPhysicsSystem_ForEach_lambda_b0481963
 
 // @f4 0x140f9d840
-namespace ns_BSTSetBase_ForEach_lambda_0290a2ce {
-void BSTScatterTableBase_ForEachImpl_BSRagdollContactListenerModifierInterfac(void* self, void** value);
+namespace ns_BSTSetBase_ForEach_bhkPhysicsSystem {
+void BSTScatterTableBase_ForEachImpl_bhkPhysicsSystem(void* self, void** value);
 
-void BSTSetBase_ForEach_lambda_0290a2ce(void* self, void* value)
+void BSTSetBase_ForEach_bhkPhysicsSystem(void* self, void* value)
 {
     void* saved = value;
-    BSTScatterTableBase_ForEachImpl_BSRagdollContactListenerModifierInterfac((uint8_t*)self + 8, &saved);
+    BSTScatterTableBase_ForEachImpl_bhkPhysicsSystem((uint8_t*)self + 8, &saved);
 }
-}   // namespace ns_BSTSetBase_ForEach_lambda_0290a2ce
+}   // namespace ns_BSTSetBase_ForEach_bhkPhysicsSystem
 
 // @f4 0x140f9d880
-namespace ns_BSTScatterTableBase_ForEachImpl_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTScatterTableBase_ForEachImpl_bhkPhysicsSystem {
 // src: reasoned names for the table iterator and the body lookup callback
 struct hknpBodyId
 {
@@ -358,7 +2149,7 @@ struct FindPhysicsBodyShim
 };
 
 // src: PC_PDB_2019 0x140f9d880
-void BSTScatterTableBase_ForEachImpl_BSRagdollContactListenerModifierInterfac(const PhysicsSystemTable* table, const FindPhysicsBodyShim& aFunctor)
+void BSTScatterTableBase_ForEachImpl_bhkPhysicsSystem(const PhysicsSystemTable* table, const FindPhysicsBodyShim& aFunctor)
 {
     PhysicsSystemTableIterator iterator = table->Begin();
     const PhysicsSystemTableIterator end = table->End();
@@ -367,10 +2158,10 @@ void BSTScatterTableBase_ForEachImpl_BSRagdollContactListenerModifierInterfac(co
         result = aFunctor(*iterator.entry);
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_bhkPhysicsSystem
 
 // @f4 0x140f9d940
-namespace ns_BSTScatterTableKernel_GetAt_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTScatterTableKernel_GetAt_bhkPhysicsSystem_BSTSetKeyValuePolicy {
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -480,10 +2271,10 @@ typedef BSTScatterTableTraits<PhysicsSystemPtr, PhysicsSystemPtr, BSTSetKeyValue
 // src: PC_PDB_2019 0x140f9d940
 template bool BSTScatterTableKernel<PhysicsSystemTraits>::GetAt<PhysicsSystemPtr>(
     const PhysicsSystemEntry*, unsigned int, const PhysicsSystemPtr&, PhysicsSystemPtr&) const;
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTScatterTableKernel_GetAt_bhkPhysicsSystem_BSTSetKeyValuePolicy
 
 // @f4 0x140f9d9d0
-namespace ns_BSTBTreePolicy_InsertEntry_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTBTreePolicy_InsertEntry_bhkPhysicsSystem_PreviousValueInvokedDetect {
 class bhkPhysicsSystem;
 struct BSTObjectArenaScrapAlloc;
 template <class Key> struct BSTScrapSet {
@@ -513,8 +2304,8 @@ class BSTBTreePolicy<bhkPhysicsSystem *, bhkPhysicsSystem *,
     Entry keys[Capacity];
     Node *children[Capacity + 1];
     unsigned size;
-    void BSTBTreePolicy_ShiftRight_BSRagdollContactListenerModifierInterfac(unsigned, unsigned);
-    void BSTBTreePolicy_MoveToNode_BSRagdollContactListenerModifierInterfac(unsigned, Node *, unsigned, unsigned);
+    void BSTBTreePolicy_ShiftRight_bhkPhysicsSystem(unsigned, unsigned);
+    void BSTBTreePolicy_MoveToNode_bhkPhysicsSystem(unsigned, Node *, unsigned, unsigned);
   };
   struct EntryAccum {
     Entry entry;
@@ -567,7 +2358,7 @@ bool bhkPhysicsSystemScrapTree::InsertEntry(
     split = 1;
   }
   if (size < Capacity) {
-    node->BSTBTreePolicy_ShiftRight_BSRagdollContactListenerModifierInterfac(hi, size);
+    node->BSTBTreePolicy_ShiftRight_bhkPhysicsSystem(hi, size);
     new (node->keys + hi) Entry(incoming.entry);
     node->children[hi + 1] = incoming.right;
     node->size = size + 1;
@@ -596,7 +2387,7 @@ bool bhkPhysicsSystemScrapTree::InsertEntry(
     if (shift) {
       result.AdoptNodeEntry(node, Half);
       const unsigned prefix = shift - 1;
-      right->BSTBTreePolicy_MoveToNode_BSRagdollContactListenerModifierInterfac(0, node, Half + 1, prefix);
+      right->BSTBTreePolicy_MoveToNode_bhkPhysicsSystem(0, node, Half + 1, prefix);
       new (right->keys + prefix) Entry(incoming.entry);
       right->children[prefix + 1] = incoming.right;
       dest = shift;
@@ -605,7 +2396,7 @@ bool bhkPhysicsSystemScrapTree::InsertEntry(
       result.right = incoming.right;
     }
     if (dest < Half)
-      right->BSTBTreePolicy_MoveToNode_BSRagdollContactListenerModifierInterfac(dest, node, Half + dest, Half - dest);
+      right->BSTBTreePolicy_MoveToNode_bhkPhysicsSystem(dest, node, Half + dest, Half - dest);
   }
   node->size = Half;
   right->size = Half;
@@ -613,10 +2404,10 @@ bool bhkPhysicsSystemScrapTree::InsertEntry(
   result.right = right;
   return true;
 }
-}   // namespace ns_BSTBTreePolicy_InsertEntry_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTBTreePolicy_InsertEntry_bhkPhysicsSystem_PreviousValueInvokedDetect
 
 // @f4 0x140f9dcb0
-namespace ns_BSTBTreePolicy_InsertEntry_BSRagdollContactListenerModifierInterfac_2 {
+namespace ns_BSTBTreePolicy_InsertEntry_bhkPhysicsSystem_BSTScrapSet {
 // Stand-ins (Q5 flagged until include/ has these).
 struct Node {
     void* f00;            // +0x00
@@ -635,29 +2426,29 @@ struct Cls {
     Node* f18;   // +0x18
 };
 
-struct A140f9dcb0 {
+struct LocalA {
     void* f0;
     void* f8;
 };
 
-struct S140f9dcb0 {
+struct LocalS {
     uint64_t f0;
     int f8;
 };
 
-extern bool BSTBTreePolicy_InsertEntry_BSRagdollContactListenerModifierInterfac(Cls*, Node*, int*, A140f9dcb0*, void*, void*, S140f9dcb0*, bool);
+extern bool BSTBTreePolicy_InsertEntry_bhkPhysicsSystem_PreviousValueInvokedDetect(Cls*, Node*, int*, LocalA*, void*, void*, LocalS*, bool);
 extern void* BSTObjectArenaScrapAlloc_Allocate(Cls*, int);
 
-bool BSTBTreePolicy_InsertEntry_BSRagdollContactListenerModifierInterfac_2(Cls* self, Node** pp, void* p3, void* p4, uint64_t p5, bool p6)
+bool BSTBTreePolicy_InsertEntry_bhkPhysicsSystem_BSTScrapSet(Cls* self, Node** pp, void* p3, void* p4, uint64_t p5, bool p6)
 {
     Node* cur = *pp;
-    A140f9dcb0 a;
+    LocalA a;
     a.f8 = 0;
     int status = 0;
-    S140f9dcb0 s;
+    LocalS s;
     s.f0 = p5;
     s.f8 = 1;
-    bool ok = BSTBTreePolicy_InsertEntry_BSRagdollContactListenerModifierInterfac(self, cur, &status, &a, p3, p4, &s, p6);
+    bool ok = BSTBTreePolicy_InsertEntry_bhkPhysicsSystem_PreviousValueInvokedDetect(self, cur, &status, &a, p3, p4, &s, p6);
     if (status != 0) {
         Node* n = self->f18;
         if (n != 0) {
@@ -675,10 +2466,10 @@ bool BSTBTreePolicy_InsertEntry_BSRagdollContactListenerModifierInterfac_2(Cls* 
     self->f8 += s.f8;
     return ok;
 }
-}   // namespace ns_BSTBTreePolicy_InsertEntry_BSRagdollContactListenerModifierInterfac_2
+}   // namespace ns_BSTBTreePolicy_InsertEntry_bhkPhysicsSystem_BSTScrapSet
 
 // @f4 0x140f9dd90
-namespace ns_BSTBTreePolicy_InsertEntryAtRoot_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTBTreePolicy_InsertEntryAtRoot_bhkPhysicsSystem {
 struct Node {
     char field_00[0x30];
     Node* next;
@@ -694,10 +2485,10 @@ struct Pool {
 };
 
 Node* BSTObjectArenaScrapAlloc_Allocate(Pool* pool, uint32_t size);
-bool BSTBTreePolicy_InsertEntry_BSRagdollContactListenerModifierInterfac_2(Pool* pool, Node** slot, void* first, void* second, void* third, bool flag);
+bool BSTBTreePolicy_InsertEntry_bhkPhysicsSystem_BSTScrapSet(Pool* pool, Node** slot, void* first, void* second, void* third, bool flag);
 
 // Creates the root node from the free list (or a fresh allocation) when absent, then forwards the arguments.
-bool BSTBTreePolicy_InsertEntryAtRoot_BSRagdollContactListenerModifierInterfac(Pool* pool, void* first, void* second, void* third, bool flag)
+bool BSTBTreePolicy_InsertEntryAtRoot_bhkPhysicsSystem(Pool* pool, void* first, void* second, void* third, bool flag)
 {
     if (!pool->root) {
         Node* node = pool->freeList;
@@ -711,20 +2502,20 @@ bool BSTBTreePolicy_InsertEntryAtRoot_BSRagdollContactListenerModifierInterfac(P
         pool->root = node;
         node->next = 0;
     }
-    return BSTBTreePolicy_InsertEntry_BSRagdollContactListenerModifierInterfac_2(pool, &pool->root, first, second, third, flag);
+    return BSTBTreePolicy_InsertEntry_bhkPhysicsSystem_BSTScrapSet(pool, &pool->root, first, second, third, flag);
 }
-}   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_bhkPhysicsSystem
 
 // @f4 0x140f9de30
-namespace ns_BSTBTreePolicy_IterateNode_BSRagdollContactListenerModifierInterfac {
-int lambda_b0481963_operator_call(void* a, void* b);
+namespace ns_BSTBTreePolicy_IterateNode_bhkPhysicsSystem {
+int BSRagdollContactListenerModifierInterfac_lambda_b0481963_operator_call(void* a, void* b);
 
 struct Node {
     void* items[6];
     Node* kids[1];
 };
 
-int BSTBTreePolicy_IterateNode_BSRagdollContactListenerModifierInterfac(Node* node, void** arg)
+int BSTBTreePolicy_IterateNode_bhkPhysicsSystem(Node* node, void** arg)
 {
     uint32_t count = *(uint32_t*)((uint8_t*)node + 0x68);
     int r = 1;
@@ -736,11 +2527,11 @@ int BSTBTreePolicy_IterateNode_BSRagdollContactListenerModifierInterfac(Node* no
         {
             if (*kid)
             {
-                r = BSTBTreePolicy_IterateNode_BSRagdollContactListenerModifierInterfac(*kid, arg);
+                r = BSTBTreePolicy_IterateNode_bhkPhysicsSystem(*kid, arg);
                 if (r != 1)
                     return r;
             }
-            r = lambda_b0481963_operator_call(*arg, *item);
+            r = BSRagdollContactListenerModifierInterfac_lambda_b0481963_operator_call(*arg, *item);
             if (r != 1)
                 return r;
             kid++;
@@ -748,15 +2539,15 @@ int BSTBTreePolicy_IterateNode_BSRagdollContactListenerModifierInterfac(Node* no
             count--;
         } while (count != 0);
         if (*kid)
-            r = BSTBTreePolicy_IterateNode_BSRagdollContactListenerModifierInterfac(*kid, arg);
+            r = BSTBTreePolicy_IterateNode_bhkPhysicsSystem(*kid, arg);
         return r;
     }
     return 1;
 }
-}   // namespace ns_BSTBTreePolicy_IterateNode_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTBTreePolicy_IterateNode_bhkPhysicsSystem
 
 // @f4 0x140f9dec0
-namespace ns_BSTScatterTableBase_KillTable_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTScatterTableBase_KillTable_NiPointer_bhkPhysicsSystem {
 // Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
 inline long AtomicDecrement(volatile long* value)
 {
@@ -790,10 +2581,10 @@ struct Table {
     char pad1[0x10];
     Entry* entries;
 
-    void BSTScatterTableBase_KillTable_BSRagdollContactListenerModifierInterfac(void (*callback)(Entry*, Entry*), bool freeMemory);
+    void BSTScatterTableBase_KillTable_NiPointer_bhkPhysicsSystem(void (*callback)(Entry*, Entry*), bool freeMemory);
 };
 
-void Table::BSTScatterTableBase_KillTable_BSRagdollContactListenerModifierInterfac(void (*callback)(Entry*, Entry*), bool freeMemory)
+void Table::BSTScatterTableBase_KillTable_NiPointer_bhkPhysicsSystem(void (*callback)(Entry*, Entry*), bool freeMemory)
 {
     Entry* e = entries;
     if (e) {
@@ -825,10 +2616,10 @@ void Table::BSTScatterTableBase_KillTable_BSRagdollContactListenerModifierInterf
     capacity = size;
     free = size;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTScatterTableBase_KillTable_NiPointer_bhkPhysicsSystem
 
 // @f4 0x140f9df90
-namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_NiPointer {
 struct NiObj {
     uint64_t unk00;
     volatile long refCount;
@@ -851,8 +2642,8 @@ struct ScatterEntry {
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSRagdollContactListenerModifierInterfac(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, NiObj* key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_NiPointer_bhkPhysicsSystem(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, NiObj* key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -882,10 +2673,10 @@ int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const 
                 cur = cur->next;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSRagdollContactListenerModifierInterfac(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiPointer_bhkPhysicsSystem(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key.ptr, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.ptr, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) ScatterEntry(*key, entry->next);
@@ -905,23 +2696,23 @@ int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const 
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_NiPointer
 
 // @f4 0x140f9e110
-namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_BSRagdollContactListenerModifierInterfac {
-void BSTBTreePolicy_InsertEntryAtRoot_BSRagdollContactListenerModifierInterfac(void* first, void* second, void* third, void* fourth, uint8_t fifth);
+namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_NoOpFunctor {
+void BSTBTreePolicy_InsertEntryAtRoot_bhkPhysicsSystem(void* first, void* second, void* third, void* fourth, uint8_t fifth);
 
-void BSTBTreePolicy_SetAtIfNotPresentImpl_BSRagdollContactListenerModifierInterfac(void* first, void* second, void* third, void* fourth)
+void BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_NoOpFunctor(void* first, void* second, void* third, void* fourth)
 {
-    BSTBTreePolicy_InsertEntryAtRoot_BSRagdollContactListenerModifierInterfac(first, second, third, fourth, 1);
+    BSTBTreePolicy_InsertEntryAtRoot_bhkPhysicsSystem(first, second, third, fourth, 1);
 }
-}   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_NoOpFunctor
 
 // @f4 0x140f9e130
-namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_NiPointer_bhkPhysicsSystem_BSTSetKeyValuePolicy_BSRagdollContactList {
 struct KeyObject;
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& crc, const KeyObject* value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t& crc, const KeyObject* value, uint32_t seed);
 
 // Reference-counted key held by pointer.
 struct KeyPointer
@@ -946,23 +2737,23 @@ struct KeyedTable
     void* unk18;
     ScatterEntry* entries;
 
-    int BSTScatterTableKernel_SetAtIfNotPresent_BSRagdollContactListenerModifierInterfac(ScatterEntry* table, uint32_t hash, const KeyPointer& key, const void* value, const void* extra);
-    void BSTScatterTableBase_Rehash_BSRagdollContactListenerModifierInterfac();
-    bool BSTScatterTableBase_SetAtIfNotPresentImpl_BSRagdollContactListenerModifierInterfac(const KeyPointer& key, const void* value, const void* extra);
+    int BSTScatterTableKernel_SetAtIfNotPresent_NiPointer(ScatterEntry* table, uint32_t hash, const KeyPointer& key, const void* value, const void* extra);
+    void BSTScatterTableBase_Rehash_NiPointer_bhkPhysicsSystem();
+    bool BSTScatterTableBase_SetAtIfNotPresentImpl_NiPointer_bhkPhysicsSystem_BSTSetKeyValuePolicy_BSRagdollContactList(const KeyPointer& key, const void* value, const void* extra);
 };
 
 // Inserts the key, growing the table until the insert finds room.
-bool KeyedTable::BSTScatterTableBase_SetAtIfNotPresentImpl_BSRagdollContactListenerModifierInterfac(const KeyPointer& key, const void* value, const void* extra)
+bool KeyedTable::BSTScatterTableBase_SetAtIfNotPresentImpl_NiPointer_bhkPhysicsSystem_BSTSetKeyValuePolicy_BSRagdollContactList(const KeyPointer& key, const void* value, const void* extra)
 {
     uint32_t crc;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(crc, key.object, 0);
+    BSCRC32_GenerateCRC_uint64(crc, key.object, 0);
     uint32_t hash = crc;
     int result;
-    while ((result = BSTScatterTableKernel_SetAtIfNotPresent_BSRagdollContactListenerModifierInterfac(entries, hash, key, value, extra)) == 0)
-        BSTScatterTableBase_Rehash_BSRagdollContactListenerModifierInterfac();
+    while ((result = BSTScatterTableKernel_SetAtIfNotPresent_NiPointer(entries, hash, key, value, extra)) == 0)
+        BSTScatterTableBase_Rehash_NiPointer_bhkPhysicsSystem();
     return result == 1;
 }
-}   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_NiPointer_bhkPhysicsSystem_BSTSetKeyValuePolicy_BSRagdollContactList
 
 // @f4 0x140f9e1d0
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_b2dc7135 {
@@ -1002,7 +2793,7 @@ public:
 	void* bhkNPCollisionObject_AccessWorld();
 };
 
-void UnsubscribeFromBodyContact_hknpBodyId_hknpBSWorld_bool(uint32_t a_value, void* a_body, bool a_flag);
+void UnsubscribeFromBodyContact_hknpBodyId_hknpBSWorld(uint32_t a_value, void* a_body, bool a_flag);
 
 class SceneObject
 {
@@ -1036,7 +2827,7 @@ uint32_t BSVisit_TraverseScenegraphNPCollision_lambda_b2dc7135(SceneObject* a_ob
 		if (collision && collision->GetBody()) {
 			uint32_t value;
 			const uint32_t* id = collision->bhkNPCollisionObject_GetBodyId(value);
-			UnsubscribeFromBodyContact_hknpBodyId_hknpBSWorld_bool(*id, collision->bhkNPCollisionObject_AccessWorld(), true);
+			UnsubscribeFromBodyContact_hknpBodyId_hknpBSWorld(*id, collision->bhkNPCollisionObject_AccessWorld(), true);
 			result = 0;
 		}
 		SceneNode* node = a_object->AsNode();
@@ -1072,7 +2863,7 @@ struct Node {
     unsigned short itemCount;
 };
 
-int lambda_500810f2_operator_call(Context* context, Node* node);
+int BSRagdollContactListenerModifierInterfac_lambda_500810f2_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
 int BSVisit_TraverseScenegraphNPCollision_lambda_500810f2(Node* node, Context* context)
@@ -1082,7 +2873,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_500810f2(Node* node, Context* c
     if (node) {
         Node* child = node->child;
         if (child && child->vtable->queryChild(child)) {
-            result = lambda_500810f2_operator_call(context, child);
+            result = BSRagdollContactListenerModifierInterfac_lambda_500810f2_operator_call(context, child);
         }
         if (result == 2) {
             result = 0;
@@ -1103,7 +2894,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_500810f2(Node* node, Context* c
 
 // @f4 0x140f9e390
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_79390127 {
-extern "C" void BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_bhkPhysicsSystem(void* set, void* a, void* b);
+extern "C" void BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_BSTScrapSet(void* set, void* a, void* b);
 
 struct NiNode;
 struct ColObj {
@@ -1155,7 +2946,7 @@ struct Functor {
     void* pSet;
     uint32_t operator()(ColObj* c) const {
         void* k = c->p20;
-        BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_bhkPhysicsSystem(pSet, &k, &k);
+        BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_BSTScrapSet(pSet, &k, &k);
         return 0;
     }
 };
@@ -1234,7 +3025,7 @@ Holder* Holder::BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_cto
 }   // namespace ns_BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_ctor
 
 // @f4 0x140f9e540
-namespace ns_BSTBTree_ctor_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTBTree_ctor_bhkPhysicsSystem {
 struct TreeBlock
 {
 	uint8_t unk00[0x30];
@@ -1256,7 +3047,7 @@ void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
 // Sets up an empty tree with one root block.
-BlockTree* BSTBTree_ctor_BSRagdollContactListenerModifierInterfac(BlockTree* tree)
+BlockTree* BSTBTree_ctor_bhkPhysicsSystem(BlockTree* tree)
 {
 	BSTObjectArenaScrapAllocBase_ctor(tree);
 	tree->depth = 6;
@@ -1269,10 +3060,10 @@ BlockTree* BSTBTree_ctor_BSRagdollContactListenerModifierInterfac(BlockTree* tre
 	tree->root = root;
 	return tree;
 }
-}   // namespace ns_BSTBTree_ctor_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTBTree_ctor_bhkPhysicsSystem
 
 // @f4 0x140f9e590
-namespace ns_BSTBTreePolicy_ctor_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTBTreePolicy_ctor_bhkPhysicsSystem {
 struct TreeBlock
 {
 	uint8_t unk00[0x30];
@@ -1294,7 +3085,7 @@ void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
 // Sets up an empty tree with one root block.
-BlockTree* BSTBTreePolicy_ctor_BSRagdollContactListenerModifierInterfac(BlockTree* tree)
+BlockTree* BSTBTreePolicy_ctor_bhkPhysicsSystem(BlockTree* tree)
 {
 	BSTObjectArenaScrapAllocBase_ctor(tree);
 	tree->depth = 6;
@@ -1307,10 +3098,10 @@ BlockTree* BSTBTreePolicy_ctor_BSRagdollContactListenerModifierInterfac(BlockTre
 	tree->root = root;
 	return tree;
 }
-}   // namespace ns_BSTBTreePolicy_ctor_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTBTreePolicy_ctor_bhkPhysicsSystem
 
 // @f4 0x140f9e5e0
-namespace ns_BSTHashMapBase_ctor_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTHashMapBase_ctor_bhkPhysicsSystem_BSTScrapSet {
 struct TreeBlock
 {
 	uint8_t unk00[0x30];
@@ -1332,7 +3123,7 @@ void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
 // Sets up an empty tree with one root block.
-BlockTree* BSTHashMapBase_ctor_BSRagdollContactListenerModifierInterfac(BlockTree* tree)
+BlockTree* BSTHashMapBase_ctor_bhkPhysicsSystem_BSTScrapSet(BlockTree* tree)
 {
 	BSTObjectArenaScrapAllocBase_ctor(tree);
 	tree->depth = 6;
@@ -1345,7 +3136,7 @@ BlockTree* BSTHashMapBase_ctor_BSRagdollContactListenerModifierInterfac(BlockTre
 	tree->root = root;
 	return tree;
 }
-}   // namespace ns_BSTHashMapBase_ctor_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTHashMapBase_ctor_bhkPhysicsSystem_BSTScrapSet
 
 // @f4 0x140f9e6d0
 namespace ns_BSTScrapSet_bhkPhysicsSystem_ctor {
@@ -1473,11 +3264,11 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate(void* arr);
 void BSTArrayBase_dtor(void* member);
 }
 
-struct _140f9ea50_Elem {
+struct Elem {
     uint8_t bytes[88];
 };
 
-struct _SmallArr_140f9ea50 {
+struct SmallArr {
     uint32_t cap : 31;
     uint32_t local : 1;
     uint32_t pad04;
@@ -1493,10 +3284,10 @@ struct _SmallArr_140f9ea50 {
 
 // Destroys inline or heap elements in a small-buffer array, frees backing storage, and tears down the trailing member.
 // src: reasoned name
-void _SmallArr_140f9ea50::Clear() {
+void SmallArr::Clear() {
     if (Data()) {
         uint32_t n = size;
-        _140f9ea50_Elem* p = (_140f9ea50_Elem*)Data();
+        Elem* p = (Elem*)Data();
         for (uint32_t i = 0; i < n; ++i) {
             ContactListenerData_dtor(&p[i]);
         }
@@ -1508,7 +3299,7 @@ void _SmallArr_140f9ea50::Clear() {
 }   // namespace ns_BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_dtor
 
 // @f4 0x140f9eb10
-namespace ns_BSTBTreePolicy_dtor_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTBTreePolicy_dtor_bhkPhysicsSystem {
 struct Node {
     uint8_t unk00[0x30];
     union {
@@ -1519,7 +3310,7 @@ struct Node {
 };
 
 struct Tree;
-extern "C" void BSTBTreePolicy_ClearNode_BSRagdollContactListenerModifierInterfac(Tree* self, void** child, void* scratch, bool flag);
+extern "C" void BSTBTreePolicy_ClearNode_bhkPhysicsSystem(Tree* self, void** child, void* scratch, bool flag);
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(Tree* self, void* node);
 extern "C" void BSTObjectArenaScrapAllocBase_dtor(Tree* self);
 
@@ -1530,10 +3321,10 @@ struct Tree {
     Node* root;
     Node* freeList;
 
-    void BSTBTreePolicy_dtor_BSRagdollContactListenerModifierInterfac();
+    void BSTBTreePolicy_dtor_bhkPhysicsSystem();
 };
 
-void Tree::BSTBTreePolicy_dtor_BSRagdollContactListenerModifierInterfac() {
+void Tree::BSTBTreePolicy_dtor_bhkPhysicsSystem() {
     Node* r = root;
     if (r != nullptr) {
         uint32_t n = r->count;
@@ -1541,10 +3332,10 @@ void Tree::BSTBTreePolicy_dtor_BSRagdollContactListenerModifierInterfac() {
             void** p = r->children;
             uint32_t scratch;
             do {
-                BSTBTreePolicy_ClearNode_BSRagdollContactListenerModifierInterfac(this, p, &scratch, true);
+                BSTBTreePolicy_ClearNode_bhkPhysicsSystem(this, p, &scratch, true);
                 ++p;
             } while (--n != 0);
-            BSTBTreePolicy_ClearNode_BSRagdollContactListenerModifierInterfac(this, p, &scratch, true);
+            BSTBTreePolicy_ClearNode_bhkPhysicsSystem(this, p, &scratch, true);
         }
         BSTObjectArenaScrapAlloc_Deallocate(this, r);
         cap -= 6;
@@ -1559,10 +3350,10 @@ void Tree::BSTBTreePolicy_dtor_BSRagdollContactListenerModifierInterfac() {
     size = 0;
     BSTObjectArenaScrapAllocBase_dtor(this);
 }
-}   // namespace ns_BSTBTreePolicy_dtor_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTBTreePolicy_dtor_bhkPhysicsSystem
 
 // @f4 0x140f9ebf0
-namespace ns_BSTScatterTableBase_dtor_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTScatterTableBase_dtor_NiPointer_bhkPhysicsSystem {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
@@ -1583,7 +3374,7 @@ struct Entry
     void* object;                   // 0x08
 };
 
-void BSTScatterTableKernel_NoOpFunctor_NiPointer_bhkPhysicsSystem_NiPointer_bhkPhysicsSystem(Entry* self, Entry* entry);
+void BSTScatterTableKernel_NoOpFunctor_NiPointer_bhkPhysicsSystem(Entry* self, Entry* entry);
 
 struct Table
 {
@@ -1594,10 +3385,10 @@ struct Table
     char pad10[0x10];
     Entry* entries;       // 0x20
 
-    void BSTScatterTableBase_dtor_BSRagdollContactListenerModifierInterfac();
+    void BSTScatterTableBase_dtor_NiPointer_bhkPhysicsSystem();
 };
 
-void Table::BSTScatterTableBase_dtor_BSRagdollContactListenerModifierInterfac()
+void Table::BSTScatterTableBase_dtor_NiPointer_bhkPhysicsSystem()
 {
     Entry* e = entries;
     if (e)
@@ -1610,7 +3401,7 @@ void Table::BSTScatterTableBase_dtor_BSRagdollContactListenerModifierInterfac()
                 --n;
                 if (e->object)
                 {
-                    BSTScatterTableKernel_NoOpFunctor_NiPointer_bhkPhysicsSystem_NiPointer_bhkPhysicsSystem(e, e);
+                    BSTScatterTableKernel_NoOpFunctor_NiPointer_bhkPhysicsSystem(e, e);
                     RefCounted* ref = e->ref;
                     e->object = 0;
                     if (ref && AtomicDecrement(&ref->refCount) == 0)
@@ -1635,10 +3426,10 @@ void Table::BSTScatterTableBase_dtor_BSRagdollContactListenerModifierInterfac()
         pad0c = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTScatterTableBase_dtor_NiPointer_bhkPhysicsSystem
 
 // @f4 0x140f9edc0
-namespace ns_hkBitFieldBase_dtor_BSRagdollContactListenerModifierInterfac {
+namespace ns_hkBitFieldBase_dtor_hkBitFieldStorage {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class Allocator {
 public:
@@ -1672,7 +3463,7 @@ void hkBitFieldBase_dtor(ValueBuffer* buffer)
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
 }
-}   // namespace ns_hkBitFieldBase_dtor_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_hkBitFieldBase_dtor_hkBitFieldStorage
 
 // @f4 0x140f9ee20
 namespace ns_hkBitFieldStorage_hkArray_unsigned_int_hkContainerHeapAllocator_dtor {
@@ -1793,9 +3584,9 @@ inline void Reset(Ref_hknpWorldCinfo_dtor*& ptr) { if(ptr)ptr->Drop();ptr=0; }
 
 struct Heap;struct HeapVtable{void* s0;void* s1;void* s2;void* s3;void(*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void Free(void* p,int bytes){vtable->Free(this,p,bytes);}};extern Heap hkContainerHeapAllocator_s_alloc;
 struct Array {void* data;int count,capacity;void Clear(){count=0;if(capacity>=0)hkContainerHeapAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*4);data=0;capacity=0x80000000u;}};
-struct Part_BSTScatterTableBase_dtor_BSRagdollContactListenerModifierInterfac {char bytes[0x28];void BSTScatterTableBase_dtor_BSRagdollContactListenerModifierInterfac();};
-struct Object_ContactListenerData_dtor {void* first;Part_BSTScatterTableBase_dtor_BSRagdollContactListenerModifierInterfac part;Ref_hknpWorldCinfo_dtor* p30;Ref_hknpWorldCinfo_dtor* p38;Array array;void ContactListenerData_dtor();};
-void Object_ContactListenerData_dtor::ContactListenerData_dtor(){array.Clear();Reset(p38);Reset(p30);part.BSTScatterTableBase_dtor_BSRagdollContactListenerModifierInterfac();}
+struct Part_BSTScatterTableBase_dtor_NiPointer_bhkPhysicsSystem {char bytes[0x28];void BSTScatterTableBase_dtor_NiPointer_bhkPhysicsSystem();};
+struct Object_ContactListenerData_dtor {void* first;Part_BSTScatterTableBase_dtor_NiPointer_bhkPhysicsSystem part;Ref_hknpWorldCinfo_dtor* p30;Ref_hknpWorldCinfo_dtor* p38;Array array;void ContactListenerData_dtor();};
+void Object_ContactListenerData_dtor::ContactListenerData_dtor(){array.Clear();Reset(p38);Reset(p30);part.BSTScatterTableBase_dtor_NiPointer_bhkPhysicsSystem();}
 }   // namespace ns_ContactListenerData_dtor
 
 // @f4 0x140f9f050
@@ -1821,7 +3612,7 @@ void hkBitField_dtor(PhysicsArrayStorage* array) {
 }   // namespace ns_hkBitField_dtor
 
 // @f4 0x140f9f0c0
-namespace ns_NiPointer_bhkPhysicsSystem_operator_assign_NiPointer_bhkPhysicsSystem {
+namespace ns_NiPointer_bhkPhysicsSystem_operator_assign_BSRagdollContactListenerModifierInterfac {
 class OwnedRef {
 public:
     virtual ~OwnedRef();
@@ -1830,7 +3621,7 @@ public:
 };
 
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_bhkPhysicsSystem_operator_assign_NiPointer_bhkPhysicsSystem(OwnedRef** destination, OwnedRef* const* source) {
+OwnedRef** NiPointer_bhkPhysicsSystem_operator_assign_BSRagdollContactListenerModifierInterfac(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
     auto previous = *destination;
     if (previous != next) {
@@ -1844,7 +3635,7 @@ OwnedRef** NiPointer_bhkPhysicsSystem_operator_assign_NiPointer_bhkPhysicsSystem
     }
     return destination;
 }
-}   // namespace ns_NiPointer_bhkPhysicsSystem_operator_assign_NiPointer_bhkPhysicsSystem
+}   // namespace ns_NiPointer_bhkPhysicsSystem_operator_assign_BSRagdollContactListenerModifierInterfac
 
 // @f4 0x140f9f110
 namespace ns_hkRefPtr_BSRagdollContactListenerModifier_operator_assign {
@@ -1941,7 +3732,7 @@ bool BSTSetBase_SetForEachConstShimFunctor_lambda_0290a2ce_operator_call(uint64_
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_0290a2ce_operator_call
 
 // @f4 0x140f9f400
-namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_1760 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1957,17 +3748,17 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSRagdollContactListenerModifierInterfac(void** self, uint32_t flags) {
+void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_1760(void** self, uint32_t flags) {
     *self = BSTArrayBase_IAllocatorFunctor_vftable;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_1760
 
 // @f4 0x140f9f450
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_bhkPhysicsSystem {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -1986,7 +3777,7 @@ struct Object
 };
 
 
-Object* BSTScatterTableEntry_scalar_deleting_dtor_BSRagdollContactListenerModifierInterfac(Object* apThis, unsigned int auiFlags)
+Object* BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_bhkPhysicsSystem(Object* apThis, unsigned int auiFlags)
 {
 	apThis->u8 = 0;
 	if (NiRefObject* p0 = apThis->p0)
@@ -2002,11 +3793,11 @@ Object* BSTScatterTableEntry_scalar_deleting_dtor_BSRagdollContactListenerModifi
 	}
 	return apThis;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_bhkPhysicsSystem
 
 // @f4 0x140f9f4c0
 namespace ns_BSRagdollContactListenerModifierInterface_scalar_deleting_dtor {
-extern void* BSTSingletonSDMBase_pinstanceS_68;
+extern void* BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface;
 extern const void* const BSRagdollContactListenerModifierInterface_vftable[];
 void BSIRagdollContactListenerModifierSingleton_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -2017,7 +3808,7 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 // src: RTTI BSRagdollContactListenerModifierInterface; REASONED; destroys the object and conditionally releases its storage.
 void* DeleteBSRagdollContactListenerModifierInterface(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSRagdollContactListenerModifierInterface_vftable;
-    BSTSingletonSDMBase_pinstanceS_68 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface = nullptr;
     BSIRagdollContactListenerModifierSingleton_dtor(object);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -2053,13 +3844,13 @@ void* ContactListenerData_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_ContactListenerData_scalar_deleting_dtor
 
 // @f4 0x140f9f590
-namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_bhkPhysicsSystem {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScrapSet_Entry_scalar_deleting_dtor_BSRagdollContactListenerModifierInterfac(void* apArg1, unsigned char apArg2)
+void* BSTScrapSet_Entry_scalar_deleting_dtor_bhkPhysicsSystem(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
@@ -2071,7 +3862,7 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_BSRagdollContactListenerModifierInt
     }
     return apArg1;
 }
-}   // namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_bhkPhysicsSystem
 
 // @f4 0x140f9f5f0
 namespace ns_BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_Add {
@@ -2090,7 +3881,7 @@ public:
     };
 };
 
-extern const char BSTScatterTableKernel_deadbeef_254[];
+extern const char BSTScatterTableKernel_deadbeef_NiPointer_bhkPhysicsSystem[];
 
 // Havok hkArray (hkArrayBase layout: m_data, m_size, m_capacityAndFlags)
 template <class T>
@@ -2104,10 +3895,10 @@ public:
     int m_capacityAndFlags;
 };
 
-struct ContactListenerData_140f9f5f0
+struct LocalContactListenerData
 {
-    ContactListenerData_140f9f5f0() throw()
-        : pName(BSTScatterTableKernel_deadbeef_254), f0c(0), f10(0), f14(0),
+    LocalContactListenerData() throw()
+        : pName(BSTScatterTableKernel_deadbeef_NiPointer_bhkPhysicsSystem), f0c(0), f10(0), f14(0),
           d28(0), d30(0), d38(0), d50(0) {}
 
     char pad00[0xc];
@@ -2134,19 +3925,19 @@ struct ContactListenerArray : public BSTSmallArrayHeapAllocator<0x6e0>
 uint32_t ContactListenerArray::BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_Add()
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x6e0> > functor(this);
-    uint32_t index = base.AddUninitialized(functor, GetCapacity(), sizeof(ContactListenerData_140f9f5f0));
+    uint32_t index = base.AddUninitialized(functor, GetCapacity(), sizeof(LocalContactListenerData));
     if (index != 0xffffffff)
     {
-        ContactListenerData_140f9f5f0* element = &((ContactListenerData_140f9f5f0*)GetData())[index];
+        LocalContactListenerData* element = &((LocalContactListenerData*)GetData())[index];
         if (element)
-            new (element) ContactListenerData_140f9f5f0();
+            new (element) LocalContactListenerData();
     }
     return index;
 }
 }   // namespace ns_BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_Add
 
 // @f4 0x140f9f6b0
-namespace ns_BSTArray_AddUninitialized_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTArray_AddUninitialized_ContactListenerData {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
 template <uint32_t N>
@@ -2160,20 +3951,20 @@ public:
 // src: modding community (BSTSmallArray layout)
 class Array : public BSTSmallArrayHeapAllocator<0x6e0>, public BSTArrayBase {
 public:
-    uint32_t BSTArray_AddUninitialized_BSRagdollContactListenerModifierInterfac();
+    uint32_t BSTArray_AddUninitialized_ContactListenerData();
 };
 
 // Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized_BSRagdollContactListenerModifierInterfac()
+uint32_t Array::BSTArray_AddUninitialized_ContactListenerData()
 {
     uint32_t oldCapacity = capacity & 0x7fffffff;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x6e0> > functor(this);
     return AddUninitialized(functor, oldCapacity, 88);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTArray_AddUninitialized_ContactListenerData
 
 // @f4 0x140f9f6f0
-namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_bhkPhysicsSystem {
 extern "C" __declspec(dllimport) int __stdcall memcpy_s(void* destination, uint64_t destinationSize, const void* source, uint64_t byteCount);
 
 struct Output
@@ -2188,12 +3979,12 @@ struct SourceTable
     uint64_t unknown030[2];
 };
 
-void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSRagdollContactListenerModifierInterfac(Output* output, SourceTable* table, uint32_t index)
+void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_bhkPhysicsSystem(Output* output, SourceTable* table, uint32_t index)
 {
     memcpy_s(output, 8, &table->unknown000[index], 8);
     output->unknown008 = table->unknown030[index + 1];
 }
-}   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_bhkPhysicsSystem
 
 // @f4 0x140f9f740
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1760_Allocate {
@@ -2207,7 +3998,7 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1760_Allocate(Obj* self
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1760_Allocate
 
 // @f4 0x140f9f750
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkPhysicsSystem {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -2217,7 +4008,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BSRagdollContactListenerModifierInterfac(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_bhkPhysicsSystem(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2225,7 +4016,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSRagdollContactListenerModifierInte
     const size_t elementSize = 16;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkPhysicsSystem
 
 // @f4 0x140f9f7f0
 namespace ns_BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_Clear {
@@ -2234,12 +4025,12 @@ void ContactListenerData_dtor(void* elem);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* arr);
 }
 
-struct _Elem_140f9f7f0 {
+struct Elem {
     uint8_t raw[0x58];
-    ~_Elem_140f9f7f0() { ContactListenerData_dtor(this); }
+    ~Elem() { ContactListenerData_dtor(this); }
 };
 
-struct _SmallArr_140f9f7f0 {
+struct SmallArr {
     uint32_t cap : 31;
     uint32_t local : 1;
     uint32_t pad04;
@@ -2249,13 +4040,13 @@ struct _SmallArr_140f9f7f0 {
     };
     uint32_t size;
 
-    _Elem_140f9f7f0* Data() {
-        return local ? (_Elem_140f9f7f0*)inlineBuf : (_Elem_140f9f7f0*)heapPtr;
+    Elem* Data() {
+        return local ? (Elem*)inlineBuf : (Elem*)heapPtr;
     }
 
-    static __forceinline void DestroyItems(_Elem_140f9f7f0* p, uint32_t count) {
+    static __forceinline void DestroyItems(Elem* p, uint32_t count) {
         for (size_t i = count; i > 0; --i) {
-            p->~_Elem_140f9f7f0();
+            p->~Elem();
             ++p;
         }
     }
@@ -2265,10 +4056,10 @@ struct _SmallArr_140f9f7f0 {
 
 // Destroys elements in inline-or-heap small array storage and optionally frees buffer.
 // src: reasoned name
-void _SmallArr_140f9f7f0::ClearElements(bool freeMem) {
+void SmallArr::ClearElements(bool freeMem) {
     if (Data()) {
         uint32_t n = size;
-        _Elem_140f9f7f0* p = Data();
+        Elem* p = Data();
         if (n) {
             DestroyItems(p, n);
         }
@@ -2281,7 +4072,7 @@ void _SmallArr_140f9f7f0::ClearElements(bool freeMem) {
 }   // namespace ns_BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_Clear
 
 // @f4 0x140f9f880
-namespace ns_BSTBTreePolicy_ClearImpl_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTBTreePolicy_ClearImpl_bhkPhysicsSystem {
 struct TreePage
 {
     uint64_t keys[6];
@@ -2291,7 +4082,7 @@ struct TreePage
 struct PageReleasePolicy {};
 struct PageTree;
 
-void BSTBTreePolicy_ClearNode_BSRagdollContactListenerModifierInterfac(PageTree* tree, TreePage** root, const PageReleasePolicy* policy,
+void BSTBTreePolicy_ClearNode_bhkPhysicsSystem(PageTree* tree, TreePage** root, const PageReleasePolicy* policy,
                    bool releaseStorage);
 void BSTObjectArenaScrapAlloc_Deallocate(PageTree* tree, TreePage* page);
 
@@ -2303,13 +4094,13 @@ struct PageTree
     TreePage* root;
     TreePage* freePages;
 
-    void BSTBTreePolicy_ClearImpl_BSRagdollContactListenerModifierInterfac(bool releaseStorage);
+    void BSTBTreePolicy_ClearImpl_bhkPhysicsSystem(bool releaseStorage);
 };
 
-void PageTree::BSTBTreePolicy_ClearImpl_BSRagdollContactListenerModifierInterfac(bool releaseStorage)
+void PageTree::BSTBTreePolicy_ClearImpl_bhkPhysicsSystem(bool releaseStorage)
 {
     PageReleasePolicy policy;
-    BSTBTreePolicy_ClearNode_BSRagdollContactListenerModifierInterfac(this, &root, &policy, releaseStorage);
+    BSTBTreePolicy_ClearNode_bhkPhysicsSystem(this, &root, &policy, releaseStorage);
     if (releaseStorage)
     {
         TreePage* page = freePages;
@@ -2325,7 +4116,7 @@ void PageTree::BSTBTreePolicy_ClearImpl_BSRagdollContactListenerModifierInterfac
     }
     size = 0;
 }
-}   // namespace ns_BSTBTreePolicy_ClearImpl_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTBTreePolicy_ClearImpl_bhkPhysicsSystem
 
 // @f4 0x140f9f970
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1760_Deallocate {
@@ -2349,7 +4140,7 @@ void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllo
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1760_Deallocate
 
 // @f4 0x140f9f980
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_bhkPhysicsSystem {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2358,20 +4149,20 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSRagdollContactListenerModifierInterfac(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_bhkPhysicsSystem(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_bhkPhysicsSystem
 
 // @f4 0x140f9f9d0
-namespace ns_BSTBTreePolicy_DeleteNode_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTBTreePolicy_DeleteNode_bhkPhysicsSystem {
 void BSTObjectArenaScrapAlloc_Deallocate(void);
 
-void BSTBTreePolicy_DeleteNode_BSRagdollContactListenerModifierInterfac(void* apArg1, void* apArg2, uint8_t apArg3)
+void BSTBTreePolicy_DeleteNode_bhkPhysicsSystem(void* apArg1, void* apArg2, uint8_t apArg3)
 {
     void* obj = apArg1;
     if (apArg3 != 0)
@@ -2387,10 +4178,10 @@ void BSTBTreePolicy_DeleteNode_BSRagdollContactListenerModifierInterfac(void* ap
         *((void**)((uintptr_t)obj + 0x18)) = apArg2;
     }
 }
-}   // namespace ns_BSTBTreePolicy_DeleteNode_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTBTreePolicy_DeleteNode_bhkPhysicsSystem
 
 // @f4 0x140f9fa40
-namespace ns_BSTArray_DestructItems_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTArray_DestructItems_ContactListenerData {
 namespace {
     struct ContactListenerData;
 }
@@ -2428,10 +4219,10 @@ void BSTArray<ContactListenerData, BSTSmallArrayHeapAllocator<1760> >::DestructI
     for (unsigned int i = 0; i < aiCount; ++i)
         elements[i].~ContactListenerData();
 }
-}   // namespace ns_BSTArray_DestructItems_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTArray_DestructItems_ContactListenerData
 
 // @f4 0x140f9fb10
-namespace ns_BSTScatterTableBase_GetAtImpl_NiPointer_bhkPhysicsSystem_NiPointer_bhkPhysicsSystem {
+namespace ns_BSTScatterTableBase_GetAtImpl_bhkPhysicsSystem_BSTSetKeyValuePolicy {
 struct Resource;
 
 struct ResourcePointer {
@@ -2453,20 +4244,20 @@ struct ResourceSet {
     ResourceEntry* entries;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const Resource* key, uint32_t seed);
-bool BSTScatterTableKernel_GetAt_BSRagdollContactListenerModifierInterfac(const ResourceSet*, ResourceEntry*, uint32_t hash,
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const Resource* key, uint32_t seed);
+bool BSTScatterTableKernel_GetAt_bhkPhysicsSystem_BSTSetKeyValuePolicy(const ResourceSet*, ResourceEntry*, uint32_t hash,
     const ResourcePointer& key, ResourcePointer& result);
 
-bool BSTScatterTableBase_GetAtImpl_NiPointer_bhkPhysicsSystem_NiPointer_bhkPhysicsSystem(const ResourceSet* set, const ResourcePointer& key, ResourcePointer& result)
+bool BSTScatterTableBase_GetAtImpl_bhkPhysicsSystem_BSTSetKeyValuePolicy(const ResourceSet* set, const ResourcePointer& key, ResourcePointer& result)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key.object, 0);
-    return BSTScatterTableKernel_GetAt_BSRagdollContactListenerModifierInterfac(set, set->entries, hash, key, result);
+    BSCRC32_GenerateCRC_uint64(&hash, key.object, 0);
+    return BSTScatterTableKernel_GetAt_bhkPhysicsSystem_BSTSetKeyValuePolicy(set, set->entries, hash, key, result);
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_NiPointer_bhkPhysicsSystem_NiPointer_bhkPhysicsSystem
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_bhkPhysicsSystem_BSTSetKeyValuePolicy
 
 // @f4 0x140f9fc50
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTScatterTableKernel_GetNewEntry_NiPointer_bhkPhysicsSystem {
 struct HashEntry
 {
     uint64_t value;     // 00
@@ -2482,7 +4273,7 @@ struct HashTable
 };
 
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry* BSTScatterTableKernel_GetNewEntry_BSRagdollContactListenerModifierInterfac(HashTable* table, HashEntry* entries)
+HashEntry* BSTScatterTableKernel_GetNewEntry_NiPointer_bhkPhysicsSystem(HashTable* table, HashEntry* entries)
 {
     HashEntry* result = 0;
     if (table->freeCount != 0) {
@@ -2498,11 +4289,11 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BSRagdollContactListenerModifierInt
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiPointer_bhkPhysicsSystem
 
 // @f4 0x140f9fca0
-namespace ns_BSTScatterTableKernel_GetOccupied_BSRagdollContactListenerModifierInterfac {
-// BSTScatterTableKernel_GetOccupied_BSRagdollContactListenerModifierInterfac: the first entry in [a_begin, a_end) whose pointer at +0x08 is set (a_end when none is).
+namespace ns_BSTScatterTableKernel_GetOccupied_bhkPhysicsSystem {
+// BSTScatterTableKernel_GetOccupied_bhkPhysicsSystem: the first entry in [a_begin, a_end) whose pointer at +0x08 is set (a_end when none is).
 // src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
 struct Entry {
     uint64_t unk00;  // 00
@@ -2515,53 +4306,53 @@ static bool IsEmpty(const Entry* a_it, const Entry* a_end)
     return a_it < a_end && a_it->value == 0;
 }
 
-Entry* BSTScatterTableKernel_GetOccupied_BSRagdollContactListenerModifierInterfac(Entry* a_begin, Entry* a_end)
+Entry* BSTScatterTableKernel_GetOccupied_bhkPhysicsSystem(Entry* a_begin, Entry* a_end)
 {
     while (IsEmpty(a_begin, a_end)) {
         ++a_begin;
     }
     return a_begin;
 }
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTScatterTableKernel_GetOccupied_bhkPhysicsSystem
 
 // @f4 0x140f9fcc0
 namespace ns_BSTScatterTableDefaultHashPolicy_NiPointer_bhkPhysicsSystem_Hash {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 uint32_t BSTScatterTableDefaultHashPolicy_NiPointer_bhkPhysicsSystem_Hash(void* unused, const uint64_t* value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
     return hash;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_NiPointer_bhkPhysicsSystem_Hash
 
 // @f4 0x140f9fd50
-namespace ns_BSTSingletonSDM_KillSDM_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTSingletonSDM_KillSDM_BSRagdollContactListenerModifierInterface {
 class SharedObjectForShutdown {
 public:
     virtual void Destroy(bool releaseStorage);
 };
-extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_68;
+extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
-void BSTSingletonSDM_KillSDM_BSRagdollContactListenerModifierInterfac() {
-    if (BSTSingletonSDMBase_pinstanceS_68) {
-        BSTSingletonSDMBase_pinstanceS_68->Destroy(false);
-        BSTSingletonSDMBase_pinstanceS_68 = nullptr;
+void BSTSingletonSDM_KillSDM_BSRagdollContactListenerModifierInterface() {
+    if (BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface) {
+        BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface->Destroy(false);
+        BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSRagdollContactListenerModifierInterface
 
 // @f4 0x140f9fd80
-namespace ns_BSTSingletonSDMBase_KillSDM_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTSingletonSDMBase_KillSDM_BSRagdollContactListenerModifierInterface {
 // BSRagdollContactListenerModifierInterface: the singleton object (destroyed through its virtual destructor).
 class BSRagdollContactListenerModifierInterface {
 public:
     virtual ~BSRagdollContactListenerModifierInterface();
 };
 
-extern BSRagdollContactListenerModifierInterface* BSTSingletonSDMBase_pinstanceS_68_global;  // the singleton, constructed in a static buffer
+extern BSRagdollContactListenerModifierInterface* BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSRagdollContactListenerModifierInterface,BSTSingletonSDMOpStaticBuffer<BSRagdollContactListenerModifierInterface>>>
 struct BSRagdollContactListenerModifierInterfaceSDMBase {
@@ -2572,12 +4363,12 @@ struct BSRagdollContactListenerModifierInterfaceSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSRagdollContactListenerModifierInterfaceSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_68_global) {
-        BSTSingletonSDMBase_pinstanceS_68_global->~BSRagdollContactListenerModifierInterface();
-        BSTSingletonSDMBase_pinstanceS_68_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface_global) {
+        BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface_global->~BSRagdollContactListenerModifierInterface();
+        BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSRagdollContactListenerModifierInterface
 
 // @f4 0x140f9fdb0
 namespace ns_BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_MoveItems {
@@ -2612,9 +4403,9 @@ void Anonymous_namespace_ContactListenerDataArraySmall1760::MoveItems(uint32_t d
 }   // namespace ns_BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_MoveItems
 
 // @f4 0x140f9fdf0
-namespace ns_BSTBTreePolicy_MoveToNode_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTBTreePolicy_MoveToNode_bhkPhysicsSystem {
 // Copies a run of elements to the destination, then the matching run seven elements further on.
-void BSTBTreePolicy_MoveToNode_BSRagdollContactListenerModifierInterfac(uint64_t* destination, uint32_t destinationIndex, const uint64_t* source, uint32_t sourceIndex, uint32_t count)
+void BSTBTreePolicy_MoveToNode_bhkPhysicsSystem(uint64_t* destination, uint32_t destinationIndex, const uint64_t* source, uint32_t sourceIndex, uint32_t count)
 {
     if (count != 0) {
         size_t bytes = count * sizeof(uint64_t);
@@ -2624,13 +4415,13 @@ void BSTBTreePolicy_MoveToNode_BSRagdollContactListenerModifierInterfac(uint64_t
         memcpy_s(&destination[to + 7], bytes, &source[from + 7], bytes);
     }
 }
-}   // namespace ns_BSTBTreePolicy_MoveToNode_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTBTreePolicy_MoveToNode_bhkPhysicsSystem
 
 // @f4 0x140f9fe70
-namespace ns_BSTBTreePolicy_NewNode_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTBTreePolicy_NewNode_bhkPhysicsSystem {
 extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
-void* BSTBTreePolicy_NewNode_BSRagdollContactListenerModifierInterfac(void* pool)
+void* BSTBTreePolicy_NewNode_bhkPhysicsSystem(void* pool)
 {
     uint8_t* node = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
     if (node != nullptr) {
@@ -2644,15 +4435,15 @@ void* BSTBTreePolicy_NewNode_BSRagdollContactListenerModifierInterfac(void* pool
     *reinterpret_cast<uint32_t*>(node + 0x68) = 0;
     return node;
 }
-}   // namespace ns_BSTBTreePolicy_NewNode_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTBTreePolicy_NewNode_bhkPhysicsSystem
 
 // @f4 0x140f9fec0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_NiPointer_bhkPhysicsSystem_NiPointer_bhkPhysicsSystem {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_NiPointer_bhkPhysicsSystem {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_NiPointer_bhkPhysicsSystem_NiPointer_bhkPhysicsSystem()
+void BSTScatterTableKernel_NoOpFunctor_NiPointer_bhkPhysicsSystem()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiPointer_bhkPhysicsSystem_NiPointer_bhkPhysicsSystem
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiPointer_bhkPhysicsSystem
 
 // @f4 0x140f9fed0
 namespace ns_BSTSmallArrayHeapAllocator_1760_QAllocSize {
@@ -2680,41 +4471,41 @@ void* BSTSmallArrayHeapAllocator_1760_QBuffer(TaggedPointer* object)
 }   // namespace ns_BSTSmallArrayHeapAllocator_1760_QBuffer
 
 // @f4 0x140f9ff00
-namespace ns_BSTScatterTableEntry_QKey_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTScatterTableEntry_QKey_bhkPhysicsSystem {
 // Hands the object back unchanged; used where a predicate wants the pointer.
-void* BSTScatterTableEntry_QKey_BSRagdollContactListenerModifierInterfac(void* apObject)
+void* BSTScatterTableEntry_QKey_bhkPhysicsSystem(void* apObject)
 {
     return apObject;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTScatterTableEntry_QKey_bhkPhysicsSystem
 
 // @f4 0x140f9ff10
-namespace ns_BSTSetKeyValuePolicy_QKey_BSRagdollContactListenerModifierInterfac {
-void* BSTSetKeyValuePolicy_QKey_BSRagdollContactListenerModifierInterfac(void* value)
+namespace ns_BSTSetKeyValuePolicy_QKey_bhkPhysicsSystem {
+void* BSTSetKeyValuePolicy_QKey_bhkPhysicsSystem(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTSetKeyValuePolicy_QKey_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTSetKeyValuePolicy_QKey_bhkPhysicsSystem
 
 // @f4 0x140f9ff20
-namespace ns_BSTScrapSet_Entry_QKey_BSRagdollContactListenerModifierInterfac {
-void* BSTScrapSet_Entry_QKey_BSRagdollContactListenerModifierInterfac(void* value)
+namespace ns_BSTScrapSet_Entry_QKey_bhkPhysicsSystem {
+void* BSTScrapSet_Entry_QKey_bhkPhysicsSystem(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScrapSet_Entry_QKey_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTScrapSet_Entry_QKey_bhkPhysicsSystem
 
 // @f4 0x140f9ff30
-namespace ns_BSTBTreePolicy_Node_QLeftEntryNode_BSRagdollContactListenerModifierInterfac {
-// BSTBTreePolicy_Node_QLeftEntryNode_BSRagdollContactListenerModifierInterfac: indexed qword field getter, table at 0x30.
+namespace ns_BSTBTreePolicy_Node_QLeftEntryNode_bhkPhysicsSystem {
+// BSTBTreePolicy_Node_QLeftEntryNode_bhkPhysicsSystem: indexed qword field getter, table at 0x30.
 // src: reasoned â€” unsigned index keeps the zero-extend + scaled load (L37).
-long long BSTBTreePolicy_Node_QLeftEntryNode_BSRagdollContactListenerModifierInterfac(void* self, unsigned int index) {
+long long BSTBTreePolicy_Node_QLeftEntryNode_bhkPhysicsSystem(void* self, unsigned int index) {
     return *(long long*)((char*)self + 0x30 + (size_t)index * 8);
 }
-}   // namespace ns_BSTBTreePolicy_Node_QLeftEntryNode_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTBTreePolicy_Node_QLeftEntryNode_bhkPhysicsSystem
 
 // @f4 0x140f9ff40
-namespace ns_BSTBTreePolicy_Node_QRightEntryNode_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTBTreePolicy_Node_QRightEntryNode_bhkPhysicsSystem {
 struct Self {
     void* f00; void* f08; void* f10; void* f18; void* f20;
     void* f28;
@@ -2722,51 +4513,51 @@ struct Self {
 };
 
 // src: reasoned — returns the element after the one indexed
-void* BSTBTreePolicy_Node_QRightEntryNode_BSRagdollContactListenerModifierInterfac(Self* self, unsigned int index)
+void* BSTBTreePolicy_Node_QRightEntryNode_bhkPhysicsSystem(Self* self, unsigned int index)
 {
     return (&self->value)[index + 1];
 }
-}   // namespace ns_BSTBTreePolicy_Node_QRightEntryNode_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTBTreePolicy_Node_QRightEntryNode_bhkPhysicsSystem
 
 // @f4 0x140f9ff50
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSRagdollContactListenerModifierInterfac {
-extern char BSTScatterTableKernel_deadbeef_254;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_bhkPhysicsSystem {
+extern char BSTScatterTableKernel_deadbeef_NiPointer_bhkPhysicsSystem;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_BSRagdollContactListenerModifierInterfac() const;
+    const void* BSTScatterTableKernel_QTerminatorAddr_bhkPhysicsSystem() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BSRagdollContactListenerModifierInterfac() const
+const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_bhkPhysicsSystem() const
 {
-    return &BSTScatterTableKernel_deadbeef_254;
+    return &BSTScatterTableKernel_deadbeef_NiPointer_bhkPhysicsSystem;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_bhkPhysicsSystem
 
 // @f4 0x140f9ff60
-namespace ns_BSTScatterTableEntry_QValue_BSRagdollContactListenerModifierInterfac {
-void* BSTScatterTableEntry_QValue_BSRagdollContactListenerModifierInterfac(void* value)
+namespace ns_BSTScatterTableEntry_QValue_bhkPhysicsSystem {
+void* BSTScatterTableEntry_QValue_bhkPhysicsSystem(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTScatterTableEntry_QValue_bhkPhysicsSystem
 
 // @f4 0x140f9ff70
-namespace ns_BSTSetKeyValuePolicy_QValue_BSRagdollContactListenerModifierInterfac {
-void* BSTSetKeyValuePolicy_QValue_BSRagdollContactListenerModifierInterfac(void* value)
+namespace ns_BSTSetKeyValuePolicy_QValue_bhkPhysicsSystem {
+void* BSTSetKeyValuePolicy_QValue_bhkPhysicsSystem(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTSetKeyValuePolicy_QValue_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTSetKeyValuePolicy_QValue_bhkPhysicsSystem
 
 // @f4 0x140f9ff80
-namespace ns_BSTScrapSet_Entry_QValue_BSRagdollContactListenerModifierInterfac {
-void* BSTScrapSet_Entry_QValue_BSRagdollContactListenerModifierInterfac(void* value)
+namespace ns_BSTScrapSet_Entry_QValue_bhkPhysicsSystem {
+void* BSTScrapSet_Entry_QValue_bhkPhysicsSystem(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScrapSet_Entry_QValue_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTScrapSet_Entry_QValue_bhkPhysicsSystem
 
 // @f4 0x140f9ff90
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1760_Reallocate {
@@ -2790,7 +4581,7 @@ bool BSTSmallArrayAllocatorFunctor6E0::BSTArrayAllocatorFunctor_BSTSmallArrayHea
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1760_Reallocate
 
 // @f4 0x140f9fff0
-namespace ns_BSTScatterTableBase_Rehash_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTScatterTableBase_Rehash_NiPointer_bhkPhysicsSystem {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
@@ -2801,15 +4592,15 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* hash, unsigned __int64 key, unsigned int seed);
+void BSCRC32_GenerateCRC_uint64(unsigned int* hash, unsigned __int64 key, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_BSRagdollContactListenerModifierInterfac
+struct Entry_BSTScatterTableBase_Rehash_NiPointer_bhkPhysicsSystem
 {
     unsigned __int64 key;
-    Entry_BSTScatterTableBase_Rehash_BSRagdollContactListenerModifierInterfac* next;
+    Entry_BSTScatterTableBase_Rehash_NiPointer_bhkPhysicsSystem* next;
 };
 
-struct Table_BSTScatterTableBase_Rehash_BSRagdollContactListenerModifierInterfac
+struct Table_BSTScatterTableBase_Rehash_NiPointer_bhkPhysicsSystem
 {
     unsigned int pad00;
     unsigned int capacity;
@@ -2817,20 +4608,20 @@ struct Table_BSTScatterTableBase_Rehash_BSRagdollContactListenerModifierInterfac
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_BSRagdollContactListenerModifierInterfac* entries;
+    Entry_BSTScatterTableBase_Rehash_NiPointer_bhkPhysicsSystem* entries;
 };
 
-void BSTScatterTableKernel_SetAt_BSRagdollContactListenerModifierInterfac(Table_BSTScatterTableBase_Rehash_BSRagdollContactListenerModifierInterfac* table, Entry_BSTScatterTableBase_Rehash_BSRagdollContactListenerModifierInterfac* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_BSRagdollContactListenerModifierInterfac* source);
+void BSTScatterTableKernel_SetAt_NiPointer_bhkPhysicsSystem(Table_BSTScatterTableBase_Rehash_NiPointer_bhkPhysicsSystem* table, Entry_BSTScatterTableBase_Rehash_NiPointer_bhkPhysicsSystem* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_NiPointer_bhkPhysicsSystem* source);
 
-void BSTScatterTableBase_Rehash_BSRagdollContactListenerModifierInterfac(Table_BSTScatterTableBase_Rehash_BSRagdollContactListenerModifierInterfac* table)
+void BSTScatterTableBase_Rehash_NiPointer_bhkPhysicsSystem(Table_BSTScatterTableBase_Rehash_NiPointer_bhkPhysicsSystem* table)
 {
     unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_BSRagdollContactListenerModifierInterfac* oldEntries = table->entries;
+    Entry_BSTScatterTableBase_Rehash_NiPointer_bhkPhysicsSystem* oldEntries = table->entries;
     unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_BSRagdollContactListenerModifierInterfac* entries = (Entry_BSTScatterTableBase_Rehash_BSRagdollContactListenerModifierInterfac*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_BSRagdollContactListenerModifierInterfac), 0, false);
+    Entry_BSTScatterTableBase_Rehash_NiPointer_bhkPhysicsSystem* entries = (Entry_BSTScatterTableBase_Rehash_NiPointer_bhkPhysicsSystem*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_NiPointer_bhkPhysicsSystem), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -2847,15 +4638,15 @@ void BSTScatterTableBase_Rehash_BSRagdollContactListenerModifierInterfac(Table_B
 
     if (oldEntries)
     {
-        Entry_BSTScatterTableBase_Rehash_BSRagdollContactListenerModifierInterfac* e = oldEntries;
+        Entry_BSTScatterTableBase_Rehash_NiPointer_bhkPhysicsSystem* e = oldEntries;
         while (oldCapacity)
         {
             --oldCapacity;
             if (e->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_BSRagdollContactListenerModifierInterfac(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_uint64(&hash, e->key, 0);
+                BSTScatterTableKernel_SetAt_NiPointer_bhkPhysicsSystem(table, table->entries, hash, e);
             }
             ++e;
         }
@@ -2864,7 +4655,7 @@ void BSTScatterTableBase_Rehash_BSRagdollContactListenerModifierInterfac(Table_B
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTScatterTableBase_Rehash_NiPointer_bhkPhysicsSystem
 
 // @f4 0x140fa0120
 namespace ns_BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_Remove {
@@ -2921,7 +4712,7 @@ void BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_Remove(SmallAr
 }   // namespace ns_BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_Remove
 
 // @f4 0x140fa0370
-namespace ns_BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_RemoveFast_u_int_u_int {
+namespace ns_BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_RemoveFast_uint {
 // One 0x58-byte element.
 struct Entry
 {
@@ -2980,10 +4771,10 @@ void BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_RemoveFast(Ent
     array->MoveItems(array->GetItems(), index, source, moved, sizeof(Entry));
     array->size -= count;
 }
-}   // namespace ns_BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_RemoveFast_u_int_u_int
+}   // namespace ns_BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_RemoveFast_uint
 
 // @f4 0x140fa0450
-namespace ns_BSTScatterTableKernel_SetAt_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTScatterTableKernel_SetAt_NiPointer_bhkPhysicsSystem {
 struct SetEntry
 {
     uint64_t key;
@@ -2999,7 +4790,7 @@ struct SetTable
     SetEntry* chainEnd;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 {
@@ -3018,7 +4809,7 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSRagdollContactListenerModifierInterfac(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_NiPointer_bhkPhysicsSystem(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
 {
     if (entries) {
     SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
@@ -3030,7 +4821,7 @@ bool BSTScatterTableKernel_SetAt_BSRagdollContactListenerModifierInterfac(SetTab
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
         memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
@@ -3049,10 +4840,10 @@ bool BSTScatterTableKernel_SetAt_BSRagdollContactListenerModifierInterfac(SetTab
     }
     return false;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTScatterTableKernel_SetAt_NiPointer_bhkPhysicsSystem
 
 // @f4 0x140fa0600
-namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_bhkPhysicsSystem {
+namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_BSTScrapSet {
 struct TreeNode {
     uint64_t keys[6];
     TreeNode* children[7];
@@ -3073,7 +4864,7 @@ struct TreePosition {
 
 struct Tree;
 void* BSTObjectArenaScrapAlloc_Allocate(Tree* tree, uint32_t blockSize);
-bool BSTBTreePolicy_InsertEntry_BSRagdollContactListenerModifierInterfac(Tree* tree, TreeNode* node, uint32_t& splitNeeded,
+bool BSTBTreePolicy_InsertEntry_bhkPhysicsSystem_PreviousValueInvokedDetect(Tree* tree, TreeNode* node, uint32_t& splitNeeded,
                    TreeSplit& split, const uint64_t& key, const uint64_t& value,
                    TreePosition& position, bool replace);
 
@@ -3096,7 +4887,7 @@ struct Tree {
     }
 };
 
-bool BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_bhkPhysicsSystem(Tree* tree, const uint64_t& key, const uint64_t& value) {
+bool BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_BSTScrapSet(Tree* tree, const uint64_t& key, const uint64_t& value) {
     if (tree->root == 0) {
         TreeNode* first = tree->AllocNode();
         first->keyCount = 0;
@@ -3108,7 +4899,7 @@ bool BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_bhkPhysicsSystem(Tree
     uint32_t splitNeeded = 0;
     uint8_t found;
     TreePosition position(&found);
-    bool inserted = BSTBTreePolicy_InsertEntry_BSRagdollContactListenerModifierInterfac(tree, oldRoot, splitNeeded, split, key, value, position, true);
+    bool inserted = BSTBTreePolicy_InsertEntry_bhkPhysicsSystem_PreviousValueInvokedDetect(tree, oldRoot, splitNeeded, split, key, value, position, true);
     if (splitNeeded) {
         TreeNode* newRoot = tree->AllocNode();
         newRoot->keyCount = 1;
@@ -3120,12 +4911,12 @@ bool BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_bhkPhysicsSystem(Tree
     tree->count += position.added;
     return inserted;
 }
-}   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_bhkPhysicsSystem
+}   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_BSTScrapSet
 
 // @f4 0x140fa0720
-namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_NiPointer_bhkPhysicsSystem_NiPointer_bhkPhysicsSystem {
+namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_NiPointer_bhkPhysicsSystem_BSTSetKeyValuePolicy_BSRagdollContactList_2 {
 // Folds an eight-byte value into a CRC-32 hash, writing the result.
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* a_result, unsigned __int64 a_value, unsigned int a_seed);
+void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned __int64 a_value, unsigned int a_seed);
 
 // One entry of the scatter table as far as this function needs it: the key and the next entry of the chain.
 struct ScatterEntry
@@ -3147,37 +4938,37 @@ struct ScatterTable
 
 	// Places the key in the entries: 0 when the table is full (the table is grown and the call repeated), 1 when
 	// inserted, otherwise already present. The value and the flag are not read by this table kind.
-	int BSTScatterTableKernel_SetAtIfNotPresent_BSRagdollContactListenerModifierInterfac(ScatterEntry* a_entries, unsigned int a_hash, const unsigned __int64& a_key,
+	int BSTScatterTableKernel_SetAtIfNotPresent_NiPointer(ScatterEntry* a_entries, unsigned int a_hash, const unsigned __int64& a_key,
 		void* a_value, bool* a_inserted);
-	void BSTScatterTableBase_Rehash_BSRagdollContactListenerModifierInterfac();  // grows the table
+	void BSTScatterTableBase_Rehash_NiPointer_bhkPhysicsSystem();  // grows the table
 
-	bool BSTScatterTableBase_SetAtIfNotPresentImpl_NiPointer_bhkPhysicsSystem_NiPointer_bhkPhysicsSystem(const unsigned __int64& a_key, void* a_value);
+	bool BSTScatterTableBase_SetAtIfNotPresentImpl_NiPointer_bhkPhysicsSystem_BSTSetKeyValuePolicy_BSRagdollContactList_2(const unsigned __int64& a_key, void* a_value);
 };
 
 // The key's CRC-32 hash.
 inline unsigned int HashKey(const unsigned __int64& a_key)
 {
 	unsigned int hash;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
 	return hash;
 }
 
 // Inserts the key with its value, growing the table while it is full; true when the key was new.
-bool ScatterTable::BSTScatterTableBase_SetAtIfNotPresentImpl_NiPointer_bhkPhysicsSystem_NiPointer_bhkPhysicsSystem(const unsigned __int64& a_key, void* a_value)
+bool ScatterTable::BSTScatterTableBase_SetAtIfNotPresentImpl_NiPointer_bhkPhysicsSystem_BSTSetKeyValuePolicy_BSRagdollContactList_2(const unsigned __int64& a_key, void* a_value)
 {
 	unsigned int hash = HashKey(a_key);
 	bool inserted;
 	int result;
-	while ((result = BSTScatterTableKernel_SetAtIfNotPresent_BSRagdollContactListenerModifierInterfac(m_entries, hash, a_key, a_value, &inserted)) == 0)
-		BSTScatterTableBase_Rehash_BSRagdollContactListenerModifierInterfac();
+	while ((result = BSTScatterTableKernel_SetAtIfNotPresent_NiPointer(m_entries, hash, a_key, a_value, &inserted)) == 0)
+		BSTScatterTableBase_Rehash_NiPointer_bhkPhysicsSystem();
 	return result == 1;
 }
-}   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_NiPointer_bhkPhysicsSystem_NiPointer_bhkPhysicsSystem
+}   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_NiPointer_bhkPhysicsSystem_BSTSetKeyValuePolicy_BSRagdollContactList_2
 
 // @f4 0x140fa0820
-namespace ns_BSTBTreePolicy_ShiftRight_BSRagdollContactListenerModifierInterfac {
+namespace ns_BSTBTreePolicy_ShiftRight_bhkPhysicsSystem {
 // Shifts the slots above index up by one in both 64-bit arrays.
-void BSTBTreePolicy_ShiftRight_BSRagdollContactListenerModifierInterfac(uint64_t* items, uint32_t index, uint32_t last)
+void BSTBTreePolicy_ShiftRight_bhkPhysicsSystem(uint64_t* items, uint32_t index, uint32_t last)
 {
     uint32_t count = last - index;
     if (count == 0)
@@ -3186,7 +4977,7 @@ void BSTBTreePolicy_ShiftRight_BSRagdollContactListenerModifierInterfac(uint64_t
     memmove_s(items + index + 1, count * sizeof(uint64_t), items + index, count * sizeof(uint64_t));
     memmove_s(items + index + 8, count * sizeof(uint64_t), items + index + 7, count * sizeof(uint64_t));
 }
-}   // namespace ns_BSTBTreePolicy_ShiftRight_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_BSTBTreePolicy_ShiftRight_bhkPhysicsSystem
 
 // @f4 0x140fa0890
 namespace ns_hkArrayBase_unsigned_int_reserve {
@@ -3245,7 +5036,7 @@ hkResult hkArrayBase<uint32_t>::_reserve(hkMemoryAllocator& allocator, int n)
 }   // namespace ns_hkArrayBase_unsigned_int_reserve
 
 // @f4 0x140fa08f0
-namespace ns_hkArrayBase_unsigned_int_setSize_hkMemoryAllocator_int {
+namespace ns_hkArrayBase_unsigned_int_setSize_BSRagdollContactListenerModifierInterfac {
 // src: Havok (hkArrayBase<T>::_setSize for a 4-byte element): sets the size to n, first reserving
 // max(n, twice the capacity) through hkArrayUtil::_reserve when the capacity is too small.
 
@@ -3268,7 +5059,7 @@ struct Element
 
 // src: Havok (hkArrayBase<T>)
 template <class T>
-class hkArrayBase140fa08f0
+class LocalHkArrayBase
 {
 public:
     int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
@@ -3283,7 +5074,7 @@ public:
 hkResult hkArrayUtil_reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
 
 template <class T>
-void hkArrayBase140fa08f0<T>::_setSize(hkMemoryAllocator& alloc, int n)
+void LocalHkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n)
 {
     if (getCapacity() < n) {
         int capacity2 = 2 * getCapacity();
@@ -3293,8 +5084,8 @@ void hkArrayBase140fa08f0<T>::_setSize(hkMemoryAllocator& alloc, int n)
     m_size = n;
 }
 
-template class hkArrayBase140fa08f0<Element>;
-}   // namespace ns_hkArrayBase_unsigned_int_setSize_hkMemoryAllocator_int
+template class LocalHkArrayBase<Element>;
+}   // namespace ns_hkArrayBase_unsigned_int_setSize_BSRagdollContactListenerModifierInterfac
 
 // @f4 0x140fa0970
 namespace ns_hkBitFieldBase_assignRange {
@@ -3508,7 +5299,7 @@ struct WordArray
 };
 
 // src: Havok (hkBitField)
-class hkBitField140fa0ce0
+class LocalHkBitField
 {
 public:
     void resize(int unused, int numBits);
@@ -3517,7 +5308,7 @@ public:
     int m_numBits;                // 10
 };
 
-void hkBitField140fa0ce0::resize(int unused, int numBits)
+void LocalHkBitField::resize(int unused, int numBits)
 {
     m_numBits = numBits;
     m_words.setSize((numBits + 31) >> 5);
@@ -3525,7 +5316,7 @@ void hkBitField140fa0ce0::resize(int unused, int numBits)
 }   // namespace ns_hkBitFieldStorage_hkArray_unsigned_int_hkContainerHeapAllocator_resize
 
 // @f4 0x140fa0d50
-namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_setSize_int {
+namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_setSize_BSRagdollContactListenerModifierInterfac {
 // Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
 class hkMemoryAllocator;
 
@@ -3595,7 +5386,7 @@ void hkArray<uint32_t, hkContainerHeapAllocator>::setSize(int n)
     }
     m_size = n;
 }
-}   // namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_setSize_int
+}   // namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_setSize_BSRagdollContactListenerModifierInterfac
 
 // @f4 0x140fa0f10
 namespace ns_hkBitFieldBase_trySetSize {
@@ -3641,7 +5432,7 @@ struct WordArray
 };
 
 // src: Havok (hkBitField)
-class hkBitField140fa0f10
+class LocalHkBitField
 {
 public:
     hkResult setSizeAndFill(int startBit, int numBits, int fillValue);
@@ -3651,7 +5442,7 @@ public:
     int m_numBits;                // 10
 };
 
-hkResult hkBitField140fa0f10::setSizeAndFill(int startBit, int numBits, int fillValue)
+hkResult LocalHkBitField::setSizeAndFill(int startBit, int numBits, int fillValue)
 {
     hkResult result = m_words.reserve((numBits + 31) >> 5);
     if (result != 0)
@@ -3662,26 +5453,26 @@ hkResult hkBitField140fa0f10::setSizeAndFill(int startBit, int numBits, int fill
 }   // namespace ns_hkBitFieldBase_trySetSize
 
 // @f4 0x142ab41e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSRagdollContactListenerModifierInterfac {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSRagdollContactListenerModifierInterfac {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BSRagdollContactListenerModifierInterfac();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSRagdollContactListenerModifierInterfac();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_BSRagdollContactListenerModifierInterfac()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSRagdollContactListenerModifierInterfac()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSRagdollContactListenerModifierInterfac);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSRagdollContactListenerModifierInterfac);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSRagdollContactListenerModifierInterfac
 
 // @f4 0x142ab41f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSRagdollContactListenerModifierInterfac_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSRagdollContactListenerModifierInterfac {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BSRagdollContactListenerModifierInterfac_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSRagdollContactListenerModifierInterfac();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_BSRagdollContactListenerModifierInterfac_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSRagdollContactListenerModifierInterfac()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSRagdollContactListenerModifierInterfac_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSRagdollContactListenerModifierInterfac);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSRagdollContactListenerModifierInterfac_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSRagdollContactListenerModifierInterfac
 
 // @f4 0x142ab4200
 namespace ns_init_ContactListenerDataA {
@@ -3702,11 +5493,11 @@ int init_ContactListenerDataA()
 // @f4 0x142ab4220
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSRagdollContactListenerModifierInterfac {
 extern unsigned char EmptyIdentifierSC_BSRagdollContactListenerModifierInterfac[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BSRagdollContactListenerModifierInterfac()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BSRagdollContactListenerModifierInterfac, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSRagdollContactListenerModifierInterfac, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSRagdollContactListenerModifierInterfac
 
@@ -3765,22 +5556,22 @@ void init_bhkConvert_vHk2BSScaleSC_BSRagdollContactListenerModifierInterfac()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BSRagdollContactListenerModifierInterfac
 
 // @f4 0x142be80a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSRagdollContactListenerModifierInterfac {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSRagdollContactListenerModifierInterfac {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BSRagdollContactListenerModifierInterfac()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSRagdollContactListenerModifierInterfac()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSRagdollContactListenerModifierInterfac
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSRagdollContactListenerModifierInterfac
 
 // @f4 0x142be80b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSRagdollContactListenerModifierInterfac_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSRagdollContactListenerModifierInterfac {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BSRagdollContactListenerModifierInterfac_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSRagdollContactListenerModifierInterfac()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSRagdollContactListenerModifierInterfac_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSRagdollContactListenerModifierInterfac
 
 // @f4 0x142be80c0
 namespace ns_atexit_ContactListenerDataA {

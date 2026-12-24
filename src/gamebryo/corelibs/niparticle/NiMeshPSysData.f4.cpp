@@ -7,7 +7,7 @@
 #include <new>
 
 // @f4 0x141c66800
-namespace ns_NiMeshPSysData_ctor_u_short_bool_bool_u_int_u_int_bool {
+namespace ns_NiMeshPSysData_ctor_ushort {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -162,7 +162,7 @@ NiMeshPSysData::NiMeshPSysData(unsigned short usMaxNumParticles,
     m_kPools.SetAt(i, pool);
   }
 }
-}   // namespace ns_NiMeshPSysData_ctor_u_short_bool_bool_u_int_u_int_bool
+}   // namespace ns_NiMeshPSysData_ctor_ushort
 
 // @f4 0x141c66a60
 namespace ns_NiMeshPSysData_dtor {

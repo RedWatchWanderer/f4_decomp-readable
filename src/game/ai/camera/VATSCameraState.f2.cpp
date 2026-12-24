@@ -112,7 +112,7 @@ public:
     void GetTargetPos(NiPoint3& arPosition) const;
 };
 
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;   // VATS singleton
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;   // VATS singleton
 
 struct BSTPoint3 {
     float x;   // 0x0
@@ -147,7 +147,7 @@ void VATSCameraState::GetRotation(NiQuaternion& arRotation) const
     NiPoint3 kUp = NiPoint3_UNIT_Z;
     const NiPoint3 kTranslation = VATSTranslation;
     NiPoint3 vatsTargetPos;
-    BSTSingletonSDMBase_pinstanceS_57->GetTargetPos(vatsTargetPos);
+    BSTSingletonSDMBase_pinstanceS_VATS->GetTargetPos(vatsTargetPos);
     NiPoint3 kDirection(kTranslation.x - vatsTargetPos.x, kTranslation.y - vatsTargetPos.y, kTranslation.z - vatsTargetPos.z);
     kDirection.UnitizeGetLength();
     NiPoint3 kRight = UnitCross(kUp, kDirection);

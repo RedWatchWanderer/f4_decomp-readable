@@ -1,13 +1,20 @@
 // Functions of shared/tesforms/gameplay/BGSMaterialSwap in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSScrapArray.h"
+#include "BSFixedString.h"
+#include "MemoryManager.h"
+#include <string.h>
 #include "Setting.h"
 
 // @f4 0x1402d6ad0
 namespace ns_BGSMaterialSwap_GetColorRemappingIndex {
 extern const float real_7f7fffff;
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& crc, uint64_t data, uint32_t seed) throw();    // BSCRC32::GenerateCRC
+void BSCRC32_GenerateCRC_uint64(uint32_t& crc, uint64_t data, uint32_t seed) throw();    // BSCRC32::GenerateCRC
 
 class BSFixedString
 {
@@ -75,7 +82,7 @@ float BGSMaterialSwap::GetColorRemappingIndex(const BSFixedString& arcBaseMateri
     Entry kentry;
     kentry.fRemappingIndex = real_7f7fffff;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, (uint64_t)arcBaseMaterial.pData, 0);
+    BSCRC32_GenerateCRC_uint64(hash, (uint64_t)arcBaseMaterial.pData, 0);
     MapEntry* found = Find(arcBaseMaterial, hash);
     if (found)
         kentry = found->value;
@@ -86,13 +93,13 @@ float BGSMaterialSwap::GetColorRemappingIndex(const BSFixedString& arcBaseMateri
 // @f4 0x1402d6cf0
 namespace ns_BGSMaterialSwap_ModMaterialSwaps {
 // The script context id of the running thread.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's script context id for the life of a scope.
 class Unknown_ContextScope {
 public:
-    explicit Unknown_ContextScope(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~Unknown_ContextScope() { etMemContextS_2 = saved; }
+    explicit Unknown_ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
+    ~Unknown_ContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -243,6 +250,259 @@ void Unknown::BGSMaterialSwap_ModMaterialSwaps(const Unknown_Event& event)
 }
 }   // namespace ns_BGSMaterialSwap_ModMaterialSwaps
 
+// @f4 0x1402d6f00
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BGSMaterialSwap_lambda_8b297e85_operator_call {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+
+
+// The material-swap pattern lambda, written out as the closure class the compiler generates: its three captures and its call operator.
+
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        Stop = 0,
+        Continue = 1
+    };
+}
+
+class BGSMaterialSwap
+{
+public:
+    struct Entry
+    {
+        BSFixedString swapPattern;
+    };
+};
+
+// Q14: the engine's array template (destructor through Clear, subscript through QBuffer); its exact inline bodies decide
+// the operand order of the element loads in the matching loop.
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    BSTArray() {}
+    ~BSTArray() { Clear(true); }
+
+    T& operator[](uint32_t aiIndex) { return static_cast<T*>(Allocator::QBuffer())[aiIndex]; }
+
+    void DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
+    {
+        T* pItems = static_cast<T*>(Allocator::QBuffer()) + aiStartIndex;
+        for (uint32_t i = 0; i < aiCount; ++i)
+            pItems[i].~T();
+    }
+
+    void Clear(bool abFreeMemory)
+    {
+        if (Allocator::QBuffer())
+        {
+            DestructItems(0, size);
+            if (abFreeMemory)
+                Allocator::Deallocate();
+            size = 0;
+        }
+    }
+
+    uint32_t Add(const T& aItem)
+    {
+        uint32_t uiIndex = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), Allocator::QAllocSize(), sizeof(T));
+        if (uiIndex != -1)
+        {
+            T* element = &(*this)[uiIndex];
+            if (element)
+                *element = aItem;
+        }
+        return uiIndex;
+    }
+
+    T* AddNew()
+    {
+        uint32_t uiIndex = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), Allocator::QAllocSize(), sizeof(T));
+        return &(*this)[uiIndex];
+    }
+};
+
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+{
+};
+
+namespace WildCard
+{
+    bool Match(const char* text, const char* pattern, unsigned int flags);
+}
+
+int FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
+const char* BSstristr(const char* haystack, const char* needle);
+
+class lambda_8b297e853be91dc3c22f6b8186142a5b
+{
+public:
+    const BSFixedString& arcBase;
+    BSFixedString& arcSwap;
+    bool& bfound;
+
+    BSContainer::ForEachResult operator()(const BSFixedString& arcBasePattern, const BGSMaterialSwap::Entry& arkData) const;
+};
+
+// src: PC_PDB_2019 0x1402d6f00
+BSContainer::ForEachResult lambda_8b297e853be91dc3c22f6b8186142a5b::operator()(const BSFixedString& arcBasePattern, const BGSMaterialSwap::Entry& arkData) const
+{
+    const char* pcBaseText = arcBase.QString();
+
+    if (arcBasePattern.QLength() != 0 && WildCard::Match(pcBaseText, arcBasePattern.QString(), 0))
+    {
+        if (strchr(arkData.swapPattern.QString(), '*') == nullptr)
+        {
+            arcSwap = arkData.swapPattern;
+            bfound = true;
+        }
+        else
+        {
+            char cswapText[260];
+            char cbasePatternText[260];
+            char ctempBuf[260];
+
+            BSScrapArray<const char*> basePatternTokensA;
+            BSScrapArray<const char*> swapPatternTokensA;
+
+            char* pnextTok;
+
+            FormatTextBuffer(cbasePatternText, 260, arcBasePattern.QString());
+
+            const char delim[2] = "*";
+
+            bool bTrailingStar = arcBasePattern.QLength() != 0 && cbasePatternText[arcBasePattern.QLength() - 1] == '*';
+
+            if (arcBasePattern.QLength() != 0 && cbasePatternText[0] == '*')
+            {
+                if (const char** ppToken = basePatternTokensA.AddNew())
+                    *ppToken = nullptr;
+            }
+
+            char* token = strtok_s(cbasePatternText, delim, &pnextTok);
+
+            while (token != nullptr)
+            {
+                if (token == nullptr)
+                    break;
+
+                size_t tokenLen = strlen(token);
+                char* tokenCopy = static_cast<char*>(MemoryManager::Instance().Allocate(tokenLen + 1, 0, false));
+                FormatTextBuffer(tokenCopy, tokenLen + 1, token);
+                basePatternTokensA.Add(tokenCopy);
+
+                token = strtok_s(nullptr, delim, &pnextTok);
+                if (token == nullptr && !bTrailingStar)
+                    break;
+
+                if (const char** ppToken = basePatternTokensA.AddNew())
+                    *ppToken = nullptr;
+            }
+
+            FormatTextBuffer(cswapText, 260, arkData.swapPattern.QString());
+
+            bTrailingStar = arkData.swapPattern.QLength() != 0 && cswapText[arkData.swapPattern.QLength() - 1] == '*';
+
+            if (arcBasePattern.QLength() != 0 && cbasePatternText[0] == '*')
+            {
+                if (const char** ppToken = swapPatternTokensA.AddNew())
+                    *ppToken = nullptr;
+            }
+
+            token = strtok_s(cswapText, delim, &pnextTok);
+
+            while (token != nullptr)
+            {
+                if (token == nullptr)
+                    break;
+
+                size_t tokenLen = strlen(token);
+                char* tokenCopy = static_cast<char*>(MemoryManager::Instance().Allocate(tokenLen + 1, 0, false));
+                FormatTextBuffer(tokenCopy, tokenLen + 1, token);
+                swapPatternTokensA.Add(tokenCopy);
+
+                token = strtok_s(nullptr, delim, &pnextTok);
+                if (token == nullptr && !bTrailingStar)
+                    break;
+
+                if (const char** ppToken = swapPatternTokensA.AddNew())
+                    *ppToken = nullptr;
+            }
+
+            bool bMismatch = false;
+            cswapText[0] = '\0';
+
+            for (uint32_t i = 0; !bMismatch && i < basePatternTokensA.size; ++i)
+            {
+                const char* baseToken = basePatternTokensA[i];
+
+                if (baseToken != nullptr)
+                {
+                    if (BSstristr(pcBaseText, baseToken) == pcBaseText)
+                    {
+                        if (i < swapPatternTokensA.size)
+                            strcat_s(cswapText, 260, swapPatternTokensA[i]);
+
+                        pcBaseText += strlen(baseToken);
+                    }
+                    else
+                    {
+                        bMismatch = true;
+                    }
+                }
+                else
+                {
+                    const char* found;
+
+                    if (i < basePatternTokensA.size - 1)
+                    {
+                        // Q14: the next token read into a named local first (sets the registers of this load)
+                        const char* nextToken = basePatternTokensA[i + 1];
+                        found = BSstristr(pcBaseText, nextToken);
+                        if (found == nullptr)
+                            bMismatch = true;
+                    }
+                    else
+                    {
+                        found = pcBaseText + strlen(pcBaseText);
+                    }
+
+                    if (!bMismatch)
+                    {
+                        size_t prefixLen = strlen(pcBaseText) - strlen(found);
+                        strncpy_s(ctempBuf, prefixLen + 1, pcBaseText, prefixLen);
+                        ctempBuf[prefixLen] = '\0';
+                        strcat_s(cswapText, 260, ctempBuf);
+                        pcBaseText = found;
+                    }
+                }
+            }
+
+            if (!bMismatch)
+            {
+                if (swapPatternTokensA.size == basePatternTokensA.size + 1)
+                    strcat_s(cswapText, 260, swapPatternTokensA[swapPatternTokensA.size - 1]);
+
+                arcSwap << cswapText;
+                bfound = true;
+            }
+        }
+    }
+
+    return bfound ? BSContainer::Stop : BSContainer::Continue;
+}
+}   // namespace ns_BGSMaterialSwap_lambda_8b297e85_operator_call
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x1402d7c80
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BGSMaterialSwap_Entry_ctor {
 struct BSStringPool_Entry;
@@ -290,21 +550,21 @@ namespace ns_ConcreteObjectFormFactory_BGSMaterialSwap_145_111_4_ctor {
 class BGSMaterialSwap;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_1402d7d80 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_1402d7d80(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_1402d7d80();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_1402d7d80* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_1402d7d80 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_1402d7d80(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 

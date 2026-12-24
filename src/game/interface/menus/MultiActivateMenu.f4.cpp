@@ -130,7 +130,7 @@ public:
     uint8_t pad00[0x18];
     BSTEventSource<MenuOpenCloseEvent> kMenuOpenCloseSource;   // +18
 };
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 // Keeps the latest value of an event and sends it to whoever asks.  src: PC_PDB_2019 (class name)
 template <class T>
 class BSTValueEventSource {
@@ -153,11 +153,11 @@ public:
 template <class T>
 class BSTSingletonSDM {
 public:
-    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_221 = static_cast<T*>(this); }
+    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_MultiActivateManager = static_cast<T*>(this); }
     // src: reasoned
     bool bUnk00;
     // The instance.  src: reasoned
-    static T* BSTSingletonSDMBase_pinstanceS_221;
+    static T* BSTSingletonSDMBase_pinstanceS_MultiActivateManager;
 };
 
 // Asks the listeners when one activation can do several things.  src: PC_PDB_2019 (class name, bases, field names
@@ -184,7 +184,7 @@ public:
 // Registers for menu events and adds the activate-choice and companion listeners.  src: PC_PDB_2019 0x140b7a8a0
 MultiActivateManager::MultiActivateManager() : ButtonsActive(false), ButtonsDirty(false)
 {
-    BSTSingletonSDMBase_pinstanceS_26->kMenuOpenCloseSource.RegisterSink(this);
+    BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->kMenuOpenCloseSource.RegisterSink(this);
     UsersList.PushBack(static_cast<IMultiActivateUser*>(new ActivateChoiceListener));
     UsersList.PushBack(static_cast<IMultiActivateUser*>(new CompanionListener));
 }
@@ -329,7 +329,7 @@ public:
     BSTEventSource<PickRefUpdateEvent> PickRefUpdateSource;
 };
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern PickRefEventOwner* pPlayer_2;
 
 class EventSource
@@ -347,7 +347,7 @@ struct BSReadWriteLock
 };
 
 class MultiActivateManager;
-extern MultiActivateManager* BSTSingletonSDMBase_pinstanceS_221;
+extern MultiActivateManager* BSTSingletonSDMBase_pinstanceS_MultiActivateManager;
 
 struct BSTSingletonSDMOpStaticBuffer
 {
@@ -362,7 +362,7 @@ template <class T, class Op>
 class BSTSingletonSDM : public BSTSingletonSDMBase<T>, public Op
 {
 public:
-    ~BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_221 = 0; }
+    ~BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_MultiActivateManager = 0; }
 };
 
 class MultiActivateManager :
@@ -393,7 +393,7 @@ MultiActivateManager::~MultiActivateManager()
 {
     UsersList.clear();
 
-    UI* pUI = BSTSingletonSDMBase_pinstanceS_26;
+    UI* pUI = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (pUI)
         pUI->MenuOpenCloseSource.UnregisterSink(this);
 
@@ -817,27 +817,27 @@ struct UseRolloverSource
     BSSpinLock lock;                    // 0x10
 };
 
-void BSTArray_DestructItems_HUDQuickContainerDataModel_12(void* array, uint32_t start, uint32_t count) throw();   // ButtonInfo DestructItems
+void BSTArray_DestructItems_MultiActivateManager(void* array, uint32_t start, uint32_t count) throw();   // ButtonInfo DestructItems
 
-struct ButtonInfo_140b7b6e0 { char data[0x20]; };
+struct LocalButtonInfo { char data[0x20]; };
 
 struct ButtonsArray
 {
     uint32_t capacity;                  // 0x00 (top bit: local storage)
     union
     {
-        ButtonInfo_140b7b6e0* heap;
-        ButtonInfo_140b7b6e0 local[4];
+        LocalButtonInfo* heap;
+        LocalButtonInfo local[4];
     };
     uint32_t size;
     char pad[4];
 
-    ButtonInfo_140b7b6e0* Data() { return (capacity & 0x80000000) ? local : heap; }
+    LocalButtonInfo* Data() { return (capacity & 0x80000000) ? local : heap; }
     void Clear()
     {
         if (Data())
         {
-            BSTArray_DestructItems_HUDQuickContainerDataModel_12(this, 0, size);
+            BSTArray_DestructItems_MultiActivateManager(this, 0, size);
             size = 0;
         }
     }
@@ -898,8 +898,8 @@ struct WriteGuard {
 
 struct ItemSet;
 struct Item;
-bool UIUtils_ArraysEqual_MultiActivateMenu(ItemSet* set, Item* item);
-void BSTArray_CopyTo_MultiActivateMenu(Item* item, ItemSet* set);
+bool UIUtils_ArraysEqual_MultiActivateManager(ItemSet* set, Item* item);
+void BSTArray_CopyTo_MultiActivateManager(Item* item, ItemSet* set);
 
 struct LockedSet {
     bool MultiActivateManager_SetButtonArrayIfDifferent(Item* item);
@@ -915,8 +915,8 @@ bool LockedSet::MultiActivateManager_SetButtonArrayIfDifferent(Item* item) {
     WriteGuard guard(&lock);
     ItemSet* items = reinterpret_cast<ItemSet*>(set);
     bool added;
-    if (!UIUtils_ArraysEqual_MultiActivateMenu(items, item)) {
-        BSTArray_CopyTo_MultiActivateMenu(item, items);
+    if (!UIUtils_ArraysEqual_MultiActivateManager(items, item)) {
+        BSTArray_CopyTo_MultiActivateManager(item, items);
         added = true;
     } else {
         added = false;
@@ -1041,7 +1041,7 @@ public:
         Scaleform::GFx::Movie::ScaleModeType scaleMode, float backgroundAlpha);
 };
 // The Scaleform manager singleton.  src: PC_PDB_2019 (BSScaleformManager* pinstanceS)
-extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_52;
+extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
 // What a message to a menu asks.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
@@ -1057,7 +1057,7 @@ public:
     void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
 };
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The alpha of the shaded objects.  src: reasoned
 extern float real_3f800000;
@@ -1129,7 +1129,7 @@ public:
     void PushInputContext(UserEvents::INPUT_CONTEXT_ID context);
 };
 // The control map.  src: PC_PDB_2019 (ControlMap* pinstanceS)
-extern ControlMap* BSTSingletonSDMBase_pinstanceS_84;
+extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
 // The mouse cursor of the menus.  src: PC_PDB_2019 (class name)
 class MenuCursor {
@@ -1138,7 +1138,7 @@ public:
     void ForceCenterCursor();
 };
 // The menu cursor singleton.  src: PC_PDB_2019 (MenuCursor* pinstanceS)
-extern MenuCursor* BSTSingletonSDMBase_pinstanceS_254;
+extern MenuCursor* BSTSingletonSDMBase_pinstanceS_MenuCursor;
 
 // Whether the menus use the cursor.  src: reasoned
 extern bool bUseDialogueCursor_uValue_str;
@@ -1159,12 +1159,12 @@ MultiActivateMenu::MultiActivateMenu(const UIMessage&)
     menuFlags |= 0x8800;
     if (bUseDialogueCursor_uValue_str) {
         menuFlags |= 0x400;
-        BSTSingletonSDMBase_pinstanceS_254->ForceCenterCursor();
+        BSTSingletonSDMBase_pinstanceS_MenuCursor->ForceCenterCursor();
     }
     inputContext = 15;
     const char* name = InterfaceStrings::QMultiActivateMenu().QString();
-    BSTSingletonSDMBase_pinstanceS_52->LoadMovie(*this, uiMovie, name, "root1.Menu_mc", Scaleform::GFx::Movie::kShowAll, 0.0f);
-    BSTSingletonSDMBase_pinstanceS_84->PushInputContext(UserEvents::kContext_MultiActivate);
+    BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, uiMovie, name, "root1.Menu_mc", Scaleform::GFx::Movie::kShowAll, 0.0f);
+    BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::kContext_MultiActivate);
     BSGFxObject::make_unique_ptr(filterHolder, menuObj);
     filterHolder->CreateAndSetFiltersToHUD(kGameplayHUDColor, real_3f800000);
     shaderFXObjects.push_back(filterHolder.get());
@@ -1172,7 +1172,7 @@ MultiActivateMenu::MultiActivateMenu(const UIMessage&)
 }   // namespace ns_MultiActivateMenu_ctor
 
 // @f4 0x140b7c160
-namespace ns_BSTArray_ConstructItems_u_int_u_int_MultiActivateManager_ButtonInfo {
+namespace ns_BSTArray_ConstructItems_MultiActivateManager {
 class DynamicMemoryManagementPol;
 template<class C, int Max, class Policy> class BSStringT;
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> ButtonText;
@@ -1232,7 +1232,7 @@ void BSTArray<Button, BSTSmallArrayHeapAllocator<128> >::ConstructItems<const Bu
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) Button(aP0);
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_MultiActivateManager_ButtonInfo
+}   // namespace ns_BSTArray_ConstructItems_MultiActivateManager
 
 // @f4 0x140b7c910
 namespace ns_CompanionListener_ctor {
@@ -1286,9 +1286,9 @@ public:
 
 class CompanionMenuEnabled;
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CompanionMenuEnabled> >* BSTSingletonSDMBase_pinstanceS_245;
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_143[];
-extern uint8_t* BSTSingletonSDMBase_pinstanceS_8;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CompanionMenuEnabled> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled;
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CompanionMenuEnabled[];
+extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 template <class E>
 inline BSTEventSource<BSTValueRequestEvent<E> >* GetValueRequestSource();
@@ -1296,10 +1296,10 @@ inline BSTEventSource<BSTValueRequestEvent<E> >* GetValueRequestSource();
 template <>
 inline BSTEventSource<BSTValueRequestEvent<CompanionMenuEnabled> >* GetValueRequestSource<CompanionMenuEnabled>()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_245) {
-        BSTSingletonSDMBase_pinstanceS_245 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_143) BSTGlobalEvent::EventSource<BSTValueRequestEvent<CompanionMenuEnabled> >(BSTSingletonSDMBase_pinstanceS_8 + 0x10);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled = new (BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CompanionMenuEnabled) BSTGlobalEvent::EventSource<BSTValueRequestEvent<CompanionMenuEnabled> >(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
     }
-    return &BSTSingletonSDMBase_pinstanceS_245->source;
+    return &BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled->source;
 }
 
 template <class E>
@@ -1560,16 +1560,16 @@ struct OwnerHolder
     Owner* owner;
 };
 
-extern OwnerHolder* BSTSingletonSDMBase_pinstanceS_8;
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_134[];          // the event source's storage
-extern EventSource* BSTSingletonSDMBase_pinstanceS_236;       // the event source, once created
+extern OwnerHolder* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_MultiActivateUseRolloverEvent[];          // the event source's storage
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent;       // the event source, once created
 EventSource* BSTGlobalEvent_EventSource_MultiActivateUseRolloverEvent_ctor(void* storage, Owner** owner);
 
 static inline EventSource* GetEventSource()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_236)
-        BSTSingletonSDMBase_pinstanceS_236 = BSTGlobalEvent_EventSource_MultiActivateUseRolloverEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_134, &BSTSingletonSDMBase_pinstanceS_8->owner);
-    return BSTSingletonSDMBase_pinstanceS_236;
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent)
+        BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent = BSTGlobalEvent_EventSource_MultiActivateUseRolloverEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_MultiActivateUseRolloverEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->owner);
+    return BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent;
 }
 
 struct Notifier
@@ -1604,7 +1604,7 @@ namespace ns_BSTValueEventSource_CompanionMenuEnabled_ClearValue {
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct Owner_140b7d530 {
+struct Owner {
     uint64_t unk00;
     uint8_t unk08;
     bool pending;
@@ -1612,11 +1612,11 @@ struct Owner_140b7d530 {
     BSSpinLock lock;
 };
 
-void BSTValueEventSource_CompanionMenuEnabled_BroadcastEvent(Owner_140b7d530* self);
+void BSTValueEventSource_CompanionMenuEnabled_BroadcastEvent(Owner* self);
 
-struct Locker_140b7d530 {
-    Locker_140b7d530(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
-    ~Locker_140b7d530()
+struct Locker {
+    Locker(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
+    ~Locker()
     {
         if (lock) {
             uint32_t count = lock->lockCount;
@@ -1633,9 +1633,9 @@ struct Locker_140b7d530 {
     BSSpinLock* lock;
 };
 
-void BSTValueEventSource_CompanionMenuEnabled_ClearValue(Owner_140b7d530* self)
+void BSTValueEventSource_CompanionMenuEnabled_ClearValue(Owner* self)
 {
-    Locker_140b7d530 locker(&self->lock);
+    Locker locker(&self->lock);
     if (self->pending) {
         self->pending = false;
     }
@@ -1676,12 +1676,12 @@ public:
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -1726,30 +1726,30 @@ IMenu* TMenuFactory<MultiActivateMenu, &g_pMultiActivateMenuName>::CreateMenu(UI
 namespace ns_BSTValueEventSource_CompanionMenuEnabled_ProcessEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct ValueEvent_140b7da40 {
+struct ValueEvent {
     uint8_t value;
     bool valid;
 
-    ValueEvent_140b7da40() : valid(false) {}
-    explicit ValueEvent_140b7da40(uint8_t a_value) : value(a_value), valid(true) {}
+    ValueEvent() : valid(false) {}
+    explicit ValueEvent(uint8_t a_value) : value(a_value), valid(true) {}
 };
 
-struct ValueSink_140b7da40 {
-    virtual ~ValueSink_140b7da40();
-    virtual int ProcessEvent(const ValueEvent_140b7da40& event, void* source);
+struct ValueSink {
+    virtual ~ValueSink();
+    virtual int ProcessEvent(const ValueEvent& event, void* source);
 };
 
-struct ValueSource_140b7da40 {
+struct ValueSource {
     uint64_t unk00;
     uint8_t value;
     bool hasValue;
     BSSpinLock lock;
 };
 
-struct LockScope_140b7da40 {
+struct LockScope {
     BSSpinLock* lock;
-    explicit LockScope_140b7da40(BSSpinLock* a_lock) : lock(a_lock) { BSSpinLock_Lock(lock, 0); }
-    ~LockScope_140b7da40()
+    explicit LockScope(BSSpinLock* a_lock) : lock(a_lock) { BSSpinLock_Lock(lock, 0); }
+    ~LockScope()
     {
         if (lock) {
             uint32_t count = lock->lockCount;
@@ -1766,14 +1766,14 @@ struct LockScope_140b7da40 {
 };
 
 // Sends the source's current value (or an empty event when it has none) to one sink under the source's lock.
-int BSTValueEventSource_CompanionMenuEnabled_ProcessEvent(ValueSource_140b7da40* self, ValueSink_140b7da40** sink)
+int BSTValueEventSource_CompanionMenuEnabled_ProcessEvent(ValueSource* self, ValueSink** sink)
 {
-    LockScope_140b7da40 guard(&self->lock);
-    ValueSink_140b7da40* target = *sink;
+    LockScope guard(&self->lock);
+    ValueSink* target = *sink;
     if (self->hasValue) {
-        target->ProcessEvent(ValueEvent_140b7da40(self->value), 0);
+        target->ProcessEvent(ValueEvent(self->value), 0);
     } else {
-        target->ProcessEvent(ValueEvent_140b7da40(), 0);
+        target->ProcessEvent(ValueEvent(), 0);
     }
     return 0;
 }

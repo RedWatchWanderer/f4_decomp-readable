@@ -94,7 +94,7 @@ public:
 extern TES* tes_2;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern NiPoint3 NiPoint3_INFINITY_POINT3;
-extern float fCellAppTime_2;
+extern float fCellAppTime;
 
 class BSTempEffect : public NiObject {
 public:
@@ -153,7 +153,7 @@ void BSTerrainEffect::BeginEffect()
         NiControllerManager* pManager = NiControllerManager::GetNiControllerManager(spModel);
         if (pManager && 0 < pManager->m_usESize) {
             NiControllerSequence* pSequence = pManager->m_pSequences[0];
-            pSequence->m_fOffset = fAge - fCellAppTime_2;
+            pSequence->m_fOffset = fAge - fCellAppTime;
             pSequence->Activate(0, false, 1.0f, 0.0f, 0, false);
         }
         spModel->m_uFlags &= ~8ui64;

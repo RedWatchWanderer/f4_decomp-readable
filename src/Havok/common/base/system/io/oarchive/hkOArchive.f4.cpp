@@ -5,7 +5,7 @@
 #include <new>
 
 // @f4 0x1417c5660
-namespace ns_hkOArchive_ctor_char_hkBool {
+namespace ns_hkOArchive_ctor_char {
 
 class hkStreamReader;
 
@@ -46,10 +46,10 @@ hkOArchive::hkOArchive(const char* filename, hkBool byteswap)
 {
     m_writer = hkSingleton_hkFileSystem_s_instance->openWriter(filename);
 }
-}   // namespace ns_hkOArchive_ctor_char_hkBool
+}   // namespace ns_hkOArchive_ctor_char
 
 // @f4 0x1417c5700
-namespace ns_hkOArchive_ctor_void_int_hkBool {
+namespace ns_hkOArchive_ctor_int {
 // Havok classes this constructor uses. The shared headers do not declare them.
 
 typedef short hkInt16;
@@ -239,7 +239,7 @@ hkOArchive::hkOArchive(void* mem, int memSize, hkBool bs)
 
     m_writer = writer;
 }
-}   // namespace ns_hkOArchive_ctor_void_int_hkBool
+}   // namespace ns_hkOArchive_ctor_int
 
 // @f4 0x1417c58a0
 namespace ns_hkOArchive_dtor {

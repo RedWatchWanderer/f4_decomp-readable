@@ -7,12 +7,12 @@
 
 // @f4 0x141b13d90
 namespace ns_ScrapHeap_AllocateAlignImpl {
-void ScrapHeap_Allocate_u_int64_u_int64(void* a, void* b, uint64_t value);
+void ScrapHeap_Allocate(void* a, void* b, uint64_t value);
 
 // Forwards with the value widened.
 void ScrapHeap_AllocateAlignImpl(void* a, void* b, uint32_t value)
 {
-    ScrapHeap_Allocate_u_int64_u_int64(a, b, value);
+    ScrapHeap_Allocate(a, b, value);
 }
 }   // namespace ns_ScrapHeap_AllocateAlignImpl
 
@@ -896,7 +896,7 @@ bool GetCanService(ScrapHeap::FreeBlock* apBlock, unsigned __int64 aSize, unsign
 }   // namespace ns_GetCanService
 
 // @f4 0x141b14be0
-namespace ns_BSTIntrusiveRBTree_Iterate_ScrapHeap_FreeTreeNode {
+namespace ns_BSTIntrusiveRBTree_Iterate_ScrapHeap {
 // src: REASONED finds the neighboring node in tree order, ignoring the tagged parent color.
 const uintptr_t* FindNextTreeNodeWithParentTagAt38(const uintptr_t* node) {
     const uintptr_t* result = nullptr;
@@ -925,10 +925,10 @@ const uintptr_t* FindNextTreeNodeWithParentTagAt38(const uintptr_t* node) {
     }
     return result;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Iterate_ScrapHeap_FreeTreeNode
+}   // namespace ns_BSTIntrusiveRBTree_Iterate_ScrapHeap
 
 // @f4 0x141b14c50
-namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_ScrapHeap {
+namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight {
 struct TaggedRBNode {
     TaggedRBNode** rootPtr;
     uint64_t entryField0;
@@ -970,8 +970,8 @@ struct TaggedRBNode {
     }
 };
 
-extern void BSTIntrusiveRBTree_Rotate_ScrapHeap_2(TaggedRBNode*& root, TaggedRBNode* node);
-extern void BSTIntrusiveRBTree_Rotate_ScrapHeap(TaggedRBNode*& root, TaggedRBNode* node);
+extern void BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft(TaggedRBNode*& root, TaggedRBNode* node);
+extern void BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight(TaggedRBNode*& root, TaggedRBNode* node);
 
 static inline void RotateInline(TaggedRBNode*& root, TaggedRBNode* node) {
     TaggedRBNode* y = node->right;
@@ -1013,7 +1013,7 @@ bool FixupTaggedRBDeleteLeft(TaggedRBNode*& root, TaggedRBNode*& x, TaggedRBNode
         if (wr == 0 || wr->IsBlack()) {
             wl->parentAndColor |= 1;
             w->parentAndColor &= ~static_cast<uintptr_t>(1);
-            BSTIntrusiveRBTree_Rotate_ScrapHeap_2(root, w);
+            BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft(root, w);
             w = xParent->right;
         }
         w->SetBlackMasked(xParent->IsBlack());
@@ -1021,15 +1021,15 @@ bool FixupTaggedRBDeleteLeft(TaggedRBNode*& root, TaggedRBNode*& x, TaggedRBNode
         if (w->right != 0) {
             w->right->parentAndColor |= 1;
         }
-        BSTIntrusiveRBTree_Rotate_ScrapHeap(root, xParent);
+        BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight(root, xParent);
         done = true;
     }
     return done;
 }
-}   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_ScrapHeap
+}   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight
 
 // @f4 0x141b14d90
-namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_ScrapHeap_2 {
+namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft {
 struct TaggedRBNode {
     TaggedRBNode** rootPtr;
     uint64_t entryField0;
@@ -1071,8 +1071,8 @@ struct TaggedRBNode {
     }
 };
 
-extern void BSTIntrusiveRBTree_Rotate_ScrapHeap(TaggedRBNode*& root, TaggedRBNode* node);
-extern void BSTIntrusiveRBTree_Rotate_ScrapHeap_2(TaggedRBNode*& root, TaggedRBNode* node);
+extern void BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight(TaggedRBNode*& root, TaggedRBNode* node);
+extern void BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft(TaggedRBNode*& root, TaggedRBNode* node);
 
 static inline void RotateInline(TaggedRBNode*& root, TaggedRBNode* node) {
     TaggedRBNode* y = node->left;
@@ -1114,7 +1114,7 @@ bool FixupTaggedRBDeleteRight(TaggedRBNode*& root, TaggedRBNode*& x, TaggedRBNod
         if (wr == 0 || wr->IsBlack()) {
             wl->parentAndColor |= 1;
             w->parentAndColor &= ~static_cast<uintptr_t>(1);
-            BSTIntrusiveRBTree_Rotate_ScrapHeap(root, w);
+            BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight(root, w);
             w = xParent->left;
         }
         w->SetBlackMasked(xParent->IsBlack());
@@ -1122,15 +1122,15 @@ bool FixupTaggedRBDeleteRight(TaggedRBNode*& root, TaggedRBNode*& x, TaggedRBNod
         if (w->left != 0) {
             w->left->parentAndColor |= 1;
         }
-        BSTIntrusiveRBTree_Rotate_ScrapHeap_2(root, xParent);
+        BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft(root, xParent);
         done = true;
     }
     return done;
 }
-}   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_ScrapHeap_2
+}   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft
 
 // @f4 0x141b14ed0
-namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_ScrapHeap {
+namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight {
 struct TaggedRBNode {
     uint64_t entryField0;
     uint64_t entryField1;
@@ -1228,10 +1228,10 @@ bool FixupTaggedRBInsertLeft(TaggedRBNode*& root, TaggedRBNode*& x, TaggedRBNode
         return true;
     }
 }
-}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_ScrapHeap
+}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight
 
 // @f4 0x141b15020
-namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_ScrapHeap_2 {
+namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft {
 struct TaggedRBNode {
     uint64_t entryField0;
     uint64_t entryField1;
@@ -1329,10 +1329,10 @@ bool FixupTaggedRBInsertRight(TaggedRBNode*& root, TaggedRBNode*& x, TaggedRBNod
         return true;
     }
 }
-}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_ScrapHeap_2
+}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft
 
 // @f4 0x141b15170
-namespace ns_BSTIntrusiveRBTree_Rotate_ScrapHeap {
+namespace ns_BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight {
 // Left rotation of a red-black tree about a_node: the parent pointer shares its word with the colour bit (bit 0).
 struct TreeNode
 {
@@ -1357,10 +1357,10 @@ struct Tree
 {
 	TreeNode* root;
 
-	void BSTIntrusiveRBTree_Rotate_ScrapHeap(TreeNode* a_node);
+	void BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight(TreeNode* a_node);
 };
 
-void Tree::BSTIntrusiveRBTree_Rotate_ScrapHeap(TreeNode* a_node)
+void Tree::BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight(TreeNode* a_node)
 {
 	TreeNode* pivot = a_node->right;
 	TreeNode* parent = a_node->GetParent();
@@ -1378,10 +1378,10 @@ void Tree::BSTIntrusiveRBTree_Rotate_ScrapHeap(TreeNode* a_node)
 		parent->right = pivot;
 	pivot->SetParent(parent);
 }
-}   // namespace ns_BSTIntrusiveRBTree_Rotate_ScrapHeap
+}   // namespace ns_BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight
 
 // @f4 0x141b151e0
-namespace ns_BSTIntrusiveRBTree_Rotate_ScrapHeap_2 {
+namespace ns_BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft {
 // A red-black tree node.  src: reasoned name
 // (the link block starts at +0x28: left, right, parent; the parent pointer's
 // low bit carries the node colour)
@@ -1404,7 +1404,7 @@ static inline void SetParent(TreeNode* node, TreeNode* parent)
 // Rotates the subtree rooted at x to the right, relinking x's left child in its
 // place and keeping every parent pointer's colour bit.  src: reasoned name
 // (red-black tree right rotation; the first argument is the tree's root slot)
-void BSTIntrusiveRBTree_Rotate_ScrapHeap_2(TreeNode** root, TreeNode* x)
+void BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft(TreeNode** root, TreeNode* x)
 {
     TreeNode* y = x->left;
     TreeNode* parent = x->parent;
@@ -1429,7 +1429,7 @@ void BSTIntrusiveRBTree_Rotate_ScrapHeap_2(TreeNode** root, TreeNode* x)
 
     SetParent(y, parent);
 }
-}   // namespace ns_BSTIntrusiveRBTree_Rotate_ScrapHeap_2
+}   // namespace ns_BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft
 
 // @f4 0x141b15250
 namespace ns_std_move_ScrapHeap_FreeTreeNode {
@@ -1532,8 +1532,8 @@ inline bool IsRed(ScrapHeap_FreeTreeNode *node)
     return ~(unsigned int)node->ParentAndBlack & 1;
 }
 
-char BSTIntrusiveRBTree_ResolveInsertUpwards_ScrapHeap(ScrapHeap_FreeTreeNode **arpTreeRoot, ScrapHeap_FreeTreeNode **pcurrent, ScrapHeap_FreeTreeNode **pparent, ScrapHeap_FreeTreeNode *pnode);
-char BSTIntrusiveRBTree_ResolveInsertUpwards_ScrapHeap_2(ScrapHeap_FreeTreeNode **arpTreeRoot, ScrapHeap_FreeTreeNode **pcurrent, ScrapHeap_FreeTreeNode **pparent, ScrapHeap_FreeTreeNode *pnode);
+char BSTIntrusiveRBTree_ResolveInsertUpwards_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight(ScrapHeap_FreeTreeNode **arpTreeRoot, ScrapHeap_FreeTreeNode **pcurrent, ScrapHeap_FreeTreeNode **pparent, ScrapHeap_FreeTreeNode *pnode);
+char BSTIntrusiveRBTree_ResolveInsertUpwards_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft(ScrapHeap_FreeTreeNode **arpTreeRoot, ScrapHeap_FreeTreeNode **pcurrent, ScrapHeap_FreeTreeNode **pparent, ScrapHeap_FreeTreeNode *pnode);
 
 void BSTIntrusiveRBTree_Insert_ScrapHeap(ScrapHeap_FreeTreeNode **arpTreeRoot, ScrapHeap_FreeTreeNode *apInsertNode, ScrapHeap_FreeTreeNode **arpCurrent) {
     ScrapHeap_FreeTreeNode *pCurrent = *arpTreeRoot;
@@ -1588,9 +1588,9 @@ void BSTIntrusiveRBTree_Insert_ScrapHeap(ScrapHeap_FreeTreeNode **arpTreeRoot, S
                 ScrapHeap_FreeTreeNode *pnode = (ScrapHeap_FreeTreeNode *)((unsigned __int64)pParent->ParentAndBlack & 0xFFFFFFFFFFFFFFFEuLL);
                 char result;
                 if (pParent == pnode->pLeftNode) {
-                    result = BSTIntrusiveRBTree_ResolveInsertUpwards_ScrapHeap(arpTreeRoot, &pcurrent, &pparent, pnode);
+                    result = BSTIntrusiveRBTree_ResolveInsertUpwards_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight(arpTreeRoot, &pcurrent, &pparent, pnode);
                 } else {
-                    result = BSTIntrusiveRBTree_ResolveInsertUpwards_ScrapHeap_2(arpTreeRoot, &pcurrent, &pparent, pnode);
+                    result = BSTIntrusiveRBTree_ResolveInsertUpwards_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft(arpTreeRoot, &pcurrent, &pparent, pnode);
                 }
                 if (result) {
                     break;
@@ -1604,7 +1604,7 @@ void BSTIntrusiveRBTree_Insert_ScrapHeap(ScrapHeap_FreeTreeNode **arpTreeRoot, S
 }   // namespace ns_BSTIntrusiveRBTree_Insert_ScrapHeap
 
 // @f4 0x141b15580
-namespace ns_BSTIntrusiveRBTree_Remove_ScrapHeap_FreeTreeNode {
+namespace ns_BSTIntrusiveRBTree_Remove_ScrapHeap {
 struct TaggedRBNode {
     uint64_t entryField0;
     uint64_t entryField1;
@@ -1646,8 +1646,8 @@ struct TaggedRBNode {
     }
 };
 
-extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_ScrapHeap(TaggedRBNode** rootPtr, TaggedRBNode*& x, TaggedRBNode*& xParent);
-extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_ScrapHeap_2(TaggedRBNode** rootPtr, TaggedRBNode*& x, TaggedRBNode*& xParent);
+extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight(TaggedRBNode** rootPtr, TaggedRBNode*& x, TaggedRBNode*& xParent);
+extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft(TaggedRBNode** rootPtr, TaggedRBNode*& x, TaggedRBNode*& xParent);
 
 // src: reasoned name (intrusive red-black tree node unlink with bit-0 color tag)
 void UnlinkTaggedRBNode(TaggedRBNode* node) {
@@ -1730,9 +1730,9 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
         bool done = false;
         while (!done && cx != *rootPtr && (cx == 0 || cx->IsBlack())) {
             if (cx == cp->left) {
-                done = BSTIntrusiveRBTree_RebalanceAfterRemove_ScrapHeap(rootPtr, x, xParent);
+                done = BSTIntrusiveRBTree_RebalanceAfterRemove_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight(rootPtr, x, xParent);
             } else {
-                done = BSTIntrusiveRBTree_RebalanceAfterRemove_ScrapHeap_2(rootPtr, x, xParent);
+                done = BSTIntrusiveRBTree_RebalanceAfterRemove_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft(rootPtr, x, xParent);
             }
             if (!done) {
                 cx = x;
@@ -1746,4 +1746,4 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
         }
     }
 }
-}   // namespace ns_BSTIntrusiveRBTree_Remove_ScrapHeap_FreeTreeNode
+}   // namespace ns_BSTIntrusiveRBTree_Remove_ScrapHeap

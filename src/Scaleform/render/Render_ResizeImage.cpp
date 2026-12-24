@@ -606,7 +606,7 @@ void CopyPixel24To32(uint8_t* destination, const uint8_t* source)
 }   // namespace ns_Scaleform_Render_PixelFilterBoxRGBtoRGBA32
 
 // @f4 0x14242f190
-namespace ns_Scaleform_ArrayUnsafeBase_Reserve_Render_ResizeImage {
+namespace ns_Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH {
 class HeapAllocator
 {
 public:
@@ -627,14 +627,14 @@ public:
 
 extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
 
-struct Buffer_14242f190
+struct Buffer
 {
     void* data;
     unsigned long long used;
     unsigned long long capacity;
 };
 
-void Scaleform_ArrayUnsafeBase_Reserve_Render_ResizeImage(Buffer_14242f190* buffer, unsigned long long size, unsigned long long extra)
+void Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH(Buffer* buffer, unsigned long long size, unsigned long long extra)
 {
     if (size > buffer->capacity)
     {
@@ -645,7 +645,7 @@ void Scaleform_ArrayUnsafeBase_Reserve_Render_ResizeImage(Buffer_14242f190* buff
     }
     buffer->used = 0;
 }
-}   // namespace ns_Scaleform_ArrayUnsafeBase_Reserve_Render_ResizeImage
+}   // namespace ns_Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH
 
 // @f4 0x14242f240
 namespace ns_Scaleform_ArrayUnsafeBase_short_Scaleform_AllocatorGH_short_2_Reserve {
@@ -772,9 +772,9 @@ void ArrayUnsafeBase<int, AllocatorGH<int, 2> >::Reserve(unsigned __int64 cap, u
 }   // namespace ns_Scaleform_ArrayUnsafeBase_int_Scaleform_AllocatorGH_int_2_Reserve
 
 // @f4 0x14242f3a0
-namespace ns_Scaleform_ArrayUnsafeBase_Resize_Render_ResizeImage {
+namespace ns_Scaleform_ArrayUnsafeBase_Resize_AllocatorGH {
 extern "C" {
-    void Scaleform_ArrayUnsafeBase_Reserve_Render_ResizeImage(void* param1);
+    void Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH(void* param1);
 }
 
 struct TargetObject {
@@ -782,15 +782,15 @@ struct TargetObject {
     void* unk_field_1;
 };
 
-void Scaleform_ArrayUnsafeBase_Resize_Render_ResizeImage(TargetObject* self, void* arg_rdx) {
+void Scaleform_ArrayUnsafeBase_Resize_AllocatorGH(TargetObject* self, void* arg_rdx) {
     void* rdi = arg_rdx;
     TargetObject* rbx = self;
 
-    Scaleform_ArrayUnsafeBase_Reserve_Render_ResizeImage(rbx);
+    Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH(rbx);
 
     rbx->unk_field_1 = rdi;
 }
-}   // namespace ns_Scaleform_ArrayUnsafeBase_Resize_Render_ResizeImage
+}   // namespace ns_Scaleform_ArrayUnsafeBase_Resize_AllocatorGH
 
 // @f4 0x14242f3d0
 namespace ns_Scaleform_ArrayUnsafeBase_short_Scaleform_AllocatorGH_short_2_Resize {
@@ -849,16 +849,16 @@ enum ResizeImageType { // src: PC_PDB_2019 0x14242f430
 };
 
 extern "C" {
-void Scaleform_Render_ResizeImageTwoPass_Render_ResizeImage(unsigned char* pDst, int dstWidth, int dstHeight, int dstPitch,
+void Scaleform_Render_ResizeImageTwoPass_PixelFilterGray8(unsigned char* pDst, int dstWidth, int dstHeight, int dstPitch,
                    const unsigned char* pSrc, int srcWidth, int srcHeight, int srcPitch,
                    const void* filterX, const void* filterY, const ImageFilterLut& lut);
-void Scaleform_Render_ResizeImageTwoPass_Render_ResizeImage_2(unsigned char* pDst, int dstWidth, int dstHeight, int dstPitch,
+void Scaleform_Render_ResizeImageTwoPass_PixelFilterRGB24(unsigned char* pDst, int dstWidth, int dstHeight, int dstPitch,
                    const unsigned char* pSrc, int srcWidth, int srcHeight, int srcPitch,
                    const void* filterX, const void* filterY, const ImageFilterLut& lut);
-void Scaleform_Render_ResizeImageTwoPass_Render_ResizeImage_3(unsigned char* pDst, int dstWidth, int dstHeight, int dstPitch,
+void Scaleform_Render_ResizeImageTwoPass_PixelFilterRGB24toRGBA32(unsigned char* pDst, int dstWidth, int dstHeight, int dstPitch,
                    const unsigned char* pSrc, int srcWidth, int srcHeight, int srcPitch,
                    const void* filterX, const void* filterY, const ImageFilterLut& lut);
-void Scaleform_Render_ResizeImageTwoPass_Render_ResizeImage_4(unsigned char* pDst, int dstWidth, int dstHeight, int dstPitch,
+void Scaleform_Render_ResizeImageTwoPass_PixelFilterRGBA32(unsigned char* pDst, int dstWidth, int dstHeight, int dstPitch,
                    const unsigned char* pSrc, int srcWidth, int srcHeight, int srcPitch,
                    const void* filterX, const void* filterY, const ImageFilterLut& lut);
 }
@@ -873,19 +873,19 @@ void ResizeImage(unsigned char* pDst, int dstWidth, int dstHeight, int dstPitch,
         switch (type)
         {
         case ResizeRgbToRgb:
-            Scaleform_Render_ResizeImageTwoPass_Render_ResizeImage_2(pDst, dstWidth, dstHeight, dstPitch, pSrc, srcWidth, srcHeight, srcPitch,
+            Scaleform_Render_ResizeImageTwoPass_PixelFilterRGB24(pDst, dstWidth, dstHeight, dstPitch, pSrc, srcWidth, srcHeight, srcPitch,
                           &filter, &filter, lut);
             break;
         case ResizeRgbaToRgba:
-            Scaleform_Render_ResizeImageTwoPass_Render_ResizeImage_4(pDst, dstWidth, dstHeight, dstPitch, pSrc, srcWidth, srcHeight, srcPitch,
+            Scaleform_Render_ResizeImageTwoPass_PixelFilterRGBA32(pDst, dstWidth, dstHeight, dstPitch, pSrc, srcWidth, srcHeight, srcPitch,
                           &filter, &filter, lut);
             break;
         case ResizeRgbToRgba:
-            Scaleform_Render_ResizeImageTwoPass_Render_ResizeImage_3(pDst, dstWidth, dstHeight, dstPitch, pSrc, srcWidth, srcHeight, srcPitch,
+            Scaleform_Render_ResizeImageTwoPass_PixelFilterRGB24toRGBA32(pDst, dstWidth, dstHeight, dstPitch, pSrc, srcWidth, srcHeight, srcPitch,
                           &filter, &filter, lut);
             break;
         case ResizeGray:
-            Scaleform_Render_ResizeImageTwoPass_Render_ResizeImage(pDst, dstWidth, dstHeight, dstPitch, pSrc, srcWidth, srcHeight, srcPitch,
+            Scaleform_Render_ResizeImageTwoPass_PixelFilterGray8(pDst, dstWidth, dstHeight, dstPitch, pSrc, srcWidth, srcHeight, srcPitch,
                           &filter, &filter, lut);
             break;
         }

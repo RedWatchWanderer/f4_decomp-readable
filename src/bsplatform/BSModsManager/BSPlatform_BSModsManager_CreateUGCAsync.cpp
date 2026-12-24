@@ -9,7 +9,7 @@
 #include <functional>
 #include <new>
 
-extern const char string_117[];
+extern const char str_vector_T_too_long[];
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 
 struct ContentString {
@@ -150,43 +150,43 @@ struct CategoryName {
 };
 } // namespace bnet
 // Each append receives the buffer, source and length. The category push receives an rvalue by address.
-extern void bnet_impl_detail_FixedString_Append_BSModsManager_10(void *, const char *, size_t);
-extern void bnet_impl_FixedVector_push_back_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(void *, bnet::CategoryName &&);
-extern void bnet_impl_detail_FixedString_Append_BSModsManager_12(void *, const char *, size_t);
+extern void bnet_impl_detail_FixedString_Append_64_uint64(void *, const char *, size_t);
+extern void bnet_impl_FixedVector_push_back_FixedString_64(void *, bnet::CategoryName &&);
+extern void bnet_impl_detail_FixedString_Append_128_uint64(void *, const char *, size_t);
 extern size_t bnet_impl_StringUtil_CodePointLength_char(const char *);
 extern void *bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity, bnet_Logger_s_maxDetail;
-extern const char string_2710[];
+extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 extern void bnet_Logger_Log_bnet_BdkMemoryLogT(int, const char *, ...);
 extern const char *BSPlatform_GetProductName();
 // The platform conversion takes and returns a 32-bit enum.
 extern int BSPlatform_GetBDKPlatform(int);
 // Both storage calls pass the vector header and an element count.
 extern void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reallocate(void *, size_t);
-extern void bnet_impl_FixedVector_CopyStaticToDynamic_BSModsManager_2(void *, size_t);
+extern void bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(void *, size_t);
 
 static __forceinline void assignProduct(bnet::EditString<128> &dest,
                                         const char *currency) {
   dest.clear();
   if (!currency) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-      bnet_Logger_Log_bnet_BdkMemoryLogT(4, string_2710, "Appending FixedString with nullptr");
+      bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
     return;
   }
-  bnet_impl_detail_FixedString_Append_BSModsManager_12(&dest, currency, bnet_impl_StringUtil_CodePointLength_char(currency));
+  bnet_impl_detail_FixedString_Append_128_uint64(&dest, currency, bnet_impl_StringUtil_CodePointLength_char(currency));
 }
 
 __forceinline bnet::CategoryName::CategoryName(const char *text) {
   clear();
   if (!text) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-      bnet_Logger_Log_bnet_BdkMemoryLogT(4, string_2710, "Appending FixedString with nullptr");
+      bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
   } else
-    bnet_impl_detail_FixedString_Append_BSModsManager_10(this, text, bnet_impl_StringUtil_CodePointLength_char(text));
+    bnet_impl_detail_FixedString_Append_64_uint64(this, text, bnet_impl_StringUtil_CodePointLength_char(text));
 }
 
 static __forceinline void addCategory(bnet::UgcCreationInfo &info, const char *text) {
-  bnet_impl_FixedVector_push_back_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(&info.m_categories, bnet::CategoryName(text));
+  bnet_impl_FixedVector_push_back_FixedString_64(&info.m_categories, bnet::CategoryName(text));
 }
 
 struct CreateCallback;
@@ -274,11 +274,11 @@ public:
 struct Operation;
 // The proxy starts with the observer that receives the release and copy calls.
 extern void bnet_impl_Observer_Release(Operation *);
-extern void bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(Operation *, const Operation *);
+extern void bnet_AsyncOperationProxy_ctor(Operation *, const Operation *);
 struct Operation {
   void *observer[3];
   uint64_t id;
-  Operation(const Operation &o) { bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(this, &o); }
+  Operation(const Operation &o) { bnet_AsyncOperationProxy_ctor(this, &o); }
   ~Operation() { bnet_impl_Observer_Release(this); }
 };
 class BSAsyncRequestBase {
@@ -389,7 +389,7 @@ static __forceinline void grow(bnet::Platforms &p, size_t extra) {
   if (size_t(p.end - p.last) < extra) {
     const size_t limit = size_t(-1) / sizeof(int);
     if (limit - p.size() < extra)
-      std::_Xlength_error(string_117);
+      std::_Xlength_error(str_vector_T_too_long);
     const size_t required = p.size() + extra;
     size_t capacity = p.capacity();
     size_t target = capacity;
@@ -424,7 +424,7 @@ static __forceinline void addPlatform(bnet::Platforms &p, const int &platform) {
   } else {
     size_t newSize = p.count + 1;
     if (newSize > 10) {
-      bnet_impl_FixedVector_CopyStaticToDynamic_BSModsManager_2(&p, newSize);
+      bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(&p, newSize);
       pushPlatform(p, platform);
     } else {
       new (&p.items[newSize - 1]) int(platform);

@@ -63,7 +63,7 @@ struct hkLocalPointerMap {
     hkLocalPointerMap* hkLocalPointerMap_int_int_hkContainerHeapAllocator_ctor(int numKeys);
 };
 int hkMapBase_getSizeInBytesFor(int numKeys);
-void hkMapBase_init_hkMap(void* self, void* buf, int bytes);
+void hkMapBase_init_uint64(void* self, void* buf, int bytes);
 
 hkLocalPointerMap* hkLocalPointerMap::hkLocalPointerMap_int_int_hkContainerHeapAllocator_ctor(int numKeys)
 {
@@ -71,7 +71,7 @@ hkLocalPointerMap* hkLocalPointerMap::hkLocalPointerMap_int_int_hkContainerHeapA
     m_sizeInBytes = bytes;
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     m_storage = stack->fastBlockAlloc(bytes);
-    hkMapBase_init_hkMap(this, m_storage, m_sizeInBytes);
+    hkMapBase_init_uint64(this, m_storage, m_sizeInBytes);
     return this;
 }
 }   // namespace ns_hkLocalPointerMap_int_int_hkContainerHeapAllocator_ctor
@@ -108,11 +108,11 @@ public:
             hkArrayUtil::_reserve(alloc, this, req, sizeof(T));
         }
     }
-    void _append_1419bbce0(hkMemoryAllocator& alloc, const T* t, int numtoinsert);
+    void append(hkMemoryAllocator& alloc, const T* t, int numtoinsert);
 };
 
 template <>
-void hkArrayBase<float>::_append_1419bbce0(hkMemoryAllocator& alloc, const float* t, int numtoinsert) {
+void hkArrayBase<float>::append(hkMemoryAllocator& alloc, const float* t, int numtoinsert) {
     int newSize = m_size + numtoinsert;
     if (newSize > getCapacity()) {
         _reserve(alloc, newSize);
@@ -281,24 +281,24 @@ template void hkArrayBase<hkbGeneratorSyncInfo*>::_append(hkMemoryAllocator& all
 
 // @f4 0x1419bbf10
 namespace ns_hkArrayBase_hkbGenerator_reserve {
-struct HashSlot_1419b2cd0;
-struct HashTable_1419b2cd0;
+struct HashSlot;
+struct HashTable;
 
-struct HashSlot_1419bbf10
+struct LocalHashSlot
 {
     uint32_t value;
 };
 
-struct HashTable_1419bbf10
+struct LocalHashTable
 {
     int unk00;
     int unk04;
     int unk08;
     uint32_t count;
 };
-void hkArrayUtil_reserve(HashSlot_1419b2cd0*,void*,HashTable_1419b2cd0*,int,int);
+void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-HashSlot_1419bbf10* hkArrayBase_hkbGenerator_reserve(HashTable_1419bbf10* table, HashSlot_1419bbf10* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkbGenerator_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
 {
     const int count = table->count & 0x3FFFFFFF;
     if (count < capacity)
@@ -306,7 +306,7 @@ HashSlot_1419bbf10* hkArrayBase_hkbGenerator_reserve(HashTable_1419bbf10* table,
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot_1419b2cd0*)slot, key, (HashTable_1419b2cd0*)table, capacity, 8);
+        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
     }
     else
     {
@@ -318,24 +318,24 @@ HashSlot_1419bbf10* hkArrayBase_hkbGenerator_reserve(HashTable_1419bbf10* table,
 
 // @f4 0x1419bbf60
 namespace ns_hkArrayBase_hkbGeneratorSyncInfo_reserve {
-struct HashSlot_1419b2cd0;
-struct HashTable_1419b2cd0;
+struct HashSlot;
+struct HashTable;
 
-struct HashSlot_1419bbf60
+struct LocalHashSlot
 {
     uint32_t value;
 };
 
-struct HashTable_1419bbf60
+struct LocalHashTable
 {
     int unk00;
     int unk04;
     int unk08;
     uint32_t count;
 };
-void hkArrayUtil_reserve(HashSlot_1419b2cd0*,void*,HashTable_1419b2cd0*,int,int);
+void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-HashSlot_1419bbf60* hkArrayBase_hkbGeneratorSyncInfo_reserve(HashTable_1419bbf60* table, HashSlot_1419bbf60* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkbGeneratorSyncInfo_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
 {
     const int count = table->count & 0x3FFFFFFF;
     if (count < capacity)
@@ -343,7 +343,7 @@ HashSlot_1419bbf60* hkArrayBase_hkbGeneratorSyncInfo_reserve(HashTable_1419bbf60
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot_1419b2cd0*)slot, key, (HashTable_1419b2cd0*)table, capacity, 8);
+        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
     }
     else
     {

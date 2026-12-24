@@ -25,8 +25,8 @@ namespace ns_MovementPathManagerAgentStaticAvoider_PathManagerUpdate {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 // The location constructors return their destination, which the assignment takes directly.
-extern BSPathingLocation *BSPathingLocation_ctor_void(BSPathingLocation *);
-extern BSPathingLocation *BSPathingLocation_ctor_NiPoint3_BSPathingLocation(BSPathingLocation *, const NiPoint3 &,
+extern BSPathingLocation *BSPathingLocation_ctor(BSPathingLocation *);
+extern BSPathingLocation *BSPathingLocation_ctor_NiPoint3(BSPathingLocation *, const NiPoint3 &,
                                         const BSPathingLocation &);
 extern BSPathingLocation &BSPathingLocation_operator_assign(BSPathingLocation *, const BSPathingLocation &);
 extern void BSPathingLocation_dtor(BSPathingLocation *);
@@ -230,12 +230,12 @@ void MovementPathManagerAgentStaticAvoider::PathManagerUpdate(
                 }
             }
             BSPathingLocation actorLoc;
-            BSPathingLocation_ctor_void(&actorLoc);
+            BSPathingLocation_ctor(&actorLoc);
             queries = *reinterpret_cast<const MovementLocationQueries *const *>(pMovementState);
             queries->GetPathingLocation(pMovementState, actorLoc);
             BSPathingLocation failure;
             BSPathingLocation_operator_assign(&arReturnData.FailureLocation,
-                          *BSPathingLocation_ctor_NiPoint3_BSPathingLocation(&failure, nodeLocation, actorLoc));
+                          *BSPathingLocation_ctor_NiPoint3(&failure, nodeLocation, actorLoc));
             BSPathingLocation_dtor(&failure);
             arReturnData.fFailureRadius = fDefaultStaticAvoidNodeRadiusSC.uValue.f;
             BSPathingLocation_dtor(&actorLoc);

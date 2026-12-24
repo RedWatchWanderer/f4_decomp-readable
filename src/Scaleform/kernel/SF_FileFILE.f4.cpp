@@ -3,7 +3,7 @@
 #include <stdio.h>
 
 // @f4 0x14241bf70
-namespace ns_Scaleform_FILEFile_ctor_Scaleform_String_int_int {
+namespace ns_Scaleform_FILEFile_ctor_String {
 struct _iobuf;
 
 extern const void* Scaleform_RefCountImplCore_vftable[];
@@ -68,10 +68,10 @@ namespace Scaleform
         init();
     }
 }
-}   // namespace ns_Scaleform_FILEFile_ctor_Scaleform_String_int_int
+}   // namespace ns_Scaleform_FILEFile_ctor_String
 
 // @f4 0x14241c060
-namespace ns_Scaleform_FILEFile_ctor_char_int_int {
+namespace ns_Scaleform_FILEFile_ctor_char {
 extern "C" const void* const Scaleform_RefCountImplCore_vftable[];
 extern "C" const void* const Scaleform_FILEFile_vftable[];
 
@@ -118,4 +118,4 @@ FILEFile::FILEFile(const char* path, int flags, int)
     init();
 }
 }
-}   // namespace ns_Scaleform_FILEFile_ctor_char_int_int
+}   // namespace ns_Scaleform_FILEFile_ctor_char

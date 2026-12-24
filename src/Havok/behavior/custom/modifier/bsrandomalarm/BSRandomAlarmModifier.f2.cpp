@@ -13,10 +13,10 @@ struct Object
 	unsigned int u60;
 };
 
-extern char string_2374[];
-extern char string_2375[];
-extern char string_2376[];
-extern char string_2377[];
+extern char str_m_alarmTimeSecondsMin_must_be_greater_th[];
+extern char str_m_alarmTimeSecondsMax_must_be_greater_th[];
+extern char str_m_alarmTimeSecondsMin_must_be_less_than[];
+extern char str_Event_to_send_must_be_valid[];
 void hkStringPtr_operator_assign_char(unsigned __int64, void*, float);
 
 unsigned char BSRandomAlarmModifier_isValid(Object* apThis, void*, unsigned __int64 auiArg2)
@@ -24,23 +24,23 @@ unsigned char BSRandomAlarmModifier_isValid(Object* apThis, void*, unsigned __in
 	float v0 = apThis->f58;
 	if (v0 < 0.0f)
 	{
-	hkStringPtr_operator_assign_char(auiArg2, string_2374, 0.0f);
+	hkStringPtr_operator_assign_char(auiArg2, str_m_alarmTimeSecondsMin_must_be_greater_th, 0.0f);
 	return 0;
 	}
 	float v1 = apThis->f5c;
 	if (v1 < 0.0f)
 	{
-	hkStringPtr_operator_assign_char(auiArg2, string_2375, 0.0f);
+	hkStringPtr_operator_assign_char(auiArg2, str_m_alarmTimeSecondsMax_must_be_greater_th, 0.0f);
 	return 0;
 	}
 	if (v0 > v1)
 	{
-	hkStringPtr_operator_assign_char(auiArg2, string_2376, 0.0f);
+	hkStringPtr_operator_assign_char(auiArg2, str_m_alarmTimeSecondsMin_must_be_less_than, 0.0f);
 	return 0;
 	}
 	if (apThis->u60 == 0xffffffff)
 	{
-	hkStringPtr_operator_assign_char(auiArg2, string_2377, 0.0f);
+	hkStringPtr_operator_assign_char(auiArg2, str_Event_to_send_must_be_valid, 0.0f);
 	return 0;
 	}
 	return 1;

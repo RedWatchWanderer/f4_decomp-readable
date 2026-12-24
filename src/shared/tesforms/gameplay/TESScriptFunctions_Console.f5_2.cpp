@@ -113,7 +113,7 @@ struct CameraRoot {
 };
 extern Scene *BSShaderManager_St;
 extern CameraRoot *Main_spWorldRoot;
-BSOcclusionPlane *BSOcclusionPlane_ctor_NiPoint3_NiPoint2_NiMatrix3(void *, const NiPoint3 &, const NiPoint2 &,
+BSOcclusionPlane *BSOcclusionPlane_ctor_NiPoint3(void *, const NiPoint3 &, const NiPoint2 &,
                                 const NiMatrix3 &);
 
 class Script : public TESForm {
@@ -158,7 +158,7 @@ bool Script::AddOcclusionPlane(const SCRIPT_PARAMETER *apParameters,
     product.store(kcamerarot);
     void *memory = MemoryManager::Instance().Allocate(0x130, 16, true);
     NiPointer<BSOcclusionPlane> plane(
-        memory ? BSOcclusionPlane_ctor_NiPoint3_NiPoint2_NiMatrix3(memory, kpos, ksize, kcamerarot) : 0);
+        memory ? BSOcclusionPlane_ctor_NiPoint3(memory, kpos, ksize, kcamerarot) : 0);
     BSShaderManager_St->portalGraph->AddOccluder(plane.m_pObject);
   }
   return true;

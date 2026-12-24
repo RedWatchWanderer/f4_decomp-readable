@@ -4,7 +4,7 @@
 #include "havok_base.h"
 
 // @f4 0x1414fe290
-namespace ns_hknpCompressedHeightFieldShape_ctor_hknpHeightFieldShapeCinfo_hknpHeightFieldShape {
+namespace ns_hknpCompressedHeightFieldShape_ctor_hknpHeightFieldShape {
 struct hknpShapeCollector;
 namespace hknpShapeType { enum Enum : int; }
 class hknpShapeSignals;
@@ -108,10 +108,10 @@ hknpCompressedHeightFieldShape::hknpCompressedHeightFieldShape(
         }
     }
 }
-}   // namespace ns_hknpCompressedHeightFieldShape_ctor_hknpHeightFieldShapeCinfo_hknpHeightFieldShape
+}   // namespace ns_hknpCompressedHeightFieldShape_ctor_hknpHeightFieldShape
 
 // @f4 0x1414fe5c0
-namespace ns_hknpCompressedHeightFieldShape_ctor_hknpCompressedHeightFieldShape {
+namespace ns_hknpCompressedHeightFieldShape_ctor_hkArray_ushort {
 struct hknpCollisionDispatchType
 {
     enum Enum
@@ -166,10 +166,10 @@ hknpCompressedHeightFieldShape::hknpCompressedHeightFieldShape(const hknpHeightF
     if (shapeTags)
         m_shapeTags = *shapeTags;
 }
-}   // namespace ns_hknpCompressedHeightFieldShape_ctor_hknpCompressedHeightFieldShape
+}   // namespace ns_hknpCompressedHeightFieldShape_ctor_hkArray_ushort
 
 // @f4 0x1414fe7a0
-namespace ns_hknpCompressedHeightFieldShape_ctor_hknpCompressedHeightFieldShape_2 {
+namespace ns_hknpCompressedHeightFieldShape_ctor_hkArray_float {
 struct hknpShapeCollector;
 namespace hknpShapeType { enum Enum : int; }
 class hknpShapeSignals;
@@ -260,4 +260,4 @@ hknpCompressedHeightFieldShape::hknpCompressedHeightFieldShape(const hknpHeightF
         m_storage[i]=static_cast<hkUint16>((samples[i]-m_offset)/m_scale);
     if (shapeTags) m_shapeTags=*shapeTags;
 }
-}   // namespace ns_hknpCompressedHeightFieldShape_ctor_hknpCompressedHeightFieldShape_2
+}   // namespace ns_hknpCompressedHeightFieldShape_ctor_hkArray_float

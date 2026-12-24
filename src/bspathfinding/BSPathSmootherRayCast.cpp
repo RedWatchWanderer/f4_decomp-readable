@@ -1,4 +1,7 @@
 // Functions of bspathfinding/BSPathSmootherRayCast in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
@@ -7,9 +10,12 @@
 #include <stdint.h>
 #include "NiRefObject.h"
 #include "BSTArray.h"
+#include "NiPoint3.h"
+#include <math.h>
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
+#include <xmmintrin.h>
 
 // @f4 0x14252a0e0
 namespace ns_IPathSmootherRayCast_dtor {
@@ -116,10 +122,10 @@ bool PathSmootherRayCastUsePreferredTris_CheckSegmentAgainstNavMesh(PathSmoother
 // @f4 0x14252a1e0
 namespace ns_PathSmootherRayCastUseTrianglePath_ctor {
 struct NavTriangle;
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned *, NavTriangle *, unsigned);
+extern void BSCRC32_GenerateCRC_uint64(unsigned *, NavTriangle *, unsigned);
 template <class T> struct TriangleMap {
-  void BSTScatterTableBase_ctor_BSPathSmootherRayCast(unsigned);
-  explicit TriangleMap(unsigned count) { BSTScatterTableBase_ctor_BSPathSmootherRayCast(count); }
+  void BSTScatterTableBase_ctor_BSNavmeshTriangle(unsigned);
+  explicit TriangleMap(unsigned count) { BSTScatterTableBase_ctor_BSNavmeshTriangle(count); }
   struct Entry {
     NavTriangle *key;
     T value;
@@ -197,7 +203,7 @@ struct RayOptions {
   }
 };
 
-extern void BSTScatterTableBase_Rehash_BSPathSmootherRayCast(TriangleMap<unsigned> *);
+extern void BSTScatterTableBase_Rehash_BSNavmeshTriangle(TriangleMap<unsigned> *);
 struct NavLocation;
 class PathSmootherRayCastUseTrianglePath {
   virtual ~PathSmootherRayCastUseTrianglePath();
@@ -222,7 +228,7 @@ PathSmootherRayCastUseTrianglePath::PathSmootherRayCastUseTrianglePath(
       continue;
     TriangleMap<unsigned> &map = table;
     unsigned firstHash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&firstHash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&firstHash, key, 0);
     const unsigned hash = firstHash;
     typedef TriangleMap<unsigned>::Entry Entry;
     for (;;) {
@@ -240,7 +246,7 @@ PathSmootherRayCastUseTrianglePath::PathSmootherRayCastUseTrianglePath(
         Entry *slot = map.getFree(cells);
         if (slot) {
           unsigned homeHash;
-          BSCRC32_GenerateCRC_u_int_u_int64_u_int(&homeHash, entry->key, 0);
+          BSCRC32_GenerateCRC_uint64(&homeHash, entry->key, 0);
           Entry *home = cells + (size_t(homeHash) & (map.capacity - 1));
           if (entry == home) {
             new (slot) Entry(key, value, entry->next);
@@ -258,7 +264,7 @@ PathSmootherRayCastUseTrianglePath::PathSmootherRayCastUseTrianglePath(
           break;
         }
       }
-      BSTScatterTableBase_Rehash_BSPathSmootherRayCast(&map);
+      BSTScatterTableBase_Rehash_BSNavmeshTriangle(&map);
     }
   }
 }
@@ -266,7 +272,7 @@ PathSmootherRayCastUseTrianglePath::PathSmootherRayCastUseTrianglePath(
 
 // @f4 0x14252a410
 namespace ns_PathSmootherRayCastUseTrianglePath_dtor {
-uint64_t BSTScatterTableBase_dtor_BSPathSmootherRayCast(uint64_t);
+uint64_t BSTScatterTableBase_dtor_BSNavmeshTriangle(uint64_t);
 class DispatchInterface_2a {
 public:
 
@@ -281,18 +287,18 @@ uint64_t PathSmootherRayCastUseTrianglePath_dtor(uint64_t arg1)
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(PathSmootherRayCastUseTrianglePath_vftable);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
     if (value2 == 0) {
-        const uint64_t callResult1 = BSTScatterTableBase_dtor_BSPathSmootherRayCast(arg1 + 0x18);
+        const uint64_t callResult1 = BSTScatterTableBase_dtor_BSNavmeshTriangle(arg1 + 0x18);
         *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(IPathSmootherRayCast_vftable);
         return reinterpret_cast<uintptr_t>(IPathSmootherRayCast_vftable);
     }
     const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
     if (atomicValue3 != 0) {
-        const uint64_t callResult1 = BSTScatterTableBase_dtor_BSPathSmootherRayCast(arg1 + 0x18);
+        const uint64_t callResult1 = BSTScatterTableBase_dtor_BSNavmeshTriangle(arg1 + 0x18);
         *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(IPathSmootherRayCast_vftable);
         return reinterpret_cast<uintptr_t>(IPathSmootherRayCast_vftable);
     }
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2a*>(value2)->Invoke(1);
-    BSTScatterTableBase_dtor_BSPathSmootherRayCast(arg1 + 0x18);
+    BSTScatterTableBase_dtor_BSNavmeshTriangle(arg1 + 0x18);
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(IPathSmootherRayCast_vftable);
     return reinterpret_cast<uintptr_t>(IPathSmootherRayCast_vftable);
 }
@@ -400,7 +406,7 @@ public:
     SharedObjectFlags shared;
 };
 
-bool BSNavmeshRaycast_Cast_BSPathSmootherRayCast(SearchRange* range, void* result, SharedObjectFlags* shared) throw();
+bool BSNavmeshRaycast_Cast_EdgeFilterFunctor(SearchRange* range, void* result, SharedObjectFlags* shared) throw();
 
 // src: reasoned name
 bool SharedObjectQuery::PathSmootherActorWidthCast_CheckSegmentAgainstNavMesh(void* first, void* second)
@@ -408,7 +414,7 @@ bool SharedObjectQuery::PathSmootherActorWidthCast_CheckSegmentAgainstNavMesh(vo
     SearchRange range = {first, second};
     SharedObjectFlags copy(shared.object, shared.flagA, shared.flagB);
     void* result;
-    return BSNavmeshRaycast_Cast_BSPathSmootherRayCast(&range, &result, &copy);
+    return BSNavmeshRaycast_Cast_EdgeFilterFunctor(&range, &result, &copy);
 }
 }   // namespace ns_PathSmootherActorWidthCast_CheckSegmentAgainstNavMesh
 
@@ -417,12 +423,12 @@ namespace ns_BSPathSmootherRayCast_SimpleCheckArcAgainstNavMesh {
 typedef int (*ElementCallback)(void* context, void* element);
 
 int BSPathSmootherRayCast_SimpleStraightLineRayCast(void* context, void* element);
-int CheckArcAgainstNavMesh_BSPathSmootherRayCast(ElementCallback callback, void* first, void* second, void* third, void* fourth);
+int CheckArcAgainstNavMesh(ElementCallback callback, void* first, void* second, void* third, void* fourth);
 
 // Runs the walk with the default element callback.
 int BSPathSmootherRayCast_SimpleCheckArcAgainstNavMesh(void* first, void* second, void* third, void* fourth)
 {
-    return CheckArcAgainstNavMesh_BSPathSmootherRayCast(BSPathSmootherRayCast_SimpleStraightLineRayCast, first, second, third, fourth);
+    return CheckArcAgainstNavMesh(BSPathSmootherRayCast_SimpleStraightLineRayCast, first, second, third, fourth);
 }
 }   // namespace ns_BSPathSmootherRayCast_SimpleCheckArcAgainstNavMesh
 
@@ -442,46 +448,46 @@ struct Scratch {
     void* unknown000;
 };
 
-void BSNavmeshRaycast_Cast_BGSProcedureRange(Pack* pack, Scratch* first, Scratch* second, Extra* extra);
+void BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor(Pack* pack, Scratch* first, Scratch* second, Extra* extra);
 
 // Runs the worker on the pair with one scratch slot.
 void BSPathSmootherRayCast_SimpleStraightLineRayCast(Object* object, Arg* arg, Extra* extra)
 {
     Pack pack = { object, arg };
     Scratch scratch;
-    BSNavmeshRaycast_Cast_BGSProcedureRange(&pack, &scratch, &scratch, extra);
+    BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor(&pack, &scratch, &scratch, extra);
 }
 }   // namespace ns_BSPathSmootherRayCast_SimpleStraightLineRayCast
 
 // @f4 0x14252b090
-namespace ns_BSCRC32_CRC_BSNavmeshTriangle_BSNavmeshTriangle_u_int {
+namespace ns_BSCRC32_CRC_BSNavmeshTriangle_BSPathSmootherRayCast {
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
-// BSCRC32_CRC_BSNavmeshTriangle_BSNavmeshTriangle_u_int: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BSNavmeshTriangle_BSNavmeshTriangle_u_int(uint64_t* value, uint32_t seed)
+// BSCRC32_CRC_BSNavmeshTriangle_BSPathSmootherRayCast: hash a 64-bit value with the supplied seed.
+uint32_t BSCRC32_CRC_BSNavmeshTriangle_BSPathSmootherRayCast(uint64_t* value, uint32_t seed)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BSNavmeshTriangle_BSNavmeshTriangle_u_int
+}   // namespace ns_BSCRC32_CRC_BSNavmeshTriangle_BSPathSmootherRayCast
 
 // @f4 0x14252b0b0
-namespace ns_BSCRC32_CRC_BSNavmeshTriangle_BSNavmeshTriangle_u_int_BSIntToType_8 {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t*, uint64_t, uint32_t);
+namespace ns_BSCRC32_CRC_BSNavmeshTriangle_BSIntToType {
+void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
-uint32_t BSCRC32_CRC_BSNavmeshTriangle_BSNavmeshTriangle_u_int_BSIntToType_8(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_BSNavmeshTriangle_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
 {
     uint32_t value;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&value, *source, scale);
+    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
     return value;
 }
-}   // namespace ns_BSCRC32_CRC_BSNavmeshTriangle_BSNavmeshTriangle_u_int_BSIntToType_8
+}   // namespace ns_BSCRC32_CRC_BSNavmeshTriangle_BSIntToType
 
 // @f4 0x14252bb70
-namespace ns_BSNavmeshRaycast_Cast_BSPathSmootherRayCast_3 {
+namespace ns_BSNavmeshRaycast_Cast_FindMatchingEdgeFunctorUseHandles_EdgeFilterFunctor {
 // A point or vector in game space.  src: modding community (Buffout 4 PDB)
 class NiPoint3 {
 public:
@@ -698,7 +704,152 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& matchEdge, TraversalFunctor& canTr
 
 template bool BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorUseHandles, EdgeFilterFunctor>(
     FindMatchingEdgeFunctorUseHandles& matchEdge, EdgeFilterFunctor& canTraverse, BSFastNavmeshEdgeLocation& result);
-}   // namespace ns_BSNavmeshRaycast_Cast_BSPathSmootherRayCast_3
+}   // namespace ns_BSNavmeshRaycast_Cast_FindMatchingEdgeFunctorUseHandles_EdgeFilterFunctor
+
+// @f4 0x14252bff0
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_CheckArcAgainstNavMesh {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+
+struct AngleSinCos {
+    float cosVal;
+    float sinVal;
+    AngleSinCos() {}
+    AngleSinCos(float c, float s) : cosVal(c), sinVal(s) {}
+    AngleSinCos(const AngleSinCos& o) : cosVal(o.cosVal), sinVal(o.sinVal) {}
+    AngleSinCos& operator=(const AngleSinCos& o) { cosVal = o.cosVal; sinVal = o.sinVal; return *this; }
+    AngleSinCos Rotate(float cosine, float sine) const {
+        return AngleSinCos(cosVal * cosine - sinVal * sine, cosVal * sine + sinVal * cosine);
+    }
+};
+
+struct Sphere {
+    NiPoint3 center;
+    float radius;
+};
+
+struct AngleSinCosArc {
+    AngleSinCos start;
+    AngleSinCos end;
+    int dir;
+    inline bool WithinRange(const AngleSinCos& arAngle) const {
+        float c1 = start.cosVal, s1 = start.sinVal;
+        float c2 = end.cosVal, s2 = end.sinVal;
+        float a1 = c1 * arAngle.sinVal - s1 * arAngle.cosVal;
+        float a2 = arAngle.cosVal * s2 - arAngle.sinVal * c2;
+        float b1 = c1 * s2 - s1 * c2;
+        float d1 = c1 * arAngle.cosVal + s1 * arAngle.sinVal;
+        float d2 = c2 * arAngle.cosVal + s2 * arAngle.sinVal;
+        if (dir == 0) {
+            if (b1 >= 0.0f) return (a1 >= 0.0f && a2 >= 0.0f && d1 > -2.0f);
+            return (a1 >= 0.0f || a2 >= 0.0f || d2 > 2.0f);
+        } else {
+            if (b1 <= 0.0f) return (a1 <= 0.0f && a2 <= 0.0f && d1 > -2.0f);
+            return (a1 <= 0.0f || a2 <= 0.0f || d2 > 2.0f);
+        }
+    }
+};
+
+struct BSFastNavmeshTriangle {
+    void* navmesh;
+    unsigned short tri;
+    BSFastNavmeshTriangle() {}
+    BSFastNavmeshTriangle(const BSFastNavmeshTriangle& o) : navmesh(o.navmesh), tri(o.tri) {}
+    BSFastNavmeshTriangle& operator=(const BSFastNavmeshTriangle& o) { navmesh = o.navmesh; tri = o.tri; return *this; }
+};
+
+struct BSFastNavmeshEdge {
+    BSFastNavmeshTriangle tri;
+    int edge;
+};
+
+struct BSFastNavmeshEdgeLocation {
+    BSFastNavmeshEdge edge;
+    NiPoint3 pos;
+    BSFastNavmeshEdgeLocation& operator=(const BSFastNavmeshEdgeLocation& o) {
+        edge.tri.navmesh = o.edge.tri.navmesh;
+        edge.tri.tri = o.edge.tri.tri;
+        edge.edge = o.edge.edge;
+        pos = o.pos;
+        return *this;
+    }
+};
+
+extern float fArccastAngleIncC;
+extern float BSNavmeshRaycast_fEpsilonSC;
+static unsigned uiArccastAngleCountC = 0;
+
+static inline NiPoint3 PointOnCircle(const NiPoint3& center, float radius, const AngleSinCos& direction) {
+    NiPoint3 pt;
+    pt.x = direction.cosVal * radius + center.x;
+    pt.y = direction.sinVal * radius + center.y;
+    pt.z = center.z;
+    return pt;
+}
+
+// src: PC_PDB_2019 0x14252bff0
+typedef bool (__cdecl *TraceFn)(const BSFastNavmeshEdgeLocation&, const NiPoint3&, BSFastNavmeshEdgeLocation&);
+bool CheckArcAgainstNavMesh(TraceFn arRayCheckFunctor, const BSFastNavmeshEdgeLocation& arEntryLocation,
+                   const Sphere& arSphere, const AngleSinCosArc& arArc, BSFastNavmeshEdgeLocation& arReturnLocation) {
+    float angle = fArccastAngleIncC;
+    if (arArc.dir)
+        angle = -angle;
+    float cosine = cosf(angle);
+    float sine = sinf(angle);
+    const float& startCos = arArc.start.cosVal;
+    AngleSinCos currentGoalAngle(cosine * startCos - sine * arArc.start.sinVal, sine * startCos + cosine * arArc.start.sinVal);
+    NiPoint3 center = arSphere.center;
+    float radius = arSphere.radius;
+    NiPoint3 currentGoalLoc = PointOnCircle(center, radius, currentGoalAngle);
+    BSFastNavmeshEdgeLocation currentStartLocation;
+    currentStartLocation = arEntryLocation;
+    currentStartLocation.edge.edge = -1;
+    BSFastNavmeshEdgeLocation lastGoalLoc;
+    unsigned steps = 0;
+    float toleranceSquared = BSNavmeshRaycast_fEpsilonSC * BSNavmeshRaycast_fEpsilonSC;
+    while (arArc.WithinRange(currentGoalAngle) && steps < uiArccastAngleCountC) {
+        currentStartLocation.edge.edge = -1;
+        if (!arRayCheckFunctor(currentStartLocation, currentGoalLoc, lastGoalLoc)) {
+            arReturnLocation = lastGoalLoc;
+            steps = uiArccastAngleCountC;
+        } else {
+            NiPoint3 err = currentGoalLoc - lastGoalLoc.pos;
+            if (err.SqrXYLength() > toleranceSquared) {
+                center.x += err.x;
+                center.y += err.y;
+                center.z += err.z;
+            }
+            currentStartLocation = lastGoalLoc;
+            currentGoalLoc.z = center.z;
+            float nc = currentGoalAngle.cosVal * cosine - currentGoalAngle.sinVal * sine;
+            float ns = currentGoalAngle.cosVal * sine + currentGoalAngle.sinVal * cosine;
+            currentGoalAngle.cosVal = nc;
+            currentGoalAngle.sinVal = ns;
+            currentGoalLoc.x = nc * radius + center.x;
+            currentGoalLoc.y = ns * radius + center.y;
+            ++steps;
+        }
+    }
+    bool result;
+    if (steps == uiArccastAngleCountC) {
+        result = false;
+        arReturnLocation = lastGoalLoc;
+    } else {
+        NiPoint3 currentEndLocation = PointOnCircle(center, radius, arArc.end);
+        currentStartLocation.edge.edge = -1;
+        result = arRayCheckFunctor(currentStartLocation, currentEndLocation, lastGoalLoc);
+        arReturnLocation = lastGoalLoc;
+    }
+    return result;
+}
+}   // namespace ns_CheckArcAgainstNavMesh
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x14252ccd0
 namespace ns_BSTScatterTableKernel_GetAt_BSPathSmootherRayCast {
@@ -741,7 +892,7 @@ bool BSTScatterTableKernel_GetAt_BSPathSmootherRayCast(Table* table, TableEntry*
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSPathSmootherRayCast
 
 // @f4 0x14252cd40
-namespace ns_BSTScatterTableBase_KillTable_void_BSNavmeshTriangle_u_int_bool {
+namespace ns_BSTScatterTableBase_KillTable_BSNavmeshTriangle {
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -777,11 +928,11 @@ struct HashMap
     uint8_t pad10[0x10];
     MapEntry* entries;    // 0x20
 
-    void BSTScatterTableBase_KillTable_void_BSNavmeshTriangle_u_int_bool(EntryDestructor destroy, bool release);
+    void BSTScatterTableBase_KillTable_BSNavmeshTriangle(EntryDestructor destroy, bool release);
 };
 
 // Destroys every used slot; optionally frees the table, then resets the free counters.
-void HashMap::BSTScatterTableBase_KillTable_void_BSNavmeshTriangle_u_int_bool(EntryDestructor destroy, bool release)
+void HashMap::BSTScatterTableBase_KillTable_BSNavmeshTriangle(EntryDestructor destroy, bool release)
 {
     if (entries)
     {
@@ -811,10 +962,10 @@ void HashMap::BSTScatterTableBase_KillTable_void_BSNavmeshTriangle_u_int_bool(En
     freeCount = capacity;
     freeOffset = capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_BSNavmeshTriangle_u_int_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_BSNavmeshTriangle
 
 // @f4 0x14252ce00
-namespace ns_BSTScatterTableKernel_SetAt_BSPathSmootherRayCast {
+namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshTriangle_NoOpPreviousValueFunctor {
 struct HashEntry
 {
     uint64_t key;
@@ -831,8 +982,8 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSPathSmootherRayCast(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSNavmeshTriangle(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 inline void Construct(HashEntry* entry, const uint64_t* key, const uint32_t* value, HashEntry* next)
 {
@@ -854,7 +1005,7 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint64_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSPathSmootherRayCast(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, const uint32_t* value)
+bool BSTScatterTableKernel_SetAt_BSNavmeshTriangle_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, const uint32_t* value)
 {
     bool inserted = false;
     if (entries) {
@@ -869,10 +1020,10 @@ bool BSTScatterTableKernel_SetAt_BSPathSmootherRayCast(HashTable* table, HashEnt
                 found->value = *value;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathSmootherRayCast(table, entries);
+                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSNavmeshTriangle(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
                         Construct(freeEntry, key, value, bucket->next);
@@ -892,10 +1043,10 @@ bool BSTScatterTableKernel_SetAt_BSPathSmootherRayCast(HashTable* table, HashEnt
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSPathSmootherRayCast
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshTriangle_NoOpPreviousValueFunctor
 
 // @f4 0x14252cf70
-namespace ns_BSTScatterTableBase_SetAtImpl_BSPathSmootherRayCast {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshTriangle_uint_BSTScatterTableKernel {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -904,29 +1055,29 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_BSPathSmootherRayCast(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BSPathSmootherRayCast(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSTScatterTableBase_Rehash_BSNavmeshTriangle(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_BSNavmeshTriangle_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSPathSmootherRayCast(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSNavmeshTriangle_uint_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSPathSmootherRayCast(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_BSPathSmootherRayCast(table);
+    while (!BSTScatterTableKernel_SetAt_BSNavmeshTriangle_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_BSNavmeshTriangle(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSPathSmootherRayCast
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshTriangle_uint_BSTScatterTableKernel
 
 // @f4 0x14252d000
 namespace ns_BSTDefaultScatterTable_BSNavmeshTriangle_unsigned_int_ctor {
-void BSTScatterTableBase_ctor_BSPathSmootherRayCast(void*);
+void BSTScatterTableBase_ctor_BSNavmeshTriangle(void*);
 
 void* BSTDefaultScatterTable_BSNavmeshTriangle_unsigned_int_ctor(void* apArg1)
 {
-    BSTScatterTableBase_ctor_BSPathSmootherRayCast(apArg1);
+    BSTScatterTableBase_ctor_BSNavmeshTriangle(apArg1);
     return apArg1;
 }
 }   // namespace ns_BSTDefaultScatterTable_BSNavmeshTriangle_unsigned_int_ctor
@@ -943,7 +1094,7 @@ struct SpatialHash {
     void* buckets;
 };
 
-extern SpatialHash* BSTScatterTableBase_ctor_BSPathSmootherRayCast(SpatialHash* table, uint32_t capacity);
+extern SpatialHash* BSTScatterTableBase_ctor_BSNavmeshTriangle(SpatialHash* table, uint32_t capacity);
 
 struct SpatialHashOwner {
     void* allocator;
@@ -952,36 +1103,36 @@ struct SpatialHashOwner {
 };
 
 SpatialHashOwner* SpatialHashOwner::BSTHashMap_BSNavmeshTriangle_unsigned_int_BSTDefaultScatterTable_ctor(uint32_t capacity) {
-    BSTScatterTableBase_ctor_BSPathSmootherRayCast(&table, capacity);
+    BSTScatterTableBase_ctor_BSNavmeshTriangle(&table, capacity);
     return this;
 }
 }   // namespace ns_BSTHashMap_BSNavmeshTriangle_unsigned_int_BSTDefaultScatterTable_ctor
 
 // @f4 0x14252d040
-namespace ns_BSTHashMapBase_ctor_BSPathSmootherRayCast {
-void BSTScatterTableBase_ctor_BSPathSmootherRayCast(void*);
+namespace ns_BSTHashMapBase_ctor_BSNavmeshTriangle {
+void BSTScatterTableBase_ctor_BSNavmeshTriangle(void*);
 
-void* BSTHashMapBase_ctor_BSPathSmootherRayCast(void* apArg1)
+void* BSTHashMapBase_ctor_BSNavmeshTriangle(void* apArg1)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSPathSmootherRayCast(ptr);
+    BSTScatterTableBase_ctor_BSNavmeshTriangle(ptr);
     return apArg1;
 }
-}   // namespace ns_BSTHashMapBase_ctor_BSPathSmootherRayCast
+}   // namespace ns_BSTHashMapBase_ctor_BSNavmeshTriangle
 
 // @f4 0x14252d060
-namespace ns_BSTScatterTable_ctor_BSPathSmootherRayCast {
-void BSTScatterTableBase_ctor_BSPathSmootherRayCast(void*);
+namespace ns_BSTScatterTable_ctor_BSNavmeshTriangle {
+void BSTScatterTableBase_ctor_BSNavmeshTriangle(void*);
 
-void* BSTScatterTable_ctor_BSPathSmootherRayCast(void* apArg1)
+void* BSTScatterTable_ctor_BSNavmeshTriangle(void* apArg1)
 {
-    BSTScatterTableBase_ctor_BSPathSmootherRayCast(apArg1);
+    BSTScatterTableBase_ctor_BSNavmeshTriangle(apArg1);
     return apArg1;
 }
-}   // namespace ns_BSTScatterTable_ctor_BSPathSmootherRayCast
+}   // namespace ns_BSTScatterTable_ctor_BSNavmeshTriangle
 
 // @f4 0x14252d080
-namespace ns_BSTScatterTableBase_ctor_BSPathSmootherRayCast {
+namespace ns_BSTScatterTableBase_ctor_BSNavmeshTriangle {
 // A chained scatter-table slot. The chain link makes an empty slot distinguishable
 // from an occupied one; the sentinel below marks the end of a chain.
 struct ScatterTableEntry {
@@ -1005,7 +1156,7 @@ struct BSTScatterTable {
 };
 
 // The four-byte marker every chain ends at.
-extern uint8_t BSTScatterTableKernel_deadbeef_393[];
+extern uint8_t BSTScatterTableKernel_deadbeef_BSNavmeshTriangle[];
 
 // Heap used by the table and the one-time heap initialiser.
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1032,7 +1183,7 @@ BSTScatterTable::BSTScatterTable(uint32_t count)
     this->capacity = capacity;
     this->freeCount = capacity;
     this->goodIndex = capacity;
-    this->sentinel = BSTScatterTableKernel_deadbeef_393;
+    this->sentinel = BSTScatterTableKernel_deadbeef_BSNavmeshTriangle;
 
     ScatterTableEntry* entries;
     if (count != 0) {
@@ -1054,7 +1205,7 @@ BSTScatterTable::BSTScatterTable(uint32_t count)
         }
     }
 }
-}   // namespace ns_BSTScatterTableBase_ctor_BSPathSmootherRayCast
+}   // namespace ns_BSTScatterTableBase_ctor_BSNavmeshTriangle
 
 // @f4 0x14252d270
 namespace ns_PathSmootherCountPreferredPercentFunctor_ctor {
@@ -1118,7 +1269,7 @@ PathSmootherCountPreferredPercentFunctor::PathSmootherCountPreferredPercentFunct
 }   // namespace ns_PathSmootherCountPreferredPercentFunctor_ctor
 
 // @f4 0x14252d370
-namespace ns_BSTScatterTableBase_dtor_BSPathSmootherRayCast {
+namespace ns_BSTScatterTableBase_dtor_BSNavmeshTriangle {
 struct Entry {
     void* value;
     void* owner;
@@ -1135,21 +1286,21 @@ struct Collection {
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_BSNavmeshTriangle_u_int(Entry* entry, void** owner);
+void BSTScatterTableKernel_NoOpFunctor_BSNavmeshTriangle(Entry* entry, void** owner);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_BSPathSmootherRayCast(Collection* object)
+void BSTScatterTableBase_dtor_BSNavmeshTriangle(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
         uint32_t count = object->size;
         while (count-- != 0) {
             if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_BSNavmeshTriangle_u_int(entry, &entry->owner);
+                BSTScatterTableKernel_NoOpFunctor_BSNavmeshTriangle(entry, &entry->owner);
                 entry->data = 0;
             }
             ++entry;
@@ -1168,7 +1319,7 @@ void BSTScatterTableBase_dtor_BSPathSmootherRayCast(Collection* object)
     object->capacity = 0;
     object->flags = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_BSPathSmootherRayCast
+}   // namespace ns_BSTScatterTableBase_dtor_BSNavmeshTriangle
 
 // @f4 0x14252d6b0
 namespace ns_EdgeFilterFunctor_operator_call {
@@ -1276,7 +1427,7 @@ bool EdgeFilterFunctor::operator()(const BSFastNavmeshEdgeLocation& arSource,
 }   // namespace ns_EdgeFilterFunctor_operator_call
 
 // @f4 0x14252d7d0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPathSmootherRayCast {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshTriangle {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1291,14 +1442,14 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BSPathSmootherRayCast(void** self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshTriangle(void** self, uint32_t flags) {
     self[2] = nullptr;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPathSmootherRayCast
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshTriangle
 
 // @f4 0x14252d820
 namespace ns_PathSmootherRayCastUsePreferredTris_scalar_deleting_dtor {
@@ -1377,7 +1528,7 @@ extern unsigned char PathSmootherRayCastUseTrianglePath_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* BSTScatterTableBase_dtor_BSPathSmootherRayCast(void*);
+void* BSTScatterTableBase_dtor_BSNavmeshTriangle(void*);
 
 void* PathSmootherRayCastUseTrianglePath_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
@@ -1390,7 +1541,7 @@ void* PathSmootherRayCastUseTrianglePath_scalar_deleting_dtor(Object* apArg1, in
             value->vf0(1);
         }
     }
-    BSTScatterTableBase_dtor_BSPathSmootherRayCast(&apArg1->m18);
+    BSTScatterTableBase_dtor_BSNavmeshTriangle(&apArg1->m18);
     apArg1->m0 = IPathSmootherRayCast_vftable;
     if ((apArg2 & 1) != 0)
     {
@@ -1405,7 +1556,7 @@ void* PathSmootherRayCastUseTrianglePath_scalar_deleting_dtor(Object* apArg1, in
 }   // namespace ns_PathSmootherRayCastUseTrianglePath_scalar_deleting_dtor
 
 // @f4 0x14252d930
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BSPathSmootherRayCast {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_BSNavmeshTriangle {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -1415,7 +1566,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BSPathSmootherRayCast(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BSNavmeshTriangle(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1423,10 +1574,10 @@ void* BSTScatterTableHeapAllocator_Allocate_BSPathSmootherRayCast(ArrayAllocator
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSPathSmootherRayCast
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSNavmeshTriangle
 
 // @f4 0x14252d9a0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSPathSmootherRayCast {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSNavmeshTriangle {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1435,14 +1586,14 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSPathSmootherRayCast(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSNavmeshTriangle(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSPathSmootherRayCast
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSNavmeshTriangle
 
 // @f4 0x14252da00
 namespace ns_BSTScatterTableKernel_GetAt_BSPathSmootherRayCast_2 {
@@ -1489,14 +1640,14 @@ Entry* LookupTable::BSTScatterTableKernel_GetAt_BSPathSmootherRayCast_2(Entry* b
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSPathSmootherRayCast_2
 
 // @f4 0x14252da60
-namespace ns_BSTScatterTableBase_GetAtImpl_BSNavmeshTriangle_u_int {
+namespace ns_BSTScatterTableBase_GetAtImpl_BSNavmeshTriangle {
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-bool BSTScatterTableBase_GetAtImpl_BSNavmeshTriangle_u_int(uint8_t* self, const uint64_t* keyPtr, uint32_t* outVal) {
+bool BSTScatterTableBase_GetAtImpl_BSNavmeshTriangle(uint8_t* self, const uint64_t* keyPtr, uint32_t* outVal) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *keyPtr, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *keyPtr, 0);
     uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
     uint8_t* found = nullptr;
     if (table != nullptr) {
@@ -1519,10 +1670,10 @@ bool BSTScatterTableBase_GetAtImpl_BSNavmeshTriangle_u_int(uint8_t* self, const 
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSNavmeshTriangle_u_int
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSNavmeshTriangle
 
 // @f4 0x14252db00
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSPathSmootherRayCast {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BSNavmeshTriangle {
 // BSTScatterTableEntry<BSNavmeshTriangle*, uint>: one slot of the hash table.
 struct BSNavmeshTriangleUintEntry {
     void* key;
@@ -1557,16 +1708,16 @@ BSNavmeshTriangleUintEntry* BSNavmeshTriangleUintEntryKernel::GetNewEntry(BSNavm
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSPathSmootherRayCast
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSNavmeshTriangle
 
 // @f4 0x14252dc80
 namespace ns_BSTScatterTableDefaultHashPolicy_BSNavmeshTriangle_Hash {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 uint32_t BSTScatterTableDefaultHashPolicy_BSNavmeshTriangle_Hash(void* unused, const uint64_t* value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
     return hash;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BSNavmeshTriangle_Hash
@@ -1687,12 +1838,12 @@ namespace
 }   // namespace ns_PathTriangleArePreferredFunctor_IsPreferred
 
 // @f4 0x14252dda0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSNavmeshTriangle_u_int {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BSNavmeshTriangle {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSNavmeshTriangle_u_int()
+void BSTScatterTableKernel_NoOpFunctor_BSNavmeshTriangle()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSNavmeshTriangle_u_int
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSNavmeshTriangle
 
 // @f4 0x14252ddb0
 namespace ns_BSTScatterTableDefaultKVStorage_BSNavmeshTriangle_unsigned_int_QKey {
@@ -1703,19 +1854,19 @@ void* BSTScatterTableDefaultKVStorage_BSNavmeshTriangle_unsigned_int_QKey(void* 
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSNavmeshTriangle_unsigned_int_QKey
 
 // @f4 0x14252ddc0
-namespace ns_BSTScatterTableEntry_QKey_BSPathSmootherRayCast {
-void* BSTScatterTableEntry_QKey_BSPathSmootherRayCast(void* value)
+namespace ns_BSTScatterTableEntry_QKey_BSNavmeshTriangle {
+void* BSTScatterTableEntry_QKey_BSNavmeshTriangle(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BSPathSmootherRayCast
+}   // namespace ns_BSTScatterTableEntry_QKey_BSNavmeshTriangle
 
 // @f4 0x14252ddd0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSPathSmootherRayCast {
-extern char BSTScatterTableKernel_deadbeef_393;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSNavmeshTriangle {
+extern char BSTScatterTableKernel_deadbeef_BSNavmeshTriangle;
 
-char *BSTScatterTableKernel_QTerminatorAddr_BSPathSmootherRayCast() { return &BSTScatterTableKernel_deadbeef_393; }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSPathSmootherRayCast
+char *BSTScatterTableKernel_QTerminatorAddr_BSNavmeshTriangle() { return &BSTScatterTableKernel_deadbeef_BSNavmeshTriangle; }
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSNavmeshTriangle
 
 // @f4 0x14252dde0
 namespace ns_BSTScatterTableDefaultKVStorage_BSNavmeshTriangle_unsigned_int_QValue {
@@ -1730,21 +1881,21 @@ void* BSTScatterTableDefaultKVStorage_BSNavmeshTriangle_unsigned_int_QValue(UnkO
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSNavmeshTriangle_unsigned_int_QValue
 
 // @f4 0x14252ddf0
-namespace ns_BSTScatterTableEntry_QValue_BSPathSmootherRayCast {
+namespace ns_BSTScatterTableEntry_QValue_BSNavmeshTriangle {
 struct Object
 {
     void *field00;
     void *value;
 };
 
-void **BSTScatterTableEntry_QValue_BSPathSmootherRayCast(Object *object)
+void **BSTScatterTableEntry_QValue_BSNavmeshTriangle(Object *object)
 {
     return &object->value;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_BSPathSmootherRayCast
+}   // namespace ns_BSTScatterTableEntry_QValue_BSNavmeshTriangle
 
 // @f4 0x14252de00
-namespace ns_BSTScatterTableBase_Rehash_BSPathSmootherRayCast {
+namespace ns_BSTScatterTableBase_Rehash_BSNavmeshTriangle {
 struct MemoryManager
 {
 	uint8_t unk00[0x10];
@@ -1774,11 +1925,11 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BSPathSmootherRayCast_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+void BSTScatterTableKernel_SetAt_BSNavmeshTriangle_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_BSPathSmootherRayCast(ScatterTable* table)
+void BSTScatterTableBase_Rehash_BSNavmeshTriangle(ScatterTable* table)
 {
 	uint32_t oldCapacity = table->capacity;
 	ScatterEntry* oldEntries = table->entries;
@@ -1810,8 +1961,8 @@ void BSTScatterTableBase_Rehash_BSPathSmootherRayCast(ScatterTable* table)
 		if (entry->next)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
-			BSTScatterTableKernel_SetAt_BSPathSmootherRayCast_2(table, table->entries, hash, entry);
+			BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+			BSTScatterTableKernel_SetAt_BSNavmeshTriangle_BSTScatterTableHeapAllocator(table, table->entries, hash, entry);
 		}
 		++entry;
 	}
@@ -1819,10 +1970,10 @@ void BSTScatterTableBase_Rehash_BSPathSmootherRayCast(ScatterTable* table)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BSPathSmootherRayCast
+}   // namespace ns_BSTScatterTableBase_Rehash_BSNavmeshTriangle
 
 // @f4 0x14252df50
-namespace ns_BSTScatterTableKernel_SetAt_BSPathSmootherRayCast_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshTriangle_BSTScatterTableHeapAllocator {
 struct ScatterEntry
 {
     uint64_t key;
@@ -1839,11 +1990,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPathSmootherRayCast(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSNavmeshTriangle(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSPathSmootherRayCast_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSNavmeshTriangle_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -1854,9 +2005,9 @@ bool BSTScatterTableKernel_SetAt_BSPathSmootherRayCast_2(ScatterTable* table, Sc
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathSmootherRayCast(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSNavmeshTriangle(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -1876,7 +2027,33 @@ bool BSTScatterTableKernel_SetAt_BSPathSmootherRayCast_2(ScatterTable* table, Sc
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSPathSmootherRayCast_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshTriangle_BSTScatterTableHeapAllocator
+
+// @f4 0x14252e0a0
+namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshTriangle_uint_BSTScatterTableHeapAllocator {
+struct HashMap
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    void* entries;  // 20
+};
+
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSNavmeshTriangle_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_BSNavmeshTriangle(HashMap* map);
+
+void BSTScatterTableBase_SetAtImpl_BSNavmeshTriangle_uint_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
+{
+    bool result;
+    uint32_t hash;
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    const uint32_t keyHash = hash;
+    while (!BSTScatterTableKernel_SetAt_BSNavmeshTriangle_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_BSNavmeshTriangle(map);
+}
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshTriangle_uint_BSTScatterTableHeapAllocator
 
 // @f4 0x142b3bb90
 namespace ns_init_DEG_1_BSPathSmootherRayCast {
@@ -1893,24 +2070,24 @@ void init_DEG_1_BSPathSmootherRayCast()
 namespace ns_init_fArccastAngleIncC {
 extern float DEG_1_BSPathSmootherRayCast;
 extern float real_41700000;
-extern float fArccastAngleIncC_BSPathSmootherRayCast;
+extern float fArccastAngleIncC;
 
 void init_fArccastAngleIncC()
 {
-	fArccastAngleIncC_BSPathSmootherRayCast = real_41700000 * DEG_1_BSPathSmootherRayCast;
+	fArccastAngleIncC = real_41700000 * DEG_1_BSPathSmootherRayCast;
 }
 }   // namespace ns_init_fArccastAngleIncC
 
 // @f4 0x142b3bbd0
 namespace ns_init_uiArccastAngleCountC {
 extern float TWOPI_BSPathSmootherRayCast;
-extern float fArccastAngleIncC_BSPathSmootherRayCast;
-extern unsigned int uiArccastAngleCountC_BSPathSmootherRayCast;
+extern float fArccastAngleIncC;
+extern unsigned int uiArccastAngleCountC;
 
 void init_uiArccastAngleCountC()
 {
-	unsigned __int64 v0 = (__int64)(TWOPI_BSPathSmootherRayCast / fArccastAngleIncC_BSPathSmootherRayCast);
-	float v1 = TWOPI_BSPathSmootherRayCast / fArccastAngleIncC_BSPathSmootherRayCast;
-	uiArccastAngleCountC_BSPathSmootherRayCast = (unsigned int)(v0);
+	unsigned __int64 v0 = (__int64)(TWOPI_BSPathSmootherRayCast / fArccastAngleIncC);
+	float v1 = TWOPI_BSPathSmootherRayCast / fArccastAngleIncC;
+	uiArccastAngleCountC = (unsigned int)(v0);
 }
 }   // namespace ns_init_uiArccastAngleCountC

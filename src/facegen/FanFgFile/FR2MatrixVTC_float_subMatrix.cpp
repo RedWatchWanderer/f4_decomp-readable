@@ -10,7 +10,7 @@ inline void __cdecl operator delete(void* p)
 
 #include <vector>
 
-void fr2Assert_char_int(const char* file, unsigned int line);
+void fr2Assert(const char* file, unsigned int line);
 
 enum MEM_CONTEXT
 {
@@ -21,12 +21,12 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
 
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -66,7 +66,7 @@ template <>
 FR2MatrixVTC<float> FR2MatrixVTC<float>::subMatrix(unsigned int firstRow, unsigned int firstCol, unsigned int numRowsSub, unsigned int numColsSub) const
 {
     if (firstCol + numColsSub > ncols || firstRow + numRowsSub > nrows)
-        fr2Assert_char_int("g:\\_f4\\code\\gamesln\\facegen\\matrixVT.hpp", 1069);
+        fr2Assert("g:\\_f4\\code\\gamesln\\facegen\\matrixVT.hpp", 1069);
 
     FR2MatrixVTC<float> retval(numRowsSub, numColsSub);
     if (numRowsSub && numColsSub)

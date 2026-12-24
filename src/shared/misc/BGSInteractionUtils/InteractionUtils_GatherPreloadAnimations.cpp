@@ -737,7 +737,7 @@ public:
                               BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>& arUnusedAnimationPathA) const;
 };
 
-extern BGSAnimationSubGraphDataSingleton* BSTSingletonSDMBase_pinstanceS_12;  // the singleton's pinstanceS (src: PDB 1.10.155)
+extern BGSAnimationSubGraphDataSingleton* BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton;  // the singleton's pinstanceS (src: PDB 1.10.155)
 extern TESBoundObject* StimpakObject_pForm;                     // StimpakObject's pForm (src: PDB 1.10.155)
 extern TESBoundObject* StealthBoyObject_pForm;                     // StealthBoyObject's pForm (src: PDB 1.10.155)
 
@@ -786,7 +786,7 @@ bool GatherPreloadAnimations(const TESRace& arRaceC, const TESObjectREFR& arActo
     BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> unusedAnimationPathA;
     const unsigned int raceIDC = arRaceC.GetFormID();
 
-    if (BSTSingletonSDMBase_pinstanceS_12->RetrieveSubGraphData(raceIDC, arIdentifierC, subGraphRoot, unusedAnimationPathA))
+    if (BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton->RetrieveSubGraphData(raceIDC, arIdentifierC, subGraphRoot, unusedAnimationPathA))
     {
         // Q14: the third-person and first-person root lookups are separate branches of one condition
         if ((!abFirst && TESNPC::GetRootBehaviorGraphName(arRaceC, aeGender, raceRootBehavior, false)) ||

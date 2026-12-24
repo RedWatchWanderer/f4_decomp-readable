@@ -57,7 +57,7 @@ public:
     BSPointerHandle(const BSPointerHandle& arHandle) : Handle(arHandle) {}
 };
 
-extern const BSFixedString kPackageDataBoolTypeName_2;  // kPackageDataBoolTypeName (src: PDB 1.10.155)
+extern const BSFixedString kPackageDataBoolTypeName;  // kPackageDataBoolTypeName (src: PDB 1.10.155)
 extern const BSFixedString kPackageDataRef2TypeName_2;  // kPackageDataRef2TypeName (src: PDB 1.10.155)
 
 // src: PDB 1.10.155 (struct template BSTScatterTableDefaultKVStorage: the members, QKey and QValue)
@@ -557,7 +557,7 @@ void TESCustomPackageData::InitKeepAnEyeOnPackageData(Actor* apActorToPursue, co
         pUntilWithinLocData = pUntilCreator->Create();
     pUntilWithinLocData->Copy(apUntilWithinLoc);
 
-    BGSPackageDataBool* pBoolData = static_cast<BGSPackageDataBool*>(PackageDataCreator::Create(kPackageDataBoolTypeName_2));
+    BGSPackageDataBool* pBoolData = static_cast<BGSPackageDataBool*>(PackageDataCreator::Create(kPackageDataBoolTypeName));
     pBoolData->SetData(false);
 
     Data.DeleteData();

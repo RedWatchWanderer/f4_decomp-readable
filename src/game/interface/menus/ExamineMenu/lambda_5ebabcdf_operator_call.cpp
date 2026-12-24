@@ -12,7 +12,7 @@ class TESContainer;
 class TESBoundObject : public TESForm {};
 struct BGSInventoryItem;
 class FavoritesManager;
-extern FavoritesManager* BSTSingletonSDMBase_pinstanceS_121;
+extern FavoritesManager* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 extern bool FavoritesManager_IsComponentFavorite(const FavoritesManager*, const TESBoundObject*) throw(); // Q14: non-throwing inventory operation.
 extern void FavoritesManager_ToggleComponentFavorite(FavoritesManager*, const TESBoundObject*) throw(); // Q14: non-throwing inventory operation.
 extern void Scaleform_RefCountImpl_AddRef(Movie*) throw(); // Q14: non-throwing inventory operation.
@@ -153,10 +153,10 @@ int lambda_5ebabcdff3c73801d9e6f0f7cf481b40::operator()(TESForm *apForm, unsigne
         }
       }
       if (flags & 2) {
-        if (!FavoritesManager_IsComponentFavorite(BSTSingletonSDMBase_pinstanceS_121, ingredient) && invfunc.accountedFor < auiCount)
-          FavoritesManager_ToggleComponentFavorite(BSTSingletonSDMBase_pinstanceS_121, ingredient);
-      } else if ((flags & 1) && FavoritesManager_IsComponentFavorite(BSTSingletonSDMBase_pinstanceS_121, ingredient)) {
-        FavoritesManager_ToggleComponentFavorite(BSTSingletonSDMBase_pinstanceS_121, ingredient);
+        if (!FavoritesManager_IsComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, ingredient) && invfunc.accountedFor < auiCount)
+          FavoritesManager_ToggleComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, ingredient);
+      } else if ((flags & 1) && FavoritesManager_IsComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, ingredient)) {
+        FavoritesManager_ToggleComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, ingredient);
       }
     }
   }

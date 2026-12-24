@@ -881,7 +881,7 @@ namespace AnimationSystemUtils
 }   // namespace ns_AnimationSystemUtils_TESModelAndAnimationHandles_ctor
 
 // @f4 0x14007afa0
-namespace ns_BSTArray_Clear_MagicItem {
+namespace ns_BSTArray_Clear_BSModelDB_48 {
 class NiNode;
 template <class T> class NiPointer { public: T* m_pObject; };
 class BSFixedString {
@@ -924,14 +924,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_4;
+extern "C" BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_4;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -990,10 +990,10 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abDeallocat
         uiSize = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_MagicItem
+}   // namespace ns_BSTArray_Clear_BSModelDB_48
 
 // @f4 0x14007b0c0
-namespace ns_BSTArray_DestructItems_MagicItem {
+namespace ns_BSTArray_DestructItems_BSModelDB_2 {
 namespace BSModelDB { struct DBTraits; }
 class BSFixedString {
     const char* data;
@@ -1010,7 +1010,7 @@ struct ReleaseQueue {
     BSResource::EntryBase* head;
     BSResource::EntryBase** tail;
 };
-void BSResource_EntryQueue_Push_BGSDeferredPathHelper(ReleaseQueue* queue, BSResource::EntryBase* entry);
+void BSResource_EntryQueue_Push_NiNode(ReleaseQueue* queue, BSResource::EntryBase* entry);
 struct ReleaseState {
     unsigned char precedingState[0x88700];
     struct {
@@ -1019,11 +1019,11 @@ struct ReleaseState {
         void Push(BSResource::EntryBase* apEntry, unsigned int auiStepDelay) {
             auiStepDelay += uiStep;
             auiStepDelay &= 511;
-            BSResource_EntryQueue_Push_BGSDeferredPathHelper(&Buckets[auiStepDelay], apEntry);
+            BSResource_EntryQueue_Push_NiNode(&Buckets[auiStepDelay], apEntry);
         }
     } ReleaseQueueData;
 };
-extern ReleaseState* BSTSingletonSDMBase_pinstanceS_4;
+extern ReleaseState* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(BSResource::EntryBase* entry);
 
 template <class DB, unsigned int Count>
@@ -1035,7 +1035,7 @@ public:
             ~HandleType() {
                 if (entry) {
                     BSResource::EntryBase* released = entry;
-                    ReleaseState* state = BSTSingletonSDMBase_pinstanceS_4;
+                    ReleaseState* state = BSTSingletonSDMBase_pinstanceS_BSModelDB;
                     if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(released))
                         state->ReleaseQueueData.Push(released, 511);
                 }
@@ -1077,4 +1077,4 @@ void BSTArray<ModelHandleEntry, BSTSmallArrayHeapAllocator<48> >::DestructItems(
         } while (--remaining);
     }
 }
-}   // namespace ns_BSTArray_DestructItems_MagicItem
+}   // namespace ns_BSTArray_DestructItems_BSModelDB_2

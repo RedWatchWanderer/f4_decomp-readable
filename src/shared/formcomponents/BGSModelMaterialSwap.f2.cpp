@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x140052fc0
-namespace ns_BGSModelMaterialSwap_SwapMaterials_NiAVObject {
+namespace ns_BGSModelMaterialSwap_SwapMaterials {
 extern float real_7f7fffff;
 extern void BGSModelMaterialSwap_Apply(void*, void*, float, float, uint64_t);
 
@@ -12,7 +12,7 @@ struct S {
     float f38;
 };
 
-void BGSModelMaterialSwap_SwapMaterials_NiAVObject(S* self, void* p)
+void BGSModelMaterialSwap_SwapMaterials(S* self, void* p)
 {
     if (!p)
         return;
@@ -21,7 +21,7 @@ void BGSModelMaterialSwap_SwapMaterials_NiAVObject(S* self, void* p)
         return;
     BGSModelMaterialSwap_Apply(p, self->f30, self->f38, f, 0);
 }
-}   // namespace ns_BGSModelMaterialSwap_SwapMaterials_NiAVObject
+}   // namespace ns_BGSModelMaterialSwap_SwapMaterials
 
 // @f4 0x1400531b0
 namespace ns_BGSModelMaterialSwap_Apply {

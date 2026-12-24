@@ -52,14 +52,14 @@ SeenData::~SeenData()
 }   // namespace ns_SeenData_dtor
 
 // @f4 0x140d56bc0
-namespace ns_SeenData_IsSeenBitTrue_u_int_u_int {
+namespace ns_SeenData_IsSeenBitTrue {
 struct Bits
 {
     uint8_t unknown000[8];
     uint32_t words[1];
 };
 
-bool SeenData_IsSeenBitTrue_u_int_u_int(Bits* object, uint32_t index, uint32_t slot)
+bool SeenData_IsSeenBitTrue(Bits* object, uint32_t index, uint32_t slot)
 {
     uint32_t position = (slot << 4) + index;
     uint32_t word_index = position >> 5;
@@ -67,27 +67,27 @@ bool SeenData_IsSeenBitTrue_u_int_u_int(Bits* object, uint32_t index, uint32_t s
     uint32_t bit = position - (word_index << 5);
     return (word & (1u << bit)) != 0;
 }
-}   // namespace ns_SeenData_IsSeenBitTrue_u_int_u_int
+}   // namespace ns_SeenData_IsSeenBitTrue
 
 // @f4 0x140d56bf0
-namespace ns_SeenData_IsSeenBitTrue_u_int {
+namespace ns_SeenData_IsSeenBitTrue_2 {
 struct Bitset {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t words[1];
 };
 
-bool SeenData_IsSeenBitTrue_u_int(Bitset* bitset, int index)
+bool SeenData_IsSeenBitTrue_2(Bitset* bitset, int index)
 {
     int wordIndex = (int)((uint32_t)index >> 5);
     int bitIndex = (int)(index - ((uint32_t)wordIndex << 5));
 
     return (bitset->words[wordIndex] & (1 << bitIndex)) != 0;
 }
-}   // namespace ns_SeenData_IsSeenBitTrue_u_int
+}   // namespace ns_SeenData_IsSeenBitTrue_2
 
 // @f4 0x140d56c20
-namespace ns_SeenData_SetSeenBit_u_int_u_int_bool {
+namespace ns_SeenData_SetSeenBit {
 class SeenData
 {
 public:
@@ -111,10 +111,10 @@ bool SeenData::SetSeenBit(unsigned int aiX, unsigned int aiY, bool abVal)
         *pBits &= ~(1 << uiBit);
     return bWasSet;
 }
-}   // namespace ns_SeenData_SetSeenBit_u_int_u_int_bool
+}   // namespace ns_SeenData_SetSeenBit
 
 // @f4 0x140d56c70
-namespace ns_SeenData_SetSeenBit_u_int_bool {
+namespace ns_SeenData_SetSeenBit_2 {
 struct Bitset
 {
     char pad00[8];
@@ -135,7 +135,7 @@ bool Bitset::SeenData_SetSeenBit(uint32_t index, bool value)
         *p &= ~(1 << bit);
     return old;
 }
-}   // namespace ns_SeenData_SetSeenBit_u_int_bool
+}   // namespace ns_SeenData_SetSeenBit_2
 
 // @f4 0x140d56cc0
 namespace ns_SeenData_GetBits {
@@ -299,7 +299,7 @@ struct ByteWriter
 };
 
 int BGSSaveGameBuffer_StartVariableSizedValue(ByteWriter* writer);
-void BGSSaveGameBuffer_SaveVariableSizedValue_u_int_u_int(ByteWriter* writer, uint32_t count, int marker);
+void BGSSaveGameBuffer_SaveVariableSizedValue_2(ByteWriter* writer, uint32_t count, int marker);
 void BGSSaveGameBuffer_SaveDataEndian(ByteWriter* writer, const void* src, uint32_t elemSize, uint32_t count, int flags);
 void BGSSaveGameBuffer_ExpandBuffer(ByteWriter* writer, uint32_t newCapacity);
 
@@ -338,7 +338,7 @@ void IntSeenData::SaveGame(ByteWriter* writer)
         BGSSaveGameBuffer_SaveDataEndian(writer, &node->pad08, 0x20, 4, 0);
         ++count;
     }
-    BGSSaveGameBuffer_SaveVariableSizedValue_u_int_u_int(writer, count, marker);
+    BGSSaveGameBuffer_SaveVariableSizedValue_2(writer, count, marker);
 }
 }   // namespace ns_IntSeenData_SaveGame
 

@@ -42,13 +42,13 @@ public:
     }
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_338;   // the GlobalPaths singleton
+extern void* BSTSingletonSDMBase_pinstanceS_GlobalPaths;   // the GlobalPaths singleton
 
 // src: PC_PDB_2019 (BSTSingletonSDM<T, BSTSingletonSDMOpStaticBuffer>: the singleton base; forgets the instance)
 template <class T>
 struct BSTSingletonSDM
 {
-    ~BSTSingletonSDM() throw() { BSTSingletonSDMBase_pinstanceS_338 = 0; }
+    ~BSTSingletonSDM() throw() { BSTSingletonSDMBase_pinstanceS_GlobalPaths = 0; }
 
     bool bInitialized;   // 0x10 in GlobalPaths (name assumed)
 };

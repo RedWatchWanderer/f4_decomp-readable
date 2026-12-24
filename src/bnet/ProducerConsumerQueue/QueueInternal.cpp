@@ -1,26 +1,51 @@
 // Functions of bnet/ProducerConsumerQueue/QueueInternal in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <intrin.h>
 #include <stdint.h>
-#include <algorithm>
+#include <windows.h>
+#include <assert.h>
 #include <atomic>
+#include <new>
+#include <intrin.h>
+#include <algorithm>
 #include "BSSpinLock.h"
+
+// @f4 0x1425fbec0
+namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ctor {
+// Same code as 0x1418f09f0 (matched). Original name unknown.
+
+struct Object;
+
+struct Object
+{
+    void* m0;
+    void* m8;
+    void* m10;
+};
+
+Object* bnet_ProducerConsumerQueue_QueueInternal_ctor(Object* apArg1)
+{
+    apArg1->m0 = 0;
+    apArg1->m8 = 0;
+    apArg1->m10 = 0;
+    return apArg1;
+}
+}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ctor
 
 // @f4 0x1425fc150
 namespace ns_bnet_ProducerConsumerQueue_QueueInternal_dtor {
 // Same code as 0x14019c020 (matched). Original name unknown.
-void std_vector_Tidy();
+void std_vector_Tidy_Job();
 
 void bnet_ProducerConsumerQueue_QueueInternal_dtor(void)
 {
-    std_vector_Tidy();
+    std_vector_Tidy_Job();
     return;
 }
 }   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_dtor
 
 // @f4 0x1425fc920
 namespace ns_bnet_ProducerConsumerQueue_QueueInternal_Enqueue {
-extern "C" void std_vector_Reserve_3(void* self, int32_t flag);
+extern "C" void std_vector_Reserve_Job(void* self, int32_t flag);
 
 struct Container {
     uint64_t unk00;
@@ -36,12 +61,12 @@ extern "C" void bnet_ProducerConsumerQueue_QueueInternal_Enqueue(Container* self
     if (param < end && self->unk00 <= param) {
         ptr = param - self->unk00;
         if (end == self->unk10) {
-            std_vector_Reserve_3(self, 1);
+            std_vector_Reserve_Job(self, 1);
         }
         ptr = (ptr & 0xFFFFFFFFFFFFFFF0ULL) + self->unk00;
     } else {
         if (end == self->unk10) {
-            std_vector_Reserve_3(self, 1);
+            std_vector_Reserve_Job(self, 1);
         }
         ptr = param;
     }

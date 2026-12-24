@@ -1,5 +1,8 @@
 // Functions of bsshader/BSShaderResourceManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include <windows.h>
+#include "MemoryManager.h"
+#include <stdlib.h>
 #include "BSSpinLock.h"
 #include <type_traits>
 #include "BSFixedString.h"
@@ -13,7 +16,431 @@
 #include <emmintrin.h>
 #include <float.h>
 #include <stddef.h>
+#include <math.h>
+#include <xmmintrin.h>
 #include "BSTArray.h"
+
+// @f4 0x1428e0740
+namespace ns_BSShaderResourceManager_CreateTriShape_NiStream {
+extern uint8_t BSGraphics_gRenderer;
+void* BSGraphics_Renderer_CreateTriShape_NiStream(void*);
+
+void* BSShaderResourceManager_CreateTriShape_NiStream(void) {
+    return BSGraphics_Renderer_CreateTriShape_NiStream(&BSGraphics_gRenderer);
+}
+}   // namespace ns_BSShaderResourceManager_CreateTriShape_NiStream
+
+// @f4 0x1428e0760
+namespace ns_BSShaderResourceManager_CreateTriShape_NiPoint3_NiPoint2 {
+void BSGraphics_Utility_CreateTriShape(unsigned int, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char);
+
+void BSShaderResourceManager_CreateTriShape_NiPoint3_NiPoint2(void*, unsigned int auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5, unsigned __int64 auiArg6)
+{
+	BSGraphics_Utility_CreateTriShape((unsigned int)auiArg1, auiArg6, auiArg2, auiArg3, auiArg4, 0, 0, 0, 0, auiArg5, 0, 0, 0, 0, 0, 0);
+}
+}   // namespace ns_BSShaderResourceManager_CreateTriShape_NiPoint3_NiPoint2
+
+// @f4 0x1428e07d0
+namespace ns_BSShaderResourceManager_CreateTriShape_uchar {
+class BSShaderResourceManager;
+
+void* BSGraphics_Utility_CreateTriShape(uint32_t a, void* b, uint32_t c, void* p4, void* p5, void* p6, void* p7, void* p8, void* p9, void* p10, void* p11, void* p12, void* p13, void* p14, void* p15, bool p16);  // the renderer's creation call behind this slot
+
+// src: RTTI (slot 1 of BSShaderResourceManager's vtable); the function's name is not known. It forwards all its
+// arguments to BSGraphics_Utility_CreateTriShape unchanged.
+void* BSShaderResourceManager_CreateTriShape_uchar(BSShaderResourceManager* manager, uint32_t a, void* b, uint32_t c, void* p4, void* p5, void* p6, void* p7, void* p8, void* p9, void* p10, void* p11, void* p12, void* p13, void* p14, void* p15, bool p16)
+{
+    return BSGraphics_Utility_CreateTriShape(a, b, c, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16);
+}
+}   // namespace ns_BSShaderResourceManager_CreateTriShape_uchar
+
+// @f4 0x1428e08a0
+namespace ns_BSShaderResourceManager_CreateTriShapeRendererData {
+extern uint8_t BSGraphics_gRenderer;
+void* BSGraphics_Renderer_CreateTriShape_VertexBuffer_ushort(void*);
+
+void* BSShaderResourceManager_CreateTriShapeRendererData(void) {
+    return BSGraphics_Renderer_CreateTriShape_VertexBuffer_ushort(&BSGraphics_gRenderer);
+}
+}   // namespace ns_BSShaderResourceManager_CreateTriShapeRendererData
+
+// @f4 0x1428e08c0
+namespace ns_BSShaderResourceManager_CreateSubIndexTriShape {
+void BSGraphics_Utility_CreateSubIndexTriShape(int a, int b, void* c, int d, void* e, void* f, void* g, void* h, void* i, void* j, void* k,
+                   void* l, void* m, void* n, void* o, void* p);
+
+// src: reasoned name (forwards every argument but the first to the worker)
+void BSShaderResourceManager_CreateSubIndexTriShape(void* owner, int a, int b, void* c, int d, void* e, void* f, void* g, void* h, void* i, void* j,
+                   void* k, void* l, void* m, void* n, void* o, void* p)
+{
+    BSGraphics_Utility_CreateSubIndexTriShape(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p);
+}
+}   // namespace ns_BSShaderResourceManager_CreateSubIndexTriShape
+
+// @f4 0x1428e0990
+namespace ns_BSShaderResourceManager_IncRefTriShape {
+extern uint8_t BSGraphics_gRenderer;
+void* BSGraphics_Renderer_IncRef_TriShape(void*);
+
+void* BSShaderResourceManager_IncRefTriShape(void) {
+    return BSGraphics_Renderer_IncRef_TriShape(&BSGraphics_gRenderer);
+}
+}   // namespace ns_BSShaderResourceManager_IncRefTriShape
+
+// @f4 0x1428e09b0
+namespace ns_BSShaderResourceManager_DecRefTriShape {
+extern uint8_t BSGraphics_gRenderer;
+void* BSGraphics_Renderer_DecRef_TriShape(void*);
+
+void* BSShaderResourceManager_DecRefTriShape(void) {
+    return BSGraphics_Renderer_DecRef_TriShape(&BSGraphics_gRenderer);
+}
+}   // namespace ns_BSShaderResourceManager_DecRefTriShape
+
+// @f4 0x1428e09d0
+namespace ns_BSShaderResourceManager_CreateDynamicTriShape {
+class BSShaderResourceManager;
+
+void* BSGraphics_Utility_CreateDynamicTriShape(uint32_t a, uint32_t b, void* c, void* d, void* e, void* f, void* g, void* h, void* i, void* j, void* k,
+                    void* l, void* m, void* n, void* o, void* p);  // the renderer's creation call behind this slot
+
+// src: RTTI (slot 9 of BSShaderResourceManager's vtable); the function's name is not known. It forwards its
+// arguments to BSGraphics_Utility_CreateDynamicTriShape in that call's order, with the parameters this slot does not take left at 0.
+void* BSShaderResourceManager_CreateDynamicTriShape(BSShaderResourceManager* manager, uint32_t a, uint32_t b, void* d, void* e, void* f, void* k, void* c)
+{
+    return BSGraphics_Utility_CreateDynamicTriShape(a, b, c, d, e, f, 0, 0, 0, 0, k, 0, 0, 0, 0, 0);
+}
+}   // namespace ns_BSShaderResourceManager_CreateDynamicTriShape
+
+// @f4 0x1428e0a60
+namespace ns_BSShaderResourceManager_CreateDynamicTriShape_uchar {
+// The worker that performs the operation with the forwarded arguments.
+void BSGraphics_Utility_CreateDynamicTriShape(uint32_t a1, uint32_t a2, void* a3, uint32_t a4,
+                   uint64_t a5, uint64_t a6, uint64_t a7, uint64_t a8,
+                   uint64_t a9, uint64_t a10, uint64_t a11, uint64_t a12,
+                   uint64_t a13, uint64_t a14, uint64_t a15, uint64_t a16);
+
+// Forwards the operation's arguments to the worker.
+void BSShaderResourceManager_CreateDynamicTriShape_uchar(uint32_t a1, uint32_t a2, uint32_t a3, void* a4,
+                   uint32_t a5,
+                   uint64_t a6, uint64_t a7, uint64_t a8, uint64_t a9,
+                   uint64_t a10, uint64_t a11, uint64_t a12, uint64_t a13,
+                   uint64_t a14, uint64_t a15, uint64_t a16, uint64_t a17)
+{
+    BSGraphics_Utility_CreateDynamicTriShape(a2, a3, a4, a5,
+                  a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17);
+}
+}   // namespace ns_BSShaderResourceManager_CreateDynamicTriShape_uchar
+
+// @f4 0x1428e0b30
+namespace ns_BSShaderResourceManager_IncRefDynamicTriShape {
+extern uint8_t BSGraphics_gRenderer;
+void* BSGraphics_Renderer_IncRef_DynamicTriShape(void*);
+
+void* BSShaderResourceManager_IncRefDynamicTriShape(void) {
+    return BSGraphics_Renderer_IncRef_DynamicTriShape(&BSGraphics_gRenderer);
+}
+}   // namespace ns_BSShaderResourceManager_IncRefDynamicTriShape
+
+// @f4 0x1428e0b50
+namespace ns_BSShaderResourceManager_DecRefDynamicTriShape {
+extern uint8_t BSGraphics_gRenderer;
+void* BSGraphics_Renderer_DecRef_DynamicTriShape(void*);
+
+void* BSShaderResourceManager_DecRefDynamicTriShape(void) {
+    return BSGraphics_Renderer_DecRef_DynamicTriShape(&BSGraphics_gRenderer);
+}
+}   // namespace ns_BSShaderResourceManager_DecRefDynamicTriShape
+
+// @f4 0x1428e0b70
+namespace ns_BSShaderResourceManager_ConvertBSTriShapeToBSDynamicTriShape {
+struct Node;
+struct Leaf;
+
+class Object {
+public:
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual Node* unk20();
+    virtual void unk28();
+    virtual void unk30();
+    virtual void unk38();
+    virtual void unk40();
+    virtual void unk48();
+    virtual Leaf* unk50();
+};
+
+struct Node {
+    uint8_t unk00[0x128];
+    Object** children;
+    uint16_t capacity;
+    uint16_t count;
+};
+
+struct Leaf {
+    uint8_t unk00[0x140];
+    void* unk140;
+};
+
+class Visitor {
+public:
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual void unk20();
+    virtual void unk28();
+    virtual void unk30();
+    virtual void unk38();
+    virtual void unk40();
+    virtual void unk48();
+    virtual void unk50();
+    virtual void unk58();
+    virtual void unk60(Node* node, void* arg);
+};
+
+void* BSGraphics_Utility_ConvertBSTriShapeToBSDynamicTriShape(Leaf* leaf, void* arg);
+
+void BSShaderResourceManager_ConvertBSTriShapeToBSDynamicTriShape(Visitor* visitor, Node* node, void* arg)
+{
+    for (uint32_t i = 0; i < node->count; ++i) {
+        Object* child = node->children[i];
+        if (!child)
+            continue;
+
+        Node* childNode = child->unk20();
+        Leaf* childLeaf = child->unk50();
+
+        if (childNode) {
+            visitor->unk60(childNode, arg);
+        } else if (childLeaf && childLeaf->unk140 != 0) {
+            void** vtable = *(void***)node;
+            void* result = BSGraphics_Utility_ConvertBSTriShapeToBSDynamicTriShape(childLeaf, arg);
+            ((void (*)(Node*, uint32_t, void*))vtable[0x208 / 8])(node, i, result);
+        }
+    }
+}
+}   // namespace ns_BSShaderResourceManager_ConvertBSTriShapeToBSDynamicTriShape
+
+// @f4 0x1428e0c40
+namespace ns_BSShaderResourceManager_ApplyMaterials {
+// src: Forwards the root to ApplyMaterialFilesToScene.
+extern void ApplyMaterialFilesToScene(void* value);
+
+void ApplyMaterialFilesToRoot(void*, void* value)
+{
+    ApplyMaterialFilesToScene(value);
+}
+}   // namespace ns_BSShaderResourceManager_ApplyMaterials
+
+// @f4 0x1428e0c50
+namespace ns_BSShaderResourceManager_SetTriShapeStreamDynamicFlags {
+extern uint8_t BSGraphics_gRenderer;
+void* BSGraphics_Renderer_SetTriShapeStreamDynamicFlags(void*);
+
+void* BSShaderResourceManager_SetTriShapeStreamDynamicFlags(void) {
+    return BSGraphics_Renderer_SetTriShapeStreamDynamicFlags(&BSGraphics_gRenderer);
+}
+}   // namespace ns_BSShaderResourceManager_SetTriShapeStreamDynamicFlags
+
+// @f4 0x1428e0c70
+namespace ns_BSShaderResourceManager_CreateParticleShape {
+class BSShaderResourceManager;
+
+int BSShaderResourceManager_CreateParticleShape(const BSShaderResourceManager*)
+{
+    return 0;
+}
+}   // namespace ns_BSShaderResourceManager_CreateParticleShape
+
+// @f4 0x1428e0c80
+namespace ns_BSShaderResourceManager_IncRefParticleShape {
+class BSShaderResourceManager;
+
+void BSShaderResourceManager_IncRefParticleShape(BSShaderResourceManager*)
+{
+}
+}   // namespace ns_BSShaderResourceManager_IncRefParticleShape
+
+// @f4 0x1428e0c90
+namespace ns_BSShaderResourceManager_DecRefParticleShape {
+class BSShaderResourceManager;
+
+void BSShaderResourceManager_DecRefParticleShape(BSShaderResourceManager*)
+{
+}
+}   // namespace ns_BSShaderResourceManager_DecRefParticleShape
+
+// @f4 0x1428e0ca0
+namespace ns_BSShaderResourceManager_CreateLineShape {
+class BSShaderResourceManager;
+
+void* BSGraphics_Utility_CreateLineShape(uint32_t a, void* b, uint32_t c, void* p4, void* p5, void* p6, void* p7, void* p8, void* p9, void* p10, void* p11, void* p12, void* p13, void* p14, void* p15);  // the renderer's creation call behind this slot
+
+// src: RTTI (slot 18 of BSShaderResourceManager's vtable); the function's name is not known. It forwards all its
+// arguments to BSGraphics_Utility_CreateLineShape unchanged.
+void* BSShaderResourceManager_CreateLineShape(BSShaderResourceManager* manager, uint32_t a, void* b, uint32_t c, void* p4, void* p5, void* p6, void* p7, void* p8, void* p9, void* p10, void* p11, void* p12, void* p13, void* p14, void* p15)
+{
+    return BSGraphics_Utility_CreateLineShape(a, b, c, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15);
+}
+}   // namespace ns_BSShaderResourceManager_CreateLineShape
+
+// @f4 0x1428e0d70
+namespace ns_BSShaderResourceManager_CreateDynamicLineShape_uchar {
+// The worker that performs the operation with the forwarded arguments.
+void BSGraphics_Utility_CreateDynamicLineShape(uint32_t a1, uint32_t a2, void* a3, uint32_t a4,
+                   uint64_t a5, uint64_t a6, uint64_t a7, uint64_t a8,
+                   uint64_t a9, uint64_t a10, uint64_t a11, uint64_t a12,
+                   uint64_t a13, uint64_t a14, uint64_t a15, uint64_t a16);
+
+// Forwards the operation's arguments to the worker.
+void BSShaderResourceManager_CreateDynamicLineShape_uchar(uint32_t a1, uint32_t a2, uint32_t a3, void* a4,
+                   uint32_t a5,
+                   uint64_t a6, uint64_t a7, uint64_t a8, uint64_t a9,
+                   uint64_t a10, uint64_t a11, uint64_t a12, uint64_t a13,
+                   uint64_t a14, uint64_t a15, uint64_t a16, uint64_t a17)
+{
+    BSGraphics_Utility_CreateDynamicLineShape(a2, a3, a4, a5,
+                  a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17);
+}
+}   // namespace ns_BSShaderResourceManager_CreateDynamicLineShape_uchar
+
+// @f4 0x1428e0e40
+namespace ns_BSShaderResourceManager_CreateDynamicLineShape_NiStream {
+extern uint8_t BSGraphics_gRenderer;
+void* BSGraphics_Renderer_CreateDynamicLineShape(void*);
+
+void* BSShaderResourceManager_CreateDynamicLineShape_NiStream(void) {
+    return BSGraphics_Renderer_CreateDynamicLineShape(&BSGraphics_gRenderer);
+}
+}   // namespace ns_BSShaderResourceManager_CreateDynamicLineShape_NiStream
+
+// @f4 0x1428e0e60
+namespace ns_BSShaderResourceManager_CreateDynamicLineShape_NiPoint3_NiPoint2 {
+class BSShaderResourceManager;
+
+void* BSGraphics_Utility_CreateDynamicLineShape(uint32_t a, uint32_t b, void* c, void* d, void* e, void* f, void* g, void* h, void* i, void* j, void* k,
+                    void* l, void* m, void* n, void* o, void* p);  // the renderer's creation call behind this slot
+
+// src: RTTI (slot 19 of BSShaderResourceManager's vtable); the function's name is not known. It forwards its
+// arguments to BSGraphics_Utility_CreateDynamicLineShape in that call's order, with the parameters this slot does not take left at 0.
+void* BSShaderResourceManager_CreateDynamicLineShape_NiPoint3_NiPoint2(BSShaderResourceManager* manager, uint32_t a, uint32_t b, void* d, void* e, void* f, void* k, void* c)
+{
+    return BSGraphics_Utility_CreateDynamicLineShape(a, b, c, d, e, f, 0, 0, 0, 0, k, 0, 0, 0, 0, 0);
+}
+}   // namespace ns_BSShaderResourceManager_CreateDynamicLineShape_NiPoint3_NiPoint2
+
+// @f4 0x1428e0ef0
+namespace ns_BSShaderResourceManager_IncRefLines {
+extern uint8_t BSGraphics_gRenderer;
+void* BSGraphics_Renderer_IncRef_LineShape(void*);
+
+void* BSShaderResourceManager_IncRefLines(void) {
+    return BSGraphics_Renderer_IncRef_LineShape(&BSGraphics_gRenderer);
+}
+}   // namespace ns_BSShaderResourceManager_IncRefLines
+
+// @f4 0x1428e0f10
+namespace ns_BSShaderResourceManager_DecRefLines {
+extern uint8_t BSGraphics_gRenderer;
+void* BSGraphics_Renderer_DecRef_LineShape(void*);
+
+void* BSShaderResourceManager_DecRefLines(void) {
+    return BSGraphics_Renderer_DecRef_LineShape(&BSGraphics_gRenderer);
+}
+}   // namespace ns_BSShaderResourceManager_DecRefLines
+
+// @f4 0x1428e0f30
+namespace ns_BSShaderResourceManager_IncRefDynamicLines {
+extern uint8_t BSGraphics_gRenderer;
+void* BSGraphics_Renderer_IncRef_DynamicLineShape(void*);
+
+void* BSShaderResourceManager_IncRefDynamicLines(void) {
+    return BSGraphics_Renderer_IncRef_DynamicLineShape(&BSGraphics_gRenderer);
+}
+}   // namespace ns_BSShaderResourceManager_IncRefDynamicLines
+
+// @f4 0x1428e0f50
+namespace ns_BSShaderResourceManager_DecRefDynamicLines {
+extern uint8_t BSGraphics_gRenderer;
+void* BSGraphics_Renderer_DecRef_DynamicLineShape(void*);
+
+void* BSShaderResourceManager_DecRefDynamicLines(void) {
+    return BSGraphics_Renderer_DecRef_DynamicLineShape(&BSGraphics_gRenderer);
+}
+}   // namespace ns_BSShaderResourceManager_DecRefDynamicLines
+
+// @f4 0x1428e0f70
+namespace ns_BSShaderResourceManager_LoadTexture {
+struct Resource
+{
+    char pad00[0x3d];
+    uint8_t value;              // 0x3d
+};
+
+struct Request
+{
+    char pad00[0x18];
+    uint32_t flags;             // 0x18
+    char pad1c[0x30 - 0x1c];
+    char name[8];               // 0x30
+    Resource* resource; // 0x38
+    uint8_t priority;           // 0x40
+    uint8_t pad41;
+    uint8_t options;            // 0x42
+
+    bool IsPinned() const { return (flags >> 6) & 1; }
+};
+
+struct Temp_BSResourceNiBinaryStream_dtor;
+Temp_BSResourceNiBinaryStream_dtor* BSResourceNiBinaryStream_ctor_BSTSmartPointer(Temp_BSResourceNiBinaryStream_dtor* self, void* name, bool flag, void* extra) throw();
+
+// A temporary object; its destructor is BSResourceNiBinaryStream_dtor.
+struct Temp_BSResourceNiBinaryStream_dtor
+{
+    ~Temp_BSResourceNiBinaryStream_dtor() throw();
+
+    char data[0x30];
+};
+
+extern char BSGraphics_gRenderer;
+void BSGraphics_Renderer_SetTextureLoadLevel(void* manager, uint8_t value) throw();
+Resource* BSGraphics_Renderer_CreateTextureFromStream(void* manager, Temp_BSResourceNiBinaryStream_dtor* temp, bool a, bool b, bool c) throw();
+bool BSGraphics_Renderer_CanTextureDegrade(void* manager, Resource* resource) throw();
+
+class BSShaderResourceManager
+{
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void v25();
+    virtual void LoadTexture(Request* request);     // slot 26
+};
+
+void BSShaderResourceManager::LoadTexture(Request* request)
+{
+    Temp_BSResourceNiBinaryStream_dtor temp;
+    BSResourceNiBinaryStream_ctor_BSTSmartPointer(&temp, request->name, true, 0);
+    BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, request->priority);
+    bool pinned = request->IsPinned();
+    Resource* resource = BSGraphics_Renderer_CreateTextureFromStream(&BSGraphics_gRenderer, &temp, request->options & 1, (request->options >> 1) & 1, pinned);
+    request->resource = resource;
+    if (resource)
+    {
+        if (request->IsPinned() && BSGraphics_Renderer_CanTextureDegrade(&BSGraphics_gRenderer, resource))
+            request->flags |= 0x40;
+        else
+            request->flags &= ~0x40;
+        request->priority = resource->value;
+        BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, 0);
+    }
+}
+}   // namespace ns_BSShaderResourceManager_LoadTexture
 
 // @f4 0x1428e1040
 namespace ns_BSShaderResourceManager_CreateStreamingTexture {
@@ -182,20 +609,20 @@ void BSShaderResourceManager_FinishStreamingTexture(BSShaderResourceManager* man
 // @f4 0x1428e1210
 namespace ns_BSShaderResourceManager_IncRefTexture {
 extern uint8_t BSGraphics_gRenderer;
-void* BSGraphics_Renderer_IncRef_BSGraphics_Texture(void*);
+void* BSGraphics_Renderer_IncRef_Texture(void*);
 
 void* BSShaderResourceManager_IncRefTexture(void) {
-    return BSGraphics_Renderer_IncRef_BSGraphics_Texture(&BSGraphics_gRenderer);
+    return BSGraphics_Renderer_IncRef_Texture(&BSGraphics_gRenderer);
 }
 }   // namespace ns_BSShaderResourceManager_IncRefTexture
 
 // @f4 0x1428e1230
 namespace ns_BSShaderResourceManager_DecRefTexture {
 extern uint8_t BSGraphics_gRenderer;
-void* BSGraphics_Renderer_DecRef_BSGraphics_Texture(void*);
+void* BSGraphics_Renderer_DecRef_Texture(void*);
 
 void* BSShaderResourceManager_DecRefTexture(void) {
-    return BSGraphics_Renderer_DecRef_BSGraphics_Texture(&BSGraphics_gRenderer);
+    return BSGraphics_Renderer_DecRef_Texture(&BSGraphics_gRenderer);
 }
 }   // namespace ns_BSShaderResourceManager_DecRefTexture
 
@@ -205,14 +632,14 @@ namespace ns_BSShaderResourceManager_GetTextureWidthHeight {
 
 extern char BSGraphics_gRenderer;
 
-void BSGraphics_Renderer_GetTextureDimensions_BSGraphics_Texture_u_int_u_int(void* target, void* source);
+void BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer(void* target, void* source);
 
 // src: reasoned name (resolves a form from a reference; clears two out-params when the reference is null)
 void BSShaderResourceManager_ForwardRendererData(void* unused, void* ref, uint32_t* outA, uint32_t* outB)
 {
     void* form = *(void**)((char*)ref + 0x38);
     if (form) {
-        BSGraphics_Renderer_GetTextureDimensions_BSGraphics_Texture_u_int_u_int(&BSGraphics_gRenderer, form);
+        BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer(&BSGraphics_gRenderer, form);
         return;
     }
     *outA = 0;
@@ -287,7 +714,7 @@ extern BSSpinLock BSGraphics_gRenderer;
 // Placeholder callees (names not known yet); their parameter types are inferred from the uses below.
 bool BSGraphics_Renderer_TextureUpgrade(BSSpinLock* lock, ShaderResourceHolder* holder, uint32_t wanted, bool keep,
                    ShaderResourceHolder** replacement);
-void BSGraphics_Renderer_DecRef_BSGraphics_Texture(BSSpinLock* lock, ShaderResourceHolder* holder);
+void BSGraphics_Renderer_DecRef_Texture(BSSpinLock* lock, ShaderResourceHolder* holder);
 ShaderResourceHolder* BSGraphics_Renderer_TextureDegrade(BSSpinLock* lock, ShaderResourceHolder* holder, uint32_t wanted, bool keep);
 
 bool BSShaderResourceManager_UpdateTextureToDesiredMipLevel(BSShaderResourceManager* self, ShaderResourceEntry* entry, uint32_t* outLevel) {
@@ -302,7 +729,7 @@ bool BSShaderResourceManager_UpdateTextureToDesiredMipLevel(BSShaderResourceMana
         entry->flags &= ~0x80u;
         if (replacement != holder) {
             entry->holder = replacement;
-            BSGraphics_Renderer_DecRef_BSGraphics_Texture(&BSGraphics_gRenderer, holder);
+            BSGraphics_Renderer_DecRef_Texture(&BSGraphics_gRenderer, holder);
         }
         if (!result) {
             entry->flags &= ~0x10u;
@@ -311,7 +738,7 @@ bool BSShaderResourceManager_UpdateTextureToDesiredMipLevel(BSShaderResourceMana
         ShaderResourceHolder* replacement = BSGraphics_Renderer_TextureDegrade(&BSGraphics_gRenderer, holder, wanted, false);
         if (replacement != holder) {
             entry->holder = replacement;
-            BSGraphics_Renderer_DecRef_BSGraphics_Texture(&BSGraphics_gRenderer, holder);
+            BSGraphics_Renderer_DecRef_Texture(&BSGraphics_gRenderer, holder);
         }
         entry->flags &= ~0x10u;
         result = true;
@@ -350,7 +777,7 @@ struct ResourceBinaryStream
 
 extern ShaderRegistry BSGraphics_gRenderer;
 
-void BSResourceNiBinaryStream_ctor_BSResourceNiBinaryStream(ResourceBinaryStream* stream, const StreamRef& source, bool read, bool buffered);
+void BSResourceNiBinaryStream_ctor_BSTSmartPointer(ResourceBinaryStream* stream, const StreamRef& source, bool read, bool buffered);
 void BSGraphics_Renderer_LoadUpgradeTextureDataFromStream(ShaderRegistry* registry, ShaderEntry* entry, ResourceBinaryStream* stream);
 void BSResourceNiBinaryStream_dtor(ResourceBinaryStream* stream);
 
@@ -362,7 +789,7 @@ void BSShaderResourceManager_LoadUpgradeTextureData(ShaderResourceManager*, Shad
     if (source.stream)
     {
         ResourceBinaryStream stream;
-        BSResourceNiBinaryStream_ctor_BSResourceNiBinaryStream(&stream, source, true, false);
+        BSResourceNiBinaryStream_ctor_BSTSmartPointer(&stream, source, true, false);
         BSGraphics_Renderer_LoadUpgradeTextureDataFromStream(&BSGraphics_gRenderer, resource->registryEntry, &stream);
         BSResourceNiBinaryStream_dtor(&stream);
     }
@@ -508,10 +935,10 @@ void* BSShaderResourceManager_CreateVertexBuffer(void) {
 // @f4 0x1428e1560
 namespace ns_BSShaderResourceManager_DecRefVertexBuffer {
 extern uint8_t BSGraphics_gRenderer;
-void* BSGraphics_Renderer_DecRef_BSGraphics_VertexBuffer(void*);
+void* BSGraphics_Renderer_DecRef_VertexBuffer(void*);
 
 void* BSShaderResourceManager_DecRefVertexBuffer(void) {
-    return BSGraphics_Renderer_DecRef_BSGraphics_VertexBuffer(&BSGraphics_gRenderer);
+    return BSGraphics_Renderer_DecRef_VertexBuffer(&BSGraphics_gRenderer);
 }
 }   // namespace ns_BSShaderResourceManager_DecRefVertexBuffer
 
@@ -546,7 +973,7 @@ extern "C" void* BSShaderResourceManager_CreateDefaultEffectShaderProperty(void*
 }   // namespace ns_BSShaderResourceManager_CreateDefaultEffectShaderProperty
 
 // @f4 0x1428e1640
-namespace ns_BSShaderResourceManager_CreateMeshLODTriShape_BSTriShape_u_int_u_int {
+namespace ns_BSShaderResourceManager_CreateMeshLODTriShape_BSTriShape {
 namespace BSGraphics
 {
 class TriShape;
@@ -680,10 +1107,10 @@ BSMeshLODTriShape* BSShaderResourceManager::CreateMeshLODTriShape(
     mesh->modelBound.radius = radius;
     return mesh;
 }
-}   // namespace ns_BSShaderResourceManager_CreateMeshLODTriShape_BSTriShape_u_int_u_int
+}   // namespace ns_BSShaderResourceManager_CreateMeshLODTriShape_BSTriShape
 
 // @f4 0x1428e1740
-namespace ns_BSShaderResourceManager_CreateMeshLODTriShape_u_int_u_int_u_int64_u_int_u_int_void {
+namespace ns_BSShaderResourceManager_CreateMeshLODTriShape_uint64 {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
@@ -805,7 +1232,7 @@ BSMeshLODTriShape* BSShaderResourceManager::CreateMeshLODTriShape(
     }
     return shape;
 }
-}   // namespace ns_BSShaderResourceManager_CreateMeshLODTriShape_u_int_u_int_u_int64_u_int_u_int_void
+}   // namespace ns_BSShaderResourceManager_CreateMeshLODTriShape_uint64
 
 // @f4 0x1428e1830
 namespace ns_BSShaderResourceManager_CreateTangentSpace {
@@ -995,17 +1422,17 @@ void GetRendererVectors(BSShaderResourceManager* manager, NiPoint3& first, NiPoi
 }   // namespace ns_BSShaderResourceManager_GetCameraVectors
 
 // @f4 0x1428e1a50
-namespace ns_lambda_ebb22b8b_ctor {
+namespace ns_BSShaderResourceManager_lambda_ebb22b8b_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_ebb22b8b_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSShaderResourceManager_lambda_ebb22b8b_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_ebb22b8b_ctor
+}   // namespace ns_BSShaderResourceManager_lambda_ebb22b8b_ctor
 
 // @f4 0x1428e1a60
-namespace ns_lambda_ebb22b8b_operator_call {
+namespace ns_BSShaderResourceManager_lambda_ebb22b8b_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -1016,46 +1443,46 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_23;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
-void BSResource_Streamer_RescheduleEntry_TES_2(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_ebb22b8b_operator_call(HandleOwner* owner, void** handle)
+bool BSShaderResourceManager_lambda_ebb22b8b_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_TES_2((char*)BSTSingletonSDMBase_pinstanceS_23 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_ebb22b8b_operator_call
+}   // namespace ns_BSShaderResourceManager_lambda_ebb22b8b_operator_call
 
 // @f4 0x1428e1af0
-namespace ns_lambda_8eb7cd8f_operator_call {
+namespace ns_BSShaderResourceManager_lambda_8eb7cd8f_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_8eb7cd8f_operator_call(void*, void** handle)
+bool BSShaderResourceManager_lambda_8eb7cd8f_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_8eb7cd8f_operator_call
+}   // namespace ns_BSShaderResourceManager_lambda_8eb7cd8f_operator_call
 
 // @f4 0x1428e1b10
-namespace ns_lambda_8eb7cd8f_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSShaderResourceManager_lambda_8eb7cd8f_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_8eb7cd8f_helper_func_cdecl(void* apArg)
+bool BSShaderResourceManager_lambda_8eb7cd8f_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_8eb7cd8f_helper_func_cdecl
+}   // namespace ns_BSShaderResourceManager_lambda_8eb7cd8f_helper_func_cdecl
 
 // @f4 0x1428e1b40
 namespace ns_BSMeshLODTriShape_ctor_BSTriShape {
@@ -1065,7 +1492,7 @@ class BSMeshLODTriShape;
 
 // The base copy constructor and the mesh-lookup helper, bound by address.
 extern "C" void* BSGeometry_GetVertexDesc(const void* obj);
-extern "C" void* BSTriShape_ctor_void_u_int64_u_int_u_int(void* self, void* mesh, void* meshData, uint32_t state, uint32_t count);
+extern "C" void* BSTriShape_ctor_uint64(void* self, void* mesh, void* meshData, uint32_t state, uint32_t count);
 
 // Inline base initializer: copies the geometry fields through the engine's
 // BSTriShape copy constructor and installs the derived render state.
@@ -1097,7 +1524,7 @@ public:
 
 inline CopyHelper::CopyHelper(BSMeshLODTriShape* self, void* helper, void* mesh, uint32_t aux, uint32_t count)
 {
-    BSTriShape_ctor_void_u_int64_u_int_u_int(self, mesh, helper, aux, count);
+    BSTriShape_ctor_uint64(self, mesh, helper, aux, count);
 }
 
 BSMeshLODTriShape::BSMeshLODTriShape(const BSMeshLODTriShape& other)
@@ -1111,7 +1538,7 @@ BSMeshLODTriShape::BSMeshLODTriShape(const BSMeshLODTriShape& other)
 }   // namespace ns_BSMeshLODTriShape_ctor_BSTriShape
 
 // @f4 0x1428e1bd0
-namespace ns_BSMeshLODTriShape_ctor_void_u_int64_u_int_u_int {
+namespace ns_BSMeshLODTriShape_ctor_uint64 {
 template <class T, class C>
 class NiTFlags
 {
@@ -1160,7 +1587,7 @@ BSMeshLODTriShape::BSMeshLODTriShape(void* apRendererData, unsigned __int64 auiV
     m_uFlags.SetBit(true, 0x1000);
     memset(uiNumPrimitivesA, 0, sizeof(uiNumPrimitivesA));
 }
-}   // namespace ns_BSMeshLODTriShape_ctor_void_u_int64_u_int_u_int
+}   // namespace ns_BSMeshLODTriShape_ctor_uint64
 
 // @f4 0x1428e1c50
 namespace ns_BSShaderResourceManager_scalar_deleting_dtor {
@@ -1188,7 +1615,7 @@ void* BSShaderResourceManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x1428e20f0
 namespace ns_ClearBitRange {
 // Clears the bits in [first, last) of a packed bit array.
-void ClearBitRange_2(uint32_t* bits, int first, int last)
+void ClearBitRange(uint32_t* bits, int first, int last)
 {
     int remaining = last - first;
     uint32_t* word = bits + (first >> 5);
@@ -1215,7 +1642,7 @@ void ClearBitRange_2(uint32_t* bits, int first, int last)
 // @f4 0x1428e4610
 namespace ns_ReadBits {
 // The count bits starting at bit index of the word array (the field may span two words).
-uint32_t ReadBits_2(const uint32_t* words, int index, uint32_t count)
+uint32_t ReadBits(const uint32_t* words, int index, uint32_t count)
 {
     uint32_t word = index >> 5;
     uint32_t shift = index & 0x1F;
@@ -1489,6 +1916,203 @@ uint32_t ReadBitsUnionFind(const uint32_t* words, int index, uint32_t count)
     return ((~((1 << (0x1F - shift)) - 1) & (words[word + 1] << (0x20 - shift))) | (words[word] >> shift)) & ((1 << count) - 1);
 }
 }   // namespace ns_ReadBitsUnionFind
+
+// @f4 0x1428fbbc0
+namespace ns_MaxFloatRef {
+// Returns the one of the two with the larger value (the first on a tie).
+const float* MaxFloatRef(const float* a, const float* b)
+{
+    return *a >= *b ? a : b;
+}
+}   // namespace ns_MaxFloatRef
+
+// @f4 0x1428fbbd0
+namespace ns_MinIntRefQuad {
+// Returns the one of the two with the smaller value (the first on a tie).
+const int32_t* MinIntRefQuad(const int32_t* a, const int32_t* b)
+{
+    return *a <= *b ? a : b;
+}
+}   // namespace ns_MinIntRefQuad
+
+// @f4 0x1428fbbe0
+namespace ns_MinFloatRef {
+// Returns the one of the two with the smaller value (the first on a tie).
+const float* MinFloatRef(const float* a, const float* b)
+{
+    return *b >= *a ? a : b;
+}
+}   // namespace ns_MinFloatRef
+
+// @f4 0x1428fc7f0
+namespace ns_FindSmallestGrid {
+struct Pair
+{
+    uint32_t first;
+    uint32_t second;
+};
+
+Pair* FindSmallestGrid(Pair* result, int value)
+{
+    result->first = 1;
+    result->second = 1;
+    Pair* current = result;
+    int square = value * value;
+    for (int outer = 1; outer <= 4; ++outer)
+    {
+        int inner = 2;
+        int other = outer - 2;
+        int candidate = other * outer - value;
+        for (; inner >= 0; --inner)
+        {
+            if (candidate >= 0 && candidate < square)
+            {
+                Pair values;
+                values.first = outer;
+                values.second = other;
+                *current = values;
+                square = candidate;
+                if (candidate == 0)
+                    return current;
+            }
+            ++other;
+            candidate += outer;
+        }
+    }
+    return current;
+}
+}   // namespace ns_FindSmallestGrid
+
+// @f4 0x142b50300
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderResourceManager {
+void atexit_atonexit(void* object);
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderResourceManager;
+
+void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderResourceManager()
+{
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderResourceManager);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderResourceManager
+
+// @f4 0x142b50310
+namespace ns_init_gShaderResourceManagerInstance {
+void atexit_atonexit(void (*)());
+void atexit_gShaderResourceManagerInstance();
+
+void init_gShaderResourceManagerInstance()
+{
+    atexit_atonexit(atexit_gShaderResourceManagerInstance);
+}
+}   // namespace ns_init_gShaderResourceManagerInstance
+
+// @f4 0x142b50320
+namespace ns_init_Umbra_g_intScale {
+extern __m128 xmm_37800080378000803780008037800080;
+extern __m128 Umbra_g_intScale;
+
+// src: REASONED; Copies the static scalar value.
+void init_Umbra_g_intScale() {
+    Umbra_g_intScale = xmm_37800080378000803780008037800080;
+}
+}   // namespace ns_init_Umbra_g_intScale
+
+// @f4 0x142b50330
+namespace ns_init_Umbra_generatePortals_mask {
+extern const __m128i xmm_0000ffff0000ffff0000ffff0000ffff;
+extern __m128i Umbra_RuntimeTomeGenerator_generatePortals_data;
+
+// Copies the 16-byte constant at 0x1430a0b80 into 0x146733720.
+void init_Umbra_generatePortals_mask()
+{
+    Umbra_RuntimeTomeGenerator_generatePortals_data = xmm_0000ffff0000ffff0000ffff0000ffff;
+}
+}   // namespace ns_init_Umbra_generatePortals_mask
+
+// @f4 0x142b50350
+namespace ns_init_Umbra_copyLeafPortals_scale {
+extern __m128 xmm_37800080378000803780008037800080;
+extern __m128 Umbra_RuntimeTomeGenerator_copyLeafPortals_data;
+
+// src: REASONED; Copies the static scalar value.
+void init_Umbra_copyLeafPortals_scale() {
+    Umbra_RuntimeTomeGenerator_copyLeafPortals_data = xmm_37800080378000803780008037800080;
+}
+}   // namespace ns_init_Umbra_copyLeafPortals_scale
+
+// @f4 0x142b50360
+namespace ns_init_Umbra_shrinkBoxMask_z {
+// The dynamic initializer of a static object, written out as the function the compiler generates, because the
+// checker binds only placeholders.
+// init_Umbra_shrinkBoxMask_z: sets a static 16-byte SIMD value to a constant lane mask; the value is a placeholder
+// global.
+
+extern __m128 Umbra_Transformer_frustumShrinkBox_data;
+
+void init_Umbra_shrinkBoxMask_z()
+{
+    Umbra_Transformer_frustumShrinkBox_data = _mm_castsi128_ps(_mm_set_epi32(0, -1, 0, 0));
+}
+}   // namespace ns_init_Umbra_shrinkBoxMask_z
+
+// @f4 0x142b50370
+namespace ns_init_Umbra_shrinkBoxMask_y {
+// The dynamic initializer of a static object, written out as the function the compiler generates, because the
+// checker binds only placeholders.
+// init_Umbra_shrinkBoxMask_y: sets a static 16-byte SIMD value to a constant lane mask; the value is a placeholder
+// global.
+
+extern __m128 Umbra_Transformer_frustumShrinkBox_data_4;
+
+void init_Umbra_shrinkBoxMask_y()
+{
+    Umbra_Transformer_frustumShrinkBox_data_4 = _mm_castsi128_ps(_mm_set_epi32(0, 0, -1, 0));
+}
+}   // namespace ns_init_Umbra_shrinkBoxMask_y
+
+// @f4 0x142b50380
+namespace ns_init_Umbra_shrinkBoxMask_yz {
+// The dynamic initializer of a static object, written out as the function the compiler generates, because the
+// checker binds only placeholders.
+// init_Umbra_shrinkBoxMask_yz: sets a static 16-byte SIMD value to a constant lane mask; the value is a placeholder
+// global.
+
+extern __m128 Umbra_Transformer_frustumShrinkBox_data_3;
+
+void init_Umbra_shrinkBoxMask_yz()
+{
+    Umbra_Transformer_frustumShrinkBox_data_3 = _mm_castsi128_ps(_mm_set_epi32(0, -1, -1, 0));
+}
+}   // namespace ns_init_Umbra_shrinkBoxMask_yz
+
+// @f4 0x142b50390
+namespace ns_init_Umbra_shrinkBoxMask_x {
+// The dynamic initializer of a static object, written out as the function the compiler generates, because the
+// checker binds only placeholders.
+// init_Umbra_shrinkBoxMask_x: sets a static 16-byte SIMD value to a constant lane mask; the value is a placeholder
+// global.
+
+extern __m128 Umbra_Transformer_frustumShrinkBox_data_2;
+
+void init_Umbra_shrinkBoxMask_x()
+{
+    Umbra_Transformer_frustumShrinkBox_data_2 = _mm_castsi128_ps(_mm_set_epi32(0, 0, 0, -1));
+}
+}   // namespace ns_init_Umbra_shrinkBoxMask_x
+
+// @f4 0x142b503a0
+namespace ns_init_Umbra_shrinkBoxMask_xz {
+// The dynamic initializer of a static object, written out as the function the compiler generates, because the
+// checker binds only placeholders.
+// init_Umbra_shrinkBoxMask_xz: sets a static 16-byte SIMD value to a constant lane mask; the value is a placeholder
+// global.
+
+extern __m128 Umbra_Transformer_frustumShrinkBox_data_6;
+
+void init_Umbra_shrinkBoxMask_xz()
+{
+    Umbra_Transformer_frustumShrinkBox_data_6 = _mm_castsi128_ps(_mm_set_epi32(0, -1, 0, -1));
+}
+}   // namespace ns_init_Umbra_shrinkBoxMask_xz
 
 // @f4 0x142c0bc30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderResourceManager {

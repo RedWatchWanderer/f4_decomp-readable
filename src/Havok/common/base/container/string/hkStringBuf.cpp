@@ -1,9 +1,1328 @@
 // Functions of Havok/common/base/container/string/hkStringBuf in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include <windows.h>
+#include "hkPlanarPrelude.h"
 #include <cstdint>
 #include <stdint.h>
-#include "hkPlanarPrelude.h"
 #include <atomic>
+
+// @f4 0x14175b850
+namespace ns_hkStringBuf_ctor_char {
+struct String
+{
+    char* data;
+    uint32_t size;
+    uint32_t capacity;
+    char inlineBuffer[8];
+};
+uint32_t hkString_strLen(const void*);
+void hkStringBuf_setLength(String* str, int length);
+void hkString_memCpy(char* dest, const void* source, int length);
+
+String* hkStringBuf_ctor_char(String* str, const void* source)
+{
+    str->data = str->inlineBuffer;
+    str->size = 0;
+    str->capacity = 0x80000080;
+
+    if (source != 0)
+    {
+        int length = hkString_strLen(source);
+        hkStringBuf_setLength(str, length);
+        hkString_memCpy(str->data, source, length);
+    }
+    else
+    {
+        str->size = 1;
+        str->inlineBuffer[0] = 0;
+    }
+
+    return str;
+}
+}   // namespace ns_hkStringBuf_ctor_char
+
+// @f4 0x14175b8e0
+namespace ns_hkStringBuf_ctor_hkStringPtr {
+struct Node {
+    Node* link;
+    uint32_t unk08;
+    uint32_t unk0c;
+};
+
+void hkStringBuf_operator_assign_char(Node* self, uint64_t flags);
+
+Node* hkStringBuf_ctor_hkStringPtr(Node* self, uint64_t* source)
+{
+    self->link = self + 1;
+    self->unk08 = 0;
+    self->unk0c = 0x80000080;
+    uint64_t flags = *source & 0xfffffffffffffffe;
+    hkStringBuf_operator_assign_char(self, flags);
+    return self;
+}
+}   // namespace ns_hkStringBuf_ctor_hkStringPtr
+
+// @f4 0x14175b920
+namespace ns_hkStringBuf_ctor_char_2 {
+struct StringState
+{
+    char* data;
+    uint32_t refCount;
+    uint32_t capacity;
+    char buffer[0x10];
+};
+
+void hkStringBuf_appendJoin(StringState* self, void* arg2, void* arg3, void* arg4, uint64_t arg5, uint64_t arg6, uint64_t arg7);
+
+StringState* hkStringBuf_ctor_char_2(StringState* self, void* arg2, void* arg3, void* arg4, uint64_t arg5, uint64_t arg6, uint64_t arg7)
+{
+    char* buffer = self->buffer;
+    self->refCount = 0;
+    self->capacity = 0x80000080;
+    self->data = buffer;
+    *buffer = 0;
+    ++self->refCount;
+    hkStringBuf_appendJoin(self, arg2, arg3, arg4, arg5, arg6, arg7);
+    return self;
+}
+}   // namespace ns_hkStringBuf_ctor_char_2
+
+// @f4 0x14175b980
+namespace ns_hkStringBuf_ctor_int {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+    int m8; // +0x8
+    unsigned int mc; // +0xc
+    unsigned char m10; // +0x10
+};
+
+extern unsigned char hkContainerTempAllocator_s_alloc[];
+void* hkArrayUtil_reserve(void*, void*, Object*, int, int);
+void* hkString_memCpy(void*, void*, int);
+
+Object* hkStringBuf_ctor_int(Object* apArg1, void* apArg2, int apArg3)
+{
+    int tmp;
+    apArg1->m8 = 0;
+    apArg1->m0 = &apArg1->m10;
+    apArg1->mc = 0x80000080;
+    if ((apArg3 + 1) > 0x80)
+    {
+        hkArrayUtil_reserve(&tmp, hkContainerTempAllocator_s_alloc, apArg1, ((apArg3 + 1) < 0x100 ? 0x100 : apArg3 + 1), 1);
+    }
+    (&apArg1->m8)[0] = apArg3 + 1;
+    ((unsigned char*)apArg1->m0)[(__int64)apArg3] = 0;
+    hkString_memCpy(apArg1->m0, apArg2, apArg3);
+    return apArg1;
+}
+}   // namespace ns_hkStringBuf_ctor_int
+
+// @f4 0x14175ba20
+namespace ns_hkStringBuf_ctor {
+struct StringSource
+{
+    char* data;
+    int length;
+};
+
+struct StringDest
+{
+    char* data;
+    int length;
+    int capacity;
+};
+
+struct AllocatorVtbl
+{
+    void* unk00;
+    void* unk08;
+    void* unk10;
+    void* (*unk18)(void* self, int* requested);
+};
+
+extern uint8_t hkContainerTempAllocator_s_alloc;
+
+StringDest* hkStringBuf_ctor(StringDest* dest, StringSource* source)
+{
+    dest->data = (char*)(dest + 1);
+    dest->length = 0;
+    dest->capacity = 0x80000080;
+
+    int length = source->length;
+    if (length > 0x80)
+    {
+        int requested = length;
+        dest->data = (char*)(*reinterpret_cast<AllocatorVtbl**>(&hkContainerTempAllocator_s_alloc))->unk18(reinterpret_cast<AllocatorVtbl**>(&hkContainerTempAllocator_s_alloc), &requested);
+        dest->capacity = requested;
+    }
+
+    int count = source->length;
+    dest->length = count;
+    char* src = source->data;
+    char* dst = dest->data;
+    for (int i = 0; i < count; ++i)
+        dst[i] = src[i];
+
+    return dest;
+}
+}   // namespace ns_hkStringBuf_ctor
+
+// @f4 0x14175bac0
+namespace ns_hkStringBuf_operator_assign {
+// Havok's memory allocator interface, as used by the string buffer. The game reaches it
+// through the vtable of the global temp allocator.
+class hkMemoryAllocator {
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& numBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+// The allocator object is only known by address here.
+extern char hkContainerTempAllocator_s_alloc[];
+
+// hkString: the shared string header (pointer, size, capacity and flags).
+struct hkString {
+    char* m_string;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+struct hkStringBuf : hkString {
+};
+
+// src: PDB 1.10.155 (hkStringBuf::operator=)
+hkStringBuf* hkStringBuf_operator_assign(hkStringBuf* self, const hkString* rhs)
+{
+    hkMemoryAllocator* const allocator = (hkMemoryAllocator*)hkContainerTempAllocator_s_alloc;
+    const int capacityAndFlags = self->m_capacityAndFlags;
+    if ((capacityAndFlags & 0x3fffffff) < rhs->m_size) {
+        if (capacityAndFlags >= 0) {
+            allocator->bufFree(self->m_string, capacityAndFlags & 0x3fffffff);
+        }
+        int newCapacity = rhs->m_size;
+        self->m_string = (char*)allocator->bufAlloc(newCapacity);
+        self->m_capacityAndFlags = newCapacity;
+    }
+
+    const int size = rhs->m_size;
+    self->m_size = size;
+
+    char* dst = self->m_string;
+    const char* src = rhs->m_string;
+    for (int i = 0; i < size; ++i) {
+        dst[i] = src[i];
+    }
+    return self;
+}
+}   // namespace ns_hkStringBuf_operator_assign
+
+// @f4 0x14175bb70
+namespace ns_hkStringBuf_operator_assign_char {
+struct HashSlot;
+struct HashTable;
+struct String;
+uint32_t hkString_strLen(const void*);
+void hkStringBuf_setLength(String*,int);
+void hkString_memCpy(char*,const void*,int);
+void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
+
+extern uint8_t hkContainerTempAllocator_s_alloc;
+
+struct Object {
+    uint8_t* buffer;
+    uint32_t field08;
+    int32_t flags;
+};
+
+Object* hkStringBuf_operator_assign_char(Object* object, void* argument)
+{
+    if (argument != 0)
+    {
+        uint32_t index = hkString_strLen((const void*)argument);
+        hkStringBuf_setLength((String*)object, index);
+        hkString_memCpy((char*)object->buffer, (const void*)argument, index);
+    }
+    else
+    {
+        int32_t state = object->flags & 0x3fffffff;
+        if (state < 1)
+        {
+            int32_t count = state * 2;
+            uint32_t result;
+            hkArrayUtil_reserve((HashSlot*)&result, (void*)&hkContainerTempAllocator_s_alloc, (HashTable*)object, count > 1 ? count : 1, 1);
+        }
+        (&object->field08)[0] = 1;
+        *object->buffer = 0;
+    }
+    return object;
+}
+}   // namespace ns_hkStringBuf_operator_assign_char
+
+// @f4 0x14175bc20
+namespace ns_hkStringBuf_indexOf {
+struct ByteBuffer {
+    uint8_t* data;
+    int32_t count;
+};
+
+int32_t hkStringBuf_indexOf(ByteBuffer* buffer, uint8_t value, int32_t start, int32_t end)
+{
+    int32_t last = buffer->count - 1;
+    int32_t limit = end < last ? end : last;
+    for (int32_t i = start; i < limit; ++i) {
+        if (buffer->data[i] == value)
+            return i;
+    }
+    return -1;
+}
+}   // namespace ns_hkStringBuf_indexOf
+
+// @f4 0x14175bc60
+namespace ns_hkStringBuf_indexOf_2 {
+struct Object
+{
+    char* data;
+};
+
+void* hkString_strStr(char* ptr);
+
+int hkStringBuf_indexOf_2(Object* buffer, int unused, int offset)
+{
+    char* result = (char*)hkString_strStr(buffer->data + offset);
+    if (result != 0)
+        return (int)(result - buffer->data);
+    return -1;
+}
+}   // namespace ns_hkStringBuf_indexOf_2
+
+// @f4 0x14175bd50
+namespace ns_hkStringBuf_lastIndexOf {
+struct hkContainerTempAllocator;
+
+template<typename T, typename Allocator>
+class hkArray
+{
+public:
+    int getSize() const { return m_size; }
+    const T& operator[](int i) const { return m_data[i]; }
+
+    T*  m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template<typename T, unsigned N, typename Allocator>
+class hkInplaceArray : public hkArray<T, Allocator>
+{
+public:
+    T m_storage[N];
+};
+
+class hkStringBuf
+{
+public:
+    int getLength() const { return m_string.getSize() - 1; }
+
+    int lastIndexOf(char c, int start, int end) const;
+
+    hkInplaceArray<char, 128, hkContainerTempAllocator> m_string;
+};
+
+// src: PC_PDB_2019 0x14175bd50
+int hkStringBuf::lastIndexOf(char c, int start, int end) const
+{
+    if (end > getLength())
+    {
+        end = getLength();
+    }
+    for (int i = end - 1; i >= start; --i)
+    {
+        if (m_string[i] == c)
+        {
+            return i;
+        }
+    }
+    return -1;
+}
+}   // namespace ns_hkStringBuf_lastIndexOf
+
+// @f4 0x14175bd90
+namespace ns_hkStringBuf_lastIndexOf_2 {
+namespace hkString
+{
+    const char* strStr(const char* haystack, const char* needle);
+}
+
+class hkStringBuf
+{
+public:
+    int lastIndexOf(const char* needle, int startIndex, int endIndex) const;
+
+    char* m_data;       // hkInplaceArray<char,128>::m_data
+    char pad08[0x88];
+};
+
+// src: PC_PDB_2019 0x14175bd90
+int hkStringBuf::lastIndexOf(const char* needle, int startIndex, int endIndex) const
+{
+    int result = -1;
+    const char* found = hkString::strStr(m_data, needle);
+    while (found)
+    {
+        result = (int)(found - m_data);
+        found = hkString::strStr(found + 1, needle);
+    }
+    return result;
+}
+}   // namespace ns_hkStringBuf_lastIndexOf_2
+
+// @f4 0x14175be00
+namespace ns_hkStringBuf_compareTo {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+void hkString_strCmp(void*);
+
+void hkStringBuf_compareTo(Object* apArg1)
+{
+    hkString_strCmp(apArg1->m0);
+}
+}   // namespace ns_hkStringBuf_compareTo
+
+// @f4 0x14175be10
+namespace ns_hkStringBuf_compareToIgnoreCase {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+void hkString_strCasecmp(void*);
+
+void hkStringBuf_compareToIgnoreCase(Object* apArg1)
+{
+    hkString_strCasecmp(apArg1->m0);
+}
+}   // namespace ns_hkStringBuf_compareToIgnoreCase
+
+// @f4 0x14175be20
+namespace ns_hkStringBuf_operator_lt {
+class hkBool {
+public:
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+namespace hkString {
+int strCmp(const char* a, const char* b);
+}
+
+class hkStringBuf {
+public:
+    const char* cString() const { return m_string; }
+    hkBool operator<(const char* other) const;
+    char* m_string;   // 00 (hkInplaceArray<char,128> data)
+};
+
+// src: PC_PDB_2019 0x14175be20
+hkBool hkStringBuf::operator<(const char* other) const {
+    return hkString::strCmp(cString(), other) < 0;
+}
+}   // namespace ns_hkStringBuf_operator_lt
+
+// @f4 0x14175be50
+namespace ns_hkStringBuf_operator_eq {
+int hkStringBuf_compareTo(const void* apThis, const char* apOther);
+
+// src: PC_PDB_2019 0x14175be50
+unsigned int hkStringBuf_operator_eq(const void* apThis, const char* apOther)
+{
+    return hkStringBuf_compareTo(apThis, apOther) == 0;
+}
+}   // namespace ns_hkStringBuf_operator_eq
+
+// @f4 0x14175be70
+namespace ns_hkStringBuf_startsWith {
+typedef unsigned int hkBool32;
+
+namespace hkString
+{
+    int strLen(const char* s);
+}
+
+struct hkContainerTempAllocator;
+
+template<typename T, typename Allocator>
+class hkArray
+{
+public:
+    int getSize() const { return m_size; }
+    const T* begin() const { return m_data; }
+    const T& operator[](int i) const { return m_data[i]; }
+
+    T*  m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template<typename T, unsigned N, typename Allocator>
+class hkInplaceArray : public hkArray<T, Allocator>
+{
+public:
+    T m_storage[N];
+};
+
+class hkStringBuf
+{
+public:
+    int getLength() const { return m_string.getSize() - 1; }
+
+    hkBool32 startsWith(const char* s) const;
+
+    hkInplaceArray<char, 128, hkContainerTempAllocator> m_string;
+};
+
+// src: PC_PDB_2019 0x14175be70
+// src: PC_PDB_2019 0x14175be70
+hkBool32 hkStringBuf::startsWith(const char* s) const
+{
+    int i = 0;
+    for (; m_string[i] != 0 && s[i] != 0; ++i)
+    {
+        if (m_string[i] != s[i])
+        {
+            return false;
+        }
+    }
+    return s[i] == 0;
+}
+}   // namespace ns_hkStringBuf_startsWith
+
+// @f4 0x14175bec0
+namespace ns_hkStringBuf_startsWithCase {
+typedef unsigned int hkBool32;
+
+namespace hkString
+{
+    int strLen(const char* s);
+
+    inline char toLower(char c)
+    {
+        return static_cast<char>((c >= 'A' && c <= 'Z') ? c + ('a' - 'A') : c);
+    }
+}
+
+struct hkContainerTempAllocator;
+
+template<typename T, typename Allocator>
+class hkArray
+{
+public:
+    int getSize() const { return m_size; }
+    const T* begin() const { return m_data; }
+    const T& operator[](int i) const { return m_data[i]; }
+
+    T*  m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template<typename T, unsigned N, typename Allocator>
+class hkInplaceArray : public hkArray<T, Allocator>
+{
+public:
+    T m_storage[N];
+};
+
+class hkStringBuf
+{
+public:
+    int getLength() const { return m_string.getSize() - 1; }
+
+    hkBool32 startsWithCase(const char* s) const;
+
+    hkInplaceArray<char, 128, hkContainerTempAllocator> m_string;
+};
+
+// src: PC_PDB_2019 0x14175bec0
+hkBool32 hkStringBuf::startsWithCase(const char* s) const
+{
+    for (int i = 0; m_string[i] != 0 && s[i] != 0; ++i)
+    {
+        if (hkString::toLower(m_string[i]) != hkString::toLower(s[i]))
+        {
+            return false;
+        }
+    }
+    return true;
+}
+}   // namespace ns_hkStringBuf_startsWithCase
+
+// @f4 0x14175bf20
+namespace ns_hkStringBuf_endsWith {
+typedef unsigned int hkBool32;
+
+namespace hkString
+{
+    int strLen(const char* s);
+}
+
+struct hkContainerTempAllocator;
+
+template<typename T, typename Allocator>
+class hkArray
+{
+public:
+    int getSize() const { return m_size; }
+    const T* begin() const { return m_data; }
+
+    T*  m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template<typename T, unsigned N, typename Allocator>
+class hkInplaceArray : public hkArray<T, Allocator>
+{
+public:
+    T m_storage[N];
+};
+
+class hkStringBuf
+{
+public:
+    int getLength() const { return m_string.getSize() - 1; }
+
+    hkBool32 endsWith(const char* s) const;
+
+    hkInplaceArray<char, 128, hkContainerTempAllocator> m_string;
+};
+
+// src: PC_PDB_2019 0x14175bf20
+hkBool32 hkStringBuf::endsWith(const char* s) const
+{
+    int len = hkString::strLen(s);
+    if (len > getLength())
+    {
+        return false;
+    }
+    int offset = getLength() - len;
+    for (int i = 0; i < len; ++i)
+    {
+        if (m_string.begin()[offset + i] != s[i])
+        {
+            return false;
+        }
+    }
+    return true;
+}
+}   // namespace ns_hkStringBuf_endsWith
+
+// @f4 0x14175bf90
+namespace ns_hkStringBuf_endsWithCase {
+struct String {
+    char* data;
+    int32_t length;
+};
+uint32_t hkString_strLen(const void*);
+
+static inline int lower(char c)
+{
+    if ((uint8_t)(c - 0x41) <= 0x19)
+        return (int)(int8_t)c + 0x20;
+    return (int)(int8_t)c;
+}
+
+int hkStringBuf_endsWithCase(String* str, const char* text)
+{
+    int start = hkString_strLen((const void*)text);
+    int length = str->length;
+    if (start > length - 1)
+        return 0;
+
+    int tail = length - start - 1;
+    int64_t skip = (int64_t)tail;
+    int64_t limit = (int64_t)start;
+
+    for (int64_t i = 0; i < limit; ++i)
+    {
+        if ((char)lower(str->data[skip + i]) != (char)lower(text[i]))
+            return 0;
+    }
+    return 1;
+}
+}   // namespace ns_hkStringBuf_endsWithCase
+
+// @f4 0x14175c030
+namespace ns_hkStringBuf_split {
+// src: Havok (hkMemoryAllocator)
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+};
+
+// src: Havok (hkContainerTempAllocator::s_alloc)
+extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
+
+// src: Havok (hkContainerTempAllocator)
+struct hkContainerTempAllocator
+{
+    static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; }
+};
+
+// src: Havok (hkArrayUtil)
+struct hkArrayUtil
+{
+    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
+};
+
+// src: Havok (hkArray<T, Allocator>)
+template <class T, class Allocator>
+class hkArray
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = 0x3fffffff,
+        DONT_DEALLOCATE_FLAG = 0x80000000
+    };
+
+    int getSize() const { return m_size; }
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+    T* begin() { return m_data; }
+    T& operator[](int i) { return m_data[i]; }
+
+    void pushBack(const T& e)
+    {
+        if (m_size == getCapacity())
+            hkArrayUtil::_reserveMore(Allocator::get(), this, sizeof(T));
+        m_data[m_size++] = e;
+    }
+
+    T* m_data;                 // 00
+    int m_size;                // 08
+    int m_capacityAndFlags;    // 0c
+};
+
+// src: Havok (hkInplaceArray<T, N, Allocator>)
+template <class T, unsigned int N, class Allocator>
+class hkInplaceArray : public hkArray<T, Allocator>
+{
+public:
+    T m_storage[N];
+};
+
+// src: PC_PDB_2019 (hkStringBuf)
+class hkStringBuf
+{
+public:
+    int indexOf(char c, int startIndex = 0, int endIndex = 0x7fffffff) const;
+    int split(int sep, hkArray<const char*, hkContainerTempAllocator>& bits);
+
+    hkInplaceArray<char, 128, hkContainerTempAllocator> m_string;   // 00
+};
+
+// src: PC_PDB_2019 0x14175c030
+int hkStringBuf::split(int sep, hkArray<const char*, hkContainerTempAllocator>& bits)
+{
+    bits.pushBack(m_string.begin());
+    int numBits = bits.getSize();
+    int cur = 0;
+    int i;
+    while ((i = indexOf(char(sep), cur)) >= 0)
+    {
+        m_string[i] = 0;
+        cur = i + 1;
+        bits.pushBack(m_string.begin() + cur);
+        numBits = bits.getSize();
+    }
+    return numBits;
+}
+}   // namespace ns_hkStringBuf_split
+
+// @f4 0x14175c140
+namespace ns_hkStringBuf_clear {
+enum hkResultEnum
+{
+    HK_SUCCESS = 0,
+    HK_FAILURE = 1
+};
+
+struct hkResult
+{
+    hkResult(hkResultEnum b) : m_enum(b) {}
+
+    hkResultEnum m_enum;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+};
+
+class hkArrayUtil
+{
+public:
+    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
+};
+
+struct hkContainerTempAllocator
+{
+    struct Allocator : public hkMemoryAllocator
+    {
+    };
+
+    static hkMemoryAllocator& get(const void*);
+};
+
+extern hkContainerTempAllocator::Allocator hkContainerTempAllocator_s_alloc;
+
+inline hkMemoryAllocator& hkContainerTempAllocator::get(const void*)
+{
+    return hkContainerTempAllocator_s_alloc;
+}
+
+template<typename T>
+class hkArrayBase
+{
+public:
+    enum { CAPACITY_MASK = 0x3FFFFFFF };
+
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+
+    T& operator[](int i) { return m_data[i]; }
+
+    void _reserve(hkMemoryAllocator& alloc, int n)
+    {
+        const int capacity = getCapacity();
+        if (capacity < n)
+        {
+            int cap2 = 2 * capacity;
+            int newSize = (n < cap2) ? cap2 : n;
+            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
+        }
+    }
+
+    void _setSize(hkMemoryAllocator& alloc, int n)
+    {
+        _reserve(alloc, n);
+        m_size = n;
+    }
+
+    T*  m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template<typename T, typename Allocator>
+class hkArray : public hkArrayBase<T>
+{
+public:
+    void setSize(int n) { this->_setSize(Allocator::get(this), n); }
+};
+
+template<typename T, unsigned N, typename Allocator>
+class hkInplaceArray : public hkArray<T, Allocator>
+{
+public:
+    T m_storage[N];
+};
+
+class hkStringBuf
+{
+public:
+    void clear();
+
+    hkInplaceArray<char, 128, hkContainerTempAllocator> m_string;
+};
+
+// Leaves just the terminator.
+// src: PC_PDB_2019 0x14175c140
+void hkStringBuf::clear()
+{
+    m_string.setSize(1);
+    m_string[0] = 0;
+}
+}   // namespace ns_hkStringBuf_clear
+
+// @f4 0x14175c4a0
+namespace ns_hkStringBuf_operator_add_assign {
+extern uint8_t hkContainerTempAllocator_s_alloc;
+
+uint32_t hkString_strLen(const void* key);
+void hkArrayBase_char_insertAt(void* self, const void* table, uint32_t index, const void* key, uint32_t hint);
+
+struct Context
+{
+    void* unk00;
+    uint32_t count;
+};
+
+void* hkStringBuf_operator_add_assign(Context* self, const void* key)
+{
+    if (key != 0)
+    {
+        uint32_t hint = hkString_strLen(key);
+        hkArrayBase_char_insertAt(self, &hkContainerTempAllocator_s_alloc, self->count - 1, key, hint);
+    }
+    return self;
+}
+}   // namespace ns_hkStringBuf_operator_add_assign
+
+// @f4 0x14175c630
+namespace ns_hkStringBuf_setJoin {
+extern void hkStringBuf_clear(void);
+extern void hkStringBuf_appendJoin(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
+
+uint64_t hkStringBuf_setJoin(uint64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4, uint64_t argument5,uint64_t argument6,uint64_t argument7)
+{
+  hkStringBuf_clear();
+  hkStringBuf_appendJoin((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(argument4), (uint64_t)(argument5), (uint64_t)(argument6), (uint64_t)(argument7));
+  return argument1;
+}
+}   // namespace ns_hkStringBuf_setJoin
+
+// @f4 0x14175c6b0
+namespace ns_hkStringBuf_chompStart {
+namespace hkMath
+{
+    template<typename T>
+    inline T min2(T a, T b)
+    {
+        return (a < b) ? a : b;
+    }
+}
+
+namespace hkMemUtil
+{
+    inline void memMove(void* dst, const void* src, int nbytes)
+    {
+        char* d = static_cast<char*>(dst);
+        const char* s = static_cast<const char*>(src);
+        if (nbytes > 0)
+        {
+            for (unsigned i = 0; i < unsigned(nbytes); ++i)
+            {
+                d[i] = s[i];
+            }
+        }
+    }
+}
+
+struct hkContainerTempAllocator;
+
+template<typename T>
+class hkArrayBase
+{
+public:
+    int getSize() const { return m_size; }
+
+    void removeAtAndCopy(int index, int numToRemove)
+    {
+        m_size -= numToRemove;
+        hkMemUtil::memMove(m_data + index, m_data + index + numToRemove, (m_size - index) * int(sizeof(T)));
+    }
+
+    T*  m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template<typename T, typename Allocator>
+class hkArray : public hkArrayBase<T>
+{
+};
+
+template<typename T, unsigned N, typename Allocator>
+class hkInplaceArray : public hkArray<T, Allocator>
+{
+public:
+    T m_storage[N];
+};
+
+class hkStringBuf
+{
+public:
+    int getLength() const { return m_string.getSize() - 1; }
+
+    void chompStart(int n);
+
+    hkInplaceArray<char, 128, hkContainerTempAllocator> m_string;
+};
+
+// Removes the first n characters (at most the whole string).
+// src: PC_PDB_2019 0x14175c6b0
+void hkStringBuf::chompStart(int n)
+{
+    n = hkMath::min2(n, getLength());
+    if (n > 0)
+    {
+        m_string.removeAtAndCopy(0, n);
+    }
+}
+}   // namespace ns_hkStringBuf_chompStart
+
+// @f4 0x14175c700
+namespace ns_hkStringBuf_chompEnd {
+// src: PC_PDB_2019 0x14175c700
+
+// The Havok in-place array and the string built on it are not part of the shared headers, so
+// the part of them this member needs is declared here.
+
+// The allocator the array would use once it grows past the in-place storage.
+class hkContainerTempAllocator
+{
+};
+
+// An array whose first N elements live inside the object itself. The top bit of the capacity
+// word says the storage is still the in-place one.
+template <class T, int N, class Alloc>
+class hkInplaceArray
+{
+public:
+    hkInplaceArray(int aSize, const T& aFill)
+    {
+        m_capacityAndFlags = (int)(N | 0x80000000u);
+        m_size = aSize;
+        m_data = m_localStore;
+        for (int i = 0; i < aSize; ++i)
+            m_localStore[i] = aFill;
+    }
+
+    int getSize() const
+    {
+        return m_size;
+    }
+
+    T* m_data;                  // 0x00
+    int m_size;                 // 0x08
+    int m_capacityAndFlags;     // 0x0c
+    T m_localStore[N];          // 0x10
+};
+
+// A string that keeps short contents in the object and moves to the heap once it outgrows it.
+class hkStringBuf
+{
+public:
+    hkStringBuf();
+
+    // Drops the last characters, keeping the string terminated.
+    void chompEnd(int aNumChars);
+
+private:
+    void setLength(int aLength);
+
+    hkInplaceArray<char, 128, hkContainerTempAllocator> m_string;   // 0x00
+};
+
+// Cuts the length back by the given number of characters, never below the terminator.
+void hkStringBuf::chompEnd(int aNumChars)
+{
+    if (aNumChars > 0)
+    {
+        int iNewLength = m_string.getSize() - aNumChars - 1;
+        setLength(iNewLength < 0 ? 0 : iNewLength);
+    }
+}
+}   // namespace ns_hkStringBuf_chompEnd
+
+// @f4 0x14175c730
+namespace ns_hkStringBuf_slice {
+struct hkResult { int m_enum; hkResult(int value) : m_enum(value) {} };
+class hkMemoryAllocator;
+extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
+class hkArrayUtil {
+public:
+    static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int capacity, int elementSize);
+};
+namespace hkMemUtil { void memMove(void* dest, const void* src, int bytes); }
+namespace hkMath { template <class T> T max2(T a, T b) { return b < a ? a : b; } }
+struct hkArrayChar {
+    char* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    void setSize(int size) {
+        int capacity = m_capacityAndFlags & 0x3fffffff;
+        if (capacity < size) {
+            int newCapacity = hkMath::max2(capacity * 2, size);
+            hkArrayUtil::_reserve(hkContainerTempAllocator_s_alloc, this, newCapacity, 1);
+        }
+        m_size = size;
+    }
+    char& operator[](int index) { return m_data[index]; }
+};
+class hkStringBuf {
+public:
+    hkArrayChar m_string;
+    void slice(int startOffset, int length);
+};
+
+// src: PC_PDB_2019 0x14175c730
+void hkStringBuf::slice(int startOffset, int length)
+{
+    if (startOffset != 0)
+        hkMemUtil::memMove(m_string.m_data, m_string.m_data + startOffset, length);
+    m_string.setSize(length + 1);
+    m_string[length] = 0;
+}
+}   // namespace ns_hkStringBuf_slice
+
+// @f4 0x14175c7b0
+namespace ns_hkStringBuf_set {
+// src: PC_PDB_2019 0x14175c7b0
+// hkStringBuf::set (Havok/Common/Base/Container/String/hkStringBuf.cpp): copies len characters of s (the whole string
+// when len is negative) into the buffer and terminates it.
+
+class hkMemoryAllocator;
+
+extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;   // hkContainerTempAllocator::s_alloc (src: Havok)
+
+// src: Havok (hkResult)
+struct hkResult
+{
+    hkResult() {}
+    hkResult(int value) : m_enum(value) {}
+
+    int m_enum;
+};
+
+// src: Havok (hkArrayUtil)
+struct hkArrayUtil
+{
+    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
+};
+
+// src: Havok (hkString)
+namespace hkString
+{
+    int strLen(const char* s);
+}
+
+// src: Havok (hkMemUtil)
+namespace hkMemUtil
+{
+    void memCpy(void* dst, const void* src, int nbytes);
+}
+
+// src: Havok (hkInplaceArray<char, 128, hkContainerTempAllocator>, reduced)
+class hkInplaceArrayChar128
+{
+public:
+    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
+
+    void setSize(int n)
+    {
+        if (getCapacity() < n) {
+            int capacity2 = 2 * getCapacity();
+            int newCapacity = (n < capacity2) ? capacity2 : n;
+            hkArrayUtil::_reserve(hkContainerTempAllocator_s_alloc, this, newCapacity, sizeof(char));
+        }
+        m_size = n;
+    }
+
+    char& operator[](int i) { return m_data[i]; }
+    char* begin() { return m_data; }
+
+    char* m_data;                 // 00
+    int m_size;                   // 08
+    int m_capacityAndFlags;       // 0c
+    char m_storage[128];          // 10
+};
+
+// src: PC_PDB_2019 (hkStringBuf)
+class hkStringBuf
+{
+public:
+    void set(const char* s, int len);
+
+    hkInplaceArrayChar128 m_string;   // 00
+};
+
+void hkStringBuf::set(const char* s, int len)
+{
+    if (len < 0) {
+        len = hkString::strLen(s);
+    }
+    m_string.setSize(len + 1);
+    m_string[len] = 0;
+    hkMemUtil::memCpy(m_string.begin(), s, len);
+}
+}   // namespace ns_hkStringBuf_set
+
+// @f4 0x14175c850
+namespace ns_hkStringBuf_append {
+extern void hkStringBuf_setLength(uint64_t, uint32_t);
+extern uint32_t hkString_strLen(uint64_t);
+extern void hkMemUtil_memCpy(uint64_t, uint64_t, uint32_t);
+
+void hkStringBuf_append(int64_t *argument1,int64_t argument2,int argument3)
+{
+  int value1;
+
+  if (argument2 != 0) {
+    if (argument3 < 0) {
+      argument3 = hkString_strLen((uint64_t)(argument2));
+    }
+    value1 = (int)argument1[1] + -1;
+    hkStringBuf_setLength((uint64_t)(argument1), (uint32_t)(value1 + argument3));
+    hkMemUtil_memCpy((uint64_t)((int64_t)value1 + *argument1), (uint64_t)(argument2), (uint32_t)(argument3));
+  }
+  return;
+}
+}   // namespace ns_hkStringBuf_append
+
+// @f4 0x14175c8e0
+namespace ns_hkStringBuf_insert {
+extern uint8_t hkContainerTempAllocator_s_alloc;
+uint32_t hkString_strLen(const void*);
+void hkArrayBase_char_insertAt(void*,const void*,uint32_t,const void*,uint32_t);
+
+void hkStringBuf_insert(void* a, int b, void* c, int d)
+{
+    if (c == 0)
+        return;
+
+    int value = d;
+    if (value < 0)
+        value = hkString_strLen((const void*)c);
+
+    hkArrayBase_char_insertAt(a, (const void*)&hkContainerTempAllocator_s_alloc, b, (const void*)c, value);
+}
+}   // namespace ns_hkStringBuf_insert
+
+// @f4 0x14175c940
+namespace ns_hkStringBuf_pathBasename {
+struct Parser;
+int hkStringBuf_lastIndexOf(Parser*,uint8_t,uint32_t,int);
+void hkStringBuf_chompStart(Parser*,int);
+
+void hkStringBuf_pathBasename(char* path)
+{
+    char* current = path;
+    int backward = hkStringBuf_lastIndexOf((Parser*)current, 0x2f, 0, 0x7fffffff);
+    int forward = hkStringBuf_lastIndexOf((Parser*)current, 0x5c, 0, 0x7fffffff);
+    int longest = backward;
+    if (forward > longest)
+        longest = forward;
+    if (longest >= 0)
+        hkStringBuf_chompStart((Parser*)current, (uint32_t)(longest + 1));
+}
+}   // namespace ns_hkStringBuf_pathBasename
+
+// @f4 0x14175c9a0
+namespace ns_hkStringBuf_pathDirname {
+struct Parser;
+int hkStringBuf_lastIndexOf(Parser*,uint8_t,uint32_t,int);
+void hkStringBuf_slice(void* object, int start, int count);
+void hkStringBuf_clear(Parser*);
+
+void hkStringBuf_pathDirname(void* object)
+{
+    int slash = hkStringBuf_lastIndexOf((Parser*)object, '/', 0, 0x7fffffff);
+    int backslash = hkStringBuf_lastIndexOf((Parser*)object, '\\', 0, 0x7fffffff);
+    int pos = slash;
+    if (backslash > pos)
+        pos = backslash;
+    if (pos >= 0)
+    {
+        hkStringBuf_slice(object, 0, pos);
+        return;
+    }
+    hkStringBuf_clear((Parser*)object);
+}
+}   // namespace ns_hkStringBuf_pathDirname
+
+// @f4 0x14175ccf0
+namespace ns_hkStringBuf_pathExtension {
+struct Parser;
+
+int hkStringBuf_lastIndexOf(Parser* parser, uint8_t delimiter, uint32_t flags, int maxCount);
+void hkStringBuf_chompStart(Parser* parser, int value);
+void hkStringBuf_clear(Parser* parser);
+
+void hkStringBuf_pathExtension(Parser* parser)
+{
+    int value = hkStringBuf_lastIndexOf(parser, 0x2e, 0, 0x7fffffff);
+    if (value != -1)
+        hkStringBuf_chompStart(parser, value);
+    else
+        hkStringBuf_clear(parser);
+}
+}   // namespace ns_hkStringBuf_pathExtension
+
+// @f4 0x14175ce90
+namespace ns_hkStringBuf_replace {
+typedef unsigned int hkBool32;
+
+struct hkContainerTempAllocator;
+
+template<typename T, typename Allocator>
+class hkArray
+{
+public:
+    int getSize() const { return m_size; }
+    T& operator[](int i) { return m_data[i]; }
+
+    T*  m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template<typename T, unsigned N, typename Allocator>
+class hkInplaceArray : public hkArray<T, Allocator>
+{
+public:
+    T m_storage[N];
+};
+
+class hkStringBuf
+{
+public:
+    int getLength() const { return m_string.getSize() - 1; }
+
+    enum ReplaceType
+    {
+        REPLACE_ONE,
+        REPLACE_ALL
+    };
+
+    hkBool32 replace(char from, char to, ReplaceType rt);
+
+    hkInplaceArray<char, 128, hkContainerTempAllocator> m_string;
+};
+
+// src: PC_PDB_2019 0x14175ce90
+hkBool32 hkStringBuf::replace(char from, char to, ReplaceType rt)
+{
+    hkBool32 replaced = false;
+    for (int i = 0; i < getLength(); ++i)
+    {
+        if (m_string[i] == from)
+        {
+            m_string[i] = to;
+            replaced = true;
+            if (rt == REPLACE_ONE)
+            {
+                break;
+            }
+        }
+    }
+    return replaced;
+}
+}   // namespace ns_hkStringBuf_replace
 
 // @f4 0x14175d180
 namespace ns_hkStringBuf_lowerCase {
@@ -89,7 +1408,7 @@ hkStringBuf_getArray::hkStringBuf_getArray()
 
 // @f4 0x14175d230
 namespace ns_tolower {
-char tolower_hkStringBuf(char i)
+char tolower(char i)
 {
     return i >= 'A' && i <= 'Z' ? i + ('a' - 'A') : i;
 }
@@ -97,7 +1416,7 @@ char tolower_hkStringBuf(char i)
 
 // @f4 0x14175d250
 namespace ns_toupper {
-int toupper_hkStringBuf(char c)
+int toupper(char c)
 {
     if ((uint8_t)(c - 'a') <= 'z' - 'a')
         return c - ('a' - 'A');

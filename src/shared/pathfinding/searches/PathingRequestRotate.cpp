@@ -6,9 +6,9 @@
 #include "MemoryManager.h"
 
 // @f4 0x140798090
-namespace ns_PathingRequestRotate_ctor_void {
+namespace ns_PathingRequestRotate_ctor {
 // Constructs the base request.  src: reasoned name
-extern "C" void* PathingRequest_ctor_void(void* aSelf);
+extern "C" void* PathingRequest_ctor(void* aSelf);
 
 // The PathingRequestRotate virtual table.  src: symbol map
 extern "C" char PathingRequestRotate_vftable[];
@@ -22,26 +22,26 @@ struct Self
 };
 
 // Constructs the rotate pathing request.  src: reasoned name
-Self* PathingRequestRotate_ctor_void(Self* self)
+Self* PathingRequestRotate_ctor(Self* self)
 {
-    PathingRequest_ctor_void(self);
+    PathingRequest_ctor(self);
     void** pVtbl = &self->m_pVtbl;
     *pVtbl = PathingRequestRotate_vftable;
     self->m_uFlagsD8 |= 0x200;
     return self;
 }
-}   // namespace ns_PathingRequestRotate_ctor_void
+}   // namespace ns_PathingRequestRotate_ctor
 
 // @f4 0x1407980d0
 namespace ns_PathingRequestRotate_ctor_BSPathingFaceTarget {
-extern "C" void PathingRequest_ctor_void(void* self, void* arg);
+extern "C" void PathingRequest_ctor(void* self, void* arg);
 extern "C" void BSPathingGoal_SetFaceTarget(void* self, void* arg);
 extern "C" void* PathingRequestRotate_vftable;
 
 extern "C" void* PathingRequestRotate_ctor_BSPathingFaceTarget(void* self, void* arg)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    PathingRequest_ctor_void(self, arg);
+    PathingRequest_ctor(self, arg);
     *reinterpret_cast<void**>(p) = &PathingRequestRotate_vftable;
     BSPathingGoal_SetFaceTarget(p + 0x48, arg);
     return self;
@@ -49,34 +49,34 @@ extern "C" void* PathingRequestRotate_ctor_BSPathingFaceTarget(void* self, void*
 }   // namespace ns_PathingRequestRotate_ctor_BSPathingFaceTarget
 
 // @f4 0x140798110
-namespace ns_PathingRequestRotate_ctor_PathingRequestRotate {
+namespace ns_PathingRequestRotate_ctor_2 {
 extern char PathingRequestRotate_vftable;
 
 struct VtableObject {
     void* vtable;
 };
 
-void PathingRequest_ctor_PathingRequest(VtableObject* object);
+void PathingRequest_ctor_2(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
-VtableObject* PathingRequestRotate_ctor_PathingRequestRotate(VtableObject* object)
+VtableObject* PathingRequestRotate_ctor_2(VtableObject* object)
 {
-    PathingRequest_ctor_PathingRequest(object);
+    PathingRequest_ctor_2(object);
     object->vtable = &PathingRequestRotate_vftable;
     return object;
 }
-}   // namespace ns_PathingRequestRotate_ctor_PathingRequestRotate
+}   // namespace ns_PathingRequestRotate_ctor_2
 
 // @f4 0x140798140
 namespace ns_PathingRequestRotate_GetType {
 extern int icrc_PathingRequestRotate;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int PathingRequestRotate_GetType()
 {
     if (icrc_PathingRequestRotate == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestRotate, "PathingRequestRotate", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestRotate, "PathingRequestRotate", 0, 0);
     }
     return icrc_PathingRequestRotate;
 }
@@ -85,13 +85,13 @@ int PathingRequestRotate_GetType()
 // @f4 0x140798180
 namespace ns_PathingRequestRotate_GetClassType {
 extern int icrc_PathingRequestRotate;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int PathingRequestRotate_GetClassType()
 {
     if (icrc_PathingRequestRotate == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestRotate, "PathingRequestRotate", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestRotate, "PathingRequestRotate", 0, 0);
     }
     return icrc_PathingRequestRotate;
 }
@@ -121,7 +121,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -131,7 +131,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_QuestPathingRequest();
+FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -146,7 +146,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<BSPathingRequest>* creator = this;
-        BSTSingletonImplicit_QInstance_QuestPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(key, creator);
+        BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
     }
 };
 
@@ -191,7 +191,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -201,7 +201,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_QuestPathingRequest();
+FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -215,14 +215,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<PathingRequestRotate, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<BSPathingRequest>* creator = this;
-    BSTSingletonImplicit_QInstance_QuestPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(key, creator);
+    BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingRequestRotate
 
 // @f4 0x140798260
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestRotate {
-extern const uint8_t AutoRegisterFactory_vftable_118;
-extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_16;
+extern const uint8_t AutoRegisterFactory_vftable_PathingRequestRotate;
+extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestRotate;
 
 struct Factory {
     const void* vtable;
@@ -238,11 +238,11 @@ struct FactoryInstance {
     FactoryManager manager;
 };
 
-FactoryInstance* BSTSingletonImplicit_QInstance_QuestPathingRequest();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
+FactoryInstance* BSTSingletonImplicit_QInstance_BSPathingRequest();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
 bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
                    Factory** owner, bool* inserted);
-void BSTScatterTableBase_Rehash_QuestPathingRequest(FactoryManager* manager);
+void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
 Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestRotate(Factory* factory, uint32_t id)
@@ -253,14 +253,14 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestRotate(Factor
 
     owner = factory;
     uint32_t key = id;
-    factory->vtable = &AutoRegisterFactory_vftable_118;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_QuestPathingRequest()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    factory->vtable = &AutoRegisterFactory_vftable_PathingRequestRotate;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
     while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
-        BSTScatterTableBase_Rehash_QuestPathingRequest(manager);
+        BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
-    factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_16;
+    factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestRotate;
     return factory;
 }
 }   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestRotate
@@ -429,7 +429,7 @@ extern uint8_t PathingRequestRotate_vftable[];
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t MemoryManager_Instance_uiinitFence[];
 uint8_t* MemoryManager_Allocate(uint8_t*, uint64_t, uint32_t, bool);
-void PathingRequest_ctor_void(uint8_t*);
+void PathingRequest_ctor(uint8_t*);
 void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
 uint8_t* BSTDerivedCreator_PathingRequestRotate_BSPathingRequest_Create(uint8_t* self)
@@ -440,7 +440,7 @@ uint8_t* BSTDerivedCreator_PathingRequestRotate_BSPathingRequest_Create(uint8_t*
     }
     r0 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)0x140, 0, false);
     if (((uint64_t)r0 != (uint64_t)0)) {
-        PathingRequest_ctor_void(r0);
+        PathingRequest_ctor(r0);
         *(uint64_t*)(r0) = (uint64_t)PathingRequestRotate_vftable;
         *(uint32_t*)(r0 + 0xd8) = (((uint32_t*)(r0 + 0xd8))[0] | 0x200);
         return r0;
@@ -499,7 +499,7 @@ namespace ns_init_autoRegisterPathingRequestRotate {
 extern int icrc_PathingRequestRotate;
 extern unsigned char autoRegisterPathingRequestRotate[];
 void AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestRotate(void*, int);
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 void atexit_atonexit(void (*)());
 void atexit_autoRegisterPathingRequestRotate();
 
@@ -507,7 +507,7 @@ void init_autoRegisterPathingRequestRotate()
 {
     if (icrc_PathingRequestRotate == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestRotate, "PathingRequestRotate", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestRotate, "PathingRequestRotate", 0, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestRotate(autoRegisterPathingRequestRotate, icrc_PathingRequestRotate);
     atexit_atonexit(atexit_autoRegisterPathingRequestRotate);

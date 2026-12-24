@@ -3,11 +3,11 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
     unsigned previous;
-    explicit MemoryContext(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    explicit MemoryContext(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 class ActorCause;
 class TESObjectREFR;
@@ -106,13 +106,13 @@ class TESObjectWEAP {
 extern bool TESObjectWEAP_IsVariablePowerWeapon(const TESObjectWEAP *self, const TESObjectWEAP::InstanceData *apData);
 struct WeaponInstance;
 // The copy and initialization calls receive the embedded instance as their destination.
-extern WeaponInstance *BGSObjectInstance_ctor_BGSObjectInstance(WeaponInstance *self, const WeaponInstance &other);
-extern WeaponInstance *BGSObjectInstance_ctor_TESForm_TBO_InstanceData(WeaponInstance *self, void *apForm, void *apData);
+extern WeaponInstance *BGSObjectInstance_ctor(WeaponInstance *self, const WeaponInstance &other);
+extern WeaponInstance *BGSObjectInstance_ctor_TESForm(WeaponInstance *self, void *apForm, void *apData);
 struct WeaponInstance {
     TESObjectWEAP *object;
     WeaponInstanceData *instanceData;
-    WeaponInstance(const WeaponInstance &other) { BGSObjectInstance_ctor_BGSObjectInstance(this, other); }
-    WeaponInstance(void *apForm, void *apData) { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, apForm, apData); }
+    WeaponInstance(const WeaponInstance &other) { BGSObjectInstance_ctor(this, other); }
+    WeaponInstance(void *apForm, void *apData) { BGSObjectInstance_ctor_TESForm(this, apForm, apData); }
     ~WeaponInstance() {
         if (instanceData)
             instanceData->DecRef();
@@ -211,10 +211,10 @@ struct Projectile::Manager {
     NiPointer<Projectile> Find(const ProjectileLaunchData &arData,
                                         const Projectile::FindMatchingProjectileFunctor &arFunctor);
 };
-extern Projectile::Manager *BSTSingletonSDMBase_pinstanceS_42;
+extern Projectile::Manager *BSTSingletonSDMBase_pinstanceS_Projectile;
 extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
 class PlayerControls;
-extern PlayerControls *BSTSingletonSDMBase_pinstanceS_85;
+extern PlayerControls *BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern void *TESObjectREFR_operator_new(unsigned __int64 blocksize);
 // The expiration call takes the existing object directly, without a base adjustment.
 extern void FlameProjectile_ResetExpirationTimer(Projectile *self);
@@ -245,7 +245,7 @@ extern float CombatFormulas_CalcWeaponPower(const EquippedWeapon &arEquippedWeap
                            bool abPreviousPower);
 extern void PlayerControls_ResetRightAttackHeldSeconds(PlayerControls *self);
 extern void CombatController_FiredProjectile(CombatController *self, Projectile *apProjectile);
-extern void TESObjectCELL_AddReference_TESObjectREFR_bool(TESObjectCELL *self, TESObjectREFR *apRef, bool abOnTop);
+extern void TESObjectCELL_AddReference_TESObjectCELL_Reference(TESObjectCELL *self, TESObjectREFR *apRef, bool abOnTop);
 extern bool Actor_GetIsDualCasting(const Actor *self);
 extern unsigned int AIProcess_GetCurrentAmmoCount(const AIProcess *self, BGSEquipIndex aEquipIndex);
 extern void Projectile_Initialize(Projectile *self);
@@ -292,7 +292,7 @@ ProjectileHandle Projectile::Launch(const ProjectileLaunchData &arData) {
         }
         case 0x40000: {
             if (arData.pProjectileBase->TestFlag(12)) {
-                spProjectile = BSTSingletonSDMBase_pinstanceS_42->Find(arData, functor);
+                spProjectile = BSTSingletonSDMBase_pinstanceS_Projectile->Find(arData, functor);
                 if (spProjectile) {
                     spProjectile->fAge = 0.0f;
                     spProjectile->HandleExisting();
@@ -313,7 +313,7 @@ ProjectileHandle Projectile::Launch(const ProjectileLaunchData &arData) {
             break;
         }
         case 0x80000: {
-            spProjectile = BSTSingletonSDMBase_pinstanceS_42->Find(arData, functor);
+            spProjectile = BSTSingletonSDMBase_pinstanceS_Projectile->Find(arData, functor);
             if (spProjectile) {
                 FlameProjectile_ResetExpirationTimer(spProjectile);
                 created = false;
@@ -402,14 +402,14 @@ ProjectileHandle Projectile::Launch(const ProjectileLaunchData &arData) {
                         power = minPower;
                     spProjectile->fPower = power * spProjectile->fPower;
                     if (player)
-                        PlayerControls_ResetRightAttackHeldSeconds(BSTSingletonSDMBase_pinstanceS_85);
+                        PlayerControls_ResetRightAttackHeldSeconds(BSTSingletonSDMBase_pinstanceS_PlayerControls);
                 }
             }
             if (arData.pShooterCombatController)
                 CombatController_FiredProjectile(arData.pShooterCombatController, spProjectile);
             if (arData.bAlwaysHit)
                 spProjectile->uiFlags |= 0x1000;
-            TESObjectCELL_AddReference_TESObjectREFR_bool(arData.pParentCell, spProjectile, false);
+            TESObjectCELL_AddReference_TESObjectCELL_Reference(arData.pParentCell, spProjectile, false);
             spProjectile->fScale = arData.fScale;
             if (arData.pSpell) {
                 spProjectile->fPower *= arData.fPower;

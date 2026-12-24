@@ -5,7 +5,7 @@
 #include <intrin.h>
 
 // @f4 0x141ab8490
-namespace ns_hkxAttribute_ctor_void {
+namespace ns_hkxAttribute_ctor {
 struct Object;
 
 struct Object
@@ -14,15 +14,15 @@ struct Object
     void* m8; // +0x8
 };
 
-void hkStringPtr_ctor_void(void*);
+void hkStringPtr_ctor(void*);
 
-void* hkxAttribute_ctor_void(Object* apArg1)
+void* hkxAttribute_ctor(Object* apArg1)
 {
-    hkStringPtr_ctor_void(apArg1);
+    hkStringPtr_ctor(apArg1);
     apArg1->m8 = 0;
     return apArg1;
 }
-}   // namespace ns_hkxAttribute_ctor_void
+}   // namespace ns_hkxAttribute_ctor
 
 // @f4 0x141ab84c0
 namespace ns_hkxAttribute_ctor_hkFinishLoadedObjectFlag {

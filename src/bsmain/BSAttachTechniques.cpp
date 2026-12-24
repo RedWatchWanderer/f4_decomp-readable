@@ -323,12 +323,12 @@ typedef BSTScatterTableTraits<BSFixedString, BSAttachTechniques::BSAttachTechniq
     BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSAttachTechniques::BSAttachTechnique*, BSTScatterTableDefaultKVStorage> >, 8>
     TechniqueTableTraits;
 
-void BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSAttachTechniques_BSAttachTechnique(const BSFixedString& arKey, BSAttachTechniques::BSAttachTechnique* const& arValue);
+void BSTScatterTableKernel_NoOpFunctor_BSAttachTechniques(const BSFixedString& arKey, BSAttachTechniques::BSAttachTechnique* const& arValue);
 
 template <>
 inline void BSTScatterTableBase<TechniqueTableTraits>::Clear(bool abFreeMemory)
 {
-    KillTable(BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSAttachTechniques_BSAttachTechnique, abFreeMemory);
+    KillTable(BSTScatterTableKernel_NoOpFunctor_BSAttachTechniques, abFreeMemory);
 }
 
 extern BSTHashMap<BSFixedString, BSAttachTechniques::BSAttachTechnique*> AttachTechniqueM;
@@ -553,7 +553,7 @@ struct ScatterEntry
 };
 
 // CRC-32 of a 64-bit value into a_result.
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
+void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
 
 // Builds an entry in place (null-tested) from its next link, key and value.
 void BSTScatterTableKernel_ConstructEntry_BSAttachTechniques(ScatterEntry* a_entry, ScatterEntry* a_next, const BSFixedString& a_key, void* const& a_value);
@@ -602,7 +602,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSAttachTechniques(ScatterEntry* 
 				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSAttachTechniques(a_entries);
 				if (freeEntry) {
 					unsigned int hash;
-					BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, (unsigned long long)entry->m_key.m_data, 0);
+					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
 					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
 						BSTScatterTableKernel_ConstructEntry_BSAttachTechniques(freeEntry, entry->m_next, a_key, a_value);
@@ -636,14 +636,14 @@ struct ScatterTable {
 };
 
 void BSTScatterTableBase_Rehash_BSAttachTechniques(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSAttachTechniques(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
 void BSTScatterTableBase_SetAtImpl_BSAttachTechniques(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
     while (!BSTScatterTableKernel_SetAt_BSAttachTechniques(table, table->entries, keyHash, key, value, extra)) {
         BSTScatterTableBase_Rehash_BSAttachTechniques(table);
@@ -652,21 +652,21 @@ void BSTScatterTableBase_SetAtImpl_BSAttachTechniques(ScatterTable* table, const
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSAttachTechniques
 
 // @f4 0x141cc0fc0
-namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSFixedString_BSAttachTechniques_BSAttachTechnique {
-void BSFixedString_ctor_BSFixedString(void*, void*, void*);
+namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSAttachTechniques {
+void BSFixedString_ctor_2(void*, void*, void*);
 
-void* BSTScatterTableDefaultKVStorage_ctor_BSFixedString_BSAttachTechniques_BSAttachTechnique(void* apArg1, void* apArg2, void* apArg3)
+void* BSTScatterTableDefaultKVStorage_ctor_BSAttachTechniques(void* apArg1, void* apArg2, void* apArg3)
 {
-    BSFixedString_ctor_BSFixedString(apArg1, apArg2, apArg3);
+    BSFixedString_ctor_2(apArg1, apArg2, apArg3);
     *(void**)((uint8_t*)apArg1 + 8) = *(void**)(apArg3);
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSFixedString_BSAttachTechniques_BSAttachTechnique
+}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSAttachTechniques
 
 // @f4 0x141cc0ff0
 namespace ns_BSTScatterTableEntry_ctor_BSAttachTechniques {
 extern "C" {
-void BSFixedString_ctor_BSFixedString(void* dst, const void* src);
+void BSFixedString_ctor_2(void* dst, const void* src);
 }
 
 struct PairItem {
@@ -678,7 +678,7 @@ struct PairItem {
 };
 
 PairItem* PairItem::BSTScatterTableEntry_ctor_BSAttachTechniques(uint64_t a, const void* s, const uint64_t& v) {
-    BSFixedString_ctor_BSFixedString(&name, s);
+    BSFixedString_ctor_2(&name, s);
     val = v;
     unk10 = a;
     return this;
@@ -718,14 +718,14 @@ struct ChainTarget
     void* unk10;
 };
 
-void BSFixedString_ctor_BSFixedString(ChainTarget* target, void* key);
+void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
 void BSTScatterTableKernel_ConstructEntry_BSAttachTechniques(ChainTarget* target, void* payload, void* key, void** link)
 {
     if (target == 0)
         return;
-    BSFixedString_ctor_BSFixedString(target, key);
+    BSFixedString_ctor_2(target, key);
     target->unk08 = *link;
     target->unk10 = payload;
 }
@@ -768,8 +768,8 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSAttachTechniques_2(TableEnt
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSAttachTechniques_2
 
 // @f4 0x141cc1180
-namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_BSAttachTechniques_BSAttachTechnique {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t *hash, const void *key, uint32_t unk);
+namespace ns_BSTScatterTableBase_GetAtImpl_BSAttachTechniques {
+void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
 // One chained entry of the map: the key, the value and the next entry.
 struct HashEntry {
@@ -789,10 +789,10 @@ struct HashTable {
     HashEntry *buckets;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_BSFixedString_BSAttachTechniques_BSAttachTechnique(HashTable *table, const void **key, uint64_t *out)
+bool BSTScatterTableBase_GetAtImpl_BSAttachTechniques(HashTable *table, const void **key, uint64_t *out)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
 
     HashEntry *found = 0;
     HashEntry *buckets = table->buckets;
@@ -818,7 +818,7 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_BSAttachTechniques_BSAttachTech
 
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_BSAttachTechniques_BSAttachTechnique
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSAttachTechniques
 
 // @f4 0x141cc1220
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSAttachTechniques {
@@ -889,7 +889,7 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 void BSTScatterTableKernel_SetAt_BSAttachTechniques_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
@@ -925,7 +925,7 @@ void BSTScatterTableBase_Rehash_BSAttachTechniques(ScatterTable* table)
 		if (entry->next)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
+			BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
 			BSTScatterTableKernel_SetAt_BSAttachTechniques_2(table, table->entries, hash, entry);
 		}
 		++entry;
@@ -955,7 +955,7 @@ struct ScatterTable
 };
 
 extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSAttachTechniques(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
 bool BSTScatterTableKernel_SetAt_BSAttachTechniques_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
@@ -971,7 +971,7 @@ bool BSTScatterTableKernel_SetAt_BSAttachTechniques_2(ScatterTable* table, Scatt
         } else {
             ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSAttachTechniques(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -994,7 +994,7 @@ bool BSTScatterTableKernel_SetAt_BSAttachTechniques_2(ScatterTable* table, Scatt
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSAttachTechniques_2
 
 // @f4 0x141cc1560
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSAttachTechniques_BSAttachTechnique {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSAttachTechniques_2 {
 typedef const char* FixedString;
 
 struct HashEntry;
@@ -1014,42 +1014,42 @@ struct StringTable
     bool BSTScatterTableKernel_SetAt_BSAttachTechniques(HashEntry* entries, uint32_t hash,
                        const FixedString& key, StringValue* const& value, InsertPolicy* policy);
     void BSTScatterTableBase_Rehash_BSAttachTechniques();
-    void BSTScatterTableBase_SetAtImpl_BSFixedString_BSAttachTechniques_BSAttachTechnique(const FixedString& key, StringValue* const& value);
+    void BSTScatterTableBase_SetAtImpl_BSAttachTechniques_2(const FixedString& key, StringValue* const& value);
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const char* stringEntry, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* stringEntry, uint32_t seed);
 
 
-void StringTable::BSTScatterTableBase_SetAtImpl_BSFixedString_BSAttachTechniques_BSAttachTechnique(const FixedString& key, StringValue* const& value)
+void StringTable::BSTScatterTableBase_SetAtImpl_BSAttachTechniques_2(const FixedString& key, StringValue* const& value)
 {
     uint32_t computedHash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&computedHash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&computedHash, key, 0);
     const uint32_t hash = computedHash;
 
     InsertPolicy policy;
     while (!BSTScatterTableKernel_SetAt_BSAttachTechniques(entries, hash, key, value, &policy))
         BSTScatterTableBase_Rehash_BSAttachTechniques();
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSAttachTechniques_BSAttachTechnique
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSAttachTechniques_2
 
 // @f4 0x142af48e0
-namespace ns_init_BSAttachTechniques_AttachTechniqueM_BSAttachTechniques {
-void atexit_BSAttachTechniques_AttachTechniqueM_BSAttachTechniques();
+namespace ns_init_BSAttachTechniques_AttachTechniqueM {
+void atexit_BSAttachTechniques_AttachTechniqueM();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSAttachTechniques_AttachTechniqueM_BSAttachTechniques()
+void init_BSAttachTechniques_AttachTechniqueM()
 {
-    atexit_atonexit(atexit_BSAttachTechniques_AttachTechniqueM_BSAttachTechniques);
+    atexit_atonexit(atexit_BSAttachTechniques_AttachTechniqueM);
 }
-}   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_BSAttachTechniques
+}   // namespace ns_init_BSAttachTechniques_AttachTechniqueM
 
 // @f4 0x142bfe520
-namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_BSAttachTechniques {
+namespace ns_atexit_BSAttachTechniques_AttachTechniqueM {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char AttachTechniqueM_at_8_BSAttachTechniques;
-void BSTScatterTableBase_dtor_BGSAttachTechniques_2(void *object);
+void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
 
-void atexit_BSAttachTechniques_AttachTechniqueM_BSAttachTechniques() { BSTScatterTableBase_dtor_BGSAttachTechniques_2(&AttachTechniqueM_at_8_BSAttachTechniques); }
-}   // namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_BSAttachTechniques
+void atexit_BSAttachTechniques_AttachTechniqueM() { BSTScatterTableBase_dtor_BSAttachTechniques(&AttachTechniqueM_at_8_BSAttachTechniques); }
+}   // namespace ns_atexit_BSAttachTechniques_AttachTechniqueM

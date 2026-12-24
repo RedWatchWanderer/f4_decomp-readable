@@ -18,27 +18,27 @@ struct AutoMemContext
     }
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = (MEM_CONTEXT)etMemContextS_2;
-        etMemContextS_2 = (uint32_t)memContext;
+        iOldMemContext = (MEM_CONTEXT)etMemContextS;
+        etMemContextS = (uint32_t)memContext;
     }
-    void Leave() { etMemContextS_2 = (uint32_t)iOldMemContext; }
+    void Leave() { etMemContextS = (uint32_t)iOldMemContext; }
     ~AutoMemContext() { Leave(); }
     MEM_CONTEXT iOldMemContext;
 };
 
-extern const char string_3180[];
-extern const char string_3181[];
-extern const char string_3183[];
-extern const char string_3184[];
-extern const char string_3182[];
-extern const char string_3185[];
-extern const char string_3186[];
-extern const char string_3189[];
-extern const char string_3187[];
-extern const char string_3188[];
-extern const void* const BSTScatterTableKernel_deadbeef_401[];
-extern const void* const std_Func_impl_vftable_193[];
-void BSTScatterTableBase_dtor_BSScriptStack(void* table);
+extern const char str_Function_type_is_out_of_range_Stack_fram[];
+extern const char str_Object_s_is_flagged_as_invalid_Stack_fra[];
+extern const char str_Function_s_s_s_in_stack_frame_u_in_stack_2[];
+extern const char str_Function_s_s_s_in_stack_frame_u_in_stack_3[];
+extern const char str_Function_s_s_s_in_stack_frame_u_in_stack[];
+extern const char str_Variable_u_in_stack_frame_u_in_stack_u_l[];
+extern const char str_Failed_to_read_stack_frame_u_in_stack_u[];
+extern const char str_Function_s_s_in_s_differs_since_this_sav[];
+extern const char str_the_empty_state[];
+extern const char str_the_s_state[];
+extern const void* const BSTScatterTableKernel_deadbeef_BSFixedString_uint_BSTScatterTableScrapAllocator[];
+extern const void* const std_Func_impl_vftable_lambda_07eb95b2[];
+void BSTScatterTableBase_dtor_BSFixedString_uint_BSTScatterTableScrapAllocator(void* table);
 
 int BSsprintf(char* buffer, unsigned __int64 bufferSize, const char* format, ...);
 
@@ -249,7 +249,7 @@ private:
     {
         typedef typename TAlloc::template rebind<Impl>::other MyAlty;
         Impl(const TStoredCallable& f, const MyAlty& a = MyAlty())
-            : vtable(reinterpret_cast<const void*>(std_Func_impl_vftable_193)), _Callee(f), _Myal(a) {}
+            : vtable(reinterpret_cast<const void*>(std_Func_impl_vftable_lambda_07eb95b2)), _Callee(f), _Myal(a) {}
         const void* vtable;
         TStoredCallable _Callee;
         MyAlty _Myal;
@@ -284,10 +284,10 @@ class BSTScrapHashMap
 {
 public:
     BSTScrapHashMap()
-        : unknown00C(0), unknown010(0), unknown014(0), pVtable018(reinterpret_cast<const void*>(BSTScatterTableKernel_deadbeef_401)), pScrapHeap020(MemoryManager::Instance().GetThreadScrapHeap()), unknown028(0)
+        : unknown00C(0), unknown010(0), unknown014(0), pVtable018(reinterpret_cast<const void*>(BSTScatterTableKernel_deadbeef_BSFixedString_uint_BSTScatterTableScrapAllocator)), pScrapHeap020(MemoryManager::Instance().GetThreadScrapHeap()), unknown028(0)
     {
     }
-    ~BSTScrapHashMap() { BSTScatterTableBase_dtor_BSScriptStack(&PatchStackFrame); }
+    ~BSTScrapHashMap() { BSTScatterTableBase_dtor_BSFixedString_uint_BSTScatterTableScrapAllocator(&PatchStackFrame); }
 
     uint8_t unknown000[8];
     uint8_t PatchStackFrame[4];
@@ -778,7 +778,7 @@ bool BSScript::StackFrame::LoadFrame(const BSStorage& akStorage, IVMSaveLoadInte
     else
     {
         char serrorText[1024];
-        BSsprintf(serrorText, 1024, string_3180, auiFrameIndex, akParentStack->QStackID());
+        BSsprintf(serrorText, 1024, str_Function_type_is_out_of_range_Stack_fram, auiFrameIndex, akParentStack->QStackID());
         arkVM.PostErrorToLogger(serrorText, ErrorLogger::ERR_WARNING);
         bframeValid = false;
     }
@@ -848,7 +848,7 @@ bool BSScript::StackFrame::LoadFrame(const BSStorage& akStorage, IVMSaveLoadInte
                 {
                     bframeValid = false;
                     char serrorText[1024];
-                    BSsprintf(serrorText, 1024, string_3181, static_cast<const char*>(sobjTypeName), auiFrameIndex, akParentStack->QStackID());
+                    BSsprintf(serrorText, 1024, str_Object_s_is_flagged_as_invalid_Stack_fra, static_cast<const char*>(sobjTypeName), auiFrameIndex, akParentStack->QStackID());
                     arkVM.PostErrorToLogger(serrorText, ErrorLogger::ERR_WARNING);
                 }
             }
@@ -862,7 +862,7 @@ bool BSScript::StackFrame::LoadFrame(const BSStorage& akStorage, IVMSaveLoadInte
     else if (!pinGameFunction && psaveGameFunction)
     {
         char serrorText[1024];
-        BSsprintf(serrorText, 1024, string_3182, static_cast<const char*>(sobjTypeName), static_cast<const char*>(sstateName), static_cast<const char*>(sfuncName), auiFrameIndex, akParentStack->QStackID());
+        BSsprintf(serrorText, 1024, str_Function_s_s_s_in_stack_frame_u_in_stack, static_cast<const char*>(sobjTypeName), static_cast<const char*>(sstateName), static_cast<const char*>(sfuncName), auiFrameIndex, akParentStack->QStackID());
         arkVM.PostErrorToLogger(serrorText, ErrorLogger::ERR_WARNING);
         pOwningFunction = psaveGameFunction;
     }
@@ -875,7 +875,7 @@ bool BSScript::StackFrame::LoadFrame(const BSStorage& akStorage, IVMSaveLoadInte
         else if (!pinGameFunction->GetIsNative() && psaveGameFunction->GetIsNative())
         {
             char serrorText[1024];
-            BSsprintf(serrorText, 1024, string_3183, static_cast<const char*>(sobjTypeName), static_cast<const char*>(sstateName), static_cast<const char*>(sfuncName), auiFrameIndex, akParentStack->QStackID());
+            BSsprintf(serrorText, 1024, str_Function_s_s_s_in_stack_frame_u_in_stack_2, static_cast<const char*>(sobjTypeName), static_cast<const char*>(sstateName), static_cast<const char*>(sfuncName), auiFrameIndex, akParentStack->QStackID());
             arkVM.PostErrorToLogger(serrorText, ErrorLogger::ERR_ERROR);
             bInstructionsValid = false;
             pOwningFunction = 0;
@@ -883,7 +883,7 @@ bool BSScript::StackFrame::LoadFrame(const BSStorage& akStorage, IVMSaveLoadInte
         else
         {
             char serrorText[1024];
-            BSsprintf(serrorText, 1024, string_3184, static_cast<const char*>(sobjTypeName), static_cast<const char*>(sstateName), static_cast<const char*>(sfuncName), auiFrameIndex, akParentStack->QStackID());
+            BSsprintf(serrorText, 1024, str_Function_s_s_s_in_stack_frame_u_in_stack_3, static_cast<const char*>(sobjTypeName), static_cast<const char*>(sstateName), static_cast<const char*>(sfuncName), auiFrameIndex, akParentStack->QStackID());
             arkVM.PostErrorToLogger(serrorText, ErrorLogger::ERR_WARNING);
             pOwningFunction = psaveGameFunction;
         }
@@ -930,7 +930,7 @@ bool BSScript::StackFrame::LoadFrame(const BSStorage& akStorage, IVMSaveLoadInte
             else
             {
                 char serrorText[1024];
-                BSsprintf(serrorText, 1024, string_3185, i, auiFrameIndex, akParentStack->QStackID());
+                BSsprintf(serrorText, 1024, str_Variable_u_in_stack_frame_u_in_stack_u_l, i, auiFrameIndex, akParentStack->QStackID());
                 arkVM.PostErrorToLogger(serrorText, ErrorLogger::ERR_WARNING);
             }
         }
@@ -939,18 +939,18 @@ bool BSScript::StackFrame::LoadFrame(const BSStorage& akStorage, IVMSaveLoadInte
     if (!bsuccess || !bframeValid)
     {
         char serrorText[1024];
-        BSsprintf(serrorText, 1024, string_3186, auiFrameIndex, akParentStack->QStackID());
+        BSsprintf(serrorText, 1024, str_Failed_to_read_stack_frame_u_in_stack_u, auiFrameIndex, akParentStack->QStackID());
         arkVM.PostErrorToLogger(serrorText, ErrorLogger::ERR_ERROR);
     }
 
     if (!bInstructionsValid || !bValid)
     {
         char sprintableState[1024];
-        strcpy_s(sprintableState, 1024, string_3187);
+        strcpy_s(sprintableState, 1024, str_the_empty_state);
         if (!sstateName.QEmpty())
-            BSsprintf(sprintableState, 1024, string_3188, static_cast<const char*>(sstateName));
+            BSsprintf(sprintableState, 1024, str_the_s_state, static_cast<const char*>(sstateName));
         char serrorText[1024];
-        BSsprintf(serrorText, 1024, string_3189, static_cast<const char*>(sobjTypeName), static_cast<const char*>(sfuncName), sprintableState);
+        BSsprintf(serrorText, 1024, str_Function_s_s_in_s_differs_since_this_sav, static_cast<const char*>(sobjTypeName), static_cast<const char*>(sfuncName), sprintableState);
         arkVM.PostErrorToLogger(serrorText, ErrorLogger::ERR_WARNING);
     }
 

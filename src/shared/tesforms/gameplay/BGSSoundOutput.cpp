@@ -64,16 +64,16 @@ struct Object
 	char pad08[0x18];
 	void** pVtable20;
 };
-extern void* BGSSoundOutput_vftable[];
-extern void* BGSSoundOutput_vftable_2[];
+extern void* BGSSoundOutput_vftable_TESForm[];
+extern void* BGSSoundOutput_vftable_BSISoundOutputModel[];
 void BGSSoundOutput_ClearData(Object* apThis);
 void BSISoundOutputModel_dtor(void* apThis);
 void TESForm_dtor(Object* apThis);
 
 void BGSSoundOutput_dtor(Object* apThis)
 {
-	apThis->pVtable = BGSSoundOutput_vftable;
-	apThis->pVtable20 = BGSSoundOutput_vftable_2;
+	apThis->pVtable = BGSSoundOutput_vftable_TESForm;
+	apThis->pVtable20 = BGSSoundOutput_vftable_BSISoundOutputModel;
 	BGSSoundOutput_ClearData(apThis);
 	BSISoundOutputModel_dtor(&apThis->pVtable20);
 	TESForm_dtor(apThis);
@@ -130,18 +130,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size_t size, size_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -308,7 +308,7 @@ public:
     // src: reasoned name (ATTN chunk layout)
     struct AttenuationData
     {
-        void SetupDoubleFade_BGSSoundOutput(float minDistance, float maxDistance, uint8_t curve0, uint8_t curve2);   // builds the curve
+        void SetupDoubleFade(float minDistance, float maxDistance, uint8_t curve0, uint8_t curve2);   // builds the curve
 
         void Set(float minDistance, float maxDistance, uint8_t curve0, uint8_t curve1, uint8_t curve2, uint8_t curve3)
         {
@@ -392,7 +392,7 @@ bool BGSSoundOutput::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
             file->GetChunkData(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
@@ -435,7 +435,7 @@ bool BGSSoundOutput::Load(TESFile* file)
             file->GetChunkData(&old, sizeof(old));
             DynamicAttenuationCharacteristics* attenuation = m_attenuation;
             if (!old.m_curveSet)
-                attenuation->m_data.SetupDoubleFade_BGSSoundOutput(old.m_minDistance, old.m_maxDistance, old.m_curve[0], old.m_curve[2]);
+                attenuation->m_data.SetupDoubleFade(old.m_minDistance, old.m_maxDistance, old.m_curve[0], old.m_curve[2]);
             else
                 attenuation->m_data.Set(old.m_minDistance, old.m_maxDistance, old.m_curve[0], old.m_curve[1], old.m_curve[2],
                                         old.m_curve[3]);
@@ -1102,7 +1102,7 @@ void SetupFadeOutOnly(Object* apThis, float afArg1, float afArg2, unsigned char 
 }   // namespace ns_SetupFadeOutOnly
 
 // @f4 0x1404c0b90
-namespace ns_BSTObjectArena_Add_float_float {
+namespace ns_BSTObjectArena_Add_BSISoundOutputModel {
 struct Point2
 {
     float x;
@@ -1123,11 +1123,11 @@ struct PointList
     PointArray vertices;
 };
 
-Point2* BSTObjectArena_Reserve_BGSSoundOutput(PointList* list);
+Point2* BSTObjectArena_Reserve_BSISoundOutputModel(PointList* list);
 
-uint32_t BSTObjectArena_Add_float_float(PointList* list, float x, float y)
+uint32_t BSTObjectArena_Add_BSISoundOutputModel(PointList* list, float x, float y)
 {
-    Point2* point = BSTObjectArena_Reserve_BGSSoundOutput(list);
+    Point2* point = BSTObjectArena_Reserve_BSISoundOutputModel(list);
     if (point)
     {
         point->x = x;
@@ -1135,17 +1135,17 @@ uint32_t BSTObjectArena_Add_float_float(PointList* list, float x, float y)
     }
     return list->vertices.count - 1;
 }
-}   // namespace ns_BSTObjectArena_Add_float_float
+}   // namespace ns_BSTObjectArena_Add_BSISoundOutputModel
 
 // @f4 0x1404c0c00
 namespace ns_TESFile_GetChunkFormID_BGSAudioEffectChain {
-uint64_t TESFile_GetChunkData_void_u_int(uint64_t, uint64_t, uint32_t);
+uint64_t TESFile_GetChunkData_uint(uint64_t, uint64_t, uint32_t);
 
 uint64_t TESFile_GetChunkFormID_BGSAudioEffectChain(uint64_t arg1, uint64_t arg2)
 {
     uint32_t outputValue1;
     outputValue1 = 0;
-    const uint64_t callResult1 = TESFile_GetChunkData_void_u_int(arg1, reinterpret_cast<uintptr_t>(&outputValue1), 4);
+    const uint64_t callResult1 = TESFile_GetChunkData_uint(arg1, reinterpret_cast<uintptr_t>(&outputValue1), 4);
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
         const uint32_t value3 = outputValue1;
         *reinterpret_cast<uint64_t*>(arg2) = static_cast<uint64_t>(value3);
@@ -1158,7 +1158,7 @@ uint64_t TESFile_GetChunkFormID_BGSAudioEffectChain(uint64_t arg1, uint64_t arg2
 // @f4 0x1404c0c70
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSAudioEffectChain_DEFINED")
-namespace ns_TESForm_InitItemTT_BGSAudioEffectChain_u_int_TESForm {
+namespace ns_TESForm_InitItemTT_BGSAudioEffectChain {
 class TESFile;
 #ifndef F4_FORM_REFERENCE_BASE_DEFINED
 #define F4_FORM_REFERENCE_BASE_DEFINED
@@ -1178,7 +1178,7 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSAudioEffectChain_u_int_TESForm(FormReference<BGSAudioEffectChain>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSAudioEffectChain(FormReference<BGSAudioEffectChain>& reference, uint32_t& id, TESForm* owner)
 {
     bool resolved = true;
     id = reference.id;
@@ -1190,12 +1190,12 @@ bool TESForm_InitItemTT_BGSAudioEffectChain_u_int_TESForm(FormReference<BGSAudio
     }
     return resolved;
 }
-}   // namespace ns_TESForm_InitItemTT_BGSAudioEffectChain_u_int_TESForm
+}   // namespace ns_TESForm_InitItemTT_BGSAudioEffectChain
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSAudioEffectChain_DEFINED")
 
 // @f4 0x1404c0cf0
-namespace ns_BSTObjectArena_ctor_BGSSoundOutput {
+namespace ns_BSTObjectArena_ctor_BSISoundOutputModel {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
 struct Object
@@ -1210,7 +1210,7 @@ struct Object
     int32_t field7;
 };
 
-void* BSTObjectArena_ctor_BGSSoundOutput(void* apArg1)
+void* BSTObjectArena_ctor_BSISoundOutputModel(void* apArg1)
 {
     BSTObjectArenaScrapAllocBase_ctor(apArg1);
     Object* obj = static_cast<Object*>(apArg1);
@@ -1223,7 +1223,7 @@ void* BSTObjectArena_ctor_BGSSoundOutput(void* apArg1)
     obj->field7 = 0;
     return apArg1;
 }
-}   // namespace ns_BSTObjectArena_ctor_BGSSoundOutput
+}   // namespace ns_BSTObjectArena_ctor_BSISoundOutputModel
 
 // @f4 0x1404c0d30
 namespace ns_ConcreteFormFactory_BGSSoundOutput_135_ctor {
@@ -1281,7 +1281,7 @@ uint64_t BGSSoundOutput_SpeakerArrays_ctor(uint64_t arg1)
 }   // namespace ns_BGSSoundOutput_SpeakerArrays_ctor
 
 // @f4 0x1404c0e50
-namespace ns_BSTObjectArena_dtor_BGSSoundOutput {
+namespace ns_BSTObjectArena_dtor_BSISoundOutputModel {
 // One block of the arena: 32 slots, then the link to the next block.
 struct ArenaPage
 {
@@ -1319,7 +1319,7 @@ inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
 }
 
 // Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_dtor_BGSSoundOutput(ObjectArena* arena)
+void BSTObjectArena_dtor_BSISoundOutputModel(ObjectArena* arena)
 {
     while (arena->count) {
         ArenaPage* page = arena->head;
@@ -1345,7 +1345,7 @@ void BSTObjectArena_dtor_BGSSoundOutput(ObjectArena* arena)
     }
     BSTObjectArenaScrapAllocBase_dtor(arena);
 }
-}   // namespace ns_BSTObjectArena_dtor_BGSSoundOutput
+}   // namespace ns_BSTObjectArena_dtor_BSISoundOutputModel
 
 // @f4 0x1404c0f70
 namespace ns_ConcreteFormFactory_BGSSoundOutput_135_dtor {
@@ -1492,8 +1492,8 @@ struct BGSSoundOutput;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
-extern const void* const BGSSoundOutput_vftable[];
-extern const void* const BGSSoundOutput_vftable_2[];
+extern const void* const BGSSoundOutput_vftable_TESForm[];
+extern const void* const BGSSoundOutput_vftable_BSISoundOutputModel[];
 
 void BGSSoundOutput_ClearData(BGSSoundOutput*);
 void BSISoundOutputModel_dtor(SoundModel*);
@@ -1515,8 +1515,8 @@ struct BGSSoundOutput {
 
 BGSSoundOutput* BGSSoundOutput::BGSSoundOutput_scalar_deleting_dtor(uint32_t flags)
 {
-    formDispatch = BGSSoundOutput_vftable;
-    model.dispatch = BGSSoundOutput_vftable_2;
+    formDispatch = BGSSoundOutput_vftable_TESForm;
+    model.dispatch = BGSSoundOutput_vftable_BSISoundOutputModel;
     BGSSoundOutput_ClearData(this);
     BSISoundOutputModel_dtor(&model);
     TESForm_dtor(this);
@@ -1602,7 +1602,7 @@ void* BGSSoundOutput_DynamicAttenuationCharacteristics_scalar_deleting_dtor(void
 }   // namespace ns_BGSSoundOutput_DynamicAttenuationCharacteristics_scalar_deleting_dtor
 
 // @f4 0x1404c1310
-namespace ns_BSTObjectArena_Begin_BGSSoundOutput {
+namespace ns_BSTObjectArena_Begin_BSISoundOutputModel {
 struct Cursor {
     char* position;
     void* owner;
@@ -1643,15 +1643,15 @@ inline Cursor FilledCursor(Container* container)
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_Begin_BGSSoundOutput(Container* container, Cursor* result)
+Cursor* BSTObjectArena_Begin_BSISoundOutputModel(Container* container, Cursor* result)
 {
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_Begin_BGSSoundOutput
+}   // namespace ns_BSTObjectArena_Begin_BSISoundOutputModel
 
 // @f4 0x1404c1380
-namespace ns_BSTObjectArena_Clear_BGSSoundOutput {
+namespace ns_BSTObjectArena_Clear_BSISoundOutputModel {
 struct Block {
     void* items[32];
     Block* next;
@@ -1690,7 +1690,7 @@ inline void DiscardBlock(BlockList* list, Block* block, Block* next, bool releas
 }
 
 // Releases the chained blocks of a list, optionally freeing them.
-void BSTObjectArena_Clear_BGSSoundOutput(BlockList* list, bool release)
+void BSTObjectArena_Clear_BSISoundOutputModel(BlockList* list, bool release)
 {
     if (list->count != 0) {
         do {
@@ -1718,10 +1718,10 @@ void BSTObjectArena_Clear_BGSSoundOutput(BlockList* list, bool release)
         }
     }
 }
-}   // namespace ns_BSTObjectArena_Clear_BGSSoundOutput
+}   // namespace ns_BSTObjectArena_Clear_BSISoundOutputModel
 
 // @f4 0x1404c14d0
-namespace ns_BSTObjectArena_ClearFront_BGSSoundOutput {
+namespace ns_BSTObjectArena_ClearFront_BSISoundOutputModel {
 struct QueueBlock
 {
     uint8_t payload[0x100];
@@ -1743,10 +1743,10 @@ struct BlockQueue
     uint8_t* readPosition;
     uint32_t count;
 
-    void BSTObjectArena_ClearFront_BGSSoundOutput(bool releaseBlock);
+    void BSTObjectArena_ClearFront_BSISoundOutputModel(bool releaseBlock);
 };
 
-void BlockQueue::BSTObjectArena_ClearFront_BGSSoundOutput(bool releaseBlock)
+void BlockQueue::BSTObjectArena_ClearFront_BSISoundOutputModel(bool releaseBlock)
 {
     readPosition += 8;
     QueueBlock*& front = head;
@@ -1779,7 +1779,7 @@ void BlockQueue::BSTObjectArena_ClearFront_BGSSoundOutput(bool releaseBlock)
     }
     --count;
 }
-}   // namespace ns_BSTObjectArena_ClearFront_BGSSoundOutput
+}   // namespace ns_BSTObjectArena_ClearFront_BSISoundOutputModel
 
 // @f4 0x1404c1560
 namespace ns_OLD_ATTN_DATA_ConvertToNewData {
@@ -1807,13 +1807,13 @@ struct OLD_ATTN_DATA {
     uint8_t c;
     uint8_t d;
 };
-extern void SetupDoubleFade_BGSSoundOutput(DataType*, float, float, uint8_t, uint8_t);
+extern void SetupDoubleFade(DataType*, float, float, uint8_t, uint8_t);
 
 // src: PC_PDB_2019 0x1404c1560
 void OLD_ATTN_DATA_ConvertToNewData(OLD_ATTN_DATA* self, DynamicAttenuationCharacteristics& arNewData)
 {
     if (self->bNew == 0) {
-        SetupDoubleFade_BGSSoundOutput(&arNewData.Data, self->fMin, self->fMax, self->a, self->c);
+        SetupDoubleFade(&arNewData.Data, self->fMin, self->fMax, self->a, self->c);
         return;
     }
 
@@ -1848,9 +1848,9 @@ void MemoryManager_UpdateInitState(void* manager, int* initState);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
 // src: RTTI vtable ??_7BGSSoundOutput@@6B@
-extern const void* const BGSSoundOutput_vftable[];
+extern const void* const BGSSoundOutput_vftable_TESForm[];
 // src: RTTI vtable ??_7BGSSoundOutput@@6BBSISoundOutputModel@@@
-extern const void* const BGSSoundOutput_vftable_2[];
+extern const void* const BGSSoundOutput_vftable_BSISoundOutputModel[];
 
 // BGSSoundOutput (src: RTTI), 0x50 bytes
 struct BGSSoundOutput {
@@ -1879,8 +1879,8 @@ BGSSoundOutput* CreateBGSSoundOutput()
     if (object) {
         TESForm_ctor(object);
         object->field1a = 0x87;
-        object->vtable = BGSSoundOutput_vftable;
-        object->vtableBSISoundOutputModel = BGSSoundOutput_vftable_2;
+        object->vtable = BGSSoundOutput_vftable_TESForm;
+        object->vtableBSISoundOutputModel = BGSSoundOutput_vftable_BSISoundOutputModel;
         object->field28 = 0;
         object->field30 = 0;
         object->field38 = 0;
@@ -1960,20 +1960,20 @@ unsigned ConcreteObjectFormFactory<BGSSoundOutput, 135, 98, 8>::GetObjectType() 
 }   // namespace ns_ConcreteObjectFormFactory_BGSSoundOutput_135_98_8_GetObjectType
 
 // @f4 0x1404c1710
-namespace ns_BSTObjectArena_PageEnd_BGSSoundOutput {
-void* BSTObjectArena_PageEnd_BGSSoundOutput(void* rcx)
+namespace ns_BSTObjectArena_PageEnd_BSISoundOutputModel {
+void* BSTObjectArena_PageEnd_BSISoundOutputModel(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x100);
 }
-}   // namespace ns_BSTObjectArena_PageEnd_BGSSoundOutput
+}   // namespace ns_BSTObjectArena_PageEnd_BSISoundOutputModel
 
 // @f4 0x1404c1720
-namespace ns_BSTObjectArena_PageEndT_BGSSoundOutput {
-void* BSTObjectArena_PageEndT_BGSSoundOutput(void* rcx)
+namespace ns_BSTObjectArena_PageEndT_BSISoundOutputModel {
+void* BSTObjectArena_PageEndT_BSISoundOutputModel(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x100);
 }
-}   // namespace ns_BSTObjectArena_PageEndT_BGSSoundOutput
+}   // namespace ns_BSTObjectArena_PageEndT_BSISoundOutputModel
 
 // @f4 0x1404c1730
 namespace ns_BGSSoundOutput_SpeakerArrays_QArrayForChannel {
@@ -2012,21 +2012,21 @@ unsigned int BGSSoundOutput_QCanRumble(const Flags* apThis)
 }   // namespace ns_BGSSoundOutput_QCanRumble
 
 // @f4 0x1404c1770
-namespace ns_BSTObjectArena_QEmpty_BGSSoundOutput {
+namespace ns_BSTObjectArena_QEmpty_BSISoundOutputModel {
 class NiAVObject {
 public:
-    bool BSTObjectArena_QEmpty_BGSSoundOutput();
+    bool BSTObjectArena_QEmpty_BSISoundOutputModel();
 
     void* vtable;
     uint8_t pad8[0x30];
     uint32_t flags;
 };
 
-bool NiAVObject::BSTObjectArena_QEmpty_BGSSoundOutput()
+bool NiAVObject::BSTObjectArena_QEmpty_BSISoundOutputModel()
 {
     return flags == 0;
 }
-}   // namespace ns_BSTObjectArena_QEmpty_BGSSoundOutput
+}   // namespace ns_BSTObjectArena_QEmpty_BSISoundOutputModel
 
 // @f4 0x1404c1780
 namespace ns_BGSSoundOutput_QHasSpeakerBias {
@@ -2092,7 +2092,7 @@ unsigned int BGSSoundOutput_QReverbSendLevel(UnkObject* self) {
 }   // namespace ns_BGSSoundOutput_QReverbSendLevel
 
 // @f4 0x1404c17b0
-namespace ns_BSTObjectArena_QSize_BGSSoundOutput {
+namespace ns_BSTObjectArena_QSize_BSISoundOutputModel {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint8_t unknown0[56];
@@ -2100,8 +2100,8 @@ struct Owner {
 };
 
 // Reads the value through argument 1.
-int BSTObjectArena_QSize_BGSSoundOutput(Owner* p) { return p->value; }
-}   // namespace ns_BSTObjectArena_QSize_BGSSoundOutput
+int BSTObjectArena_QSize_BSISoundOutputModel(Owner* p) { return p->value; }
+}   // namespace ns_BSTObjectArena_QSize_BSISoundOutputModel
 
 // @f4 0x1404c17c0
 namespace ns_BGSSoundOutput_QUseDoppler {
@@ -2157,7 +2157,7 @@ bool Object::BGSSoundOutput_QUsesHRTF()
 }   // namespace ns_BGSSoundOutput_QUsesHRTF
 
 // @f4 0x1404c1800
-namespace ns_BSTObjectArena_RemoveHeadPage_BGSSoundOutput {
+namespace ns_BSTObjectArena_RemoveHeadPage_BSISoundOutputModel {
 struct QueueBlock
 {
     unsigned char payload[0x100];
@@ -2176,10 +2176,10 @@ struct BlockQueue
     QueueBlock* writeBlock;
     QueueBlock* readBlock;
 
-    void BSTObjectArena_RemoveHeadPage_BGSSoundOutput(bool release);
+    void BSTObjectArena_RemoveHeadPage_BSISoundOutputModel(bool release);
 };
 
-void BlockQueue::BSTObjectArena_RemoveHeadPage_BGSSoundOutput(bool release)
+void BlockQueue::BSTObjectArena_RemoveHeadPage_BSISoundOutputModel(bool release)
 {
     QueueBlock* front = head;
     QueueBlock* next = front->next;
@@ -2205,10 +2205,10 @@ void BlockQueue::BSTObjectArena_RemoveHeadPage_BGSSoundOutput(bool release)
         recycled = next;
     }
 }
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_BGSSoundOutput
+}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSISoundOutputModel
 
 // @f4 0x1404c1880
-namespace ns_BSTObjectArena_Reserve_BGSSoundOutput {
+namespace ns_BSTObjectArena_Reserve_BSISoundOutputModel {
 struct PoolBlock
 {
     void* items[32];
@@ -2229,7 +2229,7 @@ struct BlockPool
 
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
-void** BSTObjectArena_Reserve_BGSSoundOutput(BlockPool* pool)
+void** BSTObjectArena_Reserve_BSISoundOutputModel(BlockPool* pool)
 {
     if (!pool->current || pool->cursor == pool->current->items + 32) {
         PoolBlock* block = pool->freeList;
@@ -2254,7 +2254,7 @@ void** BSTObjectArena_Reserve_BGSSoundOutput(BlockPool* pool)
     pool->cursor = slot + 1;
     return slot;
 }
-}   // namespace ns_BSTObjectArena_Reserve_BGSSoundOutput
+}   // namespace ns_BSTObjectArena_Reserve_BSISoundOutputModel
 
 // @f4 0x1429d0880
 namespace ns_init_fAbsoluteMaxDistC {

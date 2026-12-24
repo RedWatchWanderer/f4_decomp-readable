@@ -18,11 +18,11 @@
 namespace ns_SendUIMessage_ShowFaderMenu {
 enum UI_MESSAGE_TYPE { UI_MESSAGE_TYPE_SHOW = 1 };
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct ScopedMemoryContext {
     unsigned uiPrevious;
-    explicit ScopedMemoryContext(unsigned auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(unsigned auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 };
 
 class IFadeDoneCallback {
@@ -114,7 +114,7 @@ void UIMessageQueue_AddMessage_FaderData(UIMessageQueue* self, const BSFixedStri
     new (data + index) std::unique_ptr<UIMessage>(std::move(item));
 }
 
-extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 namespace InterfaceStrings { const BSFixedString& QFaderMenu(); }
 
 namespace SendUIMessage {
@@ -136,7 +136,7 @@ void ShowFaderMenu(bool abFadeOut, bool abBlackFade, float afFadeDuration, bool 
     pdata->spCallback = apCallback;
     pdata->bBlockPlayerInput = abBlockPlayerInput;
     pdata->uiDataFlags = aeDataFlags;
-    UIMessageQueue *pQueue = BSTSingletonSDMBase_pinstanceS_35;
+    UIMessageQueue *pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     UIMessageQueue_AddMessage_FaderData(pQueue, InterfaceStrings::QFaderMenu(), UI_MESSAGE_TYPE_SHOW, spMessage);
 }
 }
@@ -148,8 +148,8 @@ namespace ns_SendUIMessage_SendInventoryUpdateMessage {
 class MemoryContextScope
 {
 public:
-    void Enter(uint32_t context) { uiPrevious = etMemContextS_2; etMemContextS_2 = context; }
-    void Leave() { etMemContextS_2 = uiPrevious; }
+    void Enter(uint32_t context) { uiPrevious = etMemContextS; etMemContextS = context; }
+    void Leave() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -259,11 +259,11 @@ public:
 };
 
 typedef BSTGlobalEvent::EventSource<InventoryUpdateEvent> InventoryEventSource;
-extern InventoryEventSource* BSTSingletonSDMBase_pinstanceS_246;
-extern InventoryEventSource BSTSingletonSDMOpStaticBuffer_cBuffer_144;
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern InventoryEventSource* BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent;
+extern InventoryEventSource BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_InventoryUpdateEvent;
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern bool InventoryUpdateData_bSuppressInventoryUpdateMessages;
 
 namespace SendUIMessage
@@ -273,7 +273,7 @@ namespace SendUIMessage
     {
         MemoryContextScope context;
         context.Enter(0x42);
-        if (BSTSingletonSDMBase_pinstanceS_26->QItemMenuOpen() && !InventoryUpdateData_bSuppressInventoryUpdateMessages &&
+        if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->QItemMenuOpen() && !InventoryUpdateData_bSuppressInventoryUpdateMessages &&
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::IsValid(ahInventoryRef))
         {
             std::unique_ptr<InventoryUpdateData> pinvData = UIMessageDataFactory::CreateT<InventoryUpdateData>();
@@ -281,13 +281,13 @@ namespace SendUIMessage
             const TESBoundObject*& obj = pinvData->pUpdateObj;
             ref = ahInventoryRef;
             obj = apUpdateObj;
-            UIMessageQueue& queue = *BSTSingletonSDMBase_pinstanceS_35;
+            UIMessageQueue& queue = *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
             queue.AddMessage(InterfaceStrings::QTopMenu(), kInventoryUpdate, pinvData);
 
             InventoryUpdateEvent event = { ahInventoryRef, true };
-            if (!BSTSingletonSDMBase_pinstanceS_246)
-                BSTSingletonSDMBase_pinstanceS_246 = new (&BSTSingletonSDMOpStaticBuffer_cBuffer_144) InventoryEventSource(&BSTSingletonSDMBase_pinstanceS_8->killSDMEventSource);
-            BSTSingletonSDMBase_pinstanceS_246->source.Notify(event);
+            if (!BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent)
+                BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent = new (&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_InventoryUpdateEvent) InventoryEventSource(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMEventSource);
+            BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent->source.Notify(event);
         }
         context.Leave();
     }
@@ -372,13 +372,13 @@ public:
     void AddMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeType, std::unique_ptr<T>& apData);
 };
 
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 class MemoryContextScope
 {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -388,12 +388,12 @@ void SendUIRefHandleMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeT
 {
     MemoryContextScope kContext(0x42);
 
-    if (BSTSingletonSDMBase_pinstanceS_35)
+    if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue)
     {
         RefHandleUIData* pRaw = new RefHandleUIData();
         pRaw->handle = ahRef;
         std::unique_ptr<RefHandleUIData> pdata(pRaw);
-        BSTSingletonSDMBase_pinstanceS_35->AddMessage<RefHandleUIData>(arMenuName, aeType, pdata);
+        BSTSingletonSDMBase_pinstanceS_UIMessageQueue->AddMessage<RefHandleUIData>(arMenuName, aeType, pdata);
     }
 }
 }   // namespace ns_SendUIRefHandleMessage
@@ -420,7 +420,7 @@ protected:
 };
 
 extern "C" {
-    extern __declspec(thread) uint32_t etMemContextS_2;
+    extern __declspec(thread) uint32_t etMemContextS;
     extern char MemoryManager_Instance_cbuffer[];
     extern unsigned int MemoryManager_Instance_uiinitFence;
 }
@@ -456,27 +456,27 @@ public:
 };
 
 extern "C" {
-    extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+    extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 }
 
 struct ScopedContextGuard {
     uint32_t oldContext;
-    ScopedContextGuard(uint32_t newContext) : oldContext(etMemContextS_2) {
-        etMemContextS_2 = newContext;
+    ScopedContextGuard(uint32_t newContext) : oldContext(etMemContextS) {
+        etMemContextS = newContext;
     }
     ~ScopedContextGuard() {
-        etMemContextS_2 = oldContext;
+        etMemContextS = oldContext;
     }
 };
 
 // src: PC_PDB_2019 0x1412b9a70
 void SendUITESFormMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeType, TESForm* apForm) {
     ScopedContextGuard guard(0x42);
-    if (BSTSingletonSDMBase_pinstanceS_35) {
+    if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue) {
         TESFormUIData* pdata = new TESFormUIData();
         pdata->pForm = apForm;
         std::unique_ptr<TESFormUIData> ptr(pdata);
-        BSTSingletonSDMBase_pinstanceS_35->AddMessage<TESFormUIData>(arMenuName, aeType, ptr);
+        BSTSingletonSDMBase_pinstanceS_UIMessageQueue->AddMessage<TESFormUIData>(arMenuName, aeType, ptr);
     }
 }
 }   // namespace ns_SendUITESFormMessage
@@ -503,7 +503,7 @@ public:
 };
 
 // The UIMessageQueue singleton.  src: reasoned
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The menus' names.  src: modding community (Buffout 4 PDB)
 namespace InterfaceStrings {
@@ -512,12 +512,12 @@ namespace InterfaceStrings {
 }
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -527,7 +527,7 @@ namespace DialogueMenuUtils {
 void CloseMenu()
 {
     MemoryContextScope context(66);
-    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     queue->AddMessage(InterfaceStrings::InterfaceStrings_QDialogueMenu(), kHide);
 }
 }
@@ -539,14 +539,14 @@ namespace ns_DialogueMenuUtils_SetLookingAtSpeaker {
 extern unsigned tls_index;
 
 // Thread-local memory context tag at .tls + 0x9c0  // src: PDB 1.10.155
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // MemoryManager::Instance static buffer and init fence  // src: PC_PDB_2019 0x1412b9da0
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 
 // UIMessageQueue singleton pointer  // src: PC_PDB_2019 0x1412b9da0
-extern void* BSTSingletonSDMBase_pinstanceS_35;
+extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // DialogueMenuUtils::DialogueMessageData vftable  // src: PDB 1.10.155
 extern const void* DialogueMenuUtils_DialogueMessageData_vftable[];
@@ -558,11 +558,11 @@ namespace DialogueMenuUtils {
 struct DialogueMessageData;
 }
 
-extern void UIMessage_ctor_void(UIMessage* aThis);
+extern void UIMessage_ctor(UIMessage* aThis);
 extern void* MemoryManager_Allocate(void* aBuffer, unsigned int aSize, unsigned int aAlign, bool aZeroInit);
 extern void MemoryManager_UpdateInitState(void* aBuffer, unsigned* aFence);
-extern void BSFixedString_ctor_void(BSFixedString* aThis);
-extern void BSFixedString_operator_assign_BSFixedString(BSFixedString* aThis, const BSFixedString* aSrc);
+extern void BSFixedString_ctor(BSFixedString* aThis);
+extern void BSFixedString_operator_assign(BSFixedString* aThis, const BSFixedString* aSrc);
 extern const BSFixedString* InterfaceStrings_QDialogueLookingAtSpeaker();
 extern const BSFixedString* InterfaceStrings_QDialogueMenu();
 extern void UIMessageQueue_AddMessage_DialogueMenuUtils_DialogueMessageData(void* aQueue, const BSFixedString* aMenuName, unsigned int aType,
@@ -571,7 +571,7 @@ extern void UIMessageQueue_AddMessage_DialogueMenuUtils_DialogueMessageData(void
 // src: PDB 1.10.155
 struct BSFixedString {
     const char* data;
-    BSFixedString() { BSFixedString_ctor_void(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 // src: PDB 1.10.155
@@ -611,8 +611,8 @@ struct DialogueMessageData : IUIMessageData {
 
 struct AutoAllocTag {
     int saved;
-    AutoAllocTag(int aTag) : saved(etMemContextS_2) { etMemContextS_2 = aTag; }
-    ~AutoAllocTag() { etMemContextS_2 = saved; }
+    AutoAllocTag(int aTag) : saved(etMemContextS) { etMemContextS = aTag; }
+    ~AutoAllocTag() { etMemContextS = saved; }
 };
 
 // DialogueMenuUtils::SetLookingAtSpeaker  // src: PC_PDB_2019 0x1412b9da0
@@ -627,17 +627,17 @@ void SetLookingAtSpeaker(bool aFlag) {
     DialogueMessageData* rawMsg = static_cast<DialogueMessageData*>(
         MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x40, 0, false));
     if (rawMsg != nullptr) {
-        UIMessage_ctor_void(rawMsg);
+        UIMessage_ctor(rawMsg);
         new (rawMsg) DialogueMessageData();
     } else {
         rawMsg = nullptr;
     }
 
     std::unique_ptr<DialogueMessageData> pdata(rawMsg);
-    BSFixedString_operator_assign_BSFixedString(&rawMsg->strAction, InterfaceStrings_QDialogueLookingAtSpeaker());
+    BSFixedString_operator_assign(&rawMsg->strAction, InterfaceStrings_QDialogueLookingAtSpeaker());
     rawMsg->bFlag = aFlag;
 
-    void* queue = BSTSingletonSDMBase_pinstanceS_35;
+    void* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     const BSFixedString* menuName = InterfaceStrings_QDialogueMenu();
     UIMessageQueue_AddMessage_DialogueMenuUtils_DialogueMessageData(queue, menuName, 6, &pdata);
 }
@@ -650,14 +650,14 @@ namespace ns_DialogueMenuUtils_SetInDialogueCameraMode {
 extern unsigned tls_index;
 
 // Thread-local memory context tag at .tls + 0x9c0  // src: PDB 1.10.155
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // MemoryManager::Instance static buffer and init fence  // src: PC_PDB_2019 0x1412b9ec0
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 
 // UIMessageQueue singleton pointer  // src: PC_PDB_2019 0x1412b9ec0
-extern void* BSTSingletonSDMBase_pinstanceS_35;
+extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // DialogueMenuUtils::DialogueMessageData vftable  // src: PDB 1.10.155
 extern const void* DialogueMenuUtils_DialogueMessageData_vftable[];
@@ -669,11 +669,11 @@ namespace DialogueMenuUtils {
 struct DialogueMessageData;
 }
 
-extern void UIMessage_ctor_void(UIMessage* aThis);
+extern void UIMessage_ctor(UIMessage* aThis);
 extern void* MemoryManager_Allocate(void* aBuffer, unsigned int aSize, unsigned int aAlign, bool aZeroInit);
 extern void MemoryManager_UpdateInitState(void* aBuffer, unsigned* aFence);
-extern void BSFixedString_ctor_void(BSFixedString* aThis);
-extern void BSFixedString_operator_assign_BSFixedString(BSFixedString* aThis, const BSFixedString* aSrc);
+extern void BSFixedString_ctor(BSFixedString* aThis);
+extern void BSFixedString_operator_assign(BSFixedString* aThis, const BSFixedString* aSrc);
 extern const BSFixedString* InterfaceStrings_QDialogueInDialogueCamera();
 extern const BSFixedString* InterfaceStrings_QDialogueMenu();
 extern void UIMessageQueue_AddMessage_DialogueMenuUtils_DialogueMessageData(void* aQueue, const BSFixedString* aMenuName, unsigned int aType,
@@ -682,7 +682,7 @@ extern void UIMessageQueue_AddMessage_DialogueMenuUtils_DialogueMessageData(void
 // src: PDB 1.10.155
 struct BSFixedString {
     const char* data;
-    BSFixedString() { BSFixedString_ctor_void(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 // src: PDB 1.10.155
@@ -722,8 +722,8 @@ struct DialogueMessageData : IUIMessageData {
 
 struct AutoAllocTag {
     int saved;
-    AutoAllocTag(int aTag) : saved(etMemContextS_2) { etMemContextS_2 = aTag; }
-    ~AutoAllocTag() throw() { etMemContextS_2 = saved; }
+    AutoAllocTag(int aTag) : saved(etMemContextS) { etMemContextS = aTag; }
+    ~AutoAllocTag() throw() { etMemContextS = saved; }
 };
 
 // DialogueMenuUtils::SetInDialogueCameraMode  // src: PC_PDB_2019 0x1412b9ec0
@@ -738,17 +738,17 @@ void SetInDialogueCameraMode(bool aFlag) {
     DialogueMessageData* rawMsg = static_cast<DialogueMessageData*>(
         MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x40, 0, false));
     if (rawMsg != nullptr) {
-        UIMessage_ctor_void(rawMsg);
+        UIMessage_ctor(rawMsg);
         new (rawMsg) DialogueMessageData();
     } else {
         rawMsg = nullptr;
     }
 
     std::unique_ptr<DialogueMessageData> pdata(rawMsg);
-    BSFixedString_operator_assign_BSFixedString(&rawMsg->strAction, InterfaceStrings_QDialogueInDialogueCamera());
+    BSFixedString_operator_assign(&rawMsg->strAction, InterfaceStrings_QDialogueInDialogueCamera());
     rawMsg->bFlag = aFlag;
 
-    void* queue = BSTSingletonSDMBase_pinstanceS_35;
+    void* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     const BSFixedString* menuName = InterfaceStrings_QDialogueMenu();
     UIMessageQueue_AddMessage_DialogueMenuUtils_DialogueMessageData(queue, menuName, 6, &pdata);
 }
@@ -767,17 +767,17 @@ public:
     bool Set(char const *, unsigned __int64);
 };
 
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_35;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void UIMessageQueue_AddMessage_DialogueMenuUtils_DialogueMessageData(uint8_t *, uint8_t *, uint32_t, uint8_t *);
 uint8_t * UIMessageDataFactory_CreateT_DialogueMenuUtils_DialogueMessageData(uint8_t *);
-uint8_t * BSFixedString_operator_assign_BSFixedString(uint8_t *, uint8_t *);
+uint8_t * BSFixedString_operator_assign(uint8_t *, uint8_t *);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 void DialogueMenuUtils_SetButtonText(uint8_t a1,uint8_t *a2,uint8_t a3, bool a4)
@@ -799,10 +799,10 @@ void DialogueMenuUtils_SetButtonText(uint8_t a1,uint8_t *a2,uint8_t a3, bool a4)
         ((BSString *)((uint8_t *)(s28[0] + 4)))->Set((char const *)(v4), 0);
         *(uint8_t *)(v2 + 3) = a1;
         v3 = ((uint8_t *)&(InterfaceStrings::QDialogueSetButtonText()));
-        BSFixedString_operator_assign_BSFixedString((uint8_t *)(v2 + 6),v3);
+        BSFixedString_operator_assign((uint8_t *)(v2 + 6),v3);
         *(uint8_t *)(v2 + 7) = a3;
         *(bool *)((int64_t)v2 + 0x39) = a4;
-        w_self.v = BSTSingletonSDMBase_pinstanceS_35;
+        w_self.v = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         v3 = ((uint8_t *)&(InterfaceStrings::QDialogueMenu()));
         UIMessageQueue_AddMessage_DialogueMenuUtils_DialogueMessageData (w_self.v,v3,6, (uint8_t *)s28);
         if (s28[0] != (uint64_t *)0x0) {
@@ -827,17 +827,17 @@ private:
 
 enum UI_MESSAGE_TYPE { kDialogueUpdate = 6 };
 enum MEM_CONTEXT { kUIContext = 0x42 };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 
 class AutoMemContext {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
 private:
     MEM_CONTEXT previous;
@@ -914,7 +914,7 @@ public:
     void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type, std::unique_ptr<T>& data);
 };
 
-extern "C" UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern "C" UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 namespace InterfaceStrings {
 const BSFixedString& QDialogueShowButtons();
@@ -927,7 +927,7 @@ void DialogueMenuUtils::ShowButtons()
     AutoMemContext context(kUIContext);
     std::unique_ptr<DialogueMessageData> pdata(new DialogueMessageData);
     pdata->command = InterfaceStrings::QDialogueShowButtons();
-    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     const BSFixedString& menu = InterfaceStrings::QDialogueMenu();
     queue->AddMessage(menu, kDialogueUpdate, pdata);
 }
@@ -947,17 +947,17 @@ private:
 
 enum UI_MESSAGE_TYPE { kDialogueUpdate = 6 };
 enum MEM_CONTEXT { kUIContext = 0x42 };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 
 class AutoMemContext {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
 private:
     MEM_CONTEXT previous;
@@ -1034,7 +1034,7 @@ public:
     void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type, std::unique_ptr<T>& data);
 };
 
-extern "C" UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern "C" UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 namespace InterfaceStrings {
 const BSFixedString& QDialogueHideButtons();
@@ -1047,7 +1047,7 @@ void DialogueMenuUtils::HideButtons()
     AutoMemContext context(kUIContext);
     std::unique_ptr<DialogueMessageData> pdata(new DialogueMessageData);
     pdata->command = InterfaceStrings::QDialogueHideButtons();
-    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     const BSFixedString& menu = InterfaceStrings::QDialogueMenu();
     queue->AddMessage(menu, kDialogueUpdate, pdata);
 }
@@ -1065,13 +1065,13 @@ public:
 };
 
 // The memory context of the calling thread: allocations are tagged with it.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for the lifetime of the scope.
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -1111,9 +1111,9 @@ public:
     char EventSourceList[0x10];   // 10
 };
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;                                       // BSTGlobalEvent::pinstanceS
-extern BSTGlobalEvent::EventSource<HUDPerkVaultBoyData>* BSTSingletonSDMBase_pinstanceS_208;    // the event's source, once made
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_107[];                                                // its storage
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;                                       // BSTGlobalEvent::pinstanceS
+extern BSTGlobalEvent::EventSource<HUDPerkVaultBoyData>* BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;    // the event's source, once made
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_HUDPerkVaultBoyData[];                                                // its storage
 
 namespace DialogueMenuUtils {
 
@@ -1123,9 +1123,9 @@ void ShowSpeechChallengeAnim()
     MemoryContextScope context(0x42);
     HUDPerkVaultBoyData perkVBData;
     perkVBData.DialogueSpeechChallengeAnim = true;
-    if (!BSTSingletonSDMBase_pinstanceS_208)
-        BSTSingletonSDMBase_pinstanceS_208 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_107) BSTGlobalEvent::EventSource<HUDPerkVaultBoyData>(BSTSingletonSDMBase_pinstanceS_8->EventSourceList);
-    BSTSingletonSDMBase_pinstanceS_208->Source.Notify(perkVBData);
+    if (!BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData)
+        BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData = new (BSTSingletonSDMOpStaticBuffer_cBuffer_HUDPerkVaultBoyData) BSTGlobalEvent::EventSource<HUDPerkVaultBoyData>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->EventSourceList);
+    BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData->Source.Notify(perkVBData);
 }
 
 }
@@ -1438,15 +1438,15 @@ extern int MemoryManager_Instance_uiinitFence;
 extern const void* DialogueMenuUtils_DialogueMessageData_vftable[];
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void UIMessage_ctor_void(void* message);
-void BSFixedString_ctor_void(void* string);
+void UIMessage_ctor(void* message);
+void BSFixedString_ctor(void* string);
 
 struct UIMessageBase {
     const void* const* vtable;
     BSFixedString menu;
     uint32_t type;
 
-    UIMessageBase() { UIMessage_ctor_void(this); }
+    UIMessageBase() { UIMessage_ctor(this); }
 };
 
 struct MessageFlag {
@@ -1472,7 +1472,7 @@ struct DialogueMessageData : UIMessageDataBase {
         vtable = DialogueMenuUtils_DialogueMessageData_vftable;
         unk20 = 0;
         unk28 = 0;
-        BSFixedString_ctor_void(&text);
+        BSFixedString_ctor(&text);
         unk38 = 0;
         unk39 = 0;
     }

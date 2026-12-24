@@ -14,7 +14,7 @@ struct Record
     uint8_t m_auField28[0x20];
 };
 
-extern "C" void bnet_impl_Array_clear_2(uint8_t* pField, uint32_t uiFlags);
+extern "C" void bnet_impl_Array_clear_ElementNode_CustomArrayAllocator(uint8_t* pField, uint32_t uiFlags);
 
 // Resets every record of the batch, then forwards the batch to the owner's
 // second virtual slot.  src: reasoned name
@@ -26,7 +26,7 @@ void bnet_CustomArrayAllocator_bnet_ElementNode_DeleteArray(void** ppOwner, Reco
         for (uint64_t i = 0; i < uiCount; i++)
         {
             if (pRecord != 0)
-                bnet_impl_Array_clear_2(pRecord->m_auField28, 0);
+                bnet_impl_Array_clear_ElementNode_CustomArrayAllocator(pRecord->m_auField28, 0);
             pRecord++;
         }
     }
@@ -39,7 +39,7 @@ void bnet_CustomArrayAllocator_bnet_ElementNode_DeleteArray(void** ppOwner, Reco
 // @f4 0x142682eb0
 namespace ns_bnet_CustomArrayAllocator_bnet_ElementNode_NewArray {
 // Allocator interface whose first virtual allocates raw bytes.
-struct Allocator_142682eb0
+struct LocalAllocator
 {
     virtual void* Allocate(size_t uiSize) = 0;
 };
@@ -67,7 +67,7 @@ struct Entry
 
 struct Owner
 {
-    Allocator_142682eb0* pAllocator;
+    LocalAllocator* pAllocator;
 };
 
 // Allocates uiCount entries from the owner's allocator and constructs each one in place.

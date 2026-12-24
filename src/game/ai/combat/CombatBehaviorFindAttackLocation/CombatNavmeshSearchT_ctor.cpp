@@ -1,5 +1,5 @@
 namespace BSCRC32 {void GenerateCRC(unsigned int&,unsigned int,unsigned int);}
-extern unsigned char BSTScatterTableKernel_deadbeef_266;
+extern unsigned char BSTScatterTableKernel_deadbeef_CombatNavmeshSearchNode;
 template<class K,class V> struct BSTScatterTableDefaultKVStorage {K Key;V Value;};
 template<class K,class V,template<class,class>class Storage> struct BSTScatterTableEntry:public Storage<K,V> {BSTScatterTableEntry* pNext;};
 template<class K> struct BSTScatterTableDefaultHashPolicy {};
@@ -15,7 +15,7 @@ public:
     typedef typename Traits::KeyType Key;
     typedef typename Traits::ValueType Value;
     struct NoOpPreviousValueFunctor {};
-    BSTScatterTableKernel():uiSize(0),uiFree(0),uiLastFree(0),pTerminator(reinterpret_cast<Entry*>(&BSTScatterTableKernel_deadbeef_266)){}
+    BSTScatterTableKernel():uiSize(0),uiFree(0),uiLastFree(0),pTerminator(reinterpret_cast<Entry*>(&BSTScatterTableKernel_deadbeef_CombatNavmeshSearchNode)){}
     unsigned int uiSize,uiFree,uiLastFree;
     Entry* pTerminator;
     template<class F> bool SetAt(Entry*,unsigned int,const Key&,const Value&,F&);
@@ -78,7 +78,7 @@ public:
 struct BSTSmartPointerIntrusiveRefCount {};
 template<class T,class P> class BSTSmartPointer { public: T* pObject; T& operator*() const { return *pObject; } T* operator->() const { return pObject; } };
 class NiPoint3 { public: float x,y,z; NiPoint3() {} NiPoint3(const NiPoint3& p):x(p.x),y(p.y),z(p.z) {} };
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 template<class T,class E> class AStarNode;
 struct BSIntrusiveRefCounted { unsigned int refCount; };
 class AStarSearchBase : public BSIntrusiveRefCounted {};
@@ -121,7 +121,7 @@ class CombatPathingGoalPolicy {
 public: CombatNavmeshSearch* pSearch;CombatPathingGoalPolicy():pSearch(0) {} void Setup(CombatNavmeshSearch* search) { pSearch=search; }
 };
 class CombatPathingGoalPolicyRetreat : public CombatPathingGoalPolicy {
-public: NiPoint3 Location;float fMinDistance;CombatPathingGoalPolicyRetreat():Location(NiPoint3_ZERO_2),fMinDistance(0) {}
+public: NiPoint3 Location;float fMinDistance;CombatPathingGoalPolicyRetreat():Location(NiPoint3_ZERO),fMinDistance(0) {}
 };
 class CombatPathingSearchPolicy { public: CombatNavmeshSearch* pSearch;CombatPathingSearchPolicy():pSearch(0) {} };
 class CombatPathingSearchPolicyStandard : public CombatPathingSearchPolicy {
@@ -146,7 +146,7 @@ public:
  NiPointer<Actor> spAttacker,spTarget;
  NiPoint3 LOSLocationOffset,GoalLocation;
  BSTHashMap<unsigned int,CombatNavmeshSearchNode> NodeMap;
- CombatPathingGoalPolicyFindAttackLocation():LOSLocationOffset(NiPoint3_ZERO_2),GoalLocation(NiPoint3_ZERO_2){}
+ CombatPathingGoalPolicyFindAttackLocation():LOSLocationOffset(NiPoint3_ZERO),GoalLocation(NiPoint3_ZERO){}
  void Setup(CombatNavmeshSearch*);
 };
 class CombatTunnelPathController { public: static float CalculateTunnelCost(const CombatPathingRequest&); };

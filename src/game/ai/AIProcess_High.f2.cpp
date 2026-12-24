@@ -873,15 +873,15 @@ public:
     void ProcessCreateFollow_High(Actor *);
 };
 class Calendar;
-extern Calendar *BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
 extern float Calendar_GetHour(Calendar *);
-extern TESPackage *AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess *);
+extern TESPackage *AIProcess_GetPackageThatIsRunning_2(AIProcess *);
 extern TESPackage *AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(AIProcess *);
 extern bool Actor_IsPathingComplete(const Actor *);
 
 // src: PC_PDB_2019 0x140e5ebc0
 void AIProcess::ProcessCreateFollow_High(Actor *apActor) {
-    TESPackage *package = AIProcess_GetPackageThatIsRunning_AIProcess_2(this);
+    TESPackage *package = AIProcess_GetPackageThatIsRunning_2(this);
     if (!package || !package->pPackTarg) return;
     PackageTarget *target = package->pPackTarg;
     int type = PackageTarget_GetTargType(target);
@@ -923,7 +923,7 @@ void AIProcess::ProcessCreateFollow_High(Actor *apActor) {
     RefManager::GetSmartPointer(hTarget,sptarget);
     if (needed > 0) needed -= data->GetNumEscortedActorsOfType(apActor,object);
     float start = (AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this) ? pMiddleHigh->RunOncePackage : CurrentPackage).fPackageStartTime;
-    if (fabsf(Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34)-start) >= 0.15f || (sptarget && needed<=0))
+    if (fabsf(Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar)-start) >= 0.15f || (sptarget && needed<=0))
         AddToProcedureIndexRunning(apActor,1);
     sptarget.release();
 }
@@ -1335,7 +1335,7 @@ public:
     unsigned int hMyKiller;                // 0x384
 };
 
-extern CombatManager* BSTSingletonSDMBase_pinstanceS_75;   // CombatManager::pinstanceS
+extern CombatManager* BSTSingletonSDMBase_pinstanceS_CombatManager;   // CombatManager::pinstanceS
 extern float AITimer_fTimer;            // current game time
 
 namespace
@@ -1352,7 +1352,7 @@ namespace
                 if (apOwner->GetCombatGroup() != apTarget->GetCombatGroup()
                     && apTarget->GetCombatGroup()->FindTargetNearLocation(apTarget->GetWorldLocation(), 8192.0f, false))
                 {
-                    bShouldHelp = BSTSingletonSDMBase_pinstanceS_75->GetWanttoHelpGroup(apOwner, apTarget);
+                    bShouldHelp = BSTSingletonSDMBase_pinstanceS_CombatManager->GetWanttoHelpGroup(apOwner, apTarget);
                 }
             }
         }
@@ -1618,7 +1618,7 @@ bool CheckShouldAvoid(Actor* apOwner, Actor* apTarget)
 }   // namespace ns_CheckShouldAvoid
 
 // @f4 0x140e64e70
-namespace ns_lambda_ce48759b_operator_call {
+namespace ns_AIProcess_High_lambda_ce48759b_operator_call {
 namespace BSContainer
 {
     enum ForEachResult
@@ -1737,7 +1737,7 @@ struct KeywordDelayHashMap
 extern KeywordDelayHashMap AttractionKeywordDelayMap;
 extern float AITimer_fTimer;
 extern SettingT<GameSettingCollection> fDistanceforAttractionObject;
-extern AttractionObjectLOSManager* BSTSingletonSDMBase_pinstanceS_110;
+extern AttractionObjectLOSManager* BSTSingletonSDMBase_pinstanceS_AttractionObjectLOSManager;
 
 namespace
 {
@@ -1827,7 +1827,7 @@ BSContainer::ForEachResult lambda_ce48759b82db5b174c4cf4cb276f15a1::operator()(T
                     if (TESObjectREFR_GetDistanceSqFromReference(&arRef, apOwner, false, false, true) <= fRadius * fRadius)
                     {
                         if (!pRule || !pRule->Data.bRequiresLOS ||
-                            BSTSingletonSDMBase_pinstanceS_110->CalculateAttractionObjectLOS(apOwner, &arRef, -1.0f))
+                            BSTSingletonSDMBase_pinstanceS_AttractionObjectLOSManager->CalculateAttractionObjectLOS(apOwner, &arRef, -1.0f))
                         {
                             BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;
                             attractObjects.Add(AttractData(TESObjectREFR_GetHandle(&arRef, hRef), pKeyword));
@@ -1839,10 +1839,10 @@ BSContainer::ForEachResult lambda_ce48759b82db5b174c4cf4cb276f15a1::operator()(T
     }
     return BSContainer::Continue;
 }
-}   // namespace ns_lambda_ce48759b_operator_call
+}   // namespace ns_AIProcess_High_lambda_ce48759b_operator_call
 
 // @f4 0x140e65170
-namespace ns_lambda_53ba5a99_operator_call {
+namespace ns_AIProcess_High_lambda_53ba5a99_operator_call {
 // A projectile in flight; layout stand-in exposing only the shooter handle at +0x1A8.
 class Projectile : public TESObjectREFR
 {
@@ -1923,10 +1923,10 @@ bool lambda_53ba5a99b26e1012ca675fe7277392a1::operator()(Projectile* const& aspP
     }
     return !*pbDetected;
 }
-}   // namespace ns_lambda_53ba5a99_operator_call
+}   // namespace ns_AIProcess_High_lambda_53ba5a99_operator_call
 
 // @f4 0x140e668d0
-namespace ns_Find_AIProcess_High {
+namespace ns_Find_AnimationStateAdjustment {
 namespace AnimationSpeedInformationTypes {
     struct AnimationStateAdjustment {
         const char* state;
@@ -1966,10 +1966,10 @@ unsigned Find<Adjustment, Equal, BSTArrayHeapAllocator, Adjustment>(
     }
     return found;
 }
-}   // namespace ns_Find_AIProcess_High
+}   // namespace ns_Find_AnimationStateAdjustment
 
 // @f4 0x140e681e0
-namespace ns_IsInArray_AIProcess_High_2 {
+namespace ns_IsInArray_AnimationSpeedInformationTypes {
 // src: PC_PDB_2019 (BSFixedString)
 class BSFixedString
 {
@@ -2028,4 +2028,4 @@ bool IsInArray(const BSTArray<T, Allocator>& arArray, const V& arValue)
 template bool IsInArray<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTArrayHeapAllocator, AnimationSpeedInformationTypes::AnimationStateAdjustment>(
     const BSTArray<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTArrayHeapAllocator>& arArray,
     const AnimationSpeedInformationTypes::AnimationStateAdjustment& arValue);
-}   // namespace ns_IsInArray_AIProcess_High_2
+}   // namespace ns_IsInArray_AnimationSpeedInformationTypes

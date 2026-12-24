@@ -4,7 +4,7 @@
 
 // @f4 0x142b3c7f0
 namespace ns_init_fDropDownLedgeMaxXYJumpDistance {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
 {
@@ -14,7 +14,7 @@ public:
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
-extern uint8_t fDropDownLedgeMaxXYJumpDistance_2;
+extern uint8_t fDropDownLedgeMaxXYJumpDistance;
 
 void SettingT_INISettingCollection_InitCollection();
 void DestroyINISetting_fDropDownLedgeMaxXYJumpDistance_Pathfinding();  // src: symbol name
@@ -23,11 +23,11 @@ int atexit_atonexit(void (*a_func)());
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
 int init_fDropDownLedgeMaxXYJumpDistance()
 {
-	int32_t saved = etMemContextS_2;
-	etMemContextS_2 = 99;
+	int32_t saved = etMemContextS;
+	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fDropDownLedgeMaxXYJumpDistance_2);
-	etMemContextS_2 = saved;
+	SettingT_INISettingCollection_pCollection->Register(&fDropDownLedgeMaxXYJumpDistance);
+	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fDropDownLedgeMaxXYJumpDistance_Pathfinding);
 }
 }   // namespace ns_init_fDropDownLedgeMaxXYJumpDistance

@@ -1,5 +1,6 @@
 // Functions of bsdevices/pc/BSPCVirtualKeyboardDevice in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include <windows.h>
 #include <stdio.h>
 #include <string.h>
@@ -30,15 +31,15 @@ ConstructedObject* BSPCVirtualKeyboardDevice_ctor(ConstructedObject* object)
 namespace ns_BSPCVirtualKeyboardDevice_dtor {
 extern void* BSInputDevice_vftable[];
 void BSInputDevice_ClearButtonMap(void* apThis);
-void BSTScatterTableBase_dtor_BSGamepadDevice_2(void* apThis);
-void BSTScatterTableBase_dtor_BSGamepadDevice(void* apThis);
+void BSTScatterTableBase_dtor_BSFixedStringCS_uint(void* apThis);
+void BSTScatterTableBase_dtor_BSInputDevice(void* apThis);
 
 void BSPCVirtualKeyboardDevice_dtor(void** apThis)
 {
 	*apThis = BSInputDevice_vftable;
 	BSInputDevice_ClearButtonMap(apThis);
-	BSTScatterTableBase_dtor_BSGamepadDevice_2(reinterpret_cast<char*>(apThis) + 0x48);
-	BSTScatterTableBase_dtor_BSGamepadDevice(reinterpret_cast<char*>(apThis) + 0x18);
+	BSTScatterTableBase_dtor_BSFixedStringCS_uint(reinterpret_cast<char*>(apThis) + 0x48);
+	BSTScatterTableBase_dtor_BSInputDevice(reinterpret_cast<char*>(apThis) + 0x18);
 }
 }   // namespace ns_BSPCVirtualKeyboardDevice_dtor
 
@@ -109,8 +110,8 @@ void BSPCVirtualKeyboardDevice_UserCancelled(BSPCVirtualKeyboardDevice*)
 namespace ns_BSVirtualKeyboardDevice_dtor {
 struct Member
 {
-    void BSTScatterTableBase_dtor_BSGamepadDevice_2(); // destructor of the member at 0x48
-    void BSTScatterTableBase_dtor_BSGamepadDevice(); // destructor of the member at 0x18
+    void BSTScatterTableBase_dtor_BSFixedStringCS_uint(); // destructor of the member at 0x48
+    void BSTScatterTableBase_dtor_BSInputDevice(); // destructor of the member at 0x18
 
     uint8_t unk00[0x30];
 };
@@ -136,8 +137,8 @@ void BSInputDevice::BSVirtualKeyboardDevice_dtor()
     // A destructor first reinstalls its own vtable; the trivial constructor does exactly that.
     this->BSInputDevice::BSInputDevice();
     BSInputDevice_ClearButtonMap();
-    second.BSTScatterTableBase_dtor_BSGamepadDevice_2();
-    first.BSTScatterTableBase_dtor_BSGamepadDevice();
+    second.BSTScatterTableBase_dtor_BSFixedStringCS_uint();
+    first.BSTScatterTableBase_dtor_BSInputDevice();
 }
 }   // namespace ns_BSVirtualKeyboardDevice_dtor
 
@@ -148,8 +149,8 @@ extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
     void BSInputDevice_ClearButtonMap(void* p);
-    void BSTScatterTableBase_dtor_BSGamepadDevice_2(void* p);
-    void BSTScatterTableBase_dtor_BSGamepadDevice(void* p);
+    void BSTScatterTableBase_dtor_BSFixedStringCS_uint(void* p);
+    void BSTScatterTableBase_dtor_BSInputDevice(void* p);
     void MemoryManager_UpdateInitState(void* a, void* b);
     void MemoryManager_Deallocate(void* a, void* b, int c);
 }
@@ -164,8 +165,8 @@ struct Obj {
 Obj* BSPCVirtualKeyboardDevice_scalar_deleting_dtor(Obj* self, uint32_t flags) {
     self->vptr = BSInputDevice_vftable;
     BSInputDevice_ClearButtonMap(self);
-    BSTScatterTableBase_dtor_BSGamepadDevice_2(&self->m48);
-    BSTScatterTableBase_dtor_BSGamepadDevice(&self->m18);
+    BSTScatterTableBase_dtor_BSFixedStringCS_uint(&self->m48);
+    BSTScatterTableBase_dtor_BSInputDevice(&self->m18);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

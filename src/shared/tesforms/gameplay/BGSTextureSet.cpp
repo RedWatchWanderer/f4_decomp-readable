@@ -10,33 +10,33 @@
 #include <string.h>
 
 // @f4 0x1404c2cc0
-namespace ns_lambda_3917b636_ctor_BGSTextureSet {
+namespace ns_BGSTextureSet_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor_BGSTextureSet(unsigned int* self, const unsigned int* source)
+unsigned int* BGSTextureSet_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_3917b636_ctor_BGSTextureSet
+}   // namespace ns_BGSTextureSet_lambda_3917b636_ctor
 
 // @f4 0x1404c2cd0
-namespace ns_lambda_3917b636_operator_call_BGSTextureSet {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_BGSTextureSet_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_BGSTextureSet(const uint32_t& key, void* const& item)
+bool BGSTextureSet_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSTextureSet
+}   // namespace ns_BGSTextureSet_lambda_3917b636_operator_call
 
 // @f4 0x1404c2d20
-namespace ns_lambda_4b841932_operator_call_BGSTextureSet {
+namespace ns_BGSTextureSet_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -56,21 +56,21 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_BGSTextureSet(void* unused, Record** recordSlot) {
+bool BGSTextureSet_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSTextureSet
+}   // namespace ns_BGSTextureSet_lambda_4b841932_operator_call
 
 // @f4 0x1404c2ea0
 namespace ns_BGSTextureSet_dtor {
@@ -93,8 +93,8 @@ struct Object
 
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
-extern unsigned char BGSTextureSet_vftable[];
-extern unsigned char BGSTextureSet_vftable_2[];
+extern unsigned char BGSTextureSet_vftable_TESBoundObject[];
+extern unsigned char BGSTextureSet_vftable_BSTextureSet[];
 void TESTexture_dtor(void*);
 void TESBoundObject_dtor(void*);
 void BSShaderData_dtor(void*);
@@ -103,8 +103,8 @@ void BSFixedString_dtor(void*);
 
 void BGSTextureSet_dtor(Object* apArg1)
 {
-    (&apArg1->m0)[0] = BGSTextureSet_vftable;
-    (&apArg1->m68)[0] = BGSTextureSet_vftable_2;
+    (&apArg1->m0)[0] = BGSTextureSet_vftable_TESBoundObject;
+    (&apArg1->m68)[0] = BGSTextureSet_vftable_BSTextureSet;
     BGSTextureSet_ClearData(apArg1);
     apArg1->m70 = 0;
     BSShaderData_dtor(&apArg1->m170);
@@ -217,18 +217,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size_t size, size_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -441,7 +441,7 @@ bool BGSTextureSet::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
             file->GetChunkData(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
@@ -489,7 +489,7 @@ bool BGSTextureSet::Load(TESFile* file)
             break;
         case CHUNK_MNAM: {
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* name = buffer.m_data;
             file->GetChunkData(name);
             m_materialName = name;
@@ -538,7 +538,7 @@ namespace ns_BGSTextureSet_UnClone3D {
 struct Form;
 struct Reference;
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 void TESObject_ClearRequesterHandle(Form* form, Reference* reference);
 
@@ -548,13 +548,13 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -638,7 +638,7 @@ struct TextureEntry {
 
 extern "C" unsigned int BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char string_2[];
+extern const char str_empty[];
 extern "C" void atexit_BSFixedString_QEmptyString_empty(void);
 
 // src: PC_PDB_2019 0x1404c3800
@@ -659,7 +659,7 @@ BSFixedString const& BGSTextureSet_GetTextureFilenameFS(TextureEntry const* self
         if (!(BSFixedString_QEmptyString_local_static_guard & 1))
         {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            (&BSFixedString_QEmptyString_empty)->BSFixedString::BSFixedString(string_2);
+            (&BSFixedString_QEmptyString_empty)->BSFixedString::BSFixedString(str_empty);
             atexit(&atexit_BSFixedString_QEmptyString_empty);
         }
         return BSFixedString_QEmptyString_empty;
@@ -719,13 +719,13 @@ const char* TextureSet::BGSTextureSet_GetTextureFilename(int32_t slot) const
 // @f4 0x1404c3b50
 namespace ns_BGSTextureSet_SetTextureFilename {
 // The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -827,8 +827,8 @@ namespace ns_BGSTextureSet_GetTexturesFromMaterial {
 // src: PC_PDB_2019 0x1404c3c10
 
 extern "C" __declspec(thread) char tlsLead[0x9c0];
-extern "C" __declspec(thread) int32_t etMemContextS_2;
-extern char string_2[];
+extern "C" __declspec(thread) int32_t etMemContextS;
+extern char str_empty[];
 
 class BSFixedString
 {
@@ -917,10 +917,10 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 namespace BSResource { enum ErrorCode { Okay = 0, Fail = 1 }; }
@@ -940,7 +940,7 @@ void BGSTextureSet::GetTexturesFromMaterial()
         ;
     else
     {
-        name = string_2;
+        name = str_empty;
         return;
     }
 
@@ -1003,49 +1003,49 @@ void* BGSTextureSet_GetNullTextureSet()
 }   // namespace ns_BGSTextureSet_GetNullTextureSet
 
 // @f4 0x1404c4130
-namespace ns_lambda_247f27db_ctor {
+namespace ns_BGSTextureSet_lambda_247f27db_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_247f27db_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSTextureSet_lambda_247f27db_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_247f27db_ctor
+}   // namespace ns_BGSTextureSet_lambda_247f27db_ctor
 
 // @f4 0x1404c4140
-namespace ns_lambda_247f27db_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_BGSTextureSet_lambda_247f27db_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_247f27db_operator_call(const uint32_t& key, void* const& item)
+bool BGSTextureSet_lambda_247f27db_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_247f27db_operator_call
+}   // namespace ns_BGSTextureSet_lambda_247f27db_operator_call
 
 // @f4 0x1404c41c0
-namespace ns_lambda_6b0a56a9_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSTextureSet_lambda_6b0a56a9_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_6b0a56a9_operator_call(const uint32_t& key, void* const& item)
+bool BGSTextureSet_lambda_6b0a56a9_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_6b0a56a9_operator_call
+}   // namespace ns_BGSTextureSet_lambda_6b0a56a9_operator_call
 
 // @f4 0x1404c4250
-namespace ns_lambda_32b20dc3_operator_call {
+namespace ns_BGSTextureSet_lambda_32b20dc3_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -1065,24 +1065,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_32b20dc3_operator_call(void* unused, Record** recordSlot) {
+bool BGSTextureSet_lambda_32b20dc3_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_32b20dc3_operator_call
+}   // namespace ns_BGSTextureSet_lambda_32b20dc3_operator_call
 
 // @f4 0x1404c42a0
-namespace ns_lambda_32b20dc3_helper_func_cdecl {
+namespace ns_BGSTextureSet_lambda_32b20dc3_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1090,49 +1090,49 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_32b20dc3_helper_func_cdecl(ManagedObject* const& object)
+bool BGSTextureSet_lambda_32b20dc3_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_32b20dc3_helper_func_cdecl
+}   // namespace ns_BGSTextureSet_lambda_32b20dc3_helper_func_cdecl
 
 // @f4 0x1404c4320
-namespace ns_lambda_d3f0b109_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSTextureSet_lambda_d3f0b109_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_d3f0b109_operator_call(void*, void* entry)
+bool BGSTextureSet_lambda_d3f0b109_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_d3f0b109_operator_call
+}   // namespace ns_BGSTextureSet_lambda_d3f0b109_operator_call
 
 // @f4 0x1404c4340
-namespace ns_lambda_d3f0b109_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSTextureSet_lambda_d3f0b109_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_d3f0b109_helper_func_cdecl(void* const& item)
+bool BGSTextureSet_lambda_d3f0b109_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_d3f0b109_helper_func_cdecl
+}   // namespace ns_BGSTextureSet_lambda_d3f0b109_helper_func_cdecl
 
 // @f4 0x1404c4370
 namespace ns_ConcreteFormFactory_BGSTextureSet_9_ctor {
@@ -1190,7 +1190,7 @@ struct BSShaderTextureSet
 };
 
 extern "C" void NiObject_ctor(void* self);
-extern "C" void BSFixedString_ctor_void(void* apHandle);
+extern "C" void BSFixedString_ctor(void* apHandle);
 extern "C" unsigned char BSShaderTextureSet_vftable[];  // ??_7BSShaderTextureSet@@6B@
 
 // Constructs the texture set: initialises the base, installs the vtable and
@@ -1202,7 +1202,7 @@ BSShaderTextureSet* BSShaderTextureSet_Construct(BSShaderTextureSet* self)
 
     void** pTexture = (void**)self->m_auTextures;
     for (int i = 9; i >= 0; --i)
-        BSFixedString_ctor_void(pTexture++);
+        BSFixedString_ctor(pTexture++);
 
     return self;
 }
@@ -1668,55 +1668,55 @@ void Object::BGSTextureSet_SetHasModelSpaceNormalMap(bool a_set)
 }   // namespace ns_BGSTextureSet_SetHasModelSpaceNormalMap
 
 // @f4 0x1429d0b70
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTextureSet {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTextureSet {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTextureSet();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTextureSet();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSTextureSet()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTextureSet()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTextureSet);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTextureSet);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTextureSet
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTextureSet
 
 // @f4 0x1429d0b80
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTextureSet_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTextureSet {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTextureSet_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTextureSet();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSTextureSet_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTextureSet()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTextureSet_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTextureSet);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTextureSet_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTextureSet
 
 // @f4 0x1429d0b90
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTextureSet_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTextureSet {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTextureSet_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTextureSet();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSTextureSet_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTextureSet()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTextureSet_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTextureSet);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTextureSet_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTextureSet
 
 // @f4 0x1429d0ba0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTextureSet {
 extern unsigned char EmptyIdentifierSC_BGSTextureSet[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSTextureSet()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSTextureSet, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSTextureSet, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTextureSet
 
@@ -1737,28 +1737,28 @@ void init_sTextureSetFactory()
 }   // namespace ns_init_sTextureSetFactory
 
 // @f4 0x142b6c090
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTextureSet {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTextureSet {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTextureSet()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTextureSet()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTextureSet
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTextureSet
 
 // @f4 0x142b6c0a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTextureSet_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTextureSet {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTextureSet_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTextureSet()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTextureSet_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTextureSet
 
 // @f4 0x142b6c0b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTextureSet_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTextureSet {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTextureSet_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTextureSet()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTextureSet_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTextureSet

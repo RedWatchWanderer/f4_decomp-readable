@@ -1,25 +1,27 @@
 // Functions of game/interface/menus/PipboyQuestMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 
 // @f4 0x140b994a0
-namespace ns_lambda_3917b636_operator_call_PipboyQuestMenu {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboyQuestMenu_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_PipboyQuestMenu(unsigned int* apValue, void** appObject)
+bool PipboyQuestMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_PipboyQuestMenu
+}   // namespace ns_PipboyQuestMenu_lambda_3917b636_operator_call
 
 // @f4 0x140b994f0
-namespace ns_lambda_4b841932_operator_call_PipboyQuestMenu {
+namespace ns_PipboyQuestMenu_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -27,23 +29,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_PipboyQuestMenu(void* context, ManagedObject* const& object)
+bool PipboyQuestMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_PipboyQuestMenu
+}   // namespace ns_PipboyQuestMenu_lambda_4b841932_operator_call
 
 // @f4 0x140b99540
 namespace ns_PipboyQuestMenu_ctor {
@@ -118,9 +120,9 @@ struct StackObj40
     void* m10;
 };
 
-extern char string_716;
-extern void* BSTSingletonSDMBase_pinstanceS_40;
-void* lambda_28924bb7_operator_call(void*, void*);
+extern char str_QuestsList;
+extern void* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
+void* PipboyQuestMenu_lambda_28924bb7_operator_call(void*, void*);
 unsigned int PipboyArray_GetSize(void*);
 void* Scaleform_GFx_Value_ObjectInterface_GetMember(void*, void*, const char*, void*, unsigned char);
 void* Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void*, void*, void*) throw();
@@ -134,13 +136,13 @@ void PipboyQuestMenu_UpdateData(PipboyQuestMenu* apThis)
     Object2* value = apThis->m8;
     tmp.m0 = 0;
     tmp.m8 = 0;
-    Scaleform_GFx_Value_ObjectInterface_GetMember(value->m0, value->m10, &string_716, &tmp, (unsigned char)((value->m8 & 0x8f) == 0xau));
+    Scaleform_GFx_Value_ObjectInterface_GetMember(value->m0, value->m10, &str_QuestsList, &tmp, (unsigned char)((value->m8 & 0x8f) == 0xau));
     uint32_t value11 = 0;
     if ((0x8f & tmp.m8) == 9)
     {
         tmp2 = tmp.m0->m8;
         Scaleform_GFx_Value_ObjectInterface_RemoveElements(tmp.m0, tmp.m10, 0, -1);
-        Object4* value5 = (Object4*)BSTSingletonSDMBase_pinstanceS_40;
+        Object4* value5 = (Object4*)BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
         Object5* obj = value5->m5a0;
         tmp3.m0 = &tmp2;
         tmp3.m8 = &tmp;
@@ -152,7 +154,7 @@ void PipboyQuestMenu_UpdateData(PipboyQuestMenu* apThis)
             do
             {
                 auto t1 = (void**)value5->m5a0->m18;
-                lambda_28924bb7_operator_call(&tmp3, (t1)[(unsigned int)cur]);
+                PipboyQuestMenu_lambda_28924bb7_operator_call(&tmp3, (t1)[(unsigned int)cur]);
                 result5 = PipboyArray_GetSize(value5->m5a0);
                 cur = 1 + cur;
             } while (((unsigned int)(cur)) < (unsigned int)result5);
@@ -229,7 +231,7 @@ struct Locals
     void* args[7]; // +0x48
 };
 
-extern Object4* BSTSingletonSDMBase_pinstanceS_40;
+extern Object4* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void PipboyQuestData_ForEachQuest_lambda_5156f750(void*, void*);
@@ -272,7 +274,7 @@ void PipboyQuestMenu_PopulateObjectivesData(void* apThis, Object2* arObjectiveAr
         loc.args[1] = &loc.instance;
         loc.args[2] = &loc.args[3];
         loc.formID = value5;
-        PipboyQuestData_ForEachQuest_lambda_5156f750(&BSTSingletonSDMBase_pinstanceS_40->m4f0, loc.args);
+        PipboyQuestData_ForEachQuest_lambda_5156f750(&BSTSingletonSDMBase_pinstanceS_PipboyDataManager->m4f0, loc.args);
         Scaleform_GFx_Value_ObjectInterface_Invoke(arQuestMenu->m0, arQuestMenu->m10, 0, "onObjectivesReady", 0, 0, (unsigned char)((arQuestMenu->m8 & 0x8f) == 0xau));
         void* textValue = loc.oredText;
         if (loc.oredText != 0)
@@ -349,7 +351,7 @@ void PipboyQuestMenu::ToggleQuestActiveStatus(Scaleform::GFx::Value& arSelectedQ
 }   // namespace ns_PipboyQuestMenu_ToggleQuestActiveStatus
 
 // @f4 0x140b99990
-namespace ns_lambda_cbe13d4c_operator_call {
+namespace ns_PipboyQuestMenu_lambda_cbe13d4c_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -360,16 +362,16 @@ struct Owner6 {
     virtual void Notify() = 0;
 };
 
-// lambda_cbe13d4c_operator_call: notify the optional object, then report success.
-int lambda_cbe13d4c_operator_call(void* self, Owner6* obj)
+// PipboyQuestMenu_lambda_cbe13d4c_operator_call: notify the optional object, then report success.
+int PipboyQuestMenu_lambda_cbe13d4c_operator_call(void* self, Owner6* obj)
 {
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_lambda_cbe13d4c_operator_call
+}   // namespace ns_PipboyQuestMenu_lambda_cbe13d4c_operator_call
 
 // @f4 0x140b999c0
-namespace ns_lambda_cbe13d4c_helper_func_cdecl {
+namespace ns_PipboyQuestMenu_lambda_cbe13d4c_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -382,72 +384,72 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_cbe13d4c_helper_func_cdecl(Closable221* self)
+int PipboyQuestMenu_lambda_cbe13d4c_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_cbe13d4c_helper_func_cdecl
+}   // namespace ns_PipboyQuestMenu_lambda_cbe13d4c_helper_func_cdecl
 
 // @f4 0x140b9a8a0
-namespace ns_lambda_1e738269_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboyQuestMenu_lambda_1e738269_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_1e738269_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyQuestMenu_lambda_1e738269_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_1e738269_operator_call
+}   // namespace ns_PipboyQuestMenu_lambda_1e738269_operator_call
 
 // @f4 0x140b9a920
-namespace ns_lambda_ba192902_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboyQuestMenu_lambda_ba192902_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_ba192902_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyQuestMenu_lambda_ba192902_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_ba192902_operator_call
+}   // namespace ns_PipboyQuestMenu_lambda_ba192902_operator_call
 
 // @f4 0x140b9a9b0
-namespace ns_lambda_af191df9_operator_call {
+namespace ns_PipboyQuestMenu_lambda_af191df9_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_af191df9_operator_call(void*, void** handle)
+bool PipboyQuestMenu_lambda_af191df9_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_af191df9_operator_call
+}   // namespace ns_PipboyQuestMenu_lambda_af191df9_operator_call
 
 // @f4 0x140b9a9d0
-namespace ns_lambda_af191df9_helper_func_cdecl {
+namespace ns_PipboyQuestMenu_lambda_af191df9_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_af191df9_helper_func_cdecl(EventSink* sink)
+bool PipboyQuestMenu_lambda_af191df9_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_af191df9_helper_func_cdecl
+}   // namespace ns_PipboyQuestMenu_lambda_af191df9_helper_func_cdecl
 
 // @f4 0x140b9aa20
-namespace ns_lambda_4d2251e1_operator_call {
+namespace ns_PipboyQuestMenu_lambda_4d2251e1_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -455,26 +457,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4d2251e1_operator_call(void* context, ManagedObject* const& object)
+bool PipboyQuestMenu_lambda_4d2251e1_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4d2251e1_operator_call
+}   // namespace ns_PipboyQuestMenu_lambda_4d2251e1_operator_call
 
 // @f4 0x140b9aa70
-namespace ns_lambda_4d2251e1_helper_func_cdecl {
+namespace ns_PipboyQuestMenu_lambda_4d2251e1_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -482,23 +484,322 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4d2251e1_helper_func_cdecl(ManagedObject* const& object)
+bool PipboyQuestMenu_lambda_4d2251e1_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4d2251e1_helper_func_cdecl
+}   // namespace ns_PipboyQuestMenu_lambda_4d2251e1_helper_func_cdecl
+
+// @f4 0x140b9aaf0
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_PipboyQuestMenu_lambda_5156f750_operator_call {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x140b9aaf0 (function name and parameter)
+// src: PDB 1.10.155 (class, struct, enum, member and layout of the stand-in types; untouched ranges are gaps named by their offset)
+
+// src: PDB 1.10.155 (BSFixedString equality comparison; the PDB does not list this operator)
+inline bool operator==(const BSFixedString& arLHS, const BSFixedString& arRHS)
+{
+    return arLHS.pData == arRHS.pData;
+}
+
+// src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        Stop = 0,
+        Continue = 1,
+        SkipChildren = 2
+    };
+}
+
+// src: PDB 1.10.155 (struct template BSTScatterTableDefaultKVStorage: members, QKey, QValue)
+template <class TLookupKey, class TMappedValue>
+struct BSTScatterTableDefaultKVStorage
+{
+    const TLookupKey& QKey() const { return Key; }
+    const TMappedValue& QValue() const { return Value; }
+
+private:
+    TLookupKey Key;
+    TMappedValue Value;
+};
+
+// src: PDB 1.10.155 (struct template BSTScatterTableEntry: base, pNext, QKey, QValue)
+template <class TLookup, class TStored, template <class, class> class TStorage>
+struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
+{
+    const TLookup& QKey() const { return TStorage<TLookup, TStored>::QKey(); }
+    const TStored& QValue() const { return TStorage<TLookup, TStored>::QValue(); }
+
+    BSTScatterTableEntry* pNext;
+};
+
+// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
+template <class TEntry>
+struct BSTScatterTableHeapAllocator
+{
+};
+
+namespace BSCRC32
+{
+    // src: PC_PDB_2019 0x141b10830
+    void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
+}
+
+// src: PDB 1.10.155 (struct template BSIntToType)
+template <int TypeValue>
+struct BSIntToType
+{
+};
+
+namespace BSCRC32
+{
+    // src: PDB 1.10.155 (function templates CRC)
+    template <class T>
+    unsigned int CRC(const T& aData, unsigned int aInitialValue, BSIntToType<8>)
+    {
+        unsigned int uiCRC;
+        GenerateCRC(uiCRC, *reinterpret_cast<const unsigned __int64*>(&aData), aInitialValue);
+        return uiCRC;
+    }
+
+    template <class T>
+    unsigned int CRC(const T& aData, unsigned int aInitialValue)
+    {
+        return CRC(aData, aInitialValue, BSIntToType<sizeof(T)>());
+    }
+}
+
+// src: PDB 1.10.155 (struct template BSTScatterTableDefaultHashPolicy: Hash)
+template <class TLookup>
+struct BSTScatterTableDefaultHashPolicy
+{
+    unsigned int Hash(const TLookup& aKey) const { return BSCRC32::CRC(aKey, 0); }
+};
+
+// src: PDB 1.10.155 (struct template BSTScatterTableTraits; typedef names are ours)
+template <class TLookup, class TStored, template <class, class> class TStorage, class THashPolicy, class TAllocator, unsigned int CHUNK>
+struct BSTScatterTableTraits
+{
+    typedef TLookup KeyType;
+    typedef TStored ValueType;
+    typedef BSTScatterTableEntry<TLookup, TStored, TStorage> EntryType;
+    typedef THashPolicy HashPolicyType;
+    typedef TAllocator AllocatorType;
+};
+
+// src: PDB 1.10.155 (class template BSTScatterTableKernel: bases, members, GetAt)
+template <class TTraits>
+class BSTScatterTableKernel : public TTraits, public TTraits::HashPolicyType
+{
+public:
+    typedef typename TTraits::KeyType KeyType;
+    typedef typename TTraits::EntryType EntryType;
+
+    unsigned int HashToIndex(unsigned int aHash) const { return aHash & (uiSize - 1); }
+
+    const EntryType* HashToEntry(const EntryType* apTable, unsigned int aHash) const { return &apTable[HashToIndex(aHash)]; }
+
+    const EntryType* GetAt(const EntryType* const& apTable, unsigned int aHashValue, const KeyType& aKey) const
+    {
+        const EntryType* pFound = 0;
+        if (apTable)
+        {
+            const EntryType* pEntry = HashToEntry(apTable, aHashValue);
+            if (pEntry && pEntry->pNext)
+            {
+                do
+                {
+                    if (pEntry->QKey() == aKey)
+                    {
+                        pFound = pEntry;
+                        break;
+                    }
+                    pEntry = pEntry->pNext;
+                } while (pEntry && pEntry != pTerminator);
+            }
+        }
+        return pFound;
+    }
+
+protected:
+    unsigned int uiSize;
+    unsigned int uiFree;
+    unsigned int uiLastFree;
+    EntryType* pTerminator;
+};
+
+// src: PDB 1.10.155 (class template BSTScatterTableBase: bases, table, GetAtImpl)
+template <class TTraits>
+class BSTScatterTableBase : protected BSTScatterTableKernel<TTraits>, public TTraits::AllocatorType
+{
+public:
+    typedef typename TTraits::KeyType KeyType;
+    typedef typename TTraits::ValueType ValueType;
+
+protected:
+    bool GetAtImpl(const KeyType& aKey, ValueType& aValue) const
+    {
+        const unsigned int uiHash = this->Hash(aKey);
+        const typename TTraits::EntryType* pEntry = this->GetAt(pTable, uiHash, aKey);
+        const bool bFound = pEntry != 0;
+        if (bFound)
+            aValue = pEntry->QValue();
+        return bFound;
+    }
+
+private:
+    typename TTraits::EntryType* pTable;
+};
+
+// src: PDB 1.10.155 (class template BSTScatterTable: base)
+template <class TLookup, class TStored, template <class, class> class TStorage, template <class> class THashPolicy, template <class> class TAllocator, unsigned int CHUNK>
+class BSTScatterTable : public BSTScatterTableBase<BSTScatterTableTraits<TLookup, TStored, TStorage, THashPolicy<TLookup>, TAllocator<BSTScatterTableEntry<TLookup, TStored, TStorage> >, CHUNK> >
+{
+};
+
+// src: PDB 1.10.155 (struct template BSTDefaultScatterTable: base)
+template <class TLookup, class TStored>
+struct BSTDefaultScatterTable : public BSTScatterTable<TLookup, TStored, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>
+{
+};
+
+// src: PDB 1.10.155 (struct template BSTHashMapTraits; typedef names are ours)
+template <class TLookup, class TStored, class TTable>
+struct BSTHashMapTraits
+{
+    typedef TLookup KeyType;
+    typedef TStored ValueType;
+    typedef TTable TableType;
+};
+
+// src: PDB 1.10.155 (class template BSTHashMapBase: bases, GetAt)
+template <class TTraits>
+class BSTHashMapBase : public TTraits, private TTraits::TableType
+{
+public:
+    bool GetAt(const typename TTraits::KeyType& aKey, typename TTraits::ValueType& aValue) const { return this->GetAtImpl(aKey, aValue); }
+};
+
+// src: PDB 1.10.155 (class template BSTHashMap: base)
+template <class TLookup, class TStored, template <class, class> class TTable>
+class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTable<TLookup, TStored> > >
+{
+};
+
+// src: PDB 1.10.155 (class template BSTArray over kit base and allocator)
+template <class T, class TAllocator>
+class BSTArray : protected TAllocator, public BSTArrayBase
+{
+public:
+    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
+};
+
+// src: PDB 1.10.155 (class PipboyValue: layout and virtual destructor; size 0x18)
+class PipboyValue
+{
+public:
+    virtual ~PipboyValue();
+
+    unsigned int uiId;
+    bool IsDirtyToGame;
+    bool IsDirtyToCompanion;
+    PipboyValue* pParentValue;
+};
+
+// src: PDB 1.10.155 (class template PipboyPrimitiveValue: base, Value; size 0x20)
+template <class T>
+class PipboyPrimitiveValue : public PipboyValue
+{
+public:
+    operator T() const { return Value; }
+
+    T Value;
+};
+
+// src: PC_PDB_2019 0x140c04260 (GetSize); src: PDB 1.10.155 (base, Elements; size 0x80)
+class PipboyArray : public PipboyValue
+{
+public:
+    unsigned int GetSize() const;
+
+    BSTArray<PipboyValue*, BSTArrayHeapAllocator> Elements;  // 18
+};
+
+// src: PC_PDB_2019 0x140b8acf0, 0x140b99210; src: PDB 1.10.155 (base, MemberMap, GetPrimitiveMember, GetMember; size 0x98)
+class PipboyObject : public PipboyValue
+{
+public:
+    template <class T>
+    PipboyPrimitiveValue<T>* GetPrimitiveMember(const BSFixedString& arName)
+    {
+        PipboyValue* pValue = 0;
+        MemberMap.GetAt(arName, pValue);
+        return static_cast<PipboyPrimitiveValue<T>*>(pValue);
+    }
+
+    template <class T>
+    T* GetMember(const BSFixedString& arName);
+
+    BSTHashMap<BSFixedString, PipboyValue*, BSTDefaultScatterTable> MemberMap;  // 18
+};
+
+// Static keys in PipboyQuestData with no shared-map names (src: PDB 1.10.155)
+extern BSFixedString PipboyQuestData_FormIDKeySC;  // PipboyQuestData::FormIDKeySC
+extern BSFixedString PipboyQuestData_InstanceKeySC;  // PipboyQuestData::InstanceKeySC
+extern BSFixedString PipboyQuestData_ObjectiveArrayKeySC;  // PipboyQuestData::ObjectiveArrayKeySC
+
+// The inner lambda of PipboyQuestMenu::PopulateObjectivesData, written out as its closure because the checker binds only placeholders.
+// src: PDB 1.10.155 (<lambda_bc6a57aae46b84ddc292930f65cd7e3e>::operator())
+struct PopulateObjectivesVisit
+{
+    BSContainer::ForEachResult PipboyQuestMenu_lambda_bc6a57aa_operator_call(PipboyObject& arObjective) const;
+};
+
+// The lambda of PipboyQuestData::ForEachObjective, written out as the closure the compiler generates (its captures and its call operator),
+// because the checker binds only placeholders.
+// src: PDB 1.10.155 (captures of <lambda_5156f7501fa7306a7ebfc1f26e59d5f3>)
+struct ForEachObjectiveVisit
+{
+    unsigned int& auiQuestId;
+    unsigned int& auiInstanceId;
+    const PopulateObjectivesVisit& arFunc;
+
+    // src: PC_PDB_2019 0x140b9aaf0 (<lambda_5156f7501fa7306a7ebfc1f26e59d5f3>::operator())
+    BSContainer::ForEachResult PipboyQuestMenu_lambda_5156f750_operator_call(PipboyObject& arQuest) const;
+};
+
+BSContainer::ForEachResult ForEachObjectiveVisit::PipboyQuestMenu_lambda_5156f750_operator_call(PipboyObject& arQuest) const
+{
+    if (auiQuestId == *arQuest.GetPrimitiveMember<unsigned int>(PipboyQuestData_FormIDKeySC) &&
+        auiInstanceId == *arQuest.GetPrimitiveMember<unsigned int>(PipboyQuestData_InstanceKeySC))
+    {
+        PipboyArray* pObjectives = arQuest.GetMember<PipboyArray>(PipboyQuestData_ObjectiveArrayKeySC);
+        for (int i = static_cast<int>(pObjectives->GetSize()) - 1; i >= 0; --i)
+        {
+            arFunc.PipboyQuestMenu_lambda_bc6a57aa_operator_call(*static_cast<PipboyObject*>(pObjectives->Elements[i]));
+        }
+        return BSContainer::Stop;
+    }
+    return BSContainer::Continue;
+}
+}   // namespace ns_PipboyQuestMenu_lambda_5156f750_operator_call
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
 // @f4 0x140b9ac10
 namespace ns_PipboyQuestData_ForEachObjective_lambda_bc6a57aa {
@@ -530,7 +831,7 @@ struct ObjectWithValue28
 
 uint32_t ReadValue28(const ObjectWithValue28* object) throw();
 
-void lambda_28924bb7_operator_call(void* target, void* item) throw();
+void PipboyQuestMenu_lambda_28924bb7_operator_call(void* target, void* item) throw();
 
 class Menu
 {
@@ -544,13 +845,330 @@ public:
 void Menu::PipboyQuestData_ForEachQuest_lambda_28924bb7(void* target)
 {
     for (uint32_t i = 0; i < ReadValue28(list); ++i)
-        lambda_28924bb7_operator_call(target, list->items[i]);
+        PipboyQuestMenu_lambda_28924bb7_operator_call(target, list->items[i]);
 }
 }   // namespace ns_PipboyQuestData_ForEachQuest_lambda_28924bb7
 
+// @f4 0x140b9acc0
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_PipboyQuestData_ForEachQuest_lambda_5156f750 {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+// src: PDB 1.10.155 (operator== over two BSFixedString, the free function), with the body of the game's own copy; the parameter names are ours
+inline bool operator==(const BSFixedString& arLHS, const BSFixedString& arRHS)
+{
+    return arLHS.pData == arRHS.pData;
+}
+
+// src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        Stop = 0,
+        Continue = 1,
+        SkipChildren = 2
+    };
+}
+
+// src: PDB 1.10.155 (struct template BSTScatterTableDefaultKVStorage: members, QKey, QValue)
+template <class TLookupKey, class TMappedValue>
+struct BSTScatterTableDefaultKVStorage
+{
+    const TLookupKey& QKey() const { return Key; }
+    const TMappedValue& QValue() const { return Value; }
+
+private:
+    TLookupKey Key;
+    TMappedValue Value;
+};
+
+// src: PDB 1.10.155 (struct template BSTScatterTableEntry: base, pNext, QKey, QValue)
+template <class TLookup, class TStored, template <class, class> class TStorage>
+struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
+{
+    const TLookup& QKey() const { return TStorage<TLookup, TStored>::QKey(); }
+    const TStored& QValue() const { return TStorage<TLookup, TStored>::QValue(); }
+
+    BSTScatterTableEntry* pNext;
+};
+
+// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
+template <class TEntry>
+struct BSTScatterTableHeapAllocator
+{
+};
+
+namespace BSCRC32
+{
+    // src: PC_PDB_2019 0x141b10830
+    void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
+}
+
+// src: PDB 1.10.155 (struct template BSIntToType)
+template <int TypeValue>
+struct BSIntToType
+{
+};
+
+namespace BSCRC32
+{
+    // src: PDB 1.10.155 (function templates CRC)
+    template <class T>
+    unsigned int CRC(const T& aData, unsigned int aInitialValue, BSIntToType<8>)
+    {
+        unsigned int uiCRC;
+        GenerateCRC(uiCRC, *reinterpret_cast<const unsigned __int64*>(&aData), aInitialValue);
+        return uiCRC;
+    }
+
+    template <class T>
+    unsigned int CRC(const T& aData, unsigned int aInitialValue)
+    {
+        return CRC(aData, aInitialValue, BSIntToType<sizeof(T)>());
+    }
+}
+
+// src: PDB 1.10.155 (struct template BSTScatterTableDefaultHashPolicy: Hash)
+template <class TLookup>
+struct BSTScatterTableDefaultHashPolicy
+{
+    unsigned int Hash(const TLookup& aKey) const { return BSCRC32::CRC(aKey, 0); }
+};
+
+// src: PDB 1.10.155 (struct template BSTScatterTableTraits; typedef names are ours)
+template <class TLookup, class TStored, template <class, class> class TStorage, class THashPolicy, class TAllocator, unsigned int CHUNK>
+struct BSTScatterTableTraits
+{
+    typedef TLookup KeyType;
+    typedef TStored ValueType;
+    typedef BSTScatterTableEntry<TLookup, TStored, TStorage> EntryType;
+    typedef THashPolicy HashPolicyType;
+    typedef TAllocator AllocatorType;
+};
+
+// src: PDB 1.10.155 (class template BSTScatterTableKernel: bases, members, GetAt)
+template <class TTraits>
+class BSTScatterTableKernel : public TTraits, public TTraits::HashPolicyType
+{
+public:
+    typedef typename TTraits::KeyType KeyType;
+    typedef typename TTraits::EntryType EntryType;
+
+    unsigned int HashToIndex(unsigned int aHash) const { return aHash & (uiSize - 1); }
+
+    const EntryType* HashToEntry(const EntryType* apTable, unsigned int aHash) const { return &apTable[HashToIndex(aHash)]; }
+
+    const EntryType* GetAt(const EntryType* apTable, unsigned int aHashValue, const KeyType& aKey) const
+    {
+        const EntryType* pFound = 0;
+        if (apTable)
+        {
+            const EntryType* pEntry = HashToEntry(apTable, aHashValue);
+            if (pEntry && pEntry->pNext)
+            {
+                do
+                {
+                    if (pEntry->QKey() == aKey)
+                    {
+                        pFound = pEntry;
+                        break;
+                    }
+                    pEntry = pEntry->pNext;
+                } while (pEntry && pEntry != pTerminator);
+            }
+        }
+        return pFound;
+    }
+
+protected:
+    unsigned int uiSize;
+    unsigned int uiFree;
+    unsigned int uiLastFree;
+    EntryType* pTerminator;
+};
+
+// src: PDB 1.10.155 (class template BSTScatterTableBase: bases, table, GetAtImpl)
+template <class TTraits>
+class BSTScatterTableBase : protected BSTScatterTableKernel<TTraits>, public TTraits::AllocatorType
+{
+public:
+    typedef typename TTraits::KeyType KeyType;
+    typedef typename TTraits::ValueType ValueType;
+
+protected:
+    bool GetAtImpl(const KeyType& aKey, ValueType& aValue) const
+    {
+        const unsigned int uiHash = this->Hash(aKey);
+        const typename TTraits::EntryType* pEntry = this->GetAt(pTable, uiHash, aKey);
+        const bool bFound = pEntry != 0;
+        if (bFound)
+            aValue = pEntry->QValue();
+        return bFound;
+    }
+
+private:
+    typename TTraits::EntryType* pTable;
+};
+
+// src: PDB 1.10.155 (class template BSTScatterTable: base)
+template <class TLookup, class TStored, template <class, class> class TStorage, template <class> class THashPolicy, template <class> class TAllocator, unsigned int CHUNK>
+class BSTScatterTable : public BSTScatterTableBase<BSTScatterTableTraits<TLookup, TStored, TStorage, THashPolicy<TLookup>, TAllocator<BSTScatterTableEntry<TLookup, TStored, TStorage> >, CHUNK> >
+{
+};
+
+// src: PDB 1.10.155 (struct template BSTDefaultScatterTable: base)
+template <class TLookup, class TStored>
+struct BSTDefaultScatterTable : public BSTScatterTable<TLookup, TStored, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>
+{
+};
+
+// src: PDB 1.10.155 (struct template BSTHashMapTraits; typedef names are ours)
+template <class TLookup, class TStored, class TTable>
+struct BSTHashMapTraits
+{
+    typedef TLookup KeyType;
+    typedef TStored ValueType;
+    typedef TTable TableType;
+};
+
+// src: PDB 1.10.155 (class template BSTHashMapBase: bases, GetAt)
+template <class TTraits>
+class BSTHashMapBase : public TTraits, private TTraits::TableType
+{
+public:
+    bool GetAt(const typename TTraits::KeyType& aKey, typename TTraits::ValueType& aValue) const { return this->GetAtImpl(aKey, aValue); }
+};
+
+// src: PDB 1.10.155 (class template BSTHashMap: base)
+template <class TLookup, class TStored, template <class, class> class TTable>
+class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTable<TLookup, TStored> > >
+{
+};
+
+// src: PDB 1.10.155 (class template BSTArray over kit base and allocator)
+template <class T, class TAllocator>
+class BSTArray : protected TAllocator, public BSTArrayBase
+{
+public:
+    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
+};
+
+// src: PDB 1.10.155 (class PipboyValue: layout and virtual destructor; size 0x18)
+class PipboyValue
+{
+public:
+    virtual ~PipboyValue();
+
+    unsigned int uiId;
+    bool IsDirtyToGame;
+    bool IsDirtyToCompanion;
+    PipboyValue* pParentValue;
+};
+
+// src: PDB 1.10.155 (class template PipboyPrimitiveValue: base, Value; size 0x20)
+template <class T>
+class PipboyPrimitiveValue : public PipboyValue
+{
+public:
+    operator T() const { return Value; }
+
+    T Value;
+};
+
+// src: PC_PDB_2019 0x140c04260 (GetSize); src: PDB 1.10.155 (base, Elements; size 0x80)
+class PipboyArray : public PipboyValue
+{
+public:
+    unsigned int GetSize() const;
+
+    BSTArray<PipboyValue*, BSTArrayHeapAllocator> Elements;  // 18
+};
+
+// src: PDB 1.10.155 (base, MemberMap, GetPrimitiveMember, GetMember; size 0x98)
+class PipboyObject : public PipboyValue
+{
+public:
+    template <class T>
+    PipboyPrimitiveValue<T>* GetPrimitiveMember(const BSFixedString& arName)
+    {
+        PipboyValue* pValue = 0;
+        MemberMap.GetAt(arName, pValue);
+        return static_cast<PipboyPrimitiveValue<T>*>(pValue);
+    }
+
+    template <class T>
+    T* GetMember(const BSFixedString& arName)
+    {
+        PipboyValue* pValue = 0;
+        MemberMap.GetAt(arName, pValue);
+        return static_cast<T*>(pValue);
+    }
+
+    BSTHashMap<BSFixedString, PipboyValue*, BSTDefaultScatterTable> MemberMap;  // 18
+};
+
+// Static keys in PipboyQuestData with no shared-map names, const as the PDB declares them (src: PDB 1.10.155)
+extern const BSFixedString PipboyQuestData_FormIDKeySC;  // PipboyQuestData::FormIDKeySC
+extern const BSFixedString PipboyQuestData_InstanceKeySC;  // PipboyQuestData::InstanceKeySC
+extern const BSFixedString PipboyQuestData_ObjectiveArrayKeySC;  // PipboyQuestData::ObjectiveArrayKeySC
+
+// The inner lambda of PipboyQuestMenu::PopulateObjectivesData, written out as its closure because the checker binds only placeholders.
+// src: PDB 1.10.155 (<lambda_bc6a57aae46b84ddc292930f65cd7e3e>::operator())
+struct PopulateObjectivesVisit
+{
+    BSContainer::ForEachResult PipboyQuestMenu_lambda_bc6a57aa_operator_call(PipboyObject& arObjective) const;
+};
+
+// The lambda of PipboyQuestData::ForEachObjective, written out as the closure the compiler generates (its captures and its call operator).
+// src: PDB 1.10.155 (captures and call operator of <lambda_5156f7501fa7306a7ebfc1f26e59d5f3>)
+struct ForEachObjectiveVisit
+{
+    unsigned int& auiQuestId;
+    unsigned int& auiInstanceId;
+    const PopulateObjectivesVisit& arFunc;
+
+    BSContainer::ForEachResult operator()(PipboyObject& arQuest) const
+    {
+        if (auiQuestId == *arQuest.GetPrimitiveMember<unsigned int>(PipboyQuestData_FormIDKeySC) &&
+            auiInstanceId == *arQuest.GetPrimitiveMember<unsigned int>(PipboyQuestData_InstanceKeySC))
+        {
+            PipboyArray* pObjectives = arQuest.GetMember<PipboyArray>(PipboyQuestData_ObjectiveArrayKeySC);
+            for (int i = static_cast<int>(pObjectives->GetSize()) - 1; i >= 0; --i)
+            {
+                arFunc.PipboyQuestMenu_lambda_bc6a57aa_operator_call(*static_cast<PipboyObject*>(pObjectives->Elements[i]));
+            }
+            return BSContainer::Stop;
+        }
+        return BSContainer::Continue;
+    }
+};
+
+// src: PDB 1.10.155 (class PipboyQuestData: rQuestArray, ForEachQuest)
+class PipboyQuestData
+{
+public:
+    // src: PDB 1.10.155 (PipboyQuestData::ForEachQuest<<lambda_5156f7501fa7306a7ebfc1f26e59d5f3> >)
+    void ForEachQuest(const ForEachObjectiveVisit& arFunc) const;
+
+private:
+    unsigned char gap0000[0xb0];
+    PipboyArray& rQuestArray;
+};
+
+void PipboyQuestData::ForEachQuest(const ForEachObjectiveVisit& arFunc) const
+{
+    for (unsigned int i = 0; i < rQuestArray.GetSize(); ++i)
+    {
+        arFunc(*static_cast<PipboyObject*>(rQuestArray.Elements[i]));
+    }
+}
+}   // namespace ns_PipboyQuestData_ForEachQuest_lambda_5156f750
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+
 // @f4 0x140b9aea0
 namespace ns_PipboyObject_GetPrimitiveMember_int_PipboyQuestMenu {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
 
@@ -565,7 +1183,7 @@ struct ScatterTable {
     __forceinline ScatterEntry* find(const uint64_t& key)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, key, 0);
         ScatterEntry* result = 0;
         if (entries) {
             ScatterEntry* e = &entries[hash & (capacity - 1)];
@@ -598,7 +1216,7 @@ void* ScatterTableFindValue(Owner* self, const uint64_t& key)
 
 // @f4 0x140b9af30
 namespace ns_PipboyObject_GetPrimitiveMember_BSFixedString {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
 
@@ -613,7 +1231,7 @@ struct ScatterTable {
     __forceinline ScatterEntry* find(const uint64_t& key)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, key, 0);
         ScatterEntry* result = 0;
         if (entries) {
             ScatterEntry* e = &entries[hash & (capacity - 1)];
@@ -646,12 +1264,12 @@ void* ScatterTableFindValue(Owner* self, const uint64_t& key)
 
 // @f4 0x140b9afc0
 namespace ns_PipboyPrimitiveValue_BSFixedString_operator_cast_BSFixedString {
-void BSFixedString_ctor_BSFixedString(char*, char*);
+void BSFixedString_ctor_2(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* PipboyPrimitiveValue_BSFixedString_operator_cast_BSFixedString(char* arg0, char* arg1)
 {
-    BSFixedString_ctor_BSFixedString(arg1, (arg0 + 0x18));
+    BSFixedString_ctor_2(arg1, (arg0 + 0x18));
     return arg1;
 }
 }   // namespace ns_PipboyPrimitiveValue_BSFixedString_operator_cast_BSFixedString
@@ -750,37 +1368,37 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyQuestMenu
 
 // @f4 0x142a88a20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyQuestMenu {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyQuestMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyQuestMenu();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyQuestMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyQuestMenu()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyQuestMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyQuestMenu);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyQuestMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyQuestMenu
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyQuestMenu
 
 // @f4 0x142a88a30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyQuestMenu_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyQuestMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyQuestMenu_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyQuestMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyQuestMenu_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyQuestMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyQuestMenu_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyQuestMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyQuestMenu_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyQuestMenu
 
 // @f4 0x142a88a40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyQuestMenu_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyQuestMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyQuestMenu_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyQuestMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyQuestMenu_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyQuestMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyQuestMenu_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyQuestMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyQuestMenu_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyQuestMenu
 
 // @f4 0x142a88a50
 namespace ns_init_DEG_15_PipboyQuestMenu {
@@ -808,11 +1426,11 @@ void init_DEG_1_PipboyQuestMenu()
 // @f4 0x142a88a90
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyQuestMenu {
 extern unsigned char EmptyIdentifierSC_PipboyQuestMenu[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyQuestMenu()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_PipboyQuestMenu, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyQuestMenu, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyQuestMenu
 
@@ -934,28 +1552,28 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyQuestMenu
 
 // @f4 0x142bcf4b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyQuestMenu {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyQuestMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyQuestMenu()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyQuestMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyQuestMenu
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyQuestMenu
 
 // @f4 0x142bcf4c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyQuestMenu_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyQuestMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyQuestMenu_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyQuestMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyQuestMenu_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyQuestMenu
 
 // @f4 0x142bcf4d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyQuestMenu_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyQuestMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyQuestMenu_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyQuestMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyQuestMenu_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyQuestMenu

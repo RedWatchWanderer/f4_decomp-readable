@@ -283,7 +283,7 @@ class ProcessLists {
                                            GetActorsFilter &arFilter) const;
 };
 
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern float fMagicUnitsPerFoot_uValue_str;
 
 inline float GetWorldUnitsPerFoot() { return fMagicUnitsPerFoot_uValue_str; }
@@ -299,7 +299,7 @@ class ActorTargetCheck : public ProcessLists::GetActorsFilter {
     bool bIgnoreLOS;
 };
 
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 
 // The destructor and ReportResults take the object alone. Both nested types are absent from MagicTarget.
 struct IPostCreationModification;
@@ -328,7 +328,7 @@ struct MagicTarget::AddTargetData {
     AddTargetData(Actor *apCaster, MagicSystem::CastingSource aeCastingSource, MagicItem *apSpell,
                   EffectItem *apEffectItem, TESBoundObject *apSource, ResultsCollector *apResultsCollector = 0)
         : pCaster(apCaster), pSpell(apSpell), pEffectItem(apEffectItem), pSource(apSource), pCallback(0),
-          pResultsCollector(apResultsCollector), ExplosionLocation(NiPoint3_ZERO_2), fMagnitude(1.0f),
+          pResultsCollector(apResultsCollector), ExplosionLocation(NiPoint3_ZERO), fMagnitude(1.0f),
           eCastingSource(aeCastingSource), bAreaTarget(false), bDualCast(false) {}
 
     Actor *pCaster;
@@ -555,7 +555,7 @@ void MagicCaster::FindTargets(const NiPoint3 &arLocation, Projectile *apProjecti
             if (!bAreaInWorldUnits)
                 fRadius = GetWorldUnitsPerFoot() * fArea;
             ActorTargetCheck filter(arLocation, GetCasterAsActor(), bIgnoreLOS);
-            BSTSingletonSDMBase_pinstanceS_15->GetActorsWithinRangeOfPointFilter(arLocation, fRadius, TargetList, filter);
+            BSTSingletonSDMBase_pinstanceS_ProcessLists->GetActorsWithinRangeOfPointFilter(arLocation, fRadius, TargetList, filter);
         }
     }
 

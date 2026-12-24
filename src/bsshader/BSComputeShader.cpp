@@ -12,7 +12,7 @@
 namespace ns_BSComputeShader_ctor {
 extern "C" {
     extern long NiRefObject_ms_uiObjects;
-    extern char BSTScatterTableKernel_deadbeef_439;
+    extern char BSTScatterTableKernel_deadbeef_ComputeShader;
 }
 
 class BSIStream;
@@ -44,7 +44,7 @@ struct BSTScatterTableBase {
     void* pTerminator;
     uint64_t padAlloc;
     void* pEntries;
-    BSTScatterTableBase() throw() : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(&BSTScatterTableKernel_deadbeef_439), pEntries(0) {}
+    BSTScatterTableBase() throw() : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(&BSTScatterTableKernel_deadbeef_ComputeShader), pEntries(0) {}
 };
 
 namespace BSGraphics {
@@ -87,11 +87,11 @@ namespace ns_BSComputeShader_dtor {
 extern "C" void BSShaderManager_UnregisterShaderLoader(void* shader);
 
 // Destroys the member embedded at self+0x28.  src: reasoned name
-extern "C" void BSTScatterTableBase_dtor_BSShader(void* member);
+extern "C" void BSTScatterTableBase_dtor_ComputeShader(void* member);
 
 // The BSComputeShader vtable and its BSReloadShaderI secondary vtable.  src: RTTI (class keys)
-extern "C" uint8_t BSComputeShader_vftable[];
-extern "C" uint8_t BSComputeShader_vftable_2[];
+extern "C" uint8_t BSComputeShader_vftable_NiRefObject[];
+extern "C" uint8_t BSComputeShader_vftable_BSReloadShaderI[];
 
 // The NiRefObject base vtable.  src: RTTI (class key)
 extern "C" uint8_t NiRefObject_vftable[];
@@ -114,13 +114,13 @@ struct BSComputeShaderObject {
 // drops the live-instance count.  src: reasoned name
 void BSComputeShader_Destroy(BSComputeShaderObject* self)
 {
-    *(void**)self = BSComputeShader_vftable;
-    self->reloadVtable = BSComputeShader_vftable_2;
+    *(void**)self = BSComputeShader_vftable_NiRefObject;
+    self->reloadVtable = BSComputeShader_vftable_BSReloadShaderI;
 
     if (self->shader != NULL)
         BSShaderManager_UnregisterShaderLoader(self->shader);
 
-    BSTScatterTableBase_dtor_BSShader(self->member28);
+    BSTScatterTableBase_dtor_ComputeShader(self->member28);
 
     *(void**)self = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
@@ -213,7 +213,7 @@ struct ShaderManager;
 extern ShaderManager BSGraphics_gRenderer;
 extern ShaderRecord *BSGraphics_Renderer_CreateComputeShaderFromStream(ShaderManager *, CacheInput *);
 extern void BSIOStreamTraits_Read(CacheStream *, void *, unsigned);
-extern void BSTScatterTableBase_Rehash_BSShader(ShaderTable *);
+extern void BSTScatterTableBase_Rehash_ComputeShader(ShaderTable *);
 
 inline bool insertRecord(ShaderTable &table, ShaderRecord *record,
                          unsigned hash) {
@@ -278,7 +278,7 @@ unsigned BSComputeShader_LoadTechniquesFromStream(ShaderCache *cache, CacheInput
       ShaderTable &table = cache->shaders;
       unsigned hash = record->id;
       while (!insertRecord(table, record, hash))
-        BSTScatterTableBase_Rehash_BSShader(&table);
+        BSTScatterTableBase_Rehash_ComputeShader(&table);
     }
   }
   return cache->shaders.capacity - cache->shaders.available;
@@ -309,7 +309,7 @@ void BSComputeShader::ReloadShaders(BSIStream* apStream) {
 // @f4 0x1428dd060
 namespace ns_BSComputeShader_FreeComputeShaders {
 extern unsigned char BSGraphics_gRenderer[];
-extern void __fastcall BSGraphics_Renderer_DestroyShader_BSGraphics_ComputeShader(void* renderer, void* shader); // src: PDB 1.10.155 BSGraphics::Renderer::DestroyShader
+extern void __fastcall BSGraphics_Renderer_DestroyShader_ComputeShader(void* renderer, void* shader); // src: PDB 1.10.155 BSGraphics::Renderer::DestroyShader
 
 // One entry of the compute-shader scatter table.
 struct ComputeShaderEntry {
@@ -351,7 +351,7 @@ void BSComputeShader_FreeComputeShaders(BSComputeShader* self)
             --count;
             if (entry->next != nullptr)
             {
-                BSGraphics_Renderer_DestroyShader_BSGraphics_ComputeShader(BSGraphics_gRenderer, entry->shader);
+                BSGraphics_Renderer_DestroyShader_ComputeShader(BSGraphics_gRenderer, entry->shader);
                 entry->next = nullptr;
             }
         }
@@ -385,23 +385,23 @@ struct Object
 extern int MemoryManager_Instance_uiinitFence;
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
-extern unsigned char BSComputeShader_vftable[];
-extern unsigned char BSComputeShader_vftable_2[];
+extern unsigned char BSComputeShader_vftable_NiRefObject[];
+extern unsigned char BSComputeShader_vftable_BSReloadShaderI[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSShaderManager_UnregisterShaderLoader(void*, int);
-void* BSTScatterTableBase_dtor_BSShader(void*);
+void* BSTScatterTableBase_dtor_ComputeShader(void*);
 
 void* BSComputeShader_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
-    apArg1->m0 = BSComputeShader_vftable;
-    apArg1->m10 = BSComputeShader_vftable_2;
+    apArg1->m0 = BSComputeShader_vftable_NiRefObject;
+    apArg1->m10 = BSComputeShader_vftable_BSReloadShaderI;
     if (apArg1->m18 != 0)
     {
         BSShaderManager_UnregisterShaderLoader(apArg1->m18, apArg2);
     }
-    BSTScatterTableBase_dtor_BSShader(&apArg1->m28);
+    BSTScatterTableBase_dtor_ComputeShader(&apArg1->m28);
     apArg1->m0 = NiRefObject_vftable;
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)

@@ -44,7 +44,7 @@ const char* bnet_EventLog_BnetEnvironmentEnumToString(uint8_t a_environment)
 namespace ns_bnet_EventLog_DoLogEvent {
 extern "C" __declspec(dllimport) uint64_t __stdcall _Xtime_get_ticks(void);
 
-void bnet_EventLog_DoLogEvent_2(__int64, __int64, __int64, __int64, __int64, __int64, __int64);
+void bnet_EventLog_DoLogEvent_chrono(__int64, __int64, __int64, __int64, __int64, __int64, __int64);
 
 struct Scratch {
     volatile uint32_t zero; // +0x0
@@ -56,14 +56,14 @@ __int64 bnet_EventLog_DoLogEvent(__int64 a0, __int64 a1, __int64 a2, __int64 a3,
     Scratch scratch;
     scratch.zero = 0;
     uint64_t ticks = _Xtime_get_ticks();
-    bnet_EventLog_DoLogEvent_2(a0, a1, a2, (__int64)ticks, a3, a4, a5);
+    bnet_EventLog_DoLogEvent_chrono(a0, a1, a2, (__int64)ticks, a3, a4, a5);
     return a0;
 }
 }   // namespace ns_bnet_EventLog_DoLogEvent
 
 // @f4 0x142607980
 namespace ns_bnet_EventLog_EventTypeEnumToLoggingString {
-extern const char string_2[];
+extern const char str_empty[];
 
 const char* bnet_EventLog_EventTypeEnumToLoggingString(uint64_t index)
 {
@@ -80,7 +80,7 @@ const char* bnet_EventLog_EventTypeEnumToLoggingString(uint64_t index)
     case 4:
         return "game_heartbeat";
     default:
-        return string_2;
+        return str_empty;
     }
 }
 }   // namespace ns_bnet_EventLog_EventTypeEnumToLoggingString
@@ -315,22 +315,22 @@ struct Object
     void* data;
 };
 
-extern const char string_2;
+extern const char str_empty;
 
-Object bnet_EventLog_DoLogEvent_2(void* owner, void* arg1, void* arg2,
+Object bnet_EventLog_DoLogEvent_chrono(void* owner, void* arg1, void* arg2,
                                const char* name1, const char* name2, void* arg3);
 
 Object bnet_EventLog_LogDelayedGameStartEvent(void* arg1, void* arg2, void* arg3)
 {
-    return bnet_EventLog_DoLogEvent_2(0, arg1, arg2, reinterpret_cast<const char*>(&string_2), reinterpret_cast<const char*>(&string_2), arg3);
+    return bnet_EventLog_DoLogEvent_chrono(0, arg1, arg2, reinterpret_cast<const char*>(&str_empty), reinterpret_cast<const char*>(&str_empty), arg3);
 }
 }   // namespace ns_bnet_EventLog_LogDelayedGameStartEvent
 
 // @f4 0x142607b40
 namespace ns_bnet_EventLog_LogDelayedGameStopEvent {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 
-void bnet_EventLog_DoLogEvent_2(__int64, __int64, __int64, __int64, __int64, __int64, __int64);
+void bnet_EventLog_DoLogEvent_chrono(__int64, __int64, __int64, __int64, __int64, __int64, __int64);
 
 struct ZeroCell
 {
@@ -342,36 +342,36 @@ uint64_t bnet_EventLog_LogDelayedGameStopEvent(uint64_t a1, uint64_t a2, uint64_
 {
     ZeroCell cell;
     (&cell.value)[0] = 0;
-    bnet_EventLog_DoLogEvent_2((__int64)a1, 1, (__int64)a2, (__int64)a3,
-                  (__int64)(uint64_t)&string_2,
-                  (__int64)(uint64_t)&string_2, (__int64)a4);
+    bnet_EventLog_DoLogEvent_chrono((__int64)a1, 1, (__int64)a2, (__int64)a3,
+                  (__int64)(uint64_t)&str_empty,
+                  (__int64)(uint64_t)&str_empty, (__int64)a4);
     return a1;
 }
 }   // namespace ns_bnet_EventLog_LogDelayedGameStopEvent
 
 // @f4 0x142607b80
-namespace ns_bnet_EventLog_LogDelayedUserEvent {
+namespace ns_bnet_EventLog_LogDelayedUserEvent_char {
 __int64 bnet_User_GetId(__int64);
-void bnet_EventLog_DoLogEvent_2(__int64, __int64, __int64, __int64, __int64, __int64, __int64);
+void bnet_EventLog_DoLogEvent_chrono(__int64, __int64, __int64, __int64, __int64, __int64, __int64);
 
 struct Scratch {
     volatile uint32_t zero;
     uint8_t rest[12];
 };
 
-__int64 bnet_EventLog_LogDelayedUserEvent(__int64 a0, __int64 a1, __int64 a2, uint8_t a3, __int64 a4, __int64 a5)
+__int64 bnet_EventLog_LogDelayedUserEvent_char(__int64 a0, __int64 a1, __int64 a2, uint8_t a3, __int64 a4, __int64 a5)
 {
     Scratch scratch;
     scratch.zero = 0;
     __int64 v = bnet_User_GetId(a1);
-    bnet_EventLog_DoLogEvent_2(a0, ((a3 != 0) ? (__int64)-1 : (__int64)0) + 3, 0, a4, v, a2, a5);
+    bnet_EventLog_DoLogEvent_chrono(a0, ((a3 != 0) ? (__int64)-1 : (__int64)0) + 3, 0, a4, v, a2, a5);
     return a0;
 }
-}   // namespace ns_bnet_EventLog_LogDelayedUserEvent
+}   // namespace ns_bnet_EventLog_LogDelayedUserEvent_char
 
 // @f4 0x142607bf0
-namespace ns_bnet_EventLog_LogDelayedUserEvent_2 {
-extern const char string_2[];
+namespace ns_bnet_EventLog_LogDelayedUserEvent {
+extern const char str_empty[];
 
 struct Source;
 void* bnet_User_GetId(Source* source);
@@ -381,30 +381,30 @@ struct Wrapped {
     void* value;
 };
 
-// The object this function returns.  bnet_EventLog_DoLogEvent_2 fills it in from a kind, a described value, a text and the
+// The object this function returns.  bnet_EventLog_DoLogEvent_chrono fills it in from a kind, a described value, a text and the
 // two values the caller passed.
 struct Built {
     Built(uint64_t kind, Wrapped data, void* described, const char* text, void* extra)
     {
-        bnet_EventLog_DoLogEvent_2(kind, 0, data, described, text, extra);
+        bnet_EventLog_DoLogEvent_chrono(kind, 0, data, described, text, extra);
     }
     ~Built();
 
-    void bnet_EventLog_DoLogEvent_2(uint64_t kind, uint64_t unused, Wrapped data, void* described, const char* text, void* extra);
+    void bnet_EventLog_DoLogEvent_chrono(uint64_t kind, uint64_t unused, Wrapped data, void* described, const char* text, void* extra);
 
     void* content;
 };
 
-Built bnet_EventLog_LogDelayedUserEvent_2(Source* source, bool flag, Wrapped data, void* extra)
+Built bnet_EventLog_LogDelayedUserEvent(Source* source, bool flag, Wrapped data, void* extra)
 {
-    Built built(flag ? 2 : 3, data, bnet_User_GetId(source), string_2, extra);
+    Built built(flag ? 2 : 3, data, bnet_User_GetId(source), str_empty, extra);
     return built;
 }
-}   // namespace ns_bnet_EventLog_LogDelayedUserEvent_2
+}   // namespace ns_bnet_EventLog_LogDelayedUserEvent
 
 // @f4 0x142607c60
 namespace ns_bnet_EventLog_LogGameStartEvent {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 
 uint64_t bnet_EventLog_DoLogEvent(uint64_t, uint32_t, int64_t, uint64_t, uint64_t, uint64_t) throw();
 
@@ -418,14 +418,14 @@ int64_t bnet_EventLog_LogGameStartEvent(uint64_t a1, uint64_t a2, int64_t a3)
 {
     ZeroCell cell;
     (&cell.value)[0] = 0;
-    bnet_EventLog_DoLogEvent(a1, 0, a2, (uint64_t)&string_2, (uint64_t)&string_2, a3);
+    bnet_EventLog_DoLogEvent(a1, 0, a2, (uint64_t)&str_empty, (uint64_t)&str_empty, a3);
     return a1;
 }
 }   // namespace ns_bnet_EventLog_LogGameStartEvent
 
 // @f4 0x142607ca0
 namespace ns_bnet_EventLog_LogGameStopEvent {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 
 uint64_t bnet_EventLog_DoLogEvent(uint64_t, uint32_t, int64_t, uint64_t, uint64_t, uint64_t) throw();
 
@@ -439,14 +439,14 @@ int64_t bnet_EventLog_LogGameStopEvent(uint64_t a1, uint64_t a2, int64_t a3)
 {
     ZeroCell cell;
     (&cell.value)[0] = 0;
-    bnet_EventLog_DoLogEvent(a1, 1, a2, (uint64_t)&string_2, (uint64_t)&string_2, a3);
+    bnet_EventLog_DoLogEvent(a1, 1, a2, (uint64_t)&str_empty, (uint64_t)&str_empty, a3);
     return a1;
 }
 }   // namespace ns_bnet_EventLog_LogGameStopEvent
 
 // @f4 0x142607ce0
 namespace ns_bnet_EventLog_LogHeartbeat {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 
 uint64_t bnet_EventLog_DoLogEvent(uint64_t, uint32_t, uint64_t, uint64_t, uint64_t, uint64_t) throw();
 
@@ -460,13 +460,13 @@ uint64_t bnet_EventLog_LogHeartbeat(uint64_t a1, uint64_t a2, uint64_t a3, uint6
 {
     ZeroCell cell;
     (&cell.value)[0] = 0;
-    bnet_EventLog_DoLogEvent(a1, 4, a2, a3, (uint64_t)&string_2, a4);
+    bnet_EventLog_DoLogEvent(a1, 4, a2, a3, (uint64_t)&str_empty, a4);
     return a1;
 }
 }   // namespace ns_bnet_EventLog_LogHeartbeat
 
 // @f4 0x142607d20
-namespace ns_bnet_EventLog_LogUserEvent {
+namespace ns_bnet_EventLog_LogUserEvent_char {
 // src: PDB 1.10.155
 namespace bnet
 {
@@ -524,17 +524,17 @@ AsyncOperationProxy EventLog::LogUserEvent(User& user, char* pName, bool bLogin,
     return bnet_EventLog_DoLogEvent(bLogin ? UserLogin : UserLogout, 0, bnet_User_GetId(user), pName, callback);
 }
 }
-}   // namespace ns_bnet_EventLog_LogUserEvent
+}   // namespace ns_bnet_EventLog_LogUserEvent_char
 
 // @f4 0x142607d90
-namespace ns_bnet_EventLog_LogUserEvent_2 {
+namespace ns_bnet_EventLog_LogUserEvent {
 struct LogEntry {
     uint64_t unk00;
     uint64_t unk08;
     ~LogEntry();
 };
 
-extern const char string_2[];
+extern const char str_empty[];
 
 extern void* bnet_User_GetId(void* context);
 extern LogEntry bnet_EventLog_DoLogEvent(
@@ -550,10 +550,10 @@ LogEntry bnet_EventLog_LogUserEvent(void* context, bool flag, void* data)
         flag ? 2ULL : 3ULL,
         0,
         bnet_User_GetId(context),
-        string_2,
+        str_empty,
         data);
 }
-}   // namespace ns_bnet_EventLog_LogUserEvent_2
+}   // namespace ns_bnet_EventLog_LogUserEvent
 
 // @f4 0x14260c900
 namespace ns_bnet_EventLog_CollectErrorRequest_scalar_deleting_dtor {
@@ -966,7 +966,7 @@ class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
 
 void bnet_Url_ctor_char(Url* url, const char* text);
-void bnet_Url_AppendQuery_char_char(Url* url, const char* key, const char* value);
+void bnet_Url_AppendQuery(Url* url, const char* key, const char* value);
 
 class bnet_Url_dtor
 {
@@ -993,9 +993,9 @@ namespace CollectLogDataFile
 Url BuildUrl(const char* signatureHash, const char* productId)
 {
     Url url("/log/v3/collect_logdata");
-    bnet_Url_AppendQuery_char_char(&url, "signature_hash", signatureHash);
+    bnet_Url_AppendQuery(&url, "signature_hash", signatureHash);
     if (productId && *productId)
-        bnet_Url_AppendQuery_char_char(&url, "product_id", productId);
+        bnet_Url_AppendQuery(&url, "product_id", productId);
     return url;
 }
 }

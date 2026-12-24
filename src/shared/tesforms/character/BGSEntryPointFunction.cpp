@@ -11,27 +11,27 @@
 #include "NiPointer.h"
 
 // @f4 0x140561350
-namespace ns_lambda_3917b636_operator_call_BGSEntryPointFunction {
+namespace ns_BGSEntryPointFunction_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_BGSEntryPointFunction(uint32_t* key, uint64_t* value) {
+bool BGSEntryPointFunction_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSEntryPointFunction
+}   // namespace ns_BGSEntryPointFunction_lambda_3917b636_operator_call
 
 // @f4 0x1405613a0
-namespace ns_lambda_4b841932_operator_call_BGSEntryPointFunction {
+namespace ns_BGSEntryPointFunction_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -51,21 +51,21 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_BGSEntryPointFunction(void* unused, Record** recordSlot) {
+bool BGSEntryPointFunction_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSEntryPointFunction
+}   // namespace ns_BGSEntryPointFunction_lambda_4b841932_operator_call
 
 // @f4 0x1405613f0
 namespace ns_BGSEntryPointFunction_ExecuteFunction {
@@ -135,7 +135,7 @@ public:
 };
 
 extern uint32_t BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount;
-void SendPerkEntryRun_BGSEntryPointFunctionData_TESObjectREFR_TESObjectREFR(ArgumentHandler* handler, void* unused, void* vm);
+void SendPerkEntryRun(ArgumentHandler* handler, void* unused, void* vm);
 
 // Native callback: stores the handler's value into the first argument when all arguments are present.
 void BGSEntryPointFunction_SetValueFunction(void* vm, uint32_t stackId, uint8_t argumentCount, void** arguments, ArgumentHandler* handler) {
@@ -154,7 +154,7 @@ void BGSEntryPointFunction_SetValueFunction(void* vm, uint32_t stackId, uint8_t 
         return;
     }
     *static_cast<uint32_t*>(arguments[0]) = handler->value;
-    SendPerkEntryRun_BGSEntryPointFunctionData_TESObjectREFR_TESObjectREFR(handler, 0, vm);
+    SendPerkEntryRun(handler, 0, vm);
 }
 }   // namespace ns_BGSEntryPointFunction_SetValueFunction
 
@@ -170,7 +170,7 @@ struct Obj
     float amount;
 };
 
-void SendPerkEntryRun_BGSEntryPointFunctionData_TESObjectREFR_TESObjectREFR(Obj* obj, uint32_t a, void* b);
+void SendPerkEntryRun(Obj* obj, uint32_t a, void* b);
 
 void BGSEntryPointFunction_AddValueFunction(void* self, uint32_t a, uint8_t count, float** args, Obj* obj)
 {
@@ -186,14 +186,14 @@ void BGSEntryPointFunction_AddValueFunction(void* self, uint32_t a, uint8_t coun
     if (obj && obj->GetState() != 1)
         return;
     **args += obj->amount;
-    SendPerkEntryRun_BGSEntryPointFunctionData_TESObjectREFR_TESObjectREFR(obj, 0, self);
+    SendPerkEntryRun(obj, 0, self);
 }
 }   // namespace ns_BGSEntryPointFunction_AddValueFunction
 
 // @f4 0x1405615f0
 namespace ns_BGSEntryPointFunction_MultiplyValueFunction {
 extern "C" uint32_t BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount;
-extern "C" void SendPerkEntryRun_BGSEntryPointFunctionData_TESObjectREFR_TESObjectREFR(void* self, uint32_t a, void* b);
+extern "C" void SendPerkEntryRun(void* self, uint32_t a, void* b);
 
 struct Cls {
     uint8_t unk00[0x18];
@@ -233,7 +233,7 @@ extern "C" void BGSEntryPointFunction_MultiplyValueFunction(void* self, uint32_t
     float xmm0 = rbx->unk18;
     xmm0 = xmm0 * *rax2;
     *rax2 = xmm0;
-    SendPerkEntryRun_BGSEntryPointFunctionData_TESObjectREFR_TESObjectREFR(rbx, 0, self);
+    SendPerkEntryRun(rbx, 0, self);
 }
 }   // namespace ns_BGSEntryPointFunction_MultiplyValueFunction
 
@@ -242,7 +242,7 @@ namespace ns_BGSEntryPointFunction_AddRangeToValueFunction {
 extern int BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount;
 
 float BSRandom_Float(float left, float right);
-void SendPerkEntryRun_BGSEntryPointFunctionData_TESObjectREFR_TESObjectREFR(void* object, int unused, void* context);
+void SendPerkEntryRun(void* object, int unused, void* context);
 
 struct SourceObject {
     virtual void unk00();
@@ -274,7 +274,7 @@ void BGSEntryPointFunction_AddRangeToValueFunction(void* context, int flag, uint
     float* target = values[0];
     float sum = BSRandom_Float(source->unk18, source->unk1c) + *target;
     *target = sum;
-    SendPerkEntryRun_BGSEntryPointFunctionData_TESObjectREFR_TESObjectREFR(source, 0, context);
+    SendPerkEntryRun(source, 0, context);
 }
 }   // namespace ns_BGSEntryPointFunction_AddRangeToValueFunction
 
@@ -353,7 +353,7 @@ void BGSEntryPointFunction::AddActorValueMultFunction(TESObjectREFR* apPerkOwner
 namespace ns_BGSEntryPointFunction_SetToActorValueMultFunction {
 extern "C" {
     extern uint32_t BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount;
-    void SendPerkEntryRun_BGSEntryPointFunctionData_TESObjectREFR_TESObjectREFR(void* refObj, void* firstRef, void* secondRef);
+    void SendPerkEntryRun(void* refObj, void* firstRef, void* secondRef);
 }
 
 // Stand-in interfaces: the second virtual slot is the one the engine calls here.
@@ -438,7 +438,7 @@ void BGSEntryPointFunction_SetToActorValueMultFunction(SourceObj* source, uint32
     {
         const float value = matched->scalePart.slot1(guard) * scale;
         *static_cast<float*>(first) = value;
-        SendPerkEntryRun_BGSEntryPointFunctionData_TESObjectREFR_TESObjectREFR(context, nullptr, source);
+        SendPerkEntryRun(context, nullptr, source);
     }
 }
 }   // namespace ns_BGSEntryPointFunction_SetToActorValueMultFunction
@@ -529,7 +529,7 @@ public:
 };
 
 // `anonymous namespace'::SendPerkEntryRun
-void SendPerkEntryRun_BGSEntryPointFunctionData_TESObjectREFR_TESObjectREFR(BGSPerkEntry* apEntry, TESObjectREFR* apTarget, TESObjectREFR* apOwner);
+void SendPerkEntryRun(BGSPerkEntry* apEntry, TESObjectREFR* apTarget, TESObjectREFR* apOwner);
 
 class BGSEntryPointFunction
 {
@@ -570,7 +570,7 @@ void BGSEntryPointFunction::MultiplyActorValueMultFunction(TESObjectREFR* apPerk
     if (pActor && pInfo)
     {
         *pfValue = pActor->GetValue(pInfo) * fMultiplier * *pfValue;
-        SendPerkEntryRun_BGSEntryPointFunctionData_TESObjectREFR_TESObjectREFR(pEntry, 0, apPerkOwner);
+        SendPerkEntryRun(pEntry, 0, apPerkOwner);
     }
 }
 }   // namespace ns_BGSEntryPointFunction_MultiplyActorValueMultFunction
@@ -777,7 +777,7 @@ public:
 
 extern TESObjectREFR* pPlayer_2;
 
-void SendPerkEntryRun_BGSEntryPointFunctionData_TESObjectREFR_TESObjectREFR(BGSEntryPointFunctionDataActivateChoice* apData, TESObjectREFR* apTarget, TESObjectREFR* apOwner);
+void SendPerkEntryRun(BGSEntryPointFunctionDataActivateChoice* apData, TESObjectREFR* apTarget, TESObjectREFR* apOwner);
 
 // src: PC_PDB_2019 0x140561db0
 void BGSEntryPointFunction::AddActivateChoiceFunction(TESObjectREFR* apPerkOwner, ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void** apFunctionArgument, void* apData)
@@ -798,7 +798,7 @@ void BGSEntryPointFunction::AddActivateChoiceFunction(TESObjectREFR* apPerkOwner
     if (!pArray || !pData)
         return;
     if (pData->usFlags & 1) {
-        SendPerkEntryRun_BGSEntryPointFunctionData_TESObjectREFR_TESObjectREFR(pData, pTarget, apPerkOwner);
+        SendPerkEntryRun(pData, pTarget, apPerkOwner);
         if (pData->pSpell && pTarget)
             pPlayer_2->QuickRelease(pData->pSpell, pTarget, 0);
     } else {
@@ -899,7 +899,7 @@ void BGSEntryPointFunction_SetTextFunction(void* handler, int32_t kind, uint8_t 
 // @f4 0x140562070
 namespace ns_BGSEntryPointFunctionData_Load {
 uint32_t TESFile_GetTESChunk(void* stream);
-void TESFile_GetChunkData_void_u_int(void* stream, void* buf, uint32_t size);
+void TESFile_GetChunkData_uint(void* stream, void* buf, uint32_t size);
 
 struct Rec
 {
@@ -922,7 +922,7 @@ bool Rec::BGSEntryPointFunctionData_Load(void* stream)
     if (TESFile_GetTESChunk(stream) != 0x42465045)
         result = Load(stream);
     else
-        TESFile_GetChunkData_void_u_int(stream, &data, 2);
+        TESFile_GetChunkData_uint(stream, &data, 2);
     return result;
 }
 }   // namespace ns_BGSEntryPointFunctionData_Load
@@ -1099,13 +1099,13 @@ struct Target
     uint32_t value;
 };
 
-bool TESFile_GetChunkData_void_u_int(Source* source, void* destination, uint32_t size);
+bool TESFile_GetChunkData_uint(Source* source, void* destination, uint32_t size);
 
 bool BGSEntryPointFunctionDataOneValue_LoadImpl(Target* target, Source* source)
 {
     bool matched = source->mode == 4;
     if (matched)
-        TESFile_GetChunkData_void_u_int(source, &target->value, 4);
+        TESFile_GetChunkData_uint(source, &target->value, 4);
     return matched;
 }
 }   // namespace ns_BGSEntryPointFunctionDataOneValue_LoadImpl
@@ -1194,7 +1194,7 @@ BGSEntryPointFunctionData* BGSEntryPointFunctionDataTwoValue::CheckConvert(unsig
 
 // @f4 0x140562490
 namespace ns_BGSEntryPointFunctionDataTwoValue_LoadImpl {
-extern "C" bool TESFile_GetChunkData_void_u_int(void* source, void* destination, uint32_t size);
+extern "C" bool TESFile_GetChunkData_uint(void* source, void* destination, uint32_t size);
 
 struct ConvertibleNode {
     uint8_t unk00[0x2b8];
@@ -1217,7 +1217,7 @@ bool BGSEntryPointFunctionDataTwoValue_LoadImpl(NodeOutput* output, ConvertibleN
     bool matches = node->kind == 8;
     if (matches) {
         PointPair point;
-        TESFile_GetChunkData_void_u_int(node, &point, 8);
+        TESFile_GetChunkData_uint(node, &point, 8);
         output->x = point.x;
         output->y = point.y;
     }
@@ -1255,7 +1255,7 @@ void BGSEntryPointFunctionDataAVAndValue_InitItem(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x140562560
 namespace ns_BGSEntryPointFunctionDataAVAndValue_LoadImpl {
-extern "C" void TESFile_GetChunkData_void_u_int(void* self, void* out, uint32_t count);
+extern "C" void TESFile_GetChunkData_uint(void* self, void* out, uint32_t count);
 
 struct Cls {
     uint8_t unk00[0x18];
@@ -1268,7 +1268,7 @@ extern "C" bool BGSEntryPointFunctionDataAVAndValue_LoadImpl(Cls* self, void* ot
     bool bl = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(other) + 0x2b8) == 8;
     if (bl) {
         struct { uint32_t a; float b; } out;
-        TESFile_GetChunkData_void_u_int(other, &out, 8);
+        TESFile_GetChunkData_uint(other, &out, 8);
         self->unk18 = static_cast<uint64_t>(out.a);
         self->unk20 = out.b;
     }
@@ -1394,7 +1394,7 @@ struct Object {
     uint32_t unknown2b8;
 };
 
-void TESFile_GetChunkData_void_u_int(Object* object, uint32_t* value, uint32_t count);
+void TESFile_GetChunkData_uint(Object* object, uint32_t* value, uint32_t count);
 
 uint8_t BGSEntryPointFunctionDataLeveledList_LoadImpl(Object* object, Object* source)
 {
@@ -1403,7 +1403,7 @@ uint8_t BGSEntryPointFunctionDataLeveledList_LoadImpl(Object* object, Object* so
     if (equal)
     {
         uint32_t value = 0;
-        TESFile_GetChunkData_void_u_int(source, &value, 4);
+        TESFile_GetChunkData_uint(source, &value, 4);
         object->unknown018 = value;
     }
     return result;
@@ -1447,7 +1447,7 @@ struct Object {
     uint32_t unknown2b8;
 };
 
-void TESFile_GetChunkData_void_u_int(Object* object, uint32_t* value, uint32_t count);
+void TESFile_GetChunkData_uint(Object* object, uint32_t* value, uint32_t count);
 
 uint8_t BGSEntryPointFunctionDataSpellItem_LoadImpl(Object* object, Object* source)
 {
@@ -1456,7 +1456,7 @@ uint8_t BGSEntryPointFunctionDataSpellItem_LoadImpl(Object* object, Object* sour
     if (equal)
     {
         uint32_t value = 0;
-        TESFile_GetChunkData_void_u_int(source, &value, 4);
+        TESFile_GetChunkData_uint(source, &value, 4);
         object->unknown018 = value;
     }
     return result;
@@ -1466,7 +1466,7 @@ uint8_t BGSEntryPointFunctionDataSpellItem_LoadImpl(Object* object, Object* sour
 // @f4 0x140562780
 namespace ns_BGSEntryPointFunctionDataBooleanGraphVariable_ApplyOnAdd {
 // src: modding community (NiRefObject: reference count at 0x08)
-struct NiRefObject_140562780
+struct LocalNiRefObject
 {
     virtual void DeleteThis(uint32_t flags); // slot 0, deleting destructor
 
@@ -1474,21 +1474,21 @@ struct NiRefObject_140562780
 };
 
 // src: modding community (NiPointer)
-struct NiPointer_140562780
+struct LocalNiPointer
 {
-    NiPointer_140562780() : object(NULL) {}
+    LocalNiPointer() : object(NULL) {}
 
     // Drops the reference (written out by hand at the end of the scope).
     void Release()
     {
-        NiRefObject_140562780* released = object;
+        LocalNiRefObject* released = object;
         if (released && _InterlockedDecrement(&released->refCount) == 0)
         {
             released->DeleteThis(1);
         }
     }
 
-    NiRefObject_140562780* object;
+    LocalNiRefObject* object;
 };
 
 struct Actor;
@@ -1500,12 +1500,12 @@ struct Arguments
     uint32_t         value; // 0x08
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_ApplyOnAddAnimationGraphVisitor(NiRefObject_140562780* object, const Arguments* arguments) throw();
+void BSAnimationGraphManager_ForEachAnimationGraph_ApplyOnAddAnimationGraphVisitor(LocalNiRefObject* object, const Arguments* arguments) throw();
 
 struct Lookup
 {
     virtual void unk00(); virtual void unk01(); virtual void unk02(); virtual void unk03();
-    virtual bool Find(NiPointer_140562780* result) throw(); // slot 4
+    virtual bool Find(LocalNiPointer* result) throw(); // slot 4
 };
 
 struct Actor
@@ -1538,7 +1538,7 @@ void Handler::BGSEntryPointFunctionDataBooleanGraphVariable_ApplyOnAdd(Actor* re
             Arguments arguments;
             arguments.actor = actor;
             arguments.value = data->value;
-            NiPointer_140562780 found;
+            LocalNiPointer found;
             if (actor->lookup.Find(&found))
             {
                 BSAnimationGraphManager_ForEachAnimationGraph_ApplyOnAddAnimationGraphVisitor(found.object, &arguments);
@@ -1552,7 +1552,7 @@ void Handler::BGSEntryPointFunctionDataBooleanGraphVariable_ApplyOnAdd(Actor* re
 // @f4 0x1405628a0
 namespace ns_BGSEntryPointFunctionDataText_LoadImpl {
 // The thread-local form type.  src: reasoned name (TLS offset 0x9c0)
-extern "C" __declspec(thread) int etMemContextS_2;
+extern "C" __declspec(thread) int etMemContextS;
 
 // The entry-point text builder.  src: traced callee
 extern "C" void BGSLocalizedString_LoadChunk(void* p, void* a2);
@@ -1565,10 +1565,10 @@ struct EntryPointData {
 // Builds the text with the thread-local form type overridden.  src: reasoned name
 bool BGSEntryPointFunctionDataText_LoadImpl(EntryPointData* self, void* a2)
 {
-    int saved = etMemContextS_2;
-    etMemContextS_2 = 0x62;
+    int saved = etMemContextS;
+    etMemContextS = 0x62;
     BGSLocalizedString_LoadChunk((char*)self + 0x18, a2);
-    etMemContextS_2 = saved;
+    etMemContextS = saved;
     return true;
 }
 }   // namespace ns_BGSEntryPointFunctionDataText_LoadImpl
@@ -1776,7 +1776,7 @@ bool BGSEntryPointFunctionDataActivateChoice::LoadImpl(TESFile* apFile)
 }   // namespace ns_BGSEntryPointFunctionDataActivateChoice_LoadImpl
 
 // @f4 0x140562b00
-namespace ns_lambda_ba46875e_operator_call {
+namespace ns_BGSEntryPointFunction_lambda_ba46875e_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -1789,17 +1789,17 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int lambda_ba46875e_operator_call(void* self, Closable21e* target)
+int BGSEntryPointFunction_lambda_ba46875e_operator_call(void* self, Closable21e* target)
 {
     if (target != NULL) {
         target->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_ba46875e_operator_call
+}   // namespace ns_BGSEntryPointFunction_lambda_ba46875e_operator_call
 
 // @f4 0x140562b30
-namespace ns_lambda_ba46875e_helper_func_cdecl {
+namespace ns_BGSEntryPointFunction_lambda_ba46875e_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -1812,14 +1812,14 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_ba46875e_helper_func_cdecl(Closable221* self)
+int BGSEntryPointFunction_lambda_ba46875e_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_ba46875e_helper_func_cdecl
+}   // namespace ns_BGSEntryPointFunction_lambda_ba46875e_helper_func_cdecl
 
 // @f4 0x140562b90
 namespace ns_SendPerkEntryRun {
@@ -1886,89 +1886,89 @@ void Holder::Run(TargetObj* a, TargetObj* b)
 }   // namespace ns_SendPerkEntryRun
 
 // @f4 0x140562c60
-namespace ns_lambda_5f4105ed_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSEntryPointFunction_lambda_5f4105ed_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_5f4105ed_operator_call(const uint32_t& key, void* const& item)
+bool BGSEntryPointFunction_lambda_5f4105ed_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_5f4105ed_operator_call
+}   // namespace ns_BGSEntryPointFunction_lambda_5f4105ed_operator_call
 
 // @f4 0x140562ce0
-namespace ns_lambda_31e227a4_operator_call {
+namespace ns_BGSEntryPointFunction_lambda_31e227a4_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_31e227a4_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSEntryPointFunction_lambda_31e227a4_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_31e227a4_operator_call
+}   // namespace ns_BGSEntryPointFunction_lambda_31e227a4_operator_call
 
 // @f4 0x140562d60
-namespace ns_lambda_6ff00726_operator_call {
+namespace ns_BGSEntryPointFunction_lambda_6ff00726_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_6ff00726_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSEntryPointFunction_lambda_6ff00726_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_6ff00726_operator_call
+}   // namespace ns_BGSEntryPointFunction_lambda_6ff00726_operator_call
 
 // @f4 0x140562df0
-namespace ns_lambda_751befac_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSEntryPointFunction_lambda_751befac_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_751befac_operator_call(void*, void* entry)
+bool BGSEntryPointFunction_lambda_751befac_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_751befac_operator_call
+}   // namespace ns_BGSEntryPointFunction_lambda_751befac_operator_call
 
 // @f4 0x140562e10
-namespace ns_lambda_751befac_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSEntryPointFunction_lambda_751befac_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_751befac_helper_func_cdecl(void* const& item)
+bool BGSEntryPointFunction_lambda_751befac_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_751befac_helper_func_cdecl
+}   // namespace ns_BGSEntryPointFunction_lambda_751befac_helper_func_cdecl
 
 // @f4 0x140562e40
-namespace ns_lambda_515b1ebe_operator_call {
+namespace ns_BGSEntryPointFunction_lambda_515b1ebe_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -1988,24 +1988,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_515b1ebe_operator_call(void* unused, Record** recordSlot) {
+bool BGSEntryPointFunction_lambda_515b1ebe_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_515b1ebe_operator_call
+}   // namespace ns_BGSEntryPointFunction_lambda_515b1ebe_operator_call
 
 // @f4 0x140562e90
-namespace ns_lambda_515b1ebe_helper_func_cdecl {
+namespace ns_BGSEntryPointFunction_lambda_515b1ebe_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2013,26 +2013,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_515b1ebe_helper_func_cdecl(ManagedObject* const& object)
+bool BGSEntryPointFunction_lambda_515b1ebe_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_515b1ebe_helper_func_cdecl
+}   // namespace ns_BGSEntryPointFunction_lambda_515b1ebe_helper_func_cdecl
 
 // @f4 0x140562f10
-namespace ns_lambda_bff78e62_operator_call {
+namespace ns_BGSEntryPointFunction_lambda_bff78e62_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -2052,24 +2052,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_bff78e62_operator_call(void* unused, Record** recordSlot) {
+bool BGSEntryPointFunction_lambda_bff78e62_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_bff78e62_operator_call
+}   // namespace ns_BGSEntryPointFunction_lambda_bff78e62_operator_call
 
 // @f4 0x140562f60
-namespace ns_lambda_bff78e62_helper_func_cdecl {
+namespace ns_BGSEntryPointFunction_lambda_bff78e62_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2077,23 +2077,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_bff78e62_helper_func_cdecl(ManagedObject* const& object)
+bool BGSEntryPointFunction_lambda_bff78e62_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_bff78e62_helper_func_cdecl
+}   // namespace ns_BGSEntryPointFunction_lambda_bff78e62_helper_func_cdecl
 
 // @f4 0x1405630f0
 namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_ApplyOnAddAnimationGraphVisitor {
@@ -2137,7 +2137,7 @@ void Object::IAnimationGraphManagerHolder_ForEachAnimationGraph_ApplyOnAddAnimat
 // @f4 0x1405631a0
 namespace ns_BGSEntryPointFunctionDataActivateChoice_ctor {
 // BGSLocalizedString::BGSLocalizedString  // src: PDB 1.10.155
-void BGSLocalizedString_ctor_void(void* string);
+void BGSLocalizedString_ctor(void* string);
 // BGSLocalizedString::SetString  // src: PDB 1.10.155
 void BGSLocalizedString_SetString(void* string, const char* value);
 
@@ -2173,7 +2173,7 @@ BGSEntryPointFunctionDataActivateChoice* BGSEntryPointFunctionDataActivateChoice
     self->pParent = apParent;
     self->ID = ausID;
     self->vftable = BGSEntryPointFunctionDataActivateChoice_vftable;
-    BGSLocalizedString_ctor_void(&self->ActivateChoiceLabel);
+    BGSLocalizedString_ctor(&self->ActivateChoiceLabel);
     self->pSpell = nullptr;
     self->usFlags = 0;
     BGSLocalizedString_SetString(&self->ActivateChoiceLabel, nullptr);
@@ -2200,14 +2200,14 @@ struct Object
 };
 
 extern void* BGSEntryPointFunctionDataText_vftable[];
-void BGSLocalizedString_ctor_void(void*);
+void BGSLocalizedString_ctor(void*);
 
 Object* BGSEntryPointFunctionDataText_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned short auiArg2)
 {
 	apThis->u8 = auiArg1;
 	apThis->u10 = (unsigned short)auiArg2;
 	apThis->pVtable = BGSEntryPointFunctionDataText_vftable;
-	BGSLocalizedString_ctor_void(&apThis->k18);
+	BGSLocalizedString_ctor(&apThis->k18);
 	return apThis;
 }
 }   // namespace ns_BGSEntryPointFunctionDataText_ctor
@@ -2647,7 +2647,7 @@ uint32_t BSTArray_Add_BGSEntryPointFunctionDataActivateChoice(SmallPointerArray*
 }   // namespace ns_BSTArray_Add_BGSEntryPointFunctionDataActivateChoice
 
 // @f4 0x1405637d0
-namespace ns_BSTArray_AddUninitialized_BGSEntryPointFunction {
+namespace ns_BSTArray_AddUninitialized_BGSEntryPointFunctionDataActivateChoice {
 // The block of a BSTSmallArray: up to N bytes stored inline, else on the heap.  src: RTTI (class key)
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator
@@ -2667,15 +2667,15 @@ struct PointerArray : public BSTSmallArrayHeapAllocator<0x20>
 {
     BSTArrayBase base;          // 0x28
 
-    uint32_t BSTArray_AddUninitialized_BGSEntryPointFunction();
+    uint32_t BSTArray_AddUninitialized_BGSEntryPointFunctionDataActivateChoice();
 };
 
-uint32_t PointerArray::BSTArray_AddUninitialized_BGSEntryPointFunction()
+uint32_t PointerArray::BSTArray_AddUninitialized_BGSEntryPointFunctionDataActivateChoice()
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x20> > functor(this);
     return base.AddUninitialized(functor, GetCapacity(), sizeof(void*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_BGSEntryPointFunction
+}   // namespace ns_BSTArray_AddUninitialized_BGSEntryPointFunctionDataActivateChoice
 
 // @f4 0x140563810
 namespace ns_BGSEntryPointFunctionData_CheckConvert {
@@ -3104,40 +3104,40 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSEntryPointFunction
 
 // @f4 0x1429d3940
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEntryPointFunction {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEntryPointFunction();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEntryPointFunction {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEntryPointFunction();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSEntryPointFunction()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEntryPointFunction()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEntryPointFunction);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEntryPointFunction);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEntryPointFunction
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEntryPointFunction
 
 // @f4 0x1429d3950
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEntryPointFunction_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEntryPointFunction_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEntryPointFunction {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEntryPointFunction();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSEntryPointFunction_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEntryPointFunction()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEntryPointFunction_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEntryPointFunction);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEntryPointFunction_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEntryPointFunction
 
 // @f4 0x1429d3960
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEntryPointFunction_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEntryPointFunction_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEntryPointFunction {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEntryPointFunction();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSEntryPointFunction_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEntryPointFunction()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEntryPointFunction_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEntryPointFunction);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEntryPointFunction_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEntryPointFunction
 
 // @f4 0x1429d3970
 namespace ns_init_DEG_15_BGSEntryPointFunction {
@@ -3165,11 +3165,11 @@ void init_DEG_1_BGSEntryPointFunction()
 // @f4 0x1429d39b0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSEntryPointFunction {
 extern unsigned char EmptyIdentifierSC_BGSEntryPointFunction[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSEntryPointFunction()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSEntryPointFunction, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSEntryPointFunction, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSEntryPointFunction
 
@@ -3283,28 +3283,28 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEntryPointFunction
 
 // @f4 0x142b6d2a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEntryPointFunction {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEntryPointFunction {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEntryPointFunction()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEntryPointFunction()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEntryPointFunction
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEntryPointFunction
 
 // @f4 0x142b6d2b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEntryPointFunction_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEntryPointFunction {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEntryPointFunction_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEntryPointFunction()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEntryPointFunction_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEntryPointFunction
 
 // @f4 0x142b6d2c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEntryPointFunction_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEntryPointFunction {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEntryPointFunction_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEntryPointFunction()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEntryPointFunction_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEntryPointFunction

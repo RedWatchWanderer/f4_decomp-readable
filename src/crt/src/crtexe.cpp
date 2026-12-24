@@ -38,10 +38,10 @@ extern "C" __declspec(dllimport) int __cdecl _configthreadlocale(int flag);
 extern "C" __declspec(dllimport) int _fmode;
 extern "C" __declspec(dllimport) int _commode;
 
-extern int managedapp_crtexew;       // managedapp
+extern int managedapp;       // managedapp
 extern _PVFV* onexitbegin_2;    // __onexitbegin
 extern _PVFV* onexitend_2;    // __onexitend
-extern int fmode_2;       // the image's _fmode setting
+extern int fmode;       // the image's _fmode setting
 extern int commode;       // the image's _commode setting
 extern int defaultmatherr;       // __defaultmatherr
 extern int globallocalestatus;       // __globallocalestatus
@@ -73,12 +73,12 @@ static int check_managed_app()
 }
 
 // src: reasoned name unknown; kept as the placeholder (the CRT's pre_c_init from crtexe.c)
-int pre_c_init_crtexew()
+int pre_c_init()
 {
-    managedapp_crtexew = check_managed_app();
+    managedapp = check_managed_app();
     __set_app_type(2);
     onexitbegin_2 = onexitend_2 = (_PVFV*)EncodePointer((_PVFV*)(-1));
-    _fmode = fmode_2;
+    _fmode = fmode;
     _commode = commode;
     RTC_Initialize();
     setargv();
@@ -130,9 +130,9 @@ extern "C" char __ImageBase;
 
 extern void* native_startup_lock;                               // __native_startup_lock
 extern volatile NativeStartupState_142937014 native_startup_state;       // __native_startup_state
-extern int has_cctor_crtexew;                                 // has_cctor
-extern int mainret_crtexew;                                 // mainret
-extern int managedapp_crtexew;                                 // managedapp
+extern int has_cctor;                                 // has_cctor
+extern int mainret;                                 // mainret
+extern int managedapp;                                 // managedapp
 extern PIMAGE_TLS_CALLBACK_142937014 dyn_tls_init_callback;       // __dyn_tls_init_callback
 extern _PIFV xi_a[];                             // __xi_a
 extern _PIFV xi_z[];                             // __xi_z
@@ -176,7 +176,7 @@ int tmainCRTStartup()
         }
         else
         {
-            has_cctor_crtexew = 1;
+            has_cctor = 1;
         }
 
         if (native_startup_state == __initializing)
@@ -216,22 +216,22 @@ int tmainCRTStartup()
             lpszCommandLine++;
         }
 
-        mainret_crtexew = WinMain((HINSTANCE_142937014*)&__ImageBase, 0, (char*)lpszCommandLine, showWindowMode);
+        mainret = WinMain((HINSTANCE_142937014*)&__ImageBase, 0, (char*)lpszCommandLine, showWindowMode);
 
-        if (!managedapp_crtexew)
-            exit(mainret_crtexew);
+        if (!managedapp)
+            exit(mainret);
 
-        if (has_cctor_crtexew == 0)
+        if (has_cctor == 0)
             _cexit();
     }
     __except (_XcptFilter(GetExceptionCode(), (EXCEPTION_POINTERS_142937014*)GetExceptionInformation()))
     {
-        mainret_crtexew = GetExceptionCode();
-        if (!managedapp_crtexew)
-            _exit(mainret_crtexew);
-        if (has_cctor_crtexew == 0)
+        mainret = GetExceptionCode();
+        if (!managedapp)
+            _exit(mainret);
+        if (has_cctor == 0)
             _cexit();
     }
-    return mainret_crtexew;
+    return mainret;
 }
 }   // namespace ns_tmainCRTStartup

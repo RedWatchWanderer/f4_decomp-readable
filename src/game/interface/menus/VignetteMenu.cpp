@@ -41,7 +41,7 @@ protected:
     unsigned char rootState[0x50];
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_52;
+extern void* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 void BSScaleformManager_LoadMovie(void* manager, MenuBase_GameMenuBase_ctor*, Movie**, const char*, const char*, int, float);
 
 class VignetteMenu : public MenuBase_GameMenuBase_ctor {
@@ -60,7 +60,7 @@ VignetteMenu::VignetteMenu()
     menuFlags |= 0x800;
     field68 = 0x22;
     field64 = 3;
-    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_52, this, &movie, "VignetteMenu", "root1.VignetteClipInstance", 2, 0.0f);
+    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, this, &movie, "VignetteMenu", "root1.VignetteClipInstance", 2, 0.0f);
 }
 }   // namespace ns_VignetteMenu_ctor
 
@@ -215,14 +215,14 @@ void CallOnAnimateOutComplete(void* target)
 namespace ns_VignetteMenu_Call {
 char* InterfaceStrings_QVignetteMenu();
 void UIMessageQueue_AddMessage(char*, char*, uint32_t);
-extern char* BSTSingletonSDMBase_pinstanceS_35;
+extern char* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void VignetteMenu_Call(char* arg0, char* arg1)
 {
     char* value1 = *reinterpret_cast<char**>((arg1 + 0x30));
     if (value1 == 0) {
-        char* value2 = BSTSingletonSDMBase_pinstanceS_35;
+        char* value2 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         char* result3 = InterfaceStrings_QVignetteMenu();
         UIMessageQueue_AddMessage(value2, result3, 3);
     }
@@ -232,7 +232,7 @@ void VignetteMenu_Call(char* arg0, char* arg1)
 // @f4 0x140be9e40
 namespace ns_TMenuFactory_VignetteMenu_g_pVignetteMenuNameA_ctor {
 extern unsigned char g_pVignetteMenuNameA[];
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer[];
 
 void TMenuFactory_VignetteMenu_g_pVignetteMenuNameA_CreateMenu();
@@ -241,10 +241,10 @@ void UI_RegisterMenu(void*, void*, void (*)(), void*);
 
 void* TMenuFactory_VignetteMenu_g_pVignetteMenuNameA_ctor(void* object, void* object2)
 {
-    if (BSTSingletonSDMBase_pinstanceS_26 == 0) {
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer == 0) {
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, g_pVignetteMenuNameA, TMenuFactory_VignetteMenu_g_pVignetteMenuNameA_CreateMenu, object2);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, g_pVignetteMenuNameA, TMenuFactory_VignetteMenu_g_pVignetteMenuNameA_CreateMenu, object2);
     return object;
 }
 }   // namespace ns_TMenuFactory_VignetteMenu_g_pVignetteMenuNameA_ctor
@@ -270,16 +270,16 @@ struct VignetteMenu {
 };
 
 // vtables of VignetteMenu and of its BSInputEventUser subobject (src: RTTI)
-extern const void* const VignetteMenu_vftable[];
-extern const void* const VignetteMenu_vftable_2[];
+extern const void* const VignetteMenu_vftable_SWFToCodeFunctionHandler[];
+extern const void* const VignetteMenu_vftable_BSInputEventUser[];
 // GameMenuBase destructor
 void GameMenuBase_dtor(VignetteMenu* menu);
 
 // src: RTTI: scalar deleting destructor of VignetteMenu (vtable slot 0)
 VignetteMenu* VignetteMenu_ScalarDeletingDestructor(VignetteMenu* menu, uint32_t flags)
 {
-    menu->vtable = VignetteMenu_vftable;
-    menu->inputEventUserVtable = VignetteMenu_vftable_2;
+    menu->vtable = VignetteMenu_vftable_SWFToCodeFunctionHandler;
+    menu->inputEventUserVtable = VignetteMenu_vftable_BSInputEventUser;
     GameMenuBase_dtor(menu);
     if (flags & 1) {
         Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, menu);

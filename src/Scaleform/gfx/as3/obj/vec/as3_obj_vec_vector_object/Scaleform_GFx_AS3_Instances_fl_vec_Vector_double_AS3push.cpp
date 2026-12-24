@@ -101,7 +101,7 @@ public:
 }
 
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Value* apValue);
-extern "C" void Scaleform_GFx_AS3_VectorBase_double_PushBack_AS3_Obj_Vec_All(void* apVector, unsigned int argc, const void* apValues, const void* apTraits);
+extern "C" void Scaleform_GFx_AS3_VectorBase_double_PushBack_uint(void* apVector, unsigned int argc, const void* apValues, const void* apTraits);
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform::GFx::AS3::Value* apValue);
 
 // src: PC_PDB_2019 0x1422bdc20
@@ -109,7 +109,7 @@ void Scaleform::GFx::AS3::Instances::fl_vec::Vector_double::AS3push(
     Scaleform::GFx::AS3::Value& result, unsigned int argc, const Scaleform::GFx::AS3::Value* const argv)
 {
     const Scaleform::GFx::AS3::ClassTraits::Traits* pTraits = m_pTraitsLink->m_pLink->m_pTraits;
-    Scaleform_GFx_AS3_VectorBase_double_PushBack_AS3_Obj_Vec_All(&V, argc, argv, pTraits);
+    Scaleform_GFx_AS3_VectorBase_double_PushBack_uint(&V, argc, argv, pTraits);
     const unsigned __int64 uiSize = V.m_uiSize;
     if ((result.Flags & 0x1f) > 9)
     {

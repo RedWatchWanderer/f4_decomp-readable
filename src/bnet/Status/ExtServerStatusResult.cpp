@@ -9,7 +9,7 @@
 
 // @f4 0x142695c40
 namespace ns_bnet_Status_ExtServerStatusResult_StatusEntry_scalar_deleting_dtor {
-uint64_t operator_delete_void(uint64_t);
+uint64_t operator_delete_BGSAIWorldLocation(uint64_t);
 extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper_address)(uint64_t);
 
 uint64_t bnet_Status_ExtServerStatusResult_StatusEntry_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
@@ -29,7 +29,7 @@ uint64_t bnet_Status_ExtServerStatusResult_StatusEntry_scalar_deleting_dtor(uint
         *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
     }
     if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
-        operator_delete_void(arg1);
+        operator_delete_BGSAIWorldLocation(arg1);
     }
     return arg1;
 }

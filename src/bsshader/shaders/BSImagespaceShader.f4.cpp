@@ -7,8 +7,8 @@
 namespace ns_BSImagespaceShader_ctor {
 // src: PDB 1.10.155
 
-extern "C" char string_3544[];
-extern "C" char string_3545[];
+extern "C" char str_GeometryOffset[];
+extern "C" char str_ImagespaceShader[];
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a);
 void BSTArrayBase_ctor(BSTArrayBase* b);
@@ -81,8 +81,8 @@ BSImagespaceShader::BSImagespaceShader(const char* name)
 {
     shaderType = 12;
     name2 = 0;
-    arr1e0.Push(string_3544);
-    name1 = string_3545;
+    arr1e0.Push(str_GeometryOffset);
+    name1 = str_ImagespaceShader;
     field1d8 = 0;
     field1dc = 0;
 }
@@ -296,7 +296,7 @@ private:
     unsigned int flags;
 };
 
-void BSRenderPass_ctor_BSShader_BSShaderProperty_BSGeometry_u_int_u_char_BSLight(BSRenderPass* pass, BSShader* shader, BSShaderProperty* property,
+void BSRenderPass_ctor_BSShader(BSRenderPass* pass, BSShader* shader, BSShaderProperty* property,
                    BSGeometry* geometry, unsigned int technique, unsigned char lightCount, BSLight** lights);
 void BSRenderPass_dtor(BSRenderPass* pass);
 
@@ -348,7 +348,7 @@ void BSImagespaceShader::Render(BSTriShape* apGeometry, ImageSpaceEffectParam* a
 
     PreRender();
     BSRenderPass pass;
-    BSRenderPass_ctor_BSShader_BSShaderProperty_BSGeometry_u_int_u_char_BSLight(&pass, this, 0, apGeometry, 0, 0, 0);
+    BSRenderPass_ctor_BSShader(&pass, this, 0, apGeometry, 0, 0, 0);
     BSBatchRenderer::RenderPassImmediately(&pass, 0, false);
     PostRender();
 

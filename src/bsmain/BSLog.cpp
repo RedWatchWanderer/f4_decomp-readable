@@ -1,14 +1,104 @@
 // Functions of bsmain/BSLog in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSTArray.h"
+#include <new>
+#include <string.h>
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "BSTSingletonImplicit.h"
 #include <windows.h>
-#include "BSTArray.h"
 #include <intrin.h>
-#include <string.h>
 #include <stdlib.h>
-#include <new>
+#include <stddef.h>
+#include <stdint.h>
+#include "Setting.h"
+
+// @f4 0x141cf37d0
+namespace ns_localtime_s {
+extern void (*imp_localtime64_s)(void);
+
+void localtime_s(void)
+{
+    imp_localtime64_s();
+    return;
+}
+}   // namespace ns_localtime_s
+
+// @f4 0x141cf37e0
+namespace ns_time_BSLog {
+extern void (*imp_time64)(void);
+
+void time_BSLog(void)
+{
+    imp_time64();
+    return;
+}
+}   // namespace ns_time_BSLog
+
+// @f4 0x141cf38f0
+namespace ns_BSLog_dtor {
+struct BSFixedString { void* data; ~BSFixedString(); };
+struct PoolState { int state; };
+struct MemoryManager { unsigned char pad[0x10]; void Deallocate(void*, bool); };
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern PoolState MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager*, PoolState*);
+struct Stream { unsigned int state; void* data; void BSSystemFile_dtor(); };
+struct Registry { void LogWriteThread_RemoveLog(void*); };
+Registry* BSTSingletonImplicit_LogWriteThread_QInstance();
+extern char str_Log_closed;
+struct ScriptObj {
+    BSFixedString name;
+    BSFixedString type;
+    char pad[0x10];
+    void* buffer;
+    char pad2[8];
+    void* a;
+    void* b;
+    char pad3[8];
+    Stream stream;
+    void BSLog_WriteEntry(const char*, bool);
+    void BSLog_dtor();
+};
+void ScriptObj::BSLog_dtor() {
+    if (buffer) BSTSingletonImplicit_LogWriteThread_QInstance()->LogWriteThread_RemoveLog(this);
+    BSLog_WriteEntry(&str_Log_closed, true);
+    void* p = buffer;
+    if (MemoryManager_Instance_uiinitFence.state != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    buffer = 0;
+    a = 0;
+    b = 0;
+    stream.BSSystemFile_dtor();
+    type.~BSFixedString();
+    name.~BSFixedString();
+}
+}   // namespace ns_BSLog_dtor
+
+// @f4 0x141cf3fc0
+namespace ns_BSLog_MakeLogPath {
+struct FixedString;
+extern char BSUtilities_pPersonalPath[];
+
+void PathConcat(char* path, uint32_t capacity, const char* suffix);
+void BSFixedString_operator_shl(FixedString* output, const char* path);
+
+void BSLog_MakeLogPath(const char* suffix, FixedString* output)
+{
+    char path[260];
+    strcpy_s(path, sizeof(path), BSUtilities_pPersonalPath);
+    PathConcat(path, sizeof(path), suffix ? suffix : "");
+    for (char* cursor = path; cursor != path + sizeof(path); ++cursor)
+    {
+        const char current = *cursor;
+        if (!current)
+            break;
+        if (current == '/')
+            *cursor = '\\';
+    }
+    BSFixedString_operator_shl(output, path);
+}
+}   // namespace ns_BSLog_MakeLogPath
 
 // @f4 0x141cf4060
 namespace ns_BSLog_MakeLogFilename {
@@ -19,10 +109,10 @@ public:
     unsigned long long unk08;
 };
 
-int BSsprintf_char_u_int64_char(char* buffer, size_t size, const char* format, ...);
+int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 BSFixedString& BSFixedString_operator_shl(BSFixedString* self, const char* text);
 
-extern const char string_1958[];
+extern const char str_s_s_s_u_log[];
 
 // Builds "<directory><separator><name>.<number>.log" into the result string, using backslash separators.
 void BSLog_MakeLogFilename(const char* directory, const char* name, uint32_t number, BSFixedString* result)
@@ -36,7 +126,7 @@ void BSLog_MakeLogFilename(const char* directory, const char* name, uint32_t num
         endsWithSlash = (last == '/' || last == '\\');
     }
     char separator[2] = { endsWithSlash ? 0 : '\\', 0 };
-    BSsprintf_char_u_int64_char(buffer, sizeof(buffer), string_1958, directory, separator, name, number);
+    BSsprintf_char_uint64(buffer, sizeof(buffer), str_s_s_s_u_log, directory, separator, name, number);
     char* cursor = buffer;
     do {
         char c = *cursor;
@@ -229,7 +319,7 @@ private:
   ErrorCode DoFlush() const;
 };
 
-extern bool WriteToFile_BSSystemFile_char_u_int(BSSystemFile &akFile, char *pBuffer, unsigned int auiBufferLength);
+extern bool WriteToFile_BSSystemFile_char(BSSystemFile &akFile, char *pBuffer, unsigned int auiBufferLength);
 
 class BSLog {
 public:
@@ -290,9 +380,9 @@ bool BSLog::FlushBufferToFile(unsigned int auiBytes, bool abFlushFile) {
     } else {
       pReadPos += uiBytes;
     }
-    bResult = WriteToFile_BSSystemFile_char_u_int(kLog, pStart, uiFirst);
+    bResult = WriteToFile_BSSystemFile_char(kLog, pStart, uiFirst);
     if (bResult && pSecond && uiSecond)
-      bResult = WriteToFile_BSSystemFile_char_u_int(kLog, pSecond, uiSecond);
+      bResult = WriteToFile_BSSystemFile_char(kLog, pSecond, uiSecond);
     if (pReadPos == pWritePos)
       pReadPos = 0;
   }
@@ -538,7 +628,7 @@ namespace ns_GenerateTimestamp {
 extern "C" __declspec(dllimport) int64_t __cdecl _time64(int64_t* destTime);
 extern "C" __declspec(dllimport) int __cdecl _localtime64_s(void* tm, const int64_t* time);
 extern "C" __declspec(dllimport) size_t __cdecl strftime(char* dest, size_t count, const char* format, const void* tm);
-extern "C" char string_1956;
+extern "C" char str_m_d_Y_I_M_S_p;
 
 extern "C" size_t GenerateTimestamp(char* dest, uint32_t count)
 {
@@ -546,7 +636,7 @@ extern "C" size_t GenerateTimestamp(char* dest, uint32_t count)
     _time64(&t);
     uint8_t tm[0x30];
     _localtime64_s(tm, &t);
-    return strftime(dest, count, &string_1956, tm);
+    return strftime(dest, count, &str_m_d_Y_I_M_S_p, tm);
 }
 }   // namespace ns_GenerateTimestamp
 
@@ -644,7 +734,7 @@ bool CreateFolderAndParents(const char *path)
 namespace ns_WriteToFile {
 int BSSystemFile_DoWrite(__int64, __int64, __int64, __int64);
 
-int WriteToFile_BSSystemFile_char_u_int(__int64 obj, __int64 value, int value2)
+int WriteToFile_BSSystemFile_char(__int64 obj, __int64 value, int value2)
 {
     __int64 value3;
     __int64 value4;
@@ -871,7 +961,7 @@ extern LS BSTSingletonImplicit_LogWriteThread_QInstance_initBarrier;
 extern "C" {
     extern int BSTSingletonImplicit_LogWriteThread_QInstance_local_static_guard;
     extern char BSTSingletonImplicit_LogWriteThread_QInstance_instance;
-    extern char atexit_BSTSingletonImplicit_instance_BSLog;
+    extern char atexit_BSTSingletonImplicit_instance_LogWriteThread;
     void LogWriteThread_ctor(void*);
     void atexit_atonexit(void*);
     __declspec(dllimport) void __stdcall Sleep(uint32_t);
@@ -903,7 +993,7 @@ void* Factory::BSTSingletonImplicit_LogWriteThread_QInstance()
         flags |= 1;
         BSTSingletonImplicit_LogWriteThread_QInstance_local_static_guard = flags;
         LogWriteThread_ctor(obj);
-        atexit_atonexit(&atexit_BSTSingletonImplicit_instance_BSLog);
+        atexit_atonexit(&atexit_BSTSingletonImplicit_instance_LogWriteThread);
     }
     if (state == 0) {
         _mm_mfence();
@@ -912,3 +1002,34 @@ void* Factory::BSTSingletonImplicit_LogWriteThread_QInstance()
     return obj;
 }
 }   // namespace ns_BSTSingletonImplicit_LogWriteThread_QInstance
+
+// @f4 0x141cf50a0
+namespace ns_BSTArray_BSLog_BSTArrayHeapAllocator_Remove {
+void BSTArray_BSLog_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
+{
+    struct ArrayStorage {
+        BSTArrayHeapAllocator allocator;
+        BSTArrayBase elements;
+    };
+    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
+
+    if (count == array->elements.size) {
+        if (array->allocator.data)
+            array->elements.size = 0;
+    } else {
+        array->elements.MoveItems(array->allocator.data, first, first + count,
+                                  array->elements.size - first - count, 8);
+        array->elements.size -= count;
+    }
+}
+}   // namespace ns_BSTArray_BSLog_BSTArrayHeapAllocator_Remove
+
+// @f4 0x142bfebc0
+namespace ns_atexit_BSTSingletonImplicit_instance_LogWriteThread {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BSTSingletonImplicit_LogWriteThread_QInstance_instance;
+void LogWriteThread_dtor(void *object);
+
+void atexit_BSTSingletonImplicit_instance_LogWriteThread() { LogWriteThread_dtor(&BSTSingletonImplicit_LogWriteThread_QInstance_instance); }
+}   // namespace ns_atexit_BSTSingletonImplicit_instance_LogWriteThread

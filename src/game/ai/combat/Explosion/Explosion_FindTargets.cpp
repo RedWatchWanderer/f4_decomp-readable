@@ -486,12 +486,12 @@ public:
     bool GetGhost() const;
 };
 
-struct SmartPtr_14000ac90 {
+struct SmartPtr {
     TESObjectREFR* ptr;
-    SmartPtr_14000ac90() : ptr(0) {}
+    SmartPtr() : ptr(0) {}
 
 };
-bool ResolveHandle_14000ac90(const unsigned* handle, SmartPtr_14000ac90& out) throw();
+bool ResolveHandle(const unsigned* handle, SmartPtr& out) throw();
 
 
 extern TESObjectREFR* pPlayer_2;
@@ -580,8 +580,8 @@ void Explosion::FindTargets()
 
     Actor* powner;
     {
-        SmartPtr_14000ac90 spexp;
-        ResolveHandle_14000ac90(&hExplodedRef, spexp);
+        SmartPtr spexp;
+        ResolveHandle(&hExplodedRef, spexp);
         powner = 0;
         if (spexp.ptr)
         {

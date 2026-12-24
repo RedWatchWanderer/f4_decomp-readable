@@ -6,7 +6,7 @@
 #include <intrin.h>
 
 // @f4 0x141f8b8a0
-namespace ns_hclStaticShadowBufferDefinition_ctor_void {
+namespace ns_hclStaticShadowBufferDefinition_ctor {
 struct Object
 {
 	void** pVtable;
@@ -30,11 +30,11 @@ struct Object
 	volatile unsigned int u94;
 };
 extern void* hclStaticShadowBufferDefinition_vftable[];
-void hclBufferDefinition_ctor_void(Object* apThis);
+void hclBufferDefinition_ctor(Object* apThis);
 
-Object* hclStaticShadowBufferDefinition_ctor_void(Object* apThis)
+Object* hclStaticShadowBufferDefinition_ctor(Object* apThis)
 {
-	hclBufferDefinition_ctor_void(apThis);
+	hclBufferDefinition_ctor(apThis);
 	apThis->pVtable = hclStaticShadowBufferDefinition_vftable;
 	apThis->u54 = 0x80000000;
 	apThis->u48 = 0;
@@ -54,7 +54,7 @@ Object* hclStaticShadowBufferDefinition_ctor_void(Object* apThis)
 	apThis->u18 = 8;
 	return apThis;
 }
-}   // namespace ns_hclStaticShadowBufferDefinition_ctor_void
+}   // namespace ns_hclStaticShadowBufferDefinition_ctor
 
 // @f4 0x141f8b930
 namespace ns_hclStaticShadowBufferDefinition_checkBufferValidity {

@@ -337,7 +337,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_DepthStencilSurface_operato
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_DepthStencilSurface_operator_assign
 
 // @f4 0x14233cf20
-namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Render_BufferGeneric {
+namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_RenderBufferManager {
 class MemoryHeap
 {
 public:
@@ -359,14 +359,14 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void* apThis);
 
-void* Scaleform_RefCountBase_scalar_deleting_dtor_Render_BufferGeneric(void* apThis, unsigned int auiFlags)
+void* Scaleform_RefCountBase_scalar_deleting_dtor_RenderBufferManager(void* apThis, unsigned int auiFlags)
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
 		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Render_BufferGeneric
+}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_RenderBufferManager
 
 // @f4 0x14233cf60
 namespace ns_Scaleform_Render_RBGenericImpl_DepthStencilBuffer_scalar_deleting_dtor {
@@ -604,7 +604,7 @@ void Scaleform_Ptr_Scaleform_Render_TextureManager_Clear(void** param) {
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_TextureManager_Clear
 
 // @f4 0x14233d470
-namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_CreateRenderTarget_Render_BufferGeneric {
+namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_CreateRenderTarget {
 // An object whose work needs the pointer at +0x10.
 struct Guarded
 {
@@ -612,18 +612,18 @@ struct Guarded
 	void* m_unk08;  // 08
 	void* m_data;   // 10
 
-	int Scaleform_Render_RBGenericImpl_RenderBufferManager_CreateRenderTarget_Render_BufferGeneric();
-	int Scaleform_Render_RBGenericImpl_RenderBufferManager_createRenderTarget_Render_BufferGeneric_2();
+	int Scaleform_Render_RBGenericImpl_RenderBufferManager_CreateRenderTarget();
+	int Scaleform_Render_RBGenericImpl_RenderBufferManager_createRenderTarget();
 };
 
-// Zero when there is no data, otherwise what Scaleform_Render_RBGenericImpl_RenderBufferManager_createRenderTarget_Render_BufferGeneric_2 returns.
-int Guarded::Scaleform_Render_RBGenericImpl_RenderBufferManager_CreateRenderTarget_Render_BufferGeneric()
+// Zero when there is no data, otherwise what Scaleform_Render_RBGenericImpl_RenderBufferManager_createRenderTarget returns.
+int Guarded::Scaleform_Render_RBGenericImpl_RenderBufferManager_CreateRenderTarget()
 {
 	if (!m_data)
 		return 0;
-	return Scaleform_Render_RBGenericImpl_RenderBufferManager_createRenderTarget_Render_BufferGeneric_2();
+	return Scaleform_Render_RBGenericImpl_RenderBufferManager_createRenderTarget();
 }
-}   // namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_CreateRenderTarget_Render_BufferGeneric
+}   // namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_CreateRenderTarget
 
 // @f4 0x14233d680
 namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_Destroy {
@@ -868,30 +868,30 @@ void* Scaleform_Render_RBGenericImpl_CacheData_GetDepthStencilBuffer(LinkedNodeE
 }   // namespace ns_Scaleform_Render_RBGenericImpl_CacheData_GetDepthStencilBuffer
 
 // @f4 0x14233d7a0
-namespace ns_Scaleform_List_GetFirst_Render_BufferGeneric {
+namespace ns_Scaleform_List_GetFirst_RBGenericImpl {
 struct Getter {
     void* f00;
     void* value08;
 };
 
-void* Scaleform_List_GetFirst_Render_BufferGeneric(Getter* self) {
+void* Scaleform_List_GetFirst_RBGenericImpl(Getter* self) {
     return self->value08;
 }
-}   // namespace ns_Scaleform_List_GetFirst_Render_BufferGeneric
+}   // namespace ns_Scaleform_List_GetFirst_RBGenericImpl
 
 // @f4 0x14233d7b0
-namespace ns_Scaleform_List_GetLast_Render_BufferGeneric {
+namespace ns_Scaleform_List_GetLast_RBGenericImpl {
 struct Object
 {
     uint64_t value; // 0x00
 };
 
 // Returns the 64-bit field at offset 0x0.
-uint64_t Scaleform_List_GetLast_Render_BufferGeneric(const Object* object)
+uint64_t Scaleform_List_GetLast_RBGenericImpl(const Object* object)
 {
     return object->value;
 }
-}   // namespace ns_Scaleform_List_GetLast_Render_BufferGeneric
+}   // namespace ns_Scaleform_List_GetLast_RBGenericImpl
 
 // @f4 0x14233d7c0
 namespace ns_Scaleform_Render_RBGenericImpl_CacheData_GetRenderTarget {
@@ -1131,25 +1131,25 @@ bool Scaleform_Render_RBGenericImpl_MatchSize(void* unused, int32_t mode, const 
 }   // namespace ns_Scaleform_Render_RBGenericImpl_MatchSize
 
 // @f4 0x14233d980
-namespace ns_Scaleform_List_PushFront_Scaleform_Render_RBGenericImpl_CacheData {
+namespace ns_Scaleform_List_PushFront_RBGenericImpl {
 // Reasoned: a circular list node (next at 0x00, previous at 0x08); links a node in before this head.
-struct Scaleform_List_PushFront_Scaleform_Render_RBGenericImpl_CacheData_Node
+struct Scaleform_List_PushFront_RBGenericImpl_Node
 {
-    void Scaleform_List_PushFront_Scaleform_Render_RBGenericImpl_CacheData(Scaleform_List_PushFront_Scaleform_Render_RBGenericImpl_CacheData_Node* node);
+    void Scaleform_List_PushFront_RBGenericImpl(Scaleform_List_PushFront_RBGenericImpl_Node* node);
 
-    Scaleform_List_PushFront_Scaleform_Render_RBGenericImpl_CacheData_Node* next; // 0x00
-    Scaleform_List_PushFront_Scaleform_Render_RBGenericImpl_CacheData_Node* prev; // 0x08
+    Scaleform_List_PushFront_RBGenericImpl_Node* next; // 0x00
+    Scaleform_List_PushFront_RBGenericImpl_Node* prev; // 0x08
 };
 
-void Scaleform_List_PushFront_Scaleform_Render_RBGenericImpl_CacheData_Node::Scaleform_List_PushFront_Scaleform_Render_RBGenericImpl_CacheData(Scaleform_List_PushFront_Scaleform_Render_RBGenericImpl_CacheData_Node* node)
+void Scaleform_List_PushFront_RBGenericImpl_Node::Scaleform_List_PushFront_RBGenericImpl(Scaleform_List_PushFront_RBGenericImpl_Node* node)
 {
-    Scaleform_List_PushFront_Scaleform_Render_RBGenericImpl_CacheData_Node* last = prev;
+    Scaleform_List_PushFront_RBGenericImpl_Node* last = prev;
     node->next = this;
     node->prev = last;
     prev->next = node;
     prev = node;
 }
-}   // namespace ns_Scaleform_List_PushFront_Scaleform_Render_RBGenericImpl_CacheData
+}   // namespace ns_Scaleform_List_PushFront_RBGenericImpl
 
 // @f4 0x14233d9a0
 namespace ns_Scaleform_List_PushListToFront {
@@ -1933,16 +1933,16 @@ enum RenderBufferType
     RBuffer_DepthStencil
 };
 
-enum RBCacheListType14233df60
+enum LocalRBCacheListType
 {
     RBCL_Uncached = 0
 };
 
 // Scaleform::Render::RenderBuffer
-class RenderBuffer14233df60
+class LocalRenderBuffer
 {
 public:
-    virtual ~RenderBuffer14233df60();
+    virtual ~LocalRenderBuffer();
 
     RenderBufferType GetType() const { return Type; }
 
@@ -1952,10 +1952,10 @@ public:
 };
 
 // Scaleform::Render::RenderTargetData
-class RenderTargetData14233df60
+class LocalRenderTargetData
 {
 public:
-    virtual ~RenderTargetData14233df60();
+    virtual ~LocalRenderTargetData();
 };
 
 // Scaleform::Ptr<Texture>
@@ -1971,7 +1971,7 @@ struct TexturePtr
 };
 
 // Scaleform::Render::RBGenericImpl::RenderTarget
-class RenderTarget14233df60 : public RenderBuffer14233df60
+class LocalRenderTarget : public LocalRenderBuffer
 {
 public:
     void onEvict()
@@ -1988,54 +1988,54 @@ public:
     }
 
     uint8_t pad18[0x08];
-    RenderTargetData14233df60* pRenderTargetData;   // 0x20
+    LocalRenderTargetData* pRenderTargetData;   // 0x20
     uint8_t pad28[0x40];
     TexturePtr pTexture;                   // 0x68
     uint32_t Status;                                // 0x70
 };
 
 // Scaleform::Render::RBGenericImpl::CacheData
-struct CacheData14233df60
+struct LocalCacheData
 {
-    CacheData14233df60* pPrev;
-    CacheData14233df60* pNext;
-    RenderBuffer14233df60* pBuffer;     // 0x10
-    RBCacheListType14233df60 ListType;  // 0x18
+    LocalCacheData* pPrev;
+    LocalCacheData* pNext;
+    LocalRenderBuffer* pBuffer;     // 0x10
+    LocalRBCacheListType ListType;  // 0x18
     size_t BufferSize;                  // 0x20
 
     void RemoveNode()
     {
         pPrev->pNext = pNext;
         pNext->pPrev = pPrev;
-        pPrev = (CacheData14233df60*)(size_t)-1;
-        pNext = (CacheData14233df60*)(size_t)-1;
+        pPrev = (LocalCacheData*)(size_t)-1;
+        pNext = (LocalCacheData*)(size_t)-1;
     }
 };
 
 // Scaleform::List<CacheData>
 struct CacheList
 {
-    CacheData14233df60* pPrev;
-    CacheData14233df60* pNext;
+    LocalCacheData* pPrev;
+    LocalCacheData* pNext;
 
-    CacheData14233df60* GetLast() const { return pPrev; }
-    bool IsNull(const CacheData14233df60* p) const { return p == (const CacheData14233df60*)this; }
+    LocalCacheData* GetLast() const { return pPrev; }
+    bool IsNull(const LocalCacheData* p) const { return p == (const LocalCacheData*)this; }
 };
 
 // Scaleform::Render::RBGenericImpl::RenderBufferManager
-class RenderBufferManager14233df60
+class LocalRenderBufferManager
 {
 public:
-    void Scaleform_Render_RBGenericImpl_RenderBufferManager_evictOverReuseLimit(RBCacheListType14233df60 listType);
+    void Scaleform_Render_RBGenericImpl_RenderBufferManager_evictOverReuseLimit(LocalRBCacheListType listType);
 
-    void evict(CacheData14233df60* p)
+    void evict(LocalCacheData* p)
     {
         p->RemoveNode();
         p->ListType = RBCL_Uncached;
         TotalSize -= p->BufferSize;
         p->BufferSize = 0;
         if (p->pBuffer->GetType() == RBuffer_Texture)
-            ((RenderTarget14233df60*)p->pBuffer)->onEvict();
+            ((LocalRenderTarget*)p->pBuffer)->onEvict();
         else if (p->pBuffer->GetType() == RBuffer_DepthStencil)
             delete p->pBuffer;
     }
@@ -2048,11 +2048,11 @@ public:
     CacheList CacheLists[3];   // 0x48
 };
 
-void RenderBufferManager14233df60::Scaleform_Render_RBGenericImpl_RenderBufferManager_evictOverReuseLimit(RBCacheListType14233df60 listType)
+void LocalRenderBufferManager::Scaleform_Render_RBGenericImpl_RenderBufferManager_evictOverReuseLimit(LocalRBCacheListType listType)
 {
     while (TotalSize > ReuseLimit)
     {
-        CacheData14233df60* p = CacheLists[listType].GetLast();
+        LocalCacheData* p = CacheLists[listType].GetLast();
         if (CacheLists[listType].IsNull(p))
             break;
         evict(p);

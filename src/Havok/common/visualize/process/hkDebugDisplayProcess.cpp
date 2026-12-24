@@ -1,9 +1,111 @@
 // Functions of Havok/common/visualize/process/hkDebugDisplayProcess in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include <windows.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include <cstdint>
+#include <stdint.h>
 #include <intrin.h>
 #include "havok_base.h"
+
+// @f4 0x1418e9ea0
+namespace ns_hkDebugDisplayProcess_ctor {
+extern int hkDebugDisplayProcess_m_tag;
+extern void* hkSingleton_hkDebugDisplay_s_instance;
+
+extern void* hkDebugDisplayProcess_vftable_hkReferencedObject;
+extern void* hkDebugDisplayProcess_vftable_hkProcess;
+extern void* hkDebugDisplayProcess_vftable_hkDebugDisplayHandler;
+
+void hkDebugDisplayProcess_registerProcess();
+void hkDebugDisplay_addDebugDisplayHandler(void* list, void* item);
+
+struct Object
+{
+    void* vtable0;
+    uint32_t unk08;
+    uint32_t unk0c;
+    void* vtable10;
+    uint8_t unk18;
+    uint8_t unk19[0x27];
+    void* vtable40;
+};
+
+Object* hkDebugDisplayProcess_ctor(Object* object)
+{
+    object->unk08 = 0xffff0001;
+    object->unk18 = 1;
+    object->vtable0 = &hkDebugDisplayProcess_vftable_hkReferencedObject;
+    object->vtable10 = &hkDebugDisplayProcess_vftable_hkProcess;
+    object->vtable40 = &hkDebugDisplayProcess_vftable_hkDebugDisplayHandler;
+
+    if (hkDebugDisplayProcess_m_tag == 0)
+        hkDebugDisplayProcess_registerProcess();
+
+    hkDebugDisplay_addDebugDisplayHandler(hkSingleton_hkDebugDisplay_s_instance, &object->vtable40);
+    return object;
+}
+}   // namespace ns_hkDebugDisplayProcess_ctor
+
+// @f4 0x1418e9f10
+namespace ns_hkDebugDisplayProcess_dtor {
+extern uint8_t hkBaseObject_vftable[];
+extern uint8_t hkDebugDisplayHandler_vftable[];
+extern uint8_t hkProcess_vftable[];
+extern uint8_t hkDebugDisplayProcess_vftable_hkReferencedObject[];
+extern uint8_t hkDebugDisplayProcess_vftable_hkProcess[];
+extern uint8_t hkDebugDisplayProcess_vftable_hkDebugDisplayHandler[];
+extern uint64_t hkSingleton_hkDebugDisplay_s_instance;
+extern void hkDebugDisplay_removeDebugDisplayHandler(uint64_t, uint64_t);
+
+void hkDebugDisplayProcess_dtor(uint64_t *argument1)
+{
+  *argument1 = reinterpret_cast<uint64_t>(hkDebugDisplayProcess_vftable_hkReferencedObject);
+  argument1[2] = reinterpret_cast<uint64_t>(hkDebugDisplayProcess_vftable_hkProcess);
+  argument1[8] = reinterpret_cast<uint64_t>(hkDebugDisplayProcess_vftable_hkDebugDisplayHandler);
+  hkDebugDisplay_removeDebugDisplayHandler((uint64_t)(hkSingleton_hkDebugDisplay_s_instance), (uint64_t)(argument1 + 8));
+  argument1[8] = reinterpret_cast<uint64_t>(hkDebugDisplayHandler_vftable);
+  argument1[2] = reinterpret_cast<uint64_t>(hkProcess_vftable);
+  *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
+  return;
+}
+}   // namespace ns_hkDebugDisplayProcess_dtor
+
+// @f4 0x1418e9f80
+namespace ns_hkDebugDisplayProcess_create {
+typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
+extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
+extern uint64_t hkDebugDisplayProcess_ctor(uint64_t);
+
+int64_t hkDebugDisplayProcess_create(void)
+{
+  int64_t value1;
+
+  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x48));
+  if (value1 != 0) {
+    value1 = hkDebugDisplayProcess_ctor((uint64_t)(value1));
+    if (value1 != 0) {
+      return value1 + 0x10;
+    }
+  }
+  return 0;
+}
+}   // namespace ns_hkDebugDisplayProcess_create
+
+// @f4 0x1418e9fd0
+namespace ns_hkDebugDisplayProcess_registerProcess {
+extern int hkDebugDisplayProcess_m_tag;
+extern void* hkSingleton_hkProcessFactory_s_instance;
+void hkDebugDisplayProcess_create();
+int hkProcessFactory_registerProcess(void*, const char*, void (*)());
+
+void hkDebugDisplayProcess_registerProcess()
+{
+    hkDebugDisplayProcess_m_tag = hkProcessFactory_registerProcess(hkSingleton_hkProcessFactory_s_instance, "Debug Display", hkDebugDisplayProcess_create);
+}
+}   // namespace ns_hkDebugDisplayProcess_registerProcess
 
 // @f4 0x1418ea000
 namespace ns_hkDebugDisplayProcess_addGeometry {
@@ -235,7 +337,7 @@ Result Object::hkDebugDisplayProcess_setGeometryTransparency(float alpha, uint64
 }   // namespace ns_hkDebugDisplayProcess_setGeometryTransparency
 
 // @f4 0x1418ea170
-namespace ns_hkDebugDisplayProcess_updateGeometry_hkTransformf_u_int64_int {
+namespace ns_hkDebugDisplayProcess_updateGeometry_hkTransformf {
 // src: PC_PDB_2019 0x1418ea170
 // Forwards a geometry update to the wrapped display handler.
 
@@ -266,16 +368,16 @@ struct HandlerHolder
     long long unk08;
 };
 
-void* hkDebugDisplayProcess_updateGeometry_hkTransformf_u_int64_int(char* self, hkMatrix4f const& transform, unsigned __int64 id, int tag, int a5)
+void* hkDebugDisplayProcess_updateGeometry_hkTransformf(char* self, hkMatrix4f const& transform, unsigned __int64 id, int tag, int a5)
 {
     HandlerHolder* holder = (HandlerHolder*)(self - 0x10);
     holder->m_handler->updateGeometry(transform, id, tag, a5);
     return (void*)&transform;
 }
-}   // namespace ns_hkDebugDisplayProcess_updateGeometry_hkTransformf_u_int64_int
+}   // namespace ns_hkDebugDisplayProcess_updateGeometry_hkTransformf
 
 // @f4 0x1418ea1a0
-namespace ns_hkDebugDisplayProcess_updateGeometry_hkMatrix4f_u_int64_int {
+namespace ns_hkDebugDisplayProcess_updateGeometry_hkMatrix4f {
 struct VObj {
     virtual void f0() {}
     virtual void f1() {}
@@ -289,12 +391,12 @@ struct VObj {
 };
 
 // src: PC_PDB_2019 0x1418ea1a0
-void* hkDebugDisplayProcess_updateGeometry_hkMatrix4f_u_int64_int(char* p, void* a2, __int64 a3, int a4, int a5) {
+void* hkDebugDisplayProcess_updateGeometry_hkMatrix4f(char* p, void* a2, __int64 a3, int a4, int a5) {
     VObj* obj = *reinterpret_cast<VObj**>(p - 0x10);
     obj->f8(a2, a3, a4, a5);
     return a2;
 }
-}   // namespace ns_hkDebugDisplayProcess_updateGeometry_hkMatrix4f_u_int64_int
+}   // namespace ns_hkDebugDisplayProcess_updateGeometry_hkMatrix4f
 
 // @f4 0x1418ea1d0
 namespace ns_hkDebugDisplayProcess_skinGeometry {
@@ -957,7 +1059,7 @@ void* hkDebugDisplayProcess_displayAnnotation(SubObject* self, void* arg2, int a
 }   // namespace ns_hkDebugDisplayProcess_displayAnnotation
 
 // @f4 0x1418ea5a0
-namespace ns_hkDebugDisplayProcess_displayGeometry_hkArrayBase_hkDisplayGeometry_hkTransformf_u_int_int_int {
+namespace ns_hkDebugDisplayProcess_displayGeometry_hkTransformf {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
 struct Object;
@@ -1004,15 +1106,15 @@ struct Object2
 
 // src: PC_PDB_2019 names this hkDebugDisplayProcess::displayGeometry (the overload with a transform); that member
 // name is already bound to another address in the shared map, so the placeholder stays
-void* hkDebugDisplayProcess_displayGeometry_hkArrayBase_hkDisplayGeometry_hkTransformf_u_int_int_int(Object* apArg1, void* apArg2, void* apArg3, void* apArg4, int apArg5, int apArg6, int apArg7)
+void* hkDebugDisplayProcess_displayGeometry_hkTransformf(Object* apArg1, void* apArg2, void* apArg3, void* apArg4, int apArg5, int apArg6, int apArg7)
 {
     (((Object*)((uint8_t*)apArg1 - 0x10))->m0)->vf28(apArg2, apArg3, apArg4, apArg5, apArg6, apArg7);
     return apArg2;
 }
-}   // namespace ns_hkDebugDisplayProcess_displayGeometry_hkArrayBase_hkDisplayGeometry_hkTransformf_u_int_int_int
+}   // namespace ns_hkDebugDisplayProcess_displayGeometry_hkTransformf
 
 // @f4 0x1418ea5f0
-namespace ns_hkDebugDisplayProcess_displayGeometry_hkArrayBase_hkDisplayGeometry_u_int_int_int {
+namespace ns_hkDebugDisplayProcess_displayGeometry {
 // src: PC_PDB_2019 0x1418ea5f0
 struct hkVector4f { float x, y, z, w; };
 struct hkResult { int m_enum; };
@@ -1020,12 +1122,12 @@ struct Target {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26();
     virtual hkResult* displayGeometry(hkResult* ret, const hkVector4f& position, unsigned int color, int id, int tag);
 };
-hkResult* hkDebugDisplayProcess_displayGeometry_hkArrayBase_hkDisplayGeometry_u_int_int_int(char* thiz, hkResult* ret, const hkVector4f& position, unsigned int color, int id, int tag) {
+hkResult* hkDebugDisplayProcess_displayGeometry(char* thiz, hkResult* ret, const hkVector4f& position, unsigned int color, int id, int tag) {
     Target* t = *(Target**)(thiz - 0x10);
     t->displayGeometry(ret, position, color, id, tag);
     return ret;
 }
-}   // namespace ns_hkDebugDisplayProcess_displayGeometry_hkArrayBase_hkDisplayGeometry_u_int_int_int
+}   // namespace ns_hkDebugDisplayProcess_displayGeometry
 
 // @f4 0x1418ea630
 namespace ns_hkDebugDisplayProcess_sendMemStatsDump {
@@ -1307,7 +1409,7 @@ hkDebugDisplayProcess::~hkDebugDisplayProcess()
 
 // @f4 0x1418ea7a0
 namespace ns_hkDebugDisplayHandler_scalar_deleting_dtor {
-void operator_delete_void(void *object);
+void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *hkDebugDisplayHandler_vftable;
 
@@ -1320,7 +1422,7 @@ UnkObject *hkDebugDisplayHandler_scalar_deleting_dtor(UnkObject *object, unsigne
 {
     object->vftable = &hkDebugDisplayHandler_vftable;
     if (flags & 1)
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     return object;
 }
 }   // namespace ns_hkDebugDisplayHandler_scalar_deleting_dtor
@@ -1404,7 +1506,7 @@ BaseObject* hkProcess_scalar_deleting_dtor(BaseObject* object, uint32_t flags)
 }   // namespace ns_hkProcess_scalar_deleting_dtor
 
 // @f4 0x1418ea870
-namespace ns_hkDebugDisplayHandler_addGeometryHash_hkDebugDisplayProcess {
+namespace ns_hkDebugDisplayHandler_addGeometryHash_hkAabb {
 struct Object;
 
 struct Object
@@ -1418,7 +1520,7 @@ Object* hkDebugDisplayHandler_addGeometryHash(void* apArg1, Object* apArg2)
     apArg2->m0 = 1;
     return apArg2;
 }
-}   // namespace ns_hkDebugDisplayHandler_addGeometryHash_hkDebugDisplayProcess
+}   // namespace ns_hkDebugDisplayHandler_addGeometryHash_hkAabb
 
 // @f4 0x1418ea880
 namespace ns_hkDebugDisplayHandler_addTextureSearchPath {

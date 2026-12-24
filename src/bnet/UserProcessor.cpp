@@ -1,15 +1,119 @@
 // Functions of bnet/UserProcessor in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "BSSpinLock.h"
-#include "BSTArray.h"
-#include <stdint.h>
 #include <intrin.h>
-#include <memory>
-#include <windows.h>
-#include <bitset>
+#include <stdint.h>
+#include <algorithm>
 #include <atomic>
+#include "BSSpinLock.h"
 #include <vector>
+#include <string.h>
+#include <windows.h>
+#include <Windows.h>
+#include <memory>
+#include <new>
+#include "BSTArray.h"
+#include <bitset>
 #include <chrono>
+
+// @f4 0x1425fcae0
+namespace ns_bnet_UserProcessor_GetUser {
+// The lock at +0x188 of the owner; locked and unlocked out of line.
+struct OwnerLock {
+    uint32_t uiState;
+};
+
+void bnet_impl_WinSRWMutex_lock_shared(OwnerLock* apLock);   // lock
+void bnet_impl_WinSRWMutex_unlock_shared(OwnerLock* apLock);   // unlock
+
+template <class T>
+struct OwnerLockPolicy {
+    static void Lock(T& arLock) { bnet_impl_WinSRWMutex_lock_shared(&arLock); }
+    static void Unlock(T& arLock) { bnet_impl_WinSRWMutex_unlock_shared(&arLock); }
+};
+
+// bnet::UserLock, named after its destructor.
+class bnet_UserLock_dtor {
+public:
+    ~bnet_UserLock_dtor();
+
+    void* pData;
+};
+
+typedef bnet_UserLock_dtor UserLock;
+
+class Source {
+public:
+    UserLock bnet_UserProvider_GetUser();   // builds the value into the caller's slot
+
+    char pad00[0x10];
+};
+
+namespace bnet {
+class UserProcessor {
+public:
+    UserLock GetUser();
+
+    char pad000[0x178];
+    Source kSource;      // 0x178
+    OwnerLock kLock;     // 0x188
+};
+}
+
+// src: PDB 1.10.155 0x1425fcae0
+UserLock bnet::UserProcessor::GetUser()
+{
+    BSAutoLock<OwnerLock, OwnerLockPolicy> lock(&kLock);
+    return kSource.bnet_UserProvider_GetUser();
+}
+}   // namespace ns_bnet_UserProcessor_GetUser
+
+// @f4 0x142649e40
+namespace ns_bnet_UserProcessor_SetUserSessionToken_bnet_Session_Token {
+// bnet-style fixed string (same shape as bnet::_impl::_detail::FixedString, PC_PDB_2019 0x1425dc310):
+// std::vector<char> storage + length + 2000-char inline buffer. Neutral stand-in name: this
+// instantiation's Append (bnet_impl_detail_FixedString_Append_2000_uint64) is not in the symbol map.
+class LocalFixedString
+{
+public:
+    LocalFixedString& operator=(const LocalFixedString& that)
+    {
+        m_length = 0;
+        m_buffer[0] = 0;
+        m_data.clear();
+        bnet_impl_detail_FixedString_Append_2000_uint64(that.c_str(), that.length());
+        return *this;
+    }
+
+private:
+    void bnet_impl_detail_FixedString_Append_2000_uint64(const char* ptr, size_t len);     // Append
+    const char* c_str() const { return m_data.capacity() ? &m_data[0] : m_buffer; }
+    size_t length() const { return m_length; }
+
+    std::vector<char> m_data;       // 0x00
+    size_t m_length;                // 0x18
+    char m_buffer[0x7d0];           // 0x20
+};
+
+struct Entry
+{
+    LocalFixedString name;     // 0x000
+    uint64_t value0;                // 0x7f0
+    uint64_t value1;                // 0x7f8
+};
+
+struct Owner
+{
+    void bnet_UserProcessor_SetUserSessionToken_bnet_Session_Token(const Entry& entry);
+
+    char pad[0x578];
+    Entry m_entry;        // 0x578
+};
+
+void Owner::bnet_UserProcessor_SetUserSessionToken_bnet_Session_Token(const Entry& entry)
+{
+    m_entry = entry;
+}
+}   // namespace ns_bnet_UserProcessor_SetUserSessionToken_bnet_Session_Token
 
 // @f4 0x14264a1d0
 namespace ns_bnet_UserProcessor_ctor {
@@ -86,7 +190,7 @@ namespace bnet_Composite_bnet_ta_ThreadSafe_ctor
 	};
 }
 
-namespace bnet_UserProvider_ctor_bnet_User
+namespace bnet_UserProvider_ctor_User
 {
 	struct Member178
 	{
@@ -118,7 +222,7 @@ namespace bnet
 		virtual void Add();
 		virtual void Remove();
 
-		bnet_UserProvider_ctor_bnet_User::Member178 kMember178;
+		bnet_UserProvider_ctor_User::Member178 kMember178;
 		bnet_impl_WinSRWMutex_ctor::Member188 kMember188;
 		unsigned long long unk190;
 		unsigned char unk198;
@@ -145,7 +249,7 @@ bnet::UserProcessor::UserProcessor(void* apOwner, void* const* apSource)
 // @f4 0x14264a2f0
 namespace ns_bnet_UserProcessor_dtor {
 void eh_vector_destructor_iterator(void* apArray, unsigned __int64 auiSize, int aiCount, void (*apDtor)(void*));
-void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor(void* apSlot);
+void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job(void* apSlot);
 
 namespace bnet {
 class RefCountedObject {
@@ -184,7 +288,7 @@ struct JobQueue {
     IProducerConsumerQueue<Job> Interface;
     JobQueueSlot Slots[2];
 
-    ~JobQueue() { eh_vector_destructor_iterator(Slots, sizeof(JobQueueSlot), 2, bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor); }
+    ~JobQueue() { eh_vector_destructor_iterator(Slots, sizeof(JobQueueSlot), 2, bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job); }
 };
 // Never the final class, so it has no tables of its own.
 struct __declspec(novtable) JobHolder : JobBase_bnet_detail_Composite_dtor { virtual ~JobHolder() {} };

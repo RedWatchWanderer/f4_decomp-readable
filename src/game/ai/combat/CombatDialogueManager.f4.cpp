@@ -12,7 +12,7 @@
 #include "TESForm.h"
 
 // @f4 0x141022f20
-namespace ns_CombatDialogueManager_StartDialogue_Actor_TESObjectREFR_int_int_TESTopicInfo_float {
+namespace ns_CombatDialogueManager_StartDialogue_TESTopicInfo {
 class Actor;
 class CombatBlackboard;
 class CombatController;
@@ -261,9 +261,9 @@ public:
     mutable BSReadWriteLock Lock;  // 0x004
 };
 
-extern CombatDialogueTopicData CombatDialogueTopicDataArray_2[]; // CombatDialogueTopicDataArray
-extern CombatDialogueTopicData DetectionDialogueTopicDataArray_2[]; // DetectionDialogueTopicDataArray
-extern CombatManager* BSTSingletonSDMBase_pinstanceS_75;            // CombatManager::pinstanceS
+extern CombatDialogueTopicData CombatDialogueTopicDataArray[]; // CombatDialogueTopicDataArray
+extern CombatDialogueTopicData DetectionDialogueTopicDataArray[]; // DetectionDialogueTopicDataArray
+extern CombatManager* BSTSingletonSDMBase_pinstanceS_CombatManager;            // CombatManager::pinstanceS
 extern Actor* TESObjectREFR_pPlayerRefr;                    // Actor::pPlayerRefr
 extern const float real_bf800000;               // -1.0f
 
@@ -280,11 +280,11 @@ bool CombatDialogueManager::StartDialogue(Actor* apSpeaker, TESObjectREFR* apTar
     {
     case 3:
         if ((unsigned int)(aiDialogueTopic - 25) <= 20)
-            pTopicData = &CombatDialogueTopicDataArray_2[aiDialogueTopic - 25];
+            pTopicData = &CombatDialogueTopicDataArray[aiDialogueTopic - 25];
         break;
     case 5:
         if ((unsigned int)(aiDialogueTopic - 63) <= 11)
-            pTopicData = &DetectionDialogueTopicDataArray_2[aiDialogueTopic - 63];
+            pTopicData = &DetectionDialogueTopicDataArray[aiDialogueTopic - 63];
         break;
     }
 
@@ -301,7 +301,7 @@ bool CombatDialogueManager::StartDialogue(Actor* apSpeaker, TESObjectREFR* apTar
         {
             if (managerLock.pLock != nullptr && pTopicData != nullptr && pTopicData->pGlobalTimeSetting != nullptr)
             {
-                CombatBlackboard* pBlackboard = BSTSingletonSDMBase_pinstanceS_75->pCombatBlackboard;
+                CombatBlackboard* pBlackboard = BSTSingletonSDMBase_pinstanceS_CombatManager->pCombatBlackboard;
                 if (!pBlackboard->GetValue(*pTopicData->pTimerKey).IsExpired())
                     dialogueResult = 3;
             }
@@ -333,13 +333,13 @@ bool CombatDialogueManager::StartDialogue(Actor* apSpeaker, TESObjectREFR* apTar
     if (dialogueResult == 7 && pTopicData != nullptr && pTopicData->pGlobalTimeSetting != nullptr)
     {
         SettingT<GameSettingCollection>* pGlobalSetting = pTopicData->pGlobalTimeSetting;
-        CombatManager* pCombatManager = BSTSingletonSDMBase_pinstanceS_75;
+        CombatManager* pCombatManager = BSTSingletonSDMBase_pinstanceS_CombatManager;
         pCombatManager->pCombatBlackboard->Set(*pTopicData->pTimerKey, AITimer(AITimer_fTimer, pGlobalSetting->uValue.f));
     }
 
     return bDialogueStarted;
 }
-}   // namespace ns_CombatDialogueManager_StartDialogue_Actor_TESObjectREFR_int_int_TESTopicInfo_float
+}   // namespace ns_CombatDialogueManager_StartDialogue_TESTopicInfo
 
 // @f4 0x1410235c0
 namespace ns_CombatDialogueManager_StartPlayerDialogue {

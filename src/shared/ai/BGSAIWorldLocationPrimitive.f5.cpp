@@ -76,7 +76,7 @@ class Pathing {
 public:
     BSPathingLocation MakePathingLocation(const NiPoint3&, TESObjectCELL*, TESWorldSpace*);
 };
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern float Elevation_z;
 extern const NiTransform NiTransform_IDENTITY;
 template<class T>
@@ -182,7 +182,7 @@ bool BGSAIWorldLocationPrimitive::Resolve() const
             low = TransformPoint(primTransform, bottom);
             NiPoint3 bottomPoint(low);
             NiPoint3 delta = static_cast<const NiPoint3&>(high) - low;
-            Pathing* pathing = BSTSingletonSDMBase_pinstanceS_3;
+            Pathing* pathing = BSTSingletonSDMBase_pinstanceS_Pathing;
             BSPathingLocation pathloc = pathing->MakePathingLocation(bottomPoint, GetParentCell(), GetWorldSpace());
             FindTriangleForLocationFilterCheckDeltaZ filter;
             filter.vtable = FindTriangleForLocationFilterCheckDeltaZ_vftable;

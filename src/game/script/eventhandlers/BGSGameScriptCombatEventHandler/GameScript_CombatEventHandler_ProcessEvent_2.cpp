@@ -6,13 +6,13 @@
 #include <type_traits>
 
 // the per-thread memory context id
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // sets the thread's memory context for a scope
 struct MemoryContextScope
 {
-    explicit MemoryContextScope(uint32_t auiContext) : uiSaved(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiSaved; }
+    explicit MemoryContextScope(uint32_t auiContext) : uiSaved(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiSaved; }
 
     uint32_t uiSaved;
 };
@@ -333,7 +333,7 @@ namespace GameScript
 }
 
 // vftable of the _Func_impl holding the radiation damage lambda
-extern const void* const std_Func_impl_vftable_64[];
+extern const void* const std_Func_impl_vftable_MagicEffectApplyRegistrationList[];
 
 typedef BSTThreadScrapFunction<void(const BSTSmartPointer<GameScript::Internal::MagicEffectApplyRegistrationList>&)> MagicEffectApplyFunction;
 
@@ -354,7 +354,7 @@ struct MagicEffectApplyLambda
 struct __declspec(novtable) MagicEffectApplyLambdaImpl : public MagicEffectApplyFunction::ImplBase
 {
     MagicEffectApplyLambdaImpl(const MagicEffectApplyLambda& arLambda, const BSTThreadScrapSTLAllocator<MagicEffectApplyLambdaImpl>& arAllocator = BSTThreadScrapSTLAllocator<MagicEffectApplyLambdaImpl>())
-        : MagicEffectApplyFunction::ImplBase(std_Func_impl_vftable_64), kLambda(arLambda), kAllocator(arAllocator)
+        : MagicEffectApplyFunction::ImplBase(std_Func_impl_vftable_MagicEffectApplyRegistrationList), kLambda(arLambda), kAllocator(arAllocator)
     {
     }
 
@@ -368,7 +368,7 @@ struct __declspec(novtable) MagicEffectApplyLambdaImpl : public MagicEffectApply
 };
 
 void GameScript_GetFromMapCallAndClear_part(void* apMap, uint64_t auiHandle, int aiIndex);
-inline void GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler_6(BSTHashMap<uint64_t, BSTSmartPointer<GameScript::Internal::MagicEffectApplyRegistrationList>, BSTDefaultScatterTable>& arMap, const uint64_t& arHandle, const MagicEffectApplyLambda& aFunctor)
+inline void GameScript_GetFromMapCallAndClear_lambda_6ceeec5b(BSTHashMap<uint64_t, BSTSmartPointer<GameScript::Internal::MagicEffectApplyRegistrationList>, BSTDefaultScatterTable>& arMap, const uint64_t& arHandle, const MagicEffectApplyLambda& aFunctor)
 {
     GameScript_GetFromMapCallAndClear_part(&arMap, arHandle + 0, 0);
     GameScript_GetFromMapCallAndClear_part(&arMap, arHandle + 1, 7);
@@ -430,7 +430,7 @@ BSEventNotifyControl GameScript::CombatEventHandler::ProcessEvent(const TESMagic
     uint64_t htargetHandle = rPolicy.GetHandleForObject(pTarget->cFormType, pTarget);
     MagicEffectApplyLambda aliasFunctor(this, pTarget, pCaster, pEffect);
     BSAutoLock<BSSpinLock> kLock(MagicEffectApplyLock);
-    GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler_6(MagicEffectApplyEvents, htargetHandle, aliasFunctor);
+    GameScript_GetFromMapCallAndClear_lambda_6ceeec5b(MagicEffectApplyEvents, htargetHandle, aliasFunctor);
     if (pTarget->HasAlias())
     {
         DispatchAndClean<Internal::MagicEffectApplyRegistrationList> dispatchFunctor(rPolicy, MagicEffectApplyEvents, aliasFunctor);

@@ -68,7 +68,7 @@ Object* hkbEventsFromRangeModifierInternalState_ctor(Object* apArg1)
 
 // @f4 0x141de3280
 namespace ns_hkbEventsFromRangeModifierInternalState_dtor {
-class Object_141de0800;
+class Object;
 
 class Allocator {
 public:
@@ -79,10 +79,10 @@ public:
     virtual void unk20(void* block, uint32_t bytes);
 };
 
-extern Object_141de0800 hkContainerHeapAllocator_s_alloc;
+extern Object hkContainerHeapAllocator_s_alloc;
 extern char hkBaseObject_vftable;
 
-struct Object_141de3280 {
+struct LocalObject {
     const void* const* vtable;
     uint64_t unk08;
     void* data;
@@ -90,7 +90,7 @@ struct Object_141de3280 {
     int32_t count;
 };
 
-void hkbEventsFromRangeModifierInternalState_dtor(Object_141de3280* buffer)
+void hkbEventsFromRangeModifierInternalState_dtor(LocalObject* buffer)
 {
     int32_t count = buffer->count;
     buffer->unk18 = 0;
@@ -143,3 +143,41 @@ void hkbEventsFromRangeModifierInternalState_operator_delete(GameObject* object,
     handler->unknown010(object, (unsigned int)index);
 }
 }   // namespace ns_hkbEventsFromRangeModifierInternalState_operator_delete
+
+// @f4 0x142afbf60
+namespace ns_init_hkbEventsFromRangeModifierInternalStateClass {
+extern unsigned char hkbEventsFromRangeModifierInternalStateClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbEventsFromRangeModifierInternalStateClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkbEventsFromRangeModifierInternalStateClass()
+{
+    hkClass_ctor(hkbEventsFromRangeModifierInternalStateClass, "hkbEventsFromRangeModifierInternalState", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkbEventsFromRangeModifierInternalStateClass_Members, 1, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkbEventsFromRangeModifierInternalStateClass
+
+// @f4 0x142afbfd0
+namespace ns_init_hkbEventsFromRangeModifierInternalStateTypeInfo {
+extern const char* hkbEventsFromRangeModifierInternalStateTypeInfo;
+extern const char* hkbEventsFromRangeModifierInternalStateTypeInfo_m_scopedName;
+extern void* hkbEventsFromRangeModifierInternalStateTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkbEventsFromRangeModifierInternalStateTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkbEventsFromRangeModifierInternalStateTypeInfo_m_vtable;
+extern unsigned __int64 hkbEventsFromRangeModifierInternalStateTypeInfo_m_size;
+void* getVtablehkbEventsFromRangeModifierInternalState();
+void finishLoadedObjecthkbEventsFromRangeModifierInternalState(void* apObject);
+void cleanupLoadedObjecthkbEventsFromRangeModifierInternalState(void* apObject);
+
+void init_hkbEventsFromRangeModifierInternalStateTypeInfo()
+{
+	void* pType = getVtablehkbEventsFromRangeModifierInternalState();
+	hkbEventsFromRangeModifierInternalStateTypeInfo = "hkbEventsFromRangeModifierInternalState";
+	hkbEventsFromRangeModifierInternalStateTypeInfo_m_scopedName = "!hkbEventsFromRangeModifierInternalState";
+	hkbEventsFromRangeModifierInternalStateTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbEventsFromRangeModifierInternalState;
+	hkbEventsFromRangeModifierInternalStateTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbEventsFromRangeModifierInternalState;
+	hkbEventsFromRangeModifierInternalStateTypeInfo_m_vtable = pType;
+	hkbEventsFromRangeModifierInternalStateTypeInfo_m_size = 0x20;
+}
+}   // namespace ns_init_hkbEventsFromRangeModifierInternalStateTypeInfo

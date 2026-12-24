@@ -6,7 +6,7 @@
 #include <new>
 
 // @f4 0x141ece160
-namespace ns_hkbComputeDirectionModifier_ctor_void {
+namespace ns_hkbComputeDirectionModifier_ctor {
 struct Object;
 
 struct Object
@@ -27,7 +27,7 @@ extern __m128 g_vectorfConstants_2_m128_f32_0;
 extern unsigned char hkbComputeDirectionModifier_vftable[];
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* hkbComputeDirectionModifier_ctor_void(Object* apArg1)
+void* hkbComputeDirectionModifier_ctor(Object* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x44);
     apArg1->m50 = 1;
@@ -39,10 +39,10 @@ void* hkbComputeDirectionModifier_ctor_void(Object* apArg1)
     apArg1->m90 = 0;
     return apArg1;
 }
-}   // namespace ns_hkbComputeDirectionModifier_ctor_void
+}   // namespace ns_hkbComputeDirectionModifier_ctor
 
 // @f4 0x141ece1c0
-namespace ns_hkbComputeDirectionModifier_ctor_hkbComputeDirectionModifier {
+namespace ns_hkbComputeDirectionModifier_ctor_2 {
 // Stand-in for the Havok object layout (src: PC_PDB_2019 0x141ece1c0).
 // Offsets match hkbComputeDirectionModifier: base data, one modifier byte at
 // +0x50, then the copy-constructed fields from +0x60 onward.
@@ -67,13 +67,13 @@ extern "C" {
     extern char hkbModifier_vftable[];
     extern char hkbComputeDirectionModifier_vftable[];
     extern const __m128 g_vectorfConstants_2_m128_f32_0;
-    void hkbNode_ctor_hkbNode(void* self, const void* that);
+    void hkbNode_ctor(void* self, const void* that);
     void hkString_memCpy(void* dst, const void* src, int count);
 }
 
-extern "C" Ctx* hkbComputeDirectionModifier_ctor_hkbComputeDirectionModifier(Ctx* self, const Ctx* that)
+extern "C" Ctx* hkbComputeDirectionModifier_ctor_2(Ctx* self, const Ctx* that)
 {
-    hkbNode_ctor_hkbNode(self, that);
+    hkbNode_ctor(self, that);
     *(char**)self = hkbModifier_vftable;
     self->m_modifierFlag = that->m_modifierFlag;
     *(char**)self = hkbComputeDirectionModifier_vftable;
@@ -86,7 +86,7 @@ extern "C" Ctx* hkbComputeDirectionModifier_ctor_hkbComputeDirectionModifier(Ctx
     hkString_memCpy(&self->m_verticalOffset, &that->m_verticalOffset, 9);
     return self;
 }
-}   // namespace ns_hkbComputeDirectionModifier_ctor_hkbComputeDirectionModifier
+}   // namespace ns_hkbComputeDirectionModifier_ctor_2
 
 // @f4 0x141ece240
 namespace ns_hkbComputeDirectionModifier_activate {
@@ -146,7 +146,7 @@ namespace ns_hkbComputeDirectionModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbComputeDirectionModifier_ctor_hkbComputeDirectionModifier(uint64_t, uint64_t);
+extern void hkbComputeDirectionModifier_ctor_2(uint64_t, uint64_t);
 
 void hkbComputeDirectionModifier_cloneNode(uint64_t argument1)
 {
@@ -157,7 +157,7 @@ void hkbComputeDirectionModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbComputeDirectionModifier_ctor_hkbComputeDirectionModifier((uint64_t)(value1), (uint64_t)(argument1));
+  hkbComputeDirectionModifier_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
   return;
 }
 }   // namespace ns_hkbComputeDirectionModifier_cloneNode

@@ -1,19 +1,481 @@
 // Functions of bspathfinding/BSPathManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSTArray_inst.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
-#include <new>
-#include <stdlib.h>
 #include "BSTArray.h"
+#include <cstdint>
+#include <windows.h>
+#include "MemoryManager.h"
+#include "Setting.h"
+#include <new>
+#include "BSPathingLocation.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSTArray_inst.h"
+#include <stdlib.h>
+#include <new.h>
 #include <limits.h>
 #include "BSReadWriteLock.h"
-#include "Setting.h"
 #include <intrin.h>
 #include "NiRefObject.h"
-#include <cstdint>
 #include "BSFixedString.h"
 #include <string.h>
+
+// @f4 0x1424a4660
+namespace ns_BSActorPathingMessageQueue_Pop {
+struct LockGuard {
+    explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }
+    ~LockGuard() { if (target) target->Unlock(); }
+    BSSpinLock* target;
+};
+
+template <uint32_t LocalBytes>
+class BSTSmallArrayHeapAllocator {
+public:
+    uint32_t capacity;
+    uint32_t pad04;
+    union {
+        void* heapData;
+        uint8_t localData[LocalBytes];
+    };
+
+    void* Data() {
+        return (capacity & 0x80000000) ? static_cast<void*>(localData) : heapData;
+    }
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    T& operator[](uint32_t a_idx) {
+        return static_cast<T*>(this->Data())[a_idx];
+    }
+    void Remove(uint32_t a_idx, uint32_t a_count);
+};
+
+struct BSTSmartPointerIntrusiveRefCount {};
+
+template <class T, class RefCountPolicy>
+class BSTSmartPointer {
+public:
+    T* m_ptr;
+    const BSTSmartPointer& operator=(const BSTSmartPointer& a_rhs);
+};
+
+class BSPathingSolution;
+
+struct RefCountedObj {
+    virtual ~RefCountedObj();
+    long m_refCount;
+};
+
+template <class T>
+class SmartPtr {
+public:
+    T* m_ptr;
+    SmartPtr& operator=(const SmartPtr& a_rhs) {
+        T* next = a_rhs.m_ptr;
+        T* prev = m_ptr;
+        if (next != prev) {
+            if (next) {
+                _InterlockedIncrement(&next->m_refCount);
+            }
+            m_ptr = next;
+            if (prev && _InterlockedDecrement(&prev->m_refCount) == 0) {
+                delete prev;
+            }
+        }
+        return *this;
+    }
+};
+
+class BSActorPathingMessage {
+public:
+    uint32_t m_unk00;
+    uint32_t m_unk04;
+    SmartPtr<RefCountedObj> m_unk08;
+    BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> m_solution;
+
+    BSActorPathingMessage& operator=(const BSActorPathingMessage& a_rhs) {
+        m_unk00 = a_rhs.m_unk00;
+        m_unk08 = a_rhs.m_unk08;
+        m_solution = a_rhs.m_solution;
+        return *this;
+    }
+};
+
+class Target {
+public:
+    uint64_t m_unk00;
+    BSTArray<BSActorPathingMessage, BSTSmallArrayHeapAllocator<24> > m_messages;
+    BSSpinLock m_lock;
+
+    bool PopMessage(BSActorPathingMessage& a_out);
+};
+
+bool Target::PopMessage(BSActorPathingMessage& a_out) {
+    LockGuard guard(&m_lock);
+    bool has = (m_messages.size != 0);
+    if (has) {
+        a_out = m_messages[0];
+        m_messages.Remove(0, 1);
+    }
+    return has;
+}
+}   // namespace ns_BSActorPathingMessageQueue_Pop
+
+// @f4 0x1424a48e0
+namespace ns_BSPathManager_Initialize {
+// Sets the thread's memory context for the life of the object.
+class ScopedMemoryContext
+{
+public:
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPreviousContext(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPreviousContext; }
+
+    uint32_t uiPreviousContext;
+};
+
+// src: PC_PDB_2019 (BSThread::Initialize, SetThreadPriority)
+class BSThread
+{
+public:
+    enum StackSize
+    {
+        STACK_SIZE_64K = 0x10000,
+    };
+
+    bool Initialize(StackSize aeStackSize, const char* apName);
+    void SetThreadPriority(int aiPriority);
+};
+
+// The pathing server thread (0x5b80 bytes). src: PC_PDB_2019 for the class name and its constructor; the PDB block
+// gives no layout, so the members used here have reasoned names.
+class PathManagerImpl : public BSThread
+{
+public:
+    PathManagerImpl();
+
+    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+
+    // Forgets the request being served and the request counters.
+    void ClearRequests()
+    {
+        pCurrentRequest = 0;
+        uiRequestCount = 0;
+        bStopping = false;
+        uiProcessedCount = 0;
+    }
+
+    // Makes the thread wait for its wake event (if it is not waiting already) and clears its request state.
+    // Q14: the state is cleared on both paths, as in the game (its compiler keeps one zero register for these
+    // stores, which a single shared tail does not give)
+    void WaitForRequests()
+    {
+        if (bWaiting)
+        {
+            ClearRequests();
+            return;
+        }
+        ResetEvent(hWakeEvent);
+        bWaiting = true;
+        ClearRequests();
+    }
+
+    char unknown_0000[0x68];
+    HANDLE hWakeEvent;              // 0x68
+    char unknown_0070[4];
+    bool bWaiting;                  // 0x74
+    char unknown_0075[0x23];
+    void* pCurrentRequest;          // 0x98
+    char unknown_00a0[8];
+    unsigned int uiRequestCount;    // 0xa8
+    bool bStopping;                 // 0xac
+    char unknown_00ad[0xb];
+    unsigned int uiProcessedCount;  // 0xb8
+    char unknown_00bc[0x5b80 - 0xbc];
+};
+
+// A timer pair the path manager owns (sizes from the PDB layout of BSPathManager).
+struct BSPrecisionTimer { char unknown_0000[0x10]; };
+struct BSPerformanceTimer { char unknown_0000[1]; };
+
+// src: PC_PDB_2019 (BSPathManager)
+class BSPathManager
+{
+public:
+    bool Initialize();
+
+    PathManagerImpl* pImpl;                // 0x00
+    BSPrecisionTimer UpdateTimer;          // 0x08
+    BSPerformanceTimer PerformanceTimer;   // 0x18
+    bool bForceImmediate;                  // 0x19
+};
+
+// Creates the pathing server thread ("Pathing Server", lowest priority) and leaves it waiting with no request.
+// src: PC_PDB_2019 0x1424a48e0
+bool BSPathManager::Initialize()
+{
+    ScopedMemoryContext kContext(0x4a);
+    PathManagerImpl* pNewImpl = new PathManagerImpl;
+    pImpl = pNewImpl;
+    pNewImpl->Initialize(BSThread::STACK_SIZE_64K, "Pathing Server");
+    pNewImpl->SetThreadPriority(-1);
+    pNewImpl->WaitForRequests();
+    return true;
+}
+}   // namespace ns_BSPathManager_Initialize
+
+// @f4 0x1424a4ab0
+namespace ns_BSPathManager_BuildPath {
+extern __declspec(thread) unsigned etMemContextS;
+extern bool bDisableUnloadedPathsSC_uValue_str, bBackgroundPathing_uValue_str;
+struct MemoryContext {
+  unsigned previous;
+  MemoryContext() : previous(etMemContextS) { etMemContextS = 74; }
+  ~MemoryContext() { etMemContextS = previous; }
+};
+
+template <class T, template <class> class P = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+  T *pPtr;
+  BSTSmartPointer() : pPtr(0) {}
+  explicit BSTSmartPointer(T *p) : pPtr(p) {
+    if (pPtr)
+      pPtr->AddRef();
+  }
+  BSTSmartPointer(const BSTSmartPointer &s) : pPtr(s.pPtr) {
+    if (pPtr)
+      pPtr->AddRef();
+  }
+  BSTSmartPointer &operator=(const BSTSmartPointer &rhs) {
+    if (pPtr != rhs.pPtr) {
+      if (pPtr)
+        pPtr->Release();
+      T *p = rhs.pPtr;
+      if (p)
+        p->AddRef();
+      pPtr = p;
+    }
+    return *this;
+  }
+  ~BSTSmartPointer() {
+    if (pPtr)
+      pPtr->Release();
+  }
+};
+
+class BSPathingCell : public BSIntrusiveRefCounted {
+public:
+  virtual ~BSPathingCell();
+  // The cell test calls slot 10. Slots 1 through 9 are unused here.
+  virtual void CellOperation1() = 0;
+  virtual void CellOperation2() = 0;
+  virtual void CellOperation3() = 0;
+  virtual void CellOperation4() = 0;
+  virtual void CellOperation5() = 0;
+  virtual void CellOperation6() = 0;
+  virtual void CellOperation7() = 0;
+  virtual void CellOperation8() = 0;
+  virtual void CellOperation9() = 0;
+  virtual bool IsExterior() = 0;
+  void AddRef() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
+  void Release() {
+    if (!_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)))
+      delete this;
+  }
+};
+
+// GetCell returns a reference. Each caller retains the cell it reads.
+extern const BSTSmartPointer<BSPathingCell> &BSPathingLocation_GetCell(const BSPathingLocation *self);
+struct CellRef {
+  BSPathingCell *pPtr;
+  explicit CellRef(const BSPathingLocation &location) : pPtr(BSPathingLocation_GetCell(&location).pPtr) {
+    if (pPtr)
+      pPtr->AddRef();
+  }
+  ~CellRef() {
+    if (pPtr)
+      pPtr->Release();
+  }
+};
+
+struct BSPathingStart {
+  BSPathingLocation Location;
+  float Tangent;
+};
+
+struct BSPathingGoal {
+  NiPoint3 TargetPoint;
+  float fTargetAngleTolerance;
+  BSPathingLocation Location;
+  float fZDelta, fGoalRadius, fNormalizedSpeedAtGoal;
+};
+
+struct BSPathingSearchParameters {
+  float fPreferredCostFactor, fTangentSmoothingFactor;
+  unsigned short uiRetryCount, uiFlags;
+  bool Test(unsigned char bit) const { return ((uiFlags >> bit) & 1) != 0; }
+};
+
+class BSPathingRequest : public BSIntrusiveRefCounted {
+public:
+  virtual ~BSPathingRequest();
+  char requestState[4];
+  BSPathingStart Start;
+  BSPathingGoal Goal;
+  char Restrictions[0x18];
+  BSPathingSearchParameters SearchParameters;
+  void AddRef() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
+  void Release() {
+    if (!_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)))
+      delete this;
+  }
+};
+
+class BSPathingSolution : public BSIntrusiveRefCounted {
+public:
+  char nodesAndGoal[172];
+  BSPathingSolution();
+  static void *
+  operator new(size_t size) throw() { // Q14: Allocation can return null before construction.
+    return MemoryManager::Instance().Allocate(size, 0, false);
+  }
+  void AddRef() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
+  void Release();
+};
+
+extern void BSPathingSolution_dtor(BSPathingSolution *);
+inline void BSPathingSolution::Release() {
+  if (!_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount))) {
+    BSPathingSolution_dtor(this);
+    MemoryManager::Instance().Deallocate(this, false);
+  }
+}
+class BSActorPathingMessage {
+public:
+  unsigned type;
+  BSTSmartPointer<BSPathingRequest> request;
+  BSTSmartPointer<BSPathingSolution> solution;
+  BSActorPathingMessage() : type(1) {}
+};
+
+extern char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_vftable[];
+class BSActorPathingMessageQueue {
+public:
+  bool Push(const BSActorPathingMessage &);
+  char refState[8];
+  struct Messages {
+    unsigned capacity;
+    union {
+      char local[24];
+      BSActorPathingMessage *heap;
+    } storage;
+    BSTArrayBase count;
+    void Add(const BSActorPathingMessage &m) {
+      struct {
+        void *table;
+        Messages *allocator;
+      } functor = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_vftable, this};
+
+      unsigned i =
+          count.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor &>(functor),
+                                 capacity & 0x7fffffff, sizeof(m));
+      if (i != ~0u) {
+        BSActorPathingMessage *data = (capacity & 0x80000000u)
+                                          ? reinterpret_cast<BSActorPathingMessage *>(storage.local)
+                                          : storage.heap;
+        new (data + i) BSActorPathingMessage(m);
+      }
+    }
+  } MessagesA;
+  BSSpinLock MessagesALock;
+};
+
+class PathManagerImpl {
+public:
+  bool BuildPath(const BSTSmartPointer<BSPathingRequest> &,
+                 const BSTSmartPointer<BSActorPathingMessageQueue> &);
+};
+
+class BSPathing {
+public:
+  bool BuildPath(const BSTSmartPointer<BSPathingRequest> &,
+                 const BSTSmartPointer<BSPathingSolution> &);
+};
+
+extern BSPathing *BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
+struct PathingDefaults {
+  char state[48];
+  BSTSmartPointer<BSPathingSolution> failedSolution;
+};
+
+extern PathingDefaults *BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS;
+typedef BSTSmartPointer<BSPathingSolution> SolutionPtr;
+// The queued failure path calls the out-of-line assignment operator.
+extern const SolutionPtr &BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(SolutionPtr *self, const SolutionPtr &aRhs);
+
+struct BSPrecisionTimer {
+  long long iStartTime, iTargetTime;
+};
+
+struct BSPerformanceTimer {};
+
+class BSPathManager {
+public:
+  PathManagerImpl *pImpl;
+  BSPrecisionTimer UpdateTimer;
+  BSPerformanceTimer PerformanceTimer;
+  bool bForceImmediate;
+  bool BuildPath(const BSTSmartPointer<BSPathingRequest> &,
+                 const BSTSmartPointer<BSActorPathingMessageQueue> &, bool);
+};
+
+// src: PC_PDB_2019 0x1424a4ab0
+bool BSPathManager::BuildPath(const BSTSmartPointer<BSPathingRequest> &aspRequest,
+                              const BSTSmartPointer<BSActorPathingMessageQueue> &aspMessageQueue,
+                              bool abQueueIfPossible) {
+  MemoryContext context;
+  bool success = true;
+  if (bDisableUnloadedPathsSC_uValue_str) {
+    CellRef start(aspRequest.pPtr->Start.Location);
+    BSPathingCell *goal = BSPathingLocation_GetCell(&aspRequest.pPtr->Goal.Location).pPtr;
+    if (goal)
+      goal->AddRef();
+    success = start.pPtr &&
+              (start.pPtr->IsExterior() ||
+               (!start.pPtr->IsExterior() && goal && goal->IsExterior()) || start.pPtr == goal);
+    if (goal)
+      goal->Release();
+  }
+
+  if (success) {
+    if (bBackgroundPathing_uValue_str && abQueueIfPossible && !bForceImmediate &&
+        !aspRequest.pPtr->SearchParameters.Test(9)) {
+      success = pImpl->BuildPath(aspRequest, aspMessageQueue);
+      if (!success) {
+        BSActorPathingMessage message;
+        message.request = aspRequest;
+        BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&message.solution, BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->failedSolution);
+        aspMessageQueue.pPtr->Push(message);
+      }
+    } else {
+      BSTSmartPointer<BSPathingSolution> spsolution(new BSPathingSolution);
+      BSActorPathingMessage message;
+      message.request = aspRequest;
+      message.solution = spsolution;
+      message.type = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->BuildPath(aspRequest, spsolution) ? 0 : 1;
+      {
+        BSActorPathingMessageQueue *queue = aspMessageQueue.pPtr;
+        BSAutoLock<BSSpinLock> guard(queue->MessagesALock);
+        queue->MessagesA.Add(message);
+      }
+      success = true;
+    }
+  }
+  return success;
+}
+}   // namespace ns_BSPathManager_BuildPath
 
 // @f4 0x1424a5090
 namespace ns_BSPathManager_RequestPause {
@@ -25,12 +487,12 @@ public:
 };
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -60,12 +522,12 @@ public:
 };
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -95,12 +557,12 @@ public:
 };
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -130,12 +592,12 @@ public:
 };
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -165,12 +627,12 @@ public:
 };
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -192,11 +654,11 @@ void BSPathManager::CompleteAllBackgroundPaths()
 
 // @f4 0x1424a5820
 namespace ns_PathingTaskData_Process {
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
     unsigned previous;
-    MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 74; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    MemoryContext() : previous(etMemContextS) { etMemContextS = 74; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 
 class BSPathingRequest {
@@ -403,13 +865,256 @@ void PathingTaskData::Process() {
 }
 }   // namespace ns_PathingTaskData_Process
 
+// @f4 0x1424a60d0
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_PathingTaskData_ProcessPhysicsPathingTask {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+class BSPathingRequest;
+class BSPathingSolution;
+class BSActorPathingMessageQueue;
+class BSPathingNode;
+class PathManagerImpl;
+
+struct BSTSmartPointerIntrusiveRefCount;
+
+template <class T, class Policy>
+class BSTSmartPointer
+{
+public:
+    T* pPtr;
+};
+
+enum RAYCASTPATH_RESULT
+{
+    RAYCASTPATH_RESULT_0 = 0
+};
+
+enum RAYCAST_REQUEST_TYPE
+{
+    RAYCAST_REQUEST_TYPE_0 = 0
+};
+
+struct BSRayCastPathRequest
+{
+    RAYCAST_REQUEST_TYPE eType;
+    uint8_t unknown004[4];
+    BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spInitialPathRequest;
+    uint8_t unknown018[0x70];
+};
+
+struct BSRayCastPath
+{
+    RAYCAST_REQUEST_TYPE eType;
+    RAYCASTPATH_RESULT eResult;
+    BSTArray<BSPathingNode, BSTArrayHeapAllocator> Nodes;
+};
+
+class BSPathingSearchRayCast
+{
+public:
+    BSPathingSearchRayCast(float fMaxTime);
+    virtual ~BSPathingSearchRayCast();
+    RAYCASTPATH_RESULT BuildPath(BSRayCastPathRequest& request, BSRayCastPath& path);
+
+private:
+    uint8_t unknown008[0xc0];
+};
+
+class BSPathing
+{
+public:
+    bool BuildPath(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& spRequest, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& spSolution);
+};
+
+extern BSPathing* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS; // pathing singleton instance pointer
+extern float BSPrecisionTimer_fFrequencyMS; // BSPrecisionTimer::fFrequencyMS
+extern float BSPrecisionTimer_fFrequencyMSRecip; // BSPrecisionTimer::fFrequencyMSRecip
+extern float real_7f7fffff;
+
+class BSPrecisionTimer
+{
+public:
+    static __int64 GetTimer();
+
+    void Reset(float aSeconds)
+    {
+        iStartTime = GetTimer();
+        iTargetTime = (__int64)(BSPrecisionTimer_fFrequencyMS * aSeconds);
+    }
+
+    bool Check() const
+    {
+        return iTargetTime != 0 && GetTimer() - iStartTime > iTargetTime;
+    }
+
+    float RemainingTime() const
+    {
+        if (iTargetTime != 0)
+            return (float)(iStartTime + iTargetTime - GetTimer()) * BSPrecisionTimer_fFrequencyMSRecip;
+        return real_7f7fffff;
+    }
+
+    __int64 iStartTime;
+    __int64 iTargetTime;
+};
+
+struct BSPerformanceTimer
+{
+    uint8_t unknown000;
+};
+
+class BSPathManager
+{
+public:
+    BSPathManager()
+    {
+        UpdateTimer.iStartTime = 0;
+        UpdateTimer.iTargetTime = 0;
+        bForceImmediate = false;
+        pImpl = 0;
+    }
+    ~BSPathManager();
+
+    static BSPathManager* QInstance();
+
+    void SetUpdateTime(float aSeconds) { UpdateTimer.Reset(aSeconds); }
+    bool CheckUpdateTime() const { return UpdateTimer.Check(); }
+    float QUpdateTimeRemaining() const
+    {
+        if (UpdateTimer.iTargetTime != 0)
+            return (float)(UpdateTimer.iStartTime + UpdateTimer.iTargetTime - BSPrecisionTimer::GetTimer()) * BSPrecisionTimer_fFrequencyMSRecip;
+        return real_7f7fffff;
+    }
+
+    PathManagerImpl* pImpl;
+    BSPrecisionTimer UpdateTimer;
+    BSPerformanceTimer PerformanceTimer;
+    bool bForceImmediate;
+};
+
+extern BSPathManager BSPathManager_QInstance_instance; // the path manager instance (src: PC_PDB_2019 0x14000e820)
+extern unsigned int BSPathManager_QInstance_local_static_guard;
+void atexit_BSPathManager_QInstance_instance(); // dynamic atexit destructor for 'instance' (src: PDB 1.10.155)
+
+// Q14: the function-local static of this function, written out as the compiler generates it (guard bit,
+// construction, registration), because its symbols are only known as placeholders.
+BSPathManager* BSPathManager::QInstance()
+{
+    if ((BSPathManager_QInstance_local_static_guard & 1) == 0)
+    {
+        BSPathManager_QInstance_local_static_guard |= 1;
+        new (&BSPathManager_QInstance_instance) BSPathManager();
+        atexit(atexit_BSPathManager_QInstance_instance);
+    }
+    return &BSPathManager_QInstance_instance;
+}
+
+enum MEM_CONTEXT
+{
+    MEM_CONTEXT_0 = 0
+};
+
+// Scoped guard that files allocations under one memory context for its lifetime.
+class AutoMemContext
+{
+public:
+    AutoMemContext(MEM_CONTEXT eContext, bool bOverridable, const char* apFile, int aiLine)
+        : iOldMemContext((MEM_CONTEXT)etMemContextS)
+    {
+        etMemContextS = eContext;
+    }
+    ~AutoMemContext() { etMemContextS = iOldMemContext; }
+
+    MEM_CONTEXT iOldMemContext;
+};
+
+class IPathBuilder
+{
+public:
+    virtual ~IPathBuilder();
+    virtual bool BuildPath() = 0;
+    virtual bool CheckSearchFinished() const = 0;
+};
+
+class PathingTaskData : public BSIntrusiveRefCounted
+{
+public:
+    static void ProcessPhysicsPathingTask(void* apData);
+
+    BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;
+    BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spSolution;
+    IPathBuilder* pPathBuilder;
+    PathingTaskData* pNext;
+    BSSpinLock RayCastLock;
+    BSTArray<BSRayCastPathRequest*, BSTArrayHeapAllocator> RayCastRequests;
+    BSTArray<BSRayCastPath*, BSTArrayHeapAllocator> RayCastPaths;
+    BSTSmartPointer<BSActorPathingMessageQueue, BSTSmartPointerIntrusiveRefCount> spMessageQueue;
+    bool bWaitingForRayCasts;
+    bool bWaitingForHavokPath;
+    bool bRunning;
+    bool bYielding;
+    bool bAttachFailed;
+    bool bFirstOfJobBatch;
+};
+
+// src: PC_PDB_2019 0x1424a60d0
+void PathingTaskData::ProcessPhysicsPathingTask(void* apData)
+{
+    AutoMemContext memContext((MEM_CONTEXT)74, false, 0, 0);
+    PathingTaskData* pTaskData = static_cast<PathingTaskData*>(apData);
+
+    if (pTaskData->bFirstOfJobBatch)
+        BSPathManager::QInstance()->SetUpdateTime(5.0f);
+
+    if (BSPathManager::QInstance()->CheckUpdateTime())
+        return;
+
+    if (pTaskData->bWaitingForRayCasts)
+    {
+        if (pTaskData->RayCastPaths.size > 0)
+        {
+            BSAutoLock<BSSpinLock> lock(pTaskData->RayCastLock);
+            RAYCASTPATH_RESULT eResult = (RAYCASTPATH_RESULT)1;
+            unsigned int uiRayCastIndex = 0;
+            while (pTaskData->bWaitingForRayCasts && eResult != 0)
+            {
+                if (BSPathManager::QInstance()->CheckUpdateTime())
+                    break;
+
+                BSPathingSearchRayCast rayCastSearch(BSPathManager::QInstance()->QUpdateTimeRemaining());
+
+                eResult = static_cast<BSRayCastPath**>(pTaskData->RayCastPaths.QBuffer())[uiRayCastIndex]->eResult;
+                if (eResult == 0)
+                    eResult = rayCastSearch.BuildPath(*static_cast<BSRayCastPathRequest**>(pTaskData->RayCastRequests.QBuffer())[uiRayCastIndex], *static_cast<BSRayCastPath**>(pTaskData->RayCastPaths.QBuffer())[uiRayCastIndex]);
+
+                bool& rbWaiting = pTaskData->bWaitingForRayCasts;
+                rbWaiting = eResult == 0 || ++uiRayCastIndex < pTaskData->RayCastRequests.size;
+            }
+        }
+        else
+        {
+            pTaskData->bWaitingForRayCasts = false;
+        }
+    }
+    else if (pTaskData->bWaitingForHavokPath)
+    {
+        BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->BuildPath(pTaskData->spRequest, pTaskData->spSolution);
+        pTaskData->bWaitingForHavokPath = pTaskData->pPathBuilder && !pTaskData->pPathBuilder->CheckSearchFinished();
+    }
+
+    pTaskData->bAttachFailed = true;
+}
+}   // namespace ns_PathingTaskData_ProcessPhysicsPathingTask
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+
 // @f4 0x1424a6420
 namespace ns_PathingTaskData_GetRayCastPath {
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned saved;
-  MemoryContext(unsigned id) : saved(etMemContextS_2) { etMemContextS_2 = id; }
-  ~MemoryContext() { etMemContextS_2 = saved; }
+  MemoryContext(unsigned id) : saved(etMemContextS) { etMemContextS = id; }
+  ~MemoryContext() { etMemContextS = saved; }
 };
 class BSPathingLocation {
 public:
@@ -462,7 +1167,7 @@ struct BSRayCastPath {
   RAYCASTPATH_RESULT eResult;
   BSTArray<BSPathingNode> Nodes;
 };
-extern bool BSTArray_CopyTo_BSTArray_BSPathingNode_BSScrapArrayAllocator(void *, void *);
+extern bool BSTArray_CopyTo_BSPathManager(void *, void *);
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 class MemoryManager;
@@ -507,7 +1212,7 @@ PathingTaskData::GetRayCastPath(const BSPathingLocation &aStartLocation,
         bYielding = true;
         break;
       case Success:
-        BSTArray_CopyTo_BSTArray_BSPathingNode_BSScrapArrayAllocator(&p->Nodes, &aRetPath);
+        BSTArray_CopyTo_BSPathManager(&p->Nodes, &aRetPath);
         break;
       case Failure:
         break;
@@ -544,11 +1249,11 @@ PathingTaskData::GetRayCastPath(const BSPathingLocation &aStartLocation,
 
 // @f4 0x1424a6770
 namespace ns_PathingTaskData_GetRayCastPathToNavmesh {
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned saved;
-  MemoryContext(unsigned id) : saved(etMemContextS_2) { etMemContextS_2 = id; }
-  ~MemoryContext() { etMemContextS_2 = saved; }
+  MemoryContext(unsigned id) : saved(etMemContextS) { etMemContextS = id; }
+  ~MemoryContext() { etMemContextS = saved; }
 };
 class BSPathingLocation {
 public:
@@ -601,8 +1306,8 @@ struct BSRayCastPath {
   RAYCASTPATH_RESULT eResult;
   BSTArray<BSPathingNode> Nodes;
 };
-extern bool BSTArray_CopyTo_BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator(const void *, void *);
-extern bool BSTArray_CopyTo_BSTArray_BSPathingNode_BSScrapArrayAllocator(void *, void *);
+extern bool BSTArray_CopyTo_BSNavmeshEdgeLocation(const void *, void *);
+extern bool BSTArray_CopyTo_BSPathManager(void *, void *);
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 class MemoryManager;
@@ -648,7 +1353,7 @@ PathingTaskData::GetRayCastPathToNavmesh(
         bYielding = true;
         break;
       case Success:
-        BSTArray_CopyTo_BSTArray_BSPathingNode_BSScrapArrayAllocator(&p->Nodes, &aRetPath);
+        BSTArray_CopyTo_BSPathManager(&p->Nodes, &aRetPath);
         break;
       case Failure:
         break;
@@ -670,7 +1375,7 @@ PathingTaskData::GetRayCastPathToNavmesh(
       delete old;
   }
   req->GoalLocation = aGoalLocation;
-  BSTArray_CopyTo_BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator(&aEdges, &req->Edges);
+  BSTArray_CopyTo_BSNavmeshEdgeLocation(&aEdges, &req->Edges);
   req->eType = abStart ? 0 : 1;
   BSRayCastPath *path = allocatePathObject<BSRayCastPath>();
   path->eType = req->eType;
@@ -790,8 +1495,8 @@ struct TaskEntry {
 };
 struct NoOpPreviousValueFunctor {};
 // Both table operations receive the kernel as their first argument.
-extern TaskEntry *BSTScatterTableKernel_GetNewEntry_BSPathManager(RequestTable *, TaskEntry *);
-extern void BSTScatterTableBase_Rehash_BSPathManager(RequestTable *);
+extern TaskEntry *BSTScatterTableKernel_GetNewEntry_PathingTaskData(RequestTable *, TaskEntry *);
+extern void BSTScatterTableBase_Rehash_PathingTaskData(RequestTable *);
 struct RequestTable {
   unsigned policy, capacity, freeCount, lastFree;
   TaskEntry *sentinel;
@@ -845,7 +1550,7 @@ bool BSTScatterTableKernel_SetAt_BSPathManager(RequestTable *self, TaskEntry *ap
         current = current->next;
       } while (current != self->sentinel);
       if (!result) {
-        TaskEntry *available = BSTScatterTableKernel_GetNewEntry_BSPathManager(self, apTable);
+        TaskEntry *available = BSTScatterTableKernel_GetNewEntry_PathingTaskData(self, apTable);
         if (available) {
           unsigned hash;
           BSCRC32::GenerateCRC(hash, reinterpret_cast<size_t>(slot->key), 0);
@@ -871,7 +1576,7 @@ __forceinline void RequestTable::SetAt(BSPathingRequest *const &key, const TaskP
   unsigned hash = Hash(key);
   NoOpPreviousValueFunctor previous;
   while (!BSTScatterTableKernel_SetAt_BSPathManager(this, entries, hash, key, value, previous))
-    BSTScatterTableBase_Rehash_BSPathManager(this);
+    BSTScatterTableBase_Rehash_PathingTaskData(this);
 }
 struct PathManagerServer {
   char workerState[0x58];
@@ -899,7 +1604,7 @@ struct PathManagerServer {
       task->bAttachFailed = true;
   }
 };
-extern Setting iMaxQueuedPathingRequests_2;
+extern Setting iMaxQueuedPathingRequests;
 class PathManagerImpl {
   PathManagerServer Server;
   BSSpinLock TaskletsCompleteQueueLock;
@@ -929,7 +1634,7 @@ public:
 bool PathManagerImpl::BuildPath(const RequestPtr &aspRequest,
                                 const QueuePtr &aspMessageQueue) {
   RequestTable &map = RequestToTaskletDataMap.kernel;
-  if (map.capacity - map.freeCount >= iMaxQueuedPathingRequests_2.uValue.u &&
+  if (map.capacity - map.freeCount >= iMaxQueuedPathingRequests.uValue.u &&
       !aspRequest.ptr->SearchParameters.IsFlagSet(6))
     return false;
   struct BuildResult {
@@ -1136,7 +1841,7 @@ public:
     NiNode* spRoot;
 };
 
-extern BSNavmeshRender* BSTSingletonSDMBase_pinstanceS_358;
+extern BSNavmeshRender* BSTSingletonSDMBase_pinstanceS_BSNavmeshRender;
 
 template <class T>
 class BSTMessageQueue {
@@ -1347,16 +2052,16 @@ void PathManagerImpl::Update(BSJobs::JobList* apPhysicsPathingJobList)
     BSTMessageQueue<NiPointer<NiAVObject> >& rRemove = PathsToRemove;
     while (rRemove.TryPop(spnode)) {
         bChanged = true;
-        BSTSingletonSDMBase_pinstanceS_358->spRoot->DetachChild(spnode);
+        BSTSingletonSDMBase_pinstanceS_BSNavmeshRender->spRoot->DetachChild(spnode);
     }
     BSTMessageQueue<NiPointer<NiAVObject> >& rDraw = PathsToDraw;
     while (rDraw.TryPop(spnode)) {
         bChanged = true;
-        BSTSingletonSDMBase_pinstanceS_358->spRoot->AttachChild(spnode, true);
+        BSTSingletonSDMBase_pinstanceS_BSNavmeshRender->spRoot->AttachChild(spnode, true);
     }
     if (bChanged) {
         NiUpdateData updateData;
-        BSTSingletonSDMBase_pinstanceS_358->spRoot->Update(updateData);
+        BSTSingletonSDMBase_pinstanceS_BSNavmeshRender->spRoot->Update(updateData);
     }
 }
 }   // namespace ns_PathManagerImpl_Update
@@ -1946,13 +2651,13 @@ void PathManagerImpl_CompleteAllBackgroundPaths(Cls* pThis) {
 namespace ns_PathManagerImpl_SetRequestPathBuilder {
 // PathManagerImpl::SetRequestPathBuilder (0x1424a8050): hands a path builder to the task data of a pathing request.
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // the thread's memory context id
+extern __declspec(thread) unsigned int etMemContextS;   // the thread's memory context id
 
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope
 {
-    MemoryContextScope(unsigned int auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(unsigned int auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     unsigned int uiPrevious;
 };
@@ -2364,7 +3069,7 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
                                                                       8> >
 {
 public:
-    bool BSTHashMapBase_Remove_BGSGameScriptQuestCallbackMgr_3(const Key& akKey);     // BSTHashMapBase<...>::Remove
+    bool BSTHashMapBase_Remove_WaitingOnQuestStageScripts(const Key& akKey);     // BSTHashMapBase<...>::Remove
 };
 
 struct BSTSmartPointerIntrusiveRefCount
@@ -2976,7 +3681,7 @@ void PathManagerImpl::ProcessTaskletMessages()
 }   // namespace ns_PathManagerImpl_ProcessTaskletMessages
 
 // @f4 0x1424a9ac0
-namespace ns_BSTObjectArena_dtor_BSPathManager {
+namespace ns_BSTObjectArena_dtor_PathingTaskData {
 // The page allocator of an object arena: pages from the scrap heap.  src: PC_PDB_2019 (class name)
 // Its base: holds the scrap heap.  src: PC_PDB_2019 (class name)
 struct BSTObjectArenaScrapAllocBase {
@@ -3148,7 +3853,7 @@ BSTObjectArena<BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRefCount
 {
     Clear(true);
 }
-}   // namespace ns_BSTObjectArena_dtor_BSPathManager
+}   // namespace ns_BSTObjectArena_dtor_PathingTaskData
 
 // @f4 0x1424aa0b0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -3312,6 +4017,296 @@ namespace
 }
 }   // namespace ns_ClearDataMapFunctor_operator_call
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x1424ac150
+namespace ns_PathManagerServer_ThreadProc {
+typedef void *HANDLE;
+extern "C" __declspec(dllimport) unsigned long __stdcall
+WaitForSingleObjectEx(HANDLE, unsigned long, int);
+extern "C" __declspec(dllimport) unsigned long __stdcall
+WaitForSingleObject(HANDLE, unsigned long);
+extern "C" __declspec(dllimport) int __stdcall SetEvent(HANDLE);
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern unsigned MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
+class PathingTaskData;
+extern void PathingTaskData_dtor(PathingTaskData *);
+extern void PathingTaskData_Process(PathingTaskData *);
+class PathingTaskData {
+public:
+  long references;
+  char pathState[0x1c];
+  PathingTaskData *pNext;
+  char requestState[0x43];
+  bool bYielding;
+  void release() {
+    if (!_InterlockedDecrement(&references)) {
+      PathingTaskData_dtor(this);
+      if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+      MemoryManager_Instance_cbuffer.Deallocate(this, false);
+    }
+  }
+};
+class TaskPointer {
+public:
+  PathingTaskData *ptr;
+  TaskPointer() : ptr(0) {}
+  ~TaskPointer() {
+    if (ptr)
+      ptr->release();
+  }
+  void assign(PathingTaskData *next) {
+    if (next != ptr) {
+      PathingTaskData *old = ptr;
+      if (next)
+        _InterlockedIncrement(&next->references);
+      ptr = next;
+      if (old)
+        old->release();
+    }
+  }
+};
+struct SafeSleep {
+  unsigned count;
+  SafeSleep() : count(0) {}
+  void wait() {
+    if (count < 10000) {
+      ++count;
+      Sleep(0);
+    } else
+      Sleep(1);
+  }
+};
+struct QueueLock {
+  volatile long value;
+  void acquire() {
+    SafeSleep backoff;
+    while (_InterlockedCompareExchange(&value, 1, 0)) {
+      backoff.wait();
+    }
+    _mm_mfence();
+  }
+  void release() {
+    _mm_mfence();
+    _InterlockedExchange(&value, 0);
+  }
+};
+template <class Mutex> struct AutoLock {
+  Mutex *held;
+  AutoLock(Mutex &m) : held(&m) { held->acquire(); }
+  ~AutoLock() {
+    if (held)
+      held->release();
+  }
+};
+namespace {
+class PathManagerServer {
+  char threadState[0x48];
+  PathingTaskData *head;
+  PathingTaskData **tail;
+  HANDLE workReady, idle;
+  QueueLock queueLock;
+  bool paused;
+  bool stopping;
+  bool pop(TaskPointer &current) {
+    PathingTaskData *item = head;
+    bool found = item != 0;
+    current.assign(item);
+    if (found) {
+      _InterlockedDecrement(&item->references);
+      if (item->pNext)
+        head = item->pNext;
+      else {
+        head = 0;
+        tail = &head;
+      }
+    }
+    return found;
+  }
+
+public:
+  virtual unsigned ThreadProc();
+};
+
+// src: PC_PDB_2019 0x1424ac150
+unsigned PathManagerServer::ThreadProc() {
+  while (!stopping) {
+    WaitForSingleObjectEx(workReady, ~0ul, 0);
+    TaskPointer current;
+    bool found;
+    {
+      AutoLock<QueueLock> guard(queueLock);
+      found = pop(current);
+    }
+    while (!stopping && found) {
+      PathingTaskData_Process(current.ptr);
+      if (current.ptr->bYielding) {
+        AutoLock<QueueLock> guard(queueLock);
+        _InterlockedIncrement(&current.ptr->references);
+        current.ptr->pNext = 0;
+        current.ptr->bYielding = false;
+        *tail = current.ptr;
+        tail = &current.ptr->pNext;
+      }
+      {
+        AutoLock<QueueLock> guard(queueLock);
+        found = pop(current);
+      }
+      if (found == true)
+        Sleep(1);
+    }
+    if (!paused) {
+      if (WaitForSingleObject(workReady, 0) == 0)
+        SetEvent(workReady);
+      else
+        SetEvent(idle);
+    }
+  }
+  SetEvent(idle);
+  return 0;
+}
+} // namespace
+}   // namespace ns_PathManagerServer_ThreadProc
+
+// @f4 0x1424ac560
+namespace ns_PathManagerServer_WaitForCompletion {
+// The spin-then-sleep wait of the engine's spin locks (as in the verified 0x1427af460, which locks this lock type).
+// Q14: the counter in this object, not a plain local in Lock(): with a plain local the spin counter, the lock pointer
+// and the task pointer rotate through rbx/rsi/rdi.
+struct SpinWait {
+    uint32_t uiSleepCount;
+
+    SpinWait() : uiSleepCount(0) {}
+
+    void Wait() {
+        if (uiSleepCount < 10000) {
+            ++uiSleepCount;
+            Sleep(0);
+        } else {
+            Sleep(1);
+        }
+    }
+};
+
+// src: PC_PDB_2019 (BSNonReentrantSpinLock, 4 bytes; Lock/Unlock as in the verified 0x1427af460)
+struct BSNonReentrantSpinLock {
+    void Lock() {
+        SpinWait spinWait;
+        while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0) {
+            spinWait.Wait();
+        }
+        _mm_mfence();
+    }
+
+    void Unlock() {
+        _mm_mfence();
+        _InterlockedExchange(&uiLock, 0);
+    }
+
+    long uiLock;   // 0x00
+};
+
+// src: PC_PDB_2019 (BSIntrusiveRefCounted)
+class BSIntrusiveRefCounted {
+public:
+    long uiRefCount;   // 0x00
+};
+
+// src: PC_PDB_2019 (BSTSmartPointer over an intrusive count)
+template <class T>
+class BSTSmartPointer {
+public:
+    BSTSmartPointer() : pPtr(0) {}
+    ~BSTSmartPointer()
+    {
+        if (pPtr && _InterlockedDecrement(&pPtr->uiRefCount) == 0)
+            delete pPtr;
+    }
+    BSTSmartPointer& operator=(T* apObject)
+    {
+        // Q14: the new pointer is compared first (cmp new, old), as in the verified 0x140f41740's operator=
+        if (apObject != pPtr) {
+            T* pOld = pPtr;
+            if (apObject)
+                _InterlockedIncrement(&apObject->uiRefCount);
+            pPtr = apObject;
+            if (pOld && _InterlockedDecrement(&pOld->uiRefCount) == 0)
+                delete pOld;
+        }
+        return *this;
+    }
+    T* operator->() const { return pPtr; }
+
+    T* pPtr;
+};
+
+// src: PC_PDB_2019 (PathingTaskData : BSIntrusiveRefCounted; the queue link at +0x20)
+class PathingTaskData : public BSIntrusiveRefCounted {
+public:
+    ~PathingTaskData();
+    void Process();
+    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
+
+    unsigned char unk04[0x1c];
+    PathingTaskData* pNext;   // 0x20
+};
+
+// src: PC_PDB_2019 (BSEventFlag: an event handle)
+class BSEventFlag {
+public:
+    void Wait() { WaitForSingleObjectEx(hEvent, INFINITE, FALSE); }
+
+    HANDLE hEvent;
+};
+
+namespace {
+// src: PC_PDB_2019 (`anonymous namespace'::PathManagerServer : BSThread)
+class PathManagerServer {
+public:
+    void WaitForCompletion(bool abPoll);
+
+    unsigned char unk00[0x50];              // BSThread
+    PathingTaskData* pHead;                 // 0x50
+    PathingTaskData** ppTail;               // 0x58
+    BSEventFlag HaveWork;                   // 0x60
+    BSEventFlag WorkComplete;               // 0x68
+    BSNonReentrantSpinLock QueueProtect;    // 0x70
+};
+
+// src: PC_PDB_2019 0x1424ac560
+void PathManagerServer::WaitForCompletion(bool abPoll)
+{
+    if (abPoll) {
+        BSTSmartPointer<PathingTaskData> spTask;
+        for (;;) {
+            bool bFound;
+            {
+                BSAutoLock<BSNonReentrantSpinLock> kLock(QueueProtect);
+                PathingTaskData* pTask = pHead;
+                bFound = pTask != 0;
+                spTask = pTask;
+                if (bFound) {
+                    _InterlockedDecrement(&pTask->uiRefCount);   // the queue's reference
+                    if (pTask->pNext) {
+                        pHead = pTask->pNext;
+                    } else {
+                        pHead = 0;
+                        ppTail = &pHead;
+                    }
+                }
+            }
+            if (!bFound)
+                break;
+            spTask->Process();
+        }
+    } else {
+        WorkComplete.Wait();
+    }
+}
+}
+}   // namespace ns_PathManagerServer_WaitForCompletion
 
 // @f4 0x142b38d80
 namespace ns_init_bBackgroundPathing {

@@ -178,7 +178,7 @@ enum MEM_CONTEXT
 };
 
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does not name
-// etMemContextS_2 is declared by the shared Setting header (src: PDB 1.10.155)
+// etMemContextS is declared by the shared Setting header (src: PDB 1.10.155)
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters)
 class AutoMemContext
@@ -192,10 +192,10 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS_2);
-        etMemContextS_2 = memContext;
+        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS);
+        etMemContextS = memContext;
     }
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
 private:
     MEM_CONTEXT iOldMemContext;
@@ -440,7 +440,7 @@ public:
 };
 
 // The ProcessLists instance pointer, read at its use (src: PDB 1.10.155: pinstanceS in QInstancePtr)
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 // src: PDB 1.10.155 (struct, members Angle, Location and pObjectReference; the size, 0x30)
 struct OBJ_REFR
@@ -1086,9 +1086,9 @@ public:
 };
 
 // The singleton instance pointers the code reads, through their placeholders (src: PDB 1.10.155)
-extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_7;   // MenuTopicManager::QInstancePtr (src: PDB 1.10.155)
+extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;   // MenuTopicManager::QInstancePtr (src: PDB 1.10.155)
 extern PlayerCharacter* pPlayer_2;   // the player (src: PDB 1.10.155)
-extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_19;   // BGSStoryTeller::QInstancePtr (src: PDB 1.10.155)
+extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;   // BGSStoryTeller::QInstancePtr (src: PDB 1.10.155)
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse); the bodies as
 // the game's own copies of the 21 / 5 instance (0x14000af40, 0x14000afc0, 0x14000aee0) have them
@@ -1521,10 +1521,10 @@ extern BSFixedString BSConnectPoint_Parents_TagS;   // BSConnectPoint::Parents::
 extern const float DEG_1_Actor;   // DEG_1 (src: PDB 1.10.155)
 extern NiMatrix3 NiMatrix3_IDENTITY;   // NiMatrix3::IDENTITY (src: PDB 1.10.155)
 class GameSettingCollection;
-extern SettingT<GameSettingCollection> fDogmeatAttachWEAPRotX_2;   // fDogmeatAttachWEAPRotX (src: PDB 1.10.155)
-extern SettingT<GameSettingCollection> fDogmeatAttachWEAPRotY_2;   // fDogmeatAttachWEAPRotY (src: PDB 1.10.155)
-extern SettingT<GameSettingCollection> fDogmeatAttachWEAPRotZ_2;   // fDogmeatAttachWEAPRotZ (src: PDB 1.10.155)
-extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;   // BGSInventoryInterface::QInstancePtr::pinstanceS (src: PDB 1.10.155)
+extern SettingT<GameSettingCollection> fDogmeatAttachWEAPRotX;   // fDogmeatAttachWEAPRotX (src: PDB 1.10.155)
+extern SettingT<GameSettingCollection> fDogmeatAttachWEAPRotY;   // fDogmeatAttachWEAPRotY (src: PDB 1.10.155)
+extern SettingT<GameSettingCollection> fDogmeatAttachWEAPRotZ;   // fDogmeatAttachWEAPRotZ (src: PDB 1.10.155)
+extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;   // BGSInventoryInterface::QInstancePtr::pinstanceS (src: PDB 1.10.155)
 extern TaskQueueInterface* TaskQueueInterface_pInstance;   // TaskQueueInterface::pInstance (src: PDB 1.10.155)
 
 // src: PC_PDB_2019 0x140d8a950 (function name, the parameters aeType, apObject and apBound, the locals rot, hitem, bound, mouthpointC, pmouthPoint, max, min and args)
@@ -1586,9 +1586,9 @@ void Actor::QueueAttachDogObject(ENUM_FORM_ID aeType, NiAVObject* apObject, TESB
         }
         else
         {
-            kAngles.x = fDogmeatAttachWEAPRotX_2.uValue.f;
-            kAngles.y = fDogmeatAttachWEAPRotY_2.uValue.f;
-             kAngles.z = fDogmeatAttachWEAPRotZ_2.uValue.f;
+            kAngles.x = fDogmeatAttachWEAPRotX.uValue.f;
+            kAngles.y = fDogmeatAttachWEAPRotY.uValue.f;
+             kAngles.z = fDogmeatAttachWEAPRotZ.uValue.f;
             translate.z = -(bound.m_fRadius * 0.4f);
         }
 
@@ -1604,7 +1604,7 @@ void Actor::QueueAttachDogObject(ENUM_FORM_ID aeType, NiAVObject* apObject, TESB
     spDogObject->m_kLocal.m_fScale = static_cast<float>(fabs(1.0));
 
     InventoryInterface::Handle hitem(GetHandle(), apBound);
-    const BGSInventoryItem* pItem = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(hitem);
+    const BGSInventoryItem* pItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(hitem);
     if (pItem)
     {
         const BGSInventoryItem::Stack* pStack = pItem->GetStackAt(0);

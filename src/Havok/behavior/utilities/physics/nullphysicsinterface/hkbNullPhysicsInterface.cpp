@@ -41,22 +41,22 @@ int hkbNullPhysicsInterface_createRagdollController() {
 }   // namespace ns_hkbNullPhysicsInterface_createRagdollController
 
 // @f4 0x141f51900
-namespace ns_hkbNullPhysicsInterface_castRay_hkVector4f_hkVector4f_float_hkVector4f {
-unsigned char* hkbNullPhysicsInterface_castRay_hkVector4f_hkVector4f_float_hkVector4f(const void* context, unsigned char* value)
+namespace ns_hkbNullPhysicsInterface_castRay {
+unsigned char* hkbNullPhysicsInterface_castRay(const void* context, unsigned char* value)
 {
     *value = 0;
     return value;
 }
-}   // namespace ns_hkbNullPhysicsInterface_castRay_hkVector4f_hkVector4f_float_hkVector4f
+}   // namespace ns_hkbNullPhysicsInterface_castRay
 
 // @f4 0x141f51910
-namespace ns_hkbNullPhysicsInterface_castRay_hkVector4f_hkVector4f_u_int_float_hkVector4f {
-unsigned char* hkbNullPhysicsInterface_castRay_hkVector4f_hkVector4f_u_int_float_hkVector4f(const void* context, unsigned char* value)
+namespace ns_hkbNullPhysicsInterface_castRay_uint {
+unsigned char* hkbNullPhysicsInterface_castRay_uint(const void* context, unsigned char* value)
 {
     *value = 0;
     return value;
 }
-}   // namespace ns_hkbNullPhysicsInterface_castRay_hkVector4f_hkVector4f_u_int_float_hkVector4f
+}   // namespace ns_hkbNullPhysicsInterface_castRay_uint
 
 // @f4 0x141f51920
 namespace ns_hkbNullPhysicsInterface_getNearbyRigidBodies {

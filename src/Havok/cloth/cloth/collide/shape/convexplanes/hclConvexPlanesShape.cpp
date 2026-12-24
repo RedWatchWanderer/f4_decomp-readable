@@ -5,13 +5,13 @@
 #include <intrin.h>
 
 // @f4 0x141f84b50
-namespace ns_hclConvexPlanesShape_ctor_hclConvexPlanesShape_2 {
-class Allocator_141f8cb90;
+namespace ns_hclConvexPlanesShape_ctor_hkAabb {
+class LocalAllocator;
 
-extern Allocator_141f8cb90 hkContainerHeapAllocator_s_alloc;
+extern LocalAllocator hkContainerHeapAllocator_s_alloc;
 extern uint8_t hclConvexPlanesShape_vftable[];
 
-class Allocator_141f84b50 {
+class Allocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -63,7 +63,7 @@ struct Object {
     Plane4 plane2;
 };
 
-Object* hclConvexPlanesShape_ctor_hclConvexPlanesShape(Object* object, Source* source, const __m128* first, const __m128* second)
+Object* hclConvexPlanesShape_ctor_hkArray(Object* object, Source* source, const __m128* first, const __m128* second)
 {
     object->unk08 = 0xffff0001;
     object->unk10 = 0xb;
@@ -76,7 +76,7 @@ Object* hclConvexPlanesShape_ctor_hclConvexPlanesShape(Object* object, Source* s
     _mm_storeu_ps(&object->plane1.unk00, first[1]);
     _mm_storeu_ps(&object->plane2.unk00, second[0]);
 
-    Allocator_141f84b50* allocator = reinterpret_cast<Allocator_141f84b50*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
+    Allocator* allocator = reinterpret_cast<Allocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
     uint32_t cap = (uint32_t)object->capacity & 0x3fffffff;
     if ((int32_t)cap < source->count)
     {
@@ -96,7 +96,7 @@ Object* hclConvexPlanesShape_ctor_hclConvexPlanesShape(Object* object, Source* s
 
     return object;
 }
-}   // namespace ns_hclConvexPlanesShape_ctor_hclConvexPlanesShape_2
+}   // namespace ns_hclConvexPlanesShape_ctor_hkAabb
 
 // @f4 0x141f84c60
 namespace ns_hclConvexPlanesShape_dtor {

@@ -35,7 +35,7 @@ struct Object2
 extern unsigned char Scaleform_Render_PNG_LibPNGInput_vftable[];
 void* Scaleform_RefCountImpl_AddRef(void*);
 void* Scaleform_Render_PNG_LibPNGInput_StartImage(void*);
-int png_sig_cmp_2(void*, int, int);
+int png_sig_cmp(void*, int, int);
 void* strcpy_s_2(void*, int, void*);
 void* memset_2(void*, int, int);
 
@@ -61,7 +61,7 @@ void* Scaleform_Render_PNG_LibPNGInput_ctor(Object* apArg1, Object2* apArg2)
             int result6 = apArg2->vf10(tmp, 8);
             if (result6 == 8)
             {
-                int result7 = png_sig_cmp_2(tmp, 0, result6);
+                int result7 = png_sig_cmp(tmp, 0, result6);
                 if (result7 == 0)
                 {
                     Scaleform_Render_PNG_LibPNGInput_StartImage(apArg1);
@@ -88,7 +88,7 @@ public:
     unsigned char* pHeader;
 };
 
-int png_sig_cmp_2(unsigned char* sig, unsigned __int64 start, unsigned __int64 num);    // png_sig_cmp
+int png_sig_cmp(unsigned char* sig, unsigned __int64 start, unsigned __int64 num);    // png_sig_cmp
 
 namespace PNG {
 
@@ -105,7 +105,7 @@ bool FileReader::MatchFormat(File* file, unsigned char* headerArg, unsigned __in
     FileHeaderReaderImpl header(file, headerArg, headerArgSize, buffer, 8);
     if (!header.pHeader)
         return false;
-    return png_sig_cmp_2(header.pHeader, 0, 8) == 0;
+    return png_sig_cmp(header.pHeader, 0, 8) == 0;
 }
 
 }

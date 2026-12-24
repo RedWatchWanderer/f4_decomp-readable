@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x141943390
-namespace ns_hkFloatParseUtil_equals_float_float {
+namespace ns_hkFloatParseUtil_equals_float {
 // src: PC_PDB_2019 0x141943390
 
 // Classifies a float for the text parser: the infinities, the sign of a
@@ -30,10 +30,10 @@ bool hkFloatParseUtil::equals(float a, float b)
         return false;
     return (typeA != kTypeFinite || a == b) ? 1 : 0;
 }
-}   // namespace ns_hkFloatParseUtil_equals_float_float
+}   // namespace ns_hkFloatParseUtil_equals_float
 
 // @f4 0x141943410
-namespace ns_hkFloatParseUtil_equals_double_double {
+namespace ns_hkFloatParseUtil_equals_double {
 class hkFloatParseUtil
 {
 public:
@@ -63,4 +63,4 @@ bool hkFloatParseUtil::equals(double a, double b)
     }
     return typeA != TYPE_FINITE || a == b;
 }
-}   // namespace ns_hkFloatParseUtil_equals_double_double
+}   // namespace ns_hkFloatParseUtil_equals_double

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <cstdint>
 #include "BSFixedString.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1414517e0
 namespace ns_GameScript_BindTESWorldSpaceTypeToScript {
@@ -33,55 +34,55 @@ void GameScript_BindTESWorldSpaceTypeToScript(Holder* holder)
 }   // namespace ns_GameScript_BindTESWorldSpaceTypeToScript
 
 // @f4 0x141451800
-namespace ns_lambda_f8d482c0_ctor {
+namespace ns_BGSTESWorldspaceBindings_lambda_f8d482c0_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_f8d482c0_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSTESWorldspaceBindings_lambda_f8d482c0_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_f8d482c0_ctor
+}   // namespace ns_BGSTESWorldspaceBindings_lambda_f8d482c0_ctor
 
 // @f4 0x141451810
-namespace ns_lambda_f8d482c0_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSTESWorldspaceBindings_lambda_f8d482c0_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_f8d482c0_operator_call(unsigned int* apValue, void** appObject)
+bool BGSTESWorldspaceBindings_lambda_f8d482c0_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_f8d482c0_operator_call
+}   // namespace ns_BGSTESWorldspaceBindings_lambda_f8d482c0_operator_call
 
 // @f4 0x1414518a0
-namespace ns_lambda_3b2d56f8_operator_call {
+namespace ns_BGSTESWorldspaceBindings_lambda_3b2d56f8_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_3b2d56f8_operator_call(void*, void** handle)
+bool BGSTESWorldspaceBindings_lambda_3b2d56f8_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_3b2d56f8_operator_call
+}   // namespace ns_BGSTESWorldspaceBindings_lambda_3b2d56f8_operator_call
 
 // @f4 0x1414518c0
-namespace ns_lambda_3b2d56f8_helper_func_cdecl {
+namespace ns_BGSTESWorldspaceBindings_lambda_3b2d56f8_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_3b2d56f8_helper_func_cdecl(void* item)
+bool BGSTESWorldspaceBindings_lambda_3b2d56f8_helper_func_cdecl(void* item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_3b2d56f8_helper_func_cdecl
+}   // namespace ns_BGSTESWorldspaceBindings_lambda_3b2d56f8_helper_func_cdecl
 
 // @f4 0x142add570
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESWorldspaceBindings {
@@ -101,7 +102,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESWorldspaceBindings()
 
 // @f4 0x142add5a0
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESWorldspaceBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESWorldspaceBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -109,7 +110,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESWorldspaceBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESWorldspaceBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESWorldspaceBindings, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESWorldspaceBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESWorldspaceBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESWorldspaceBindings
@@ -148,7 +149,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESWorldspaceBindings()
 
 // @f4 0x142add630
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWorldspaceBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESWorldspaceBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -156,7 +157,57 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWorldspaceBind
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWorldspaceBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESWorldspaceBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESWorldspaceBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWorldspaceBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWorldspaceBindings
+
+// @f4 0x142bfb340
+namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESWorldspaceBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sBaseObjectNameC_BGSTESWorldspaceBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESWorldspaceBindings() { BSFixedString_dtor(&sBaseObjectNameC_BGSTESWorldspaceBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESWorldspaceBindings
+
+// @f4 0x142bfb350
+namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESWorldspaceBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sEmptyStateNameC_BGSTESWorldspaceBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESWorldspaceBindings() { BSFixedString_dtor(&sEmptyStateNameC_BGSTESWorldspaceBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESWorldspaceBindings
+
+// @f4 0x142bfb360
+namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESWorldspaceBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sSelfVarNameC_BGSTESWorldspaceBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sSelfVarNameC_BGSTESWorldspaceBindings() { BSFixedString_dtor(&sSelfVarNameC_BGSTESWorldspaceBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESWorldspaceBindings
+
+// @f4 0x142bfb370
+namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESWorldspaceBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sStateVarNameC_BGSTESWorldspaceBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sStateVarNameC_BGSTESWorldspaceBindings() { BSFixedString_dtor(&sStateVarNameC_BGSTESWorldspaceBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESWorldspaceBindings
+
+// @f4 0x142bfb380
+namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWorldspaceBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sUngroupedPropertyGroupNameC_BGSTESWorldspaceBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWorldspaceBindings() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BGSTESWorldspaceBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWorldspaceBindings

@@ -8,7 +8,7 @@
 #include <math.h>
 
 // @f4 0x1423265a0
-namespace ns_Scaleform_ArrayBase_ctor_Render_Sync {
+namespace ns_Scaleform_ArrayBase_ctor_Fence {
 struct TargetStruct
 {
     uint64_t unk00;
@@ -16,7 +16,7 @@ struct TargetStruct
     uint64_t unk10;
 };
 
-extern "C" TargetStruct* Scaleform_ArrayBase_ctor_Render_Sync(TargetStruct* self)
+extern "C" TargetStruct* Scaleform_ArrayBase_ctor_Fence(TargetStruct* self)
 {
     self->unk00 = 0;
     self->unk08 = 0;
@@ -24,7 +24,7 @@ extern "C" TargetStruct* Scaleform_ArrayBase_ctor_Render_Sync(TargetStruct* self
 
     return self;
 }
-}   // namespace ns_Scaleform_ArrayBase_ctor_Render_Sync
+}   // namespace ns_Scaleform_ArrayBase_ctor_Fence
 
 // @f4 0x1423265c0
 namespace ns_Scaleform_ArrayConstPolicy_128_64_1_ctor {
@@ -40,7 +40,7 @@ Pointer* Scaleform_ArrayConstPolicy_128_64_1_ctor(Pointer* ptr)
 }   // namespace ns_Scaleform_ArrayConstPolicy_128_64_1_ctor
 
 // @f4 0x1423265d0
-namespace ns_Scaleform_ArrayData_ctor_Render_Sync {
+namespace ns_Scaleform_ArrayData_ctor_Fence {
 struct TargetStruct
 {
     uint64_t unk00;
@@ -48,7 +48,7 @@ struct TargetStruct
     uint64_t unk10;
 };
 
-extern "C" TargetStruct* Scaleform_ArrayData_ctor_Render_Sync(TargetStruct* self)
+extern "C" TargetStruct* Scaleform_ArrayData_ctor_Fence(TargetStruct* self)
 {
     self->unk00 = 0;
     self->unk08 = 0;
@@ -56,10 +56,10 @@ extern "C" TargetStruct* Scaleform_ArrayData_ctor_Render_Sync(TargetStruct* self
 
     return self;
 }
-}   // namespace ns_Scaleform_ArrayData_ctor_Render_Sync
+}   // namespace ns_Scaleform_ArrayData_ctor_Fence
 
 // @f4 0x1423265f0
-namespace ns_Scaleform_ArrayDataBase_ctor_Render_Sync {
+namespace ns_Scaleform_ArrayDataBase_ctor_Ptr {
 struct TargetStruct
 {
     uint64_t unk00;
@@ -67,7 +67,7 @@ struct TargetStruct
     uint64_t unk10;
 };
 
-extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_Render_Sync(TargetStruct* self)
+extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_Ptr(TargetStruct* self)
 {
     self->unk00 = 0;
     self->unk08 = 0;
@@ -75,10 +75,10 @@ extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_Render_Sync(TargetStruct* 
 
     return self;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ctor_Render_Sync
+}   // namespace ns_Scaleform_ArrayDataBase_ctor_Ptr
 
 // @f4 0x142326610
-namespace ns_Scaleform_ArrayLH_ctor_Render_Sync {
+namespace ns_Scaleform_ArrayLH_ctor_Fence {
 struct TargetStruct
 {
     uint64_t unk00;
@@ -86,7 +86,7 @@ struct TargetStruct
     uint64_t unk10;
 };
 
-extern "C" TargetStruct* Scaleform_ArrayLH_ctor_Render_Sync(TargetStruct* self)
+extern "C" TargetStruct* Scaleform_ArrayLH_ctor_Fence(TargetStruct* self)
 {
     self->unk00 = 0;
     self->unk08 = 0;
@@ -94,36 +94,36 @@ extern "C" TargetStruct* Scaleform_ArrayLH_ctor_Render_Sync(TargetStruct* self)
 
     return self;
 }
-}   // namespace ns_Scaleform_ArrayLH_ctor_Render_Sync
+}   // namespace ns_Scaleform_ArrayLH_ctor_Fence
 
 // @f4 0x142326630
-namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_ctor_Scaleform_Render_Fence {
-void* Scaleform_Ptr_Scaleform_Render_Fence_ctor_Scaleform_Render_Fence(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_ctor_Scaleform_Render_Fence
+namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync {
+void* Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync(void** self, void* value) { *self = value; return self; }
+}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync
 
 // @f4 0x142326640
-namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_ctor_Scaleform_Ptr_Scaleform_Render_Fence {
-struct Scaleform_Ptr_Scaleform_Render_Fence_ctor_Scaleform_Ptr_Scaleform_Render_Fence_Object
+namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2 {
+struct Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Object
 {
     uint64_t unk00;
     uint16_t refCount; // 0x08
 };
 
 // Reasoned: a counted pointer (16-bit count); the copy constructor.
-struct Scaleform_Ptr_Scaleform_Render_Fence_ctor_Scaleform_Ptr_Scaleform_Render_Fence_Ptr
+struct Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Ptr
 {
-    Scaleform_Ptr_Scaleform_Render_Fence_ctor_Scaleform_Ptr_Scaleform_Render_Fence_Ptr* Scaleform_Ptr_Scaleform_Render_Fence_ctor_Scaleform_Ptr_Scaleform_Render_Fence(const Scaleform_Ptr_Scaleform_Render_Fence_ctor_Scaleform_Ptr_Scaleform_Render_Fence_Ptr& other);
-    Scaleform_Ptr_Scaleform_Render_Fence_ctor_Scaleform_Ptr_Scaleform_Render_Fence_Object* object;
+    Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Ptr* Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2(const Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Ptr& other);
+    Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Object* object;
 };
 
-Scaleform_Ptr_Scaleform_Render_Fence_ctor_Scaleform_Ptr_Scaleform_Render_Fence_Ptr* Scaleform_Ptr_Scaleform_Render_Fence_ctor_Scaleform_Ptr_Scaleform_Render_Fence_Ptr::Scaleform_Ptr_Scaleform_Render_Fence_ctor_Scaleform_Ptr_Scaleform_Render_Fence(const Scaleform_Ptr_Scaleform_Render_Fence_ctor_Scaleform_Ptr_Scaleform_Render_Fence_Ptr& other)
+Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Ptr* Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Ptr::Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2(const Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Ptr& other)
 {
     if (other.object)
         ++other.object->refCount;
     object = other.object;
     return this;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_ctor_Scaleform_Ptr_Scaleform_Render_Fence
+}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2
 
 // @f4 0x142326660
 namespace ns_Scaleform_Render_Fence_ctor {
@@ -161,6 +161,27 @@ uint8_t* InitializeFields0And8And10And18And20And28And30And38(uint8_t* fields) {
 }   // namespace ns_Scaleform_Render_FenceFrame_ctor
 
 // @f4 0x1423266b0
+namespace ns_Scaleform_Render_FenceImpl_ctor_RenderSync {
+struct TargetStruct
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+};
+
+extern "C" TargetStruct* Scaleform_Render_FenceImpl_ctor_RenderSync(TargetStruct* self, void* arg1, void* arg2, uint64_t arg3, void* arg4)
+{
+    self->unk00 = reinterpret_cast<uint64_t>(arg1);
+    self->unk08 = reinterpret_cast<uint64_t>(arg2);
+    self->unk10 = arg3;
+    self->unk18 = reinterpret_cast<uint64_t>(arg4);
+
+    return self;
+}
+}   // namespace ns_Scaleform_Render_FenceImpl_ctor_RenderSync
+
+// @f4 0x1423266d0
 namespace ns_Scaleform_Render_FenceImpl_ctor_Render_Sync {
 struct TargetStruct
 {
@@ -170,28 +191,7 @@ struct TargetStruct
     uint64_t unk18;
 };
 
-extern "C" TargetStruct* Scaleform_Render_FenceImpl_ctor_Render_Sync(TargetStruct* self, void* arg1, void* arg2, uint64_t arg3, void* arg4)
-{
-    self->unk00 = reinterpret_cast<uint64_t>(arg1);
-    self->unk08 = reinterpret_cast<uint64_t>(arg2);
-    self->unk10 = arg3;
-    self->unk18 = reinterpret_cast<uint64_t>(arg4);
-
-    return self;
-}
-}   // namespace ns_Scaleform_Render_FenceImpl_ctor_Render_Sync
-
-// @f4 0x1423266d0
-namespace ns_Scaleform_Render_FenceImpl_ctor_void {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
-
-extern "C" TargetStruct* Scaleform_Render_FenceImpl_ctor_void(TargetStruct* self)
+extern "C" TargetStruct* Scaleform_Render_FenceImpl_ctor_Render_Sync(TargetStruct* self)
 {
     self->unk00 = 0;
     self->unk08 = 0;
@@ -200,7 +200,7 @@ extern "C" TargetStruct* Scaleform_Render_FenceImpl_ctor_void(TargetStruct* self
 
     return self;
 }
-}   // namespace ns_Scaleform_Render_FenceImpl_ctor_void
+}   // namespace ns_Scaleform_Render_FenceImpl_ctor_Render_Sync
 
 // @f4 0x1423266f0
 namespace ns_Scaleform_ArrayBase_Iterator_ctor {
@@ -218,7 +218,7 @@ TwoPointers* Scaleform_ArrayBase_Iterator_ctor(TwoPointers* ptr, void* first, vo
 }   // namespace ns_Scaleform_ArrayBase_Iterator_ctor
 
 // @f4 0x142326700
-namespace ns_Scaleform_ArrayBase_dtor_Render_Sync {
+namespace ns_Scaleform_ArrayBase_dtor_Fence {
 struct Virtual13
 {
 	virtual void F0();
@@ -237,17 +237,17 @@ struct Virtual13
 };
 
 extern Virtual13* Scaleform_Memory_pGlobalHeap;
-void Scaleform_ConstructorMov_DestructArray_Scaleform_Ptr_Scaleform_Render_Fence_u_int64(void* apA, void* apB);
+void Scaleform_ConstructorMov_DestructArray_Fence(void* apA, void* apB);
 
-void Scaleform_ArrayBase_dtor_Render_Sync(void** apThis)
+void Scaleform_ArrayBase_dtor_Fence(void** apThis)
 {
-	Scaleform_ConstructorMov_DestructArray_Scaleform_Ptr_Scaleform_Render_Fence_u_int64(apThis[0], apThis[1]);
+	Scaleform_ConstructorMov_DestructArray_Fence(apThis[0], apThis[1]);
 	Scaleform_Memory_pGlobalHeap->F12(apThis[0]);
 }
-}   // namespace ns_Scaleform_ArrayBase_dtor_Render_Sync
+}   // namespace ns_Scaleform_ArrayBase_dtor_Fence
 
 // @f4 0x142326730
-namespace ns_Scaleform_ArrayData_dtor_Render_Sync {
+namespace ns_Scaleform_ArrayData_dtor_Fence {
 struct Virtual13
 {
 	virtual void F0();
@@ -266,17 +266,17 @@ struct Virtual13
 };
 
 extern Virtual13* Scaleform_Memory_pGlobalHeap;
-void Scaleform_ConstructorMov_DestructArray_Scaleform_Ptr_Scaleform_Render_Fence_u_int64(void* apA, void* apB);
+void Scaleform_ConstructorMov_DestructArray_Fence(void* apA, void* apB);
 
-void Scaleform_ArrayData_dtor_Render_Sync(void** apThis)
+void Scaleform_ArrayData_dtor_Fence(void** apThis)
 {
-	Scaleform_ConstructorMov_DestructArray_Scaleform_Ptr_Scaleform_Render_Fence_u_int64(apThis[0], apThis[1]);
+	Scaleform_ConstructorMov_DestructArray_Fence(apThis[0], apThis[1]);
 	Scaleform_Memory_pGlobalHeap->F12(apThis[0]);
 }
-}   // namespace ns_Scaleform_ArrayData_dtor_Render_Sync
+}   // namespace ns_Scaleform_ArrayData_dtor_Fence
 
 // @f4 0x142326760
-namespace ns_Scaleform_ArrayDataBase_dtor_Render_Sync {
+namespace ns_Scaleform_ArrayDataBase_dtor_Fence {
 struct Virtual13
 {
 	virtual void F0();
@@ -295,17 +295,17 @@ struct Virtual13
 };
 
 extern Virtual13* Scaleform_Memory_pGlobalHeap;
-void Scaleform_ConstructorMov_DestructArray_Scaleform_Ptr_Scaleform_Render_Fence_u_int64(void* apA, void* apB);
+void Scaleform_ConstructorMov_DestructArray_Fence(void* apA, void* apB);
 
-void Scaleform_ArrayDataBase_dtor_Render_Sync(void** apThis)
+void Scaleform_ArrayDataBase_dtor_Fence(void** apThis)
 {
-	Scaleform_ConstructorMov_DestructArray_Scaleform_Ptr_Scaleform_Render_Fence_u_int64(apThis[0], apThis[1]);
+	Scaleform_ConstructorMov_DestructArray_Fence(apThis[0], apThis[1]);
 	Scaleform_Memory_pGlobalHeap->F12(apThis[0]);
 }
-}   // namespace ns_Scaleform_ArrayDataBase_dtor_Render_Sync
+}   // namespace ns_Scaleform_ArrayDataBase_dtor_Fence
 
 // @f4 0x142326790
-namespace ns_Scaleform_ArrayLH_dtor_Render_Sync {
+namespace ns_Scaleform_ArrayLH_dtor_Fence {
 struct Virtual13
 {
 	virtual void F0();
@@ -324,14 +324,14 @@ struct Virtual13
 };
 
 extern Virtual13* Scaleform_Memory_pGlobalHeap;
-void Scaleform_ConstructorMov_DestructArray_Scaleform_Ptr_Scaleform_Render_Fence_u_int64(void* apA, void* apB);
+void Scaleform_ConstructorMov_DestructArray_Fence(void* apA, void* apB);
 
-void Scaleform_ArrayLH_dtor_Render_Sync(void** apThis)
+void Scaleform_ArrayLH_dtor_Fence(void** apThis)
 {
-	Scaleform_ConstructorMov_DestructArray_Scaleform_Ptr_Scaleform_Render_Fence_u_int64(apThis[0], apThis[1]);
+	Scaleform_ConstructorMov_DestructArray_Fence(apThis[0], apThis[1]);
 	Scaleform_Memory_pGlobalHeap->F12(apThis[0]);
 }
-}   // namespace ns_Scaleform_ArrayLH_dtor_Render_Sync
+}   // namespace ns_Scaleform_ArrayLH_dtor_Fence
 
 // @f4 0x1423267c0
 namespace ns_Scaleform_Render_FenceFrame_dtor {
@@ -398,8 +398,8 @@ struct Recycler
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Sync(void* self, void* source, uint64_t newSize);
-void Scaleform_ConstructorMov_DestructArray_Scaleform_Ptr_Scaleform_Render_Fence_u_int64(Fence** data, uint64_t count);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(void* self, void* source, uint64_t newSize);
+void Scaleform_ConstructorMov_DestructArray_Fence(Fence** data, uint64_t count);
 
 static inline Object makeIterator(FenceArray* array)
 {
@@ -432,7 +432,7 @@ void Scaleform_Render_FenceFrame_dtor(FenceFrame* frame)
         ++iter.index;
     }
 
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Sync(fences, fences, 0);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(fences, fences, 0);
 
     Fence* endFence = frame->frameEndFence;
     if (endFence != 0)
@@ -460,7 +460,7 @@ void Scaleform_Render_FenceFrame_dtor(FenceFrame* frame)
     }
     frame->frameEndFence = 0;
 
-    Scaleform_ConstructorMov_DestructArray_Scaleform_Ptr_Scaleform_Render_Fence_u_int64(fences->data, fences->count);
+    Scaleform_ConstructorMov_DestructArray_Fence(fences->data, fences->count);
     Recycler* recycler = (*reinterpret_cast<Recycler**>(&Scaleform_Memory_pGlobalHeap));
     return recycler->unk60(fences->data);
 }
@@ -560,7 +560,7 @@ bool Scaleform_Render_FenceImpl_operator_gt_Entry::Scaleform_Render_FenceImpl_op
 // @f4 0x142326a30
 namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_scalar_deleting_dtor {
 extern "C" void Scaleform_Render_Fence_Release(void* ptr);
-extern "C" void operator_delete_void(void* ptr);
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
 struct Cls {
     void* unk00;
@@ -572,7 +572,7 @@ extern "C" Cls* Scaleform_Ptr_Scaleform_Render_Fence_scalar_deleting_dtor(Cls* s
         Scaleform_Render_Fence_Release(self->unk00);
     }
     if ((flags & 1) != 0) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
@@ -611,12 +611,12 @@ void* Scaleform_Render_FenceFrame_scalar_deleting_dtor(void* apThis, unsigned in
 }   // namespace ns_Scaleform_Render_FenceFrame_scalar_deleting_dtor
 
 // @f4 0x142326ab0
-namespace ns_Scaleform_ListAllocBase_Alloc_Render_Sync {
-uint64_t Scaleform_ListAllocBase_allocate_Render_Sync();
+namespace ns_Scaleform_ListAllocBase_Alloc_Fence {
+uint64_t Scaleform_ListAllocBase_allocate_Fence();
 
-void Scaleform_ListAllocBase_Alloc_Render_Sync()
+void Scaleform_ListAllocBase_Alloc_Fence()
 {
-    const uint64_t callResult1 = Scaleform_ListAllocBase_allocate_Render_Sync();
+    const uint64_t callResult1 = Scaleform_ListAllocBase_allocate_Fence();
     if (callResult1 == 0) {
         return;
     }
@@ -625,15 +625,15 @@ void Scaleform_ListAllocBase_Alloc_Render_Sync()
     *reinterpret_cast<uint16_t*>(callResult1 + 0x8) = static_cast<uint16_t>(1);
     return;
 }
-}   // namespace ns_Scaleform_ListAllocBase_Alloc_Render_Sync
+}   // namespace ns_Scaleform_ListAllocBase_Alloc_Fence
 
 // @f4 0x142326ae0
-namespace ns_Scaleform_ListAllocBase_Alloc_Render_Sync_2 {
-extern "C" void* Scaleform_ListAllocBase_allocate_Render_Sync_2();
+namespace ns_Scaleform_ListAllocBase_Alloc_FenceFrame {
+extern "C" void* Scaleform_ListAllocBase_allocate_FenceFrame();
 
-extern "C" void* Scaleform_ListAllocBase_Alloc_Render_Sync_2()
+extern "C" void* Scaleform_ListAllocBase_Alloc_FenceFrame()
 {
-    void* result = Scaleform_ListAllocBase_allocate_Render_Sync_2();
+    void* result = Scaleform_ListAllocBase_allocate_FenceFrame();
     if (result != nullptr) {
         uint8_t* p = static_cast<uint8_t*>(result);
         *reinterpret_cast<uint64_t*>(p + 0x00) = 0;
@@ -647,7 +647,7 @@ extern "C" void* Scaleform_ListAllocBase_Alloc_Render_Sync_2()
     }
     return result;
 }
-}   // namespace ns_Scaleform_ListAllocBase_Alloc_Render_Sync_2
+}   // namespace ns_Scaleform_ListAllocBase_Alloc_FenceFrame
 
 // @f4 0x142326b40
 namespace ns_Scaleform_Render_RenderSync_BeginFrame {
@@ -756,7 +756,7 @@ namespace Render
 }   // namespace ns_Scaleform_Render_RenderSync_BeginFrame
 
 // @f4 0x142326cd0
-namespace ns_Scaleform_ConstructorMov_DestructArray_Scaleform_Ptr_Scaleform_Render_Fence_u_int64 {
+namespace ns_Scaleform_ConstructorMov_DestructArray_Fence {
 namespace Scaleform
 {
 
@@ -862,7 +862,7 @@ void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::Render::Fence> >::Destr
         --count;
     }
 }
-}   // namespace ns_Scaleform_ConstructorMov_DestructArray_Scaleform_Ptr_Scaleform_Render_Fence_u_int64
+}   // namespace ns_Scaleform_ConstructorMov_DestructArray_Fence
 
 // @f4 0x142326d90
 namespace ns_Scaleform_Render_RenderSync_EndFrame {
@@ -1104,17 +1104,17 @@ bool Scaleform_ArrayConstPolicy_128_64_1_NeverShrinking()
 }   // namespace ns_Scaleform_ArrayConstPolicy_128_64_1_NeverShrinking
 
 // @f4 0x142327120
-namespace ns_Scaleform_ArrayBase_PushBack_Scaleform_Ptr_Scaleform_Render_Fence {
-extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Sync(void* self, void* a, uint64_t count);
+namespace ns_Scaleform_ArrayBase_PushBack_Fence {
+extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(void* self, void* a, uint64_t count);
 
 struct Cls {
     void** data;
     uint64_t size;
 };
 
-extern "C" void Scaleform_ArrayBase_PushBack_Scaleform_Ptr_Scaleform_Render_Fence(Cls* self, void** value)
+extern "C" void Scaleform_ArrayBase_PushBack_Fence(Cls* self, void** value)
 {
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Sync(self, self, self->size + 1);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(self, self, self->size + 1);
     void** slot = self->data + (self->size - 1);
     if (slot != nullptr) {
         void* p = *value;
@@ -1124,20 +1124,20 @@ extern "C" void Scaleform_ArrayBase_PushBack_Scaleform_Ptr_Scaleform_Render_Fenc
         *slot = *value;
     }
 }
-}   // namespace ns_Scaleform_ArrayBase_PushBack_Scaleform_Ptr_Scaleform_Render_Fence
+}   // namespace ns_Scaleform_ArrayBase_PushBack_Fence
 
 // @f4 0x142327170
-namespace ns_Scaleform_ArrayData_PushBack_Scaleform_Ptr_Scaleform_Render_Fence {
-extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Sync(void* self, void* a, uint64_t count);
+namespace ns_Scaleform_ArrayData_PushBack_Fence {
+extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(void* self, void* a, uint64_t count);
 
 struct Cls {
     void** data;
     uint64_t size;
 };
 
-extern "C" void Scaleform_ArrayData_PushBack_Scaleform_Ptr_Scaleform_Render_Fence(Cls* self, void** value)
+extern "C" void Scaleform_ArrayData_PushBack_Fence(Cls* self, void** value)
 {
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Sync(self, self, self->size + 1);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(self, self, self->size + 1);
     void** slot = self->data + (self->size - 1);
     if (slot != nullptr) {
         void* p = *value;
@@ -1147,7 +1147,7 @@ extern "C" void Scaleform_ArrayData_PushBack_Scaleform_Ptr_Scaleform_Render_Fenc
         *slot = *value;
     }
 }
-}   // namespace ns_Scaleform_ArrayData_PushBack_Scaleform_Ptr_Scaleform_Render_Fence
+}   // namespace ns_Scaleform_ArrayData_PushBack_Fence
 
 // @f4 0x1423271e0
 namespace ns_Scaleform_Render_Fence_Release {
@@ -1275,7 +1275,7 @@ void Scaleform_Render_RenderSync_ReleaseOutstandingFrames(ListOwner* owner)
 }   // namespace ns_Scaleform_Render_RenderSync_ReleaseOutstandingFrames
 
 // @f4 0x142327310
-namespace ns_Scaleform_ArrayDataBase_Reserve_Render_Sync {
+namespace ns_Scaleform_ArrayDataBase_Reserve_Fence {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
 
@@ -1389,22 +1389,22 @@ void ArrayDataBase<Scaleform::Ptr<Scaleform::Render::Fence>, AllocatorLH<Scalefo
     }
 }
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Render_Sync
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Fence
 
 // @f4 0x1423273d0
-namespace ns_Scaleform_ArrayData_Resize_Render_Sync {
+namespace ns_Scaleform_ArrayData_Resize_Fence {
 struct Object
 {
     void** elements;
     uint64_t count;
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Sync(Object* object, Object* other, uint64_t count);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(Object* object, Object* other, uint64_t count);
 
-void Scaleform_ArrayData_Resize_Render_Sync(Object* object, uint64_t count)
+void Scaleform_ArrayData_Resize_Fence(Object* object, uint64_t count)
 {
     uint64_t oldCount = object->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Sync(object, object, count);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(object, object, count);
     if (count > oldCount)
     {
         void** element = object->elements + oldCount;
@@ -1417,22 +1417,22 @@ void Scaleform_ArrayData_Resize_Render_Sync(Object* object, uint64_t count)
         }
     }
 }
-}   // namespace ns_Scaleform_ArrayData_Resize_Render_Sync
+}   // namespace ns_Scaleform_ArrayData_Resize_Fence
 
 // @f4 0x142327430
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Sync {
-uint64_t Scaleform_ArrayDataBase_Reserve_Render_Sync(uint64_t, uint64_t, uint64_t);
-uint64_t Scaleform_ConstructorMov_DestructArray_Scaleform_Ptr_Scaleform_Render_Fence_u_int64(uint64_t, uint64_t);
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Fence {
+uint64_t Scaleform_ArrayDataBase_Reserve_Fence(uint64_t, uint64_t, uint64_t);
+uint64_t Scaleform_ConstructorMov_DestructArray_Fence(uint64_t, uint64_t);
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Sync(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
     if (!(arg3 >= value1)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-        const uint64_t callResult1 = Scaleform_ConstructorMov_DestructArray_Scaleform_Ptr_Scaleform_Render_Fence_u_int64(value2 + (arg3 * 8), (value1 - arg3));
+        const uint64_t callResult1 = Scaleform_ConstructorMov_DestructArray_Fence(value2 + (arg3 * 8), (value1 - arg3));
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
         if (!(arg3 >= (value4 >> 1))) {
-            Scaleform_ArrayDataBase_Reserve_Render_Sync(arg1, arg2, arg3);
+            Scaleform_ArrayDataBase_Reserve_Fence(arg1, arg2, arg3);
             *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg3;
             return;
         }
@@ -1441,14 +1441,14 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Sync(uint64_t arg1, uint64
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
     if (!(arg3 <= value2)) {
-        const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_Render_Sync(arg1, arg2, ((arg3 >> 2) + arg3));
+        const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_Fence(arg1, arg2, ((arg3 >> 2) + arg3));
         *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg3;
         return;
     }
     *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg3;
     return;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Sync
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Fence
 
 // @f4 0x1423274e0
 namespace ns_Scaleform_Render_FenceImpl_WaitFence {
@@ -1480,7 +1480,7 @@ void Scaleform_Render_FenceImpl_WaitFence_Owner::Scaleform_Render_FenceImpl_Wait
 }   // namespace ns_Scaleform_Render_FenceImpl_WaitFence
 
 // @f4 0x142327500
-namespace ns_Scaleform_ListAllocBase_allocate_Render_Sync {
+namespace ns_Scaleform_ListAllocBase_allocate_Fence {
 // A 16-byte slot handed out by the pool.
 struct PoolSlot
 {
@@ -1564,10 +1564,10 @@ void* AcquireSlot(SlotPool* self)
     self->used = 1;
     return chunk;
 }
-}   // namespace ns_Scaleform_ListAllocBase_allocate_Render_Sync
+}   // namespace ns_Scaleform_ListAllocBase_allocate_Fence
 
 // @f4 0x1423275a0
-namespace ns_Scaleform_ListAllocBase_allocate_Render_Sync_2 {
+namespace ns_Scaleform_ListAllocBase_allocate_FenceFrame {
 struct Object;
 struct Object2;
 struct Object3;
@@ -1622,7 +1622,7 @@ struct Object5
 
 extern Object3* Scaleform_Memory_pGlobalHeap;
 
-void* Scaleform_ListAllocBase_allocate_Render_Sync_2(Object* apArg1)
+void* Scaleform_ListAllocBase_allocate_FenceFrame(Object* apArg1)
 {
     int tmp;
     if (apArg1->m18 != 0)
@@ -1653,10 +1653,10 @@ void* Scaleform_ListAllocBase_allocate_Render_Sync_2(Object* apArg1)
     apArg1->m10 = 1;
     return result;
 }
-}   // namespace ns_Scaleform_ListAllocBase_allocate_Render_Sync_2
+}   // namespace ns_Scaleform_ListAllocBase_allocate_FenceFrame
 
 // @f4 0x142327640
-namespace ns_Scaleform_ListAllocBase_allocate_Render_Sync_3 {
+namespace ns_Scaleform_ListAllocBase_allocate_FenceImpl {
 namespace Scaleform
 {
     typedef unsigned __int64 UPInt;
@@ -1769,4 +1769,4 @@ namespace Scaleform
 
     template class ListAllocBase<Render::FenceImpl, 127, AllocatorLH_POD<Render::FenceImpl, 2> >;
 }
-}   // namespace ns_Scaleform_ListAllocBase_allocate_Render_Sync_3
+}   // namespace ns_Scaleform_ListAllocBase_allocate_FenceImpl

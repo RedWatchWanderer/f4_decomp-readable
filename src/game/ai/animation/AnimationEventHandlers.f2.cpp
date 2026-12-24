@@ -57,9 +57,9 @@ struct BowZoomStartHandler
     virtual bool executeHandler(Actor& arActor, const BSFixedString& arPayload);
 };
 
-extern GlobalA* BSTSingletonSDMBase_pinstanceS_57;
-extern uint8_t appTimer_2[];
-extern GlobalB* BSTSingletonSDMBase_pinstanceS_6;
+extern GlobalA* BSTSingletonSDMBase_pinstanceS_VATS;
+extern uint8_t appTimer[];
+extern GlobalB* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern void* pPlayer_2;
 
@@ -74,12 +74,12 @@ void PlayerCharacter_AddPlayerAction(void*, uint32_t, uint32_t);
 // src: PC_PDB_2019 0x140f6cc10
 bool BowZoomStartHandler::executeHandler(Actor& arActor, const BSFixedString& arPayload)
 {
-    GlobalA* ga = BSTSingletonSDMBase_pinstanceS_57;
+    GlobalA* ga = BSTSingletonSDMBase_pinstanceS_VATS;
     if (ga->m40 == 0 && 0.0f == ga->m84)
     {
         AVHolder* avh = BSTSingletonImplicit_ActorValue_QInstance();
         float av = arActor.mAVOwner.GetValue(avh->m68);
-        BSTimer_SetGlobalTimeMultiplier(appTimer_2, av, 0);
+        BSTimer_SetGlobalTimeMultiplier(appTimer, av, 0);
 
         float val = 0.0f;
         uint32_t tmp;
@@ -89,7 +89,7 @@ bool BowZoomStartHandler::executeHandler(Actor& arActor, const BSFixedString& ar
         BGSEntryPoint_HandleEntryPoint(0x14, &arActor, &inst, &val);
         if (val != 0.0f)
         {
-            BSTSingletonSDMBase_pinstanceS_6->m1A5 = 1;
+            BSTSingletonSDMBase_pinstanceS_PlayerCamera->m1A5 = 1;
             Actor_HeavyBreath(&arActor, 0x6A, 0);
             if (&arActor == TESObjectREFR_pPlayerRefr)
             {
@@ -132,10 +132,10 @@ struct BowZoomCamera {
 };
 
 class PlayerCharacter;
-extern BowZoomState* BSTSingletonSDMBase_pinstanceS_57;      // the zoom state
-extern BowZoomCamera* BSTSingletonSDMBase_pinstanceS_6;     // the player camera (modding community: PlayerCamera singleton)
+extern BowZoomState* BSTSingletonSDMBase_pinstanceS_VATS;      // the zoom state
+extern BowZoomCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;     // the player camera (modding community: PlayerCamera singleton)
 extern PlayerCharacter* pPlayer_2;   // the player character (modding community: PlayerCharacter singleton)
-extern uint8_t appTimer_2;            // the object the zoom value is set on
+extern uint8_t appTimer;            // the object the zoom value is set on
 extern float real_3f800000;              // 1.0
 void BSTimer_SetGlobalTimeMultiplier(void* object, float value, uint32_t flags);         // sets the zoom value
 void Actor_HeavyBreath(Actor* actor, uint32_t value, uint32_t flags);      // an actor update (0x6B)
@@ -146,14 +146,14 @@ void PlayerCharacter_RemovePlayerAction(PlayerCharacter* player, uint32_t value,
 // at +0x1A5 is set, clears it, updates the player and reports the event handled.
 bool ExecuteHandler(BowZoomStopHandler* handler, Actor& actor, const BSFixedString& tag)
 {
-    BowZoomState* state = BSTSingletonSDMBase_pinstanceS_57;
+    BowZoomState* state = BSTSingletonSDMBase_pinstanceS_VATS;
     if (!state->unk40 && state->unk84 == 0.0f) {
-        BSTimer_SetGlobalTimeMultiplier(&appTimer_2, real_3f800000, 0);
+        BSTimer_SetGlobalTimeMultiplier(&appTimer, real_3f800000, 0);
     }
-    if (BSTSingletonSDMBase_pinstanceS_6->unk1A5) {
+    if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->unk1A5) {
         Actor_HeavyBreath(&actor, 0x6b, 0);
     }
-    BSTSingletonSDMBase_pinstanceS_6->unk1A5 = false;
+    BSTSingletonSDMBase_pinstanceS_PlayerCamera->unk1A5 = false;
     PlayerCharacter_RemovePlayerAction(pPlayer_2, 8, 0);
     return true;
 }

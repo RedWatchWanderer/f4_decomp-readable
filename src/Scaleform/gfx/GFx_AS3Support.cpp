@@ -99,19 +99,19 @@ struct Object
     void* m50; // +0x50
 };
 
-extern unsigned char Scaleform_GFx_AS3_AvmMovieClip_vftable[];
-extern unsigned char Scaleform_GFx_AS3_AvmMovieClip_vftable_2[];
-extern unsigned char Scaleform_GFx_AS3_AvmMovieClip_vftable_3[];
-extern unsigned char Scaleform_GFx_AS3_AvmMovieClip_vftable_4[];
+extern unsigned char Scaleform_GFx_AS3_AvmMovieClip_vftable_AvmDisplayObj[];
+extern unsigned char Scaleform_GFx_AS3_AvmMovieClip_vftable_AvmInteractiveObjBase[];
+extern unsigned char Scaleform_GFx_AS3_AvmMovieClip_vftable_AvmDisplayObjContainer[];
+extern unsigned char Scaleform_GFx_AS3_AvmMovieClip_vftable_AvmSpriteBase[];
 void Scaleform_GFx_AS3_AvmSprite_ctor(void*);
 
 void* Scaleform_GFx_AS3_AvmMovieClip_ctor(Object* apArg1)
 {
     Scaleform_GFx_AS3_AvmSprite_ctor(apArg1);
-    apArg1->m0 = Scaleform_GFx_AS3_AvmMovieClip_vftable;
-    apArg1->m38 = Scaleform_GFx_AS3_AvmMovieClip_vftable_2;
-    apArg1->m48 = Scaleform_GFx_AS3_AvmMovieClip_vftable_3;
-    apArg1->m50 = Scaleform_GFx_AS3_AvmMovieClip_vftable_4;
+    apArg1->m0 = Scaleform_GFx_AS3_AvmMovieClip_vftable_AvmDisplayObj;
+    apArg1->m38 = Scaleform_GFx_AS3_AvmMovieClip_vftable_AvmInteractiveObjBase;
+    apArg1->m48 = Scaleform_GFx_AS3_AvmMovieClip_vftable_AvmDisplayObjContainer;
+    apArg1->m50 = Scaleform_GFx_AS3_AvmMovieClip_vftable_AvmSpriteBase;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmMovieClip_ctor
@@ -336,7 +336,7 @@ void* Scaleform_Ptr_Scaleform_GFx_AS3_AbcDataBuffer_operator_assign(Object2* apA
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_AS3_AbcDataBuffer_operator_assign
 
 // @f4 0x1422eded0
-namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_GFx_AS3Support {
+namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_AbcDataBuffer {
 struct Object;
 
 struct Object
@@ -359,7 +359,7 @@ struct Object
 extern Object* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
-void* Scaleform_RefCountBase_scalar_deleting_dtor_GFx_AS3Support(void* apArg1, int apArg2)
+void* Scaleform_RefCountBase_scalar_deleting_dtor_AbcDataBuffer(void* apArg1, int apArg2)
 {
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -368,10 +368,10 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_GFx_AS3Support(void* apArg1, i
     }
     return apArg1;
 }
-}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_GFx_AS3Support
+}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_AbcDataBuffer
 
 // @f4 0x1422edf10
-namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_GFx_AS3Support_2 {
+namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_MemoryContext {
 struct Object;
 
 struct Object
@@ -394,7 +394,7 @@ struct Object
 extern Object* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
-void* Scaleform_RefCountBase_scalar_deleting_dtor_GFx_AS3Support_2(void* apArg1, int apArg2)
+void* Scaleform_RefCountBase_scalar_deleting_dtor_MemoryContext(void* apArg1, int apArg2)
 {
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -403,10 +403,10 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_GFx_AS3Support_2(void* apArg1,
     }
     return apArg1;
 }
-}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_GFx_AS3Support_2
+}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_MemoryContext
 
 // @f4 0x1422edf50
-namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_GFx_AS3Support {
+namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_263 {
 struct Object;
 
 struct Object
@@ -429,7 +429,7 @@ struct Object
 extern Object* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
-void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_GFx_AS3Support(void* apArg1, int apArg2)
+void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_263(void* apArg1, int apArg2)
 {
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -438,7 +438,7 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_GFx_AS3Support(void* a
     }
     return apArg1;
 }
-}   // namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_GFx_AS3Support
+}   // namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_263
 
 // @f4 0x1422edf90
 namespace ns_Scaleform_GFx_AS3Support_scalar_deleting_dtor {
@@ -708,7 +708,7 @@ namespace ns_Scaleform_GFx_AS3_DoAbc_scalar_deleting_dtor {
 
 // ExecuteTag's vtable
 extern unsigned char Scaleform_GFx_ExecuteTag_vftable[];
-void* operator_delete_void(void*);
+void* operator_delete_BGSAIWorldLocation(void*);
 void* Scaleform_RefCountImpl_Release(void*, int);
 
 struct DoAbc
@@ -727,7 +727,7 @@ void* DoAbc_ScalarDeletingDestructor(DoAbc* self, int flags)
     self->vtable = Scaleform_GFx_ExecuteTag_vftable;
     if ((flags & 1) != 0)
     {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
@@ -735,7 +735,7 @@ void* DoAbc_ScalarDeletingDestructor(DoAbc* self, int flags)
 
 // @f4 0x1422ee100
 namespace ns_Scaleform_GFx_AS3_MemoryContextImpl_HeapLimit_scalar_deleting_dtor {
-void operator_delete_void(void *object);
+void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *Scaleform_MemoryHeap_LimitHandler_vftable;
 
@@ -748,7 +748,7 @@ UnkObject *Scaleform_GFx_AS3_MemoryContextImpl_HeapLimit_scalar_deleting_dtor(Un
 {
     object->vftable = &Scaleform_MemoryHeap_LimitHandler_vftable;
     if (flags & 1)
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     return object;
 }
 }   // namespace ns_Scaleform_GFx_AS3_MemoryContextImpl_HeapLimit_scalar_deleting_dtor
@@ -763,14 +763,14 @@ struct Object
 };
 
 extern unsigned char Scaleform_MemoryHeap_LimitHandler_vftable[];
-void operator_delete_void(Object*, unsigned char);
+void operator_delete_BGSAIWorldLocation(Object*, unsigned char);
 
 void* Scaleform_MemoryHeap_LimitHandler_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_MemoryHeap_LimitHandler_vftable;
     if ((apArg2 & 1) != 0)
     {
-        operator_delete_void(apArg1, apArg2);
+        operator_delete_BGSAIWorldLocation(apArg1, apArg2);
     }
     return apArg1;
 }
@@ -1133,7 +1133,7 @@ void* Scaleform_GFx_AS3Support_CreateASIMEManager(void* apArg1, Object2* apArg2)
 
 // @f4 0x1422ee910
 namespace ns_Scaleform_GFx_AS3Support_CreateMovie {
-struct Component_1422ee910
+struct Component
 {
     virtual void* unk00();
     virtual void* unk08();
@@ -1148,20 +1148,20 @@ struct Component_1422ee910
     virtual void* unk50(uint32_t type, uint32_t flags);
 };
 
-struct Holder_1422ee910
+struct Holder
 {
     uint64_t unk00;
     uint64_t unk08;
-    Component_1422ee910* component;
+    Component* component;
 };
 
-void* Scaleform_GFx_MovieImpl_ctor(void* component, Component_1422ee910* owner);
-void* Scaleform_GFx_AS3_MovieRoot_ctor(void* object, Holder_1422ee910* holder, void* arg, void* self);
+void* Scaleform_GFx_MovieImpl_ctor(void* component, Component* owner);
+void* Scaleform_GFx_AS3_MovieRoot_ctor(void* object, Holder* holder, void* arg, void* self);
 void* Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_GFx_AS3Support_CreateMovie(void* self, Holder_1422ee910* holder)
+void* Scaleform_GFx_AS3Support_CreateMovie(void* self, Holder* holder)
 {
-    Component_1422ee910* component = holder->component;
+    Component* component = holder->component;
 
     void* first = component->unk50(0x3140, 0);
     void* intermediate;
@@ -1170,7 +1170,7 @@ void* Scaleform_GFx_AS3Support_CreateMovie(void* self, Holder_1422ee910* holder)
     else
         intermediate = 0;
 
-    Component_1422ee910* second = (Component_1422ee910*)component->unk50(0x4a8, 0);
+    Component* second = (Component*)component->unk50(0x4a8, 0);
     if (second)
     {
         void* result = Scaleform_GFx_AS3_MovieRoot_ctor(second, holder, intermediate, self);

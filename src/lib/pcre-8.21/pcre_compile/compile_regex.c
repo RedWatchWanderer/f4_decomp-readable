@@ -258,7 +258,7 @@ extern void (*pcre_free)(void *);
 #define XCL_RANGE 2
 #define XCL_SINGLE 1
 static void *
-pcre_memmove_2(void *d, const void *s, size_t n) {
+pcre_memmove(void *d, const void *s, size_t n) {
 size_t i;
 unsigned char *dest = (unsigned char *)d;
 const unsigned char *src = (const unsigned char *)s;
@@ -272,7 +272,7 @@ for (i = 0; i < n; ++i) *dest++ = *src++;
 return (void *)(dest - n);
 }
 }
-#define memmove(a, b, c) pcre_memmove_2(a, b, c)
+#define memmove(a, b, c) pcre_memmove(a, b, c)
 
 typedef struct verbitem {
 int   len;
@@ -289,7 +289,7 @@ static const int verbcount = sizeof(verbs)/sizeof(verbitem);
 extern const int pcre_posix_class_maps[];  /* posix_class_maps */
 #define posix_class_maps pcre_posix_class_maps
 #define STRING(a)  # a
-BOOL compile_regex_2(int, uschar **, const uschar **, int *, BOOL, BOOL, int, int, int *, int *, branch_chain *, compile_data *, int *);
+BOOL compile_regex(int, uschar **, const uschar **, int *, BOOL, BOOL, int, int, int *, int *, branch_chain *, compile_data *, int *);
 int expand_workspace(compile_data *cd);
 BOOL is_counted_repeat(const uschar *p);
 int check_escape(const uschar **ptrptr, int *errorcodeptr, int bracount,   int options, BOOL isclass);
@@ -299,16 +299,16 @@ int find_parens(compile_data *cd, const uschar *name, int lorn, BOOL xmode,   BO
 const uschar* first_significant_code(const uschar *code, BOOL skipassert);
 int find_fixedlength(uschar *code, BOOL utf8, BOOL atend, compile_data *cd);
 const uschar * find_recurse(const uschar *code, BOOL utf8);
-BOOL could_be_empty_branch_2(const uschar *code, const uschar *endcode, BOOL utf8,   compile_data *cd);
+BOOL could_be_empty_branch(const uschar *code, const uschar *endcode, BOOL utf8,   compile_data *cd);
 BOOL could_be_empty(const uschar *code, const uschar *endcode, branch_chain *bcptr,   BOOL utf8, compile_data *cd);
 BOOL check_posix_syntax(const uschar *ptr, const uschar **endptr);
 int check_posix_name(const uschar *ptr, int len);
-void adjust_recurse_2(uschar *group, int adjust, BOOL utf8, compile_data *cd,   uschar *save_hwm);
+void adjust_recurse(uschar *group, int adjust, BOOL utf8, compile_data *cd,   uschar *save_hwm);
 uschar * auto_callout(uschar *code, const uschar *ptr, compile_data *cd);
 void complete_callout(uschar *previous_callout, const uschar *ptr, compile_data *cd);
 BOOL check_auto_possessive(const uschar *previous, BOOL utf8, const uschar *ptr,   int options, compile_data *cd);
 BOOL
-compile_branch_2(int *optionsptr, uschar **codeptr, const uschar **ptrptr,
+compile_branch(int *optionsptr, uschar **codeptr, const uschar **ptrptr,
 int *errorcodeptr, int *firstbyteptr, int *reqbyteptr, branch_chain *bcptr,
 int cond_depth, compile_data *cd, int *lengthptr) {
 int repeat_type, op_type;
@@ -998,7 +998,7 @@ if (repeat_max < 0 || repeat_max > 1) repeat_max = 1;
 if (repeat_min == 0) {
 if (repeat_max <= 1) {
 *code = OP_END;
-adjust_recurse_2(previous, 1, utf8, cd, save_hwm);
+adjust_recurse(previous, 1, utf8, cd, save_hwm);
 memmove(previous+1, previous, len);
 code++;
 if (repeat_max == 0) {
@@ -1010,7 +1010,7 @@ brazeroptr = previous;
 } else {
 int offset;
 *code = OP_END;
-adjust_recurse_2(previous, 2 + LINK_SIZE, utf8, cd, save_hwm);
+adjust_recurse(previous, 2 + LINK_SIZE, utf8, cd, save_hwm);
 memmove(previous + 2 + LINK_SIZE, previous, len);
 code += 2 + LINK_SIZE;
 *previous++ = OP_BRAZERO + repeat_type;
@@ -1119,7 +1119,7 @@ else {
 if (lengthptr == NULL) {
 uschar *scode = bracode;
 do {
-if (could_be_empty_branch_2(scode, ketcode, utf8, cd)) {
+if (could_be_empty_branch(scode, ketcode, utf8, cd)) {
 *bracode += OP_SBRA - OP_BRA; break;
 }
 scode += GET(scode, 1);
@@ -1130,7 +1130,7 @@ if (possessive_quantifier) {
 if (*bracode == OP_COND || *bracode == OP_SCOND) {
 int nlen = (int)(code - bracode);
 *code = OP_END;
-adjust_recurse_2(bracode, 1 + LINK_SIZE, utf8, cd, save_hwm);
+adjust_recurse(bracode, 1 + LINK_SIZE, utf8, cd, save_hwm);
 memmove(bracode + 1+LINK_SIZE, bracode, nlen);
 code += 1 + LINK_SIZE;
 nlen += 1 + LINK_SIZE;
@@ -1185,7 +1185,7 @@ case OP_TYPEPLUS:  *tempcode = OP_TYPEPOSPLUS; break;
 case OP_TYPEQUERY: *tempcode = OP_TYPEPOSQUERY; break;
 case OP_TYPEUPTO:  *tempcode = OP_TYPEPOSUPTO; break;
 default: *code = OP_END;
-adjust_recurse_2(tempcode, 1 + LINK_SIZE, utf8, cd, save_hwm);
+adjust_recurse(tempcode, 1 + LINK_SIZE, utf8, cd, save_hwm);
 memmove(tempcode + 1+LINK_SIZE, tempcode, len);
 code += 1 + LINK_SIZE;
 len += 1 + LINK_SIZE;
@@ -1653,7 +1653,7 @@ tempcode = code;
 tempreqvary = cd->req_varyopt;
 tempbracount = cd->bracount;
 length_prevgroup = 0;
-if (!compile_regex_2(
+if (!compile_regex(
 newoptions,
 &tempcode,
 &ptr,
@@ -1849,7 +1849,7 @@ FAILED:
 return FALSE;
 }
 BOOL
-compile_regex_2(int options, uschar **codeptr, const uschar **ptrptr,
+compile_regex(int options, uschar **codeptr, const uschar **ptrptr,
 int *errorcodeptr, BOOL lookbehind, BOOL reset_bracount, int skipbytes,
 int cond_depth, int *firstbyteptr, int *reqbyteptr, branch_chain *bcptr,
 compile_data *cd, int *lengthptr) {
@@ -1888,7 +1888,7 @@ reverse_count = code;
 PUTINC(code, 0, 0);
 length += 1 + LINK_SIZE;
 }
-if (!compile_branch_2(&options, &code, &ptr, errorcodeptr, &branchfirstbyte,
+if (!compile_branch(&options, &code, &ptr, errorcodeptr, &branchfirstbyte,
 &branchreqbyte, &bc, cond_depth, cd,
 (lengthptr == NULL)? NULL : &length)) {
 *ptrptr = ptr;

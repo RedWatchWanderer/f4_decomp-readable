@@ -13,7 +13,7 @@ extern void MemoryManager_UpdateInitState(char *, unsigned int *);
 extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned int, bool);
 extern void BSTArrayHeapAllocator_ctor(void *self);
 extern void BSTArrayBase_ctor(void *self);
-extern unsigned char *NiFrustum_ctor_bool(unsigned char *self, unsigned char value);
+extern unsigned char *NiFrustum_ctor(unsigned char *self, unsigned char value);
 
 inline MemoryManager *getMemoryManager() {
   if (MemoryManager_Instance_uiinitFence != 2)
@@ -97,7 +97,7 @@ public:
 // src: PC_PDB_2019 0x14288aba0
 BSCubeMapCamera::BSCubeMapCamera() {
   NiFrustum kfrustum;
-  NiFrustum_ctor_bool(reinterpret_cast<unsigned char *>(&kfrustum), 0);
+  NiFrustum_ctor(reinterpret_cast<unsigned char *>(&kfrustum), 0);
   kfrustum.m_bOrtho = false;
   float t = tanf(0.7853982f);
   kfrustum.m_fLeft = -t;

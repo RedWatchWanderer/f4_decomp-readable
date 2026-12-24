@@ -164,20 +164,20 @@ struct ArgsType
 BSResource::ErrorCode Demand(const char* apName, NiPointer<NiNode>& arspModel, const DBTraits::ArgsType& arArgs);
 }
 
-extern const char BSTScatterTableKernel_deadbeef_38[];
-extern const char BSTScatterTableKernel_deadbeef_39[];
+extern const char BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256[];
+extern const char BSTScatterTableKernel_deadbeef_NiObject_bool_256[];
 extern unsigned int NiObjectNET_ms_eCopyType;
 extern char NiObjectNET_ms_cAppendCharacter;
 extern bool bNVFlexDrawDebris_uValue_str;
 extern bool bNVFlexInstanceDebris_uValue_str;
 
-void BSTScatterTableBase_dtor_BGSGrassManager(void* apTable);
-void BSTScatterTableBase_dtor_BGSGrassManager_2(void* apTable);
+void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(void* apTable);
+void BSTScatterTableBase_dtor_NiObject_bool_256(void* apTable);
 
 struct NiObjectCloneMapBase
 {
-    NiObjectCloneMapBase() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel(BSTScatterTableKernel_deadbeef_38), pEntries(0) {}
-    ~NiObjectCloneMapBase() { BSTScatterTableBase_dtor_BGSGrassManager(this); }
+    NiObjectCloneMapBase() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel(BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256), pEntries(0) {}
+    ~NiObjectCloneMapBase() { BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(this); }
     unsigned int uiPad00;
     unsigned int uiCapacity;
     unsigned int uiFree;
@@ -189,8 +189,8 @@ struct NiObjectCloneMapBase
 
 struct NiObjectProcessMapBase
 {
-    NiObjectProcessMapBase() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel(BSTScatterTableKernel_deadbeef_39), pEntries(0) {}
-    ~NiObjectProcessMapBase() { BSTScatterTableBase_dtor_BGSGrassManager_2(this); }
+    NiObjectProcessMapBase() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel(BSTScatterTableKernel_deadbeef_NiObject_bool_256), pEntries(0) {}
+    ~NiObjectProcessMapBase() { BSTScatterTableBase_dtor_NiObject_bool_256(this); }
     unsigned int uiPad00;
     unsigned int uiCapacity;
     unsigned int uiFree;
@@ -257,7 +257,7 @@ public:
 }
 
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
-extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_31;
+extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 
 class FlexExtAsset;
 
@@ -339,18 +339,18 @@ public:
         return bFound;
     }
 
-    bool BSTScatterTableKernel_SetAt_DebrisRenderer(DebrisNodeEntry* apEntries, unsigned int auiHash, TESObjectCELL* const& arKey,
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer(DebrisNodeEntry* apEntries, unsigned int auiHash, TESObjectCELL* const& arKey,
         const NiPointer<DebrisNode>& arValue, NoOpPreviousValueFunctor& arFunctor);
-    void BSTScatterTableBase_Rehash_DebrisRenderer();
+    void BSTScatterTableBase_Rehash_DebrisNode();
     DebrisNodeEntry* GetNewEntry(DebrisNodeEntry* apIdeal);
-    void BSTScatterTableKernel_SetAt_DebrisRenderer_2(DebrisNodeEntry* apEntries, unsigned int auiHash, DebrisNodeEntry* apSource);
+    void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer_2(DebrisNodeEntry* apEntries, unsigned int auiHash, DebrisNodeEntry* apSource);
 
     void SetAt(TESObjectCELL* const& arKey, const NiPointer<DebrisNode>& arValue)
     {
         const unsigned int uiHash = Hash(arKey);
         NoOpPreviousValueFunctor kFunctor;
-        while (!BSTScatterTableKernel_SetAt_DebrisRenderer(pEntries, uiHash, arKey, arValue, kFunctor))
-            BSTScatterTableBase_Rehash_DebrisRenderer();
+        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer(pEntries, uiHash, arKey, arValue, kFunctor))
+            BSTScatterTableBase_Rehash_DebrisNode();
     }
 
     unsigned int uiPad00;
@@ -363,7 +363,7 @@ public:
 };
 
 // Q14: same-unit body of the table's insert (the kernel's SetAt): it only reads the key and the value it is given
-bool DebrisNodeTable::BSTScatterTableKernel_SetAt_DebrisRenderer(DebrisNodeEntry* apEntries, unsigned int auiHash, TESObjectCELL* const& arKey,
+bool DebrisNodeTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer(DebrisNodeEntry* apEntries, unsigned int auiHash, TESObjectCELL* const& arKey,
     const NiPointer<DebrisNode>& arValue, NoOpPreviousValueFunctor&)
 {
     if (!apEntries)
@@ -414,7 +414,7 @@ bool DebrisNodeTable::BSTScatterTableKernel_SetAt_DebrisRenderer(DebrisNodeEntry
 }
 
 // Q14: same-unit body of the table's rehash: doubles the entry block and re-inserts the used entries
-void DebrisNodeTable::BSTScatterTableBase_Rehash_DebrisRenderer()
+void DebrisNodeTable::BSTScatterTableBase_Rehash_DebrisNode()
 {
     unsigned int uiOldCapacity = uiCapacity;
     DebrisNodeEntry* pOldEntries = pEntries;
@@ -435,7 +435,7 @@ void DebrisNodeTable::BSTScatterTableBase_Rehash_DebrisRenderer()
         for (DebrisNodeEntry* pEntry = pOldEntries; uiOldCapacity; --uiOldCapacity, ++pEntry)
         {
             if (pEntry->pNext)
-                BSTScatterTableKernel_SetAt_DebrisRenderer_2(pEntries, Hash(pEntry->key), pEntry);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer_2(pEntries, Hash(pEntry->key), pEntry);
         }
         MemoryManager::Instance().Deallocate(pOldEntries, false);
     }
@@ -468,7 +468,7 @@ NiPointer<NiAVObject> DebrisRenderer::AddDebris(TESObjectCELL* cell, const NiPoi
         {
             NiNode* pCellNode = cell->Get3D();
             TaskQueueInterface_pInstance->QueueNodeAttach(debrisNode, pCellNode ? static_cast<NiNode*>(pCellNode->GetAtChecked(4)) : 0, true, false);
-            BSTSingletonSDMBase_pinstanceS_31->RegisterDynamicObject(debrisNode);
+            BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->RegisterDynamicObject(debrisNode);
         }
     }
 

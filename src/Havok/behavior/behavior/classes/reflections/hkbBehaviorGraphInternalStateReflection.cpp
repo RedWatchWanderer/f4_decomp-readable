@@ -574,7 +574,7 @@ void hkArrayBase::clear() {
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbNodeInternalStateInfo_clear
 
 // @f4 0x141de03f0
-namespace ns_hkArray_clearAndDeallocate_hkbBehaviorGraphInternalStateReflection {
+namespace ns_hkArray_clearAndDeallocate_hkbNodeInternalStateInfo {
 class hkMemoryAllocator {
 public:
     virtual ~hkMemoryAllocator();
@@ -657,7 +657,7 @@ void hkArray<hkRefPtr<hkbNodeInternalStateInfo>, hkContainerHeapAllocator>::clea
     m_size = 0;
     releaseMemory();
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hkbBehaviorGraphInternalStateReflection
+}   // namespace ns_hkArray_clearAndDeallocate_hkbNodeInternalStateInfo
 
 // @f4 0x142af9bf0
 namespace ns_init_hkbBehaviorGraphInternalStateClass {
@@ -728,16 +728,16 @@ extern void* hkbNodeInternalStateInfoTypeInfo_m_finishLoadedObjectFunction;
 extern void* hkbNodeInternalStateInfoTypeInfo_m_cleanupLoadedObjectFunction;
 extern void* hkbNodeInternalStateInfoTypeInfo_m_vtable;
 extern unsigned __int64 hkbNodeInternalStateInfoTypeInfo_m_size;
-void* getVtablehkbNodeInternalStateInfo_hkbBehaviorGraphInternalStateReflection();
-void finishLoadedObjecthkbNodeInternalStateInfo_hkbBehaviorGraphInternalStateReflection(void* apObject);
+void* getVtablehkbNodeInternalStateInfo();
+void finishLoadedObjecthkbNodeInternalStateInfo(void* apObject);
 void cleanupLoadedObjecthkbNodeInternalStateInfo(void* apObject);
 
 void init_hkbNodeInternalStateInfoTypeInfo()
 {
-	void* pType = getVtablehkbNodeInternalStateInfo_hkbBehaviorGraphInternalStateReflection();
+	void* pType = getVtablehkbNodeInternalStateInfo();
 	hkbNodeInternalStateInfoTypeInfo = "hkbNodeInternalStateInfo";
 	hkbNodeInternalStateInfoTypeInfo_m_scopedName = "!hkbNodeInternalStateInfo";
-	hkbNodeInternalStateInfoTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbNodeInternalStateInfo_hkbBehaviorGraphInternalStateReflection;
+	hkbNodeInternalStateInfoTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbNodeInternalStateInfo;
 	hkbNodeInternalStateInfoTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbNodeInternalStateInfo;
 	hkbNodeInternalStateInfoTypeInfo_m_vtable = pType;
 	hkbNodeInternalStateInfoTypeInfo_m_size = 0x30;

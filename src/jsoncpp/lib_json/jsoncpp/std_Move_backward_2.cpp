@@ -14,10 +14,10 @@ public:
 }
 
 // src: PC_PDB_2019 0x141484ca0
-extern "C" Json::OurReader::ErrorInfo& std_Deque_iterator_operator_mul_jsoncpp(void*);
+extern "C" Json::OurReader::ErrorInfo& std_Deque_iterator_operator_mul_OurReader(void*);
 typedef std::_Deque_val<std::_Deque_simple_types<Json::OurReader::ErrorInfo> > ErrorDequeVal;
 template<> Json::OurReader::ErrorInfo& std::_Deque_iterator<ErrorDequeVal>::operator*() const {
-    return std_Deque_iterator_operator_mul_jsoncpp((void*)this);
+    return std_Deque_iterator_operator_mul_OurReader((void*)this);
 }
 typedef std::_Deque_iterator<ErrorDequeVal> ErrorIterator;
 template ErrorIterator std::_Move_backward<ErrorIterator, ErrorIterator>(

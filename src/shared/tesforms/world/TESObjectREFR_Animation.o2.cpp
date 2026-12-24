@@ -1,336 +1,477 @@
 // Functions of shared/tesforms/world/TESObjectREFR_Animation in the original source (src: PDB 1.10.155).
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "TESForm.h"
-#include "BSFixedString.h"
-#include "BSScrapArray.h"
+#include "BSTArray.h"
+#include <intrin.h>
+#include <stdint.h>
+#include <atomic>
 #include <new>
-#include <type_traits>
+#include <emmintrin.h>
+#include "BSSpinLock.h"
 
-// @f4 0x140430800
-#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_TESObjectREFR_GetBehaviorRootData {
-#define BSTARRAY_SPECIAL_MEMBERS
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
+// @f4 0x140430ae0
+namespace ns_TESObjectREFR_InitAnimation {
+extern "C" {
+extern __declspec(thread) int etMemContextS;
+}
 
-class NiAVObject;
+extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
-extern "C" void BSFixedString_ctor_char(BSFixedString*, const char*);
-extern "C" void BSFixedString_ctor_BSFixedString(BSFixedString*, const BSFixedString&);
-extern "C" void BSFixedString_dtor(BSFixedString*);
+struct NiNode;
 
-// src: reasoned name for the scoped interned filename
-class InternedBehaviorFilename
-{
-public:
-    explicit InternedBehaviorFilename(const char* filename) throw()
-    {
-        BSFixedString_ctor_char(&value, filename);
-    }
-
-    explicit InternedBehaviorFilename(const BSFixedString& filename) throw()
-    {
-        BSFixedString_ctor_BSFixedString(&value, filename);
-    }
-
-    ~InternedBehaviorFilename()
-    {
-        BSFixedString_dtor(&value);
-    }
-
-    BSFixedString value;
+struct NiAVObjectVtable {
+    void* slot00[4];
+    NiNode* (*getNode)(void* object);
 };
 
-// src: PC_PDB_2019 string type in the path utility declarations
-template <uint32_t uiMaxLen>
-class BSStaticStringT
-{
-public:
-    BSStaticStringT() throw()
-        : pString(0)
-        , sLen(0)
-        , sMaxLen(0)
-    {
-    }
-
-    ~BSStaticStringT() throw()
-    {
-        if (pString)
-        {
-            pString = 0;
-        }
-    }
-
-    const char* c_str() const
-    {
-        return pString ? pString : "";
-    }
-
-    char cBuffer[uiMaxLen];
-    char* pString;
-    uint16_t sLen;
-    uint16_t sMaxLen;
+struct NiAVObject {
+    NiAVObjectVtable* vtable;
 };
 
-// src: PC_PDB_2019 array template and allocator base layout
-template <class T, class AllocatorT = BSTArrayHeapAllocator>
-class BSTArray : public AllocatorT, public BSTArrayBase
+struct NiNode {
+    NiAVObjectVtable* vtable;
+};
+
+struct IAnimationGraphManagerHolder {
+    void* reserved;
+};
+
+struct TESObjectREFR;
+
+struct TESObjectREFRVtable {
+    void* slot00[143];
+    bool (*populateGraphProjectsToLoad)(TESObjectREFR* object, NiNode* node, void* updateData);
+    void* slot80[18];
+    void** (*getBiped)(TESObjectREFR* object);
+};
+
+struct TESObjectREFR {
+    TESObjectREFRVtable* vtable;
+    unsigned char gap08[8];
+    uint32_t iFormFlags;
+    unsigned char gap14[6];
+    uint8_t cFormType;
+    unsigned char gap1b[0x2d];
+    IAnimationGraphManagerHolder graphManagerHolder;
+
+protected:
+    void InitAnimation(); // src: PC_PDB_2019 0x140430ae0
+};
+
+struct NiUpdateData {
+    float fTime;
+    uint32_t gap04;
+    void* pCamera;
+    uint32_t flags;
+    uint32_t renderObjects;
+    BSTArrayBase fadeNodeDepth;
+};
+
+struct AllocFunctor {
+    void* vftable;
+    void* allocator;
+};
+
+struct AllocationContext {
+    uint32_t previous;
+};
+
+NiAVObject* TESObjectREFR_Get3D(TESObjectREFR* object);
+bool TESObjectREFR_GetEditorDead(TESObjectREFR* object);
+bool IAnimationGraphManagerHolder_HasAnimationGraphManager(IAnimationGraphManagerHolder* holder);
+void BSTArrayBase_ctor(BSTArrayBase* array);
+bool BSTArrayBase_InitialReserve(BSTArrayBase* array, void* functor, uint32_t count, uint32_t itemSize);
+bool IAnimationGraphManagerHolder_CreateAnimationGraphManager_BSScrapArray(IAnimationGraphManagerHolder* holder, void* updateData);
+void BSScrapArrayAllocator_Deallocate(void* allocatorContext);
+void BSTArrayBase_dtor(BSTArrayBase* array);
+void IAnimationGraphManagerHolder_SetAnimationGraphTargets(IAnimationGraphManagerHolder* holder, bool enable);
+bool TESObjectREFR_InitKFAnimation(TESObjectREFR* object, NiNode* node);
+void NiAVObject_Update(NiNode* node, NiUpdateData* updateData);
+void TESForm_ForceChange(TESObjectREFR* object, uint32_t changeFlags);
+bool TESObjectREFR_IsEditorMarker(TESObjectREFR* object);
+void TESObjectREFR_ReplaceModel(TESObjectREFR* object);
+
+void TESObjectREFR::InitAnimation()
 {
-public:
-    BSTArray() throw() {}
+    AllocationContext context;
+    uint32_t flags = iFormFlags;
+    TESObjectREFR* self = this;
+    if (((unsigned char)(flags >> 5) & 1) != 0)
+        return;
 
-    void Destroy(uint32_t auiStart, uint32_t auiCount)
+    NiAVObject* object3D = TESObjectREFR_Get3D(self);
+    if (object3D != nullptr)
     {
-        T* pItem = static_cast<T*>(this->data) + auiStart;
-        for (uint32_t i = 0; i < auiCount; ++i, ++pItem)
-            pItem->~T();
-    }
-
-    ~BSTArray() throw()
-    {
-        if (this->data)
+        NiNode* node = object3D->vtable->getNode(object3D);
+        if (node != nullptr && !TESObjectREFR_GetEditorDead(self))
         {
-            Destroy(0, this->size);
-            this->Deallocate();
-            this->size = 0;
-        }
-    }
-
-    struct Iterator
-    {
-        T* pCur;
-        Iterator(T* p) : pCur(p) {}
-        bool operator!=(const Iterator& o) const { return pCur != o.pCur; }
-        Iterator& operator++() { ++pCur; return *this; }
-        T* operator->() const { return pCur; }
-        T& operator*() const { return *pCur; }
-    };
-
-    Iterator begin()
-    {
-        return Iterator(this->size == 0 ? 0 : static_cast<T*>(this->data));
-    }
-
-    Iterator end()
-    {
-        return Iterator(this->size == 0 ? 0 : static_cast<T*>(this->data) + this->size);
-    }
-
-    uint32_t AddUninitialized() throw()
-    {
-        return BSTArrayBase::AddUninitialized(
-            BSTArrayAllocatorFunctor<AllocatorT>(this), this->QAllocSize(), sizeof(T));
-    }
-
-    template <class A0, class A1, class A2, class A3>
-    uint32_t Add(const A0& ar0, const A1& ar1, const A2& ar2, A3 a3) throw()
-    {
-        uint32_t uiIndex = AddUninitialized();
-        if (uiIndex != 0xFFFFFFFFu)
-        {
-            T* pElem = static_cast<T*>(this->data) + uiIndex;
-            if (pElem)
+            bool hasGraph = IAnimationGraphManagerHolder_HasAnimationGraphManager(&self->graphManagerHolder);
+            NiUpdateData updateData;
+            if (!hasGraph)
             {
-                new (pElem) T(ar0, ar1, ar2, a3);
+                context.previous = etMemContextS;
+                etMemContextS = 115;
+
+                *(uint64_t*)&updateData = 0;
+                *((uint64_t*)&updateData + 1) = 0;
+                *(uint32_t*)((unsigned char*)&updateData + 0x10) = 0;
+                BSTArrayBase_ctor(&updateData.fadeNodeDepth);
+
+                AllocFunctor functor;
+                functor.vftable = (void*)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+                functor.allocator = &updateData;
+                BSTArrayBase_InitialReserve(&updateData.fadeNodeDepth, &functor, 2, 0x118);
+
+                if (self->vtable->populateGraphProjectsToLoad(self, node, &updateData))
+                    hasGraph = IAnimationGraphManagerHolder_CreateAnimationGraphManager_BSScrapArray(&self->graphManagerHolder, &updateData);
+
+                if (updateData.pCamera != nullptr)
+                {
+                    size_t count = updateData.fadeNodeDepth.size;
+                    if ((uint32_t)count != 0)
+                    {
+                        uint64_t* targetFlags = (uint64_t*)((unsigned char*)updateData.pCamera + 0x108);
+                        do
+                        {
+                            if (*targetFlags != 0)
+                                *targetFlags = 0;
+                            targetFlags += 35;
+                            --count;
+                        } while (count != 0);
+                    }
+                    BSScrapArrayAllocator_Deallocate(&updateData);
+                    updateData.fadeNodeDepth.size = 0;
+                }
+                BSTArrayBase_dtor(&updateData.fadeNodeDepth);
+                etMemContextS = context.previous;
+            }
+
+            if (hasGraph)
+                IAnimationGraphManagerHolder_SetAnimationGraphTargets(&self->graphManagerHolder, true);
+
+            if (!hasGraph)
+            {
+                if (TESObjectREFR_InitKFAnimation(self, node))
+                    goto forceChange;
+            }
+            else
+            {
+                TESObjectREFR* actor = (self->cFormType == 0x41) ? self : nullptr;
+                if (actor == nullptr)
+                {
+                    updateData.pCamera = nullptr;
+                    updateData.flags = 0x200;
+                    updateData.renderObjects = 0;
+                    updateData.fadeNodeDepth.size = 0;
+                    updateData.fTime = 0.0f;
+                    NiAVObject_Update(node, &updateData);
+                }
+            }
+
+            if (hasGraph)
+            {
+        forceChange:
+                TESForm_ForceChange(self, 0x10000000);
             }
         }
-        return uiIndex;
-    }
-};
-
-// src: PC_PDB_2019 array specialization
-template <class T>
-class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
-{
-public:
-    BSScrapArray() throw() {}
-};
-
-struct SubgraphIdentifier;
-extern "C" SubgraphIdentifier* SubgraphIdentifier_ctor_void(SubgraphIdentifier* apThis);
-
-// src: PC_PDB_2019 type in CreateID
-struct SubgraphIdentifier
-{
-    SubgraphIdentifier() throw()
-    {
-        SubgraphIdentifier_ctor_void(this);
     }
 
-    uint64_t uiIdentifier;
+    void** biped = self->vtable->getBiped(self);
+    if (*biped != nullptr && !TESObjectREFR_IsEditorMarker(self))
+        TESObjectREFR_ReplaceModel(self);
+}
+}   // namespace ns_TESObjectREFR_InitAnimation
+
+// @f4 0x1404334f0
+namespace ns_BSTArray_Add_BSActiveGraphIfInactiveEvent {
+struct BSTEventSinkBSActiveGraphIfInactiveEvent;  // BSTEventSink<BSActiveGraphIfInactiveEvent>
+
+// BSTArray<BSTEventSink<BSActiveGraphIfInactiveEvent>*, BSTArrayHeapAllocator>
+struct BSTEventSinkBSActiveGraphIfInactiveEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+    uint32_t BSTArray_Add_BSActiveGraphIfInactiveEvent(BSTEventSinkBSActiveGraphIfInactiveEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
 };
 
-// src: PC_PDB_2019 element type and constructor
-struct BGSBehaviorRootData
+// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
+uint32_t BSTEventSinkBSActiveGraphIfInactiveEventPtrArray::BSTArray_Add_BSActiveGraphIfInactiveEvent(BSTEventSinkBSActiveGraphIfInactiveEvent* const& item)
 {
-    BGSBehaviorRootData(
-        const BSFixedString& arBehaviorFilename,
-        const BSFixedString& arRootBehaviorFilename,
-        const SubgraphIdentifier& arIdentifier,
-        bool abSubgraph) throw()
-        : kBehaviorFilename(arBehaviorFilename)
-        , kRootBehaviorFilename(arRootBehaviorFilename)
-        , kIdentifier(arIdentifier)
-        , bSubgraph(abSubgraph)
-    {
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
+    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSActiveGraphIfInactiveEvent*));
+    if (index != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBSActiveGraphIfInactiveEvent**>(data)[index]) BSTEventSinkBSActiveGraphIfInactiveEvent*(item);
     }
+    return index;
+}
+}   // namespace ns_BSTArray_Add_BSActiveGraphIfInactiveEvent
 
-    InternedBehaviorFilename kBehaviorFilename;
-    InternedBehaviorFilename kRootBehaviorFilename;
-    SubgraphIdentifier kIdentifier;
-    bool bSubgraph;
+// @f4 0x1404335f0
+namespace ns_BSTArray_AddUninitialized_BSActiveGraphIfInactiveEvent {
+// Element type of the array; only its pointer is ever stored.
+struct BhkNPCollisionObject;
+
+// A BSTArray of bhkNPCollisionObject pointers: the heap block followed by the element count.
+struct BhkNPCollisionObjectPtrArray {
+    BSTArrayHeapAllocator heap;
+    BSTArrayBase base;
 };
 
-namespace BSSubBehaviorUtils
+// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
+uint32_t BSTArray_AddUninitialized_BSActiveGraphIfInactiveEvent(BhkNPCollisionObjectPtrArray* array)
 {
-    bool CreateID(const char* apProjectFilename, SubgraphIdentifier& arIdentifier) throw(); // Q14: Nonthrowing path lookup.
+    uint32_t currentCapacity = array->heap.capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
+    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
+}   // namespace ns_BSTArray_AddUninitialized_BSActiveGraphIfInactiveEvent
 
-namespace FilePathUtilities
-{
-    bool SplitPath(
-        const char* apFullPath,
-        BSStaticStringT<260>& arPath,
-        BSStaticStringT<260>& arFilename) throw(); // Q14: Nonthrowing path lookup.
-}
+// @f4 0x1404338f0
+namespace ns_BSTEventSource_BSAnimationGraphEvent_RegisterSink {
+void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
-namespace AnimationSystemUtils
+// A BSTArray of pointers: heap block, then the count.
+struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 {
-    bool GetRootBehaviorFilenameFromProject(
-        const char* apProjectPath,
-        const char* apProjectFilename,
-        BSStaticStringT<260>& arBehaviorFilename) throw(); // Q14: Nonthrowing path lookup.
-}
-
-// src: RTTI class and PC_PDB_2019 virtual declarations
-// The intervening declarations preserve the virtual slots used here.
-class TESObjectREFR : public TESForm
-{
-public:
-    virtual void Predestroy();
-    virtual void RefSlot75();
-    virtual void RefSlot76();
-    virtual void RefSlot77();
-    virtual void RefSlot78();
-    virtual void RefSlot79();
-    virtual void RefSlot80();
-    virtual void RefSlot81();
-    virtual void RefSlot82();
-    virtual void RefSlot83();
-    virtual void RefSlot84();
-    virtual void RefSlot85();
-    virtual void RefSlot86();
-    virtual void RefSlot87();
-    virtual void RefSlot88();
-    virtual void RefSlot89();
-    virtual void RefSlot90();
-    virtual void RefSlot91();
-    virtual void RefSlot92();
-    virtual void RefSlot93();
-    virtual void RefSlot94();
-    virtual void RefSlot95();
-    virtual void RefSlot96();
-    virtual void RefSlot97();
-    virtual void RefSlot98();
-    virtual void RefSlot99();
-    virtual void RefSlot100();
-    virtual void RefSlot101();
-    virtual void RefSlot102();
-    virtual void RefSlot103();
-    virtual void RefSlot104();
-    virtual void RefSlot105();
-    virtual void RefSlot106();
-    virtual void RefSlot107();
-    virtual void RefSlot108();
-    virtual void RefSlot109();
-    virtual void RefSlot110();
-    virtual void RefSlot111();
-    virtual void RefSlot112();
-    virtual void RefSlot113();
-    virtual void RefSlot114();
-    virtual void RefSlot115();
-    virtual void RefSlot116();
-    virtual void RefSlot117();
-    virtual void RefSlot118();
-    virtual void RefSlot119();
-    virtual void RefSlot120();
-    virtual void RefSlot121();
-    virtual void RefSlot122();
-    virtual void RefSlot123();
-    virtual void RefSlot124();
-    virtual void RefSlot125();
-    virtual void RefSlot126();
-    virtual void RefSlot127();
-    virtual void RefSlot128();
-    virtual void RefSlot129();
-    virtual void RefSlot130();
-    virtual void RefSlot131();
-    virtual void RefSlot132();
-    virtual void RefSlot133();
-    virtual void RefSlot134();
-    virtual void RefSlot135();
-    virtual void RefSlot136();
-    virtual void RefSlot137();
-    virtual void RefSlot138();
-    virtual void RefSlot139();
-    virtual NiAVObject* Get3D() const throw(); // Q14: Nonthrowing graph lookup.
-    virtual void RefSlot141();
-    virtual void RefSlot142();
-    virtual bool PopulateGraphProjectsToLoad(
-        const NiAVObject* apRoot3D,
-        BSScrapArray<BSStaticStringT<260> >& arProjects) const throw(); // Q14: Nonthrowing graph lookup.
-    virtual void RefSlot144();
-    virtual void RefSlot145();
-    virtual void RefSlot146();
-    virtual void RefSlot147();
-    virtual void RefSlot148();
-    virtual void RefSlot149();
-    virtual void RefSlot150();
-    virtual bool GetBehaviorRootData(bool, BSScrapArray<BGSBehaviorRootData>& arBehaviorRootA) const;
-};
-
-// src: PC_PDB_2019 0x140430800
-bool TESObjectREFR::GetBehaviorRootData(bool, BSScrapArray<BGSBehaviorRootData>& arBehaviorRootA) const
-{
-    bool bResult = false;
-    typedef BSScrapArray<BSStaticStringT<260> > ProjectArray;
-    // Q14: Manage the project array lifetime explicitly.
-    std::aligned_storage<sizeof(ProjectArray), __alignof(ProjectArray)>::type projectStorage;
-    ProjectArray& projectFilenameA = *new (&projectStorage) ProjectArray;
-    if (PopulateGraphProjectsToLoad(Get3D(), projectFilenameA))
+    uint32_t Find(void* item) const
     {
-        bool bSubgraph = false;
-        BSScrapArray<BSStaticStringT<260> >::Iterator pIter = projectFilenameA.begin();
-        BSScrapArray<BSStaticStringT<260> >::Iterator pEnd = projectFilenameA.end();
-        for (; pIter != pEnd; ++pIter)
+        uint32_t index = 0xFFFFFFFF;
+        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
         {
-            SubgraphIdentifier identifier;
-            BSStaticStringT<260> projectPath;
-            BSStaticStringT<260> projectFilename;
-            BSStaticStringT<260> behaviorFilename;
-            if (BSSubBehaviorUtils::CreateID(pIter->c_str(), identifier) &&
-                FilePathUtilities::SplitPath(pIter->c_str(), projectPath, projectFilename) &&
-                AnimationSystemUtils::GetRootBehaviorFilenameFromProject(
-                    projectPath.c_str(),
-                    projectFilename.c_str(),
-                    behaviorFilename))
-            {
-                InternedBehaviorFilename behaviorFilenameFixedString(behaviorFilename.c_str());
-                arBehaviorRootA.Add(
-                    behaviorFilenameFixedString.value,
-                    behaviorFilenameFixedString.value,
-                    identifier,
-                    bSubgraph);
-            }
-            bSubgraph = true;
+            if (static_cast<void**>(data)[i] == item)
+                index = i;
         }
-        bResult = true;
+        return index;
     }
-    projectFilenameA.~ProjectArray();
-    return bResult;
+
+    void RemoveAt(uint32_t index)
+    {
+        uint32_t after = size - index - 1;
+        uint32_t count = after < 1 ? after : 1;
+        MoveItems(data, index, size - count, count, sizeof(void*));
+        --size;
+    }
+};
+
+// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
+struct EventSinkLists
+{
+    BSSpinLock lock;
+    SinkArray sinks;
+    SinkArray pendingRegisters;
+    SinkArray pendingUnregisters;
+    uint8_t notifying;
+};
+
+// Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
+void BSTEventSource_BSAnimationGraphEvent_RegisterSink(EventSinkLists* source, void* sink)
+{
+    if (!sink)
+        return;
+    BSSpinLock_Lock(&source->lock, 0);
+    if (source->notifying > 0)
+    {
+        SinkArray* list = &source->pendingRegisters;
+        if (list->Find(sink) == 0xFFFFFFFF)
+        {
+            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
+            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
+            if (slotIndex != 0xFFFFFFFF)
+            {
+                void** slot = &static_cast<void**>(list->data)[slotIndex];
+                if (slot)
+                    *slot = sink;
+            }
+        }
+    }
+    else
+    {
+        SinkArray* list = &source->sinks;
+        if (list->Find(sink) == 0xFFFFFFFF)
+        {
+            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
+            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
+            if (slotIndex != 0xFFFFFFFF)
+            {
+                void** slot = &static_cast<void**>(list->data)[slotIndex];
+                if (slot)
+                    *slot = sink;
+            }
+        }
+    }
+    uint32_t index = source->pendingUnregisters.Find(sink);
+    if (index != 0xFFFFFFFF)
+        source->pendingUnregisters.RemoveAt(index);
+    source->lock.Unlock();
 }
-}   // namespace ns_TESObjectREFR_GetBehaviorRootData
-#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_BSTEventSource_BSAnimationGraphEvent_RegisterSink
+
+// @f4 0x140433b90
+namespace ns_BSTEventSource_BSActiveGraphIfInactiveEvent_UnregisterSink {
+struct ListedObject;
+
+// A BSTArray<ListedObject*> laid out as the engine's arrays are.
+struct ListedObjectArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+// A lock-guarded set of object lists.
+struct ObjectLists {
+    BSSpinLock lock;
+    ListedObjectArray activeObjects;
+    ListedObjectArray pendingObjects;
+    ListedObjectArray deferredObjects;
+    uint8_t deferring;
+};
+
+void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
+void BSTArray_RemoveFast_BSActiveGraphIfInactiveEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
+
+void BSTEventSource_BSActiveGraphIfInactiveEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
+{
+    if (!object) {
+        return;
+    }
+    BSSpinLock_Lock(&lists->lock, NULL);
+
+    uint32_t index = 0xFFFFFFFF;
+    if (lists->deferring > 0) {
+        ListedObjectArray& deferred = lists->deferredObjects;
+        for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
+            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == object) {
+                index = i;
+            }
+        }
+        if (index == 0xFFFFFFFF) {
+            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&deferred.allocator);
+            uint32_t slot = deferred.base.AddUninitialized(functor, deferred.allocator.capacity, sizeof(ListedObject*));
+            if (slot != 0xFFFFFFFF) {
+                ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
+                if (entry) {
+                    *entry = object;
+                }
+            }
+        }
+    } else {
+        ListedObjectArray& active = lists->activeObjects;
+        for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
+            if (static_cast<ListedObject**>(active.allocator.data)[i] == object) {
+                index = i;
+            }
+        }
+        if (index != 0xFFFFFFFF) {
+            BSTArray_RemoveFast_BSActiveGraphIfInactiveEvent(&active, index, 1);
+        }
+    }
+
+    ListedObjectArray& pending = lists->pendingObjects;
+    uint32_t pendingIndex = 0xFFFFFFFF;
+    for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
+        if (static_cast<ListedObject**>(pending.allocator.data)[j] == object) {
+            pendingIndex = j;
+        }
+    }
+    if (pendingIndex != 0xFFFFFFFF) {
+        uint32_t count = 1;
+        uint32_t tail = pending.base.size - pendingIndex - 1;
+        if (tail < count) {
+            count = tail;
+        }
+        pending.base.MoveItems(pending.allocator.data, pendingIndex, pending.base.size - count, count, sizeof(ListedObject*));
+        --pending.base.size;
+    }
+
+    uint32_t lockCount = lists->lock.lockCount;
+    if (lockCount - 1 == 0) {
+        lists->lock.owningThread = 0;
+        _mm_mfence();
+        _InterlockedCompareExchange((long*)&lists->lock.lockCount, 0, lockCount);
+    } else {
+        _InterlockedDecrement((long*)&lists->lock.lockCount);
+    }
+}
+}   // namespace ns_BSTEventSource_BSActiveGraphIfInactiveEvent_UnregisterSink
+
+// @f4 0x140433d30
+namespace ns_BSTEventSource_BSAnimationGraphEvent_UnregisterSink {
+struct ListedObject;
+
+// A BSTArray<ListedObject*> laid out as the engine's arrays are.
+struct ListedObjectArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+// A lock-guarded set of object lists.
+struct ObjectLists {
+    BSSpinLock lock;
+    ListedObjectArray activeObjects;
+    ListedObjectArray pendingObjects;
+    ListedObjectArray deferredObjects;
+    uint8_t deferring;
+};
+
+void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
+void BSTArray_RemoveFast_BSAnimationGraphEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
+
+void BSTEventSource_BSAnimationGraphEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
+{
+    if (!object) {
+        return;
+    }
+    BSSpinLock_Lock(&lists->lock, NULL);
+
+    uint32_t index = 0xFFFFFFFF;
+    if (lists->deferring > 0) {
+        ListedObjectArray& deferred = lists->deferredObjects;
+        for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
+            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == object) {
+                index = i;
+            }
+        }
+        if (index == 0xFFFFFFFF) {
+            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&deferred.allocator);
+            uint32_t slot = deferred.base.AddUninitialized(functor, deferred.allocator.capacity, sizeof(ListedObject*));
+            if (slot != 0xFFFFFFFF) {
+                ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
+                if (entry) {
+                    *entry = object;
+                }
+            }
+        }
+    } else {
+        ListedObjectArray& active = lists->activeObjects;
+        for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
+            if (static_cast<ListedObject**>(active.allocator.data)[i] == object) {
+                index = i;
+            }
+        }
+        if (index != 0xFFFFFFFF) {
+            BSTArray_RemoveFast_BSAnimationGraphEvent(&active, index, 1);
+        }
+    }
+
+    ListedObjectArray& pending = lists->pendingObjects;
+    uint32_t pendingIndex = 0xFFFFFFFF;
+    for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
+        if (static_cast<ListedObject**>(pending.allocator.data)[j] == object) {
+            pendingIndex = j;
+        }
+    }
+    if (pendingIndex != 0xFFFFFFFF) {
+        uint32_t count = 1;
+        uint32_t tail = pending.base.size - pendingIndex - 1;
+        if (tail < count) {
+            count = tail;
+        }
+        pending.base.MoveItems(pending.allocator.data, pendingIndex, pending.base.size - count, count, sizeof(ListedObject*));
+        --pending.base.size;
+    }
+
+    uint32_t lockCount = lists->lock.lockCount;
+    if (lockCount - 1 == 0) {
+        lists->lock.owningThread = 0;
+        _mm_mfence();
+        _InterlockedCompareExchange((long*)&lists->lock.lockCount, 0, lockCount);
+    } else {
+        _InterlockedDecrement((long*)&lists->lock.lockCount);
+    }
+}
+}   // namespace ns_BSTEventSource_BSAnimationGraphEvent_UnregisterSink

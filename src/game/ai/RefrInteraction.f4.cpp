@@ -9,7 +9,7 @@
 #include "BSTArray.h"
 
 // @f4 0x140f1c740
-namespace ns_RefrInteraction_IsInteractionTarget_TESObjectREFR {
+namespace ns_RefrInteraction_IsInteractionTarget {
 // An actor.  src: RTTI (Actor)
 class Actor : public TESObjectREFR {
 };
@@ -173,7 +173,7 @@ bool RefrInteraction::IsInteractionTarget(const TESObjectREFR* apTargetRefr) con
 {
     return apTargetRefr && apTargetRefr == BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> >(hTargetRefr);
 }
-}   // namespace ns_RefrInteraction_IsInteractionTarget_TESObjectREFR
+}   // namespace ns_RefrInteraction_IsInteractionTarget
 
 // @f4 0x140f1c960
 namespace ns_RefrInteraction_GetTargetAsActor {
@@ -998,7 +998,7 @@ void RefrInteraction::ClearHelper(bool abEventSent)
 }   // namespace ns_RefrInteraction_ClearHelper
 
 // @f4 0x140f1dc80
-namespace ns_lambda_e333792d_operator_call {
+namespace ns_RefrInteraction_lambda_e333792d_operator_call {
 class HandleManager;
 class TESWorldSpace;
 struct lambda_e333792d86dc21fcea4eec1ed8ab9cd5;
@@ -1342,4 +1342,4 @@ BSContainer::ForEachResult lambda_e333792d86dc21fcea4eec1ed8ab9cd5::operator()(
     // Go on with the next interaction.
     return BSContainer::kContinue;
 }
-}   // namespace ns_lambda_e333792d_operator_call
+}   // namespace ns_RefrInteraction_lambda_e333792d_operator_call

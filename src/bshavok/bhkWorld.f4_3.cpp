@@ -1,590 +1,234 @@
 // Functions of bshavok/bhkWorld in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
+#define HKVOLATILE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
-#include "havok_base.h"
 #include "BSTArray.h"
-#include <xmmintrin.h>
+#include "BSTAlignedHeapArrayAllocatorBase.h"
+#include <new>
 
-// @f4 0x141d6e1c0
-#pragma push_macro("g_vectorfConstants")
-namespace ns_bhkWorld_ctor {
-#define g_vectorfConstants g_vectorfConstants_2
+// @f4 0x141d741b0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
+namespace ns_DeferredPhysicsWorld_AddCommand {
+// src: PC_PDB_2019 0x141d741b0
+#define HKVOLATILE_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 
-class NiObject {
-protected:
-    NiObject();
+extern __declspec(thread) unsigned int etMemContextS;
+extern __declspec(thread) unsigned int DeferredPhysicsWorld_ThreadIdx;
+struct AllocationContextScope {
+    unsigned saved;
+    explicit AllocationContextScope(unsigned id) : saved(etMemContextS) { etMemContextS=id; }
+    ~AllocationContextScope() { etMemContextS=saved; }
+};
+class hknpWorld : public hkReferencedObject { hkUint8 other[1728]; };
+class hknpBSWorld : public hknpWorld { hkUint8 worldFields[96]; };
+struct hknpBodyId : hkHandle<hkUint32,0x7fffffff,struct hknpBodyIdBaseDiscriminant> {};
+class hkCommand {
 public:
-    virtual ~NiObject();
-    unsigned refCount;
+    hkUint16 m_sizePaddedTo16;
+    hkUint8 m_filterBits,m_primaryType;
+    hkUint16 m_secondaryType;
 };
-struct hknpWorldCinfo;
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *self);
-extern void BSTArrayBase_ctor(BSTArrayBase *self);
-struct StepListenerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-    StepListenerArray() {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-};
-class BSReadWriteLock {
+class hknpApiCommand : public hkCommand {
 public:
-    unsigned writerThread;
-    volatile unsigned lock;
-    BSReadWriteLock();
+    hknpBodyId m_bodyId;
 };
-class bhkCharProxyManager {
-public:
-    bhkCharProxyManager();
-    char managerData[0x70];
+struct hknpSetBodyTransformCommand : hknpApiCommand {
+    int m_activationBehavior;
+    hkTransformf m_transform;
 };
-class bhkCharRigidBodyManager {
-public:
-    bhkCharRigidBodyManager();
-    char managerData[0x70];
+struct hknpSetBodyPositionCommand : hknpApiCommand {
+    int m_activationBehavior;
+    hkVector4f m_position;
 };
-class hclWorld : public hkReferencedObject {
-public:
-    struct Options { bool enableOnTheFlyNotifications; Options(); };
-    hclWorld(const Options &options);
-    char worldData[0xa0 - sizeof(hkReferencedObject)];
+struct hknpSetBodyVelocityCommand : hknpApiCommand {
+    hkVector4f m_linVelocity,m_angVelocity;
 };
-class hclBSWorld : public hclWorld {
-public:
-    virtual ~hclBSWorld();
-    BSReadWriteLock lock;
-    hclBSWorld(const Options &options) : hclWorld(options) {}
-    static void *operator new(size_t size) { return hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(size)); }
+struct hknpSetBodyMassCommand : hknpApiCommand {
+    float m_massOrNegativeDensity;
 };
-class hknpBSWorld : public hkReferencedObject {
-public:
-    char worldState[0x330 - sizeof(hkReferencedObject)];
-    float tau;
-    char solverData[12];
-    hkSimdFloat32 damping;
-};
-class bhkWorld : public NiObject {
-public:
-    hkRefPtr<hkReferencedObject> spTaskQueue;
-    StepListenerArray StepListenerA;
-    hkRefPtr<hkReferencedObject> spBehaviorInterface;
-    BSReadWriteLock CharProxyManagerLock, CharRigidBodyManagerLock, StepListenerALock;
-    hkVector4f Origin;
-    hkRefPtr<hknpBSWorld> spWorldNP;
-    bhkCharProxyManager CharProxyManager;
-    bhkCharRigidBodyManager CharRigidBodyManager;
-    hkRefPtr<hclBSWorld> spClothWorld;
-    char *pClothStepBuffer;
-    int iClothStepBufferSize, eAdditionMode;
-    void *pTrapListener;
-    float fOriginalTau, fOriginalDamping;
-    bool bGlobalWindActivated, bAdded, bEnabled;
-    bhkWorld(const hknpWorldCinfo &arhknpWInfo);
-    virtual ~bhkWorld();
-    virtual void Init(const hknpWorldCinfo &arhknpWInfo);
-};
-extern unsigned bhkWorld_iCount;
-extern __declspec(thread) unsigned etMemContextS_2;
-struct MemoryContext {
-    unsigned previous;
-    MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 0x33; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
-};
-
-// src: PC_PDB_2019 0x141d6e1c0
-bhkWorld::bhkWorld(const hknpWorldCinfo &arhknpWInfo)
-  : Origin(hkVector4f::getConstant<HK_QUADREAL_0>()), eAdditionMode(2), pTrapListener(0),
-    bGlobalWindActivated(true), bAdded(false), bEnabled(false) {
-    ++bhkWorld_iCount;
-    MemoryContext context;
-    hclWorld::Options options;
-    options.enableOnTheFlyNotifications = true;
-    spClothWorld.setAndDontIncrementRefCount(new hclBSWorld(options));
-    pClothStepBuffer = 0;
-    iClothStepBufferSize = 0;
-    Init(arhknpWInfo);
-    fOriginalTau = spWorldNP->tau;
-    fOriginalDamping = spWorldNP->damping.getReal();
-}
-}   // namespace ns_bhkWorld_ctor
-#pragma pop_macro("g_vectorfConstants")
-
-// @f4 0x141d6e840
-namespace ns_bhkWorld_GetGravity {
-// Returns the gravity vector of the physics world, under a read mark of the world.
-
-// src: Havok (class name)
-class hkVector4f {
-public:
-    __m128 m_quad;
-};
-
-// src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 0x141b10930
-    void LockForRead();
-    // src: PC_PDB_2019 0x141b109b0
-    void LockForWrite();
-    // src: PC_PDB_2019 0x141b10bf0
-    void UnlockRead();
-    // src: PC_PDB_2019 0x141b10c00
-    void UnlockWrite();
-
-    uint32_t unk00;
-    uint32_t unk04;
-};
-
-// src: Havok (class name)
-class hknpThreadSafetyCheck {
-public:
-    // src: PC_PDB_2019 0x1414b2500
-    void acquireReadAccess();
-    // src: PC_PDB_2019 0x1414b2640
-    void releaseReadAccess();
-
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
-// src: Havok (class name)
-class hknpWorld {
-public:
-    const hkVector4f& getGravity() const
-    {
-        m_threadSafetyCheck.acquireReadAccess();
-        m_threadSafetyCheck.releaseReadAccess();
-        return m_gravity;
-    }
-
-    uint64_t unk000;
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
-    uint64_t unk0A0;
-    uint64_t unk0A8;
-    uint64_t unk0B0;
-    uint64_t unk0B8;
-    uint64_t unk0C0;
-    uint64_t unk0C8;
-    uint64_t unk0D0;
-    uint64_t unk0D8;
-    uint64_t unk0E0;
-    uint64_t unk0E8;
-    uint64_t unk0F0;
-    uint64_t unk0F8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint64_t unk160;
-    uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
-    uint64_t unk180;
-    uint64_t unk188;
-    uint64_t unk190;
-    uint64_t unk198;
-    uint64_t unk1A0;
-    uint64_t unk1A8;
-    uint64_t unk1B0;
-    uint64_t unk1B8;
-    uint64_t unk1C0;
-    uint64_t unk1C8;
-    uint64_t unk1D0;
-    uint64_t unk1D8;
-    uint64_t unk1E0;
-    uint64_t unk1E8;
-    uint64_t unk1F0;
-    uint64_t unk1F8;
-    uint64_t unk200;
-    uint64_t unk208;
-    uint64_t unk210;
-    uint64_t unk218;
-    uint64_t unk220;
-    uint64_t unk228;
-    uint64_t unk230;
-    uint64_t unk238;
-    uint64_t unk240;
-    uint64_t unk248;
-    uint64_t unk250;
-    uint64_t unk258;
-    uint64_t unk260;
-    uint64_t unk268;
-    uint64_t unk270;
-    uint64_t unk278;
-    uint64_t unk280;
-    uint64_t unk288;
-    uint64_t unk290;
-    uint64_t unk298;
-    uint64_t unk2A0;
-    uint64_t unk2A8;
-    uint64_t unk2B0;
-    uint64_t unk2B8;
-    uint64_t unk2C0;
-    uint64_t unk2C8;
-    uint64_t unk2D0;
-    uint64_t unk2D8;
-    uint64_t unk2E0;
-    uint64_t unk2E8;
-    uint64_t unk2F0;
-    uint64_t unk2F8;
-    uint64_t unk300;
-    uint64_t unk308;
-    uint64_t unk310;
-    uint64_t unk318;
-    uint64_t unk320;
-    uint64_t unk328;
-    uint64_t unk330;
-    uint64_t unk338;
-    uint64_t unk340;
-    uint64_t unk348;
-    uint64_t unk350;
-    uint64_t unk358;
-    uint64_t unk360;
-    uint64_t unk368;
-    uint64_t unk370;
-    uint64_t unk378;
-    uint64_t unk380;
-    uint64_t unk388;
-    uint64_t unk390;
-    uint64_t unk398;
-    uint64_t unk3A0;
-    uint64_t unk3A8;
-    uint64_t unk3B0;
-    uint64_t unk3B8;
-    uint64_t unk3C0;
-    uint64_t unk3C8;
-    uint64_t unk3D0;
-    uint64_t unk3D8;
-    uint64_t unk3E0;
-    uint64_t unk3E8;
-    uint64_t unk3F0;
-    uint64_t unk3F8;
-    uint64_t unk400;
-    uint64_t unk408;
-    uint64_t unk410;
-    uint64_t unk418;
-    uint64_t unk420;
-    uint64_t unk428;
-    uint64_t unk430;
-    uint64_t unk438;
-    uint64_t unk440;
-    uint64_t unk448;
-    uint64_t unk450;
-    uint64_t unk458;
-    uint64_t unk460;
-    uint64_t unk468;
-    uint64_t unk470;
-    uint64_t unk478;
-    uint64_t unk480;
-    uint64_t unk488;
-    uint64_t unk490;
-    uint64_t unk498;
-    uint64_t unk4A0;
-    uint64_t unk4A8;
-    uint64_t unk4B0;
-    uint64_t unk4B8;
-    uint64_t unk4C0;
-    uint64_t unk4C8;
-    uint64_t unk4D0;
-    uint64_t unk4D8;
-    uint64_t unk4E0;
-    uint64_t unk4E8;
-    uint64_t unk4F0;
-    uint64_t unk4F8;
-    uint64_t unk500;
-    uint64_t unk508;
-    uint64_t unk510;
-    uint64_t unk518;
-    uint64_t unk520;
-    uint64_t unk528;
-    uint64_t unk530;
-    uint64_t unk538;
-    uint64_t unk540;
-    uint64_t unk548;
-    uint64_t unk550;
-    uint64_t unk558;
-    uint64_t unk560;
-    uint64_t unk568;
-    uint64_t unk570;
-    uint64_t unk578;
-    uint64_t unk580;
-    uint64_t unk588;
-    uint64_t unk590;
-    uint64_t unk598;
-    uint64_t unk5A0;
-    uint64_t unk5A8;
-    hkVector4f m_gravity;  // src: reasoned name
-    uint64_t unk5C0;
-    uint64_t unk5C8;
-    uint64_t unk5D0;
-    uint64_t unk5D8;
-    uint64_t unk5E0;
-    uint64_t unk5E8;
-    uint64_t unk5F0;
-    uint64_t unk5F8;
-    uint64_t unk600;
-    uint64_t unk608;
-    uint64_t unk610;
-    uint64_t unk618;
-    uint64_t unk620;
-    uint64_t unk628;
-    uint64_t unk630;
-    uint64_t unk638;
-    uint64_t unk640;
-    uint64_t unk648;
-    uint64_t unk650;
-    uint64_t unk658;
-    uint64_t unk660;
-    uint64_t unk668;
-    uint64_t unk670;
-    uint64_t unk678;
-    uint64_t unk680;
-    uint64_t unk688;
-    mutable hknpThreadSafetyCheck m_threadSafetyCheck;  // src: reasoned name
-};
-
-// src: PC_PDB_2019 (class name)
-class hknpBSWorld : public hknpWorld {
-public:
-    // src: reasoned name (0x141d6d8d0 where not inlined)
-    void MarkForRead() { worldLock.LockForRead(); }
-    // src: reasoned name (0x141d6d890 where not inlined)
-    void MarkForWrite() { worldLock.LockForWrite(); }
-    // src: reasoned name (0x141d6d8f0 where not inlined)
-    void UnmarkForRead() { worldLock.UnlockRead(); }
-    // src: reasoned name (0x141d6d8b0 where not inlined)
-    void UnmarkForWrite() { worldLock.UnlockWrite(); }
-
-    uint64_t unk6A0;
-    uint64_t unk6A8;
-    uint64_t unk6B0;
-    uint64_t unk6B8;
-    uint64_t unk6C0;
-    uint64_t unk6C8;
-    uint64_t unk6D0;
-    BSReadWriteLock worldLock;  // src: reasoned name
-};
-
-// Set while the current thread must not take world marks.
-extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
-
-// src: PC_PDB_2019 (class name)
-class bhkWorld {
-public:
-    // src: PC_PDB_2019 0x141d6e840
-    const hkVector4f& GetGravity() const;
-
-    void* vtable00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    hknpBSWorld* worldNP;  // src: reasoned name
-};
-
-// src: PC_PDB_2019 (class name)
-class bhkAutoWorldMark {
-public:
-    enum MarkType {
-        kRead,   // src: reasoned name
-        kWrite,  // src: reasoned name
-        kNone    // src: reasoned name
+class hknpShape : public hkReferencedObject { hkUint8 shapeFields[32]; };
+class hknpScaledConvexShapeBase : public hknpShape { hkUint8 scaleFields[48]; };
+class hknpScaledConvexShape : public hknpScaledConvexShapeBase { hkUint8 m_mutationSignals[16]; };
+namespace DeferredPhysicsWorld {
+    struct hknpBSScaleConvexShapeCommand : hknpApiCommand {
+        hkVector4f m_scale;
+        hkRefPtr<hknpScaledConvexShape> spScaledConvexShape;
+        int m_scaleMode;
     };
-
-    // src: PC_PDB_2019 0x140064d40 where not inlined
-    bhkAutoWorldMark(const bhkWorld* world, MarkType type) : markType(type)
-    {
-        if (!bhkAutoWorldMark_UseEmptyMarks) {
-            if (world) {
-                markedWorld = world->worldNP;
-                if (markedWorld) {
-                    if (markType == kRead) {
-                        markedWorld->MarkForRead();
-                    } else {
-                        markedWorld->MarkForWrite();
-                    }
-                }
-            } else {
-                markedWorld = 0;
-            }
-        } else {
-            markedWorld = 0;
-            markType = kNone;
-        }
-    }
-
-    // src: PC_PDB_2019 0x1400586c0 where not inlined
-    ~bhkAutoWorldMark()
-    {
-        if (markedWorld) {
-            if (markType == kRead) {
-                markedWorld->UnmarkForRead();
-            } else {
-                markedWorld->UnmarkForWrite();
-            }
-            markedWorld = 0;
-            markType = kNone;
-        }
-    }
-
-    hknpBSWorld* markedWorld;  // src: reasoned name
-    MarkType markType;         // src: reasoned name
-};
-
-// The gravity used when there is no physics world.
-extern const hkVector4f g_vectorfConstants_2_m128_f32_0;
-
-// src: PC_PDB_2019 0x141d6e840
-const hkVector4f& bhkWorld::GetGravity() const
-{
-    bhkAutoWorldMark mark(this, bhkAutoWorldMark::kRead);
-    if (worldNP) {
-        return worldNP->getGravity();
-    }
-    return g_vectorfConstants_2_m128_f32_0;
+    template<class T> struct __declspec(align(16)) Command {
+        T NPCommand;
+        hknpBSWorld* pPhysicsWorld;
+        Command(const T& src,hknpBSWorld* world) : NPCommand(src), pPhysicsWorld(world) {}
+    };
 }
-}   // namespace ns_bhkWorld_GetGravity
-
-// @f4 0x141d6e910
-namespace ns_bhkWorld_AddTrapListener {
-class hknpWorld;
-struct hknpBodyId
-{
-    uint32_t value;
+template<int N> struct BSTAlignedHeapArrayAllocator {
+    class Allocator;
+    struct AllocatorFunctor : BSTArrayBase::IAllocatorFunctor {
+        explicit AllocatorFunctor(BSTAlignedHeapArrayAllocatorBase* a) : pAllocator(a) {}
+        virtual bool Allocate(unsigned,unsigned) const;
+        virtual bool Reallocate(unsigned,unsigned,unsigned,unsigned,unsigned) const;
+        virtual void Deallocate() const;
+        BSTAlignedHeapArrayAllocatorBase* pAllocator;
+    };
 };
-class bhkTrapListener;
-class bhkWorld;
-
-extern __declspec(thread) uint8_t bhkAutoWorldMark_UseEmptyMarks;
-
-class BSReadWriteLock
-{
+typedef BSTAlignedHeapArrayAllocator<16>::Allocator CommandAllocator;
+template<class T,class Alloc> class BSTArray : public BSTAlignedHeapArrayAllocatorBase, public BSTArrayBase {
 public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-};
-
-template <class T0, class T1>
-class hkSignal2
-{
-public:
-    struct Slot;
-    template <class TListener, class TFunc>
-    Slot* subscribe(TListener* apListener, TFunc aFunc, const char* apName);
-
-private:
-    void* m_data;
-};
-
-class hknpWorld
-{
-public:
-    uint8_t unk_000[0x4d8];
-    hkSignal2<hknpWorld*, hknpBodyId> bodyAddedSignal;
-    hkSignal2<hknpWorld*, hknpBodyId> bodyRemovedSignal;
-    uint8_t unk_4e8[0x1f0];
-    BSReadWriteLock lock;
-};
-
-class bhkTrapListener
-{
-public:
-    uint8_t unk_00[8];
-    bhkWorld* world;
-
-    void onBodyAddedSignal(hknpWorld* apWorld, hknpBodyId aBodyId);
-    void onBodyRemovedSignal(hknpWorld* apWorld, hknpBodyId aBodyId);
-};
-
-class bhkWorld
-{
-public:
-    uint8_t unk_000[0x60];
-    hknpWorld* world;
-    uint8_t unk_068[0xf8];
-    bhkTrapListener* trapListener;
-
-    void AddTrapListener(bhkTrapListener* apListener);
-};
-
-struct ScopedWorldWriteLock
-{
-    hknpWorld* target;
-    int mode;
-
-    ScopedWorldWriteLock(hknpWorld* apWorld) : target(apWorld), mode(1)
-    {
-        if (!bhkAutoWorldMark_UseEmptyMarks)
-        {
-            target->lock.LockForWrite();
-        }
-        else
-        {
-            target = 0;
-            mode = 2;
-        }
-    }
-
-    ~ScopedWorldWriteLock()
-    {
-        if (target)
-        {
-            if (mode == 0)
-                target->lock.UnlockRead();
-            else
-                target->lock.UnlockWrite();
-        }
+    __forceinline unsigned Add(T&& item) {
+        BSTAlignedHeapArrayAllocator<16>::AllocatorFunctor f(this);
+        unsigned i=AddUninitialized(f,this->iAllocSize,sizeof(T));
+        T* slot=static_cast<T*>(this->pBuffer)+i;
+        if (slot) new (slot) T(static_cast<T&&>(item));
+        return i;
     }
 };
-
-// src: PC_PDB_2019 0x141d6e910
-void bhkWorld::AddTrapListener(bhkTrapListener* apListener)
-{
-    if (this->world)
-    {
-        ScopedWorldWriteLock lock(this->world);
-        this->world->bodyAddedSignal.subscribe(apListener, &bhkTrapListener::onBodyAddedSignal, "bhkTrapListener");
-        this->world->bodyRemovedSignal.subscribe(apListener, &bhkTrapListener::onBodyRemovedSignal, "bhkTrapListener");
+typedef DeferredPhysicsWorld::Command<hknpSetBodyTransformCommand> TransformCmd;
+template<> unsigned BSTArray<TransformCmd,CommandAllocator>::Add(TransformCmd&&);
+namespace BSCRC32 { void GenerateCRC(unsigned&,unsigned __int64,unsigned); }
+template<class K,class V> struct BSTSetKeyValuePolicy { K key; };
+template<class T> struct BSTScatterTableDefaultHashPolicy {};
+template<class T> struct BSTScatterTableHeapAllocator {};
+template<class K,class V,template<class,class> class Policy> struct BSTScatterTableEntry : Policy<K,V> {
+    BSTScatterTableEntry* pNext;
+};
+template<class K,class V,template<class,class> class Policy,class Hash,class Alloc,unsigned N>
+struct BSTScatterTableTraits {
+    typedef BSTScatterTableEntry<K,V,Policy> Entry;
+    typedef K Key;
+};
+typedef BSTScatterTableEntry<hknpBSWorld*,hknpBSWorld*,BSTSetKeyValuePolicy> WorldEntry;
+typedef BSTScatterTableTraits<hknpBSWorld*,hknpBSWorld*,BSTSetKeyValuePolicy,
+    BSTScatterTableDefaultHashPolicy<hknpBSWorld*>,BSTScatterTableHeapAllocator<WorldEntry>,8> WorldTraits;
+template<class Traits> class BSTScatterTableKernel {
+public:
+    typedef typename Traits::Entry Entry;
+    typedef typename Traits::Key Key;
+    unsigned pad,uiSize,uiFree,uiLastFree;
+    Entry* pTerminator;
+    struct NoOpPreviousValueFunctor {
+        void operator()(const Key&) {}
+    };
+    template<class Prev> inline int SetAtIfNotPresent(Entry* apTable, unsigned auiHashValue, const Key& aKey, const Key& aValue, Prev& arPreviousValueHandler) {
+        if (!apTable) return 0;
+        Entry* sentinel = reinterpret_cast<Entry*>(&pTerminator);
+        Entry* slot = &apTable[auiHashValue & (uiSize - 1)];
+        if (slot->pNext == 0) {
+            slot->key = aKey;
+            slot->pNext = sentinel;
+            --uiFree;
+            return 1;
+        }
+        Entry* prev = 0;
+        Entry* cur = slot;
+        while (cur && cur != sentinel) {
+            if (cur->key == aKey) {
+                arPreviousValueHandler(cur->key);
+                return 2;
+            }
+            prev = cur;
+            cur = cur->pNext;
+        }
+        while (uiLastFree > 0) {
+            --uiLastFree;
+            if (apTable[uiLastFree].pNext == 0) {
+                Entry* freeEntry = &apTable[uiLastFree];
+                freeEntry->key = aValue;
+                freeEntry->pNext = prev ? prev->pNext : sentinel;
+                if (prev) prev->pNext = freeEntry;
+                else slot->pNext = freeEntry;
+                --uiFree;
+                return 1;
+            }
+        }
+        if (!uiFree) return 0;
+        for (unsigned idx = uiSize; idx > 0; --idx) {
+            if (apTable[idx - 1].pNext == 0) {
+                Entry* freeEntry = &apTable[idx - 1];
+                freeEntry->key = aValue;
+                freeEntry->pNext = prev ? prev->pNext : sentinel;
+                if (prev) prev->pNext = freeEntry;
+                else slot->pNext = freeEntry;
+                --uiFree;
+                return 1;
+            }
+        }
+        return 0;
     }
-
-    this->trapListener = apListener;
-    if (apListener)
-        apListener->world = this;
+};
+template<class Traits> class BSTScatterTableBase : public BSTScatterTableKernel<Traits> {
+    void Rehash();
+    hkUint8 allocator[8];
+    typename Traits::Entry* pTable;
+public:
+    __forceinline bool Insert(const typename Traits::Key& key) {
+        unsigned hash;
+        BSCRC32::GenerateCRC(hash,reinterpret_cast<unsigned __int64>(key),0);
+        return InsertHashed(hash,key);
+    }
+    __forceinline bool InsertHashed(unsigned hash,const typename Traits::Key& key) {
+        typename BSTScatterTableKernel<Traits>::NoOpPreviousValueFunctor op;
+        int result;
+        while (!(result=this->SetAtIfNotPresent(pTable,hash,key,key,op))) Rehash();
+        return result==1;
+    }
+};
+template<class K,template<class> class Hash> class BSTSet {
+    hkUint8 traits[8];
+    BSTScatterTableBase<WorldTraits> table;
+public:
+    __forceinline bool Insert(const K& key) { return table.Insert(key); }
+};
+namespace DeferredPhysicsWorld {
+    struct ThreadLocalCommands {
+        BSTArray<TransformCmd,CommandAllocator> SetBodyTransformCmdA;
+        BSTArray<Command<hknpSetBodyVelocityCommand>,CommandAllocator> SetBodyVelocityCmdA;
+        BSTArray<Command<hknpSetBodyMassCommand>,CommandAllocator> SetBodyMassCmdA;
+        BSTArray<Command<hknpSetBodyPositionCommand>,CommandAllocator> SetBodyPosCmdA;
+        BSTArray<Command<hknpBSScaleConvexShapeCommand>,CommandAllocator> ScaleCvxShapeCmdA;
+        BSTSet<hknpBSWorld*,BSTScatterTableDefaultHashPolicy> CommandPhysicsWorldSet;
+    };
+    static_assert(sizeof(ThreadLocalCommands)==168 && sizeof(hknpBSWorld)==1840,"deferred queue");
+    static_assert(sizeof(hkCommand)==6 && sizeof(hknpApiCommand)==12 && sizeof(TransformCmd)==96,"command");
+    static_assert(sizeof(Command<hknpSetBodyVelocityCommand>)==64 && sizeof(Command<hknpSetBodyPositionCommand>)==48,"vector commands");
+    static_assert(sizeof(Command<hknpSetBodyMassCommand>)==32 && sizeof(Command<hknpBSScaleConvexShapeCommand>)==64,"shape commands");
 }
-}   // namespace ns_bhkWorld_AddTrapListener
+extern DeferredPhysicsWorld::ThreadLocalCommands* DeferredPhysicsWorld_CommandA;
+namespace DeferredPhysicsWorld {
+static __forceinline void Enqueue(const hknpApiCommand& arNPCommand,hknpBSWorld* apPhysicsWorld) {
+    switch (arNPCommand.m_secondaryType) {
+    case 6:
+        DeferredPhysicsWorld_CommandA[DeferredPhysicsWorld_ThreadIdx].SetBodyTransformCmdA.Add(
+            Command<hknpSetBodyTransformCommand>(static_cast<const hknpSetBodyTransformCommand&>(arNPCommand),apPhysicsWorld));
+        return;
+    case 7:
+        DeferredPhysicsWorld_CommandA[DeferredPhysicsWorld_ThreadIdx].SetBodyPosCmdA.Add(
+            Command<hknpSetBodyPositionCommand>(static_cast<const hknpSetBodyPositionCommand&>(arNPCommand),apPhysicsWorld));
+        return;
+    case 9:
+        DeferredPhysicsWorld_CommandA[DeferredPhysicsWorld_ThreadIdx].SetBodyVelocityCmdA.Add(
+            Command<hknpSetBodyVelocityCommand>(static_cast<const hknpSetBodyVelocityCommand&>(arNPCommand),apPhysicsWorld));
+        return;
+    case 18:
+        DeferredPhysicsWorld_CommandA[DeferredPhysicsWorld_ThreadIdx].SetBodyMassCmdA.Add(
+            Command<hknpSetBodyMassCommand>(static_cast<const hknpSetBodyMassCommand&>(arNPCommand),apPhysicsWorld));
+        return;
+    case 44:
+        DeferredPhysicsWorld_CommandA[DeferredPhysicsWorld_ThreadIdx].ScaleCvxShapeCmdA.Add(
+            Command<hknpBSScaleConvexShapeCommand>(static_cast<const hknpBSScaleConvexShapeCommand&>(arNPCommand),apPhysicsWorld));
+        return;
+    }
+}
+void AddCommand(const hknpApiCommand& arNPCommand,hknpBSWorld* apPhysicsWorld)
+{
+    AllocationContextScope scope(0x32);
+    Enqueue(arNPCommand,apPhysicsWorld);
+    if (DeferredPhysicsWorld_CommandA[DeferredPhysicsWorld_ThreadIdx].CommandPhysicsWorldSet.Insert(apPhysicsWorld))
+        apPhysicsWorld->addReference();
+}
+}
+}   // namespace ns_DeferredPhysicsWorld_AddCommand
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("HKVOLATILE_SPECIAL_MEMBERS")

@@ -10,7 +10,7 @@ enum _NvAPI_Status : int32_t
     NVAPI_OK = 0
 };
 
-_NvAPI_Status ValidateModuleHandle_NVAPI_MODULE_ID(NVAPI_MODULE_ID moduleId);
+_NvAPI_Status ValidateModuleHandle(NVAPI_MODULE_ID moduleId);
 
 extern int32_t g_module_numApiInUse[];
 extern void* nvapi_vtbl_516;
@@ -26,7 +26,7 @@ _NvAPI_Status NvAPI_D3D9_CreateSwapChain(void* pGpuTopologies, void* pGridTopolo
     void* cast;
 
     g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] + 1;
-    retCode = ValidateModuleHandle_NVAPI_MODULE_ID(nvapiModuleId);
+    retCode = ValidateModuleHandle(nvapiModuleId);
     if (retCode != NVAPI_OK)
     {
         g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] - 1;

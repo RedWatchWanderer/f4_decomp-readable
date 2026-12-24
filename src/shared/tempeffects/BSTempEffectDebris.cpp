@@ -5,27 +5,27 @@
 #include <string.h>
 
 // @f4 0x14072f150
-namespace ns_lambda_3917b636_operator_call_BSTempEffectDebris {
+namespace ns_BSTempEffectDebris_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_BSTempEffectDebris(uint32_t* key, uint64_t* value) {
+bool BSTempEffectDebris_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BSTempEffectDebris
+}   // namespace ns_BSTempEffectDebris_lambda_3917b636_operator_call
 
 // @f4 0x14072f1a0
-namespace ns_lambda_4b841932_operator_call_BSTempEffectDebris {
+namespace ns_BSTempEffectDebris_lambda_4b841932_operator_call {
 // Control word of a model database entry. // src: PDB 1.10.155
 struct ModelDBEntry
 {
@@ -33,30 +33,30 @@ struct ModelDBEntry
     volatile uint32_t Ctrl;
 };
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_4;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* aDatabase, ModelDBEntry* aEntry);
+extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* aDatabase, ModelDBEntry* aEntry);
 
 // Force-loads the model entry when its control word is in the pending state.
 // src: PDB 1.10.155 (<lambda_4b8419320259b2f2cc53891aa22d910e>::operator())
-char lambda_4b841932_operator_call_BSTempEffectDebris(void* aHandle, ModelDBEntry** aEntryPtr)
+char BSTempEffectDebris_lambda_4b841932_operator_call(void* aHandle, ModelDBEntry** aEntryPtr)
 {
     (void)aHandle;
     ModelDBEntry* entry = *aEntryPtr;
-    unsigned __int64 databasePtr = BSTSingletonSDMBase_pinstanceS_4;
+    unsigned __int64 databasePtr = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t state = entry->Ctrl & 0x70000000u;
     state += 0xF0000000u;
     if ((state & 0xEFFFFFFFu) == 0)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper((void*)(databasePtr + 0x100), entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB((void*)(databasePtr + 0x100), entry);
         (void)entry->Ctrl;
     }
     return 1;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BSTempEffectDebris
+}   // namespace ns_BSTempEffectDebris_lambda_4b841932_operator_call
 
 // @f4 0x14072f1f0
-namespace ns_BSTempEffectDebris_ctor_void {
+namespace ns_BSTempEffectDebris_ctor {
 struct Object;
 
 struct Object
@@ -70,11 +70,11 @@ struct Object
 };
 
 extern void* BSTempEffectDebris_vftable[];
-void BSTempEffect_ctor_TESObjectCELL_float(Object*, unsigned int, float);
+void BSTempEffect_ctor_TESObjectCELL(Object*, unsigned int, float);
 
-Object* BSTempEffectDebris_ctor_void(Object* apThis)
+Object* BSTempEffectDebris_ctor(Object* apThis)
 {
-	BSTempEffect_ctor_TESObjectCELL_float(apThis, 0, 0.0f);
+	BSTempEffect_ctor_TESObjectCELL(apThis, 0, 0.0f);
 	apThis->pVtable = BSTempEffectDebris_vftable;
 	apThis->u30 = 0;
 	apThis->u38 = 0;
@@ -82,7 +82,7 @@ Object* BSTempEffectDebris_ctor_void(Object* apThis)
 	apThis->u42 = 0;
 	return apThis;
 }
-}   // namespace ns_BSTempEffectDebris_ctor_void
+}   // namespace ns_BSTempEffectDebris_ctor
 
 // @f4 0x14072f610
 namespace ns_BSTempEffectDebris_dtor {
@@ -104,7 +104,7 @@ public:
 };
 
 extern uint8_t BSTempEffectDebris_vftable;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_31;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 extern uint8_t * TaskQueueInterface_pInstance;
 void BSTempEffect_dtor(uint8_t *);
 
@@ -134,7 +134,7 @@ void BSTempEffectDebris_dtor(uint8_t *self)
     if (self[0x40] != (uint8_t)0x0) {
         BSTempEffectDebris::RemoveFromDebrisCounter((BSTempEffectDebris *)(self));
     }
-    ((BSPrecomputedVisibility::MultiCellVisibilityData *)(BSTSingletonSDMBase_pinstanceS_31))->UnregisterDynamicObject((NiAVObject *)(*(uint8_t **)(self + 0x30)));
+    ((BSPrecomputedVisibility::MultiCellVisibilityData *)(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData))->UnregisterDynamicObject((NiAVObject *)(*(uint8_t **)(self + 0x30)));
     v3 = *(int64_t **)(self + 0x30);
     if (v3 != (int64_t *)0x0) {
         *(uint64_t *)(self + 0x30) = 0;
@@ -529,84 +529,84 @@ void BSTempEffectDebris_LimitDebrisObjects() {
 }   // namespace ns_BSTempEffectDebris_LimitDebrisObjects
 
 // @f4 0x14072fbe0
-namespace ns_lambda_aab271de_ctor {
+namespace ns_BSTempEffectDebris_lambda_aab271de_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_aab271de_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSTempEffectDebris_lambda_aab271de_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_aab271de_ctor
+}   // namespace ns_BSTempEffectDebris_lambda_aab271de_ctor
 
 // @f4 0x14072fbf0
-namespace ns_lambda_aab271de_operator_call {
+namespace ns_BSTempEffectDebris_lambda_aab271de_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_aab271de_operator_call(uint32_t* key, uint64_t* value) {
+bool BSTempEffectDebris_lambda_aab271de_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_aab271de_operator_call
+}   // namespace ns_BSTempEffectDebris_lambda_aab271de_operator_call
 
 // @f4 0x14072fc70
-namespace ns_lambda_e6675e91_operator_call {
+namespace ns_BSTempEffectDebris_lambda_e6675e91_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_e6675e91_operator_call(uint32_t* key, uint64_t* value) {
+bool BSTempEffectDebris_lambda_e6675e91_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_e6675e91_operator_call
+}   // namespace ns_BSTempEffectDebris_lambda_e6675e91_operator_call
 
 // @f4 0x14072fd00
-namespace ns_lambda_f57227a3_operator_call {
+namespace ns_BSTempEffectDebris_lambda_f57227a3_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_f57227a3_operator_call(void*, void** handle)
+bool BSTempEffectDebris_lambda_f57227a3_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_f57227a3_operator_call
+}   // namespace ns_BSTempEffectDebris_lambda_f57227a3_operator_call
 
 // @f4 0x14072fd20
-namespace ns_lambda_f57227a3_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BSTempEffectDebris_lambda_f57227a3_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_f57227a3_helper_func_cdecl(void* const& item)
+bool BSTempEffectDebris_lambda_f57227a3_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_f57227a3_helper_func_cdecl
+}   // namespace ns_BSTempEffectDebris_lambda_f57227a3_helper_func_cdecl
 
 // @f4 0x14072fd70
-namespace ns_lambda_2a5ef3b9_operator_call {
+namespace ns_BSTempEffectDebris_lambda_2a5ef3b9_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -614,26 +614,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_2a5ef3b9_operator_call(void* context, ManagedObject* const& object)
+bool BSTempEffectDebris_lambda_2a5ef3b9_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_2a5ef3b9_operator_call
+}   // namespace ns_BSTempEffectDebris_lambda_2a5ef3b9_operator_call
 
 // @f4 0x14072fdc0
-namespace ns_lambda_2a5ef3b9_helper_func_cdecl {
+namespace ns_BSTempEffectDebris_lambda_2a5ef3b9_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -641,23 +641,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_2a5ef3b9_helper_func_cdecl(ManagedObject* const& object)
+bool BSTempEffectDebris_lambda_2a5ef3b9_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_2a5ef3b9_helper_func_cdecl
+}   // namespace ns_BSTempEffectDebris_lambda_2a5ef3b9_helper_func_cdecl
 
 // @f4 0x14072fec0
 namespace ns_BSList_BSTempEffectDebris_dtor {
@@ -1237,64 +1237,64 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSTempEffectDebris
 
 // @f4 0x142a63d70
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectDebris {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectDebris();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectDebris()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectDebris);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectDebris
 
 // @f4 0x142a63d80
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempEffectDebris {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempEffectDebris();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempEffectDebris()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempEffectDebris);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempEffectDebris
 
 // @f4 0x142a63d90
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectDebris {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectDebris();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectDebris()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectDebris);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectDebris
 
 // @f4 0x142a63da0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectDebris {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectDebris();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectDebris()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectDebris);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectDebris
 
 // @f4 0x142a63db0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_5 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_5();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectDebris {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectDebris();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectDebris()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectDebris);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectDebris
 
 // @f4 0x142a63dc0
 namespace ns_init_BSTempEffectDebris_ms_RTTI {
@@ -1337,11 +1337,11 @@ void init_DEG_1_BSTempEffectDebris()
 // @f4 0x142a63e20
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSTempEffectDebris {
 extern unsigned char EmptyIdentifierSC_BSTempEffectDebris[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BSTempEffectDebris()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BSTempEffectDebris, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSTempEffectDebris, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSTempEffectDebris
 
@@ -1493,46 +1493,46 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BST
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTempEffectDebris
 
 // @f4 0x142bbd390
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectDebris {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectDebris()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectDebris
 
 // @f4 0x142bbd3a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempEffectDebris {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempEffectDebris()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempEffectDebris
 
 // @f4 0x142bbd3b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectDebris {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectDebris()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectDebris
 
 // @f4 0x142bbd3c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectDebris {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectDebris()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectDebris
 
 // @f4 0x142bbd3d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectDebris {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectDebris()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectDebris_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectDebris

@@ -1,15 +1,18 @@
 // Functions of shared/pathfinding/searches/PathingRequestFlyHover in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "NiPoint3.h"
+#include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
 #include <cstdint>
 #include <float.h>
 #include <atomic>
 
 // @f4 0x140793d20
-namespace ns_PathingRequestFlyHover_ctor_PathingRequestFlyHover {
+namespace ns_PathingRequestFlyHover_ctor_2 {
 struct Arg1;
 struct Object;
 
@@ -45,20 +48,20 @@ struct Object
 };
 
 extern void* PathingRequestFlyHover_vftable[];
-void PathingRequestFly_ctor_PathingRequestFly();
-void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_BSTArray_BSPathingGoal_BSTArrayHeapAllocator(void*, void*);
+void PathingRequestFly_ctor_2();
+void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover(void*, void*);
 
-Object* PathingRequestFlyHover_ctor_PathingRequestFlyHover(Object* apThis, Arg1* apArg1)
+Object* PathingRequestFlyHover_ctor_2(Object* apThis, Arg1* apArg1)
 {
-	PathingRequestFly_ctor_PathingRequestFly();
+	PathingRequestFly_ctor_2();
 	apThis->pVtable = PathingRequestFlyHover_vftable;
 	apThis->u160 = apArg1->u160;
 	apThis->u164 = apArg1->u164;
 	apThis->u168 = apArg1->u168;
-	BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_BSTArray_BSPathingGoal_BSTArrayHeapAllocator(&apThis->k170, &apArg1->k170);
+	BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover(&apThis->k170, &apArg1->k170);
 	return apThis;
 }
-}   // namespace ns_PathingRequestFlyHover_ctor_PathingRequestFlyHover
+}   // namespace ns_PathingRequestFlyHover_ctor_2
 
 // @f4 0x140793d90
 namespace ns_PathingRequestFlyHover_operator_assign {
@@ -111,7 +114,7 @@ struct Arg1
 	Member170_Arg1 k170;
 };
 
-void BSTArray_CopyTo_BSTArray_BSPathingGoal_BSTArrayHeapAllocator(void*, void*);
+void BSTArray_CopyTo_BSPathingGoal(void*, void*);
 void PathingRequestFly_CopyTo(Object*, Arg1*);
 
 void PathingRequestFlyHover_CopyTo(Object* apThis, Arg1* apArg1)
@@ -119,7 +122,7 @@ void PathingRequestFlyHover_CopyTo(Object* apThis, Arg1* apArg1)
 	apArg1->u160 = apThis->u160;
 	apArg1->u164 = apThis->u164;
 	apArg1->u168 = apThis->u168;
-	BSTArray_CopyTo_BSTArray_BSPathingGoal_BSTArrayHeapAllocator(&apThis->k170, &apArg1->k170);
+	BSTArray_CopyTo_BSPathingGoal(&apThis->k170, &apArg1->k170);
 	PathingRequestFly_CopyTo(apThis, apArg1);
 }
 }   // namespace ns_PathingRequestFlyHover_CopyTo
@@ -127,13 +130,13 @@ void PathingRequestFlyHover_CopyTo(Object* apThis, Arg1* apArg1)
 // @f4 0x140793e20
 namespace ns_PathingRequestFlyHover_GetType {
 extern int icrc_PathingRequestFlyHover;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int PathingRequestFlyHover_GetType()
 {
     if (icrc_PathingRequestFlyHover == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestFlyHover, "PathingRequestFlyHover", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyHover, "PathingRequestFlyHover", 0, 0);
     }
     return icrc_PathingRequestFlyHover;
 }
@@ -142,13 +145,13 @@ int PathingRequestFlyHover_GetType()
 // @f4 0x140793e60
 namespace ns_PathingRequestFlyHover_GetClassType {
 extern int icrc_PathingRequestFlyHover;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int PathingRequestFlyHover_GetClassType()
 {
     if (icrc_PathingRequestFlyHover == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestFlyHover, "PathingRequestFlyHover", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyHover, "PathingRequestFlyHover", 0, 0);
     }
     return icrc_PathingRequestFlyHover;
 }
@@ -236,13 +239,13 @@ void PathingRequestFlyHover_Read(PathingRequestFlyHover* self, BSPathingStreamRe
 }   // namespace ns_PathingRequestFlyHover_Read
 
 // @f4 0x140793fc0
-namespace ns_BSTArray_ConstructItems_PathingRequestFlyHover {
+namespace ns_BSTArray_ConstructItems_BSPathingGoal {
 class BSPathingLocation;
-extern void BSPathingLocation_ctor_BSPathingLocation(BSPathingLocation* destination, const BSPathingLocation& source) throw();
+extern void BSPathingLocation_ctor_2(BSPathingLocation* destination, const BSPathingLocation& source) throw();
 
 class BSPathingLocation {
 public:
-    BSPathingLocation(const BSPathingLocation& other) { BSPathingLocation_ctor_BSPathingLocation(this, other); }
+    BSPathingLocation(const BSPathingLocation& other) { BSPathingLocation_ctor_2(this, other); }
 private:
     float position[3];
     void* world;
@@ -280,7 +283,150 @@ void BSTArray<T, Allocator>::ConstructItems(unsigned aiStartIndex, unsigned aiCo
 
 template void BSTArray<BSPathingGoal, BSTArrayHeapAllocator>::ConstructItems<const BSPathingGoal&>(
     unsigned, unsigned, const BSPathingGoal&);
-}   // namespace ns_BSTArray_ConstructItems_PathingRequestFlyHover
+}   // namespace ns_BSTArray_ConstructItems_BSPathingGoal
+
+// @f4 0x140794040
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_BSTArray_CopyTo_BSPathingGoal {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x140794040 (function name; class, base, member, method and parameter names, layouts)
+// src: PDB 1.10.155 (class, member, method and parameter names, layouts of the stand-in types that follow)
+
+class BSNavmeshInfo;
+template <class T, class TAllocator> class BSTArray;
+
+// src: PDB 1.10.155 (members, the copy assignment with its parameter, the size 0x30); a private stand-in because the
+// kit's BSPathingLocation.h carries data members only, and the element copy calls this assignment out of line
+class BSPathingLocation
+{
+public:
+    BSPathingLocation& operator=(const BSPathingLocation& arLoc);
+
+    NiPoint3 Location;
+    const BSNavmeshInfo* pNavMesh;
+    const BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator>* pNavMeshes;
+    BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> spCell;
+    unsigned short usTriangle;
+    unsigned char uiFlags;
+    unsigned char uiClientData;
+};
+
+// src: PDB 1.10.155 (members, the constructors, the destructor, the copy assignment with its parameter, the size 0x50)
+class BSPathingGoal
+{
+public:
+    BSPathingGoal(const BSPathingGoal& arGoal);
+    BSPathingGoal();
+    ~BSPathingGoal();
+
+    const BSPathingGoal& operator=(const BSPathingGoal& arGoal)
+    {
+        Location = arGoal.Location;
+        fZDelta = arGoal.fZDelta;
+        fGoalRadius = arGoal.fGoalRadius;
+        TargetPoint = arGoal.TargetPoint;
+        fTargetAngleTolerance = arGoal.fTargetAngleTolerance;
+        fNormalizedSpeedAtGoal = arGoal.fNormalizedSpeedAtGoal;
+        return *this;
+    }
+
+    NiPoint3 TargetPoint;
+    float fTargetAngleTolerance;
+    BSPathingLocation Location;
+    float fZDelta;
+    float fGoalRadius;
+    float fNormalizedSpeedAtGoal;
+};
+
+// src: PDB 1.10.155 (class template, member pCurrent, the constructor with its parameter,
+// operator!= with its parameter, operator* and operator++)
+template <class T>
+class BSTArrayConstIterator
+{
+    template <class TElement, class TAllocatorElement>
+    friend class BSTArray;
+
+public:
+    bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
+    const T& operator*() const { return *pCurrent; }
+    BSTArrayConstIterator& operator++()
+    {
+        ++pCurrent;
+        return *this;
+    }
+
+protected:
+    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
+
+    const T* pCurrent;
+};
+
+// src: PDB 1.10.155 (class template over the kit's BSTArrayHeapAllocator and BSTArrayBase: bases, begin, end,
+// operator[] with its parameter, QAllocSize, SetSize with its parameter, SetAllocSize with its parameter, Add
+// with its parameter, and the member template CopyTo with its parameter); SetSize and Add are declared only,
+// the game calls them
+template <class T, class TAllocator>
+class BSTArray : protected TAllocator, public BSTArrayBase
+{
+public:
+    BSTArrayConstIterator<T> begin() const
+    {
+        return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()));
+    }
+
+    BSTArrayConstIterator<T> end() const
+    {
+        return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size);
+    }
+
+    T& operator[](unsigned int aiIndex) { return static_cast<T*>(this->QBuffer())[aiIndex]; }
+    const T& operator[](unsigned int aiIndex) const { return static_cast<const T*>(this->QBuffer())[aiIndex]; }
+
+    unsigned int QAllocSize() const { return TAllocator::QAllocSize(); }
+
+    bool SetSize(unsigned int aiNewSize);
+
+    unsigned int Add(const T& aValue);
+
+    bool SetAllocSize(unsigned int aiAllocSize)
+    {
+        return BSTArrayBase::SetAllocSize(BSTArrayAllocatorFunctor<TAllocator>(this), QAllocSize(), aiAllocSize, sizeof(T));
+    }
+
+    template <class TOther, class TAllocatorOther>
+    bool CopyTo(BSTArray<TOther, TAllocatorOther>& arDestArray) const
+    {
+        bool bResult = false;
+        if (arDestArray.size >= size)
+        {
+            unsigned int uiIndex = 0;
+            for (BSTArrayConstIterator<T> srcIt = begin(), srcItEnd = end(); srcIt != srcItEnd; ++srcIt)
+                arDestArray[uiIndex++] = *srcIt;
+            arDestArray.SetSize(size);
+            bResult = true;
+        }
+        else if (arDestArray.QAllocSize() >= size || arDestArray.SetAllocSize(size))
+        {
+            unsigned int uiIndex = 0;
+            const unsigned int uiDestSize = arDestArray.size;
+            for (BSTArrayConstIterator<T> srcIt = begin(), srcItEnd = end(); srcIt != srcItEnd; ++srcIt)
+            {
+                if (uiIndex < uiDestSize)
+                    arDestArray[uiIndex++] = *srcIt;
+                else
+                    arDestArray.Add(*srcIt);
+            }
+            bResult = true;
+        }
+        return bResult;
+    }
+};
+
+template bool BSTArray<BSPathingGoal, BSTArrayHeapAllocator>::CopyTo<BSPathingGoal, BSTArrayHeapAllocator>(
+    BSTArray<BSPathingGoal, BSTArrayHeapAllocator>&) const;
+}   // namespace ns_BSTArray_CopyTo_BSPathingGoal
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
 // @f4 0x140794220
 namespace ns_BSPathingStreamWrite_Write_BSTArray_BSPathingGoal_BSTArrayHeapAllocator {
@@ -308,8 +454,8 @@ uint8_t BSPathingStreamWrite_Write_BSTArray_BSPathingGoal_BSTArrayHeapAllocator(
 namespace ns_AutoRegisterCreator_ctor_PathingRequestFlyHover {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_111[];
-extern const void* const AutoRegisterCreator_vftable_84[];
+extern const void* const AutoRegisterFactory_vftable_PathingRequestFlyHover[];
+extern const void* const AutoRegisterCreator_vftable_PathingRequestFlyHover[];
 
 struct FixedString {
     const char* data;
@@ -320,24 +466,24 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_QuestPathingRequest();
+FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator140794280 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator140794280* AutoRegisterCreator_ctor_PathingRequestFlyHover(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_PathingRequestFlyHover(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator140794280* AutoRegisterCreator140794280::AutoRegisterCreator_ctor_PathingRequestFlyHover(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_PathingRequestFlyHover(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_111;
+    vftable = AutoRegisterFactory_vftable_PathingRequestFlyHover;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(BSTSingletonImplicit_QInstance_QuestPathingRequest()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_84;
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(BSTSingletonImplicit_QInstance_BSPathingRequest()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_PathingRequestFlyHover;
     return this;
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PathingRequestFlyHover
@@ -366,7 +512,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -376,7 +522,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_QuestPathingRequest();
+FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -390,14 +536,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<PathingRequestFlyHover, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<BSPathingRequest>* creator = this;
-    BSTSingletonImplicit_QInstance_QuestPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(key, creator);
+    BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingRequestFlyHover
 
 // @f4 0x140794320
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyHover {
-extern const uint8_t AutoRegisterFactory_vftable_111;
-extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_9;
+extern const uint8_t AutoRegisterFactory_vftable_PathingRequestFlyHover;
+extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestFlyHover;
 
 struct Factory {
     const void* vtable;
@@ -413,11 +559,11 @@ struct FactoryInstance {
     FactoryManager manager;
 };
 
-FactoryInstance* BSTSingletonImplicit_QInstance_QuestPathingRequest();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
+FactoryInstance* BSTSingletonImplicit_QInstance_BSPathingRequest();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
 bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
                    Factory** owner, bool* inserted);
-void BSTScatterTableBase_Rehash_QuestPathingRequest(FactoryManager* manager);
+void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
 Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyHover(Factory* factory, uint32_t id)
@@ -428,20 +574,20 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyHover(Fact
 
     owner = factory;
     uint32_t key = id;
-    factory->vtable = &AutoRegisterFactory_vftable_111;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_QuestPathingRequest()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    factory->vtable = &AutoRegisterFactory_vftable_PathingRequestFlyHover;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
     while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
-        BSTScatterTableBase_Rehash_QuestPathingRequest(manager);
+        BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
-    factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_9;
+    factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestFlyHover;
     return factory;
 }
 }   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyHover
 
 // @f4 0x1407943e0
-namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_BSTArray_BSPathingGoal_BSTArrayHeapAllocator {
+namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover {
 // One element of the copied array; only its size matters here (0x50 bytes).
 struct ArrayElement {
     uint8_t data[0x50];
@@ -471,7 +617,7 @@ extern void BSTArrayBase_InitialReserve(BSTArrayBase* self, BSTArrayBase::IAlloc
 // Appends a copy of one element to the array.
 extern void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Add(ElementArray* self, ArrayElement& item);
 
-ElementArray* BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_BSTArray_BSPathingGoal_BSTArrayHeapAllocator(ElementArray* self, const ElementArray* src) {
+ElementArray* BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover(ElementArray* self, const ElementArray* src) {
     BSTArrayHeapAllocator_ctor(&self->allocator);
     BSTArrayBase_ctor(&self->base);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&self->allocator);
@@ -481,24 +627,24 @@ ElementArray* BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_BSTArray_BSPathi
     }
     return self;
 }
-}   // namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_BSTArray_BSPathingGoal_BSTArrayHeapAllocator
+}   // namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover
 
 // @f4 0x140794480
-namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_void {
+namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover_2 {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_void(Obj* self)
+Obj* BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover_2(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_void
+}   // namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover_2
 
 // @f4 0x1407944c0
-namespace ns_BSPathingGoal_ctor_BSPathingGoal {
+namespace ns_BSPathingGoal_ctor_PathingRequestFlyHover {
 struct Arg1;
 struct Object;
 
@@ -536,24 +682,24 @@ struct Object
 	unsigned int u48;
 };
 
-void BSPathingLocation_ctor_BSPathingLocation(void*, void*);
+void BSPathingLocation_ctor_2(void*, void*);
 
-Object* BSPathingGoal_ctor_BSPathingGoal(Object* apThis, Arg1* apArg1)
+Object* BSPathingGoal_ctor_PathingRequestFlyHover(Object* apThis, Arg1* apArg1)
 {
 	apThis->u0 = apArg1->u0;
 	apThis->u4 = apArg1->u4;
 	apThis->u8 = apArg1->u8;
 	apThis->uc = apArg1->uc;
-	BSPathingLocation_ctor_BSPathingLocation(&apThis->k10, &apArg1->k10);
+	BSPathingLocation_ctor_2(&apThis->k10, &apArg1->k10);
 	apThis->u40 = apArg1->u40;
 	apThis->u44 = apArg1->u44;
 	apThis->u48 = apArg1->u48;
 	return apThis;
 }
-}   // namespace ns_BSPathingGoal_ctor_BSPathingGoal
+}   // namespace ns_BSPathingGoal_ctor_PathingRequestFlyHover
 
 // @f4 0x140794520
-namespace ns_BSPathingGoal_ctor_void {
+namespace ns_BSPathingGoal_ctor_PathingRequestFlyHover_2 {
 struct NiPoint3 {
     float x;
     float y;
@@ -580,23 +726,23 @@ struct BoundedPosition {
     float unknown48;
 };
 
-extern NiPoint3 NiPoint3_ZERO_2; // the zero point
+extern NiPoint3 NiPoint3_ZERO; // the zero point
 
-void BSPathingLocation_ctor_void(void* record);
+void BSPathingLocation_ctor(void* record);
 
 // src: reasoned name (constructor: zero position, every bound at FLT_MAX)
-BoundedPosition* BSPathingGoal_ctor_void(BoundedPosition* object)
+BoundedPosition* BSPathingGoal_ctor_PathingRequestFlyHover_2(BoundedPosition* object)
 {
-    object->position = NiPoint3_ZERO_2;
+    object->position = NiPoint3_ZERO;
     object->maxDistance = FLT_MAX;
-    BSPathingLocation_ctor_void(object->record);
+    BSPathingLocation_ctor(object->record);
     object->maxRange = FLT_MAX;
     object->maxHeight = FLT_MAX;
     object->unknown48 = 0.0f;
     object->resolved = false;
     return object;
 }
-}   // namespace ns_BSPathingGoal_ctor_void
+}   // namespace ns_BSPathingGoal_ctor_PathingRequestFlyHover_2
 
 // @f4 0x1407945b0
 namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor {
@@ -1002,16 +1148,16 @@ uint32_t BSPathingGoalArray::AddUninitialized()
 namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Clear {
 extern "C" void BSPathingLocation_dtor(void* member);
 
-struct _140794a50_Elem {
+struct Elem {
     uint8_t pad00[0x10];
     uint8_t member[0x40];
-    ~_140794a50_Elem() { BSPathingLocation_dtor(member); }
+    ~Elem() { BSPathingLocation_dtor(member); }
 };
 
-struct _ElementArray_140794a50 : BSTArrayHeapAllocator, BSTArrayBase {
-    static __forceinline void DestroyItems(_140794a50_Elem* p, uint32_t count) {
+struct ElementArray : BSTArrayHeapAllocator, BSTArrayBase {
+    static __forceinline void DestroyItems(Elem* p, uint32_t count) {
         for (size_t i = count; i > 0; --i) {
-            p->~_140794a50_Elem();
+            p->~Elem();
             ++p;
         }
     }
@@ -1021,10 +1167,10 @@ struct _ElementArray_140794a50 : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Destroys all array elements via BSPathingLocation_dtor and optionally frees the buffer.
 // src: reasoned name
-void _ElementArray_140794a50::ClearElements(bool dealloc) {
+void ElementArray::ClearElements(bool dealloc) {
     if (data) {
         if (size) {
-            DestroyItems((_140794a50_Elem*)data, size);
+            DestroyItems((Elem*)data, size);
         }
         if (dealloc) {
             Deallocate();
@@ -1044,7 +1190,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
-extern PathingRequestFlyHover* PathingRequestFlyHover_ctor_void(void* storage);
+extern PathingRequestFlyHover* PathingRequestFlyHover_ctor(void* storage);
 
 template <class Derived, class Base>
 class BSTDerivedCreator;
@@ -1067,7 +1213,7 @@ PathingRequestFlyHover* BSTDerivedCreator<PathingRequestFlyHover, BSPathingReque
     const size_t objectSize = 0x188;
     void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
     if (storage) {
-        return PathingRequestFlyHover_ctor_void(storage);
+        return PathingRequestFlyHover_ctor(storage);
     }
     return nullptr;
 }
@@ -1346,7 +1492,7 @@ namespace ns_init_autoRegisterPathingRequestFlyHover {
 extern int icrc_PathingRequestFlyHover;
 extern unsigned char autoRegisterPathingRequestFlyHover[];
 void AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyHover(void*, int);
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 void atexit_atonexit(void (*)());
 void atexit_autoRegisterPathingRequestFlyHover();
 
@@ -1354,7 +1500,7 @@ void init_autoRegisterPathingRequestFlyHover()
 {
     if (icrc_PathingRequestFlyHover == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestFlyHover, "PathingRequestFlyHover", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyHover, "PathingRequestFlyHover", 0, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyHover(autoRegisterPathingRequestFlyHover, icrc_PathingRequestFlyHover);
     atexit_atonexit(atexit_autoRegisterPathingRequestFlyHover);

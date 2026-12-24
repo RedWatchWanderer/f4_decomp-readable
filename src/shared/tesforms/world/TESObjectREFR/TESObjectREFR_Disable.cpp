@@ -63,7 +63,7 @@ extern void *ExtraDataList_GetWater(ExtraDataList const *self);
 extern void BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(void *self, bool abDisabled);
 extern bool TESObjectREFR_IsFurniture(TESObjectREFR const *self);
 extern bool TESFurniture_ShouldIgnoreNavmeshObstacleCutting(TESFurniture const *self);
-extern bool BSPathingLocation_ResolveNavMeshLocation_void(BSPathingLocation *self);
+extern bool BSPathingLocation_ResolveNavMeshLocation(BSPathingLocation *self);
 extern void TaskQueueInterface_QueueSet3DNull(TaskQueueInterface *self, class TESObjectREFR *apRef);
 extern bool TESObjectREFR_IsAshPile(class TESForm const &arForm);
 extern void TESObjectREFR_ReleaseTriggers(TESObjectREFR *self);
@@ -139,12 +139,12 @@ struct DialogueState {
   bool queued;
 };
 extern PlayerCharacter *pPlayer_2;
-extern Pathing *BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
 extern PathingObstacles *BSTSingletonExplicit_IStaticAvoidNodeManager_QinstancePtr_pInstanceS;
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
-extern DialogueState *BSTSingletonSDMBase_pinstanceS_7;
+extern DialogueState *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 // RemoveReference receives the address of its by-value actor handle.
 extern void ProcessLists_RemoveReference(ProcessLists *, const ActorHandle &, int);
 extern RefList *TESObjectREFR_GetEnableStateChildList(TESObjectREFR *);
@@ -182,8 +182,8 @@ void Disable(TESObjectREFR *self) {
       reinterpret_cast<TESForm *>(self->data.pObjectReference)->cFormType == 0x2a &&
       TESFurniture_ShouldIgnoreNavmeshObstacleCutting(reinterpret_cast<TESFurniture *>(self->data.pObjectReference))) {
     BSPathingLocation location;
-    Pathing_MakePathingLocation_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_3, &location, self);
-    BSPathingLocation_ResolveNavMeshLocation_void(&location);
+    Pathing_MakePathingLocation_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_Pathing, &location, self);
+    BSPathingLocation_ResolveNavMeshLocation(&location);
     BSTSingletonExplicit_IStaticAvoidNodeManager_QinstancePtr_pInstanceS->update(location, 0, 1);
     BSPathingLocation_dtor(&location);
   }
@@ -202,22 +202,22 @@ void Disable(TESObjectREFR *self) {
   Actor *actor = self->cFormType == 0x41 ? static_cast<Actor *>(self) : 0;
   if (actor && actor->pCurrentProcess) {
     actor->uiMoreFlags &= ~0x400;
-    if (AIProcess_QPlayerActivationQueued(actor->pCurrentProcess) && BSTSingletonSDMBase_pinstanceS_7->queued &&
-        BSTSingletonSDMBase_pinstanceS_7->handle == BSUntypedPointerHandle_21_5_hNull) {
+    if (AIProcess_QPlayerActivationQueued(actor->pCurrentProcess) && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->queued &&
+        BSTSingletonSDMBase_pinstanceS_MenuTopicManager->handle == BSUntypedPointerHandle_21_5_hNull) {
       DialogueMenuUtils_CloseMenu();
-      BSTSingletonSDMBase_pinstanceS_7->queued = false;
+      BSTSingletonSDMBase_pinstanceS_MenuTopicManager->queued = false;
     }
     Actor_DispelPermanentMagic(actor, true, true, true, true, true);
     MagicTarget_Dispel_bool(actor, false);
     methods(actor)->stopCombat(actor);
     if (actor->nLifeState == 1)
       Actor_DoDeathStuff(actor);
-    ProcessLists *processLists = BSTSingletonSDMBase_pinstanceS_15;
+    ProcessLists *processLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     int type = Actor_GetCurrentProcessType(actor);
     ActorHandle actorHandle;
     ProcessLists_RemoveReference(processLists, *Actor_GetActorHandle(actor, &actorHandle), type);
     if (self->iFormFlags & 0x40000)
-      ProcessLists_NullOutTargetRef(BSTSingletonSDMBase_pinstanceS_15, self, false);
+      ProcessLists_NullOutTargetRef(BSTSingletonSDMBase_pinstanceS_ProcessLists, self, false);
     if (actor->pCurrentProcess && actor->pCurrentProcess->CurrentPackage.pPackage) {
       methods(actor)->endDialogue(actor);
       Actor_EndInterruptPackage(actor, false);

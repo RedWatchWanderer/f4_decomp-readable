@@ -67,9 +67,9 @@ enum {
   BT_COMMA, BT_VERBAR
 };
 
-/* xmltok.c: unicode_byte_type (expat 2.1.0 static; named unicode_byte_type_2 here so it binds to its game address) */
+/* xmltok.c: unicode_byte_type (expat 2.1.0 static; named unicode_byte_type here so it binds to its game address) */
 static int PTRFASTCALL
-unicode_byte_type_2(char hi, char lo)
+unicode_byte_type(char hi, char lo)
 {
   switch ((unsigned char)hi) {
   case 0xD8: case 0xD9: case 0xDA: case 0xDB:
@@ -86,7 +86,6 @@ unicode_byte_type_2(char hi, char lo)
   }
   return BT_NONASCII;
 }
-#define unicode_byte_type unicode_byte_type_2
 
 
 /* LITTLE2_BYTE_TYPE / LITTLE2_CHAR_MATCHES (xmltok.c), MINBPC 2 */
@@ -245,9 +244,9 @@ unicode_byte_type_2(char hi, char lo)
 #define CHECK_NMSTRT_CASES(enc, ptr, end, nextTokPtr)  case BT_NONASCII:  if (!IS_NMSTRT_CHAR_MINBPC(enc, ptr)) {  *nextTokPtr = ptr;  return XML_TOK_INVALID;  }  case BT_NMSTRT:  case BT_HEX:  ptr += MINBPC(enc);  break;  CHECK_NMSTRT_CASE(2, enc, ptr, end, nextTokPtr)  CHECK_NMSTRT_CASE(3, enc, ptr, end, nextTokPtr)  CHECK_NMSTRT_CASE(4, enc, ptr, end, nextTokPtr)
 
 
-/* little-endian instance of expat 2.1.0 xmltok_impl.c little2_ignoreSectionTok_2; game address 0x142446ff0 */
+/* little-endian instance of expat 2.1.0 xmltok_impl.c little2_ignoreSectionTok; game address 0x142446ff0 */
 int PTRCALL
-little2_ignoreSectionTok_2(const ENCODING *enc, const char *ptr,
+little2_ignoreSectionTok(const ENCODING *enc, const char *ptr,
                          const char *end, const char **nextTokPtr)
 {
   int level = 0;

@@ -1,9 +1,13 @@
 // Functions of shared/tesforms/gameplay/TESConditionFunctions in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSScrapArray.h"
+#include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
@@ -252,7 +256,7 @@ public:
 };
 
 // src: PC_PDB_2019 (ConsoleLog::pinstanceS)
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // src: reasoned name (the thread's switch for printing the results of condition functions to the console)
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -312,7 +316,7 @@ bool Script::CurrentFurnitureHasKeywordConditionFunction(ConditionCheckParams& a
     }
     // Print the result to the console when condition results are being shown on this thread.
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("CurrentFurnitureHasKeyword>> %0.2f", afReturnValue);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("CurrentFurnitureHasKeyword>> %0.2f", afReturnValue);
     return true;
 }
 }   // namespace ns_Script_CurrentFurnitureHasKeywordConditionFunction
@@ -418,7 +422,7 @@ public:
     void PrintLine(const char* format, ...);
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
 struct ConditionCheckParams
@@ -449,7 +453,7 @@ bool Script::GetWeaponAnimTypeConditionFunction(ConditionCheckParams& params, vo
         }
     }
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("Get Weapon Anim >> %0.2f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Get Weapon Anim >> %0.2f", result);
     return true;
 }
 }   // namespace ns_Script_GetWeaponAnimTypeConditionFunction
@@ -783,7 +787,7 @@ public:
 };
 
 // src: PC_PDB_2019 (VATS::pinstanceS)
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 
 // src: PC_PDB_2019 (PlayerCharacter::pinstanceS, an Actor)
 extern Actor* pPlayer_2;
@@ -797,7 +801,7 @@ public:
 };
 
 // src: PC_PDB_2019 (ConsoleLog::pinstanceS)
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // src: reasoned name (the thread's switch for printing the results of condition functions to the console)
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -825,7 +829,7 @@ bool Script::GetVATSTargetHeightConditionFunction(ConditionCheckParams& arData, 
 
     // Only while VATS has a command for condition functions.
     BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> spcommand;
-    if (BSTSingletonSDMBase_pinstanceS_57->GetConditionFunctionAction(spcommand)) {
+    if (BSTSingletonSDMBase_pinstanceS_VATS->GetConditionFunctionAction(spcommand)) {
         // Look the targeted reference up by its handle.
         // Q14: the looked-up pointer is held in a plain NiPointer and taken over by the owning holder only after the
         // limb is read; with the owning holder built straight from the lookup the pointer is loaded before the
@@ -856,7 +860,7 @@ bool Script::GetVATSTargetHeightConditionFunction(ConditionCheckParams& arData, 
     }
     // Print the result to the console when condition results are being shown on this thread.
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("VATS Target Height >> %0.2f", afReturnValue);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("VATS Target Height >> %0.2f", afReturnValue);
     return true;
 }
 }   // namespace ns_Script_GetVATSTargetHeightConditionFunction
@@ -963,7 +967,7 @@ public:
     void PrintLine(const char* apFormat, ...);
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 class BSHandleRefObject
 {
@@ -1111,7 +1115,7 @@ bool Script::IsFurnitureEntryTypeConditionFunction(ConditionCheckParams& arParam
         {
             afResult = (pMarker->uiEntryTypes & (unsigned int)(uintptr_t)apParam1) > 0 ? 1.0f : 0.0f;
             if (Script_m_bSystemOutput)
-                BSTSingletonSDMBase_pinstanceS_54->PrintLine("IsFurnitureEntryType >> %0.2f", afResult);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsFurnitureEntryType >> %0.2f", afResult);
         }
     }
     return true;
@@ -1129,7 +1133,7 @@ public:
     void PrintLine(const char* apFormat, ...);
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 class BSHandleRefObject
 {
@@ -1277,134 +1281,201 @@ bool Script::IsFurnitureExitTypeConditionFunction(ConditionCheckParams& arParams
         {
             afResult = (pMarker->uiEntryTypes & (unsigned int)(uintptr_t)apParam1) > 0 ? 1.0f : 0.0f;
             if (Script_m_bSystemOutput)
-                BSTSingletonSDMBase_pinstanceS_54->PrintLine("IsFurnitureEntryType >> %0.2f", afResult);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsFurnitureEntryType >> %0.2f", afResult);
         }
     }
     return true;
 }
 }   // namespace ns_Script_IsFurnitureExitTypeConditionFunction
 
-// @f4 0x1404d66a0
-namespace ns_Script_IsLastHostileActorConditionFunction {
-// The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
-class BSScrapArrayAllocator {
-public:
-    BSScrapArrayAllocator() : pAllocator(nullptr), data(nullptr), capacity(0) {}
-    void Deallocate();
+// @f4 0x1404d6eb0
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_Script_GetIsWeaponOutConditionFunction {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-    void* pAllocator;
-    void* data;
-    uint32_t capacity;
+// Reference-counted instance data of a form object.  src: PC_PDB_2019
+struct BSIntrusiveRefCounted
+{
+    long uiRefCount;
 };
 
-// The BSTArrayBase constructor and destructor.  src: f4decomp_symbols.json
-void BSTArrayBase_ctor(BSTArrayBase* base) throw();
-void BSTArrayBase_dtor(BSTArrayBase* base) throw();
-
-// A BSTArray on the scrap heap.  src: PC_PDB_2019 BSScrapArray
-template <class T>
-class BSScrapArray {
+// src: PC_PDB_2019
+class TBO_InstanceData : public BSIntrusiveRefCounted
+{
 public:
-    BSScrapArray() { BSTArrayBase_ctor(&base); }
-    ~BSScrapArray()
+    virtual ~TBO_InstanceData();
+};
+
+// src: PC_PDB_2019
+template <class T>
+class BSTSmartPointer
+{
+public:
+    ~BSTSmartPointer()
     {
-        if (allocator.data) {
-            T* item = static_cast<T*>(allocator.data);
-            uint32_t count = base.size;
-            for (uint32_t i = 0; i < count; ++i) {
-                item->~T();
-                ++item;
-            }
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
+        T* pObject = pPtr;
+        if (pObject && _InterlockedDecrement(&pObject->uiRefCount) == 0)
+            delete pObject;
     }
 
-    T& operator[](uint32_t index) { return static_cast<T*>(allocator.data)[index]; }
-
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
+    T* pPtr;
 };
 
-// src: PC_PDB_2019 BSUntypedPointerHandle
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iBits;
-};
-
-// A handle to a reference.  src: PC_PDB_2019 BSPointerHandle
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() { this->iBits = 0; }
-    BSPointerHandle(const BSPointerHandle& other) { this->iBits = other.iBits; }
-};
-
-class Actor;
-
-// src: PC_PDB_2019 TESForm, TESObjectREFR (the members this function reads)
-class TESObjectREFR {
-public:
-    virtual ~TESObjectREFR();
-
-    Actor* AsActor();
-
-    void* sourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
-
-// src: PC_PDB_2019 Actor, f4decomp_symbols.json
-class Actor : public TESObjectREFR {
-public:
-    BSPointerHandle<Actor> GetActorHandle();
-};
-
-inline Actor* TESObjectREFR::AsActor()
+// src: PC_PDB_2019
+class EquippedItemData : public NiRefObject
 {
-    return cFormType == 0x41 ? static_cast<Actor*>(this) : nullptr;
-}
+};
 
-// src: PC_PDB_2019 ProcessLists, f4decomp_symbols.json
-class ProcessLists {
+// src: PC_PDB_2019
+template <class T>
+class NiPointer
+{
 public:
-    bool AreHostileActorsNear(BSScrapArray<BSPointerHandle<Actor> >* apHostileActorsArray);
+    ~NiPointer()
+    {
+        T* pObject = pObject_;
+        if (pObject)
+            pObject->DecRefCount();
+    }
+
+    T* pObject_;
 };
 
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
-
-// src: PC_PDB_2019 ConditionCheckParams
-struct ConditionCheckParams {
-    TESObjectREFR* pActionRef;
-    TESObjectREFR* pTargetRef;
+// One entry of an actor's equipped-item array.  src: PC_PDB_2019
+struct EquippedItem
+{
+    void* pObject;                                       // 0x00
+    BSTSmartPointer<TBO_InstanceData> spInstanceData;    // 0x08
+    void* pEquipSlot;                                    // 0x10
+    unsigned int uiEquipIndex;                           // 0x18
+    NiPointer<EquippedItemData> spData;                   // 0x20
 };
 
-// A script.  src: PC_PDB_2019 Script
-class Script {
+// BSTArray<T, Allocator>: the allocator block, then the element count.
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
 public:
-    static bool IsLastHostileActorConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue);
+    void Clear()
+    {
+        if (this->data)
+        {
+            T* pItem = static_cast<T*>(this->data);
+            if (size != 0)
+            {
+                uint64_t count = size;
+                do
+                {
+                    pItem->~T();
+                    ++pItem;
+                } while (--count);
+            }
+            this->Deallocate();
+            size = 0;
+        }
+    }
+
+    ~BSTArray()
+    {
+        Clear();
+    }
 };
 
-// src: PC_PDB_2019 0x1404d66a0
-bool Script::IsLastHostileActorConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
+// The condition data the function reads.  src: PC_PDB_2019
+struct ConditionCheckParams
+{
+    void* pActionRef;         // 0x00
+    void* pTargetRef;         // 0x08
+    const void* pScopeQuest;  // 0x10
+    const void* pScopeEvent;  // 0x18
+    void* pScopeActor;        // 0x20
+    const void* pRunningPackageData;  // 0x28
+    void* pObjectTemplateItem;        // 0x30
+    const void* pExtraForms[5];       // 0x38
+    unsigned int uiExtraFormCount;    // 0x60
+    bool bOutDispFailure;             // 0x64
+};
+
+class AIProcess;  // src: PC_PDB_2019
+
+// The functor AIProcess::ForEachEquippedItem calls for every equipped item.
+// src: reasoned (the closure holds the array the items are collected into)
+struct EquippedItemVisitor
+{
+    BSTArray<EquippedItem, BSScrapArrayAllocator>* apItems;
+};
+
+// AIProcess::ForEachEquippedItem<...>: visits every equipped item of the process.  src: PC_PDB_2019
+extern void AIProcess_ForEachEquippedItem_lambda_82386431(AIProcess* apProcess, unsigned char aeFormType, EquippedItemVisitor* apVisitor);
+
+// ConsoleLog::PrintLine.  src: PC_PDB_2019
+extern void ConsoleLog_PrintLine(void* apLog, const char* apFormat, ...);
+
+extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;         // ConsoleLog singleton  // src: PC_PDB_2019
+extern const char str_Is_Weapon_Out_0_2f[];  // "Is Weapon Out >> %0.2f"  // src: STRING "Is Weapon Out >> %0.2f"
+extern __declspec(thread) char Script_m_bSystemOutput;  // console output switch  // src: reasoned
+
+// The reference the function checks, with the fields it reads.
+// Offsets from the shared headers: TESObjectREFR 0x110, Actor 0x490.  src: PC_PDB_2019
+struct ActorFields
+{
+    char pad00[0x1a];
+    unsigned char cFormType;     // 0x1a
+    char pad1b[0x134 - 0x1b];
+    unsigned int uiStateFlags;   // 0x134 (ActorState's flags dword)
+    char pad138[0x300 - 0x138];
+    AIProcess* pCurrentProcess;  // 0x300
+    char pad308[0x3e8 - 0x308];
+    void* pSelectedSpell0;       // 0x3e8
+    void* pSelectedSpell1;       // 0x3f0
+};
+
+// src: PC_PDB_2019
+class Script
+{
+public:
+    static bool GetIsWeaponOutConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue);
+};
+
+// Script::GetIsWeaponOutConditionFunction  // src: PC_PDB_2019 0x1404d6eb0
+bool Script::GetIsWeaponOutConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0.0f;
-    Actor* pActor = arData.pActionRef ? arData.pActionRef->AsActor() : nullptr;
-    if (pActor) {
-        BSScrapArray<BSPointerHandle<Actor> > HostileActorsA;
-        if (!BSTSingletonSDMBase_pinstanceS_15->AreHostileActorsNear(&HostileActorsA)) {
-            afReturnValue = 1.0f;
-        } else if (HostileActorsA.base.size == 1 && HostileActorsA[0].iBits == pActor->GetActorHandle().iBits) {
-            afReturnValue = 1.0f;
+    if (arData.pActionRef == nullptr)
+        goto LABEL_25;
+
+    {
+        ActorFields* pRef = static_cast<ActorFields*>(arData.pActionRef);
+        ActorFields* pActor = pRef->cFormType == 0x41 ? pRef : nullptr;
+        if (pActor == nullptr || pActor->pCurrentProcess == nullptr || (((int)(pActor->uiStateFlags >> 1)) & 7) < 3)
+        {
+        LABEL_25:
+            afReturnValue = 0.0f;
+        }
+        else
+        {
+            BSTArray<EquippedItem, BSScrapArrayAllocator> weaponArray;
+            EquippedItemVisitor visitor = { &weaponArray };
+            AIProcess_ForEachEquippedItem_lambda_82386431(pActor->pCurrentProcess, 0x2B, &visitor);
+            if (weaponArray.size != 0)
+                afReturnValue = 2.0f;
+            else if (pActor->pSelectedSpell1 != nullptr || pActor->pSelectedSpell0 != nullptr)
+                afReturnValue = 0.0f;
+            else
+                afReturnValue = 1.0f;
         }
     }
+
+    if (Script_m_bSystemOutput != 0)
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Is_Weapon_Out_0_2f, (double)afReturnValue);
+
     return true;
 }
-}   // namespace ns_Script_IsLastHostileActorConditionFunction
+}   // namespace ns_Script_GetIsWeaponOutConditionFunction
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1404d7850
 namespace ns_Script_GetCombatTargetHasKeywordConditionFunction {
@@ -1614,7 +1685,7 @@ class ConsoleLog {
 public:
   void PrintLine(const char *apFormat, ...) throw();
 };
-extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
 class Script {
@@ -1645,7 +1716,7 @@ bool Script::GetCombatTargetHasKeywordConditionFunction(ConditionCheckParams &ar
     }
   }
   if (Script_m_bSystemOutput)
-    BSTSingletonSDMBase_pinstanceS_54->PrintLine("GetCombatTargetHasKeyword >> %0.2f", afReturnValue);
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("GetCombatTargetHasKeyword >> %0.2f", afReturnValue);
   return true;
 }
 }   // namespace ns_Script_GetCombatTargetHasKeywordConditionFunction
@@ -1661,7 +1732,7 @@ public:
     void PrintLine(const char* apFormat, ...);
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 class BSHandleRefObject
 {
@@ -1769,14 +1840,14 @@ bool Script::GetCommandLocationDistanceConditionFunction(ConditionCheckParams& a
     if (kQuery.spTarget.pObject)
         afResult = kQuery.pActor->GetDistanceFromReference(kQuery.spTarget.pObject, false, false);
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("CommandLocationDistance: %0.f", afResult);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("CommandLocationDistance: %0.f", afResult);
     return true;
 }
 }   // namespace ns_Script_GetCommandLocationDistanceConditionFunction
 
 // @f4 0x1404dae10
 #pragma push_macro("VSLOT")
-namespace ns_lambda_f95be250_operator_call {
+namespace ns_TESConditionFunctions_lambda_f95be250_operator_call {
 #define VSLOT(n) virtual void VirtualSlot##n();
 
 namespace BSContainer
@@ -1953,7 +2024,7 @@ namespace BSScript
 extern BSFixedString sUserFlagConditional_TESConditionFunctions;   // sUserFlagConditional
 
 // src: PC_PDB_2019 0x1404da810 (FindAndConvertPapyrusVariableValue, same source file)
-bool FindAndConvertPapyrusVariableValue_TESConditionFunctions(unsigned __int64 ahObj, const BSTSmartPointer<BSScript::ObjectTypeInfo>& apObjType, const BSFixedString& asVarName, BSScript::IVirtualMachine& arkVM, float& arfValue)
+bool FindAndConvertPapyrusVariableValue(unsigned __int64 ahObj, const BSTSmartPointer<BSScript::ObjectTypeInfo>& apObjType, const BSFixedString& asVarName, BSScript::IVirtualMachine& arkVM, float& arfValue)
 {
     arfValue = 0.0f;
     unsigned int uiIndex = apObjType->GetVariableIndex(asVarName);
@@ -2000,12 +2071,12 @@ BSContainer::ForEachResult lambda_f95be250e8271d8ad375030edbfb2dd7::operator()(B
         BSTSmartPointer<BSScript::ObjectTypeInfo> pobjType = apObj->spType;
         if (pobjType->HasUserFlag(sUserFlagConditional_TESConditionFunctions, true))
         {
-            bfound = FindAndConvertPapyrusVariableValue_TESConditionFunctions(hobjHandle, pobjType, *pVarName, *pvm, afReturnValue);
+            bfound = FindAndConvertPapyrusVariableValue(hobjHandle, pobjType, *pVarName, *pvm, afReturnValue);
         }
     }
     return bfound ? BSContainer::Stop : BSContainer::Continue;
 }
-}   // namespace ns_lambda_f95be250_operator_call
+}   // namespace ns_TESConditionFunctions_lambda_f95be250_operator_call
 #pragma pop_macro("VSLOT")
 
 // @f4 0x1404dc570

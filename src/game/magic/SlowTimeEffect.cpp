@@ -8,7 +8,7 @@
 #include <atomic>
 
 // @f4 0x140c82f70
-namespace ns_lambda_3763db3e_ctor_SlowTimeEffect {
+namespace ns_SlowTimeEffect_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -16,16 +16,16 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor_SlowTimeEffect(PairB220* self, void* first, void* second)
+PairB220* SlowTimeEffect_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
 {
     self->first = first;
     self->second = second;
     return self;
 }
-}   // namespace ns_lambda_3763db3e_ctor_SlowTimeEffect
+}   // namespace ns_SlowTimeEffect_lambda_3763db3e_ctor
 
 // @f4 0x140c82f90
-namespace ns_lambda_3763db3e_operator_call_SlowTimeEffect {
+namespace ns_SlowTimeEffect_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -35,10 +35,10 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_operator_call_SlowTimeEffect(void **item);
+    bool SlowTimeEffect_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::lambda_3763db3e_operator_call_SlowTimeEffect(void **item)
+bool HolderStub::SlowTimeEffect_lambda_3763db3e_operator_call(void **item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
     void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
@@ -48,33 +48,33 @@ bool HolderStub::lambda_3763db3e_operator_call_SlowTimeEffect(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_SlowTimeEffect
+}   // namespace ns_SlowTimeEffect_lambda_3763db3e_operator_call
 
 // @f4 0x140c82fd0
-namespace ns_lambda_3917b636_ctor_SlowTimeEffect {
+namespace ns_SlowTimeEffect_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor_SlowTimeEffect(unsigned int* self, const unsigned int* source)
+unsigned int* SlowTimeEffect_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_3917b636_ctor_SlowTimeEffect
+}   // namespace ns_SlowTimeEffect_lambda_3917b636_ctor
 
 // @f4 0x140c82fe0
-namespace ns_lambda_3917b636_operator_call_SlowTimeEffect {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_SlowTimeEffect_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_SlowTimeEffect(unsigned int* apValue, void** appObject)
+bool SlowTimeEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_SlowTimeEffect
+}   // namespace ns_SlowTimeEffect_lambda_3917b636_operator_call
 
 // @f4 0x140c83030
-namespace ns_lambda_4b841932_operator_call_SlowTimeEffect {
+namespace ns_SlowTimeEffect_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -86,24 +86,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_SlowTimeEffect(void* context, Entry** item)
+bool SlowTimeEffect_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_SlowTimeEffect
+}   // namespace ns_SlowTimeEffect_lambda_4b841932_operator_call
 
 // @f4 0x140c83080
 namespace ns_SlowTimeEffect_ctor {
@@ -136,34 +136,34 @@ struct Object3
     unsigned char m18; // +0x18
 };
 
-extern Object3* BSTSingletonSDMBase_pinstanceS_26;
-extern unsigned char SlowTimeEffect_vftable[];
-extern unsigned char SlowTimeEffect_vftable_2[];
+extern Object3* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern unsigned char SlowTimeEffect_vftable_ScriptEffect[];
+extern unsigned char SlowTimeEffect_vftable_BSTEventSink[];
 void BSTEventSource_MenuOpenCloseEvent_RegisterSink(void*, Object2*);
 void ScriptEffect_ctor(void*);
 
 void* SlowTimeEffect_ctor(Object* apArg1)
 {
     ScriptEffect_ctor(apArg1);
-    apArg1->m0 = SlowTimeEffect_vftable;
+    apArg1->m0 = SlowTimeEffect_vftable_ScriptEffect;
     Object2* sub = (Object2*)&apArg1->ma8;
-    sub->m0 = SlowTimeEffect_vftable_2;
+    sub->m0 = SlowTimeEffect_vftable_BSTEventSink;
     apArg1->mb0 = 0xffffffff;
     apArg1->mb4 = 0x0; apArg1->mb4_hi = 0x0;
     apArg1->mb8 = 0;
     apArg1->mbc = 0;
-    BSTEventSource_MenuOpenCloseEvent_RegisterSink(&BSTSingletonSDMBase_pinstanceS_26->m18, sub);
+    BSTEventSource_MenuOpenCloseEvent_RegisterSink(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->m18, sub);
     return apArg1;
 }
 }   // namespace ns_SlowTimeEffect_ctor
 
 // @f4 0x140c830f0
 namespace ns_SlowTimeEffect_dtor {
-extern "C" void* SlowTimeEffect_vftable;
-extern "C" void* SlowTimeEffect_vftable_2;
+extern "C" void* SlowTimeEffect_vftable_ScriptEffect;
+extern "C" void* SlowTimeEffect_vftable_BSTEventSink;
 extern "C" void* BSTEventSink_MenuOpenCloseEvent_vftable;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_26;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_57;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_VATS;
 extern "C" float real_3f800000;
 extern "C" void BSTEventSource_MenuOpenCloseEvent_UnregisterSink(void* self, void* sink);
 extern "C" void VATS_SetMagicTimeSlowdown(void* self, float a, float b);
@@ -177,10 +177,10 @@ struct SlowTimeEffect {
 
 extern "C" void SlowTimeEffect_dtor(SlowTimeEffect* self)
 {
-    self->vtable = &SlowTimeEffect_vftable;
-    self->vtableA8 = &SlowTimeEffect_vftable_2;
-    BSTEventSource_MenuOpenCloseEvent_UnregisterSink(static_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_26) + 0x18, &self->vtableA8);
-    VATS_SetMagicTimeSlowdown(BSTSingletonSDMBase_pinstanceS_57, 0.0f, real_3f800000);
+    self->vtable = &SlowTimeEffect_vftable_ScriptEffect;
+    self->vtableA8 = &SlowTimeEffect_vftable_BSTEventSink;
+    BSTEventSource_MenuOpenCloseEvent_UnregisterSink(static_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer) + 0x18, &self->vtableA8);
+    VATS_SetMagicTimeSlowdown(BSTSingletonSDMBase_pinstanceS_VATS, 0.0f, real_3f800000);
     self->vtableA8 = &BSTEventSink_MenuOpenCloseEvent_vftable;
     ScriptEffect_dtor(self);
 }
@@ -412,8 +412,8 @@ void* SlowTimeEffect_GetNoRecastString()
 // @f4 0x140c83460
 namespace ns_SlowTimeEffect_Start {
 extern "C" float fVATSPlayerMagicTimeSlowdownMult_uValue_str;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_57;
-extern "C" const char string_752[];
+extern "C" void* BSTSingletonSDMBase_pinstanceS_VATS;
+extern "C" const char str_MAGShoutSlowTimeActiveLP[];
 
 struct RefCountedHandle
 {
@@ -454,7 +454,7 @@ struct ShoutState
     uint8_t effect[0x40];
 };
 
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(EffectData* data, void* source, int zero);
+void BGSObjectInstance_ctor_TESForm(EffectData* data, void* source, int zero);
 void* MagicTarget_GetTargetAsActor(void* target);
 void BGSEntryPoint_HandleEntryPoint(int id, void* ptr, EffectData* data, float* scale);
 float ActiveEffect_GetMagnitude(ShoutState* state);
@@ -469,17 +469,17 @@ void SlowTimeEffect_Start(ShoutState* state)
     float scale = fVATSPlayerMagicTimeSlowdownMult_uValue_str;
     EffectData data;
 
-    BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&data, state->source, 0);
+    BGSObjectInstance_ctor_TESForm(&data, state->source, 0);
 
     void* ptr = MagicTarget_GetTargetAsActor(state->target);
     BGSEntryPoint_HandleEntryPoint(0x46, ptr, &data, &scale);
 
-    void* global = BSTSingletonSDMBase_pinstanceS_57;
+    void* global = BSTSingletonSDMBase_pinstanceS_VATS;
     float adjustment = ActiveEffect_GetMagnitude(state);
     VATS_SetMagicTimeSlowdown(global, adjustment, scale);
 
     void* result = BSAudioManager_QInstance();
-    BSAudioManager_GetSoundHandleByName(result, state->effect, string_752, 0.0f, 0x802, 0);
+    BSAudioManager_GetSoundHandleByName(result, state->effect, str_MAGShoutSlowTimeActiveLP, 0.0f, 0x802, 0);
 
     BSSoundHandle_Play(state->effect);
     ScriptEffect_Start(state);
@@ -518,7 +518,7 @@ struct TimeMultiplier
     void VATS_SetMagicTimeSlowdown(float from, float to);
 };
 
-extern TimeMultiplier* BSTSingletonSDMBase_pinstanceS_57;
+extern TimeMultiplier* BSTSingletonSDMBase_pinstanceS_VATS;
 
 // Slow-time magic effect.  src: RTTI
 class SlowTimeEffect
@@ -535,7 +535,7 @@ void SlowTimeEffect::Finish()
 {
     loopSound.Stop();
     loopSound.Release(true);
-    BSTSingletonSDMBase_pinstanceS_57->VATS_SetMagicTimeSlowdown(0.0f, real_3f800000);
+    BSTSingletonSDMBase_pinstanceS_VATS->VATS_SetMagicTimeSlowdown(0.0f, real_3f800000);
     BSSoundHandle sound;
     BSAudioManager_QInstance()->BSAudioManager_GetSoundHandleByName(sound, "MAGShoutSlowTimeOut", 0.0f, 0x12, 0);
     sound.BSSoundHandle_Play();
@@ -544,62 +544,62 @@ void SlowTimeEffect::Finish()
 }   // namespace ns_SlowTimeEffect_Finish
 
 // @f4 0x140c83650
-namespace ns_lambda_144355c7_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_SlowTimeEffect_lambda_144355c7_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_144355c7_operator_call(unsigned int* apValue, void** appObject)
+bool SlowTimeEffect_lambda_144355c7_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_144355c7_operator_call
+}   // namespace ns_SlowTimeEffect_lambda_144355c7_operator_call
 
 // @f4 0x140c836d0
-namespace ns_lambda_4e2609c4_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_SlowTimeEffect_lambda_4e2609c4_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_4e2609c4_operator_call(unsigned int* apValue, void** appObject)
+bool SlowTimeEffect_lambda_4e2609c4_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_4e2609c4_operator_call
+}   // namespace ns_SlowTimeEffect_lambda_4e2609c4_operator_call
 
 // @f4 0x140c83760
-namespace ns_lambda_ec4fa2f9_operator_call {
+namespace ns_SlowTimeEffect_lambda_ec4fa2f9_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_ec4fa2f9_operator_call(void*, void** handle)
+bool SlowTimeEffect_lambda_ec4fa2f9_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_ec4fa2f9_operator_call
+}   // namespace ns_SlowTimeEffect_lambda_ec4fa2f9_operator_call
 
 // @f4 0x140c83780
-namespace ns_lambda_ec4fa2f9_helper_func_cdecl {
+namespace ns_SlowTimeEffect_lambda_ec4fa2f9_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_ec4fa2f9_helper_func_cdecl(EventSink* sink)
+bool SlowTimeEffect_lambda_ec4fa2f9_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_ec4fa2f9_helper_func_cdecl
+}   // namespace ns_SlowTimeEffect_lambda_ec4fa2f9_helper_func_cdecl
 
 // @f4 0x140c837d0
-namespace ns_lambda_8e8e7bec_operator_call {
+namespace ns_SlowTimeEffect_lambda_8e8e7bec_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -611,27 +611,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_8e8e7bec_operator_call(void* context, Entry** item)
+bool SlowTimeEffect_lambda_8e8e7bec_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_8e8e7bec_operator_call
+}   // namespace ns_SlowTimeEffect_lambda_8e8e7bec_operator_call
 
 // @f4 0x140c83820
-namespace ns_lambda_8e8e7bec_helper_func_cdecl {
+namespace ns_SlowTimeEffect_lambda_8e8e7bec_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -639,23 +639,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_8e8e7bec_helper_func_cdecl(ManagedObject* const& object)
+bool SlowTimeEffect_lambda_8e8e7bec_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_8e8e7bec_helper_func_cdecl
+}   // namespace ns_SlowTimeEffect_lambda_8e8e7bec_helper_func_cdecl
 
 // @f4 0x140c83890
 namespace ns_SlowTimeEffect_scalar_deleting_dtor {
@@ -768,37 +768,37 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_SlowTimeEffect()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_SlowTimeEffect
 
 // @f4 0x142a98560
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SlowTimeEffect {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SlowTimeEffect {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SlowTimeEffect();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SlowTimeEffect();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_SlowTimeEffect()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SlowTimeEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_SlowTimeEffect);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SlowTimeEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SlowTimeEffect
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SlowTimeEffect
 
 // @f4 0x142a98570
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SlowTimeEffect_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SlowTimeEffect {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SlowTimeEffect_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SlowTimeEffect();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_SlowTimeEffect_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SlowTimeEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_SlowTimeEffect_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SlowTimeEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SlowTimeEffect_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SlowTimeEffect
 
 // @f4 0x142a98580
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SlowTimeEffect_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SlowTimeEffect {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SlowTimeEffect_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SlowTimeEffect();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_SlowTimeEffect_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SlowTimeEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_SlowTimeEffect_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SlowTimeEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SlowTimeEffect_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SlowTimeEffect
 
 // @f4 0x142a98590
 namespace ns_init_DEG_15_SlowTimeEffect {
@@ -826,11 +826,11 @@ void init_DEG_1_SlowTimeEffect()
 // @f4 0x142a985d0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SlowTimeEffect {
 extern unsigned char EmptyIdentifierSC_SlowTimeEffect[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_SlowTimeEffect()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_SlowTimeEffect, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SlowTimeEffect, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SlowTimeEffect
 
@@ -937,12 +937,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -954,28 +954,28 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SlowTimeEffect
 
 // @f4 0x142bd6050
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SlowTimeEffect {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SlowTimeEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SlowTimeEffect()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SlowTimeEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SlowTimeEffect
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SlowTimeEffect
 
 // @f4 0x142bd6060
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SlowTimeEffect_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SlowTimeEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SlowTimeEffect_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SlowTimeEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SlowTimeEffect_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SlowTimeEffect
 
 // @f4 0x142bd6070
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SlowTimeEffect_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SlowTimeEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SlowTimeEffect_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SlowTimeEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SlowTimeEffect_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SlowTimeEffect

@@ -10,20 +10,20 @@
 #include <new>
 
 // @f4 0x140ca1b00
-namespace ns_lambda_3917b636_operator_call_DialogueResponse {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_DialogueResponse_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_DialogueResponse(unsigned int* apValue, void** appObject)
+bool DialogueResponse_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_DialogueResponse
+}   // namespace ns_DialogueResponse_lambda_3917b636_operator_call
 
 // @f4 0x140ca1b50
-namespace ns_lambda_4b841932_operator_call_DialogueResponse {
+namespace ns_DialogueResponse_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -35,29 +35,29 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_DialogueResponse(void* context, Entry** item)
+bool DialogueResponse_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_DialogueResponse
+}   // namespace ns_DialogueResponse_lambda_4b841932_operator_call
 
 // @f4 0x140ca1ba0
-namespace ns_DialogueResponse_ctor_void {
-extern "C" void BSFixedStringCS_ctor_void(void* self);
-extern "C" void BSFixedString_ctor_void(void* self);
+namespace ns_DialogueResponse_ctor {
+extern "C" void BSFixedStringCS_ctor(void* self);
+extern "C" void BSFixedString_ctor(void* self);
 
 struct Cls {
     uint64_t unk00;
@@ -73,19 +73,19 @@ struct Cls {
     uint8_t unk39;
 };
 
-extern "C" Cls* DialogueResponse_ctor_void(Cls* self)
+extern "C" Cls* DialogueResponse_ctor(Cls* self)
 {
-    BSFixedStringCS_ctor_void(self);
+    BSFixedStringCS_ctor(self);
     self->unk08 = 0;
     self->unk10 = 0;
-    BSFixedString_ctor_void(&self->unk18);
+    BSFixedString_ctor(&self->unk18);
     self->unk20 = 0;
     self->unk28 = 0;
     self->unk30 = 0;
     self->unk39 = 0;
     return self;
 }
-}   // namespace ns_DialogueResponse_ctor_void
+}   // namespace ns_DialogueResponse_ctor
 
 // @f4 0x140ca1e80
 namespace ns_DialogueResponse_SaveGame {
@@ -304,7 +304,7 @@ void DialogueResponse::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }   // namespace ns_DialogueResponse_LoadGame
 
 // @f4 0x140ca2190
-namespace ns_lambda_d57affb0_operator_call {
+namespace ns_DialogueResponse_lambda_d57affb0_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -315,16 +315,16 @@ struct Owner6 {
     virtual void Notify() = 0;
 };
 
-// lambda_d57affb0_operator_call: notify the optional object, then report success.
-int lambda_d57affb0_operator_call(void* self, Owner6* obj)
+// DialogueResponse_lambda_d57affb0_operator_call: notify the optional object, then report success.
+int DialogueResponse_lambda_d57affb0_operator_call(void* self, Owner6* obj)
 {
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_lambda_d57affb0_operator_call
+}   // namespace ns_DialogueResponse_lambda_d57affb0_operator_call
 
 // @f4 0x140ca21c0
-namespace ns_lambda_d57affb0_helper_func_cdecl {
+namespace ns_DialogueResponse_lambda_d57affb0_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -337,82 +337,82 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_d57affb0_helper_func_cdecl(Closable221* self)
+int DialogueResponse_lambda_d57affb0_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_d57affb0_helper_func_cdecl
+}   // namespace ns_DialogueResponse_lambda_d57affb0_helper_func_cdecl
 
 // @f4 0x140ca2200
-namespace ns_lambda_d4c65ae5_operator_call {
+namespace ns_DialogueResponse_lambda_d4c65ae5_operator_call {
 struct Manager {
     char pad000[0x200];
     char handles[8];  // 200
 };
-extern Manager* BSTSingletonSDMBase_pinstanceS_2;
+extern Manager* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 // Register (id, object) in the manager's handle table.
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* handles, void* object, uint32_t id);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* handles, void* object, uint32_t id);
 
 // Visitor: register each object under the visitor's id; always continue (returns 0 = keep going).
-struct Visitor140ca2200 {
+struct LocalVisitor {
     uint32_t id;
 
-    bool lambda_d4c65ae5_operator_call(void* const* object);
+    bool DialogueResponse_lambda_d4c65ae5_operator_call(void* const* object);
 };
 
-bool Visitor140ca2200::lambda_d4c65ae5_operator_call(void* const* object)
+bool LocalVisitor::DialogueResponse_lambda_d4c65ae5_operator_call(void* const* object)
 {
     if (*object != NULL)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->handles, *object, id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->handles, *object, id);
     }
     return false;
 }
-}   // namespace ns_lambda_d4c65ae5_operator_call
+}   // namespace ns_DialogueResponse_lambda_d4c65ae5_operator_call
 
 // @f4 0x140ca2280
-namespace ns_lambda_4c85a39d_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_DialogueResponse_lambda_4c85a39d_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_4c85a39d_operator_call(unsigned int* apValue, void** appObject)
+bool DialogueResponse_lambda_4c85a39d_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_4c85a39d_operator_call
+}   // namespace ns_DialogueResponse_lambda_4c85a39d_operator_call
 
 // @f4 0x140ca2310
-namespace ns_lambda_5256f215_operator_call {
+namespace ns_DialogueResponse_lambda_5256f215_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_5256f215_operator_call(void*, void** handle)
+bool DialogueResponse_lambda_5256f215_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_5256f215_operator_call
+}   // namespace ns_DialogueResponse_lambda_5256f215_operator_call
 
 // @f4 0x140ca2330
-namespace ns_lambda_5256f215_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_DialogueResponse_lambda_5256f215_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_5256f215_helper_func_cdecl(void* apArg)
+bool DialogueResponse_lambda_5256f215_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_5256f215_helper_func_cdecl
+}   // namespace ns_DialogueResponse_lambda_5256f215_helper_func_cdecl
 
 // @f4 0x140ca2380
-namespace ns_lambda_0b94f968_operator_call {
+namespace ns_DialogueResponse_lambda_0b94f968_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -424,27 +424,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_0b94f968_operator_call(void* context, Entry** item)
+bool DialogueResponse_lambda_0b94f968_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_0b94f968_operator_call
+}   // namespace ns_DialogueResponse_lambda_0b94f968_operator_call
 
 // @f4 0x140ca23d0
-namespace ns_lambda_0b94f968_helper_func_cdecl {
+namespace ns_DialogueResponse_lambda_0b94f968_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -452,23 +452,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0b94f968_helper_func_cdecl(ManagedObject* const& object)
+bool DialogueResponse_lambda_0b94f968_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_0b94f968_helper_func_cdecl
+}   // namespace ns_DialogueResponse_lambda_0b94f968_helper_func_cdecl
 
 // @f4 0x142a9a890
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueResponse {
@@ -502,40 +502,40 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DialogueResponse
 
 // @f4 0x142a9a8d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueResponse {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueResponse();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueResponse()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueResponse);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueResponse
 
 // @f4 0x142a9a8e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueResponse {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueResponse();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueResponse()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueResponse);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueResponse
 
 // @f4 0x142a9a8f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialogueResponse {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialogueResponse();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialogueResponse()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialogueResponse);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialogueResponse
 
 // @f4 0x142a9a900
 namespace ns_init_DEG_15_DialogueResponse {
@@ -563,11 +563,11 @@ void init_DEG_1_DialogueResponse()
 // @f4 0x142a9a940
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DialogueResponse {
 extern unsigned char EmptyIdentifierSC_DialogueResponse[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_DialogueResponse()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_DialogueResponse, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DialogueResponse, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DialogueResponse
 
@@ -659,12 +659,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -676,28 +676,28 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueResponse
 
 // @f4 0x142bd7270
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueResponse {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueResponse()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueResponse
 
 // @f4 0x142bd7280
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueResponse {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueResponse()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueResponse
 
 // @f4 0x142bd7290
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialogueResponse {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialogueResponse()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialogueResponse

@@ -1,4 +1,8 @@
 // Functions of game/interface/menus/Console in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <memory>
@@ -7,13 +11,14 @@
 #include <string.h>
 #include "NiPoint3.h"
 #include <intrin.h>
-#include "BSSpinLock.h"
+#include "BSScrapArray.h"
+#include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "BSSpinLock.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
-#include "BSFixedString.h"
-#include "BSScrapArray.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14125a720
 #pragma push_macro("SF_INLINE")
@@ -293,7 +298,7 @@ public:
         Scaleform::GFx::Movie::ScaleModeType scaleMode, float backgroundAlpha);
 };
 // The Scaleform manager singleton.  src: PC_PDB_2019 (BSScaleformManager* pinstanceS)
-extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_52;
+extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
 // What a message to a menu asks.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
@@ -309,7 +314,7 @@ public:
     void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
 };
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The alpha of the shaded objects.  src: reasoned
 extern float real_3f800000;
@@ -368,12 +373,12 @@ public:
 };
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 // Sets the thread's memory context for its lifetime.  src: reasoned
 class MemoryContextScope {
 public:
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -405,7 +410,7 @@ Console::Console(const UIMessage&) : pRumbleLock(0), bMinimized(false)
     {
         MemoryContextScope context(66);
         uiMenuFlags |= 0x887;
-        BSTSingletonSDMBase_pinstanceS_52->LoadMovie(*this, pUIMovie, "Console", "root1.AnimHolder_mc.Menu_mc", Scaleform::GFx::Movie::kNoScale, 0.0f);
+        BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, pUIMovie, "Console", "root1.AnimHolder_mc.Menu_mc", Scaleform::GFx::Movie::kNoScale, 0.0f);
         ucDepthPriority = 19;
         eInputContext = 6;
     }
@@ -436,21 +441,21 @@ public:
 };
 
 // The thread's memory context.
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 // Sets the thread's memory context for a scope and restores the old one at the end of it.
 class ScopedMemoryContext
 {
 public:
     ScopedMemoryContext(unsigned int a_context)
-        : m_oldContext(etMemContextS_2)
+        : m_oldContext(etMemContextS)
     {
-        etMemContextS_2 = a_context;
+        etMemContextS = a_context;
     }
 
     ~ScopedMemoryContext()
     {
-        etMemContextS_2 = m_oldContext;
+        etMemContextS = m_oldContext;
     }
 
 private:
@@ -614,8 +619,8 @@ namespace ns_Console_Call {
 class ScopedMemoryContext
 {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPreviousContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPreviousContext; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPreviousContext(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPreviousContext; }
 
     uint32_t uiPreviousContext;
 };
@@ -693,7 +698,7 @@ namespace InterfaceStrings
     const BSFixedString& QConsole();
 }
 
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;   // the UI message queue singleton
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;   // the UI message queue singleton
 
 // src: PC_PDB_2019 (Console: the console menu, its ActionScript callbacks)
 class Console : public Scaleform::GFx::FunctionHandler
@@ -723,13 +728,207 @@ void Console::Call(const Params& params)
     case CALLBACK_HIDE:
     {
         ScopedMemoryContext kContext(0x42);
-        UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_35;
+        UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         pQueue->AddMessage(InterfaceStrings::QConsole(), UI_MESSAGE_HIDE);
         break;
     }
     }
 }
 }   // namespace ns_Console_Call
+
+// @f4 0x14125b4a0
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_Console_ExecuteCommand {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+class DynamicMemoryManagementPol {
+public:
+    ~DynamicMemoryManagementPol() {
+        char* p = this->pData;
+        if (p) {
+            MemoryManager::Instance().Deallocate(p, false);
+            this->pData = 0;
+        }
+    }
+
+    char* pData;
+    uint16_t usSize;
+    uint16_t usMaxSize;
+};
+
+template <class CharT, int N, class Policy>
+class BSStringT : public Policy {
+public:
+    const CharT* Get() const {
+        return this->pData ? this->pData : "";
+    }
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    struct Iterator {
+        T* pCur;
+        Iterator(T* apCur) : pCur(apCur) {}
+        bool operator!=(const Iterator& aOther) const { return pCur != aOther.pCur; }
+        Iterator& operator++() { ++pCur; return *this; }
+        T* operator->() const { return pCur; }
+        T& operator*() const { return *pCur; }
+    };
+
+    ~BSTArray() {
+        Clear();
+    }
+
+    void Clear() {
+        T* pItems = static_cast<T*>(this->QBuffer());
+        if (pItems) {
+            if (this->size) {
+                size_t count = this->size;
+                do {
+                    pItems->~T();
+                    ++pItems;
+                } while (--count);
+            }
+            this->Deallocate();
+            this->size = 0;
+        }
+    }
+
+    uint32_t Add();
+
+    T& operator[](uint32_t index) {
+        return static_cast<T*>(this->QBuffer())[index];
+    }
+
+    Iterator begin() {
+        return Iterator((this->size == 0) ? 0 : static_cast<T*>(this->QBuffer()));
+    }
+
+    Iterator end() {
+        return Iterator((this->size == 0) ? 0 : static_cast<T*>(this->QBuffer()) + this->size);
+    }
+};
+
+namespace BSStringUtilities {
+    template <class StringT, class Allocator>
+    void SplitString(const char* apInput, const char* apDelimiter, BSTArray<StringT, Allocator>& aOut, bool abKeepEmpty);
+}
+
+class Script {
+public:
+    uint8_t data[0x80];
+    void SetText(const char* apText);
+};
+
+struct ConsoleCommand {
+    Script kCommandScript;
+    Script kConditionScript;
+};
+
+class ConsoleLog {
+public:
+    uint8_t pad00[0x18];
+    bool bField18;
+    void PrintLine(const char* apFormat, ...);
+};
+
+class UI {
+public:
+    bool GetMenuOpen(const BSFixedString& aMenuName);
+};
+
+namespace InterfaceStrings {
+    const BSFixedString& QConsole();
+}
+
+class Main {
+public:
+    static void DoBeforeNewOrLoad();
+};
+
+namespace {
+    bool ProcessCommand(const char* apCommand, char* apBuffer, uint32_t aBufferSize);
+}
+
+class Console {
+public:
+    static void ExecuteCommand(const char* apCommand);
+};
+
+extern __declspec(thread) uint32_t etMemContextS;
+extern bool Main_bGameDataLoaded;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
+extern BSTArray<ConsoleCommand, BSTArrayHeapAllocator> Console_QueuedCommandArray;
+
+struct AutoThreadState {
+    uint32_t uiSavedState;
+    AutoThreadState(uint32_t aNewState) : uiSavedState(etMemContextS) {
+        etMemContextS = aNewState;
+    }
+    ~AutoThreadState() {
+        etMemContextS = uiSavedState;
+    }
+};
+
+// src: PC_PDB_2019 0x14125b4a0
+void Console::ExecuteCommand(const char* apCommand) {
+    AutoThreadState kThreadState(0x42);
+
+    if (!Main_bGameDataLoaded) {
+        Main::DoBeforeNewOrLoad();
+    }
+
+    UI* pUI = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+    ConsoleLog* pLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
+    pLog->bField18 = !pUI->GetMenuOpen(InterfaceStrings::QConsole());
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(apCommand);
+
+    char processedCommand[1024];
+    if (ProcessCommand(apCommand, processedCommand, sizeof(processedCommand))) {
+        BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSScrapArrayAllocator> commandArray;
+        BSStringUtilities::SplitString(processedCommand, "ForEachRef[", commandArray, false);
+
+        BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSScrapArrayAllocator>::Iterator pforEachCommand = commandArray.begin();
+        BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSScrapArrayAllocator>::Iterator pEnd = commandArray.end();
+        while (pforEachCommand != pEnd) {
+            uint32_t uiCmdIndex = Console_QueuedCommandArray.Add();
+            const char* pCommandText = pforEachCommand->Get();
+
+            if (pCommandText != commandArray[0].Get() || _strnicmp(processedCommand, "ForEachRef[", 11) == 0) {
+                const char* pEndBracket = strchr(pCommandText, ']');
+                if (pEndBracket) {
+                    char conditionText[1024];
+                    memset(conditionText, 0, sizeof(conditionText));
+                    strcpy_s(conditionText, sizeof(conditionText),
+                             (pCommandText != pEndBracket)
+                                 ? "float fresult\nref refr\nset refr to GetSelectedRef\nset fresult to "
+                                 : "");
+                    strncat_s(conditionText, sizeof(conditionText), pCommandText,
+                              static_cast<uint32_t>(pEndBracket - pCommandText));
+                    ConsoleCommand* pconsoleCommand = &Console_QueuedCommandArray[uiCmdIndex];
+                    pconsoleCommand->kConditionScript.SetText(conditionText);
+                    pCommandText = pEndBracket + 1;
+                }
+            }
+
+            ConsoleCommand* pconsoleCommand = &Console_QueuedCommandArray[uiCmdIndex];
+            pconsoleCommand->kCommandScript.SetText(pCommandText);
+            ++pforEachCommand;
+        }
+    }
+
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->bField18 = false;
+}
+}   // namespace ns_Console_ExecuteCommand
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x14125bd40
 namespace ns_Console_ToggleOpenConsole {
@@ -755,14 +954,14 @@ const BSFixedString& QConsole();
 }
 
 // The UI and UIMessageQueue singleton instances.
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // Sets the thread's memory context for the lifetime of the scope.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -776,339 +975,13 @@ public:
 // src: PC_PDB_2019 0x14125bd40
 void Console::ToggleOpenConsole() {
     ScopedMemoryContext context(0x42);
-    UI* pUI = BSTSingletonSDMBase_pinstanceS_26;
+    UI* pUI = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     bool bOpen = pUI->GetMenuOpen(InterfaceStrings::QConsole());
     UI_MESSAGE_TYPE eType = bOpen ? UI_MESSAGE_HIDE : UI_MESSAGE_SHOW;
-    UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_35;
+    UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     pQueue->AddMessage(InterfaceStrings::QConsole(), eType);
 }
 }   // namespace ns_Console_ToggleOpenConsole
-
-// @f4 0x14125bfc0
-namespace ns_Console_CalculateConsolePickRefs {
-class BSFixedString;
-
-extern const char *BSFixedString_QString(const BSFixedString *);
-class BSFixedString {
-public:
-  BSFixedString(const char *);
-  ~BSFixedString();
-  const char *data;
-  const char *DisplayName() const {
-    const char *p = BSFixedString_QString(this);
-    return p && *p ? BSFixedString_QString(this) : "UNNAMED";
-  }
-};
-class NiAVObject {
-public:
-  virtual ~NiAVObject();
-  virtual void DeleteThis();
-  long refCount;
-  BSFixedString name;
-  void DecRefCount() {
-    unsigned newRefCount = _InterlockedDecrement(&refCount);
-    if (newRefCount == 0)
-      DeleteThis();
-  }
-};
-struct ScenePointer {
-  NiAVObject *ptr;
-  void operator=(NiAVObject *p) {
-    NiAVObject *old = ptr;
-    if (old != p) {
-      if (p)
-        _InterlockedIncrement(&p->refCount);
-      ptr = p;
-      if (old)
-        old->DecRefCount();
-    }
-  }
-};
-class NiPick {
-public:
-  NiPick(unsigned, unsigned);
-  ~NiPick();
-  int m_ePickType, m_eSortType, m_eIntersectType, m_eCoordinateType;
-  bool m_bFrontOnly;
-  bool m_bObserveAppCullFlag;
-  ScenePointer m_spRoot;
-  struct Record {
-    NiAVObject *object;
-  };
-  struct Results {
-    void *allocator;
-    Record **data;
-    unsigned storageState[2];
-    unsigned m_uiValidResults;
-  } m_pickResults;
-  Record *m_pLastAddedRecord;
-  bool m_bReturnTexture, m_bReturnNormal, m_bReturnSmoothNormal, m_bReturnColor;
-};
-class NiCamera;
-class BSSceneGraph {
-public:
-  char state[0x140];
-  NiCamera *camera;
-};
-class SceneRoot {
-public:
-  char state[0x20];
-  NiAVObject *root;
-};
-class UI;
-class ConsoleLog;
-class BSPortalGraph;
-class TESObjectREFR;
-template <unsigned I, unsigned A> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
-template <class T, class H> class BSPointerHandle : public H {
-public:
-  BSPointerHandle() : H() {}
-  BSPointerHandle(const BSPointerHandle &rhs) { value = rhs.value; }
-  operator unsigned() const { return value; }
-};
-typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
-class TESForm {
-public:
-  virtual ~TESForm();
-  char form[0x18];
-};
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long refCount;
-  void Release() {
-    if (!(_InterlockedDecrement(&refCount) & 0x3ff))
-      DeleteThis();
-  }
-};
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-  RefHandle GetHandle();
-};
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer(T *p) : ptr(p) {
-    if (ptr)
-      _InterlockedIncrement(&ptr->refCount);
-  }
-  ~NiPointer() {
-    if (ptr)
-      ptr->Release();
-  }
-  T *operator->() const { return ptr; }
-  operator T *() const { return ptr; }
-};
-struct Cursor {
-  char state[0x24];
-  long x, y;
-};
-struct CameraSettings {
-  char viewState[0x168];
-  float fov;
-};
-struct World {
-  char worldState[0x128];
-  NiAVObject **children;
-  unsigned short capacity, limit;
-  char graphState[0x238 - 0x134];
-  BSPortalGraph *graph;
-};
-extern World *BSShaderManager_St;
-extern Cursor *BSTSingletonSDMBase_pinstanceS_254;
-extern UI *BSTSingletonSDMBase_pinstanceS_26;
-extern SceneRoot *tes_2;
-extern CameraSettings *BSTSingletonSDMBase_pinstanceS_6;
-extern BSSceneGraph *Main_spWorldRoot;
-extern unsigned BSGraphics_gState_uiBackBufferWidth, BSGraphics_gState_uiBackBufferHeight, Console_iCurrentPickIndex;
-extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_54;
-extern ScenePointer Console_spNonRefPick3D;
-extern const BSFixedString &InterfaceStrings_QConsole();
-extern bool UI_GetMenuOpen_BSFixedString(UI *, const BSFixedString &);
-extern void BSShaderUtil_SetCameraFOV_BSSceneGraph_float_bool_NiCamera_bool(BSSceneGraph *, float, bool, NiCamera *, bool);
-extern bool NiCamera_WindowPointToRay(const NiCamera *, long, long, NiPoint3 &, NiPoint3 &,
-                          float, float);
-extern bool NiPick_PickObjects(NiPick *, const NiPoint3 &, const NiPoint3 &, bool);
-extern unsigned BSPortalGraph_GetAlwaysRenderArrayCount(const BSPortalGraph *);
-extern NiAVObject *BSPortalGraph_GetAlwaysRenderAt(const BSPortalGraph *, unsigned);
-extern TESObjectREFR *TESObjectREFR_FindReferenceFor3D(NiAVObject *);
-extern NiAVObject *BSFadeNode_FindParentFadeNode(NiAVObject *);
-
-extern void ConsoleLog_PrintLine(ConsoleLog *, const char *, ...);
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *);
-extern void BSTArrayBase_ctor(BSTArrayBase *);
-extern void BSTArrayBase_dtor(BSTArrayBase *);
-extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator *);
-extern bool BSTArrayBase_InsertUninitialized(BSTArrayBase *, void *, void *, unsigned, unsigned,
-                          unsigned);
-extern const void *BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[], *BSTArrayBase_IAllocatorFunctor_vftable[];
-struct HandleAllocatorFunctor {
-  const void **vtable;
-  BSTArrayHeapAllocator *allocator;
-  HandleAllocatorFunctor(BSTArrayHeapAllocator *p)
-      : vtable(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable), allocator(p) {}
-  ~HandleAllocatorFunctor() throw() { vtable = BSTArrayBase_IAllocatorFunctor_vftable; }
-};
-
-class HandleArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-  HandleArray() {
-    BSTArrayHeapAllocator_ctor(this);
-    BSTArrayBase_ctor(this);
-  }
-  ~HandleArray() {
-    Clear();
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-  }
-  void Clear() {
-    if (data) {
-      Deallocate();
-      size = 0;
-    }
-  }
-  void Append(const RefHandle &handle) {
-    unsigned index;
-    {
-      HandleAllocatorFunctor f(this);
-      index = AddUninitialized(reinterpret_cast<IAllocatorFunctor &>(f),
-                               capacity, sizeof(handle));
-    }
-    if (index != -1)
-      new (static_cast<RefHandle *>(data) + index) RefHandle(handle);
-  }
-  bool Find(const RefHandle &key, int &index) const {
-    index = -1;
-    bool found = false;
-    if (!size)
-      index = 0;
-    else {
-      int lo = 0, hi = size - 1;
-      while (lo <= hi && index == -1) {
-        unsigned middle = lo + ((hi - lo) >> 1);
-        const RefHandle &value = static_cast<RefHandle *>(data)[middle];
-        if (key <= value) {
-          if (value > key)
-            hi = middle - 1;
-          else {
-            index = middle;
-            found = true;
-          }
-        } else
-          lo = middle + 1;
-      }
-      if (index == -1)
-        index = lo;
-    }
-    return found;
-  }
-  int FindIndex(const RefHandle &key) const {
-    int index;
-    return Find(key, index) ? index : -1;
-  }
-  void InsertSorted(const RefHandle &key) {
-    int index;
-    Find(key, index);
-    if (index != -1) {
-      bool ok;
-      {
-        HandleAllocatorFunctor f(this);
-        ok = BSTArrayBase_InsertUninitialized(this, &f, data, capacity, index, 4);
-      }
-      if (ok)
-        new (static_cast<RefHandle *>(data) + (unsigned)index) RefHandle(key);
-    }
-  }
-};
-extern HandleArray Console_ConsolePickRefs;
-class Console {
-public:
-  static void CalculateConsolePickRefs();
-};
-// src: PC_PDB_2019 0x14125bfc0
-void Console::CalculateConsolePickRefs() {
-
-  if (!tes_2)
-    return;
-  NiPick activatePick(0, 8);
-  activatePick.m_bObserveAppCullFlag = true;
-  activatePick.m_spRoot = tes_2->root;
-  activatePick.m_eSortType = 0;
-  UI *ui = BSTSingletonSDMBase_pinstanceS_26;
-  bool open = UI_GetMenuOpen_BSFixedString(ui, InterfaceStrings_QConsole());
-  BSShaderUtil_SetCameraFOV_BSSceneGraph_float_bool_NiCamera_bool(Main_spWorldRoot, BSTSingletonSDMBase_pinstanceS_6->fov, false, 0, false);
-  unsigned height = BSGraphics_gState_uiBackBufferHeight, width = BSGraphics_gState_uiBackBufferWidth;
-  NiPoint3 origin, dir;
-  long x, y;
-  if (open) {
-    x = BSTSingletonSDMBase_pinstanceS_254->x;
-    y = BSTSingletonSDMBase_pinstanceS_254->y;
-  } else {
-    x = width / 2;
-    y = height / 2;
-  }
-  NiCamera_WindowPointToRay(Main_spWorldRoot->camera, x, y, origin, dir, (float)width,
-                (float)height);
-  Console_ConsolePickRefs.Clear();
-  Console_iCurrentPickIndex = 0;
-  Console_spNonRefPick3D = 0;
-  HandleArray addedPicks;
-  NiPick_PickObjects(&activatePick, origin, dir, false);
-  if (BSShaderManager_St->graph) {
-    NiAVObject *old = activatePick.m_spRoot.ptr;
-    unsigned count = BSPortalGraph_GetAlwaysRenderArrayCount(BSShaderManager_St->graph);
-    World *world = BSShaderManager_St;
-    for (unsigned i = 0; i < count; ++i) {
-      activatePick.m_spRoot = BSPortalGraph_GetAlwaysRenderAt(world->graph, i);
-      NiPick_PickObjects(&activatePick, origin, dir, true);
-    }
-    for (unsigned i = 0; i < world->limit; ++i) {
-      NiAVObject *object = world->children[i];
-      if (object &&
-          (object->name.data == BSFixedString("MultiBoundNode Node").data ||
-           object->name.data == BSFixedString("Portal-shared Node").data)) {
-        activatePick.m_spRoot = object;
-        NiPick_PickObjects(&activatePick, origin, dir, true);
-      }
-    }
-    activatePick.m_spRoot = old;
-  }
-  if (activatePick.m_pickResults.m_uiValidResults) {
-    for (unsigned i = 0; i < activatePick.m_pickResults.m_uiValidResults; ++i) {
-      NiAVObject *object = activatePick.m_pickResults.data[i]->object;
-      if (!object)
-        continue;
-      if (TESObjectREFR *found = TESObjectREFR_FindReferenceFor3D(object)) {
-        NiPointer<TESObjectREFR> ref(found);
-
-        RefHandle hrefr = ref->GetHandle();
-        if (hrefr && addedPicks.FindIndex(hrefr) == -1) {
-          Console_ConsolePickRefs.Append(hrefr);
-          addedPicks.InsertSorted(hrefr);
-        }
-
-      } else if (!i) {
-        NiAVObject *fade = BSFadeNode_FindParentFadeNode(object);
-        if (fade) {
-          ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_54,
-                        "Picked Non Ref AV Object: '%s' under fade node '%s'",
-                        object->name.DisplayName(), fade->name.DisplayName());
-        } else {
-          const char *name = BSFixedString_QString(&object->name);
-          ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_54, "Picked Non Ref AV Object: '%s'",
-                        name && *name ? "UNNAMED"
-                                      : BSFixedString_QString(&object->name));
-        }
-        Console_spNonRefPick3D = fade ? fade : object;
-      }
-    }
-  }
-}
-}   // namespace ns_Console_CalculateConsolePickRefs
 
 // @f4 0x14125c670
 namespace ns_Console_DisplayRef {
@@ -1121,27 +994,27 @@ struct DoorTeleportData;
 struct REFR_LOCK;
 struct BSExtraData;
 
-extern const char string_54[];
-extern const char string_436[];
-extern const char string_1005[];
-extern const char string_1006[];
-extern const char string_1007[];
-extern const char string_1008[];
-extern const char string_1009[];
-extern const char string_1010[];
-extern const char string_1011[];
-extern const char string_1012[];
-extern const char string_1013[];
-extern const char string_1014[];
-extern const char string_1015[];
-extern const char string_1016[];
-extern const char string_1017[];
-extern const char string_1018[];
-extern const char string_1019[];
-extern const char string_1020[];
-extern const char string_1021[];
-extern const char string_1022[];
-extern const char string_1023[];
+extern const char str_NONE[];
+extern const char str_Locked[];
+extern const char str_current_Furniture_s_08x[];
+extern const char str_Owner_name_s_08x[];
+extern const char str_Player_is_friend_of_owner_faction_s_08x[];
+extern const char str_Count_d[];
+extern const char str_Time_Left_0_2f[];
+extern const char str_Furniture_UNKNOWN_UNKNOWN_index_u[];
+extern const char str_Furniture_s_08x_index_u[];
+extern const char str_Orentation_d_deg[];
+extern const char str_Unlocked[];
+extern const char str_Lock_s_s[];
+extern const char str_Key_s[];
+extern const char str_Persistent[];
+extern const char str_Teleport_Cell_s_Door_s[];
+extern const char str_Action_Flags[];
+extern const char str_USE_DEFAULT[];
+extern const char str_ACTIVATE[];
+extern const char str_OPEN[];
+extern const char str_OPEN_BY_DEFAULT[];
+extern const char str_Promoted_By[];
 extern const float RAD_TO_DEG_Console;
 extern SettingT<INISettingCollection> iDebugTextTopBottomOffset;
 extern BSSpinLock ExtraPromotedRef_Lock;
@@ -1387,7 +1260,7 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
                 ResolvedReference furniture(AIProcess_GetCurrentFurniture(actor->pCurrentProcess, &handle), occupiedReference);
                 if (furniture.object) {
                     const unsigned int formID = furniture.object->iFormID;
-                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, string_1005, furniture.object->GetFormEditorID(), formID);
+                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, str_current_Furniture_s_08x, furniture.object->GetFormEditorID(), formID);
                 }
                 DebugText::Instance(true)->Print(text.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
@@ -1396,7 +1269,7 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
             if (TESObjectREFR_GetOwner(aspREFR.m_pObject)) {
                 TESForm* owner = TESObjectREFR_GetOwner(aspREFR.m_pObject);
                 const unsigned int formID = owner->iFormID;
-                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, string_1006, owner->GetFormEditorID(), formID);
+                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, str_Owner_name_s_08x, owner->GetFormEditorID(), formID);
                 DebugText::Instance(true)->Print(text.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
                 if (owner->cFormType == FactionForm) {
@@ -1404,7 +1277,7 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
                     const int value = TESObjectREFR_GetValue(aspREFR.m_pObject);
                     if (PlayerCharacter_IsFriendAnOwner(player, owner, value)) {
                         const unsigned int factionID = owner->iFormID;
-                        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, string_1007, owner->GetFormEditorID(), factionID);
+                        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, str_Player_is_friend_of_owner_faction_s_08x, owner->GetFormEditorID(), factionID);
                         DebugText::Instance(true)->Print(text.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                         y += lineHeight;
                     }
@@ -1412,7 +1285,7 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
             }
 
             if (aspREFR.m_pObject->GetExtraList()->GetCount() != 1) {
-                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, string_1008, aspREFR.m_pObject->GetExtraList()->GetCount());
+                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, str_Count_d, aspREFR.m_pObject->GetExtraList()->GetCount());
                 DebugText::Instance(true)->Print(text.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
             }
@@ -1424,7 +1297,7 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
                 timer = static_cast<const ExtraTimeLeft*>(BaseExtraList_GetExtraData(&extras->ExtraData, TimeLeft));
             }
             if (timer) {
-                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, string_1009, timer->fTime);
+                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, str_Time_Left_0_2f, timer->fTime);
                 DebugText::Instance(true)->Print(text.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
             }
@@ -1433,14 +1306,14 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
             if (Actor::FromReference(aspREFR.m_pObject) && seated->movementState.GetSitSleepState()) {
                 RefHandle current;
                 if (AIProcess_GetCurrentFurniture(seated->pCurrentProcess, &current)->value == 0) {
-                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, string_1010, AIProcess_GetFurnitureIndex(seated->pCurrentProcess));
+                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, str_Furniture_UNKNOWN_UNKNOWN_index_u, AIProcess_GetFurnitureIndex(seated->pCurrentProcess));
                 } else {
                     RefHandle handle;
                     ResolvedReference furniture(AIProcess_GetCurrentFurniture(seated->pCurrentProcess, &handle), seatedReference);
                     if (furniture.object) {
                         const unsigned int formID = furniture.object->iFormID;
                         const unsigned int index = AIProcess_GetFurnitureIndex(seated->pCurrentProcess);
-                        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, string_1011, furniture.object->GetFormEditorID(), formID, index);
+                        BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, str_Furniture_s_08x_index_u, furniture.object->GetFormEditorID(), formID, index);
                         DebugText::Instance(true)->Print(text.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                         y += lineHeight;
                     }
@@ -1448,7 +1321,7 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
             }
 
             if (TESObjectREFR_IsFurniture(aspREFR.m_pObject)) {
-                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, string_1012, static_cast<int>(RAD_TO_DEG_Console * aspREFR.m_pObject->angles.z));
+                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, str_Orentation_d_deg, static_cast<int>(RAD_TO_DEG_Console * aspREFR.m_pObject->angles.z));
                 DebugText::Instance(true)->Print(text.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
             }
@@ -1457,12 +1330,12 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
                 REFR_LOCK* lock = TESObjectREFR_GetLock(aspREFR.m_pObject);
                 const bool locked = (lock->cFlags & 1) != 0;
                 const Setting& level = *pLockLevelNames[REFR_LOCK_GetLockLevel(lock, aspREFR.m_pObject)];
-                const char* status = locked ? string_436 : string_1013;
-                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, string_1014, level.uValue.str, status);
+                const char* status = locked ? str_Locked : str_Unlocked;
+                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, str_Lock_s_s, level.uValue.str, status);
                 DebugText::Instance(true)->Print(text.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
                 if (lock->pKey) {
-                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, string_1015, lock->pKey->name.GetFullName());
+                    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, str_Key_s, lock->pKey->name.GetFullName());
                     DebugText::Instance(true)->Print(text.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                     y += lineHeight;
                 }
@@ -1478,10 +1351,10 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
                 if (cell && cell->GetFullName())
                     cellName = cell->GetFullName();
                 else if (door.object && ExtraDataList_GetPersistentCell(door.object->spExtraList.get()))
-                    cellName = string_1016;
+                    cellName = str_Persistent;
                 if (door.object && TESObjectREFR_GetBaseFullName(door.object))
                     doorName = TESObjectREFR_GetBaseFullName(door.object);
-                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, string_1017, cellName, doorName);
+                BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, str_Teleport_Cell_s_Door_s, cellName, doorName);
                 DebugText::Instance(true)->Print(text.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
             }
@@ -1489,22 +1362,22 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
             const int action = TESObjectREFR_GetActionFlag(aspREFR.m_pObject);
             if (action) {
                 char message[256];
-                strcpy_s(message, sizeof(message), string_1018);
+                strcpy_s(message, sizeof(message), str_Action_Flags);
                 if (action & UseDefault)
-                    strcat_s(message, sizeof(message), string_1019);
+                    strcat_s(message, sizeof(message), str_USE_DEFAULT);
                 if (action & Activate)
-                    strcat_s(message, sizeof(message), string_1020);
+                    strcat_s(message, sizeof(message), str_ACTIVATE);
                 if (action & Open)
-                    strcat_s(message, sizeof(message), string_1021);
+                    strcat_s(message, sizeof(message), str_OPEN);
                 if (action & OpenByDefault)
-                    strcat_s(message, sizeof(message), string_1022);
+                    strcat_s(message, sizeof(message), str_OPEN_BY_DEFAULT);
                 BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, message);
                 DebugText::Instance(true)->Print(text.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
             }
 
             if (TESObjectREFR_GetRefPersists(aspREFR.m_pObject) && !TESObjectREFR_GetPermanentlyPersistent(aspREFR.m_pObject)) {
-                BSStringT_char_1_DynamicMemoryManagementPol_Set(&text, string_1023, 0);
+                BSStringT_char_1_DynamicMemoryManagementPol_Set(&text, str_Promoted_By, 0);
                 ExtraPromotedRef* promoted = static_cast<ExtraPromotedRef*>(TESObjectREFR_GetExtraData(aspREFR.m_pObject, PromotedRef));
                 if (promoted && promoted->owners.size > 0) {
                     bool first = true;
@@ -1513,7 +1386,7 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
                     BSTArray_TESForm_BSTArrayHeapAllocator_ForEach_lambda_02321fea(&promoted->owners, display);
                     ExtraPromotedRef_Lock.Unlock();
                 } else {
-                    BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(&text, string_54);
+                    BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(&text, str_NONE);
                 }
                 DebugText::Instance(true)->Print(text.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
@@ -1810,9 +1683,9 @@ extern unsigned char iConsoleSelectedRefColor_at_9;
 extern unsigned short iConsoleSelectedRefColor_at_a;
 extern unsigned char iConsoleSelectedRefColor_at_b;                     // the pick tint color, 0xAABBGGRR
 extern float real_3b808081;                            // 1/255
-extern const char string_2[];                     // ""
-extern const char string_1024[];
-extern const char string_1025[];
+extern const char str_empty[];                     // ""
+extern const char str_T_2[];
+extern const char str_D[];
 
 void ConsolePrint(const char* apFormat, ...);
 
@@ -1867,9 +1740,9 @@ void Console::SetCurrentPickREFR(BSPointerHandle<TESObjectREFR, BSUntypedPointer
         char pepic[8];
         memset(pepic, 0, sizeof(pepic));
         FormatTextBuffer(crefName, sizeof(crefName), "'%s' (%08x)%s%s%s%s", pSelected->GetFormEditorID(), pSelected->GetFormID(),
-            pepic, pSelected->IsDeleted() ? string_1025 : string_2,
-            TESObjectREFR_GetRefPersists(pSelected) ? (pSelected->GetPermanentlyPersistent() ? "[EP]" : "[PP]") : string_2,
-            pSelected->HasGameFlag() ? string_1024 : string_2);
+            pepic, pSelected->IsDeleted() ? str_D : str_empty,
+            TESObjectREFR_GetRefPersists(pSelected) ? (pSelected->GetPermanentlyPersistent() ? "[EP]" : "[PP]") : str_empty,
+            pSelected->HasGameFlag() ? str_T_2 : str_empty);
     }
     else
     {
@@ -1881,6 +1754,232 @@ void Console::SetCurrentPickREFR(BSPointerHandle<TESObjectREFR, BSUntypedPointer
 }
 
 }   // namespace ns_Console_SetCurrentPickREFR
+
+// @f4 0x14125dba0
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_ReadConsoleFile {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+class NiBinaryStream
+{
+public:
+    virtual ~NiBinaryStream();
+    virtual operator bool() const;
+
+    uint64_t uiUnknown08;   // meaning unknown
+};
+
+class NiFile : public NiBinaryStream
+{
+public:
+    enum OpenMode
+    {
+        READ_ONLY = 0
+    };
+
+    uint8_t pUnknown10[0x40];   // meaning unknown
+};
+
+class BSFile : public NiFile
+{
+public:
+    BSFile(const char* apName, NiFile::OpenMode aeMode, uint64_t auiBufferSize, bool abArg);
+    virtual ~BSFile();
+    virtual bool Open(bool abArg1, bool abArg2);   // parameter meaning unknown
+    virtual uint64_t GetLine(char* apBuffer, uint64_t auiMaxBytes, wchar_t acMark);
+
+    uint8_t pUnknown50[0x160];   // meaning unknown
+};
+
+class DynamicMemoryManagementPol
+{
+};
+
+template <class T, int N, class Policy>
+class BSStringT : public Policy
+{
+public:
+    BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
+
+    T* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
+};
+
+namespace ConsoleFile
+{
+    template <class T, class Allocator>
+    class BSTArray : public Allocator, public BSTArrayBase
+    {
+    public:
+        uint32_t Add()
+        {
+            uint32_t uiIndex = Grow();
+            if (uiIndex != 0xFFFFFFFF)
+                new (static_cast<T*>(this->Allocator::data) + uiIndex) T;
+            return uiIndex;
+        }
+
+        T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
+
+    private:
+        uint32_t Grow()
+        {
+            BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
+            return BSTArrayBase::AddUninitialized(kFunctor, this->capacity, sizeof(T));
+        }
+    };
+
+}
+
+using namespace ConsoleFile;
+
+namespace
+{
+    // src: PDB 1.10.155
+    class ConsoleMacro
+    {
+    public:
+        ConsoleMacro() : iArgumentCount(0), iLineCount(0) {}
+        ConsoleMacro(const char* apName, const char* apCommand, bool abDefault);
+        ~ConsoleMacro();
+        ConsoleMacro& operator=(const ConsoleMacro& arRHS);
+
+        BSStringT<char, -1, DynamicMemoryManagementPol> Macro;
+        BSStringT<char, -1, DynamicMemoryManagementPol> Text;
+        int iArgumentCount;
+        int iLineCount;
+        bool bCommand;
+        bool bDefault;
+    };
+
+    // src: PDB 1.10.155
+    class ConsoleHotkey
+    {
+    public:
+        ConsoleHotkey(const char* apKey, const char* apCommand, bool abDefault);
+        ~ConsoleHotkey();
+        ConsoleHotkey& operator=(const ConsoleHotkey& arRHS);
+
+        BSStringT<char, -1, DynamicMemoryManagementPol> Hotkey;
+        BSStringT<char, -1, DynamicMemoryManagementPol> Command;
+        int eDevice;
+        unsigned int uiKey;
+        unsigned int uiFlags;
+        bool bDefault;
+    };
+
+    struct lambda_d8c8190514f3781772220c634c45fc2f
+    {
+    };
+
+    struct lambda_18d7ce68704a0c0c67912ab68e3b5c97
+    {
+    };
+
+    uint32_t FindMacro(const char* apName);
+    uint32_t FindHotkey(const char* apKey);
+}
+
+
+extern bool bUseConsoleHotkeys_uValue_str;
+extern BSTArray<ConsoleMacro, BSTArrayHeapAllocator> ConsoleMacroArray;    // ConsoleMacroArray
+extern BSTArray<ConsoleHotkey, BSTArrayHeapAllocator> ConsoleHotkeyArray_2;   // ConsoleHotkeyArray
+
+namespace BSStringUtilities
+{
+    char* Rstrip(char* apString);
+}
+
+uint32_t BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Add(BSTArray<ConsoleHotkey, BSTArrayHeapAllocator>* apArray);   // BSTArray<ConsoleHotkey>::Add
+uint32_t ArrayPartitionRecursive_lambda_6eb8d344(BSTArray<ConsoleMacro, BSTArrayHeapAllocator>& arArray, const lambda_d8c8190514f3781772220c634c45fc2f& arFunctor, uint32_t auiLow, uint32_t auiHigh);
+void ArrayQuickSortRecursive_lambda_6eb8d344(BSTArray<ConsoleMacro, BSTArrayHeapAllocator>& arArray, const lambda_d8c8190514f3781772220c634c45fc2f& arFunctor, uint32_t auiLow, uint32_t auiHigh);
+uint32_t ArrayPartitionRecursive_lambda_18d7ce68(BSTArray<ConsoleHotkey, BSTArrayHeapAllocator>& arArray, const lambda_18d7ce68704a0c0c67912ab68e3b5c97& arFunctor, uint32_t auiLow, uint32_t auiHigh);
+void ArrayQuickSortRecursive_lambda_18d7ce68(BSTArray<ConsoleHotkey, BSTArrayHeapAllocator>& arArray, const lambda_18d7ce68704a0c0c67912ab68e3b5c97& arFunctor, uint32_t auiLow, uint32_t auiHigh);
+
+namespace
+{
+// src: PC_PDB_2019 0x14125dba0
+uint32_t ReadConsoleFile(const char* apFileName, bool abDefault)
+{
+    uint32_t uiCount = 0;
+    BSFile consoleFile(apFileName, NiFile::READ_ONLY, 0x2800, false);
+    if (bUseConsoleHotkeys_uValue_str && consoleFile && consoleFile.Open(false, false))
+    {
+        bool bMacros = true;
+        char pline[0x400];
+        while (consoleFile.GetLine(pline, 0x400, '\n'))
+        {
+            char* pEquals = strchr(pline, '=');
+            if (pEquals)
+            {
+                char* pName = BSStringUtilities::Rstrip(pline);
+                char* pCommand = BSStringUtilities::Rstrip(pEquals + 1);
+                *pEquals = '\0';
+                if (bMacros)
+                {
+                    uint32_t uiIndex = FindMacro(pName);
+                    if (uiIndex == 0xFFFFFFFF)
+                        uiIndex = ConsoleMacroArray.Add();
+                    ConsoleMacroArray[uiIndex] = ConsoleMacro(pName, pCommand, abDefault);
+                }
+                else
+                {
+                    uint32_t uiIndex = FindHotkey(pName);
+                    if (uiIndex == 0xFFFFFFFF)
+                        uiIndex = BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Add(&ConsoleHotkeyArray_2);
+                    ConsoleHotkeyArray_2[uiIndex] = ConsoleHotkey(pName, pCommand, abDefault);
+                }
+                ++uiCount;
+            }
+            else if (!_strnicmp(pline, "[Hotkeys]", 9))
+            {
+                bMacros = false;
+            }
+        }
+
+        // ConsoleMacroArray.Sort: the partition and the first recursion level are inlined
+        {
+            lambda_d8c8190514f3781772220c634c45fc2f macroSort = {};
+            if (ConsoleMacroArray.size > 1)
+            {
+                uint32_t uiHigh = ConsoleMacroArray.size - 1;
+                if (0 < uiHigh)
+                {
+                    uint32_t uiPivot = ArrayPartitionRecursive_lambda_6eb8d344(ConsoleMacroArray, macroSort, 0, uiHigh);
+                    if (uiPivot > 0)
+                        ArrayQuickSortRecursive_lambda_6eb8d344(ConsoleMacroArray, macroSort, 0, uiPivot - 1);
+                    if (uiPivot < ConsoleMacroArray.size - 1)
+                        ArrayQuickSortRecursive_lambda_6eb8d344(ConsoleMacroArray, macroSort, uiPivot + 1, uiHigh);
+                }
+            }
+        }
+
+        // ConsoleHotkeyArray.Sort: the partition and the first recursion level are inlined
+        {
+            lambda_18d7ce68704a0c0c67912ab68e3b5c97 hotkeySort = {};
+            if (ConsoleHotkeyArray_2.size > 1)
+            {
+                uint32_t uiHigh = ConsoleHotkeyArray_2.size - 1;
+                if (0 < uiHigh)
+                {
+                    uint32_t uiPivot = ArrayPartitionRecursive_lambda_18d7ce68(ConsoleHotkeyArray_2, hotkeySort, 0, uiHigh);
+                    if (uiPivot > 0)
+                        ArrayQuickSortRecursive_lambda_18d7ce68(ConsoleHotkeyArray_2, hotkeySort, 0, uiPivot - 1);
+                    if (uiPivot < ConsoleHotkeyArray_2.size - 1)
+                        ArrayQuickSortRecursive_lambda_18d7ce68(ConsoleHotkeyArray_2, hotkeySort, uiPivot + 1, uiHigh);
+                }
+            }
+        }
+    }
+    return uiCount;
+}
+}
+}   // namespace ns_ReadConsoleFile
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x14125eb80
 namespace ns_ProcessCommand {
@@ -2003,40 +2102,40 @@ public:
     int operator()(const ConsoleHotkey& arLeft, const ConsoleHotkey& arRight) const;
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 // Q14: inline singleton accessor matching BSTSingletonSDM<UI>
-inline UI* UI::GetSingleton() { return BSTSingletonSDMBase_pinstanceS_26; }
+inline UI* UI::GetSingleton() { return BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer; }
 extern CommandExecutor* Console_pVMBridge;
 extern const char* sConsoleINIFile_uValue_str;
 extern const char* pIgnoreCommandArray[3];
-extern BSTArray<ConsoleMacro, BSTArrayHeapAllocator> ConsoleMacroArray_2;
+extern BSTArray<ConsoleMacro, BSTArrayHeapAllocator> ConsoleMacroArray;
 extern BSTArray<ConsoleHotkey, BSTArrayHeapAllocator> ConsoleHotkeyArray_2;
 
-extern unsigned int ArrayPartitionRecursive_Console_3(BSTArray<ConsoleMacro, BSTArrayHeapAllocator>&, const void*, unsigned int, unsigned int);
-extern void ArrayQuickSortRecursive_Console_3(BSTArray<ConsoleMacro, BSTArrayHeapAllocator>&, const void*, unsigned int, unsigned int);
-extern unsigned int ArrayPartitionRecursive_Console_2(BSTArray<ConsoleHotkey, BSTArrayHeapAllocator>&, const void*, unsigned int, unsigned int);
-extern void ArrayQuickSortRecursive_Console_2(BSTArray<ConsoleHotkey, BSTArrayHeapAllocator>&, const void*, unsigned int, unsigned int);
+extern unsigned int ArrayPartitionRecursive_lambda_d8c81905(BSTArray<ConsoleMacro, BSTArrayHeapAllocator>&, const void*, unsigned int, unsigned int);
+extern void ArrayQuickSortRecursive_lambda_d8c81905(BSTArray<ConsoleMacro, BSTArrayHeapAllocator>&, const void*, unsigned int, unsigned int);
+extern unsigned int ArrayPartitionRecursive_lambda_56de112c(BSTArray<ConsoleHotkey, BSTArrayHeapAllocator>&, const void*, unsigned int, unsigned int);
+extern void ArrayQuickSortRecursive_lambda_56de112c(BSTArray<ConsoleHotkey, BSTArrayHeapAllocator>&, const void*, unsigned int, unsigned int);
 
 // Q14: forwarders binding the out-of-line sort template instances to their addresses
 inline unsigned int ArrayPartitionRecursive(BSTArray<ConsoleMacro, BSTArrayHeapAllocator>& arArray, const lambda_6eb8d34415857f5079bd5827ee92403f& arFunctor, unsigned int auiStart, unsigned int auiEnd)
 {
-    return ArrayPartitionRecursive_Console_3(arArray, &arFunctor, auiStart, auiEnd);
+    return ArrayPartitionRecursive_lambda_d8c81905(arArray, &arFunctor, auiStart, auiEnd);
 }
 
 inline void ArrayQuickSortRecursive(BSTArray<ConsoleMacro, BSTArrayHeapAllocator>& arArray, const lambda_6eb8d34415857f5079bd5827ee92403f& arFunctor, unsigned int auiStart, unsigned int auiEnd)
 {
-    ArrayQuickSortRecursive_Console_3(arArray, &arFunctor, auiStart, auiEnd);
+    ArrayQuickSortRecursive_lambda_d8c81905(arArray, &arFunctor, auiStart, auiEnd);
 }
 
 inline unsigned int ArrayPartitionRecursive(BSTArray<ConsoleHotkey, BSTArrayHeapAllocator>& arArray, const lambda_56de112c0f2b8899963f6631f29c7f23& arFunctor, unsigned int auiStart, unsigned int auiEnd)
 {
-    return ArrayPartitionRecursive_Console_2(arArray, &arFunctor, auiStart, auiEnd);
+    return ArrayPartitionRecursive_lambda_56de112c(arArray, &arFunctor, auiStart, auiEnd);
 }
 
 inline void ArrayQuickSortRecursive(BSTArray<ConsoleHotkey, BSTArrayHeapAllocator>& arArray, const lambda_56de112c0f2b8899963f6631f29c7f23& arFunctor, unsigned int auiStart, unsigned int auiEnd)
 {
-    ArrayQuickSortRecursive_Console_2(arArray, &arFunctor, auiStart, auiEnd);
+    ArrayQuickSortRecursive_lambda_56de112c(arArray, &arFunctor, auiStart, auiEnd);
 }
 
 // @f4-second-body 0x141260b10
@@ -2079,7 +2178,7 @@ namespace
     // Q14: FindMacro and FindHotkey inline wrappers matching the unit's kept copies
     inline unsigned int FindMacro(const char* apName)
     {
-        return Find(ConsoleMacroArray_2, apName, 0, MacroNameMatches());
+        return Find(ConsoleMacroArray, apName, 0, MacroNameMatches());
     }
 
     inline unsigned int FindHotkey(const char* apName)
@@ -2142,35 +2241,35 @@ namespace
                     if (apInput && *apInput != '\0')
                     {
                         const char* apOld = "";
-                        if (iIndex != -1 && ConsoleMacroArray_2[iIndex].replacement)
-                            apOld = ConsoleMacroArray_2[iIndex].replacement;
+                        if (iIndex != -1 && ConsoleMacroArray[iIndex].replacement)
+                            apOld = ConsoleMacroArray[iIndex].replacement;
 
-                        BSTSingletonSDMBase_pinstanceS_54->PrintLine(iIndex == -1 ? "Macro '%s' for '%s' added" : "Macro '%s' for '%s' added to replace '%s'", pmacro, apInput, apOld);
+                        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(iIndex == -1 ? "Macro '%s' for '%s' added" : "Macro '%s' for '%s' added to replace '%s'", pmacro, apInput, apOld);
 
                         if (iIndex == -1)
-                            iIndex = ConsoleMacroArray_2.Add();
+                            iIndex = ConsoleMacroArray.Add();
 
-                        ConsoleMacro* pMacro = reinterpret_cast<ConsoleMacro*>(ConsoleMacroArray_2.data);
+                        ConsoleMacro* pMacro = reinterpret_cast<ConsoleMacro*>(ConsoleMacroArray.data);
                         pMacro[iIndex] = ConsoleMacro(pmacro, apInput, false);
                     }
                     else if (iIndex != -1)
                     {
-                        ConsoleMacroArray_2.Remove(iIndex, 1);
-                        BSTSingletonSDMBase_pinstanceS_54->PrintLine("Macro '%s' removed", pmacro);
+                        ConsoleMacroArray.Remove(iIndex, 1);
+                        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Macro '%s' removed", pmacro);
                     }
 
-                    QuickSort(ConsoleMacroArray_2, lambda_6eb8d34415857f5079bd5827ee92403f());
+                    QuickSort(ConsoleMacroArray, lambda_6eb8d34415857f5079bd5827ee92403f());
                     WriteConsoleFile(sConsoleINIFile_uValue_str);
                 }
                 else
                 {
-                    for (unsigned int i = 0; i < ConsoleMacroArray_2.size; ++i)
+                    for (unsigned int i = 0; i < ConsoleMacroArray.size; ++i)
                     {
-                        BSTSingletonSDMBase_pinstanceS_54->PrintLine("%s%s = %s%s",
-                            ConsoleMacroArray_2[i].QDefault() ? "* " : "",
-                            ConsoleMacroArray_2[i].QName(),
-                            ConsoleMacroArray_2[i].QReplacement(),
-                            ConsoleMacroArray_2[i].QDefault() ? " *" : "");
+                        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%s%s = %s%s",
+                            ConsoleMacroArray[i].QDefault() ? "* " : "",
+                            ConsoleMacroArray[i].QName(),
+                            ConsoleMacroArray[i].QReplacement(),
+                            ConsoleMacroArray[i].QDefault() ? " *" : "");
                     }
                 }
             }
@@ -2195,7 +2294,7 @@ namespace
                             if (iIndex != -1 && ConsoleHotkeyArray_2[iIndex].command)
                                 apOld = ConsoleHotkeyArray_2[iIndex].command;
 
-                            BSTSingletonSDMBase_pinstanceS_54->PrintLine(iIndex == -1 ? "Hotkey '%s' for '%s' added" : "Hotkey '%s' for '%s' added to replace '%s'", photkey, apInput, apOld);
+                            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(iIndex == -1 ? "Hotkey '%s' for '%s' added" : "Hotkey '%s' for '%s' added to replace '%s'", photkey, apInput, apOld);
 
                             if (iIndex == -1)
                                 iIndex = ConsoleHotkeyArray_2.Add();
@@ -2204,13 +2303,13 @@ namespace
                         }
                         else
                         {
-                            BSTSingletonSDMBase_pinstanceS_54->PrintLine("'%s' is not a valid hotkey", photkey);
+                            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("'%s' is not a valid hotkey", photkey);
                         }
                     }
                     else if (iIndex != -1)
                     {
                         ConsoleHotkeyArray_2.Remove(iIndex, 1);
-                        BSTSingletonSDMBase_pinstanceS_54->PrintLine("Hotkey '%s' removed", photkey);
+                        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Hotkey '%s' removed", photkey);
                     }
 
                     QuickSort(ConsoleHotkeyArray_2, lambda_56de112c0f2b8899963f6631f29c7f23());
@@ -2220,7 +2319,7 @@ namespace
                 {
                     for (unsigned int i = 0; i < ConsoleHotkeyArray_2.size; ++i)
                     {
-                        BSTSingletonSDMBase_pinstanceS_54->PrintLine("%s%s = %s%s",
+                        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%s%s = %s%s",
                             ConsoleHotkeyArray_2[i].QDefault() ? "* " : "",
                             ConsoleHotkeyArray_2[i].QName(),
                             ConsoleHotkeyArray_2[i].QCommand(),
@@ -2251,7 +2350,7 @@ namespace
                 if (strcmp("sof", apOutput) != 0 && strcmp("tgp", apOutput) != 0)
                 {
                     if (input[0] != '\0' || !UI::GetSingleton()->GetMenuOpen(InterfaceStrings::QConsole()))
-                        BSTSingletonSDMBase_pinstanceS_54->PrintLine("Command: %s", apOutput);
+                        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Command: %s", apOutput);
                 }
             }
         }
@@ -2279,8 +2378,189 @@ namespace
 }
 }   // namespace ns_ProcessCommand
 
+// @f4 0x141260c10
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
+namespace ns_RemoveAllEqual_TESObjectREFR {
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+// src: PDB 1.10.155 0x141260c10 (the instantiation, its parameters and the local)
+// src: PDB 1.10.155 (class, struct, member, method, parameter and layout of the stand-in types; untouched ranges are gaps named by their offset)
+
+class HandleManager;
+
+// src: PDB 1.10.155 (bases; the size, 0x110)
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    uint8_t unknown030[0xe0];
+};
+
+// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+    NiPointer(T* apObject) : m_pObject(apObject)
+    {
+        if (m_pObject) m_pObject->IncRefCount();
+    }
+    ~NiPointer()
+    {
+        if (m_pObject) m_pObject->DecRefCount();
+    }
+
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// src: PDB 1.10.155 (class template, GetSmartPointer with its parameters)
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);
+};
+
+// src: PDB 1.10.155 (class template BSPointerHandleSmartPointer: base, the constructor from a handle)
+template <class Interface>
+class BSPointerHandleSmartPointer : public NiPointer<TESObjectREFR>
+{
+public:
+    BSPointerHandleSmartPointer(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& aHandle)
+    {
+        Interface::GetSmartPointer(aHandle, *this);
+    }
+};
+
+// The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
+// The closure type is named as the shared map names the game's lambda type for this instance, so the call binds by its map name (the PDB's lambda is local to Console::PickNextRef).
+class lambda_8a87c8c06f9df626e98bd32010bc40cb
+{
+public:
+    bool operator()(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& ahRef, unsigned int) const
+    {
+        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(ahRef);
+        TESObjectREFR* pRefr = 0; // Q14: the referenced object when it is an actor reference, kept for the bytes (the PDB lists no such local); without pRefr and bRemove, returning the direct logical test, 313 B against 323 B
+        if (spref)
+            pRefr = spref->cFormType == 0x41 ? spref.m_pObject : 0;
+        bool bRemove; // Q14: whether this element is removed, kept for the bytes (the PDB lists no such local); without it, returning the pointer test directly, 317 B against 323 B
+        if (pRefr)
+            bRemove = false;
+        else
+            bRemove = true;
+        return bRemove;
+    }
+};
+
+// src: PDB 1.10.155 (class template BSTArrayConstIterator: the constructors, the destructor, the comparison, the dereference and the increment)
+template <class T>
+class BSTArrayConstIterator
+{
+    template <class TElement, class TArrayAllocator>
+    friend class BSTArray;
+
+public:
+    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
+    BSTArrayConstIterator(const BSTArrayConstIterator& aIt) : pCurrent(aIt.pCurrent) {}
+    ~BSTArrayConstIterator() {}
+
+    bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
+    const T& operator*() const { return *pCurrent; }
+    BSTArrayConstIterator& operator++()
+    {
+        ++pCurrent;
+        return *this;
+    }
+
+protected:
+    const T* pCurrent;
+};
+
+// src: PDB 1.10.155 (class template BSTArrayIterator: base, the constructors, the destructor, the assignments, the dereference and the increment and decrement)
+template <class T>
+class BSTArrayIterator : public BSTArrayConstIterator<T>
+{
+public:
+    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
+    BSTArrayIterator(const BSTArrayConstIterator<T>& aIt) : BSTArrayConstIterator<T>(aIt) {}
+    BSTArrayIterator(const BSTArrayIterator& aIt) : BSTArrayConstIterator<T>(aIt) {}
+    ~BSTArrayIterator() {}
+
+    BSTArrayIterator& operator=(const BSTArrayIterator& aIt)
+    {
+        this->pCurrent = aIt.pCurrent;
+        return *this;
+    }
+
+    T& operator*() const { return const_cast<T&>(*this->pCurrent); }
+    BSTArrayIterator& operator++()
+    {
+        ++this->pCurrent;
+        return *this;
+    }
+    BSTArrayIterator& operator--()
+    {
+        --this->pCurrent;
+        return *this;
+    }
+};
+
+// src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: QEmpty, begin, end, GetIndex and RemoveAt with their parameters)
+template <class T, class TAllocator>
+class BSTArray : protected TAllocator, public BSTArrayBase
+{
+public:
+    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer())); }
+    BSTArrayConstIterator<T> end() const
+    {
+        return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size);
+    }
+
+    unsigned int GetIndex(BSTArrayIterator<T> aIt) { return static_cast<unsigned int>(&*aIt - static_cast<T*>(this->QBuffer())); }
+
+    BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> aIt)
+    {
+        unsigned int uiIndex = GetIndex(aIt);
+        if (size == 1)
+        {
+            if (static_cast<T*>(this->QBuffer())) size = 0;
+        }
+        else
+        {
+            BSTArrayBase::MoveItems(static_cast<T*>(this->QBuffer()), uiIndex, uiIndex + 1, size - uiIndex - 1, sizeof(T));
+            --size;
+        }
+        if (size == 0) return begin();
+        return BSTArrayIterator<T>(static_cast<T*>(this->QBuffer()) + uiIndex);
+    }
+};
+
+// src: PDB 1.10.155 0x141260c10 (RemoveAllEqual over BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, the lambda above, BSTArrayHeapAllocator and int)
+unsigned int RemoveAllEqual_TESObjectREFR(BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator>& arArray,
+                           const int& arValue, const lambda_8a87c8c06f9df626e98bd32010bc40cb& arFunctor)
+{
+    unsigned int uiSize = arArray.size; // the element count before the removals: the result is this minus what remains
+    BSTArrayIterator<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > it = arArray.begin();
+    while (it != arArray.end())
+    {
+        if (arFunctor(*it, arValue))
+            it = arArray.RemoveAt(it);
+        else
+            ++it;
+    }
+    return uiSize - arArray.size;
+}
+}   // namespace ns_RemoveAllEqual_TESObjectREFR
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
+
 // @f4 0x141260f60
-namespace ns_BSStringUtilities_SplitString_Console {
+namespace ns_BSStringUtilities_SplitString_BSScrapArrayAllocator {
 class NiAVObject;
 
 struct SplitString
@@ -2314,7 +2594,7 @@ int BSTArrayBase_AddUninitialized(void*, void*, int, int);
 
 extern "C" __declspec(dllimport) int __cdecl strcpy_s(char*, size_t, const char*);
 
-void BSStringUtilities_SplitString_Console(char* apString, const char* apSubString, StringArray& arSplitStrings, bool abAllowEmptyFields)
+void BSStringUtilities_SplitString_BSScrapArrayAllocator(char* apString, const char* apSubString, StringArray& arSplitStrings, bool abAllowEmptyFields)
 {
     uint32_t size = static_cast<uint32_t>(strlen(apString)) + 1;
     MemoryManager::AutoScrapBuffer buff(size, 8);
@@ -2441,7 +2721,7 @@ void BSStringUtilities_SplitString_Console(char* apString, const char* apSubStri
         }
     }
 }
-}   // namespace ns_BSStringUtilities_SplitString_Console
+}   // namespace ns_BSStringUtilities_SplitString_BSScrapArrayAllocator
 
 // @f4 0x1412613d0
 namespace ns_ConsoleHotkey_ctor {
@@ -2492,7 +2772,7 @@ public:
     unsigned int GetButtonIDFromName(INPUT_DEVICE aeDevice, const BSFixedStringCS& arName) const;
 };
 
-extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_116;   // the input device manager
+extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;   // the input device manager
 extern const char* pModifierNameArray[3];          // the modifier prefixes, one bit each
 
 namespace
@@ -2531,7 +2811,7 @@ namespace
         }
         for (unsigned int i = 0; i < 3 && uiButton == static_cast<unsigned int>(-1); ++i)
         {
-            const BSInputDeviceManager* pManager = BSTSingletonSDMBase_pinstanceS_116;
+            const BSInputDeviceManager* pManager = BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
             uiButton = pManager->GetButtonIDFromName(static_cast<INPUT_DEVICE>(i), BSFixedStringCS(apHotkey));
             iDevice = uiButton != static_cast<unsigned int>(-1) ? static_cast<int>(i) : -1;
         }
@@ -2741,12 +3021,12 @@ public:
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

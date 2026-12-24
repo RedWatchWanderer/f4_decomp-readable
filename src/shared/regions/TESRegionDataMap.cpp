@@ -7,13 +7,13 @@
 #include <intrin.h>
 
 // @f4 0x14028e650
-namespace ns_TESRegionDataMap_ctor_void {
+namespace ns_TESRegionDataMap_ctor {
 // TESRegionDataMap derives from TESRegionData.  Its constructor replaces the
 // base vftable with its own and builds a name-indexed map.
 // src: RTTI (vftable ??_7TESRegionDataMap@@6B@)
 
 // Base constructor TESRegionData::TESRegionData().  src: RTTI (??_7TESRegionData@@6B@)
-extern "C" void TESRegionData_ctor_void(void* self);
+extern "C" void TESRegionData_ctor(void* self);
 
 // Returns the printable name for a region map description.  src: modding community
 extern "C" const char* BSFixedString_QString(void* description);
@@ -43,15 +43,15 @@ struct TESRegionDataMap {
 
 TESRegionDataMap::TESRegionDataMap()
 {
-    TESRegionData_ctor_void(this);
+    TESRegionData_ctor(this);
     this->vftable = TESRegionDataMap_vftable;
     const char* name = BSFixedString_QString(strDefaultRegionName);
     BGSLocalizedString_ctor_char(&this->map, name);
 }
-}   // namespace ns_TESRegionDataMap_ctor_void
+}   // namespace ns_TESRegionDataMap_ctor
 
 // @f4 0x14028e690
-namespace ns_TESRegionDataMap_ctor_TESRegionDataMap {
+namespace ns_TESRegionDataMap_ctor_2 {
 struct Arg1;
 struct Object;
 
@@ -79,22 +79,22 @@ struct Object
 };
 
 extern void* TESRegionDataMap_vftable[];
-void TESRegionData_ctor_TESRegionData();
-void BSFixedStringCS_ctor_BSFixedString(void*, void*);
+void TESRegionData_ctor_2();
+void BSFixedStringCS_ctor_2(void*, void*);
 
-Object* TESRegionDataMap_ctor_TESRegionDataMap(Object* apThis, Arg1* apArg1)
+Object* TESRegionDataMap_ctor_2(Object* apThis, Arg1* apArg1)
 {
-	TESRegionData_ctor_TESRegionData();
+	TESRegionData_ctor_2();
 	apThis->pVtable = TESRegionDataMap_vftable;
-	BSFixedStringCS_ctor_BSFixedString(&apThis->k10, &apArg1->k10);
+	BSFixedStringCS_ctor_2(&apThis->k10, &apArg1->k10);
 	return apThis;
 }
-}   // namespace ns_TESRegionDataMap_ctor_TESRegionDataMap
+}   // namespace ns_TESRegionDataMap_ctor_2
 
 // @f4 0x14028e6d0
 namespace ns_TESRegionDataMap_ctor_TESRegionData {
 // The base subobject lives at offset zero of the map and supplies its vtable.
-namespace TESRegionData_ctor_TESRegionData {
+namespace TESRegionData_ctor_2 {
 struct Base {
     Base(const Base& other);
     virtual void vf0();
@@ -108,23 +108,23 @@ struct Base {
 }
 
 extern "C" {
-void BGSLocalizedString_ctor_void(void* array);
-void BSFixedStringCS_operator_assign_BSFixedString(void* dst, const void* src);
+void BGSLocalizedString_ctor(void* array);
+void BSFixedStringCS_operator_assign(void* dst, const void* src);
 }
 
 // src: RTTI (vtable of TESRegionDataMap) and the class name in that vtable's RTTI.
-class TESRegionDataMap : public TESRegionData_ctor_TESRegionData::Base {
+class TESRegionDataMap : public TESRegionData_ctor_2::Base {
 public:
     TESRegionDataMap(const TESRegionDataMap& other);
     BSTArrayBase entries;
 };
 
 TESRegionDataMap::TESRegionDataMap(const TESRegionDataMap& other)
-    : TESRegionData_ctor_TESRegionData::Base(other)
+    : TESRegionData_ctor_2::Base(other)
 {
-    BGSLocalizedString_ctor_void(&entries);
+    BGSLocalizedString_ctor(&entries);
     if (other.GetType() == 4)
-        BSFixedStringCS_operator_assign_BSFixedString(&entries, &other.entries);
+        BSFixedStringCS_operator_assign(&entries, &other.entries);
 }
 }   // namespace ns_TESRegionDataMap_ctor_TESRegionData
 
@@ -201,8 +201,8 @@ extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);
 // The map's vtable.  src: RTTI (??_7TESRegionDataMap@@6B@)
 extern "C" uint8_t TESRegionDataMap_vftable[];
 
-extern "C" void* TESRegionData_ctor_TESRegionData(void* object, void* source);
-extern "C" void BSFixedStringCS_ctor_BSFixedString(void* object, void* source);
+extern "C" void* TESRegionData_ctor_2(void* object, void* source);
+extern "C" void BSFixedStringCS_ctor_2(void* object, void* source);
 
 // Copies a region data record into a fresh map object.  src: reasoned name
 void* TESRegionDataMap_Copy(void* source)
@@ -212,9 +212,9 @@ void* TESRegionDataMap_Copy(void* source)
 
     void* memory = MemoryManager_Instance_cbuffer.Allocate(0x18, 0, false);
     if (memory != NULL) {
-        TESRegionData_ctor_TESRegionData(memory, source);
+        TESRegionData_ctor_2(memory, source);
         *(void**)memory = TESRegionDataMap_vftable;
-        BSFixedStringCS_ctor_BSFixedString((char*)memory + 0x10, (char*)source + 0x10);
+        BSFixedStringCS_ctor_2((char*)memory + 0x10, (char*)source + 0x10);
         return memory;
     }
     return memory;

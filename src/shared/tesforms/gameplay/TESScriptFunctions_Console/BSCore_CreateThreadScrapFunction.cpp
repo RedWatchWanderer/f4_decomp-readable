@@ -102,14 +102,14 @@ struct SetPapyrusVarFunctor
 };
 
 // vftable of the _Func_impl holding the lambda
-extern const void* const std_Func_impl_vftable_20[];
+extern const void* const std_Func_impl_vftable_SetPapyrusVarFunctor[];
 
 // the _Func_impl holding the lambda
 class __declspec(novtable) SetPapyrusVarImpl : public VarFunctionImplBase
 {
 public:
     SetPapyrusVarImpl(SetPapyrusVarFunctor& arLambda, const BSTThreadScrapSTLAllocator<void>& arAllocator)
-        : VarFunctionImplBase(std_Func_impl_vftable_20), kLambda(arLambda), kAllocator(arAllocator)
+        : VarFunctionImplBase(std_Func_impl_vftable_SetPapyrusVarFunctor), kLambda(arLambda), kAllocator(arAllocator)
     {
     }
 

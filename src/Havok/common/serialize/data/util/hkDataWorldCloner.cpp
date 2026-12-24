@@ -1,9 +1,227 @@
 // Functions of Havok/common/serialize/data/util/hkDataWorldCloner in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <intrin.h>
 #include <windows.h>
+#include "hkPlanarPrelude.h"
+#include <intrin.h>
 #include <xmmintrin.h>
 #include <new>
+#include "havok_base.h"
+#include <cstdint>
+
+// @f4 0x14193cd40
+namespace ns_hkDataWorldCloner_ctor {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+    void* m8; // +0x8
+    void* m10; // +0x10
+    int m18; // +0x18
+    unsigned int m1c; // +0x1c
+};
+
+
+Object* hkDataWorldCloner_ctor(Object* apArg1, void* apArg2, void* apArg3)
+{
+    apArg1->m0 = apArg2;
+    apArg1->m8 = apArg3;
+    apArg1->m10 = 0;
+    apArg1->m18 = 0;
+    apArg1->m1c = 0xffffffff;
+    return apArg1;
+}
+}   // namespace ns_hkDataWorldCloner_ctor
+
+// @f4 0x14193cd70
+namespace ns_hkDataWorldCloner_clone {
+struct hkDataWorld;
+struct hkDataObject;
+
+struct hkResult
+{
+    int m_enum;
+};
+
+struct hkRefCounted
+{
+    void* vtable;
+    uint16_t refCount16;
+    uint16_t pad0a;
+    int refCount32;
+};
+
+struct hkDataWorldVtable
+{
+    void* pad00[8];
+    hkDataObject* (*getRoot)(void* world, hkRefCounted** out);
+};
+
+struct LocalHkDataWorld
+{
+    hkDataWorldVtable* vtable;
+};
+
+class hkDataWorldCloner
+{
+public:
+    hkResult clone();
+
+private:
+    void* m_dstWorld;
+    const LocalHkDataWorld* m_srcWorld;
+    uint8_t m_copied[16];
+};
+
+extern "C" void hkDataWorldCloner_copyObject(hkDataWorldCloner* cloner, hkRefCounted** out, hkDataObject* source);
+
+static inline void hkDataWorldCloner_decRef(hkRefCounted* ref, int delta)
+{
+    if (ref != nullptr)
+    {
+        ref->refCount16 = (uint16_t)(ref->refCount16 + (uint16_t)delta);
+        if (--ref->refCount32 == 0)
+        {
+            void** vtable = (void**)ref->vtable;
+            ((void (*)(hkRefCounted*, int))vtable[0])(ref, 1);
+        }
+    }
+}
+
+// src: PC_PDB_2019 0x14193cd70
+hkResult hkDataWorldCloner::clone()
+{
+    hkRefCounted* sourceRef;
+    hkDataObject* source = m_srcWorld->vtable->getRoot((void*)m_srcWorld, &sourceRef);
+
+    hkRefCounted* copiedRef;
+    hkDataWorldCloner_copyObject(this, &copiedRef, source);
+
+    hkDataWorldCloner_decRef(copiedRef, -1);
+    hkDataWorldCloner_decRef(sourceRef, -1);
+
+    hkResult result;
+    result.m_enum = 0;
+    return result;
+}
+}   // namespace ns_hkDataWorldCloner_clone
+
+// @f4 0x14193db40
+namespace ns_hkDataWorldCloner_getClassMemberInfos {
+struct hkDataClass_MemberInfo
+{
+    uint64_t m_unk00;
+    uint64_t m_unk08;
+    void* m_type;
+    uint64_t m_unk18;
+};
+
+struct hkTypeManager_Type;
+struct hkDataClassImpl;
+
+struct hkArrayView
+{
+    hkDataClass_MemberInfo* data;
+    int size;
+    int capacity;
+};
+
+struct hkDataClass
+{
+    hkDataClassImpl* m_impl;
+};
+
+struct hkDataWorldCloner
+{
+    void* m_dstWorld;
+    void* m_srcWorld;
+    uint64_t m_copied[2];
+
+    // src: PC_PDB_2019 0x14193db40
+    void getClassMemberInfos(hkArrayView& dstInfos, hkDataClass const& dstClass, hkDataClass const& srcClass);
+};
+
+extern "C" hkTypeManager_Type* hkTypeManager_Type_findTerminal(hkTypeManager_Type* type);
+extern "C" const char* hkTypeManager_Type_getTypeName(hkTypeManager_Type* type);
+extern "C" hkDataClassImpl* hkDataWorldCloner_findDestClass(hkDataWorldCloner* self, const char* name);
+hkResult hkArrayUtil_reserve(hkMemoryAllocator& allocator, void* array, int count, int itemSize);
+extern "C" hkContainerTempAllocator::Allocator hkContainerTempAllocator_s_alloc;
+
+static __forceinline int getClassCount(hkDataClass const& cls)
+{
+    void** vtable = *(void***)cls.m_impl;
+    return ((int (__fastcall *)(hkDataClassImpl*))vtable[9])(cls.m_impl);
+}
+
+static __forceinline void fillMemberInfos(hkDataClass const& cls, hkArrayView& infos)
+{
+    void** vtable = *(void***)cls.m_impl;
+    ((void (__fastcall *)(hkDataClassImpl*, void*))vtable[12])(cls.m_impl, &infos);
+}
+
+static __forceinline void setSizeAndClear(hkArrayView& arr, int newSize)
+{
+    int oldSize = arr.size;
+    int extra = newSize - oldSize;
+    hkDataClass_MemberInfo* items = arr.data + oldSize;
+    for (int i = 0; i < extra; ++i)
+    {
+        hkDataClass_MemberInfo* item = items + i;
+        if (item)
+        {
+            item->m_unk00 = 0;
+            item->m_unk08 = 0;
+            item->m_type = 0;
+            item->m_unk18 = 0;
+        }
+    }
+    arr.size = newSize;
+}
+
+static __forceinline void reserveIfNeeded(hkArrayView& arr, int count)
+{
+    const int capacity = arr.capacity & 0x3fffffff;
+    if (capacity < count) {
+        int cap2 = 2 * capacity;
+        int newSize = (count < cap2) ? cap2 : count;
+        hkArrayUtil_reserve(hkContainerTempAllocator_s_alloc, &arr, newSize, 0x20);
+    }
+}
+
+// src: PC_PDB_2019 0x14193db40
+void hkDataWorldCloner::getClassMemberInfos(hkArrayView& dstInfos, hkDataClass const& dstClass, hkDataClass const& srcClass)
+{
+    int dstCount = getClassCount(dstClass);
+    reserveIfNeeded(dstInfos, dstCount);
+    setSizeAndClear(dstInfos, dstCount);
+    fillMemberInfos(dstClass, dstInfos);
+
+    hkArrayView srcInfos;
+    srcInfos.data = 0;
+    srcInfos.size = 0;
+    srcInfos.capacity = (int)0x80000000;
+    int srcCount = getClassCount(srcClass);
+    reserveIfNeeded(srcInfos, srcCount);
+    setSizeAndClear(srcInfos, srcCount);
+    fillMemberInfos(srcClass, srcInfos);
+
+    int i = 0;
+    int n = getClassCount(srcClass);
+    for (; i < n; ++i) {
+        hkDataClass_MemberInfo* info = srcInfos.data + i;
+        hkTypeManager_Type* terminal = hkTypeManager_Type_findTerminal((hkTypeManager_Type*)info->m_type);
+        if (*(int*)terminal == 6)
+            hkDataWorldCloner_findDestClass(this, hkTypeManager_Type_getTypeName(terminal));
+        n = getClassCount(srcClass);
+    }
+
+    srcInfos.size = 0;
+    if (srcInfos.capacity >= 0) {
+        hkMemoryAllocator& alloc = hkContainerTempAllocator_s_alloc;
+        alloc.bufFree(srcInfos.data, (srcInfos.capacity & 0x3fffffff) * 32);
+    }
+}
+}   // namespace ns_hkDataWorldCloner_getClassMemberInfos
 
 // @f4 0x14193e1f0
 namespace ns_hkDataWorldCloner_copySimpleValue_hkDataObject_Value {
@@ -346,7 +564,7 @@ template hkArrayOut<hkDataClass::Cinfo, hkContainerTempAllocator>::~hkArrayOut()
 }   // namespace ns_hkArray_hkDataClass_Cinfo_hkContainerTempAllocator_dtor
 
 // @f4 0x14193e5b0
-namespace ns_hkMap_operator_new_hkDataWorldCloner {
+namespace ns_hkMap_operator_new_int_hkMapOperations {
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
 typedef unsigned int hkUint32;
@@ -421,14 +639,14 @@ public:
     hkUint32 m_memSizeAndRefCount;
 };
 
-void* hkMap_operator_new_hkDataWorldCloner()
+void* hkMap_operator_new_int_hkMapOperations()
 {
     return hkMemoryRouter::getInstance().heap().blockAlloc(0x10);
 }
-}   // namespace ns_hkMap_operator_new_hkDataWorldCloner
+}   // namespace ns_hkMap_operator_new_int_hkMapOperations
 
 // @f4 0x14193e5f0
-namespace ns_hkMapBase_operator_new_hkDataWorldCloner {
+namespace ns_hkMapBase_operator_new_int {
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
 typedef unsigned int hkUint32;
@@ -503,14 +721,14 @@ public:
     hkUint32 m_memSizeAndRefCount;
 };
 
-void* hkMapBase_operator_new_hkDataWorldCloner()
+void* hkMapBase_operator_new_int()
 {
     return hkMemoryRouter::getInstance().heap().blockAlloc(0x10);
 }
-}   // namespace ns_hkMapBase_operator_new_hkDataWorldCloner
+}   // namespace ns_hkMapBase_operator_new_int
 
 // @f4 0x14193e640
-namespace ns_hkMap_operator_delete_hkDataWorldCloner {
+namespace ns_hkMap_operator_delete_int_hkMapOperations {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 template<typename T>
@@ -570,14 +788,14 @@ public:
     virtual ~hkReferencedObject() {}
 };
 
-void hkMap_operator_delete_hkDataWorldCloner(void* p, uint64_t __formal)
+void hkMap_operator_delete_int_hkMapOperations(void* p, uint64_t __formal)
 {
     hkReferencedObject::operator delete(p, __formal);
 }
-}   // namespace ns_hkMap_operator_delete_hkDataWorldCloner
+}   // namespace ns_hkMap_operator_delete_int_hkMapOperations
 
 // @f4 0x14193e690
-namespace ns_hkMapBase_operator_delete_hkDataWorldCloner {
+namespace ns_hkMapBase_operator_delete_int {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 template<typename T>
@@ -637,11 +855,11 @@ public:
     virtual ~hkReferencedObject() {}
 };
 
-void hkMapBase_operator_delete_hkDataWorldCloner(void* p, uint64_t __formal)
+void hkMapBase_operator_delete_int(void* p, uint64_t __formal)
 {
     hkReferencedObject::operator delete(p, __formal);
 }
-}   // namespace ns_hkMapBase_operator_delete_hkDataWorldCloner
+}   // namespace ns_hkMapBase_operator_delete_int
 
 // @f4 0x14193e6d0
 namespace ns_hkDataClass_Cinfo_operator_delete {
@@ -1351,7 +1569,7 @@ template hkDataClass::Cinfo& hkArray<hkDataClass::Cinfo, hkContainerTempAllocato
 }   // namespace ns_hkArray_hkDataClass_Cinfo_hkContainerTempAllocator_expandOne
 
 // @f4 0x14193eb60
-namespace ns_hkMap_findOrInsertKey_hkDataWorldCloner {
+namespace ns_hkMap_findOrInsertKey_int_hkMapOperations {
 typedef uint32_t hkUint32;
 typedef hkUint32 hkBool32;
 
@@ -1436,10 +1654,10 @@ public:
 };
 
 template Dummy* hkMap<hkDataObject_Handle, int>::findOrInsertKey(hkDataObject_Handle key, int def);
-}   // namespace ns_hkMap_findOrInsertKey_hkDataWorldCloner
+}   // namespace ns_hkMap_findOrInsertKey_int_hkMapOperations
 
 // @f4 0x14193eb90
-namespace ns_hkMapBase_findOrInsertKey_hkMemoryAllocator_hkDataObject_Handle_int {
+namespace ns_hkMapBase_findOrInsertKey_int {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
 typedef int hkBool32;
@@ -1573,10 +1791,10 @@ public:
 };
 
 template Dummy* hkMapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle> >::findOrInsertKey(hkMemoryAllocator& alloc, hkDataObject_Handle key, int def);
-}   // namespace ns_hkMapBase_findOrInsertKey_hkMemoryAllocator_hkDataObject_Handle_int
+}   // namespace ns_hkMapBase_findOrInsertKey_int
 
 // @f4 0x14193ec50
-namespace ns_hkMapBase_get_hkDataObject_Handle_int {
+namespace ns_hkMapBase_get_int {
 class Dummy;
 
 enum hkResultEnum
@@ -1640,10 +1858,10 @@ hkResult hkMapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle
     }
     return HK_FAILURE;
 }
-}   // namespace ns_hkMapBase_get_hkDataObject_Handle_int
+}   // namespace ns_hkMapBase_get_int
 
 // @f4 0x14193edf0
-namespace ns_hkMapBase_hasKey_hkDataWorldCloner {
+namespace ns_hkMapBase_hasKey_int {
 class Dummy;
 
 struct hkDataObject_Handle
@@ -1680,7 +1898,7 @@ hkBool hkMapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle> 
 {
     return (int)(intptr_t)findKey(key) <= m_hashMod;
 }
-}   // namespace ns_hkMapBase_hasKey_hkDataWorldCloner
+}   // namespace ns_hkMapBase_hasKey_int
 
 // @f4 0x14193ee30
 namespace ns_hkMapBase_init_hkDataWorldCloner {
@@ -1717,7 +1935,7 @@ void hkMapBase::init(hkMapPair* data, unsigned int numBytes)
 }   // namespace ns_hkMapBase_init_hkDataWorldCloner
 
 // @f4 0x14193ee90
-namespace ns_hkMapBase_isOk_hkDataWorldCloner {
+namespace ns_hkMapBase_isOk_int {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
 typedef int hkBool32;
@@ -1847,10 +2065,10 @@ public:
 };
 
 template hkBool hkMapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle> >::isOk() const;
-}   // namespace ns_hkMapBase_isOk_hkDataWorldCloner
+}   // namespace ns_hkMapBase_isOk_int
 
 // @f4 0x14193ef20
-namespace ns_hkMapBase_remove_hkDataWorldCloner {
+namespace ns_hkMapBase_remove_hkDataObject_Handle_int_hkMapOperations {
 struct hkResult { hkResult() {} hkResult(int e) : m_enum(e) {} int m_enum; };
 class Dummy;
 struct hkDataObject_Handle { void* p0; void* p1; };
@@ -1878,7 +2096,7 @@ hkResult hkMapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle
     }
     return hkResult(1);
 }
-}   // namespace ns_hkMapBase_remove_hkDataWorldCloner
+}   // namespace ns_hkMapBase_remove_hkDataObject_Handle_int_hkMapOperations
 
 // @f4 0x14193ef80
 namespace ns_hkArray_hkDataClass_Cinfo_hkContainerTempAllocator_reserve {
@@ -1891,7 +2109,7 @@ struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
 extern "C" hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-struct Alloc_14193ef80 {
+struct LocalAlloc {
     static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; }
 };
 struct Elem {
@@ -1912,13 +2130,142 @@ public:
 
 // src: PC_PDB_2019 0x14193ef80
 template <>
-hkResult hkArray<Elem, Alloc_14193ef80>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
     int cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = 2 * cap;
         int newCap = (n < cap2) ? cap2 : n;
-        return hkArrayUtil::_reserve(Alloc_14193ef80::get(), this, newCap, static_cast<int>(sizeof(Elem)));
+        return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);
 }
 }   // namespace ns_hkArray_hkDataClass_Cinfo_hkContainerTempAllocator_reserve
+
+// @f4 0x14193f040
+namespace ns_hkMap_tryInsert_int_hkMapOperations {
+// src: PC_PDB_2019 0x14193f040
+
+class hkMemoryAllocator;
+
+extern "C" {
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+}
+
+struct hkResult {
+    int m_enum;
+};
+
+struct hkDataObject_Handle {
+    void* p0;
+    void* p1;
+};
+
+template <class K>
+struct hkMapOperations {
+};
+
+struct hkContainerHeapAllocator {
+};
+
+template <class K, class V, class OPS>
+class hkMapBase {
+public:
+    unsigned int tryInsert(hkMemoryAllocator& allocator, K key, V value, hkResult& result);
+};
+
+template <class K, class V, class OPS, class ALLOC>
+class hkMap : public hkMapBase<K, V, OPS> {
+public:
+    unsigned int tryInsert(K key, V value, hkResult& result);
+};
+
+unsigned int hkMap<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle>, hkContainerHeapAllocator>::tryInsert(
+    hkDataObject_Handle key, int value, hkResult& result)
+{
+    hkDataObject_Handle copy = key;
+    return hkMapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle> >::tryInsert(
+        hkContainerHeapAllocator_s_alloc, copy, value, result);
+}
+}   // namespace ns_hkMap_tryInsert_int_hkMapOperations
+
+// @f4 0x14193f070
+namespace ns_hkMapBase_tryInsert_int {
+typedef unsigned int hkBool32;
+
+enum hkResultEnum
+{
+    HK_SUCCESS = 0,
+    HK_FAILURE = 1
+};
+
+struct hkResult
+{
+    hkResult() {}
+    hkResult(hkResultEnum b) : m_enum(b) {}
+
+    hkResultEnum m_enum;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+};
+
+struct hkDataObject_Handle
+{
+    void* p0;
+    void* p1;
+};
+
+template<typename KEY>
+struct hkMapOperations;
+
+template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
+class hkMapBase
+{
+public:
+    enum
+    {
+        NUM_ELEMS_MASK = 0x7fffffff,
+        DONT_DEALLOCATE_FLAG = 0x80000000
+    };
+
+    struct Pair
+    {
+        KEY key;
+        VAL val;
+    };
+
+    hkBool32 insert(hkMemoryAllocator& alloc, KEY key, VAL val);
+
+    // Inserts key/val, first growing the table when it is more than half full; res reports the growth.
+    // src: PC_PDB_2019 0x14193f070
+    hkBool32 tryInsert(hkMemoryAllocator& alloc, KEY key, VAL val, hkResult& res)
+    {
+        if ((m_numElems & static_cast<int>(NUM_ELEMS_MASK)) * 2 > m_hashMod)
+        {
+            res = resizeTable(alloc, m_hashMod + m_hashMod + 2);
+            if (res.m_enum != HK_SUCCESS)
+            {
+                return 0;
+            }
+        }
+        else
+        {
+            res = HK_SUCCESS;
+        }
+        return insert(alloc, key, val);
+    }
+
+protected:
+    hkResult resizeTable(hkMemoryAllocator& alloc, int capacity);
+
+public:
+    Pair* m_elem;
+    int m_numElems;
+    int m_hashMod;
+};
+
+template hkBool32 hkMapBase<hkDataObject_Handle, int>::tryInsert(hkMemoryAllocator& alloc, hkDataObject_Handle key, int val, hkResult& res);
+}   // namespace ns_hkMapBase_tryInsert_int

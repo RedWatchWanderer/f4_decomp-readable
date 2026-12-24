@@ -2316,7 +2316,7 @@ void CombatBehaviorGunReload::Update()
 }   // namespace ns_CombatBehaviorGunReload_Update
 
 // @f4 0x140893df0
-namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorRangedGun {
+namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextGun {
 struct BSFixedString {
     const char* data;
     BSFixedString(const char* text);
@@ -2329,26 +2329,26 @@ struct Node {
 };
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-Node* CombatBehaviorTree_CreateConditionalNode_CombatBehaviorRangedGun(void* owner, bool flag);
-void BSFixedString_operator_assign_BSFixedString_2(void* destination, const BSFixedString& source);
+Node* CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextGun(void* owner, bool flag);
+void BSFixedString_operator_assign_2(void* destination, const BSFixedString& source);
 void CombatBehaviorTreeNode_AddChild(Node* node, void* context);
 void CombatBehaviorTree_AddNode(void* result, void* name, void* context);
 
 // Creates a named node, labels it and registers it.
-void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorRangedGun(void* result, void* name, void* owner, void* context)
+void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextGun(void* result, void* name, void* owner, void* context)
 {
-    Node* node = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorRangedGun(owner, true);
+    Node* node = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextGun(owner, true);
     char buffer[260];
     FormatTextBuffer(buffer, 260, "ConditionalNode - %s", name);
-    BSFixedString_operator_assign_BSFixedString_2(node->name, BSFixedString(buffer));
+    BSFixedString_operator_assign_2(node->name, BSFixedString(buffer));
     CombatBehaviorTreeNode_AddChild(node, context);
     CombatBehaviorTree_AddNode(result, name, context);
     return result;
 }
-}   // namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorRangedGun
+}   // namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextGun
 
 // @f4 0x140893ea0
-namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorRangedGun {
+namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc1 {
 // BSFixedString: a pooled engine string, one pointer wide. The constructor from text, assignment from text and the
 // destructor are bound by name; the move construction and move assignment are called by their addresses.
 class BSFixedString
@@ -2359,8 +2359,8 @@ public:
 
 	BSFixedString() {}
 	~BSFixedString();
-	BSFixedString* BSFixedString_ctor_BSFixedString_2(BSFixedString* a_other);
-	BSFixedString& BSFixedString_operator_assign_BSFixedString_2(BSFixedString&& a_other);
+	BSFixedString* BSFixedString_ctor_3(BSFixedString* a_other);
+	BSFixedString& BSFixedString_operator_assign_2(BSFixedString&& a_other);
 
 	const char* m_data;
 };
@@ -2375,8 +2375,8 @@ int FormatTextBuffer(char* a_buffer, size_t a_size, const char* a_format, ...);
 // src: RTTI (??_7?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorFunc1@P6A_NM@ZV?$CombatBe
 // haviorExpression@V?$CombatBehaviorFunc1@P6AMPEAVActor@@@ZVCombatBehaviorAttacker@CombatBehaviorTree@@@@@@@@@@@
 // @6B@
-// at CombatBehaviorTreeConditionalNode_vftable_8, the vtable installed here).
-extern const void* const CombatBehaviorTreeConditionalNode_vftable_8;
+// at CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorFunc1_bool_float_Actor, the vtable installed here).
+extern const void* const CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorFunc1_bool_float_Actor;
 
 class Actor;
 
@@ -2399,7 +2399,7 @@ struct AttackerFunctionRandomCondition
 	AttackerFunctionChanceExpression m_argument;  // 08
 };
 
-bool RandomBoolChance_float(float a_chance);
+bool RandomBoolChance(float a_chance);
 
 // A behaviour-tree node: vtable, name, the rest of the base part (built by CombatBehaviorTreeNode_ctor).
 struct CombatBehaviorTreeNode
@@ -2436,10 +2436,10 @@ TreeNodeResult CombatBehaviorTree_AddNode(const char* a_name, TreeBuilder* a_bui
 
 // Creates a random node: a conditional node that passes with the given chance, named "RandomNode - <name>", hands
 // it to the builder and returns the builder's result for the name.
-TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorRangedGun(const char* a_name, const AttackerFunctionChanceExpression* a_chance, TreeBuilder* a_builder)
+TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc1(const char* a_name, const AttackerFunctionChanceExpression* a_chance, TreeBuilder* a_builder)
 {
 	AttackerFunctionRandomCondition condition;
-	condition.m_function = RandomBoolChance_float;
+	condition.m_function = RandomBoolChance;
 	condition.m_argument = *a_chance;
 
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -2449,7 +2449,7 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorRangedGun(const ch
 	if (node)
 	{
 		CombatBehaviorTreeNode_ctor(node);
-		node->m_vtable = &CombatBehaviorTreeConditionalNode_vftable_8;
+		node->m_vtable = &CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorFunc1_bool_float_Actor;
 		node->m_condition = condition;
 		node->m_flag40 = true;
 	}
@@ -2460,11 +2460,11 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorRangedGun(const ch
 
 	char buffer[260];
 	FormatTextBuffer(buffer, 260, "RandomNode - %s", a_name);
-	node->m_name.BSFixedString_operator_assign_BSFixedString_2(BSFixedString(buffer));
+	node->m_name.BSFixedString_operator_assign_2(BSFixedString(buffer));
 	CombatBehaviorTreeNode_AddChild(node, a_builder);
 	return CombatBehaviorTree_AddNode(a_name, a_builder);
 }
-}   // namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorRangedGun
+}   // namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc1
 
 // @f4 0x140894160
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextGun {
@@ -2505,7 +2505,7 @@ public:
 typedef CombatBehaviorStaticBlackboardBase<class CombatBehaviorContextGun, CombatBehaviorContextBase> CombatBehaviorContextGunBase;
 
 // BSTSingletonImplicit<CombatStaticBlackboardMemberArray<...Gun...>>::QInstance
-CombatStaticBlackboardMemberArray<CombatBehaviorContextGunBase>* BSTSingletonImplicit_QInstance_CombatBehaviorRangedGun();
+CombatStaticBlackboardMemberArray<CombatBehaviorContextGunBase>* BSTSingletonImplicit_QInstance_CombatBehaviorContextGun();
 
 // The state a gun combat behaviour keeps.
 class CombatBehaviorContextGun : public CombatStaticBlackboard<CombatBehaviorContextGunBase> {
@@ -2558,7 +2558,7 @@ public:
 template <class T>
 CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate()
 {
-    uint32_t uiNewSize = ((((BSTSingletonImplicit_QInstance_CombatBehaviorRangedGun()->uiSize + 3) & ~3u) + sizeof(T)) & ~3u) + uiSize;
+    uint32_t uiNewSize = ((((BSTSingletonImplicit_QInstance_CombatBehaviorContextGun()->uiSize + 3) & ~3u) + sizeof(T)) & ~3u) + uiSize;
     CheckBuffer(uiNewSize);
     uint32_t uiPosition = uiSize;
     uiSize = uiNewSize;
@@ -2577,9 +2577,9 @@ struct QueuedCallback
 {
     uint8_t unk00;
 
-    QueuedCallback() { CombatBehaviorEventSink_ctor_CombatBehaviorRangedGun(); }
+    QueuedCallback() { CombatBehaviorEventSink_ctor_CombatBehaviorGunReload(); }
 
-    QueuedCallback* CombatBehaviorEventSink_ctor_CombatBehaviorRangedGun();
+    QueuedCallback* CombatBehaviorEventSink_ctor_CombatBehaviorGunReload();
 };
 
 // One 4-byte record in the command buffer.
@@ -2626,7 +2626,7 @@ BufferPosition CommandBuffer::CombatBehaviorStack_Allocate_CombatBehaviorGunRelo
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorGunReload
 
 // @f4 0x140894640
-namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorRangedGun {
+namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorFunc1_float_Actor_CombatBehaviorAttacker {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
 
@@ -2706,7 +2706,7 @@ CombatBehaviorTreeNode* CombatBehaviorTree::CreateConditionalNode<ChargingExpres
 {
     return (CombatBehaviorTreeNode*)new CombatBehaviorTreeConditionalNode<ChargingExpression>(arCondition, abFail);
 }
-}   // namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorRangedGun
+}   // namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorFunc1_float_Actor_CombatBehaviorAttacker
 
 // @f4 0x140896060
 namespace ns_CombatHandlePtrProxy_Actor_operator_arrow {
@@ -3382,18 +3382,18 @@ template class CombatBehaviorTreeCreateContextNode<CombatBehaviorContextGun>;
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGun_LoadGame
 
 // @f4 0x140898a90
-namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorRangedGun_3 {
+namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunReloadBehindCover {
 // addr: 0x140898a90
 // src: public symbol name, PC_PDB_2019 0x140898a90
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunReloadBehindCover>::LoadGame
 
-class BGSLoadGameBuffer_140898a90;
-class CombatBehaviorStack_140898a90;
+class LocalBGSLoadGameBuffer;
+class LocalCombatBehaviorStack;
 
-class CombatObject_140898a90
+class LocalCombatObject
 {
 public:
-    virtual ~CombatObject_140898a90();
+    virtual ~LocalCombatObject();
     virtual void DeleteThis();
 
     void IncRef() { _InterlockedIncrement(&refCount); }
@@ -3408,22 +3408,22 @@ public:
 };
 
 // CombatBehaviorStack::CheckBuffer
-void CombatBehaviorStack_CheckBuffer(CombatBehaviorStack_140898a90* apStack, uint32_t auiSize);
+void CombatBehaviorStack_CheckBuffer(LocalCombatBehaviorStack* apStack, uint32_t auiSize);
 // CombatBehaviorEventSink<CombatBehaviorGunReload,CombatAnimationEvent>::CombatBehaviorEventSink
-void CombatBehaviorEventSink_ctor_CombatBehaviorRangedGun(void* apSink);
+void CombatBehaviorEventSink_ctor_CombatBehaviorGunReload(void* apSink);
 // CombatObjectT<CombatObject,...>::Load
-CombatObject_140898a90* CombatObjectT_Load_CombatObject(BGSLoadGameBuffer_140898a90* apBuffer);
+LocalCombatObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LocalBGSLoadGameBuffer* apBuffer);
 // BGSLoadGameBuffer::LoadDataEndian
-void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer_140898a90* apBuffer, void* apData, uint32_t auiSize, uint32_t auiElementSize);
+void BGSLoadGameBuffer_LoadDataEndian(LocalBGSLoadGameBuffer* apBuffer, void* apData, uint32_t auiSize, uint32_t auiElementSize);
 
 class CombatObjectPointer
 {
 public:
     CombatObjectPointer() : pObject(0) {}
 
-    CombatObjectPointer& operator=(CombatObject_140898a90* apObject)
+    CombatObjectPointer& operator=(LocalCombatObject* apObject)
     {
-        CombatObject_140898a90* old = pObject;
+        LocalCombatObject* old = pObject;
         if (old != apObject)
         {
             if (apObject)
@@ -3435,7 +3435,7 @@ public:
         return *this;
     }
 
-    CombatObject_140898a90* pObject;
+    LocalCombatObject* pObject;
 };
 
 struct NiPoint3
@@ -3445,36 +3445,36 @@ struct NiPoint3
     float z;
 };
 
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-class CombatBehaviorEventSink_140898a90
+class LocalCombatBehaviorEventSink
 {
 public:
-    CombatBehaviorEventSink_140898a90() { CombatBehaviorEventSink_ctor_CombatBehaviorRangedGun(this); }
+    LocalCombatBehaviorEventSink() { CombatBehaviorEventSink_ctor_CombatBehaviorGunReload(this); }
 
     uint8_t unk00;
 };
 
-class CombatBehaviorGunReloadBehindCover_140898a90
+class LocalCombatBehaviorGunReloadBehindCover
 {
 public:
-    CombatBehaviorGunReloadBehindCover_140898a90()
+    LocalCombatBehaviorGunReloadBehindCover()
     {
-        kPosition.x = NiPoint3_ZERO_2;
+        kPosition.x = NiPoint3_ZERO;
         kPosition.y = NiPoint3_ZERO_y;
         kPosition.z = NiPoint3_ZERO_z;
     }
 
     uint8_t unk00;
-    CombatBehaviorEventSink_140898a90 kEventSink;
+    LocalCombatBehaviorEventSink kEventSink;
     CombatObjectPointer spTarget;
     NiPoint3 kPosition;
     uint32_t unk1c;
 };
 
-class CombatBehaviorStack_140898a90
+class LocalCombatBehaviorStack
 {
 public:
     char* Allocate(uint32_t auiSize)
@@ -3494,23 +3494,23 @@ public:
 class CombatBehaviorThread
 {
 public:
-    CombatBehaviorStack_140898a90 kStack;
+    LocalCombatBehaviorStack kStack;
     uint8_t unk10[0x110];
     uint32_t uiCurrent;
 };
 
-class CombatBehaviorTreeNodeObjectBase_140898a90
+class LocalCombatBehaviorTreeNodeObjectBase
 {
 public:
-    void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorRangedGun_3(CombatBehaviorThread* apThread, BGSLoadGameBuffer_140898a90* apLoadGameBuffer);
+    void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunReloadBehindCover(CombatBehaviorThread* apThread, LocalBGSLoadGameBuffer* apLoadGameBuffer);
 };
 
 // Pushes a fresh node object onto the thread stack, then restores its target and position from the save.
-void CombatBehaviorTreeNodeObjectBase_140898a90::CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorRangedGun_3(CombatBehaviorThread* apThread, BGSLoadGameBuffer_140898a90* apLoadGameBuffer)
+void LocalCombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunReloadBehindCover(CombatBehaviorThread* apThread, LocalBGSLoadGameBuffer* apLoadGameBuffer)
 {
-    new (apThread->kStack.Allocate(sizeof(CombatBehaviorGunReloadBehindCover_140898a90))) CombatBehaviorGunReloadBehindCover_140898a90;
-    CombatBehaviorGunReloadBehindCover_140898a90* pData = reinterpret_cast<CombatBehaviorGunReloadBehindCover_140898a90*>(apThread->kStack.pBuffer + apThread->uiCurrent);
-    pData->spTarget = CombatObjectT_Load_CombatObject(apLoadGameBuffer);
+    new (apThread->kStack.Allocate(sizeof(LocalCombatBehaviorGunReloadBehindCover))) LocalCombatBehaviorGunReloadBehindCover;
+    LocalCombatBehaviorGunReloadBehindCover* pData = reinterpret_cast<LocalCombatBehaviorGunReloadBehindCover*>(apThread->kStack.pBuffer + apThread->uiCurrent);
+    pData->spTarget = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &pData->kPosition, sizeof(NiPoint3), sizeof(float));
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorRangedGun_3
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunReloadBehindCover

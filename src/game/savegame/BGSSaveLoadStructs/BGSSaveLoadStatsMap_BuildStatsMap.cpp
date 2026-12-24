@@ -124,7 +124,7 @@ public:
 };
 
 struct BSTScatterTableSentinel;
-extern BSTScatterTableSentinel BSTScatterTableKernel_deadbeef_227;
+extern BSTScatterTableSentinel BSTScatterTableKernel_deadbeef_BGSFormChanges_BSTScatterTableScrapAllocator;
 
 struct BSTScatterTableDefaultKVStorage {};
 
@@ -178,7 +178,7 @@ public:
         uiSize = 0;
         uiFree = 0;
         uiLastFree = 0;
-        pEOL = reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_227);
+        pEOL = reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_BGSFormChanges_BSTScatterTableScrapAllocator);
     }
 
     static unsigned int Hash(const KeyType& aKey) { return Traits::HashPolicy::Hash(aKey); }
@@ -565,16 +565,16 @@ extern void TESForm_SetPersistentFlag(TESForm* self, bool abValue);
 extern TESForm* TESForm_GetFormByNumericID(unsigned int aiSearchID);
 extern void TESForm_InitItem(TESForm* self);
 
-extern BGSSaveLoadGame* pSaveLoadGame_2;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
-extern TESForm* pLastLoadedWorld_2;
-extern FORM_ENUM_STRING formEnumString_2[];
+extern BGSSaveLoadGame* pSaveLoadGame;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern TESForm* pLastLoadedWorld;
+extern FORM_ENUM_STRING formEnumString[];
 extern unsigned int cSaveGameFormTypes[];
 extern unsigned int iSaveGameFormTypeCount;
 extern const char* BGSSaveLoadGlobalData_pGlobalDataInitialNames[];
 extern const char* BGSSaveLoadGlobalData_pGlobalDataStandardNames[];
 extern const char* BGSSaveLoadGlobalData_pGlobalDataFinalNames[];
-extern BGSSaveLoadManager* pSaveLoadManager_2;
+extern BGSSaveLoadManager* pSaveLoadManager;
 extern __declspec(thread) bool TESDataHandler_bSaveLoad;
 
 inline ENUM_FORM_ID GetSavedFormType(const BGSSaveLoadFormInfo* apFormInfo) {
@@ -598,14 +598,14 @@ inline void BGSSaveLoadStatsMap::AddUnloadedForm(TESForm* apForm, const BGSFormC
     TESObjectREFR* pRef = apForm->IsReference();
     if (pRef) {
         TESForm_SetPersistentFlag(pRef, true);
-        pRef->spExtraList->SetPersistentCell(static_cast<TESWorldSpace*>(BSTSingletonSDMBase_pinstanceS_17->GetFormOfTypeAtIndex(0x4a, 0))->GetPersistentCell());
+        pRef->spExtraList->SetPersistentCell(static_cast<TESWorldSpace*>(BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetFormOfTypeAtIndex(0x4a, 0))->GetPersistentCell());
     }
-    pSaveLoadGame_2->LoadForm(apForm);
-    pSaveLoadGame_2->InitForms(false);
+    pSaveLoadGame->LoadForm(apForm);
+    pSaveLoadGame->InitForms(false);
     BGSSaveFormBuffer saveFormBuffer;
     BGSChangeFlags changeFlags = arChanges.ChangeFlags;
     saveFormBuffer.iBufferPosition = 0;
-    saveFormBuffer.SetHeader(GetFormID(apForm), changeFlags, GetFormType(apForm), pSaveLoadManager_2->GetMinorVersion());
+    saveFormBuffer.SetHeader(GetFormID(apForm), changeFlags, GetFormType(apForm), pSaveLoadManager->GetMinorVersion());
     saveFormBuffer.pForm = apForm;
     BGSSaveLoadInitialData::SaveInitialData(&saveFormBuffer, apForm, changeFlags);
     apForm->SaveGame(&saveFormBuffer);
@@ -624,30 +624,30 @@ void BGSSaveLoadStatsMap::BuildStatsMap() {
 
     if (uiOutputStats & 1) {
         BGSSaveLoadGameUtil::BuildStatsFunctor buildStatsFunctor(this, &saveFormBuffer);
-        pSaveLoadGame_2->pChangesMap->table.ForEach(buildStatsFunctor);
+        pSaveLoadGame->pChangesMap->table.ForEach(buildStatsFunctor);
     }
 
     if (QOutputUnloadedForms()) {
         BGSSaveLoadGameUtil::UnloadedFormsFunctor unloadedFormsFunctor;
-        pSaveLoadGame_2->pChangesMap->table.ForEach(unloadedFormsFunctor);
+        pSaveLoadGame->pChangesMap->table.ForEach(unloadedFormsFunctor);
 
         TESDataHandler_bSaveLoad = true;
-        TESFile* pMasterFile = BSTSingletonSDMBase_pinstanceS_17->GetCompiledFile(0)->GetThreadSafeFile(0x4000);
+        TESFile* pMasterFile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetCompiledFile(0)->GetThreadSafeFile(0x4000);
         pMasterFile->TESRewind(true);
-        pLastLoadedWorld_2 = 0;
+        pLastLoadedWorld = 0;
         while (pMasterFile->NextForm(true)) {
             unsigned int iFormID = pMasterFile->m_currentform.iFormID;
             BGSFormChanges changes;
             if (unloadedFormsFunctor.UnloadedForms.table.GetAt(iFormID, changes)) {
-                BSTSingletonSDMBase_pinstanceS_17->ConstructObject(pMasterFile, true, 0, true);
+                BSTSingletonSDMBase_pinstanceS_TESDataHandler->ConstructObject(pMasterFile, true, 0, true);
                 TESForm* pForm = TESForm_GetFormByNumericID(iFormID);
-                pSaveLoadGame_2->iGlobalFlags |= 2;
+                pSaveLoadGame->iGlobalFlags |= 2;
                 TESForm_InitItem(pForm);
-                pSaveLoadGame_2->iGlobalFlags &= ~2;
+                pSaveLoadGame->iGlobalFlags &= ~2;
                 AddUnloadedForm(pForm, changes);
                 unloadedFormsFunctor.UnloadedForms.table.RemoveAt(iFormID);
-            } else if (pMasterFile->m_currentform.form == formEnumString_2[74].uiFormCode) {
-                pLastLoadedWorld_2 = TESForm_GetFormByNumericID(pMasterFile->m_currentform.iFormID);
+            } else if (pMasterFile->m_currentform.form == formEnumString[74].uiFormCode) {
+                pLastLoadedWorld = TESForm_GetFormByNumericID(pMasterFile->m_currentform.iFormID);
             }
         }
         TESDataHandler_bSaveLoad = false;
@@ -659,7 +659,7 @@ void BGSSaveLoadStatsMap::BuildStatsMap() {
                 iFormID = it.pEntry->key;
                 changes = it.pEntry->value;
             }
-            if (BSTSingletonSDMBase_pinstanceS_17->IsFormIDCreated(iFormID)) {
+            if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(iFormID)) {
                 ReferenceInitialData refData;
                 INITIAL_DATA_TYPE eType = BGSSaveLoadInitialData::GetInitialDataType(
                     iFormID, GetSavedFormType(changes.UnloadedFormBuffer.pBuffer), changes.ChangeFlags);

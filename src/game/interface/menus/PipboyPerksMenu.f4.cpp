@@ -3,13 +3,13 @@
 #include "MemoryManager.h"
 
 // @f4 0x140b98930
-namespace ns_lambda_9e60007a_operator_call {
+namespace ns_PipboyPerksMenu_lambda_9e60007a_operator_call {
 // Builds a Scaleform object for one Pipboy perk entry that is shown and has
 // a rank (clip, file, ranks, text, per-rank descriptions) and appends it to
 // a Scaleform array.
 
 struct GFxValue;
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const char* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 
 struct FixedText
 {
@@ -66,7 +66,7 @@ struct PipboyObject
     {
         MemberValue* result = 0;
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, name.data, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, name.data, 0);
         if (entries) {
             MemberEntry* entry = FindEntry(name.data, hash);
             if (entry)
@@ -83,9 +83,9 @@ struct ObjectWithValue28
 };
 
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const char* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 const char* BSFixedStringCS_QString(const FixedText* text);
-extern const char string_2[];
+extern const char str_empty[];
 extern char MemoryManager_Instance_cbuffer[];
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -114,7 +114,7 @@ struct TextBuffer
     uint16_t length;             // 08
     uint16_t capacity;           // 0A
 
-    const char* c_str() const { return data ? data : string_2; }
+    const char* c_str() const { return data ? data : str_empty; }
 
     void Copy(const TextBuffer& source)
     {
@@ -154,14 +154,14 @@ struct TextBase_BSFixedStringCS_dtor : FixedText
     ~TextBase_BSFixedStringCS_dtor();
 };
 
-struct TextCopy_BSFixedStringCS_ctor_BSFixedString : TextBase_BSFixedStringCS_dtor
+struct TextCopy_BSFixedStringCS_ctor_2 : TextBase_BSFixedStringCS_dtor
 {
-    TextCopy_BSFixedStringCS_ctor_BSFixedString(const TextCopy_BSFixedStringCS_ctor_BSFixedString& source);
+    TextCopy_BSFixedStringCS_ctor_2(const TextCopy_BSFixedStringCS_ctor_2& source);
 };
 
-struct TextRef_BSFixedStringCS_ctor_BSFixedString_2 : TextBase_BSFixedStringCS_dtor
+struct TextRef_BSFixedStringCS_ctor_3 : TextBase_BSFixedStringCS_dtor
 {
-    TextRef_BSFixedStringCS_ctor_BSFixedString_2(const FixedText& source);
+    TextRef_BSFixedStringCS_ctor_3(const FixedText& source);
     const char* c_str() const { return BSFixedStringCS_QString(this); }
 };
 void Scaleform_GFx_Movie_CreateArray(void* movie, GFxValue* out);
@@ -258,9 +258,9 @@ struct EntryContext
 
 ObjectWithValue28* PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(PipboyObject* object, FixedText* name);
 PrimitiveValue<uint32_t>* PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(PipboyObject* object, FixedText* name);
-PrimitiveValue<TextCopy_BSFixedStringCS_ctor_BSFixedString>* PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu(PipboyObject* object, FixedText* name);
+PrimitiveValue<TextCopy_BSFixedStringCS_ctor_2>* PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu(PipboyObject* object, FixedText* name);
 
-int lambda_9e60007a_operator_call(EntryContext* ctx, PipboyObject* object)
+int PipboyPerksMenu_lambda_9e60007a_operator_call(EntryContext* ctx, PipboyObject* object)
 {
     bool shown = FindMember<bool>(object, PipboyPerksData_PerkChainListVisibilityKeySC)->value;
     uint32_t rank = FindMember<uint32_t>(object, PipboyPerksData_PerkChainRankKeySC)->value;
@@ -270,10 +270,10 @@ int lambda_9e60007a_operator_call(EntryContext* ctx, PipboyObject* object)
         ObjectWithValue28* descriptions = PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(object, &PipboyPerksData_PerkChainPerksKeySC);
         uint32_t maxRank = PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(object, &PipboyPerksData_PerkChainMaxRankKeySC)->value;
         entry.SetMember("clipName", PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(object, &PipboyPerksData_PerkChainClipKeySC)->value);
-        entry.SetMember("SWFFile", TextRef_BSFixedStringCS_ctor_BSFixedString_2(PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu(object, &PipboyPerksData_PerkChainSWFFileKeySC)->GetValue()).c_str());
+        entry.SetMember("SWFFile", TextRef_BSFixedStringCS_ctor_3(PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu(object, &PipboyPerksData_PerkChainSWFFileKeySC)->GetValue()).c_str());
         entry.SetMember("rank", rank);
         entry.SetMember("maxRank", maxRank);
-        entry.SetMember("text", TextRef_BSFixedStringCS_ctor_BSFixedString_2(PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu(object, &PipboyPerksData_PerkChainNameKeySC)->GetValue()).c_str());
+        entry.SetMember("text", TextRef_BSFixedStringCS_ctor_3(PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu(object, &PipboyPerksData_PerkChainNameKeySC)->GetValue()).c_str());
         entry.SetMember("available", rank < maxRank);
         GFxValue list;
         GFxValue description;
@@ -295,4 +295,4 @@ int lambda_9e60007a_operator_call(EntryContext* ctx, PipboyObject* object)
     }
     return 1;
 }
-}   // namespace ns_lambda_9e60007a_operator_call
+}   // namespace ns_PipboyPerksMenu_lambda_9e60007a_operator_call

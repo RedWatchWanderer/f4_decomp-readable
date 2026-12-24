@@ -186,7 +186,7 @@ struct BSTScatterTableTraits
     typedef TAllocator AllocatorType;
 };
 
-extern unsigned char BSTScatterTableKernel_deadbeef_360[];
+extern unsigned char BSTScatterTableKernel_deadbeef_BSFixedString_uint[];
 
 // src: PDB 1.10.155 (class template BSTScatterTableKernel: the bases, the members, the constructor,
 // QTerminatorAddr, HashToIndex and GetAt; SetAt is declared only, where the game's copy is)
@@ -207,7 +207,7 @@ public:
 
     static EntryType* QTerminatorAddr()
     {
-        return reinterpret_cast<EntryType*>(BSTScatterTableKernel_deadbeef_360);
+        return reinterpret_cast<EntryType*>(BSTScatterTableKernel_deadbeef_BSFixedString_uint);
     }
 
     unsigned int HashToIndex(unsigned int auiHashValue) const { return auiHashValue & (uiSize - 1); }

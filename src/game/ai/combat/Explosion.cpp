@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/Explosion in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESObjectREFR.h"
@@ -8,8 +10,16 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSSimpleList.h"
+#include "NiRefObject.h"
+#include "TESForm.h"
+#include <stddef.h>
 #include "NiPoint3.h"
+#include "hkPlanarPrelude.h"
+#include <xmmintrin.h>
+#include <emmintrin.h>
 #include "BSHandleRefObject.h"
+#include <utility>
+#include "havok_base.h"
 #include <float.h>
 #include <atomic>
 #include <stdint.h>
@@ -17,20 +27,20 @@
 #include <cstring>
 
 // @f4 0x140fa9b50
-namespace ns_lambda_3917b636_operator_call_Explosion {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_Explosion_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_Explosion(unsigned int* apValue, void** appObject)
+bool Explosion_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_Explosion
+}   // namespace ns_Explosion_lambda_3917b636_operator_call
 
 // @f4 0x140fa9ba0
-namespace ns_lambda_4b841932_operator_call_Explosion {
+namespace ns_Explosion_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -38,26 +48,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_Explosion(void* context, ManagedObject* const& object)
+bool Explosion_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_Explosion
+}   // namespace ns_Explosion_lambda_4b841932_operator_call
 
 // @f4 0x140fa9c10
-namespace ns_lambda_b4f61d57_operator_call_Explosion {
+namespace ns_Explosion_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -70,7 +80,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_Explosion(FlagHolder14b5* self, void* unused, void* arg)
+int Explosion_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -81,11 +91,11 @@ int lambda_b4f61d57_operator_call_Explosion(FlagHolder14b5* self, void* unused, 
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_Explosion
+}   // namespace ns_Explosion_lambda_b4f61d57_operator_call
 
 // @f4 0x140fa9c70
-namespace ns_lambda_8070c6ed_operator_call_Explosion {
-// lambda_8070c6ed_operator_call_Explosion: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
+namespace ns_Explosion_lambda_8070c6ed_operator_call {
+// Explosion_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
 
@@ -104,17 +114,17 @@ struct Callback {
     bool*              result;   // 00
     Checker* checker;  // 08
 
-    uint32_t lambda_8070c6ed_operator_call_Explosion(void* a_key, Item* a_item);
+    uint32_t Explosion_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::lambda_8070c6ed_operator_call_Explosion(void* a_key, Item* a_item)
+uint32_t Callback::Explosion_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
         *result &= checker->Unk04(a_item);
     }
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_Explosion
+}   // namespace ns_Explosion_lambda_8070c6ed_operator_call
 
 // @f4 0x140fa9cb0
 namespace ns_IExplosionFactory_dtor {
@@ -137,42 +147,42 @@ void IExplosionFactory::IExplosionFactory_dtor()
 
 // @f4 0x140fa9cd0
 namespace ns_IExplosionFactory_GetFactory {
-extern uint8_t bExplosionFactoriesInitialized_Explosion;
-extern uint64_t pExplosionFactoriesA_Explosion;
+extern uint8_t bExplosionFactoriesInitialized;
+extern uint64_t pExplosionFactoriesA;
 extern uint64_t pExplosionFactoriesA_1;
 
 uint64_t IExplosionFactory_GetFactory(uint8_t index)
 {
-    if (bExplosionFactoriesInitialized_Explosion == 0)
+    if (bExplosionFactoriesInitialized == 0)
     {
-        bExplosionFactoriesInitialized_Explosion = 1;
-        pExplosionFactoriesA_Explosion = 0;
+        bExplosionFactoriesInitialized = 1;
+        pExplosionFactoriesA = 0;
         pExplosionFactoriesA_1 = 0;
     }
     if (index < 2)
-        return (&pExplosionFactoriesA_Explosion)[index];
+        return (&pExplosionFactoriesA)[index];
     return 0;
 }
 }   // namespace ns_IExplosionFactory_GetFactory
 
 // @f4 0x140fa9d10
 namespace ns_IExplosionFactory_RegisterFactory {
-extern uint8_t bExplosionFactoriesInitialized_Explosion;
-extern uint64_t pExplosionFactoriesA_Explosion;
+extern uint8_t bExplosionFactoriesInitialized;
+extern uint64_t pExplosionFactoriesA;
 extern uint64_t pExplosionFactoriesA_1;
 
 void IExplosionFactory_RegisterFactory(uint8_t index, uint64_t value)
 {
-    if (bExplosionFactoriesInitialized_Explosion == 0)
+    if (bExplosionFactoriesInitialized == 0)
     {
-        bExplosionFactoriesInitialized_Explosion = 1;
-        pExplosionFactoriesA_Explosion = 0;
+        bExplosionFactoriesInitialized = 1;
+        pExplosionFactoriesA = 0;
         pExplosionFactoriesA_1 = 0;
     }
 
     if (index < 2)
     {
-        uint64_t* slots = &pExplosionFactoriesA_Explosion;
+        uint64_t* slots = &pExplosionFactoriesA;
         slots[index] = value;
     }
 }
@@ -180,18 +190,18 @@ void IExplosionFactory_RegisterFactory(uint8_t index, uint64_t value)
 
 // @f4 0x140fa9d50
 namespace ns_IExplosionFactory_UnregisterFactory {
-extern bool bExplosionFactoriesInitialized_Explosion;
-extern void* pExplosionFactoriesA_Explosion[2];
+extern bool bExplosionFactoriesInitialized;
+extern void* pExplosionFactoriesA[2];
 
 void IExplosionFactory_UnregisterFactory(uint8_t index)
 {
-    if (!bExplosionFactoriesInitialized_Explosion)
+    if (!bExplosionFactoriesInitialized)
     {
-        bExplosionFactoriesInitialized_Explosion = true;
-        memset(pExplosionFactoriesA_Explosion, 0, sizeof(pExplosionFactoriesA_Explosion));
+        bExplosionFactoriesInitialized = true;
+        memset(pExplosionFactoriesA, 0, sizeof(pExplosionFactoriesA));
     }
     if (index < 2)
-        pExplosionFactoriesA_Explosion[index] = 0;
+        pExplosionFactoriesA[index] = 0;
 }
 }   // namespace ns_IExplosionFactory_UnregisterFactory
 
@@ -211,7 +221,7 @@ struct HandleSource
 
 struct HandleValueMap
 {
-	void BSTArray_Add_Explosion(const ObjectRefHandle& a_handle, float a_value) throw();
+	void BSTArray_Add_Manager(const ObjectRefHandle& a_handle, float a_value) throw();
 };
 
 struct LockedSpinLock : BSSpinLock
@@ -267,20 +277,20 @@ void HandleValueTable::Explosion_Manager_AddTransientRef(HandleSource* a_source,
 {
 	SpinLockGuard guard(&lock);
 	ObjectRefHandle handle;
-	values.BSTArray_Add_Explosion(*a_source->TESObjectREFR_GetHandle(&handle), a_value);
+	values.BSTArray_Add_Manager(*a_source->TESObjectREFR_GetHandle(&handle), a_value);
 }
 }   // namespace ns_Explosion_Manager_AddTransientRef
 
 // @f4 0x140faa140
-namespace ns_Explosion_Manager_Update_void {
+namespace ns_Explosion_Manager_Update {
 extern float appTimer_fDelta;
 void Explosion_Manager_Update_float(void*, float);
 
-void Explosion_Manager_Update_void(void* apArg1)
+void Explosion_Manager_Update(void* apArg1)
 {
     Explosion_Manager_Update_float(apArg1, appTimer_fDelta);
 }
-}   // namespace ns_Explosion_Manager_Update_void
+}   // namespace ns_Explosion_Manager_Update
 
 // @f4 0x140faa620
 namespace ns_Explosion_Manager_LoadGame {
@@ -374,7 +384,7 @@ equal:
 }   // namespace ns_operator_eq_Explosion
 
 // @f4 0x140faa830
-namespace ns_Explosion_ctor_void {
+namespace ns_Explosion_ctor {
 struct Explosion
 {
     void* vt0;
@@ -425,34 +435,34 @@ struct Explosion
     uint32_t uiFlags;
 };
 
-extern void* Explosion_vftable[];
-extern void* Explosion_vftable_2[];
-extern void* Explosion_vftable_3[];
-extern void* Explosion_vftable_4[];
-extern void* Explosion_vftable_5[];
-extern void* Explosion_vftable_6[];
-extern void* Explosion_vftable_7[];
-extern void* Explosion_vftable_8[];
-extern float NiPoint3_ZERO_2;
+extern void* Explosion_vftable_TESForm[];
+extern void* Explosion_vftable_BSHandleRefObject[];
+extern void* Explosion_vftable_BSActiveGraphIfInactiveEvent[];
+extern void* Explosion_vftable_BSAnimationGraphEvent[];
+extern void* Explosion_vftable_BGSInventoryListEvent[];
+extern void* Explosion_vftable_IAnimationGraphManagerHolder[];
+extern void* Explosion_vftable_IKeywordFormBase[];
+extern void* Explosion_vftable_ActorValueOwner[];
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
 void TESObjectREFR_ctor(void*) throw();
 void hknpClosestUniqueBodyIdHitCollector_ctor(void*);
 void BSTArrayBase_ctor(void*) throw();
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void*, void*, void*);
+void BGSObjectInstance_ctor_TESForm(void*, void*, void*);
 
-Explosion* Explosion_ctor_void(Explosion* apExplosion)
+Explosion* Explosion_ctor(Explosion* apExplosion)
 {
     TESObjectREFR_ctor(apExplosion);
-    apExplosion->vt0 = (void*)Explosion_vftable;
-    (&apExplosion->vt20)[0] = (void*)Explosion_vftable_2;
-    apExplosion->vt30 = (void*)Explosion_vftable_3;
-    apExplosion->vt38 = (void*)Explosion_vftable_4;
-    apExplosion->vt40 = (void*)Explosion_vftable_5;
-    (&apExplosion->vt48)[0] = (void*)Explosion_vftable_6;
-    apExplosion->vt50 = (void*)Explosion_vftable_7;
-    (&apExplosion->vt58)[0] = (void*)Explosion_vftable_8;
+    apExplosion->vt0 = (void*)Explosion_vftable_TESForm;
+    (&apExplosion->vt20)[0] = (void*)Explosion_vftable_BSHandleRefObject;
+    apExplosion->vt30 = (void*)Explosion_vftable_BSActiveGraphIfInactiveEvent;
+    apExplosion->vt38 = (void*)Explosion_vftable_BSAnimationGraphEvent;
+    apExplosion->vt40 = (void*)Explosion_vftable_BGSInventoryListEvent;
+    (&apExplosion->vt48)[0] = (void*)Explosion_vftable_IAnimationGraphManagerHolder;
+    apExplosion->vt50 = (void*)Explosion_vftable_IKeywordFormBase;
+    (&apExplosion->vt58)[0] = (void*)Explosion_vftable_ActorValueOwner;
     hknpClosestUniqueBodyIdHitCollector_ctor(0x110 + (((((int8_t*)apExplosion)))));
     apExplosion->hExplosionDBHandle = 0;
     apExplosion->fAge = 0;
@@ -473,12 +483,12 @@ Explosion* Explosion_ctor_void(Explosion* apExplosion)
     (&apExplosion->hExplodedRef)[0] = 0;
     apExplosion->pCaster = 0;
     (&apExplosion->spActorCause)[0] = 0;
-    BGSObjectInstance_ctor_TESForm_TBO_InstanceData(0x5b0 + (((char*)apExplosion)), (void*)0, (void*)0);
+    BGSObjectInstance_ctor_TESForm(0x5b0 + (((char*)apExplosion)), (void*)0, (void*)0);
     apExplosion->iFrameCount = 0;
-    (&apExplosion->ClosestPointX)[0] = NiPoint3_ZERO_2;
+    (&apExplosion->ClosestPointX)[0] = NiPoint3_ZERO;
     apExplosion->ClosestPointY = NiPoint3_ZERO_y;
     apExplosion->ClosestPointZ = NiPoint3_ZERO_z;
-    (&apExplosion->ClosestPointNormalX)[0] = NiPoint3_ZERO_2;
+    (&apExplosion->ClosestPointNormalX)[0] = NiPoint3_ZERO;
     apExplosion->ClosestPointNormalY = NiPoint3_ZERO_y;
     apExplosion->ClosestPointNormalZ = NiPoint3_ZERO_z;
     (&apExplosion->fCalculatedDamage)[0] = -1.0f;
@@ -486,7 +496,277 @@ Explosion* Explosion_ctor_void(Explosion* apExplosion)
     apExplosion->uiFlags = 0;
     return apExplosion;
 }
-}   // namespace ns_Explosion_ctor_void
+}   // namespace ns_Explosion_ctor
+
+// @f4 0x140fab6c0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_Explosion_dtor {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+template <class T> class NiPointer {
+public:
+  ~NiPointer() {
+    if (m_pObject)
+      m_pObject->DecRefCount();
+  }
+  T *m_pObject;
+};
+
+template <class T> class BSTSmartPointer {
+public:
+  ~BSTSmartPointer() {
+    T *pObject = pPtr;
+    if (pObject && _InterlockedDecrement(&pObject->uiRefCount) == 0)
+      delete pObject;
+  }
+  T *pPtr;
+};
+
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+  ~BSTArray() { Clear(); }
+  void Clear() {
+    T *pItems = static_cast<T *>(data);
+    if (pItems) {
+      uint32_t uiCount = size;
+      for (uint32_t i = 0; i < uiCount; ++i)
+        pItems[i].~T();
+      Deallocate();
+      size = 0;
+    }
+  }
+};
+
+class BSTSmallArrayHeapAllocatorCore {
+public:
+  void Deallocate();
+  uint32_t uiAllocSize;
+};
+template <int Bytes>
+class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
+public:
+  union {
+    void *pHeap;
+    char Local[Bytes];
+  };
+  void *GetBuffer() { return (uiAllocSize & 0x80000000) ? Local : pHeap; }
+};
+template <class T, int N>
+class BSTSmallArray : public BSTSmallArrayHeapAllocator<sizeof(T) * N>,
+                      public BSTArrayBase {
+public:
+  ~BSTSmallArray() {
+    if (this->GetBuffer()) {
+      this->Deallocate();
+      size = 0;
+    }
+  }
+};
+
+namespace BSResource {
+struct EntryBase;
+struct EntryDBBaseUtil {
+  static bool ReleaseEntryAction(EntryBase *apEntry);
+};
+template <class DB> class RHandleType {
+public:
+  ~RHandleType() {
+    EntryBase *entry = pEntry;
+    if (entry)
+      DB::Release(entry);
+  }
+  EntryBase *pEntry;
+};
+} // namespace BSResource
+
+struct ModelEntryQueue {
+  char data[0x18];
+};
+extern void BSResource_EntryQueue_Push_NiNode(ModelEntryQueue *self,
+                          BSResource::EntryBase *apEntry);
+struct ModelEntryDB {
+  char pad[0x88700];
+  struct {
+    ModelEntryQueue Buckets[512];
+    volatile unsigned int uiStep;
+    void Push(BSResource::EntryBase *apEntry, unsigned int auiStepDelay) {
+      auiStepDelay += uiStep;
+      auiStepDelay &= 511;
+      BSResource_EntryQueue_Push_NiNode(&Buckets[auiStepDelay], apEntry);
+    }
+  } ReleaseQueueData;
+  static void Release(BSResource::EntryBase *apEntry);
+};
+extern ModelEntryDB *BSTSingletonSDMBase_pinstanceS_BSModelDB;
+inline void ModelEntryDB::Release(BSResource::EntryBase *apEntry) {
+  ModelEntryDB *db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
+  if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(apEntry))
+    db->ReleaseQueueData.Push(apEntry, 511);
+}
+
+extern __declspec(thread) unsigned etMemContextS;
+struct MemoryContext {
+  unsigned previous;
+  explicit MemoryContext(unsigned current) : previous(etMemContextS) {
+    etMemContextS = current;
+  }
+  ~MemoryContext() { etMemContextS = previous; }
+};
+class BSHandleRefObject : public NiRefObject {};
+struct BSActiveGraphIfInactiveEvent;
+struct BSAnimationGraphEvent;
+namespace BGSInventoryListEvent {
+struct Event;
+}
+template <class Event> class BSTEventSink {
+public:
+  virtual ~BSTEventSink();
+};
+class IAnimationGraphManagerHolder {
+public:
+  virtual ~IAnimationGraphManagerHolder();
+};
+class IKeywordFormBase {
+public:
+  virtual ~IKeywordFormBase();
+};
+class ActorValueOwner {
+public:
+  virtual ~ActorValueOwner();
+};
+class TESObjectREFR : public TESForm,
+                      public BSHandleRefObject,
+                      public BSTEventSink<BSActiveGraphIfInactiveEvent>,
+                      public BSTEventSink<BSAnimationGraphEvent>,
+                      public BSTEventSink<BGSInventoryListEvent::Event>,
+                      public IAnimationGraphManagerHolder,
+                      public IKeywordFormBase,
+                      public ActorValueOwner {
+  char referenceState[0xb0];
+
+protected:
+  virtual ~TESObjectREFR();
+};
+
+class hknpUniqueBodyIdHitCollector {
+public:
+  virtual ~hknpUniqueBodyIdHitCollector();
+  char hitBuffer[0x408];
+};
+class BSSoundHandle {
+public:
+  unsigned iSoundID;
+  bool bAssumeSuccess;
+  unsigned char eState;
+};
+class ActorCause {
+public:
+  void DecRefCount();
+};
+struct ActorCausePtr {
+  ActorCause *pPtr;
+  void Clear() {
+    ActorCause *old = pPtr;
+    if (old) {
+      pPtr = 0;
+      old->DecRefCount();
+    }
+  }
+  ~ActorCausePtr() {
+    if (pPtr)
+      pPtr->DecRefCount();
+  }
+};
+class NonActorMagicCaster {
+public:
+  virtual ~NonActorMagicCaster();
+};
+class InstanceData {
+public:
+  virtual ~InstanceData();
+  long uiRefCount;
+};
+struct WeaponSourceData {
+  void *pObject;
+  BSTSmartPointer<InstanceData> spInstanceData;
+};
+
+template <class T> class TargetListOwner : public BSSimpleList<T> {
+public:
+  ~TargetListOwner();
+  __forceinline bool Empty() const { return !this->m_pkNext && !this->m_item; }
+  void PopFront();
+};
+class NiLight : public NiRefObject {};
+class hknpClosestUniqueBodyIdHitCollector
+    : public hknpUniqueBodyIdHitCollector {};
+class Explosion : public TESObjectREFR {
+public:
+  struct ExplodedLimb {
+    unsigned eLimb;
+    const class ActorValueInfo *pLimbCondition;
+    float fDistance;
+  };
+  class ExplosionTarget {
+  public:
+    unsigned hRef, uiFlags;
+    float fHitFromExplosionSqrLen;
+    BSTArray<ExplodedLimb> LimbArray;
+    static void operator delete(void *p) {
+      MemoryManager::Instance().Deallocate(p, false);
+    }
+  };
+  virtual ~Explosion() throw();
+  hknpClosestUniqueBodyIdHitCollector Collector;
+  BSResource::RHandleType<ModelEntryDB> hExplosionDBHandle;
+  float fAge, f3dLifetime, fAudioLifetime, fBuildTime, fInnerRadius,
+      fOuterRadius, fImageSpaceRadius, fDamageMult;
+  TargetListOwner<ExplosionTarget *> TargetList;
+  BSTSmallArray<BSSoundHandle, 4> SoundHandleA;
+  NiPointer<NiLight> spLight;
+  unsigned hOwner, hExplodedRef, hCreatedRef;
+  ActorCausePtr spActorCause;
+  NonActorMagicCaster *pCaster;
+  WeaponSourceData WeaponSource;
+};
+extern void BSSimpleList_Explosion_ExplosionTarget_dtor(BSSimpleList<Explosion::ExplosionTarget *> *);
+
+template <class T> inline void TargetListOwner<T>::PopFront() {
+  BSSimpleList<T> *next = this->m_pkNext;
+  if (next) {
+    this->m_pkNext = next->m_pkNext;
+    this->m_item = next->m_item;
+    next->m_pkNext = 0;
+    BSSimpleList_Explosion_ExplosionTarget_dtor(next);
+    MemoryManager::Instance().Deallocate(next, false);
+  } else {
+    this->m_item = 0;
+  }
+}
+
+template <class T> inline TargetListOwner<T>::~TargetListOwner() {
+  BSSimpleList_Explosion_ExplosionTarget_dtor(this);
+}
+
+// src: PC_PDB_2019 0x140fab6c0
+Explosion::~Explosion() throw() {
+  {
+    MemoryContext context(93);
+    TargetListOwner<ExplosionTarget *> &targets = TargetList;
+    while (!targets.Empty()) {
+      delete targets.m_item;
+      targets.PopFront();
+    }
+    spActorCause.Clear();
+    if (pCaster) {
+      delete pCaster;
+      pCaster = 0;
+    }
+  }
+}
+}   // namespace ns_Explosion_dtor
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140fac070
 namespace ns_Explosion_Kill {
@@ -948,24 +1228,24 @@ bool Explosion_GetAllowPromoteToPersistent(const ChainExplosion*)
 }   // namespace ns_Explosion_GetAllowPromoteToPersistent
 
 // @f4 0x140fac5f0
-namespace ns_Explosion_IsExplosion_Explosion {
+namespace ns_Explosion_IsExplosion {
 class ChainExplosion;
 
-ChainExplosion* Explosion_IsExplosion_Explosion(ChainExplosion* self)
+ChainExplosion* Explosion_IsExplosion(ChainExplosion* self)
 {
     return self;
 }
-}   // namespace ns_Explosion_IsExplosion_Explosion
+}   // namespace ns_Explosion_IsExplosion
 
 // @f4 0x140fac600
-namespace ns_Explosion_IsExplosion_Explosion_2 {
+namespace ns_Explosion_IsExplosion_2 {
 class ChainExplosion;
 
-ChainExplosion* Explosion_IsExplosion_Explosion_2(ChainExplosion* self)
+ChainExplosion* Explosion_IsExplosion_2(ChainExplosion* self)
 {
     return self;
 }
-}   // namespace ns_Explosion_IsExplosion_Explosion_2
+}   // namespace ns_Explosion_IsExplosion_2
 
 // @f4 0x140fac610
 namespace ns_Explosion_IsDistant {
@@ -1358,144 +1638,16 @@ void Explosion_InitLoadGame(StepBase* pSelf)
 
 // @f4 0x140facd70
 namespace ns_Explosion_FinishLoadGame {
-extern void* BSTSingletonSDMBase_pinstanceS_262;
+extern void* BSTSingletonSDMBase_pinstanceS_Explosion;
 void TESObjectREFR_FinishLoadGame(void*);
 void Explosion_Manager_Add(void*, void*);
 
 void Explosion_FinishLoadGame(void* apArg1)
 {
     TESObjectREFR_FinishLoadGame(apArg1);
-    Explosion_Manager_Add(BSTSingletonSDMBase_pinstanceS_262, apArg1);
+    Explosion_Manager_Add(BSTSingletonSDMBase_pinstanceS_Explosion, apArg1);
 }
 }   // namespace ns_Explosion_FinishLoadGame
-
-// @f4 0x140facda0
-namespace ns_Explosion_Revert {
-extern __declspec(thread) uint32_t etMemContextS_2;
-struct ScopedMemoryContext {
-  explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-  ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
-  uint32_t saved;
-};
-
-struct NiPoint3 {
-  float x, y, z;
-  void operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-  }
-};
-struct __declspec(align(16)) NiPoint3A : NiPoint3 {
-  void operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-  }
-};
-extern NiPoint3 NiPoint3_ZERO_2;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, uint32_t *apuiInitFence) throw();
-inline void MemoryFree(void *apMem) throw() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-  MemoryManager_Instance_cbuffer.Deallocate(apMem, false);
-}
-
-extern void BSTArrayBase_dtor(BSTArrayBase *self) throw();
-extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator *self) throw();
-extern void BSSimpleList_Explosion_ExplosionTarget_RemoveAll(void *self, void *apDeallocateFn, void *apArg) throw();
-
-template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-  ~BSTArray() throw() {
-    if (data) {
-      BSTArrayHeapAllocator::Deallocate();
-      size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-  }
-};
-
-class ActorCause {
-public:
-  void DecRefCount() throw();
-};
-
-template <class T> class BSTSmartPointer {
-public:
-  T *ptr;
-  void reset() throw() {
-    if (ptr) {
-      T *old = ptr;
-      ptr = 0;
-      old->DecRefCount();
-    }
-  }
-};
-
-class BGSLoadFormBuffer;
-
-class TESObjectREFR {
-public:
-  virtual void Revert(BGSLoadFormBuffer *apLoadGameBuffer) throw();
-  char refData[0x110 - 8];
-};
-
-class Explosion : public TESObjectREFR {
-public:
-  class ExplodedLimb;
-  class ExplosionTarget {
-  public:
-    uint32_t hRef;
-    uint32_t uiFlags;
-    float fHitFromExplosionSqrLen;
-    BSTArray<ExplodedLimb> LimbArray;
-    static void operator delete(void *apMem) throw() { MemoryFree(apMem); }
-  };
-
-  virtual void Revert(BGSLoadFormBuffer *apLoadGameBuffer);
-
-  char explosionData[0x544 - 0x110];
-  float fDamageMult;
-  BSSimpleList<ExplosionTarget *> TargetList;
-  char sounds[0x5a0 - 0x558];
-  BSTSmartPointer<ActorCause> spActorCause;
-  char sourceData[0x5d0 - 0x5a8];
-  NiPoint3A ClosestPoint;
-  NiPoint3A ClosestPointNormal;
-  float fCalculatedDamage;
-  float fScale;
-  uint32_t uiFlags;
-};
-
-// src: PC_PDB_2019 0x140facda0
-void Explosion::Revert(BGSLoadFormBuffer *apLoadGameBuffer) {
-  ScopedMemoryContext context(0x5d);
-  TESObjectREFR::Revert(apLoadGameBuffer);
-  uiFlags = 0;
-  spActorCause.reset();
-  fDamageMult = 1.0f;
-  ClosestPoint = NiPoint3_ZERO_2;
-  ClosestPointNormal = NiPoint3_ZERO_2;
-  while (TargetList.m_pkNext || TargetList.m_item) {
-    delete TargetList.m_item;
-    BSSimpleList<ExplosionTarget *> *pNext = TargetList.m_pkNext;
-    if (pNext) {
-      TargetList.m_pkNext = pNext->m_pkNext;
-      TargetList.m_item = pNext->m_item;
-      pNext->m_pkNext = 0;
-      BSSimpleList_Explosion_ExplosionTarget_RemoveAll(pNext, 0, 0);
-      MemoryFree(pNext);
-    } else {
-      TargetList.m_item = 0;
-    }
-  }
-}
-}   // namespace ns_Explosion_Revert
 
 // @f4 0x140fad0d0
 namespace ns_Explosion_GetOwnerActor {
@@ -1649,7 +1801,7 @@ struct Explosion : TESObjectREFR {
     SoundHandleArray SoundHandleA;  // 0x558
 };
 
-extern "C" void* TESObjectREFR_Get3D_void(void* object);
+extern "C" void* TESObjectREFR_Get3D(void* object);
 extern "C" void* BSAudioManager_QInstance();
 extern "C" float BSAudioManager_GetListenerDistance(void* manager, const void* point);
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* array, void* functor, unsigned int capacity, unsigned int itemSize);
@@ -1661,7 +1813,7 @@ extern "C" void BSSoundHandle_Play(void* handle);
 // Explosion::AddSound  // src: PC_PDB_2019 0x140faf950
 bool Explosion_AddSound(Explosion* self, const BGSSoundDescriptorForm& arSound)
 {
-    NiAVObject* object3D = (NiAVObject*)TESObjectREFR_Get3D_void(self);
+    NiAVObject* object3D = (NiAVObject*)TESObjectREFR_Get3D(self);
     float listenerDistance;
     if (object3D != nullptr) {
         const NiPoint3* point = &object3D->position;
@@ -2212,11 +2364,11 @@ Member* Owner::Explosion_GetMagicCaster() const
 
 // @f4 0x140faff70
 namespace ns_Explosion_Release3DRelatedData {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextSave {
-    explicit ContextSave(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSave(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
@@ -2467,6 +2619,815 @@ bool Explosion_OnAddCellPerformQueueReference(const ChainExplosion*)
 }
 }   // namespace ns_Explosion_OnAddCellPerformQueueReference
 
+// @f4 0x140fb11c0
+namespace ns_Explosion_lambda_675214b8_operator_call {
+struct Target;
+void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
+
+// Visits the target held by an iterator slot; tells the caller to continue.
+int Explosion_lambda_675214b8_operator_call(Target** slot)
+{
+    BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
+    return 1;
+}
+}   // namespace ns_Explosion_lambda_675214b8_operator_call
+
+// @f4 0x140fb11f0
+namespace ns_Explosion_lambda_573db4ab_operator_call {
+struct Target;
+void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
+
+// Visits the target held by an iterator slot; tells the caller to continue.
+int Explosion_lambda_573db4ab_operator_call(Target** slot)
+{
+    BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
+    return 1;
+}
+}   // namespace ns_Explosion_lambda_573db4ab_operator_call
+
+// @f4 0x140fb1280
+namespace ns_hknpClosestPointFuncs_convexVsConvex_Explosion {
+extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
+
+class hkcdVertex : public hkVector4f {};
+
+struct hkRelArrayVertices {
+    uint16_t m_size;
+    uint16_t m_offset;
+
+    __forceinline const hkcdVertex* begin() const
+    {
+        return reinterpret_cast<const hkcdVertex*>(reinterpret_cast<const uint8_t*>(this) + m_offset);
+    }
+};
+
+class __declspec(align(16)) hknpShape : public hkReferencedObject {
+public:
+    uint16_t m_flags;
+    uint8_t m_numShapeKeyBits;
+    uint8_t m_dispatchType;
+    float m_convexRadius;
+    uint64_t m_userData;
+    void* m_properties;
+
+    __forceinline const class hknpConvexShape* asConvexShape() const
+    {
+        return (m_flags & 1) ? reinterpret_cast<const class hknpConvexShape*>(this) : 0;
+    }
+};
+
+class hknpConvexShape : public hknpShape {
+public:
+    __declspec(align(16)) hkRelArrayVertices m_vertices;
+};
+
+struct hknpBodyId {
+    uint32_t m_serialAndIndex;
+
+    static __forceinline hknpBodyId invalid()
+    {
+        hknpBodyId id;
+        id.m_serialAndIndex = 0x7fffffff;
+        return id;
+    }
+};
+
+struct hkAabb16 {
+    uint16_t m_min[4];
+    uint16_t m_max[4];
+};
+
+class hknpBody {
+public:
+    hkTransformf m_transform;
+    uint32_t m_flags;
+    uint32_t m_collisionFilterInfo;
+    const hknpShape* m_shape;
+    hkAabb16 m_aabb;
+    hknpBodyId m_id;
+};
+
+struct hknpQueryFilterData {
+    uint16_t m_materialId;
+    uint32_t m_collisionFilterInfo;
+    uint64_t m_userData;
+};
+
+struct hknpCollisionQuery {
+    hkPadSpu<void*> m_filter;
+    hknpQueryFilterData m_filterData;
+    uint8_t m_levelOfDetail;
+};
+
+struct hknpClosestPointsQuery : public hknpCollisionQuery {
+    hkPadSpu<const hknpShape*> m_shape;
+    hkPadSpu<float> m_maxDistance;
+    hkPadSpu<const hknpBody*> m_body;
+};
+
+struct hknpShapeKeyPath {
+    uint32_t m_key;
+    int32_t m_size;
+};
+
+struct hknpShapeQueryInfo {
+    hkPadSpu<const hknpBody*> m_body;
+    hkPadSpu<const hknpShape*> m_rootShape;
+    hkPadSpu<const hknpShape*> m_parentShape;
+    hknpShapeKeyPath m_shapeKeyPath;
+    hkPadSpu<const hkTransformf*> m_shapeToWorld;
+    hkPadSpu<const void*> m_shapeKeyMask;
+    hkPadSpu<float> m_shapeConvexRadius;
+    hkPadSpu<uint32_t> m_shapeIsScaled;
+    hkPadSpu<uint32_t> m_shapeScaleMode;
+    hkVector4f m_shapeScale;
+    hkVector4f m_shapeScaleOffset;
+};
+
+struct hknpCollisionResult {
+    struct BodyInfo {
+        hknpBodyId m_bodyId;
+        uint16_t m_shapeMaterialId;
+        hkPadSpu<uint32_t> m_shapeKey;
+        hkPadSpu<uint32_t> m_shapeCollisionFilterInfo;
+        hkPadSpu<uint64_t> m_shapeUserData;
+
+        __forceinline BodyInfo()
+        {
+            m_bodyId.m_serialAndIndex = 0x7fffffff;
+            m_shapeMaterialId = 0xffff;
+            m_shapeKey = 0xffffffff;
+            m_shapeCollisionFilterInfo = 0;
+            m_shapeUserData = 0;
+        }
+    };
+
+    hkVector4f m_position;
+    hkVector4f m_normal;
+    hkPadSpu<float> m_fraction;
+    BodyInfo m_queryBodyInfo;
+    BodyInfo m_hitBodyInfo;
+    uint64_t m_queryType;
+
+    __forceinline hknpCollisionResult()
+    {
+        m_position.setZero();
+        m_normal.setZero();
+        m_queryType = 4;
+    }
+};
+
+class hknpCollisionQueryCollector : public hkBaseObject {
+public:
+    virtual void reset();
+    virtual void addHit(const hknpCollisionResult& hit);
+    int32_t m_hints;
+    hkSimdFloat32 m_earlyOutThreshold;
+};
+
+namespace hkcdGsk {
+    enum GetClosestPointStatus { STATUS_OK = 0 };
+    struct GetClosestPointInput {
+        hkTransformf m_aTb;
+        hkPadSpu<uint32_t> m_handlePenetration;
+        hkSimdFloat32 m_coreCollisionTolerance;
+        hkPadSpu<float> m_terminationGrowthRate;
+
+        __forceinline GetClosestPointInput()
+        {
+            m_handlePenetration = 0;
+            m_coreCollisionTolerance = hkSimdFloat32::fromFloat(3.40282e+38f);
+            m_terminationGrowthRate = 1.4f;
+        }
+    };
+    struct Cache {
+        uint8_t m_vertexIds[4];
+        uint8_t m_dimAb;
+
+        __forceinline void initEmpty()
+        {
+            *reinterpret_cast<uint32_t*>(m_vertexIds) = 0;
+            m_dimAb = 0x41;
+        }
+    };
+    struct GetClosestPointOutput {
+        hkSimdFloat32 m_distance;
+        hkVector4f m_normalInA;
+        hkVector4f m_pointAinA;
+    };
+    GetClosestPointStatus __cdecl getClosestPoint(
+        const hkcdVertex* vertsA, int numVertsA,
+        const hkcdVertex* vertsB, int numVertsB,
+        const GetClosestPointInput& input, Cache* __restrict cache, GetClosestPointOutput& output);
+}
+
+class hkLifoAccess : public hkLifoAllocator {
+public:
+    __forceinline void* alloc128(int numBytes)
+    {
+        void* next = static_cast<char*>(m_cur) + numBytes;
+        if (numBytes <= m_slabSize && hkUlong(next) <= hkUlong(m_end)) {
+            void* ret = m_cur;
+            m_cur = next;
+            return ret;
+        }
+        return allocateFromNewSlab(numBytes);
+    }
+};
+
+static __forceinline const hkcdVertex* AllocScaledVerts(const hknpShapeQueryInfo& info, const hkcdVertex* verts, int numVerts)
+{
+    hkLifoAccess* lifo = static_cast<hkLifoAccess*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    int numBytes = (numVerts * static_cast<int>(sizeof(hkcdVertex)) + 127) & ~127;
+    hkcdVertex* scaled = static_cast<hkcdVertex*>(lifo->alloc128(numBytes));
+    for (int i = 0; i < numVerts; i++) {
+        const hkcdVertex& src = verts[i];
+        hkcdVertex& dst = scaled[i];
+        hkVector4f v;
+        v.setAddMul(info.m_shapeScaleOffset, info.m_shapeScale, src);
+        dst.setXYZ_W(v, src);
+    }
+    return scaled;
+}
+
+static __forceinline void FreeScaledVerts(const hkcdVertex* verts, int numVerts)
+{
+    int numBytes = (numVerts * static_cast<int>(sizeof(hkcdVertex)) + 127) & ~127;
+    hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    lifo->fastBlockFree(const_cast<hkcdVertex*>(verts), numBytes);
+}
+
+extern "C" const hkVector4f g_vectorfConstants_2_m128_f32_0;
+extern "C" const hkVector4f g_vectorfConstants_38_m128_f32_0;
+extern "C" const hkVector4f g_vectorfConstants_3_m128_f32_0;
+extern "C" const hkVector4f g_vectorfConstants_33_m128_f32_0;
+extern "C" const float real_3fb33333;
+
+extern "C" const __m128 hkMath_hkSse_floatThree;
+extern "C" const __m128 hkMath_hkSse_floatHalf;
+
+static __forceinline void Dot3_3vs3(const hkVector4f& a0, const hkVector4f& b0, const hkVector4f& a1, const hkVector4f& b1,
+                                    const hkVector4f& a2, const hkVector4f& b2, hkVector4f& dotsOut)
+{
+    hkVector4f c0; c0.setMul(a0, b0);
+    hkVector4f c1; c1.setMul(a1, b1);
+    hkVector4f c2; c2.setMul(a2, b2);
+    {
+        const __m128 tmp = _mm_unpacklo_ps(c0.m_quad, c1.m_quad);
+        const __m128 tmp2 = _mm_unpackhi_ps(c0.m_quad, c1.m_quad);
+        c0.m_quad = _mm_movelh_ps(tmp, c2.m_quad);
+        c1.m_quad = _mm_shuffle_ps(_mm_movehl_ps(c0.m_quad, tmp), c2.m_quad, _MM_SHUFFLE(3, 1, 1, 0));
+        c2.m_quad = _mm_shuffle_ps(tmp2, c2.m_quad, _MM_SHUFFLE(3, 2, 1, 0));
+    }
+    hkVector4f s; s.setAdd(c0, c1);
+    dotsOut.setAdd(s, c2);
+}
+
+
+struct hknpCollisionQueryContext;
+
+namespace anon {
+namespace hknpClosestPointFuncs {
+
+// src: PC_PDB_2019 0x140fb1280
+void convexVsConvex(hknpCollisionQueryContext* queryContext,
+                    const hknpClosestPointsQuery& query,
+                    const hknpShapeQueryInfo& queryShapeInfo,
+                    const hknpShape* targetShape,
+                    const hknpQueryFilterData& targetShapeFilterData,
+                    const hknpShapeQueryInfo& targetShapeInfo,
+                    const hkTransformf& queryToTarget,
+                    bool queryAndTargetSwapped,
+                    hknpCollisionQueryCollector* collector)
+{
+    const hknpConvexShape* convexA = query.m_shape->asConvexShape();
+    const hknpConvexShape* convexB = targetShape->asConvexShape();
+    const hkcdVertex* vertsA = convexA->m_vertices.begin();
+    const hkcdVertex* vertsB = convexB->m_vertices.begin();
+    int numA = convexA->m_vertices.m_size;
+    int numB = convexB->m_vertices.m_size;
+
+    if (queryShapeInfo.m_shapeIsScaled) {
+        vertsA = AllocScaledVerts(queryShapeInfo, vertsA, numA);
+    }
+    if (targetShapeInfo.m_shapeIsScaled) {
+        vertsB = AllocScaledVerts(targetShapeInfo, vertsB, numB);
+    }
+
+    const float radiusB = targetShapeInfo.m_shapeConvexRadius;
+    const float radiusA = queryShapeInfo.m_shapeConvexRadius;
+    hkSimdFloat32 maxDistance = collector->m_earlyOutThreshold;
+    hkSimdFloat32 rB; rB.setFromFloat(radiusB);
+    hkSimdFloat32 rA; rA.setFromFloat(radiusA);
+    hkSimdFloat32 radiusSum; radiusSum.setAdd(rA, rB);
+
+    hkVector4f hitNormal; hitNormal.setZero();
+    hkVector4f hitPoint; hitPoint.setZero();
+    bool hit;
+
+    if (numA == 1 && numB == 3) {
+        hkVector4f p; p._setTransformedPos(queryToTarget, vertsA[0]);
+        hkVector4f lo; lo.setXYZ_W(g_vectorfConstants_2_m128_f32_0, g_vectorfConstants_38_m128_f32_0);
+        hkVector4f hi; hi.setXYZ_W(g_vectorfConstants_3_m128_f32_0, g_vectorfConstants_33_m128_f32_0);
+        hkVector4f e0; e0.setSub(vertsB[1], vertsB[0]);
+        hkVector4f e1; e1.setSub(vertsB[2], vertsB[1]);
+        hkVector4f e2; e2.setSub(vertsB[0], vertsB[2]);
+        hkVector4f d0; d0.setSub(p, vertsB[0]);
+        hkVector4f d1; d1.setSub(p, vertsB[1]);
+        hkVector4f d2; d2.setSub(p, vertsB[2]);
+        hkVector4f n; n.setCross(e0, e1);
+        hkVector4f c0; c0.setCross(e0, d0);
+        hkVector4f c1; c1.setCross(e1, d1);
+        hkVector4f c2; c2.setCross(e2, d2);
+
+        hkVector4f dots;
+        Dot3_3vs3(c0, n, c1, n, c2, n, dots);
+
+        hkVector4f closest;
+        if (lo.less(dots).allAreSet<hkVector4ComparisonMask::MASK_XYZ>()) {
+            hkSimdFloat32 nn = n.dot<3>(n);
+            hkSimdFloat32 nd = n.dot<3>(d0);
+            hkSimdFloat32 t; t.setDiv<HK_ACC_12_BIT, HK_DIV_SET_ZERO>(nd, nn);
+            closest.setSubMul(p, n, t);
+        } else {
+            hkVector4f lens; Dot3_3vs3(e0, e0, e1, e1, e2, e2, lens);
+            hkVector4f proj; Dot3_3vs3(d0, e0, d1, e1, d2, e2, proj);
+            hkVector4f t; t.setDiv<HK_ACC_12_BIT, HK_DIV_SET_ZERO>(proj, lens);
+            t.setClamped(t, lo, hi);
+
+            hkVector4f ty; ty.setBroadcast<1>(t);
+            hkVector4f q1; q1.setSubMul(d1, ty, e1);
+            hkVector4f tz; tz.setBroadcast<2>(t);
+            hkVector4f tx; tx.setBroadcast<0>(t);
+            hkVector4f q2; q2.setSubMul(d2, tz, e2);
+            hkVector4f q0; q0.setSubMul(d0, tx, e0);
+
+            q0.setSelect(q1.dot<3>(q1).greater(q0.dot<3>(q0)), q0, q1);
+            q0.setSelect(q0.dot<3>(q0).less(q2.dot<3>(q2)), q0, q2);
+            closest.setSub(p, q0);
+        }
+
+        p.sub(closest);
+        hkSimdFloat32 lenSq = p.dot<3>(p);
+        hkSimdFloat32 invLen;
+        {
+            const __m128 equalsZero = _mm_cmple_ps(lenSq.m_real, _mm_setzero_ps());
+            hkSimdFloat32 selfNonZero = lenSq;
+            hkSimdReal_AdvancedInterface::avoidDivideByZeroInDebug<HK_ACC_23_BIT>(equalsZero, selfNonZero.m_real);
+            const __m128 e = _mm_rsqrt_ps(selfNonZero.m_real);
+            const __m128 he = _mm_mul_ps(hkMath_hkSse_floatHalf, e);
+            const __m128 ree = _mm_mul_ps(_mm_mul_ps(selfNonZero.m_real, e), e);
+            invLen.m_real = _mm_andnot_ps(equalsZero, _mm_mul_ps(he, _mm_sub_ps(hkMath_hkSse_floatThree, ree)));
+        }
+        p.mul(invLen);
+        hkSimdFloat32 distance;
+        distance.m_real = _mm_sub_ps(_mm_mul_ps(invLen.m_real, lenSq.m_real), radiusSum.m_real);
+        if (distance.isLess(maxDistance)) {
+            hitPoint.setAddMul(closest, p, rB);
+            hitNormal = p;
+            maxDistance = distance;
+            hit = true;
+        } else {
+            hit = false;
+        }
+    } else {
+        hkcdGsk::GetClosestPointInput input;
+        input.m_terminationGrowthRate = real_3fb33333;
+        input.m_coreCollisionTolerance.m_real = g_vectorfConstants_33_m128_f32_0.m_quad;
+        input.m_handlePenetration = 1;
+        hkcdGsk::Cache cache;
+        cache.initEmpty();
+        input.m_aTb = queryToTarget;
+        hkcdGsk::GetClosestPointOutput output;
+        int status = hkcdGsk::getClosestPoint(vertsB, numB, vertsA, numA, input, &cache, output);
+        hkSimdFloat32 distance; distance.setSub(output.m_distance, radiusSum);
+        if (status <= 4 && distance.isLess(maxDistance)) {
+            hitPoint.setSubMul(output.m_pointAinA, output.m_normalInA, rB);
+            hitNormal.setNeg<4>(output.m_normalInA);
+            maxDistance = distance;
+            hit = true;
+        } else {
+            hit = false;
+        }
+    }
+
+    if (targetShapeInfo.m_shapeIsScaled) {
+        FreeScaledVerts(vertsB, numB);
+    }
+    if (queryShapeInfo.m_shapeIsScaled) {
+        FreeScaledVerts(vertsA, numA);
+    }
+
+    if (hit) {
+        hknpCollisionResult result;
+        result.m_fraction = maxDistance.getReal();
+        result.m_position._setTransformedPos(*targetShapeInfo.m_shapeToWorld.val(), hitPoint);
+        result.m_normal._setRotatedDir(targetShapeInfo.m_shapeToWorld->getRotation(), hitNormal);
+
+        const hknpBody* bodyA = queryShapeInfo.m_body;
+        result.m_queryBodyInfo.m_bodyId = bodyA ? bodyA->m_id : hknpBodyId::invalid();
+        result.m_queryBodyInfo.m_shapeKey = queryShapeInfo.m_shapeKeyPath.m_key;
+        result.m_queryBodyInfo.m_shapeMaterialId = query.m_filterData.m_materialId;
+        result.m_queryBodyInfo.m_shapeCollisionFilterInfo = query.m_filterData.m_collisionFilterInfo;
+        result.m_queryBodyInfo.m_shapeUserData = query.m_filterData.m_userData;
+
+        const hknpBody* bodyB = targetShapeInfo.m_body;
+        result.m_hitBodyInfo.m_bodyId = bodyB ? bodyB->m_id : hknpBodyId::invalid();
+        result.m_hitBodyInfo.m_shapeKey = targetShapeInfo.m_shapeKeyPath.m_key;
+        result.m_hitBodyInfo.m_shapeMaterialId = targetShapeFilterData.m_materialId;
+        result.m_hitBodyInfo.m_shapeCollisionFilterInfo = targetShapeFilterData.m_collisionFilterInfo;
+        result.m_hitBodyInfo.m_shapeUserData = targetShapeFilterData.m_userData;
+
+        collector->addHit(result);
+    }
+}
+
+} // namespace hknpClosestPointFuncs
+} // namespace anon
+}   // namespace ns_hknpClosestPointFuncs_convexVsConvex_Explosion
+
+// @f4 0x140fb1ce0
+namespace ns_hknpClosestPointFuncs_externMeshVsShape_Explosion {
+// The masks that keep the leading bits of a key, indexed by the bits in use.
+extern unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
+
+// A sub-shape key and the number of bits it uses so far.
+struct KeyPath
+{
+    // Appends a child index in the next numBits bits; the unused low bits stay set.
+    void Append(int index, int numBits)
+    {
+        int newSize = size + numBits;
+        key = (key & hknpShapeKeyPath_usedBitsMaskTable[size]) | (((index + 1) << (sizeof(key) * 8 - newSize)) - 1);
+        size += numBits;
+    }
+
+    unsigned int key;           // 0x00
+    int size;                   // 0x04
+};
+
+// A collection of child shapes.
+struct ChildCollection
+{
+    virtual void Unk00();
+    virtual void Unk08();
+    virtual void Unk10();
+    virtual void Unk18();
+    virtual int GetCount();
+    virtual void GetChild(int index, void* child);
+    virtual unsigned short GetChildKey(int index);
+};
+
+// A shape whose children are walked.
+struct Shape
+{
+    char pad00[0x12];
+    unsigned char keyBits;                  // 0x12
+    char pad13[0x60 - 0x13];
+    ChildCollection* children;    // 0x60
+};
+
+// The shape a child is unpacked into.
+struct ChildShape
+{
+    char pad00[0x14];
+    unsigned int filterInfo;    // 0x14
+};
+
+// The query being run (0x38 bytes).
+struct Query
+{
+    void* unk00;                // 0x00
+    void* unk08;                // 0x08
+    void* unk10;                // 0x10
+    void* unk18;                // 0x18
+    void* shape;                // 0x20
+    void* unk28;                // 0x28
+    void* unk30;                // 0x30
+};
+
+// The per-shape context of the query (0x60 bytes).
+struct Context
+{
+    Context(const Context& other)
+        : unk00(other.unk00), unk08(other.unk08), unk10(other.unk10), path(other.path), unk20(other.unk20),
+          unk34(other.unk34), unk38(other.unk38), unk40(other.unk40), unk50(other.unk50)
+    {
+        unk28 = 0;
+        unk30 = other.unk30;
+    }
+
+    void* unk00;                // 0x00
+    void* unk08;                // 0x08
+    void* unk10;                // 0x10
+    KeyPath path;     // 0x18
+    void* unk20;                // 0x20
+    void* unk28;                // 0x28
+    int unk30;                  // 0x30
+    int unk34;                  // 0x34
+    int unk38;                  // 0x38
+    __m128 unk40;               // 0x40
+    __m128 unk50;               // 0x50
+};
+
+struct Filter
+{
+    char pad00[0x14];
+    unsigned int filterInfo;    // 0x14
+};
+
+// Told about each child before it is processed.
+struct ChildListener
+{
+    virtual void Unk00();
+    virtual void Unk08();
+    virtual void Unk10();
+    virtual void Unk18();
+    virtual void Unk20();
+    virtual void OnChild(unsigned short childKey, int kind, void* context0, void* context8, Shape* shape,
+                         unsigned int key, ChildShape* child, void** queryData);
+};
+
+struct Walker
+{
+    void* dispatcher;                       // 0x00
+    ChildListener* listener;      // 0x08
+    ChildShape* childShape;       // 0x10
+};
+
+struct ChildData
+{
+    __m128 unk00;
+};
+
+// The bounds of a child: lower and upper corner.
+struct ChildBounds
+{
+    ChildData lower;
+    ChildData upper;
+};
+
+void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData* out0,
+                   ChildData* out1);
+void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, Query* query, Context* context,
+                   const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
+
+void hknpClosestPointFuncs_externMeshVsShape_Explosion(Walker* walker, const Query* query, const Context* context,
+                   const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9)
+{
+    Shape* shape = (Shape*)query->shape;
+    ChildCollection* children = shape->children;
+    for (int i = 0; i < children->GetCount(); ++i)
+    {
+        ChildData data;
+        children->GetChild(i, &data);
+        ChildShape* child = walker->childShape;
+        ChildBounds bounds;
+        hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
+        child->filterInfo = filter->filterInfo;
+
+        Context childContext(*context);
+        childContext.path.Append(i, shape->keyBits);
+
+        Query childQuery = *query;
+        childQuery.shape = child;
+
+        if (walker->listener)
+        {
+            unsigned short childKey = children->GetChildKey(i);
+            walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
+                                      &childQuery.unk08);
+        }
+        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, arg5, arg6, arg7, arg8, arg9);
+    }
+}
+}   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_Explosion
+
+// @f4 0x140fb1f20
+namespace ns_hknpClosestPointFuncs_compoundVsShape_Explosion {
+// stand-in: hkVector4 (Havok SIMD vector)
+struct hkVector4 {
+    hkVector4() {}
+    hkVector4(const hkVector4& v) { m_quad = v.m_quad; }
+    void operator=(const hkVector4& v) { m_quad = v.m_quad; }
+
+    __m128 m_quad;
+};
+
+// stand-in: hkTransform (rotation columns, then the translation)
+struct hkTransform {
+    // sets this to the transform from the query space into the instance space (not bound yet)
+    void hkTransformf_setMul(const hkTransform& a, const hkTransform& b);
+
+    hkVector4 m_col[4];
+};
+
+// aTc = aTb * bTc
+inline void SetMul(hkTransform& out, const hkTransform& aTb, const hkTransform& bTc)
+{
+    const __m128 c0 = aTb.m_col[0].m_quad;
+    const __m128 c1 = aTb.m_col[1].m_quad;
+    const __m128 c2 = aTb.m_col[2].m_quad;
+    for (int i = 3; i >= 0; i--) {
+        const hkVector4& b = bTc.m_col[i];
+        const __m128 b0 = _mm_shuffle_ps(b.m_quad, b.m_quad, _MM_SHUFFLE(0, 0, 0, 0));
+        const __m128 b1 = _mm_shuffle_ps(b.m_quad, b.m_quad, _MM_SHUFFLE(1, 1, 1, 1));
+        const __m128 b2 = _mm_shuffle_ps(b.m_quad, b.m_quad, _MM_SHUFFLE(2, 2, 2, 2));
+        out.m_col[i].m_quad = _mm_add_ps(_mm_add_ps(_mm_mul_ps(c0, b0), _mm_mul_ps(c1, b1)), _mm_mul_ps(c2, b2));
+    }
+    out.m_col[3].m_quad = _mm_add_ps(out.m_col[3].m_quad, aTb.m_col[3].m_quad);
+}
+
+extern const hkVector4 g_vectorfConstants_3_m128_f32_0;   // (1, 1, 1, 1)
+extern const hkVector4 g_vectorfConstants_35_m128_f32_0;   // the scale tolerance
+extern const uint32_t hknpShapeKeyPath_usedBitsMaskTable[];  // key masks by the number of bits used
+
+// stand-in: hknpShape
+struct hknpShape {
+    uint8_t pad00[0x12];
+    uint8_t m_numShapeKeyBits;          // 12
+    uint8_t pad13;
+    float m_convexRadius;               // 14
+};
+
+// stand-in: hknpShapeInstance (0x80 bytes)
+struct hknpShapeInstance {
+    hkTransform m_transform;            // 00 (w of the first column holds flags)
+    hkVector4 m_scale;                  // 40
+    const hknpShape* m_shape;           // 50
+    uint16_t m_shapeTag;                // 58
+    uint8_t pad5a[0x60 - 0x5a];
+    uint8_t m_isFree;                   // 60
+    uint8_t pad61[0x80 - 0x61];
+};
+
+// stand-in: hknpStaticCompoundShape
+struct hknpStaticCompoundShape : hknpShape {
+    uint8_t pad18[0x60 - 0x18];
+    // walks the instances in use (free slots are skipped)
+    struct Iterator {
+        Iterator(const hknpStaticCompoundShape& shape) : m_shape(shape), m_index(-1) { next(); }
+        void next()
+        {
+            while (++m_index < m_shape.m_instanceCount) {
+                if (!m_shape.m_instances[(int16_t)m_index].m_isFree)
+                    return;
+            }
+            m_index = -1;
+        }
+        bool isValid() const { return m_index != -1; }
+        int16_t getIndex() const { return (int16_t)m_index; }
+
+        const hknpStaticCompoundShape& m_shape;
+        int m_index;
+    };
+
+    hknpShapeInstance* m_instances;     // 60
+    int m_instanceCount;                // 68
+};
+
+// stand-in: the shape key path of a query
+struct hknpShapeKeyPath {
+    // appends the key of a child to the path
+    void appendSubKey(uint32_t subKey, uint8_t numBits)
+    {
+        const int newSize = m_size + numBits;
+        m_key = (((subKey + 1) << (sizeof(m_key) * 8 - newSize)) - 1) | (m_key & hknpShapeKeyPath_usedBitsMaskTable[m_size]);
+        m_size += numBits;
+    }
+
+    uint32_t m_key;
+    int m_size;
+};
+
+// stand-in: hkPadSpu<T> (a plain wrapper on PC)
+template <class T>
+class hkPadSpu {
+public:
+    hkPadSpu() {}
+    hkPadSpu(T v) : m_storage(v) {}
+    operator T() const { return m_storage; }
+    T operator->() const { return m_storage; }
+
+private:
+    T m_storage;
+};
+
+// stand-in: hknpShapeQueryInfo
+struct hknpShapeQueryInfo {
+    hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
+    {
+        m_body = other.m_body;
+        m_rootShape = other.m_rootShape;
+        m_parentShape = other.m_parentShape;
+        m_shapeKeyPath = other.m_shapeKeyPath;
+        m_shapeToWorld = other.m_shapeToWorld;
+        m_shapeAabb = other.m_shapeAabb;
+        m_shapeIsScaled = other.m_shapeIsScaled;
+        m_shapeHasFlippedFaces = other.m_shapeHasFlippedFaces;
+        m_shapeConvexRadius = other.m_shapeConvexRadius;
+        m_shapeScale = other.m_shapeScale;
+        m_shapeScaleOffset = other.m_shapeScaleOffset;
+    }
+
+    hkPadSpu<const void*> m_body;                 // 00
+    hkPadSpu<const hknpShape*> m_rootShape;       // 08
+    hkPadSpu<const hknpShape*> m_parentShape;     // 10
+    hknpShapeKeyPath m_shapeKeyPath;    // 18
+    hkPadSpu<const hkTransform*> m_shapeToWorld;  // 20
+    hkPadSpu<const void*> m_shapeAabb;            // 28
+    hkPadSpu<float> m_shapeConvexRadius;          // 30
+    hkPadSpu<int> m_shapeIsScaled;                // 34
+    hkPadSpu<int> m_shapeHasFlippedFaces;         // 38
+    hkVector4 m_shapeScale;             // 40
+    hkVector4 m_shapeScaleOffset;       // 50
+};
+
+// stand-in: the target of the query and its filter data
+struct hknpQueryFilterData {
+    uint64_t q0;
+    uint64_t q1;
+};
+
+struct QueryTarget {
+    uint64_t q00;                       // 00
+    hknpQueryFilterData m_filterData;   // 08
+    uint64_t q18;                       // 18
+    const hknpShape* m_shape;           // 20
+    uint64_t q28;                       // 28
+    uint64_t q30;                       // 30
+};
+
+// stand-in: hknpShapeTagCodec
+struct hknpShapeTagCodec {
+    virtual void vf00();
+    virtual void vf08();
+    virtual void vf10();
+    virtual void vf18();
+    virtual void vf20();
+    virtual void decode(uint16_t shapeTag, int context, const void* body, const hknpShape* rootShape,
+        const hknpShape* parentShape, uint32_t shapeKey, const hknpShape* shape, hknpQueryFilterData* filterData);
+};
+
+struct hknpCollisionQueryContext;
+
+// stand-in: the dispatcher of shape queries
+struct hknpCollisionQueryDispatcher {
+    // runs the query against a shape (not bound yet)
+    void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
+        const void* query, const void* queryInfo, const void* queryFilterData, const hkTransform& queryToTarget,
+        bool swapped, void* collector);
+};
+
+struct hknpCollisionQueryContext {
+    hknpCollisionQueryDispatcher* m_dispatcher;     // 00
+    hknpShapeTagCodec* m_shapeTagCodec;             // 08
+};
+
+// src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
+void hknpClosestPointFuncs_compoundVsShape_Explosion(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
+    const void* query, const void* queryInfo, const void* queryFilterData, const hkTransform& queryToTarget, bool swapped,
+    void* collector)
+{
+    const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)target.m_shape;
+    for (hknpStaticCompoundShape::Iterator it(*shape); it.isValid(); it.next()) {
+        const hknpShapeInstance& instance = shape->m_instances[it.getIndex()];
+
+        hkTransform queryToInstance;
+        queryToInstance.hkTransformf_setMul(queryToTarget, instance.m_transform);
+
+        hkTransform instanceToWorld;
+        SetMul(instanceToWorld, *targetInfo.m_shapeToWorld, instance.m_transform);
+
+        const hknpShape* childShape = instance.m_shape;
+        hknpShapeQueryInfo instanceInfo = targetInfo;
+        instanceInfo.m_shapeKeyPath.appendSubKey(it.getIndex(), shape->m_numShapeKeyBits);
+        instanceInfo.m_shapeToWorld = &instanceToWorld;
+        instanceInfo.m_shapeAabb = 0;
+        instanceInfo.m_shapeConvexRadius = childShape->m_convexRadius;
+
+        __m128 scale = instance.m_scale.m_quad;
+        __m128 diff = _mm_sub_ps(scale, g_vectorfConstants_3_m128_f32_0.m_quad);
+        diff = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(diff), 1), 1));
+        if ((_mm_movemask_ps(_mm_cmple_ps(diff, g_vectorfConstants_35_m128_f32_0.m_quad)) & 7) != 7) {
+            instanceInfo.m_shapeIsScaled = 1;
+            instanceInfo.m_shapeHasFlippedFaces = ~(instance.m_transform.m_col[0].m_quad.m128_u32[3] >> 5) & 1;
+            instanceInfo.m_shapeScale.m_quad = scale;
+            instanceInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
+        }
+
+        QueryTarget instanceTarget = target;
+        instanceTarget.m_shape = childShape;
+        if (context->m_shapeTagCodec)
+            context->m_shapeTagCodec->decode(instance.m_shapeTag, 4, targetInfo.m_body, targetInfo.m_rootShape, shape,
+                instanceInfo.m_shapeKeyPath.m_key, childShape, &instanceTarget.m_filterData);
+
+        context->m_dispatcher->hknpCollisionQueryDispatcherBase_getClosestPoints(context, instanceTarget, instanceInfo, query, queryInfo, queryFilterData,
+            queryToInstance, swapped, collector);
+    }
+}
+}   // namespace ns_hknpClosestPointFuncs_compoundVsShape_Explosion
+
 // @f4 0x140fb2260
 namespace ns_hknpClosestPointFuncs_compoundVsCompound_Explosion {
 struct DispatchField
@@ -2493,58 +3454,607 @@ void hknpClosestPointFuncs_compoundVsCompound_Explosion(void* object, DispatchSo
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_Explosion
 
+// @f4 0x140fb22d0
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hknpCastShapeFuncs_castShapeConvex_Explosion {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+struct hknpBodyIdDiscriminant {};
+typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
+
+struct hknpMaterialIdDiscriminant {};
+typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
+
+struct hknpQueryFilterData {
+    hknpMaterialId m_materialId;             // 0x00
+    hkUint16 m_pad02;                        // 0x02
+    hkUint32 m_collisionFilterInfo;          // 0x04
+    hkUint64 m_userData;                     // 0x08
+};
+
+struct hknpCollisionQuery {
+    const class hknpCollisionFilter* m_filter; // 0x00
+    hknpQueryFilterData m_filterData;          // 0x08
+    hkUint8 m_levelOfDetail;                   // 0x18
+    hkUint8 m_pad19[7];                        // 0x19
+};
+
+struct hknpShapeKeyPath {
+    hkUint32 m_key;  // 0x00
+    hkInt32 m_size;  // 0x04
+};
+
+class hknpBody {
+public:
+    hkTransformf m_transform;                 // 0x00
+    hkUint32 m_flags;                         // 0x40
+    hkUint32 m_collisionFilterInfo;           // 0x44
+    const class hknpShape* m_shape;           // 0x48
+    hkUint8 m_aabb[16];                       // 0x50
+    hknpBodyId m_id;                          // 0x60
+    __forceinline hknpBodyId getId() const { return m_id; }
+    hkUint8 m_pad64[0x2c];                    // 0x64
+};
+
+class hkcdVertex : public hkVector4f {
+};
+
+struct hkRelArrayHeader {
+    hkUint16 m_size;
+    hkUint16 m_offset;
+    __forceinline const hkcdVertex* begin() const {
+        return reinterpret_cast<const hkcdVertex*>(
+            reinterpret_cast<const char*>(this) + m_offset);
+    }
+};
+
+class hknpConvexShape {
+public:
+    hkUint8 m_pad00[0x14];                    // 0x00
+    hkFloat32 m_convexRadius;                 // 0x14
+    hkUint8 m_pad18[0x18];                    // 0x18
+    union {
+        struct {
+            hkUint16 m_numVertices;                   // 0x30
+            hkUint16 m_verticesOffset;                // 0x32
+        };
+        hkRelArrayHeader m_vertices;
+    };
+
+    __forceinline const hkcdVertex* getVertices() const {
+        return m_vertices.begin();
+    }
+};
+
+struct hknpShapeCastQuery : public hknpCollisionQuery {
+    const hknpConvexShape* m_shape;           // 0x20
+    hkUint8 m_pad28[0x18];                    // 0x28
+    hkVector4f m_ray;                         // 0x40
+    hkUint8 m_pad50[0x10];                    // 0x50
+    hkFloat32 m_maxExtraPenetration;          // 0x60
+    hkFloat32 m_startFraction;                // 0x64
+    hkFloat32 m_accuracy;                     // 0x68
+};
+
+struct hknpShapeQueryInfo {
+    const hknpBody* m_body;                   // 0x00
+    const class hknpShape* m_rootShape;       // 0x08
+    const class hknpShape* m_parentShape;     // 0x10
+    hknpShapeKeyPath m_shapeKeyPath;          // 0x18
+    const hkTransformf* m_shapeToWorld;       // 0x20
+    const void* m_scalingInternals;           // 0x28
+    hkFloat32 m_scaledRadius;                 // 0x30
+    hkBool32 m_isScaled;                      // 0x34
+    hkUint64 m_pad38;                         // 0x38
+    hkVector4f m_scale;                       // 0x40
+    hkVector4f m_offset;                      // 0x50
+};
+
+struct hknpCollisionResult {
+    struct BodyInfo {
+        hknpBodyId m_bodyId;                  // 0x00
+        hknpMaterialId m_shapeMaterialId;     // 0x04
+        hkUint16 m_pad06;                     // 0x06
+        hkUint32 m_shapeKey;                  // 0x08
+        hkUint32 m_shapeCollisionFilterInfo;  // 0x0c
+        hkUint64 m_shapeUserData;             // 0x10
+
+        __forceinline BodyInfo()
+            : m_bodyId(0x7fffffff)
+            , m_shapeKey(0xffffffffU)
+        {
+            m_shapeMaterialId = hknpMaterialId(0xffff);
+            m_shapeCollisionFilterInfo = 0;
+            m_shapeUserData = 0;
+        }
+    };
+
+    hkVector4f m_position;                    // 0x00
+    hkVector4f m_normal;                      // 0x10
+    hkFloat32 m_fraction;                     // 0x20
+    hkUint32 m_pad24;                         // 0x24
+    BodyInfo m_queryBodyInfo;                 // 0x28
+    BodyInfo m_hitBodyInfo;                   // 0x40
+    hkUint64 m_queryType;                     // 0x58
+
+    __forceinline hknpCollisionResult()
+    {
+        m_position.setZero();
+        m_normal.setZero();
+        m_fraction = 3.402820018375656e38f;
+    }
+};
+
+class hknpCollisionQueryCollector : public hkBaseObject {
+public:
+    virtual void reset() = 0;                                  // 0x10
+    virtual void addHit(const hknpCollisionResult& hit) = 0;   // 0x18
+    virtual bool hasHit() const = 0;                           // 0x20
+    virtual int getNumHits() const = 0;                        // 0x28
+    virtual const hknpCollisionResult* getHits() const = 0;    // 0x30
+
+    hkInt32 m_numHits;                        // 0x08
+    hkSimdFloat32 m_earlyOutThreshold;        // 0x10
+};
+
+namespace hkcdGsk {
+    enum GetClosestPointStatus {
+        GET_CLOSEST_POINT_STATUS_OK = 0
+    };
+
+    struct GetClosestPointInput {
+        hkTransformf m_aTb;                   // 0x00
+        hkUint32 m_enableGjk;                 // 0x40
+        hkUint32 m_pad44[3];                  // 0x44
+        hkSimdFloat32 m_maxDistance;          // 0x50
+        hkFloat32 m_tolerance;                // 0x60
+        hkUint32 m_pad64[3];                  // 0x64
+    };
+
+    struct Cache {
+        hkUint8 m_data[4];                    // 0x00
+        hkUint8 m_gskFlags;                   // 0x04
+    };
+
+    struct GetClosestPointOutput {
+        hkSimdFloat32 m_distance;             // 0x00
+        hkVector4f m_normalInA;               // 0x10
+        hkVector4f m_closestPointOnA;         // 0x20
+    };
+
+    GetClosestPointStatus __cdecl getClosestPoint(
+        const hkcdVertex* vertsA,
+        int numVertsA,
+        const hkcdVertex* vertsB,
+        int numVertsB,
+        const GetClosestPointInput& input,
+        Cache* __restrict cache,
+        GetClosestPointOutput& output);
+}
+
+class hknpCollisionQueryContext;
+
+extern "C" {
+    extern const __m128 hkMath_hkSse_floatThree;
+    extern const __m128 hkMath_hkSse_floatHalf;
+}
+static __forceinline __m128 quadRsqrt23(const __m128& r)
+{
+    const __m128 e = _mm_rsqrt_ps(r);
+    const __m128 he = _mm_mul_ps(e, *reinterpret_cast<const __m128*>(&hkMath_hkSse_floatHalf));
+    const __m128 ree = _mm_mul_ps(_mm_mul_ps(r, e), e);
+    return _mm_mul_ps(he, _mm_sub_ps(*reinterpret_cast<const __m128*>(&hkMath_hkSse_floatThree), ree));
+}
+
+static __forceinline hkSimdFloat32 rsqrt23SetZero(const hkSimdFloat32& r)
+{
+    const __m128 equalsZero = _mm_cmple_ps(r.m_real, _mm_setzero_ps());
+    hkSimdFloat32 rNonZero = r;
+    const __m128 e = quadRsqrt23(rNonZero.m_real);
+    hkSimdFloat32 out; out.m_real = _mm_andnot_ps(equalsZero, e);
+    return out;
+}
+
+static __forceinline void setDiv12ZeroP_B(hkSimdFloat32& self, hkSimdFloat32Parameter a, hkSimdFloat32Parameter b, hkSimdFloat32Parameter z) {
+    hkSimdFloat32 bNonZero = b;
+    const hkSingleFloat32 equalsZero = _mm_cmpeq_ps(bNonZero.m_real, z.m_real);
+    hkSingleFloat32 e;
+    hkSimdReal_AdvancedInterface::unrollf_setDiv<HK_ACC_12_BIT, HK_DIV_IGNORE>::apply(e, a, bNonZero);
+    self.m_real = _mm_andnot_ps(equalsZero, e);
+}
+static __forceinline void setDiv12ZeroP_B(hkVector4f& self, hkVector4fParameter a, hkVector4fParameter b, hkSimdFloat32Parameter z) {
+    hkVector4f bNonZero = b;
+    const hkQuadFloat32 equalsZero = _mm_cmpeq_ps(bNonZero.m_quad, z.m_real);
+    hkQuadFloat32 e;
+    hkVector4_AdvancedInterface::unrollf_setDiv<HK_ACC_12_BIT, HK_DIV_IGNORE>::apply(e, a, bNonZero);
+    self.m_quad = _mm_andnot_ps(equalsZero, e);
+}
+static __forceinline void setDiv12ZeroP(hkSimdFloat32& self, hkSimdFloat32Parameter a, hkSimdFloat32Parameter b, hkSimdFloat32Parameter z) {
+    const hkSingleFloat32 equalsZero = _mm_cmpeq_ps(b.m_real, z.m_real);
+    hkSimdFloat32 bNonZero = b;
+    hkSingleFloat32 e;
+    hkSimdReal_AdvancedInterface::unrollf_setDiv<HK_ACC_12_BIT, HK_DIV_IGNORE>::apply(e, a, bNonZero);
+    self.m_real = _mm_andnot_ps(equalsZero, e);
+}
+static __forceinline void setDiv12ZeroP(hkVector4f& self, hkVector4fParameter a, hkVector4fParameter b, hkSimdFloat32Parameter z) {
+    const hkQuadFloat32 equalsZero = _mm_cmpeq_ps(b.m_quad, z.m_real);
+    hkVector4f bNonZero = b;
+    hkQuadFloat32 e;
+    hkVector4_AdvancedInterface::unrollf_setDiv<HK_ACC_12_BIT, HK_DIV_IGNORE>::apply(e, a, bNonZero);
+    self.m_quad = _mm_andnot_ps(equalsZero, e);
+}
+static __forceinline void closestPointOnTriangleRef(
+    const hkVector4f& p,
+    const hkcdVertex* targetVerts,
+    hkVector4f& closestPoint,
+    hkSimdFloat32Parameter zeroParam)
+{
+    hkVector4f zeroVec;
+    zeroVec.setXYZ_W(
+        hkVector4f::getConstant<HK_QUADREAL_0>(),
+        hkSimdFloat32::getConstant<HK_QUADREAL_MINUS_MAX>());
+    hkVector4f oneVec;
+    oneVec.setXYZ_W(
+        hkVector4f::getConstant<HK_QUADREAL_1>(),
+        hkSimdFloat32::getConstant<HK_QUADREAL_MAX>());
+
+    const hkVector4f v0 = targetVerts[0];
+    const hkVector4f v1 = targetVerts[1];
+    const hkVector4f v2 = targetVerts[2];
+
+    hkVector4f e01; e01.setSub(v1, v0);
+    hkVector4f e12; e12.setSub(v2, v1);
+    hkVector4f e20; e20.setSub(v0, v2);
+    hkVector4f p0; p0.setSub(p, v0);
+    hkVector4f p2; p2.setSub(p, v2);
+    hkVector4f p1; p1.setSub(p, v1);
+
+    hkVector4f n; n.setCross(e01, e12);
+    hkVector4f c0; c0.setCross(e01, p0);
+    hkVector4f c1; c1.setCross(e12, p1);
+    hkVector4f c2; c2.setCross(e20, p2);
+
+    hkVector4f dots;
+    hkVector4fUtil::dot3_3vs3(c0, n, c1, n, c2, n, dots);
+
+    if (dots.greater(zeroVec).allAreSet<hkVector4ComparisonMask::MASK_XYZ>()) {
+        const hkSimdFloat32 nLenSq = n.lengthSquared<3>();
+        const hkSimdFloat32 nDotP0 = n.dot<3>(p0);
+        hkSimdFloat32 d;
+        setDiv12ZeroP_B(d, nDotP0, nLenSq, zeroParam);
+        closestPoint.setSubMul(p, n, d);
+    } else {
+        hkVector4f edgeLenSq;
+        hkVector4fUtil::dot3_3vs3(e01, e01, e12, e12, e20, e20, edgeLenSq);
+        hkVector4f edgeDots;
+        hkVector4fUtil::dot3_3vs3(p0, e01, p1, e12, p2, e20, edgeDots);
+
+        hkVector4f t;
+        setDiv12ZeroP_B(t, edgeDots, edgeLenSq, zeroParam);
+        hkVector4fComparison cmp = t.less(oneVec);
+        t.setSelect(cmp, t, oneVec);
+        t.setMax(zeroVec, t);
+
+        hkVector4f d1; d1.setSubMul(p1, e12, t.getComponent<1>());
+        hkVector4f d2; d2.setSubMul(p2, e20, t.getComponent<2>());
+        hkVector4f d0; d0.setSubMul(p0, e01, t.getComponent<0>());
+
+        const hkSimdFloat32 len0 = d0.lengthSquared<3>();
+        const hkSimdFloat32 len1 = d1.lengthSquared<3>();
+        hkVector4fComparison cmp01 = len0.less(len1);
+        hkVector4f bestD;
+        bestD.setSelect(cmp01, d0, d1);
+        const hkSimdFloat32 len2 = d2.lengthSquared<3>();
+        const hkSimdFloat32 lenBest = bestD.lengthSquared<3>();
+        hkVector4fComparison cmp2 = lenBest.less(len2);
+        bestD.setSelect(cmp2, bestD, d2);
+        closestPoint.setSub(p, bestD);
+    }
+}
+
+static __forceinline bool sphereVsTriangleStep(
+    const hkTransformf& curBToA,
+    const hkcdVertex* queryVerts,
+    const hkcdVertex* targetVerts,
+    const hkSimdFloat32& zero,
+    const hkSimdFloat32& combinedRadius,
+    const hkSimdFloat32& radB,
+    hkSimdFloat32& bestFrac,
+    hkVector4f& hitPos,
+    hkVector4f& hitNormal)
+{
+    hkVector4f b0; b0.setMul(curBToA.getColumn<0>(), queryVerts[0].getComponent<0>());
+    hkVector4f b1; b1.setMul(curBToA.getColumn<1>(), queryVerts[0].getComponent<1>());
+    hkVector4f b2; b2.setMul(curBToA.getColumn<2>(), queryVerts[0].getComponent<2>());
+    hkVector4f p;
+    p.setAdd(b0, b1);
+    p.add(b2);
+    p.add(curBToA.getTranslation());
+    hkVector4f closestPoint;
+    closestPointOnTriangleRef(p, targetVerts, closestPoint, zero);
+    hkVector4f normalInA;
+    normalInA.setSub(p, closestPoint);
+    const hkSimdFloat32 len2 = normalInA.lengthSquared<3>();
+    const hkSimdFloat32 lenInv = rsqrt23SetZero(len2);
+    normalInA.mul(lenInv);
+    const hkSimdFloat32 rawDist = len2 * lenInv;
+    hkSimdFloat32 dist;
+    dist.setSub(rawDist, combinedRadius);
+    if (dist >= bestFrac) {
+        return false;
+    }
+    hitPos.setAddMul(closestPoint, normalInA, radB);
+    hitNormal = normalInA;
+    bestFrac = dist;
+    return true;
+}
+
+static __forceinline void loadBothRadiiSwapOrder(
+    hkFloat32 t, hkFloat32 q,
+    hkSimdFloat32& combined, hkSimdFloat32& radB)
+{
+    __m128 tb = _mm_load_ss(&t);
+    __m128 qa = _mm_load_ss(&q);
+    qa = _mm_shuffle_ps(qa, qa, 0);
+    tb = _mm_shuffle_ps(tb, tb, 0);
+    radB.m_real = tb;
+    combined.m_real = _mm_add_ps(qa, tb);
+}
+
+static __forceinline hkSimdFloat32 byvalFromFloat(hkFloat32 val)
+{
+    return hkSimdFloat32::fromFloat(val);
+}
+
+static __forceinline hkSimdFloat32 simdFromFloatVal(hkFloat32 val)
+{
+    hkSimdFloat32 r;
+    r.m_real = _mm_set1_ps(val);
+    return r;
+}
+
+static __forceinline const hkcdVertex* scaleVerticesPtr(
+    const hkcdVertex* srcVerts,
+    int numVerts,
+    const hknpShapeQueryInfo& info)
+{
+    hkcdVertex* dst = hkAllocateStack<hkcdVertex>(numVerts);
+    const hkcdVertex* src = srcVerts;
+    hkInt64 n = numVerts;
+    if (numVerts > 0) {
+        hkInt64 diff = reinterpret_cast<const char*>(dst) - reinterpret_cast<const char*>(src);
+        do {
+            const __m128 sc = _mm_load_ps(reinterpret_cast<const float*>(&info.m_scale));
+            const hkcdVertex cur = *src;
+            hkVector4f v;
+            v.m_quad = _mm_mul_ps(sc, cur.m_quad);
+            v.add(info.m_offset);
+            reinterpret_cast<hkcdVertex*>(const_cast<char*>(reinterpret_cast<const char*>(src) + diff))->setXYZ_W(v, cur);
+            ++src;
+            --n;
+        } while (n != 0);
+    }
+    return dst;
+}
+
+static __forceinline void freeScaledVertices(
+    const hkcdVertex* verts,
+    int numVerts,
+    const hknpShapeQueryInfo& info)
+{
+    if (info.m_isScaled) {
+        hkDeallocateStack<hkcdVertex>(const_cast<hkcdVertex*>(verts), numVerts);
+    }
+}
+
+static __forceinline void fillCollisionResult(
+    hknpCollisionResult& hit,
+    const hkVector4f& posLocal,
+    const hkVector4f& normalLocal,
+    hkSimdFloat32Parameter fraction,
+    const hknpShapeCastQuery& query,
+    const hknpShapeQueryInfo& queryShapeInfo,
+    const hknpConvexShape* targetShape,
+    const hknpQueryFilterData& targetFilterData,
+    const hknpShapeQueryInfo& targetShapeInfo,
+    hkUint64 queryType)
+{
+    (void)targetShape;
+    hit.m_queryType = queryType;
+    hit.m_position._setTransformedPos(*targetShapeInfo.m_shapeToWorld, posLocal);
+    hit.m_normal._setRotatedDir(targetShapeInfo.m_shapeToWorld->getRotation(), normalLocal);
+    hit.m_fraction = fraction.getReal();
+    {
+        const hknpBodyId& qBodyId = queryShapeInfo.m_body ? queryShapeInfo.m_body->getId() : hknpBodyId(0x7fffffff);
+        hit.m_queryBodyInfo.m_bodyId = qBodyId;
+    }
+    hit.m_queryBodyInfo.m_shapeKey = queryShapeInfo.m_shapeKeyPath.m_key;
+    hit.m_queryBodyInfo.m_shapeMaterialId = query.m_filterData.m_materialId;
+    hit.m_queryBodyInfo.m_shapeCollisionFilterInfo = query.m_filterData.m_collisionFilterInfo;
+    hit.m_queryBodyInfo.m_shapeUserData = query.m_filterData.m_userData;
+    {
+        const hknpBodyId& tBodyId = targetShapeInfo.m_body ? targetShapeInfo.m_body->getId() : hknpBodyId(0x7fffffff);
+        hit.m_hitBodyInfo.m_bodyId = tBodyId;
+    }
+    hit.m_hitBodyInfo.m_shapeKey = targetShapeInfo.m_shapeKeyPath.m_key;
+    hit.m_hitBodyInfo.m_shapeMaterialId = targetFilterData.m_materialId;
+    hit.m_hitBodyInfo.m_shapeCollisionFilterInfo = targetFilterData.m_collisionFilterInfo;
+    hit.m_hitBodyInfo.m_shapeUserData = targetFilterData.m_userData;
+}
+
+// src: PC_PDB_2019 0x140fb22d0
+void hknpCastShapeFuncs_castShapeConvex_Explosion(
+    hknpCollisionQueryContext* /*queryContext*/,
+    const hknpShapeCastQuery& query,
+    const hknpShapeQueryInfo& queryShapeInfo,
+    const hknpConvexShape* targetShape,
+    const hknpQueryFilterData& targetFilterData,
+    const hknpShapeQueryInfo& targetShapeInfo,
+    const hkTransformf& bToA,
+    bool /*queryAndTargetSwapped*/,
+    hknpCollisionQueryCollector* collector,
+    hknpCollisionQueryCollector* startCollector)
+{
+    bool hitFound = false;
+    const hknpConvexShape* queryShape = query.m_shape;
+    hkTransformf curBToA = bToA;
+    hkSimdFloat32 bestFrac = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
+    const hkcdVertex* queryVerts = queryShape->getVertices();
+    int numTargetVerts = targetShape->m_numVertices;
+    hkSimdFloat32 frac; frac.setZero();
+    hkSimdFloat32 maxPen = byvalFromFloat(query.m_maxExtraPenetration);
+    hkFloat32 targetRadius = targetShape->m_convexRadius;
+    int numQueryVerts = queryShape->m_numVertices;
+    hkVector4f hitNormal; hitNormal.setZero();
+    hkSimdFloat32 zero; zero.setZero();
+    hkFloat32 queryRadius = queryShape->m_convexRadius;
+    hkVector4f hitPos; hitPos.setZero();
+    const hkcdVertex* targetVerts = targetShape->getVertices();
+    hkSimdFloat32 startThresh = byvalFromFloat(query.m_startFraction);
+    if (queryShapeInfo.m_isScaled) {
+        queryVerts = scaleVerticesPtr(queryVerts, numQueryVerts, queryShapeInfo);
+        queryRadius = queryShapeInfo.m_scaledRadius;
+    }
+    if (targetShapeInfo.m_isScaled) {
+        targetVerts = scaleVerticesPtr(targetVerts, numTargetVerts, targetShapeInfo);
+        targetRadius = targetShapeInfo.m_scaledRadius;
+    }
+
+    int iter = 0;
+    hkSimdFloat32 radB, combinedRadius;
+    loadBothRadiiSwapOrder(targetRadius, queryRadius, combinedRadius, radB);
+
+    do {
+        if (numQueryVerts == 1 && numTargetVerts == 3) {
+            if (!sphereVsTriangleStep(curBToA, queryVerts, targetVerts, zero, combinedRadius, radB, bestFrac, hitPos, hitNormal)) {
+                break;
+            }
+        } else {
+            hkcdGsk::GetClosestPointInput input;
+            input.m_maxDistance = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
+            input.m_aTb = curBToA;
+            input.m_enableGjk = 1;
+            input.m_tolerance = 1.4f;
+
+            hkcdGsk::Cache cache;
+            *reinterpret_cast<hkUint32*>(cache.m_data) = 0;
+            cache.m_gskFlags = 0x41;
+
+            hkcdGsk::GetClosestPointOutput output;
+            hkcdGsk::GetClosestPointStatus st = hkcdGsk::getClosestPoint(
+                targetVerts, numTargetVerts,
+                queryVerts, numQueryVerts,
+                input, &cache, output);
+            hkSimdFloat32 dist;
+            dist.setSub(output.m_distance, combinedRadius);
+            if (st > 4 || dist >= bestFrac) {
+                break;
+            }
+            hitPos.setSubMul(output.m_closestPointOnA, output.m_normalInA, radB);
+            hitNormal.setNeg<4>(output.m_normalInA);
+            bestFrac = dist;
+        }
+
+        hkSimdFloat32 accuracy = byvalFromFloat(query.m_accuracy);
+        hkSimdFloat32 distWithAcc;
+        distWithAcc.setAdd(bestFrac, accuracy);
+
+        if (iter == 0 && startCollector != 0 && bestFrac <= startThresh) {
+            hknpCollisionResult hit;
+            fillCollisionResult(
+                hit, hitPos, hitNormal, bestFrac,
+                query, queryShapeInfo, targetShape, targetFilterData, targetShapeInfo, 4);
+            startCollector->addHit(hit);
+        }
+
+        if (distWithAcc <= maxPen) {
+            hitFound = true;
+            break;
+        }
+        curBToA.getTranslation() = query.m_ray;
+        hkSimdFloat32 proj = curBToA.getTranslation().dot3(hitNormal);
+        if (proj >= zero) {
+            break;
+        }
+        hkSimdFloat32 step;
+        step.setDiv<HK_ACC_23_BIT, HK_DIV_IGNORE>(distWithAcc, proj);
+        hkSimdFloat32 nextFrac;
+        nextFrac.setSub(frac, step);
+        if (nextFrac > collector->m_earlyOutThreshold) {
+            break;
+        }
+        curBToA.getTranslation().mul(nextFrac);
+        curBToA.getTranslation().add(bToA.getTranslation());
+        frac = nextFrac;
+        ++iter;
+    } while (iter < 0x100);
+
+    freeScaledVertices(targetVerts, numTargetVerts, targetShapeInfo);
+    freeScaledVertices(queryVerts, numQueryVerts, queryShapeInfo);
+
+    if (hitFound) {
+        hknpCollisionResult hit;
+        fillCollisionResult(
+            hit, hitPos, hitNormal, frac,
+            query, queryShapeInfo, targetShape, targetFilterData, targetShapeInfo, 2);
+        collector->addHit(hit);
+    }
+}
+}   // namespace ns_hknpCastShapeFuncs_castShapeConvex_Explosion
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
 // @f4 0x140fb34c0
-namespace ns_lambda_78e2b824_operator_call {
+namespace ns_Explosion_lambda_78e2b824_operator_call {
 void BSSoundHandle_Stop(void*);
 uint8_t BSSoundHandle_IsValid(void*);
 
-uint32_t lambda_78e2b824_operator_call(void*, void* object)
+uint32_t Explosion_lambda_78e2b824_operator_call(void*, void* object)
 {
     if (BSSoundHandle_IsValid(object) != 0) {
         BSSoundHandle_Stop(object);
     }
     return 1;
 }
-}   // namespace ns_lambda_78e2b824_operator_call
+}   // namespace ns_Explosion_lambda_78e2b824_operator_call
 
 // @f4 0x140fb34f0
-namespace ns_lambda_78e2b824_helper_func_cdecl {
+namespace ns_Explosion_lambda_78e2b824_helper_func_cdecl {
 void BSSoundHandle_Stop(void*);
 uint8_t BSSoundHandle_IsValid(void*);
 
-uint32_t lambda_78e2b824_helper_func_cdecl(void* object)
+uint32_t Explosion_lambda_78e2b824_helper_func_cdecl(void* object)
 {
     if (BSSoundHandle_IsValid(object) != 0) {
         BSSoundHandle_Stop(object);
     }
     return 1;
 }
-}   // namespace ns_lambda_78e2b824_helper_func_cdecl
+}   // namespace ns_Explosion_lambda_78e2b824_helper_func_cdecl
 
 // @f4 0x140fb3540
-namespace ns_lambda_6b8bcab9_operator_call {
+namespace ns_Explosion_lambda_6b8bcab9_operator_call {
 bool BSSoundHandle_IsValid(void* o);
 bool BSSoundHandle_IsPlaying(void* o);
 
 struct Closure
 {
     char* flag;
-    bool lambda_6b8bcab9_operator_call(void* o);
+    bool Explosion_lambda_6b8bcab9_operator_call(void* o);
 };
 
-bool Closure::lambda_6b8bcab9_operator_call(void* o)
+bool Closure::Explosion_lambda_6b8bcab9_operator_call(void* o)
 {
     if (BSSoundHandle_IsValid(o) && !BSSoundHandle_IsPlaying(o))
         *flag = 0;
     return *flag != 0;
 }
-}   // namespace ns_lambda_6b8bcab9_operator_call
+}   // namespace ns_Explosion_lambda_6b8bcab9_operator_call
 
 // @f4 0x140fb35a0
-namespace ns_lambda_6e39fe28_operator_call {
+namespace ns_Explosion_lambda_6e39fe28_operator_call {
 extern "C" uint64_t BSSoundHandle_GetDuration(void* self);
 
-extern "C" uint32_t lambda_6e39fe28_operator_call(void** self, void* arg)
+extern "C" uint32_t Explosion_lambda_6e39fe28_operator_call(void** self, void* arg)
 {
     uint64_t v = BSSoundHandle_GetDuration(arg);
     uint64_t* p = static_cast<uint64_t*>(*self);
@@ -2554,7 +4064,7 @@ extern "C" uint32_t lambda_6e39fe28_operator_call(void** self, void* arg)
     }
     return 1;
 }
-}   // namespace ns_lambda_6e39fe28_operator_call
+}   // namespace ns_Explosion_lambda_6e39fe28_operator_call
 
 // @f4 0x140fb35f0
 namespace ns_LimbSortFunction {
@@ -2574,7 +4084,7 @@ int LimbSortFunction(const ExplodedLimb& left, const ExplodedLimb& right)
 }   // namespace ns_LimbSortFunction
 
 // @f4 0x140fb3680
-namespace ns_lambda_392ac1f4_operator_call {
+namespace ns_Explosion_lambda_392ac1f4_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -2585,50 +4095,50 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_392ac1f4_operator_call(HandleOwner* owner, void** handle)
+bool Explosion_lambda_392ac1f4_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2((char*)BSTSingletonSDMBase_pinstanceS + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_392ac1f4_operator_call
+}   // namespace ns_Explosion_lambda_392ac1f4_operator_call
 
 // @f4 0x140fb3700
-namespace ns_lambda_36d8fdf2_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_Explosion_lambda_36d8fdf2_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_36d8fdf2_operator_call(unsigned int* apValue, void** appObject)
+bool Explosion_lambda_36d8fdf2_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_36d8fdf2_operator_call
+}   // namespace ns_Explosion_lambda_36d8fdf2_operator_call
 
 // @f4 0x140fb3780
-namespace ns_lambda_e42b8485_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_Explosion_lambda_e42b8485_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_e42b8485_operator_call(unsigned int* apValue, void** appObject)
+bool Explosion_lambda_e42b8485_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_e42b8485_operator_call
+}   // namespace ns_Explosion_lambda_e42b8485_operator_call
 
 // @f4 0x140fb3810
-namespace ns_lambda_072d4706_operator_call {
+namespace ns_Explosion_lambda_072d4706_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -2640,27 +4150,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_072d4706_operator_call(void* context, Entry** item)
+bool Explosion_lambda_072d4706_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_072d4706_operator_call
+}   // namespace ns_Explosion_lambda_072d4706_operator_call
 
 // @f4 0x140fb3860
-namespace ns_lambda_072d4706_helper_func_cdecl {
+namespace ns_Explosion_lambda_072d4706_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2668,51 +4178,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_072d4706_helper_func_cdecl(ManagedObject* const& object)
+bool Explosion_lambda_072d4706_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_072d4706_helper_func_cdecl
+}   // namespace ns_Explosion_lambda_072d4706_helper_func_cdecl
 
 // @f4 0x140fb38e0
-namespace ns_lambda_1d098455_operator_call {
+namespace ns_Explosion_lambda_1d098455_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_1d098455_operator_call(void*, void** handle)
+bool Explosion_lambda_1d098455_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_1d098455_operator_call
+}   // namespace ns_Explosion_lambda_1d098455_operator_call
 
 // @f4 0x140fb3900
-namespace ns_lambda_1d098455_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_Explosion_lambda_1d098455_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_1d098455_helper_func_cdecl(void* entry)
+bool Explosion_lambda_1d098455_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_1d098455_helper_func_cdecl
+}   // namespace ns_Explosion_lambda_1d098455_helper_func_cdecl
 
 // @f4 0x140fb3950
-namespace ns_lambda_adc9ff7d_operator_call {
+namespace ns_Explosion_lambda_adc9ff7d_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -2724,27 +4234,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_adc9ff7d_operator_call(void* context, Entry** item)
+bool Explosion_lambda_adc9ff7d_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_adc9ff7d_operator_call
+}   // namespace ns_Explosion_lambda_adc9ff7d_operator_call
 
 // @f4 0x140fb39a0
-namespace ns_lambda_adc9ff7d_helper_func_cdecl {
+namespace ns_Explosion_lambda_adc9ff7d_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2752,26 +4262,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_adc9ff7d_helper_func_cdecl(ManagedObject* const& object)
+bool Explosion_lambda_adc9ff7d_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_adc9ff7d_helper_func_cdecl
+}   // namespace ns_Explosion_lambda_adc9ff7d_helper_func_cdecl
 
 // @f4 0x140fb3a60
-namespace ns_lambda_17004079_operator_call {
+namespace ns_Explosion_lambda_17004079_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -2789,28 +4299,28 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_17004079_operator_call(TypeMatcher* matcher, Form** slot)
+int Explosion_lambda_17004079_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_17004079_operator_call
+}   // namespace ns_Explosion_lambda_17004079_operator_call
 
 // @f4 0x140fb3aa0
-namespace ns_lambda_6c9791ba_operator_call {
+namespace ns_Explosion_lambda_6c9791ba_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_6c9791ba_operator_call(void* apArg1)
+int Explosion_lambda_6c9791ba_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_6c9791ba_operator_call
+}   // namespace ns_Explosion_lambda_6c9791ba_operator_call
 
 // @f4 0x140fb3ae0
-namespace ns_lambda_4249ffbd_operator_call {
+namespace ns_Explosion_lambda_4249ffbd_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -2840,68 +4350,14 @@ struct Functor
     }
 };
 
-uint32_t lambda_4249ffbd_operator_call(Functor* self, Form** form)
+uint32_t Explosion_lambda_4249ffbd_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_4249ffbd_operator_call
-
-// @f4 0x140fb3b10
-namespace ns_BSTArray_Add_Explosion {
-// twin propagate: copied from matched 0x140ec9fb0 (byte-identical normalised body), references renamed positionally
-
-// BSTArray_Add_Explosion: appends a pair of a 32-bit value and a float to a BSTArray.
-struct PointerHandle {
-    PointerHandle() : value(0) {}
-    PointerHandle(const PointerHandle& rhs) : value(rhs.value) {}
-    PointerHandle& operator=(const PointerHandle& rhs)
-    {
-        value = rhs.value;
-        return *this;
-    }
-
-    uint32_t value;
-};
-
-struct ArrayElement {
-    ArrayElement(const PointerHandle& a_first, float a_second)
-        : first(a_first)
-        , second(a_second)
-    {
-    }
-
-    PointerHandle first;
-    float second;
-};
-
-class ElementArray {
-public:
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-static inline void ConstructElement(ArrayElement* element, PointerHandle a_first, float a_second)
-{
-    if (element) {
-        element->first = a_first;
-        element->second = a_second;
-    }
-}
-
-uint32_t BSTArray_Add_Explosion(ElementArray* array, const PointerHandle& value, float f)
-{
-    uint32_t capacity = array->allocator.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, capacity, sizeof(ArrayElement));
-    if (index != 0xFFFFFFFF) {
-        ConstructElement(static_cast<ArrayElement*>(array->allocator.data) + index, value, f);
-    }
-    return index;
-}
-}   // namespace ns_BSTArray_Add_Explosion
+}   // namespace ns_Explosion_lambda_4249ffbd_operator_call
 
 // @f4 0x140fb3ba0
-namespace ns_BSTBTreePolicy_ClearEachImpl_Explosion {
+namespace ns_BSTBTreePolicy_ClearEachImpl_hknpBodyId {
 struct TreeNode;
 
 struct ListNode
@@ -2918,13 +4374,13 @@ struct NodeContainer
 	ListNode* pending;
 };
 
-void BSTBTreePolicy_ClearNode_Explosion(NodeContainer* container, TreeNode** root, void* context, bool releaseNodes);
+void BSTBTreePolicy_ClearNode_hknpBodyId(NodeContainer* container, TreeNode** root, void* context, bool releaseNodes);
 void BSTObjectArenaScrapAlloc_Deallocate(NodeContainer* container, ListNode* node);
 
 // Clears the tree, optionally releases the pending node list, then resets the count.
-void BSTBTreePolicy_ClearEachImpl_Explosion(NodeContainer* container, void* context, bool releaseNodes)
+void BSTBTreePolicy_ClearEachImpl_hknpBodyId(NodeContainer* container, void* context, bool releaseNodes)
 {
-	BSTBTreePolicy_ClearNode_Explosion(container, &container->root, context, releaseNodes);
+	BSTBTreePolicy_ClearNode_hknpBodyId(container, &container->root, context, releaseNodes);
 	if (releaseNodes)
 	{
 		ListNode* node = container->pending;
@@ -2937,10 +4393,10 @@ void BSTBTreePolicy_ClearEachImpl_Explosion(NodeContainer* container, void* cont
 	}
 	container->count = 0;
 }
-}   // namespace ns_BSTBTreePolicy_ClearEachImpl_Explosion
+}   // namespace ns_BSTBTreePolicy_ClearEachImpl_hknpBodyId
 
 // @f4 0x140fb3c00
-namespace ns_BSTBTreePolicy_ClearNode_Explosion {
+namespace ns_BSTBTreePolicy_ClearNode_hknpBodyId {
 struct Node;
 
 struct Pool {
@@ -2964,17 +4420,17 @@ struct Node {
 void BSTObjectArenaScrapAlloc_Deallocate(Pool* pool, Node* node);
 
 // Releases the node held in *slot together with its children.
-int BSTBTreePolicy_ClearNode_Explosion(Pool* pool, Node** slot, void* context, bool release) {
+int BSTBTreePolicy_ClearNode_hknpBodyId(Pool* pool, Node** slot, void* context, bool release) {
   Node* node = *slot;
   if (node != nullptr) {
     unsigned int count = node->count_0x68;
     if (count != 0) {
       Node** cursor = node->children_0x20;
       do {
-        BSTBTreePolicy_ClearNode_Explosion(pool, cursor, context, release);
+        BSTBTreePolicy_ClearNode_hknpBodyId(pool, cursor, context, release);
         ++cursor;
       } while (--count != 0);
-      BSTBTreePolicy_ClearNode_Explosion(pool, cursor, context, release);
+      BSTBTreePolicy_ClearNode_hknpBodyId(pool, cursor, context, release);
     }
     if (release) {
       BSTObjectArenaScrapAlloc_Deallocate(pool, node);
@@ -2991,10 +4447,10 @@ int BSTBTreePolicy_ClearNode_Explosion(Pool* pool, Node** slot, void* context, b
   *slot = nullptr;
   return 0;
 }
-}   // namespace ns_BSTBTreePolicy_ClearNode_Explosion
+}   // namespace ns_BSTBTreePolicy_ClearNode_hknpBodyId
 
 // @f4 0x140fb3d90
-namespace ns_BSTArray_ConstructItems_Explosion {
+namespace ns_BSTArray_ConstructItems_Manager {
 class TESObjectREFR;
 
 template <int INDEX_BITS, int AGE_BITS>
@@ -3046,10 +4502,10 @@ private:
 // src: PC_PDB_2019 0x140fb3d90
 template void BSTArray<Explosion::Manager::TransientRefData, BSTArrayHeapAllocator>::ConstructItems<BSPointerHandle<TESObjectREFR>, float>(
     unsigned int aiStartIndex, unsigned int aiCount, BSPointerHandle<TESObjectREFR> aP0, float aP1);
-}   // namespace ns_BSTArray_ConstructItems_Explosion
+}   // namespace ns_BSTArray_ConstructItems_Manager
 
 // @f4 0x140fb3e50
-namespace ns_Find_Explosion {
+namespace ns_Find_ExplodedLimb {
 struct Entry { uint8_t unknown0[8]; void* f8; uint8_t unknown10[8]; };
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 struct Key { void* f0; void* f8; };
@@ -3065,10 +4521,10 @@ int Find_Explosion(Arr* arr, Key* key, uint32_t start)
     }
     return result;
 }
-}   // namespace ns_Find_Explosion
+}   // namespace ns_Find_ExplodedLimb
 
 // @f4 0x140fb3ea0
-namespace ns_Find_Explosion_2 {
+namespace ns_Find_BSPointerHandle_Explosion_BSUntypedPointerHandle_Explosion {
 class TESForm {
 public:
     virtual ~TESForm();
@@ -3119,10 +4575,10 @@ unsigned Find<ExplosionHandle, ExplosionEqual, BSTArrayHeapAllocator, Explosion*
             found = i;
     return found;
 }
-}   // namespace ns_Find_Explosion_2
+}   // namespace ns_Find_BSPointerHandle_Explosion_BSUntypedPointerHandle_Explosion
 
 // @f4 0x140fb3f60
-namespace ns_Find_Explosion_3 {
+namespace ns_Find_BSPointerHandle_Explosion_BSUntypedPointerHandle_Explosion_2 {
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindDwordKeyAt0Stride4FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -3135,7 +4591,7 @@ uint32_t FindDwordKeyAt0Stride4FromIndex(const BSTArrayHeapAllocator* entries, c
     }
     return result;
 }
-}   // namespace ns_Find_Explosion_3
+}   // namespace ns_Find_BSPointerHandle_Explosion_BSUntypedPointerHandle_Explosion_2
 
 // @f4 0x140fb3fc0
 namespace ns_FindFirstGreaterEqualSorted_Explosion {
@@ -3201,6 +4657,1182 @@ unsigned int FindFirstGreaterEqualSorted<BGSRefAliasInstanceData, CompareAliasIn
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_Explosion
 
+// @f4 0x140fb4060
+namespace ns_FindFirstGreaterEqualSorted_Explosion_ExplodedLimb_int_bool {
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    unsigned int GetSize() const { return size; }
+
+    const T& operator[](unsigned int index) const {
+        const T* elements = static_cast<const T*>(this->data);
+        return *(index + elements);
+    }
+};
+
+class ActorValueInfo;
+
+namespace BGSBodyPartDefs {
+enum LIMB_ENUM : int;
+}
+
+class Explosion {
+public:
+    // src: PC_PDB_2019 Explosion::ExplodedLimb
+    struct ExplodedLimb {
+        BGSBodyPartDefs::LIMB_ENUM eLimb;
+        const ActorValueInfo* pLimbCondition;
+        float fDistance;
+    };
+};
+
+typedef int CompareExplodedLimbs(const Explosion::ExplodedLimb&, const Explosion::ExplodedLimb&);
+
+// src: PC_PDB_2019 0x140fb4060
+template <class T, class Compare, class Allocator, class Key>
+unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray,
+    const Key& arValue, const Compare& arFunctor, bool& arbFoundExact);
+
+template <>
+unsigned int FindFirstGreaterEqualSorted<Explosion::ExplodedLimb, CompareExplodedLimbs,
+    BSTArrayHeapAllocator, Explosion::ExplodedLimb>(
+    const BSTArray<Explosion::ExplodedLimb, BSTArrayHeapAllocator>& arArray,
+    const Explosion::ExplodedLimb& arValue, CompareExplodedLimbs& arFunctor, bool& arbFoundExact) {
+    arbFoundExact = false;
+    int match = -1;
+    int lower = 0;
+    const unsigned int count = arArray.GetSize();
+    if (count == 0) {
+        match = lower;
+    } else {
+        int upper = count - 1;
+        while (lower <= upper && match == -1) {
+            unsigned int middle = lower + ((upper - lower) >> 1);
+            int comparison = arFunctor(arValue, arArray[middle]);
+            if (comparison > 0) {
+                lower = middle + 1;
+            } else if (comparison < 0) {
+                upper = middle - 1;
+            } else {
+                match = middle;
+                arbFoundExact = true;
+            }
+        }
+        if (match == -1)
+            match = lower;
+    }
+
+    return match;
+}
+}   // namespace ns_FindFirstGreaterEqualSorted_Explosion_ExplodedLimb_int_bool
+
+// @f4 0x140fb4100
+namespace ns_BSTArray_ForEach_lambda_6b8bcab9 {
+// BSTArray<BSSoundHandle,BSTSmallArrayHeapAllocator<32> >::ForEach<<lambda_6b8bcab96e4a6fe27364a0b74a53b3f9> >
+// src: PC_PDB_2019 0x140fb4100
+namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+
+class BSSoundHandle
+{
+public:
+    bool IsPlaying() const;
+    bool BSSoundHandle_IsValid() const; // BSSoundHandle::GetSoundType (bool use)
+    unsigned int uiID;
+    unsigned int uiFlags;
+};
+
+template <unsigned int N> class BSTSmallArrayHeapAllocator
+{
+public:
+    unsigned int uiCapacityAndFlag;
+    unsigned int pad04;
+    union
+    {
+        void* pHeap;
+        char cBuffer[N];
+    };
+    void* GetData() { return (uiCapacityAndFlag & 0x80000000) ? (void*)cBuffer : pHeap; }
+};
+
+template <class T, class A> class Array : public A
+{
+public:
+    unsigned int uiSize; // +0x28
+    T* begin() { return uiSize == 0 ? NULL : (T*)A::GetData(); }
+    T* end() { return uiSize == 0 ? NULL : (T*)A::GetData() + uiSize; }
+    template <class F> BSContainer::ForEachResult ForEach(const F& functor)
+    {
+        BSContainer::ForEachResult result = BSContainer::kContinue;
+        for (T* it = begin(), *last = end(); it != last; ++it)
+        {
+            result = functor(*it);
+            if (result != BSContainer::kContinue)
+                break;
+        }
+        return result;
+    }
+};
+
+struct Lambda
+{
+    bool* pbAllStopped;
+    BSContainer::ForEachResult operator()(BSSoundHandle& arHandle) const
+    {
+        if (arHandle.BSSoundHandle_IsValid() && !arHandle.IsPlaying())
+            *pbAllStopped = false;
+        return (BSContainer::ForEachResult)(*pbAllStopped != false);
+    }
+};
+
+template BSContainer::ForEachResult Array<BSSoundHandle, BSTSmallArrayHeapAllocator<32> >::ForEach<Lambda>(const Lambda&);
+}   // namespace ns_BSTArray_ForEach_lambda_6b8bcab9
+
+// @f4 0x140fb41b0
+namespace ns_BSTArray_ForEach_lambda_6e39fe28 {
+struct Item
+{
+    uint64_t BSSoundHandle_GetDuration() const; // the item value
+
+    void* data;
+};
+
+// A small array: the items live inline while the top bit of capacity is set.
+struct SmallArray
+{
+    Item* Data() { return (capacity & 0x80000000) ? reinterpret_cast<Item*>(&heap) : heap; }
+    Item* begin() { return size == 0 ? NULL : Data(); }
+    Item* end() { return size == 0 ? NULL : Data() + size; }
+
+    uint32_t        capacity; // 0x00
+    uint32_t        unk04;
+    Item* heap;     // 0x08
+    uint8_t         unk10[0x18];
+    uint32_t        size;     // 0x28
+};
+
+// Raises the running maximum to the largest item value; always returns 1.
+uint32_t BSTArray_ForEach_lambda_6e39fe28(SmallArray* items, uint64_t** maximum)
+{
+    for (Item& item : *items)
+    {
+        if (item.BSSoundHandle_GetDuration() > **maximum)
+        {
+            **maximum = item.BSSoundHandle_GetDuration();
+        }
+    }
+    return 1;
+}
+}   // namespace ns_BSTArray_ForEach_lambda_6e39fe28
+
+// @f4 0x140fb4240
+namespace ns_BSTArray_ForEach_lambda_78e2b824 {
+struct SmallArray
+{
+    uint32_t capacityAndStorage;
+    uint32_t unk04;
+    union
+    {
+        void** heapEntries;
+        uint64_t inlineStorage[2];
+    };
+    uint32_t unk18;
+    uint32_t unk1c;
+    uint32_t unk20;
+    uint32_t unk24;
+    uint32_t count;
+
+    void** begin()
+    {
+        if (!count)
+            return 0;
+        if (capacityAndStorage & 0x80000000)
+            return (void**)inlineStorage;
+        return heapEntries;
+    }
+
+    void** end()
+    {
+        if (!count)
+            return 0;
+        void** entries;
+        if (capacityAndStorage & 0x80000000)
+            entries = (void**)inlineStorage;
+        else
+            entries = heapEntries;
+        return entries + count;
+    }
+};
+
+bool BSSoundHandle_IsValid(void** item);
+void BSSoundHandle_Stop(void** item);
+
+int BSTArray_ForEach_lambda_78e2b824(SmallArray* self)
+{
+    void** it = self->begin();
+    void** end = self->end();
+    for (; it != end; ++it)
+    {
+        if (BSSoundHandle_IsValid(it))
+            BSSoundHandle_Stop(it);
+    }
+    return 1;
+}
+}   // namespace ns_BSTArray_ForEach_lambda_78e2b824
+
+// @f4 0x140fb42c0
+namespace ns_BSTBTreePolicy_InsertEntry_hknpBodyId_PreviousValueInvokedDetect {
+struct BodyId {
+    uint32_t id;
+};
+
+struct BTreeNode {
+    BodyId entries[8];
+    BTreeNode* children[9];
+    uint32_t count;
+};
+
+struct EntryAccum {
+    BodyId entry;
+    uint32_t unk04;
+    BTreeNode* rightChild;
+};
+
+struct PrevValDetect {
+    uint64_t unk00;
+    uint32_t notFound;
+};
+
+struct BTree {
+    bool InsertEntry(BTreeNode* node, uint32_t& splitFlag, EntryAccum& outAccum,
+                     const BodyId& key, const BodyId& val,
+                     PrevValDetect& prevVal, bool failIfPresent);
+};
+
+extern "C" {
+void BSTBTreePolicy_ShiftRight_hknpBodyId(BTreeNode* node, uint32_t idx, uint32_t count);
+BTreeNode* BSTBTreePolicy_NewNode_hknpBodyId(BTree* self);
+void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_hknpBodyId(EntryAccum* accum, BTreeNode* node, uint32_t idx);
+void BSTBTreePolicy_MoveToNode_hknpBodyId(BTreeNode* dst, uint32_t dstIdx, BTreeNode* src, uint32_t srcIdx, uint32_t count);
+}
+
+// src: PC_PDB_2019 0x140fb42c0
+bool BTree::InsertEntry(BTreeNode* node, uint32_t& splitFlag, EntryAccum& outAccum,
+                                  const BodyId& key, const BodyId& val,
+                                  PrevValDetect& prevVal, bool failIfPresent) {
+    uint32_t count = node->count;
+    uint32_t lo = 0;
+    uint32_t hi = count;
+    if (count != 0) {
+        uint32_t k = key.id;
+        do {
+            uint32_t mid = (lo + hi) >> 1;
+            if (k <= node->entries[mid].id) {
+                hi = mid;
+            } else {
+                lo = mid + 1;
+            }
+        } while (lo < hi);
+        if (hi < count && node->entries[hi].id == k) {
+            if (!failIfPresent) {
+                prevVal.notFound = 0;
+                return true;
+            }
+            prevVal.notFound = 0;
+            return false;
+        }
+    }
+
+    EntryAccum childAccum;
+    childAccum.rightChild = 0;
+    BTreeNode* child = node->children[hi];
+    if (child) {
+        bool ret = InsertEntry(child, splitFlag, childAccum, key, val, prevVal, failIfPresent);
+        if (splitFlag == 0) {
+            return ret;
+        }
+    } else {
+        childAccum.entry.id = key.id;
+        splitFlag = 1;
+    }
+
+    if (count < 8) {
+        BSTBTreePolicy_ShiftRight_hknpBodyId(node, hi, count);
+        new (&node->entries[hi]) BodyId(childAccum.entry);
+        node->children[hi + 1] = childAccum.rightChild;
+        node->count = count + 1;
+        splitFlag = 0;
+        return true;
+    }
+
+    BTreeNode* newNode = BSTBTreePolicy_NewNode_hknpBodyId(this);
+    if (hi < 4) {
+        BSTBTreePolicy_EntryAccum_AdoptNodeEntry_hknpBodyId(&outAccum, node, 3);
+        uint32_t moveCount = 3 - hi;
+        if (moveCount != 0) {
+            BodyId* ep = &node->entries[hi];
+            memmove_s(ep + 1, moveCount * sizeof(BodyId),
+                      ep, moveCount * sizeof(BodyId));
+            memmove_s((node->children + 2) + hi, moveCount * sizeof(BTreeNode*),
+                      (node->children + 1) + hi, moveCount * sizeof(BTreeNode*));
+        }
+        new (&node->entries[hi]) BodyId(childAccum.entry);
+        node->children[hi + 1] = childAccum.rightChild;
+        memcpy_s(&newNode->entries[0], 4 * sizeof(BodyId),
+                 &node->entries[4], 4 * sizeof(BodyId));
+        memcpy_s(&newNode->children[1], 4 * sizeof(BTreeNode*),
+                 &node->children[5], 4 * sizeof(BTreeNode*));
+    } else {
+        uint32_t rIdx = hi - 4;
+        uint32_t copyStart = 0;
+        if (rIdx != 0) {
+            BSTBTreePolicy_EntryAccum_AdoptNodeEntry_hknpBodyId(&outAccum, node, 4);
+            uint32_t insIdx = rIdx - 1;
+            BSTBTreePolicy_MoveToNode_hknpBodyId(newNode, 0, node, 5, insIdx);
+            new (&newNode->entries[insIdx]) BodyId(childAccum.entry);
+            newNode->children[insIdx + 1] = childAccum.rightChild;
+            copyStart = rIdx;
+        } else {
+            outAccum.entry = childAccum.entry;
+            outAccum.rightChild = childAccum.rightChild;
+        }
+        if (copyStart < 4) {
+            BSTBTreePolicy_MoveToNode_hknpBodyId(newNode, copyStart, node, copyStart + 4, 4 - copyStart);
+        }
+    }
+    node->count = 4;
+    newNode->count = 4;
+    newNode->children[0] = outAccum.rightChild;
+    outAccum.rightChild = newNode;
+    return true;
+}
+}   // namespace ns_BSTBTreePolicy_InsertEntry_hknpBodyId_PreviousValueInvokedDetect
+
+// @f4 0x140fb45a0
+namespace ns_BSTBTreePolicy_InsertEntry_hknpBodyId_BSTScrapSet {
+// Inserts a key into a B-tree; when the root splits, a new root holding the promoted entry is made.
+
+struct hknpBodyId
+{
+    uint32_t serialAndIndex;
+};
+
+struct BSTObjectArenaScrapAlloc
+{
+    void* Allocate(unsigned int size) const;
+
+    void* unk00;
+};
+
+template <class Key>
+struct BSTScrapSet
+{
+    struct Entry
+    {
+        Key key;
+    };
+};
+
+template <class Key, class Value, class Entry, class Allocator, unsigned int NodeSize, unsigned int Flags>
+class BSTBTreePolicy : public Allocator
+{
+public:
+    // src: reasoned name
+    enum
+    {
+        kMaxEntries = ((NodeSize - sizeof(void*) - sizeof(uint32_t)) / (sizeof(Entry) + sizeof(void*))) & ~1u
+    };
+
+    struct Node
+    {
+        Entry entries[kMaxEntries];
+        Node* children[kMaxEntries + 1];
+        uint32_t count;
+    };
+
+    struct EntryAccum
+    {
+        EntryAccum() : right(0) {}
+
+        Entry entry;
+        Node* right;
+    };
+
+    struct NoOpFunctor
+    {
+    };
+
+    template <class Functor>
+    struct PreviousValueInvokedDetect
+    {
+        PreviousValueInvokedDetect(Functor& f) : functor(f), added(1) {}
+
+        Functor& functor;
+        uint32_t added;
+    };
+
+private:
+    Node* NewNode()
+    {
+        Node* node = freeList;
+        if (node)
+        {
+            freeList = node->children[0];
+        }
+        else
+        {
+            node = static_cast<Node*>(this->Allocate(NodeSize));
+            capacity += kMaxEntries;
+        }
+        node->children[0] = 0;
+        node->count = 0;
+        return node;
+    }
+
+    template <class Functor>
+    bool InsertEntry(Node*& root, const Key& key, const Value& value, Functor& functor, bool replace);
+
+    template <class Functor>
+    bool InsertEntry(Node* node, unsigned int& promoted, EntryAccum& accum, const Key& key, const Value& value, Functor& functor, bool replace);
+
+    uint32_t size;
+    uint32_t capacity;
+    Node* root;
+    Node* freeList;
+};
+
+// src: PC_PDB_2019 0x140fb45a0
+template <class Key, class Value, class Entry, class Allocator, unsigned int NodeSize, unsigned int Flags>
+template <class Functor>
+bool BSTBTreePolicy<Key, Value, Entry, Allocator, NodeSize, Flags>::InsertEntry(Node*& root, const Key& key, const Value& value, Functor& functor, bool replace)
+{
+    EntryAccum accum;
+    unsigned int promoted = 0;
+    Node* oldRoot = root;
+    PreviousValueInvokedDetect<Functor> detect(functor);
+    bool result = InsertEntry(oldRoot, promoted, accum, key, value, detect, replace);
+    if (promoted)
+    {
+        Node* newRoot = NewNode();
+        newRoot->count = 1;
+        newRoot->children[0] = oldRoot;
+        new (&newRoot->entries[0]) Entry(accum.entry);
+        newRoot->children[1] = accum.right;
+        root = newRoot;
+    }
+    size += detect.added;
+    return result;
+}
+
+typedef BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0> BodyIdTreePolicy;
+
+template bool BodyIdTreePolicy::InsertEntry<BodyIdTreePolicy::NoOpFunctor>(BodyIdTreePolicy::Node*&, const hknpBodyId&, const hknpBodyId&, BodyIdTreePolicy::NoOpFunctor&, bool);
+}   // namespace ns_BSTBTreePolicy_InsertEntry_hknpBodyId_BSTScrapSet
+
+// @f4 0x140fb4680
+namespace ns_BSTBTreePolicy_InsertEntryAtRoot_hknpBodyId {
+extern "C" void *BSTObjectArenaScrapAlloc_Allocate(void *pool, unsigned int size);
+extern "C" void BSTBTreePolicy_InsertEntry_hknpBodyId_BSTScrapSet(void *pool, void *slot, unsigned long long a3,
+                              unsigned long long a4, unsigned long long a5, bool a6);
+
+// Pool node handed out by the allocator; links via the next pointer.
+struct PoolNode {
+    char pad_a[0x20];
+    PoolNode *next;
+    char pad_b[0x40];
+    unsigned int state;
+};
+
+// Owner holding the active slot and the free list head.
+struct SlotPool {
+    char pad_a[0xc];
+    unsigned int node_count;
+    PoolNode *slot;
+    PoolNode *free_list;
+};
+
+// Acquires the pool slot from the free list or a fresh allocation,
+// then forwards the arguments to the per-type handler.
+// src: reasoned name
+void AcquireSlotAndDispatch(SlotPool *pool, unsigned long long a2,
+                             unsigned long long a3, unsigned long long a4, bool a5) {
+    if (pool->slot == 0) {
+        PoolNode *node = pool->free_list;
+        if (node != 0) {
+            pool->free_list = node->next;
+        } else {
+            node = (PoolNode *)BSTObjectArenaScrapAlloc_Allocate(pool, 0x80);
+            pool->node_count += 0x8;
+        }
+        node->state = 0;
+        pool->slot = node;
+        node->next = 0;
+    }
+    BSTBTreePolicy_InsertEntry_hknpBodyId_BSTScrapSet(pool, (void *)&pool->slot, a2, a3, a4, a5);
+}
+}   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_hknpBodyId
+
+// @f4 0x140fb4720
+namespace ns_IsInArray_BSPointerHandle_Explosion_BSUntypedPointerHandle_21_5_ArrayEqualFunctor {
+// src: REASONED reports whether an entry has a matching key.
+bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const uint32_t* key) {
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+    uint32_t result = UINT32_MAX;
+    for (uint32_t i = 0; i < base->size && result == UINT32_MAX; ++i) {
+        const uint32_t* data = static_cast<const uint32_t*>(entries->data);
+        if (data[static_cast<size_t>(i) * 1 + 0] == *key) {
+            result = i;
+        }
+    }
+    return result != UINT32_MAX;
+}
+}   // namespace ns_IsInArray_BSPointerHandle_Explosion_BSUntypedPointerHandle_21_5_ArrayEqualFunctor
+
+// @f4 0x140fb4780
+namespace ns_IsInArray_Explosion {
+// src: REASONED reports whether an entry has a matching key.
+bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const uint32_t* key) {
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+    uint32_t result = UINT32_MAX;
+    for (uint32_t i = 0; i < base->size && result == UINT32_MAX; ++i) {
+        const uint32_t* data = static_cast<const uint32_t*>(entries->data);
+        if (data[static_cast<size_t>(i) * 1 + 0] == *key) {
+            result = i;
+        }
+    }
+    return result != UINT32_MAX;
+}
+}   // namespace ns_IsInArray_Explosion
+
+// @f4 0x140fb47e0
+namespace ns_BSTBTreePolicy_Search_hknpBodyId {
+// src: PC_PDB_2019 0x140fb47e0
+
+// Stand-in declarations for the classes this unit needs; include/ does not define them yet.
+
+// A Havok body identifier: a 32-bit handle.
+struct hknpBodyId
+{
+    unsigned int uiValue;
+};
+
+// A set of scrap entries keyed by a handle.
+template <typename Key>
+struct BSTScrapSet
+{
+    struct Entry
+    {
+        unsigned int uiKey;
+    };
+};
+
+// Arena allocator the B-tree policy derives from.
+struct BSTObjectArenaScrapAlloc
+{
+};
+
+// B-tree policy over a fixed-size node.
+template <typename Key, typename Value, typename Entry, typename Alloc, unsigned int uiNodeSize, unsigned int uiFlags>
+struct BSTBTreePolicy : Alloc
+{
+    struct Node
+    {
+        Entry Entries[8];
+        Node* pNodes[9];
+        unsigned int uiUsedEntries;
+    };
+
+    // Functor that does nothing: Search only reports whether the key is present.
+    struct NoOpFunctor
+    {
+    };
+
+private:
+    template <typename Functor>
+    static bool Search(Node const* apNode, Key const& arKey, Functor& arFunctor);
+};
+
+typedef BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry,
+                       BSTObjectArenaScrapAlloc, 128, 0> ScrapBodyBTree;
+
+// Looks a body id up in the B-tree, descending through the child at the lower bound.
+template <>
+template <>
+bool ScrapBodyBTree::Search<ScrapBodyBTree::NoOpFunctor>(ScrapBodyBTree::Node const* apNode,
+                                                         hknpBodyId const& arKey,
+                                                         ScrapBodyBTree::NoOpFunctor& arFunctor)
+{
+    ScrapBodyBTree::Node* node = const_cast<ScrapBodyBTree::Node*>(apNode);
+    do
+    {
+        unsigned int count = node->uiUsedEntries;
+        unsigned int low = 0;
+        unsigned int index = node->uiUsedEntries;
+        if (count != 0)
+        {
+            unsigned int target = arKey.uiValue;
+            while (low < index)
+            {
+                unsigned int mid = (low + index) / 2;
+                if (target <= node->Entries[mid].uiKey)
+                    index = mid;
+                else
+                    low = mid + 1;
+            }
+            if (index < count && node->Entries[index].uiKey == target)
+                return true;
+        }
+        node = node->pNodes[index];
+    } while (node);
+    return false;
+}
+}   // namespace ns_BSTBTreePolicy_Search_hknpBodyId
+
+// @f4 0x140fb4860
+namespace ns_BSTBTreePolicy_SetAtImpl_hknpBodyId_NoOpFunctor {
+struct Arg;
+void BSTBTreePolicy_InsertEntryAtRoot_hknpBodyId(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
+
+// Forwards the call with the flag off.
+void BSTBTreePolicy_SetAtImpl_hknpBodyId_NoOpFunctor(Arg* a, Arg* b, Arg* c, Arg* d)
+{
+    BSTBTreePolicy_InsertEntryAtRoot_hknpBodyId(a, b, c, d, false);
+}
+}   // namespace ns_BSTBTreePolicy_SetAtImpl_hknpBodyId_NoOpFunctor
+
+// @f4 0x140fb4880
+namespace ns_SortedInsert_Explosion {
+class SortedArray;
+struct ArrayEntry;
+typedef int (*EntryCompare)(const ArrayEntry& left, const ArrayEntry& right);
+
+extern int32_t FindFirstGreaterEqualSorted_Explosion(const SortedArray* entries, const ArrayEntry& entry, EntryCompare compare);
+extern void BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, const ArrayEntry& entry);
+
+int32_t SortedInsert_Explosion(SortedArray* entries, const ArrayEntry& entry, EntryCompare compare)
+{
+    const int32_t index = FindFirstGreaterEqualSorted_Explosion(entries, entry, compare);
+    if (index != -1)
+        BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert(entries, index, entry);
+    return index;
+}
+}   // namespace ns_SortedInsert_Explosion
+
+// @f4 0x140fb48c0
+namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_306420c5 {
+struct Node;
+struct Context;
+
+struct NodeVtable {
+    void* slots_00_1f[4];
+    Node* (*getOwner)(Node* self);
+    void* slots_28_c7[20];
+    void* (*queryChild)(Node* self);
+};
+
+struct Node {
+    NodeVtable* vtable;
+    char pad_08[0xf8];
+    Node* child;
+    char pad_108[0x20];
+    Node** items;
+    char pad_130[2];
+    unsigned short itemCount;
+};
+
+int Explosion_lambda_306420c5_operator_call(Context* context, Node* node);
+
+// Visits a node's child, then recurses through the items of its owner.
+int BSVisit_TraverseScenegraphNPCollision_lambda_306420c5(Node* node, Context* context)
+{
+    unsigned int index = 0;
+    int result = 0;
+    if (node) {
+        Node* child = node->child;
+        if (child && child->vtable->queryChild(child)) {
+            result = Explosion_lambda_306420c5_operator_call(context, child);
+        }
+        if (result == 2) {
+            result = 0;
+        } else {
+            Node* owner = node->vtable->getOwner(node);
+            if (owner) {
+                unsigned int count = owner->itemCount;
+                for (; index < count && result != 1; ++index) {
+                    Node* item = owner->items[index];
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_306420c5(item, context);
+                }
+            }
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_306420c5
+
+// @f4 0x140fb49a0
+namespace ns_TryAtomicUpdate_ActorCause {
+extern "C" void ActorCause_DecRefCount(void* self);
+
+struct Cls {
+    uint8_t unk00[0x14];
+    volatile long refCount;
+};
+
+extern "C" bool TryAtomicUpdate_ActorCause(void** slot, void** src, void** dst)
+{
+    Cls* rdi = static_cast<Cls*>(*src);
+    if (rdi != nullptr) {
+        _InterlockedIncrement(&rdi->refCount);
+    }
+    Cls* rbx = static_cast<Cls*>(*slot);
+    if (rbx != nullptr) {
+        _InterlockedIncrement(&rbx->refCount);
+    }
+    bool sil = false;
+    void** r14 = dst;
+    Cls* rax = static_cast<Cls*>(
+        _InterlockedCompareExchangePointer(slot, rdi, rbx));
+    Cls* rcx = static_cast<Cls*>(*r14);
+    if (rax != rcx) {
+        if (rax != nullptr) {
+            _InterlockedIncrement(&rax->refCount);
+        }
+        *r14 = rax;
+        if (rcx != nullptr) {
+            ActorCause_DecRefCount(rcx);
+        }
+    }
+    if (*r14 == rbx) {
+        if (rbx != rdi) {
+            if (rdi != nullptr) {
+                _InterlockedIncrement(&rdi->refCount);
+            }
+            if (rbx != nullptr) {
+                ActorCause_DecRefCount(rbx);
+            }
+        }
+        sil = true;
+    }
+    if (rbx != nullptr) {
+        ActorCause_DecRefCount(rbx);
+    }
+    if (rdi != nullptr) {
+        ActorCause_DecRefCount(rdi);
+    }
+    return sil;
+}
+}   // namespace ns_TryAtomicUpdate_ActorCause
+
+// @f4 0x140fb4a50
+namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_Explosion {
+struct hkVector4
+{
+    __m128 m_quad;
+};
+
+struct hkTransform
+{
+    hkVector4 m_col0;
+    hkVector4 m_col1;
+    hkVector4 m_col2;
+    hkVector4 m_translation;
+};
+
+struct QueryFilterData
+{
+    uint16_t materialId;
+    uint32_t collisionFilterInfo;
+    uint64_t userData;
+};
+
+struct CollisionQuery
+{
+    uint64_t unk00;
+    QueryFilterData filterData;
+    uint64_t unk18;
+    void* shapeInfo;
+    uint64_t unk28;
+    uint64_t unk30;
+};
+
+extern const hkVector4 g_vectorfConstants_34_m128_f32_0;
+
+class hknpCollisionQueryCollector
+{
+public:
+    hknpCollisionQueryCollector() : m_hints(0) { m_earlyOutHitFraction.m_quad = g_vectorfConstants_34_m128_f32_0.m_quad; }
+
+    virtual void reset();
+    virtual void addHit(const void* hit);
+
+    int32_t m_hints;
+    hkVector4 m_earlyOutHitFraction;
+};
+
+class hknpFlippedGetClosestPointsQueryCollector : public hknpCollisionQueryCollector
+{
+public:
+    hknpFlippedGetClosestPointsQueryCollector(hknpCollisionQueryCollector* childCollector)
+    {
+        m_childCollector = childCollector;
+        m_hints = m_childCollector->m_hints;
+        m_earlyOutHitFraction.m_quad = m_childCollector->m_earlyOutHitFraction.m_quad;
+    }
+
+    virtual void reset();
+    virtual void addHit(const void* hit);
+
+    hknpCollisionQueryCollector* m_childCollector;
+};
+
+struct CollisionDetector
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    void* shapeA;
+    void* shapeB;
+};
+
+void hknpClosestPointFuncs_compoundVsShape_Explosion(CollisionDetector* detector, CollisionQuery* query, void* targetInfo, void* queryShapeInfo,
+                   const QueryFilterData* queryFilterData, void* targetShape, hkTransform* queryToTarget, bool flipped,
+                   hknpCollisionQueryCollector* collector);
+
+void hknpClosestPointFuncs_getClosestPointsFlipped_Explosion(CollisionDetector* detector, const CollisionQuery* query, void* queryShape, void* targetShapeInfo,
+                   const QueryFilterData* targetFilterData, void* queryInfo, const hkTransform* queryToTarget,
+                   bool flipped, hknpCollisionQueryCollector* collector)
+{
+    hkTransform targetToQuery;
+    __m128 c0 = queryToTarget->m_col0.m_quad;
+    __m128 c1 = queryToTarget->m_col1.m_quad;
+    __m128 c2 = queryToTarget->m_col2.m_quad;
+    __m128 lo = _mm_unpacklo_ps(c0, c1);
+    __m128 hi = _mm_unpackhi_ps(c0, c1);
+    c0 = _mm_movelh_ps(lo, c2);
+    hi = _mm_shuffle_ps(hi, c2, _MM_SHUFFLE(3, 2, 1, 0));
+    c1 = _mm_movehl_ps(c0, lo);
+    c1 = _mm_shuffle_ps(c1, c2, _MM_SHUFFLE(3, 1, 1, 0));
+    c2 = hi;
+    targetToQuery.m_col0.m_quad = c0;
+    targetToQuery.m_col1.m_quad = c1;
+    targetToQuery.m_col2.m_quad = c2;
+
+    __m128 signMask = _mm_castsi128_ps(_mm_shuffle_epi32(_mm_insert_epi16(_mm_setzero_si128(), 0x8000, 1), 0));
+    __m128 t = _mm_xor_ps(queryToTarget->m_translation.m_quad, signMask);
+    __m128 x = _mm_shuffle_ps(t, t, _MM_SHUFFLE(0, 0, 0, 0));
+    __m128 y = _mm_shuffle_ps(t, t, _MM_SHUFFLE(1, 1, 1, 1));
+    __m128 z = _mm_shuffle_ps(t, t, _MM_SHUFFLE(2, 2, 2, 2));
+    targetToQuery.m_translation.m_quad =
+        _mm_add_ps(_mm_add_ps(_mm_mul_ps(x, c0), _mm_mul_ps(y, c1)), _mm_mul_ps(z, c2));
+
+    CollisionQuery flippedQuery = *query;
+    flippedQuery.shapeInfo = targetShapeInfo;
+    flippedQuery.filterData.materialId = targetFilterData->materialId;
+    flippedQuery.filterData.collisionFilterInfo = targetFilterData->collisionFilterInfo;
+    flippedQuery.filterData.userData = targetFilterData->userData;
+
+    hknpFlippedGetClosestPointsQueryCollector flippedCollector(collector);
+
+    std::swap(detector->shapeA, detector->shapeB);
+
+    hknpClosestPointFuncs_compoundVsShape_Explosion(detector, &flippedQuery, queryInfo, query->shapeInfo, &query->filterData,
+                  queryShape, &targetToQuery, !flipped, &flippedCollector);
+
+    std::swap(detector->shapeA, detector->shapeB);
+}
+}   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_Explosion
+
+// @f4 0x140fb4ca0
+namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_ctor {
+void BSTArrayHeapAllocator_ctor(void* alloc);
+void BSTArrayBase_ctor(void* base);
+struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
+// Constructs the array's allocator and base.
+Obj* BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_ctor(Obj* self)
+{
+    BSTArrayHeapAllocator_ctor(self);
+    BSTArrayBase_ctor(&self->base);
+    return self;
+}
+}   // namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_ctor
+
+// @f4 0x140fb4cc0
+namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_ctor {
+void BSTArrayBase_ctor(void*);
+
+void* BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_ctor(void* apArg1)
+{
+    *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
+    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x28);
+    return apArg1;
+}
+}   // namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_ctor
+
+// @f4 0x140fb4cf0
+namespace ns_BSTBTree_ctor_hknpBodyId_uint {
+struct Result
+{
+    uint8_t unknown000[0x20];
+    void* unknown020;
+    uint8_t unknown028[0x40];
+    uint32_t unknown068;
+};
+
+struct Object
+{
+    uint8_t unknown000[0x8];
+    uint32_t unknown008;
+    uint32_t unknown00c;
+    Result* unknown010;
+    void* unknown018;
+};
+
+void BSTObjectArenaScrapAllocBase_ctor(Object* object);
+Result* BSTObjectArenaScrapAlloc_Allocate(Object* object, uint32_t size);
+
+Object* BSTBTree_ctor_hknpBodyId_uint(Object* object)
+{
+    BSTObjectArenaScrapAllocBase_ctor(object);
+    object->unknown00c = 8;
+    object->unknown008 = 0;
+    object->unknown010 = nullptr;
+    object->unknown018 = nullptr;
+    Result* result = BSTObjectArenaScrapAlloc_Allocate(object, 0x80);
+    result->unknown068 = 0;
+    result->unknown020 = nullptr;
+    object->unknown010 = result;
+    return object;
+}
+}   // namespace ns_BSTBTree_ctor_hknpBodyId_uint
+
+// @f4 0x140fb4d40
+namespace ns_BSTBTreePolicy_ctor_hknpBodyId_uint {
+struct Result
+{
+    uint8_t unknown000[0x20];
+    void* unknown020;
+    uint8_t unknown028[0x40];
+    uint32_t unknown068;
+};
+
+struct Object
+{
+    uint8_t unknown000[0x8];
+    uint32_t unknown008;
+    uint32_t unknown00c;
+    Result* unknown010;
+    void* unknown018;
+};
+
+void BSTObjectArenaScrapAllocBase_ctor(Object* object);
+Result* BSTObjectArenaScrapAlloc_Allocate(Object* object, uint32_t size);
+
+Object* BSTBTreePolicy_ctor_hknpBodyId_uint(Object* object)
+{
+    BSTObjectArenaScrapAllocBase_ctor(object);
+    object->unknown00c = 8;
+    object->unknown008 = 0;
+    object->unknown010 = nullptr;
+    object->unknown018 = nullptr;
+    Result* result = BSTObjectArenaScrapAlloc_Allocate(object, 0x80);
+    result->unknown068 = 0;
+    result->unknown020 = nullptr;
+    object->unknown010 = result;
+    return object;
+}
+}   // namespace ns_BSTBTreePolicy_ctor_hknpBodyId_uint
+
+// @f4 0x140fb4d90
+namespace ns_BSTHashMapBase_ctor_hknpBodyId_BSTBTreePolicy_BSTScrapSet_Entry_BSTObjectArenaScrapAlloc_128_0_uint {
+struct Result
+{
+    uint8_t unknown000[0x20];
+    void* unknown020;
+    uint8_t unknown028[0x40];
+    uint32_t unknown068;
+};
+
+struct Object
+{
+    uint8_t unknown000[0x8];
+    uint32_t unknown008;
+    uint32_t unknown00c;
+    Result* unknown010;
+    void* unknown018;
+};
+
+void BSTObjectArenaScrapAllocBase_ctor(Object* object);
+Result* BSTObjectArenaScrapAlloc_Allocate(Object* object, uint32_t size);
+
+Object* BSTHashMapBase_ctor_hknpBodyId_BSTBTreePolicy_BSTScrapSet_Entry_BSTObjectArenaScrapAlloc_128_0_uint(Object* object)
+{
+    BSTObjectArenaScrapAllocBase_ctor(object);
+    object->unknown00c = 8;
+    object->unknown008 = 0;
+    object->unknown010 = nullptr;
+    object->unknown018 = nullptr;
+    Result* result = BSTObjectArenaScrapAlloc_Allocate(object, 0x80);
+    result->unknown068 = 0;
+    result->unknown020 = nullptr;
+    object->unknown010 = result;
+    return object;
+}
+}   // namespace ns_BSTHashMapBase_ctor_hknpBodyId_BSTBTreePolicy_BSTScrapSet_Entry_BSTObjectArenaScrapAlloc_128_0_uint
+
+// @f4 0x140fb4de0
+namespace ns_BSTScrapSet_hknpBodyId_ctor_uint {
+struct Result
+{
+    uint8_t unknown000[0x20];
+    void* unknown020;
+    uint8_t unknown028[0x40];
+    uint32_t unknown068;
+};
+
+struct Object
+{
+    uint8_t unknown000[0x8];
+    uint32_t unknown008;
+    uint32_t unknown00c;
+    Result* unknown010;
+    void* unknown018;
+};
+
+void BSTObjectArenaScrapAllocBase_ctor(Object* object);
+Result* BSTObjectArenaScrapAlloc_Allocate(Object* object, uint32_t size);
+
+Object* BSTScrapSet_hknpBodyId_ctor(Object* object)
+{
+    BSTObjectArenaScrapAllocBase_ctor(object);
+    object->unknown00c = 8;
+    object->unknown008 = 0;
+    object->unknown010 = nullptr;
+    object->unknown018 = nullptr;
+    Result* result = BSTObjectArenaScrapAlloc_Allocate(object, 0x80);
+    result->unknown068 = 0;
+    result->unknown020 = nullptr;
+    object->unknown010 = result;
+    return object;
+}
+}   // namespace ns_BSTScrapSet_hknpBodyId_ctor_uint
+
+// @f4 0x140fb4e30
+namespace ns_BSTSmallArray_BSSoundHandle_4_ctor {
+void BSTArrayBase_ctor(void*);
+
+void* BSTSmallArray_BSSoundHandle_4_ctor(void* apArg1)
+{
+    *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
+    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x28);
+    return apArg1;
+}
+}   // namespace ns_BSTSmallArray_BSSoundHandle_4_ctor
+
+// @f4 0x140fb4f40
+#pragma push_macro("g_vectorfConstants")
+namespace ns_ExplosionClosestHitCollector_ctor {
+#define g_vectorfConstants g_vectorfConstants_2
+
+typedef hkHandle<hkUint32, 0x7fffffff, struct hknpBodyIdBaseDiscriminant>
+    BodyId;
+typedef hkHandle<hkUint16, 0xffff, struct hknpMaterialIdBaseDiscriminant>
+    MaterialId;
+struct hknpCollisionResult {
+  struct BodyInfo {
+    BodyId m_bodyId;
+    MaterialId m_shapeMaterialId;
+    hkPadSpu<unsigned> m_shapeKey;
+    hkPadSpu<unsigned> m_shapeCollisionFilterInfo;
+    hkPadSpu<hkUlong> m_shapeUserData;
+    __forceinline void reset() {
+      m_bodyId = BodyId::invalid();
+      m_shapeKey = 0xffffffff;
+      m_shapeMaterialId = MaterialId::invalid();
+      m_shapeCollisionFilterInfo = 0;
+      m_shapeUserData = 0;
+    }
+  };
+  hkVector4f m_position, m_normal;
+  hkPadSpu<float> m_fraction;
+  BodyInfo m_queryBodyInfo, m_hitBodyInfo;
+  unsigned m_queryType, m_hitResult;
+  __forceinline void reset() {
+    m_queryType = 0;
+    m_hitResult = 0;
+    m_position.setZero();
+    m_normal.setZero();
+    m_fraction = 3.40282e38f;
+    m_queryBodyInfo.reset();
+    m_hitBodyInfo.reset();
+  }
+};
+struct CollectorMethods;
+extern const CollectorMethods hknpCollisionQueryCollector_vftable;
+extern const CollectorMethods hknpClosestHitCollector_vftable;
+class hknpCollisionQueryCollector {
+protected:
+  const CollectorMethods *methods;
+  unsigned m_hints;
+  hkSimdFloat32 m_earlyOutThreshold;
+  hknpCollisionQueryCollector()
+      : methods(&hknpCollisionQueryCollector_vftable), m_hints(0),
+        m_earlyOutThreshold(hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>()) {}
+};
+class hknpClosestHitCollector : public hknpCollisionQueryCollector {
+protected:
+  hknpCollisionResult m_hit;
+  hkBool m_hasHit;
+  __forceinline hknpClosestHitCollector() {
+    methods = &hknpClosestHitCollector_vftable;
+    m_hit.reset();
+    reset();
+  }
+  __forceinline void reset() {
+    m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
+    m_hit.reset();
+    m_hasHit = false;
+  }
+};
+
+struct BSPointerHandle {
+    unsigned handle;
+    BSPointerHandle(const BSPointerHandle &aOther) : handle(aOther.handle) {}
+};
+extern const BSPointerHandle BSUntypedPointerHandle_21_5_hNull;
+
+class Explosion {
+public:
+    char pad000[0x590];
+    BSPointerHandle hOwner;
+};
+
+struct SmartPtr;
+bool ResolveHandle(const unsigned *, SmartPtr &);
+struct SmartPtr {
+    TESObjectREFR *p;
+    __forceinline SmartPtr(BSPointerHandle ahHandle) : p(0) { ResolveHandle(&ahHandle.handle, *this); }
+    ~SmartPtr() { if (p) p->DecRefCount(); }
+};
+
+class hknpBSWorld;
+extern const CollectorMethods ExplosionClosestHitCollector_vftable;
+
+class ExplosionClosestHitCollector : public hknpClosestHitCollector {
+public:
+    ExplosionClosestHitCollector(const Explosion *apExplosion, const hknpBSWorld &arWorld);
+    const Explosion *pExplosion;
+    const TESObjectREFR *pExplosionOwner;
+    const hknpBSWorld &rWorld;
+};
+
+// src: PC_PDB_2019 0x140fb4f40
+ExplosionClosestHitCollector::ExplosionClosestHitCollector(const Explosion *apExplosion, const hknpBSWorld &arWorld)
+    : pExplosion(apExplosion), rWorld(arWorld) {
+    methods = &ExplosionClosestHitCollector_vftable;
+    SmartPtr spOwner(apExplosion ? BSPointerHandle(apExplosion->hOwner) : BSPointerHandle(BSUntypedPointerHandle_21_5_hNull));
+    pExplosionOwner = spOwner.p;
+}
+}   // namespace ns_ExplosionClosestHitCollector_ctor
+#pragma pop_macro("g_vectorfConstants")
+
 // @f4 0x140fb50a0
 namespace ns_Explosion_ExplosionTarget_ctor {
 class BSTArrayHeapAllocator_ctor_ : public BSTArrayHeapAllocator
@@ -3215,10 +5847,10 @@ struct BSTArrayBase_ctor_ : public BSTArrayBase
 };
 
 template <class T>
-class BSTArray_140fb50a0 : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_
+class LocalBSTArray : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_
 {
 public:
-    BSTArray_140fb50a0() throw() {}
+    LocalBSTArray() throw() {}
 };
 
 template <uint32_t A, uint32_t B> class BSUntypedPointerHandle
@@ -3245,7 +5877,7 @@ public:
         BSPointerHandle<TESObjectREFR> hRef;                    // 0x00
         uint32_t uiFlags;                                       // 0x04
         float fHitFromExplosionSqrLen;                          // 0x08
-        BSTArray_140fb50a0<ExplodedLimb> LimbArray;             // 0x10
+        LocalBSTArray<ExplodedLimb> LimbArray;             // 0x10
     };
 };
 
@@ -3353,7 +5985,7 @@ void SmallArray::BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_dtor()
 }   // namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_dtor
 
 // @f4 0x140fb5240
-namespace ns_BSTBTreePolicy_dtor_Explosion {
+namespace ns_BSTBTreePolicy_dtor_hknpBodyId {
 struct Node {
     uint8_t unk00[0x20];
     union {
@@ -3364,7 +5996,7 @@ struct Node {
 };
 
 struct Tree;
-extern "C" void BSTBTreePolicy_ClearNode_Explosion(Tree* self, void** child, void* scratch, bool flag);
+extern "C" void BSTBTreePolicy_ClearNode_hknpBodyId(Tree* self, void** child, void* scratch, bool flag);
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(Tree* self, void* node);
 extern "C" void BSTObjectArenaScrapAllocBase_dtor(Tree* self);
 
@@ -3375,10 +6007,10 @@ struct Tree {
     Node* root;
     Node* freeList;
 
-    void BSTBTreePolicy_dtor_Explosion();
+    void BSTBTreePolicy_dtor_hknpBodyId();
 };
 
-void Tree::BSTBTreePolicy_dtor_Explosion() {
+void Tree::BSTBTreePolicy_dtor_hknpBodyId() {
     Node* r = root;
     if (r != nullptr) {
         uint32_t n = r->count;
@@ -3386,10 +6018,10 @@ void Tree::BSTBTreePolicy_dtor_Explosion() {
             void** p = r->children;
             uint32_t scratch;
             do {
-                BSTBTreePolicy_ClearNode_Explosion(this, p, &scratch, true);
+                BSTBTreePolicy_ClearNode_hknpBodyId(this, p, &scratch, true);
                 ++p;
             } while (--n != 0);
-            BSTBTreePolicy_ClearNode_Explosion(this, p, &scratch, true);
+            BSTBTreePolicy_ClearNode_hknpBodyId(this, p, &scratch, true);
         }
         BSTObjectArenaScrapAlloc_Deallocate(this, r);
         cap -= 8;
@@ -3404,7 +6036,7 @@ void Tree::BSTBTreePolicy_dtor_Explosion() {
     size = 0;
     BSTObjectArenaScrapAllocBase_dtor(this);
 }
-}   // namespace ns_BSTBTreePolicy_dtor_Explosion
+}   // namespace ns_BSTBTreePolicy_dtor_hknpBodyId
 
 // @f4 0x140fb5320
 namespace ns_BSTSmallArray_BSSoundHandle_4_dtor {
@@ -3808,8 +6440,8 @@ class IExplosionFactory;
 // In Explosion.cpp these two are file statics; they are declared here by their placeholders so the
 // relocations resolve. A file static cannot be aliased by a store through the object pointer, which
 // the __restrict on the destructor's object pointer below stands in for.
-extern bool bExplosionFactoriesInitialized_Explosion;                   // bExplosionFactoriesInitialized
-extern IExplosionFactory* pExplosionFactoriesA_Explosion[2];  // pExplosionFactoriesA (0 Explosion, 1 ChainExplosion)
+extern bool bExplosionFactoriesInitialized;                   // bExplosionFactoriesInitialized
+extern IExplosionFactory* pExplosionFactoriesA[2];  // pExplosionFactoriesA (0 Explosion, 1 ChainExplosion)
 
 class IExplosionFactory
 {
@@ -3818,17 +6450,17 @@ public:
 
     static void InitFactories()
     {
-        if (!bExplosionFactoriesInitialized_Explosion)
+        if (!bExplosionFactoriesInitialized)
         {
-            bExplosionFactoriesInitialized_Explosion = true;
-            memset(pExplosionFactoriesA_Explosion, 0, sizeof(pExplosionFactoriesA_Explosion));
+            bExplosionFactoriesInitialized = true;
+            memset(pExplosionFactoriesA, 0, sizeof(pExplosionFactoriesA));
         }
     }
 
     static void UnregisterFactory(unsigned char cType)
     {
         InitFactories();
-        pExplosionFactoriesA_Explosion[cType] = 0;
+        pExplosionFactoriesA[cType] = 0;
     }
 };
 
@@ -3850,13 +6482,13 @@ void* ConcreteExplosionFactory_Explosion_0_scalar_deleting_dtor(ConcreteExplosio
 }   // namespace ns_ConcreteExplosionFactory_Explosion_0_scalar_deleting_dtor
 
 // @f4 0x140fb5710
-namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_Explosion {
+namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_hknpBodyId {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScrapSet_Entry_scalar_deleting_dtor_Explosion(void* apArg1, unsigned char apArg2)
+void* BSTScrapSet_Entry_scalar_deleting_dtor_hknpBodyId(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
@@ -3868,7 +6500,7 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_Explosion(void* apArg1, unsigned ch
     }
     return apArg1;
 }
-}   // namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_Explosion
+}   // namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_hknpBodyId
 
 // @f4 0x140fb5760
 namespace ns_Explosion_scalar_deleting_dtor {
@@ -3982,72 +6614,6 @@ Object* Explosion_ExplosionTarget_scalar_deleting_dtor(Object* object, int flags
 }
 }   // namespace ns_Explosion_ExplosionTarget_scalar_deleting_dtor
 
-// @f4 0x140fb58a0
-namespace ns_BSTArray_Add_BSPointerHandle_Explosion_BSUntypedPointerHandle_21_5 {
-struct UInt32Array
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t PushBack(const uint32_t& item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(uint32_t));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<uint32_t*>(allocator.data)[index]) uint32_t(item);
-		return index;
-	}
-};
-
-// Appends one value to the array, growing it through the heap allocator when needed; returns the new index.
-uint32_t BSTArray_Add_BSPointerHandle_Explosion_BSUntypedPointerHandle_21_5(UInt32Array* array, const uint32_t* value)
-{
-	return array->PushBack(*value);
-}
-}   // namespace ns_BSTArray_Add_BSPointerHandle_Explosion_BSUntypedPointerHandle_21_5
-
-// @f4 0x140fb5900
-namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Add {
-// The allocator of a small array: the capacity in the top bit of the first word, then either the inline
-// storage or the heap block the entries were moved to.
-// src: RTTI (BSTSmallArrayHeapAllocator class template)
-template <int InlineBytes>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    uint32_t capacityAndStorage;  // 0x00, bit 31 set while the entries are still inline
-    union
-    {
-        void* inlineEntries[InlineBytes / sizeof(void*)];  // 0x08
-        void** heapEntries;                                // 0x08
-    };
-};
-
-typedef BSTSmallArrayHeapAllocator<32> SmallPointerStorage;
-typedef BSTArrayAllocatorFunctor<SmallPointerStorage> SmallPointerAllocator;
-
-// An array of up to 4 pointers held inline, growing to a heap block as needed.
-class SmallPointerArray : public SmallPointerStorage
-{
-public:
-    BSTArrayBase base;  // 0x28
-};
-
-// Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Add(SmallPointerArray* array, void* const& entry)
-{
-    const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
-    SmallPointerAllocator allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (index != uint32_t(-1))
-    {
-        void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + index) void*(entry);
-    }
-    return index;
-}
-}   // namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Add
-
 // @f4 0x140fb5990
 namespace ns_BSSimpleList_Explosion_ExplosionTarget_AddHead {
 // Chain link: a stored value and the next link.
@@ -4095,71 +6661,8 @@ void BSSimpleList_Explosion_ExplosionTarget_AddHead(ValueChainNode* head, void**
 }
 }   // namespace ns_BSSimpleList_Explosion_ExplosionTarget_AddHead
 
-// @f4 0x140fb5a30
-namespace ns_BSTArray_AddUninitialized_Explosion {
-struct Explosion_Manager_TransientRefData;  // Explosion::Manager::TransientRefData
-
-// BSTArray<Explosion::Manager::TransientRefData, BSTArrayHeapAllocator>
-struct Explosion_Manager_TransientRefDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t Explosion_Manager_TransientRefDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(Explosion::Manager::TransientRefData) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_Explosion
-
-// @f4 0x140fb5a70
-namespace ns_BSTArray_AddUninitialized_Explosion_2 {
-struct BSPointerHandleExplosionBSUntypedPointerHandle215;  // BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5>>
-
-// BSTArray<BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
-struct BSPointerHandleExplosionBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPointerHandleExplosionBSUntypedPointerHandle215Array::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 4  /* sizeof(BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5>>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_Explosion_2
-
-// @f4 0x140fb5ab0
-namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_AddUninitialized {
-// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
-// src: RTTI (class key and template argument); layout: modding community
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;
-    uint32_t unknown004;
-    char storage[N];
-};
-
-// src: modding community (BSTSmallArray layout)
-class Array : public BSTSmallArrayHeapAllocator<0x20>, public BSTArrayBase {
-public:
-    uint32_t BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_AddUninitialized();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x20> > functor(this);
-    return AddUninitialized(functor, oldCapacity, 8);
-}
-}   // namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_AddUninitialized
-
 // @f4 0x140fb5af0
-namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_Explosion {
+namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_hknpBodyId {
 struct StateResource;
 
 struct IndexedState
@@ -4174,13 +6677,13 @@ struct SelectedState
     StateResource* resource;
 };
 
-void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_Explosion(SelectedState* destination, const IndexedState* source, uint32_t index)
+void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_hknpBodyId(SelectedState* destination, const IndexedState* source, uint32_t index)
 {
     memcpy_s(&destination->value, sizeof(destination->value),
              &source->values[index], sizeof(source->values[index]));
     destination->resource = source->resources[index + 1];
 }
-}   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_Explosion
+}   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_hknpBodyId
 
 // @f4 0x140fb5b50
 namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Clear {
@@ -4243,15 +6746,15 @@ void SmallArray::BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Clear(bool
 }   // namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Clear
 
 // @f4 0x140fb5bc0
-namespace ns_BSTBTreePolicy_ClearImpl_Explosion {
-extern void BSTBTreePolicy_ClearNode_Explosion(void* self, void* a2, uint32_t* a3, bool flag);
+namespace ns_BSTBTreePolicy_ClearImpl_hknpBodyId {
+extern void BSTBTreePolicy_ClearNode_hknpBodyId(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
-void BSTBTreePolicy_ClearImpl_Explosion(void* self, bool freeNodes)
+void BSTBTreePolicy_ClearImpl_hknpBodyId(void* self, bool freeNodes)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t dummy;
-    BSTBTreePolicy_ClearNode_Explosion(self, base + 0x10, &dummy, freeNodes);
+    BSTBTreePolicy_ClearNode_hknpBodyId(self, base + 0x10, &dummy, freeNodes);
     if (freeNodes) {
         for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
             uint8_t* cur = node;
@@ -4261,7 +6764,7 @@ void BSTBTreePolicy_ClearImpl_Explosion(void* self, bool freeNodes)
     }
     *reinterpret_cast<uint32_t*>(base + 0x8) = 0;
 }
-}   // namespace ns_BSTBTreePolicy_ClearImpl_Explosion
+}   // namespace ns_BSTBTreePolicy_ClearImpl_hknpBodyId
 
 // @f4 0x140fb5c20
 namespace ns_BSTArray_ConstructDefaultItems_Explosion {
@@ -4443,7 +6946,7 @@ BSPointerHandle __fastcall CreateHandle(Object* apObject) {
 }   // namespace ns_BSPointerHandleManagerInterface_Explosion_HandleManager_CreateHandle
 
 // @f4 0x140fb5e30
-namespace ns_BSTBTreePolicy_DeleteNode_Explosion {
+namespace ns_BSTBTreePolicy_DeleteNode_hknpBodyId {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* self);
 
 struct Node {
@@ -4461,7 +6964,7 @@ struct List {
     Node* head;
 };
 
-extern "C" void BSTBTreePolicy_DeleteNode_Explosion(List* self, Node* node, uint8_t flag)
+extern "C" void BSTBTreePolicy_DeleteNode_hknpBodyId(List* self, Node* node, uint8_t flag)
 {
     if (flag) {
         BSTObjectArenaScrapAlloc_Deallocate(self);
@@ -4473,7 +6976,7 @@ extern "C" void BSTBTreePolicy_DeleteNode_Explosion(List* self, Node* node, uint
     *reinterpret_cast<Node**>(reinterpret_cast<uint8_t*>(node) + 0x20) = head;
     self->head = node;
 }
-}   // namespace ns_BSTBTreePolicy_DeleteNode_Explosion
+}   // namespace ns_BSTBTreePolicy_DeleteNode_hknpBodyId
 
 // @f4 0x140fb5e70
 namespace ns_BSPointerHandleManagerInterface_Explosion_HandleManager_Destroy {
@@ -4585,61 +7088,8 @@ extern "C" uint32_t* BSPointerHandleManagerInterface_Explosion_HandleManager_Get
 }
 }   // namespace ns_BSPointerHandleManagerInterface_Explosion_HandleManager_GetHandle
 
-// @f4 0x140fb6150
-namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert {
-// A BSTArray of 24-byte items laid out as the engine's arrays are.
-struct Item24Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A 24-byte item of three words.
-struct Item24 {
-    uint64_t word0;
-    uint64_t word1;
-    uint64_t word2;
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* items, uint32_t capacity,
-                   uint32_t index, uint32_t itemSize);
-
-bool BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert(Item24Array* array, uint32_t index, const Item24* item)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, index,
-                                  sizeof(Item24));
-    if (inserted) {
-        Item24* slot = &static_cast<Item24*>(array->allocator.data)[index];
-        if (slot) {
-            *slot = *item;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert
-
-// @f4 0x140fb61e0
-namespace ns_BSTArray_InsertUninitialized_Explosion {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_InsertUninitialized_Explosion(uint32_t count);
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_InsertUninitialized_Explosion(uint32_t count)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, count, 24);
-}
-}   // namespace ns_BSTArray_InsertUninitialized_Explosion
-
 // @f4 0x140fb6240
-namespace ns_BSTArray_MoveItems_Explosion {
+namespace ns_BSTArray_MoveItems_Manager {
 struct Explosion_Manager_TransientRefData;  // Explosion::Manager::TransientRefData
 
 // BSTArray<Explosion::Manager::TransientRefData, BSTArrayHeapAllocator>
@@ -4652,10 +7102,10 @@ void Explosion_Manager_TransientRefDataArray::MoveItems(uint32_t destIndex, uint
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(Explosion::Manager::TransientRefData) */);
 }
-}   // namespace ns_BSTArray_MoveItems_Explosion
+}   // namespace ns_BSTArray_MoveItems_Manager
 
 // @f4 0x140fb6270
-namespace ns_BSTArray_MoveItems_Explosion_2 {
+namespace ns_BSTArray_MoveItems_BSPointerHandle_Explosion {
 struct BSPointerHandleExplosionBSUntypedPointerHandle215;  // BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5>>
 
 // BSTArray<BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
@@ -4668,10 +7118,10 @@ void BSPointerHandleExplosionBSUntypedPointerHandle215Array::MoveItems(uint32_t 
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 4  /* sizeof(BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5>>) */);
 }
-}   // namespace ns_BSTArray_MoveItems_Explosion_2
+}   // namespace ns_BSTArray_MoveItems_BSPointerHandle_Explosion
 
 // @f4 0x140fb62a0
-namespace ns_BSTBTreePolicy_MoveToNode_Explosion {
+namespace ns_BSTBTreePolicy_MoveToNode_hknpBodyId {
 // Parallel record table: 32-bit words from the start, 64-bit entries from offset 0x28.
 struct ParallelTable
 {
@@ -4681,7 +7131,7 @@ struct ParallelTable
 };
 
 // Copies a run of words and a run of 64-bit entries between two tables.
-void BSTBTreePolicy_MoveToNode_Explosion(ParallelTable* dest, uint32_t destIndex, ParallelTable* source, uint32_t sourceIndex, uint32_t count)
+void BSTBTreePolicy_MoveToNode_hknpBodyId(ParallelTable* dest, uint32_t destIndex, ParallelTable* source, uint32_t sourceIndex, uint32_t count)
 {
     if (count != 0)
     {
@@ -4689,13 +7139,13 @@ void BSTBTreePolicy_MoveToNode_Explosion(ParallelTable* dest, uint32_t destIndex
         memcpy_s(&dest->entries[destIndex], count * sizeof(uint64_t), &source->entries[sourceIndex], count * sizeof(uint64_t));
     }
 }
-}   // namespace ns_BSTBTreePolicy_MoveToNode_Explosion
+}   // namespace ns_BSTBTreePolicy_MoveToNode_hknpBodyId
 
 // @f4 0x140fb6330
-namespace ns_BSTBTreePolicy_NewNode_Explosion {
+namespace ns_BSTBTreePolicy_NewNode_hknpBodyId {
 extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
-void* BSTBTreePolicy_NewNode_Explosion(void* pool)
+void* BSTBTreePolicy_NewNode_hknpBodyId(void* pool)
 {
     uint8_t* node = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
     if (node != nullptr) {
@@ -4709,7 +7159,7 @@ void* BSTBTreePolicy_NewNode_Explosion(void* pool)
     *reinterpret_cast<uint32_t*>(node + 0x68) = 0;
     return node;
 }
-}   // namespace ns_BSTBTreePolicy_NewNode_Explosion
+}   // namespace ns_BSTBTreePolicy_NewNode_hknpBodyId
 
 // @f4 0x140fb63a0
 namespace ns_BSTBTreePolicy_QContainsKeyImpl_hknpBodyId {
@@ -4777,11 +7227,11 @@ struct Object
 	Member5b0_Object k5b0;
 };
 
-void BGSObjectInstance_ctor_BGSObjectInstance(unsigned __int64, void*);
+void BGSObjectInstance_ctor(unsigned __int64, void*);
 
 unsigned __int64 Explosion_QWeaponSource(Object* apThis, unsigned __int64 auiArg1)
 {
-	BGSObjectInstance_ctor_BGSObjectInstance(auiArg1, &apThis->k5b0);
+	BGSObjectInstance_ctor(auiArg1, &apThis->k5b0);
 	return auiArg1;
 }
 }   // namespace ns_Explosion_QWeaponSource
@@ -4826,8 +7276,8 @@ void BSSimpleList_Explosion_ExplosionTarget_RemoveAll(void** self, void (*fn)(vo
 }   // namespace ns_BSSimpleList_Explosion_ExplosionTarget_RemoveAll
 
 // @f4 0x140fb66a0
-namespace ns_BSTArray_RemoveFast_Explosion {
-void BSTArray_RemoveFast_Explosion(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_Manager {
+void BSTArray_RemoveFast_Manager(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -4840,11 +7290,11 @@ void BSTArray_RemoveFast_Explosion(void* storage, uint32_t first, uint32_t count
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_Explosion
+}   // namespace ns_BSTArray_RemoveFast_Manager
 
 // @f4 0x140fb6700
-namespace ns_BSTArray_RemoveFast_Explosion_2 {
-void BSTArray_RemoveFast_Explosion_2(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSPointerHandle_Explosion {
+void BSTArray_RemoveFast_BSPointerHandle_Explosion(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -4857,7 +7307,7 @@ void BSTArray_RemoveFast_Explosion_2(void* storage, uint32_t first, uint32_t cou
                               moved, 4);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_Explosion_2
+}   // namespace ns_BSTArray_RemoveFast_BSPointerHandle_Explosion
 
 // @f4 0x140fb6760
 namespace ns_BSSimpleList_Explosion_ExplosionTarget_RemoveHead {
@@ -4914,7 +7364,7 @@ void BSSimpleList_Explosion_ExplosionTarget_RemoveHead(ItemList* list, NodeCallb
 }   // namespace ns_BSSimpleList_Explosion_ExplosionTarget_RemoveHead
 
 // @f4 0x140fb6830
-namespace ns_BSTBTreePolicy_SetAtImpl_hknpBodyId_hknpBodyId {
+namespace ns_BSTBTreePolicy_SetAtImpl_hknpBodyId_BSTScrapSet {
 struct Object;
 struct Object2;
 struct Object3;
@@ -4966,10 +7416,10 @@ struct StackObj50
     int m8; // +0x8
 };
 
-unsigned char BSTBTreePolicy_InsertEntry_Explosion(void*, void*, void*, void*, void*, void*, void*, unsigned char);
+unsigned char BSTBTreePolicy_InsertEntry_hknpBodyId_PreviousValueInvokedDetect(void*, void*, void*, void*, void*, void*, void*, unsigned char);
 void* BSTObjectArenaScrapAlloc_Allocate(void*, int);
 
-int BSTBTreePolicy_SetAtImpl_hknpBodyId_hknpBodyId(Object* apArg1, void* apArg2, void* apArg3)
+int BSTBTreePolicy_SetAtImpl_hknpBodyId_BSTScrapSet(Object* apArg1, void* apArg2, void* apArg3)
 {
     char tmp;
     StackObj50 tmp2;
@@ -4999,7 +7449,7 @@ int BSTBTreePolicy_SetAtImpl_hknpBodyId_hknpBodyId(Object* apArg1, void* apArg2,
     tmp3.m8 = 0;
     tmp4 = 0;
     tmp2.m8 = 1;
-    unsigned char result2 = BSTBTreePolicy_InsertEntry_Explosion(apArg1, value5, &tmp4, &tmp3, apArg2, apArg3, &tmp2, 0);
+    unsigned char result2 = BSTBTreePolicy_InsertEntry_hknpBodyId_PreviousValueInvokedDetect(apArg1, value5, &tmp4, &tmp3, apArg2, apArg3, &tmp2, 0);
     if (tmp4 != 0)
     {
         Object4* value9;
@@ -5024,7 +7474,7 @@ int BSTBTreePolicy_SetAtImpl_hknpBodyId_hknpBodyId(Object* apArg1, void* apArg2,
     apArg1->m8 += tmp2.m8;
     return result2;
 }
-}   // namespace ns_BSTBTreePolicy_SetAtImpl_hknpBodyId_hknpBodyId
+}   // namespace ns_BSTBTreePolicy_SetAtImpl_hknpBodyId_BSTScrapSet
 
 // @f4 0x140fb6a30
 namespace ns_BSTArray_SetSize_Explosion {
@@ -5072,7 +7522,7 @@ bool Explosion_Manager_TransientRefDataArray::SetSize(uint32_t newSize)
 }   // namespace ns_BSTArray_SetSize_Explosion
 
 // @f4 0x140fb6ae0
-namespace ns_BSTBTreePolicy_ShiftRight_Explosion {
+namespace ns_BSTBTreePolicy_ShiftRight_hknpBodyId {
 struct Object
 {
     uint32_t unknown000[10];
@@ -5081,7 +7531,7 @@ struct Object
 
 extern void (*imp_memmove_s)(void*, uint64_t, const void*, uint64_t);
 
-void BSTBTreePolicy_ShiftRight_Explosion(Object* object, uint32_t first, uint32_t last)
+void BSTBTreePolicy_ShiftRight_hknpBodyId(Object* object, uint32_t first, uint32_t last)
 {
     uint32_t count = last - first;
     if (count == 0)
@@ -5091,7 +7541,7 @@ void BSTBTreePolicy_ShiftRight_Explosion(Object* object, uint32_t first, uint32_
     uint64_t otherBytes = (uint64_t)count * 8;
     imp_memmove_s(object->unknown028 + first + 1, otherBytes, object->unknown028 + first, otherBytes);
 }
-}   // namespace ns_BSTBTreePolicy_ShiftRight_Explosion
+}   // namespace ns_BSTBTreePolicy_ShiftRight_hknpBodyId
 
 // @f4 0x140fb6b50
 namespace ns_ExplosionClosestHitCollector_addHit {
@@ -5176,70 +7626,70 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_E
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Explosion
 
 // @f4 0x142ab4c90
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Explosion {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Explosion {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Explosion();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_Explosion()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Explosion()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Explosion);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Explosion
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Explosion
 
 // @f4 0x142ab4ca0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Explosion_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Explosion {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Explosion();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_Explosion_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Explosion()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Explosion);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Explosion_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Explosion
 
 // @f4 0x142ab4cb0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Explosion_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Explosion {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Explosion();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_Explosion_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Explosion()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Explosion);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Explosion_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Explosion
 
 // @f4 0x142ab4cc0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Explosion_4 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Explosion {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion_4();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Explosion();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_Explosion_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Explosion()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Explosion);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Explosion_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Explosion
 
 // @f4 0x142ab4cd0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Explosion_5 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Explosion {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion_5();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Explosion();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_Explosion_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Explosion()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Explosion);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Explosion_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Explosion
 
 // @f4 0x142ab4ce0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Explosion_6 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Explosion {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion_6();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Explosion();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_Explosion_6()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Explosion()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion_6);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Explosion);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Explosion_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Explosion
 
 // @f4 0x142ab4cf0
 namespace ns_init_DEG_15_Explosion {
@@ -5291,11 +7741,11 @@ void init_DEG_90_Explosion()
 // @f4 0x142ab4d70
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Explosion {
 extern unsigned char EmptyIdentifierSC_Explosion[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_Explosion()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_Explosion, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Explosion, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Explosion
 
@@ -5365,20 +7815,20 @@ struct ExplosionFactoryLink
     const void* last;
 };
 
-extern bool bExplosionFactoriesInitialized_Explosion;
-extern ExplosionFactoryLink pExplosionFactoriesA_Explosion;
+extern bool bExplosionFactoriesInitialized;
+extern ExplosionFactoryLink pExplosionFactoriesA;
 extern IExplosionFactory sDefaultExplosionFactory;
 extern "C" void atexit_sDefaultExplosionFactory();
 
 // src: reasoned from the explosion factory storage and its exit handler
 void RegisterDefaultExplosionFactory()
 {
-    if (!bExplosionFactoriesInitialized_Explosion)
+    if (!bExplosionFactoriesInitialized)
     {
-        bExplosionFactoriesInitialized_Explosion = true;
-        std::memset(&pExplosionFactoriesA_Explosion, 0, sizeof pExplosionFactoriesA_Explosion);
+        bExplosionFactoriesInitialized = true;
+        std::memset(&pExplosionFactoriesA, 0, sizeof pExplosionFactoriesA);
     }
-    pExplosionFactoriesA_Explosion.first = &sDefaultExplosionFactory;
+    pExplosionFactoriesA.first = &sDefaultExplosionFactory;
     std::atexit(atexit_sDefaultExplosionFactory);
 }
 }   // namespace ns_init_sDefaultExplosionFactory
@@ -5429,12 +7879,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -5446,58 +7896,58 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Explosion
 
 // @f4 0x142be85c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Explosion {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Explosion()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Explosion
 
 // @f4 0x142be85d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Explosion {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Explosion()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Explosion
 
 // @f4 0x142be85e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Explosion {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Explosion()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Explosion
 
 // @f4 0x142be85f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Explosion {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Explosion()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Explosion
 
 // @f4 0x142be8600
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Explosion {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Explosion()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Explosion
 
 // @f4 0x142be8610
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Explosion {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Explosion()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Explosion_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Explosion
 
 // @f4 0x142be8620
 namespace ns_atexit_fDebrisDecalTimer {
@@ -5513,18 +7963,18 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* fDebrisDecalTimer_2;
+extern void* fDebrisDecalTimer;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "fDebrisDecalTimer:Decals" (the key of the setting at fDebrisDecalTimer_2)
+// src: STRING "fDebrisDecalTimer:Decals" (the key of the setting at fDebrisDecalTimer)
 void DestroyINISetting_fDebrisDecalTimer_Decals()
 {
-	fDebrisDecalTimer_2 = SettingT_INISettingCollection_vftable;
+	fDebrisDecalTimer = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fDebrisDecalTimer_2));
-	Setting_dtor(&fDebrisDecalTimer_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fDebrisDecalTimer));
+	Setting_dtor(&fDebrisDecalTimer);
 }
 }   // namespace ns_atexit_fDebrisDecalTimer
 
@@ -5542,18 +7992,18 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* fMaxLinearSpeedAfterExplosion_2;
+extern void* fMaxLinearSpeedAfterExplosion;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "fMaxLinearSpeedAfterExplosion:Explosion" (the key of the setting at fMaxLinearSpeedAfterExplosion_2)
+// src: STRING "fMaxLinearSpeedAfterExplosion:Explosion" (the key of the setting at fMaxLinearSpeedAfterExplosion)
 void DestroyINISetting_fMaxLinearSpeedAfterExplosion_Explosion()
 {
-	fMaxLinearSpeedAfterExplosion_2 = SettingT_INISettingCollection_vftable;
+	fMaxLinearSpeedAfterExplosion = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fMaxLinearSpeedAfterExplosion_2));
-	Setting_dtor(&fMaxLinearSpeedAfterExplosion_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fMaxLinearSpeedAfterExplosion));
+	Setting_dtor(&fMaxLinearSpeedAfterExplosion);
 }
 }   // namespace ns_atexit_fMaxLinearSpeedAfterExplosion
 
@@ -5575,17 +8025,17 @@ public:
     IExplosionFactory* pFactory;
     IExplosionFactory* pDefault;
 };
-extern bool bExplosionFactoriesInitialized_Explosion;          // set once the manager exists
-extern ExplosionManager pExplosionFactoriesA_Explosion;
+extern bool bExplosionFactoriesInitialized;          // set once the manager exists
+extern ExplosionManager pExplosionFactoriesA;
 
 inline ExplosionManager& GetExplosionManager()
 {
-    if (!bExplosionFactoriesInitialized_Explosion)
+    if (!bExplosionFactoriesInitialized)
     {
-        bExplosionFactoriesInitialized_Explosion = true;
-        new (&pExplosionFactoriesA_Explosion) ExplosionManager;
+        bExplosionFactoriesInitialized = true;
+        new (&pExplosionFactoriesA) ExplosionManager;
     }
-    return pExplosionFactoriesA_Explosion;
+    return pExplosionFactoriesA;
 }
 
 class DefaultExplosionFactory : public IExplosionFactory

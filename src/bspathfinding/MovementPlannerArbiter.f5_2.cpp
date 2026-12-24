@@ -14,7 +14,7 @@
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
-namespace ns_MovementPlannerArbiter_UpdateSmallDelta_MovementPlannerArbiter {
+namespace ns_MovementPlannerArbiter_UpdateSmallDelta_MovementPlannerUpdateDataSmallDelta {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
@@ -123,9 +123,9 @@ static inline void GetVector(const MovementVector &v, NiPoint3 &direction) {
 
 extern const void *BSTAlignedScrapArrayAllocator_AllocatorFunctor_vftable[];
 extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
-extern const void *VisitReturnData_vftable[];
-extern const void *VisitReturnData_vftable_2[];
-extern const void *VisitReturnData_vftable_3[];
+extern const void *VisitReturnData_vftable_BSTSmartPointer[];
+extern const void *VisitReturnData_vftable_MovementVector[];
+extern const void *VisitReturnData_vftable_NiPoint3[];
 extern const void *WeightedModifierVisitor_NiPoint3_vftable[];
 extern const void *WeightedModifierVisitor_MovementVector_vftable[];
 extern const void *WeightedModifierVisitor_vftable[];
@@ -244,10 +244,10 @@ static inline const MovementStateQueries &Queries(const IMovementState *state) {
 // Slot-independent state operations take the receiver as their first argument.
 extern float IMovementState_DenormalizeSpeed(const IMovementState *state, float afSpeed);
 extern void IMovementState_GetDirectionVector(const IMovementState *state, NiPoint3 &arRetVector, bool abHeadingOnly);
-extern void ComputeAccelerationDeceleration_MovementPlannerArbiter(const IMovementState &arState, const IMovementParameters &arParameters,
+extern void ComputeAccelerationDeceleration(const IMovementState &arState, const IMovementParameters &arParameters,
                           const MovementVector &arDesiredMovementVector, float &arfOutAcceleration,
                           float &arfOutDeceleration, float &arfOutAngleAcceleration);
-extern void ComputeRotationSpeed_IMovementState_IMovementParameters_MovementVector_NiPoint3(const IMovementState &arState, const IMovementParameters &arParameters,
+extern void ComputeRotationSpeed(const IMovementState &arState, const IMovementParameters &arParameters,
                           const MovementVector &arDesiredMovementVector, NiPoint3 &arOutMaxRotationSpeed);
 
 // The heading call receives X before Y and completes before the speed is cleared.
@@ -308,26 +308,26 @@ void MovementPlannerArbiter::UpdateSmallDelta(const MovementPlannerUpdateDataSma
     arRetUpdateData.uiTime = arUpdateData.uiTime;
     if (State.bInitialized) {
       BSTSmartPointer<IMovementParameters> spparameters;
-      VisitReturnData<BSTSmartPointer<IMovementParameters> > parametersVisitor(VisitReturnData_vftable, returnData, 0x40);
+      VisitReturnData<BSTSmartPointer<IMovementParameters> > parametersVisitor(VisitReturnData_vftable_BSTSmartPointer, returnData, 0x40);
       if (spParametersArbitrationScheme &&
           !spParametersArbitrationScheme->Arbitrate(parametersVisitor, spparameters))
         spparameters.Reset();
       MovementVector pathVector(NiPoint3::ZERO, 0.0f);
-      VisitReturnData<MovementVector> translationVisitor(VisitReturnData_vftable_2, returnData, 0);
+      VisitReturnData<MovementVector> translationVisitor(VisitReturnData_vftable_MovementVector, returnData, 0);
       bool noTranslation = !spTranslationArbitrationScheme ||
                             !spTranslationArbitrationScheme->Arbitrate(translationVisitor, pathVector);
-      VisitReturnData<NiPoint3> angleVisitor(VisitReturnData_vftable_3, returnData, 0x30);
+      VisitReturnData<NiPoint3> angleVisitor(VisitReturnData_vftable_NiPoint3, returnData, 0x30);
       if (!spAngleArbitrationScheme ||
           !spAngleArbitrationScheme->Arbitrate(angleVisitor, arRetUpdateData.Angle))
         Queries(pMovementState).GetEulerAngles(pMovementState, arRetUpdateData.Angle);
       if (noTranslation)
         pathVector.Set(arRetUpdateData.Angle, 0.0f);
       arRetUpdateData.Translation.Set(pathVector.Angle, IMovementState_DenormalizeSpeed(pMovementState, pathVector.fSpeed));
-      ComputeAccelerationDeceleration_MovementPlannerArbiter(*pMovementState,
+      ComputeAccelerationDeceleration(*pMovementState,
                     spparameters.ptr ? *spparameters.ptr : *Queries(pMovementState).GetDefaultParameters(pMovementState),
                     arRetUpdateData.Translation, arRetUpdateData.fAcceleration,
                     arRetUpdateData.fDeceleration, arRetUpdateData.fAngleAcceleration);
-      ComputeRotationSpeed_IMovementState_IMovementParameters_MovementVector_NiPoint3(*pMovementState,
+      ComputeRotationSpeed(*pMovementState,
                     spparameters.ptr ? *spparameters.ptr : *Queries(pMovementState).GetDefaultParameters(pMovementState),
                     arRetUpdateData.Translation, arRetUpdateData.MaxRotationSpeed);
       if (Queries(pMovementState).IsPathFollowing(pMovementState)) {
@@ -366,11 +366,11 @@ void MovementPlannerArbiter::UpdateSmallDelta(const MovementPlannerUpdateDataSma
       arRetUpdateData.Angle.y = vec.y;
       arRetUpdateData.Angle.z = vec.z;
       const auto *accelerationParams = Queries(pMovementState).GetDefaultParameters(pMovementState);
-      ComputeAccelerationDeceleration_MovementPlannerArbiter(*pMovementState, *accelerationParams,
+      ComputeAccelerationDeceleration(*pMovementState, *accelerationParams,
                     arRetUpdateData.Translation, arRetUpdateData.fAcceleration,
                     arRetUpdateData.fDeceleration, arRetUpdateData.fAngleAcceleration);
       const auto *rotationParams = Queries(pMovementState).GetDefaultParameters(pMovementState);
-      ComputeRotationSpeed_IMovementState_IMovementParameters_MovementVector_NiPoint3(*pMovementState, *rotationParams,
+      ComputeRotationSpeed(*pMovementState, *rotationParams,
                     arRetUpdateData.Translation, arRetUpdateData.MaxRotationSpeed);
       State.bInitialized = true;
     }
@@ -391,7 +391,7 @@ void MovementPlannerArbiter::UpdateSmallDelta(const MovementPlannerUpdateDataSma
     arRetUpdateData.Angle.z = vec.z;
   }
 }
-}   // namespace ns_MovementPlannerArbiter_UpdateSmallDelta_MovementPlannerArbiter
+}   // namespace ns_MovementPlannerArbiter_UpdateSmallDelta_MovementPlannerUpdateDataSmallDelta
 #pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

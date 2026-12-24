@@ -67,14 +67,14 @@ bool IsLeftFloatNotGreater(const Record* left, const Record* right)
 
 // @f4 0x1402f0980
 namespace ns_BGSMod_Property_CompareEQ_int {
-struct S1402f0980
+struct LocalS
 {
     int unk00;
     int unk04;
     int unk08;
 };
 
-bool BGSMod_Property_CompareEQ_int(const S1402f0980 *a, const S1402f0980 *b)
+bool BGSMod_Property_CompareEQ_int(const LocalS *a, const LocalS *b)
 {
     return b->unk08 == a->unk08;
 }
@@ -217,33 +217,33 @@ bool BGSMod_Property_CompareStringNE_char_Iterator::BGSMod_Property_CompareStrin
 }   // namespace ns_BGSMod_Property_CompareStringNE_char
 
 // @f4 0x1402f0a20
-namespace ns_lambda_3917b636_ctor_BGSMod_Bridge {
+namespace ns_BGSMod_Bridge_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor_BGSMod_Bridge(unsigned int* self, const unsigned int* source)
+unsigned int* BGSMod_Bridge_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_3917b636_ctor_BGSMod_Bridge
+}   // namespace ns_BGSMod_Bridge_lambda_3917b636_ctor
 
 // @f4 0x1402f0a30
-namespace ns_lambda_3917b636_operator_call_BGSMod_Bridge {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_BGSMod_Bridge_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_BGSMod_Bridge(const uint32_t& key, void* const& item)
+bool BGSMod_Bridge_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSMod_Bridge
+}   // namespace ns_BGSMod_Bridge_lambda_3917b636_operator_call
 
 // @f4 0x1402f0a80
-namespace ns_lambda_4b841932_operator_call_BGSMod_Bridge {
+namespace ns_BGSMod_Bridge_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -251,23 +251,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_BGSMod_Bridge(void* context, ManagedObject* const& object)
+bool BGSMod_Bridge_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSMod_Bridge
+}   // namespace ns_BGSMod_Bridge_lambda_4b841932_operator_call
 
 // @f4 0x1402f0ad0
 namespace ns_BGSMod_Property_BridgeI_Compare {

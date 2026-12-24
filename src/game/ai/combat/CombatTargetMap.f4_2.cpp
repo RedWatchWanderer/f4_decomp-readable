@@ -209,7 +209,7 @@ bool CombatTargetMap::FindTargetReservations(unsigned int auiTargetID, BSPointer
 
 // @f4 0x141095580
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_CombatTargetMap_ReserveTarget_CombatTargetMap {
+namespace ns_CombatTargetMap_ReserveTarget_uint {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 namespace BSCRC32
@@ -465,7 +465,7 @@ CombatTargetLocation* CombatTargetMap::ReserveTarget(unsigned int auiTargetID, B
 	}
 	return pReservation->ReserveTarget(ahActor, arAngle, arLocationOffset);
 }
-}   // namespace ns_CombatTargetMap_ReserveTarget_CombatTargetMap
+}   // namespace ns_CombatTargetMap_ReserveTarget_uint
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x141095750

@@ -147,7 +147,7 @@ hkpConstraintMotor* hkpPositionConstraintMotor::clone() const
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x141eca960
-namespace ns_hkpPositionConstraintMotor_operator_new_u_int64 {
+namespace ns_hkpPositionConstraintMotor_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
@@ -169,9 +169,9 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkpPositionConstraintMotor_operator_new_u_int64(unsigned long long value)
+void hkpPositionConstraintMotor_operator_new(unsigned long long value)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     data->handler->Handle(static_cast<uint32_t>(value));
 }
-}   // namespace ns_hkpPositionConstraintMotor_operator_new_u_int64
+}   // namespace ns_hkpPositionConstraintMotor_operator_new

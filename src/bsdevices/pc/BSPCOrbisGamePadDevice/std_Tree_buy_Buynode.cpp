@@ -12,7 +12,7 @@ inline void operator delete(void* p)
         free(p);
 }
 
-#define _Buynode0 std_Tree_buy_Buynode0_void
+#define _Buynode0 std_Tree_buy_Buynode0_basic_string
 #include <xtree>
 #undef _Buynode0
 
@@ -34,6 +34,6 @@ struct WString {
 typedef std::_Tree_buy<WString, std::allocator<WString> > Buy;
 
 template<>
-Buy::_Nodeptr Buy::std_Tree_buy_Buynode0_void();
+Buy::_Nodeptr Buy::std_Tree_buy_Buynode0_basic_string();
 
 template Buy::_Nodeptr Buy::_Buynode<WString>(WString&&);

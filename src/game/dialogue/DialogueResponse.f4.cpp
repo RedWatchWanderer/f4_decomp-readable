@@ -8,13 +8,13 @@
 #include <intrin.h>
 
 // @f4 0x140ca1bf0
-namespace ns_DialogueResponse_ctor_TESTopic_TESTopicInfo_TESObjectREFR_TESResponse_TESQuest {
+namespace ns_DialogueResponse_ctor_TESTopic {
 class BSFixedStringCS {
 public:
   BSFixedStringCS();
   BSStringPool::Entry *pData;
 };
-extern void BSFixedString_ctor_void(BSFixedString *);
+extern void BSFixedString_ctor(BSFixedString *);
 extern BSFixedStringCS &BSFixedStringCS_operator_shl(BSFixedStringCS *, const char *);
 extern BSFixedString &BSFixedString_operator_shl(BSFixedString *, const char *);
 class TESTopic;
@@ -173,8 +173,8 @@ inline NiPointer<T> BSPointerHandle<T, H>::get() const {
   return result;
 }
 class PlayerCamera;
-extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_6;
-extern void PlayerCamera_PlayDialogueCameraEventCam_BSSimpleList_BGSCameraShot_TESObjectREFR_TESObjectREFR(PlayerCamera *, BSSimpleList<BGSCameraShot *> &,
+extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern void PlayerCamera_PlayDialogueCameraEventCam_BSSimpleList(PlayerCamera *, BSSimpleList<BGSCameraShot *> &,
                           TESObjectREFR *, TESObjectREFR *);
 class DialogueResponse {
 public:
@@ -193,7 +193,7 @@ public:
 DialogueResponse::DialogueResponse(TESTopic *apTopic, TESTopicInfo *apInfo,
                                    TESObjectREFR *apSpeaker,
                                    TESResponse *apResponse, TESQuest *apQuest) {
-  BSFixedString_ctor_void(&strVoice);
+  BSFixedString_ctor(&strVoice);
   if (apResponse) {
     BSFixedStringCS_operator_shl(&cText, apResponse->GetResponseText());
     uiPercent = apResponse->Data.uiPercent;
@@ -225,7 +225,7 @@ DialogueResponse::DialogueResponse(TESTopic *apTopic, TESTopicInfo *apInfo,
             apQuest->GetAliasedRef(apResponse->GetCameraLocationAlias()).get();
         NiPointer<TESObjectREFR> sptargetRef =
             apQuest->GetAliasedRef(apResponse->GetCameraTargetAlias()).get();
-        PlayerCamera_PlayDialogueCameraEventCam_BSSimpleList_BGSCameraShot_TESObjectREFR_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_6, shots, splocationRef, sptargetRef);
+        PlayerCamera_PlayDialogueCameraEventCam_BSSimpleList(BSTSingletonSDMBase_pinstanceS_PlayerCamera, shots, splocationRef, sptargetRef);
       }
     }
     bEndonSceneEnd = apResponse->GetStopOnSceneEnd();
@@ -240,4 +240,4 @@ DialogueResponse::DialogueResponse(TESTopic *apTopic, TESTopicInfo *apInfo,
     bEndonSceneEnd = false;
   }
 }
-}   // namespace ns_DialogueResponse_ctor_TESTopic_TESTopicInfo_TESObjectREFR_TESResponse_TESQuest
+}   // namespace ns_DialogueResponse_ctor_TESTopic

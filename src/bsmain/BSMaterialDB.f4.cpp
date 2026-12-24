@@ -9,11 +9,11 @@
 
 // @f4 0x141c9c950
 namespace ns_BSMaterialDB_DBTraits_Create {
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContextScope {
     unsigned previous;
-    explicit MemoryContextScope(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    explicit MemoryContextScope(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 };
 
 namespace BSResource {
@@ -121,11 +121,11 @@ void BSMaterialDB::DBTraits::Create(StreamPtr& arspStream, const char*, const Ar
 namespace ns_BSMaterialDB_InitSDM {
 // BSMaterialDB::InitSDM, ported from the InitSDM twins 0x1427b6750 and 0x1407cbd30 (registers two extensions)
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct Scope {
-    Scope(uint32_t a_type) : saved(etMemContextS_2) { etMemContextS_2 = a_type; }
-    ~Scope() { etMemContextS_2 = saved; }
+    Scope(uint32_t a_type) : saved(etMemContextS) { etMemContextS = a_type; }
+    ~Scope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -135,18 +135,18 @@ struct EntryDB {
     void* root;
 };
 
-extern EntryDB* BSTSingletonSDMBase_pinstanceS_16;
+extern EntryDB* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern uint32_t BSMaterialDB_MaterialIDBGSM_uiExt;
 extern uint32_t BSMaterialDB_MaterialIDBGEM_uiExt;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_216[];
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSMaterialDB[];
 EntryDB* BSResource_EntryDB_BSMaterialDB_DBTraits_ctor(void*);
 void BSResource_GetLocationRoot(void** out, bool flag);
 void BSResource_RegisterDBForExtension(uint32_t id, EntryDB* db);
 
 static inline void Help_1()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_16)
-        BSTSingletonSDMBase_pinstanceS_16 = BSResource_EntryDB_BSMaterialDB_DBTraits_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_216);
+    if (!BSTSingletonSDMBase_pinstanceS_BSMaterialDB)
+        BSTSingletonSDMBase_pinstanceS_BSMaterialDB = BSResource_EntryDB_BSMaterialDB_DBTraits_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSMaterialDB);
 }
 
 void BSMaterialDB_InitSDM()
@@ -155,14 +155,14 @@ void BSMaterialDB_InitSDM()
     void* root = 0;
     Help_1();
     BSResource_GetLocationRoot(&root, false);
-    BSTSingletonSDMBase_pinstanceS_16->root = root;
-    BSResource_RegisterDBForExtension(BSMaterialDB_MaterialIDBGSM_uiExt, BSTSingletonSDMBase_pinstanceS_16);
-    BSResource_RegisterDBForExtension(BSMaterialDB_MaterialIDBGEM_uiExt, BSTSingletonSDMBase_pinstanceS_16);
+    BSTSingletonSDMBase_pinstanceS_BSMaterialDB->root = root;
+    BSResource_RegisterDBForExtension(BSMaterialDB_MaterialIDBGSM_uiExt, BSTSingletonSDMBase_pinstanceS_BSMaterialDB);
+    BSResource_RegisterDBForExtension(BSMaterialDB_MaterialIDBGEM_uiExt, BSTSingletonSDMBase_pinstanceS_BSMaterialDB);
 }
 }   // namespace ns_BSMaterialDB_InitSDM
 
 // @f4 0x141c9fa60
-namespace ns_BSQueuedResourceCollection_Add_BSMaterialDB {
+namespace ns_BSQueuedResourceCollection_Add_BSMaterialDB_BSShaderData {
 class BSShaderData;
 class BSFixedString {
 public:
@@ -228,14 +228,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BSMaterialDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_16;
+extern "C" BSResource::EntryDB<BSMaterialDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_16;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -307,10 +307,10 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>:
         iFirstBusy = static_cast<int32_t>(uiIdx);
     }
 }
-}   // namespace ns_BSQueuedResourceCollection_Add_BSMaterialDB
+}   // namespace ns_BSQueuedResourceCollection_Add_BSMaterialDB_BSShaderData
 
 // @f4 0x141c9fe60
-namespace ns_BSTArray_Clear_BSMaterialDB {
+namespace ns_BSTArray_Clear_BSMaterialDB_48 {
 class BSShaderData;
 class BSFixedString {
 public:
@@ -352,14 +352,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BSMaterialDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_16;
+extern "C" BSResource::EntryDB<BSMaterialDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_16;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -418,10 +418,10 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abDeallocat
         uiSize = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_BSMaterialDB
+}   // namespace ns_BSTArray_Clear_BSMaterialDB_48
 
 // @f4 0x141ca0550
-namespace ns_BSTArray_DestructItems_BSMaterialDB {
+namespace ns_BSTArray_DestructItems_BSMaterialDB_2 {
 namespace BSMaterialDB { struct DBTraits; }
 class BSFixedString {
     const char* data;
@@ -438,7 +438,7 @@ struct ReleaseQueue {
     BSResource::EntryBase* head;
     BSResource::EntryBase** tail;
 };
-void BSResource_EntryQueue_Push_BGSModelMaterialSwap(ReleaseQueue* queue, BSResource::EntryBase* entry);
+void BSResource_EntryQueue_Push_BSShaderData(ReleaseQueue* queue, BSResource::EntryBase* entry);
 struct ReleaseState {
     unsigned char precedingState[0x100700];
     struct {
@@ -447,11 +447,11 @@ struct ReleaseState {
         void Push(BSResource::EntryBase* apEntry, unsigned int auiStepDelay) {
             auiStepDelay += uiStep;
             auiStepDelay &= 31;
-            BSResource_EntryQueue_Push_BGSModelMaterialSwap(&Buckets[auiStepDelay], apEntry);
+            BSResource_EntryQueue_Push_BSShaderData(&Buckets[auiStepDelay], apEntry);
         }
     } ReleaseQueueData;
 };
-extern ReleaseState* BSTSingletonSDMBase_pinstanceS_16;
+extern ReleaseState* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(BSResource::EntryBase* entry);
 
 template <class DB, unsigned int Count>
@@ -463,7 +463,7 @@ public:
             ~HandleType() {
                 if (entry) {
                     BSResource::EntryBase* released = entry;
-                    ReleaseState* state = BSTSingletonSDMBase_pinstanceS_16;
+                    ReleaseState* state = BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
                     if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(released))
                         state->ReleaseQueueData.Push(released, 31);
                 }
@@ -505,7 +505,7 @@ void BSTArray<MaterialHandleEntry, BSTSmallArrayHeapAllocator<48> >::DestructIte
         } while (--remaining);
     }
 }
-}   // namespace ns_BSTArray_DestructItems_BSMaterialDB
+}   // namespace ns_BSTArray_DestructItems_BSMaterialDB_2
 
 // @f4 0x141ca0720
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSMaterialDB {
@@ -603,7 +603,7 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSMaterialDB::DBTraits, B
 }   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSMaterialDB
 
 // @f4 0x141ca0ab0
-namespace ns_BSResource_Streamer_PopBestRequest_BSMaterialDB {
+namespace ns_BSResource_Streamer_PopBestRequest_BSShaderData {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -670,14 +670,14 @@ struct CArgs {
 
 } // namespace BSResource
 
-extern bool BSResource_Streamer_ConsumeToSchedule_TES(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_BSMaterialDB(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern void* BSFixedString_operator_assign_BSFixedString(void* dst, const void* src);
-extern void BSTIntrusiveRBTree_Remove_TES(BSResource::StreamRequest* pReq);
-extern void BSResource_Streamer_ReleaseRequestList_TES(void* streamer, BSResource::StreamRequest*& arpDeadHead);
+extern bool BSResource_Streamer_ConsumeToSchedule_BSShaderData(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_BSShaderData(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern void* BSFixedString_operator_assign(void* dst, const void* src);
+extern void BSTIntrusiveRBTree_Remove_BSShaderData(BSResource::StreamRequest* pReq);
+extern void BSResource_Streamer_ReleaseRequestList_BSShaderData(void* streamer, BSResource::StreamRequest*& arpDeadHead);
 
 inline BSResource::BSFixedString& BSResource::BSFixedString::operator=(const BSResource::BSFixedString& rhs) {
-    BSFixedString_operator_assign_BSFixedString(this, &rhs);
+    BSFixedString_operator_assign(this, &rhs);
     return *this;
 }
 
@@ -703,11 +703,11 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
     Entry* pResult = 0;
     StreamRequest* pDeadHead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_TES(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_BSShaderData(this, &pDeadHead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSMaterialDB(this, &pDeadHead);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSShaderData(this, &pDeadHead);
             if (pReq) {
                 pResult = pReq->pEntry;
                 *apArgs = aArgs[(uint32_t)(pReq - aRequests)];
@@ -734,7 +734,7 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                     }
                     pBestNode = next;
                 }
-                BSTIntrusiveRBTree_Remove_TES(pReq);
+                BSTIntrusiveRBTree_Remove_BSShaderData(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
                 StreamRequest* oldHead = pDeadHead;
@@ -744,14 +744,14 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_TES(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BSShaderData(this, &pDeadHead));
 
-    BSResource_Streamer_ReleaseRequestList_TES(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_BSShaderData(this, pDeadHead);
     return pResult;
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_PopBestRequest_BSMaterialDB
+}   // namespace ns_BSResource_Streamer_PopBestRequest_BSShaderData
 
 // @f4 0x141ca0c60
 namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSMaterialDB {
@@ -840,7 +840,7 @@ bool EntryDBBase<MaterialTraits>::PopIfSameOrBetter(unsigned int priority, bool 
 }   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSMaterialDB
 
 // @f4 0x141ca0d40
-namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BSMaterialDB {
+namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BSShaderData {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -907,14 +907,14 @@ struct CArgs {
 
 } // namespace BSResource
 
-extern bool BSResource_Streamer_ConsumeToSchedule_TES(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_BSMaterialDB(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern void* BSFixedString_operator_assign_BSFixedString(void* dst, const void* src);
-extern void BSTIntrusiveRBTree_Remove_TES(BSResource::StreamRequest* pReq);
-extern void BSResource_Streamer_ReleaseRequestList_TES(void* streamer, BSResource::StreamRequest*& arpDeadHead);
+extern bool BSResource_Streamer_ConsumeToSchedule_BSShaderData(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_BSShaderData(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern void* BSFixedString_operator_assign(void* dst, const void* src);
+extern void BSTIntrusiveRBTree_Remove_BSShaderData(BSResource::StreamRequest* pReq);
+extern void BSResource_Streamer_ReleaseRequestList_BSShaderData(void* streamer, BSResource::StreamRequest*& arpDeadHead);
 
 inline BSResource::BSFixedString& BSResource::BSFixedString::operator=(const BSResource::BSFixedString& rhs) {
-    BSFixedString_operator_assign_BSFixedString(this, &rhs);
+    BSFixedString_operator_assign(this, &rhs);
     return *this;
 }
 
@@ -940,11 +940,11 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
     Entry* pResult = 0;
     StreamRequest* pDeadHead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_TES(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_BSShaderData(this, &pDeadHead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSMaterialDB(this, &pDeadHead);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSShaderData(this, &pDeadHead);
             if (pReq && (uint32_t)(pReq->uiKey >> 32) <= auiPriority) {
                 pResult = pReq->pEntry;
                 *apArgs = aArgs[(uint32_t)(pReq - aRequests)];
@@ -971,7 +971,7 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
                     }
                     pBestNode = next;
                 }
-                BSTIntrusiveRBTree_Remove_TES(pReq);
+                BSTIntrusiveRBTree_Remove_BSShaderData(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
                 StreamRequest* oldHead = pDeadHead;
@@ -981,11 +981,11 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_TES(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BSShaderData(this, &pDeadHead));
 
-    BSResource_Streamer_ReleaseRequestList_TES(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_BSShaderData(this, pDeadHead);
     return pResult;
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BSMaterialDB
+}   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BSShaderData

@@ -549,18 +549,18 @@ enum MEM_CONTEXT
 };
 
 // The thread-local current memory context (src: PDB 1.10.155, its name etMemContextS).
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 // src: PC_PDB_2019 0x1400078e0 (the constructor, with its parameters); src: PDB 1.10.155 (class and member)
 class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT memContext, bool overridable = true, const char* apFile = 0, int aiLine = 0)
-        : iOldMemContext(etMemContextS_2)
+        : iOldMemContext(etMemContextS)
     {
-        etMemContextS_2 = memContext;
+        etMemContextS = memContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = iOldMemContext; }
+    ~AutoMemContext() { etMemContextS = iOldMemContext; }
 
     MEM_CONTEXT iOldMemContext;
 };
@@ -572,9 +572,9 @@ extern NiPointer<SceneGraph> Main_spWorldRoot;
 // The singleton's instance pointer, read at its use through its placeholder because the checker binds only placeholders: the
 // zero-initialised function-local static pinstanceS of the singleton base's QInstancePtr (src: PDB 1.10.155), which the game
 // reads where the code calls QInstance().
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 // NiPoint3::ZERO (src: PDB 1.10.155): a static member the shared map does not name, read through its address.
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 namespace {
 
@@ -588,7 +588,7 @@ void Main_InitPlayerCharacter()
     pPlayer_2->SetObjectReference(pNPC);
 
     pPlayer_2->SetPosition(NiPoint3(2048.0f, 2048.0f, 0.0f), true);
-    pPlayer_2->SetRotation(NiPoint3_ZERO_2);
+    pPlayer_2->SetRotation(NiPoint3_ZERO);
     pPlayer_2->InitItem();
 
     // Q14: the player pointer, kept for the bytes (the PDB lists no such local)
@@ -598,7 +598,7 @@ void Main_InitPlayerCharacter()
     pItemContainer->GetActorValue(*actorValue.pHEALTH);
 
     // Q14: the camera pointer, kept for the bytes (the PDB lists no such local)
-    PlayerCamera* pCamera = BSTSingletonSDMBase_pinstanceS_6;
+    PlayerCamera* pCamera = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
     // Q14: the camera root node, kept for the bytes (the PDB lists no such local)
     NiNode* pCameraRoot = 0;
     if (Main_spWorldRoot->m_kChildren.m_usSize > 0)

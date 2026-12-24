@@ -68,7 +68,7 @@ extern void *AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_AddN
 extern void BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(void *self);
 extern void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTSmallArrayHeapAllocatorCore *self);
 extern void BSTArrayBase_dtor(BSTArrayBase *self);
-extern void BSTArray_dtor_NavMeshSearchClosePoint_3(void *self);
+extern void BSTArray_dtor_BSNavmesh_256(void *self);
 
 class BSPathingLockData {
 public:
@@ -91,7 +91,7 @@ struct NavmeshSearchHighLevelSolutionFilter {
   const BSScrapArray<const BSNavmeshInfo *> &rHighLevelSolution;
   struct NavmeshArray {
     char storage[272];
-    ~NavmeshArray() { BSTArray_dtor_NavMeshSearchClosePoint_3(this); }
+    ~NavmeshArray() { BSTArray_dtor_BSNavmesh_256(this); }
   } LockMeshes;
 };
 struct NavmeshSearchLedgeFilter {
@@ -219,10 +219,10 @@ struct FindTriangleForLocationTraversableFilter {
 };
 extern bool BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(BSPathingLocation *,
                           FindTriangleForLocationTraversableFilter &);
-extern bool BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(const BSPathingLocation *, BSNavmesh **,
+extern bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(const BSPathingLocation *, BSNavmesh **,
                           unsigned short &);
-extern bool AStarSearch_Search_NavMeshSearchClosePoint(void *, void *, void *, bool);
-extern void AStarSearch_ClearSearchData_NavMeshSearchMaxCost(void *);
+extern bool AStarSearch_Search_BSFastNavmeshTriLocation_BSScrapArrayAllocator(void *, void *, void *, bool);
+extern void AStarSearch_ClearSearchData_BSFastNavmeshTriLocation(void *);
 
 class BSPathingRequest {
 public:
@@ -240,14 +240,14 @@ bool NavMeshSearchMaxCost::BuildNodePath(
   StartNode.position.Copy(aStartNode.position);
   arPath.clear();
   arLinks.clear();
-  AStarSearch_ClearSearchData_NavMeshSearchMaxCost(this);
+  AStarSearch_ClearSearchData_BSFastNavmeshTriLocation(this);
   if ((arGoalLocation.uiFlags & 2) <= 0u) {
     FindTriangleForLocationTraversableFilter filter(
         rCurrentRequest.traversalFlags, 0, 64.f);
     if (BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&arGoalLocation, filter)) {
       BSNavmesh *spgoalMesh = 0;
       unsigned short usgoalTri;
-      if (BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(&arGoalLocation, &spgoalMesh, usgoalTri)) {
+      if (BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(&arGoalLocation, &spgoalMesh, usgoalTri)) {
         GoalNode.mesh = spgoalMesh;
         GoalNode.triangle = usgoalTri;
         const BSNavmesh::Vertex *vertices = spgoalMesh->pVertices;
@@ -270,7 +270,7 @@ bool NavMeshSearchMaxCost::BuildNodePath(
   BSNavmeshSearchMaxCostFilters filters(rCurrentRequest, rHighLevelSolution,
                                         rBadNodes, fMaxDist);
   pFilters = &filters;
-  bool result = AStarSearch_Search_NavMeshSearchClosePoint(this, &arPath, &arLinks, false);
+  bool result = AStarSearch_Search_BSFastNavmeshTriLocation_BSScrapArrayAllocator(this, &arPath, &arLinks, false);
   pFilters = 0;
   return result;
 }

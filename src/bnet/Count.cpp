@@ -28,11 +28,11 @@ struct TextRecord : TextStorage
     TextRecord* bnet_Count_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_ctor(TextRecord& source);
 };
 
-TextStorage* bnet_impl_detail_FixedString_ctor_BSModsManager(TextStorage* destination, TextStorage& source);
+TextStorage* bnet_impl_detail_FixedString_ctor_char_64(TextStorage* destination, TextStorage& source);
 
 TextRecord* TextRecord::bnet_Count_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_ctor(TextRecord& source)
 {
-    bnet_impl_detail_FixedString_ctor_BSModsManager(this, source);
+    bnet_impl_detail_FixedString_ctor_char_64(this, source);
     format = source.format;
     return this;
 }

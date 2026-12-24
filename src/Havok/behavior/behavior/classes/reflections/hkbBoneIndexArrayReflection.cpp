@@ -76,7 +76,7 @@ Object* hkbBoneIndexArray_ctor(Object* apArg1)
 
 // @f4 0x141de0800
 namespace ns_hkbBoneIndexArray_dtor {
-class Object_141de0800 {
+class LocalObject {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -85,7 +85,7 @@ public:
     virtual void unk20(void* block, uint32_t bytes);
 };
 
-extern Object_141de0800 hkContainerHeapAllocator_s_alloc;
+extern LocalObject hkContainerHeapAllocator_s_alloc;
 
 void hkbBindable_dtor(void* object);
 
@@ -103,7 +103,7 @@ void hkbBoneIndexArray_dtor(Object2* object)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 2;
-        Object_141de0800* allocator = &hkContainerHeapAllocator_s_alloc;
+        LocalObject* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->unk20(object->data, bytes);
     }
     object->data = 0;

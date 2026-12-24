@@ -2,6 +2,10 @@
 #include "f4_common.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include <atomic>
+#include <intrin.h>
+#include <stdint.h>
+#include "NiPoint3.h"
 
 // @f4 0x1428d8da0
 namespace ns_ImageSpaceEffectUpsampleDynamicResolution_ctor {
@@ -88,11 +92,44 @@ extern float BSGraphics_gRenderTargetManager_fDynamicWidthRatio;
 extern float BSGraphics_gRenderTargetManager_fDynamicHeightRatio;
 extern uint32_t BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth;
 extern uint32_t BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight;
-void ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(uint8_t*, int32_t, float, float, float, float);
+void ImageSpaceShaderParam_SetPixelConstant_2(uint8_t*, int32_t, float, float, float, float);
 
 bool ImageSpaceEffectUpsampleDynamicResolution_UpdateParams(uint8_t* self, uint8_t* a1)
 {
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x30)), 0, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, ((float)(int64_t)((uint32_t)(int64_t)((float)(int64_t)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth * BSGraphics_gRenderTargetManager_fDynamicWidthRatio) - 1) / (float)(int64_t)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth), ((float)(int64_t)((uint32_t)(int64_t)((float)(int64_t)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight * BSGraphics_gRenderTargetManager_fDynamicHeightRatio) - 1) / (float)(int64_t)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight));
+    ImageSpaceShaderParam_SetPixelConstant_2((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x30)), 0, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, ((float)(int64_t)((uint32_t)(int64_t)((float)(int64_t)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth * BSGraphics_gRenderTargetManager_fDynamicWidthRatio) - 1) / (float)(int64_t)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth), ((float)(int64_t)((uint32_t)(int64_t)((float)(int64_t)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight * BSGraphics_gRenderTargetManager_fDynamicHeightRatio) - 1) / (float)(int64_t)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight));
     return true;
 }
 }   // namespace ns_ImageSpaceEffectUpsampleDynamicResolution_UpdateParams
+
+// @f4 0x1428d9030
+namespace ns_ImageSpaceEffectUpsampleDynamicResolution_IsActive {
+class ImageSpaceEffectUpsampleDynamicResolution;
+
+bool ImageSpaceEffectUpsampleDynamicResolution_IsActive(const ImageSpaceEffectUpsampleDynamicResolution*)
+{
+    return false;
+}
+}   // namespace ns_ImageSpaceEffectUpsampleDynamicResolution_IsActive
+
+// @f4 0x1428d9110
+namespace ns_ImageSpaceEffectUpsampleDynamicResolution_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+void ImageSpaceEffectUpsampleDynamicResolution_dtor(void*, int);
+
+void* ImageSpaceEffectUpsampleDynamicResolution_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    ImageSpaceEffectUpsampleDynamicResolution_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_ImageSpaceEffectUpsampleDynamicResolution_scalar_deleting_dtor

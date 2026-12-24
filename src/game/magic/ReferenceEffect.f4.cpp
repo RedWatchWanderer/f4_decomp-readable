@@ -134,13 +134,13 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  MemoryContext(unsigned next) : previous(etMemContextS_2) {
-    etMemContextS_2 = next;
+  MemoryContext(unsigned next) : previous(etMemContextS) {
+    etMemContextS = next;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 class TESObjectREFR;
@@ -191,7 +191,7 @@ struct EffectNode : ReferenceEffect::EffectList {
     m_pkNext = 0;
   }
 };
-extern void *BSTSingletonSDMBase_pinstanceS_15;
+extern void *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
 extern int Main_iSceneIsComplex;
 extern bool bDisableAllGore_uValue_str;
@@ -209,7 +209,7 @@ void ReferenceEffect::InstantiateHitEffects(
       (!Main_iSceneIsComplex || (target && target == TESObjectREFR_pPlayerRefr))) {
     ReferenceEffect *effect = new ModelReferenceEffect(arController);
     if (effect->methods->initialize(effect)) {
-      ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_15, effect);
+      ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, effect);
       if (apList) {
         if (apList->m_item) {
           if (MemoryManager_Instance_uiinitFence != 2)
@@ -232,7 +232,7 @@ void ReferenceEffect::InstantiateHitEffects(
   if (arController.methods->GetHitEffectShader(&arController)) {
     ReferenceEffect *effect = new ShaderReferenceEffect(arController);
     if (effect->methods->initialize(effect)) {
-      ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_15, effect);
+      ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, effect);
       if (apList) {
         if (apList->m_item) {
           if (MemoryManager_Instance_uiinitFence != 2)
@@ -1298,14 +1298,14 @@ NiAVObject* ReferenceEffect::GetAttachRoot() {
 }   // namespace ns_ReferenceEffect_GetAttachRoot
 
 // @f4 0x140c7c840
-#pragma push_macro("OwnedCameraEffectController_140c7c840")
-#pragma push_macro("OwnedController_140c7c840")
+#pragma push_macro("LocalOwnedCameraEffectController")
+#pragma push_macro("LocalOwnedController")
 namespace ns_CreateOwnedController {
 // addr: 0x140c7c840
 // src: Fallout anonymous namespace CreateOwnedController (PC_PDB_2019 0x140c7c840)
 
-#define OwnedController_140c7c840 OwnedController
-#define OwnedCameraEffectController_140c7c840 OwnedCameraEffectController
+#define LocalOwnedController OwnedController
+#define LocalOwnedCameraEffectController OwnedCameraEffectController
 
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -1323,12 +1323,12 @@ struct OwnerRef {
     uint32_t stamp;
 };
 
-class OwnedController_140c7c840 {
+class LocalOwnedController {
 public:
-    OwnedController_140c7c840() : field08(0), field10(0) // no owner yet
+    LocalOwnedController() : field08(0), field10(0) // no owner yet
     {
     }
-    virtual ~OwnedController_140c7c840();
+    virtual ~LocalOwnedController();
 
     static void* operator new(size_t size) // from the game heap
     {
@@ -1345,29 +1345,29 @@ public:
     OwnerRef owner;
 };
 
-class OwnedCameraEffectController_140c7c840 : public OwnedController_140c7c840 {
+class LocalOwnedCameraEffectController : public LocalOwnedController {
 public:
-    OwnedCameraEffectController_140c7c840() : field28(false) // inactive
+    LocalOwnedCameraEffectController() : field28(false) // inactive
     {
     }
-    virtual ~OwnedCameraEffectController_140c7c840();
+    virtual ~LocalOwnedCameraEffectController();
 
     bool field28;
 };
 
-OwnedController_140c7c840* CreateOwnedController_OwnedControllerType(int aeType)
+LocalOwnedController* CreateOwnedController(int aeType)
 {
-    OwnedController_140c7c840* result = 0;
+    LocalOwnedController* result = 0;
     switch (aeType) {
     case 1:
-        result = new OwnedController_140c7c840();
+        result = new LocalOwnedController();
         break;
     case 2:
-        result = new OwnedCameraEffectController_140c7c840();
+        result = new LocalOwnedCameraEffectController();
         break;
     }
     return result;
 }
 }   // namespace ns_CreateOwnedController
-#pragma pop_macro("OwnedCameraEffectController_140c7c840")
-#pragma pop_macro("OwnedController_140c7c840")
+#pragma pop_macro("LocalOwnedCameraEffectController")
+#pragma pop_macro("LocalOwnedController")

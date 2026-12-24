@@ -105,7 +105,7 @@ public:
 
 extern void hkbCharacter_getOutputSetupInternal(hkbCharacter const *self, void *setup) throw();
 extern void hkbRagdollDriver_preGenerate(hkbRagdollDriver *self, hkbContext const &context, float timeRemainder) throw();
-extern void hkbBehaviorGraph_generate_hkbContext_hkbGeneratorOutput_bool_float_bool(hkbBehaviorGraph *self, hkbContext const &context, hkbGeneratorOutput &output,
+extern void hkbBehaviorGraph_generate_bool(hkbBehaviorGraph *self, hkbContext const &context, hkbGeneratorOutput &output,
                           bool setCharacterPose, float timeOffset, bool doUpdateActiveNodesFirst) throw();
 extern void hkbCharacter_deactivate(hkbCharacter *self, bool cleanupOutput) throw();
 
@@ -147,7 +147,7 @@ void hkbWorld::singleStepCharacter(hkbCharacter *character, hkReal deltaTime) {
     hkbCharacter_getOutputSetupInternal(character, &setup);
     hkbGeneratorOutput output(setup);
     if (ragdollDriver) hkbRagdollDriver_preGenerate(ragdollDriver, context, 0.0f);
-    hkbBehaviorGraph_generate_hkbContext_hkbGeneratorOutput_bool_float_bool(behavior, context, output, false, 0.0f, false);
+    hkbBehaviorGraph_generate_bool(behavior, context, output, false, 0.0f, false);
     applySceneModifiers(&context, &output, 0.0f, 1);
     copyPoseToCharacters(&context, &output, deltaTime, 1);
   }

@@ -21,11 +21,11 @@ struct png_struct_def {
   png_uint_32 io_state;
 };
 
-extern void png_read_data_2(png_structp, png_bytep, png_size_t);
+extern void png_read_data(png_structp, png_bytep, png_size_t);
 extern void png_reset_crc(png_structp);
 extern png_uint_32 png_calculate_crc(png_structp, png_const_bytep, png_size_t);
-extern void png_error_2(png_structp, const char *);
-extern void png_chunk_error_2(png_structp, const char *);
+extern void png_error(png_structp, const char *);
+extern void png_chunk_error(png_structp, const char *);
 
 #define png_get_uint_32(buf) (((png_uint_32)(*(buf)) << 24) + ((png_uint_32)(*((buf) + 1)) << 16) + ((png_uint_32)(*((buf) + 2)) << 8) + ((png_uint_32)(*((buf) + 3))))
 
@@ -38,12 +38,12 @@ png_uint_32 png_read_chunk_header(png_structp png_ptr)
 
    png_ptr->io_state = 0x21;
 
-   png_read_data_2(png_ptr, buf, 8);
+   png_read_data(png_ptr, buf, 8);
    length = png_get_uint_32(buf);
 
    if (length > 0x7fffffff)
    {
-      png_error_2(png_ptr, "PNG unsigned integer out of range");
+      png_error(png_ptr, "PNG unsigned integer out of range");
       __assume(0);
    }
 
@@ -62,7 +62,7 @@ png_uint_32 png_read_chunk_header(png_structp png_ptr)
 
          if (c < 65 || c > 122 || (c > 90 && c < 97))
          {
-            png_chunk_error_2(png_ptr, "invalid chunk type");
+            png_chunk_error(png_ptr, "invalid chunk type");
             __assume(0);
          }
 

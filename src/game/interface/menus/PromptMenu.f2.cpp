@@ -23,7 +23,7 @@ extern "C" {
     void* __fastcall InterfaceStrings_QPromptMenu();
     void __fastcall UIMessageQueue_AddMessage(void* q, void* msg, uint32_t type);
     extern float appTimer_fRealTimeDelta;
-    extern void* BSTSingletonSDMBase_pinstanceS_35;
+    extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 }
 
 struct PromptMenu {
@@ -61,7 +61,7 @@ void PromptMenu::AdvanceMovie(float dt, uint64_t flags) {
         }
         if (!m_100->v10() || (m_110 && m_108 == 0.0f)) {
             m_110 = 0;
-            void* q = BSTSingletonSDMBase_pinstanceS_35;
+            void* q = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
             UIMessageQueue_AddMessage(q, InterfaceStrings_QPromptMenu(), 3);
         }
     }
@@ -78,7 +78,7 @@ public:
     void UIMessageQueue_AddMessage(const BSFixedString& menu, uint32_t type);
 };
 
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;  // the UI message queue (modding community: UIMessageQueue::GetSingleton)
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;  // the UI message queue (modding community: UIMessageQueue::GetSingleton)
 
 // src: modding community (ButtonEvent: the value at +0x38, the held time at +0x3C; +0x24 marks it handled)
 struct PromptButtonEvent {
@@ -127,7 +127,7 @@ void PromptMenu_HandleEvent(PromptMenuView* menu, PromptButtonEvent* event)
         return;
     }
     callback->v01();
-    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     queue->UIMessageQueue_AddMessage(InterfaceStrings_QPromptMenu(), 3);
     event->handled = 2;
 }

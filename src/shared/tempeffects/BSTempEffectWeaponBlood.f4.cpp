@@ -8,12 +8,12 @@
 // @f4 0x140738ec0
 namespace ns_BSTempEffectWeaponBlood_GetEffectForWeapon {
 class MemoryManager;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
   unsigned previous;
-  __forceinline MemoryContext(unsigned id) : previous(etMemContextS_2) { etMemContextS_2 = id; }
-  __forceinline ~MemoryContext() { etMemContextS_2 = previous; }
+  __forceinline MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
+  __forceinline ~MemoryContext() { etMemContextS = previous; }
 };
 
 class NiAVObject;
@@ -64,7 +64,7 @@ public:
   }
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int &aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
+extern void BSCRC32_GenerateCRC_uint64(unsigned int &aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
 extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -118,7 +118,7 @@ public:
       Entry *slot = GetNewEntry(apTable);
       if (slot) {
         unsigned hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<unsigned __int64>(home->key), 0);
+        BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(home->key), 0);
         Entry *prev = apTable + (static_cast<unsigned __int64>(hash) & (capacity - 1));
         if (home == prev) {
           new (slot) Entry(aKey, aValue, home->next);
@@ -155,7 +155,7 @@ extern float fWeaponBloodLifetime_uValue_str;
 
 __forceinline unsigned Hash(NiAVObject *key) {
   unsigned crc;
-  BSCRC32_GenerateCRC_u_int_u_int64_u_int(crc, (unsigned __int64)key, 0);
+  BSCRC32_GenerateCRC_uint64(crc, (unsigned __int64)key, 0);
   return crc;
 }
 

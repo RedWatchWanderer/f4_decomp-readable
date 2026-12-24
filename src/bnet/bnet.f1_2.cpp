@@ -15,12 +15,12 @@ struct Logger {
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
-extern const char string_2710[];
+extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 extern char bnet_CountryStringToEnum_data[];
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* text);
-void bnet_impl_StringUtil_ToUpper_char(const char* s);
+void bnet_impl_StringUtil_ToUpper(const char* s);
 int bnet_Search(void* ctx, const char* s);
 
 struct DynamicBuffer {
@@ -64,7 +64,7 @@ struct FixedString {
         m_heap.Clear();
         if (!s) {
             if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-                bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::kFatal, string_2710, "Appending FixedString with nullptr");
+                bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::kFatal, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
         } else {
             Append(s, bnet_impl_StringUtil_CodePointLength_char(s));
         }
@@ -84,7 +84,7 @@ struct FixedString {
 int bnet_CountryStringToEnum(const char* apText)
 {
     FixedString kValue(apText);
-    bnet_impl_StringUtil_ToUpper_char(kValue.CStr());
+    bnet_impl_StringUtil_ToUpper(kValue.CStr());
     return bnet_Search(bnet_CountryStringToEnum_data, kValue.CStr());
 }
 }   // namespace ns_bnet_CountryStringToEnum
@@ -139,9 +139,9 @@ struct FixedWString {
     size_t capacity() const { return kBuffer.pEnd - kBuffer.pFirst; }
     const wchar_t* c_str() const { return capacity() > 0 ? kBuffer.pFirst : aStorage; }
 
-    void bnet_impl_detail_FixedString_Append_24(const wchar_t* apText);
-    void bnet_impl_detail_FixedString_Append_25(const wchar_t* apText, size_t auiLength);
-    void Append(const wchar_t* apText) { bnet_impl_detail_FixedString_Append_25(apText, bnet_impl_StringUtil_CodePointLength_wchar_t(apText)); }
+    void bnet_impl_detail_FixedString_Append_wchar_t_4048_1(const wchar_t* apText);
+    void bnet_impl_detail_FixedString_Append_wchar_t_4048_uint64(const wchar_t* apText, size_t auiLength);
+    void Append(const wchar_t* apText) { bnet_impl_detail_FixedString_Append_wchar_t_4048_uint64(apText, bnet_impl_StringUtil_CodePointLength_wchar_t(apText)); }
 };
 
 namespace bnet
@@ -172,21 +172,21 @@ bnet::Platform bnet_GetCurrentPlatform();
 FixedWString bnet_MakeUserAgentValue_bnet_NetString_4048_1_1(const Session* apSession)
 {
     FixedWString result;
-    result.bnet_impl_detail_FixedString_Append_24(FixedWString(bnet_GlobalInfo_GetProduct(apSession)->m_userName).c_str());
+    result.bnet_impl_detail_FixedString_Append_wchar_t_4048_1(FixedWString(bnet_GlobalInfo_GetProduct(apSession)->m_userName).c_str());
     result.Append(L";");
-    result.bnet_impl_detail_FixedString_Append_24(FixedWString(bnet_GlobalInfo_GetProduct(apSession)->m_accountId).c_str());
+    result.bnet_impl_detail_FixedString_Append_wchar_t_4048_1(FixedWString(bnet_GlobalInfo_GetProduct(apSession)->m_accountId).c_str());
     result.Append(L";");
-    result.bnet_impl_detail_FixedString_Append_24(FixedWString(bnet_GetBDKName()).c_str());
+    result.bnet_impl_detail_FixedString_Append_wchar_t_4048_1(FixedWString(bnet_GetBDKName()).c_str());
     result.Append(L";");
-    result.bnet_impl_detail_FixedString_Append_24(FixedWString(bnet_GetBDKVersion()).c_str());
+    result.bnet_impl_detail_FixedString_Append_wchar_t_4048_1(FixedWString(bnet_GetBDKVersion()).c_str());
     result.Append(L";");
-    result.bnet_impl_detail_FixedString_Append_24(FixedWString(bnet::PlatformEnumToString(bnet_GetCurrentPlatform())).c_str());
+    result.bnet_impl_detail_FixedString_Append_wchar_t_4048_1(FixedWString(bnet::PlatformEnumToString(bnet_GetCurrentPlatform())).c_str());
     return result;
 }
 }   // namespace ns_bnet_MakeUserAgentValue_bnet_NetString_4048_1_1
 
 // @f4 0x14263da00
-namespace ns_bnet_BuildUrl_2 {
+namespace ns_bnet_BuildUrl_ArrayView {
 // bnet::Url, named after its destructor.
 class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
@@ -263,7 +263,7 @@ struct EntitlementIdView
 // bnet::UgcUtil::GenerateBrowseUrl
 Url bnet_UgcUtil_GenerateBrowseUrl(const char* basePath, const bnet::_detail::UgcPageFilterInfo* pageFilter,
                   const bnet::_detail::UgcFilterInfo* filter, const bnet::_detail::UgcAuthorFilterInfo* authorFilter);
-void bnet_Url_AppendQuery_char_bnet_QueryArray(Url* url, const char* key, const IdListText& value);
+void bnet_Url_AppendQuery_QueryArray(Url* url, const char* key, const IdListText& value);
 
 namespace bnet
 {
@@ -276,9 +276,9 @@ Url BuildUrl(EntitlementIdView entitlementIds, const UgcBrowseInfo& info)
     Url url = bnet_UgcUtil_GenerateBrowseUrl("/ugc-workshop/list", &info, &info, &info);
     EntitlementIdView ids(entitlementIds);
     IdListText text = ids.bnet_BuildUrl_helper();
-    bnet_Url_AppendQuery_char_bnet_QueryArray(&url, "entitlement_ids", text);
+    bnet_Url_AppendQuery_QueryArray(&url, "entitlement_ids", text);
     return url;
 }
 }
 }
-}   // namespace ns_bnet_BuildUrl_2
+}   // namespace ns_bnet_BuildUrl_ArrayView

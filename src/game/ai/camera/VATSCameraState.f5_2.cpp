@@ -357,7 +357,7 @@ public:
     BGSCameraShot* GetCurrentCamera() const;
 };
 
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;   // VATS::pinstanceS
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;   // VATS::pinstanceS
 
 class CameraCollisionRig {
 public:
@@ -441,7 +441,7 @@ void VATSCameraState::Update(BSTSmartPointer<TESCameraState>&)
 
     NiPointer<NiNode> spcameraRoot;
     if (camera->GetCameraRoot(spcameraRoot)) {
-        BGSCameraShot* pcameraShot = BSTSingletonSDMBase_pinstanceS_57->GetCurrentCamera();
+        BGSCameraShot* pcameraShot = BSTSingletonSDMBase_pinstanceS_VATS->GetCurrentCamera();
         NiAVObject* pcamLocationObj = pcameraShot ? pcameraShot->GetLocationNode() : 0;
         NiPoint3A adjustedPos = translation;
         unsigned int uiCollisionGroup = pPlayer_2->GetCollisionFilter().QSystemGroup();

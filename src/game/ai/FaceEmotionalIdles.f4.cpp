@@ -35,8 +35,8 @@ struct EmotionalStateData
     unsigned int* values;
 };
 
-extern unsigned char* pRawData_2; // pRawData
-extern EmotionalStateData state_10; // state
+extern unsigned char* pRawData; // pRawData
+extern EmotionalStateData state_2; // state
 
 namespace {
 enum StateMachineResult { kError = -1, kSuccess = 0 };
@@ -65,8 +65,8 @@ StateMachineResult SetupStateMachineData(unsigned char* apData, unsigned int aui
                     name += strtemp.QLength() + 1;
                 }
 
-                pRawData_2 = apData;
-                state_10 = building;
+                pRawData = apData;
+                state_2 = building;
                 result = kSuccess;
             }
         }
@@ -206,10 +206,10 @@ ErrorCode GetOrCreateStream(const char* fileName, BSTSmartPointer<Stream>& strea
 }  // namespace BSResource
 
 void FreeRawData();
-uint32_t SetupStateMachineData_u_char_u_int(char* buffer, uint32_t size);
+uint32_t SetupStateMachineData_uchar_uint(char* buffer, uint32_t size);
 
 // The text of the emotional idles file.
-extern char* pRawData_2;
+extern char* pRawData;
 
 namespace FaceEmotionalIdles {
 
@@ -228,12 +228,12 @@ void FaceEmotionalIdles::ReadFromFilename(const char* fileName)
         FreeRawData();
         if (stream->Open() == BSResource::kNone) {
             uint32_t size = stream->totalSize;
-            pRawData_2 = static_cast<char*>(MemoryManager::Instance().Allocate(size, 0, false));
+            pRawData = static_cast<char*>(MemoryManager::Instance().Allocate(size, 0, false));
             size = stream->totalSize;
             uint64_t bytesRead = 0;
-            if (!(stream->flags & 1) && stream->DoRead(pRawData_2, size, bytesRead) == BSResource::kNone) {
-                if (SetupStateMachineData_u_char_u_int(pRawData_2, stream->totalSize)) {
-                    delete[] pRawData_2;
+            if (!(stream->flags & 1) && stream->DoRead(pRawData, size, bytesRead) == BSResource::kNone) {
+                if (SetupStateMachineData_uchar_uint(pRawData, stream->totalSize)) {
+                    delete[] pRawData;
                 }
             }
             FillPhonemesAndModifiersFromStates();

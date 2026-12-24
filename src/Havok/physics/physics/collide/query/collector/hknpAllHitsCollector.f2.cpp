@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x14151eea0
-namespace ns_hkAlgorithm_quickSortRecursive_hknpAllHitsCollector {
+namespace ns_hkAlgorithm_quickSortRecursive_hknpCollisionResult {
 // src: PC_PDB_2019 0x14151eea0
 
 struct hknpBodyIdDiscriminant {};
@@ -75,4 +75,4 @@ begin:
     if (d < i) { quickSortRecursive(pArr, d, i, cmpLess); }
     if (j < h) { d = j; goto begin; }
 }
-}   // namespace ns_hkAlgorithm_quickSortRecursive_hknpAllHitsCollector
+}   // namespace ns_hkAlgorithm_quickSortRecursive_hknpCollisionResult

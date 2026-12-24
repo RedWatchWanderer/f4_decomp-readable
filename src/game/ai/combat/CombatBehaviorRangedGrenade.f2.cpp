@@ -533,7 +533,7 @@ void CombatBehaviorGrenadeFlushTarget::Enter()
 }   // namespace ns_CombatBehaviorGrenadeFlushTarget_Enter
 
 // @f4 0x140888e40
-namespace ns_lambda_e926cdb3_operator_call {
+namespace ns_CombatBehaviorRangedGrenade_lambda_e926cdb3_operator_call {
 struct Vec3 { float x; float y; float z; };
 struct ValueHolder { float value; };
 struct RadiusObj {
@@ -541,27 +541,27 @@ struct RadiusObj {
 };
 struct Target { ValueHolder* p00; Vec3* p08; RadiusObj** p10; void* p18; };
 void CombatUtilities_CalculateAnticipatedLocation(void* obj, float value, Vec3* out);
-void BSTArray_Add_Actor_NiPoint3(void* array, void* ctx, Vec3* out);
-int lambda_e926cdb3_operator_call(Target* self, void* ctx)
+void BSTArray_Add_NiPointer_NiPoint3(void* array, void* ctx, Vec3* out);
+int CombatBehaviorRangedGrenade_lambda_e926cdb3_operator_call(Target* self, void* ctx)
 {
     Vec3 pos;
     CombatUtilities_CalculateAnticipatedLocation(ctx, self->p00->value, &pos);
     RadiusObj** holder = self->p10; float px=pos.x, py=pos.y, pz=pos.z;
     RadiusObj* ro = *holder; float r = ro->radius; Vec3* center = self->p08;
     float dx=center->x-px, dy=center->y-py, dz=center->z-pz; float r2=r*r, d2=dx*dx+dy*dy+dz*dz;
-    if (d2 < r2) { Vec3 hit; hit.x=px; hit.y=py; hit.z=pz; BSTArray_Add_Actor_NiPoint3(self->p18, ctx, &hit); }
+    if (d2 < r2) { Vec3 hit; hit.x=px; hit.y=py; hit.z=pz; BSTArray_Add_NiPointer_NiPoint3(self->p18, ctx, &hit); }
 
     return 1;
 }
-}   // namespace ns_lambda_e926cdb3_operator_call
+}   // namespace ns_CombatBehaviorRangedGrenade_lambda_e926cdb3_operator_call
 
 // @f4 0x14088d800
-namespace ns_CombatBlackboardMember_MergeObjects_CombatBehaviorRangedGrenade {
+namespace ns_CombatBlackboardMember_MergeObjects_CombatBlackboardMemberBase_AITimeStamp {
 // src: reasoned name (std::max on floats, written out; the first parameter is unused). Keeps the larger of the two
 // values in the first.
-void CombatBlackboardMember_MergeObjects_CombatBehaviorRangedGrenade(void* owner, float* value, const float* other)
+void CombatBlackboardMember_MergeObjects_CombatBlackboardMemberBase_AITimeStamp(void* owner, float* value, const float* other)
 {
     const float* larger = (*value < *other) ? other : value;
     *value = *larger;
 }
-}   // namespace ns_CombatBlackboardMember_MergeObjects_CombatBehaviorRangedGrenade
+}   // namespace ns_CombatBlackboardMember_MergeObjects_CombatBlackboardMemberBase_AITimeStamp

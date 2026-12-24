@@ -236,7 +236,7 @@ class BSShaderAccumulator : public NiRefObject {
     unsigned int depthPassIndex;
 };
 extern ShadowSceneNode* BSShaderManager_St;
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 extern float focusShadowMapDoubleEveryXUnit_uValue_str;
 class BSShadowFrustumLight : public BSShadowLight {
   public:
@@ -281,8 +281,8 @@ inline NiMatrix3 buildRotation(const NiPoint3& forward, const NiPoint3& up, cons
 }
 class ShadowMemoryContext {
   public:
-    ShadowMemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 27; }
-    ~ShadowMemoryContext() { etMemContextS_2 = previous; }
+    ShadowMemoryContext() : previous(etMemContextS) { etMemContextS = 27; }
+    ~ShadowMemoryContext() { etMemContextS = previous; }
 
   private:
     unsigned int previous;

@@ -26,11 +26,11 @@ struct CachedErrorMessageBase;
 
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* text);
+void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char string_1174[];
+extern const char str_Cannot_add_an_inventory_filter_to_an_unb[];
 
 struct CachedErrorMessageBase
 {
@@ -46,7 +46,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
     {
         vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message = text;
-        BSFixedString_ctor_void(&cachedText);
+        BSFixedString_ctor(&cachedText);
     }
 
     const char* message;
@@ -174,24 +174,24 @@ public:
 extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
 
 class Unknown;
-extern Unknown* BSTSingletonSDMBase_pinstanceS_314;
+extern Unknown* BSTSingletonSDMBase_pinstanceS_InventoryEventHandler;
 bool GameScript_InventoryEventHandler_ValidInventoryFilter(Unknown* handler, Unknown_Arg* argument);
 void GameScript_InventoryEventHandler_AddInventoryEventFilter(Unknown* handler, Unknown_Ref* ref, Unknown_Arg* argument);
-void GameScript_LogFormError_BGSGameScriptUtils(Unknown_Arg* argument, const char* text, VirtualMachine* vm, uint32_t stackID, uint32_t severity);
+void GameScript_LogFormError_TESForm(Unknown_Arg* argument, const char* text, VirtualMachine* vm, uint32_t stackID, uint32_t severity);
 
 void GameScript_mem_ScriptObject_AddInventoryEventFilter(VirtualMachine* vm, uint32_t stackID, Unknown_Object* object, Unknown_Arg* argument)
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->GetType();
     if (BSScript_Object_GetHandle(object) != expected) {
-        Unknown* handler = BSTSingletonSDMBase_pinstanceS_314;
+        Unknown* handler = BSTSingletonSDMBase_pinstanceS_InventoryEventHandler;
         if (GameScript_InventoryEventHandler_ValidInventoryFilter(handler, argument)) {
             Unknown_Ref ref(object);
             GameScript_InventoryEventHandler_AddInventoryEventFilter(handler, &ref, argument);
         } else {
-            GameScript_LogFormError_BGSGameScriptUtils(argument, "is not a valid inventory item or form list", vm, stackID, 2);
+            GameScript_LogFormError_TESForm(argument, "is not a valid inventory item or form list", vm, stackID, 2);
         }
     } else {
-        CachedErrorMessageString message(string_1174);
+        CachedErrorMessageString message(str_Cannot_add_an_inventory_filter_to_an_unb);
         vm->ReportError(&message, stackID, 2);
     }
 }
@@ -213,7 +213,7 @@ struct CachedErrorMessageBase;
 
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* text);
+void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
@@ -232,7 +232,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
     {
         vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message = text;
-        BSFixedString_ctor_void(&cachedText);
+        BSFixedString_ctor(&cachedText);
     }
 
     const char* message;
@@ -275,10 +275,10 @@ public:
 };
 
 // Script type information, reference counted.  src: modding community (BSScript::ObjectTypeInfo)
-class ObjectTypeInfo_1413d6df0
+class LocalObjectTypeInfo
 {
 public:
-    virtual ~ObjectTypeInfo_1413d6df0();
+    virtual ~LocalObjectTypeInfo();
 
     void DecRef()
     {
@@ -304,13 +304,13 @@ struct ObjectTypeInfoPtr
     ObjectTypeInfoPtr() : info(0) {}
     ~ObjectTypeInfoPtr()
     {
-        ObjectTypeInfo_1413d6df0* held = info;
+        LocalObjectTypeInfo* held = info;
         if (held && _InterlockedDecrement(&held->refCount) == 0) {
             delete held;
         }
     }
 
-    ObjectTypeInfo_1413d6df0* info;
+    LocalObjectTypeInfo* info;
 };
 
 class ScriptObject;
@@ -415,12 +415,12 @@ namespace ns_GameScript_mem_ScriptObject_RegisterForAnimationEvent {
 // Checks an object's type, then looks up an entry keyed by a form and a name with an object reference; reports a script error on failure.
 
 class BSFixedString;
-void BSFixedString_ctor_void(BSFixedString* text);
+void BSFixedString_ctor(BSFixedString* text);
 
 class BSFixedString
 {
 public:
-    BSFixedString() { BSFixedString_ctor_void(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
@@ -433,7 +433,7 @@ void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message);
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char string_1176[];
+extern const char str_Cannot_register_unbound_script_to_receiv[];
 
 struct CachedErrorMessageBase
 {
@@ -579,7 +579,7 @@ struct Unknown_Key
 };
 
 class Unknown;
-extern Unknown* BSTSingletonSDMBase_pinstanceS_310;
+extern Unknown* BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr;
 bool GameScript_AnimCallbackMgr_AddEvent(Unknown* handler, const Unknown_Key& key, Unknown_Ref& ref);
 
 class Unknown_TypeSource
@@ -596,7 +596,7 @@ public:
 
 extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
 Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
-extern const char string_1175[];
+extern const char str_Cannot_register_for_an_animation_event_o[];
 void BSScript_IVirtualMachine_PostErrorToLogger_char_57(VirtualMachine* vm, const char* text, uint32_t stackID, uint32_t severity);
 
 bool GameScript_mem_ScriptObject_RegisterForAnimationEvent(VirtualMachine* vm, uint32_t stackID, Unknown_Object* object, Unknown_Form* form, const BSFixedString& name)
@@ -606,12 +606,12 @@ bool GameScript_mem_ScriptObject_RegisterForAnimationEvent(VirtualMachine* vm, u
     if (BSScript_Object_GetHandle(object) != expected) {
         if (form) {
             Unknown_Ref ref(object);
-            result = GameScript_AnimCallbackMgr_AddEvent(BSTSingletonSDMBase_pinstanceS_310, Unknown_Key(form->formID, name), ref);
+            result = GameScript_AnimCallbackMgr_AddEvent(BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr, Unknown_Key(form->formID, name), ref);
         } else {
-            BSScript_IVirtualMachine_PostErrorToLogger_char_57(vm, string_1175, stackID, 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_57(vm, str_Cannot_register_for_an_animation_event_o, stackID, 2);
         }
     } else {
-        CachedErrorMessageString message(string_1176);
+        CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv);
         vm->ReportError(&message, stackID, 2);
     }
     return result;
@@ -634,14 +634,14 @@ struct CachedErrorMessageBase;
 
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* text);
+void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<const char*> and CachedErrorMessageImpl<char*> vtables)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable_2[];
-extern const char string_1179[];
-extern const char string_1178[];
-extern const char string_1177[];
+extern const char str_Cannot_register_unbound_script_to_receiv_2[];
+extern const char str_Cannot_register_for_a_custom_event_on_an[];
+extern const char str_s_cannot_register_for_s_events_because_i[];
 
 struct CachedErrorMessageBase
 {
@@ -657,7 +657,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
     {
         vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message = text;
-        BSFixedString_ctor_void(&cachedText);
+        BSFixedString_ctor(&cachedText);
     }
 
     const char* message;
@@ -670,7 +670,7 @@ struct CachedErrorMessageBuffer : CachedErrorMessageBase
     {
         vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
         message = text;
-        BSFixedString_ctor_void(&cachedText);
+        BSFixedString_ctor(&cachedText);
     }
 
     char* message;
@@ -798,7 +798,7 @@ public:
 extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
 
 class Unknown;
-extern Unknown* BSTSingletonSDMBase_pinstanceS_313;
+extern Unknown* BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
 bool GameScript_CustomEventHandler_CanReceiveCustomEvent(Unknown* handler, Unknown_Ref* ref, Unknown_Arg* argument);
 void GameScript_CustomEventHandler_RegisterForCustomEvent(Unknown* handler, Unknown_Ref* other, Unknown_Arg* argument, Unknown_Ref* ref);
 void BSScript_Object_CastToString(Unknown_Object* object, char* buffer, uint32_t size, uint32_t flags);
@@ -812,22 +812,22 @@ void GameScript_mem_ScriptObject_RegisterForCustomEvent(VirtualMachine* vm, uint
     if (BSScript_Object_GetHandle(object) != expected) {
         if (other) {
             Unknown_Ref ref(object);
-            if (GameScript_CustomEventHandler_CanReceiveCustomEvent(BSTSingletonSDMBase_pinstanceS_313, &ref, argument)) {
+            if (GameScript_CustomEventHandler_CanReceiveCustomEvent(BSTSingletonSDMBase_pinstanceS_CustomEventHandler, &ref, argument)) {
                 Unknown_Ref otherRef(other);
-                GameScript_CustomEventHandler_RegisterForCustomEvent(BSTSingletonSDMBase_pinstanceS_313, &otherRef, argument, &ref);
+                GameScript_CustomEventHandler_RegisterForCustomEvent(BSTSingletonSDMBase_pinstanceS_CustomEventHandler, &otherRef, argument, &ref);
             } else {
                 char name[0x100];
                 BSScript_Object_CastToString(ref.object, name, sizeof(name), 0);
                 char text[0x400];
-                FormatTextBuffer(text, sizeof(text), string_1177, name, BSFixedString_QString(argument));
+                FormatTextBuffer(text, sizeof(text), str_s_cannot_register_for_s_events_because_i, name, BSFixedString_QString(argument));
                 CachedErrorMessageBuffer message(text);
                 vm->ReportError(&message, stackID, 2);
             }
         } else {
-            BSScript_IVirtualMachine_PostErrorToLogger_char_53(vm, string_1178, stackID, 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_53(vm, str_Cannot_register_for_a_custom_event_on_an, stackID, 2);
         }
     } else {
-        CachedErrorMessageString message(string_1179);
+        CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_2);
         vm->ReportError(&message, stackID, 2);
     }
 }
@@ -937,9 +937,9 @@ struct ScriptObject {
 };
 
 extern HandleSource* BSScript_Object_pHandlePolicy;
-extern void* BSTSingletonSDMBase_pinstanceS_87;
+extern void* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-extern char string_1180;
+extern char str_Cannot_register_unbound_script_to_receiv_3;
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
@@ -953,7 +953,7 @@ void MemoryManager_UpdateInitState(void* manager, void* flags);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 void BSScript_ICachedErrorMessage_ctor(ErrorMessage* message);
 void BSScript_ICachedErrorMessage_dtor(ErrorMessage* message);
-void BSFixedString_ctor_void(char* name);
+void BSFixedString_ctor(char* name);
 void BSFixedString_dtor(char* name);
 
 struct ScriptObjectRef {
@@ -985,14 +985,14 @@ void GameScript_mem_ScriptObject_RegisterForDetectionLOSGain(VirtualMachine* vm,
             uint64_t viewerHandle = policy->GetHandle(viewer->formType, viewer);
             uint64_t targetHandle = policy->GetHandle(target->formType, target);
             ScriptObjectRef reference(self);
-            GameScript_LOSEventHandler_RegisterForDetectGainLOSEvent(BSTSingletonSDMBase_pinstanceS_87, &reference.object, viewerHandle, targetHandle);
+            GameScript_LOSEventHandler_RegisterForDetectGainLOSEvent(BSTSingletonSDMBase_pinstanceS_LOSEventHandler, &reference.object, viewerHandle, targetHandle);
         }
     } else {
         ErrorMessage message;
         BSScript_ICachedErrorMessage_ctor(&message);
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-        message.text = &string_1180;
-        BSFixedString_ctor_void(message.name);
+        message.text = &str_Cannot_register_unbound_script_to_receiv_3;
+        BSFixedString_ctor(message.name);
         vm->ReportError(&message, stackId, 2);
         BSFixedString_dtor(message.name);
         BSScript_ICachedErrorMessage_dtor(&message);
@@ -1104,9 +1104,9 @@ struct ScriptObject {
 };
 
 extern HandleSource* BSScript_Object_pHandlePolicy;
-extern void* BSTSingletonSDMBase_pinstanceS_87;
+extern void* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-extern char string_1180;
+extern char str_Cannot_register_unbound_script_to_receiv_3;
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
@@ -1120,7 +1120,7 @@ void MemoryManager_UpdateInitState(void* manager, void* flags);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 void BSScript_ICachedErrorMessage_ctor(ErrorMessage* message);
 void BSScript_ICachedErrorMessage_dtor(ErrorMessage* message);
-void BSFixedString_ctor_void(char* name);
+void BSFixedString_ctor(char* name);
 void BSFixedString_dtor(char* name);
 
 struct ScriptObjectRef {
@@ -1152,14 +1152,14 @@ void GameScript_mem_ScriptObject_RegisterForDetectionLOSLost(VirtualMachine* vm,
             uint64_t viewerHandle = policy->GetHandle(viewer->formType, viewer);
             uint64_t targetHandle = policy->GetHandle(target->formType, target);
             ScriptObjectRef reference(self);
-            GameScript_LOSEventHandler_RegisterForDetectLostLOSEvent(BSTSingletonSDMBase_pinstanceS_87, &reference.object, viewerHandle, targetHandle);
+            GameScript_LOSEventHandler_RegisterForDetectLostLOSEvent(BSTSingletonSDMBase_pinstanceS_LOSEventHandler, &reference.object, viewerHandle, targetHandle);
         }
     } else {
         ErrorMessage message;
         BSScript_ICachedErrorMessage_ctor(&message);
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-        message.text = &string_1180;
-        BSFixedString_ctor_void(message.name);
+        message.text = &str_Cannot_register_unbound_script_to_receiv_3;
+        BSFixedString_ctor(message.name);
         vm->ReportError(&message, stackId, 2);
         BSFixedString_dtor(message.name);
         BSScript_ICachedErrorMessage_dtor(&message);
@@ -1183,7 +1183,7 @@ struct CachedErrorMessageBase;
 
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* text);
+void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
@@ -1202,7 +1202,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
     {
         vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message = text;
-        BSFixedString_ctor_void(&cachedText);
+        BSFixedString_ctor(&cachedText);
     }
 
     const char* message;
@@ -1356,14 +1356,14 @@ public:
 
 extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
 
-extern const char string_1180[];
-extern const char string_1181[];
-extern const char string_1182[];
+extern const char str_Cannot_register_unbound_script_to_receiv_3[];
+extern const char str_Cannot_register_for_LOS_gain_events_with[];
+extern const char str_Cannot_register_for_LOS_gain_events_with_2[];
 
 class Unknown;
-extern Unknown* BSTSingletonSDMBase_pinstanceS_87;
+extern Unknown* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
 void GameScript_LOSEventHandler_RegisterForDirectGainLOSEvent(Unknown* handler, Unknown_Ref* ref, Unknown_Handle* first, Unknown_Param* firstParam, Unknown_Handle* second, Unknown_Param* secondParam);
-void BSScript_IVirtualMachine_PostErrorToLogger_char_55_char_55_u_int_BSScript_ErrorLogger_Severity(VirtualMachine* vm, const char* text, uint32_t stackID, uint32_t severity);
+void BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(VirtualMachine* vm, const char* text, uint32_t stackID, uint32_t severity);
 
 void GameScript_mem_ScriptObject_RegisterForDirectLOSGain(VirtualMachine* vm, uint32_t stackID, Unknown_Object* object, Unknown_Form* first, Unknown_Form* second, Unknown_Param* firstParam, Unknown_Param* secondParam)
 {
@@ -1375,15 +1375,15 @@ void GameScript_mem_ScriptObject_RegisterForDirectLOSGain(VirtualMachine* vm, ui
                 Unknown_Handle* firstHandle = table->GetHandle(first->formType, first);
                 Unknown_Handle* secondHandle = table->GetHandle(second->formType, second);
                 Unknown_Ref ref(object);
-                GameScript_LOSEventHandler_RegisterForDirectGainLOSEvent(BSTSingletonSDMBase_pinstanceS_87, &ref, firstHandle, firstParam, secondHandle, secondParam);
+                GameScript_LOSEventHandler_RegisterForDirectGainLOSEvent(BSTSingletonSDMBase_pinstanceS_LOSEventHandler, &ref, firstHandle, firstParam, secondHandle, secondParam);
             } else {
-                BSScript_IVirtualMachine_PostErrorToLogger_char_55_char_55_u_int_BSScript_ErrorLogger_Severity(vm, string_1181, stackID, 2);
+                BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(vm, str_Cannot_register_for_LOS_gain_events_with, stackID, 2);
             }
         } else {
-            BSScript_IVirtualMachine_PostErrorToLogger_char_55_char_55_u_int_BSScript_ErrorLogger_Severity(vm, string_1182, stackID, 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(vm, str_Cannot_register_for_LOS_gain_events_with_2, stackID, 2);
         }
     } else {
-        CachedErrorMessageString message(string_1180);
+        CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_3);
         vm->ReportError(&message, stackID, 2);
     }
 }
@@ -1405,11 +1405,11 @@ struct CachedErrorMessageBase;
 
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* text);
+void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char string_1180[];
+extern const char str_Cannot_register_unbound_script_to_receiv_3[];
 
 struct CachedErrorMessageBase
 {
@@ -1425,7 +1425,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
     {
         vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message = text;
-        BSFixedString_ctor_void(&cachedText);
+        BSFixedString_ctor(&cachedText);
     }
 
     const char* message;
@@ -1577,10 +1577,10 @@ public:
 extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
 
 class Unknown_Handler;
-extern Unknown_Handler* BSTSingletonSDMBase_pinstanceS_87;
-extern const char string_1183[];
-extern const char string_1184[];
-void BSScript_IVirtualMachine_PostErrorToLogger_char_55_char_55_u_int_BSScript_ErrorLogger_Severity(VirtualMachine* vm, const char* text, uint32_t stackID, uint32_t severity);
+extern Unknown_Handler* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
+extern const char str_Cannot_register_for_LOS_lost_events_with[];
+extern const char str_Cannot_register_for_LOS_lost_events_with_2[];
+void BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(VirtualMachine* vm, const char* text, uint32_t stackID, uint32_t severity);
 void GameScript_LOSEventHandler_RegisterForDirectLostLOSEvent(Unknown_Handler* handler, Unknown_Ref* ref, Unknown_Info* first, Unknown_Extra* firstExtra, Unknown_Info* second, Unknown_Extra* secondExtra);
 
 void GameScript_mem_ScriptObject_RegisterForDirectLOSLost(VirtualMachine* vm, uint32_t stackID, Unknown_Object* object, Unknown_Form* first, Unknown_Form* second, Unknown_Extra* firstExtra, Unknown_Extra* secondExtra)
@@ -1593,15 +1593,15 @@ void GameScript_mem_ScriptObject_RegisterForDirectLOSLost(VirtualMachine* vm, ui
                 Unknown_Info* firstInfo = registry->GetInfo(first->formType, first);
                 Unknown_Info* secondInfo = registry->GetInfo(second->formType, second);
                 Unknown_Ref ref(object);
-                GameScript_LOSEventHandler_RegisterForDirectLostLOSEvent(BSTSingletonSDMBase_pinstanceS_87, &ref, firstInfo, firstExtra, secondInfo, secondExtra);
+                GameScript_LOSEventHandler_RegisterForDirectLostLOSEvent(BSTSingletonSDMBase_pinstanceS_LOSEventHandler, &ref, firstInfo, firstExtra, secondInfo, secondExtra);
             } else {
-                BSScript_IVirtualMachine_PostErrorToLogger_char_55_char_55_u_int_BSScript_ErrorLogger_Severity(vm, string_1183, stackID, 2);
+                BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(vm, str_Cannot_register_for_LOS_lost_events_with, stackID, 2);
             }
         } else {
-            BSScript_IVirtualMachine_PostErrorToLogger_char_55_char_55_u_int_BSScript_ErrorLogger_Severity(vm, string_1184, stackID, 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(vm, str_Cannot_register_for_LOS_lost_events_with_2, stackID, 2);
         }
     } else {
-        CachedErrorMessageString message(string_1180);
+        CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_3);
         vm->ReportError(&message, stackID, 2);
     }
 }
@@ -1623,11 +1623,11 @@ struct CachedErrorMessageBase;
 
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* text);
+void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char string_1186[];
+extern const char str_Cannot_register_unbound_script_to_receiv_4[];
 
 struct CachedErrorMessageBase
 {
@@ -1643,7 +1643,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
     {
         vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message = text;
-        BSFixedString_ctor_void(&cachedText);
+        BSFixedString_ctor(&cachedText);
     }
 
     const char* message;
@@ -1771,8 +1771,8 @@ public:
 extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
 
 class Unknown;
-extern Unknown* BSTSingletonSDMBase_pinstanceS_86;
-extern const char string_1185[];
+extern Unknown* BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
+extern const char str_Cannot_register_for_a_distance_less_than[];
 bool GameScript_DistanceEventHandler_ValidDistanceObject(Unknown* handler, Unknown_Type* type);
 void GameScript_DistanceEventHandler_RegisterForDistanceLessThanEvent(Unknown* handler, Unknown_Ref* ref, Unknown_Type* first, Unknown_Type* second, float distance);
 void GameScript_LogHandleError(Unknown_Type* type, const char* text, VirtualMachine* vm, uint32_t stackID, uint32_t severity);
@@ -1785,14 +1785,14 @@ void GameScript_mem_ScriptObject_RegisterForDistanceLessThanEvent(VirtualMachine
         Unknown_Type* fallback = vm->Unk33()->GetType();
         Unknown_Type* firstType = first ? BSScript_Object_GetHandle(first) : fallback;
         Unknown_Type* secondType = second ? BSScript_Object_GetHandle(second) : fallback;
-        Unknown* handler = BSTSingletonSDMBase_pinstanceS_86;
+        Unknown* handler = BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
         if (GameScript_DistanceEventHandler_ValidDistanceObject(handler, firstType)) {
             if (GameScript_DistanceEventHandler_ValidDistanceObject(handler, secondType)) {
                 if (distance >= 0.0f) {
                     Unknown_Ref ref(object);
-                    GameScript_DistanceEventHandler_RegisterForDistanceLessThanEvent(BSTSingletonSDMBase_pinstanceS_86, &ref, firstType, secondType, distance);
+                    GameScript_DistanceEventHandler_RegisterForDistanceLessThanEvent(BSTSingletonSDMBase_pinstanceS_DistanceEventHandler, &ref, firstType, secondType, distance);
                 } else {
-                    BSScript_IVirtualMachine_PostErrorToLogger_char_72(vm, string_1185, stackID, 2);
+                    BSScript_IVirtualMachine_PostErrorToLogger_char_72(vm, str_Cannot_register_for_a_distance_less_than, stackID, 2);
                 }
             } else {
                 GameScript_LogHandleError(secondType, "is not a valid object to check distance with", vm, stackID, 2);
@@ -1801,7 +1801,7 @@ void GameScript_mem_ScriptObject_RegisterForDistanceLessThanEvent(VirtualMachine
             GameScript_LogHandleError(firstType, "is not a valid object to check distance with", vm, stackID, 2);
         }
     } else {
-        CachedErrorMessageString message(string_1186);
+        CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_4);
         vm->ReportError(&message, stackID, 2);
     }
 }
@@ -1823,12 +1823,12 @@ struct CachedErrorMessageBase;
 
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* text);
+void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char string_1176[];
-extern const char string_1187[];
+extern const char str_Cannot_register_unbound_script_to_receiv[];
+extern const char str_Cannot_register_for_a_distance_greater_t[];
 
 struct CachedErrorMessageBase
 {
@@ -1844,7 +1844,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
     {
         vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message = text;
-        BSFixedString_ctor_void(&cachedText);
+        BSFixedString_ctor(&cachedText);
     }
 
     const char* message;
@@ -1973,7 +1973,7 @@ extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
 
 
 class Unknown;
-extern Unknown* BSTSingletonSDMBase_pinstanceS_86;
+extern Unknown* BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
 bool GameScript_DistanceEventHandler_ValidDistanceObject(Unknown* handler, Unknown_Type* type);
 void GameScript_DistanceEventHandler_RegisterForDistanceGreaterThanEvent(Unknown* handler, Unknown_Ref* ref, Unknown_Type* first, Unknown_Type* second, float distance);
 void GameScript_LogHandleError(Unknown_Type* type, const char* text, VirtualMachine* vm, uint32_t stackID, uint32_t severity);
@@ -1986,14 +1986,14 @@ void GameScript_mem_ScriptObject_RegisterForDistanceGreaterThanEvent(VirtualMach
         Unknown_Type* fallback = vm->Unk33()->GetType();
         Unknown_Type* first = firstObject ? BSScript_Object_GetHandle(firstObject) : fallback;
         Unknown_Type* second = secondObject ? BSScript_Object_GetHandle(secondObject) : fallback;
-        Unknown* handler = BSTSingletonSDMBase_pinstanceS_86;
+        Unknown* handler = BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
         if (GameScript_DistanceEventHandler_ValidDistanceObject(handler, first)) {
             if (GameScript_DistanceEventHandler_ValidDistanceObject(handler, second)) {
                 if (distance >= 0.0f) {
                     Unknown_Ref ref(object);
-                    GameScript_DistanceEventHandler_RegisterForDistanceGreaterThanEvent(BSTSingletonSDMBase_pinstanceS_86, &ref, first, second, distance);
+                    GameScript_DistanceEventHandler_RegisterForDistanceGreaterThanEvent(BSTSingletonSDMBase_pinstanceS_DistanceEventHandler, &ref, first, second, distance);
                 } else {
-                    BSScript_IVirtualMachine_PostErrorToLogger_char_75(vm, string_1187, stackID, 2);
+                    BSScript_IVirtualMachine_PostErrorToLogger_char_75(vm, str_Cannot_register_for_a_distance_greater_t, stackID, 2);
                 }
             } else {
                 GameScript_LogHandleError(second, "is not a valid object to check distance with", vm, stackID, 2);
@@ -2002,7 +2002,7 @@ void GameScript_mem_ScriptObject_RegisterForDistanceGreaterThanEvent(VirtualMach
             GameScript_LogHandleError(first, "is not a valid object to check distance with", vm, stackID, 2);
         }
     } else {
-        CachedErrorMessageString message(string_1176);
+        CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv);
         vm->ReportError(&message, stackID, 2);
     }
 }
@@ -2233,7 +2233,7 @@ public:
 } // namespace GameScript
 
 // GameScript::CombatEventHandler::pinstanceS.  src: PC_PDB_2019 (static member)
-extern GameScript::CombatEventHandler* BSTSingletonSDMBase_pinstanceS_311;
+extern GameScript::CombatEventHandler* BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
 
 namespace GameScript
 {
@@ -2247,7 +2247,7 @@ void mem_ScriptObject_RegisterForHitEvent(BSScript::IVirtualMachine* apVM, unsig
         unsigned __int64 uiEmpty = apVM->GetObjectHandlePolicy().EmptyHandle();
         unsigned __int64 uiTarget = arg1 ? arg1->GetHandle() : uiEmpty;
         unsigned __int64 uiCause = arg2 ? arg2->GetHandle() : uiEmpty;
-        CombatEventHandler* pHandler = BSTSingletonSDMBase_pinstanceS_311;
+        CombatEventHandler* pHandler = BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
         if (pHandler->ValidHitTarget(uiTarget))
         {
             if (pHandler->ValidHitCauseFilter(uiCause))
@@ -2305,11 +2305,11 @@ struct CachedErrorMessageBase;
 
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* text);
+void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char string_1188[];
+extern const char str_Cannot_register_unbound_script_to_receiv_5[];
 
 struct CachedErrorMessageBase
 {
@@ -2325,7 +2325,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
     {
         vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message = text;
-        BSFixedString_ctor_void(&cachedText);
+        BSFixedString_ctor(&cachedText);
     }
 
     const char* message;
@@ -2451,7 +2451,7 @@ public:
 extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
 
 class Unknown;
-extern Unknown* BSTSingletonSDMBase_pinstanceS_315;
+extern Unknown* BSTSingletonSDMBase_pinstanceS_MenuEventHandler;
 void GameScript_MenuEventHandler_RegisterForLooksMenuEvent(Unknown* handler, Unknown_Ref* ref);
 
 void GameScript_mem_ScriptObject_RegisterForLooksMenuEvent(VirtualMachine* vm, uint32_t stackID, Unknown_Object* object)
@@ -2459,9 +2459,9 @@ void GameScript_mem_ScriptObject_RegisterForLooksMenuEvent(VirtualMachine* vm, u
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->GetType();
     if (BSScript_Object_GetHandle(object) != expected) {
         Unknown_Ref ref(object);
-        GameScript_MenuEventHandler_RegisterForLooksMenuEvent(BSTSingletonSDMBase_pinstanceS_315, &ref);
+        GameScript_MenuEventHandler_RegisterForLooksMenuEvent(BSTSingletonSDMBase_pinstanceS_MenuEventHandler, &ref);
     } else {
-        CachedErrorMessageString message(string_1188);
+        CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_5);
         vm->ReportError(&message, stackID, 2);
     }
 }
@@ -2483,12 +2483,12 @@ struct CachedErrorMessageBase;
 
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* text);
+void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<const char*> and CachedErrorMessageImpl<char*> vtables)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable_2[];
-extern const char string_1188[];
+extern const char str_Cannot_register_unbound_script_to_receiv_5[];
 
 struct CachedErrorMessageBase
 {
@@ -2504,7 +2504,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
     {
         vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message = text;
-        BSFixedString_ctor_void(&cachedText);
+        BSFixedString_ctor(&cachedText);
     }
 
     const char* message;
@@ -2517,7 +2517,7 @@ struct CachedErrorMessageText : CachedErrorMessageBase
     {
         vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
         message = text;
-        BSFixedString_ctor_void(&cachedText);
+        BSFixedString_ctor(&cachedText);
     }
 
     char* message;
@@ -2647,7 +2647,7 @@ extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 class Unknown;
-extern Unknown* BSTSingletonSDMBase_pinstanceS_315;
+extern Unknown* BSTSingletonSDMBase_pinstanceS_MenuEventHandler;
 bool GameScript_MenuEventHandler_ValidMenuName(Unknown* handler, Unknown_Arg* menuName);
 void GameScript_MenuEventHandler_RegisterForMenuOpenCloseEvent(Unknown* handler, Unknown_Ref* ref, Unknown_Arg* menuName);
 const char* BSFixedString_QString(Unknown_Arg* menuName);
@@ -2656,7 +2656,7 @@ void GameScript_mem_ScriptObject_RegisterForMenuOpenCloseEvent(VirtualMachine* v
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->GetType();
     if (BSScript_Object_GetHandle(object) != expected) {
-        Unknown* handler = BSTSingletonSDMBase_pinstanceS_315;
+        Unknown* handler = BSTSingletonSDMBase_pinstanceS_MenuEventHandler;
         if (GameScript_MenuEventHandler_ValidMenuName(handler, menuName)) {
             Unknown_Ref ref(object);
             GameScript_MenuEventHandler_RegisterForMenuOpenCloseEvent(handler, &ref, menuName);
@@ -2667,7 +2667,7 @@ void GameScript_mem_ScriptObject_RegisterForMenuOpenCloseEvent(VirtualMachine* v
             vm->ReportError(&message, stackID, 2);
         }
     } else {
-        CachedErrorMessageString message(string_1188);
+        CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_5);
         vm->ReportError(&message, stackID, 2);
     }
 }
@@ -2689,11 +2689,11 @@ struct CachedErrorMessageBase;
 
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* text);
+void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char string_1193[];
+extern const char str_Cannot_register_unbound_script_to_receiv_7[];
 
 struct CachedErrorMessageBase
 {
@@ -2709,7 +2709,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
     {
         vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message = text;
-        BSFixedString_ctor_void(&cachedText);
+        BSFixedString_ctor(&cachedText);
     }
 
     const char* message;
@@ -2836,7 +2836,7 @@ public:
 extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
 
 class Unknown;
-extern Unknown* BSTSingletonSDMBase_pinstanceS_318;
+extern Unknown* BSTSingletonSDMBase_pinstanceS_SleepEventHandler;
 void GameScript_SleepEventHandler_RegisterObjForEvents(Unknown* handler, Unknown_Ref* ref);
 
 void GameScript_mem_ScriptObject_RegisterForPlayerSleep(VirtualMachine* vm, uint32_t stackID, Unknown_Object* object)
@@ -2844,9 +2844,9 @@ void GameScript_mem_ScriptObject_RegisterForPlayerSleep(VirtualMachine* vm, uint
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->GetType();
     if (BSScript_Object_GetHandle(object) != expected) {
         Unknown_Ref ref(object);
-        GameScript_SleepEventHandler_RegisterObjForEvents(BSTSingletonSDMBase_pinstanceS_318, &ref);
+        GameScript_SleepEventHandler_RegisterObjForEvents(BSTSingletonSDMBase_pinstanceS_SleepEventHandler, &ref);
     } else {
-        CachedErrorMessageString message(string_1193);
+        CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_7);
         vm->ReportError(&message, stackID, 2);
     }
 }
@@ -2868,11 +2868,11 @@ struct CachedErrorMessageBase;
 
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* text);
+void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char string_1194[];
+extern const char str_Cannot_register_unbound_script_to_receiv_8[];
 
 struct CachedErrorMessageBase
 {
@@ -2888,7 +2888,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
     {
         vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message = text;
-        BSFixedString_ctor_void(&cachedText);
+        BSFixedString_ctor(&cachedText);
     }
 
     const char* message;
@@ -3016,7 +3016,7 @@ public:
 extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
 
 class Unknown;
-extern Unknown* BSTSingletonSDMBase_pinstanceS_321;
+extern Unknown* BSTSingletonSDMBase_pinstanceS_TeleportEventHandler;
 void GameScript_TeleportEventHandler_RegisterObjForEvents(Unknown* handler, Unknown_Ref* ref);
 
 void GameScript_mem_ScriptObject_RegisterForPlayerTeleport(VirtualMachine* vm, uint32_t stackID, Unknown_Object* object)
@@ -3024,9 +3024,9 @@ void GameScript_mem_ScriptObject_RegisterForPlayerTeleport(VirtualMachine* vm, u
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->GetType();
     if (BSScript_Object_GetHandle(object) != expected) {
         Unknown_Ref ref(object);
-        GameScript_TeleportEventHandler_RegisterObjForEvents(BSTSingletonSDMBase_pinstanceS_321, &ref);
+        GameScript_TeleportEventHandler_RegisterObjForEvents(BSTSingletonSDMBase_pinstanceS_TeleportEventHandler, &ref);
     } else {
-        CachedErrorMessageString message(string_1194);
+        CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_8);
         vm->ReportError(&message, stackID, 2);
     }
 }
@@ -3048,11 +3048,11 @@ struct CachedErrorMessageBase;
 
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* text);
+void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char string_1195[];
+extern const char str_Cannot_register_unbound_script_to_receiv_9[];
 
 struct CachedErrorMessageBase
 {
@@ -3068,7 +3068,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
     {
         vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message = text;
-        BSFixedString_ctor_void(&cachedText);
+        BSFixedString_ctor(&cachedText);
     }
 
     const char* message;
@@ -3195,7 +3195,7 @@ public:
 extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
 
 class Unknown;
-extern Unknown* BSTSingletonSDMBase_pinstanceS_323;
+extern Unknown* BSTSingletonSDMBase_pinstanceS_WaitEventHandler;
 void GameScript_WaitEventHandler_RegisterObjForEvents(Unknown* handler, Unknown_Ref* ref);
 
 void GameScript_mem_ScriptObject_RegisterForPlayerWait(VirtualMachine* vm, uint32_t stackID, Unknown_Object* object)
@@ -3203,9 +3203,9 @@ void GameScript_mem_ScriptObject_RegisterForPlayerWait(VirtualMachine* vm, uint3
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->GetType();
     if (BSScript_Object_GetHandle(object) != expected) {
         Unknown_Ref ref(object);
-        GameScript_WaitEventHandler_RegisterObjForEvents(BSTSingletonSDMBase_pinstanceS_323, &ref);
+        GameScript_WaitEventHandler_RegisterObjForEvents(BSTSingletonSDMBase_pinstanceS_WaitEventHandler, &ref);
     } else {
-        CachedErrorMessageString message(string_1195);
+        CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_9);
         vm->ReportError(&message, stackID, 2);
     }
 }
@@ -3398,8 +3398,8 @@ public:
 int FormatTextBuffer(char* apBuffer, unsigned __int64 auiBufferSize, const char* apFormat, ...);
 
 extern BSScript::IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
-extern const char string_1196[];
-extern const char string_1197[];
+extern const char str_s_does_not_receive_s_events_registration[];
+extern const char str_Cannot_register_unbound_script_to_receiv_10[];
 
 namespace GameScript
 {
@@ -3421,7 +3421,7 @@ bool mem_ScriptObject_RegisterForRemoteEvent(BSScript::IVirtualMachine* apVM, un
                 char objBuffer[1024];
                 arg1->CastToString(objBuffer, 1024, false);
                 char errorBuffer[1024];
-                FormatTextBuffer(errorBuffer, 1024, string_1196, objBuffer, arg2.QString());
+                FormatTextBuffer(errorBuffer, 1024, str_s_does_not_receive_s_events_registration, objBuffer, arg2.QString());
                 apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<char*>(errorBuffer), auiStackID, BSScript::ErrorLogger::kError);
             }
         }
@@ -3432,7 +3432,7 @@ bool mem_ScriptObject_RegisterForRemoteEvent(BSScript::IVirtualMachine* apVM, un
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(string_1197), auiStackID, BSScript::ErrorLogger::kError);
+        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_register_unbound_script_to_receiv_10), auiStackID, BSScript::ErrorLogger::kError);
     }
     return bResult;
 }
@@ -3455,12 +3455,12 @@ struct CachedErrorMessageBase;
 
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* text);
+void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<const char*> and CachedErrorMessageImpl<lambda> vtables)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 extern const void* BSScript_Internal_CachedErrorMessageImpl_lambda_87513c01_vftable[];
-extern const char string_1198[];
+extern const char str_Cannot_register_unbound_script_to_receiv_11[];
 
 struct CachedErrorMessageBase
 {
@@ -3476,7 +3476,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
     {
         vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message = text;
-        BSFixedString_ctor_void(&cachedText);
+        BSFixedString_ctor(&cachedText);
     }
 
     const char* message;
@@ -3492,7 +3492,7 @@ struct CachedErrorMessageLambda : CachedErrorMessageBase
     {
         vtable = BSScript_Internal_CachedErrorMessageImpl_lambda_87513c01_vftable;
         argument = captured;
-        BSFixedString_ctor_void(&cachedText);
+        BSFixedString_ctor(&cachedText);
     }
 
     Unknown_Arg** argument;
@@ -3618,7 +3618,7 @@ public:
 extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
 
 class Unknown;
-extern Unknown* BSTSingletonSDMBase_pinstanceS_322;
+extern Unknown* BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler;
 bool GameScript_TrackedStatsEventHandler_RegisterObjForEvent(Unknown* handler, Unknown_Ref* ref, Unknown_Arg* argument, uint32_t flags);
 
 void GameScript_mem_ScriptObject_RegisterForTrackedStatsEvent(VirtualMachine* vm, uint32_t stackID, Unknown_Object* object, Unknown_Arg* argument, uint32_t flags)
@@ -3628,7 +3628,7 @@ void GameScript_mem_ScriptObject_RegisterForTrackedStatsEvent(VirtualMachine* vm
         bool failed;
         {
             Unknown_Ref ref(object);
-            failed = !GameScript_TrackedStatsEventHandler_RegisterObjForEvent(BSTSingletonSDMBase_pinstanceS_322, &ref, argument, flags);
+            failed = !GameScript_TrackedStatsEventHandler_RegisterObjForEvent(BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler, &ref, argument, flags);
         }
         if (failed) {
             Unknown_Arg* captured = argument;
@@ -3636,7 +3636,7 @@ void GameScript_mem_ScriptObject_RegisterForTrackedStatsEvent(VirtualMachine* vm
             vm->ReportErrorNoStack(&message, 2);
         }
     } else {
-        CachedErrorMessageString message(string_1198);
+        CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_11);
         vm->ReportError(&message, stackID, 2);
     }
 }
@@ -3680,14 +3680,14 @@ public:
 };
 
 class Unknown;
-extern Unknown* BSTSingletonSDMBase_pinstanceS_314;
+extern Unknown* BSTSingletonSDMBase_pinstanceS_InventoryEventHandler;
 void GameScript_InventoryEventHandler_RemoveAllInventoryEventFilters(Unknown* owner, Unknown_Ref* ref);
 
 // Passes a new reference to the object on to the global owner.
 void GameScript_mem_ScriptObject_RemoveAllInventoryEventFilters(void* unused1, void* unused2, Unknown_Object* object)
 {
     Unknown_Ref ref(object);
-    GameScript_InventoryEventHandler_RemoveAllInventoryEventFilters(BSTSingletonSDMBase_pinstanceS_314, &ref);
+    GameScript_InventoryEventHandler_RemoveAllInventoryEventFilters(BSTSingletonSDMBase_pinstanceS_InventoryEventHandler, &ref);
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RemoveAllInventoryEventFilters
 
@@ -3777,7 +3777,7 @@ public:
 
 class Unknown_Arg;
 class Unknown;
-extern Unknown* BSTSingletonSDMBase_pinstanceS_313;
+extern Unknown* BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
 
 void BSScript_ArrayWrapper_GetArrayCopy(const Unknown_Value& value, Unknown_ValueArray* values, VirtualMachine* vm);
 void GameScript_CustomEventHandler_SendCustomEvent(Unknown* handler, Unknown_Ref* ref, Unknown_Arg* argument, Unknown_ValueArray* values);
@@ -3787,7 +3787,7 @@ void GameScript_mem_ScriptObject_SendCustomEvent(VirtualMachine* vm, uint32_t st
     Unknown_ValueArray values;
     BSScript_ArrayWrapper_GetArrayCopy(value, &values, vm);
     Unknown_Ref ref(object);
-    GameScript_CustomEventHandler_SendCustomEvent(BSTSingletonSDMBase_pinstanceS_313, &ref, argument, &values);
+    GameScript_CustomEventHandler_SendCustomEvent(BSTSingletonSDMBase_pinstanceS_CustomEventHandler, &ref, argument, &values);
 }
 }   // namespace ns_GameScript_mem_ScriptObject_SendCustomEvent
 
@@ -3980,7 +3980,7 @@ struct CachedErrorMessageBase;
 
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* text);
+void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
@@ -3999,7 +3999,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
     {
         vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message = text;
-        BSFixedString_ctor_void(&cachedText);
+        BSFixedString_ctor(&cachedText);
     }
 
     const char* message;
@@ -4127,7 +4127,7 @@ public:
 extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
 
 class Unknown;
-extern Unknown* BSTSingletonSDMBase_pinstanceS_88;
+extern Unknown* BSTSingletonSDMBase_pinstanceS_TimerEventHandler;
 void GameScript_TimerEventHandler_StartTimer(Unknown* timers, float interval, uint32_t timerID, Unknown_Ref* ref);
 
 void GameScript_mem_ScriptObject_StartTimer(VirtualMachine* vm, uint32_t stackID, Unknown_Object* object, float interval, uint32_t timerID)
@@ -4135,7 +4135,7 @@ void GameScript_mem_ScriptObject_StartTimer(VirtualMachine* vm, uint32_t stackID
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->GetType();
     if (BSScript_Object_GetHandle(object) != expected) {
         Unknown_Ref ref(object);
-        GameScript_TimerEventHandler_StartTimer(BSTSingletonSDMBase_pinstanceS_88, interval, timerID, &ref);
+        GameScript_TimerEventHandler_StartTimer(BSTSingletonSDMBase_pinstanceS_TimerEventHandler, interval, timerID, &ref);
     } else {
         CachedErrorMessageString message("Unbound scripts cannot start timers");
         vm->ReportError(&message, stackID, 2);
@@ -4157,15 +4157,15 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Holds a reference to an Unknown_Object.
-class Unknown_Ref_1413d9bd0 {
+class Unknown_Ref {
 public:
-    explicit Unknown_Ref_1413d9bd0(Unknown_Object* object) : object(object)
+    explicit Unknown_Ref(Unknown_Object* object) : object(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
         }
     }
-    ~Unknown_Ref_1413d9bd0()
+    ~Unknown_Ref()
     {
         Unknown_Object* held = object;
         if (held && !BSScript_Object_DecRef(held)) {
@@ -4181,14 +4181,14 @@ public:
 };
 
 class Unknown;
-extern Unknown* BSTSingletonSDMBase_pinstanceS_313;
-void GameScript_CustomEventHandler_UnregisterForAllCustomEvents(Unknown* owner, Unknown_Ref_1413d9bd0* ref);
+extern Unknown* BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
+void GameScript_CustomEventHandler_UnregisterForAllCustomEvents(Unknown* owner, Unknown_Ref* ref);
 
 // Passes a new reference to the object on to the global owner.
 void GameScript_mem_ScriptObject_UnregisterForAllCustomEvents(void* unused1, void* unused2, Unknown_Object* object)
 {
-    Unknown_Ref_1413d9bd0 ref(object);
-    GameScript_CustomEventHandler_UnregisterForAllCustomEvents(BSTSingletonSDMBase_pinstanceS_313, &ref);
+    Unknown_Ref ref(object);
+    GameScript_CustomEventHandler_UnregisterForAllCustomEvents(BSTSingletonSDMBase_pinstanceS_CustomEventHandler, &ref);
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForAllCustomEvents
 
@@ -4206,15 +4206,15 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Holds a reference to an Unknown_Object.
-class Unknown_Ref_1413d9de0 {
+class Unknown_Ref {
 public:
-    explicit Unknown_Ref_1413d9de0(Unknown_Object* object) : object(object)
+    explicit Unknown_Ref(Unknown_Object* object) : object(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
         }
     }
-    ~Unknown_Ref_1413d9de0()
+    ~Unknown_Ref()
     {
         Unknown_Object* held = object;
         if (held && !BSScript_Object_DecRef(held)) {
@@ -4230,14 +4230,14 @@ public:
 };
 
 class Unknown;
-extern Unknown* BSTSingletonSDMBase_pinstanceS_315;
-void GameScript_MenuEventHandler_UnregisterForAllMenuOpenCloseEvents(Unknown* owner, Unknown_Ref_1413d9de0* ref);
+extern Unknown* BSTSingletonSDMBase_pinstanceS_MenuEventHandler;
+void GameScript_MenuEventHandler_UnregisterForAllMenuOpenCloseEvents(Unknown* owner, Unknown_Ref* ref);
 
 // Passes a new reference to the object on to the global owner.
 void GameScript_mem_ScriptObject_UnregisterForAllMenuOpenCloseEvents(void* unused1, void* unused2, Unknown_Object* object)
 {
-    Unknown_Ref_1413d9de0 ref(object);
-    GameScript_MenuEventHandler_UnregisterForAllMenuOpenCloseEvents(BSTSingletonSDMBase_pinstanceS_315, &ref);
+    Unknown_Ref ref(object);
+    GameScript_MenuEventHandler_UnregisterForAllMenuOpenCloseEvents(BSTSingletonSDMBase_pinstanceS_MenuEventHandler, &ref);
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForAllMenuOpenCloseEvents
 
@@ -4280,13 +4280,13 @@ public:
 };
 
 struct ObjectQueue;
-extern ObjectQueue* BSTSingletonSDMBase_pinstanceS_311;
+extern ObjectQueue* BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
 void GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents(ObjectQueue* queue, CountedPointer& object);
 
 // Hands object to the global queue, holding a reference for the duration.
 void GameScript_mem_ScriptObject_UnregisterForAllRadiationDamageEvents(void* unused1, void* unused2, CountedObject* object) {
     CountedPointer pointer(object);
-    GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents(BSTSingletonSDMBase_pinstanceS_311, pointer);
+    GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents(BSTSingletonSDMBase_pinstanceS_CombatEventHandler, pointer);
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForAllRadiationDamageEvents
 
@@ -4304,15 +4304,15 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Holds a reference to an Unknown_Object.
-class Unknown_Ref_1413d9f90 {
+class Unknown_Ref {
 public:
-    explicit Unknown_Ref_1413d9f90(Unknown_Object* object) : object(object)
+    explicit Unknown_Ref(Unknown_Object* object) : object(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
         }
     }
-    ~Unknown_Ref_1413d9f90()
+    ~Unknown_Ref()
     {
         Unknown_Object* held = object;
         if (held && !BSScript_Object_DecRef(held)) {
@@ -4328,14 +4328,14 @@ public:
 };
 
 class Unknown;
-extern Unknown* BSTSingletonSDMBase_pinstanceS_322;
-void GameScript_TrackedStatsEventHandler_UnregisterForAllStatEvents(Unknown* owner, Unknown_Ref_1413d9f90* ref);
+extern Unknown* BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler;
+void GameScript_TrackedStatsEventHandler_UnregisterForAllStatEvents(Unknown* owner, Unknown_Ref* ref);
 
 // Passes a new reference to the object on to the global owner.
 void GameScript_mem_ScriptObject_UnregisterForAllTrackedStatsEvents(void* unused1, void* unused2, Unknown_Object* object)
 {
-    Unknown_Ref_1413d9f90 ref(object);
-    GameScript_TrackedStatsEventHandler_UnregisterForAllStatEvents(BSTSingletonSDMBase_pinstanceS_322, &ref);
+    Unknown_Ref ref(object);
+    GameScript_TrackedStatsEventHandler_UnregisterForAllStatEvents(BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler, &ref);
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForAllTrackedStatsEvents
 
@@ -4344,12 +4344,12 @@ namespace ns_GameScript_mem_ScriptObject_UnregisterForAnimationEvent {
 // Looks up an entry keyed by a form and a name, passing it an object reference; reports a script error when the form is missing.
 
 class BSFixedString;
-void BSFixedString_ctor_void(BSFixedString* text);
+void BSFixedString_ctor(BSFixedString* text);
 
 class BSFixedString
 {
 public:
-    BSFixedString() { BSFixedString_ctor_void(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
@@ -4362,7 +4362,7 @@ void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message);
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char string_1202[];
+extern const char str_Cannot_unregister_for_an_animation_event[];
 
 struct CachedErrorMessageBase
 {
@@ -4507,16 +4507,16 @@ struct Unknown_Key
 };
 
 class Unknown;
-extern Unknown* BSTSingletonSDMBase_pinstanceS_310;
+extern Unknown* BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr;
 void GameScript_AnimCallbackMgr_RemoveEvent(Unknown* handler, const Unknown_Key& key, Unknown_Ref& ref);
 
 void GameScript_mem_ScriptObject_UnregisterForAnimationEvent(VirtualMachine* vm, uint32_t stackID, Unknown_Object* object, Unknown_Form* form, const BSFixedString& name)
 {
     if (form) {
         Unknown_Ref ref(object);
-        GameScript_AnimCallbackMgr_RemoveEvent(BSTSingletonSDMBase_pinstanceS_310, Unknown_Key(form->formID, name), ref);
+        GameScript_AnimCallbackMgr_RemoveEvent(BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr, Unknown_Key(form->formID, name), ref);
     } else {
-        CachedErrorMessageString message(string_1202);
+        CachedErrorMessageString message(str_Cannot_unregister_for_an_animation_event);
         vm->ReportError(&message, stackID, 2);
     }
 }
@@ -4527,12 +4527,12 @@ namespace ns_GameScript_mem_ScriptObject_UnregisterForCustomEvent {
 // Passes two object references and an argument to a global handler; reports a script error when the second object is missing.
 
 class BSFixedString;
-void BSFixedString_ctor_void(BSFixedString* text);
+void BSFixedString_ctor(BSFixedString* text);
 
 class BSFixedString
 {
 public:
-    BSFixedString() { BSFixedString_ctor_void(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
@@ -4545,7 +4545,7 @@ void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message);
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char string_1203[];
+extern const char str_Cannot_unregister_for_a_custom_event_on[];
 
 struct CachedErrorMessageBase
 {
@@ -4672,7 +4672,7 @@ public:
 
 class Unknown_Arg;
 class Unknown;
-extern Unknown* BSTSingletonSDMBase_pinstanceS_313;
+extern Unknown* BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
 void GameScript_CustomEventHandler_UnregisterForCustomEvent(Unknown* handler, Unknown_Ref* target, Unknown_Arg* argument, Unknown_Ref* source);
 
 void GameScript_mem_ScriptObject_UnregisterForCustomEvent(VirtualMachine* vm, uint32_t stackID, Unknown_Object* source, Unknown_Object* target, Unknown_Arg* argument)
@@ -4680,9 +4680,9 @@ void GameScript_mem_ScriptObject_UnregisterForCustomEvent(VirtualMachine* vm, ui
     if (target) {
         Unknown_Ref sourceRef(source);
         Unknown_Ref targetRef(target);
-        GameScript_CustomEventHandler_UnregisterForCustomEvent(BSTSingletonSDMBase_pinstanceS_313, &targetRef, argument, &sourceRef);
+        GameScript_CustomEventHandler_UnregisterForCustomEvent(BSTSingletonSDMBase_pinstanceS_CustomEventHandler, &targetRef, argument, &sourceRef);
     } else {
-        CachedErrorMessageString message(string_1203);
+        CachedErrorMessageString message(str_Cannot_unregister_for_a_custom_event_on);
         vm->ReportError(&message, stackID, 2);
     }
 }
@@ -4693,12 +4693,12 @@ namespace ns_GameScript_mem_ScriptObject_UnregisterForHitEvent {
 // Passes an object reference, two forms and several tri-state values to a global handler; reports a script error when the first form is missing.
 
 class BSFixedString;
-void BSFixedString_ctor_void(BSFixedString* text);
+void BSFixedString_ctor(BSFixedString* text);
 
 class BSFixedString
 {
 public:
-    BSFixedString() { BSFixedString_ctor_void(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
@@ -4711,7 +4711,7 @@ void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message);
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char string_1206[];
+extern const char str_Cannot_unregister_for_a_hit_event_from_a[];
 
 struct CachedErrorMessageBase
 {
@@ -4856,7 +4856,7 @@ class Unknown_Arg;
 Unknown_Type* BSScript_Object_GetHandle(Unknown_Form* form);
 
 class Unknown;
-extern Unknown* BSTSingletonSDMBase_pinstanceS_311;
+extern Unknown* BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
 void GameScript_CombatEventHandler_UnregisterForHitEvent(Unknown* handler, Unknown_Ref* ref, Unknown_Type* type, Unknown_Type* otherType,
                    Unknown_Arg* first, Unknown_Arg* second, uint32_t state1, uint32_t state2, uint32_t state3, uint32_t state4, bool flag);
 
@@ -4880,10 +4880,10 @@ void GameScript_mem_ScriptObject_UnregisterForHitEvent(VirtualMachine* vm, uint3
         uint32_t state2 = ToState(value2);
         uint32_t state1 = ToState(value1);
         Unknown_Ref ref(object);
-        Unknown* handler = BSTSingletonSDMBase_pinstanceS_311;
+        Unknown* handler = BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
         GameScript_CombatEventHandler_UnregisterForHitEvent(handler, &ref, BSScript_Object_GetHandle(form), otherType, first, second, state1, state2, state3, state4, flag);
     } else {
-        CachedErrorMessageString message(string_1206);
+        CachedErrorMessageString message(str_Cannot_unregister_for_a_hit_event_from_a);
         vm->ReportError(&message, stackID, 2);
     }
 }
@@ -4905,11 +4905,11 @@ struct CachedErrorMessageBase;
 
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* text);
+void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char string_1209[];
+extern const char str_Cannot_unregister_for_a_magic_effect_app[];
 
 struct CachedErrorMessageBase
 {
@@ -4925,7 +4925,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
     {
         vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message = text;
-        BSFixedString_ctor_void(&cachedText);
+        BSFixedString_ctor(&cachedText);
     }
 
     const char* message;
@@ -5053,7 +5053,7 @@ public:
 
 
 class Unknown;
-extern Unknown* BSTSingletonSDMBase_pinstanceS_311;
+extern Unknown* BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
 void GameScript_CombatEventHandler_UnregisterForMagicEffectApplyEvent(Unknown* handler, Unknown_Ref* ref, Unknown_Type* type, Unknown_Type* baseType, Unknown_Arg* argument, bool flag);
 
 void GameScript_mem_ScriptObject_UnregisterForMagicEffectApplyEvent(VirtualMachine* vm, uint32_t stackID, Unknown_Object* object, Unknown_Object* typeObject, Unknown_Object* baseObject, Unknown_Arg* argument, bool flag)
@@ -5066,10 +5066,10 @@ void GameScript_mem_ScriptObject_UnregisterForMagicEffectApplyEvent(VirtualMachi
             baseType = vm->Unk33()->GetType();
         }
         Unknown_Ref ref(object);
-        Unknown* handler = BSTSingletonSDMBase_pinstanceS_311;
+        Unknown* handler = BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
         GameScript_CombatEventHandler_UnregisterForMagicEffectApplyEvent(handler, &ref, BSScript_Object_GetHandle(typeObject), baseType, argument, flag);
     } else {
-        CachedErrorMessageString message(string_1209);
+        CachedErrorMessageString message(str_Cannot_unregister_for_a_magic_effect_app);
         vm->ReportError(&message, stackID, 2);
     }
 }
@@ -5091,7 +5091,7 @@ struct CachedErrorMessageBase;
 
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* text);
+void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable_2[];
@@ -5110,7 +5110,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
     {
         vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
         message = text;
-        BSFixedString_ctor_void(&cachedText);
+        BSFixedString_ctor(&cachedText);
     }
 
     char* message;
@@ -5224,14 +5224,14 @@ public:
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 class Unknown;
-extern Unknown* BSTSingletonSDMBase_pinstanceS_315;
+extern Unknown* BSTSingletonSDMBase_pinstanceS_MenuEventHandler;
 bool GameScript_MenuEventHandler_ValidMenuName(Unknown* handler, Unknown_Arg* menuName);
 void GameScript_MenuEventHandler_UnregisterForMenuOpenCloseEvent(Unknown* handler, Unknown_Ref* ref, Unknown_Arg* menuName);
 const char* BSFixedString_QString(Unknown_Arg* menuName);
 
 void GameScript_mem_ScriptObject_UnregisterForMenuOpenCloseEvent(VirtualMachine* vm, uint32_t stackID, Unknown_Object* object, Unknown_Arg* menuName)
 {
-    Unknown* handler = BSTSingletonSDMBase_pinstanceS_315;
+    Unknown* handler = BSTSingletonSDMBase_pinstanceS_MenuEventHandler;
     if (GameScript_MenuEventHandler_ValidMenuName(handler, menuName)) {
         Unknown_Ref ref(object);
         GameScript_MenuEventHandler_UnregisterForMenuOpenCloseEvent(handler, &ref, menuName);
@@ -5258,15 +5258,15 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Holds a reference to an Unknown_Object.
-class Unknown_Ref_1413dab40 {
+class Unknown_Ref {
 public:
-    explicit Unknown_Ref_1413dab40(Unknown_Object* object) : object(object)
+    explicit Unknown_Ref(Unknown_Object* object) : object(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
         }
     }
-    ~Unknown_Ref_1413dab40()
+    ~Unknown_Ref()
     {
         Unknown_Object* held = object;
         if (held && !BSScript_Object_DecRef(held)) {
@@ -5282,14 +5282,14 @@ public:
 };
 
 class Unknown;
-extern Unknown* BSTSingletonSDMBase_pinstanceS_318;
-void GameScript_SleepEventHandler_UnregisterObjForEvents(Unknown* owner, Unknown_Ref_1413dab40* ref);
+extern Unknown* BSTSingletonSDMBase_pinstanceS_SleepEventHandler;
+void GameScript_SleepEventHandler_UnregisterObjForEvents(Unknown* owner, Unknown_Ref* ref);
 
 // Passes a new reference to the object on to the global owner.
 void GameScript_mem_ScriptObject_UnregisterForPlayerSleep(void* unused1, void* unused2, Unknown_Object* object)
 {
-    Unknown_Ref_1413dab40 ref(object);
-    GameScript_SleepEventHandler_UnregisterObjForEvents(BSTSingletonSDMBase_pinstanceS_318, &ref);
+    Unknown_Ref ref(object);
+    GameScript_SleepEventHandler_UnregisterObjForEvents(BSTSingletonSDMBase_pinstanceS_SleepEventHandler, &ref);
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForPlayerSleep
 
@@ -5307,15 +5307,15 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Holds a reference to an Unknown_Object.
-class Unknown_Ref_1413dabd0 {
+class Unknown_Ref {
 public:
-    explicit Unknown_Ref_1413dabd0(Unknown_Object* object) : object(object)
+    explicit Unknown_Ref(Unknown_Object* object) : object(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
         }
     }
-    ~Unknown_Ref_1413dabd0()
+    ~Unknown_Ref()
     {
         Unknown_Object* held = object;
         if (held && !BSScript_Object_DecRef(held)) {
@@ -5331,14 +5331,14 @@ public:
 };
 
 class Unknown;
-extern Unknown* BSTSingletonSDMBase_pinstanceS_321;
-void GameScript_TeleportEventHandler_UnregisterObjForEvents(Unknown* owner, Unknown_Ref_1413dabd0* ref);
+extern Unknown* BSTSingletonSDMBase_pinstanceS_TeleportEventHandler;
+void GameScript_TeleportEventHandler_UnregisterObjForEvents(Unknown* owner, Unknown_Ref* ref);
 
 // Passes a new reference to the object on to the global owner.
 void GameScript_mem_ScriptObject_UnregisterForPlayerTeleport(void* unused1, void* unused2, Unknown_Object* object)
 {
-    Unknown_Ref_1413dabd0 ref(object);
-    GameScript_TeleportEventHandler_UnregisterObjForEvents(BSTSingletonSDMBase_pinstanceS_321, &ref);
+    Unknown_Ref ref(object);
+    GameScript_TeleportEventHandler_UnregisterObjForEvents(BSTSingletonSDMBase_pinstanceS_TeleportEventHandler, &ref);
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForPlayerTeleport
 
@@ -5356,15 +5356,15 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Holds a reference to an Unknown_Object.
-class Unknown_Ref_1413dac60 {
+class Unknown_Ref {
 public:
-    explicit Unknown_Ref_1413dac60(Unknown_Object* object) : object(object)
+    explicit Unknown_Ref(Unknown_Object* object) : object(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
         }
     }
-    ~Unknown_Ref_1413dac60()
+    ~Unknown_Ref()
     {
         Unknown_Object* held = object;
         if (held && !BSScript_Object_DecRef(held)) {
@@ -5380,14 +5380,14 @@ public:
 };
 
 class Unknown;
-extern Unknown* BSTSingletonSDMBase_pinstanceS_323;
-void GameScript_WaitEventHandler_UnregisterObjForEvents(Unknown* owner, Unknown_Ref_1413dac60* ref);
+extern Unknown* BSTSingletonSDMBase_pinstanceS_WaitEventHandler;
+void GameScript_WaitEventHandler_UnregisterObjForEvents(Unknown* owner, Unknown_Ref* ref);
 
 // Passes a new reference to the object on to the global owner.
 void GameScript_mem_ScriptObject_UnregisterForPlayerWait(void* unused1, void* unused2, Unknown_Object* object)
 {
-    Unknown_Ref_1413dac60 ref(object);
-    GameScript_WaitEventHandler_UnregisterObjForEvents(BSTSingletonSDMBase_pinstanceS_323, &ref);
+    Unknown_Ref ref(object);
+    GameScript_WaitEventHandler_UnregisterObjForEvents(BSTSingletonSDMBase_pinstanceS_WaitEventHandler, &ref);
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForPlayerWait
 
@@ -5407,7 +5407,7 @@ struct CachedErrorMessageBase;
 
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* text);
+void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
@@ -5426,7 +5426,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
     {
         vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message = text;
-        BSFixedString_ctor_void(&cachedText);
+        BSFixedString_ctor(&cachedText);
     }
 
     const char* message;
@@ -5539,18 +5539,18 @@ public:
 };
 
 class Unknown;
-extern Unknown* BSTSingletonSDMBase_pinstanceS_311;
-extern const char string_1210[];
+extern Unknown* BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
+extern const char str_Cannot_unregister_for_a_radiation_damage[];
 void GameScript_CombatEventHandler_UnregisterForRadiationDamageEvent(Unknown* handler, Unknown_Ref* ref, Unknown_Type* type);
 
 void GameScript_mem_ScriptObject_UnregisterForRadiationDamageEvent(VirtualMachine* vm, uint32_t stackID, Unknown_Object* object, Unknown_Object* source)
 {
     if (source) {
         Unknown_Ref ref(object);
-        Unknown* handler = BSTSingletonSDMBase_pinstanceS_311;
+        Unknown* handler = BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
         GameScript_CombatEventHandler_UnregisterForRadiationDamageEvent(handler, &ref, BSScript_Object_GetHandle(source));
     } else {
-        CachedErrorMessageString message(string_1210);
+        CachedErrorMessageString message(str_Cannot_unregister_for_a_radiation_damage);
         vm->ReportError(&message, stackID, 2);
     }
 }
@@ -5572,11 +5572,11 @@ struct CachedErrorMessageBase;
 
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* text);
+void BSFixedString_ctor(BSFixedString* text);
 
 // src: RTTI (CachedErrorMessageImpl<const char*> vtable)
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char string_1211[];
+extern const char str_Cannot_unregister_for_an_event_from_a_No[];
 
 struct CachedErrorMessageBase
 {
@@ -5592,7 +5592,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
     {
         vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message = text;
-        BSFixedString_ctor_void(&cachedText);
+        BSFixedString_ctor(&cachedText);
     }
 
     const char* message;
@@ -5715,14 +5715,14 @@ void GameScript_mem_ScriptObject_UnregisterForRemoteEvent(VirtualMachine* vm, ui
         Unknown_Ref ref(object);
         vm->Unk29(type, argument, &ref);
     } else {
-        CachedErrorMessageString message(string_1211);
+        CachedErrorMessageString message(str_Cannot_unregister_for_an_event_from_a_No);
         vm->ReportError(&message, stackID, 2);
     }
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForRemoteEvent
 
 // @f4 0x1413ddff0
-namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_55_char_55_u_int_BSScript_ErrorLogger_Severity {
+namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint {
 
 class BSFixedString {
 public:
@@ -5733,7 +5733,7 @@ public:
 struct MessageBase;
 void BSScript_ICachedErrorMessage_ctor(MessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(MessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* string);
+void BSFixedString_ctor(BSFixedString* string);
 
 struct MessageBase {
     void* vtable;
@@ -5750,7 +5750,7 @@ struct ErrorMessage : MessageBase {
     {
         vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         text = messageText;
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
     }
 };
 
@@ -5822,15 +5822,15 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_55_char_55_u_int_BSScript_ErrorLogger_Severity(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
 }
-}   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_55_char_55_u_int_BSScript_ErrorLogger_Severity
+}   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint
 
 // @f4 0x1413de110
-namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_58_char_58_u_int_BSScript_ErrorLogger_Severity {
+namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_58_uint {
 class BSFixedString {
 public:
     const char* data;
@@ -5840,7 +5840,7 @@ public:
 struct MessageBase;
 void BSScript_ICachedErrorMessage_ctor(MessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(MessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* string);
+void BSFixedString_ctor(BSFixedString* string);
 
 struct MessageBase {
     void* vtable;
@@ -5857,7 +5857,7 @@ struct ErrorMessage : MessageBase {
     {
         vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         text = messageText;
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
     }
 };
 
@@ -5929,12 +5929,12 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_58_char_58_u_int_BSScript_ErrorLogger_Severity(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_58_uint(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
 }
-}   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_58_char_58_u_int_BSScript_ErrorLogger_Severity
+}   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_58_uint
 
 // @f4 0x1413de1a0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_62 {
@@ -5947,7 +5947,7 @@ public:
 struct MessageBase;
 void BSScript_ICachedErrorMessage_ctor(MessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(MessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* string);
+void BSFixedString_ctor(BSFixedString* string);
 
 struct MessageBase {
     void* vtable;
@@ -5964,7 +5964,7 @@ struct ErrorMessage : MessageBase {
     {
         vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         text = messageText;
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
     }
 };
 
@@ -6054,7 +6054,7 @@ public:
 struct MessageBase;
 void BSScript_ICachedErrorMessage_ctor(MessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(MessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* string);
+void BSFixedString_ctor(BSFixedString* string);
 
 struct MessageBase {
     void* vtable;
@@ -6071,7 +6071,7 @@ struct ErrorMessage : MessageBase {
     {
         vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         text = messageText;
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
     }
 };
 
@@ -6151,7 +6151,7 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_63(Handler* handler, const 
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_63
 
 // @f4 0x1413de2c0
-namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_65_char_65_u_int_BSScript_ErrorLogger_Severity {
+namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_65_uint {
 class BSFixedString {
 public:
     const char* data;
@@ -6161,7 +6161,7 @@ public:
 struct MessageBase;
 void BSScript_ICachedErrorMessage_ctor(MessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(MessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* string);
+void BSFixedString_ctor(BSFixedString* string);
 
 struct MessageBase {
     void* vtable;
@@ -6178,7 +6178,7 @@ struct ErrorMessage : MessageBase {
     {
         vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         text = messageText;
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
     }
 };
 
@@ -6250,12 +6250,12 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_65_char_65_u_int_BSScript_ErrorLogger_Severity(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_65_uint(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
 }
-}   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_65_char_65_u_int_BSScript_ErrorLogger_Severity
+}   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_65_uint
 
 // @f4 0x1413de3e0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_75 {
@@ -6268,7 +6268,7 @@ public:
 struct MessageBase;
 void BSScript_ICachedErrorMessage_ctor(MessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(MessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* string);
+void BSFixedString_ctor(BSFixedString* string);
 
 struct MessageBase {
     void* vtable;
@@ -6285,7 +6285,7 @@ struct ErrorMessage : MessageBase {
     {
         vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         text = messageText;
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
     }
 };
 
@@ -6375,7 +6375,7 @@ public:
 struct MessageBase;
 void BSScript_ICachedErrorMessage_ctor(MessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(MessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* string);
+void BSFixedString_ctor(BSFixedString* string);
 
 struct MessageBase {
     void* vtable;
@@ -6392,7 +6392,7 @@ struct ErrorMessage : MessageBase {
     {
         vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_9581e4b0_vftable;
         text = messageText;
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
     }
 };
 
@@ -6482,7 +6482,7 @@ public:
 struct MessageBase;
 void BSScript_ICachedErrorMessage_ctor(MessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(MessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* string);
+void BSFixedString_ctor(BSFixedString* string);
 
 struct MessageBase {
     void* vtable;
@@ -6499,7 +6499,7 @@ struct ErrorMessage : MessageBase {
     {
         vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_ef55d7a0_vftable;
         text = messageText;
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
     }
 };
 
@@ -6579,7 +6579,7 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_ef55d7a0(Handler* handler
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_ef55d7a0
 
 // @f4 0x1413ded10
-namespace ns_BSScript_NativeFunction1_ctor_BGSScriptObjectBindings {
+namespace ns_BSScript_NativeFunction1_ctor_Object_BSFixedString {
 // src: PC_PDB_2019 0x1413ded10
 
 struct BSIntrusiveRefCounted {
@@ -6617,12 +6617,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -6773,7 +6773,7 @@ template NativeFunction1<Object, BSTSmartPointer<Object>, const BSFixedString&>:
     const BSTSmartPointer<IVirtualMachine>&);
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction1_ctor_BGSScriptObjectBindings
+}   // namespace ns_BSScript_NativeFunction1_ctor_Object_BSFixedString
 
 // @f4 0x1413def60
 namespace ns_BSScript_NativeFunction1_BSScript_Object_void_BSScript_Object_ctor {
@@ -6814,12 +6814,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -7017,12 +7017,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -7256,7 +7256,7 @@ template NativeFunction1<Object, void, TESForm*>::NativeFunction1(
 }   // namespace ns_BSScript_NativeFunction1_BSScript_Object_void_TESForm_ctor
 
 // @f4 0x1413df4d0
-namespace ns_BSScript_NativeFunction2_ctor_BGSScriptObjectBindings_3 {
+namespace ns_BSScript_NativeFunction2_ctor_Object_BSFixedString {
 // src: PC_PDB_2019 0x1413df4d0
 
 struct BSIntrusiveRefCounted {
@@ -7294,12 +7294,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -7452,10 +7452,10 @@ template NativeFunction2<Object, void, Object*, const BSFixedString&>::NativeFun
     const BSTSmartPointer<IVirtualMachine>&);
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction2_ctor_BGSScriptObjectBindings_3
+}   // namespace ns_BSScript_NativeFunction2_ctor_Object_BSFixedString
 
 // @f4 0x1413df5f0
-namespace ns_BSScript_NativeFunction2_ctor_BGSScriptObjectBindings_4 {
+namespace ns_BSScript_NativeFunction2_ctor_BGSScriptObjectBindings {
 // src: PC_PDB_2019 0x1413df5f0
 
 struct BSIntrusiveRefCounted {
@@ -7493,12 +7493,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -7650,7 +7650,7 @@ template NativeFunction2<Object, void, Object*, Object*>::NativeFunction2(
     const BSTSmartPointer<IVirtualMachine>&);
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction2_ctor_BGSScriptObjectBindings_4
+}   // namespace ns_BSScript_NativeFunction2_ctor_BGSScriptObjectBindings
 
 // @f4 0x1413df790
 namespace ns_BSScript_NativeFunction2_BSScript_Object_void_Actor_TESObjectREFR_ctor {
@@ -7691,12 +7691,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -7852,9 +7852,9 @@ template NativeFunction2<Object, void, Actor*, TESObjectREFR*>::NativeFunction2(
 }   // namespace ns_BSScript_NativeFunction2_BSScript_Object_void_Actor_TESObjectREFR_ctor
 
 // @f4 0x1413df920
-namespace ns_BSScript_NativeFunction2_ctor_BGSScriptObjectBindings_5 {
+namespace ns_BSScript_NativeFunction2_ctor_Object_TESObjectREFR_BSFixedString {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 struct ScriptStateScope
 {
@@ -7862,10 +7862,10 @@ struct ScriptStateScope
 
 	ScriptStateScope()
 	{
-		m_savedState = etMemContextS_2;
-		etMemContextS_2 = 0x12;
+		m_savedState = etMemContextS;
+		etMemContextS = 0x12;
 	}
-	void Restore() { etMemContextS_2 = m_savedState; }
+	void Restore() { etMemContextS = m_savedState; }
 };
 
 // A script value type: the raw type code in the low dword of one pointer-sized word.
@@ -7887,7 +7887,7 @@ struct ScriptTypeInfo
 
 };
 
-ScriptTypeInfo BSScript_TypeInfo_ctor_BSScriptTypeInfo(void* a_objectType, bool a_isArray);
+ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
 
 // Reference-counted script object type information.
 struct ScriptObjectTypeInfo
@@ -7947,10 +7947,10 @@ struct ScriptNativeFunctionBase
 	bool m_isStatic;
 	void* m_docString;
 
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
+	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
 };
 
-extern const void* BSScript_NativeFunction2_vftable_12;
+extern const void* BSScript_NativeFunction2_vftable_Object_TESObjectREFR;
 
 static ScriptTypeInfo RawParameterType(int a_rawType, bool a_isArray)
 {
@@ -7960,7 +7960,7 @@ static ScriptTypeInfo RawParameterType(int a_rawType, bool a_isArray)
 static ScriptTypeInfo ObjectParameterType(ScriptVirtualMachine* a_vm, unsigned int a_formType)
 {
 	ScriptObjectTypePtr objectType;
-	return a_vm->GetScriptObjectType(a_formType, objectType) ? BSScript_TypeInfo_ctor_BSScriptTypeInfo(&objectType, false) : ScriptTypeInfo(1);
+	return a_vm->GetScriptObjectType(a_formType, objectType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&objectType, false) : ScriptTypeInfo(1);
 }
 
 // A native function of two parameters on an actor returning nothing (Actor*, int).
@@ -7968,14 +7968,14 @@ struct ScriptNativeFunction2 : ScriptNativeFunctionBase
 {
 	void* m_callback;
 
-	ScriptNativeFunction2* BSScript_NativeFunction2_ctor_BGSScriptObjectBindings_4(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
+	ScriptNativeFunction2* BSScript_NativeFunction2_ctor_Object_TESObjectREFR_BSFixedString(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction2* ScriptNativeFunction2::BSScript_NativeFunction2_ctor_BGSScriptObjectBindings_4(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm)
+ScriptNativeFunction2* ScriptNativeFunction2::BSScript_NativeFunction2_ctor_Object_TESObjectREFR_BSFixedString(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(a_name, a_objectName, false, 2);
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 2);
 	m_callback = a_callback;
-	m_vtable = &BSScript_NativeFunction2_vftable_12;
+	m_vtable = &BSScript_NativeFunction2_vftable_Object_TESObjectREFR;
 	ScriptStateScope stateScope;
 	m_returnType = RawParameterType(0, false);
 	m_parameters[0].m_type = ObjectParameterType(*a_vm, 0x40);
@@ -7983,10 +7983,10 @@ ScriptNativeFunction2* ScriptNativeFunction2::BSScript_NativeFunction2_ctor_BGSS
 	stateScope.Restore();
 	return this;
 }
-}   // namespace ns_BSScript_NativeFunction2_ctor_BGSScriptObjectBindings_5
+}   // namespace ns_BSScript_NativeFunction2_ctor_Object_TESObjectREFR_BSFixedString
 
 // @f4 0x1413dfa40
-namespace ns_BSScript_NativeFunction2_ctor_BGSScriptObjectBindings_6 {
+namespace ns_BSScript_NativeFunction2_ctor_Object_TESObjectREFR {
 // src: PC_PDB_2019 0x1413dfa40
 
 struct BSIntrusiveRefCounted {
@@ -8024,12 +8024,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -8181,10 +8181,10 @@ template NativeFunction2<Object, void, TESObjectREFR*, TESObjectREFR*>::NativeFu
     const BSTSmartPointer<IVirtualMachine>&);
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction2_ctor_BGSScriptObjectBindings_6
+}   // namespace ns_BSScript_NativeFunction2_ctor_Object_TESObjectREFR
 
 // @f4 0x1413dfd60
-namespace ns_BSScript_NativeFunction2_ctor_BGSScriptObjectBindings_9 {
+namespace ns_BSScript_NativeFunction2_ctor_Object_bool_BSFixedString {
 // src: PC_PDB_2019 0x1413dfd60
 
 struct BSIntrusiveRefCounted {
@@ -8222,12 +8222,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -8380,10 +8380,10 @@ template NativeFunction2<Object, bool, Object*, const BSFixedString&>::NativeFun
     const BSTSmartPointer<IVirtualMachine>&);
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction2_ctor_BGSScriptObjectBindings_9
+}   // namespace ns_BSScript_NativeFunction2_ctor_Object_bool_BSFixedString
 
 // @f4 0x1413dfe90
-namespace ns_BSScript_NativeFunction2_ctor_BGSScriptObjectBindings_10 {
+namespace ns_BSScript_NativeFunction2_ctor_Object_bool_TESObjectREFR {
 // src: PC_PDB_2019 0x1413dfe90
 
 struct BSIntrusiveRefCounted {
@@ -8421,12 +8421,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -8579,10 +8579,10 @@ template NativeFunction2<Object, bool, TESObjectREFR*, const BSFixedString&>::Na
     const BSTSmartPointer<IVirtualMachine>&);
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction2_ctor_BGSScriptObjectBindings_10
+}   // namespace ns_BSScript_NativeFunction2_ctor_Object_bool_TESObjectREFR
 
 // @f4 0x1413dffb0
-namespace ns_BSScript_NativeFunction3_ctor_BGSScriptObjectBindings {
+namespace ns_BSScript_NativeFunction3_ctor_Object {
 // src: PC_PDB_2019 0x1413dffb0
 
 struct BSIntrusiveRefCounted {
@@ -8620,12 +8620,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -8779,10 +8779,10 @@ template NativeFunction3<Object, void, Object*, Object*, float>::NativeFunction3
     const BSTSmartPointer<IVirtualMachine>&);
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction3_ctor_BGSScriptObjectBindings
+}   // namespace ns_BSScript_NativeFunction3_ctor_Object
 
 // @f4 0x1413e0160
-namespace ns_BSScript_NativeFunction4_ctor_BGSScriptObjectBindings {
+namespace ns_BSScript_NativeFunction4_ctor_Object_TESForm {
 // src: PC_PDB_2019 0x1413e0160
 
 struct BSIntrusiveRefCounted {
@@ -8820,12 +8820,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -8994,10 +8994,10 @@ template NativeFunction4<Object, void, Object*, Object*, TESForm*, bool>::Native
     const BSTSmartPointer<IVirtualMachine>&);
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction4_ctor_BGSScriptObjectBindings
+}   // namespace ns_BSScript_NativeFunction4_ctor_Object_TESForm
 
 // @f4 0x1413e0330
-namespace ns_BSScript_NativeFunction4_ctor_BGSScriptObjectBindings_2 {
+namespace ns_BSScript_NativeFunction4_ctor_BSFixedString {
 // src: PC_PDB_2019 0x1413e0330
 
 struct BSIntrusiveRefCounted {
@@ -9041,12 +9041,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -9280,10 +9280,10 @@ template NativeFunction4<Object, void, TESObjectREFR*, TESObjectREFR*, const BSF
     const BSTSmartPointer<IVirtualMachine>&);
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction4_ctor_BGSScriptObjectBindings_2
+}   // namespace ns_BSScript_NativeFunction4_ctor_BSFixedString
 
 // @f4 0x1413e1820
-namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSScriptObjectBindings {
+namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BSTSmartPointer {
 // Calls a native function that returns an object, and packs the object into the script result.
 
 class ObjectTypeInfoPtr;
@@ -9338,7 +9338,7 @@ public:
 };
 
 // The type of a script object of the given class (or an array of them).
-BSScript::TypeInfo BSScript_TypeInfo_ctor_BSScriptTypeInfo(const ObjectTypeInfoPtr& objectType, bool isArray);
+BSScript::TypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(const ObjectTypeInfoPtr& objectType, bool isArray);
 
 namespace BSScript
 {
@@ -9427,7 +9427,7 @@ typedef Unknown_Ref (*Unknown_Function)(VirtualMachine* vm, uint32_t stackID, Un
 inline BSScript::TypeInfo GetReturnType(VirtualMachine* vm)
 {
     ObjectTypeInfoPtr objectType;
-    return vm->GetScriptObjectType(sBaseObjectNameC_BGSScriptObjectBindings, objectType) ? BSScript_TypeInfo_ctor_BSScriptTypeInfo(objectType, false) : BSScript::TypeInfo(BSScript::TypeInfo::kObject);
+    return vm->GetScriptObjectType(sBaseObjectNameC_BGSScriptObjectBindings, objectType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(objectType, false) : BSScript::TypeInfo(BSScript::TypeInfo::kObject);
 }
 
 // A script variable holding an object, typed with the object's script class.
@@ -9438,7 +9438,7 @@ inline BSScript::Variable MakeObjectVariable(const Unknown_Ref& value, VirtualMa
     return packed;
 }
 
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSScriptObjectBindings(Unknown_Self* self, Unknown_Function function, Unknown_Arg* argument, VirtualMachine* vm, uint32_t stackID, BSScript::Variable* result)
+bool BSScript_NativeFunction1_StubHandler_CallStub_BSTSmartPointer(Unknown_Self* self, Unknown_Function function, Unknown_Arg* argument, VirtualMachine* vm, uint32_t stackID, BSScript::Variable* result)
 {
     Unknown_Object* object = *BSScript_Variable_AsObjectReference(self);
     if (object) {
@@ -9447,10 +9447,10 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSScriptObjectBindings(Unkno
     }
     return false;
 }
-}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSScriptObjectBindings
+}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BSTSmartPointer
 
 // @f4 0x1413e2b40
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSScriptObjectBindings_2 {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_Object_bool {
 // src: PC_PDB_2019 0x1413e2b40
 
 class BSFixedString {
@@ -9914,10 +9914,10 @@ template bool NativeFunction0<BSScript::Object, bool>::StubHandler<bool, false, 
 
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSScriptObjectBindings_2
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_Object_bool
 
 // @f4 0x1413e2c00
-namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSScriptObjectBindings_6 {
+namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Object_bool_BSFixedString {
 // src: PC_PDB_2019 0x1413e2c00
 
 class BSFixedString {
@@ -10381,10 +10381,10 @@ template bool NativeFunction1<BSScript::Object, bool, BSFixedString const &>::St
 
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSScriptObjectBindings_6
+}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Object_bool_BSFixedString
 
 // @f4 0x1413e2cd0
-namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSScriptObjectBindings_10 {
+namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_BSFixedString_ArrayWrapper {
 // src: PC_PDB_2019 0x1413e2cd0
 
 class BSFixedString {
@@ -10848,10 +10848,10 @@ template bool NativeFunction2<BSScript::Object, bool, BSFixedString const &, BSS
 
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSScriptObjectBindings_10
+}   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_BSFixedString_ArrayWrapper
 
 // @f4 0x1413e2df0
-namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSScriptObjectBindings_11 {
+namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_BSFixedString_BGSScriptObjectBindings {
 // src: PC_PDB_2019 0x1413e2df0
 
 class BSFixedString {
@@ -11315,10 +11315,10 @@ template bool NativeFunction2<BSScript::Object, bool, BSFixedString const &, BSS
 
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSScriptObjectBindings_11
+}   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_BSFixedString_BGSScriptObjectBindings
 
 // @f4 0x1413e2f00
-namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSScriptObjectBindings_12 {
+namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_BSFixedString_BGSScriptObjectBindings_2 {
 // src: PC_PDB_2019 0x1413e2f00
 
 class BSFixedString {
@@ -11782,10 +11782,10 @@ template bool NativeFunction2<BSScript::Object, bool, BSScript::Object *, BSFixe
 
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSScriptObjectBindings_12
+}   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_BSFixedString_BGSScriptObjectBindings_2
 
 // @f4 0x1413e2fe0
-namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSScriptObjectBindings_13 {
+namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_TESObjectREFR_BSFixedString {
 // src: PC_PDB_2019 0x1413e2fe0
 
 class BSFixedString {
@@ -12249,7 +12249,7 @@ template bool NativeFunction2<BSScript::Object, bool, TESObjectREFR *, BSFixedSt
 
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSScriptObjectBindings_13
+}   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_TESObjectREFR_BSFixedString
 
 // @f4 0x1413e33b0
 namespace ns_BSScript_TypeTraits_GetFromStackFrame {
@@ -12447,7 +12447,7 @@ Variable TypeTraits<Variable>::GetFromStackFrame(const StackFrame& aFrame, unsig
 }   // namespace ns_BSScript_TypeTraits_BSScript_Variable_GetFromStackFrame
 
 // @f4 0x1413e3f10
-namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSScriptObjectBindings_3 {
+namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_Object_BSFixedString_BGSScriptObjectBindings {
 class BSFixedString;
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
@@ -12611,10 +12611,10 @@ namespace BSScript
             arSelf, pStub, rArg1, kArg2, &arVM, auiStackID, arRetVal);
     }
 }
-}   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSScriptObjectBindings_3
+}   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_Object_BSFixedString_BGSScriptObjectBindings
 
 // @f4 0x1413e47c0
-namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSScriptObjectBindings_11 {
+namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_Object_bool_BSFixedString_BGSScriptObjectBindings {
 class BSFixedString;
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
@@ -12778,4 +12778,4 @@ namespace BSScript
             arSelf, pStub, rArg1, kArg2, &arVM, auiStackID, arRetVal);
     }
 }
-}   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSScriptObjectBindings_11
+}   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_Object_bool_BSFixedString_BGSScriptObjectBindings

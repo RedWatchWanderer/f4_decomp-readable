@@ -7,7 +7,7 @@
 #include "BSFixedString.h"
 
 // @f4 0x141c56aa0
-namespace ns_NiTextKey_ctor_float_BSFixedString {
+namespace ns_NiTextKey_ctor_float {
 struct Object;
 
 struct Member8_Object
@@ -22,17 +22,17 @@ struct Object
 	Member8_Object k8;
 };
 
-void BSFixedString_ctor_void(void*);
-void BSFixedString_operator_assign_BSFixedString(void*, unsigned __int64);
+void BSFixedString_ctor(void*);
+void BSFixedString_operator_assign(void*, unsigned __int64);
 
-Object* NiTextKey_ctor_float_BSFixedString(Object* apThis, float afArg1, unsigned __int64 auiArg2)
+Object* NiTextKey_ctor_float(Object* apThis, float afArg1, unsigned __int64 auiArg2)
 {
-	BSFixedString_ctor_void(&apThis->k8);
+	BSFixedString_ctor(&apThis->k8);
 	apThis->f0 = afArg1;
-	BSFixedString_operator_assign_BSFixedString(&apThis->k8, auiArg2);
+	BSFixedString_operator_assign(&apThis->k8, auiArg2);
 	return apThis;
 }
-}   // namespace ns_NiTextKey_ctor_float_BSFixedString
+}   // namespace ns_NiTextKey_ctor_float
 
 // @f4 0x141c56b00
 namespace ns_NiTextKey_dtor {
@@ -62,11 +62,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSFixedString_operator_assign_BSFixedString(void*);
+void BSFixedString_operator_assign(void*);
 
 void NiTextKey_SetText(Object* apArg1)
 {
-    BSFixedString_operator_assign_BSFixedString(&apArg1->m8);
+    BSFixedString_operator_assign(&apArg1->m8);
 }
 }   // namespace ns_NiTextKey_SetText
 

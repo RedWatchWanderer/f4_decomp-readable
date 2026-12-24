@@ -27,14 +27,13 @@ struct png_info_def {
   png_uint_32 valid;
 };
 
-extern __declspec(noreturn) void png_error_2(png_structp, const char *);
+extern __declspec(noreturn) void png_error(png_structp, const char *);
 extern void png_warning(png_structp, const char *);
 extern int png_crc_finish(png_structp, png_uint_32);
-extern void png_read_data_2(png_structp, png_bytep, png_size_t);
+extern void png_read_data(png_structp, png_bytep, png_size_t);
 extern png_uint_32 png_calculate_crc(png_structp, png_const_bytep, png_size_t);
 extern void png_set_hIST(png_structp, png_infop, png_uint_16p);
 
-#define png_error png_error_2
 
 #define PNG_HAVE_IHDR 0x01
 #define PNG_HAVE_PLTE 0x02
@@ -87,7 +86,7 @@ void png_handle_hIST(png_structp png_ptr, png_infop info_ptr, png_uint_32 length
    {
       png_byte buf[2];
 
-      png_read_data_2(png_ptr, buf, 2);
+      png_read_data(png_ptr, buf, 2);
       png_calculate_crc(png_ptr, buf, 2);
       readbuf[i] = png_get_uint_16(buf);
    }

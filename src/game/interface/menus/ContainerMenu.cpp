@@ -10,20 +10,20 @@
 #include "NiPointer.h"
 
 // @f4 0x1412635a0
-namespace ns_lambda_3917b636_operator_call_ContainerMenu {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ContainerMenu_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_ContainerMenu(unsigned int* apValue, void** appObject)
+bool ContainerMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_ContainerMenu
+}   // namespace ns_ContainerMenu_lambda_3917b636_operator_call
 
 // @f4 0x1412635f0
-namespace ns_lambda_4b841932_operator_call_ContainerMenu {
+namespace ns_ContainerMenu_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -31,23 +31,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_ContainerMenu(void* context, ManagedObject* const& object)
+bool ContainerMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_ContainerMenu
+}   // namespace ns_ContainerMenu_lambda_4b841932_operator_call
 
 // @f4 0x141263640
 namespace ns_OpenContainerMenuEventData_ctor {
@@ -112,13 +112,13 @@ ReferenceRequest* ReferenceRequest::OpenContainerMenuEventData_ctor(ObjectRefere
 
 // @f4 0x1412636e0
 namespace ns_OpenContainerMenuMessage_ctor {
-void UIMessage_ctor_void(char*);
+void UIMessage_ctor(char*);
 extern char OpenContainerMenuMessage_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* OpenContainerMenuMessage_ctor(char* p0, char* p1)
 {
-    UIMessage_ctor_void(p0);
+    UIMessage_ctor(p0);
     *reinterpret_cast<char**>(p0) = OpenContainerMenuMessage_vftable;
     uint32_t v2 = *reinterpret_cast<uint32_t*>(p1);
     *reinterpret_cast<uint32_t*>((p0 + 0x18)) = v2;
@@ -156,17 +156,17 @@ struct Owned
     virtual void DeleteThis(uint32_t flags); // slot 0, deleting destructor
 };
 
-extern void* ContainerMenu_vftable[]; // ContainerMenu's vtable
-extern void* ContainerMenu_vftable_2[]; // its vtable for the base at 0x10
-extern void* ContainerMenu_vftable_3[]; // its vtable for the base at 0xE0
-extern void* ContainerMenu_vftable_4[]; // its vtable for the base at 0xE8
+extern void* ContainerMenu_vftable_SWFToCodeFunctionHandler[]; // ContainerMenu's vtable
+extern void* ContainerMenu_vftable_BSInputEventUser[]; // its vtable for the base at 0x10
+extern void* ContainerMenu_vftable_InvInterfaceStateChangeEvent[]; // its vtable for the base at 0xE0
+extern void* ContainerMenu_vftable_MenuOpenCloseEvent[]; // its vtable for the base at 0xE8
 
-struct ContainerMenu_141263850;
+struct LocalContainerMenu;
 
-void ContainerMenuBase_dtor(ContainerMenu_141263850* menu); // base class destructor
+void ContainerMenuBase_dtor(LocalContainerMenu* menu); // base class destructor
 
 // src: RTTI (ContainerMenu)
-struct ContainerMenu_141263850
+struct LocalContainerMenu
 {
     void ContainerMenu_dtor();
 
@@ -181,12 +181,12 @@ struct ContainerMenu_141263850
 };
 
 // Destructor: reinstalls the vtables, updates the open-menu count, deletes the owned object and runs the base destructor.
-void ContainerMenu_141263850::ContainerMenu_dtor()
+void LocalContainerMenu::ContainerMenu_dtor()
 {
-    vtable = ContainerMenu_vftable;
-    vtable10 = ContainerMenu_vftable_2;
-    vtableE0 = ContainerMenu_vftable_3;
-    vtableE8 = ContainerMenu_vftable_4;
+    vtable = ContainerMenu_vftable_SWFToCodeFunctionHandler;
+    vtable10 = ContainerMenu_vftable_BSInputEventUser;
+    vtableE0 = ContainerMenu_vftable_InvInterfaceStateChangeEvent;
+    vtableE8 = ContainerMenu_vftable_MenuOpenCloseEvent;
     --ImageSpaceManager_pInstance->openMenus;
     if (owned)
     {
@@ -302,7 +302,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*);
 void* ExtraDataList_ctor(void*);
-void* BGSInventoryItem_ctor_TESBoundObject_ExtraDataList_u_int(void*, void*, void*, int);
+void* BGSInventoryItem_ctor_ExtraDataList(void*, void*, void*, int);
 void* BGSInventoryItem_dtor(void*);
 void* PowerArmor_GetDefaultBatteryObject();
 void* TESObjectREFR_AddTemporaryInventoryItem(void*, void*);
@@ -335,7 +335,7 @@ void ContainerMenu_AddTempFusionCore(Object* apArg1)
                 void* result5 = ExtraDataList_ctor(result4);
                 value7 = result5;
             }
-            BGSInventoryItem_ctor_TESBoundObject_ExtraDataList_u_int(tmp2, result2, value7, 1);
+            BGSInventoryItem_ctor_ExtraDataList(tmp2, result2, value7, 1);
             TESObjectREFR_AddTemporaryInventoryItem(value2, tmp2);
             apArg1->m43d = 1;
             BGSInventoryItem_dtor(tmp2);
@@ -565,29 +565,29 @@ bool Owner::ContainerMenu_IsPlantedExplosiveWeapon(Handle* handle, uint32_t arg)
 }   // namespace ns_ContainerMenu_IsPlantedExplosiveWeapon
 
 // @f4 0x141266d50
-namespace ns_lambda_198a3b3f_operator_call {
+namespace ns_ContainerMenu_lambda_198a3b3f_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* target);
 
-int32_t lambda_198a3b3f_operator_call(void** owner)
+int32_t ContainerMenu_lambda_198a3b3f_operator_call(void** owner)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*owner);
     return true;
 }
-}   // namespace ns_lambda_198a3b3f_operator_call
+}   // namespace ns_ContainerMenu_lambda_198a3b3f_operator_call
 
 // @f4 0x141266d80
-namespace ns_lambda_70d75085_operator_call {
+namespace ns_ContainerMenu_lambda_70d75085_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* target);
 
-int32_t lambda_70d75085_operator_call(void** owner)
+int32_t ContainerMenu_lambda_70d75085_operator_call(void** owner)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*owner);
     return true;
 }
-}   // namespace ns_lambda_70d75085_operator_call
+}   // namespace ns_ContainerMenu_lambda_70d75085_operator_call
 
 // @f4 0x141266da0
-namespace ns_lambda_5d929b74_operator_call {
+namespace ns_ContainerMenu_lambda_5d929b74_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -600,17 +600,17 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int lambda_5d929b74_operator_call(void* self, Closable21e* target)
+int ContainerMenu_lambda_5d929b74_operator_call(void* self, Closable21e* target)
 {
     if (target != NULL) {
         target->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_5d929b74_operator_call
+}   // namespace ns_ContainerMenu_lambda_5d929b74_operator_call
 
 // @f4 0x141266dd0
-namespace ns_lambda_5d929b74_helper_func_cdecl {
+namespace ns_ContainerMenu_lambda_5d929b74_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -623,17 +623,17 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_5d929b74_helper_func_cdecl(Closable221* self)
+int ContainerMenu_lambda_5d929b74_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_5d929b74_helper_func_cdecl
+}   // namespace ns_ContainerMenu_lambda_5d929b74_helper_func_cdecl
 
 // @f4 0x141266e20
-namespace ns_lambda_6085cf3e_operator_call {
+namespace ns_ContainerMenu_lambda_6085cf3e_operator_call {
 struct Arg1;
 struct Localm18;
 struct Object;
@@ -673,11 +673,11 @@ struct Type4_8
 };
 
 unsigned char ExtraDataList_GetIsPlayableDroppedWeapon(Arg1*);
-void BGSInventoryItem_ctor_TESBoundObject_ExtraDataList_u_int(void*, unsigned __int64, unsigned __int64, unsigned int);
+void BGSInventoryItem_ctor_ExtraDataList(void*, unsigned __int64, unsigned __int64, unsigned int);
 void TESObjectREFR_AddTemporaryInventoryItem(unsigned __int64, void*);
 void BGSInventoryItem_dtor(void*);
 
-unsigned int lambda_6085cf3e_operator_call(Object* apThis, Arg1* apArg1)
+unsigned int ContainerMenu_lambda_6085cf3e_operator_call(Object* apThis, Arg1* apArg1)
 {
 	Localm18 kLocalm18;
 	unsigned char r0 = ExtraDataList_GetIsPlayableDroppedWeapon(apArg1);
@@ -688,7 +688,7 @@ unsigned int lambda_6085cf3e_operator_call(Object* apThis, Arg1* apArg1)
 	{
 	if (!((unsigned char)(v0 >> 5) & 1))
 	{
-	BGSInventoryItem_ctor_TESBoundObject_ExtraDataList_u_int(&kLocalm18, apArg1->ue0, apArg1->u100, 1);
+	BGSInventoryItem_ctor_ExtraDataList(&kLocalm18, apArg1->ue0, apArg1->u100, 1);
 	TESObjectREFR_AddTemporaryInventoryItem(apThis->p0->u0, &kLocalm18);
 	apThis->p8->u43d = 1;
 	BGSInventoryItem_dtor(&kLocalm18);
@@ -697,10 +697,10 @@ unsigned int lambda_6085cf3e_operator_call(Object* apThis, Arg1* apArg1)
 	}
 	return 1;
 }
-}   // namespace ns_lambda_6085cf3e_operator_call
+}   // namespace ns_ContainerMenu_lambda_6085cf3e_operator_call
 
 // @f4 0x141266ec0
-namespace ns_lambda_7c9e9ead_operator_call {
+namespace ns_ContainerMenu_lambda_7c9e9ead_operator_call {
 namespace BSContainer
 {
     enum ForEachResult
@@ -773,11 +773,11 @@ struct MergeEntryFunctor
 {
     EntryArray* pEntries;
 
-    BSContainer::ForEachResult lambda_7c9e9ead_operator_call(const InventoryUserUIInterfaceEntry& arEntry) const;
+    BSContainer::ForEachResult ContainerMenu_lambda_7c9e9ead_operator_call(const InventoryUserUIInterfaceEntry& arEntry) const;
 };
 
 // src: reasoned name 0x141266ec0
-BSContainer::ForEachResult MergeEntryFunctor::lambda_7c9e9ead_operator_call(const InventoryUserUIInterfaceEntry& arEntry) const
+BSContainer::ForEachResult MergeEntryFunctor::ContainerMenu_lambda_7c9e9ead_operator_call(const InventoryUserUIInterfaceEntry& arEntry) const
 {
     bool bFound = false;
     for (uint32_t i = 0; !bFound && i < pEntries->size; ++i)
@@ -794,21 +794,21 @@ BSContainer::ForEachResult MergeEntryFunctor::lambda_7c9e9ead_operator_call(cons
         pEntries->Add(arEntry);
     return BSContainer::kContinue;
 }
-}   // namespace ns_lambda_7c9e9ead_operator_call
+}   // namespace ns_ContainerMenu_lambda_7c9e9ead_operator_call
 
 // @f4 0x141267110
-namespace ns_lambda_3954a104_operator_call {
+namespace ns_ContainerMenu_lambda_3954a104_operator_call {
 void InventoryUserUIInterfaceEntry_AddStackID(void* target);
 
-int32_t lambda_3954a104_operator_call(void** owner)
+int32_t ContainerMenu_lambda_3954a104_operator_call(void** owner)
 {
     InventoryUserUIInterfaceEntry_AddStackID(*owner);
     return true;
 }
-}   // namespace ns_lambda_3954a104_operator_call
+}   // namespace ns_ContainerMenu_lambda_3954a104_operator_call
 
 // @f4 0x141267140
-namespace ns_lambda_418c70d6_operator_call {
+namespace ns_ContainerMenu_lambda_418c70d6_operator_call {
 namespace BSContainer
 {
     enum ForEachResult
@@ -881,11 +881,11 @@ struct MergeEntryFunctor
 {
     EntryArray* pEntries;
 
-    BSContainer::ForEachResult lambda_418c70d6_operator_call(const InventoryUserUIInterfaceEntry& arEntry) const;
+    BSContainer::ForEachResult ContainerMenu_lambda_418c70d6_operator_call(const InventoryUserUIInterfaceEntry& arEntry) const;
 };
 
 // src: reasoned name 0x141266ec0
-BSContainer::ForEachResult MergeEntryFunctor::lambda_418c70d6_operator_call(const InventoryUserUIInterfaceEntry& arEntry) const
+BSContainer::ForEachResult MergeEntryFunctor::ContainerMenu_lambda_418c70d6_operator_call(const InventoryUserUIInterfaceEntry& arEntry) const
 {
     bool bFound = false;
     for (uint32_t i = 0; !bFound && i < pEntries->size; ++i)
@@ -902,10 +902,10 @@ BSContainer::ForEachResult MergeEntryFunctor::lambda_418c70d6_operator_call(cons
         pEntries->Add(arEntry);
     return BSContainer::kContinue;
 }
-}   // namespace ns_lambda_418c70d6_operator_call
+}   // namespace ns_ContainerMenu_lambda_418c70d6_operator_call
 
 // @f4 0x141267230
-namespace ns_lambda_93da2d36_operator_call {
+namespace ns_ContainerMenu_lambda_93da2d36_operator_call {
 namespace BSContainer
 {
 enum ForEachResult
@@ -1002,7 +1002,7 @@ public:
     const BGSInventoryItem* RequestInventoryItem(const unsigned int& ahHandle) const;
 };
 
-extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;
+extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
 template <class T, unsigned int N>
 class BSTSmallArray
@@ -1042,10 +1042,10 @@ public:
 protected:
     bool IsPlantedExplosiveWeapon(const BGSInventoryItem& arItem, unsigned int auiStackIndex) const;
 
-    friend struct lambda_93da2d36_operator_call;
+    friend struct ContainerMenu_lambda_93da2d36_operator_call;
 };
 
-struct lambda_93da2d36_operator_call
+struct ContainerMenu_lambda_93da2d36_operator_call
 {
     BSContainer::ForEachResult operator()(const InventoryUserUIInterfaceEntry& arEntry) const;
 
@@ -1053,10 +1053,10 @@ struct lambda_93da2d36_operator_call
 };
 
 // <lambda_93da2d36e23b39daac013e5d6cc4ebb1>::operator() in ContainerMenu.cpp
-BSContainer::ForEachResult lambda_93da2d36_operator_call::operator()(const InventoryUserUIInterfaceEntry& arEntry) const
+BSContainer::ForEachResult ContainerMenu_lambda_93da2d36_operator_call::operator()(const InventoryUserUIInterfaceEntry& arEntry) const
 {
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    const BGSInventoryItem* pItem = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(arEntry.hInvHandle);
+    const BGSInventoryItem* pItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry.hInvHandle);
     if (pItem)
     {
         const BGSInventoryItem::Stack* pStack = pItem->GetStackAt(arEntry.usStackIndexA[0]);
@@ -1074,21 +1074,21 @@ BSContainer::ForEachResult lambda_93da2d36_operator_call::operator()(const Inven
     }
     return eResult;
 }
-}   // namespace ns_lambda_93da2d36_operator_call
+}   // namespace ns_ContainerMenu_lambda_93da2d36_operator_call
 
 // @f4 0x141267360
-namespace ns_lambda_688e2d4c_operator_call {
+namespace ns_ContainerMenu_lambda_688e2d4c_operator_call {
 void InventoryUserUIInterfaceEntry_AddStackID(void* target);
 
-int32_t lambda_688e2d4c_operator_call(void** owner)
+int32_t ContainerMenu_lambda_688e2d4c_operator_call(void** owner)
 {
     InventoryUserUIInterfaceEntry_AddStackID(*owner);
     return true;
 }
-}   // namespace ns_lambda_688e2d4c_operator_call
+}   // namespace ns_ContainerMenu_lambda_688e2d4c_operator_call
 
 // @f4 0x1412673a0
-namespace ns_lambda_d94bfea7_operator_call {
+namespace ns_ContainerMenu_lambda_d94bfea7_operator_call {
 struct Visitor
 {
     uint8_t unk00;
@@ -1135,7 +1135,7 @@ struct Context
 
 void* BGSKeywordForm_GetFormAsKeywordForm(void* object);
 
-bool lambda_d94bfea7_operator_call(Context* context, Visitor* visitor)
+bool ContainerMenu_lambda_d94bfea7_operator_call(Context* context, Visitor* visitor)
 {
     if (visitor->type != 4)
     {
@@ -1154,10 +1154,10 @@ bool lambda_d94bfea7_operator_call(Context* context, Visitor* visitor)
 
     return *context->resultFlag == 0;
 }
-}   // namespace ns_lambda_d94bfea7_operator_call
+}   // namespace ns_ContainerMenu_lambda_d94bfea7_operator_call
 
 // @f4 0x141267460
-namespace ns_lambda_ddaa98aa_operator_call {
+namespace ns_ContainerMenu_lambda_ddaa98aa_operator_call {
 // src: PC_PDB_2019 0x141267460
 
 class TESObjectREFR
@@ -1278,103 +1278,103 @@ BSContainer::ForEachResult lambda_ddaa98aa32d5d4bf21938e7fed09bc7a::operator()(c
 
     return eResult;
 }
-}   // namespace ns_lambda_ddaa98aa_operator_call
+}   // namespace ns_ContainerMenu_lambda_ddaa98aa_operator_call
 
 // @f4 0x1412677d0
-namespace ns_lambda_3f6df571_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ContainerMenu_lambda_3f6df571_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3f6df571_operator_call(unsigned int* apValue, void** appObject)
+bool ContainerMenu_lambda_3f6df571_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3f6df571_operator_call
+}   // namespace ns_ContainerMenu_lambda_3f6df571_operator_call
 
 // @f4 0x141267850
-namespace ns_lambda_5ae1f4fb_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ContainerMenu_lambda_5ae1f4fb_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_5ae1f4fb_operator_call(unsigned int* apValue, void** appObject)
+bool ContainerMenu_lambda_5ae1f4fb_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_5ae1f4fb_operator_call
+}   // namespace ns_ContainerMenu_lambda_5ae1f4fb_operator_call
 
 // @f4 0x1412678d0
-namespace ns_lambda_11950f8e_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ContainerMenu_lambda_11950f8e_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_11950f8e_operator_call(unsigned int* apValue, void** appObject)
+bool ContainerMenu_lambda_11950f8e_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_11950f8e_operator_call
+}   // namespace ns_ContainerMenu_lambda_11950f8e_operator_call
 
 // @f4 0x141267950
-namespace ns_lambda_36d161e3_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ContainerMenu_lambda_36d161e3_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_36d161e3_operator_call(unsigned int* apValue, void** appObject)
+bool ContainerMenu_lambda_36d161e3_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_36d161e3_operator_call
+}   // namespace ns_ContainerMenu_lambda_36d161e3_operator_call
 
 // @f4 0x1412679d0
-namespace ns_lambda_fd9c4bb2_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
-void BSResource_Streamer_RescheduleEntry_TES(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ContainerMenu_lambda_fd9c4bb2_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_fd9c4bb2_operator_call(unsigned int* apValue, void** appObject)
+bool ContainerMenu_lambda_fd9c4bb2_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES(BSTSingletonSDMBase_pinstanceS_16 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_fd9c4bb2_operator_call
+}   // namespace ns_ContainerMenu_lambda_fd9c4bb2_operator_call
 
 // @f4 0x141267a60
-namespace ns_lambda_23212c89_operator_call {
+namespace ns_ContainerMenu_lambda_23212c89_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_23212c89_operator_call(void*, void** handle)
+bool ContainerMenu_lambda_23212c89_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_23212c89_operator_call
+}   // namespace ns_ContainerMenu_lambda_23212c89_operator_call
 
 // @f4 0x141267a80
-namespace ns_lambda_23212c89_helper_func_cdecl {
+namespace ns_ContainerMenu_lambda_23212c89_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_23212c89_helper_func_cdecl(void* item)
+bool ContainerMenu_lambda_23212c89_helper_func_cdecl(void* item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_23212c89_helper_func_cdecl
+}   // namespace ns_ContainerMenu_lambda_23212c89_helper_func_cdecl
 
 // @f4 0x141267ad0
-namespace ns_lambda_c662124b_operator_call {
+namespace ns_ContainerMenu_lambda_c662124b_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1382,26 +1382,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c662124b_operator_call(void* context, ManagedObject* const& object)
+bool ContainerMenu_lambda_c662124b_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_c662124b_operator_call
+}   // namespace ns_ContainerMenu_lambda_c662124b_operator_call
 
 // @f4 0x141267b20
-namespace ns_lambda_c662124b_helper_func_cdecl {
+namespace ns_ContainerMenu_lambda_c662124b_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1409,26 +1409,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c662124b_helper_func_cdecl(ManagedObject* const& object)
+bool ContainerMenu_lambda_c662124b_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_c662124b_helper_func_cdecl
+}   // namespace ns_ContainerMenu_lambda_c662124b_helper_func_cdecl
 
 // @f4 0x141267b80
-namespace ns_lambda_d4573e15_operator_call {
+namespace ns_ContainerMenu_lambda_d4573e15_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -1440,27 +1440,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_d4573e15_operator_call(void* context, Entry** item)
+bool ContainerMenu_lambda_d4573e15_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_d4573e15_operator_call
+}   // namespace ns_ContainerMenu_lambda_d4573e15_operator_call
 
 // @f4 0x141267bd0
-namespace ns_lambda_d4573e15_helper_func_cdecl {
+namespace ns_ContainerMenu_lambda_d4573e15_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1468,84 +1468,84 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_d4573e15_helper_func_cdecl(ManagedObject* const& object)
+bool ContainerMenu_lambda_d4573e15_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_d4573e15_helper_func_cdecl
+}   // namespace ns_ContainerMenu_lambda_d4573e15_helper_func_cdecl
 
 // @f4 0x141267c30
-namespace ns_lambda_b8cbc0de_operator_call {
+namespace ns_ContainerMenu_lambda_b8cbc0de_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_b8cbc0de_operator_call(void*, void** handle)
+bool ContainerMenu_lambda_b8cbc0de_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_b8cbc0de_operator_call
+}   // namespace ns_ContainerMenu_lambda_b8cbc0de_operator_call
 
 // @f4 0x141267c50
-namespace ns_lambda_b8cbc0de_helper_func_cdecl {
+namespace ns_ContainerMenu_lambda_b8cbc0de_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_b8cbc0de_helper_func_cdecl(void* item)
+bool ContainerMenu_lambda_b8cbc0de_helper_func_cdecl(void* item)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, item);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, item);
     return true;
 }
-}   // namespace ns_lambda_b8cbc0de_helper_func_cdecl
+}   // namespace ns_ContainerMenu_lambda_b8cbc0de_helper_func_cdecl
 
 // @f4 0x141267c80
-namespace ns_lambda_6fd10f71_operator_call {
+namespace ns_ContainerMenu_lambda_6fd10f71_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_6fd10f71_operator_call(void*, void** handle)
+bool ContainerMenu_lambda_6fd10f71_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_lambda_6fd10f71_operator_call
+}   // namespace ns_ContainerMenu_lambda_6fd10f71_operator_call
 
 // @f4 0x141267ca0
-namespace ns_lambda_6fd10f71_helper_func_cdecl {
+namespace ns_ContainerMenu_lambda_6fd10f71_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
-extern void* BSTSingletonSDMBase_pinstanceS_16;
+extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_6fd10f71_helper_func_cdecl(void* item)
+bool ContainerMenu_lambda_6fd10f71_helper_func_cdecl(void* item)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, item);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, item);
     return true;
 }
-}   // namespace ns_lambda_6fd10f71_helper_func_cdecl
+}   // namespace ns_ContainerMenu_lambda_6fd10f71_helper_func_cdecl
 
 // @f4 0x141267d10
-namespace ns_lambda_bb6dd900_operator_call {
-// src: modding community (TESForm_141267d10, formType at 0x1A)
-struct TESForm_141267d10
+namespace ns_ContainerMenu_lambda_bb6dd900_operator_call {
+// src: modding community (LocalTESForm, formType at 0x1A)
+struct LocalTESForm
 {
     uint64_t vtable;
     uint64_t unk08;
@@ -1555,7 +1555,7 @@ struct TESForm_141267d10
     uint8_t formType;
 };
 
-void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* array, TESForm_141267d10* const& form);
+void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* array, LocalTESForm* const& form);
 
 struct FormTypeFilter
 {
@@ -1563,7 +1563,7 @@ struct FormTypeFilter
     void** array;
 };
 
-uint32_t lambda_bb6dd900_operator_call(const FormTypeFilter* filter, TESForm_141267d10* const& form)
+uint32_t ContainerMenu_lambda_bb6dd900_operator_call(const FormTypeFilter* filter, LocalTESForm* const& form)
 {
     if (form->formType == *filter->formType)
     {
@@ -1571,22 +1571,22 @@ uint32_t lambda_bb6dd900_operator_call(const FormTypeFilter* filter, TESForm_141
     }
     return 1;
 }
-}   // namespace ns_lambda_bb6dd900_operator_call
+}   // namespace ns_ContainerMenu_lambda_bb6dd900_operator_call
 
 // @f4 0x141267d50
-namespace ns_lambda_47e3945e_operator_call {
+namespace ns_ContainerMenu_lambda_47e3945e_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_47e3945e_operator_call(void* apArg1)
+int ContainerMenu_lambda_47e3945e_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_47e3945e_operator_call
+}   // namespace ns_ContainerMenu_lambda_47e3945e_operator_call
 
 // @f4 0x141267d90
-namespace ns_lambda_e684aac8_operator_call {
+namespace ns_ContainerMenu_lambda_e684aac8_operator_call {
 // A small array of 16-bit indices that keeps up to four of them inline.  src: reasoned name
 struct SmallIndexArray {
     const uint16_t* Data() const {
@@ -1607,7 +1607,7 @@ struct IndexListOwner {
     SmallIndexArray indices;
 };
 
-int lambda_ddaa98aa_operator_call(void* context, void* item, uint32_t position);
+int ContainerMenu_lambda_ddaa98aa_operator_call(void* context, void* item, uint32_t position);
 
 // Visits every item, forwarding only those whose position is in the owner's index list.  src: reasoned name
 struct IndexedItemVisitor {
@@ -1623,7 +1623,7 @@ int IndexedItemVisitor::operator()(void* item)
 {
     int result = 1;
     if (owner->indices.Data()[*nextIndex] == *position) {
-        result = lambda_ddaa98aa_operator_call(context, item, *position);
+        result = ContainerMenu_lambda_ddaa98aa_operator_call(context, item, *position);
         ++*nextIndex;
         if (result == 1 && *nextIndex == owner->indices.size) {
             result = 0;
@@ -1632,10 +1632,10 @@ int IndexedItemVisitor::operator()(void* item)
     ++*position;
     return result;
 }
-}   // namespace ns_lambda_e684aac8_operator_call
+}   // namespace ns_ContainerMenu_lambda_e684aac8_operator_call
 
 // @f4 0x141267ea0
-namespace ns_lambda_eefc8ee0_operator_call {
+namespace ns_ContainerMenu_lambda_eefc8ee0_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -1665,14 +1665,14 @@ struct Functor
     }
 };
 
-uint32_t lambda_eefc8ee0_operator_call(Functor* self, Form** form)
+uint32_t ContainerMenu_lambda_eefc8ee0_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_eefc8ee0_operator_call
+}   // namespace ns_ContainerMenu_lambda_eefc8ee0_operator_call
 
 // @f4 0x141267ed0
-namespace ns_BSTArray_Add_u_int_TESBoundObject_u_int {
+namespace ns_BSTArray_Add_nsContainerMenu {
 struct Object;
 struct Elem1_0;
 
@@ -1691,7 +1691,7 @@ struct Elem1_0
 	char pad14[0x4];
 };
 
-unsigned int BSTArray_Add_u_int_TESBoundObject_u_int(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3)
+unsigned int BSTArray_Add_nsContainerMenu(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3)
 {
 	unsigned int v0 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -1708,10 +1708,10 @@ unsigned int BSTArray_Add_u_int_TESBoundObject_u_int(Object* apThis, unsigned in
 	}
 	return r0;
 }
-}   // namespace ns_BSTArray_Add_u_int_TESBoundObject_u_int
+}   // namespace ns_BSTArray_Add_nsContainerMenu
 
 // @f4 0x141268090
-namespace ns_FindFirstGreaterEqualSorted_ContainerMenu {
+namespace ns_FindFirstGreaterEqualSorted_lambda_77cf2765 {
 struct SortItem { char pad[0x24]; uint8_t flags; };
 
 struct SmallArrayU32 {
@@ -1753,11 +1753,11 @@ __forceinline uint32_t SearchImpl(const SmallArrayU32& arArray, const uint32_t& 
 }
 
 // src: PC_PDB_2019 0x141268090
-uint32_t FindFirstGreaterEqualSorted_ContainerMenu(const SmallArrayU32& arArray, const uint32_t& arValue, const SortFunctor& arFunctor, bool& arbFoundExact)
+uint32_t FindFirstGreaterEqualSorted_lambda_77cf2765(const SmallArrayU32& arArray, const uint32_t& arValue, const SortFunctor& arFunctor, bool& arbFoundExact)
 {
     return SearchImpl(arArray, arValue, arFunctor, arbFoundExact);
 }
-}   // namespace ns_FindFirstGreaterEqualSorted_ContainerMenu
+}   // namespace ns_FindFirstGreaterEqualSorted_lambda_77cf2765
 
 // @f4 0x141268120
 namespace ns_BSTArray_ForEach_lambda_22f1914c {
@@ -1774,7 +1774,7 @@ struct Entry20
 
 struct EntryVisitor
 {
-	uint32_t lambda_22f1914c_operator_call(Entry20* a_entry);
+	uint32_t ContainerMenu_lambda_22f1914c_operator_call(Entry20* a_entry);
 };
 
 struct EntryOwner
@@ -1796,7 +1796,7 @@ uint32_t EntryOwner::BSTArray_ForEach_lambda_22f1914c(EntryVisitor* a_visitor)
 	}
 	uint32_t result = 1;
 	for (; it != end; ++it) {
-		result = a_visitor->lambda_22f1914c_operator_call(it);
+		result = a_visitor->ContainerMenu_lambda_22f1914c_operator_call(it);
 		if (result != 1)
 			break;
 	}
@@ -1894,7 +1894,7 @@ struct WalkedEntry20 {
 // src: reasoned name. The visitor each entry is handed to; it returns 1 to go on.
 class EntryWalker20 {
 public:
-    uint32_t lambda_93da2d36_operator_call(WalkedEntry20* entry);
+    uint32_t ContainerMenu_lambda_93da2d36_operator_call(WalkedEntry20* entry);
 };
 
 // src: reasoned name. A scrap-allocator array of 0x20-byte entries (block at +8, count at +0x18).
@@ -1918,7 +1918,7 @@ uint32_t BSTArray_ForEach_lambda_93da2d36(WalkedEntryArray20* array, EntryWalker
     }
     uint32_t result = 1;
     for (; it != end; ++it) {
-        result = walker->lambda_93da2d36_operator_call(it);
+        result = walker->ContainerMenu_lambda_93da2d36_operator_call(it);
         if (result != 1) {
             break;
         }
@@ -1952,13 +1952,13 @@ struct Collection {
     void BGSInventoryList_ForEach_nsContainerMenu_BatteryCollector(void* argument);
 };
 // Work on the items with `argument`.
-void BSTArray_ForEach_nsContainerMenu_BatteryCollector(void* items, void* argument) throw();
+void BSTArray_ForEach_nsContainerMenu(void* items, void* argument) throw();
 
-// Run BSTArray_ForEach_nsContainerMenu_BatteryCollector on the items under the read lock.
+// Run BSTArray_ForEach_nsContainerMenu on the items under the read lock.
 void Collection::BGSInventoryList_ForEach_nsContainerMenu_BatteryCollector(void* argument)
 {
     ReadLockGuard guard(&lock);
-    BSTArray_ForEach_nsContainerMenu_BatteryCollector(items, argument);
+    BSTArray_ForEach_nsContainerMenu(items, argument);
 }
 }   // namespace ns_BGSInventoryList_ForEach_nsContainerMenu_BatteryCollector
 
@@ -2009,7 +2009,7 @@ typedef struct Target {
 void* ExtraDataList_GetDroppedItemList(void* extraDataList);
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(uint32_t* handle, void** output);
 bool ExtraDataList_GetIsPlayableDroppedWeapon(Reference* reference);
-void BGSInventoryItem_ctor_TESBoundObject_ExtraDataList_u_int(InventoryItem* item, void* boundObject, void* extraDataList, uint32_t count);
+void BGSInventoryItem_ctor_ExtraDataList(InventoryItem* item, void* boundObject, void* extraDataList, uint32_t count);
 void TESObjectREFR_AddTemporaryInventoryItem(void* owner, InventoryItem* item);
 void BGSInventoryItem_dtor(InventoryItem* item);
 void BSSimpleList_RemoveAll(void* list, void* callback, void* arg);
@@ -2039,7 +2039,7 @@ void ExtraDataList_ForEachDroppedItem_ContainerMenu(void* extraDataList, Target*
                 uint32_t flags = reference.p->flags;
                 if (((uint8_t)(flags >> 11) & 1) == 0 && ((uint8_t)(flags >> 5) & 1) == 0)
                 {
-                    BGSInventoryItem_ctor_TESBoundObject_ExtraDataList_u_int(&item, reference.p->boundObject, reference.p->extraDataList, 1);
+                    BGSInventoryItem_ctor_ExtraDataList(&item, reference.p->boundObject, reference.p->extraDataList, 1);
                     TESObjectREFR_AddTemporaryInventoryItem(target->slot->owner, &item);
                     target->updateFlag[0x43d] = 1;
                     BGSInventoryItem_dtor(&item);
@@ -2107,7 +2107,7 @@ struct EntryOwner
     bool stop;
 };
 
-uint32_t lambda_418c70d6_operator_call(VisitContext* visitor, Entry* entry);
+uint32_t ContainerMenu_lambda_418c70d6_operator_call(VisitContext* visitor, Entry* entry);
 
 void InventoryUserUIInterface_ForEachEntry_lambda_418c70d6(EntryOwner* owner, VisitContext* visitor)
 {
@@ -2116,7 +2116,7 @@ void InventoryUserUIInterface_ForEachEntry_lambda_418c70d6(EntryOwner* owner, Vi
     Entry* end = owner->array.GetIterator(count, count);
     for (; entry != end; ++entry)
     {
-        if (owner->stop || !lambda_418c70d6_operator_call(visitor, entry))
+        if (owner->stop || !ContainerMenu_lambda_418c70d6_operator_call(visitor, entry))
         {
             break;
         }
@@ -2139,7 +2139,7 @@ struct Container {
     bool flag;
 };
 
-int lambda_7c9e9ead_operator_call(void* context, Entry32* entry);
+int ContainerMenu_lambda_7c9e9ead_operator_call(void* context, Entry32* entry);
 
 void InventoryUserUIInterface_ForEachEntry_lambda_7c9e9ead(Container* container, void* context)
 {
@@ -2152,7 +2152,7 @@ void InventoryUserUIInterface_ForEachEntry_lambda_7c9e9ead(Container* container,
     for (Entry32* it = begin; it != end; ++it) {
         if (container->flag)
             break;
-        if (lambda_7c9e9ead_operator_call(context, it) == 0)
+        if (ContainerMenu_lambda_7c9e9ead_operator_call(context, it) == 0)
             break;
     }
 }
@@ -2181,12 +2181,12 @@ struct Registry
     Collection* BGSInventoryInterface_RequestInventoryItem(Owner* owner);
 };
 
-extern Registry* BSTSingletonSDMBase_pinstanceS_49;
+extern Registry* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
 void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_ddaa98aa(Owner* owner, Source* source)
 {
     Owner* self = owner;
-    Collection* collection = BSTSingletonSDMBase_pinstanceS_49->BGSInventoryInterface_RequestInventoryItem(owner);
+    Collection* collection = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->BGSInventoryInterface_RequestInventoryItem(owner);
     if (collection)
     {
         uint32_t first = 0;
@@ -2318,7 +2318,7 @@ struct Entry {
 };
 
 struct ItemFunctor;
-extern "C" ForEachResult lambda_ddaa98aa_operator_call(const ItemFunctor* apThis, Stack& arStack, uint32_t auiStackID);
+extern "C" ForEachResult ContainerMenu_lambda_ddaa98aa_operator_call(const ItemFunctor* apThis, Stack& arStack, uint32_t auiStackID);
 
 struct ItemFunctor {
 	char pad00[1];
@@ -2332,13 +2332,13 @@ struct Lambda {
 	const ItemFunctor& functor;
 };
 
-struct BGSInventoryItem_140b01300 {
+struct LocalBGSInventoryItem {
 	void* pObject;
 	Stack* spStackData;
 };
 
 // BGSInventoryItem::ForEachStack with the barter menu stack lambda
-ForEachResult BGSInventoryItem_ForEachStack_lambda_e684aac8(const BGSInventoryItem_140b01300* apItem, const Lambda& arFunctor)
+ForEachResult BGSInventoryItem_ForEachStack_lambda_e684aac8(const LocalBGSInventoryItem* apItem, const Lambda& arFunctor)
 {
 	ForEachResult result = kContinue;
 	Stack* s = apItem->spStackData;
@@ -2348,7 +2348,7 @@ ForEachResult BGSInventoryItem_ForEachStack_lambda_e684aac8(const BGSInventoryIt
 		const SmallArrayUInt16& indices = arFunctor.entry.usStackIndexA;
 		const uint16_t* pIndex = indices.uiUsingInternalBuffer ? indices.Buffer.InternalA : indices.Buffer.pExternal;
 		if (pIndex[arFunctor.uiourStackID] == arFunctor.uiitemStackID) {
-			res = lambda_ddaa98aa_operator_call(&arFunctor.functor, *s, arFunctor.uiitemStackID);
+			res = ContainerMenu_lambda_ddaa98aa_operator_call(&arFunctor.functor, *s, arFunctor.uiitemStackID);
 			++arFunctor.uiourStackID;
 			if (res == kContinue && arFunctor.uiourStackID == arFunctor.entry.usStackIndexA.size)
 				res = kStop;
@@ -2383,7 +2383,7 @@ struct Target
 };
 
 bool PowerArmor_IsPowerArmorBattery(void* p);
-void BSTArray_Add_u_int_TESBoundObject_u_int(Target* t, uint32_t a, void* b, uint32_t c);
+void BSTArray_Add_nsContainerMenu(Target* t, uint32_t a, void* b, uint32_t c);
 
 class List
 {
@@ -2407,7 +2407,7 @@ int List::BGSInventoryItem_ForEachStack_nsContainerMenu_BatteryCollector(Target*
         else
         {
             if (PowerArmor_IsPowerArmorBattery(t->GetSource()))
-                BSTArray_Add_u_int_TESBoundObject_u_int(t, n->value, t->GetSource(), t->index);
+                BSTArray_Add_nsContainerMenu(t, n->value, t->GetSource(), t->index);
             ++t->index;
             n = n->next;
         }
@@ -2417,18 +2417,18 @@ int List::BGSInventoryItem_ForEachStack_nsContainerMenu_BatteryCollector(Target*
 }   // namespace ns_BGSInventoryItem_ForEachStack_nsContainerMenu_BatteryCollector
 
 // @f4 0x141268af0
-namespace ns_IsInArray_ContainerMenu {
+namespace ns_IsInArray_TESQuest_BSScrapArrayAllocator {
 // A holder with a pointer array at +0x08 (BSTArray<T*> layout).
 struct PointerArrayHolder {
     void* header;
     BSTArrayHeapAllocator items;
     BSTArrayBase count;
 
-    bool IsInArray_ContainerMenu(void* const& item);
+    bool IsInArray_TESQuest_BSScrapArrayAllocator(void* const& item);
 };
 
 // src: reasoned name (linear search of the pointer array, true when found)
-bool PointerArrayHolder::IsInArray_ContainerMenu(void* const& item)
+bool PointerArrayHolder::IsInArray_TESQuest_BSScrapArrayAllocator(void* const& item)
 {
     uint32_t size = count.size;
     int32_t index = -1;
@@ -2439,7 +2439,7 @@ bool PointerArrayHolder::IsInArray_ContainerMenu(void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_ContainerMenu
+}   // namespace ns_IsInArray_TESQuest_BSScrapArrayAllocator
 
 // @f4 0x141268b50
 namespace ns_IsInArray_TESQuest_BSScrapArrayAllocator_TESQuest {
@@ -2487,20 +2487,20 @@ struct Source {
 };
 
 // The lazily created manager, the source it is built from, and the creator.
-extern Manager* BSTSingletonSDMBase_pinstanceS_222;
-extern Source* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_120[];
+extern Manager* BSTSingletonSDMBase_pinstanceS_OpenContainerMenuEventData;
+extern Source* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_OpenContainerMenuEventData[];
 Manager* BSTGlobalEvent_EventSource_OpenContainerMenuEventData_ctor(void* storage, void* source);
 void BSTEventSource_OpenContainerMenuEventData_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
 void BSTGlobalEvent_Notify_OpenContainerMenuEventData(void* item)
 {
-    Manager* manager = BSTSingletonSDMBase_pinstanceS_222;
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_OpenContainerMenuEventData;
     if (manager == NULL)
     {
-        manager = BSTGlobalEvent_EventSource_OpenContainerMenuEventData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_120, BSTSingletonSDMBase_pinstanceS_8->data);
-        BSTSingletonSDMBase_pinstanceS_222 = manager;
+        manager = BSTGlobalEvent_EventSource_OpenContainerMenuEventData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_OpenContainerMenuEventData, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
+        BSTSingletonSDMBase_pinstanceS_OpenContainerMenuEventData = manager;
     }
     BSTEventSource_OpenContainerMenuEventData_Notify(manager->items, item);
 }
@@ -2557,7 +2557,7 @@ int SortedInsert_unsigned_int_lambda_77cf2765_BSTSmallArrayHeapAllocator_16(Sort
 }   // namespace ns_SortedInsert_unsigned_int_lambda_77cf2765_BSTSmallArrayHeapAllocator_16
 
 // @f4 0x141268c90
-namespace ns_BSGFxObject_make_unique_ptr_ContainerMenu {
+namespace ns_BSGFxObject_make_unique_ptr_Movie_48 {
 struct Object {
     virtual void* Destroy(uint32_t flags);
 };
@@ -2586,17 +2586,17 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Scaleform_GFx_Movie_char(void* memory, void* first, void* second);
+Object* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_ContainerMenu(Holder* target, void* first, void* second)
+void BSGFxObject_make_unique_ptr_Movie_48(Holder* target, void* first, void* second)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Scaleform_GFx_Movie_char(memory, first, second) : 0));
+    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, first, second) : 0));
 }
-}   // namespace ns_BSGFxObject_make_unique_ptr_ContainerMenu
+}   // namespace ns_BSGFxObject_make_unique_ptr_Movie_48
 
 // @f4 0x141268d50
 namespace ns_BSScrapArray_InventoryUserUIInterfaceEntry_ctor_ContainerMenu {
@@ -2613,20 +2613,20 @@ void** BSScrapArray_InventoryUserUIInterfaceEntry_ctor_ContainerMenu(void** apTh
 }   // namespace ns_BSScrapArray_InventoryUserUIInterfaceEntry_ctor_ContainerMenu
 
 // @f4 0x141268d80
-namespace ns_BSTArray_ctor_ContainerMenu {
+namespace ns_BSTArray_ctor_nsContainerMenu {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
 }
 
-// BSTArray_ctor_ContainerMenu: construct the array allocator and base, then return it.
-void* BSTArray_ctor_ContainerMenu(void* array)
+// BSTArray_ctor_nsContainerMenu: construct the array allocator and base, then return it.
+void* BSTArray_ctor_nsContainerMenu(void* array)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ctor_ContainerMenu
+}   // namespace ns_BSTArray_ctor_nsContainerMenu
 
 // @f4 0x141268da0
 namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_ctor_ContainerMenu {
@@ -2645,7 +2645,7 @@ void** BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_ctor_Contain
 // @f4 0x141268e20
 namespace ns_TMenuFactory_ContainerMenu_g_pContainerMenuNameA_ctor {
 extern unsigned char g_pContainerMenuNameA[];
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer[];
 
 void TMenuFactory_ContainerMenu_g_pContainerMenuNameA_CreateMenu();
@@ -2654,10 +2654,10 @@ void UI_RegisterMenu(void*, void*, void (*)(), void*);
 
 void* TMenuFactory_ContainerMenu_g_pContainerMenuNameA_ctor(void* object, void* object2)
 {
-    if (BSTSingletonSDMBase_pinstanceS_26 == 0) {
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer == 0) {
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, g_pContainerMenuNameA, TMenuFactory_ContainerMenu_g_pContainerMenuNameA_CreateMenu, object2);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, g_pContainerMenuNameA, TMenuFactory_ContainerMenu_g_pContainerMenuNameA_CreateMenu, object2);
     return object;
 }
 }   // namespace ns_TMenuFactory_ContainerMenu_g_pContainerMenuNameA_ctor
@@ -2702,7 +2702,7 @@ void BSScrapArray_InventoryUserUIInterfaceEntry_dtor_ContainerMenu(void* apArg1)
 }   // namespace ns_BSScrapArray_InventoryUserUIInterfaceEntry_dtor_ContainerMenu
 
 // @f4 0x141268ff0
-namespace ns_BSTArray_dtor_ContainerMenu {
+namespace ns_BSTArray_dtor_nsContainerMenu {
 struct NsContainerMenu_BatteryCollector_Data;  // nsContainerMenu::BatteryCollector::Data
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -2711,11 +2711,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<nsContainerMenu::BatteryCollector::Data, BSTArrayHeapAllocator>
 struct NsContainerMenu_BatteryCollector_DataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_ContainerMenu();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_nsContainerMenu();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void NsContainerMenu_BatteryCollector_DataArray::BSTArray_dtor_ContainerMenu()
+void NsContainerMenu_BatteryCollector_DataArray::BSTArray_dtor_nsContainerMenu()
 {
     if (data) {
         Deallocate();
@@ -2724,7 +2724,7 @@ void NsContainerMenu_BatteryCollector_DataArray::BSTArray_dtor_ContainerMenu()
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_ContainerMenu
+}   // namespace ns_BSTArray_dtor_nsContainerMenu
 
 // @f4 0x141269030
 namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_dtor_ContainerMenu {
@@ -2766,16 +2766,16 @@ void BGSProcedureBase_ParameterArray_ParameterArray::nsContainerMenu_BatteryColl
 }   // namespace ns_nsContainerMenu_BatteryCollector_dtor
 
 // @f4 0x141269190
-namespace ns_nsContainerMenu_BatteryCollector_operator_call_BGSInventoryItem {
+namespace ns_nsContainerMenu_BatteryCollector_operator_call {
 unsigned char PowerArmor_IsPowerArmorBattery(__int64);
-void BSTArray_Add_u_int_TESBoundObject_u_int(__int64, int, __int64, int);
+void BSTArray_Add_nsContainerMenu(__int64, int, __int64, int);
 
 static bool IsValid(const void* cur, const void* end)
 {
     return cur != end && cur != nullptr;
 }
 
-int nsContainerMenu_BatteryCollector_operator_call_BGSInventoryItem(__int64 a0, __int64 a1)
+int nsContainerMenu_BatteryCollector_operator_call(__int64 a0, __int64 a1)
 {
     __int64 v1004;
     __int64 v1005;
@@ -2804,22 +2804,22 @@ int nsContainerMenu_BatteryCollector_operator_call_BGSInventoryItem(__int64 a0, 
             v1023 = *(unsigned int*)((char*)v1004 + 32);
             v1024 = *(__int64*)((char*)v1021);
             v1025 = v1005;
-            BSTArray_Add_u_int_TESBoundObject_u_int(v1025, (int)v1023, v1024, (int)v1022);
+            BSTArray_Add_nsContainerMenu(v1025, (int)v1023, v1024, (int)v1022);
         }
         *(int*)((char*)v1005 + 32) += 1;
         v1004 = *(__int64*)((char*)v1004 + 16);
     }
     return 1;
 }
-}   // namespace ns_nsContainerMenu_BatteryCollector_operator_call_BGSInventoryItem
+}   // namespace ns_nsContainerMenu_BatteryCollector_operator_call
 
 // @f4 0x141269200
-namespace ns_nsContainerMenu_BatteryCollector_operator_call_BGSInventoryItem_Stack {
+namespace ns_nsContainerMenu_BatteryCollector_operator_call_Stack {
 uint8_t PowerArmor_IsPowerArmorBattery(char*);
-void BSTArray_Add_u_int_TESBoundObject_u_int(char*, uint32_t, char*, uint32_t);
+void BSTArray_Add_nsContainerMenu(char*, uint32_t, char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t nsContainerMenu_BatteryCollector_operator_call_BGSInventoryItem_Stack(char* arg0, char* arg1)
+uint32_t nsContainerMenu_BatteryCollector_operator_call_Stack(char* arg0, char* arg1)
 {
     char* value1 = *reinterpret_cast<char**>((arg0 + 0x18));
     char* value2 = *reinterpret_cast<char**>(value1);
@@ -2829,12 +2829,12 @@ uint32_t nsContainerMenu_BatteryCollector_operator_call_BGSInventoryItem_Stack(c
         uint32_t value5 = *reinterpret_cast<uint32_t*>((arg0 + 0x20));
         uint32_t value6 = *reinterpret_cast<uint32_t*>((arg1 + 0x20));
         char* value7 = *reinterpret_cast<char**>(value4);
-        BSTArray_Add_u_int_TESBoundObject_u_int(arg0, value6, value7, value5);
+        BSTArray_Add_nsContainerMenu(arg0, value6, value7, value5);
     }
     *reinterpret_cast<uint32_t*>((arg0 + 0x20)) += 1;
     return 1;
 }
-}   // namespace ns_nsContainerMenu_BatteryCollector_operator_call_BGSInventoryItem_Stack
+}   // namespace ns_nsContainerMenu_BatteryCollector_operator_call_Stack
 
 // @f4 0x141269250
 namespace ns_nsContainerMenu_CanPickPocketAliasChecker_operator_call {
@@ -3024,7 +3024,7 @@ void* IUIMessageData::OpenContainerMenuMessage_scalar_deleting_dtor(unsigned int
 }   // namespace ns_OpenContainerMenuMessage_scalar_deleting_dtor
 
 // @f4 0x141269990
-namespace ns_BSTArray_AddUninitialized_ContainerMenu {
+namespace ns_BSTArray_AddUninitialized_nsContainerMenu {
 struct NsContainerMenu_BatteryCollector_Data;  // nsContainerMenu::BatteryCollector::Data
 
 // BSTArray<nsContainerMenu::BatteryCollector::Data, BSTArrayHeapAllocator>
@@ -3039,10 +3039,10 @@ uint32_t NsContainerMenu_BatteryCollector_DataArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(nsContainerMenu::BatteryCollector::Data) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_ContainerMenu
+}   // namespace ns_BSTArray_AddUninitialized_nsContainerMenu
 
 // @f4 0x1412699d0
-namespace ns_BSTArray_AddUninitialized_ContainerMenu_2 {
+namespace ns_BSTArray_AddUninitialized_ContainerMenu {
 struct InventoryUserUIInterfaceEntry;  // InventoryUserUIInterfaceEntry
 class ScrapHeap;
 
@@ -3058,7 +3058,7 @@ uint32_t InventoryUserUIInterfaceEntryArrayScrap::AddUninitialized()
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(InventoryUserUIInterfaceEntry) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_ContainerMenu_2
+}   // namespace ns_BSTArray_AddUninitialized_ContainerMenu
 
 // @f4 0x141269a10
 namespace ns_ContainerMenu_CanTransferItem {
@@ -3072,7 +3072,7 @@ bool ContainerMenu_CanTransferItem()
 }   // namespace ns_ContainerMenu_CanTransferItem
 
 // @f4 0x141269a30
-namespace ns_BSTArray_Clear_ContainerMenu {
+namespace ns_BSTArray_Clear_nsContainerMenu {
 struct NsContainerMenu_BatteryCollector_Data;  // nsContainerMenu::BatteryCollector::Data
 
 // BSTArray<nsContainerMenu::BatteryCollector::Data, BSTArrayHeapAllocator>
@@ -3090,7 +3090,7 @@ void NsContainerMenu_BatteryCollector_DataArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_ContainerMenu
+}   // namespace ns_BSTArray_Clear_nsContainerMenu
 
 // @f4 0x141269c30
 namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Insert {
@@ -3384,11 +3384,11 @@ void init_DEG_1_ContainerMenu()
 // @f4 0x142ac7920
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ContainerMenu {
 extern unsigned char EmptyIdentifierSC_ContainerMenu[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_ContainerMenu()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_ContainerMenu, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ContainerMenu, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ContainerMenu
 
@@ -3450,7 +3450,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_ContainerMenu()
 
 // @f4 0x142ac7a40
 namespace ns_init_g_ContainerMenuFactory {
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
@@ -3458,12 +3458,12 @@ void TMenuFactory_ContainerMenu_g_pContainerMenuNameA_CreateMenu();
 
 uint64_t init_g_ContainerMenuFactory()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "ContainerMenu", (void*)&TMenuFactory_ContainerMenu_g_pContainerMenuNameA_CreateMenu, 0);
+    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "ContainerMenu", (void*)&TMenuFactory_ContainerMenu_g_pContainerMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_ContainerMenuFactory
 
@@ -3558,12 +3558,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -3588,18 +3588,18 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* fPackratRatio_2;
+extern void* fPackratRatio;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "fPackratRatio:Interface" (the key of the setting at fPackratRatio_2)
+// src: STRING "fPackratRatio:Interface" (the key of the setting at fPackratRatio)
 void DestroyINISetting_fPackratRatio_Interface()
 {
-	fPackratRatio_2 = SettingT_INISettingCollection_vftable;
+	fPackratRatio = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fPackratRatio_2));
-	Setting_dtor(&fPackratRatio_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fPackratRatio));
+	Setting_dtor(&fPackratRatio);
 }
 }   // namespace ns_atexit_fPackratRatio
 

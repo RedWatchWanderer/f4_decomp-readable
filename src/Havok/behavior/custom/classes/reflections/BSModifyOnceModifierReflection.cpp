@@ -62,7 +62,7 @@ struct hkClassRecord
 
 extern unsigned char BSModifyOnceModifierClass_Members[];
 extern unsigned char BSModifyOnceModifier_Default[];
-extern hkClassRecord hkbModifierClass_2;
+extern hkClassRecord hkbModifierClass;
 extern hkClassRecord BSModifyOnceModifierClass;
 
 void hkClass_ctor(hkClassRecord* a_class, const char* a_name, const hkClassRecord* a_parent, int a_objectSize,
@@ -72,7 +72,7 @@ void hkClass_ctor(hkClassRecord* a_class, const char* a_name, const hkClassRecor
 
 void init_BSModifyOnceModifierClass()
 {
-    hkClass_ctor(&BSModifyOnceModifierClass, "BSModifyOnceModifier", &hkbModifierClass_2, 0x80, 0, 0, 0, 0, BSModifyOnceModifierClass_Members, 2, BSModifyOnceModifier_Default, 0, 0, 1);
+    hkClass_ctor(&BSModifyOnceModifierClass, "BSModifyOnceModifier", &hkbModifierClass, 0x80, 0, 0, 0, 0, BSModifyOnceModifierClass_Members, 2, BSModifyOnceModifier_Default, 0, 0, 1);
 }
 }   // namespace ns_init_BSModifyOnceModifierClass
 
@@ -84,8 +84,8 @@ extern void (*BSModifyOnceModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*BSModifyOnceModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSModifyOnceModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSModifyOnceModifierTypeInfo_m_size;
-extern char string_2143[];
-extern char string_2144[];
+extern char str_BSModifyOnceModifier[];
+extern char str_BSModifyOnceModifier_2[];
 void* getVtableBSModifyOnceModifier();
 void finishLoadedObjectBSModifyOnceModifier();
 void cleanupLoadedObjectBSModifyOnceModifier();
@@ -93,8 +93,8 @@ void cleanupLoadedObjectBSModifyOnceModifier();
 void init_BSModifyOnceModifierTypeInfo()
 {
 	void* pResult = getVtableBSModifyOnceModifier();
-	BSModifyOnceModifierTypeInfo = string_2143;
-	BSModifyOnceModifierTypeInfo_m_scopedName = string_2144;
+	BSModifyOnceModifierTypeInfo = str_BSModifyOnceModifier;
+	BSModifyOnceModifierTypeInfo_m_scopedName = str_BSModifyOnceModifier_2;
 	BSModifyOnceModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSModifyOnceModifier;
 	BSModifyOnceModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSModifyOnceModifier;
 	BSModifyOnceModifierTypeInfo_m_vtable = pResult;

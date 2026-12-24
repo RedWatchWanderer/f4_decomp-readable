@@ -7,23 +7,23 @@
 #include "MemoryManager.h"
 
 // @f4 0x140137300
-namespace ns_lambda_3917b636_operator_call_TESModelDB {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_TESModelDB_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_TESModelDB(const uint32_t& key, void* const& item)
+bool TESModelDB_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_TESModelDB
+}   // namespace ns_TESModelDB_lambda_3917b636_operator_call
 
 // @f4 0x140137350
-namespace ns_lambda_4b841932_operator_call_TESModelDB {
+namespace ns_TESModelDB_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -31,23 +31,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_TESModelDB(void* context, ManagedObject* const& object)
+bool TESModelDB_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_TESModelDB
+}   // namespace ns_TESModelDB_lambda_4b841932_operator_call
 
 // @f4 0x1401373a0
 namespace ns_TESModelDB_QueueTextureSet {
@@ -218,9 +218,9 @@ struct FilePath
 };
 
 char* BSResource_PrepareName(char* buffer, uint32_t capacity, const char* path, const char* prefix);
-FilePath* BSResource_ID_ctor_char(FilePath* result, const char* path);
+FilePath* BSResource_ID_ctor_char_BSResourceID(FilePath* result, const char* path);
 bool BSResource_IEntryDB_ExistsIn(FileSystem* fileSystem, const FilePath* path);
-extern FileSystem* BSTSingletonSDMBase_pinstanceS_4;
+extern FileSystem* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 struct RelativeMeshPath
 {
@@ -238,22 +238,22 @@ struct RelativeMeshPath
 bool TESModelDB_ExistsIn(const char* source)
 {
     RelativeMeshPath meshPath(source);
-    FileSystem* fileSystem = BSTSingletonSDMBase_pinstanceS_4;
+    FileSystem* fileSystem = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     FilePath path;
-    return BSResource_IEntryDB_ExistsIn(fileSystem, BSResource_ID_ctor_char(&path, meshPath.GetPath()));
+    return BSResource_IEntryDB_ExistsIn(fileSystem, BSResource_ID_ctor_char_BSResourceID(&path, meshPath.GetPath()));
 }
 }   // namespace ns_TESModelDB_ExistsIn
 
 // @f4 0x1401375a0
 namespace ns_TESModelDB_InitSDM {
 // The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -374,9 +374,9 @@ uint64_t TESModelDB_KillSDM()
 }   // namespace ns_TESModelDB_KillSDM
 
 // @f4 0x1401376b0
-namespace ns_TESModelDB_TESQueuedHandles_AddRequest_TESModel_BSModelDB_DBTraits_ArgsType {
+namespace ns_TESModelDB_TESQueuedHandles_AddRequest {
 // Stand-ins (Q5 flagged until include/ has the classes).
-class P2_1401376b0 {
+class LocalP2 {
 public:
     virtual void Slot0();
     virtual void Slot1();
@@ -388,7 +388,7 @@ public:
     virtual void* Slot7();
 };
 
-struct P3_1401376b0 {
+struct LocalP3 {
     uint32_t u00;       // +0x00
     uint32_t f4;        // +0x04
 };
@@ -396,61 +396,61 @@ struct P3_1401376b0 {
 extern void TESModelDB_QueueTextureSet(void*, void*, uint32_t);
 extern void* BSModelDB_QueuedHandles_AddRequest(void*, void*, void*);
 
-void* TESModelDB_TESQueuedHandles_AddRequest_TESModel_BSModelDB_DBTraits_ArgsType(void* p1, P2_1401376b0* p2, P3_1401376b0* p3)
+void* TESModelDB_TESQueuedHandles_AddRequest(void* p1, LocalP2* p2, LocalP3* p3)
 {
     void* v = p2->Slot7();
     TESModelDB_QueueTextureSet(p2, p1, p3->f4);
     return BSModelDB_QueuedHandles_AddRequest(p1, v, p3);
 }
-}   // namespace ns_TESModelDB_TESQueuedHandles_AddRequest_TESModel_BSModelDB_DBTraits_ArgsType
+}   // namespace ns_TESModelDB_TESQueuedHandles_AddRequest
 
 // @f4 0x140137710
-namespace ns_TESModelDB_TESQueuedHandles_AddRequest_TESModel_char_BSModelDB_DBTraits_ArgsType {
+namespace ns_TESModelDB_TESQueuedHandles_AddRequest_char {
 extern "C" void TESModelDB_QueueTextureSet(void* self, void* arg2, uint32_t arg3);
 extern "C" void BSModelDB_QueuedHandles_AddRequest(void* self, void* arg2, void* arg3);
 
-extern "C" void TESModelDB_TESQueuedHandles_AddRequest_TESModel_char_BSModelDB_DBTraits_ArgsType(void* self, void* arg2, void* arg3, void* arg4)
+extern "C" void TESModelDB_TESQueuedHandles_AddRequest_char(void* self, void* arg2, void* arg3, void* arg4)
 {
     uint32_t count = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arg4) + 4);
     TESModelDB_QueueTextureSet(arg2, self, count);
     BSModelDB_QueuedHandles_AddRequest(self, arg3, arg4);
 }
-}   // namespace ns_TESModelDB_TESQueuedHandles_AddRequest_TESModel_char_BSModelDB_DBTraits_ArgsType
+}   // namespace ns_TESModelDB_TESQueuedHandles_AddRequest_char
 
 // @f4 0x140137770
-namespace ns_lambda_099559f4_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_TESModelDB_lambda_099559f4_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_099559f4_operator_call(const uint32_t& key, void* const& item)
+bool TESModelDB_lambda_099559f4_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_099559f4_operator_call
+}   // namespace ns_TESModelDB_lambda_099559f4_operator_call
 
 // @f4 0x1401377f0
-namespace ns_lambda_4e07e778_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESModelDB_lambda_4e07e778_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_4e07e778_operator_call(const uint32_t& key, void* const& item)
+bool TESModelDB_lambda_4e07e778_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_4e07e778_operator_call
+}   // namespace ns_TESModelDB_lambda_4e07e778_operator_call
 
 // @f4 0x140137880
-namespace ns_lambda_b8a5e4f1_operator_call {
+namespace ns_TESModelDB_lambda_b8a5e4f1_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -458,26 +458,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b8a5e4f1_operator_call(void* context, ManagedObject* const& object)
+bool TESModelDB_lambda_b8a5e4f1_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_b8a5e4f1_operator_call
+}   // namespace ns_TESModelDB_lambda_b8a5e4f1_operator_call
 
 // @f4 0x1401378d0
-namespace ns_lambda_b8a5e4f1_helper_func_cdecl {
+namespace ns_TESModelDB_lambda_b8a5e4f1_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -485,48 +485,48 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b8a5e4f1_helper_func_cdecl(ManagedObject* const& object)
+bool TESModelDB_lambda_b8a5e4f1_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_b8a5e4f1_helper_func_cdecl
+}   // namespace ns_TESModelDB_lambda_b8a5e4f1_helper_func_cdecl
 
 // @f4 0x140137950
-namespace ns_lambda_0622fedc_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESModelDB_lambda_0622fedc_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_0622fedc_operator_call(void*, void* entry)
+bool TESModelDB_lambda_0622fedc_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_0622fedc_operator_call
+}   // namespace ns_TESModelDB_lambda_0622fedc_operator_call
 
 // @f4 0x140137970
-namespace ns_lambda_0622fedc_helper_func_cdecl {
+namespace ns_TESModelDB_lambda_0622fedc_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_0622fedc_helper_func_cdecl(void** handle)
+bool TESModelDB_lambda_0622fedc_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_0622fedc_helper_func_cdecl
+}   // namespace ns_TESModelDB_lambda_0622fedc_helper_func_cdecl
 
 // @f4 0x140137a50
 namespace ns_TESModelDB_NameContext_ctor {
@@ -613,7 +613,7 @@ void MaterialQueueCollection::BSAutoQueuedResourceCollection_BSMaterialDB_Queued
 }   // namespace ns_BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles_dtor
 
 // @f4 0x140137ba0
-namespace ns_BSTSmartPointer_operator_assign_BSMaterialDB_QueuedHandles {
+namespace ns_BSTSmartPointer_operator_assign_BSMaterialDB {
 // A reference-counted object with a virtual destructor; the count lives at +0x30.  src: modding community (BSIntrusiveRefCounted)
 struct RefObject {
     virtual ~RefObject();
@@ -625,11 +625,11 @@ struct RefObject {
 struct RefPtr {
     RefObject* object;
 
-    RefPtr* BSTSmartPointer_operator_assign_BSMaterialDB_QueuedHandles(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_BSMaterialDB(RefObject* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSMaterialDB_QueuedHandles(RefObject* other)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSMaterialDB(RefObject* other)
 {
     RefObject* old = object;
     if (other != old) {
@@ -641,7 +641,7 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSMaterialDB_QueuedHandles(RefOb
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BSMaterialDB_QueuedHandles
+}   // namespace ns_BSTSmartPointer_operator_assign_BSMaterialDB
 
 // @f4 0x140137c20
 namespace ns_BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles_operator_arrow {
@@ -727,7 +727,7 @@ NiPointer<RefObjectCountAt30>& LazyObjectOwner137c20::BSAutoQueuedResourceCollec
 }   // namespace ns_BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles_operator_arrow
 
 // @f4 0x140137ce0
-namespace ns_BSAutoQueuedResourceCollection_scalar_deleting_dtor_TESModelDB {
+namespace ns_BSAutoQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB {
 extern "C" void* BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles_vftable;
 extern "C" void QueuedFile_QueueMe(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -746,7 +746,7 @@ struct Cls {
     RefCounted* unk08;
 };
 
-extern "C" Cls* BSAutoQueuedResourceCollection_scalar_deleting_dtor_TESModelDB(Cls* self, uint32_t flags)
+extern "C" Cls* BSAutoQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB(Cls* self, uint32_t flags)
 {
     self->vtable = &BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles_vftable;
     RefCounted* p = self->unk08;
@@ -767,7 +767,7 @@ extern "C" Cls* BSAutoQueuedResourceCollection_scalar_deleting_dtor_TESModelDB(C
     }
     return self;
 }
-}   // namespace ns_BSAutoQueuedResourceCollection_scalar_deleting_dtor_TESModelDB
+}   // namespace ns_BSAutoQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB
 
 // @f4 0x140137d70
 namespace ns_BSModelDB_BSModelProcessor_scalar_deleting_dtor {
@@ -924,8 +924,8 @@ extern int uGridsToLoad_uValue_str;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char bRenameModel;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* RemoveEditorMarkers_NiNode(void*, void*, void*, Object*);
-void* ConfigureFadeNodeRange_BSFadeNode_float_bool(void*, float, int);
+void* RemoveEditorMarkers(void*, void*, void*, Object*);
+void* ConfigureFadeNodeRange(void*, float, int);
 void* MemoryManager_Allocate(void*, int, int, unsigned char);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_QString(void*);
@@ -958,7 +958,7 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, Object5* arArgs, void* apN
     void* result11;
     void* result12;
     void* result13;
-    result = RemoveEditorMarkers_NiNode(arNode->m0, arArgs, apNameText, arNode);
+    result = RemoveEditorMarkers(arNode->m0, arArgs, apNameText, arNode);
     if (bRenameModel != 0)
     {
         result2 = (Object2*)NiControllerManager_GetNiControllerManager(arNode->m0);
@@ -1034,7 +1034,7 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, Object5* arArgs, void* apN
         tmp.m18 = 0;
         tmp.m0 = 0.0f;
         result11 = NiAVObject_Update(value18, &tmp);
-        result12 = ConfigureFadeNodeRange_BSFadeNode_float_bool(value18, (float)((__int64)((unsigned int)uGridsToLoad_uValue_str)), 0);
+        result12 = ConfigureFadeNodeRange(value18, (float)((__int64)((unsigned int)uGridsToLoad_uValue_str)), 0);
         result13 = BSFadeNode_SetLODMultType(value18, arArgs->m0);
         value22 = value18;
     }
@@ -1044,10 +1044,10 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, Object5* arArgs, void* apN
 // @f4 0x1429aa6d0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESModelDB {
 extern unsigned char EmptyIdentifierSC_TESModelDB[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_TESModelDB()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TESModelDB, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESModelDB, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESModelDB

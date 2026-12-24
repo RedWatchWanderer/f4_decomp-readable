@@ -55,7 +55,7 @@ struct hkFinishLoadedObjectFlag
     int m_finishing;
 };
 
-struct hkMemoryResourceContainer_141de9030
+struct LocalHkMemoryResourceContainer
 {
     void* vtable;
     long long m_field0;
@@ -67,13 +67,13 @@ struct hkMemoryResourceContainer_141de9030
 };
 
 extern "C" {
-void hknpMalleableConstraintData_ctor_hkFinishLoadedObjectFlag(hkMemoryResourceContainer_141de9030* self, hkFinishLoadedObjectFlag flag);
+void hknpMalleableConstraintData_ctor_hkFinishLoadedObjectFlag(LocalHkMemoryResourceContainer* self, hkFinishLoadedObjectFlag flag);
 }
 
 void* getVtablehknpMalleableConstraintData()
 {
     hkFinishLoadedObjectFlag flag = {0};
-    hkMemoryResourceContainer_141de9030 obj;
+    LocalHkMemoryResourceContainer obj;
     hknpMalleableConstraintData_ctor_hkFinishLoadedObjectFlag(&obj, flag);
     return obj.vtable;
 }

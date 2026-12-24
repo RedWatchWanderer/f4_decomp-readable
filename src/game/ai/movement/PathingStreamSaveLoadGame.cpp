@@ -43,13 +43,13 @@ void BSPathingStreamRead::PathingStreamLoadGame_dtor()
 // @f4 0x140f3fa60
 namespace ns_PathingStreamLoadGame_GetType {
 extern int icrc_PathingStreamSaveLoadGame;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int PathingStreamLoadGame_GetType()
 {
     if (icrc_PathingStreamSaveLoadGame == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingStreamSaveLoadGame, "PathingStreamLoadGame", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingStreamSaveLoadGame, "PathingStreamLoadGame", 0, 0);
     }
     return icrc_PathingStreamSaveLoadGame;
 }
@@ -58,13 +58,13 @@ int PathingStreamLoadGame_GetType()
 // @f4 0x140f3faa0
 namespace ns_PathingStreamLoadGame_GetClassType {
 extern int icrc_PathingStreamSaveLoadGame;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int PathingStreamLoadGame_GetClassType()
 {
     if (icrc_PathingStreamSaveLoadGame == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingStreamSaveLoadGame, "PathingStreamLoadGame", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingStreamSaveLoadGame, "PathingStreamLoadGame", 0, 0);
     }
     return icrc_PathingStreamSaveLoadGame;
 }
@@ -110,7 +110,7 @@ namespace ns_PathingStreamLoadGame_DoRead_bool {
 void BGSLoadGameBuffer_LoadDataEndian(void* loadGame, void* buffer, uint32_t size, uint32_t count);
 
 // Stand-in for PathingStreamLoadGame.
-struct PathingStreamLoadGame140f3fb10 {
+struct LocalPathingStreamLoadGame {
     void* vftable;   // 00
     void* loadGame;  // 08
 
@@ -118,7 +118,7 @@ struct PathingStreamLoadGame140f3fb10 {
 };
 
 // src: RTTI - PathingStreamLoadGame, virtual function slot 10: read one byte from the save.
-bool PathingStreamLoadGame140f3fb10::PathingStreamLoadGame_DoRead_bool(void* buffer)
+bool LocalPathingStreamLoadGame::PathingStreamLoadGame_DoRead_bool(void* buffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(loadGame, buffer, 1, 1);
     return true;
@@ -131,7 +131,7 @@ namespace ns_PathingStreamLoadGame_DoRead_char {
 void BGSLoadGameBuffer_LoadDataEndian(void* loadGame, void* buffer, uint32_t size, uint32_t count);
 
 // Stand-in for PathingStreamLoadGame.
-struct PathingStreamLoadGame140f3fb40 {
+struct LocalPathingStreamLoadGame {
     void* vftable;   // 00
     void* loadGame;  // 08
 
@@ -139,7 +139,7 @@ struct PathingStreamLoadGame140f3fb40 {
 };
 
 // src: RTTI - PathingStreamLoadGame, virtual function slot 10: read one byte from the save.
-bool PathingStreamLoadGame140f3fb40::PathingStreamLoadGame_DoRead_char(void* buffer)
+bool LocalPathingStreamLoadGame::PathingStreamLoadGame_DoRead_char(void* buffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(loadGame, buffer, 1, 1);
     return true;
@@ -147,25 +147,25 @@ bool PathingStreamLoadGame140f3fb40::PathingStreamLoadGame_DoRead_char(void* buf
 }   // namespace ns_PathingStreamLoadGame_DoRead_char
 
 // @f4 0x140f3fb70
-namespace ns_PathingStreamLoadGame_DoRead_u_char {
+namespace ns_PathingStreamLoadGame_DoRead_uchar {
 // Read from the save file: buffer, element size, element count.
 void BGSLoadGameBuffer_LoadDataEndian(void* loadGame, void* buffer, uint32_t size, uint32_t count);
 
 // Stand-in for PathingStreamLoadGame.
-struct PathingStreamLoadGame140f3fb70 {
+struct LocalPathingStreamLoadGame {
     void* vftable;   // 00
     void* loadGame;  // 08
 
-    bool PathingStreamLoadGame_DoRead_u_char(void* buffer);
+    bool PathingStreamLoadGame_DoRead_uchar(void* buffer);
 };
 
 // src: RTTI - PathingStreamLoadGame, virtual function slot 10: read one byte from the save.
-bool PathingStreamLoadGame140f3fb70::PathingStreamLoadGame_DoRead_u_char(void* buffer)
+bool LocalPathingStreamLoadGame::PathingStreamLoadGame_DoRead_uchar(void* buffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(loadGame, buffer, 1, 1);
     return true;
 }
-}   // namespace ns_PathingStreamLoadGame_DoRead_u_char
+}   // namespace ns_PathingStreamLoadGame_DoRead_uchar
 
 // @f4 0x140f3fba0
 namespace ns_PathingStreamLoadGame_DoRead_short {
@@ -179,7 +179,7 @@ bool Read2BytesFromBoundStream(void* const* stream, void* destination) {
 }   // namespace ns_PathingStreamLoadGame_DoRead_short
 
 // @f4 0x140f3fbd0
-namespace ns_PathingStreamLoadGame_DoRead_u_short {
+namespace ns_PathingStreamLoadGame_DoRead_ushort {
 extern void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
 // src: REASONED reads the fixed-width record from the bound stream and reports success.
@@ -187,7 +187,7 @@ bool Read2BytesFromBoundStream(void* const* stream, void* destination) {
     BGSLoadGameBuffer_LoadDataEndian(stream[1], destination, 2, 2);
     return true;
 }
-}   // namespace ns_PathingStreamLoadGame_DoRead_u_short
+}   // namespace ns_PathingStreamLoadGame_DoRead_ushort
 
 // @f4 0x140f3fc00
 namespace ns_PathingStreamLoadGame_DoRead_int {
@@ -201,7 +201,7 @@ bool Read4BytesFromBoundStream(void* const* stream, void* destination) {
 }   // namespace ns_PathingStreamLoadGame_DoRead_int
 
 // @f4 0x140f3fc30
-namespace ns_PathingStreamLoadGame_DoRead_u_int {
+namespace ns_PathingStreamLoadGame_DoRead_uint {
 extern void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
 // src: REASONED reads the fixed-width record from the bound stream and reports success.
@@ -209,7 +209,7 @@ bool Read4BytesFromBoundStream(void* const* stream, void* destination) {
     BGSLoadGameBuffer_LoadDataEndian(stream[1], destination, 4, 4);
     return true;
 }
-}   // namespace ns_PathingStreamLoadGame_DoRead_u_int
+}   // namespace ns_PathingStreamLoadGame_DoRead_uint
 
 // @f4 0x140f3fc60
 namespace ns_PathingStreamLoadGame_DoRead_int64 {
@@ -223,7 +223,7 @@ bool Read8BytesFromBoundStream(void* const* stream, void* destination) {
 }   // namespace ns_PathingStreamLoadGame_DoRead_int64
 
 // @f4 0x140f3fc90
-namespace ns_PathingStreamLoadGame_DoRead_u_int64 {
+namespace ns_PathingStreamLoadGame_DoRead_uint64 {
 extern void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
 // src: REASONED reads the fixed-width record from the bound stream and reports success.
@@ -231,7 +231,7 @@ bool Read8BytesFromBoundStream(void* const* stream, void* destination) {
     BGSLoadGameBuffer_LoadDataEndian(stream[1], destination, 8, 8);
     return true;
 }
-}   // namespace ns_PathingStreamLoadGame_DoRead_u_int64
+}   // namespace ns_PathingStreamLoadGame_DoRead_uint64
 
 // @f4 0x140f3fcc0
 namespace ns_PathingStreamLoadGame_DoRead_float {
@@ -245,8 +245,8 @@ bool Read4BytesFromBoundStream(void* const* stream, void* destination) {
 }   // namespace ns_PathingStreamLoadGame_DoRead_float
 
 // @f4 0x140f3fcf0
-namespace ns_PathingStreamLoadGame_DoReadNumericID_u_int {
-// PathingStreamLoadGame_DoReadNumericID_u_int: 20 bytes.
+namespace ns_PathingStreamLoadGame_DoReadNumericID_PathingStreamSaveLoadGame {
+// PathingStreamLoadGame_DoReadNumericID_PathingStreamSaveLoadGame: 20 bytes.
 // Forwarder on PathingStreamLoadGame (src: RTTI): passes the pointer stored
 // at offset 8 of the object on to the callee. Always returns true.
 // Only that pointer field is modelled; the shared headers do not define
@@ -262,25 +262,25 @@ struct PathingStreamLoadGame
 
 void BGSLoadGameBuffer_LoadFormID(PathingStreamLoadGameTarget* object);
 
-bool PathingStreamLoadGame_DoReadNumericID_u_int(PathingStreamLoadGame* object)
+bool PathingStreamLoadGame_DoReadNumericID_PathingStreamSaveLoadGame(PathingStreamLoadGame* object)
 {
     BGSLoadGameBuffer_LoadFormID(object->linked);
     return true;
 }
-}   // namespace ns_PathingStreamLoadGame_DoReadNumericID_u_int
+}   // namespace ns_PathingStreamLoadGame_DoReadNumericID_PathingStreamSaveLoadGame
 
 // @f4 0x140f3fd10
-namespace ns_PathingStreamLoadGame_DoReadNumericID_u_int_bool {
+namespace ns_PathingStreamLoadGame_DoReadNumericID_bool {
 uint64_t BGSLoadGameBuffer_LoadFormID(uint64_t);
 
-uint8_t PathingStreamLoadGame_DoReadNumericID_u_int_bool(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint8_t PathingStreamLoadGame_DoReadNumericID_bool(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
     const uint64_t callResult1 = BGSLoadGameBuffer_LoadFormID(value1);
     *reinterpret_cast<uint8_t*>(arg3) = static_cast<uint8_t>(callResult1);
     return 1;
 }
-}   // namespace ns_PathingStreamLoadGame_DoReadNumericID_u_int_bool
+}   // namespace ns_PathingStreamLoadGame_DoReadNumericID_bool
 
 // @f4 0x140f3fd40
 namespace ns_PathingStreamLoadGame_DoRead_BSFixedString {
@@ -445,13 +445,13 @@ void BSPathingStreamWrite::PathingStreamSaveGame_dtor()
 // @f4 0x140f3fe50
 namespace ns_PathingStreamSaveGame_GetType {
 extern int icrc_PathingStreamSaveLoadGame_2;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int PathingStreamSaveGame_GetType()
 {
     if (icrc_PathingStreamSaveLoadGame_2 == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingStreamSaveLoadGame_2, "PathingStreamSaveGame", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingStreamSaveLoadGame_2, "PathingStreamSaveGame", 0, 0);
     }
     return icrc_PathingStreamSaveLoadGame_2;
 }
@@ -460,13 +460,13 @@ int PathingStreamSaveGame_GetType()
 // @f4 0x140f3fe90
 namespace ns_PathingStreamSaveGame_GetClassType {
 extern int icrc_PathingStreamSaveLoadGame_2;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int PathingStreamSaveGame_GetClassType()
 {
     if (icrc_PathingStreamSaveLoadGame_2 == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingStreamSaveLoadGame_2, "PathingStreamSaveGame", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingStreamSaveLoadGame_2, "PathingStreamSaveGame", 0, 0);
     }
     return icrc_PathingStreamSaveLoadGame_2;
 }
@@ -531,7 +531,7 @@ extern "C" bool PathingStreamSaveGame_DoWrite_char(Container* self, uint8_t valu
 }   // namespace ns_PathingStreamSaveGame_DoWrite_char
 
 // @f4 0x140f3ff70
-namespace ns_PathingStreamSaveGame_DoWrite_u_char {
+namespace ns_PathingStreamSaveGame_DoWrite_uchar {
 // src: reasoned name. Appends a byte to a dynamically sized buffer.
 void BGSSaveGameBuffer_ExpandBuffer(void* arr, uint32_t newCount);
 
@@ -544,7 +544,7 @@ struct Buffer
 };
 struct Owner { uint8_t pad[8]; Buffer* buf; };
 
-bool PathingStreamSaveGame_DoWrite_u_char(Owner* self, unsigned char value)
+bool PathingStreamSaveGame_DoWrite_uchar(Owner* self, unsigned char value)
 {
     Buffer* b = self->buf;
     uint32_t n = b->count + 1;
@@ -555,7 +555,7 @@ bool PathingStreamSaveGame_DoWrite_u_char(Owner* self, unsigned char value)
     b->count = n;
     return true;
 }
-}   // namespace ns_PathingStreamSaveGame_DoWrite_u_char
+}   // namespace ns_PathingStreamSaveGame_DoWrite_uchar
 
 // @f4 0x140f3ffc0
 namespace ns_PathingStreamSaveGame_DoWrite_short {
@@ -589,7 +589,7 @@ extern "C" bool PathingStreamSaveGame_DoWrite_short(Container* self, uint16_t va
 }   // namespace ns_PathingStreamSaveGame_DoWrite_short
 
 // @f4 0x140f40020
-namespace ns_PathingStreamSaveGame_DoWrite_u_short {
+namespace ns_PathingStreamSaveGame_DoWrite_ushort {
 // The array block used by the pathing stream saver.  The grow routine resizes
 // the block to the requested byte count; offsets are byte offsets.
 struct PathingStreamArray {
@@ -608,7 +608,7 @@ struct PathingStreamSaveGame {
 // Grows the array block to hold at least the given number of bytes.
 void BGSSaveGameBuffer_ExpandBuffer(PathingStreamArray* array, uint32_t minBytes);
 
-bool PathingStreamSaveGame_DoWrite_u_short(PathingStreamSaveGame* self, uint16_t value) {
+bool PathingStreamSaveGame_DoWrite_ushort(PathingStreamSaveGame* self, uint16_t value) {
     PathingStreamArray* a = self->array;
     uint32_t newUsed = a->bytesUsed + 2;
     if (newUsed > a->capacity) {
@@ -618,7 +618,7 @@ bool PathingStreamSaveGame_DoWrite_u_short(PathingStreamSaveGame* self, uint16_t
     a->bytesUsed = newUsed;
     return true;
 }
-}   // namespace ns_PathingStreamSaveGame_DoWrite_u_short
+}   // namespace ns_PathingStreamSaveGame_DoWrite_ushort
 
 // @f4 0x140f40080
 namespace ns_PathingStreamSaveGame_DoWrite_int {
@@ -652,7 +652,7 @@ extern "C" bool PathingStreamSaveGame_DoWrite_int(Owner* self, uint32_t value)
 }   // namespace ns_PathingStreamSaveGame_DoWrite_int
 
 // @f4 0x140f400d0
-namespace ns_PathingStreamSaveGame_DoWrite_u_int {
+namespace ns_PathingStreamSaveGame_DoWrite_uint {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t newCapacity);
 
 struct Buffer {
@@ -667,7 +667,7 @@ struct Owner {
     Buffer* buffer;
 };
 
-extern "C" bool PathingStreamSaveGame_DoWrite_u_int(Owner* self, uint32_t value)
+extern "C" bool PathingStreamSaveGame_DoWrite_uint(Owner* self, uint32_t value)
 {
     Buffer* buf = self->buffer;
     uint32_t newSize = buf->size + 4;
@@ -680,7 +680,7 @@ extern "C" bool PathingStreamSaveGame_DoWrite_u_int(Owner* self, uint32_t value)
     buf->size = newSize;
     return true;
 }
-}   // namespace ns_PathingStreamSaveGame_DoWrite_u_int
+}   // namespace ns_PathingStreamSaveGame_DoWrite_uint
 
 // @f4 0x140f40120
 namespace ns_PathingStreamSaveGame_DoWrite_int64 {
@@ -707,7 +707,7 @@ extern "C" bool PathingStreamSaveGame_DoWrite_int64(Buffer* self, uint64_t value
 }   // namespace ns_PathingStreamSaveGame_DoWrite_int64
 
 // @f4 0x140f40180
-namespace ns_PathingStreamSaveGame_DoWrite_u_int64 {
+namespace ns_PathingStreamSaveGame_DoWrite_uint64 {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t size);
 
 struct Buffer {
@@ -717,7 +717,7 @@ struct Buffer {
     uint32_t size;
 };
 
-extern "C" bool PathingStreamSaveGame_DoWrite_u_int64(Buffer* self, uint64_t value)
+extern "C" bool PathingStreamSaveGame_DoWrite_uint64(Buffer* self, uint64_t value)
 {
     Buffer* buf = reinterpret_cast<Buffer*>(self->data);
     uint32_t newSize = buf->size + 8;
@@ -728,7 +728,7 @@ extern "C" bool PathingStreamSaveGame_DoWrite_u_int64(Buffer* self, uint64_t val
     buf->size = newSize;
     return true;
 }
-}   // namespace ns_PathingStreamSaveGame_DoWrite_u_int64
+}   // namespace ns_PathingStreamSaveGame_DoWrite_uint64
 
 // @f4 0x140f401e0
 namespace ns_PathingStreamSaveGame_DoWrite_float {
@@ -767,13 +767,13 @@ bool Cls::PathingStreamSaveGame_DoWrite_float(float v)
 
 // @f4 0x140f40240
 namespace ns_PathingStreamSaveGame_DoWriteNumericID {
-void BGSSaveGameBuffer_SaveFormID_u_int_u_int(char*, void*, uint32_t);
+void BGSSaveGameBuffer_SaveFormID(char*, void*, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint8_t PathingStreamSaveGame_DoWriteNumericID(char* p0, void* p1)
 {
     char* v1 = *reinterpret_cast<char**>((p0 + 0x8));
-    BGSSaveGameBuffer_SaveFormID_u_int_u_int(v1, p1, 0);
+    BGSSaveGameBuffer_SaveFormID(v1, p1, 0);
     return 1;
 }
 }   // namespace ns_PathingStreamSaveGame_DoWriteNumericID
@@ -942,7 +942,7 @@ VirtualRefPointer::VirtualRefPointer(const VirtualRefPointer& other)
 }   // namespace ns_BSTSmartPointer_ctor_PathingStreamSaveLoadGame
 
 // @f4 0x140f40550
-namespace ns_BSTArray_Add_PathingStreamSaveLoadGame_3 {
+namespace ns_BSTArray_Add_IMovementPlayIdleResult {
 // addr: 0x140f40550
 // src: reasoned name, PC_PDB_2019 0x140f40550
 
@@ -978,7 +978,7 @@ struct IdleResultArray
 };
 
 // BSTArray Add of a pointer key and an intrusive smart pointer passed by value
-uint32_t BSTArray_Add_PathingStreamSaveLoadGame_3(IdleResultArray* array, IMovementPlayIdleResult* aP0, IdleResultPtr* aP1)
+uint32_t BSTArray_Add_IMovementPlayIdleResult(IdleResultArray* array, IMovementPlayIdleResult* aP0, IdleResultPtr* aP1)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(
         reinterpret_cast<BSScrapArrayAllocator*>(array));
@@ -1006,10 +1006,10 @@ uint32_t BSTArray_Add_PathingStreamSaveLoadGame_3(IdleResultArray* array, IMovem
         p->Destroy(1);
     return index;
 }
-}   // namespace ns_BSTArray_Add_PathingStreamSaveLoadGame_3
+}   // namespace ns_BSTArray_Add_IMovementPlayIdleResult
 
 // @f4 0x140f40690
-namespace ns_BSTArray_ConstructItems_PathingStreamSaveLoadGame {
+namespace ns_BSTArray_ConstructItems_BSPathingSolution {
 extern "C" void BSPathingSolution_dtor(void* object);
 extern "C" void MemoryManager_UpdateInitState(void* manager, void* state);
 extern "C" void MemoryManager_Deallocate(void* manager, void* object, bool unk);
@@ -1070,7 +1070,7 @@ struct ElementArray
 };
 
 // src: reasoned name — fills the array with element copies.
-void BSTArray_ConstructItems_PathingStreamSaveLoadGame(ElementArray* self, uint32_t index, uint32_t count,
+void BSTArray_ConstructItems_BSPathingSolution(ElementArray* self, uint32_t index, uint32_t count,
                    void* value, SmartPointer pointer)
 {
     Element* element = &self->m_pData[index];
@@ -1080,7 +1080,7 @@ void BSTArray_ConstructItems_PathingStreamSaveLoadGame(ElementArray* self, uint3
         ++element;
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_PathingStreamSaveLoadGame
+}   // namespace ns_BSTArray_ConstructItems_BSPathingSolution
 
 // @f4 0x140f40890
 namespace ns_BSTScatterTableKernel_GetAt_PathingStreamSaveLoadGame {
@@ -1127,10 +1127,10 @@ bool BSTScatterTableKernel_GetAt_PathingStreamSaveLoadGame(TableHeader* table, T
 }   // namespace ns_BSTScatterTableKernel_GetAt_PathingStreamSaveLoadGame
 
 // @f4 0x140f40900
-namespace ns_BSTScatterTableBase_KillTable_void_u_int_IBSTCreator_BSPathingSolution_bool {
+namespace ns_BSTScatterTableBase_KillTable_BSPathingSolution {
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_void_u_int_IBSTCreator_BSPathingSolution_bool(void* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_BSPathingSolution(void* self, VisitFn fn, bool resetCount)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint8_t* entries = *reinterpret_cast<uint8_t**>(base + 0x618);
@@ -1155,7 +1155,7 @@ void BSTScatterTableBase_KillTable_void_u_int_IBSTCreator_BSPathingSolution_bool
     *reinterpret_cast<uint32_t*>(base + 0x8) = cap;
     *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_u_int_IBSTCreator_BSPathingSolution_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_BSPathingSolution
 
 // @f4 0x140f40a60
 namespace ns_BSTSmartPointer_ctor_PathingStreamSaveLoadGame_2 {
@@ -1185,7 +1185,7 @@ VirtualRefPointer::VirtualRefPointer(const VirtualRefPointer& other)
 }   // namespace ns_BSTSmartPointer_ctor_PathingStreamSaveLoadGame_2
 
 // @f4 0x140f40b00
-namespace ns_BSTTuple_ctor_PathingStreamSaveLoadGame {
+namespace ns_BSTTuple_ctor_IMovementPlayIdleResult {
 class DispatchInterface_21 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -1193,7 +1193,7 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t BSTTuple_ctor_PathingStreamSaveLoadGame(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSTTuple_ctor_IMovementPlayIdleResult(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
     *reinterpret_cast<uint64_t*>(arg1) = value1;
@@ -1206,14 +1206,14 @@ uint64_t BSTTuple_ctor_PathingStreamSaveLoadGame(uint64_t arg1, uint64_t arg2, u
     reinterpret_cast<DispatchInterface_21*>(value5)->Invoke();
     return arg1;
 }
-}   // namespace ns_BSTTuple_ctor_PathingStreamSaveLoadGame
+}   // namespace ns_BSTTuple_ctor_IMovementPlayIdleResult
 
 // @f4 0x140f40bc0
-namespace ns_BSTScatterTableBase_dtor_PathingStreamSaveLoadGame {
-void BSTScatterTableKernel_NoOpFunctor_u_int_IBSTCreator_BSPathingSolution(char* entry, void** value);
+namespace ns_BSTScatterTableBase_dtor_BSPathingSolution {
+void BSTScatterTableKernel_NoOpFunctor_BSPathingSolution(char* entry, void** value);
 
 // Destroys every occupied entry and resets the hash map to empty.
-void BSTScatterTableBase_dtor_PathingStreamSaveLoadGame(char* map)
+void BSTScatterTableBase_dtor_BSPathingSolution(char* map)
 {
     char* entry = *(char**)(map + 0x618);
     if (entry)
@@ -1224,7 +1224,7 @@ void BSTScatterTableBase_dtor_PathingStreamSaveLoadGame(char* map)
             --count;
             if (*(void**)(entry + 0x10))
             {
-                BSTScatterTableKernel_NoOpFunctor_u_int_IBSTCreator_BSPathingSolution(entry, (void**)(entry + 8));
+                BSTScatterTableKernel_NoOpFunctor_BSPathingSolution(entry, (void**)(entry + 8));
                 *(void**)(entry + 0x10) = 0;
             }
             entry += 0x18;
@@ -1241,10 +1241,10 @@ void BSTScatterTableBase_dtor_PathingStreamSaveLoadGame(char* map)
         *(unsigned int*)(map + 0xc) = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_PathingStreamSaveLoadGame
+}   // namespace ns_BSTScatterTableBase_dtor_BSPathingSolution
 
 // @f4 0x140f40ca0
-namespace ns_BSTSmartPointer_operator_assign_PathingStreamSaveLoadGame {
+namespace ns_BSTSmartPointer_operator_assign_IMovementPlayIdleResult {
 class IMovementPlayIdleResult {
 public:
     virtual ~IMovementPlayIdleResult();
@@ -1278,10 +1278,10 @@ const IdleResultPtr& IdleResultPtr::operator=(const IdleResultPtr& aRhs) {
     }
     return *this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_PathingStreamSaveLoadGame
+}   // namespace ns_BSTSmartPointer_operator_assign_IMovementPlayIdleResult
 
 // @f4 0x140f40d90
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PathingStreamSaveLoadGame {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPathingSolution {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -1295,7 +1295,7 @@ struct OwnedObject
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_PathingStreamSaveLoadGame(OwnedObject* object, uint32_t flags)
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSPathingSolution(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
@@ -1307,7 +1307,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_PathingStreamSaveLoadGame(OwnedO
     }
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PathingStreamSaveLoadGame
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPathingSolution
 
 // @f4 0x140f40de0
 namespace ns_PathingStreamLoadGame_scalar_deleting_dtor {
@@ -1388,7 +1388,7 @@ Self* BSTSmartPointerIntrusiveRefCount_IMovementPlayIdleResult_Acquire(Self* obj
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_IMovementPlayIdleResult_Acquire
 
 // @f4 0x140f40ea0
-namespace ns_BSTArray_AddUninitialized_PathingStreamSaveLoadGame {
+namespace ns_BSTArray_AddUninitialized_BSPathingRequest {
 struct BSTTupleBSPathingRequestBSTSmartPointerBSPathingRequestBSTSmartPointerIntrusiveRefCount;  // BSTTuple<BSPathingRequest*,BSTSmartPointer<BSPathingRequest,BSTSmartPointerIntrusiveRefCount>>
 class ScrapHeap;
 
@@ -1404,10 +1404,10 @@ uint32_t BSTTupleBSPathingRequestBSTSmartPointerBSPathingRequestBSTSmartPointerI
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<BSPathingRequest*,BSTSmartPointer<BSPathingRequest,BSTSmartPointerIntrusiveRefCount>>) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_PathingStreamSaveLoadGame
+}   // namespace ns_BSTArray_AddUninitialized_BSPathingRequest
 
 // @f4 0x140f40ee0
-namespace ns_BSTArray_AddUninitialized_PathingStreamSaveLoadGame_2 {
+namespace ns_BSTArray_AddUninitialized_BSPathingSolution {
 struct BSTTupleBSPathingSolutionBSTSmartPointerBSPathingSolutionBSTSmartPointerIntrusiveRefCount;  // BSTTuple<BSPathingSolution*,BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>>
 class ScrapHeap;
 
@@ -1423,10 +1423,10 @@ uint32_t BSTTupleBSPathingSolutionBSTSmartPointerBSPathingSolutionBSTSmartPointe
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<BSPathingSolution*,BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>>) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_PathingStreamSaveLoadGame_2
+}   // namespace ns_BSTArray_AddUninitialized_BSPathingSolution
 
 // @f4 0x140f40f20
-namespace ns_BSTArray_AddUninitialized_PathingStreamSaveLoadGame_3 {
+namespace ns_BSTArray_AddUninitialized_IMovementPlayIdleResult {
 struct BSTTupleIMovementPlayIdleResultBSTSmartPointerIMovementPlayIdleResultBSTSmartPointerIntrusiveRefCount;  // BSTTuple<IMovementPlayIdleResult*,BSTSmartPointer<IMovementPlayIdleResult,BSTSmartPointerIntrusiveRefCount>>
 class ScrapHeap;
 
@@ -1442,7 +1442,7 @@ uint32_t BSTTupleIMovementPlayIdleResultBSTSmartPointerIMovementPlayIdleResultBS
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<IMovementPlayIdleResult*,BSTSmartPointer<IMovementPlayIdleResult,BSTSmartPointerIntrusiveRefCount>>) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_PathingStreamSaveLoadGame_3
+}   // namespace ns_BSTArray_AddUninitialized_IMovementPlayIdleResult
 
 // @f4 0x140f40f60
 namespace ns_BSTCreateFactoryManager_unsigned_int_BSPathingSolution_64_Create {
@@ -1456,14 +1456,14 @@ public:
     virtual void* Create();
 };
 
-FactoryManager* BSTSingletonImplicit_QInstance_PathingStreamSaveLoadGame();
-FactoryCreator* BSTFactoryManager_GetFactory_PathingStreamSaveLoadGame(FactoryManager* manager, const BSFixedString& name);
+FactoryManager* BSTSingletonImplicit_QInstance_BSPathingSolution();
+FactoryCreator* BSTFactoryManager_GetFactory_BSPathingSolution(FactoryManager* manager, const BSFixedString& name);
 
 // src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
 void* CreateByName(const BSFixedString& name)
 {
     void* result = 0;
-    FactoryCreator* creator = BSTFactoryManager_GetFactory_PathingStreamSaveLoadGame(BSTSingletonImplicit_QInstance_PathingStreamSaveLoadGame(), name);
+    FactoryCreator* creator = BSTFactoryManager_GetFactory_BSPathingSolution(BSTSingletonImplicit_QInstance_BSPathingSolution(), name);
     if (creator)
         result = creator->Create();
     return result;
@@ -1471,7 +1471,7 @@ void* CreateByName(const BSFixedString& name)
 }   // namespace ns_BSTCreateFactoryManager_unsigned_int_BSPathingSolution_64_Create
 
 // @f4 0x140f40fd0
-namespace ns_BSTPathingSmartPointerMap_GetAt_PathingStreamSaveLoadGame {
+namespace ns_BSTPathingSmartPointerMap_GetAt_BSPathingRequest {
 struct Cls {
     uint8_t unk00[8];
     void** data;
@@ -1484,7 +1484,7 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" bool BSTPathingSmartPointerMap_GetAt_PathingStreamSaveLoadGame(Cls* self, void** key, void** out)
+extern "C" bool BSTPathingSmartPointerMap_GetAt_BSPathingRequest(Cls* self, void** key, void** out)
 {
     uint32_t count = self->count;
     uint32_t idx = 0xFFFFFFFF;
@@ -1524,10 +1524,10 @@ extern "C" bool BSTPathingSmartPointerMap_GetAt_PathingStreamSaveLoadGame(Cls* s
     }
     return found;
 }
-}   // namespace ns_BSTPathingSmartPointerMap_GetAt_PathingStreamSaveLoadGame
+}   // namespace ns_BSTPathingSmartPointerMap_GetAt_BSPathingRequest
 
 // @f4 0x140f41070
-namespace ns_BSTPathingSmartPointerMap_GetAt_PathingStreamSaveLoadGame_2 {
+namespace ns_BSTPathingSmartPointerMap_GetAt_BSPathingSolution {
 class BSPathingSolution;
 
 class BSTSmartPointerPathingSolution
@@ -1536,7 +1536,7 @@ public:
     BSPathingSolution* pPtr;
 };
 
-void BSTSmartPointer_operator_assign_BGSDeferredPathHelper_2(BSTSmartPointerPathingSolution* self, const BSTSmartPointerPathingSolution* other);
+void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(BSTSmartPointerPathingSolution* self, const BSTSmartPointerPathingSolution* other);
 
 struct PointerTuple
 {
@@ -1568,13 +1568,13 @@ bool PathingMap::GetAt(BSPathingSolution* const& arpPtr1, BSTSmartPointerPathing
     }
     bool result = found != 0xffffffff;
     if (result)
-        BSTSmartPointer_operator_assign_BGSDeferredPathHelper_2(&aspPtr2, &data[found].second);
+        BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&aspPtr2, &data[found].second);
     return result;
 }
-}   // namespace ns_BSTPathingSmartPointerMap_GetAt_PathingStreamSaveLoadGame_2
+}   // namespace ns_BSTPathingSmartPointerMap_GetAt_BSPathingSolution
 
 // @f4 0x140f410e0
-namespace ns_BSTPathingSmartPointerMap_GetAt_PathingStreamSaveLoadGame_3 {
+namespace ns_BSTPathingSmartPointerMap_GetAt_IMovementPlayIdleResult {
 struct RefCounted
 {
     virtual ~RefCounted();
@@ -1634,7 +1634,7 @@ struct EntryArray
     }
 };
 
-bool BSTPathingSmartPointerMap_GetAt_PathingStreamSaveLoadGame_2(const EntryArray* array, const void* const& key, Reference& result)
+bool BSTPathingSmartPointerMap_GetAt_IMovementPlayIdleResult(const EntryArray* array, const void* const& key, Reference& result)
 {
     uint32_t index;
     const bool found = array->Find(key, index);
@@ -1642,7 +1642,7 @@ bool BSTPathingSmartPointerMap_GetAt_PathingStreamSaveLoadGame_2(const EntryArra
         result.Assign(array->entries[index].value.object);
     return found;
 }
-}   // namespace ns_BSTPathingSmartPointerMap_GetAt_PathingStreamSaveLoadGame_3
+}   // namespace ns_BSTPathingSmartPointerMap_GetAt_IMovementPlayIdleResult
 
 // @f4 0x140f411b0
 namespace ns_BSTScatterTableKernel_GetAt_PathingStreamSaveLoadGame_2 {
@@ -1688,13 +1688,13 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_PathingStreamSaveLoadGame_2(Ent
 }   // namespace ns_BSTScatterTableKernel_GetAt_PathingStreamSaveLoadGame_2
 
 // @f4 0x140f41210
-namespace ns_BSTScatterTableBase_GetAtImpl_u_int_IBSTCreator_BSPathingSolution {
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+namespace ns_BSTScatterTableBase_GetAtImpl_BSPathingSolution {
+extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_u_int_IBSTCreator_BSPathingSolution(const void* table, const uint32_t* key, uint64_t* outValue)
+bool BSTScatterTableBase_GetAtImpl_BSPathingSolution(const void* table, const uint32_t* key, uint64_t* outValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
 
     const uint8_t* base = static_cast<const uint8_t*>(table);
     const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0x618);
@@ -1720,11 +1720,11 @@ bool BSTScatterTableBase_GetAtImpl_u_int_IBSTCreator_BSPathingSolution(const voi
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_u_int_IBSTCreator_BSPathingSolution
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSPathingSolution
 
 // @f4 0x140f412b0
-namespace ns_BSTFactoryManager_GetFactory_PathingStreamSaveLoadGame {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+namespace ns_BSTFactoryManager_GetFactory_BSPathingSolution {
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 struct ScatterEntry { uint32_t key; void* value; ScatterEntry* next; };
 
@@ -1739,7 +1739,7 @@ struct ScatterTable {
     __forceinline ScatterEntry* find(const uint32_t& key)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
         ScatterEntry* result = 0;
         if (entries) {
             ScatterEntry* e = &entries[hash & (capacity - 1)];
@@ -1768,18 +1768,18 @@ void* ScatterTableFindValue(Owner* self, const uint32_t& key)
         value = e->value;
     return value;
 }
-}   // namespace ns_BSTFactoryManager_GetFactory_PathingStreamSaveLoadGame
+}   // namespace ns_BSTFactoryManager_GetFactory_BSPathingSolution
 
 // @f4 0x140f41390
-namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_IBSTCreator_BSPathingSolution {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPathingSolution {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_u_int_IBSTCreator_BSPathingSolution()
+void BSTScatterTableKernel_NoOpFunctor_BSPathingSolution()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_IBSTCreator_BSPathingSolution
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPathingSolution
 
 // @f4 0x140f413a0
-namespace ns_BSTSingletonImplicit_QInstance_PathingStreamSaveLoadGame {
+namespace ns_BSTSingletonImplicit_QInstance_BSPathingSolution {
 // src: PC_PDB_2019 0x140f413a0
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSPathingSolution>,64,BSTSingletonImplicit> >::QInstance
 
@@ -1805,7 +1805,7 @@ struct FactoryMapEntry
 };
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
-extern char BSTScatterTableKernel_deadbeef_249;
+extern char BSTScatterTableKernel_deadbeef_BSPathingSolution;
 
 // src: PC_PDB_2019 (BSTFactoryManager: a BSTStaticHashMap<Key, const Creator*, N>, reduced)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -1814,7 +1814,7 @@ class BSTFactoryManager
 public:
     typedef FactoryMapEntry<Key, Creator> Entry;
 
-    BSTFactoryManager() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel((Entry*)&BSTScatterTableKernel_deadbeef_249), pEntries(0) {}
+    BSTFactoryManager() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel((Entry*)&BSTScatterTableKernel_deadbeef_BSPathingSolution), pEntries(0) {}
     ~BSTFactoryManager();
 
     uint64_t uiHashPad;                 // 00
@@ -1836,19 +1836,19 @@ public:
 
 typedef BSTFactoryManager<unsigned int, IBSTCreator<BSPathingSolution>, 64, BSTSingletonImplicit> FactoryInstance;
 
-extern unsigned int BSTSingletonImplicit_initBarrier_28;
-extern uint32_t BSTSingletonImplicit_local_static_guard_34;
-extern FactoryInstance BSTSingletonImplicit_instance_28;
-void atexit_BSTSingletonImplicit_instance_PathingStreamSaveLoadGame();
+extern unsigned int BSTSingletonImplicit_initBarrier_BSPathingSolution;
+extern uint32_t BSTSingletonImplicit_local_static_guard_BSPathingSolution;
+extern FactoryInstance BSTSingletonImplicit_instance_BSPathingSolution;
+void atexit_BSTSingletonImplicit_instance_BSPathingSolution();
 
 template <>
 FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 {
     struct SpinCounter { unsigned int uiCount; };
-    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_28;
+    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_BSPathingSolution;
     if (uiBarrier != 2)
     {
-        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_28, 1, 0);
+        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_BSPathingSolution, 1, 0);
         if (uiBarrier == 1)
         {
             SpinCounter spin = { 0 };
@@ -1863,29 +1863,29 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
                 {
                     Sleep(1);
                 }
-                uiBarrier = BSTSingletonImplicit_initBarrier_28;
+                uiBarrier = BSTSingletonImplicit_initBarrier_BSPathingSolution;
             } while (uiBarrier == 1);
         }
     }
 
-    if (!(BSTSingletonImplicit_local_static_guard_34 & 1))
+    if (!(BSTSingletonImplicit_local_static_guard_BSPathingSolution & 1))
     {
-        BSTSingletonImplicit_local_static_guard_34 |= 1;
-        new (&BSTSingletonImplicit_instance_28) FactoryInstance;
-        atexit(atexit_BSTSingletonImplicit_instance_PathingStreamSaveLoadGame);
+        BSTSingletonImplicit_local_static_guard_BSPathingSolution |= 1;
+        new (&BSTSingletonImplicit_instance_BSPathingSolution) FactoryInstance;
+        atexit(atexit_BSTSingletonImplicit_instance_BSPathingSolution);
     }
 
     if (uiBarrier == 0)
     {
         _mm_mfence();
-        BSTSingletonImplicit_initBarrier_28 = 2;
+        BSTSingletonImplicit_initBarrier_BSPathingSolution = 2;
     }
-    return BSTSingletonImplicit_instance_28;
+    return BSTSingletonImplicit_instance_BSPathingSolution;
 }
-}   // namespace ns_BSTSingletonImplicit_QInstance_PathingStreamSaveLoadGame
+}   // namespace ns_BSTSingletonImplicit_QInstance_BSPathingSolution
 
 // @f4 0x140f414f0
-namespace ns_BSTPathingFactoryManager_Read_PathingStreamSaveLoadGame {
+namespace ns_BSTPathingFactoryManager_Read_BSPathingRequest {
 struct BSStream {
     void (**vtbl)(void);
     __forceinline void ReadU32(uint32_t& out) {
@@ -1975,19 +1975,19 @@ struct SmartPtr {
 };
 
 extern "C" {
-FactoryManager& BSTSingletonImplicit_QInstance_QuestPathingRequest();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t& outCrc, uint32_t val, uint32_t seed);
+FactoryManager& BSTSingletonImplicit_QInstance_BSPathingRequest();
+void BSCRC32_GenerateCRC_2(uint32_t& outCrc, uint32_t val, uint32_t seed);
 }
 
 // src: PC_PDB_2019 0x140f414f0
-bool Read_140f414f0(BSStream* stream, SmartPtr& outPtr) {
+bool LocalRead(BSStream* stream, SmartPtr& outPtr) {
     uint32_t typeId;
     stream->ReadU32(typeId);
     if (typeId != 0) {
         PathingObj* created = 0;
-        FactoryManager& mgr = BSTSingletonImplicit_QInstance_QuestPathingRequest();
+        FactoryManager& mgr = BSTSingletonImplicit_QInstance_BSPathingRequest();
         uint32_t crc;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(crc, typeId, 0);
+        BSCRC32_GenerateCRC_2(crc, typeId, 0);
         FactoryEntry* e = mgr.Find(typeId, crc);
         if (e != 0 && e->creator != 0) {
             created = e->creator->Create();
@@ -1999,12 +1999,12 @@ bool Read_140f414f0(BSStream* stream, SmartPtr& outPtr) {
     }
     return true;
 }
-}   // namespace ns_BSTPathingFactoryManager_Read_PathingStreamSaveLoadGame
+}   // namespace ns_BSTPathingFactoryManager_Read_BSPathingRequest
 
 // @f4 0x140f41610
 #pragma push_macro("MemoryManager_Instance_cbuffer")
 #pragma push_macro("MemoryManager_Instance_uiinitFence")
-namespace ns_BSTPathingFactoryManager_Read_PathingStreamSaveLoadGame_2 {
+namespace ns_BSTPathingFactoryManager_Read_BSPathingSolution {
 struct Stream {
     virtual void unk00();
     virtual void unk08();
@@ -2050,23 +2050,23 @@ extern unsigned char cbuffer_1136[];
 #define MemoryManager_Instance_uiinitFence (*(int*)&cbuffer_1136[0x10])
 
 extern "C" {
-Manager& BSTSingletonImplicit_QInstance_PathingStreamSaveLoadGame();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t&, uint32_t, uint32_t);
-void BSTSmartPointer_operator_assign_BSPathingSolution(SmartPointer*, Solution*);
+Manager& BSTSingletonImplicit_QInstance_BSPathingSolution();
+void BSCRC32_GenerateCRC_2(uint32_t&, uint32_t, uint32_t);
+void BSTSmartPointer_operator_assign_BSPathingSolution_BGSProcedureRange(SmartPointer*, Solution*);
 void BSPathingSolution_Read(Solution*, Stream*);
 void BSPathingSolution_dtor(Solution*);
 void MemoryManager_UpdateInitState(uint64_t*, int*);
 void MemoryManager_Deallocate(uint64_t*, Solution*, int);
 }
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t& crc, uint32_t type, uint32_t seed);
-void BSTSmartPointer_operator_assign_BSPathingSolution(SmartPointer* pointer, Solution* value);
+void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t type, uint32_t seed);
+void BSTSmartPointer_operator_assign_BSPathingSolution_BGSProcedureRange(SmartPointer* pointer, Solution* value);
 void BSPathingSolution_Read(Solution* solution, Stream* stream);
 void BSPathingSolution_dtor(Solution* solution);
 void MemoryManager_UpdateInitState(uint64_t* allocator, int* state);
 void MemoryManager_Deallocate(uint64_t* allocator, Solution* object, int flags);
 
 // src: PC_PDB_2019 0x140f41610
-bool BSTPathingFactoryManager_Read_PathingStreamSaveLoadGame(Stream* arStream, SmartPointer* aspRetObject)
+bool BSTPathingFactoryManager_Read_BSPathingSolution(Stream* arStream, SmartPointer* aspRetObject)
 {
     uint32_t type;
     arStream->unk20(type);
@@ -2074,9 +2074,9 @@ bool BSTPathingFactoryManager_Read_PathingStreamSaveLoadGame(Stream* arStream, S
     if (type != 0)
     {
         Solution* found = nullptr;
-        Manager* manager = &BSTSingletonImplicit_QInstance_PathingStreamSaveLoadGame();
+        Manager* manager = &BSTSingletonImplicit_QInstance_BSPathingSolution();
         uint32_t crc;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(crc, type, 0);
+        BSCRC32_GenerateCRC_2(crc, type, 0);
 
         if (manager->entries != nullptr)
         {
@@ -2106,7 +2106,7 @@ bool BSTPathingFactoryManager_Read_PathingStreamSaveLoadGame(Stream* arStream, S
             }
         }
 
-        BSTSmartPointer_operator_assign_BSPathingSolution(aspRetObject, found);
+        BSTSmartPointer_operator_assign_BSPathingSolution_BGSProcedureRange(aspRetObject, found);
         BSPathingSolution_Read(aspRetObject->object, arStream);
         return true;
     }
@@ -2129,13 +2129,13 @@ bool BSTPathingFactoryManager_Read_PathingStreamSaveLoadGame(Stream* arStream, S
 
     return true;
 }
-}   // namespace ns_BSTPathingFactoryManager_Read_PathingStreamSaveLoadGame_2
+}   // namespace ns_BSTPathingFactoryManager_Read_BSPathingSolution
 #pragma pop_macro("MemoryManager_Instance_cbuffer")
 #pragma pop_macro("MemoryManager_Instance_uiinitFence")
 
 // @f4 0x140f41b40
-namespace ns_BSTPathingSmartPointerMap_SetAt_PathingStreamSaveLoadGame {
-extern "C" void BSTArray_Add_PathingStreamSaveLoadGame(void* self, void* key, void* value);
+namespace ns_BSTPathingSmartPointerMap_SetAt_BSPathingRequest {
+extern "C" void BSTArray_Add_BSPathingRequest(void* self, void* key, void* value);
 
 // A reference-counted object.  src: reasoned name
 struct RefObject
@@ -2191,7 +2191,7 @@ struct Map
 };
 
 // src: reasoned name — sets the value for a key, appending when absent.
-void BSTPathingSmartPointerMap_SetAt_PathingStreamSaveLoadGame(Map* self, RefObject** key, RefPtr* value)
+void BSTPathingSmartPointerMap_SetAt_BSPathingRequest(Map* self, RefObject** key, RefPtr* value)
 {
     uint32_t found = (uint32_t)-1;
     for (uint32_t i = 0; i < self->m_uSize && found == (uint32_t)-1; ++i)
@@ -2207,13 +2207,13 @@ void BSTPathingSmartPointerMap_SetAt_PathingStreamSaveLoadGame(Map* self, RefObj
     else
     {
         RefPtr temp = *value;
-        BSTArray_Add_PathingStreamSaveLoadGame(self, *key, &temp);
+        BSTArray_Add_BSPathingRequest(self, *key, &temp);
     }
 }
-}   // namespace ns_BSTPathingSmartPointerMap_SetAt_PathingStreamSaveLoadGame
+}   // namespace ns_BSTPathingSmartPointerMap_SetAt_BSPathingRequest
 
 // @f4 0x140f41bf0
-namespace ns_BSTPathingSmartPointerMap_SetAt_PathingStreamSaveLoadGame_2 {
+namespace ns_BSTPathingSmartPointerMap_SetAt_BSPathingSolution {
 struct RefObject {
     long refCount;
 };
@@ -2230,11 +2230,11 @@ struct Container {
     uint32_t count;
 };
 
-extern "C" void BSTSmartPointer_operator_assign_BGSDeferredPathHelper_2(RefObject** slot, RefObject** value);
-extern "C" void BSTArray_Add_PathingStreamSaveLoadGame_2(Container* container, uint64_t key, RefObject** value);
+extern "C" void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(RefObject** slot, RefObject** value);
+extern "C" void BSTArray_Add_BSPathingSolution(Container* container, uint64_t key, RefObject** value);
 
 // src: PC_PDB_2019 0x140f41bf0
-void BSTPathingSmartPointerMap_SetAt_PathingStreamSaveLoadGame_2(Container* container, uint64_t* key, RefObject** value)
+void BSTPathingSmartPointerMap_SetAt_BSPathingSolution(Container* container, uint64_t* key, RefObject** value)
 {
     uint32_t count = container->count;
     uint32_t found = UINT32_MAX;
@@ -2251,15 +2251,15 @@ void BSTPathingSmartPointerMap_SetAt_PathingStreamSaveLoadGame_2(Container* cont
         RefObject* object = *value;
         if (object)
             _InterlockedIncrement(&object->refCount);
-        BSTArray_Add_PathingStreamSaveLoadGame_2(container, *key, &object);
+        BSTArray_Add_BSPathingSolution(container, *key, &object);
         return;
     }
-    return BSTSmartPointer_operator_assign_BGSDeferredPathHelper_2(&container->entries[found].value, value);
+    return BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&container->entries[found].value, value);
 }
-}   // namespace ns_BSTPathingSmartPointerMap_SetAt_PathingStreamSaveLoadGame_2
+}   // namespace ns_BSTPathingSmartPointerMap_SetAt_BSPathingSolution
 
 // @f4 0x140f41c80
-namespace ns_BSTPathingSmartPointerMap_SetAt_PathingStreamSaveLoadGame_3 {
+namespace ns_BSTPathingSmartPointerMap_SetAt_IMovementPlayIdleResult {
 struct RefCountedValue
 {
     virtual ~RefCountedValue() throw();
@@ -2322,23 +2322,23 @@ struct ValueTable
         return position;
     }
 
-    uint32_t BSTArray_Add_PathingStreamSaveLoadGame_3(const void* key, ValuePointer value);
-    void BSTPathingSmartPointerMap_SetAt_PathingStreamSaveLoadGame_3(const void* const& key, const ValuePointer& value);
+    uint32_t BSTArray_Add_IMovementPlayIdleResult(const void* key, ValuePointer value);
+    void BSTPathingSmartPointerMap_SetAt_IMovementPlayIdleResult(const void* const& key, const ValuePointer& value);
 };
 
-void ValueTable::BSTPathingSmartPointerMap_SetAt_PathingStreamSaveLoadGame_3(const void* const& key, const ValuePointer& value)
+void ValueTable::BSTPathingSmartPointerMap_SetAt_IMovementPlayIdleResult(const void* const& key, const ValuePointer& value)
 {
     const uint32_t position = Find(key);
     if (position != UINT32_MAX)
         entries[position].value.Assign(value.object);
     else
-        BSTArray_Add_PathingStreamSaveLoadGame_3(key, value);
+        BSTArray_Add_IMovementPlayIdleResult(key, value);
 }
-}   // namespace ns_BSTPathingSmartPointerMap_SetAt_PathingStreamSaveLoadGame_3
+}   // namespace ns_BSTPathingSmartPointerMap_SetAt_IMovementPlayIdleResult
 
 // @f4 0x140f41d60
-namespace ns_BSTPathingFactoryManager_Write_PathingStreamSaveLoadGame {
-// BSTPathingFactoryManager_Write_PathingStreamSaveLoadGame: writes an object to a stream: its 32-bit type (the object's virtual at +8) through the stream's
+namespace ns_BSTPathingFactoryManager_Write_BSPathingRequest {
+// BSTPathingFactoryManager_Write_BSPathingRequest: writes an object to a stream: its 32-bit type (the object's virtual at +8) through the stream's
 // virtual at +0x20, then the object itself (its virtual at +0x18); for no object only a 0 is written. Always returns
 // true. The stream and the object are private stand-ins with their virtuals named by offset.
 
@@ -2361,7 +2361,7 @@ public:
     virtual void unknown018(SaveStream& stream);   // writes the object
 };
 
-bool BSTPathingFactoryManager_Write_PathingStreamSaveLoadGame(SaveStream& stream, SavedObject* const& object)
+bool BSTPathingFactoryManager_Write_BSPathingRequest(SaveStream& stream, SavedObject* const& object)
 {
     if (object)
     {
@@ -2375,10 +2375,10 @@ bool BSTPathingFactoryManager_Write_PathingStreamSaveLoadGame(SaveStream& stream
     }
     return true;
 }
-}   // namespace ns_BSTPathingFactoryManager_Write_PathingStreamSaveLoadGame
+}   // namespace ns_BSTPathingFactoryManager_Write_BSPathingRequest
 
 // @f4 0x140f41dc0
-namespace ns_BSTPathingFactoryManager_Write_PathingStreamSaveLoadGame_2 {
+namespace ns_BSTPathingFactoryManager_Write_BSPathingSolution {
 struct Obj;
 
 struct Stream
@@ -2388,13 +2388,13 @@ struct Stream
     virtual void v2();
     virtual void v3();
     virtual void Write(uint32_t value);
-    bool BSTPathingFactoryManager_Write_PathingStreamSaveLoadGame_2(Obj** pp);
+    bool BSTPathingFactoryManager_Write_BSPathingSolution(Obj** pp);
 };
 
 uint32_t BSPathingSolution_GetType(Obj* o);
 void BSPathingSolution_Write(Obj* o, Stream* s);
 
-bool Stream::BSTPathingFactoryManager_Write_PathingStreamSaveLoadGame_2(Obj** pp)
+bool Stream::BSTPathingFactoryManager_Write_BSPathingSolution(Obj** pp)
 {
     if (*pp)
     {
@@ -2408,7 +2408,7 @@ bool Stream::BSTPathingFactoryManager_Write_PathingStreamSaveLoadGame_2(Obj** pp
     }
     return true;
 }
-}   // namespace ns_BSTPathingFactoryManager_Write_PathingStreamSaveLoadGame_2
+}   // namespace ns_BSTPathingFactoryManager_Write_BSPathingSolution
 
 // @f4 0x142ab00e0
 namespace ns_init_DEG_15_PathingStreamSaveLoadGame {
@@ -2467,11 +2467,11 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathingStreamSaveLoadGame()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathingStreamSaveLoadGame
 
 // @f4 0x142be57e0
-namespace ns_atexit_BSTSingletonImplicit_instance_PathingStreamSaveLoadGame {
+namespace ns_atexit_BSTSingletonImplicit_instance_BSPathingSolution {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char instance_at_8_PathingStreamSaveLoadGame;
-void BSTScatterTableBase_dtor_PathingStreamSaveLoadGame(void *object);
+void BSTScatterTableBase_dtor_BSPathingSolution(void *object);
 
-void atexit_BSTSingletonImplicit_instance_PathingStreamSaveLoadGame() { BSTScatterTableBase_dtor_PathingStreamSaveLoadGame(&instance_at_8_PathingStreamSaveLoadGame); }
-}   // namespace ns_atexit_BSTSingletonImplicit_instance_PathingStreamSaveLoadGame
+void atexit_BSTSingletonImplicit_instance_BSPathingSolution() { BSTScatterTableBase_dtor_BSPathingSolution(&instance_at_8_PathingStreamSaveLoadGame); }
+}   // namespace ns_atexit_BSTSingletonImplicit_instance_BSPathingSolution

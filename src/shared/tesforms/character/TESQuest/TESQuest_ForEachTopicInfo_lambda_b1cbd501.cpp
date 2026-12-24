@@ -207,13 +207,13 @@ public:
     void UnloadForm(TESForm* form,bool);
 };
 
-extern BGSSaveLoadGame* pSaveLoadGame_2;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
 // src: reasoned from the callback's form unload
 class QuestTopicInfoUnloader {
 public:
     BSContainer::ForEachResult operator()(TESTopicInfo* info) const {
-        pSaveLoadGame_2->UnloadForm(info,false);
+        pSaveLoadGame->UnloadForm(info,false);
         return BSContainer::Continue;
     }
 };

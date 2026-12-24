@@ -1,10 +1,17 @@
 // Functions of game/interface/menus/MessageBoxMenu in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include <new>
 #include <memory>
+#include "BSTArray_inst.h"
+#include "BSScrapArray.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSTSingletonSDM.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 
 // @f4 0x1412ad0b0
@@ -12,7 +19,7 @@ namespace ns_MessageMenuManager_dtor {
 void BSTArrayBase_dtor(void* base);
 void BSTArrayHeapAllocator_dtor(void* allocator);
 
-extern void* BSTSingletonSDMBase_pinstanceS_39;
+extern void* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 
 class BSReadWriteLock {
 public:
@@ -46,7 +53,7 @@ struct MessageArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 template <class T, class Op>
 struct __declspec(novtable) BSTSingletonSDM {
-    ~BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_39 = 0; }
+    ~BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_MessageMenuManager = 0; }
     uint8_t pad;
 };
 struct BSTSingletonSDMOpStaticBuffer {};
@@ -73,12 +80,12 @@ MessageMenuManager::~MessageMenuManager()
 
 // @f4 0x1412ad190
 namespace ns_MessageMenuManager_Create {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's allocation context for the lifetime of the scope.
 struct Unknown_ContextScope {
-    explicit Unknown_ContextScope(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~Unknown_ContextScope() { etMemContextS_2 = saved; }
+    explicit Unknown_ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
+    ~Unknown_ContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -112,7 +119,7 @@ public:
 };
 
 // The empty string.
-extern const char string_2[];
+extern const char str_empty[];
 
 // A string on the heap.  src: PC_PDB_2019 BSStringT (layout), f4decomp_symbols.json (Set)
 template <class T, int N, class Pol>
@@ -129,7 +136,7 @@ public:
 
     bool Set(const T* apString, size_t auiLength);
 
-    const T* c_str() const { return pString ? pString : string_2; }
+    const T* c_str() const { return pString ? pString : str_empty; }
     int Compare(const T* apString) const
     {
         const T* pText = c_str();
@@ -328,6 +335,287 @@ void MessageMenuManager::Create(const char* apHeaderText, const char* apBodyText
 }
 }   // namespace ns_MessageMenuManager_Create
 
+// @f4 0x1412ad4e0
+#pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_MessageMenuManager_Create_VariableButtons {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+extern const char str_empty[];
+template <class T, int MaxLen, template <class, int> class Policy> class BSStringT;
+template <class T, int MaxLen> class DynamicMemoryManagementPol;
+typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
+extern bool BSStringT_char_1_DynamicMemoryManagementPol_Set(BSString *, const char *, size_t);
+template <class T, int MaxLen> class DynamicMemoryManagementPol {};
+
+template <class T, int MaxLen, template <class, int> class Policy>
+class BSStringT : public Policy<T, MaxLen> {
+  public:
+    T *pString;
+    unsigned short sLen, sMaxLen;
+
+    ~BSStringT() {
+        if (pString)
+            MemoryManager::Instance().Deallocate(pString, false);
+    }
+    unsigned short StoredLength() const { return sLen; }
+    const T *QData() const { return pString; }
+    unsigned Length() const { return StoredLength() == 65535 ? unsigned(strlen(QData())) : StoredLength(); }
+    BSStringT(const char *str) : pString(0), sLen(0), sMaxLen(0) { BSStringT_char_1_DynamicMemoryManagementPol_Set(this, str, 0); }
+    void truncate(size_t n) {
+        if (pString && n < Length()) {
+            pString[n] = 0;
+            sLen = static_cast<unsigned short>(n <= 65535 ? n : 65535);
+        }
+    }
+    void replace(size_t n, T ch) {
+        if (pString && n < Length())
+            pString[n] = ch;
+    }
+    static const T *EmptyString() { return str_empty; }
+    const T *c_str() const { return QData() ? QData() : EmptyString(); }
+};
+
+// The allocation call passes the policy object first and writes through the third argument.
+// @f4-second-body 0x140043110
+unsigned __int64 DynamicMemoryManagementPol_char_1_Allocate(DynamicMemoryManagementPol<char, -1> *self, unsigned __int64 uiSize,
+                               char *&arpArray) {
+    const size_t limit = static_cast<size_t>(-1);
+    const size_t size = limit < uiSize ? limit : uiSize;
+    arpArray = static_cast<char *>(MemoryManager::Instance().Allocate(size, 0, false));
+    return arpArray ? size : 0;
+}
+
+// The destination string precedes the source and length limit.
+// @f4-second-body 0x140044040
+bool BSStringT_char_1_DynamicMemoryManagementPol_Set(BSString *self, const char *apString, unsigned __int64 auiMaxLen) {
+    size_t length = apString ? strlen(apString) : 0;
+    if (!auiMaxLen)
+        auiMaxLen = length + 1;
+    else
+        ++auiMaxLen;
+    char *old = self->pString;
+    if (auiMaxLen > self->sMaxLen) {
+        size_t capacity = DynamicMemoryManagementPol_char_1_Allocate(self, auiMaxLen, self->pString);
+        self->sMaxLen = static_cast<unsigned short>(capacity <= 65535 ? capacity : 65535);
+        if (self->sMaxLen < auiMaxLen)
+            auiMaxLen = self->sMaxLen;
+    }
+    if (auiMaxLen <= length)
+        length = auiMaxLen - 1;
+    if (self->pString) {
+        if (apString) {
+            if (self->sMaxLen >= 1) {
+                size_t copied = self->sMaxLen < length ? self->sMaxLen : length;
+                if (apString + length > self->pString && self->pString + copied > apString)
+                    memmove_s(self->pString, copied, apString, length);
+                else
+                    memcpy_s(self->pString, copied, apString, length);
+                self->pString[length] = 0;
+                self->sLen = static_cast<unsigned short>(length <= 65535 ? length : 65535);
+            } else {
+                self->sLen = 0;
+            }
+        } else if (auiMaxLen) {
+            *self->pString = 0;
+            self->sLen = 0;
+        } else {
+            self->pString = 0;
+            self->sLen = self->sMaxLen = 0;
+        }
+        if (old != self->pString && old)
+            MemoryManager::Instance().Deallocate(old, false);
+    }
+    return length != 0;
+}
+
+typedef BSTArray<BSString, BSScrapArrayAllocator> ButtonNames;
+class UIMessage;
+class MessageBoxData;
+class MessageMenuManager;
+enum WARNING_TYPES { kPriorityWarning = 26, kNoWarning = 34 };
+namespace BSStringUtilities {
+bool IsWhitespace(char);
+}
+namespace nsMessageBoxMenu {
+int MessageDataCompare(const MessageBoxData *, const MessageBoxData *);
+}
+// The button copy takes the destination array first and the scrap array by address.
+extern void BSTArray_ctor_MessageBoxMenu(BSTArray<BSString, BSTArrayHeapAllocator> *, const ButtonNames *);
+extern __declspec(thread) unsigned etMemContextS;
+class UI;
+extern UI *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+struct MenuState {
+    char state[0xc5];
+    bool closing, closed;
+    bool IsClosing() const { return closing || closed; }
+    static MenuState *GetInstance();
+};
+extern MenuState *tes_2;
+inline MenuState *MenuState::GetInstance() { return tes_2; }
+
+struct MemoryContext {
+    unsigned previous;
+    MemoryContext(unsigned setting) : previous(etMemContextS) { etMemContextS = setting; }
+    ~MemoryContext() { etMemContextS = previous; }
+};
+class IMessageBoxCallback : public BSIntrusiveRefCounted {
+  public:
+    virtual ~IMessageBoxCallback();
+    void IncRef() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
+};
+class UIMessage {
+  public:
+    virtual ~UIMessage();
+    char state[16];
+
+  protected:
+    UIMessage();
+};
+class MessageBoxData : public UIMessage {
+  public:
+    virtual ~MessageBoxData();
+    static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    BSString header, body;
+    BSTArray<BSString, BSTArrayHeapAllocator> buttonNames;
+    WARNING_TYPES context;
+    IMessageBoxCallback *callback;
+    int priority;
+    bool modal, ensureUnique;
+
+    __forceinline MessageBoxData(const BSString &title, const BSString &text, IMessageBoxCallback *handler,
+                                 WARNING_TYPES warning, const ButtonNames &names, bool isModal, bool unique)
+        : header(title.c_str()), body(text.c_str()) {
+        BSTArray_ctor_MessageBoxMenu(&buttonNames, &names);
+        context = warning;
+        callback = handler;
+        if (handler)
+            handler->IncRef();
+        priority = warning == kPriorityWarning ? 10 : 17;
+        modal = isModal;
+        ensureUnique = unique;
+    }
+};
+struct CallbackReference {
+    IMessageBoxCallback *ptr;
+    CallbackReference(IMessageBoxCallback *p) : ptr(p) {
+        if (p)
+            p->IncRef();
+    }
+    ~CallbackReference() {
+        if (ptr) {
+            unsigned count = ptr->DecRef();
+            if (!count)
+                delete ptr;
+        }
+    }
+};
+struct MessagesArray : BSTArray<MessageBoxData *, BSTArrayHeapAllocator> {
+    MessageBoxData *operator[](unsigned index) const {
+        return static_cast<MessageBoxData *const *>(QBuffer())[index];
+    }
+    __forceinline void insert(MessageBoxData *item) {
+        int first = 0;
+        unsigned position = ~0u;
+        if (size == 0)
+            position = 0;
+        else {
+            int last = static_cast<int>(size) - 1;
+            while (first <= last && position == ~0u) {
+                int mid = first + ((last - first) >> 1);
+                int order = nsMessageBoxMenu::MessageDataCompare(item, (*this)[mid]);
+                if (order > 0)
+                    first = mid + 1;
+                else if (order < 0)
+                    last = mid - 1;
+                else
+                    position = mid;
+            }
+        }
+        if (position == ~0u)
+            position = first;
+        if (position != ~0u) {
+            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
+            if (InsertUninitialized(functor, QBuffer(), QAllocSize(), position, sizeof(item))) {
+                new (static_cast<MessageBoxData **>(QBuffer()) + position) MessageBoxData *(item);
+            }
+        }
+    }
+};
+template <bool Write> struct ScopedMessageLock {
+    BSReadWriteLock *lock;
+    ScopedMessageLock(BSReadWriteLock *p) : lock(p) {
+        if (Write)
+            lock->LockForWrite();
+        else
+            lock->LockForRead();
+    }
+    ~ScopedMessageLock() {
+        if (lock) {
+            if (Write)
+                lock->UnlockWrite();
+            else
+                lock->UnlockRead();
+        }
+    }
+};
+class MessageMenuManager : public BSTSingletonSDM<MessageMenuManager, BSTSingletonSDMOpStaticBuffer> {
+  public:
+    void ShowMessages();
+    BSReadWriteLock MessageRWLock;
+    MessagesArray MessagesA;
+    WARNING_TYPES CurrentWarningContext;
+    bool DisabledWarningsA[34];
+    void Create_VariableButtons(const char *, const char *, IMessageBoxCallback *, WARNING_TYPES,
+                                const ButtonNames &, bool, bool);
+};
+// src: PC_PDB_2019 0x1412ad4e0
+void MessageMenuManager::Create_VariableButtons(const char *apHeaderText, const char *apBodyText,
+                                                IMessageBoxCallback *apCallback,
+                                                WARNING_TYPES aWarningContext,
+                                                const ButtonNames &arButtonNamesA, bool abModal,
+                                                bool aEnsureUnique) {
+    MemoryContext memoryContext(66);
+    CallbackReference callbackRef(apCallback);
+    if (MenuState::GetInstance() && MenuState::GetInstance()->IsClosing())
+        return;
+    bool allowed;
+    {
+        ScopedMessageLock<false> lock(&MessageRWLock);
+        allowed = (MenuState::GetInstance() && !MenuState::GetInstance()->IsClosing()) ||
+                  (BSTSingletonSDMBase_pinstanceS_UIMessageQueue && (MessagesA.size < 20 || aWarningContext == kPriorityWarning) &&
+                   aWarningContext != kNoWarning && !DisabledWarningsA[aWarningContext]);
+    }
+    if (!allowed)
+        return;
+
+    BSString strHeaderText(apHeaderText);
+    BSString strBodyText(apBodyText);
+    size_t length = strBodyText.Length();
+    if (length) {
+        bool trimming = BSStringUtilities::IsWhitespace(strBodyText.c_str()[length - 1]);
+        do {
+            --length;
+            if (trimming && !BSStringUtilities::IsWhitespace(strBodyText.c_str()[length])) {
+                strBodyText.truncate(length + 1);
+                trimming = false;
+            }
+            if (strBodyText.c_str()[length] == '\r')
+                strBodyText.replace(length, ' ');
+        } while (length);
+    }
+    {
+        ScopedMessageLock<true> lock(&MessageRWLock);
+        MessageBoxData *item = new MessageBoxData(strHeaderText, strBodyText, apCallback, aWarningContext,
+                                                  arButtonNamesA, abModal, aEnsureUnique);
+        MessagesA.insert(item);
+    }
+    ShowMessages();
+}
+}   // namespace ns_MessageMenuManager_Create_VariableButtons
+#pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+
 // @f4 0x1412adcb0
 namespace ns_MessageBoxMenu_ctor {
 namespace Scaleform {
@@ -447,7 +735,7 @@ public:
         Scaleform::GFx::Movie::ScaleModeType scaleMode, float backgroundAlpha);
 };
 // The Scaleform manager singleton.  src: PC_PDB_2019 (BSScaleformManager* pinstanceS)
-extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_52;
+extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
 // What a message to a menu asks.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
@@ -463,7 +751,7 @@ public:
     void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
 };
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The alpha of the shaded objects.  src: reasoned
 extern float real_3f800000;
@@ -531,7 +819,7 @@ public:
     BSTEventSource<MenuModeChangeEvent> menuModeChangeEventSource;   // +70
 };
 // The menu system singleton.  src: PC_PDB_2019 (UI* pinstanceS)
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 class MessageBoxData;
 
@@ -555,10 +843,10 @@ MessageBoxMenu::MessageBoxMenu(const UIMessage&)
     : pCurrMessage(0)
 {
     menuFlags |= 0x8018499;
-    BSTSingletonSDMBase_pinstanceS_52->LoadMovie(*this, uiMovie, "MessageBoxMenu", "root1.Menu_mc", Scaleform::GFx::Movie::kNoBorder, 0.0f);
+    BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, uiMovie, "MessageBoxMenu", "root1.Menu_mc", Scaleform::GFx::Movie::kNoBorder, 0.0f);
     BSGFxObject::make_unique_ptr<FXMessageBoxMenu>(filterHolder, menuObj);
     shaderFXObjects.push_back(filterHolder.get());
-    BSTSingletonSDMBase_pinstanceS_26->menuModeChangeEventSource.RegisterSink(this);
+    BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->menuModeChangeEventSource.RegisterSink(this);
 }
 }   // namespace ns_MessageBoxMenu_ctor
 
@@ -629,7 +917,7 @@ public:
     int lastWarningType;   // 28
 };
 
-extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_39;
+extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 
 class MessageBoxMenu
 {
@@ -651,7 +939,7 @@ void MessageBoxMenu::OnButtonPress(unsigned int buttonIndex)
     unsigned char button = 0;
     if (pCurrentMessage)
     {
-        BSTSingletonSDMBase_pinstanceS_39->lastWarningType = pCurrentMessage->warningType;
+        BSTSingletonSDMBase_pinstanceS_MessageMenuManager->lastWarningType = pCurrentMessage->warningType;
         callback = pCurrentMessage->callback;
         button = (unsigned char)buttonIndex;
         UIUtils::PlayMenuSound_PreESM(sMenuOKSoundFile_uValue_str, uMenuPreESMAttenmB_uValue_str);
@@ -1084,12 +1372,12 @@ public:
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

@@ -13,7 +13,7 @@
 #include <intrin.h>
 
 // @f4 0x140074fe0
-namespace ns_lambda_b4f61d57_operator_call_IngredientItem {
+namespace ns_IngredientItem_lambda_b4f61d57_operator_call {
 class ObjectStatusProcessor {
 public:
     virtual ~ObjectStatusProcessor();
@@ -36,10 +36,10 @@ int AccumulateFirstFormStatus(ObjectStatusAccumulator* context, const void* key,
         *context->result &= context->processor->ProcessFirst(object);
     return 1;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_IngredientItem
+}   // namespace ns_IngredientItem_lambda_b4f61d57_operator_call
 
 // @f4 0x140075040
-namespace ns_lambda_8070c6ed_operator_call_IngredientItem {
+namespace ns_IngredientItem_lambda_8070c6ed_operator_call {
 class ObjectStatusProcessor {
 public:
     virtual ~ObjectStatusProcessor();
@@ -62,7 +62,7 @@ int AccumulateSecondFormStatus(ObjectStatusAccumulator* context, const void* key
         *context->result &= context->processor->ProcessSecond(object);
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_IngredientItem
+}   // namespace ns_IngredientItem_lambda_8070c6ed_operator_call
 
 // @f4 0x140075080
 #pragma push_macro("INGREDIENT_BASES")
@@ -404,7 +404,7 @@ int IngredientItem::AddIngredientUse(uint16_t consumed)
 
 // @f4 0x140075540
 namespace ns_IngredientItem_IsKnownFailure {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 extern uint32_t KnownFailures_uiSize;
 extern uint64_t KnownFailures_pTerminator;
@@ -437,7 +437,7 @@ bool IngredientItem::IsKnownFailure(const IngredientItem& arItem1, const Ingredi
     uint64_t key = ((uint64_t)high << 32) | low;
 
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
 
     IngredientFailureEntry* result = nullptr;
     IngredientFailureEntry* table = (IngredientFailureEntry*)KnownFailures_pTable;
@@ -462,41 +462,41 @@ bool IngredientItem::IsKnownFailure(const IngredientItem& arItem1, const Ingredi
 
 // @f4 0x1400755f0
 namespace ns_IngredientItem_AddKnownFailure {
-struct _1400755f0_Form {
+struct Form {
     uint8_t pad00[0x14];
     uint32_t formID;
 };
 
-struct _1400755f0_Entry {
+struct Entry {
     uint64_t key;
-    _1400755f0_Entry* next;
-    __forceinline _1400755f0_Entry(uint64_t k, _1400755f0_Entry* n) : key(k), next(n) {}
+    Entry* next;
+    __forceinline Entry(uint64_t k, Entry* n) : key(k), next(n) {}
 };
 
 extern "C" {
-    void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* pOutHash, uint64_t ullKey, uint32_t uiSeed);
-    void BSTScatterTableBase_Rehash_IngredientItem(void* pBase);
+    void BSCRC32_GenerateCRC_uint64(uint32_t* pOutHash, uint64_t ullKey, uint32_t uiSeed);
+    void BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy(void* pBase);
     extern uint32_t KnownFailures_at_8;
     extern uint32_t KnownFailures_uiSize;
     extern uint32_t KnownFailures_uiFree;
     extern uint32_t KnownFailures_uiLastFree;
-    extern _1400755f0_Entry* KnownFailures_pTerminator;
-    extern _1400755f0_Entry* KnownFailures_pTable;
+    extern Entry* KnownFailures_pTerminator;
+    extern Entry* KnownFailures_pTable;
 }
 
 static __forceinline uint32_t Hash(uint64_t k) {
     uint32_t uiHash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&uiHash, k, 0);
+    BSCRC32_GenerateCRC_uint64(&uiHash, k, 0);
     return uiHash;
 }
 
-static __forceinline _1400755f0_Entry* GetFreeEntry(_1400755f0_Entry* pEntries) {
-    _1400755f0_Entry* pSpare = 0;
+static __forceinline Entry* GetFreeEntry(Entry* pEntries) {
+    Entry* pSpare = 0;
     if (KnownFailures_uiFree) {
         uint32_t uiMask = KnownFailures_uiSize - 1;
         do {
             KnownFailures_uiLastFree = (KnownFailures_uiLastFree - 1) & uiMask;
-            _1400755f0_Entry* pCand = &pEntries[KnownFailures_uiLastFree];
+            Entry* pCand = &pEntries[KnownFailures_uiLastFree];
             if (!pCand->next) {
                 pSpare = pCand;
             }
@@ -506,16 +506,16 @@ static __forceinline _1400755f0_Entry* GetFreeEntry(_1400755f0_Entry* pEntries) 
     return pSpare;
 }
 
-static __forceinline int SetAtIfNotPresent(_1400755f0_Entry* pEntries, uint32_t uiHash, uint64_t k) {
+static __forceinline int SetAtIfNotPresent(Entry* pEntries, uint32_t uiHash, uint64_t k) {
     int result = 0;
     if (pEntries) {
-        _1400755f0_Entry* pSlot = &pEntries[(KnownFailures_uiSize - 1) & uiHash];
+        Entry* pSlot = &pEntries[(KnownFailures_uiSize - 1) & uiHash];
         if (!pSlot->next) {
-            new (pSlot) _1400755f0_Entry(k, KnownFailures_pTerminator);
+            new (pSlot) Entry(k, KnownFailures_pTerminator);
             --KnownFailures_uiFree;
             result = 1;
         } else {
-            _1400755f0_Entry* pCur = pSlot;
+            Entry* pCur = pSlot;
             bool bFound = false;
             do {
                 if (pCur->key == k) {
@@ -527,21 +527,21 @@ static __forceinline int SetAtIfNotPresent(_1400755f0_Entry* pEntries, uint32_t 
             if (bFound) {
                 result = -1;
             } else {
-                _1400755f0_Entry* pSpare = GetFreeEntry(pEntries);
+                Entry* pSpare = GetFreeEntry(pEntries);
                 if (pSpare) {
                     uint32_t uiHomeHash = Hash(pSlot->key);
-                    _1400755f0_Entry* pHome = &pEntries[(KnownFailures_uiSize - 1) & uiHomeHash];
+                    Entry* pHome = &pEntries[(KnownFailures_uiSize - 1) & uiHomeHash];
                     if (pSlot == pHome) {
-                        new (pSpare) _1400755f0_Entry(k, pSlot->next);
+                        new (pSpare) Entry(k, pSlot->next);
                         pSlot->next = pSpare;
                     } else {
-                        _1400755f0_Entry* pPrev = pHome;
+                        Entry* pPrev = pHome;
                         while (pPrev->next != pSlot) {
                             pPrev = pPrev->next;
                         }
-                        memcpy_s(pSpare, sizeof(_1400755f0_Entry), pSlot, sizeof(_1400755f0_Entry));
+                        memcpy_s(pSpare, sizeof(Entry), pSlot, sizeof(Entry));
                         pPrev->next = pSpare;
-                        new (pSlot) _1400755f0_Entry(k, KnownFailures_pTerminator);
+                        new (pSlot) Entry(k, KnownFailures_pTerminator);
                     }
                     result = 1;
                 }
@@ -553,7 +553,7 @@ static __forceinline int SetAtIfNotPresent(_1400755f0_Entry* pEntries, uint32_t 
 
 // Records a known failed ingredient pair in the global failure scatter set.
 // src: PC_PDB_2019 0x1400755f0
-void AddKnownFailure(_1400755f0_Form* pA, _1400755f0_Form* pB) {
+void AddKnownFailure(Form* pA, Form* pB) {
     uint32_t idA = pA->formID;
     uint32_t idB = pB->formID;
     if (idA < idB) {
@@ -564,7 +564,7 @@ void AddKnownFailure(_1400755f0_Form* pA, _1400755f0_Form* pB) {
     uint64_t key = (static_cast<uint64_t>(idA) << 32) | idB;
     uint32_t uiHash = Hash(key);
     while (!SetAtIfNotPresent(KnownFailures_pTable, uiHash, key)) {
-        BSTScatterTableBase_Rehash_IngredientItem(&KnownFailures_at_8);
+        BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy(&KnownFailures_at_8);
     }
 }
 }   // namespace ns_IngredientItem_AddKnownFailure
@@ -603,7 +603,7 @@ struct IngredientPairSet {
     unsigned int unk00, capacity, freeCount;
 };
 extern IngredientPairSet KnownFailures_at_8;
-void BSTScatterTableBase_ForEachImpl_IngredientItem(IngredientPairSet* pairs, SetForEachShimFunctor* visitor);
+void BSTScatterTableBase_ForEachImpl_ItemPairSaver(IngredientPairSet* pairs, SetForEachShimFunctor* visitor);
 
 class IngredientItem {
 public:
@@ -616,7 +616,7 @@ void IngredientItem::SaveSharedData(BGSSaveGameBuffer* apSaveGameBuffer) {
     apSaveGameBuffer->SaveData(&uisize, sizeof(uisize), 0);
     ItemPairSaver pairsaver = {apSaveGameBuffer};
     SetForEachShimFunctor shim = {pairsaver};
-    BSTScatterTableBase_ForEachImpl_IngredientItem(&KnownFailures_at_8, &shim);
+    BSTScatterTableBase_ForEachImpl_ItemPairSaver(&KnownFailures_at_8, &shim);
 }
 }   // namespace ns_IngredientItem_SaveSharedData
 
@@ -807,7 +807,7 @@ public:
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, K, BSTSetKeyValuePolicy> >, 8> > table;
 };
 
-extern BSTSet<uint64_t> KnownFailures_2;
+extern BSTSet<uint64_t> KnownFailures;
 
 void IngredientItem::LoadSharedData(BGSLoadGameBuffer* apLoadGameBuffer)
 {
@@ -819,7 +819,7 @@ void IngredientItem::LoadSharedData(BGSLoadGameBuffer* apLoadGameBuffer)
         apLoadGameBuffer->LoadFormID(iitem1);
         unsigned int iitem2 = 0;
         apLoadGameBuffer->LoadFormID(iitem2);
-        KnownFailures_2.table.Insert((static_cast<uint64_t>(iitem1) << 32) | iitem2);
+        KnownFailures.table.Insert((static_cast<uint64_t>(iitem1) << 32) | iitem2);
     }
 }
 }   // namespace ns_IngredientItem_LoadSharedData
@@ -908,7 +908,7 @@ typedef BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, unsigned _
 
 class BGSLoadGameBuffer;
 
-extern UInt64SetKernel KnownFailures_2;   // IngredientItem's shared set of 64-bit keys
+extern UInt64SetKernel KnownFailures;   // IngredientItem's shared set of 64-bit keys
 
 // src: PC_PDB_2019 (IngredientItem, reduced)
 class IngredientItem
@@ -920,7 +920,7 @@ public:
 // src: PC_PDB_2019 0x140075a10 (Shared/Magic/IngredientItem.cpp): on revert, forgets the shared data set.
 void IngredientItem::RevertSharedData(BGSLoadGameBuffer* apBuffer)
 {
-    KnownFailures_2.Clear();
+    KnownFailures.Clear();
 }
 }   // namespace ns_IngredientItem_RevertSharedData
 
@@ -1109,7 +1109,7 @@ void* IngredientItem_GetAssociatedSkill() { void* p = BSTSingletonImplicit_Actor
 
 // @f4 0x140075c70
 namespace ns_IngredientItem_InitFromChunk {
-extern "C" void TESFile_GetChunkData_void_u_int(void* destination, const void* data, uint32_t count);
+extern "C" void TESFile_GetChunkData_uint(void* destination, const void* data, uint32_t count);
 
 // src: reasoned name
 void CopyReportedData(void* source, void* destination)
@@ -1121,7 +1121,7 @@ void CopyReportedData(void* source, void* destination)
         (*static_cast<void***>(source))[0x410 / sizeof(void*)])(source);
     const void* data = reinterpret_cast<GetData>(
         (*static_cast<void***>(source))[0x408 / sizeof(void*)])(source);
-    TESFile_GetChunkData_void_u_int(destination, data, static_cast<uint32_t>(count));
+    TESFile_GetChunkData_uint(destination, data, static_cast<uint32_t>(count));
 }
 }   // namespace ns_IngredientItem_InitFromChunk
 
@@ -1169,7 +1169,7 @@ struct IngredientItem : MagicItem,
                         BGSEquipType,
                         BGSDestructibleObjectForm,
                         BGSPickupPutdownSounds {};
-extern void TESFile_GetChunkData_void_u_int(TESFile *, void *, unsigned);
+extern void TESFile_GetChunkData_uint(TESFile *, void *, unsigned);
 extern void TESForm_LoadData(IngredientItem *, TESFile *, void *, unsigned short);
 extern void TESModel_LoadModelChunk(BGSModelMaterialSwap *, TESFile *);
 extern void TESTexture_LoadTextureChunk(TESIcon *, TESFile *);
@@ -1184,7 +1184,7 @@ void LoadIngredientChunk(IngredientItem *item, TESFile *file, int type) {
     break;
   case 'CDOM': {
     float color = 0.0f;
-    TESFile_GetChunkData_void_u_int(file, &color, sizeof(color));
+    TESFile_GetChunkData_uint(file, &color, sizeof(color));
     static_cast<BGSModelMaterialSwap *>(item)->colorRemapping = color;
     break;
   }
@@ -1201,14 +1201,14 @@ void LoadIngredientChunk(IngredientItem *item, TESFile *file, int type) {
     break;
   case 'MANY': {
     unsigned formID = 0;
-    TESFile_GetChunkData_void_u_int(file, &formID, sizeof(formID));
+    TESFile_GetChunkData_uint(file, &formID, sizeof(formID));
     item->pickupSound =
         reinterpret_cast<void *>(static_cast<unsigned __int64>(formID));
     break;
   }
   case 'MANZ': {
     unsigned formID = 0;
-    TESFile_GetChunkData_void_u_int(file, &formID, sizeof(formID));
+    TESFile_GetChunkData_uint(file, &formID, sizeof(formID));
     item->dropSound =
         reinterpret_cast<void *>(static_cast<unsigned __int64>(formID));
     break;
@@ -1218,13 +1218,13 @@ void LoadIngredientChunk(IngredientItem *item, TESFile *file, int type) {
     break;
   case 'PYTE': {
     unsigned formID = 0;
-    TESFile_GetChunkData_void_u_int(file, &formID, sizeof(formID));
+    TESFile_GetChunkData_uint(file, &formID, sizeof(formID));
     item->setSlot(formID);
     break;
   }
   case 'SDOM': {
     unsigned formID = 0;
-    TESFile_GetChunkData_void_u_int(file, &formID, sizeof(formID));
+    TESFile_GetChunkData_uint(file, &formID, sizeof(formID));
     static_cast<BGSModelMaterialSwap *>(item)->materialSwap =
         reinterpret_cast<void *>(static_cast<unsigned __int64>(formID));
     break;
@@ -1244,74 +1244,74 @@ void IngredientItem_CopyMagicItemData(void* self, void* other) {
 }   // namespace ns_IngredientItem_CopyMagicItemData
 
 // @f4 0x140076000
-namespace ns_lambda_6d84c717_ctor {
+namespace ns_IngredientItem_lambda_6d84c717_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_6d84c717_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* IngredientItem_lambda_6d84c717_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_6d84c717_ctor
+}   // namespace ns_IngredientItem_lambda_6d84c717_ctor
 
 // @f4 0x140076010
-namespace ns_lambda_6d84c717_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_IngredientItem_lambda_6d84c717_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_6d84c717_operator_call(const uint32_t& key, void* const& item)
+bool IngredientItem_lambda_6d84c717_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_6d84c717_operator_call
+}   // namespace ns_IngredientItem_lambda_6d84c717_operator_call
 
 // @f4 0x140076090
-namespace ns_lambda_715864e0_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_IngredientItem_lambda_715864e0_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_715864e0_operator_call(const uint32_t& key, void* const& item)
+bool IngredientItem_lambda_715864e0_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_715864e0_operator_call
+}   // namespace ns_IngredientItem_lambda_715864e0_operator_call
 
 // @f4 0x140076120
-namespace ns_lambda_b2e6bb4f_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_IngredientItem_lambda_b2e6bb4f_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_b2e6bb4f_operator_call(void*, void* entry)
+bool IngredientItem_lambda_b2e6bb4f_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_b2e6bb4f_operator_call
+}   // namespace ns_IngredientItem_lambda_b2e6bb4f_operator_call
 
 // @f4 0x140076140
-namespace ns_lambda_b2e6bb4f_helper_func_cdecl {
+namespace ns_IngredientItem_lambda_b2e6bb4f_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_b2e6bb4f_helper_func_cdecl(void** handle)
+bool IngredientItem_lambda_b2e6bb4f_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_b2e6bb4f_helper_func_cdecl
+}   // namespace ns_IngredientItem_lambda_b2e6bb4f_helper_func_cdecl
 
 // @f4 0x140076170
-namespace ns_lambda_e72fb014_operator_call {
+namespace ns_IngredientItem_lambda_e72fb014_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1319,26 +1319,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_e72fb014_operator_call(void* context, ManagedObject* const& object)
+bool IngredientItem_lambda_e72fb014_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_e72fb014_operator_call
+}   // namespace ns_IngredientItem_lambda_e72fb014_operator_call
 
 // @f4 0x1400761c0
-namespace ns_lambda_e72fb014_helper_func_cdecl {
+namespace ns_IngredientItem_lambda_e72fb014_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1346,62 +1346,62 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_e72fb014_helper_func_cdecl(ManagedObject* const& object)
+bool IngredientItem_lambda_e72fb014_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_e72fb014_helper_func_cdecl
+}   // namespace ns_IngredientItem_lambda_e72fb014_helper_func_cdecl
 
 // @f4 0x140076220
-namespace ns_BSCRC32_CRC_unsigned_int64_u_int64_u_int {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(void*, void*, uint32_t);
+namespace ns_BSCRC32_CRC_unsigned_int64_IngredientItem {
+void BSCRC32_GenerateCRC_uint64(void*, void*, uint32_t);
 
-uint32_t BSCRC32_CRC_unsigned_int64_u_int64_u_int(void** self, uint32_t v)
+uint32_t BSCRC32_CRC_unsigned_int64_IngredientItem(void** self, uint32_t v)
 {
     uint32_t out;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&out, *self, v);
+    BSCRC32_GenerateCRC_uint64(&out, *self, v);
     return out;
 }
-}   // namespace ns_BSCRC32_CRC_unsigned_int64_u_int64_u_int
+}   // namespace ns_BSCRC32_CRC_unsigned_int64_IngredientItem
 
 // @f4 0x140076240
-namespace ns_BSCRC32_CRC_unsigned_int64_u_int64_u_int_BSIntToType_8 {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t*, uint64_t, uint32_t);
+namespace ns_BSCRC32_CRC_unsigned_int64_BSIntToType {
+void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
 // Scales the value the source points at and returns the result.
-uint32_t BSCRC32_CRC_unsigned_int64_u_int64_u_int_BSIntToType_8(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_unsigned_int64_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
 {
     uint32_t value;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&value, *source, scale);
+    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
     return value;
 }
-}   // namespace ns_BSCRC32_CRC_unsigned_int64_u_int64_u_int_BSIntToType_8
+}   // namespace ns_BSCRC32_CRC_unsigned_int64_BSIntToType
 
 // @f4 0x140076260
 namespace ns_BSTSetBase_ForEach_ItemPairSaver {
-void BSTScatterTableBase_ForEachImpl_IngredientItem(uint64_t* next, uint64_t* value);
+void BSTScatterTableBase_ForEachImpl_ItemPairSaver(uint64_t* next, uint64_t* value);
 
 void BSTSetBase_ForEach_ItemPairSaver(uint64_t* object, uint64_t value)
 {
     uint64_t copy = value;
-    BSTScatterTableBase_ForEachImpl_IngredientItem(object + 1, &copy);
+    BSTScatterTableBase_ForEachImpl_ItemPairSaver(object + 1, &copy);
 }
 }   // namespace ns_BSTSetBase_ForEach_ItemPairSaver
 
 // @f4 0x140076280
-namespace ns_BSTScatterTableBase_ForEachImpl_IngredientItem {
+namespace ns_BSTScatterTableBase_ForEachImpl_ItemPairSaver {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
 public:
@@ -1459,7 +1459,7 @@ public:
 class BGSSaveGameBuffer {
 public:
     // BGSSaveGameBuffer::SaveFormID  // src: modding community (Buffout 4 PDB)
-    void BGSSaveGameBuffer_SaveFormID_u_int_u_int(uint32_t formID, uint32_t flags);
+    void BGSSaveGameBuffer_SaveFormID(uint32_t formID, uint32_t flags);
 };
 
 // A hash table: a set of pairs of form ids.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
@@ -1473,7 +1473,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<BSTSetBase<BSTSetTraits<unsigned___int64,BSTScatterTableDefaultHashPolicy,BSTS  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_IngredientItem(F& functor);
+    void BSTScatterTableBase_ForEachImpl_ItemPairSaver(F& functor);
 
     uint32_t pad00;
     uint32_t capacity;
@@ -1487,8 +1487,8 @@ struct ItemPairSaver {
     void operator()(const uint64_t& pair)
     {
         uint64_t ids = pair;
-        buffer->BGSSaveGameBuffer_SaveFormID_u_int_u_int(uint32_t(ids >> 32), 0);
-        buffer->BGSSaveGameBuffer_SaveFormID_u_int_u_int(uint32_t(ids), 0);
+        buffer->BGSSaveGameBuffer_SaveFormID(uint32_t(ids >> 32), 0);
+        buffer->BGSSaveGameBuffer_SaveFormID(uint32_t(ids), 0);
     }
 
     BGSSaveGameBuffer* buffer;
@@ -1510,7 +1510,7 @@ struct SetForEachShimFunctor {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void ItemPairSet::BSTScatterTableBase_ForEachImpl_IngredientItem<SetForEachShimFunctor<ItemPairSaver>>(SetForEachShimFunctor<ItemPairSaver>& functor)
+void ItemPairSet::BSTScatterTableBase_ForEachImpl_ItemPairSaver<SetForEachShimFunctor<ItemPairSaver>>(SetForEachShimFunctor<ItemPairSaver>& functor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -1535,10 +1535,10 @@ void ItemPairSet::BSTScatterTableBase_ForEachImpl_IngredientItem<SetForEachShimF
         } while (entry < last && !entry->next);
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_IngredientItem
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_ItemPairSaver
 
 // @f4 0x1400763a0
-namespace ns_BSTScatterTableBase_KillTable_IngredientItem {
+namespace ns_BSTScatterTableBase_KillTable_uint64_BSTSetKeyValuePolicy {
 struct HashSlot
 {
     uint64_t value;
@@ -1572,7 +1572,7 @@ inline void FreeSlots(HashSlot* slots)
 
 typedef void (*ClearSlot)(HashSlot* value, HashSlot* storage);
 
-void BSTScatterTableBase_KillTable_IngredientItem(HashTable* table, ClearSlot clear, bool releaseStorage)
+void BSTScatterTableBase_KillTable_uint64_BSTSetKeyValuePolicy(HashTable* table, ClearSlot clear, bool releaseStorage)
 {
     HashSlot* slot = table->slots;
     if (slot)
@@ -1604,10 +1604,10 @@ void BSTScatterTableBase_KillTable_IngredientItem(HashTable* table, ClearSlot cl
     table->freeCount = table->capacity;
     table->nextFree = table->capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_IngredientItem
+}   // namespace ns_BSTScatterTableBase_KillTable_uint64_BSTSetKeyValuePolicy
 
 // @f4 0x140076460
-namespace ns_BSTScatterTableKernel_SetAt_IngredientItem {
+namespace ns_BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor {
 struct ScatterEntry {
     uint64_t key;
     ScatterEntry* next;
@@ -1617,8 +1617,8 @@ struct ScatterEntry {
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableEntry_u_int64_u_int64_BSTSetKeyValuePolicy(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_uint64_BSTSetKeyValuePolicy(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -1650,10 +1650,10 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint6
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTScatterTableEntry_u_int64_u_int64_BSTSetKeyValuePolicy(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_uint64_BSTSetKeyValuePolicy(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) ScatterEntry(*key, entry->next);
@@ -1673,10 +1673,10 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint6
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_IngredientItem
+}   // namespace ns_BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor
 
 // @f4 0x140076590
-namespace ns_BSTScatterTableBase_SetAtImpl_IngredientItem {
+namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BSTSetKeyValuePolicy_BSTScatterTableKernel {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -1685,21 +1685,21 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_IngredientItem(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_IngredientItem(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_IngredientItem(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_uint64_BSTSetKeyValuePolicy_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_IngredientItem(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_IngredientItem(table);
+    while (!BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_IngredientItem
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BSTSetKeyValuePolicy_BSTScatterTableKernel
 
 // @f4 0x140076700
 namespace ns_ConcreteFormFactory_IngredientItem_33_ctor {
@@ -1754,7 +1754,7 @@ ConcreteObjectFormFactory<IngredientItem, 33, 5, 1>::ConcreteObjectFormFactory(c
 }   // namespace ns_ConcreteObjectFormFactory_IngredientItem_33_5_1_ctor
 
 // @f4 0x1400767c0
-namespace ns_BSTScatterTableBase_dtor_IngredientItem {
+namespace ns_BSTScatterTableBase_dtor_uint64_BSTSetKeyValuePolicy {
 // Empties a scatter table whose entries hold one item (a set: the item is both key and value): destroys the item of
 // every used entry, frees the entry array and resets the counts.
 
@@ -1783,7 +1783,7 @@ public:
         Entry* next;
     };
 
-    void BSTScatterTableBase_dtor_IngredientItem();
+    void BSTScatterTableBase_dtor_uint64_BSTSetKeyValuePolicy();
 
     unsigned char unknown000[4];
     uint32_t capacity;
@@ -1793,9 +1793,9 @@ public:
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_IngredientItem(void* key, void* value);  // destroys an entry's key and value
+void BSTScatterTableKernel_NoOpFunctor_uint64_BSTSetKeyValuePolicy(void* key, void* value);  // destroys an entry's key and value
 
-void ScatterTable::BSTScatterTableBase_dtor_IngredientItem()
+void ScatterTable::BSTScatterTableBase_dtor_uint64_BSTSetKeyValuePolicy()
 {
     if (entries)
     {
@@ -1805,7 +1805,7 @@ void ScatterTable::BSTScatterTableBase_dtor_IngredientItem()
         {
             if (entry->next)
             {
-                BSTScatterTableKernel_NoOpFunctor_IngredientItem(entry->item, entry->item);
+                BSTScatterTableKernel_NoOpFunctor_uint64_BSTSetKeyValuePolicy(entry->item, entry->item);
                 entry->next = 0;
             }
             ++entry;
@@ -1823,7 +1823,7 @@ void ScatterTable::BSTScatterTableBase_dtor_IngredientItem()
         freeIndex = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_IngredientItem
+}   // namespace ns_BSTScatterTableBase_dtor_uint64_BSTSetKeyValuePolicy
 
 // @f4 0x1400768f0
 namespace ns_ConcreteFormFactory_IngredientItem_33_dtor {
@@ -1894,15 +1894,15 @@ struct IdHalfSource
     IdHalfCarrier* carrier;   // 0x00
 };
 
-void BGSSaveGameBuffer_SaveFormID_u_int_u_int(void* target, uint32_t value, uint32_t reserved);
+void BGSSaveGameBuffer_SaveFormID(void* target, uint32_t value, uint32_t reserved);
 
 // Splits the id found through the carrier into its two halves and hands each to the target.
 int32_t BSTSetBase_SetForEachShimFunctor_ItemPairSaver_operator_call(IdHalfSource* source, uint64_t* id)
 {
     IdHalfCarrier* carrier = source->carrier;
     uint64_t value = *id;
-    BGSSaveGameBuffer_SaveFormID_u_int_u_int(carrier->target, (uint32_t)(value >> 32), 0);
-    BGSSaveGameBuffer_SaveFormID_u_int_u_int(carrier->target, (uint32_t)value, 0);
+    BGSSaveGameBuffer_SaveFormID(carrier->target, (uint32_t)(value >> 32), 0);
+    BGSSaveGameBuffer_SaveFormID(carrier->target, (uint32_t)value, 0);
     return 1;
 }
 }   // namespace ns_BSTSetBase_SetForEachShimFunctor_ItemPairSaver_operator_call
@@ -1915,13 +1915,13 @@ struct IdCarrier
     void* target;   // 0x00
 };
 
-void BGSSaveGameBuffer_SaveFormID_u_int_u_int(void* target, uint32_t value, uint32_t reserved);
+void BGSSaveGameBuffer_SaveFormID(void* target, uint32_t value, uint32_t reserved);
 
 // Splits the id into its two halves and hands each to the target.
 int32_t ItemPairSaver_operator_call(IdCarrier* carrier, uint64_t id)
 {
-    BGSSaveGameBuffer_SaveFormID_u_int_u_int(carrier->target, (uint32_t)(id >> 32), 0);
-    BGSSaveGameBuffer_SaveFormID_u_int_u_int(carrier->target, (uint32_t)id, 0);
+    BGSSaveGameBuffer_SaveFormID(carrier->target, (uint32_t)(id >> 32), 0);
+    BGSSaveGameBuffer_SaveFormID(carrier->target, (uint32_t)id, 0);
     return 1;
 }
 }   // namespace ns_ItemPairSaver_operator_call
@@ -2207,7 +2207,7 @@ template void InstantiateVtable<IngredientItem>();
 }   // namespace ns_IngredientItem_vector_deleting_dtor_8
 
 // @f4 0x140076ac0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_IngredientItem {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_uint64_BSTSetKeyValuePolicy {
 // MemoryManager: the game's heap.
 class MemoryManager {
 public:
@@ -2234,11 +2234,11 @@ struct Unsigned___int64SetEntry {
     Unsigned___int64SetEntry* next;
 
     // BSTScatterTableEntry::`scalar deleting destructor'  // src: modding community (Buffout 4 PDB)
-    Unsigned___int64SetEntry* BSTScatterTableEntry_scalar_deleting_dtor_IngredientItem(uint32_t flags);
+    Unsigned___int64SetEntry* BSTScatterTableEntry_scalar_deleting_dtor_uint64_BSTSetKeyValuePolicy(uint32_t flags);
 };
 
 // Destroys the entry (it only clears its link) and frees it when bit 0 of flags is set.
-Unsigned___int64SetEntry* Unsigned___int64SetEntry::BSTScatterTableEntry_scalar_deleting_dtor_IngredientItem(uint32_t flags)
+Unsigned___int64SetEntry* Unsigned___int64SetEntry::BSTScatterTableEntry_scalar_deleting_dtor_uint64_BSTSetKeyValuePolicy(uint32_t flags)
 {
     next = nullptr;
     if (flags & 1) {
@@ -2246,7 +2246,7 @@ Unsigned___int64SetEntry* Unsigned___int64SetEntry::BSTScatterTableEntry_scalar_
     }
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_IngredientItem
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_uint64_BSTSetKeyValuePolicy
 
 // @f4 0x140076b10
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
@@ -2338,20 +2338,20 @@ void* IngredientItem::IngredientItem_scalar_deleting_dtor(unsigned int flags)
 }   // namespace ns_IngredientItem_scalar_deleting_dtor
 
 // @f4 0x140076c60
-namespace ns_BSTScatterTableHeapAllocator_Allocate_IngredientItem {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_uint64_BSTSetKeyValuePolicy {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_IngredientItem(void*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_uint64_BSTSetKeyValuePolicy(void*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, static_cast<uint64_t>(count) * 16, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_IngredientItem
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_uint64_BSTSetKeyValuePolicy
 
 // @f4 0x140076d50
 namespace ns_ConcreteFormFactory_IngredientItem_33_Create {
@@ -2392,7 +2392,7 @@ IngredientItem* ConcreteFormFactory<IngredientItem, static_cast<ENUM_FORM_ID>(33
 }   // namespace ns_ConcreteFormFactory_IngredientItem_33_Create
 
 // @f4 0x140076da0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSTScatterTableEntry_u_int64_u_int64_BSTSetKeyValuePolicy {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint64_BSTSetKeyValuePolicy {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -2407,37 +2407,37 @@ void FreeAllocatorEntry(void*, void* allocation)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSTScatterTableEntry_u_int64_u_int64_BSTSetKeyValuePolicy
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint64_BSTSetKeyValuePolicy
 
 // @f4 0x140076e70
-namespace ns_BSTScatterTableBase_GetAtImpl_IngredientItem {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+namespace ns_BSTScatterTableBase_GetAtImpl_uint64_BSTSetKeyValuePolicy {
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
-struct _140076e70_Entry {
+struct Entry {
     uint64_t val;
-    _140076e70_Entry* next;
+    Entry* next;
 };
 
-struct _140076e70_Table {
+struct Table {
     uint32_t f00;
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t f0c;
-    _140076e70_Entry* sentinel;
+    Entry* sentinel;
     uint64_t f18;
-    _140076e70_Entry* entries;
+    Entry* entries;
 
     // Looks up a 64-bit key in the scatter table and stores it on hit.
     // src: reasoned name
     bool Find(const uint64_t* key, uint64_t* out);
 };
 
-bool _140076e70_Table::Find(const uint64_t* key, uint64_t* out) {
+bool Table::Find(const uint64_t* key, uint64_t* out) {
     uint32_t h;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&h, *key, 0);
-    _140076e70_Entry* found = 0;
+    BSCRC32_GenerateCRC_uint64(&h, *key, 0);
+    Entry* found = 0;
     if (entries) {
-        _140076e70_Entry* cur = &entries[h & (capacity - 1)];
+        Entry* cur = &entries[h & (capacity - 1)];
         if (cur && cur->next) {
             uint64_t k = *key;
             do {
@@ -2455,7 +2455,7 @@ bool _140076e70_Table::Find(const uint64_t* key, uint64_t* out) {
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_IngredientItem
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_uint64_BSTSetKeyValuePolicy
 
 // @f4 0x140076f00
 namespace ns_IngredientItem_GetCastingType {
@@ -2512,17 +2512,17 @@ unsigned int IngredientItem_GetChunkID(const IngredientItem*)
 }   // namespace ns_IngredientItem_GetChunkID
 
 // @f4 0x140076f40
-namespace ns_IngredientItem_GetData_IngredientItem {
+namespace ns_IngredientItem_GetData {
 struct Obj { char m_pad[1]; };
-Obj* IngredientItem_GetData_IngredientItem(Obj* self) { return (Obj*)((char*)self + 0x178); }
-}   // namespace ns_IngredientItem_GetData_IngredientItem
+Obj* IngredientItem_GetData(Obj* self) { return (Obj*)((char*)self + 0x178); }
+}   // namespace ns_IngredientItem_GetData
 
 // @f4 0x140076f50
-namespace ns_IngredientItem_GetData_IngredientItem_2 {
-void *IngredientItem_GetData_IngredientItem_2(void *object) {
+namespace ns_IngredientItem_GetData_2 {
+void *IngredientItem_GetData_2(void *object) {
   return static_cast<char *>(object) + 0x178;
 }
-}   // namespace ns_IngredientItem_GetData_IngredientItem_2
+}   // namespace ns_IngredientItem_GetData_2
 
 // @f4 0x140076f60
 namespace ns_IngredientItem_GetDataSize {
@@ -2581,8 +2581,8 @@ bool TestFlag(void* self, unsigned int bit)
 }   // namespace ns_IngredientItem_GetIngredientEffectLearned
 
 // @f4 0x140076fb0
-namespace ns_BSTSetBase_GetIsElement_u_int64 {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+namespace ns_BSTSetBase_GetIsElement_uint64 {
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 struct ScatterEntry { uint64_t key; ScatterEntry* next; };
 
@@ -2597,7 +2597,7 @@ struct ScatterTable {
     __forceinline ScatterEntry* find(const uint64_t& key)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, key, 0);
         ScatterEntry* result = 0;
         if (entries) {
             ScatterEntry* e = &entries[hash & (capacity - 1)];
@@ -2622,7 +2622,7 @@ bool ScatterSetContains(Owner* owner, const uint64_t& key)
 {
     return owner->table.find(key) ? true : false;
 }
-}   // namespace ns_BSTSetBase_GetIsElement_u_int64
+}   // namespace ns_BSTSetBase_GetIsElement_uint64
 
 // @f4 0x140077040
 namespace ns_IngredientItem_GetMaxEffectCount {
@@ -2635,7 +2635,7 @@ unsigned int IngredientItem_GetMaxEffectCount(const IngredientItem*)
 }   // namespace ns_IngredientItem_GetMaxEffectCount
 
 // @f4 0x140077050
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSTScatterTableEntry_u_int64_u_int64_BSTSetKeyValuePolicy {
+namespace ns_BSTScatterTableKernel_GetNewEntry_uint64_BSTSetKeyValuePolicy {
 struct HashEntry
 {
     uint64_t value;     // 00
@@ -2651,7 +2651,7 @@ struct HashTable
 };
 
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableEntry_u_int64_u_int64_BSTSetKeyValuePolicy(HashTable* table, HashEntry* entries)
+HashEntry* BSTScatterTableKernel_GetNewEntry_uint64_BSTSetKeyValuePolicy(HashTable* table, HashEntry* entries)
 {
     HashEntry* result = 0;
     if (table->freeCount != 0) {
@@ -2667,7 +2667,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableEntry_u_int64_u_int6
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTScatterTableEntry_u_int64_u_int64_BSTSetKeyValuePolicy
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint64_BSTSetKeyValuePolicy
 
 // @f4 0x1400770a0
 namespace ns_ConcreteObjectFormFactory_IngredientItem_33_5_1_GetObjectCategory {
@@ -2708,8 +2708,8 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_IngredientItem_33_5_1_GetObject
 }   // namespace ns_ConcreteObjectFormFactory_IngredientItem_33_5_1_GetObjectType
 
 // @f4 0x1400770d0
-namespace ns_BSTScatterTableKernel_GetOccupied_IngredientItem {
-// BSTScatterTableKernel_GetOccupied_IngredientItem: the first entry in [a_begin, a_end) whose pointer at +0x08 is set (a_end when none is).
+namespace ns_BSTScatterTableKernel_GetOccupied_uint64_BSTSetKeyValuePolicy {
+// BSTScatterTableKernel_GetOccupied_uint64_BSTSetKeyValuePolicy: the first entry in [a_begin, a_end) whose pointer at +0x08 is set (a_end when none is).
 // src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
 struct Entry {
     uint64_t unk00;  // 00
@@ -2722,14 +2722,14 @@ static bool IsEmpty(const Entry* a_it, const Entry* a_end)
     return a_it < a_end && a_it->value == 0;
 }
 
-Entry* BSTScatterTableKernel_GetOccupied_IngredientItem(Entry* a_begin, Entry* a_end)
+Entry* BSTScatterTableKernel_GetOccupied_uint64_BSTSetKeyValuePolicy(Entry* a_begin, Entry* a_end)
 {
     while (IsEmpty(a_begin, a_end)) {
         ++a_begin;
     }
     return a_begin;
 }
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_IngredientItem
+}   // namespace ns_BSTScatterTableKernel_GetOccupied_uint64_BSTSetKeyValuePolicy
 
 // @f4 0x1400770f0
 namespace ns_BGSLoadFormData_GetOldChangeFlags {
@@ -2771,11 +2771,11 @@ unsigned int IngredientItem_GetSpellType(const IngredientItem*)
 
 // @f4 0x140077120
 namespace ns_BSTScatterTableDefaultHashPolicy_unsigned_int64_Hash {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(void*, void*, int);
+void BSCRC32_GenerateCRC_uint64(void*, void*, int);
 uint32_t BSTScatterTableDefaultHashPolicy_unsigned_int64_Hash(void*, void** p)
 {
     uint32_t out;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&out, *p, 0);
+    BSCRC32_GenerateCRC_uint64(&out, *p, 0);
     return out;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_unsigned_int64_Hash
@@ -2792,20 +2792,20 @@ uint32_t IngredientItem_IsFood(S* self)
 }   // namespace ns_IngredientItem_IsFood
 
 // @f4 0x1400771e0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_IngredientItem {
-void BSTScatterTableKernel_NoOpFunctor_IngredientItem()
+namespace ns_BSTScatterTableKernel_NoOpFunctor_uint64_BSTSetKeyValuePolicy {
+void BSTScatterTableKernel_NoOpFunctor_uint64_BSTSetKeyValuePolicy()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_IngredientItem
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint64_BSTSetKeyValuePolicy
 
 // @f4 0x1400771f0
-namespace ns_BSTScatterTableEntry_QKey_IngredientItem {
+namespace ns_BSTScatterTableEntry_QKey_uint64_BSTSetKeyValuePolicy {
 // Returns the object pointer unchanged.
-void* BSTScatterTableEntry_QKey_IngredientItem(void* object)
+void* BSTScatterTableEntry_QKey_uint64_BSTSetKeyValuePolicy(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_IngredientItem
+}   // namespace ns_BSTScatterTableEntry_QKey_uint64_BSTSetKeyValuePolicy
 
 // @f4 0x140077200
 namespace ns_BSTSetKeyValuePolicy_unsigned_int64_unsigned_int64_QKey {
@@ -2817,16 +2817,16 @@ void* BSTSetKeyValuePolicy_unsigned_int64_unsigned_int64_QKey(void* object)
 }   // namespace ns_BSTSetKeyValuePolicy_unsigned_int64_unsigned_int64_QKey
 
 // @f4 0x140077210
-namespace ns_BSTSetBase_QSize_IngredientItem {
+namespace ns_BSTSetBase_QSize_uint64 {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
-int BSTSetBase_QSize_IngredientItem(const int* bounds)
+int BSTSetBase_QSize_uint64(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTSetBase_QSize_IngredientItem
+}   // namespace ns_BSTSetBase_QSize_uint64
 
 // @f4 0x140077220
-namespace ns_BSTScatterTableBase_QSizeImpl_IngredientItem {
+namespace ns_BSTScatterTableBase_QSizeImpl_uint64_BSTSetKeyValuePolicy {
 // src: reasoned name (returns the difference between two counters stored four
 // bytes apart in the same object)
 struct CountPair
@@ -2836,32 +2836,32 @@ struct CountPair
     int unk08;
 };
 
-int BSTScatterTableBase_QSizeImpl_IngredientItem(CountPair* counts)
+int BSTScatterTableBase_QSizeImpl_uint64_BSTSetKeyValuePolicy(CountPair* counts)
 {
     return counts->unk04 - counts->unk08;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_IngredientItem
+}   // namespace ns_BSTScatterTableBase_QSizeImpl_uint64_BSTSetKeyValuePolicy
 
 // @f4 0x140077230
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_IngredientItem {
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_uint64_BSTSetKeyValuePolicy {
 // src: reasoned name
 
-extern unsigned char BSTScatterTableKernel_deadbeef_10[];
+extern unsigned char BSTScatterTableKernel_deadbeef_uint64_BSTSetKeyValuePolicy[];
 
-void* BSTScatterTableKernel_QTerminatorAddr_IngredientItem()
+void* BSTScatterTableKernel_QTerminatorAddr_uint64_BSTSetKeyValuePolicy()
 {
-    return BSTScatterTableKernel_deadbeef_10;
+    return BSTScatterTableKernel_deadbeef_uint64_BSTSetKeyValuePolicy;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_IngredientItem
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_uint64_BSTSetKeyValuePolicy
 
 // @f4 0x140077240
-namespace ns_BSTScatterTableEntry_QValue_IngredientItem {
+namespace ns_BSTScatterTableEntry_QValue_uint64_BSTSetKeyValuePolicy {
 // Returns the object pointer unchanged.
-void* BSTScatterTableEntry_QValue_IngredientItem(void* object)
+void* BSTScatterTableEntry_QValue_uint64_BSTSetKeyValuePolicy(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_IngredientItem
+}   // namespace ns_BSTScatterTableEntry_QValue_uint64_BSTSetKeyValuePolicy
 
 // @f4 0x140077250
 namespace ns_BSTSetKeyValuePolicy_unsigned_int64_unsigned_int64_QValue {
@@ -2875,14 +2875,14 @@ void* BSTSetKeyValuePolicy_unsigned_int64_unsigned_int64_QValue(void* object)
 // @f4 0x140077260
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_Rehash_IngredientItem {
+namespace ns_BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
 extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
-extern bool BSTScatterTableKernel_SetAt_IngredientItem_2(unsigned char* table, void* entries, uint32_t hash, const void* item);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+extern bool BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(unsigned char* table, void* entries, uint32_t hash, const void* item);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
@@ -2905,7 +2905,7 @@ struct ScatterGrowSlot {
 };
 #endif
 
-void BSTScatterTableBase_Rehash_IngredientItem(unsigned char* table)
+void BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy(unsigned char* table)
 {
     typedef ScatterGrowSlot<uint64_t, 8> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
@@ -2932,8 +2932,8 @@ void BSTScatterTableBase_Rehash_IngredientItem(unsigned char* table)
         for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, slot->key, 0);
-                BSTScatterTableKernel_SetAt_IngredientItem_2(table, entries, hash, slot->item);
+                BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);
+                BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(table, entries, hash, slot->item);
             }
         }
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -2942,12 +2942,12 @@ void BSTScatterTableBase_Rehash_IngredientItem(unsigned char* table)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_IngredientItem
+}   // namespace ns_BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
 // @f4 0x140077370
-namespace ns_BSTScatterTableKernel_SetAt_IngredientItem_2 {
+namespace ns_BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 struct SetEntry
 {
     uint64_t key;
@@ -2963,7 +2963,7 @@ struct SetTable
     SetEntry* chainEnd;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 {
@@ -2982,7 +2982,7 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_IngredientItem_2(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
 {
     if (entries) {
     SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
@@ -2994,7 +2994,7 @@ bool BSTScatterTableKernel_SetAt_IngredientItem_2(SetTable* table, SetEntry* ent
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
         memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
@@ -3013,10 +3013,10 @@ bool BSTScatterTableKernel_SetAt_IngredientItem_2(SetTable* table, SetEntry* ent
     }
     return false;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_IngredientItem_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
 // @f4 0x140077510
-namespace ns_BSTScatterTableBase_SetAtImpl_u_int64_u_int64_IngredientItem {
+namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -3026,20 +3026,20 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_IngredientItem(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_IngredientItem(HashMap* map);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_u_int64_u_int64_IngredientItem(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_uint64_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_IngredientItem(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_IngredientItem(map);
+    while (!BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_u_int64_u_int64_IngredientItem
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
 // @f4 0x1429a41f0
 namespace ns_init_IngredientItem_iIngredientAlchemyUses {
@@ -3049,7 +3049,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char IngredientItem_iIngredientAlchemyUses[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -3058,11 +3058,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string iIngredientAlchemyUses; registers the game setting and its exit handler.
 int RegisterIIngredientAlchemyUses() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(IngredientItem_iIngredientAlchemyUses);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_IngredientItem_iIngredientAlchemyUses);
 }
 }   // namespace ns_init_IngredientItem_iIngredientAlchemyUses
@@ -3075,7 +3075,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char IngredientItem_iIngredientUseEffectThreshold[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -3084,11 +3084,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string iIngredientUseEffectThreshold; registers the game setting and its exit handler.
 int RegisterIIngredientUseEffectThreshold() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(IngredientItem_iIngredientUseEffectThreshold);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_IngredientItem_iIngredientUseEffectThreshold);
 }
 }   // namespace ns_init_IngredientItem_iIngredientUseEffectThreshold
@@ -3101,7 +3101,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char IngredientItem_iIngredientWortcraftUses[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -3110,11 +3110,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string iIngredientWortcraftUses; registers the game setting and its exit handler.
 int RegisterIIngredientWortcraftUses() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(IngredientItem_iIngredientWortcraftUses);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_IngredientItem_iIngredientWortcraftUses);
 }
 }   // namespace ns_init_IngredientItem_iIngredientWortcraftUses
@@ -3298,9 +3298,9 @@ namespace ns_atexit_KnownFailures {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char KnownFailures_at_8;
-void BSTScatterTableBase_dtor_IngredientItem(void *object);
+void BSTScatterTableBase_dtor_uint64_BSTSetKeyValuePolicy(void *object);
 
-void atexit_KnownFailures() { BSTScatterTableBase_dtor_IngredientItem(&KnownFailures_at_8); }
+void atexit_KnownFailures() { BSTScatterTableBase_dtor_uint64_BSTSetKeyValuePolicy(&KnownFailures_at_8); }
 }   // namespace ns_atexit_KnownFailures
 
 // @f4 0x142b53290

@@ -658,14 +658,14 @@ protected:
     void ProcessHigh(BGSProcessContext& arContext);
 };
 
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // Q14: our own scope for the thread's memory context
 struct AutoMemContext
 {
     int previous;
-    explicit AutoMemContext(int value) : previous(etMemContextS_2) { etMemContextS_2 = value; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    explicit AutoMemContext(int value) : previous(etMemContextS) { etMemContextS = value; }
+    ~AutoMemContext() { etMemContextS = previous; }
 };
 
 template<class Handle> class BSPointerHandleManager;
@@ -762,18 +762,18 @@ extern const float DEG_TO_RAD_BGSProcedureActivate;
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern RefrHandle BSUntypedPointerHandle_21_5_hNull;
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern TESObjectREFR* pPlayer_2;
 extern char IMovementQueryPathingState_TypeString[];
 
-extern const IAIWorldLocation* BGSAIWorldLocationPointRadius_Allocate_NiPoint3_TESObjectCELL_TESWorldSpace_float_float(const NiPoint3&, TESObjectCELL*, TESWorldSpace*, float, float); // BGSAIWorldLocationPointRadius::Allocate
+extern const IAIWorldLocation* BGSAIWorldLocationPointRadius_Allocate(const NiPoint3&, TESObjectCELL*, TESWorldSpace*, float, float); // BGSAIWorldLocationPointRadius::Allocate
 extern RefrHandle BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(TESObjectREFR*); // CreateHandle
-extern const IAIWorldLocation* BGSAIWorldLocationRefRadius_Allocate_NiPointer_TESObjectREFR_float(const NiPointer<TESObjectREFR>&, float); // BGSAIWorldLocationRefRadius::Allocate
+extern const IAIWorldLocation* BGSAIWorldLocationRefRadius_Allocate(const NiPointer<TESObjectREFR>&, float); // BGSAIWorldLocationRefRadius::Allocate
 extern bool BGSDeferredPathHelper_BuildDeferredPath(BGSDeferredPathHelper*, Actor&, BSTSmartPointerPathingRequest&, float, bool); // BGSDeferredPathHelper::BuildDeferredPath
 extern bool BGSDeferredPathHelper_CheckAndSetDeferredPath(BGSDeferredPathHelper*, Actor&); // BGSDeferredPathHelper::CheckAndSetDeferredPath
-extern const BSTSmartPointerPathingRequest& BSTSmartPointer_operator_assign_BSPathingRequest(BSTSmartPointerPathingRequest*, BSPathingRequest*);
+extern const BSTSmartPointerPathingRequest& BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2(BSTSmartPointerPathingRequest*, BSPathingRequest*);
 extern BSPathingSpline* BSPathingSpline_ctor(BSPathingSpline*);
-extern void BSPathingSpline_SetKeys_NiPoint3_NiPoint3_NiPoint3_NiPoint3_bool(BSPathingSpline*, const NiPoint3&, const NiPoint3&, const NiPoint3&, const NiPoint3&, bool);
+extern void BSPathingSpline_SetKeys_NiPoint3(BSPathingSpline*, const NiPoint3&, const NiPoint3&, const NiPoint3&, const NiPoint3&, bool);
 extern void TESObjectREFR_Events_RegisterForFurniture(void*);
 extern uint32_t TESObjectREFR_GetInventoryObjectCount(TESObjectREFR*, const TESBoundObject*);
 extern bool TESObjectREFR_ActivateRef(TESObjectREFR*, TESObjectREFR*, TESBoundObject*, int, bool, bool, bool);
@@ -784,10 +784,10 @@ extern bool TESObjectREFR_IsFurniture(const TESObjectREFR*);
 extern void BGSAIWorldLocationFactory_DestroySafe(const IAIWorldLocation*);
 extern void BGSProcedureActivateExecState_AdvanceToNextTargetOrSetProcedureComplete(BGSProcedureActivateExecState*, BGSProcessContext&);
 extern int GetAmountToTake(TESObjectREFR*, TESBoundObject*, int);
-extern bool IsDogmeatFetching_Actor_TESObjectREFR_TESBoundObject_int(Actor*, TESObjectREFR*, TESBoundObject*, int);
-extern bool NeedToExitPowerArmorToUseTarget_BGSProcedureActivate(Actor*, RefrHandle);
-extern bool ShouldExitPowerArmor_BGSProcedureActivate(Actor*, RefrHandle);
-extern float GetAngleDelta_float_float(float, float);
+extern bool IsDogmeatFetching(Actor*, TESObjectREFR*, TESBoundObject*, int);
+extern bool NeedToExitPowerArmorToUseTarget(Actor*, RefrHandle);
+extern bool ShouldExitPowerArmor(Actor*, RefrHandle);
+extern float GetAngleDelta_BGSProcedureActivate(float, float);
 extern void BSPathingSpline_Interpolate(BSPathingSpline*, float, NiPoint3&);
 extern uint32_t PathingRequestFlyLand_GetClassType();
 extern bool PowerArmor_IsExitLocationClear(const Actor&, TESObjectREFR**);
@@ -799,8 +799,8 @@ extern float Actor_GetNormalizedSpeedFromMoveMode(const Actor*, bool, bool);
 extern bool Actor_IsTryingToEnterFurniture(const Actor*);
 extern const BSTSmartPointerMovementController& Actor_QMovementControllerNPC(const Actor*);
 extern void Actor_GetCurrentPathingRequest(Actor*, BSTSmartPointerPathingRequest&);
-extern void Actor_BuildRequest_Actor_2(Actor*, const BSTSmartPointerPathingRequest&, const NiPoint3&, TESObjectCELL*, TESWorldSpace*, float, BSPathingAvoidNodeArray*, bool);
-extern void Actor_BuildRequest_Actor(Actor*, const BSTSmartPointerPathingRequest&, BSPathingLocation&, float, BSPathingAvoidNodeArray*, bool);
+extern void Actor_BuildRequest_TESObjectCELL(Actor*, const BSTSmartPointerPathingRequest&, const NiPoint3&, TESObjectCELL*, TESWorldSpace*, float, BSPathingAvoidNodeArray*, bool);
+extern void Actor_BuildRequest_BSPathingLocation(Actor*, const BSTSmartPointerPathingRequest&, BSPathingLocation&, float, BSPathingAvoidNodeArray*, bool);
 extern bool Actor_IsPathingComplete(const Actor*);
 extern bool Actor_IsWaitingOnPath(const Actor*);
 extern bool Actor_IsPathing(const Actor*);
@@ -812,7 +812,7 @@ extern bool Actor_SeatAvailableOnMount(const Actor*, const Actor*);
 extern uint16_t ActorState_GetMoveModeForMaxSpeed(ActorState*, uint8_t);
 extern bool ActorState_DoSetMoveMode(ActorState*, uint16_t);
 extern void AIProcess_SetTarget(AIProcess*, Actor*, RefrHandle);
-extern TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess*);
+extern TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess*);
 extern void AIProcess_SetTargetActivated(AIProcess*, bool);
 extern bool AIProcess_FindSpecialIdletoPlay(AIProcess*, Actor&, int, TESBoundObject*, TESObjectREFR*);
 extern void AIProcess_SetLastSeenLocation(AIProcess*, const NiPoint3&);
@@ -838,7 +838,7 @@ extern void MemoryManager_Deallocate(void*, void*, bool);
 extern void MemoryManager_UpdateInitState(char*, uint32_t*);
 extern float NiPoint3_GetZAngleFromVector(const NiPoint3*);
 extern void BSPathingLocation_dtor(BSPathingLocation*);
-extern bool BSPathingLocation_ResolveToClosestNavmeshAndTriangle_void(BSPathingLocation*);
+extern bool BSPathingLocation_ResolveToClosestNavmeshAndTriangle(BSPathingLocation*);
 extern void BSPathingSolution_dtor(BSPathingSolution*);
 extern float IMovementState_GetMovementHeading(const ActorState*);
 extern void BSPathingGoal_SetPointToFace(BSPathingGoal*, const NiPoint3&, float);
@@ -933,7 +933,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
 
   bool bContinueIfBlocked = false;
   bool bUseMaxSpeed = false;
-  TESPackage* ppackage = AIProcess_GetPackageThatIsRunning_AIProcess_2(pprocess);
+  TESPackage* ppackage = AIProcess_GetPackageThatIsRunning_2(pprocess);
   ActorPackage* pactorPkg = AIProcess_GetActorPackageThatIsRunning(pprocess);
   if (ppackage)
   {
@@ -952,7 +952,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
   RefrHandle htarget = pActivateItem->GetTarget(targContext);
   RefrSmartPointer sptarget(htarget);
 
-  bool bShouldExitPA = ShouldExitPowerArmor_BGSProcedureActivate(pactor, htarget);
+  bool bShouldExitPA = ShouldExitPowerArmor(pactor, htarget);
   if (!sptarget ||
     sptarget->IsDeleted() ||
     (sptarget->IsInitiallyDisabled() && !bShouldExitPA) ||
@@ -960,7 +960,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
   {
     arContext.SetNodeFailed();
   }
-  else if (bShouldExitPA || NeedToExitPowerArmorToUseTarget_BGSProcedureActivate(pactor, htarget))
+  else if (bShouldExitPA || NeedToExitPowerArmorToUseTarget(pactor, htarget))
   {
     if (PowerArmor_IsExitLocationClear(*pactor, 0))
     {
@@ -1044,7 +1044,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
             float fEntryAngle = AIProcess_GetFurnitureEntryAngle(pprocess);
             TESWorldSpace* pws = TESObjectREFR_GetWorldSpace(ptarget);
             const NiPoint3& entryPos = AIProcess_GetFurnitureEntryPosition(pprocess);
-            pLocation = BGSAIWorldLocationPointRadius_Allocate_NiPoint3_TESObjectCELL_TESWorldSpace_float_float(entryPos, pcell, pws, fLocRad, fEntryAngle);
+            pLocation = BGSAIWorldLocationPointRadius_Allocate(entryPos, pcell, pws, fLocRad, fEntryAngle);
             if (bFailedPath && !bFailedPathingToFurniture) {
               bFailedPathingToFurniture = true;
               pactor->ClearPath();
@@ -1056,7 +1056,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
             BGSAIWorldLocationFactory_DestroySafe(pLocation);
             uint32_t flyState = (pactor->actorState.uiFlags >> 14) & 7;
             float fLocRad = (flyState == 0 || flyState == 5) ? fAIMarkerDestinationRadius_uValue_str : (fAIMarkerDestinationRadius_uValue_str * 10.0f);
-            pLocation = BGSAIWorldLocationRefRadius_Allocate_NiPointer_TESObjectREFR_float(sptarget, fLocRad);
+            pLocation = BGSAIWorldLocationRefRadius_Allocate(sptarget, fLocRad);
             if (bFailedPath || bRecalcLoc) {
               if (pActivateItem->HasNextTarget()) {
                 BGSProcedureTargetContext targContext2(pactor, arContext.rParams.pPackage);
@@ -1080,12 +1080,12 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
           }
           {
             AutoMemContext ctx(0x4a);
-            BSTSmartPointer_operator_assign_BSPathingRequest(&spRequest, new PathingRequest);
+            BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2(&spRequest, new PathingRequest);
             const IAIWorldLocation* plocation = pLocation;
             TESWorldSpace* pws = plocation->GetWorldSpace();
             TESObjectCELL* pcell = plocation->GetCell();
             const NiPoint3& pos = plocation->GetPosition();
-            Actor_BuildRequest_Actor_2(pactor, spRequest, pos, pcell, pws, fAIMarkerDestinationRadius_uValue_str, 0, false);
+            Actor_BuildRequest_TESObjectCELL(pactor, spRequest, pos, pcell, pws, fAIMarkerDestinationRadius_uValue_str, 0, false);
             spRequest->goal.SetGoalType(1);
             spRequest->usFlags &= 0xfffe;
             if (bFailedPathingToFurniture) {
@@ -1151,7 +1151,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
                 float fEntryAngle = AIProcess_GetFurnitureEntryAngle(pprocess);
                 TESWorldSpace* pws = TESObjectREFR_GetWorldSpace(ptarget);
                 const NiPoint3& entryPos = AIProcess_GetFurnitureEntryPosition(pprocess);
-                pLocation = BGSAIWorldLocationPointRadius_Allocate_NiPoint3_TESObjectCELL_TESWorldSpace_float_float(entryPos, pcell, pws, fLocRad, fEntryAngle);
+                pLocation = BGSAIWorldLocationPointRadius_Allocate(entryPos, pcell, pws, fLocRad, fEntryAngle);
               }
             }
             if (Actor_DoesFly(pactor) && sptarget->IsPerch()) {
@@ -1164,12 +1164,12 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
             }
             {
               AutoMemContext ctx(0x4a);
-              BSTSmartPointer_operator_assign_BSPathingRequest(&spRequest, new PathingRequest);
+              BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2(&spRequest, new PathingRequest);
               const IAIWorldLocation* plocation = pLocation;
               TESWorldSpace* pws = plocation->GetWorldSpace();
               TESObjectCELL* pcell = plocation->GetCell();
               const NiPoint3& pos = plocation->GetPosition();
-              Actor_BuildRequest_Actor_2(pactor, spRequest, pos, pcell, pws, fAIMarkerDestinationRadius_uValue_str, 0, false);
+              Actor_BuildRequest_TESObjectCELL(pactor, spRequest, pos, pcell, pws, fAIMarkerDestinationRadius_uValue_str, 0, false);
               if (pLocation->HasAngle()) {
                 float fTol = DEG_TO_RAD_BGSProcedureActivate * fFurnitureMarkerAngleTolerance_uValue_str;
                 spRequest->goal.SetGoalAngle(pLocation->GetAngle(), fTol, FLT_MIN);
@@ -1185,42 +1185,42 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
               }
             }
           } else {
-            bool bNotDogmeatFetching = !IsDogmeatFetching_Actor_TESObjectREFR_TESBoundObject_int(pactor, sptarget, pActivateObject, iNumToActivate);
+            bool bNotDogmeatFetching = !IsDogmeatFetching(pactor, sptarget, pActivateObject, iNumToActivate);
             if (sptarget && AsActor(sptarget) &&
               AsActor(sptarget)->actorState.GetSitSleepState() == 3) {
               uint32_t uiFurnitureIndex = AIProcess_GetFurnitureIndex(pprocess);
               if (uiFurnitureIndex != ~0u) {
                 AutoMemContext ctx(0x4a);
-                BSTSmartPointer_operator_assign_BSPathingRequest(&spRequest, new PathingRequest);
+                BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2(&spRequest, new PathingRequest);
                 TESObjectREFR* ptarget = sptarget;
                 TESObjectCELL* pcell = ptarget->pParentCell;
                 TESWorldSpace* pws = TESObjectREFR_GetWorldSpace(ptarget);
                 const NiPoint3& entryPos = AIProcess_GetFurnitureEntryPosition(pprocess);
-                Actor_BuildRequest_Actor_2(pactor, spRequest, entryPos, pcell, pws, fAIMarkerDestinationRadius_uValue_str, 0, false);
+                Actor_BuildRequest_TESObjectCELL(pactor, spRequest, entryPos, pcell, pws, fAIMarkerDestinationRadius_uValue_str, 0, false);
                 spRequest->goal.SetGoalTypeDynamic(bNotDogmeatFetching);
                 float fTol = DEG_TO_RAD_BGSProcedureActivate * fFurnitureMarkerAngleTolerance_uValue_str;
                 spRequest->goal.SetGoalAngle(AIProcess_GetFurnitureEntryAngle(pprocess), fTol, FLT_MIN);
                 spRequest->usFlags &= 0xfffe;
               } else {
                 AutoMemContext ctx(0x4a);
-                BSTSmartPointer_operator_assign_BSPathingRequest(&spRequest, new PathingRequest);
+                BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2(&spRequest, new PathingRequest);
                 TESObjectREFR* ptarget = sptarget;
                 TESObjectCELL* pcell = ptarget->pParentCell;
                 TESWorldSpace* pws = TESObjectREFR_GetWorldSpace(ptarget);
-                Actor_BuildRequest_Actor_2(pactor, spRequest, ptarget->position, pcell, pws, fRadius, 0, false);
+                Actor_BuildRequest_TESObjectCELL(pactor, spRequest, ptarget->position, pcell, pws, fRadius, 0, false);
                 spRequest->goal.SetGoalTypeDynamic(bNotDogmeatFetching);
               }
             } else {
               TESObjectREFR* ptarget = sptarget;
               TESObjectCELL* pcell = ptarget->pParentCell;
-              Pathing* ppathing = BSTSingletonSDMBase_pinstanceS_3;
+              Pathing* ppathing = BSTSingletonSDMBase_pinstanceS_Pathing;
               TESWorldSpace* pws = TESObjectREFR_GetWorldSpace(ptarget);
               BSPathingLocation refPathingLocation = ppathing->MakePathingLocation(ptarget->position, pcell, pws);
-              BSPathingLocation_ResolveToClosestNavmeshAndTriangle_void(&refPathingLocation);
+              BSPathingLocation_ResolveToClosestNavmeshAndTriangle(&refPathingLocation);
               {
                 AutoMemContext ctx(0x4a);
-                BSTSmartPointer_operator_assign_BSPathingRequest(&spRequest, new PathingRequest);
-                Actor_BuildRequest_Actor(pactor, spRequest, refPathingLocation, fRadius, 0, false);
+                BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2(&spRequest, new PathingRequest);
+                Actor_BuildRequest_BSPathingLocation(pactor, spRequest, refPathingLocation, fRadius, 0, false);
                 BSPathingGoal_SetPointToFace(&spRequest->goal, sptarget->position, FLT_MIN);
                 spRequest->goal.SetGoalTypeDynamic(bNotDogmeatFetching);
                 spRequest->usFlags &= 0xfffe;
@@ -1248,7 +1248,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
               BSPathingSolutionNode* pnodes = sppathSolution.ptr->pNodes;
               const BSPathingSolutionNode& rstart = pnodes[lastIdx];
               const BSPathingSolutionNode& rend = pnodes[lastIdx + 1];
-              BSPathingSpline_SetKeys_NiPoint3_NiPoint3_NiPoint3_NiPoint3_bool(&spline, rstart.pos, rstart.tangent, rend.pos, rend.tangent, false);
+              BSPathingSpline_SetKeys_NiPoint3(&spline, rstart.pos, rstart.tangent, rend.pos, rend.tangent, false);
               NiPoint3 vnearPathEnd;
               BSPathingSpline_Interpolate(&spline, real_3f733333, vnearPathEnd);
               BSPathingSolutionNode* pend = (sppathSolution.ptr->uiNumNodes == 0) ? 0 : &sppathSolution.ptr->pNodes[sppathSolution.ptr->uiNumNodes - 1];
@@ -1260,7 +1260,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
               if (vpathEndDir.x != 0.0f || vpathEndDir.y != 0.0f) {
                 float fPathAngle = NiPoint3_GetZAngleFromVector(&vpathEndDir);
                 float fEntryAngle = AIProcess_GetFurnitureEntryAngle(pprocess);
-                if (fabsf(GetAngleDelta_float_float(fEntryAngle, fPathAngle)) >= fMaxFurnitureApproachAngleToMaintainSpeed_uValue_str) {
+                if (fabsf(GetAngleDelta_BGSProcedureActivate(fEntryAngle, fPathAngle)) >= fMaxFurnitureApproachAngleToMaintainSpeed_uValue_str) {
                   spRequest->fMaxSpeed = 0.0f;
                   if (!bWalkingEnterFailed && AIProcess_GetFurnitureEntryFootstepDeltaTarget(pprocess) >= 0.0f) {
                     AIProcess_SetFurnitureMarkerID(pprocess, ~0u);
@@ -1310,11 +1310,11 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
                   AIProcess_ClearActionHeadTrackTarget(pprocess, pactor, true);
                   TESObjectREFR* ptarget = sptarget;
                   TESObjectCELL* pcell = ptarget->pParentCell;
-                  Pathing* ppathing = BSTSingletonSDMBase_pinstanceS_3;
+                  Pathing* ppathing = BSTSingletonSDMBase_pinstanceS_Pathing;
                   TESWorldSpace* pws = TESObjectREFR_GetWorldSpace(ptarget);
                   BSPathingLocation refPathingLocation = ppathing->MakePathingLocation(ptarget->position, pcell, pws);
-                  BSPathingLocation_ResolveToClosestNavmeshAndTriangle_void(&refPathingLocation);
-                  bool bNotDogmeat = !IsDogmeatFetching_Actor_TESObjectREFR_TESBoundObject_int(pactor, sptarget, pActivateObject, iNumToActivate);
+                  BSPathingLocation_ResolveToClosestNavmeshAndTriangle(&refPathingLocation);
+                  bool bNotDogmeat = !IsDogmeatFetching(pactor, sptarget, pActivateObject, iNumToActivate);
                   float fUseRad;
                   if (bNotDogmeat) {
                     fUseRad = pLocation->GetRadius();
@@ -1323,7 +1323,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
                     float fLocRad = pLocation->GetRadius();
                     fUseRad = (fLocRad < fMaxRad) ? fLocRad : fMaxRad;
                   }
-                  Actor_BuildRequest_Actor(pactor, spRequest, refPathingLocation, fUseRad, 0, false);
+                  Actor_BuildRequest_BSPathingLocation(pactor, spRequest, refPathingLocation, fUseRad, 0, false);
                   spRequest->goal.SetGoalTypeDynamic(bNotDogmeat);
                   if (pLocation->HasAngle()) {
                     spRequest->goal.SetGoalAngle(pLocation->GetAngle());
@@ -1339,7 +1339,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
                 TESWorldSpace* pws = plocation->GetWorldSpace();
                 TESObjectCELL* pcell = plocation->GetCell();
                 const NiPoint3& pos = plocation->GetPosition();
-                Actor_BuildRequest_Actor_2(pactor, spRequest, pos, pcell, pws, fLocRad, 0, false);
+                Actor_BuildRequest_TESObjectCELL(pactor, spRequest, pos, pcell, pws, fLocRad, 0, false);
                 spRequest->goal.SetGoalType(1);
                 if (pLocation->HasAngle()) {
                   spRequest->goal.SetGoalAngle(pLocation->GetAngle());
@@ -1352,7 +1352,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
           } else {
             if (!TESObjectREFR_IsFurniture(sptarget) && !AsActor(sptarget)) {
               AIProcess_SetActionHeadTrackTarget(pprocess, pactor, sptarget);
-              if (IsDogmeatFetching_Actor_TESObjectREFR_TESBoundObject_int(pactor, sptarget, pActivateObject, iNumToActivate)) {
+              if (IsDogmeatFetching(pactor, sptarget, pActivateObject, iNumToActivate)) {
                 if (!pCompletionInfo) {
                   AIProcess_SetActivationHeight(pprocess, sptarget->position.z - pactor->position.z);
                   if (AIProcess_FindSpecialIdletoPlay(pprocess, *pactor, 0x2b, sptarget->GetObjectReference(), sptarget)) {

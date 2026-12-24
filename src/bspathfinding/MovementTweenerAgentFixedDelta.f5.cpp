@@ -22,7 +22,7 @@ struct NiPoint3 {
     }
     NiPoint3 operator*(float time) const { return NiPoint3(x * time, y * time, z * time); }
 };
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 extern __declspec(align(16)) const float MatHermite_MovementTweenerAgentFixedDelta[16];
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *);
@@ -94,7 +94,7 @@ class MovementTweenerAgentFixedDelta : public MovementTweenerAgent,
 // src: PC_PDB_2019 0x1424f83e0
 void MovementTweenerAgentFixedDelta::Update(const MovementHandlerOutputDataSmallDelta &arUpdateData,
                                             MovementTweenerAgentOutputData &arRetData) {
-    NiPoint3 worldOutVel = NiPoint3_ZERO_2, worldOutRotVel = NiPoint3_ZERO_2;
+    NiPoint3 worldOutVel = NiPoint3_ZERO, worldOutRotVel = NiPoint3_ZERO;
     NiPoint3 sampledVel = worldOutVel, sampledRot = worldOutRotVel;
     const float moveStart = fStartTime;
     const float turnStart = fStartRotateTime;
@@ -104,7 +104,7 @@ void MovementTweenerAgentFixedDelta::Update(const MovementHandlerOutputDataSmall
         if (time >= fStartTime) {
             if (time < fEndTime) {
                 NiPoint3 ignorePos;
-                spline.Interpolate(NiPoint3_ZERO_2, NormalizedTranslation, StartVelocity,
+                spline.Interpolate(NiPoint3_ZERO, NormalizedTranslation, StartVelocity,
                                      EndVelocity, (time - fStartTime) / (fEndTime - fStartTime),
                                      ignorePos, sampledVel);
                 worldOutVel.Set(sampledVel.x, sampledVel.y, sampledVel.z);
@@ -115,7 +115,7 @@ void MovementTweenerAgentFixedDelta::Update(const MovementHandlerOutputDataSmall
         if (time >= fStartRotateTime) {
             if (time < fEndRotateTime) {
                 NiPoint3 ignoreRot;
-                spline.Interpolate(NiPoint3_ZERO_2, NormalizedRotation, StartRotSpeed, EndRotSpeed,
+                spline.Interpolate(NiPoint3_ZERO, NormalizedRotation, StartRotSpeed, EndRotSpeed,
                                      (time - fStartRotateTime) /
                                          (fEndRotateTime - fStartRotateTime),
                                      ignoreRot, sampledRot);

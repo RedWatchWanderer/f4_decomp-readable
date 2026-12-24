@@ -53,36 +53,36 @@ class TESObjectARMO;
 class ArmorInstanceData;
 
 extern ActorValue& BSTSingletonImplicit_ActorValue_QInstance();
-extern float GetArmorDamageResistance_HitData_TESObjectARMO_TESObjectARMO_InstanceData(const HitData& arHitData, TESObjectARMO& arArmorObj,
+extern float GetArmorDamageResistance(const HitData& arHitData, TESObjectARMO& arArmorObj,
                            const ArmorInstanceData& arArmorInstance);
 
-extern SettingT<GameSettingCollection> fPowerArmorLimbDamageFactor_2;
-extern SettingT<GameSettingCollection> fPowerArmorLimbDamageBase_2;
-extern SettingT<GameSettingCollection> fPowerArmorLimbArmorFactor_2;
-extern SettingT<GameSettingCollection> fPowerArmorLimbArmorBase_2;
-extern SettingT<GameSettingCollection> fPowerArmorLimbArmorDmgReductionExp_2;
-extern SettingT<GameSettingCollection> fPowerArmorLimbMinDamageReduction_2;
-extern SettingT<GameSettingCollection> fPowerArmorLimbMaxDamageReduction_2;
+extern SettingT<GameSettingCollection> fPowerArmorLimbDamageFactor;
+extern SettingT<GameSettingCollection> fPowerArmorLimbDamageBase;
+extern SettingT<GameSettingCollection> fPowerArmorLimbArmorFactor;
+extern SettingT<GameSettingCollection> fPowerArmorLimbArmorBase;
+extern SettingT<GameSettingCollection> fPowerArmorLimbArmorDmgReductionExp;
+extern SettingT<GameSettingCollection> fPowerArmorLimbMinDamageReduction;
+extern SettingT<GameSettingCollection> fPowerArmorLimbMaxDamageReduction;
 
 // src: public symbol name, PC_PDB_2019 0x1409d06a0
 // CalculateLimbArmorDamage(arHitActor, arHitData, arArmorObj, arArmorInstance)
-float CalculateLimbArmorDamage_Actor_HitData_TESObjectARMO_TESObjectARMO_InstanceData(Actor& arHitActor, const HitData& arHitData,
+float CalculateLimbArmorDamage(Actor& arHitActor, const HitData& arHitData,
                     TESObjectARMO& arArmorObj, const ArmorInstanceData& arArmorInstance) {
-    float fArmorResist = GetArmorDamageResistance_HitData_TESObjectARMO_TESObjectARMO_InstanceData(arHitData, arArmorObj, arArmorInstance);
+    float fArmorResist = GetArmorDamageResistance(arHitData, arArmorObj, arArmorInstance);
     ActorValueInfo* pValueInfo = BSTSingletonImplicit_ActorValue_QInstance().pDamageResistance;
     float fResist = arHitActor.kValueOwner.GetActorValue(*pValueInfo) + fArmorResist;
 
     float fDamage = arHitData.fTotalDamage;
-    float fDenom = fPowerArmorLimbArmorFactor_2.uValue.f * fResist + fPowerArmorLimbArmorBase_2.uValue.f;
+    float fDenom = fPowerArmorLimbArmorFactor.uValue.f * fResist + fPowerArmorLimbArmorBase.uValue.f;
     if (fDenom == 0.0f)
         fDenom = 1.0f;
     float fReduction =
-        1.0f - powf((fPowerArmorLimbDamageFactor_2.uValue.f * fDamage + fPowerArmorLimbDamageBase_2.uValue.f) / fDenom, fPowerArmorLimbArmorDmgReductionExp_2.uValue.f);
+        1.0f - powf((fPowerArmorLimbDamageFactor.uValue.f * fDamage + fPowerArmorLimbDamageBase.uValue.f) / fDenom, fPowerArmorLimbArmorDmgReductionExp.uValue.f);
     if (fResist != 0.0f) {
-        if (fReduction > fPowerArmorLimbMaxDamageReduction_2.uValue.f)
-            fReduction = fPowerArmorLimbMaxDamageReduction_2.uValue.f;
-        else if (fReduction < fPowerArmorLimbMinDamageReduction_2.uValue.f)
-            fReduction = fPowerArmorLimbMinDamageReduction_2.uValue.f;
+        if (fReduction > fPowerArmorLimbMaxDamageReduction.uValue.f)
+            fReduction = fPowerArmorLimbMaxDamageReduction.uValue.f;
+        else if (fReduction < fPowerArmorLimbMinDamageReduction.uValue.f)
+            fReduction = fPowerArmorLimbMinDamageReduction.uValue.f;
         return (1.0f - fReduction) * arHitData.fTotalDamage;
     }
     return arHitData.fTotalDamage;

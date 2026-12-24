@@ -290,7 +290,7 @@ public:
 }  // namespace BSScript
 
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTESFurnitureBindings(BSScript::Variable& baseValue, BSScript::NativeFunction0<TESFurniture, TESForm*>::Callback callback,
+bool BSScript_NativeFunction0_StubHandler_CallStub_TESFurniture(BSScript::Variable& baseValue, BSScript::NativeFunction0<TESFurniture, TESForm*>::Callback callback,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 
 namespace BSScript {
@@ -301,7 +301,7 @@ bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtual
                                                    Variable& result, const StackFrame& frame) const
 {
     BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSTESFurnitureBindings(baseValue, callback, vm, stackID, result);
+    return BSScript_NativeFunction0_StubHandler_CallStub_TESFurniture(baseValue, callback, vm, stackID, result);
 }
 
 template bool NativeFunction0<TESFurniture, TESForm*>::MarshallAndDispatch(
@@ -369,7 +369,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESFurnitureBindings()
 
 // @f4 0x142ada960
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESFurnitureBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESFurnitureBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -377,7 +377,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESFurnitureBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESFurnitureBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESFurnitureBindings, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESFurnitureBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESFurnitureBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESFurnitureBindings
@@ -416,7 +416,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESFurnitureBindings()
 
 // @f4 0x142ada9f0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFurnitureBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESFurnitureBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -424,7 +424,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFurnitureBindi
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFurnitureBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESFurnitureBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESFurnitureBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFurnitureBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFurnitureBindings

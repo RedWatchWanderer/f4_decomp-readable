@@ -10,7 +10,7 @@
 #include <float.h>
 
 // @f4 0x14037abb0
-namespace ns_lambda_b7509ea5_operator_call {
+namespace ns_BGSLoadedReferenceCollection_lambda_b7509ea5_operator_call {
 class TBO_InstanceData;
 class TESObjectREFR;
 class HandleManager;
@@ -340,7 +340,7 @@ public:
 };
 
 // CheckCanAccess
-bool CheckCanAccess_BGSLoadedReferenceCollection(TESObjectREFR* apRef, TESObjectREFR* apActivator);
+bool CheckCanAccess(TESObjectREFR* apRef, TESObjectREFR* apActivator);
 
 extern "C" float real_ff7fffff;
 
@@ -364,7 +364,7 @@ struct FindRefVisitor {
 
 // src: PC_PDB_2019 0x14037abb0
 // Q14: the match flag is an int tested through an unsigned char cast
-BSContainer::ForEachResult lambda_b7509ea5_operator_call(FindRefVisitor& arSelf, void* apUnused, BSPointerHandle<TESObjectREFR>& arhRef)
+BSContainer::ForEachResult BGSLoadedReferenceCollection_lambda_b7509ea5_operator_call(FindRefVisitor& arSelf, void* apUnused, BSPointerHandle<TESObjectREFR>& arhRef)
 {
     NiPointer<TESObjectREFR> spRef;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arhRef, spRef);
@@ -386,7 +386,7 @@ BSContainer::ForEachResult lambda_b7509ea5_operator_call(FindRefVisitor& arSelf,
                     TESForm* pBase = pRef->pObjectReference;
                     if (pBase->cFormType == CONT_ID) {
                         if (static_cast<TESObjectCONT*>(pBase)->CanActivate(pRef, arSelf.GetActivator(), false)
-                            && ((arSelf.ruiFlags & 8) || CheckCanAccess_BGSLoadedReferenceCollection(pRef, arSelf.GetActivator()))) {
+                            && ((arSelf.ruiFlags & 8) || CheckCanAccess(pRef, arSelf.GetActivator()))) {
                             pRef->ForEachInventoryItem(*arSelf.pIterator, false);
                         }
                     } else if (pRef->cFormType == ACHR_ID ? pRef : 0) {
@@ -402,7 +402,7 @@ BSContainer::ForEachResult lambda_b7509ea5_operator_call(FindRefVisitor& arSelf,
                     } else {
                         bMatch = pBase->cFormType == arSelf.pIterator->eFormType;
                     }
-                    if ((unsigned char)bMatch && ((arSelf.ruiFlags & 8) || CheckCanAccess_BGSLoadedReferenceCollection(pRef, arSelf.GetActivator()))) {
+                    if ((unsigned char)bMatch && ((arSelf.ruiFlags & 8) || CheckCanAccess(pRef, arSelf.GetActivator()))) {
                         TBO_InstanceData* pData = pRef->pExtraList->GetInstanceData();
                         arSelf.pIterator->Results.Add(arhRef, BGSObjectInstance(pRef->pObjectReference, pData), fDistSq);
                     }
@@ -412,7 +412,7 @@ BSContainer::ForEachResult lambda_b7509ea5_operator_call(FindRefVisitor& arSelf,
     }
     return BSContainer::FER_CONTINUE;
 }
-}   // namespace ns_lambda_b7509ea5_operator_call
+}   // namespace ns_BGSLoadedReferenceCollection_lambda_b7509ea5_operator_call
 
 // @f4 0x14037c5c0
 namespace ns_RunEnumRefsFunc_operator_call {

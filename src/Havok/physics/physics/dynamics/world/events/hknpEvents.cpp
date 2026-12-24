@@ -5,32 +5,32 @@
 
 // @f4 0x1418eed50
 namespace ns_hknpBodyActivationEvent_printCommand {
-struct BodyActivationEvent_1418eed50 {
+struct LocalBodyActivationEvent {
     uint64_t unk00;
     uint32_t id;
     uint8_t activated;
 };
 
-void* hkOstream_operator_shl_hkOStream_2(void* stream, const char* text);
-void* hkOstream_operator_shl_u_int(void* stream, uint32_t value);
+void* hkOstream_operator_shl_char_2(void* stream, const char* text);
+void* hkOstream_operator_shl_uint(void* stream, uint32_t value);
 
-void* hknpBodyActivationEvent_printCommand(BodyActivationEvent_1418eed50* event, void* unused, void* stream)
+void* hknpBodyActivationEvent_printCommand(LocalBodyActivationEvent* event, void* unused, void* stream)
 {
-    hkOstream_operator_shl_hkOStream_2(stream, "BodyActivationEvent ");
+    hkOstream_operator_shl_char_2(stream, "BodyActivationEvent ");
     if (event->activated != 0)
-        hkOstream_operator_shl_hkOStream_2(stream, " Activated");
+        hkOstream_operator_shl_char_2(stream, " Activated");
     else
-        hkOstream_operator_shl_hkOStream_2(stream, " Deactivated");
+        hkOstream_operator_shl_char_2(stream, " Deactivated");
     uint32_t id = event->id;
-    void* result = hkOstream_operator_shl_hkOStream_2(stream, " Id=");
-    return hkOstream_operator_shl_u_int(result, id);
+    void* result = hkOstream_operator_shl_char_2(stream, " Id=");
+    return hkOstream_operator_shl_uint(result, id);
 }
 }   // namespace ns_hknpBodyActivationEvent_printCommand
 
 // @f4 0x1418eedc0
 namespace ns_hknpBodyExitedBroadPhaseEvent_printCommand {
-extern uint64_t hkOstream_operator_shl_hkOStream_2(uint64_t, uint64_t);
-extern void hkOstream_operator_shl_u_int(uint64_t, uint64_t);
+extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
+extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
 void hknpBodyExitedBroadPhaseEvent_printCommand(int64_t argument1,uint64_t argument2,uint64_t argument3)
 {
@@ -38,8 +38,8 @@ void hknpBodyExitedBroadPhaseEvent_printCommand(int64_t argument1,uint64_t argum
   uint64_t value2;
 
   value1 = *(uint32_t *)(argument1 + 8);
-  value2 = hkOstream_operator_shl_hkOStream_2((uint64_t)(argument3), (uint64_t)("BodyExitedBroadPhaseEvent id="));
-  hkOstream_operator_shl_u_int((uint64_t)(value2), (uint64_t)(value1));
+  value2 = hkOstream_operator_shl_char_2((uint64_t)(argument3), (uint64_t)("BodyExitedBroadPhaseEvent id="));
+  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(value1));
   return;
 }
 }   // namespace ns_hknpBodyExitedBroadPhaseEvent_printCommand
@@ -74,9 +74,9 @@ void hknpBodyBreachedExpandedAabbEvent::printCommand(hknpWorld* world, hkOstream
 
 // @f4 0x1418eee20
 namespace ns_hknpUnaryBodyDebugEvent_printCommand {
-extern uint8_t string_476[];
-extern uint64_t hkOstream_operator_shl_hkOStream_2(uint64_t, uint64_t);
-extern uint64_t hkOstream_operator_shl_u_int(uint64_t, uint64_t);
+extern uint8_t str_empty_29[];
+extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
+extern uint64_t hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
 void hknpUnaryBodyDebugEvent_printCommand(int64_t argument1,uint64_t argument2,uint64_t argument3)
 {
@@ -84,19 +84,19 @@ void hknpUnaryBodyDebugEvent_printCommand(int64_t argument1,uint64_t argument2,u
   uint64_t value2;
 
   value1 = *(uint32_t *)(argument1 + 8);
-  value2 = hkOstream_operator_shl_hkOStream_2((uint64_t)(argument3), (uint64_t)("UnaryBodyDebugEvent id="));
-  value2 = hkOstream_operator_shl_u_int((uint64_t)(value2), (uint64_t)(value1));
-  hkOstream_operator_shl_hkOStream_2((uint64_t)(value2), (uint64_t)(string_476));
-  hkOstream_operator_shl_hkOStream_2((uint64_t)(argument3), (uint64_t)(argument1 + 0xc));
+  value2 = hkOstream_operator_shl_char_2((uint64_t)(argument3), (uint64_t)("UnaryBodyDebugEvent id="));
+  value2 = hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(value1));
+  hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)(str_empty_29));
+  hkOstream_operator_shl_char_2((uint64_t)(argument3), (uint64_t)(argument1 + 0xc));
   return;
 }
 }   // namespace ns_hknpUnaryBodyDebugEvent_printCommand
 
 // @f4 0x1418eee90
 namespace ns_hknpBinaryBodyDebugEvent_printCommand {
-extern uint8_t string_476[];
-extern uint64_t hkOstream_operator_shl_hkOStream_2(uint64_t, uint64_t);
-extern uint64_t hkOstream_operator_shl_u_int(uint64_t, uint64_t);
+extern uint8_t str_empty_29[];
+extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
+extern uint64_t hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
 void hknpBinaryBodyDebugEvent_printCommand(int64_t argument1,uint64_t argument2,uint64_t argument3)
 {
@@ -106,12 +106,12 @@ void hknpBinaryBodyDebugEvent_printCommand(int64_t argument1,uint64_t argument2,
 
   value1 = *(uint32_t *)(argument1 + 0xc);
   value2 = *(uint32_t *)(argument1 + 8);
-  value3 = hkOstream_operator_shl_hkOStream_2((uint64_t)(argument3), (uint64_t)("BinaryBodyDebugEvent id[0]="));
-  value3 = hkOstream_operator_shl_u_int((uint64_t)(value3), (uint64_t)(value2));
-  value3 = hkOstream_operator_shl_hkOStream_2((uint64_t)(value3), (uint64_t)(", id[1]="));
-  value3 = hkOstream_operator_shl_u_int((uint64_t)(value3), (uint64_t)(value1));
-  hkOstream_operator_shl_hkOStream_2((uint64_t)(value3), (uint64_t)(string_476));
-  hkOstream_operator_shl_hkOStream_2((uint64_t)(argument3), (uint64_t)(argument1 + 0x10));
+  value3 = hkOstream_operator_shl_char_2((uint64_t)(argument3), (uint64_t)("BinaryBodyDebugEvent id[0]="));
+  value3 = hkOstream_operator_shl_uint((uint64_t)(value3), (uint64_t)(value2));
+  value3 = hkOstream_operator_shl_char_2((uint64_t)(value3), (uint64_t)(", id[1]="));
+  value3 = hkOstream_operator_shl_uint((uint64_t)(value3), (uint64_t)(value1));
+  hkOstream_operator_shl_char_2((uint64_t)(value3), (uint64_t)(str_empty_29));
+  hkOstream_operator_shl_char_2((uint64_t)(argument3), (uint64_t)(argument1 + 0x10));
   return;
 }
 }   // namespace ns_hknpBinaryBodyDebugEvent_printCommand

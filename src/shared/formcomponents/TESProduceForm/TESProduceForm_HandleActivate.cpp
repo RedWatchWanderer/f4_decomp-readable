@@ -32,7 +32,7 @@ void* AllocateDefaultAlignedBytes(size_t auiSize);
 // The memory context the thread allocates for (thread-local).  src: PC_PDB_2019 (enum key)
 enum MEM_CONTEXT { MEM_CONTEXT_FORM_ACTIVATE = 0x5f };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 // A dynamic array: the allocator's block, then the element count.  src: RTTI (class key)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -456,9 +456,9 @@ public:
 
 extern PlayerCharacter* TESObjectREFR_pPlayerRefr;
 extern PlayerCharacter* pPlayer_2;
-extern BSTGlobalEvent::EventSource<PickRefStateChangedEvent>* BSTSingletonSDMBase_pinstanceS_47;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_5[];
-extern char* BSTSingletonSDMBase_pinstanceS_8;
+extern BSTGlobalEvent::EventSource<PickRefStateChangedEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRefStateChangedEvent[];
+extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 BSTEventSource<TESHarvestEvent::ItemHarvested>* TESHarvestEvent_QEventSource();
 
@@ -468,11 +468,11 @@ void TESForm_SetEmpty(TESForm* apForm, bool abReset);
 // Sets the thread's memory context for the scope and restores the previous one on exit.  src: PC_PDB_2019 (members)
 class AutoMemContext {
 public:
-    AutoMemContext(MEM_CONTEXT aeContext, bool abSkip, const char* apFile, int aiLine) : ePreviousContext(etMemContextS_2)
+    AutoMemContext(MEM_CONTEXT aeContext, bool abSkip, const char* apFile, int aiLine) : ePreviousContext(etMemContextS)
     {
-        etMemContextS_2 = aeContext;
+        etMemContextS = aeContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = ePreviousContext; }
+    ~AutoMemContext() { etMemContextS = ePreviousContext; }
 
     MEM_CONTEXT ePreviousContext;
 };
@@ -502,9 +502,9 @@ bool TESProduceForm::HandleActivate(TESObjectREFR* apItemActivated, TESObjectREF
                 }
                 if (isPlayer) {
                     PickRefStateChangedEvent pickEvent = { true, true };
-                    if (!BSTSingletonSDMBase_pinstanceS_47)
-                        BSTSingletonSDMBase_pinstanceS_47 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_5) BSTGlobalEvent::EventSource<PickRefStateChangedEvent>(BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-                    BSTSingletonSDMBase_pinstanceS_47->source.Notify(pickEvent);
+                    if (!BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent)
+                        BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRefStateChangedEvent) BSTGlobalEvent::EventSource<PickRefStateChangedEvent>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+                    BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent->source.Notify(pickEvent);
                 }
                 TESHarvestEvent::ItemHarvested harvestEvent = { pProduceItem, apItemActivated, actor };
                 TESHarvestEvent_QEventSource()->Notify(harvestEvent);

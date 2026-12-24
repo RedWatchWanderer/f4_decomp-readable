@@ -1,8 +1,12 @@
 // Functions of gamebryo/corelibs/nianimation/NiLinPosKey in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
 #include <cstdint>
+#include "NiPoint3.h"
 #include <new>
 
 // @f4 0x141c4eff0
@@ -162,6 +166,104 @@ float NiLinPosKey_ComputeMaxCurvature()
     return 0.0f;
 }
 }   // namespace ns_NiLinPosKey_ComputeMaxCurvature
+
+// @f4 0x141c4f5b0
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_NiLinPosKey_Interpolate {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+class NiAnimationKey
+{
+protected:
+    float time;         // 0x00
+};
+class NiPosKey : public NiAnimationKey
+{
+protected:
+    NiPoint3 position;  // 0x04
+};
+class NiLinPosKey : public NiPosKey
+{
+protected:
+    static void Interpolate(float fraction, const NiAnimationKey* startKey, const NiAnimationKey* endKey, void* result);
+};
+
+// src: TABLE (Interpolate slot of the interpolation table of the animation keys; the other functions of the class are in the same row)
+void NiLinPosKey::Interpolate(float fraction, const NiAnimationKey* startKey, const NiAnimationKey* endKey, void* result)
+{
+    const NiPoint3& start = static_cast<const NiLinPosKey*>(startKey)->position;
+    const NiPoint3& end = static_cast<const NiLinPosKey*>(endKey)->position;
+    *static_cast<NiPoint3*>(result) = end * fraction + start * (1.0f - fraction);
+}
+}   // namespace ns_NiLinPosKey_Interpolate
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
+// @f4 0x141c4f610
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_NiLinPosKey_InterpolateD1 {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+
+class NiAnimationKey
+{
+protected:
+    float time;         // 0x00
+};
+class NiPosKey : public NiAnimationKey
+{
+protected:
+    NiPoint3 position;  // 0x04
+};
+class NiLinPosKey : public NiPosKey
+{
+protected:
+    static void InterpolateD1(float fraction, const NiAnimationKey* startKey, const NiAnimationKey* endKey, void* result);
+};
+
+// src: TABLE (InterpolateD1 slot of the interpolation table of the animation keys; the other functions of the class are in the same row)
+void NiLinPosKey::InterpolateD1(float /*fraction*/, const NiAnimationKey* startKey, const NiAnimationKey* endKey, void* result)
+{
+    *static_cast<NiPoint3*>(result) = static_cast<const NiLinPosKey*>(endKey)->position - static_cast<const NiLinPosKey*>(startKey)->position;
+}
+}   // namespace ns_NiLinPosKey_InterpolateD1
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
+// @f4 0x141c4f650
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+namespace ns_NiLinPosKey_InterpolateD2 {
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+class NiAnimationKey
+{
+protected:
+    float time;         // 0x00
+};
+class NiPosKey : public NiAnimationKey
+{
+protected:
+    NiPoint3 position;  // 0x04
+};
+class NiLinPosKey : public NiPosKey
+{
+protected:
+    static void InterpolateD2(float fraction, const NiAnimationKey* startKey, const NiAnimationKey* endKey, void* result);
+};
+
+// src: TABLE (InterpolateD2 slot of the interpolation table of the animation keys; the other functions of the class are in the same row)
+void NiLinPosKey::InterpolateD2(float /*fraction*/, const NiAnimationKey* /*startKey*/, const NiAnimationKey* /*endKey*/, void* result)
+{
+    *static_cast<NiPoint3*>(result) = NiPoint3::ZERO;
+}
+}   // namespace ns_NiLinPosKey_InterpolateD2
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
 // @f4 0x141c4f690
 namespace ns_NiLinPosKeyautoloader_ctor {

@@ -14,7 +14,7 @@ namespace ns_RayCastVisitor_visit {
 #define g_vectorfConstants g_vectorfConstants_2
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 struct hkMonitorStream {
     struct Command {
         const char *m_commandAndMonitor;
@@ -222,7 +222,7 @@ struct hknpShapeQueryInterface {
         collector->m_earlyOutThreshold.setMin(collector->m_earlyOutThreshold,
                                               query.m_ray.m_direction.getComponent<3>());
         shape->castRay(context, query, targetFilter, targetInfo, collector);
-        monitor.timer(string_92);
+        monitor.timer(str_Et);
     }
 };
 

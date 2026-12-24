@@ -97,7 +97,7 @@ public:
 };
 
 // src: PC_PDB_2019, stack array copy constructor symbol
-void BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_ctor_BSTArray_u_short_BSTSmallArrayHeapAllocator_8(StackIndexArray* destination, const StackIndexArray& source) throw();
+void BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_ctor_HUDQuickContainerDataModel(StackIndexArray* destination, const StackIndexArray& source) throw();
 
 // src: Reasoned name from the tuple of a representative stack and its indices
 struct StackGroup {
@@ -139,7 +139,7 @@ __declspec(nothrow) inline void AppendStackGroup(StackGroups& groups, const Stac
         StackGroup* destination = static_cast<StackGroup*>(groups.QBuffer()) + slot;
         if (destination) {
             destination->stack = entry.stack;
-            BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_ctor_BSTArray_u_short_BSTSmallArrayHeapAllocator_8(&destination->indices, entry.indices);
+            BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_ctor_HUDQuickContainerDataModel(&destination->indices, entry.indices);
         }
     }
 }

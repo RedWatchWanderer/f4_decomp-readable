@@ -197,17 +197,17 @@ extern void (*hkpLinearClearanceConstraintDataTypeInfo_m_finishLoadedObjectFunct
 extern void (*hkpLinearClearanceConstraintDataTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkpLinearClearanceConstraintDataTypeInfo_m_vtable;
 extern unsigned __int64 hkpLinearClearanceConstraintDataTypeInfo_m_size;
-extern char string_2159[];
-extern char string_2160[];
-void* getVtablehkpLinearClearanceConstraintData_hkpLinearClearanceConstraintDataReflecti();
+extern char str_hkpLinearClearanceConstraintData[];
+extern char str_hkpLinearClearanceConstraintData_2[];
+void* getVtablehkpLinearClearanceConstraintData();
 void finishLoadedObjecthkpLinearClearanceConstraintData();
 void cleanupLoadedObjecthkpLinearClearanceConstraintData();
 
 void init_hkpLinearClearanceConstraintDataTypeInfo()
 {
-	void* pResult = getVtablehkpLinearClearanceConstraintData_hkpLinearClearanceConstraintDataReflecti();
-	hkpLinearClearanceConstraintDataTypeInfo = string_2159;
-	hkpLinearClearanceConstraintDataTypeInfo_m_scopedName = string_2160;
+	void* pResult = getVtablehkpLinearClearanceConstraintData();
+	hkpLinearClearanceConstraintDataTypeInfo = str_hkpLinearClearanceConstraintData;
+	hkpLinearClearanceConstraintDataTypeInfo_m_scopedName = str_hkpLinearClearanceConstraintData_2;
 	hkpLinearClearanceConstraintDataTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkpLinearClearanceConstraintData;
 	hkpLinearClearanceConstraintDataTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkpLinearClearanceConstraintData;
 	hkpLinearClearanceConstraintDataTypeInfo_m_vtable = pResult;

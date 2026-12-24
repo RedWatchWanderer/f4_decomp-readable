@@ -1,4 +1,7 @@
 // Functions of game/interface/menus/TerminalMenu in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include <string.h>
@@ -6,6 +9,11 @@
 #include "BSTArray.h"
 #include <memory>
 #include <new>
+#include "TESForm.h"
+#include "BSScrapArray.h"
+#include "MemoryManager.h"
+#include <utility>
+#include "BSTArray_inst.h"
 
 // @f4 0x140bc94d0
 #pragma push_macro("SF_INLINE")
@@ -1072,7 +1080,7 @@ public:
 }  // namespace Scaleform
 
 // The name of the movie function ("PushResponseLog").  src: reasoned
-extern const char string_726[];
+extern const char str_PushResponseLog[];
 
 // The terminal screen.  src: RTTI
 class TerminalMenu {
@@ -1090,7 +1098,7 @@ void TerminalMenu::PushResponseLog(const char* text, bool fromPlayer)
     Scaleform::GFx::Value args[2];
     args[0].SetString(text);
     args[1].SetBoolean(fromPlayer);
-    menuObj.Invoke(string_726, 0, args, 2);
+    menuObj.Invoke(str_PushResponseLog, 0, args, 2);
 }
 }   // namespace ns_TerminalMenu_PushResponseLog
 
@@ -1330,313 +1338,6 @@ int32_t TerminalMenu::GetSelectedIndex()
 }
 }   // namespace ns_TerminalMenu_GetSelectedIndex
 
-// @f4 0x140bcae50
-namespace ns_TerminalMenu_RemoveHolotape {
-// BSTArrayBase::BSTArrayBase and BSTArrayBase::~BSTArrayBase, called by placeholder as BSTArray.h says.
-// src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// The part of a small array's block that does not depend on its size.  src: PC_PDB_2019 (class name); layout src:
-// reasoned (the capacity, with the top bit set while the items are in the object)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void Deallocate();
-
-    uint32_t capacity : 31;
-    uint32_t local : 1;
-};
-
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: PC_PDB_2019 (class name)
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
-public:
-    BSTSmallArrayHeapAllocator()
-    {
-        capacity = 0;
-        local = 1;
-    }
-    void* GetData() { return local ? static_cast<void*>(localData) : heapData; }
-
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-
-// A BSTArray that keeps up to N items in the object itself.  src: PC_PDB_2019 (class name)
-template <class T, uint32_t N>
-class BSTSmallArray : public BSTSmallArrayHeapAllocator<N * sizeof(T)>, public BSTArrayBase {
-public:
-    typedef BSTSmallArrayHeapAllocator<N * sizeof(T)> Allocator;
-    BSTSmallArray() { BSTArrayBase_ctor(this); }
-    ~BSTSmallArray()
-    {
-        if (this->GetData()) {
-            this->Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-    }
-    void push_back(const T& item)
-    {
-        uint32_t currentCapacity = this->capacity;
-        BSTArrayAllocatorFunctor<Allocator> allocator(this);
-        uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(T));
-        if (index != (uint32_t)-1) {
-            T* slot = static_cast<T*>(this->GetData()) + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-};
-
-// The handle of a pointer, split into an index and an age.  src: PC_PDB_2019 (class name)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : handle(0) {}
-    unsigned int handle;
-};
-// A handle to an object of one type.  src: PC_PDB_2019 (class name)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
-
-class TESObjectREFR;
-typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
-
-class NiPoint3;
-// An object that has a size in the world.  src: PC_PDB_2019 (class name)
-class TESBoundObject {
-};
-// A note or holotape.  src: PC_PDB_2019 (class name)
-class BGSNote : public TESBoundObject {
-};
-
-// Why an item leaves an inventory.  src: PC_PDB_2019 (enum name); value src: modding community (CommonLibF4)
-enum ITEM_REMOVE_REASON {
-    kStoreContainer = 4,
-};
-
-// A placed object.  src: PC_PDB_2019 (class name and virtual order); slots 1-108 are not used here
-class TESObjectREFR {
-public:
-    // What to remove from an inventory, and where it goes.  src: PC_PDB_2019 (struct name); layout src: modding
-    // community (CommonLibF4)
-    struct RemoveItemData {
-        RemoveItemData(TESBoundObject* object, int count, ITEM_REMOVE_REASON reason, TESObjectREFR* otherContainer)
-            : object(object), count(count), reason(reason), otherContainer(otherContainer), dropLoc(0), rotate(0)
-        {
-        }
-        BSTSmallArray<unsigned int, 4> stackData;   // +00
-        TESBoundObject* object;                      // +20
-        int count;                                   // +28
-        ITEM_REMOVE_REASON reason;                   // +2C
-        TESObjectREFR* otherContainer;               // +30
-        const NiPoint3* dropLoc;                     // +38
-        const NiPoint3* rotate;                      // +40
-    };
-
-    virtual ~TESObjectREFR();
-    virtual void VirtualSlot01();
-    virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual void VirtualSlot04();
-    virtual void VirtualSlot05();
-    virtual void VirtualSlot06();
-    virtual void VirtualSlot07();
-    virtual void VirtualSlot08();
-    virtual void VirtualSlot09();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
-    virtual void VirtualSlot48();
-    virtual void VirtualSlot49();
-    virtual void VirtualSlot50();
-    virtual void VirtualSlot51();
-    virtual void VirtualSlot52();
-    virtual void VirtualSlot53();
-    virtual void VirtualSlot54();
-    virtual void VirtualSlot55();
-    virtual void VirtualSlot56();
-    virtual void VirtualSlot57();
-    virtual void VirtualSlot58();
-    virtual void VirtualSlot59();
-    virtual void VirtualSlot60();
-    virtual void VirtualSlot61();
-    virtual void VirtualSlot62();
-    virtual void VirtualSlot63();
-    virtual void VirtualSlot64();
-    virtual void VirtualSlot65();
-    virtual void VirtualSlot66();
-    virtual void VirtualSlot67();
-    virtual void VirtualSlot68();
-    virtual void VirtualSlot69();
-    virtual void VirtualSlot70();
-    virtual void VirtualSlot71();
-    virtual void VirtualSlot72();
-    virtual void VirtualSlot73();
-    virtual void VirtualSlot74();
-    virtual void VirtualSlot75();
-    virtual void VirtualSlot76();
-    virtual void VirtualSlot77();
-    virtual void VirtualSlot78();
-    virtual void VirtualSlot79();
-    virtual void VirtualSlot80();
-    virtual void VirtualSlot81();
-    virtual void VirtualSlot82();
-    virtual void VirtualSlot83();
-    virtual void VirtualSlot84();
-    virtual void VirtualSlot85();
-    virtual void VirtualSlot86();
-    virtual void VirtualSlot87();
-    virtual void VirtualSlot88();
-    virtual void VirtualSlot89();
-    virtual void VirtualSlot90();
-    virtual void VirtualSlot91();
-    virtual void VirtualSlot92();
-    virtual void VirtualSlot93();
-    virtual void VirtualSlot94();
-    virtual void VirtualSlot95();
-    virtual void VirtualSlot96();
-    virtual void VirtualSlot97();
-    virtual void VirtualSlot98();
-    virtual void VirtualSlot99();
-    virtual void VirtualSlot100();
-    virtual void VirtualSlot101();
-    virtual void VirtualSlot102();
-    virtual void VirtualSlot103();
-    virtual void VirtualSlot104();
-    virtual void VirtualSlot105();
-    virtual void VirtualSlot106();
-    virtual void VirtualSlot107();
-    virtual void VirtualSlot108();
-    // src: PC_PDB_2019 (vtable entry name)
-    virtual ObjectRefHandle RemoveItem(RemoveItemData& data);
-};
-
-// The player.  src: PC_PDB_2019 (class name)
-class PlayerCharacter : public TESObjectREFR {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void StopHolotape(BGSNote* holotape);
-};
-// The player singleton.  src: reasoned
-extern PlayerCharacter* pPlayer_2;
-// The terminal's reference.  src: reasoned
-extern TESObjectREFR* TerminalMenuUtils_spTerminalRef;
-// The holotape playing in the terminal.  src: reasoned
-extern void* TerminalMenuUtils_holotapeMenuItemHandler;
-// src: PC_PDB_2019 (bound name)
-unsigned char SetStoredPointerKindEight(void* stored, void* value);
-
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    BSFixedString(const char* string);
-    ~BSFixedString();
-    const char* data;
-};
-
-// What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); value src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kUserEvent = 6,
-};
-// The data of a UI message.  src: PC_PDB_2019 (class name)
-class BSUIMessageData {
-public:
-    // src: PC_PDB_2019 (bound name)
-    static void SendUIStringMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type, const BSFixedString& string);
-};
-
-// The game's helpers for menus.  src: PC_PDB_2019 (namespace name)
-namespace UIUtils {
-    // src: PC_PDB_2019 (bound name)
-    void PlayMenuSound(const char* sound);
-}
-
-// The terminal menu's helpers.  src: PC_PDB_2019 (namespace name)
-namespace TerminalMenuUtils {
-    // src: PC_PDB_2019 (bound name)
-    BGSNote* GetCurrentHolotape(ObjectRefHandle& holotapeRef, unsigned int& index, unsigned short& stack);
-}
-
-// A menu.  src: PC_PDB_2019 (class name)
-class IMenu {
-public:
-    virtual ~IMenu();
-};
-
-// The terminal menu.  src: PC_PDB_2019 (class name)
-class TerminalMenu : public IMenu {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void RemoveHolotape();
-};
-
-// Takes the holotape out of the terminal: stops it, gives it back to the player and updates the buttons.
-// src: PC_PDB_2019 0x140bcae50
-void TerminalMenu::RemoveHolotape()
-{
-    BGSNote* holotape;
-    {
-        ObjectRefHandle holotapeRef;
-        unsigned int index;
-        unsigned short stack;
-        holotape = TerminalMenuUtils::GetCurrentHolotape(holotapeRef, index, stack);
-    }
-    if (holotape) {
-        pPlayer_2->StopHolotape(holotape);
-        UIUtils::PlayMenuSound("UITerminalHolotapeOut");
-        TESObjectREFR::RemoveItemData data(holotape, 1, kStoreContainer, pPlayer_2);
-        data.stackData.push_back(0);
-        TerminalMenuUtils_spTerminalRef->RemoveItem(data);
-        SetStoredPointerKindEight(&TerminalMenuUtils_holotapeMenuItemHandler, 0);
-        BSUIMessageData::SendUIStringMessage(
-            BSFixedString("TerminalMenuButtons"), kUserEvent, BSFixedString("SetHolotapeButtonText"));
-    }
-}
-}   // namespace ns_TerminalMenu_RemoveHolotape
-
 // @f4 0x140bcb060
 namespace ns_TerminalMenuButtons_ctor {
 namespace Scaleform {
@@ -1717,7 +1418,7 @@ public:
         Scaleform::GFx::Movie::ScaleModeType aeScaleMode, float afBackgroundAlpha);
 };
 // The movie loader singleton.  src: reasoned
-extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_52;
+extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
 // The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name)
 class SWFToCodeFunctionHandler {
@@ -1772,7 +1473,7 @@ TerminalMenuButtons::TerminalMenuButtons(const UIMessage&)
 {
     if (TerminalMenuUtils_spTerminalRef) {
         menuFlags |= kMenuFlag_DontHideCursorWhenTopmost;
-        BSTSingletonSDMBase_pinstanceS_52->LoadMovie(*this, uiMovie, "TerminalButtons", "root1.TerminalMenuButtons_mc",
+        BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, uiMovie, "TerminalButtons", "root1.TerminalMenuButtons_mc",
             Scaleform::GFx::Movie::SM_ShowAll, 0.0f);
         BSGFxObject::make_unique_ptr(buttonHintBar, menuObj);
         buttonHintBar->CreateAndSetFiltersToHUD(kGameplayHUDColor, real_3f800000);
@@ -1811,7 +1512,7 @@ public:
 };
 }
 
-extern const char string_2[];
+extern const char str_empty[];
 
 namespace TerminalMenuUtils
 {
@@ -1823,7 +1524,7 @@ void TerminalMenuUtils::StripCarriageReturns(BSStringT<char, -1, DynamicMemoryMa
 {
     unsigned int length = arString.sLen == 0xFFFF ? (unsigned int)strlen(arString.pString) : arString.sLen;
     MemoryManager::AutoScrapBuffer buf((size_t)length + 1, 8);
-    const char* source = arString.pString ? arString.pString : string_2;
+    const char* source = arString.pString ? arString.pString : str_empty;
     char* dest = buf.pBuffer;
     if (source)
     {
@@ -1841,7 +1542,7 @@ void TerminalMenuUtils::StripCarriageReturns(BSStringT<char, -1, DynamicMemoryMa
 }   // namespace ns_TerminalMenuUtils_StripCarriageReturns
 
 // @f4 0x140bcb820
-namespace ns_TerminalMenuUtils_GetCurrentHolotape_TerminalMenu {
+namespace ns_TerminalMenuUtils_GetCurrentHolotape_BSPointerHandle {
 // A lock with readers and writers.  src: PC_PDB_2019 (class name)
 class BSReadWriteLock {
 public:
@@ -2059,7 +1760,310 @@ BGSNote* TerminalMenuUtils::GetCurrentHolotape(BSPointerHandle<TESObjectREFR>& a
     }
     return pterminalHolotape;
 }
-}   // namespace ns_TerminalMenuUtils_GetCurrentHolotape_TerminalMenu
+}   // namespace ns_TerminalMenuUtils_GetCurrentHolotape_BSPointerHandle
+
+// @f4 0x140bcbdd0
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_HackingGame_GenerateGameBoard {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x140bcbdd0 (function name and the locals)
+// src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method and layout names of the
+// stand-in types; untouched ranges are gaps named by their offset)
+
+enum LOCK_LEVEL
+{
+    LL_UNLOCKED = -1,
+    LL_EASY = 0,
+    LL_AVERAGE = 1,
+    LL_HARD = 2,
+    LL_VERYHARD = 3,
+    LL_REQUIRES_KEY = 4,
+    LL_INACCESSIBLE = 5,
+    LL_TERMINAL = 6,
+    LL_BARRED = 7,
+    LL_CHAINED = 8,
+    LL_COUNT = 9
+};
+
+class TESObjectREFR;
+class TESObjectCELL;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+// src: PDB 1.10.155 (struct OBJ_REFR: the size)
+struct OBJ_REFR
+{
+    unsigned char unknown000[0x30];
+};
+
+// src: PDB 1.10.155 (class TESObject: its base in TESForm)
+class TESObject : public TESForm
+{
+public:
+};
+
+// src: PDB 1.10.155 (class TESBoundObject: its base and the size, 0x68)
+class TESBoundObject : public TESObject
+{
+public:
+    unsigned char unknown020[0x48];
+};
+
+// src: PDB 1.10.155 (class TESObjectACTI: its base and the size, 0x148)
+class TESObjectACTI : public TESBoundObject
+{
+public:
+    unsigned char unknown068[0xe0];
+};
+
+// src: PDB 1.10.155 (class TESFurniture: its base and the size, 0x1a0)
+class TESFurniture : public TESObjectACTI
+{
+public:
+    struct EntryPointData;
+    unsigned char unknown148[0x58];
+};
+
+// src: PDB 1.10.155 (class BGSTerminal: its base, GetHackDifficultyLockLevel and the size, 0x1e0)
+class BGSTerminal : public TESFurniture
+{
+public:
+    struct BodyTextItem;
+    struct MenuItem;
+
+    LOCK_LEVEL GetHackDifficultyLockLevel(TESObjectREFR* apRef);
+
+    unsigned char unknown1a0[0x40];
+};
+
+// src: PDB 1.10.155 (class TESObjectREFR: its base in TESForm, the members after it, the size 0x110;
+// the untouched base range is a gap named by its offset; GetFormID is TESForm's accessor in the PDB,
+// declared here because the kit's TESForm does not declare it)
+class TESObjectREFR : public TESForm
+{
+public:
+    unsigned int GetFormID() const { return iFormID; }
+
+    unsigned char unknown020[0x98];
+    TESObjectCELL* pParentCell;
+    OBJ_REFR data;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
+    unsigned char unknown100[0x8];
+    unsigned short usRefScale;
+    unsigned char eModelState;
+    bool bPredestroyed;
+};
+
+// src: PDB 1.10.155 (class template NiPointer: the member and the conversion and dereference)
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+    NiPointer(T* apObject) : m_pObject(apObject) {}
+    ~NiPointer() {}
+
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+namespace BSStringPool
+{
+    class Entry;
+}
+
+// src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: operator[])
+template <class T, class TAllocator>
+class BSTArray : protected TAllocator, public BSTArrayBase
+{
+public:
+    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
+};
+
+// src: PDB 1.10.155 (class BSFixedStringCS: the member and QString, the size 0x8)
+class BSFixedStringCS
+{
+public:
+    const char* QString() const;
+
+    BSStringPool::Entry* pData;
+};
+
+// src: PDB 1.10.155 (FixedLengthMemoryManagementPol: the member buffer, the constructor, the
+// destructor and Deallocate)
+template <class T, int CAPACITY>
+class FixedLengthMemoryManagementPol
+{
+protected:
+    FixedLengthMemoryManagementPol() {}
+    ~FixedLengthMemoryManagementPol() {}
+    void Deallocate(T*& arpArray) { arpArray = 0; }
+
+public:
+    T pMemberString[CAPACITY];
+};
+
+// src: PDB 1.10.155 (DynamicMemoryManagementPol: Allocate and Deallocate)
+template <class T, int MAXLEN>
+class DynamicMemoryManagementPol
+{
+protected:
+    unsigned __int64 Allocate(unsigned __int64 uiSize, T*& arpArray);
+    void Deallocate(T*& arpArray)
+    {
+        delete[] arpArray;
+        arpArray = 0;
+    }
+};
+
+// src: PDB 1.10.155 (class template BSStringT over its memory policy: the members, the constructor,
+// the destructor, QString and operator+=)
+template <class T, int CAPACITY, template <class, int> class TMemoryPolicy>
+class BSStringT : private TMemoryPolicy<T, CAPACITY>
+{
+public:
+    BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
+    ~BSStringT()
+    {
+        if (pString)
+            TMemoryPolicy<T, CAPACITY>::Deallocate(pString);
+    }
+
+    const T* QString() const { return pString ? pString : ""; }
+    BSStringT& operator+=(const T* apString);
+
+    T* pString;
+    unsigned short sLen;
+    unsigned short sMaxLen;
+};
+
+// src: PDB 1.10.155 (class template BSStaticStringT and its constructor)
+template <int CAPACITY>
+class BSStaticStringT : public BSStringT<char, CAPACITY, FixedLengthMemoryManagementPol>
+{
+public:
+    BSStaticStringT() {}
+};
+
+namespace GamePlayFormulas
+{
+    unsigned int GetHackingWordLength(LOCK_LEVEL aeLockLevel, bool abHighEnd);
+}
+
+namespace BSRandom
+{
+    unsigned int UnsignedInt(unsigned int aMax);
+}
+
+namespace HackingGame
+{
+    // src: PDB 1.10.155 (struct WordMapping: the members, the size 0x10)
+    struct WordMapping
+    {
+        BSFixedStringCS strWord;
+        unsigned int uiPosition;
+        bool bRemoved;
+    };
+
+    void Reset();
+    void ChooseGameWords();
+
+    template <int CAPACITY>
+    void MakeHexString(unsigned __int64 auiMemAddress, BSStaticStringT<CAPACITY>& arStringOUT);
+}
+
+// src: PDB 1.10.155 (globals the shared map does not name, read and written through their addresses)
+extern NiPointer<TESObjectREFR> TerminalMenuUtils_spTerminalRef;  // TerminalMenuUtils::spTerminalRef
+extern BGSTerminal* TerminalMenuUtils_pTerminalObj;  // TerminalMenuUtils::pTerminalObj
+extern unsigned int HackingGame_uiWordSize;  // HackingGame::uiWordSize
+extern BSTArray<HackingGame::WordMapping, BSTArrayHeapAllocator> HackingGame_GameWordMap;  // HackingGame::GameWordMap
+extern BSStringT<char, -1, DynamicMemoryManagementPol> HackingGame_strGameBoard;  // HackingGame::strGameBoard
+extern unsigned int uiGarbageSize;  // the function-local static uiGarbageSize
+extern unsigned int S21_TerminalMenu;  // its guard
+extern const char cGarbageChars[];  // the garbage characters
+
+namespace HackingGame
+{
+    // src: PC_PDB_2019 0x140bcbdd0
+    void GenerateGameBoard()
+    {
+        if ((S21_TerminalMenu & 1) == 0)
+        {
+            S21_TerminalMenu |= 1;
+            uiGarbageSize = 30;
+        }
+
+        Reset();
+        HackingGame_uiWordSize = GamePlayFormulas::GetHackingWordLength(
+            TerminalMenuUtils_pTerminalObj->GetHackDifficultyLockLevel(TerminalMenuUtils_spTerminalRef),
+            (TerminalMenuUtils_spTerminalRef->GetFormID() & 1) != 0);
+        ChooseGameWords();
+
+        unsigned __int64 uiSeed = reinterpret_cast<unsigned __int64>(static_cast<TESObjectREFR*>(TerminalMenuUtils_spTerminalRef));
+        char strSmallBuffer[2] = { ' ', 0 };
+        char strLargeBuffer[2] = { ' ', 0 };
+        char tempChar[2] = "";
+        unsigned int uiWordIndex = 0;
+        BSStaticStringT<21> strboardPiece[16][2];
+
+        unsigned int uiCol = 0;
+        unsigned int uiCharIndex = 0;
+        // Q14: the first board piece of the current column, kept for the bytes (the PDB lists no such local)
+        BSStaticStringT<21>* pColPiece = &strboardPiece[0][0];
+        while (uiCharIndex < 0x180)
+        {
+            for (unsigned int uiRow = 0; uiRow < 16; ++uiRow)
+            {
+                BSStaticStringT<21>& rPiece = pColPiece[uiRow * 2];
+                MakeHexString<21>(uiSeed, rPiece);
+                uiSeed += 12;
+                rPiece += strSmallBuffer;
+
+                for (unsigned int uiChar = 0; uiChar < 12; ++uiChar)
+                {
+                    // Q14: the board character, kept for the bytes (the PDB lists no such local)
+                    char cChar;
+                    if (uiWordIndex < HackingGame_GameWordMap.size)
+                    {
+                        if (uiCharIndex >= HackingGame_GameWordMap[uiWordIndex].uiPosition + HackingGame_uiWordSize)
+                            ++uiWordIndex;
+                        if (uiWordIndex < HackingGame_GameWordMap.size &&
+                            HackingGame_GameWordMap[uiWordIndex].uiPosition <= uiCharIndex &&
+                            uiCharIndex <= HackingGame_GameWordMap[uiWordIndex].uiPosition - 1 + HackingGame_uiWordSize)
+                        {
+                            // Q14: the chosen word's characters, kept for the bytes (the PDB lists no such local)
+                            const char* pcWord = HackingGame_GameWordMap[uiWordIndex].strWord.QString();
+                            cChar = pcWord[uiCharIndex - HackingGame_GameWordMap[uiWordIndex].uiPosition];
+                        }
+                        else
+                            cChar = cGarbageChars[BSRandom::UnsignedInt(uiGarbageSize)];
+                    }
+                    else
+                        cChar = cGarbageChars[BSRandom::UnsignedInt(uiGarbageSize)];
+                    tempChar[0] = cChar;
+                    rPiece += tempChar;
+                    ++uiCharIndex;
+                }
+                rPiece += (uiCol == 1) ? "\n" : strLargeBuffer;
+            }
+            ++uiCol;
+            ++pColPiece;
+        }
+
+        for (unsigned int uiRow = 0; uiRow < 16; ++uiRow)
+            for (unsigned int uiCol = 0; uiCol < 2; ++uiCol)
+                HackingGame_strGameBoard += strboardPiece[uiRow][uiCol].QString();
+    }
+}
+}   // namespace ns_HackingGame_GenerateGameBoard
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140bcc050
 namespace ns_HackingGame_ChooseGameWords {
@@ -2231,7 +2235,7 @@ struct HeapFunctor {
     BSTArrayHeapAllocator *allocator;
 };
 
-extern void ArrayBuildHeap_TerminalMenu(void *self, unsigned auiRoot, unsigned auiCount, void *arCompare);
+extern void ArrayBuildHeap_HackingGame(void *self, unsigned auiRoot, unsigned auiCount, void *arCompare);
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2251,11 +2255,11 @@ public:
         Compare aCompare;
         if (size > 1) {
             for (int i = (size >> 1) - 1; i >= 0; --i)
-                ArrayBuildHeap_TerminalMenu(this, i, size, &aCompare);
+                ArrayBuildHeap_HackingGame(this, i, size, &aCompare);
             for (int i = size - 1; i > 0; --i) {
                 char temp[sizeof(T)];
                 BSTArrayInternal::SwapElements(&(*this)[0], &(*this)[i], temp, sizeof(T));
-                ArrayBuildHeap_TerminalMenu(this, 0, i, &aCompare);
+                ArrayBuildHeap_HackingGame(this, 0, i, &aCompare);
             }
         }
     }
@@ -2388,6 +2392,230 @@ void HackingGame::ChooseGameWords() {
 }
 }   // namespace ns_HackingGame_ChooseGameWords
 
+// @f4 0x140bcc830
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_HackingGame_ParseDictionaryFile {
+template <class T> struct BSTSmartPointerIntrusiveRefCount;
+template <class T, template <class> class Policy> class BSTSmartPointer {
+public:
+  T *ptr;
+  BSTSmartPointer() : ptr(0) {}
+  ~BSTSmartPointer() {
+    T *current = ptr;
+    if (current)
+      current->release();
+  }
+  T *get() const { return ptr; }
+  operator bool() const { return get() != 0; }
+  T *operator->() const { return get(); }
+};
+namespace BSResource {
+enum ErrorCode { kNone };
+struct Info;
+class StreamBase {
+public:
+  virtual ~StreamBase();
+  virtual unsigned DoOpen();
+  virtual void DoClose();
+  virtual unsigned __int64 DoGetKey() const;
+  virtual ErrorCode DoGetInfo(Info &);
+  unsigned uiTotalSize;
+  long uiFlags;
+  unsigned GetSize() const { return uiTotalSize; }
+  bool IsWritable() const { return (uiFlags & 1) != 0; }
+  unsigned Open() {
+    long previous;
+    do {
+      previous = uiFlags;
+    } while (_InterlockedCompareExchange(&uiFlags, previous | 14, previous) !=
+             previous);
+    return DoOpen();
+  }
+  void release() {
+    long value = uiFlags, next, previous;
+    do {
+      previous = value;
+      next = previous - 0x1000;
+      value = _InterlockedCompareExchange(&uiFlags, next, previous);
+    } while (value != previous);
+    if (!(next & 0xfffff000))
+      delete this;
+  }
+};
+class Stream : public StreamBase {
+public:
+  virtual ~Stream();
+  virtual void DoClone();
+  virtual unsigned DoRead(void *, size_t, size_t &);
+  unsigned Read(void *out, size_t size, size_t &actual) {
+    return IsWritable() ? 8 : DoRead(out, size, actual);
+  }
+};
+typedef BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount> StreamPtr;
+} // namespace BSResource
+
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+namespace BSStringPool {
+class Entry;
+}
+class BSFixedStringCS {
+public:
+  BSStringPool::Entry *pData;
+  void swap(BSFixedStringCS &other) { std::swap(pData, other.pData); }
+  explicit BSFixedStringCS(const char *);
+  BSFixedStringCS(const BSFixedStringCS &);
+  BSFixedStringCS(BSFixedStringCS &&);
+  ~BSFixedStringCS();
+  unsigned QLength() const;
+  BSFixedStringCS &operator=(const BSFixedStringCS &);
+};
+
+namespace BSResource {
+class Location;
+extern ErrorCode GetOrCreateStream(const char *, StreamPtr &, bool, Location *);
+} // namespace BSResource
+
+
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
+public:
+  T *Buffer() { return static_cast<T *>(QBuffer()); }
+  unsigned GetSize() const { return size; }
+  T &GetAt(unsigned index) { return Buffer()[index]; }
+  T *GetPointer(unsigned index) { return data ? Buffer() + index : 0; }
+  T *begin() { return GetPointer(0); }
+  void Swap(unsigned first, unsigned second) {
+    (*this)[first].swap((*this)[second]);
+  }
+  T &operator[](unsigned i) { return GetAt(i); }
+  void Clear() {
+    T *word = begin();
+    if (word) {
+      for (unsigned i = 0, count = size; i < count; ++i)
+        word[i].~T();
+      Deallocate();
+      size = 0;
+    }
+  }
+  ~BSScrapArray() { Clear(); }
+  void Add(T &&word) {
+    unsigned index;
+    {
+      BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
+      index =
+          AddUninitialized(static_cast<const IAllocatorFunctor &>(allocator),
+                           QAllocSize(), sizeof(T));
+    }
+    T *slot = Buffer() + index;
+    if (slot)
+      new (slot) T(std::move(word));
+  }
+};
+
+struct CompareWordLengths {
+  unsigned Length(const BSFixedStringCS &word) const { return word.QLength(); }
+  __forceinline int operator()(const BSFixedStringCS &lhs,
+                               const BSFixedStringCS &rhs) const {
+    unsigned leftLength = Length(lhs);
+    return static_cast<int>(leftLength - Length(rhs));
+  }
+};
+template <typename T>
+__forceinline void SiftDown(BSScrapArray<T> &words, unsigned root,
+                            unsigned count, CompareWordLengths compare) {
+  unsigned child = 2 * root + 1;
+  T item = words[root];
+  for (; child < count; child = 2 * root + 1) {
+    if (child + 1 < count) {
+      const T *first = words.begin();
+      unsigned length = compare.Length(first[child]);
+      if (static_cast<int>(length - compare.Length(words[child + 1])) < 0)
+        ++child;
+    }
+    if (compare(words[child], item) < 0)
+      break;
+    const T &source = words[child];
+    T &destination = words[root];
+    destination = source;
+    root = child;
+  }
+  words[root] = item;
+}
+template <typename T> __forceinline void HeapSort(BSScrapArray<T> &words) {
+  if (words.GetSize() <= 1)
+    return;
+  for (int root = static_cast<int>(words.GetSize() / 2) - 1; root >= 0; --root)
+    SiftDown(words, root, words.GetSize(), CompareWordLengths());
+  for (int last = static_cast<int>(words.GetSize()) - 1; last > 0; --last) {
+    words.Swap(0, last);
+    SiftDown(words, 0, last, CompareWordLengths());
+  }
+}
+namespace HackingGame {
+class WordBucket {
+public:
+  size_t uiID;
+  size_t GetID() const { return uiID; }
+  BSTArray<BSFixedStringCS, BSTArrayHeapAllocator> DataA;
+};
+} // namespace HackingGame
+typedef BSTArray<HackingGame::WordBucket, BSTArrayHeapAllocator> WordBuckets;
+extern WordBuckets HackingGame_AllWordsMap;
+static inline HackingGame::WordBucket &GetBucket(unsigned index) {
+  return static_cast<HackingGame::WordBucket *>(HackingGame_AllWordsMap.data)[index];
+}
+// The bucket operations receive the array as their first argument.
+extern void BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Clear(WordBuckets *, bool);
+extern unsigned BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Add_unsigned_int64(WordBuckets *, size_t);
+extern unsigned
+BSTArray_BSFixedStringCS_BSTArrayHeapAllocator_Add(BSTArray<BSFixedStringCS, BSTArrayHeapAllocator> *,
+              const BSFixedStringCS &);
+namespace HackingGame {
+// src: PC_PDB_2019 0x140bcc830
+void ParseDictionaryFile() {
+  char pfilename[260];
+  strcpy_s(pfilename, sizeof(pfilename), "Interface\\FalloutDict.txt");
+  BSResource::StreamPtr spstream;
+  BSResource::GetOrCreateStream(pfilename, spstream, false, 0);
+  if (!spstream || spstream->Open() != 0 || !spstream->GetSize())
+    return;
+  MemoryManager::AutoScrapBuffer buffer(spstream->GetSize() + 1, 8);
+  char *buff = static_cast<char *>(buffer.pPtr);
+  memset(buff, 0, spstream->GetSize() + 1);
+  size_t uiread = 0;
+  spstream->Read(buff, spstream->GetSize(), uiread);
+  if (uiread != spstream->GetSize())
+    return;
+  BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Clear(&HackingGame_AllWordsMap, true);
+  BSScrapArray<BSFixedStringCS> allWordsA;
+  {
+    unsigned length = static_cast<unsigned>(strlen(buff)) + 1;
+    MemoryManager::AutoScrapBuffer copy(length, 8);
+    char *text = static_cast<char *>(copy.pPtr);
+    strcpy_s(text, length, buff);
+    allWordsA.Clear();
+    char *context = 0;
+    for (char *word = strtok_s(text, " \r\n", &context); word;
+         word = strtok_s(0, " \r\n", &context))
+      allWordsA.Add(BSFixedStringCS(word));
+  }
+  HeapSort(allWordsA);
+  unsigned bucket = 0;
+  for (unsigned i = 0; i < allWordsA.GetSize(); ++i) {
+    size_t len = allWordsA[i].QLength();
+    if (!HackingGame_AllWordsMap.size || len != GetBucket(bucket).GetID())
+      bucket = BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Add_unsigned_int64(&HackingGame_AllWordsMap, len);
+    BSTArray_BSFixedStringCS_BSTArrayHeapAllocator_Add(&GetBucket(bucket).DataA, allWordsA[i]);
+  }
+}
+} // namespace HackingGame
+}   // namespace ns_HackingGame_ParseDictionaryFile
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x140bcce20
 namespace ns_HackingGame_Update {
 class BSFixedString {
@@ -2431,7 +2659,7 @@ struct HackWord {
 extern HackWord *HackingGame_GameWordMap;
 extern unsigned char HackingGame_ucFlags;
 extern unsigned __int64 HackingGame_uiLockout;
-extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern unsigned HackingGame_uiCurWordIndex, HackingGame_GameWordMap_iSize, HackingGame_uiWordSize, HackingGame_uiCurIndex,
     HackingGame_uiBonusEndIndex;
 extern char cselectionMain[13], cselectionRunover[13];
@@ -2446,7 +2674,7 @@ struct ScriptEventSourceHolder {
   char sources[0x120];
   char tutorial;
 };
-extern ScriptEventSourceHolder *BSTSingletonSDMBase_pinstanceS_26;
+extern ScriptEventSourceHolder *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 namespace HackingGame {
 // src: PC_PDB_2019 0x140bcce20
 void Update(unsigned __int64 auiTime) {
@@ -2455,7 +2683,7 @@ void Update(unsigned __int64 auiTime) {
       if (!HackingGame_uiLockout)
         HackingGame_uiLockout = auiTime + 3000;
       if (auiTime > HackingGame_uiLockout) {
-        UIMessageQueue *queue = BSTSingletonSDMBase_pinstanceS_35;
+        UIMessageQueue *queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         queue->AddMessage(InterfaceStrings_QTerminalMenu(), HideMenu);
       }
     } else if (HackingGame_ucFlags & 2) {
@@ -2513,7 +2741,7 @@ void Update(unsigned __int64 auiTime) {
     }
   } else if (!TerminalMenu_IsTextAnimating(HackingGame_pmenu)) {
     HackingGame_ucFlags |= 3;
-    BSTEventSource_TutorialEvent_Notify(&BSTSingletonSDMBase_pinstanceS_26->tutorial,
+    BSTEventSource_TutorialEvent_Notify(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->tutorial,
                   TutorialEvent(BSFixedString("HackingEntered")));
   }
 }
@@ -2687,7 +2915,7 @@ struct ScriptEventSourceHolder {
   char sources[0x120];
   BSTEventSource<TutorialEvent> tutorial;
 };
-extern ScriptEventSourceHolder *BSTSingletonSDMBase_pinstanceS_26;
+extern ScriptEventSourceHolder *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 class BGSStoryEventManager;
 extern BGSStoryEventManager &BSTSingletonImplicit_BGSStoryEventManager_QInstance();
@@ -2701,7 +2929,7 @@ struct BGSHackTerminal {
 };
 extern unsigned int BGSHackTerminal_uiIndex;
 
-extern int BSsprintf_char_u_int64_char(char *apDest, unsigned __int64 auiSize, const char *apFormat, ...);
+extern int BSsprintf_char_uint64(char *apDest, unsigned __int64 auiSize, const char *apFormat, ...);
 extern void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void *self, void *val, void *pobj);
 extern bool Scaleform_GFx_Value_ObjectInterface_Invoke(void *self, void *pdata, void *presult, const char *name, void *pargs,
                           unsigned __int64 nargs, bool isdobj);
@@ -2794,14 +3022,14 @@ extern TerminalMenu *HackingGame_pmenu;
 extern BGSTerminal *TerminalMenuUtils_pTerminalObj;
 extern TESObjectREFR *TerminalMenuUtils_spTerminalRef;
 extern Value HackingGame_TerminalMenuObj;
-extern Setting sHackingAccepted_2, sHackingLikeness_2, sHackingLockout_2, sHackingRejected_2, sHackingTriesReset_2, sHackingDudRemoved_2, sHackingError_2;
+extern Setting sHackingAccepted, sHackingLikeness, sHackingLockout, sHackingRejected, sHackingTriesReset, sHackingDudRemoved, sHackingError;
 
 // src: PC_PDB_2019 0x140bcd500
 void HackingGame::MakeSelection() {
   if (HackingGame_uiCurWordIndex < HackingGame_GameWordMap.size) {
     --HackingGame_uiNumGuesses;
     if (HackingGame_uiCurWordIndex == HackingGame_uiPasswordIndex) {
-      HackingGame_pmenu->SetResponseText(sHackingAccepted_2.uValue.str, 5000);
+      HackingGame_pmenu->SetResponseText(sHackingAccepted.uValue.str, 5000);
       DifficultyLevel edifficulty = DIFFICULTY_EASY;
       switch (TerminalMenuUtils_pTerminalObj->GetHackDifficultyLockLevel(TerminalMenuUtils_spTerminalRef)) {
       case LOCK_LEVEL_VERY_EASY:
@@ -2831,17 +3059,17 @@ void HackingGame::MakeSelection() {
       char pcmessageA[260];
       if (HackingGame_uiNumGuesses) {
         const char *panswer = HackingGame_GameWordMap[HackingGame_uiPasswordIndex].Text.QString();
-        BSsprintf_char_u_int64_char(pcmessageA, sizeof(pcmessageA), sHackingLikeness_2.uValue.str,
+        BSsprintf_char_uint64(pcmessageA, sizeof(pcmessageA), sHackingLikeness.uValue.str,
                       CommonPositions(HackingGame_GameWordMap[HackingGame_uiCurWordIndex].Text.QString(), panswer));
         HackingGame_PastGuesses.Add(HackingGame_uiCurWordIndex);
       } else {
-        strcpy_s(pcmessageA, sizeof(pcmessageA), sHackingLockout_2.uValue.str);
+        strcpy_s(pcmessageA, sizeof(pcmessageA), sHackingLockout.uValue.str);
         PlayerCharacter::GetSingleton()->LockOutOfTerminal(TerminalMenuUtils_spTerminalRef->GetHandle());
-        BSTSingletonSDMBase_pinstanceS_26->tutorial.Notify(TutorialEvent(BSFixedString("TerminalLockout")));
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->tutorial.Notify(TutorialEvent(BSFixedString("TerminalLockout")));
         HackingGame_ucFlags |= 4;
       }
       UIUtils::PlayMenuSound("UITerminalPasswordBad");
-      HackingGame_pmenu->PushResponseLog(sHackingRejected_2.uValue.str, true);
+      HackingGame_pmenu->PushResponseLog(sHackingRejected.uValue.str, true);
       HackingGame_pmenu->PushResponseLog(pcmessageA, false);
       HackingGame_TerminalMenuObj.Invoke("RemoveGuessBlock", 0, 0);
       BGSHackTerminal hackevent(TerminalMenuUtils_spTerminalRef, 0);
@@ -2850,7 +3078,7 @@ void HackingGame::MakeSelection() {
   } else if (HackingGame_uiBonusEndIndex < 384) {
     if (!(HackingGame_ucFlags & 8) && BSRandom::UnsignedInt(4) == 0) {
       HackingGame_ResetGuesses();
-      HackingGame_pmenu->PushResponseLog(sHackingTriesReset_2.uValue.str, true);
+      HackingGame_pmenu->PushResponseLog(sHackingTriesReset.uValue.str, true);
       HackingGame_ucFlags |= 8;
       Value param(true);
       HackingGame_TerminalMenuObj.Invoke("ShowHackingGuesses", &param, 1);
@@ -2868,19 +3096,19 @@ void HackingGame::MakeSelection() {
       }
       HackingGame_pmenu->SetDisplayText(HackingGame_strGameBoard.c_str());
       HackingGame_TerminalMenuObj.Invoke("FinishAnimatingText", 0, 0);
-      HackingGame_pmenu->PushResponseLog(sHackingDudRemoved_2.uValue.str, true);
+      HackingGame_pmenu->PushResponseLog(sHackingDudRemoved.uValue.str, true);
       UIUtils::PlayMenuSound("UITerminalPasswordHelpDud");
     }
     HackingGame_UsedBonuses.Add(HackingGame_uiCurIndex);
     HackingGame_uiBonusEndIndex = 0xffffffff;
   } else {
-    HackingGame_pmenu->PushResponseLog(sHackingError_2.uValue.str, true);
+    HackingGame_pmenu->PushResponseLog(sHackingError.uValue.str, true);
   }
 }
 }   // namespace ns_HackingGame_MakeSelection
 
 // @f4 0x140bce460
-namespace ns_lambda_592d46bb_operator_call {
+namespace ns_TerminalMenu_lambda_592d46bb_operator_call {
 // MemoryManager::GetSingleton's storage and its initialization fence.
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -2911,7 +3139,7 @@ protected:
 };
 
 // The shared empty string.
-extern const char string_2[];
+extern const char str_empty[];
 
 class DynamicMemoryManagementPol {
 public:
@@ -2932,7 +3160,7 @@ public:
 
     bool Set(const CharT* text, uint64_t maxLength);
 
-    const CharT* c_str() const { return pString ? pString : string_2; }
+    const CharT* c_str() const { return pString ? pString : str_empty; }
     uint32_t GetLength() const { return usLength == 0xFFFF ? static_cast<uint32_t>(strlen(pString)) : usLength; }
 
     CharT* pString;
@@ -3118,14 +3346,14 @@ static void CopyWithoutCarriageReturns(char* out, const char* in) {
 // Adds one menu entry to the terminal's item list when its conditions pass. The body of the functor TerminalMenu
 // runs over a BGSTerminal's menu items; its real name is unknown (FUN_ placeholder).
 struct TerminalMenuItemAdder {
-    BSContainer::ForEachResult lambda_592d46bb_operator_call(const BGSTerminal::MenuItem& item) const;
+    BSContainer::ForEachResult TerminalMenu_lambda_592d46bb_operator_call(const BGSTerminal::MenuItem& item) const;
 
     TerminalMenu* menu;
     Scaleform::GFx::Value* itemArray;
     const BGSTerminal** terminal;
 };
 
-BSContainer::ForEachResult TerminalMenuItemAdder::lambda_592d46bb_operator_call(const BGSTerminal::MenuItem& item) const {
+BSContainer::ForEachResult TerminalMenuItemAdder::TerminalMenu_lambda_592d46bb_operator_call(const BGSTerminal::MenuItem& item) const {
     if (item.conditions.IsTrue(TerminalMenuUtils_spTerminalRef, pPlayer_2)) {
         Scaleform::GFx::Value entry;
         menu->uiMovie->CreateObject(&entry, nullptr, nullptr, 0);
@@ -3143,16 +3371,16 @@ BSContainer::ForEachResult TerminalMenuItemAdder::lambda_592d46bb_operator_call(
         }
         FormatBSString(&text, "[%s]", text.c_str());
         entry.SetMember("fullText", Scaleform::GFx::Value(text.c_str()));
-        entry.SetMember("text", Scaleform::GFx::Value(string_2));
+        entry.SetMember("text", Scaleform::GFx::Value(str_empty));
         itemArray->PushBack(entry);
         menu->listItems.Add<const BGSTerminal::MenuItem&, const BGSTerminal*>(item, *terminal);
     }
     return BSContainer::kContinue;
 }
-}   // namespace ns_lambda_592d46bb_operator_call
+}   // namespace ns_TerminalMenu_lambda_592d46bb_operator_call
 
 // @f4 0x140bcf380
-namespace ns_ArrayBuildHeap_TerminalMenu {
+namespace ns_ArrayBuildHeap_HackingGame {
 // A case-sensitive shared engine string.  src: modding community (BSFixedStringCS)
 class BSFixedStringCS {
 public:
@@ -3173,13 +3401,13 @@ struct Unknown_Entry {
 // A binary max-heap of entries, ordered by priority.  src: reasoned name
 class Unknown_Heap {
 public:
-    void ArrayBuildHeap_TerminalMenu(uint32_t index, uint32_t count);
+    void ArrayBuildHeap_HackingGame(uint32_t index, uint32_t count);
 
     Unknown_Entry* entries;
 };
 
 // Moves the entry at index down the heap until neither child has a higher priority.
-void Unknown_Heap::ArrayBuildHeap_TerminalMenu(uint32_t index, uint32_t count)
+void Unknown_Heap::ArrayBuildHeap_HackingGame(uint32_t index, uint32_t count)
 {
     uint32_t hole = index;
     uint32_t child = index * 2 + 1;
@@ -3197,7 +3425,191 @@ void Unknown_Heap::ArrayBuildHeap_TerminalMenu(uint32_t index, uint32_t count)
     }
     entries[hole] = value;
 }
-}   // namespace ns_ArrayBuildHeap_TerminalMenu
+}   // namespace ns_ArrayBuildHeap_HackingGame
+
+// @f4 0x140bcf890
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0be2aa1e {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+// The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
+// src: PDB 1.10.155 (function name; class, base, member, method and parameter names, layouts)
+
+// Private stand-ins until include/ has the types.
+
+namespace BSContainer
+{
+// src: PDB 1.10.155 (enumerators)
+enum ForEachResult
+{
+    Stop = 0,
+    Continue = 1,
+    SkipChildren = 2
+};
+}
+
+// The heap allocator's buffer accessor, which BSTArray.h declares, with the body of the game's own copy
+// (0x1400248f0); the game's code inlines it.// src: PDB 1.10.155 (members, the constructors and the destructor)
+template <unsigned int Bits, unsigned int Mask>
+class BSUntypedPointerHandle
+{
+public:
+    BSUntypedPointerHandle() : iBits(0) {}
+    unsigned int iBits;
+};
+
+// src: PDB 1.10.155 (base, the copy constructor and the assignment); the copy constructor member-wise
+template <class T, class HandleBase>
+class BSPointerHandle : public HandleBase
+{
+public:
+    BSPointerHandle() {}
+    BSPointerHandle(const BSPointerHandle& aHandle) : HandleBase(aHandle) {}
+    const BSPointerHandle& operator=(const BSPointerHandle& aHandle)
+    {
+        this->iBits = aHandle.iBits;
+        return *this;
+    }
+};
+
+class TESObjectREFR;
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
+
+// src: PDB 1.10.155 (GetUniqueID and GetOriginalReference with their parameters), shared map names
+class ExtraDataList
+{
+public:
+    void GetUniqueID(unsigned short& arusRefID, unsigned int& aruiBaseID) const;
+    ObjectHandle GetOriginalReference() const;
+};
+
+// src: PDB 1.10.155 (the first members up to the form type, which the function reads)
+class TESBoundObject
+{
+public:
+    virtual void unknown000();
+    uint8_t unknown008[0x12];
+    uint8_t ucFormType;
+};
+
+class BGSNote : public TESBoundObject
+{
+};
+
+// src: PDB 1.10.155 (member, GetPtr and the dereference of the smart pointer)
+template <class T>
+class BSTSmartPointer
+{
+public:
+    T* GetPtr() const { return pPtr; }
+    T* operator->() const { return pPtr; }
+
+    T* pPtr;
+};
+
+// src: PDB 1.10.155 (members, the nested stack data class with its members and QExtra); the body of QExtra is ours
+class BGSInventoryItem
+{
+public:
+    class Stack
+    {
+    public:
+        virtual void unknown000();
+
+        ExtraDataList& QExtra() const { return *spExtra.GetPtr(); }
+
+        unsigned int uiRefCount;
+        uint8_t unknown00C[4];
+        void* spNextStack;
+        BSTSmartPointer<ExtraDataList> spExtra;
+        unsigned int uiCount;
+        unsigned short usFlags;
+    };
+
+    TESBoundObject* pObject;
+    BSTSmartPointer<Stack> spStackData;
+};
+
+// src: PDB 1.10.155 (member, the constructors and the destructor with their parameters); the copy constructor
+// member-wise and the destructor empty
+template <class T>
+class BSTArrayConstIterator
+{
+public:
+    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
+    BSTArrayConstIterator(const BSTArrayConstIterator& aIt) : pCurrent(aIt.pCurrent) {}
+    ~BSTArrayConstIterator() {}
+
+    const T& operator*() const { return *pCurrent; }
+    BSTArrayConstIterator& operator++()
+    {
+        ++pCurrent;
+        return *this;
+    }
+    bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
+
+protected:
+    const T* pCurrent;
+};
+
+// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QEmpty, the const begin and end and the member
+// template ForEach with its parameter); the inline members with their bodies as the template defines them; an empty
+// array gives null iterators, as the game's code shows
+template <class T, class BlockAllocator>
+class BSTArray : protected BlockAllocator, public BSTArrayBase
+{
+public:
+    // BSTArrayBase's QEmpty in the PDB, which the shared header does not declare
+    bool QEmpty() const { return size == 0; }
+
+    BSTArrayConstIterator<T> begin() const
+    {
+        return BSTArrayConstIterator<T>(QEmpty() ? 0 : static_cast<const T*>(this->QBuffer()));
+    }
+    BSTArrayConstIterator<T> end() const
+    {
+        return BSTArrayConstIterator<T>(QEmpty() ? 0 : static_cast<const T*>(this->QBuffer()) + size);
+    }
+
+    template <class ItemFunctor>
+    BSContainer::ForEachResult ForEach(const ItemFunctor& functor) const;
+};
+
+class GetCurrentHolotapeLambda
+{
+public:
+    BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem) const
+    {
+        if (arItem.pObject && arItem.pObject->ucFormType == 0x32)
+        {
+            pterminalHolotape = static_cast<BGSNote*>(arItem.pObject);
+            arItem.spStackData->QExtra().GetUniqueID(arusCurrentHolotapeRefID, aruiCurrentHolotapeBaseID);
+            arhHolotapeOriginalRef = arItem.spStackData->QExtra().GetOriginalReference();
+        }
+        return BSContainer::Stop;
+    }
+
+    BGSNote*& pterminalHolotape;
+    unsigned short& arusCurrentHolotapeRefID;
+    unsigned int& aruiCurrentHolotapeBaseID;
+    ObjectHandle& arhHolotapeOriginalRef;
+};
+
+template <>
+template <>
+BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach<GetCurrentHolotapeLambda>(
+    const GetCurrentHolotapeLambda& functor) const
+{
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    for (BSTArrayConstIterator<BGSInventoryItem> it = begin(), itEnd = end(); it != itEnd; ++it)
+    {
+        result = functor(*it);
+        if (result != BSContainer::Continue)
+            break;
+    }
+    return result;
+}
+}   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0be2aa1e
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
 // @f4 0x140bd00a0
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_0be2aa1e {
@@ -3547,12 +3959,12 @@ public:
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -3626,12 +4038,12 @@ public:
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

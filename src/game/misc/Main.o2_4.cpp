@@ -163,12 +163,12 @@ extern SettingT<INISettingCollection> iCameraPathTake;
 extern NiPointer<NiNode> spcameraPath;   // the camera path scene
 // PC_PDB_2019: Main::spWorldRoot is NiPointer<SceneGraph>.
 extern NiPointer<BSSceneGraph> Main_spWorldRoot;
-extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_6;
-extern Main *appMain_2;
+extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern Main *appMain;
 extern bool bTakeScreenShots;                // recording
 extern int iFrameNumber;                 // frame number
 extern float fcameraTime;               // path time
-extern float fstartTime_Main;               // recording start time
+extern float fstartTime;               // recording start time
 extern float appTimer_fClamp;
 extern float appTimer_fDelta;
 extern unsigned __int64 appTimer_uiLastTime;
@@ -245,7 +245,7 @@ public:
 static __forceinline void StopCameraPath(NiPointer<TESObjectREFR> &spOffsetRef) {
     spcameraPath = 0;
     spOffsetRef = 0;
-    BSShaderUtil::SetCameraFOV(Main_spWorldRoot, BSTSingletonSDMBase_pinstanceS_6->worldFOV, true, 0, false);
+    BSShaderUtil::SetCameraFOV(Main_spWorldRoot, BSTSingletonSDMBase_pinstanceS_PlayerCamera->worldFOV, true, 0, false);
     if (bTakeScreenShots)
         appTimer_fClamp = 0.0f;
     bTakeScreenShots = false;
@@ -283,7 +283,7 @@ void Main::RunCameraPath() {
                 } else {
                     fcameraTime = 0.0f;
                     iFrameNumber = 0;
-                    fstartTime_Main = float(appTimer_uiLastTime);
+                    fstartTime = float(appTimer_uiLastTime);
                     if (*sCameraOffsetID.uValue.str)
                         FindCameraOffset(spOffsetRef);
                     if (bTakeScreenShots) {
@@ -309,12 +309,12 @@ void Main::RunCameraPath() {
             ScreenShot::TakeScreenShot(message, 3, 63);
             if (iFrameNumber && pcameraController && spcameraPath) {
                 int iTotal = int(pcameraController->m_fHiKeyTime * iCameraPathFPS.uValue.i);
-                int iSeconds = int((float(appTimer_uiLastTime) - fstartTime_Main) * 0.001f / float(iFrameNumber) *
+                int iSeconds = int((float(appTimer_uiLastTime) - fstartTime) * 0.001f / float(iFrameNumber) *
                                    float(iTotal - iFrameNumber));
                 FormatTextBuffer(message, sizeof(message), "%s%03d (%d/%d) Time Remaining: %d:%02d",
                                  sCameraPathDir.uValue.str, iCameraPathTake.uValue.i, iFrameNumber, iTotal,
                                  iSeconds / 60, iSeconds % 60);
-                SetWindowTextA(appMain_2->hWnd, message);
+                SetWindowTextA(appMain->hWnd, message);
             }
             ++iFrameNumber;
         }

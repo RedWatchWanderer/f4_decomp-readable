@@ -377,7 +377,7 @@ enum BSVisitControl { kContinue, kStop };
 template <class Functor> BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, Functor& visitor);
 }
 extern void TESObjectREFR_SetLocationOnReference(TESObjectREFR* self, const NiPoint3& arPoint);
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 class Projectile : public TESObjectREFR {
 public:
@@ -631,7 +631,7 @@ void BeamProjectile::UpdateImpl(float)
     } else if (p3D && GetFormFlag(3) && (!bTransformSet || pProjBase->GetFlag(12))) {
         ObjectRefSmartPointer spshooter(hShooter);
         Actor* pShooterActor = spshooter ? (spshooter->cFormType == 0x41 ? static_cast<Actor*>(spshooter.m_pObject) : 0) : 0;
-        NiPoint3 translate = NiPoint3_ZERO_2;
+        NiPoint3 translate = NiPoint3_ZERO;
         NiMatrix3 rotate;
         rotate.MakeIdentity();
         GetRotation(rotate, 0);

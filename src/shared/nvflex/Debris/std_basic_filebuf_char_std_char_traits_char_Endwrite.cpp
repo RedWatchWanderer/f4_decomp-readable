@@ -1,8 +1,5 @@
 #include "f4_common.h"
-class MemoryManager {
-public:
-    void Deallocate(void*, bool);
-};
+#include "MemoryManager.h"
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, unsigned*);

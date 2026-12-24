@@ -1,6 +1,11 @@
 // Functions of bspathfinding/MovementHandlerAgentStandard in the original source (src: PDB 1.10.155).
+#define NIPOINT3A_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include "NiPoint3.h"
+#include "NiPoint3A.h"
+#include "IMovementInterface.h"
+#include "BSFixedString.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <locale>
@@ -69,24 +74,24 @@ public:
     IMovementControllerRegisterInterface* pRegisterInterface;    // 0x80
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 MovementHandlerAgentStandard::MovementHandlerAgentStandard()
 {
     State.m_pData0 = 0;
     State.m_pData1 = 0;
 
-    State.m_kPoint0.x = NiPoint3_ZERO_2.x;
-    State.m_kPoint0.y = NiPoint3_ZERO_2.y;
-    State.m_kPoint0.z = NiPoint3_ZERO_2.z;
+    State.m_kPoint0.x = NiPoint3_ZERO.x;
+    State.m_kPoint0.y = NiPoint3_ZERO.y;
+    State.m_kPoint0.z = NiPoint3_ZERO.z;
 
-    State.m_kPoint1.x = NiPoint3_ZERO_2.x;
-    State.m_kPoint1.y = NiPoint3_ZERO_2.y;
-    State.m_kPoint1.z = NiPoint3_ZERO_2.z;
+    State.m_kPoint1.x = NiPoint3_ZERO.x;
+    State.m_kPoint1.y = NiPoint3_ZERO.y;
+    State.m_kPoint1.z = NiPoint3_ZERO.z;
 
-    State.m_kPoint2.x = NiPoint3_ZERO_2.x;
-    State.m_kPoint2.y = NiPoint3_ZERO_2.y;
-    State.m_kPoint2.z = NiPoint3_ZERO_2.z;
+    State.m_kPoint2.x = NiPoint3_ZERO.x;
+    State.m_kPoint2.y = NiPoint3_ZERO.y;
+    State.m_kPoint2.z = NiPoint3_ZERO.z;
 
     State.ClearState();
     pRegisterInterface = 0;
@@ -95,9 +100,9 @@ MovementHandlerAgentStandard::MovementHandlerAgentStandard()
 
 // @f4 0x142551370
 namespace ns_MovementHandlerAgentStandard_dtor {
-extern const void* const MovementHandlerAgentStandard_vftable[];
-extern const void* const MovementHandlerAgentStandard_vftable_2[];
-extern const void* const MovementHandlerAgentStandard_vftable_3[];
+extern const void* const MovementHandlerAgentStandard_vftable_MovementAgent[];
+extern const void* const MovementHandlerAgentStandard_vftable_IMovementHandlerAgent[];
+extern const void* const MovementHandlerAgentStandard_vftable_IMovementTweenerAgent[];
 
 struct PipelineStage
 {
@@ -124,9 +129,9 @@ struct MovementHandlerAgentStandard : MovementHandlerCore
 
 void MovementHandlerAgentStandard::MovementHandlerAgentStandard_dtor()
 {
-    dispatch = MovementHandlerAgentStandard_vftable;
-    updateStage.dispatch = MovementHandlerAgentStandard_vftable_2;
-    outputStage.dispatch = MovementHandlerAgentStandard_vftable_3;
+    dispatch = MovementHandlerAgentStandard_vftable_MovementAgent;
+    updateStage.dispatch = MovementHandlerAgentStandard_vftable_IMovementHandlerAgent;
+    outputStage.dispatch = MovementHandlerAgentStandard_vftable_IMovementTweenerAgent;
     IPipelineStageInterface_dtor(&outputStage);
     IPipelineStageInterface_dtor(&updateStage);
     MovementAgent_dtor(this);
@@ -415,7 +420,7 @@ void MovementHandlerAgentStandard_UpdateLargeDelta(MovementHandlerAgentStandard*
 namespace ns_MovementHandlerAgentStandard_Update {
 class MovementHandlerAgentStandard;
 
-extern const float NiPoint3_ZERO_2[3];  // the zero point
+extern const float NiPoint3_ZERO[3];  // the zero point
 
 // src: RTTI (slot 2 of MovementHandlerAgentStandard's vtable); the function's name is not known. Writes the zero point
 // and the handler's point at +0x20 into the output.
@@ -426,9 +431,9 @@ void MovementHandlerAgentStandard_Update(MovementHandlerAgentStandard* object, v
     target[0] = point[0];
     target[1] = point[1];
     target[2] = point[2];
-    out[0] = NiPoint3_ZERO_2[0];
-    out[1] = NiPoint3_ZERO_2[1];
-    out[2] = NiPoint3_ZERO_2[2];
+    out[0] = NiPoint3_ZERO[0];
+    out[1] = NiPoint3_ZERO[1];
+    out[2] = NiPoint3_ZERO[2];
 }
 }   // namespace ns_MovementHandlerAgentStandard_Update
 
@@ -576,9 +581,350 @@ void MovementHandlerAgentStandard::LoadGame(BSPathingStreamRead& stream)
 }
 }   // namespace ns_MovementHandlerAgentStandard_LoadGame
 
+// @f4 0x1425528f0
+#pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
+namespace ns_MovementHandlerAgentStandard_SelectIdleForMovementParameters {
+#define NIPOINT3A_SPECIAL_MEMBERS
+
+extern const BSFixedString IMovementSelectIdle_TypeString;  // IMovementSelectIdle::TypeString
+extern const BSFixedString IMovementQueryState_TypeString;  // IMovementQueryState::TypeString
+extern const BSFixedString IMovementQueryPathFollowing_TypeString;  // IMovementQueryPathFollowing::TypeString
+
+namespace Movement
+{
+    struct MaxSpeeds // src: PDB 1.10.155
+    {
+        float Speeds[7][4];
+    };
+}
+
+struct CurrentMovementData // src: PDB 1.10.155
+{
+    NiPoint3A MovementSpeed;
+    NiPoint3A RotationSpeed;
+};
+
+struct DesiredMovementData // src: PDB 1.10.155
+{
+    NiPoint3A Position;
+    NiPoint3A Orientation;
+    NiPoint3A MovementSpeed;
+    NiPoint3A RotationSpeed;
+};
+
+class IMovementSelectIdle : public IMovementInterface // src: PDB 1.10.155
+{
+public:
+    enum MOVEMENT_IDLE_TYPE // src: PDB 1.10.155
+    {
+        MOVEMENT_IDLE_LARGE_DELTA = 2
+    };
+
+    virtual void unresolved_vfunc_1();     // slot 1 (+0x8)  SelectIdle
+    virtual void unresolved_vfunc_2();     // slot 2 (+0x10) RetrieveIdleData
+    virtual void unresolved_vfunc_3();     // slot 3 (+0x18) PlayIdle
+    virtual void unresolved_vfunc_4();     // slot 4 (+0x20) StopIdle
+    virtual void unresolved_vfunc_5();     // slot 5 (+0x28) FlushIdle
+    virtual bool IsWaitingForIdle() const; // slot 6 (+0x30)
+
+    static const BSFixedString& QClassType() { return IMovementSelectIdle_TypeString; }
+};
+
+struct IdleSelectionMovementData // src: PDB 1.10.155
+{
+    IdleSelectionMovementData();
+
+    IMovementSelectIdle::MOVEMENT_IDLE_TYPE eType;
+    __declspec(align(16)) CurrentMovementData CurrentMovement;
+    DesiredMovementData DesiredMovement;
+    Movement::MaxSpeeds Speeds;
+    bool bRequestQuickTurn;
+};
+
+struct __declspec(align(16)) MovementVector // src: PDB 1.10.155
+{
+    NiPoint3A EulerAngles;
+    float fSpeed;
+};
+
+struct MovementHandlerUpdateDataSmallDelta // src: PDB 1.10.155
+{
+    unsigned char MovingSphereObstacles[64];
+    unsigned char PolygonObstacles[64];
+    MovementVector Translation;
+    NiPoint3 Angle;
+    bool bValidGoalData;
+    float fPredictedGoalPathingDistance;
+    float fPredictedGoalSpeedAtGoal;
+    bool bPredictedGoalSoftGoalRadius;
+    bool bValidActionData;
+    float fDistanceUntilAction;
+    float fRequestedSpeedAtAction;
+    float fTimeDelta;
+    float fMaxAcceleration;
+    float fMaxDeceleration;
+    NiPoint3 MaxRotationSpeed;
+    float fAngleAcceleration;
+};
+
+class BSPathingLocation;
+
+// src: PDB 1.10.155 (IMovementState: the interface's first pure virtuals in slot order; the public non-virtual
+// accessors call the Do* virtuals)
+struct IMovementState : public IMovementInterface
+{
+    virtual unsigned int DoGetNumericID() const = 0;                          // slot 1
+    virtual void DoGetPathingLocation(BSPathingLocation&) const = 0;          // slot 2
+    virtual void DoGetLocation(NiPoint3&) const = 0;                          // slot 3
+    virtual void DoGetEulerAngles(NiPoint3&) const = 0;                       // slot 4
+    virtual float DoGetMovementSpeed() const = 0;                             // slot 5
+    virtual float DoGetAnimationSpeed() const = 0;                            // slot 6
+    virtual float DoGetCurrentSpeed() const = 0;                              // slot 7
+    virtual void DoGetRotationSpeed(NiPoint3&) const = 0;                     // slot 8
+    virtual void DoGetMovementRotation(NiPoint3&) const = 0;                  // slot 9
+    virtual bool DoGetCurrentMaxSpeeds(Movement::MaxSpeeds&) const = 0;       // slot 10 (+0x50)
+
+    bool GetCurrentMaxSpeeds(Movement::MaxSpeeds& arSpeeds) const { return DoGetCurrentMaxSpeeds(arSpeeds); }
+};
+
+class IMovementQueryPathFollowing : public IMovementInterface // src: PDB 1.10.155
+{
+public:
+    virtual void unresolved_vfunc_1();     // slot 1 (+0x8)  QLastGoalReached
+    virtual void unresolved_vfunc_2();     // slot 2 (+0x10) QLastPathInterrupted
+    virtual void unresolved_vfunc_3();     // slot 3 (+0x18) QCurrentPathParameter
+    virtual void unresolved_vfunc_4();     // slot 4 (+0x20) IsPathing
+    virtual void unresolved_vfunc_5();     // slot 5 (+0x28) IsMoving
+    virtual void unresolved_vfunc_6();     // slot 6 (+0x30) GetCurrentRequest
+    virtual void unresolved_vfunc_7();     // slot 7 (+0x38) GetCurrentPath
+    virtual void unresolved_vfunc_8();     // slot 8 (+0x40) GetCurrentGoalAndRadius
+    virtual void unresolved_vfunc_9();     // slot 9 (+0x48) GetDistanceToCurrentGoal
+
+    static const BSFixedString& QClassType() { return IMovementQueryPathFollowing_TypeString; }
+};
+
+struct BSPathingFaceTarget;
+
+class IMovementQueryState : public IMovementInterface // src: PDB 1.10.155
+{
+public:
+    virtual const BSPathingFaceTarget& QFaceTarget() const = 0;   // slot 1 (+0x8)
+    virtual bool CanIgnoreFaceTarget() const = 0;                 // slot 2 (+0x10)
+
+    static const BSFixedString& QClassType() { return IMovementQueryState_TypeString; }
+};
+
+// src: PDB 1.10.155 (virtual slots 0 to 4; the GetInterface member template; VS2012 lays the overloaded pair out in
+// reverse order, so the non-const lookup is slot 3, +0x18)
+class IMovementControllerRegisterInterface
+{
+public:
+    virtual ~IMovementControllerRegisterInterface();
+    virtual bool RegisterInterface(const BSFixedString&, IMovementInterface&) = 0;
+    virtual IMovementInterface* GetInterface(const BSFixedString&) = 0;
+    virtual const IMovementInterface* GetInterface(const BSFixedString&) const = 0;
+    virtual void UnregisterInterface(const BSFixedString&) = 0;
+
+    template <class T>
+    T* GetInterface()
+    {
+        return static_cast<T*>(GetInterface(T::QClassType()));
+    }
+};
+
+namespace MovementLargeDelta // src: PDB 1.10.155
+{
+    enum SPEED // src: PDB 1.10.155
+    {
+        STANDING = 0,
+        WALKING = 1,
+        SPEED_COUNT = 3,
+    };
+
+    enum FROM_DIRECTION // src: PDB 1.10.155
+    {
+        FROM_FACING_FORWARD = 0,
+        FROM_STRAFING_RIGHT = 1,
+        FROM_STRAFING_BACKWARD = 2,
+        FROM_STRAFING_LEFT = 3,
+        FROM_DIRECTION_COUNT = 4,
+    };
+
+    enum TO_DIRECTION // src: PDB 1.10.155
+    {
+        TO_FACING_FORWARD = 0,
+        TO_STRAFING_RIGHT = 1,
+        TO_STRAFING_BACKWARD = 2,
+        TO_STRAFING_LEFT = 3,
+        TO_FACING_RIGHT = 4,
+        TO_FACING_BACKWARD = 5,
+        TO_FACING_LEFT = 6,
+        TO_DIRECTION_COUNT = 7,
+    };
+
+    struct CurrentState // src: PDB 1.10.155
+    {
+        SPEED eFromSpeed;
+        FROM_DIRECTION eFromDirection;
+    };
+
+    struct DesiredState // src: PDB 1.10.155
+    {
+        SPEED eToSpeed;
+        TO_DIRECTION eToDirection;
+    };
+
+    struct IdleSelectionData // src: PDB 1.10.155
+    {
+        CurrentState FromState;
+        DesiredState ToState;
+    };
+
+    void GenerateIdleSelectionEnums(const IdleSelectionMovementData& arMovementDataC, IdleSelectionData& arIdleData);
+}
+
+namespace MovementUtils
+{
+    void ComputeDirectionFromEulerAngles(const NiPoint3& arEulerAnglesC, NiPoint3& arDirection);
+}
+
+namespace MovementSelectIdleUtils
+{
+    bool PickAndPlayLargeDeltaWithPathIdle(const IMovementState& arMovementStateC,
+                                          IMovementSelectIdle& arSelectIdle,
+                                          const IMovementQueryPathFollowing& arPathFollowingInterfaceC,
+                                          const IdleSelectionMovementData& arIdleSelectionDataC,
+                                          const IMovementQueryState& arQueryStateC,
+                                          float afMaxDeceleration,
+                                          float afPredictedGoalPathingDistance,
+                                          float afPredictedGoalSpeedAtGoal,
+                                          bool abCanIgnoreFaceTarget);
+
+    bool PickAndPlayLargeDeltaWithoutPathIdle(const IMovementState& arMovementStateC,
+                                             IMovementSelectIdle& arSelectIdle,
+                                             const IdleSelectionMovementData& arIdleSelectionDataC);
+}
+
+class MovementHandlerAgentStandard // src: PDB 1.10.155
+{
+public:
+    struct StateData // src: PDB 1.10.155
+    {
+        MovementLargeDelta::IdleSelectionData IdleEnums;
+        unsigned char pad_0010[64];
+    };
+
+private:
+    unsigned char pad_0000[16];                               // MovementAgent base
+    const IMovementState* pMovementState;                     // 0x10
+    // src: reasoned name (the agent's movement state as a reference). Q14: the state is read through this inline accessor
+    // at its uses; with direct *pMovementState reads the PickAndPlayLargeDeltaWithPathIdle arguments load rdx before rcx
+    // and the face-target bool lands in cl (4 rows)
+    const IMovementState& QMovementState() const { return *pMovementState; }
+    unsigned char pad_0018[24];
+    StateData State;                                          // 0x30
+    IMovementControllerRegisterInterface* pRegisterInterface; // 0x80
+
+    bool SelectIdleForMovementParameters(const MovementHandlerUpdateDataSmallDelta& arUpdateDataC,
+                                        const NiPoint3& arLastFrameMovementVectorC,
+                                        const NiPoint3& arLastFrameRotationSpeedC,
+                                        const NiPoint3& arDesiredOrientationDeltaC,
+                                        const NiPoint3& arDesiredMovementAngleC,
+                                        const float& arDesiredSpeedC,
+                                        bool abRequestQuickTurnC,
+                                        MovementLargeDelta::IdleSelectionData& arCalculatedIdleEnum);
+};
+
+// src: PC_PDB_2019 0x1425528f0
+bool MovementHandlerAgentStandard::SelectIdleForMovementParameters(const MovementHandlerUpdateDataSmallDelta& arUpdateDataC,
+                                                                  const NiPoint3& arLastFrameMovementVectorC,
+                                                                  const NiPoint3& arLastFrameRotationSpeedC,
+                                                                  const NiPoint3& arDesiredOrientationDeltaC,
+                                                                  const NiPoint3& arDesiredMovementAngleC,
+                                                                  const float& arDesiredSpeedC,
+                                                                  bool abRequestQuickTurnC,
+                                                                  MovementLargeDelta::IdleSelectionData& arCalculatedIdleEnum)
+{
+    IMovementQueryPathFollowing* pPathFollowing = nullptr;
+    IMovementQueryState* pQueryState = nullptr;
+    IMovementSelectIdle* pSelectIdle = pRegisterInterface != nullptr ? pRegisterInterface->GetInterface<IMovementSelectIdle>() : nullptr;
+
+    bool bSelected = false;
+
+    if (pSelectIdle != nullptr && !pSelectIdle->IsWaitingForIdle())
+    {
+        IdleSelectionMovementData idleSelectionData;
+        QMovementState().GetCurrentMaxSpeeds(idleSelectionData.Speeds);
+
+        idleSelectionData.eType = IMovementSelectIdle::MOVEMENT_IDLE_LARGE_DELTA;
+        idleSelectionData.CurrentMovement.MovementSpeed = arLastFrameMovementVectorC;
+        idleSelectionData.CurrentMovement.RotationSpeed = arLastFrameRotationSpeedC;
+        idleSelectionData.DesiredMovement.Orientation = arDesiredOrientationDeltaC;
+        idleSelectionData.DesiredMovement.Position = NiPoint3::ZERO;
+        idleSelectionData.bRequestQuickTurn = abRequestQuickTurnC;
+        idleSelectionData.DesiredMovement.RotationSpeed = NiPoint3::ZERO;
+
+        MovementVector desiredMovementVector;
+        desiredMovementVector.fSpeed = arDesiredSpeedC;
+        desiredMovementVector.EulerAngles = arDesiredMovementAngleC;
+
+        if (desiredMovementVector.fSpeed > 0.0f)
+        {
+            MovementUtils::ComputeDirectionFromEulerAngles(desiredMovementVector.EulerAngles, idleSelectionData.DesiredMovement.MovementSpeed);
+            idleSelectionData.DesiredMovement.MovementSpeed.x *= desiredMovementVector.fSpeed;
+            idleSelectionData.DesiredMovement.MovementSpeed.y *= desiredMovementVector.fSpeed;
+            idleSelectionData.DesiredMovement.MovementSpeed.z *= desiredMovementVector.fSpeed;
+        }
+        else
+        {
+            idleSelectionData.DesiredMovement.MovementSpeed = NiPoint3::ZERO;
+        }
+
+        MovementLargeDelta::GenerateIdleSelectionEnums(idleSelectionData, arCalculatedIdleEnum);
+
+        if ((arCalculatedIdleEnum.FromState.eFromSpeed != arCalculatedIdleEnum.ToState.eToSpeed
+             || arCalculatedIdleEnum.FromState.eFromDirection != arCalculatedIdleEnum.ToState.eToDirection)
+            && (arCalculatedIdleEnum.FromState.eFromSpeed != State.IdleEnums.FromState.eFromSpeed
+                || arCalculatedIdleEnum.FromState.eFromDirection != State.IdleEnums.FromState.eFromDirection
+                || arCalculatedIdleEnum.ToState.eToSpeed != State.IdleEnums.ToState.eToSpeed
+                || arCalculatedIdleEnum.ToState.eToDirection != State.IdleEnums.ToState.eToDirection)
+            && (arCalculatedIdleEnum.FromState.eFromSpeed <= MovementLargeDelta::STANDING
+                || arCalculatedIdleEnum.ToState.eToSpeed != MovementLargeDelta::STANDING))
+        {
+            pPathFollowing = pRegisterInterface != nullptr ? pRegisterInterface->GetInterface<IMovementQueryPathFollowing>() : nullptr;
+            pQueryState = pRegisterInterface != nullptr ? pRegisterInterface->GetInterface<IMovementQueryState>() : nullptr;
+            if (pQueryState != nullptr)
+            {
+                if (pPathFollowing != nullptr)
+                {
+                    // Q14: the result is compared with false into a named bool; a plain copy reorders the argument setup
+                    const bool bIgnoreFaceTarget = pQueryState->CanIgnoreFaceTarget() != false;
+                    bSelected = MovementSelectIdleUtils::PickAndPlayLargeDeltaWithPathIdle(QMovementState(), *pSelectIdle, *pPathFollowing, idleSelectionData, *pQueryState, arUpdateDataC.fMaxDeceleration, arUpdateDataC.fPredictedGoalPathingDistance, arUpdateDataC.fPredictedGoalSpeedAtGoal, bIgnoreFaceTarget);
+                }
+                else
+                    bSelected = MovementSelectIdleUtils::PickAndPlayLargeDeltaWithoutPathIdle(QMovementState(), *pSelectIdle, idleSelectionData);
+            }
+        }
+    }
+
+    if (!bSelected && abRequestQuickTurnC)
+        bSelected = SelectIdleForMovementParameters(arUpdateDataC,
+                                                    arLastFrameMovementVectorC,
+                                                    arLastFrameRotationSpeedC,
+                                                    arDesiredOrientationDeltaC,
+                                                    arDesiredMovementAngleC,
+                                                    arDesiredSpeedC,
+                                                    false,
+                                                    arCalculatedIdleEnum);
+
+    return bSelected;
+}
+}   // namespace ns_MovementHandlerAgentStandard_SelectIdleForMovementParameters
+#pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
+
 // @f4 0x142552ee0
 namespace ns_MovementHandlerAgentStandard_UpdateLastFrameMovementDataBasedOnRequestedAnimation {
-extern const NiPoint3 NiPoint3_ZERO_2; // NiPoint3::ZERO
+extern const NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO
 
 class NiPoint3A : public NiPoint3
 {
@@ -618,8 +964,8 @@ void MovementHandlerAgentStandard::UpdateLastFrameMovementDataBasedOnRequestedAn
     }
     unsigned int uiRot = uiRotationType;
     if ((uiRot & ~5u) == 0 && uiRot != 1)
-        arLastFrameMovementAngle = NiPoint3_ZERO_2;
-    arLastFrameAngularVelocity = NiPoint3_ZERO_2;
+        arLastFrameMovementAngle = NiPoint3_ZERO;
+    arLastFrameAngularVelocity = NiPoint3_ZERO;
 }
 }   // namespace ns_MovementHandlerAgentStandard_UpdateLastFrameMovementDataBasedOnRequestedAnimation
 
@@ -669,7 +1015,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -679,7 +1025,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -694,7 +1040,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<MovementAgent>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(key, creator);
+        BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
     }
 };
 
@@ -740,7 +1086,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -750,7 +1096,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -764,14 +1110,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStandard, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<MovementAgent>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(key, creator);
+    BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentStandard
 
 // @f4 0x142553b90
 namespace ns_AutoRegisterMovementAgentCreator_MovementHandlerAgentStandard_ctor {
 // Vtables stored into the object during construction.
-extern void* AutoRegisterFactory_vftable_598;
+extern void* AutoRegisterFactory_vftable_MovementHandlerAgentStandard;
 extern void* AutoRegisterMovementAgentCreator_MovementHandlerAgentStandard_vftable;
 
 struct FactoryBase {
@@ -784,18 +1130,18 @@ struct CreatorObject {
     void* vtable;
 };
 
-FactoryBase* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(CreatorObject* object);
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
+FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
+void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
 CreatorObject* AutoRegisterMovementAgentCreator_MovementHandlerAgentStandard_ctor(CreatorObject* object, void* manager, bool flag)
 {
-    object->vtable = &AutoRegisterFactory_vftable_598;
+    object->vtable = &AutoRegisterFactory_vftable_MovementHandlerAgentStandard;
     CreatorObject* self = object;
-    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(object);
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(&base->field_08, manager, &self);
+    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
     object->vtable = &AutoRegisterMovementAgentCreator_MovementHandlerAgentStandard_vftable;
     MovementAgent_RegisterSaveType(flag, manager);
     return object;
@@ -839,7 +1185,6 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementHandlerAgentStandard_Sca
 // @f4 0x142553d80
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerAgentStandard {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -873,7 +1218,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 // @f4 0x142553dd0
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentStandard {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -957,9 +1301,9 @@ struct Object2
 };
 
 extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MovementHandlerAgentStandard_vftable[];
-extern unsigned char MovementHandlerAgentStandard_vftable_2[];
-extern unsigned char MovementHandlerAgentStandard_vftable_3[];
+extern unsigned char MovementHandlerAgentStandard_vftable_MovementAgent[];
+extern unsigned char MovementHandlerAgentStandard_vftable_IMovementHandlerAgent[];
+extern unsigned char MovementHandlerAgentStandard_vftable_IMovementTweenerAgent[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
@@ -968,10 +1312,10 @@ void* IPipelineStageInterface_dtor(void*);
 
 void* MovementHandlerAgentStandard_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
-    apArg1->m0 = MovementHandlerAgentStandard_vftable;
-    apArg1->m18 = MovementHandlerAgentStandard_vftable_2;
+    apArg1->m0 = MovementHandlerAgentStandard_vftable_MovementAgent;
+    apArg1->m18 = MovementHandlerAgentStandard_vftable_IMovementHandlerAgent;
     Object2* sub = (Object2*)&apArg1->m20;
-    sub->m0 = MovementHandlerAgentStandard_vftable_3;
+    sub->m0 = MovementHandlerAgentStandard_vftable_IMovementTweenerAgent;
     IPipelineStageInterface_dtor(sub);
     IPipelineStageInterface_dtor(&apArg1->m18);
     MovementAgent_dtor(apArg1);
@@ -989,11 +1333,6 @@ void* MovementHandlerAgentStandard_scalar_deleting_dtor(Object* apArg1, int apAr
 
 // @f4 0x142553f10
 namespace ns_BSTDerivedCreator_MovementHandlerAgentStandard_MovementAgent_Create {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1130,7 +1469,7 @@ void init_DEG_90_MovementHandlerAgentStandard()
 
 // @f4 0x142b3f7e0
 namespace ns_init_bAttemptMovementTransitionAnimationsS {
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 struct RegistryEntry;
 extern RegistryEntry bAttemptMovementTransitionAnimationsS;
 
@@ -1151,10 +1490,10 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 int init_bAttemptMovementTransitionAnimationsS()
@@ -1180,7 +1519,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting bAttemptTurnToRunAnimationsS;   // INISetting "bAttemptTurnToRunAnimations:Pathfinding"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -1191,11 +1530,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "bAttemptTurnToRunAnimations:Pathfinding" (the key of the setting at bAttemptTurnToRunAnimationsS)
 void InitINISetting_bAttemptTurnToRunAnimations_Pathfinding()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&bAttemptTurnToRunAnimationsS);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_bAttemptTurnToRunAnimationsS);
 }
 }   // namespace ns_init_bAttemptTurnToRunAnimationsS
@@ -1206,8 +1545,8 @@ namespace ns_init_bTweenToFullRotationSpeedS {
 
 extern unsigned tls_index;                        // _tls_index
 extern unsigned __int64 SettingT_INISettingCollection_pCollection;                // INISettingCollection instance
-extern unsigned char bTweenToFullRotationSpeedS_2[];                 // bTweenToFullRotationSpeedS setting
-extern "C" __declspec(thread) int etMemContextS_2;      // dynamic-initialization guard
+extern unsigned char bTweenToFullRotationSpeedS[];                 // bTweenToFullRotationSpeedS setting
+extern "C" __declspec(thread) int etMemContextS;      // dynamic-initialization guard
 
 void SettingT_INISettingCollection_InitCollection();                    // initialize the INI settings collection
 __int64 atexit_atonexit(__int64);          // register an atexit callback
@@ -1217,16 +1556,16 @@ typedef void (*AddSettingFn)(void* collection, void* setting);
 
 __int64 init_bTweenToFullRotationSpeedS()
 {
-    int savedGuard = etMemContextS_2;
-    etMemContextS_2 = 99;
+    int savedGuard = etMemContextS;
+    etMemContextS = 99;
 
     SettingT_INISettingCollection_InitCollection();
 
     void* collection = (void*)SettingT_INISettingCollection_pCollection;
     AddSettingFn* vtable = *(AddSettingFn**)collection;
-    vtable[1](collection, bTweenToFullRotationSpeedS_2);
+    vtable[1](collection, bTweenToFullRotationSpeedS);
 
-    etMemContextS_2 = savedGuard;
+    etMemContextS = savedGuard;
 
     return atexit_atonexit((__int64)atexit_bTweenToFullRotationSpeedS);
 }
@@ -1350,18 +1689,18 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* bTweenToFullRotationSpeedS_2;
+extern void* bTweenToFullRotationSpeedS;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "bTweenToFullRotationSpeed:Pathfinding" (the key of the setting at bTweenToFullRotationSpeedS_2)
+// src: STRING "bTweenToFullRotationSpeed:Pathfinding" (the key of the setting at bTweenToFullRotationSpeedS)
 void DestroyINISetting_bTweenToFullRotationSpeed_Pathfinding()
 {
-	bTweenToFullRotationSpeedS_2 = SettingT_INISettingCollection_vftable;
+	bTweenToFullRotationSpeedS = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bTweenToFullRotationSpeedS_2));
-	Setting_dtor(&bTweenToFullRotationSpeedS_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bTweenToFullRotationSpeedS));
+	Setting_dtor(&bTweenToFullRotationSpeedS);
 }
 }   // namespace ns_atexit_bTweenToFullRotationSpeedS
 
@@ -1379,18 +1718,18 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* fMaxAngleDeltaToTurnInPlaceS_2;
+extern void* fMaxAngleDeltaToTurnInPlaceS;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "fMaxAngleDeltaToTurnInPlace:Pathfinding" (the key of the setting at fMaxAngleDeltaToTurnInPlaceS_2)
+// src: STRING "fMaxAngleDeltaToTurnInPlace:Pathfinding" (the key of the setting at fMaxAngleDeltaToTurnInPlaceS)
 void DestroyINISetting_fMaxAngleDeltaToTurnInPlace_Pathfinding()
 {
-	fMaxAngleDeltaToTurnInPlaceS_2 = SettingT_INISettingCollection_vftable;
+	fMaxAngleDeltaToTurnInPlaceS = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fMaxAngleDeltaToTurnInPlaceS_2));
-	Setting_dtor(&fMaxAngleDeltaToTurnInPlaceS_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fMaxAngleDeltaToTurnInPlaceS));
+	Setting_dtor(&fMaxAngleDeltaToTurnInPlaceS);
 }
 }   // namespace ns_atexit_fMaxAngleDeltaToTurnInPlaceS
 
@@ -1399,7 +1738,7 @@ namespace ns_atexit_fMaxAngleToConsiderFacingAndDirectionAlignedS {
 // Dynamic atexit destructor for the INISettingCollection setting
 // fMaxAngleToConsiderFacingAndDirectionAlignedS. // src: PDB 1.10.155
 extern const unsigned char SettingT_INISettingCollection_vftable[]; // SettingT vftable
-extern unsigned __int64 fMaxAngleToConsiderFacingAndDirectionAlignedS_2;      // setting object (vftable slot)
+extern unsigned __int64 fMaxAngleToConsiderFacingAndDirectionAlignedS;      // setting object (vftable slot)
 extern unsigned __int64 SettingT_INISettingCollection_pCollection;      // pointer to the settings collection
 
 extern void SettingT_INISettingCollection_InitCollection();                       // InitCollection
@@ -1417,11 +1756,11 @@ struct SettingsCollection {
 
 void atexit_fMaxAngleToConsiderFacingAndDirectionAlignedS()
 {
-    fMaxAngleToConsiderFacingAndDirectionAlignedS_2 = reinterpret_cast<unsigned __int64>(&SettingT_INISettingCollection_vftable);
+    fMaxAngleToConsiderFacingAndDirectionAlignedS = reinterpret_cast<unsigned __int64>(&SettingT_INISettingCollection_vftable);
     SettingT_INISettingCollection_InitCollection();
     SettingsCollection* collection = reinterpret_cast<SettingsCollection*>(SettingT_INISettingCollection_pCollection);
-    collection->vftable->Remove(collection, &fMaxAngleToConsiderFacingAndDirectionAlignedS_2);
-    Setting_dtor(&fMaxAngleToConsiderFacingAndDirectionAlignedS_2);
+    collection->vftable->Remove(collection, &fMaxAngleToConsiderFacingAndDirectionAlignedS);
+    Setting_dtor(&fMaxAngleToConsiderFacingAndDirectionAlignedS);
 }
 }   // namespace ns_atexit_fMaxAngleToConsiderFacingAndDirectionAlignedS
 

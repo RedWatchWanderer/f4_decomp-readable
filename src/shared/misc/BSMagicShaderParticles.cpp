@@ -51,7 +51,7 @@ struct DBTraits
 struct ModelHandle { void* pEntry; };
 
 int BSModelDB_Request(const char* apName, ModelHandle& arHandle, const BSModelDB::DBTraits::ArgsType& arArgs, uint32_t auiPriority);
-int BSModelDB_Demand_BSModelDB(const char* apName, ModelHandle& arHandle, const BSModelDB::DBTraits::ArgsType& arArgs);
+int BSModelDB_Demand_BSResource(const char* apName, ModelHandle& arHandle, const BSModelDB::DBTraits::ArgsType& arArgs);
 
 class BSMagicShaderParticles
 {
@@ -70,7 +70,7 @@ void BSMagicShaderParticles::Load(const char* apSourceNIF, bool abForce)
     if (!abForce)
         bFailed = BSModelDB_Request(apSourceNIF, kModel, kArgs, 1) != 1;
     else
-        bFailed = BSModelDB_Demand_BSModelDB(apSourceNIF, kModel, kArgs) != 1;
+        bFailed = BSModelDB_Demand_BSResource(apSourceNIF, kModel, kArgs) != 1;
 }
 }   // namespace ns_BSMagicShaderParticles_Load
 
@@ -136,7 +136,7 @@ bool BSMagicShaderParticles_QReady(Owner* owner)
 }   // namespace ns_BSMagicShaderParticles_QReady
 
 // @f4 0x1401cc6f0
-namespace ns_BSMagicShaderParticles_Apply_TESObjectREFR_u_int {
+namespace ns_BSMagicShaderParticles_Apply_TESObjectREFR {
 struct Object {
     virtual void unk00() = 0;
     virtual void Release() = 0;
@@ -295,9 +295,9 @@ struct Provider {
     virtual Object* unk460() = 0;
 };
 
-void BSMagicShaderParticles_Apply_NiNode_u_int(void* self, void* value, uint32_t arg3);
+void BSMagicShaderParticles_Apply_NiNode(void* self, void* value, uint32_t arg3);
 
-void BSMagicShaderParticles_Apply_TESObjectREFR_u_int(void* self, Provider* provider, uint32_t arg3)
+void BSMagicShaderParticles_Apply_TESObjectREFR(void* self, Provider* provider, uint32_t arg3)
 {
     Object* object = provider->unk460();
     if (object != 0) {
@@ -308,13 +308,13 @@ void BSMagicShaderParticles_Apply_TESObjectREFR_u_int(void* self, Provider* prov
             value = current->unk30();
         else
             value = 0;
-        BSMagicShaderParticles_Apply_NiNode_u_int(self, value, arg3);
+        BSMagicShaderParticles_Apply_NiNode(self, value, arg3);
         long count0 = _InterlockedDecrement(&object->refCount);
         if (count0 == 0)
             object->Release();
     }
 }
-}   // namespace ns_BSMagicShaderParticles_Apply_TESObjectREFR_u_int
+}   // namespace ns_BSMagicShaderParticles_Apply_TESObjectREFR
 
 // @f4 0x1401cc8c0
 namespace ns_BSMagicShaderParticles_Update3D {
@@ -337,7 +337,7 @@ struct Context {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 void BSTArrayBase_ctor(BSTArrayBase*);
 void BSVisit_TraverseScenegraphAVObjects_lambda_dd558914(void*, Context*);
-void SetupMSTarget_BSMagicShaderParticles(void*, BSTPointerArray2*, void*);
+void SetupMSTarget_NiAVObject_BSTArray(void*, BSTPointerArray2*, void*);
 void BSTArrayBase_dtor(BSTArrayBase*);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 
@@ -351,7 +351,7 @@ void BSMagicShaderParticles_Update3D(Owner* self, void* target)
     ctx.arr = &arr;
     ctx.target = target;
     BSVisit_TraverseScenegraphAVObjects_lambda_dd558914(self->second, &ctx);
-    SetupMSTarget_BSMagicShaderParticles(target, &arr, self->fourth);
+    SetupMSTarget_NiAVObject_BSTArray(target, &arr, self->fourth);
     if (arr.data != 0)
     {
         arr.Deallocate();
@@ -621,11 +621,11 @@ struct TriShape
     uint16_t vertexCount;
 
     GeometryLock* BSGraphics_Utility_GetTriShapeDataAccess(bool forRead);
-    BuiltGeometry* CreatePositionData_BSTriShape();
+    BuiltGeometry* CreatePositionData();
 };
 
 // Builds a geometry object from the shape's mapped vertex and index data, or returns null without renderer data.
-BuiltGeometry* TriShape::CreatePositionData_BSTriShape()
+BuiltGeometry* TriShape::CreatePositionData()
 {
     uint32_t vertices = vertexCount;
     uint32_t indexCount = triangleCount * 3;
@@ -790,9 +790,9 @@ public:
     iterator end() { return iterator(size == 0 ? 0 : GetData() + size); }
 };
 
-extern BSFixedString MSParticleRootName_BSMagicShaderParticles; // MSParticleRootName
+extern BSFixedString MSParticleRootName; // MSParticleRootName
 extern BSFixedString BSPositionData_TagS; // BSPositionData extra-data name
-BSPositionData* CreatePositionData_BSTriShape(BSTriShape*); // CreatePositionData
+BSPositionData* CreatePositionData(BSTriShape*); // CreatePositionData
 
 namespace
 {
@@ -820,7 +820,7 @@ void SetupMSTarget(NiAVObject* apObject, BSTArray<NiPSysMeshEmitter*, BSTArrayHe
             ++positionData->uiUnknown30;
         else
         {
-            positionData = CreatePositionData_BSTriShape(apObject->IsTriShape());
+            positionData = CreatePositionData(apObject->IsTriShape());
             if (!positionData)
                 return;
             apObject->AddExtraData(positionData);
@@ -832,7 +832,7 @@ void SetupMSTarget(NiAVObject* apObject, BSTArray<NiPSysMeshEmitter*, BSTArrayHe
             emitter->AddGeometryEmitter(apObject->IsTriShape());
         }
     }
-    else if (apObject->IsNode() && apObject->m_kName.pData != MSParticleRootName_BSMagicShaderParticles.pData)
+    else if (apObject->IsNode() && apObject->m_kName.pData != MSParticleRootName.pData)
     {
         NiNode* node = static_cast<NiNode*>(apObject);
         for (unsigned int i = 0; i < node->m_kChildren.m_usSize; ++i)
@@ -847,7 +847,7 @@ void SetupMSTarget(NiAVObject* apObject, BSTArray<NiPSysMeshEmitter*, BSTArrayHe
 }   // namespace ns_SetupMSTarget
 
 // @f4 0x1401ccd50
-namespace ns_lambda_dd558914_operator_call {
+namespace ns_BSMagicShaderParticles_lambda_dd558914_operator_call {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -1059,14 +1059,14 @@ public:
 // src: PC_PDB_2019 0x1401ccd50
 class Unknown_Visitor {
 public:
-    uint32_t lambda_dd558914_operator_call(NiAVObject* apObj);
+    uint32_t BSMagicShaderParticles_lambda_dd558914_operator_call(NiAVObject* apObj);
 
     Unknown_Settings* settings;
     Unknown_Array* emitters;
     NiAVObject* emitter;
 };
 
-uint32_t Unknown_Visitor::lambda_dd558914_operator_call(NiAVObject* apObj)
+uint32_t Unknown_Visitor::BSMagicShaderParticles_lambda_dd558914_operator_call(NiAVObject* apObj)
 {
     NiParticleSystem* system = apObj->Unk90();
     if (system) {
@@ -1089,10 +1089,10 @@ uint32_t Unknown_Visitor::lambda_dd558914_operator_call(NiAVObject* apObj)
     }
     return 0;
 }
-}   // namespace ns_lambda_dd558914_operator_call
+}   // namespace ns_BSMagicShaderParticles_lambda_dd558914_operator_call
 
 // @f4 0x1401ccf30
-namespace ns_lambda_4d73cf71_operator_call {
+namespace ns_BSMagicShaderParticles_lambda_4d73cf71_operator_call {
 // src: modding community (engine RTTI and particle emitter types)
 struct NiRTTI {
     const char* name;
@@ -1292,10 +1292,10 @@ int ReleaseParticleMeshAttachments(void*, NiObject* object)
     }
     return 0;
 }
-}   // namespace ns_lambda_4d73cf71_operator_call
+}   // namespace ns_BSMagicShaderParticles_lambda_4d73cf71_operator_call
 
 // @f4 0x1401cd0b0
-namespace ns_lambda_6d1d8229_operator_call {
+namespace ns_BSMagicShaderParticles_lambda_6d1d8229_operator_call {
 struct Obj;
 
 struct Vtbl {
@@ -1309,7 +1309,7 @@ struct Obj {
     uint32_t unk194;
 };
 
-extern "C" void* lambda_6d1d8229_operator_call(Obj* self, Obj* obj)
+extern "C" void* BSMagicShaderParticles_lambda_6d1d8229_operator_call(Obj* self, Obj* obj)
 {
     void* p = obj->vtable->GetSomething(obj);
     if (p != nullptr) {
@@ -1318,10 +1318,10 @@ extern "C" void* lambda_6d1d8229_operator_call(Obj* self, Obj* obj)
     }
     return nullptr;
 }
-}   // namespace ns_lambda_6d1d8229_operator_call
+}   // namespace ns_BSMagicShaderParticles_lambda_6d1d8229_operator_call
 
 // @f4 0x1401cd0f0
-namespace ns_lambda_6d1d8229_helper_func_cdecl {
+namespace ns_BSMagicShaderParticles_lambda_6d1d8229_helper_func_cdecl {
 struct Vtbl {
     uint8_t unk00[0x90];
     void* (__fastcall* fn90)(void* self);
@@ -1331,7 +1331,7 @@ struct Obj {
     Vtbl* vtable;
 };
 
-extern "C" void* lambda_6d1d8229_helper_func_cdecl(Obj* self)
+extern "C" void* BSMagicShaderParticles_lambda_6d1d8229_helper_func_cdecl(Obj* self)
 {
     void* p = self->vtable->fn90(self);
     if (p != nullptr) {
@@ -1340,42 +1340,42 @@ extern "C" void* lambda_6d1d8229_helper_func_cdecl(Obj* self)
     }
     return nullptr;
 }
-}   // namespace ns_lambda_6d1d8229_helper_func_cdecl
+}   // namespace ns_BSMagicShaderParticles_lambda_6d1d8229_helper_func_cdecl
 
 // @f4 0x1401cd150
-namespace ns_lambda_4c62fc73_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_BSMagicShaderParticles_lambda_4c62fc73_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_4c62fc73_operator_call(const uint32_t& key, void* const& item)
+bool BSMagicShaderParticles_lambda_4c62fc73_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_4c62fc73_operator_call
+}   // namespace ns_BSMagicShaderParticles_lambda_4c62fc73_operator_call
 
 // @f4 0x1401cd1d0
-namespace ns_lambda_58675fe6_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BSMagicShaderParticles_lambda_58675fe6_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_58675fe6_operator_call(const uint32_t& key, void* const& item)
+bool BSMagicShaderParticles_lambda_58675fe6_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_58675fe6_operator_call
+}   // namespace ns_BSMagicShaderParticles_lambda_58675fe6_operator_call
 
 // @f4 0x1401cd260
-namespace ns_lambda_4b51aa59_operator_call {
+namespace ns_BSMagicShaderParticles_lambda_4b51aa59_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1383,26 +1383,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b51aa59_operator_call(void* context, ManagedObject* const& object)
+bool BSMagicShaderParticles_lambda_4b51aa59_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b51aa59_operator_call
+}   // namespace ns_BSMagicShaderParticles_lambda_4b51aa59_operator_call
 
 // @f4 0x1401cd2b0
-namespace ns_lambda_4b51aa59_helper_func_cdecl {
+namespace ns_BSMagicShaderParticles_lambda_4b51aa59_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1410,52 +1410,52 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b51aa59_helper_func_cdecl(ManagedObject* const& object)
+bool BSMagicShaderParticles_lambda_4b51aa59_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b51aa59_helper_func_cdecl
+}   // namespace ns_BSMagicShaderParticles_lambda_4b51aa59_helper_func_cdecl
 
 // @f4 0x1401cd330
-namespace ns_lambda_d5971bbc_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BSMagicShaderParticles_lambda_d5971bbc_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_d5971bbc_operator_call(void*, void* entry)
+bool BSMagicShaderParticles_lambda_d5971bbc_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_d5971bbc_operator_call
+}   // namespace ns_BSMagicShaderParticles_lambda_d5971bbc_operator_call
 
 // @f4 0x1401cd350
-namespace ns_lambda_d5971bbc_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BSMagicShaderParticles_lambda_d5971bbc_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_d5971bbc_helper_func_cdecl(void* const& item)
+bool BSMagicShaderParticles_lambda_d5971bbc_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_d5971bbc_helper_func_cdecl
+}   // namespace ns_BSMagicShaderParticles_lambda_d5971bbc_helper_func_cdecl
 
 // @f4 0x1401cd380
-namespace ns_lambda_13df97d2_operator_call {
+namespace ns_BSMagicShaderParticles_lambda_13df97d2_operator_call {
 class MemoryManager;
 class BSXFlags;
 
@@ -1463,10 +1463,10 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
-extern BSXFlags* BSXFlags_ctor_void(void* storage);
+extern BSXFlags* BSXFlags_ctor(void* storage);
 
 // src: RTTI identifies the constructed type.
-BSXFlags* lambda_13df97d2_operator_call()
+BSXFlags* BSMagicShaderParticles_lambda_13df97d2_operator_call()
 {
     const int initialized = 2;
     if (MemoryManager_Instance_uiinitFence != initialized) {
@@ -1476,14 +1476,14 @@ BSXFlags* lambda_13df97d2_operator_call()
     const size_t objectSize = 0x20;
     void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
     if (storage) {
-        return BSXFlags_ctor_void(storage);
+        return BSXFlags_ctor(storage);
     }
     return nullptr;
 }
-}   // namespace ns_lambda_13df97d2_operator_call
+}   // namespace ns_BSMagicShaderParticles_lambda_13df97d2_operator_call
 
 // @f4 0x1401cd3e0
-namespace ns_lambda_13df97d2_helper_func_cdecl {
+namespace ns_BSMagicShaderParticles_lambda_13df97d2_helper_func_cdecl {
 class MemoryManager;
 class BSXFlags;
 
@@ -1491,10 +1491,10 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
-extern BSXFlags* BSXFlags_ctor_void(void* storage);
+extern BSXFlags* BSXFlags_ctor(void* storage);
 
 // src: RTTI identifies the constructed type.
-BSXFlags* lambda_13df97d2_helper_func_cdecl()
+BSXFlags* BSMagicShaderParticles_lambda_13df97d2_helper_func_cdecl()
 {
     const int initialized = 2;
     if (MemoryManager_Instance_uiinitFence != initialized) {
@@ -1504,11 +1504,11 @@ BSXFlags* lambda_13df97d2_helper_func_cdecl()
     const size_t objectSize = 0x20;
     void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
     if (storage) {
-        return BSXFlags_ctor_void(storage);
+        return BSXFlags_ctor(storage);
     }
     return nullptr;
 }
-}   // namespace ns_lambda_13df97d2_helper_func_cdecl
+}   // namespace ns_BSMagicShaderParticles_lambda_13df97d2_helper_func_cdecl
 
 // @f4 0x1401cd450
 namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData {
@@ -1562,7 +1562,7 @@ extern "C" void BSReadWriteLock_LockForWrite(void* lock);
 extern "C" void BSReadWriteLock_UnlockWrite(void* lock);
 extern "C" void NiExtraDataContainer_GetOrCreate_lambda_13df97d2(SubMap* sub, void* a2, void* a3);
 
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 
 static inline void* GetMemMgr() {
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1585,8 +1585,8 @@ struct AutoWriteLock {
 
 struct AutoTag {
     uint32_t prev;
-    AutoTag(uint32_t v) { prev = etMemContextS_2; etMemContextS_2 = v; }
-    ~AutoTag() { etMemContextS_2 = prev; }
+    AutoTag(uint32_t v) { prev = etMemContextS; etMemContextS = v; }
+    ~AutoTag() { etMemContextS = prev; }
 };
 
 struct Handler {
@@ -1634,7 +1634,7 @@ struct TraversalNode {
 
 struct TraversalVisitor;
 
-int lambda_4d73cf71_operator_call(TraversalVisitor* visitor, TraversalNode* node);
+int BSMagicShaderParticles_lambda_4d73cf71_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_lambda_4d73cf71(TraversalNode* node, TraversalVisitor* visitor)
@@ -1642,7 +1642,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_4d73cf71(TraversalNode* node, Tra
     unsigned int index = 0;
     int result = 0;
     if (node) {
-        result = lambda_4d73cf71_operator_call(visitor, node);
+        result = BSMagicShaderParticles_lambda_4d73cf71_operator_call(visitor, node);
         if (result == 2) {
             result = 0;
         } else {
@@ -1758,7 +1758,7 @@ struct TraversalNode {
 
 struct TraversalVisitor;
 
-int lambda_dd558914_operator_call(TraversalVisitor* visitor, TraversalNode* node);
+int BSMagicShaderParticles_lambda_dd558914_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_lambda_dd558914(TraversalNode* node, TraversalVisitor* visitor)
@@ -1766,7 +1766,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_dd558914(TraversalNode* node, Tra
     unsigned int index = 0;
     int result = 0;
     if (node) {
-        result = lambda_dd558914_operator_call(visitor, node);
+        result = BSMagicShaderParticles_lambda_dd558914_operator_call(visitor, node);
         if (result == 2) {
             result = 0;
         } else {
@@ -2166,7 +2166,7 @@ void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_InitialReserve(void* s
 }   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_InitialReserve
 
 // @f4 0x1401ce150
-namespace ns_NiTArray_RemoveAll_BSMagicShaderParticles {
+namespace ns_NiTArray_RemoveAll_BSTriShape {
 // Reference-counted base object; slot 1 of its vtable is the self-delete entry.
 struct UnkRefObject {
     virtual void Unk00();
@@ -2188,8 +2188,8 @@ struct UnkPointerArray {
     uint16_t growBy;        // 0x14
 };
 
-// NiTArray_RemoveAll_BSMagicShaderParticles: releases every element, then marks the array empty.
-void NiTArray_RemoveAll_BSMagicShaderParticles(UnkPointerArray* self) {
+// NiTArray_RemoveAll_BSTriShape: releases every element, then marks the array empty.
+void NiTArray_RemoveAll_BSTriShape(UnkPointerArray* self) {
     for (uint16_t i = 0; i < self->size; ++i) {
         UnkRefObject* item = self->data[i];
         if (item) {
@@ -2201,7 +2201,7 @@ void NiTArray_RemoveAll_BSMagicShaderParticles(UnkPointerArray* self) {
     self->size = 0;
     self->growBy = 0;
 }
-}   // namespace ns_NiTArray_RemoveAll_BSMagicShaderParticles
+}   // namespace ns_NiTArray_RemoveAll_BSTriShape
 
 // @f4 0x1401ce1b0
 namespace ns_NiPSysMeshEmitter_RemoveAllGeometryEmitters {
@@ -2269,18 +2269,18 @@ void NiPSysMeshEmitter::RemoveAllGeometryEmitters()
 // @f4 0x1429af9b0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSMagicShaderParticles {
 extern unsigned char EmptyIdentifierSC_BSMagicShaderParticles[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BSMagicShaderParticles()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BSMagicShaderParticles, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSMagicShaderParticles, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSMagicShaderParticles
 
 // @f4 0x1429af9c0
 namespace ns_init_MSParticleRootName {
 struct BSFixedString;
-extern BSFixedString MSParticleRootName_BSMagicShaderParticles;
+extern BSFixedString MSParticleRootName;
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
 void atexit_MSParticleRootName();
 int atexit_atonexit(void (*function)());
@@ -2288,7 +2288,7 @@ int atexit_atonexit(void (*function)());
 // Builds the global "Magic Shader Particles" string and schedules its release.  src: STRING "Magic Shader Particles"
 int init_MSParticleRootName()
 {
-    BSFixedString_ctor_char(&MSParticleRootName_BSMagicShaderParticles, "Magic Shader Particles");
+    BSFixedString_ctor_char(&MSParticleRootName, "Magic Shader Particles");
     return atexit_atonexit(atexit_MSParticleRootName);
 }
 }   // namespace ns_init_MSParticleRootName
@@ -2297,8 +2297,8 @@ int init_MSParticleRootName()
 namespace ns_atexit_MSParticleRootName {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char MSParticleRootName_BSMagicShaderParticles;
+extern char MSParticleRootName;
 void BSFixedString_dtor(void *object);
 
-void atexit_MSParticleRootName() { BSFixedString_dtor(&MSParticleRootName_BSMagicShaderParticles); }
+void atexit_MSParticleRootName() { BSFixedString_dtor(&MSParticleRootName); }
 }   // namespace ns_atexit_MSParticleRootName

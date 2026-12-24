@@ -234,7 +234,7 @@ namespace BSScript
 }
 
 // vftable of the _Func_impl holding ConvertFunction's type lookup lambda
-extern const void* const std_Func_impl_vftable_209[];
+extern const void* const std_Func_impl_vftable_lambda_ba854661[];
 
 struct TypeLookupLambdaImpl;
 
@@ -251,7 +251,7 @@ struct TypeLookupLambda
 struct __declspec(novtable) TypeLookupLambdaImpl : public ScrapFunctionImplBase<bool(const BSFixedString&, BSScript::TypeInfo&)>
 {
     TypeLookupLambdaImpl(const TypeLookupLambda& arLambda, const BSTThreadScrapSTLAllocator<TypeLookupLambdaImpl>& arAllocator = BSTThreadScrapSTLAllocator<TypeLookupLambdaImpl>())
-        : ScrapFunctionImplBase<bool(const BSFixedString&, BSScript::TypeInfo&)>(std_Func_impl_vftable_209), kLambda(arLambda), kAllocator(arAllocator)
+        : ScrapFunctionImplBase<bool(const BSFixedString&, BSScript::TypeInfo&)>(std_Func_impl_vftable_lambda_ba854661), kLambda(arLambda), kAllocator(arAllocator)
     {
     }
 

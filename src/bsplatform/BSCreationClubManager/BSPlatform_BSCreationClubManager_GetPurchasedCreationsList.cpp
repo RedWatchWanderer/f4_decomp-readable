@@ -76,7 +76,7 @@ namespace BSPlatform
     typedef std::_Func_base<void, BNetResult, uint64_t, const CreationArray&> ErasedCreationsHandler;
 
     // src: RTTI for the purchased-creations completion handler
-    extern const struct CreationsHandlerVtable std_Func_impl_vftable_177;
+    extern const struct CreationsHandlerVtable std_Func_impl_vftable_lambda_72b2a867;
 
     struct PurchasedCreationsCapture
     {
@@ -93,7 +93,7 @@ namespace BSPlatform
     struct PurchasedCreationsHandler
     {
         explicit PurchasedCreationsHandler(PurchasedCreationsCapture captured)
-            : vtable(&std_Func_impl_vftable_177), captured(captured)
+            : vtable(&std_Func_impl_vftable_lambda_72b2a867), captured(captured)
         {
         }
 

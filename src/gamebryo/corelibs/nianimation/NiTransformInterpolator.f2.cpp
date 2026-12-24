@@ -72,7 +72,7 @@ void NiTransformInterpolator_LoadBinary(NiTransformInterpolator* transform, Tran
 }   // namespace ns_NiTransformInterpolator_LoadBinary
 
 // @f4 0x141c20210
-namespace ns_NiTransformInterpolator_Update_float_NiObjectNET_NiQuatTransform {
+namespace ns_NiTransformInterpolator_Update_NiQuatTransform {
 struct Position {
     float x, y, z;
     Position& operator=(const Position& rhs) {
@@ -131,7 +131,7 @@ Position NiPosKey_GenInterp(float time, const void* keys, unsigned kind, unsigne
 Rotation NiRotKey_GenInterp(float time, const void* keys, unsigned kind, unsigned count, unsigned& index, unsigned char stride);
 float NiFloatKey_GenInterp(float time, const void* keys, unsigned kind, unsigned count, unsigned& index, unsigned char stride);
 
-bool NiTransformInterpolator_Update_float_NiObjectNET_NiQuatTransform(Interpolator* self, float time, void*, Transform& result) {
+bool NiTransformInterpolator_Update_NiQuatTransform(Interpolator* self, float time, void*, Transform& result) {
     if (self->posed) {
         self->lastTime = time;
         result = self->value;
@@ -184,7 +184,7 @@ bool NiTransformInterpolator_Update_float_NiObjectNET_NiQuatTransform(Interpolat
     self->lastTime = time;
     return true;
 }
-}   // namespace ns_NiTransformInterpolator_Update_float_NiObjectNET_NiQuatTransform
+}   // namespace ns_NiTransformInterpolator_Update_NiQuatTransform
 
 // @f4 0x141c20600
 namespace ns_NiTransformInterpolator_GetChannelPosed {

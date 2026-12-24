@@ -12,7 +12,7 @@ struct RemoveLinkedReference
     TESForm** ppOwner;
 };
 
-RemoveLinkedReference* lambda_72dbd5e1_ctor(RemoveLinkedReference* apThis, ExtraLinkedRef* apLinkedRef, TESForm** appOwner);
+RemoveLinkedReference* ExtraDataObjects_lambda_72dbd5e1_ctor(RemoveLinkedReference* apThis, ExtraLinkedRef* apLinkedRef, TESForm** appOwner);
 
 class LinkedReferenceArray
 {
@@ -37,35 +37,35 @@ void ExtraLinkedRef::InitItem(TESForm* apOwner)
 {
     uint32_t uiUnused = 0;
     RemoveLinkedReference kFunctor;
-    LinkedRefsA.ConditionalRemove(*lambda_72dbd5e1_ctor(&kFunctor, this, &apOwner), true);
+    LinkedRefsA.ConditionalRemove(*ExtraDataObjects_lambda_72dbd5e1_ctor(&kFunctor, this, &apOwner), true);
 }
 }   // namespace ns_ExtraLinkedRef_InitItem
 
 // @f4 0x1400c96b0
-namespace ns_lambda_72dbd5e1_ctor {
+namespace ns_ExtraDataObjects_lambda_72dbd5e1_ctor {
 class TESForm;
 class ExtraLinkedRef;
 
 // Closure of the linked-reference removal predicate built in ExtraLinkedRef::InitItem: captures this and the owner by reference.
 struct RemoveLinkedReference
 {
-    RemoveLinkedReference* lambda_72dbd5e1_ctor(ExtraLinkedRef* apLinkedRef, TESForm** appOwner);
+    RemoveLinkedReference* ExtraDataObjects_lambda_72dbd5e1_ctor(ExtraLinkedRef* apLinkedRef, TESForm** appOwner);
 
     ExtraLinkedRef* pLinkedRef;
     TESForm** ppOwner;
 };
 
 // src: reasoned name unknown; kept as the placeholder.
-RemoveLinkedReference* RemoveLinkedReference::lambda_72dbd5e1_ctor(ExtraLinkedRef* apLinkedRef, TESForm** appOwner)
+RemoveLinkedReference* RemoveLinkedReference::ExtraDataObjects_lambda_72dbd5e1_ctor(ExtraLinkedRef* apLinkedRef, TESForm** appOwner)
 {
     pLinkedRef = apLinkedRef;
     ppOwner = appOwner;
     return this;
 }
-}   // namespace ns_lambda_72dbd5e1_ctor
+}   // namespace ns_ExtraDataObjects_lambda_72dbd5e1_ctor
 
 // @f4 0x1400c96f0
-namespace ns_lambda_72dbd5e1_operator_call {
+namespace ns_ExtraDataObjects_lambda_72dbd5e1_operator_call {
 class TESFile;
 class TESObjectREFR;
 
@@ -98,14 +98,14 @@ public:
 // Closure of the linked-reference removal predicate built in ExtraLinkedRef::InitItem: captures this and the owner by reference.
 struct RemoveLinkedReference
 {
-    uint32_t lambda_72dbd5e1_operator_call(ExtraLinkedRef::LinkedRef& arRef, bool& abRemove);
+    uint32_t ExtraDataObjects_lambda_72dbd5e1_operator_call(ExtraLinkedRef::LinkedRef& arRef, bool& abRemove);
 
     ExtraLinkedRef* pLinkedRef;
     TESForm** ppOwner;
 };
 
 // src: reasoned name unknown; kept as the placeholder.
-uint32_t RemoveLinkedReference::lambda_72dbd5e1_operator_call(ExtraLinkedRef::LinkedRef& arRef, bool& abRemove)
+uint32_t RemoveLinkedReference::ExtraDataObjects_lambda_72dbd5e1_operator_call(ExtraLinkedRef::LinkedRef& arRef, bool& abRemove)
 {
     uint32_t uiFormID = 0;
     TESObjectREFR* pRef = arRef.pRef;
@@ -127,4 +127,4 @@ uint32_t RemoveLinkedReference::lambda_72dbd5e1_operator_call(ExtraLinkedRef::Li
         abRemove = true;
     return 1;
 }
-}   // namespace ns_lambda_72dbd5e1_operator_call
+}   // namespace ns_ExtraDataObjects_lambda_72dbd5e1_operator_call

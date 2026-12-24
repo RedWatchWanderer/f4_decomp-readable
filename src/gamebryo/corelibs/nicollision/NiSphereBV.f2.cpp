@@ -41,7 +41,7 @@ public:
 };
 
 // NiPoint3::ZERO (src: PDB 1.10.155), a static member the shared map does not name
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 // src: PDB 1.10.155 (members)
 class NiSegment
@@ -127,7 +127,7 @@ bool NiSphereBV::SphereTriTestIntersect(float fTime, const NiBoundingVolume& kAB
 
     NiPoint3 relativeVelocity = kV0 - kV1;
 
-    if (relativeVelocity != NiPoint3_ZERO_2)
+    if (relativeVelocity != NiPoint3_ZERO)
     {
         float fS0;
         NiSegment kSeg;

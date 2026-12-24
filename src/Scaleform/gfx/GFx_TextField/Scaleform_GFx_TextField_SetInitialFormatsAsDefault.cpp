@@ -41,7 +41,7 @@ public:
 }
 
 extern int64_t * Scaleform_Memory_pGlobalHeap;
-uint8_t Scaleform_Render_Text_TextFormat_ctor_Scaleform_MemoryHeap(uint8_t *, uint8_t *);
+uint8_t Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(uint8_t *, uint8_t *);
 void Scaleform_Render_Text_ParagraphFormat_dtor(uint8_t *);
 void Scaleform_Render_Text_TextFormat_dtor(uint8_t *);
 uint8_t * Scaleform_Render_Text_ParagraphFormat_operator_assign(uint8_t *, uint8_t *);
@@ -69,7 +69,7 @@ void Scaleform::GFx::TextField::SetInitialFormatsAsDefault()
     uint8_t s58[80];
 
     v1 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x78)))(Scaleform_Memory_pGlobalHeap,self);
-    Scaleform_Render_Text_TextFormat_ctor_Scaleform_MemoryHeap(sf8,v1);
+    Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(sf8,v1);
     m_s148.f0 = 0;
     m_s148.f1 = 1;
     m_s148.f2 = 0;
@@ -98,7 +98,7 @@ void Scaleform::GFx::TextField::SetInitialFormatsAsDefault()
             Scaleform_Render_Text_ParagraphFormat_operator_assign((uint8_t *)&m_s148.f0,v3);
         }
         v1 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x78)))(Scaleform_Memory_pGlobalHeap,self);
-        Scaleform_Render_Text_TextFormat_ctor_Scaleform_MemoryHeap(sa8,v1);
+        Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(sa8,v1);
         m_s120.f0 = 0;
         m_s120.f1 = 1;
         m_s120.f2 = 0;

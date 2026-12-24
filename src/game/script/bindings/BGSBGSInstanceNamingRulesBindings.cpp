@@ -13,13 +13,13 @@ extern "C" void BSScript_ICachedErrorMessage_ctor(void* pError);
 extern "C" void BSScript_ICachedErrorMessage_dtor(void* pError);
 // The name half of the message block, constructed and destroyed in place.
 // src: traced callee
-extern "C" void* BSFixedString_ctor_void(void* pName);
+extern "C" void* BSFixedString_ctor(void* pName);
 
 // The concrete "const char*" error message vtable.  src: RTTI
 extern "C" char BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 // "Cannot merge an InstanceNamingRules form with a None object".
 // src: string in the executable
-extern "C" char string_1045[];
+extern "C" char str_Cannot_merge_an_InstanceNamingRules_form[];
 
 // Ownership-checked string; only its destructor is needed here.  src: reasoned name
 class BSFixedString {
@@ -62,8 +62,8 @@ void GameScript_mem_InstanceNamingRules_MergeWith(void* self, uint32_t uiId, voi
         ErrorBlock block;
         BSScript_ICachedErrorMessage_ctor(&block.error);
         block.error.m_pVtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-        block.error.m_pText = string_1045;
-        BSFixedString_ctor_void(block.name);
+        block.error.m_pText = str_Cannot_merge_an_InstanceNamingRules_form;
+        BSFixedString_ctor(block.name);
 
         (*(TargetVtbl**)self)->send(self, &block.error, uiId, 2);
         ((BSFixedString*)block.name)->~BSFixedString();
@@ -85,10 +85,10 @@ void GameScript_BindBGSInstanceNamingRulesTypeToScript(void** owner)
 }   // namespace ns_GameScript_BindBGSInstanceNamingRulesTypeToScript
 
 // @f4 0x1412c7a00
-namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_60_char_60_u_int_BSScript_ErrorLogger_Severity {
+namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_60_uint {
 void BSScript_ICachedErrorMessage_ctor(void* object);
 void BSScript_ICachedErrorMessage_dtor(void* object);
-void BSFixedString_ctor_void(void* object);
+void BSFixedString_ctor(void* object);
 void BSFixedString_dtor(void* object);
 
 namespace BSScript {
@@ -105,7 +105,7 @@ namespace Internal {
 struct CachedErrorMessageStorage {
     void* holder;
     uint64_t reserved;
-    CachedErrorMessageStorage() { BSFixedString_ctor_void(this); }
+    CachedErrorMessageStorage() { BSFixedString_ctor(this); }
 };
 
 // src: RTTI (??_7?$CachedErrorMessageImpl@PEBD@Internal@BSScript@@6B@)
@@ -185,23 +185,23 @@ public:
     virtual void diagnostic59() = 0;
     virtual void reportError(BSScript::ICachedErrorMessage* error, int code, int subcode) = 0;
 
-    void BSScript_IVirtualMachine_PostErrorToLogger_char_60_char_60_u_int_BSScript_ErrorLogger_Severity(const char* text, int code, int subcode);
+    void BSScript_IVirtualMachine_PostErrorToLogger_char_60_uint(const char* text, int code, int subcode);
 };
 
-void ScriptErrorReporter::BSScript_IVirtualMachine_PostErrorToLogger_char_60_char_60_u_int_BSScript_ErrorLogger_Severity(const char* text, int code, int subcode) {
+void ScriptErrorReporter::BSScript_IVirtualMachine_PostErrorToLogger_char_60_uint(const char* text, int code, int subcode) {
     BSScript::Internal::CachedErrorMessageImpl<const char*> error(text);
     reportError(&error, code, subcode);
     BSFixedString_dtor(&error.storage);
     BSScript_ICachedErrorMessage_dtor(&error);
 }
-}   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_60_char_60_u_int_BSScript_ErrorLogger_Severity
+}   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_60_uint
 
 // @f4 0x1412c7a90
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_char_ctor_BGSBGSInstanceNamingRulesBindings {
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 
 void BSScript_ICachedErrorMessage_ctor(void* object);
-void BSFixedString_ctor_void(void* object);
+void BSFixedString_ctor(void* object);
 
 struct CachedErrorMessageImpl {
     void* vtable;
@@ -214,7 +214,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_char_ctor_BGSBGSInstanceNamingRul
     BSScript_ICachedErrorMessage_ctor(object);
     object->lambda = lambda;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-    BSFixedString_ctor_void(&object->cachedMessage);
+    BSFixedString_ctor(&object->cachedMessage);
     return object;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_char_ctor_BGSBGSInstanceNamingRulesBindings
@@ -253,19 +253,19 @@ void MemoryManager_UpdateInitState(void* manager, int* initState);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
-struct CachedErrorMessageImpl1412c7c10 {
+struct LocalCachedErrorMessageImpl {
     const void* const* vtable;
     void* capture;
     void* message;
 
-    CachedErrorMessageImpl1412c7c10* ScalarDeletingDestructor(uint32_t flags);
+    LocalCachedErrorMessageImpl* ScalarDeletingDestructor(uint32_t flags);
 };
 
 void BSFixedString_dtor(void** str);                            // BSFixedString destructor
-void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageImpl1412c7c10* error); // ErrorMessage base destructor
+void BSScript_ICachedErrorMessage_dtor(LocalCachedErrorMessageImpl* error); // ErrorMessage base destructor
 
 // src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda>, virtual slot 0 (scalar deleting destructor)
-CachedErrorMessageImpl1412c7c10* CachedErrorMessageImpl1412c7c10::ScalarDeletingDestructor(uint32_t flags)
+LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestructor(uint32_t flags)
 {
     BSFixedString_dtor(&message);
     BSScript_ICachedErrorMessage_dtor(this);
@@ -280,7 +280,7 @@ CachedErrorMessageImpl1412c7c10* CachedErrorMessageImpl1412c7c10::ScalarDeleting
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_char_scalar_deleting_dtor_BGSBGSInstanceNamingRulesBindings
 
 // @f4 0x1412c7c80
-namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSInstanceNamingRulesBindings {
+namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSInstanceNamingRules {
 struct Resource;
 struct MemoryManager;
 
@@ -291,7 +291,7 @@ void BSScript_NF_util_NativeFunctionBase_dtor(Resource* resource);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-Resource* BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSInstanceNamingRulesBindings(Resource* resource, uint32_t destructionFlags)
+Resource* BSScript_NativeFunction1_scalar_deleting_dtor_BGSInstanceNamingRules(Resource* resource, uint32_t destructionFlags)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(resource);
     if (destructionFlags & 1)
@@ -302,13 +302,13 @@ Resource* BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSInstanceNamingRule
     }
     return resource;
 }
-}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSInstanceNamingRulesBindings
+}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSInstanceNamingRules
 
 // @f4 0x1412c7ce0
-namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSInstanceNamingRulesBindings {
+namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSInstanceNamingRules {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
-// BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSInstanceNamingRulesBindings: looks up the item for a context and hands it to a callback with one extra value; then the script result is reset to a
+// BSScript_NativeFunction1_StubHandler_CallStub_BGSInstanceNamingRules: looks up the item for a context and hands it to a callback with one extra value; then the script result is reset to a
 // copy of the empty value (a static built on first use). Returns false when no item is found.
 // Variable and TypeInfo are private stand-ins after CommonLibF4 (BSScript.h); the item and its source are opaque.
 
@@ -377,7 +377,7 @@ typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, void*
 
 Item* BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings(ItemSource* source, void* context);
 
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSInstanceNamingRulesBindings(ItemSource* source, ItemCallback callback, void* extra, void* context, uint32_t argument,
+bool BSScript_NativeFunction1_StubHandler_CallStub_BGSInstanceNamingRules(ItemSource* source, ItemCallback callback, void* extra, void* context, uint32_t argument,
                    Variable* result)
 {
     bool found = true;
@@ -390,7 +390,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSInstanceNamingRulesBind
     empty.Swap(*result);
     return found;
 }
-}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSInstanceNamingRulesBindings
+}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSInstanceNamingRules
 
 // @f4 0x1412c7dc0
 namespace ns_BSScript_TypeTraits_void_CreateVarFromValue {
@@ -548,9 +548,9 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_char_GetErrorMsg_BGSBGSIns
 void BSFixedString_ctor_char(char**, char*);
 void atexit_atonexit(char*);
 void BSFixedString_operator_shl(char*, char*);
-void BSFixedString_operator_assign_BSFixedString(char*, char*);
+void BSFixedString_operator_assign(char*, char*);
 extern char atexit_BSFixedString_QEmptyString_empty[];
-extern char string_2[];
+extern char str_empty[];
 extern char* BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 
@@ -561,7 +561,7 @@ void BSScript_Internal_CachedErrorMessageImpl_char_GetErrorMsg_BGSBGSInstanceNam
     if ((value1 & 1) == 0) {
         uint32_t value2 = value1 | 1;
         BSFixedString_QEmptyString_local_static_guard = value2;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     char* value6 = BSFixedString_QEmptyString_empty;
@@ -570,7 +570,7 @@ void BSScript_Internal_CachedErrorMessageImpl_char_GetErrorMsg_BGSBGSInstanceNam
         char* value8 = *reinterpret_cast<char**>((arg0 + 0x8));
         BSFixedString_operator_shl((arg0 + 0x10), value8);
     }
-    BSFixedString_operator_assign_BSFixedString(arg1, (arg0 + 0x10));
+    BSFixedString_operator_assign(arg1, (arg0 + 0x10));
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_char_GetErrorMsg_BGSBGSInstanceNamingRulesBindings
 
@@ -604,7 +604,7 @@ int IndexedOwner::BSScript_TypeTraits_BGSInstanceNamingRules_GetFromStackFrame(u
 }   // namespace ns_BSScript_TypeTraits_BGSInstanceNamingRules_GetFromStackFrame
 
 // @f4 0x1412c8090
-namespace ns_BSScript_NativeFunction1_HasStub_BGSBGSInstanceNamingRulesBindings {
+namespace ns_BSScript_NativeFunction1_HasStub_BGSInstanceNamingRules {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -612,11 +612,11 @@ struct Attached12ed {
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction1_HasStub_BGSBGSInstanceNamingRulesBindings(Attached12ed* self)
+bool BSScript_NativeFunction1_HasStub_BGSInstanceNamingRules(Attached12ed* self)
 {
     return self->attached != NULL;
 }
-}   // namespace ns_BSScript_NativeFunction1_HasStub_BGSBGSInstanceNamingRulesBindings
+}   // namespace ns_BSScript_NativeFunction1_HasStub_BGSInstanceNamingRules
 
 // @f4 0x1412c80a0
 namespace ns_BSScript_SelfTraits_BGSInstanceNamingRules_IsValid {
@@ -632,7 +632,7 @@ bool BSScript_SelfTraits_BGSInstanceNamingRules_IsValid(Self* self)
 }   // namespace ns_BSScript_SelfTraits_BGSInstanceNamingRules_IsValid
 
 // @f4 0x1412c80b0
-namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSInstanceNamingRulesBindings {
+namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSInstanceNamingRules {
 class BGSInstanceNamingRules;
 
 namespace BSScript {
@@ -680,7 +680,7 @@ public:
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
 BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
 const BGSInstanceNamingRules* BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings_2(BSScript::Variable* variable, BSScript::IVirtualMachine& vm);
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSInstanceNamingRulesBindings(BSScript::Variable& baseValue, BSScript::NativeFunction1<BGSInstanceNamingRules, void, const BGSInstanceNamingRules*>::Callback callback, const BGSInstanceNamingRules* arg1,
+bool BSScript_NativeFunction1_StubHandler_CallStub_BGSInstanceNamingRules(BSScript::Variable& baseValue, BSScript::NativeFunction1<BGSInstanceNamingRules, void, const BGSInstanceNamingRules*>::Callback callback, const BGSInstanceNamingRules* arg1,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 
 namespace BSScript {
@@ -692,14 +692,14 @@ bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVir
 {
     uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
     A1 arg1 = 0 < frame.size ? BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings_2(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSInstanceNamingRulesBindings(baseValue, callback, arg1, vm, stackID, result);
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSInstanceNamingRules(baseValue, callback, arg1, vm, stackID, result);
 }
 
 template bool NativeFunction1<BGSInstanceNamingRules, void, const BGSInstanceNamingRules*>::MarshallAndDispatch(
     Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result, const StackFrame& frame) const;
 
 }  // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSInstanceNamingRulesBindings
+}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSInstanceNamingRules
 
 // @f4 0x1412c8200
 namespace ns_BSScript_TypeTraits_BGSInstanceNamingRules_TypeMatches_BGSBGSInstanceNamingRulesBindings {
@@ -709,12 +709,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct _1412c8200_Mgr {
+struct Mgr {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" _1412c8200_Mgr* BSScript_Object_pHandlePolicy;
+extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -739,12 +739,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct _1412c8260_Mgr {
+struct Mgr {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" _1412c8260_Mgr* BSScript_Object_pHandlePolicy;
+extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -779,7 +779,7 @@ int init_BSScript_Constants_sBaseObjectNameC_BGSBGSInstanceNamingRulesBindings()
 
 // @f4 0x142ad2180
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSInstanceNamingRulesBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSInstanceNamingRulesBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -787,7 +787,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSInstanceNamingRulesBinding
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSBGSInstanceNamingRulesBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSInstanceNamingRulesBindings, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSInstanceNamingRulesBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSInstanceNamingRulesBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSInstanceNamingRulesBindings
@@ -826,7 +826,7 @@ int init_BSScript_Constants_sStateVarNameC_BGSBGSInstanceNamingRulesBindings()
 
 // @f4 0x142ad2210
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSInstanceNamingRulesBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSInstanceNamingRulesBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -834,7 +834,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSInstanceNaming
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSInstanceNamingRulesBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSInstanceNamingRulesBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSInstanceNamingRulesBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSInstanceNamingRulesBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSInstanceNamingRulesBindings

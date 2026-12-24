@@ -50,28 +50,28 @@ public:
     uint8_t eventSources[8];   // +10
 };
 // The global event singleton.  src: PC_PDB_2019 (BSTGlobalEvent* pinstanceS)
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 struct UIAdvanceMenusFunctionCompleteEvent;
 // The menu-advance event's source, made in place on first use, and its storage.  src: reasoned
-extern BSTGlobalEvent::EventSource<UIAdvanceMenusFunctionCompleteEvent>* BSTSingletonSDMBase_pinstanceS_125;
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_28[];
+extern BSTGlobalEvent::EventSource<UIAdvanceMenusFunctionCompleteEvent>* BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent;
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_UIAdvanceMenusFunctionCompleteEvent[];
 __forceinline BSTGlobalEvent::EventSource<UIAdvanceMenusFunctionCompleteEvent>* GetAdvanceMenusEventSource()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_125) {
-        BSTSingletonSDMBase_pinstanceS_125 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_28) BSTGlobalEvent::EventSource<UIAdvanceMenusFunctionCompleteEvent>(BSTSingletonSDMBase_pinstanceS_8->eventSources);
+    if (!BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent) {
+        BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_UIAdvanceMenusFunctionCompleteEvent) BSTGlobalEvent::EventSource<UIAdvanceMenusFunctionCompleteEvent>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->eventSources);
     }
-    return BSTSingletonSDMBase_pinstanceS_125;
+    return BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent;
 }
 
 // The singleton base that keeps its instance in a static.  src: PC_PDB_2019 (class name)
 template <class T>
 class BSTSingletonSDM {
 public:
-    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_124 = static_cast<T*>(this); }
+    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_FlatScreenModel = static_cast<T*>(this); }
     // src: reasoned
     bool bUnk00;
     // The instance.  src: reasoned
-    static T* BSTSingletonSDMBase_pinstanceS_124;
+    static T* BSTSingletonSDMBase_pinstanceS_FlatScreenModel;
 };
 
 class NiNode;
@@ -216,7 +216,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<UIAdvanceMenusFunctionCompleteEvent>* BSTSingletonSDMBase_pinstanceS_125;
+extern BSTGlobalEvent::EventSource<UIAdvanceMenusFunctionCompleteEvent>* BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -258,7 +258,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_125 = static_cast<BSTGlobalEvent::EventSource<UIAdvanceMenusFunctionCompleteEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent = static_cast<BSTGlobalEvent::EventSource<UIAdvanceMenusFunctionCompleteEvent>*>(this);
 }
 
 // src: RTTI (vtable)

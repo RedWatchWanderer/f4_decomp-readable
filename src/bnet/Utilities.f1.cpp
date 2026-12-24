@@ -41,7 +41,7 @@ void* bnet_impl_UUID_ToString(const String& arString);
 struct Array
 {
     Array() : pFirst(0), pLast(0), pEnd(0) {}
-    ~Array();   // frees the storage; runs if bnet_impl_detail_FixedString_Append_2 throws
+    ~Array();   // frees the storage; runs if bnet_impl_detail_FixedString_Append_char_40 throws
 
     void* pFirst;   // +00
     void* pLast;    // +08
@@ -49,14 +49,14 @@ struct Array
 };
 
 struct Result;
-void bnet_impl_detail_FixedString_Append_2(Result* apResult, void* apData);
+void bnet_impl_detail_FixedString_Append_char_40(Result* apResult, void* apData);
 
 struct Result
 {
     Result(void* apData) : uiField18(0), bField20(false)
     {
         kArray.pLast = kArray.pFirst;
-        bnet_impl_detail_FixedString_Append_2(this, apData);
+        bnet_impl_detail_FixedString_Append_char_40(this, apData);
     }
 
     Array kArray;   // +00

@@ -11,12 +11,12 @@
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 struct AllocationTagScope {
     int previous;
-    AllocationTagScope(int tag) { previous = etMemContextS_2; etMemContextS_2 = tag; }
-    ~AllocationTagScope() { etMemContextS_2 = previous; }
+    AllocationTagScope(int tag) { previous = etMemContextS; etMemContextS = tag; }
+    ~AllocationTagScope() { etMemContextS = previous; }
 };
 
 struct BSTSmartPointerIntrusiveRefCount {
@@ -334,7 +334,7 @@ struct ScatterTableEntry {
     ScatterTableEntry* pNext;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_BSScriptInternalVirtualMachine(const unsigned int& akKey, const BSTSmartPointer<Stack>& akValue);
+void BSTScatterTableKernel_NoOpFunctor_BSScript_Stack_BSTSmartPointerIntrusiveRefCount(const unsigned int& akKey, const BSTSmartPointer<Stack>& akValue);
 
 template <class K, class V>
 struct ScatterTable {
@@ -416,7 +416,7 @@ struct ScatterTable {
         uiLastFree = uiCapacity;
     }
     void Free();
-    void clear() { KillTable(&BSTScatterTableKernel_NoOpFunctor_BSScriptInternalVirtualMachine, false); }
+    void clear() { KillTable(&BSTScatterTableKernel_NoOpFunctor_BSScript_Stack_BSTSmartPointerIntrusiveRefCount, false); }
 };
 
 typedef ScatterTable<unsigned int, BSTSmartPointer<Stack> > StackMap;
@@ -427,10 +427,10 @@ struct AttachedEntry {
     AttachedEntry* pNext;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_u_int64_BSTSmallSharedArray_BSScript_Internal_AttachedScript(const uint64_t&, const AttachedScriptList&);
-void BSTScatterTableKernel_NoOpFunctor_BSScriptInternalVirtualMachine_7(const uint64_t&, const void*&);
-void BSTScatterTableBase_KillTable_BSScriptInternalVirtualMachine_8(void* apTable, void (*afn)(const uint64_t&, const AttachedScriptList&), bool abFree);
-void BSTScatterTableBase_KillTable_BSScriptInternalVirtualMachine_9(void* apTable, void (*afn)(const uint64_t&, const void*&), bool abFree);
+void BSTScatterTableKernel_NoOpFunctor_AttachedScript(const uint64_t&, const AttachedScriptList&);
+void BSTScatterTableKernel_NoOpFunctor_Internal_EventRelay(const uint64_t&, const void*&);
+void BSTScatterTableBase_KillTable_AttachedScript(void* apTable, void (*afn)(const uint64_t&, const AttachedScriptList&), bool abFree);
+void BSTScatterTableBase_KillTable_Internal_EventRelay(void* apTable, void (*afn)(const uint64_t&, const void*&), bool abFree);
 
 struct AttachedScriptsMapBase {
     uint8_t pad_00[0x4];
@@ -682,7 +682,7 @@ void VirtualMachine::DropAllRunningData()
             pIt->SetValue(kscriptList);
             ++(*pIt);
         }
-        BSTScatterTableBase_KillTable_BSScriptInternalVirtualMachine_8(&rAttached, BSTScatterTableKernel_NoOpFunctor_u_int64_BSTSmallSharedArray_BSScript_Internal_AttachedScript, false);
+        BSTScatterTableBase_KillTable_AttachedScript(&rAttached, BSTScatterTableKernel_NoOpFunctor_AttachedScript, false);
         {
             ::BSTArray<BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::iterator it = kDetachedScripts.begin();
             ::BSTArray<BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::iterator end = kDetachedScripts.end();
@@ -725,6 +725,6 @@ void VirtualMachine::DropAllRunningData()
     }
     {
         BSAutoLock<BSSpinLock> kLock(kEventRelayLock);
-        BSTScatterTableBase_KillTable_BSScriptInternalVirtualMachine_9(&kEventRelays, BSTScatterTableKernel_NoOpFunctor_BSScriptInternalVirtualMachine_7, false);
+        BSTScatterTableBase_KillTable_Internal_EventRelay(&kEventRelays, BSTScatterTableKernel_NoOpFunctor_Internal_EventRelay, false);
     }
 }

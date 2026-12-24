@@ -1,9 +1,14 @@
 // Functions of game/ai/combat/CombatAimController in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <float.h>
 #include <math.h>
+#include "Actor.h"
+#include "Setting.h"
 
 // @f4 0x140fef740
 namespace ns_CombatAimController_HasTargetLOS_float {
@@ -672,7 +677,7 @@ public:
   }
 };
 
-extern float CombatUtilities_CalculateDistanceSquared_TESObjectREFR_TESObjectREFR(TESObjectREFR const *, TESObjectREFR const *);
+extern float CombatUtilities_CalculateDistanceSquared_TESObjectREFR(TESObjectREFR const *, TESObjectREFR const *);
 extern ActorHandle hPlayer_2;
 extern float fCombatAimMeleeHighPriorityPlayerUpdateTime_uValue_str, fCombatAimMeleeHighPriorityUpdateTime_uValue_str, fCombatAimMeleeUpdateTime_uValue_str, AITimer_fTimer;
 class CombatTrackTargetAimController : public CombatAimController {
@@ -700,7 +705,7 @@ void CombatMeleeAimController::Update() {
         float reach = pCombatController->pInventory->reach + fMinDistance;
         eCurrentPriority =
             (!((unsigned char)(attacker->actorFlags >> 20) & 1) &&
-             CombatUtilities_CalculateDistanceSquared_TESObjectREFR_TESObjectREFR(attacker, sptarget.ref) < reach * reach)
+             CombatUtilities_CalculateDistanceSquared_TESObjectREFR(attacker, sptarget.ref) < reach * reach)
                 ? 5
                 : ePriority;
         if (sptarget.held) {
@@ -728,7 +733,7 @@ void CombatMeleeAimController::Update() {
 }   // namespace ns_CombatMeleeAimController_Update
 
 // @f4 0x140ff29f0
-namespace ns_CombatProjectileAimController_CheckExactAim_Actor_TESObjectREFR_ActorStance_NiPoint3_NiPoint3_NiPoint3 {
+namespace ns_CombatProjectileAimController_CheckExactAim_Actor {
 class BGSSaveGameBuffer;
 class TESObjectREFR;
 class Actor;
@@ -913,10 +918,105 @@ bool CombatProjectileAimController::CheckExactAim(Actor& arAttacker, TESObjectRE
 
     return CheckProjectileAim(&arAttacker, &arTarget, fireLocation, aimLocation, arTargetAimLocation);
 }
-}   // namespace ns_CombatProjectileAimController_CheckExactAim_Actor_TESObjectREFR_ActorStance_NiPoint3_NiPoint3_NiPoint3
+}   // namespace ns_CombatProjectileAimController_CheckExactAim_Actor
+
+// @f4 0x140ff2b70
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_CombatProjectileAimController_CheckProjectileAim {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+
+enum { kActorReference = 65 };
+
+inline bool HasFormFlag(const TESForm &form, unsigned bit) { return ((form.iFormFlags >> bit) & 1) != 0; }
+inline float SqrLength(const NiPoint3 &point) { return point.Dot(point); }
+
+class BGSProjectile;
+class BGSExplosion;
+class CombatAimController {
+  public:
+    char controllerState[52];
+    unsigned Flags;
+    bool HasFlag(unsigned bit) const { return ((Flags >> bit) & 1) != 0; }
+    char UpdateTimer[8];
+};
+class CombatProjectileAimController : public CombatAimController {
+  public:
+    BGSProjectile *pProjectile;
+    float fProjectileSpeed, fProjectileRadius;
+    bool CheckProjectileAim(Actor *, TESObjectREFR *, const NiPoint3 &, const NiPoint3 &, const NiPoint3 &) const;
+};
+
+extern SettingT<GameSettingCollection> fCombatAimProjectileSuppressiveFireHitFraction,
+    fCombatAimProjectileDestructibleMinDistance, fCombatAimProjectileDestructibleExplosionMinDamage,
+    fCombatAimProjectileDestructibleMaxDamage;
+extern bool CombatUtilities_CalculateProjectileLOS(class Actor *apActor, class BGSProjectile *apProjectile, float afProjectileSpeed,
+                          class NiPoint3 const &arStartLocation, class NiPoint3 const &arTargetedPoint,
+                          class NiPoint3 *apHitLocation, class TESObjectREFR **apRefHit,
+                          float *apDistanceFraction);
+extern bool Actor_IsInCombatWithActor(Actor const *self, class Actor *apActor);
+extern bool MagicCaster_RunExplosionLOSPick(class NiPoint3 const &arLocation, class Actor *apTarget);
+extern bool CombatAimController_IsTargetSeen(CombatAimController const *self);
+extern float CombatUtilities_CalculateDistanceSquared_NiPoint3(class TESObjectREFR const *apRef, class NiPoint3 const &arLocation);
+extern float BGSDestructibleObjectForm_CalculateDangerousExplosionDamage_TESObjectREFR(class TESObjectREFR *apRef, float afRequiredRadius, float afRequiredDamage,
+                           class BGSExplosion **apOutExplosion);
+
+// src: PC_PDB_2019 0x140ff2b70
+bool CombatProjectileAimController::CheckProjectileAim(Actor *apAttacker, TESObjectREFR *apTarget,
+                                                       const NiPoint3 &arFireLocation,
+                                                       const NiPoint3 &arAimLocation,
+                                                       const NiPoint3 &arTargetLocation) const {
+    TESObjectREFR *phitRef = 0;
+    float fhitFraction = 0.0f;
+    NiPoint3 hitLocation = NiPoint3::ZERO;
+    bool clear = true;
+    if (!CombatUtilities_CalculateProjectileLOS(apAttacker, pProjectile, fProjectileSpeed, arFireLocation, arAimLocation, &hitLocation,
+                       &phitRef, &fhitFraction)) {
+        clear = false;
+        Actor *hitActor = 0;
+        if (phitRef)
+            hitActor = phitRef->cFormType == kActorReference ? static_cast<Actor *>(phitRef) : 0;
+        Actor *targetActor = 0;
+        if (apTarget)
+            targetActor = apTarget->cFormType == kActorReference ? static_cast<Actor *>(apTarget) : 0;
+        if (phitRef && (phitRef == apTarget ||
+                        (HasFlag(2) && targetActor && hitActor && Actor_IsInCombatWithActor(apAttacker, hitActor)))) {
+            clear = true;
+        } else if (targetActor && !hitActor && fProjectileRadius > 0.0f &&
+                   SqrLength(hitLocation - arTargetLocation) < fProjectileRadius * fProjectileRadius) {
+            NiPoint3 modifiedHitLocation = hitLocation - (hitLocation - arFireLocation) * 0.0001f;
+            if (MagicCaster_RunExplosionLOSPick(modifiedHitLocation, targetActor))
+                clear = true;
+        }
+        if (!clear && !hitActor) {
+            if ((Flags & 0x3000) && fhitFraction > fCombatAimProjectileSuppressiveFireHitFraction.Float() &&
+                !CombatAimController_IsTargetSeen(this)) {
+                clear = true;
+            } else if (phitRef && HasFormFlag(*phitRef, 24) && !HasFormFlag(*phitRef, 23)) {
+                if (CombatUtilities_CalculateDistanceSquared_NiPoint3(phitRef, arFireLocation) >
+                    fCombatAimProjectileDestructibleMinDistance.Float() *
+                        fCombatAimProjectileDestructibleMinDistance.Float()) {
+                    float requiredDamage = fCombatAimProjectileDestructibleExplosionMinDamage.Float();
+                    float distance = sqrtf(CombatUtilities_CalculateDistanceSquared_NiPoint3(phitRef, arTargetLocation));
+                    if (fCombatAimProjectileDestructibleMaxDamage.Float() >
+                        BGSDestructibleObjectForm_CalculateDangerousExplosionDamage_TESObjectREFR(phitRef, distance, requiredDamage, 0))
+                        clear = true;
+                }
+            }
+        }
+    }
+    return clear;
+}
+}   // namespace ns_CombatProjectileAimController_CheckProjectileAim
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140ff2e80
-namespace ns_CombatProjectileAimController_CalculateFireLocation_CombatAimController {
+namespace ns_CombatProjectileAimController_CalculateFireLocation_BGSEquipIndex {
 class NiPoint2 {
 public:
     float x;
@@ -998,10 +1098,10 @@ bool CombatProjectileAimController::CalculateFireLocation(const Actor* apActor, 
     arFireLocation += arActorLocation;
     return bresult;
 }
-}   // namespace ns_CombatProjectileAimController_CalculateFireLocation_CombatAimController
+}   // namespace ns_CombatProjectileAimController_CalculateFireLocation_BGSEquipIndex
 
 // @f4 0x140ff41f0
-namespace ns_CombatProjectileAimController_CalculateAimLocation_NiPoint3_TESObjectREFR_NiPoint3_bool_NiPoint3_NiPoint3_float {
+namespace ns_CombatProjectileAimController_CalculateAimLocation_TESObjectREFR {
 struct AimPoint {
   float x, y, z;
   AimPoint &operator+=(const AimPoint &p) {
@@ -1045,8 +1145,8 @@ struct CombatTarget;
 extern const float real_7f7fffff;
 extern float appTimer_fDelta, CombatUtilities_fWorldGravity, fCombatAimDeltaThreshold_uValue_str;
 extern unsigned iCombatAimMaxIterations_uValue_str;
-extern float CombatUtilities_FindAngleOfProjectile_float_float_float_float_bool(float, float, float, float, bool);
-extern float CombatUtilities_ComputeProjectileTime_float_float_float(float, float, float);
+extern float CombatUtilities_FindAngleOfProjectile(float, float, float, float, bool);
+extern float CombatUtilities_ComputeProjectileTime_float(float, float, float);
 extern void CombatUtilities_CalculateAnticipatedLocation(CombatTarget *, float, AimPoint &);
 void CombatProjectileAimController_CalculateAimLocation(CombatAimState *state, const AimPoint &origin,
                    CombatTarget *target, const AimPoint &offset, bool update,
@@ -1067,8 +1167,8 @@ void CombatProjectileAimController_CalculateAimLocation(CombatAimState *state, c
       float t = delay;
       if (scale > 0.0f) {
         float xy = delta.lengthXY();
-        adjustment = CombatUtilities_FindAngleOfProjectile_float_float_float_float_bool(xy, delta.z, state->speed, scale, false);
-        t += CombatUtilities_ComputeProjectileTime_float_float_float(xy, adjustment, state->speed);
+        adjustment = CombatUtilities_FindAngleOfProjectile(xy, delta.z, state->speed, scale, false);
+        t += CombatUtilities_ComputeProjectileTime_float(xy, adjustment, state->speed);
       } else {
         t +=
             state->speed < real_7f7fffff ? delta.length() / state->speed : 0.0f;
@@ -1089,17 +1189,17 @@ void CombatProjectileAimController_CalculateAimLocation(CombatAimState *state, c
                    : result.z;
   } else if (scale > 0.0f) {
     float xy = delta.lengthXY();
-    float adjustment = CombatUtilities_FindAngleOfProjectile_float_float_float_float_bool(xy, delta.z, state->speed, scale, false);
+    float adjustment = CombatUtilities_FindAngleOfProjectile(xy, delta.z, state->speed, scale, false);
     result.z = state->origin.z + xy * tanf(adjustment);
-    time = CombatUtilities_ComputeProjectileTime_float_float_float(xy, adjustment, state->speed);
+    time = CombatUtilities_ComputeProjectileTime_float(xy, adjustment, state->speed);
   } else {
     time = state->speed < real_7f7fffff ? delta.length() / state->speed : 0.0f;
   }
 }
-}   // namespace ns_CombatProjectileAimController_CalculateAimLocation_NiPoint3_TESObjectREFR_NiPoint3_bool_NiPoint3_NiPoint3_float
+}   // namespace ns_CombatProjectileAimController_CalculateAimLocation_TESObjectREFR
 
 // @f4 0x140ff45c0
-namespace ns_CombatProjectileAimController_CalculateAimLocation_NiPoint3_NiPoint3_NiPoint3 {
+namespace ns_CombatProjectileAimController_CalculateAimLocation_NiPoint3 {
 // src: PC_PDB_2019 0x140ff45c0
 // CombatProjectileAimController::CalculateAimLocation (Game/AI/Combat/CombatAimController.cpp): aims at the target,
 // raised for the projectile's arc when the projectile is affected by gravity.
@@ -1162,7 +1262,7 @@ void CombatProjectileAimController::CalculateAimLocation(const NiPoint3& arFireL
         arAimLocation.z = tanf(fAngle) * fDistance + AnticipatedFireLocation.z;
     }
 }
-}   // namespace ns_CombatProjectileAimController_CalculateAimLocation_NiPoint3_NiPoint3_NiPoint3
+}   // namespace ns_CombatProjectileAimController_CalculateAimLocation_NiPoint3
 
 // @f4 0x140ff6400
 namespace ns_CombatUtilities_CalculateDistance_TESObjectREFR_NiPoint3 {
@@ -1173,11 +1273,11 @@ struct SquaredLengthOwner {
     SquaredLengthSource* source;   // 00
 };
 
-float CombatUtilities_CalculateDistanceSquared_TESObjectREFR_NiPoint3(SquaredLengthSource* source);   // a squared length
+float CombatUtilities_CalculateDistanceSquared_NiPoint3(SquaredLengthSource* source);   // a squared length
 
-// src: the function's name is not known. Returns the square root of CombatUtilities_CalculateDistanceSquared_TESObjectREFR_NiPoint3 for the owner's source.
+// src: the function's name is not known. Returns the square root of CombatUtilities_CalculateDistanceSquared_NiPoint3 for the owner's source.
 float CombatUtilities_CalculateDistance_TESObjectREFR_NiPoint3(SquaredLengthOwner* owner)
 {
-    return sqrtf(CombatUtilities_CalculateDistanceSquared_TESObjectREFR_NiPoint3(owner->source));
+    return sqrtf(CombatUtilities_CalculateDistanceSquared_NiPoint3(owner->source));
 }
 }   // namespace ns_CombatUtilities_CalculateDistance_TESObjectREFR_NiPoint3

@@ -19,19 +19,19 @@ void* hknpMaterial_ctor_hkFinishLoadedObjectFlag(void* apThis)
 }   // namespace ns_hknpMaterial_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x1414b0970
-namespace ns_hknpMaterial_ctor_hknpMaterial {
-extern "C" void hkStringPtr_ctor_void(void* self, void* src);
-extern "C" void hkStringPtr_operator_assign_hkStringPtr(void* self, void* src);
+namespace ns_hknpMaterial_ctor_2 {
+extern "C" void hkStringPtr_ctor(void* self, void* src);
+extern "C" void hkStringPtr_operator_assign(void* self, void* src);
 extern "C" void hkString_memCpy(void* dst, void* src, uint64_t size);
 
-extern "C" void* hknpMaterial_ctor_hknpMaterial(void* self, void* src)
+extern "C" void* hknpMaterial_ctor_2(void* self, void* src)
 {
-    hkStringPtr_ctor_void(self, src);
-    hkStringPtr_operator_assign_hkStringPtr(self, src);
+    hkStringPtr_ctor(self, src);
+    hkStringPtr_operator_assign(self, src);
     hkString_memCpy(reinterpret_cast<uint8_t*>(self) + 8, reinterpret_cast<uint8_t*>(src) + 8, 0x48);
     return self;
 }
-}   // namespace ns_hknpMaterial_ctor_hknpMaterial
+}   // namespace ns_hknpMaterial_ctor_2
 
 // @f4 0x1414b0e10
 namespace ns_hknpRefMaterial_ctor {

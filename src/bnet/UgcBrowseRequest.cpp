@@ -3,7 +3,7 @@
 #include <new>
 
 // @f4 0x142621ca0
-namespace ns_bnet_UgcBrowseRequest_ctor {
+namespace ns_bnet_UgcBrowseRequest_ctor_UgcBrowseInfo {
 // bnet request classes; layouts and names from the 1.10.155 PDB. // src: PDB 1.10.155
 struct UgcBrowseInfo;
 struct GlobalInfo;
@@ -60,37 +60,37 @@ struct Url
 };
 
 // The HttpRequest base constructor. // src: PDB 1.10.155
-struct _bnet_HttpRequest_ctor_2
+struct _bnet_HttpRequest_ctor_UgcPagedContentListResult
 {
     void* m_vptr;
-    _bnet_HttpRequest_ctor_2(int server, GlobalInfo& info, char* url, int method, Callback& callback, bool flag);
-    ~_bnet_HttpRequest_ctor_2();
+    _bnet_HttpRequest_ctor_UgcPagedContentListResult(int server, GlobalInfo& info, char* url, int method, Callback& callback, bool flag);
+    ~_bnet_HttpRequest_ctor_UgcPagedContentListResult();
 };
 
-struct UgcBrowseRequest : _bnet_HttpRequest_ctor_2
+struct UgcBrowseRequest : _bnet_HttpRequest_ctor_UgcPagedContentListResult
 {
     UgcBrowseRequest(User& user, GlobalInfo& info, char* a3, UgcBrowseInfo& browseInfo, char* a5, Callback& callback);
 };
 
 Url bnet_UgcUtil_GenerateBrowseUrlByAuthor(char* a1, UgcBrowseInfo& a2, char* a3);
-void bnet_BaseHttpRequest_AddBNETKey(_bnet_HttpRequest_ctor_2* self);
-void bnet_BaseHttpRequest_AddFingerprint(_bnet_HttpRequest_ctor_2* self);
-void bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(_bnet_HttpRequest_ctor_2* self, User& user, bool flag);
-void bnet_BaseHttpRequest_AddLanguage(_bnet_HttpRequest_ctor_2* self);
+void bnet_BaseHttpRequest_AddBNETKey(_bnet_HttpRequest_ctor_UgcPagedContentListResult* self);
+void bnet_BaseHttpRequest_AddFingerprint(_bnet_HttpRequest_ctor_UgcPagedContentListResult* self);
+void bnet_BaseHttpRequest_AddUserToken_User_bool(_bnet_HttpRequest_ctor_UgcPagedContentListResult* self, User& user, bool flag);
+void bnet_BaseHttpRequest_AddLanguage(_bnet_HttpRequest_ctor_UgcPagedContentListResult* self);
 
 UgcBrowseRequest::UgcBrowseRequest(User& user, GlobalInfo& info, char* a3, UgcBrowseInfo& browseInfo, char* a5, Callback& callback)
-    : _bnet_HttpRequest_ctor_2(6, info, bnet_UgcUtil_GenerateBrowseUrlByAuthor(a3, browseInfo, a5).c_str(), 0, callback, 0)
+    : _bnet_HttpRequest_ctor_UgcPagedContentListResult(6, info, bnet_UgcUtil_GenerateBrowseUrlByAuthor(a3, browseInfo, a5).c_str(), 0, callback, 0)
 {
     *(void**)this = (void*)bnet_UgcBrowseRequest_vftable;
     bnet_BaseHttpRequest_AddBNETKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
-    bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(this, user, true);
+    bnet_BaseHttpRequest_AddUserToken_User_bool(this, user, true);
     bnet_BaseHttpRequest_AddLanguage(this);
 }
-}   // namespace ns_bnet_UgcBrowseRequest_ctor
+}   // namespace ns_bnet_UgcBrowseRequest_ctor_UgcBrowseInfo
 
 // @f4 0x142621da0
-namespace ns_bnet_UgcBrowseRequest_ctor_2 {
+namespace ns_bnet_UgcBrowseRequest_ctor_detail {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 namespace bnet {
@@ -121,21 +121,21 @@ struct SmallString {
 bnet::SmallString bnet_UgcUtil_GenerateBrowseUrl(void* endpoint, void* query, void* filter, void* paging);
 void bnet_BaseHttpRequest_AddBNETKey(void* self);
 void bnet_BaseHttpRequest_AddFingerprint(void* self);
-void bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(void* self, void* bodyData, bool owned);
+void bnet_BaseHttpRequest_AddUserToken_User_bool(void* self, void* bodyData, bool owned);
 void bnet_BaseHttpRequest_AddLanguage(void* self);
 
-namespace bnet_HttpRequest_ctor_2 {
+namespace bnet_HttpRequest_ctor_UgcPagedContentListResult {
 class HttpRequestBase {
 public:
     HttpRequestBase(int requestType, void* clientContext, const char* url, uint32_t timeoutMs, void* responseCallback, bool useCache);
     virtual ~HttpRequestBase();
 };
-}  // namespace bnet_HttpRequest_ctor_2
+}  // namespace bnet_HttpRequest_ctor_UgcPagedContentListResult
 
 namespace bnet {
 
 // src: RTTI (??_7UgcBrowseRequest@bnet@@6B@)
-class UgcBrowseRequest : public ns_bnet_UgcBrowseRequest_ctor_2::bnet_HttpRequest_ctor_2::HttpRequestBase {
+class UgcBrowseRequest : public ns_bnet_UgcBrowseRequest_ctor_detail::bnet_HttpRequest_ctor_UgcPagedContentListResult::HttpRequestBase {
 public:
     UgcBrowseRequest(
         void* bodyData,
@@ -155,15 +155,15 @@ UgcBrowseRequest::UgcBrowseRequest(
     void* filter,
     void* paging,
     void* responseCallback)
-    : ns_bnet_UgcBrowseRequest_ctor_2::bnet_HttpRequest_ctor_2::HttpRequestBase(6, clientContext, bnet_UgcUtil_GenerateBrowseUrl(endpoint, query, filter, paging).c_str(), 0, responseCallback, false) {
+    : ns_bnet_UgcBrowseRequest_ctor_detail::bnet_HttpRequest_ctor_UgcPagedContentListResult::HttpRequestBase(6, clientContext, bnet_UgcUtil_GenerateBrowseUrl(endpoint, query, filter, paging).c_str(), 0, responseCallback, false) {
     bnet_BaseHttpRequest_AddBNETKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
-    bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(this, bodyData, true);
+    bnet_BaseHttpRequest_AddUserToken_User_bool(this, bodyData, true);
     bnet_BaseHttpRequest_AddLanguage(this);
 }
 
 }  // namespace bnet
-}   // namespace ns_bnet_UgcBrowseRequest_ctor_2
+}   // namespace ns_bnet_UgcBrowseRequest_ctor_detail
 
 // @f4 0x1426231e0
 namespace ns_bnet_UgcBrowseRequest_ApplyResponse {
@@ -267,27 +267,27 @@ struct BNetHandler {
 
 extern "C" {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
-void bnet_HttpRequest_SetResponseInfo_2(BNetHandler* self, BNetHttpResponse* resp);
+void bnet_HttpRequest_SetResponseInfo_UgcPagedContentListResult(BNetHandler* self, BNetHttpResponse* resp);
 uint32_t bnet_HttpResponse_GetCode(BNetHttpResponse* resp);
 uint64_t bnet_StatusCodeToUslError(uint32_t status, uint32_t sub);
 bool bnet_HttpResponse_HasError(BNetHttpResponse* resp);
 void* bnet_HttpResponse_GetData(BNetHttpResponse* resp);
 int bnet_ElementNode_GetNode(void* json, const char* key, void** outNode);
 int bnet_ElementNode_GetSizeType(void* json, const char* key, uint64_t* outVal);
-__declspec(noalias) void bnet_impl_UniquePtrFactory_Create_19(BNetScopedData* self, void* ptr) throw(...);
+__declspec(noalias) void bnet_impl_UniquePtrFactory_Create_FixedVector_UgcContent_25(BNetScopedData* self, void* ptr) throw(...);
 void bnet_UgcConverter_ConvertContentArray(void* node, bool flag, void* dst, uint64_t* errCode, BNetErrorBuf* errBuf);
 __declspec(noalias) BNetScopedBox* bnet_impl_UniquePtrFactory_Create_bnet_UgcPagedContentListResult(BNetScopedBox* self, void* ptr) throw(...);
-void bnet_Callback_SetData_bnet_UniquePtr_bnet_UgcPagedContentListResult(BNetResponseData* res, BNetScopedBox* box) throw(...);
-void bnet_impl_UniquePtrFactory_StaticCast_22(bnet::UniquePtr<bnet::BaseCallback>* out, BNetResponseData** src) throw(...);
+void bnet_Callback_SetData_UgcPagedContentListResult(BNetResponseData* res, BNetScopedBox* box) throw(...);
+void bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcPagedContentListResult(bnet::UniquePtr<bnet::BaseCallback>* out, BNetResponseData** src) throw(...);
 }
 template <class T>
 inline bnet::UniquePtr<T>::UniquePtr(const bnet::UniquePtr<T>& other) {
-    bnet_impl_UniquePtrFactory_StaticCast_22(this, (BNetResponseData**)&other);
+    bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcPagedContentListResult(this, (BNetResponseData**)&other);
 }
 
 
 inline BNetScopedData::BNetScopedData(BNetPayload* p) {
-    bnet_impl_UniquePtrFactory_Create_19(this, p);
+    bnet_impl_UniquePtrFactory_Create_FixedVector_UgcContent_25(this, p);
 }
 
 inline BNetScopedBox::BNetScopedBox(BNetScopedBox*& out, BNetPagedBox* p) {
@@ -310,7 +310,7 @@ static __forceinline BNetPayload* AllocPayload() {
 // Parses a paged BNet JSON response payload and stores the paged result wrapper.
 // src: reasoned name
 bnet::UniquePtr<bnet::BaseCallback> BNetHandler::HandleResponse(BNetHttpResponse* resp) {
-    bnet_HttpRequest_SetResponseInfo_2(this, resp);
+    bnet_HttpRequest_SetResponseInfo_UgcPagedContentListResult(this, resp);
     uint32_t status = resp->statusCode;
     uint32_t sub = bnet_HttpResponse_GetCode(resp);
     uint64_t errCode = bnet_StatusCodeToUslError(status, sub);
@@ -360,7 +360,7 @@ bnet::UniquePtr<bnet::BaseCallback> BNetHandler::HandleResponse(BNetHttpResponse
     {
         BNetScopedBox* boxPtr;
         BNetScopedBox boxHolder(boxPtr, box);
-        bnet_Callback_SetData_bnet_UniquePtr_bnet_UgcPagedContentListResult(this->result, boxPtr);
+        bnet_Callback_SetData_UgcPagedContentListResult(this->result, boxPtr);
     }
     return *reinterpret_cast<bnet::UniquePtr<bnet::BaseCallback>*>(&this->result);
 }

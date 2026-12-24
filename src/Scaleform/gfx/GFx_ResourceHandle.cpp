@@ -123,7 +123,7 @@ struct Object
     void* m0; // +0x0
 };
 
-void operator_delete_void(void*);
+void operator_delete_BGSAIWorldLocation(void*);
 void Scaleform_GFx_Resource_Release(void*, int);
 
 void* Scaleform_GFx_ResourceBindData_scalar_deleting_dtor(Object* apArg1, int apArg2)
@@ -134,7 +134,7 @@ void* Scaleform_GFx_ResourceBindData_scalar_deleting_dtor(Object* apArg1, int ap
     }
     if ((apArg2 & 1) != 0)
     {
-        operator_delete_void(apArg1);
+        operator_delete_BGSAIWorldLocation(apArg1);
     }
     return apArg1;
 }

@@ -3,20 +3,22 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <new>
+#include <math.h>
 #include <string.h>
+#include <atomic>
 #include <float.h>
 #include <stdint.h>
 #include <immintrin.h>
-#include <math.h>
+#include <algorithm>
 #include <cmath>
 #include <cstdint>
 #include "NiPoint3.h"
 
 // @f4 0x1428a6e10
-namespace ns_Umbra_CameraTransform_ctor_Umbra_CameraTransform {
+namespace ns_Umbra_CameraTransform_ctor {
 extern "C" void Umbra_ImpCameraTransform_operator_assign(void* dst, void* src);
 
-extern "C" void* Umbra_CameraTransform_ctor_Umbra_CameraTransform(void* self, void* src)
+extern "C" void* Umbra_CameraTransform_ctor(void* self, void* src)
 {
     void* dst = self;
     void* alignedSrc;
@@ -32,10 +34,10 @@ extern "C" void* Umbra_CameraTransform_ctor_Umbra_CameraTransform(void* self, vo
     Umbra_ImpCameraTransform_operator_assign(alignedDst, alignedSrc);
     return dst;
 }
-}   // namespace ns_Umbra_CameraTransform_ctor_Umbra_CameraTransform
+}   // namespace ns_Umbra_CameraTransform_ctor
 
 // @f4 0x1428a6e50
-namespace ns_Umbra_CameraTransform_ctor_Umbra_Matrix4x4_Umbra_Frustum_Umbra_MatrixFormat {
+namespace ns_Umbra_CameraTransform_ctor_Frustum {
 namespace Umbra
 {
 enum MatrixFormat
@@ -124,10 +126,10 @@ CameraTransform::CameraTransform(const Matrix4x4& worldToCamera, const Frustum& 
     imp->m_dirty = true;
 }
 }
-}   // namespace ns_Umbra_CameraTransform_ctor_Umbra_Matrix4x4_Umbra_Frustum_Umbra_MatrixFormat
+}   // namespace ns_Umbra_CameraTransform_ctor_Frustum
 
 // @f4 0x1428a6fb0
-namespace ns_Umbra_CameraTransform_ctor {
+namespace ns_Umbra_CameraTransform_ctor_Vector3 {
 namespace Umbra
 {
 class Matrix4x4;
@@ -188,7 +190,41 @@ CameraTransform::CameraTransform(const Matrix4x4& worldToClip, const Vector3& po
     set(worldToClip, position, depthRange, format);
 }
 }
-}   // namespace ns_Umbra_CameraTransform_ctor
+}   // namespace ns_Umbra_CameraTransform_ctor_Vector3
+
+// @f4 0x1428a7050
+namespace ns_Umbra_CameraTransform_ctor_2 {
+namespace Umbra
+{
+class ImpCameraTransform;
+void Umbra_ImpCameraTransform_ctor(ImpCameraTransform* imp);
+
+class ImpCameraTransform
+{
+public:
+    ImpCameraTransform()
+    {
+        Umbra_ImpCameraTransform_ctor(this);
+    }
+};
+
+class CameraTransform
+{
+public:
+    CameraTransform();
+
+private:
+    unsigned char m_mem[0x1d0];
+};
+
+// src: PDB 1.10.155 0x1428a7050 (Umbra::CameraTransform::CameraTransform)
+CameraTransform::CameraTransform()
+{
+    void* mem = this ? (void*)(((uintptr_t)this + 3) & ~(uintptr_t)3) : 0;
+    new (mem) ImpCameraTransform;
+}
+}
+}   // namespace ns_Umbra_CameraTransform_ctor_2
 
 // @f4 0x1428a8b10
 namespace ns_Umbra_CameraTransform_operator_assign {
@@ -307,6 +343,93 @@ void CameraTransform::get(Matrix4x4& out, DepthRange depthRange, MatrixFormat fo
 }
 }   // namespace ns_Umbra_CameraTransform_get
 
+// @f4 0x1428aeed0
+namespace ns_Umbra_CameraTransform_getUserClipPlanes {
+// A 16-byte record copied into the caller's array.  src: reasoned name
+struct CopyRecord {
+    uint32_t first;   // +0x00
+    uint32_t second;  // +0x04
+    uint32_t third;   // +0x08
+    uint32_t fourth;  // +0x0C
+};
+
+// The inline record block the copy reads from.  src: reasoned name
+struct RecordBlock {
+    char pad00[0x40];
+    CopyRecord records[1];  // +0x40
+    char pad14C[0xFC];
+    int count;              // +0x14C
+};
+
+// Copies the inline record array out of the source block and reports the count.
+// src: reasoned name
+void Umbra_CameraTransform_getUserClipPlanes(void* block, CopyRecord* out, int* countOut)
+{
+    uint8_t* base;
+    if (block == NULL)
+        base = NULL;
+    else
+        base = reinterpret_cast<uint8_t*>(
+            (reinterpret_cast<uintptr_t>(block) + 3) & ~static_cast<uintptr_t>(3));
+
+    RecordBlock* parsed = reinterpret_cast<RecordBlock*>(base);
+    *countOut = parsed->count;
+
+    for (int index = 0; index < *countOut; ++index)
+        out[index] = parsed->records[index];
+}
+}   // namespace ns_Umbra_CameraTransform_getUserClipPlanes
+
+// @f4 0x1428aefd0
+namespace ns_Umbra_CameraTransform_getWorldToCamera {
+namespace Umbra
+{
+class Matrix4x4
+{
+ public:
+    Matrix4x4& operator=(const Matrix4x4& o)
+    {
+        float* d = &m[0][0];
+        const float* s = &o.m[0][0];
+        for (int i = 0; i < 16; i++)
+            d[i] = s[i];
+        return *this;
+    }
+
+    float m[4][4];
+};
+
+class ImpCameraTransform
+{
+ public:
+    const Matrix4x4& getWorldToCamera() const
+    {
+        return m_worldToCamera;
+    }
+
+ private:
+    unsigned char m_header[0x154];
+    Matrix4x4 m_worldToCamera;
+};
+
+class CameraTransform
+{
+ public:
+    void getWorldToCamera(Matrix4x4& out) const;
+
+ private:
+    unsigned char m_mem[0x1d0];
+};
+
+// src: PDB 1.10.155 0x1428aefd0 (Umbra::CameraTransform::getWorldToCamera)
+void CameraTransform::getWorldToCamera(Matrix4x4& out) const
+{
+    const ImpCameraTransform* imp = !this ? 0 : (const ImpCameraTransform*)(((uintptr_t)this + 3) & ~(uintptr_t)3);
+    out = imp->getWorldToCamera();
+}
+}
+}   // namespace ns_Umbra_CameraTransform_getWorldToCamera
+
 // @f4 0x1428b8000
 namespace ns_Umbra_CameraTransform_set {
 void UmbraMatrix4x4Transpose(float (*m)[4]);
@@ -351,7 +474,7 @@ void Umbra_CameraTransform_set(void* storage, const float* matrix, const Vector3
 // @f4 0x1428b8200
 namespace ns_Umbra_CameraTransform_setCameraToWorld {
 // Initialises the transform block from its own contents.  src: reasoned name
-extern "C" void Umbra_Matrix4x4_invert_Umbra_Matrix4x4(void* block, void* source);
+extern "C" void Umbra_Matrix4x4_invert(void* block, void* source);
 
 // A 4x4 transform matrix.  src: reasoned name
 struct Matrix {
@@ -382,7 +505,7 @@ void TransformObject_Init(void* memory, const Matrix* source)
     for (int i = 0; i < 16; ++i)
         dst[i] = src[i];
 
-    Umbra_Matrix4x4_invert_Umbra_Matrix4x4(&self->matrix, &self->matrix);
+    Umbra_Matrix4x4_invert(&self->matrix, &self->matrix);
     self->ready = 1;
 }
 }   // namespace ns_Umbra_CameraTransform_setCameraToWorld

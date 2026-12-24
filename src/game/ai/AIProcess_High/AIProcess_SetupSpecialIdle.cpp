@@ -117,8 +117,8 @@ struct VATS
     char state[0x40];
     unsigned eMode;
 };
-extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_73;
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;
+extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern Actor* pPlayer_2;
 extern unsigned BSUntypedPointerHandle_21_5_hNull, Main_iSceneIsComplex;
 extern float fAIIdleWaitTimeComplexScene_uValue_str, fAIIdleWaitTime_uValue_str;
@@ -227,9 +227,9 @@ static inline bool IsAnimationBlocked(const Actor& actor)
 }
 __forceinline bool CanPlayIdle(AIProcess* process, Actor& actor, TESIdleForm* idle)
 {
-    if (!process->pHigh || (&actor == pPlayer_2 && BSTSingletonSDMBase_pinstanceS_57->eMode == 1))
+    if (!process->pHigh || (&actor == pPlayer_2 && BSTSingletonSDMBase_pinstanceS_VATS->eMode == 1))
         return false;
-    BGSSynchronizedAnimationManager* manager = BSTSingletonSDMBase_pinstanceS_73;
+    BGSSynchronizedAnimationManager* manager = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
     Handle actorHandle;
     if (BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(manager, TESObjectREFR_GetHandle(&actor, &actorHandle)))
         return false;

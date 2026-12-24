@@ -7,7 +7,7 @@
 
 // @f4 0x141ece700
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbComputeRotationToTargetModifier_ctor_void {
+namespace ns_hkbComputeRotationToTargetModifier_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -325,11 +325,11 @@ hkbComputeRotationToTargetModifier::hkbComputeRotationToTargetModifier() :
     m_localAxisOfRotation.m_quad = _mm_setr_ps(0.0f, 0.0f, 1.0f, 0.0f);
     m_localFacingDirection.m_quad = _mm_setr_ps(1.0f, 0.0f, 0.0f, 0.0f);
 }
-}   // namespace ns_hkbComputeRotationToTargetModifier_ctor_void
+}   // namespace ns_hkbComputeRotationToTargetModifier_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x141ece790
-namespace ns_hkbComputeRotationToTargetModifier_ctor_hkbComputeRotationToTargetModifier {
+namespace ns_hkbComputeRotationToTargetModifier_ctor_2 {
 struct hkbComputeRotationToTargetModifier;
 struct Object2;
 
@@ -365,11 +365,11 @@ struct Object2
 
 extern unsigned char hkbModifier_vftable[];
 extern unsigned char hkbComputeRotationToTargetModifier_vftable[];
-void hkbNode_ctor_hkbNode(void*, void*);
+void hkbNode_ctor(void*, void*);
 
-void* hkbComputeRotationToTargetModifier_ctor_hkbComputeRotationToTargetModifier(hkbComputeRotationToTargetModifier* apThis, Object2* mod)
+void* hkbComputeRotationToTargetModifier_ctor(hkbComputeRotationToTargetModifier* apThis, Object2* mod)
 {
-    hkbNode_ctor_hkbNode(apThis, mod);
+    hkbNode_ctor(apThis, mod);
     apThis->m0 = hkbModifier_vftable;
     apThis->m50 = mod->m50;
     apThis->m0 = hkbComputeRotationToTargetModifier_vftable;
@@ -382,7 +382,7 @@ void* hkbComputeRotationToTargetModifier_ctor_hkbComputeRotationToTargetModifier
     apThis->mc0 = mod->mc0;
     return apThis;
 }
-}   // namespace ns_hkbComputeRotationToTargetModifier_ctor_hkbComputeRotationToTargetModifier
+}   // namespace ns_hkbComputeRotationToTargetModifier_ctor_2
 
 // @f4 0x141ece830
 namespace ns_hkbComputeRotationToTargetModifier_activate {
@@ -405,7 +405,7 @@ namespace ns_hkbComputeRotationToTargetModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbComputeRotationToTargetModifier_ctor_hkbComputeRotationToTargetModifier(uint64_t, uint64_t);
+extern void hkbComputeRotationToTargetModifier_ctor(uint64_t, uint64_t);
 
 void hkbComputeRotationToTargetModifier_cloneNode(uint64_t argument1)
 {
@@ -416,7 +416,7 @@ void hkbComputeRotationToTargetModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbComputeRotationToTargetModifier_ctor_hkbComputeRotationToTargetModifier((uint64_t)(value1), (uint64_t)(argument1));
+  hkbComputeRotationToTargetModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
   return;
 }
 }   // namespace ns_hkbComputeRotationToTargetModifier_cloneNode

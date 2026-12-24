@@ -7,20 +7,20 @@
 #include <intrin.h>
 
 // @f4 0x140c59fc0
-namespace ns_lambda_3917b636_operator_call_DarknessEffect {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_DarknessEffect_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_DarknessEffect(unsigned int* apValue, void** appObject)
+bool DarknessEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_DarknessEffect
+}   // namespace ns_DarknessEffect_lambda_3917b636_operator_call
 
 // @f4 0x140c5a010
-namespace ns_lambda_4b841932_operator_call_DarknessEffect {
+namespace ns_DarknessEffect_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -32,24 +32,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_DarknessEffect(void* context, Entry** item)
+bool DarknessEffect_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_DarknessEffect
+}   // namespace ns_DarknessEffect_lambda_4b841932_operator_call
 
 // @f4 0x140c5a060
 namespace ns_DarknessEffect_ctor {
@@ -62,12 +62,12 @@ struct Effect {
     Effect* DarknessEffect_ctor();
 };
 // Base class constructor.
-void ValueModifierEffect_ctor_Actor_MagicItem_EffectItem(Effect* effect);
+void ValueModifierEffect_ctor(Effect* effect);
 
 // src: RTTI - DarknessEffect constructor.
 Effect* Effect::DarknessEffect_ctor()
 {
-    ValueModifierEffect_ctor_Actor_MagicItem_EffectItem(this);
+    ValueModifierEffect_ctor(this);
     vftable = DarknessEffect_vftable;
     return this;
 }
@@ -76,35 +76,35 @@ Effect* Effect::DarknessEffect_ctor()
 // @f4 0x140c5a090
 namespace ns_DarknessEffect_Instantiate {
 extern "C" {
-    extern __declspec(thread) uint32_t etMemContextS_2;
+    extern __declspec(thread) uint32_t etMemContextS;
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
     extern void* DarknessEffect_vftable[];
     void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
     void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
-    void* ValueModifierEffect_ctor_Actor_MagicItem_EffectItem(void* mem, void* a, void* b, void* c);
+    void* ValueModifierEffect_ctor(void* mem, void* a, void* b, void* c);
 }
 
-struct _140c5a090_Tls {
+struct Tls {
     uint32_t prev;
-    _140c5a090_Tls(uint32_t v) : prev(etMemContextS_2) { etMemContextS_2 = v; }
-    ~_140c5a090_Tls() { etMemContextS_2 = prev; }
+    Tls(uint32_t v) : prev(etMemContextS) { etMemContextS = v; }
+    ~Tls() { etMemContextS = prev; }
 };
 
-struct _140c5a090_Obj {
+struct Obj {
     void* vtbl;
 };
 
 // Allocates and constructs an active effect instance under guarded TLS state.
 // src: reasoned name
 void* CreateEffect(void* a, void* b, void* c) {
-    _140c5a090_Tls guard(0x5c);
+    Tls guard(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    _140c5a090_Obj* obj = (_140c5a090_Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xa8, 0, false);
+    Obj* obj = (Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xa8, 0, false);
     if (obj) {
-        ValueModifierEffect_ctor_Actor_MagicItem_EffectItem(obj, a, b, c);
+        ValueModifierEffect_ctor(obj, a, b, c);
         obj->vtbl = DarknessEffect_vftable;
     } else {
         obj = 0;
@@ -173,58 +173,58 @@ void DarknessEffect_Finish(Menu* menu)
 }   // namespace ns_DarknessEffect_Finish
 
 // @f4 0x140c5a2c0
-namespace ns_lambda_de44e442_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_DarknessEffect_lambda_de44e442_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_de44e442_operator_call(unsigned int* apValue, void** appObject)
+bool DarknessEffect_lambda_de44e442_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_de44e442_operator_call
+}   // namespace ns_DarknessEffect_lambda_de44e442_operator_call
 
 // @f4 0x140c5a340
-namespace ns_lambda_6f99454c_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_DarknessEffect_lambda_6f99454c_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_6f99454c_operator_call(unsigned int* apValue, void** appObject)
+bool DarknessEffect_lambda_6f99454c_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_6f99454c_operator_call
+}   // namespace ns_DarknessEffect_lambda_6f99454c_operator_call
 
 // @f4 0x140c5a3d0
-namespace ns_lambda_59fbdf6a_operator_call {
+namespace ns_DarknessEffect_lambda_59fbdf6a_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_59fbdf6a_operator_call(void*, void** handle)
+bool DarknessEffect_lambda_59fbdf6a_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_59fbdf6a_operator_call
+}   // namespace ns_DarknessEffect_lambda_59fbdf6a_operator_call
 
 // @f4 0x140c5a3f0
-namespace ns_lambda_59fbdf6a_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_DarknessEffect_lambda_59fbdf6a_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_59fbdf6a_helper_func_cdecl(void* apArg)
+bool DarknessEffect_lambda_59fbdf6a_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_59fbdf6a_helper_func_cdecl
+}   // namespace ns_DarknessEffect_lambda_59fbdf6a_helper_func_cdecl
 
 // @f4 0x140c5a440
-namespace ns_lambda_5cbae24d_operator_call {
+namespace ns_DarknessEffect_lambda_5cbae24d_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -232,26 +232,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_5cbae24d_operator_call(void* context, ManagedObject* const& object)
+bool DarknessEffect_lambda_5cbae24d_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_5cbae24d_operator_call
+}   // namespace ns_DarknessEffect_lambda_5cbae24d_operator_call
 
 // @f4 0x140c5a490
-namespace ns_lambda_5cbae24d_helper_func_cdecl {
+namespace ns_DarknessEffect_lambda_5cbae24d_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -259,23 +259,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_5cbae24d_helper_func_cdecl(ManagedObject* const& object)
+bool DarknessEffect_lambda_5cbae24d_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_5cbae24d_helper_func_cdecl
+}   // namespace ns_DarknessEffect_lambda_5cbae24d_helper_func_cdecl
 
 // @f4 0x140c5a500
 namespace ns_DarknessEffect_scalar_deleting_dtor {
@@ -335,40 +335,40 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DarknessEffect
 
 // @f4 0x142a95300
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DarknessEffect {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DarknessEffect();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DarknessEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DarknessEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_DarknessEffect()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DarknessEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DarknessEffect);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DarknessEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DarknessEffect
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DarknessEffect
 
 // @f4 0x142a95310
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DarknessEffect_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DarknessEffect_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DarknessEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DarknessEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_DarknessEffect_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DarknessEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DarknessEffect_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DarknessEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DarknessEffect_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DarknessEffect
 
 // @f4 0x142a95320
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DarknessEffect_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DarknessEffect_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DarknessEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DarknessEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_DarknessEffect_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DarknessEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DarknessEffect_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DarknessEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DarknessEffect_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DarknessEffect
 
 // @f4 0x142a95330
 namespace ns_init_DEG_15_DarknessEffect {
@@ -396,11 +396,11 @@ void init_DEG_1_DarknessEffect()
 // @f4 0x142a95370
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DarknessEffect {
 extern unsigned char EmptyIdentifierSC_DarknessEffect[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_DarknessEffect()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_DarknessEffect, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DarknessEffect, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DarknessEffect
 
@@ -506,12 +506,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -523,28 +523,28 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DarknessEffect
 
 // @f4 0x142bd4d80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DarknessEffect {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DarknessEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DarknessEffect()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DarknessEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DarknessEffect
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DarknessEffect
 
 // @f4 0x142bd4d90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DarknessEffect_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DarknessEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DarknessEffect_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DarknessEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DarknessEffect_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DarknessEffect
 
 // @f4 0x142bd4da0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DarknessEffect_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DarknessEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DarknessEffect_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DarknessEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DarknessEffect_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DarknessEffect

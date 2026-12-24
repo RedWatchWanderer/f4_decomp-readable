@@ -123,10 +123,10 @@ public:
 };
 
 struct SubgraphIdentifier;
-extern void SubgraphIdentifier_ctor_void(SubgraphIdentifier*);
+extern void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier*);
 struct SubgraphIdentifier {
     unsigned __int64 ulIdentifier;
-    SubgraphIdentifier() { SubgraphIdentifier_ctor_void(this); }
+    SubgraphIdentifier() { SubgraphIdentifier_ctor_BSSubGraphDataTypes(this); }
 };
 
 namespace BShkbUtils {
@@ -160,16 +160,16 @@ struct SavedActiveTransitionInfo {
 };
 }
 
-extern const char string_2[];
+extern const char str_empty[];
 // Both context copies call the out-of-line copy constructor and destructor.
-extern void hkbContext_ctor_hkbContext(hkbContext*, const hkbContext&);
+extern void hkbContext_ctor(hkbContext*, const hkbContext&);
 extern void hkbContext_dtor(hkbContext*);
 
 class ContextCopy {
     __declspec(align(8)) unsigned char storage[sizeof(hkbContext)];
 public:
     hkbContext& get() { return *reinterpret_cast<hkbContext*>(storage); }
-    explicit ContextCopy(const hkbContext& source) { hkbContext_ctor_hkbContext(&get(), source); }
+    explicit ContextCopy(const hkbContext& source) { hkbContext_ctor(&get(), source); }
     ~ContextCopy() { hkbContext_dtor(&get()); }
 };
 
@@ -180,22 +180,22 @@ extern void BShkbUtils_CreateBehaviorPrependedName(hkbBehaviorGraph const* apUpd
 extern void hkbStateMachine_endTransition(hkbStateMachine *self, int activeTransitionIndex, hkbContext const& context,
         bool callRequestUpdateActiveNodes);
 // BSCRC32::GenerateCRC
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
+extern void BSCRC32_GenerateCRC_uint64(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 // hkbBehaviorGraph::getNodeTemplate
 extern hkbNode* hkbBehaviorGraph_getNodeTemplate(hkbBehaviorGraph const *self, hkbNode const* nodeClone);
 // BSBehaviorGraphSwapUtils::GetTemplateStateMachine
 extern hkbStateMachine& BSBehaviorGraphSwapUtils_GetTemplateStateMachine();
 // GetIDFromIdentifier
-extern int GetIDFromIdentifier_BShkbSaveLoadUtils(hkbBehaviorGraph const& arRootBehavior, hkbStateMachine const& arStateMachine,
+extern int GetIDFromIdentifier(hkbBehaviorGraph const& arRootBehavior, hkbStateMachine const& arStateMachine,
         SubgraphIdentifier const& arIdentifierC, BSFixedString const& arStateName);
 // GetIDFromIDAndName
-extern int GetIDFromIDAndName_hkbStateMachine_int_BSFixedString(hkbStateMachine const& arStateMachine, int aiStateID,
+extern int GetIDFromIDAndName(hkbStateMachine const& arStateMachine, int aiStateID,
         BSFixedString const& arStateName);
 // GetSubgraphNodeIDPrefix
-extern unsigned short GetSubgraphNodeIDPrefix_hkbBehaviorGraph_SubgraphIdentifier(hkbBehaviorGraph const& arRootBehavior,
+extern unsigned short GetSubgraphNodeIDPrefix(hkbBehaviorGraph const& arRootBehavior,
         SubgraphIdentifier const& arIdentifierC);
 // ValidateFromStateMachineID
-extern void ValidateFromStateMachineID_hkbBehaviorGraph_BSFixedString_short(hkbBehaviorGraph const& arRootBehaviorC, BSFixedString const& arNameC,
+extern void ValidateFromStateMachineID(hkbBehaviorGraph const& arRootBehaviorC, BSFixedString const& arNameC,
         short& arStateMachineID);
 // hkbStateMachine::getStateIndex
 extern int hkbStateMachine_getStateIndex(hkbStateMachine const *self, int stateId);
@@ -208,7 +208,7 @@ template<class, class> struct BSTDefaultScatterTable;
 template<class K, class V, template<class, class> class Table> class BSTHashMap;
 typedef BSTHashMap<BSFixedString, int, BSTDefaultScatterTable> EventMap;
 // ValidateTransitionIndex
-extern void ValidateTransitionIndex_BShkbSaveLoadUtils(hkbBehaviorGraph const& arRootBehaviorC, hkbStateMachine& arStateMachineTemplate,
+extern void ValidateTransitionIndex(hkbBehaviorGraph const& arRootBehaviorC, hkbStateMachine& arStateMachineTemplate,
         const hkArray<hkbStateMachine::TransitionInfo>& arTransitionInfoAC, BSFixedString const& arEventNameC,
         int aToStateID, const EventMap& arEventToID, short& arTransitionIndex);
 // hkbBehaviorGraph::processGlobalTransition
@@ -232,7 +232,7 @@ extern void hkbBehaviorGraph_updateSyncOnActiveNodes(hkbBehaviorGraph *self, hkb
 // hkbGeneratorTransitionEffect::SetTimeInTransition
 extern void hkbGeneratorTransitionEffect_SetTimeInTransition(hkbGeneratorTransitionEffect *self, float afTimeInTransition);
 // ApplyIntervalSaveInformation
-extern void ApplyIntervalSaveInformation_BShkbSaveLoadUtils(hkbBehaviorGraph const& arLocalBehavior, hkbStateMachine& arStateMachine,
+extern void ApplyIntervalSaveInformation(hkbBehaviorGraph const& arLocalBehavior, hkbStateMachine& arStateMachine,
         const BSScrapArray<BShkbUtils::SavedIntervalTransitionInfo>& arIntervalDataA,
         unsigned short usStartIndex, unsigned short usNumDataToUse);
 
@@ -252,7 +252,7 @@ class SavedStateTable {
 public:
     __forceinline bool GetAt(const BSFixedString& key, BShkbUtils::SavedStateMachineData& out) const {
         unsigned hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<uintptr_t>(key.pData), 0);
+        BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<uintptr_t>(key.pData), 0);
         const Entry* found = 0;
         if (entries) {
             const Entry* slot = entries + (hash & (capacity - 1));
@@ -299,7 +299,7 @@ static __forceinline void updateActiveNodes(hkbBehaviorGraph* root, hkbContext& 
 static __forceinline short validateHeldID(const hkbBehaviorGraph& root, const BSFixedString& name, short held) {
     short validated = held;
     if (name.QLength()) {
-        ValidateFromStateMachineID_hkbBehaviorGraph_BSFixedString_short(root, name, validated);
+        ValidateFromStateMachineID(root, name, validated);
         return validated;
     }
     return held;
@@ -315,7 +315,7 @@ bool SaveDataRestoreFunctor::operator()(const hkbContext& arContext, hkbStateMac
     BShkbUtils::SavedStateMachineData stateDataSet;
     BSStaticStringT<260> behaviorStateName;
     BShkbUtils_CreateBehaviorPrependedName(behavior, arStateMachine.m_name, behaviorStateName);
-    BSFixedString stateName(behaviorStateName.pData ? behaviorStateName.pData : string_2);
+    BSFixedString stateName(behaviorStateName.pData ? behaviorStateName.pData : str_empty);
 
     bool wasTransitioning = arStateMachine.m_activeTransitions.getSize() > 0;
     if (wasTransitioning)
@@ -326,8 +326,8 @@ bool SaveDataRestoreFunctor::operator()(const hkbContext& arContext, hkbStateMac
             hkbStateMachine* machineTemplate = static_cast<hkbStateMachine*>(hkbBehaviorGraph_getNodeTemplate(root, &arStateMachine));
             bool swapped = machineTemplate == &BSBehaviorGraphSwapUtils_GetTemplateStateMachine();
             int stateID = swapped ?
-                GetIDFromIdentifier_BShkbSaveLoadUtils(*root, arStateMachine, stateDataSet.ActiveSubgraphIdentifier, stateDataSet.ActiveStateName) :
-                GetIDFromIDAndName_hkbStateMachine_int_BSFixedString(arStateMachine, stateDataSet.iActiveStateID, stateDataSet.ActiveStateName);
+                GetIDFromIdentifier(*root, arStateMachine, stateDataSet.ActiveSubgraphIdentifier, stateDataSet.ActiveStateName) :
+                GetIDFromIDAndName(arStateMachine, stateDataSet.iActiveStateID, stateDataSet.ActiveStateName);
             arStateMachine.m_echoNextUpdate = false;
             if (stateID != -1) {
                 current.m_eventTriggeredTransition = false;
@@ -339,11 +339,11 @@ bool SaveDataRestoreFunctor::operator()(const hkbContext& arContext, hkbStateMac
                 for (unsigned i = stateDataSet.usActiveTransitionInfoArrayIndex; i < end; ++i) {
                     const BShkbUtils::SavedActiveTransitionInfo& saved = (*saveData->activeTransitions)[i];
                     prospectiveTransition.m_toStateId = swapped ?
-                        GetIDFromIdentifier_BShkbSaveLoadUtils(*root, arStateMachine, saved.ToStateIdentifier, saved.ToStateName) :
-                        GetIDFromIDAndName_hkbStateMachine_int_BSFixedString(arStateMachine, saved.iToStateID, saved.ToStateName);
+                        GetIDFromIdentifier(*root, arStateMachine, saved.ToStateIdentifier, saved.ToStateName) :
+                        GetIDFromIDAndName(arStateMachine, saved.iToStateID, saved.ToStateName);
                     short stateMachineTransitionHeld = saved.sStateMachineTransitionHeldID;
                     if (saved.StateMachineTransitionHeldIdentifier.ulIdentifier && saved.bGlobalTransition) {
-                        stateMachineTransitionHeld += GetSubgraphNodeIDPrefix_hkbBehaviorGraph_SubgraphIdentifier(*root, saved.StateMachineTransitionHeldIdentifier);
+                        stateMachineTransitionHeld += GetSubgraphNodeIDPrefix(*root, saved.StateMachineTransitionHeldIdentifier);
                         stateMachineTransitionHeld = validateHeldID(*root, saved.StateMachineTransitionHeldName,
                                                                      stateMachineTransitionHeld);
                     }
@@ -357,8 +357,8 @@ bool SaveDataRestoreFunctor::operator()(const hkbContext& arContext, hkbStateMac
                         fromID = arStateMachine.m_states[saved.sFromStateIndex]->m_stateId;
                     else
                         fromID = -1;
-                    fromID = swapped ? GetIDFromIdentifier_BShkbSaveLoadUtils(*root, arStateMachine, saved.FromStateIdentifier, saved.FromStateName) :
-                                       GetIDFromIDAndName_hkbStateMachine_int_BSFixedString(arStateMachine, fromID, saved.FromStateName);
+                    fromID = swapped ? GetIDFromIdentifier(*root, arStateMachine, saved.FromStateIdentifier, saved.FromStateName) :
+                                       GetIDFromIDAndName(arStateMachine, fromID, saved.FromStateName);
                     if (saved.sFromStateIndex != -1 && fromID != -1)
                         ref.m_fromStateIndex = static_cast<short>(hkbStateMachine_getStateIndex(&arStateMachine, fromID));
                     else
@@ -390,7 +390,7 @@ bool SaveDataRestoreFunctor::operator()(const hkbContext& arContext, hkbStateMac
                     }
                     hkbBehaviorGraph* transitionBehavior = 0;
                     if (transitions && source) {
-                        ValidateTransitionIndex_BShkbSaveLoadUtils(*root, *source, *transitions, saved.EventName, prospectiveTransition.m_toStateId,
+                        ValidateTransitionIndex(*root, *source, *transitions, saved.EventName, prospectiveTransition.m_toStateId,
                                       *eventToID, ref.m_transitionIndex);
                         if (ref.m_transitionIndex >= 0 && ref.m_transitionIndex < transitions->getSize()) {
                             if (saved.bGlobalTransition) {
@@ -452,7 +452,7 @@ bool SaveDataRestoreFunctor::operator()(const hkbContext& arContext, hkbStateMac
                         updateActiveNodes(root, context.get());
                     }
                 }
-                ApplyIntervalSaveInformation_BShkbSaveLoadUtils(*behavior, arStateMachine, *saveData->intervals,
+                ApplyIntervalSaveInformation(*behavior, arStateMachine, *saveData->intervals,
                               stateDataSet.usIntervalTransitionInfoArrayIndex, stateDataSet.usNumIntervalTransitions);
             } else if (wasTransitioning) {
                 hkbBehaviorGraph_requestUpdateActiveNodes(root, arContext, &arStateMachine, true);

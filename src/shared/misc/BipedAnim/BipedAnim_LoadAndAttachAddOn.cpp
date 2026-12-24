@@ -18,10 +18,10 @@ struct ReferenceSlots
     NiAVObject* (*Get3D)(const TESObjectREFR*);
 };
 
-extern void BSTScatterTableBase_dtor_BGSGrassManager_2(void* self);
-extern void BSTScatterTableBase_dtor_BGSGrassManager(void* self);
-extern char BSTScatterTableKernel_deadbeef_38;
-extern char BSTScatterTableKernel_deadbeef_39;
+extern void BSTScatterTableBase_dtor_NiObject_bool_256(void* self);
+extern void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(void* self);
+extern char BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
+extern char BSTScatterTableKernel_deadbeef_NiObject_bool_256;
 extern unsigned NiObjectNET_ms_eCopyType;
 extern unsigned char NiObjectNET_ms_cAppendCharacter;
 struct CloneMap
@@ -33,8 +33,8 @@ struct CloneMap
     void* sentinel;
     void* allocator;
     void* entries;
-    CloneMap() : size(0), free(0), good(0), sentinel(&BSTScatterTableKernel_deadbeef_38), entries(0) {}
-    ~CloneMap() { BSTScatterTableBase_dtor_BGSGrassManager(this); }
+    CloneMap() : size(0), free(0), good(0), sentinel(&BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256), entries(0) {}
+    ~CloneMap() { BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(this); }
 };
 struct ProcessedMap
 {
@@ -45,8 +45,8 @@ struct ProcessedMap
     void* sentinel;
     void* allocator;
     void* entries;
-    ProcessedMap() : size(0), free(0), good(0), sentinel(&BSTScatterTableKernel_deadbeef_39), entries(0) {}
-    ~ProcessedMap() { BSTScatterTableBase_dtor_BGSGrassManager_2(this); }
+    ProcessedMap() : size(0), free(0), good(0), sentinel(&BSTScatterTableKernel_deadbeef_NiObject_bool_256), entries(0) {}
+    ~ProcessedMap() { BSTScatterTableBase_dtor_NiObject_bool_256(this); }
 };
 class NiCloningProcess
 {
@@ -198,7 +198,7 @@ struct EntryQueue
     void* links[3];
 };
 // The queue accepts the same entry pointer that the release test receives.
-extern void BSResource_EntryQueue_Push_BGSDeferredPathHelper(EntryQueue*, Entry*);
+extern void BSResource_EntryQueue_Push_NiNode(EntryQueue*, Entry*);
 struct ModelDB
 {
     char resources[0x88700];
@@ -206,11 +206,11 @@ struct ModelDB
     {
         EntryQueue Buckets[512];
         volatile unsigned uiStep;
-        void PushAbsolute(Entry* entry, unsigned step) { BSResource_EntryQueue_Push_BGSDeferredPathHelper(&Buckets[step % 512], entry); }
+        void PushAbsolute(Entry* entry, unsigned step) { BSResource_EntryQueue_Push_NiNode(&Buckets[step % 512], entry); }
         void Push(Entry* entry, unsigned delay) { PushAbsolute(entry, uiStep + delay); }
     } ReleaseQueue;
 };
-extern ModelDB* BSTSingletonSDMBase_pinstanceS_4;
+extern ModelDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // The release test takes the entry without a base adjustment.
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(Entry*);
 struct ModelHandle
@@ -222,7 +222,7 @@ struct ModelHandle
         if (entry)
         {
             Entry* released = entry;
-            ModelDB* db = BSTSingletonSDMBase_pinstanceS_4;
+            ModelDB* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
             if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(released))
                 db->ReleaseQueue.Push(released, 511);
         }
@@ -242,15 +242,15 @@ struct ModelArgs
     {
     }
 };
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext
 {
     unsigned previous;
-    MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 0x73; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    MemoryContext() : previous(etMemContextS) { etMemContextS = 0x73; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 // The load checks the 32-bit error code for zero and passes the handle and arguments by address.
-extern int BSModelDB_Demand_BSModelDB(const char*, ModelHandle&, const ModelArgs&);
+extern int BSModelDB_Demand_BSResource(const char*, ModelHandle&, const ModelArgs&);
 // The list takes the address of the existing handle without making a copy.
 extern void BSModelDB_HandleListHead_Add(void*, const ModelHandle&);
 // The controller check and clone operate on the same node without a base adjustment.
@@ -258,11 +258,11 @@ extern bool BSUtilities_HasMorpherController(NiNode*);
 extern NiNode* NiObject_Clone_NiCloningProcess(NiNode*, NiCloningProcess&);
 extern bool PlayerCharacter_Is1stPersonBiped(PlayerCharacter*, const BipedPointer&);
 // The attachment call passes the address of the part's handle list or null.
-extern const BGSObjectInstanceExtra* AttachModsForBipedObject_BipedAnim(BIPED_OBJECT, Actor&, NiNode*, const ModelArgs&, bool,
+extern const BGSObjectInstanceExtra* AttachModsForBipedObject(BIPED_OBJECT, Actor&, NiNode*, const ModelArgs&, bool,
                                                    const BGSObjectInstance&, void*);
 extern void BIPOBJECT_SetModExtra(BIPOBJECT*, const BGSObjectInstanceExtra*);
 // The last argument is a null task pointer.
-extern void BGSModelMaterialSwap_SwapMaterials_BGSModelMaterialSwap(NiAVObject*, const BGSModelMaterialSwap*, const BGSMaterialSwap*,
+extern void BGSModelMaterialSwap_SwapMaterials_BGSMaterialSwap(NiAVObject*, const BGSModelMaterialSwap*, const BGSMaterialSwap*,
                           const TBO_InstanceData*, void*);
 extern void BipedAnim_AddAddonNodes(NiNode*, NiNode*, BIPED_OBJECT, TESObjectREFR*, BipedPointer&);
 extern bool TESObjectREFR_AddMasterParticleAddonNodes(NiNode*, bool);
@@ -294,7 +294,7 @@ NiAVObject* BipedAnim::LoadAndAttachAddOn(TESModel* apModel, BIPED_OBJECT aeAtta
     ModelArgs argstype(3, 0, true, false, true, true, instance.pObject && instance.pObject->cFormType == 0x2b,
                        true);
     ModelHandle handle;
-    if (!BSModelDB_Demand_BSModelDB(path, handle, argstype))
+    if (!BSModelDB_Demand_BSResource(path, handle, argstype))
     {
         NiCloningProcess cloneData;
         source = handle.entry->node;
@@ -311,13 +311,13 @@ NiAVObject* BipedAnim::LoadAndAttachAddOn(TESModel* apModel, BIPED_OBJECT aeAtta
         {
             Actor* actor = ref && ref->cFormType == 0x41 ? static_cast<Actor*>(ref) : 0;
             const BGSObjectInstanceExtra* extra =
-                AttachModsForBipedObject_BipedAnim(aeAttachmentType, *actor, clone, argstype,
+                AttachModsForBipedObject(aeAttachmentType, *actor, clone, argstype,
                               PlayerCharacter_Is1stPersonBiped(pPlayer_2, apBiped), instance, part ? &part->HandleList : 0);
             if (part)
                 BIPOBJECT_SetModExtra(part, extra);
         }
         const BGSModelMaterialSwap* swap = apModel->GetMaterialSwap();
-        BGSModelMaterialSwap_SwapMaterials_BGSModelMaterialSwap(clone, swap, 0, part ? part->Parent.spInstanceData : 0, 0);
+        BGSModelMaterialSwap_SwapMaterials_BGSMaterialSwap(clone, swap, 0, part ? part->Parent.spInstanceData : 0, 0);
         BipedAnim_AddAddonNodes(source, clone, aeAttachmentType, apRequester, apBiped);
         TESObjectREFR_AddMasterParticleAddonNodes(clone, false);
         if (clone)

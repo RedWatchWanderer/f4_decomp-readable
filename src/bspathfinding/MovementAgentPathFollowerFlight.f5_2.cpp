@@ -99,7 +99,7 @@ public:
   PathArray<NiPoint3> PointsA;
   float QApproximateLength() const;
 };
-extern void BSBezierCurve_GenerateCurve_BSScrapArray_NiPoint3_u_int(BSBezierCurve *, BSScrapArray<NiPoint3> const &,
+extern void BSBezierCurve_GenerateCurve_BSScrapArray(BSBezierCurve *, BSScrapArray<NiPoint3> const &,
                           unsigned);
 class MovementAgentPathFollowerFlight {
   char movementAgent[80];
@@ -149,7 +149,7 @@ void MovementAgentPathFollowerFlight::NextCurve(
     prev = control;
   }
 finishCurve:
-  BSBezierCurve_GenerateCurve_BSScrapArray_NiPoint3_u_int(&Curve, controlPoints, 256);
+  BSBezierCurve_GenerateCurve_BSScrapArray(&Curve, controlPoints, 256);
   fSolutionDistanceTraveled += State.fCurveDistanceTraveled;
   if (Curve.PointsA.size &&
       Curve.PointsA[Curve.PointsA.size - 1] == spRequest->Goal.Location.Point)
@@ -228,7 +228,7 @@ struct BSPathingSolution {
         return ((capacity & 0x80000000) ? reinterpret_cast<const BSVirtualPathingNode *>(local) : heap)[index];
     }
 };
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 extern float MovementUtils_ComputeHeadingFromVector(const NiPoint3 &) throw();
 extern float MovementUtils_ComputePitchFromVector(const NiPoint3 &) throw();
 extern char MemoryManager_Instance_cbuffer[], IMovementMessageInterface_TypeString[];
@@ -286,7 +286,7 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(const Movement
         NiPoint3 loc,eulerAngles;
         pMovementState->methods->GetPosition(pMovementState,loc);
         pMovementState->methods->GetRotation(pMovementState,eulerAngles);
-        NiPoint3 dir=NiPoint3_ZERO_2;
+        NiPoint3 dir=NiPoint3_ZERO;
         float length;
         do {
             const NiPoint3 next=(*spPath)[uiCurPathNodeIndex+1].location.Location;

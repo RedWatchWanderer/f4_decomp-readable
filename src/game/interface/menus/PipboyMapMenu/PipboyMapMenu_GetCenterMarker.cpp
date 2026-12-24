@@ -15,16 +15,16 @@ class PipboyMapData;
 class PipboyObject;
 
 // src: PC_PDB_2019 (thread memory context, TLS offset 0x9c0)
-extern __declspec(thread) uint32_t etMemContextS_2;
-extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_40;
+extern __declspec(thread) uint32_t etMemContextS;
+extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 extern BSFixedString PipboyMapData_QuestMarkerQuestIdSC;
 extern BSFixedString PipboyMapData_LocationMarkerFormIdKeySC;
 
 struct MemoryContextScope
 {
     uint32_t uiPrevious;
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 };
 
 namespace BSCRC32
@@ -318,7 +318,7 @@ void PipboyMapMenu::GetCenterMarker(bool abWorldMap)
 {
     unsigned int uiresult = static_cast<unsigned int>(-1);
     MapMarker::MARKER_SCOPE escope = abWorldMap ? MapMarker::MS_WORLD : MapMarker::MS_LOCAL;
-    const PipboyMapData& rmapData = BSTSingletonSDMBase_pinstanceS_40->QMapData();
+    const PipboyMapData& rmapData = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->QMapData();
 
     if (CenteredQuestMarkerID != 0)
     {

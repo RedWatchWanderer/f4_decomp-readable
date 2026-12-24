@@ -2,14 +2,527 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "TESObjectREFR.h"
+#include "hkPlanarPrelude.h"
 #include <stdint.h>
 #include <atomic>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 
+// @f4 0x1400599c0
+namespace ns_BGSMotorAction_Add {
+struct BSFixedString;
+struct ExtraInitActions;
+struct InitActionI;
+struct FanMotor;
+struct ActionTemp;
+
+struct ExtraData
+{
+    uint8_t pad0[0x20];
+    volatile uint8_t flags;
+};
+
+struct BSFixedString
+{
+    void* mData;
+};
+
+struct FanMotor
+{
+    void* volatile vtable;
+    void* m8;
+    FanMotor* m10;
+    BSFixedString mTarget;
+    hkVector4f mVelForce;
+    uint8_t mOn;
+};
+
+struct FanMotorVTable
+{
+    void* vf0;
+    void (__fastcall* vf1)(FanMotor*, TESObjectREFR*);
+};
+
+struct ActionTemp
+{
+    void* action;
+};
+
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern unsigned char BGSMotorAction_FanMotor_vftable[];
+
+ExtraInitActions* ExtraInitActions_GetOrCreate(TESObjectREFR&);
+InitActionI* ExtraInitActions_Find(ExtraInitActions*, unsigned int);
+void ExtraInitActions_Append(ExtraInitActions*, ActionTemp&);
+void MemoryManager_UpdateInitState(void*, void*);
+void* MemoryManager_Allocate(void*, int, int, int);
+void BSFixedString_ctor_2(void*, void*);
+void BSFixedString_operator_assign(void*, void*);
+
+static inline void Help_1(FanMotor*& action)
+{
+    (&action->vtable)[0] = BGSMotorAction_FanMotor_vftable;
+    action->m10 = 0;
+}
+
+static inline void Help_2(const hkVector4f& arVelForce, FanMotor*& existing)
+{
+    FanMotor* linked = existing->m10;
+    hkVector4f vel = arVelForce;
+    (&existing->mVelForce)[0] = vel;
+    if (linked)
+        (&linked->mVelForce)[0] = vel;
+}
+
+int BGSMotorAction_Add(TESObjectREFR& arReference, const BSFixedString& arTarget, const hkVector4f& arVelForce, bool abOn)
+{
+    int ret_p2;
+
+    ExtraInitActions* actions;
+    FanMotor* action;
+    actions = ExtraInitActions_GetOrCreate(arReference);
+    InitActionI* found = ExtraInitActions_Find(actions, 1);
+
+    if (!found)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        action = (FanMotor*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x40, 0, 0);
+        if (action)
+        {
+            action->m8 = 0;
+            Help_1(action);
+            BSFixedString_ctor_2(&action->mTarget, (void*)(&arTarget));
+            (&action->mVelForce)[0] = arVelForce;
+            (&action->mOn)[0] = static_cast<uint8_t>(abOn);
+        }
+        else
+        {
+            action = 0;
+        }
+        ExtraData* extra = (ExtraData*)arReference.pLoadedData;
+        uint8_t flag = 0;
+        if (extra)
+        {
+            flag = extra->flags;
+            flag = static_cast<uint8_t>(flag & 1);
+        }
+        if (flag) {
+                ((FanMotorVTable*)((&action->vtable)[0]))->vf1(action, &arReference);
+            }
+        {
+            ActionTemp temp;
+            (&temp.action)[0] = action;
+            ExtraInitActions_Append(actions, temp);
+        }
+        { ret_p2 = 0; goto exit_p2; }
+    }
+    FanMotor* existing = (FanMotor*)found;
+    BSFixedString_operator_assign(&existing->mTarget, (void*)(&arTarget));
+    Help_2(arVelForce, existing);
+    if ((&existing->mOn)[0] != static_cast<uint8_t>(abOn))
+    {
+        (&existing->mOn)[0] = static_cast<uint8_t>(abOn);
+        if ((&existing->m10)[0])
+            existing->m10->mOn = static_cast<uint8_t>(abOn);
+    }
+    ret_p2 = 4;
+    exit_p2:
+    return ret_p2;
+}
+}   // namespace ns_BGSMotorAction_Add
+
+// @f4 0x140059b10
+namespace ns_BGSMotorAction_Remove {
+struct LockHolder;
+struct Record;
+struct Handle;
+struct Owner;
+struct DataList
+{
+    void* head;
+};
+
+struct LockedObject
+{
+    void* vtable;
+    DataList list;
+    void* unknown10;
+    void* unknown18;
+    uint8_t lock[0x20];
+};
+
+struct Owner
+{
+    uint8_t unknown00[0x100];
+    LockedObject* target;
+};
+
+void BSReadWriteLock_LockForRead(void* lock);
+void BSReadWriteLock_UnlockRead(void* lock);
+Record* BaseExtraList_GetExtraData(DataList* list, uint8_t type);
+Handle* ExtraInitActions_Find(Record* record, uint32_t flags);
+int32_t BGSMotorAction_FanMotor_Remove(Handle* handle, Owner* owner);
+void ExtraInitActions_RemoveAction(Owner* owner, Handle* handle);
+
+// Holds a lock for the length of a lookup; releases it only when it exists.
+struct LockScope
+{
+    void* lock;
+
+    void Enter(void* newLock)
+    {
+        lock = newLock;
+        BSReadWriteLock_LockForRead(newLock);
+    }
+    void Leave()
+    {
+        if (lock)
+        {
+            BSReadWriteLock_UnlockRead(lock);
+        }
+    }
+};
+
+int32_t BGSMotorAction_Remove(Owner* owner)
+{
+    LockedObject* target = owner->target;
+    LockScope scope;
+    scope.Enter(target->lock);
+    Record* record = BaseExtraList_GetExtraData(&target->list, 0x16);
+    scope.Leave();
+    if (record)
+    {
+        Handle* handle = ExtraInitActions_Find(record, 1);
+        if (handle)
+        {
+            int32_t result = BGSMotorAction_FanMotor_Remove(handle, owner);
+            ExtraInitActions_RemoveAction(owner, handle);
+            return result;
+        }
+    }
+    return 5;
+}
+}   // namespace ns_BGSMotorAction_Remove
+
+// @f4 0x140059bb0
+namespace ns_BGSMotorAction_HasMotorAction {
+class BSExtraData
+{
+public:
+    BSExtraData* pNext;
+    uint8_t eType;
+};
+
+class BSReadWriteLock
+{
+public:
+    void LockForRead();
+    void UnlockRead();
+};
+
+class BaseExtraList
+{
+public:
+    BSExtraData* GetExtraData(uint8_t aeType) const;
+
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+};
+
+class ExtraDataList
+{
+public:
+    uint64_t unk00;
+    BaseExtraList baseExtraList;
+    BSReadWriteLock lock;
+};
+
+class InitActionI;
+
+class ExtraInitActions : public BSExtraData
+{
+public:
+    InitActionI* Find(unsigned int aeType) const;
+};
+
+class TESObjectREFR
+{
+public:
+    uint8_t unk000[0x100];
+    ExtraDataList* spExtraList;
+};
+
+struct LockHolder
+{
+    BSReadWriteLock* pLock;
+};
+
+namespace BGSMotorAction
+{
+// src: PC_PDB_2019 0x140059bb0
+// Whether the reference carries the motor action init data.
+bool HasMotorAction(TESObjectREFR& arReference)
+{
+    ExtraDataList* pExtraList = arReference.spExtraList;
+    LockHolder holder;
+    holder.pLock = &pExtraList->lock;
+    holder.pLock->LockForRead();
+    BSExtraData* pExtraData = pExtraList->baseExtraList.GetExtraData(0x16);
+    if (holder.pLock)
+        holder.pLock->UnlockRead();
+    if (pExtraData)
+        return static_cast<ExtraInitActions*>(pExtraData)->Find(1) != 0;
+    return false;
+}
+}  // namespace BGSMotorAction
+}   // namespace ns_BGSMotorAction_HasMotorAction
+
+// @f4 0x140059cb0
+namespace ns_BGSMotorAction_SetVelForce {
+void BSReadWriteLock_LockForRead(void* lock) throw(); // locks for reading
+void BSReadWriteLock_UnlockRead(void* lock) throw(); // unlocks
+
+// Holds a read lock for its scope.
+struct ReadLocker
+{
+    ReadLocker(void* l) : lock(l) { BSReadWriteLock_LockForRead(lock); }
+    ~ReadLocker()
+    {
+        if (lock)
+            BSReadWriteLock_UnlockRead(lock);
+    }
+
+    void* lock;
+};
+
+// src: reasoned (a node holding a 16-byte value, with an optional linked copy)
+struct ValueNode
+{
+    uint8_t              unk00[0x10];
+    ValueNode* linked; // 0x10
+    uint64_t             unk18;
+    __m128               value;  // 0x20
+};
+
+void*                BaseExtraList_GetExtraData(void* table, uint8_t type) throw();
+ValueNode* ExtraInitActions_Find(void* object, uint32_t index) throw();
+
+// src: reasoned
+struct Data
+{
+    uint64_t unk00;
+    uint8_t  table[0x18]; // 0x08
+    uint8_t  lock[0x10];  // 0x20
+};
+
+// src: reasoned
+struct Owner
+{
+    bool BGSMotorAction_SetVelForce(const __m128* value);
+
+    uint8_t         unk000[0x100];
+    Data* data; // 0x100
+};
+
+// Sets the value on the type-0x16 entry's first node (and its linked copy); false when there is none.
+bool Owner::BGSMotorAction_SetVelForce(const __m128* value)
+{
+    Data* d = data;
+    void* object;
+    {
+        ReadLocker locker(d->lock);
+        object = BaseExtraList_GetExtraData(d->table, 0x16);
+    }
+    if (object)
+    {
+        ValueNode* node = ExtraInitActions_Find(object, 1);
+        if (node)
+        {
+            __m128 v = *value;
+            node->value = v;
+            if (node->linked)
+                node->linked->value = v;
+            return true;
+        }
+    }
+    return false;
+}
+}   // namespace ns_BGSMotorAction_SetVelForce
+
+// @f4 0x140059d50
+namespace ns_BGSMotorAction_SetOn {
+struct BSReadWriteLock
+{
+    void LockForRead() throw();
+    void UnlockRead() throw();
+
+    uint32_t writerThread;
+    volatile uint32_t lockCount;
+};
+
+struct BSAutoReadLock
+{
+    explicit BSAutoReadLock(BSReadWriteLock* l) throw() : lock(l) { lock->LockForRead(); }
+    ~BSAutoReadLock() throw()
+    {
+        if (lock)
+            lock->UnlockRead();
+    }
+
+    BSReadWriteLock* lock;
+};
+
+class BSExtraData
+{
+public:
+    char pad00[0x18];
+};
+
+class InitActionI
+{
+public:
+    char pad00[0x10];
+    InitActionI* linked;    // 0x10
+    char pad18[0x18];
+    bool enabled;           // 0x30
+};
+
+class ExtraInitActions : public BSExtraData
+{
+public:
+    InitActionI* Find(uint32_t index) const throw();
+};
+
+class BaseExtraList
+{
+public:
+    BSExtraData* GetExtraData(uint8_t type) const throw();
+};
+
+class ExtraDataList
+{
+public:
+    char pad00[8];
+    BaseExtraList list;         // 0x08
+    char pad09[0x17];
+    BSReadWriteLock lock;       // 0x20
+};
+
+class TESObjectREFR
+{
+public:
+    char pad00[0x100];
+    ExtraDataList* extraList;   // 0x100
+};
+
+namespace BGSMotorAction
+{
+    // src: PC_PDB_2019 0x140059d50
+    bool SetOn(TESObjectREFR& arReference, bool abOn);
+}
+
+bool BGSMotorAction::SetOn(TESObjectREFR& arReference, bool abOn)
+{
+    BSExtraData* extra;
+    {
+        ExtraDataList* extraList = arReference.extraList;
+        BSAutoReadLock guard(&extraList->lock);
+        extra = extraList->list.GetExtraData(0x16);
+    }
+    if (extra)
+    {
+        InitActionI* action = static_cast<ExtraInitActions*>(extra)->Find(1);
+        if (action)
+        {
+            if (action->enabled != abOn)
+            {
+                InitActionI* linked = action->linked;
+                action->enabled = abOn;
+                if (linked)
+                    linked->enabled = abOn;
+            }
+            return true;
+        }
+    }
+    return false;
+}
+}   // namespace ns_BGSMotorAction_SetOn
+
+// @f4 0x140059e80
+namespace ns_BGSMotorAction_lambda_571b29cc_operator_call {
+struct LocalVT { char pad[8]; void (*fn1)(void*, void*); };
+struct Obj { LocalVT* vt; };
+
+bool BGSMotorAction_lambda_571b29cc_operator_call(void* a, Obj* b)
+{
+    b->vt->fn1(b, *(void**)a);
+    return true;
+}
+}   // namespace ns_BGSMotorAction_lambda_571b29cc_operator_call
+
+// @f4 0x140059eb0
+namespace ns_BGSMotorAction_lambda_3d8b9731_operator_call {
+struct LocalVT { char pad[0x10]; void (*fn)(void*, void*); };
+struct Obj { LocalVT* vt; };
+
+bool BGSMotorAction_lambda_3d8b9731_operator_call(void* a, Obj* b)
+{
+    b->vt->fn(b, *(void**)a);
+    return true;
+}
+}   // namespace ns_BGSMotorAction_lambda_3d8b9731_operator_call
+
+// @f4 0x140059ee0
+namespace ns_BGSMotorAction_lambda_21e5af72_operator_call {
+struct LocalVT { char pad[0x28]; void (*fn)(void*, void*); };
+struct Obj { LocalVT* vt; };
+
+bool BGSMotorAction_lambda_21e5af72_operator_call(void* a, Obj* b)
+{
+    b->vt->fn(b, *(void**)a);
+    return true;
+}
+}   // namespace ns_BGSMotorAction_lambda_21e5af72_operator_call
+
+// @f4 0x140059f10
+namespace ns_BGSMotorAction_lambda_58efd480_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool BGSMotorAction_lambda_58efd480_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_BGSMotorAction_lambda_58efd480_operator_call
+
+// @f4 0x140059f90
+namespace ns_BGSMotorAction_lambda_c9bc311e_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool BGSMotorAction_lambda_c9bc311e_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_BGSMotorAction_lambda_c9bc311e_operator_call
+
 // @f4 0x14005a020
-namespace ns_lambda_0c283921_operator_call {
+namespace ns_BGSMotorAction_lambda_0c283921_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -17,26 +530,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0c283921_operator_call(void* context, ManagedObject* const& object)
+bool BGSMotorAction_lambda_0c283921_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_0c283921_operator_call
+}   // namespace ns_BGSMotorAction_lambda_0c283921_operator_call
 
 // @f4 0x14005a070
-namespace ns_lambda_0c283921_helper_func_cdecl {
+namespace ns_BGSMotorAction_lambda_0c283921_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -44,68 +557,68 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0c283921_helper_func_cdecl(ManagedObject* const& object)
+bool BGSMotorAction_lambda_0c283921_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_0c283921_helper_func_cdecl
+}   // namespace ns_BGSMotorAction_lambda_0c283921_helper_func_cdecl
 
 // @f4 0x14005a0f0
-namespace ns_lambda_5d2e33e9_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSMotorAction_lambda_5d2e33e9_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_5d2e33e9_operator_call(void*, void* entry)
+bool BGSMotorAction_lambda_5d2e33e9_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_5d2e33e9_operator_call
+}   // namespace ns_BGSMotorAction_lambda_5d2e33e9_operator_call
 
 // @f4 0x14005a110
-namespace ns_lambda_5d2e33e9_helper_func_cdecl {
+namespace ns_BGSMotorAction_lambda_5d2e33e9_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_5d2e33e9_helper_func_cdecl(void** handle)
+bool BGSMotorAction_lambda_5d2e33e9_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_5d2e33e9_helper_func_cdecl
+}   // namespace ns_BGSMotorAction_lambda_5d2e33e9_helper_func_cdecl
 
 // @f4 0x14005a160
 namespace ns_AutoRegisterCreator_ctor_BGSMotorAction {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSMotorAction::FanMotor, InitActionI>, BSTCreateFactoryManager<unsigned int, InitActionI, 16>>
-extern const void* const AutoRegisterFactory_vftable_6;
+extern const void* const AutoRegisterFactory_vftable_BGSMotorAction;
 // vtable of AutoRegisterCreator<BGSMotorAction::FanMotor, BSTCreateFactoryManager<unsigned int, InitActionI, 16>>
-extern const void* const AutoRegisterCreator_vftable_6;
+extern const void* const AutoRegisterCreator_vftable_BGSMotorAction;
 
-void* BSTSingletonImplicit_QInstance_ExtraInitActions();
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_InitActionI(void* creators, const unsigned int& key, const void* const* creator);
+void* BSTSingletonImplicit_QInstance_InitActionI();
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSConveyorBelt_2(void* creators, const unsigned int& key, const void* const* creator);
 
 // src: RTTI AutoRegisterCreator<BGSMotorAction::FanMotor, BSTCreateFactoryManager<unsigned int, InitActionI, 16>>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the InitActionI
 // factory manager, then the derived vtable is installed.
 const void** AutoRegisterCreator_BGSMotorActionFanMotor(const void** creator, const unsigned int& key)
 {
-    *creator = &AutoRegisterFactory_vftable_6;
+    *creator = &AutoRegisterFactory_vftable_BGSMotorAction;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_InitActionI(static_cast<char*>(BSTSingletonImplicit_QInstance_ExtraInitActions()) + 8, key, &self);
-    *creator = &AutoRegisterCreator_vftable_6;
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSConveyorBelt_2(static_cast<char*>(BSTSingletonImplicit_QInstance_InitActionI()) + 8, key, &self);
+    *creator = &AutoRegisterCreator_vftable_BGSMotorAction;
     return creator;
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSMotorAction
@@ -113,24 +626,24 @@ const void** AutoRegisterCreator_BGSMotorActionFanMotor(const void** creator, co
 // @f4 0x14005a1b0
 namespace ns_AutoRegisterFactory_ctor_BGSMotorAction {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSMotorAction::FanMotor, InitActionI>, BSTCreateFactoryManager<unsigned int, InitActionI, 16>>
-extern const void* const AutoRegisterFactory_vftable_6;
+extern const void* const AutoRegisterFactory_vftable_BGSMotorAction;
 
-void* BSTSingletonImplicit_QInstance_ExtraInitActions();
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_InitActionI(void* creators, const unsigned int& key, const void* const* creator);
+void* BSTSingletonImplicit_QInstance_InitActionI();
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSConveyorBelt_2(void* creators, const unsigned int& key, const void* const* creator);
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSMotorAction::FanMotor, InitActionI>, BSTCreateFactoryManager<unsigned int, InitActionI, 16>>
 // (constructor): registers the creator under its key with the InitActionI factory manager.
 const void** AutoRegisterFactory_BGSMotorActionFanMotor(const void** creator, const unsigned int& key)
 {
-    *creator = &AutoRegisterFactory_vftable_6;
+    *creator = &AutoRegisterFactory_vftable_BGSMotorAction;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_InitActionI(static_cast<char*>(BSTSingletonImplicit_QInstance_ExtraInitActions()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSConveyorBelt_2(static_cast<char*>(BSTSingletonImplicit_QInstance_InitActionI()) + 8, key, &self);
     return creator;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSMotorAction
 
 // @f4 0x14005a2b0
-namespace ns_BGSMotorAction_FanMotor_ctor_void {
+namespace ns_BGSMotorAction_FanMotor_ctor {
 // FanMotor vtable.  src: RTTI (??_7FanMotor@BGSMotorAction@@6B@)
 extern "C" char BGSMotorAction_FanMotor_vftable[];
 
@@ -138,7 +651,7 @@ extern "C" char BGSMotorAction_FanMotor_vftable[];
 extern "C" __m128 xmm_3f8000003f8000000000000000000000;
 
 // The BSFixedString default constructor.  src: traced callee
-extern "C" void BSFixedString_ctor_void(void* pString);
+extern "C" void BSFixedString_ctor(void* pString);
 
 // The fan-motor action.  src: RTTI (FanMotor@BGSMotorAction)
 struct FanMotor {
@@ -158,14 +671,14 @@ FanMotor* BGSMotorAction_FanMotor_ctor(FanMotor* self)
     *pVTable = BGSMotorAction_FanMotor_vftable;
     self->m_pField10 = 0;
 
-    BSFixedString_ctor_void(&self->m_string18);
+    BSFixedString_ctor(&self->m_string18);
 
     __m128* pVector = &self->m_vField20;
     *pVector = xmm_3f8000003f8000000000000000000000;
     self->m_ucField30 = 0;
     return self;
 }
-}   // namespace ns_BGSMotorAction_FanMotor_ctor_void
+}   // namespace ns_BGSMotorAction_FanMotor_ctor
 
 // @f4 0x14005a390
 namespace ns_hkRefPtr_BGSMotorAction_Action_dtor {
@@ -1292,7 +1805,7 @@ private:
     ReadAccessGuard& operator=(const ReadAccessGuard&);
 };
 
-struct hknpWorld_14005b500 {
+struct LocalHknpWorld {
     char pad000[0x20];
     hknpBody* bodies;
     char pad028[0x690 - 0x28];
@@ -1301,7 +1814,7 @@ struct hknpWorld_14005b500 {
     const hknpBody& hknpWorld_getBodyUnchecked(hknpBodyId bodyId) const;
 };
 
-const hknpBody& hknpWorld_14005b500::hknpWorld_getBodyUnchecked(hknpBodyId bodyId) const
+const hknpBody& LocalHknpWorld::hknpWorld_getBodyUnchecked(hknpBodyId bodyId) const
 {
     ReadAccessGuard guard(safetyCheck);
     return bodies[bodyId.value];
@@ -1821,3 +2334,166 @@ int hkHandle_unsigned_int_2_hknpBodyIdBaseDiscriminant_value(int *pValue)
     return *pValue;
 }
 }   // namespace ns_hkHandle_unsigned_int_2147483647_hknpBodyIdBaseDiscriminant_value
+
+// @f4 0x1429a2c50
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMotorAction {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMotorAction();
+int atexit_atonexit(void (*fn)());
+
+// Registers an exit-time cleanup routine.
+int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMotorAction()
+{
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMotorAction);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMotorAction
+
+// @f4 0x1429a2c60
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMotorAction {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMotorAction();
+int atexit_atonexit(void (*fn)());
+
+// Registers an exit-time cleanup routine.
+int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMotorAction()
+{
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMotorAction);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMotorAction
+
+// @f4 0x1429a2c70
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSMotorAction {
+extern unsigned char EmptyIdentifierSC_BGSMotorAction[];
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_BGSMotorAction()
+{
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSMotorAction, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSMotorAction
+
+// @f4 0x1429a2c80
+namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSMotorAction {
+extern float fHk2BSScaleSC_BGSMotorAction;
+extern float fBS2HkScaleSC_BGSMotorAction;
+
+// Derives one global setting from another at startup.
+void init_bhkConvert_fBS2HkScaleSC_BGSMotorAction()
+{
+    fBS2HkScaleSC_BGSMotorAction = 1.0f / fHk2BSScaleSC_BGSMotorAction;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSMotorAction
+
+// @f4 0x1429a2ca0
+namespace ns_init_BGSMotorAction_registerFanMotor {
+struct BSTScatterTable {
+    uint8_t pad[0x198];
+    void* entries;
+};
+
+struct LocalBSTFactoryManager {
+    uint64_t pad;
+    BSTScatterTable table;
+};
+
+struct NoOpPreviousValueFunctor {};
+
+extern "C" {
+    extern void* BGSMotorAction_registerFanMotor;
+    extern const uint32_t BGSMotorAction_FanMotor_TypeC;
+    extern const void* AutoRegisterCreator_vftable_BGSMotorAction[];
+    void atexit_BGSMotorAction_registerFanMotor();
+    int atexit(void (*func)(void));
+    LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_InitActionI();
+    void BSCRC32_GenerateCRC_2(uint32_t& outHash, uint32_t key, uint32_t seed);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(BSTScatterTable* tbl, void* entries, uint32_t hash, const uint32_t& key, void* const& val, NoOpPreviousValueFunctor& functor);
+    void BSTScatterTableBase_Rehash_InitActionI(BSTScatterTable* tbl);
+}
+
+static inline void InsertEntry(BSTScatterTable* table, uint32_t keyVal, const uint32_t& keyRef, void* const& value) {
+    uint32_t hash;
+    BSCRC32_GenerateCRC_2(hash, keyVal, 0);
+    uint32_t hh = hash;
+    NoOpPreviousValueFunctor functor;
+    if (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(table, table->entries, hh, keyRef, value, functor)) {
+        do {
+            BSTScatterTableBase_Rehash_InitActionI(table);
+        } while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(table, table->entries, hh, keyRef, value, functor));
+    }
+}
+
+// Dynamic initializer registering an AutoRegisterCreator into BSTFactoryManager.
+// src: PC_PDB_2019 0x1429a2ca0
+int InitCreator() {
+    {
+        void* creator = &BGSMotorAction_registerFanMotor;
+        LocalBSTFactoryManager& mgr = BSTSingletonImplicit_QInstance_InitActionI();
+        InsertEntry(&mgr.table, 1, BGSMotorAction_FanMotor_TypeC, creator);
+        BGSMotorAction_registerFanMotor = const_cast<void*>(static_cast<const void*>(AutoRegisterCreator_vftable_BGSMotorAction));
+    }
+    return atexit(atexit_BGSMotorAction_registerFanMotor);
+}
+}   // namespace ns_init_BGSMotorAction_registerFanMotor
+
+// @f4 0x1429a2d70
+namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSMotorAction {
+extern "C" float fBS2HkScaleSC_BGSMotorAction;
+extern "C" float vBS2HkScaleSC_BGSMotorAction;
+extern "C" float vBS2HkScaleSC_m128_f32_1_BGSMotorAction;
+extern "C" float vBS2HkScaleSC_m128_f32_2_BGSMotorAction;
+
+// src: reasoned name - copies the source float into the three component globals.
+void init_bhkConvert_vBS2HkScaleSC_BGSMotorAction()
+{
+    float v = fBS2HkScaleSC_BGSMotorAction;
+    vBS2HkScaleSC_BGSMotorAction = v;
+    vBS2HkScaleSC_m128_f32_1_BGSMotorAction = v;
+    vBS2HkScaleSC_m128_f32_2_BGSMotorAction = v;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSMotorAction
+
+// @f4 0x1429a2da0
+namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSMotorAction {
+extern "C" float fHk2BSScaleSC_BGSMotorAction;
+extern "C" float vHk2BSScaleSC_BGSMotorAction;
+extern "C" float vHk2BSScaleSC_m128_f32_1_BGSMotorAction;
+extern "C" float vHk2BSScaleSC_m128_f32_2_BGSMotorAction;
+
+// src: reasoned name - copies the source float into the three component globals.
+void init_bhkConvert_vHk2BSScaleSC_BGSMotorAction()
+{
+    float v = fHk2BSScaleSC_BGSMotorAction;
+    vHk2BSScaleSC_BGSMotorAction = v;
+    vHk2BSScaleSC_m128_f32_1_BGSMotorAction = v;
+    vHk2BSScaleSC_m128_f32_2_BGSMotorAction = v;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSMotorAction
+
+// @f4 0x142b529e0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMotorAction {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMotorAction()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMotorAction
+
+// @f4 0x142b529f0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMotorAction {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMotorAction()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMotorAction
+
+// @f4 0x142b52a00
+namespace ns_atexit_BGSMotorAction_registerFanMotor {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char IBSTCreator_InitActionI_vftable;
+extern void* BGSMotorAction_registerFanMotor;
+
+void atexit_BGSMotorAction_registerFanMotor()
+{
+    BGSMotorAction_registerFanMotor = &IBSTCreator_InitActionI_vftable;
+}
+}   // namespace ns_atexit_BGSMotorAction_registerFanMotor

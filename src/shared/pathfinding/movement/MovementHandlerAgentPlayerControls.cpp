@@ -1,10 +1,459 @@
 // Functions of shared/pathfinding/movement/MovementHandlerAgentPlayerControls in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MemoryManager.h"
+#include <xmmintrin.h>
+#include <emmintrin.h>
+#include "BSSpinLock.h"
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <new>
 #include "BSTArray.h"
 #include <intrin.h>
+
+// @f4 0x1402835a0
+namespace ns_PlayerControlsMovementData_ctor_MovementHandlerAgentPlayerControls {
+extern float NiPoint3_ZERO;      // NiPoint3::ZERO.x
+extern float NiPoint3_ZERO_y;
+extern float NiPoint3_ZERO_z;
+
+struct NiPoint3
+{
+    NiPoint3() throw() : x(NiPoint3_ZERO), y(NiPoint3_ZERO_y), z(NiPoint3_ZERO_z) {}
+    float x, y, z;
+};
+
+struct MovementData
+{
+    MovementData() throw() : Pad20(0) {}
+
+    NiPoint3 Position;      // 0x00
+    float pad0c;
+    NiPoint3 Velocity;      // 0x10
+    float pad1c;
+    int Pad20;              // 0x20
+    float pad24[3];
+};
+
+struct PlayerControlsMovementData : MovementData
+{
+    PlayerControlsMovementData() throw();
+    NiPoint3 TargetAngle_WS;    // 0x30
+    float pad3c;
+};
+
+// src: PC_PDB_2019 0x1402835a0
+PlayerControlsMovementData::PlayerControlsMovementData() throw()
+{
+}
+}   // namespace ns_PlayerControlsMovementData_ctor_MovementHandlerAgentPlayerControls
+
+// @f4 0x140283630
+namespace ns_PlayerControlsMovementData_ctor_MovementHandlerAgentPlayerControls_2 {
+struct Blk40 { __m128 a, b; uint32_t c; uint32_t pad[3]; __m128 d; };
+Blk40* CopyVectorBlock(Blk40* dst, const Blk40* src) { _mm_store_ps((float*)&dst->a, _mm_load_ps((const float*)&src->a)); _mm_store_ps((float*)&dst->b, _mm_load_ps((const float*)&src->b)); dst->c = src->c; _mm_store_ps((float*)&dst->d, _mm_load_ps((const float*)&src->d)); return dst; }
+}   // namespace ns_PlayerControlsMovementData_ctor_MovementHandlerAgentPlayerControls_2
+
+// @f4 0x140283660
+namespace ns_PlayerControlsMovementData_operator_assign {
+struct PlayerControlsMovementData_operator_assign_Struct {
+    __m128 unk00;
+    __m128 unk10;
+    uint32_t unk20;
+    uint8_t unk24[0x0c];
+    __m128 unk30;
+};
+
+extern "C" PlayerControlsMovementData_operator_assign_Struct* PlayerControlsMovementData_operator_assign(PlayerControlsMovementData_operator_assign_Struct* self, PlayerControlsMovementData_operator_assign_Struct* src) {
+    __m128 v0 = _mm_load_ps(reinterpret_cast<const float*>(&src->unk00));
+    _mm_store_ps(reinterpret_cast<float*>(&self->unk00), v0);
+    __m128 v1 = _mm_load_ps(reinterpret_cast<const float*>(&src->unk10));
+    _mm_store_ps(reinterpret_cast<float*>(&self->unk10), v1);
+    self->unk20 = src->unk20;
+    __m128 v2 = _mm_load_ps(reinterpret_cast<const float*>(&src->unk30));
+    _mm_store_ps(reinterpret_cast<float*>(&self->unk30), v2);
+    return self;
+}
+}   // namespace ns_PlayerControlsMovementData_operator_assign
+
+// @f4 0x140283690
+namespace ns_PlayerControlsMovementData_Clear {
+struct Point3 {
+    float x, y, z;
+    Point3 &operator=(const Point3 &p) {
+        x = p.x;
+        y = p.y;
+        z = p.z;
+        return *this;
+    }
+};
+extern const Point3 NiPoint3_ZERO;
+
+struct Frame {
+    Point3 a;           // 0x00
+    float pad0c;
+    Point3 b;           // 0x10
+    float pad1c;
+    uint32_t flags;     // 0x20
+    char pad24[0xc];
+    Point3 c;           // 0x30
+    void PlayerControlsMovementData_Clear();
+};
+
+void Frame::PlayerControlsMovementData_Clear() {
+    a = NiPoint3_ZERO;
+    b = NiPoint3_ZERO;
+    flags = 0;
+    c = NiPoint3_ZERO;
+}
+}   // namespace ns_PlayerControlsMovementData_Clear
+
+// @f4 0x140283720
+namespace ns_MovementHandlerAgentPlayerControls_ctor {
+class __declspec(novtable) MovementAgent {
+public:
+    virtual void Update() = 0;
+private:
+    unsigned char state[0x10];
+};
+
+class __declspec(novtable) IMovementHandlerAgent {
+public:
+    virtual void Handle() = 0;
+};
+
+class __declspec(novtable) IMovementSetPlayerControls {
+public:
+    virtual void SetControls() = 0;
+};
+
+class __declspec(novtable) IMovementQueryDesiredDeltas {
+public:
+    virtual void QueryDeltas() = 0;
+};
+
+class __declspec(novtable) IMovementTweenerAgent {
+public:
+    virtual void Tween() = 0;
+};
+
+class __declspec(novtable) HandlerBase_MovementHandlerAgent_ctor
+    : public MovementAgent, public IMovementHandlerAgent, public IMovementSetPlayerControls,
+      public IMovementQueryDesiredDeltas, public IMovementTweenerAgent {
+public:
+    HandlerBase_MovementHandlerAgent_ctor() throw();
+};
+
+struct BSSpinLock_BSReadWriteLock_ctor : BSSpinLock {
+    BSSpinLock_BSReadWriteLock_ctor() throw();
+};
+
+struct Slots {
+    Slots() throw() : slot38(0), slot40(0), slot48(0), slot50(0), slot58(0) {}
+    void* slot38;
+    void* slot40;
+    void* slot48;
+    void* slot50;
+    void* slot58;
+};
+
+extern const float fLockToWalkTimeSC_uValue_str, fLockCooldownFromRunTimeSC_uValue_str;
+
+class MovementHandlerAgentPlayerControls : public HandlerBase_MovementHandlerAgent_ctor { // src: named vtables
+public:
+    MovementHandlerAgentPlayerControls();
+    virtual void Update();
+    virtual void Handle();
+    virtual void SetControls();
+    virtual void QueryDeltas();
+    virtual void Tween();
+
+private:
+    Slots slots;
+    BSSpinLock_BSReadWriteLock_ctor lock;
+    void* pointer68;
+    uint8_t flag70;
+    float scale74;
+    float zero78;
+    float zero7c;
+    float zero80;
+    float value84;
+    float value88;
+    uint16_t word8c;
+};
+
+MovementHandlerAgentPlayerControls::MovementHandlerAgentPlayerControls() {
+    pointer68 = 0;
+    flag70 = 0;
+    scale74 = 1.0f;
+    zero78 = 0.0f;
+    zero7c = 0.0f;
+    zero80 = 0.0f;
+    value84 = fLockToWalkTimeSC_uValue_str;
+    value88 = fLockCooldownFromRunTimeSC_uValue_str;
+    word8c = 0;
+}
+}   // namespace ns_MovementHandlerAgentPlayerControls_ctor
+
+// @f4 0x1402837e0
+namespace ns_MovementHandlerAgentPlayerControls_dtor {
+uint64_t IPipelineStageInterface_dtor(uint64_t);
+uint64_t IMovementQueryDesiredDeltas_dtor(uint64_t);
+uint64_t IMovementInterface_dtor(uint64_t);
+uint64_t MovementHandlerAgent_dtor(uint64_t);
+class DispatchInterface_61 {
+public:
+    virtual void ReservedSlot0() = 0;
+    virtual void ReservedSlot1() = 0;
+    virtual void ReservedSlot2() = 0;
+    virtual void ReservedSlot3() = 0;
+    virtual uint64_t Invoke(uint64_t) = 0;
+};
+class DispatchInterface_72 {
+public:
+    virtual void ReservedSlot0() = 0;
+    virtual void ReservedSlot1() = 0;
+    virtual void ReservedSlot2() = 0;
+    virtual void ReservedSlot3() = 0;
+    virtual uint64_t Invoke(uint64_t) = 0;
+};
+
+extern unsigned char MovementHandlerAgentPlayerControls_vftable_MovementAgent[];
+extern unsigned char MovementHandlerAgentPlayerControls_vftable_IMovementHandlerAgent[];
+extern unsigned char MovementHandlerAgentPlayerControls_vftable_IMovementSetPlayerControls[];
+extern unsigned char MovementHandlerAgentPlayerControls_vftable_IMovementQueryDesiredDeltas[];
+extern unsigned char MovementHandlerAgentPlayerControls_vftable_IMovementTweenerAgent[];
+extern unsigned char IMovementSetPlayerControls_TypeString[];
+extern unsigned char IMovementQueryDesiredDeltas_TypeString[];
+
+uint64_t MovementHandlerAgentPlayerControls_dtor(uint64_t arg1)
+{
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(MovementHandlerAgentPlayerControls_vftable_MovementAgent);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = reinterpret_cast<uintptr_t>(MovementHandlerAgentPlayerControls_vftable_IMovementHandlerAgent);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(MovementHandlerAgentPlayerControls_vftable_IMovementSetPlayerControls);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = reinterpret_cast<uintptr_t>(MovementHandlerAgentPlayerControls_vftable_IMovementQueryDesiredDeltas);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(MovementHandlerAgentPlayerControls_vftable_IMovementTweenerAgent);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
+    if (value6 == 0) {
+        const uint64_t callResult1 = IPipelineStageInterface_dtor(arg1 + 0x30);
+        const uint64_t callResult2 = IMovementQueryDesiredDeltas_dtor(arg1 + 0x28);
+        const uint64_t callResult3 = IMovementInterface_dtor(arg1 + 0x20);
+        return MovementHandlerAgent_dtor(arg1);
+    }
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_61*>(value6)->Invoke(reinterpret_cast<uintptr_t>(IMovementSetPlayerControls_TypeString));
+    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_72*>(value9)->Invoke(reinterpret_cast<uintptr_t>(IMovementQueryDesiredDeltas_TypeString));
+    *reinterpret_cast<uint64_t*>(arg1 + 0x58) = 0;
+    const uint64_t callResult3 = IPipelineStageInterface_dtor(arg1 + 0x30);
+    IMovementQueryDesiredDeltas_dtor(arg1 + 0x28);
+    IMovementInterface_dtor(arg1 + 0x20);
+    return MovementHandlerAgent_dtor(arg1);
+}
+}   // namespace ns_MovementHandlerAgentPlayerControls_dtor
+
+// @f4 0x1402838a0
+namespace ns_MovementHandlerAgentPlayerControls_RegisterWithController {
+extern "C" void* IMovementSetPlayerControls_TypeString;
+extern "C" void* IMovementQueryDesiredDeltas_TypeString;
+
+struct Vtbl {
+    void* unk00;
+    void (*func08)(void* self, void* a, void* b);
+};
+
+struct Obj {
+    uint8_t unk00[0x20];
+    uint8_t unk20[0x08];
+    uint8_t unk28[0x30];
+    void* unk58;
+};
+
+extern "C" void MovementHandlerAgentPlayerControls_RegisterWithController(Obj* self, void* arg)
+{
+    self->unk58 = arg;
+    Vtbl* vtbl = *reinterpret_cast<Vtbl**>(arg);
+    vtbl->func08(arg, &IMovementSetPlayerControls_TypeString, self->unk20);
+    void* p = self->unk58;
+    Vtbl* vtbl2 = *reinterpret_cast<Vtbl**>(p);
+    vtbl2->func08(p, &IMovementQueryDesiredDeltas_TypeString, self->unk28);
+}
+}   // namespace ns_MovementHandlerAgentPlayerControls_RegisterWithController
+
+// @f4 0x1402838f0
+namespace ns_MovementHandlerAgentPlayerControls_UnregisterWithController {
+extern "C" void* IMovementSetPlayerControls_TypeString;
+extern "C" void* IMovementQueryDesiredDeltas_TypeString;
+
+struct MovementHandlerAgentPlayerControls_UnregisterWithController_Obj {
+    uint64_t unk00[11];
+    void* unk58;
+};
+
+extern "C" void MovementHandlerAgentPlayerControls_UnregisterWithController(MovementHandlerAgentPlayerControls_UnregisterWithController_Obj* self)
+{
+    void* p = self->unk58;
+    if (p != nullptr) {
+        void** vtable = *reinterpret_cast<void***>(p);
+        typedef void (*Fn)(void*, void*);
+        reinterpret_cast<Fn>(vtable[4])(p, &IMovementSetPlayerControls_TypeString);
+        void* q = self->unk58;
+        void** vtable2 = *reinterpret_cast<void***>(q);
+        reinterpret_cast<Fn>(vtable2[4])(q, &IMovementQueryDesiredDeltas_TypeString);
+        self->unk58 = nullptr;
+    }
+}
+}   // namespace ns_MovementHandlerAgentPlayerControls_UnregisterWithController
+
+// @f4 0x140283940
+namespace ns_MovementHandlerAgentPlayerControls_Activate {
+extern float fLockToWalkTimeSC_uValue_str;
+extern float fLockCooldownFromRunTimeSC_uValue_str;
+
+struct Object
+{
+    uint8_t unk00[0x10];
+    void* handle;
+    uint8_t unk18[0x84 - 0x18];
+    float field84;
+    float field88;
+};
+
+bool IMovementState_RequestedMoving(void* handle);
+
+void MovementHandlerAgentPlayerControls_Activate(Object* object)
+{
+    object->field84 = IMovementState_RequestedMoving(object->handle) ? 0.0f : fLockToWalkTimeSC_uValue_str;
+    object->field88 = IMovementState_RequestedMoving(object->handle) ? 0.0f : fLockCooldownFromRunTimeSC_uValue_str;
+}
+}   // namespace ns_MovementHandlerAgentPlayerControls_Activate
+
+// @f4 0x1402839c0
+namespace ns_MovementHandlerAgentPlayerControls_Init {
+class BSReadWriteLock
+{
+public:
+    void LockForWrite() throw();     // LockForWrite
+    void UnlockWrite() throw();
+
+    uint32_t writerThread;
+    volatile uint32_t lockCount;
+};
+
+struct BSAutoWriteLock
+{
+    explicit BSAutoWriteLock(BSReadWriteLock* lock) throw() : lock(lock) { lock->LockForWrite(); }
+    ~BSAutoWriteLock() throw()
+    {
+        if (lock)
+            lock->UnlockWrite();
+    }
+
+    BSReadWriteLock* lock;
+};
+
+class Stream
+{
+public:
+    virtual void v00();
+    virtual void v08();
+    virtual void v10();
+    virtual void v18();
+    virtual void Read(uint32_t* out);      // 0x20
+};
+
+// Value read from the save stream on construction.
+struct LoadedValue
+{
+    explicit LoadedValue(Stream* stream) { stream->Read(&value); }
+
+    uint32_t value;
+};
+
+class MovementHandlerAgentPlayerControls
+{
+public:
+    virtual void v00();
+    virtual void v08();
+    virtual void v10();
+    virtual void v18();
+    virtual void v20();
+    virtual void v28();
+    virtual void v30();
+    virtual void Init(Stream* stream);     // 0x38
+
+    void CheckIdleState();
+
+    void SetValue(const LoadedValue& loaded)
+    {
+        BSAutoWriteLock guard(&lock);
+        value = loaded.value;
+    }
+
+    char pad08[0x58];
+    BSReadWriteLock lock;           // 0x60
+    uint32_t value;                 // 0x68
+};
+
+void MovementHandlerAgentPlayerControls::Init(Stream* stream)
+{
+    SetValue(LoadedValue(stream));
+    CheckIdleState();
+}
+}   // namespace ns_MovementHandlerAgentPlayerControls_Init
+
+// @f4 0x140283a20
+namespace ns_MovementHandlerAgentPlayerControls_GetAgentType {
+extern int S5_MovementHandlerAgentPlayerControls;
+extern unsigned char typeString_MovementHandlerAgentPlayerControls[];
+void BSFixedString_ctor_char(void*, const char*);
+void atexit_atonexit(void (*)());
+void atexit_MovementHandlerAgentPlayerControls_QClassAgentType_typeString();
+
+void* MovementHandlerAgentPlayerControls_GetAgentType()
+{
+    if ((S5_MovementHandlerAgentPlayerControls & 1) == 0)
+    {
+        S5_MovementHandlerAgentPlayerControls = S5_MovementHandlerAgentPlayerControls | 1;
+        BSFixedString_ctor_char(typeString_MovementHandlerAgentPlayerControls, "Player Controls");
+        atexit_atonexit(atexit_MovementHandlerAgentPlayerControls_QClassAgentType_typeString);
+    }
+    return typeString_MovementHandlerAgentPlayerControls;
+}
+}   // namespace ns_MovementHandlerAgentPlayerControls_GetAgentType
+
+// @f4 0x140283a80
+namespace ns_MovementHandlerAgentPlayerControls_QClassAgentType {
+extern int S5_MovementHandlerAgentPlayerControls;
+extern unsigned char typeString_MovementHandlerAgentPlayerControls[];
+void BSFixedString_ctor_char(void*, const char*);
+void atexit_atonexit(void (*)());
+void atexit_MovementHandlerAgentPlayerControls_QClassAgentType_typeString();
+
+void* MovementHandlerAgentPlayerControls_QClassAgentType()
+{
+    if ((S5_MovementHandlerAgentPlayerControls & 1) == 0)
+    {
+        S5_MovementHandlerAgentPlayerControls = S5_MovementHandlerAgentPlayerControls | 1;
+        BSFixedString_ctor_char(typeString_MovementHandlerAgentPlayerControls, "Player Controls");
+        atexit_atonexit(atexit_MovementHandlerAgentPlayerControls_QClassAgentType_typeString);
+    }
+    return typeString_MovementHandlerAgentPlayerControls;
+}
+}   // namespace ns_MovementHandlerAgentPlayerControls_QClassAgentType
+
+// @f4 0x140283ae0
+namespace ns_MovementHandlerAgentPlayerControls_GetAgentSaveType {
+// MovementHandlerAgentPlayerControls, virtual slot 2 (RTTI): returns a fixed flag byte.
+unsigned char MovementHandlerAgentPlayerControls_GetAgentSaveType()
+{
+    return 0x80;
+}
+}   // namespace ns_MovementHandlerAgentPlayerControls_GetAgentSaveType
+
+// @f4 0x140283af0
+namespace ns_MovementHandlerAgentPlayerControls_QClassAgentSaveType {
+// MovementHandlerAgentPlayerControls_QClassAgentSaveType: 3 bytes.
+unsigned char MovementHandlerAgentPlayerControls_QClassAgentSaveType() { return 0x80; }
+}   // namespace ns_MovementHandlerAgentPlayerControls_QClassAgentSaveType
 
 // @f4 0x1402845b0
 namespace ns_MovementHandlerAgentPlayerControls_UpdateLargeDelta {
@@ -269,14 +718,14 @@ void* MovementHandlerAgentPlayerControls_GetDesiredMovementSpeed_Inner::Movement
 
 // @f4 0x140284720
 namespace ns_MovementHandlerAgentPlayerControls_GetDesiredMovementAngle {
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 // src: RTTI MovementHandlerAgentPlayerControls; reasoned movement-vector query.
 void QueryDefaultPlayerMovementVector(const void *component, NiPoint3 *result) {
   void *controller = *reinterpret_cast<void *const *>(
       static_cast<const uint8_t *>(component) - 0x18);
-  result->x = NiPoint3_ZERO_2;
+  result->x = NiPoint3_ZERO;
   result->y = NiPoint3_ZERO_y;
   result->z = NiPoint3_ZERO_z;
   typedef void (*Query)(void *, NiPoint3 *);
@@ -296,13 +745,13 @@ struct Arg1
 	float f8;
 };
 
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
 void MovementHandlerAgentPlayerControls_GetDesiredAngle(void*, Arg1* apArg1)
 {
-	apArg1->f0 = NiPoint3_ZERO_2;
+	apArg1->f0 = NiPoint3_ZERO;
 	apArg1->f4 = NiPoint3_ZERO_y;
 	float v0 = NiPoint3_ZERO_z;
 	apArg1->f8 = v0;
@@ -432,7 +881,7 @@ void MovementHandlerAgentPlayerControls_GetTweenerAgentType(char* self)
 }   // namespace ns_MovementHandlerAgentPlayerControls_GetTweenerAgentType
 
 // @f4 0x140284f80
-namespace ns_BSPathingStreamRead_ReadEnum_IMovementSetPlayerControls_PLAYER_CONTROLLED_INPUT {
+namespace ns_BSPathingStreamRead_ReadEnum_IMovementSetPlayerControls {
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct Source {
     virtual void Slot0();
@@ -443,36 +892,36 @@ struct Source {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_IMovementSetPlayerControls_PLAYER_CONTROLLED_INPUT(Source* source, uint32_t* value)
+void* BSPathingStreamRead_ReadEnum_IMovementSetPlayerControls(Source* source, uint32_t* value)
 {
     uint32_t result;
     void* status = source->GetValue(&result);
     *value = result;
     return status;
 }
-}   // namespace ns_BSPathingStreamRead_ReadEnum_IMovementSetPlayerControls_PLAYER_CONTROLLED_INPUT
+}   // namespace ns_BSPathingStreamRead_ReadEnum_IMovementSetPlayerControls
 
 // @f4 0x140284fb0
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentPlayerControls {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
-extern const void* const AutoRegisterFactory_vftable_9;
+extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentPlayerControls;
 // vtable of AutoRegisterCreator<MovementHandlerAgentPlayerControls, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
-extern const void* const AutoRegisterCreator_vftable_8;
+extern const void* const AutoRegisterCreator_vftable_MovementHandlerAgentPlayerControls;
 
 class BSFixedString;
 
-void* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(void* creators, const BSFixedString& key, const void* const* creator);
+void* BSTSingletonImplicit_QInstance_MovementAgent();
+void BSTScatterTableBase_SetAtImpl_MovementAgent(void* creators, const BSFixedString& key, const void* const* creator);
 
 // src: RTTI AutoRegisterCreator<MovementHandlerAgentPlayerControls, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the MovementAgent
 // factory manager, then the derived vtable is installed.
 const void** AutoRegisterCreator_MovementHandlerAgentPlayerControls(const void** creator, const BSFixedString& key)
 {
-    *creator = &AutoRegisterFactory_vftable_9;
+    *creator = &AutoRegisterFactory_vftable_MovementHandlerAgentPlayerControls;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(static_cast<char*>(BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()) + 8, key, &self);
-    *creator = &AutoRegisterCreator_vftable_8;
+    BSTScatterTableBase_SetAtImpl_MovementAgent(static_cast<char*>(BSTSingletonImplicit_QInstance_MovementAgent()) + 8, key, &self);
+    *creator = &AutoRegisterCreator_vftable_MovementHandlerAgentPlayerControls;
     return creator;
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentPlayerControls
@@ -480,20 +929,20 @@ const void** AutoRegisterCreator_MovementHandlerAgentPlayerControls(const void**
 // @f4 0x140285000
 namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentPlayerControls {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
-extern const void* const AutoRegisterFactory_vftable_9;
+extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentPlayerControls;
 
 class BSFixedString;
 
-void* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(void* creators, const BSFixedString& key, const void* const* creator);
+void* BSTSingletonImplicit_QInstance_MovementAgent();
+void BSTScatterTableBase_SetAtImpl_MovementAgent(void* creators, const BSFixedString& key, const void* const* creator);
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
 // (constructor): registers the creator under its key with the MovementAgent factory manager.
 const void** AutoRegisterFactory_MovementHandlerAgentPlayerControls(const void** creator, const BSFixedString& key)
 {
-    *creator = &AutoRegisterFactory_vftable_9;
+    *creator = &AutoRegisterFactory_vftable_MovementHandlerAgentPlayerControls;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(static_cast<char*>(BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(static_cast<char*>(BSTSingletonImplicit_QInstance_MovementAgent()) + 8, key, &self);
     return creator;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentPlayerControls
@@ -501,8 +950,8 @@ const void** AutoRegisterFactory_MovementHandlerAgentPlayerControls(const void**
 // @f4 0x140285050
 namespace ns_AutoRegisterMovementAgentCreator_MovementHandlerAgentPlayerControls_ctor {
 // Vtables stored into the object during construction.
-extern void* AutoRegisterFactory_vftable_9;
-extern void* AutoRegisterMovementAgentCreator_vftable_3;
+extern void* AutoRegisterFactory_vftable_MovementHandlerAgentPlayerControls;
+extern void* AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentPlayerControls;
 
 struct FactoryBase {
     void* field_00;
@@ -514,19 +963,19 @@ struct CreatorObject {
     void* vtable;
 };
 
-FactoryBase* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(CreatorObject* object);
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
+FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
+void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
 CreatorObject* AutoRegisterMovementAgentCreator_MovementHandlerAgentPlayerControls_ctor(CreatorObject* object, void* manager, bool flag)
 {
-    object->vtable = &AutoRegisterFactory_vftable_9;
+    object->vtable = &AutoRegisterFactory_vftable_MovementHandlerAgentPlayerControls;
     CreatorObject* self = object;
-    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(object);
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(&base->field_08, manager, &self);
-    object->vtable = &AutoRegisterMovementAgentCreator_vftable_3;
+    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    object->vtable = &AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentPlayerControls;
     MovementAgent_RegisterSaveType(flag, manager);
     return object;
 }
@@ -535,7 +984,7 @@ CreatorObject* AutoRegisterMovementAgentCreator_MovementHandlerAgentPlayerContro
 // @f4 0x140285250
 namespace ns_IdleSelectionMovementData_ctor {
 extern "C" {
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 }
@@ -576,22 +1025,22 @@ struct IdleSelectionMovementData {
 // IdleSelectionMovementData::IdleSelectionMovementData  // src: PDB 1.10.155
 IdleSelectionMovementData* __fastcall IdleSelectionMovementData_ctor(IdleSelectionMovementData* thisPtr) {
     thisPtr->eType = MOVEMENT_IDLE_INVALID;
-    thisPtr->CurrentMovement.MovementSpeed.x = NiPoint3_ZERO_2;
+    thisPtr->CurrentMovement.MovementSpeed.x = NiPoint3_ZERO;
     thisPtr->CurrentMovement.MovementSpeed.y = NiPoint3_ZERO_y;
     thisPtr->CurrentMovement.MovementSpeed.z = NiPoint3_ZERO_z;
-    thisPtr->CurrentMovement.RotationSpeed.x = NiPoint3_ZERO_2;
+    thisPtr->CurrentMovement.RotationSpeed.x = NiPoint3_ZERO;
     thisPtr->CurrentMovement.RotationSpeed.y = NiPoint3_ZERO_y;
     thisPtr->CurrentMovement.RotationSpeed.z = NiPoint3_ZERO_z;
-    thisPtr->DesiredMovement.Position.x = NiPoint3_ZERO_2;
+    thisPtr->DesiredMovement.Position.x = NiPoint3_ZERO;
     thisPtr->DesiredMovement.Position.y = NiPoint3_ZERO_y;
     thisPtr->DesiredMovement.Position.z = NiPoint3_ZERO_z;
-    thisPtr->DesiredMovement.Orientation.x = NiPoint3_ZERO_2;
+    thisPtr->DesiredMovement.Orientation.x = NiPoint3_ZERO;
     thisPtr->DesiredMovement.Orientation.y = NiPoint3_ZERO_y;
     thisPtr->DesiredMovement.Orientation.z = NiPoint3_ZERO_z;
-    thisPtr->DesiredMovement.MovementSpeed.x = NiPoint3_ZERO_2;
+    thisPtr->DesiredMovement.MovementSpeed.x = NiPoint3_ZERO;
     thisPtr->DesiredMovement.MovementSpeed.y = NiPoint3_ZERO_y;
     thisPtr->DesiredMovement.MovementSpeed.z = NiPoint3_ZERO_z;
-    thisPtr->DesiredMovement.RotationSpeed.x = NiPoint3_ZERO_2;
+    thisPtr->DesiredMovement.RotationSpeed.x = NiPoint3_ZERO;
     thisPtr->DesiredMovement.RotationSpeed.y = NiPoint3_ZERO_y;
     thisPtr->DesiredMovement.RotationSpeed.z = NiPoint3_ZERO_z;
     float* p_Speeds = &thisPtr->Speeds.Speeds[0][0];
@@ -1263,7 +1712,7 @@ void init_DEG_1_MovementHandlerAgentPlayerControls()
 namespace ns_init_ThirdPersonAngularAccelerationMultSC {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -1278,11 +1727,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting ThirdPersonAngularAccelerationMultSC;
@@ -1301,7 +1750,7 @@ void InitINISetting_fThirdPersonAngularAccelerationMult_Controls()
 namespace ns_init_ThirdPersonTransitionExtraAngularSpeed {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -1316,11 +1765,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting ThirdPersonTransitionExtraAngularSpeed;
@@ -1347,7 +1796,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting bDoPlayerControlsPickIdleSC;   // INISetting "bDoPlayerControlsPickIdle:Controls"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -1358,11 +1807,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "bDoPlayerControlsPickIdle:Controls" (the key of the setting at bDoPlayerControlsPickIdleSC)
 void InitINISetting_bDoPlayerControlsPickIdle_Controls()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&bDoPlayerControlsPickIdleSC);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_bDoPlayerControlsPickIdleSC);
 }
 }   // namespace ns_init_bDoPlayerControlsPickIdleSC
@@ -1371,7 +1820,7 @@ void InitINISetting_bDoPlayerControlsPickIdle_Controls()
 namespace ns_init_fDefaultAngleThresholdSC {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -1386,11 +1835,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting fDefaultAngleThresholdSC;
@@ -1409,7 +1858,7 @@ void InitINISetting_fDefaultAngleThreshold_Controls()
 namespace ns_init_fDefaultWalkSpeedPercentageThresholdSC {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -1424,11 +1873,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting fDefaultWalkSpeedPercentageThresholdSC;
@@ -1447,7 +1896,7 @@ void InitINISetting_fDefaultWalkSpeedPercentageThreshold_Controls()
 namespace ns_init_fLockCooldownFromRunTimeSC {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -1462,11 +1911,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting fLockCooldownFromRunTimeSC;
@@ -1485,7 +1934,7 @@ void InitINISetting_fLockCooldownFromRunTime_Controls()
 namespace ns_init_fLockToWalkTimeSC {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -1500,11 +1949,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting fLockToWalkTimeSC;
@@ -1523,7 +1972,7 @@ void InitINISetting_fLockToWalkTime_Controls()
 namespace ns_init_fLockedWalkAccelerationMultSC {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -1538,11 +1987,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting fLockedWalkAccelerationMultSC;

@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/TESNPC in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include "TESObjectREFR.h"
@@ -8,17 +9,21 @@
 #include <new>
 #include <cmath>
 #include <math.h>
+#include "NiAVObject.h"
+#include "NiPoint3.h"
+#include "NiRefObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x1405b4500
 namespace ns_TESNPC_SetMorphSliderValue {
-extern unsigned char BSTScatterTableKernel_deadbeef_128[];
+extern unsigned char BSTScatterTableKernel_deadbeef_uint_float[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
-unsigned char BSTScatterTableKernel_SetAt_TESNPC_2(__int64, __int64, int, __int64, __int64, __int64);
-void BSTScatterTableBase_Rehash_TESNPC(__int64);
+unsigned char BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(__int64, __int64, int, __int64, __int64, __int64);
+void BSTScatterTableBase_Rehash_uint_float(__int64);
 void* MemoryManager_Allocate(void*, int, int, int);
 void MemoryManager_UpdateInitState(void*, void*);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(void*, int, int);
+void BSCRC32_GenerateCRC_2(void*, int, int);
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, unsigned __int64 destsz, const void* src, unsigned __int64 count);
 
 void TESNPC_SetMorphSliderValue(__int64 a0, int a1, float a2)
@@ -90,7 +95,7 @@ void TESNPC_SetMorphSliderValue(__int64 a0, int a1, float a2)
                 v1030 = (__int64)MemoryManager_Allocate((void *)((__int64)(v1023)), (int)((int)(v1025)), (int)((int)(v1024)), (int)((int)(v1022)));
                 v1039 = (unsigned int)((unsigned int)0);
                 if (v1030 != (__int64)0) {
-                    v1040 = (__int64)((__int64)BSTScatterTableKernel_deadbeef_128);
+                    v1040 = (__int64)((__int64)BSTScatterTableKernel_deadbeef_uint_float);
                     *(__int64*)((unsigned char*)(v1030) + 12) = (__int64)(v1039);
                     *(int*)((char*)(v1030) + 20) = (int)((unsigned int)(v1039));
                     *(__int64*)((char*)(v1030) + 24) = (__int64)(v1040);
@@ -105,7 +110,7 @@ void TESNPC_SetMorphSliderValue(__int64 a0, int a1, float a2)
             v1043 = (unsigned int)((unsigned int)0);
             v1044 = (unsigned int)(v1005);
             v1045 = (__int64)(v1041 + (__int64)8);
-            BSCRC32_GenerateCRC_u_int_u_int_u_int((void *)((__int64)(v1042)), (int)((int)(v1044)), (int)((int)(v1043)));
+            BSCRC32_GenerateCRC_2((void *)((__int64)(v1042)), (int)((int)(v1044)), (int)((int)(v1043)));
             v1059 = (unsigned int)(*(int*)((char*)((__int64)&lframe)));
             v1060 = (__int64)(*(__int64*)((char*)(v1045) + 32));
             v1061 = (__int64)((__int64)&v_lh3);
@@ -113,24 +118,24 @@ void TESNPC_SetMorphSliderValue(__int64 a0, int a1, float a2)
             v1063 = (unsigned int)(v1059);
             v1064 = (__int64)((__int64)&a2);
             v1065 = (__int64)(v1045);
-            v1070 = (unsigned char)BSTScatterTableKernel_SetAt_TESNPC_2((__int64)(v1065), (__int64)(v1060), (int)((int)(v1063)), (__int64)(v1062), (__int64)(v1064), (__int64)(v1061));
+            v1070 = (unsigned char)BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor((__int64)(v1065), (__int64)(v1060), (int)((int)(v1063)), (__int64)(v1062), (__int64)(v1064), (__int64)(v1061));
             while (!v1070) {
                 v1079 = (__int64)(v1045);
-                BSTScatterTableBase_Rehash_TESNPC((__int64)(v1079));
+                BSTScatterTableBase_Rehash_uint_float((__int64)(v1079));
                 v1093 = (__int64)(*(__int64*)((char*)(v1045) + 32));
                 v1094 = (__int64)((__int64)&v_lh3);
                 v1095 = (__int64)((__int64)&a2);
                 v1096 = (__int64)((__int64)&a1);
                 v1097 = (unsigned int)(v1059);
                 v1098 = (__int64)(v1045);
-                v1070 = (unsigned char)BSTScatterTableKernel_SetAt_TESNPC_2((__int64)(v1098), (__int64)(v1093), (int)((int)(v1097)), (__int64)(v1096), (__int64)(v1095), (__int64)(v1094));
+                v1070 = (unsigned char)BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor((__int64)(v1098), (__int64)(v1093), (int)((int)(v1097)), (__int64)(v1096), (__int64)(v1095), (__int64)(v1094));
             }
         } else {
         v1115 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 760));
         if (v1115 != (__int64)0) {
             v1116 = (__int64)((__int64)&a1);
             v1117 = (unsigned int)((unsigned int)0);
-            BSCRC32_GenerateCRC_u_int_u_int_u_int((void *)((__int64)(v1116)), (int)((int)(a1)), (int)((int)(v1117)));
+            BSCRC32_GenerateCRC_2((void *)((__int64)(v1116)), (int)((int)(a1)), (int)((int)(v1117)));
             v1131 = (__int64)(*(__int64*)((char*)(v1115) + 40));
             if (v1131 != (__int64)0) {
                 v1132 = (unsigned int)(*(int*)((char*)(v1115) + 12));
@@ -142,11 +147,11 @@ void TESNPC_SetMorphSliderValue(__int64 a0, int a1, float a2)
                 if ((__int64)*(__int64*)((char*)(v1137) + 8) != (__int64)0) {
                     v1138 = (unsigned int)((unsigned int)0);
                     v1139 = (unsigned int)((unsigned int)(v1138));
-                    L1405b4670:;
+                    LocalL:;
                     if ((int)*(int*)((char*)(v1137)) != (int)(v1005)) {
                         v1139 = (__int64)(v1137);
                         v1137 = (__int64)(*(__int64*)((char*)(v1137) + 8));
-                        if (v1137 != (__int64)*(__int64*)((char*)(v1115) + 24)) goto L1405b4670;
+                        if (v1137 != (__int64)*(__int64*)((char*)(v1115) + 24)) goto LocalL;
                         return;
                     } else {
                       v1143 = (__int64)(*(__int64*)((char*)(v1137) + 8));
@@ -581,10 +586,10 @@ extern NiPoint2 p1_TESNPC;  // p1
 extern NiPoint2 p2_TESNPC;  // p2
 extern NiPoint2 v0_TESNPC;  // v0
 extern NiPoint2 v1_TESNPC;  // v1
-extern float dot00_TESNPC;     // dot00
-extern float dot01_TESNPC;     // dot01
-extern float dot11_TESNPC;     // dot11
-extern float invDenom_TESNPC;     // invDenom
+extern float dot00;     // dot00
+extern float dot01;     // dot01
+extern float dot11;     // dot11
+extern float invDenom;     // invDenom
 
 // src: f4decomp symbol map (?Float0To1Seed@BSRandom@@YAMI@Z); parameter name from PDB 1.10.155
 namespace BSRandom
@@ -666,27 +671,27 @@ const NiPoint3& TESNPC::GetWeight(const TESObjectREFR& arRef, NiPoint3& arkWeigh
             if ((S39_TESNPC & 0x20) == 0)
             {
                 S39_TESNPC |= 0x20;
-                dot00_TESNPC = v0_TESNPC.Dot(v0_TESNPC);
+                dot00 = v0_TESNPC.Dot(v0_TESNPC);
             }
             if ((S39_TESNPC & 0x40) == 0)
             {
                 S39_TESNPC |= 0x40;
-                dot01_TESNPC = v0_TESNPC.Dot(v1_TESNPC);
+                dot01 = v0_TESNPC.Dot(v1_TESNPC);
             }
             float dot02 = v0_TESNPC.Dot(v2);
             if ((S39_TESNPC & 0x80) == 0)
             {
                 S39_TESNPC |= 0x80;
-                dot11_TESNPC = v1_TESNPC.Dot(v1_TESNPC);
+                dot11 = v1_TESNPC.Dot(v1_TESNPC);
             }
             float dot12 = v1_TESNPC.Dot(v2);
             if ((S39_TESNPC & 0x100) == 0)
             {
                 S39_TESNPC |= 0x100;
-                invDenom_TESNPC = 1.0f / (dot00_TESNPC * dot11_TESNPC - dot01_TESNPC * dot01_TESNPC);
+                invDenom = 1.0f / (dot00 * dot11 - dot01 * dot01);
             }
-            float u = (dot11_TESNPC * dot02 - dot01_TESNPC * dot12) * invDenom_TESNPC;
-            float v = (dot00_TESNPC * dot12 - dot01_TESNPC * dot02) * invDenom_TESNPC;
+            float u = (dot11 * dot02 - dot01 * dot12) * invDenom;
+            float v = (dot00 * dot12 - dot01 * dot02) * invDenom;
 
             arkWeight = NiPoint3(u, v, 1.0f - u - v);
             // a point outside the triangle is folded back into it
@@ -776,13 +781,13 @@ struct C9F0Changes {
 
 struct C9F0DataHandler;
 
-extern C9F0DataHandler* BSTSingletonSDMBase_pinstanceS_17;  // the data handler
+extern C9F0DataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;  // the data handler
 
 void TESActorBase_Revert(C9F0Object* object, C9F0Changes* changes);      // applies the base changes
 void TESNPC_SetAlternateHeadPartList(C9F0Object* object, void* unk1, void* unk2);     // rebuilds the model
 void BGSAttackDataForm_SetAttackDataMap(void* part, void* node);                         // attaches a node
 void TESNPC_ResetMorphSliderValues(C9F0Object* object);                             // rebuilds the first part
-void TESNPC_ClearHeadParts_void(C9F0Object* object);                             // rebuilds the second part
+void TESNPC_ClearHeadParts(C9F0Object* object);                             // rebuilds the second part
 void TESActorBaseData_SetFlagBit(void* part, uint32_t unk1, bool enable, bool unk2);  // updates the +0x68 part
 void TESActorBase_Reset3DForLoadedActors(C9F0Object* object, uint32_t changed);           // reports what changed
 void TESDataHandler_ForEachFormOfType_lambda_3e80dd2d(C9F0DataHandler* handler, uint32_t event, C9F0Object** object);  // sends an event
@@ -831,7 +836,7 @@ void TESNPC_Revert(C9F0Object* object, C9F0Changes* changes)
         }
         changed |= 8;
         TESNPC_ResetMorphSliderValues(object);
-        TESNPC_ClearHeadParts_void(object);
+        TESNPC_ClearHeadParts(object);
     }
     if (C9F0Became(changes, 24)) {
         TESActorBaseData_SetFlagBit(object->part68, 1, (~object->unk70) & 1, true);
@@ -842,7 +847,7 @@ void TESNPC_Revert(C9F0Object* object, C9F0Changes* changes)
     }
     if (changes->oldFlags & 0x1004800) {
         C9F0Object* sent = object;
-        TESDataHandler_ForEachFormOfType_lambda_3e80dd2d(BSTSingletonSDMBase_pinstanceS_17, 0x2D, &sent);
+        TESDataHandler_ForEachFormOfType_lambda_3e80dd2d(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x2D, &sent);
     }
 }
 }   // namespace ns_TESNPC_Revert
@@ -1088,14 +1093,14 @@ void NPCAutoCalc::DistributePoints(TESNPC* apActor, int aiLevel, AVWeightPairLis
 }   // namespace ns_NPCAutoCalc_DistributePoints
 
 // @f4 0x1405c1fa0
-namespace ns_lambda_7372973e_operator_call {
+namespace ns_TESNPC_lambda_7372973e_operator_call {
 class BSFixedString;
 class TESNPC;
 class TESRace;
 namespace BGSCharacterMorph {
 struct Preset;
 }
-uint64_t lambda_7372973e_operator_call(uint64_t *a1,uint32_t a2,float a3);
+uint64_t TESNPC_lambda_7372973e_operator_call(uint64_t *a1,uint32_t a2,float a3);
 class BSFixedString {
 public:
     unsigned int QLength() const;
@@ -1110,13 +1115,13 @@ public:
     BGSCharacterMorph::Preset * GetMorphPreset(unsigned int) const;
 };
 
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_24;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 
-void BSFaceGenManager_ApplyCharGenMorphToHead_BSFaceGenManager(uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint8_t *, float);
+void BSFaceGenManager_ApplyCharGenMorphToHead_BSScrapArray(uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint8_t *, float);
 uint64_t BSFixedString_ctor_char(uint8_t *, char *);
 void BSFixedString_dtor(uint8_t *);
 
-uint64_t lambda_7372973e_operator_call(uint64_t *a1,uint32_t a2,float a3)
+uint64_t TESNPC_lambda_7372973e_operator_call(uint64_t *a1,uint32_t a2,float a3)
 {
     uint32_t v1;
     uint8_t *v2;
@@ -1127,23 +1132,23 @@ uint64_t lambda_7372973e_operator_call(uint64_t *a1,uint32_t a2,float a3)
     v2 = ((uint8_t *)(((TESRace *)(*(uint8_t **)*a1))->GetMorphPreset(a2)));
     if (v2 != (uint8_t *)0x0) {
         v4 = ((TESNPC *)((uint8_t *)a1[1]))->GetMorphSliderValue(*(uint32_t *)(v2 + 0x1c));
-        BSFaceGenManager_ApplyCharGenMorphToHead_BSFaceGenManager (BSTSingletonSDMBase_pinstanceS_24,(uint8_t *)a1[2], *(uint8_t **)a1[3],(uint8_t *)a1[1],(uint8_t *)(v2 + 8), v4);
+        BSFaceGenManager_ApplyCharGenMorphToHead_BSScrapArray (BSTSingletonSDMBase_pinstanceS_BSFaceGenManager,(uint8_t *)a1[2], *(uint8_t **)a1[3],(uint8_t *)a1[1],(uint8_t *)(v2 + 8), v4);
     }
     else {
         v3 = ((char *)(((TESNPC *)((uint8_t *)a1[1]))->GetMorphNameForSlider(a2, a3)));
         BSFixedString_ctor_char((uint8_t *)(&home_8),v3);
         v1 = ((BSFixedString *)((uint8_t *)(&home_8)))->QLength();
         if (v1 != 0) {
-            BSFaceGenManager_ApplyCharGenMorphToHead_BSFaceGenManager (BSTSingletonSDMBase_pinstanceS_24,(uint8_t *)a1[2], *(uint8_t **)a1[3],(uint8_t *)a1[1],(uint8_t *)(&home_8),fabs(a3));
+            BSFaceGenManager_ApplyCharGenMorphToHead_BSScrapArray (BSTSingletonSDMBase_pinstanceS_BSFaceGenManager,(uint8_t *)a1[2], *(uint8_t **)a1[3],(uint8_t *)a1[1],(uint8_t *)(&home_8),fabs(a3));
         }
         BSFixedString_dtor((uint8_t *)(&home_8));
     }
     return 1;
 }
-}   // namespace ns_lambda_7372973e_operator_call
+}   // namespace ns_TESNPC_lambda_7372973e_operator_call
 
 // @f4 0x1405c24f0
-namespace ns_lambda_ded00be0_operator_call {
+namespace ns_TESNPC_lambda_ded00be0_operator_call {
 struct Point3 {
     float x, y, z;
 
@@ -1177,7 +1182,7 @@ unsigned TESActorBase_GetSex(ShapeContext*);
 const PointAdjustment* TESRace_GetBodyMorphBoneModifiers(ShapeIndex*, unsigned, Shape*);
 float TESNPC_GetBodyMorphRegionValue_BSFixedString(ShapeContext*, Shape*);
 
-void lambda_ded00be0_operator_call(VertexBlend& blend, Shape* shape, const Point3* vertices) {
+void TESNPC_lambda_ded00be0_operator_call(VertexBlend& blend, Shape* shape, const Point3* vertices) {
     Point3 center = (vertices[0] + vertices[1] + vertices[2]) * (1.0f / 3.0f);
     center = center - NiPoint3_UNIT_ALL;
     const Point3& weights = **blend.weights;
@@ -1193,7 +1198,127 @@ void lambda_ded00be0_operator_call(VertexBlend& blend, Shape* shape, const Point
         blend.output->z += dz;
     }
 }
-}   // namespace ns_lambda_ded00be0_operator_call
+}   // namespace ns_TESNPC_lambda_ded00be0_operator_call
+
+// @f4 0x1405c2740
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+namespace ns_TESNPC_lambda_7ea81543_operator_call {
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+
+extern const char str_skin[];
+struct VertexBlend;
+struct NoOpPreviousValueFunctor {};
+extern const NiPoint3 NiPoint3_UNIT_ALL;
+extern char BSTScatterTableKernel_deadbeef_BSFixedString_NiPoint3;
+extern const char* BSFixedString_QString(const BSFixedString*);
+extern void BSFixedString_ctor_char(BSFixedString*, const char*);
+extern void BSFixedString_dtor(BSFixedString*);
+extern void BSCRC32_GenerateCRC_uint64(unsigned&, uint64_t, unsigned);
+extern void TESNPC_lambda_ded00be0_operator_call(VertexBlend*, const BSFixedString&, const NiPoint3*);
+extern void* AllocateDefaultAlignedBytes(size_t);
+
+struct VertexEntry {
+    BSFixedString key;
+    const NiPoint3* value;
+    VertexEntry* next;
+};
+template <class Entry> struct ScatterKernel {
+    unsigned state, capacity, freeCount, freeOffset;
+    Entry* sentinel;
+    void* allocator;
+    Entry* entries;
+};
+struct VertexMap {
+    void* traits;
+    ScatterKernel<VertexEntry> kernel;
+    __forceinline bool Get(const BSFixedString& key, const NiPoint3*& value) const {
+        unsigned hash;
+        BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<uint64_t>(key.pData), 0);
+        VertexEntry* found = 0;
+        if (kernel.entries) {
+            VertexEntry* entry = kernel.entries + (hash & (kernel.capacity - 1));
+            if (entry && entry->next) {
+                do {
+                    if (entry->key.pData == key.pData) {
+                        found = entry;
+                        break;
+                    }
+                    entry = entry->next;
+                } while (entry && entry != kernel.sentinel);
+            }
+        }
+        const bool valid = found != 0;
+        if (valid)
+            value = found->value;
+        return valid;
+    }
+};
+struct PositionEntry {
+    BSFixedString key;
+    NiPoint3 value;
+    PositionEntry* next;
+};
+struct PositionKernel : ScatterKernel<PositionEntry> {
+    void SetAt(const BSFixedString& key, const NiPoint3& position);
+};
+extern bool BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_NoOpPreviousValueFunctor(PositionKernel*, PositionEntry*, unsigned, const BSFixedString&, const NiPoint3&, NoOpPreviousValueFunctor&);
+extern void BSTScatterTableBase_Rehash_BSFixedString_NiPoint3(PositionKernel*);
+__forceinline void PositionKernel::SetAt(const BSFixedString& key, const NiPoint3& position) {
+    unsigned crc;
+    BSCRC32_GenerateCRC_uint64(crc, reinterpret_cast<uint64_t>(key.pData), 0);
+    const unsigned hash = crc;
+    NoOpPreviousValueFunctor handler;
+    while (!BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_NoOpPreviousValueFunctor(this, entries, hash, key, position, handler))
+        BSTScatterTableBase_Rehash_BSFixedString_NiPoint3(this);
+}
+
+struct PositionMap {
+    void* traits;
+    PositionKernel kernel;
+    static void* operator new(size_t size) throw() { return AllocateDefaultAlignedBytes(size); }
+    PositionMap() {
+        kernel.capacity = 0;
+        kernel.freeCount = 0;
+        kernel.freeOffset = 0;
+        kernel.sentinel = reinterpret_cast<PositionEntry*>(&BSTScatterTableKernel_deadbeef_BSFixedString_NiPoint3);
+        kernel.entries = 0;
+    }
+
+};
+struct lambda_7ea81543200614987cce10756ce56dcb {
+    VertexMap*& vertices;
+    VertexBlend& blend;
+    NiPoint3& position;
+    PositionMap*& positions;
+    unsigned operator()(NiAVObject* apObj) const;
+};
+
+// src: PC_PDB_2019 0x1405c2740
+unsigned lambda_7ea81543200614987cce10756ce56dcb::operator()(NiAVObject* apObj) const {
+    if (apObj) {
+        const char* cname = BSFixedString_QString(&apObj->m_kName);
+        if (cname) {
+            size_t length = strlen(cname);
+            if (length > 5 && !_stricmp(cname + length - 5, str_skin)) {
+                BSFixedString name;
+                BSFixedString_ctor_char(&name, cname);
+                const NiPoint3* value;
+                if (vertices->Get(name, value)) {
+                    TESNPC_lambda_ded00be0_operator_call(&blend, name, value);
+                    if (position != NiPoint3_UNIT_ALL) {
+                        if (!positions)
+                            positions = new PositionMap;
+                        positions->kernel.SetAt(name, position);
+                    }
+                }
+                BSFixedString_dtor(&name);
+            }
+        }
+    }
+    return 0;
+}
+}   // namespace ns_TESNPC_lambda_7ea81543_operator_call
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
 // @f4 0x1405cfe90
 namespace ns_BGSCharacterMorph_Transform_GetIsIdentity {
@@ -1209,7 +1334,7 @@ public:
     }
 };
 
-extern "C" const NiPoint3 NiPoint3_ZERO_2; // NiPoint3::ZERO
+extern "C" const NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO
 
 namespace BGSCharacterMorph {
 struct Transform {
@@ -1223,7 +1348,7 @@ struct Transform {
 // src: PC_PDB_2019 0x1405cfe90
 bool Transform::GetIsIdentity() const
 {
-    return NiPoint3_ZERO_2 == translation && NiPoint3_ZERO_2 == rotation && NiPoint3_ZERO_2 == scale;
+    return NiPoint3_ZERO == translation && NiPoint3_ZERO == rotation && NiPoint3_ZERO == scale;
 }
 }
 }   // namespace ns_BGSCharacterMorph_Transform_GetIsIdentity

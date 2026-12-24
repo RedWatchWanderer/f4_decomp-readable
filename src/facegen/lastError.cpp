@@ -7,24 +7,27 @@
 #include <string>
 #include <sstream>
 #include <stdlib.h>
+#include <xmmintrin.h>
+#include <emmintrin.h>
+#include <new>
 
 // @f4 0x14292da50
 namespace ns_futSetLastError {
 enum FutErrorCodeE : int { FUT_ERROR_NONE = 0 };
-extern int lastError_lastError;
+extern int lastError;
 extern char lastError_txt_0;
-void fr2Assert_char_int(const char* file, int line);
+void fr2Assert(const char* file, int line);
 void FreeDefaultAlignedAllocation(void* block);
 // src: PC_PDB_2019 0x14292da50
 void futSetLastError(FutErrorCodeE err, std::basic_string<char, std::char_traits<char>, std::allocator<char> > txt)
 {
     {
-        if (lastError_lastError == 0)
+        if (lastError == 0)
         {
             uint64_t n = *(uint64_t*)((uint8_t*)&txt + 0x10);
-            lastError_lastError = err;
+            lastError = err;
             if ((uint32_t)n >= 0x100)
-                fr2Assert_char_int("lastError.cpp", 0x44);
+                fr2Assert("lastError.cpp", 0x44);
             uint32_t len = (uint32_t)n < 0x100 ? (uint32_t)n : 0xff;
             const char* src = *(uint64_t*)((uint8_t*)&txt + 0x18) >= 0x10 ? *(const char**)&txt : (const char*)&txt;
             memcpy(&lastError_txt_0, src, len);
@@ -47,81 +50,81 @@ struct FutErrorC
     char text[1];
 };
 
-extern FutErrorC lastError_lastError;
+extern FutErrorC lastError;
 
 // src: PC_PDB_2019 0x14292db10
 FutErrorCodeE futGetLastError(std::string& txt)
 {
-    txt.assign(lastError_lastError.text);
-    return lastError_lastError.code;
+    txt.assign(lastError.text);
+    return lastError.code;
 }
 }   // namespace ns_futGetLastError
 
 // @f4 0x14292db60
 namespace ns_futGetLastErrorMessage {
-void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(void* message, const char* text, size_t length);
-void std_basic_string_char_std_char_traits_char_std_allocator_char_append_char_u_int64(void* message, const char* text, size_t length);
+void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(void* message, const char* text, size_t length);
+void std_basic_string_char_std_char_traits_char_std_allocator_char_append_jsoncpp(void* message, const char* text, size_t length);
 
-extern const char string_859[];  // " : "
-extern int lastError_lastError;          // lastError.code
+extern const char str_empty_40[];  // " : "
+extern int lastError;          // lastError.code
 extern char lastError_txt_0[];       // lastError.txt
 
 bool futGetLastErrorMessage(std::string& txt)  // src: PC_PDB_2019 0x14292db60
 {
-    switch (lastError_lastError)
+    switch (lastError)
     {
     case 0:
-        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(&txt, "No errors", 9);
+        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&txt, "No errors", 9);
         break;
     case 1:
-        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(&txt, "File corrupt", 12);
+        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&txt, "File corrupt", 12);
         break;
     case 2:
-        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(&txt, "File of incorrect type", 22);
+        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&txt, "File of incorrect type", 22);
         break;
     case 3:
-        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(&txt, "File not found", 14);
+        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&txt, "File not found", 14);
         break;
     case 4:
-        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(&txt, "File not readable", 17);
+        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&txt, "File not readable", 17);
         break;
     case 5:
-        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(&txt, "File not writeable", 18);
+        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&txt, "File not writeable", 18);
         break;
     case 6:
-        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(&txt, "File write error", 16);
+        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&txt, "File write error", 16);
         break;
     case 7:
-        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(&txt, "File seek error", 15);
+        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&txt, "File seek error", 15);
         break;
     case 8:
-        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(&txt, "OpenGL initialization error", 27);
+        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&txt, "OpenGL initialization error", 27);
         break;
     case 9:
-        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(&txt, "Cannot load incompatible model", 30);
+        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&txt, "Cannot load incompatible model", 30);
         break;
     case 10:
-        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(&txt, "Out of memory", 13);
+        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&txt, "Out of memory", 13);
         break;
     case 11:
-        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(&txt, "Error", 5);
+        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&txt, "Error", 5);
         break;
     case 12:
-        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(&txt, "Dimension of the image is not power of 2", 40);
+        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&txt, "Dimension of the image is not power of 2", 40);
         break;
     default:
-        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(&txt, "Undocumented error", 18);
+        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&txt, "Undocumented error", 18);
         break;
     }
 
-    if (lastError_lastError == 0)
+    if (lastError == 0)
         return true;
 
     size_t iLen = (size_t)-1;
     size_t iEnd = strlen(lastError_txt_0);
     if (iEnd != 0)
     {
-        std_basic_string_char_std_char_traits_char_std_allocator_char_append_char_u_int64(&txt, string_859, 3);
+        std_basic_string_char_std_char_traits_char_std_allocator_char_append_jsoncpp(&txt, str_empty_40, 3);
         if (lastError_txt_0[0] == 0)
         {
             iLen = 0;
@@ -130,7 +133,7 @@ bool futGetLastErrorMessage(std::string& txt)  // src: PC_PDB_2019 0x14292db60
         {
             iLen = strlen(lastError_txt_0);
         }
-        std_basic_string_char_std_char_traits_char_std_allocator_char_append_char_u_int64(&txt, lastError_txt_0, iLen);
+        std_basic_string_char_std_char_traits_char_std_allocator_char_append_jsoncpp(&txt, lastError_txt_0, iLen);
     }
     return false;
 }
@@ -203,7 +206,7 @@ namespace std
 	typedef basic_string<char, char_traits<char>, allocator<char> > string;
 }
 
-extern int lastError_lastError;
+extern int lastError;
 
 bool futGetLastErrorMessage(std::string& a1);
 void fr2Error(const char* a1, int a2, const char* a3);
@@ -233,7 +236,7 @@ struct LocalString
 // src: PC_PDB_2019 0x14292ddc0
 void futAssertLastError()
 {
-	if (lastError_lastError != 0)
+	if (lastError != 0)
 	{
 		{
 			LocalString str;
@@ -244,6 +247,61 @@ void futAssertLastError()
 	}
 }
 }   // namespace ns_futAssertLastError
+
+// @f4 0x142b50ae0
+namespace ns_init_std_Error_objects_int_Generic_object_lastError {
+void atexit_atonexit(void (*)());
+void atexit_std_Error_objects_int_Generic_object_lastError();
+
+void init_std_Error_objects_int_Generic_object_lastError()
+{
+    atexit_atonexit(atexit_std_Error_objects_int_Generic_object_lastError);
+}
+}   // namespace ns_init_std_Error_objects_int_Generic_object_lastError
+
+// @f4 0x142b50af0
+namespace ns_init_std_Error_objects_int_Iostream_object_lastError {
+void atexit_std_Error_objects_int_Iostream_object_lastError();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_std_Error_objects_int_Iostream_object_lastError()
+{
+    atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_lastError);
+}
+}   // namespace ns_init_std_Error_objects_int_Iostream_object_lastError
+
+// @f4 0x142b50b00
+namespace ns_init_std_Error_objects_int_System_object_lastError {
+void atexit_std_Error_objects_int_System_object_lastError();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_std_Error_objects_int_System_object_lastError()
+{
+    atexit_atonexit(atexit_std_Error_objects_int_System_object_lastError);
+}
+}   // namespace ns_init_std_Error_objects_int_System_object_lastError
+
+// @f4 0x142b50b10
+namespace ns_init_std_num_put_id_char_lastError {
+extern void* std_num_put_id_char;
+
+void init_std_num_put_id_char_lastError()
+{
+    std_num_put_id_char = 0;
+}
+}   // namespace ns_init_std_num_put_id_char_lastError
+
+// @f4 0x142b50b20
+namespace ns_init_std_num_put_id_wchar_t_lastError {
+extern void* std_num_put_id_wchar_t;
+
+void init_std_num_put_id_wchar_t_lastError()
+{
+    std_num_put_id_wchar_t = 0;
+}
+}   // namespace ns_init_std_num_put_id_wchar_t_lastError
 
 // @f4 0x142c0be50
 namespace ns_atexit_std_Error_objects_int_Generic_object_lastError {

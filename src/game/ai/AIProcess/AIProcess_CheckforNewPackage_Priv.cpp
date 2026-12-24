@@ -18,7 +18,7 @@ extern PROCEDURE AIProcess_GetProcedureThatIsRunning(AIProcess const *self);
 extern bool TESPackage_GetUnlockDoorsAtEnd(TESPackage *self);
 extern bool AIProcess_SetCurrentPackageFromSchedule(AIProcess *self, class Actor *apActor);
 extern void AIProcess_ClearTarget_MiddleHigh(AIProcess *self);
-extern void TESDataHandler_EnumReferencesCloseToPoint_TESDataHandler(TESDataHandler *self,
+extern void TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(TESDataHandler *self,
                           class TESObjectCELL *apPoint1Cell,
                           NiPoint3 const &aPoint1, float afRadius1,
                           NiPoint3 const &aPoint2, float afRadius2,
@@ -83,9 +83,9 @@ struct ActorMethods {
 };
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 extern Actor *pPlayer_2;
-extern Calendar *BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
 extern const int *Procedure_Action[];
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 namespace AIProcessUtils {
 bool UnLockDoorsatLocation(TESObjectREFR *, __int64);
 }
@@ -128,15 +128,15 @@ static inline int procedure(AIProcess *process, const TESPackage *pack) {
   return Procedure_Action[type][AIProcess_GetProcedureIndexRunning(process)];
 }
 static __forceinline void unlockDoors(Actor *actor) {
-  TESDataHandler_EnumReferencesCloseToPoint_TESDataHandler(
-      BSTSingletonSDMBase_pinstanceS_17, actor->pParentCell, actor->data.Location, 5000.0f,
+  TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(
+      BSTSingletonSDMBase_pinstanceS_TESDataHandler, actor->pParentCell, actor->data.Location, 5000.0f,
       actor->data.Location, 5000.0f,
       &AIProcessUtils::UnLockDoorsatLocation,
       reinterpret_cast<__int64>(actor));
 }
 static __forceinline void rememberRunOnce(Actor *actor, TESPackage *pack) {
   if (TESPackage_GetOncePerDay(pack))
-    Actor_SetRunOnceExtraPackage(actor, pack, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_34));
+    Actor_SetRunOnceExtraPackage(actor, pack, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
 }
 static __forceinline void releaseNode(ObjectListNode *node) {
   node->m_pkNext = 0;
@@ -172,7 +172,7 @@ static __forceinline void removeItem(ObjectListNode *head,
 // The process arrives in rcx. Its shared declaration omits this private method.
 // src: PC_PDB_2019 0x140e2f1c0
 bool CheckforNewPackage_Priv(AIProcess *process, Actor *apActor, bool abFlag) {
-  float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34);
+  float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
   TESPackage *old = process->CurrentPackage.pPackage;
   if (!abFlag && Actor_IsAlarmed(apActor))
     return false;

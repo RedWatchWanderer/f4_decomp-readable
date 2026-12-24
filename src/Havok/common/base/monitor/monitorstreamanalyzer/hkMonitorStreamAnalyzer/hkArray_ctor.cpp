@@ -5,16 +5,16 @@
 extern hkContainerTempAllocator::Allocator hkContainerTempAllocator_s_alloc; // hkContainerTempAllocator::s_alloc
 
 // hkContainerTempAllocator with its allocator reached through the placeholder (s_alloc is not in the symbol map)
-struct TempAllocator_141aa5e10
+struct TempAllocator
 {
     hkMemoryAllocator& get(const void*) { return hkContainerTempAllocator_s_alloc; }
 };
 
-struct hkMonitorStreamAnalyzer_TimerCollector_141aa5e10
+struct LocalHkMonitorStreamAnalyzer_TimerCollector
 {
     char data[0x60];
     hkArray<int, hkContainerHeapAllocator> m_children; // +0x60
     char data70[0x40];
 };
 
-template hkArray<hkMonitorStreamAnalyzer_TimerCollector_141aa5e10, TempAllocator_141aa5e10>::hkArray(int);
+template hkArray<LocalHkMonitorStreamAnalyzer_TimerCollector, TempAllocator>::hkArray(int);

@@ -280,13 +280,13 @@ public:
     volatile long refCount;
 };
 
-extern unsigned char BSTSingletonSDMBase_pinstanceS_3[];
+extern unsigned char BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries' // src: PDB 1.10.155
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectionListener()
 {
     int count = 0x1FFFFF;
-    unsigned char* entry = BSTSingletonSDMBase_pinstanceS_3;
+    unsigned char* entry = BSTSingletonSDMBase_pinstanceS_Pathing;
     do
     {
         entry -= 0x10;

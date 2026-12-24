@@ -269,14 +269,14 @@ public:
 class BSGFxFunctionBase;
 
 extern "C" {
-    void BSTArray_dtor_HUDMessages_9(void* apArray);
+    void BSTArray_dtor_BSGFxFunctionBase(void* apArray);
 }
 
 class BSGFxObject : public Scaleform::GFx::Value {
 public:
     BSGFxObject();
     __forceinline ~BSGFxObject() {
-        BSTArray_dtor_HUDMessages_9(&functionsAlloc);
+        BSTArray_dtor_BSGFxFunctionBase(&functionsAlloc);
     }
     bool Invoke(const char* apMemberName, Scaleform::GFx::Value* apResult, const Scaleform::GFx::Value* apArgs, unsigned int auiNumArgs);
     void SetMemberString(const char* apMemberName, const char* apValue);
@@ -389,8 +389,8 @@ public:
     BSTEventSource<Event> source;
 };
 }
-extern BSTGlobalEvent::EventSource<ButtonBarMenuUpdateEvent>* BSTSingletonSDMBase_pinstanceS_253;
-extern BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent>* BSTSingletonSDMBase_pinstanceS_191;
+extern BSTGlobalEvent::EventSource<ButtonBarMenuUpdateEvent>* BSTSingletonSDMBase_pinstanceS_ButtonBarMenuUpdateEvent;
+extern BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent;
 
 template <class Value> class OptionalEventValue {
 public:
@@ -413,8 +413,8 @@ template <class Event> class BSTValueEventSink;
 template <> class BSTValueEventSink<SaveLoadMessageStringEvent> : public BSTEventSink<SaveLoadMessageStringEvent> {
 public:
     virtual ~BSTValueEventSink() {
-        if (BSTSingletonSDMBase_pinstanceS_191)
-            BSTSingletonSDMBase_pinstanceS_191->source.UnregisterSink(this);
+        if (BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent)
+            BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent->source.UnregisterSink(this);
     }
 
 private:
@@ -480,8 +480,8 @@ private:
 
 // src: PC_PDB_2019 0x140b05c90
 ButtonBarMenu::~ButtonBarMenu() {
-    if (BSTSingletonSDMBase_pinstanceS_253)
-        BSTSingletonSDMBase_pinstanceS_253->source.UnregisterSink(this);
+    if (BSTSingletonSDMBase_pinstanceS_ButtonBarMenuUpdateEvent)
+        BSTSingletonSDMBase_pinstanceS_ButtonBarMenuUpdateEvent->source.UnregisterSink(this);
 }
 }   // namespace ns_ButtonBarMenu_dtor
 
@@ -590,9 +590,9 @@ public:
     bool IsMenuVisible(const BSFixedString& menu);
 };
 // The menu system singleton.  src: PC_PDB_2019 (UI* pinstanceS)
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 // The menu system.  src: reasoned
-inline UI* GetUI() { return BSTSingletonSDMBase_pinstanceS_26; }
+inline UI* GetUI() { return BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer; }
 
 // The queue of messages to menus.  src: PC_PDB_2019 (class name)
 class UIMessageQueue {
@@ -601,9 +601,9 @@ public:
     bool HasMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type) const;
 };
 // The message queue singleton.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 // The message queue.  src: reasoned
-inline UIMessageQueue* GetMessageQueue() { return BSTSingletonSDMBase_pinstanceS_35; }
+inline UIMessageQueue* GetMessageQueue() { return BSTSingletonSDMBase_pinstanceS_UIMessageQueue; }
 
 // The game's helpers for menus.  src: PC_PDB_2019 (namespace name)
 namespace UIUtils {
@@ -778,7 +778,7 @@ void ButtonBarMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
 }   // namespace ns_ButtonBarMenu_AdvanceMovie
 
 // @f4 0x140b06c00
-namespace ns_BSGFxObject_make_unique_ptr_ButtonBarMenu {
+namespace ns_BSGFxObject_make_unique_ptr_BSGFxDisplayObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
 public:
@@ -1025,7 +1025,7 @@ void BSGFxObject::make_unique_ptr<BSGFxDisplayObject, BSGFxShaderFXTarget, char[
 {
     pointer = std::unique_ptr<BSGFxDisplayObject>(new BSGFxDisplayObject(first, second));
 }
-}   // namespace ns_BSGFxObject_make_unique_ptr_ButtonBarMenu
+}   // namespace ns_BSGFxObject_make_unique_ptr_BSGFxDisplayObject
 
 // @f4 0x140b06da0
 namespace ns_BSGFxObject_make_unique_ptr_BSGFxShaderFXTarget_Scaleform_GFx_Value {
@@ -1557,7 +1557,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<ButtonBarMenuUpdateEvent>* BSTSingletonSDMBase_pinstanceS_253;
+extern BSTGlobalEvent::EventSource<ButtonBarMenuUpdateEvent>* BSTSingletonSDMBase_pinstanceS_ButtonBarMenuUpdateEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1599,7 +1599,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_253 = static_cast<BSTGlobalEvent::EventSource<ButtonBarMenuUpdateEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_ButtonBarMenuUpdateEvent = static_cast<BSTGlobalEvent::EventSource<ButtonBarMenuUpdateEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -1680,25 +1680,25 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
     ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign_BSFixedString(other); }
+    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
 
     // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS& other);
+    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
 
     // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS& other);
+    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 
@@ -1746,7 +1746,7 @@ public:
 }
 
 // The global source of SaveLoadMessageStringEvent, when it exists.  src: reasoned
-extern BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent>* BSTSingletonSDMBase_pinstanceS_191;
+extern BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent;
 
 // Receives a value event and keeps the latest value.  src: RTTI
 template <class Event>
@@ -1768,8 +1768,8 @@ public:
 template <>
 BSTValueEventSink<SaveLoadMessageStringEvent>::~BSTValueEventSink()
 {
-    if (BSTSingletonSDMBase_pinstanceS_191) {
-        BSTSingletonSDMBase_pinstanceS_191->source.UnregisterSink(this);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent->source.UnregisterSink(this);
     }
 }
 }   // namespace ns_BSTValueEventSink_SaveLoadMessageStringEvent_dtor
@@ -1914,12 +1914,12 @@ public:
 };
 
 // BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent>'s singleton pointer
-extern BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent>* BSTSingletonSDMBase_pinstanceS_191;
+extern BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent;
 
 template <>
 inline BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent>* BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent>::GetInstance()
 {
-    return BSTSingletonSDMBase_pinstanceS_191;
+    return BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent;
 }
 
 template <class Event>
@@ -2092,12 +2092,12 @@ public:
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

@@ -50,7 +50,7 @@ extern CryptDecodeObjectFunc pfnCryptDecodeObject;   // Crypt32's CryptDecodeObj
 
 // GetTimeStampSignerInfo (src: PC_PDB_2019 0x14296de20, function, parameter and local names): file-static in the
 // original; the shared map does not name it, so it is defined under its placeholder with external linkage (RULING 27.1)
-int GetTimeStampSignerInfo_nvSecureLoadLibrary(_CMSG_SIGNER_INFO* pSignerInfo, _CMSG_SIGNER_INFO** pCounterSignerInfo)
+int GetTimeStampSignerInfo(_CMSG_SIGNER_INFO* pSignerInfo, _CMSG_SIGNER_INFO** pCounterSignerInfo)
 {
     int bResult;
     int bReturn = 0;

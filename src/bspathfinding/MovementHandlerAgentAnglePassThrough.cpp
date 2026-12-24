@@ -6,6 +6,61 @@
 #include <DirectXMath.h>
 #include <intrin.h>
 
+// @f4 0x142547f30
+namespace ns_MovementHandlerAgentAnglePassThrough_ctor {
+extern void* MovementHandlerAgentAnglePassThrough_vftable_MovementAgent[];
+extern void* MovementHandlerAgentAnglePassThrough_vftable_IMovementHandlerAgent[];
+void MovementHandlerAgent_ctor(void* apThis);
+
+void** MovementHandlerAgentAnglePassThrough_ctor(void** apThis)
+{
+	MovementHandlerAgent_ctor(apThis);
+	apThis[0] = MovementHandlerAgentAnglePassThrough_vftable_MovementAgent;
+	apThis[3] = MovementHandlerAgentAnglePassThrough_vftable_IMovementHandlerAgent;
+	return apThis;
+}
+}   // namespace ns_MovementHandlerAgentAnglePassThrough_ctor
+
+// @f4 0x142547f70
+namespace ns_MovementHandlerAgentAnglePassThrough_GetAgentType {
+extern int S4_MovementHandlerAgentAnglePassThrough;
+extern unsigned char typeString_MovementHandlerAgentAnglePassThrough[];
+void BSFixedString_ctor_char(void*, const char*);
+void atexit_atonexit(void (*)());
+void atexit_MovementHandlerAgentAnglePassThrough_QClassAgentType_typeString();
+
+void* MovementHandlerAgentAnglePassThrough_GetAgentType()
+{
+    if ((S4_MovementHandlerAgentAnglePassThrough & 1) == 0)
+    {
+        S4_MovementHandlerAgentAnglePassThrough = S4_MovementHandlerAgentAnglePassThrough | 1;
+        BSFixedString_ctor_char(typeString_MovementHandlerAgentAnglePassThrough, "Angle Pass Through");
+        atexit_atonexit(atexit_MovementHandlerAgentAnglePassThrough_QClassAgentType_typeString);
+    }
+    return typeString_MovementHandlerAgentAnglePassThrough;
+}
+}   // namespace ns_MovementHandlerAgentAnglePassThrough_GetAgentType
+
+// @f4 0x142547fd0
+namespace ns_MovementHandlerAgentAnglePassThrough_QClassAgentType {
+extern int S4_MovementHandlerAgentAnglePassThrough;
+extern unsigned char typeString_MovementHandlerAgentAnglePassThrough[];
+void BSFixedString_ctor_char(void*, const char*);
+void atexit_atonexit(void (*)());
+void atexit_MovementHandlerAgentAnglePassThrough_QClassAgentType_typeString();
+
+void* MovementHandlerAgentAnglePassThrough_QClassAgentType()
+{
+    if ((S4_MovementHandlerAgentAnglePassThrough & 1) == 0)
+    {
+        S4_MovementHandlerAgentAnglePassThrough = S4_MovementHandlerAgentAnglePassThrough | 1;
+        BSFixedString_ctor_char(typeString_MovementHandlerAgentAnglePassThrough, "Angle Pass Through");
+        atexit_atonexit(atexit_MovementHandlerAgentAnglePassThrough_QClassAgentType_typeString);
+    }
+    return typeString_MovementHandlerAgentAnglePassThrough;
+}
+}   // namespace ns_MovementHandlerAgentAnglePassThrough_QClassAgentType
+
 // @f4 0x142548030
 namespace ns_MovementHandlerAgentAnglePassThrough_GetAgentSaveType {
 // Returns a fixed byte-sized constant.
@@ -61,7 +116,7 @@ struct AnglePassContext {
     AnglePassOutput* output;          // 08
 };
 
-float MovementUtils_ComputeRotationFromDelta_float_float_float(float value, float limit, float rate);  // limits one angle
+float MovementUtils_ComputeRotationFromDelta(float value, float limit, float rate);  // limits one angle
 
 // src: RTTI (.?AVMovementHandlerAgentAnglePassThrough@@; the owner pointer sits just before this part)
 struct AnglePassThroughView {
@@ -76,8 +131,8 @@ void MovementHandlerAgentAnglePassThrough_UpdateSmallDelta(void* handler, AngleP
     AnglePassThroughView* view = reinterpret_cast<AnglePassThroughView*>(static_cast<char*>(handler) - 8);
     AnglePassPoint3 angles;
     view->owner->GetAngles(angles);
-    context->output->z = MovementUtils_ComputeRotationFromDelta_float_float_float(angles.z, context->parameters->limitZ, context->parameters->unkC4);
-    context->output->x = MovementUtils_ComputeRotationFromDelta_float_float_float(angles.x, context->parameters->limitX, context->parameters->unkC4);
+    context->output->z = MovementUtils_ComputeRotationFromDelta(angles.z, context->parameters->limitZ, context->parameters->unkC4);
+    context->output->x = MovementUtils_ComputeRotationFromDelta(angles.x, context->parameters->limitX, context->parameters->unkC4);
 }
 }   // namespace ns_MovementHandlerAgentAnglePassThrough_UpdateSmallDelta
 
@@ -115,7 +170,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -125,7 +180,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -140,7 +195,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<MovementAgent>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(key, creator);
+        BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
     }
 };
 
@@ -186,7 +241,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -196,7 +251,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -210,7 +265,7 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentAnglePassThrough, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<MovementAgent>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(key, creator);
+    BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentAnglePassThrough
 
@@ -234,23 +289,23 @@ struct AutoRegisterMovementAgentCreator
 };
 
 // vftables of the base and derived AutoRegisterFactory/AutoRegisterMovementAgentCreator specializations.
-extern char AutoRegisterFactory_vftable_589[];    // src: PDB 1.10.155 — AutoRegisterFactory vftable
-extern char AutoRegisterMovementAgentCreator_vftable_20[];    // src: PDB 1.10.155 — AutoRegisterMovementAgentCreator vftable
+extern char AutoRegisterFactory_vftable_MovementHandlerAgentAnglePassThrough[];    // src: PDB 1.10.155 — AutoRegisterFactory vftable
+extern char AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentAnglePassThrough[];    // src: PDB 1.10.155 — AutoRegisterMovementAgentCreator vftable
 
-extern "C" FactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();                                   // src: PDB 1.10.155 — QInstance
-extern "C" void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(void* table, const BSFixedString* id, AutoRegisterMovementAgentCreator** outCreator); // src: PDB 1.10.155 — SetAtImpl
+extern "C" FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();                                   // src: PDB 1.10.155 — QInstance
+extern "C" void BSTScatterTableBase_SetAtImpl_MovementAgent(void* table, const BSFixedString* id, AutoRegisterMovementAgentCreator** outCreator); // src: PDB 1.10.155 — SetAtImpl
 extern "C" void MovementAgent_RegisterSaveType(unsigned char saveType, const BSFixedString* id); // src: PDB 1.10.155 — RegisterSaveType
 
 // AutoRegisterMovementAgentCreator<MovementHandlerAgentAnglePassThrough>::AutoRegisterMovementAgentCreator // src: PDB 1.10.155
 AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentAnglePassThrough(const BSFixedString* arIdentifier, unsigned char aucSaveType)
 {
     AutoRegisterMovementAgentCreator* registeredCreator = this;
-    this->vftable = &AutoRegisterFactory_vftable_589;
+    this->vftable = &AutoRegisterFactory_vftable_MovementHandlerAgentAnglePassThrough;
 
-    FactoryManager* instance = BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(&instance->factories, arIdentifier, &registeredCreator);
+    FactoryManager* instance = BSTSingletonImplicit_QInstance_MovementAgent();
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&instance->factories, arIdentifier, &registeredCreator);
 
-    this->vftable = &AutoRegisterMovementAgentCreator_vftable_20;
+    this->vftable = &AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentAnglePassThrough;
     MovementAgent_RegisterSaveType(aucSaveType, arIdentifier);
     return this;
 }
@@ -430,9 +485,9 @@ void MemoryManager_UpdateInitState(void* manager, int* initState);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
 // src: RTTI vtable ??_7MovementHandlerAgentAnglePassThrough@@6B@
-extern const void* const MovementHandlerAgentAnglePassThrough_vftable[];
+extern const void* const MovementHandlerAgentAnglePassThrough_vftable_MovementAgent[];
 // src: RTTI vtable ??_7MovementHandlerAgentAnglePassThrough@@6BIMovementHandlerAgent@@@
-extern const void* const MovementHandlerAgentAnglePassThrough_vftable_2[];
+extern const void* const MovementHandlerAgentAnglePassThrough_vftable_IMovementHandlerAgent[];
 
 // MovementHandlerAgentAnglePassThrough (src: RTTI), 0x20 bytes
 struct MovementHandlerAgentAnglePassThrough {
@@ -452,8 +507,8 @@ MovementHandlerAgentAnglePassThrough* CreateMovementHandlerAgentAnglePassThrough
     MovementHandlerAgentAnglePassThrough* object = static_cast<MovementHandlerAgentAnglePassThrough*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MovementHandlerAgentAnglePassThrough), 0, false));
     if (object) {
         MovementHandlerAgent_ctor(object);
-        object->vtable = MovementHandlerAgentAnglePassThrough_vftable;
-        object->vtableIMovementHandlerAgent = MovementHandlerAgentAnglePassThrough_vftable_2;
+        object->vtable = MovementHandlerAgentAnglePassThrough_vftable_MovementAgent;
+        object->vtableIMovementHandlerAgent = MovementHandlerAgentAnglePassThrough_vftable_IMovementHandlerAgent;
         return object;
     }
     return 0;
@@ -479,3 +534,82 @@ void BSTDerivedCreator_Destroy_MovementHandlerAgentAnglePassThrough(void*, Movem
 }
 }   // namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentAnglePassThrough
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
+
+// @f4 0x142b3e380
+namespace ns_init_DEG_15_MovementHandlerAgentAnglePassThrough {
+extern float DEG_1_MovementHandlerAgentAnglePassThrough;
+extern float real_41700000;
+extern float DEG_15_MovementHandlerAgentAnglePassThrough;
+
+void init_DEG_15_MovementHandlerAgentAnglePassThrough()
+{
+	DEG_15_MovementHandlerAgentAnglePassThrough = real_41700000 * DEG_1_MovementHandlerAgentAnglePassThrough;
+}
+}   // namespace ns_init_DEG_15_MovementHandlerAgentAnglePassThrough
+
+// @f4 0x142b3e3a0
+namespace ns_init_DEG_1_MovementHandlerAgentAnglePassThrough {
+extern float DEG_TO_RAD_MovementHandlerAgentAnglePassThrough;
+extern float DEG_1_MovementHandlerAgentAnglePassThrough;
+
+void init_DEG_1_MovementHandlerAgentAnglePassThrough()
+{
+    DEG_1_MovementHandlerAgentAnglePassThrough = DEG_TO_RAD_MovementHandlerAgentAnglePassThrough;
+}
+}   // namespace ns_init_DEG_1_MovementHandlerAgentAnglePassThrough
+
+// @f4 0x142b3e4e0
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentAnglePassThrough {
+extern float DEG_15_MovementHandlerAgentAnglePassThrough;
+extern float fMaxAngleToConsiderForwardC_MovementHandlerAgentAnglePassThrough;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentAnglePassThrough()
+{
+    fMaxAngleToConsiderForwardC_MovementHandlerAgentAnglePassThrough = DEG_15_MovementHandlerAgentAnglePassThrough;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentAnglePassThrough
+
+// @f4 0x142b3e500
+namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentAnglePassThrough {
+extern float DEG_1_MovementHandlerAgentAnglePassThrough;
+extern float fSmallAngleS_MovementHandlerAgentAnglePassThrough;
+
+void init_Movement_Constants_fSmallAngleS_MovementHandlerAgentAnglePassThrough()
+{
+    fSmallAngleS_MovementHandlerAgentAnglePassThrough = DEG_1_MovementHandlerAgentAnglePassThrough;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentAnglePassThrough
+
+// @f4 0x142b3e520
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentAnglePassThrough {
+extern float DEG_1_MovementHandlerAgentAnglePassThrough;
+extern float fSmallAngleSpeedS_MovementHandlerAgentAnglePassThrough;
+
+void init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentAnglePassThrough()
+{
+    fSmallAngleSpeedS_MovementHandlerAgentAnglePassThrough = DEG_1_MovementHandlerAgentAnglePassThrough;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentAnglePassThrough
+
+// @f4 0x142c03a00
+namespace ns_atexit_autoRegisterMovementHandlerAgentAnglePassThrough {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char IBSTCreator_MovementAgent_vftable;
+extern void* autoRegisterMovementHandlerAgentAnglePassThrough;
+
+void atexit_autoRegisterMovementHandlerAgentAnglePassThrough()
+{
+    autoRegisterMovementHandlerAgentAnglePassThrough = &IBSTCreator_MovementAgent_vftable;
+}
+}   // namespace ns_atexit_autoRegisterMovementHandlerAgentAnglePassThrough
+
+// @f4 0x142c03a10
+namespace ns_atexit_MovementHandlerAgentAnglePassThrough_QClassAgentType_typeString {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char typeString_MovementHandlerAgentAnglePassThrough;
+void BSFixedString_dtor(void *object);
+
+void atexit_MovementHandlerAgentAnglePassThrough_QClassAgentType_typeString() { BSFixedString_dtor(&typeString_MovementHandlerAgentAnglePassThrough); }
+}   // namespace ns_atexit_MovementHandlerAgentAnglePassThrough_QClassAgentType_typeString

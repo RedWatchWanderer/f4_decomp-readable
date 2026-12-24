@@ -80,10 +80,10 @@ struct DescribeVariableTable {
 };
 
 // The function implementation for the object variable description callback.
-extern "C" const DescribeVariableTable std_Func_impl_vftable_208;
+extern "C" const DescribeVariableTable std_Func_impl_vftable_lambda_193429bc;
 
 struct DescribeVariableCallback {
-    DescribeVariableCallback(ObjectVariableDescription desc) : vtable(&std_Func_impl_vftable_208), description(desc) {}
+    DescribeVariableCallback(ObjectVariableDescription desc) : vtable(&std_Func_impl_vftable_lambda_193429bc), description(desc) {}
     const DescribeVariableTable* vtable;
     struct Callable {
         Callable(ObjectVariableDescription desc) : data(desc) {}
@@ -337,7 +337,7 @@ namespace Internal {
         BSFixedString cache;
     };
 }
-extern "C" void BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity_(
+extern "C" void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger_(
     ErrorLogger* logger, const ICachedErrorMessage& message, ErrorLogger::Severity severity);
 }
 
@@ -594,7 +594,7 @@ bool LinkerProcessor::ConvertVarTypeAndValue(const BSFixedString& aType, const B
     bool bResult = true;
     if (!ConvertVariableType(aType, arConvertedType)) {
         const VariableNameText typeError = { aNameFunctor };
-        BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity_(logger, Internal::CachedErrorMessageImpl<VariableNameText>(typeError),
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger_(logger, Internal::CachedErrorMessageImpl<VariableNameText>(typeError),
                                       ErrorLogger::ERR_ERROR);
         bResult = false;
     }
@@ -636,7 +636,7 @@ bool LinkerProcessor::ConvertVarTypeAndValue(const BSFixedString& aType, const B
     }
     default: {
         const VariableNameText valueError = { aNameFunctor };
-        BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity_(logger, Internal::CachedErrorMessageImpl<VariableNameText>(valueError),
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger_(logger, Internal::CachedErrorMessageImpl<VariableNameText>(valueError),
                                       ErrorLogger::ERR_ERROR);
         bResult = false;
         break;
@@ -652,7 +652,7 @@ bool LinkerProcessor::ConvertVarTypeAndValue(const BSFixedString& aType, const B
         if ((!bObjectLike || !arConvertedValue.IsNoneObject()) &&
             arConvertedType.uData != arConvertedValue.GetType().uData) {
             const VariableNameText mismatchError = { aNameFunctor };
-            BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity_(logger, Internal::CachedErrorMessageImpl<VariableNameText>(mismatchError),
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger_(logger, Internal::CachedErrorMessageImpl<VariableNameText>(mismatchError),
                                           ErrorLogger::ERR_ERROR);
             static Variable noneValue;
             arConvertedValue = noneValue;
@@ -681,7 +681,7 @@ BSContainer::ForEachResult lambda_ee10085e1adc088269972a2277eaa01d::operator()(
     if (source.isConst && !aVar.isConst) {
         ObjectVariableDescription error = { &asName, &source };
         ErrorLogger* logger = linker->logger;
-        BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity_(
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger_(
             logger, Internal::CachedVariableError(error), ErrorLogger::ERR_ERROR);
         succeeded = false;
     }

@@ -89,16 +89,16 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 BSTGlobalEvent::EventSource<PlayerAmmoCountEvent >* BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ctor(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<PlayerAmmoCountEvent >* BSTSingletonSDMBase_pinstanceS_135;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_36[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<PlayerAmmoCountEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerAmmoCountEvent[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<PlayerAmmoCountEvent >(BSTEventSink<PlayerAmmoCountEvent >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_135) {
-        BSTSingletonSDMBase_pinstanceS_135 = BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_36, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent = BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerAmmoCountEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_135->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent->RegisterSink(sink);
 }

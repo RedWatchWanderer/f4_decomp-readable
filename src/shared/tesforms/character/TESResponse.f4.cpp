@@ -800,7 +800,7 @@ struct SaveSource
     uint32_t dataSize;   // 2B8
 };
 
-bool TESFile_GetChunkData_void_u_int(SaveSource* a_source, void* a_data, uint32_t a_size);
+bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
 void RESPONSE_DATA_FILE_LoadFrom(void* a_target, VersionedBuffer* a_buffer);
 
 bool TESFile_GetChunkDataStructStream_RESPONSE_DATA_FILE(SaveSource* a_source, void* a_target)
@@ -808,7 +808,7 @@ bool TESFile_GetChunkDataStructStream_RESPONSE_DATA_FILE(SaveSource* a_source, v
     VersionedBuffer buffer(a_source->dataSize);
     buffer.current = buffer.buffer.data;
     buffer.version = a_source->version;
-    const bool result = TESFile_GetChunkData_void_u_int(a_source, buffer.buffer.data, buffer.buffer.size);
+    const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
     if (result) {
         RESPONSE_DATA_FILE_LoadFrom(a_target, &buffer);
     }

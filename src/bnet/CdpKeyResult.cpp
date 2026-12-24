@@ -37,7 +37,7 @@ namespace ns_bnet_CdpKeyResult_dtor {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
 // bnet_CdpKeyResult_dtor is the compiler's destructor for the small-value pair that bnet_Network_ThreadContainer_ctor builds on
-// its stack (bnet_Network_ThreadContainer_ThreadOptions_ctor_bnet_Network_ThreadContainer_ThreadOptions constructs it, this frees it).  src: reasoned name (caller/copy constructors)
+// its stack (bnet_Network_ThreadContainer_ThreadOptions_ctor constructs it, this frees it).  src: reasoned name (caller/copy constructors)
 //
 // Each member is a small vector: begin/end/capacityEnd pointers for a heap block, a 64-bit element
 // count, and an inline buffer that is used while begin == end.  The destructor drops the heap block

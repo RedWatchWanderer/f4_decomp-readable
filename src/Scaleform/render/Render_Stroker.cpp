@@ -6,7 +6,7 @@
 #include <string.h>
 
 // @f4 0x1423855f0
-namespace ns_Scaleform_Alg_LowerBound_Render_Stroker {
+namespace ns_Scaleform_Alg_LowerBound_ArrayUnsafe {
 // A sorted-range container whose data lives at +0x10 and whose element count
 // is stored at +0x8; the comparator walks elements of 0x10 bytes each.
 struct SortedRange {
@@ -17,17 +17,17 @@ struct SortedRange {
 
 typedef bool (*RangeComparator)(const void* item, void* context);
 
-size_t Scaleform_Alg_LowerBoundSliced_Render_Stroker(SortedRange* range, size_t first, size_t last,
+size_t Scaleform_Alg_LowerBoundSliced_ArrayUnsafe(SortedRange* range, size_t first, size_t last,
                      void* context, RangeComparator compare);
 
 // Searches the whole filled range of the container with the supplied comparator.
-size_t Scaleform_Alg_LowerBound_Render_Stroker(SortedRange* range, void* context, RangeComparator compare) {
-    return Scaleform_Alg_LowerBoundSliced_Render_Stroker(range, 0, range->count, context, compare);
+size_t Scaleform_Alg_LowerBound_ArrayUnsafe(SortedRange* range, void* context, RangeComparator compare) {
+    return Scaleform_Alg_LowerBoundSliced_ArrayUnsafe(range, 0, range->count, context, compare);
 }
-}   // namespace ns_Scaleform_Alg_LowerBound_Render_Stroker
+}   // namespace ns_Scaleform_Alg_LowerBound_ArrayUnsafe
 
 // @f4 0x142385610
-namespace ns_Scaleform_Alg_LowerBoundSliced_Render_Stroker {
+namespace ns_Scaleform_Alg_LowerBoundSliced_ArrayUnsafe {
 // A sorted array of 16-byte entries.
 struct SortedEntry
 {
@@ -41,11 +41,11 @@ struct SortedEntryArray
     void* unk08;
     SortedEntry* entries;
 
-    __int64 Scaleform_Alg_LowerBoundSliced_Render_Stroker(__int64 first, __int64 last, const void* target, bool (*less)(const SortedEntry*, const void*));
+    __int64 Scaleform_Alg_LowerBoundSliced_ArrayUnsafe(__int64 first, __int64 last, const void* target, bool (*less)(const SortedEntry*, const void*));
 };
 
 // Binary search for the first index in [first, last) whose entry is not less than target.
-__int64 SortedEntryArray::Scaleform_Alg_LowerBoundSliced_Render_Stroker(__int64 first, __int64 last, const void* target, bool (*less)(const SortedEntry*, const void*))
+__int64 SortedEntryArray::Scaleform_Alg_LowerBoundSliced_ArrayUnsafe(__int64 first, __int64 last, const void* target, bool (*less)(const SortedEntry*, const void*))
 {
     __int64 count = last - first;
     while (0 < count)
@@ -64,7 +64,7 @@ __int64 SortedEntryArray::Scaleform_Alg_LowerBoundSliced_Render_Stroker(__int64 
     }
     return first;
 }
-}   // namespace ns_Scaleform_Alg_LowerBoundSliced_Render_Stroker
+}   // namespace ns_Scaleform_Alg_LowerBoundSliced_ArrayUnsafe
 
 // @f4 0x142385a90
 namespace ns_Scaleform_Render_DashGenerator_ctor {
@@ -371,7 +371,7 @@ Object* Scaleform_Render_Stroker_ctor(Object* apArg1, void* apArg2)
 }   // namespace ns_Scaleform_Render_Stroker_ctor
 
 // @f4 0x142385dc0
-namespace ns_Scaleform_Render_ArrayPaged_operator_index_Render_Stroker {
+namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokeSorter_PathType {
 struct PathEntry;
 
 struct PathSlot {
@@ -386,16 +386,16 @@ struct PagedPathArray {
     PathSlot** pages;
 };
 
-PathSlot* Scaleform_Render_ArrayPaged_operator_index_Render_Stroker(const PagedPathArray* array, size_t index)
+PathSlot* Scaleform_Render_ArrayPaged_operator_index_StrokeSorter_PathType(const PagedPathArray* array, size_t index)
 {
     const size_t page = index / 16;
     const size_t offset = index % 16;
     return &array->pages[page][offset];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Render_Stroker
+}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokeSorter_PathType
 
 // @f4 0x142385de0
-namespace ns_Scaleform_Render_ArrayPaged_operator_index_Render_Stroker_2 {
+namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokeVertex_16_Render_Stroker {
 // One 12-byte entry.  src: reasoned name
 struct Entry {
     char unknown000[0xc];
@@ -406,18 +406,18 @@ struct PagedArray {
     char unknown000[0x20];
     Entry** pages;
 
-    Entry* Scaleform_Render_ArrayPaged_operator_index_Render_Stroker_2(uint64_t index) const;
+    Entry* Scaleform_Render_ArrayPaged_operator_index_StrokeVertex_16_Render_Stroker(uint64_t index) const;
 };
 
 // The entry at the index.
-Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Render_Stroker_2(uint64_t index) const
+Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_StrokeVertex_16_Render_Stroker(uint64_t index) const
 {
     return &pages[index >> 4][index & 15];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Render_Stroker_2
+}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokeVertex_16_Render_Stroker
 
 // @f4 0x142385e00
-namespace ns_Scaleform_Render_ArrayPaged_operator_index_Render_Stroker_3 {
+namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokeVertex_16_Render_Stroker_2 {
 struct Entry12
 {
 	int iA;
@@ -425,15 +425,15 @@ struct Entry12
 	int iC;
 };
 
-Entry12* Scaleform_Render_ArrayPaged_operator_index_Render_Stroker_3(char* apThis, unsigned __int64 auiIndex)
+Entry12* Scaleform_Render_ArrayPaged_operator_index_StrokeVertex_16_Render_Stroker_2(char* apThis, unsigned __int64 auiIndex)
 {
 	return &(*reinterpret_cast<Entry12***>(apThis + 0x20))[auiIndex >> 4][auiIndex & 0xf];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Render_Stroker_3
+}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokeVertex_16_Render_Stroker_2
 
 // @f4 0x142385e20
-namespace ns_Scaleform_Render_ArrayPaged_operator_index_Render_Stroker_4 {
-extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_Render_Stroker_4(void* rcx, uint64_t rdx, uint32_t r8)
+namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokeSorter_VertexType {
+extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_StrokeSorter_VertexType(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint64_t* array = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(rcx) + 0x20);
 
@@ -443,10 +443,10 @@ extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_Render_Stroker_4(
 
     return base_val + (static_cast<uint64_t>(offset_bits) << 4);
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Render_Stroker_4
+}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokeSorter_VertexType
 
 // @f4 0x142385e40
-namespace ns_Scaleform_Render_ArrayUnsafe_operator_index_Render_Stroker {
+namespace ns_Scaleform_Render_ArrayUnsafe_operator_index_StrokeSorter_SortedPathType_Render_Stroker {
 struct Item
 {
     uint8_t unk00[0x10];
@@ -454,21 +454,21 @@ struct Item
 
 struct Object
 {
-    Item* Scaleform_Render_ArrayUnsafe_operator_index_Render_Stroker(uint64_t index) const;
+    Item* Scaleform_Render_ArrayUnsafe_operator_index_StrokeSorter_SortedPathType_Render_Stroker(uint64_t index) const;
 
     uint8_t unk00[0x10];
     Item* items; // 0x10
 };
 
 // The address of the item at the index.
-Item* Object::Scaleform_Render_ArrayUnsafe_operator_index_Render_Stroker(uint64_t index) const
+Item* Object::Scaleform_Render_ArrayUnsafe_operator_index_StrokeSorter_SortedPathType_Render_Stroker(uint64_t index) const
 {
     return &items[index];
 }
-}   // namespace ns_Scaleform_Render_ArrayUnsafe_operator_index_Render_Stroker
+}   // namespace ns_Scaleform_Render_ArrayUnsafe_operator_index_StrokeSorter_SortedPathType_Render_Stroker
 
 // @f4 0x142385e50
-namespace ns_Scaleform_Render_ArrayUnsafe_operator_index_Render_Stroker_2 {
+namespace ns_Scaleform_Render_ArrayUnsafe_operator_index_StrokeSorter_SortedPathType_Render_Stroker_2 {
 struct Item
 {
     uint8_t unk00[0x10];
@@ -476,22 +476,22 @@ struct Item
 
 struct Object
 {
-    Item* Scaleform_Render_ArrayUnsafe_operator_index_Render_Stroker_2(uint64_t index) const;
+    Item* Scaleform_Render_ArrayUnsafe_operator_index_StrokeSorter_SortedPathType_Render_Stroker_2(uint64_t index) const;
 
     uint8_t unk00[0x10];
     Item* items; // 0x10
 };
 
 // The address of the item at the index.
-Item* Object::Scaleform_Render_ArrayUnsafe_operator_index_Render_Stroker_2(uint64_t index) const
+Item* Object::Scaleform_Render_ArrayUnsafe_operator_index_StrokeSorter_SortedPathType_Render_Stroker_2(uint64_t index) const
 {
     return &items[index];
 }
-}   // namespace ns_Scaleform_Render_ArrayUnsafe_operator_index_Render_Stroker_2
+}   // namespace ns_Scaleform_Render_ArrayUnsafe_operator_index_StrokeSorter_SortedPathType_Render_Stroker_2
 
 // @f4 0x142385e60
 namespace ns_Scaleform_Render_StrokeSorter_scalar_deleting_dtor {
-void operator_delete_void(void *object);
+void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *Scaleform_Render_TessBase_vftable;
 
@@ -504,7 +504,7 @@ UnkObject *Scaleform_Render_StrokeSorter_scalar_deleting_dtor(UnkObject *object,
 {
     object->vftable = &Scaleform_Render_TessBase_vftable;
     if (flags & 1)
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     return object;
 }
 }   // namespace ns_Scaleform_Render_StrokeSorter_scalar_deleting_dtor
@@ -1324,52 +1324,52 @@ void Scaleform_Render_Stroker_Clear(Object* apThis)
 }   // namespace ns_Scaleform_Render_Stroker_Clear
 
 // @f4 0x142386860
-namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_Render_Stroker {
+namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_StrokeSorter_PathType {
 class StandInClass {
 public:
-    void Scaleform_Render_ArrayPaged_ClearAndRelease_Render_Stroker();
+    void Scaleform_Render_ArrayPaged_ClearAndRelease_StrokeSorter_PathType();
 };
 
-void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_Render_Stroker()
+void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_StrokeSorter_PathType()
 {
     *(uintptr_t*)(this + 0x18) = 0;
     *(uintptr_t*)(this + 0x10) = 0;
     *(uintptr_t*)(this + 8) = 0;
     *(uintptr_t*)(this + 0x20) = 0;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_Render_Stroker
+}   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_StrokeSorter_PathType
 
 // @f4 0x142386880
-namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_Render_Stroker_2 {
+namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_StrokeVertex {
 class StandInClass {
 public:
-    void Scaleform_Render_ArrayPaged_ClearAndRelease_Render_Stroker_2();
+    void Scaleform_Render_ArrayPaged_ClearAndRelease_StrokeVertex();
 };
 
-void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_Render_Stroker_2()
+void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_StrokeVertex()
 {
     *(uintptr_t*)(this + 0x18) = 0;
     *(uintptr_t*)(this + 0x10) = 0;
     *(uintptr_t*)(this + 8) = 0;
     *(uintptr_t*)(this + 0x20) = 0;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_Render_Stroker_2
+}   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_StrokeVertex
 
 // @f4 0x1423868a0
-namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_Render_Stroker_3 {
+namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_StrokeSorter_VertexType {
 class StandInClass {
 public:
-    void Scaleform_Render_ArrayPaged_ClearAndRelease_Render_Stroker_3();
+    void Scaleform_Render_ArrayPaged_ClearAndRelease_StrokeSorter_VertexType();
 };
 
-void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_Render_Stroker_3()
+void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_StrokeSorter_VertexType()
 {
     *(uintptr_t*)(this + 0x18) = 0;
     *(uintptr_t*)(this + 0x10) = 0;
     *(uintptr_t*)(this + 8) = 0;
     *(uintptr_t*)(this + 0x20) = 0;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_Render_Stroker_3
+}   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_StrokeSorter_VertexType
 
 // @f4 0x1423868c0
 namespace ns_Scaleform_Render_ArrayUnsafe_ClearAndRelease {
@@ -2015,28 +2015,28 @@ void* Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_GetSize(Unk
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_GetSize
 
 // @f4 0x1423878b0
-namespace ns_Scaleform_Render_ArrayPaged_GetSize_Render_Stroker {
+namespace ns_Scaleform_Render_ArrayPaged_GetSize_StrokeSorter_VertexType {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
 };
 
-void* Scaleform_Render_ArrayPaged_GetSize_Render_Stroker(UnkObject* self) {
+void* Scaleform_Render_ArrayPaged_GetSize_StrokeSorter_VertexType(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_Render_Stroker
+}   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_StrokeSorter_VertexType
 
 // @f4 0x1423878c0
-namespace ns_Scaleform_Render_ArrayUnsafe_GetSize_Render_Stroker {
+namespace ns_Scaleform_Render_ArrayUnsafe_GetSize_StrokeSorter {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
 };
 
-void* Scaleform_Render_ArrayUnsafe_GetSize_Render_Stroker(UnkObject* self) {
+void* Scaleform_Render_ArrayUnsafe_GetSize_StrokeSorter(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_Scaleform_Render_ArrayUnsafe_GetSize_Render_Stroker
+}   // namespace ns_Scaleform_Render_ArrayUnsafe_GetSize_StrokeSorter
 
 // @f4 0x1423878d0
 namespace ns_Scaleform_Render_StrokeSorter_GetTrianglesI16 {
@@ -2208,10 +2208,10 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_DashGenerator_GetVertex
 
 // @f4 0x142387ad0
-namespace ns_Scaleform_Render_StrokeSorter_GetVertexCount_void {
+namespace ns_Scaleform_Render_StrokeSorter_GetVertexCount_Render_Stroker {
 // Returns zero.
-int Scaleform_Render_StrokeSorter_GetVertexCount_void() { return 0; }
-}   // namespace ns_Scaleform_Render_StrokeSorter_GetVertexCount_void
+int Scaleform_Render_StrokeSorter_GetVertexCount_Render_Stroker() { return 0; }
+}   // namespace ns_Scaleform_Render_StrokeSorter_GetVertexCount_Render_Stroker
 
 // @f4 0x142387ae0
 namespace ns_Scaleform_Render_Stroker_GetVertexCount {
@@ -2334,7 +2334,7 @@ void Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_PopBack(Coun
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_PopBack
 
 // @f4 0x142387be0
-namespace ns_Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_StrokeSorter_PathType {
+namespace ns_Scaleform_Render_ArrayPaged_PushBack_StrokeSorter_PathType {
 // A segmented array of pointers: 16 items per block.
 struct BlockList {
     void* vftable;       // 00
@@ -2343,23 +2343,23 @@ struct BlockList {
     char pad18[8];
     void*** blocks;      // 20
 
-    void Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_StrokeSorter_PathType(void* const& item);
+    void Scaleform_Render_ArrayPaged_PushBack_StrokeSorter_PathType(void* const& item);
 };
 // Make room for block `block`.
-void Scaleform_Render_ArrayPaged_allocPage_Render_Stroker(BlockList* list, uint64_t block);
+void Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_PathType(BlockList* list, uint64_t block);
 
 // Append `item`, adding a block when the last one is full.
-void BlockList::Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_StrokeSorter_PathType(void* const& item)
+void BlockList::Scaleform_Render_ArrayPaged_PushBack_StrokeSorter_PathType(void* const& item)
 {
     uint64_t block = count >> 4;
     if (block >= blockCount)
     {
-        Scaleform_Render_ArrayPaged_allocPage_Render_Stroker(this, block);
+        Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_PathType(this, block);
     }
     blocks[block][count & 0xf] = item;
     ++count;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_StrokeSorter_PathType
+}   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_StrokeSorter_PathType
 
 // @f4 0x142387c40
 namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_PushBack {
@@ -2399,7 +2399,7 @@ void Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_PushBack(Con
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_PushBack
 
 // @f4 0x142387cb0
-namespace ns_Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_StrokeSorter_VertexType {
+namespace ns_Scaleform_Render_ArrayPaged_PushBack_StrokeSorter_VertexType {
 struct Element
 {
     uint32_t fields[4];
@@ -2414,24 +2414,24 @@ struct Object
     Element** blocks;
 };
 
-void Scaleform_Render_ArrayPaged_allocPage_Render_Stroker_2(Object* object, uint64_t blockIndex);
+void Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_VertexType(Object* object, uint64_t blockIndex);
 
-void Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_StrokeSorter_VertexType(Object* object, const Element* value)
+void Scaleform_Render_ArrayPaged_PushBack_StrokeSorter_VertexType(Object* object, const Element* value)
 {
     uint64_t blockIndex = object->count >> 4;
     if (blockIndex >= object->capacity)
     {
-        Scaleform_Render_ArrayPaged_allocPage_Render_Stroker_2(object, blockIndex);
+        Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_VertexType(object, blockIndex);
     }
     uint32_t slot = (uint32_t)object->count & 0xf;
     Element* block = object->blocks[blockIndex];
     block[slot] = *value;
     ++object->count;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_StrokeSorter_VertexType
+}   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_StrokeSorter_VertexType
 
 // @f4 0x142387d20
-namespace ns_Scaleform_Render_ArrayUnsafe_Resize_Render_Stroker {
+namespace ns_Scaleform_Render_ArrayUnsafe_Resize_StrokeSorter {
 extern "C" void* Scaleform_Render_LinearHeap_Alloc(void* self, uint64_t size);
 extern "C" void* memset_2(void* dst, int val, uint64_t size);
 extern "C" void* memcpy_2(void* dst, const void* src, uint64_t size);
@@ -2442,7 +2442,7 @@ struct Cls {
     void* unk10;
 };
 
-extern "C" void Scaleform_Render_ArrayUnsafe_Resize_Render_Stroker(Cls* self, uint64_t count)
+extern "C" void Scaleform_Render_ArrayUnsafe_Resize_StrokeSorter(Cls* self, uint64_t count)
 {
     if (count > self->capacity) {
         void* old = self->data;
@@ -2463,7 +2463,7 @@ extern "C" void Scaleform_Render_ArrayUnsafe_Resize_Render_Stroker(Cls* self, ui
     }
     self->capacity = count;
 }
-}   // namespace ns_Scaleform_Render_ArrayUnsafe_Resize_Render_Stroker
+}   // namespace ns_Scaleform_Render_ArrayUnsafe_Resize_StrokeSorter
 
 // @f4 0x142387db0
 namespace ns_Scaleform_Render_Stroker_SetToleranceParam {
@@ -2807,7 +2807,7 @@ Arg1* Scaleform_Render_Stroker_StretchTo(void*, Arg1* apArg1)
 }   // namespace ns_Scaleform_Render_Stroker_StretchTo
 
 // @f4 0x142388560
-namespace ns_Scaleform_Render_StrokeSorter_Transform_Scaleform_Render_TransformerBase {
+namespace ns_Scaleform_Render_StrokeSorter_Transform_TransformerBase {
 struct Element
 {
     uint8_t unknown000[0x4];
@@ -2824,7 +2824,7 @@ public:
 class Container
 {
 public:
-    void Scaleform_Render_StrokeSorter_Transform_Scaleform_Render_TransformerBase(Callback* callback);
+    void Scaleform_Render_StrokeSorter_Transform_TransformerBase(Callback* callback);
 
     uint8_t unknown000[0x80];
     uint64_t count;
@@ -2832,7 +2832,7 @@ public:
     Element** pages;
 };
 
-void Container::Scaleform_Render_StrokeSorter_Transform_Scaleform_Render_TransformerBase(Callback* callback)
+void Container::Scaleform_Render_StrokeSorter_Transform_TransformerBase(Callback* callback)
 {
     for (uint64_t index = 0; index < count; ++index)
     {
@@ -2840,15 +2840,15 @@ void Container::Scaleform_Render_StrokeSorter_Transform_Scaleform_Render_Transfo
         callback->unknown008(element, element->unknown004);
     }
 }
-}   // namespace ns_Scaleform_Render_StrokeSorter_Transform_Scaleform_Render_TransformerBase
+}   // namespace ns_Scaleform_Render_StrokeSorter_Transform_TransformerBase
 
 // @f4 0x1423885d0
-namespace ns_Scaleform_Render_StrokeSorter_Transform_Scaleform_Render_Matrix2x4_float {
+namespace ns_Scaleform_Render_StrokeSorter_Transform_Matrix2x4 {
 // Does nothing (an empty override or callback).
-void Scaleform_Render_StrokeSorter_Transform_Scaleform_Render_Matrix2x4_float()
+void Scaleform_Render_StrokeSorter_Transform_Matrix2x4()
 {
 }
-}   // namespace ns_Scaleform_Render_StrokeSorter_Transform_Scaleform_Render_Matrix2x4_float
+}   // namespace ns_Scaleform_Render_StrokeSorter_Transform_Matrix2x4
 
 // @f4 0x1423885e0
 namespace ns_Scaleform_Render_Stroker_Transform {
@@ -2859,7 +2859,7 @@ void Scaleform_Render_Stroker_Transform()
 }   // namespace ns_Scaleform_Render_Stroker_Transform
 
 // @f4 0x1423885f0
-namespace ns_Scaleform_Render_ArrayPaged_allocPage_Render_Stroker {
+namespace ns_Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_PathType {
 // Grows a pointer vector when the requested slot is out of range, then creates
 // a fresh 128-byte element, stores it in that slot and returns it.
 // The three sibling routines (0x142388690, 0x142388730) instantiate the same
@@ -2880,7 +2880,7 @@ struct ElemVector {
     void**     data;   // +0x20
 };
 
-void* Scaleform_Render_ArrayPaged_allocPage_Render_Stroker(ElemVector* self, uint64_t index)
+void* Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_PathType(ElemVector* self, uint64_t index)
 {
     if (index >= self->capacity) {
         if (self->data) {
@@ -2898,7 +2898,7 @@ void* Scaleform_Render_ArrayPaged_allocPage_Render_Stroker(ElemVector* self, uin
     self->count++;
     return elem;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Render_Stroker
+}   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_PathType
 
 // @f4 0x142388690
 namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_allocPage {
@@ -2924,7 +2924,7 @@ void InsertArenaPointerTableBlockOfSizeC0(uintptr_t* fields, size_t index) {
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_allocPage
 
 // @f4 0x142388730
-namespace ns_Scaleform_Render_ArrayPaged_allocPage_Render_Stroker_2 {
+namespace ns_Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_VertexType {
 extern "C" {
 void* Scaleform_Render_LinearHeap_Alloc(void* allocator, uint64_t size);
 }
@@ -2937,7 +2937,7 @@ struct Array {
     void** data;
 };
 
-void Scaleform_Render_ArrayPaged_allocPage_Render_Stroker_2(Array* self, uint64_t index)
+void Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_VertexType(Array* self, uint64_t index)
 {
     if (index >= self->capacity) {
         if (self->data != nullptr) {
@@ -2954,7 +2954,7 @@ void Scaleform_Render_ArrayPaged_allocPage_Render_Stroker_2(Array* self, uint64_
     self->data[index] = value;
     ++self->count;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Render_Stroker_2
+}   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_VertexType
 
 // @f4 0x1423887d0
 namespace ns_Scaleform_Render_StrokeSorter_appendPath {
@@ -3545,7 +3545,7 @@ bool Scaleform_Render_StrokeSorter_cmpPaths(const Scaleform::Render::StrokeSorte
 }   // namespace ns_Scaleform_Render_StrokeSorter_cmpPaths
 
 // @f4 0x1423895e0
-namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Render_Stroker {
+namespace ns_Scaleform_Render_ArrayPaged_dataPtr_StrokeSorter_PathType {
 struct PagedStorage {
     void* heap;
     size_t size;
@@ -3554,18 +3554,18 @@ struct PagedStorage {
     uint64_t** pages;
 };
 
-extern void Scaleform_Render_ArrayPaged_allocPage_Render_Stroker(PagedStorage* storage, size_t pageIndex);
+extern void Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_PathType(PagedStorage* storage, size_t pageIndex);
 
-uint64_t* Scaleform_Render_ArrayPaged_dataPtr_Render_Stroker(PagedStorage* storage)
+uint64_t* Scaleform_Render_ArrayPaged_dataPtr_StrokeSorter(PagedStorage* storage)
 {
     const size_t elementsPerPage = 16;
     size_t pageIndex = storage->size / elementsPerPage;
     if (pageIndex >= storage->pageCount) {
-        Scaleform_Render_ArrayPaged_allocPage_Render_Stroker(storage, pageIndex);
+        Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_PathType(storage, pageIndex);
     }
     return &storage->pages[pageIndex][storage->size % elementsPerPage];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Render_Stroker
+}   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_StrokeSorter_PathType
 
 // @f4 0x142389620
 namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_dataPtr {
@@ -3601,7 +3601,7 @@ Element* Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_dataPtr(
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_dataPtr
 
 // @f4 0x142389670
-namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Render_Stroker_2 {
+namespace ns_Scaleform_Render_ArrayPaged_dataPtr_StrokeSorter_VertexType {
 class MemoryHeap;
 
 // A 16-byte element of the paged array (16 elements per 256-byte page).
@@ -3615,7 +3615,7 @@ struct PagedArrayItem
 struct PagedItemArray
 {
     PagedArrayItem* GetNextFreeItem();
-    void Scaleform_Render_ArrayPaged_allocPage_Render_Stroker_2(size_t pageIndex);
+    void Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_VertexType(size_t pageIndex);
 
     MemoryHeap* heap;         // 00
     size_t size;              // 08
@@ -3630,11 +3630,11 @@ PagedArrayItem* PagedItemArray::GetNextFreeItem()
 {
     size_t pageIndex = size >> 4;
     if (pageIndex >= numPages) {
-        Scaleform_Render_ArrayPaged_allocPage_Render_Stroker_2(pageIndex);
+        Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_VertexType(pageIndex);
     }
     return pages[pageIndex] + (size & 15);
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Render_Stroker_2
+}   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_StrokeSorter_VertexType
 
 // @f4 0x1423896b0
 namespace ns_Scaleform_Render_StrokeSorter_findNext {

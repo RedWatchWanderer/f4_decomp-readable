@@ -7,23 +7,23 @@
 #include "BSTArray.h"
 
 // @f4 0x140138050
-namespace ns_lambda_3917b636_operator_call_BGSAttackDataForm {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_BGSAttackDataForm_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_BGSAttackDataForm(const uint32_t& key, void* const& item)
+bool BGSAttackDataForm_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSAttackDataForm
+}   // namespace ns_BGSAttackDataForm_lambda_3917b636_operator_call
 
 // @f4 0x1401380a0
-namespace ns_lambda_4b841932_operator_call_BGSAttackDataForm {
+namespace ns_BGSAttackDataForm_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -31,23 +31,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_BGSAttackDataForm(void* context, ManagedObject* const& object)
+bool BGSAttackDataForm_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSAttackDataForm
+}   // namespace ns_BGSAttackDataForm_lambda_4b841932_operator_call
 
 // @f4 0x1401380f0
 namespace ns_BGSAttackDataForm_ctor {
@@ -314,74 +314,74 @@ void Holder::BGSAttackDataForm_SetAttackDataMap(RefObject* other)
 }   // namespace ns_BGSAttackDataForm_SetAttackDataMap
 
 // @f4 0x140138450
-namespace ns_lambda_3cae48f0_ctor {
+namespace ns_BGSAttackDataForm_lambda_3cae48f0_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3cae48f0_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSAttackDataForm_lambda_3cae48f0_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_3cae48f0_ctor
+}   // namespace ns_BGSAttackDataForm_lambda_3cae48f0_ctor
 
 // @f4 0x140138460
-namespace ns_lambda_3cae48f0_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSAttackDataForm_lambda_3cae48f0_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3cae48f0_operator_call(const uint32_t& key, void* const& item)
+bool BGSAttackDataForm_lambda_3cae48f0_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3cae48f0_operator_call
+}   // namespace ns_BGSAttackDataForm_lambda_3cae48f0_operator_call
 
 // @f4 0x1401384e0
-namespace ns_lambda_e72898a3_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_BGSAttackDataForm_lambda_e72898a3_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_e72898a3_operator_call(const uint32_t& key, void* const& item)
+bool BGSAttackDataForm_lambda_e72898a3_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_e72898a3_operator_call
+}   // namespace ns_BGSAttackDataForm_lambda_e72898a3_operator_call
 
 // @f4 0x140138570
-namespace ns_lambda_cc7662ce_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSAttackDataForm_lambda_cc7662ce_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_cc7662ce_operator_call(void*, void* entry)
+bool BGSAttackDataForm_lambda_cc7662ce_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_cc7662ce_operator_call
+}   // namespace ns_BGSAttackDataForm_lambda_cc7662ce_operator_call
 
 // @f4 0x140138590
-namespace ns_lambda_cc7662ce_helper_func_cdecl {
+namespace ns_BGSAttackDataForm_lambda_cc7662ce_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_cc7662ce_helper_func_cdecl(void** handle)
+bool BGSAttackDataForm_lambda_cc7662ce_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_cc7662ce_helper_func_cdecl
+}   // namespace ns_BGSAttackDataForm_lambda_cc7662ce_helper_func_cdecl
 
 // @f4 0x1401385e0
-namespace ns_lambda_f6c4be98_operator_call {
+namespace ns_BGSAttackDataForm_lambda_f6c4be98_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -389,26 +389,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f6c4be98_operator_call(void* context, ManagedObject* const& object)
+bool BGSAttackDataForm_lambda_f6c4be98_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_f6c4be98_operator_call
+}   // namespace ns_BGSAttackDataForm_lambda_f6c4be98_operator_call
 
 // @f4 0x140138630
-namespace ns_lambda_f6c4be98_helper_func_cdecl {
+namespace ns_BGSAttackDataForm_lambda_f6c4be98_helper_func_cdecl {
 struct Asset
 {
     void* vtable;
@@ -423,28 +423,28 @@ struct AssetManager
     AssetRegistry* registry;
 };
 
-extern AssetManager* BSTSingletonSDMBase_pinstanceS;
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(AssetRegistry** registry, Asset* asset);
+extern AssetManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(AssetRegistry** registry, Asset* asset);
 
 inline void NotifyChangedAsset(Asset* asset, AssetManager* manager)
 {
     const uint32_t kind = asset->referenceState & 0x70000000u;
     if (kind == 0x10000000u || kind == 0x20000000u)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&manager->registry, asset);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&manager->registry, asset);
         (void)asset->referenceState;
     }
 }
 
-bool lambda_f6c4be98_helper_func_cdecl(Asset* const& entry)
+bool BGSAttackDataForm_lambda_f6c4be98_helper_func_cdecl(Asset* const& entry)
 {
-    NotifyChangedAsset(entry, BSTSingletonSDMBase_pinstanceS);
+    NotifyChangedAsset(entry, BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     return true;
 }
-}   // namespace ns_lambda_f6c4be98_helper_func_cdecl
+}   // namespace ns_BGSAttackDataForm_lambda_f6c4be98_helper_func_cdecl
 
 // @f4 0x140138700
-namespace ns_NiPointer_BGSAttackDataMap_operator_assign_NiPointer_BGSAttackDataMap {
+namespace ns_NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm {
 class OwnedRef {
 public:
     virtual ~OwnedRef();
@@ -453,7 +453,7 @@ public:
 };
 
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BGSAttackDataMap_operator_assign_NiPointer_BGSAttackDataMap(OwnedRef** destination, OwnedRef* const* source) {
+OwnedRef** NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
     auto previous = *destination;
     if (previous != next) {
@@ -467,10 +467,10 @@ OwnedRef** NiPointer_BGSAttackDataMap_operator_assign_NiPointer_BGSAttackDataMap
     }
     return destination;
 }
-}   // namespace ns_NiPointer_BGSAttackDataMap_operator_assign_NiPointer_BGSAttackDataMap
+}   // namespace ns_NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm
 
 // @f4 0x140138740
-namespace ns_NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataMap {
+namespace ns_NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -486,7 +486,7 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataMap(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm_2(RefCell42a* self, RefCounted42a* next)
 {
     RefCounted42a* prev = self->held;
 
@@ -504,7 +504,7 @@ RefCell42a* NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataMap(RefCell4
 
     return self;
 }
-}   // namespace ns_NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataMap
+}   // namespace ns_NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm_2
 
 // @f4 0x1401387a0
 namespace ns_BGSAttackDataForm_scalar_deleting_dtor {
@@ -560,34 +560,34 @@ BGSAttackDataForm* BGSAttackDataForm_scalar_deleting_dtor(BGSAttackDataForm* for
 }   // namespace ns_BGSAttackDataForm_scalar_deleting_dtor
 
 // @f4 0x1429aa6e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAttackDataForm {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackDataForm;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDataForm {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDataForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSAttackDataForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackDataForm);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDataForm(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDataForm);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAttackDataForm
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDataForm
 
 // @f4 0x1429aa6f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAttackDataForm_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackDataForm_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackDataForm {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackDataForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSAttackDataForm_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackDataForm_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackDataForm(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackDataForm);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAttackDataForm_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackDataForm
 
 // @f4 0x1429aa700
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAttackDataForm_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackDataForm_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackDataForm {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackDataForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSAttackDataForm_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackDataForm_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackDataForm(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackDataForm);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAttackDataForm_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackDataForm
 
 // @f4 0x1429aa710
 namespace ns_init_DEG_15_BGSAttackDataForm {
@@ -615,11 +615,11 @@ void init_DEG_1_BGSAttackDataForm()
 // @f4 0x1429aa750
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAttackDataForm {
 extern unsigned char EmptyIdentifierSC_BGSAttackDataForm[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAttackDataForm()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSAttackDataForm, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSAttackDataForm, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAttackDataForm
 
@@ -657,28 +657,28 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSAttackDataForm()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSAttackDataForm
 
 // @f4 0x142b570e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackDataForm {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDataForm {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackDataForm()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDataForm()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackDataForm
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDataForm
 
 // @f4 0x142b570f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackDataForm_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackDataForm {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackDataForm_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackDataForm()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackDataForm_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackDataForm
 
 // @f4 0x142b57100
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackDataForm_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackDataForm {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackDataForm_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackDataForm()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackDataForm_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackDataForm

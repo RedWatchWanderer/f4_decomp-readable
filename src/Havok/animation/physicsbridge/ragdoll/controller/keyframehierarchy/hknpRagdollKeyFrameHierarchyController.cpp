@@ -2,9 +2,12 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "BSTArray.h"
+#include <new>
+#include "hkMultiMap.h"
 
 // @f4 0x141a767a0
-namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_hknpRagdollKeyFrameHierarchyController_2 {
+namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_hkArrayBase {
 struct hknpRagdollKeyFrameArray
 {
     void* data;
@@ -29,7 +32,7 @@ struct hknpRagdollKeyFrameHierarchyController
 extern const void* const hknpRagdollKeyFrameHierarchyController_vftable;
 void hknpRagdollController_ctor(hknpRagdollKeyFrameHierarchyController* controller, void* ragdoll, bool flag);
 void hknpRagdollKeyFrameHierarchyController_init(hknpRagdollKeyFrameHierarchyController* controller, void* ragdoll, void* skeleton, bool flag);
-void hknpRagdollKeyFrameHierarchyController_updateControlData_hknpRagdollKeyFrameHierarchyController(hknpRagdollKeyFrameHierarchyController* controller, void* params, void* world);
+void hknpRagdollKeyFrameHierarchyController_updateControlData_hkArrayBase(hknpRagdollKeyFrameHierarchyController* controller, void* params, void* world);
 
 // src: RTTI hknpRagdollKeyFrameHierarchyController (constructor)
 hknpRagdollKeyFrameHierarchyController* ConstructRagdollKeyFrameHierarchyController(hknpRagdollKeyFrameHierarchyController* controller, void* ragdoll, void* skeleton, void* params, void* world)
@@ -42,10 +45,10 @@ hknpRagdollKeyFrameHierarchyController* ConstructRagdollKeyFrameHierarchyControl
     controller->targets.Init();
     controller->outputs.Init();
     hknpRagdollKeyFrameHierarchyController_init(controller, ragdoll, skeleton, true);
-    hknpRagdollKeyFrameHierarchyController_updateControlData_hknpRagdollKeyFrameHierarchyController(controller, params, world);
+    hknpRagdollKeyFrameHierarchyController_updateControlData_hkArrayBase(controller, params, world);
     return controller;
 }
-}   // namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_hknpRagdollKeyFrameHierarchyController_2
+}   // namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_hkArrayBase
 
 // @f4 0x141a76860
 namespace ns_hknpRagdollKeyFrameHierarchyController_getOutput {
@@ -98,7 +101,7 @@ int32_t* hknpRagdollKeyFrameHierarchyController_getOutput(Container* container, 
 }   // namespace ns_hknpRagdollKeyFrameHierarchyController_getOutput
 
 // @f4 0x141a768f0
-namespace ns_hknpRagdollKeyFrameHierarchyController_updateControlData_hknpRagdollKeyFrameHierarchyUtility_ControlData {
+namespace ns_hknpRagdollKeyFrameHierarchyController_updateControlData {
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
 class hknpRagdoll;
@@ -153,10 +156,10 @@ void hknpRagdollKeyFrameHierarchyController::updateControlData(
     m_controlDatas._pushBack(hkContainerHeapAllocator_s_alloc, data);
     m_ragdollControl.m_controlDataIndices = nullptr;
 }
-}   // namespace ns_hknpRagdollKeyFrameHierarchyController_updateControlData_hknpRagdollKeyFrameHierarchyUtility_ControlData
+}   // namespace ns_hknpRagdollKeyFrameHierarchyController_updateControlData
 
 // @f4 0x141a769b0
-namespace ns_hknpRagdollKeyFrameHierarchyController_updateControlData_hknpRagdollKeyFrameHierarchyController {
+namespace ns_hknpRagdollKeyFrameHierarchyController_updateControlData_hkArrayBase {
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
 class hknpRagdoll;
@@ -219,7 +222,7 @@ void hknpRagdollKeyFrameHierarchyController::updateControlData(
     m_controlData._append(hkContainerHeapAllocator_s_alloc, controlData.begin(), controlData.getSize());
     m_ragdollControl.m_controlDataIndices = controlDataIndices;
 }
-}   // namespace ns_hknpRagdollKeyFrameHierarchyController_updateControlData_hknpRagdollKeyFrameHierarchyController
+}   // namespace ns_hknpRagdollKeyFrameHierarchyController_updateControlData_hkArrayBase
 
 // @f4 0x141a76a20
 namespace ns_hknpRagdollKeyFrameHierarchyController_reinitialize {
@@ -278,7 +281,7 @@ void hknpRagdollKeyFrameHierarchyController::reinitialize(int boneIndex)
 }   // namespace ns_hknpRagdollKeyFrameHierarchyController_reinitialize
 
 // @f4 0x141a76ad0
-namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_hknpRagdoll_hknpWorld_bool {
+namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_bool {
 // src: reasoned - hknpRagdollKeyFrameHierarchyController constructor.
 
 extern "C" char hknpRagdollKeyFrameHierarchyController_vftable[];
@@ -305,7 +308,7 @@ struct Self
 void hknpRagdollController_ctor(void* self, void* arg, bool flag);
 void hknpRagdollKeyFrameHierarchyController_init(void* self, void* a, void* b, bool flag);
 
-Self* hknpRagdollKeyFrameHierarchyController_ctor_hknpRagdoll_hknpWorld_bool(Self* self, void* arg2, void* arg3, bool flag)
+Self* hknpRagdollKeyFrameHierarchyController_ctor_bool(Self* self, void* arg2, void* arg3, bool flag)
 {
     hknpRagdollController_ctor(self, arg2, flag);
 
@@ -325,7 +328,7 @@ Self* hknpRagdollKeyFrameHierarchyController_ctor_hknpRagdoll_hknpWorld_bool(Sel
     hknpRagdollKeyFrameHierarchyController_init(self, arg2, arg3, flag);
     return self;
 }
-}   // namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_hknpRagdoll_hknpWorld_bool
+}   // namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_bool
 
 // @f4 0x141a76b90
 namespace ns_hknpRagdollKeyFrameHierarchyController_init {
@@ -536,3 +539,233 @@ hkObj* target(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace ns_hknpRagdollKeyFrameHierarchyController_scalar_deleting_dtor
+
+// @f4 0x141a77030
+namespace ns_hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_ControlData_pushBack {
+struct LocalEntryArray;
+
+struct Object
+{
+    uint32_t unk00;
+    uint32_t unk04;
+    uint32_t unk08;
+    uint32_t unk0c;
+    uint32_t unk10;
+    uint32_t unk14;
+    uint32_t unk18;
+    uint32_t unk1c;
+    uint32_t unk20;
+    uint32_t unk24;
+    uint32_t unk28;
+    uint32_t unk2c;
+};
+
+struct EntryArray
+{
+    Object* data;
+    int32_t size;
+    uint32_t capacityBits;
+};
+void hkArrayUtil_reserveMore(void*,LocalEntryArray*,int32_t);
+
+void hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_ControlData_pushBack(EntryArray* array, void* lock, const Object* entry)
+{
+    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+        hkArrayUtil_reserveMore(lock, (LocalEntryArray*)array, 0x30);
+
+    Object* slot = array->data + array->size;
+    if (slot != 0)
+        *slot = *entry;
+
+    ++array->size;
+}
+}   // namespace ns_hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_ControlData_pushBack
+
+// @f4 0x141a770d0
+namespace ns_hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_Output_reserve {
+struct HashSlot
+{
+    uint32_t value;
+};
+
+struct HashTable
+{
+    int unk00;
+    int unk04;
+    int unk08;
+    uint32_t count;
+};
+
+void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
+
+HashSlot* hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_Output_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+{
+    const int count = table->count & 0x3FFFFFFF;
+    if (count < capacity)
+    {
+        const int doubled = count * 2;
+        if (capacity < doubled)
+            capacity = doubled;
+        hkArrayUtil_reserve(slot, key, table, capacity, 4);
+    }
+    else
+    {
+        slot->value = 0;
+    }
+    return slot;
+}
+}   // namespace ns_hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_Output_reserve
+
+// @f4 0x141a77120
+namespace ns_hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_Output_setSize {
+class hkMemoryAllocator {};
+struct hkResult {
+    int m_enum;
+    hkResult(int e = 0) : m_enum(e) {}
+};
+struct hkArrayUtil {
+    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
+};
+struct Elem {
+    uint8_t unk00[4];
+};
+template <typename T>
+class hkArrayBase {
+public:
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    void _setSize(hkMemoryAllocator& alloc, int n);
+};
+
+// src: PC_PDB_2019 0x141a77120
+template <>
+void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
+    int cap = m_capacityAndFlags & 0x3fffffff;
+    if (cap < n) {
+        int cap2 = 2 * cap;
+        int newCap = (n < cap2) ? cap2 : n;
+        hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
+    }
+    m_size = n;
+}
+}   // namespace ns_hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_Output_setSize
+
+// @f4 0x141a771f0
+namespace ns_hkArray_pushBack_hknpRagdollKeyFrameHierarchyUtility {
+class hkMemoryAllocator { public: virtual ~hkMemoryAllocator(); };
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+
+struct hkContainerHeapAllocator
+{
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+
+struct hkArrayUtil
+{
+    static void _reserveMore(hkMemoryAllocator& alloc, void* arr, int elemSize);
+};
+
+struct hknpRagdollKeyFrameHierarchyUtility
+{
+    struct ControlData
+    {
+        float m_hierarchyGain;
+        float m_velocityDamping;
+        float m_accelerationGain;
+        float m_velocityGain;
+        float m_positionGain;
+        float m_positionMaxLinearVelocity;
+        float m_positionMaxAngularVelocity;
+        float m_snapGain;
+        float m_snapMaxLinearVelocity;
+        float m_snapMaxAngularVelocity;
+        float m_snapMaxLinearDistance;
+        float m_snapMaxAngularDistance;
+    };
+};
+
+template <typename T>
+class hkArrayBase
+{
+public:
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template <typename T, typename A>
+class hkArray : public hkArrayBase<T>
+{
+public:
+    void pushBack(const T& e);
+};
+
+// src: PC_PDB_2019 0x141a771f0
+template <>
+void hkArray<hknpRagdollKeyFrameHierarchyUtility::ControlData, hkContainerHeapAllocator>::pushBack(const hknpRagdollKeyFrameHierarchyUtility::ControlData& e)
+{
+    typedef hknpRagdollKeyFrameHierarchyUtility::ControlData T;
+    if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
+        hkArrayUtil::_reserveMore(hkContainerHeapAllocator::get(), this, sizeof(T));
+    new (m_data + m_size) T(e);
+    m_size++;
+}
+}   // namespace ns_hkArray_pushBack_hknpRagdollKeyFrameHierarchyUtility
+
+// @f4 0x141a77290
+namespace ns_hkArray_setSize_Output {
+class hkMemoryAllocator {
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytes);
+    virtual void bufFree(void* p, int numBytes);
+};
+extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
+struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };
+struct hkResult { hkResult() {} hkResult(int e) : m_enum(e) {} int m_enum; };
+struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem); };   // hkContainerTempAllocator::s_alloc
+struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
+template <typename T>
+class hkArrayBase {
+public:
+    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+template <typename T, typename Allocator>
+class hkArray : public hkArrayBase<T> {
+public:
+    void setSize(int size);
+    ~hkArray() {
+        this->m_size = 0;
+        releaseMemory();
+    }
+    void releaseMemory() {
+        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
+            Allocator::get().bufFree(this->m_data, this->getCapacity() * sizeof(T));
+        this->m_data = 0;
+        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
+    }
+};
+class hknpRagdollKeyFrameHierarchyUtility {
+public:
+    struct Output { float m_value; };
+};
+
+// src: PC_PDB_2019 0x141a77290
+template <>
+void hkArray<hknpRagdollKeyFrameHierarchyUtility::Output, hkContainerHeapAllocator>::setSize(int size) {
+    const int cap = this->getCapacity();
+    if (cap < size) {
+        int cc = (size < 2 * cap) ? 2 * cap : size;
+        hkArrayUtil::_reserve(hkContainerHeapAllocator::get(), this, cc, sizeof(hknpRagdollKeyFrameHierarchyUtility::Output));
+    }
+    this->m_size = size;
+}
+}   // namespace ns_hkArray_setSize_Output

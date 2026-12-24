@@ -10,7 +10,7 @@
 // @f4 0x1409d5820
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_lambda_ccdf1139_operator_call {
+namespace ns_PowerArmor_lambda_ccdf1139_operator_call {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 class TESBoundObject : public TESForm {};
@@ -92,7 +92,7 @@ public:
 };
 class ActorEquipManager;
 class BGSEquipSlot;
-extern ActorEquipManager *BSTSingletonSDMBase_pinstanceS_71;
+extern ActorEquipManager *BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern unsigned short TESObjectREFR_GetCalcLevel_bool(TESObjectREFR const *self,
                                     bool abAllowShift) throw();
 extern void TESLeveledList_CalculateCurrentFormList(TESLeveledList *self, unsigned short asLevel,
@@ -109,7 +109,7 @@ extern bool ActorEquipManager_EquipObject(ActorEquipManager *self, class Actor *
                           bool abForceEquip, bool abPlaySounds, bool abApplyNow,
                           bool abLocked) throw();
 extern bool PowerArmor_IsPowerArmorBattery(class TESBoundObject const *apItemData) throw();
-extern void HandleBatteryAddedToEnteringActor_PowerArmor(class TESBoundObject &arBattery,
+extern void HandleBatteryAddedToEnteringActor(class TESBoundObject &arBattery,
                           void *arspNewArmorExtra) throw();
 
 typedef BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount>
@@ -123,7 +123,7 @@ struct EquipCalculatedItem {
   void *equipment;
   InventoryExtra *batteryExtra;
 };
-extern int lambda_0c015b9e_operator_call(EquipCalculatedItem *, CALCED_OBJECT &) throw();
+extern int PowerArmor_lambda_0c015b9e_operator_call(EquipCalculatedItem *, CALCED_OBJECT &) throw();
 struct lambda_ccdf11394f32ab79a8fea2f7eef785f5 : EquipCalculatedItem {
   int operator()(ContainerObject *apContObj) const;
 };
@@ -140,21 +140,21 @@ int lambda_ccdf11394f32ab79a8fea2f7eef785f5::operator()(
       EquipCalculatedItem equip = *this;
       for (CALCED_OBJECT *it = calcobjA.begin(), *end = calcobjA.end();
            it != end; ++it)
-        if (lambda_0c015b9e_operator_call(&equip, *it) != 1)
+        if (PowerArmor_lambda_0c015b9e_operator_call(&equip, *it) != 1)
           break;
     } else if (apContObj->object->cFormType == 0x1d) {
       InventoryExtra extra = {0};
       TESObjectREFR_AddInventoryItem(actor, apContObj->object, extra, 1, 0, 0, 0);
       BGSObjectInstance instance(apContObj->object, 0);
-      ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_71, actor, instance, 0, 1, 0, false, false,
+      ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, actor, instance, 0, 1, 0, false, false,
                     false, false, false);
     } else if (PowerArmor_IsPowerArmorBattery(apContObj->object) && !*batteryCount) {
-      HandleBatteryAddedToEnteringActor_PowerArmor(*apContObj->object, batteryExtra);
+      HandleBatteryAddedToEnteringActor(*apContObj->object, batteryExtra);
       ++*batteryCount;
     }
   }
   return 1;
 }
-}   // namespace ns_lambda_ccdf1139_operator_call
+}   // namespace ns_PowerArmor_lambda_ccdf1139_operator_call
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

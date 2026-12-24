@@ -13,12 +13,12 @@ extern "C" __declspec(dllimport) int __stdcall MessageBoxA(struct HWND__ *hWnd, 
 
 extern bool bBlockMessageBoxes_uValue_str;
 extern bool bonlyOnce_Main;
-extern void *BSTSingletonSDMBase_pinstanceS_116;
+extern void *BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern bool BSGraphics_gRenderer_Data_bInitialized;
 extern bool BSGraphics_gRenderer_Data_bAppFullScreen;
-extern MessageMenuManager *BSTSingletonSDMBase_pinstanceS_39;
-extern const char string_2[];
-extern BSTimer appTimer_2;
+extern MessageMenuManager *BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
+extern const char str_empty[];
+extern BSTimer appTimer;
 extern const void *MessageMenuCallback_vftable[];
 extern SettingT<GameSettingCollection> pYesText;
 extern SettingT<GameSettingCollection> pNoText;
@@ -56,9 +56,9 @@ int MessageBoxA(const char *apText, const char *apCaption, unsigned int aiType)
     int iResult = 1;
     if (bBlockMessageBoxes_uValue_str)
         return GetAutoResult(aiType);
-    BSTimer_Disable(&appTimer_2);
+    BSTimer_Disable(&appTimer);
     char cType = aiType & 0xF;
-    if (bonlyOnce_Main && BSTSingletonSDMBase_pinstanceS_116) {
+    if (bonlyOnce_Main && BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) {
         bonlyOnce_Main = false;
         const char *pBtn1 = 0;
         const char *pBtn2 = 0;
@@ -71,7 +71,7 @@ int MessageBoxA(const char *apText, const char *apCaption, unsigned int aiType)
             pBtn2 = pNoText.uValue.str;
         }
         if (cType != 0 && cType != 2) {
-            MessageMenuManager_Create(BSTSingletonSDMBase_pinstanceS_39, string_2, apText, NewMessageMenuCallback(), 0, pBtn1, pBtn2, pBtn3, 0, false);
+            MessageMenuManager_Create(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, apText, NewMessageMenuCallback(), 0, pBtn1, pBtn2, pBtn3, 0, false);
         } else if (BSGraphics_gRenderer_Data_bInitialized && BSGraphics_gRenderer_Data_bAppFullScreen) {
             switch (cType) {
             case 2:
@@ -89,6 +89,6 @@ int MessageBoxA(const char *apText, const char *apCaption, unsigned int aiType)
     } else if (!BSGraphics_gRenderer_Data_bInitialized || !BSGraphics_gRenderer_Data_bAppFullScreen) {
         iResult = ::MessageBoxA(0, apText, apCaption, aiType);
     }
-    BSTimer_Enable(&appTimer_2);
+    BSTimer_Enable(&appTimer);
     return iResult;
 }

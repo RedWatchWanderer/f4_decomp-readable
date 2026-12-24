@@ -30,7 +30,7 @@ public:
     char aimParameters[8];
 };
 // The constructor takes allocated storage and returns the initialized controller.
-extern CombatAimController* CombatAimController_ctor_CombatController_CombatAimController_PRIORITY_NiPoint3(CombatAimController*, CombatController*, unsigned, const NiPoint3&);
+extern CombatAimController* CombatAimController_ctor_NiPoint3(CombatAimController*, CombatController*, unsigned, const NiPoint3&);
 extern void* operator_new(size_t);
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > ActorHandle;
 struct HandleEntry {
@@ -135,7 +135,7 @@ public:
     unsigned uiID;
 };
 // The delegate passes its embedded pointer as the constructor destination.
-extern CombatPtr* CombatPtr_ctor_void(CombatPtr*, CombatCoveredPath*);
+extern CombatPtr* CombatPtr_ctor(CombatPtr*, CombatCoveredPath*);
 class CombatDelegateBase {
 public:
     CombatPtr Ptr;
@@ -193,7 +193,7 @@ void CombatCoveredPath::UpdateCoveredPath() {
             CombatAimController* controller;
             void* storage = operator_new(sizeof(CombatAimController));
             if (storage) {
-                controller = CombatAimController_ctor_CombatController_CombatAimController_PRIORITY_NiPoint3(static_cast<CombatAimController*>(storage),
+                controller = CombatAimController_ctor_NiPoint3(static_cast<CombatAimController*>(storage),
                     GetCombatController(resolved.owner), 2,
                     NiPoint3(aim.x, aim.y, aim.z + reinterpret_cast<const ActorMovementView*>(actor)->GetEyeHeight()));
             } else {
@@ -213,7 +213,7 @@ void CombatCoveredPath::UpdateCoveredPath() {
         eInternalState = 0;
         if (GetCombatController(resolved.owner)) {
             CombatDelegateBase delegate;
-            CombatPtr_ctor_void(&delegate.Ptr, this);
+            CombatPtr_ctor(&delegate.Ptr, this);
             typedef CombatDelegateUtilities::CombatDelegateFactory1<CombatCoveredPath, void,
                 CombatSuppressiveFireRequest&> Factory;
             delegate.pFunction = &Factory::EvaluateFunction<&CombatCoveredPath::ProcessEvent>;

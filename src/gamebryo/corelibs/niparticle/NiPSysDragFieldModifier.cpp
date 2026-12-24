@@ -10,11 +10,11 @@ namespace ns_NiPSysDragFieldModifier_CreateClone {
 // modifier on the game heap (memory context 0x3E), copies the base members,
 // then copies the use-direction flag and the direction.
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-void NiPSysFieldModifier_ctor_void(void* self);
+void NiPSysFieldModifier_ctor(void* self);
 void NiPSysFieldModifier_CopyMembers(void* self, void* clone, void* cloning);
 
 struct Point3_NiPSysDragFieldModifier_CreateClone
@@ -26,7 +26,7 @@ struct Point3_NiPSysDragFieldModifier_CreateClone
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern const Point3_NiPSysDragFieldModifier_CreateClone NiPoint3_ZERO_2;  // default direction
+extern const Point3_NiPSysDragFieldModifier_CreateClone NiPoint3_ZERO;  // default direction
 extern void* NiPSysDragFieldModifier_vftable;  // NiPSysDragFieldModifier vtable
 
 struct NiObject;
@@ -34,8 +34,8 @@ struct NiCloningProcess;
 
 struct ContextSave_NiPSysDragFieldModifier_CreateClone
 {
-	explicit ContextSave_NiPSysDragFieldModifier_CreateClone(uint32_t a_context) : old(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = old; }
+	explicit ContextSave_NiPSysDragFieldModifier_CreateClone(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = old; }
 	uint32_t old;
 };
 
@@ -55,13 +55,13 @@ NiObject* NiPSysDragFieldModifier_CreateClone(NiPSysDragFieldModifier* self, NiC
 	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysDragFieldModifier), 0, false);
 	NiPSysDragFieldModifier* clone;
 	if (memory) {
-		NiPSysFieldModifier_ctor_void(memory);
+		NiPSysFieldModifier_ctor(memory);
 		clone = (NiPSysDragFieldModifier*)memory;
 		clone->useDirection = false;
 		clone->vtbl = &NiPSysDragFieldModifier_vftable;
-		clone->direction.x = NiPoint3_ZERO_2.x;
-		clone->direction.y = NiPoint3_ZERO_2.y;
-		clone->direction.z = NiPoint3_ZERO_2.z;
+		clone->direction.x = NiPoint3_ZERO.x;
+		clone->direction.y = NiPoint3_ZERO.y;
+		clone->direction.z = NiPoint3_ZERO.z;
 	} else
 		clone = 0;
 	NiPSysFieldModifier_CopyMembers(self, clone, cloning);
@@ -141,7 +141,7 @@ inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
-void NiPoint3_LoadBinary_NiStream(NiPoint3* point, NiStream* stream);
+void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysDragFieldModifier
 {
 	char pad00[0x50];
@@ -158,7 +158,7 @@ void NiPSysDragFieldModifier_LoadBinary(NiPSysDragFieldModifier* self, NiStream*
 	char value;
 	StreamRead(stream, &value, 1);
 	self->useDirection = value != 0;
-	NiPoint3_LoadBinary_NiStream(&self->direction, stream);
+	NiPoint3_LoadBinary(&self->direction, stream);
 }
 }   // namespace ns_NiPSysDragFieldModifier_LoadBinary
 
@@ -199,7 +199,7 @@ void NiPSysDragFieldModifier_RegisterStreamables(void)
 namespace ns_NiPSysDragFieldModifier_SaveBinary {
 typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 void NiPSysFieldModifier_SaveBinary();
-void NiPoint3_SaveBinary_NiStream(uint64_t, uint64_t);
+void NiPoint3_SaveBinary(uint64_t, uint64_t);
 
 void NiPSysDragFieldModifier_SaveBinary(int64_t argument1,int64_t argument2)
 
@@ -221,7 +221,7 @@ void NiPSysDragFieldModifier_SaveBinary(int64_t argument1,int64_t argument2)
 
   value1[1] = value1[1] + value2;
 
-  NiPoint3_SaveBinary_NiStream((uint64_t)(argument1 + 0x54),(uint64_t)(argument2));
+  NiPoint3_SaveBinary((uint64_t)(argument1 + 0x54),(uint64_t)(argument2));
 
   return;
 
@@ -249,46 +249,46 @@ struct Object
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 extern const char NiPSysDragFieldModifier_vftable;
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);
-void NiPSysFieldModifier_ctor_void(Object* object);
+void NiPSysFieldModifier_ctor(Object* object);
 
 Object* NiPSysDragFieldModifier_CreateObject()
 {
     SavedState saved;
-    saved.value = etMemContextS_2;
-    etMemContextS_2 = 0x3e;
+    saved.value = etMemContextS;
+    etMemContextS = 0x3e;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     Object* object = (Object*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x60, 0, false);
     if (object)
     {
-        NiPSysFieldModifier_ctor_void(object);
+        NiPSysFieldModifier_ctor(object);
         object->unk50 = 0;
         object->vtable = &NiPSysDragFieldModifier_vftable;
-        object->unk54 = NiPoint3_ZERO_2;
+        object->unk54 = NiPoint3_ZERO;
         object->unk58 = NiPoint3_ZERO_y;
         object->unk5c = NiPoint3_ZERO_z;
     }
-    etMemContextS_2 = saved.value;
+    etMemContextS = saved.value;
     return object;
 }
 }   // namespace ns_NiPSysDragFieldModifier_CreateObject
 
 // @f4 0x141c6e430
-namespace ns_NiPSysDragFieldModifier_ctor_char_NiAVObject_float_float_bool_float_bool_NiPoint3 {
-uint64_t NiPSysFieldModifier_ctor_char_NiAVObject_float_float_bool_float(float, uint64_t, uint64_t, uint64_t, float, uint8_t, float);
+namespace ns_NiPSysDragFieldModifier_ctor_char {
+uint64_t NiPSysFieldModifier_ctor_char(float, uint64_t, uint64_t, uint64_t, float, uint8_t, float);
 
 extern unsigned char NiPSysDragFieldModifier_vftable[];
 
-uint64_t NiPSysDragFieldModifier_ctor_char_NiAVObject_float_float_bool_float_bool_NiPoint3(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, float arg5, uint64_t arg6, float arg7, uint64_t arg8, uint64_t arg9)
+uint64_t NiPSysDragFieldModifier_ctor_char(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, float arg5, uint64_t arg6, float arg7, uint64_t arg8, uint64_t arg9)
 {
-    NiPSysFieldModifier_ctor_char_NiAVObject_float_float_bool_float(arg5, arg2, arg3, arg4, arg5, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg6))), arg7);
+    NiPSysFieldModifier_ctor_char(arg5, arg2, arg3, arg4, arg5, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg6))), arg7);
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiPSysDragFieldModifier_vftable);
     *reinterpret_cast<uint8_t*>(arg1 + 0x50) = static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg8)));
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg9);
@@ -299,7 +299,7 @@ uint64_t NiPSysDragFieldModifier_ctor_char_NiAVObject_float_float_bool_float_boo
     *reinterpret_cast<uint32_t*>(arg1 + 0x5c) = value8;
     return arg1;
 }
-}   // namespace ns_NiPSysDragFieldModifier_ctor_char_NiAVObject_float_float_bool_float_bool_NiPoint3
+}   // namespace ns_NiPSysDragFieldModifier_ctor_char
 
 // @f4 0x141c6e960
 namespace ns_NiPSysDragFieldModifier_ProcessClone {
@@ -308,7 +308,7 @@ namespace ns_NiPSysDragFieldModifier_ProcessClone {
 
 struct NiObject;
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 void NiPSysModifier_ProcessClone(NiObject* self, void* cloning);
 
 struct CloneMap {
@@ -321,7 +321,7 @@ struct CloneMap {
     bool Lookup(NiObject* k, NiObject*& v) const
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, (uint64_t)k, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)k, 0);
         Entry* result = 0;
         if (entries) {
             Entry* e = &entries[hash & (capacity - 1)];
@@ -375,9 +375,9 @@ void NiPSysDragFieldModifier_ProcessClone(NiPSysDragFieldModifier* self, NiCloni
 }   // namespace ns_NiPSysDragFieldModifier_ProcessClone
 
 // @f4 0x141c6ea70
-namespace ns_NiPSysDragFieldModifier_ctor_void {
+namespace ns_NiPSysDragFieldModifier_ctor {
 extern const void* const NiPSysDragFieldModifier_vftable[];
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
@@ -393,7 +393,7 @@ struct FieldModifier
     float maximumDistance;
 };
 
-void NiPSysFieldModifier_ctor_void(FieldModifier* modifier);
+void NiPSysFieldModifier_ctor(FieldModifier* modifier);
 
 struct DragFieldModifier : FieldModifier
 {
@@ -402,20 +402,20 @@ struct DragFieldModifier : FieldModifier
     float directionY;
     float directionZ;
 
-    DragFieldModifier* NiPSysDragFieldModifier_ctor_void();
+    DragFieldModifier* NiPSysDragFieldModifier_ctor();
 };
 
-DragFieldModifier* DragFieldModifier::NiPSysDragFieldModifier_ctor_void()
+DragFieldModifier* DragFieldModifier::NiPSysDragFieldModifier_ctor()
 {
-    NiPSysFieldModifier_ctor_void(this);
+    NiPSysFieldModifier_ctor(this);
     useDirection = false;
     dispatch = NiPSysDragFieldModifier_vftable;
-    directionX = NiPoint3_ZERO_2;
+    directionX = NiPoint3_ZERO;
     directionY = NiPoint3_ZERO_y;
     directionZ = NiPoint3_ZERO_z;
     return this;
 }
-}   // namespace ns_NiPSysDragFieldModifier_ctor_void
+}   // namespace ns_NiPSysDragFieldModifier_ctor
 
 // @f4 0x141c6ead0
 namespace ns_NiPSysDragFieldModifier_UpdateNoAttenuationNoDirNoDist {
@@ -423,7 +423,7 @@ namespace ns_NiPSysDragFieldModifier_UpdateNoAttenuationNoDirNoDist {
 extern "C" const float real_3f800000;
 
 // The fill vector used when the weight reaches one.  src: reasoned name
-extern "C" const float NiPoint3_ZERO_2;
+extern "C" const float NiPoint3_ZERO;
 extern "C" const float NiPoint3_ZERO_y;
 extern "C" const float NiPoint3_ZERO_z;
 
@@ -492,7 +492,7 @@ void Effect_FadeParticles(Effect* self, float value, ParticleArray* array)
             float scale = limit - weight;
             particle->position = particle->position * scale;
         } else {
-            particle->position.x = NiPoint3_ZERO_2;
+            particle->position.x = NiPoint3_ZERO;
             particle->position.y = NiPoint3_ZERO_y;
             particle->position.z = NiPoint3_ZERO_z;
         }

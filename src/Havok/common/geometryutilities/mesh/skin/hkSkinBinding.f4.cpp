@@ -3,7 +3,7 @@
 #include <intrin.h>
 
 // @f4 0x141f62510
-namespace ns_hkSkinBinding_ctor_hkMeshShape_hkMatrix4f_hkStringPtr_int {
+namespace ns_hkSkinBinding_ctor_hkMeshShape {
 struct hkContainerHeapAllocator;
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -83,7 +83,7 @@ public:
 };
 
 // src: RTTI (hkSkinBinding ctor)
-hkSkinBinding hkSkinBinding_ctor_hkMeshShape_hkMatrix4f_hkStringPtr_int(hkaSkeleton* skeleton, const int16_t* mapping, const void* transforms, int32_t count) {
+hkSkinBinding hkSkinBinding_ctor_hkMeshShape(hkaSkeleton* skeleton, const int16_t* mapping, const void* transforms, int32_t count) {
     return hkSkinBinding(skeleton, mapping, transforms, count);
 }
-}   // namespace ns_hkSkinBinding_ctor_hkMeshShape_hkMatrix4f_hkStringPtr_int
+}   // namespace ns_hkSkinBinding_ctor_hkMeshShape

@@ -4,20 +4,20 @@
 #include <new>
 
 // @f4 0x1423e74b0
-namespace ns_Scaleform_Alg_LowerBound_Text_Highlight {
-void Scaleform_Alg_LowerBoundSliced_Text_Highlight(void* apThis, int aiA, void* apB, void* apC, void* apD);
+namespace ns_Scaleform_Alg_LowerBound_HighlightDesc {
+void Scaleform_Alg_LowerBoundSliced_HighlightDesc(void* apThis, int aiA, void* apB, void* apC, void* apD);
 
-void Scaleform_Alg_LowerBound_Text_Highlight(void** apThis, void* apA, void* apB)
+void Scaleform_Alg_LowerBound_HighlightDesc(void** apThis, void* apA, void* apB)
 {
-	Scaleform_Alg_LowerBoundSliced_Text_Highlight(apThis, 0, apThis[1], apA, apB);
+	Scaleform_Alg_LowerBoundSliced_HighlightDesc(apThis, 0, apThis[1], apA, apB);
 }
-}   // namespace ns_Scaleform_Alg_LowerBound_Text_Highlight
+}   // namespace ns_Scaleform_Alg_LowerBound_HighlightDesc
 
 // @f4 0x1423e74d0
-namespace ns_Scaleform_Alg_LowerBoundSliced_Text_Highlight {
-extern "C" void* Scaleform_Alg_LowerBoundSliced_Text_Highlight(void* self, int64_t first, int64_t last, int* value, int (*comp)(void*, int));
+namespace ns_Scaleform_Alg_LowerBoundSliced_HighlightDesc {
+extern "C" void* Scaleform_Alg_LowerBoundSliced_HighlightDesc(void* self, int64_t first, int64_t last, int* value, int (*comp)(void*, int));
 
-extern "C" void* Scaleform_Alg_LowerBoundSliced_Text_Highlight(void* self, int64_t first, int64_t last, int* value, int (*comp)(void*, int))
+extern "C" void* Scaleform_Alg_LowerBoundSliced_HighlightDesc(void* self, int64_t first, int64_t last, int* value, int (*comp)(void*, int))
 {
     int64_t count = last - first;
     if (count > 0) {
@@ -35,7 +35,7 @@ extern "C" void* Scaleform_Alg_LowerBoundSliced_Text_Highlight(void* self, int64
     }
     return reinterpret_cast<void*>(first);
 }
-}   // namespace ns_Scaleform_Alg_LowerBoundSliced_Text_Highlight
+}   // namespace ns_Scaleform_Alg_LowerBoundSliced_HighlightDesc
 
 // @f4 0x1423e76e0
 namespace ns_Scaleform_Render_Text_Highlighter_ctor {
@@ -390,7 +390,7 @@ struct Container {
 };
 
 void* Scaleform_Render_Text_Highlighter_GetHighlighterPtr(Container* container, uint32_t key);
-void Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Render_Text_HighlightDesc(Container* container, int64_t index, Object* item);
+void Scaleform_ArrayBase_InsertAt_HighlightDesc(Container* container, int64_t index, Object* item);
 
 Object* Scaleform_Render_Text_Highlighter_CreateHighlighter(Container* container, Object* item)
 {
@@ -414,7 +414,7 @@ Object* Scaleform_Render_Text_Highlighter_CreateHighlighter(Container* container
                 count = half;
             }
         }
-        Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Render_Text_HighlightDesc(container, low, item);
+        Scaleform_ArrayBase_InsertAt_HighlightDesc(container, low, item);
         return &container->entries[low];
     }
     return 0;
@@ -455,7 +455,7 @@ struct HighlightArray
     const HighlightDesc& operator[](size_t index) const { return Data[index]; }
     HighlightDesc& operator[](size_t index) { return Data[index]; }
 
-    void Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Render_Text_HighlightDesc(size_t index, const HighlightDesc& val); // ArrayBase::InsertAt
+    void Scaleform_ArrayBase_InsertAt_HighlightDesc(size_t index, const HighlightDesc& val); // ArrayBase::InsertAt
 };
 
 inline bool IdLess(const HighlightDesc& desc, unsigned id)
@@ -522,7 +522,7 @@ HighlightDesc* Highlighter::CreateNewHighlighter(HighlightDesc* pdesc)
     } while (GetHighlighterPtr(id) != 0);
     pdesc->Id = id;
     size_t i = LowerBound(Highlighters, id);
-    Highlighters.Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Render_Text_HighlightDesc(i, *pdesc);
+    Highlighters.Scaleform_ArrayBase_InsertAt_HighlightDesc(i, *pdesc);
     return &Highlighters[i];
 }
 }
@@ -1597,8 +1597,8 @@ void HighlighterRangeIterator::InitCurDesc()
 #pragma pop_macro("SF_MAX_UPINT")
 
 // @f4 0x1423e8530
-namespace ns_Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Render_Text_HighlightDesc {
-extern "C" void Scaleform_ArrayData_Resize_Text_Highlight(void* self, uint64_t count);
+namespace ns_Scaleform_ArrayBase_InsertAt_HighlightDesc {
+extern "C" void Scaleform_ArrayData_Resize_HighlightDesc(void* self, uint64_t count);
 extern "C" void* memmove_2(void* dest, const void* src, uint64_t count);
 
 struct Elem {
@@ -1620,9 +1620,9 @@ struct Cls {
     uint64_t size;
 };
 
-extern "C" void Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Render_Text_HighlightDesc(Cls* self, uint64_t index, const Elem* item)
+extern "C" void Scaleform_ArrayBase_InsertAt_HighlightDesc(Cls* self, uint64_t index, const Elem* item)
 {
-    Scaleform_ArrayData_Resize_Text_Highlight(self, self->size + 1);
+    Scaleform_ArrayData_Resize_HighlightDesc(self, self->size + 1);
     uint64_t count = self->size;
     if (index < count - 1) {
         uint64_t n = count - index - 1;
@@ -1645,7 +1645,7 @@ extern "C" void Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Render_Text_Highl
         slot->unk38 = item->unk38;
     }
 }
-}   // namespace ns_Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Render_Text_HighlightDesc
+}   // namespace ns_Scaleform_ArrayBase_InsertAt_HighlightDesc
 
 // @f4 0x1423e85e0
 namespace ns_Scaleform_Render_Text_Highlighter_IsAnyCharSelected {
@@ -1929,18 +1929,18 @@ void HighlightInfo::Prepend(const HighlightInfo& mergee)
 }   // namespace ns_Scaleform_Render_Text_HighlightInfo_Prepend
 
 // @f4 0x1423e8840
-namespace ns_Scaleform_ArrayBase_PushBack_Scaleform_Render_Text_HighlightDesc {
-void Scaleform_ArrayData_PushBack_Scaleform_Render_Text_HighlightDesc();
+namespace ns_Scaleform_ArrayBase_PushBack_HighlightDesc {
+void Scaleform_ArrayData_PushBack_HighlightDesc();
 
-void Scaleform_ArrayBase_PushBack_Scaleform_Render_Text_HighlightDesc(void)
+void Scaleform_ArrayBase_PushBack_HighlightDesc(void)
 {
-    Scaleform_ArrayData_PushBack_Scaleform_Render_Text_HighlightDesc();
+    Scaleform_ArrayData_PushBack_HighlightDesc();
     return;
 }
-}   // namespace ns_Scaleform_ArrayBase_PushBack_Scaleform_Render_Text_HighlightDesc
+}   // namespace ns_Scaleform_ArrayBase_PushBack_HighlightDesc
 
 // @f4 0x1423e8850
-namespace ns_Scaleform_ArrayData_PushBack_Scaleform_Render_Text_HighlightDesc {
+namespace ns_Scaleform_ArrayData_PushBack_HighlightDesc {
 // Scaleform is built against the static C runtime: memmove is called directly, not through the import table, so this
 // unit declares it itself instead of including the CRT headers (f4_common.h includes <string.h>, whose dllimport
 // declaration gives the import-table call). Placement new is declared here for the same reason.
@@ -2325,23 +2325,23 @@ struct HighlightDesc
 template void ArrayData<Render::Text::HighlightDesc, AllocatorGH<Render::Text::HighlightDesc, 2>, ArrayDefaultPolicy>::PushBack(const Render::Text::HighlightDesc& val);
 
 }
-}   // namespace ns_Scaleform_ArrayData_PushBack_Scaleform_Render_Text_HighlightDesc
+}   // namespace ns_Scaleform_ArrayData_PushBack_HighlightDesc
 
 // @f4 0x1423e8ae0
-namespace ns_Scaleform_ArrayBase_RemoveAt_Text_Highlight {
+namespace ns_Scaleform_ArrayBase_RemoveAt_HighlightDesc {
 extern "C" void* memmove_2(void* dest, const void* src, size_t count);
-extern "C" void Scaleform_ArrayData_Resize_Text_Highlight(void* self, uint32_t index);
+extern "C" void Scaleform_ArrayData_Resize_HighlightDesc(void* self, uint32_t index);
 
-struct Scaleform_ArrayBase_RemoveAt_Text_Highlight_Struct {
+struct Scaleform_ArrayBase_RemoveAt_HighlightDesc_Struct {
     uint8_t* data;
     uint64_t count;
 };
 
-extern "C" void Scaleform_ArrayBase_RemoveAt_Text_Highlight(Scaleform_ArrayBase_RemoveAt_Text_Highlight_Struct* self, uint64_t index)
+extern "C" void Scaleform_ArrayBase_RemoveAt_HighlightDesc(Scaleform_ArrayBase_RemoveAt_HighlightDesc_Struct* self, uint64_t index)
 {
     uint64_t count = self->count;
     if (count == 1) {
-        Scaleform_ArrayData_Resize_Text_Highlight(self, 0);
+        Scaleform_ArrayData_Resize_HighlightDesc(self, 0);
         return;
     }
     uint8_t* dest = self->data + (index << 6);
@@ -2349,10 +2349,10 @@ extern "C" void Scaleform_ArrayBase_RemoveAt_Text_Highlight(Scaleform_ArrayBase_
     memmove_2(dest, dest + 0x40, remaining << 6);
     --self->count;
 }
-}   // namespace ns_Scaleform_ArrayBase_RemoveAt_Text_Highlight
+}   // namespace ns_Scaleform_ArrayBase_RemoveAt_HighlightDesc
 
 // @f4 0x1423e8b30
-namespace ns_Scaleform_ArrayDataBase_Reserve_Text_Highlight {
+namespace ns_Scaleform_ArrayDataBase_Reserve_Text_HighlightDesc_AllocatorGH {
 namespace Scaleform {
 	typedef unsigned __int64 UPInt;
 
@@ -2448,10 +2448,10 @@ namespace Scaleform {
 		}
 	}
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Text_Highlight
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Text_HighlightDesc_AllocatorGH
 
 // @f4 0x1423e8bd0
-namespace ns_Scaleform_ArrayDataBase_Reserve_Text_Highlight_2 {
+namespace ns_Scaleform_ArrayDataBase_Reserve_Render_Text_HighlightDesc {
 namespace Scaleform {
 
 typedef unsigned __int64 UPInt;
@@ -2597,10 +2597,10 @@ namespace Scaleform {
 template void ArrayDataBase<Render::Text::HighlightDesc, AllocatorLH<Render::Text::HighlightDesc, 2>, ArrayDefaultPolicy>::Reserve(const void* pheapAddr, UPInt newCapacity);
 
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Text_Highlight_2
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Render_Text_HighlightDesc
 
 // @f4 0x1423e8c70
-namespace ns_Scaleform_ArrayData_Resize_Text_Highlight {
+namespace ns_Scaleform_ArrayData_Resize_HighlightDesc {
 // Scaleform is built against the static C runtime: memmove is called directly, not through the import table, so this
 // unit declares it itself instead of including the CRT headers (f4_common.h includes <string.h>, whose dllimport
 // declaration gives the import-table call). Placement new is declared here for the same reason.
@@ -2985,61 +2985,61 @@ struct HighlightDesc
 template void ArrayData<Render::Text::HighlightDesc, AllocatorLH<Render::Text::HighlightDesc, 2>, ArrayDefaultPolicy>::Resize(UPInt newSize);
 
 }
-}   // namespace ns_Scaleform_ArrayData_Resize_Text_Highlight
+}   // namespace ns_Scaleform_ArrayData_Resize_HighlightDesc
 
 // @f4 0x1423e8d20
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Text_Highlight {
-extern "C" void Scaleform_ArrayDataBase_Reserve_Text_Highlight(void* self, void* alloc, size_t cap);
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Text_HighlightDesc_AllocatorGH {
+extern "C" void Scaleform_ArrayDataBase_Reserve_Text_HighlightDesc_AllocatorGH(void* self, void* alloc, size_t cap);
 struct GArr {
     void* data;
     size_t size;
     size_t cap;
-    void Scaleform_ArrayDataBase_ResizeNoConstruct_Text_Highlight(void* alloc, size_t newSize);
+    void Scaleform_ArrayDataBase_ResizeNoConstruct_Text_HighlightDesc_AllocatorGH(void* alloc, size_t newSize);
 };
-void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_Text_Highlight(void* alloc, size_t newSize) {
+void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_Text_HighlightDesc_AllocatorGH(void* alloc, size_t newSize) {
     if (newSize < size) {
         if (newSize >= (cap >> 1)) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_Text_Highlight(this, alloc, newSize);
+        Scaleform_ArrayDataBase_Reserve_Text_HighlightDesc_AllocatorGH(this, alloc, newSize);
     } else {
         if (newSize <= cap) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_Text_Highlight(this, alloc, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_Text_HighlightDesc_AllocatorGH(this, alloc, newSize + (newSize >> 2));
     }
     size = newSize;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Text_Highlight
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Text_HighlightDesc_AllocatorGH
 
 // @f4 0x1423e8d80
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Text_Highlight_2 {
-extern "C" void Scaleform_ArrayDataBase_Reserve_Text_Highlight_2(void* self, void* alloc, size_t cap);
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Text_HighlightDesc {
+extern "C" void Scaleform_ArrayDataBase_Reserve_Render_Text_HighlightDesc(void* self, void* alloc, size_t cap);
 struct GArr {
     void* data;
     size_t size;
     size_t cap;
-    void Scaleform_ArrayDataBase_ResizeNoConstruct_Text_Highlight_2(void* alloc, size_t newSize);
+    void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Text_HighlightDesc(void* alloc, size_t newSize);
 };
-void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_Text_Highlight_2(void* alloc, size_t newSize) {
+void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Text_HighlightDesc(void* alloc, size_t newSize) {
     if (newSize < size) {
         if (newSize >= (cap >> 1)) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_Text_Highlight_2(this, alloc, newSize);
+        Scaleform_ArrayDataBase_Reserve_Render_Text_HighlightDesc(this, alloc, newSize);
     } else {
         if (newSize <= cap) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_Text_Highlight_2(this, alloc, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_Render_Text_HighlightDesc(this, alloc, newSize + (newSize >> 2));
     }
     size = newSize;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Text_Highlight_2
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Text_HighlightDesc
 
 // @f4 0x1423e8de0
 namespace ns_Scaleform_Render_Text_Highlighter_SetHighlighter {

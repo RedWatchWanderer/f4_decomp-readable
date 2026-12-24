@@ -30,12 +30,12 @@ public:
     void reserve(size_t auiCount)
     {
         if (auiCount > capacity()) {
-            std_vector_reserve_51(auiCount);
+            std_vector_reserve_LegalDocument(auiCount);
         }
     }
 
     // Moves to the heap (when needed) and reserves the count.
-    void std_vector_reserve_51(size_t auiCount);
+    void std_vector_reserve_LegalDocument(size_t auiCount);
     // Appends by moving (push_back).
     void push_back(T&& arValue);
 
@@ -54,12 +54,12 @@ public:
     {
         m_uiSize = 0;
         m_acBuffer[0] = 0;
-        bnet_impl_detail_FixedString_Append_14(apText, bnet_impl_StringUtil_CodePointLength_char(apText));
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(apText, bnet_impl_StringUtil_CodePointLength_char(apText));
         return *this;
     }
 
     // Appends text (FixedString::Append).
-    void bnet_impl_detail_FixedString_Append_14(const char* apText, size_t auiLength);
+    void bnet_impl_detail_FixedString_Append_char_512_0_uint64(const char* apText, size_t auiLength);
     // char_traits length.
     static size_t bnet_impl_StringUtil_CodePointLength_char(const char* apText);
 
@@ -100,9 +100,9 @@ typedef _detail::FixedString<char, 32, 1, 1, StdAllocator<char> > ShortString;
 }  // namespace bnet
 
 // The document's url string.  src: f4decomp_symbols.json (its move constructor)
-struct FixedString_1426a9130 {
-    FixedString_1426a9130(FixedString_1426a9130&& arOther);
-    ~FixedString_1426a9130()
+struct FixedStringCopy {
+    FixedStringCopy(FixedStringCopy&& arOther);
+    ~FixedStringCopy()
     {
         if (m_pFirst) {
             bnet_impl_detail_ToValue_ctor_helper(m_pFirst);
@@ -120,9 +120,9 @@ struct FixedString_1426a9130 {
 };
 
 // The document's full name string.  src: f4decomp_symbols.json (its move constructor)
-struct FixedString_1426a90a0 {
-    FixedString_1426a90a0(FixedString_1426a90a0&& arOther);
-    ~FixedString_1426a90a0()
+struct LocalFixedString {
+    LocalFixedString(LocalFixedString&& arOther);
+    ~LocalFixedString()
     {
         if (m_pFirst) {
             bnet_impl_detail_ToValue_ctor_helper(m_pFirst);
@@ -143,11 +143,11 @@ struct StringRef {
     StringRef() : pText(0), uiLength(0) {}
 
     // The text as the url string.
-    FixedString_1426a9130 bnet_JsonSubString_str_11() const;
+    FixedStringCopy bnet_JsonSubString_str_70_1() const;
     // The text as a short string.
-    _impl::ShortString bnet_JsonSubString_str_9() const;
+    _impl::ShortString bnet_JsonSubString_str_32_1() const;
     // The text as the full name string.
-    FixedString_1426a90a0 bnet_JsonSubString_str_10() const;
+    LocalFixedString bnet_JsonSubString_str_40_1() const;
 
     const char* pText;
     size_t uiLength;
@@ -172,18 +172,18 @@ namespace _impl {
 // HttpRequestSlot (identical code folded), so the type carries that name.  src: f4decomp_symbols.json, layout
 // from the code
 struct HttpRequestSlot {
-    HttpRequestSlot(int aiId, FixedString_1426a9130&& arUrl, ShortString&& arType, FixedString_1426a90a0&& arName)
-        : iId(aiId), kUrl(static_cast<FixedString_1426a9130&&>(arUrl)), kType(static_cast<ShortString&&>(arType)),
-          kName(static_cast<FixedString_1426a90a0&&>(arName)), uiUnkF8(0), uiUnk100(0), cUnk108(0), uiUnk110(0),
+    HttpRequestSlot(int aiId, FixedStringCopy&& arUrl, ShortString&& arType, LocalFixedString&& arName)
+        : iId(aiId), kUrl(static_cast<FixedStringCopy&&>(arUrl)), kType(static_cast<ShortString&&>(arType)),
+          kName(static_cast<LocalFixedString&&>(arName)), uiUnkF8(0), uiUnk100(0), cUnk108(0), uiUnk110(0),
           uiUnk118(0), uiUnk120(0)
     {
     }
     ~HttpRequestSlot();
 
     int iId;                        // 000
-    FixedString_1426a9130 kUrl;     // 008
+    FixedStringCopy kUrl;     // 008
     ShortString kType;              // 070
-    FixedString_1426a90a0 kName;    // 0b0
+    LocalFixedString kName;    // 0b0
     uint64_t uiUnkF8;               // 0f8
     uint64_t uiUnk100;              // 100
     char cUnk108;                   // 108
@@ -230,20 +230,20 @@ typedef bnet::_impl::FixedVector<bnet::_impl::HttpRequestSlot, 5, 1, bnet::_impl
 typedef bnet::_impl::TextBuffer<0x200> ErrorText;
 
 // bnet::UniquePtr of the documents, named after its destructor.
-class bnet_UniquePtr_dtor_BSBNetAccountManager_11 {
+class bnet_UniquePtr_dtor_FixedVector_LegalDocument {
 public:
-    bnet_UniquePtr_dtor_BSBNetAccountManager_11() : m_pObject(0), m_pDeleter(0) {}
-    bnet_UniquePtr_dtor_BSBNetAccountManager_11(bnet::UniquePtr<LegalDocuments>&& arOther) : m_pObject(arOther.m_pObject), m_pDeleter(arOther.m_pDeleter)
+    bnet_UniquePtr_dtor_FixedVector_LegalDocument() : m_pObject(0), m_pDeleter(0) {}
+    bnet_UniquePtr_dtor_FixedVector_LegalDocument(bnet::UniquePtr<LegalDocuments>&& arOther) : m_pObject(arOther.m_pObject), m_pDeleter(arOther.m_pDeleter)
     {
         arOther.m_pObject = 0;
         arOther.m_pDeleter = 0;
     }
-    ~bnet_UniquePtr_dtor_BSBNetAccountManager_11();
+    ~bnet_UniquePtr_dtor_FixedVector_LegalDocument();
 
     LegalDocuments* m_pObject;
     void (*m_pDeleter)(LegalDocuments*);
 };
-typedef bnet_UniquePtr_dtor_BSBNetAccountManager_11 LegalDocumentsPtr;
+typedef bnet_UniquePtr_dtor_FixedVector_LegalDocument LegalDocumentsPtr;
 
 namespace bnet {
 class LegalConverter {
@@ -253,29 +253,29 @@ public:
 }
 
 // Destroys the documents and frees them through the SDK.
-void bnet_impl_Memory_Deleter_35(LegalDocuments* apObject);
+void bnet_impl_Memory_Deleter_FixedVector_LegalDocument(LegalDocuments* apObject);
 
 // bnet::_impl::UniquePtrFactory::Create: owns a new object, to be freed through the SDK.
 // @f4-second-body 0x1426513c0
-bnet::UniquePtr<LegalDocuments> bnet_impl_UniquePtrFactory_Create_32(LegalDocuments* apObject)
+bnet::UniquePtr<LegalDocuments> bnet_impl_UniquePtrFactory_Create_LegalDocument_5(LegalDocuments* apObject)
 {
-    return bnet::UniquePtr<LegalDocuments>(apObject, &bnet_impl_Memory_Deleter_35);
+    return bnet::UniquePtr<LegalDocuments>(apObject, &bnet_impl_Memory_Deleter_FixedVector_LegalDocument);
 }
 
 // "url", "doctype", "full_name", "id" and their "not found" messages.
-extern const char string_2492[];
-extern const char string_3153[];
-extern const char string_3154[];
-extern const char string_3155[];
-extern const char string_3156[];
-extern const char string_557[];
-extern const char string_3097[];
+extern const char str_url[];
+extern const char str_doctype[];
+extern const char str_doctype_not_found_in_Json[];
+extern const char str_full_name[];
+extern const char str_full_name_not_found_in_Json[];
+extern const char str_id[];
+extern const char str_id_not_found_in_Json[];
 
 // Reads the legal documents: id, url, type and full name of each.
 // src: PDB 1.10.155 0x1426db360
 LegalDocumentsPtr bnet::LegalConverter::CreateLegalDocs(const ElementNodes& arNodes, BNetError& arError, ErrorText& arErrorText)
 {
-    bnet::UniquePtr<LegalDocuments> spDocuments = bnet_impl_UniquePtrFactory_Create_32(
+    bnet::UniquePtr<LegalDocuments> spDocuments = bnet_impl_UniquePtrFactory_Create_LegalDocument_5(
         new (bnet_impl_Memory_s_allocator(sizeof(LegalDocuments))) LegalDocuments);
     LegalDocuments* pDocuments = spDocuments.m_pObject;
     pDocuments->reserve(arNodes.size());
@@ -286,27 +286,27 @@ LegalDocumentsPtr bnet::LegalConverter::CreateLegalDocs(const ElementNodes& arNo
             return LegalDocumentsPtr();
         }
         bnet::StringRef kUrl;
-        pDocument->GetString(string_2492, &kUrl);
+        pDocument->GetString(str_url, &kUrl);
         bnet::StringRef kType;
-        if (pDocument->GetString(string_3153, &kType) != bnet::ElementNode::kOK) {
+        if (pDocument->GetString(str_doctype, &kType) != bnet::ElementNode::kOK) {
             arError = static_cast<BNetError>(0x0002000000000005ull);
-            arErrorText = string_3154;
+            arErrorText = str_doctype_not_found_in_Json;
             return LegalDocumentsPtr();
         }
         bnet::StringRef kName;
-        if (pDocument->GetString(string_3155, &kName) != bnet::ElementNode::kOK) {
+        if (pDocument->GetString(str_full_name, &kName) != bnet::ElementNode::kOK) {
             arError = static_cast<BNetError>(0x0002000000000005ull);
-            arErrorText = string_3156;
+            arErrorText = str_full_name_not_found_in_Json;
             return LegalDocumentsPtr();
         }
         int iId;
-        if (pDocument->GetInteger(string_557, &iId) != bnet::ElementNode::kOK) {
+        if (pDocument->GetInteger(str_id, &iId) != bnet::ElementNode::kOK) {
             arError = static_cast<BNetError>(0x0002000000000005ull);
-            arErrorText = string_3097;
+            arErrorText = str_id_not_found_in_Json;
             return LegalDocumentsPtr();
         }
-        pDocuments->push_back(bnet::_impl::HttpRequestSlot(iId, kUrl.bnet_JsonSubString_str_11(), kType.bnet_JsonSubString_str_9(),
-            kName.bnet_JsonSubString_str_10()));
+        pDocuments->push_back(bnet::_impl::HttpRequestSlot(iId, kUrl.bnet_JsonSubString_str_70_1(), kType.bnet_JsonSubString_str_32_1(),
+            kName.bnet_JsonSubString_str_40_1()));
     }
     return static_cast<bnet::UniquePtr<LegalDocuments>&&>(spDocuments);
 }

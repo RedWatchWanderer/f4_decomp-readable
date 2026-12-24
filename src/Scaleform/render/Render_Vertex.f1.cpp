@@ -90,7 +90,7 @@ namespace Scaleform
             ConvertVertexDataFunc pConvertFunc;
         };
 
-        extern ConvertTarget* VertexConvertTable_Render_Vertex[6];
+        extern ConvertTarget* VertexConvertTable[6];
 
         // @f4-second-body 0x14233e950
         // src: PC_PDB_2019 0x14233e950 (kept copy; written after the Scaleform GFx 4.3 source)
@@ -107,7 +107,7 @@ namespace Scaleform
                     continue;
                 }
 
-                ConvertTarget* pconvert = VertexConvertTable_Render_Vertex[(pdestElement->Attribute & VET_Usage_Mask) >> VET_Usage_Shift];
+                ConvertTarget* pconvert = VertexConvertTable[(pdestElement->Attribute & VET_Usage_Mask) >> VET_Usage_Shift];
 
                 const VertexElement* psourceElement;
                 for (psourceElement = sourceFormat.pElements; psourceElement->Attribute != VET_None; psourceElement++)

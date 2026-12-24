@@ -11,7 +11,7 @@
 #include "NiPointer.h"
 
 // @f4 0x14056a660
-namespace ns_lambda_95457f20_operator_call {
+namespace ns_BGSLocAlias_lambda_95457f20_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -24,17 +24,17 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int lambda_95457f20_operator_call(void* self, Closable21e* target)
+int BGSLocAlias_lambda_95457f20_operator_call(void* self, Closable21e* target)
 {
     if (target != NULL) {
         target->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_95457f20_operator_call
+}   // namespace ns_BGSLocAlias_lambda_95457f20_operator_call
 
 // @f4 0x14056a690
-namespace ns_lambda_95457f20_helper_func_cdecl {
+namespace ns_BGSLocAlias_lambda_95457f20_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -47,17 +47,17 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_95457f20_helper_func_cdecl(Closable221* self)
+int BGSLocAlias_lambda_95457f20_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_95457f20_helper_func_cdecl
+}   // namespace ns_BGSLocAlias_lambda_95457f20_helper_func_cdecl
 
 // @f4 0x14056a6c0
-namespace ns_BGSLocAlias_ctor_void {
+namespace ns_BGSLocAlias_ctor {
 extern uint64_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern const void* const BGSBaseAlias_vftable[];
@@ -114,10 +114,10 @@ LocationAlias* BGSLocAlias_ctor(LocationAlias* alias)
     alias->data = memory ? TESCondition_ctor(memory) : 0;
     return alias;
 }
-}   // namespace ns_BGSLocAlias_ctor_void
+}   // namespace ns_BGSLocAlias_ctor
 
 // @f4 0x14056a790
-namespace ns_BGSLocAlias_ctor_TESQuest_u_int {
+namespace ns_BGSLocAlias_ctor_TESQuest_uint {
 // External data declarations  // src: DECLS.txt
 extern const unsigned char BGSBaseAlias_vftable[]; // BGSBaseAlias::`vftable'  src: PDB 1.10.155
 extern const unsigned char BGSLocAlias_vftable[]; // BGSLocAlias::`vftable'   src: PDB 1.10.155
@@ -197,10 +197,10 @@ BGSLocAlias::BGSLocAlias(TESQuest* apQuest, uint32_t aiID)
         this->pConditions = nullptr;
     }
 }
-}   // namespace ns_BGSLocAlias_ctor_TESQuest_u_int
+}   // namespace ns_BGSLocAlias_ctor_TESQuest_uint
 
 // @f4 0x14056a870
-namespace ns_BGSLocAlias_ctor_TESQuest_u_int_BSFixedString {
+namespace ns_BGSLocAlias_ctor_BSFixedString {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -217,11 +217,11 @@ inline MemoryManager* GetMemoryManager()
 }
 
 struct BSFixedString;
-void BSFixedString_ctor_BSFixedString(BSFixedString* string, const BSFixedString* source);
+void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* source);
 
 // A pooled, shared string.  src: modding community
 struct BSFixedString {
-    BSFixedString(const BSFixedString& other) { BSFixedString_ctor_BSFixedString(this, &other); }
+    BSFixedString(const BSFixedString& other) { BSFixedString_ctor_2(this, &other); }
 
     void* data;
 };
@@ -272,7 +272,7 @@ BGSLocAlias::BGSLocAlias(TESQuest* quest, uint32_t id, const BSFixedString& name
     void* memory = MemoryManager_Allocate(GetMemoryManager(), 8, 0, false);
     conditions = memory ? TESCondition_ctor(static_cast<AliasConditions*>(memory)) : 0;
 }
-}   // namespace ns_BGSLocAlias_ctor_TESQuest_u_int_BSFixedString
+}   // namespace ns_BGSLocAlias_ctor_BSFixedString
 
 // @f4 0x14056aa90
 namespace ns_BGSLocAlias_Load {
@@ -334,20 +334,20 @@ public:
 
 int32_t  TESFile_GetTESChunk(TESFile* file);
 bool     TESFile_NextChunk(TESFile* file);
-bool     TESFile_GetChunkData_void_u_int(TESFile* file, void* buffer, uint32_t size);
+bool     TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
 void     TESCondition_Load(AliasConditions* conditions, TESFile* file);
 void*    BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 uint32_t BGSStoryEventManager_GetEventIndex(void* quests, uint32_t id);
 uint32_t BGSStoryEventManager_GetEventMemberIndex(void* quests, uint32_t id, uint32_t link);
 void     BSFixedString_operator_shl(uint64_t* name, const char* text);
-void     BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, void* key, uint32_t seed);
-bool     BSTScatterTableKernel_SetAt_BGSLocAlias(AliasRefTable* table, void* entries, uint32_t hash, void** key, uint32_t* value, uint32_t* added);
+void     BSCRC32_GenerateCRC_uint64(uint32_t* result, void* key, uint32_t seed);
+bool     BSTScatterTableKernel_SetAt_BGSBaseAlias_NoOpPreviousValueFunctor(AliasRefTable* table, void* entries, uint32_t hash, void** key, uint32_t* value, uint32_t* added);
 extern AliasRefTable BGSBaseAlias_AllForceIntoMap_at_8;
 
 inline uint32_t AliasHash(void* key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
     return hash;
 }
 
@@ -363,21 +363,21 @@ bool QuestAlias::BGSLocAlias_Load(TESFile* file)
     while (chunk != 0x44454c41) {
         switch (chunk) {
         case 0x41464c41:
-            TESFile_GetChunkData_void_u_int(file, &forcedRef, 4);
+            TESFile_GetChunkData_uint(file, &forcedRef, 4);
             fillType = 2;
             break;
         case 0x41454c41:
-            TESFile_GetChunkData_void_u_int(file, &externalRef, 4);
+            TESFile_GetChunkData_uint(file, &externalRef, 4);
             break;
         case 0x41445443:
             TESCondition_Load(conditions, file);
             break;
         case 0x43434c41:
-            TESFile_GetChunkData_void_u_int(file, &createRef, 4);
+            TESFile_GetChunkData_uint(file, &createRef, 4);
             break;
         case 0x44464c41:
             {
-                TESFile_GetChunkData_void_u_int(file, &aliasLink, 4);
+                TESFile_GetChunkData_uint(file, &aliasLink, 4);
                 uint32_t id = aliasRef;
                 if (id != 0xffffffff)
                     aliasLink = BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), id, aliasLink);
@@ -388,23 +388,23 @@ bool QuestAlias::BGSLocAlias_Load(TESFile* file)
         case 0x44494c41:
             {
                 char text[0x104];
-                TESFile_GetChunkData_void_u_int(file, text, 0x104);
+                TESFile_GetChunkData_uint(file, text, 0x104);
                 BSFixedString_operator_shl(&name, text);
             }
             break;
         case 0x45464c41:
-            TESFile_GetChunkData_void_u_int(file, &aliasRef, 4);
+            TESFile_GetChunkData_uint(file, &aliasRef, 4);
             fillType = 3;
             aliasRef = BGSStoryEventManager_GetEventIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), aliasRef);
             break;
         case 0x49464c41:
             {
                 uint32_t ref = 0xffffffff;
-                TESFile_GetChunkData_void_u_int(file, &ref, 4);
+                TESFile_GetChunkData_uint(file, &ref, 4);
                 if (ref != 0xffffffff) {
                     void* key = this;
                     uint32_t hash = AliasHash(key);
-                    while (!BSTScatterTableKernel_SetAt_BGSLocAlias(&BGSBaseAlias_AllForceIntoMap_at_8, BGSBaseAlias_AllForceIntoMap_at_8.entries, hash, &key, &ref, &value))
+                    while (!BSTScatterTableKernel_SetAt_BGSBaseAlias_NoOpPreviousValueFunctor(&BGSBaseAlias_AllForceIntoMap_at_8, BGSBaseAlias_AllForceIntoMap_at_8.entries, hash, &key, &ref, &value))
                         BGSBaseAlias_AllForceIntoMap_at_8.Grow();
                 }
             }
@@ -412,7 +412,7 @@ bool QuestAlias::BGSLocAlias_Load(TESFile* file)
         case 0x4c464c41:
             {
                 value = 0;
-                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                TESFile_GetChunkData_uint(file, &value, 4);
                 locationID = value;
                 fillType = 1;
             }
@@ -422,17 +422,17 @@ bool QuestAlias::BGSLocAlias_Load(TESFile* file)
             break;
         case 0x4d414e46:
             if (file->chunkSize == 4) {
-                TESFile_GetChunkData_void_u_int(file, &flags, 4);
+                TESFile_GetChunkData_uint(file, &flags, 4);
             } else {
                 value = 0;
-                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                TESFile_GetChunkData_uint(file, &value, 4);
                 flags = (uint16_t)value;
             }
             break;
         case 0x4d414e4b:
             {
                 value = 0;
-                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                TESFile_GetChunkData_uint(file, &value, 4);
                 keywordID = value;
             }
             break;
@@ -442,7 +442,7 @@ bool QuestAlias::BGSLocAlias_Load(TESFile* file)
         case 0x51454c41:
             {
                 value = 0;
-                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                TESFile_GetChunkData_uint(file, &value, 4);
                 equipID = value;
                 fillType = 4;
             }
@@ -575,14 +575,14 @@ extern "C" void BGSLocAlias_UpdateFromExternalAlias(Cls* self)
 
 // @f4 0x14056b090
 namespace ns_BGSLocAlias_GetLinkedAlias {
-extern void *TESQuest_GetAlias_u_int(void *owner, uint32_t identifier);
+extern void *TESQuest_GetAlias_uint(void *owner, uint32_t identifier);
 // src: RTTI for BGSLocAlias, reasoned resolution through the alias owner.
 void *ResolveLocationAlias(void *alias) {
   typedef void *(*GetOwner)(void *);
   GetOwner *methods = *static_cast<GetOwner **>(alias);
   void *owner = methods[4](alias);
   if (owner)
-    return TESQuest_GetAlias_u_int(owner,
+    return TESQuest_GetAlias_uint(owner,
                          *reinterpret_cast<const uint32_t *>(
                              static_cast<const uint8_t *>(alias) + 0x54));
   return 0;
@@ -590,76 +590,76 @@ void *ResolveLocationAlias(void *alias) {
 }   // namespace ns_BGSLocAlias_GetLinkedAlias
 
 // @f4 0x14056b0d0
-namespace ns_lambda_a5f71077_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSLocAlias_lambda_a5f71077_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_a5f71077_operator_call(const uint32_t& key, void* const& item)
+bool BGSLocAlias_lambda_a5f71077_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_a5f71077_operator_call
+}   // namespace ns_BGSLocAlias_lambda_a5f71077_operator_call
 
 // @f4 0x14056b160
-namespace ns_lambda_4129046f_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSLocAlias_lambda_4129046f_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_4129046f_operator_call(void*, void* entry)
+bool BGSLocAlias_lambda_4129046f_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_4129046f_operator_call
+}   // namespace ns_BGSLocAlias_lambda_4129046f_operator_call
 
 // @f4 0x14056b180
-namespace ns_lambda_4129046f_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSLocAlias_lambda_4129046f_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_4129046f_helper_func_cdecl(void* const& item)
+bool BGSLocAlias_lambda_4129046f_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_4129046f_helper_func_cdecl
+}   // namespace ns_BGSLocAlias_lambda_4129046f_helper_func_cdecl
 
 // @f4 0x14056b1b0
-namespace ns_BSCRC32_CRC_BGSBaseAlias_BGSBaseAlias_u_int {
+namespace ns_BSCRC32_CRC_BGSBaseAlias_BGSLocAlias {
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
-// BSCRC32_CRC_BGSBaseAlias_BGSBaseAlias_u_int: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BGSBaseAlias_BGSBaseAlias_u_int(uint64_t* value, uint32_t seed)
+// BSCRC32_CRC_BGSBaseAlias_BGSLocAlias: hash a 64-bit value with the supplied seed.
+uint32_t BSCRC32_CRC_BGSBaseAlias_BGSLocAlias(uint64_t* value, uint32_t seed)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BGSBaseAlias_BGSBaseAlias_u_int
+}   // namespace ns_BSCRC32_CRC_BGSBaseAlias_BGSLocAlias
 
 // @f4 0x14056b1d0
-namespace ns_BSCRC32_CRC_BGSBaseAlias_BGSBaseAlias_u_int_BSIntToType_8 {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t*, uint64_t, uint32_t);
+namespace ns_BSCRC32_CRC_BGSBaseAlias_BSIntToType {
+void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
-uint32_t BSCRC32_CRC_BGSBaseAlias_BGSBaseAlias_u_int_BSIntToType_8(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_BGSBaseAlias_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
 {
     uint32_t value;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&value, *source, scale);
+    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
     return value;
 }
-}   // namespace ns_BSCRC32_CRC_BGSBaseAlias_BGSBaseAlias_u_int_BSIntToType_8
+}   // namespace ns_BSCRC32_CRC_BGSBaseAlias_BSIntToType
 
 // @f4 0x14056b1f0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSLocAlias {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_AlwaysMatchFunctor {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -708,10 +708,10 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSLocAlias
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_AlwaysMatchFunctor
 
 // @f4 0x14056b2c0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSLocAlias_2 {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_BSTArray {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -760,16 +760,16 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSLocAlias_2
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_BSTArray
 
 // @f4 0x14056b390
-namespace ns_Find_BGSLocAlias {
+namespace ns_Find_BGSBaseAlias {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_BGSLocAlias(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BGSBaseAlias(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -778,10 +778,10 @@ int32_t Find_BGSLocAlias(BSTPointerArray* array, void* const* key, uint32_t star
     }
     return index;
 }
-}   // namespace ns_Find_BGSLocAlias
+}   // namespace ns_Find_BGSBaseAlias
 
 // @f4 0x14056b3e0
-namespace ns_BSTScatterTableKernel_GetAt_BGSLocAlias {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSBaseAlias_BSTArray_BGSLocAlias {
 struct HashNode
 {
     uint64_t key;
@@ -797,7 +797,7 @@ struct HashTable
     HashNode* endMarker;
 };
 
-bool BSTScatterTableKernel_GetAt_BGSLocAlias(HashTable* table, HashNode* buckets, uint32_t index, uint64_t* key, uint64_t* valueOut)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSBaseAlias_BSTArray_BGSLocAlias(HashTable* table, HashNode* buckets, uint32_t index, uint64_t* key, uint64_t* valueOut)
 {
     HashNode* found = NULL;
     if (buckets != NULL)
@@ -823,10 +823,10 @@ bool BSTScatterTableKernel_GetAt_BGSLocAlias(HashTable* table, HashNode* buckets
         *valueOut = found->value;
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSLocAlias
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSBaseAlias_BSTArray_BGSLocAlias
 
 // @f4 0x14056b450
-namespace ns_RemoveFirstEqual_BGSLocAlias {
+namespace ns_RemoveFirstEqual_BGSBaseAlias {
 // A BSTArray of 8-byte elements on the heap allocator.
 struct BSTPointerArray {
     bool Remove(void* const& item);
@@ -854,7 +854,7 @@ bool BSTPointerArray::Remove(void* const& item)
     }
     return index != 0xffffffff;
 }
-}   // namespace ns_RemoveFirstEqual_BGSLocAlias
+}   // namespace ns_RemoveFirstEqual_BGSBaseAlias
 
 // @f4 0x14056b4f0
 namespace ns_RemoveFirstEqual_BGSBaseAlias_BSTArrayHeapAllocator_BGSBaseAlias {
@@ -889,7 +889,7 @@ bool RemoveFirstEqual_BGSBaseAlias_BSTArrayHeapAllocator_BGSBaseAlias(PointerArr
 }   // namespace ns_RemoveFirstEqual_BGSBaseAlias_BSTArrayHeapAllocator_BGSBaseAlias
 
 // @f4 0x14056b590
-namespace ns_BSTScatterTableKernel_SetAt_BGSLocAlias {
+namespace ns_BSTScatterTableKernel_SetAt_BGSBaseAlias_NoOpPreviousValueFunctor {
 struct HashEntry
 {
     uint64_t key;
@@ -906,8 +906,8 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSLocAlias(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_uint(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 inline void Construct(HashEntry* entry, const uint64_t* key, const uint32_t* value, HashEntry* next)
 {
@@ -929,7 +929,7 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint64_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSLocAlias(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, const uint32_t* value)
+bool BSTScatterTableKernel_SetAt_BGSBaseAlias_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, const uint32_t* value)
 {
     bool inserted = false;
     if (entries) {
@@ -944,10 +944,10 @@ bool BSTScatterTableKernel_SetAt_BGSLocAlias(HashTable* table, HashEntry* entrie
                 found->value = *value;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSLocAlias(table, entries);
+                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_uint(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
                         Construct(freeEntry, key, value, bucket->next);
@@ -967,10 +967,10 @@ bool BSTScatterTableKernel_SetAt_BGSLocAlias(HashTable* table, HashEntry* entrie
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSLocAlias
+}   // namespace ns_BSTScatterTableKernel_SetAt_BGSBaseAlias_NoOpPreviousValueFunctor
 
 // @f4 0x14056b700
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSLocAlias {
+namespace ns_BSTScatterTableBase_SetAtImpl_BGSBaseAlias_uint_BSTScatterTableKernel {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -979,24 +979,24 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_BGSLocAlias(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BGSLocAlias(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSTScatterTableBase_Rehash_BGSBaseAlias_uint(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_BGSBaseAlias_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSLocAlias(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BGSBaseAlias_uint_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSLocAlias(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_BGSLocAlias(table);
+    while (!BSTScatterTableKernel_SetAt_BGSBaseAlias_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_BGSBaseAlias_uint(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSLocAlias
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSBaseAlias_uint_BSTScatterTableKernel
 
 // @f4 0x14056b810
-namespace ns_BGSBaseAlias_ctor_TESQuest_u_int_BSFixedString {
+namespace ns_BGSBaseAlias_ctor_BSFixedString {
 // Constructor of a small alias record: vtable pointer, a BSFixedString name, an owner pointer, an id and two zeroed fields.
 class BSFixedString {
 public:
@@ -1022,15 +1022,15 @@ BGSBaseAlias::BGSBaseAlias(void* owner_, int id_, const BSFixedString& name_)
     : vtable(&BGSBaseAlias_vftable), name(name_), owner(owner_), id(id_), unk1C(0), unk20(0)
 {
 }
-}   // namespace ns_BGSBaseAlias_ctor_TESQuest_u_int_BSFixedString
+}   // namespace ns_BGSBaseAlias_ctor_BSFixedString
 
 // @f4 0x14056b870
-namespace ns_BGSBaseAlias_ctor_void {
+namespace ns_BGSBaseAlias_ctor_BGSLocAlias {
 uint64_t BSFixedString_ctor_char(uint64_t, uint32_t);
 
 extern unsigned char BGSBaseAlias_vftable[];
 
-uint64_t BGSBaseAlias_ctor_void(uint64_t arg1)
+uint64_t BGSBaseAlias_ctor_BGSLocAlias(uint64_t arg1)
 {
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSBaseAlias_vftable);
     BSFixedString_ctor_char((arg1 + 8), 0);
@@ -1040,7 +1040,7 @@ uint64_t BGSBaseAlias_ctor_void(uint64_t arg1)
     *reinterpret_cast<uint16_t*>(arg1 + 0x20) = static_cast<uint16_t>(0);
     return arg1;
 }
-}   // namespace ns_BGSBaseAlias_ctor_void
+}   // namespace ns_BGSBaseAlias_ctor_BGSLocAlias
 
 // @f4 0x14056b8b0
 namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_dtor {
@@ -1103,7 +1103,7 @@ void* BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_scalar_deleting_dtor(ArrayObje
 }   // namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_scalar_deleting_dtor
 
 // @f4 0x14056b9f0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSLocAlias {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSBaseAlias_BSTScatterTableDefaultKVStorage {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 
@@ -1120,7 +1120,7 @@ struct AliasEntry
 };
 
 // BSTScatterTableEntry<BGSBaseAlias const *,unsigned int,BSTScatterTableDefaultKVStorage>::`scalar deleting destructor'  // src: PDB 1.10.155
-AliasEntry* BSTScatterTableEntry_scalar_deleting_dtor_BGSLocAlias(AliasEntry* entry, int flags)
+AliasEntry* BSTScatterTableEntry_scalar_deleting_dtor_BGSBaseAlias_BSTScatterTableDefaultKVStorage(AliasEntry* entry, int flags)
 {
     entry->pNext = nullptr;
     if (flags & 1)
@@ -1131,10 +1131,10 @@ AliasEntry* BSTScatterTableEntry_scalar_deleting_dtor_BGSLocAlias(AliasEntry* en
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSLocAlias
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSBaseAlias_BSTScatterTableDefaultKVStorage
 
 // @f4 0x14056ba40
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSLocAlias_2 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSBaseAlias_BSTArray {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -1148,7 +1148,7 @@ struct OwnedObject
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSLocAlias_2(OwnedObject* object, uint32_t flags)
+void* BSTScatterTableEntry_scalar_deleting_dtor_BGSBaseAlias_BSTArray(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
@@ -1160,7 +1160,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSLocAlias_2(OwnedObject* objec
     }
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSLocAlias_2
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSBaseAlias_BSTArray
 
 // @f4 0x14056ba90
 namespace ns_BGSBaseAlias_scalar_deleting_dtor {
@@ -1227,7 +1227,7 @@ BGSLocAlias* BGSLocAlias_scalar_deleting_dtor(BGSLocAlias* alias, uint32_t flags
 }   // namespace ns_BGSLocAlias_scalar_deleting_dtor
 
 // @f4 0x14056bb60
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSLocAlias {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSBaseAlias_BSTScatterTableDefaultKVStorage {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -1237,7 +1237,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSLocAlias(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BGSBaseAlias_BSTScatterTableDefaultKVStorage(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1245,7 +1245,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSLocAlias(ArrayAllocator*, uint32_
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSLocAlias
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSBaseAlias_BSTScatterTableDefaultKVStorage
 
 // @f4 0x14056bbb0
 namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Clear {
@@ -1292,8 +1292,8 @@ void Object::BGSLocAlias_ClearExternalQuest()
 }   // namespace ns_BGSLocAlias_ClearExternalQuest
 
 // @f4 0x14056bbf0
-namespace ns_BSTScatterTableKernel_ConstructEntry_BGSLocAlias {
-// BSTScatterTableKernel_ConstructEntry_BGSLocAlias: builds a table entry in place from a key, a 32-bit value and the next entry of its chain. The entry
+namespace ns_BSTScatterTableKernel_ConstructEntry_BGSBaseAlias {
+// BSTScatterTableKernel_ConstructEntry_BGSBaseAlias: builds a table entry in place from a key, a 32-bit value and the next entry of its chain. The entry
 // is a private stand-in in own words (the layout of a scatter-table entry: key, value, next).
 
 struct TableEntry
@@ -1305,14 +1305,14 @@ struct TableEntry
     TableEntry* next;
 };
 
-void BSTScatterTableKernel_ConstructEntry_BGSLocAlias(TableEntry* where, TableEntry* next, void* const& key, const uint32_t& value)
+void BSTScatterTableKernel_ConstructEntry_BGSBaseAlias(TableEntry* where, TableEntry* next, void* const& key, const uint32_t& value)
 {
     new (where) TableEntry(key, value, next);
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSLocAlias
+}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSBaseAlias
 
 // @f4 0x14056bc10
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSLocAlias {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSBaseAlias_uint {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1321,14 +1321,14 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSLocAlias(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BGSBaseAlias_uint(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSLocAlias
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSBaseAlias_uint
 
 // @f4 0x14056bc80
 namespace ns_BGSBaseAlias_DetachFromAlias {
@@ -1431,7 +1431,7 @@ void BGSBaseAlias::DetachFromAlias(BGSBaseAlias* apAlias)
 }   // namespace ns_BGSBaseAlias_DetachFromAlias
 
 // @f4 0x14056be00
-namespace ns_BSTScatterTableKernel_GetAt_BGSLocAlias_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSBaseAlias_BSTArray_BGSLocAlias_2 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -1455,7 +1455,7 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_BGSLocAlias_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
+ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSBaseAlias_BSTArray_BGSLocAlias_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
 {
     ScatterEntry24* result = NULL;
     if (entries) {
@@ -1472,11 +1472,11 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_BGSLocAlias_2(ScatterTable24* table,
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSLocAlias_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSBaseAlias_BSTArray_BGSLocAlias_2
 
 // @f4 0x14056be60
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSBaseAlias_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+namespace ns_BSTScatterTableBase_GetAtImpl_BGSBaseAlias_BSTArray {
+void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 struct HashEntry
 {
@@ -1496,10 +1496,10 @@ struct HashMap
     HashEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BGSBaseAlias_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator(HashMap* map, const uint64_t* key, uint64_t* value)
+bool BSTScatterTableBase_GetAtImpl_BGSBaseAlias_BSTArray(HashMap* map, const uint64_t* key, uint64_t* value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     HashEntry* found = nullptr;
     if (map->entries) {
         HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
@@ -1519,10 +1519,10 @@ bool BSTScatterTableBase_GetAtImpl_BGSBaseAlias_BSTArray_BGSBaseAlias_BSTArrayHe
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSBaseAlias_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSBaseAlias_BSTArray
 
 // @f4 0x14056bf00
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSLocAlias {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_uint {
 // Scatter-table free slot search: walks the free offset backwards around the power-of-two table until it finds an
 // entry with no chain link, and takes it from the free count.
 
@@ -1535,7 +1535,7 @@ struct ScatterEntry
 
 struct ScatterTable
 {
-	ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSLocAlias(ScatterEntry* a_entries);
+	ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_uint(ScatterEntry* a_entries);
 
 	uint32_t unk00;       // 00
 	uint32_t capacity;    // 04
@@ -1543,7 +1543,7 @@ struct ScatterTable
 	uint32_t freeOffset;  // 0C
 };
 
-ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BGSLocAlias(ScatterEntry* a_entries)
+ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_uint(ScatterEntry* a_entries)
 {
 	ScatterEntry* entry = 0;
 	if (freeCount) {
@@ -1558,18 +1558,18 @@ ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BGSLocAlias(Scatte
 	}
 	return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSLocAlias
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_uint
 
 // @f4 0x14056bf60
 namespace ns_BSTScatterTableDefaultHashPolicy_BGSBaseAlias_Hash {
 // Hashes one 64-bit value and stores the result through the first pointer.
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 // Hashes the value the caller points at, starting from a zero seed.
 uint32_t BSTScatterTableDefaultHashPolicy_BGSBaseAlias_Hash(void* unused, const uint64_t* value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
     return hash;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSBaseAlias_Hash
@@ -1612,22 +1612,22 @@ void* BSTScatterTableDefaultKVStorage_BGSBaseAlias_unsigned_int_QKey(void* self)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BGSBaseAlias_unsigned_int_QKey
 
 // @f4 0x14056c080
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSLocAlias {
+namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSBaseAlias {
 // Returns the object itself.
-void* BSTScatterTableDefaultKVStorage_QKey_BGSLocAlias(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSLocAlias
+void* BSTScatterTableDefaultKVStorage_QKey_BGSBaseAlias(void* self) { return self; }
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSBaseAlias
 
 // @f4 0x14056c090
-namespace ns_BSTScatterTableEntry_QKey_BGSLocAlias {
+namespace ns_BSTScatterTableEntry_QKey_BGSBaseAlias_uint {
 // Returns the object itself.
-void* BSTScatterTableEntry_QKey_BGSLocAlias(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSLocAlias
+void* BSTScatterTableEntry_QKey_BGSBaseAlias_uint(void* self) { return self; }
+}   // namespace ns_BSTScatterTableEntry_QKey_BGSBaseAlias_uint
 
 // @f4 0x14056c0a0
-namespace ns_BSTScatterTableEntry_QKey_BGSLocAlias_2 {
+namespace ns_BSTScatterTableEntry_QKey_BGSBaseAlias_BSTArray {
 // Returns the object itself.
-void* BSTScatterTableEntry_QKey_BGSLocAlias_2(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSLocAlias_2
+void* BSTScatterTableEntry_QKey_BGSBaseAlias_BSTArray(void* self) { return self; }
+}   // namespace ns_BSTScatterTableEntry_QKey_BGSBaseAlias_BSTArray
 
 // @f4 0x14056c0b0
 namespace ns_BGSLocAlias_QType {
@@ -1635,7 +1635,7 @@ class BSFixedString;
 class BGSLocAlias;
 extern const BSFixedString BGSLocAlias_Type;
 
-// src: RTTI identifies BGSLocAlias at BGSLocAlias_QType_void. The public BGSBaseAlias declaration names slot 3.
+// src: RTTI identifies BGSLocAlias at BGSLocAlias_QType_2. The public BGSBaseAlias declaration names slot 3.
 const BSFixedString& BGSLocAlias_QType(const BGSLocAlias*)
 {
     return BGSLocAlias_Type;
@@ -1655,43 +1655,43 @@ void* BSTScatterTableDefaultKVStorage_BGSBaseAlias_unsigned_int_QValue(UnkObject
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BGSBaseAlias_unsigned_int_QValue
 
 // @f4 0x14056c0d0
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSLocAlias {
+namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSBaseAlias {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableDefaultKVStorage_QValue_BGSLocAlias(UnkObject* self) {
+void* BSTScatterTableDefaultKVStorage_QValue_BGSBaseAlias(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSLocAlias
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSBaseAlias
 
 // @f4 0x14056c0e0
-namespace ns_BSTScatterTableEntry_QValue_BGSLocAlias {
+namespace ns_BSTScatterTableEntry_QValue_BGSBaseAlias_uint {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_BGSLocAlias(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_BGSBaseAlias_uint(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_BGSLocAlias
+}   // namespace ns_BSTScatterTableEntry_QValue_BGSBaseAlias_uint
 
 // @f4 0x14056c0f0
-namespace ns_BSTScatterTableEntry_QValue_BGSLocAlias_2 {
+namespace ns_BSTScatterTableEntry_QValue_BGSBaseAlias_BSTArray {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_BGSLocAlias_2(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_BGSBaseAlias_BSTArray(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_BGSLocAlias_2
+}   // namespace ns_BSTScatterTableEntry_QValue_BGSBaseAlias_BSTArray
 
 // @f4 0x14056c100
-namespace ns_BSTScatterTableBase_Rehash_BGSLocAlias {
+namespace ns_BSTScatterTableBase_Rehash_BGSBaseAlias_uint {
 // src: modding community
 struct MemoryManager;
 // src: reasoned
@@ -1701,7 +1701,7 @@ extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uin
 // src: reasoned
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 // src: reasoned
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -1747,7 +1747,7 @@ struct BSTScatterTable {
 typedef BSTScatterTable<uint64_t, uint64_t, WorldCellSecondaryMapTag> WorldCellSecondaryScatterTable;
 
 // src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_BGSLocAlias_2(
+extern "C" void BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTScatterTableHeapAllocator(
     WorldCellSecondaryScatterTable* table,
     WorldCellSecondaryScatterTable::Entry* entries,
     uint32_t hash,
@@ -1786,15 +1786,15 @@ void BSTScatterTable<uint64_t, uint64_t, WorldCellSecondaryMapTag>::Grow() {
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BGSLocAlias_2(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTScatterTableHeapAllocator(this, entries, hash, entry);
             }
             ++entry;
         }
         MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSLocAlias
+}   // namespace ns_BSTScatterTableBase_Rehash_BGSBaseAlias_uint
 
 // @f4 0x14056c210
 namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Remove {
@@ -1818,7 +1818,7 @@ void BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Remove(void* storage, uint32_t 
 }   // namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Remove
 
 // @f4 0x14056c270
-namespace ns_BSTHashMapBase_Remove_BGSLocAlias {
+namespace ns_BSTHashMapBase_Remove_BGSBaseAlias_uint {
 struct UnkTable
 {
     uint64_t unk00;
@@ -1834,21 +1834,21 @@ struct UnkOwner
     UnkTable table;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_BGSLocAlias(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_AlwaysMatchFunctor(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_BGSLocAlias(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_BGSBaseAlias_uint(UnkOwner* owner, uint64_t* key)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSLocAlias(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_AlwaysMatchFunctor(table, table->unk20, hash, key, &result);
 }
-}   // namespace ns_BSTHashMapBase_Remove_BGSLocAlias
+}   // namespace ns_BSTHashMapBase_Remove_BGSBaseAlias_uint
 
 // @f4 0x14056c2c0
-namespace ns_BSTHashMapBase_Remove_BGSLocAlias_2 {
+namespace ns_BSTHashMapBase_Remove_BGSBaseAlias_BSTArray {
 struct UnkTable
 {
     uint64_t unk00;
@@ -1864,21 +1864,21 @@ struct UnkOwner
     UnkTable table;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_BGSLocAlias_2(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_BSTArray(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_BGSLocAlias_2(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_BGSBaseAlias_BSTArray(UnkOwner* owner, uint64_t* key)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSLocAlias_2(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_BSTArray(table, table->unk20, hash, key, &result);
 }
-}   // namespace ns_BSTHashMapBase_Remove_BGSLocAlias_2
+}   // namespace ns_BSTHashMapBase_Remove_BGSBaseAlias_BSTArray
 
 // @f4 0x14056c310
-namespace ns_BSTScatterTableKernel_Remove_BGSLocAlias {
+namespace ns_BSTScatterTableKernel_Remove_BGSBaseAlias_BSTScatterTableDefaultKVStorage {
 // Removes a key from the chain of its bucket in a scatter table, for callers that do not want the removed key and
 // value back; returns whether the key was there.
 
@@ -1902,19 +1902,19 @@ public:
     };
 
     // The last argument receives the removed key and value (this callee does not fill it).
-    bool BSTScatterTableKernel_ConditionalRemoveAt_BGSLocAlias(Entry* table, uint32_t hash, const uint32_t& key, Pair& removed);
-    bool BSTScatterTableKernel_Remove_BGSLocAlias(Entry* table, uint32_t hash, const uint32_t& key);
+    bool BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_AlwaysMatchFunctor(Entry* table, uint32_t hash, const uint32_t& key, Pair& removed);
+    bool BSTScatterTableKernel_Remove_BGSBaseAlias_BSTScatterTableDefaultKVStorage(Entry* table, uint32_t hash, const uint32_t& key);
 };
 
-bool ScatterTable::BSTScatterTableKernel_Remove_BGSLocAlias(Entry* table, uint32_t hash, const uint32_t& key)
+bool ScatterTable::BSTScatterTableKernel_Remove_BGSBaseAlias_BSTScatterTableDefaultKVStorage(Entry* table, uint32_t hash, const uint32_t& key)
 {
     Pair removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSLocAlias(table, hash, key, removed);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_AlwaysMatchFunctor(table, hash, key, removed);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_BGSLocAlias
+}   // namespace ns_BSTScatterTableKernel_Remove_BGSBaseAlias_BSTScatterTableDefaultKVStorage
 
 // @f4 0x14056c330
-namespace ns_BSTScatterTableKernel_Remove_BGSLocAlias_2 {
+namespace ns_BSTScatterTableKernel_Remove_BGSBaseAlias_BSTArray {
 // Removes a key from the chain of its bucket in a scatter table, for callers that do not want the removed key and
 // value back; returns whether the key was there.
 
@@ -1938,16 +1938,16 @@ public:
     };
 
     // The last argument receives the removed key and value (this callee does not fill it).
-    bool BSTScatterTableKernel_ConditionalRemoveAt_BGSLocAlias_2(Entry* table, uint32_t hash, const uint32_t& key, Pair& removed);
-    bool BSTScatterTableKernel_Remove_BGSLocAlias_2(Entry* table, uint32_t hash, const uint32_t& key);
+    bool BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_BSTArray(Entry* table, uint32_t hash, const uint32_t& key, Pair& removed);
+    bool BSTScatterTableKernel_Remove_BGSBaseAlias_BSTArray(Entry* table, uint32_t hash, const uint32_t& key);
 };
 
-bool ScatterTable::BSTScatterTableKernel_Remove_BGSLocAlias_2(Entry* table, uint32_t hash, const uint32_t& key)
+bool ScatterTable::BSTScatterTableKernel_Remove_BGSBaseAlias_BSTArray(Entry* table, uint32_t hash, const uint32_t& key)
 {
     Pair removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSLocAlias_2(table, hash, key, removed);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_BSTArray(table, hash, key, removed);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_BGSLocAlias_2
+}   // namespace ns_BSTScatterTableKernel_Remove_BGSBaseAlias_BSTArray
 
 // @f4 0x14056c350
 namespace ns_BGSBaseAlias_RemoveFromLinkedExternalMap {
@@ -2074,7 +2074,7 @@ void BGSBaseAlias::RemoveFromLinkedExternalMap() {
 }   // namespace ns_BGSBaseAlias_RemoveFromLinkedExternalMap
 
 // @f4 0x14056c4f0
-namespace ns_BSTScatterTableBase_RemoveImpl_BGSLocAlias {
+namespace ns_BSTScatterTableBase_RemoveImpl_BGSBaseAlias_uint {
 // Chained hash container: bucket count, live entry count, a sentinel node and the bucket array.
 struct HashContainer {
     uint32_t unk00;
@@ -2087,43 +2087,43 @@ struct HashContainer {
 };
 
 // Hashes a 64-bit value with the given seed and stores the 32-bit result in the low half of hash.
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint64_t* hash, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint64_t* hash, uint64_t value, uint32_t seed);
 
 // Unlinks the entry whose key matches from the bucket chain and returns whether it was found.
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSLocAlias(HashContainer* container, void* buckets, uint32_t hash, const uint64_t* key, uint32_t* out);
+bool BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_AlwaysMatchFunctor(HashContainer* container, void* buckets, uint32_t hash, const uint64_t* key, uint32_t* out);
 
 bool BSTScatterTableBase_RemoveImpl_BGSBaseAlias(HashContainer* self, const uint64_t* key)
 {
     uint32_t out;
     uint64_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSLocAlias(self, self->buckets, (uint32_t)hash, key, &out);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_AlwaysMatchFunctor(self, self->buckets, (uint32_t)hash, key, &out);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSLocAlias
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSBaseAlias_uint
 
 // @f4 0x14056c540
-namespace ns_BSTScatterTableBase_RemoveImpl_BGSLocAlias_2 {
+namespace ns_BSTScatterTableBase_RemoveImpl_BGSBaseAlias_BSTArray {
 struct HashedNameTable
 {
     void* header[4];
     void* buckets;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned* hashOut, const char* name, int flags);
-extern void BSTScatterTableKernel_ConditionalRemoveAt_BGSLocAlias_2(HashedNameTable* table, void* buckets, unsigned hash, const char** name, bool* inserted);
+extern void BSCRC32_GenerateCRC_uint64(unsigned* hashOut, const char* name, int flags);
+extern void BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_BSTArray(HashedNameTable* table, void* buckets, unsigned hash, const char** name, bool* inserted);
 
 // src: reasoned name, twin of 0x140610a00 (hashes the string, then inserts it into the table's buckets)
 void InsertHashedName(HashedNameTable* table, const char** name)
 {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *name, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *name, 0);
     bool inserted;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSLocAlias_2(table, table->buckets, hash, name, &inserted);
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_BSTArray(table, table->buckets, hash, name, &inserted);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSLocAlias_2
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSBaseAlias_BSTArray
 
 // @f4 0x14056c5a0
-namespace ns_BSTScatterTableKernel_SetAt_BGSLocAlias_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTScatterTableHeapAllocator {
 struct HashEntry
 {
     uint64_t key;
@@ -2140,10 +2140,10 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSLocAlias(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_uint(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BGSLocAlias_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
     bool inserted = false;
     if (entries) {
@@ -2153,9 +2153,9 @@ bool BSTScatterTableKernel_SetAt_BGSLocAlias_2(HashTable* table, HashEntry* entr
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSLocAlias(table, entries);
+            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_uint(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
@@ -2174,10 +2174,10 @@ bool BSTScatterTableKernel_SetAt_BGSLocAlias_2(HashTable* table, HashEntry* entr
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSLocAlias_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTScatterTableHeapAllocator
 
 // @f4 0x14056c6f0
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSBaseAlias_u_int {
+namespace ns_BSTScatterTableBase_SetAtImpl_BGSBaseAlias_uint_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -2187,20 +2187,20 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSLocAlias(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_BGSLocAlias(HashMap* map);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BGSBaseAlias_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_BGSBaseAlias_uint(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BGSBaseAlias_u_int(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BGSBaseAlias_uint_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSLocAlias(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_BGSLocAlias(map);
+    while (!BSTScatterTableKernel_SetAt_BGSBaseAlias_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_BGSBaseAlias_uint(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSBaseAlias_u_int
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSBaseAlias_uint_BSTScatterTableHeapAllocator
 
 // @f4 0x1429d3cc0
 namespace ns_init_BGSLocAlias_Type {

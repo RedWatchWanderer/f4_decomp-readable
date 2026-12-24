@@ -88,19 +88,19 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 };
 
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActivatePickRefEvent > >::EventSource  // src: modding community (Buffout 4 PDB)
-BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActivatePickRefEvent > >* BSTGlobalEvent_EventSource_ctor_HUDDataModel_2(void* storage,
+BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActivatePickRefEvent > >* BSTGlobalEvent_EventSource_ctor_PlayerActivatePickRefEvent(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActivatePickRefEvent > >* BSTSingletonSDMBase_pinstanceS_183;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_82[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActivatePickRefEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActivatePickRefEvent;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerActivatePickRefEvent[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<BSTValueRequestEvent<PlayerActivatePickRefEvent > >(BSTEventSink<BSTValueRequestEvent<PlayerActivatePickRefEvent > >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_183) {
-        BSTSingletonSDMBase_pinstanceS_183 = BSTGlobalEvent_EventSource_ctor_HUDDataModel_2(BSTSingletonSDMOpStaticBuffer_cBuffer_82, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActivatePickRefEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActivatePickRefEvent = BSTGlobalEvent_EventSource_ctor_PlayerActivatePickRefEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerActivatePickRefEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_183->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActivatePickRefEvent->RegisterSink(sink);
 }

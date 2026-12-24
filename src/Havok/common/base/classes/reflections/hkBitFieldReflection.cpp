@@ -294,7 +294,7 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkOffsetBitFieldStoragehkArrayunsignedinthkContainerHeapAllocator
 
 // @f4 0x141de6860
-namespace ns_hkBitFieldBase_dtor_hkBitFieldReflection {
+namespace ns_hkBitFieldBase_dtor_hkOffsetBitFieldStorage {
 // src: PC_PDB_2019 0x140060630 (twin 0x141de6860)
 
 struct hkMemoryAllocator {
@@ -329,7 +329,7 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkBitFieldBase_dtor_hkBitFieldReflection
+}   // namespace ns_hkBitFieldBase_dtor_hkOffsetBitFieldStorage
 
 // @f4 0x141de68c0
 namespace ns_hkOffsetBitFieldStorage_dtor {
@@ -408,7 +408,7 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkOffsetBitField_dtor
 
 // @f4 0x141de69d0
-namespace ns_hkBitFieldBase_operator_delete_hkBitFieldReflection {
+namespace ns_hkBitFieldBase_operator_delete_hkBitFieldStorage {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 template<typename T>
@@ -447,7 +447,7 @@ protected:
     uint32_t m_refObjLocalStore;
 };
 
-void hkBitFieldBase_operator_delete_hkBitFieldReflection(void* p)
+void hkBitFieldBase_operator_delete_hkBitFieldStorage(void* p)
 {
     if (p)
     {
@@ -455,10 +455,10 @@ void hkBitFieldBase_operator_delete_hkBitFieldReflection(void* p)
         router.heap().blockFree(p, 0x18);
     }
 }
-}   // namespace ns_hkBitFieldBase_operator_delete_hkBitFieldReflection
+}   // namespace ns_hkBitFieldBase_operator_delete_hkBitFieldStorage
 
 // @f4 0x141de6a10
-namespace ns_hkBitFieldBase_operator_delete_hkBitFieldReflection_2 {
+namespace ns_hkBitFieldBase_operator_delete_hkOffsetBitFieldStorage {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 template<typename T>
@@ -497,7 +497,7 @@ protected:
     uint32_t m_refObjLocalStore;
 };
 
-void hkBitFieldBase_operator_delete_hkBitFieldReflection_2(void* p)
+void hkBitFieldBase_operator_delete_hkOffsetBitFieldStorage(void* p)
 {
     if (p)
     {
@@ -505,7 +505,7 @@ void hkBitFieldBase_operator_delete_hkBitFieldReflection_2(void* p)
         router.heap().blockFree(p, 0x18);
     }
 }
-}   // namespace ns_hkBitFieldBase_operator_delete_hkBitFieldReflection_2
+}   // namespace ns_hkBitFieldBase_operator_delete_hkOffsetBitFieldStorage
 
 // @f4 0x141de6a70
 namespace ns_hkBitField_operator_delete {
@@ -608,7 +608,7 @@ void hkOffsetBitField_operator_delete(void* p)
 }   // namespace ns_hkOffsetBitField_operator_delete
 
 // @f4 0x141de6af0
-namespace ns_hkBitFieldBase_scalar_deleting_dtor_hkBitFieldReflection {
+namespace ns_hkBitFieldBase_scalar_deleting_dtor_hkBitFieldStorage {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -653,10 +653,10 @@ hkArr* target(hkArr* self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_hkBitFieldBase_scalar_deleting_dtor_hkBitFieldReflection
+}   // namespace ns_hkBitFieldBase_scalar_deleting_dtor_hkBitFieldStorage
 
 // @f4 0x141de6b70
-namespace ns_hkBitFieldBase_scalar_deleting_dtor_hkBitFieldReflection_2 {
+namespace ns_hkBitFieldBase_scalar_deleting_dtor_hkOffsetBitFieldStorage {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -701,7 +701,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_hkBitFieldBase_scalar_deleting_dtor_hkBitFieldReflection_2
+}   // namespace ns_hkBitFieldBase_scalar_deleting_dtor_hkOffsetBitFieldStorage
 
 // @f4 0x141de6bf0
 namespace ns_hkBitFieldStorage_scalar_deleting_dtor {
@@ -886,7 +886,7 @@ class hkCustomAttributes;
 struct hkClassInterface;
 
 extern hkClass hkBitFieldBasehkBitFieldStoragehkArrayunsignedinthkContainerHeapAllocatorClass;
-extern const hkClassMember hkBitFieldBase_Members_2[];
+extern const hkClassMember hkBitFieldBase_Members_hkBitFieldStorage[];
 
 hkClass* hkClass_ctor(hkClass* type, const char* name, const hkClass* parent, int32_t objectSize,
                       const hkClassInterface* interfaces, int32_t interfaceCount,
@@ -899,20 +899,20 @@ void init_hkBitFieldBasehkBitFieldStoragehkArrayunsignedinthkContainerHeapAlloca
 {
     hkClass_ctor(&hkBitFieldBasehkBitFieldStoragehkArrayunsignedinthkContainerHeapAllocatorClass,
                   "hkBitFieldBasehkBitFieldStoragehkArrayunsignedinthkContainerHeapAllocator",
-                  nullptr, 0x18, nullptr, 0, nullptr, 0, hkBitFieldBase_Members_2, 1, nullptr, nullptr, 0, 0);
+                  nullptr, 0x18, nullptr, 0, nullptr, 0, hkBitFieldBase_Members_hkBitFieldStorage, 1, nullptr, nullptr, 0, 0);
 }
 }   // namespace ns_init_hkBitFieldBasehkBitFieldStoragehkArrayunsignedinthkContainerHeapAllocatorClass
 
 // @f4 0x142afedf0
 namespace ns_init_hkBitFieldBasehkOffsetBitFieldStoragehkArrayunsignedinthkContainerHeapAllocatorClass {
-extern unsigned char hkBitFieldBase_Members[];
+extern unsigned char hkBitFieldBase_Members_hkOffsetBitFieldStorage[];
 extern unsigned char hkBitFieldBasehkOffsetBitFieldStoragehkArrayunsignedinthkContainerHeapAllocatorClass[];
 
 void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkBitFieldBasehkOffsetBitFieldStoragehkArrayunsignedinthkContainerHeapAllocatorClass()
 {
-    hkClass_ctor(hkBitFieldBasehkOffsetBitFieldStoragehkArrayunsignedinthkContainerHeapAllocatorClass, "hkBitFieldBasehkOffsetBitFieldStoragehkArrayunsignedinthkContainerHeapAllocator", 0, 24, 0, 0, 0, 0, hkBitFieldBase_Members, 1, 0, 0, 0, 0);
+    hkClass_ctor(hkBitFieldBasehkOffsetBitFieldStoragehkArrayunsignedinthkContainerHeapAllocatorClass, "hkBitFieldBasehkOffsetBitFieldStoragehkArrayunsignedinthkContainerHeapAllocator", 0, 24, 0, 0, 0, 0, hkBitFieldBase_Members_hkOffsetBitFieldStorage, 1, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkBitFieldBasehkOffsetBitFieldStoragehkArrayunsignedinthkContainerHeapAllocatorClass
 

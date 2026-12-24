@@ -259,7 +259,7 @@ namespace BSRandom
     float Float(float fMin, float fMax);
 }
 
-extern float fFlightPathDefaultTurnSpeed_PathBuilderFlight;             // fFlightPathDefaultTurnSpeed
+extern float fFlightPathDefaultTurnSpeed;             // fFlightPathDefaultTurnSpeed
 extern unsigned char bFlightFavorXYCorrectionOnPathFailure_uValue_str;
 
 namespace PathBuilderFlight
@@ -299,7 +299,7 @@ unsigned int PathBuilderFlight::GetFlightPositions(const BSTSmartPointer<Pathing
         NiPoint3 targetDir;
         GetMaxSpeeds(aspRequest, fspeed, fmaxTurnSpeed);
         if (fmaxTurnSpeed == 0.0f)
-            fmaxTurnSpeed = fFlightPathDefaultTurnSpeed_PathBuilderFlight;
+            fmaxTurnSpeed = fFlightPathDefaultTurnSpeed;
         if (fspeed < fStep)
             fspeed = fStep;
         float fMaxAngle = fStep / fspeed * fmaxTurnSpeed;

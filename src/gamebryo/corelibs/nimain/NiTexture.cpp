@@ -1,19 +1,78 @@
 // Functions of gamebryo/corelibs/nimain/NiTexture in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiObject.h"
+#include "NiPoint3.h"
+#include <stdint.h>
+#include <stddef.h>
+#include <intrin.h>
 #include <string.h>
 #include "MemoryManager.h"
-#include <stdint.h>
 #include <windows.h>
-#include <intrin.h>
 #include "BSSpinLock.h"
 #include <new>
 #include "BSTArray.h"
+#include "Setting.h"
+
+// @f4 0x141ba4af0
+namespace ns_NiTexture_dtor {
+extern "C" void NiTexture_RemoveTextureFromList(void* self);
+extern "C" void BSFixedString_dtor(void* self);
+extern "C" void* NiTexture_vftable;
+extern "C" void* NiRefObject_vftable;
+extern "C" void* IRendererResourceManager_pInstance;
+extern "C" volatile long NiRefObject_ms_uiObjects;
+
+struct Cls_141ba4af0 {
+    void* vtable;
+    uint8_t unk08[8];
+    uint8_t unk10[0x20];
+    void* unk30;
+    void* unk38;
+};
+
+struct RefCounted_141ba4af0 {
+    uint8_t unk00[0xc];
+    volatile long refCount;
+};
+
+extern "C" void NiTexture_dtor(Cls_141ba4af0* self)
+{
+    void* rdx = self->unk38;
+    self->vtable = &NiTexture_vftable;
+    if (rdx != nullptr) {
+        void* rcx = IRendererResourceManager_pInstance;
+        void** vtbl = *reinterpret_cast<void***>(rcx);
+        reinterpret_cast<void(*)(void*, void*)>(vtbl[0x21])(rcx, rdx);
+        self->unk38 = nullptr;
+    }
+    NiTexture_RemoveTextureFromList(self);
+    void* rcx = self->unk30;
+    if (rcx != nullptr) {
+        RefCounted_141ba4af0* rc = reinterpret_cast<RefCounted_141ba4af0*>(rcx);
+        long eax = rc->refCount;
+        long edx;
+        long r8d;
+        do {
+            edx = eax;
+            r8d = eax - 0x1000;
+            eax = _InterlockedCompareExchange(&rc->refCount, r8d, eax);
+        } while (eax != edx);
+        if ((r8d & 0xfffff000) == 0) {
+            void** vtbl = *reinterpret_cast<void***>(rcx);
+            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rcx, 1);
+        }
+    }
+    BSFixedString_dtor(&self->unk10);
+    self->vtable = &NiRefObject_vftable;
+    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
+}
+}   // namespace ns_NiTexture_dtor
 
 // @f4 0x141ba5050
 namespace ns_NiTexture_CreateStreaming {
 extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage (cbuffer)
 extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence (uiinitFence)
-extern __declspec(thread) uint32_t etMemContextS_2;   // the thread's memory context
+extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory context
 extern __declspec(thread) bool NiTextureThreadData_AllowDegrade;       // the thread allows texture degrading
 
 // src: PC_PDB_2019 (MemoryManager)
@@ -37,8 +96,8 @@ protected:
 class MemoryContextScope
 {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiSaved(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiSaved; }
+    MemoryContextScope(uint32_t auiContext) : uiSaved(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiSaved; }
 
     uint32_t uiSaved;
 };
@@ -130,7 +189,7 @@ public:
 };
 
 extern NiTextureCreator* IRendererResourceManager_pInstance;
-extern const char string_1936[];   // "ddx"
+extern const char str_ddx[];   // "ddx"
 
 // src: PC_PDB_2019 0x141ba5050
 NiTexture* NiTexture::CreateStreaming(const void* apUserDataIn, void* apUserDataOut, const char* apFileName, bool abIsDDXHint, bool abIsSRGB, bool aAllowDegrade) throw()
@@ -155,7 +214,7 @@ NiTexture* NiTexture::CreateStreaming(const void* apUserDataIn, void* apUserData
             }
             c = *p;
         }
-        pTexture->m_bIsDDX = pExtension && !_stricmp(pExtension, string_1936);
+        pTexture->m_bIsDDX = pExtension && !_stricmp(pExtension, str_ddx);
         pTexture->m_kName = kName;
     } else if (abIsDDXHint) {
         pTexture->m_bIsDDX = abIsDDXHint;
@@ -188,8 +247,8 @@ struct Texture {
 
 void MemoryManager_UpdateInitState(void* allocator, int* lockState);
 void NiObject_ctor(void* object);
-void BSFixedString_ctor_void(void* subobject);
-void BSFixedString_operator_assign_BSFixedString(void* subobject, void* source);
+void BSFixedString_ctor(void* subobject);
+void BSFixedString_operator_assign(void* subobject, void* source);
 void NiTexture_AddTextureToList(Texture* texture);
 
 Texture* NiTexture_CreateEmpty(void* source, uint8_t flag)
@@ -202,7 +261,7 @@ Texture* NiTexture_CreateEmpty(void* source, uint8_t flag)
     if (texture) {
         NiObject_ctor(texture);
         texture->vptr = NiTexture_vftable;
-        BSFixedString_ctor_void(&texture->unk10);
+        BSFixedString_ctor(&texture->unk10);
         texture->flags = 0x400;
         (&texture->unk30)[0] = 0;
         texture->state |= 3;
@@ -213,7 +272,7 @@ Texture* NiTexture_CreateEmpty(void* source, uint8_t flag)
         texture = 0;
     }
 
-    BSFixedString_operator_assign_BSFixedString(&texture->unk10, source);
+    BSFixedString_operator_assign(&texture->unk10, source);
     texture->state &= 0xfd;
     texture->state |= (uint8_t)((flag & 1) << 1);
     texture->flags &= 0xfffffbff;
@@ -322,7 +381,7 @@ extern "C" {
 }
 
 // src: PC_PDB_2019 0x141ba5350
-const char* fn_141ba5350(const void* tex) {
+const char* LocalFn(const void* tex) {
     unsigned int fmt = IRendererResourceManager_pInstance->GetFormat(tex);
     unsigned int idx;
     switch (fmt) {
@@ -358,25 +417,25 @@ const char* fn_141ba5350(const void* tex) {
 }   // namespace ns_NiTexture_GetFormatString
 
 // @f4 0x141ba54a0
-namespace ns_NiTexture_GetDimensions_u_int_u_int_u_int {
-extern "C" void BSGraphics_Renderer_GetTextureDimensions_BSGraphics_Texture_u_int_u_int_u_int(void* self, void* a, void* b, void* c, void* d);
+namespace ns_NiTexture_GetDimensions {
+extern "C" void BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer_2(void* self, void* a, void* b, void* c, void* d);
 extern "C" void* BSGraphics_gRenderer;
 
-extern "C" void NiTexture_GetDimensions_u_int_u_int_u_int(void* self, uint32_t* out1, uint32_t* out2, uint32_t* out3)
+extern "C" void NiTexture_GetDimensions(void* self, uint32_t* out1, uint32_t* out2, uint32_t* out3)
 {
     void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x38);
     if (p != nullptr) {
-        BSGraphics_Renderer_GetTextureDimensions_BSGraphics_Texture_u_int_u_int_u_int(&BSGraphics_gRenderer, p, out1, out2, out3);
+        BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer_2(&BSGraphics_gRenderer, p, out1, out2, out3);
         return;
     }
     *out1 = 0;
     *out2 = 0;
     *out3 = 0;
 }
-}   // namespace ns_NiTexture_GetDimensions_u_int_u_int_u_int
+}   // namespace ns_NiTexture_GetDimensions
 
 // @f4 0x141ba54e0
-namespace ns_NiTexture_GetDimensions_u_int_u_int_u_int_u_int {
+namespace ns_NiTexture_GetDimensions_2 {
 struct RenderResource;
 struct RenderDevice;
 
@@ -388,15 +447,15 @@ struct Texture
 
 extern RenderDevice BSGraphics_gRenderer;
 
-void BSGraphics_Renderer_GetTextureDimensions_BSGraphics_Texture_u_int_u_int_u_int_u_int(RenderDevice* device, RenderResource* resource,
+void BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer_3(RenderDevice* device, RenderResource* resource,
                    uint32_t* width, uint32_t* height, uint32_t* depth, uint32_t* mipLevels);
 
-void NiTexture_GetDimensions_u_int_u_int_u_int_u_int(const Texture* texture, uint32_t* width, uint32_t* height,
+void NiTexture_GetDimensions_2(const Texture* texture, uint32_t* width, uint32_t* height,
                    uint32_t* depth, uint32_t* mipLevels)
 {
     RenderResource* resource = texture->resource;
     if (resource)
-        BSGraphics_Renderer_GetTextureDimensions_BSGraphics_Texture_u_int_u_int_u_int_u_int(&BSGraphics_gRenderer, resource, width, height, depth, mipLevels);
+        BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer_3(&BSGraphics_gRenderer, resource, width, height, depth, mipLevels);
     else
     {
         *width = 0;
@@ -405,7 +464,7 @@ void NiTexture_GetDimensions_u_int_u_int_u_int_u_int(const Texture* texture, uin
         *mipLevels = 0;
     }
 }
-}   // namespace ns_NiTexture_GetDimensions_u_int_u_int_u_int_u_int
+}   // namespace ns_NiTexture_GetDimensions_2
 
 // @f4 0x141ba5530
 namespace ns_NiTexture_GetMinLOD {
@@ -465,7 +524,7 @@ void NiTexture_SetAllowDegrade(unsigned char value)
 
 // @f4 0x141ba55e0
 namespace ns_IsNameDDX {
-extern unsigned char string_1936[];
+extern unsigned char str_ddx[];
 extern int (*imp_stricmp)(const char*, const char*);
 
 bool IsNameDDX(const char* path)
@@ -479,7 +538,7 @@ bool IsNameDDX(const char* path)
             extension = path;
         current = *path;
     }
-    if (extension != nullptr && imp_stricmp(extension, (const char*)string_1936) == 0)
+    if (extension != nullptr && imp_stricmp(extension, (const char*)str_ddx) == 0)
         return true;
     return false;
 }
@@ -677,3 +736,15 @@ void init_NiTexture_ms_kTextureListCriticalSection()
     atexit_atonexit((void (*)())&atexit_NiTexture_ms_kTextureListCriticalSection);
 }
 }   // namespace ns_init_NiTexture_ms_kTextureListCriticalSection
+
+// @f4 0x142bfe030
+namespace ns_atexit_NiTexture_ms_kTextureListCriticalSection {
+struct _RTL_CRITICAL_SECTION;
+extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(_RTL_CRITICAL_SECTION*);
+extern _RTL_CRITICAL_SECTION NiTexture_ms_kTextureListCriticalSection;
+
+void atexit_NiTexture_ms_kTextureListCriticalSection()
+{
+    DeleteCriticalSection(&NiTexture_ms_kTextureListCriticalSection);
+}
+}   // namespace ns_atexit_NiTexture_ms_kTextureListCriticalSection

@@ -1,18 +1,24 @@
 // Functions of shared/misc/BGSGrassManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSSpinLock.h"
+#include "TESForm.h"
 #include "BSTArray_inst.h"
-#include "MemoryManager.h"
 #include "BSNonReentrantSpinLock.h"
 #include "BSTSingletonSDM.h"
-#include "TESForm.h"
+#include "NiPointer.h"
+#include "BSFixedString.h"
+#include "BSSpinLock.h"
+#include "MemoryManager.h"
+#include "NiPoint3.h"
 #include "NiRefObject.h"
+#include <new>
+#include <string.h>
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "Setting.h"
 #include <stdlib.h>
-#include <new>
 
 // @f4 0x14018f8e0
 namespace ns_BGSQueuedGrassModelHandles_AddRequest {
@@ -251,7 +257,7 @@ namespace BSResource
     }
 }
 
-extern BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_4;
+extern BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 extern unsigned int CellGrassDir_uiDir;
 extern void (*BSResource_IEntryDB_QRequestQueuedCB_instance)();
 
@@ -267,7 +273,7 @@ namespace BSResource
         {
             if (pEntry != 0)
             {
-                EntryDB<BSModelDB::DBTraits>* pDB = BSTSingletonSDMBase_pinstanceS_4;
+                EntryDB<BSModelDB::DBTraits>* pDB = BSTSingletonSDMBase_pinstanceS_BSModelDB;
                 if (EntryDBBaseUtil::ReleaseEntryAction(pEntry))
                 {
                     pDB->Base.ReleaseQueue.Push(pEntry);
@@ -450,7 +456,7 @@ void BGSQueuedGrassModelHandles::AddRequest(TESGrass* apGrass,
     BSResource::ID grassID(ctx.pFullName);
     BSResource::ID cellGrassID(grassID.uiFile, grassID.uiExt, CellGrassDir_uiDir);
 
-    BSResource::EntryDB<BSModelDB::DBTraits>* pDB = BSTSingletonSDMBase_pinstanceS_4;
+    BSResource::EntryDB<BSModelDB::DBTraits>* pDB = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     EntryType* pEntry = pDB->Base.ECache.AcquireIfExist(cellGrassID);
     if (pEntry == 0)
     {
@@ -495,10 +501,425 @@ void BGSQueuedGrassModelHandles::AddRequest(TESGrass* apGrass,
 }
 }   // namespace ns_BGSQueuedGrassModelHandles_AddRequest
 
+// @f4 0x14018ff20
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("VPAD1")
+#pragma push_macro("VPAD16")
+#pragma push_macro("VPAD2")
+#pragma push_macro("VPAD32")
+#pragma push_macro("VPAD4")
+#pragma push_macro("VPAD64")
+#pragma push_macro("VPAD8")
+namespace ns_BGSGrassManager_AddCellGrass {
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// The thread's current memory context id (thread-local, +0x9c0 in the TLS block; no symbol in the map).
+extern __declspec(thread) unsigned etMemContextS;
+struct BSMemoryContextScope {
+  explicit BSMemoryContextScope(unsigned auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+  ~BSMemoryContextScope() { etMemContextS = uiPrevious; }
+  unsigned uiPrevious;
+};
+
+extern bool BSMultiStreamInstanceTriShape_bQueuedGroupAttach;     // grass groups are queued instead of added at once
+extern bool bAllowLoadGrass_uValue_str;     // setting: load grass from the cell's saved data
+extern bool bAllowCreateGrass_uValue_str;     // setting: generate grass
+extern unsigned NUM_FLOATS_PER_INSTANCE; // floats per grass instance
+
+extern int BSsprintf_char_uint64(char *, size_t, const char *, ...);                 // BSsprintf
+
+template <class T> static inline unsigned GetSize(const BSTArray<T, BSTArrayHeapAllocator> &items) { return items.size; }
+template <class T> static inline T &At(BSTArray<T, BSTArrayHeapAllocator> &items, unsigned index) { return static_cast<T *>(items.data)[index]; }
+template <class T> static inline void Append(BSTArray<T, BSTArrayHeapAllocator> &items, const T &item) {
+  unsigned current = items.capacity;
+  unsigned index = items.AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&items), current, sizeof(T));
+  if (index != ~0u)
+    new (static_cast<T *>(items.data) + index) T(item);
+}
+
+// Unnamed vtable slots: only the slot numbers matter here.
+#define VPAD1(p) virtual void p();
+#define VPAD2(p) VPAD1(p##a) VPAD1(p##b)
+#define VPAD4(p) VPAD2(p##a) VPAD2(p##b)
+#define VPAD8(p) VPAD4(p##a) VPAD4(p##b)
+#define VPAD16(p) VPAD8(p##a) VPAD8(p##b)
+#define VPAD32(p) VPAD16(p##a) VPAD16(p##b)
+#define VPAD64(p) VPAD32(p##a) VPAD32(p##b)
+
+class BSShaderProperty {
+public:
+  char pad00[0x30];
+  unsigned __int64 ulFlags; // 0x30
+  char pad38[0xbc];
+  float fWavePeriod; // 0xf4
+};
+
+class BSOStream;
+class BSInstanceTriShape : public NiRefObject {
+public:
+  VPAD64(Slot2)                                                          // slots 2 to 65
+  virtual void BeginQueue(unsigned auiFloatsPerInstance);                // slot 66 (+0x210)
+  virtual void UpdateInstance(unsigned auiHandle, unsigned short *apData); // slot 67 (+0x218)
+  virtual void FlushQueue(BSTArray<unsigned, BSTArrayHeapAllocator> &arHandles);                // slot 68 (+0x220)
+  virtual bool IsQueued();                                               // slot 69 (+0x228)
+  char pad10[0x128];
+  BSShaderProperty *spShaderProperty; // 0x138
+};
+class BSMultiStreamInstanceTriShape : public BSInstanceTriShape {
+public:
+  void SaveGroup(unsigned auiIndex, BSOStream *apOStream, unsigned auiFloatsPerInstance, bool abEndianSwap);
+};
+
+struct CellGrassData {
+  unsigned __int64 uiGrassTypeKey;
+  BSFixedString GrassModelKey;
+  NiPointer<BSInstanceTriShape> pTriShape;
+  // The cell updates both reference counts inline when it changes the shape.
+  __forceinline void SetTriShape(BSInstanceTriShape *shape) { pTriShape = shape; }
+  BSTArray<unsigned, BSTArrayHeapAllocator> HandleA;
+  // Cell creation inlines the allocation, memory manager lookup and initialization.
+  __forceinline CellGrassData() {}
+  __forceinline void *operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+};
+
+class GrassParam {
+public:
+  const char *pcGeomFilename;
+  unsigned iGrassID;
+  float fPositionRange, fHeightRange, fColorRange, fWaveOffsetRange, fWavePeriod;
+  bool bVertexLighting, bUniformScaing, bFitToSlope, bWind;
+  GrassParam();
+};
+struct GrassAreaData {
+  char data[0x28];
+};
+class TESGrassAreaParam : public GrassParam {
+public:
+  GrassAreaData Area; // 0x28
+};
+
+class BSGeometry;
+class TESObjectLAND {
+public:
+  bool ShouldQuadBeCulled(unsigned auiQuad, bool abAllowAttaching) const;
+  BSGeometry *GetGeometry(unsigned auiBlock);
+  void GetVertexLocation(unsigned aiBlock, unsigned aiVertIndex, int *apCellX, int *apCellY, NiPoint3 &arReturn) const;
+  int GetGrassParameters(int aiBlock, int aiVertIndex, TESGrassAreaParam *apParam, unsigned auiSize) const;
+};
+
+class TESWorldSpace {
+public:
+  VPAD32(SlotA) VPAD16(SlotB) VPAD8(SlotC) VPAD2(SlotD) // slots 0 to 57
+  virtual const char *GetFormEditorID();                // slot 58 (+0x1d0)
+};
+
+class TESGrass {
+public:
+  struct Virtuals {
+    void *formMethods[105];
+    unsigned char (*GetMinSlope)(const TESGrass *);
+    void *setMinSlope;
+    unsigned char (*GetMaxSlope)(const TESGrass *);
+    void *slopeMethods[3];
+    unsigned short (*GetDistanceFromWaterLevel)(const TESGrass *);
+    void *setWaterDistance;
+    int (*GetUnderwaterState)(const TESGrass *);
+  } *vtable;
+};
+// The form lookup is used only for grass here. The four calls dispatch through grass slots 105 through 113.
+extern TESGrass *TESForm_GetFormByNumericID(unsigned);
+
+class ExtraDataList {
+public:
+  BSTArray<CellGrassData *, BSTArrayHeapAllocator> *GetGrassHandleArray(bool abMustExist);
+};
+class AddCellGrassTask;
+class TESObjectCELL {
+public:
+  char pad00[0x30];
+  BSSpinLock GrassCreateLock; // 0x30
+  BSSpinLock GrassTaskLock;   // 0x38
+  unsigned char cellFlags;    // 0x40
+  ExtraDataList *spExtraList; // 0x48
+  char pad50[0x78];
+  TESWorldSpace *pWorldSpace; // 0xc8
+  TESWorldSpace *GetWorldSpace() const { return cellFlags & 1 ? 0 : pWorldSpace; }
+  void GetDataXandY(int &arX, int &arY) const;
+  TESObjectLAND *GetLand();
+  CellGrassData *GetGrassData(BSInstanceTriShape *apTriShape);
+  float GetExteriorWaterHeight();
+  void SetAddGrassTask(AddCellGrassTask *apAddGrassTask);
+};
+
+namespace BSResource {
+enum ErrorCode : int;
+class Location {
+public:
+  Location() : bMounted(false) {}
+  virtual ~Location() {
+    if (bMounted)
+      Unmount();
+  }
+  void Unmount() { DoUnmount(); }
+  virtual void DoMount() = 0;
+  virtual void DoUnmount() = 0;
+  bool bMounted; // 0x8
+};
+class LooseFileLocation : public Location {
+public:
+  LooseFileLocation(const char *apPrefix) : Prefix(apPrefix), uiMinimumAsyncPacketSize(0x10000), bAsyncSupported(false) {}
+  virtual ~LooseFileLocation() {}
+  virtual void DoMount();
+  virtual void DoUnmount();
+  ErrorCode DeleteFileA(const char *apSourcePath);
+  BSFixedString Prefix;                // 0x10
+  unsigned uiMinimumAsyncPacketSize; // 0x18
+  bool bAsyncSupported;              // 0x1c
+};
+} // namespace BSResource
+
+class BSIOStreamTraits {
+public:
+  void *spStream;
+  bool bValid;
+  BSFixedString FileName;
+  unsigned Write(const void *apSource, unsigned auiBytes);
+};
+class BSOStream {
+public:
+  BSOStream(const char *apFileName, BSResource::Location *apLocation);
+  virtual ~BSOStream();
+  template <class T> void Put(const T &aValue) { traits.Write(&aValue, sizeof(T)); }
+  BSIOStreamTraits traits; // 0x8
+};
+
+struct CreateGrassParams {
+  int iCellX;                   // 0x00
+  int iCellY;                   // 0x04
+  unsigned uiQuad;              // 0x08
+  TESObjectLAND *pLand;         // 0x10
+  NiPoint3 *pCenter;            // 0x18
+  GrassParam *pParam;           // 0x20
+  GrassAreaData *pArea;         // 0x28
+  float fWaterRange;               // 0x30
+  int iWaterState;                // 0x34
+  float fWaterLevel;           // 0x38
+  unsigned uiMinSlope;    // 0x3c
+  unsigned uiMaxSlope;    // 0x40
+  int iSeed;                    // 0x44
+};
+
+class NiNode;
+class BGSGrassManager : public BSTSingletonSDM<BGSGrassManager, BSTSingletonSDMOpStaticBuffer> {
+public:
+  void AddCellGrass(TESObjectCELL &arCell, volatile bool *abCancel);
+  bool AddCellGrassFromBuffer(TESObjectCELL &arCell);
+  bool AddCellGrassFromFile(TESObjectCELL &arCell);
+
+private:
+  BSInstanceTriShape *LoadGrassType(GrassParam *apParam, int aiGrassX, int aiGrassY, unsigned __int64 &auiKey,
+                                    BSFixedString &aGrassName);
+  unsigned CreateGrass(const CreateGrassParams &arParams);
+
+public:
+  bool bSavingData;                // 0x01
+  void *GrassTypeMap[6];          // 0x08
+  BSNonReentrantSpinLock GrassTypeMapLock;       // 0x38
+  BSNonReentrantSpinLock AttachQueueLock;        // 0x3c
+  BSTArray<NiPointer<BSInstanceTriShape>, BSTArrayHeapAllocator> AttachQueue;           // 0x40
+  float fGrassRadius;              // 0x58
+  NiPointer<NiNode> spGrassNode;               // 0x60
+  int iGrassEvalRadius;            // 0x68
+  int iGrassEvalSquared;           // 0x6c
+  unsigned uiEvalChunkRadius;      // 0x70
+  unsigned short *pInstanceData;   // 0x78
+  bool bEnabled;                   // 0x80
+};
+
+// src: PC_PDB_2019 0x14018ff20
+void BGSGrassManager::AddCellGrass(TESObjectCELL &arCell, volatile bool *abCancel) {
+  BSMemoryContextScope context(0x20);
+  if (!*abCancel) {
+    BSAutoLock<BSSpinLock> createLock(arCell.GrassCreateLock);
+    if (!*abCancel) {
+      bool bloaded = false;
+      if (bEnabled && bAllowLoadGrass_uValue_str) {
+        bloaded = AddCellGrassFromBuffer(arCell);
+        if (!bloaded)
+          bloaded = AddCellGrassFromFile(arCell);
+      }
+      if (bEnabled && !bloaded && bAllowCreateGrass_uValue_str) {
+        int icellx = 0;
+        int icelly = 0;
+        arCell.GetDataXandY(icellx, icelly);
+        const int igrassx = icellx / 12;
+        const int igrassy = icelly / 12;
+        const int istep = iGrassEvalRadius * 2;
+        TESObjectLAND *pland = arCell.GetLand();
+        BSTArray<CellGrassData *, BSTArrayHeapAllocator> *pgrassdata = arCell.spExtraList->GetGrassHandleArray(true);
+        TESGrassAreaParam pparam[16];
+        const int iseed = icellx * icelly;
+        for (unsigned uiquad = 0; uiquad < 4; ++uiquad) {
+          if (*abCancel)
+            break;
+          if (arCell.GetLand() && !arCell.GetLand()->ShouldQuadBeCulled(uiquad, true) &&
+              arCell.GetLand()->GetGeometry(uiquad)) {
+            for (int ix = iGrassEvalRadius; ix < 16; ix += istep) {
+              if (*abCancel)
+                break;
+              for (int iy = iGrassEvalRadius; iy < 16; iy += istep) {
+                if (*abCancel)
+                  break;
+                const int ivert = iy * 17 + ix;
+                NiPoint3 centcoord;
+                pland->GetVertexLocation(uiquad, ivert, 0, 0, centcoord);
+                centcoord.x -= static_cast<float>(uiEvalChunkRadius);
+                centcoord.y -= static_cast<float>(uiEvalChunkRadius);
+                centcoord.z = 0.0f;
+                const int icount = pland->GetGrassParameters(uiquad, ivert, pparam, 16);
+                for (int i = 0; i < icount; ++i) {
+                  BSFixedString grassName;
+                  unsigned __int64 uitypekey;
+                  BSInstanceTriShape *pshape = LoadGrassType(&pparam[i], igrassx, igrassy, uitypekey, grassName);
+                  if (pshape) {
+                    if (!pshape->IsQueued())
+                      pshape->BeginQueue(NUM_FLOATS_PER_INSTANCE);
+                    CellGrassData *pdata = arCell.GetGrassData(pshape);
+                    if (!pdata) {
+                      pdata = new CellGrassData;
+                      pdata->SetTriShape(pshape);
+                      pdata->uiGrassTypeKey = uitypekey;
+                      pdata->GrassModelKey = grassName;
+                      Append(*pgrassdata, pdata);
+                    }
+                    CreateGrassParams params;
+                    params.iCellX = icellx;
+                    params.iCellY = icelly;
+                    params.uiQuad = uiquad;
+                    params.pLand = pland;
+                    params.pCenter = &centcoord;
+                    params.pParam = &pparam[i];
+                    params.pArea = &pparam[i].Area;
+                    params.fWaterRange = 0.0f;
+                    params.iWaterState = 8;
+                    params.fWaterLevel = arCell.GetExteriorWaterHeight();
+                    params.uiMinSlope = 0;
+                    params.uiMaxSlope = 0;
+                    params.iSeed = iseed;
+                    TESGrass *pgrass = TESForm_GetFormByNumericID(pparam[i].iGrassID);
+                    if (pgrass) {
+                      unsigned short distance = pgrass->vtable->GetDistanceFromWaterLevel(pgrass);
+                      const TESGrass::Virtuals *water = pgrass->vtable;
+                      params.fWaterRange = static_cast<float>(distance);
+                      int state = water->GetUnderwaterState(pgrass);
+                      const TESGrass::Virtuals *slope = pgrass->vtable;
+                      params.iWaterState = state;
+                      params.uiMinSlope = slope->GetMinSlope(pgrass);
+                      params.uiMaxSlope = pgrass->vtable->GetMaxSlope(pgrass);
+                    }
+                    unsigned uihandle = CreateGrass(params);
+                    if (uihandle)
+                      pshape->UpdateInstance(uihandle, pInstanceData);
+                  }
+                }
+              }
+            }
+          }
+          BSMultiStreamInstanceTriShape_bQueuedGroupAttach = bSavingData ? false : BSMultiStreamInstanceTriShape_bQueuedGroupAttach;
+          for (unsigned i = 0; i < pgrassdata->size; ++i) {
+            if (At(*pgrassdata, i)->pTriShape->IsQueued())
+              At(*pgrassdata, i)->pTriShape->FlushQueue(At(*pgrassdata, i)->HandleA);
+          }
+        }
+        if (bSavingData && pgrassdata->size > 0) {
+          {
+            char pfilename[260];
+            TESWorldSpace *pworld = arCell.GetWorldSpace();
+            BSsprintf_char_uint64(pfilename, sizeof(pfilename), "Grass\\%sx%04dy%04d.gid", pworld->GetFormEditorID(),
+                          icellx, icelly);
+            BSResource::LooseFileLocation location("data\\");
+            location.DeleteFileA(pfilename);
+            BSOStream os(pfilename, 0);
+            if (os.traits.bValid) {
+              os.Put<unsigned>(GetSize(*pgrassdata));
+              for (unsigned i = 0; i < pgrassdata->size; ++i) {
+                const char *pname = At(*pgrassdata, i)->GrassModelKey.QString() + 7;
+                unsigned uimodelfilenamelen = static_cast<unsigned>(strlen(pname)) + 1;
+                BSMultiStreamInstanceTriShape *pshape =
+                    static_cast<BSMultiStreamInstanceTriShape *>(At(*pgrassdata, i)->pTriShape.operator->());
+                BSShaderProperty *pproperty = pshape->spShaderProperty;
+                os.traits.Write(&uimodelfilenamelen, 4);
+                os.traits.Write(pname, uimodelfilenamelen);
+                float fwaveperiod = pproperty->fWavePeriod;
+                os.traits.Write(&fwaveperiod, 4);
+                os.Put<unsigned>(static_cast<unsigned>(At(*pgrassdata, i)->uiGrassTypeKey));
+                os.Put<bool>((pproperty->ulFlags & 0x100000000000ui64) > 0);
+                os.Put<bool>((pproperty->ulFlags & 0x80000000000ui64) > 0);
+                os.Put<bool>((pproperty->ulFlags & 0x40000000000ui64) > 0);
+                os.Put<unsigned>(GetSize(At(*pgrassdata, i)->HandleA));
+                for (unsigned j = 0; j < At(*pgrassdata, i)->HandleA.size; ++j)
+                  pshape->SaveGroup(At(At(*pgrassdata, i)->HandleA, j), &os, NUM_FLOATS_PER_INSTANCE, false);
+              }
+            }
+          }
+          {
+            char pfilename[260];
+            TESWorldSpace *pworld = arCell.GetWorldSpace();
+            BSsprintf_char_uint64(pfilename, sizeof(pfilename), "GrassConsole\\%sx%04dy%04d.gid",
+                          pworld->GetFormEditorID(), icellx, icelly);
+            BSResource::LooseFileLocation location("data\\");
+            location.DeleteFileA(pfilename);
+            BSOStream os(pfilename, 0);
+            if (os.traits.bValid) {
+              unsigned uiendiandata = pgrassdata->size;
+              os.traits.Write(&uiendiandata, 4);
+              for (unsigned i = 0; i < pgrassdata->size; ++i) {
+                const char *pname = At(*pgrassdata, i)->GrassModelKey.QString() + 7;
+                unsigned uimodelfilenamelen = static_cast<unsigned>(strlen(pname)) + 1;
+                BSMultiStreamInstanceTriShape *pshape =
+                    static_cast<BSMultiStreamInstanceTriShape *>(At(*pgrassdata, i)->pTriShape.operator->());
+                BSShaderProperty *pproperty = pshape->spShaderProperty;
+                uiendiandata = uimodelfilenamelen;
+                os.traits.Write(&uiendiandata, 4);
+                os.traits.Write(pname, uimodelfilenamelen);
+                float fwaveperiod = pproperty->fWavePeriod;
+                os.traits.Write(&fwaveperiod, 4);
+                uiendiandata = static_cast<unsigned>(At(*pgrassdata, i)->uiGrassTypeKey);
+                os.traits.Write(&uiendiandata, 4);
+                os.Put<bool>((pproperty->ulFlags & 0x100000000000ui64) > 0);
+                os.Put<bool>((pproperty->ulFlags & 0x80000000000ui64) > 0);
+                os.Put<bool>((pproperty->ulFlags & 0x40000000000ui64) > 0);
+                uiendiandata = At(*pgrassdata, i)->HandleA.size;
+                os.traits.Write(&uiendiandata, 4);
+                for (unsigned j = 0; j < At(*pgrassdata, i)->HandleA.size; ++j)
+                  pshape->SaveGroup(At(At(*pgrassdata, i)->HandleA, j), &os, NUM_FLOATS_PER_INSTANCE, true);
+              }
+            }
+          }
+        }
+      }
+      BSAutoLock<BSSpinLock> taskLock(arCell.GrassTaskLock);
+      arCell.SetAddGrassTask(0);
+    }
+  }
+}
+}   // namespace ns_BGSGrassManager_AddCellGrass
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("VPAD1")
+#pragma pop_macro("VPAD16")
+#pragma pop_macro("VPAD2")
+#pragma pop_macro("VPAD32")
+#pragma pop_macro("VPAD4")
+#pragma pop_macro("VPAD64")
+#pragma pop_macro("VPAD8")
+
 // @f4 0x1401915b0
 namespace ns_BGSGrassManager_RemoveCellGrass {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 static inline void freeGrassMemory(void *object) {
     MemoryManager::Instance().Deallocate(object, false);
@@ -525,7 +946,7 @@ extern BSTArray<CellGrassData *, BSTArrayHeapAllocator> *ExtraDataList_GetGrassH
 extern void ExtraDataList_ClearGrassHandleArray(ExtraDataList *);
 // The per-cell record is destroyed before its storage is freed.
 extern void CellGrassData_dtor(CellGrassData *);
-extern void BSMultiStreamInstanceTriShape_RemoveFromGroupAttachQueue_BSTArray_u_int_BSTArrayHeapAllocator(BSTArray<unsigned, BSTArrayHeapAllocator> *apHandles);
+extern void BSMultiStreamInstanceTriShape_RemoveFromGroupAttachQueue_BSTArray(BSTArray<unsigned, BSTArrayHeapAllocator> *apHandles);
 
 class TESObjectCELL : public TESForm {
   public:
@@ -552,7 +973,7 @@ class BSMultiStreamInstanceTriShape : public BSInstanceTriShape {
         (*reinterpret_cast<Methods **>(this))->removeHandle(this, handle);
     }
 };
-extern void BSMultiStreamInstanceTriShape_RemoveFromGroupAttachQueue_BSMultiStreamInstanceTriShape(BSMultiStreamInstanceTriShape *);
+extern void BSMultiStreamInstanceTriShape_RemoveFromGroupAttachQueue(BSMultiStreamInstanceTriShape *);
 struct ModelEntry;
 struct GrassType {
     BSMultiStreamInstanceTriShape *shape;
@@ -577,26 +998,26 @@ struct ModelEntryQueue {
 };
 // The queue and release action share the same model entry pointer.
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(ModelEntry *apEntry);
-extern void BSResource_EntryQueue_Push_BGSDeferredPathHelper(ModelEntryQueue *self, ModelEntry *apEntry);
+extern void BSResource_EntryQueue_Push_NiNode(ModelEntryQueue *self, ModelEntry *apEntry);
 struct ReleaseQueue {
     ModelEntryQueue buckets[512];
     volatile unsigned step;
     void Push(ModelEntry *entry, unsigned delay) {
         delay += step;
-        BSResource_EntryQueue_Push_BGSDeferredPathHelper(&buckets[delay % 512], entry);
+        BSResource_EntryQueue_Push_NiNode(&buckets[delay % 512], entry);
     }
 };
 struct ModelDatabase {
     char modelData[0x88700];
     ReleaseQueue queue;
 };
-extern ModelDatabase *BSTSingletonSDMBase_pinstanceS_4;
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &, unsigned __int64, unsigned);
+extern ModelDatabase *BSTSingletonSDMBase_pinstanceS_BSModelDB;
+extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
 
 inline GrassType::~GrassType() {
     ModelEntry *entry = modelEntry;
     if (entry) {
-        ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_4;
+        ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry))
             db->queue.Push(entry, 511);
     }
@@ -616,7 +1037,7 @@ struct GrassMap {
 
     bool get(const unsigned __int64 &key, GrassType **out) const {
         unsigned hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, key, 0);
+        BSCRC32_GenerateCRC_uint64(hash, key, 0);
         Entry *found = 0;
         if (entries) {
             Entry *entry = entries + (static_cast<size_t>(hash) & (capacity - 1));
@@ -637,7 +1058,7 @@ struct GrassMap {
     }
     __forceinline void remove(const unsigned __int64 &key, GrassType **out) {
         unsigned hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, key, 0);
+        BSCRC32_GenerateCRC_uint64(hash, key, 0);
         if (!entries)
             return;
         Entry *entry = entries + (static_cast<size_t>(hash) & (capacity - 1));
@@ -694,8 +1115,8 @@ template <class T> struct QueueLockPolicy {
 
 struct MemoryContext {
     unsigned previous;
-    explicit MemoryContext(unsigned value) : previous(etMemContextS_2) { etMemContextS_2 = value; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    explicit MemoryContext(unsigned value) : previous(etMemContextS) { etMemContextS = value; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 
 template <class T> class NiPointer {
@@ -749,13 +1170,13 @@ void BGSGrassManager::RemoveCellGrass(TESObjectCELL &arCell) {
                                 }
                             }
                         }
-                        BSMultiStreamInstanceTriShape_RemoveFromGroupAttachQueue_BSMultiStreamInstanceTriShape(shape);
+                        BSMultiStreamInstanceTriShape_RemoveFromGroupAttachQueue(shape);
                         GrassTypeMap.remove(record->key, &ptype);
                         delete ptype;
                     }
                 }
             }
-            BSMultiStreamInstanceTriShape_RemoveFromGroupAttachQueue_BSTArray_u_int_BSTArrayHeapAllocator(&record->handles);
+            BSMultiStreamInstanceTriShape_RemoveFromGroupAttachQueue_BSTArray(&record->handles);
             CellGrassData_dtor(record);
             freeGrassMemory(record);
         }
@@ -766,7 +1187,7 @@ void BGSGrassManager::RemoveCellGrass(TESObjectCELL &arCell) {
 
 // @f4 0x140191b20
 namespace ns_BGSGrassManager_Clear {
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
@@ -807,14 +1228,14 @@ struct AllocationContextScope
     int32_t iOldContext;
 
     explicit AllocationContextScope(int32_t aiNewContext)
-        : iOldContext(etMemContextS_2)
+        : iOldContext(etMemContextS)
     {
-        etMemContextS_2 = aiNewContext;
+        etMemContextS = aiNewContext;
     }
 
     ~AllocationContextScope()
     {
-        etMemContextS_2 = iOldContext;
+        etMemContextS = iOldContext;
     }
 };
 
@@ -1029,10 +1450,10 @@ class AutoMemContext {
 public:
     AutoMemContext(MEM_CONTEXT aeContext, bool abPush, const char* apFile, int aiLine)
     {
-        eOldContext = static_cast<MEM_CONTEXT>(etMemContextS_2);
-        etMemContextS_2 = aeContext;
+        eOldContext = static_cast<MEM_CONTEXT>(etMemContextS);
+        etMemContextS = aeContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
     MEM_CONTEXT eOldContext;   // src: reasoned
 };
 
@@ -1113,12 +1534,12 @@ struct StreamPtr {
 };
 namespace SDirectory2 {
 class Cursor;
-bool BSResource_SDirectory2_Retrieve_BSResourceArchive2(Cursor &, StreamPtr &);
+bool BSResource_SDirectory2_Retrieve_Stream(Cursor &, StreamPtr &);
 } // namespace SDirectory2
 struct EntryBase;
-void BSResource_EntryBase_ctor_BSResource_ID(EntryBase *, const ID &);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(EntryBase *, const ID &);
 struct EntryBase {
-  explicit EntryBase(const ID &arID) { BSResource_EntryBase_ctor_BSResource_ID(this, arID); }
+  explicit EntryBase(const ID &arID) { BSResource_EntryBase_ctor_BSResourceEntryDB(this, arID); }
 
   ID NameID;
   BSTAtomicValue<volatile unsigned> Ctrl;
@@ -1181,26 +1602,26 @@ struct Cache {
 struct CursorInitializer {
   SDirectory2::Cursor *&cursor;
   explicit CursorInitializer(SDirectory2::Cursor *&c) : cursor(c) {}
-  void operator()(ResourceEntry &entry) const { SDirectory2::BSResource_SDirectory2_Retrieve_BSResourceArchive2(*cursor, entry.pStream); }
+  void operator()(ResourceEntry &entry) const { SDirectory2::BSResource_SDirectory2_Retrieve_Stream(*cursor, entry.pStream); }
 };
-extern ResourceEntry BSResource_REntryCache_deadbeef_6;
-ResourceEntry **BSResource_REntryCache_Search_BGSGrassManager(Cache *, const ID &, const ResourceEntry *);
-ResourceEntry *BSResource_REntryCache_Create_BGSGrassManager(Cache *, const ID &);
-void BSResource_REntryCache_RemoveTombstones_BGSGrassManager(Cache *);
+extern ResourceEntry BSResource_REntryCache_deadbeef_NiNode;
+ResourceEntry **BSResource_REntryCache_Search_NiNode(Cache *, const ID &, const ResourceEntry *);
+ResourceEntry *BSResource_REntryCache_Create_NiPointer_NiNode_BSModelDB(Cache *, const ID &);
+void BSResource_REntryCache_RemoveTombstones_NiNode(Cache *);
 
 // The cache lookup takes a cursor capture by reference as its third argument.
 // @f4-second-body 0x140193a50
-ResourceEntry *BSResource_REntryCache_Acquire_BSResource_ID_lambda_94f3b8e4(Cache *cache, const ID &arID, const CursorInitializer &arFunctor) {
+ResourceEntry *BSResource_REntryCache_Acquire_lambda_94f3b8e4(Cache *cache, const ID &arID, const CursorInitializer &arFunctor) {
   ResourceEntry *result = 0;
   BSSafeSleep spins;
   do {
     cache->AcquireReadCtrl(spins);
-    ResourceEntry **slot = BSResource_REntryCache_Search_BGSGrassManager(cache, arID, &BSResource_REntryCache_deadbeef_6);
+    ResourceEntry **slot = BSResource_REntryCache_Search_NiNode(cache, arID, &BSResource_REntryCache_deadbeef_NiNode);
     ResourceEntry *old = 0;
     unsigned reused = 0;
     if (slot) {
       old = *slot;
-      reused = old == &BSResource_REntryCache_deadbeef_6;
+      reused = old == &BSResource_REntryCache_deadbeef_NiNode;
     }
     if (!reused && old) {
       old->Ctrl.increment();
@@ -1211,10 +1632,10 @@ ResourceEntry *BSResource_REntryCache_Acquire_BSResource_ID_lambda_94f3b8e4(Cach
       if (!cache->TryAcquireWriteOrResetCtrl(spins)) {
         continue;
       }
-      result = BSResource_REntryCache_Create_BGSGrassManager(cache, arID);
+      result = BSResource_REntryCache_Create_NiPointer_NiNode_BSModelDB(cache, arID);
       arFunctor(*result);
       if (cache->TableSize > 32 && cache->TombstoneCount > cache->TableSize / 2) {
-        BSResource_REntryCache_RemoveTombstones_BGSGrassManager(cache);
+        BSResource_REntryCache_RemoveTombstones_NiNode(cache);
         Cache::insert(cache->ppTable, cache->TableSize, result);
       } else {
         *slot = result;
@@ -1234,7 +1655,7 @@ ResourceEntry *BSResource_REntryCache_Acquire_BSResource_ID_lambda_94f3b8e4(Cach
       memset(slots, 0, size_t(count) * sizeof(*slots));
       for (unsigned i = 0; i < cache->TableSize; ++i) {
         ResourceEntry *const &old = cache->ppTable[i];
-        if (old && old != &BSResource_REntryCache_deadbeef_6)
+        if (old && old != &BSResource_REntryCache_deadbeef_NiNode)
           Cache::insert(slots, count, old);
       }
       result = new ResourceEntry(arID);
@@ -1270,7 +1691,7 @@ struct EntryDB {
 } // namespace BSResource
 using namespace BSResource;
 using BSResource::SDirectory2::Cursor;
-extern EntryDB *BSTSingletonSDMBase_pinstanceS_4;
+extern EntryDB *BSTSingletonSDMBase_pinstanceS_BSModelDB;
 struct Reader {
   Cursor *pCursor;
   ~Reader();
@@ -1292,7 +1713,7 @@ public:
 };
 } // namespace BSResource
 // AcquireIfExist receives the embedded cache and the resource ID.
-extern ResourceEntry *BSResource_REntryCache_AcquireIfExist_BGSGrassManager(Cache *cache, const ID &id);
+extern ResourceEntry *BSResource_REntryCache_AcquireIfExist_NiNode(Cache *cache, const ID &id);
 // GetReader returns a single cursor with ownership transferred to the caller.
 extern Reader BSResource_SDirectory2_GetReader();
 namespace BSResource {
@@ -1304,20 +1725,20 @@ extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(Cursor *cursor);
 inline Reader::~Reader() { BSResource_SDirectory2_HandlePolicy_ReleaseReader(pCursor); }
 // The handle assignment and database methods receive the object first.
 // RequestEntryAction writes its action through a 32-bit reference.
-extern EntryHandle &BSResource_RHandleType_operator_assign_BGSGrassManager_2(EntryHandle *self, ResourceEntry *entry);
+extern EntryHandle &BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(EntryHandle *self, ResourceEntry *entry);
 extern ErrorCode BSResource_EntryDBBaseUtil_RequestEntryAction(EntryDBBase *self, ResourceEntry *entry, unsigned &action, unsigned priority);
-extern ErrorCode BSResource_EntryDBBase_QueueToStreamer_BGSGrassManager(EntryDBBase *self, const char *name, ResourceEntry *entry, unsigned priority,
+extern ErrorCode BSResource_EntryDBBase_QueueToStreamer_BSModelDB(EntryDBBase *self, const char *name, ResourceEntry *entry, unsigned priority,
                                ModelArgs &args);
 extern ErrorCode BSResource_EntryDB_BSModelDB_DBTraits_WaitFor(EntryDB *db, EntryHandle &handle, bool flush, unsigned maxPriority);
-extern ErrorCode BSResource_EntryDBBase_DemandEntry_BGSGrassManager(EntryDBBase *self, const char *name, ResourceEntry *entry, EntryHandle &handle,
+extern ErrorCode BSResource_EntryDBBase_DemandEntry_BSModelDB(EntryDBBase *self, const char *name, ResourceEntry *entry, EntryHandle &handle,
                                ModelArgs &args, bool search);
 
 static __forceinline ResourceEntry *AcquireEntry(Cache &cache, const ID &id) {
-  ResourceEntry *entry = BSResource_REntryCache_AcquireIfExist_BGSGrassManager(&cache, id);
+  ResourceEntry *entry = BSResource_REntryCache_AcquireIfExist_NiNode(&cache, id);
   if (!entry) {
     Reader reader = BSResource_SDirectory2_GetReader();
     if (SDirectory2::Exists(*reader.pCursor, id)) {
-      entry = BSResource_REntryCache_Acquire_BSResource_ID_lambda_94f3b8e4(&cache, id, CursorInitializer(reader.pCursor));
+      entry = BSResource_REntryCache_Acquire_lambda_94f3b8e4(&cache, id, CursorInitializer(reader.pCursor));
     }
   }
   return entry;
@@ -1328,12 +1749,12 @@ static __forceinline ErrorCode RequestModel(EntryDBBase *db, const ID &id, Entry
   ResourceEntry *entry = AcquireEntry(db->cache, id);
   if (entry) {
     if (handle.pEntry == entry)
-      BSResource_RHandleType_operator_assign_BGSGrassManager_2(&handle, 0);
+      BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(&handle, 0);
     unsigned action = 0;
     ErrorCode code = BSResource_EntryDBBaseUtil_RequestEntryAction(db, entry, action, 1);
-    BSResource_RHandleType_operator_assign_BGSGrassManager_2(&handle, entry);
+    BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(&handle, entry);
     if (action == 1)
-      code = BSResource_EntryDBBase_QueueToStreamer_BGSGrassManager(db, 0, entry, 1, cellGrassArgs);
+      code = BSResource_EntryDBBase_QueueToStreamer_BSModelDB(db, 0, entry, 1, cellGrassArgs);
     result = code;
     if (code == Busy)
       BSResource_IEntryDB_QRequestQueuedCB_instance();
@@ -1346,8 +1767,8 @@ static __forceinline ErrorCode DemandModel(EntryDBBase *db, const ID &id, EntryH
   ResourceEntry *entry = AcquireEntry(db->cache, id);
   if (entry) {
     if (handle.pEntry == entry)
-      BSResource_RHandleType_operator_assign_BGSGrassManager_2(&handle, 0);
-    result = BSResource_EntryDBBase_DemandEntry_BGSGrassManager(db, 0, entry, handle, cellGrassArgs, false);
+      BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(&handle, 0);
+    result = BSResource_EntryDBBase_DemandEntry_BSModelDB(db, 0, entry, handle, cellGrassArgs, false);
   }
   return result;
 }
@@ -1363,18 +1784,18 @@ ErrorCode BGSGrassManagerDemandGrassModel(const ID &id, EntryHandle &handle) {
   }
   ErrorCode result;
   if (IEntryDB::QCanRequestWait()) {
-    result = RequestModel(&BSTSingletonSDMBase_pinstanceS_4->base, id, handle);
+    result = RequestModel(&BSTSingletonSDMBase_pinstanceS_BSModelDB->base, id, handle);
     if (result == Busy)
-      result = BSResource_EntryDB_BSModelDB_DBTraits_WaitFor(BSTSingletonSDMBase_pinstanceS_4, handle, false, 7);
+      result = BSResource_EntryDB_BSModelDB_DBTraits_WaitFor(BSTSingletonSDMBase_pinstanceS_BSModelDB, handle, false, 7);
   } else {
-    result = DemandModel(&BSTSingletonSDMBase_pinstanceS_4->base, id, handle);
+    result = DemandModel(&BSTSingletonSDMBase_pinstanceS_BSModelDB->base, id, handle);
   }
   return result;
 }
 }   // namespace ns_BGSGrassManagerDemandGrassModel
 
 // @f4 0x1401961c0
-namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_Add_BGSGrassManager {
+namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_Add_bool {
 class BSFixedString
 {
 public:
@@ -1499,14 +1920,14 @@ namespace BSResource
 }
 
 // BSResource::EntryDB<BSModelDB::DBTraits>::pinstanceS
-extern BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_4;
+extern BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 namespace BSResource
 {
     template <class T_DBTraits>
     EntryDB<T_DBTraits>* EntryDB<T_DBTraits>::QInstance()
     {
-        return BSTSingletonSDMBase_pinstanceS_4;
+        return BSTSingletonSDMBase_pinstanceS_BSModelDB;
     }
 
     // Handle that keeps an entry of a resource database alive. // src: PC_PDB_2019
@@ -1619,10 +2040,10 @@ void BSQueuedResourceCollection<T_EntryDB, N>::Add(HandleType&& amHandle, bool a
 
 typedef BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2> ModelCollection;
 template void ModelCollection::Add(ModelCollection::HandleType&&, bool, BSFixedString&&);
-}   // namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_Add_BGSGrassManager
+}   // namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_Add_bool
 
 // @f4 0x140196e80
-namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BGSGrassManager {
+namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BSModelDB_NiPointer_NiNode_IEntryDB {
 class BSFixedString {
 public:
     void* pData;
@@ -1751,10 +2172,10 @@ void BSResource::EntryDBBase<ModelTraits>::ForceLoadEntry(ModelEntry* apEntry, I
         ReleaseQueue.aQueues[ruiPrev & 511].Push(apEntry);
     }
 }
-}   // namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BGSGrassManager
+}   // namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BSModelDB_NiPointer_NiNode_IEntryDB
 
 // @f4 0x140197ac0
-namespace ns_BSResource_EntryDBBase_QueueToStreamer_BGSGrassManager {
+namespace ns_BSResource_EntryDBBase_QueueToStreamer_BSModelDB {
 // The name half of an extra-data key: eight bytes, one pointer to the interned string. This
 // unit builds one in storage it owns and releases it again, so both ends are explicit calls.
 class BSFixedString
@@ -1820,12 +2241,12 @@ public:
     uint32_t kindFlags;
 };
 
-extern bool BSResource_Streamer_Request_BGSGrassManager(ExtraDataList* extraDataList, OwnerKey* key, uint32_t count, ExtraKey* search);
-extern bool BSResource_EntryDBBase_PopIfSameOrBetter_BGSGrassManager(Owner* owner, uint32_t index, bool first);
-extern void BSResource_EntryDBBase_LoadEntryFromQueue_BGSDeferredPathHelper(Owner* owner, OwnerKey* key, ExtraKey* search, bool notify);
+extern bool BSResource_Streamer_Request_NiNode(ExtraDataList* extraDataList, OwnerKey* key, uint32_t count, ExtraKey* search);
+extern bool BSResource_EntryDBBase_PopIfSameOrBetter_BSModelDB(Owner* owner, uint32_t index, bool first);
+extern void BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(Owner* owner, OwnerKey* key, ExtraKey* search, bool notify);
 
-// BSResource_EntryDBBase_QueueToStreamer_BGSGrassManager  // src: unknown
-int BSResource_EntryDBBase_QueueToStreamer_BGSGrassManager(Owner* owner, const char* name, OwnerKey* key, uint32_t count, const FormRecord* record)
+// BSResource_EntryDBBase_QueueToStreamer_BSModelDB  // src: unknown
+int BSResource_EntryDBBase_QueueToStreamer_BSModelDB(Owner* owner, const char* name, OwnerKey* key, uint32_t count, const FormRecord* record)
 {
     uint64_t nameStorage;
     ExtraKey entry;
@@ -1847,15 +2268,15 @@ int BSResource_EntryDBBase_QueueToStreamer_BGSGrassManager(Owner* owner, const c
 
     uint32_t index = count != 0 ? count - 1 : 0;
     int result = 6;
-    if (!BSResource_Streamer_Request_BGSGrassManager(&owner->extraDataList, key, count, search)) {
-        while (BSResource_EntryDBBase_PopIfSameOrBetter_BGSGrassManager(owner, index, true)) {
-            if (!BSResource_Streamer_Request_BGSGrassManager(&owner->extraDataList, key, count, search)) {
+    if (!BSResource_Streamer_Request_NiNode(&owner->extraDataList, key, count, search)) {
+        while (BSResource_EntryDBBase_PopIfSameOrBetter_BSModelDB(owner, index, true)) {
+            if (!BSResource_Streamer_Request_NiNode(&owner->extraDataList, key, count, search)) {
                 continue;
             }
             goto found;
         }
 
-        BSResource_EntryDBBase_LoadEntryFromQueue_BGSDeferredPathHelper(owner, key, search, false);
+        BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(owner, key, search, false);
         result = (key->kindFlags & 0x70000000) != 0x30000000;
     }
 
@@ -1863,10 +2284,10 @@ found:
     ((BSFixedString*)&search->name)->~BSFixedString();
     return result;
 }
-}   // namespace ns_BSResource_EntryDBBase_QueueToStreamer_BGSGrassManager
+}   // namespace ns_BSResource_EntryDBBase_QueueToStreamer_BSModelDB
 
 // @f4 0x140198420
-namespace ns_BSResource_Streamer_Request_BGSGrassManager {
+namespace ns_BSResource_Streamer_Request_NiNode {
 namespace BSStringPool { class Entry; }
 
 class BSFixedString {
@@ -2010,7 +2431,7 @@ bool BSResource::Streamer<BSResource::ModelHandle, 4096>::Request(Entry<NiPointe
     }
     return bResult;
 }
-}   // namespace ns_BSResource_Streamer_Request_BGSGrassManager
+}   // namespace ns_BSResource_Streamer_Request_NiNode
 
 // @f4 0x1429ae3e0
 namespace ns_init_bAllowCreateGrass {

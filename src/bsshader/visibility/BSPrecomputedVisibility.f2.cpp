@@ -1,14 +1,133 @@
 // Functions of bsshader/visibility/BSPrecomputedVisibility in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "NiRefObject.h"
 #include "NiPoint3.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include <new>
 #include <utility>
 #include <xmmintrin.h>
 
+// @f4 0x1427ad1f0
+namespace ns_BSPrecomputedVisibility_CellVisibilityData_CheckPointInTome {
+extern "C" void Umbra_Tome_getBounds(void* self, void* out1, void* out2);
+
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Cls {
+    uint8_t unk00[8];
+    void* ptr08;
+};
+
+extern "C" bool BSPrecomputedVisibility_CellVisibilityData_CheckPointInTome(Cls* self, const Vec3* point)
+{
+    void* p = self->ptr08;
+    if (p != nullptr) {
+        float minv[4];
+        float maxv[4];
+        Umbra_Tome_getBounds(p, minv, maxv);
+        float x = point->x;
+        if (x > minv[0]) {
+            float y = point->y;
+            if (y > minv[1]) {
+                float z = point->z;
+                if (z > minv[2]) {
+                    if (x < maxv[0]) {
+                        if (y < maxv[1]) {
+                            if (z < maxv[2]) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return false;
+}
+}   // namespace ns_BSPrecomputedVisibility_CellVisibilityData_CheckPointInTome
+
+// @f4 0x1427ae1a0
+namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_IsPointInBounds {
+namespace Umbra
+{
+class Vector3
+{
+public:
+    float x;
+    float y;
+    float z;
+};
+
+class TomeCollection
+{
+public:
+    void getBounds(Vector3& aabbMin, Vector3& aabbMax) const;
+};
+}
+
+extern float real_7f7fffff;
+extern float real_ff7fffff;
+void Umbra_Tome_getBounds(void* tome, Umbra::Vector3* aabbMin, Umbra::Vector3* aabbMax);
+
+namespace BSPrecomputedVisibility
+{
+class MultiCellVisibilityData
+{
+public:
+    bool IsPointInBounds(NiPoint3 const& arPosition, float aBuffer) const;
+
+private:
+    unsigned char pad00[0xd8];
+    void* pSingleCellUmbraTome;
+    Umbra::TomeCollection* spUmbraTomeCollection;
+};
+}
+
+// src: PC_PDB_2019 0x1427ae1a0
+bool BSPrecomputedVisibility::MultiCellVisibilityData::IsPointInBounds(NiPoint3 const& arPosition, float aBuffer) const
+{
+    Umbra::Vector3 aabbMin;
+    Umbra::Vector3 aabbMax;
+
+    aabbMin.x = real_7f7fffff;
+    aabbMin.y = real_7f7fffff;
+    aabbMin.z = real_7f7fffff;
+    aabbMax.x = real_ff7fffff;
+    aabbMax.y = real_ff7fffff;
+    aabbMax.z = real_ff7fffff;
+
+    if (*(int*)((unsigned char*)this + 0x80) == 1) {
+        if (pSingleCellUmbraTome)
+            Umbra_Tome_getBounds(pSingleCellUmbraTome, &aabbMin, &aabbMax);
+    } else {
+        if (spUmbraTomeCollection) {
+            Umbra::TomeCollection* collection = *(Umbra::TomeCollection**)((unsigned char*)spUmbraTomeCollection + 8);
+            if (collection)
+                collection->getBounds(aabbMin, aabbMax);
+        }
+    }
+
+    aabbMin.x -= aBuffer;
+    aabbMin.y -= aBuffer;
+    aabbMin.z -= aBuffer;
+    aabbMax.x += aBuffer;
+    aabbMax.y += aBuffer;
+    aabbMax.z += aBuffer;
+
+    if (arPosition.x < aabbMin.x || arPosition.y < aabbMin.y || arPosition.z < aabbMin.z ||
+        arPosition.x > aabbMax.x || arPosition.y > aabbMax.y || arPosition.z > aabbMax.z)
+        return false;
+
+    return true;
+}
+}   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_IsPointInBounds
+
 // @f4 0x1427b1e90
-namespace ns_GatherVisible3D_Recursive_BSPrecomputedVisibility {
+namespace ns_GatherVisible3D_Recursive_OcclusionBuffer_BSTArray {
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
 // `anonymous namespace'::GatherVisible3D_Recursive<Umbra::OcclusionBuffer,BSTArray<BSPreCulledObjects::ObjectRecord,BSTArrayHeapAllocator>,BSTArray<Umbra::Vector3,BSTArrayHeapAllocator> >  // src: PDB 1.10.155
 
@@ -285,7 +404,7 @@ namespace BSPreCulledObjects
 struct GatherGeometryClosure
 {
     // <lambda_bc444eb2347b2f877a69513b65529770>::operator() (src: PDB 1.10.155)
-    bool lambda_bc444eb2_operator_call(const BSFadeNode::FlattenedGeometryData& rdata) const;
+    bool BSPrecomputedVisibility_lambda_bc444eb2_operator_call(const BSFadeNode::FlattenedGeometryData& rdata) const;
 
     Umbra::Vector3& umbraAABBMin;
     Umbra::Vector3& umbraAABBMax;
@@ -297,7 +416,7 @@ struct GatherGeometryClosure
 
 // `anonymous namespace'::GatherVisible3D_Recursive<Umbra::OcclusionBuffer,BSTArray<BSPreCulledObjects::ObjectRecord,
 // BSTArrayHeapAllocator>,BSTArray<Umbra::Vector3,BSTArrayHeapAllocator> >  (src: PDB 1.10.155)
-bool GatherVisible3D_Recursive_BSPrecomputedVisibility(const NiCamera* apCamera, NiAVObject* const ap3D, const Umbra::OcclusionBuffer* apUmbraObject, const bool abUpdateFadeNodes,
+bool GatherVisible3D_Recursive_OcclusionBuffer_BSTArray(const NiCamera* apCamera, NiAVObject* const ap3D, const Umbra::OcclusionBuffer* apUmbraObject, const bool abUpdateFadeNodes,
                    BSTArray<BSPreCulledObjects::ObjectRecord, BSTArrayHeapAllocator>* apOUTVisibleObjects,
                    BSTArray<Umbra::Vector3, BSTArrayHeapAllocator>* apOUTDynamicObjectBoundsA)
 {
@@ -350,7 +469,7 @@ bool GatherVisible3D_Recursive_BSPrecomputedVisibility(const NiCamera* apCamera,
                                                             apOUTDynamicObjectBoundsA, isVisible };
                     for (const BSFadeNode::FlattenedGeometryData& rdata : geomArray)
                     {
-                        if (!gatherGeometry.lambda_bc444eb2_operator_call(rdata))
+                        if (!gatherGeometry.BSPrecomputedVisibility_lambda_bc444eb2_operator_call(rdata))
                             break;
                     }
                 }
@@ -366,7 +485,7 @@ bool GatherVisible3D_Recursive_BSPrecomputedVisibility(const NiCamera* apCamera,
                         NiAVObject* child = node->m_kChildren.GetAt(i);
                         if (child)
                         {
-                            const bool childVisible = GatherVisible3D_Recursive_BSPrecomputedVisibility(apCamera, child, apUmbraObject, abUpdateFadeNodes, apOUTVisibleObjects,
+                            const bool childVisible = GatherVisible3D_Recursive_OcclusionBuffer_BSTArray(apCamera, child, apUmbraObject, abUpdateFadeNodes, apOUTVisibleObjects,
                                                                     apOUTDynamicObjectBoundsA);
                             isVisible = isVisible || childVisible;
                         }
@@ -390,10 +509,10 @@ bool GatherVisible3D_Recursive_BSPrecomputedVisibility(const NiCamera* apCamera,
     }
     return isVisible;
 }
-}   // namespace ns_GatherVisible3D_Recursive_BSPrecomputedVisibility
+}   // namespace ns_GatherVisible3D_Recursive_OcclusionBuffer_BSTArray
 
 // @f4 0x1427b2210
-namespace ns_GatherVisible3D_Recursive_BSPrecomputedVisibility_2 {
+namespace ns_GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena {
 namespace Umbra {
 class OcclusionBuffer;
 struct Vector3 {
@@ -532,10 +651,10 @@ struct GeomIter {
     GeomElem& operator*() const { return *p; }
 };
 
-extern void BSFadeNode_OnVisible_NiCamera_bool(BSFadeNode *self, class NiCamera const & aCamera, bool abLockLightAdd);
+extern void BSFadeNode_OnVisible_NiCamera(BSFadeNode *self, class NiCamera const & aCamera, bool abLockLightAdd);
 extern void BSFadeNode_OnVisibleFadeInOnly(BSFadeNode *self);
 extern bool BSFadeNode_UpdateGeomArray(BSFadeNode *self, unsigned int aRenderObjects);
-extern void * BSTObjectArena_Reserve_BSPrecomputedVisibility(void *self);
+extern void * BSTObjectArena_Reserve_BSPreCulledObjects(void *self);
 extern unsigned int BSTArray_Umbra_Vector3_BSScrapArrayAllocator_Add(void *self, void * aValue);
 extern int Umbra_OcclusionBuffer_testAABBVisibility(Umbra::OcclusionBuffer* occ, Umbra::Vector3* aabbMin, Umbra::Vector3* aabbMax, bool a, void* b);
 
@@ -550,13 +669,13 @@ struct GatherClosure {
     BoundsArray** dynamic;
     bool* isVisible;
 };
-extern bool lambda_19e804ba_operator_call(GatherClosure* self, GeomElem* elem);
-extern bool GatherVisible3D_Recursive_BSPrecomputedVisibility_2(NiCamera* apCamera, NiAVObject* ap3D, Umbra::OcclusionBuffer* apUmbraObject,
+extern bool BSPrecomputedVisibility_lambda_19e804ba_operator_call(GatherClosure* self, GeomElem* elem);
+extern bool GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena(NiCamera* apCamera, NiAVObject* ap3D, Umbra::OcclusionBuffer* apUmbraObject,
                           bool abUpdateFadeNodes, ObjectArena* apOUTVisibleObjects,
                           BoundsArray* apOUTDynamicObjectBoundsA);
 
 // src: PC_PDB_2019 0x1427b2210
-bool GatherVisible3D_Recursive_BSPrecomputedVisibility_2(NiCamera* apCamera, NiAVObject* ap3D, Umbra::OcclusionBuffer* apUmbraObject,
+bool GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena(NiCamera* apCamera, NiAVObject* ap3D, Umbra::OcclusionBuffer* apUmbraObject,
                    bool abUpdateFadeNodes, ObjectArena* apOUTVisibleObjects,
                    BoundsArray* apOUTDynamicObjectBoundsA)
 {
@@ -592,7 +711,7 @@ bool GatherVisible3D_Recursive_BSPrecomputedVisibility_2(NiCamera* apCamera, NiA
                 fade = ap3D->IsFadeNode();
             if (fade) {
                 if (abUpdateFadeNodes)
-                    BSFadeNode_OnVisible_NiCamera_bool(fade, *apCamera, false);
+                    BSFadeNode_OnVisible_NiCamera(fade, *apCamera, false);
                 else
                     BSFadeNode_OnVisibleFadeInOnly(fade);
                 if (fade->fadeIn > 0.0f && fade->fadeAmount > 0.0f) {
@@ -603,7 +722,7 @@ bool GatherVisible3D_Recursive_BSPrecomputedVisibility_2(NiCamera* apCamera, NiA
                     GeomIter it = fade->Begin();
                     GeomIter end = fade->End();
                     for (; it != end; ++it) {
-                        if (!lambda_19e804ba_operator_call(&c, &*it))
+                        if (!BSPrecomputedVisibility_lambda_19e804ba_operator_call(&c, &*it))
                             break;
                     }
                 }
@@ -614,7 +733,7 @@ bool GatherVisible3D_Recursive_BSPrecomputedVisibility_2(NiCamera* apCamera, NiA
                     for (int i = 0; i < n; ++i) {
                         NiAVObject* child = node->children[i];
                         if (child) {
-                            bool r = GatherVisible3D_Recursive_BSPrecomputedVisibility_2(apCamera, child, apUmbraObject, abUpdateFadeNodes,
+                            bool r = GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena(apCamera, child, apUmbraObject, abUpdateFadeNodes,
                                                    apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
                             isVisible = isVisible || r;
                         }
@@ -622,7 +741,7 @@ bool GatherVisible3D_Recursive_BSPrecomputedVisibility_2(NiCamera* apCamera, NiA
                 } else {
                     BSPreCulledObjects::ObjectRecord newRecord;
                     newRecord.obj = ap3D;
-                    void* slot = BSTObjectArena_Reserve_BSPrecomputedVisibility(apOUTVisibleObjects);
+                    void* slot = BSTObjectArena_Reserve_BSPreCulledObjects(apOUTVisibleObjects);
                     if (slot)
                         *static_cast<BSPreCulledObjects::ObjectRecord*>(slot) = newRecord;
                     if (apOUTDynamicObjectBoundsA) {
@@ -636,10 +755,10 @@ bool GatherVisible3D_Recursive_BSPrecomputedVisibility_2(NiCamera* apCamera, NiA
     }
     return isVisible;
 }
-}   // namespace ns_GatherVisible3D_Recursive_BSPrecomputedVisibility_2
+}   // namespace ns_GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena
 
 // @f4 0x1427b2560
-namespace ns_GatherVisible3D_Recursive_BSPrecomputedVisibility_3 {
+namespace ns_GatherVisible3D_Recursive_ShadowCullerExt_BSTArray {
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
 // `anonymous namespace'::GatherVisible3D_Recursive<Umbra::ShadowCullerExt,BSTArray<BSPreCulledObjects::ObjectRecord,BSTArrayHeapAllocator>,BSTArray<Umbra::Vector3,BSTArrayHeapAllocator> >  // src: PDB 1.10.155
 
@@ -908,7 +1027,7 @@ namespace BSPreCulledObjects
 struct GatherGeometryClosure
 {
     // <lambda_c57c01cdcf7597103e6d09a2b57f4430>::operator() (src: PDB 1.10.155)
-    bool lambda_c57c01cd_operator_call(const BSFadeNode::FlattenedGeometryData& rdata) const;
+    bool BSPrecomputedVisibility_lambda_c57c01cd_operator_call(const BSFadeNode::FlattenedGeometryData& rdata) const;
 
     Umbra::Vector3& umbraAABBMin;
     Umbra::Vector3& umbraAABBMax;
@@ -920,7 +1039,7 @@ struct GatherGeometryClosure
 
 // `anonymous namespace'::GatherVisible3D_Recursive<Umbra::ShadowCullerExt,BSTArray<BSPreCulledObjects::ObjectRecord,
 // BSTArrayHeapAllocator>,BSTArray<Umbra::Vector3,BSTArrayHeapAllocator> >  (src: PDB 1.10.155)
-bool GatherVisible3D_Recursive_BSPrecomputedVisibility_3(const NiCamera* apCamera, NiAVObject* const ap3D, const Umbra::ShadowCullerExt* apUmbraObject, const bool abUpdateFadeNodes,
+bool GatherVisible3D_Recursive_ShadowCullerExt_BSTArray(const NiCamera* apCamera, NiAVObject* const ap3D, const Umbra::ShadowCullerExt* apUmbraObject, const bool abUpdateFadeNodes,
                    BSTArray<BSPreCulledObjects::ObjectRecord, BSTArrayHeapAllocator>* apOUTVisibleObjects,
                    BSTArray<Umbra::Vector3, BSTArrayHeapAllocator>* apOUTDynamicObjectBoundsA)
 {
@@ -973,7 +1092,7 @@ bool GatherVisible3D_Recursive_BSPrecomputedVisibility_3(const NiCamera* apCamer
                                                             apOUTDynamicObjectBoundsA, isVisible };
                     for (const BSFadeNode::FlattenedGeometryData& rdata : geomArray)
                     {
-                        if (!gatherGeometry.lambda_c57c01cd_operator_call(rdata))
+                        if (!gatherGeometry.BSPrecomputedVisibility_lambda_c57c01cd_operator_call(rdata))
                             break;
                     }
                 }
@@ -989,7 +1108,7 @@ bool GatherVisible3D_Recursive_BSPrecomputedVisibility_3(const NiCamera* apCamer
                         NiAVObject* child = node->m_kChildren.GetAt(i);
                         if (child)
                         {
-                            const bool childVisible = GatherVisible3D_Recursive_BSPrecomputedVisibility_3(apCamera, child, apUmbraObject, abUpdateFadeNodes, apOUTVisibleObjects,
+                            const bool childVisible = GatherVisible3D_Recursive_ShadowCullerExt_BSTArray(apCamera, child, apUmbraObject, abUpdateFadeNodes, apOUTVisibleObjects,
                                                                     apOUTDynamicObjectBoundsA);
                             isVisible = isVisible || childVisible;
                         }
@@ -1013,10 +1132,10 @@ bool GatherVisible3D_Recursive_BSPrecomputedVisibility_3(const NiCamera* apCamer
     }
     return isVisible;
 }
-}   // namespace ns_GatherVisible3D_Recursive_BSPrecomputedVisibility_3
+}   // namespace ns_GatherVisible3D_Recursive_ShadowCullerExt_BSTArray
 
 // @f4 0x1427b28d0
-namespace ns_GatherVisible3D_Recursive_BSPrecomputedVisibility_4 {
+namespace ns_GatherVisible3D_Recursive_ShadowCullerExt_BSTObjectArena {
 namespace Umbra {
 class ShadowCullerExt;
 struct Vector3 {
@@ -1140,10 +1259,10 @@ public:
     GeomElem* End() { GeomElem* e = 0; if (geomCount) e = geomData + geomCount; return e; }
 };
 
-extern void BSFadeNode_OnVisible_NiCamera_bool(BSFadeNode *self, class NiCamera const & aCamera, bool abLockLightAdd);
+extern void BSFadeNode_OnVisible_NiCamera(BSFadeNode *self, class NiCamera const & aCamera, bool abLockLightAdd);
 extern void BSFadeNode_OnVisibleFadeInOnly(BSFadeNode *self);
 extern bool BSFadeNode_UpdateGeomArray(BSFadeNode *self, unsigned int aRenderObjects);
-extern void * BSTObjectArena_Reserve_BSPrecomputedVisibility(void *self);
+extern void * BSTObjectArena_Reserve_BSPreCulledObjects(void *self);
 extern unsigned int BSTArray_Umbra_Vector3_BSScrapArrayAllocator_Add(void *self, void * aValue);
 extern bool Umbra_ShadowCullerExt_isAABBActive(const Umbra::ShadowCullerExt* occ, Umbra::Vector3* aabbMin, Umbra::Vector3* aabbMax);
 
@@ -1158,8 +1277,8 @@ struct GatherClosure {
     BoundsArray** dynamic;
     bool* isVisible;
 };
-extern bool lambda_1b5e2df3_operator_call(GatherClosure* self, GeomElem* elem);
-extern bool GatherVisible3D_Recursive_BSPrecomputedVisibility_4(NiCamera* apCamera, NiAVObject* ap3D, const Umbra::ShadowCullerExt* apUmbraObject,
+extern bool BSPrecomputedVisibility_lambda_1b5e2df3_operator_call(GatherClosure* self, GeomElem* elem);
+extern bool GatherVisible3D_Recursive_ShadowCullerExt_BSTObjectArena(NiCamera* apCamera, NiAVObject* ap3D, const Umbra::ShadowCullerExt* apUmbraObject,
                           bool abUpdateFadeNodes, ObjectArena* apOUTVisibleObjects,
                           BoundsArray* apOUTDynamicObjectBoundsA);
 
@@ -1172,7 +1291,7 @@ struct GeomIter {
     GeomElem& operator*() const { return *p; }
 };
 // src: PC_PDB_2019 0x1427b28d0
-bool GatherVisible3D_Recursive_BSPrecomputedVisibility_4(NiCamera* apCamera, NiAVObject* ap3D, const Umbra::ShadowCullerExt* apUmbraObject,
+bool GatherVisible3D_Recursive_ShadowCullerExt_BSTObjectArena(NiCamera* apCamera, NiAVObject* ap3D, const Umbra::ShadowCullerExt* apUmbraObject,
                    bool abUpdateFadeNodes, ObjectArena* apOUTVisibleObjects,
                    BoundsArray* apOUTDynamicObjectBoundsA)
 {
@@ -1208,7 +1327,7 @@ bool GatherVisible3D_Recursive_BSPrecomputedVisibility_4(NiCamera* apCamera, NiA
                 fade = ap3D->IsFadeNode();
             if (fade) {
                 if (abUpdateFadeNodes)
-                    BSFadeNode_OnVisible_NiCamera_bool(fade, *apCamera, false);
+                    BSFadeNode_OnVisible_NiCamera(fade, *apCamera, false);
                 else
                     BSFadeNode_OnVisibleFadeInOnly(fade);
                 if (fade->fadeIn > 0.0f && fade->fadeAmount > 0.0f) {
@@ -1219,7 +1338,7 @@ bool GatherVisible3D_Recursive_BSPrecomputedVisibility_4(NiCamera* apCamera, NiA
                     GeomIter it = fade->Begin();
                     GeomIter end = fade->End();
                     for (; it != end; ++it) {
-                        if (!lambda_1b5e2df3_operator_call(&c, &*it))
+                        if (!BSPrecomputedVisibility_lambda_1b5e2df3_operator_call(&c, &*it))
                             break;
                     }
                 }
@@ -1230,7 +1349,7 @@ bool GatherVisible3D_Recursive_BSPrecomputedVisibility_4(NiCamera* apCamera, NiA
                     for (int i = 0; i < n; ++i) {
                         NiAVObject* child = node->children[i];
                         if (child) {
-                            bool r = GatherVisible3D_Recursive_BSPrecomputedVisibility_4(apCamera, child, apUmbraObject, abUpdateFadeNodes,
+                            bool r = GatherVisible3D_Recursive_ShadowCullerExt_BSTObjectArena(apCamera, child, apUmbraObject, abUpdateFadeNodes,
                                                    apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
                             isVisible = isVisible || r;
                         }
@@ -1238,7 +1357,7 @@ bool GatherVisible3D_Recursive_BSPrecomputedVisibility_4(NiCamera* apCamera, NiA
                 } else {
                     BSPreCulledObjects::ObjectRecord newRecord;
                     newRecord.obj = ap3D;
-                    void* slot = BSTObjectArena_Reserve_BSPrecomputedVisibility(apOUTVisibleObjects);
+                    void* slot = BSTObjectArena_Reserve_BSPreCulledObjects(apOUTVisibleObjects);
                     if (slot)
                         *static_cast<BSPreCulledObjects::ObjectRecord*>(slot) = newRecord;
                     if (apOUTDynamicObjectBoundsA) {
@@ -1252,4 +1371,4 @@ bool GatherVisible3D_Recursive_BSPrecomputedVisibility_4(NiCamera* apCamera, NiA
     }
     return isVisible;
 }
-}   // namespace ns_GatherVisible3D_Recursive_BSPrecomputedVisibility_4
+}   // namespace ns_GatherVisible3D_Recursive_ShadowCullerExt_BSTObjectArena

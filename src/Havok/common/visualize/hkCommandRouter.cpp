@@ -20,7 +20,7 @@ struct Target
     uint64_t unk10;
 };
 
-void hkMultiMap_insert_hkMultiMap(Target* target, uint8_t value, Source* source);
+void hkMultiMap_insert_uint64_hkMultiMapOperations(Target* target, uint8_t value, Source* source);
 
 void hkCommandRouter_registerProcess(Target* target, Source* source)
 {
@@ -34,7 +34,7 @@ void hkCommandRouter_registerProcess(Target* target, Source* source)
         do
         {
             uint8_t value = ((uint8_t*)data)[i];
-            hkMultiMap_insert_hkMultiMap((Target*)((char*)target + 0x10), value, source);
+            hkMultiMap_insert_uint64_hkMultiMapOperations((Target*)((char*)target + 0x10), value, source);
             ++i;
         } while (i < (int)count);
     }
@@ -330,11 +330,11 @@ struct Object2
     unsigned char m0; // +0x0
 };
 
-int hkMultiMap_findKey_hkMultiMap(void*, int, unsigned char);
+int hkMultiMap_findKey_hkMultiMapOperations(void*, int, unsigned char);
 
 void* hkPointerMultiMap_unsigned_char_hkProcess_hasKey(Object* apArg1, Object2* apArg2, unsigned char apArg3)
 {
-    apArg2->m0 = (hkMultiMap_findKey_hkMultiMap(apArg1, apArg3, apArg3) <= apArg1->mc);
+    apArg2->m0 = (hkMultiMap_findKey_hkMultiMapOperations(apArg1, apArg3, apArg3) <= apArg1->mc);
     return apArg2;
 }
 }   // namespace ns_hkPointerMultiMap_unsigned_char_hkProcess_hasKey
@@ -408,11 +408,11 @@ int hkReplayStreamReader::read(void* buf, int nbytes)
 
 // @f4 0x141a92030
 namespace ns_hkPointerMultiMap_unsigned_char_hkProcess_remove {
-void hkMultiMap_remove_u_int64_u_int64(void*, void*, int);
+void hkMultiMap_remove_uint64_hkMultiMapOperations(void*, void*, int);
 
 void* hkPointerMultiMap_unsigned_char_hkProcess_remove(void* apArg1, void* apArg2, unsigned char apArg3)
 {
-    hkMultiMap_remove_u_int64_u_int64(apArg1, apArg2, apArg3);
+    hkMultiMap_remove_uint64_hkMultiMapOperations(apArg1, apArg2, apArg3);
     return apArg2;
 }
 }   // namespace ns_hkPointerMultiMap_unsigned_char_hkProcess_remove

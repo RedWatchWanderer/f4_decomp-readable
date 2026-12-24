@@ -6,7 +6,7 @@
 
 // @f4 0x140831260
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSTArray_ForEach_lambda_e6371a22 {
+namespace ns_BSTArray_ForEach_KeywordStringSearchNode {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 namespace BSContainer {
@@ -74,5 +74,5 @@ BSContainer::ForEachResult BSTArray<KeywordStringSearchNode*>::ForEach(const Cle
     }
     return BSContainer::kContinue;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_e6371a22
+}   // namespace ns_BSTArray_ForEach_KeywordStringSearchNode
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

@@ -1,328 +1,358 @@
 // Functions of shared/tesforms/objects/TESObjectARMO in the original source (src: PDB 1.10.155).
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSScrapArray.h"
-#include "BSTArray_inst.h"
-#include "BSExtraData.h"
-#include "TESForm.h"
+#include "BSTArray.h"
 #include <new>
 
-// @f4 0x1403343d0
-#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_cf880af0_TESBoundObject_bool {
-#define BSTARRAY_SPECIAL_MEMBERS
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
-
-class BSDataBufferHeapAllocator;
-template <int N, class Allocator> class BSTDataBuffer {
-  struct Header {
-    unsigned bytes : 24;
-    unsigned kind : 8;
-  };
-
+// @f4 0x140331710
+namespace ns_TESObjectARMO_ctor {
+// A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
+// (CommonLibF4: the form type at +1A)
+class TESForm {
 public:
-  char *pBuffer;
-  unsigned uiSize;
-  template <class T> __forceinline void find(unsigned kind, const T *&data, unsigned &count) const {
-    if (pBuffer) {
-      const Header *entry = reinterpret_cast<const Header *>(pBuffer + uiSize);
-      if (entry) {
-        unsigned offset = 0;
-        for (unsigned i = 0; i < N; ++i, ++entry) {
-          if (entry->kind == kind) {
-            data = reinterpret_cast<const T *>(pBuffer + offset);
-            count = entry->bytes / sizeof(T);
-            return;
-          }
-          if (entry->kind == 255)
-            break;
-          offset += entry->bytes;
+    virtual ~TESForm();
+    // src: PC_PDB_2019 (bound name)
+    void SetInitialized(bool initialized);
+    uint8_t pad08[0x12];
+    uint8_t formType;   // +1A
+    uint8_t pad1B[0x15];
+};
+// A form with bounds.  src: PC_PDB_2019 (class name)
+class TESBoundObject : public TESForm {
+public:
+    // src: PC_PDB_2019 (bound name)
+    TESBoundObject();
+    virtual ~TESBoundObject();
+    uint8_t pad30[0x38];
+};
+// A form with bounds and animations.  src: PC_PDB_2019 (class name)
+class TESBoundAnimObject : public TESBoundObject {
+public:
+    // src: PC_PDB_2019 (bound name)
+    TESBoundAnimObject();
+    virtual ~TESBoundAnimObject();
+};
+// The base of the forms' parts.  src: PC_PDB_2019 (class name)
+class BaseFormComponent {
+public:
+    virtual ~BaseFormComponent();
+};
+// A string from the string tables.  src: PC_PDB_2019 (class name)
+class BGSLocalizedString {
+public:
+    // src: PC_PDB_2019 (bound name)
+    BGSLocalizedString();
+    ~BGSLocalizedString();
+    const char* data;
+};
+// A form's name.  src: PC_PDB_2019 (class name and field name)
+class TESFullName : public BaseFormComponent {
+public:
+    virtual ~TESFullName();
+    BGSLocalizedString fullName;   // +08
+};
+// A form's model with material swaps.  src: PC_PDB_2019 (class name)
+class BGSModelMaterialSwap : public BaseFormComponent {
+public:
+    // src: PC_PDB_2019 (bound name)
+    BGSModelMaterialSwap();
+    virtual ~BGSModelMaterialSwap();
+    uint8_t pad08[0x38];
+};
+// A form that spells can target.  src: PC_PDB_2019 (class name)
+class TESMagicTargetForm {
+};
+// A form that can be destroyed.  src: PC_PDB_2019 (class name)
+class BGSDestructibleObjectForm : public BaseFormComponent {
+public:
+    // src: PC_PDB_2019 (bound name)
+    BGSDestructibleObjectForm();
+    virtual ~BGSDestructibleObjectForm();
+    void* data;
+};
+// A form that opens and closes.  src: PC_PDB_2019 (class name)
+class BGSOpenCloseForm {
+public:
+    virtual ~BGSOpenCloseForm();
+};
+// The keyword lookups of a form.  src: PC_PDB_2019 (class name)
+class IKeywordFormBase {
+public:
+    virtual ~IKeywordFormBase();
+};
+// A form with keywords.  src: PC_PDB_2019 (class name)
+class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
+public:
+    // src: PC_PDB_2019 (bound name)
+    BGSKeywordForm();
+    virtual ~BGSKeywordForm();
+    uint8_t pad10[0x10];
+};
+// A form's property sheet.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
+class BGSPropertySheet : public BaseFormComponent {
+public:
+    BGSPropertySheet() : properties(0) {}
+    virtual ~BGSPropertySheet();
+    void* properties;   // +08
+};
+// A form's forced location reference type.  src: PC_PDB_2019 (class name)
+class BGSForcedLocRefType : public BaseFormComponent {
+public:
+    // src: PC_PDB_2019 (bound name)
+    BGSForcedLocRefType();
+    virtual ~BGSForcedLocRefType();
+    void* forcedType;
+};
+// A form's terminal.  src: PC_PDB_2019 (class name)
+class BGSNativeTerminalForm : public BaseFormComponent {
+public:
+    // src: PC_PDB_2019 (bound name)
+    BGSNativeTerminalForm();
+    virtual ~BGSNativeTerminalForm();
+    void* terminal;
+};
+
+// A form the navmesh can be cut by.  src: PC_PDB_2019 (class name); layout src: reasoned (one pointer, cleared)
+class BGSNavmeshableObject {
+public:
+    BGSNavmeshableObject() : data(0) {}
+    void* data;
+};
+
+// A part of a form.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
+class TESRaceForm : public BaseFormComponent {
+public:
+    // src: PC_PDB_2019 (bound name)
+    TESRaceForm();
+    virtual ~TESRaceForm();
+    uint8_t pad08[0x8];
+};
+// A part of a form.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
+class TESEnchantableForm : public BaseFormComponent {
+public:
+    // src: PC_PDB_2019 (bound name)
+    TESEnchantableForm();
+    virtual ~TESEnchantableForm();
+    uint8_t pad08[0x10];
+};
+// A part of a form.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
+class BGSPickupPutdownSounds : public BaseFormComponent {
+public:
+    // src: PC_PDB_2019 (bound name)
+    BGSPickupPutdownSounds();
+    virtual ~BGSPickupPutdownSounds();
+    uint8_t pad08[0x10];
+};
+// A part of a form.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
+class TESBipedModelForm : public BaseFormComponent {
+public:
+    // src: PC_PDB_2019 (bound name)
+    TESBipedModelForm();
+    virtual ~TESBipedModelForm();
+    uint8_t pad08[0x100];
+};
+// A part of a form.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
+class BGSEquipType : public BaseFormComponent {
+public:
+    // src: PC_PDB_2019 (bound name)
+    BGSEquipType();
+    virtual ~BGSEquipType();
+    uint8_t pad08[0x8];
+};
+// A part of a form.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
+class BGSBipedObjectForm : public BaseFormComponent {
+public:
+    // src: PC_PDB_2019 (bound name)
+    BGSBipedObjectForm();
+    virtual ~BGSBipedObjectForm();
+    uint8_t pad08[0x8];
+};
+// A part of a form.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
+class BGSBlockBashData : public BaseFormComponent {
+public:
+    // src: PC_PDB_2019 (bound name)
+    BGSBlockBashData();
+    virtual ~BGSBlockBashData();
+    uint8_t pad08[0x10];
+};
+// A part of a form.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
+class TESDescription : public BaseFormComponent {
+public:
+    // src: PC_PDB_2019 (bound name)
+    TESDescription();
+    virtual ~TESDescription();
+    uint8_t pad08[0x10];
+};
+// A part of a form.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
+class BGSInstanceNamingRulesForm : public BaseFormComponent {
+public:
+    // src: PC_PDB_2019 (bound name)
+    BGSInstanceNamingRulesForm();
+    virtual ~BGSInstanceNamingRulesForm();
+    uint8_t pad08[0x8];
+};
+
+// A reference count kept in the object.  src: PC_PDB_2019 (class name); layout src: reasoned
+class BSIntrusiveRefCounted {
+public:
+    BSIntrusiveRefCounted() : refCount(0) {}
+    uint32_t refCount;
+};
+// The base of an object's instance data.  src: PC_PDB_2019 (class name)
+class TBO_InstanceData : public BSIntrusiveRefCounted {
+public:
+    virtual ~TBO_InstanceData();
+};
+
+// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
+void BSTArrayHeapAllocator_ctor(void* allocator);
+// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
+void BSTArrayBase_ctor(void* array);
+// The engine's dynamic array.  src: PC_PDB_2019 (class name)
+template <class T, class Allocator>
+class BSTArray {
+public:
+    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
+    Allocator allocator;
+    BSTArrayBase base;
+};
+// The mod attach points of a form.  src: PC_PDB_2019 (class name)
+class BGSAttachParentArray {
+public:
+    // src: PC_PDB_2019 (bound name)
+    BGSAttachParentArray();
+    uint8_t pad00[0x18];
+};
+
+// A piece of armor or clothing.  src: PC_PDB_2019 (class name, bases and field names)
+class TESObjectARMO : public TESBoundObject, public TESFullName, public TESRaceForm, public TESEnchantableForm,
+                      public BGSDestructibleObjectForm, public BGSPickupPutdownSounds, public TESBipedModelForm,
+                      public BGSEquipType, public BGSBipedObjectForm, public BGSBlockBashData, public BGSKeywordForm,
+                      public TESDescription, public BGSInstanceNamingRulesForm {
+public:
+    // src: PC_PDB_2019 (bound name)
+    TESObjectARMO();
+    virtual ~TESObjectARMO();
+    // src: PC_PDB_2019 (bound name)
+    virtual void InitializeData();
+
+    // The armor's own instance data.  src: PC_PDB_2019 (class name); layout src: reasoned
+    class InstanceData : public TBO_InstanceData {
+    public:
+        InstanceData()
+            : enchantments(0), materialSwaps(0), blockBashData(0), keywords(0), damageTypes(0), actorValues(0),
+              weight(0.0f), colorRemappingIndex(3.402823466e+38f), value(0), health(0), rating(0), stagger(0)
+        {
         }
-      }
+        void* enchantments;          // +10
+        void* materialSwaps;         // +18
+        void* blockBashData;         // +20
+        void* keywords;              // +28
+        void* damageTypes;           // +30
+        void* actorValues;           // +38
+        float weight;                // +40
+        float colorRemappingIndex;   // +44
+        uint32_t value;              // +48
+        uint32_t health;             // +4C
+        uint32_t rating;             // +50
+        uint32_t stagger;            // +54
+    };
+
+    InstanceData data;                                      // +250
+    // BSTArray<TESObjectARMO::ArmorAddon>; the element type is not needed here.
+    BSTArray<void*, BSTArrayHeapAllocator> ModelArray;      // +2A8
+    TESObjectARMO* pTemplate;                               // +2C0
+    BGSAttachParentArray AttachParents;                     // +2C8
+};
+
+// Builds an empty armor form and sets its data to the defaults.
+// src: PC_PDB_2019 0x140331710
+TESObjectARMO::TESObjectARMO()
+{
+    formType = 0x1d;
+    InitializeData();
+}
+}   // namespace ns_TESObjectARMO_ctor
+
+// @f4 0x140332660
+namespace ns_TESObjectARMO_CopyHelper {
+extern const void* const BSTArrayBase_IAllocatorFunctor_vftable[];
+
+// The allocator functor for the length of one call. When it goes out of scope the functor's destructor
+// leaves the table of its base class (BSTArrayBase::IAllocatorFunctor, at BSTArrayBase_IAllocatorFunctor_vftable) in the object.
+template <class Allocator>
+struct BSTArrayAllocatorFunctorScope {
+    BSTArrayAllocatorFunctorScope(Allocator* allocator) : functor(allocator) {}
+    ~BSTArrayAllocatorFunctorScope() { *reinterpret_cast<const void* const**>(&functor) = BSTArrayBase_IAllocatorFunctor_vftable; }
+
+    BSTArrayAllocatorFunctor<Allocator> functor;
+};
+
+// The engine's dynamic array.
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    T* GetData() { return static_cast<T*>(data); }
+    const T* GetData() const { return static_cast<const T*>(data); }
+    unsigned int GetSize() const { return size; }
+    const T& operator[](unsigned int uiIndex) const { return GetData()[uiIndex]; }
+
+    void Clear()
+    {
+        if (data) {
+            size = 0;
+        }
     }
-    data = 0;
-    count = 0;
-  }
-};
 
-namespace BGSMod {
-namespace Property {
-enum Operation { Set, Multiply, Add, All };
-struct Mod {
-  unsigned __int64 Data;
-  unsigned uiTarget : 11;
-  unsigned eOp : 2;
-  unsigned eType : 3;
-  short sStep;
-};
-} // namespace Property
-class Container : public BSTDataBuffer<2, BSDataBufferHeapAllocator> {
-public:
-  __forceinline const Property::Mod *PropertyMods(unsigned &arCount) const {
-    const Property::Mod *data;
-    find(1, data, arCount);
-    return data;
-  }
-  template <class Visitor> __forceinline int ForEachPropertyMod(const Visitor &visitor) const {
-    unsigned count;
-    const Property::Mod *mods = PropertyMods(count);
-    int result = 1;
-    for (unsigned j = 0; result == 1 && j < count; ++j)
-      result = visitor(mods[j]);
-    return result;
-  }
-};
-namespace Template {
-class Item {
-public:
-  char fullName[16];
-  Container properties;
-};
-} // namespace Template
-namespace Attachment {
-class Mod : public TESForm {
-public:
-  char nameDescriptionAndModel[104];
-  Container properties;
-  char attachmentsAndKeywords[42];
-  unsigned char cTargetFormType, cMaxRank, cLvlsPerTierScaledOffset;
-  char cPriority;
-  __forceinline bool isCollection() const { return ((iFormFlags >> 7) & 1) != 0; }
-};
-} // namespace Attachment
-} // namespace BGSMod
-
-class BGSObjectInstanceExtra : public BSExtraData {
-public:
-  const BSTDataBuffer<1, BSDataBufferHeapAllocator> *pValues;
-  unsigned short usItemIndex;
-  template <class Callback> void ForEachModIndexData(const Callback &callback) const;
-  template <class Visitor> void ForEachMod(const Visitor &visitor) const;
-  template <class Visitor>
-  void ForEachAttachmentIndexAndRank(const Visitor &visitor, bool abIgnoreCollections) const;
-  template <class Visitor>
-  void ForEachObjectModPropertyModAndRank(const Visitor &arFunctor, const TESBoundObject *apObject,
-                                          bool abInOpOrder) const;
-};
-
-namespace BGSMod {
-struct ObjectIndexData {
-  unsigned uiObjectID;
-  unsigned char ucIndex, ucRank, bDisabled;
-};
-} // namespace BGSMod
-class PriorityArray : public BSTArray<char, BSScrapArrayAllocator> {
-public:
-  void reserve(unsigned count) {
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    InitialReserve(functor, count, sizeof(char));
-  }
-  void addZero() {
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    unsigned i = AddUninitialized(functor, capacity, sizeof(char));
-    new (static_cast<char *>(data) + i) char();
-  }
-  PriorityArray() {
-    reserve(32);
-    addZero();
-  }
-  __forceinline ~PriorityArray() {
-    if (data) {
-      Deallocate();
-      size = 0;
+    // Makes room for one more element and returns its index, or -1 when the array could not grow.
+    unsigned int AddUninitialized()
+    {
+        BSTArrayAllocatorFunctorScope<Allocator> scope(this);
+        unsigned int uiIndex = capacity;
+        uiIndex = BSTArrayBase::AddUninitialized(scope.functor, uiIndex, sizeof(T));
+        return uiIndex;
     }
-  }
-};
-struct ModPriorityCollector {
-  PriorityArray &priorities;
-};
-struct PriorityVisit {
-  const bool &ignoreCollections;
-  const ModPriorityCollector &collector;
-};
-struct IndexVisit {
-  const PriorityVisit &visit;
+
+    unsigned int Add(const T& arValue)
+    {
+        const unsigned int uiIndex = AddUninitialized();
+        if (uiIndex != 0xFFFFFFFF) {
+            new (GetData() + uiIndex) T(arValue);
+        }
+        return uiIndex;
+    }
 };
 
-// These calls pass the instance or item as the first argument and return an item pointer.
-extern const BGSMod::Template::Item *BGSObjectInstanceExtra_GetItem(const BGSObjectInstanceExtra *, const TESBoundObject &);
-extern const BGSMod::Template::Item *BGSMod_Template_Item_GetParentItem(const BGSMod::Template::Item *);
-extern BGSMod::Attachment::Mod *BGSObjectInstanceExtra_GetModFromID(unsigned);
-// The callback argument points to a capture that refers to the priority visitor.
-extern void BGSObjectInstanceExtra_ForEachModIndexData_lambda_aed367fd(const BGSObjectInstanceExtra *, const IndexVisit &);
-struct PropertyVisitor;
-// The property callback receives the captured filter, operation flags, object, mod and rank by reference.
-extern int BGSMod_Container_ForEachPropertyMod_lambda_f58185c5(const BGSMod::Container *, const PropertyVisitor &);
+class TESObjectARMA;
 
 class TESObjectARMO {
 public:
-  struct InstanceData;
-};
-struct ArmorPropertyVisitor {
-  TESObjectARMO::InstanceData *&instance;
-  const TESBoundObject *&object;
-  typedef void (*Apply)(TESObjectARMO::InstanceData &, const BGSMod::Property::Mod &, const TESBoundObject *,
-                        unsigned char);
-  struct Definition {
-    Apply pSetFunc;
-    const void *pGetFunc;
-    const char *pName;
-    const void *pDisplayName;
-    const void *pDisplayScale;
-    bool bHigherIsBad;
-  };
-  void operator()(const BGSMod::Property::Mod &property, const BGSMod::Attachment::Mod *mod,
-                  unsigned char rank) const;
-};
-extern const ArmorPropertyVisitor::Definition BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA[];
-__forceinline void ArmorPropertyVisitor::operator()(const BGSMod::Property::Mod &property,
-                                                    const BGSMod::Attachment::Mod *mod,
-                                                    unsigned char rank) const {
-  if (mod && mod->cTargetFormType && mod->cTargetFormType != 29)
-    return;
-  unsigned target = property.uiTarget;
-  if (target < 14) {
-    Apply apply = BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA[target].pSetFunc;
-    if (apply)
-      apply(*instance, property, object, rank);
-  }
-}
+    // The values of one armor instance.
+    struct InstanceData {
+        const InstanceData& operator=(const InstanceData& arOther);
 
-using namespace BGSMod;
-struct PropertyVisitor {
-  Property::Operation &efilter;
-  bool &bfoundmul;
-  bool &bfoundadd;
-  const ArmorPropertyVisitor &arFunctor;
-  Attachment::Mod *&pcurrentmod;
-  unsigned char &ccurrentrank;
-  PropertyVisitor(Property::Operation &filter, bool &add, bool &mul, const ArmorPropertyVisitor &apply,
-                  Attachment::Mod *&mod, unsigned char &rank)
-      : efilter(filter), bfoundmul(mul), bfoundadd(add), arFunctor(apply), pcurrentmod(mod),
-        ccurrentrank(rank) {}
-  __forceinline int operator()(const Property::Mod &prop) const {
-    if (efilter != Property::All) {
-      if (prop.eOp == Property::Multiply)
-        bfoundmul = true;
-      else if (prop.eOp == Property::Add)
-        bfoundadd = true;
-    }
-    if (efilter == Property::All || prop.eOp == efilter)
-      arFunctor(prop, pcurrentmod, ccurrentrank);
-    return 1;
-  }
-};
-struct RankedModVisitor {
-  const bool &abInOpOrder;
-  const char &cpri;
-  Attachment::Mod *&pcurrentmod;
-  unsigned char &ccurrentrank;
-  const PropertyVisitor &propvisitor;
-  RankedModVisitor(const bool &ordered, const char &priority, Attachment::Mod *&mod, unsigned char &rank,
-                   PropertyVisitor &properties)
-      : abInOpOrder(ordered), cpri(priority), pcurrentmod(mod), ccurrentrank(rank), propvisitor(properties) {}
-  __forceinline int operator()(Attachment::Mod &mod, unsigned char rank) const {
-    if (!abInOpOrder || mod.cPriority == cpri) {
-      pcurrentmod = &mod;
-      ccurrentrank = rank;
-      BGSMod_Container_ForEachPropertyMod_lambda_f58185c5(&mod.properties, propvisitor);
-      pcurrentmod = 0;
-      ccurrentrank = 1;
-    }
-    return 1;
-  }
+        char unk00[0x58];
+    };
+
+    // One of the armor's models, with the index it is attached at.
+    struct ArmorAddon {
+        unsigned short usIndex;
+        TESObjectARMA* pArmorAddon;
+    };
+
+    void CopyHelper(TESObjectARMO* apCopy);
+
+    char unk000[0x250];
+    InstanceData Data;
+    BSTArray<ArmorAddon> ModelArray;
 };
 
-struct ModIndexVisitor {
-  const bool &ignoreCollections;
-  const RankedModVisitor &visitor;
-  __forceinline int operator()(Attachment::Mod &mod, const ObjectIndexData &entry) const {
-    if (!entry.bDisabled && (!ignoreCollections || !mod.isCollection()))
-      return visitor(mod, entry.ucRank);
-    return 1;
-  }
-};
-template <class Callback>
-__forceinline void BGSObjectInstanceExtra::ForEachModIndexData(const Callback &callback) const {
-  if (pValues) {
-    unsigned count;
-    const ObjectIndexData *entries;
-    pValues->find(0, entries, count);
-    for (unsigned j = 0; j < count; ++j) {
-      const ObjectIndexData &entry = entries[j];
-      if (!callback(entry))
-        break;
+// src: PC_PDB_2019 0x140332660
+void TESObjectARMO::CopyHelper(TESObjectARMO* apCopy)
+{
+    Data = apCopy->Data;
+    ModelArray.Clear();
+    for (unsigned int i = 0; i < apCopy->ModelArray.GetSize(); ++i) {
+        ModelArray.Add(apCopy->ModelArray[i]);
     }
-  }
 }
-template <class Visitor> struct ModLookupVisitor {
-  const Visitor &visitor;
-  __forceinline int operator()(const ObjectIndexData &entry) const {
-    Attachment::Mod *mod = BGSObjectInstanceExtra_GetModFromID(entry.uiObjectID);
-    if (mod)
-      return visitor(*mod, entry);
-    return 1;
-  }
-};
-template <class Visitor> __forceinline void BGSObjectInstanceExtra::ForEachMod(const Visitor &visitor) const {
-  ModLookupVisitor<Visitor> findMod = {visitor};
-  ForEachModIndexData(findMod);
-}
-template <class Visitor>
-__forceinline void BGSObjectInstanceExtra::ForEachAttachmentIndexAndRank(const Visitor &visitor,
-                                                                         bool abIgnoreCollections) const {
-  ModIndexVisitor callback = {abIgnoreCollections, visitor};
-  ForEachMod(callback);
-}
-
-// The named visitor represents the caller's anonymous type. Its two captures supply the instance and base
-// object. src: PC_PDB_2019 0x1403343d0
-template <>
-void BGSObjectInstanceExtra::ForEachObjectModPropertyModAndRank<ArmorPropertyVisitor>(
-    const ArmorPropertyVisitor &arFunctor, const TESBoundObject *apObject, bool abInOpOrder) const {
-  if (!pValues && usItemIndex == 0xffff)
-    return;
-  Attachment::Mod *pcurrentmod = 0;
-  unsigned char ccurrentrank = 1;
-  Property::Operation efilter = abInOpOrder ? Property::Set : Property::All;
-  bool bfoundmul = false, bfoundadd = false;
-  PropertyVisitor propvisitor(efilter, bfoundadd, bfoundmul, arFunctor, pcurrentmod, ccurrentrank);
-  PriorityArray priorityA;
-  if (abInOpOrder) {
-    const bool ignoreCollections = true;
-    ModPriorityCollector collector = {priorityA};
-    PriorityVisit visit = {ignoreCollections, collector};
-    IndexVisit indexVisit = {visit};
-    BGSObjectInstanceExtra_ForEachModIndexData_lambda_aed367fd(this, indexVisit);
-  }
-  for (unsigned i = 0; i < priorityA.size;) {
-    char cpri = static_cast<const char *>(priorityA.data)[i++];
-    efilter = abInOpOrder ? Property::Set : Property::All;
-    for (unsigned pass = 0; pass < 3;) {
-      if (apObject && cpri == 0) {
-        for (const Template::Item *item = BGSObjectInstanceExtra_GetItem(this, *apObject); item; item = BGSMod_Template_Item_GetParentItem(item)) {
-          item->properties.ForEachPropertyMod(propvisitor);
-        }
-      }
-      RankedModVisitor visit(abInOpOrder, cpri, pcurrentmod, ccurrentrank, propvisitor);
-      ForEachAttachmentIndexAndRank(visit, false);
-      if (!abInOpOrder)
-        break;
-      ++pass;
-      if (pass == 1 && !bfoundmul)
-        ++pass;
-      if (pass == 1)
-        efilter = Property::Multiply;
-      else if (pass == 2) {
-        if (!bfoundadd)
-          break;
-        efilter = Property::Add;
-      }
-    }
-  }
-}
-}   // namespace ns_BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_cf880af0_TESBoundObject_bool
-#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_TESObjectARMO_CopyHelper

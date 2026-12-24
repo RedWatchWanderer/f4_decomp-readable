@@ -5,7 +5,7 @@
 #include "BSScrapArray.h"
 
 // @f4 0x14065ed90
-namespace ns_lambda_b4f61d57_operator_call_CombatAIFormulas_Settings {
+namespace ns_CombatAIFormulas_Settings_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -18,7 +18,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_CombatAIFormulas_Settings(FlagHolder14b5* self, void* unused, void* arg)
+int CombatAIFormulas_Settings_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -29,11 +29,11 @@ int lambda_b4f61d57_operator_call_CombatAIFormulas_Settings(FlagHolder14b5* self
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_CombatAIFormulas_Settings
+}   // namespace ns_CombatAIFormulas_Settings_lambda_b4f61d57_operator_call
 
 // @f4 0x14065edf0
-namespace ns_lambda_8070c6ed_operator_call_CombatAIFormulas_Settings {
-// lambda_8070c6ed_operator_call_CombatAIFormulas_Settings: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
+namespace ns_CombatAIFormulas_Settings_lambda_8070c6ed_operator_call {
+// CombatAIFormulas_Settings_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
 
@@ -52,14 +52,14 @@ struct Callback {
     bool*              result;   // 00
     Checker* checker;  // 08
 
-    uint32_t lambda_8070c6ed_operator_call_CombatAIFormulas_Settings(void* a_key, Item* a_item);
+    uint32_t CombatAIFormulas_Settings_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::lambda_8070c6ed_operator_call_CombatAIFormulas_Settings(void* a_key, Item* a_item)
+uint32_t Callback::CombatAIFormulas_Settings_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
         *result &= checker->Unk04(a_item);
     }
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_CombatAIFormulas_Settings
+}   // namespace ns_CombatAIFormulas_Settings_lambda_8070c6ed_operator_call

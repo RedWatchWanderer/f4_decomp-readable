@@ -5,7 +5,7 @@
 #include <string.h>
 
 // @f4 0x14239e310
-namespace ns_Scaleform_Ptr_Scaleform_Render_Image_operator_assign_Scaleform_Ptr_Scaleform_Render_RawImage {
+namespace ns_Scaleform_Ptr_Scaleform_Render_Image_operator_assign_RawImage {
 // An object that counts its references through its second and third virtual functions.
 class RefCountedInterface {
 public:
@@ -16,13 +16,13 @@ public:
 
 // A counted reference to such an object.
 struct InterfacePointer {
-    InterfacePointer& Scaleform_Ptr_Scaleform_Render_Image_operator_assign_Scaleform_Ptr_Scaleform_Render_RawImage(const InterfacePointer& source);
+    InterfacePointer& Scaleform_Ptr_Scaleform_Render_Image_operator_assign_RawImage(const InterfacePointer& source);
 
     RefCountedInterface* object;
 };
 
 // Assignment: takes a reference to the source's object, lets go of the old one, and returns this pointer.
-InterfacePointer& InterfacePointer::Scaleform_Ptr_Scaleform_Render_Image_operator_assign_Scaleform_Ptr_Scaleform_Render_RawImage(const InterfacePointer& source)
+InterfacePointer& InterfacePointer::Scaleform_Ptr_Scaleform_Render_Image_operator_assign_RawImage(const InterfacePointer& source)
 {
     if (source.object) {
         source.object->AddRef();
@@ -33,15 +33,15 @@ InterfacePointer& InterfacePointer::Scaleform_Ptr_Scaleform_Render_Image_operato
     object = source.object;
     return *this;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Image_operator_assign_Scaleform_Ptr_Scaleform_Render_RawImage
+}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Image_operator_assign_RawImage
 
 // @f4 0x14239e350
-namespace ns_Scaleform_HashNode_operator_eq_Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey {
+namespace ns_Scaleform_HashNode_operator_eq_FontGlyphPacker {
 extern "C" {
     bool Scaleform_GFx_IsEqualGeometry(void* param_rcx, void* param_rdx);
 }
 
-bool Scaleform_HashNode_operator_eq_Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey(void* param_rcx, void** param_rdx)
+bool Scaleform_HashNode_operator_eq_FontGlyphPacker(void* param_rcx, void** param_rdx)
 {
     void* ptr_rcx = *(void**)param_rcx;
     void* ptr_rdx = *param_rdx;
@@ -59,10 +59,10 @@ bool Scaleform_HashNode_operator_eq_Scaleform_GFx_FontGlyphPacker_GlyphGeometryK
 
     return false;
 }
-}   // namespace ns_Scaleform_HashNode_operator_eq_Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey
+}   // namespace ns_Scaleform_HashNode_operator_eq_FontGlyphPacker
 
 // @f4 0x14239e470
-namespace ns_Scaleform_HashSetBase_GetAlt_Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey {
+namespace ns_Scaleform_HashSetBase_GetAlt_FontGlyphPacker {
 // src: reasoned (a key: a pointer and a 32-bit id)
 struct Key
 {
@@ -83,27 +83,27 @@ struct Table
 // src: reasoned
 struct Map
 {
-    void*   Scaleform_HashSetBase_GetAlt_Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey(const Key* key);
-    int64_t Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey_u_int64(const Key* key, uint64_t hash);
+    void*   Scaleform_HashSetBase_GetAlt_FontGlyphPacker(const Key* key);
+    int64_t Scaleform_HashSetBase_findIndexCore_FontGlyphPacker(const Key* key, uint64_t hash);
 
     Table* table; // 0x00
 };
 
 // The entry for the key, or NULL.
-void* Map::Scaleform_HashSetBase_GetAlt_Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey(const Key* key)
+void* Map::Scaleform_HashSetBase_GetAlt_FontGlyphPacker(const Key* key)
 {
     if (table)
     {
-        int64_t index = Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey_u_int64(key, (key->id ^ (key->pointer >> 6) ^ key->pointer) & table->mask);
+        int64_t index = Scaleform_HashSetBase_findIndexCore_FontGlyphPacker(key, (key->id ^ (key->pointer >> 6) ^ key->pointer) & table->mask);
         if (index >= 0)
             return table->entries + index * 0x30;
     }
     return NULL;
 }
-}   // namespace ns_Scaleform_HashSetBase_GetAlt_Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey
+}   // namespace ns_Scaleform_HashSetBase_GetAlt_FontGlyphPacker
 
 // @f4 0x14239e4d0
-namespace ns_Scaleform_HashSetBase_add_GFx_FontGlyphPacker {
+namespace ns_Scaleform_HashSetBase_add_FontGlyphPacker_GlyphGeometryKey_uint_HashsetCachedNodeEntry {
 namespace Scaleform {
 
 template <class T, int SID> struct AllocatorLH {};
@@ -310,10 +310,10 @@ void TargetHashSet::add<ValT >(void* pmemAddr, const ValT& key, uint64_t hashVal
     naturalEntry->SetCachedHash(hashValue);
 }
 }
-}   // namespace ns_Scaleform_HashSetBase_add_GFx_FontGlyphPacker
+}   // namespace ns_Scaleform_HashSetBase_add_FontGlyphPacker_GlyphGeometryKey_uint_HashsetCachedNodeEntry
 
 // @f4 0x14239e670
-namespace ns_Scaleform_HashSetBase_add_GFx_FontGlyphPacker_2 {
+namespace ns_Scaleform_HashSetBase_add_FontGlyphPacker_GlyphGeometryKey_uint_NodeRef {
 namespace Scaleform {
 
 template <class T, int SID> struct AllocatorLH {};
@@ -520,10 +520,10 @@ void TargetHashSet::add<ValT::NodeRef >(void* pmemAddr, const ValT::NodeRef& key
     naturalEntry->SetCachedHash(hashValue);
 }
 }
-}   // namespace ns_Scaleform_HashSetBase_add_GFx_FontGlyphPacker_2
+}   // namespace ns_Scaleform_HashSetBase_add_FontGlyphPacker_GlyphGeometryKey_uint_NodeRef
 
 // @f4 0x14239e880
-namespace ns_Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey_u_int64 {
+namespace ns_Scaleform_HashSetBase_findIndexCore_FontGlyphPacker {
 namespace Scaleform
 {
 namespace Render
@@ -635,7 +635,7 @@ intptr_t GeometryHashSet::findIndexCore<GeometryKey>(const GeometryKey& key, siz
     return GeometryEntry::EndOfChain;
 }
 }
-}   // namespace ns_Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey_u_int64
+}   // namespace ns_Scaleform_HashSetBase_findIndexCore_FontGlyphPacker
 
 // @f4 0x14239eb20
 namespace ns_Scaleform_GFx_FontGlyphPacker_ctor {
@@ -720,7 +720,7 @@ Object* Scaleform_GFx_FontGlyphPacker_ctor(Object* apArg1, void* apArg2, void* a
 }   // namespace ns_Scaleform_GFx_FontGlyphPacker_ctor
 
 // @f4 0x14239eda0
-namespace ns_Scaleform_Hash_dtor_GFx_FontGlyphPacker {
+namespace ns_Scaleform_Hash_dtor_FontGlyphPacker {
 struct Entry
 {
     uint8_t unknown000[8];
@@ -753,7 +753,7 @@ struct Allocator
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_Hash_dtor_GFx_FontGlyphPacker(Object* object)
+void Scaleform_Hash_dtor_FontGlyphPacker(Object* object)
 {
     if (object->buffer != NULL)
     {
@@ -768,10 +768,10 @@ void Scaleform_Hash_dtor_GFx_FontGlyphPacker(Object* object)
         object->buffer = NULL;
     }
 }
-}   // namespace ns_Scaleform_Hash_dtor_GFx_FontGlyphPacker
+}   // namespace ns_Scaleform_Hash_dtor_FontGlyphPacker
 
 // @f4 0x14239ee00
-namespace ns_Scaleform_HashLH_dtor_GFx_FontGlyphPacker {
+namespace ns_Scaleform_HashLH_dtor_FontGlyphPacker {
 struct Entry
 {
     uint8_t unknown000[8];
@@ -804,7 +804,7 @@ struct Allocator
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_HashLH_dtor_GFx_FontGlyphPacker(Object* object)
+void Scaleform_HashLH_dtor_FontGlyphPacker(Object* object)
 {
     if (object->buffer != NULL)
     {
@@ -819,10 +819,10 @@ void Scaleform_HashLH_dtor_GFx_FontGlyphPacker(Object* object)
         object->buffer = NULL;
     }
 }
-}   // namespace ns_Scaleform_HashLH_dtor_GFx_FontGlyphPacker
+}   // namespace ns_Scaleform_HashLH_dtor_FontGlyphPacker
 
 // @f4 0x14239ee60
-namespace ns_Scaleform_HashSet_dtor_GFx_FontGlyphPacker {
+namespace ns_Scaleform_HashSet_dtor_FontGlyphPacker {
 struct Entry
 {
     uint8_t unknown000[8];
@@ -855,7 +855,7 @@ struct Allocator
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_HashSet_dtor_GFx_FontGlyphPacker(Object* object)
+void Scaleform_HashSet_dtor_FontGlyphPacker(Object* object)
 {
     if (object->buffer != NULL)
     {
@@ -870,10 +870,10 @@ void Scaleform_HashSet_dtor_GFx_FontGlyphPacker(Object* object)
         object->buffer = NULL;
     }
 }
-}   // namespace ns_Scaleform_HashSet_dtor_GFx_FontGlyphPacker
+}   // namespace ns_Scaleform_HashSet_dtor_FontGlyphPacker
 
 // @f4 0x14239eec0
-namespace ns_Scaleform_HashSetBase_dtor_GFx_FontGlyphPacker {
+namespace ns_Scaleform_HashSetBase_dtor_FontGlyphPacker {
 struct Entry
 {
     uint8_t unknown000[8];
@@ -906,7 +906,7 @@ struct Allocator
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_HashSetBase_dtor_GFx_FontGlyphPacker(Object* object)
+void Scaleform_HashSetBase_dtor_FontGlyphPacker(Object* object)
 {
     if (object->buffer != NULL)
     {
@@ -921,7 +921,7 @@ void Scaleform_HashSetBase_dtor_GFx_FontGlyphPacker(Object* object)
         object->buffer = NULL;
     }
 }
-}   // namespace ns_Scaleform_HashSetBase_dtor_GFx_FontGlyphPacker
+}   // namespace ns_Scaleform_HashSetBase_dtor_FontGlyphPacker
 
 // @f4 0x14239ef40
 namespace ns_Scaleform_GFx_FontGlyphPacker_dtor {
@@ -1016,10 +1016,10 @@ extern const char Scaleform_GFx_FontGlyphPacker_vftable;
 extern void* Scaleform_Render_TessBase_vftable;
 
 void Scaleform_Render_LinearHeap_ClearAndRelease(void* member);
-void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker(void* member);
-void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker_2(void* member);
-void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker_3(void* member);
-void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker_4(void* member);
+void Scaleform_ArrayPagedBase_ClearAndRelease_uint(void* member);
+void Scaleform_ArrayPagedBase_ClearAndRelease_NodeType(void* member);
+void Scaleform_ArrayPagedBase_ClearAndRelease_PackType(void* member);
+void Scaleform_ArrayPagedBase_ClearAndRelease_RectType(void* member);
 void Scaleform_RefCountImpl_Release(void* object);
 void Scaleform_RefCountNTSImplCore_dtor(void* object);
 
@@ -1031,11 +1031,11 @@ void Scaleform_GFx_FontGlyphPacker_dtor(Object* object)
     Scaleform_Render_LinearHeap_ClearAndRelease(&object->unk130);
 
     object->vtable128 = &Scaleform_Render_TessBase_vftable;
-    Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker(&object->unk100);
-    Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker_2(&object->unkD8);
-    Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker_3(&object->unkB0);
-    Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker_4(&object->unk88);
-    Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker_4(&object->unk60);
+    Scaleform_ArrayPagedBase_ClearAndRelease_uint(&object->unk100);
+    Scaleform_ArrayPagedBase_ClearAndRelease_NodeType(&object->unkD8);
+    Scaleform_ArrayPagedBase_ClearAndRelease_PackType(&object->unkB0);
+    Scaleform_ArrayPagedBase_ClearAndRelease_RectType(&object->unk88);
+    Scaleform_ArrayPagedBase_ClearAndRelease_RectType(&object->unk60);
 
     if (object->unk38)
         Scaleform_RefCountImpl_Release(object->unk38);
@@ -1107,18 +1107,18 @@ struct Object
 	Memberb8_Object kb8;
 };
 
-void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker(void*);
-void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker_2(void*);
-void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker_3(void*);
-void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker_4(void*);
+void Scaleform_ArrayPagedBase_ClearAndRelease_uint(void*);
+void Scaleform_ArrayPagedBase_ClearAndRelease_NodeType(void*);
+void Scaleform_ArrayPagedBase_ClearAndRelease_PackType(void*);
+void Scaleform_ArrayPagedBase_ClearAndRelease_RectType(void*);
 
 void Scaleform_Render_RectPacker_dtor(Object* apThis)
 {
-	Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker(&apThis->kb8);
-	Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker_2(&apThis->k90);
-	Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker_3(&apThis->k68);
-	Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker_4(&apThis->k40);
-	Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker_4(&apThis->k18);
+	Scaleform_ArrayPagedBase_ClearAndRelease_uint(&apThis->kb8);
+	Scaleform_ArrayPagedBase_ClearAndRelease_NodeType(&apThis->k90);
+	Scaleform_ArrayPagedBase_ClearAndRelease_PackType(&apThis->k68);
+	Scaleform_ArrayPagedBase_ClearAndRelease_RectType(&apThis->k40);
+	Scaleform_ArrayPagedBase_ClearAndRelease_RectType(&apThis->k18);
 }
 }   // namespace ns_Scaleform_Render_RectPacker_dtor
 
@@ -1149,7 +1149,7 @@ bool Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey_operator_eq(void* param_rcx,
 }   // namespace ns_Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey_operator_eq
 
 // @f4 0x14239f1a0
-namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_GFx_FontGlyphPacker {
+namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_FontGlyphPacker {
 class MemoryHeap
 {
 public:
@@ -1171,14 +1171,14 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountNTSImplCore_dtor(void* apThis);
 
-void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_GFx_FontGlyphPacker(void* apThis, unsigned int auiFlags)
+void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_FontGlyphPacker(void* apThis, unsigned int auiFlags)
 {
 	Scaleform_RefCountNTSImplCore_dtor(apThis);
 	if (auiFlags & 1)
 		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_GFx_FontGlyphPacker
+}   // namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_FontGlyphPacker
 
 // @f4 0x14239f1e0
 namespace ns_Scaleform_GFx_FontGlyphPacker_scalar_deleting_dtor {
@@ -1214,7 +1214,7 @@ void* DestroyAndMaybeFreeObject(void* object, unsigned int flags)
 }   // namespace ns_Scaleform_GFx_FontGlyphPacker_scalar_deleting_dtor
 
 // @f4 0x14239f220
-namespace ns_Scaleform_Hash_Add_Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey_u_int {
+namespace ns_Scaleform_Hash_Add_FontGlyphPacker {
 struct Input {
   uint64_t value;
   uint64_t extraData;
@@ -1226,19 +1226,19 @@ struct LocalData {
   void *data;
 };
 
-void Scaleform_HashSetBase_add_GFx_FontGlyphPacker(void *object, void *sameObject, LocalData *local,
+void Scaleform_HashSetBase_add_FontGlyphPacker(void *object, void *sameObject, LocalData *local,
                    uint64_t hash);
 
-void Scaleform_Hash_Add_Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey_u_int(void *object, Input *input, void *data) {
+void Scaleform_Hash_Add_FontGlyphPacker(void *object, Input *input, void *data) {
   LocalData local;
   local.input = input;
   local.data = data;
   uint64_t hash = input->extra;
   hash ^= input->value >> 6;
   hash ^= input->value;
-  Scaleform_HashSetBase_add_GFx_FontGlyphPacker(object, object, &local, hash);
+  Scaleform_HashSetBase_add_FontGlyphPacker(object, object, &local, hash);
 }
-}   // namespace ns_Scaleform_Hash_Add_Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey_u_int
+}   // namespace ns_Scaleform_Hash_Add_FontGlyphPacker
 
 // @f4 0x14239f260
 namespace ns_Scaleform_Render_RectPacker_AddRect {
@@ -1313,7 +1313,7 @@ void RectPacker::AddRect(unsigned w, unsigned h, unsigned id)
 }   // namespace ns_Scaleform_Render_RectPacker_AddRect
 
 // @f4 0x14239f330
-namespace ns_Scaleform_HashSetBase_CheckExpand_GFx_FontGlyphPacker {
+namespace ns_Scaleform_HashSetBase_CheckExpand_FontGlyphPacker {
 struct Data
 {
     uint64_t count;
@@ -1325,58 +1325,58 @@ struct Container
     Data* data;
 };
 
-void Scaleform_HashSetBase_setRawCapacity_GFx_FontGlyphPacker(Container* object, void* context, uint64_t size);
+void Scaleform_HashSetBase_setRawCapacity_FontGlyphPacker(Container* object, void* context, uint64_t size);
 
-void Scaleform_HashSetBase_CheckExpand_GFx_FontGlyphPacker(Container* object, void* context)
+void Scaleform_HashSetBase_CheckExpand_FontGlyphPacker(Container* object, void* context)
 {
     Data* data = object->data;
     if (data == NULL)
     {
-        Scaleform_HashSetBase_setRawCapacity_GFx_FontGlyphPacker(object, context, 8);
+        Scaleform_HashSetBase_setRawCapacity_FontGlyphPacker(object, context, 8);
         return;
     }
     uint64_t capacity = data->capacity;
     uint64_t count = data->count;
     if (count * 5 <= capacity * 4 + 4)
         return;
-    Scaleform_HashSetBase_setRawCapacity_GFx_FontGlyphPacker(object, context, capacity * 2 + 2);
+    Scaleform_HashSetBase_setRawCapacity_FontGlyphPacker(object, context, capacity * 2 + 2);
 }
-}   // namespace ns_Scaleform_HashSetBase_CheckExpand_GFx_FontGlyphPacker
+}   // namespace ns_Scaleform_HashSetBase_CheckExpand_FontGlyphPacker
 
 // @f4 0x14239f380
-namespace ns_Scaleform_ArrayPagedBase_Clear_GFx_FontGlyphPacker {
-void Scaleform_ArrayPagedBase_Clear_GFx_FontGlyphPacker(void* rcx)
+namespace ns_Scaleform_ArrayPagedBase_Clear_uint {
+void Scaleform_ArrayPagedBase_Clear_uint(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_Clear_GFx_FontGlyphPacker
+}   // namespace ns_Scaleform_ArrayPagedBase_Clear_uint
 
 // @f4 0x14239f390
-namespace ns_Scaleform_ArrayPagedBase_Clear_GFx_FontGlyphPacker_2 {
-void Scaleform_ArrayPagedBase_Clear_GFx_FontGlyphPacker_2(void* rcx)
+namespace ns_Scaleform_ArrayPagedBase_Clear_NodeType {
+void Scaleform_ArrayPagedBase_Clear_NodeType(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_Clear_GFx_FontGlyphPacker_2
+}   // namespace ns_Scaleform_ArrayPagedBase_Clear_NodeType
 
 // @f4 0x14239f3a0
-namespace ns_Scaleform_ArrayPagedBase_Clear_GFx_FontGlyphPacker_3 {
-void Scaleform_ArrayPagedBase_Clear_GFx_FontGlyphPacker_3(void* rcx)
+namespace ns_Scaleform_ArrayPagedBase_Clear_PackType {
+void Scaleform_ArrayPagedBase_Clear_PackType(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_Clear_GFx_FontGlyphPacker_3
+}   // namespace ns_Scaleform_ArrayPagedBase_Clear_PackType
 
 // @f4 0x14239f3b0
-namespace ns_Scaleform_ArrayPagedBase_Clear_GFx_FontGlyphPacker_4 {
-void Scaleform_ArrayPagedBase_Clear_GFx_FontGlyphPacker_4(void* rcx)
+namespace ns_Scaleform_ArrayPagedBase_Clear_RectType {
+void Scaleform_ArrayPagedBase_Clear_RectType(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_Clear_GFx_FontGlyphPacker_4
+}   // namespace ns_Scaleform_ArrayPagedBase_Clear_RectType
 
 // @f4 0x14239f3c0
-namespace ns_Scaleform_Hash_Clear_GFx_FontGlyphPacker {
+namespace ns_Scaleform_Hash_Clear_GFx {
 struct Entry
 {
     uint8_t unknown000[8];
@@ -1409,7 +1409,7 @@ struct Allocator
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_Hash_Clear_GFx_FontGlyphPacker(Object* object)
+void Scaleform_Hash_Clear_GFx(Object* object)
 {
     if (object->buffer != NULL)
     {
@@ -1424,10 +1424,10 @@ void Scaleform_Hash_Clear_GFx_FontGlyphPacker(Object* object)
         object->buffer = NULL;
     }
 }
-}   // namespace ns_Scaleform_Hash_Clear_GFx_FontGlyphPacker
+}   // namespace ns_Scaleform_Hash_Clear_GFx
 
 // @f4 0x14239f420
-namespace ns_Scaleform_HashSetBase_Clear_GFx_FontGlyphPacker {
+namespace ns_Scaleform_HashSetBase_Clear_FontGlyphPacker {
 // Scaleform memory heap; Free is its thirteenth virtual function.
 class MemoryHeap
 {
@@ -1493,10 +1493,10 @@ void HashSetBase::Clear()
         table = 0;
     }
 }
-}   // namespace ns_Scaleform_HashSetBase_Clear_GFx_FontGlyphPacker
+}   // namespace ns_Scaleform_HashSetBase_Clear_FontGlyphPacker
 
 // @f4 0x14239f4b0
-namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker {
+namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_uint {
 // The heap the engine allocates from.  src: reasoned name (the global heap the
 // allocation helpers in this build share); its Free entry sits at vtable 0x60.
 class IMemoryHeap {
@@ -1526,7 +1526,7 @@ struct HeapPointerBlock {
     void** items;
 };
 
-void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker(HeapPointerBlock* self)
+void Scaleform_ArrayPagedBase_ClearAndRelease_uint(HeapPointerBlock* self)
 {
     if (self->count != 0) {
         void** item = self->items + self->count - 1;
@@ -1542,10 +1542,10 @@ void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker(HeapPointerBlo
     self->link08 = 0;
     self->items = 0;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker
+}   // namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_uint
 
 // @f4 0x14239f540
-namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker_2 {
+namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_NodeType {
 // The heap the engine allocates from.  src: reasoned name (the global heap the
 // allocation helpers in this build share); its Free entry sits at vtable 0x60.
 class IMemoryHeap {
@@ -1575,7 +1575,7 @@ struct HeapPointerBlock {
     void** items;
 };
 
-void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker_2(HeapPointerBlock* self)
+void Scaleform_ArrayPagedBase_ClearAndRelease_NodeType(HeapPointerBlock* self)
 {
     if (self->count != 0) {
         void** item = self->items + self->count - 1;
@@ -1591,10 +1591,10 @@ void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker_2(HeapPointerB
     self->link08 = 0;
     self->items = 0;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker_2
+}   // namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_NodeType
 
 // @f4 0x14239f5d0
-namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker_3 {
+namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_PackType {
 // The heap the engine allocates from.  src: reasoned name (the global heap the
 // allocation helpers in this build share); its Free entry sits at vtable 0x60.
 class IMemoryHeap {
@@ -1624,7 +1624,7 @@ struct HeapPointerBlock {
     void** items;
 };
 
-void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker_3(HeapPointerBlock* self)
+void Scaleform_ArrayPagedBase_ClearAndRelease_PackType(HeapPointerBlock* self)
 {
     if (self->count != 0) {
         void** item = self->items + self->count - 1;
@@ -1640,10 +1640,10 @@ void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker_3(HeapPointerB
     self->link08 = 0;
     self->items = 0;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker_3
+}   // namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_PackType
 
 // @f4 0x14239f660
-namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker_4 {
+namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_RectType {
 class GlobalHeap
 {
 public:
@@ -1672,10 +1672,10 @@ struct PageArray
     size_t maxPages;
     void** pages;
 
-    void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker_4();
+    void Scaleform_ArrayPagedBase_ClearAndRelease_RectType();
 };
 
-void PageArray::Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker_4()
+void PageArray::Scaleform_ArrayPagedBase_ClearAndRelease_RectType()
 {
     if (numPages)
     {
@@ -1690,7 +1690,7 @@ void PageArray::Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker_4()
     size = numPages = maxPages = 0;
     pages = 0;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontGlyphPacker_4
+}   // namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_RectType
 
 // @f4 0x14239fa60
 namespace ns_Scaleform_GFx_GFx_GenerateFontBitmaps {
@@ -1737,7 +1737,7 @@ void Scaleform_GFx_GFx_GenerateFontBitmaps(void* self, void* a2, void* a3, void*
 }   // namespace ns_Scaleform_GFx_GFx_GenerateFontBitmaps
 
 // @f4 0x14239fd20
-namespace ns_Scaleform_Hash_Get_Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey {
+namespace ns_Scaleform_Hash_Get_FontGlyphPacker {
 struct Key
 {
     uint64_t id;            // 0x00
@@ -1761,20 +1761,20 @@ struct Header
 };
 
 struct Table;
-int64_t Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey_u_int64(Table* self, const Key* key, uint64_t hash);
+int64_t Scaleform_HashSetBase_findIndexCore_FontGlyphPacker(Table* self, const Key* key, uint64_t hash);
 
 struct Table
 {
-    void* Scaleform_Hash_Get_Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey(const Key* key);
+    void* Scaleform_Hash_Get_FontGlyphPacker(const Key* key);
 
     Header* header;   // 0x00
 };
 
-void* Table::Scaleform_Hash_Get_Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey(const Key* key)
+void* Table::Scaleform_Hash_Get_FontGlyphPacker(const Key* key)
 {
     if (header)
     {
-        int64_t index = Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey_u_int64(this, key, (key->extra ^ (key->id >> 6) ^ key->id) & header->mask);
+        int64_t index = Scaleform_HashSetBase_findIndexCore_FontGlyphPacker(this, key, (key->extra ^ (key->id >> 6) ^ key->id) & header->mask);
         if (index >= 0)
         {
             Entry* e = header->entries + index;
@@ -1784,10 +1784,10 @@ void* Table::Scaleform_Hash_Get_Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey(c
     }
     return 0;
 }
-}   // namespace ns_Scaleform_Hash_Get_Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey
+}   // namespace ns_Scaleform_Hash_Get_FontGlyphPacker
 
 // @f4 0x1423a00f0
-namespace ns_Scaleform_ArrayData_PushBack_Scaleform_GFx_FontGlyphPacker_GlyphInfo {
+namespace ns_Scaleform_ArrayData_PushBack_FontGlyphPacker {
 // Scaleform is built against the static C runtime: memmove is called directly, not through the import table, so this
 // unit declares it itself instead of including the CRT headers (f4_common.h includes <string.h>, whose dllimport
 // declaration gives the import-table call). Placement new is declared here for the same reason.
@@ -2184,10 +2184,10 @@ public:
 template void ArrayData<GFx::FontGlyphPacker::GlyphInfo, AllocatorGH<GFx::FontGlyphPacker::GlyphInfo, 2>, ArrayDefaultPolicy>::PushBack(const GFx::FontGlyphPacker::GlyphInfo& val);
 
 }
-}   // namespace ns_Scaleform_ArrayData_PushBack_Scaleform_GFx_FontGlyphPacker_GlyphInfo
+}   // namespace ns_Scaleform_ArrayData_PushBack_FontGlyphPacker
 
 // @f4 0x1423a01b0
-namespace ns_Scaleform_ArrayPagedBase_PushBack_u_int {
+namespace ns_Scaleform_ArrayPagedBase_PushBack_uint {
 struct Object
 {
     uint8_t unknown000[0x8];
@@ -2197,31 +2197,31 @@ struct Object
     uint32_t** blocks;
 };
 
-void Scaleform_ArrayPagedBase_allocatePage_GFx_FontGlyphPacker(Object* object, uint64_t blockIndex);
+void Scaleform_ArrayPagedBase_allocatePage_uint(Object* object, uint64_t blockIndex);
 
-void Scaleform_ArrayPagedBase_PushBack_u_int(Object* object, const uint32_t* value)
+void Scaleform_ArrayPagedBase_PushBack_uint(Object* object, const uint32_t* value)
 {
     uint64_t blockIndex = object->count >> 6;
     if (blockIndex >= object->blockCount)
-        Scaleform_ArrayPagedBase_allocatePage_GFx_FontGlyphPacker(object, blockIndex);
+        Scaleform_ArrayPagedBase_allocatePage_uint(object, blockIndex);
     uint32_t slot = (uint32_t)object->count & 0x3f;
     object->blocks[blockIndex][slot] = *value;
     object->count++;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_PushBack_u_int
+}   // namespace ns_Scaleform_ArrayPagedBase_PushBack_uint
 
 // @f4 0x1423a0210
-namespace ns_Scaleform_ArrayPagedBase_PushBack_Scaleform_Render_RectPacker_RectType {
-extern void Scaleform_ArrayPagedBase_allocatePage_GFx_FontGlyphPacker_2(uint64_t, uint64_t);
+namespace ns_Scaleform_ArrayPagedBase_PushBack_RectType {
+extern void Scaleform_ArrayPagedBase_allocatePage_RectType(uint64_t, uint64_t);
 
-void Scaleform_ArrayPagedBase_PushBack_Scaleform_Render_RectPacker_RectType(int64_t argument1,uint32_t *argument2)
+void Scaleform_ArrayPagedBase_PushBack_RectType(int64_t argument1,uint32_t *argument2)
 {
   uint32_t *value1;
   uint64_t value2;
 
   value2 = *(uint64_t *)(argument1 + 8) >> 8;
   if (value2 >= *(uint64_t *)(argument1 + 0x10)) {
-    Scaleform_ArrayPagedBase_allocatePage_GFx_FontGlyphPacker_2((uint64_t)(argument1), (uint64_t)(value2));
+    Scaleform_ArrayPagedBase_allocatePage_RectType((uint64_t)(argument1), (uint64_t)(value2));
   }
   value1 = (uint32_t *)
            (*(int64_t *)(*(int64_t *)(argument1 + 0x20) + value2 * 8) +
@@ -2232,10 +2232,10 @@ void Scaleform_ArrayPagedBase_PushBack_Scaleform_Render_RectPacker_RectType(int6
   *(int64_t *)(argument1 + 8) = *(int64_t *)(argument1 + 8) + 1;
   return;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_PushBack_Scaleform_Render_RectPacker_RectType
+}   // namespace ns_Scaleform_ArrayPagedBase_PushBack_RectType
 
 // @f4 0x1423a02b0
-namespace ns_Scaleform_ArrayDataBase_Reserve_GFx_FontGlyphPacker {
+namespace ns_Scaleform_ArrayDataBase_Reserve_FontGlyphPacker {
 namespace Scaleform {
 
 typedef unsigned __int64 UPInt;
@@ -2381,10 +2381,10 @@ namespace Scaleform {
 template void ArrayDataBase<GFx::FontGlyphPacker::GlyphInfo, AllocatorGH<GFx::FontGlyphPacker::GlyphInfo, 2>, ArrayDefaultPolicy>::Reserve(const void* pheapAddr, UPInt newCapacity);
 
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_GFx_FontGlyphPacker
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_FontGlyphPacker
 
 // @f4 0x1423a0350
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_FontGlyphPacker {
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_FontGlyphPacker {
 // Sets the element count of a growable buffer, reallocating when it outgrows or shrinks well below its capacity.
 struct GrowBuffer
 {
@@ -2393,23 +2393,23 @@ struct GrowBuffer
     unsigned long long capacity;
 };
 
-void Scaleform_ArrayDataBase_Reserve_GFx_FontGlyphPacker(GrowBuffer* buffer, void* context, unsigned long long newCapacity);
+void Scaleform_ArrayDataBase_Reserve_FontGlyphPacker(GrowBuffer* buffer, void* context, unsigned long long newCapacity);
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_FontGlyphPacker(GrowBuffer* buffer, void* context, unsigned long long count)
+void Scaleform_ArrayDataBase_ResizeNoConstruct_FontGlyphPacker(GrowBuffer* buffer, void* context, unsigned long long count)
 {
     if (count < buffer->size) {
         if (count < (buffer->capacity >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_GFx_FontGlyphPacker(buffer, context, count);
+            Scaleform_ArrayDataBase_Reserve_FontGlyphPacker(buffer, context, count);
         }
     } else if (count > buffer->capacity) {
-        Scaleform_ArrayDataBase_Reserve_GFx_FontGlyphPacker(buffer, context, count + (count >> 2));
+        Scaleform_ArrayDataBase_Reserve_FontGlyphPacker(buffer, context, count + (count >> 2));
     }
     buffer->size = count;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_FontGlyphPacker
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_FontGlyphPacker
 
 // @f4 0x1423a0430
-namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_GFx_FontGlyphPacker {
+namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_uint {
 struct Element
 {
     uint32_t unknown000;
@@ -2424,23 +2424,23 @@ struct Object
     Element** blocks;
 };
 
-void Scaleform_ArrayPagedBase_allocatePage_GFx_FontGlyphPacker(Object* object, uint64_t blockIndex);
+void Scaleform_ArrayPagedBase_allocatePage_uint(Object* object, uint64_t blockIndex);
 
-Element* Scaleform_ArrayPagedBase_acquireDataPtr_GFx_FontGlyphPacker(Object* object)
+Element* Scaleform_ArrayPagedBase_acquireDataPtr_uint(Object* object)
 {
     uint64_t blockIndex = object->count >> 6;
     if (blockIndex >= object->capacity)
     {
-        Scaleform_ArrayPagedBase_allocatePage_GFx_FontGlyphPacker(object, blockIndex);
+        Scaleform_ArrayPagedBase_allocatePage_uint(object, blockIndex);
     }
     uint32_t count = (uint32_t)object->count;
     Element* block = object->blocks[blockIndex];
     return &block[count & 0x3f];
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_GFx_FontGlyphPacker
+}   // namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_uint
 
 // @f4 0x1423a0470
-namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_GFx_FontGlyphPacker_2 {
+namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_RectType {
 struct Table {
     char pad00[8];
     uint64_t key;
@@ -2449,20 +2449,20 @@ struct Table {
     void** slots;
 };
 
-void Scaleform_ArrayPagedBase_allocatePage_GFx_FontGlyphPacker_2(Table*, uint64_t);
+void Scaleform_ArrayPagedBase_allocatePage_RectType(Table*, uint64_t);
 
-void* Scaleform_ArrayPagedBase_acquireDataPtr_GFx_FontGlyphPacker_2(Table* self)
+void* Scaleform_ArrayPagedBase_acquireDataPtr_RectType(Table* self)
 {
     uint64_t index = self->key >> 8;
     if (index >= self->count)
-        Scaleform_ArrayPagedBase_allocatePage_GFx_FontGlyphPacker_2(self, index);
+        Scaleform_ArrayPagedBase_allocatePage_RectType(self, index);
     uint64_t part = (uint8_t)self->key;
     return (uint8_t*)self->slots[index] + part * 12;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_GFx_FontGlyphPacker_2
+}   // namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_RectType
 
 // @f4 0x1423a04c0
-namespace ns_Scaleform_ArrayPagedBase_allocatePage_GFx_FontGlyphPacker {
+namespace ns_Scaleform_ArrayPagedBase_allocatePage_uint {
 class Allocator
 {
 public:
@@ -2484,10 +2484,10 @@ struct PagedArray
     uint64_t capacity;      // 0x18
     void** pages;           // 0x20
 
-    void Scaleform_ArrayPagedBase_allocatePage_GFx_FontGlyphPacker(uint64_t index);
+    void Scaleform_ArrayPagedBase_allocatePage_uint(uint64_t index);
 };
 
-void PagedArray::Scaleform_ArrayPagedBase_allocatePage_GFx_FontGlyphPacker(uint64_t index)
+void PagedArray::Scaleform_ArrayPagedBase_allocatePage_uint(uint64_t index)
 {
     uint32_t event;
     if (index >= capacity)
@@ -2507,10 +2507,10 @@ void PagedArray::Scaleform_ArrayPagedBase_allocatePage_GFx_FontGlyphPacker(uint6
     pages[index] = Scaleform_Memory_pGlobalHeap->Allocate(this, 0x100, &event);
     ++count;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_GFx_FontGlyphPacker
+}   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_uint
 
 // @f4 0x1423a0560
-namespace ns_Scaleform_ArrayPagedBase_allocatePage_GFx_FontGlyphPacker_2 {
+namespace ns_Scaleform_ArrayPagedBase_allocatePage_RectType {
 // src: PC_PDB_2019 0x1423a0560
 namespace Scaleform {
 
@@ -2576,10 +2576,10 @@ void ArrayPagedBase<T, PageSh, PtrPoolInc, Allocator>::allocatePage(unsigned __i
 template class ArrayPagedBase<Render::RectPacker::RectType, 8, 64, AllocatorPagedLH_POD<Render::RectPacker::RectType, 2> >;
 
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_GFx_FontGlyphPacker_2
+}   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_RectType
 
 // @f4 0x1423a1280
-namespace ns_Scaleform_GFx_FontGlyphPacker_packGlyphRects_GFx_FontGlyphPacker_2 {
+namespace ns_Scaleform_GFx_FontGlyphPacker_packGlyphRects_uint {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_FontGlyphPacker.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x1423a1280
@@ -3119,10 +3119,10 @@ unsigned FontGlyphPacker::packGlyphRects(Array<GlyphInfo>* glyphs,
     return (unsigned)(texIdx + Packer.GetNumPacks());
 }
 }}
-}   // namespace ns_Scaleform_GFx_FontGlyphPacker_packGlyphRects_GFx_FontGlyphPacker_2
+}   // namespace ns_Scaleform_GFx_FontGlyphPacker_packGlyphRects_uint
 
 // @f4 0x1423a18c0
-namespace ns_Scaleform_HashSetBase_setRawCapacity_GFx_FontGlyphPacker {
+namespace ns_Scaleform_HashSetBase_setRawCapacity_FontGlyphPacker {
 // src: PC_PDB_2019 0x1423a18c0
 
 extern "C" void Scaleform_RefCountImpl_Release(void* p);
@@ -3360,7 +3360,7 @@ void SelfSet::setRawCapacity(void* pheapAddr, size_t newSize) {
     }
     pTable = newHash.pTable;
 }
-}   // namespace ns_Scaleform_HashSetBase_setRawCapacity_GFx_FontGlyphPacker
+}   // namespace ns_Scaleform_HashSetBase_setRawCapacity_FontGlyphPacker
 
 // @f4 0x142b31a80
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_FontGlyphPacker {

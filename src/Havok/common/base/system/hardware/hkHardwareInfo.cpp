@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
+#include <stdint.h>
 
 // @f4 0x141891a10
 namespace ns_hkHardwareInfo_calcNumHardwareThreads {
@@ -276,3 +277,18 @@ hkObj* target(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace ns_hkHardwareInfo_scalar_deleting_dtor
+
+// @f4 0x142ae2190
+namespace ns_init_hkSingletonRegisterhkHardwareInfo {
+extern "C" {
+    extern void* hkSingletonInitList_2;
+    extern void* hkSingletonRegisterhkHardwareInfo_m_next;
+    extern float hkSingletonRegisterhkHardwareInfo;
+}
+
+void init_hkSingletonRegisterhkHardwareInfo() {
+    void* temp = hkSingletonInitList_2;
+    hkSingletonRegisterhkHardwareInfo_m_next = temp;
+    hkSingletonInitList_2 = (void*)&hkSingletonRegisterhkHardwareInfo;
+}
+}   // namespace ns_init_hkSingletonRegisterhkHardwareInfo

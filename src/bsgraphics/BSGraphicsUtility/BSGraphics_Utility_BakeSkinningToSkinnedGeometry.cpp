@@ -189,7 +189,7 @@ namespace BSGraphics
 }
 
 // BSGraphics::Renderer::GetTriShapeDataAccess (src: PDB 1.10.155)
-BSGraphics::TriShapeDataAccess* BSGraphics_Renderer_GetTriShapeDataAccess_BSGraphics_TriShape_bool(BSGraphics::Renderer* apRenderer, BSGraphics::TriShape* apShape,
+BSGraphics::TriShapeDataAccess* BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(BSGraphics::Renderer* apRenderer, BSGraphics::TriShape* apShape,
                                               bool abFlag);
 // BSGraphics::Renderer::GetDynamicTriShapeStaticDataAccess (src: PDB 1.10.155)
 BSGraphics::TriShapeDataAccess* BSGraphics_Renderer_GetDynamicTriShapeStaticDataAccess(BSGraphics::Renderer* apRenderer,
@@ -216,7 +216,7 @@ namespace BSGraphics
 
             apSkinningData->ptrishape = static_cast<TriShape*>(apTriShape->pRendererData);
             if (apTriShape->ucType != 4)  // not a dynamic tri-shape
-                apSkinningData->ptridata = BSGraphics_Renderer_GetTriShapeDataAccess_BSGraphics_TriShape_bool(&BSGraphics_gRenderer,
+                apSkinningData->ptridata = BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(&BSGraphics_gRenderer,
                                                          static_cast<TriShape*>(apTriShape->pRendererData), true);
             else
                 apSkinningData->ptridata = BSGraphics_Renderer_GetDynamicTriShapeStaticDataAccess(&BSGraphics_gRenderer,

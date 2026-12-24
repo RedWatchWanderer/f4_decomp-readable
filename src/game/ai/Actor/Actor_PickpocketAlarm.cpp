@@ -1145,8 +1145,8 @@ extern const float real_bf800000;
 extern const float real_42c80000;
 
 // the Calendar and ProcessLists singletons, read through their placeholders (src: PDB 1.10.155)
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 struct HandleEntry
 {
@@ -1281,12 +1281,12 @@ void Actor::PickpocketAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int 
 
     if (pRefActor)
     {
-        pRefActor->spExtraList->AddToPlayerCrimeList(pCrime, BSTSingletonSDMBase_pinstanceS_34->GetHour());
+        pRefActor->spExtraList->AddToPlayerCrimeList(pCrime, BSTSingletonSDMBase_pinstanceS_Calendar->GetHour());
         pRefActor->AddFactionMinorCrime(PackageNS::CRIME_TYPE_PICKPOCKET);
     }
 
     pCrime->AddtoActorKnowList(BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandle(this));
-    BSTSingletonSDMBase_pinstanceS_15->AddtoGlobalCrimeList(pCrime);
+    BSTSingletonSDMBase_pinstanceS_ProcessLists->AddtoGlobalCrimeList(pCrime);
 
     TESFaction* pCrimeFaction = 0;
     if (pRefActor)
@@ -1298,14 +1298,14 @@ void Actor::PickpocketAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int 
         if (iThiefCrimeStamp > 0)
         {
             int iStamp = iThiefCrimeStamp & 0x1ff; // Q14: masked theft stamp, kept for the bytes (the PDB lists no such local)
-            if (iStamp != BSTSingletonSDMBase_pinstanceS_34->GetDay())
+            if (iStamp != BSTSingletonSDMBase_pinstanceS_Calendar->GetDay())
                 m_uFlags.SetBit(false, 0x8000);
         }
     }
     else
     {
         m_uFlags.SetBit(true, 0x8000);
-        iThiefCrimeStamp = BSTSingletonSDMBase_pinstanceS_34->GetPackedDate();
+        iThiefCrimeStamp = BSTSingletonSDMBase_pinstanceS_Calendar->GetPackedDate();
     }
 
     if (pRefActor)
@@ -1327,7 +1327,7 @@ void Actor::PickpocketAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int 
     {
         BSScrapArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > > actorarray;
         FindActorsToRespondToCrimeinHighListVisitor CrimeVisitor = { actorarray, pCrime->GetCriminal(), pCrime->GetCrimeTarget() };
-        BSTSingletonSDMBase_pinstanceS_15->ForHighProcessArray(CrimeVisitor);
+        BSTSingletonSDMBase_pinstanceS_ProcessLists->ForHighProcessArray(CrimeVisitor);
 
         TESFaction* pWitnessFaction = 0;
         bool bAssignedFaction = false;

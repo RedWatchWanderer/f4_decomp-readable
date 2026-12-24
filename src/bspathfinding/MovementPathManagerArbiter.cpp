@@ -31,15 +31,15 @@ void IMovementPathManagerAgent_OnPathComplete(IMovementPathManagerAgent*)
 
 // @f4 0x1424fee40
 namespace ns_MovementPathManagerAgent_ctor {
-extern void* MovementPathManagerAgent_vftable[];
-extern void* MovementPathManagerAgent_vftable_2[];
+extern void* MovementPathManagerAgent_vftable_MovementAgent[];
+extern void* MovementPathManagerAgent_vftable_IMovementPathManagerAgent[];
 void MovementAgent_ctor(void* apThis);
 
 void** MovementPathManagerAgent_ctor(void** apThis)
 {
 	MovementAgent_ctor(apThis);
-	apThis[0] = MovementPathManagerAgent_vftable;
-	apThis[3] = MovementPathManagerAgent_vftable_2;
+	apThis[0] = MovementPathManagerAgent_vftable_MovementAgent;
+	apThis[3] = MovementPathManagerAgent_vftable_IMovementPathManagerAgent;
 	return apThis;
 }
 }   // namespace ns_MovementPathManagerAgent_ctor
@@ -59,8 +59,8 @@ struct MovementPathManagerAgent {
 };
 
 // vtables of MovementPathManagerAgent and of its IMovementPathManagerAgent subobject (src: RTTI)
-extern const void* const MovementPathManagerAgent_vftable[];
-extern const void* const MovementPathManagerAgent_vftable_2[];
+extern const void* const MovementPathManagerAgent_vftable_MovementAgent[];
+extern const void* const MovementPathManagerAgent_vftable_IMovementPathManagerAgent[];
 // IMovementPathManagerAgent subobject destructor
 void IPipelineStageInterface_dtor(MovementPathManagerAgent_IMovementPathManagerAgent* iface);
 // MovementAgent base destructor
@@ -69,8 +69,8 @@ void MovementAgent_dtor(MovementPathManagerAgent* agent);
 // src: RTTI: destructor of MovementPathManagerAgent
 void DestroyMovementPathManagerAgent(MovementPathManagerAgent* agent)
 {
-    agent->vtable = MovementPathManagerAgent_vftable;
-    agent->iface.vtable = MovementPathManagerAgent_vftable_2;
+    agent->vtable = MovementPathManagerAgent_vftable_MovementAgent;
+    agent->iface.vtable = MovementPathManagerAgent_vftable_IMovementPathManagerAgent;
     IPipelineStageInterface_dtor(&agent->iface);
     MovementAgent_dtor(agent);
 }
@@ -332,9 +332,9 @@ protected:
 
 extern uint8_t IMovementSetGoal_vftable;
 extern uint8_t IMovementQueryPathingState_vftable;
-extern uint8_t MovementPathManagerArbiter_vftable;
-extern uint8_t MovementPathManagerArbiter_vftable_2;
-extern uint8_t MovementPathManagerArbiter_vftable_3;
+extern uint8_t MovementPathManagerArbiter_vftable_MovementArbiter;
+extern uint8_t MovementPathManagerArbiter_vftable_IMovementSetGoal;
+extern uint8_t MovementPathManagerArbiter_vftable_IMovementQueryPathingState;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t IMovementSetGoal_TypeString;
@@ -358,9 +358,9 @@ void MovementPathManagerArbiter_dtor(uint8_t *self)
     uint64_t *v3;
 
     w_this_00.v = (uint8_t *)(self + 0x68);
-    *(uint8_t ***)self = (uint8_t **)(&MovementPathManagerArbiter_vftable);
-    *(uint8_t ***)(self + 0x18) = (uint8_t **)(&MovementPathManagerArbiter_vftable_2);
-    *(uint8_t ***)(self + 0x20) = (uint8_t **)(&MovementPathManagerArbiter_vftable_3);
+    *(uint8_t ***)self = (uint8_t **)(&MovementPathManagerArbiter_vftable_MovementArbiter);
+    *(uint8_t ***)(self + 0x18) = (uint8_t **)(&MovementPathManagerArbiter_vftable_IMovementSetGoal);
+    *(uint8_t ***)(self + 0x20) = (uint8_t **)(&MovementPathManagerArbiter_vftable_IMovementQueryPathingState);
     ((BSReadWriteLock *)(w_this_00.v))->LockForWrite();
     v2 = *(int64_t **)(self + 0x40);
     if (v2 != (int64_t *)0x0) {
@@ -1634,7 +1634,7 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 void MemoryManager_Deallocate(void* buffer, void* ptr, int zero);
 void MemoryManager_UpdateInitState(void* buffer, void* fence);
 void BSPathingSolution_dtor(void* solution);
-void BSActorPathingMessage_ctor_void(void* message);
+void BSActorPathingMessage_ctor_BSPathManager(void* message);
 bool BSActorPathingMessageQueue_TryPop(void* queue, void* message);
 void MovementPathManagerArbiter_SetCurrentPath(void* self, void* solution);
 void MovementPathManagerArbiter_ClearPath(void* self, char flag);
@@ -1681,7 +1681,7 @@ struct MovementPathManagerArbiter
 extern "C" void MovementPathManagerArbiter_UpdateBuildingPath(MovementPathManagerArbiter* self, void* formal)
 {
     BSActorPathingMessage message;
-    BSActorPathingMessage_ctor_void(&message);
+    BSActorPathingMessage_ctor_BSPathManager(&message);
     if (BSActorPathingMessageQueue_TryPop(self->spMessageQueue, &message))
     {
         if (message.msgType == 0)
@@ -1741,7 +1741,7 @@ void BSTArrayBase_ctor(__int64);
 __int64 BSTArrayBase_InitialReserve(__int64, __int64, int, int);
 void BSTArrayBase_dtor(__int64);
 void BSScrapArrayAllocator_Deallocate(__int64);
-__int64 BSPathingLocation_ctor_void(__int64);
+__int64 BSPathingLocation_ctor(__int64);
 void BSPathingLocation_dtor(__int64);
 __int64 MovementPathManagerArbiter_ProcessAgentResult(__int64, int, __int64);
 
@@ -1841,7 +1841,7 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
                 if (v1040 != (__int64)0) {
                     v1053 = (__int64)((v1052 + (__int64)50) + (__int64)(-42));
                     *(int*)((char*)(v1040)) = (int)((unsigned int)(v1012));
-                    v1040 = (__int64)BSPathingLocation_ctor_void((__int64)(v1053));
+                    v1040 = (__int64)BSPathingLocation_ctor((__int64)(v1053));
                     *(int*)((char*)((v1052 + (__int64)50)) + 6) = (int)((unsigned int)(v1012));
                     std::atomic_signal_fence(std::memory_order_seq_cst); *(unsigned char*)((char*)((v1052 + (__int64)50))) |= (unsigned char)2;
                 }
@@ -1882,7 +1882,7 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
         v1112 = (unsigned int)(*(int*)((char*)(v1109) + 216));
         v1113 = (unsigned int)(v1112 >> (unsigned char)11);
         t22 = (unsigned char)((unsigned char)(v1113) & (unsigned char)1);
-        if (t22 != (unsigned char)0) goto L142500699;
+        if (t22 != (unsigned char)0) goto LocalL;
     }
     v1114 = (__int64)((__int64)&v_lh0);
     v1115 = (unsigned int)(v1066);
@@ -1911,7 +1911,7 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
             } while (v1130 < (unsigned int)*(int*)((char*)(v1013) + 56));
         }
     }
-    L142500699:;
+    LocalL:;
     v1152 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
     if (v1152 != (__int64)0) {
         v1155 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 40));
@@ -1993,7 +1993,7 @@ struct Handle
     void* ptr;
 };
 
-void BSTSmartPointer_operator_assign_BSPathingSolution(Handle* handle, void* value);
+void BSTSmartPointer_operator_assign_BSPathingSolution_BGSProcedureRange(Handle* handle, void* value);
 void* BSPathManager_QInstance();
 bool BSPathManager_BuildPath(void* manager, Target** target, Handle* out, bool flag);
 
@@ -2053,7 +2053,7 @@ void Menu::MovementPathManagerArbiter_ProcessAgentResult(int state, bool* handle
         {
         bool loaded = loader->Load(&target);
         listener.Notify(&target);
-        BSTSmartPointer_operator_assign_BSPathingSolution(&pending, 0);
+        BSTSmartPointer_operator_assign_BSPathingSolution_BGSProcedureRange(&pending, 0);
         if (loaded && BSPathManager_BuildPath(BSPathManager_QInstance(), &target, &result, true))
             status = 1;
         else
@@ -2237,58 +2237,58 @@ void IStaticAvoidNodeManager_dtor(Object* apThis)
 }   // namespace ns_IStaticAvoidNodeManager_dtor
 
 // @f4 0x1425010b0
-namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementPathManagerArbiter {
-extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementPathManagerArbiter(void* dest, void* src)
+namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessageNewPath {
+extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessageNewPath(void* dest, void* src)
 {
     *(uint64_t*)dest = *(uint64_t*)src;
     *(uint64_t*)src = 0;
 
     return dest;
 }
-}   // namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementPathManagerArbiter
+}   // namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessageNewPath
 
 // @f4 0x1425010d0
-namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementPathManagerArbiter_2 {
-extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementPathManagerArbiter_2(void* dest, void* src)
+namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathCleared {
+extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathCleared(void* dest, void* src)
 {
     *(uint64_t*)dest = *(uint64_t*)src;
     *(uint64_t*)src = 0;
 
     return dest;
 }
-}   // namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementPathManagerArbiter_2
+}   // namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathCleared
 
 // @f4 0x1425010f0
-namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementPathManagerArbiter_3 {
-extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementPathManagerArbiter_3(void* dest, void* src)
+namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathComplete {
+extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathComplete(void* dest, void* src)
 {
     *(uint64_t*)dest = *(uint64_t*)src;
     *(uint64_t*)src = 0;
 
     return dest;
 }
-}   // namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementPathManagerArbiter_3
+}   // namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathComplete
 
 // @f4 0x142501110
-namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementPathManagerArbiter_4 {
-extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementPathManagerArbiter_4(void* dest, void* src)
+namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathFailed {
+extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathFailed(void* dest, void* src)
 {
     *(uint64_t*)dest = *(uint64_t*)src;
     *(uint64_t*)src = 0;
 
     return dest;
 }
-}   // namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementPathManagerArbiter_4
+}   // namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathFailed
 
 // @f4 0x142501130
-namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementPathManagerArbiter_5 {
+namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessageSetStaticPath {
 struct Counted {
     void* vtable;
     volatile long refCount;
 };
 
 // Copies a reference-counted pointer into the target and takes one more reference on the pointee; returns the target.
-Counted** BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementPathManagerArbiter_5(Counted** target, Counted* const* source)
+Counted** BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessageSetStaticPath(Counted** target, Counted* const* source)
 {
     *target = *source;
     if (*source) {
@@ -2296,12 +2296,12 @@ Counted** BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_
     }
     return target;
 }
-}   // namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementPathManagerArbiter_5
+}   // namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessageSetStaticPath
 
 // @f4 0x142501150
-namespace ns_BSTArray_ConstructItems_u_int_u_int_IMovementPathManagerAgent {
+namespace ns_BSTArray_ConstructItems_IMovementPathManagerAgent {
 // Copies the value into `count` consecutive pointer slots of the storage, beginning at slot `start`.
-void BSTArray_ConstructItems_u_int_u_int_IMovementPathManagerAgent(void*** storage, uint32_t start, uint32_t count, void* const* value)
+void BSTArray_ConstructItems_IMovementPathManagerAgent(void*** storage, uint32_t start, uint32_t count, void* const* value)
 {
     void** slot = *storage + start;
     if (count) {
@@ -2314,17 +2314,17 @@ void BSTArray_ConstructItems_u_int_u_int_IMovementPathManagerAgent(void*** stora
         } while (--left);
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_IMovementPathManagerAgent
+}   // namespace ns_BSTArray_ConstructItems_IMovementPathManagerAgent
 
 // @f4 0x142501180
-namespace ns_Find_MovementPathManagerArbiter {
+namespace ns_Find_IMovementPathManagerAgent_ArrayEqualFunctor {
 // An array of pointer-sized items: BSTArray<T*> layout (data +0, capacity +8, size +0x10).
 struct PtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    int Find_MovementPathManagerArbiter(void* const& item, uint32_t start) const;
+    int Find_IMovementPathManagerAgent(void* const& item, uint32_t start) const;
 };
 
 // Returns the index of the first item equal to item at or after start, or -1.
-int PtrArray::Find_MovementPathManagerArbiter(void* const& item, uint32_t start) const
+int PtrArray::Find_IMovementPathManagerAgent(void* const& item, uint32_t start) const
 {
     int result = -1;
     for (uint32_t i = start; i < size && result == -1; ++i) {
@@ -2333,10 +2333,10 @@ int PtrArray::Find_MovementPathManagerArbiter(void* const& item, uint32_t start)
     }
     return result;
 }
-}   // namespace ns_Find_MovementPathManagerArbiter
+}   // namespace ns_Find_IMovementPathManagerAgent_ArrayEqualFunctor
 
 // @f4 0x1425011d0
-namespace ns_Find_MovementPathManagerArbiter_2 {
+namespace ns_Find_IMovementPathManagerAgent_BSTArray {
 struct IMovementPathManagerAgent;  // IMovementPathManagerAgent
 
 // BSTArray<IMovementPathManagerAgent*, BSTArrayHeapAllocator>
@@ -2355,10 +2355,10 @@ uint32_t Find(IMovementPathManagerAgentPtrArray& array, IMovementPathManagerAgen
     }
     return index;
 }
-}   // namespace ns_Find_MovementPathManagerArbiter_2
+}   // namespace ns_Find_IMovementPathManagerAgent_BSTArray
 
 // @f4 0x142501240
-namespace ns_BSPathingStreamRead_ReadEnum_MovementPathManagerArbiter_PATH_MANAGER_STATE {
+namespace ns_BSPathingStreamRead_ReadEnum_MovementPathManagerArbiter {
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct Source {
     virtual void Slot0();
@@ -2369,14 +2369,14 @@ struct Source {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementPathManagerArbiter_PATH_MANAGER_STATE(Source* source, uint32_t* value)
+void* BSPathingStreamRead_ReadEnum_MovementPathManagerArbiter(Source* source, uint32_t* value)
 {
     uint32_t result;
     void* status = source->GetValue(&result);
     *value = result;
     return status;
 }
-}   // namespace ns_BSPathingStreamRead_ReadEnum_MovementPathManagerArbiter_PATH_MANAGER_STATE
+}   // namespace ns_BSPathingStreamRead_ReadEnum_MovementPathManagerArbiter
 
 // @f4 0x142501270
 namespace ns_AutoRegisterCreator_ctor_MovementPathManagerArbiter {
@@ -2403,7 +2403,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementArbiter(BSFixedString& key, IBSTCreator<MovementArbiter>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_MovementArbiter(BSFixedString& key, IBSTCreator<MovementArbiter>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -2413,7 +2413,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementControllerNPC_2();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementArbiter();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -2428,7 +2428,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<MovementArbiter>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementControllerNPC_2()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementArbiter(key, creator);
+        BSTSingletonImplicit_QInstance_MovementArbiter()->creators.BSTScatterTableBase_SetAtImpl_MovementArbiter(key, creator);
     }
 };
 
@@ -2474,7 +2474,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementArbiter(BSFixedString& key, IBSTCreator<MovementArbiter>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_MovementArbiter(BSFixedString& key, IBSTCreator<MovementArbiter>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -2484,7 +2484,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementControllerNPC_2();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementArbiter();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -2498,7 +2498,7 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerArbiter, MovementArbiter >, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<MovementArbiter>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementControllerNPC_2()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementArbiter(key, creator);
+    BSTSingletonImplicit_QInstance_MovementArbiter()->creators.BSTScatterTableBase_SetAtImpl_MovementArbiter(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementPathManagerArbiter
 
@@ -2526,18 +2526,18 @@ struct CreatorManager
     CreatorTable table;
 };
 
-extern const void* const AutoRegisterFactory_vftable_567[];
+extern const void* const AutoRegisterFactory_vftable_MovementPathManagerArbiter[];
 extern const void* const AutoRegisterMovementArbiterCreator_MovementPathManagerArbiter_vftable[];
 
-CreatorManager* BSTSingletonImplicit_QInstance_MovementControllerNPC_2();
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementArbiter(CreatorTable* table, const FixedString& name, MovementCreator* const& creator);
+CreatorManager* BSTSingletonImplicit_QInstance_MovementArbiter();
+void BSTScatterTableBase_SetAtImpl_MovementArbiter(CreatorTable* table, const FixedString& name, MovementCreator* const& creator);
 void MovementArbiter_RegisterSaveType(uint8_t category, const FixedString& name);
 
 MovementCreator* AutoRegisterMovementArbiterCreator_MovementPathManagerArbiter_ctor(MovementCreator* creator, const FixedString& name, uint8_t category)
 {
     MovementCreator* const entry = creator;
-    creator->vtable = AutoRegisterFactory_vftable_567;
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementArbiter(&BSTSingletonImplicit_QInstance_MovementControllerNPC_2()->table, name, entry);
+    creator->vtable = AutoRegisterFactory_vftable_MovementPathManagerArbiter;
+    BSTScatterTableBase_SetAtImpl_MovementArbiter(&BSTSingletonImplicit_QInstance_MovementArbiter()->table, name, entry);
 
     creator->vtable = AutoRegisterMovementArbiterCreator_MovementPathManagerArbiter_vftable;
     MovementArbiter_RegisterSaveType(category, name);
@@ -2557,7 +2557,7 @@ struct Object
 };
 
 void BSTArrayBase_ctor(void* field);
-void BSTArray_InitialSetup_MovementPathManagerArbiter(Object* object, uint32_t count, uint32_t flags);
+void BSTArray_InitialSetup_MovementPathManagerAgentReturnData(Object* object, uint32_t count, uint32_t flags);
 
 Object* BSScrapArray_MovementPathManagerAgentReturnData_ctor(Object* object, uint32_t count, uint32_t flags)
 {
@@ -2566,7 +2566,7 @@ Object* BSScrapArray_MovementPathManagerAgentReturnData_ctor(Object* object, uin
     object->unknown008 = 0;
     object->unknown010 = 0;
     BSTArrayBase_ctor(field);
-    BSTArray_InitialSetup_MovementPathManagerArbiter(object, count, flags);
+    BSTArray_InitialSetup_MovementPathManagerAgentReturnData(object, count, flags);
     return object;
 }
 }   // namespace ns_BSScrapArray_MovementPathManagerAgentReturnData_ctor
@@ -2605,7 +2605,7 @@ struct Object
 };
 
 void BSTArrayBase_ctor(void* field);
-void BSTArray_InitialSetup_MovementPathManagerArbiter(Object* object, uint32_t count, uint32_t flags);
+void BSTArray_InitialSetup_MovementPathManagerAgentReturnData(Object* object, uint32_t count, uint32_t flags);
 
 Object* BSTArray_MovementPathManagerAgentReturnData_BSScrapArrayAllocator_ctor(Object* object, uint32_t count, uint32_t flags)
 {
@@ -2614,7 +2614,7 @@ Object* BSTArray_MovementPathManagerAgentReturnData_BSScrapArrayAllocator_ctor(O
     object->unknown008 = 0;
     object->unknown010 = 0;
     BSTArrayBase_ctor(field);
-    BSTArray_InitialSetup_MovementPathManagerArbiter(object, count, flags);
+    BSTArray_InitialSetup_MovementPathManagerAgentReturnData(object, count, flags);
     return object;
 }
 }   // namespace ns_BSTArray_MovementPathManagerAgentReturnData_BSScrapArrayAllocator_ctor
@@ -2714,15 +2714,15 @@ extern "C" void __fastcall BSTArrayBase_dtor(void* base);
 
 extern "C" void __fastcall BSPathingLocation_dtor(void* p);
 
-struct _142501660_Elem {
+struct Elem {
     uint8_t pad0[0x8];
     void* name;
     uint8_t tail[0x30];
 };
 
-struct _142501660_Arr {
+struct Arr {
     uint64_t pad0;
-    _142501660_Elem* data;
+    Elem* data;
     uint32_t cap;
     uint32_t pad14;
     uint32_t size;
@@ -2731,8 +2731,8 @@ struct _142501660_Arr {
     void Clear();
 };
 
-void _142501660_Arr::Clear() {
-    _142501660_Elem* p = data;
+void Arr::Clear() {
+    Elem* p = data;
     if (p) {
         uint32_t n = size;
         for (uint32_t i = 0; i < n; ++i) {
@@ -2779,15 +2779,15 @@ extern "C" void __fastcall BSTArrayBase_dtor(void* base);
 
 extern "C" void __fastcall BSPathingLocation_dtor(void* p);
 
-struct _142501700_Elem {
+struct Elem {
     uint8_t pad0[0x8];
     void* name;
     uint8_t tail[0x30];
 };
 
-struct _142501700_Arr {
+struct Arr {
     uint64_t pad0;
-    _142501700_Elem* data;
+    Elem* data;
     uint32_t cap;
     uint32_t pad14;
     uint32_t size;
@@ -2796,8 +2796,8 @@ struct _142501700_Arr {
     void Clear();
 };
 
-void _142501700_Arr::Clear() {
-    _142501700_Elem* p = data;
+void Arr::Clear() {
+    Elem* p = data;
     if (p) {
         uint32_t n = size;
         for (uint32_t i = 0; i < n; ++i) {
@@ -3065,11 +3065,11 @@ IBSTCreator<MovementArbiter>* BSTDerivedCreator_MovementPathManagerArbiter_Scala
 }   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPathManagerArbiter
 
 // @f4 0x142501a90
-namespace ns_IMovementAgentDataTracker_scalar_deleting_dtor_MovementPathManagerArbiter {
+namespace ns_IMovementAgentDataTracker_scalar_deleting_dtor_IMovementPathManagerAgent {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t IMovementAgentDataTracker_vftable_4[];
+extern uint8_t IMovementAgentDataTracker_vftable_IMovementPathManagerAgent[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -3081,14 +3081,14 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* IMovementAgentDataTracker_scalar_deleting_dtor_MovementPathManagerArbiter(void** self, uint32_t flags) {
-    *self = IMovementAgentDataTracker_vftable_4;
+void* IMovementAgentDataTracker_scalar_deleting_dtor_IMovementPathManagerAgent(void** self, uint32_t flags) {
+    *self = IMovementAgentDataTracker_vftable_IMovementPathManagerAgent;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_IMovementAgentDataTracker_scalar_deleting_dtor_MovementPathManagerArbiter
+}   // namespace ns_IMovementAgentDataTracker_scalar_deleting_dtor_IMovementPathManagerAgent
 
 // @f4 0x142501ae0
 namespace ns_IMovementPathManagerAgent_scalar_deleting_dtor {
@@ -3118,7 +3118,7 @@ namespace ns_IMovementPathManagerDataTracker_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t IMovementAgentDataTracker_vftable_4[];
+extern uint8_t IMovementAgentDataTracker_vftable_IMovementPathManagerAgent[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -3131,7 +3131,7 @@ static inline void HeapFree(void* ptr) {
 }
 
 void* IMovementPathManagerDataTracker_scalar_deleting_dtor(void** self, uint32_t flags) {
-    *self = IMovementAgentDataTracker_vftable_4;
+    *self = IMovementAgentDataTracker_vftable_IMovementPathManagerAgent;
     if (flags & 1) {
         HeapFree(self);
     }
@@ -3276,17 +3276,17 @@ struct MovementPathManagerAgent {
 };
 
 // src: RTTI vtable ??_7MovementPathManagerAgent@@6B@
-extern const void* const MovementPathManagerAgent_vftable[];
+extern const void* const MovementPathManagerAgent_vftable_MovementAgent[];
 // src: RTTI vtable ??_7MovementPathManagerAgent@@6BIMovementPathManagerAgent@@@
-extern const void* const MovementPathManagerAgent_vftable_2[];
+extern const void* const MovementPathManagerAgent_vftable_IMovementPathManagerAgent[];
 void IPipelineStageInterface_dtor(void* object);
 void MovementAgent_dtor(void* object);
 
 // src: RTTI (scalar deleting destructor, slot 0 of the MovementPathManagerAgent vtable)
 MovementPathManagerAgent* MovementPathManagerAgent_ScalarDeletingDestructor(MovementPathManagerAgent* object, uint32_t flags)
 {
-    object->vtable = MovementPathManagerAgent_vftable;
-    object->vtableIMovementPathManagerAgent = MovementPathManagerAgent_vftable_2;
+    object->vtable = MovementPathManagerAgent_vftable_MovementAgent;
+    object->vtableIMovementPathManagerAgent = MovementPathManagerAgent_vftable_IMovementPathManagerAgent;
     IPipelineStageInterface_dtor(&object->vtableIMovementPathManagerAgent);
     MovementAgent_dtor(object);
     if (flags & 1) {
@@ -3354,7 +3354,7 @@ namespace ns_MovementPathManagerNullTracker_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t IMovementAgentDataTracker_vftable_4[];
+extern uint8_t IMovementAgentDataTracker_vftable_IMovementPathManagerAgent[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -3367,7 +3367,7 @@ static inline void HeapFree(void* ptr) {
 }
 
 void* MovementPathManagerNullTracker_scalar_deleting_dtor(void** self, uint32_t flags) {
-    *self = IMovementAgentDataTracker_vftable_4;
+    *self = IMovementAgentDataTracker_vftable_IMovementPathManagerAgent;
     if (flags & 1) {
         HeapFree(self);
     }
@@ -3399,7 +3399,7 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_IMovementPathMa
 }   // namespace ns_BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_Add
 
 // @f4 0x142501f50
-namespace ns_BSTArray_AddUninitialized_MovementPathManagerArbiter {
+namespace ns_BSTArray_AddUninitialized_IMovementPathManagerAgent {
 struct IMovementPathManagerAgent;  // IMovementPathManagerAgent
 
 // BSTArray<IMovementPathManagerAgent*, BSTArrayHeapAllocator>
@@ -3414,7 +3414,7 @@ uint32_t IMovementPathManagerAgentPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(IMovementPathManagerAgent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_MovementPathManagerArbiter
+}   // namespace ns_BSTArray_AddUninitialized_IMovementPathManagerAgent
 
 // @f4 0x142501f90
 namespace ns_BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_Clear {
@@ -3532,7 +3532,7 @@ void BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_DestructItems()
 }   // namespace ns_BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x142502120
-namespace ns_BSTArray_DestructItems_MovementPathManagerArbiter {
+namespace ns_BSTArray_DestructItems_MovementPathManagerAgentReturnData {
 class ScrapHeap;
 class BSScrapArrayAllocator {
 protected:
@@ -3570,18 +3570,18 @@ void BSTArray<MovementPathManagerAgentReturnData, BSScrapArrayAllocator>::Destru
     for (unsigned int i = 0; i < aiCount; ++i)
         first[i].~MovementPathManagerAgentReturnData();
 }
-}   // namespace ns_BSTArray_DestructItems_MovementPathManagerArbiter
+}   // namespace ns_BSTArray_DestructItems_MovementPathManagerAgentReturnData
 
 // @f4 0x142502160
 namespace ns_MovementMessageNewPath_GetType {
 extern int MovementMessageNewPath_GetClassType_icrc;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int MovementMessageNewPath_GetType()
 {
     if (MovementMessageNewPath_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&MovementMessageNewPath_GetClassType_icrc, "MovementMessageNewPath", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessageNewPath_GetClassType_icrc, "MovementMessageNewPath", 0, 0);
     }
     return MovementMessageNewPath_GetClassType_icrc;
 }
@@ -3590,20 +3590,20 @@ int MovementMessageNewPath_GetType()
 // @f4 0x1425021a0
 namespace ns_MovementMessageUpdateRequestImmediate_GetType {
 extern int MovementMessageUpdateRequestImmediate_GetClassType_icrc;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int MovementMessageUpdateRequestImmediate_GetType()
 {
     if (MovementMessageUpdateRequestImmediate_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&MovementMessageUpdateRequestImmediate_GetClassType_icrc, "MovementMessageNewPathImmediate", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementMessageUpdateRequestImmediate_GetClassType_icrc, "MovementMessageNewPathImmediate", 0, 0);
     }
     return MovementMessageUpdateRequestImmediate_GetClassType_icrc;
 }
 }   // namespace ns_MovementMessageUpdateRequestImmediate_GetType
 
 // @f4 0x1425021e0
-namespace ns_BSTArray_InitialReserve_MovementPathManagerArbiter {
+namespace ns_BSTArray_InitialReserve_MovementPathManagerAgentReturnData {
 // The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
 class BSScrapArrayAllocator {
 public:
@@ -3618,45 +3618,45 @@ struct Array {
     BSScrapArrayAllocator allocator;
     BSTArrayBase base;
 
-    void BSTArray_InitialReserve_MovementPathManagerArbiter(uint32_t count);
+    void BSTArray_InitialReserve_MovementPathManagerAgentReturnData(uint32_t count);
 };
 
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_MovementPathManagerArbiter(uint32_t count)
+void Array::BSTArray_InitialReserve_MovementPathManagerAgentReturnData(uint32_t count)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
     BSTArrayBase_InitialReserve(&base, functor, count, 64);
 }
-}   // namespace ns_BSTArray_InitialReserve_MovementPathManagerArbiter
+}   // namespace ns_BSTArray_InitialReserve_MovementPathManagerAgentReturnData
 
 // @f4 0x142502220
-namespace ns_BSTArray_InitialSetup_MovementPathManagerArbiter {
+namespace ns_BSTArray_InitialSetup_MovementPathManagerAgentReturnData {
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
 
 class ScrapArray : public BSScrapArrayAllocator
 {
 public:
-    bool BSTArray_InitialSetup_MovementPathManagerArbiter(uint32_t minCount, uint32_t count);
-    void BSTArray_ConstructDefaultItems_MovementPathManagerArbiter(uint32_t first, uint32_t count);
+    bool BSTArray_InitialSetup_MovementPathManagerAgentReturnData(uint32_t minCount, uint32_t count);
+    void BSTArray_ConstructDefaultItems_MovementPathManagerAgentReturnData(uint32_t first, uint32_t count);
 
     BSTArrayBase base;      // 0x18
 };
 
-bool ScrapArray::BSTArray_InitialSetup_MovementPathManagerArbiter(uint32_t minCount, uint32_t count)
+bool ScrapArray::BSTArray_InitialSetup_MovementPathManagerAgentReturnData(uint32_t minCount, uint32_t count)
 {
     base.size = 0;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
     uint32_t n = minCount > count ? minCount : count;
     bool ok = BSTArrayBase_InitialReserve(&base, functor, n, 0x40);
     if (ok && count != 0) {
-        BSTArray_ConstructDefaultItems_MovementPathManagerArbiter(0, count);
+        BSTArray_ConstructDefaultItems_MovementPathManagerAgentReturnData(0, count);
         base.size = count;
     }
     return ok;
 }
-}   // namespace ns_BSTArray_InitialSetup_MovementPathManagerArbiter
+}   // namespace ns_BSTArray_InitialSetup_MovementPathManagerAgentReturnData
 
 // @f4 0x1425022b0
 namespace ns_BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_MoveItems {
@@ -3682,11 +3682,11 @@ struct StaticObject {
     void* vtable;
 };
 
-extern int BSTSingletonImplicit_initBarrier_52;
-extern uint32_t BSTSingletonImplicit_local_static_guard_61;
+extern int BSTSingletonImplicit_initBarrier_MovementPathManagerNullTracker;
+extern uint32_t BSTSingletonImplicit_local_static_guard_MovementPathManagerNullTracker;
 extern StaticObject BSTSingletonImplicit_MovementPathManagerNullTracker_QInstance_instance;
 extern char MovementPathManagerNullTracker_vftable;
-extern void atexit_BSTSingletonImplicit_instance_MovementPathManagerArbiter();
+extern void atexit_BSTSingletonImplicit_instance_MovementPathManagerNullTracker();
 
 void atexit_atonexit(void (*function)());
 
@@ -3716,15 +3716,15 @@ static inline int BeginInit(int* flag)
 // Returns a lazily constructed static object, guarded by a spin-wait initialisation flag.
 StaticObject* BSTSingletonImplicit_MovementPathManagerNullTracker_QInstance()
 {
-    int state = BeginInit(&BSTSingletonImplicit_initBarrier_52);
-    if ((BSTSingletonImplicit_local_static_guard_61 & 1) == 0) {
-        BSTSingletonImplicit_local_static_guard_61 |= 1;
+    int state = BeginInit(&BSTSingletonImplicit_initBarrier_MovementPathManagerNullTracker);
+    if ((BSTSingletonImplicit_local_static_guard_MovementPathManagerNullTracker & 1) == 0) {
+        BSTSingletonImplicit_local_static_guard_MovementPathManagerNullTracker |= 1;
         BSTSingletonImplicit_MovementPathManagerNullTracker_QInstance_instance.vtable = &MovementPathManagerNullTracker_vftable;
-        atexit_atonexit(atexit_BSTSingletonImplicit_instance_MovementPathManagerArbiter);
+        atexit_atonexit(atexit_BSTSingletonImplicit_instance_MovementPathManagerNullTracker);
     }
     if (state == 0) {
         _mm_mfence();
-        BSTSingletonImplicit_initBarrier_52 = 2;
+        BSTSingletonImplicit_initBarrier_MovementPathManagerNullTracker = 2;
     }
     return &BSTSingletonImplicit_MovementPathManagerNullTracker_QInstance_instance;
 }
@@ -3897,17 +3897,17 @@ void atexit_autoRegisterPathManagerArbiter()
 }   // namespace ns_atexit_autoRegisterPathManagerArbiter
 
 // @f4 0x142c02780
-namespace ns_atexit_BSTSingletonImplicit_instance_MovementPathManagerArbiter {
+namespace ns_atexit_BSTSingletonImplicit_instance_MovementPathManagerNullTracker {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
-extern char IMovementAgentDataTracker_vftable_4;
+extern char IMovementAgentDataTracker_vftable_IMovementPathManagerAgent;
 extern void* BSTSingletonImplicit_MovementPathManagerNullTracker_QInstance_instance;
 
-void atexit_BSTSingletonImplicit_instance_MovementPathManagerArbiter()
+void atexit_BSTSingletonImplicit_instance_MovementPathManagerNullTracker()
 {
-    BSTSingletonImplicit_MovementPathManagerNullTracker_QInstance_instance = &IMovementAgentDataTracker_vftable_4;
+    BSTSingletonImplicit_MovementPathManagerNullTracker_QInstance_instance = &IMovementAgentDataTracker_vftable_IMovementPathManagerAgent;
 }
-}   // namespace ns_atexit_BSTSingletonImplicit_instance_MovementPathManagerArbiter
+}   // namespace ns_atexit_BSTSingletonImplicit_instance_MovementPathManagerNullTracker
 
 // @f4 0x142c02790
 namespace ns_atexit_MovementPathManagerArbiter_QClassArbiterType_typeString {

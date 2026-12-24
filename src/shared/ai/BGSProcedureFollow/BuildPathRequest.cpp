@@ -45,9 +45,9 @@ class BSTArrayHeapAllocator;
 // DirectX::g_XMInfinity (src: PDB 1.10.155), read through its placeholder because the shared map names it at no address.
 extern __m128 DirectX_g_XMInfinity;
 // Degrees-to-radians conversion factor (src: PDB 1.10.155), read through its placeholder because the shared map does not name it.
-extern const float fDegreesToRadians_2;
+extern const float fDegreesToRadians;
 // DEG_45 (src: PDB 1.10.155), file-static const float initialized dynamically (matching the unit's dynamic initializer).
-static const float DEG_45_BGSProcedureFollow = fDegreesToRadians_2 * 45.0f;
+static const float DEG_45_BGSProcedureFollow = fDegreesToRadians * 45.0f;
 
 // src: PDB 1.10.155 (base, the constructors, the conversion, the assignments, the operators, NormalizeXM and
 // Unitize with their parameters; the size, 0x10; the kit's NiPoint3A header carries only some of these, so this
@@ -562,10 +562,10 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS_2);   // the kit's Setting.h declares the thread's context as uint32_t
-        etMemContextS_2 = memContext;
+        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS);   // the kit's Setting.h declares the thread's context as uint32_t
+        etMemContextS = memContext;
     }
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
 private:
     MEM_CONTEXT iOldMemContext;

@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141ac0ee0
-namespace ns_hkTrackerScanCalculator_createSnapshot_hkTrackerScanCalculator_2 {
+namespace ns_hkTrackerScanCalculator_createSnapshot_2 {
 class hkTrackerTypeTreeNode;
 
 // Havok 2014.1 hkTrackerTypeTreeCache.h
@@ -311,4 +311,4 @@ hkTrackerScanSnapshot* hkTrackerScanCalculator::_createSnapshot(const hkTrackerS
 
 	return m_scanSnapshot;
 }
-}   // namespace ns_hkTrackerScanCalculator_createSnapshot_hkTrackerScanCalculator_2
+}   // namespace ns_hkTrackerScanCalculator_createSnapshot_2

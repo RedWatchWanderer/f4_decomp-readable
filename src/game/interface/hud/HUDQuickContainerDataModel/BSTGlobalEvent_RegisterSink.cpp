@@ -88,19 +88,19 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 };
 
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateEvent > >::EventSource  // src: modding community (Buffout 4 PDB)
-BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateEvent > >* BSTGlobalEvent_EventSource_ctor_HUDQuickContainer_2(void* storage,
+BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateEvent > >* BSTGlobalEvent_EventSource_ctor_QuickContainerStateEvent(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateEvent > >* BSTSingletonSDMBase_pinstanceS_217;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_116[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_QuickContainerStateEvent[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<BSTValueRequestEvent<QuickContainerStateEvent > >(BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent > >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_217) {
-        BSTSingletonSDMBase_pinstanceS_217 = BSTGlobalEvent_EventSource_ctor_HUDQuickContainer_2(BSTSingletonSDMOpStaticBuffer_cBuffer_116, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent = BSTGlobalEvent_EventSource_ctor_QuickContainerStateEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_QuickContainerStateEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_217->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent->RegisterSink(sink);
 }

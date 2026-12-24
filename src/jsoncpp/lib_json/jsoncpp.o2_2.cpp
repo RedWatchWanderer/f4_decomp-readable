@@ -134,7 +134,7 @@ bool Json_Value_isIntegral(void* value)
 }   // namespace ns_Json_Value_isIntegral
 
 // @f4 0x141498270
-namespace ns_Json_Value_isMember_basic_string_char_char_traits_char_allocator_char {
+namespace ns_Json_Value_isMember_basic_string {
 extern "C" size_t Json_Value_find(const char* arg1, const char* first, const char* last);
 
 struct StringObj
@@ -148,7 +148,7 @@ struct StringObj
     size_t capacity;
 };
 
-bool Json_Value_isMember_basic_string_char_char_traits_char_allocator_char(const char* arg1, const StringObj* s)
+bool Json_Value_isMember_basic_string(const char* arg1, const StringObj* s)
 {
     const size_t cap = s->capacity;
     const char* begin = (cap >= 0x10) ? s->heap_buf : s->inline_buf;
@@ -157,23 +157,23 @@ bool Json_Value_isMember_basic_string_char_char_traits_char_allocator_char(const
     const char* last = begin + len;
     return Json_Value_find(arg1, first, last) != 0;
 }
-}   // namespace ns_Json_Value_isMember_basic_string_char_char_traits_char_allocator_char
+}   // namespace ns_Json_Value_isMember_basic_string
 
 // @f4 0x1414982b0
-namespace ns_Json_Value_isMember_char_char {
-// Json_Value_isMember_char_char: 20 bytes.
+namespace ns_Json_Value_isMember_jsoncpp {
+// Json_Value_isMember_jsoncpp: 20 bytes.
 // Nullary predicate: reports whether the callee returns a non-null result.
 
 void* Json_Value_find();
 
-bool Json_Value_isMember_char_char()
+bool Json_Value_isMember_jsoncpp()
 {
     return Json_Value_find() != 0;
 }
-}   // namespace ns_Json_Value_isMember_char_char
+}   // namespace ns_Json_Value_isMember_jsoncpp
 
 // @f4 0x1414982d0
-namespace ns_Json_Value_isMember_char {
+namespace ns_Json_Value_isMember_jsoncpp_2 {
 // src: PDB 1.10.155  Json::Value::isMember
 
 namespace Json {
@@ -191,7 +191,7 @@ bool Value::isMember(const char* key) const {
 }
 
 } // namespace Json
-}   // namespace ns_Json_Value_isMember_char
+}   // namespace ns_Json_Value_isMember_jsoncpp_2
 
 // @f4 0x141498300
 namespace ns_Json_BuiltStyledStreamWriter_isMultineArray {
@@ -523,28 +523,28 @@ bool Json_Value_isValidIndex(void* object, unsigned int index)
 }   // namespace ns_Json_Value_isValidIndex
 
 // @f4 0x141498a40
-namespace ns_std_Tree_lower_bound_Json_Value_CZString {
-void* std_Tree_Lbound_Json_Value_CZString(void* object, void* key);
+namespace ns_std_Tree_lower_bound_Tmap_traits {
+void* std_Tree_Lbound_Tmap_traits(void* object, void* key);
 
-// src: reasoned; stores std_Tree_Lbound_Json_Value_CZString's result in *result and returns result. Name unknown.
-void** std_Tree_lower_bound_Json_Value_CZString(void* object, void** result, void* key)
+// src: reasoned; stores std_Tree_Lbound_Tmap_traits's result in *result and returns result. Name unknown.
+void** std_Tree_lower_bound_Tmap_traits(void* object, void** result, void* key)
 {
-    *result = std_Tree_Lbound_Json_Value_CZString(object, key);
+    *result = std_Tree_Lbound_Tmap_traits(object, key);
     return result;
 }
-}   // namespace ns_std_Tree_lower_bound_Json_Value_CZString
+}   // namespace ns_std_Tree_lower_bound_Tmap_traits
 
 // @f4 0x141498a60
-namespace ns_std_Tree_lower_bound_basic_string_char_char_traits_char_allocator_char {
-void* std_Tree_Lbound_basic_string_char_char_traits_char_allocator_char(void* object, void* key);
+namespace ns_std_Tree_lower_bound_char {
+void* std_Tree_Lbound_char(void* object, void* key);
 
-// src: reasoned; stores std_Tree_Lbound_basic_string_char_char_traits_char_allocator_char's result in *result and returns result. Name unknown.
-void** std_Tree_lower_bound_basic_string_char_char_traits_char_allocator_char(void* object, void** result, void* key)
+// src: reasoned; stores std_Tree_Lbound_char's result in *result and returns result. Name unknown.
+void** std_Tree_lower_bound_char(void* object, void** result, void* key)
 {
-    *result = std_Tree_Lbound_basic_string_char_char_traits_char_allocator_char(object, key);
+    *result = std_Tree_Lbound_char(object, key);
     return result;
 }
-}   // namespace ns_std_Tree_lower_bound_basic_string_char_char_traits_char_allocator_char
+}   // namespace ns_std_Tree_lower_bound_char
 
 // @f4 0x141498a80
 namespace ns_Json_Path_make {

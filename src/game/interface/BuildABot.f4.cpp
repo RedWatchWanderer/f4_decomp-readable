@@ -1,9 +1,581 @@
 // Functions of game/interface/BuildABot in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include <intrin.h>
+#include "Actor.h"
+#include "BSPointerHandle.h"
 #include "BSTArray.h"
+#include "MemoryManager.h"
+#include <intrin.h>
+#include <new>
+#include <algorithm>
+#include "BSScrapArray.h"
 #include "TESForm.h"
 #include "BSSpinLock.h"
+#include "NiRefObject.h"
+#include "NiPoint3.h"
+#include "BSFixedString.h"
+
+// @f4 0x1409e6e20
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BuildABot_SetEnable {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+template <class T> class NiPointer {
+public:
+  NiPointer() : m_pObject(0) {}
+  ~NiPointer() {
+    if (m_pObject)
+      m_pObject->DecRefCount();
+  }
+  NiPointer &operator=(T *apObject) {
+    if (m_pObject != apObject) {
+      T *pOld = m_pObject;
+      if (apObject)
+        apObject->IncRefCount();
+      m_pObject = apObject;
+      if (pOld)
+        pOld->DecRefCount();
+    }
+    return *this;
+  }
+  operator T *() const { return m_pObject; }
+  T *operator->() const { return m_pObject; }
+  T *m_pObject;
+};
+
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
+
+struct HandleEntry {
+  unsigned int iHandleEntryBits;
+  NiPointer<BSHandleRefObject> spPointer;
+};
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+// @f4-second-body 0x14000ac90
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ObjectRefHandle &aHandle, NiPointer<TESObjectREFR> &spSmartPointerOut) {
+  const unsigned int iBits = aHandle.iBits;
+  if (iBits) {
+    const unsigned int iIndex = iBits & 0x1fffff;
+    const unsigned int iAge = iBits & 0x3e00000;
+    HandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+    spSmartPointerOut = static_cast<TESObjectREFR *>(rEntry.spPointer.m_pObject);
+    if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
+        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
+      spSmartPointerOut = 0;
+    }
+  } else {
+    spSmartPointerOut = 0;
+  }
+  return spSmartPointerOut.m_pObject != 0;
+}
+
+template <class A, class B> struct BSTTuple {
+  BSTTuple(const A &a, const B &b) : first(a), second(b) {}
+  BSTTuple(const BSTTuple &arOther) : first(arOther.first), second(arOther.second) {}
+  bool operator==(const BSTTuple &arOther) const { return first == arOther.first && second == arOther.second; }
+  A first;
+  B second;
+};
+
+template <class T> class HeapArray : public BSTArray<T, BSTArrayHeapAllocator> {
+public:
+  class iterator {
+  public:
+    iterator(T *apItem) : pItem(apItem) {}
+    ~iterator() {}
+    T &operator*() const { return *pItem; }
+    iterator &operator++() {
+      ++pItem;
+      return *this;
+    }
+    bool operator!=(const iterator &arOther) const { return pItem != arOther.pItem; }
+    T *pItem;
+  };
+  typedef const T *const_iterator;
+
+  T *GetData() { return static_cast<T *>(this->data); }
+  const T *GetData() const { return static_cast<const T *>(this->data); }
+  iterator begin() { return iterator(!this->size ? 0 : GetData()); }
+  iterator end() { return iterator(!this->size ? 0 : GetData() + this->size); }
+  const_iterator begin() const { return !this->size ? 0 : GetData(); }
+  const_iterator end() const { return !this->size ? 0 : GetData() + this->size; }
+  bool empty() const { return this->size == 0; }
+  uint32_t AddSlot() {
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
+    return this->AddUninitialized(functor, this->QAllocSize(), sizeof(T));
+  }
+  __forceinline void Add(const T &arItem) {
+    uint32_t uiIndex = AddSlot();
+    if (uiIndex != 0xffffffff)
+      new (GetData() + uiIndex) T(arItem);
+  }
+  __forceinline void push_back(const T &arItem) {
+    uint32_t uiIndex = AddSlot();
+    new (GetData() + uiIndex) T(arItem);
+  }
+  template <class Functor> __forceinline void ForEach(Functor &arFunctor) {
+    iterator it = begin();
+    iterator kEnd = end();
+    iterator *pIt = &it;
+    for (; it != kEnd; ++*pIt)
+      arFunctor(*it);
+  }
+  unsigned int Find(const T &arItem) const {
+    unsigned int uiIndex = 0xffffffff;
+    uint32_t uiCount = this->size;
+    for (uint32_t i = 0; i < uiCount && uiIndex == 0xffffffff; ++i) {
+      if (GetData()[i] == arItem)
+        uiIndex = i;
+    }
+    return uiIndex;
+  }
+  void clear() {
+    if (this->data) {
+      this->Deallocate();
+      this->size = 0;
+    }
+  }
+};
+
+namespace BSContainer {
+enum ForEachResult { kStop, kContinue };
+}
+
+class BGSListForm : public TESForm {
+public:
+  unsigned int QSizeOfArray() const;
+  TESForm *GetItemAtIndex(unsigned int auiIndex);
+  const TESForm *GetItemAtIndex(unsigned int auiIndex) const;
+  HeapArray<TESForm *> ArrayOfForms;
+};
+
+namespace BSCRC32 {
+void GenerateCRC(unsigned int &aiCRC, unsigned int auiData, unsigned int aInitialValue);
+}
+
+struct NoOpPreviousValueFunctor {
+  void operator()(unsigned int &) {}
+};
+template <class K, class V> struct ScatterTable {
+  struct Entry {
+    K key;
+    V value;
+    Entry *pNext;
+  };
+  unsigned int uiPad;
+  unsigned int uiSize;
+  unsigned int uiFree;
+  unsigned int uiLastFree;
+  Entry *pEOL;
+  void *pAllocatorPad;
+  Entry *pTable;
+  unsigned int size() const { return uiSize - uiFree; }
+  bool empty() const { return size() == 0; }
+};
+extern void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(ScatterTable<unsigned int, unsigned int> *self);
+extern bool BSTScatterTableKernel_SetAt_uchar_NoOpPreviousValueFunctor(ScatterTable<unsigned int, unsigned char> *self, void *apTable, unsigned int auiHashValue,
+                          const unsigned int &aKey, const unsigned char &aValue, NoOpPreviousValueFunctor &arPrev);
+extern void BSTScatterTableBase_Rehash_uint_uchar(ScatterTable<unsigned int, unsigned char> *self);
+
+inline unsigned int HashOf(unsigned int aKey) {
+  unsigned int uiCRC;
+  BSCRC32::GenerateCRC(uiCRC, aKey, 0);
+  return uiCRC;
+}
+typedef ScatterTable<unsigned int, unsigned int> UIntTable;
+extern UIntTable::Entry *BSTScatterTableKernel_GetNewEntry_BGSAnimationSubGraphDataSingleton(UIntTable *self, UIntTable::Entry *apTable);
+
+// @f4-second-body 0x1400345a0
+bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(UIntTable *self, UIntTable::Entry *apTable, unsigned int auiHashValue, const unsigned int &aKey,
+                   const unsigned int &aValue, NoOpPreviousValueFunctor &arPreviousValueHandler) {
+  typedef UIntTable::Entry Entry;
+  bool bResult = false;
+  if (apTable) {
+    Entry *home = apTable + (static_cast<size_t>(auiHashValue) & (self->uiSize - 1));
+    if (!home->pNext) {
+      Entry *next = self->pEOL;
+      home->key = aKey;
+      home->value = aValue;
+      home->pNext = next;
+      --self->uiFree;
+      bResult = true;
+    } else {
+      Entry *p = home;
+      do {
+        if (p->key == aKey) {
+          arPreviousValueHandler(p->value);
+          p->value = aValue;
+          bResult = true;
+          // A key hit exits the search and skips the free-entry lookup.
+          goto done;
+        }
+        p = p->pNext;
+      } while (p != self->pEOL);
+      Entry *slot = BSTScatterTableKernel_GetNewEntry_BGSAnimationSubGraphDataSingleton(self, apTable);
+      if (slot) {
+        unsigned int hash = HashOf(home->key);
+        Entry *prev = apTable + (static_cast<size_t>(hash) & (self->uiSize - 1));
+        if (home == prev) {
+          Entry *next = home->pNext;
+          slot->key = aKey;
+          slot->value = aValue;
+          slot->pNext = next;
+          home->pNext = slot;
+        } else {
+          while (prev->pNext != home)
+            prev = prev->pNext;
+          memcpy_s(slot, sizeof(Entry), home, sizeof(Entry));
+          prev->pNext = slot;
+          Entry *next = self->pEOL;
+          home->key = aKey;
+          home->value = aValue;
+          home->pNext = next;
+        }
+        bResult = true;
+      } else {
+        bResult = false;
+      }
+    }
+  }
+done:
+  return bResult;
+}
+
+__forceinline void SetAt(ScatterTable<unsigned int, unsigned int> &arTable, const unsigned int &aKey,
+                         const unsigned int &aValue) {
+  unsigned int uiHash = HashOf(aKey);
+  NoOpPreviousValueFunctor kPrev;
+  while (!BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(&arTable, arTable.pTable, uiHash, aKey, aValue, kPrev))
+    BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(&arTable);
+}
+__forceinline void SetAt(ScatterTable<unsigned int, unsigned char> &arTable, const unsigned int &aKey,
+                         const unsigned char &aValue) {
+  unsigned int uiHash = HashOf(aKey);
+  NoOpPreviousValueFunctor kPrev;
+  while (!BSTScatterTableKernel_SetAt_uchar_NoOpPreviousValueFunctor(&arTable, arTable.pTable, uiHash, aKey, aValue, kPrev))
+    BSTScatterTableBase_Rehash_uint_uchar(&arTable);
+}
+
+struct GeometrySet {
+  struct Entry {
+    void *pKey;
+    Entry *pNext;
+  };
+  unsigned int uiPad;
+  unsigned int uiSize;
+  unsigned int uiFree;
+  unsigned int uiLastFree;
+  Entry *pEOL;
+  void *pAllocatorPad;
+  Entry *pTable;
+  void Clear();
+};
+extern void BSTScatterTableKernel_NoOpFunctor_BGSMod_Attachment_Mod_BSTSetKeyValuePolicy(GeometrySet::Entry *apKey, GeometrySet::Entry *apValue);
+inline void GeometrySet::Clear() {
+  if (pTable) {
+    Entry *pEntry = pTable;
+    for (unsigned int ui = uiSize; ui; ++pEntry) {
+      --ui;
+      if (pEntry->pNext) {
+        BSTScatterTableKernel_NoOpFunctor_BGSMod_Attachment_Mod_BSTSetKeyValuePolicy(pEntry, pEntry);
+        pEntry->pNext = 0;
+      }
+    }
+  } else {
+    uiSize = 0;
+  }
+  uiFree = uiSize;
+  uiLastFree = uiSize;
+}
+
+class BSInputEventReceiver;
+class BSInputEventQueue {
+public:
+  void RestartTimeCount(BSInputEventReceiver &arReceiver);
+};
+class BSInputEnableLayer {
+public:
+  unsigned int DecRef();
+  static void operator delete(void *apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
+  unsigned int uiLayerID;
+};
+template <> class BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount> {
+public:
+  void reset() {
+    BSInputEnableLayer *pOld = pPtr;
+    if (pOld) {
+      pPtr = 0;
+      if (!pOld->DecRef())
+        delete pOld;
+    }
+  }
+  BSInputEnableLayer *operator->() const { return pPtr; }
+  BSInputEnableLayer *pPtr;
+};
+typedef BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount> InputLayerPtr;
+namespace UserEvents {
+enum SENDER_ID { kSenderNone, kSenderGameplay, kSenderMenu, kSenderScript };
+}
+namespace BuildABot {
+void SetEnable(bool abEnabled);
+}
+class BSInputEnableManager {
+public:
+  bool AllocateNewLayer(InputLayerPtr &arpNewLayer, const char *asDebugName);
+
+private:
+  friend void BuildABot::SetEnable(bool);
+  void EnableUserEvent(unsigned int auiLayer, unsigned int auiUserEventFlags, bool abEnable,
+                       UserEvents::SENDER_ID aeSenderID);
+};
+
+namespace UIUtils {
+void PlayMenuSound(const char *apSoundNameA);
+}
+
+extern bool IAnimationGraphManagerHolder_HasAnimationGraphManager(const IAnimationGraphManagerHolder *self);
+extern void ImageSpaceEffectVatsTarget_ClearOverrideColor();
+
+namespace BuildABot {
+struct ModTreeNode {
+  ~ModTreeNode();
+  static void operator delete(void *apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
+};
+struct PreviewObject {
+  virtual ~PreviewObject();
+};
+namespace VATSHighlightUtils {
+void ClearHighlightedMod();
+}
+void InitializeAnimation(Actor &arRobot);
+void FillModSwapData(BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> &arReplacementA,
+                     const BGSListForm &arOriginalModList, const BGSListForm &arReplacementModList);
+} // namespace BuildABot
+
+struct ModPairVisitor {
+  TESForm **ppRemoval;
+};
+extern void BGSListForm_ForEachInList_lambda_64928907(TESForm *apList, ModPairVisitor &arVisitor);
+extern void BGSListForm_ForEachInList_lambda_d2a1c1bd(TESForm *apList, ModPairVisitor &arVisitor);
+struct RaceVisitor {};
+extern BSContainer::ForEachResult BuildABot_lambda_c21c5f34_operator_call(RaceVisitor *self, TESForm *apForm);
+
+extern bool BuildABot_bEnabled;
+extern ObjectRefHandle BuildABot_hBuildRobot;
+extern BuildABot::ModTreeNode *BuildABot_pModRootNode;
+extern void *BuildABot_pCurrentModNode;
+extern void *BuildABot_pPreviousMod;
+extern bool BuildABot_PreviousModSet;
+extern BuildABot::PreviewObject *BuildABot_pOriginalObjectInstanceExtra;
+extern bool BuildABot_QueueRevertMod;
+extern unsigned int BuildABot_OriginalCarryWeight;
+extern unsigned int BuildABot_OriginalHealth;
+extern void *BuildABot_pQueuedPreviewMod;
+extern bool BuildABot_QueuedPreviewMod;
+extern bool BuildABot_InitializedAnimation;
+extern GeometrySet BuildABot_SelectionDirectionalExcludedMods_at_8;
+extern GeometrySet BuildABot_SelectionExcludedMods_at_8;
+extern HeapArray<void *> BuildABot_ModAndIdxRemovedFromCurrentNodeA;
+extern InputLayerPtr BuildABot_spInputLayer;
+extern BSInputEventQueue *BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
+extern BSInputEventReceiver BuildABot_inputHandler;
+extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern ScatterTable<unsigned int, unsigned int> BuildABot_ModFormToRaceFormMap_at_8;
+extern BGSListForm *RobotWorkBench_RaceChangeList_pForm;
+extern BGSListForm *RobotWorkBench_ModRaceChangeList_pForm;
+extern HeapArray<BSTTuple<unsigned int, unsigned int> > BuildABot_CodsworthReplacementA;
+extern BGSListForm *RobotWorkBench_CodsworthOriginalModList_pForm;
+extern BGSListForm *RobotWorkBench_CodsworthReplacementModList_pForm;
+extern HeapArray<BSTTuple<unsigned int, unsigned int> > BuildABot_CurieReplacementA;
+extern BGSListForm *RobotWorkBench_CurieOriginalModList_pForm;
+extern BGSListForm *RobotWorkBench_CurieReplacementModList_pForm;
+extern HeapArray<BSTTuple<unsigned int, unsigned int> > BuildABot_ModExclusionA;
+extern BGSListForm *RobotWorkBench_ModExclusionList_pForm;
+extern BGSListForm *RobotWorkBench_ModExclusionRemovalList_pForm;
+extern HeapArray<BSTTuple<unsigned int, unsigned int> > BuildABot_DirectionalExclusionA;
+extern ScatterTable<unsigned int, unsigned char> BuildABot_AssignedModToIndexMap_at_8;
+extern const BGSListForm *RobotWorkBench_ModIndexAssignmentList_pForm;
+extern ScatterTable<unsigned int, unsigned int> BuildABot_EquipWeapFirstKeywords_at_8;
+extern const BGSListForm *RobotWorkBench_EquipWeapFirstKeywordList_pForm;
+
+inline Actor *AsActor(TESForm *apForm) {
+  return apForm->cFormType == 0x41 ? static_cast<Actor *>(apForm) : 0;
+}
+inline bool IsModOrList(const TESForm *apForm) {
+  if (!apForm) return false;
+  if (apForm->cFormType == 0x90) return true;
+  if (apForm->cFormType == 0x5e) return true;
+  return false;
+}
+
+// src: PC_PDB_2019 0x1409e6e20
+void BuildABot::SetEnable(bool abEnabled) {
+  BuildABot_bEnabled = abEnabled;
+  NiPointer<TESObjectREFR> sprobot;
+  BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(ObjectRefHandle(BuildABot_hBuildRobot), sprobot);
+  if (sprobot && AsActor(sprobot) &&
+      IAnimationGraphManagerHolder_HasAnimationGraphManager(static_cast<IAnimationGraphManagerHolder *>(sprobot.m_pObject)))
+    InitializeAnimation(*AsActor(sprobot));
+
+  if (!BuildABot_bEnabled) {
+    VATSHighlightUtils::ClearHighlightedMod();
+    delete BuildABot_pModRootNode;
+    BuildABot_pModRootNode = 0;
+    BuildABot_pCurrentModNode = 0;
+    BuildABot_pPreviousMod = 0;
+    BuildABot_PreviousModSet = false;
+    delete BuildABot_pOriginalObjectInstanceExtra;
+    BuildABot_pOriginalObjectInstanceExtra = 0;
+    BuildABot_QueueRevertMod = false;
+    BuildABot_OriginalCarryWeight = 0;
+    BuildABot_OriginalHealth = 0;
+    BuildABot_pQueuedPreviewMod = 0;
+    BuildABot_QueuedPreviewMod = false;
+    BuildABot_InitializedAnimation = false;
+    BuildABot_SelectionDirectionalExcludedMods_at_8.Clear();
+    BuildABot_SelectionExcludedMods_at_8.Clear();
+    BuildABot_ModAndIdxRemovedFromCurrentNodeA.clear();
+    ImageSpaceEffectVatsTarget_ClearOverrideColor();
+    UIUtils::PlayMenuSound("DLC01UIWorkshopRobotBuilderExit");
+    BuildABot_spInputLayer.reset();
+  } else {
+    UIUtils::PlayMenuSound("DLC01UIWorkshopRobotBuilderEnter");
+    BSTSingletonSDMBase_pinstanceS_BSInputEventQueue->RestartTimeCount(BuildABot_inputHandler);
+    BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->AllocateNewLayer(BuildABot_spInputLayer, "Build-A-Bot Input Layer");
+    BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableUserEvent(BuildABot_spInputLayer->uiLayerID, 0xffffffff, false, UserEvents::kSenderMenu);
+    BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableUserEvent(BuildABot_spInputLayer->uiLayerID, 8, true, UserEvents::kSenderMenu);
+    BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableUserEvent(BuildABot_spInputLayer->uiLayerID, 0x10, true, UserEvents::kSenderMenu);
+    BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableUserEvent(BuildABot_spInputLayer->uiLayerID, 0x100, false, UserEvents::kSenderMenu);
+  }
+
+  if (BuildABot_ModFormToRaceFormMap_at_8.empty()) {
+    BGSListForm *pRaceList = RobotWorkBench_RaceChangeList_pForm;
+    if (pRaceList) {
+      BGSListForm *pModLists = RobotWorkBench_ModRaceChangeList_pForm;
+      if (pModLists) {
+        unsigned int uiCount = pRaceList->QSizeOfArray();
+        for (unsigned int uiRace = 0; uiRace < uiCount; ++uiRace) {
+          TESForm *pRace = pRaceList->GetItemAtIndex(uiRace);
+          if (pRace) {
+            TESForm *pMods = pModLists->GetItemAtIndex(uiRace);
+            if (pMods && pMods->cFormType == 0x5e) {
+              unsigned int raceFormID = pRace->iFormID;
+              static_cast<BGSListForm *>(pMods)->ArrayOfForms.ForEach([&](TESForm *apMod) {
+                if (apMod && apMod->cFormType == 0x90) {
+                  unsigned int modFormID = apMod->iFormID;
+                  SetAt(BuildABot_ModFormToRaceFormMap_at_8, modFormID, raceFormID);
+                }
+              });
+            }
+          }
+        }
+      }
+    }
+  }
+
+  if (BuildABot_CodsworthReplacementA.empty()) {
+    const BGSListForm *pOriginal = RobotWorkBench_CodsworthOriginalModList_pForm;
+    if (pOriginal) {
+      const BGSListForm *pReplacement = RobotWorkBench_CodsworthReplacementModList_pForm;
+      if (pReplacement)
+        FillModSwapData(BuildABot_CodsworthReplacementA, *pOriginal, *pReplacement);
+    }
+  }
+  if (BuildABot_CurieReplacementA.empty()) {
+    const BGSListForm *pOriginal = RobotWorkBench_CurieOriginalModList_pForm;
+    if (pOriginal) {
+      const BGSListForm *pReplacement = RobotWorkBench_CurieReplacementModList_pForm;
+      if (pReplacement)
+        FillModSwapData(BuildABot_CurieReplacementA, *pOriginal, *pReplacement);
+    }
+  }
+
+  if (BuildABot_ModExclusionA.empty()) {
+    BGSListForm *pRemovalList = RobotWorkBench_ModExclusionList_pForm;
+    if (pRemovalList) {
+      BGSListForm *pExclusionList = RobotWorkBench_ModExclusionRemovalList_pForm;
+      if (pExclusionList) {
+        unsigned int uiCount = pRemovalList->QSizeOfArray();
+        for (unsigned int uiItem = 0; uiItem < uiCount; ++uiItem) {
+          TESForm *premovalListItem = pRemovalList->GetItemAtIndex(uiItem);
+          TESForm *pexclusionListItem = pExclusionList->GetItemAtIndex(uiItem);
+          if (IsModOrList(pexclusionListItem) && IsModOrList(premovalListItem)) {
+            if (premovalListItem->cFormType == 0x5e) {
+              static_cast<BGSListForm *>(premovalListItem)->ArrayOfForms.ForEach([&](TESForm *apRemoval) {
+                if (apRemoval && apRemoval->cFormType == 0x90) {
+                  if (pexclusionListItem->cFormType == 0x90) {
+                    BuildABot_ModExclusionA.push_back(BSTTuple<unsigned int, unsigned int>(
+                        apRemoval->iFormID, pexclusionListItem->iFormID));
+                  } else {
+                    ModPairVisitor kVisitor = {&apRemoval};
+                    BGSListForm_ForEachInList_lambda_64928907(pexclusionListItem, kVisitor);
+                  }
+                }
+              });
+            } else if (pexclusionListItem->cFormType == 0x90) {
+              BuildABot_ModExclusionA.push_back(BSTTuple<unsigned int, unsigned int>(
+                  premovalListItem->iFormID, pexclusionListItem->iFormID));
+            } else {
+              ModPairVisitor kVisitor = {&premovalListItem};
+              BGSListForm_ForEachInList_lambda_d2a1c1bd(pexclusionListItem, kVisitor);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  if (BuildABot_DirectionalExclusionA.empty()) {
+    BuildABot_ModExclusionA.ForEach([&](BSTTuple<unsigned int, unsigned int> aPair) {
+      if (BuildABot_ModExclusionA.Find(BSTTuple<unsigned int, unsigned int>(aPair.second, aPair.first)) == -1)
+        BuildABot_DirectionalExclusionA.Add(aPair);
+    });
+  }
+
+  if (BuildABot_AssignedModToIndexMap_at_8.empty()) {
+    const BGSListForm *pList = RobotWorkBench_ModIndexAssignmentList_pForm;
+    if (pList) {
+      for (unsigned int ui = 0; ui < pList->QSizeOfArray(); ++ui) {
+        const TESForm *pItem = pList->GetItemAtIndex(ui);
+        if (IsModOrList(pItem)) {
+          auto kInsert = [&](const TESForm *apMod) {
+            unsigned int modFormID = apMod->iFormID;
+            SetAt(BuildABot_AssignedModToIndexMap_at_8, modFormID, static_cast<unsigned char>(ui));
+          };
+          if (pItem->cFormType == 0x90) {
+            kInsert(pItem);
+          } else {
+            const HeapArray<TESForm *> &rForms = static_cast<const BGSListForm *>(pItem)->ArrayOfForms;
+            for (HeapArray<TESForm *>::const_iterator it = rForms.begin(), kEnd = rForms.end(); it != kEnd; ++it) {
+              const TESForm *pMod = *it;
+              if (pMod && pMod->cFormType == 0x90)
+                kInsert(pMod);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  if (BuildABot_EquipWeapFirstKeywords_at_8.empty()) {
+    const BGSListForm *pList = RobotWorkBench_EquipWeapFirstKeywordList_pForm;
+    if (pList) {
+      RaceVisitor kVisitor;
+      for (HeapArray<TESForm *>::const_iterator it = pList->ArrayOfForms.begin(), kEnd = pList->ArrayOfForms.end();
+           it != kEnd; ++it) {
+        if (BuildABot_lambda_c21c5f34_operator_call(&kVisitor, *it) == BSContainer::kStop)
+          break;
+      }
+    }
+  }
+}
+}   // namespace ns_BuildABot_SetEnable
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1409e89c0
 namespace ns_BuildABot_VATSHighlightUtils_SetHightlightedAvObject {
@@ -97,306 +669,440 @@ void BuildABot::VATSHighlightUtils::SetHightlightedAvObject(NiAVObject* apObject
 }
 }   // namespace ns_BuildABot_VATSHighlightUtils_SetHightlightedAvObject
 
-// @f4 0x1409e8be0
-namespace ns_BuildABot_VATSHighlightUtils_UpdateGeometry {
+// @f4 0x1409e8e80
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BuildABot_BuildModTree {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
 class NiAVObject;
-class TESObjectREFR;
 class BSExtraData;
-class BGSObjectInstanceExtra;
-namespace BGSMod {
-namespace Attachment {
-class Mod;
-}
-} // namespace BGSMod
+class TESActorBase;
 
-template <class A, class B> struct BSTTuple {
-  A first;
-  B second;
-  BSTTuple() {}
-  BSTTuple(const A &a, const B &b) : first(a), second(b) {}
-};
-typedef BSTTuple<const BGSMod::Attachment::Mod *, unsigned char> ModAndIndex;
-
-template <int I, int J> class BSUntypedPointerHandle {
+class BSHandleRefObject
+{
 public:
-  BSUntypedPointerHandle() {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
-  unsigned int iBits;
-};
-template <class T, class Handle> class BSPointerHandle : public Handle {};
-typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis() throw();
-  void DecRefCount() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)) & 0x3ff) == 0)
-      DeleteThis();
-  }
-  void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
-  unsigned int uiRefCount;
-};
-
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
+    void DecRef()
+    {
+        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+            DeleteThis();
     }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
+
+    long refCount;
 };
 
-class HandleManager;
-template <class T, class Manager> class BSPointerHandleManagerInterface {
+class BSReadWriteLock
+{
 public:
-  static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle,
-                              NiPointer<T> &spSmartPointerOut);
-};
-template <class Handle> class BSPointerHandleManager {
-public:
-  struct Entry {
-    unsigned int iHandleEntryBits;
-    NiPointer<BSHandleRefObject> spPointer;
-  };
-};
-extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+    void LockForRead();
+    void UnlockRead();
 
-class BSReadWriteLock {
-public:
-  void LockForRead() throw();
-  void UnlockRead() throw();
-  unsigned owningThread;
-  volatile unsigned lockCount;
-};
-class BSAutoReadLock {
-public:
-  explicit BSAutoReadLock(BSReadWriteLock &arLock) : pLock(&arLock) { pLock->LockForRead(); }
-  ~BSAutoReadLock() {
-    if (pLock)
-      pLock->UnlockRead();
-  }
-  BSReadWriteLock *pLock;
-};
-class BaseExtraList {
-public:
-  BSExtraData *GetExtraData(unsigned char acType) const throw();
-  void *pHead;
-  void *pTail;
-  void *pFlags;
-};
-class ExtraDataList {
-public:
-  void *pRefCount;
-  BaseExtraList kExtraData;
-  mutable BSReadWriteLock kLock;
-  BSExtraData *GetExtraData(unsigned char acType) const {
-    BSAutoReadLock kLocker(kLock);
-    return kExtraData.GetExtraData(acType);
-  }
+    volatile int iWriterThread;
+    volatile int iLock;
 };
 
-class TESForm {
+class BSAutoReadLock
+{
 public:
-  virtual ~TESForm();
-  virtual void Form1(); virtual void Form2(); virtual void Form3(); virtual void Form4();
-  virtual void Form5(); virtual void Form6(); virtual void Form7(); virtual void Form8();
-  virtual void Form9(); virtual void Form10(); virtual void Form11(); virtual void Form12();
-  virtual void Form13(); virtual void Form14(); virtual void Form15(); virtual void Form16();
-  virtual void Form17(); virtual void Form18(); virtual void Form19(); virtual void Form20();
-  virtual void Form21(); virtual void Form22(); virtual void Form23(); virtual void Form24();
-  virtual void Form25(); virtual void Form26(); virtual void Form27(); virtual void Form28();
-  virtual void Form29(); virtual void Form30(); virtual void Form31(); virtual void Form32();
-  virtual void Form33(); virtual void Form34(); virtual void Form35(); virtual void Form36();
-  virtual void Form37(); virtual void Form38(); virtual void Form39(); virtual void Form40();
-  virtual void Form41(); virtual void Form42(); virtual void Form43(); virtual void Form44();
-  virtual void Form45(); virtual void Form46(); virtual void Form47(); virtual void Form48();
-  virtual void Form49(); virtual void Form50(); virtual void Form51(); virtual void Form52();
-  virtual void Form53(); virtual void Form54(); virtual void Form55(); virtual void Form56();
-  virtual void Form57(); virtual void Form58(); virtual void Form59(); virtual void Form60();
-  virtual void Form61(); virtual void Form62(); virtual void Form63(); virtual void Form64();
-  virtual void Form65(); virtual void Form66(); virtual void Form67(); virtual void Form68();
-  virtual void Form69(); virtual void Form70(); virtual void Form71(); virtual void Form72();
-  virtual void Form73(); virtual void Form74(); virtual void Form75(); virtual void Form76();
-  virtual void Form77(); virtual void Form78(); virtual void Form79(); virtual void Form80();
-  virtual void Form81(); virtual void Form82(); virtual void Form83(); virtual void Form84();
-  virtual void Form85(); virtual void Form86(); virtual void Form87(); virtual void Form88();
-  virtual void Form89(); virtual void Form90(); virtual void Form91(); virtual void Form92();
-  virtual void Form93(); virtual void Form94(); virtual void Form95(); virtual void Form96();
-  virtual void Form97(); virtual void Form98(); virtual void Form99(); virtual void Form100();
-  virtual void Form101(); virtual void Form102(); virtual void Form103(); virtual void Form104();
-  virtual void Form105(); virtual void Form106(); virtual void Form107(); virtual void Form108();
-  virtual void Form109(); virtual void Form110(); virtual void Form111(); virtual void Form112();
-  virtual void Form113(); virtual void Form114(); virtual void Form115(); virtual void Form116();
-  virtual void Form117(); virtual void Form118(); virtual void Form119(); virtual void Form120();
-  virtual void Form121(); virtual void Form122(); virtual void Form123(); virtual void Form124();
-  virtual void Form125(); virtual void Form126(); virtual void Form127(); virtual void Form128();
-  virtual void Form129(); virtual void Form130(); virtual void Form131(); virtual void Form132();
-  virtual void Form133(); virtual void Form134(); virtual void Form135(); virtual void Form136();
-  virtual void Form137(); virtual void Form138(); virtual void Form139();
-  char formData[0x18];
-};
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-  virtual NiAVObject *Get3D() const;
-  char refData[0x100 - 0x30];
-  ExtraDataList *pExtraList;
-};
-
-template <class T, class Manager>
-inline bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
-    const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut) {
-  const unsigned int iBits = aHandle.iBits;
-  if (iBits) {
-    const unsigned int iIndex = iBits & 0x1fffff;
-    const unsigned int iAge = iBits & 0x3e00000;
-    BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
-    if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
-      spSmartPointerOut = 0;
+    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
+    ~BSAutoReadLock()
+    {
+        if (pLock)
+            pLock->UnlockRead();
     }
-  } else {
-    spSmartPointerOut = 0;
-  }
-  return spSmartPointerOut.m_pObject != 0;
+
+    BSReadWriteLock* pLock;
+};
+
+class BaseExtraList
+{
+public:
+    BSExtraData* GetExtraData(unsigned char aeType) const;
+
+    void* pHead;
+    void* pTail;
+    void* pPresence;
+};
+
+class ExtraDataList
+{
+public:
+    TESActorBase* GetLevCreaOriginalBase() const;
+
+    void* pVTable;
+    BaseExtraList kExtraData;
+    BSReadWriteLock kExtraRWLock;
+};
+
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005();
+    virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009(); virtual void v010();
+    virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015();
+    virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020();
+    virtual void v021(); virtual void v022(); virtual void v023(); virtual void v024(); virtual void v025();
+    virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029(); virtual void v030();
+    virtual void v031(); virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035();
+    virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039(); virtual void v040();
+    virtual void v041(); virtual void v042(); virtual void v043(); virtual void v044(); virtual void v045();
+    virtual void v046(); virtual void v047(); virtual void v048(); virtual void v049(); virtual void v050();
+    virtual void v051(); virtual void v052(); virtual void v053(); virtual void v054(); virtual void v055();
+    virtual void v056(); virtual void v057(); virtual void v058(); virtual void v059(); virtual void v060();
+    virtual void v061(); virtual void v062(); virtual void v063(); virtual void v064(); virtual void v065();
+    virtual void v066(); virtual void v067(); virtual void v068(); virtual void v069(); virtual void v070();
+    virtual void v071(); virtual void v072(); virtual void v073(); virtual void v074(); virtual void v075();
+    virtual void v076(); virtual void v077(); virtual void v078(); virtual void v079(); virtual void v080();
+    virtual void v081(); virtual void v082(); virtual void v083(); virtual void v084(); virtual void v085();
+    virtual void v086(); virtual void v087(); virtual void v088(); virtual void v089(); virtual void v090();
+    virtual void v091(); virtual void v092(); virtual void v093(); virtual void v094(); virtual void v095();
+    virtual void v096(); virtual void v097(); virtual void v098(); virtual void v099(); virtual void v100();
+    virtual void v101(); virtual void v102(); virtual void v103(); virtual void v104(); virtual void v105();
+    virtual void v106(); virtual void v107(); virtual void v108(); virtual void v109(); virtual void v110();
+    virtual void v111(); virtual void v112(); virtual void v113(); virtual void v114(); virtual void v115();
+    virtual void v116(); virtual void v117(); virtual void v118(); virtual void v119(); virtual void v120();
+    virtual void v121(); virtual void v122(); virtual void v123(); virtual void v124(); virtual void v125();
+    virtual void v126(); virtual void v127(); virtual void v128(); virtual void v129(); virtual void v130();
+    virtual void v131(); virtual void v132(); virtual void v133(); virtual void v134(); virtual void v135();
+    virtual void v136(); virtual void v137(); virtual void v138(); virtual void v139();
+    virtual NiAVObject* Get3D() const;
+
+    uint64_t uiPad08;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t usPad18;
+    uint8_t cFormType;
+    uint8_t ucPad1b;
+    uint32_t uiPad1c;
+
+    bool GetFlag7() const { return (iFormFlags >> 7) & 1; }
+};
+
+namespace BGSMod
+{
+    namespace Attachment
+    {
+        class Mod : public TESForm
+        {
+        };
+    }
 }
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAllocBase {
-  ScrapHeap *heap;
-  BSTObjectArenaScrapAllocBase() throw();
-};
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
-template <class T, class Alloc, unsigned N> class BSTObjectArena : public Alloc {
+class BGSObjectInstanceExtra
+{
 public:
-  struct Page {
-    T values[N];
-    Page *next;
-  };
-  Page *head;
-  Page **appendLink;
-  Page *tail;
-  Page *freePages;
-  T *back;
-  T *front;
-  unsigned count;
-  BSTObjectArena()
-      : head(0), appendLink(&head), tail(0), freePages(0), back(0), front(0), count(0) {}
-  ~BSTObjectArena() throw();
+    unsigned int RemoveMod(const BGSMod::Attachment::Mod* apMod, unsigned char aucAttachIndex);
 };
-typedef BSTObjectArena<ModAndIndex, BSTObjectArenaScrapAlloc, 32> ModArena;
 
-class BSScrapArrayAllocator {
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
 public:
-  ScrapHeap *pScrapHeap;
-  void *pBuffer;
-  unsigned uiAllocSize;
-  BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
-  void Deallocate() throw();
+    char pad30[0xe0 - 0x30];
+    TESForm* pObjectReference;
+    char padE8[0x100 - 0xe8];
+    ExtraDataList* spExtraList;
 };
-extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
-extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase *, void *, unsigned, unsigned) throw();
-extern const void *BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
+
+class Actor : public TESObjectREFR
+{
 public:
-  explicit BSScrapArray(unsigned reserve) {
-    BSTArrayBase_ctor(this);
-    struct Functor {
-      const void *const *methods;
-      BSScrapArrayAllocator *allocator;
+    void CastPermanentMagic(bool abForceAdd, bool abInitial);
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer(T* apObject = 0) : m_pObject(apObject) {}
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRef();
+    }
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+template <class T>
+class BSPointerHandle
+{
+public:
+    unsigned int uiHandle;
+};
+
+__declspec(noalias) bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle<TESObjectREFR>& arHandle, NiPointer<TESObjectREFR>& arSmartPointer);
+
+template <class A, class B>
+struct BSTTuple
+{
+    A first;
+    B second;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    __forceinline BSTArray() {}
+    __forceinline ~BSTArray()
+    {
+        if (data)
+        {
+            Allocator::Deallocate();
+            size = 0;
+        }
+    }
+
+    __forceinline void RemoveAt(uint32_t auiIndex)
+    {
+        if (size == 1)
+        {
+            if (data)
+                size = 0;
+        }
+        else
+        {
+            MoveItems(data, auiIndex, auiIndex + 1, size - auiIndex - 1, sizeof(T));
+            --size;
+        }
+    }
+
+    T& operator[](uint32_t auiIndex) { return ((T*)data)[auiIndex]; }
+};
+
+typedef BSTTuple<const BGSMod::Attachment::Mod*, unsigned char> ModAndIdx;
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+{
+};
+
+typedef BSScrapArray<ModAndIdx> ModAndIdxArray;
+
+struct ModIndexCollector
+{
+    bool* pbDummy;
+    ModAndIdxArray** ppModAndIdxA;
+};
+
+struct ModIndexVisitor
+{
+    ModIndexCollector* pCollector;
+};
+
+class BGSObjectInstanceExtra_ForEachModIndexData_lambda_89f2ec48_ : public BGSObjectInstanceExtra
+{
+public:
+    void BGSObjectInstanceExtra_ForEachModIndexData_lambda_89f2ec48(ModIndexVisitor& arVisitor);
+};
+
+extern BSPointerHandle<TESObjectREFR> BuildABot_hBuildRobot;
+extern TESForm* RobotWorkBench_Codsworth_pForm;
+extern TESActorBase* RobotWorkBench_Curie_pForm;
+extern const BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> BuildABot_CodsworthReplacementA;
+extern const BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> BuildABot_CurieReplacementA;
+
+namespace BuildABot
+{
+    class ModTreeNode
+    {
+    public:
+        static ModTreeNode* BuildModTree(ModAndIdxArray& arModAndIdxA);
+        static bool AddNodesFor3DConnectPoints(ModTreeNode& arRoot, NiAVObject* apRoot3D);
     };
-    Functor functor = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, this};
-    BSTArrayBase_InitialReserve(this, &functor, reserve, sizeof(T));
-  }
-  ~BSScrapArray() {
-    if (pBuffer) {
-      Deallocate();
-      size = 0;
+
+    extern ModTreeNode* BuildABot_pModRootNode;
+
+    bool SwapMods(TESObjectREFR& arRobot, ModAndIdxArray& arModAndIdxA, const BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator>& arModSwapA);
+    void SwapRace(TESObjectREFR& arRobot);
+    void UpdateActorModEffects(Actor& arActor);
+    void UpdateSelectionExcludedMods();
+
+// src: PC_PDB_2019 0x1409e8e80
+void BuildModTree()
+{
+    BSPointerHandle<TESObjectREFR> hrobot = BuildABot_hBuildRobot;
+    NiPointer<TESObjectREFR> sprobot;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(hrobot, sprobot);
+
+    BGSObjectInstanceExtra* pinstanceExtra;
+    {
+        ExtraDataList* plist = sprobot->spExtraList;
+        BSAutoReadLock locker(&plist->kExtraRWLock);
+        pinstanceExtra = (BGSObjectInstanceExtra*)plist->kExtraData.GetExtraData(0x35);
     }
-    BSTArrayBase_dtor(this);
-  }
-};
 
-namespace BuildABot {
-class ModTreeNode;
-void CollectModsUnderNode(const ModTreeNode &arModNode, BSScrapArray<ModAndIndex> &arModAndIdxA) throw();
-namespace VATSHighlightUtils {
-void ClearHighlightedMod() throw();
-bool UpdateGeometry(const BGSMod::Attachment::Mod *apSelectedMod, unsigned char ucModIndex);
+    if (!BuildABot_pModRootNode && pinstanceExtra)
+    {
+        ModAndIdxArray modAndIdxA;
+        ModAndIdxArray* pmodAndIdxA = &modAndIdxA;
+        bool bdummy = false;
+        ModIndexCollector collector = { &bdummy, &pmodAndIdxA };
+        ModIndexVisitor visitor = { &collector };
+        ((BGSObjectInstanceExtra_ForEachModIndexData_lambda_89f2ec48_*)pinstanceExtra)->BGSObjectInstanceExtra_ForEachModIndexData_lambda_89f2ec48(visitor);
+
+        bool bswapped = false;
+        if (RobotWorkBench_Codsworth_pForm && RobotWorkBench_Codsworth_pForm == sprobot->pObjectReference)
+            bswapped = SwapMods(*sprobot, modAndIdxA, BuildABot_CodsworthReplacementA);
+        else
+        {
+            TESActorBase* pbase = RobotWorkBench_Curie_pForm;
+            if (pbase && pbase == sprobot->spExtraList->GetLevCreaOriginalBase())
+                bswapped = SwapMods(*sprobot, modAndIdxA, BuildABot_CurieReplacementA);
+        }
+
+        for (int i = (int)modAndIdxA.size - 1; i >= 0; --i)
+        {
+            const BGSMod::Attachment::Mod* pmod = modAndIdxA[i].first;
+            if (pmod && pmod->GetFlag7())
+            {
+                pinstanceExtra->RemoveMod(pmod, modAndIdxA[i].second);
+                modAndIdxA.RemoveAt(i);
+            }
+        }
+
+        BuildABot_pModRootNode = ModTreeNode::BuildModTree(modAndIdxA);
+        if (BuildABot_pModRootNode)
+            ModTreeNode::AddNodesFor3DConnectPoints(*BuildABot_pModRootNode, sprobot->Get3D());
+        UpdateSelectionExcludedMods();
+        if (bswapped)
+        {
+            SwapRace(*sprobot);
+            Actor* pactor = sprobot->cFormType == 0x41 ? (Actor*)(TESObjectREFR*)sprobot : 0;
+            if (pactor)
+            {
+                UpdateActorModEffects(*pactor);
+                pactor->CastPermanentMagic(true, true);
+            }
+        }
+    }
 }
-} // namespace BuildABot
-
-struct ExcludedModTable {
-  unsigned pad0;
-  unsigned capacity;
-  unsigned freeCount;
-  bool empty() const { return capacity - freeCount == 0; }
-};
-extern ExcludedModTable BuildABot_SelectionExcludedMods_at_8;
-extern ObjectRefHandle BuildABot_hBuildRobot;
-extern BuildABot::ModTreeNode *BuildABot_pModRootNode;
-
-struct ExcludeCurrentMods {
-  BSScrapArray<ModAndIndex> &currentModsAndIndx;
-  ModArena &selectionExcludedMods;
-  ExcludeCurrentMods(BSScrapArray<ModAndIndex> &arModAndIdxA, ModArena &arExcluded)
-      : currentModsAndIndx(arModAndIdxA), selectionExcludedMods(arExcluded) {}
-};
-struct ExcludeCurrentModsRef {
-  const ExcludeCurrentMods *functor;
-  ExcludeCurrentModsRef(const ExcludeCurrentMods &arFunctor) : functor(&arFunctor) {}
-};
-extern void BSTScatterTableBase_ForEachImpl_BuildABot(ExcludedModTable *, const ExcludeCurrentModsRef &) throw();
-
-struct HighlightModGeometry {
-  ModAndIndex mod;
-  BGSObjectInstanceExtra *extra;
-  bool *geometryHighlighted;
-  ModArena *selectionExcludedMods;
-  HighlightModGeometry(const BGSMod::Attachment::Mod *apMod, unsigned char ucIndex,
-                       BGSObjectInstanceExtra *apExtra, bool &arHighlighted, ModArena &arExcluded)
-      : mod(apMod, ucIndex), extra(apExtra), geometryHighlighted(&arHighlighted), selectionExcludedMods(&arExcluded) {}
-};
-extern void BSVisit_TraverseScenegraphGeometries_lambda_87b840ec(NiAVObject *, const HighlightModGeometry &) throw();
-
-// src: PC_PDB_2019 0x1409e8be0
-bool BuildABot::VATSHighlightUtils::UpdateGeometry(const BGSMod::Attachment::Mod *apSelectedMod,
-                                                   unsigned char ucModIndex) {
-  bool geometryHighlighted = false;
-  ClearHighlightedMod();
-  NiPointer<TESObjectREFR> sprobot;
-  BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
-      ObjectRefHandle(BuildABot_hBuildRobot), sprobot);
-  BGSObjectInstanceExtra *extra =
-      reinterpret_cast<BGSObjectInstanceExtra *>(sprobot->pExtraList->GetExtraData(0x35));
-  ModArena selectionExcludedMods;
-  if (!BuildABot_SelectionExcludedMods_at_8.empty()) {
-    BSScrapArray<ModAndIndex> currentModsAndIndx(20);
-    CollectModsUnderNode(*BuildABot_pModRootNode, currentModsAndIndx);
-    BSTScatterTableBase_ForEachImpl_BuildABot(&BuildABot_SelectionExcludedMods_at_8,
-                  ExcludeCurrentModsRef(ExcludeCurrentMods(currentModsAndIndx, selectionExcludedMods)));
-  }
-  BSVisit_TraverseScenegraphGeometries_lambda_87b840ec(sprobot->Get3D(), HighlightModGeometry(apSelectedMod, ucModIndex, extra,
-                                                        geometryHighlighted, selectionExcludedMods));
-  return geometryHighlighted;
 }
-}   // namespace ns_BuildABot_VATSHighlightUtils_UpdateGeometry
+}   // namespace ns_BuildABot_BuildModTree
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x1409ea780
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BuildABot_UpdateActorModEffects {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+class TESBoundObject : public TESForm {};
+void BSReadWriteLock_LockForWrite(void*);
+void BSReadWriteLock_UnlockWrite(void*);
+bool BaseExtraList_RemoveExtra_uchar(void*, uint8_t);
+struct WriteGuard {
+    void* held;
+    WriteGuard(void* lock) : held(lock) { BSReadWriteLock_LockForWrite(held); }
+    ~WriteGuard() { if (held) BSReadWriteLock_UnlockWrite(held); }
+};
+struct ExtraDataList {
+    void remove(uint8_t kind) { WriteGuard guard(lock()); BaseExtraList_RemoveExtra_uchar(entries(), kind); }
+    void* entries() { return (uint8_t*)this + 8; }
+    void* lock() { return (uint8_t*)this + 0x20; }
+};
+struct Actor {
+    TESBoundObject* object() { return *(TESBoundObject**)((uint8_t*)this + 0xe0); }
+    ExtraDataList* extra() { return *(ExtraDataList**)((uint8_t*)this + 0x100); }
+};
+struct FormList : BSTArrayHeapAllocator, BSTArrayBase {
+    bool empty() const { return size == 0; }
+    TESForm** begin() const { return empty() ? 0 : static_cast<TESForm**>(data); }
+    TESForm** end() const { return empty() ? 0 : static_cast<TESForm**>(data) + size; }
+};
+struct InstanceData {
+    FormList* items() { return *(FormList**)((uint8_t*)this + 0x10); }
+};
+template<class T> struct BSScrapArray : BSScrapArrayAllocator, BSTArrayBase {
+    ~BSScrapArray() {
+        if (data) {
+            Deallocate();
+            size = 0;
+        }
+    }
+    T* appendSlot() {
+        uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(this), capacity, sizeof(T));
+        if (index != 0xffffffffu) {
+            T* slot = static_cast<T*>(data) + index;
+            return slot;
+        }
+        return 0;
+    }
+};
+typedef BSScrapArray<TESBoundObject*> ItemArray;
+struct Visitor {
+    TESForm** item;
+    ItemArray* array;
+    bool* found;
+};
+extern uint8_t BuildABot_EquipWeapFirstKeywords_at_8[];
+extern uint8_t BuildABot_InitializedAnimation;
+extern uint8_t BuildABot_bQueueAnimInit;
+extern void* BuildABot_AnimLoadFormBuffer_Buffer_pBuffer;
+extern void* BuildABot_AnimLoadFormBuffer_Buffer_pScrapHeap;
+extern uint32_t BuildABot_AnimLoadFormBuffer_Buffer_uiSize;
+extern void* BuildABot_AnimLoadFormBuffer_iBufferSize;
+bool BaseExtraList_RemoveExtra_uchar(void*, uint8_t);
+InstanceData* ExtraDataList_CreateInstanceData(ExtraDataList*, TESBoundObject*, bool);
+InstanceData* ExtraDataList_GetInstanceData(ExtraDataList*);
+bool TESContainer_ContainerCanHoldForm(const TESForm*);
+void TESObjectREFR_InitLeveledItems(Actor*);
+void BuildABot_RemoveInstanceDataEffects(Actor&);
+bool BuildABot_DoesEquipWeaponHaveOrderHint(const Actor&);
+void BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_5340594c(ItemArray*, Actor**);
+void BSTScatterTableBase_ForEachImpl_lambda_a2667641(void*, Visitor**);
+void BSReadWriteLock_LockForWrite(void*);
+void BSReadWriteLock_UnlockWrite(void*);
+void ScrapHeap_Deallocate(void*, void*);
+
+void BuildABot_UpdateActorModEffects(Actor& arRobot) {
+    bool hadOrderHint = BuildABot_DoesEquipWeaponHaveOrderHint(arRobot);
+    BuildABot_RemoveInstanceDataEffects(arRobot);
+    arRobot.extra()->remove(0xba);
+    ExtraDataList_CreateInstanceData(arRobot.extra(), arRobot.object(), true);
+    TESObjectREFR_InitLeveledItems(&arRobot);
+    InstanceData* instance = ExtraDataList_GetInstanceData(arRobot.extra());
+    if (!instance || !instance->items()) return;
+    FormList* list = instance->items();
+    ItemArray forcedInvItemA;
+    for (TESForm* item : *list) {
+        if (item && TESContainer_ContainerCanHoldForm(item)) {
+            bool found = false;
+            if (item->cFormType == 0x2b) {
+                Visitor visit = { &item, &forcedInvItemA, &found };
+                Visitor* visitor = &visit;
+                BSTScatterTableBase_ForEachImpl_lambda_a2667641(BuildABot_EquipWeapFirstKeywords_at_8, &visitor);
+                if (found) continue;
+            }
+            TESBoundObject** slot = forcedInvItemA.appendSlot();
+            if (slot) *slot = static_cast<TESBoundObject*>(item);
+        }
+    }
+    {
+        Actor* actor = &arRobot;
+        BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_5340594c(&forcedInvItemA, &actor);
+    }
+    if (hadOrderHint != BuildABot_DoesEquipWeaponHaveOrderHint(arRobot)) {
+        BuildABot_bQueueAnimInit = 1;
+        ScrapHeap_Deallocate(BuildABot_AnimLoadFormBuffer_Buffer_pScrapHeap, BuildABot_AnimLoadFormBuffer_Buffer_pBuffer);
+        BuildABot_AnimLoadFormBuffer_Buffer_pBuffer = 0;
+        BuildABot_AnimLoadFormBuffer_Buffer_pScrapHeap = 0;
+        BuildABot_AnimLoadFormBuffer_Buffer_uiSize = 0;
+        BuildABot_AnimLoadFormBuffer_iBufferSize = 0;
+        BuildABot_InitializedAnimation = 0;
+    }
+}
+}   // namespace ns_BuildABot_UpdateActorModEffects
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1409eb680
 namespace ns_BuildABot_UpdateRobotAndModTreeSelection {
@@ -660,11 +1366,11 @@ struct NiAVObject {
 struct BSFadeNode {
   void UpdateGeomArray(int);
 };
-struct ChunkQueue_1409f2ab0 : ChunkQueue<NiAVObject *> {
-  ~ChunkQueue_1409f2ab0();
+struct ChunkQueueCopy : ChunkQueue<NiAVObject *> {
+  ~ChunkQueueCopy();
 };
-struct ChunkQueue_1409f2980 : ChunkQueue<BSFadeNode *> {
-  ~ChunkQueue_1409f2980();
+struct LocalChunkQueue : ChunkQueue<BSFadeNode *> {
+  ~LocalChunkQueue();
 };
 class BGSObjectInstanceExtra;
 namespace BGSMod {
@@ -681,16 +1387,16 @@ typedef BSTTuple<const BGSMod::Attachment::Mod *, unsigned char> ModAndIndex;
 struct CollectModNodes {
   BGSObjectInstanceExtra *&extra;
   const ModAndIndex &mod;
-  ChunkQueue_1409f2ab0 &geometry;
-  ChunkQueue_1409f2980 &fadeNodes;
+  ChunkQueueCopy &geometry;
+  LocalChunkQueue &fadeNodes;
 };
 void BSVisit_TraverseScenegraphAVObjects_lambda_0d46497f(NiAVObject *, const CollectModNodes &);
 // src: PC_PDB_2019 0x1409eb8a0
 void DetachMod3d(NiAVObject *ap3d,
                  BGSObjectInstanceExtra *apObjectInstanceExtra,
                  const ModAndIndex &arModAndIdx) {
-  ChunkQueue_1409f2ab0 modGeomA;
-  ChunkQueue_1409f2980 fadeNodeA;
+  ChunkQueueCopy modGeomA;
+  LocalChunkQueue fadeNodeA;
   {
     CollectModNodes visitor = {apObjectInstanceExtra, arModAndIdx, modGeomA,
                                fadeNodeA};
@@ -705,6 +1411,570 @@ void DetachMod3d(NiAVObject *ap3d,
 }
 } // namespace BuildABot
 }   // namespace ns_BuildABot_DetachMod3d
+
+// @f4 0x1409ebba0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BuildABot_SwapMods {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+class NiAVObject;
+class BSExtraData;
+class TESObjectCELL;
+struct LOADED_REF_DATA;
+class BGSInventoryList;
+
+namespace BSCRC32 {
+    void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
+}
+
+// TESForm::GetFormByNumericID (non-virtual static, not yet declared in TESForm.h)
+TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
+
+template <class A, class B>
+struct BSTTuple {
+    BSTTuple(const A& a, const B& b) : first(a), second(b) {}
+    BSTTuple(const BSTTuple& r) : first(r.first), second(r.second) {}
+
+    A first;
+    B second;
+};
+
+class BSReadWriteLock {
+public:
+    void LockForRead();
+    void UnlockRead();
+
+    int32_t iWriterThread;
+    int32_t iLock;
+};
+
+class BSAutoReadLock {
+public:
+    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
+    ~BSAutoReadLock() {
+        if (pLock) {
+            pLock->UnlockRead();
+        }
+    }
+
+    BSReadWriteLock* pLock;
+};
+
+class BaseExtraList {
+public:
+    BSExtraData* GetExtraData(unsigned char aeType) const;
+
+    void* pHead;
+    void* pTail;
+    void* pPresence;
+};
+
+class ExtraDataList {
+public:
+    void* pVTable;
+    BaseExtraList kExtraData;
+    BSReadWriteLock kExtraRWLock;
+};
+
+namespace BGSMod {
+    namespace Attachment {
+        class Mod : public TESForm {};
+    }
+}
+
+class BGSObjectInstanceExtra {
+public:
+    unsigned int RemoveMod(const BGSMod::Attachment::Mod* apMod, unsigned char aucAttachIndex);
+    void AddMod(const BGSMod::Attachment::Mod& arMod, unsigned char aucAttachIndex, unsigned char aucRank, bool abRemoveRankZero);
+};
+
+class BSHandleRefObject : public NiRefObject {};
+
+struct OBJ_REFR {
+    NiPoint3 Angle;
+    float fAnglePad;
+    NiPoint3 Location;
+    float fLocationPad;
+    void* pObjectReference;
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+public:
+    virtual void RefrVirtual4A();
+    virtual void RefrVirtual4B();
+    virtual void RefrVirtual4C();
+    virtual void RefrVirtual4D();
+    virtual void RefrVirtual4E();
+    virtual void RefrVirtual4F();
+    virtual void RefrVirtual50();
+    virtual void RefrVirtual51();
+    virtual void RefrVirtual52();
+    virtual void RefrVirtual53();
+    virtual void RefrVirtual54();
+    virtual void RefrVirtual55();
+    virtual void RefrVirtual56();
+    virtual void RefrVirtual57();
+    virtual void RefrVirtual58();
+    virtual void RefrVirtual59();
+    virtual void RefrVirtual5A();
+    virtual void RefrVirtual5B();
+    virtual void RefrVirtual5C();
+    virtual void RefrVirtual5D();
+    virtual void RefrVirtual5E();
+    virtual void RefrVirtual5F();
+    virtual void RefrVirtual60();
+    virtual void RefrVirtual61();
+    virtual void RefrVirtual62();
+    virtual void RefrVirtual63();
+    virtual void RefrVirtual64();
+    virtual void RefrVirtual65();
+    virtual void RefrVirtual66();
+    virtual void RefrVirtual67();
+    virtual void RefrVirtual68();
+    virtual void RefrVirtual69();
+    virtual void RefrVirtual6A();
+    virtual void RefrVirtual6B();
+    virtual void RefrVirtual6C();
+    virtual void RefrVirtual6D();
+    virtual void RefrVirtual6E();
+    virtual void RefrVirtual6F();
+    virtual void RefrVirtual70();
+    virtual void RefrVirtual71();
+    virtual void RefrVirtual72();
+    virtual void RefrVirtual73();
+    virtual void RefrVirtual74();
+    virtual void RefrVirtual75();
+    virtual void RefrVirtual76();
+    virtual void SetChanged(unsigned int auiFlags);
+    virtual void RefrVirtual78();
+    virtual void RefrVirtual79();
+    virtual void RefrVirtual7A();
+    virtual void RefrVirtual7B();
+    virtual void RefrVirtual7C();
+    virtual void RefrVirtual7D();
+    virtual void RefrVirtual7E();
+    virtual void RefrVirtual7F();
+    virtual void RefrVirtual80();
+    virtual void RefrVirtual81();
+    virtual void RefrVirtual82();
+    virtual void RefrVirtual83();
+    virtual void RefrVirtual84();
+    virtual void RefrVirtual85();
+    virtual void RefrVirtual86();
+    virtual void RefrVirtual87();
+    virtual void RefrVirtual88();
+    virtual void RefrVirtual89();
+    virtual void RefrVirtual8A();
+    virtual void RefrVirtual8B();
+    virtual NiAVObject* Get3D() const;
+
+    void* pActiveGraphSinkVtbl;
+    void* pAnimGraphSinkVtbl;
+    void* pInventorySinkVtbl;
+    void* pAnimGraphHolderVtbl;
+    void* pKeywordBaseVtbl;
+    void* pActorValueOwnerVtbl;
+    uint64_t ActorValueEventSource[11];
+    TESObjectCELL* pParentCell;
+    OBJ_REFR data;
+    void* pExtraCellField;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
+    ExtraDataList* spExtraList;
+};
+
+template <class Key, class T>
+struct BSTScatterTableEntry {
+    Key key;
+    T value;
+    BSTScatterTableEntry* pNext;
+};
+
+template <class Key, class T, template <class, class> class Table>
+class BSTHashMap {
+public:
+    typedef BSTScatterTableEntry<Key, T> Entry;
+
+    static unsigned int Hash(Key aKey) {
+        unsigned int uiHash;
+        BSCRC32::GenerateCRC(uiHash, aKey, 0);
+        return uiHash;
+    }
+
+    __forceinline Entry* Find(const Key& arKey) const {
+        unsigned int uiHash = Hash(arKey);
+        if (!pEntries) {
+            return 0;
+        }
+        Entry* pEntry = &pEntries[uiHash & (uiCapacity - 1)];
+        if (!pEntry || !pEntry->pNext) {
+            return 0;
+        }
+        Entry* pResult = 0;
+        do {
+            if (pEntry->key == arKey) {
+                pResult = pEntry;
+                break;
+            }
+            pEntry = pEntry->pNext;
+        } while (pEntry && pEntry != pSentinel);
+        return pResult;
+    }
+
+    __forceinline bool GetValue(Key aKey, T& arValue) const {
+        Entry* pEntry = Find(aKey);
+        if (pEntry) {
+            arValue = pEntry->value;
+            return true;
+        }
+        return false;
+    }
+
+    uint64_t uiPad0;
+    uint32_t uiPad8;
+    uint32_t uiCapacity;
+    uint32_t uiFree;
+    uint32_t uiGood;
+    Entry* pSentinel;
+    uint64_t uiPad20;
+    Entry* pEntries;
+};
+
+extern BSTHashMap<unsigned int, unsigned char, BSTDefaultScatterTable> BuildABot_AssignedModToIndexMap;
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    class iterator {
+    public:
+        iterator() {}
+        iterator(T* apItem) : pItem(apItem) {}
+        T& operator*() const { return *pItem; }
+        T* operator->() const { return pItem; }
+        iterator& operator++() { ++pItem; return *this; }
+        iterator& operator--() { --pItem; return *this; }
+        iterator operator+(int aiOffset) const { return iterator(pItem + aiOffset); }
+        bool operator!=(const iterator& arOther) const { return pItem != arOther.pItem; }
+
+        T* pItem;
+    };
+
+    __forceinline iterator begin() { return !size ? 0 : static_cast<T*>(data); }
+    __forceinline iterator end() { return !size ? 0 : static_cast<T*>(data) + size; }
+    uint32_t GetSize() const { return size; }
+    const T* QData() const { return static_cast<const T*>(data); }
+    const T& operator[](uint32_t auiIndex) const { return QData()[auiIndex]; }
+
+    __forceinline iterator insert(iterator aPos, const T& arItem) {
+        uint32_t uiIndex = static_cast<uint32_t>(aPos.pItem - static_cast<T*>(data));
+        if (InsertUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), data, capacity, uiIndex, sizeof(T))) {
+            new (&static_cast<T*>(data)[uiIndex]) T(arItem);
+            return static_cast<T*>(data) + uiIndex;
+        }
+        return end();
+    }
+
+    __forceinline void RemoveAt(uint32_t auiIndex) {
+        if (size == 1) {
+            if (data) {
+                size = 0;
+            }
+        } else {
+            MoveItems(data, auiIndex, auiIndex + 1, size - auiIndex - 1, sizeof(T));
+            --size;
+        }
+    }
+
+    __forceinline iterator erase(iterator aPos) {
+        uint32_t uiIndex = static_cast<uint32_t>(aPos.pItem - static_cast<T*>(data));
+        RemoveAt(uiIndex);
+        return !size ? 0 : static_cast<T*>(data) + (uiIndex - 1);
+    }
+};
+
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
+
+typedef BSTTuple<const BGSMod::Attachment::Mod*, unsigned char> ModAndIdx;
+
+namespace BuildABot {
+    void DetachMod3d(NiAVObject* apRoot, BGSObjectInstanceExtra* apInstanceExtra, const ModAndIdx& arModAndIdx);
+    void RemoveInstanceDataEffects(TESObjectREFR& arRobot);
+
+    // src: PC_PDB_2019 0x1409ebba0
+    bool SwapMods(TESObjectREFR& arRobot, BSScrapArray<ModAndIdx>& arModAndIdxA, const BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator>& arModSwapA) {
+        BGSObjectInstanceExtra* pInstanceExtra;
+        {
+            ExtraDataList* pList = arRobot.spExtraList;
+            BSAutoReadLock locker(&pList->kExtraRWLock);
+            pInstanceExtra = reinterpret_cast<BGSObjectInstanceExtra*>(pList->kExtraData.GetExtraData(0x35));
+        }
+        bool bChanged = false;
+        for (ModAndIdx* it = arModAndIdxA.begin().pItem; it != arModAndIdxA.end().pItem; ++it) {
+            if (it->first) {
+                unsigned int uiModID = it->first->iFormID;
+                unsigned int uiSwapIndex = 0xFFFFFFFF;
+                for (unsigned int i = 0; i < arModSwapA.GetSize() && uiSwapIndex == 0xFFFFFFFF; ++i) {
+                    if (uiModID == arModSwapA[i].first) {
+                        uiSwapIndex = i;
+                    }
+                }
+                if (uiSwapIndex != 0xFFFFFFFF) {
+                    unsigned int uiNewID = arModSwapA[uiSwapIndex].second;
+                    bChanged = true;
+                    ModAndIdx& rModAndIdx = *it;
+                    BGSMod::Attachment::Mod* pNewMod = static_cast<BGSMod::Attachment::Mod*>(TESForm_GetFormByNumericID(uiNewID));
+                    pInstanceExtra->RemoveMod(rModAndIdx.first, rModAndIdx.second);
+                    DetachMod3d(arRobot.Get3D(), pInstanceExtra, rModAndIdx);
+                    if (pNewMod) {
+                        unsigned char ucIndex = rModAndIdx.second;
+                        BuildABot_AssignedModToIndexMap.GetValue(pNewMod->iFormID, ucIndex);
+                        rModAndIdx.first = pNewMod;
+                        rModAndIdx.second = ucIndex;
+                        pInstanceExtra->AddMod(*pNewMod, ucIndex, 1, false);
+                        for (unsigned int j = uiSwapIndex + 1; j < arModSwapA.GetSize() && arModSwapA[j].first == uiModID; ++j) {
+                            BGSMod::Attachment::Mod* pExtraMod = static_cast<BGSMod::Attachment::Mod*>(TESForm_GetFormByNumericID(arModSwapA[j].second));
+                            if (pExtraMod) {
+                                unsigned char ucExtraIndex = rModAndIdx.second;
+                                BuildABot_AssignedModToIndexMap.GetValue(pExtraMod->iFormID, ucExtraIndex);
+                                pInstanceExtra->AddMod(*pExtraMod, ucExtraIndex, 1, false);
+                                it = arModAndIdxA.insert(it + 1, ModAndIdx(pExtraMod, ucExtraIndex)).pItem;
+                            }
+                        }
+                    } else {
+                        it = arModAndIdxA.erase(it).pItem;
+                    }
+                }
+            }
+        }
+        if (bChanged) {
+            RemoveInstanceDataEffects(arRobot);
+            arRobot.SetChanged(0x33);
+        }
+        return bChanged;
+    }
+}
+}   // namespace ns_BuildABot_SwapMods
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x1409ecab0
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BuildABot_lambda_7de3b4a7_operator_call {
+// src: PC_PDB_2019 0x1409ecab0
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+class NiAVObject;
+class BGSObjectInstanceExtra;
+namespace BGSMod { namespace Attachment { class Mod; } }
+
+template <class T1, class T2> struct BSTTuple { T1 first; T2 second; };
+typedef BSTTuple<const BGSMod::Attachment::Mod*, unsigned char> ModAndIndex;
+
+namespace BSCRC32
+{
+void GenerateCRC(unsigned int& aCRC, unsigned __int64 aData, unsigned int auiSeed);
+}
+
+class TESObjectREFR : public TESForm
+{
+public:
+    virtual void Unk_04a(); virtual void Unk_04b(); virtual void Unk_04c(); virtual void Unk_04d();
+    virtual void Unk_04e(); virtual void Unk_04f(); virtual void Unk_050(); virtual void Unk_051();
+    virtual void Unk_052(); virtual void Unk_053(); virtual void Unk_054(); virtual void Unk_055();
+    virtual void Unk_056(); virtual void Unk_057(); virtual void Unk_058(); virtual void Unk_059();
+    virtual void Unk_05a(); virtual void Unk_05b(); virtual void Unk_05c(); virtual void Unk_05d();
+    virtual void Unk_05e(); virtual void Unk_05f(); virtual void Unk_060(); virtual void Unk_061();
+    virtual void Unk_062(); virtual void Unk_063(); virtual void Unk_064(); virtual void Unk_065();
+    virtual void Unk_066(); virtual void Unk_067(); virtual void Unk_068(); virtual void Unk_069();
+    virtual void Unk_06a(); virtual void Unk_06b(); virtual void Unk_06c(); virtual void Unk_06d();
+    virtual void Unk_06e(); virtual void Unk_06f(); virtual void Unk_070(); virtual void Unk_071();
+    virtual void Unk_072(); virtual void Unk_073(); virtual void Unk_074(); virtual void Unk_075();
+    virtual void Unk_076(); virtual void Unk_077(); virtual void Unk_078(); virtual void Unk_079();
+    virtual void Unk_07a(); virtual void Unk_07b(); virtual void Unk_07c(); virtual void Unk_07d();
+    virtual void Unk_07e(); virtual void Unk_07f(); virtual void Unk_080(); virtual void Unk_081();
+    virtual void Unk_082(); virtual void Unk_083(); virtual void Unk_084(); virtual void Unk_085();
+    virtual void Unk_086(); virtual void Unk_087(); virtual void Unk_088(); virtual void Unk_089();
+    virtual void Unk_08a(); virtual void Unk_08b();
+    virtual NiAVObject* Get3D() const;   // slot 140 (+0x460)  src: PC_PDB_2019 0x140405e50
+};
+
+template <class T> class NiPointer
+{
+public:
+    T* operator->() const { return m_pObject; }
+    T* m_pObject;
+};
+
+class BGSObjectInstanceExtra
+{
+public:
+    unsigned int RemoveMod(const BGSMod::Attachment::Mod* apMod, unsigned char acIndex);
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    uint32_t QSize() const { return size; }
+    const T* GetData() const { return static_cast<const T*>(this->data); }
+    const T& operator[](uint32_t index) const { return GetData()[index]; }
+};
+
+template <class T, class Allocator>
+void ClearArray(BSTArray<T*, Allocator>&, bool);
+
+template <class T, class Allocator, class Value>
+uint32_t Find(const BSTArray<T, Allocator>& array, const Value& value)
+{
+    uint32_t index = UINT32_MAX;
+    for (uint32_t i = 0; i < array.QSize() && index == UINT32_MAX; ++i) {
+        if (array[i] == value)
+            index = i;
+    }
+    return index;
+}
+
+template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+{
+public:
+    BSScrapArray(uint32_t auiCount)
+    {
+        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kFunctor(this);
+        this->InitialReserve(kFunctor, auiCount, sizeof(T));
+    }
+    ~BSScrapArray()
+    {
+        if (this->data) {
+            this->Deallocate();
+            this->size = 0;
+        }
+    }
+    class iterator
+    {
+    public:
+        iterator(T* ap) : p(ap) {}
+        iterator(const iterator& a) : p(a.p) {}
+        T& operator*() const { return *p; }
+        T* operator->() const { return p; }
+        iterator& operator++() { ++p; return *this; }
+        bool operator!=(const iterator& a) const { return p != a.p; }
+        T* p;
+    };
+    iterator begin() { return iterator(this->size == 0 ? 0 : static_cast<T*>(this->data)); }
+    iterator end() { return iterator(this->size == 0 ? 0 : static_cast<T*>(this->data) + this->size); }
+};
+
+class BGSKeyword;
+
+namespace BuildABot
+{
+class ModTreeNode
+{
+public:
+    void SetSelectedMod(const BGSMod::Attachment::Mod* mod)
+    {
+        uint32_t index = Find(AvailableModA, mod);
+        if (index != UINT32_MAX && index != SelectedModIdx) {
+            SelectedModIdx = index;
+            ClearArray(ChildrenA, true);
+            if (AvailableModA[SelectedModIdx])
+                RebuildChildArray();
+        }
+    }
+    void RebuildChildArray();
+
+    BSFixedString Name;
+    BSTArray<ModTreeNode*> ChildrenA;
+    BSTArray<const BGSMod::Attachment::Mod*> AvailableModA;
+    ModTreeNode* pParent;
+    const BGSKeyword* pKeyword;
+    unsigned int SelectedModIdx;
+};
+
+ModTreeNode* FindModTreeNode(ModTreeNode& arRoot, const BGSMod::Attachment::Mod* apMod, unsigned char acIndex);
+void CollectModsUnderNode(const ModTreeNode& arNode, BSScrapArray<ModAndIndex>& arMods);
+void DetachMod3d(NiAVObject* apObject, BGSObjectInstanceExtra* apExtra, const ModAndIndex& arModAndIdx);
+}
+
+struct BSTSetEntry
+{
+    const BGSMod::Attachment::Mod* key;
+    BSTSetEntry* pNext;
+};
+
+// BSTSet<const BGSMod::Attachment::Mod*>  src: reasoned
+class ModSet
+{
+public:
+    unsigned int Hash(const BGSMod::Attachment::Mod* const& akKey) const
+    {
+        unsigned int uiHash;
+        BSCRC32::GenerateCRC(uiHash, (unsigned __int64)akKey, 0);
+        return uiHash;
+    }
+
+    BSTSetEntry* GetAtImpl(BSTSetEntry* apTable, unsigned int auiHash, const BGSMod::Attachment::Mod* const& akKey) const
+    {
+        if (apTable) {
+            BSTSetEntry* pEntry = &apTable[auiHash & (uiSize - 1)];
+            if (pEntry && pEntry->pNext) {
+                do {
+                    if (pEntry->key == akKey)
+                        return pEntry;
+                    pEntry = pEntry->pNext;
+                } while (pEntry && pEntry != pEOL);
+            }
+        }
+        return 0;
+    }
+
+    bool Contains(const BGSMod::Attachment::Mod* const& akKey) const
+    {
+        return GetAtImpl(pTable, Hash(akKey), akKey) != 0;
+    }
+
+    unsigned __int64 uiUnknown00;    // meaning unknown
+    unsigned int uiUnknown08;        // meaning unknown
+    unsigned int uiSize;             // 0x0c
+    unsigned int uiFree;             // 0x10
+    unsigned int uiLastFree;         // 0x14
+    BSTSetEntry* pEOL;               // 0x18
+    unsigned __int64 uiAllocator;    // 0x20
+    BSTSetEntry* pTable;             // 0x28
+};
+
+extern ModSet BuildABot_SelectionExcludedMods;
+extern BuildABot::ModTreeNode* BuildABot_pModRootNode;
+
+struct lambda_7de3b4a761200dacb87051375312a49a
+{
+    int operator()(const ModAndIndex& arModAndIdx) const;
+    NiPointer<TESObjectREFR>& sprobot;
+    BGSObjectInstanceExtra*& pobjectInstanceExtra;
+};
+
+int lambda_7de3b4a761200dacb87051375312a49a::operator()(const ModAndIndex& arModAndIdx) const
+{
+    if (BuildABot_SelectionExcludedMods.Contains(arModAndIdx.first)) {
+        BuildABot::ModTreeNode* pnode = BuildABot::FindModTreeNode(*BuildABot_pModRootNode, arModAndIdx.first, arModAndIdx.second);
+        if (pnode) {
+            BSScrapArray<ModAndIndex> modAndIdxForRemovalA(0x14);
+            BuildABot::CollectModsUnderNode(*pnode, modAndIdxForRemovalA);
+            for (auto& rModAndIdx : modAndIdxForRemovalA) {
+                BuildABot::DetachMod3d(sprobot->Get3D(), pobjectInstanceExtra, rModAndIdx);
+                if (rModAndIdx.first)
+                    pobjectInstanceExtra->RemoveMod(rModAndIdx.first, rModAndIdx.second);
+            }
+            pnode->SetSelectedMod(0);
+        }
+    }
+    return 1;
+}
+}   // namespace ns_BuildABot_lambda_7de3b4a7_operator_call
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1409ecf00
 namespace ns_BuildABot_QueuePreviewMod {
@@ -941,6 +2211,205 @@ void BuildABot::QueuePreviewMod(const BGSMod::Attachment::Mod *apNewMod, const B
 }
 }   // namespace ns_BuildABot_QueuePreviewMod
 
+// @f4 0x1409ed490
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BuildABot_AttemptRemovedModsAttach {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+template <class T1, class T2>
+struct BSTTuple {
+    T1 first;
+    T2 second;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    BSTArray() {}
+    BSTArray(uint32_t count) { InitialReserve(BSTArrayAllocatorFunctor<Allocator>(this), count, sizeof(T)); }
+    ~BSTArray() { Clear(true); }
+
+    T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
+    const T& operator[](uint32_t index) const { return static_cast<const T*>(this->data)[index]; }
+    uint32_t QSize() const { return size; }
+    uint32_t Find(const T& item) const
+    {
+        uint32_t index = 0xffffffff;
+        for (uint32_t i = 0; i < size && index == 0xffffffff; ++i) {
+            if ((*this)[i] == item)
+                index = i;
+        }
+        return index;
+    }
+    void Clear(bool freeBuffer)
+    {
+        if (this->data) {
+            if (freeBuffer)
+                this->Deallocate();
+            size = 0;
+        }
+    }
+    void Remove(uint32_t index)
+    {
+        if (size == 1) {
+            Clear(false);
+        } else {
+            MoveItems(this->data, index, index + 1, size - index - 1, sizeof(T));
+            --size;
+        }
+    }
+    template <class U, class OtherAllocator>
+    bool CopyTo(BSTArray<U, OtherAllocator>& other) const;
+};
+
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
+public:
+    BSScrapArray() {}
+    BSScrapArray(uint32_t count) : BSTArray<T, BSScrapArrayAllocator>(count) {}
+};
+
+class BGSKeyword {
+public:
+    enum KeywordType {
+        KEYWORD_ATTACH_POINT = 2
+    };
+
+    static BGSKeyword* GetTypedKeywordByIndex(KeywordType type, uint16_t index);
+};
+
+class BGSTypedKeywordValueArray {
+public:
+    uint32_t QSize() const { return size; }
+    uint16_t operator[](uint32_t index) const { return values[index]; }
+
+    uint16_t* values;
+    uint32_t size;
+};
+
+namespace BGSMod {
+namespace Attachment {
+class Mod {
+public:
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    uint64_t unk78;
+    uint64_t unk80;
+    uint64_t unk88;
+    uint64_t unk90;
+    uint64_t unk98;
+    BGSTypedKeywordValueArray attachParents;
+};
+}
+}
+
+class BGSObjectInstanceExtra {
+public:
+    void AddMod(const BGSMod::Attachment::Mod& mod, unsigned char attachIndex, unsigned char rank, bool update);
+};
+
+template <class T, class Allocator>
+void ClearArray(BSTArray<T*, Allocator>& items, bool freeBuffer);
+
+namespace BuildABot {
+class ModTreeNode {
+    ModTreeNode* AddChild(const BGSKeyword& keyword, unsigned char index, bool unk);
+
+public:
+    __forceinline void SelectMod(uint32_t index)
+    {
+        modIndex = index;
+        ClearArray(children, true);
+        const BGSMod::Attachment::Mod*& selected = mods[modIndex];
+        if (selected) {
+            if (parent && parent->attachIndex)
+                attachIndex = parent->attachIndex;
+            const BGSMod::Attachment::Mod* mod = selected;
+            if (mod) {
+                for (uint32_t i = 0; i < mod->attachParents.QSize(); ++i) {
+                    BGSKeyword* keyword = BGSKeyword::GetTypedKeywordByIndex(BGSKeyword::KEYWORD_ATTACH_POINT, mod->attachParents[i]);
+                    if (keyword)
+                        AddChild(*keyword, attachIndex, true);
+                }
+            }
+        }
+    }
+    uint64_t unk00;
+    BSTArray<ModTreeNode*, BSTArrayHeapAllocator> children;
+    BSTArray<const BGSMod::Attachment::Mod*, BSTArrayHeapAllocator> mods;
+    ModTreeNode* parent;
+    uint64_t unk40;
+    uint32_t modIndex;
+    unsigned char attachIndex;
+};
+
+void AttemptRemovedModsAttach(BGSObjectInstanceExtra* apObjectInstanceExtra);
+
+// @f4-second-body 0x1409e9350
+inline ModTreeNode* FindModTreeNode(ModTreeNode& node, const BGSMod::Attachment::Mod* mod, unsigned char attachIndex)
+{
+    ModTreeNode* found = 0;
+    if (node.attachIndex == attachIndex && node.mods.Find(mod) != 0xffffffff)
+        return &node;
+    for (uint32_t i = 0; i < node.children.QSize() && !found; ++i) {
+        if (node.children[i])
+            found = FindModTreeNode(*node.children[i], mod, attachIndex);
+    }
+    return found;
+}
+}
+
+typedef BSTTuple<const BGSMod::Attachment::Mod*, unsigned char> ModAndIndex;
+
+extern BuildABot::ModTreeNode* BuildABot_pCurrentModNode;
+extern BSTArray<ModAndIndex, BSTArrayHeapAllocator> BuildABot_ModAndIdxRemovedFromCurrentNodeA;
+
+// src: PC_PDB_2019 0x1409ed490
+void BuildABot::AttemptRemovedModsAttach(BGSObjectInstanceExtra* apObjectInstanceExtra)
+{
+    if (BuildABot_pCurrentModNode) {
+        BSScrapArray<ModAndIndex> tempModAndIdxForRemovalA(BuildABot_ModAndIdxRemovedFromCurrentNodeA.QSize());
+        BuildABot_ModAndIdxRemovedFromCurrentNodeA.CopyTo(tempModAndIdxForRemovalA);
+
+        bool attached;
+        do {
+            attached = false;
+            for (uint32_t i = 0; i < tempModAndIdxForRemovalA.QSize() && !attached; ++i) {
+                ModTreeNode* root = BuildABot_pCurrentModNode;
+                const BGSMod::Attachment::Mod* mod = tempModAndIdxForRemovalA[i].first;
+                ModTreeNode* node = FindModTreeNode(*root, mod, tempModAndIdxForRemovalA[i].second);
+                if (node && root != node) {
+                    attached = true;
+                    uint32_t index = node->mods.Find(mod);
+                    if (index != 0xffffffff && index != node->modIndex)
+                        node->SelectMod(index);
+                    if (apObjectInstanceExtra)
+                        apObjectInstanceExtra->AddMod(*tempModAndIdxForRemovalA[i].first, tempModAndIdxForRemovalA[i].second, 1, true);
+                    tempModAndIdxForRemovalA.Remove(i);
+                }
+            }
+        } while (attached);
+    }
+}
+}   // namespace ns_BuildABot_AttemptRemovedModsAttach
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x1409ed760
 namespace ns_BuildABot_DoesEquipWeaponHaveOrderHint {
 struct AIProcess;
@@ -984,7 +2453,7 @@ bool BuildABot::DoesEquipWeaponHaveOrderHint(const Actor& arRobot)
 }   // namespace ns_BuildABot_DoesEquipWeaponHaveOrderHint
 
 // @f4 0x1409edb70
-namespace ns_lambda_5340594c_operator_call {
+namespace ns_BuildABot_lambda_5340594c_operator_call {
 class TESForm;
 class Actor;
 class TBO_InstanceData;
@@ -1013,18 +2482,18 @@ class ActorEquipManager {
 public:
     bool EquipObject(Actor*, const BGSObjectInstance&, unsigned int, unsigned int, void*, bool, bool, bool, bool, bool);
 };
-extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_71;
+extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 struct EquipVisitor {
     Actor* actor;
-    int lambda_5340594c_operator_call(TESForm* form) const;
+    int BuildABot_lambda_5340594c_operator_call(TESForm* form) const;
 };
 // src: PC_PDB_2019 0x1409edb70
-int EquipVisitor::lambda_5340594c_operator_call(TESForm* form) const {
+int EquipVisitor::BuildABot_lambda_5340594c_operator_call(TESForm* form) const {
     BGSObjectInstance object(form, 0);
-    BSTSingletonSDMBase_pinstanceS_71->EquipObject(actor, object, 0, 1, 0, false, false, false, true, false);
+    BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(actor, object, 0, 1, 0, false, false, false, true, false);
     return 1;
 }
-}   // namespace ns_lambda_5340594c_operator_call
+}   // namespace ns_BuildABot_lambda_5340594c_operator_call
 
 // @f4 0x1409efe70
 namespace ns_AIProcess_ForEachEquippedItem_lambda_0180d530 {

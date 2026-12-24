@@ -3,6 +3,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include <new>
+#include <stdint.h>
 
 // @f4 0x141dfb650
 namespace ns_hclCopyVerticesOperator_staticClass {
@@ -274,3 +275,43 @@ Object* hclCopyVerticesOperator_scalar_deleting_dtor(Object* apThis, unsigned in
 	return apThis;
 }
 }   // namespace ns_hclCopyVerticesOperator_scalar_deleting_dtor
+
+// @f4 0x142b0c560
+namespace ns_init_hclCopyVerticesOperatorClass {
+extern unsigned char hclCopyVerticesOperatorClass_Members[];
+extern unsigned char hclOperatorClass[];
+extern unsigned char hclCopyVerticesOperatorClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hclCopyVerticesOperatorClass()
+{
+    hkClass_ctor(hclCopyVerticesOperatorClass, "hclCopyVerticesOperator", hclOperatorClass, 56, 0, 0, 0, 0, hclCopyVerticesOperatorClass_Members, 6, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hclCopyVerticesOperatorClass
+
+// @f4 0x142b0c5d0
+namespace ns_init_hclCopyVerticesOperatorTypeInfo {
+extern const void* hclCopyVerticesOperatorTypeInfo;
+extern const void* hclCopyVerticesOperatorTypeInfo_m_scopedName;
+extern void (*hclCopyVerticesOperatorTypeInfo_m_finishLoadedObjectFunction)();
+extern void (*hclCopyVerticesOperatorTypeInfo_m_cleanupLoadedObjectFunction)();
+extern void* hclCopyVerticesOperatorTypeInfo_m_vtable;
+extern unsigned __int64 hclCopyVerticesOperatorTypeInfo_m_size;
+extern char str_hclCopyVerticesOperator[];
+extern char str_hclCopyVerticesOperator_2[];
+void* getVtablehclCopyVerticesOperator();
+void finishLoadedObjecthclCopyVerticesOperator();
+void cleanupLoadedObjecthclCopyVerticesOperator();
+
+void init_hclCopyVerticesOperatorTypeInfo()
+{
+	void* pResult = getVtablehclCopyVerticesOperator();
+	hclCopyVerticesOperatorTypeInfo = str_hclCopyVerticesOperator;
+	hclCopyVerticesOperatorTypeInfo_m_scopedName = str_hclCopyVerticesOperator_2;
+	hclCopyVerticesOperatorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclCopyVerticesOperator;
+	hclCopyVerticesOperatorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclCopyVerticesOperator;
+	hclCopyVerticesOperatorTypeInfo_m_vtable = pResult;
+	hclCopyVerticesOperatorTypeInfo_m_size = 0x38;
+}
+}   // namespace ns_init_hclCopyVerticesOperatorTypeInfo

@@ -34,37 +34,37 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatState
 
 // @f4 0x142aba780
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatState {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatState {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatState();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatState();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatState()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatState()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatState);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatState
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatState
 
 // @f4 0x142aba790
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatState_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatState {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatState_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatState();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatState_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatState()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatState_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatState_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatState
 
 // @f4 0x142aba7a0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatState_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatState {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatState_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatState();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatState_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatState()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatState_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatState_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatState
 
 // @f4 0x142aba7b0
 namespace ns_init_CombatEventT_CombatNewThreatEvent_uiEventID_CombatState {
@@ -100,7 +100,7 @@ extern "C" uint32_t init_CombatEventT_CombatUnreachableTargetAddedEvent_uiEventI
 
 // @f4 0x142aba7f0
 namespace ns_init_CombatDisarmedTimeStampKey {
-extern char string_936;
+extern char str_CombatDisarmedTimeStamp;
 
 struct KeyObject {
     void* vtable;
@@ -108,7 +108,7 @@ struct KeyObject {
 
 extern KeyObject CombatDisarmedTimeStampKey;
 extern char CombatBlackboardKey_AITimeStamp_vftable;
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 void CombatBlackboardMemberBase_ctor(KeyObject* object, const char* name);
 void* BSTSingletonImplicit_CombatBlackboardManager_QInstance();
@@ -118,13 +118,13 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_CombatDisarmedTimeStampKey() {
-    CombatBlackboardMemberBase_ctor(&CombatDisarmedTimeStampKey, &string_936);
+    CombatBlackboardMemberBase_ctor(&CombatDisarmedTimeStampKey, &str_CombatDisarmedTimeStamp);
     CombatDisarmedTimeStampKey.vtable = &CombatBlackboardKey_AITimeStamp_vftable;
-    int saved = etMemContextS_2;
-    etMemContextS_2 = 0x71;
+    int saved = etMemContextS;
+    etMemContextS = 0x71;
     void* manager = BSTSingletonImplicit_CombatBlackboardManager_QInstance();
     CombatBlackboardManager_AddMember(manager, &CombatDisarmedTimeStampKey);
-    etMemContextS_2 = saved;
+    etMemContextS = saved;
     return atexit_atonexit(atexit_CombatDisarmedTimeStampKey);
 }
 }   // namespace ns_init_CombatDisarmedTimeStampKey
@@ -167,11 +167,11 @@ void init_DEG_45_CombatState()
 // @f4 0x142aba8d0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatState {
 extern unsigned char EmptyIdentifierSC_CombatState[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_CombatState()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_CombatState, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatState, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatState
 
@@ -263,12 +263,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -280,31 +280,31 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatState
 
 // @f4 0x142beac70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatState {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatState {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatState()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatState()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatState
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatState
 
 // @f4 0x142beac80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatState_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatState {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatState_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatState()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatState_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatState
 
 // @f4 0x142beac90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatState_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatState {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatState_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatState()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatState_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatState
 
 // @f4 0x142beaca0
 namespace ns_atexit_CombatDisarmedTimeStampKey {

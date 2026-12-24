@@ -10,23 +10,23 @@
 #include <stdexcept>
 
 // @f4 0x1425f18c0
-namespace ns_bnet_Network_ThreadContainer_ThreadAllocator_ctor_bnet_Network_ThreadContainer_ThreadAllocator {
-extern "C" void bnet_Network_ThreadContainer_ThreadOptions_ctor_bnet_Network_ThreadContainer_ThreadOptions(void* self, void* src);
+namespace ns_bnet_Network_ThreadContainer_ThreadAllocator_ctor {
+extern "C" void bnet_Network_ThreadContainer_ThreadOptions_ctor(void* self, void* src);
 
-extern "C" void* bnet_Network_ThreadContainer_ThreadAllocator_ctor_bnet_Network_ThreadContainer_ThreadAllocator(void* self, void* src)
+extern "C" void* bnet_Network_ThreadContainer_ThreadAllocator_ctor(void* self, void* src)
 {
     uint8_t* dst = reinterpret_cast<uint8_t*>(self);
     uint8_t* s = reinterpret_cast<uint8_t*>(src);
     *reinterpret_cast<uint64_t*>(dst) = *reinterpret_cast<uint64_t*>(s);
     *reinterpret_cast<uint64_t*>(dst + 8) = *reinterpret_cast<uint64_t*>(s + 8);
-    bnet_Network_ThreadContainer_ThreadOptions_ctor_bnet_Network_ThreadContainer_ThreadOptions(dst + 0x10, s + 0x10);
+    bnet_Network_ThreadContainer_ThreadOptions_ctor(dst + 0x10, s + 0x10);
     *reinterpret_cast<uint64_t*>(dst + 0x80) = *reinterpret_cast<uint64_t*>(s + 0x80);
     return self;
 }
-}   // namespace ns_bnet_Network_ThreadContainer_ThreadAllocator_ctor_bnet_Network_ThreadContainer_ThreadAllocator
+}   // namespace ns_bnet_Network_ThreadContainer_ThreadAllocator_ctor
 
 // @f4 0x1425f1910
-namespace ns_bnet_Network_ThreadContainer_ThreadAllocator_ctor {
+namespace ns_bnet_Network_ThreadContainer_ThreadAllocator_ctor_NetworkLoop {
 struct Object;
 
 struct Member10_Object
@@ -42,17 +42,17 @@ struct Object
 	unsigned __int64 u80;
 };
 
-void bnet_Network_ThreadContainer_ThreadOptions_ctor_bnet_Network_ThreadContainer_ThreadOptions(void*, unsigned __int64);
+void bnet_Network_ThreadContainer_ThreadOptions_ctor(void*, unsigned __int64);
 
-Object* bnet_Network_ThreadContainer_ThreadAllocator_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+Object* bnet_Network_ThreadContainer_ThreadAllocator_ctor_NetworkLoop(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
 	apThis->u0 = auiArg1;
 	apThis->u8 = auiArg2;
-	bnet_Network_ThreadContainer_ThreadOptions_ctor_bnet_Network_ThreadContainer_ThreadOptions(&apThis->k10, auiArg3);
+	bnet_Network_ThreadContainer_ThreadOptions_ctor(&apThis->k10, auiArg3);
 	apThis->u80 = 0;
 	return apThis;
 }
-}   // namespace ns_bnet_Network_ThreadContainer_ThreadAllocator_ctor
+}   // namespace ns_bnet_Network_ThreadContainer_ThreadAllocator_ctor_NetworkLoop
 
 // @f4 0x1425f5320
 namespace ns_bnet_Network_ThreadContainer_ThreadAllocator_NewArray {
@@ -70,7 +70,7 @@ struct Table
     Entry* entries;
 };
 
-namespace bnet_Thread_ctor_void_bnet_NetworkLoop_bnet_NetworkLoop_u_int64_int {
+namespace bnet_Thread_ctor_NetworkLoop {
 struct Result
 {
     void* unk00;
@@ -105,21 +105,21 @@ struct Context
 extern void* (*bnet_impl_Memory_s_allocator)(uint64_t size);
 
 // src: reasoned name (allocates count results, constructs each from its table entry and caches the result value in the entry) 0x1425f5320
-bnet_Thread_ctor_void_bnet_NetworkLoop_bnet_NetworkLoop_u_int64_int::Result* BuildEntryResults(Context* ctx, uint64_t count)
+bnet_Thread_ctor_NetworkLoop::Result* BuildEntryResults(Context* ctx, uint64_t count)
 {
     if (!ctx->table)
         return 0;
     uint64_t start = ctx->startIndex;
     if (count - 1 + start > ctx->table->maxIndex)
         return 0;
-    bnet_Thread_ctor_void_bnet_NetworkLoop_bnet_NetworkLoop_u_int64_int::Result* results = (bnet_Thread_ctor_void_bnet_NetworkLoop_bnet_NetworkLoop_u_int64_int::Result*)bnet_impl_Memory_s_allocator(count * sizeof(bnet_Thread_ctor_void_bnet_NetworkLoop_bnet_NetworkLoop_u_int64_int::Result));
+    bnet_Thread_ctor_NetworkLoop::Result* results = (bnet_Thread_ctor_NetworkLoop::Result*)bnet_impl_Memory_s_allocator(count * sizeof(bnet_Thread_ctor_NetworkLoop::Result));
     for (uint64_t i = ctx->startIndex; i < ctx->startIndex + count; ++i)
     {
         Entry* entry = &ctx->table->entries[i];
         uint32_t& val = ctx->Value(i);
         void*& ptr = ctx->Pointer(i);
-        bnet_Thread_ctor_void_bnet_NetworkLoop_bnet_NetworkLoop_u_int64_int::Result* r = results + i;
-        new (r) bnet_Thread_ctor_void_bnet_NetworkLoop_bnet_NetworkLoop_u_int64_int::Result(ctx->source, entry, ptr, val);
+        bnet_Thread_ctor_NetworkLoop::Result* r = results + i;
+        new (r) bnet_Thread_ctor_NetworkLoop::Result(ctx->source, entry, ptr, val);
         uint32_t v = r->value;
         Entry::Info& e = ctx->table->entries[i].info;
         if (!e.initialized) { new (&e.value) uint32_t(v); e.initialized = true; } else { e.value = v; }

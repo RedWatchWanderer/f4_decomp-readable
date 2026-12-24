@@ -227,7 +227,7 @@ extern void* (*bnet_impl_Memory_s_allocator)(size_t uiSize);
 
 // src: RTTI. The operation a Handle refers to: the AsyncOperation base of a flow, at +0x120 of a
 // SessionAnonymousCreateFlow (inside its Observable<AsyncOperation, BNetError> base). Handle's constructor links
-// itself in at +0x10 and takes a reference through +0x18 (bnet_AsyncOperationProxy_ctor).
+// itself in at +0x10 and takes a reference through +0x18 (bnet_AsyncOperationProxy_ctor_Observable).
 struct Source
 {
     void* pVTable;
@@ -237,7 +237,7 @@ struct Source
     std::aligned_storage<0x40, 8>::type unk20;
 };
 
-// src: the constructor the game binds to Handle::Handle(Source*) (bnet_AsyncOperationProxy_ctor); 0x20 bytes
+// src: the constructor the game binds to Handle::Handle(Source*) (bnet_AsyncOperationProxy_ctor_Observable); 0x20 bytes
 struct Handle
 {
     Source* pSource;
@@ -832,7 +832,7 @@ public:
 using bnet_GameAccountExternalLinkConflictResolveFlow_ctor::GameAccountExternalLinkFlow;
 
 // _impl::UniquePtrFactory::Create<GameAccountExternalLinkFlow> (PDB 1.10.155), not in the shared symbol map
-UniquePtr<GameAccountExternalLinkFlow> bnet_impl_UniquePtrFactory_Create_bnet_GameAccountExternalLinkConflictResolveFlow(GameAccountExternalLinkFlow* p);
+UniquePtr<GameAccountExternalLinkFlow> bnet_impl_UniquePtrFactory_Create_GameAccountExternalLinkConflictResolveFlow(GameAccountExternalLinkFlow* p);
 
 class AsyncOperationProxy : public Handle {
 public:
@@ -866,7 +866,7 @@ bnet::AsyncOperationProxy bnet::Account::GameAccountExternalLinkConflictResolve(
     OnOperationCompleted done(&service->m_target);
     GameAccountExternalLinkFlow* flow = new (bnet_impl_Memory_s_allocator(sizeof(GameAccountExternalLinkFlow))) GameAccountExternalLinkFlow(gi, service ? &service->m_http : 0, user, auth, platform, *(jobsOwner ? &jobsOwner->m_jobs : 0), done, cb);
     {
-    UniquePtr<GameAccountExternalLinkFlow> owned = bnet_impl_UniquePtrFactory_Create_bnet_GameAccountExternalLinkConflictResolveFlow(flow);
+    UniquePtr<GameAccountExternalLinkFlow> owned = bnet_impl_UniquePtrFactory_Create_GameAccountExternalLinkConflictResolveFlow(flow);
     GameAccountExternalLinkFlow* p = owned.Get();
     AsyncOperationProxy proxy(p);
     IJobCollection& jobs = bnet_g_bnet->m_jobs;
@@ -983,7 +983,7 @@ public:
 using bnet_GameAccountGameCodeAuthenticationFlow_ctor::AnonymousAuthenticationFlow;
 
 // _impl::UniquePtrFactory::Create<AnonymousAuthenticationFlow> (PDB 1.10.155), not in the shared symbol map
-UniquePtr<AnonymousAuthenticationFlow> bnet_impl_UniquePtrFactory_Create_bnet_GameAccountGameCodeAuthenticationFlow(AnonymousAuthenticationFlow* p);
+UniquePtr<AnonymousAuthenticationFlow> bnet_impl_UniquePtrFactory_Create_GameAccountGameCodeAuthenticationFlow(AnonymousAuthenticationFlow* p);
 
 class AsyncOperationProxy : public Handle {
 public:
@@ -1016,7 +1016,7 @@ bnet::AsyncOperationProxy bnet::Account::GameAccountGameCodeAuthenticate(
     OnOperationCompleted done(&service->m_target);
     AnonymousAuthenticationFlow* flow = new (bnet_impl_Memory_s_allocator(sizeof(AnonymousAuthenticationFlow))) AnonymousAuthenticationFlow(gi, service ? &service->m_http : 0, name, platform, *(jobsOwner ? &jobsOwner->m_jobs : 0), done, cb);
     {
-    UniquePtr<AnonymousAuthenticationFlow> owned = bnet_impl_UniquePtrFactory_Create_bnet_GameAccountGameCodeAuthenticationFlow(flow);
+    UniquePtr<AnonymousAuthenticationFlow> owned = bnet_impl_UniquePtrFactory_Create_GameAccountGameCodeAuthenticationFlow(flow);
     AnonymousAuthenticationFlow* p = owned.Get();
     AsyncOperationProxy proxy(p);
     IJobCollection& jobs = bnet_g_bnet->m_jobs;
@@ -1289,7 +1289,7 @@ public:
 using bnet_GameAccountLinkConflictResolveFlow_ctor::GameAccountExternalLinkFlow;
 
 // _impl::UniquePtrFactory::Create<GameAccountExternalLinkFlow> (PDB 1.10.155), not in the shared symbol map
-UniquePtr<GameAccountExternalLinkFlow> bnet_impl_UniquePtrFactory_Create_bnet_GameAccountLinkConflictResolveFlow(GameAccountExternalLinkFlow* p);
+UniquePtr<GameAccountExternalLinkFlow> bnet_impl_UniquePtrFactory_Create_GameAccountLinkConflictResolveFlow(GameAccountExternalLinkFlow* p);
 
 class AsyncOperationProxy : public Handle {
 public:
@@ -1323,7 +1323,7 @@ bnet::AsyncOperationProxy bnet::Account::GameAccountLinkConflictResolve(
     OnOperationCompleted done(&service->m_target);
     GameAccountExternalLinkFlow* flow = new (bnet_impl_Memory_s_allocator(sizeof(GameAccountExternalLinkFlow))) GameAccountExternalLinkFlow(gi, service ? &service->m_http : 0, user, auth, platform, *(jobsOwner ? &jobsOwner->m_jobs : 0), done, cb);
     {
-    UniquePtr<GameAccountExternalLinkFlow> owned = bnet_impl_UniquePtrFactory_Create_bnet_GameAccountLinkConflictResolveFlow(flow);
+    UniquePtr<GameAccountExternalLinkFlow> owned = bnet_impl_UniquePtrFactory_Create_GameAccountLinkConflictResolveFlow(flow);
     GameAccountExternalLinkFlow* p = owned.Get();
     AsyncOperationProxy proxy(p);
     IJobCollection& jobs = bnet_g_bnet->m_jobs;
@@ -1964,7 +1964,7 @@ namespace bnet_ExternalServiceRetrieveAccountRequest_ctor
     struct RetrieveAccountRequest;
 }
 
-namespace bnet_impl_UniquePtrFactory_Create_bnet_ExternalServiceRetrieveAccountRequest
+namespace bnet_impl_UniquePtrFactory_Create_ExternalServiceRetrieveAccountRequest
 {
     struct RequestGuard
     {
@@ -1983,7 +1983,7 @@ namespace bnet_impl_UniquePtrFactory_Create_bnet_ExternalServiceRetrieveAccountR
 
 struct RequestOwner
 {
-    RequestOwner(bnet_impl_UniquePtrFactory_Create_bnet_ExternalServiceRetrieveAccountRequest::RequestGuard&& a_guard)
+    RequestOwner(bnet_impl_UniquePtrFactory_Create_ExternalServiceRetrieveAccountRequest::RequestGuard&& a_guard)
     {
         m_object = a_guard.m_object;
         m_deleter = a_guard.m_deleter;
@@ -2038,7 +2038,7 @@ bnet::AsyncOperationProxy bnet_Account_RetrieveAccountFromExternalId(const void*
 {
     AllocatorTag tag;
     unsigned long long user = bnet_User_GetSessionId(a_user);
-    return bnet_g_bnet->bnet_Network_Push(RequestOwner(bnet_impl_UniquePtrFactory_Create_bnet_ExternalServiceRetrieveAccountRequest::RequestGuard(MemoryFiveArgs::PlacementNew<bnet_ExternalServiceRetrieveAccountRequest_ctor::RetrieveAccountRequest, void*, unsigned long long, int, const ArrayView&, const void*>(bnet_impl_Memory_s_allocator(0x22668), &tag, user, a_scheme, a_view, a_callback))));
+    return bnet_g_bnet->bnet_Network_Push(RequestOwner(bnet_impl_UniquePtrFactory_Create_ExternalServiceRetrieveAccountRequest::RequestGuard(MemoryFiveArgs::PlacementNew<bnet_ExternalServiceRetrieveAccountRequest_ctor::RetrieveAccountRequest, void*, unsigned long long, int, const ArrayView&, const void*>(bnet_impl_Memory_s_allocator(0x22668), &tag, user, a_scheme, a_view, a_callback))));
 }
 }   // namespace ns_bnet_Account_RetrieveAccountFromExternalId
 
@@ -2434,7 +2434,7 @@ namespace bnet
 }   // namespace ns_bnet_Account_ValidateUsername
 
 // @f4 0x142605a60
-namespace ns_bnet_Account_VerifyFingerprint_bnet_User_char_char_bnet_Callback_bool_bnet_HttpResponseInfo {
+namespace ns_bnet_Account_VerifyFingerprint {
 extern void* (*bnet_impl_Memory_s_allocator)(unsigned __int64 size);
 
 namespace bnet
@@ -2494,7 +2494,7 @@ extern bnet::JobManager* bnet_g_bnet;
 
 namespace bnet
 {
-AsyncOperationProxy bnet_Account_VerifyFingerprint_bnet_User_char_char_bnet_Callback_bool_bnet_HttpResponseInfo(const void* apArg1, const void* apArg2,
+AsyncOperationProxy bnet_Account_VerifyFingerprint(const void* apArg1, const void* apArg2,
                         const void* apArg3, const void* apArg4)
 {
     Tag kTag;
@@ -2502,10 +2502,10 @@ AsyncOperationProxy bnet_Account_VerifyFingerprint_bnet_User_char_char_bnet_Call
         Job(&kTag, apArg1, apArg2, apArg3, apArg4)));
 }
 }
-}   // namespace ns_bnet_Account_VerifyFingerprint_bnet_User_char_char_bnet_Callback_bool_bnet_HttpResponseInfo
+}   // namespace ns_bnet_Account_VerifyFingerprint
 
 // @f4 0x142605b30
-namespace ns_bnet_Account_VerifyFingerprint_bnet_User_char_bnet_Callback_bool_bnet_HttpResponseInfo {
+namespace ns_bnet_Account_VerifyFingerprint_2 {
 extern void* (*bnet_impl_Memory_s_allocator)(unsigned __int64 size);
 
 namespace bnet
@@ -2563,13 +2563,13 @@ extern bnet::JobManager* bnet_g_bnet;
 
 namespace bnet
 {
-AsyncOperationProxy bnet_Account_VerifyFingerprint_bnet_User_char_bnet_Callback_bool_bnet_HttpResponseInfo(const void* apArg1, const void* apArg2, const void* apArg3)
+AsyncOperationProxy bnet_Account_VerifyFingerprint_2(const void* apArg1, const void* apArg2, const void* apArg3)
 {
     return bnet_g_bnet->bnet_Network_Push(JobPtr(new (bnet_impl_Memory_s_allocator(sizeof(Job)))
         Job(Tag(), apArg1, apArg2, apArg3)));
 }
 }
-}   // namespace ns_bnet_Account_VerifyFingerprint_bnet_User_char_bnet_Callback_bool_bnet_HttpResponseInfo
+}   // namespace ns_bnet_Account_VerifyFingerprint_2
 
 // @f4 0x142605bf0
 namespace ns_bnet_Account_VerifyLink {

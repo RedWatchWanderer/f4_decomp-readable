@@ -21,7 +21,7 @@ public:
 };
 
 // the empty string
-extern const char string_2[];
+extern const char str_empty[];
 
 namespace BSPlatform
 {
@@ -78,7 +78,7 @@ protected:
 };
 
 // vftable of the _Func_impl holding GetMOTD's lambda
-extern const void* const std_Func_impl_vftable_189[];
+extern const void* const std_Func_impl_vftable_lambda_b868380e[];
 
 // the allocator of the _Func_impl: the game's operator new
 struct MOTDLambdaAllocator
@@ -97,7 +97,7 @@ class __declspec(novtable) MOTDLambdaImpl : public MOTDFunctionImplBase
 {
 public:
     MOTDLambdaImpl(const MOTDLambda& arLambda, const MOTDLambdaAllocator& arAllocator)
-        : MOTDFunctionImplBase(std_Func_impl_vftable_189), kLambda(arLambda), kAllocator(arAllocator)
+        : MOTDFunctionImplBase(std_Func_impl_vftable_lambda_b868380e), kLambda(arLambda), kAllocator(arAllocator)
     {
     }
 
@@ -174,7 +174,7 @@ namespace BSPlatform
 BSPlatform::BNetResult BSPlatform::BSCoreServicesManager::GetMOTD(BSStringT<char, -1, DynamicMemoryManagementPol>& arMessageOut)
 {
     BNetResult eresult = static_cast<BNetResult>(4);
-    arMessageOut.Set(string_2);
+    arMessageOut.Set(str_empty);
     if (pParent && pParent->bFlag0A)
     {
         if (!sCachedMotdMessage.QLength())

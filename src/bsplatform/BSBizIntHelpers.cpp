@@ -1,19 +1,58 @@
 // Functions of bsplatform/BSBizIntHelpers in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <bitset>
+#include "BSTArray.h"
+#include "BSSpinLock.h"
 #include <new>
-#include <memory>
 #include <stdint.h>
-#include <assert.h>
 #include <intrin.h>
+#include <windows.h>
+#include <bitset>
+#include <memory>
+#include <assert.h>
 #include <type_traits>
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
 #include "Setting.h"
 #include <stdlib.h>
-#include "BSTArray.h"
-#include "BSSpinLock.h"
+
+// @f4 0x1425ad2d0
+namespace ns_std_forward_bnet_ServerInfo_Protocol {
+void* std_forward_bnet_ServerInfo_Protocol(void* value)
+{
+    return value;
+}
+}   // namespace ns_std_forward_bnet_ServerInfo_Protocol
+
+// @f4 0x1425ad2e0
+namespace ns_std_forward_bnet_ServerInfo_Protocol_2 {
+// Returns its argument unchanged.
+void* std_forward_bnet_ServerInfo_Protocol_2(void* object)
+{
+    return object;
+}
+}   // namespace ns_std_forward_bnet_ServerInfo_Protocol_2
+
+// @f4 0x1425ad520
+namespace ns_bnet_impl_StringUtil_FindString_caller {
+extern char str_bnet_run[];
+extern char str_api_bethesda_net[];
+unsigned __int64 bnet_impl_StringUtil_FindString_2(unsigned __int64, void*);
+
+unsigned char bnet_impl_StringUtil_FindString_caller(unsigned __int64 auiArg0)
+{
+	unsigned __int64 r0 = bnet_impl_StringUtil_FindString_2(auiArg0, str_bnet_run);
+	if (!r0)
+	{
+	unsigned __int64 r1 = bnet_impl_StringUtil_FindString_2(auiArg0, str_api_bethesda_net);
+	if (!r1)
+	{
+	return (unsigned char)r1;
+	}
+	}
+	return 1;
+}
+}   // namespace ns_bnet_impl_StringUtil_FindString_caller
 
 // @f4 0x1425ae430
 namespace ns_std_bitset_20_operator_index {
@@ -114,13 +153,13 @@ Bitset20& Bitset20::std_bitset_20_set(size_t position, bool value) {
 }   // namespace ns_std_bitset_20_set
 
 // @f4 0x1425af1e0
-namespace ns_std_Destroy_range {
+namespace ns_std_Destroy_range_bnet_UniquePtr_Job {
 struct Element {
     void* ptr;
     void (*fn)(void*);
 };
 
-extern "C" void std_Destroy_range(Element* begin, Element* end)
+extern "C" void std_Destroy_range_bnet_UniquePtr_Job(Element* begin, Element* end)
 {
     if (begin == end) {
         return;
@@ -137,16 +176,16 @@ extern "C" void std_Destroy_range(Element* begin, Element* end)
         ++it;
     } while (it != end);
 }
-}   // namespace ns_std_Destroy_range
+}   // namespace ns_std_Destroy_range_bnet_UniquePtr_Job
 
 // @f4 0x1425af230
-namespace ns_std_Destroy_range_2 {
+namespace ns_std_Destroy_range_UniquePtr_Job_Nonscalar_ptr_iterator_tag {
 struct Element {
     void* ptr;
     void (*fn)(void*);
 };
 
-extern "C" void std_Destroy_range_2(Element* begin, Element* end)
+extern "C" void std_Destroy_range_UniquePtr_Job_Nonscalar_ptr_iterator_tag(Element* begin, Element* end)
 {
     if (begin == end) {
         return;
@@ -163,10 +202,10 @@ extern "C" void std_Destroy_range_2(Element* begin, Element* end)
         ++it;
     } while (it != end);
 }
-}   // namespace ns_std_Destroy_range_2
+}   // namespace ns_std_Destroy_range_UniquePtr_Job_Nonscalar_ptr_iterator_tag
 
 // @f4 0x1425af2a0
-namespace ns_std_Alloc_destroy_Fn_2 {
+namespace ns_std_Alloc_destroy_Fn_Job {
 // A pointer together with the function that releases it.
 struct OwnedPointer
 {
@@ -175,7 +214,7 @@ struct OwnedPointer
 };
 
 // Releases the held pointer, if a release function is set, and clears it.
-void std_Alloc_destroy_Fn_2(void* unused1, void* unused2, OwnedPointer* owned)
+void std_Alloc_destroy_Fn_Job(void* unused1, void* unused2, OwnedPointer* owned)
 {
     if (owned)
     {
@@ -184,17 +223,17 @@ void std_Alloc_destroy_Fn_2(void* unused1, void* unused2, OwnedPointer* owned)
         owned->pointer = NULL;
     }
 }
-}   // namespace ns_std_Alloc_destroy_Fn_2
+}   // namespace ns_std_Alloc_destroy_Fn_Job
 
 // @f4 0x1425af2f0
-namespace ns_std_Wrap_alloc_destroy_bnet_UniquePtr_bnet_Job {
+namespace ns_std_Wrap_alloc_destroy_Job {
 struct CleanupObject
 {
     void* pointer;
     void (*release)(void*);
 };
 
-void std_Wrap_alloc_destroy_bnet_UniquePtr_bnet_Job(void* context, CleanupObject* object)
+void std_Wrap_alloc_destroy_Job(void* context, CleanupObject* object)
 {
     if (object == NULL)
         return;
@@ -203,17 +242,17 @@ void std_Wrap_alloc_destroy_bnet_UniquePtr_bnet_Job(void* context, CleanupObject
         release(object->pointer);
     object->pointer = NULL;
 }
-}   // namespace ns_std_Wrap_alloc_destroy_bnet_UniquePtr_bnet_Job
+}   // namespace ns_std_Wrap_alloc_destroy_Job
 
 // @f4 0x1425af320
-namespace ns_std_allocator_traits_destroy_2 {
+namespace ns_std_allocator_traits_destroy_Job {
 struct CleanupObject
 {
     void* pointer;
     void (*release)(void*);
 };
 
-void std_allocator_traits_destroy_2(void* context, CleanupObject* object)
+void std_allocator_traits_destroy_Job(void* context, CleanupObject* object)
 {
     if (object == NULL)
         return;
@@ -222,18 +261,18 @@ void std_allocator_traits_destroy_2(void* context, CleanupObject* object)
         release(object->pointer);
     object->pointer = NULL;
 }
-}   // namespace ns_std_allocator_traits_destroy_2
+}   // namespace ns_std_allocator_traits_destroy_Job
 
 // @f4 0x1425af990
-namespace ns_std_vector_dtor {
-void std_vector_Tidy();
+namespace ns_std_vector_dtor_UniquePtr {
+void std_vector_Tidy_Job();
 
-void std_vector_dtor(void)
+void std_vector_dtor_UniquePtr(void)
 {
-    std_vector_Tidy();
+    std_vector_Tidy_Job();
     return;
 }
-}   // namespace ns_std_vector_dtor
+}   // namespace ns_std_vector_dtor_UniquePtr
 
 // @f4 0x1425af9a0
 namespace ns_std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_dtor {
@@ -259,7 +298,7 @@ void std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_dtor(Object* apArg1)
 }   // namespace ns_std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_dtor
 
 // @f4 0x1425b0c30
-namespace ns_std_vector_Destroy_bnet_UniquePtr_bnet_Job_bnet_UniquePtr_bnet_Job {
+namespace ns_std_vector_Destroy_Job {
 struct CallbackEntry
 {
     void *context;
@@ -282,10 +321,10 @@ void ClearCallbackRange(void *owner, CallbackEntry *first, CallbackEntry *last)
         }
     }
 }
-}   // namespace ns_std_vector_Destroy_bnet_UniquePtr_bnet_Job_bnet_UniquePtr_bnet_Job
+}   // namespace ns_std_vector_Destroy_Job
 
 // @f4 0x1425b0d40
-namespace ns_std_vector_Tidy {
+namespace ns_std_vector_Tidy_Job {
 extern "C" void* bnet_impl_detail_ToValue_ctor_helper;
 
 struct Element {
@@ -299,7 +338,7 @@ struct Container {
     uint64_t unk10;
 };
 
-extern "C" void std_vector_Tidy(Container* self)
+extern "C" void std_vector_Tidy_Job(Container* self)
 {
     Element* begin = self->begin;
     if (begin != nullptr) {
@@ -322,7 +361,7 @@ extern "C" void std_vector_Tidy(Container* self)
         self->unk10 = 0;
     }
 }
-}   // namespace ns_std_vector_Tidy
+}   // namespace ns_std_vector_Tidy_Job
 
 // @f4 0x1425b0dc0
 namespace ns_std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Tidy {
@@ -371,9 +410,9 @@ void BSPlatform_BSBizIntEventManager_HandleBNetShutdown()
 
 // @f4 0x1425b0fa0
 namespace ns_BSPlatform_BSBizIntEventManager_HandleBNetLogin {
-extern const char string_2[];
-extern const char string_2770[];
-extern const char string_2771[];
+extern const char str_empty[];
+extern const char str_BI_Event_Login_Initial[];
+extern const char str_BI_Event_Login_Refresh[];
 extern void* imp_stricmp;
 
 struct StaticString
@@ -403,7 +442,7 @@ struct EventManager
 extern "C" void GenerateUuid(EventManager* manager, uint32_t mode);
 extern "C" void GetPersistentUuid(StaticString* str);
 extern "C" bool BSStringT_char_1_DynamicMemoryManagementPol_Set(AccountIdString* str, const char* value, uint64_t count);
-extern "C" void LogClientEventToBNet_InternalEventType_BSPlatform_BSBizIntEventManager_char(uint32_t eventType, EventManager* manager, const char* label);
+extern "C" void LogClientEventToBNet_InternalEventType_BSPlatform(uint32_t eventType, EventManager* manager, const char* label);
 
 // src: PC_PDB_2019 0x1425b0fa0
 void BSPlatform_BSBizIntEventManager_HandleBNetLogin(EventManager* manager, const char* accountId)
@@ -415,7 +454,7 @@ void BSPlatform_BSBizIntEventManager_HandleBNetLogin(EventManager* manager, cons
         GetPersistentUuid(&manager->persistent);
 
     char* raw = manager->accountId.data;
-    const char* current = string_2;
+    const char* current = str_empty;
     if (raw)
         current = raw;
 
@@ -426,20 +465,20 @@ void BSPlatform_BSBizIntEventManager_HandleBNetLogin(EventManager* manager, cons
         goto skipReset;
     }
 
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&manager->accountId, string_2, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&manager->accountId, str_empty, 0);
 
 skipReset:
     uint32_t eventType;
     const char* label;
     if (manager->accountId.length == 0) {
         BSStringT_char_1_DynamicMemoryManagementPol_Set(&manager->accountId, accountId, 0);
-        label = string_2770;
+        label = str_BI_Event_Login_Initial;
         eventType = 2;
     } else {
-        label = string_2771;
+        label = str_BI_Event_Login_Refresh;
         eventType = 3;
     }
-    return LogClientEventToBNet_InternalEventType_BSPlatform_BSBizIntEventManager_char(eventType, manager, label);
+    return LogClientEventToBNet_InternalEventType_BSPlatform(eventType, manager, label);
 }
 }   // namespace ns_BSPlatform_BSBizIntEventManager_HandleBNetLogin
 
@@ -473,26 +512,26 @@ void Object::BSPlatform_BSBizIntEventManager_HandleClientTrackingEvent(uint32_t 
 namespace ns_BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn {
 uint64_t GenerateUuid(uint64_t, uint32_t);
 uint64_t GetPersistentUuid(uint64_t);
-uint64_t LogClientEventToBNet_InternalEventType_BSPlatform_BSBizIntEventManager_char(uint32_t, uint64_t, uint64_t);
+uint64_t LogClientEventToBNet_InternalEventType_BSPlatform(uint32_t, uint64_t, uint64_t);
 uint64_t BSStringT_char_40_FixedLengthMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 
-extern unsigned char string_2772[];
-extern unsigned char string_2[];
+extern unsigned char str_BI_Event_BSG_DAU_BNET_Initialize[];
+extern unsigned char str_empty[];
 
 uint64_t BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn(uint64_t arg1)
 {
     const uint8_t value61 = *reinterpret_cast<const uint8_t*>(arg1 + 0x84);
     if (!(value61 == 0)) {
         *reinterpret_cast<uint8_t*>(arg1 + 0x84) = 0;
-        BSStringT_char_40_FixedLengthMemoryManagementPol_Set(arg1, reinterpret_cast<uintptr_t>(string_2), 0);
-        BSStringT_char_40_FixedLengthMemoryManagementPol_Set(arg1 + 0x38, reinterpret_cast<uintptr_t>(string_2), 0);
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1 + 0x70, reinterpret_cast<uintptr_t>(string_2), 0);
+        BSStringT_char_40_FixedLengthMemoryManagementPol_Set(arg1, reinterpret_cast<uintptr_t>(str_empty), 0);
+        BSStringT_char_40_FixedLengthMemoryManagementPol_Set(arg1 + 0x38, reinterpret_cast<uintptr_t>(str_empty), 0);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1 + 0x70, reinterpret_cast<uintptr_t>(str_empty), 0);
     }
     *reinterpret_cast<uint8_t*>(arg1 + 0x84) = 1;
     GenerateUuid(arg1, 0);
     GetPersistentUuid(arg1 + 0x38);
-    return LogClientEventToBNet_InternalEventType_BSPlatform_BSBizIntEventManager_char(0, arg1, reinterpret_cast<uintptr_t>(string_2772));
+    return LogClientEventToBNet_InternalEventType_BSPlatform(0, arg1, reinterpret_cast<uintptr_t>(str_BI_Event_BSG_DAU_BNET_Initialize));
 }
 }   // namespace ns_BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn
 
@@ -500,7 +539,7 @@ uint64_t BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn(uint64_t a
 namespace ns_BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedOut {
 extern "C" void BSStringT_char_40_FixedLengthMemoryManagementPol_Set(void* self, void* str, uint32_t flags);
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, void* str, uint32_t flags);
-extern "C" char string_2;
+extern "C" char str_empty;
 
 struct Cls {
     uint8_t unk00[0x38];
@@ -512,9 +551,9 @@ struct Cls {
 extern "C" void BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedOut(Cls* self)
 {
     self->unk84 = 0;
-    BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self, &string_2, 0);
-    BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self->unk38, &string_2, 0);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self->unk70, &string_2, 0);
+    BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self, &str_empty, 0);
+    BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self->unk38, &str_empty, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self->unk70, &str_empty, 0);
 }
 }   // namespace ns_BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedOut
 
@@ -522,8 +561,8 @@ extern "C" void BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedOut(Cl
 namespace ns_BSPlatform_BSBizIntEventManager_HandleAppConstrained {
 extern "C" void GenerateUuid(void* self, uint32_t val);
 extern "C" void GetPersistentUuid(void* self);
-extern "C" void LogClientEventToBNet_InternalEventType_BSPlatform_BSBizIntEventManager_char(uint32_t a, void* b, const char* c);
-extern "C" const char string_2773[];
+extern "C" void LogClientEventToBNet_InternalEventType_BSPlatform(uint32_t a, void* b, const char* c);
+extern "C" const char str_BI_Event_DAU_Resume[];
 
 struct Cls {
     uint8_t unk00[0x30];
@@ -545,7 +584,7 @@ extern "C" void BSPlatform_BSBizIntEventManager_HandleAppConstrained(Cls* self, 
     if (self->f68 == 0) {
         GetPersistentUuid(&self->unk32[6]);
     }
-    LogClientEventToBNet_InternalEventType_BSPlatform_BSBizIntEventManager_char(1, self, string_2773);
+    LogClientEventToBNet_InternalEventType_BSPlatform(1, self, str_BI_Event_DAU_Resume);
 }
 }   // namespace ns_BSPlatform_BSBizIntEventManager_HandleAppConstrained
 
@@ -560,16 +599,16 @@ const char* ToBiEventTypeString(uint32_t index)
 
 // @f4 0x1425b1220
 namespace ns_ToBiEcosystemString {
-extern const char string_1359[];
-extern const char string_2767[];
-extern const char string_2768[];
+extern const char str_null_2[];
+extern const char str_creators_club[];
+extern const char str_mods_menu[];
 
 const char* ToBiEcosystemString(uint32_t index)
 {
     const char* names[3];
-    names[0] = string_1359;
-    names[1] = string_2767;
-    names[2] = string_2768;
+    names[0] = str_null_2;
+    names[1] = str_creators_club;
+    names[2] = str_mods_menu;
     return names[index];
 }
 }   // namespace ns_ToBiEcosystemString
@@ -622,10 +661,10 @@ typedef void (*Callback)(__int64);
 typedef __int64 (*Callback2)(__int64, unsigned char);
 typedef __int64 (*Callback3)(__int64);
 extern __int64 imp_CoCreateGuid;
-extern unsigned char string_2769[];
+extern unsigned char str_08x_04hx_04hx_04hx_04hx_08x[];
 extern unsigned char uPersistentUuidData0[];
 extern int uPersistentUuidData0_uValue_str;
-extern unsigned char uPersistentUuidData1_2[];
+extern unsigned char uPersistentUuidData1[];
 extern int uPersistentUuidData1_uValue_str;
 extern unsigned char uPersistentUuidData2[];
 extern int uPersistentUuidData2_uValue_str;
@@ -684,12 +723,12 @@ __int64 GenerateUuid(__int64 value, unsigned char flag)
     unsigned int value25 = locals.eleventh;
     locals.item14 = value17;
     unsigned int value26 = (value24 << 8) | value25;
-    __int64 result = BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(value, (__int64)string_2769, value11, value16, (unsigned int)(unsigned short)value9, value22, value23, value26);
+    __int64 result = BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(value, (__int64)str_08x_04hx_04hx_04hx_04hx_08x, value11, value16, (unsigned int)(unsigned short)value9, value22, value23, value26);
     if ((unsigned char)(unsigned int)flag != 0) {
         uPersistentUuidData0_uValue_str = value6;
         SettingHandlerMap_SettingUpdated((__int64)uPersistentUuidData0);
         uPersistentUuidData1_uValue_str = value9;
-        SettingHandlerMap_SettingUpdated((__int64)uPersistentUuidData1_2);
+        SettingHandlerMap_SettingUpdated((__int64)uPersistentUuidData1);
         uPersistentUuidData2_uValue_str = value17;
         SettingHandlerMap_SettingUpdated((__int64)uPersistentUuidData2);
         uPersistentUuidData3_uValue_str = value26;
@@ -716,7 +755,7 @@ extern int uPersistentUuidData1_uValue_str;
 extern int uPersistentUuidData2_uValue_str;
 extern int uPersistentUuidData3_uValue_str;
 extern unsigned char uPersistentUuidData0[];
-extern unsigned char uPersistentUuidData1_2[];
+extern unsigned char uPersistentUuidData1[];
 extern unsigned char uPersistentUuidData2[];
 extern unsigned char uPersistentUuidData3[];
 void SettingHandlerMap_SettingUpdated(void*);
@@ -726,7 +765,7 @@ void ClearPersistentUuid()
     uPersistentUuidData0_uValue_str = 0;
     SettingHandlerMap_SettingUpdated(uPersistentUuidData0);
     uPersistentUuidData1_uValue_str = 0;
-    SettingHandlerMap_SettingUpdated(uPersistentUuidData1_2);
+    SettingHandlerMap_SettingUpdated(uPersistentUuidData1);
     uPersistentUuidData2_uValue_str = 0;
     SettingHandlerMap_SettingUpdated(uPersistentUuidData2);
     uPersistentUuidData3_uValue_str = 0;
@@ -736,11 +775,11 @@ void ClearPersistentUuid()
 
 // @f4 0x1425b1510
 namespace ns_GetPersistentUuid {
-extern char string_2[];
+extern char str_empty[];
 extern "C" {
 extern uint8_t uPersistentUuidData0;
 extern uint32_t uPersistentUuidData0_uValue_str;
-extern uint8_t uPersistentUuidData1_2;
+extern uint8_t uPersistentUuidData1;
 extern uint32_t uPersistentUuidData1_uValue_str;
 extern uint16_t uPersistentUuidData1_at_a;
 extern uint8_t uPersistentUuidData2;
@@ -748,7 +787,7 @@ extern uint32_t uPersistentUuidData2_uValue_str;
 extern uint16_t uPersistentUuidData2_at_a;
 extern uint8_t uPersistentUuidData3;
 extern uint32_t uPersistentUuidData3_uValue_str;
-extern const char string_2769;
+extern const char str_08x_04hx_04hx_04hx_04hx_08x;
 
 void* BSSystemUtility_QInstance(void* obj);
 bool BSSystemUtility_GetUserSignedIn(void* value);
@@ -765,12 +804,12 @@ void GetPersistentUuid(void* obj)
         uPersistentUuidData0_uValue_str = 0;
         SettingHandlerMap_SettingUpdated(&uPersistentUuidData0);
         uPersistentUuidData1_uValue_str = 0;
-        SettingHandlerMap_SettingUpdated(&uPersistentUuidData1_2);
+        SettingHandlerMap_SettingUpdated(&uPersistentUuidData1);
         uPersistentUuidData2_uValue_str = 0;
         SettingHandlerMap_SettingUpdated(&uPersistentUuidData2);
         uPersistentUuidData3_uValue_str = 0;
         SettingHandlerMap_SettingUpdated(&uPersistentUuidData3);
-        return BSStringT_char_40_FixedLengthMemoryManagementPol_Set(obj, reinterpret_cast<const char*>(string_2), 0);
+        return BSStringT_char_40_FixedLengthMemoryManagementPol_Set(obj, reinterpret_cast<const char*>(str_empty), 0);
     }
 
     uint32_t formattedId = uPersistentUuidData0_uValue_str;
@@ -782,7 +821,7 @@ void GetPersistentUuid(void* obj)
     uint32_t part8 = uPersistentUuidData3_uValue_str;
     uint32_t part5 = (uint16_t)uPersistentUuidData1_uValue_str;
     uint32_t part4 = (uint16_t)uPersistentUuidData1_at_a;
-    return BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(obj, &string_2769, formattedId, part4, part5, part6, part7, part8);
+    return BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(obj, &str_08x_04hx_04hx_04hx_04hx_08x, formattedId, part4, part5, part6, part7, part8);
 }
 }   // namespace ns_GetPersistentUuid
 
@@ -795,7 +834,7 @@ public:
   BSString() : pData(0), usDataLen(0), usBufferLen(0) {}
 };
 extern bool BSStringT_char_1_DynamicMemoryManagementPol_Set(void *, const char *, size_t);
-extern int BSsprintf_char_u_int64_char(char *, size_t, const char *, ...);
+extern int BSsprintf_char_uint64(char *, size_t, const char *, ...);
 extern int BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(void *, const char *, ...);
 namespace BSPlatform {
 struct BSEventLogInfo {
@@ -864,11 +903,11 @@ void LogClientEventToBNet(
   char szPersistentUuid[260] = "null";
   const char *uuid = aBizIntEventManager.sPersistentUuid.string.pData;
   if (uuid && *uuid)
-    BSsprintf_char_u_int64_char(szPersistentUuid, sizeof(szPersistentUuid), "\"%s\"", uuid);
+    BSsprintf_char_uint64(szPersistentUuid, sizeof(szPersistentUuid), "\"%s\"", uuid);
   char szAccountId[260] = "null";
   const char *account = aBizIntEventManager.sAccountId.pData;
   if (account && *account)
-    BSsprintf_char_u_int64_char(szAccountId, sizeof(szAccountId), "\"%s\"", account);
+    BSsprintf_char_uint64(szAccountId, sizeof(szAccountId), "\"%s\"", account);
   BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&logEventInfo.sPayload,
                 "{ \"account_id\": %s, \"action_type\": %u, \"reason\": %u, "
                 "\"ecosystem\": %s, \"persistent_uuid\": %s }",
@@ -965,7 +1004,7 @@ BSPlatform::BSEventLogInfo::~BSEventLogInfo()
 }   // namespace ns_BSPlatform_BSEventLogInfo_dtor
 
 // @f4 0x1425b19a0
-namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_char {
+namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_BSBizIntHelpers {
 // src: PC_PDB_2019 0x1425b19a0
 // Case-insensitive string comparison; a null argument equals only an empty string.
 struct BSStringT
@@ -984,14 +1023,14 @@ struct BSStringT
         return data != 0;
     }
 
-    bool BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_char(const char* other) const;
+    bool BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_BSBizIntHelpers(const char* other) const;
 };
 
-bool BSStringT::BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_char(const char* other) const
+bool BSStringT::BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_BSBizIntHelpers(const char* other) const
 {
     return Compare(other) != 0;
 }
-}   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_char
+}   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_BSBizIntHelpers
 
 // @f4 0x1425b1aa0
 namespace ns_BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF {
@@ -1009,7 +1048,7 @@ void BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(void* target, cons
 
 // @f4 0x1425b1ad0
 namespace ns_BSStringT_char_40_FixedLengthMemoryManagementPol_Set {
-struct _1425b1ad0_StaticString {
+struct StaticString {
     char buf[0x28];
     char* data;
     uint16_t len;
@@ -1021,7 +1060,7 @@ struct _1425b1ad0_StaticString {
 };
 
 
-bool _1425b1ad0_StaticString::Set(const char* src, size_t maxLen) {
+bool StaticString::Set(const char* src, size_t maxLen) {
     size_t slen = src ? strlen(src) : 0;
     if (!maxLen) {
         maxLen = slen + 1;
@@ -1183,24 +1222,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_4
 
 // @f4 0x142b41d70
-namespace ns_init_std_num_put_id_8 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_4 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_8()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_4()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_8
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_4
 
 // @f4 0x142b41d80
-namespace ns_init_std_num_put_id_9 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_4 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_9()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_4()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_9
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_4
 
 // @f4 0x142b41d90
 namespace ns_init_std_Error_objects_int_Generic_object_4 {
@@ -1242,24 +1281,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_5
 
 // @f4 0x142b41dc0
-namespace ns_init_std_num_put_id_10 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_5 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_10()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_5()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_10
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_5
 
 // @f4 0x142b41dd0
-namespace ns_init_std_num_put_id_11 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_5 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_11()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_5()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_11
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_5
 
 // @f4 0x142b41de0
 namespace ns_atexit_caller {
@@ -1489,8 +1528,8 @@ struct IniSettingAccess : SettingT<INIPrefSettingCollection> {
 
 struct ContextScope {
     uint32_t previous;
-    ContextScope(uint32_t value) : previous(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope() { etMemContextS_2 = previous; }
+    ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = previous; }
 };
 
 int init_uPersistentUuidData0()
@@ -1518,7 +1557,7 @@ struct SettingLifetime
 
 // src: placeholder name init_uPersistentUuidData1 (dynamic initializer for 'uPersistentUuidData1', PC_PDB_2019 0x142b42050)
 
-extern SettingT<INIPrefSettingCollection> uPersistentUuidData1_2;
+extern SettingT<INIPrefSettingCollection> uPersistentUuidData1;
 extern void atexit_uPersistentUuidData1();
 
 struct IniSettingAccess : SettingT<INIPrefSettingCollection> {
@@ -1531,8 +1570,8 @@ struct IniSettingAccess : SettingT<INIPrefSettingCollection> {
 
 struct ContextScope {
     uint32_t previous;
-    ContextScope(uint32_t value) : previous(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope() { etMemContextS_2 = previous; }
+    ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = previous; }
 };
 
 int init_uPersistentUuidData1()
@@ -1542,10 +1581,10 @@ int init_uPersistentUuidData1()
         __forceinline SettingInit()
         {
             ContextScope scope(99);
-            IniSettingAccess::AddToCollection(&uPersistentUuidData1_2);
+            IniSettingAccess::AddToCollection(&uPersistentUuidData1);
         }
     };
-    reinterpret_cast<SettingInit &>(uPersistentUuidData1_2).SettingInit::SettingInit();
+    reinterpret_cast<SettingInit &>(uPersistentUuidData1).SettingInit::SettingInit();
     return atexit(atexit_uPersistentUuidData1);
 }
 }   // namespace ns_init_uPersistentUuidData1
@@ -1573,8 +1612,8 @@ struct IniSettingAccess : SettingT<INIPrefSettingCollection> {
 
 struct ContextScope {
     uint32_t previous;
-    ContextScope(uint32_t value) : previous(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope() { etMemContextS_2 = previous; }
+    ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = previous; }
 };
 
 int init_uPersistentUuidData2()
@@ -1615,8 +1654,8 @@ struct IniSettingAccess : SettingT<INIPrefSettingCollection> {
 
 struct ContextScope {
     uint32_t previous;
-    ContextScope(uint32_t value) : previous(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope() { etMemContextS_2 = previous; }
+    ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = previous; }
 };
 
 int init_uPersistentUuidData3()
@@ -1756,11 +1795,11 @@ void atexit_uPersistentUuidData0()
 namespace ns_atexit_uPersistentUuidData1 {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-extern SettingT<INIPrefSettingCollection> uPersistentUuidData1_2;
+extern SettingT<INIPrefSettingCollection> uPersistentUuidData1;
 
 void atexit_uPersistentUuidData1()
 {
-    uPersistentUuidData1_2.~SettingT<INIPrefSettingCollection>();
+    uPersistentUuidData1.~SettingT<INIPrefSettingCollection>();
 }
 }   // namespace ns_atexit_uPersistentUuidData1
 

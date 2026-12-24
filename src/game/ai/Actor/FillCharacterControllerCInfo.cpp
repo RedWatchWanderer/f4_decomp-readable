@@ -155,7 +155,7 @@ struct ActorVirtualView : public Actor
     }
 };
 
-extern NiAVObject* TESObjectREFR_Get3D_void(const TESObjectREFR* self);
+extern NiAVObject* TESObjectREFR_Get3D(const TESObjectREFR* self);
 extern float TESObjectREFR_GetScale(const TESObjectREFR* self);
 extern NiPoint3& Actor_GetActorRotation(const Actor* self, NiPoint3& arRotation);
 extern Actor* TESObjectREFR_pPlayerRefr;
@@ -169,7 +169,7 @@ void FillCharacterControllerCInfo(const Actor& arActorC, bhkCharacterControllerC
 {
     const Actor* self = &arActorC;
     TESRace* race = self->pRace;
-    NiAVObject* oldModel = TESObjectREFR_Get3D_void(self);
+    NiAVObject* oldModel = TESObjectREFR_Get3D(self);
     NiPointer<NiAVObject> sp3D(oldModel);
     LOADED_REF_DATA* loaded = self->pLoadedData;
     if (loaded && loaded->pHead && loaded->pHead->pEntry && loaded->pHead->pEntry->IsReady())

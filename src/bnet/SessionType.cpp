@@ -5,41 +5,41 @@
 
 // @f4 0x1426de660
 namespace ns_bnet_SessionType_AccountScopeStringToEnum {
-extern "C" int bnet_impl_StringUtil_AsciiCaseCompare_char_char(void* self, const char* name);
+extern "C" int bnet_impl_StringUtil_AsciiCaseCompare(void* self, const char* name);
 
-extern "C" const char string_2908[];
-extern "C" const char string_2910[];
-extern "C" const char string_3161[];
-extern "C" const char string_3082[];
-extern "C" const char string_3083[];
-extern "C" const char string_3162[];
-extern "C" const char string_3163[];
-extern "C" const char string_2909[];
+extern "C" const char str_basic[];
+extern "C" const char str_legal_docs[];
+extern "C" const char str_device_verification[];
+extern "C" const char str_high_security[];
+extern "C" const char str_grace_period[];
+extern "C" const char str_billing_details[];
+extern "C" const char str_security_question[];
+extern "C" const char str_anonymous_account[];
 
 extern "C" int bnet_SessionType_AccountScopeStringToEnum(void* self)
 {
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(self, string_2908) == 0) {
+    if (bnet_impl_StringUtil_AsciiCaseCompare(self, str_basic) == 0) {
         return 0;
     }
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(self, string_2910) == 0) {
+    if (bnet_impl_StringUtil_AsciiCaseCompare(self, str_legal_docs) == 0) {
         return 1;
     }
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(self, string_3161) == 0) {
+    if (bnet_impl_StringUtil_AsciiCaseCompare(self, str_device_verification) == 0) {
         return 2;
     }
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(self, string_3082) == 0) {
+    if (bnet_impl_StringUtil_AsciiCaseCompare(self, str_high_security) == 0) {
         return 2;
     }
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(self, string_3083) == 0) {
+    if (bnet_impl_StringUtil_AsciiCaseCompare(self, str_grace_period) == 0) {
         return 4;
     }
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(self, string_3162) == 0) {
+    if (bnet_impl_StringUtil_AsciiCaseCompare(self, str_billing_details) == 0) {
         return 5;
     }
-    if (bnet_impl_StringUtil_AsciiCaseCompare_char_char(self, string_3163) == 0) {
+    if (bnet_impl_StringUtil_AsciiCaseCompare(self, str_security_question) == 0) {
         return 6;
     }
-    int r = bnet_impl_StringUtil_AsciiCaseCompare_char_char(self, string_2909) != 0;
+    int r = bnet_impl_StringUtil_AsciiCaseCompare(self, str_anonymous_account) != 0;
     return r + 7;
 }
 }   // namespace ns_bnet_SessionType_AccountScopeStringToEnum

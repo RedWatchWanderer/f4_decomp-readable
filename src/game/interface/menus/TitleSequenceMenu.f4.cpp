@@ -142,7 +142,7 @@ public:
 };
 
 // The UIMessageQueue singleton.  src: reasoned
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The menus' names.  src: modding community (Buffout 4 PDB)
 namespace InterfaceStrings {
@@ -151,12 +151,12 @@ namespace InterfaceStrings {
 }
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -170,7 +170,7 @@ public:
 void TitleSequenceMenu::ShowTitleSequenceMenu()
 {
     MemoryContextScope context(66);
-    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     queue->AddMessage(InterfaceStrings::QTitleSequenceMenu(), kShow);
 }
 }   // namespace ns_TitleSequenceMenu_ShowTitleSequenceMenu
@@ -197,7 +197,7 @@ public:
 };
 
 // The UIMessageQueue singleton.  src: reasoned
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The menus' names.  src: modding community (Buffout 4 PDB)
 namespace InterfaceStrings {
@@ -206,12 +206,12 @@ namespace InterfaceStrings {
 }
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -225,7 +225,7 @@ public:
 void TitleSequenceMenu::HideTitleSequenceMenu()
 {
     MemoryContextScope context(66);
-    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     queue->AddMessage(InterfaceStrings::QTitleSequenceMenu(), kHide);
 }
 }   // namespace ns_TitleSequenceMenu_HideTitleSequenceMenu
@@ -252,7 +252,7 @@ public:
 };
 
 // The UIMessageQueue singleton.  src: reasoned
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The menus' names.  src: modding community (Buffout 4 PDB)
 namespace InterfaceStrings {
@@ -261,12 +261,12 @@ namespace InterfaceStrings {
 }
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -276,7 +276,7 @@ namespace TitleSequenceMenuUtils {
 void ShowTitleSequenceMenu()
 {
     MemoryContextScope context(66);
-    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     queue->AddMessage(InterfaceStrings::QTitleSequenceMenu(), kShow);
 }
 }
@@ -304,7 +304,7 @@ public:
 };
 
 // The UIMessageQueue singleton.  src: reasoned
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The menus' names.  src: modding community (Buffout 4 PDB)
 namespace InterfaceStrings {
@@ -313,12 +313,12 @@ namespace InterfaceStrings {
 }
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -328,7 +328,7 @@ namespace TitleSequenceMenuUtils {
 void HideTitleSequenceMenu()
 {
     MemoryContextScope context(66);
-    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     queue->AddMessage(InterfaceStrings::QTitleSequenceMenu(), kHide);
 }
 }
@@ -367,12 +367,12 @@ public:
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

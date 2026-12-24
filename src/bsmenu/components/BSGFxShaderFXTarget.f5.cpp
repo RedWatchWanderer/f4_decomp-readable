@@ -5,11 +5,11 @@
 // @f4 0x1420f2990
 namespace ns_BSGFxShaderFXTarget_EnableColorMultipliers {
 class BSGFxObject;
-extern bool BSGFxObject_GetMember_char_Scaleform_GFx_Value(BSGFxObject *self, char const *name, void *val);
+extern bool BSGFxObject_GetMember_Scaleform(BSGFxObject *self, char const *name, void *val);
 extern unsigned int Scaleform_GFx_Value_ObjectInterface_GetArraySize(void *self, void *pdata);
 extern void *BSGFxObject_GetParentMovie(BSGFxObject *self);
 extern void Scaleform_GFx_Movie_CreateArray(void *self, void *pvalue);
-extern bool BSGFxObject_SetMember_char_Scaleform_GFx_Value(BSGFxObject *self, char const *name, void *val);
+extern bool BSGFxObject_SetMember_Scaleform(BSGFxObject *self, char const *name, void *val);
 extern void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void *self, void *val, void *pobj);
 extern bool Scaleform_GFx_Value_ObjectInterface_GetCxform(void *self, void *pdata, void *pcx);
 extern bool Scaleform_Render_Cxform_operator_ne(void *self, void *x);
@@ -80,12 +80,12 @@ void BSGFxShaderFXTarget::EnableColorMultipliers(
   multipliers.a = 0;
   ShaderFX.ColorBrightness = aBrightness;
   GFxValue filters;
-  if (BSGFxObject_GetMember_char_Scaleform_GFx_Value(&display, "filters", &filters) &&
+  if (BSGFxObject_GetMember_Scaleform(&display, "filters", &filters) &&
       (filters.Type & 0x8f) == 9 &&
       Scaleform_GFx_Value_ObjectInterface_GetArraySize(filters.pObjectInterface, filters.pData)) {
     GFxValue EmptyFilters;
     Scaleform_GFx_Movie_CreateArray(BSGFxObject_GetParentMovie(&display), &EmptyFilters);
-    BSGFxObject_SetMember_char_Scaleform_GFx_Value(&display, "filters", &EmptyFilters);
+    BSGFxObject_SetMember_Scaleform(&display, "filters", &EmptyFilters);
   }
   if (ShaderFX.Enabled()) {
     Cxform currentColorTransform;

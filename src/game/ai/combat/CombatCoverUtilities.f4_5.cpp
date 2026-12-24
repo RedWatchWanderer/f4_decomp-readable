@@ -171,7 +171,7 @@ public:
     void AddCoverLocationKey(unsigned __int64 auiLocationKey);
 };
 
-extern CombatCoverMap* BSTSingletonSDMBase_pinstanceS_301;   // CombatCoverMap::pinstanceS
+extern CombatCoverMap* BSTSingletonSDMBase_pinstanceS_CombatCoverMap;   // CombatCoverMap::pinstanceS
 extern unsigned int uioffset_CombatCoverUtilities_2;      // CombatCoverUtilities::GetCoverOffsetDirection uioffset
 extern unsigned int S28_CombatCoverUtilities;      // CombatCoverUtilities::GetCoverOffsetDirection $S28 guard
 
@@ -207,7 +207,7 @@ bool CombatCoverUtilities::CheckCoverEdgeSegment(const CombatCoverEdge& arCoverE
 {
     int result = 0;
     BSTSmallArray<float, 32> coverOffsetArray;
-    if (!BSTSingletonSDMBase_pinstanceS_301->FindCoverReservations(arCoverEdge, arCoverEdgeSegment, apCoverSearch, coverOffsetArray))
+    if (!BSTSingletonSDMBase_pinstanceS_CombatCoverMap->FindCoverReservations(arCoverEdge, arCoverEdgeSegment, apCoverSearch, coverOffsetArray))
     {
         result = 7;
     }

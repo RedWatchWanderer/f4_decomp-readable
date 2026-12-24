@@ -545,7 +545,7 @@ extern float NiPoint3_INFINITY_POINT3_y;
 extern float NiPoint3_INFINITY_POINT3_z;
 extern NiPointer<PlayerCharacter> pPlayer;
 extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer_2;
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3; // Pathing singleton instance
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing; // Pathing singleton instance
 extern float real_3f000000;
 extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > MapMarker_hPlayerMarkerLoc_S;
 
@@ -578,11 +578,11 @@ bool MapMarker::GetPlayerMapPosition(NiPoint3& arPlayerPos, TESWorldSpace* apWor
         if (returnPos.x == NiPoint3_INFINITY_POINT3 && returnPos.y == NiPoint3_INFINITY_POINT3_y && returnPos.z == NiPoint3_INFINITY_POINT3_z && apWorldSpace)
         {
             TeleportPath pathToWorldSpace;
-            BSPathingLocation playerLoc = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(pPlayer);
-            BSPathingLocation worldSpaceLoc = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(NiPoint3::ZERO, apWorldSpace);
+            BSPathingLocation playerLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pPlayer);
+            BSPathingLocation worldSpaceLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(NiPoint3::ZERO, apWorldSpace);
             PathingLockData playerLockData(hPlayer_2, true);
 
-            if (BSTSingletonSDMBase_pinstanceS_3->BuildLowPath(playerLoc, worldSpaceLoc, &pathToWorldSpace, &playerLockData, static_cast<BSPathing::DOOR_LOCK_DISPOSITION>(1), true))
+            if (BSTSingletonSDMBase_pinstanceS_Pathing->BuildLowPath(playerLoc, worldSpaceLoc, &pathToWorldSpace, &playerLockData, static_cast<BSPathing::DOOR_LOCK_DISPOSITION>(1), true))
             {
                 // Q14: both array sizes are read once into locals before the loop.
                 uint32_t spaceCount = pathToWorldSpace.Spaces.size;

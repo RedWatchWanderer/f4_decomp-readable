@@ -29,19 +29,19 @@ enum MEM_CONTEXT : int
     kPSysModifier = 0x3e
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:
@@ -134,7 +134,7 @@ NiObject* NiPSysBombModifier::CreateClone(NiCloningProcess& kCloning)
 // @f4 0x141c6aa80
 namespace ns_NiPSysBombModifier_CreateObject {
 // The calling thread's current allocation context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -158,8 +158,8 @@ protected:
 
 // Switches the thread's allocation context for as long as it lives.
 struct AllocationContextScope {
-    AllocationContextScope(uint32_t auiContext) : m_uiSaved(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~AllocationContextScope() { etMemContextS_2 = m_uiSaved; }
+    AllocationContextScope(uint32_t auiContext) : m_uiSaved(etMemContextS) { etMemContextS = auiContext; }
+    ~AllocationContextScope() { etMemContextS = m_uiSaved; }
 
     uint32_t m_uiSaved;
 };

@@ -10,8 +10,8 @@ enum MEM_CONTEXT { MC_LOD_LAND = 0x20 };
 class AutoMemContext {
 public:
     AutoMemContext(MEM_CONTEXT memContext, bool overridable, const char* apFile, int aiLine) { Enter(memContext, overridable, apFile, aiLine); }
-    void Enter(MEM_CONTEXT memContext, bool, const char*, int) { iOldMemContext = (MEM_CONTEXT)etMemContextS_2; etMemContextS_2 = (uint32_t)memContext; }
-    void Leave() { etMemContextS_2 = (uint32_t)iOldMemContext; }
+    void Enter(MEM_CONTEXT memContext, bool, const char*, int) { iOldMemContext = (MEM_CONTEXT)etMemContextS; etMemContextS = (uint32_t)memContext; }
+    void Leave() { etMemContextS = (uint32_t)iOldMemContext; }
     ~AutoMemContext() { Leave(); }
     MEM_CONTEXT iOldMemContext;
 };
@@ -22,7 +22,7 @@ public:
 inline void* operator new[](size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
 
 class GrassType;
-extern char BSTScatterTableKernel_deadbeef_37[];          // the scatter table's end-of-chain sentinel
+extern char BSTScatterTableKernel_deadbeef_GrassType[];          // the scatter table's end-of-chain sentinel
 class BSInstanceTriShape;
 
 // Gamebryo scene graph node; only the members this constructor uses.  src: PC_PDB_2019 (NiNode::NiNode bound)
@@ -181,12 +181,12 @@ extern float fGrassFadeRange_uValue_str;           // fGrassFadeRange
 extern unsigned int uGridsToLoad_uValue_str;    // uGridsToLoad
 extern int iMinGrassSize_uValue_str;             // iMinGrassSize
 extern unsigned char bAllowCreateGrass_uValue_str;   // bAllowCreateGrass
-extern unsigned int NUM_FLOATS_PER_INSTANCE_2;    // NUM_FLOATS_PER_INSTANCE
+extern unsigned int NUM_FLOATS_PER_INSTANCE;    // NUM_FLOATS_PER_INSTANCE
 extern bool bGenerateGrassDataFiles_uValue_str;            // bGenerateGrassDataFiles
-extern BSResource::ID CellGrassDir_BGSGrassManager;  // CellGrassDir
+extern BSResource::ID CellGrassDir;  // CellGrassDir
 
 class BGSGrassManager;
-extern BGSGrassManager* BSTSingletonSDMBase_pinstanceS_29; // the singleton instance
+extern BGSGrassManager* BSTSingletonSDMBase_pinstanceS_BGSGrassManager; // the singleton instance
 
 class BSTSingletonSDMOpStaticBuffer
 {
@@ -202,7 +202,7 @@ template <class T, class Op>
 class BSTSingletonSDM : public BSTSingletonSDMBase<T>, public Op
 {
 public:
-    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_29 = static_cast<T*>(this); }
+    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_BGSGrassManager = static_cast<T*>(this); }
 };
 
 struct AttachQueueData
@@ -242,7 +242,7 @@ BGSGrassManager::BGSGrassManager()
         uiCapacity *= 2;
     GrassTypeMap.uiSize = uiCapacity;
     GrassTypeMap.uiFree = uiCapacity;
-    GrassTypeMap.pTerminator = reinterpret_cast<GrassTypeMapEntry*>(BSTScatterTableKernel_deadbeef_37);
+    GrassTypeMap.pTerminator = reinterpret_cast<GrassTypeMapEntry*>(BSTScatterTableKernel_deadbeef_GrassType);
     GrassTypeMap.uiLastFree = uiCapacity;
     GrassTypeMapEntry* pEntry = static_cast<GrassTypeMapEntry*>(MemoryManager::Instance().Allocate(uiCapacity * sizeof(GrassTypeMapEntry), 0, false));
     GrassTypeMap.pTable = pEntry;
@@ -283,11 +283,11 @@ BGSGrassManager::BGSGrassManager()
 
     unsigned int uiGrassPerSide = static_cast<unsigned int>(static_cast<float>(uiEvalChunkRadius) * real_40000000 / static_cast<float>(iMinGrassSize_uValue_str));
     if (bAllowCreateGrass_uValue_str)
-        pInstanceData = new unsigned short[NUM_FLOATS_PER_INSTANCE_2 * uiGrassPerSide * uiGrassPerSide];
+        pInstanceData = new unsigned short[NUM_FLOATS_PER_INSTANCE * uiGrassPerSide * uiGrassPerSide];
     else
         pInstanceData = 0;
 
     bSavingData = bGenerateGrassDataFiles_uValue_str;
     BSResource::ID kGrassDir("meshes\\landscape\\grass\\");
-    BSResource::SDirectory2::ReplicateDirTo(kGrassDir, CellGrassDir_BGSGrassManager, true, BSResource::FileID(".nif").uiExt);
+    BSResource::SDirectory2::ReplicateDirTo(kGrassDir, CellGrassDir, true, BSResource::FileID(".nif").uiExt);
 }

@@ -50,14 +50,14 @@ struct Object
 };
 
 extern unsigned char Scaleform_SysAllocBase_vftable[];
-void operator_delete_void(Object*, unsigned char);
+void operator_delete_BGSAIWorldLocation(Object*, unsigned char);
 
 void* Scaleform_SysAllocMapper_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_SysAllocBase_vftable;
     if ((apArg2 & 1) != 0)
     {
-        operator_delete_void(apArg1, apArg2);
+        operator_delete_BGSAIWorldLocation(apArg1, apArg2);
     }
     return apArg1;
 }
@@ -65,7 +65,7 @@ void* Scaleform_SysAllocMapper_scalar_deleting_dtor(Object* apArg1, unsigned cha
 
 // @f4 0x1422ef070
 namespace ns_Scaleform_SysAllocMapper_Alloc {
-extern uint64_t Scaleform_SysAllocMapper_allocMem_u_int64_u_int64(uint64_t, uint64_t, uint64_t);
+extern uint64_t Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper_2(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_SysAllocMapper_reserveSegment(uint64_t, uint64_t);
 
 int64_t Scaleform_SysAllocMapper_Alloc(int64_t argument1,int64_t argument2,uint64_t argument3)
@@ -78,13 +78,13 @@ int64_t Scaleform_SysAllocMapper_Alloc(int64_t argument1,int64_t argument2,uint6
     argument3 = *(uint64_t *)(argument1 + 0x10);
   }
   value3 = argument2 + -1 + argument3 & ~(argument3 - 1);
-  value2 = Scaleform_SysAllocMapper_allocMem_u_int64_u_int64((uint64_t)(argument1), (uint64_t)(value3), (uint64_t)(argument3));
+  value2 = Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper_2((uint64_t)(argument1), (uint64_t)(value3), (uint64_t)(argument3));
   if (value2 == 0) {
     value1 = (char)Scaleform_SysAllocMapper_reserveSegment((uint64_t)(argument1), (uint64_t)(value3));
     if (value1 == '\0') {
       return 0;
     }
-    value2 = Scaleform_SysAllocMapper_allocMem_u_int64_u_int64((uint64_t)(argument1), (uint64_t)(value3), (uint64_t)(argument3));
+    value2 = Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper_2((uint64_t)(argument1), (uint64_t)(value3), (uint64_t)(argument3));
   }
   return value2;
 }
@@ -689,7 +689,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_HeapPT_BitSet1_SetUsed
 
 // @f4 0x1422ef710
-namespace ns_Scaleform_SysAllocMapper_allocMem_u_int64_u_int64_u_int64 {
+namespace ns_Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper {
 // Scaleform::SysAllocMapper::allocMem(UPInt pos, UPInt size, UPInt alignment)
 // src: PC_PDB_2019 0x1422ef710
 // src: Scaleform GFx 4.3.28 Src\Kernel\HeapPT\HeapPT_SysAllocMapper.cpp:248 (function body)
@@ -920,10 +920,10 @@ void* SysAllocMapper::allocMem(UPInt pos, UPInt size, UPInt alignment)
 }
 
 } // namespace Scaleform
-}   // namespace ns_Scaleform_SysAllocMapper_allocMem_u_int64_u_int64_u_int64
+}   // namespace ns_Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper
 
 // @f4 0x1422efac0
-namespace ns_Scaleform_SysAllocMapper_allocMem_u_int64_u_int64 {
+namespace ns_Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper_2 {
 struct Container {
     uint8_t unk00[0x338];
     uint64_t count;
@@ -932,14 +932,14 @@ struct Container {
     uint64_t unk350;
 };
 
-void* Scaleform_SysAllocMapper_allocMem_u_int64_u_int64_u_int64(Container* container, uint64_t index, void* arg1, void* arg2);
+void* Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper(Container* container, uint64_t index, void* arg1, void* arg2);
 
-void* Scaleform_SysAllocMapper_allocMem_u_int64_u_int64(Container* container, void* arg1, void* arg2)
+void* Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper_2(Container* container, void* arg1, void* arg2)
 {
     uint64_t skip = container->skipIndex;
     if (skip != (uint64_t)-1)
     {
-        void* result = Scaleform_SysAllocMapper_allocMem_u_int64_u_int64_u_int64(container, skip, arg1, arg2);
+        void* result = Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper(container, skip, arg1, arg2);
         if (result != 0)
             return result;
         container->unk350 = 0;
@@ -949,7 +949,7 @@ void* Scaleform_SysAllocMapper_allocMem_u_int64_u_int64(Container* container, vo
     {
         if (i == container->skipIndex)
             continue;
-        void* result = Scaleform_SysAllocMapper_allocMem_u_int64_u_int64_u_int64(container, i, arg1, arg2);
+        void* result = Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper(container, i, arg1, arg2);
         if (result != 0)
             return result;
         container->unk350 = 0;
@@ -957,7 +957,7 @@ void* Scaleform_SysAllocMapper_allocMem_u_int64_u_int64(Container* container, vo
 
     return 0;
 }
-}   // namespace ns_Scaleform_SysAllocMapper_allocMem_u_int64_u_int64
+}   // namespace ns_Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper_2
 
 // @f4 0x1422efb70
 namespace ns_Scaleform_SysAllocMapper_binarySearch {

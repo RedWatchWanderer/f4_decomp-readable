@@ -6,6 +6,452 @@
 #include <new>
 #include <stddef.h>
 
+// @f4 0x1420b3590
+namespace ns_Scaleform_ArrayBase_IsEmpty_ArrayDataDH {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x8];
+    void* m8; // +0x8
+};
+
+
+bool Scaleform_ArrayBase_IsEmpty_ArrayDataDH(Object* apArg1)
+{
+    return (apArg1->m8 == 0);
+}
+}   // namespace ns_Scaleform_ArrayBase_IsEmpty_ArrayDataDH
+
+// @f4 0x1420b35a0
+namespace ns_Scaleform_Hash_IsEmpty {
+struct UnknownData
+{
+    uint64_t unknown000;
+};
+
+struct Container
+{
+    UnknownData* data;
+};
+
+bool Scaleform_Hash_IsEmpty(const Container* object)
+{
+    UnknownData* data = object->data;
+    if (data != nullptr && data->unknown000 != 0)
+        return false;
+    return true;
+}
+}   // namespace ns_Scaleform_Hash_IsEmpty
+
+// @f4 0x1420b35c0
+namespace ns_Scaleform_HashSetBase_IsEmpty_MultinameHash {
+namespace Scaleform {
+template <class C, class HashF, class AltHashF, class Allocator, class Entry>
+class HashSetBase {
+public:
+    struct TableType {
+        size_t EntryCount;
+        size_t SizeMask;
+    };
+    bool IsEmpty() const;
+    TableType* pTable;
+};
+}
+
+struct Key;
+struct HashF;
+struct AltHashF;
+struct Alloc;
+struct EntryT;
+
+// Scaleform::HashSetBase<...>::IsEmpty (MultinameHash<ClassTraits::Traits*> instantiation)
+template <>
+bool Scaleform::HashSetBase<Key, HashF, AltHashF, Alloc, EntryT>::IsEmpty() const {
+    return pTable == 0 || pTable->EntryCount == 0;
+}
+}   // namespace ns_Scaleform_HashSetBase_IsEmpty_MultinameHash
+
+// @f4 0x1420b35e0
+namespace ns_Scaleform_HashSetBase_IsEmpty_Ptr {
+bool Scaleform_HashSetBase_IsEmpty(int64_t *argument1)
+{
+
+  argument1 = (int64_t *)*argument1;
+  if ((argument1 == (int64_t *)0x0) || (*argument1 == 0)) {
+    return (1);
+  }
+  return 0;
+}
+}   // namespace ns_Scaleform_HashSetBase_IsEmpty_Ptr
+
+// @f4 0x1420b3600
+namespace ns_Scaleform_HashsetCachedEntry_IsEmpty_ParagraphFormat {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+
+bool Scaleform_HashsetCachedEntry_IsEmpty_ParagraphFormat(Object* apArg1)
+{
+    return ((unsigned __int64)apArg1->m0 == -2);
+}
+}   // namespace ns_Scaleform_HashsetCachedEntry_IsEmpty_ParagraphFormat
+
+// @f4 0x1420b3610
+namespace ns_Scaleform_HashsetCachedEntry_IsEmpty_TextFormat {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+
+bool Scaleform_HashsetCachedEntry_IsEmpty_TextFormat(Object* apArg1)
+{
+    return ((unsigned __int64)apArg1->m0 == -2);
+}
+}   // namespace ns_Scaleform_HashsetCachedEntry_IsEmpty_TextFormat
+
+// @f4 0x1420b3620
+namespace ns_Scaleform_HashsetCachedEntry_IsEmpty_GASRefCountBase {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+
+bool Scaleform_HashsetCachedEntry_IsEmpty_GASRefCountBase(Object* apArg1)
+{
+    return ((unsigned __int64)apArg1->m0 == -2);
+}
+}   // namespace ns_Scaleform_HashsetCachedEntry_IsEmpty_GASRefCountBase
+
+// @f4 0x1420b3630
+namespace ns_Scaleform_HashsetCachedEntry_IsEmpty_Instances {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+
+bool Scaleform_HashsetCachedEntry_IsEmpty_Instances(Object* apArg1)
+{
+    return ((unsigned __int64)apArg1->m0 == -2);
+}
+}   // namespace ns_Scaleform_HashsetCachedEntry_IsEmpty_Instances
+
+// @f4 0x1420b3640
+namespace ns_Scaleform_HashsetCachedEntry_IsEmpty_ASString {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+
+bool Scaleform_HashsetCachedEntry_IsEmpty_ASString(Object* apArg1)
+{
+    return ((unsigned __int64)apArg1->m0 == -2);
+}
+}   // namespace ns_Scaleform_HashsetCachedEntry_IsEmpty_ASString
+
+// @f4 0x1420b3650
+namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_ulong {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+
+bool Scaleform_HashsetCachedNodeEntry_IsEmpty_ulong(Object* apArg1)
+{
+    return ((unsigned __int64)apArg1->m0 == -2);
+}
+}   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_ulong
+
+// @f4 0x1420b3660
+namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_GASRefCountBase {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+
+bool Scaleform_HashsetCachedNodeEntry_IsEmpty_GASRefCountBase(Object* apArg1)
+{
+    return ((unsigned __int64)apArg1->m0 == -2);
+}
+}   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_GASRefCountBase
+
+// @f4 0x1420b3670
+namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_Object {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+
+bool Scaleform_HashsetCachedNodeEntry_IsEmpty_Object(Object* apArg1)
+{
+    return ((unsigned __int64)apArg1->m0 == -2);
+}
+}   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_Object
+
+// @f4 0x1420b3680
+namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_AbcMultinameHash {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+
+bool Scaleform_HashsetCachedNodeEntry_IsEmpty_AbcMultinameHash(Object* apArg1)
+{
+    return ((unsigned __int64)apArg1->m0 == -2);
+}
+}   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_AbcMultinameHash
+
+// @f4 0x1420b3690
+namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_ClassTraits {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+
+bool Scaleform_HashsetCachedNodeEntry_IsEmpty_ClassTraits(Object* apArg1)
+{
+    return ((unsigned __int64)apArg1->m0 == -2);
+}
+}   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_ClassTraits
+
+// @f4 0x1420b36a0
+namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_bool {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+
+bool Scaleform_HashsetCachedNodeEntry_IsEmpty_bool(Object* apArg1)
+{
+    return ((unsigned __int64)apArg1->m0 == -2);
+}
+}   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_bool
+
+// @f4 0x1420b36b0
+namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_Abc {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+
+bool Scaleform_HashsetCachedNodeEntry_IsEmpty_Abc(Object* apArg1)
+{
+    return ((unsigned __int64)apArg1->m0 == -2);
+}
+}   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_Abc
+
+// @f4 0x1420b36c0
+namespace ns_Scaleform_HashsetEntry_IsEmpty {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+
+bool Scaleform_HashsetEntry_IsEmpty(Object* apArg1)
+{
+    return ((unsigned __int64)apArg1->m0 == -2);
+}
+}   // namespace ns_Scaleform_HashsetEntry_IsEmpty
+
+// @f4 0x1420b36d0
+namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_int {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+
+bool Scaleform_HashsetNodeEntry_IsEmpty_int(Object* apArg1)
+{
+    return ((unsigned __int64)apArg1->m0 == -2);
+}
+}   // namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_int
+
+// @f4 0x1420b36e0
+namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_int64 {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+
+bool Scaleform_HashsetNodeEntry_IsEmpty_int64(Object* apArg1)
+{
+    return ((unsigned __int64)apArg1->m0 == -2);
+}
+}   // namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_int64
+
+// @f4 0x1420b36f0
+namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_MovieDefImpl {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+
+bool Scaleform_HashsetNodeEntry_IsEmpty_MovieDefImpl(Object* apArg1)
+{
+    return ((unsigned __int64)apArg1->m0 == -2);
+}
+}   // namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_MovieDefImpl
+
+// @f4 0x1420b3700
+namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_ulong {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+
+bool Scaleform_HashsetNodeEntry_IsEmpty_ulong(Object* apArg1)
+{
+    return ((unsigned __int64)apArg1->m0 == -2);
+}
+}   // namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_ulong
+
+// @f4 0x1420b3710
+namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_MovieImpl {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+
+bool Scaleform_HashsetNodeEntry_IsEmpty_MovieImpl(Object* apArg1)
+{
+    return ((unsigned __int64)apArg1->m0 == -2);
+}
+}   // namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_MovieImpl
+
+// @f4 0x1420b3720
+namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_Value {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+
+bool Scaleform_HashsetNodeEntry_IsEmpty_Value(Object* apArg1)
+{
+    return ((unsigned __int64)apArg1->m0 == -2);
+}
+}   // namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_Value
+
+// @f4 0x1420b3730
+namespace ns_Scaleform_GFx_AS3_MultinameHash_IsEmpty {
+bool Scaleform_GFx_AS3_MultinameHash_IsEmpty(int64_t *argument1)
+{
+
+  argument1 = (int64_t *)*argument1;
+  if ((argument1 == (int64_t *)0x0) || (*argument1 == 0)) {
+    return (1);
+  }
+  return 0;
+}
+}   // namespace ns_Scaleform_GFx_AS3_MultinameHash_IsEmpty
+
+// @f4 0x1420b3750
+namespace ns_Scaleform_Render_Rect_float_IsEmpty {
+struct Object
+{
+    float left;
+    float top;
+    float right;
+    float bottom;
+};
+
+bool Scaleform_Render_Rect_float_IsEmpty(const Object* rect)
+{
+    if (rect->left >= rect->right || rect->top >= rect->bottom)
+        return true;
+    return false;
+}
+}   // namespace ns_Scaleform_Render_Rect_float_IsEmpty
+
+// @f4 0x1420b3770
+namespace ns_Scaleform_GFx_ASConstString_IsEmpty {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    Object2* m0; // +0x0
+};
+
+struct Object2
+{
+    uint8_t pad0[0x20];
+    int m20; // +0x20
+};
+
+
+bool Scaleform_GFx_ASConstString_IsEmpty(Object* apArg1)
+{
+    return (apArg1->m0->m20 == 0);
+}
+}   // namespace ns_Scaleform_GFx_ASConstString_IsEmpty
+
+// @f4 0x1420b3780
+namespace ns_Scaleform_Render_ShapeDataInterface_IsEmpty {
+// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+bool Scaleform_Render_ShapeDataInterface_IsEmpty()
+{
+    return false;
+}
+}   // namespace ns_Scaleform_Render_ShapeDataInterface_IsEmpty
+
 // @f4 0x1420b3790
 namespace ns_Scaleform_String_IsEmpty {
 bool Scaleform_String_IsEmpty(uint64_t *argument1)
@@ -140,7 +586,7 @@ bool Scaleform_GFx_AS3_Slots_CIterator_IsEnd(const Scaleform::GFx::AS3::Slots::C
 }   // namespace ns_Scaleform_GFx_AS3_Slots_CIterator_IsEnd
 
 // @f4 0x1420b3830
-namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All {
+namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_int {
 struct Inner
 {
     uint8_t unknown000[8];
@@ -158,17 +604,17 @@ struct Outer
     int64_t unknown008;
 };
 
-bool Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All(Outer* object)
+bool Scaleform_HashSetBase_ConstIterator_IsEnd_int(Outer* object)
 {
     Middle* middle = object->middle;
     return middle == nullptr ||
            middle->inner == nullptr ||
            object->unknown008 > middle->inner->unknown008;
 }
-}   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All
+}   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_int
 
 // @f4 0x1420b3850
-namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All_2 {
+namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_Function {
 struct Inner
 {
     uint8_t unknown000[8];
@@ -186,17 +632,17 @@ struct Outer
     int64_t unknown008;
 };
 
-bool Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All_2(Outer* object)
+bool Scaleform_HashSetBase_ConstIterator_IsEnd_Function(Outer* object)
 {
     Middle* middle = object->middle;
     return middle == nullptr ||
            middle->inner == nullptr ||
            object->unknown008 > middle->inner->unknown008;
 }
-}   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All_2
+}   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_Function
 
 // @f4 0x1420b3870
-namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All_3 {
+namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_int64 {
 struct Inner
 {
     uint8_t unknown000[8];
@@ -214,17 +660,17 @@ struct Outer
     int64_t unknown008;
 };
 
-bool Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All_3(Outer* object)
+bool Scaleform_HashSetBase_ConstIterator_IsEnd_int64(Outer* object)
 {
     Middle* middle = object->middle;
     return middle == nullptr ||
            middle->inner == nullptr ||
            object->unknown008 > middle->inner->unknown008;
 }
-}   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All_3
+}   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_int64
 
 // @f4 0x1420b3890
-namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All_4 {
+namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_Object {
 struct Inner
 {
     uint8_t unknown000[8];
@@ -242,17 +688,17 @@ struct Outer
     int64_t unknown008;
 };
 
-bool Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All_4(Outer* object)
+bool Scaleform_HashSetBase_ConstIterator_IsEnd_Object(Outer* object)
 {
     Middle* middle = object->middle;
     return middle == nullptr ||
            middle->inner == nullptr ||
            object->unknown008 > middle->inner->unknown008;
 }
-}   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All_4
+}   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_Object
 
 // @f4 0x1420b38b0
-namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All_5 {
+namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_AbcMultinameHash {
 struct Inner
 {
     uint8_t unknown000[8];
@@ -270,17 +716,17 @@ struct Outer
     int64_t unknown008;
 };
 
-bool Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All_5(Outer* object)
+bool Scaleform_HashSetBase_ConstIterator_IsEnd_AbcMultinameHash(Outer* object)
 {
     Middle* middle = object->middle;
     return middle == nullptr ||
            middle->inner == nullptr ||
            object->unknown008 > middle->inner->unknown008;
 }
-}   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All_5
+}   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_AbcMultinameHash
 
 // @f4 0x1420b38d0
-namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All_6 {
+namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_MultinameHash {
 struct Inner
 {
     uint8_t unknown000[8];
@@ -298,17 +744,17 @@ struct Outer
     int64_t unknown008;
 };
 
-bool Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All_6(Outer* object)
+bool Scaleform_HashSetBase_ConstIterator_IsEnd_MultinameHash(Outer* object)
 {
     Middle* middle = object->middle;
     return middle == nullptr ||
            middle->inner == nullptr ||
            object->unknown008 > middle->inner->unknown008;
 }
-}   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All_6
+}   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_MultinameHash
 
 // @f4 0x1420b38f0
-namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All_7 {
+namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_ASStringNodePtrHashFunc {
 struct Inner
 {
     uint8_t unknown000[8];
@@ -326,17 +772,17 @@ struct Outer
     int64_t unknown008;
 };
 
-bool Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All_7(Outer* object)
+bool Scaleform_HashSetBase_ConstIterator_IsEnd_ASStringNodePtrHashFunc(Outer* object)
 {
     Middle* middle = object->middle;
     return middle == nullptr ||
            middle->inner == nullptr ||
            object->unknown008 > middle->inner->unknown008;
 }
-}   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All_7
+}   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_ASStringNodePtrHashFunc
 
 // @f4 0x1420b3910
-namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All_8 {
+namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_Abc {
 struct Inner
 {
     uint8_t unknown000[8];
@@ -354,17 +800,17 @@ struct Outer
     int64_t unknown008;
 };
 
-bool Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All_8(Outer* object)
+bool Scaleform_HashSetBase_ConstIterator_IsEnd_Abc(Outer* object)
 {
     Middle* middle = object->middle;
     return middle == nullptr ||
            middle->inner == nullptr ||
            object->unknown008 > middle->inner->unknown008;
 }
-}   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All_8
+}   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_Abc
 
 // @f4 0x1420b3930
-namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All_9 {
+namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_GASRefCountBase {
 struct Inner
 {
     uint8_t unknown000[8];
@@ -382,17 +828,17 @@ struct Outer
     int64_t unknown008;
 };
 
-bool Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All_9(Outer* object)
+bool Scaleform_HashSetBase_ConstIterator_IsEnd_GASRefCountBase(Outer* object)
 {
     Middle* middle = object->middle;
     return middle == nullptr ||
            middle->inner == nullptr ||
            object->unknown008 > middle->inner->unknown008;
 }
-}   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All_9
+}   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_GASRefCountBase
 
 // @f4 0x1420b3950
-namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All_10 {
+namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_GlobalObjectScript {
 struct Inner
 {
     uint8_t unknown000[8];
@@ -410,17 +856,17 @@ struct Outer
     int64_t unknown008;
 };
 
-bool Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All_10(Outer* object)
+bool Scaleform_HashSetBase_ConstIterator_IsEnd_GlobalObjectScript(Outer* object)
 {
     Middle* middle = object->middle;
     return middle == nullptr ||
            middle->inner == nullptr ||
            object->unknown008 > middle->inner->unknown008;
 }
-}   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_AS3_All_10
+}   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_GlobalObjectScript
 
 // @f4 0x1420b3970
-namespace ns_Scaleform_HashsetCachedNodeEntry_IsEndOfChain_AS3_All {
+namespace ns_Scaleform_HashsetCachedNodeEntry_IsEndOfChain_GASRefCountBase {
 struct Object;
 
 struct Object
@@ -429,14 +875,14 @@ struct Object
 };
 
 
-bool Scaleform_HashsetCachedNodeEntry_IsEndOfChain_AS3_All(Object* apArg1)
+bool Scaleform_HashsetCachedNodeEntry_IsEndOfChain_GASRefCountBase(Object* apArg1)
 {
     return ((unsigned __int64)apArg1->m0 == -1);
 }
-}   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEndOfChain_AS3_All
+}   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEndOfChain_GASRefCountBase
 
 // @f4 0x1420b3980
-namespace ns_Scaleform_HashsetCachedNodeEntry_IsEndOfChain_AS3_All_2 {
+namespace ns_Scaleform_HashsetCachedNodeEntry_IsEndOfChain_Object {
 struct Object;
 
 struct Object
@@ -445,14 +891,14 @@ struct Object
 };
 
 
-bool Scaleform_HashsetCachedNodeEntry_IsEndOfChain_AS3_All_2(Object* apArg1)
+bool Scaleform_HashsetCachedNodeEntry_IsEndOfChain_Object(Object* apArg1)
 {
     return ((unsigned __int64)apArg1->m0 == -1);
 }
-}   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEndOfChain_AS3_All_2
+}   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEndOfChain_Object
 
 // @f4 0x1420b3990
-namespace ns_Scaleform_HashsetCachedNodeEntry_IsEndOfChain_AS3_All_3 {
+namespace ns_Scaleform_HashsetCachedNodeEntry_IsEndOfChain_MultinameHash {
 struct Object;
 
 struct Object
@@ -461,14 +907,14 @@ struct Object
 };
 
 
-bool Scaleform_HashsetCachedNodeEntry_IsEndOfChain_AS3_All_3(Object* apArg1)
+bool Scaleform_HashsetCachedNodeEntry_IsEndOfChain_MultinameHash(Object* apArg1)
 {
     return ((unsigned __int64)apArg1->m0 == -1);
 }
-}   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEndOfChain_AS3_All_3
+}   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEndOfChain_MultinameHash
 
 // @f4 0x1420b39a0
-namespace ns_Scaleform_HashsetNodeEntry_IsEndOfChain_AS3_All {
+namespace ns_Scaleform_HashsetNodeEntry_IsEndOfChain_MovieDefImpl {
 struct Object;
 
 struct Object
@@ -477,14 +923,14 @@ struct Object
 };
 
 
-bool Scaleform_HashsetNodeEntry_IsEndOfChain_AS3_All(Object* apArg1)
+bool Scaleform_HashsetNodeEntry_IsEndOfChain_MovieDefImpl(Object* apArg1)
 {
     return ((unsigned __int64)apArg1->m0 == -1);
 }
-}   // namespace ns_Scaleform_HashsetNodeEntry_IsEndOfChain_AS3_All
+}   // namespace ns_Scaleform_HashsetNodeEntry_IsEndOfChain_MovieDefImpl
 
 // @f4 0x1420b39b0
-namespace ns_Scaleform_HashsetNodeEntry_IsEndOfChain_AS3_All_2 {
+namespace ns_Scaleform_HashsetNodeEntry_IsEndOfChain_ASString {
 struct Object;
 
 struct Object
@@ -493,11 +939,11 @@ struct Object
 };
 
 
-bool Scaleform_HashsetNodeEntry_IsEndOfChain_AS3_All_2(Object* apArg1)
+bool Scaleform_HashsetNodeEntry_IsEndOfChain_ASString(Object* apArg1)
 {
     return ((unsigned __int64)apArg1->m0 == -1);
 }
-}   // namespace ns_Scaleform_HashsetNodeEntry_IsEndOfChain_AS3_All_2
+}   // namespace ns_Scaleform_HashsetNodeEntry_IsEndOfChain_ASString
 
 // @f4 0x1420b39c0
 namespace ns_Scaleform_GFx_AS3_SH2_1_Scaleform_GFx_AS3_Value_long_IsException {
@@ -624,7 +1070,7 @@ uint32_t Scaleform_GFx_AS3_AvmDisplayObj_IsFirstFrameCalledFlagSet(const UnkObje
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_IsFirstFrameCalledFlagSet
 
 // @f4 0x1420b3a40
-namespace ns_Scaleform_GFx_AS3_VM_IsFixedNumType_Scaleform_GFx_AS3_Traits {
+namespace ns_Scaleform_GFx_AS3_VM_IsFixedNumType_AS3_All {
 struct Obj;
 
 struct Inner
@@ -645,10 +1091,10 @@ struct Holder
     Inner* pFirst;      // 0x200
     Inner* pSecond;     // 0x208
 
-    bool Scaleform_GFx_AS3_VM_IsFixedNumType_Scaleform_GFx_AS3_Traits(Obj* p);
+    bool Scaleform_GFx_AS3_VM_IsFixedNumType_AS3_All(Obj* p);
 };
 
-bool Holder::Scaleform_GFx_AS3_VM_IsFixedNumType_Scaleform_GFx_AS3_Traits(Obj* p)
+bool Holder::Scaleform_GFx_AS3_VM_IsFixedNumType_AS3_All(Obj* p)
 {
     if ((uint8_t)(~(p->flags >> 5)) & 1)
     {
@@ -666,10 +1112,10 @@ bool Holder::Scaleform_GFx_AS3_VM_IsFixedNumType_Scaleform_GFx_AS3_Traits(Obj* p
         match = true;
     return match;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VM_IsFixedNumType_Scaleform_GFx_AS3_Traits
+}   // namespace ns_Scaleform_GFx_AS3_VM_IsFixedNumType_AS3_All
 
 // @f4 0x1420b3aa0
-namespace ns_Scaleform_GFx_AS3_VM_IsFixedNumType_Scaleform_GFx_AS3_ClassTraits_Traits {
+namespace ns_Scaleform_GFx_AS3_VM_IsFixedNumType_ClassTraits {
 struct Owner
 {
     uint8_t unk000[0x200];
@@ -677,7 +1123,7 @@ struct Owner
     void* second;
 };
 
-bool Scaleform_GFx_AS3_VM_IsFixedNumType_Scaleform_GFx_AS3_ClassTraits_Traits(Owner* owner, void* value)
+bool Scaleform_GFx_AS3_VM_IsFixedNumType_ClassTraits(Owner* owner, void* value)
 {
     bool result = false;
     if (value == owner->first)
@@ -686,10 +1132,10 @@ bool Scaleform_GFx_AS3_VM_IsFixedNumType_Scaleform_GFx_AS3_ClassTraits_Traits(Ow
         result = true;
     return result;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VM_IsFixedNumType_Scaleform_GFx_AS3_ClassTraits_Traits
+}   // namespace ns_Scaleform_GFx_AS3_VM_IsFixedNumType_ClassTraits
 
 // @f4 0x1420b3ad0
-namespace ns_Scaleform_GFx_AS3_VM_IsFixedNumType_Scaleform_GFx_AS3_InstanceTraits_Traits {
+namespace ns_Scaleform_GFx_AS3_VM_IsFixedNumType_InstanceTraits {
 struct Object {
     uint64_t unk00[0x19];
     void* key;
@@ -701,7 +1147,7 @@ struct Owner {
     Object* second;
 };
 
-bool Scaleform_GFx_AS3_VM_IsFixedNumType_Scaleform_GFx_AS3_InstanceTraits_Traits(Owner* owner, void* key)
+bool Scaleform_GFx_AS3_VM_IsFixedNumType_InstanceTraits(Owner* owner, void* key)
 {
     bool result = false;
     if (key == owner->first->key)
@@ -710,7 +1156,7 @@ bool Scaleform_GFx_AS3_VM_IsFixedNumType_Scaleform_GFx_AS3_InstanceTraits_Traits
         result = true;
     return result;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VM_IsFixedNumType_Scaleform_GFx_AS3_InstanceTraits_Traits
+}   // namespace ns_Scaleform_GFx_AS3_VM_IsFixedNumType_InstanceTraits
 
 // @f4 0x1420b3b10
 namespace ns_Scaleform_GFx_Value_DisplayInfo_IsFlagSet {
@@ -739,7 +1185,7 @@ bool Scaleform_GFx_AS3_AvmButton_IsFocusEnabled()
 }   // namespace ns_Scaleform_GFx_AS3_AvmButton_IsFocusEnabled_AS3_All
 
 // @f4 0x1420b3b24
-namespace ns_Scaleform_GFx_AS3_AvmButton_IsFocusEnabled_Scaleform_GFx_FocusMovedType {
+namespace ns_Scaleform_GFx_AS3_AvmButton_IsFocusEnabled_AS3_All_2 {
 struct ThunkPrimaryBase {
     virtual ~ThunkPrimaryBase();
     virtual void Scaleform_GFx_AS3_AvmButton_IsFocusEnabled();
@@ -763,7 +1209,7 @@ void InstantiateVtable() {
 }
 
 template void InstantiateVtable<ThunkOwner>();
-}   // namespace ns_Scaleform_GFx_AS3_AvmButton_IsFocusEnabled_Scaleform_GFx_FocusMovedType
+}   // namespace ns_Scaleform_GFx_AS3_AvmButton_IsFocusEnabled_AS3_All_2
 
 // @f4 0x1420b3b30
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_IsFocusEnabled_AS3_All {
@@ -775,7 +1221,7 @@ bool Scaleform_GFx_AS3_AvmDisplayObjContainer_IsFocusEnabled()
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_IsFocusEnabled_AS3_All
 
 // @f4 0x1420b3b34
-namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_IsFocusEnabled_Scaleform_GFx_FocusMovedType {
+namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_IsFocusEnabled_AS3_All_2 {
 // src: reasoned from the secondary interface adjustment at 0x1420b3b34
 namespace Scaleform {
 namespace GFx {
@@ -805,7 +1251,7 @@ template InterfaceOwner<SecondaryInterface>::InterfaceOwner();
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_IsFocusEnabled_Scaleform_GFx_FocusMovedType
+}   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_IsFocusEnabled_AS3_All_2
 
 // @f4 0x1420b3b40
 namespace ns_Scaleform_GFx_AS3_AvmSprite_IsFocusEnabled_AS3_All {
@@ -857,7 +1303,7 @@ bool AvmSprite::IsFocusEnabled(int fmt) const
 }   // namespace ns_Scaleform_GFx_AS3_AvmSprite_IsFocusEnabled_AS3_All
 
 // @f4 0x1420b3b84
-namespace ns_Scaleform_GFx_AS3_AvmSprite_IsFocusEnabled {
+namespace ns_Scaleform_GFx_AS3_AvmSprite_IsFocusEnabled_AS3_All_2 {
 namespace Scaleform {
 namespace GFx {
 enum FocusMovedType { FMT_None = 0 };
@@ -890,10 +1336,10 @@ void InstantiateVtable() {
 }
 
 template void InstantiateVtable<Scaleform::GFx::AS3::AvmSprite>();
-}   // namespace ns_Scaleform_GFx_AS3_AvmSprite_IsFocusEnabled
+}   // namespace ns_Scaleform_GFx_AS3_AvmSprite_IsFocusEnabled_AS3_All_2
 
 // @f4 0x1420b3b90
-namespace ns_Scaleform_GFx_AS3_AvmSprite_IsFocusEnabled_2 {
+namespace ns_Scaleform_GFx_AS3_AvmSprite_IsFocusEnabled_AS3_All_3 {
 // src: PC_PDB_2019 0x1420b3b90
 // The focus query forwards to AvmSprite through a secondary base.
 namespace Scaleform {
@@ -931,7 +1377,7 @@ template AvmSprite::AvmSprite(void*, void*);
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmSprite_IsFocusEnabled_2
+}   // namespace ns_Scaleform_GFx_AS3_AvmSprite_IsFocusEnabled_AS3_All_3
 
 // @f4 0x1420b3ba0
 namespace ns_Scaleform_GFx_AS3_AvmTextField_IsFocusEnabled_AS3_All {
@@ -950,7 +1396,7 @@ bool Scaleform_GFx_AS3_AvmTextField_IsFocusEnabled(int64_t argument1,int argumen
 }   // namespace ns_Scaleform_GFx_AS3_AvmTextField_IsFocusEnabled_AS3_All
 
 // @f4 0x1420b3bc4
-namespace ns_Scaleform_GFx_AS3_AvmTextField_IsFocusEnabled_Scaleform_GFx_FocusMovedType {
+namespace ns_Scaleform_GFx_AS3_AvmTextField_IsFocusEnabled_AS3_All_2 {
 namespace Scaleform {
 namespace GFx {
 enum FocusMovedType { FMT_None = 0 };
@@ -983,7 +1429,7 @@ void InstantiateVtable() {
 }
 
 template void InstantiateVtable<Scaleform::GFx::AS3::AvmTextField>();
-}   // namespace ns_Scaleform_GFx_AS3_AvmTextField_IsFocusEnabled_Scaleform_GFx_FocusMovedType
+}   // namespace ns_Scaleform_GFx_AS3_AvmTextField_IsFocusEnabled_AS3_All_2
 
 // @f4 0x1420b3bd0
 namespace ns_Scaleform_GFx_AS3_Stage_IsFocusEnabled {
@@ -1071,7 +1517,7 @@ bool PropRef::IsFound() const
 }   // namespace ns_Scaleform_GFx_AS3_PropRef_IsFound
 
 // @f4 0x1420b3c20
-namespace ns_Scaleform_GFx_AS3_Value_IsFunction_void {
+namespace ns_Scaleform_GFx_AS3_Value_IsFunction_AS3_All {
 struct Object;
 
 struct Object
@@ -1084,10 +1530,10 @@ bool Scaleform_GFx_AS3_Value_IsFunction(Object* apArg1)
 {
     return ((apArg1->m0 & 0x1f) == 0xe);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsFunction_void
+}   // namespace ns_Scaleform_GFx_AS3_Value_IsFunction_AS3_All
 
 // @f4 0x1420b3c30
-namespace ns_Scaleform_GFx_AS3_Value_IsFunction_Scaleform_GFx_AS3_Value_KindType {
+namespace ns_Scaleform_GFx_AS3_Value_IsFunction_KindType {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -1118,7 +1564,7 @@ bool Value::IsFunction(KindType k)
 } // namespace AS3
 } // namespace GFx
 } // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsFunction_Scaleform_GFx_AS3_Value_KindType
+}   // namespace ns_Scaleform_GFx_AS3_Value_IsFunction_KindType
 
 // @f4 0x1420b3c40
 namespace ns_Scaleform_GFx_AS3_Value_IsGarbageCollectable {
@@ -1536,7 +1982,7 @@ namespace GFx
 namespace AS3
 {
 
-extern const char string_9[];
+extern const char str_int[];
 
 struct TypeInfo
 {
@@ -1564,7 +2010,7 @@ bool TypeInfo::IsInt() const
 	{
 		char c = Name[index];
 		index++;
-		if (c != string_9[index - 1])
+		if (c != str_int[index - 1])
 			return false;
 	} while (index != 4);
 
@@ -1577,7 +2023,7 @@ bool TypeInfo::IsInt() const
 }   // namespace ns_Scaleform_GFx_AS3_TypeInfo_IsInt
 
 // @f4 0x1420b3eb0
-namespace ns_Scaleform_GFx_AS3_Value_IsInt_void {
+namespace ns_Scaleform_GFx_AS3_Value_IsInt_AS3_All {
 // Scaleform::GFx::AS3::Value: a 32-byte tagged value. The low five bits of Flags hold its kind.
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -1613,15 +2059,15 @@ bool Value::IsInt() const
 }
 
 }}}
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsInt_void
+}   // namespace ns_Scaleform_GFx_AS3_Value_IsInt_AS3_All
 
 // @f4 0x1420b3ec0
-namespace ns_Scaleform_GFx_AS3_Value_IsInt_Scaleform_GFx_AS3_Value_KindType {
+namespace ns_Scaleform_GFx_AS3_Value_IsInt_KindType {
 bool Scaleform_GFx_AS3_Value_IsInt(uint32_t value)
 {
     return value - 2 <= 1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsInt_Scaleform_GFx_AS3_Value_KindType
+}   // namespace ns_Scaleform_GFx_AS3_Value_IsInt_KindType
 
 // @f4 0x1420b3ed0
 namespace ns_Scaleform_GFx_DisplayObjectBase_IsInteractiveObject {
@@ -1739,7 +2185,7 @@ bool Scaleform_GFx_AS3_AvmSprite_IsLevelMovie(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_AS3_AvmSprite_IsLevelMovie_AS3_All
 
 // @f4 0x1420b3f20
-namespace ns_Scaleform_GFx_AS3_AvmSprite_IsLevelMovie_void {
+namespace ns_Scaleform_GFx_AS3_AvmSprite_IsLevelMovie_AS3_All_2 {
 namespace Scaleform {
 
 namespace GFx {
@@ -1772,7 +2218,7 @@ void InstantiateVtable() {
 }
 
 template void InstantiateVtable<Scaleform::GFx::AS3::AvmSprite>();
-}   // namespace ns_Scaleform_GFx_AS3_AvmSprite_IsLevelMovie_void
+}   // namespace ns_Scaleform_GFx_AS3_AvmSprite_IsLevelMovie_AS3_All_2
 
 // @f4 0x1420b3f30
 namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_IsLogNotNull {
@@ -1920,7 +2366,7 @@ bool Scaleform_GFx_AS3_SlotInfo_IsMethod(const SlotInfo* object)
 }   // namespace ns_Scaleform_GFx_AS3_SlotInfo_IsMethod
 
 // @f4 0x1420b4000
-namespace ns_Scaleform_GFx_AS3_Value_IsMethodInd_Scaleform_GFx_AS3_Value_KindType {
+namespace ns_Scaleform_GFx_AS3_Value_IsMethodInd_KindType {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -1949,7 +2395,7 @@ bool Value::IsMethodInd(KindType k)
 } // namespace AS3
 } // namespace GFx
 } // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsMethodInd_Scaleform_GFx_AS3_Value_KindType
+}   // namespace ns_Scaleform_GFx_AS3_Value_IsMethodInd_KindType
 
 // @f4 0x1420b4010
 namespace ns_Scaleform_GFx_InteractiveObject_IsMouseDisabledFlagSet {
@@ -2094,40 +2540,40 @@ bool Scaleform_ConstructorMov_unsigned_char_IsMovable()
 }   // namespace ns_Scaleform_ConstructorMov_unsigned_char_IsMovable
 
 // @f4 0x1420b4070
-namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All {
+namespace ns_Scaleform_ConstructorMov_IsMovable_Accelerometer {
 // Constant affirmative answer for the interior-cell world location query.
-bool Scaleform_ConstructorMov_IsMovable_AS3_All()
+bool Scaleform_ConstructorMov_IsMovable_Accelerometer()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All
+}   // namespace ns_Scaleform_ConstructorMov_IsMovable_Accelerometer
 
 // @f4 0x1420b4080
-namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_2 {
+namespace ns_Scaleform_ConstructorMov_IsMovable_fl_external {
 // Constant affirmative answer for the interior-cell world location query.
-bool Scaleform_ConstructorMov_IsMovable_AS3_All_2()
+bool Scaleform_ConstructorMov_IsMovable_fl_external()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_2
+}   // namespace ns_Scaleform_ConstructorMov_IsMovable_fl_external
 
 // @f4 0x1420b4090
-namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_3 {
+namespace ns_Scaleform_ConstructorMov_IsMovable_Geolocation {
 // Constant affirmative answer for the interior-cell world location query.
-bool Scaleform_ConstructorMov_IsMovable_AS3_All_3()
+bool Scaleform_ConstructorMov_IsMovable_Geolocation()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_3
+}   // namespace ns_Scaleform_ConstructorMov_IsMovable_Geolocation
 
 // @f4 0x1420b40a0
-namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_4 {
+namespace ns_Scaleform_ConstructorMov_IsMovable_GlobalObject {
 // Constant affirmative answer for the interior-cell world location query.
-bool Scaleform_ConstructorMov_IsMovable_AS3_All_4()
+bool Scaleform_ConstructorMov_IsMovable_GlobalObject()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_4
+}   // namespace ns_Scaleform_ConstructorMov_IsMovable_GlobalObject
 
 // @f4 0x1420b40b0
 namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_AS3_TR_State_IsMovable {
@@ -2175,13 +2621,13 @@ bool Scaleform_ConstructorMov_Scaleform_GFx_AS3_MethodInfo_IsMovable()
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_AS3_MethodInfo_IsMovable
 
 // @f4 0x1420b4100
-namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_5 {
+namespace ns_Scaleform_ConstructorMov_IsMovable_SlotContainerType {
 // Constant affirmative answer for the interior-cell world location query.
-bool Scaleform_ConstructorMov_IsMovable_AS3_All_5()
+bool Scaleform_ConstructorMov_IsMovable_SlotContainerType()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_5
+}   // namespace ns_Scaleform_ConstructorMov_IsMovable_SlotContainerType
 
 // @f4 0x1420b4110
 namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_AS3_Slots_Pair_IsMovable {
@@ -2193,103 +2639,103 @@ bool Scaleform_ConstructorMov_Scaleform_GFx_AS3_Slots_Pair_IsMovable()
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_AS3_Slots_Pair_IsMovable
 
 // @f4 0x1420b4120
-namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_6 {
+namespace ns_Scaleform_ConstructorMov_IsMovable_DisplayObjectBase {
 // Constant affirmative answer for the interior-cell world location query.
-bool Scaleform_ConstructorMov_IsMovable_AS3_All_6()
+bool Scaleform_ConstructorMov_IsMovable_DisplayObjectBase()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_6
+}   // namespace ns_Scaleform_ConstructorMov_IsMovable_DisplayObjectBase
 
 // @f4 0x1420b4130
-namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_7 {
+namespace ns_Scaleform_ConstructorMov_IsMovable_InteractiveObject {
 // Constant affirmative answer for the interior-cell world location query.
-bool Scaleform_ConstructorMov_IsMovable_AS3_All_7()
+bool Scaleform_ConstructorMov_IsMovable_InteractiveObject()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_7
+}   // namespace ns_Scaleform_ConstructorMov_IsMovable_InteractiveObject
 
 // @f4 0x1420b4140
-namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_8 {
+namespace ns_Scaleform_ConstructorMov_IsMovable_GFx_AS3_SPtr_AS3_All {
 // Constant affirmative answer for the interior-cell world location query.
-bool Scaleform_ConstructorMov_IsMovable_AS3_All_8()
+bool Scaleform_ConstructorMov_IsMovable_GFx_AS3_SPtr_AS3_All()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_8
+}   // namespace ns_Scaleform_ConstructorMov_IsMovable_GFx_AS3_SPtr_AS3_All
 
 // @f4 0x1420b4150
-namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_9 {
+namespace ns_Scaleform_ConstructorMov_IsMovable_ASStringNode {
 // Constant affirmative answer for the interior-cell world location query.
-bool Scaleform_ConstructorMov_IsMovable_AS3_All_9()
+bool Scaleform_ConstructorMov_IsMovable_ASStringNode()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_9
+}   // namespace ns_Scaleform_ConstructorMov_IsMovable_ASStringNode
 
 // @f4 0x1420b4160
-namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_10 {
+namespace ns_Scaleform_ConstructorMov_IsMovable_GFx_AS3_SPtr_AS3_All_2 {
 // Constant affirmative answer for the interior-cell world location query.
-bool Scaleform_ConstructorMov_IsMovable_AS3_All_10()
+bool Scaleform_ConstructorMov_IsMovable_GFx_AS3_SPtr_AS3_All_2()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_10
+}   // namespace ns_Scaleform_ConstructorMov_IsMovable_GFx_AS3_SPtr_AS3_All_2
 
 // @f4 0x1420b4170
-namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_11 {
+namespace ns_Scaleform_ConstructorMov_IsMovable_NamespaceSet {
 // Constant affirmative answer for the interior-cell world location query.
-bool Scaleform_ConstructorMov_IsMovable_AS3_All_11()
+bool Scaleform_ConstructorMov_IsMovable_NamespaceSet()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_11
+}   // namespace ns_Scaleform_ConstructorMov_IsMovable_NamespaceSet
 
 // @f4 0x1420b4180
-namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_12 {
+namespace ns_Scaleform_ConstructorMov_IsMovable_ClassTraits {
 // Constant affirmative answer for the interior-cell world location query.
-bool Scaleform_ConstructorMov_IsMovable_AS3_All_12()
+bool Scaleform_ConstructorMov_IsMovable_ClassTraits()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_12
+}   // namespace ns_Scaleform_ConstructorMov_IsMovable_ClassTraits
 
 // @f4 0x1420b4190
-namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_13 {
+namespace ns_Scaleform_ConstructorMov_IsMovable_VMAbcFile {
 // Constant affirmative answer for the interior-cell world location query.
-bool Scaleform_ConstructorMov_IsMovable_AS3_All_13()
+bool Scaleform_ConstructorMov_IsMovable_VMAbcFile()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_13
+}   // namespace ns_Scaleform_ConstructorMov_IsMovable_VMAbcFile
 
 // @f4 0x1420b41a0
-namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_14 {
+namespace ns_Scaleform_ConstructorMov_IsMovable_VMAppDomain {
 // Constant affirmative answer for the interior-cell world location query.
-bool Scaleform_ConstructorMov_IsMovable_AS3_All_14()
+bool Scaleform_ConstructorMov_IsMovable_VMAppDomain()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_14
+}   // namespace ns_Scaleform_ConstructorMov_IsMovable_VMAppDomain
 
 // @f4 0x1420b41b0
-namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_15 {
+namespace ns_Scaleform_ConstructorMov_IsMovable_XML {
 // Constant affirmative answer for the interior-cell world location query.
-bool Scaleform_ConstructorMov_IsMovable_AS3_All_15()
+bool Scaleform_ConstructorMov_IsMovable_XML()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_15
+}   // namespace ns_Scaleform_ConstructorMov_IsMovable_XML
 
 // @f4 0x1420b41c0
-namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_16 {
+namespace ns_Scaleform_ConstructorMov_IsMovable_WeakPtr {
 // Constant affirmative answer for the interior-cell world location query.
-bool Scaleform_ConstructorMov_IsMovable_AS3_All_16()
+bool Scaleform_ConstructorMov_IsMovable_WeakPtr()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_AS3_All_16
+}   // namespace ns_Scaleform_ConstructorMov_IsMovable_WeakPtr
 
 // @f4 0x1420b41d0
 namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_ASString_IsMovable {
@@ -2346,13 +2792,13 @@ bool Scaleform_ConstructorPOD_Scaleform_GFx_AS3_Tracer_Recalculate_IsMovable()
 }   // namespace ns_Scaleform_ConstructorPOD_Scaleform_GFx_AS3_Tracer_Recalculate_IsMovable
 
 // @f4 0x1420b4230
-namespace ns_Scaleform_ConstructorPOD_IsMovable_AS3_All {
+namespace ns_Scaleform_ConstructorPOD_IsMovable_GFx {
 // Constant affirmative answer for the interior-cell world location query.
-bool Scaleform_ConstructorPOD_IsMovable_AS3_All()
+bool Scaleform_ConstructorPOD_IsMovable_GFx()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorPOD_IsMovable_AS3_All
+}   // namespace ns_Scaleform_ConstructorPOD_IsMovable_GFx
 
 // @f4 0x1420b4240
 namespace ns_Scaleform_ConstructorPOD_unsigned_int64_IsMovable {
@@ -2537,7 +2983,7 @@ uint32_t Scaleform_GFx_AS3_Abc_Multiname_IsNameLate(UnkObject* obj)
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Multiname_IsNameLate
 
 // @f4 0x1420b4360
-namespace ns_Scaleform_GFx_AS3_Value_IsNamespace_void {
+namespace ns_Scaleform_GFx_AS3_Value_IsNamespace_AS3_All {
 struct Object;
 
 struct Object
@@ -2546,20 +2992,20 @@ struct Object
 };
 
 
-bool Scaleform_GFx_AS3_Value_IsNamespace_void(Object* apArg1)
+bool Scaleform_GFx_AS3_Value_IsNamespace_AS3_All(Object* apArg1)
 {
     return ((apArg1->m0 & 0x1f) == 0xb);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsNamespace_void
+}   // namespace ns_Scaleform_GFx_AS3_Value_IsNamespace_AS3_All
 
 // @f4 0x1420b4370
-namespace ns_Scaleform_GFx_AS3_Value_IsNamespace_Scaleform_GFx_AS3_Value_KindType {
+namespace ns_Scaleform_GFx_AS3_Value_IsNamespace_KindType {
 // src: PC_PDB_2019 0x1420b4370
-bool Scaleform_GFx_AS3_Value_IsNamespace_Scaleform_GFx_AS3_Value_KindType(int k)
+bool Scaleform_GFx_AS3_Value_IsNamespace_KindType(int k)
 {
     return k == 11;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsNamespace_Scaleform_GFx_AS3_Value_KindType
+}   // namespace ns_Scaleform_GFx_AS3_Value_IsNamespace_KindType
 
 // @f4 0x1420b4380
 namespace ns_Scaleform_GFx_AS3_Tracer_IsNamespaceType {
@@ -2797,15 +3243,15 @@ bool IsNulableType(BuiltinTraitsType tt)
 }   // namespace ns_Scaleform_GFx_AS3_IsNulableType
 
 // @f4 0x1420b4520
-namespace ns_Scaleform_List_IsNull_Scaleform_GFx_AS3_TR_Block {
+namespace ns_Scaleform_List_IsNull_AS3 {
 // src: PC_PDB_2019 0x1420b4520
-bool Scaleform_List_IsNull_Scaleform_GFx_AS3_TR_Block(void* self, const void* p) {
+bool Scaleform_List_IsNull_AS3(void* self, const void* p) {
     return p == self;
 }
-}   // namespace ns_Scaleform_List_IsNull_Scaleform_GFx_AS3_TR_Block
+}   // namespace ns_Scaleform_List_IsNull_AS3
 
 // @f4 0x1420b4530
-namespace ns_Scaleform_List_IsNull_Scaleform_GFx_MovieDefRootNode {
+namespace ns_Scaleform_List_IsNull_MovieDefRootNode {
 // src: PC_PDB_2019 0x1420b4530
 
 struct MovieDefRootNode
@@ -2825,7 +3271,7 @@ bool List::IsNull(MovieDefRootNode const* pNode) const
 {
     return pNode == (this ? reinterpret_cast<MovieDefRootNode const*>(this) - 1 : 0);
 }
-}   // namespace ns_Scaleform_List_IsNull_Scaleform_GFx_MovieDefRootNode
+}   // namespace ns_Scaleform_List_IsNull_MovieDefRootNode
 
 // @f4 0x1420b4550
 namespace ns_Scaleform_GFx_ASConstString_IsNull {
@@ -3036,7 +3482,7 @@ bool TypeInfo::IsNumber() const
 }   // namespace ns_Scaleform_GFx_AS3_TypeInfo_IsNumber
 
 // @f4 0x1420b4630
-namespace ns_Scaleform_GFx_AS3_Value_IsNumber_void {
+namespace ns_Scaleform_GFx_AS3_Value_IsNumber_AS3_All {
 // src: PC_PDB_2019 0x1420b4630
 
 namespace Scaleform
@@ -3062,10 +3508,10 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsNumber_void
+}   // namespace ns_Scaleform_GFx_AS3_Value_IsNumber_AS3_All
 
 // @f4 0x1420b4640
-namespace ns_Scaleform_GFx_AS3_Value_IsNumber_Scaleform_GFx_AS3_Value_KindType {
+namespace ns_Scaleform_GFx_AS3_Value_IsNumber_KindType {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -3096,7 +3542,7 @@ bool Value::IsNumber(KindType k)
 } // namespace AS3
 } // namespace GFx
 } // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsNumber_Scaleform_GFx_AS3_Value_KindType
+}   // namespace ns_Scaleform_GFx_AS3_Value_IsNumber_KindType
 
 // @f4 0x1420b4650
 namespace ns_Scaleform_GFx_AS3_Tracer_IsNumberType {
@@ -3372,7 +3818,7 @@ found:
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_IsNumericType
 
 // @f4 0x1420b4770
-namespace ns_Scaleform_GFx_AS3_VM_IsNumericType_Scaleform_GFx_AS3_Traits {
+namespace ns_Scaleform_GFx_AS3_VM_IsNumericType_AS3_All {
 // src: reasoned name
 struct Ref {
     char unknown000[0x70];
@@ -3394,7 +3840,7 @@ struct Holder {
 };
 
 // Whether the ref is one of the holder's three slots (or their refs).  src: reasoned name
-bool Scaleform_GFx_AS3_VM_IsNumericType_Scaleform_GFx_AS3_Traits(Holder* holder, Ref* ref)
+bool Scaleform_GFx_AS3_VM_IsNumericType_AS3_All(Holder* holder, Ref* ref)
 {
     bool indirect = !((ref->flags >> 5) & 1);
     bool result;
@@ -3404,11 +3850,11 @@ bool Scaleform_GFx_AS3_VM_IsNumericType_Scaleform_GFx_AS3_Traits(Holder* holder,
         result = (void*)ref == holder->slot200 || (void*)ref == holder->slot208 || (void*)ref == holder->slot1f8;
     return result;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VM_IsNumericType_Scaleform_GFx_AS3_Traits
+}   // namespace ns_Scaleform_GFx_AS3_VM_IsNumericType_AS3_All
 
 // @f4 0x1420b47d0
-namespace ns_Scaleform_GFx_AS3_VM_IsNumericType_Scaleform_GFx_AS3_ClassTraits_Traits {
-uint8_t Scaleform_GFx_AS3_VM_IsNumericType_Scaleform_GFx_AS3_ClassTraits_Traits(int64_t argument1,int64_t argument2)
+namespace ns_Scaleform_GFx_AS3_VM_IsNumericType_ClassTraits {
+uint8_t Scaleform_GFx_AS3_VM_IsNumericType_ClassTraits(int64_t argument1,int64_t argument2)
 {
   if (((argument2 == *(int64_t *)(argument1 + 0x200)) || (argument2 == *(int64_t *)(argument1 + 0x208)))
      || (argument2 == *(int64_t *)(argument1 + 0x1f8))) {
@@ -3416,10 +3862,10 @@ uint8_t Scaleform_GFx_AS3_VM_IsNumericType_Scaleform_GFx_AS3_ClassTraits_Traits(
   }
   return 0;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VM_IsNumericType_Scaleform_GFx_AS3_ClassTraits_Traits
+}   // namespace ns_Scaleform_GFx_AS3_VM_IsNumericType_ClassTraits
 
 // @f4 0x1420b4800
-namespace ns_Scaleform_GFx_AS3_VM_IsNumericType_Scaleform_GFx_AS3_InstanceTraits_Traits {
+namespace ns_Scaleform_GFx_AS3_VM_IsNumericType_InstanceTraits {
 struct Object
 {
     uint8_t unk000[0xc8];
@@ -3434,7 +3880,7 @@ struct Container
     Object* entry208;
 };
 
-bool Scaleform_GFx_AS3_VM_IsNumericType_Scaleform_GFx_AS3_InstanceTraits_Traits(const Container* container, uint64_t value)
+bool Scaleform_GFx_AS3_VM_IsNumericType_InstanceTraits(const Container* container, uint64_t value)
 {
     if (value == container->entry200->value)
         goto found;
@@ -3446,7 +3892,7 @@ bool Scaleform_GFx_AS3_VM_IsNumericType_Scaleform_GFx_AS3_InstanceTraits_Traits(
 found:
     return true;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VM_IsNumericType_Scaleform_GFx_AS3_InstanceTraits_Traits
+}   // namespace ns_Scaleform_GFx_AS3_VM_IsNumericType_InstanceTraits
 
 // @f4 0x1420b4840
 namespace ns_Scaleform_GFx_AS3_SH1_1_bool_IsOK {
@@ -3562,7 +4008,7 @@ bool Scaleform_GFx_AS3_VM_IsObject(Object* apArg1, void* apArg2)
 }   // namespace ns_Scaleform_GFx_AS3_VM_IsObject
 
 // @f4 0x1420b48b0
-namespace ns_Scaleform_GFx_AS3_Value_IsObject_void {
+namespace ns_Scaleform_GFx_AS3_Value_IsObject_AS3_All {
 // src: PC_PDB_2019 0x1420b48b0
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -3604,10 +4050,10 @@ bool Value::IsObject() const
 }
 
 }}}
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsObject_void
+}   // namespace ns_Scaleform_GFx_AS3_Value_IsObject_AS3_All
 
 // @f4 0x1420b48c0
-namespace ns_Scaleform_GFx_AS3_Value_IsObject_Scaleform_GFx_AS3_Value_KindType {
+namespace ns_Scaleform_GFx_AS3_Value_IsObject_KindType {
 // src: PC_PDB_2019 0x1420b48c0
 
 namespace Scaleform
@@ -3640,7 +4086,7 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsObject_Scaleform_GFx_AS3_Value_KindType
+}   // namespace ns_Scaleform_GFx_AS3_Value_IsObject_KindType
 
 // @f4 0x1420b48d0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_Traits_IsOfType {
@@ -3820,7 +4266,7 @@ bool InstanceTraits::Traits::IsOfType(const Traits& other) const {
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_Traits_IsOfType
 
 // @f4 0x1420b49a0
-namespace ns_Scaleform_GFx_AS3_VM_IsOfType_Scaleform_GFx_AS3_Value_char_Scaleform_GFx_AS3_VMAppDomain {
+namespace ns_Scaleform_GFx_AS3_VM_IsOfType_char {
 namespace Scaleform {
 
 class StringDataPtr {
@@ -3967,10 +4413,10 @@ bool VM::IsOfType(const Value& v, const char* type_name, VMAppDomain& appDomain)
 }
 
 } } }
-}   // namespace ns_Scaleform_GFx_AS3_VM_IsOfType_Scaleform_GFx_AS3_Value_char_Scaleform_GFx_AS3_VMAppDomain
+}   // namespace ns_Scaleform_GFx_AS3_VM_IsOfType_char
 
 // @f4 0x1420b4ac0
-namespace ns_Scaleform_GFx_AS3_VM_IsOfType_Scaleform_GFx_AS3_Value_Scaleform_GFx_AS3_ClassTraits_Traits {
+namespace ns_Scaleform_GFx_AS3_VM_IsOfType_ClassTraits {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -4111,7 +4557,7 @@ bool Scaleform::GFx::AS3::VM::IsOfType(const Value& v, const ClassTraits::Traits
         return false;
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_VM_IsOfType_Scaleform_GFx_AS3_Value_Scaleform_GFx_AS3_ClassTraits_Traits
+}   // namespace ns_Scaleform_GFx_AS3_VM_IsOfType_ClassTraits
 
 // @f4 0x1420b4e80
 namespace ns_Scaleform_GFx_AS3_ClassTraits_Traits_IsParentTypeOf {
@@ -4243,7 +4689,7 @@ void Scaleform_GFx_AS3_LoadQueueEntryMT_LoadMovie_IsPreloadingFinished(Object* a
 }   // namespace ns_Scaleform_GFx_AS3_LoadQueueEntryMT_LoadMovie_IsPreloadingFinished
 
 // @f4 0x1420b4f60
-namespace ns_Scaleform_GFx_AS3_Value_IsPrimitive_void {
+namespace ns_Scaleform_GFx_AS3_Value_IsPrimitive_AS3_All {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 class Value
@@ -4261,10 +4707,10 @@ bool Value::IsPrimitive() const
         return true;
     return false;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsPrimitive_void
+}   // namespace ns_Scaleform_GFx_AS3_Value_IsPrimitive_AS3_All
 
 // @f4 0x1420b4f80
-namespace ns_Scaleform_GFx_AS3_Value_IsPrimitive_Scaleform_GFx_AS3_Value_KindType {
+namespace ns_Scaleform_GFx_AS3_Value_IsPrimitive_KindType {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 namespace Scaleform
@@ -4287,11 +4733,11 @@ public:
 }
 }
 
-bool Scaleform_GFx_AS3_Value_IsPrimitive_Scaleform_GFx_AS3_Value_KindType(Scaleform::GFx::AS3::Value::KindType kind)
+bool Scaleform_GFx_AS3_Value_IsPrimitive_KindType(Scaleform::GFx::AS3::Value::KindType kind)
 {
     return kind < 5 || kind == 10;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsPrimitive_Scaleform_GFx_AS3_Value_KindType
+}   // namespace ns_Scaleform_GFx_AS3_Value_IsPrimitive_KindType
 
 // @f4 0x1420b4f90
 namespace ns_Scaleform_GFx_AS3_Tracer_IsPrimitiveType {
@@ -4315,10 +4761,10 @@ uint8_t Scaleform_GFx_AS3_Tracer_IsPrimitiveType(int64_t argument1,int64_t argum
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_IsPrimitiveType
 
 // @f4 0x1420b5010
-namespace ns_Scaleform_GFx_AS3_VM_IsPrimitiveType_Scaleform_GFx_AS3_Traits {
+namespace ns_Scaleform_GFx_AS3_VM_IsPrimitiveType_AS3_All {
 typedef uint64_t code_t(...);
 
-uint8_t Scaleform_GFx_AS3_VM_IsPrimitiveType_Scaleform_GFx_AS3_Traits(int64_t a1,int64_t a2)
+uint8_t Scaleform_GFx_AS3_VM_IsPrimitiveType_AS3_All(int64_t a1,int64_t a2)
 {
   uint8_t u1;
   uint8_t field = *(uint8_t *)(a2 + 0x70);
@@ -4338,10 +4784,10 @@ uint8_t Scaleform_GFx_AS3_VM_IsPrimitiveType_Scaleform_GFx_AS3_Traits(int64_t a1
   }
   return u1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VM_IsPrimitiveType_Scaleform_GFx_AS3_Traits
+}   // namespace ns_Scaleform_GFx_AS3_VM_IsPrimitiveType_AS3_All
 
 // @f4 0x1420b50b0
-namespace ns_Scaleform_GFx_AS3_VM_IsPrimitiveType_Scaleform_GFx_AS3_ClassTraits_Traits {
+namespace ns_Scaleform_GFx_AS3_VM_IsPrimitiveType_ClassTraits {
 struct Object
 {
     uint8_t unk000[0x1f0];
@@ -4352,7 +4798,7 @@ struct Object
     void* field210;
 };
 
-bool Scaleform_GFx_AS3_VM_IsPrimitiveType_Scaleform_GFx_AS3_ClassTraits_Traits(Object* object, void* value)
+bool Scaleform_GFx_AS3_VM_IsPrimitiveType_ClassTraits(Object* object, void* value)
 {
     return value == object->field1f0
         || value == object->field210
@@ -4360,11 +4806,11 @@ bool Scaleform_GFx_AS3_VM_IsPrimitiveType_Scaleform_GFx_AS3_ClassTraits_Traits(O
         || value == object->field208
         || value == object->field1f8;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VM_IsPrimitiveType_Scaleform_GFx_AS3_ClassTraits_Traits
+}   // namespace ns_Scaleform_GFx_AS3_VM_IsPrimitiveType_ClassTraits
 
 // @f4 0x1420b50f0
-namespace ns_Scaleform_GFx_AS3_VM_IsPrimitiveType_Scaleform_GFx_AS3_InstanceTraits_Traits {
-uint8_t Scaleform_GFx_AS3_VM_IsPrimitiveType_Scaleform_GFx_AS3_InstanceTraits_Traits(int64_t argument1, uint64_t argument2)
+namespace ns_Scaleform_GFx_AS3_VM_IsPrimitiveType_InstanceTraits {
+uint8_t Scaleform_GFx_AS3_VM_IsPrimitiveType_InstanceTraits(int64_t argument1, uint64_t argument2)
 {
   bool result = false;
 
@@ -4380,7 +4826,7 @@ uint8_t Scaleform_GFx_AS3_VM_IsPrimitiveType_Scaleform_GFx_AS3_InstanceTraits_Tr
 
   return result;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VM_IsPrimitiveType_Scaleform_GFx_AS3_InstanceTraits_Traits
+}   // namespace ns_Scaleform_GFx_AS3_VM_IsPrimitiveType_InstanceTraits
 
 // @f4 0x1420b5150
 namespace ns_Scaleform_GFx_AS3_Abc_NamespaceInfo_IsPublic {
@@ -4548,7 +4994,7 @@ bool Scaleform_GFx_AS3_RefCountBaseGC_328_IsRefCntZero(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_AS3_RefCountBaseGC_328_IsRefCntZero
 
 // @f4 0x1420b51e0
-namespace ns_Scaleform_GFx_AS3_Value_IsRefCounted_void {
+namespace ns_Scaleform_GFx_AS3_Value_IsRefCounted_AS3_All {
 // src: PC_PDB_2019 0x1420b51e0
 
 namespace Scaleform
@@ -4574,16 +5020,16 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsRefCounted_void
+}   // namespace ns_Scaleform_GFx_AS3_Value_IsRefCounted_AS3_All
 
 // @f4 0x1420b51f0
-namespace ns_Scaleform_GFx_AS3_Value_IsRefCounted_Scaleform_GFx_AS3_Value_KindType {
+namespace ns_Scaleform_GFx_AS3_Value_IsRefCounted_KindType {
 // src: PC_PDB_2019 0x1420b51f0
 bool Scaleform_GFx_AS3_Value_IsRefCounted(int k)
 {
     return k > 9;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsRefCounted_Scaleform_GFx_AS3_Value_KindType
+}   // namespace ns_Scaleform_GFx_AS3_Value_IsRefCounted_KindType
 
 // @f4 0x1420b5200
 namespace ns_Scaleform_GFx_AS3_Multiname_IsRunTime {
@@ -4874,7 +5320,7 @@ namespace Scaleform { namespace GFx { namespace AS3
 // @f4 0x1420b52e0
 namespace ns_Scaleform_GFx_AS3_IsScaleformGFx {
 extern int S11_AS3_All;
-extern uint64_t scaleform_gfx_AS3_All;
+extern uint64_t scaleform_gfx;
 extern uint64_t scaleform_gfx_Size;
 int strncmp_2(const char*, const char*, uint64_t);
 
@@ -4901,7 +5347,7 @@ bool Scaleform_GFx_AS3_IsScaleformGFx(const Object* ns)
     {
         scaleformGfxName = "scaleform.gfx";
         flags |= 1;
-        scaleform_gfx_AS3_All = (uint64_t)scaleformGfxName;
+        scaleform_gfx = (uint64_t)scaleformGfxName;
         S11_AS3_All = flags;
         scaleformGfxLength = 13;
         scaleform_gfx_Size = scaleformGfxLength;
@@ -4909,7 +5355,7 @@ bool Scaleform_GFx_AS3_IsScaleformGFx(const Object* ns)
     else
     {
         scaleformGfxLength = scaleform_gfx_Size;
-        scaleformGfxName = (const char*)scaleform_gfx_AS3_All;
+        scaleformGfxName = (const char*)scaleform_gfx;
     }
 
     const Namespace* value = ns->ns;
@@ -5173,7 +5619,7 @@ bool TypeInfo::IsString() const
 }   // namespace ns_Scaleform_GFx_AS3_TypeInfo_IsString
 
 // @f4 0x1420b5580
-namespace ns_Scaleform_GFx_AS3_Value_IsString_void {
+namespace ns_Scaleform_GFx_AS3_Value_IsString_AS3_All {
 struct Object;
 
 struct Object
@@ -5186,10 +5632,10 @@ bool Scaleform_GFx_AS3_Value_IsString(Object* apArg1)
 {
     return ((apArg1->m0 & 0x1f) == 0xa);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsString_void
+}   // namespace ns_Scaleform_GFx_AS3_Value_IsString_AS3_All
 
 // @f4 0x1420b5590
-namespace ns_Scaleform_GFx_AS3_Value_IsString_Scaleform_GFx_AS3_Value_KindType {
+namespace ns_Scaleform_GFx_AS3_Value_IsString_KindType {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -5210,7 +5656,7 @@ bool Value::IsString(KindType k) {
 } // namespace AS3
 } // namespace GFx
 } // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsString_Scaleform_GFx_AS3_Value_KindType
+}   // namespace ns_Scaleform_GFx_AS3_Value_IsString_KindType
 
 // @f4 0x1420b55a0
 namespace ns_Scaleform_GFx_AS3_Tracer_IsStringType {
@@ -5476,7 +5922,7 @@ bool Scaleform_GFx_AS3_AvmButton_IsTabable(char* self) {
 }   // namespace ns_Scaleform_GFx_AS3_AvmButton_IsTabable_AS3_All
 
 // @f4 0x1420b56fc
-namespace ns_Scaleform_GFx_AS3_AvmButton_IsTabable_void {
+namespace ns_Scaleform_GFx_AS3_AvmButton_IsTabable_AS3_All_2 {
 // src: Reasoned from the secondary base adjustment for AvmButton::IsTabable.
 namespace Scaleform {
 namespace GFx {
@@ -5506,7 +5952,7 @@ public:
 // src: PC_PDB_2019 0x1420b56fc
 // The secondary TabTarget interface forwards to AvmButton::IsTabable.
 Scaleform::GFx::AS3::AvmButton button;
-}   // namespace ns_Scaleform_GFx_AS3_AvmButton_IsTabable_void
+}   // namespace ns_Scaleform_GFx_AS3_AvmButton_IsTabable_AS3_All_2
 
 // @f4 0x1420b5710
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_IsTabable_AS3_All {
@@ -5551,7 +5997,7 @@ bool Scaleform_GFx_AS3_AvmDisplayObjContainer_IsTabable(char* self) {
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_IsTabable_AS3_All
 
 // @f4 0x1420b575c
-namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_IsTabable_void {
+namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_IsTabable_AS3_All_2 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -5588,7 +6034,7 @@ template AvmDisplayObjContainer::AvmDisplayObjContainer(DisplayObject*);
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_IsTabable_void
+}   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_IsTabable_AS3_All_2
 
 // @f4 0x1420b5770
 namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_IsTabable {
@@ -5847,7 +6293,7 @@ bool AvmSprite::IsTabable() const
 }   // namespace ns_Scaleform_GFx_AS3_AvmSprite_IsTabable_AS3_All
 
 // @f4 0x1420b5838
-namespace ns_Scaleform_GFx_AS3_AvmSprite_IsTabable_void {
+namespace ns_Scaleform_GFx_AS3_AvmSprite_IsTabable_AS3_All_2 {
 namespace Scaleform {
 
 namespace GFx {
@@ -5880,7 +6326,7 @@ void InstantiateVtable() {
 }
 
 template void InstantiateVtable<Scaleform::GFx::AS3::AvmSprite>();
-}   // namespace ns_Scaleform_GFx_AS3_AvmSprite_IsTabable_void
+}   // namespace ns_Scaleform_GFx_AS3_AvmSprite_IsTabable_AS3_All_2
 
 // @f4 0x1420b5850
 namespace ns_Scaleform_GFx_AS3_AvmTextField_IsTabable {
@@ -6004,13 +6450,13 @@ bool Scaleform_GFx_AS3_AvmTextField_IsTabable(Prefix* arg)
 }   // namespace ns_Scaleform_GFx_AS3_AvmTextField_IsTabable
 
 // @f4 0x1420b58c0
-namespace ns_Scaleform_GFx_AS3_Value_IsThunk_Scaleform_GFx_AS3_Value_KindType {
+namespace ns_Scaleform_GFx_AS3_Value_IsThunk_KindType {
 // src: PC_PDB_2019 0x1420b58c0
-bool Scaleform_GFx_AS3_Value_IsThunk_Scaleform_GFx_AS3_Value_KindType(int k)
+bool Scaleform_GFx_AS3_Value_IsThunk_KindType(int k)
 {
     return k == 5;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsThunk_Scaleform_GFx_AS3_Value_KindType
+}   // namespace ns_Scaleform_GFx_AS3_Value_IsThunk_KindType
 
 // @f4 0x1420b58d0
 namespace ns_Scaleform_GFx_AS3_Value_IsThunkFunction {
@@ -6103,7 +6549,7 @@ bool Scaleform::GFx::InteractiveObject::IsTrackAsMenuFlagSet() const
 }   // namespace ns_Scaleform_GFx_InteractiveObject_IsTrackAsMenuFlagSet
 
 // @f4 0x1420b5910
-namespace ns_Scaleform_GFx_AS3_Value_IsTraits_void {
+namespace ns_Scaleform_GFx_AS3_Value_IsTraits_AS3_All {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
 // AS3 value container: a thirty-two byte tagged union. The tag lives in the low
@@ -6158,15 +6604,15 @@ bool Value::IsTraits() const
 }
 
 } } }
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsTraits_void
+}   // namespace ns_Scaleform_GFx_AS3_Value_IsTraits_AS3_All
 
 // @f4 0x1420b5920
-namespace ns_Scaleform_GFx_AS3_Value_IsTraits_Scaleform_GFx_AS3_Value_KindType {
+namespace ns_Scaleform_GFx_AS3_Value_IsTraits_KindType {
 bool Scaleform_GFx_AS3_Value_IsTraits(uint32_t value)
 {
     return value - 8 <= 1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsTraits_Scaleform_GFx_AS3_Value_KindType
+}   // namespace ns_Scaleform_GFx_AS3_Value_IsTraits_KindType
 
 // @f4 0x1420b5930
 namespace ns_Scaleform_GFx_AS3_TypeInfo_IsUInt {
@@ -6190,7 +6636,7 @@ bool TypeInfo::IsUInt() const
 }   // namespace ns_Scaleform_GFx_AS3_TypeInfo_IsUInt
 
 // @f4 0x1420b5970
-namespace ns_Scaleform_GFx_AS3_Value_IsUInt_void {
+namespace ns_Scaleform_GFx_AS3_Value_IsUInt_AS3_All {
 // src: PC_PDB_2019 0x1420b5970
 //
 // Scaleform::GFx::AS3::Value::IsUInt
@@ -6212,15 +6658,15 @@ bool Value::IsUInt() const
 }
 
 }}}
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsUInt_void
+}   // namespace ns_Scaleform_GFx_AS3_Value_IsUInt_AS3_All
 
 // @f4 0x1420b5980
-namespace ns_Scaleform_GFx_AS3_Value_IsUInt_Scaleform_GFx_AS3_Value_KindType {
+namespace ns_Scaleform_GFx_AS3_Value_IsUInt_KindType {
 bool Scaleform_GFx_AS3_Value_IsUInt(uint32_t value)
 {
     return value - 2 <= 1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsUInt_Scaleform_GFx_AS3_Value_KindType
+}   // namespace ns_Scaleform_GFx_AS3_Value_IsUInt_KindType
 
 // @f4 0x1420b5990
 namespace ns_Scaleform_GFx_AS3_Tracer_IsUIntType {
@@ -6503,28 +6949,28 @@ bool Scaleform_GFx_AS3_Abc_NamespaceInfo_IsUserDefined(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_AS3_Abc_NamespaceInfo_IsUserDefined
 
 // @f4 0x1420b5af0
-namespace ns_Scaleform_GFx_AS3_VM_IsVMCachedType_Scaleform_GFx_AS3_Traits {
+namespace ns_Scaleform_GFx_AS3_VM_IsVMCachedType_AS3_All {
 struct Object {
     char pad00[0x70];
     uint8_t flags;
 };
 
-extern "C" void Scaleform_GFx_AS3_VM_IsVMCachedType_Scaleform_GFx_AS3_InstanceTraits_Traits(Object* self, void* arg);
-extern "C" void Scaleform_GFx_AS3_VM_IsVMCachedType_Scaleform_GFx_AS3_ClassTraits_Traits(Object* self, void* arg);
+extern "C" void Scaleform_GFx_AS3_VM_IsVMCachedType_InstanceTraits(Object* self, void* arg);
+extern "C" void Scaleform_GFx_AS3_VM_IsVMCachedType_ClassTraits(Object* self, void* arg);
 
-void Scaleform_GFx_AS3_VM_IsVMCachedType_Scaleform_GFx_AS3_Traits(Object* self, Object* arg)
+void Scaleform_GFx_AS3_VM_IsVMCachedType_AS3_All(Object* self, Object* arg)
 {
     uint8_t flags = arg->flags;
     uint8_t shifted = (uint8_t)(flags >> 5);
     if (((uint8_t)~shifted & 1) != 0)
-        Scaleform_GFx_AS3_VM_IsVMCachedType_Scaleform_GFx_AS3_InstanceTraits_Traits(self, arg);
+        Scaleform_GFx_AS3_VM_IsVMCachedType_InstanceTraits(self, arg);
     else
-        Scaleform_GFx_AS3_VM_IsVMCachedType_Scaleform_GFx_AS3_ClassTraits_Traits(self, arg);
+        Scaleform_GFx_AS3_VM_IsVMCachedType_ClassTraits(self, arg);
 }
-}   // namespace ns_Scaleform_GFx_AS3_VM_IsVMCachedType_Scaleform_GFx_AS3_Traits
+}   // namespace ns_Scaleform_GFx_AS3_VM_IsVMCachedType_AS3_All
 
 // @f4 0x1420b5b10
-namespace ns_Scaleform_GFx_AS3_VM_IsVMCachedType_Scaleform_GFx_AS3_ClassTraits_Traits {
+namespace ns_Scaleform_GFx_AS3_VM_IsVMCachedType_ClassTraits {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -6582,10 +7028,10 @@ char VM::IsVMCachedType(const ClassTraits::Traits* tr) const
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_VM_IsVMCachedType_Scaleform_GFx_AS3_ClassTraits_Traits
+}   // namespace ns_Scaleform_GFx_AS3_VM_IsVMCachedType_ClassTraits
 
 // @f4 0x1420b5bb0
-namespace ns_Scaleform_GFx_AS3_VM_IsVMCachedType_Scaleform_GFx_AS3_InstanceTraits_Traits {
+namespace ns_Scaleform_GFx_AS3_VM_IsVMCachedType_InstanceTraits {
 // stand-in for the object the fifteen member pointers point to
 class Node
 {
@@ -6700,7 +7146,7 @@ public:
 };
 
 // 0x1420b5bb0: true when the node is the C8 field of any of the fifteen member objects
-int Scaleform_GFx_AS3_VM_IsVMCachedType_Scaleform_GFx_AS3_InstanceTraits_Traits(const Owner* a_self, const void* a_node)
+int Scaleform_GFx_AS3_VM_IsVMCachedType_InstanceTraits(const Owner* a_self, const void* a_node)
 {
     bool r = false;
     if (a_node == a_self->m1f0->m_fieldC8
@@ -6730,10 +7176,10 @@ int Scaleform_GFx_AS3_VM_IsVMCachedType_Scaleform_GFx_AS3_InstanceTraits_Traits(
     int result = r;
     return result & 0xffff;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VM_IsVMCachedType_Scaleform_GFx_AS3_InstanceTraits_Traits
+}   // namespace ns_Scaleform_GFx_AS3_VM_IsVMCachedType_InstanceTraits
 
 // @f4 0x1420b5ce0
-namespace ns_Scaleform_GFx_AS3_Value_IsVTableInd_Scaleform_GFx_AS3_Value_KindType {
+namespace ns_Scaleform_GFx_AS3_Value_IsVTableInd_KindType {
 // The AS3 Value kind discriminates the payload stored in a Value. Value 7 is the
 // vtable-indicator kind (a Value that encodes a VTable pointer rather than a
 // normal primitive/object).
@@ -6750,11 +7196,11 @@ enum ValueKindType
     VKT_VTableInd
 };
 
-bool Scaleform_GFx_AS3_Value_IsVTableInd_Scaleform_GFx_AS3_Value_KindType(ValueKindType k)
+bool Scaleform_GFx_AS3_Value_IsVTableInd_KindType(ValueKindType k)
 {
     return k == VKT_VTableInd;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsVTableInd_Scaleform_GFx_AS3_Value_KindType
+}   // namespace ns_Scaleform_GFx_AS3_Value_IsVTableInd_KindType
 
 // @f4 0x1420b5cf0
 namespace ns_Scaleform_Render_Matrix2x4_float_IsValid {
@@ -7012,7 +7458,7 @@ uint8_t Scaleform_GFx_TextField_IsWordWrap(int64_t argument1)
 }   // namespace ns_Scaleform_GFx_TextField_IsWordWrap
 
 // @f4 0x1420b5f30
-namespace ns_Scaleform_GFx_AS3_IsXMLListObject_Scaleform_GFx_AS3_Value {
+namespace ns_Scaleform_GFx_AS3_IsXMLListObject_Value {
 struct Detail
 {
     uint8_t unk00[0x70];
@@ -7034,7 +7480,7 @@ struct Outer
     Middle* middle;
 };
 
-bool Scaleform_GFx_AS3_IsXMLListObject_Scaleform_GFx_AS3_Value(Outer* outer)
+bool Scaleform_GFx_AS3_IsXMLListObject_Value(Outer* outer)
 {
     uint32_t type = outer->flags & 0x1f;
     if (type < 12 || type > 15)
@@ -7057,10 +7503,10 @@ bool Scaleform_GFx_AS3_IsXMLListObject_Scaleform_GFx_AS3_Value(Outer* outer)
 fail:
     return false;
 }
-}   // namespace ns_Scaleform_GFx_AS3_IsXMLListObject_Scaleform_GFx_AS3_Value
+}   // namespace ns_Scaleform_GFx_AS3_IsXMLListObject_Value
 
 // @f4 0x1420b5f70
-namespace ns_Scaleform_GFx_AS3_IsXMLListObject_Scaleform_GFx_AS3_Object {
+namespace ns_Scaleform_GFx_AS3_IsXMLListObject_Object {
 struct Inner {
     uint8_t unk00[0x70];
     uint8_t flags;
@@ -7073,7 +7519,7 @@ struct Outer {
     Inner* inner;
 };
 
-bool Scaleform_GFx_AS3_IsXMLListObject_Scaleform_GFx_AS3_Object(Outer* obj)
+bool Scaleform_GFx_AS3_IsXMLListObject_Object(Outer* obj)
 {
     bool result = false;
     if (obj != 0)
@@ -7089,10 +7535,10 @@ bool Scaleform_GFx_AS3_IsXMLListObject_Scaleform_GFx_AS3_Object(Outer* obj)
     }
     return result;
 }
-}   // namespace ns_Scaleform_GFx_AS3_IsXMLListObject_Scaleform_GFx_AS3_Object
+}   // namespace ns_Scaleform_GFx_AS3_IsXMLListObject_Object
 
 // @f4 0x1420b5fa0
-namespace ns_Scaleform_GFx_AS3_IsXMLObject_Scaleform_GFx_AS3_Value {
+namespace ns_Scaleform_GFx_AS3_IsXMLObject_Value {
 struct Outer
 {
     uint32_t flags;
@@ -7114,7 +7560,7 @@ struct Target
     uint32_t kind;
 };
 
-bool Scaleform_GFx_AS3_IsXMLObject_Scaleform_GFx_AS3_Value(Outer* outer)
+bool Scaleform_GFx_AS3_IsXMLObject_Value(Outer* outer)
 {
     uint32_t code = outer->flags & 0x1f;
     if (code < 12 || code > 15)
@@ -7140,10 +7586,10 @@ bool Scaleform_GFx_AS3_IsXMLObject_Scaleform_GFx_AS3_Value(Outer* outer)
 fail:
     return false;
 }
-}   // namespace ns_Scaleform_GFx_AS3_IsXMLObject_Scaleform_GFx_AS3_Value
+}   // namespace ns_Scaleform_GFx_AS3_IsXMLObject_Value
 
 // @f4 0x1420b5fe0
-namespace ns_Scaleform_GFx_AS3_IsXMLObject_Scaleform_GFx_AS3_Object {
+namespace ns_Scaleform_GFx_AS3_IsXMLObject_Object {
 struct Inner {
     uint8_t unk00[0x70];
     uint8_t flags;
@@ -7156,7 +7602,7 @@ struct Outer {
     Inner* inner;
 };
 
-bool Scaleform_GFx_AS3_IsXMLObject_Scaleform_GFx_AS3_Object(Outer* obj)
+bool Scaleform_GFx_AS3_IsXMLObject_Object(Outer* obj)
 {
     bool result = false;
     if (obj != 0)
@@ -7173,15 +7619,15 @@ bool Scaleform_GFx_AS3_IsXMLObject_Scaleform_GFx_AS3_Object(Outer* obj)
     }
     return result;
 }
-}   // namespace ns_Scaleform_GFx_AS3_IsXMLObject_Scaleform_GFx_AS3_Object
+}   // namespace ns_Scaleform_GFx_AS3_IsXMLObject_Object
 
 // @f4 0x1420b6010
 namespace ns_Scaleform_GFx_AS3_Tracer_JoinSNodesAssign {
-void Scaleform_GFx_AS3_Value_Assign_Scaleform_GFx_AS3_Value(void*, void*, void*);
+void Scaleform_GFx_AS3_Value_Assign_AS3_All(void*, void*, void*);
 
 void Scaleform_GFx_AS3_Tracer_JoinSNodesAssign(void* apArg1, void* apArg2, void* apArg3)
 {
-    Scaleform_GFx_AS3_Value_Assign_Scaleform_GFx_AS3_Value(apArg2, apArg3, apArg3);
+    Scaleform_GFx_AS3_Value_Assign_AS3_All(apArg2, apArg3, apArg3);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_JoinSNodesAssign
 
@@ -7280,13 +7726,13 @@ CheckResult LessThanOrEqual(bool& result, const Value& l, const Value& r)
 }   // namespace ns_Scaleform_GFx_AS3_LessThanOrEqual
 
 // @f4 0x1420b6320
-namespace ns_Scaleform_Render_ShapeDataFloatTempl_LineTo_AS3_All {
+namespace ns_Scaleform_Render_ShapeDataFloatTempl_LineTo_Array {
 // src: PC_PDB_2019 0x1420b6320
 // Scaleform::Render::ShapeDataFloatTempl<Scaleform::Array<unsigned char,2,Scaleform::ArrayDefaultPolicy> >::LineTo
 
 extern "C" {
-void Scaleform_ArrayData_PushBack_u_char(void* array, const unsigned char& value);
-void Scaleform_ArrayDataBase_Reserve_AS3_All(void* array, const void* oldData, uint64_t newCapacity);
+void Scaleform_ArrayData_PushBack_uchar(void* array, const unsigned char& value);
+void Scaleform_ArrayDataBase_Reserve_uchar_AllocatorGH(void* array, const void* oldData, uint64_t newCapacity);
 }
 
 struct ShapeByteArray {
@@ -7338,10 +7784,10 @@ public:
 static inline void WriteFloat(ShapeByteArray* data, float value)
 {
     const unsigned char* bytes = reinterpret_cast<const unsigned char*>(&value);
-    Scaleform_ArrayData_PushBack_u_char(data, bytes[0]);
-    Scaleform_ArrayData_PushBack_u_char(data, bytes[1]);
-    Scaleform_ArrayData_PushBack_u_char(data, bytes[2]);
-    Scaleform_ArrayData_PushBack_u_char(data, bytes[3]);
+    Scaleform_ArrayData_PushBack_uchar(data, bytes[0]);
+    Scaleform_ArrayData_PushBack_uchar(data, bytes[1]);
+    Scaleform_ArrayData_PushBack_uchar(data, bytes[2]);
+    Scaleform_ArrayData_PushBack_uchar(data, bytes[3]);
 }
 
 void Scaleform::Render::ShapeDataFloatTempl<Scaleform::Array<unsigned char, 2, Scaleform::ArrayDefaultPolicy> >::LineTo(float x, float y)
@@ -7350,9 +7796,9 @@ void Scaleform::Render::ShapeDataFloatTempl<Scaleform::Array<unsigned char, 2, S
     const uint64_t newSize = data->Size + 1;
     if (newSize < data->Size) {
         if (newSize < (data->Capacity >> 1))
-            Scaleform_ArrayDataBase_Reserve_AS3_All(data, data, newSize);
+            Scaleform_ArrayDataBase_Reserve_uchar_AllocatorGH(data, data, newSize);
     } else if (newSize > data->Capacity) {
-        Scaleform_ArrayDataBase_Reserve_AS3_All(data, data, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_uchar_AllocatorGH(data, data, newSize + (newSize >> 2));
     }
 
     unsigned char* slot = data->Data + (newSize - 1);
@@ -7367,7 +7813,7 @@ void Scaleform::Render::ShapeDataFloatTempl<Scaleform::Array<unsigned char, 2, S
     this->LastX = x;
     this->LastY = y;
 }
-}   // namespace ns_Scaleform_Render_ShapeDataFloatTempl_LineTo_AS3_All
+}   // namespace ns_Scaleform_Render_ShapeDataFloatTempl_LineTo_Array
 
 // @f4 0x1420b6430
 namespace ns_Scaleform_GFx_AS3_VMAbcFile_Load {
@@ -8308,14 +8754,14 @@ struct Context_1420b7150 {
     Owner_1420b7150* owner;
 };
 
-void* Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(void* object, Context_1420b7150* context);
+void* Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void* object, Context_1420b7150* context);
 
 void** Scaleform_GFx_AS3_InstanceTraits_fl_Object_MakeInstance(void** slot, Context_1420b7150* context)
 {
     uint32_t type = 0x151;
     void* found = context->owner->manager->unk50(context->id, &type);
     if (found)
-        *slot = Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(found, context);
+        *slot = Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(found, context);
     else
         *slot = 0;
     return slot;
@@ -8323,7 +8769,7 @@ void** Scaleform_GFx_AS3_InstanceTraits_fl_Object_MakeInstance(void** slot, Cont
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_Object_MakeInstance
 
 // @f4 0x1420b71c0
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_XML_MakeInstance_Scaleform_GFx_AS3_InstanceTraits_fl_XML {
+namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_XML_MakeInstance_AS3_All {
 struct Manager_1420b71c0 {
     virtual void unk00();
     virtual void unk08();
@@ -8350,22 +8796,22 @@ struct Context_1420b71c0 {
     Owner_1420b71c0* owner;
 };
 
-void* Scaleform_GFx_AS3_Instances_fl_XML_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(void* object, Context_1420b71c0* context);
+void* Scaleform_GFx_AS3_Instances_fl_XML_ctor_AS3_Obj_All(void* object, Context_1420b71c0* context);
 
-void** Scaleform_GFx_AS3_InstanceTraits_fl_XML_MakeInstance_Scaleform_GFx_AS3_InstanceTraits_fl_XML(void** slot, Context_1420b71c0* context)
+void** Scaleform_GFx_AS3_InstanceTraits_fl_XML_MakeInstance_AS3_All(void** slot, Context_1420b71c0* context)
 {
     uint32_t type = 0x151;
     void* found = context->owner->manager->unk50(context->id, &type);
     if (found)
-        *slot = Scaleform_GFx_AS3_Instances_fl_XML_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(found, context);
+        *slot = Scaleform_GFx_AS3_Instances_fl_XML_ctor_AS3_Obj_All(found, context);
     else
         *slot = 0;
     return slot;
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_XML_MakeInstance_Scaleform_GFx_AS3_InstanceTraits_fl_XML
+}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_XML_MakeInstance_AS3_All
 
 // @f4 0x1420b7230
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_MakeInstance_Scaleform_GFx_AS3_InstanceTraits_fl_XMLList {
+namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_MakeInstance_AS3_All {
 struct Manager_1420b7230 {
     virtual void unk00();
     virtual void unk08();
@@ -8394,7 +8840,7 @@ struct Context_1420b7230 {
 
 void* Scaleform_GFx_AS3_Instances_fl_XMLList_ctor(void* object, Context_1420b7230* context);
 
-void** Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_MakeInstance_Scaleform_GFx_AS3_InstanceTraits_fl_XMLList(void** slot, Context_1420b7230* context)
+void** Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_MakeInstance_AS3_All(void** slot, Context_1420b7230* context)
 {
     uint32_t type = 0x151;
     void* found = context->owner->manager->unk50(context->id, &type);
@@ -8404,10 +8850,10 @@ void** Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_MakeInstance_Scaleform_GFx_AS
         *slot = 0;
     return slot;
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_MakeInstance_Scaleform_GFx_AS3_InstanceTraits_fl_XMLList
+}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_MakeInstance_AS3_All
 
 // @f4 0x1420b72a0
-namespace ns_Scaleform_GFx_AS3_VM_MakeInternedNamespace_Scaleform_GFx_AS3_Abc_NamespaceKind_Scaleform_GFx_ASString {
+namespace ns_Scaleform_GFx_AS3_VM_MakeInternedNamespace_ASString {
 struct Object;
 struct Object2;
 struct Object3;
@@ -8458,7 +8904,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_Namespace_MakeInternedInstance(void*, 
 void* atexit_atonexit(void (*)(), Object4*, int, Object*);
 void atexit_Scaleform_GFx_AS3_Value_GetUndefined_v();
 
-void* Scaleform_GFx_AS3_VM_MakeInternedNamespace_Scaleform_GFx_AS3_Abc_NamespaceKind_Scaleform_GFx_ASString(Object3* apArg1, Object4* apArg2, int apArg3, Object* apArg4)
+void* Scaleform_GFx_AS3_VM_MakeInternedNamespace_ASString(Object3* apArg1, Object4* apArg2, int apArg3, Object* apArg4)
 {
     if (apArg4->m0->m20 == 0 && apArg3 == 0)
     {
@@ -8483,10 +8929,10 @@ void* Scaleform_GFx_AS3_VM_MakeInternedNamespace_Scaleform_GFx_AS3_Abc_Namespace
     Scaleform_GFx_AS3_InstanceTraits_fl_Namespace_MakeInternedInstance(value5, apArg2, apArg3, apArg4, &v_AS3_All);
     return apArg2;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VM_MakeInternedNamespace_Scaleform_GFx_AS3_Abc_NamespaceKind_Scaleform_GFx_ASString
+}   // namespace ns_Scaleform_GFx_AS3_VM_MakeInternedNamespace_ASString
 
 // @f4 0x1420b7370
-namespace ns_Scaleform_GFx_AS3_VM_MakeInternedNamespace_Scaleform_GFx_AS3_Abc_NamespaceKind_Scaleform_StringDataPtr {
+namespace ns_Scaleform_GFx_AS3_VM_MakeInternedNamespace_StringDataPtr {
 struct RefCounted_1420b7370
 {
     uint8_t unk00[0x18];
@@ -8505,25 +8951,25 @@ struct Object_1420b7370
     void* second;
 };
 
-RefCounted_1420b7370* Scaleform_GFx_ASStringManager_CreateStringNode_char_u_int64(void* manager, void* first, void* second);
-void Scaleform_GFx_AS3_VM_MakeInternedNamespace_Scaleform_GFx_AS3_Abc_NamespaceKind_Scaleform_GFx_ASString(void* self, void* arg, uint32_t flags, RefCounted_1420b7370** ref);
+RefCounted_1420b7370* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(void* manager, void* first, void* second);
+void Scaleform_GFx_AS3_VM_MakeInternedNamespace_ASString(void* self, void* arg, uint32_t flags, RefCounted_1420b7370** ref);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted_1420b7370* object);
 
-void* Scaleform_GFx_AS3_VM_MakeInternedNamespace_Scaleform_GFx_AS3_Abc_NamespaceKind_Scaleform_StringDataPtr(Holder_1420b7370* self, void* arg, uint32_t flags, Object_1420b7370* pair)
+void* Scaleform_GFx_AS3_VM_MakeInternedNamespace_StringDataPtr(Holder_1420b7370* self, void* arg, uint32_t flags, Object_1420b7370* pair)
 {
     void* manager = *(void**)((uint8_t*)self->unk10 + 0x208);
-    RefCounted_1420b7370* ref = Scaleform_GFx_ASStringManager_CreateStringNode_char_u_int64(manager, pair->first, pair->second);
+    RefCounted_1420b7370* ref = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(manager, pair->first, pair->second);
     ++ref->refCount;
-    Scaleform_GFx_AS3_VM_MakeInternedNamespace_Scaleform_GFx_AS3_Abc_NamespaceKind_Scaleform_GFx_ASString(self, arg, flags, &ref);
+    Scaleform_GFx_AS3_VM_MakeInternedNamespace_ASString(self, arg, flags, &ref);
     RefCounted_1420b7370* local = ref;
     if (--local->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(local);
     return arg;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VM_MakeInternedNamespace_Scaleform_GFx_AS3_Abc_NamespaceKind_Scaleform_StringDataPtr
+}   // namespace ns_Scaleform_GFx_AS3_VM_MakeInternedNamespace_StringDataPtr
 
 // @f4 0x1420b73e0
-namespace ns_Scaleform_GFx_AS3_VM_MakeInternedNamespace_Scaleform_GFx_AS3_Abc_NamespaceKind_char {
+namespace ns_Scaleform_GFx_AS3_VM_MakeInternedNamespace_char {
 struct RefCounted_1420b7370;
 
 struct RefCounted_1420b73e0
@@ -8538,22 +8984,22 @@ struct Owner_1420b73e0
     void* unk10;
 };
 
-extern char string_2;
+extern char str_empty;
 
 RefCounted_1420b73e0* Scaleform_GFx_ASStringManager_CreateStringNode_char(void* manager, const char* name);
-void Scaleform_GFx_AS3_VM_MakeInternedNamespace_Scaleform_GFx_AS3_Abc_NamespaceKind_Scaleform_GFx_ASString(void*,void*,uint32_t,RefCounted_1420b7370**);
+void Scaleform_GFx_AS3_VM_MakeInternedNamespace_ASString(void*,void*,uint32_t,RefCounted_1420b7370**);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted_1420b7370*);
 
-void* Scaleform_GFx_AS3_VM_MakeInternedNamespace_Scaleform_GFx_AS3_Abc_NamespaceKind_char(Owner_1420b73e0* owner, void* arg, uint32_t flags, const char* name)
+void* Scaleform_GFx_AS3_VM_MakeInternedNamespace_char(Owner_1420b73e0* owner, void* arg, uint32_t flags, const char* name)
 {
     void* manager = *(void**)((uint8_t*)owner->unk10 + 0x208);
-    const char* resolvedName = name != 0 ? name : &string_2;
+    const char* resolvedName = name != 0 ? name : &str_empty;
 
     RefCounted_1420b73e0* object = Scaleform_GFx_ASStringManager_CreateStringNode_char(manager, resolvedName);
     RefCounted_1420b73e0* handle = object;
     ++object->refCount;
 
-    Scaleform_GFx_AS3_VM_MakeInternedNamespace_Scaleform_GFx_AS3_Abc_NamespaceKind_Scaleform_GFx_ASString((void*)owner, arg, flags, (RefCounted_1420b7370**)&handle);
+    Scaleform_GFx_AS3_VM_MakeInternedNamespace_ASString((void*)owner, arg, flags, (RefCounted_1420b7370**)&handle);
 
     RefCounted_1420b73e0* current = handle;
     if (--current->refCount == 0)
@@ -8561,13 +9007,13 @@ void* Scaleform_GFx_AS3_VM_MakeInternedNamespace_Scaleform_GFx_AS3_Abc_Namespace
 
     return arg;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VM_MakeInternedNamespace_Scaleform_GFx_AS3_Abc_NamespaceKind_char
+}   // namespace ns_Scaleform_GFx_AS3_VM_MakeInternedNamespace_char
 
 // @f4 0x1420b7770
 namespace ns_Scaleform_GFx_AS3_VMAbcFile_MakeInternedString {
 // src: PC_PDB_2019 0x1420b7770 (declaration types; members are read and written at byte offsets)
 
-uint8_t* Scaleform_GFx_ASStringManager_CreateStringNode_char_u_int64(uint8_t*, uint8_t*, uint64_t);
+uint8_t* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(uint8_t*, uint8_t*, uint64_t);
 void Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr(uint64_t, uint8_t*, uint64_t, uint32_t);
 
 uint8_t* Scaleform_GFx_AS3_VMAbcFile_MakeInternedString(uint8_t* self, uint8_t* a1, uint32_t a2)
@@ -8585,7 +9031,7 @@ uint8_t* Scaleform_GFx_AS3_VMAbcFile_MakeInternedString(uint8_t* self, uint8_t* 
     t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x10);
     t3 = *(uint64_t*)((uint8_t*)l18);
     t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x208);
-    r5 = Scaleform_GFx_ASStringManager_CreateStringNode_char_u_int64((uint8_t*)t4, (uint8_t*)t3, t1);
+    r5 = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2((uint8_t*)t4, (uint8_t*)t3, t1);
     *(uint32_t*)(r5 + 0x18) = (*(uint32_t*)(r5 + 0x18) + 1);
     *(uint64_t*)(a1) = (uint64_t)r5;
     return a1;
@@ -8593,7 +9039,7 @@ uint8_t* Scaleform_GFx_AS3_VMAbcFile_MakeInternedString(uint8_t* self, uint8_t* 
 }   // namespace ns_Scaleform_GFx_AS3_VMAbcFile_MakeInternedString
 
 // @f4 0x1420b77d0
-namespace ns_Scaleform_GFx_AS3_VM_MakeNamespace_AS3_All {
+namespace ns_Scaleform_GFx_AS3_VM_MakeNamespace_ASString {
 // src: PC_PDB_2019 0x1420b77d0
 namespace Scaleform {
 
@@ -8746,7 +9192,7 @@ Pickable<Instances::fl::Namespace> VM::MakeNamespace(Abc::NamespaceKind kind,
 }
 
 }}}
-}   // namespace ns_Scaleform_GFx_AS3_VM_MakeNamespace_AS3_All
+}   // namespace ns_Scaleform_GFx_AS3_VM_MakeNamespace_ASString
 
 // @f4 0x1420b7800
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_Prototype_MakeObject {
@@ -8989,7 +9435,7 @@ struct Object6
     void* m0; // +0x0
 };
 
-void* Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(void*, void*);
+void* Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void*, void*);
 
 void* Scaleform_GFx_AS3_VM_MakeObject(Object* apArg1, Object6* apArg2)
 {
@@ -9000,7 +9446,7 @@ void* Scaleform_GFx_AS3_VM_MakeObject(Object* apArg1, Object6* apArg2)
     void* result = value->mc8->m80->m30->vf10(value->mc8->m68, &tmp);
     if (result != 0)
     {
-        void* result2 = Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(result, value2);
+        void* result2 = Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(result, value2);
         apArg2->m0 = result2;
         return apArg2;
     }
@@ -9079,7 +9525,7 @@ struct Object8_1420b7920
 {
     void* m0;
 };
-void* Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(void*,Context_1420b7150*);
+void* Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void*,Context_1420b7150*);
 
 void* Scaleform_GFx_AS3_Class_MakePrototype(Object_1420b7920* apArg1, Object8_1420b7920* apArg2)
 {
@@ -9092,7 +9538,7 @@ void* Scaleform_GFx_AS3_Class_MakePrototype(Object_1420b7920* apArg1, Object8_14
     void* result = value2->m80->m30->unk50(value2->m68, &tmp);
     if (result != 0)
     {
-        void* result2 = Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(result, (Context_1420b7150*)value2);
+        void* result2 = Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(result, (Context_1420b7150*)value2);
         apArg2->m0 = result2;
         return apArg2;
     }
@@ -9364,7 +9810,7 @@ struct Object5
     void* m0; // +0x0
 };
 
-void* Scaleform_GFx_AS3_Instances_fl_XML_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(void*, Object2*);
+void* Scaleform_GFx_AS3_Instances_fl_XML_ctor_AS3_Obj_All(void*, Object2*);
 
 void* Scaleform_GFx_AS3_XMLSupportImpl_MakeXML(Object* apArg1, Object5* apArg2)
 {
@@ -9374,7 +9820,7 @@ void* Scaleform_GFx_AS3_XMLSupportImpl_MakeXML(Object* apArg1, Object5* apArg2)
     void* result2 = result->m80->m30->vf10(result->m68, &tmp);
     if (result2 != 0)
     {
-        void* result3 = Scaleform_GFx_AS3_Instances_fl_XML_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(result2, result);
+        void* result3 = Scaleform_GFx_AS3_Instances_fl_XML_ctor_AS3_Obj_All(result2, result);
         apArg2->m0 = result3;
         return apArg2;
     }
@@ -9536,8 +9982,8 @@ void Scaleform_Render_ImageDelegate_Map(Object* apArg1)
 
 // @f4 0x1420b7c10
 namespace ns_Scaleform_GFx_AS3_Tracer_MarkAllBlocks {
-extern int Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_u_char_u_int64(const unsigned char *, unsigned __int64 &);
-extern int Scaleform_GFx_AS3_Abc_ReadS24_unsigned_char_u_char_u_int64(const unsigned char *, unsigned __int64 &);
+extern int Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_uint64(const unsigned char *, unsigned __int64 &);
+extern int Scaleform_GFx_AS3_Abc_ReadS24_unsigned_char_uint64(const unsigned char *, unsigned __int64 &);
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -9564,9 +10010,9 @@ void Tracer::MarkAllBlocks() {
     int opcode = pCode[bcp++];
     const OpcodeInfo &info = Scaleform_GFx_AS3_Abc_Code_opcode_info[opcode];
     if (info.readsFirst)
-      Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_u_char_u_int64(pCode, bcp);
+      Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_uint64(pCode, bcp);
     if (info.readsSecond)
-      Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_u_char_u_int64(pCode, bcp);
+      Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_uint64(pCode, bcp);
     if ((info.readsFirst | info.readsSecond))
       continue;
     switch (opcode) {
@@ -9588,17 +10034,17 @@ void Tracer::MarkAllBlocks() {
     case 24:
     case 25:
     case 26: {
-      int delta = Scaleform_GFx_AS3_Abc_ReadS24_unsigned_char_u_char_u_int64(pCode, bcp);
+      int delta = Scaleform_GFx_AS3_Abc_ReadS24_unsigned_char_uint64(pCode, bcp);
       AddBlock(bcp);
       AddBlock(bcp + delta);
       break;
     }
     case 27: {
       unsigned __int64 start = bcp - 1;
-      AddBlock(start + Scaleform_GFx_AS3_Abc_ReadS24_unsigned_char_u_char_u_int64(pCode, bcp));
-      int last = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_u_char_u_int64(pCode, bcp);
+      AddBlock(start + Scaleform_GFx_AS3_Abc_ReadS24_unsigned_char_uint64(pCode, bcp));
+      int last = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_uint64(pCode, bcp);
       for (int i = 0; i <= last; ++i)
-        AddBlock(start + Scaleform_GFx_AS3_Abc_ReadS24_unsigned_char_u_char_u_int64(pCode, bcp));
+        AddBlock(start + Scaleform_GFx_AS3_Abc_ReadS24_unsigned_char_uint64(pCode, bcp));
       break;
     }
     case 36:
@@ -9606,16 +10052,16 @@ void Tracer::MarkAllBlocks() {
       break;
     case 239:
       ++bcp;
-      Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_u_char_u_int64(pCode, bcp);
+      Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_uint64(pCode, bcp);
       ++bcp;
-      Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_u_char_u_int64(pCode, bcp);
+      Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_uint64(pCode, bcp);
       break;
     default:
       switch (info.operandCount) {
       case 2:
-        Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_u_char_u_int64(pCode, bcp);
+        Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_uint64(pCode, bcp);
       case 1:
-        Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_u_char_u_int64(pCode, bcp);
+        Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_uint64(pCode, bcp);
       }
     }
   }
@@ -9641,7 +10087,7 @@ void Scaleform_GFx_AS3_RefCountBaseGC_328_MarkInCycleCall(Scaleform::GFx::AS3::R
 
 // @f4 0x1420b89e0
 namespace ns_Scaleform_GFx_AS3_Tracer_MergeLists {
-struct Value_1420b89e0
+struct Value
 {
     uint32_t kind;
     uint32_t* counter;
@@ -9649,25 +10095,25 @@ struct Value_1420b89e0
     void* unk18;
 };
 
-struct Array_1420b89e0
+struct Array
 {
-    Value_1420b89e0* data;
+    Value* data;
     uint64_t size;
     void* unk10;
     void* unk18;
 };
 
-struct State_1420b89e0
+struct State
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    Array_1420b89e0 array18;
-    Array_1420b89e0 array38;
-    Array_1420b89e0 array58;
+    Array array18;
+    Array array38;
+    Array array58;
 };
 
-struct Target_1420b89e0
+struct Target
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -9677,23 +10123,23 @@ struct Target_1420b89e0
     uint32_t refCount20;
 };
 
-struct CheckResult_1420b89e0
+struct CheckResult
 {
     uint8_t status;
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_AS3_All_23(void* array, uint64_t source, uint64_t count);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(void* array, uint64_t source, uint64_t count);
 
-CheckResult_1420b89e0* Scaleform_GFx_AS3_Tracer_MergeValues(void* context, bool* checkSize, uint64_t index,
-                                    State_1420b89e0* stateA, State_1420b89e0* stateB, int mergeSet);
+CheckResult* Scaleform_GFx_AS3_Tracer_MergeValues(void* context, bool* checkSize, uint64_t index,
+                                    State* stateA, State* stateB, int mergeSet);
 
 // src: PC_PDB_2019 0x1420b89e0
-bool* Scaleform_GFx_AS3_Tracer_MergeLists(void* context, bool* result, State_1420b89e0* stateA,
-                    State_1420b89e0* stateB, bool checkSize, int mergeSet)
+bool* Scaleform_GFx_AS3_Tracer_MergeLists(void* context, bool* result, State* stateA,
+                    State* stateB, bool checkSize, int mergeSet)
 {
     uint64_t index = 0;
 
-    Array_1420b89e0* first = 0;
+    Array* first = 0;
     switch (mergeSet)
     {
     case 0: first = &stateA->array38; break;
@@ -9701,7 +10147,7 @@ bool* Scaleform_GFx_AS3_Tracer_MergeLists(void* context, bool* result, State_142
     case 2: first = &stateA->array18; break;
     }
 
-    Array_1420b89e0* second = 0;
+    Array* second = 0;
     switch (mergeSet)
     {
     case 0: second = &stateB->array38; break;
@@ -9719,9 +10165,9 @@ bool* Scaleform_GFx_AS3_Tracer_MergeLists(void* context, bool* result, State_142
     {
         if (index >= first->size)
         {
-            Value_1420b89e0& value = second->data[index];
-            Scaleform_ArrayDataBase_ResizeNoConstruct_AS3_All_23(first, reinterpret_cast<uint64_t>(first->unk18), first->size + 1);
-            Value_1420b89e0* slot = &first->data[first->size - 1];
+            Value& value = second->data[index];
+            Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(first, reinterpret_cast<uint64_t>(first->unk18), first->size + 1);
+            Value* slot = &first->data[first->size - 1];
             if (slot)
             {
                 slot->kind = value.kind;
@@ -9745,7 +10191,7 @@ bool* Scaleform_GFx_AS3_Tracer_MergeLists(void* context, bool* result, State_142
                                 {
                                     if (type <= 17)
                                     {
-                                        Target_1420b89e0* target = (Target_1420b89e0*)value.unk18;
+                                        Target* target = (Target*)value.unk18;
                                         if (target)
                                         {
                                             uint32_t updatedCount = (target->refCount20 + 1) & 0x8fbfffff;
@@ -9755,7 +10201,7 @@ bool* Scaleform_GFx_AS3_Tracer_MergeLists(void* context, bool* result, State_142
                                 }
                                 else
                                 {
-                                    Target_1420b89e0* target = (Target_1420b89e0*)value.unk10;
+                                    Target* target = (Target*)value.unk10;
                                     if (target)
                                     {
                                         uint32_t updatedCount = (target->refCount20 + 1) & 0x8fbfffff;
@@ -9766,7 +10212,7 @@ bool* Scaleform_GFx_AS3_Tracer_MergeLists(void* context, bool* result, State_142
                         }
                         else
                         {
-                            ++((Target_1420b89e0*)value.unk10)->counter18;
+                            ++((Target*)value.unk10)->counter18;
                         }
                     }
                 }
@@ -9774,7 +10220,7 @@ bool* Scaleform_GFx_AS3_Tracer_MergeLists(void* context, bool* result, State_142
         }
         else
         {
-            CheckResult_1420b89e0* check = Scaleform_GFx_AS3_Tracer_MergeValues(context, &checkSize, index, stateA, stateB, mergeSet);
+            CheckResult* check = Scaleform_GFx_AS3_Tracer_MergeValues(context, &checkSize, index, stateA, stateB, mergeSet);
             if (check->status == 0)
             {
                 *result = false;
@@ -10176,7 +10622,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_MoveBranchInPlayList
 
 // @f4 0x1420b9260
-namespace ns_Scaleform_Render_ShapeDataFloatTempl_MoveTo_AS3_All {
+namespace ns_Scaleform_Render_ShapeDataFloatTempl_MoveTo_Array {
 namespace Scaleform {
 
 typedef unsigned char UByte;
@@ -10284,7 +10730,7 @@ void ShapeDataFloatTempl<Array<UByte, 2, ArrayDefaultPolicy> >::MoveTo(float x, 
 
 } // namespace Render
 } // namespace Scaleform
-}   // namespace ns_Scaleform_Render_ShapeDataFloatTempl_MoveTo_AS3_All
+}   // namespace ns_Scaleform_Render_ShapeDataFloatTempl_MoveTo_Array
 
 // @f4 0x1420b9380
 namespace ns_Scaleform_GFx_AS3_AvmSprite_MustBeInPlaylist {
@@ -10344,45 +10790,45 @@ bool Scaleform_GFx_AvmSpriteBase_MustBeInPlaylist()
 }   // namespace ns_Scaleform_GFx_AvmSpriteBase_MustBeInPlaylist
 
 // @f4 0x1420b93e0
-namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedArguments_void {
-// Scaleform_GFx_AS3_Abc_MethodInfo_NeedArguments_void: 7 bytes.
+namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedArguments_AS3_All {
+// Scaleform_GFx_AS3_Abc_MethodInfo_NeedArguments_AS3_All: 7 bytes.
 // Reads the Flags byte through the pointer and returns whether bit 0 (the
 // NEED_ARGUMENTS flag) is set.
-bool Scaleform_GFx_AS3_Abc_MethodInfo_NeedArguments_void(const unsigned char* flags)
+bool Scaleform_GFx_AS3_Abc_MethodInfo_NeedArguments_AS3_All(const unsigned char* flags)
 {
     return (*flags & 1) != 0;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedArguments_void
+}   // namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedArguments_AS3_All
 
 // @f4 0x1420b93f0
-namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedArguments_u_char {
+namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedArguments_uchar {
 // src: PC_PDB_2019 0x1420b93f0
-bool Scaleform_GFx_AS3_Abc_MethodInfo_NeedArguments_u_char(unsigned char flags)
+bool Scaleform_GFx_AS3_Abc_MethodInfo_NeedArguments_uchar(unsigned char flags)
 {
     return (flags & 1) != 0;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedArguments_u_char
+}   // namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedArguments_uchar
 
 // @f4 0x1420b9400
-namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedRest_void {
+namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedRest_AS3_All {
 struct Flags
 {
     uint8_t flags;
 };
 
-uint32_t Scaleform_GFx_AS3_Abc_MethodInfo_NeedRest_void(const Flags* self)
+uint32_t Scaleform_GFx_AS3_Abc_MethodInfo_NeedRest_AS3_All(const Flags* self)
 {
     return (self->flags >> 2) & 1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedRest_void
+}   // namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedRest_AS3_All
 
 // @f4 0x1420b9410
-namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedRest_u_char {
-uint32_t Scaleform_GFx_AS3_Abc_MethodInfo_NeedRest_u_char(uint8_t value)
+namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedRest_uchar {
+uint32_t Scaleform_GFx_AS3_Abc_MethodInfo_NeedRest_uchar(uint8_t value)
 {
     return (value >> 2) & 1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedRest_u_char
+}   // namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedRest_uchar
 
 // @f4 0x1420b9420
 namespace ns_Scaleform_GFx_AS3_FlashUI_NeedToCheckOpCode {
@@ -10424,7 +10870,7 @@ bool CallFrame::NeedToDiscardResult() const // src: PC_PDB_2019 0x1420b9430
 }   // namespace ns_Scaleform_GFx_AS3_CallFrame_NeedToDiscardResult
 
 // @f4 0x1420b9440
-namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedToSetDXNS_void {
+namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedToSetDXNS_AS3_All {
 namespace Scaleform
 {
 namespace GFx
@@ -10451,10 +10897,10 @@ bool Scaleform::GFx::AS3::Abc::MethodInfo::NeedToSetDXNS() const
 {
     return (Flags >> 6) & 1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedToSetDXNS_void
+}   // namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedToSetDXNS_AS3_All
 
 // @f4 0x1420b9450
-namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedToSetDXNS_u_char {
+namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedToSetDXNS_uchar {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc {
 class MethodInfo {
 public:
@@ -10467,7 +10913,7 @@ public:
 bool Scaleform::GFx::AS3::Abc::MethodInfo::NeedToSetDXNS(uint8_t flags) {
     return ((flags >> 6) & 1) != 0;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedToSetDXNS_u_char
+}   // namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedToSetDXNS_uchar
 
 // @f4 0x1420b9460
 namespace ns_Scaleform_GFx_AS3_VM_NeedToStepInto {
@@ -10809,8 +11255,8 @@ uint64_t Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(uin
 uint64_t
 Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateEventObject(int64_t a1,uint64_t a2,uint64_t a3,uint8_t a4,
              uint8_t a5);
-uint8_t Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_AS3_Obj_Events_All(uint64_t a1,int64_t a2,uint64_t a3);
-uint64_t Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_WillTrigger_Scaleform_GFx_ASString_bool(int64_t a1,int64_t *a2,char a3);
+uint8_t Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_fl_events(uint64_t a1,int64_t a2,uint64_t a3);
+uint64_t Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_WillTrigger(int64_t a1,int64_t *a2,char a3);
 
 void Scaleform_GFx_AS3_AvmTextField_NotifyChanged(int64_t a1)
 {
@@ -10828,13 +11274,13 @@ void Scaleform_GFx_AS3_AvmTextField_NotifyChanged(int64_t a1)
     u2 = u2 - 1;
   }
   if (u2 != 0) {
-    c1 = (char)(Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_WillTrigger_Scaleform_GFx_ASString_bool(u2,(int64_t *)(l3),0));
-    if ((c1 == '\0') && (c1 = (char)(Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_WillTrigger_Scaleform_GFx_ASString_bool(u2,(int64_t *)(l3),1)), c1 == '\0')) {
+    c1 = (char)(Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_WillTrigger(u2,(int64_t *)(l3),0));
+    if ((c1 == '\0') && (c1 = (char)(Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_WillTrigger(u2,(int64_t *)(l3),1)), c1 == '\0')) {
       return;
     }
     Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateEventObject(u2,(uint64_t)(&h8),l3,1,0);
     Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(h8 + 0x50,u2);
-    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_AS3_Obj_Events_All(u2,h8,*(uint64_t *)(a1 + -0x30));
+    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_fl_events(u2,h8,*(uint64_t *)(a1 + -0x30));
     if (((h8 != 0) && ((h8 & 1) == 0)) && ((*(uint32_t *)(h8 + 0x20) & 0x3fffff) != 0)) {
       *(uint32_t *)(h8 + 0x20) = *(uint32_t *)(h8 + 0x20) - 1;
       Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal();
@@ -13656,7 +14102,7 @@ void Scaleform_GFx_AS3_AvmTextField_OnEvent(void)
 
 // @f4 0x1420baa90
 namespace ns_Scaleform_GFx_AS3_AvmButton_OnEventLoad {
-void Scaleform_GFx_AS3_SPtr_SetPtr_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject(void* data, uint64_t size);
+void Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(void* data, uint64_t size);
 
 struct Object
 {
@@ -13672,14 +14118,14 @@ void Scaleform_GFx_AS3_AvmButton_OnEventLoad(Object* buffer)
         size = buffer->data;
     if (size & 1)
         --size;
-    Scaleform_GFx_AS3_SPtr_SetPtr_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject(&buffer->data, size);
+    Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(&buffer->data, size);
     buffer->size = 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmButton_OnEventLoad
 
 // @f4 0x1420baae0
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_OnEventLoad {
-extern void Scaleform_GFx_AS3_SPtr_SetPtr_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject(uint64_t, uint64_t);
+extern void Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_AvmDisplayObj_OnEventLoad(int64_t argument1)
 {
@@ -13692,7 +14138,7 @@ void Scaleform_GFx_AS3_AvmDisplayObj_OnEventLoad(int64_t argument1)
   if ((value1 & 1) != 0) {
     value1 = value1 - 1;
   }
-  Scaleform_GFx_AS3_SPtr_SetPtr_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject((uint64_t)(argument1 + 8), (uint64_t)(value1));
+  Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject((uint64_t)(argument1 + 8), (uint64_t)(value1));
   *(uint64_t *)(argument1 + 0x10) = 0;
   return;
 }
@@ -13700,7 +14146,7 @@ void Scaleform_GFx_AS3_AvmDisplayObj_OnEventLoad(int64_t argument1)
 
 // @f4 0x1420bab20
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_OnEventLoad {
-extern void Scaleform_GFx_AS3_SPtr_SetPtr_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject(uint64_t, uint64_t);
+extern void Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_AvmDisplayObjContainer_OnEventLoad(int64_t argument1)
 {
@@ -13713,7 +14159,7 @@ void Scaleform_GFx_AS3_AvmDisplayObjContainer_OnEventLoad(int64_t argument1)
   if ((value1 & 1) != 0) {
     value1 = value1 - 1;
   }
-  Scaleform_GFx_AS3_SPtr_SetPtr_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject((uint64_t)(argument1 + 8), (uint64_t)(value1));
+  Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject((uint64_t)(argument1 + 8), (uint64_t)(value1));
   *(uint64_t *)(argument1 + 0x10) = 0;
   return;
 }
@@ -13721,7 +14167,7 @@ void Scaleform_GFx_AS3_AvmDisplayObjContainer_OnEventLoad(int64_t argument1)
 
 // @f4 0x1420bab70
 namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_OnEventLoad {
-extern void Scaleform_GFx_AS3_SPtr_SetPtr_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject(uint64_t, uint64_t);
+extern void Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_AvmInteractiveObj_OnEventLoad(int64_t argument1)
 {
@@ -13734,7 +14180,7 @@ void Scaleform_GFx_AS3_AvmInteractiveObj_OnEventLoad(int64_t argument1)
   if ((value1 & 1) != 0) {
     value1 = value1 - 1;
   }
-  Scaleform_GFx_AS3_SPtr_SetPtr_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject((uint64_t)(argument1 + 8), (uint64_t)(value1));
+  Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject((uint64_t)(argument1 + 8), (uint64_t)(value1));
   *(uint64_t *)(argument1 + 0x10) = 0;
   return;
 }
@@ -13742,7 +14188,7 @@ void Scaleform_GFx_AS3_AvmInteractiveObj_OnEventLoad(int64_t argument1)
 
 // @f4 0x1420babc0
 namespace ns_Scaleform_GFx_AS3_AvmSprite_OnEventLoad {
-extern void Scaleform_GFx_AS3_SPtr_SetPtr_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject(uint64_t, uint64_t);
+extern void Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_AvmSprite_OnEventLoad(int64_t argument1)
 {
@@ -13755,7 +14201,7 @@ void Scaleform_GFx_AS3_AvmSprite_OnEventLoad(int64_t argument1)
   if ((value1 & 1) != 0) {
     value1 = value1 - 1;
   }
-  Scaleform_GFx_AS3_SPtr_SetPtr_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject((uint64_t)(argument1 + 8), (uint64_t)(value1));
+  Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject((uint64_t)(argument1 + 8), (uint64_t)(value1));
   *(uint64_t *)(argument1 + 0x10) = 0;
   return;
 }
@@ -13961,7 +14407,7 @@ struct AvmTextField : AvmInteractiveObj, AvmTextFieldBase
 extern void Scaleform_GFx_InteractiveObject_InsertToPlayListAfter(Scaleform::GFx::InteractiveObject* obj, Scaleform::GFx::InteractiveObject* after);
 extern void Scaleform_GFx_InteractiveObject_AddToPlayList(Scaleform::GFx::InteractiveObject* obj);
 extern void Scaleform_GFx_InteractiveObject_AddToOptimizedPlayList(Scaleform::GFx::InteractiveObject* obj);
-extern void Scaleform_GFx_AS3_SPtr_SetPtr_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject(uint64_t* slot, uint64_t ptr);
+extern void Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(uint64_t* slot, uint64_t ptr);
 
 static inline Scaleform::GFx::InteractiveObject* GetParentObj(Scaleform::GFx::DisplayObjContainer* parent)
 {
@@ -14002,7 +14448,7 @@ void Scaleform::GFx::AS3::AvmTextField::OnEventLoad()
         ptr = pAS3Obj;
     if ((ptr & 1) != 0)
         --ptr;
-    Scaleform_GFx_AS3_SPtr_SetPtr_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject(&pAS3Obj, ptr);
+    Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(&pAS3Obj, ptr);
     pAS3RawPtr = 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmTextField_OnEventLoad
@@ -14395,7 +14841,7 @@ public:
 };
 extern bool Scaleform_GFx_AS3_Abc_MethodBodyInfo_Exception_FindExceptionInfo(HandlerTable *, size_t, size_t &);
 extern ClassTraits *Scaleform_GFx_AS3_VM_GetClassTraits(VM *, Value *);
-extern ClassTraits *Scaleform_GFx_AS3_VM_Resolve2ClassTraits_Scaleform_GFx_AS3_VMFile_Scaleform_GFx_AS3_Abc_Multiname(VM *, VMFile *, Multiname *);
+extern ClassTraits *Scaleform_GFx_AS3_VM_Resolve2ClassTraits_VMFile(VM *, VMFile *, Multiname *);
 extern void Scaleform_GFx_AS3_ValueStack_PopReserved(ValueStack *, Value *, bool);
 extern void Scaleform_GFx_AS3_CallFrame_ClearScopeStack(CallFrame *);
 inline bool handles(ClassTraits *wanted, ClassTraits *t) {
@@ -14466,7 +14912,7 @@ int VM::OnException(size_t offset, CallFrame &cf) {
       ClassTraits *t = Scaleform_GFx_AS3_VM_GetClassTraits(this, &this->ExceptionObj);
       this->HandleException = false;
       ClassTraits *wanted =
-          Scaleform_GFx_AS3_VM_Resolve2ClassTraits_Scaleform_GFx_AS3_VMFile_Scaleform_GFx_AS3_Abc_Multiname(this, cf.file, &cf.file->pool->names[type]);
+          Scaleform_GFx_AS3_VM_Resolve2ClassTraits_VMFile(this, cf.file, &cf.file->pool->names[type]);
       this->HandleException = true;
       if (wanted) {
         if (handles(wanted, t)) {
@@ -14702,8 +15148,8 @@ struct Object3
 };
 
 extern Object* Scaleform_Memory_pGlobalHeap;
-extern unsigned char Scaleform_GFx_AS3_FrameCounter_vftable[];
-extern unsigned char Scaleform_GFx_AS3_FrameCounter_vftable_2[];
+extern unsigned char Scaleform_GFx_AS3_FrameCounter_vftable_RefCountBaseWeakSupport[];
+extern unsigned char Scaleform_GFx_AS3_FrameCounter_vftable_LogBase[];
 void* Scaleform_RefCountNTSImpl_Release(void*);
 void* Scaleform_GFx_InteractiveObject_ctor(Object3*, void*, void*, int, void*);
 void* Scaleform_GFx_InteractiveObject_AddToPlayList(Object3*);
@@ -14723,8 +15169,8 @@ void Scaleform_GFx_AS3_Stage_OnInsertionAsLevel(Object2* apArg1, int apArg2)
             void* value3 = apArg1->mb0;
             tmp2 = 0;
             Scaleform_GFx_InteractiveObject_ctor(result, value3, value2, 0, &tmp2);
-            result->m0 = Scaleform_GFx_AS3_FrameCounter_vftable;
-            result->m18 = Scaleform_GFx_AS3_FrameCounter_vftable_2;
+            result->m0 = Scaleform_GFx_AS3_FrameCounter_vftable_RefCountBaseWeakSupport;
+            result->m18 = Scaleform_GFx_AS3_FrameCounter_vftable_LogBase;
             (&result->md8)[0] = 0;
             value6 = result;
         }
@@ -14746,7 +15192,7 @@ void Scaleform_GFx_AS3_Stage_OnInsertionAsLevel(Object2* apArg1, int apArg2)
 // @f4 0x1420bbd30
 namespace ns_Scaleform_GFx_AS3_MovieRoot_OnKeyDown {
 extern "C" void Scaleform_RefCountNTSImpl_Release(void*);
-extern "C" void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_Scaleform_GFx_EventId_Scaleform_GFx_DisplayObject(void*, const void*, void*);
+extern "C" void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_EventId(void*, const void*, void*);
 extern "C" unsigned __int64 Scaleform_Memory_pGlobalHeap;
 
 struct WeakPtrProxy {
@@ -14904,7 +15350,7 @@ void Scaleform::GFx::AS3::MovieRoot::OnKeyDown(Scaleform::GFx::InteractiveObject
         }
         if (dispatcher != nullptr)
         {
-            Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_Scaleform_GFx_EventId_Scaleform_GFx_DisplayObject(dispatcher, &evt, focused);
+            Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_EventId(dispatcher, &evt, focused);
         }
     }
 
@@ -15110,7 +15556,7 @@ namespace ns_Scaleform_GFx_AS3_MovieRoot_OnKeyUp {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
 extern "C" void Scaleform_RefCountNTSImpl_Release(void*);
-extern "C" void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_Scaleform_GFx_EventId_Scaleform_GFx_DisplayObject(void*, const void*, void*);
+extern "C" void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_EventId(void*, const void*, void*);
 extern "C" unsigned __int64 Scaleform_Memory_pGlobalHeap;
 
 struct WeakPtrProxy {
@@ -15268,7 +15714,7 @@ void Scaleform::GFx::AS3::MovieRoot::OnKeyUp(Scaleform::GFx::InteractiveObject* 
         }
         if (dispatcher != nullptr)
         {
-            Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_Scaleform_GFx_EventId_Scaleform_GFx_DisplayObject(dispatcher, &evt, focused);
+            Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_EventId(dispatcher, &evt, focused);
         }
     }
 
@@ -15347,7 +15793,7 @@ struct Event {
 };
 struct DisplayObject;
 struct Dispatcher {
-    void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_Scaleform_GFx_EventId_Scaleform_GFx_DisplayObject(const Event&, DisplayObject*);
+    void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_EventId(const Event&, DisplayObject*);
 };
 struct AvmBase {
     virtual void slot0();
@@ -15381,7 +15827,7 @@ bool Scaleform::GFx::AS3::AvmButton::OnMouseEvent(const Event& event) {
             Dispatcher* target = object ? object : fallback;
             if (reinterpret_cast<uintptr_t>(target) & 1)
                 target = reinterpret_cast<Dispatcher*>(reinterpret_cast<uintptr_t>(target) - 1);
-            target->Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_Scaleform_GFx_EventId_Scaleform_GFx_DisplayObject(forwarded, display);
+            target->Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_EventId(forwarded, display);
         }
         return true;
     }
@@ -15540,2683 +15986,3 @@ void Scaleform_GFx_AS3_MovieRoot_OnNextFrame(Object* apArg1)
     Scaleform_GFx_AS3_EventChains_QueueEvents(&apArg1->m150, 2);
 }
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_OnNextFrame
-
-// @f4 0x1420bc880
-namespace ns_Scaleform_GFx_AS3_MovieRoot_OnOpCode {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool Scaleform_GFx_AS3_MovieRoot_OnOpCode()
-{
-    return false;
-}
-}   // namespace ns_Scaleform_GFx_AS3_MovieRoot_OnOpCode
-
-// @f4 0x1420bc890
-namespace ns_Scaleform_GFx_AS3_Tracer_OnOpCode {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool Scaleform_GFx_AS3_Tracer_OnOpCode()
-{
-    return false;
-}
-}   // namespace ns_Scaleform_GFx_AS3_Tracer_OnOpCode
-
-// @f4 0x1420bc8a0
-namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_OnRemoved {
-// src: PC_PDB_2019 0x1420bc8a0
-
-struct LocalObject {
-    uint8_t unk00[0x20];
-    uint32_t refCount;
-    uint8_t unk24[0x2c];
-    uint8_t unk50;
-};
-struct HandleObject {
-    uint8_t unk00[0x20];
-    uint32_t refCount;
-};
-struct Info {
-    uint8_t unk00[0xa8];
-    uint8_t flagA8;
-    uint8_t unkA9[0x2ff];
-    void* handler;
-};
-struct Session {
-    virtual void unk00(); virtual void unk08(); virtual void unk10();
-    virtual void unk18(); virtual void refresh();
-    uint8_t padding08[0x40];
-    Info* info;
-    uint8_t unk50[0x208];
-    uint8_t arg258;
-    uint8_t unk259[7];
-    uint8_t arg260;
-};
-struct Context {
-    uint8_t unk00[0x20];
-    Session* session;
-};
-namespace Scaleform { namespace GFx { namespace AS3 {
-class AvmDisplayObj {
-    virtual void unk00(); virtual void unk08(); virtual void unk10();
-    virtual void unk18(); virtual void unk20(); virtual void unk28();
-    virtual void unk30(); virtual void unk38(); virtual void unk40();
-    virtual void unk48(); virtual void unk50(); virtual void unk58();
-    virtual void unk60(); virtual void unk68(); virtual void unk70();
-    virtual void unk78(); virtual void unk80(); virtual void unk88();
-    virtual void handleLocal(LocalObject*, bool);
-    uintptr_t currentHandle;
-    uintptr_t nextHandle;
-    Context* context;
-public:
-    virtual void OnRemoved(bool flag);
-};
-}}}
-
-void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateEventObject(HandleObject*, LocalObject**, uint8_t*, bool, bool);
-void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(void*, HandleObject*);
-void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_AS3_Obj_Events_All(HandleObject*, LocalObject*, Context*);
-bool Scaleform_GFx_AS3_AvmDisplayObj_IsStageAccessible(Scaleform::GFx::AS3::AvmDisplayObj*);
-void Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateEventObject(void*, LocalObject**, uint8_t*, bool, bool);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal();
-
-static inline void ReleaseLocal(LocalObject* object)
-{
-    if (!object) return;
-    if ((uintptr_t)object & 1) return;
-    uint32_t count = object->refCount;
-    if (count & 0x3fffff) { --object->refCount; Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(); }
-}
-static inline void ReleaseHandle(HandleObject* object)
-{
-    uint32_t count = object->refCount;
-    if (count & 0x3fffff) { --object->refCount; Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(); }
-}
-
-void Scaleform::GFx::AS3::AvmDisplayObj::OnRemoved(bool flag)
-{
-    AvmDisplayObj* owner = this;
-    // Handle before name buffer: matches target's rbx-handle / rdi-this allocation.
-    struct HV { uintptr_t v; } h = { owner->nextHandle };
-    uint8_t* firstBuffer = &owner->context->session->arg258;
-    bool useFlag = flag;
-
-    if (!h.v) h.v = owner->currentHandle;
-    if (h.v & 1) --h.v;
-
-    if (h.v) {
-        HandleObject* target = reinterpret_cast<HandleObject*>(h.v);
-        LocalObject* local;
-        Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateEventObject(target, &local, firstBuffer, true, false);
-        Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(&local->unk50, target);
-        Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_AS3_Obj_Events_All(target, local, owner->context);
-        ReleaseLocal(local);
-    }
-
-    if (Scaleform_GFx_AS3_AvmDisplayObj_IsStageAccessible(owner)) {
-        owner->context->session->refresh();
-        Session* active = owner->context->session;
-        if (active->info->flagA8 == 0) {
-            active->refresh();
-            LocalObject* local;
-            Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateEventObject(active->info->handler, &local, &active->arg260, false, false);
-            owner->handleLocal(local, !useFlag);
-            ReleaseLocal(local);
-        }
-    }
-
-    owner->nextHandle = h.v;
-    uintptr_t* pCurrent = &owner->currentHandle;
-    uintptr_t old = *pCurrent;
-    if (old) {
-        if (old & 1) { *pCurrent = old - 1; }
-        else { ReleaseHandle(reinterpret_cast<HandleObject*>(old)); }
-        *pCurrent = 0;
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_OnRemoved
-
-// @f4 0x1420bca40
-namespace ns_Scaleform_GFx_AS3_AvmTextField_OnScroll {
-namespace Scaleform
-{
-namespace GFx
-{
-
-class ASString
-{
-public:
-    void* node;
-};
-
-class DisplayObject
-{
-public:
-    uint64_t vtable;
-    uint64_t refCount;
-    uint64_t parent;
-    uint64_t flags;
-    uint8_t* asRoot;
-};
-
-namespace AS3
-{
-
-template <int Stat>
-class RefCountBaseGC
-{
-private:
-    void ReleaseInternal() const;
-
-public:
-    void Release() const
-    {
-        uint32_t rc = refCount;
-        if (rc & 0x3fffff)
-        {
-            const_cast<RefCountBaseGC*>(this)->refCount = rc - 1;
-            ReleaseInternal();
-        }
-    }
-
-    uint64_t vtable;
-    uint64_t next;
-    uint64_t prev;
-    uint64_t rcc;
-    uint32_t refCount;
-    uint32_t gcFlags;
-};
-
-template <typename T>
-class SPtr
-{
-public:
-    SPtr& SetPtr(T* ptr);
-
-    T* pObject;
-};
-
-namespace Instances
-{
-namespace fl
-{
-class Object : public RefCountBaseGC<328>
-{
-public:
-    uint64_t traits;
-    uint64_t dynamicAttrs;
-};
-}
-
-namespace fl_events
-{
-class Event : public fl::Object
-{
-public:
-    uint64_t eventType;
-    uint64_t currentTarget;
-    uint64_t phase;
-    SPtr<fl::Object> target;
-};
-
-class EventDispatcher : public fl::Object
-{
-public:
-    bool HasEventHandler(const ASString& type, bool useCapture) const;
-    SPtr<Event> CreateEventObject(const ASString& type, bool bubbles, bool cancelable);
-    bool Dispatch(Event* evt, DisplayObject* dispObj);
-};
-}
-}
-
-class AvmTextField
-{
-public:
-    virtual void OnScroll();
-};
-
-// src: PC_PDB_2019 0x1420bca40
-void AvmTextField::OnScroll()
-{
-    uint8_t* asRoot = (*(DisplayObject**)((uint8_t*)this - 0x30))->asRoot;
-    const ASString& scrollName = *(const ASString*)(asRoot + 0x360);
-    Instances::fl_events::EventDispatcher* dispatcher =
-        *(Instances::fl_events::EventDispatcher**)((uint8_t*)this - 0x38);
-
-    if (!dispatcher)
-        dispatcher = *(Instances::fl_events::EventDispatcher**)((uint8_t*)this - 0x40);
-    if ((uintptr_t)dispatcher & 1)
-        dispatcher = (Instances::fl_events::EventDispatcher*)((uintptr_t)dispatcher - 1);
-    if (!dispatcher)
-        return;
-
-    if (!dispatcher->HasEventHandler(scrollName, false))
-        return;
-
-    SPtr<Instances::fl_events::Event> evt = dispatcher->CreateEventObject(scrollName, true, false);
-    evt.pObject->target.SetPtr(dispatcher);
-    dispatcher->Dispatch(evt.pObject, *(DisplayObject**)((uint8_t*)this - 0x30));
-
-    Instances::fl_events::Event* eventObj = evt.pObject;
-    if (eventObj && !((uintptr_t)eventObj & 1))
-        eventObj->Release();
-}
-
-}
-}
-}
-}   // namespace ns_Scaleform_GFx_AS3_AvmTextField_OnScroll
-
-// @f4 0x1420bcb00
-namespace ns_Scaleform_GFx_AS3_AvmButton_OnUnloading {
-// Constant affirmative answer for the interior-cell world location query.
-bool Scaleform_GFx_AS3_AvmButton_OnUnloading()
-{
-    return true;
-}
-}   // namespace ns_Scaleform_GFx_AS3_AvmButton_OnUnloading
-
-// @f4 0x1420bcb20
-namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_OnUnloading {
-// src: PDB 1.10.155 (function name and parameter name)
-// src: PDB 1.10.155 (class, struct, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
-namespace Scaleform
-{
-// src: PDB 1.10.155 (struct)
-struct AllocInfo;
-
-// src: PDB 1.10.155 (class and its first slots)
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void CreateArena(size_t, void*) = 0;
-    virtual void DestroyArena(size_t) = 0;
-    virtual bool ArenaIsEmpty(size_t) = 0;
-    virtual MemoryHeap* CreateHeap(const char*, const void*) = 0;
-    virtual void SetLimitHandler(void*) = 0;
-    virtual void SetLimit(size_t) = 0;
-    virtual void AddRef() = 0;
-    virtual void Release() = 0;
-    virtual void* Alloc(size_t, const AllocInfo*) = 0;
-    virtual void* Alloc(size_t, size_t, const AllocInfo*) = 0;
-    virtual void* Realloc(void*, size_t) = 0;
-    virtual void Free(void*) = 0;
-};
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap (src: PDB 1.10.155)
-
-// src: PDB 1.10.155 (Alloc, AllocInHeap, Free)
-class Memory
-{
-public:
-    static void* Alloc(size_t size, size_t alignment) { return Scaleform_Memory_pGlobalHeap->Alloc(size, alignment, 0); }
-    static void* AllocInHeap(MemoryHeap* heap, size_t size, size_t alignment) { return heap->Alloc(size, alignment, 0); }
-    static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
-};
-
-// src: PDB 1.10.155 (class template and its delete operator)
-template <int Tag>
-class NewOverrideBase
-{
-public:
-    static void operator delete(void* ptr) { Memory::Free(ptr); }
-};
-
-// src: PDB 1.10.155 (class template, members pObject and Owner, GetPtr)
-template <class Owned>
-class AutoPtr
-{
-public:
-    Owned* GetPtr() const { return pObject; }
-
-private:
-    Owned* pObject;
-    bool Owner;
-};
-
-// src: PDB 1.10.155 (class template, member pObject, the constructors, the destructor, the assignments,
-// operator->, the conversion to a pointer, GetPtr)
-template <class Held>
-class Ptr
-{
-public:
-    Ptr() : pObject(0) {}
-    Ptr(Held* pobj)
-    {
-        if (pobj)
-            pobj->AddRef();
-        pObject = pobj;
-    }
-    ~Ptr()
-    {
-        if (pObject)
-            pObject->Release();
-    }
-
-    const Ptr& operator=(Held* psrc)
-    {
-        if (psrc)
-            psrc->AddRef();
-        if (pObject)
-            pObject->Release();
-        pObject = psrc;
-        return *this;
-    }
-
-    Held* operator->() const { return pObject; }
-    operator Held*() const { return pObject; }
-    Held* GetPtr() const { return pObject; }
-
-protected:
-    Held* pObject;
-};
-
-class String;
-
-template <class Picked>
-class Pickable;
-
-// src: PDB 1.10.155 (class, member States, the constructor from a byte, IsShiftPressed); the shift bit is
-// 1 (a literal, the PDB lacks the enumerator)
-class KeyModifiers
-{
-public:
-    KeyModifiers() : States(0) {}
-    // the initialized bit is 0x80 (a literal, the PDB lacks the enumerator)
-    KeyModifiers(unsigned char st) : States(static_cast<unsigned char>(st | 0x80)) {}
-
-    bool IsShiftPressed() const { return (States & 1) != 0; }
-
-    unsigned char States;
-};
-
-// src: PDB 1.10.155 (class, the count of the objects that are not shared between threads)
-class RefCountNTSImplCore
-{
-protected:
-    mutable int RefCount;
-
-public:
-    virtual ~RefCountNTSImplCore();
-};
-
-// src: PDB 1.10.155 (class, base, AddRef, Release)
-class RefCountNTSImpl : public RefCountNTSImplCore
-{
-public:
-    void AddRef() const { ++RefCount; }
-    void Release() const;
-};
-
-class WeakPtrProxy;
-
-// src: PDB 1.10.155 (class, base, member pWeakProxy)
-class RefCountWeakSupportImpl : public RefCountNTSImpl
-{
-protected:
-    mutable WeakPtrProxy* pWeakProxy;
-
-public:
-    virtual ~RefCountWeakSupportImpl();
-};
-
-// src: PDB 1.10.155 (class, the reference count with its virtual destructor)
-class RefCountImplCore
-{
-public:
-    virtual ~RefCountImplCore();
-
-protected:
-    volatile int RefCount;
-};
-
-// src: PDB 1.10.155 (class, base, AddRef, Release)
-class RefCountImpl : public RefCountImplCore
-{
-public:
-    void AddRef();
-    void Release();
-};
-
-// src: PDB 1.10.155 (class template, base)
-template <class ParentT, int StatTag>
-class RefCountBaseStatImpl : public ParentT
-{
-};
-
-// src: PDB 1.10.155 (class template, base)
-template <class Subject, int StatTag>
-class RefCountBase : public RefCountBaseStatImpl<RefCountImpl, StatTag>
-{
-};
-
-// src: PDB 1.10.155 (class template, base)
-template <class Subject, int StatTag>
-class RefCountBaseWeakSupport : public RefCountBaseStatImpl<RefCountWeakSupportImpl, StatTag>
-{
-};
-
-namespace GFx
-{
-class ASStringManager;
-class ASString;
-
-// src: PDB 1.10.155 (struct, members, AddRef, Release, ReleaseNode)
-struct ASStringNode
-{
-    void AddRef() { ++RefCount; }
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-    void ReleaseNode();
-
-    const char* pData;
-    ASStringManager* pManager;
-    ASStringNode* pLower;
-    unsigned long RefCount;
-    unsigned long HashFlags;
-    unsigned int Size;
-};
-
-// src: PDB 1.10.155 (class, members EmptyStringNode and NullStringNode, GetNullStringNode)
-class ASStringManager
-{
-public:
-    ASStringNode* GetNullStringNode() { return &NullStringNode; }
-
-    ASStringNode* CreateConstStringNode(const char* pstr, size_t length, unsigned long stringFlags);
-    ASStringNode* CreateStringNode(const char* pstr, size_t length);
-    inline ASString CreateConstString(const char* pstr);
-    inline ASString CreateString(const char* pstr, size_t length);
-
-    unsigned char unknown000[0x40];
-    ASStringNode EmptyStringNode;
-    ASStringNode NullStringNode;
-    unsigned char unknown090[0x10];
-};
-
-class ASString;
-
-// src: PDB 1.10.155 (struct, member pNode)
-struct ASStringNodeHolder
-{
-    ASStringNodeHolder(ASStringNode* pnode = 0) : pNode(pnode) {}
-
-    ASStringNode* pNode;
-};
-
-// src: PDB 1.10.155 (class, base, GetNode, GetManager, IsNull, GetSize, IsEmpty, operator[], SubstringNode)
-class ASConstString : protected ASStringNodeHolder
-{
-public:
-    explicit ASConstString(ASStringNode* node) : ASStringNodeHolder(node) {}
-
-    ASStringNode* GetNode() const { return pNode; }
-    ASStringManager* GetManager() const { return pNode->pManager; }
-    bool IsNull() const { return pNode == GetManager()->GetNullStringNode(); }
-    unsigned int GetSize() const { return pNode->Size; }
-    bool IsEmpty() const { return GetSize() == 0; }
-    char operator[](unsigned int index) const { return pNode->pData[index]; }
-    bool operator==(const char* str) const { return strcmp(pNode->pData, str) == 0; }
-
-    ASStringNode* SubstringNode(int start, int end) const;
-};
-
-// src: PDB 1.10.155 (class, base, the constructors from a node and from another string, the destructor, Substring)
-class ASString : public ASConstString
-{
-public:
-    explicit ASString(ASStringNode* node) : ASConstString(node) { pNode->AddRef(); }
-    ASString(const ASString& other) : ASConstString(other.pNode) { pNode->AddRef(); }
-    ~ASString() { pNode->Release(); }
-
-    ASString Substring(int start, int end) const { return ASString(SubstringNode(start, end)); }
-};
-
-// the manager's creators, once the string class is complete
-// src: PC_PDB_2019 0x14208a080 (function name)
-inline ASString ASStringManager::CreateConstString(const char* pstr)
-{
-    return ASString(CreateConstStringNode(pstr, strlen(pstr), 0));
-}
-
-// src: PDB 1.10.155 (CreateString and its parameters)
-inline ASString ASStringManager::CreateString(const char* pstr, size_t length)
-{
-    return ASString(CreateStringNode(pstr, length));
-}
-
-// src: PDB 1.10.155 (class template, members Builtins, pStringManager and pStaticStrings, GetBuiltinNodeHolder,
-// GetBuiltin)
-template <class Builtin, unsigned int Count>
-class ASStringBuiltinManagerT
-{
-public:
-    const ASStringNodeHolder& GetBuiltinNodeHolder(Builtin type) const { return Builtins[type]; }
-
-    // a built-in node holder read as the string it holds
-    const ASString& GetBuiltin(Builtin type) const
-    {
-        return (const ASString&)GetBuiltinNodeHolder(type);
-    }
-
-    ASStringNodeHolder Builtins[Count];
-    ASStringManager* pStringManager;
-    const char** pStaticStrings;
-};
-
-class MovieImpl;
-
-// src: PDB 1.10.155 (class, base, member pMovieImpl, the first five slots, slot 60 GetStringManager, CheckAvm,
-// GetMovieImpl); the members after pMovieImpl are one gap; the library forces GetMovieImpl inline; the slots
-// this function does not call are named by their vtable offsets
-class ASMovieRootBase : public RefCountBase<ASMovieRootBase, 327>
-{
-public:
-    virtual ~ASMovieRootBase();
-    virtual void SetMovie(MovieImpl*);
-    virtual void AdvanceFrame(bool) = 0;
-    virtual void ChangeMouseCursorType(unsigned int, unsigned int) = 0;
-    virtual bool CheckAvm() = 0;
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void unknown1a0();
-    virtual void unknown1a8();
-    virtual void unknown1b0();
-    virtual void unknown1b8();
-    virtual void unknown1c0();
-    virtual void unknown1c8();
-    virtual void unknown1d0();
-    virtual void unknown1d8();
-    virtual ASStringManager* GetStringManager() const = 0;
-
-    __forceinline MovieImpl* GetMovieImpl() const { return pMovieImpl; }
-
-protected:
-    MovieImpl* pMovieImpl;
-    unsigned char unknown018[0x10];
-};
-
-// src: PDB 1.10.155 (class, member pASMovieRoot, GetStringManager); the members before it are one gap
-class MovieImpl
-{
-public:
-    ASStringManager* GetStringManager() { return pASMovieRoot->GetStringManager(); }
-
-private:
-    unsigned char unknown000[0x18];
-    ASMovieRootBase* pASMovieRoot;
-};
-
-class InteractiveObject;
-class AvmDisplayObjBase;
-class EventId;
-class AvmInteractiveObjBase;
-class AvmSpriteBase;
-class AvmButtonBase;
-class AvmTextFieldBase;
-class AvmDisplayObjContainerBase;
-
-// src: PDB 1.10.155 (class template, slot 0)
-template <class Owner>
-class LogBase
-{
-public:
-    virtual ~LogBase();
-};
-
-// src: PDB 1.10.155 (enumeration and its enumerators)
-enum FocusMovedType
-{
-    GFx_FocusMovedByKeyboard = 2
-};
-
-// src: PDB 1.10.155 (struct, members PrevKeyCode, KeyCode, KeyboardIndex, KeysState, ManualFocus,
-// InclFocusEnabled and Initialized); the members before them are one gap
-struct ProcessFocusKeyInfo
-{
-    unsigned char unknown000[0x30];
-    unsigned long PrevKeyCode;
-    unsigned long KeyCode;
-    unsigned char KeyboardIndex;
-    unsigned char KeysState;
-    bool ManualFocus;
-    bool InclFocusEnabled;
-    bool Initialized;
-    unsigned char unknown03d[3];
-};
-
-// src: PDB 1.10.155 (class, enumerators IdCode, members Id, WcharCode, KeyCode, TouchID, RollOverCnt,
-// ControllerIndex, KeysState and MouseWheelDelta, the constructors and the assignment)
-class EventId
-{
-public:
-    enum IdCode
-    {
-        Event_Removed = 0x1000010
-    };
-
-    EventId() : Id(0), WcharCode(0), KeyCode(0), AsciiCode(0), RollOverCnt(0), MouseWheelDelta(0) { ControllerIndex = -1; }
-    EventId(unsigned long id)
-        : Id(id), WcharCode(0), KeyCode(0), AsciiCode(0), RollOverCnt(0), MouseWheelDelta(0)
-    {
-        ControllerIndex = -1;
-    }
-
-    EventId& operator=(const EventId& o)
-    {
-        Id = o.Id;
-        WcharCode = o.WcharCode;
-        KeyCode = o.KeyCode;
-        AsciiCode = o.AsciiCode;
-        RollOverCnt = o.RollOverCnt;
-        ControllerIndex = o.ControllerIndex;
-        KeysState = o.KeysState;
-        MouseWheelDelta = o.MouseWheelDelta;
-        return *this;
-    }
-
-    unsigned long Id;
-    unsigned long WcharCode;
-    unsigned long KeyCode;
-    union
-    {
-        unsigned char AsciiCode;
-        unsigned int TouchID;
-    };
-    unsigned char RollOverCnt;
-    char ControllerIndex;
-    KeyModifiers KeysState;
-    char MouseWheelDelta;
-};
-
-// src: PDB 1.10.155 (class, bases, members pASRoot, pParent and Flags, the interactive-object flag mask, the slot
-// GetVisible, GetParent, GetASMovieRoot, IsInteractiveObject); the other members are gaps
-class DisplayObjectBase : public RefCountBaseWeakSupport<DisplayObjectBase, 322>, public LogBase<DisplayObjectBase>
-{
-protected:
-    enum FlagMasks
-    {
-        Mask_InteractiveObject = 0x80
-    };
-
-public:
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknownVirtual028();
-    virtual void unknownVirtual030();
-    virtual void unknown038();
-    virtual void unknownVirtual040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void unknown1a0();
-    virtual void unknown1a8();
-    virtual void unknown1b0();
-    virtual void unknown1b8();
-    virtual void unknown1c0();
-    virtual void unknown1c8();
-    virtual void unknown1d0();
-    virtual bool GetVisible() const;
-    virtual void unknown1e0();
-    virtual void unknown1e8();
-    virtual void unknown1f0();
-    virtual void unknown1f8();
-    virtual void unknown200();
-    virtual void unknown208();
-    virtual void unknown210();
-    virtual void unknown218();
-    virtual void unknown220();
-    virtual void unknown228();
-    virtual void unknown230();
-    virtual void unknown238();
-    virtual void unknown240();
-    virtual void unknown248();
-    virtual void unknown250();
-    virtual void unknown258();
-    virtual void unknown260();
-    virtual void unknown268();
-    virtual void unknown270();
-    virtual void unknown278();
-    virtual void unknown280();
-    virtual void unknown288();
-
-    InteractiveObject* GetParent() const { return pParent; }
-
-    bool IsInteractiveObject() const
-    {
-        return (Flags & Mask_InteractiveObject) != 0;
-    }
-
-    ASMovieRootBase* GetASMovieRoot() const { return pASRoot; }
-    void SetDepth(int d) { Depth = d; }
-
-    // the Avm object sits AvmObjOffset 32-bit words into the display object
-    AvmDisplayObjBase* GetAvmObjImpl()
-    {
-        return reinterpret_cast<AvmDisplayObjBase*>(reinterpret_cast<unsigned long*>(this) + AvmObjOffset);
-    }
-
-protected:
-    ASMovieRootBase* pASRoot;
-    unsigned char unknown028[4];
-    int Depth;
-    unsigned char unknown030[8];
-    InteractiveObject* pParent;
-    unsigned char unknown040[0x2a];
-    unsigned short Flags;
-    unsigned char BlendMode;
-    unsigned char AvmObjOffset;
-    unsigned char unknown06e[2];
-};
-
-// src: PDB 1.10.155 (class, base, its slots, GetMovieImpl); the members are one gap
-class DisplayObject : public DisplayObjectBase
-{
-public:
-    virtual void unknown290();
-    virtual void unknown298();
-    virtual void unknown2a0();
-
-    MovieImpl* GetMovieImpl() const { return pASRoot->GetMovieImpl(); }
-
-    unsigned char unknown070[0x20];
-};
-
-// src: PDB 1.10.155 (class, base, member Flags, slots, CheckAdvanceStatus, PropagateNoAdvanceGlobalFlag, the
-// enumerators of the advance and play-list flags, their accessors, AddToOptimizedPlayList, ModifyOptimizedPlayList);
-// the other members are gaps
-class InteractiveObject : public DisplayObject
-{
-public:
-    // src: PDB 1.10.155 (enumeration FocusEventType and its enumerators)
-    enum FocusEventType
-    {
-        KillFocus = 0,
-        SetFocus = 1
-    };
-
-    enum FlagMasks
-    {
-        Mask_NoAdvanceGlobal = 8,
-        Mask_OptAdvList = 0x200000,
-        Mask_MarkedToRemoveFromOptAdvList = 0x400000
-    };
-
-    virtual void unknown2a8();
-    virtual void unknown2b0();
-    virtual void unknown2b8();
-    virtual void unknown2c0();
-    virtual void unknown2c8();
-    virtual void unknown2d0();
-    virtual void unknown2d8();
-    virtual void unknown2e0();
-    virtual void unknown2e8();
-    virtual void unknown2f0();
-    virtual void unknown2f8();
-    virtual void unknown300();
-    virtual void unknown308();
-    virtual void unknown310();
-    virtual void unknown318();
-    virtual void unknown320();
-    virtual void unknown328();
-    virtual void unknown330();
-    virtual int CheckAdvanceStatus(bool);
-    virtual void PropagateNoAdvanceGlobalFlag();
-
-    void SetNoAdvanceGlobalFlag(bool v = true) { (v) ? Flags |= Mask_NoAdvanceGlobal : Flags &= (~Mask_NoAdvanceGlobal); }
-    bool IsNoAdvanceGlobalFlagSet() const { return (Flags & Mask_NoAdvanceGlobal) != 0; }
-
-    bool IsOptAdvListFlagSet() const { return (Flags & Mask_OptAdvList) != 0; }
-    void MarkToRemoveFromOptimizedPlayList() { Flags |= Mask_MarkedToRemoveFromOptAdvList; }
-    bool IsMarkedToRemoveFromOptimizedPlayList() const { return (Flags & Mask_MarkedToRemoveFromOptAdvList) != 0; }
-
-    // the object enters or leaves the optimized play list as its advance status says
-    void ModifyOptimizedPlayList()
-    {
-        switch (CheckAdvanceStatus(IsOptAdvListFlagSet() && !IsMarkedToRemoveFromOptimizedPlayList()))
-        {
-        case 1:
-            AddToOptimizedPlayList();
-            break;
-        case -1:
-            MarkToRemoveFromOptimizedPlayList();
-            break;
-        }
-    }
-
-    void AddToOptimizedPlayList();
-
-protected:
-    unsigned char unknown090[0x28];
-    unsigned long Flags;
-    unsigned char unknown0bc[0x1c];
-};
-
-// src: PDB 1.10.155 (class, the first twelve slots)
-class AvmDisplayObjBase
-{
-public:
-    virtual ~AvmDisplayObjBase();
-    virtual AvmInteractiveObjBase* ToAvmInteractiveObjBase() = 0;
-    virtual AvmSpriteBase* ToAvmSpriteBase() = 0;
-    virtual AvmButtonBase* ToAvmButttonBase() = 0;
-    virtual AvmTextFieldBase* ToAvmTextFieldBase() = 0;
-    virtual AvmDisplayObjContainerBase* ToAvmDispContainerBase() = 0;
-    virtual const char* GetAbsolutePath(String*) const = 0;
-    virtual bool HasEventHandler(const EventId&) const = 0;
-    virtual bool OnEvent(const EventId&) = 0;
-    virtual void OnEventLoad() = 0;
-    virtual void OnEventUnload() = 0;
-    virtual bool OnUnloading(bool) = 0;
-};
-
-// src: PDB 1.10.155 (class, base, virtual slots ActsAsButton to IsTabable); the slots this function does not
-// call are named by their vtable offsets
-class AvmInteractiveObjBase : public AvmDisplayObjBase
-{
-public:
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void OnFocus(InteractiveObject::FocusEventType, InteractiveObject*, unsigned int, FocusMovedType) = 0;
-};
-
-namespace AS3
-{
-class VMAppDomain;
-
-template <int Id>
-class RefCountCollector;
-
-class ASRefCountCollector;
-class STPtr;
-class Value;
-
-template <class Pointee>
-class SPtr;
-
-// src: PDB 1.10.155 (class template, base, member RefCount, the first slots, AddRef, Release, ReleaseInternal,
-// the States enumerators); the reference count is the low 22 bits, the state bits are 28 to 30 and the
-// to-be-finalized flag is 0x400000 (literals, the PDB lacks the enumerators); the collector links before it are
-// one gap; the access and friend lines are the library's
-template <int Id>
-class RefCountBaseGC : public NewOverrideBase<Id>
-{
-    friend class RefCountCollector<Id>;
-    friend class ASRefCountCollector;
-    friend class Value;
-    friend class STPtr;
-    template <class Pointee>
-    friend class SPtr;
-    template <class Pointee>
-    friend class APtr;
-    template <class Picked>
-    friend class Scaleform::Pickable;
-
-private:
-    enum States
-    {
-        State_InUse,
-        State_InCycle,
-        State_Garbage,
-        State_Root,
-        State_Removed,
-        State_TempInUse
-    };
-
-    unsigned char unknown008[0x18];
-    mutable unsigned long RefCount;
-
-    void Increment() const { ++RefCount; }
-    unsigned Decrement() const { return --RefCount & 0x3fffffu; }
-
-    virtual void ForEachChild_GC(RefCountCollector<Id>*, void (*)(RefCountCollector<Id>*, const RefCountBaseGC<Id>**)) const = 0;
-
-    bool IsRefCntZero() const { return (RefCount & 0x3fffffu) == 0; }
-    void SetState(States newState) const { RefCount = (RefCount & ~(7u << 28)) | ((newState & 7u) << 28); }
-    void ReleaseInternal() const;
-
-protected:
-    virtual ~RefCountBaseGC();
-    virtual void Finalize_GC();
-
-private:
-    void AddRef() const
-    {
-        Increment();
-        SetState(State_InUse);
-        RefCount &= ~0x400000u;
-    }
-
-    void Release() const;
-};
-
-// src: PC_PDB_2019 0x1420c5aa0 (function name; kept copy); defined after its class, as the library's header does
-template <int Id>
-inline void RefCountBaseGC<Id>::Release() const
-{
-    if (IsRefCntZero())
-        return;
-
-    Decrement();
-    ReleaseInternal();
-}
-
-// src: PDB 1.10.155 (class, base)
-class GASRefCountBase : public RefCountBaseGC<328>
-{
-};
-
-// src: PDB 1.10.155 (class template, member pObject, the assignment from a pointer, the conversion to a pointer,
-// operator*, operator->, GetPtr, SetPtr, the destructor); a pointer with its low bit set holds no reference
-template <class Pointee>
-class SPtr
-{
-public:
-    ~SPtr() { Release(); }
-
-    SPtr& operator=(Pointee* newObject)
-    {
-        return SetPtr(newObject);
-    }
-
-    Pointee& operator*() const { return *pObject; }
-    Pointee* operator->() const { return pObject; }
-    operator Pointee*() const { return pObject; }
-    Pointee* GetPtr() const { return pObject; }
-
-    SPtr& SetPtr(Pointee* newPtr)
-    {
-        if (newPtr != pObject)
-        {
-            if (newPtr)
-                newPtr->AddRef();
-            Release();
-            pObject = newPtr;
-        }
-        return *this;
-    }
-
-private:
-    void Release()
-    {
-        if (pObject)
-        {
-            if (reinterpret_cast<unsigned __int64>(pObject) & 1)
-                pObject = reinterpret_cast<Pointee*>(reinterpret_cast<unsigned __int64>(pObject) - 1);
-            else
-                pObject->Release();
-        }
-    }
-
-    mutable Pointee* pObject;
-};
-
-class Traits;
-
-class Object;
-
-namespace Instances
-{
-namespace fl
-{
-class Namespace;
-}
-}
-
-// src: PDB 1.10.155 (class, base, members RefCount and pObject, AddRef, Release): the proxy a weak value holds
-class WeakProxy : public NewOverrideBase<328>
-{
-public:
-    void AddRef() const { ++RefCount; }
-
-    void Release() const
-    {
-        if (--RefCount == 0)
-            delete this;
-    }
-
-    mutable int RefCount;
-    GASRefCountBase* pObject;
-};
-
-// src: PDB 1.10.155 (class, members Flags, Bonus and value, the constructors, the destructor, the kind
-// enumerators, the Hint enumeration, GetKind, IsString, IsObject, IsPrimitive, GetObjectA, AsString, operator=, Assign,
-// AssignUnsafe, Swap, the
-// weak-reference and kind helpers, AddRef, AddRefString, AddRefObject, AddRefClosure, AddRefInternal,
-// AddRefWeakRef, Release, ReleaseInternal, ReleaseWeakRef, SetKind, SetWeakRef)
-class Value
-{
-public:
-    enum KindType
-    {
-        kUndefined = 0,
-        kBoolean = 1,
-        kInt = 2,
-        kUInt = 3,
-        kNumber = 4,
-        kThunk = 5,
-        kMethodInd = 6,
-        kVTableInd = 7,
-        kInstanceTraits = 8,
-        kClassTraits = 9,
-        kString = 10,
-        kNamespace = 11,
-        kObject = 12,
-        kClass = 13,
-        kFunction = 14,
-        kThunkFunction = 15,
-        kThunkClosure = 16,
-        kVTableIndClosure = 17
-    };
-
-    Value() : Flags(0), Bonus() {}
-    explicit Value(Object* v);
-    Value(const ASString& v) : Flags(kString), value(v.GetNode())
-    {
-        if (v.IsNull())
-        {
-            value = static_cast<ASStringNode*>(0);
-            SetKind(kObject);
-        }
-        else
-            AddRefString();
-    }
-    ~Value() { Release(); }
-
-    // the kind lives in the low five flag bits (a literal, the PDB lacks the mask enumerator)
-    KindType GetKind() const { return static_cast<KindType>(Flags & 0x1f); }
-
-    static bool IsString(const KindType k) { return k == kString; }
-    bool IsString() const { return IsString(GetKind()); }
-    static bool IsObject(const KindType k) { return k > kNamespace && k < kThunkClosure; }
-    bool IsObject() const { return IsObject(GetKind()); }
-
-    static bool IsUndefined(const KindType k) { return k == kUndefined; }
-    bool IsUndefined() const { return IsUndefined(GetKind()); }
-
-    bool IsNull() const
-    {
-        const KindType k = GetKind();
-        return (IsObject(k) || IsString(k)) && value.VS._1.VObj == 0;
-    }
-
-    bool IsNullOrUndefined() const { return IsUndefined(GetKind()) || IsNull(); }
-
-    void SetUndefined()
-    {
-        Release();
-        SetKind(kUndefined);
-    }
-    void SetNull();
-
-    Object* GetObjectA() const { return value.VS._1.VObj; }
-    ASString AsString() const { return ASString(value); }
-
-    enum Hint
-    {
-        hintNone = 0,
-        hintNumber = 1,
-        hintString = 2
-    };
-
-    static bool IsPrimitive(const KindType k) { return k < kThunk || k == kString; }
-    bool IsPrimitive() const { return IsPrimitive(GetKind()); }
-
-    // exchanges every field of two values; no reference is taken or let go
-    void Swap(Value& other)
-    {
-        const unsigned long savedFlags = other.Flags;
-        const Extra savedBonus = other.Bonus;
-        const VU savedValue = other.value;
-
-        other.Flags = Flags;
-        other.Bonus = Bonus;
-        other.value = value;
-
-        Flags = savedFlags;
-        Bonus = savedBonus;
-        value = savedValue;
-    }
-
-    Value& operator=(const ASString& v)
-    {
-        Assign(v);
-        return *this;
-    }
-
-    void Assign(const ASString& v);
-    void Assign(const Value& other);
-    Value& operator=(const Value& other)
-    {
-        Assign(other);
-        return *this;
-    }
-    void AssignUnsafe(Object* v);
-    void AssignUnsafe(const Value& other);
-
-private:
-    // src: PDB 1.10.155 (union Extra, member pWeakProxy)
-    union Extra
-    {
-        Extra() : pWeakProxy(0) {}
-
-        WeakProxy* pWeakProxy;
-    };
-
-    // src: PDB 1.10.155 (unions V1U and V2U, struct VStruct, union VU with its constructors)
-    union V1U
-    {
-        ASStringNode* VStr;
-        Object* VObj;
-        Instances::fl::Namespace* VNs;
-    };
-
-    union V2U
-    {
-        Object* VObj;
-        const Traits* pTraits;
-    };
-
-    struct VStruct
-    {
-        V1U _1;
-        V2U _2;
-    };
-
-    union VU
-    {
-        VU() {}
-        VU(ASStringNode* v) { VS._1.VStr = v; }
-        VU(Object* v) { VS._1.VObj = v; }
-
-        operator ASStringNode*() const { return VS._1.VStr; }
-
-        double VNumber;
-        VStruct VS;
-    };
-
-    // the weak-reference bit is 0x200 (a literal, the PDB lacks the enumerator)
-    static bool IsRefCounted(const KindType k) { return k > kClassTraits; }
-    bool IsRefCounted() const { return IsRefCounted(GetKind()); }
-    bool IsWeakRef() const { return (Flags & 0x200) != 0; }
-
-    void SetKind(KindType v) { Flags = (Flags & ~0x1f) | static_cast<unsigned long>(v); }
-    void SetWeakRef(bool v) { Flags = (Flags & ~0x200) | (-static_cast<long>(v) & 0x200); }
-
-    void AddRefString() const { value.VS._1.VStr->AddRef(); }
-    void AddRefObject() const;
-    void AddRefClosure() const;
-    void AddRefInternal() const
-    {
-        switch (GetKind())
-        {
-        case kString:
-            AddRefString();
-            break;
-        case kNamespace:
-        case kObject:
-        case kClass:
-        case kFunction:
-        case kThunkFunction:
-            AddRefObject();
-            break;
-        case kThunkClosure:
-        case kVTableIndClosure:
-            AddRefClosure();
-            break;
-        default:
-            break;
-        }
-    }
-    void ReleaseInternal();
-
-    void AddRefWeakRef() const { Bonus.pWeakProxy->AddRef(); }
-
-    void ReleaseWeakRef()
-    {
-        Bonus.pWeakProxy->Release();
-
-        Bonus.pWeakProxy = 0;
-        value.VS._1.VObj = 0;
-        value.VS._2.VObj = 0;
-
-        SetWeakRef(false);
-        SetKind(kUndefined);
-    }
-
-    void AddRef() const
-    {
-        if (IsRefCounted())
-        {
-            if (IsWeakRef())
-                AddRefWeakRef();
-            else
-                AddRefInternal();
-        }
-    }
-
-    // the library forces Release inline
-    __forceinline void Release()
-    {
-        if (IsRefCounted())
-        {
-            if (IsWeakRef())
-                ReleaseWeakRef();
-            else
-                ReleaseInternal();
-        }
-    }
-
-    unsigned long Flags;
-    Extra Bonus;
-    VU value;
-};
-
-
-// src: PDB 1.10.155 (class, base); the members are one gap
-class Object : public GASRefCountBase
-{
-public:
-    unsigned char unknown028[0x18];
-};
-
-// src: PDB 1.10.155 (enumeration and the enumerators of the event names this text uses)
-enum BuiltinType
-{
-    AS3Builtin_added = 29,
-    AS3Builtin_addedToStage = 30,
-    AS3Builtin_removed = 0x1f,
-    AS3Builtin_removedFromStage = 0x20
-};
-
-// src: PDB 1.10.155 (class, base)
-class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>
-{
-};
-
-// src: PDB 1.10.155 (class, member HandleException, IsException); the members around it are gaps
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    unsigned char unknown000[0xa8];
-    bool HandleException;
-    unsigned char unknown0a9[0x227];
-};
-
-// src: PDB 1.10.155 (class, base)
-class Class : public Object
-{
-};
-
-namespace Instances
-{
-namespace fl
-{
-// src: PDB 1.10.155 (class, base)
-class Object : public AS3::Object
-{
-};
-
-// src: PDB 1.10.155 (class, base); the members are one gap
-class Namespace : public AS3::GASRefCountBase
-{
-public:
-    unsigned char unknown028[0x40];
-};
-}
-
-namespace fl_display
-{
-class DisplayObject;
-}
-
-namespace fl_events
-{
-// src: PDB 1.10.155 (class, base, members Type, CurrentTarget, Target and Phase)
-class Event : public fl::Object
-{
-public:
-    ASString Type;
-    SPtr<fl::Object> CurrentTarget;
-    SPtr<fl::Object> Target;
-    unsigned int Phase;
-    bool Bubbles : 1;
-    bool Cancelable : 1;
-    bool DefaultPrevented : 1;
-    bool PropagationStopped : 1;
-    bool ImmPropagationStopped : 1;
-    bool WasDispatched : 1;
-    unsigned char unknown05d[3];
-
-    bool IsDefaultPrevented() const { return DefaultPrevented; }
-};
-
-class FocusEvent;
-
-// src: PDB 1.10.155 (class, base, CreateEventObject, Dispatch); the members are one gap
-class EventDispatcher : public fl::Object
-{
-public:
-    SPtr<Event> CreateEventObject(const ASString&, bool, bool);
-    SPtr<FocusEvent> CreateFocusEventObject(const ASString& type, fl_display::DisplayObject* relatedObj,
-                                            unsigned int controllerIdx, bool shiftKey = false,
-                                            unsigned int keyCode = 0);
-
-    bool Dispatch(Event*, GFx::DisplayObject*);
-    bool HasEventHandler(const ASString& type, bool useCapture) const;
-
-    unsigned char unknown040[0x18];
-};
-}
-
-namespace fl_display
-{
-// src: PDB 1.10.155 (class, base); the members are one gap
-class DisplayObject : public fl_events::EventDispatcher
-{
-public:
-    unsigned char unknown058[0x18];
-};
-
-// src: PDB 1.10.155 (class, base)
-class InteractiveObject : public DisplayObject
-{
-};
-}
-
-namespace fl_events
-{
-// src: PDB 1.10.155 (class, base, members ShiftKey, KeyCode and RelatedObj)
-class FocusEvent : public Event
-{
-public:
-    bool ShiftKey;
-    unsigned long KeyCode;
-    SPtr<fl_display::InteractiveObject> RelatedObj;
-};
-}
-}
-
-namespace Classes
-{
-namespace fl_events
-{
-// src: PDB 1.10.155 (class, base, CreateEventObject)
-class EventDispatcher : public Class
-{
-public:
-    SPtr<Instances::fl_events::Event> CreateEventObject(const ASString&, bool, bool);
-};
-}
-}
-
-// src: PDB 1.10.155 (class, base, member EventDispatcherClass); the members around it are gaps
-class ASVM : public VM
-{
-public:
-    unsigned char unknown2d0[0xd8];
-    SPtr<Class> EventDispatcherClass;
-    unsigned char unknown3b0[0x18];
-};
-
-// src: PC_PDB_2019 0x1420c6890 (function name)
-// @f4-second-body 0x1420c6890
-// The reference the value holds let go: a string's node, or the object of an object or a closure value (an
-// object pointer with its low bit set holds no reference: only the bit is cleared)
-void Value::ReleaseInternal()
-{
-    switch (GetKind())
-    {
-    case kString:
-        value.VS._1.VStr->Release();
-        break;
-    case kNamespace:
-        {
-            Instances::fl::Namespace* held = value.VS._1.VNs;
-
-            if (reinterpret_cast<unsigned __int64>(held) & 1)
-                value.VS._1.VNs = reinterpret_cast<Instances::fl::Namespace*>(reinterpret_cast<unsigned __int64>(held) - 1);
-            else if (held)
-                held->Release();
-        }
-        break;
-    case kObject:
-    case kClass:
-    case kFunction:
-    case kThunkFunction:
-        {
-            Object* held = value.VS._1.VObj;
-
-            if (reinterpret_cast<unsigned __int64>(held) & 1)
-                value.VS._1.VObj = reinterpret_cast<Object*>(reinterpret_cast<unsigned __int64>(held) - 1);
-            else if (held)
-                held->Release();
-        }
-        break;
-    case kThunkClosure:
-    case kVTableIndClosure:
-        {
-            Object* held = value.VS._2.VObj;
-
-            if (reinterpret_cast<unsigned __int64>(held) & 1)
-                value.VS._2.VObj = reinterpret_cast<Object*>(reinterpret_cast<unsigned __int64>(held) - 1);
-            else if (held)
-                held->Release();
-        }
-        break;
-    default:
-        break;
-    }
-}
-
-// src: PDB 1.10.155 (class, base, virtual slots OpenEventCallback to LoadEventCallback)
-class NotifyLoadInitC : public RefCountBase<NotifyLoadInitC, 2>
-{
-public:
-    virtual void OpenEventCallback() = 0;
-    virtual void InitEventCallback() = 0;
-    virtual void ErrorEventCallback() = 0;
-    virtual void LoadEventCallback() = 0;
-};
-
-// src: PDB 1.10.155 (class, base, members pAVM and BuiltinsMgr, GetBuiltinsMgr, GetAVM, CreateEventObject); the
-// members between are gaps
-class MovieRoot : public ASMovieRootBase
-{
-public:
-    const StringManager& GetBuiltinsMgr() const { return BuiltinsMgr; }
-    ASVM* GetAVM() const { return pAVM.GetPtr(); }
-
-    SPtr<Instances::fl_events::Event> CreateEventObject(const ASString& type, bool bubbles, bool cancelable);
-
-    // src: PDB 1.10.155 (enumeration ActionLevel and its enumerators)
-    enum ActionLevel
-    {
-        AL_Highest = 0,
-        AL_High = 1,
-        AL_EnterFrame = 2
-    };
-
-    // src: PDB 1.10.155 (struct, members pNextEntry, Type, pCharacter, pAS3Obj, mEventId, Function,
-    // CFunction and pNLoadInitCL, the enumeration EntryType and its enumerators, SetAction)
-    struct ActionEntry
-    {
-        enum EntryType
-        {
-            Entry_None = 0,
-            Entry_Event = 1,
-            Entry_Function = 2,
-            Entry_CFunction = 3
-        };
-
-        void SetAction(GFx::DisplayObject* pcharacter, const EventId& id);
-
-        ActionEntry* pNextEntry;
-        EntryType Type;
-        Ptr<GFx::DisplayObject> pCharacter;
-        SPtr<Instances::fl_display::DisplayObject> pAS3Obj;
-        EventId mEventId;
-        Value Function;
-        void (*CFunction)(const ActionEntry&);
-        Ptr<NotifyLoadInitC> pNLoadInitCL;
-    };
-
-    ActionEntry* InsertEmptyAction(ActionLevel lvl);
-
-private:
-    unsigned char unknown028[0x20];
-    AutoPtr<ASVM> pAVM;
-    unsigned char unknown058[0x108];
-    StringManager BuiltinsMgr;
-};
-
-// src: PDB 1.10.155 (SetAction); the library forces it inline and defines it after the class
-__forceinline void MovieRoot::ActionEntry::SetAction(GFx::DisplayObject* pcharacter, const EventId& id)
-{
-    Type = Entry_Event;
-    pCharacter = pcharacter;
-    mEventId = id;
-    CFunction = 0;
-    pAS3Obj = 0;
-    Function.SetUndefined();
-    pNLoadInitCL = 0;
-}
-
-// src: PDB 1.10.155 (class, bases, members pAS3CollectiblePtr, pAS3RawPtr, pDispObj, pClassName, AppDomain and
-// Flags, the slots PropagateEvent and OnAdded, GetDispObj, GetAS3Root, GetAS3Obj, GetAVM, IsStageAccessible,
-// SetAS3ObjCollectible); the slots before PropagateEvent are unnamed
-class AvmDisplayObj : public NewOverrideBase<323>, public AvmDisplayObjBase
-{
-public:
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void PropagateEvent(const Instances::fl_events::Event&, bool = true);
-    virtual void OnAdded(bool byTimeline);
-    virtual bool OnUnloading(bool m);
-
-    GFx::DisplayObject* GetDispObj() const { return pDispObj; }
-    MovieRoot* GetAS3Root() const;
-
-    // the script object of the display object; a pointer with its low bit set is read without it
-    inline Instances::fl_display::DisplayObject* GetAS3Obj() const;
-    Instances::fl_display::DisplayObject* GetAS3ObjSafe() const { return GetAS3Obj(); }
-
-    bool HasAS3Obj() const { return pAS3RawPtr || pAS3CollectiblePtr.GetPtr(); }
-
-    ASVM* GetAVM();
-    bool IsStageAccessible() const;
-
-private:
-    SPtr<Instances::fl_display::DisplayObject> pAS3CollectiblePtr;
-    Instances::fl_display::DisplayObject* pAS3RawPtr;
-
-protected:
-    GFx::DisplayObject* pDispObj;
-    const char* pClassName;
-    VMAppDomain* AppDomain;
-    unsigned char Flags;
-
-private:
-    // the script object is held strongly from now on
-    void SetAS3ObjCollectible(Instances::fl_display::DisplayObject* p)
-    {
-        pAS3CollectiblePtr = p;
-        pAS3RawPtr = 0;
-    }
-};
-
-// src: PC_PDB_2019 0x1420a0940 (function name)
-// @f4-second-body 0x1420a0940
-MovieRoot* AvmDisplayObj::GetAS3Root() const
-{
-    return static_cast<MovieRoot*>(pDispObj->GetASMovieRoot());
-}
-
-// src: PDB 1.10.155 (GetAS3Obj); the library defines it force-inlined after the class
-__forceinline Instances::fl_display::DisplayObject* AvmDisplayObj::GetAS3Obj() const
-{
-    union
-    {
-        unsigned __int64 bits;
-        Instances::fl_display::DisplayObject* ptr;
-    } holder;
-
-    holder.ptr = pAS3RawPtr ? pAS3RawPtr : pAS3CollectiblePtr.GetPtr();
-
-    if (holder.bits & 1)
-        holder.bits -= 1;
-
-    return holder.ptr;
-}
-
-// src: PDB 1.10.155 (function name and parameter name)
-// written after the Scaleform GFx 4.3 source
-// When a removed or removed-from-stage handler is installed, the removed event is queued, the object is
-// marked unloading, and while the stage is still reachable the removed-from-stage flag is set; the flag
-// passed in is returned either way
-bool AvmDisplayObj::OnUnloading(bool m)
-{
-    Instances::fl_display::DisplayObject* obj = GetAS3Obj();
-
-    if (obj && (obj->HasEventHandler(GetAS3Root()->GetBuiltinsMgr().GetBuiltin(AS3Builtin_removed), false) ||
-                obj->HasEventHandler(GetAS3Root()->GetBuiltinsMgr().GetBuiltin(AS3Builtin_removedFromStage), false)))
-    {
-        GetAS3Root()->InsertEmptyAction(MovieRoot::AL_EnterFrame)->SetAction(pDispObj, EventId::Event_Removed);
-
-        pDispObj->SetDepth(-2);
-
-        if (IsStageAccessible())
-            Flags |= 1; // the removed-from-stage flag (a literal, the PDB lacks the enumerator)
-    }
-
-    return m;
-}
-}
-}
-}
-}   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_OnUnloading
-
-// @f4 0x1420bccd0
-namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_OnUnloading {
-void Scaleform_GFx_AS3_AvmDisplayObj_OnUnloading();
-
-void Scaleform_GFx_AS3_AvmDisplayObjContainer_OnUnloading(void)
-{
-    Scaleform_GFx_AS3_AvmDisplayObj_OnUnloading();
-    return;
-}
-}   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_OnUnloading
-
-// @f4 0x1420bccf0
-namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_OnUnloading {
-void Scaleform_GFx_AS3_AvmDisplayObj_OnUnloading();
-
-void Scaleform_GFx_AS3_AvmInteractiveObj_OnUnloading(void)
-{
-    Scaleform_GFx_AS3_AvmDisplayObj_OnUnloading();
-    return;
-}
-}   // namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_OnUnloading
-
-// @f4 0x1420bcd10
-namespace ns_Scaleform_GFx_AS3_AvmSprite_OnUnloading {
-void Scaleform_GFx_AS3_AvmDisplayObj_OnUnloading();
-
-void Scaleform_GFx_AS3_AvmSprite_OnUnloading(void)
-{
-    Scaleform_GFx_AS3_AvmDisplayObj_OnUnloading();
-    return;
-}
-}   // namespace ns_Scaleform_GFx_AS3_AvmSprite_OnUnloading
-
-// @f4 0x1420bcd40
-namespace ns_Scaleform_GFx_AS3_AvmTextField_OnUnloading {
-// Constant affirmative answer for the interior-cell world location query.
-bool Scaleform_GFx_AS3_AvmTextField_OnUnloading()
-{
-    return true;
-}
-}   // namespace ns_Scaleform_GFx_AS3_AvmTextField_OnUnloading
-
-// @f4 0x1420bcd60
-namespace ns_Scaleform_GFx_AS3_MovieRoot_Output {
-extern const char string_50[];
-
-namespace Scaleform {
-
-class LogMessageId {
-public:
-    LogMessageId(uint32_t value) : m_value(value) {}
-    LogMessageId(const LogMessageId& other) : m_value(other.m_value) {}
-
-    uint32_t m_value;
-};
-
-class Log {
-public:
-    void LogMessageById(LogMessageId id, const char* fmt, ...);
-};
-
-namespace GFx {
-
-class MovieImpl {
-public:
-    Log* GetCachedLog() const;
-};
-
-namespace AS3 {
-
-class FlashUI {
-public:
-    enum OutputMessageType {
-        OutputMessageTypeNormal = 0,
-        OutputMessageTypeWarning = 1,
-        OutputMessageTypeError = 2,
-        OutputMessageTypeDebug = 3
-    };
-};
-
-class MovieRoot : public FlashUI {
-public:
-    virtual void Output(FlashUI::OutputMessageType type, const char* msg);
-};
-
-// src: PC_PDB_2019 0x1420bcd60
-void MovieRoot::Output(FlashUI::OutputMessageType type, const char* msg)
-{
-    MovieImpl* movie = *reinterpret_cast<MovieImpl**>(reinterpret_cast<char*>(this) - 0x18);
-    Log* log = movie->GetCachedLog();
-    if (log == nullptr) {
-        return;
-    }
-    uint32_t flags;
-    switch (type) {
-    case OutputMessageTypeWarning:
-        flags = 0x34000;
-        break;
-    case OutputMessageTypeError:
-        flags = 0x24000;
-        break;
-    case OutputMessageTypeDebug:
-        flags = 0x6000;
-        break;
-    default:
-        flags = 0x1000;
-        break;
-    }
-    log->LogMessageById(LogMessageId(flags), string_50, msg);
-}
-
-} // namespace AS3
-} // namespace GFx
-} // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_MovieRoot_Output
-
-// @f4 0x1420bcdd0
-namespace ns_Scaleform_GFx_AS3_Tracer_Output {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
-struct Object5;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    Object2* m20; // +0x20
-};
-
-struct Object2
-{
-    uint8_t pad0[0x28];
-    Object3* m28; // +0x28
-};
-
-struct Object3
-{
-    uint8_t pad0[0x28];
-    Object4* m28; // +0x28
-};
-
-struct Object4
-{
-    uint8_t pad0[0x20];
-    Object5* m20; // +0x20
-};
-
-struct Object5
-{
-    virtual void vf0();
-    virtual void vf1();
-};
-
-
-void Scaleform_GFx_AS3_Tracer_Output(Object* apArg1)
-{
-    apArg1->m20->m28->m28->m20->vf1();
-}
-}   // namespace ns_Scaleform_GFx_AS3_Tracer_Output
-
-// @f4 0x1420bcdf0
-namespace ns_Scaleform_GFx_AS3_VM_OutputAndIgnoreException {
-// src: PC_PDB_2019 0x1420bcdf0
-
-class ReleaseInterface {
-public:
-    virtual void slot0() = 0;
-    virtual void slot1() = 0;
-    virtual void slot2() = 0;
-    virtual void slot3() = 0;
-    virtual void slot4() = 0;
-    virtual void slot5() = 0;
-    virtual void slot6() = 0;
-    virtual void slot7() = 0;
-    virtual void slot8() = 0;
-    virtual void slot9() = 0;
-    virtual void slot10() = 0;
-    virtual void slot11() = 0;
-    virtual void Release(void* data) = 0;
-};
-extern "C" ReleaseInterface* Scaleform_Memory_pGlobalHeap;
-extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(void* val);
-
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-
-class Value {
-public:
-    unsigned int Flags;
-    unsigned int pad04;
-    void* Bonus;
-    unsigned __int64 val[2];
-
-    __forceinline void ReleaseWeakRef() {
-        long* rdx = (long*)Bonus;
-        if (--*rdx == 0) {
-            Scaleform_Memory_pGlobalHeap->Release(rdx);
-        }
-        Bonus = 0;
-        Flags &= 0xfffffde0;
-        val[0] = 0;
-        val[1] = 0;
-    }
-
-    __forceinline void SetUndefined() {
-        if ((int)(Flags & 0x1f) > 9) {
-            if ((unsigned char)(Flags >> 9) & 1) {
-                ReleaseWeakRef();
-                return;
-            }
-            Scaleform_GFx_AS3_Value_ReleaseInternal(this);
-        }
-        Flags &= 0xffffffe0;
-    }
-};
-
-class VM {
-public:
-    char pad[0xa8];
-    bool HandleException;
-    char pad_a9[7];
-    Value ExceptionObj;
-
-    void OutputError(const Value&);
-    void OutputAndIgnoreException();
-};
-
-void VM::OutputAndIgnoreException()
-{
-    HandleException = false;
-    OutputError(ExceptionObj);
-    ExceptionObj.SetUndefined();
-}
-
-} // namespace AS3
-} // namespace GFx
-} // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_VM_OutputAndIgnoreException
-
-// @f4 0x1420be050
-namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Class {
-// src: PC_PDB_2019 0x1420be050
-
-extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(void* p);
-
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-
-class Class {
-public:
-    unsigned char pad[0x40];
-    void* ParentClass;
-    void* pPrototype;
-};
-
-class Value {
-public:
-    unsigned long Flags;                      // +0x00
-    struct Extra { unsigned int refCount; } * Bonus;  // +0x08
-    struct VU {
-        void* pObject;
-        unsigned long long high;
-        VU(void* p) : pObject(p) {}
-    } value;                                  // +0x10
-
-    void Pick(Class* v);
-};
-
-struct ReleaseVTable {
-    void* slots[12];
-    void (*release)(void* obj, void* extra);
-};
-struct ReleaseHost { ReleaseVTable* vt; };
-extern ReleaseHost* Scaleform_Memory_pGlobalHeap;
-
-void Value::Pick(Class* v)
-{
-    if ((int)(Flags & 0x1F) > 9)
-    {
-        if (((unsigned char)(Flags >> 9) & 1) != 0)
-        {
-            Extra* e = Bonus;
-            if (--e->refCount == 0)
-                Scaleform_Memory_pGlobalHeap->vt->release(Scaleform_Memory_pGlobalHeap, e);
-            Bonus = 0;
-            value.pObject = 0;
-            value.high = 0;
-            Flags &= ~(0x1Fu | 0x200u);
-        }
-        else
-            Scaleform_GFx_AS3_Value_ReleaseInternal(this);
-    }
-    Flags &= ~0x12u;
-    Flags |= 0xDu;
-    value = VU(v);
-}
-
-} // namespace AS3
-} // namespace GFx
-} // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Class
-
-// @f4 0x1420be0d0
-namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object {
-// src: PC_PDB_2019 0x1420be0d0
-// Scaleform::GFx::AS3::Value::Pick(Scaleform::GFx::AS3::Object* v)
-
-namespace Scaleform { namespace GFx { namespace AS3 {
-
-class Object;
-
-class Value
-{
-public:
-    struct Extra
-    {
-        unsigned long RefCount;
-    };
-    struct VU
-    {
-        unsigned long long lo;
-        unsigned long long hi;
-    };
-
-    unsigned long Flags;
-    Extra* Bonus;
-    VU value;
-};
-
-}}}
-
-class ReleaseManager
-{
-public:
-    virtual void slot0() = 0;
-    virtual void slot1() = 0;
-    virtual void slot2() = 0;
-    virtual void slot3() = 0;
-    virtual void slot4() = 0;
-    virtual void slot5() = 0;
-    virtual void slot6() = 0;
-    virtual void slot7() = 0;
-    virtual void slot8() = 0;
-    virtual void slot9() = 0;
-    virtual void slot10() = 0;
-    virtual void slot11() = 0;
-    virtual void Release(void* p) = 0;
-};
-
-extern "C" ReleaseManager* Scaleform_Memory_pGlobalHeap;
-extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Value* v);
-
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(Scaleform::GFx::AS3::Value* self, Scaleform::GFx::AS3::Object* v)
-{
-    using namespace Scaleform::GFx::AS3;
-    unsigned long flags = self->Flags;
-    int kind = (int)(flags & 0x1f);
-    if (kind > 9)
-    {
-        bool isextra = ((flags >> 9) & 1) != 0;
-        if (isextra)
-        {
-            Value::Extra* extra = self->Bonus;
-            if (--extra->RefCount == 0)
-                Scaleform_Memory_pGlobalHeap->Release(extra);
-            self->Bonus = 0;
-            self->value.lo = 0;
-            self->value.hi = 0;
-            self->Flags &= 0xfffffde0;
-        }
-        else
-        {
-            Scaleform_GFx_AS3_Value_ReleaseInternal(self);
-        }
-    }
-    self->Flags &= 0xffffffec;
-    self->Flags |= 0xc;
-    Value::VU pending;
-    pending.lo = (unsigned long long)v;
-    memcpy(&self->value, &pending, sizeof(pending));
-}
-}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object
-
-// @f4 0x1420be300
-namespace ns_Scaleform_GFx_AS3_VM_PickResult {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
-struct Object5;
-
-struct Object
-{
-    uint32_t m0;
-    uint8_t pad4[0x4];
-    Object2* m8;
-    void* m10;
-    void* m18;
-};
-
-struct Object2
-{
-    int m0;
-};
-
-struct Object3
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-struct Object4
-{
-    uint8_t pad0[0x40];
-    Object5* m40;
-};
-
-struct Object5
-{
-    uint32_t m0;
-    uint8_t pad4[0x4];
-    void* m8;
-    void* m10;
-    void* m18;
-};
-
-extern Object3* Scaleform_Memory_pGlobalHeap;
-void Scaleform_GFx_AS3_Value_ReleaseInternal(void*);
-
-void Scaleform_GFx_AS3_VM_PickResult(Object4* apArg1, Object* apArg2)
-{
-    uint32_t flags = apArg2->m0;
-    if (((int)(flags & 0x1f)) > 9)
-    {
-        if (((uint8_t)(flags >> 9) & 1) != 0)
-        {
-            void* value = apArg2->m8;
-            if (--apArg2->m8->m0 == 0)
-            {
-                Scaleform_Memory_pGlobalHeap->vf12(value);
-            }
-            apArg2->m8 = 0;
-            apArg2->m0 &= -0x220;
-            apArg2->m10 = 0;
-            apArg2->m18 = 0;
-        }
-        else
-        {
-            Scaleform_GFx_AS3_Value_ReleaseInternal(apArg2);
-        }
-    }
-    Object5* value6 = apArg1->m40;
-    apArg2->m0 = value6->m0;
-    apArg2->m8 = (Object2*)value6->m8;
-    apArg2->m10 = value6->m10;
-    apArg2->m18 = value6->m18;
-    (*(__int64*)&apArg1->m40) += -0x20;
-}
-}   // namespace ns_Scaleform_GFx_AS3_VM_PickResult
-
-// @f4 0x1420be3f0
-namespace ns_Scaleform_GFx_AS3_Value_PickUnsafe_Scaleform_GFx_AS3_Class {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-namespace Instances {
-
-// Object is the reference-counted AS3 object the Value is made to reference.
-class Object {
-public:
-    unsigned long long unk00;
-    unsigned long long unk08;
-    unsigned long long unk10;
-    unsigned long long unk18;
-    unsigned long long unk20;
-    unsigned long long unk28;
-    unsigned long long unk30;
-    unsigned long long unk38;
-};
-
-} // namespace Instances
-
-struct Value {
-    struct VU {
-        unsigned long long low;
-        unsigned long long high;
-    };
-
-    unsigned long Flags;
-    unsigned long unk04;
-    unsigned long long Bonus;
-    VU value;
-};
-
-// src: PC_PDB_2019 0x1420be3f0
-// Makes this Value reference v without a type check.
-void Scaleform_GFx_AS3_Value_PickUnsafe_Scaleform_GFx_AS3_Class(Value* self, Instances::Object* v)
-{
-    self->Flags = (self->Flags & ~0x12u) | 0xDu;
-    Value::VU tmp;
-    tmp.low = (unsigned long long)v;
-    self->value = tmp;
-}
-
-} // namespace AS3
-} // namespace GFx
-} // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_Value_PickUnsafe_Scaleform_GFx_AS3_Class
-
-// @f4 0x1420be410
-namespace ns_Scaleform_GFx_AS3_Value_PickUnsafe_Scaleform_GFx_AS3_Object {
-union VU
-{
-    void*            pObject;
-    unsigned __int64 q[2];
-};
-
-class Value
-{
-public:
-    void PickUnsafe(void* v);
-
-    unsigned long m_flags;   // 0x00
-    uint8_t       m_pad[0x0C];  // 0x04
-    VU            m_value;   // 0x10
-};
-
-void Value::PickUnsafe(void* v)
-{
-    m_flags = (m_flags & ~0x13ul) | 0x0Cul;
-    VU value;
-    value.pObject = v;
-    m_value = value;
-}
-}   // namespace ns_Scaleform_GFx_AS3_Value_PickUnsafe_Scaleform_GFx_AS3_Object
-
-// @f4 0x1420be4f0
-namespace ns_Scaleform_GFx_DisplayObjectBase_PointTestLocal {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool Scaleform_GFx_DisplayObjectBase_PointTestLocal()
-{
-    return false;
-}
-}   // namespace ns_Scaleform_GFx_DisplayObjectBase_PointTestLocal
-
-// @f4 0x1420be500
-namespace ns_Scaleform_GFx_AS3_ShapeObject_PointTestLocal {
-struct Handler
-{
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual bool unk30(void* arg, uint8_t flag, void* owner);
-};
-
-struct Owner
-{
-    uint8_t unk000[0xc8];
-    Handler* handler;
-    void* unkD0;
-};
-
-bool Scaleform_GFx_DrawingContext_DefPointTestLocal(void* object, void* arg, uint8_t flag, void* owner);
-
-bool Scaleform_GFx_AS3_ShapeObject_PointTestLocal(Owner* self, void* arg, uint8_t flag)
-{
-    void* object = self->unkD0;
-    if (object != 0)
-    {
-        if (Scaleform_GFx_DrawingContext_DefPointTestLocal(object, arg, flag & 1, self))
-            return true;
-    }
-    return self->handler->unk30(arg, flag & 1, self);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ShapeObject_PointTestLocal
-
-// @f4 0x1420be670
-namespace ns_Scaleform_ArrayBase_Pop_AS3_All_2 {
-extern void Scaleform_ArrayDataDH_Resize_AS3_All_2(uint64_t, uint64_t);
-
-uint64_t Scaleform_ArrayBase_Pop_AS3_All_2(int64_t *argument1)
-{
-  uint64_t value1;
-
-  value1 = *(uint64_t *)(*argument1 + -8 + argument1[1] * 8);
-  Scaleform_ArrayDataDH_Resize_AS3_All_2((uint64_t)(argument1), (uint64_t)(argument1[1] + -1));
-  return value1;
-}
-}   // namespace ns_Scaleform_ArrayBase_Pop_AS3_All_2
-
-// @f4 0x1420be6a0
-namespace ns_Scaleform_GFx_AS3_VSBase_PopBack2 {
-// src: PC_PDB_2019 0x1420be6a0
-namespace Scaleform {
-
-class MemoryHeap
-{
-public:
-    virtual void Fn00();
-    virtual void Fn01();
-    virtual void Fn02();
-    virtual void Fn03();
-    virtual void Fn04();
-    virtual void Fn05();
-    virtual void Fn06();
-    virtual void Fn07();
-    virtual void Fn08();
-    virtual void Fn09();
-    virtual void Fn10();
-    virtual void Fn11();
-    virtual void Free(void* ptr); // slot 12
-};
-
-}
-
-extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap; // Scaleform::Memory::pGlobalHeap
-
-namespace Scaleform { namespace GFx { namespace AS3 {
-
-struct WeakProxy
-{
-    int RefCount;
-};
-
-class Value
-{
-public:
-    enum { kKindMask = 0x1f, kWeakRef = 0x200, kThunkFunction = 9 };
-    int GetKind() const { return Flags & kKindMask; }
-    bool IsGarbageCollectable() const { return (char)GetKind() > kThunkFunction; }
-    bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
-    void Scaleform_GFx_AS3_Value_ReleaseInternal(); // Value::ReleaseInternal
-    void ReleaseWeakRef()
-    {
-        WeakProxy* pProxy = pWeakProxy;
-        if (--pProxy->RefCount == 0)
-            Scaleform_Memory_pGlobalHeap->Free(pProxy);
-        Flags &= ~(kWeakRef | kKindMask);
-        pWeakProxy = 0;
-        pValue1 = 0;
-        pValue2 = 0;
-    }
-    void Release()
-    {
-        unsigned int uiFlags = Flags;
-        if ((int)(uiFlags & kKindMask) > kThunkFunction)
-        {
-            unsigned char ucWeak = (unsigned char)(uiFlags >> 9);
-            if (ucWeak & 1)
-                ReleaseWeakRef();
-            else
-                Scaleform_GFx_AS3_Value_ReleaseInternal();
-        }
-    }
-    unsigned int Flags;      // +0x00
-    WeakProxy* pWeakProxy;   // +0x08 (Bonus)
-    void* pValue1;           // +0x10
-    void* pValue2;           // +0x18
-};
-
-class VSBase
-{
-public:
-    __forceinline void PopBack()
-    {
-        pCurrent->Release();
-        --pCurrent;
-    }
-    void PopBack2();
-    Value* pCurrent;
-    Value* pStack;
-};
-
-void VSBase::PopBack2()
-{
-    PopBack();
-    PopBack();
-}
-
-} } }
-}   // namespace ns_Scaleform_GFx_AS3_VSBase_PopBack2
-
-// @f4 0x1420be760
-namespace ns_Scaleform_ArrayBase_PopBack_AS3_All {
-void Scaleform_ArrayDataBase_ResizeNoConstruct_AS3_All_9(void* self, void* arg, uint64_t count);
-
-struct Object
-{
-    void** items;
-    uint64_t size;
-};
-
-void Scaleform_ArrayBase_PopBack_AS3_All(Object* self, uint64_t newSize)
-{
-    uint64_t oldSize = self->size;
-    uint64_t removed = oldSize - newSize;
-
-    Scaleform_ArrayDataBase_ResizeNoConstruct_AS3_All_9(self, self, removed);
-
-    if (removed > oldSize)
-    {
-        void** slot = &self->items[oldSize];
-        uint64_t remaining = removed - oldSize;
-        while (remaining != 0)
-        {
-            if (slot)
-                *slot = 0;
-            ++slot;
-            --remaining;
-        }
-    }
-}
-}   // namespace ns_Scaleform_ArrayBase_PopBack_AS3_All
-
-// @f4 0x1420be7d0
-namespace ns_Scaleform_ArrayBase_PopBack_AS3_All_2 {
-void Scaleform_ArrayDataBase_ResizeNoConstruct_AS3_All_23(void* self, uint64_t newSize, uint64_t count);
-
-struct Element {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
-
-struct Container {
-    Element* data;
-    uint64_t size;
-    uint64_t unk10;
-    uint64_t unk18;
-};
-
-void Scaleform_ArrayBase_PopBack_AS3_All_2(Container* container, uint64_t newSize)
-{
-    uint64_t oldSize = container->size;
-    uint64_t removed = oldSize - newSize;
-
-    Scaleform_ArrayDataBase_ResizeNoConstruct_AS3_All_23(container, container->unk18, removed);
-
-    if (removed > oldSize)
-    {
-        Element* element = container->data + oldSize;
-        uint64_t remaining = removed - oldSize;
-        if (remaining != 0)
-        {
-            do
-            {
-                if (element != 0)
-                {
-                    element->unk00 = 0;
-                    element->unk08 = 0;
-                }
-                ++element;
-                --remaining;
-            } while (remaining != 0);
-        }
-    }
-}
-}   // namespace ns_Scaleform_ArrayBase_PopBack_AS3_All_2
-
-// @f4 0x1420be850
-namespace ns_Scaleform_ArrayPagedBase_PopBack {
-extern void Scaleform_GFx_AS3_CallFrame_dtor(uint64_t);
-
-void Scaleform_ArrayPagedBase_PopBack(int64_t argument1)
-{
-  uint64_t value1;
-
-  if (*(int64_t *)(argument1 + 8) != 0) {
-    value1 = *(int64_t *)(argument1 + 8) - 1;
-    Scaleform_GFx_AS3_CallFrame_dtor((uint64_t)((uint64_t)((uint32_t)value1 & 0x3f) * 0x88 +
-                  *(int64_t *)(*(int64_t *)(argument1 + 0x20) + (value1 >> 6) * 8)));
-    *(int64_t *)(argument1 + 8) = *(int64_t *)(argument1 + 8) + -1;
-  }
-  return;
-}
-}   // namespace ns_Scaleform_ArrayPagedBase_PopBack
-
-// @f4 0x1420be890
-namespace ns_Scaleform_GFx_Value_ObjectInterface_PopBack {
-namespace Scaleform { namespace GFx {
-
-class Value
-{
-public:
-    void* pObjectInterface;
-    uint32_t Type;
-    uint64_t mValue;
-    uint64_t DataAux;
-    class ObjectInterface
-    {
-    public:
-        bool PopBack(void* pdata, Value* pval);
-        char pad00[8];
-        struct MovieImpl* pMovieRoot;       // 0x08
-    };
-protected:
-    void ReleaseManagedValue();
-public:
-    bool IsManaged() const { return (Type >> 6) & 1; }
-    void CleanUp() { if (IsManaged()) ReleaseManagedValue(); Type = 0; }
-};
-
-namespace AS3 {
-
-class Value { public: char data[32]; };
-
-class MovieRoot
-{
-public:
-    void ASValue2GFxValue(const Value& value, GFx::Value* pdest) const;
-};
-
-namespace Impl {
-class SparseArray
-{
-public:
-    const Value& At(uint64_t index) const;
-    void Resize(uint64_t newSize);
-    int Size;
-};
-}
-
-}
-
-struct MovieImpl
-{
-    char pad00[0x18];
-    AS3::MovieRoot* pAS3Root;               // 0x18
-};
-
-struct SparseHolder
-{
-    char pad00[0x40];
-    AS3::Impl::SparseArray array;           // 0x40
-};
-
-// src: PC_PDB_2019 0x1420be890
-bool Value::ObjectInterface::PopBack(void* pdata, Value* pval)
-{
-    AS3::MovieRoot* pRoot = ((MovieImpl*)pMovieRoot)->pAS3Root;
-    AS3::Impl::SparseArray& arr = ((SparseHolder*)pdata)->array;
-    int size = arr.Size;
-    if (size <= 0)
-    {
-        if (pval)
-            pval->CleanUp();
-        return false;
-    }
-    if (pval)
-        pRoot->ASValue2GFxValue(arr.At(size - 1), pval);
-    arr.Resize(size - 1);
-    return true;
-}
-
-} }
-}   // namespace ns_Scaleform_GFx_Value_ObjectInterface_PopBack
-
-// @f4 0x1420be930
-namespace ns_Scaleform_GFx_AS3_StackReader_PopBack {
-class Allocator
-{
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
-    virtual void Free(void* block);     // 0x60
-};
-
-extern Allocator* Scaleform_Memory_pGlobalHeap;
-
-namespace Scaleform { namespace GFx { namespace AS3 {
-
-struct Value
-{
-    uint32_t flags;         // 0x00
-    uint32_t pad04;
-    static bool IsOwned(uint32_t f) { return (f >> 9) & 1; }
-    static int Kind(uint32_t f) { int k = f & 0x1f; return k; }
-    int* shared;            // 0x08
-    void* second;           // 0x10
-    void* third;            // 0x18
-};
-
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* value);
-
-struct VM;
-
-struct ValueStack
-{
-    Value* pCurrent;        // 0x00
-};
-
-class StackReader
-{
-public:
-    void PopBack();
-
-    VM& VMRef;              // 0x00
-    ValueStack& OpStack;    // 0x08
-};
-
-// src: PC_PDB_2019 0x1420be930
-void StackReader::PopBack()
-{
-    ValueStack& stack = OpStack;
-    Value* v = stack.pCurrent;
-    uint32_t f = v->flags;
-    if (Value::Kind(f) > 9)
-    {
-        if (Value::IsOwned(f))
-        {
-            int* shared = v->shared;
-            if (--*shared == 0)
-                Scaleform_Memory_pGlobalHeap->Free(shared);
-            v->flags &= 0xfffffde0;
-            v->shared = 0;
-            v->second = 0;
-            v->third = 0;
-        }
-        else
-        {
-            Scaleform_GFx_AS3_Value_ReleaseInternal(v);
-        }
-    }
-    stack.pCurrent--;
-}
-
-} } }
-}   // namespace ns_Scaleform_GFx_AS3_StackReader_PopBack

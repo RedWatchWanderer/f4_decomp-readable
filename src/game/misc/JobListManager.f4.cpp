@@ -41,12 +41,12 @@ public:
     const char* data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextSave_JobListManager_Init
 {
-    explicit ContextSave_JobListManager_Init(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSave_JobListManager_Init(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
@@ -131,16 +131,16 @@ struct JobListArray : BSTArrayHeapAllocator, BSTArrayBase
 struct JobListFactory
 {
     JobListFactory() {}
-    JobList* lambda_edb63c29_operator_call(const void* table, const char* name, uint8_t priority, uint32_t threads);
+    JobList* JobListManager_lambda_edb63c29_operator_call(const void* table, const char* name, uint8_t priority, uint32_t threads);
 };
 
 void BSThreadStagesManager_SetLocalStageIndex(int mode);
 void BSThreadStagesManager_InitStages(void* queue, int index, int count);
 void* JobListManager_ServingThread_ctor(void* source);
 
-extern void* BSTSingletonSDMBase_pinstanceS_266;
-extern void* BSTSingletonSDMBase_pinstanceS_263;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_156[];
+extern void* BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager;
+extern void* BSTSingletonSDMBase_pinstanceS_JobListManager;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_JobListManager[];
 extern uint32_t S38_JobListManager;
 extern uint32_t numJobsListManagerThreadsC;
 extern JobListArray JobListManager_pJobListA;
@@ -165,10 +165,10 @@ void JobListManager_Init()
 {
     ContextSave_JobListManager_Init save(0x56);
     BSThreadStagesManager_SetLocalStageIndex(1);
-    BSThreadStagesManager_InitStages(BSTSingletonSDMBase_pinstanceS_266, 0, 5);
-    BSThreadStagesManager_InitStages(BSTSingletonSDMBase_pinstanceS_266, 1, 8);
-    if (BSTSingletonSDMBase_pinstanceS_263 == 0)
-        BSTSingletonSDMBase_pinstanceS_263 = JobListManager_ServingThread_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_156);
+    BSThreadStagesManager_InitStages(BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager, 0, 5);
+    BSThreadStagesManager_InitStages(BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager, 1, 8);
+    if (BSTSingletonSDMBase_pinstanceS_JobListManager == 0)
+        BSTSingletonSDMBase_pinstanceS_JobListManager = JobListManager_ServingThread_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_JobListManager);
 
     if (!(S38_JobListManager & 1))
     {
@@ -177,13 +177,13 @@ void JobListManager_Init()
     }
     uint32_t threads = numJobsListManagerThreadsC;
 
-    JobListManager_pJobListA.Push(JobListFactory().lambda_edb63c29_operator_call(JobListManager_MainRenderA, "DuringMainRenderJobList", 0x23, threads));
+    JobListManager_pJobListA.Push(JobListFactory().JobListManager_lambda_edb63c29_operator_call(JobListManager_MainRenderA, "DuringMainRenderJobList", 0x23, threads));
 
     void* memory = HeapAllocate(0x18);
     JobList* list = memory ? new (memory) JobList(BSFixedString("ActorUpdateJobList"), threads, 0x200, 4) : 0;
     JobListManager_ActorProcessJobListIndex = JobListManager_pJobListA.PushIndex(list);
 
-    JobListManager_pJobListA.PushIndex(JobListFactory().lambda_edb63c29_operator_call(JobListManager_AfterActorUpdateA, "AfterActorUpdateJobList", 0x23, threads));
+    JobListManager_pJobListA.PushIndex(JobListFactory().JobListManager_lambda_edb63c29_operator_call(JobListManager_AfterActorUpdateA, "AfterActorUpdateJobList", 0x23, threads));
 
     memory = HeapAllocate(0x18);
     list = memory ? new (memory) JobList(BSFixedString("RagdollVelocityJobList"), threads, 0x1000, 0) : 0;
@@ -198,8 +198,8 @@ void JobListManager_Init()
     memory = HeapAllocate(0x18);
     JobListManager_pPostPhysicsUpdateJobList.Set(memory ? new (memory) JobList(BSFixedString("PostPhysicsUpdateJobList"), threads, 0x10, 0) : 0);
 
-    JobListManager_pJobListA.Push(JobListFactory().lambda_edb63c29_operator_call(JobListManager_CompositeRenderA, "Composite/AlphaRenderJobList", 0x23, threads));
-    JobListManager_pJobListA.Push(JobListFactory().lambda_edb63c29_operator_call(JobListManager_PostMainRenderA, "PostMainRenderJobList", 0x23, threads));
+    JobListManager_pJobListA.Push(JobListFactory().JobListManager_lambda_edb63c29_operator_call(JobListManager_CompositeRenderA, "Composite/AlphaRenderJobList", 0x23, threads));
+    JobListManager_pJobListA.Push(JobListFactory().JobListManager_lambda_edb63c29_operator_call(JobListManager_PostMainRenderA, "PostMainRenderJobList", 0x23, threads));
 
     memory = HeapAllocate(0x18);
     list = memory ? new (memory) JobList(BSFixedString("CellAttachJobList"), threads, 0x1000, 4) : 0;
@@ -211,7 +211,7 @@ void JobListManager_Init()
     list->work.table = JobListManager_DynamicJobListEnd;
     JobListManager_DynamicJobListIndex = JobListManager_pJobListA.PushIndex(list);
 
-    JobListManager_pJobListA.Push(JobListFactory().lambda_edb63c29_operator_call(JobListManager_PostAllRenderA, "PostAllRenderJobList", 0x23, threads));
+    JobListManager_pJobListA.Push(JobListFactory().JobListManager_lambda_edb63c29_operator_call(JobListManager_PostAllRenderA, "PostAllRenderJobList", 0x23, threads));
 
     memory = HeapAllocate(0x18);
     JobListManager_pPlayerClothJobList.Set(memory ? new (memory) JobList(BSFixedString("PlayerClothJobList"), threads, 0x1000, 8) : 0);
@@ -368,13 +368,13 @@ namespace BSHavok
 }
 
 namespace JobListManager { class ServingThread; }
-extern JobListManager::ServingThread* BSTSingletonSDMBase_pinstanceS_263;
+extern JobListManager::ServingThread* BSTSingletonSDMBase_pinstanceS_JobListManager;
 
 template <class T>
 class BSTSingletonSDM
 {
 public:
-    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_263 = static_cast<T*>(this); }
+    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_JobListManager = static_cast<T*>(this); }
     char pad;
 };
 

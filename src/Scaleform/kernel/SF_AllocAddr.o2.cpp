@@ -3,7 +3,7 @@
 
 // @f4 0x1424440e0
 namespace ns_big2_toUtf16 {
-void big2_toUtf16_2(void* a1, const unsigned char** a2, const unsigned char* a3, unsigned char** a4, unsigned char* a5)
+void big2_toUtf16(void* a1, const unsigned char** a2, const unsigned char* a3, unsigned char** a4, unsigned char* a5)
 {
 	const unsigned char* src = *a2;
 	__int64 dstAvail = (a5 - *a4) & ~1LL;

@@ -19,18 +19,18 @@ typedef png_struct FAR * png_structp;
 // src: libpng 1.5.13 pngpriv.h
 #  define PNG_EXTERN extern
 
-// png_fixed_error (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_fixed_error_2: the shared symbol map names it only with a C++ decoration, which a C call cannot bind
-PNG_EXTERN PNG_FUNCTION(void, png_fixed_error_2, (png_structp png_ptr,
+// png_fixed_error (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_fixed_error: the shared symbol map names it only with a C++ decoration, which a C call cannot bind
+PNG_EXTERN PNG_FUNCTION(void, png_fixed_error, (png_structp png_ptr,
    png_const_charp name),PNG_NORETURN);
 
-// png_fixed (src: libpng 1.5.13 png.c): the shared symbol map does not name this function, so it is written under its placeholder png_fixed_2
+// png_fixed (src: libpng 1.5.13 png.c): the shared symbol map does not name this function, so it is written under its placeholder png_fixed
 png_fixed_point
-png_fixed_2(png_structp png_ptr, double fp, png_const_charp text)
+png_fixed(png_structp png_ptr, double fp, png_const_charp text)
 {
    double r = floor(100000 * fp + .5);
 
    if (r > 2147483647. || r < -2147483648.)
-      png_fixed_error_2(png_ptr, text);
+      png_fixed_error(png_ptr, text);
 
    return (png_fixed_point)r;
 }

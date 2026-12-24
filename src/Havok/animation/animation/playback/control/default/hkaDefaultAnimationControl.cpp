@@ -887,7 +887,7 @@ void hkArrayBase_hkaDefaultAnimationControlListener_clearAndDeallocate(ValueBuff
 }   // namespace ns_hkArrayBase_hkaDefaultAnimationControlListener_clearAndDeallocate
 
 // @f4 0x1418e07e0
-namespace ns_hkArray_clearAndDeallocate_hkaDefaultAnimationControl {
+namespace ns_hkArray_clearAndDeallocate_hkaDefaultAnimationControlListener {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418e07e0)
 
 struct hkMemoryAllocator {
@@ -922,4 +922,4 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hkaDefaultAnimationControl
+}   // namespace ns_hkArray_clearAndDeallocate_hkaDefaultAnimationControlListener

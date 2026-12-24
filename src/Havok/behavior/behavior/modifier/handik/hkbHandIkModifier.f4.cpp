@@ -6,7 +6,7 @@
 
 // @f4 0x141ee1cc0
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbHandIkModifier_ctor_hkbHandIkModifier {
+namespace ns_hkbHandIkModifier_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -288,7 +288,7 @@ hkbHandIkModifier::hkbHandIkModifier(const hkbHandIkModifier& mod) : hkbModifier
 {
     m_hands = mod.m_hands;
 }
-}   // namespace ns_hkbHandIkModifier_ctor_hkbHandIkModifier
+}   // namespace ns_hkbHandIkModifier_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x141ee41a0
@@ -988,7 +988,7 @@ template void hkArrayBase<hkbHandIkModifier::InternalHandData>::clear();
 }   // namespace ns_hkArrayBase_hkbHandIkModifier_InternalHandData_clear
 
 // @f4 0x141ee50b0
-namespace ns_hkArray_clearAndDeallocate_hkbHandIkModifier_2 {
+namespace ns_hkArray_clearAndDeallocate_hkbHandIkModifier_InternalHandData {
 // src: PC_PDB_2019 0x141ee50b0
 class hkContainerHeapAllocator
 {
@@ -1096,7 +1096,7 @@ hkArrayOut<T, A>::~hkArrayOut()
 	m_capacityAndFlags = 0x80000000;
 }
 template hkArrayOut<Elem, hkContainerHeapAllocator>::~hkArrayOut();
-}   // namespace ns_hkArray_clearAndDeallocate_hkbHandIkModifier_2
+}   // namespace ns_hkArray_clearAndDeallocate_hkbHandIkModifier_InternalHandData
 
 // @f4 0x141ee5270
 namespace ns_hkArrayBase_hkbHandIkModifier_Hand_copyFromArray {

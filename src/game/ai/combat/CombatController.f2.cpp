@@ -1,8 +1,15 @@
 // Functions of game/ai/combat/CombatController in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "BSScrapArray.h"
+#include "TESForm.h"
+#include <string.h>
 
 // @f4 0x14089d760
 namespace ns_CombatController_ChangeProcessLevel {
@@ -175,3 +182,839 @@ void CombatController::ChangeProcessLevel(PROCESS_TYPE aeOldLevel,
   spattacker.held.Set(0);
 }
 }   // namespace ns_CombatController_ChangeProcessLevel
+
+// @f4 0x1408a1450
+#pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+namespace ns_CombatController_CheckStraightPath {
+// src: PC_PDB_2019 0x1408a1450
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
+class Actor;
+class TESWorldSpace;
+class Pathing;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
+template<int BITS, int GEN>
+class BSUntypedPointerHandle {
+public:
+    BSUntypedPointerHandle() : handle(0) {}
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& rhs) : handle(rhs.handle) {}
+    uint32_t handle;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle {
+public:
+    Handle handle;
+
+    bool IsValid() const { return handle.handle != 0; }
+};
+
+typedef BSPointerHandle<Actor> ActorHandle;
+extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
+
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void DecRefCount() {
+        if (_InterlockedDecrement(&uiRefCount) == 0) {
+            DeleteThis();
+        }
+    }
+
+    long uiRefCount;
+};
+
+class BSHandleRefObject : public NiRefObject {
+public:
+    void IncRefCount() {
+        _InterlockedIncrement(&uiRefCount);
+    }
+    void DecRefCount() {
+        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0) {
+            DeleteThis();
+        }
+    }
+};
+
+struct BSHandleEntry {
+    uint32_t handle;
+    uint32_t pad04;
+    BSHandleRefObject* object;
+};
+
+
+template <class T>
+class NiPointer {
+public:
+    NiPointer() : m_pObject(0) {}
+    void Release() {
+        if (m_pObject) {
+            m_pObject->DecRefCount();
+        }
+    }
+
+    NiPointer& operator=(T* ptr) {
+        if (m_pObject != ptr) {
+            if (ptr) {
+                ptr->IncRefCount();
+            }
+            T* old = m_pObject;
+            m_pObject = ptr;
+            if (old) {
+                old->DecRefCount();
+            }
+        }
+        return *this;
+    }
+
+    T* m_pObject;
+};
+
+template <class T>
+struct CombatHandlePtrProxy {
+    T* pObject;
+    ActorHandle handle;
+
+    CombatHandlePtrProxy(T* cached, const ActorHandle& fallback)
+        : pObject(cached)
+        , handle(cached ? BSUntypedPointerHandle_21_5_hNull : fallback) {}
+};
+
+class HandleManager;
+
+template <class T, class Manager>
+class BSPointerHandleManagerInterface {
+public:
+    static __declspec(noalias) bool GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& out);
+};
+
+static __forceinline float UnitizeGetLengthCustom(NiPoint3& v) {
+    float fSq = v.x * v.x;
+    fSq += v.y * v.y;
+    fSq += v.z * v.z;
+    float fLen = sqrtf(fSq);
+    if (fLen > 1e-06f) {
+        float fRecip = 1.0f / fLen;
+        v.x *= fRecip;
+        v.y *= fRecip;
+        v.z *= fRecip;
+        return fLen;
+    }
+    v.x = 0.0f; v.y = 0.0f; v.z = 0.0f;
+    return 0.0f;
+}
+static __forceinline float SqrLength(const NiPoint3& a) {
+    return a.x * a.x + a.y * a.y + a.z * a.z;
+}
+class TESObjectREFR {
+public:
+    TESWorldSpace* GetWorldspace();
+
+    uint64_t unk00[4];
+    BSHandleRefObject refCount; // +0x20 (size 0x10)
+    uint64_t unk30[20];
+    NiPoint3 location; // +0xd0
+    uint64_t unkE0[10];
+    uint32_t actorStateFlags; // +0x130
+};
+
+class Actor : public TESObjectREFR {
+public:
+    float GetFlightRadius() const;
+
+    void IncRefCount() {
+        refCount.IncRefCount();
+    }
+    void DecRefCount() {
+        refCount.DecRefCount();
+    }
+};
+
+template <class T>
+class CombatHandlePtr {
+public:
+    NiPointer<T> spObject;
+    T* pObject;
+
+    CombatHandlePtr(const CombatHandlePtrProxy<T>& proxy) : spObject() {
+        if (proxy.handle.IsValid()) {
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(proxy.handle, spObject);
+            pObject = spObject.m_pObject;
+        } else {
+            pObject = proxy.pObject;
+        }
+    }
+    void Release() { spObject.Release(); }
+
+    T* const& GetPtr() const { return pObject; }
+    operator T*() const { return GetPtr(); }
+    T* operator->() const { return GetPtr(); }
+};
+
+class BSPathingLocation {
+public:
+    void BSPathingLocation_ctor_NiPoint3(const NiPoint3&, const BSPathingLocation&);
+    void BSPathingLocation_dtor();
+    BSPathingLocation& operator=(const BSPathingLocation& rhs);
+
+    NiPoint3 location;
+    uint32_t pad0C;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint16_t unk28;
+    uint8_t unk2A;
+    uint8_t flags; // +0x2b
+    uint32_t pad2C;
+};
+
+class Pathing {
+public:
+    BSPathingLocation MakePathingLocation(const Actor* actor);
+};
+
+class CombatArea {
+public:
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual bool CheckStraightLine(const NiPoint3&, NiPoint3&);
+};
+class CombatCluster {
+public:
+    bool CheckStraightLine(const NiPoint3&, NiPoint3&) const;
+};
+class CombatGroup {
+public:
+    const CombatCluster* GetMemberCluster(Actor&) const;
+};
+class CombatUtilities {
+public:
+    static bool CheckStraightPath(TESObjectREFR*, const NiPoint3&, NiPoint3&, float, float);
+};
+class BSPathing {
+public:
+    bool GetNavMeshZForLocation(BSPathingLocation&, float&);
+};
+extern BSPathing* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
+extern unsigned iCombatPathingStraightPathIntervalMaxCount_uValue_str;
+extern float fCombatPathingStraightPathIntervalDistance_uValue_str;
+template<class T> class CombatFlagsT {
+public:
+    T flags[1];
+};
+class CombatController {
+public:
+    uint64_t eventSource[8];
+    CombatGroup* group;
+    void* state;
+    void* inventory;
+    void* blackboard;
+    void* behavior;
+    ActorHandle attacker;
+    ActorHandle target;
+    uint64_t combatStateAndControllers[17];
+    CombatArea* activeArea;
+    uint64_t targetSelectionAndCache[15];
+    Actor* cachedAttacker;
+    ActorHandle GetAttackerHandle() const { return attacker; }
+    bool CheckLocation(const NiPoint3&, float, CombatFlagsT<int>) const;
+    bool CheckStraightPath(NiPoint3&, float, float, CombatFlagsT<int>) const;
+};
+bool CombatController::CheckStraightPath(NiPoint3& location, float speed, float minimum, CombatFlagsT<int> flags) const {
+    CombatHandlePtr<Actor> actor(CombatHandlePtrProxy<Actor>(cachedAttacker, GetAttackerHandle()));
+    bool success;
+    const NiPoint3& start = actor->location;
+    if (activeArea && !activeArea->CheckStraightLine(start, location)) {
+        if (minimum < 0 || SqrLength(start - location) < minimum * minimum) {
+            success = false;
+            goto finished;
+        }
+    }
+    if ((static_cast<unsigned char>(unsigned(flags.flags[0]) >> 5) & 1) != 0) {
+        const CombatCluster* cluster = group->GetMemberCluster(*actor);
+        if (cluster && !cluster->CheckStraightLine(start, location)) {
+            if (minimum < 0 || SqrLength(start - location) < minimum * minimum) {
+                success = false;
+                goto finished;
+            }
+        }
+    }
+    success = CombatUtilities::CheckStraightPath(actor, start, location, speed, minimum);
+    if (success && flags.flags[0]) {
+        NiPoint3 direction = location - start;
+        float length = UnitizeGetLengthCustom(direction);
+        const bool reverse = (flags.flags[0] & (int)0x80000000) != 0;
+        if (!reverse && CheckLocation(location, length / speed, flags)) {
+            success = true;
+            goto finished;
+        }
+        success = false;
+        float range = length - minimum;
+        unsigned count = unsigned(range / fCombatPathingStraightPathIntervalDistance_uValue_str) + (minimum > 0);
+        count = count > iCombatPathingStraightPathIntervalMaxCount_uValue_str ? iCombatPathingStraightPathIntervalMaxCount_uValue_str : count < 1 ? 1 : count;
+        float step = range / (count + (minimum <= 0));
+        count += reverse != false;
+        BSPathingLocation origin = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(actor);
+        NiPoint3 current = reverse ? start : location;
+        for (unsigned i = 0; i < count && !success; ++i) {
+            unsigned index = reverse ? count - i - 1 : i + 1;
+            float distance = length - index * step;
+            current.x = start.x + distance * direction.x;
+            current.y = start.y + distance * direction.y;
+            BSPathingLocation candidate;
+            if (actor.GetPtr() != (Actor*)2) candidate.BSPathingLocation_ctor_NiPoint3(current, origin); else candidate.BSPathingLocation_ctor_NiPoint3(current, origin);
+            bool bNav = (actor.GetPtr() != (Actor*)1) ? BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->GetNavMeshZForLocation(candidate, current.z) : BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->GetNavMeshZForLocation(candidate, current.z);
+            if (bNav && CheckLocation(current, distance / speed, flags)) {
+                location = current;
+                success = true;
+            }
+            candidate.BSPathingLocation_dtor();
+        }
+        origin.BSPathingLocation_dtor();
+    }
+finished:
+    actor.Release();
+    return success;
+}
+}   // namespace ns_CombatController_CheckStraightPath
+#pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+
+// @f4 0x1408a1d80
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_CombatController_SetupPathingRequest {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+
+class HandleManager;
+class BSHandleRefObject {
+public:
+  virtual ~BSHandleRefObject();
+  virtual void DeleteThis() throw();
+  long refCount;
+  void Release() {
+    unsigned remaining = _InterlockedDecrement(&refCount);
+    if (!(remaining & 0x3ff))
+      DeleteThis();
+  }
+};
+
+template <class T> class NiPointer {
+public:
+  T *ptr;
+  NiPointer() : ptr(0) {}
+
+  ~NiPointer() throw() {
+    if (ptr)
+      ptr->Release();
+  }
+  void Set(T *value) {
+    T *old = ptr;
+    if (old != value) {
+      if (value)
+        _InterlockedIncrement(&value->refCount);
+      ptr = value;
+      if (old)
+        old->Release();
+    }
+  }
+};
+
+template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
+public:
+  unsigned value;
+};
+
+template <class T, class Handle> class BSPointerHandle : public Handle {
+public:
+  explicit BSPointerHandle(unsigned bits = 0) { this->value = bits; }
+  BSPointerHandle(const BSPointerHandle &h) { this->value = h.value; }
+};
+
+struct HandleEntry {
+  unsigned state;
+  BSHandleRefObject *object;
+};
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+public:
+  char referenceState[0xd0 - 0x30];
+  NiPoint3 location;
+};
+class Actor : public TESObjectREFR {};
+typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
+
+template <class T, class Manager> class BSPointerHandleManagerInterface {
+public:
+  static bool GetSmartPointer(
+      const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
+      NiPointer<T> &out) {
+    if (handle.value) {
+      unsigned index = handle.value & 0x1fffff;
+      unsigned age = handle.value & 0x3e00000;
+      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+      out.Set(static_cast<T *>(entry.object));
+      if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
+          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+        out.Set(0);
+      }
+    } else
+      out.Set(0);
+    return out.ptr != 0;
+  }
+};
+typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
+extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
+
+struct ActorSource {
+  Actor *direct;
+  ActorHandle handle;
+  ActorSource(Actor *ptr, const ActorHandle &h)
+      : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
+};
+struct ActorRef {
+  NiPointer<Actor> held;
+  Actor *actor;
+  explicit ActorRef(const ActorSource &source) {
+    if (source.handle.value) {
+      ActorManager::GetSmartPointer(source.handle, held);
+      actor = held.ptr;
+    } else {
+      actor = source.direct;
+    }
+  }
+};
+
+class BSPathingLocation {
+public:
+  NiPoint3 point;
+  char alignment[4];
+  void *pNavMesh;
+  void *pNavMeshes;
+  void *spCell;
+  unsigned short usTriangle;
+  unsigned char uiFlags, uiClientData;
+  ~BSPathingLocation() throw();
+};
+class BSPathingStart {
+public:
+  BSPathingLocation Location;
+  float zDelta, radius;
+};
+struct BSTArrayIteratorBase {
+  ~BSTArrayIteratorBase() throw() {}
+};
+template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
+  T *ptr;
+  BSTArrayIterator(T *p) throw() : ptr(p) {}
+
+  T &operator*() const { return *ptr; }
+  BSTArrayIterator &operator++() {
+    ++ptr;
+    return *this;
+  }
+  bool operator!=(const BSTArrayIterator &rhs) const { return ptr != rhs.ptr; }
+};
+template <class T>
+class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
+public:
+  T *beginPtr() throw() {
+    T *first = static_cast<T *>(data);
+    if (!size)
+      first = 0;
+    return first;
+  }
+  T *endPtr() throw() {
+    T *last;
+    if (!size)
+      last = 0;
+    else
+      last = static_cast<T *>(data) + size;
+    return last;
+  }
+  ~BSScrapArray() throw() {
+    T *first = static_cast<T *>(data);
+    if (first) {
+      unsigned n = size;
+      if (n) {
+        size_t count = n;
+        do {
+          first->~T();
+          ++first;
+        } while (--count);
+      }
+      Deallocate();
+      size = 0;
+    }
+  }
+};
+namespace CombatMathUtilities {
+class GenericShape;
+}
+class CombatPathingRequest;
+class CombatArea {
+public:
+  virtual ~CombatArea();
+  virtual void DeleteThis() throw();
+  virtual void slot02();
+  virtual void slot03();
+  virtual void slot04();
+  virtual bool Contains(const BSPathingLocation &, float) throw();
+  virtual void slot06();
+  virtual void slot07();
+  virtual void slot08();
+  virtual void slot09();
+  virtual void SetupPathingRequest(CombatPathingRequest *) throw();
+};
+class CombatPathingRequest {
+public:
+  virtual ~CombatPathingRequest();
+  virtual void PathOperation1();
+  virtual void PathOperation2();
+  virtual void PathOperation3();
+  virtual void PathOperation4();
+  virtual void PathOperation5();
+  virtual void PathOperation6();
+  virtual void PathOperation7();
+  virtual void PathOperation8();
+  virtual void PathOperation9();
+  virtual void PathOperation10();
+  virtual void PathOperation11();
+  virtual void PathOperation12();
+  virtual void PathOperation13();
+
+  virtual unsigned GetClassType() const throw();
+  char startState[0x50];
+  BSPathingLocation GoalLocation;
+  char goalRange[4];
+  float fGoalRadius;
+  char restrictions[0xba - 0x90];
+  unsigned short searchFlags;
+  char parameters[0x144 - 0xbc];
+  union {
+    unsigned flags;
+    unsigned char flagBytes[4];
+  };
+  bool HasFlag(unsigned bit) const { return (flags >> bit) & 1; }
+  bool HasGoalFlag(unsigned bit) const {
+    return (GoalLocation.uiFlags & (1u << bit)) > 0u;
+  }
+  void AddPreferredSearchArea(const CombatMathUtilities::GenericShape &,
+                              unsigned short, bool) throw();
+  void AddAlternatePathStart(const BSPathingStart &) throw();
+};
+namespace CombatMathUtilities {
+class Box {
+public:
+  int type;
+  __m128 Orientation[3];
+  NiPoint3 Center, HalfExtents;
+  void AddPoint(const NiPoint3 &, float) throw();
+};
+class GenericShape {
+public:
+  __declspec(align(16)) unsigned char shape[0xa0];
+  GenericShape(const Box &box) throw() {
+    memcpy_s(shape, sizeof(shape), &box, sizeof(box));
+  }
+};
+} // namespace CombatMathUtilities
+class CombatCluster {
+public:
+  static unsigned short GetShapeID() throw();
+  char clusterState[0x30];
+  CombatMathUtilities::Box Box;
+};
+class CombatGroup {
+public:
+  const CombatCluster *GetMemberCluster(Actor &) const throw();
+};
+class CombatThreatMap {
+public:
+  void SetupPathingRequest(CombatPathingRequest *) const throw();
+};
+struct TESCombatStyle {
+  char general[0x44];
+  float avoidThreatChance;
+};
+class CombatPathBuilderStandard {
+public:
+  static unsigned GetClassType() throw();
+};
+class CombatPathUtilities {
+public:
+  static bool
+  CalculateAlternatePathStartLocations(Actor *,
+                                       BSScrapArray<BSPathingStart> &) throw();
+};
+extern CombatThreatMap *BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
+
+extern void BSPathingRequest_RemoveAvoidNodes(CombatPathingRequest *, int) throw();
+struct StaticAvoidNodeManager;
+struct AddStaticAvoidNode {
+  CombatPathingRequest **request;
+};
+extern StaticAvoidNodeManager *BSTSingletonSDMBase_pinstanceS_StaticAvoidNodeManager;
+extern int StaticAvoidNodeManager_ForEachAvoidNode_lambda_af896bd3(StaticAvoidNodeManager *,
+                         AddStaticAvoidNode &) throw();
+
+extern const float fCombatClusterPreferredAreaOffset_uValue_str;
+
+class CombatController {
+public:
+  char controllerState[0x40];
+  CombatGroup *pCombatGroup;
+  char behaviorState[0x20];
+  ActorHandle hAttacker;
+  char stanceState[0x14];
+  TESCombatStyle *pCurrentCombatStyle;
+  char movementState[0x70];
+  CombatArea *pActiveCombatArea;
+  char selectorState[0x78];
+  Actor *spCachedAttacker;
+  bool SetupPathingRequest(CombatPathingRequest *apRequest) const throw();
+};
+// src: PC_PDB_2019 0x1408a1d80
+bool CombatController::SetupPathingRequest(
+    CombatPathingRequest *apRequest) const throw() {
+  bool success = true;
+  ActorRef spattacker(
+      ActorSource(spCachedAttacker, ActorHandle(hAttacker.value)));
+  if (pActiveCombatArea) {
+    if (!apRequest->HasGoalFlag(1) && !apRequest->HasFlag(21) &&
+        !(apRequest->searchFlags & 1) &&
+        apRequest->GetClassType() ==
+            CombatPathBuilderStandard::GetClassType() &&
+        !pActiveCombatArea->Contains(apRequest->GoalLocation,
+                                     apRequest->fGoalRadius)) {
+      success = false;
+      goto done;
+    }
+    pActiveCombatArea->SetupPathingRequest(apRequest);
+  }
+  {
+    BSScrapArray<BSPathingStart> pathStartArray;
+    if (!apRequest->HasFlag(22) &&
+        CombatPathUtilities::CalculateAlternatePathStartLocations(
+            spattacker.actor, pathStartArray)) {
+      for (BSTArrayIterator<BSPathingStart> i(pathStartArray.beginPtr()),
+           end(pathStartArray.endPtr());
+           i != end; ++i)
+        apRequest->AddAlternatePathStart(*i);
+    }
+    if (pCurrentCombatStyle->avoidThreatChance > 0)
+      BSTSingletonSDMBase_pinstanceS_CombatThreatMap->SetupPathingRequest(apRequest);
+    BSPathingRequest_RemoveAvoidNodes(apRequest, 5);
+    AddStaticAvoidNode visitor = {&apRequest};
+    StaticAvoidNodeManager_ForEachAvoidNode_lambda_af896bd3(BSTSingletonSDMBase_pinstanceS_StaticAvoidNodeManager, visitor);
+    const CombatCluster *cluster =
+        pCombatGroup->GetMemberCluster(*spattacker.actor);
+    if (cluster && !(apRequest->flagBytes[2] & 1)) {
+      CombatMathUtilities::Box area;
+      area.type = cluster->Box.type;
+      for (unsigned i = 0; i < 3; ++i)
+        area.Orientation[i] = cluster->Box.Orientation[i];
+      area.Center.x = cluster->Box.Center.x;
+      area.Center.y = cluster->Box.Center.y;
+      area.Center.z = cluster->Box.Center.z;
+      area.HalfExtents.x = cluster->Box.HalfExtents.x;
+      area.HalfExtents.z = cluster->Box.HalfExtents.z;
+      area.HalfExtents.y = cluster->Box.HalfExtents.y;
+      area.HalfExtents.x += fCombatClusterPreferredAreaOffset_uValue_str;
+      area.HalfExtents.y += fCombatClusterPreferredAreaOffset_uValue_str;
+      area.HalfExtents.z += fCombatClusterPreferredAreaOffset_uValue_str;
+      area.AddPoint(spattacker.actor->location, fCombatClusterPreferredAreaOffset_uValue_str);
+      CombatMathUtilities::GenericShape shape(area);
+      apRequest->AddPreferredSearchArea(shape, CombatCluster::GetShapeID(),
+                                        true);
+    }
+  }
+done:
+  return success;
+}
+}   // namespace ns_CombatController_SetupPathingRequest
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x1408a2910
+namespace ns_CombatController_UpdateAimLocation {
+class BSHandleRefObject {
+public:
+  virtual ~BSHandleRefObject() throw();
+  virtual void DeleteThis() throw();
+  long refCount;
+  void Release() throw() {
+    if (!(_InterlockedDecrement(&refCount) & 0x3ff))
+      DeleteThis();
+  }
+};
+class TESForm {
+public:
+  virtual ~TESForm() throw();
+  void *sourceFiles;
+  unsigned flags;
+  unsigned formID;
+  char formState[8];
+};
+class TESRace {
+public:
+  char raceData[0x1c8];
+  float fAimAngleTolerance;
+};
+class TESObjectREFR : public TESForm, public BSHandleRefObject {};
+class Actor : public TESObjectREFR {
+public:
+  char actorData[0x418 - 0x30];
+  TESRace *pRace;
+  bool GetMaximumAimHeadingAngles(float &arfHeadingMaxLeft, float &arfHeadingMaxRight) const throw();
+  float GetNormalizedAngleAcceleration() const throw();
+  void SetLookAtTarget(float afAngleToleranceCCW, float afAngleToleranceCW, const NiPoint3 &arPoint, float afNormalizedRotationSpeed, float afNormalizedRotationAcceleration) throw();
+  void ClearLookAtTarget() throw();
+};
+template <class T> class NiPointer {
+public:
+  T *ptr;
+  NiPointer() throw() : ptr(0) {}
+  ~NiPointer() throw() {
+    if (ptr)
+      ptr->Release();
+  }
+  void Set(T *value) throw() {
+    T *old = ptr;
+    if (old != value) {
+      if (value)
+        _InterlockedIncrement(&value->refCount);
+      ptr = value;
+      if (old)
+        old->Release();
+    }
+  }
+};
+template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
+public:
+  unsigned value;
+};
+template <class T, class Handle> class BSPointerHandle : public Handle {
+public:
+  explicit BSPointerHandle(unsigned bits = 0) throw() { value = bits; }
+  BSPointerHandle(const BSPointerHandle &h) throw() { value = h.value; }
+};
+typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
+struct HandleEntry {
+  unsigned state;
+  BSHandleRefObject *object;
+};
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+class HandleManager;
+template <class T, class Manager> class BSPointerHandleManagerInterface {
+public:
+  static bool GetSmartPointer(
+      const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
+      NiPointer<T> &out) throw() {
+    if (handle.value) {
+      unsigned index = handle.value & 0x1fffff;
+      unsigned age = handle.value & 0x3e00000;
+      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+      out.Set(static_cast<T *>(entry.object));
+      if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
+          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+        out.Set(0);
+      }
+    } else
+      out.Set(0);
+    return out.ptr != 0;
+  }
+};
+typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
+extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
+struct ActorSource {
+  Actor *direct;
+  ActorHandle handle;
+  ActorSource(Actor *ptr, const ActorHandle &h) throw()
+      : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
+};
+struct ActorRef {
+  NiPointer<Actor> held;
+  Actor *actor;
+  explicit ActorRef(const ActorSource &source) throw() {
+    if (source.handle.value) {
+      ActorManager::GetSmartPointer(source.handle, held);
+      actor = held.ptr;
+    } else {
+      actor = source.direct;
+    }
+  }
+};
+class CombatAimController {
+public:
+  char aimState[0x18];
+  NiPoint3 AimLocation;
+  char aimData[0x34 - 0x24];
+  unsigned uiFlags;
+  float fLastUpdateTime;
+  bool GetFlag(unsigned bit) const { return ((uiFlags >> bit) & 1) != 0; }
+};
+extern float AITimer_fTimer;
+extern float fCombatAngleTolerance_uValue_str;
+extern float DEG_TO_RAD_CombatController;
+extern float fCombatPathingRotationAccelerationMult_uValue_str;
+extern float fCombatPathingNormalizedRotationSpeed_uValue_str;
+class CombatController {
+public:
+  char controllerState[0x68];
+  unsigned hAttacker, hTarget;
+  char controllerData[0xb8 - 0x70];
+  CombatAimController *pCurrentAimController;
+  char behaviorState[0x178 - 0xc0];
+  Actor *spCachedAttacker, *spCachedTarget;
+  bool bFirstUpdate, bStopCombat, bStoppingCombat;
+
+protected:
+  void UpdateActiveAimController() throw();
+  void UpdateAimLocation();
+};
+
+// src: PC_PDB_2019 0x1408a2910
+void CombatController::UpdateAimLocation() {
+  CombatAimController *pPrevious = pCurrentAimController;
+  UpdateActiveAimController();
+  if (pPrevious == pCurrentAimController &&
+      (!pCurrentAimController || AITimer_fTimer != pCurrentAimController->fLastUpdateTime))
+    return;
+  ActorRef spattacker(ActorSource(spCachedAttacker, ActorHandle(hAttacker)));
+  if (!spattacker.actor)
+    return;
+  if (pCurrentAimController && !pCurrentAimController->GetFlag(4)) {
+    float faimToleranceCCW = 0.0f;
+    float faimToleranceCW = 0.0f;
+    if (!pCurrentAimController->GetFlag(7) ||
+        !spattacker.actor->GetMaximumAimHeadingAngles(faimToleranceCCW, faimToleranceCW)) {
+      float fTolerance = spattacker.actor->pRace->fAimAngleTolerance;
+      if (!(fTolerance > fCombatAngleTolerance_uValue_str))
+        fTolerance = fCombatAngleTolerance_uValue_str;
+      fTolerance *= DEG_TO_RAD_CombatController;
+      faimToleranceCW = fTolerance;
+      faimToleranceCCW = fTolerance;
+    }
+    float fAccelerationMult = fCombatPathingRotationAccelerationMult_uValue_str;
+    float fRotationSpeed = fCombatPathingNormalizedRotationSpeed_uValue_str;
+    CombatAimController *pAim = pCurrentAimController;
+    spattacker.actor->SetLookAtTarget(faimToleranceCCW, faimToleranceCW, pAim->AimLocation, fRotationSpeed,
+                                      spattacker.actor->GetNormalizedAngleAcceleration() * fAccelerationMult);
+  } else {
+    spattacker.actor->ClearLookAtTarget();
+  }
+}
+}   // namespace ns_CombatController_UpdateAimLocation

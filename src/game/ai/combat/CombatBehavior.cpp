@@ -1,10 +1,55 @@
 // Functions of game/ai/combat/CombatBehavior in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <stdint.h>
+#include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "NiPoint3.h"
+#include <math.h>
+#include "hkPlanarPrelude.h"
+#include <type_traits>
+#include <stdint.h>
 #include "MemoryManager.h"
 #include <new>
 #include <intrin.h>
+
+// @f4 0x1410bef60
+namespace ns_CombatBehavior_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
+
+bool CombatBehavior_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_CombatBehavior_lambda_3917b636_operator_call
+
+// @f4 0x1410befb0
+namespace ns_CombatBehavior_lambda_4b841932_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool CombatBehavior_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_CombatBehavior_lambda_4b841932_operator_call
 
 // @f4 0x1410bf000
 namespace ns_CombatBehavior_CheckTargetChanged {
@@ -215,68 +260,68 @@ bool CombatBehaviorAction_Validate(void* self)
 }   // namespace ns_CombatBehaviorAction_Validate
 
 // @f4 0x1410bf230
-namespace ns_lambda_adf0a914_ctor {
+namespace ns_CombatBehavior_lambda_adf0a914_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_adf0a914_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* CombatBehavior_lambda_adf0a914_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_adf0a914_ctor
+}   // namespace ns_CombatBehavior_lambda_adf0a914_ctor
 
 // @f4 0x1410bf240
-namespace ns_lambda_adf0a914_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatBehavior_lambda_adf0a914_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_adf0a914_operator_call(unsigned int* apValue, void** appObject)
+bool CombatBehavior_lambda_adf0a914_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_adf0a914_operator_call
+}   // namespace ns_CombatBehavior_lambda_adf0a914_operator_call
 
 // @f4 0x1410bf2c0
-namespace ns_lambda_64543b26_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatBehavior_lambda_64543b26_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_64543b26_operator_call(unsigned int* apValue, void** appObject)
+bool CombatBehavior_lambda_64543b26_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_64543b26_operator_call
+}   // namespace ns_CombatBehavior_lambda_64543b26_operator_call
 
 // @f4 0x1410bf350
-namespace ns_lambda_7fa4746f_operator_call {
+namespace ns_CombatBehavior_lambda_7fa4746f_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_7fa4746f_operator_call(void*, void** handle)
+bool CombatBehavior_lambda_7fa4746f_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_7fa4746f_operator_call
+}   // namespace ns_CombatBehavior_lambda_7fa4746f_operator_call
 
 // @f4 0x1410bf370
-namespace ns_lambda_7fa4746f_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CombatBehavior_lambda_7fa4746f_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_7fa4746f_helper_func_cdecl(void* entry)
+bool CombatBehavior_lambda_7fa4746f_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_7fa4746f_helper_func_cdecl
+}   // namespace ns_CombatBehavior_lambda_7fa4746f_helper_func_cdecl
 
 // @f4 0x1410bf3c0
-namespace ns_lambda_76035701_operator_call {
+namespace ns_CombatBehavior_lambda_76035701_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -284,26 +329,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_76035701_operator_call(void* context, ManagedObject* const& object)
+bool CombatBehavior_lambda_76035701_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_76035701_operator_call
+}   // namespace ns_CombatBehavior_lambda_76035701_operator_call
 
 // @f4 0x1410bf410
-namespace ns_lambda_76035701_helper_func_cdecl {
+namespace ns_CombatBehavior_lambda_76035701_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -311,23 +356,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_76035701_helper_func_cdecl(ManagedObject* const& object)
+bool CombatBehavior_lambda_76035701_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_76035701_helper_func_cdecl
+}   // namespace ns_CombatBehavior_lambda_76035701_helper_func_cdecl
 
 // @f4 0x142abb810
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehavior {
@@ -361,37 +406,37 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehavior
 
 // @f4 0x142abb850
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehavior {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehavior();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehavior()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehavior);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehavior
 
 // @f4 0x142abb860
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior
 
 // @f4 0x142abb870
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehavior {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehavior();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehavior()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehavior);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehavior
 
 // @f4 0x142abb880
 namespace ns_init_DEG_15_CombatBehavior {
@@ -419,11 +464,11 @@ void init_DEG_1_CombatBehavior()
 // @f4 0x142abb8c0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehavior {
 extern unsigned char EmptyIdentifierSC_CombatBehavior[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehavior()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_CombatBehavior, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehavior, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehavior
 
@@ -538,28 +583,28 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehavior
 
 // @f4 0x142beb310
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehavior {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehavior()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehavior
 
 // @f4 0x142beb320
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior
 
 // @f4 0x142beb330
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehavior {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehavior()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehavior

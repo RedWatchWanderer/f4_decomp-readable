@@ -203,7 +203,7 @@ ListLegalDocumentsFlow::ListLegalDocumentsFlow(void *session, int application,
 }   // namespace ns_bnet_ListLegalDocumentsFlow_ctor
 
 // @f4 0x14264e160
-namespace ns_bnet_ListLegalDocumentsFlow_ctor_2 {
+namespace ns_bnet_ListLegalDocumentsFlow_ctor_Language_Legal_DocumentFormat {
 extern void *(*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 struct CbBase {
@@ -396,10 +396,10 @@ ListLegalDocumentsFlow::ListLegalDocumentsFlow(const void *session, unsigned app
                 JobOptions())));
 }
 } // namespace bnet
-}   // namespace ns_bnet_ListLegalDocumentsFlow_ctor_2
+}   // namespace ns_bnet_ListLegalDocumentsFlow_ctor_Language_Legal_DocumentFormat
 
 // @f4 0x14264e3b0
-namespace ns_bnet_ListLegalDocumentsFlow_ctor_3 {
+namespace ns_bnet_ListLegalDocumentsFlow_ctor_Language {
 extern void *(*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 struct CbBase {
@@ -603,10 +603,10 @@ ListLegalDocumentsFlow::ListLegalDocumentsFlow(
       JobOptions()));
 }
 } // namespace bnet
-}   // namespace ns_bnet_ListLegalDocumentsFlow_ctor_3
+}   // namespace ns_bnet_ListLegalDocumentsFlow_ctor_Language
 
 // @f4 0x14264e5f0
-namespace ns_bnet_ListLegalDocumentsFlow_ctor_4 {
+namespace ns_bnet_ListLegalDocumentsFlow_ctor_User {
 extern void *(*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 struct CbBase {
@@ -811,10 +811,10 @@ ListLegalDocumentsFlow::ListLegalDocumentsFlow(
       JobOptions()));
 }
 } // namespace bnet
-}   // namespace ns_bnet_ListLegalDocumentsFlow_ctor_4
+}   // namespace ns_bnet_ListLegalDocumentsFlow_ctor_User
 
 // @f4 0x14264e830
-namespace ns_bnet_ListLegalDocumentsFlow_ctor_5 {
+namespace ns_bnet_ListLegalDocumentsFlow_ctor_User_Legal_DocumentFormat {
 extern void *(*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 struct CbBase {
@@ -1017,10 +1017,10 @@ ListLegalDocumentsFlow::ListLegalDocumentsFlow(
       JobOptions()));
 }
 } // namespace bnet
-}   // namespace ns_bnet_ListLegalDocumentsFlow_ctor_5
+}   // namespace ns_bnet_ListLegalDocumentsFlow_ctor_User_Legal_DocumentFormat
 
 // @f4 0x14264ea90
-namespace ns_bnet_ListLegalDocumentsFlow_ctor_6 {
+namespace ns_bnet_ListLegalDocumentsFlow_ctor_User_Language {
 extern void *(*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 struct CbBase {
@@ -1217,7 +1217,7 @@ ListLegalDocumentsFlow::ListLegalDocumentsFlow(
                           JobOptions())));
 }
 } // namespace bnet
-}   // namespace ns_bnet_ListLegalDocumentsFlow_ctor_6
+}   // namespace ns_bnet_ListLegalDocumentsFlow_ctor_User_Language
 
 // @f4 0x14264f560
 namespace ns_bnet_ListLegalDocumentsFlow_OnLegalDocumentsListed {
@@ -1350,7 +1350,7 @@ struct DocumentResult {
     value.ptr = 0;
   }
 };
-extern void bnet_Callback_SetStatus_14(DocumentResult*, const HttpResponseInfo&);
+extern void bnet_Callback_SetStatus_UniquePtr_FixedVector_LegalDocument(DocumentResult*, const HttpResponseInfo&);
 class ListLegalDocumentsFlow
     : public Sequence<ta::NonThreadSafe, ta::ErrorPropagation>,
       public _impl::Observable<_impl::AsyncOperation, BNetError> {
@@ -1386,12 +1386,12 @@ void ListLegalDocumentsFlow::OnLegalDocumentsListed(unsigned long long, UniquePt
     } else {
       progress = 1.0f;
       output->set(documents);
-      bnet_Callback_SetStatus_14(output.ptr, info);
+      bnet_Callback_SetStatus_UniquePtr_FixedVector_LegalDocument(output.ptr, info);
       bnet_ListLegalDocumentsFlow_OnCompletion(this);
     }
   } else {
     output->error = error;
-    bnet_Callback_SetStatus_14(output.ptr, info);
+    bnet_Callback_SetStatus_UniquePtr_FixedVector_LegalDocument(output.ptr, info);
     bnet_ListLegalDocumentsFlow_OnCompletion(this);
   }
 }

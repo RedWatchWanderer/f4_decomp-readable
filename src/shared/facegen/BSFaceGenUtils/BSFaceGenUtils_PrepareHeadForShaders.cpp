@@ -58,12 +58,12 @@ void PrepareHeadPartForShaders(BSFaceGenNiNode* apFaceNode, BGSHeadPart* apHeadP
 }
 
 // The thread's current memory context
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 class ScopedMemoryContext {
 public:
-    ScopedMemoryContext(unsigned int auiContext) : m_uiOldContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = m_uiOldContext; }
+    ScopedMemoryContext(unsigned int auiContext) : m_uiOldContext(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = m_uiOldContext; }
 
 private:
     unsigned int m_uiOldContext;

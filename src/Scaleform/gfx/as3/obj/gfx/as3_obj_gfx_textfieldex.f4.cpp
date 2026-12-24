@@ -7,14 +7,14 @@
 #include <cstring>
 
 // @f4 0x142406230
-namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Extensions_5 {
 struct RefObj;
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObj* obj);
 struct CheckResult { bool result; };
 struct Value;
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2UInt32(const Value* val, CheckResult* cr, uint32_t& out);
 extern bool Scaleform_GFx_AS3_Value_Convert2Boolean(const Value* val);
-extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(Value* val, RefObj* obj);
+extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Value* val, RefObj* obj);
 
 struct RefObj {
     uint8_t unk00[0x20];
@@ -48,7 +48,7 @@ struct SPtr {
     }
 };
 
-struct VU_142406230 {
+struct LocalVU {
     union {
         bool vbool;
         int32_t vint;
@@ -66,14 +66,14 @@ struct Value {
     uint32_t flags;
     uint32_t unk04;
     void* bonus;
-    VU_142406230 value;
+    LocalVU value;
     __forceinline void AssignUnsafe(const SPtr& v) {
         SPtr tmp(v);
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(this, tmp.pObject);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.pObject);
     }
 };
 
-struct VM_142406230 {
+struct LocalVM {
     uint8_t unk00[0xA8];
     bool handleException;
 };
@@ -83,14 +83,14 @@ struct BaseB { uint64_t b; };
 struct Target : BaseA, BaseB {};
 
 typedef void (Target::*MethodPtr)(SPtr&, bool, uint32_t);
-extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_203;
+extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_Extensions_5;
 
 struct UnboxBase {
-    VM_142406230* vm;
+    LocalVM* vm;
     Value* result;
     SPtr r;
 
-    __forceinline UnboxBase(VM_142406230& v, Value& res)
+    __forceinline UnboxBase(LocalVM& v, Value& res)
         : vm(&v), result(&res), r(0) {}
     __forceinline ~UnboxBase() {
         if (!vm->handleException) {
@@ -101,7 +101,7 @@ struct UnboxBase {
 struct UnboxArgV1 : UnboxBase {
     bool a1;
 
-    __forceinline UnboxArgV1(VM_142406230& v, Value& res, uint32_t argc, const Value* argv, bool d1)
+    __forceinline UnboxArgV1(LocalVM& v, Value& res, uint32_t argc, const Value* argv, bool d1)
         : UnboxBase(v, res), a1(d1) {
         if (argc > 0) {
             a1 = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv[0]);
@@ -111,7 +111,7 @@ struct UnboxArgV1 : UnboxBase {
 struct UnboxArgV2 : UnboxArgV1 {
     uint32_t a2;
 
-    __forceinline UnboxArgV2(VM_142406230& v, Value& res, uint32_t argc, const Value* argv, bool d1, uint32_t d2)
+    __forceinline UnboxArgV2(LocalVM& v, Value& res, uint32_t argc, const Value* argv, bool d1, uint32_t d2)
         : UnboxArgV1(v, res, argc, argv, d1), a2(d2) {
         if (!v.handleException && argc > 1) {
             CheckResult cr; Scaleform_GFx_AS3_Value_Convert2UInt32(&argv[1], &cr, a2);
@@ -122,28 +122,28 @@ struct UnboxArgV2 : UnboxArgV1 {
 struct ThunkInfo {};
 
 struct ThunkFunc2 {
-    static void Func(const ThunkInfo& ti, VM_142406230& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
+    static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x142406230
-void ThunkFunc2::Func(const ThunkInfo& ti, VM_142406230& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkFunc2::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     UnboxArgV2 args(vm, result, argc, argv, false, 0u);
     if (!vm.handleException) {
-        (obj->*Scaleform_GFx_AS3_ThunkFunc2_Method_203)(args.r, args.a1, args.a2);
+        (obj->*Scaleform_GFx_AS3_ThunkFunc2_Method_Extensions_5)(args.r, args.a1, args.a2);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Extensions_5
 
 // @f4 0x1424064b0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_2 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Extensions_6 {
 struct ASStringNode;
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 struct CheckResult { bool result; };
 struct Value;
 struct ASString;
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2UInt32(const Value* val, CheckResult* cr, uint32_t& out);
-extern CheckResult* Scaleform_GFx_AS3_Value_Convert2String_Scaleform_GFx_ASString(const Value* val, CheckResult* cr, ASString& out);
+extern CheckResult* Scaleform_GFx_AS3_Value_Convert2String_ASString(const Value* val, CheckResult* cr, ASString& out);
 
 struct ASStringManager;
 struct ASStringNode {
@@ -188,7 +188,7 @@ struct ASString {
     }
 };
 
-struct VU_1424064b0 {
+struct LocalVU {
     union {
         bool vbool;
         int32_t vint;
@@ -206,7 +206,7 @@ struct Value {
     uint32_t flags;
     uint32_t unk04;
     void* bonus;
-    VU_1424064b0 value;
+    LocalVU value;
 
 };
 
@@ -214,7 +214,7 @@ struct StringMgrHolder {
     uint8_t unk00[0x208];
     ASStringManager* stringMgr;
 };
-struct VM_1424064b0 {
+struct LocalVM {
     uint8_t unk00[0x10];
     struct StringMgrHolder* strHolder;
     uint8_t unk18[0x90];
@@ -226,19 +226,19 @@ struct BaseB { uint64_t b; };
 struct Target : BaseA, BaseB {};
 
 typedef void (Target::*MethodPtr)(Value&, const ASString&, uint32_t);
-extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_Scaleform_GFx_AS3_Value_Scaleform_GFx_ASString_u_long;
+extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_Extensions_6;
 
 struct UnboxBase {
-    VM_1424064b0* vm;
+    LocalVM* vm;
     Value* result;
 
-    __forceinline UnboxBase(VM_1424064b0& v, Value& res)
+    __forceinline UnboxBase(LocalVM& v, Value& res)
         : vm(&v), result(&res) {}
 };
 struct UnboxArgV1 : UnboxBase {
     ASString a1;
 
-    __forceinline UnboxArgV1(VM_1424064b0& v, Value& res, uint32_t argc, const Value* argv, const ASString& d1)
+    __forceinline UnboxArgV1(LocalVM& v, Value& res, uint32_t argc, const Value* argv, const ASString& d1)
         : UnboxBase(v, res), a1(d1) {
         if (argc > 0) {
             uint32_t kind = argv[0].flags & 0x1Fu;
@@ -246,7 +246,7 @@ struct UnboxArgV1 : UnboxBase {
                 a1.SetNull();
             } else {
                 CheckResult cr;
-                Scaleform_GFx_AS3_Value_Convert2String_Scaleform_GFx_ASString(&argv[0], &cr, a1);
+                Scaleform_GFx_AS3_Value_Convert2String_ASString(&argv[0], &cr, a1);
             }
         }
     }
@@ -254,7 +254,7 @@ struct UnboxArgV1 : UnboxBase {
 struct UnboxArgV2 : UnboxArgV1 {
     uint32_t a2;
 
-    __forceinline UnboxArgV2(VM_1424064b0& v, Value& res, uint32_t argc, const Value* argv, const ASString& d1, uint32_t d2)
+    __forceinline UnboxArgV2(LocalVM& v, Value& res, uint32_t argc, const Value* argv, const ASString& d1, uint32_t d2)
         : UnboxArgV1(v, res, argc, argv, d1), a2(d2) {
         if (!v.handleException && argc > 1) {
             CheckResult cr; Scaleform_GFx_AS3_Value_Convert2UInt32(&argv[1], &cr, a2);
@@ -265,24 +265,24 @@ struct UnboxArgV2 : UnboxArgV1 {
 struct ThunkInfo {};
 
 struct ThunkFunc2 {
-    static void Func(const ThunkInfo& ti, VM_1424064b0& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
+    static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x1424064b0
-void ThunkFunc2::Func(const ThunkInfo& ti, VM_1424064b0& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkFunc2::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     ASString def1(&vm.strHolder->stringMgr->emptyNode);
     UnboxArgV2 args(vm, result, argc, argv, def1, 0u);
     if (!vm.handleException) {
-        (obj->*Scaleform_GFx_AS3_ThunkFunc2_Method_Scaleform_GFx_AS3_Value_Scaleform_GFx_ASString_u_long)(*args.result, args.a1, args.a2);
+        (obj->*Scaleform_GFx_AS3_ThunkFunc2_Method_Extensions_6)(*args.result, args.a1, args.a2);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_2
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Extensions_6
 
 // @f4 0x1424066e0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_3 {
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_526)(void* self, void* out, unsigned long a0);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_part_188;
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_gfx_Extensions {
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_gfx_Extensions)(void* self, void* out, unsigned long a0);
+extern int Scaleform_GFx_AS3_ThunkFunc1_Method_fl_gfx_Extensions_at_8;
 
 namespace Scaleform {
 namespace GFx {
@@ -384,14 +384,14 @@ void ThunkFunc1<Classes::fl_gfx::Extensions, 7, ASString, unsigned long>::Func(c
     void* self = obj.object;
     UnboxArgV1_ASString_ulong a(vm, result, argc, args);
     if (!vm.HandleException)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_526((char*)self + Scaleform_GFx_AS3_ThunkFunc1_Method_part_188, &a.r, a.a0);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_gfx_Extensions((char*)self + Scaleform_GFx_AS3_ThunkFunc1_Method_fl_gfx_Extensions_at_8, &a.r, a.a0);
     if (!a.vm->HandleException)
         a.result->AssignUnsafe(a.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_3
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_gfx_Extensions
 
 // @f4 0x142406970
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_6 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Extensions_8 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -566,7 +566,7 @@ struct UnboxArgV1<R, Instances::fl_display::DisplayObject*> : UnboxArgV0<R> {
 
 
 // The method this thunk calls.  src: reasoned (a member function pointer: the function, then the this adjustment)
-extern void (Classes::fl_gfx::Extensions::*Scaleform_GFx_AS3_ThunkFunc1_Method_u_long_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject)(unsigned long& result, Instances::fl_display::DisplayObject* a0);
+extern void (Classes::fl_gfx::Extensions::*Scaleform_GFx_AS3_ThunkFunc1_Method_Extensions_8)(unsigned long& result, Instances::fl_display::DisplayObject* a0);
 
 // Calls a native method with one argument from ActionScript.  src: modding community (Buffout 4 PDB)
 template <class T, int N, class R, class A0>
@@ -580,17 +580,17 @@ void ThunkFunc1<Classes::fl_gfx::Extensions, 8, unsigned long, Instances::fl_dis
     Classes::fl_gfx::Extensions* object = static_cast<Classes::fl_gfx::Extensions*>(thisValue.GetObject());
     UnboxArgV1<unsigned long, Instances::fl_display::DisplayObject*> args(vm, result, argc, argv);
     if (!vm.IsException()) {
-        (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_u_long_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject)(args.r, args.a0);
+        (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_Extensions_8)(args.r, args.a0);
     }
 }
 
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_6
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Extensions_8
 
 // @f4 0x142406c20
-namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_3 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Extensions_9 {
 // The same machine code as Scaleform::GFx::AS3::ThunkFunc2<Scaleform::GFx::AS3::Classes::fl_gfx::FocusManager,6,Scaleform::GFx::AS3::Value,Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject*,ulong>::Func(Scaleform::GFx::AS3::ThunkInfo&,Scaleform::GFx::AS3::VM&,Scaleform::GFx::AS3::Value&,Scaleform::GFx::AS3::Value&,uint,Scaleform::GFx::AS3::Value*) (0x142407810); the declarations below are named after that copy's types.
 
 namespace Scaleform {
@@ -793,7 +793,7 @@ struct UnboxArgV2 : UnboxArgV1<R, A0> {
 };
 
 // The method this thunk calls.  src: reasoned (a member function pointer: the function, then the this adjustment)
-extern void (Classes::fl_gfx::FocusManager::*Scaleform_GFx_AS3_ThunkFunc2_Method_204)(Value& result, Instances::fl_display::InteractiveObject* a0, unsigned long a1);
+extern void (Classes::fl_gfx::FocusManager::*Scaleform_GFx_AS3_ThunkFunc2_Method_Extensions_9)(Value& result, Instances::fl_display::InteractiveObject* a0, unsigned long a1);
 
 // Calls a native method with two arguments from ActionScript.  src: modding community (Buffout 4 PDB)
 template <class T, int N, class R, class A0, class A1>
@@ -807,17 +807,17 @@ void ThunkFunc2<Classes::fl_gfx::FocusManager, 6, Value, Instances::fl_display::
     Classes::fl_gfx::FocusManager* object = static_cast<Classes::fl_gfx::FocusManager*>(thisValue.GetObject());
     UnboxArgV2<Value, Instances::fl_display::InteractiveObject*, unsigned long> args(vm, result, argc, argv);
     if (!vm.IsException()) {
-        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_204)(args.result, args.a0, args.a1);
+        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_Extensions_9)(args.result, args.a0, args.a1);
     }
 }
 
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_3
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Extensions_9
 
 // @f4 0x142406e60
-namespace ns_Scaleform_GFx_AS3_ThunkFunc4_Func_AS3_Obj_Gfx_All {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc4_Func_fl_gfx {
 namespace Scaleform
 {
     namespace GFx
@@ -1235,7 +1235,7 @@ namespace Scaleform
 }
 
 // FocusManager class method 3
-extern "C" const Scaleform::GFx::AS3::ThunkFunc4<Scaleform::GFx::AS3::Classes::fl_gfx::FocusManager, 3, Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject>, const Scaleform::GFx::ASString&, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject*, bool, unsigned long>::TMethod Scaleform_GFx_AS3_ThunkFunc4_Method_8;
+extern "C" const Scaleform::GFx::AS3::ThunkFunc4<Scaleform::GFx::AS3::Classes::fl_gfx::FocusManager, 3, Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject>, const Scaleform::GFx::ASString&, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject*, bool, unsigned long>::TMethod Scaleform_GFx_AS3_ThunkFunc4_Method_fl_gfx;
 
 namespace Scaleform
 {
@@ -1246,7 +1246,7 @@ namespace Scaleform
             template <>
             inline const ThunkFunc4<Classes::fl_gfx::FocusManager, 3, SPtr<Instances::fl_display::InteractiveObject>, const ASString&, Instances::fl_display::InteractiveObject*, bool, unsigned long>::TMethod& ThunkFunc4<Classes::fl_gfx::FocusManager, 3, SPtr<Instances::fl_display::InteractiveObject>, const ASString&, Instances::fl_display::InteractiveObject*, bool, unsigned long>::GetMethod()
             {
-                return Scaleform_GFx_AS3_ThunkFunc4_Method_8;
+                return Scaleform_GFx_AS3_ThunkFunc4_Method_fl_gfx;
             }
 
             // src: PC_PDB_2019 0x142406e60
@@ -1262,10 +1262,10 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc4_Func_AS3_Obj_Gfx_All
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc4_Func_fl_gfx
 
 // @f4 0x1424070d0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_7 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Classes_fl_gfx_InteractiveObjectEx_InteractiveObject {
 // The same machine code as Scaleform::GFx::AS3::ThunkFunc1<Scaleform::GFx::AS3::Instances::fl_geom::Rectangle,18,bool,Scaleform::GFx::AS3::Instances::fl_geom::Rectangle*>::Func(Scaleform::GFx::AS3::ThunkInfo&,Scaleform::GFx::AS3::VM&,Scaleform::GFx::AS3::Value&,Scaleform::GFx::AS3::Value&,uint,Scaleform::GFx::AS3::Value*) (0x1423bf400); the declarations below are named after that copy's types.
 
 namespace Scaleform {
@@ -1435,7 +1435,7 @@ struct UnboxArgV1<R, Instances::fl_geom::Rectangle*> : UnboxArgV0<R> {
 
 
 // The method this thunk calls.  src: reasoned (a member function pointer: the function, then the this adjustment)
-extern void (Instances::fl_geom::Rectangle::*Scaleform_GFx_AS3_ThunkFunc1_Method_529)(bool& result, Instances::fl_geom::Rectangle* a0);
+extern void (Instances::fl_geom::Rectangle::*Scaleform_GFx_AS3_ThunkFunc1_Method_Classes_fl_gfx_InteractiveObjectEx_InteractiveObject)(bool& result, Instances::fl_geom::Rectangle* a0);
 
 // Calls a native method with one argument from ActionScript.  src: modding community (Buffout 4 PDB)
 template <class T, int N, class R, class A0>
@@ -1449,17 +1449,17 @@ void ThunkFunc1<Instances::fl_geom::Rectangle, 18, bool, Instances::fl_geom::Rec
     Instances::fl_geom::Rectangle* object = static_cast<Instances::fl_geom::Rectangle*>(thisValue.GetObject());
     UnboxArgV1<bool, Instances::fl_geom::Rectangle*> args(vm, result, argc, argv);
     if (!vm.IsException()) {
-        (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_529)(args.r, args.a0);
+        (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_Classes_fl_gfx_InteractiveObjectEx_InteractiveObject)(args.r, args.a0);
     }
 }
 
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_7
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Classes_fl_gfx_InteractiveObjectEx_InteractiveObject
 
 // @f4 0x142407370
-namespace ns_Scaleform_GFx_AS3_ThunkFunc6_Func_AS3_Obj_Gfx_All {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc6_Func_Classes {
 namespace Scaleform
 {
     namespace GFx
@@ -1931,7 +1931,7 @@ namespace Scaleform
 }
 
 // FocusManager class method 4
-extern "C" const Scaleform::GFx::AS3::ThunkFunc6<Scaleform::GFx::AS3::Classes::fl_gfx::FocusManager, 4, Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject>, const Scaleform::GFx::ASString&, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer*, bool, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject*, bool, unsigned long>::TMethod Scaleform_GFx_AS3_ThunkFunc6_Method_6;
+extern "C" const Scaleform::GFx::AS3::ThunkFunc6<Scaleform::GFx::AS3::Classes::fl_gfx::FocusManager, 4, Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject>, const Scaleform::GFx::ASString&, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer*, bool, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject*, bool, unsigned long>::TMethod Scaleform_GFx_AS3_ThunkFunc6_Method_Classes;
 
 namespace Scaleform
 {
@@ -1942,7 +1942,7 @@ namespace Scaleform
             template <>
             inline const ThunkFunc6<Classes::fl_gfx::FocusManager, 4, SPtr<Instances::fl_display::InteractiveObject>, const ASString&, Instances::fl_display::DisplayObjectContainer*, bool, Instances::fl_display::InteractiveObject*, bool, unsigned long>::TMethod& ThunkFunc6<Classes::fl_gfx::FocusManager, 4, SPtr<Instances::fl_display::InteractiveObject>, const ASString&, Instances::fl_display::DisplayObjectContainer*, bool, Instances::fl_display::InteractiveObject*, bool, unsigned long>::GetMethod()
             {
-                return Scaleform_GFx_AS3_ThunkFunc6_Method_6;
+                return Scaleform_GFx_AS3_ThunkFunc6_Method_Classes;
             }
 
             // src: PC_PDB_2019 0x142407370
@@ -1958,22 +1958,22 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc6_Func_AS3_Obj_Gfx_All
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc6_Func_Classes
 
 // @f4 0x142407540
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_8 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_SystemEx_6 {
 struct ASStringNode;
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 struct CheckResult { bool result; };
 struct Value;
-struct VM_142407540;
+struct LocalVM;
 struct ASString;
 extern const Value& Scaleform_GFx_AS3_Value_GetUndefined();
 extern void Scaleform_GFx_AS3_Value_AddRefWeakRef(const Value* v);
 extern void Scaleform_GFx_AS3_Value_AddRefInternal(const Value* v);
 extern void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* val);
 extern void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* val);
-extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_ASString(Value* val, const ASString& s);
+extern void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(Value* val, const ASString& s);
 
 struct ASStringManager;
 struct ASStringNode {
@@ -2021,7 +2021,7 @@ struct ASString {
     }
 };
 
-struct VU_142407540 {
+struct LocalVU {
     union {
         bool vbool;
         int32_t vint;
@@ -2032,14 +2032,14 @@ struct VU_142407540 {
             void* p2;
         } vptr;
     };
-    __forceinline VU_142407540() {}
+    __forceinline LocalVU() {}
 };
 
 struct Value {
     uint32_t flags;
     uint32_t unk04;
     void* bonus;
-    VU_142407540 value;
+    LocalVU value;
     __forceinline bool IsWeakRef() const { return (flags & 0x200u) == 0x200u; }
     __forceinline Value(const Value& o)
         : flags(o.flags), bonus(o.bonus), value(o.value) {
@@ -2066,7 +2066,7 @@ struct StringMgrHolder {
     uint8_t unk00[0x208];
     ASStringManager* stringMgr;
 };
-struct VM_142407540 {
+struct LocalVM {
     uint8_t unk00[0x10];
     StringMgrHolder* strHolder;
     uint8_t unk18[0x90];
@@ -2082,17 +2082,17 @@ struct BaseB { uint64_t b; };
 struct Target : BaseA, BaseB {};
 
 typedef void (Target::*MethodPtr)(ASString&, const Value&);
-extern MethodPtr Scaleform_GFx_AS3_ThunkFunc1_Method_516;
+extern MethodPtr Scaleform_GFx_AS3_ThunkFunc1_Method_SystemEx_6;
 
 struct UnboxBase {
-    VM_142407540* vm; Value* result; ASString r;
-    __forceinline UnboxBase(VM_142407540& v, Value& res) : vm(&v), result(&res), r(&vm->strHolder->stringMgr->emptyNode, 0) {}
-    __forceinline ~UnboxBase() { if (!vm->handleException) { Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_ASString(result, r); } }
+    LocalVM* vm; Value* result; ASString r;
+    __forceinline UnboxBase(LocalVM& v, Value& res) : vm(&v), result(&res), r(&vm->strHolder->stringMgr->emptyNode, 0) {}
+    __forceinline ~UnboxBase() { if (!vm->handleException) { Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(result, r); } }
 };
 struct UnboxArgV1 : UnboxBase {
     const Value* a1;
 
-    __forceinline UnboxArgV1(VM_142407540& v, Value& res, uint32_t argc, const Value* argv, const DefArgs& defs)
+    __forceinline UnboxArgV1(LocalVM& v, Value& res, uint32_t argc, const Value* argv, const DefArgs& defs)
         : UnboxBase(v, res), a1(argc > 0 ? &argv[0] : &defs.d1) {
     }
 };
@@ -2100,22 +2100,22 @@ struct UnboxArgV1 : UnboxBase {
 struct ThunkInfo {};
 
 struct ThunkFunc1 {
-    static void Func(const ThunkInfo& ti, VM_142407540& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
+    static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x142407540
-void ThunkFunc1::Func(const ThunkInfo& ti, VM_142407540& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkFunc1::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     DefArgs defs = DefArgs(Value(Scaleform_GFx_AS3_Value_GetUndefined()));
     UnboxArgV1 args(vm, result, argc, argv, defs);
     if (!vm.handleException) {
-        (obj->*Scaleform_GFx_AS3_ThunkFunc1_Method_516)(args.r, *args.a1);
+        (obj->*Scaleform_GFx_AS3_ThunkFunc1_Method_SystemEx_6)(args.r, *args.a1);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_8
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_SystemEx_6
 
 // @f4 0x1424076d0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_5 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_InteractiveObjectEx_2_InteractiveObject {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -2316,7 +2316,7 @@ struct UnboxArgV2 : UnboxArgV1<R, A0> {
 };
 
 // The method this thunk calls.  src: reasoned (a member function pointer: the function, then the this adjustment)
-extern void (Classes::fl_gfx::InteractiveObjectEx::*Scaleform_GFx_AS3_ThunkFunc2_Method_209)(Value& result, Instances::fl_display::InteractiveObject* a0, bool a1);
+extern void (Classes::fl_gfx::InteractiveObjectEx::*Scaleform_GFx_AS3_ThunkFunc2_Method_InteractiveObjectEx_2_InteractiveObject)(Value& result, Instances::fl_display::InteractiveObject* a0, bool a1);
 
 // Calls a native method with two arguments from ActionScript.  src: modding community (Buffout 4 PDB)
 template <class T, int N, class R, class A0, class A1>
@@ -2330,17 +2330,17 @@ void ThunkFunc2<Classes::fl_gfx::InteractiveObjectEx, 2, Value, Instances::fl_di
     Classes::fl_gfx::InteractiveObjectEx* object = static_cast<Classes::fl_gfx::InteractiveObjectEx*>(thisValue.GetObject());
     UnboxArgV2<Value, Instances::fl_display::InteractiveObject*, bool> args(vm, result, argc, argv);
     if (!vm.IsException()) {
-        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_209)(args.result, args.a0, args.a1);
+        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_InteractiveObjectEx_2_InteractiveObject)(args.result, args.a0, args.a1);
     }
 }
 
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_5
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_InteractiveObjectEx_2_InteractiveObject
 
 // @f4 0x142407810
-namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_6 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_FocusManager_6_InteractiveObject {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -2541,7 +2541,7 @@ struct UnboxArgV2 : UnboxArgV1<R, A0> {
 };
 
 // The method this thunk calls.  src: reasoned (a member function pointer: the function, then the this adjustment)
-extern void (Classes::fl_gfx::FocusManager::*Scaleform_GFx_AS3_ThunkFunc2_Method_200)(Value& result, Instances::fl_display::InteractiveObject* a0, unsigned long a1);
+extern void (Classes::fl_gfx::FocusManager::*Scaleform_GFx_AS3_ThunkFunc2_Method_FocusManager_6_InteractiveObject)(Value& result, Instances::fl_display::InteractiveObject* a0, unsigned long a1);
 
 // Calls a native method with two arguments from ActionScript.  src: modding community (Buffout 4 PDB)
 template <class T, int N, class R, class A0, class A1>
@@ -2555,17 +2555,17 @@ void ThunkFunc2<Classes::fl_gfx::FocusManager, 6, Value, Instances::fl_display::
     Classes::fl_gfx::FocusManager* object = static_cast<Classes::fl_gfx::FocusManager*>(thisValue.GetObject());
     UnboxArgV2<Value, Instances::fl_display::InteractiveObject*, unsigned long> args(vm, result, argc, argv);
     if (!vm.IsException()) {
-        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_200)(args.result, args.a0, args.a1);
+        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_FocusManager_6_InteractiveObject)(args.result, args.a0, args.a1);
     }
 }
 
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_6
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_FocusManager_6_InteractiveObject
 
 // @f4 0x1424079f0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Gfx_All {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_SystemEx {
 namespace Scaleform {
 namespace GFx {
 
@@ -2671,7 +2671,7 @@ namespace fl_gfx {
 typedef void (Classes::fl_gfx::SystemEx::*SysExMethod)(Value&, bool, unsigned long, const ASString&);
 
 extern "C" {
-    extern SysExMethod Scaleform_GFx_AS3_ThunkFunc3_Method_Scaleform_GFx_AS3_Value_bool_u_long_Scaleform_GFx_ASString;
+    extern SysExMethod Scaleform_GFx_AS3_ThunkFunc3_Method_SystemEx;
 }
 
 template <class R>
@@ -2739,7 +2739,7 @@ void ThunkFunc3<T, N, R, A1, A2, A3>::Func(const ThunkInfo&, VM& vm, const Value
     DefArgs3 def(ASString(&vm.GetStringManager().EmptyNode));
     UnboxArgV3<R, A1, A2, A3> args(vm, result, argc, argv, def.a3);
     if (!vm.IsException()) {
-        (pThis->*Scaleform_GFx_AS3_ThunkFunc3_Method_Scaleform_GFx_AS3_Value_bool_u_long_Scaleform_GFx_ASString)(args.result, args.a1, args.a2, args.a3);
+        (pThis->*Scaleform_GFx_AS3_ThunkFunc3_Method_SystemEx)(args.result, args.a1, args.a2, args.a3);
     }
 }
 
@@ -2749,10 +2749,10 @@ template void ThunkFunc3<Classes::fl_gfx::SystemEx, 7, const Value, bool, unsign
 } // namespace AS3
 } // namespace GFx
 } // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Gfx_All
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_SystemEx
 
 // @f4 0x142407b70
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_9 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_gfx_InteractiveObjectEx_3_InteractiveObject {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -2927,7 +2927,7 @@ struct UnboxArgV1<R, Instances::fl_display::InteractiveObject*> : UnboxArgV0<R> 
 
 
 // The method this thunk calls.  src: reasoned (a member function pointer: the function, then the this adjustment)
-extern void (Classes::fl_gfx::InteractiveObjectEx::*Scaleform_GFx_AS3_ThunkFunc1_Method_530)(bool& result, Instances::fl_display::InteractiveObject* a0);
+extern void (Classes::fl_gfx::InteractiveObjectEx::*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_gfx_InteractiveObjectEx_3_InteractiveObject)(bool& result, Instances::fl_display::InteractiveObject* a0);
 
 // Calls a native method with one argument from ActionScript.  src: modding community (Buffout 4 PDB)
 template <class T, int N, class R, class A0>
@@ -2941,17 +2941,17 @@ void ThunkFunc1<Classes::fl_gfx::InteractiveObjectEx, 3, bool, Instances::fl_dis
     Classes::fl_gfx::InteractiveObjectEx* object = static_cast<Classes::fl_gfx::InteractiveObjectEx*>(thisValue.GetObject());
     UnboxArgV1<bool, Instances::fl_display::InteractiveObject*> args(vm, result, argc, argv);
     if (!vm.IsException()) {
-        (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_530)(args.r, args.a0);
+        (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_gfx_InteractiveObjectEx_3_InteractiveObject)(args.r, args.a0);
     }
 }
 
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_9
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_gfx_InteractiveObjectEx_3_InteractiveObject
 
 // @f4 0x142407f90
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_11 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_2 {
 struct Counter
 {
     uint8_t field_00[0x18];
@@ -3023,12 +3023,12 @@ struct CounterRef
 };
 
 extern char Scaleform_GFx_AS3_fl_text_TextFieldTI;
-extern void (Target::*Scaleform_GFx_AS3_ThunkFunc1_Method_531)(CounterRef*, uint64_t);
+extern void (Target::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_2)(CounterRef*, uint64_t);
 
 void Scaleform_GFx_AS3_Impl_CoerceInternal(SourceObject* object, void* name, Variable* result, void* argument);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variable* variable);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Variable* variable);
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_ASString(void* argument, CounterRef* ref);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* argument, CounterRef* ref);
 void Scaleform_GFx_ASStringNode_ReleaseNode(Counter* counter);
 
 struct Guard
@@ -3049,7 +3049,7 @@ struct Guard
     ~Guard()
     {
         if (object->skipNotify == 0)
-            Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_ASString(argument, &ref);
+            Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(argument, &ref);
         Counter* held = ref.counter;
         if (--held->refCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(held);
@@ -3057,7 +3057,7 @@ struct Guard
 };
 
 // Runs a script call and forwards its result through a pointer-to-member callback unless notification is suppressed.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_7(void* unused, SourceObject* object, TargetHolder* holder, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_2(void* unused, SourceObject* object, TargetHolder* holder, void* argument, uint32_t count, void* extra)
 {
     Target* target = holder->target;
     Guard guard(object, argument);
@@ -3077,12 +3077,12 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_7(void* unused, SourceObj
         }
     }
     if (object->skipNotify == 0)
-        (target->*Scaleform_GFx_AS3_ThunkFunc1_Method_531)(&guard.ref, guard.result);
+        (target->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_2)(&guard.ref, guard.result);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_11
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_2
 
 // @f4 0x142408080
-namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_9 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_FocusManager_9_InteractiveObject {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -3283,7 +3283,7 @@ struct UnboxArgV2 : UnboxArgV1<R, A0> {
 };
 
 // The method this thunk calls.  src: reasoned (a member function pointer: the function, then the this adjustment)
-extern void (Classes::fl_gfx::FocusManager::*Scaleform_GFx_AS3_ThunkFunc2_Method_201)(Value& result, Instances::fl_display::InteractiveObject* a0, unsigned long a1);
+extern void (Classes::fl_gfx::FocusManager::*Scaleform_GFx_AS3_ThunkFunc2_Method_FocusManager_9_InteractiveObject)(Value& result, Instances::fl_display::InteractiveObject* a0, unsigned long a1);
 
 // Calls a native method with two arguments from ActionScript.  src: modding community (Buffout 4 PDB)
 template <class T, int N, class R, class A0, class A1>
@@ -3297,17 +3297,17 @@ void ThunkFunc2<Classes::fl_gfx::FocusManager, 9, Value, Instances::fl_display::
     Classes::fl_gfx::FocusManager* object = static_cast<Classes::fl_gfx::FocusManager*>(thisValue.GetObject());
     UnboxArgV2<Value, Instances::fl_display::InteractiveObject*, unsigned long> args(vm, result, argc, argv);
     if (!vm.IsException()) {
-        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_201)(args.result, args.a0, args.a1);
+        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_FocusManager_9_InteractiveObject)(args.result, args.a0, args.a1);
     }
 }
 
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_9
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_FocusManager_9_InteractiveObject
 
 // @f4 0x142408340
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_12 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_FocusManager_10 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -3482,7 +3482,7 @@ struct UnboxArgV1<R, Instances::fl_display::InteractiveObject*> : UnboxArgV0<R> 
 
 
 // The method this thunk calls.  src: reasoned (a member function pointer: the function, then the this adjustment)
-extern void (Classes::fl_gfx::FocusManager::*Scaleform_GFx_AS3_ThunkFunc1_Method_520)(unsigned long& result, Instances::fl_display::InteractiveObject* a0);
+extern void (Classes::fl_gfx::FocusManager::*Scaleform_GFx_AS3_ThunkFunc1_Method_FocusManager_10)(unsigned long& result, Instances::fl_display::InteractiveObject* a0);
 
 // Calls a native method with one argument from ActionScript.  src: modding community (Buffout 4 PDB)
 template <class T, int N, class R, class A0>
@@ -3496,17 +3496,17 @@ void ThunkFunc1<Classes::fl_gfx::FocusManager, 10, unsigned long, Instances::fl_
     Classes::fl_gfx::FocusManager* object = static_cast<Classes::fl_gfx::FocusManager*>(thisValue.GetObject());
     UnboxArgV1<unsigned long, Instances::fl_display::InteractiveObject*> args(vm, result, argc, argv);
     if (!vm.IsException()) {
-        (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_520)(args.r, args.a0);
+        (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_FocusManager_10)(args.r, args.a0);
     }
 }
 
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_12
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_FocusManager_10
 
 // @f4 0x142408430
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_13 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_4 {
 struct Counter
 {
     uint8_t field_00[0x18];
@@ -3578,12 +3578,12 @@ struct CounterRef
 };
 
 extern char Scaleform_GFx_AS3_fl_text_TextFieldTI;
-extern void (Target::*Scaleform_GFx_AS3_ThunkFunc1_Method_532)(CounterRef*, uint64_t);
+extern void (Target::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_4)(CounterRef*, uint64_t);
 
 void Scaleform_GFx_AS3_Impl_CoerceInternal(SourceObject* object, void* name, Variable* result, void* argument);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variable* variable);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Variable* variable);
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_ASString(void* argument, CounterRef* ref);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* argument, CounterRef* ref);
 void Scaleform_GFx_ASStringNode_ReleaseNode(Counter* counter);
 
 struct Guard
@@ -3604,7 +3604,7 @@ struct Guard
     ~Guard()
     {
         if (object->skipNotify == 0)
-            Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_ASString(argument, &ref);
+            Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(argument, &ref);
         Counter* held = ref.counter;
         if (--held->refCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(held);
@@ -3612,7 +3612,7 @@ struct Guard
 };
 
 // Runs a script call and forwards its result through a pointer-to-member callback unless notification is suppressed.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_8(void* unused, SourceObject* object, TargetHolder* holder, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_4(void* unused, SourceObject* object, TargetHolder* holder, void* argument, uint32_t count, void* extra)
 {
     Target* target = holder->target;
     Guard guard(object, argument);
@@ -3632,12 +3632,12 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_8(void* unused, SourceObj
         }
     }
     if (object->skipNotify == 0)
-        (target->*Scaleform_GFx_AS3_ThunkFunc1_Method_532)(&guard.ref, guard.result);
+        (target->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_4)(&guard.ref, guard.result);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_13
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_4
 
 // @f4 0x142408520
-namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_11 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_FocusManager_11 {
 // src: PC_PDB_2019 0x142408520
 // Scaleform AS3 thunk for FocusManager method 11 (uint and uint arguments, returns a Boolean): unboxes the arguments (defaults
 // when missing), calls the method through the thunk's member-function pointer unless the VM is handling an
@@ -3658,7 +3658,7 @@ class __multiple_inheritance FocusManager;
 }
 
 typedef void (Classes::fl_gfx::FocusManager::*FocusManagerMethod)(bool& result, unsigned long a0, unsigned long a1);
-extern FocusManagerMethod Scaleform_GFx_AS3_ThunkFunc2_Method_bool_u_long_u_long;   // the thunk's method pointer (code, this adjustment)
+extern FocusManagerMethod Scaleform_GFx_AS3_ThunkFunc2_Method_FocusManager_11;   // the thunk's method pointer (code, this adjustment)
 
 class VM
 {
@@ -3799,15 +3799,15 @@ void ThunkFunc2<Classes::fl_gfx::FocusManager, 11, bool, unsigned long, unsigned
         vm, result, argc, argv,
         DefArgs2<unsigned long, unsigned long>(0, 0));
     if (!vm.IsException())
-        (self->*Scaleform_GFx_AS3_ThunkFunc2_Method_bool_u_long_u_long)(args.r, args.a0, args.a1);
+        (self->*Scaleform_GFx_AS3_ThunkFunc2_Method_FocusManager_11)(args.r, args.a0, args.a1);
 }
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_11
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_FocusManager_11
 
 // @f4 0x142408770
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_14 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_FocusManager_12 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -3916,7 +3916,7 @@ struct UnboxArgV1 : UnboxArgV0<R> {
 };
 
 // The method this thunk calls.  src: reasoned (a member function pointer: the function, then the this adjustment)
-extern void (Classes::fl_gfx::FocusManager::*Scaleform_GFx_AS3_ThunkFunc1_Method_521)(unsigned long& result, unsigned long a0);
+extern void (Classes::fl_gfx::FocusManager::*Scaleform_GFx_AS3_ThunkFunc1_Method_FocusManager_12)(unsigned long& result, unsigned long a0);
 
 // Calls a native method with one argument from ActionScript.  src: modding community (Buffout 4 PDB)
 template <class T, int N, class R, class A0>
@@ -3930,17 +3930,17 @@ void ThunkFunc1<Classes::fl_gfx::FocusManager, 12, unsigned long, unsigned long>
     Classes::fl_gfx::FocusManager* object = static_cast<Classes::fl_gfx::FocusManager*>(thisValue.GetObject());
     UnboxArgV1<unsigned long, unsigned long> args(vm, result, argc, argv);
     if (!vm.IsException()) {
-        (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_521)(args.r, args.a0);
+        (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_FocusManager_12)(args.r, args.a0);
     }
 }
 
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_14
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_FocusManager_12
 
 // @f4 0x142408830
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_15 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_6 {
 struct Counter
 {
     uint8_t field_00[0x18];
@@ -4012,12 +4012,12 @@ struct CounterRef
 };
 
 extern char Scaleform_GFx_AS3_fl_text_TextFieldTI;
-extern void (Target::*Scaleform_GFx_AS3_ThunkFunc1_Method_533)(CounterRef*, uint64_t);
+extern void (Target::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_6)(CounterRef*, uint64_t);
 
 void Scaleform_GFx_AS3_Impl_CoerceInternal(SourceObject* object, void* name, Variable* result, void* argument);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variable* variable);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Variable* variable);
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_ASString(void* argument, CounterRef* ref);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* argument, CounterRef* ref);
 void Scaleform_GFx_ASStringNode_ReleaseNode(Counter* counter);
 
 struct Guard
@@ -4038,7 +4038,7 @@ struct Guard
     ~Guard()
     {
         if (object->skipNotify == 0)
-            Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_ASString(argument, &ref);
+            Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(argument, &ref);
         Counter* held = ref.counter;
         if (--held->refCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(held);
@@ -4046,7 +4046,7 @@ struct Guard
 };
 
 // Runs a script call and forwards its result through a pointer-to-member callback unless notification is suppressed.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_9(void* unused, SourceObject* object, TargetHolder* holder, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_6(void* unused, SourceObject* object, TargetHolder* holder, void* argument, uint32_t count, void* extra)
 {
     Target* target = holder->target;
     Guard guard(object, argument);
@@ -4066,12 +4066,12 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_9(void* unused, SourceObj
         }
     }
     if (object->skipNotify == 0)
-        (target->*Scaleform_GFx_AS3_ThunkFunc1_Method_533)(&guard.ref, guard.result);
+        (target->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_6)(&guard.ref, guard.result);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_15
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_6
 
 // @f4 0x142408920
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_16 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_FocusManager_13 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -4180,7 +4180,7 @@ struct UnboxArgV1 : UnboxArgV0<R> {
 };
 
 // The method this thunk calls.  src: reasoned (a member function pointer: the function, then the this adjustment)
-extern void (Classes::fl_gfx::FocusManager::*Scaleform_GFx_AS3_ThunkFunc1_Method_522)(unsigned long& result, unsigned long a0);
+extern void (Classes::fl_gfx::FocusManager::*Scaleform_GFx_AS3_ThunkFunc1_Method_FocusManager_13)(unsigned long& result, unsigned long a0);
 
 // Calls a native method with one argument from ActionScript.  src: modding community (Buffout 4 PDB)
 template <class T, int N, class R, class A0>
@@ -4194,17 +4194,17 @@ void ThunkFunc1<Classes::fl_gfx::FocusManager, 13, unsigned long, unsigned long>
     Classes::fl_gfx::FocusManager* object = static_cast<Classes::fl_gfx::FocusManager*>(thisValue.GetObject());
     UnboxArgV1<unsigned long, unsigned long> args(vm, result, argc, argv);
     if (!vm.IsException()) {
-        (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_522)(args.r, args.a0);
+        (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_FocusManager_13)(args.r, args.a0);
     }
 }
 
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_16
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_FocusManager_13
 
 // @f4 0x1424089e0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_13 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextFieldEx_7 {
 namespace Scaleform
 {
 	namespace GFx
@@ -4264,10 +4264,10 @@ namespace Scaleform
 using namespace Scaleform::GFx::AS3;
 
 extern const TypeInfo Scaleform_GFx_AS3_fl_text_TextFieldTI;
-extern void (Instance::*Scaleform_GFx_AS3_ThunkFunc2_Method_214)(Value& a_result, Object* a_arg0, bool a_arg1);  // the bound method
+extern void (Instance::*Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_7)(Value& a_result, Object* a_arg0, bool a_arg1);  // the bound method
 
 // src: reasoned - native AS3 thunk: coerces (Object, Boolean) arguments and calls the bound method on 'this'.
-void Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_7(const ThunkInfo& a_info, VM& a_vm, const Value& a_this, Value& a_result, uint32_t a_argc,
+void Scaleform_GFx_AS3_ThunkFunc2_Func_TextFieldEx_TextField(const ThunkInfo& a_info, VM& a_vm, const Value& a_this, Value& a_result, uint32_t a_argc,
                    const Value* a_argv)
 {
 	Instance* self = static_cast<Instance*>(a_this.GetObject());
@@ -4282,16 +4282,16 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_7(const ThunkInfo& a_info
 		arg1 = a_argv[1].Convert2Boolean();
 	if (a_vm.IsException())
 		return;
-	(self->*Scaleform_GFx_AS3_ThunkFunc2_Method_214)(a_result, arg0, arg1);
+	(self->*Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_7)(a_result, arg0, arg1);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_13
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextFieldEx_7
 
 // @f4 0x142408ca0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_14 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextFieldEx_8 {
 struct CheckResult { bool result; };
 struct Value;
-struct VM_142408ca0;
-extern void Scaleform_GFx_AS3_Impl_CoerceInternal(VM_142408ca0* vm, const void* ti, Value* dst, const Value* src);
+struct LocalVM;
+extern void Scaleform_GFx_AS3_Impl_CoerceInternal(LocalVM* vm, const void* ti, Value* dst, const Value* src);
 extern uint8_t Scaleform_GFx_AS3_fl_text_TextFieldTI[];
 extern const Value& Scaleform_GFx_AS3_Value_GetUndefined();
 extern void Scaleform_GFx_AS3_Value_AddRefWeakRef(const Value* v);
@@ -4299,7 +4299,7 @@ extern void Scaleform_GFx_AS3_Value_AddRefInternal(const Value* v);
 extern void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* val);
 extern void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* val);
 
-struct VU_142408ca0 {
+struct LocalVU {
     union {
         bool vbool;
         int32_t vint;
@@ -4310,14 +4310,14 @@ struct VU_142408ca0 {
             void* p2;
         } vptr;
     };
-    __forceinline VU_142408ca0() {}
+    __forceinline LocalVU() {}
 };
 
 struct Value {
     uint32_t flags;
     uint32_t unk04;
     void* bonus;
-    VU_142408ca0 value;
+    LocalVU value;
     __forceinline Value() : flags(0), bonus(0) {}
     __forceinline bool IsWeakRef() const { return (flags & 0x200u) == 0x200u; }
     __forceinline Value(const Value& o)
@@ -4341,7 +4341,7 @@ struct Value {
     }
 };
 
-struct VM_142408ca0 {
+struct LocalVM {
     uint8_t unk00[0xA8];
     bool handleException;
 };
@@ -4356,17 +4356,17 @@ struct BaseB { uint64_t b; };
 struct Target : BaseA, BaseB {};
 
 typedef void (Target::*MethodPtr)(Value&, void*, const Value&);
-extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_215;
+extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_8;
 
 struct UnboxBase {
-    VM_142408ca0* vm;
+    LocalVM* vm;
     Value* result;
-    __forceinline UnboxBase(VM_142408ca0& v, Value& res) : vm(&v), result(&res) {}
+    __forceinline UnboxBase(LocalVM& v, Value& res) : vm(&v), result(&res) {}
 };
 struct UnboxArgV1 : UnboxBase {
     void* a1;
 
-    __forceinline UnboxArgV1(VM_142408ca0& v, Value& res, uint32_t argc, const Value* argv, const DefArgs& defs)
+    __forceinline UnboxArgV1(LocalVM& v, Value& res, uint32_t argc, const Value* argv, const DefArgs& defs)
         : UnboxBase(v, res), a1(defs.d1) {
         if (argc > 0) {
             Value tmp;
@@ -4378,7 +4378,7 @@ struct UnboxArgV1 : UnboxBase {
 struct UnboxArgV2 : UnboxArgV1 {
     const Value* a2;
 
-    __forceinline UnboxArgV2(VM_142408ca0& v, Value& res, uint32_t argc, const Value* argv, const DefArgs& defs)
+    __forceinline UnboxArgV2(LocalVM& v, Value& res, uint32_t argc, const Value* argv, const DefArgs& defs)
         : UnboxArgV1(v, res, argc, argv, defs), a2(argc > 1 ? &argv[1] : &defs.d2) {
     }
 };
@@ -4386,22 +4386,22 @@ struct UnboxArgV2 : UnboxArgV1 {
 struct ThunkInfo {};
 
 struct ThunkFunc2 {
-    static void Func(const ThunkInfo& ti, VM_142408ca0& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
+    static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x142408ca0
-void ThunkFunc2::Func(const ThunkInfo& ti, VM_142408ca0& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkFunc2::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     DefArgs defs(0, Value(Scaleform_GFx_AS3_Value_GetUndefined()));
     UnboxArgV2 args(vm, result, argc, argv, defs);
     if (!vm.handleException) {
-        (obj->*Scaleform_GFx_AS3_ThunkFunc2_Method_215)(*args.result, args.a1, *args.a2);
+        (obj->*Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_8)(*args.result, args.a1, *args.a2);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_14
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextFieldEx_8
 
 // @f4 0x142408f40
-namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_15 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_FocusManager_Sprite {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -4602,7 +4602,7 @@ struct UnboxArgV2 : UnboxArgV1<R, A0> {
 };
 
 // The method this thunk calls.  src: reasoned (a member function pointer: the function, then the this adjustment)
-extern void (Classes::fl_gfx::FocusManager::*Scaleform_GFx_AS3_ThunkFunc2_Method_202)(Value& result, Instances::fl_display::Sprite* a0, unsigned long a1);
+extern void (Classes::fl_gfx::FocusManager::*Scaleform_GFx_AS3_ThunkFunc2_Method_FocusManager_Sprite)(Value& result, Instances::fl_display::Sprite* a0, unsigned long a1);
 
 // Calls a native method with two arguments from ActionScript.  src: modding community (Buffout 4 PDB)
 template <class T, int N, class R, class A0, class A1>
@@ -4616,17 +4616,17 @@ void ThunkFunc2<Classes::fl_gfx::FocusManager, 15, Value, Instances::fl_display:
     Classes::fl_gfx::FocusManager* object = static_cast<Classes::fl_gfx::FocusManager*>(thisValue.GetObject());
     UnboxArgV2<Value, Instances::fl_display::Sprite*, unsigned long> args(vm, result, argc, argv);
     if (!vm.IsException()) {
-        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_202)(args.result, args.a0, args.a1);
+        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_FocusManager_Sprite)(args.result, args.a0, args.a1);
     }
 }
 
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_15
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_FocusManager_Sprite
 
 // @f4 0x142409040
-namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Gfx_All_2 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_TextFieldEx {
 namespace Scaleform
 {
     namespace GFx
@@ -5000,7 +5000,7 @@ namespace Scaleform
 }
 
 // TextFieldEx class method 8
-extern "C" const Scaleform::GFx::AS3::ThunkFunc3<Scaleform::GFx::AS3::Classes::fl_gfx::TextFieldEx, 8, const Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Instances::fl_text::TextField*, const Scaleform::GFx::ASString&, Scaleform::GFx::AS3::Instances::fl_display::BitmapData*>::TMethod Scaleform_GFx_AS3_ThunkFunc3_Method_29;
+extern "C" const Scaleform::GFx::AS3::ThunkFunc3<Scaleform::GFx::AS3::Classes::fl_gfx::TextFieldEx, 8, const Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Instances::fl_text::TextField*, const Scaleform::GFx::ASString&, Scaleform::GFx::AS3::Instances::fl_display::BitmapData*>::TMethod Scaleform_GFx_AS3_ThunkFunc3_Method_TextFieldEx;
 
 namespace Scaleform
 {
@@ -5011,7 +5011,7 @@ namespace Scaleform
             template <>
             inline const ThunkFunc3<Classes::fl_gfx::TextFieldEx, 8, const Value, Instances::fl_text::TextField*, const ASString&, Instances::fl_display::BitmapData*>::TMethod& ThunkFunc3<Classes::fl_gfx::TextFieldEx, 8, const Value, Instances::fl_text::TextField*, const ASString&, Instances::fl_display::BitmapData*>::GetMethod()
             {
-                return Scaleform_GFx_AS3_ThunkFunc3_Method_29;
+                return Scaleform_GFx_AS3_ThunkFunc3_Method_TextFieldEx;
             }
 
             // src: PC_PDB_2019 0x142409040
@@ -5027,10 +5027,10 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Gfx_All_2
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_TextFieldEx
 
 // @f4 0x142409380
-namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_16 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextFieldEx_10 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -5231,7 +5231,7 @@ struct UnboxArgV2 : UnboxArgV1<R, A0> {
 };
 
 // The method this thunk calls.  src: reasoned (a member function pointer: the function, then the this adjustment)
-extern void (Classes::fl_gfx::TextFieldEx::*Scaleform_GFx_AS3_ThunkFunc2_Method_216)(Value& result, Instances::fl_text::TextField* a0, bool a1);
+extern void (Classes::fl_gfx::TextFieldEx::*Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_10)(Value& result, Instances::fl_text::TextField* a0, bool a1);
 
 // Calls a native method with two arguments from ActionScript.  src: modding community (Buffout 4 PDB)
 template <class T, int N, class R, class A0, class A1>
@@ -5245,17 +5245,17 @@ void ThunkFunc2<Classes::fl_gfx::TextFieldEx, 10, Value, Instances::fl_text::Tex
     Classes::fl_gfx::TextFieldEx* object = static_cast<Classes::fl_gfx::TextFieldEx*>(thisValue.GetObject());
     UnboxArgV2<Value, Instances::fl_text::TextField*, bool> args(vm, result, argc, argv);
     if (!vm.IsException()) {
-        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_216)(args.result, args.a0, args.a1);
+        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_10)(args.result, args.a0, args.a1);
     }
 }
 
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_16
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextFieldEx_10
 
 // @f4 0x142409450
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_18 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_11 {
 // The same machine code as Scaleform::GFx::AS3::ThunkFunc1<Scaleform::GFx::AS3::Instances::fl_geom::Rectangle,18,bool,Scaleform::GFx::AS3::Instances::fl_geom::Rectangle*>::Func(Scaleform::GFx::AS3::ThunkInfo&,Scaleform::GFx::AS3::VM&,Scaleform::GFx::AS3::Value&,Scaleform::GFx::AS3::Value&,uint,Scaleform::GFx::AS3::Value*) (0x1423bf400); the declarations below are named after that copy's types.
 
 namespace Scaleform {
@@ -5425,7 +5425,7 @@ struct UnboxArgV1<R, Instances::fl_geom::Rectangle*> : UnboxArgV0<R> {
 
 
 // The method this thunk calls.  src: reasoned (a member function pointer: the function, then the this adjustment)
-extern void (Instances::fl_geom::Rectangle::*Scaleform_GFx_AS3_ThunkFunc1_Method_534)(bool& result, Instances::fl_geom::Rectangle* a0);
+extern void (Instances::fl_geom::Rectangle::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_11)(bool& result, Instances::fl_geom::Rectangle* a0);
 
 // Calls a native method with one argument from ActionScript.  src: modding community (Buffout 4 PDB)
 template <class T, int N, class R, class A0>
@@ -5439,17 +5439,17 @@ void ThunkFunc1<Instances::fl_geom::Rectangle, 18, bool, Instances::fl_geom::Rec
     Instances::fl_geom::Rectangle* object = static_cast<Instances::fl_geom::Rectangle*>(thisValue.GetObject());
     UnboxArgV1<bool, Instances::fl_geom::Rectangle*> args(vm, result, argc, argv);
     if (!vm.IsException()) {
-        (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_534)(args.r, args.a0);
+        (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_11)(args.r, args.a0);
     }
 }
 
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_18
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_11
 
 // @f4 0x142409540
-namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_17 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextFieldEx_12 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -5650,7 +5650,7 @@ struct UnboxArgV2 : UnboxArgV1<R, A0> {
 };
 
 // The method this thunk calls.  src: reasoned (a member function pointer: the function, then the this adjustment)
-extern void (Classes::fl_gfx::TextFieldEx::*Scaleform_GFx_AS3_ThunkFunc2_Method_217)(Value& result, Instances::fl_text::TextField* a0, bool a1);
+extern void (Classes::fl_gfx::TextFieldEx::*Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_12)(Value& result, Instances::fl_text::TextField* a0, bool a1);
 
 // Calls a native method with two arguments from ActionScript.  src: modding community (Buffout 4 PDB)
 template <class T, int N, class R, class A0, class A1>
@@ -5664,17 +5664,17 @@ void ThunkFunc2<Classes::fl_gfx::TextFieldEx, 12, Value, Instances::fl_text::Tex
     Classes::fl_gfx::TextFieldEx* object = static_cast<Classes::fl_gfx::TextFieldEx*>(thisValue.GetObject());
     UnboxArgV2<Value, Instances::fl_text::TextField*, bool> args(vm, result, argc, argv);
     if (!vm.IsException()) {
-        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_217)(args.result, args.a0, args.a1);
+        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_12)(args.result, args.a0, args.a1);
     }
 }
 
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_17
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextFieldEx_12
 
 // @f4 0x142409610
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_19 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_13 {
 // The same machine code as Scaleform::GFx::AS3::ThunkFunc1<Scaleform::GFx::AS3::Instances::fl_geom::Rectangle,18,bool,Scaleform::GFx::AS3::Instances::fl_geom::Rectangle*>::Func(Scaleform::GFx::AS3::ThunkInfo&,Scaleform::GFx::AS3::VM&,Scaleform::GFx::AS3::Value&,Scaleform::GFx::AS3::Value&,uint,Scaleform::GFx::AS3::Value*) (0x1423bf400); the declarations below are named after that copy's types.
 
 namespace Scaleform {
@@ -5844,7 +5844,7 @@ struct UnboxArgV1<R, Instances::fl_geom::Rectangle*> : UnboxArgV0<R> {
 
 
 // The method this thunk calls.  src: reasoned (a member function pointer: the function, then the this adjustment)
-extern void (Instances::fl_geom::Rectangle::*Scaleform_GFx_AS3_ThunkFunc1_Method_535)(bool& result, Instances::fl_geom::Rectangle* a0);
+extern void (Instances::fl_geom::Rectangle::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_13)(bool& result, Instances::fl_geom::Rectangle* a0);
 
 // Calls a native method with one argument from ActionScript.  src: modding community (Buffout 4 PDB)
 template <class T, int N, class R, class A0>
@@ -5858,17 +5858,17 @@ void ThunkFunc1<Instances::fl_geom::Rectangle, 18, bool, Instances::fl_geom::Rec
     Instances::fl_geom::Rectangle* object = static_cast<Instances::fl_geom::Rectangle*>(thisValue.GetObject());
     UnboxArgV1<bool, Instances::fl_geom::Rectangle*> args(vm, result, argc, argv);
     if (!vm.IsException()) {
-        (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_535)(args.r, args.a0);
+        (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_13)(args.r, args.a0);
     }
 }
 
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_19
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_13
 
 // @f4 0x1424097f0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_18 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextFieldEx_TextField {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -6069,7 +6069,7 @@ struct UnboxArgV2 : UnboxArgV1<R, A0> {
 };
 
 // The method this thunk calls.  src: reasoned (a member function pointer: the function, then the this adjustment)
-extern void (Classes::fl_gfx::TextFieldEx::*Scaleform_GFx_AS3_ThunkFunc2_Method_218)(Value& result, Instances::fl_text::TextField* a0, unsigned long a1);
+extern void (Classes::fl_gfx::TextFieldEx::*Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_TextField)(Value& result, Instances::fl_text::TextField* a0, unsigned long a1);
 
 // Calls a native method with two arguments from ActionScript.  src: modding community (Buffout 4 PDB)
 template <class T, int N, class R, class A0, class A1>
@@ -6083,17 +6083,17 @@ void ThunkFunc2<Classes::fl_gfx::TextFieldEx, 14, Value, Instances::fl_text::Tex
     Classes::fl_gfx::TextFieldEx* object = static_cast<Classes::fl_gfx::TextFieldEx*>(thisValue.GetObject());
     UnboxArgV2<Value, Instances::fl_text::TextField*, unsigned long> args(vm, result, argc, argv);
     if (!vm.IsException()) {
-        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_218)(args.result, args.a0, args.a1);
+        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_TextField)(args.result, args.a0, args.a1);
     }
 }
 
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_18
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextFieldEx_TextField
 
 // @f4 0x1424098f0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_20 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_15 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -6268,7 +6268,7 @@ struct UnboxArgV1<R, Instances::fl_text::TextField*> : UnboxArgV0<R> {
 
 
 // The method this thunk calls.  src: reasoned (a member function pointer: the function, then the this adjustment)
-extern void (Classes::fl_gfx::TextFieldEx::*Scaleform_GFx_AS3_ThunkFunc1_Method_536)(unsigned long& result, Instances::fl_text::TextField* a0);
+extern void (Classes::fl_gfx::TextFieldEx::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_15)(unsigned long& result, Instances::fl_text::TextField* a0);
 
 // Calls a native method with one argument from ActionScript.  src: modding community (Buffout 4 PDB)
 template <class T, int N, class R, class A0>
@@ -6282,17 +6282,17 @@ void ThunkFunc1<Classes::fl_gfx::TextFieldEx, 15, unsigned long, Instances::fl_t
     Classes::fl_gfx::TextFieldEx* object = static_cast<Classes::fl_gfx::TextFieldEx*>(thisValue.GetObject());
     UnboxArgV1<unsigned long, Instances::fl_text::TextField*> args(vm, result, argc, argv);
     if (!vm.IsException()) {
-        (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_536)(args.r, args.a0);
+        (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_15)(args.r, args.a0);
     }
 }
 
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_20
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_15
 
 // @f4 0x1424099e0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_19 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextFieldEx_16 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -6493,7 +6493,7 @@ struct UnboxArgV2 : UnboxArgV1<R, A0> {
 };
 
 // The method this thunk calls.  src: reasoned (a member function pointer: the function, then the this adjustment)
-extern void (Classes::fl_gfx::TextFieldEx::*Scaleform_GFx_AS3_ThunkFunc2_Method_219)(Value& result, Instances::fl_text::TextField* a0, unsigned long a1);
+extern void (Classes::fl_gfx::TextFieldEx::*Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_16)(Value& result, Instances::fl_text::TextField* a0, unsigned long a1);
 
 // Calls a native method with two arguments from ActionScript.  src: modding community (Buffout 4 PDB)
 template <class T, int N, class R, class A0, class A1>
@@ -6507,17 +6507,17 @@ void ThunkFunc2<Classes::fl_gfx::TextFieldEx, 16, Value, Instances::fl_text::Tex
     Classes::fl_gfx::TextFieldEx* object = static_cast<Classes::fl_gfx::TextFieldEx*>(thisValue.GetObject());
     UnboxArgV2<Value, Instances::fl_text::TextField*, unsigned long> args(vm, result, argc, argv);
     if (!vm.IsException()) {
-        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_219)(args.result, args.a0, args.a1);
+        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_16)(args.result, args.a0, args.a1);
     }
 }
 
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_19
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextFieldEx_16
 
 // @f4 0x142409ae0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_21 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_17 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -6692,7 +6692,7 @@ struct UnboxArgV1<R, Instances::fl_text::TextField*> : UnboxArgV0<R> {
 
 
 // The method this thunk calls.  src: reasoned (a member function pointer: the function, then the this adjustment)
-extern void (Classes::fl_gfx::TextFieldEx::*Scaleform_GFx_AS3_ThunkFunc1_Method_537)(unsigned long& result, Instances::fl_text::TextField* a0);
+extern void (Classes::fl_gfx::TextFieldEx::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_17)(unsigned long& result, Instances::fl_text::TextField* a0);
 
 // Calls a native method with one argument from ActionScript.  src: modding community (Buffout 4 PDB)
 template <class T, int N, class R, class A0>
@@ -6706,17 +6706,17 @@ void ThunkFunc1<Classes::fl_gfx::TextFieldEx, 17, unsigned long, Instances::fl_t
     Classes::fl_gfx::TextFieldEx* object = static_cast<Classes::fl_gfx::TextFieldEx*>(thisValue.GetObject());
     UnboxArgV1<unsigned long, Instances::fl_text::TextField*> args(vm, result, argc, argv);
     if (!vm.IsException()) {
-        (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_537)(args.r, args.a0);
+        (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_17)(args.r, args.a0);
     }
 }
 
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_21
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_17
 
 // @f4 0x142409cb0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_20 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextFieldEx_18 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -6917,7 +6917,7 @@ struct UnboxArgV2 : UnboxArgV1<R, A0> {
 };
 
 // The method this thunk calls.  src: reasoned (a member function pointer: the function, then the this adjustment)
-extern void (Classes::fl_gfx::TextFieldEx::*Scaleform_GFx_AS3_ThunkFunc2_Method_220)(Value& result, Instances::fl_text::TextField* a0, unsigned long a1);
+extern void (Classes::fl_gfx::TextFieldEx::*Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_18)(Value& result, Instances::fl_text::TextField* a0, unsigned long a1);
 
 // Calls a native method with two arguments from ActionScript.  src: modding community (Buffout 4 PDB)
 template <class T, int N, class R, class A0, class A1>
@@ -6931,17 +6931,17 @@ void ThunkFunc2<Classes::fl_gfx::TextFieldEx, 18, Value, Instances::fl_text::Tex
     Classes::fl_gfx::TextFieldEx* object = static_cast<Classes::fl_gfx::TextFieldEx*>(thisValue.GetObject());
     UnboxArgV2<Value, Instances::fl_text::TextField*, unsigned long> args(vm, result, argc, argv);
     if (!vm.IsException()) {
-        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_220)(args.result, args.a0, args.a1);
+        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_18)(args.result, args.a0, args.a1);
     }
 }
 
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_20
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextFieldEx_18
 
 // @f4 0x142409ea0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_22 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_19 {
 // src: PC_PDB_2019 0x142409ea0
 // Scaleform AS3 thunk for TextFieldEx class method 19 (a TextField argument, returning a uint): coerces the argument
 // to a TextField (null when missing), calls the method through the thunk's member-function pointer unless the VM is
@@ -7059,7 +7059,7 @@ extern const TypeInfo Scaleform_GFx_AS3_fl_text_TextFieldTI;   // the TextField 
 
 typedef void (Classes::fl_gfx::TextFieldEx::*TextFieldExMethod)(unsigned long& result,
                                                                          Instances::fl_text::TextField* a0);
-extern TextFieldExMethod Scaleform_GFx_AS3_ThunkFunc1_Method_538;   // the thunk's method pointer (code, this adjustment)
+extern TextFieldExMethod Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_19;   // the thunk's method pointer (code, this adjustment)
 
 template <class A0>
 struct DefArgs1
@@ -7129,15 +7129,15 @@ void ThunkFunc1<Classes::fl_gfx::TextFieldEx, 19, unsigned long, Instances::fl_t
     UnboxArgV1<unsigned long, Instances::fl_text::TextField*> args(
         vm, result, argc, argv, DefArgs1<Instances::fl_text::TextField*>(0));
     if (!vm.IsException())
-        (self->*Scaleform_GFx_AS3_ThunkFunc1_Method_538)(args.r, args.a0);
+        (self->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_19)(args.r, args.a0);
 }
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_22
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_19
 
 // @f4 0x142409f90
-namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_21 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextFieldEx_20 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -7338,7 +7338,7 @@ struct UnboxArgV2 : UnboxArgV1<R, A0> {
 };
 
 // The method this thunk calls.  src: reasoned (a member function pointer: the function, then the this adjustment)
-extern void (Classes::fl_gfx::TextFieldEx::*Scaleform_GFx_AS3_ThunkFunc2_Method_221)(Value& result, Instances::fl_text::TextField* a0, unsigned long a1);
+extern void (Classes::fl_gfx::TextFieldEx::*Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_20)(Value& result, Instances::fl_text::TextField* a0, unsigned long a1);
 
 // Calls a native method with two arguments from ActionScript.  src: modding community (Buffout 4 PDB)
 template <class T, int N, class R, class A0, class A1>
@@ -7352,17 +7352,17 @@ void ThunkFunc2<Classes::fl_gfx::TextFieldEx, 20, Value, Instances::fl_text::Tex
     Classes::fl_gfx::TextFieldEx* object = static_cast<Classes::fl_gfx::TextFieldEx*>(thisValue.GetObject());
     UnboxArgV2<Value, Instances::fl_text::TextField*, unsigned long> args(vm, result, argc, argv);
     if (!vm.IsException()) {
-        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_221)(args.result, args.a0, args.a1);
+        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_20)(args.result, args.a0, args.a1);
     }
 }
 
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_21
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextFieldEx_20
 
 // @f4 0x14240a090
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_23 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_21 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -7537,7 +7537,7 @@ struct UnboxArgV1<R, Instances::fl_text::TextField*> : UnboxArgV0<R> {
 
 
 // The method this thunk calls.  src: reasoned (a member function pointer: the function, then the this adjustment)
-extern void (Classes::fl_gfx::TextFieldEx::*Scaleform_GFx_AS3_ThunkFunc1_Method_539)(unsigned long& result, Instances::fl_text::TextField* a0);
+extern void (Classes::fl_gfx::TextFieldEx::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_21)(unsigned long& result, Instances::fl_text::TextField* a0);
 
 // Calls a native method with one argument from ActionScript.  src: modding community (Buffout 4 PDB)
 template <class T, int N, class R, class A0>
@@ -7551,17 +7551,17 @@ void ThunkFunc1<Classes::fl_gfx::TextFieldEx, 21, unsigned long, Instances::fl_t
     Classes::fl_gfx::TextFieldEx* object = static_cast<Classes::fl_gfx::TextFieldEx*>(thisValue.GetObject());
     UnboxArgV1<unsigned long, Instances::fl_text::TextField*> args(vm, result, argc, argv);
     if (!vm.IsException()) {
-        (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_539)(args.r, args.a0);
+        (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_21)(args.r, args.a0);
     }
 }
 
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_23
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_21
 
 // @f4 0x14240a180
-namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_22 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_DisplayObjectEx_0 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -7762,7 +7762,7 @@ struct UnboxArgV2 : UnboxArgV1<R, A0> {
 };
 
 // The method this thunk calls.  src: reasoned (a member function pointer: the function, then the this adjustment)
-extern void (Classes::fl_gfx::DisplayObjectEx::*Scaleform_GFx_AS3_ThunkFunc2_Method_205)(Value& result, Instances::fl_display::DisplayObject* a0, bool a1);
+extern void (Classes::fl_gfx::DisplayObjectEx::*Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectEx_0)(Value& result, Instances::fl_display::DisplayObject* a0, bool a1);
 
 // Calls a native method with two arguments from ActionScript.  src: modding community (Buffout 4 PDB)
 template <class T, int N, class R, class A0, class A1>
@@ -7776,17 +7776,17 @@ void ThunkFunc2<Classes::fl_gfx::DisplayObjectEx, 0, Value, Instances::fl_displa
     Classes::fl_gfx::DisplayObjectEx* object = static_cast<Classes::fl_gfx::DisplayObjectEx*>(thisValue.GetObject());
     UnboxArgV2<Value, Instances::fl_display::DisplayObject*, bool> args(vm, result, argc, argv);
     if (!vm.IsException()) {
-        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_205)(args.result, args.a0, args.a1);
+        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectEx_0)(args.result, args.a0, args.a1);
     }
 }
 
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_22
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_DisplayObjectEx_0
 
 // @f4 0x14240a800
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_26 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_gfx_DisplayObjectEx_3 {
 struct Counter
 {
     uint8_t field_00[0x18];
@@ -7858,12 +7858,12 @@ struct CounterRef
 };
 
 extern char Scaleform_GFx_AS3_fl_display_DisplayObjectTI;
-extern void (Target::*Scaleform_GFx_AS3_ThunkFunc1_Method_528)(CounterRef*, uint64_t);
+extern void (Target::*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_gfx_DisplayObjectEx_3)(CounterRef*, uint64_t);
 
 void Scaleform_GFx_AS3_Impl_CoerceInternal(SourceObject* object, void* name, Variable* result, void* argument);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variable* variable);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Variable* variable);
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_ASString(void* argument, CounterRef* ref);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* argument, CounterRef* ref);
 void Scaleform_GFx_ASStringNode_ReleaseNode(Counter* counter);
 
 struct Guard
@@ -7884,7 +7884,7 @@ struct Guard
     ~Guard()
     {
         if (object->skipNotify == 0)
-            Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_ASString(argument, &ref);
+            Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(argument, &ref);
         Counter* held = ref.counter;
         if (--held->refCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(held);
@@ -7892,7 +7892,7 @@ struct Guard
 };
 
 // Runs a script call and forwards its result through a pointer-to-member callback unless notification is suppressed.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_14(void* unused, SourceObject* object, TargetHolder* holder, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Classes_fl_gfx_DisplayObjectEx_3(void* unused, SourceObject* object, TargetHolder* holder, void* argument, uint32_t count, void* extra)
 {
     Target* target = holder->target;
     Guard guard(object, argument);
@@ -7912,12 +7912,12 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_14(void* unused, SourceOb
         }
     }
     if (object->skipNotify == 0)
-        (target->*Scaleform_GFx_AS3_ThunkFunc1_Method_528)(&guard.ref, guard.result);
+        (target->*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_gfx_DisplayObjectEx_3)(&guard.ref, guard.result);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_26
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_gfx_DisplayObjectEx_3
 
 // @f4 0x14240aa50
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_28 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_IMEEx {
 struct Source {
     char field_00[0x10];
     int64_t base;
@@ -7929,8 +7929,8 @@ struct Subject {
 };
 
 extern char Scaleform_GFx_AS3_fl_gfx_IMECandidateListStyleTI;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_544)(int64_t key, void* argument, void* value);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_part_192;
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_IMEEx)(int64_t key, void* argument, void* value);
+extern int Scaleform_GFx_AS3_ThunkFunc1_Method_IMEEx_at_8;
 
 struct Variant;
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
@@ -7961,7 +7961,7 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_15(void* unused, Subject* subject, Source* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_IMEEx(void* unused, Subject* subject, Source* source, void* argument, uint32_t count, void* extra)
 {
     int64_t base = source->base;
     void* value = 0;
@@ -7971,13 +7971,13 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_15(void* unused, Subject*
         value = result.value;
     }
     if (!subject->skip) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_544(Scaleform_GFx_AS3_ThunkFunc1_Method_part_192 + base, argument, value);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_IMEEx(Scaleform_GFx_AS3_ThunkFunc1_Method_IMEEx_at_8 + base, argument, value);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_28
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_IMEEx
 
 // @f4 0x14240ab00
-namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_24 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_DisplayObjectEx_4 {
 // src: PC_PDB_2019 0x14240ab00
 // Scaleform AS3 thunk for DisplayObjectEx method 4 (a DisplayObject and a Number argument, result written straight into the
 // result value): coerces the first argument to a DisplayObject (null when missing), converts the second (0 when
@@ -8086,7 +8086,7 @@ extern const TypeInfo Scaleform_GFx_AS3_fl_display_DisplayObjectTI;   // the Dis
 typedef void (Classes::fl_gfx::DisplayObjectEx::*DisplayObjectExMethod)(const Value& result,
                                                                              Instances::fl_display::DisplayObject* a0,
                                                                              double a1);
-extern DisplayObjectExMethod Scaleform_GFx_AS3_ThunkFunc2_Method_207;   // the thunk's method pointer (code, this adjustment)
+extern DisplayObjectExMethod Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectEx_4;   // the thunk's method pointer (code, this adjustment)
 
 template <class A0>
 struct DefArgs1
@@ -8168,15 +8168,15 @@ void ThunkFunc2<Classes::fl_gfx::DisplayObjectEx, 4, const Value, Instances::fl_
     UnboxArgV2<const Value, Instances::fl_display::DisplayObject*, double> args(
         vm, result, argc, argv, DefArgs2<Instances::fl_display::DisplayObject*, double>(0, NumberUtil::POSITIVE_INFINITY()));
     if (!vm.IsException())
-        (self->*Scaleform_GFx_AS3_ThunkFunc2_Method_207)(args.r, args.a0, args.a1);
+        (self->*Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectEx_4)(args.r, args.a0, args.a1);
 }
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Gfx_All_24
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_DisplayObjectEx_4
 
 // @f4 0x14240ad50
-namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Gfx_All_3 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_IMEEx {
 namespace Scaleform
 {
     namespace GFx
@@ -8538,7 +8538,7 @@ namespace Scaleform
 }
 
 // IMEEx method 1
-extern "C" const Scaleform::GFx::AS3::ThunkFunc3<Scaleform::GFx::AS3::Classes::fl_gfx::IMEEx, 1, const Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Instances::fl_display::Sprite*, const Scaleform::GFx::ASString&, const Scaleform::GFx::ASString&>::TMethod Scaleform_GFx_AS3_ThunkFunc3_Method_30;
+extern "C" const Scaleform::GFx::AS3::ThunkFunc3<Scaleform::GFx::AS3::Classes::fl_gfx::IMEEx, 1, const Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Instances::fl_display::Sprite*, const Scaleform::GFx::ASString&, const Scaleform::GFx::ASString&>::TMethod Scaleform_GFx_AS3_ThunkFunc3_Method_IMEEx;
 
 namespace Scaleform
 {
@@ -8549,7 +8549,7 @@ namespace Scaleform
             template <>
             inline const ThunkFunc3<Classes::fl_gfx::IMEEx, 1, const Value, Instances::fl_display::Sprite*, const ASString&, const ASString&>::TMethod& ThunkFunc3<Classes::fl_gfx::IMEEx, 1, const Value, Instances::fl_display::Sprite*, const ASString&, const ASString&>::GetMethod()
             {
-                return Scaleform_GFx_AS3_ThunkFunc3_Method_30;
+                return Scaleform_GFx_AS3_ThunkFunc3_Method_IMEEx;
             }
 
             // src: PC_PDB_2019 0x14240ad50
@@ -8566,10 +8566,10 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Gfx_All_3
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_IMEEx
 
 // @f4 0x14240aef0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_30 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_gfx_DisplayObjectEx_5 {
 namespace Scaleform {
 namespace GFx {
 namespace NumberUtil {
@@ -8749,7 +8749,7 @@ struct UnboxArgV1<R, Instances::fl_display::DisplayObject*> : UnboxArgV0<R> {
 
 
 // The method this thunk calls.  src: reasoned (a member function pointer: the function, then the this adjustment)
-extern void (Classes::fl_gfx::DisplayObjectEx::*Scaleform_GFx_AS3_ThunkFunc1_Method_double_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject)(double& result, Instances::fl_display::DisplayObject* a0);
+extern void (Classes::fl_gfx::DisplayObjectEx::*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_gfx_DisplayObjectEx_5)(double& result, Instances::fl_display::DisplayObject* a0);
 
 // Calls a native method with one argument from ActionScript.  src: modding community (Buffout 4 PDB)
 template <class T, int N, class R, class A0>
@@ -8763,17 +8763,17 @@ void ThunkFunc1<Classes::fl_gfx::DisplayObjectEx, 5, double, Instances::fl_displ
     Classes::fl_gfx::DisplayObjectEx* object = static_cast<Classes::fl_gfx::DisplayObjectEx*>(thisValue.GetObject());
     UnboxArgV1<double, Instances::fl_display::DisplayObject*> args(vm, result, argc, argv);
     if (!vm.IsException()) {
-        (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_double_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject)(args.r, args.a0);
+        (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_gfx_DisplayObjectEx_5)(args.r, args.a0);
     }
 }
 
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Gfx_All_30
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_gfx_DisplayObjectEx_5
 
 // @f4 0x14240b410
-namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Gfx_All_4 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Extensions {
 extern double Scaleform_GFx_NumberUtil_NaN();
 struct RefObj;
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObj* obj);
@@ -8781,7 +8781,7 @@ struct CheckResult { bool result; };
 struct Value;
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const Value* val, CheckResult* cr, double& out);
 extern bool Scaleform_GFx_AS3_Value_Convert2Boolean(const Value* val);
-extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(Value* val, RefObj* obj);
+extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Value* val, RefObj* obj);
 
 struct RefObj {
     uint8_t unk00[0x20];
@@ -8815,7 +8815,7 @@ struct SPtr {
     }
 };
 
-struct VU_14240b410 {
+struct LocalVU {
     union {
         bool vbool;
         int32_t vint;
@@ -8833,14 +8833,14 @@ struct Value {
     uint32_t flags;
     uint32_t unk04;
     void* bonus;
-    VU_14240b410 value;
+    LocalVU value;
     __forceinline void AssignUnsafe(const SPtr& v) {
         SPtr tmp(v);
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(this, tmp.pObject);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.pObject);
     }
 };
 
-struct VM_14240b410 {
+struct LocalVM {
     uint8_t unk00[0xA8];
     bool handleException;
 };
@@ -8850,14 +8850,14 @@ struct BaseB { uint64_t b; };
 struct Target : BaseA, BaseB {};
 
 typedef void (Target::*MethodPtr)(SPtr&, double, double, bool);
-extern MethodPtr Scaleform_GFx_AS3_ThunkFunc3_Method_28;
+extern MethodPtr Scaleform_GFx_AS3_ThunkFunc3_Method_Extensions;
 
 struct UnboxBase {
-    VM_14240b410* vm;
+    LocalVM* vm;
     Value* result;
     SPtr r;
 
-    __forceinline UnboxBase(VM_14240b410& v, Value& res)
+    __forceinline UnboxBase(LocalVM& v, Value& res)
         : vm(&v), result(&res), r(0) {}
     __forceinline ~UnboxBase() {
         if (!vm->handleException) {
@@ -8868,7 +8868,7 @@ struct UnboxBase {
 struct UnboxArgV1 : UnboxBase {
     double a1;
 
-    __forceinline UnboxArgV1(VM_14240b410& v, Value& res, uint32_t argc, const Value* argv, double d1)
+    __forceinline UnboxArgV1(LocalVM& v, Value& res, uint32_t argc, const Value* argv, double d1)
         : UnboxBase(v, res), a1(d1) {
         if (argc > 0) {
             CheckResult cr; Scaleform_GFx_AS3_Value_Convert2Number(&argv[0], &cr, a1);
@@ -8878,7 +8878,7 @@ struct UnboxArgV1 : UnboxBase {
 struct UnboxArgV2 : UnboxArgV1 {
     double a2;
 
-    __forceinline UnboxArgV2(VM_14240b410& v, Value& res, uint32_t argc, const Value* argv, double d1, double d2)
+    __forceinline UnboxArgV2(LocalVM& v, Value& res, uint32_t argc, const Value* argv, double d1, double d2)
         : UnboxArgV1(v, res, argc, argv, d1), a2(d2) {
         if (!v.handleException && argc > 1) {
             CheckResult cr; Scaleform_GFx_AS3_Value_Convert2Number(&argv[1], &cr, a2);
@@ -8888,7 +8888,7 @@ struct UnboxArgV2 : UnboxArgV1 {
 struct UnboxArgV3 : UnboxArgV2 {
     bool a3;
 
-    __forceinline UnboxArgV3(VM_14240b410& v, Value& res, uint32_t argc, const Value* argv, double d1, double d2, bool d3)
+    __forceinline UnboxArgV3(LocalVM& v, Value& res, uint32_t argc, const Value* argv, double d1, double d2, bool d3)
         : UnboxArgV2(v, res, argc, argv, d1, d2), a3(d3) {
         if (!v.handleException && argc > 2) {
             a3 = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv[2]);
@@ -8899,21 +8899,21 @@ struct UnboxArgV3 : UnboxArgV2 {
 struct ThunkInfo {};
 
 struct ThunkFunc3 {
-    static void Func(const ThunkInfo& ti, VM_14240b410& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
+    static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x14240b410
-void ThunkFunc3::Func(const ThunkInfo& ti, VM_14240b410& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkFunc3::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     UnboxArgV3 args(vm, result, argc, argv, Scaleform_GFx_NumberUtil_NaN(), Scaleform_GFx_NumberUtil_NaN(), false);
     if (!vm.handleException) {
-        (obj->*Scaleform_GFx_AS3_ThunkFunc3_Method_28)(args.r, args.a1, args.a2, args.a3);
+        (obj->*Scaleform_GFx_AS3_ThunkFunc3_Method_Extensions)(args.r, args.a1, args.a2, args.a3);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Gfx_All_4
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Extensions
 
 // @f4 0x14240ce50
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Gfx_All_6 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_double_DisplayObject {
 namespace Scaleform {
 namespace GFx {
 namespace NumberUtil {
@@ -9107,10 +9107,10 @@ template UnboxArgV1<double, Instances::fl_display::DisplayObject*>::UnboxArgV1(V
 }  // namespace AS3
 }  // namespace GFx
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Gfx_All_6
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_double_DisplayObject
 
 // @f4 0x14240d0e0
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Gfx_All_12 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_ASString_DisplayObject {
 namespace Scaleform {
 namespace GFx {
 
@@ -9339,10 +9339,10 @@ template UnboxArgV1<ASString, Instances::fl_display::DisplayObject*>::UnboxArgV1
 } // namespace AS3
 } // namespace GFx
 } // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Gfx_All_12
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_ASString_DisplayObject
 
 // @f4 0x14240d180
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Gfx_All_13 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_ASString_fl_text_TextField {
 namespace Scaleform {
 namespace GFx {
 
@@ -9571,10 +9571,10 @@ template UnboxArgV1<ASString, Instances::fl_text::TextField*>::UnboxArgV1(
 } // namespace AS3
 } // namespace GFx
 } // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Gfx_All_13
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_ASString_fl_text_TextField
 
 // @f4 0x14240d580
-namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Gfx_All_3 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_DisplayObject_ulong {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -9771,10 +9771,10 @@ template UnboxArgV2<Value, Instances::fl_display::DisplayObject*, unsigned long>
 }  // namespace AS3
 }  // namespace GFx
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Gfx_All_3
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_DisplayObject_ulong
 
 // @f4 0x14240d650
-namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Gfx_All_4 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_display_DisplayObject_double {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -9971,10 +9971,10 @@ template UnboxArgV2<Value, Instances::fl_display::DisplayObject*, double>::Unbox
 }  // namespace AS3
 }  // namespace GFx
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Gfx_All_4
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_display_DisplayObject_double
 
 // @f4 0x14240d720
-namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Gfx_All_5 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_display_DisplayObject_bool {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -10171,10 +10171,10 @@ template UnboxArgV2<Value, Instances::fl_display::DisplayObject*, bool>::UnboxAr
 }  // namespace AS3
 }  // namespace GFx
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Gfx_All_5
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_display_DisplayObject_bool
 
 // @f4 0x14240d800
-namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Gfx_All_6 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_InteractiveObject_ulong {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -10371,10 +10371,10 @@ template UnboxArgV2<Value, Instances::fl_display::InteractiveObject*, unsigned l
 }  // namespace AS3
 }  // namespace GFx
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Gfx_All_6
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_InteractiveObject_ulong
 
 // @f4 0x14240d8d0
-namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Gfx_All_7 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_InteractiveObject_bool {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -10571,10 +10571,10 @@ template UnboxArgV2<Value, Instances::fl_display::InteractiveObject*, bool>::Unb
 }  // namespace AS3
 }  // namespace GFx
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Gfx_All_7
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_InteractiveObject_bool
 
 // @f4 0x14240dd80
-namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Gfx_All_12 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_text_TextField_ulong {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -10771,10 +10771,10 @@ template UnboxArgV2<Value, Instances::fl_text::TextField*, unsigned long>::Unbox
 }  // namespace AS3
 }  // namespace GFx
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Gfx_All_12
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_text_TextField_ulong
 
 // @f4 0x14240de50
-namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Gfx_All_13 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_text_TextField_bool {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -10971,7 +10971,7 @@ template UnboxArgV2<Value, Instances::fl_text::TextField*, bool>::UnboxArgV2(VM&
 }  // namespace AS3
 }  // namespace GFx
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Gfx_All_13
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_text_TextField_bool
 
 // @f4 0x142412920
 namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_IMEEx_GetCompositionString {
@@ -13779,11 +13779,11 @@ public:
 }  // namespace Render
 }  // namespace Scaleform
 
-void Scaleform_ArrayDataBase_dtor_AS3_All(Scaleform::Render::Text::DocView::ImageSubstitutor::ElementArray* elements);
+void Scaleform_ArrayDataBase_dtor_DocView(Scaleform::Render::Text::DocView::ImageSubstitutor::ElementArray* elements);
 
 inline Scaleform::Render::Text::DocView::ImageSubstitutor::ElementArray::~ElementArray()
 {
-    Scaleform_ArrayDataBase_dtor_AS3_All(this);
+    Scaleform_ArrayDataBase_dtor_DocView(this);
 }
 
 namespace Scaleform {

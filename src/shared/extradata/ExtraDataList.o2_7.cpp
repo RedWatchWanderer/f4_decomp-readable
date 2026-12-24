@@ -321,7 +321,7 @@ struct LinkedRefArray
 // src: PC_PDB_2019 (BSTArray<ExtraLinkedRefChildren::LinkedRefChild, BSTSmallArrayHeapAllocator<16> >)
 struct LinkedRefChildArray
 {
-    void BSTArray_ConditionalRemove_lambda_318a300b_bool(LinkedRefChildFilter& arFunctor, bool abShrink);   // ConditionalRemove<lambda>
+    void BSTArray_ConditionalRemove_ExtraLinkedRefChildren(LinkedRefChildFilter& arFunctor, bool abShrink);   // ConditionalRemove<lambda>
 };
 
 // src: PC_PDB_2019
@@ -420,7 +420,7 @@ void ExtraDataList::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         ExtraLinkedRefChildren* pChildren = (ExtraLinkedRefChildren*)GetExtraData(0x51);
         if (pChildren) {
             LinkedRefChildFilter filter;
-            pChildren->Children.BSTArray_ConditionalRemove_lambda_318a300b_bool(filter, true);
+            pChildren->Children.BSTArray_ConditionalRemove_ExtraLinkedRefChildren(filter, true);
         }
         if (apLoadGameBuffer->LoadFormData.iChangeFlags & iExtraChangeFlags[0xc6]) {
             ExtraObjectBreakable* pBreakable = (ExtraObjectBreakable*)GetExtraData(0xc6);

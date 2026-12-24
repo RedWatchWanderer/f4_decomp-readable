@@ -1,12 +1,292 @@
 // Functions of bsmenu/BSScaleformFileOpener in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <intrin.h>
-#include "Setting.h"
 #include <new>
+#include <utility>
+#include "Setting.h"
+
+// @f4 0x142114720
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+namespace ns_BSScaleformFileOpener_OpenFileEx {
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+
+extern __declspec(thread) unsigned etMemContextS;
+struct ScopedMemoryContext {
+    unsigned saved;
+    ScopedMemoryContext(unsigned context) : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() { etMemContextS = saved; }
+};
+
+namespace BSResource {
+struct ID {
+    unsigned uiFile, uiExt, uiDir;
+    explicit ID(const char*);
+};
+class Stream;
+} // namespace BSResource
+template <class T> struct BSTSmartPointerIntrusiveRefCount;
+template <class T, template <class> class Policy> class BSTSmartPointer;
+namespace BSResource {
+typedef BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount> StreamHandle;
+class Stream {
+  public:
+    // Only destruction and the stream name are dispatched here.
+    struct Dispatch {
+        void (*destroy)(Stream*, unsigned);
+        void* operations[14];
+        bool (*DoGetName)(const Stream*, BSFixedString&);
+    }* vtable;
+    bool DoGetName(BSFixedString& name) const { return vtable->DoGetName(this, name); }
+    unsigned uiTotalSize;
+    volatile long uiFlags;
+};
+} // namespace BSResource
+template <> class BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> {
+  public:
+    typedef BSResource::Stream Stream;
+    Stream* pPtr;
+    BSTSmartPointer() : pPtr(0) {}
+    ~BSTSmartPointer() {
+        Stream* stream = pPtr;
+        if (stream) {
+            long previous, next, observed = stream->uiFlags;
+            do {
+                previous = observed;
+                next = previous - 0x1000;
+                observed = _InterlockedCompareExchange(&stream->uiFlags, next, previous);
+            } while (observed != previous);
+            if (!(next & 0xfffff000))
+                stream->vtable->destroy(stream, 1);
+        }
+    }
+};
+namespace BSResource {
+class Location;
+enum ErrorCode { Success, NotFound };
+struct EntryBase {
+    ID NameID;
+    unsigned Ctrl;
+    Stream* pStream;
+};
+class EntryDBBaseUtil {
+  public:
+    enum RequestAction { None, Create };
+    ErrorCode DemandEntryAction(const char*, EntryBase*, StreamHandle&, RequestAction&, bool) const;
+    static void PostDemandEntryAction(EntryBase*);
+    static bool ReleaseEntryAction(EntryBase*);
+    Location* pRootLocation;
+    unsigned ResourcePriorityBase;
+    bool bAllowDeadLoadSkipping;
+};
+ErrorCode RescanFor(const char*, Location*, bool);
+} // namespace BSResource
+
+namespace ScaleformFile {
+struct FileData {
+    int size;
+    BSFixedString name;
+    unsigned char bytes[1];
+    unsigned char* GetData() { return size ? bytes : 0; }
+};
+struct FileEntry : BSResource::EntryBase {
+    FileEntry* next;
+    FileData* Data;
+};
+struct EntryQueue {
+    uint64_t lock;
+    FileEntry* head;
+    FileEntry** tail;
+};
+} // namespace ScaleformFile
+using ScaleformFile::FileEntry;
+// The cache passes a file entry by reference to its default callback.
+extern void BSResource_REntryCache_NoOpFunctor_ScaleformFile(const FileEntry&);
+// The cache and queue operate on the file specialization of the resource entry.
+extern FileEntry* BSResource_REntryCache_Acquire_ScaleformFile_FileData(void*, const BSResource::ID&, void (&)(const FileEntry&));
+extern void BSResource_EntryQueue_Push_ScaleformFile(ScaleformFile::EntryQueue*, FileEntry*);
+// The factory receives the name argument at the address of its fixed string.
+extern void ScaleformFile_DBTraits_Create(BSResource::StreamHandle&, const char*, const BSFixedString&,
+                          ScaleformFile::FileData*&);
+
+struct FileHandle;
+struct FileDatabaseBase : BSResource::EntryDBBaseUtil {
+    char streamingState[0x70];
+    char cache[0x800];
+    // This path always searches with a null name and resolves it from the stream.
+    BSResource::ErrorCode DemandEntry(FileEntry*, FileHandle&, const BSFixedString&);
+    // The lookup supplies the file ID and the only argument is its fixed string.
+    BSResource::ErrorCode Demand(FileHandle&, const BSResource::ID&, const BSFixedString&);
+};
+struct FileDB {
+    char header[0x100];
+    FileDatabaseBase base;
+    struct ReleaseQueueSet {
+        ScaleformFile::EntryQueue Buckets[2];
+        volatile unsigned uiStep;
+        void Push(FileEntry* entry, unsigned delay) {
+            delay += uiStep;
+            delay &= 1;
+            BSResource_EntryQueue_Push_ScaleformFile(&Buckets[delay], entry);
+        }
+    } ReleaseQueueData;
+};
+extern FileDB* BSTSingletonSDMBase_pinstanceS_ScaleformFile;
+
+struct FileHandle {
+    FileEntry* entry;
+    FileHandle() : entry(0) {}
+    FileHandle(FileHandle&& other) {
+        entry = 0;
+        std::swap(other.entry, entry);
+    }
+    __forceinline FileHandle& operator=(FileEntry* requested) {
+        if (requested != entry) {
+            FileEntry* old = entry;
+            entry = requested;
+            if (old) {
+                FileDB* db = BSTSingletonSDMBase_pinstanceS_ScaleformFile;
+                if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(old))
+                    db->ReleaseQueueData.Push(old, 1);
+            }
+        }
+        return *this;
+    }
+    ~FileHandle() {
+        if (entry) {
+            FileDB* db = BSTSingletonSDMBase_pinstanceS_ScaleformFile;
+            if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(entry))
+                db->ReleaseQueueData.Push(entry, 1);
+        }
+    }
+};
+
+template <int N> struct BSIntToType {
+    enum { value = N };
+};
+
+// This factory overload writes the payload without a separate user flags word.
+static __forceinline void CallFactoryCreate(BSResource::StreamHandle& stream, const char* path,
+                                            const BSFixedString& args, FileEntry* entry, BSIntToType<0>) {
+    ScaleformFile_DBTraits_Create(stream, path, args, entry->Data);
+}
+
+__forceinline BSResource::ErrorCode FileDatabaseBase::DemandEntry(FileEntry* entry, FileHandle& handle,
+                                                                  const BSFixedString& args) {
+    if (handle.entry == entry)
+        handle = 0;
+    BSResource::StreamHandle stream;
+    BSResource::EntryDBBaseUtil::RequestAction action = BSResource::EntryDBBaseUtil::None;
+    BSResource::ErrorCode error = DemandEntryAction(0, entry, stream, action, true);
+    handle = entry;
+    if (action == BSResource::EntryDBBaseUtil::Create) {
+        const char* path = 0;
+        BSFixedString name;
+        if (stream.pPtr->DoGetName(name))
+            path = name.QString();
+        CallFactoryCreate(stream, path, args, entry, BSIntToType<0>());
+        BSResource::EntryDBBaseUtil::PostDemandEntryAction(entry);
+    }
+    return error;
+}
+
+__forceinline BSResource::ErrorCode FileDatabaseBase::Demand(FileHandle& handle, const BSResource::ID& id,
+                                                             const BSFixedString& args) {
+    FileEntry* entry = BSResource_REntryCache_Acquire_ScaleformFile_FileData(cache, id, BSResource_REntryCache_NoOpFunctor_ScaleformFile);
+    if (!entry)
+        return BSResource::NotFound;
+    return DemandEntry(entry, handle, args);
+}
+
+namespace Scaleform {
+class Log {
+  public:
+    void LogError(const char* fmt, ...);
+};
+class String {
+    size_t data;
+
+  public:
+    String(const char*);
+};
+struct MemoryHeap {
+    struct Dispatch {
+        void* operations[10];
+        void* (*Alloc)(MemoryHeap*, size_t, const void*);
+    }* vtable;
+};
+class RefCountImplCore {
+    volatile long refCount;
+
+  public:
+    RefCountImplCore() : refCount(1) {}
+    virtual ~RefCountImplCore();
+};
+// There is no intermediate file vtable write between the two base constructors.
+class __declspec(novtable) File : public RefCountImplCore {};
+class MemoryFile : public File {
+    String path;
+    unsigned char* data;
+    int size, position;
+    bool valid;
+
+  public:
+    __forceinline MemoryFile(int length, const char* name, unsigned char* bytes)
+        : path(name), data(bytes), size(length), position(0) {
+        valid = name && bytes && length > 0 ? true : false;
+    }
+    virtual ~MemoryFile();
+};
+} // namespace Scaleform
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern const char str_Error_BSScaleformFileOpener_failed_to_op[];
+
+namespace ScaleformFile {
+class MemoryFile : public Scaleform::MemoryFile {
+    FileHandle file;
+
+  public:
+    static void* operator new(size_t size) { return Scaleform_Memory_pGlobalHeap->vtable->Alloc(Scaleform_Memory_pGlobalHeap, size, 0); }
+    __forceinline MemoryFile(FileHandle& handle)
+        : Scaleform::MemoryFile(handle.entry->Data->size, handle.entry->Data->name.QString(),
+                                handle.entry->Data->GetData()),
+          file(std::move(handle)) {}
+    virtual ~MemoryFile();
+};
+} // namespace ScaleformFile
+
+class BSScaleformFileOpener {
+  public:
+    virtual Scaleform::File* OpenFileEx(const char*, Scaleform::Log*, int, int);
+};
+
+// src: PC_PDB_2019 0x142114720
+Scaleform::File* BSScaleformFileOpener::OpenFileEx(const char* path, Scaleform::Log* log, int, int) {
+    ScopedMemoryContext context(0x43);
+    BSResource::ID id(path);
+    FileHandle handle;
+    BSFixedString args(path);
+    Scaleform::File* result = 0;
+    do {
+        if (BSTSingletonSDMBase_pinstanceS_ScaleformFile->base.Demand(handle, id, args) == BSResource::Success) {
+            result = new ScaleformFile::MemoryFile(handle);
+            break;
+        }
+        if (BSResource::RescanFor(path, 0, true) != BSResource::Success) {
+            if (log)
+                log->LogError(str_Error_BSScaleformFileOpener_failed_to_op, path);
+            break;
+        }
+    } while (true);
+    return result;
+}
+}   // namespace ns_BSScaleformFileOpener_OpenFileEx
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
 // @f4 0x142116450
-namespace ns_Scaleform_MemoryFile_ctor_char_u_char_int {
-// Scaleform_MemoryFile_ctor_char_u_char_int: 132 bytes.
+namespace ns_Scaleform_MemoryFile_ctor_char {
+// Scaleform_MemoryFile_ctor_char: 132 bytes.
 // Real name (PC_PDB_2019): Scaleform::MemoryFile::MemoryFile
 // Declaration: Scaleform::MemoryFile::MemoryFile(char const* pfileName, unsigned char const* pBuffer, int buffSize)
 // Decorated: ??0MemoryFile@Scaleform@@QEAA@PEBDPEBEH@Z
@@ -70,10 +350,10 @@ namespace Scaleform
         Valid = (pfileName && pBuffer && buffSize > 0) ? true : false;
     }
 }
-}   // namespace ns_Scaleform_MemoryFile_ctor_char_u_char_int
+}   // namespace ns_Scaleform_MemoryFile_ctor_char
 
 // @f4 0x142117910
-namespace ns_BSResource_Streamer_ConsumeToSchedule_BSScaleformFileOpener {
+namespace ns_BSResource_Streamer_ConsumeToSchedule_ScaleformFile {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -127,8 +407,8 @@ struct AutoLightLock {
 
 } // namespace BSResource
 
-extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BSScaleformFileOpener(void* queue);
-extern void BSResource_Streamer_ScheduleRequest_BSScaleformFileOpener(void* streamer, BSResource::StreamRequest* req);
+extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_ScaleformFile(void* queue);
+extern void BSResource_Streamer_ScheduleRequest_ScaleformFile(void* streamer, BSResource::StreamRequest* req);
 
 namespace BSResource {
 
@@ -150,13 +430,13 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
     AutoLightLock guard(kLock);
     bool bScheduled = false;
 
-    for (StreamRequest* pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BSScaleformFileOpener(kQueue); pReq != 0; pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BSScaleformFileOpener(kQueue)) {
+    for (StreamRequest* pReq = BSTLocklessQueue_PtrMultiProdCons_Next_ScaleformFile(kQueue); pReq != 0; pReq = BSTLocklessQueue_PtrMultiProdCons_Next_ScaleformFile(kQueue)) {
         _mm_mfence();
         Entry* pEntry = pReq->pEntry;
         if (pEntry) {
             uint32_t state = pEntry->uiState & 0x70000000;
             if (state != 0x30000000 && state != 0x40000000 && state != 0x50000000) {
-                BSResource_Streamer_ScheduleRequest_BSScaleformFileOpener(this, pReq);
+                BSResource_Streamer_ScheduleRequest_ScaleformFile(this, pReq);
                 uint32_t idx = (uint32_t)(((uintptr_t)pReq->pEntry >> 4) & 0x3);
                 uint32_t slot = 0x4;
                 uint32_t probes = 0x4;
@@ -187,7 +467,7 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_ConsumeToSchedule_BSScaleformFileOpener
+}   // namespace ns_BSResource_Streamer_ConsumeToSchedule_ScaleformFile
 
 // @f4 0x142117b10
 namespace ns_ScaleformFile_DBTraits_Create {
@@ -228,11 +508,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -350,7 +630,7 @@ namespace ScaleformFile
 }   // namespace ns_ScaleformFile_DBTraits_Create
 
 // @f4 0x142117fc0
-namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSScaleformFileOpener {
+namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_ScaleformFile {
 // src: PDB 1.10.155
 
 class BSFixedString {
@@ -439,10 +719,10 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<ScaleformFile::DBTraits, 
         }
     }
 }
-}   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSScaleformFileOpener
+}   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_ScaleformFile
 
 // @f4 0x142118580
-namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSScaleformFileOpener {
+namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_ScaleformFile {
 class BSFixedString {
 public:
     BSFixedString();
@@ -651,10 +931,10 @@ bool BSResource::EntryDBBase<
     }
     return bLoaded;
 }
-}   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSScaleformFileOpener
+}   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_ScaleformFile
 
 // @f4 0x1421188a0
-namespace ns_BSResource_Streamer_PopBestRequest_BSScaleformFileOpener {
+namespace ns_BSResource_Streamer_PopBestRequest_ScaleformFile {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -721,14 +1001,14 @@ struct CArgs {
 
 } // namespace BSResource
 
-extern bool BSResource_Streamer_ConsumeToSchedule_BSScaleformFileOpener(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_BSScaleformFileOpener(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern void* BSFixedString_operator_assign_BSFixedString(void* dst, const void* src);
-extern void BSTIntrusiveRBTree_Remove_BSScaleformFileOpener(BSResource::StreamRequest* pReq);
-extern void BSResource_Streamer_ReleaseRequestList_BSScaleformFileOpener(void* streamer, BSResource::StreamRequest*& arpDeadHead);
+extern bool BSResource_Streamer_ConsumeToSchedule_ScaleformFile(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_ScaleformFile(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern void* BSFixedString_operator_assign(void* dst, const void* src);
+extern void BSTIntrusiveRBTree_Remove_ScaleformFile(BSResource::StreamRequest* pReq);
+extern void BSResource_Streamer_ReleaseRequestList_ScaleformFile(void* streamer, BSResource::StreamRequest*& arpDeadHead);
 
 inline BSResource::BSFixedString& BSResource::BSFixedString::operator=(const BSResource::BSFixedString& rhs) {
-    BSFixedString_operator_assign_BSFixedString(this, &rhs);
+    BSFixedString_operator_assign(this, &rhs);
     return *this;
 }
 
@@ -754,11 +1034,11 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
     Entry* pResult = 0;
     StreamRequest* pDeadHead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_BSScaleformFileOpener(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_ScaleformFile(this, &pDeadHead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSScaleformFileOpener(this, &pDeadHead);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_ScaleformFile(this, &pDeadHead);
             if (pReq) {
                 pResult = pReq->pEntry;
                 *apArgs = aArgs[(uint32_t)(pReq - aRequests)];
@@ -785,7 +1065,7 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                     }
                     pBestNode = next;
                 }
-                BSTIntrusiveRBTree_Remove_BSScaleformFileOpener(pReq);
+                BSTIntrusiveRBTree_Remove_ScaleformFile(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
                 StreamRequest* oldHead = pDeadHead;
@@ -795,17 +1075,17 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BSScaleformFileOpener(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_ScaleformFile(this, &pDeadHead));
 
-    BSResource_Streamer_ReleaseRequestList_BSScaleformFileOpener(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_ScaleformFile(this, pDeadHead);
     return pResult;
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_PopBestRequest_BSScaleformFileOpener
+}   // namespace ns_BSResource_Streamer_PopBestRequest_ScaleformFile
 
 // @f4 0x142118a60
-namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSScaleformFileOpener {
+namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_ScaleformFile {
 // src: PC_PDB_2019 0x142118a60
 // Pops queued Scaleform file requests at or above the given priority and loads them, stopping at the first one
 // that is not loaded yet (or when the queue runs dry); returns whether anything was popped.
@@ -900,10 +1180,10 @@ bool EntryDBBase<ScaleformDBTraits>::PopIfSameOrBetter(unsigned int aPriority, b
     return bResult;
 }
 }
-}   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSScaleformFileOpener
+}   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_ScaleformFile
 
 // @f4 0x142118b60
-namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BSScaleformFileOpener {
+namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_ScaleformFile {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -970,14 +1250,14 @@ struct CArgs {
 
 } // namespace BSResource
 
-extern bool BSResource_Streamer_ConsumeToSchedule_BSScaleformFileOpener(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_BSScaleformFileOpener(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern void* BSFixedString_operator_assign_BSFixedString(void* dst, const void* src);
-extern void BSTIntrusiveRBTree_Remove_BSScaleformFileOpener(BSResource::StreamRequest* pReq);
-extern void BSResource_Streamer_ReleaseRequestList_BSScaleformFileOpener(void* streamer, BSResource::StreamRequest*& arpDeadHead);
+extern bool BSResource_Streamer_ConsumeToSchedule_ScaleformFile(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_ScaleformFile(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern void* BSFixedString_operator_assign(void* dst, const void* src);
+extern void BSTIntrusiveRBTree_Remove_ScaleformFile(BSResource::StreamRequest* pReq);
+extern void BSResource_Streamer_ReleaseRequestList_ScaleformFile(void* streamer, BSResource::StreamRequest*& arpDeadHead);
 
 inline BSResource::BSFixedString& BSResource::BSFixedString::operator=(const BSResource::BSFixedString& rhs) {
-    BSFixedString_operator_assign_BSFixedString(this, &rhs);
+    BSFixedString_operator_assign(this, &rhs);
     return *this;
 }
 
@@ -1003,11 +1283,11 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
     Entry* pResult = 0;
     StreamRequest* pDeadHead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_BSScaleformFileOpener(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_ScaleformFile(this, &pDeadHead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSScaleformFileOpener(this, &pDeadHead);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_ScaleformFile(this, &pDeadHead);
             if (pReq && (uint32_t)(pReq->uiKey >> 32) <= auiPriority) {
                 pResult = pReq->pEntry;
                 *apArgs = aArgs[(uint32_t)(pReq - aRequests)];
@@ -1034,7 +1314,7 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
                     }
                     pBestNode = next;
                 }
-                BSTIntrusiveRBTree_Remove_BSScaleformFileOpener(pReq);
+                BSTIntrusiveRBTree_Remove_ScaleformFile(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
                 StreamRequest* oldHead = pDeadHead;
@@ -1044,17 +1324,17 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BSScaleformFileOpener(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_ScaleformFile(this, &pDeadHead));
 
-    BSResource_Streamer_ReleaseRequestList_BSScaleformFileOpener(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_ScaleformFile(this, pDeadHead);
     return pResult;
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BSScaleformFileOpener
+}   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_ScaleformFile
 
 // @f4 0x142119480
-namespace ns_BSResource_Streamer_ReleaseRequest_BSScaleformFileOpener {
+namespace ns_BSResource_Streamer_ReleaseRequest_ScaleformFile {
 class BSFixedString {
 public:
     const char* data;
@@ -1113,14 +1393,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<ScaleformFile::DBTraits>* BSTSingletonSDMBase_pinstanceS_357;
+extern "C" BSResource::EntryDB<ScaleformFile::DBTraits>* BSTSingletonSDMBase_pinstanceS_ScaleformFile;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_357;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_ScaleformFile;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -1161,10 +1441,10 @@ void BSResource::Streamer<BSResource::TargetHandle, 2>::ReleaseRequest(
 {
     ReleaseRequestImpl(apReq);
 }
-}   // namespace ns_BSResource_Streamer_ReleaseRequest_BSScaleformFileOpener
+}   // namespace ns_BSResource_Streamer_ReleaseRequest_ScaleformFile
 
 // @f4 0x142119530
-namespace ns_BSResource_Streamer_ReleaseRequestList_BSScaleformFileOpener {
+namespace ns_BSResource_Streamer_ReleaseRequestList_ScaleformFile {
 class BSFixedString {
 public:
     const char* data;
@@ -1223,14 +1503,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<ScaleformFile::DBTraits>* BSTSingletonSDMBase_pinstanceS_357;
+extern "C" BSResource::EntryDB<ScaleformFile::DBTraits>* BSTSingletonSDMBase_pinstanceS_ScaleformFile;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_357;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_ScaleformFile;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -1278,4 +1558,4 @@ void BSResource::Streamer<BSResource::TargetHandle, 2>::ReleaseRequestList(
     }
     apHead = 0;
 }
-}   // namespace ns_BSResource_Streamer_ReleaseRequestList_BSScaleformFileOpener
+}   // namespace ns_BSResource_Streamer_ReleaseRequestList_ScaleformFile

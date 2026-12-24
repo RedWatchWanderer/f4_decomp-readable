@@ -1,10 +1,13 @@
 // Functions of gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "NiObject.h"
 #include <stddef.h>
+#include "NiPoint3.h"
+#include "NiRefObject.h"
 
 // @f4 0x141c393a0
 namespace ns_NiBSplineTransformInterpolator_CopyMembers {
@@ -185,19 +188,19 @@ static inline void* HeapAllocate(size_t size) {
     return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
 }
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextSave {
-    explicit ContextSave(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSave(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
-class Created_NiBSplineTransformInterpolator_ctor_NiBSplineData_u_int_u_int_u_int_NiBSplineBasisData {
+class Created_NiBSplineTransformInterpolator_ctor_NiBSplineData {
 public:
     static void* operator new(size_t size) { return HeapAllocate(size); }
     static void operator delete(void*) {}
-    Created_NiBSplineTransformInterpolator_ctor_NiBSplineData_u_int_u_int_u_int_NiBSplineBasisData(uint32_t a, uint32_t b, uint32_t c, uint32_t d, void* e) throw();
+    Created_NiBSplineTransformInterpolator_ctor_NiBSplineData(uint32_t a, uint32_t b, uint32_t c, uint32_t d, void* e) throw();
     virtual void Unk00();
     void* unk08;
     void* unk10;
@@ -212,17 +215,17 @@ public:
     void* unk58;
 };
 
-Created_NiBSplineTransformInterpolator_ctor_NiBSplineData_u_int_u_int_u_int_NiBSplineBasisData* NiBSplineTransformInterpolator_CreateObject()
+Created_NiBSplineTransformInterpolator_ctor_NiBSplineData* NiBSplineTransformInterpolator_CreateObject()
 {
     ContextSave context(0x74);
-    Created_NiBSplineTransformInterpolator_ctor_NiBSplineData_u_int_u_int_u_int_NiBSplineBasisData* result = new Created_NiBSplineTransformInterpolator_ctor_NiBSplineData_u_int_u_int_u_int_NiBSplineBasisData(0, 0xffff, 0xffff, 0xffff, 0);
+    Created_NiBSplineTransformInterpolator_ctor_NiBSplineData* result = new Created_NiBSplineTransformInterpolator_ctor_NiBSplineData(0, 0xffff, 0xffff, 0xffff, 0);
     context.Restore();
     return result;
 }
 }   // namespace ns_NiBSplineTransformInterpolator_CreateObject
 
 // @f4 0x141c396a0
-namespace ns_NiBSplineTransformInterpolator_ctor_NiBSplineData_u_int_u_int_u_int_NiBSplineBasisData {
+namespace ns_NiBSplineTransformInterpolator_ctor_NiBSplineData {
 class NiPoint3
 {
 public:
@@ -297,7 +300,7 @@ NiBSplineTransformInterpolator::NiBSplineTransformInterpolator(NiBSplineData* pk
 	  m_kScaleCPHandle(kScaleCPHandle)
 {
 }
-}   // namespace ns_NiBSplineTransformInterpolator_ctor_NiBSplineData_u_int_u_int_u_int_NiBSplineBasisData
+}   // namespace ns_NiBSplineTransformInterpolator_ctor_NiBSplineData
 
 // @f4 0x141c39750
 namespace ns_NiBSplineTransformInterpolator_ctor_NiQuatTransform {
@@ -443,6 +446,77 @@ void NiBSplineTransformInterpolator_SetPoseScale(StandInStruct* obj, float value
     }
 }
 }   // namespace ns_NiBSplineTransformInterpolator_SetPoseScale
+
+// @f4 0x141c39a90
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+namespace ns_NiBSplineTransformInterpolator_SetPoseValue {
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+class NiQuaternion
+{
+public:
+    float m_fW, m_fX, m_fY, m_fZ;
+};
+
+class NiQuatTransform
+{
+public:
+    NiPoint3 GetTranslate() const { return m_kTranslate; }
+    NiPoint3 m_kTranslate;
+    NiQuaternion m_kRotate;
+    float m_fScale;
+};
+
+class NiBSplineData : public NiRefObject {};
+
+class NiBSplineInterpolator
+{
+protected:
+    unsigned char pad_0000[0x20];
+    NiBSplineData* m_spData;
+    unsigned char pad_0028[8];
+};
+
+class NiBSplineTransformInterpolator : public NiBSplineInterpolator
+{
+public:
+    void SetPoseValue(NiQuatTransform kPoseValue);
+
+private:
+    void SetPoseTranslate(NiPoint3 kTranslate)
+    {
+        m_kTransformValue.m_kTranslate = kTranslate;
+        if (m_spData)
+            m_kTransCPHandle = 0xffff;
+    }
+
+    NiQuatTransform m_kTransformValue;
+    unsigned int m_kTransCPHandle;
+    unsigned int m_kRotCPHandle;
+    unsigned int m_kScaleCPHandle;
+};
+
+// src: PC_PDB_2019 0x141c39a90
+void NiBSplineTransformInterpolator::SetPoseValue(NiQuatTransform kPoseValue)
+{
+    NiBSplineData** ppData = &m_spData;
+    SetPoseTranslate(kPoseValue.GetTranslate());
+
+    m_kTransformValue.m_kRotate = kPoseValue.m_kRotate;
+    if (*ppData)
+        m_kRotCPHandle = 0xffff;
+
+    m_kTransformValue.m_fScale = kPoseValue.m_fScale;
+    NiBSplineData* pkData = *ppData;
+    if (pkData)
+    {
+        m_kScaleCPHandle = 0xffff;
+        m_spData = 0;
+        pkData->DecRefCount();
+    }
+}
+}   // namespace ns_NiBSplineTransformInterpolator_SetPoseValue
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
 // @f4 0x141c39b40
 namespace ns_NiBSplineTransformInterpolator_GetChannelCount {
@@ -645,59 +719,59 @@ const NiRTTI* NiBSplineTransformInterpolator::GetRTTI() const
 }   // namespace ns_NiBSplineTransformInterpolator_GetRTTI
 
 // @f4 0x141c39d20
-namespace ns_NiBSplineTransformInterpolator_Update_float_NiObjectNET_float {
-void NiInterpolator_Update_float_NiObjectNET_float();
+namespace ns_NiBSplineTransformInterpolator_Update {
+void NiInterpolator_Update();
 
-void NiBSplineTransformInterpolator_Update_float_NiObjectNET_float(void)
+void NiBSplineTransformInterpolator_Update(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_float();
+    NiInterpolator_Update();
     return;
 }
-}   // namespace ns_NiBSplineTransformInterpolator_Update_float_NiObjectNET_float
+}   // namespace ns_NiBSplineTransformInterpolator_Update
 
 // @f4 0x141c39d30
-namespace ns_NiBSplineTransformInterpolator_Update_float_NiObjectNET_NiColorA {
-void NiInterpolator_Update_float_NiObjectNET_NiColorA();
+namespace ns_NiBSplineTransformInterpolator_Update_NiColorA {
+void NiInterpolator_Update_NiColorA();
 
-void NiBSplineTransformInterpolator_Update_float_NiObjectNET_NiColorA(void)
+void NiBSplineTransformInterpolator_Update_NiColorA(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiColorA();
+    NiInterpolator_Update_NiColorA();
     return;
 }
-}   // namespace ns_NiBSplineTransformInterpolator_Update_float_NiObjectNET_NiColorA
+}   // namespace ns_NiBSplineTransformInterpolator_Update_NiColorA
 
 // @f4 0x141c39d40
-namespace ns_NiBSplineTransformInterpolator_Update_float_NiObjectNET_NiPoint3 {
-void NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+namespace ns_NiBSplineTransformInterpolator_Update_NiPoint3 {
+void NiInterpolator_Update_NiPoint3();
 
-void NiBSplineTransformInterpolator_Update_float_NiObjectNET_NiPoint3(void)
+void NiBSplineTransformInterpolator_Update_NiPoint3(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+    NiInterpolator_Update_NiPoint3();
     return;
 }
-}   // namespace ns_NiBSplineTransformInterpolator_Update_float_NiObjectNET_NiPoint3
+}   // namespace ns_NiBSplineTransformInterpolator_Update_NiPoint3
 
 // @f4 0x141c39d50
-namespace ns_NiBSplineTransformInterpolator_Update_float_NiObjectNET_NiQuaternion {
-void NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+namespace ns_NiBSplineTransformInterpolator_Update_NiQuaternion {
+void NiInterpolator_Update_NiQuaternion();
 
-void NiBSplineTransformInterpolator_Update_float_NiObjectNET_NiQuaternion(void)
+void NiBSplineTransformInterpolator_Update_NiQuaternion(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+    NiInterpolator_Update_NiQuaternion();
     return;
 }
-}   // namespace ns_NiBSplineTransformInterpolator_Update_float_NiObjectNET_NiQuaternion
+}   // namespace ns_NiBSplineTransformInterpolator_Update_NiQuaternion
 
 // @f4 0x141c39d60
-namespace ns_NiBSplineTransformInterpolator_Update_float_NiObjectNET_bool {
-void NiInterpolator_Update_float_NiObjectNET_bool();
+namespace ns_NiBSplineTransformInterpolator_Update_bool {
+void NiInterpolator_Update_bool();
 
-void NiBSplineTransformInterpolator_Update_float_NiObjectNET_bool(void)
+void NiBSplineTransformInterpolator_Update_bool(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_bool();
+    NiInterpolator_Update_bool();
     return;
 }
-}   // namespace ns_NiBSplineTransformInterpolator_Update_float_NiObjectNET_bool
+}   // namespace ns_NiBSplineTransformInterpolator_Update_bool
 
 // @f4 0x142af1740
 namespace ns_init_NiBSplineTransformInterpolator_ms_RTTI {

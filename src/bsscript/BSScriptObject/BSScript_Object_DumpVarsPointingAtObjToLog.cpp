@@ -146,8 +146,8 @@ public:
 };
 
 // vftables of the _Func_impls holding DumpVarsPointingAtObjToLog's lambdas
-extern const void* const std_Func_impl_vftable_191[];
-extern const void* const std_Func_impl_vftable_192[];
+extern const void* const std_Func_impl_vftable_lambda_aa508c04[];
+extern const void* const std_Func_impl_vftable_lambda_c4dfd8b8[];
 
 struct ObjPredicateLambdaImpl;
 struct VarNameLambdaImpl;
@@ -177,7 +177,7 @@ struct VarNameLambda
 struct __declspec(novtable) ObjPredicateLambdaImpl : public ScrapFunctionImplBase<bool, const BSScript::Object&>
 {
     ObjPredicateLambdaImpl(const ObjPredicateLambda& arLambda, const BSTThreadScrapSTLAllocator<ObjPredicateLambdaImpl>& arAllocator = BSTThreadScrapSTLAllocator<ObjPredicateLambdaImpl>())
-        : ScrapFunctionImplBase<bool, const BSScript::Object&>(std_Func_impl_vftable_191), kLambda(arLambda), kAllocator(arAllocator)
+        : ScrapFunctionImplBase<bool, const BSScript::Object&>(std_Func_impl_vftable_lambda_aa508c04), kLambda(arLambda), kAllocator(arAllocator)
     {
     }
 
@@ -188,7 +188,7 @@ struct __declspec(novtable) ObjPredicateLambdaImpl : public ScrapFunctionImplBas
 struct __declspec(novtable) VarNameLambdaImpl : public ScrapFunctionImplBase<void, BSFixedString&>
 {
     VarNameLambdaImpl(const VarNameLambda& arLambda, const BSTThreadScrapSTLAllocator<VarNameLambdaImpl>& arAllocator = BSTThreadScrapSTLAllocator<VarNameLambdaImpl>())
-        : ScrapFunctionImplBase<void, BSFixedString&>(std_Func_impl_vftable_192), kLambda(arLambda), kAllocator(arAllocator)
+        : ScrapFunctionImplBase<void, BSFixedString&>(std_Func_impl_vftable_lambda_c4dfd8b8), kLambda(arLambda), kAllocator(arAllocator)
     {
     }
 

@@ -181,8 +181,8 @@ PNG_EXPORTA(96, png_voidp, png_malloc_warn, (png_structp png_ptr,
 PNG_EXPORT(97, void, png_free, (png_structp png_ptr, png_voidp ptr));
 #define PNG_FREE_SCAL 0x0100
 
-// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error_2: the shared symbol map does not name it
-PNG_EXPORTA(102, void, png_error_2,
+// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error: the shared symbol map does not name it
+PNG_EXPORTA(102, void, png_error,
     (png_structp png_ptr, png_const_charp error_message),
     PNG_NORETURN);
 
@@ -663,9 +663,9 @@ PNG_EXTERN int png_check_fp_string PNGARG((png_const_charp string,
 // src: libpng 1.5.13 pngdebug.h
 #  define png_debug1(l, m, p1) ((void)0)
 
-// png_set_sCAL_s (src: libpng 1.5.13 pngset.c): the shared symbol map does not name this function, so it is written under its placeholder png_set_sCAL_s_2
+// png_set_sCAL_s (src: libpng 1.5.13 pngset.c): the shared symbol map does not name this function, so it is written under its placeholder png_set_sCAL_s
 void PNGAPI
-png_set_sCAL_s_2(png_structp png_ptr, png_infop info_ptr,
+png_set_sCAL_s(png_structp png_ptr, png_infop info_ptr,
     int unit, png_const_charp swidth, png_const_charp sheight)
 {
    png_size_t lengthw = 0, lengthh = 0;
@@ -679,15 +679,15 @@ png_set_sCAL_s_2(png_structp png_ptr, png_infop info_ptr,
     * unit unless this is an API call.)
     */
    if (unit != 1 && unit != 2)
-      png_error_2(png_ptr, "Invalid sCAL unit");
+      png_error(png_ptr, "Invalid sCAL unit");
 
    if (swidth == NULL || (lengthw = png_strlen(swidth)) == 0 ||
        swidth[0] == 45 /* '-' */ || !png_check_fp_string(swidth, lengthw))
-      png_error_2(png_ptr, "Invalid sCAL width");
+      png_error(png_ptr, "Invalid sCAL width");
 
    if (sheight == NULL || (lengthh = png_strlen(sheight)) == 0 ||
        sheight[0] == 45 /* '-' */ || !png_check_fp_string(sheight, lengthh))
-      png_error_2(png_ptr, "Invalid sCAL height");
+      png_error(png_ptr, "Invalid sCAL height");
 
    info_ptr->scal_unit = (png_byte)unit;
 

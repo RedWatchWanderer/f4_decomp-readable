@@ -11,7 +11,7 @@
 #include <stdexcept>
 
 // @f4 0x1425ef0a0
-namespace ns_std_Alloc_destroy_Fn_3 {
+namespace ns_std_Alloc_destroy_Fn_BaseCallback {
 // A pointer together with the function that releases it.
 struct OwnedPointer
 {
@@ -20,7 +20,7 @@ struct OwnedPointer
 };
 
 // Releases the held pointer, if a release function is set, and clears it.
-void std_Alloc_destroy_Fn_3(void* unused1, void* unused2, OwnedPointer* owned)
+void std_Alloc_destroy_Fn_BaseCallback(void* unused1, void* unused2, OwnedPointer* owned)
 {
     if (owned)
     {
@@ -29,10 +29,10 @@ void std_Alloc_destroy_Fn_3(void* unused1, void* unused2, OwnedPointer* owned)
         owned->pointer = NULL;
     }
 }
-}   // namespace ns_std_Alloc_destroy_Fn_3
+}   // namespace ns_std_Alloc_destroy_Fn_BaseCallback
 
 // @f4 0x1425ef110
-namespace ns_std_Alloc_construct_Fn_2 {
+namespace ns_std_Alloc_construct_Fn_bnet_BNetErrorResult_int {
 namespace bnet { namespace _impl {
 
 template <class T> class StdAllocator {};
@@ -68,14 +68,14 @@ struct Elem
     Str str;      // 0x08
 };
 
-void std_Alloc_construct_Fn_2(void* unused0, void* unused1, Elem* dest, const Elem* src)
+void std_Alloc_construct_Fn_bnet_BNetErrorResult_int(void* unused0, void* unused1, Elem* dest, const Elem* src)
 {
     new (dest) Elem(*src);
 }
-}   // namespace ns_std_Alloc_construct_Fn_2
+}   // namespace ns_std_Alloc_construct_Fn_bnet_BNetErrorResult_int
 
 // @f4 0x1425ef160
-namespace ns_std_Alloc_construct_Fn_3 {
+namespace ns_std_Alloc_construct_Fn_bnet_BNetErrorResult_int_2 {
 namespace bnet { namespace _impl {
 template <class T> class StdAllocator { };
 namespace _detail {
@@ -106,20 +106,20 @@ struct W
     W(const W& o) : first(o.first), fs(o.fs) {}
 };
 
-void std_Alloc_construct_Fn_3(void* a, void* b, W* dest, const W* src)
+void std_Alloc_construct_Fn_bnet_BNetErrorResult_int_2(void* a, void* b, W* dest, const W* src)
 {
     new (dest) W(*src);
 }
-}   // namespace ns_std_Alloc_construct_Fn_3
+}   // namespace ns_std_Alloc_construct_Fn_bnet_BNetErrorResult_int_2
 
 // @f4 0x1425ef250
-namespace ns_std_Move {
+namespace ns_std_Move_UniquePtr {
 struct Element {
     void* ptr;
     void (*deleter)(void*);
 };
 
-extern "C" Element* std_Move(Element* first, Element* last, Element* dest)
+extern "C" Element* std_Move_UniquePtr(Element* first, Element* last, Element* dest)
 {
     if (first != last) {
         do {
@@ -144,7 +144,7 @@ extern "C" Element* std_Move(Element* first, Element* last, Element* dest)
 
     return dest;
 }
-}   // namespace ns_std_Move
+}   // namespace ns_std_Move_UniquePtr
 
 // @f4 0x1425ef2e0
 namespace ns_std_Move_bnet_BNetErrorResult_bnet_BNetErrorResult {
@@ -161,7 +161,7 @@ struct BNetErrorResult
     BnetFixedString text;
 };
 
-extern void bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_3(BnetFixedString* destination, const char* text, uint64_t length);
+extern void bnet_impl_detail_FixedString_Append_char_256_0_uint64(BnetFixedString* destination, const char* text, uint64_t length);
 
 // std::_Move over BNetErrorResult objects // src: PDB 1.10.155
 BNetErrorResult* std_Move_bnet_BNetErrorResult_bnet_BNetErrorResult(BNetErrorResult* first, BNetErrorResult* last, BNetErrorResult* result)
@@ -173,7 +173,7 @@ BNetErrorResult* std_Move_bnet_BNetErrorResult_bnet_BNetErrorResult(BNetErrorRes
         result->identifier = first->identifier;
         destination->length = 0;
         destination->data[0] = 0;
-        bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_3(destination, source->data, source->length);
+        bnet_impl_detail_FixedString_Append_char_256_0_uint64(destination, source->data, source->length);
         source->length = 0;
         source->data[0] = 0;
     }
@@ -223,7 +223,7 @@ void PtrBase::std_Ptr_base_HINSTANCE_Reset_HINSTANCE(const PtrBase& other, bool 
 }   // namespace ns_std_Ptr_base_HINSTANCE_Reset_HINSTANCE
 
 // @f4 0x1425ef4c0
-namespace ns_std_shared_ptr_Resetp {
+namespace ns_std_shared_ptr_Resetp_SECURITY_FUNCTION_TABLE_A {
 extern "C" {
     extern void* (*bnet_impl_Memory_s_allocator)(size_t);
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
@@ -256,7 +256,7 @@ typedef bnet::_impl::MemoryDeleter<const _SECURITY_FUNCTION_TABLE_A> DEL;
 typedef bnet::_impl::StdAllocator<void> ALL;
 extern "C" void std_Ptr_base_SECURITY_FUNCTION_TABLE_A_Reset0(void* out, const void* ptr, void* ctrl);
 
-void std_shared_ptr_Resetp(SPT* out, const _SECURITY_FUNCTION_TABLE_A* ptr)
+void std_shared_ptr_Resetp_SECURITY_FUNCTION_TABLE_A(SPT* out, const _SECURITY_FUNCTION_TABLE_A* ptr)
 {
     typedef std::_Ref_count_del_alloc<const _SECURITY_FUNCTION_TABLE_A, DEL, ALL> CB;
     try {
@@ -270,7 +270,7 @@ void std_shared_ptr_Resetp(SPT* out, const _SECURITY_FUNCTION_TABLE_A* ptr)
         throw;
     }
 }
-}   // namespace ns_std_shared_ptr_Resetp
+}   // namespace ns_std_shared_ptr_Resetp_SECURITY_FUNCTION_TABLE_A
 
 // @f4 0x1425ef530
 namespace ns_std_shared_ptr_HINSTANCE_Resetp_HINSTANCE {
@@ -278,7 +278,7 @@ extern const unsigned char std_Ref_count_HINSTANCE_vftable[];
 
 void* AllocateDefaultAlignedBytes(size_t size);
 void std_Ptr_base_HINSTANCE_Reset0(void* obj, void* ptr, void* refCount);
-void operator_delete_void(void* ptr);
+void operator_delete_BGSAIWorldLocation(void* ptr);
 
 // Reference-count block installed by _Resetp. // src: PDB 1.10.155
 struct RefCount {
@@ -301,14 +301,14 @@ void std_shared_ptr_HINSTANCE_Resetp_HINSTANCE(void* obj, void* ptr)
         }
         std_Ptr_base_HINSTANCE_Reset0(obj, ptr, refCount);
     } catch (...) {
-        operator_delete_void(ptr);
+        operator_delete_BGSAIWorldLocation(ptr);
         throw;
     }
 }
 }   // namespace ns_std_shared_ptr_HINSTANCE_Resetp_HINSTANCE
 
 // @f4 0x1425ef5a0
-namespace ns_std_shared_ptr_Resetp_2 {
+namespace ns_std_shared_ptr_Resetp_HINSTANCE_MemoryDeleter {
 extern "C" {
     extern void* (*bnet_impl_Memory_s_allocator)(size_t);
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
@@ -340,7 +340,7 @@ typedef bnet::_impl::MemoryDeleter<PINST> DEL;
 typedef bnet::_impl::StdAllocator<void> ALL;
 extern "C" void std_Ptr_base_HINSTANCE_Reset0(void* out, PINST* ptr, void* ctrl);
 
-void std_shared_ptr_Resetp_2(void* out, PINST* ptr)
+void std_shared_ptr_Resetp_HINSTANCE_MemoryDeleter(void* out, PINST* ptr)
 {
     typedef std::_Ref_count_del_alloc<PINST, DEL, ALL> CB;
     try {
@@ -354,10 +354,10 @@ void std_shared_ptr_Resetp_2(void* out, PINST* ptr)
         throw;
     }
 }
-}   // namespace ns_std_shared_ptr_Resetp_2
+}   // namespace ns_std_shared_ptr_Resetp_HINSTANCE_MemoryDeleter
 
 // @f4 0x1425ef610
-namespace ns_std_shared_ptr_Resetp_HINSTANCE_bnet_ModuleDeleter_bnet_impl_StdAllocator_void {
+namespace ns_std_shared_ptr_Resetp_ModuleDeleter {
 extern "C" {
     extern void* (*bnet_impl_Memory_s_allocator)(size_t);
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
@@ -383,7 +383,7 @@ struct ModuleDeleter {
     }
 };
 
-void std_shared_ptr_Resetp_HINSTANCE_bnet_ModuleDeleter_bnet_impl_StdAllocator_void(void* out, HMODULE* ptr)
+void std_shared_ptr_Resetp_ModuleDeleter(void* out, HMODULE* ptr)
 {
     void* ctrl = 0;
     try
@@ -405,10 +405,10 @@ void std_shared_ptr_Resetp_HINSTANCE_bnet_ModuleDeleter_bnet_impl_StdAllocator_v
         throw;
     }
 }
-}   // namespace ns_std_shared_ptr_Resetp_HINSTANCE_bnet_ModuleDeleter_bnet_impl_StdAllocator_void
+}   // namespace ns_std_shared_ptr_Resetp_ModuleDeleter
 
 // @f4 0x1425ef680
-namespace ns_std_Ptr_base_HINSTANCE_Resetw_HINSTANCE_Ptr_base_HINSTANCE_ {
+namespace ns_std_Ptr_base_HINSTANCE_Resetw_HINSTANCE_Ptr_base {
 class Control
 {
 public:
@@ -424,10 +424,10 @@ struct SharedPtr
     void* object;                           // 0x00
     Control* control;             // 0x08
 
-    void std_Ptr_base_HINSTANCE_Resetw_HINSTANCE_Ptr_base_HINSTANCE_(const SharedPtr& other);
+    void std_Ptr_base_HINSTANCE_Resetw_HINSTANCE_Ptr_base(const SharedPtr& other);
 };
 
-void SharedPtr::std_Ptr_base_HINSTANCE_Resetw_HINSTANCE_Ptr_base_HINSTANCE_(const SharedPtr& other)
+void SharedPtr::std_Ptr_base_HINSTANCE_Resetw_HINSTANCE_Ptr_base(const SharedPtr& other)
 {
     void* newObject = other.object;
     Control* newControl = other.control;
@@ -439,10 +439,10 @@ void SharedPtr::std_Ptr_base_HINSTANCE_Resetw_HINSTANCE_Ptr_base_HINSTANCE_(cons
     object = newObject;
     control = newControl;
 }
-}   // namespace ns_std_Ptr_base_HINSTANCE_Resetw_HINSTANCE_Ptr_base_HINSTANCE_
+}   // namespace ns_std_Ptr_base_HINSTANCE_Resetw_HINSTANCE_Ptr_base
 
 // @f4 0x1425ef6d0
-namespace ns_std_Ptr_base_HINSTANCE_Resetw_HINSTANCE_HINSTANCE_Ref_count_base {
+namespace ns_std_Ptr_base_HINSTANCE_Resetw_HINSTANCE_Ref_count_base {
 typedef void (*FUN_VTABLE_DTOR)(void*);
 
 struct RefCounted {
@@ -456,7 +456,7 @@ struct Holder {
     RefCounted* ref;
 };
 
-extern "C" void std_Ptr_base_HINSTANCE_Resetw_HINSTANCE_HINSTANCE_Ref_count_base(Holder* self, void* ptr, RefCounted* ref)
+extern "C" void std_Ptr_base_HINSTANCE_Resetw_HINSTANCE_Ref_count_base(Holder* self, void* ptr, RefCounted* ref)
 {
     if (ref != nullptr) {
         _InterlockedIncrement(&ref->refCount);
@@ -472,7 +472,7 @@ extern "C" void std_Ptr_base_HINSTANCE_Resetw_HINSTANCE_HINSTANCE_Ref_count_base
     self->ref = ref;
     self->ptr = ptr;
 }
-}   // namespace ns_std_Ptr_base_HINSTANCE_Resetw_HINSTANCE_HINSTANCE_Ref_count_base
+}   // namespace ns_std_Ptr_base_HINSTANCE_Resetw_HINSTANCE_Ref_count_base
 
 // @f4 0x1425ef7c0
 namespace ns_std_vector_int_bnet_impl_StdAllocator_int_Ucopy_int {
@@ -488,18 +488,18 @@ struct Tagef7c0
 {
 };
 
-int std_Uninit_copy_int_int_bnet_impl_StdAllocator_int(void* a_first, void* a_second, void* a_third, Resultef7c0* a_result, Tagef7c0 a_tag);
+int std_Uninit_copy_int_int_bnet_impl_StdAllocator_int_Nonscalar_ptr_iterator_tag(void* a_first, void* a_second, void* a_third, Resultef7c0* a_result, Tagef7c0 a_tag);
 
-// Drops its first argument and calls std_Uninit_copy_int_int_bnet_impl_StdAllocator_int with the other three, a local result block and a tag.
+// Drops its first argument and calls std_Uninit_copy_int_int_bnet_impl_StdAllocator_int_Nonscalar_ptr_iterator_tag with the other three, a local result block and a tag.
 int std_vector_int_bnet_impl_StdAllocator_int_Ucopy_int(void* a_context, void* a_first, void* a_second, void* a_third)
 {
 	Resultef7c0 result;
-	return std_Uninit_copy_int_int_bnet_impl_StdAllocator_int(a_first, a_second, a_third, &result, Tagef7c0());
+	return std_Uninit_copy_int_int_bnet_impl_StdAllocator_int_Nonscalar_ptr_iterator_tag(a_first, a_second, a_third, &result, Tagef7c0());
 }
 }   // namespace ns_std_vector_int_bnet_impl_StdAllocator_int_Ucopy_int
 
 // @f4 0x1425ef7f0
-namespace ns_std_vector_Ucopy_u_int64_u_int64_u_int64 {
+namespace ns_std_vector_Ucopy_uint64 {
 // The result block the callee fills in; this caller does not read it.
 struct Resultef7f0
 {
@@ -512,22 +512,22 @@ struct Tagef7f0
 {
 };
 
-int std_Uninit_copy_2(void* a_first, void* a_second, void* a_third, Resultef7f0* a_result, Tagef7f0 a_tag);
+int std_Uninit_copy_uint64_Nonscalar_ptr_iterator_tag(void* a_first, void* a_second, void* a_third, Resultef7f0* a_result, Tagef7f0 a_tag);
 
-// Drops its first argument and calls std_Uninit_copy_2 with the other three, a local result block and a tag.
-int std_vector_Ucopy_u_int64_u_int64_u_int64(void* a_context, void* a_first, void* a_second, void* a_third)
+// Drops its first argument and calls std_Uninit_copy_uint64_Nonscalar_ptr_iterator_tag with the other three, a local result block and a tag.
+int std_vector_Ucopy_uint64(void* a_context, void* a_first, void* a_second, void* a_third)
 {
 	Resultef7f0 result;
-	return std_Uninit_copy_2(a_first, a_second, a_third, &result, Tagef7f0());
+	return std_Uninit_copy_uint64_Nonscalar_ptr_iterator_tag(a_first, a_second, a_third, &result, Tagef7f0());
 }
-}   // namespace ns_std_vector_Ucopy_u_int64_u_int64_u_int64
+}   // namespace ns_std_vector_Ucopy_uint64
 
 // @f4 0x1425ef820
-namespace ns_std_vector_Umove_3 {
+namespace ns_std_vector_Umove_OneToManyObserver {
 struct NonscalarPtrIteratorTag {};
 struct WrappedAllocator {};
 
-void* std_Uninit_move_3(void* first, void* last, void* dest, WrappedAllocator* allocator, void* category, NonscalarPtrIteratorTag tag);
+void* std_Uninit_move_OneToManyObserver(void* first, void* last, void* dest, WrappedAllocator* allocator, void* category, NonscalarPtrIteratorTag tag);
 
 // A std::vector instantiation (element type not recoverable from the copy).
 class Vector
@@ -540,44 +540,44 @@ public:
 void* Vector::Ucopy(void* first, void* last, void* dest)
 {
     WrappedAllocator allocator;
-    return std_Uninit_move_3(first, last, dest, &allocator, 0, NonscalarPtrIteratorTag());
+    return std_Uninit_move_OneToManyObserver(first, last, dest, &allocator, 0, NonscalarPtrIteratorTag());
 }
-}   // namespace ns_std_vector_Umove_3
+}   // namespace ns_std_vector_Umove_OneToManyObserver
 
 // @f4 0x1425ef850
-namespace ns_std_vector_Umove_4 {
+namespace ns_std_vector_Umove_BaseCallback {
 struct Tag
 {
 };
-void std_Uninit_move_4(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+void std_Uninit_move_BaseCallback(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
 
-void std_vector_Umove_2(void* apThis, void* apA, void* apB, void* apC)
+void std_vector_Umove_BaseCallback(void* apThis, void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_move_4(apA, apB, apC, &kTag, 0, kTag);
+	std_Uninit_move_BaseCallback(apA, apB, apC, &kTag, 0, kTag);
 }
-}   // namespace ns_std_vector_Umove_4
+}   // namespace ns_std_vector_Umove_BaseCallback
 
 // @f4 0x1425ef890
-namespace ns_std_vector_Umove_5 {
+namespace ns_std_vector_Umove_BNetErrorResult {
 struct Tag
 {
 };
-void std_Uninit_move_5(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+void std_Uninit_move_BNetErrorResult(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
 
-void std_vector_Umove_3(void* apThis, void* apA, void* apB, void* apC)
+void std_vector_Umove_BNetErrorResult(void* apThis, void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_move_5(apA, apB, apC, &kTag, 0, kTag);
+	std_Uninit_move_BNetErrorResult(apA, apB, apC, &kTag, 0, kTag);
 }
-}   // namespace ns_std_vector_Umove_5
+}   // namespace ns_std_vector_Umove_BNetErrorResult
 
 // @f4 0x1425ef8d0
-namespace ns_std_vector_Umove_u_int64_u_int64_u_int64 {
+namespace ns_std_vector_Umove_uint64 {
 struct NonscalarPtrIteratorTag {};
 struct WrappedAllocator {};
 
-void* std_Uninit_move_6(void* first, void* last, void* dest, WrappedAllocator* allocator, void* category, NonscalarPtrIteratorTag tag);
+void* std_Uninit_move_uint64_bnet(void* first, void* last, void* dest, WrappedAllocator* allocator, void* category, NonscalarPtrIteratorTag tag);
 
 // A std::vector instantiation (element type not recoverable from the copy).
 class Vector
@@ -590,13 +590,13 @@ public:
 void* Vector::Ucopy(void* first, void* last, void* dest)
 {
     WrappedAllocator allocator;
-    return std_Uninit_move_6(first, last, dest, &allocator, 0, NonscalarPtrIteratorTag());
+    return std_Uninit_move_uint64_bnet(first, last, dest, &allocator, 0, NonscalarPtrIteratorTag());
 }
-}   // namespace ns_std_vector_Umove_u_int64_u_int64_u_int64
+}   // namespace ns_std_vector_Umove_uint64
 
 // @f4 0x1425ef930
-namespace ns_std_Uninit_copy_int_int_bnet_impl_StdAllocator_int {
-unsigned int* std_Uninit_copy_int_int_bnet_impl_StdAllocator_int(const unsigned int* first, const unsigned int* last, unsigned int* dest)
+namespace ns_std_Uninit_copy_int_int_bnet_impl_StdAllocator_int_Nonscalar_ptr_iterator_tag {
+unsigned int* std_Uninit_copy_int_int_bnet_impl_StdAllocator_int_Nonscalar_ptr_iterator_tag(const unsigned int* first, const unsigned int* last, unsigned int* dest)
 {
     unsigned int* start = dest;
     try
@@ -610,27 +610,27 @@ unsigned int* std_Uninit_copy_int_int_bnet_impl_StdAllocator_int(const unsigned 
     }
     return dest;
 }
-}   // namespace ns_std_Uninit_copy_int_int_bnet_impl_StdAllocator_int
+}   // namespace ns_std_Uninit_copy_int_int_bnet_impl_StdAllocator_int_Nonscalar_ptr_iterator_tag
 
 // @f4 0x1425ef970
-namespace ns_std_Uninit_copy_int_int_bnet_impl_StdAllocator_int_2 {
+namespace ns_std_Uninit_copy_int_int_bnet_impl_StdAllocator_int_Scalar_ptr_iterator_tag {
 struct Tag
 {
 };
-void std_Uninit_copy_int_int_bnet_impl_StdAllocator_int(void* apA, void* apB, void* apC, void* apD, Tag aTag);
+void std_Uninit_copy_int_int_bnet_impl_StdAllocator_int_Nonscalar_ptr_iterator_tag(void* apA, void* apB, void* apC, void* apD, Tag aTag);
 
-void std_Uninit_copy_int_int_bnet_impl_StdAllocator_int_2(void* apA, void* apB, void* apC, void* apD)
+void std_Uninit_copy_int_int_bnet_impl_StdAllocator_int_Scalar_ptr_iterator_tag(void* apA, void* apB, void* apC, void* apD)
 {
-	std_Uninit_copy_int_int_bnet_impl_StdAllocator_int(apA, apB, apC, apD, Tag());
+	std_Uninit_copy_int_int_bnet_impl_StdAllocator_int_Nonscalar_ptr_iterator_tag(apA, apB, apC, apD, Tag());
 }
-}   // namespace ns_std_Uninit_copy_int_int_bnet_impl_StdAllocator_int_2
+}   // namespace ns_std_Uninit_copy_int_int_bnet_impl_StdAllocator_int_Scalar_ptr_iterator_tag
 
 // @f4 0x1425ef990
-namespace ns_std_Uninit_copy_2 {
+namespace ns_std_Uninit_copy_uint64_Nonscalar_ptr_iterator_tag {
 // addr: 0x1425e85f0
 // src: Fallout copy helper
 
-void* std_Uninit_copy_2(const uint64_t* begin, const uint64_t* end, uint64_t* output)
+void* std_Uninit_copy_uint64_Nonscalar_ptr_iterator_tag(const uint64_t* begin, const uint64_t* end, uint64_t* output)
 {
     try {
         if (begin != end) {
@@ -647,27 +647,27 @@ void* std_Uninit_copy_2(const uint64_t* begin, const uint64_t* end, uint64_t* ou
     }
     return output;
 }
-}   // namespace ns_std_Uninit_copy_2
+}   // namespace ns_std_Uninit_copy_uint64_Nonscalar_ptr_iterator_tag
 
 // @f4 0x1425ef9d0
-namespace ns_std_Uninit_copy_3 {
+namespace ns_std_Uninit_copy_uint64_Scalar_ptr_iterator_tag {
 struct Tag
 {
 };
-void std_Uninit_copy_2(void* apA, void* apB, void* apC, void* apD, Tag aTag);
+void std_Uninit_copy_uint64_Nonscalar_ptr_iterator_tag(void* apA, void* apB, void* apC, void* apD, Tag aTag);
 
-void std_Uninit_copy_3(void* apA, void* apB, void* apC, void* apD)
+void std_Uninit_copy_uint64_Scalar_ptr_iterator_tag(void* apA, void* apB, void* apC, void* apD)
 {
-	std_Uninit_copy_2(apA, apB, apC, apD, Tag());
+	std_Uninit_copy_uint64_Nonscalar_ptr_iterator_tag(apA, apB, apC, apD, Tag());
 }
-}   // namespace ns_std_Uninit_copy_3
+}   // namespace ns_std_Uninit_copy_uint64_Scalar_ptr_iterator_tag
 
 // @f4 0x1425ef9f0
-namespace ns_std_Uninit_move_4 {
+namespace ns_std_Uninit_move_OneToManyObserver_ConfigurationEntry_Nonscalar_ptr_iterator_tag {
 // addr: 0x1425e85f0
 // src: Fallout copy helper
 
-void* std_Uninit_move_3(const uint64_t* begin, const uint64_t* end, uint64_t* output)
+void* std_Uninit_move_OneToManyObserver(const uint64_t* begin, const uint64_t* end, uint64_t* output)
 {
     try {
         if (begin != end) {
@@ -684,29 +684,29 @@ void* std_Uninit_move_3(const uint64_t* begin, const uint64_t* end, uint64_t* ou
     }
     return output;
 }
-}   // namespace ns_std_Uninit_move_4
+}   // namespace ns_std_Uninit_move_OneToManyObserver_ConfigurationEntry_Nonscalar_ptr_iterator_tag
 
 // @f4 0x1425efa30
-namespace ns_std_Uninit_move_5 {
+namespace ns_std_Uninit_move_OneToManyObserver_ConfigurationEntry_Scalar_ptr_iterator_tag {
 struct NonscalarPtrIteratorTag {};
 
-void* std_Uninit_move_3(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
+void* std_Uninit_move_OneToManyObserver(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
 
 // src: reasoned name (std::_Uninitialized_copy: forwards to the range copy with its iterator-category arguments)
 void* UninitializedCopy(void* first, void* last, void* dest, void* allocator)
 {
-    return std_Uninit_move_3(first, last, dest, allocator, 0, NonscalarPtrIteratorTag());
+    return std_Uninit_move_OneToManyObserver(first, last, dest, allocator, 0, NonscalarPtrIteratorTag());
 }
-}   // namespace ns_std_Uninit_move_5
+}   // namespace ns_std_Uninit_move_OneToManyObserver_ConfigurationEntry_Scalar_ptr_iterator_tag
 
 // @f4 0x1425efa50
-namespace ns_std_Uninit_move_6 {
+namespace ns_std_Uninit_move_BaseCallback {
 struct MoveElement {
     void* value;
     void (*release)(void*);
 };
 
-MoveElement* std_Uninit_move_4(MoveElement* first, MoveElement* last, MoveElement* dest)
+MoveElement* std_Uninit_move_BaseCallback(MoveElement* first, MoveElement* last, MoveElement* dest)
 {
     MoveElement* constructed = dest;
     try {
@@ -732,10 +732,10 @@ MoveElement* std_Uninit_move_4(MoveElement* first, MoveElement* last, MoveElemen
     }
     return dest;
 }
-}   // namespace ns_std_Uninit_move_6
+}   // namespace ns_std_Uninit_move_BaseCallback
 
 // @f4 0x1425efab0
-namespace ns_std_Uninit_move_7 {
+namespace ns_std_Uninit_move_BNetErrorResult {
 namespace bnet {
 namespace _impl {
 
@@ -790,26 +790,26 @@ private:
 
 typedef bnet::_impl::_detail::FixedString<char, 256, 0, 0, bnet::_impl::StdAllocator<char> > Str;
 
-struct Elem_1425efab0
+struct LocalElem
 {
-    Elem_1425efab0(Elem_1425efab0&& that) : key(that.key), str(std::move(that.str)) {}
+    LocalElem(LocalElem&& that) : key(that.key), str(std::move(that.str)) {}
 
     uint64_t key;           // 0x00
     Str str;      // 0x08
 };
 
-typedef std::_Wrap_alloc<bnet::_impl::StdAllocator<Elem_1425efab0> > Alloc_1425efab0;
+typedef std::_Wrap_alloc<bnet::_impl::StdAllocator<LocalElem> > LocalAlloc;
 
 // std::_Uninit_move<Elem*, Elem*, StdAllocator<Elem>, Elem>(..., _Nonscalar_ptr_iterator_tag):
 // verbatim VS2012 <xmemory> body.
-Elem_1425efab0* std_Uninit_move_5(Elem_1425efab0* _First, Elem_1425efab0* _Last, Elem_1425efab0* _Dest, Alloc_1425efab0& _Al)
+LocalElem* std_Uninit_move_BNetErrorResult(LocalElem* _First, LocalElem* _Last, LocalElem* _Dest, LocalAlloc& _Al)
 {
-    Elem_1425efab0* _Next = _Dest;
+    LocalElem* _Next = _Dest;
 
     try
     {
         for (; _First != _Last; ++_Dest, ++_First)
-            _Al.construct(_Dest, (Elem_1425efab0&&)*_First);
+            _Al.construct(_Dest, (LocalElem&&)*_First);
     }
     catch (...)
     {
@@ -819,14 +819,14 @@ Elem_1425efab0* std_Uninit_move_5(Elem_1425efab0* _First, Elem_1425efab0* _Last,
     }
     return _Dest;
 }
-}   // namespace ns_std_Uninit_move_7
+}   // namespace ns_std_Uninit_move_BNetErrorResult
 
 // @f4 0x1425efb50
-namespace ns_std_Uninit_move_8 {
+namespace ns_std_Uninit_move_uint64_Nonscalar_ptr_iterator_tag {
 // addr: 0x1425e85f0
 // src: Fallout copy helper
 
-void* std_Uninit_move_6(const uint64_t* begin, const uint64_t* end, uint64_t* output)
+void* std_Uninit_move_uint64_bnet(const uint64_t* begin, const uint64_t* end, uint64_t* output)
 {
     try {
         if (begin != end) {
@@ -843,115 +843,115 @@ void* std_Uninit_move_6(const uint64_t* begin, const uint64_t* end, uint64_t* ou
     }
     return output;
 }
-}   // namespace ns_std_Uninit_move_8
+}   // namespace ns_std_Uninit_move_uint64_Nonscalar_ptr_iterator_tag
 
 // @f4 0x1425efb90
-namespace ns_std_Uninit_move_9 {
+namespace ns_std_Uninit_move_uint64_Scalar_ptr_iterator_tag {
 struct Entry;
 struct EntryAllocator;
 struct ElementwiseCopy {};
 
-Entry** std_Uninit_move_6(Entry* const* first, Entry* const* last, Entry** destination,
+Entry** std_Uninit_move_uint64_bnet(Entry* const* first, Entry* const* last, Entry** destination,
                       EntryAllocator& allocator, Entry** iteratorTag, ElementwiseCopy category);
 
-Entry** std_Uninit_move_7(Entry* const* first, Entry* const* last, Entry** destination,
+Entry** std_Uninit_move_Scalar_ptr_iterator_tag(Entry* const* first, Entry* const* last, Entry** destination,
                       EntryAllocator& allocator)
 {
-    return std_Uninit_move_6(first, last, destination, allocator, 0, ElementwiseCopy());
+    return std_Uninit_move_uint64_bnet(first, last, destination, allocator, 0, ElementwiseCopy());
 }
-}   // namespace ns_std_Uninit_move_9
+}   // namespace ns_std_Uninit_move_uint64_Scalar_ptr_iterator_tag
 
 // @f4 0x1425efbb0
 namespace ns_std_Uninitialized_copy_int_int_std_Wrap_alloc_bnet_impl_StdAllocator_int {
 struct Tag
 {
 };
-void std_Uninit_copy_int_int_bnet_impl_StdAllocator_int(void* apA, void* apB, void* apC, void* apD, Tag aTag);
+void std_Uninit_copy_int_int_bnet_impl_StdAllocator_int_Nonscalar_ptr_iterator_tag(void* apA, void* apB, void* apC, void* apD, Tag aTag);
 
 void std_Uninitialized_copy_int_int_std_Wrap_alloc_bnet_impl_StdAllocator_int(void* apA, void* apB, void* apC, void* apD)
 {
-	std_Uninit_copy_int_int_bnet_impl_StdAllocator_int(apA, apB, apC, apD, Tag());
+	std_Uninit_copy_int_int_bnet_impl_StdAllocator_int_Nonscalar_ptr_iterator_tag(apA, apB, apC, apD, Tag());
 }
 }   // namespace ns_std_Uninitialized_copy_int_int_std_Wrap_alloc_bnet_impl_StdAllocator_int
 
 // @f4 0x1425efbd0
-namespace ns_std_Uninitialized_copy_2 {
+namespace ns_std_Uninitialized_copy_uint64 {
 struct Tag
 {
 };
-void std_Uninit_copy_2(void* apA, void* apB, void* apC, void* apD, Tag aTag);
+void std_Uninit_copy_uint64_Nonscalar_ptr_iterator_tag(void* apA, void* apB, void* apC, void* apD, Tag aTag);
 
-void std_Uninitialized_copy_2(void* apA, void* apB, void* apC, void* apD)
+void std_Uninitialized_copy_uint64(void* apA, void* apB, void* apC, void* apD)
 {
-	std_Uninit_copy_2(apA, apB, apC, apD, Tag());
+	std_Uninit_copy_uint64_Nonscalar_ptr_iterator_tag(apA, apB, apC, apD, Tag());
 }
-}   // namespace ns_std_Uninitialized_copy_2
+}   // namespace ns_std_Uninitialized_copy_uint64
 
 // @f4 0x1425efbf0
-namespace ns_std_Uninitialized_move_3 {
+namespace ns_std_Uninitialized_move_OneToManyObserver {
 struct NonscalarPtrIteratorTag {};
 
-void* std_Uninit_move_3(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
+void* std_Uninit_move_OneToManyObserver(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
 
 // src: reasoned name (std::_Uninitialized_copy: forwards to the range copy with its iterator-category arguments)
 void* UninitializedCopy(void* first, void* last, void* dest, void* allocator)
 {
-    return std_Uninit_move_3(first, last, dest, allocator, 0, NonscalarPtrIteratorTag());
+    return std_Uninit_move_OneToManyObserver(first, last, dest, allocator, 0, NonscalarPtrIteratorTag());
 }
-}   // namespace ns_std_Uninitialized_move_3
+}   // namespace ns_std_Uninitialized_move_OneToManyObserver
 
 // @f4 0x1425efc10
-namespace ns_std_Uninitialized_move_4 {
-// std_Uninitialized_move_2: passes its four arguments on to std_Uninit_move_4 with a null fifth argument and an empty tag object
+namespace ns_std_Uninitialized_move_BaseCallback {
+// std_Uninitialized_move_BaseCallback: passes its four arguments on to std_Uninit_move_BaseCallback with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
 // src: reasoned (name unknown)
 
 struct Tag {
 };
 
-void std_Uninit_move_4(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+void std_Uninit_move_BaseCallback(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_2(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_BaseCallback(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     Tag tag;
-    std_Uninit_move_4(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_BaseCallback(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
 }
-}   // namespace ns_std_Uninitialized_move_4
+}   // namespace ns_std_Uninitialized_move_BaseCallback
 
 // @f4 0x1425efc30
-namespace ns_std_Uninitialized_move_5 {
-// std_Uninitialized_move_3: passes its four arguments on to std_Uninit_move_5 with a null fifth argument and an empty tag object
+namespace ns_std_Uninitialized_move_BNetErrorResult {
+// std_Uninitialized_move_BNetErrorResult: passes its four arguments on to std_Uninit_move_BNetErrorResult with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
 // src: reasoned (name unknown)
 
 struct Tag {
 };
 
-void std_Uninit_move_5(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+void std_Uninit_move_BNetErrorResult(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_3(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_BNetErrorResult(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     Tag tag;
-    std_Uninit_move_5(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_BNetErrorResult(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
 }
-}   // namespace ns_std_Uninitialized_move_5
+}   // namespace ns_std_Uninitialized_move_BNetErrorResult
 
 // @f4 0x1425efc50
-namespace ns_std_Uninitialized_move_6 {
+namespace ns_std_Uninitialized_move_uint64 {
 struct NonscalarPtrIteratorTag {};
 
-void* std_Uninit_move_6(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
+void* std_Uninit_move_uint64_bnet(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
 
 // src: reasoned name (std::_Uninitialized_copy: forwards to the range copy with its iterator-category arguments)
 void* UninitializedCopy(void* first, void* last, void* dest, void* allocator)
 {
-    return std_Uninit_move_6(first, last, dest, allocator, 0, NonscalarPtrIteratorTag());
+    return std_Uninit_move_uint64_bnet(first, last, dest, allocator, 0, NonscalarPtrIteratorTag());
 }
-}   // namespace ns_std_Uninitialized_move_6
+}   // namespace ns_std_Uninitialized_move_uint64
 
 // @f4 0x1425efdc0
-namespace ns_std_Wrap_alloc_construct_2 {
-void bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_3(void* self, const char* text, size_t count);
+namespace ns_std_Wrap_alloc_construct_bnet_BNetErrorResult {
+void bnet_impl_detail_FixedString_Append_char_256_0_uint64(void* self, const char* text, size_t count);
 
 struct FixedString256 {
     unsigned __int64 m_head;
@@ -960,7 +960,7 @@ struct FixedString256 {
 
     FixedString256(const FixedString256& other) : m_length(0) {
         m_buffer[0] = 0;
-        bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_3(this, other.m_buffer, other.m_length);
+        bnet_impl_detail_FixedString_Append_char_256_0_uint64(this, other.m_buffer, other.m_length);
     }
 };
 
@@ -969,13 +969,13 @@ struct NamedValue {
     FixedString256 m_name;
 };
 
-void std_Wrap_alloc_construct_2(void*, NamedValue* dest, const NamedValue* src) {
+void std_Wrap_alloc_construct_bnet_BNetErrorResult(void*, NamedValue* dest, const NamedValue* src) {
     ::new (static_cast<void*>(dest)) NamedValue(*src);
 }
-}   // namespace ns_std_Wrap_alloc_construct_2
+}   // namespace ns_std_Wrap_alloc_construct_bnet_BNetErrorResult
 
 // @f4 0x1425efe10
-namespace ns_std_allocator_traits_construct_2 {
+namespace ns_std_allocator_traits_construct_bnet_BNetErrorResult {
 namespace bnet { namespace _impl {
 template <class T> class StdAllocator { };
 namespace _detail {
@@ -1006,14 +1006,14 @@ struct W
     W(const W& o) : first(o.first), fs(o.fs) {}
 };
 
-void std_allocator_traits_construct_2(void* a, W* dest, const W* src)
+void std_allocator_traits_construct_bnet_BNetErrorResult(void* a, W* dest, const W* src)
 {
     new (dest) W(*src);
 }
-}   // namespace ns_std_allocator_traits_construct_2
+}   // namespace ns_std_allocator_traits_construct_bnet_BNetErrorResult
 
 // @f4 0x1425efe60
-namespace ns_std_Wrap_alloc_construct_3 {
+namespace ns_std_Wrap_alloc_construct_bnet_BNetErrorResult_2 {
 struct Str {
     Str(const Str& other);
     void* unknown00;
@@ -1021,13 +1021,13 @@ struct Str {
     char buffer[1];     // 0x10
 };
 
-void bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_3(Str* dest, const char* source, size_t length);
+void bnet_impl_detail_FixedString_Append_char_256_0_uint64(Str* dest, const char* source, size_t length);
 
 Str::Str(const Str& other)
 {
     length = 0;
     buffer[0] = 0;
-    bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_3(this, other.buffer, other.length);
+    bnet_impl_detail_FixedString_Append_char_256_0_uint64(this, other.buffer, other.length);
 }
 
 struct Pair {
@@ -1037,17 +1037,17 @@ struct Pair {
 };
 
 struct Alloc {
-    void std_Wrap_alloc_construct_3(Pair* p, const Pair& v);
+    void std_Wrap_alloc_construct_bnet_BNetErrorResult_2(Pair* p, const Pair& v);
 };
 
-void Alloc::std_Wrap_alloc_construct_3(Pair* p, const Pair& v)
+void Alloc::std_Wrap_alloc_construct_bnet_BNetErrorResult_2(Pair* p, const Pair& v)
 {
     ::new((void*)p) Pair(v);
 }
-}   // namespace ns_std_Wrap_alloc_construct_3
+}   // namespace ns_std_Wrap_alloc_construct_bnet_BNetErrorResult_2
 
 // @f4 0x1425efeb0
-namespace ns_std_allocator_traits_construct_3 {
+namespace ns_std_allocator_traits_construct_bnet_BNetErrorResult_2 {
 namespace bnet {
 namespace _impl {
 template <class T> class StdAllocator {};
@@ -1089,14 +1089,14 @@ bnet::_impl::_detail::FixedString<C, N, A, B, Alloc>::FixedString(const FixedStr
     Append(other.buffer, other.length);
 }
 
-void std_allocator_traits_construct_3(void* allocator, Entry* where, const Entry& src)
+void std_allocator_traits_construct_bnet_BNetErrorResult_2(void* allocator, Entry* where, const Entry& src)
 {
     ::new (where) Entry(src);
 }
-}   // namespace ns_std_allocator_traits_construct_3
+}   // namespace ns_std_allocator_traits_construct_bnet_BNetErrorResult_2
 
 // @f4 0x1425effb0
-namespace ns_std_Wrap_alloc_destroy_bnet_UniquePtr_bnet_BaseCallback {
+namespace ns_std_Wrap_alloc_destroy_BaseCallback {
 // A held resource and the routine that releases it.
 struct ReleasableResource
 {
@@ -1106,11 +1106,11 @@ struct ReleasableResource
 
 struct ResourceOwner
 {
-	void std_Wrap_alloc_destroy_bnet_UniquePtr_bnet_BaseCallback(ReleasableResource* a_resource);
+	void std_Wrap_alloc_destroy_BaseCallback(ReleasableResource* a_resource);
 };
 
 // Releases the resource through its own routine, when it has one, and clears it.
-void ResourceOwner::std_Wrap_alloc_destroy_bnet_UniquePtr_bnet_BaseCallback(ReleasableResource* a_resource)
+void ResourceOwner::std_Wrap_alloc_destroy_BaseCallback(ReleasableResource* a_resource)
 {
 	if (a_resource)
 	{
@@ -1119,17 +1119,17 @@ void ResourceOwner::std_Wrap_alloc_destroy_bnet_UniquePtr_bnet_BaseCallback(Rele
 		a_resource->m_data = 0;
 	}
 }
-}   // namespace ns_std_Wrap_alloc_destroy_bnet_UniquePtr_bnet_BaseCallback
+}   // namespace ns_std_Wrap_alloc_destroy_BaseCallback
 
 // @f4 0x1425effe0
-namespace ns_std_allocator_traits_destroy_3 {
+namespace ns_std_allocator_traits_destroy_BaseCallback {
 struct CleanupObject
 {
     void* pointer;
     void (*release)(void*);
 };
 
-void std_allocator_traits_destroy_3(void* context, CleanupObject* object)
+void std_allocator_traits_destroy_BaseCallback(void* context, CleanupObject* object)
 {
     if (object == NULL)
         return;
@@ -1138,7 +1138,7 @@ void std_allocator_traits_destroy_3(void* context, CleanupObject* object)
         release(object->pointer);
     object->pointer = NULL;
 }
-}   // namespace ns_std_allocator_traits_destroy_3
+}   // namespace ns_std_allocator_traits_destroy_BaseCallback
 
 // @f4 0x1425f02f0
 namespace ns_stdext_make_checked_array_iterator_bnet_BNetErrorResult {
@@ -1162,7 +1162,7 @@ Triplet* stdext_make_checked_array_iterator_bnet_BNetErrorResult(Triplet* result
 }   // namespace ns_stdext_make_checked_array_iterator_bnet_BNetErrorResult
 
 // @f4 0x1425f03e0
-namespace ns_std_move_2 {
+namespace ns_std_move_bnet {
 struct Elem
 {
     uint8_t pad[0x118];
@@ -1192,12 +1192,12 @@ static inline CIter& _Rechecked(CIter& it, Elem* ptr)
     return it;
 }
 
-CIter std_move_2(Elem* first, Elem* last, CIter dest)
+CIter std_move_bnet(Elem* first, Elem* last, CIter dest)
 {
     _Range_checked_iterator_tag tag;
     return _Rechecked(dest, std_Move_bnet_BNetErrorResult_bnet_BNetErrorResult(first, last, _Unchecked(dest), tag));
 }
-}   // namespace ns_std_move_2
+}   // namespace ns_std_move_bnet
 
 // @f4 0x1425f1100
 namespace ns_stdext_checked_array_iterator_bnet_BNetErrorResult_ctor {
@@ -1444,7 +1444,7 @@ void std_Ref_count_HINSTANCE_Delete_this(std_Ref_count_HINSTANCE_Delete_this_Obj
 }   // namespace ns_std_Ref_count_HINSTANCE_Delete_this
 
 // @f4 0x1425f61b0
-namespace ns_std_Ref_count_del_alloc_Delete_this {
+namespace ns_std_Ref_count_del_alloc_Delete_this_SECURITY_FUNCTION_TABLE_A {
 struct Object {
     virtual void unknown000();
     virtual void unknown008();
@@ -1453,17 +1453,17 @@ struct Object {
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(Object* object);
 
-void std_Ref_count_del_alloc_Delete_this(Object* object)
+void std_Ref_count_del_alloc_Delete_this_SECURITY_FUNCTION_TABLE_A(Object* object)
 {
     if (object)
         object->unknown010(false);
     bnet_impl_detail_ToValue_ctor_helper_address(object);
 }
-}   // namespace ns_std_Ref_count_del_alloc_Delete_this
+}   // namespace ns_std_Ref_count_del_alloc_Delete_this_SECURITY_FUNCTION_TABLE_A
 
 // @f4 0x1425f61e0
-namespace ns_std_Ref_count_del_alloc_Delete_this_2 {
-// std_Ref_count_del_alloc_Delete_this_2: virtual function slot 1 of
+namespace ns_std_Ref_count_del_alloc_Delete_this_HINSTANCE_MemoryDeleter {
+// std_Ref_count_del_alloc_Delete_this_HINSTANCE_MemoryDeleter: virtual function slot 1 of
 // ?$_Ref_count_del_alloc@PEAUHINSTANCE__@@U?$MemoryDeleter@PEAUHINSTANCE__@@@_impl@bnet@@V?$StdAllocator@X@34@@std
 // src: RTTI (owner symbol).  Destroys the held object when the control block is non-null,
 // then frees the control block through the global deallocator.
@@ -1480,16 +1480,16 @@ struct RefCountDelBlock {
 
 extern "C" void (*bnet_impl_detail_ToValue_ctor_helper_address)(void* block);
 
-void std_Ref_count_del_alloc_Delete_this_2(RefCountDelBlock* self) {
+void std_Ref_count_del_alloc_Delete_this_HINSTANCE_MemoryDeleter(RefCountDelBlock* self) {
     if (self) {
         self->vtable->destroy(self, 0);
     }
     bnet_impl_detail_ToValue_ctor_helper_address(self);
 }
-}   // namespace ns_std_Ref_count_del_alloc_Delete_this_2
+}   // namespace ns_std_Ref_count_del_alloc_Delete_this_HINSTANCE_MemoryDeleter
 
 // @f4 0x1425f6210
-namespace ns_std_Ref_count_del_alloc_Delete_this_3 {
+namespace ns_std_Ref_count_del_alloc_Delete_this_ModuleDeleter {
 struct Object {
     virtual void unknown000();
     virtual void unknown008();
@@ -1498,13 +1498,13 @@ struct Object {
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(Object* object);
 
-void std_Ref_count_del_alloc_Delete_this_3(Object* object)
+void std_Ref_count_del_alloc_Delete_this_ModuleDeleter(Object* object)
 {
     if (object)
         object->unknown010(false);
     bnet_impl_detail_ToValue_ctor_helper_address(object);
 }
-}   // namespace ns_std_Ref_count_del_alloc_Delete_this_3
+}   // namespace ns_std_Ref_count_del_alloc_Delete_this_ModuleDeleter
 
 // @f4 0x1425f6240
 namespace ns_std_Ref_count_HINSTANCE_Destroy {
@@ -1528,8 +1528,8 @@ void AlignedOwner::std_Ref_count_HINSTANCE_Destroy()
 }   // namespace ns_std_Ref_count_HINSTANCE_Destroy
 
 // @f4 0x1425f6250
-namespace ns_std_Ref_count_del_alloc_Destroy {
-struct std_Ref_count_del_alloc_Destroy_Base
+namespace ns_std_Ref_count_del_alloc_Destroy_SECURITY_FUNCTION_TABLE_A {
+struct std_Ref_count_del_alloc_Destroy_SECURITY_FUNCTION_TABLE_A_Base
 {
     void* unk00;
     void* unk08;
@@ -1538,7 +1538,7 @@ struct std_Ref_count_del_alloc_Destroy_Base
 
 extern "C" void* bnet_impl_detail_ToValue_ctor_helper_address;
 
-extern "C" void std_Ref_count_del_alloc_Destroy(std_Ref_count_del_alloc_Destroy_Base* rcx)
+extern "C" void std_Ref_count_del_alloc_Destroy_SECURITY_FUNCTION_TABLE_A(std_Ref_count_del_alloc_Destroy_SECURITY_FUNCTION_TABLE_A_Base* rcx)
 {
     void* unk10_val = rcx->unk10;
 
@@ -1548,11 +1548,11 @@ extern "C" void std_Ref_count_del_alloc_Destroy(std_Ref_count_del_alloc_Destroy_
         ((void (*)(void*))target_func_ptr)(unk10_val);
     }
 }
-}   // namespace ns_std_Ref_count_del_alloc_Destroy
+}   // namespace ns_std_Ref_count_del_alloc_Destroy_SECURITY_FUNCTION_TABLE_A
 
 // @f4 0x1425f6270
-namespace ns_std_Ref_count_del_alloc_Destroy_2 {
-struct std_Ref_count_del_alloc_Destroy_Base
+namespace ns_std_Ref_count_del_alloc_Destroy_HINSTANCE_MemoryDeleter {
+struct std_Ref_count_del_alloc_Destroy_SECURITY_FUNCTION_TABLE_A_Base
 {
     void* unk00;
     void* unk08;
@@ -1561,7 +1561,7 @@ struct std_Ref_count_del_alloc_Destroy_Base
 
 extern "C" void* bnet_impl_detail_ToValue_ctor_helper_address;
 
-extern "C" void std_Ref_count_del_alloc_Destroy_2(std_Ref_count_del_alloc_Destroy_Base* rcx)
+extern "C" void std_Ref_count_del_alloc_Destroy_HINSTANCE_MemoryDeleter(std_Ref_count_del_alloc_Destroy_SECURITY_FUNCTION_TABLE_A_Base* rcx)
 {
     void* unk10_val = rcx->unk10;
 
@@ -1571,10 +1571,10 @@ extern "C" void std_Ref_count_del_alloc_Destroy_2(std_Ref_count_del_alloc_Destro
         ((void (*)(void*))target_func_ptr)(unk10_val);
     }
 }
-}   // namespace ns_std_Ref_count_del_alloc_Destroy_2
+}   // namespace ns_std_Ref_count_del_alloc_Destroy_HINSTANCE_MemoryDeleter
 
 // @f4 0x1425f6290
-namespace ns_std_Ref_count_del_alloc_Destroy_3 {
+namespace ns_std_Ref_count_del_alloc_Destroy_ModuleDeleter {
 struct ModuleData
 {
     HMODULE module;
@@ -1588,7 +1588,7 @@ struct Object
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(ModuleData*);
 
-void std_Ref_count_del_alloc_Destroy_3(Object* object)
+void std_Ref_count_del_alloc_Destroy_ModuleDeleter(Object* object)
 {
     ModuleData* library = object->library;
     if (library != NULL)
@@ -1597,10 +1597,10 @@ void std_Ref_count_del_alloc_Destroy_3(Object* object)
         bnet_impl_detail_ToValue_ctor_helper_address(library);
     }
 }
-}   // namespace ns_std_Ref_count_del_alloc_Destroy_3
+}   // namespace ns_std_Ref_count_del_alloc_Destroy_ModuleDeleter
 
 // @f4 0x1425f62c0
-namespace ns_std_vector_Destroy {
+namespace ns_std_vector_Destroy_BaseCallback {
 struct CallbackEntry
 {
     void *context;
@@ -1608,7 +1608,7 @@ struct CallbackEntry
 };
 
 // src: reasoned name - invokes and then clears each stored callback in a range of entries
-void std_vector_Destroy(void *owner, CallbackEntry *first, CallbackEntry *last)
+void std_vector_Destroy_BaseCallback(void *owner, CallbackEntry *first, CallbackEntry *last)
 {
     if (first == last)
         return;
@@ -1623,38 +1623,38 @@ void std_vector_Destroy(void *owner, CallbackEntry *first, CallbackEntry *last)
         }
     }
 }
-}   // namespace ns_std_vector_Destroy
+}   // namespace ns_std_vector_Destroy_BaseCallback
 
 // @f4 0x1425f6390
-namespace ns_std_Ref_count_del_alloc_Get_deleter {
+namespace ns_std_Ref_count_del_alloc_Get_deleter_SECURITY_FUNCTION_TABLE_A {
 extern "C" void* bnet_impl_MemoryDeleter_SECURITY_FUNCTION_TABLE_A_RTTI_Type_Descriptor;
 extern "C" bool (__fastcall* imp_8type_info_QEBA_NAEBV0_Z)(const void*, const void*);
 
-extern "C" void* std_Ref_count_del_alloc_Get_deleter(void* self, const void* typeInfo)
+extern "C" void* std_Ref_count_del_alloc_Get_deleter_SECURITY_FUNCTION_TABLE_A(void* self, const void* typeInfo)
 {
     if (imp_8type_info_QEBA_NAEBV0_Z(typeInfo, &bnet_impl_MemoryDeleter_SECURITY_FUNCTION_TABLE_A_RTTI_Type_Descriptor)) {
         return reinterpret_cast<uint8_t*>(self) + 0x18;
     }
     return nullptr;
 }
-}   // namespace ns_std_Ref_count_del_alloc_Get_deleter
+}   // namespace ns_std_Ref_count_del_alloc_Get_deleter_SECURITY_FUNCTION_TABLE_A
 
 // @f4 0x1425f63d0
-namespace ns_std_Ref_count_del_alloc_Get_deleter_2 {
+namespace ns_std_Ref_count_del_alloc_Get_deleter_HINSTANCE_MemoryDeleter {
 extern "C" void* bnet_impl_MemoryDeleter_HINSTANCE_RTTI_Type_Descriptor;
 extern "C" bool (__fastcall* imp_8type_info_QEBA_NAEBV0_Z)(void* self, const void* other);
 
-extern "C" void* std_Ref_count_del_alloc_Get_deleter_2(void* self, void* typeInfo)
+extern "C" void* std_Ref_count_del_alloc_Get_deleter_HINSTANCE_MemoryDeleter(void* self, void* typeInfo)
 {
     if ((*imp_8type_info_QEBA_NAEBV0_Z)(typeInfo, &bnet_impl_MemoryDeleter_HINSTANCE_RTTI_Type_Descriptor)) {
         return reinterpret_cast<uint8_t*>(self) + 0x18;
     }
     return nullptr;
 }
-}   // namespace ns_std_Ref_count_del_alloc_Get_deleter_2
+}   // namespace ns_std_Ref_count_del_alloc_Get_deleter_HINSTANCE_MemoryDeleter
 
 // @f4 0x1425f6410
-namespace ns_std_Ref_count_del_alloc_Get_deleter_3 {
+namespace ns_std_Ref_count_del_alloc_Get_deleter_ModuleDeleter {
 struct Object
 {
     uint8_t unknown000[0x18];
@@ -1664,13 +1664,13 @@ struct Object
 extern unsigned char bnet_ModuleDeleter_RTTI_Type_Descriptor[];
 extern bool (*imp_8type_info_QEBA_NAEBV0_Z)(const void*, const void*);
 
-void* std_Ref_count_del_alloc_Get_deleter_3(Object* object, const void* type)
+void* std_Ref_count_del_alloc_Get_deleter_ModuleDeleter(Object* object, const void* type)
 {
     if (imp_8type_info_QEBA_NAEBV0_Z(type, bnet_ModuleDeleter_RTTI_Type_Descriptor))
         return &object->unknown018;
     return nullptr;
 }
-}   // namespace ns_std_Ref_count_del_alloc_Get_deleter_3
+}   // namespace ns_std_Ref_count_del_alloc_Get_deleter_ModuleDeleter
 
 // @f4 0x1425f6450
 namespace ns_std_Ref_count_base_Get_deleter {
@@ -1693,32 +1693,32 @@ int std_Ref_count_base_Get_uses(const Record* record)
 }   // namespace ns_std_Ref_count_base_Get_uses
 
 // @f4 0x1425f6470
-namespace ns_std_Vector_alloc_Getal {
-void* std_Vector_alloc_Getal(const void* context, void* value)
+namespace ns_std_Vector_alloc_Getal_UniquePtr {
+void* std_Vector_alloc_Getal_UniquePtr(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_std_Vector_alloc_Getal
+}   // namespace ns_std_Vector_alloc_Getal_UniquePtr
 
 // @f4 0x1425f6480
-namespace ns_std_Vector_alloc_Getal_2 {
+namespace ns_std_Vector_alloc_Getal_BNetErrorResult {
 // Returns its second argument unchanged.
-void* std_Vector_alloc_Getal_2(void* object, void* value)
+void* std_Vector_alloc_Getal_BNetErrorResult(void* object, void* value)
 {
     return value;
 }
-}   // namespace ns_std_Vector_alloc_Getal_2
+}   // namespace ns_std_Vector_alloc_Getal_BNetErrorResult
 
 // @f4 0x1425f6490
-namespace ns_std_Vector_alloc_Getal_3 {
-void* std_Vector_alloc_Getal_3(const void* context, void* value)
+namespace ns_std_Vector_alloc_Getal_uint64 {
+void* std_Vector_alloc_Getal_uint64(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_std_Vector_alloc_Getal_3
+}   // namespace ns_std_Vector_alloc_Getal_uint64
 
 // @f4 0x1425f64a0
-namespace ns_std_vector_Grow_to {
+namespace ns_std_vector_Grow_to_OneToManyObserver {
 struct PointerVector {
     __forceinline size_t capacity() const {
         return end - first;
@@ -1726,7 +1726,7 @@ struct PointerVector {
     __forceinline size_t max_size() const {
         return 0x1fffffffffffffffULL;
     }
-    size_t std_vector_Grow_to(size_t count) const;
+    size_t std_vector_Grow_to_OneToManyObserver(size_t count) const;
 
     void** first;
     void** last;
@@ -1734,7 +1734,7 @@ struct PointerVector {
 };
 
 // std::vector::_Grow_to.
-size_t PointerVector::std_vector_Grow_to(size_t count) const {
+size_t PointerVector::std_vector_Grow_to_OneToManyObserver(size_t count) const {
     size_t newCapacity = capacity();
     newCapacity = max_size() - newCapacity / 2 < newCapacity ? 0 : newCapacity + newCapacity / 2;
     if (newCapacity < count) {
@@ -1742,16 +1742,16 @@ size_t PointerVector::std_vector_Grow_to(size_t count) const {
     }
     return newCapacity;
 }
-}   // namespace ns_std_vector_Grow_to
+}   // namespace ns_std_vector_Grow_to_OneToManyObserver
 
 // @f4 0x1425f64e0
-namespace ns_std_vector_Grow_to_2 {
+namespace ns_std_vector_Grow_to_UniquePtr {
 struct Cls {
     uint8_t unk00[0x10];
     uint8_t* end;
 };
 
-extern "C" uint64_t std_vector_Grow_to_2(Cls* self, uint64_t requested)
+extern "C" uint64_t std_vector_Grow_to_UniquePtr(Cls* self, uint64_t requested)
 {
     int64_t count = self->end - *reinterpret_cast<uint8_t**>(self);
     count >>= 4;
@@ -1768,11 +1768,11 @@ extern "C" uint64_t std_vector_Grow_to_2(Cls* self, uint64_t requested)
     }
     return r8;
 }
-}   // namespace ns_std_vector_Grow_to_2
+}   // namespace ns_std_vector_Grow_to_UniquePtr
 
 // @f4 0x1425f6520
-namespace ns_std_vector_Grow_to_3 {
-size_t std_vector_Grow_to_3(const uint8_t* const* vec, size_t count)
+namespace ns_std_vector_Grow_to_BNetErrorResult {
+size_t std_vector_Grow_to_BNetErrorResult(const uint8_t* const* vec, size_t count)
 {
     size_t cap = static_cast<size_t>((vec[2] - vec[0]) / 280);
     const size_t maxSize = 0xea0ea0ea0ea0eaULL;
@@ -1786,7 +1786,7 @@ size_t std_vector_Grow_to_3(const uint8_t* const* vec, size_t count)
     }
     return cap;
 }
-}   // namespace ns_std_vector_Grow_to_3
+}   // namespace ns_std_vector_Grow_to_BNetErrorResult
 
 // @f4 0x1425f6580
 namespace ns_std_vector_unsigned_int64_bnet_impl_StdAllocator_unsigned_int64_Grow_to {
@@ -1908,36 +1908,36 @@ void std_Init_atomic_counter(Owner* self, int value) { self->value = value; }
 }   // namespace ns_std_Init_atomic_counter
 
 // @f4 0x1425f6630
-namespace ns_std_vector_Inside_bnet_impl_OneToManyObserver_bnet_ConfigurationEntry {
+namespace ns_std_vector_Inside_OneToManyObserver {
 struct Range {
     uintptr_t begin;
     uintptr_t end;
 };
 
-bool std_vector_Inside_bnet_impl_OneToManyObserver_bnet_ConfigurationEntry(Range* range, uintptr_t address) {
+bool std_vector_Inside_OneToManyObserver(Range* range, uintptr_t address) {
     if (address < range->end && range->begin <= address)
         return true;
     return false;
 }
-}   // namespace ns_std_vector_Inside_bnet_impl_OneToManyObserver_bnet_ConfigurationEntry
+}   // namespace ns_std_vector_Inside_OneToManyObserver
 
 // @f4 0x1425f6650
-namespace ns_std_vector_Inside_bnet_UniquePtr_bnet_BaseCallback {
+namespace ns_std_vector_Inside_UniquePtr {
 struct Obj {
     unsigned __int64 m_start;
     unsigned __int64 m_end;
 };
-bool std_vector_Inside_bnet_UniquePtr_bnet_BaseCallback(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
-}   // namespace ns_std_vector_Inside_bnet_UniquePtr_bnet_BaseCallback
+bool std_vector_Inside_UniquePtr(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
+}   // namespace ns_std_vector_Inside_UniquePtr
 
 // @f4 0x1425f6670
-namespace ns_std_vector_Inside_bnet_BNetErrorResult {
+namespace ns_std_vector_Inside_BNetErrorResult {
 struct Obj {
     unsigned __int64 m_start;
     unsigned __int64 m_end;
 };
-bool std_vector_Inside_bnet_BNetErrorResult(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
-}   // namespace ns_std_vector_Inside_bnet_BNetErrorResult
+bool std_vector_Inside_BNetErrorResult(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
+}   // namespace ns_std_vector_Inside_BNetErrorResult
 
 // @f4 0x1425f6690
 namespace ns_std_vector_unsigned_int64_bnet_impl_StdAllocator_unsigned_int64_Inside {
@@ -1949,22 +1949,22 @@ bool std_vector_unsigned_int64_bnet_impl_StdAllocator_unsigned_int64_Inside(Obj*
 }   // namespace ns_std_vector_unsigned_int64_bnet_impl_StdAllocator_unsigned_int64_Inside
 
 // @f4 0x1425f66b0
-namespace ns_std_vector_Make_iter {
+namespace ns_std_vector_Make_iter_UniquePtr {
 struct Holder
 {
     void* value;
 };
 
-Holder* std_vector_Make_iter(void* unused, Holder* out, void* value)
+Holder* std_vector_Make_iter_UniquePtr(void* unused, Holder* out, void* value)
 {
     out->value = value;
     return out;
 }
-}   // namespace ns_std_vector_Make_iter
+}   // namespace ns_std_vector_Make_iter_UniquePtr
 
 // @f4 0x1425f66c0
-namespace ns_std_vector_Make_iter_2 {
-// std_vector_Make_iter_2: wraps the given pointer in a handle-sized result (returned through the caller's buffer).
+namespace ns_std_vector_Make_iter_BNetErrorResult {
+// std_vector_Make_iter_BNetErrorResult: wraps the given pointer in a handle-sized result (returned through the caller's buffer).
 // src: reasoned (name unknown)
 struct Result {
     Result(void* a_value) : value(a_value) {}
@@ -1975,49 +1975,49 @@ struct Result {
 struct Object {
     uint64_t unk00;  // 00
 
-    Result std_vector_Make_iter_2(void* a_value);
+    Result std_vector_Make_iter_BNetErrorResult(void* a_value);
 };
 
-Result Object::std_vector_Make_iter_2(void* a_value)
+Result Object::std_vector_Make_iter_BNetErrorResult(void* a_value)
 {
     return Result(a_value);
 }
-}   // namespace ns_std_vector_Make_iter_2
+}   // namespace ns_std_vector_Make_iter_BNetErrorResult
 
 // @f4 0x1425f66d0
-namespace ns_std_vector_Orphan_range {
+namespace ns_std_vector_Orphan_range_OneToManyObserver {
 // Does nothing (an empty override or callback).
-void std_vector_Orphan_range()
+void std_vector_Orphan_range_OneToManyObserver()
 {
 }
-}   // namespace ns_std_vector_Orphan_range
+}   // namespace ns_std_vector_Orphan_range_OneToManyObserver
 
 // @f4 0x1425f66e0
-namespace ns_std_vector_Orphan_range_2 {
+namespace ns_std_vector_Orphan_range_UniquePtr {
 // Does nothing (an empty override or callback).
-void std_vector_Orphan_range_2()
+void std_vector_Orphan_range_UniquePtr()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_2
+}   // namespace ns_std_vector_Orphan_range_UniquePtr
 
 // @f4 0x1425f66f0
-namespace ns_std_vector_Orphan_range_bnet_BNetErrorResult_bnet_BNetErrorResult {
+namespace ns_std_vector_Orphan_range_BNetErrorResult {
 // Does nothing (an empty override or callback).
-void std_vector_Orphan_range_bnet_BNetErrorResult_bnet_BNetErrorResult()
+void std_vector_Orphan_range_BNetErrorResult()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_bnet_BNetErrorResult_bnet_BNetErrorResult
+}   // namespace ns_std_vector_Orphan_range_BNetErrorResult
 
 // @f4 0x1425f6700
-namespace ns_std_vector_Orphan_range_u_int64_u_int64 {
+namespace ns_std_vector_Orphan_range_uint64 {
 // Does nothing (an empty override or callback).
-void std_vector_Orphan_range_u_int64_u_int64()
+void std_vector_Orphan_range_uint64()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_u_int64_u_int64
+}   // namespace ns_std_vector_Orphan_range_uint64
 
 // @f4 0x1425f6710
-namespace ns_std_vector_Reallocate_3 {
+namespace ns_std_vector_Reallocate_OneToManyObserver {
 // Reallocates a vector of pointers to hold exactly the requested capacity, moving the existing elements into the
 // new block through the module's allocation hooks (std::vector::_Reallocate shape).
 
@@ -2040,7 +2040,7 @@ inline MoveIteratorTag PointerCategory(void**, void**)
 }
 
 // Uninitialized move of [first, last) into dest; returns the end of the destination range.
-void** std_Uninit_move_3(void** first, void** last, void** dest, PointerAllocator& allocator, void** valueType,
+void** std_Uninit_move_OneToManyObserver(void** first, void** last, void** dest, PointerAllocator& allocator, void** valueType,
                      MoveIteratorTag category);
 
 struct PointerVector
@@ -2049,16 +2049,16 @@ struct PointerVector
     void** last;
     void** end;
 
-    void std_vector_Reallocate_3(size_t newCapacity);
+    void std_vector_Reallocate_OneToManyObserver(size_t newCapacity);
 };
 
-void PointerVector::std_vector_Reallocate_3(size_t newCapacity)
+void PointerVector::std_vector_Reallocate_OneToManyObserver(size_t newCapacity)
 {
     PointerAllocator allocator;
     void** newBlock = allocator.allocate(newCapacity);
     try
     {
-        std_Uninit_move_3(first, last, newBlock, allocator, (void**)0, PointerCategory(first, newBlock));
+        std_Uninit_move_OneToManyObserver(first, last, newBlock, allocator, (void**)0, PointerCategory(first, newBlock));
     }
     catch (...)
     {
@@ -2072,10 +2072,10 @@ void PointerVector::std_vector_Reallocate_3(size_t newCapacity)
     last = newBlock + oldSize;
     first = newBlock;
 }
-}   // namespace ns_std_vector_Reallocate_3
+}   // namespace ns_std_vector_Reallocate_OneToManyObserver
 
 // @f4 0x1425f67a0
-namespace ns_std_vector_Reallocate_4 {
+namespace ns_std_vector_Reallocate_BaseCallback {
 // src: reasoned (VS2012 std::vector<T>::_Reallocate, inlined into a bnet translation unit)
 // Grows the storage of a vector of owning {pointer, deleter} pairs: moves the elements into a new block from the
 // unit's allocation hook, destroys the old ones and frees the old block.
@@ -2120,7 +2120,7 @@ inline _Nonscalar_ptr_iterator_tag _Ptr_cat(OwnedPointer*&, OwnedPointer*&)
 }
 
 // std::_Uninit_move<OwnedPointer*, OwnedPointer*, OwnedPointerAllocator, OwnedPointer>
-OwnedPointer* std_Uninit_move_4(OwnedPointer* _First, OwnedPointer* _Last, OwnedPointer* _Dest,
+OwnedPointer* std_Uninit_move_BaseCallback(OwnedPointer* _First, OwnedPointer* _Last, OwnedPointer* _Dest,
                             OwnedPointerAllocator& _Al, OwnedPointer* _Valty, _Nonscalar_ptr_iterator_tag _Tag);
 
 class OwnedPointerVector
@@ -2146,7 +2146,7 @@ void OwnedPointerVector::_Reallocate(size_t _Count)
     OwnedPointer* _Ptr = _Al.allocate(_Count);
 
     try {
-        std_Uninit_move_4(_Myfirst, _Mylast, _Ptr, _Al, (OwnedPointer*)0, _Ptr_cat(_Myfirst, _Ptr));
+        std_Uninit_move_BaseCallback(_Myfirst, _Mylast, _Ptr, _Al, (OwnedPointer*)0, _Ptr_cat(_Myfirst, _Ptr));
     } catch (...) {
         _Al.deallocate(_Ptr, _Count);
         throw;
@@ -2162,4 +2162,4 @@ void OwnedPointerVector::_Reallocate(size_t _Count)
     _Mylast = _Ptr + _Size;
     _Myfirst = _Ptr;
 }
-}   // namespace ns_std_vector_Reallocate_4
+}   // namespace ns_std_vector_Reallocate_BaseCallback

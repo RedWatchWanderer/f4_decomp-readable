@@ -362,9 +362,9 @@ unsigned int mem_Sound_Play(BSScript::IVirtualMachine* apVM, unsigned int auiSta
 }   // namespace ns_GameScript_mem_Sound_Play
 
 // @f4 0x14144df30
-namespace ns_BSScript_NativeFunction1_ctor_BGSBGSSoundDescriptorFormBindings {
+namespace ns_BSScript_NativeFunction1_ctor_BGSSoundDescriptorForm {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 struct ScriptStateScope
 {
@@ -372,10 +372,10 @@ struct ScriptStateScope
 
 	ScriptStateScope()
 	{
-		m_savedState = etMemContextS_2;
-		etMemContextS_2 = 0x12;
+		m_savedState = etMemContextS;
+		etMemContextS = 0x12;
 	}
-	void Restore() { etMemContextS_2 = m_savedState; }
+	void Restore() { etMemContextS = m_savedState; }
 };
 
 // A script value type: the raw type code in the low dword of one pointer-sized word.
@@ -397,7 +397,7 @@ struct ScriptTypeInfo
 
 };
 
-ScriptTypeInfo BSScript_TypeInfo_ctor_BSScriptTypeInfo(void* a_objectType, bool a_isArray);
+ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
 
 // Reference-counted script object type information.
 struct ScriptObjectTypeInfo
@@ -457,10 +457,10 @@ struct ScriptNativeFunctionBase
 	bool m_isStatic;
 	void* m_docString;
 
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
+	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
 };
 
-extern const void* BSScript_NativeFunction1_vftable_12;
+extern const void* BSScript_NativeFunction1_vftable_BGSSoundDescriptorForm_TESObjectREFR;
 
 static ScriptTypeInfo RawParameterType(int a_rawType, bool a_isArray)
 {
@@ -470,7 +470,7 @@ static ScriptTypeInfo RawParameterType(int a_rawType, bool a_isArray)
 static ScriptTypeInfo ObjectParameterType(ScriptVirtualMachine* a_vm, unsigned int a_formType)
 {
 	ScriptObjectTypePtr objectType;
-	return a_vm->GetScriptObjectType(a_formType, objectType) ? BSScript_TypeInfo_ctor_BSScriptTypeInfo(&objectType, false) : ScriptTypeInfo(1);
+	return a_vm->GetScriptObjectType(a_formType, objectType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&objectType, false) : ScriptTypeInfo(1);
 }
 
 // A native function of one object parameter (BSScript::NativeFunction1, template arguments VBGSSoundDescriptorForm@@IPEAVTESObjectREFR@@);
@@ -479,26 +479,26 @@ struct ScriptNativeFunction1 : ScriptNativeFunctionBase
 {
 	void* m_callback;
 
-	ScriptNativeFunction1* BSScript_NativeFunction1_ctor_BGSBGSSoundDescriptorFormBindings(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
+	ScriptNativeFunction1* BSScript_NativeFunction1_ctor_BGSSoundDescriptorForm(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_ctor_BGSBGSSoundDescriptorFormBindings(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm)
+ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_ctor_BGSSoundDescriptorForm(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(a_name, a_objectName, false, 1);
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 1);
 	m_callback = a_callback;
-	m_vtable = &BSScript_NativeFunction1_vftable_12;
+	m_vtable = &BSScript_NativeFunction1_vftable_BGSSoundDescriptorForm_TESObjectREFR;
 	ScriptStateScope stateScope;
 	m_returnType = RawParameterType(3, false);
 	m_parameters[0].m_type = ObjectParameterType(*a_vm, 0x40);
 	stateScope.Restore();
 	return this;
 }
-}   // namespace ns_BSScript_NativeFunction1_ctor_BGSBGSSoundDescriptorFormBindings
+}   // namespace ns_BSScript_NativeFunction1_ctor_BGSSoundDescriptorForm
 
 // @f4 0x14144e030
 namespace ns_BSScript_NativeFunction1_BGSSoundDescriptorForm_bool_TESObjectREFR_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 struct ScriptStateScope_A
 {
@@ -506,10 +506,10 @@ struct ScriptStateScope_A
 
 	ScriptStateScope_A()
 	{
-		m_savedState = etMemContextS_2;
-		etMemContextS_2 = 0x12;
+		m_savedState = etMemContextS;
+		etMemContextS = 0x12;
 	}
-	void Restore() { etMemContextS_2 = m_savedState; }
+	void Restore() { etMemContextS = m_savedState; }
 };
 
 // A script value type: the raw type code in the low dword of one pointer-sized word.
@@ -529,7 +529,7 @@ struct ScriptTypeInfo_A
 	}
 };
 
-ScriptTypeInfo_A BSScript_TypeInfo_ctor_BSScriptTypeInfo(void* a_objectType, bool a_isArray);
+ScriptTypeInfo_A BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
 
 // Reference-counted script object type information.
 struct ScriptObjectTypeInfo_A
@@ -589,10 +589,10 @@ struct ScriptNativeFunctionBase_A
 	bool m_isStatic;
 	void* m_docString;
 
-	ScriptNativeFunctionBase_A* BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
+	ScriptNativeFunctionBase_A* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
 };
 
-extern const void* BSScript_NativeFunction1_vftable_13;
+extern const void* BSScript_NativeFunction1_vftable_BGSSoundDescriptorForm_bool;
 
 static ScriptTypeInfo_A RawParameterType(int a_rawType, bool a_isArray)
 {
@@ -602,7 +602,7 @@ static ScriptTypeInfo_A RawParameterType(int a_rawType, bool a_isArray)
 static ScriptTypeInfo_A ObjectParameterType(ScriptVirtualMachine_A* a_vm, unsigned int a_formType)
 {
 	ScriptObjectTypePtr_A objectType;
-	return a_vm->GetScriptObjectType(a_formType, objectType) ? BSScript_TypeInfo_ctor_BSScriptTypeInfo(&objectType, false) : ScriptTypeInfo_A(1);
+	return a_vm->GetScriptObjectType(a_formType, objectType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&objectType, false) : ScriptTypeInfo_A(1);
 }
 
 // A native function of one object parameter (BSScript::NativeFunction1).
@@ -615,9 +615,9 @@ struct ScriptNativeFunction1_A : ScriptNativeFunctionBase_A
 
 ScriptNativeFunction1_A* ScriptNativeFunction1_A::BSScript_NativeFunction1_BGSSoundDescriptorForm_bool_TESObjectREFR_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine_A** a_vm)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(a_name, a_objectName, false, 1);
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 1);
 	m_callback = a_callback;
-	m_vtable = &BSScript_NativeFunction1_vftable_13;
+	m_vtable = &BSScript_NativeFunction1_vftable_BGSSoundDescriptorForm_bool;
 	ScriptStateScope_A stateScope;
 	m_returnType = RawParameterType(5, false);
 	m_parameters[0].m_type = ObjectParameterType(*a_vm, 0x40);
@@ -627,7 +627,7 @@ ScriptNativeFunction1_A* ScriptNativeFunction1_A::BSScript_NativeFunction1_BGSSo
 }   // namespace ns_BSScript_NativeFunction1_BGSSoundDescriptorForm_bool_TESObjectREFR_ctor
 
 // @f4 0x14144e400
-namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSSoundDescriptorFormBindings {
+namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundDescriptorForm_TESObjectREFR_0 {
 // src: PC_PDB_2019 0x14144e400
 
 class BSFixedString {
@@ -1091,4 +1091,4 @@ template bool NativeFunction1<BGSSoundDescriptorForm, unsigned int, TESObjectREF
 
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSSoundDescriptorFormBindings
+}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundDescriptorForm_TESObjectREFR_0

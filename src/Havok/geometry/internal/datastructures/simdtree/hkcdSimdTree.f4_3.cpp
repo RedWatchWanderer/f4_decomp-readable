@@ -11,7 +11,7 @@ namespace ns_hkcdSimdTree_runDiagnostics {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
 
 extern const int hkcdSimdTreeUtils_Tables_g_maskToBitCount[16];
-extern const int masks_hkcdSimdTree[4];
+extern const int masks[4];
 
 class hkcdSimdTree {
 public:
@@ -77,7 +77,7 @@ void hkcdSimdTree::runDiagnostics()
         }
         int j = 0;
         for (int lane = 0; lane < 4; ++lane) {
-            if (mask & masks_hkcdSimdTree[lane]) {
+            if (mask & masks[lane]) {
                 const int index = compactedValues.m_quad.m128i_i32[j++];
                 if (values.m_quad.m128i_i32[lane] != index) {
                     char assertBuf[512];

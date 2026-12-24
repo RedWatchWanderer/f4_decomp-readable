@@ -4,8 +4,8 @@
 
 // @f4 0x14245d0e0
 namespace ns_png_write_info_before_PLTE {
-extern const char string_2658[];
-extern const char string_2659[];
+extern const char str_MNG_features_are_not_allowed_in_a_PNG_da[];
+extern const char str_Writing_zero_length_unknown_chunk[];
 
 struct PngStruct
 {
@@ -68,23 +68,23 @@ struct PngInfo
     unsigned int iccpProfileLen;
 };
 
-extern "C" void png_write_sig_2(PngStruct* png_ptr);
-extern "C" void png_warning_2(PngStruct* png_ptr, const char* message);
-extern "C" void png_write_IHDR_2(PngStruct* png_ptr, unsigned int width, unsigned int height,
+extern "C" void png_write_sig(PngStruct* png_ptr);
+extern "C" void png_warning(PngStruct* png_ptr, const char* message);
+extern "C" void png_write_IHDR(PngStruct* png_ptr, unsigned int width, unsigned int height,
     int bitDepth, int colorType, int compressionType, int filterType, int interlaceType);
 extern "C" void png_write_gAMA_fixed(PngStruct* png_ptr, unsigned int gamma);
 extern "C" void png_write_sRGB(PngStruct* png_ptr, int intent);
-extern "C" void png_write_iCCP_2(PngStruct* png_ptr, const char* name, unsigned int compressionType,
+extern "C" void png_write_iCCP(PngStruct* png_ptr, const char* name, unsigned int compressionType,
     const unsigned char* profile, int profileLen);
-extern "C" void png_write_sBIT_2(PngStruct* png_ptr, const PngColor8* sigBit, int colorType);
-extern "C" void png_write_cHRM_fixed_2(PngStruct* png_ptr, unsigned int xWhite, unsigned int yWhite,
+extern "C" void png_write_sBIT(PngStruct* png_ptr, const PngColor8* sigBit, int colorType);
+extern "C" void png_write_cHRM_fixed(PngStruct* png_ptr, unsigned int xWhite, unsigned int yWhite,
     unsigned int xRed, unsigned int yRed, unsigned int xGreen, unsigned int yGreen,
     unsigned int xBlue, unsigned int yBlue);
-extern "C" int png_handle_as_unknown_2(PngStruct* png_ptr, const unsigned char* name);
-extern "C" void png_write_chunk_2(PngStruct* png_ptr, const unsigned char* name,
+extern "C" int png_handle_as_unknown(PngStruct* png_ptr, const unsigned char* name);
+extern "C" void png_write_chunk(PngStruct* png_ptr, const unsigned char* name,
     const unsigned char* data, unsigned __int64 size);
 
-void png_write_info_before_PLTE_2(PngStruct* png_ptr, PngInfo* info_ptr) // png_write_info_before_PLTE // src: PDB 1.10.155
+void png_write_info_before_PLTE(PngStruct* png_ptr, PngInfo* info_ptr) // png_write_info_before_PLTE // src: PDB 1.10.155
 {
     if (png_ptr == nullptr || info_ptr == nullptr)
         return;
@@ -93,15 +93,15 @@ void png_write_info_before_PLTE_2(PngStruct* png_ptr, PngInfo* info_ptr) // png_
 
     if ((png_ptr->mode & 0x400u) == 0)
     {
-        png_write_sig_2(png_ptr);
+        png_write_sig(png_ptr);
 
         if ((png_ptr->mode & 0x1000u) != 0 && png_ptr->mngFeaturesPermitted != 0)
         {
-            png_warning_2(png_ptr, string_2658);
+            png_warning(png_ptr, str_MNG_features_are_not_allowed_in_a_PNG_da);
             png_ptr->mngFeaturesPermitted = 0;
         }
 
-        png_write_IHDR_2(png_ptr, info_ptr->width, info_ptr->height, info_ptr->bitDepth,
+        png_write_IHDR(png_ptr, info_ptr->width, info_ptr->height, info_ptr->bitDepth,
             info_ptr->colorType, info_ptr->compressionType, info_ptr->filterType,
             info_ptr->interlaceType);
 
@@ -112,14 +112,14 @@ void png_write_info_before_PLTE_2(PngStruct* png_ptr, PngInfo* info_ptr) // png_
             png_write_sRGB(png_ptr, (int)info_ptr->srgbIntent);
 
         if ((info_ptr->valid & 0x1000u) != 0)
-            png_write_iCCP_2(png_ptr, info_ptr->iccpName, 0, info_ptr->iccpProfile,
+            png_write_iCCP(png_ptr, info_ptr->iccpName, 0, info_ptr->iccpProfile,
                 (int)info_ptr->iccpProfileLen);
 
         if ((info_ptr->valid & 0x2u) != 0)
-            png_write_sBIT_2(png_ptr, &info_ptr->sigBit, info_ptr->colorType);
+            png_write_sBIT(png_ptr, &info_ptr->sigBit, info_ptr->colorType);
 
         if ((info_ptr->valid & 0x4u) != 0)
-            png_write_cHRM_fixed_2(png_ptr, info_ptr->xWhite, info_ptr->yWhite, info_ptr->xRed,
+            png_write_cHRM_fixed(png_ptr, info_ptr->xWhite, info_ptr->yWhite, info_ptr->xRed,
                 info_ptr->yRed, info_ptr->xGreen, info_ptr->yGreen, info_ptr->xBlue,
                 info_ptr->yBlue);
 
@@ -131,7 +131,7 @@ void png_write_info_before_PLTE_2(PngStruct* png_ptr, PngInfo* info_ptr) // png_
                  up < info_ptr->unknownChunks + info_ptr->unknownChunksNum;
                  ++up)
             {
-                int keep = png_handle_as_unknown_2(png_ptr, up->name);
+                int keep = png_handle_as_unknown(png_ptr, up->name);
 
                 if (keep != 1 &&
                     up->location != 0 &&
@@ -142,9 +142,9 @@ void png_write_info_before_PLTE_2(PngStruct* png_ptr, PngInfo* info_ptr) // png_
                      (keepUnsafe & 0x10000u) != 0))
                 {
                     if (up->size == 0)
-                        png_warning_2(png_ptr, string_2659);
+                        png_warning(png_ptr, str_Writing_zero_length_unknown_chunk);
 
-                    png_write_chunk_2(png_ptr, up->name, up->data, up->size);
+                    png_write_chunk(png_ptr, up->name, up->data, up->size);
                 }
             }
         }
@@ -214,9 +214,9 @@ struct PngState {
     uint32_t mngFeatures;
 };
 
-void png_warning_2(PngState* state, const char* message);
-__declspec(noreturn) void png_error_2(PngState* state, const char* message);
-uint8_t* png_malloc_2(PngState* state, size_t size);
+void png_warning(PngState* state, const char* message);
+__declspec(noreturn) void png_error(PngState* state, const char* message);
+uint8_t* png_malloc(PngState* state, size_t size);
 
 void png_set_filter(PngState* state, int method, int filters)
 {
@@ -225,12 +225,12 @@ void png_set_filter(PngState* state, int method, int filters)
     if ((state->mngFeatures & 4) != 0 && method == 0x40)
         method = 0;
     if (method != 0)
-        png_error_2(state, "Unknown custom filter method");
+        png_error(state, "Unknown custom filter method");
     switch (static_cast<uint8_t>(filters)) {
     case 5:
     case 6:
     case 7:
-        png_warning_2(state, "Unknown row filter for method 0");
+        png_warning(state, "Unknown row filter for method 0");
     case 0:
         state->filterMask = 8;
         break;
@@ -252,33 +252,33 @@ void png_set_filter(PngState* state, int method, int filters)
     }
     if (state->currentRow != 0) {
         if ((state->filterMask & 0x10) != 0 && state->subRow == 0) {
-            state->subRow = png_malloc_2(state, state->rowBytes + 1);
+            state->subRow = png_malloc(state, state->rowBytes + 1);
             state->subRow[0] = 1;
         }
         if ((state->filterMask & 0x20) != 0 && state->upRow == 0) {
             if (state->previousRow == 0) {
-                png_warning_2(state, "Can't add Up filter after starting");
+                png_warning(state, "Can't add Up filter after starting");
                 state->filterMask &= 0xdf;
             } else {
-                state->upRow = png_malloc_2(state, state->rowBytes + 1);
+                state->upRow = png_malloc(state, state->rowBytes + 1);
                 state->upRow[0] = 2;
             }
         }
         if ((state->filterMask & 0x40) != 0 && state->averageRow == 0) {
             if (state->previousRow == 0) {
-                png_warning_2(state, "Can't add Average filter after starting");
+                png_warning(state, "Can't add Average filter after starting");
                 state->filterMask &= 0xbf;
             } else {
-                state->averageRow = png_malloc_2(state, state->rowBytes + 1);
+                state->averageRow = png_malloc(state, state->rowBytes + 1);
                 state->averageRow[0] = 3;
             }
         }
         if ((state->filterMask & 0x80) != 0 && state->paethRow == 0) {
             if (state->previousRow == 0) {
-                png_warning_2(state, "Can't add Paeth filter after starting");
+                png_warning(state, "Can't add Paeth filter after starting");
                 state->filterMask &= 0x7f;
             } else {
-                state->paethRow = png_malloc_2(state, state->rowBytes + 1);
+                state->paethRow = png_malloc(state, state->rowBytes + 1);
                 state->paethRow[0] = 4;
             }
         }
@@ -305,35 +305,35 @@ struct Object
     void* m3c0; // +0x3c0
 };
 
-void png_free_2(Object*, void*);
+void png_free(Object*, void*);
 
-void png_reset_filter_heuristics_2(Object* apArg1, Tag)
+void png_reset_filter_heuristics(Object* apArg1, Tag)
 {
     void* value = apArg1->m3b0;
     apArg1->m3a8 = 0x1; apArg1->m3a8_hi = 0x0;
     if (value != 0)
     {
         apArg1->m3b0 = 0;
-        png_free_2(apArg1, value);
+        png_free(apArg1, value);
     }
     if (apArg1->m3b8 != 0)
     {
         void* value2 = apArg1->m3b8;
         apArg1->m3b8 = 0;
-        png_free_2(apArg1, value2);
+        png_free(apArg1, value2);
     }
     if (apArg1->m3c0 != 0)
     {
         void* value3 = apArg1->m3c0;
         apArg1->m3c0 = 0;
-        png_free_2(apArg1, value3);
+        png_free(apArg1, value3);
     }
 }
 }   // namespace ns_png_reset_filter_heuristics
 
 // @f4 0x14245e660
 namespace ns_png_set_compression_window_bits {
-uint8_t png_warning_2(int64_t, char *);
+uint8_t png_warning(int64_t, char *);
 
 void png_set_compression_window_bits(int64_t a1,int a2)
 {
@@ -349,10 +349,10 @@ void png_set_compression_window_bits(int64_t a1,int a2)
         if (8 <= a2) goto LAB;
         v1 = "Only compression windows >= 256 supported by PNG";
     }
-    png_warning_2(a1,v1);
+    png_warning(a1,v1);
 LAB:
     if (a2 == 8) {
-        png_warning_2(a1,"Compression window is being reset to 512");
+        png_warning(a1,"Compression window is being reset to 512");
         a2 = 9;
     }
     *(uint32_t *)(a1 + 0x158) = *(uint32_t *)(a1 + 0x158) | 8;
@@ -363,7 +363,7 @@ LAB:
 
 // @f4 0x14245e6d0
 namespace ns_png_set_compression_method {
-extern "C" void png_warning_2(void* self, const char* message);
+extern "C" void png_warning(void* self, const char* message);
 
 extern "C" void png_set_compression_method(void* self, uint32_t method)
 {
@@ -371,7 +371,7 @@ extern "C" void png_set_compression_method(void* self, uint32_t method)
         return;
     }
     if (method != 8) {
-        png_warning_2(self, "Only compression method 8 is supported by PNG");
+        png_warning(self, "Only compression method 8 is supported by PNG");
     }
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x158) |= 0x10;
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x1CC) = method;
@@ -380,7 +380,7 @@ extern "C" void png_set_compression_method(void* self, uint32_t method)
 
 // @f4 0x14245e770
 namespace ns_png_set_text_compression_window_bits {
-uint8_t png_warning_2(int64_t, char *);
+uint8_t png_warning(int64_t, char *);
 
 void png_set_text_compression_window_bits(int64_t a1,int a2)
 {
@@ -396,10 +396,10 @@ void png_set_text_compression_window_bits(int64_t a1,int a2)
         if (8 <= a2) goto LAB;
         v1 = "Only compression windows >= 256 supported by PNG";
     }
-    png_warning_2(a1,v1);
+    png_warning(a1,v1);
 LAB:
     if (a2 == 8) {
-        png_warning_2(a1,"Text compression window is being reset to 512");
+        png_warning(a1,"Text compression window is being reset to 512");
         a2 = 9;
     }
     *(uint32_t *)(a1 + 0x158) = *(uint32_t *)(a1 + 0x158) | 0x8000000;
@@ -413,8 +413,8 @@ namespace ns_png_set_text_compression_method {
 typedef struct png_struct png_struct;
 
 // png_warning(stream, message) // src: HINTS.txt call graph
-extern void png_warning_2(png_struct *png_ptr, const char *message);
-extern const char string_2660[];  // "Only compression method 8 is supported by PNG"
+extern void png_warning(png_struct *png_ptr, const char *message);
+extern const char str_Only_compression_method_8_is_supported_b[];  // "Only compression method 8 is supported by PNG"
 
 // png_set_text_compression_method: sets the compression method on a PNG stream. Only method 8
 // (deflate) is valid; anything else goes through png_warning first.
@@ -426,7 +426,7 @@ void png_set_text_compression_method(png_struct *png_ptr, int compression_method
     }
 
     if (compression_method != 8) {
-        png_warning_2(png_ptr, string_2660);
+        png_warning(png_ptr, str_Only_compression_method_8_is_supported_b);
     }
 
     *(uint32_t *)((uint8_t *)png_ptr + 0x158) |= 0x10000000u;
@@ -436,18 +436,18 @@ void png_set_text_compression_method(png_struct *png_ptr, int compression_method
 
 // @f4 0x14245f220
 namespace ns_png_write_png {
-extern "C" void png_write_info_2(void* self);
-extern "C" void png_set_invert_mono_2(void* self);
-extern "C" void png_set_shift_2(void* self, void* arg);
-extern "C" void png_set_packing_2(void* self);
-extern "C" void png_set_swap_alpha_2(void* self);
+extern "C" void png_write_info(void* self);
+extern "C" void png_set_invert_mono(void* self);
+extern "C" void png_set_shift(void* self, void* arg);
+extern "C" void png_set_packing(void* self);
+extern "C" void png_set_swap_alpha(void* self);
 extern "C" void png_set_filler(void* self, uint32_t a, uint32_t b);
-extern "C" void png_set_bgr_2(void* self);
-extern "C" void png_set_swap_2(void* self);
-extern "C" void png_set_packswap_2(void* self);
-extern "C" void png_set_invert_alpha_2(void* self);
-extern "C" void png_write_image_2(void* self, void* arg);
-extern "C" void png_write_end_2(void* self, void* arg);
+extern "C" void png_set_bgr(void* self);
+extern "C" void png_set_swap(void* self);
+extern "C" void png_set_packswap(void* self);
+extern "C" void png_set_invert_alpha(void* self);
+extern "C" void png_write_image(void* self, void* arg);
+extern "C" void png_write_end(void* self, void* arg);
 
 struct Cls {
     uint8_t unk00[8];
@@ -465,18 +465,18 @@ extern "C" void png_write_png(Cls* self, Cls* other, uint32_t flags)
     if (other == nullptr) {
         return;
     }
-    png_write_info_2(self);
+    png_write_info(self);
     if (flags & 0x20U) {
-        png_set_invert_mono_2(self);
+        png_set_invert_mono(self);
     }
     if ((flags & 0x40U) && (other->flags & 2U)) {
-        png_set_shift_2(self, &other->unk58);
+        png_set_shift(self, &other->unk58);
     }
     if (flags & 4U) {
-        png_set_packing_2(self);
+        png_set_packing(self);
     }
     if (flags & 0x100U) {
-        png_set_swap_alpha_2(self);
+        png_set_swap_alpha(self);
     }
     if (flags & 0x1000U) {
         png_set_filler(self, 0, 1);
@@ -484,20 +484,20 @@ extern "C" void png_write_png(Cls* self, Cls* other, uint32_t flags)
         png_set_filler(self, 0, 0);
     }
     if (flags & 0x80U) {
-        png_set_bgr_2(self);
+        png_set_bgr(self);
     }
     if (flags & 0x200U) {
-        png_set_swap_2(self);
+        png_set_swap(self);
     }
     if (flags & 8U) {
-        png_set_packswap_2(self);
+        png_set_packswap(self);
     }
     if (flags & 0x400U) {
-        png_set_invert_alpha_2(self);
+        png_set_invert_alpha(self);
     }
     if (other->flags & 0x8000U) {
-        png_write_image_2(self, other->unk130);
+        png_write_image(self, other->unk130);
     }
-    png_write_end_2(self, other);
+    png_write_end(self, other);
 }
 }   // namespace ns_png_write_png

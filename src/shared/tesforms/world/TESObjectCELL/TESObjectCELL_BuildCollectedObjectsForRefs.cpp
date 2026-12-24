@@ -19,7 +19,7 @@
 
 extern SettingT<INISettingCollection> bRenamePropertiesOnMaterialSwap;
 extern __declspec(thread) void* BSMeshCombinerUtility_pBuilder;
-extern char BSTScatterTableKernel_deadbeef_90;
+extern char BSTScatterTableKernel_deadbeef_NiNode_TESObjectREFR;
 extern float fHk2BSScaleSC_TESObjectCELL;
 extern const char* pHavokOCSuffix;
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -166,7 +166,7 @@ public:
         uiSize = size;
         uiFree = size;
         uiLastFree = size;
-        pTerminator = &BSTScatterTableKernel_deadbeef_90;
+        pTerminator = &BSTScatterTableKernel_deadbeef_NiNode_TESObjectREFR;
         allocator.pScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
         Entry* entries = static_cast<Entry*>(allocator.pScrapHeap->Allocate(uiSize * sizeof(Entry), 16));
         pTable = entries;
@@ -207,7 +207,7 @@ struct CollectedBTreeNode {
 
 struct NoOpFunctor {};
 
-extern void BSTBTreePolicy_ClearNode_TESObjectCELL(void* self, CollectedBTreeNode** appNode, NoOpFunctor& arFunctor, bool abFreeMemory);
+extern void BSTBTreePolicy_ClearNode_CollectedObjectData(void* self, CollectedBTreeNode** appNode, NoOpFunctor& arFunctor, bool abFreeMemory);
 
 class CollectedGeomMap {
 public:
@@ -237,10 +237,10 @@ public:
             if (count) {
                 CollectedBTreeNode** child = root->children;
                 do {
-                    BSTBTreePolicy_ClearNode_TESObjectCELL(this, child, noop, true);
+                    BSTBTreePolicy_ClearNode_CollectedObjectData(this, child, noop, true);
                     ++child;
                 } while (--count);
-                BSTBTreePolicy_ClearNode_TESObjectCELL(this, child, noop, true);
+                BSTBTreePolicy_ClearNode_CollectedObjectData(this, child, noop, true);
             }
             BSTObjectArenaScrapAlloc_Deallocate(this, root);
             uiAllocatedSize -= 10;
@@ -263,11 +263,11 @@ struct AddedSetNode {
     unsigned int size;
 };
 
-extern void BSTBTreePolicy_dtor_BGSDynamicPersistenceManager(void* self);
+extern void BSTBTreePolicy_dtor_uint_BSTScrapSet(void* self);
 
 class AddedScrapSet {
 public:
-    // Q14: direct pScrapHeap field + out-of-line BSTBTreePolicy_dtor_BGSDynamicPersistenceManager destructor matches the game's call without an extra base destructor.
+    // Q14: direct pScrapHeap field + out-of-line BSTBTreePolicy_dtor_uint_BSTScrapSet destructor matches the game's call without an extra base destructor.
     void* pScrapHeap;
     unsigned int uiActiveEntry;
     unsigned int uiAllocatedSize;
@@ -286,7 +286,7 @@ public:
         pRoot = root;
     }
     __forceinline ~AddedScrapSet() {
-        BSTBTreePolicy_dtor_BGSDynamicPersistenceManager(this);
+        BSTBTreePolicy_dtor_uint_BSTScrapSet(this);
     }
 };
 
@@ -565,26 +565,26 @@ struct IterateExteriorLambda {
 };
 
 extern void SettingHandlerMap_SettingUpdated(const Setting& arSetting);
-extern int lambda_e34f493e_operator_call(const Lambda1* self, TESObjectREFR* ref);
+extern int TESObjectCELL_lambda_e34f493e_operator_call(const Lambda1* self, TESObjectREFR* ref);
 extern void TESObjectCELL_UnregisterCombinedObjectVisibility(TESObjectCELL* self);
 extern void TESObjectCELL_ReAddCombinedObjectRefs(TESObjectCELL* self);
 extern ExtraCombinedRefs* ExtraCombinedRefs_ctor(void* self, unsigned int a, unsigned int b);
 extern void ExtraCombinedRefs_Clear(ExtraCombinedRefs* self);
-extern int lambda_40eac6fc_operator_call(const CollectRefsFunc* self, TESObjectREFR* ref);
+extern int TESObjectCELL_lambda_40eac6fc_operator_call(const CollectRefsFunc* self, TESObjectREFR* ref);
 extern TESObjectCELL* TESWorldSpace_GetSkyCell(TESWorldSpace* self);
 extern void BSTScatterTableBase_ForEachImpl_lambda_dd194855(const PortalGraphRefTable* self, const ForEachLambda& fn);
-extern int BSTBTreePolicy_IterateNode_TESObjectCELL(const CollectedBTreeNode* pNode, const IterateInteriorLambda& fn);
-extern int BSTBTreePolicy_IterateNode_TESObjectCELL_2(const CollectedBTreeNode* pNode, const IterateExteriorLambda& fn);
-extern hknpCompressedMeshShape* bhkUtilFunctions_GenerateCombinedShape_bhkUtilFunctions(const CombinedBodiesArena& arCombinedBodies, hkVector4f& arCombinedBodyPosOUT);
-extern hknpPhysicsSystemData* hknpPhysicsSystemData_ctor_void(void* mem);
+extern int BSTBTreePolicy_IterateNode_lambda_cf5dae61(const CollectedBTreeNode* pNode, const IterateInteriorLambda& fn);
+extern int BSTBTreePolicy_IterateNode_lambda_e4265967(const CollectedBTreeNode* pNode, const IterateExteriorLambda& fn);
+extern hknpCompressedMeshShape* bhkUtilFunctions_GenerateCombinedShape_BSTObjectArena(const CombinedBodiesArena& arCombinedBodies, hkVector4f& arCombinedBodyPosOUT);
+extern hknpPhysicsSystemData* hknpPhysicsSystemData_ctor_CellHfCollision(void* mem);
 extern bhkPhysicsSystem* bhkPhysicsSystem_ctor_hknpPhysicsSystemData(void* mem, hknpPhysicsSystemData& data);
 extern bhkNPCollisionObject* bhkNPCollisionObject_ctor(void* mem, unsigned int idx, bhkPhysicsSystem& sys);
 extern NiNode* NiNode_ctor(void* mem, unsigned int childCount);
 extern void NiAVObject_SetCollisionObject(NiAVObject* self, NiCollisionObject* pkCollisionObject);
 extern BSXFlags* BSXFlags_ctor_int(void* mem, int flags);
-extern bool NiObjectNET_AddExtraData_NiExtraData(NiObjectNET* self, NiExtraData* pkExtra);
-extern int BSsprintf_char_u_int64_char(char* apDest, unsigned __int64 auiSize, const char* apFormat, ...);
-extern void NiObjectNET_SetName_NiObjectNET_2(NiObjectNET* self, BSFixedString&& amName);
+extern bool NiObjectNET_AddExtraData(NiObjectNET* self, NiExtraData* pkExtra);
+extern int BSsprintf_char_uint64(char* apDest, unsigned __int64 auiSize, const char* apFormat, ...);
+extern void NiObjectNET_SetName_2(NiObjectNET* self, BSFixedString&& amName);
 extern void bhkNPCollisionObject_ResetSim(NiAVObject* apObject, bool abFlag);
 extern bhkWorld* ExtraDataList_GetbhkWorld(const ExtraDataList* self);
 extern bool bhkWorld_AddObjects(bhkWorld* self, NiAVObject* apObject, bool abRecurse, bool abNotify, unsigned int aiGroup, bool abForce, const bhkIAddToWorld* apAddToWorld);
@@ -592,7 +592,7 @@ extern void NiAVObject_Update(NiAVObject* self, NiUpdateData& arData);
 extern void TESObjectCELL_RegisterCombinedObjectVisibility(TESObjectCELL* self);
 
 extern void BSTObjectArena_hknpBodyCinfo_BSTObjectArenaScrapAlignAlloc_16_32_dtor(CombinedBodiesArena* self);
-extern void BSTScatterTableBase_dtor_TESObjectCELL_2(PortalGraphRefTable* self);
+extern void BSTScatterTableBase_dtor_NiNode_TESObjectREFR(PortalGraphRefTable* self);
 extern void BSTObjectArena_CollectedObjectData_BSTObjectArenaScrapAlloc_64_dtor(CollectedObjectArena* self);
 
 template <>
@@ -607,7 +607,7 @@ inline BSTObjectArena<hknpBodyCinfo, BSTObjectArenaScrapAlignAlloc<16>, 32>::~BS
 
 template <>
 inline PortalGraphRefTable::~BSTScatterTableBase() {
-    BSTScatterTableBase_dtor_TESObjectCELL_2(this);
+    BSTScatterTableBase_dtor_NiNode_TESObjectREFR(this);
 }
 
 static __forceinline float GetMaskedComponent(const hkVector4f& v, const float* mask) {
@@ -629,18 +629,18 @@ static __forceinline void ForEachPortalRef(TESObjectCELL* apCell, const Lambda1&
     int i = static_cast<int>(apCell->ReferencesA.size) - 1;
     int res = 1;
     for (; i >= 0 && res == 1; --i) {
-        res = lambda_e34f493e_operator_call(&arFunctor, apCell->ReferencesA[i]);
+        res = TESObjectCELL_lambda_e34f493e_operator_call(&arFunctor, apCell->ReferencesA[i]);
     }
 }
 
 // Our helper name: walks the collected-geometry tree when it has a root.
 static __forceinline void IterateNodes(const CollectedGeomMap& arMap, const IterateInteriorLambda& arFunctor) {
     if (arMap.pRoot)
-        BSTBTreePolicy_IterateNode_TESObjectCELL(arMap.pRoot, arFunctor);
+        BSTBTreePolicy_IterateNode_lambda_cf5dae61(arMap.pRoot, arFunctor);
 }
 static __forceinline void IterateNodes(const CollectedGeomMap& arMap, const IterateExteriorLambda& arFunctor) {
     if (arMap.pRoot)
-        BSTBTreePolicy_IterateNode_TESObjectCELL_2(arMap.pRoot, arFunctor);
+        BSTBTreePolicy_IterateNode_lambda_e4265967(arMap.pRoot, arFunctor);
 }
 
 // src: PC_PDB_2019 0x1403b6cb0
@@ -677,7 +677,7 @@ void TESObjectCELL::BuildCollectedObjectsForRefs() {
         int i = static_cast<int>(ReferencesA.size) - 1;
         int res = 1;
         for (; i >= 0 && res == 1; --i) {
-            res = lambda_40eac6fc_operator_call(&collectrefsfunc, ReferencesA[i]);
+            res = TESObjectCELL_lambda_40eac6fc_operator_call(&collectrefsfunc, ReferencesA[i]);
         }
     }
 
@@ -690,7 +690,7 @@ void TESObjectCELL::BuildCollectedObjectsForRefs() {
                 int gx = FloorToGrid(ref->data.Location.x);
                 int gy = FloorToGrid(ref->data.Location.y);
                 if (gx == GetGridX() && gy == GetGridY()) {
-                    lambda_40eac6fc_operator_call(&collectrefsfunc, ref);
+                    TESObjectCELL_lambda_40eac6fc_operator_call(&collectrefsfunc, ref);
                 }
             }
         }
@@ -716,10 +716,10 @@ void TESObjectCELL::BuildCollectedObjectsForRefs() {
 
     if (combinedStaticBodies.Size != 0) {
         hkVector4f combinedBodyPos;
-        hknpCompressedMeshShape* pShape = bhkUtilFunctions_GenerateCombinedShape_bhkUtilFunctions(combinedStaticBodies, combinedBodyPos);
+        hknpCompressedMeshShape* pShape = bhkUtilFunctions_GenerateCombinedShape_BSTObjectArena(combinedStaticBodies, combinedBodyPos);
         if (pShape) {
             void* sysDataMem = hkMemoryRouter::getInstance().heap().blockAlloc(sizeof(hknpPhysicsSystemData));
-            hknpPhysicsSystemData* pSysData = sysDataMem ? hknpPhysicsSystemData_ctor_void(sysDataMem) : 0;
+            hknpPhysicsSystemData* pSysData = sysDataMem ? hknpPhysicsSystemData_ctor_CellHfCollision(sysDataMem) : 0;
 
             hknpBodyCinfo& cinfo = pSysData->m_bodyCinfos.expandOne();
             cinfo.m_shape = pShape;
@@ -743,7 +743,7 @@ void TESObjectCELL::BuildCollectedObjectsForRefs() {
             NiAVObject_SetCollisionObject(spNode, spColObj);
 
             void* flagsMem = MemoryManager::Instance().Allocate(0x20, 0, false);
-            NiObjectNET_AddExtraData_NiExtraData(spNode, reinterpret_cast<NiExtraData*>(flagsMem ? BSXFlags_ctor_int(flagsMem, 2) : 0));
+            NiObjectNET_AddExtraData(spNode, reinterpret_cast<NiExtraData*>(flagsMem ? BSXFlags_ctor_int(flagsMem, 2) : 0));
 
             NiPoint3 pos;
             pos.x = GetMaskedComponent(combinedBodyPos, hkVector4fComparison_maskToComparison_4_TESObjectCELL) * fHk2BSScaleSC_TESObjectCELL;
@@ -752,8 +752,8 @@ void TESObjectCELL::BuildCollectedObjectsForRefs() {
             spNode->m_translate = pos;
 
             char pname[260];
-            BSsprintf_char_u_int64_char(pname, sizeof(pname), "%08X_%s", iFormID & 0xffffff, pHavokOCSuffix);
-            NiObjectNET_SetName_NiObjectNET_2(spNode, BSFixedString(pname));
+            BSsprintf_char_uint64(pname, sizeof(pname), "%08X_%s", iFormID & 0xffffff, pHavokOCSuffix);
+            NiObjectNET_SetName_2(spNode, BSFixedString(pname));
             bhkNPCollisionObject_ResetSim(spNode, true);
 
             pLoadedData->combinedObjectNodes.Add(spNode);

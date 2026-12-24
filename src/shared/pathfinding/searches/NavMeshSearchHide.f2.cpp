@@ -68,7 +68,7 @@ public:
   virtual bool IsGoalNode(const SearchNode *apNode);
 };
 extern unsigned NAVMESH_COVER_HAS_COVER_MASK_NavMeshSearchHide;
-extern bool BSNavmeshMath_Get2DBaryCentricCoord_NiPoint3_NiPoint3_NiPoint3_NiPoint3_NiPoint3(const NiPoint3 &, const NiPoint3 &, const NiPoint3 &,
+extern bool BSNavmeshMath_Get2DBaryCentricCoord(const NiPoint3 &, const NiPoint3 &, const NiPoint3 &,
                           const NiPoint3 &, NiPoint3 &);
 extern float BSPathingAvoidNodeArray_GetCostForPoint(const BSPathingAvoidNodeArray *, const NiPoint3 &);
 
@@ -83,7 +83,7 @@ bool NavMeshSearchHide::IsGoalNode(const SearchNode *apNode) {
       rCurrentHideRequest.minDistance)
     return false;
   NiPoint3 barycentricCoords;
-  BSNavmeshMath_Get2DBaryCentricCoord_NiPoint3_NiPoint3_NiPoint3_NiPoint3_NiPoint3(
+  BSNavmeshMath_Get2DBaryCentricCoord(
       mesh->vertices[tri.vertices[0]], mesh->vertices[tri.vertices[1]],
       mesh->vertices[tri.vertices[2]], ThreatLocation, barycentricCoords);
   if ((barycentricCoords.x < 0 && (tri.flags & 0x20000) > 0) ||

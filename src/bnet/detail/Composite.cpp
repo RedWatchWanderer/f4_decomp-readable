@@ -9,26 +9,26 @@
 #include <cstring>
 
 // @f4 0x1425ec2b0
-namespace ns_bnet_detail_Composite_ctor {
+namespace ns_bnet_detail_Composite_ctor_FixedVector {
 extern void bnet_Job_dtor(void*);
 extern void bnet_Job_ctor(void*);
-extern void bnet_impl_FixedVector_operator_assign_2(void*, const void*);
-extern void bnet_impl_FixedVector_clear_2(void*);
-extern void std_vector_Tidy(void*);
+extern void bnet_impl_FixedVector_operator_assign_UniquePtr(void*, const void*);
+extern void bnet_impl_FixedVector_clear_UniquePtr(void*);
+extern void std_vector_Tidy_Job(void*);
 namespace bnet {
 class __declspec(novtable) Job { public: unsigned __int64 field08,field10; Job(){bnet_Job_ctor(this);} virtual ~Job(){bnet_Job_dtor(this);} virtual void Execute()=0; };
 class IJobCollection { public: virtual ~IJobCollection(){} };
 namespace _detail {
-struct CollectionStorage { unsigned __int64 data, end, capacity; CollectionStorage():data(0),end(0),capacity(0){} ~CollectionStorage(){std_vector_Tidy(this);} };
-struct Collection : CollectionStorage { unsigned __int64 allocator; Collection(const Collection& other):CollectionStorage(),allocator(0){bnet_impl_FixedVector_operator_assign_2(this,&other);} ~Collection(){bnet_impl_FixedVector_clear_2(this);} };
+struct CollectionStorage { unsigned __int64 data, end, capacity; CollectionStorage():data(0),end(0),capacity(0){} ~CollectionStorage(){std_vector_Tidy_Job(this);} };
+struct Collection : CollectionStorage { unsigned __int64 allocator; Collection(const Collection& other):CollectionStorage(),allocator(0){bnet_impl_FixedVector_operator_assign_UniquePtr(this,&other);} ~Collection(){bnet_impl_FixedVector_clear_UniquePtr(this);} };
 class Composite: public Job, public IJobCollection { public: Collection entries; Composite(const Collection&); virtual ~Composite(){} virtual void Execute(); };
 }}
 // src: RTTI Composite vtables and paired destructor, 0x1425ec2b0
 bnet::_detail::Composite::Composite(const Collection& other):Job(),IJobCollection(),entries(other) {}
-}   // namespace ns_bnet_detail_Composite_ctor
+}   // namespace ns_bnet_detail_Composite_ctor_FixedVector
 
 // @f4 0x1425ec320
-namespace ns_bnet_detail_Composite_ctor_void {
+namespace ns_bnet_detail_Composite_ctor {
 struct Object
 {
 	void** pVtable;
@@ -39,34 +39,34 @@ struct Object
 	unsigned __int64 u30;
 	unsigned __int64 u38;
 };
-extern void* bnet_detail_Composite_vftable[];
+extern void* bnet_detail_Composite_vftable_Job[];
 void bnet_Job_ctor(Object* apThis);
-extern void* bnet_detail_Composite_vftable_2[];
+extern void* bnet_detail_Composite_vftable_IJobCollection[];
 
 Object* bnet_detail_Composite_ctor(Object* apThis)
 {
 	bnet_Job_ctor(apThis);
-	apThis->pVtable = bnet_detail_Composite_vftable;
-	apThis->pVtable18 = bnet_detail_Composite_vftable_2;
+	apThis->pVtable = bnet_detail_Composite_vftable_Job;
+	apThis->pVtable18 = bnet_detail_Composite_vftable_IJobCollection;
 	apThis->u20 = 0;
 	apThis->u28 = 0;
 	apThis->u30 = 0;
 	apThis->u38 = 0;
 	return apThis;
 }
-}   // namespace ns_bnet_detail_Composite_ctor_void
+}   // namespace ns_bnet_detail_Composite_ctor
 
 // @f4 0x1425ec3a0
 namespace ns_bnet_detail_Composite_dtor {
 extern void bnet_Job_dtor(void*);
-extern void bnet_impl_FixedVector_clear_2(void*);
-extern void std_vector_Tidy(void*);
+extern void bnet_impl_FixedVector_clear_UniquePtr(void*);
+extern void std_vector_Tidy_Job(void*);
 namespace bnet {
 class __declspec(novtable) Job { public: unsigned __int64 field08,field10; virtual ~Job(){bnet_Job_dtor(this);} virtual void Execute()=0; };
 class IJobCollection { public: virtual ~IJobCollection(){} };
 namespace _detail {
-struct CollectionStorage { unsigned __int64 data, end, capacity, allocator; ~CollectionStorage(){std_vector_Tidy(this);} };
-struct Collection : CollectionStorage { ~Collection(){bnet_impl_FixedVector_clear_2(this);} };
+struct CollectionStorage { unsigned __int64 data, end, capacity, allocator; ~CollectionStorage(){std_vector_Tidy_Job(this);} };
+struct Collection : CollectionStorage { ~Collection(){bnet_impl_FixedVector_clear_UniquePtr(this);} };
 class Composite: public Job, public IJobCollection { public: Collection entries; virtual ~Composite(); virtual void Execute(); };
 }}
 // src: RTTI Composite vtables and destructor member/base cleanup, 0x1425ec3a0
@@ -76,7 +76,7 @@ bnet::_detail::Composite::~Composite() {}
 // @f4 0x1425ec710
 namespace ns_bnet_detail_Composite_AppendNewJobs {
 // src: string "vector<T> too long".
-extern const char string_117[];
+extern const char str_vector_T_too_long[];
 
 namespace bnet
 {
@@ -174,10 +174,10 @@ private:
 }
 }
 
-void bnet_impl_FixedVector_CopyStaticToDynamic_3(bnet::FinishedJobList* jobs, size_t capacity);
-void std_vector_Reallocate_2(bnet::FinishedJobList* jobs, size_t capacity);
-void std_vector_Reserve_3(bnet::FinishedJobRange* jobs, size_t additional);
-void std_vector_push_back_bnet_UniquePtr_bnet_Job(bnet::FinishedJobRange* jobs, bnet::FinishedJob&& job);
+void bnet_impl_FixedVector_CopyStaticToDynamic_UniquePtr(bnet::FinishedJobList* jobs, size_t capacity);
+void std_vector_Reallocate_Job(bnet::FinishedJobList* jobs, size_t capacity);
+void std_vector_Reserve_Job(bnet::FinishedJobRange* jobs, size_t additional);
+void std_vector_push_back_Job(bnet::FinishedJobRange* jobs, bnet::FinishedJob&& job);
 
 // src: reasoned from gathering finished jobs and moving them into the composite.
 void bnet::_detail::Composite::bnet_detail_Composite_AppendNewJobs()
@@ -194,8 +194,8 @@ void bnet::_detail::Composite::bnet_detail_Composite_AppendNewJobs()
     if (required > capacity && static_cast<size_t>(jobs->storageEnd - jobs->first) < required)
     {
         if (required > static_cast<size_t>(-1) / sizeof(FinishedJob))
-            std::_Xlength_error(string_117);
-        std_vector_Reallocate_2(jobs, required);
+            std::_Xlength_error(str_vector_T_too_long);
+        std_vector_Reallocate_Job(jobs, required);
     }
 
     for (auto job = incoming.begin(), end = incoming.end(); job != end; ++job)
@@ -207,7 +207,7 @@ void bnet::_detail::Composite::bnet_detail_Composite_AppendNewJobs()
             {
                 const ptrdiff_t index = entry - jobs->first;
                 if (jobs->last == jobs->storageEnd)
-                    std_vector_Reserve_3(jobs, 1);
+                    std_vector_Reserve_Job(jobs, 1);
                 // Q14: Resolve the source slot before constructing the new entry.
                 FinishedJob* relocatedJob = jobs->first + index;
                 new (jobs->last) FinishedJob(std::move(*relocatedJob));
@@ -215,7 +215,7 @@ void bnet::_detail::Composite::bnet_detail_Composite_AppendNewJobs()
             else
             {
                 if (jobs->last == jobs->storageEnd)
-                    std_vector_Reserve_3(jobs, 1);
+                    std_vector_Reserve_Job(jobs, 1);
                 new (jobs->last) FinishedJob(std::move(*entry));
             }
             ++jobs->last;
@@ -226,8 +226,8 @@ void bnet::_detail::Composite::bnet_detail_Composite_AppendNewJobs()
             const size_t nextCount = jobs->count + 1;
             if (nextCount > FinishedJobList::InlineCapacity)
             {
-                bnet_impl_FixedVector_CopyStaticToDynamic_3(jobs, nextCount);
-                std_vector_push_back_bnet_UniquePtr_bnet_Job(jobs, std::move(*entry));
+                bnet_impl_FixedVector_CopyStaticToDynamic_UniquePtr(jobs, nextCount);
+                std_vector_push_back_Job(jobs, std::move(*entry));
                 jobs->count = jobs->last - jobs->first;
             }
             else
@@ -290,7 +290,7 @@ class Composite;
 }
 
 bnet::UniquePtr<bnet::Job>* bnet_detail_Composite_End(bnet::_detail::Composite* pThis); // end() of the job vector
-void bnet_impl_FixedVector_resize(bnet::SmallVector<bnet::UniquePtr<bnet::Job>, 10>* pVector, size_t uiCount); // resize
+void bnet_impl_FixedVector_resize_UniquePtr(bnet::SmallVector<bnet::UniquePtr<bnet::Job>, 10>* pVector, size_t uiCount); // resize
 
 namespace bnet {
 namespace _detail {
@@ -317,7 +317,7 @@ void bnet::_detail::Composite::CollectFinished()
             ++uiKept;
         }
     }
-    bnet_impl_FixedVector_resize(&jobs, uiKept);
+    bnet_impl_FixedVector_resize_UniquePtr(&jobs, uiKept);
 }
 }   // namespace ns_bnet_detail_Composite_ClearCompletedJobs
 

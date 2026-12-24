@@ -51,7 +51,7 @@ struct BlendColorInterpolatorView {
     bool validValue;             // 58
 };
 
-void NiColorA_LoadBinary_NiStream(BlendColorValue* color, NiStream& stream);  // NiColorA::LoadBinary
+void NiColorA_LoadBinary(BlendColorValue* color, NiStream& stream);  // NiColorA::LoadBinary
 
 // src: modding community (NiObject::LoadBinary, slot 27, overridden by NiBlendColorInterpolator) and RTTI. Loads the
 // base part (through the NiBlendInterpolator declaration this unit already has) and the stored color, which counts as
@@ -59,7 +59,7 @@ void NiColorA_LoadBinary_NiStream(BlendColorValue* color, NiStream& stream);  //
 void LoadBinary(BlendColorInterpolatorView* interpolator, NiStream& stream)
 {
     NiBlendInterpolator_LoadBinary(reinterpret_cast<BlendPoint3InterpolatorView*>(interpolator), stream);
-    NiColorA_LoadBinary_NiStream(&interpolator->colorValue, stream);
+    NiColorA_LoadBinary(&interpolator->colorValue, stream);
     if (!(interpolator->colorValue == NiInterpolator_INVALID_COLORA)) {
         interpolator->validValue = true;
     }

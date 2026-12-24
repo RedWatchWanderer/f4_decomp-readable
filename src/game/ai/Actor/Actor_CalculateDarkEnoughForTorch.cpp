@@ -61,7 +61,7 @@ extern float AIProcess_GetActorLightLevel(const AIProcess*);
 extern void AIProcess_ForEachEquippedItem_lambda_5a7c05b1(AIProcess*, unsigned char, TorchCollector*);
 extern void AIProcess_SetTorchEvalTimer(AIProcess*, float);
 class Calendar;
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern float Calendar_GetHour(const Calendar*);
 struct SkyColor { float red, green, blue; };
 struct Sky {
@@ -80,7 +80,7 @@ extern float fDetectionNightEyeBonus_uValue_str, fTorchLightLevelInterior_uValue
 bool CalculateDarkEnoughForTorch(Actor* actor) {
     bool dark = false;
     bool keepTorch = false;
-    float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34);
+    float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
     const ActorValueInfo& nightEye = *ActorValue::QInstance().pNIGHT_EYE_BONUS;
     float bonus = actor->GetActorValue(nightEye) > 0.0f ? fDetectionNightEyeBonus_uValue_str : 0.0f;
     if (actor->pParentCell && actor->pParentCell->HasFlag(0)) {

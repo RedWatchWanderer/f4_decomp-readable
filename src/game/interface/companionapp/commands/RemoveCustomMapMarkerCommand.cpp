@@ -5,7 +5,7 @@
 #include <intrin.h>
 
 // @f4 0x1409f9ad0
-namespace ns_lambda_3917b636_operator_call_RemoveCustomMapMarkerCommand {
+namespace ns_RemoveCustomMapMarkerCommand_lambda_3917b636_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -19,24 +19,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_operator_call_RemoveCustomMapMarkerCommand(const RegistryKey* key, RegistryItem* const& item)
+bool RemoveCustomMapMarkerCommand_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_RemoveCustomMapMarkerCommand
+}   // namespace ns_RemoveCustomMapMarkerCommand_lambda_3917b636_operator_call
 
 // @f4 0x1409f9b20
-namespace ns_lambda_4b841932_operator_call_RemoveCustomMapMarkerCommand {
+namespace ns_RemoveCustomMapMarkerCommand_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -44,23 +44,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_RemoveCustomMapMarkerCommand(void* context, ManagedObject* const& object)
+bool RemoveCustomMapMarkerCommand_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_RemoveCustomMapMarkerCommand
+}   // namespace ns_RemoveCustomMapMarkerCommand_lambda_4b841932_operator_call
 
 // @f4 0x1409f9b70
 namespace ns_RemoveCustomMapMarkerCommand_ctor {
@@ -115,7 +115,7 @@ void RemoveCustomMapMarkerCommand_DoExecute(Object* apThis)
 }   // namespace ns_RemoveCustomMapMarkerCommand_DoExecute
 
 // @f4 0x1409f9c20
-namespace ns_lambda_ee239789_operator_call {
+namespace ns_RemoveCustomMapMarkerCommand_lambda_ee239789_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -129,24 +129,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_ee239789_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool RemoveCustomMapMarkerCommand_lambda_ee239789_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_ee239789_operator_call
+}   // namespace ns_RemoveCustomMapMarkerCommand_lambda_ee239789_operator_call
 
 // @f4 0x1409f9ca0
-namespace ns_lambda_988ef5b7_operator_call {
+namespace ns_RemoveCustomMapMarkerCommand_lambda_988ef5b7_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -160,56 +160,56 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_988ef5b7_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool RemoveCustomMapMarkerCommand_lambda_988ef5b7_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_988ef5b7_operator_call
+}   // namespace ns_RemoveCustomMapMarkerCommand_lambda_988ef5b7_operator_call
 
 // @f4 0x1409f9d30
-namespace ns_lambda_c4ddab74_operator_call {
+namespace ns_RemoveCustomMapMarkerCommand_lambda_c4ddab74_operator_call {
 struct ResourceRegistry;
 struct ResourceHandle;
 
-extern ResourceRegistry* BSTSingletonSDMBase_pinstanceS_2;
+extern ResourceRegistry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 bool BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(ResourceRegistry* registry, const ResourceHandle& handle);
 
 struct ResourceReleaseVisitor
 {
-    bool lambda_c4ddab74_operator_call(const ResourceHandle& handle);
+    bool RemoveCustomMapMarkerCommand_lambda_c4ddab74_operator_call(const ResourceHandle& handle);
 };
 
-bool ResourceReleaseVisitor::lambda_c4ddab74_operator_call(const ResourceHandle& handle)
+bool ResourceReleaseVisitor::RemoveCustomMapMarkerCommand_lambda_c4ddab74_operator_call(const ResourceHandle& handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_c4ddab74_operator_call
+}   // namespace ns_RemoveCustomMapMarkerCommand_lambda_c4ddab74_operator_call
 
 // @f4 0x1409f9d50
-namespace ns_lambda_c4ddab74_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_RemoveCustomMapMarkerCommand_lambda_c4ddab74_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_c4ddab74_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+bool RemoveCustomMapMarkerCommand_lambda_c4ddab74_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_lambda_c4ddab74_helper_func_cdecl
+}   // namespace ns_RemoveCustomMapMarkerCommand_lambda_c4ddab74_helper_func_cdecl
 
 // @f4 0x1409f9da0
-namespace ns_lambda_fafb79c1_operator_call {
+namespace ns_RemoveCustomMapMarkerCommand_lambda_fafb79c1_operator_call {
 struct Item
 {
     uint8_t  unk00[0x0C];
@@ -222,32 +222,32 @@ struct Manager
     uint8_t queue[1]; // 0x100
 };
 
-extern Manager* BSTSingletonSDMBase_pinstanceS;
+extern Manager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* queue, Item* item);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* queue, Item* item);
 
 struct Visitor
 {
-    bool lambda_fafb79c1_operator_call(Item* const& item);
+    bool RemoveCustomMapMarkerCommand_lambda_fafb79c1_operator_call(Item* const& item);
 };
 
 // Queues items in state 1 or 2; always asks to continue.
-bool Visitor::lambda_fafb79c1_operator_call(Item* const& item)
+bool Visitor::RemoveCustomMapMarkerCommand_lambda_fafb79c1_operator_call(Item* const& item)
 {
     Item* current = item;
-    Manager* manager = BSTSingletonSDMBase_pinstanceS;
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t state = current->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->queue, current);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->queue, current);
         current->flags; // read again and dropped in the original
     }
     return true;
 }
-}   // namespace ns_lambda_fafb79c1_operator_call
+}   // namespace ns_RemoveCustomMapMarkerCommand_lambda_fafb79c1_operator_call
 
 // @f4 0x1409f9df0
-namespace ns_lambda_fafb79c1_helper_func_cdecl {
+namespace ns_RemoveCustomMapMarkerCommand_lambda_fafb79c1_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -255,23 +255,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_fafb79c1_helper_func_cdecl(ManagedObject* const& object)
+bool RemoveCustomMapMarkerCommand_lambda_fafb79c1_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_fafb79c1_helper_func_cdecl
+}   // namespace ns_RemoveCustomMapMarkerCommand_lambda_fafb79c1_helper_func_cdecl
 
 // @f4 0x1409f9e60
 namespace ns_RemoveCustomMapMarkerCommand_scalar_deleting_dtor {
@@ -322,11 +322,11 @@ void init_DEG_1_RemoveCustomMapMarkerCommand()
 // @f4 0x142a765d0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_RemoveCustomMapMarkerCommand {
 extern unsigned char EmptyIdentifierSC_RemoveCustomMapMarkerCommand[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_RemoveCustomMapMarkerCommand()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_RemoveCustomMapMarkerCommand, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_RemoveCustomMapMarkerCommand, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_RemoveCustomMapMarkerCommand
 
@@ -418,12 +418,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

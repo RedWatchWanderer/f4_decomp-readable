@@ -1,8 +1,349 @@
 // Functions of bsanimation/BSAnimationSystemUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include <emmintrin.h>
+#include <intrin.h>
+#include <limits.h>
 #include <stdint.h>
+#include <xmmintrin.h>
+#include <windows.h>
+#include <new>
 #include <stddef.h>
 #include <stdlib.h>
+#include "hkPlanarPrelude.h"
+#include "BSTArray.h"
+
+// @f4 0x1414aeae0
+namespace ns_AnimationSystemUtils_BSAnimationInitSDM {
+struct Singleton;
+struct SingletonSource;
+extern Singleton* BSTSingletonSDMBase_pinstanceS_AnimationFileListener;
+extern SingletonSource BSTSingletonSDMOpStaticBuffer_AnimationFileListener_QBuffer_cBuffer;
+Singleton* AnimationFileListener_ctor(SingletonSource* source);
+
+// Creates the global object on first use.
+void AnimationSystemUtils_BSAnimationInitSDM()
+{
+    if (!BSTSingletonSDMBase_pinstanceS_AnimationFileListener)
+        BSTSingletonSDMBase_pinstanceS_AnimationFileListener = AnimationFileListener_ctor(&BSTSingletonSDMOpStaticBuffer_AnimationFileListener_QBuffer_cBuffer);
+}
+}   // namespace ns_AnimationSystemUtils_BSAnimationInitSDM
+
+// @f4 0x1414aeb10
+namespace ns_AnimationSystemUtils_BSAnimationKillSDM {
+class SharedObjectForShutdown {
+public:
+    virtual void Destroy(bool releaseStorage);
+};
+extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_AnimationFileListener;
+
+// src: REASONED; Runs the virtual destructor and clears the static pointer.
+void AnimationSystemUtils_BSAnimationKillSDM() {
+    if (BSTSingletonSDMBase_pinstanceS_AnimationFileListener) {
+        BSTSingletonSDMBase_pinstanceS_AnimationFileListener->Destroy(false);
+        BSTSingletonSDMBase_pinstanceS_AnimationFileListener = nullptr;
+    }
+}
+}   // namespace ns_AnimationSystemUtils_BSAnimationKillSDM
+
+// @f4 0x1414aeb40
+namespace ns_AnimationSystemUtils_RetrieveAnimationOffsetSubgraphsWithFiles {
+struct Object
+{
+    uint8_t unknown000[0x10];
+    uint8_t unknown010;
+};
+
+extern Object* BSTSingletonSDMBase_pinstanceS_AnimationFileListener;
+
+void BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc(uint8_t* field, void* object);
+
+void AnimationSystemUtils_RetrieveAnimationOffsetSubgraphsWithFiles(void* object)
+{
+    BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc(&BSTSingletonSDMBase_pinstanceS_AnimationFileListener->unknown010, object);
+}
+}   // namespace ns_AnimationSystemUtils_RetrieveAnimationOffsetSubgraphsWithFiles
+
+// @f4 0x1414aeb60
+namespace ns_AnimationSystemUtils_RetrieveSpeedInfoSubgraphsWithFiles {
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_AnimationFileListener;
+void BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc(unsigned __int64, unsigned __int64);
+
+void AnimationSystemUtils_RetrieveSpeedInfoSubgraphsWithFiles(unsigned __int64 auiArg0)
+{
+	BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc(BSTSingletonSDMBase_pinstanceS_AnimationFileListener + 0x48, auiArg0);
+}
+}   // namespace ns_AnimationSystemUtils_RetrieveSpeedInfoSubgraphsWithFiles
+
+// @f4 0x1414aeb80
+namespace ns_AnimationSystemUtils_RetrieveStanceInfoSubgraphsWithFiles {
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_AnimationFileListener;
+void BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc(unsigned __int64, unsigned __int64);
+
+void AnimationSystemUtils_RetrieveStanceInfoSubgraphsWithFiles(unsigned __int64 auiArg0)
+{
+	BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc(BSTSingletonSDMBase_pinstanceS_AnimationFileListener - 0xffffffffffffff80, auiArg0);
+}
+}   // namespace ns_AnimationSystemUtils_RetrieveStanceInfoSubgraphsWithFiles
+
+// @f4 0x1414aeba0
+namespace ns_AnimationSystemUtils_GetDirectoryFileID {
+extern char DirectoryFileSC;
+
+class BGSProcedureRangeExecState
+{
+public:
+    const void* AnimationSystemUtils_GetDirectoryFileID() const;
+};
+
+const void* BGSProcedureRangeExecState::AnimationSystemUtils_GetDirectoryFileID() const
+{
+    return &DirectoryFileSC;
+}
+}   // namespace ns_AnimationSystemUtils_GetDirectoryFileID
+
+// @f4 0x1414aebb0
+namespace ns_BSAnimationSystemUtils_lambda_ec530963_ctor {
+// Copies the tracked counter into this cell and returns the cell.
+unsigned int* BSAnimationSystemUtils_lambda_ec530963_ctor(unsigned int* self, const unsigned int* source)
+{
+    *self = *source;
+    return self;
+}
+}   // namespace ns_BSAnimationSystemUtils_lambda_ec530963_ctor
+
+// @f4 0x1414aebc0
+namespace ns_BSAnimationSystemUtils_lambda_ec530963_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
+
+bool BSAnimationSystemUtils_lambda_ec530963_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_BSAnimationSystemUtils_lambda_ec530963_operator_call
+
+// @f4 0x1414aec50
+namespace ns_BSAnimationSystemUtils_lambda_fb5911df_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool BSAnimationSystemUtils_lambda_fb5911df_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_BSAnimationSystemUtils_lambda_fb5911df_operator_call
+
+// @f4 0x1414aeca0
+namespace ns_BSAnimationSystemUtils_lambda_fb5911df_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool BSAnimationSystemUtils_lambda_fb5911df_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_BSAnimationSystemUtils_lambda_fb5911df_helper_func_cdecl
+
+// @f4 0x1414aed00
+namespace ns_BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc {
+struct QueuedObject;
+typedef QueuedObject *Entry;
+
+struct QueueBlock {
+  Entry entries[32];
+  QueueBlock *next;
+};
+
+struct QueueIterator {
+  Entry *entry;
+  QueueBlock *block;
+  QueueIterator(Entry *p, QueueBlock *b) : entry(p), block(b) {}
+  void advance() {
+    if (++entry >= block->entries + 32) {
+      block = block->next;
+      if (block)
+        entry = block->entries;
+    }
+  }
+};
+
+struct BlockQueue {
+  QueueBlock *head, **tailLink, *tail, *freeBlocks;
+  Entry *write, *read;
+  unsigned count;
+
+  void recycle() {
+    QueueBlock *next = head->next;
+    if (head == tail) {
+      write = 0;
+      read = 0;
+      tailLink = &head;
+      tail = 0;
+    } else {
+      read = next->entries;
+    }
+    head->next = freeBlocks;
+    QueueBlock *old = head;
+    head = next;
+    freeBlocks = old;
+  }
+
+  QueueIterator end() const {
+    Entry *limit = write;
+    if (tail && limit >= tail->entries + 32 && tail->next)
+      limit = tail->next->entries;
+    return QueueIterator(limit, 0);
+  }
+
+  QueueIterator begin() const {
+    return read == write ? end() : QueueIterator(head ? read : 0, head);
+  }
+};
+
+extern QueueBlock *BSTObjectArenaHeapAlloc_Allocate(BlockQueue *, unsigned);
+
+void BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc(const BlockQueue &source, BlockQueue &destination) {
+  while (destination.count) {
+    if (++destination.read >= destination.head->entries + 32)
+      destination.recycle();
+    --destination.count;
+  }
+  while (destination.head)
+    destination.recycle();
+  destination.tailLink = &destination.head;
+  destination.tail = 0;
+  destination.write = 0;
+  destination.read = 0;
+  QueueIterator it = source.begin();
+  QueueIterator end = source.end();
+  for (; it.entry != end.entry; it.advance()) {
+    if (!destination.tail ||
+        destination.write == destination.tail->entries + 32) {
+      QueueBlock *block = destination.freeBlocks;
+      if (block)
+        destination.freeBlocks = block->next;
+      else
+        block = BSTObjectArenaHeapAlloc_Allocate(&destination, sizeof(QueueBlock));
+      if (block) {
+        block->next = 0;
+        *destination.tailLink = block;
+        destination.tailLink = &block->next;
+      } else {
+        block = 0;
+      }
+      destination.tail = block;
+      destination.write = reinterpret_cast<Entry *>(block);
+      if (!destination.read)
+        destination.read = destination.write;
+    }
+    ++destination.count;
+    new (destination.write++) Entry(*it.entry);
+  }
+}
+}   // namespace ns_BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc
+
+// @f4 0x1414aefb0
+namespace ns_AnimationFileListener_ctor {
+extern void* BSTSingletonSDMBase_pinstanceS_AnimationFileListener;
+extern const void* const AnimationFileListener_vftable[];
+
+struct Secondary {
+};
+
+struct Object {
+    void* unk00;
+    Object* link;
+    void* unk10;
+    void* unk18;
+    void* unk20;
+    void* unk28;
+    uint32_t unk30;
+};
+
+struct Listener {
+    const void* const* dispatch;
+    Secondary base;
+    Object entries[3];
+};
+
+static inline Listener* owner(Secondary* base)
+{
+    return base ? reinterpret_cast<Listener*>(reinterpret_cast<char*>(base) - 8) : 0;
+}
+
+void BSResource_RegisterArchive2RegisteredEvent(void* listener);
+
+Listener* AnimationFileListener_ctor(Listener* listener)
+{
+    uint32_t zero = 0;
+    BSTSingletonSDMBase_pinstanceS_AnimationFileListener = owner(&listener->base);
+    listener->dispatch = AnimationFileListener_vftable;
+
+    Object* first = &listener->entries[0];
+    first->unk00 = nullptr;
+    first->unk10 = nullptr;
+    first->unk18 = nullptr;
+    first->unk20 = nullptr;
+    first->unk28 = nullptr;
+    first->unk30 = zero;
+    first->link = first;
+
+    Object* second = &listener->entries[1];
+    second->unk00 = nullptr;
+    second->unk10 = nullptr;
+    second->unk18 = nullptr;
+    second->unk20 = nullptr;
+    second->unk28 = nullptr;
+    second->unk30 = zero;
+    second->link = second;
+
+    Object* third = &listener->entries[2];
+    third->unk00 = nullptr;
+    third->unk10 = nullptr;
+    third->unk18 = nullptr;
+    third->unk20 = nullptr;
+    third->unk28 = nullptr;
+    third->unk30 = zero;
+    third->link = third;
+
+    BSResource_RegisterArchive2RegisteredEvent(listener);
+    return listener;
+}
+}   // namespace ns_AnimationFileListener_ctor
 
 // @f4 0x1414af0b0
 namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor {
@@ -15,7 +356,7 @@ struct Block {
     Block* next;
 };
 
-struct BlockQueue_1414af0b0 {
+struct LocalBlockQueue {
     Block* head;
     Block** tailPtr;
     Block* tail;
@@ -29,7 +370,7 @@ struct BlockQueue_1414af0b0 {
 };
 
 // src: reasoned name (BlockQueue destructor)
-void BlockQueue_1414af0b0::BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor() {
+void LocalBlockQueue::BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor() {
     while (count != 0) {
         ++readCur;
         Slot* end = reinterpret_cast<Slot*>(&head->next);
@@ -101,7 +442,7 @@ struct Object
 	Member80_Object k80;
 };
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_324;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_AnimationFileListener;
 extern void* AnimationFileListener_vftable[];
 extern void* BSTEventSink_BSResource_Archive2_RegisteredEvent_vftable[];
 void BSResource_RegisterArchive2RegisteredEvent();
@@ -115,7 +456,7 @@ void AnimationFileListener_dtor(Object* apThis)
 	BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor(&apThis->k48);
 	BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor(&apThis->k10);
 	apThis->pVtable = BSTEventSink_BSResource_Archive2_RegisteredEvent_vftable;
-	BSTSingletonSDMBase_pinstanceS_324 = 0;
+	BSTSingletonSDMBase_pinstanceS_AnimationFileListener = 0;
 }
 }   // namespace ns_AnimationFileListener_dtor
 
@@ -138,7 +479,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSTEventSink_BSResource_Archive2_RegisteredEvent_vftable[];
 extern unsigned char AnimationFileListener_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-extern void* BSTSingletonSDMBase_pinstanceS_324;
+extern void* BSTSingletonSDMBase_pinstanceS_AnimationFileListener;
 void* BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
@@ -152,7 +493,7 @@ void* AnimationFileListener_scalar_deleting_dtor(Object* apArg1, int apArg2)
     BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor(&apArg1->m48);
     BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor(&apArg1->m10);
     apArg1->m0 = BSTEventSink_BSResource_Archive2_RegisteredEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_324 = 0;
+    BSTSingletonSDMBase_pinstanceS_AnimationFileListener = 0;
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -183,7 +524,7 @@ int BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Add(void* apArg
 }   // namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Add
 
 // @f4 0x1414af370
-namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Begin_void {
+namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Begin {
 struct Page
 {
     unsigned char data[0x100];
@@ -209,7 +550,7 @@ public:
         return where;
     }
 
-    Position BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Begin_void() const;
+    Position BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Begin() const;
 
     void* owner;
     uint8_t unknown008[0x8];
@@ -219,31 +560,31 @@ public:
     unsigned char* current;
 };
 
-Position PagedBuffer::BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Begin_void() const
+Position PagedBuffer::BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Begin() const
 {
     return current == start ? Position(StartPosition(), 0) : Position(owner ? current : 0, owner);
 }
-}   // namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Begin_void
+}   // namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Begin
 
 // @f4 0x1414af3e0
 namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Clear {
-struct _1414af3e0_Item {
+struct Item {
     uint8_t data[0x8];
 };
 
-struct _1414af3e0_Page {
-    _1414af3e0_Item items[32];
-    _1414af3e0_Page* next;
+struct Page {
+    Item items[32];
+    Page* next;
 };
 
 
-struct _1414af3e0_ChunkQueue {
-    _1414af3e0_Page* head;
-    _1414af3e0_Page** tailNext;
-    _1414af3e0_Page* tail;
-    _1414af3e0_Page* freeList;
-    _1414af3e0_Item* headPtr;
-    _1414af3e0_Item* tailEnd;
+struct ChunkQueue {
+    Page* head;
+    Page** tailNext;
+    Page* tail;
+    Page* freeList;
+    Item* headPtr;
+    Item* tailEnd;
     uint32_t count;
 
     // src: reasoned name
@@ -251,21 +592,21 @@ struct _1414af3e0_ChunkQueue {
 };
 
 
-extern "C" void __fastcall BSTObjectArenaHeapAlloc_Deallocate(_1414af3e0_ChunkQueue* q, _1414af3e0_Page* page);
+extern "C" void __fastcall BSTObjectArenaHeapAlloc_Deallocate(ChunkQueue* q, Page* page);
 
 // Drains remaining items and releases or recycles queued pages.
-void _1414af3e0_ChunkQueue::Clear(bool freeChunks) {
+void ChunkQueue::Clear(bool freeChunks) {
     while (count != 0) {
         ++tailEnd;
         if (tailEnd >= head->items + 32) {
-            _1414af3e0_Page* nxt = head->next;
+            Page* nxt = head->next;
             if (head == tail) {
                 headPtr = NULL;
                 tailEnd = NULL;
                 tailNext = &head;
                 tail = NULL;
             } else {
-                tailEnd = (_1414af3e0_Item*)nxt;
+                tailEnd = (Item*)nxt;
             }
             if (freeChunks) {
                 BSTObjectArenaHeapAlloc_Deallocate(this, head);
@@ -278,14 +619,14 @@ void _1414af3e0_ChunkQueue::Clear(bool freeChunks) {
         --count;
     }
     while (head) {
-        _1414af3e0_Page* nxt = head->next;
+        Page* nxt = head->next;
         if (head == tail) {
             headPtr = NULL;
             tailEnd = NULL;
             tailNext = &head;
             tail = NULL;
         } else {
-            tailEnd = (_1414af3e0_Item*)nxt;
+            tailEnd = (Item*)nxt;
         }
         if (freeChunks) {
             BSTObjectArenaHeapAlloc_Deallocate(this, head);
@@ -301,7 +642,7 @@ void _1414af3e0_ChunkQueue::Clear(bool freeChunks) {
     tailNext = &head;
     if (freeChunks) {
         while (freeList) {
-            _1414af3e0_Page* nxt = freeList->next;
+            Page* nxt = freeList->next;
             BSTObjectArenaHeapAlloc_Deallocate(this, freeList);
             freeList = nxt;
         }
@@ -362,45 +703,45 @@ void PopFrontPage(ChunkQueue* q, bool freePages)
 }   // namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_ClearFront
 
 // @f4 0x1414af600
-namespace ns_BSTSingletonSDM_InitSDM_BSAnimationSystemUtils {
+namespace ns_BSTSingletonSDM_InitSDM_AnimationFileListener {
 // BSTSingletonSDM<AnimationFileListener,BSTSingletonSDMOpStaticBuffer>::InitSDM  // src: PDB 1.10.155
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_324;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_AnimationFileListener;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_AnimationFileListener_QBuffer_cBuffer[];
 
 extern "C" unsigned __int64 AnimationFileListener_ctor(unsigned char* pBuffer);
 
-void BSTSingletonSDM_InitSDM_BSAnimationSystemUtils(void)
+void BSTSingletonSDM_InitSDM_AnimationFileListener(void)
 {
-    if (BSTSingletonSDMBase_pinstanceS_324 == 0)
-        BSTSingletonSDMBase_pinstanceS_324 = AnimationFileListener_ctor(BSTSingletonSDMOpStaticBuffer_AnimationFileListener_QBuffer_cBuffer);
+    if (BSTSingletonSDMBase_pinstanceS_AnimationFileListener == 0)
+        BSTSingletonSDMBase_pinstanceS_AnimationFileListener = AnimationFileListener_ctor(BSTSingletonSDMOpStaticBuffer_AnimationFileListener_QBuffer_cBuffer);
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSAnimationSystemUtils
+}   // namespace ns_BSTSingletonSDM_InitSDM_AnimationFileListener
 
 // @f4 0x1414af630
-namespace ns_BSTSingletonSDMBase_InitSDM_BSAnimationSystemUtils {
+namespace ns_BSTSingletonSDMBase_InitSDM_AnimationFileListener {
 struct Singleton;
 struct SingletonSource;
-extern Singleton* BSTSingletonSDMBase_pinstanceS_324;
+extern Singleton* BSTSingletonSDMBase_pinstanceS_AnimationFileListener;
 extern SingletonSource BSTSingletonSDMOpStaticBuffer_AnimationFileListener_QBuffer_cBuffer;
 Singleton* AnimationFileListener_ctor(SingletonSource* source);
 
 // Creates the global object on first use.
-void BSTSingletonSDMBase_InitSDM_BSAnimationSystemUtils()
+void BSTSingletonSDMBase_InitSDM_AnimationFileListener()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_324)
-        BSTSingletonSDMBase_pinstanceS_324 = AnimationFileListener_ctor(&BSTSingletonSDMOpStaticBuffer_AnimationFileListener_QBuffer_cBuffer);
+    if (!BSTSingletonSDMBase_pinstanceS_AnimationFileListener)
+        BSTSingletonSDMBase_pinstanceS_AnimationFileListener = AnimationFileListener_ctor(&BSTSingletonSDMOpStaticBuffer_AnimationFileListener_QBuffer_cBuffer);
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSAnimationSystemUtils
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_AnimationFileListener
 
 // @f4 0x1414af660
-namespace ns_BSTSingletonSDM_KillSDM_BSAnimationSystemUtils {
+namespace ns_BSTSingletonSDM_KillSDM_AnimationFileListener {
 // `anonymous_namespace'::AnimationFileListener: the singleton object (destroyed through its virtual destructor).
 class Anonymous_namespace_AnimationFileListener {
 public:
     virtual ~Anonymous_namespace_AnimationFileListener();
 };
 
-extern Anonymous_namespace_AnimationFileListener* BSTSingletonSDMBase_pinstanceS_324_global;  // the singleton, constructed in a static buffer
+extern Anonymous_namespace_AnimationFileListener* BSTSingletonSDMBase_pinstanceS_AnimationFileListener_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<`anonymous_namespace'::AnimationFileListener,BSTSingletonSDMOpStaticBuffer>
 struct Anonymous_namespace_AnimationFileListenerSDM {
@@ -411,22 +752,22 @@ struct Anonymous_namespace_AnimationFileListenerSDM {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void Anonymous_namespace_AnimationFileListenerSDM::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_324_global) {
-        BSTSingletonSDMBase_pinstanceS_324_global->~Anonymous_namespace_AnimationFileListener();
-        BSTSingletonSDMBase_pinstanceS_324_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_AnimationFileListener_global) {
+        BSTSingletonSDMBase_pinstanceS_AnimationFileListener_global->~Anonymous_namespace_AnimationFileListener();
+        BSTSingletonSDMBase_pinstanceS_AnimationFileListener_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_BSAnimationSystemUtils
+}   // namespace ns_BSTSingletonSDM_KillSDM_AnimationFileListener
 
 // @f4 0x1414af690
-namespace ns_BSTSingletonSDMBase_KillSDM_BSAnimationSystemUtils {
+namespace ns_BSTSingletonSDMBase_KillSDM_AnimationFileListener {
 // `anonymous_namespace'::AnimationFileListener: the singleton object (destroyed through its virtual destructor).
 class Anonymous_namespace_AnimationFileListener {
 public:
     virtual ~Anonymous_namespace_AnimationFileListener();
 };
 
-extern Anonymous_namespace_AnimationFileListener* BSTSingletonSDMBase_pinstanceS_324_global;  // the singleton, constructed in a static buffer
+extern Anonymous_namespace_AnimationFileListener* BSTSingletonSDMBase_pinstanceS_AnimationFileListener_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<`anonymous_namespace'::AnimationFileListener,BSTSingletonSDMOpStaticBuffer<`anonymous_namespace'::AnimationFileListener>>>
 struct Anonymous_namespace_AnimationFileListenerSDMBase {
@@ -437,12 +778,12 @@ struct Anonymous_namespace_AnimationFileListenerSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void Anonymous_namespace_AnimationFileListenerSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_324_global) {
-        BSTSingletonSDMBase_pinstanceS_324_global->~Anonymous_namespace_AnimationFileListener();
-        BSTSingletonSDMBase_pinstanceS_324_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_AnimationFileListener_global) {
+        BSTSingletonSDMBase_pinstanceS_AnimationFileListener_global->~Anonymous_namespace_AnimationFileListener();
+        BSTSingletonSDMBase_pinstanceS_AnimationFileListener_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSAnimationSystemUtils
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_AnimationFileListener
 
 // @f4 0x1414af6e0
 namespace ns_AnimationFileListener_ProcessEvent {
@@ -650,7 +991,7 @@ BSEventNotifyControl AnimationFileListener::ProcessEvent(const BSResource::Archi
 }   // namespace ns_AnimationFileListener_ProcessEvent
 
 // @f4 0x1414afa20
-namespace ns_BSTObjectArena_RemoveHeadPage_BSAnimationSystemUtils {
+namespace ns_BSTObjectArena_RemoveHeadPage_SubgraphIdentifier_BSTObjectArenaHeapAlloc {
 // The page allocator of an object arena: pages from the game heap.  src: modding community (Buffout 4 PDB)
 class BSTObjectArenaHeapAlloc {
 public:
@@ -710,7 +1051,7 @@ void BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::RemoveHead
         head = next;
     }
 }
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSAnimationSystemUtils
+}   // namespace ns_BSTObjectArena_RemoveHeadPage_SubgraphIdentifier_BSTObjectArenaHeapAlloc
 
 // @f4 0x1414afaa0
 namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Reserve {
@@ -759,7 +1100,7 @@ void** BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Reserve(Slot
 }   // namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Reserve
 
 // @f4 0x1414afb60
-namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_begin_BSAnimationSystemUtils {
+namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_begin {
 struct Page
 {
     unsigned char data[0x100];
@@ -785,7 +1126,7 @@ public:
         return where;
     }
 
-    Position BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_begin_BSAnimationSystemUtils() const;
+    Position BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_begin() const;
 
     void* owner;
     uint8_t unknown008[0x8];
@@ -795,8 +1136,152 @@ public:
     unsigned char* current;
 };
 
-Position PagedBuffer::BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_begin_BSAnimationSystemUtils() const
+Position PagedBuffer::BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_begin() const
 {
     return current == start ? Position(StartPosition(), 0) : Position(owner ? current : 0, owner);
 }
-}   // namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_begin_BSAnimationSystemUtils
+}   // namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_begin
+
+// @f4 0x142adfb20
+namespace ns_init_AnimationArchiveNameS {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
+extern Setting AnimationArchiveNameS;   // INISetting "sAnimationArchiveName:Archive"
+void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
+void atexit_AnimationArchiveNameS();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the INISetting "sAnimationArchiveName:Archive": registers it with the INISettingCollection.
+// src: STRING "sAnimationArchiveName:Archive" (the key of the setting at AnimationArchiveNameS)
+void InitINISetting_sAnimationArchiveName_Archive()
+{
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(&AnimationArchiveNameS);
+    etMemContextS = uiSaved;
+    atexit_atonexit(atexit_AnimationArchiveNameS);
+}
+}   // namespace ns_init_AnimationArchiveNameS
+
+// @f4 0x142adfb80
+namespace ns_init_DLCArchiveNameSuffixS {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
+extern Setting DLCArchiveNameSuffixS;   // INISetting "sDLCArchiveNameSuffix:Archive"
+void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
+void atexit_DLCArchiveNameSuffixS();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the INISetting "sDLCArchiveNameSuffix:Archive": registers it with the INISettingCollection.
+// src: STRING "sDLCArchiveNameSuffix:Archive" (the key of the setting at DLCArchiveNameSuffixS)
+void InitINISetting_sDLCArchiveNameSuffix_Archive()
+{
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(&DLCArchiveNameSuffixS);
+    etMemContextS = uiSaved;
+    atexit_atonexit(atexit_DLCArchiveNameSuffixS);
+}
+}   // namespace ns_init_DLCArchiveNameSuffixS
+
+// @f4 0x142adfbe0
+namespace ns_init_DirectoryFileSC {
+extern unsigned char DirectoryFileSC[];
+void BSResource_ID_ctor_char_BSResourceID(void*, const char*);
+
+void init_DirectoryFileSC()
+{
+    BSResource_ID_ctor_char_BSResourceID(DirectoryFileSC, "DirList.txt");
+}
+}   // namespace ns_init_DirectoryFileSC
+
+// @f4 0x142adfc00
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSAnimationSystemUtils {
+extern unsigned char EmptyIdentifierSC_BSAnimationSystemUtils[];
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_BSAnimationSystemUtils()
+{
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSAnimationSystemUtils, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSAnimationSystemUtils
+
+// @f4 0x142bfbfd0
+namespace ns_atexit_AnimationArchiveNameS {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
+class INISettingCollection
+{
+public:
+	virtual ~INISettingCollection();
+	virtual void Add(Setting* apSetting);
+	virtual void Remove(Setting* apSetting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+extern void* AnimationArchiveNameS;
+extern unsigned char SettingT_INISettingCollection_vftable[];
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(void* apSetting);
+
+// src: STRING "sAnimationArchiveName:Archive" (the key of the setting at AnimationArchiveNameS)
+void DestroyINISetting_sAnimationArchiveName_Archive()
+{
+	AnimationArchiveNameS = SettingT_INISettingCollection_vftable;
+	SettingT_INISettingCollection_InitCollection();
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&AnimationArchiveNameS));
+	Setting_dtor(&AnimationArchiveNameS);
+}
+}   // namespace ns_atexit_AnimationArchiveNameS
+
+// @f4 0x142bfc010
+namespace ns_atexit_DLCArchiveNameSuffixS {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
+class INISettingCollection
+{
+public:
+	virtual ~INISettingCollection();
+	virtual void Add(Setting* apSetting);
+	virtual void Remove(Setting* apSetting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+extern void* DLCArchiveNameSuffixS;
+extern unsigned char SettingT_INISettingCollection_vftable[];
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(void* apSetting);
+
+// src: STRING "sDLCArchiveNameSuffix:Archive" (the key of the setting at DLCArchiveNameSuffixS)
+void DestroyINISetting_sDLCArchiveNameSuffix_Archive()
+{
+	DLCArchiveNameSuffixS = SettingT_INISettingCollection_vftable;
+	SettingT_INISettingCollection_InitCollection();
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&DLCArchiveNameSuffixS));
+	Setting_dtor(&DLCArchiveNameSuffixS);
+}
+}   // namespace ns_atexit_DLCArchiveNameSuffixS

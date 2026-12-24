@@ -65,7 +65,7 @@ namespace ns_getVtablehkaBoneAttachment {
 extern "C" const void* const hkaBoneAttachment_vftable[];
 extern void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* object, uint32_t flags);
 
-struct hkaBoneAttachment_1419b38f0
+struct LocalHkaBoneAttachment
 {
     void* vtable;
     char pad0[0x08];
@@ -77,7 +77,7 @@ struct hkaBoneAttachment_1419b38f0
 
 void* getVtablehkaBoneAttachment()
 {
-    hkaBoneAttachment_1419b38f0 obj;
+    LocalHkaBoneAttachment obj;
     obj.vtable = (void*)hkaBoneAttachment_vftable;
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(&obj.s1, 0);
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(&obj.s2, 0);

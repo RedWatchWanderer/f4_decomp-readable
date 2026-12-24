@@ -9,7 +9,7 @@ extern void* imp_Ios_base_dtor_ios_base_std_CAXPEAV12_Z;
 
 void std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_dtor(void* stream);
 
-struct StreamObject_14148c660
+struct StreamObject
 {
     void* vtable;
     int32_t unk08;
@@ -19,7 +19,7 @@ struct StreamObject_14148c660
     uint8_t unk90[0x78];
 };
 
-void std_basic_ostringstream_vbase_destructor(StreamObject_14148c660* object)
+void std_basic_ostringstream_vbase_destructor(StreamObject* object)
 {
     void* vtable = object->vtable;
     uint8_t* base = reinterpret_cast<uint8_t*>(object) + 0x88;

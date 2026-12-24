@@ -151,7 +151,7 @@ void NiTriBasedGeomData_GetStripData(NiTriBasedGeomData*)
 }   // namespace ns_NiTriBasedGeomData_GetStripData
 
 // @f4 0x141bdb120
-namespace ns_NiTriBasedGeomData_ctor_NiTriBasedGeomData {
+namespace ns_NiTriBasedGeomData_ctor_ushort {
 struct Object;
 
 struct Object
@@ -162,19 +162,19 @@ struct Object
 };
 
 extern void* NiTriBasedGeomData_vftable[];
-void NiGeometryData_ctor_NiGeometryData(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned short, unsigned int);
+void NiGeometryData_ctor_ushort(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned short, unsigned int);
 
-Object* NiTriBasedGeomData_ctor_NiTriBasedGeomData(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5, unsigned short auiArg6, unsigned int auiArg7, unsigned short auiArg8)
+Object* NiTriBasedGeomData_ctor_ushort(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5, unsigned short auiArg6, unsigned int auiArg7, unsigned short auiArg8)
 {
-	NiGeometryData_ctor_NiGeometryData(apThis, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5, (unsigned short)((unsigned short)auiArg6), (unsigned int)auiArg7);
+	NiGeometryData_ctor_ushort(apThis, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5, (unsigned short)((unsigned short)auiArg6), (unsigned int)auiArg7);
 	apThis->pVtable = NiTriBasedGeomData_vftable;
 	apThis->u70 = (unsigned short)((unsigned short)auiArg8);
 	return apThis;
 }
-}   // namespace ns_NiTriBasedGeomData_ctor_NiTriBasedGeomData
+}   // namespace ns_NiTriBasedGeomData_ctor_ushort
 
 // @f4 0x141bdb180
-namespace ns_NiTriBasedGeomData_ctor_void {
+namespace ns_NiTriBasedGeomData_ctor {
 struct Object
 {
 	void** pVtable;
@@ -182,16 +182,16 @@ struct Object
 	unsigned short u70;
 };
 extern void* NiTriBasedGeomData_vftable[];
-void NiGeometryData_ctor_void(Object* apThis);
+void NiGeometryData_ctor(Object* apThis);
 
-Object* NiTriBasedGeomData_ctor_void(Object* apThis)
+Object* NiTriBasedGeomData_ctor(Object* apThis)
 {
-	NiGeometryData_ctor_void(apThis);
+	NiGeometryData_ctor(apThis);
 	apThis->pVtable = NiTriBasedGeomData_vftable;
 	apThis->u70 = 0;
 	return apThis;
 }
-}   // namespace ns_NiTriBasedGeomData_ctor_void
+}   // namespace ns_NiTriBasedGeomData_ctor
 
 // @f4 0x141bdb1b0
 namespace ns_NiTriBasedGeomData_scalar_deleting_dtor {

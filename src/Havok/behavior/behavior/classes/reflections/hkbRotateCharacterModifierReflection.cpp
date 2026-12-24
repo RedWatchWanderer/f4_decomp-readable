@@ -69,14 +69,14 @@ void* getVtablehkbRotateCharacterModifier()
 namespace ns_init_hkbRotateCharacterModifierClass {
 extern unsigned char hkbRotateCharacterModifier_Members[];
 extern unsigned char hkbRotateCharacterModifier_Default[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char hkbRotateCharacterModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, uint32_t);
 
 void init_hkbRotateCharacterModifierClass()
 {
-    hkClass_ctor(hkbRotateCharacterModifierClass, "hkbRotateCharacterModifier", hkbModifierClass_2, 128, 0, 0, 0, 0, hkbRotateCharacterModifier_Members, 4, hkbRotateCharacterModifier_Default, 0, 0, 1);
+    hkClass_ctor(hkbRotateCharacterModifierClass, "hkbRotateCharacterModifier", hkbModifierClass, 128, 0, 0, 0, 0, hkbRotateCharacterModifier_Members, 4, hkbRotateCharacterModifier_Default, 0, 0, 1);
 }
 }   // namespace ns_init_hkbRotateCharacterModifierClass
 
@@ -88,17 +88,17 @@ extern void (*hkbRotateCharacterModifierTypeInfo_m_finishLoadedObjectFunction)()
 extern void (*hkbRotateCharacterModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbRotateCharacterModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbRotateCharacterModifierTypeInfo_m_size;
-extern char string_1586[];
-extern char string_2050[];
-void* getVtablehkbRotateCharacterModifier_hkbRotateCharacterModifierReflection();
+extern char str_hkbRotateCharacterModifier[];
+extern char str_hkbRotateCharacterModifier_2[];
+void* getVtablehkbRotateCharacterModifier();
 void finishLoadedObjecthkbRotateCharacterModifier();
 void cleanupLoadedObjecthkbRotateCharacterModifier();
 
 void init_hkbRotateCharacterModifierTypeInfo()
 {
-	void* pResult = getVtablehkbRotateCharacterModifier_hkbRotateCharacterModifierReflection();
-	hkbRotateCharacterModifierTypeInfo = string_1586;
-	hkbRotateCharacterModifierTypeInfo_m_scopedName = string_2050;
+	void* pResult = getVtablehkbRotateCharacterModifier();
+	hkbRotateCharacterModifierTypeInfo = str_hkbRotateCharacterModifier;
+	hkbRotateCharacterModifierTypeInfo_m_scopedName = str_hkbRotateCharacterModifier_2;
 	hkbRotateCharacterModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbRotateCharacterModifier;
 	hkbRotateCharacterModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbRotateCharacterModifier;
 	hkbRotateCharacterModifierTypeInfo_m_vtable = pResult;

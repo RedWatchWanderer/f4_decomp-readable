@@ -99,44 +99,44 @@ float RegionLatticeNoise(int aiX, int aiY)
 }   // namespace ns_TESRegionNoiseFunction_GetBasicNoise4
 
 // @f4 0x140293800
-namespace ns_TESRegionNoiseFunction_GetValue_NiPoint2_bool_bool {
-struct TESRegionNoiseFunction_GetValue_NiPoint2_bool_bool_Point
+namespace ns_TESRegionNoiseFunction_GetValue_NiPoint2 {
+struct TESRegionNoiseFunction_GetValue_NiPoint2_Point
 {
     float x;
     float y;
 };
 
-struct TESRegionNoiseFunction_GetValue_NiPoint2_bool_bool_Object;
-void TESRegionNoiseFunction_GetValue_float_float_bool_bool(TESRegionNoiseFunction_GetValue_NiPoint2_bool_bool_Object* object, float x, float y, bool a, bool b);
+struct TESRegionNoiseFunction_GetValue_NiPoint2_Object;
+void TESRegionNoiseFunction_GetValue_float(TESRegionNoiseFunction_GetValue_NiPoint2_Object* object, float x, float y, bool a, bool b);
 
-// Reasoned: point overload of TESRegionNoiseFunction_GetValue_float_float_bool_bool.
-struct TESRegionNoiseFunction_GetValue_NiPoint2_bool_bool_Object
+// Reasoned: point overload of TESRegionNoiseFunction_GetValue_float.
+struct TESRegionNoiseFunction_GetValue_NiPoint2_Object
 {
-    void TESRegionNoiseFunction_GetValue_NiPoint2_bool_bool(const TESRegionNoiseFunction_GetValue_NiPoint2_bool_bool_Point* point, bool a, bool b);
+    void TESRegionNoiseFunction_GetValue_NiPoint2(const TESRegionNoiseFunction_GetValue_NiPoint2_Point* point, bool a, bool b);
 };
 
-void TESRegionNoiseFunction_GetValue_NiPoint2_bool_bool_Object::TESRegionNoiseFunction_GetValue_NiPoint2_bool_bool(const TESRegionNoiseFunction_GetValue_NiPoint2_bool_bool_Point* point, bool a, bool b)
+void TESRegionNoiseFunction_GetValue_NiPoint2_Object::TESRegionNoiseFunction_GetValue_NiPoint2(const TESRegionNoiseFunction_GetValue_NiPoint2_Point* point, bool a, bool b)
 {
-    TESRegionNoiseFunction_GetValue_float_float_bool_bool(this, point->x, point->y, a, b);
+    TESRegionNoiseFunction_GetValue_float(this, point->x, point->y, a, b);
 }
-}   // namespace ns_TESRegionNoiseFunction_GetValue_NiPoint2_bool_bool
+}   // namespace ns_TESRegionNoiseFunction_GetValue_NiPoint2
 
 // @f4 0x140293830
-namespace ns_TESRegionNoiseFunction_GetValue_TESRegionPoint_bool_bool {
+namespace ns_TESRegionNoiseFunction_GetValue_TESRegionPoint {
 // src: reasoned — signature derived from the caller argument registers and the callee prologue.
-extern float TESRegionNoiseFunction_GetValue_float_float_bool_bool(void* owner, float x, float y, unsigned char flag, char mode);
+extern float TESRegionNoiseFunction_GetValue_float(void* owner, float x, float y, unsigned char flag, char mode);
 
 // Forwards the two floats at the pointed-to address and the two byte flags.  src: reasoned (Q9).
-float TESRegionNoiseFunction_GetValue_TESRegionPoint_bool_bool(void* owner, float* params, char flag, char mode)
+float TESRegionNoiseFunction_GetValue_TESRegionPoint(void* owner, float* params, char flag, char mode)
 {
     if (!params)
         return 0.0f;
-    return TESRegionNoiseFunction_GetValue_float_float_bool_bool(owner, params[0], params[1], (unsigned char)flag, mode);
+    return TESRegionNoiseFunction_GetValue_float(owner, params[0], params[1], (unsigned char)flag, mode);
 }
-}   // namespace ns_TESRegionNoiseFunction_GetValue_TESRegionPoint_bool_bool
+}   // namespace ns_TESRegionNoiseFunction_GetValue_TESRegionPoint
 
 // @f4 0x140293870
-namespace ns_TESRegionNoiseFunction_GetValue_float_float_bool_bool {
+namespace ns_TESRegionNoiseFunction_GetValue_float {
 extern "C" float TESRegionNoiseFunction_GetBasicNoise1(int x, int y);
 extern "C" float TESRegionNoiseFunction_GetBasicNoise2(int x, int y);
 extern "C" float TESRegionNoiseFunction_GetBasicNoise3(int x, int y);
@@ -371,7 +371,7 @@ float TESRegionNoiseFunction::GetValue(float x, float y, bool interpolate, bool 
     }
     return total / static_cast<float>(octaveCount);
 }
-}   // namespace ns_TESRegionNoiseFunction_GetValue_float_float_bool_bool
+}   // namespace ns_TESRegionNoiseFunction_GetValue_float
 
 // @f4 0x140294430
 namespace ns_TESRegionNoiseFunction_scalar_deleting_dtor {

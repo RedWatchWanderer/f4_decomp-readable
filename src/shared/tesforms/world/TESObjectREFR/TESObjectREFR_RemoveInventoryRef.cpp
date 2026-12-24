@@ -63,7 +63,7 @@ struct ContainerVisitor {
   BGSInventoryItem &scratch;
   FindInventoryRef &findRef;
 };
-extern BaseFormComponent *TESForm_GetFormComponent_TESForm_2(TESForm *, unsigned) throw();
+extern BaseFormComponent *TESForm_GetFormComponent_2(TESForm *, unsigned) throw();
 extern void TESContainer_ForEachContainerObject_lambda_63fc9b83(BaseFormComponent *, const ContainerVisitor &) throw();
 class BSTSmallArrayHeapAllocatorCore {
 public:
@@ -188,7 +188,7 @@ bool TESObjectREFR::RemoveInventoryRef(TESObjectREFR *apRemoveRef, TESObjectREFR
         break;
       }
     } else if (data.pObjectReference) {
-      BaseFormComponent *container = TESForm_GetFormComponent_TESForm_2(data.pObjectReference, 0x544e4343);
+      BaseFormComponent *container = TESForm_GetFormComponent_2(data.pObjectReference, 0x544e4343);
       if (container) {
         ContainerVisitor visitor = {BGSInventoryItem::GetScratchItem(), findRef};
         TESContainer_ForEachContainerObject_lambda_63fc9b83(container, visitor);

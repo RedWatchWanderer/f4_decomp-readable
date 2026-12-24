@@ -4,7 +4,7 @@
 #include <math.h>
 
 // @f4 0x141c397d0
-namespace ns_NiBSplineTransformInterpolator_Update_float_NiObjectNET_NiQuatTransform {
+namespace ns_NiBSplineTransformInterpolator_Update_NiQuatTransform {
 struct SplineVector
 {
     float x, y, z;
@@ -45,9 +45,9 @@ struct SplineWork
     void* basis;
     SplineTransform transform;
     unsigned translationHandle, rotationHandle, scaleHandle;
-    bool NiBSplineTransformInterpolator_Update_float_NiObjectNET_NiQuatTransform(float, void*, SplineTransform&);
+    bool NiBSplineTransformInterpolator_Update_NiQuatTransform(float, void*, SplineTransform&);
 };
-bool SplineWork::NiBSplineTransformInterpolator_Update_float_NiObjectNET_NiQuatTransform(float time, void*, SplineTransform& output)
+bool SplineWork::NiBSplineTransformInterpolator_Update_NiQuatTransform(float time, void*, SplineTransform& output)
 
 {
 
@@ -114,7 +114,7 @@ bool SplineWork::NiBSplineTransformInterpolator_Update_float_NiObjectNET_NiQuatT
     return true;
 
 }
-}   // namespace ns_NiBSplineTransformInterpolator_Update_float_NiObjectNET_NiQuatTransform
+}   // namespace ns_NiBSplineTransformInterpolator_Update_NiQuatTransform
 
 // @f4 0x141c39ba0
 namespace ns_NiBSplineTransformInterpolator_GetChannelPosed {

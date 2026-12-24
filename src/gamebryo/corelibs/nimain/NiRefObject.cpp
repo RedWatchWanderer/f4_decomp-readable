@@ -18,12 +18,12 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void NiRefObject_DeleteThis_void();   // NiRefObject::DeleteThis (src: CommonLibF4 NiRefObject.h, slot 01)
+    virtual void NiRefObject_DeleteThis();   // NiRefObject::DeleteThis (src: CommonLibF4 NiRefObject.h, slot 01)
 
     uint32_t refCount;   // 008
 };
 
-void NiRefObject::NiRefObject_DeleteThis_void()
+void NiRefObject::NiRefObject_DeleteThis()
 {
     delete this;
 }

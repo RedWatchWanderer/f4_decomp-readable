@@ -1,18 +1,540 @@
 // Functions of game/ai/combat/MissileProjectile in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "TESForm.h"
+#include "NiRefObject.h"
+#include "NiPoint3.h"
+#include <xmmintrin.h>
+#include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include "Setting.h"
-#include <intrin.h>
 #include <stdint.h>
-#include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
 #include "TESObjectREFR.h"
 #include <memory>
 #include "MemoryManager.h"
 #include <new>
+
+// @f4 0x140fc3090
+namespace ns_MissileProjectile_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
+
+bool MissileProjectile_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_MissileProjectile_lambda_3917b636_operator_call
+
+// @f4 0x140fc30e0
+namespace ns_MissileProjectile_lambda_4b841932_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool MissileProjectile_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_MissileProjectile_lambda_4b841932_operator_call
+
+// @f4 0x140fc3130
+namespace ns_MissileProjectile_ctor {
+// src: PC_PDB_2019 0x140fc3130
+
+class BSHandleRefObject : public NiRefObject {};
+template<class Event> class BSTEventSink { public: virtual ~BSTEventSink(); virtual int ProcessEvent(const Event&, void*); };
+struct BSActiveGraphIfInactiveEvent;
+struct BSAnimationGraphEvent;
+namespace BGSInventoryListEvent { struct Event; }
+class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
+class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
+class ActorValueOwner { public: virtual ~ActorValueOwner(); };
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject,
+    public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
+    public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder,
+    public IKeywordFormBase, public ActorValueOwner
+{
+public:
+    char pad_0060[0x110 - 0x60];
+};
+
+class Projectile : public TESObjectREFR
+{
+public:
+    Projectile();
+    char pad_0110[0x270 - 0x110];
+};
+
+class NiMatrix3 { public: NiMatrix3(const NiMatrix3& m) { _mm_store_ps(entry[0], _mm_load_ps(m.entry[0])); _mm_store_ps(entry[1], _mm_load_ps(m.entry[1])); _mm_store_ps(entry[2], _mm_load_ps(m.entry[2])); } __declspec(align(16)) float entry[3][4]; };
+class bhkNPCollisionObject;
+template<class T> class NiPointer { public: NiPointer() {} NiPointer& operator=(T* p) { m_pObject = p; return *this; } T* m_pObject; };
+enum ImpactResult { IR_NONE = 0 };
+
+extern NiMatrix3 NiMatrix3_IDENTITY;
+extern NiPoint3 NiPoint3_ZERO;
+
+inline void Assign(NiPoint3& d, const NiPoint3& s) { d.x = s.x; d.y = s.y; d.z = s.z; }
+class MissileProjectile : public Projectile
+{
+public:
+    MissileProjectile();
+    NiMatrix3 DismemberedLimbRotation;      // 0x270
+    NiPoint3 DismemberedLimbOffset;         // 0x2a0
+    NiPointer<bhkNPCollisionObject> spModelCollision; // 0x2b0
+    ImpactResult eImpactResult;             // 0x2b8
+    bool bWaitingToInitialize3D;            // 0x2bc
+    bool bDeferProcessImpale;               // 0x2bd
+};
+
+MissileProjectile::MissileProjectile()
+    : DismemberedLimbRotation(NiMatrix3_IDENTITY)
+{
+    Assign(DismemberedLimbOffset, NiPoint3_ZERO);
+    spModelCollision = 0; eImpactResult = IR_NONE; bWaitingToInitialize3D = false; bDeferProcessImpale = false;
+    cFormType = 0x42;
+}
+}   // namespace ns_MissileProjectile_ctor
+
+// @f4 0x140fc33a0
+namespace ns_MissileProjectile_dtor {
+// src: RTTI (FlameProjectile vtables: TESForm, BSHandleRefObject, event sinks, IAnimationGraphManagerHolder,
+// IKeywordFormBase, ActorValueOwner)
+struct BSActiveGraphIfInactiveEvent;
+struct BSAnimationGraphEvent;
+struct BGSInventoryListEvent { struct Event; };
+
+class TESForm
+{
+public:
+    virtual void FormSlot0() = 0;
+    char pad08[0x1a - 8];
+    uint8_t formType;                   // 0x1a
+    char pad1b[0x20 - 0x1b];
+};
+
+class BSHandleRefObject
+{
+public:
+    virtual void RefSlot0() = 0;
+    uint32_t refCount;                  // 0x28
+    uint32_t pad2c;
+};
+
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual void SinkSlot0() = 0;
+};
+
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual void HolderSlot0() = 0;
+};
+
+class IKeywordFormBase
+{
+public:
+    virtual void KeywordSlot0() = 0;
+};
+
+class ActorValueOwner
+{
+public:
+    virtual void ValueSlot0() = 0;
+};
+
+class Projectile_dtor_ : public TESForm, public BSHandleRefObject,
+    public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
+    public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder,
+    public IKeywordFormBase, public ActorValueOwner
+{
+public:
+    ~Projectile_dtor_() throw();
+    char pad60[0xe0 - 0x60];
+    void* data0e0;                      // 0xe0
+    char pade8[0x2b0 - 0xe8];
+};
+
+struct Counted
+{
+    virtual void v0();
+    virtual void Destroy();
+    volatile long refCount;             // 0x08
+};
+
+struct Settings
+{
+    char pad00[0xc0];
+    uint32_t flags;                     // 0xc0
+    bool IsBit8() const { return (flags >> 8) & 1; }
+};
+
+struct Owner
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual void Slot30();
+    virtual void Slot31();
+    virtual void Slot32();
+    virtual void Slot33();
+    virtual void Slot34();
+    virtual void Slot35();
+    virtual void Slot36();
+    virtual void Slot37();
+    virtual void Slot38();
+    virtual void Slot39();
+    virtual void Slot40();
+    virtual void Slot41();
+    virtual void Slot42();
+    virtual void Slot43();
+    virtual void Slot44();
+    virtual void Slot45();
+    virtual void Slot46();
+    virtual void Slot47();
+    virtual void Slot48();
+    virtual void Slot49();
+    virtual void Slot50();
+    virtual void Slot51();
+    virtual void Slot52();
+    virtual void Slot53();
+    virtual void Slot54();
+    virtual void Slot55();
+    virtual void Slot56();
+    virtual void Slot57();
+    virtual void Slot58();
+    virtual void Slot59();
+    virtual void Slot60();
+    virtual void Notify(void* item);    // 0x1e8
+};
+
+struct Item
+{
+    char pad00[0x28];
+    Owner* owner;             // 0x28
+};
+
+class MissileProjectile;
+extern const char FixedStrings_strPinnedLimb[];
+Settings* Projectile_GetProjectileBase(Projectile_dtor_* self) throw();
+void* TESObjectREFR_Get3D(Projectile_dtor_* self) throw();
+Item* BSUtilities_GetObjectByName(void* owner, const char* name, bool a, bool b) throw();
+void TESObjectREFR_Predestroy(Projectile_dtor_* self) throw();
+
+class MissileProjectile : public Projectile_dtor_
+{
+public:
+    virtual ~MissileProjectile() throw();
+    Counted* held;            // 0x2b0
+};
+
+MissileProjectile::~MissileProjectile() throw()
+{
+    Settings* settings = Projectile_GetProjectileBase(this);
+    if (settings->IsBit8())
+    {
+        if (TESObjectREFR_Get3D(this))
+        {
+            bool one = true;
+            Item* item = BSUtilities_GetObjectByName(TESObjectREFR_Get3D(this), FixedStrings_strPinnedLimb, one, one);
+            if (item)
+                item->owner->Notify(item);
+        }
+    }
+    TESObjectREFR_Predestroy(this);
+    Counted* p = held;
+    if (p && _InterlockedDecrement(&p->refCount) == 0)
+        p->Destroy();
+}
+}   // namespace ns_MissileProjectile_dtor
+
+// @f4 0x140fc3490
+namespace ns_MissileProjectile_IsMissileProjectile {
+class ArrowProjectile;
+
+bool MissileProjectile_IsMissileProjectile(const ArrowProjectile*)
+{
+    return true;
+}
+}   // namespace ns_MissileProjectile_IsMissileProjectile
+
+// @f4 0x140fc34a0
+namespace ns_MissileProjectile_Process3D {
+// src: RTTI (NiRTTI: a name and the parent class's RTTI)
+struct LocalNiRTTI
+{
+    const char*             name;   // 0x00
+    const LocalNiRTTI* parent; // 0x08
+};
+
+extern const LocalNiRTTI NiNode_ms_RTTI; // the RTTI the object must derive from
+
+// src: modding community (NiObject: GetRTTI is virtual slot 2)
+struct LocalNiObject
+{
+    virtual void unk00();
+    virtual void unk01();
+    virtual const LocalNiRTTI* GetRTTI() const; // slot 2
+    virtual void unk03();
+    virtual void unk04();
+    virtual void unk05();
+    virtual void unk06();
+    virtual void unk07();
+    virtual void unk08();
+    virtual void unk09();
+    virtual void unk0A();
+    virtual void unk0B();
+    virtual void unk0C();
+    virtual void unk0D();
+    virtual void unk0E();
+    virtual void unk0F();
+    virtual void unk10();
+    virtual void unk11();
+    virtual void unk12();
+    virtual void unk13();
+    virtual void unk14();
+    virtual void unk15();
+    virtual void unk16();
+    virtual void unk17();
+    virtual void unk18();
+    virtual void unk19();
+    virtual void unk1A();
+    virtual void unk1B();
+    virtual void unk1C();
+    virtual void unk1D();
+    virtual void unk1E();
+    virtual void unk1F();
+    virtual void unk20();
+    virtual void unk21();
+    virtual void unk22();
+    virtual void unk23();
+    virtual void unk24();
+    virtual void unk25();
+    virtual void unk26();
+    virtual void unk27();
+    virtual void unk28();
+    virtual void unk29();
+    virtual void unk2A();
+    virtual void unk2B();
+    virtual void unk2C();
+    virtual void Update(uint32_t flags); // slot 45
+};
+
+// The reference whose 3D is checked.
+struct Reference
+{
+    virtual void unk00();
+    virtual void unk01();
+    virtual void unk02();
+    virtual void unk03();
+    virtual void unk04();
+    virtual void unk05();
+    virtual void unk06();
+    virtual void unk07();
+    virtual void unk08();
+    virtual void unk09();
+    virtual void unk0A();
+    virtual void unk0B();
+    virtual void unk0C();
+    virtual void unk0D();
+    virtual void unk0E();
+    virtual void unk0F();
+    virtual void unk10();
+    virtual void unk11();
+    virtual void unk12();
+    virtual void unk13();
+    virtual void unk14();
+    virtual void unk15();
+    virtual void unk16();
+    virtual void unk17();
+    virtual void unk18();
+    virtual void unk19();
+    virtual void unk1A();
+    virtual void unk1B();
+    virtual void unk1C();
+    virtual void unk1D();
+    virtual void unk1E();
+    virtual void unk1F();
+    virtual void unk20();
+    virtual void unk21();
+    virtual void unk22();
+    virtual void unk23();
+    virtual void unk24();
+    virtual void unk25();
+    virtual void unk26();
+    virtual void unk27();
+    virtual void unk28();
+    virtual void unk29();
+    virtual void unk2A();
+    virtual void unk2B();
+    virtual void unk2C();
+    virtual void unk2D();
+    virtual void unk2E();
+    virtual void unk2F();
+    virtual void unk30();
+    virtual void unk31();
+    virtual void unk32();
+    virtual void unk33();
+    virtual void unk34();
+    virtual void unk35();
+    virtual void unk36();
+    virtual void unk37();
+    virtual void unk38();
+    virtual void unk39();
+    virtual void unk3A();
+    virtual void unk3B();
+    virtual void unk3C();
+    virtual void unk3D();
+    virtual void unk3E();
+    virtual void unk3F();
+    virtual void unk40();
+    virtual void unk41();
+    virtual void unk42();
+    virtual void unk43();
+    virtual void unk44();
+    virtual void unk45();
+    virtual void unk46();
+    virtual void unk47();
+    virtual void unk48();
+    virtual void unk49();
+    virtual void unk4A();
+    virtual void unk4B();
+    virtual void unk4C();
+    virtual void unk4D();
+    virtual void unk4E();
+    virtual void unk4F();
+    virtual void unk50();
+    virtual void unk51();
+    virtual void unk52();
+    virtual void unk53();
+    virtual void unk54();
+    virtual void unk55();
+    virtual void unk56();
+    virtual void unk57();
+    virtual void unk58();
+    virtual void unk59();
+    virtual void unk5A();
+    virtual void unk5B();
+    virtual void unk5C();
+    virtual void unk5D();
+    virtual void unk5E();
+    virtual void unk5F();
+    virtual void unk60();
+    virtual void unk61();
+    virtual void unk62();
+    virtual void unk63();
+    virtual void unk64();
+    virtual void unk65();
+    virtual void unk66();
+    virtual void unk67();
+    virtual void unk68();
+    virtual void unk69();
+    virtual void unk6A();
+    virtual void unk6B();
+    virtual void unk6C();
+    virtual void unk6D();
+    virtual void unk6E();
+    virtual void unk6F();
+    virtual void unk70();
+    virtual void unk71();
+    virtual void unk72();
+    virtual void unk73();
+    virtual void unk74();
+    virtual void unk75();
+    virtual void unk76();
+    virtual void unk77();
+    virtual void unk78();
+    virtual void unk79();
+    virtual void unk7A();
+    virtual void unk7B();
+    virtual void unk7C();
+    virtual void unk7D();
+    virtual void unk7E();
+    virtual void unk7F();
+    virtual void unk80();
+    virtual void unk81();
+    virtual void unk82();
+    virtual void unk83();
+    virtual void unk84();
+    virtual void unk85();
+    virtual void unk86();
+    virtual void unk87();
+    virtual void unk88();
+    virtual void unk89();
+    virtual void unk8A();
+    virtual void unk8B();
+    virtual LocalNiObject* Get3D() const; // slot 140
+
+    void MissileProjectile_Process3D();
+};
+
+// Updates the reference's 3D when it derives from the wanted class.
+void Reference::MissileProjectile_Process3D()
+{
+    LocalNiObject* object = Get3D();
+    if (object)
+    {
+        for (const LocalNiRTTI* rtti = object->GetRTTI(); rtti; rtti = rtti->parent)
+        {
+            if (rtti == &NiNode_ms_RTTI)
+            {
+                object->Update(0);
+                return;
+            }
+        }
+    }
+}
+}   // namespace ns_MissileProjectile_Process3D
 
 // @f4 0x140fc4320
 namespace ns_MissileProjectile_InitHavok {
@@ -209,14 +731,14 @@ struct Object3
 };
 
 extern "C" void Projectile_SaveGame(void*, void*);
-extern "C" void BGSSaveGameBuffer_SaveData_NiMatrix3_u_int_u_int(void*, void*, unsigned int, unsigned int);
+extern "C" void BGSSaveGameBuffer_SaveData_NiMatrix3(void*, void*, unsigned int, unsigned int);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void*, unsigned int);
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(void*, void*, unsigned int, unsigned int, unsigned int);
 
 void MissileProjectile_SaveGame(Object* apArg1, Object2* apArg2)
 {
     Projectile_SaveGame(apArg1, apArg2);
-    BGSSaveGameBuffer_SaveData_NiMatrix3_u_int_u_int(apArg2, &apArg1->m270, 0x30, 0);
+    BGSSaveGameBuffer_SaveData_NiMatrix3(apArg2, &apArg1->m270, 0x30, 0);
     unsigned int newSize = apArg2->m14 + 0xc;
     float x = apArg1->m2a0;
     float y = apArg1->m2a4;
@@ -249,7 +771,7 @@ struct ProjectileLoadState
 };
 
 void Projectile_LoadGame(Projectile* projectile, SaveStream* stream);
-void BGSLoadGameBuffer_LoadData_NiMatrix3_u_int(SaveStream* stream, void* destination, uint32_t size);
+void BGSLoadGameBuffer_LoadData_NiMatrix3(SaveStream* stream, void* destination, uint32_t size);
 void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* destination, uint32_t size, uint32_t alignment);
 
 struct Projectile
@@ -267,7 +789,7 @@ void Projectile::MissileProjectile_LoadGame(SaveStream* stream)
 {
     Projectile_LoadGame(this, stream);
     ProjectileLoadState& state = LoadState();
-    BGSLoadGameBuffer_LoadData_NiMatrix3_u_int(stream, state.stateBlock, sizeof(state.stateBlock));
+    BGSLoadGameBuffer_LoadData_NiMatrix3(stream, state.stateBlock, sizeof(state.stateBlock));
     BGSLoadGameBuffer_LoadDataEndian(stream, state.position, sizeof(state.position), sizeof(state.position[0]));
     BGSLoadGameBuffer_LoadDataEndian(stream, &state.stateFlags, sizeof(state.stateFlags), sizeof(state.stateFlags));
 }
@@ -589,7 +1111,7 @@ struct GlobalState
     uint32_t flags; // 0x360
 };
 
-extern GlobalState* pSaveLoadGame_2;
+extern GlobalState* pSaveLoadGame;
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(uint32_t& handle, TESObjectREFR*& outRef);
 
@@ -650,7 +1172,7 @@ void MissileProjectile::Initialize3D()
 
     if (eImpactResult == 2 || eImpactResult == 4)
     {
-        if (bWaitingToInitialize3D || (static_cast<uint8_t>(pSaveLoadGame_2->flags >> 1) & 1) != 0)
+        if (bWaitingToInitialize3D || (static_cast<uint8_t>(pSaveLoadGame->flags >> 1) & 1) != 0)
         {
             MakeClutter(0);
         }
@@ -659,33 +1181,33 @@ void MissileProjectile::Initialize3D()
 }   // namespace ns_MissileProjectile_Initialize3D
 
 // @f4 0x140fc6250
-namespace ns_lambda_1b581aab_operator_call {
+namespace ns_MissileProjectile_lambda_1b581aab_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_1b581aab_operator_call(Target** slot)
+int MissileProjectile_lambda_1b581aab_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_1b581aab_operator_call
+}   // namespace ns_MissileProjectile_lambda_1b581aab_operator_call
 
 // @f4 0x140fc6280
-namespace ns_lambda_f64e8a9a_operator_call {
+namespace ns_MissileProjectile_lambda_f64e8a9a_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_f64e8a9a_operator_call(Target** slot)
+int MissileProjectile_lambda_f64e8a9a_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_f64e8a9a_operator_call
+}   // namespace ns_MissileProjectile_lambda_f64e8a9a_operator_call
 
 // @f4 0x140fc6440
-namespace ns_lambda_818033a2_operator_call {
+namespace ns_MissileProjectile_lambda_818033a2_operator_call {
 // src: reasoned (a save stream with a 32-bit writer in slot 48)
 class Stream
 {
@@ -746,13 +1268,13 @@ void bhkNPCollisionObject_GetCollisionFilterInfo(Stream* stream, uint16_t* versi
 // src: reasoned
 struct Record
 {
-    int32_t lambda_818033a2_operator_call(Stream* stream);
+    int32_t MissileProjectile_lambda_818033a2_operator_call(Stream* stream);
 
     uint32_t id; // 0x00
 };
 
 // Writes the id in the high half and the stream version in the low half.
-int32_t Record::lambda_818033a2_operator_call(Stream* stream)
+int32_t Record::MissileProjectile_lambda_818033a2_operator_call(Stream* stream)
 {
     uint32_t value;
     bhkNPCollisionObject_GetCollisionFilterInfo(stream, reinterpret_cast<uint16_t*>(&value));
@@ -760,36 +1282,36 @@ int32_t Record::lambda_818033a2_operator_call(Stream* stream)
     stream->WriteUInt32(value);
     return 0;
 }
-}   // namespace ns_lambda_818033a2_operator_call
+}   // namespace ns_MissileProjectile_lambda_818033a2_operator_call
 
 // @f4 0x140fc64a0
-namespace ns_lambda_bb802312_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_MissileProjectile_lambda_bb802312_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_bb802312_operator_call(unsigned int* apValue, void** appObject)
+bool MissileProjectile_lambda_bb802312_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_bb802312_operator_call
+}   // namespace ns_MissileProjectile_lambda_bb802312_operator_call
 
 // @f4 0x140fc6520
-namespace ns_lambda_8f4f55ed_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_MissileProjectile_lambda_8f4f55ed_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_8f4f55ed_operator_call(unsigned int* apValue, void** appObject)
+bool MissileProjectile_lambda_8f4f55ed_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_8f4f55ed_operator_call
+}   // namespace ns_MissileProjectile_lambda_8f4f55ed_operator_call
 
 // @f4 0x140fc65b0
-namespace ns_lambda_4e089376_operator_call {
+namespace ns_MissileProjectile_lambda_4e089376_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -801,27 +1323,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4e089376_operator_call(void* context, Entry** item)
+bool MissileProjectile_lambda_4e089376_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4e089376_operator_call
+}   // namespace ns_MissileProjectile_lambda_4e089376_operator_call
 
 // @f4 0x140fc6600
-namespace ns_lambda_4e089376_helper_func_cdecl {
+namespace ns_MissileProjectile_lambda_4e089376_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -829,51 +1351,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4e089376_helper_func_cdecl(ManagedObject* const& object)
+bool MissileProjectile_lambda_4e089376_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4e089376_helper_func_cdecl
+}   // namespace ns_MissileProjectile_lambda_4e089376_helper_func_cdecl
 
 // @f4 0x140fc6680
-namespace ns_lambda_08daad81_operator_call {
+namespace ns_MissileProjectile_lambda_08daad81_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_08daad81_operator_call(void*, void** handle)
+bool MissileProjectile_lambda_08daad81_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_08daad81_operator_call
+}   // namespace ns_MissileProjectile_lambda_08daad81_operator_call
 
 // @f4 0x140fc66a0
-namespace ns_lambda_08daad81_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_MissileProjectile_lambda_08daad81_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_08daad81_helper_func_cdecl(void* entry)
+bool MissileProjectile_lambda_08daad81_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_08daad81_helper_func_cdecl
+}   // namespace ns_MissileProjectile_lambda_08daad81_helper_func_cdecl
 
 // @f4 0x140fc6750
-namespace ns_lambda_1bb93d4b_operator_call {
+namespace ns_MissileProjectile_lambda_1bb93d4b_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -891,28 +1413,28 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_1bb93d4b_operator_call(TypeMatcher* matcher, Form** slot)
+int MissileProjectile_lambda_1bb93d4b_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_1bb93d4b_operator_call
+}   // namespace ns_MissileProjectile_lambda_1bb93d4b_operator_call
 
 // @f4 0x140fc6790
-namespace ns_lambda_3550a7cf_operator_call {
+namespace ns_MissileProjectile_lambda_3550a7cf_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_3550a7cf_operator_call(void* apArg1)
+int MissileProjectile_lambda_3550a7cf_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_3550a7cf_operator_call
+}   // namespace ns_MissileProjectile_lambda_3550a7cf_operator_call
 
 // @f4 0x140fc67d0
-namespace ns_lambda_ef89354e_operator_call {
+namespace ns_MissileProjectile_lambda_ef89354e_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -942,14 +1464,14 @@ struct Functor
     }
 };
 
-uint32_t lambda_ef89354e_operator_call(Functor* self, Form** form)
+uint32_t MissileProjectile_lambda_ef89354e_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_ef89354e_operator_call
+}   // namespace ns_MissileProjectile_lambda_ef89354e_operator_call
 
 // @f4 0x140fc6800
-namespace ns_Find_MissileProjectile {
+namespace ns_Find_lambda_cad4cac8 {
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindDwordKeyAt20Stride60FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -962,7 +1484,7 @@ uint32_t FindDwordKeyAt20Stride60FromIndex(const BSTArrayHeapAllocator* entries,
     }
     return result;
 }
-}   // namespace ns_Find_MissileProjectile
+}   // namespace ns_Find_lambda_cad4cac8
 
 // @f4 0x140fc6a20
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_818033a2 {
@@ -986,7 +1508,7 @@ struct Node {
     unsigned short itemCount;
 };
 
-int lambda_818033a2_operator_call(Context* context, Node* node);
+int MissileProjectile_lambda_818033a2_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
 int BSVisit_TraverseScenegraphNPCollision_lambda_818033a2(Node* node, Context* context)
@@ -996,7 +1518,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_818033a2(Node* node, Context* c
     if (node) {
         Node* child = node->child;
         if (child && child->vtable->queryChild(child)) {
-            result = lambda_818033a2_operator_call(context, child);
+            result = MissileProjectile_lambda_818033a2_operator_call(context, child);
         }
         if (result == 2) {
             result = 0;
@@ -1253,70 +1775,70 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MissileProjectile
 
 // @f4 0x142ab57c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MissileProjectile {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MissileProjectile();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MissileProjectile()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MissileProjectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MissileProjectile
 
 // @f4 0x142ab57d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MissileProjectile {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MissileProjectile();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MissileProjectile()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MissileProjectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MissileProjectile
 
 // @f4 0x142ab57e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MissileProjectile {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MissileProjectile();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MissileProjectile()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MissileProjectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MissileProjectile
 
 // @f4 0x142ab57f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_4 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MissileProjectile {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_4();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MissileProjectile();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MissileProjectile()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MissileProjectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MissileProjectile
 
 // @f4 0x142ab5800
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_5 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MissileProjectile {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_5();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MissileProjectile();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MissileProjectile()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MissileProjectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MissileProjectile
 
 // @f4 0x142ab5810
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_6 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MissileProjectile {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_6();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MissileProjectile();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_6()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MissileProjectile()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_6);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MissileProjectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MissileProjectile
 
 // @f4 0x142ab5820
 namespace ns_init_DEG_15_MissileProjectile {
@@ -1356,11 +1878,11 @@ void init_DEG_45_MissileProjectile()
 // @f4 0x142ab5880
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MissileProjectile {
 extern unsigned char EmptyIdentifierSC_MissileProjectile[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_MissileProjectile()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_MissileProjectile, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MissileProjectile, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MissileProjectile
 
@@ -1488,55 +2010,55 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mis
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MissileProjectile
 
 // @f4 0x142be8a90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MissileProjectile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MissileProjectile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MissileProjectile
 
 // @f4 0x142be8aa0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MissileProjectile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MissileProjectile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MissileProjectile
 
 // @f4 0x142be8ab0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MissileProjectile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MissileProjectile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MissileProjectile
 
 // @f4 0x142be8ac0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MissileProjectile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MissileProjectile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MissileProjectile
 
 // @f4 0x142be8ad0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MissileProjectile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MissileProjectile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MissileProjectile
 
 // @f4 0x142be8ae0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MissileProjectile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MissileProjectile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MissileProjectile_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MissileProjectile

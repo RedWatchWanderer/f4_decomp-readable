@@ -283,7 +283,7 @@ public:
     float GetFireTime(const InstanceData* apData) const;
 };
 
-BGSObjectInstanceT<TESObjectWEAP> GetUnarmedWeapon_CombatFormulas(TESForm* apActorForm);
+BGSObjectInstanceT<TESObjectWEAP> GetUnarmedWeapon(TESForm* apActorForm);
 
 class CombatFormulas {
 public:
@@ -320,7 +320,7 @@ float CombatFormulas::CalcWeaponAttacksPerSecond(
     TESForm* apActorForm, const BGSObjectInstanceT<TESObjectWEAP>& arWeapon)
 {
     const BGSObjectInstanceT<TESObjectWEAP> weapon(
-        arWeapon.pObject ? arWeapon : GetUnarmedWeapon_CombatFormulas(apActorForm));
+        arWeapon.pObject ? arWeapon : GetUnarmedWeapon(apActorForm));
     const TESObjectWEAP* pWeapon = static_cast<const TESObjectWEAP*>(weapon.pObject);
     const TESObjectWEAP::InstanceData* pData =
         static_cast<const TESObjectWEAP::InstanceData*>(weapon.spInstanceData.pPtr);
@@ -410,13 +410,13 @@ struct Object
 
 struct Object3;
 
-void BGSObjectInstance_ctor_BGSObjectInstance(Object3* dest, const Object3* src);
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(Object3* dest, Object* form, InstanceData* data);
+void BGSObjectInstance_ctor(Object3* dest, const Object3* src);
+void BGSObjectInstance_ctor_TESForm(Object3* dest, Object* form, InstanceData* data);
 
 struct Object3
 {
-    Object3(const Object3& other) { BGSObjectInstance_ctor_BGSObjectInstance(this, &other); }
-    Object3(Object* form, InstanceData* data) { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, form, data); }
+    Object3(const Object3& other) { BGSObjectInstance_ctor(this, &other); }
+    Object3(Object* form, InstanceData* data) { BGSObjectInstance_ctor_TESForm(this, form, data); }
     ~Object3()
     {
         InstanceData* value = data;
@@ -587,13 +587,13 @@ struct CombatModeState {
     int32_t mode;
 };
 
-extern CombatModeState* BSTSingletonSDMBase_pinstanceS_57;
+extern CombatModeState* BSTSingletonSDMBase_pinstanceS_VATS;
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern uint32_t BGSEquipIndex_DEFAULT;
 extern void* pPlayer_2;
-extern void* BSTSingletonSDMBase_pinstanceS_85;
+extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
-extern BGSObjectInstance BGSObjectInstance_ctor_BGSObjectInstance(const EquippedItem* equippedItem);
+extern BGSObjectInstance BGSObjectInstance_ctor(const EquippedItem* equippedItem);
 extern int32_t Actor_GetCurrentAmmoCount(void* manager, uint32_t actionId);
 extern float PlayerControls_GetRightAttackLastHeldSeconds(void* controls);
 extern float PlayerControls_GetRightAttackHeldSeconds(void* controls);
@@ -604,17 +604,17 @@ extern float CombatFormulas_CalcArrowPower(float heldTime, float maxTime);
 float GetEquippedWeaponChargeProgress(const EquippedItem* equippedItem, const Actor* actor,
                                       bool useAltTimer) {
     float chargeProgress = 1.0f;
-    BGSObjectInstance instance = BGSObjectInstance_ctor_BGSObjectInstance(equippedItem);
+    BGSObjectInstance instance = BGSObjectInstance_ctor(equippedItem);
 
     if (instance.object &&
         (instance.object->weaponType == 7 || instance.GetChargeTime() > 0.0f) &&
-        BSTSingletonSDMBase_pinstanceS_57->mode != 1) {
+        BSTSingletonSDMBase_pinstanceS_VATS->mode != 1) {
         float chargeTime = instance.GetChargeTime();
         if (actor == TESObjectREFR_pPlayerRefr && instance.HasChargingAttack()) {
             chargeProgress = 0.0f;
             if (Actor_GetCurrentAmmoCount(pPlayer_2, BGSEquipIndex_DEFAULT)) {
-                float heldTime = useAltTimer ? PlayerControls_GetRightAttackLastHeldSeconds(BSTSingletonSDMBase_pinstanceS_85)
-                                             : PlayerControls_GetRightAttackHeldSeconds(BSTSingletonSDMBase_pinstanceS_85);
+                float heldTime = useAltTimer ? PlayerControls_GetRightAttackLastHeldSeconds(BSTSingletonSDMBase_pinstanceS_PlayerControls)
+                                             : PlayerControls_GetRightAttackHeldSeconds(BSTSingletonSDMBase_pinstanceS_PlayerControls);
                 if (instance.object->weaponType == 7) {
                     float maxTime =
                         CombatFormulas_CalcWeaponAnimationSpeed(pPlayer_2, &instance, equippedItem->equipIndex);
@@ -644,14 +644,14 @@ struct RefObject
 };
 
 struct Handle;
-void BGSObjectInstance_ctor_BGSObjectInstance(Handle* self, const Handle* source) throw();
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(Handle* self, void* key, int flags) throw();
+void BGSObjectInstance_ctor(Handle* self, const Handle* source) throw();
+void BGSObjectInstance_ctor_TESForm(Handle* self, void* key, int flags) throw();
 
 struct Handle
 {
     Handle() throw() {}
-    Handle(const Handle& other) throw() { BGSObjectInstance_ctor_BGSObjectInstance(this, &other); }
-    Handle(void* key, int flags) throw() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, key, flags); }
+    Handle(const Handle& other) throw() { BGSObjectInstance_ctor(this, &other); }
+    Handle(void* key, int flags) throw() { BGSObjectInstance_ctor_TESForm(this, key, flags); }
     ~Handle() throw()
     {
         RefObject* p = second;
@@ -665,13 +665,13 @@ struct Handle
 
 struct Source;
 void Actor_GetUnarmedWeapon(Source* source, Handle* out) throw();
-extern void* pDefaultUnarmedWeapon_2;
+extern void* pDefaultUnarmedWeapon;
 
-Handle GetUnarmedWeapon_CombatFormulas(Source* source)
+Handle GetUnarmedWeapon(Source* source)
 {
     Handle local;
     Actor_GetUnarmedWeapon(source, &local);
-    return local.first ? Handle(local) : Handle(pDefaultUnarmedWeapon_2, 0);
+    return local.first ? Handle(local) : Handle(pDefaultUnarmedWeapon, 0);
 }
 }   // namespace ns_GetUnarmedWeapon
 

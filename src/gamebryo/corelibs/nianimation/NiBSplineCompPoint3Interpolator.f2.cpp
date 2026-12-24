@@ -70,7 +70,7 @@ bool NiBSplineCompPoint3Interpolator::NiBSplineCompPoint3Interpolator_IsEqual(Ni
 }   // namespace ns_NiBSplineCompPoint3Interpolator_IsEqual
 
 // @f4 0x141c37a40
-namespace ns_NiBSplineCompPoint3Interpolator_Update_float_NiObjectNET_NiPoint3 {
+namespace ns_NiBSplineCompPoint3Interpolator_Update_NiPoint3 {
 struct Vec3
 {
     float x, y, z;
@@ -98,9 +98,9 @@ struct SplineEvaluationState
     float scale;
     float bias;
 
-    bool __thiscall NiBSplineCompPoint3Interpolator_Update_float_NiObjectNET_NiPoint3(float time, unsigned int unused, Vec3* out);
+    bool __thiscall NiBSplineCompPoint3Interpolator_Update_NiPoint3(float time, unsigned int unused, Vec3* out);
 };
-bool SplineEvaluationState::NiBSplineCompPoint3Interpolator_Update_float_NiObjectNET_NiPoint3(float time, unsigned int unused, Vec3* out)
+bool SplineEvaluationState::NiBSplineCompPoint3Interpolator_Update_NiPoint3(float time, unsigned int unused, Vec3* out)
 
 {
 
@@ -137,4 +137,4 @@ bool SplineEvaluationState::NiBSplineCompPoint3Interpolator_Update_float_NiObjec
     return true;
 
 }
-}   // namespace ns_NiBSplineCompPoint3Interpolator_Update_float_NiObjectNET_NiPoint3
+}   // namespace ns_NiBSplineCompPoint3Interpolator_Update_NiPoint3

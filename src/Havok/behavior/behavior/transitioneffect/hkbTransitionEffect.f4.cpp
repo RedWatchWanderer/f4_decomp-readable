@@ -86,7 +86,7 @@ hkbTransitionEffect::hkbTransitionEffect(hkbNodeType nodeType)
 
 // @f4 0x1419bdb80
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbTransitionEffect_ctor_hkbTransitionEffect {
+namespace ns_hkbTransitionEffect_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -368,5 +368,5 @@ hkbTransitionEffect::hkbTransitionEffect(const hkbTransitionEffect& te) :
     m_fromGenerator(0), m_toGenerator(0)
 {
 }
-}   // namespace ns_hkbTransitionEffect_ctor_hkbTransitionEffect
+}   // namespace ns_hkbTransitionEffect_ctor
 #pragma pop_macro("HK_FORCE_INLINE")

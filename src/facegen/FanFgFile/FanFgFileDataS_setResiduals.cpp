@@ -8,7 +8,7 @@ void operator delete(void* p)
     MemoryManager::Instance().Deallocate(p, false);
 }
 
-void fr2Assert_char_int(const char* file, unsigned int line); // fr2Assert
+void fr2Assert(const char* file, unsigned int line); // fr2Assert
 
 template <class T> class FR2MatrixVTC {
 public:
@@ -67,13 +67,13 @@ void FanFgFileDataS::setResiduals(const FR2MatrixVTC<float>& mat)
 {
     unsigned int numCtrls = mat.numRows();
     if (!(mat.numCols() > 0))
-        fr2Assert_char_int("FanFgFile.cpp", 0x2c);
+        fr2Assert("FanFgFile.cpp", 0x2c);
     if (!(numCtrls > 0))
-        fr2Assert_char_int("FanFgFile.cpp", 0x2d);
+        fr2Assert("FanFgFile.cpp", 0x2d);
 
     FR2MatrixVTC<float> posCV = concatCols(concatCols(coord[0][0], coord[0][1]), concatCols(coord[1][0], coord[1][1]));
     if (posCV.numRows() != mat.numCols())
-        fr2Assert_char_int("FanFgFile.cpp", 0x35);
+        fr2Assert("FanFgFile.cpp", 0x35);
 
     FR2MatrixVTC<float> offsetCV = mat * posCV;
 

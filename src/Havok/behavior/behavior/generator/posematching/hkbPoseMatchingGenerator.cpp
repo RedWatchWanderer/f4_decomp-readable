@@ -3,6 +3,8 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include <windows.h>
+#include <cstdint>
 
 // @f4 0x1419bc110
 namespace ns_hkMath_quadReciprocal_hkbPoseMatchingGenerator {
@@ -34,7 +36,7 @@ __m128 hkMath_quadReciprocalSquareRoot_hkbPoseMatchingGenerator(const Vector4* v
 
 // @f4 0x1419bc160
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbPoseMatchingGenerator_ctor_void {
+namespace ns_hkbPoseMatchingGenerator_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -118,18 +120,18 @@ hkbPoseMatchingGenerator::hkbPoseMatchingGenerator() :
 {
     m_worldFromModelRotation.setIdentity();
 }
-}   // namespace ns_hkbPoseMatchingGenerator_ctor_void
+}   // namespace ns_hkbPoseMatchingGenerator_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x1419bc210
-namespace ns_hkbPoseMatchingGenerator_ctor_hkbPoseMatchingGenerator {
+namespace ns_hkbPoseMatchingGenerator_ctor_2 {
 extern uint8_t hkbPoseMatchingGenerator_vftable[];
 extern void hkString_memCpy(uint64_t, uint64_t, uint64_t);
-extern void hkbBlenderGenerator_ctor_hkbBlenderGenerator(void);
+extern void hkbBlenderGenerator_ctor_2(void);
 
-uint64_t * hkbPoseMatchingGenerator_ctor_hkbPoseMatchingGenerator(uint64_t *argument1,int64_t argument2)
+uint64_t * hkbPoseMatchingGenerator_ctor(uint64_t *argument1,int64_t argument2)
 {
-  hkbBlenderGenerator_ctor_hkbBlenderGenerator();
+  hkbBlenderGenerator_ctor_2();
   *(uint64_t *)((int64_t)argument1 + 0x114) = 0xffffffffffffffff;
   *argument1 = reinterpret_cast<uint64_t>(hkbPoseMatchingGenerator_vftable);
   *(uint64_t *)((int64_t)argument1 + 0x11c) = 0;
@@ -138,7 +140,7 @@ uint64_t * hkbPoseMatchingGenerator_ctor_hkbPoseMatchingGenerator(uint64_t *argu
   hkString_memCpy((uint64_t)(argument1 + 0x1c), (uint64_t)(argument2 + 0xe0), (uint64_t)(0x31));
   return argument1;
 }
-}   // namespace ns_hkbPoseMatchingGenerator_ctor_hkbPoseMatchingGenerator
+}   // namespace ns_hkbPoseMatchingGenerator_ctor_2
 
 // @f4 0x1419bc280
 namespace ns_hkbPoseMatchingGenerator_dtor {
@@ -349,12 +351,12 @@ public:
     short m_pelvisIndex;       // 0x10e // src: PDB 1.10.155
 };
 
-extern const char string_1549[];  // "rootBoneIndex"
-extern const char string_1550[];  // "otherBoneIndex"
-extern const char string_1551[];  // "anotherBoneIndex"
-extern const char string_1552[];  // "pelvisIndex"
-extern const char string_1628[];  // "You must specify all four bone indices."
-extern const char string_1629[];  // "You must specify unique bone indices for the pose matching bones."
+extern const char str_rootBoneIndex[];  // "rootBoneIndex"
+extern const char str_otherBoneIndex[];  // "otherBoneIndex"
+extern const char str_anotherBoneIndex[];  // "anotherBoneIndex"
+extern const char str_pelvisIndex[];  // "pelvisIndex"
+extern const char str_You_must_specify_all_four_bone_indices[];  // "You must specify all four bone indices."
+extern const char str_You_must_specify_unique_bone_indices_for_2[];  // "You must specify unique bone indices for the pose matching bones."
 
 // hkbPoseMatchingGenerator::isValid  // src: PC_PDB_2019 0x1419bcbd0
 // Requires the base generator to be valid, all four bone indices to be set
@@ -368,17 +370,17 @@ bool hkbPoseMatchingGenerator_isValid(hkbPoseMatchingGenerator* self, const hkbC
     hkbVariableBindingSet* bindingSet = self->m_variableBindingSet.m_pntr;
 
     bool hasRootBone = self->m_rootBoneIndex >= 0
-        || bindingSet != nullptr && bindingSet->findBindingByMemberPath(string_1549) != nullptr;
+        || bindingSet != nullptr && bindingSet->findBindingByMemberPath(str_rootBoneIndex) != nullptr;
     bool hasOtherBone = self->m_otherBoneIndex >= 0
-        || bindingSet != nullptr && bindingSet->findBindingByMemberPath(string_1550) != nullptr;
+        || bindingSet != nullptr && bindingSet->findBindingByMemberPath(str_otherBoneIndex) != nullptr;
     bool hasAnotherBone = self->m_anotherBoneIndex >= 0
-        || bindingSet != nullptr && bindingSet->findBindingByMemberPath(string_1551) != nullptr;
+        || bindingSet != nullptr && bindingSet->findBindingByMemberPath(str_anotherBoneIndex) != nullptr;
     bool hasPelvis = self->m_pelvisIndex >= 0
-        || bindingSet != nullptr && bindingSet->findBindingByMemberPath(string_1552) != nullptr;
+        || bindingSet != nullptr && bindingSet->findBindingByMemberPath(str_pelvisIndex) != nullptr;
 
     if (hasRootBone + hasOtherBone + hasAnotherBone + hasPelvis < 4)
     {
-        errorString = string_1628;
+        errorString = str_You_must_specify_all_four_bone_indices;
         return false;
     }
 
@@ -395,7 +397,7 @@ bool hkbPoseMatchingGenerator_isValid(hkbPoseMatchingGenerator* self, const hkbC
         || rootBoneIndex != otherBoneIndex && rootBoneIndex != anotherBoneIndex && otherBoneIndex != anotherBoneIndex)
         return true;
 
-    errorString = string_1629;
+    errorString = str_You_must_specify_unique_bone_indices_for_2;
     return false;
 }
 }   // namespace ns_hkbPoseMatchingGenerator_isValid
@@ -405,7 +407,7 @@ namespace ns_hkbPoseMatchingGenerator_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbPoseMatchingGenerator_ctor_hkbPoseMatchingGenerator(uint64_t, uint64_t);
+extern void hkbPoseMatchingGenerator_ctor(uint64_t, uint64_t);
 
 void hkbPoseMatchingGenerator_cloneNode(uint64_t argument1)
 {
@@ -416,7 +418,7 @@ void hkbPoseMatchingGenerator_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbPoseMatchingGenerator_ctor_hkbPoseMatchingGenerator((uint64_t)(value1), (uint64_t)(argument1));
+  hkbPoseMatchingGenerator_ctor((uint64_t)(value1), (uint64_t)(argument1));
   return;
 }
 }   // namespace ns_hkbPoseMatchingGenerator_cloneNode
@@ -434,7 +436,7 @@ struct PoseGenerator {
     int m_startPlayingEventId;       // +0x100
 };
 
-extern void hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(EventMap* activeEvents, const void* table,
+extern void hkMapBase_insert_uint64(EventMap* activeEvents, const void* table,
                           long long index, int one);
 
 // src: PC_PDB_2019 0x1419bcda0
@@ -445,7 +447,7 @@ void hkbPoseMatchingGenerator_getActiveEvents(const PoseGenerator* self, EventMa
         return;
     }
     long long index = raw;
-    hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(activeEvents, &hkContainerHeapAllocator_s_alloc, index, 1);
+    hkMapBase_insert_uint64(activeEvents, &hkContainerHeapAllocator_s_alloc, index, 1);
 }
 }   // namespace ns_hkbPoseMatchingGenerator_getActiveEvents
 
@@ -558,3 +560,179 @@ void hkbPoseMatchingGenerator::updateSync(const hkbContext &context) {
   }
 }
 }   // namespace ns_hkbPoseMatchingGenerator_updateSync
+
+// @f4 0x1419bd640
+namespace ns_hkaPoseMatchingUtility_operator_new {
+typedef void (*Callback2V)(uint64_t, uint64_t);
+extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
+
+void hkaPoseMatchingUtility_operator_new(void)
+{
+  int64_t value1;
+
+  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x30));
+  return;
+}
+}   // namespace ns_hkaPoseMatchingUtility_operator_new
+
+// @f4 0x1419bd670
+namespace ns_hkbPoseMatchingGenerator_operator_new {
+// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+
+typedef unsigned int uint32_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
+
+class Handler
+{
+public:
+    virtual void FirstFunction();  // slot 0, not used here
+    virtual void Handle(uint32_t value);
+};
+
+struct ThreadData
+{
+    unsigned char unknown000[0x58];
+    Handler* handler;
+};
+
+void hkbPoseMatchingGenerator_operator_new(unsigned long long value)
+{
+    ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    data->handler->Handle(static_cast<uint32_t>(value));
+}
+}   // namespace ns_hkbPoseMatchingGenerator_operator_new
+
+// @f4 0x1419bd6a0
+namespace ns_hkaPoseMatchingUtility_operator_delete {
+typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
+extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
+
+void hkaPoseMatchingUtility_operator_delete(int64_t argument1)
+{
+  int64_t value1;
+
+  if (argument1 != 0) {
+    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x30));
+  }
+  return;
+}
+}   // namespace ns_hkaPoseMatchingUtility_operator_delete
+
+// @f4 0x1419bd6f0
+namespace ns_hkaPoseMatchingUtility_scalar_deleting_dtor {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
+
+struct HeapAlloc {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void Free(void* p, uint32_t size);
+};
+
+extern "C" void* hkContainerHeapAllocator_s_alloc[];
+
+struct TlsAlloc {
+    virtual void v0();
+    virtual void v1();
+    virtual void Free(void* p, uint32_t size);
+};
+
+struct TlsBlock {
+    uint8_t unk00[0x58];
+    TlsAlloc* alloc58;
+};
+
+struct hkArr {
+    void* data;
+    uint32_t size;
+    uint32_t capAndFlags;
+};
+
+hkArr* target(hkArr* self, uint32_t flags) {
+    uint32_t cap = self->capAndFlags;
+    self->size = 0;
+    if ((cap & 0x80000000u) == 0) {
+        reinterpret_cast<HeapAlloc*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(32)));
+    }
+    self->data = nullptr;
+    self->capAndFlags = 0x80000000u;
+    if (flags & 1) {
+        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        tls->alloc58->Free(self, 0x30);
+    }
+    return self;
+}
+}   // namespace ns_hkaPoseMatchingUtility_scalar_deleting_dtor
+
+// @f4 0x1419bd780
+#pragma push_macro("g_vectorfConstants")
+#pragma push_macro("hkSse_floatTwo")
+namespace ns_hkbRagdollInterface_getPoseModelSpace {
+// The SDK's constant tables have no names in the symbol map; bind them to their address placeholders.
+#define g_vectorfConstants g_vectorfConstants_2
+#define hkSse_floatTwo hkMath_hkSse_floatTwo
+// The table is declared inside namespace hkMath; give it C linkage so the placeholder name resolves.
+namespace hkMath { extern "C" __declspec(align(16)) const int hkMath_hkSse_floatTwo[4]; }
+
+class hkaSkeleton;
+class hkbPhysicsInterface;
+
+// src: Havok (class name)
+class hkbRagdollInterface : public hkReferencedObject
+{
+public:
+    virtual bool isInWorld() const;                                                 // 20
+    virtual hkbRagdollInterface* clone() const;                                     // 28
+    virtual void scaleBy(float scale);                                              // 30
+    virtual hkReferencedObject* getRigidBodyOfBone(int boneIndex) const;            // 38
+    virtual hkReferencedObject* getConstraintOfBone(int boneIndex) const;           // 40
+    virtual void updateConstraints();                                               // 48
+    virtual const hkaSkeleton* getSkeleton() const = 0;                             // 50
+    virtual void setSkeleton(hkaSkeleton* skeleton);                                // 58
+    virtual void getPoseWorldSpace(hkQsTransformf* poseWorldSpaceOut) const = 0;    // 60
+
+    hkInt16 getNumBones() const;
+    void getPoseModelSpace(hkQsTransformf* poseModelSpaceOut, const hkQsTransformf& worldFromModel) const;
+};
+
+// src: Havok (class name)
+class hkaSkeleton : public hkReferencedObject
+{
+public:
+    hkStringPtr m_name;
+    hkArray<hkInt16> m_parentIndices;
+    hkArray<int> m_bones;   // element type not needed here
+};
+
+// The game inlines getNumBones here (it is also emitted out of line).
+inline hkInt16 hkbRagdollInterface::getNumBones() const
+{
+    return (hkInt16)getSkeleton()->m_bones.getSize();
+}
+
+// src: PC_PDB_2019 0x1419bd780
+void hkbRagdollInterface::getPoseModelSpace(hkQsTransformf* poseModelSpaceOut, const hkQsTransformf& worldFromModel) const
+{
+    getPoseWorldSpace(poseModelSpaceOut);
+    const int numBones = getNumBones();
+
+    hkQsTransformf modelFromWorld;
+    modelFromWorld.setInverse(worldFromModel);
+
+    for (int i = 0; i < numBones; i++)
+    {
+        poseModelSpaceOut[i].setMul(modelFromWorld, poseModelSpaceOut[i]);
+    }
+}
+}   // namespace ns_hkbRagdollInterface_getPoseModelSpace
+#pragma pop_macro("g_vectorfConstants")
+#pragma pop_macro("hkSse_floatTwo")

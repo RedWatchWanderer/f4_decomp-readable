@@ -4,10 +4,10 @@
 #include <intrin.h>
 
 // @f4 0x14203ebb0
-namespace ns_Scaleform_Thread_ctor_SF_ThreadsWinAPI {
+namespace ns_Scaleform_Thread_ctor_ThreadState {
 // Scaleform::Thread vftables (Waitable part, AcquireInterface part)
-extern const void* const Scaleform_Thread_vftable[];
-extern const void* const Scaleform_Thread_vftable_2[];
+extern const void* const Scaleform_Thread_vftable_Waitable[];
+extern const void* const Scaleform_Thread_vftable_AcquireInterface[];
 
 namespace Scaleform
 {
@@ -62,7 +62,7 @@ namespace Scaleform
         const void* const* vfptr;
     };
 
-    // The game's Thread vftables (Scaleform_Thread_vftable / Scaleform_Thread_vftable_2) have no symbol-map names,
+    // The game's Thread vftables (Scaleform_Thread_vftable_Waitable / Scaleform_Thread_vftable_AcquireInterface) have no symbol-map names,
     // so the ctor stores them by hand.
     class __declspec(novtable) Thread : public Waitable, public AcquireInterface
     {
@@ -145,13 +145,13 @@ namespace Scaleform
 
     // src: PC_PDB_2019 0x14203ebb0
     Thread::Thread(ThreadFn threadFunction, void* userHandle, UPInt stackSize, int processor, ThreadState initialState)
-        : Waitable(1), AcquireInterface((*reinterpret_cast<const void* const**>(static_cast<Waitable*>(this)) = Scaleform_Thread_vftable, Scaleform_Thread_vftable_2))
+        : Waitable(1), AcquireInterface((*reinterpret_cast<const void* const**>(static_cast<Waitable*>(this)) = Scaleform_Thread_vftable_Waitable, Scaleform_Thread_vftable_AcquireInterface))
     {
         CreateParams params(threadFunction, userHandle, stackSize, processor, initialState);
         Init(params);
     }
 }
-}   // namespace ns_Scaleform_Thread_ctor_SF_ThreadsWinAPI
+}   // namespace ns_Scaleform_Thread_ctor_ThreadState
 
 // @f4 0x14203ef90
 namespace ns_Scaleform_ThreadList_dtor {

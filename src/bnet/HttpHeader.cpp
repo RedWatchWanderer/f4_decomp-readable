@@ -12,12 +12,12 @@ namespace ns_bnet_HttpHeader_bnet_NetString_48_1_1_bnet_NetString_4048_1_1_ctor 
 // The base part and the member's copy constructors are not bound to names yet: called by placeholder.
 struct CopyBase;
 struct CopyMember;
-void bnet_impl_detail_FixedString_ctor_9(CopyBase* apThis, const CopyBase* apOther);
-void bnet_impl_detail_FixedString_ctor_10(CopyMember* apThis, const CopyMember* apOther);
+void bnet_impl_detail_FixedString_ctor_wchar_t_48(CopyBase* apThis, const CopyBase* apOther);
+void bnet_impl_detail_FixedString_ctor_wchar_t_4048(CopyMember* apThis, const CopyMember* apOther);
 
 // The first 0x80 bytes of the object (copied by its own copy constructor).
 struct CopyBase {
-    CopyBase(const CopyBase& arOther) { bnet_impl_detail_FixedString_ctor_9(this, &arOther); }
+    CopyBase(const CopyBase& arOther) { bnet_impl_detail_FixedString_ctor_wchar_t_48(this, &arOther); }
     ~CopyBase();
 
     uint64_t uiData[16];
@@ -25,7 +25,7 @@ struct CopyBase {
 
 // The member at +0x80 (copied by its own copy constructor).
 struct CopyMember {
-    CopyMember(const CopyMember& arOther) { bnet_impl_detail_FixedString_ctor_10(this, &arOther); }
+    CopyMember(const CopyMember& arOther) { bnet_impl_detail_FixedString_ctor_wchar_t_4048(this, &arOther); }
     ~CopyMember();
 
     uint64_t uiData;

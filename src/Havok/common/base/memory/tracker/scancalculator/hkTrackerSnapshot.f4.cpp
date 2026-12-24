@@ -144,7 +144,7 @@ hkResult TrackerSnapshot::hkTrackerSnapshot_init(hkMemorySystem* memSys, hkDefau
 }   // namespace ns_hkTrackerSnapshot_init
 
 // @f4 0x141abc160
-namespace ns_hkArrayStreamWriter_ctor_hkTrackerSnapshot {
+namespace ns_hkArrayStreamWriter_ctor_hkArrayBase {
 class hkMemoryAllocator { public: virtual void v0(); };
 
 struct hkResult { int r; hkResult() : r(0) {} ~hkResult() throw() {} };
@@ -196,4 +196,4 @@ hkArrayStreamWriter::hkArrayStreamWriter(hkArrayBase<char>* arr, hkMemoryAllocat
     }
     m_arr->m_data[m_arr->m_size] = 0;
 }
-}   // namespace ns_hkArrayStreamWriter_ctor_hkTrackerSnapshot
+}   // namespace ns_hkArrayStreamWriter_ctor_hkArrayBase

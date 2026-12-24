@@ -36,7 +36,7 @@ public:
     unsigned int uiCounter;
 };
 
-extern unsigned char BSResource_REntryCache_deadbeef_3[4];
+extern unsigned char BSResource_REntryCache_deadbeef_BSAnimationDBData[4];
 
 namespace BGSCombinedCellGeometryDB
 {
@@ -140,7 +140,7 @@ namespace BSResource
     private:
         static CombinedCellDataEntry* QTombstone()
         {
-            return reinterpret_cast<CombinedCellDataEntry*>(BSResource_REntryCache_deadbeef_3);
+            return reinterpret_cast<CombinedCellDataEntry*>(BSResource_REntryCache_deadbeef_BSAnimationDBData);
         }
         void ReleaseWriteCtrl()
         {

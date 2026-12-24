@@ -15,7 +15,7 @@
 namespace ns_bnet_ChunkedUploadFlow_ctor {
 extern void *(*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
-extern void bnet_UserProvider_ctor_bnet_User(void *, const void *);
+extern void bnet_UserProvider_ctor_User(void *, const void *);
 
 struct CbBase { virtual ~CbBase() {} };
 namespace bnet {
@@ -168,11 +168,11 @@ struct SessionRef { Session* session; void* control; };
 struct WeakSession {
     void* session;
     void* control;
-    WeakSession(const SessionRef& connection) { bnet_UserProvider_ctor_bnet_User(this, &connection); }
+    WeakSession(const SessionRef& connection) { bnet_UserProvider_ctor_User(this, &connection); }
     ~WeakSession();
 };
-extern void bnet_impl_detail_FixedString_Append_BSModsManager(void*, const char*);
-extern void bnet_impl_detail_FixedString_Append_BSBNetAccountManager_5(void*, const char*);
+extern void bnet_impl_detail_FixedString_Append_char_10(void*, const char*);
+extern void bnet_impl_detail_FixedString_Append_char_96(void*, const char*);
 template<class T> struct UploadAllocator : std::allocator<T> {
     template<class U> struct rebind { typedef UploadAllocator<U> other; };
     UploadAllocator() {}
@@ -187,8 +187,8 @@ template<unsigned N> struct UploadString {
     UploadString(const char* source) : length(0) {
         text[0] = 0;
         heap.clear();
-        if (N == 10) bnet_impl_detail_FixedString_Append_BSModsManager(this, source);
-        else bnet_impl_detail_FixedString_Append_BSBNetAccountManager_5(this, source);
+        if (N == 10) bnet_impl_detail_FixedString_Append_char_10(this, source);
+        else bnet_impl_detail_FixedString_Append_char_96(this, source);
     }
     const char* data() const { return heap.capacity() ? heap.data() : text; }
 };
@@ -205,15 +205,15 @@ struct UploadHandle {
     UploadHandle();
     ~UploadHandle();
 };
-extern void bnet_AsyncOperationProxy_ctor_void(UploadHandle*);
-inline UploadHandle::UploadHandle() { bnet_AsyncOperationProxy_ctor_void(this); }
+extern void bnet_AsyncOperationProxy_ctor_2(UploadHandle*);
+inline UploadHandle::UploadHandle() { bnet_AsyncOperationProxy_ctor_2(this); }
 struct DigestState {
     unsigned digest[8];
     size_t bytes;
     unsigned char block[64];
     DigestState() { memset(this, 0, sizeof(*this)); }
 };
-extern void Sha256_Init_2(DigestState*);
+extern void Sha256_Init(DigestState*);
 class UgcChunkedUploadInitiationRequest {
 public:
     UgcChunkedUploadInitiationRequest(const void*, const void*, const char*, OptionalPlatform,
@@ -274,7 +274,7 @@ ChunkedUploadFlow::ChunkedUploadFlow(const void*, const SessionRef& connection,
     new (&hashStorage) DigestState();
     const size_t requestedBytes = maxChunk;
     chunkBytes = (std::min)(requestedBytes, totalBytes - sentBytes);
-    Sha256_Init_2(reinterpret_cast<DigestState*>(&hashStorage));
+    Sha256_Init(reinterpret_cast<DigestState*>(&hashStorage));
     const long long id = operationId;
     callback.ptr->operationId = id;
     if (chunkBytes > 0) {
@@ -449,7 +449,7 @@ struct ChunkInfo;
 
 struct Uploader
 {
-    UploadChunkRequest* bnet_impl_Memory_New_137(UploadInfo* upload, ChunkInfo* chunk, const CbBase& callback);
+    UploadChunkRequest* bnet_impl_Memory_New_UgcCancelUploadRequest(UploadInfo* upload, ChunkInfo* chunk, const CbBase& callback);
 };
 
 struct UploaderRef
@@ -492,7 +492,7 @@ void bnet::ChunkedUploadFlow::Cancel()
     std::shared_ptr<Uploader> uploader = m_uploader.bnet_UserProvider_GetUser();
     if (uploader)
     {
-        Add(HttpOwner(RequestOwner(uploader->bnet_impl_Memory_New_137(
+        Add(HttpOwner(RequestOwner(uploader->bnet_impl_Memory_New_UgcCancelUploadRequest(
             reinterpret_cast<UploadInfo*>(m_upload), reinterpret_cast<ChunkInfo*>(m_chunk),
             ChunkCallback(this, &ChunkedUploadFlow::OnCurrentUploadCancelled)))));
     }
@@ -739,7 +739,7 @@ extern void bnet_impl_Mutex_lock(Lock *);
 extern void bnet_impl_Mutex_unlock(Lock *);
 extern OwnedRequest bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(UploadRequest *);
 extern OwnedJob bnet_TransportFactory_Create(OwnedRequest &&, JobOptions);
-extern UploadRequest *bnet_impl_Memory_New_138(UploadSession *, const UploadDestination &, const char *const &, const unsigned long long &,
+extern UploadRequest *bnet_impl_Memory_New_UgcChunkUploadRequest(UploadSession *, const UploadDestination &, const char *const &, const unsigned long long &,
                                     const unsigned long long &, const unsigned char *const &, const unsigned long long &,
                                     const CbBase &);
 
@@ -805,7 +805,7 @@ unsigned long long ChunkedUploadFlow::InternalUploadNextChunk() {
                 const char *filename = name.data();
                 Completion completion(this, target);
                 job = bnet_TransportFactory_Create(
-                    bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(bnet_impl_Memory_New_138(current, destination, filename, chunkSize, chunkIndex, chunkData, chunkBytes, completion)),
+                    bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(bnet_impl_Memory_New_UgcChunkUploadRequest(current, destination, filename, chunkSize, chunkIndex, chunkData, chunkBytes, completion)),
                     JobOptions());
             } else {
                 CompleteWithError(0x2000000000003ULL, HttpResponseInfo());
@@ -823,7 +823,7 @@ unsigned long long ChunkedUploadFlow::InternalUploadNextChunk() {
 
 // @f4 0x142617be0
 namespace ns_bnet_ChunkedUploadFlow_OnChunkUploaded {
-extern const char string_2815[];
+extern const char str_08x_08x_08x_08x_08x_08x_08x_08x[];
 extern void *(*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 namespace bnet_std {
@@ -855,7 +855,7 @@ struct DigestState {
   unsigned char block[64];
 };
 extern void Sha256_Final(DigestState *, unsigned *);
-extern void bnet_impl_detail_FixedString_format_4(DigestText *, const char *, ...);
+extern void bnet_impl_detail_FixedString_format_65_1(DigestText *, const char *, ...);
 struct FixedText {
   size_t length;
   char text[512];
@@ -1024,9 +1024,9 @@ public:
 };
 typedef bnet_UgcChunkedUploadCompletionRequest_ctor_
     UgcChunkedUploadCompletionRequest;
-extern void bnet_Callback_SetStatus(UploadCallback *, const HttpResponseInfo &);
+extern void bnet_Callback_SetStatus_UgcChunkUploadResult(UploadCallback *, const HttpResponseInfo &);
 extern Owned<Job> bnet_impl_UniquePtrFactory_Create_bnet_UgcChunkUploadResult(ChunkToken *);
-extern Owned<Runnable> bnet_impl_UniquePtrFactory_StaticCast_16(const Owned<UploadCallback> &);
+extern Owned<Runnable> bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcChunkUploadResult(const Owned<UploadCallback> &);
 extern Owned<NewJob> bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(UgcChunkedUploadCompletionRequest *);
 struct JobOptions {
   void *context;
@@ -1102,18 +1102,18 @@ void ChunkedUploadFlow::OnChunkUploaded(unsigned __int64,
   sentBytes += chunkBytes;
   if (chunkIndex < chunkLimit) {
     Owned<UploadCallback> callback = factory->Create();
-    bnet_Callback_SetStatus(callback.p, info);
+    bnet_Callback_SetStatus_UgcChunkUploadResult(callback.p, info);
     DetachResult();
     token = new (bnet_impl_Memory_s_allocator(sizeof(ChunkToken)))
         ChunkToken(this, chunkIndex, chunkSize, owner);
     callback.p->Start(bnet_impl_UniquePtrFactory_Create_bnet_UgcChunkUploadResult(token));
-    Dispatch(bnet_impl_UniquePtrFactory_StaticCast_16(callback));
+    Dispatch(bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcChunkUploadResult(callback));
     return;
   }
   unsigned words[8];
   Sha256_Final(&hash, words);
   DigestText digest;
-  bnet_impl_detail_FixedString_format_4(&digest, string_2815, words[7], words[6], words[5], words[4],
+  bnet_impl_detail_FixedString_format_65_1(&digest, str_08x_08x_08x_08x_08x_08x_08x_08x, words[7], words[6], words[5], words[4],
                 words[3], words[2], words[1], words[0]);
   char *hex = digest.data();
   size_t count = digest.length / 2;
@@ -1540,7 +1540,7 @@ struct JobHandle_bnet_impl_UniquePtrFactory_StaticCast_bnet_Job_bnet_HttpTranspo
     void (*destroy)(void*);
 };
 
-void* bnet_impl_Memory_New_137(void* apUser, GlobalInfo* apGlobalInfo, unsigned __int64* apUploadId, const RetryCallback& arCallback);
+void* bnet_impl_Memory_New_UgcCancelUploadRequest(void* apUser, GlobalInfo* apGlobalInfo, unsigned __int64* apUploadId, const RetryCallback& arCallback);
 extern OwnedRequest bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(void* apRequest);
 extern OwnedJob bnet_TransportFactory_Create(OwnedRequest&& arJob, JobOptions aOptions);
 
@@ -1578,7 +1578,7 @@ void ChunkedUploadFlow::OnUploadInitiated(unsigned __int64 uiFirst, unsigned __i
             SharedUser user = m_userProvider.bnet_UserProvider_GetUser();
             if (user.pData != 0) {
                 SubmitJob(std::move(JobHandle_bnet_impl_UniquePtrFactory_StaticCast_bnet_Job_bnet_HttpTransport(bnet_TransportFactory_Create(
-                    bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(bnet_impl_Memory_New_137(user.pData, &m_globalInfo, &m_uiUploadId,
+                    bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(bnet_impl_Memory_New_UgcCancelUploadRequest(user.pData, &m_globalInfo, &m_uiUploadId,
                         RetryCallback(this, &ChunkedUploadFlow::OnUploadExistingUploadCancelled))),
                     JobOptions()))));
             } else {

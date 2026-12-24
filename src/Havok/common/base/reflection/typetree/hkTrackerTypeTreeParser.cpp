@@ -1,11 +1,13 @@
 // Functions of Havok/common/base/reflection/typetree/hkTrackerTypeTreeParser in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
 #include <new>
 #include <limits.h>
 #include <stdint.h>
 
 // @f4 0x141ac6290
-namespace ns_hkTrackerTypeTreeParser_parseType_char_hkTrackerTypeTreeCache {
+namespace ns_hkTrackerTypeTreeParser_parseType_char {
 class hkBool
 {
 public:
@@ -55,12 +57,12 @@ const hkTrackerTypeTreeNode* hkTrackerTypeTreeParser::parseType(const char* type
     }
     return node;
 }
-}   // namespace ns_hkTrackerTypeTreeParser_parseType_char_hkTrackerTypeTreeCache
+}   // namespace ns_hkTrackerTypeTreeParser_parseType_char
 
 // @f4 0x141ac6310
-namespace ns_hkTrackerTypeTreeParser_parseType_hkSubString_hkTrackerTypeTreeCache {
+namespace ns_hkTrackerTypeTreeParser_parseType_hkSubString {
 // Copies the string range [begin, end) into a NUL-terminated scratch buffer taken from the thread's LIFO allocator
-// (hkAllocateStack / hkDeallocateStack), runs hkTrackerTypeTreeParser_parseType_char_hkTrackerTypeTreeCache on it with `context`, frees the buffer and returns the
+// (hkAllocateStack / hkDeallocateStack), runs hkTrackerTypeTreeParser_parseType_char on it with `context`, frees the buffer and returns the
 // result. Real names unknown.
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
@@ -113,14 +115,14 @@ public:
 };
 
 template <class T>
-T* hkAllocateStack141ac6310(int n)
+T* LocalHkAllocateStack(int n)
 {
     hkLifoAllocator& stack = hkMemoryRouter::getInstance().stack();
     return (T*)stack.fastBlockAlloc((n * (int)sizeof(T) + 127) & ~127);
 }
 
 template <class T>
-void hkDeallocateStack141ac6310(T* p, int n)
+void LocalHkDeallocateStack(T* p, int n)
 {
     hkMemoryRouter::getInstance().stack().fastBlockFree(p, (n * (int)sizeof(T) + 127) & ~127);
 }
@@ -129,7 +131,7 @@ void hkDeallocateStack141ac6310(T* p, int n)
 void hkString_strNcpy(void* dst, const void* src, int n);
 
 struct Context;
-void* hkTrackerTypeTreeParser_parseType_char_hkTrackerTypeTreeCache(const char* text, Context* context);
+void* hkTrackerTypeTreeParser_parseType_char(const char* text, Context* context);
 
 struct StringRange
 {
@@ -137,17 +139,17 @@ struct StringRange
     const char* end;     // 08
 };
 
-void* hkTrackerTypeTreeParser_parseType_hkSubString_hkTrackerTypeTreeCache(const StringRange& range, Context* context)
+void* hkTrackerTypeTreeParser_parseType_hkSubString(const StringRange& range, Context* context)
 {
     int size = (int)(range.end - range.begin) + 1;
-    char* text = hkAllocateStack141ac6310<char>(size);
+    char* text = LocalHkAllocateStack<char>(size);
     hkString_strNcpy(text, range.begin, (int)(range.end - range.begin));
     text[(int)(range.end - range.begin)] = 0;
-    void* result = hkTrackerTypeTreeParser_parseType_char_hkTrackerTypeTreeCache(text, context);
-    hkDeallocateStack141ac6310(text, size);
+    void* result = hkTrackerTypeTreeParser_parseType_char(text, context);
+    LocalHkDeallocateStack(text, size);
     return result;
 }
-}   // namespace ns_hkTrackerTypeTreeParser_parseType_hkSubString_hkTrackerTypeTreeCache
+}   // namespace ns_hkTrackerTypeTreeParser_parseType_hkSubString
 
 // @f4 0x141ac63f0
 namespace ns_hkTrackerTypeTreeParser_parseNewType {
@@ -188,7 +190,7 @@ struct Range
 struct Owner;
 
 void hkTrackerTypeTreeParser_parseTokens(QueryResult* result, Owner* owner, List* list);
-void* hkTrackerTypeTreeParser_parseType_hkTrackerTypeTreeParser_TokenRange_hkTrackerTypeTreeCache(Range* range, void* key);
+void* hkTrackerTypeTreeParser_parseType_TokenRange(Range* range, void* key);
 
 void* hkTrackerTypeTreeParser_parseNewType(Owner* owner, void* key)
 {
@@ -200,13 +202,283 @@ void* hkTrackerTypeTreeParser_parseNewType(Owner* owner, void* key)
     Range range;
     range.current = &list.entries[0];
     range.last = list.entries + list.count - 1;
-    void* found = hkTrackerTypeTreeParser_parseType_hkTrackerTypeTreeParser_TokenRange_hkTrackerTypeTreeCache(&range, key);
+    void* found = hkTrackerTypeTreeParser_parseType_TokenRange(&range, key);
     void* result = 0;
     if (range.current == range.last)
         result = found;
     return result;
 }
 }   // namespace ns_hkTrackerTypeTreeParser_parseNewType
+
+// @f4 0x141ac64b0
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hkTrackerTypeTreeParser_parseTokens {
+// src: Havok 2013.2.0 Common/Base/Reflection/TypeTree/hkTrackerTypeTreeParser.cpp:14-172 + PC_PDB_2019 0x141ac64b0
+#ifndef HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#endif
+
+// src: Havok 2013.2.0 Common/Base/Container/SubString/hkSubString.h:18 + hkSubString.inl:16-54
+struct hkSubString
+{
+	__forceinline explicit hkSubString(const char* start, const char* end) : m_start(start), m_end(end) {}
+	__forceinline hkSubString(const hkSubString& rhs) : m_start(rhs.m_start), m_end(rhs.m_end) {}
+	__forceinline hkSubString() : m_start(0), m_end(0) {}
+	__forceinline void operator=(const hkSubString& rhs) { m_start = rhs.m_start; m_end = rhs.m_end; }
+
+	hkBool operator==(const char* rhs) const;
+
+	const char* m_start;   // 0x0
+	const char* m_end;     // 0x8
+};
+
+// src: Havok 2013.2.0 Common/Base/Reflection/TypeTree/hkTrackerTypeTreeNode.h:14
+class hkTrackerTypeTreeNode
+{
+public:
+	enum Type
+	{
+		TYPE_UNKNOWN,
+		TYPE_POINTER,
+		TYPE_REFERENCE,
+		TYPE_CLASS_TEMPLATE,
+		TYPE_INT8,
+		TYPE_INT16,
+		TYPE_INT32,
+		TYPE_INT64,
+		TYPE_UINT8,
+		TYPE_UINT16,
+		TYPE_UINT32,
+		TYPE_UINT64,
+		TYPE_FLOAT32,
+		TYPE_FLOAT64,
+		TYPE_BOOL,
+		TYPE_VOID,
+		TYPE_NAMED,
+		TYPE_ENUM,
+		TYPE_CLASS,
+		TYPE_ARRAY,
+		TYPE_INT_VALUE,
+		TYPE_END
+	};
+};
+
+// src: Havok 2013.2.0 Common/Base/Reflection/TypeTree/hkTrackerTypeTreeParser.h:28
+class hkTrackerTypeTreeParser
+{
+public:
+	typedef hkTrackerTypeTreeNode::Type Type;
+
+protected:
+	enum TokenType
+	{
+		TOKEN_REFERENCE,
+		TOKEN_POINTER,
+		TOKEN_IDENTIFIER,
+		TOKEN_CLASS,
+		TOKEN_ENUM,
+		TOKEN_BUILT_IN,
+		TOKEN_UNSIGNED,
+		TOKEN_SIGNED,
+		TOKEN_LT,
+		TOKEN_GT,
+		TOKEN_COMMA,
+		TOKEN_TERMINATOR,
+		TOKEN_OPEN_SQUARE,
+		TOKEN_CLOSE_SQUARE,
+		TOKEN_INT_VALUE
+	};
+
+	struct Token
+	{
+		TokenType m_token;                         // 0x0
+		hkTrackerTypeTreeNode::Type m_builtInType; // 0x4
+		hkSubString m_string;                      // 0x8
+	};
+
+	struct TokenContainer
+	{
+		void addToken(TokenType tokenType, const hkSubString& string = hkSubString(), hkTrackerTypeTreeNode::Type builtInType = hkTrackerTypeTreeNode::TYPE_UNKNOWN)
+		{
+			Token& token = m_tokens[m_numTokens++];
+			token.m_token = tokenType;
+			token.m_string = string;
+			token.m_builtInType = builtInType;
+		}
+
+		enum { MAX_TOKENS = 64 };
+
+		int m_numTokens;                 // 0x0
+		Token m_tokens[MAX_TOKENS];      // 0x8
+	};
+
+	static hkBool __cdecl _parseTokens(const hkSubString& str, TokenContainer& container);
+	__forceinline static hkBool __cdecl _isLetter(char c)
+	{
+		return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
+	}
+	__forceinline static hkBool __cdecl _isDigit(char c)
+	{
+		return (c >= '0' && c <= '9');
+	}
+	static hkTrackerTypeTreeNode::Type __cdecl _calcBuiltInType(const hkSubString& subString);
+};
+
+// src: Havok 2013.2.0 Common/Base/Reflection/TypeTree/hkTrackerTypeTreeParser.cpp:14-172
+hkBool __cdecl hkTrackerTypeTreeParser::_parseTokens(const hkSubString& str, TokenContainer& container)
+{
+	const char* cur = str.m_start;
+	const char* end = str.m_end;
+
+	while (cur < end)
+	{
+		const char c = *cur++;
+		switch (c)
+		{
+			case '[':
+			{
+				container.addToken(TOKEN_OPEN_SQUARE);
+				break;
+			}
+			case ']':
+			{
+				container.addToken(TOKEN_CLOSE_SQUARE);
+				break;
+			}
+			case ',':
+			{
+				container.addToken(TOKEN_COMMA);
+				break;
+			}
+			case '<':
+			{
+				container.addToken(TOKEN_LT);
+				break;
+			}
+			case '>':
+			{
+				container.addToken(TOKEN_GT);
+				break;
+			}
+			case '*':
+			{
+				container.addToken(TOKEN_POINTER);
+				break;
+			}
+			case '&':
+			{
+				container.addToken(TOKEN_REFERENCE);
+				break;
+			}
+			case ' ':
+			{
+				break;
+			}
+			case '(':
+			{
+				// a function or method pointer: skip to the matching ')'
+				hkUint8 counter = 1;
+				while (cur < end && counter != 0)
+				{
+					if (*cur == '(')
+					{
+						++counter;
+					}
+					else if (*cur == ')')
+					{
+						--counter;
+					}
+					++cur;
+				}
+				break;
+			}
+			default:
+			{
+				if (c == '-' || _isDigit(c))
+				{
+					const char* start = cur - 1;
+					while (cur < end && _isDigit(*cur)) cur++;
+
+					container.addToken(TOKEN_INT_VALUE, hkSubString(start, cur));
+					break;
+				}
+
+				if (c == '`')
+				{
+					// `anonymous namespace' opens with a backtick and closes with a single quote
+					while (cur < end && (*cur) != '\'') { cur++; }
+					if (cur[0] == '\'')
+						cur++;
+					break;
+				}
+
+				if (_isLetter(c) || c == '_' || c == ':')
+				{
+					const char* start = cur - 1;
+					while (cur < end &&
+						(_isLetter(*cur) || _isDigit(*cur) || *cur == ':' || *cur == '_'))
+					{
+						cur++;
+					}
+
+					// strip a leading ::
+					if ((cur - start) > 2 && start[0] == ':' && start[1] == ':')
+					{
+						start += 2;
+					}
+
+					hkSubString ident(start, cur);
+
+					if (ident == "const")
+					{
+						break;
+					}
+					if (ident == "restrict")
+					{
+						break;
+					}
+					if (ident == "enum")
+					{
+						container.addToken(TOKEN_ENUM, ident);
+						break;
+					}
+					if (ident == "struct" || ident == "class")
+					{
+						container.addToken(TOKEN_CLASS, ident);
+						break;
+					}
+					if (ident == "unsigned")
+					{
+						container.addToken(TOKEN_UNSIGNED);
+						break;
+					}
+					if (ident == "signed")
+					{
+						container.addToken(TOKEN_SIGNED);
+						break;
+					}
+
+					Type builtInType = _calcBuiltInType(ident);
+					if (builtInType != hkTrackerTypeTreeNode::TYPE_UNKNOWN)
+					{
+						container.addToken(TOKEN_BUILT_IN, ident, builtInType);
+						break;
+					}
+					container.addToken(TOKEN_IDENTIFIER, ident);
+					break;
+				}
+
+				// unknown character
+				return false;
+			}
+		}
+	}
+
+	container.addToken(TOKEN_TERMINATOR);
+	return true;
+}
+}   // namespace ns_hkTrackerTypeTreeParser_parseTokens
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141ac69a0
 namespace ns_hkTrackerTypeTreeParser_calcBuiltInType {
@@ -463,7 +735,7 @@ void Array::hkArrayBase_hkTrackerTypeTreeNode_pushBack(Allocator& allocator, con
 }   // namespace ns_hkArrayBase_hkTrackerTypeTreeNode_pushBack
 
 // @f4 0x141ac77c0
-namespace ns_hkArray_clearAndDeallocate_hkTrackerTypeTreeParser {
+namespace ns_hkArray_clearAndDeallocate_hkTrackerTypeTreeNode {
 struct PhysicsAllocator
 {
     virtual void* Allocate(int32_t bytes);
@@ -480,10 +752,10 @@ struct HandleArray
     int32_t count;
     int32_t capacityAndFlags;
 
-    void hkArray_clearAndDeallocate_hkTrackerTypeTreeParser();
+    void hkArray_clearAndDeallocate_hkTrackerTypeTreeNode();
 };
 
-void HandleArray::hkArray_clearAndDeallocate_hkTrackerTypeTreeParser()
+void HandleArray::hkArray_clearAndDeallocate_hkTrackerTypeTreeNode()
 {
     const int32_t capacity = capacityAndFlags;
     count = 0;
@@ -495,7 +767,7 @@ void HandleArray::hkArray_clearAndDeallocate_hkTrackerTypeTreeParser()
     entries = 0;
     capacityAndFlags = INT_MIN;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hkTrackerTypeTreeParser
+}   // namespace ns_hkArray_clearAndDeallocate_hkTrackerTypeTreeNode
 
 // @f4 0x141ac7850
 namespace ns_hkArray_hkTrackerTypeTreeNode_hkContainerTempAllocator_pushBack {

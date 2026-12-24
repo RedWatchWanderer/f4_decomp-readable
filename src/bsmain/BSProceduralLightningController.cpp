@@ -6,6 +6,9 @@
 #include <stdint.h>
 #include <string.h>
 #include <new>
+#include "BSSpinLock.h"
+#include <windows.h>
+#include "NiPoint3.h"
 #include "Setting.h"
 #include <stdlib.h>
 
@@ -13,7 +16,7 @@
 namespace ns_BSProceduralLightningController_CreateClone {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
@@ -25,8 +28,8 @@ public:
 
 struct ScopedMemoryContext_141cf5110
 {
-    explicit ScopedMemoryContext_141cf5110(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext_141cf5110() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext_141cf5110(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext_141cf5110() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -687,7 +690,7 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 extern "C" void* BSProceduralLightningController_ctor(void* obj);
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
 
 struct AutoTag_141cf5670 {
@@ -695,13 +698,13 @@ struct AutoTag_141cf5670 {
 
     AutoTag_141cf5670(uint32_t v)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = v;
+        prev = etMemContextS;
+        etMemContextS = v;
     }
 
     ~AutoTag_141cf5670()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -977,8 +980,8 @@ void MemoryManager_UpdateInitState(void* heap, int* state);
 void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 void* AllocateDefaultAlignedBytes(size_t size);
 
-void* NiBlendFloatInterpolator_ctor_bool_float_u_char(void* memory, uint8_t flag, float value, uint8_t flag2);
-void* NiBlendBoolInterpolator_ctor_bool_float_u_char(void* memory, uint8_t flag, float value, uint8_t flag2);
+void* NiBlendFloatInterpolator_ctor_bool(void* memory, uint8_t flag, float value, uint8_t flag2);
+void* NiBlendBoolInterpolator_ctor_bool(void* memory, uint8_t flag, float value, uint8_t flag2);
 
 void* BSProceduralLightningController_CreateBlendInterpolator(void* context, uint16_t type, uint8_t flag, void* unused, float value, uint8_t flag2)
 {
@@ -988,14 +991,14 @@ void* BSProceduralLightningController_CreateBlendInterpolator(void* context, uin
             if (kind <= 8) {
                 void* memory = AllocateDefaultAlignedBytes(0x50);
                 if (memory)
-                    return NiBlendFloatInterpolator_ctor_bool_float_u_char(memory, flag, value, flag2);
+                    return NiBlendFloatInterpolator_ctor_bool(memory, flag, value, flag2);
             }
         } else {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
             if (memory)
-                return NiBlendBoolInterpolator_ctor_bool_float_u_char(memory, flag, value, flag2);
+                return NiBlendBoolInterpolator_ctor_bool(memory, flag, value, flag2);
         }
     }
     return 0;
@@ -1071,7 +1074,7 @@ struct vc3 {
     virtual void s1();
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(__int64, __int64, int);
+void BSCRC32_GenerateCRC_uint64(__int64, __int64, int);
 void NiTimeController_ProcessClone();
 
 struct Hold16 { __int64 p; __int64 q; };
@@ -1132,7 +1135,7 @@ void BSProceduralLightningController_ProcessClone(__int64 a0, __int64 a1)
     v1038 = (__int64)((__int64)&v_lh0);
     v1039 = (unsigned int)((unsigned int)0);
     v1040 = (__int64)(v1006);
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int((__int64)(v1038), (__int64)(v1040), (int)((int)(v1039)));
+    BSCRC32_GenerateCRC_uint64((__int64)(v1038), (__int64)(v1040), (int)((int)(v1039)));
     v1054 = (__int64)(*(__int64*)((char*)(v1005) + 40));
     if (v1054 != (__int64)0) {
         v1055 = (unsigned int)(*(int*)((char*)(v1005) + 12));
@@ -1145,11 +1148,11 @@ void BSProceduralLightningController_ProcessClone(__int64 a0, __int64 a1)
         v1060 = (__int64)(v1054 + t10);
         if (v1060 != (__int64)0) {
             if ((__int64)*(__int64*)((char*)(v1060) + 16) != v1021) {
-                L141cf6094:;
+                LocalL:;
                 if ((__int64)*(__int64*)((char*)(v1060)) != v1006) {
                     v1060 = (__int64)(*(__int64*)((char*)(v1060) + 16));
-                    if (v1060 == (__int64)0) goto L141cf6167;
-                    if (v1060 != (__int64)*(__int64*)((char*)(v1005) + 24)) goto L141cf6094;
+                    if (v1060 == (__int64)0) goto LCopy;
+                    if (v1060 != (__int64)*(__int64*)((char*)(v1005) + 24)) goto LocalL;
                     return;
                 }
                 if (hold16(v1060).p != (__int64)0) {
@@ -1209,7 +1212,7 @@ void BSProceduralLightningController_ProcessClone(__int64 a0, __int64 a1)
             }
         }
     }
-    L141cf6167:;
+    LCopy:;
     return;
 }
 }   // namespace ns_BSProceduralLightningController_ProcessClone
@@ -1231,13 +1234,13 @@ class NiAVObject;
 class NiNode;
 
 // The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -1278,12 +1281,12 @@ namespace
     };
 }
 
-extern Jobber* BSTSingletonSDMBase_pinstanceS_350;   // BSTSingletonSDM<Jobber>::pinstanceS
+extern Jobber* BSTSingletonSDMBase_pinstanceS_Jobber;   // BSTSingletonSDM<Jobber>::pinstanceS
 extern char BSTSingletonSDMOpStaticBuffer_Jobber_QBuffer_cBuffer[];    // its static buffer (cBuffer)
 
 class NiAVObject;
-extern void (*QueueRemoveGeom_NiAVObject)(NiAVObject*);           // QueueRemoveGeom
-extern void (*QueueAddGeom_NiAVObject_NiNode)(NiAVObject*, NiNode*);  // QueueAddGeom
+extern void (*QueueRemoveGeom)(NiAVObject*);           // QueueRemoveGeom
+extern void (*QueueAddGeom)(NiAVObject*, NiNode*);  // QueueAddGeom
 
 // src: PC_PDB_2019 (BSProceduralLightningController, reduced)
 class BSProceduralLightningController
@@ -1295,14 +1298,14 @@ public:
 // src: PC_PDB_2019 0x141cf6190
 void BSProceduralLightningController::InitSDM(void (*aRemoveFunc)(NiAVObject*), void (*aAddFunc)(NiAVObject*, NiNode*))
 {
-    QueueRemoveGeom_NiAVObject = aRemoveFunc;
-    QueueAddGeom_NiAVObject_NiNode = aAddFunc;
+    QueueRemoveGeom = aRemoveFunc;
+    QueueAddGeom = aAddFunc;
     MemoryContextScope scope(0x5c);
-    Jobber* pJobber = BSTSingletonSDMBase_pinstanceS_350;
+    Jobber* pJobber = BSTSingletonSDMBase_pinstanceS_Jobber;
     if (!pJobber)
     {
         pJobber = new (BSTSingletonSDMOpStaticBuffer_Jobber_QBuffer_cBuffer) Jobber();
-        BSTSingletonSDMBase_pinstanceS_350 = pJobber;
+        BSTSingletonSDMBase_pinstanceS_Jobber = pJobber;
     }
     pJobber->Initialize(BSFixedString("BSProceduralLightningController0"), BSFixedString("BSProceduralLightningController1"), 1, 2, true);
 }
@@ -1311,30 +1314,30 @@ void BSProceduralLightningController::InitSDM(void (*aRemoveFunc)(NiAVObject*), 
 // @f4 0x141cf6280
 namespace ns_BSProceduralLightningController_KillSDM {
 extern "C" void BSTaskJobber_Shutdown(void* self);
-extern "C" void* BSTSingletonSDMBase_pinstanceS_350;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_Jobber;
 
 extern "C" void BSProceduralLightningController_KillSDM()
 {
-    BSTaskJobber_Shutdown(BSTSingletonSDMBase_pinstanceS_350);
-    void* obj = BSTSingletonSDMBase_pinstanceS_350;
+    BSTaskJobber_Shutdown(BSTSingletonSDMBase_pinstanceS_Jobber);
+    void* obj = BSTSingletonSDMBase_pinstanceS_Jobber;
     if (obj != nullptr) {
         void** vtable = *reinterpret_cast<void***>(obj);
         typedef void (*DestroyFunc)(void*, uint32_t);
         DestroyFunc destroy = reinterpret_cast<DestroyFunc>(vtable[0]);
         destroy(obj, 0);
-        BSTSingletonSDMBase_pinstanceS_350 = nullptr;
+        BSTSingletonSDMBase_pinstanceS_Jobber = nullptr;
     }
 }
 }   // namespace ns_BSProceduralLightningController_KillSDM
 
 // @f4 0x141cf62c0
 namespace ns_BSProceduralLightningController_Flush {
-extern void* BSTSingletonSDMBase_pinstanceS_350;
+extern void* BSTSingletonSDMBase_pinstanceS_Jobber;
 void BSTaskJobber_Flush(void*);
 
 void BSProceduralLightningController_Flush()
 {
-    BSTaskJobber_Flush(BSTSingletonSDMBase_pinstanceS_350);
+    BSTaskJobber_Flush(BSTSingletonSDMBase_pinstanceS_Jobber);
 }
 }   // namespace ns_BSProceduralLightningController_Flush
 
@@ -1572,7 +1575,7 @@ void* Owner::BSProceduralLightningController_GetPropertyHolder()
 namespace ns_BSProceduralLightningController_AddTasklet {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern void* BSTSingletonSDMBase_pinstanceS_350;
+extern void* BSTSingletonSDMBase_pinstanceS_Jobber;
 
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
@@ -1637,7 +1640,7 @@ void BSProceduralLightningController_AddTasklet(Owner* owner)
         Created_BSProceduralLightningTasklet_ctor* object = new Created_BSProceduralLightningTasklet_ctor(owner->first, owner->second);
         owner->created = object;
         object->IncRef();
-        BSTaskJobber_AttachTask(BSTSingletonSDMBase_pinstanceS_350, object);
+        BSTaskJobber_AttachTask(BSTSingletonSDMBase_pinstanceS_Jobber, object);
     }
 }
 }   // namespace ns_BSProceduralLightningController_AddTasklet
@@ -1691,7 +1694,7 @@ void CreateNS_BSProceduralLightningController_Create(void)
 }   // namespace ns_CreateNS_BSProceduralLightningController_Create
 
 // @f4 0x141cf6680
-namespace ns_lambda_97a38d9a_operator_call {
+namespace ns_BSProceduralLightningController_lambda_97a38d9a_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -1702,46 +1705,46 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_23;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
-void BSResource_Streamer_RescheduleEntry_TES_2(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_97a38d9a_operator_call(HandleOwner* owner, void** handle)
+bool BSProceduralLightningController_lambda_97a38d9a_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_TES_2((char*)BSTSingletonSDMBase_pinstanceS_23 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_97a38d9a_operator_call
+}   // namespace ns_BSProceduralLightningController_lambda_97a38d9a_operator_call
 
 // @f4 0x141cf6710
-namespace ns_lambda_c31ab85c_operator_call {
+namespace ns_BSProceduralLightningController_lambda_c31ab85c_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_c31ab85c_operator_call(void*, void** handle)
+bool BSProceduralLightningController_lambda_c31ab85c_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_c31ab85c_operator_call
+}   // namespace ns_BSProceduralLightningController_lambda_c31ab85c_operator_call
 
 // @f4 0x141cf6730
-namespace ns_lambda_c31ab85c_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSProceduralLightningController_lambda_c31ab85c_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_c31ab85c_helper_func_cdecl(void* apArg)
+bool BSProceduralLightningController_lambda_c31ab85c_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_c31ab85c_helper_func_cdecl
+}   // namespace ns_BSProceduralLightningController_lambda_c31ab85c_helper_func_cdecl
 
 // @f4 0x141cf6760
 namespace ns_BSTArray_BSTEventSink_BSProceduralGeomEvent_BSTArrayHeapAllocator_ctor {
@@ -1760,20 +1763,20 @@ void* BSTArray_BSTEventSink_BSProceduralGeomEvent_BSTArrayHeapAllocator_ctor(voi
 }   // namespace ns_BSTArray_BSTEventSink_BSProceduralGeomEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141cf6780
-namespace ns_BSTArray_ctor_BSProceduralLightningController {
+namespace ns_BSTArray_ctor_BSProceduralGeometry {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
 }
 
-// BSTArray_ctor_BSProceduralLightningController: construct the array allocator and base, then return it.
-void* BSTArray_ctor_BSProceduralLightningController(void* array)
+// BSTArray_ctor_BSProceduralGeometry: construct the array allocator and base, then return it.
+void* BSTArray_ctor_BSProceduralGeometry(void* array)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ctor_BSProceduralLightningController
+}   // namespace ns_BSTArray_ctor_BSProceduralGeometry
 
 // @f4 0x141cf67c0
 namespace ns_BSTEventSource_BSProceduralGeomEvent_ctor {
@@ -1881,7 +1884,7 @@ struct NiPoint3 {
 };
 
 // The point (0, 0, 0).  src: reasoned (.data)
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 
 namespace BSProceduralGeometry {
 namespace Lightning {
@@ -1904,7 +1907,7 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-Instance::Instance() : seed(0), start(0), end(0), geometry(0), shader(0), effect(0), offset(NiPoint3_ZERO_2), age(0), alive(true)
+Instance::Instance() : seed(0), start(0), end(0), geometry(0), shader(0), effect(0), offset(NiPoint3_ZERO), age(0), alive(true)
 {
 }
 }
@@ -1915,7 +1918,7 @@ Instance::Instance() : seed(0), start(0), end(0), geometry(0), shader(0), effect
 namespace ns_Jobber_ctor {
 extern "C" void BSTaskJobber_ctor(void* self, uint32_t first, uint32_t second);
 extern "C" uint8_t Jobber_vftable[];
-extern "C" void* BSTSingletonSDMBase_pinstanceS_350;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_Jobber;
 
 // The jobber object.  src: reasoned name
 struct Jobber
@@ -1932,9 +1935,9 @@ Jobber* Jobber_ctor(Jobber* self)
 
     uint8_t* base = self->m_auBase58;
     if (base)
-        BSTSingletonSDMBase_pinstanceS_350 = base - 0x58;
+        BSTSingletonSDMBase_pinstanceS_Jobber = base - 0x58;
     else
-        BSTSingletonSDMBase_pinstanceS_350 = NULL;
+        BSTSingletonSDMBase_pinstanceS_Jobber = NULL;
 
     self->m_pVtable = Jobber_vftable;
     return self;
@@ -1967,7 +1970,7 @@ void BSTEventSinkBSProceduralGeomEventPtrArray::BSTArray_BSTEventSink_BSProcedur
 }   // namespace ns_BSTArray_BSTEventSink_BSProceduralGeomEvent_BSTArrayHeapAllocator_dtor
 
 // @f4 0x141cf6af0
-namespace ns_BSTArray_dtor_BSProceduralLightningController {
+namespace ns_BSTArray_dtor_BSProceduralGeometry {
 struct BSProceduralGeometry_Lightning_Instance_BranchInfo;  // BSProceduralGeometry::Lightning::Instance::BranchInfo
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -1976,11 +1979,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator>
 struct BSProceduralGeometry_Lightning_Instance_BranchInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BSProceduralLightningController();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BSProceduralGeometry();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSProceduralGeometry_Lightning_Instance_BranchInfoArray::BSTArray_dtor_BSProceduralLightningController()
+void BSProceduralGeometry_Lightning_Instance_BranchInfoArray::BSTArray_dtor_BSProceduralGeometry()
 {
     if (data) {
         Deallocate();
@@ -1989,7 +1992,7 @@ void BSProceduralGeometry_Lightning_Instance_BranchInfoArray::BSTArray_dtor_BSPr
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_BSProceduralLightningController
+}   // namespace ns_BSTArray_dtor_BSProceduralGeometry
 
 // @f4 0x141cf6b50
 namespace ns_BSTEventSource_BSProceduralGeomEvent_dtor {
@@ -2084,7 +2087,7 @@ void ArrayOwner::BSProceduralGeometry_Lightning_Instance_dtor()
 }   // namespace ns_BSProceduralGeometry_Lightning_Instance_dtor
 
 // @f4 0x141cf6d20
-namespace ns_NiPointer_BSDynamicTriShape_operator_assign_NiPointer_BSDynamicTriShape {
+namespace ns_NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController {
 class OwnedRef {
 public:
     virtual ~OwnedRef();
@@ -2093,7 +2096,7 @@ public:
 };
 
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSDynamicTriShape_operator_assign_NiPointer_BSDynamicTriShape(OwnedRef** destination, OwnedRef* const* source) {
+OwnedRef** NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
     auto previous = *destination;
     if (previous != next) {
@@ -2107,10 +2110,10 @@ OwnedRef** NiPointer_BSDynamicTriShape_operator_assign_NiPointer_BSDynamicTriSha
     }
     return destination;
 }
-}   // namespace ns_NiPointer_BSDynamicTriShape_operator_assign_NiPointer_BSDynamicTriShape
+}   // namespace ns_NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController
 
 // @f4 0x141cf6d60
-namespace ns_NiPointer_BSDynamicTriShape_operator_assign_BSDynamicTriShape {
+namespace ns_NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -2126,7 +2129,7 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSDynamicTriShape_operator_assign_BSDynamicTriShape(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController_2(RefCell42a* self, RefCounted42a* next)
 {
     RefCounted42a* prev = self->held;
 
@@ -2144,10 +2147,10 @@ RefCell42a* NiPointer_BSDynamicTriShape_operator_assign_BSDynamicTriShape(RefCel
 
     return self;
 }
-}   // namespace ns_NiPointer_BSDynamicTriShape_operator_assign_BSDynamicTriShape
+}   // namespace ns_NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController_2
 
 // @f4 0x141cf6da0
-namespace ns_NiPointer_NiShadeProperty_operator_assign_NiPointer_NiShadeProperty {
+namespace ns_NiPointer_NiShadeProperty_operator_assign_BSProceduralLightningController {
 class OwnedRef {
 public:
     virtual ~OwnedRef();
@@ -2156,7 +2159,7 @@ public:
 };
 
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiShadeProperty_operator_assign_NiPointer_NiShadeProperty(OwnedRef** destination, OwnedRef* const* source) {
+OwnedRef** NiPointer_NiShadeProperty_operator_assign_BSProceduralLightningController(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
     auto previous = *destination;
     if (previous != next) {
@@ -2170,7 +2173,7 @@ OwnedRef** NiPointer_NiShadeProperty_operator_assign_NiPointer_NiShadeProperty(O
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiShadeProperty_operator_assign_NiPointer_NiShadeProperty
+}   // namespace ns_NiPointer_NiShadeProperty_operator_assign_BSProceduralLightningController
 
 // @f4 0x141cf6e60
 namespace ns_BSProceduralLightningController_scalar_deleting_dtor {
@@ -2222,14 +2225,14 @@ void* BSProceduralLightningTasklet_scalar_deleting_dtor(void* apArg1, int apArg2
 namespace ns_Jobber_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-extern void* BSTSingletonSDMBase_pinstanceS_350;
+extern void* BSTSingletonSDMBase_pinstanceS_Jobber;
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSTaskJobber_dtor(void*, int);
 
 void* Jobber_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
-    BSTSingletonSDMBase_pinstanceS_350 = 0;
+    BSTSingletonSDMBase_pinstanceS_Jobber = 0;
     BSTaskJobber_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
@@ -2270,18 +2273,392 @@ extern "C" void BSTaskJobber_ctor(void* self, uint32_t arg, uint32_t size);
 
 // The jobber singleton object, the pointer published for it, and its virtual table.  src: RTTI (class key)
 extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_Jobber_QBuffer_cBuffer[];
-extern "C" void* BSTSingletonSDMBase_pinstanceS_350;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_Jobber;
 extern "C" uint8_t Jobber_vftable[];
 
 // Constructs the singleton in its static storage and publishes it.  src: reasoned name
 void* Jobber_Init()
 {
     BSTaskJobber_ctor(BSTSingletonSDMOpStaticBuffer_Jobber_QBuffer_cBuffer, 0, 0x20);
-    BSTSingletonSDMBase_pinstanceS_350 = BSTSingletonSDMOpStaticBuffer_Jobber_QBuffer_cBuffer;
+    BSTSingletonSDMBase_pinstanceS_Jobber = BSTSingletonSDMOpStaticBuffer_Jobber_QBuffer_cBuffer;
     *(void**)BSTSingletonSDMOpStaticBuffer_Jobber_QBuffer_cBuffer = Jobber_vftable;
     return BSTSingletonSDMOpStaticBuffer_Jobber_QBuffer_cBuffer;
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_Jobber_Create
+
+// @f4 0x141cf7030
+namespace ns_BSProceduralLightningController_GetRTTI {
+class NiRTTI;
+class BSProceduralLightningController;
+extern const NiRTTI BSProceduralLightningController_ms_RTTI;
+
+// src: RTTI identifies the receiver of BSProceduralLightningController_GetRTTI_2. The modding community identifies slot 2 as GetRTTI.
+const NiRTTI* BSProceduralLightningController_GetRTTI(const BSProceduralLightningController*)
+{
+    return &BSProceduralLightningController_ms_RTTI;
+}
+}   // namespace ns_BSProceduralLightningController_GetRTTI
+
+// @f4 0x141cf7040
+namespace ns_BSProceduralLightningTasklet_GetShape {
+struct RefCounted
+{
+    virtual void Unk00();
+    virtual void Release();
+    long refCount;
+};
+
+struct Holder
+{
+    uint8_t unk00[0x90];
+    RefCounted* object;
+};
+
+void BSProceduralLightningTasklet_GetShape(Holder* holder, RefCounted** slot)
+{
+    RefCounted* previous = *slot;
+    RefCounted* incoming = holder->object;
+
+    if (previous != incoming)
+    {
+        if (incoming != 0)
+            _InterlockedIncrement(&incoming->refCount);
+
+        *slot = incoming;
+
+        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
+            previous->Release();
+    }
+}
+}   // namespace ns_BSProceduralLightningTasklet_GetShape
+
+// @f4 0x141cf7080
+namespace ns_BSProceduralLightningTasklet_IncRef {
+struct Object {
+    char unk00[0xbc];
+    volatile long refCount;  // bc
+};
+
+// src: reasoned; atomically increments the +0xbc count and returns the new value. Name unknown.
+long BSProceduralLightningTasklet_IncRef(Object* object)
+{
+    return _InterlockedIncrement(&object->refCount);
+}
+}   // namespace ns_BSProceduralLightningTasklet_IncRef
+
+// @f4 0x141cf7090
+namespace ns_BSTSingletonSDM_Jobber_BSTSingletonSDMOpStaticBuffer_InitSDM {
+struct JobberDispatch;
+struct JobberStorage {
+    const JobberDispatch* dispatch;
+};
+
+extern JobberStorage* BSTSingletonSDMBase_pinstanceS_Jobber;
+extern JobberStorage BSTSingletonSDMOpStaticBuffer_Jobber_QBuffer_cBuffer;
+extern const JobberDispatch Jobber_vftable;
+
+void BSTaskJobber_ctor(JobberStorage* storage, void* context, uint32_t capacity);
+
+void BSTSingletonSDM_Jobber_BSTSingletonSDMOpStaticBuffer_InitSDM()
+{
+    if (!BSTSingletonSDMBase_pinstanceS_Jobber) {
+        JobberStorage* storage = &BSTSingletonSDMOpStaticBuffer_Jobber_QBuffer_cBuffer;
+        BSTaskJobber_ctor(storage, 0, 0x20);
+        BSTSingletonSDMBase_pinstanceS_Jobber = storage;
+        storage->dispatch = &Jobber_vftable;
+    }
+}
+}   // namespace ns_BSTSingletonSDM_Jobber_BSTSingletonSDMOpStaticBuffer_InitSDM
+
+// @f4 0x141cf70e0
+namespace ns_BSTSingletonSDMBase_InitSDM_Jobber {
+extern "C" void BSTaskJobber_ctor(void* self, uint32_t a, uint32_t b);
+extern "C" void* Jobber_vftable;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_Jobber;
+extern "C" void* BSTSingletonSDMOpStaticBuffer_Jobber_QBuffer_cBuffer;
+
+extern "C" void BSTSingletonSDMBase_InitSDM_Jobber()
+{
+    if (BSTSingletonSDMBase_pinstanceS_Jobber == nullptr) {
+        void** obj = &BSTSingletonSDMOpStaticBuffer_Jobber_QBuffer_cBuffer;
+        BSTaskJobber_ctor(obj, 0, 0x20);
+        BSTSingletonSDMBase_pinstanceS_Jobber = obj;
+        BSTSingletonSDMOpStaticBuffer_Jobber_QBuffer_cBuffer = &Jobber_vftable;
+    }
+}
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_Jobber
+
+// @f4 0x141cf7130
+namespace ns_BSProceduralLightningController_InterpolatorIsCorrectType {
+// src: modding community (Gamebryo NiRTTI: name, then the base class's RTTI)
+struct LightningRTTI {
+    const char* name;
+    const LightningRTTI* base;
+};
+
+extern LightningRTTI NiBoolTimelineInterpolator_ms_RTTI;  // the exact interpolator class for the first two targets
+extern LightningRTTI NiFloatInterpolator_ms_RTTI;  // NiFloatInterpolator::ms_RTTI
+
+// src: modding community (Gamebryo NiObject: GetRTTI is vtable slot 2)
+class LightningInterpolator {
+public:
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual const LightningRTTI* GetRTTI();  // slot 2
+};
+
+// src: modding community (Gamebryo NiIsKindOf, inlined)
+inline bool IsKindOf(const LightningRTTI* rtti, LightningInterpolator* object)
+{
+    if (!object) {
+        return false;
+    }
+    for (const LightningRTTI* r = object->GetRTTI(); r; r = r->base) {
+        if (r == rtti) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// src: modding community (Gamebryo NiIsExactKindOf, inlined)
+inline bool IsExactKindOf(const LightningRTTI* rtti, LightningInterpolator* object)
+{
+    if (!object) {
+        return false;
+    }
+    return object->GetRTTI() == rtti;
+}
+
+class BSProceduralLightningController;
+
+// src: modding community (NiInterpController::InterpolatorIsCorrectType(interpolator, index), slot 62, overridden by
+// BSProceduralLightningController) and RTTI. Targets 0 and 1 take one exact interpolator class, 2 to 8 any float
+// interpolator.
+bool InterpolatorIsCorrectType(BSProceduralLightningController* controller, LightningInterpolator* interpolator, unsigned short index)
+{
+    switch (index) {
+    case 0:
+    case 1:
+        return IsExactKindOf(&NiBoolTimelineInterpolator_ms_RTTI, interpolator);
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+        return IsKindOf(&NiFloatInterpolator_ms_RTTI, interpolator);
+    default:
+        return false;
+    }
+}
+}   // namespace ns_BSProceduralLightningController_InterpolatorIsCorrectType
+
+// @f4 0x141cf71a0
+namespace ns_BSTSingletonSDM_Jobber_BSTSingletonSDMOpStaticBuffer_KillSDM {
+class SingletonObject
+{
+public:
+    virtual ~SingletonObject();
+};
+
+extern SingletonObject* BSTSingletonSDMBase_pinstanceS_Jobber;
+
+// src: reasoned name (destroys the singleton in place and clears its pointer)
+void BSTSingletonSDM_Jobber_BSTSingletonSDMOpStaticBuffer_KillSDM()
+{
+    if (BSTSingletonSDMBase_pinstanceS_Jobber) {
+        BSTSingletonSDMBase_pinstanceS_Jobber->~SingletonObject();
+        BSTSingletonSDMBase_pinstanceS_Jobber = 0;
+    }
+}
+}   // namespace ns_BSTSingletonSDM_Jobber_BSTSingletonSDMOpStaticBuffer_KillSDM
+
+// @f4 0x141cf71d0
+namespace ns_BSTSingletonSDMBase_KillSDM_Jobber {
+// `anonymous_namespace'::Jobber: the singleton object (destroyed through its virtual destructor).
+class Anonymous_namespace_Jobber {
+public:
+    virtual ~Anonymous_namespace_Jobber();
+};
+
+extern Anonymous_namespace_Jobber* BSTSingletonSDMBase_pinstanceS_Jobber_global;  // the singleton, constructed in a static buffer
+
+// BSTSingletonSDMBase<BSTSDMTraits<`anonymous_namespace'::Jobber,BSTSingletonSDMOpStaticBuffer<`anonymous_namespace'::Jobber>>>
+struct Anonymous_namespace_JobberSDMBase {
+    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
+    static void KillSDM();
+};
+
+// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
+void Anonymous_namespace_JobberSDMBase::KillSDM()
+{
+    if (BSTSingletonSDMBase_pinstanceS_Jobber_global) {
+        BSTSingletonSDMBase_pinstanceS_Jobber_global->~Anonymous_namespace_Jobber();
+        BSTSingletonSDMBase_pinstanceS_Jobber_global = nullptr;
+    }
+}
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_Jobber
+
+// @f4 0x141cf7200
+namespace ns_BSTEventSource_BSProceduralGeomEvent_Notify {
+void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
+
+// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+
+// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
+struct Unknown_Functor {
+    const void* const* vtable;
+    BSTArrayHeapAllocator* allocator;
+};
+
+template <class T>
+inline T Min(T a, T b) { return a < b ? a : b; }
+
+// A position in a BSTArray.
+template <class T>
+class BSTArrayIterator {
+public:
+    explicit BSTArrayIterator(T* item) : item(item) {}
+    T*& Get() { return item; }
+    T& operator*() const { return *item; }
+    BSTArrayIterator& operator++()
+    {
+        ++Get();
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
+
+    T* item;
+};
+
+// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    BSTArrayIterator<T> begin()
+    {
+        T* first = nullptr;
+        if (size) {
+            first = static_cast<T*>(data);
+        }
+        return BSTArrayIterator<T>(first);
+    }
+    BSTArrayIterator<T> end()
+    {
+        T* last;
+        if (size == 0) {
+            last = nullptr;
+        } else {
+            last = static_cast<T*>(data) + size;
+        }
+        return BSTArrayIterator<T>(last);
+    }
+
+    uint32_t GetItemIndex(const T& item) const
+    {
+        uint32_t index = (uint32_t)-1;
+        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
+            if (static_cast<T*>(data)[i] == item) {
+                index = i;
+            }
+        }
+        return index;
+    }
+
+    void Add(const T& item)
+    {
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        functor.allocator = this;
+        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (index != (uint32_t)-1) {
+            T* slot = static_cast<T*>(data) + index;
+            if (slot) {
+                *slot = item;
+            }
+        }
+    }
+
+    void Clear()
+    {
+        if (data) {
+            size = 0;
+        }
+    }
+
+    void RemoveFast(uint32_t index)
+    {
+        uint32_t moved = 1;
+        uint32_t count = size - index - 1;
+        if (count < moved) {
+            moved = count;
+        }
+        MoveItems(data, index, size - moved, moved, sizeof(T));
+        --size;
+    }
+};
+
+class UnknownEvent;
+class Unknown;
+
+// A receiver of events.  src: RTTI (BSTEventSink)
+class UnknownSink {
+public:
+    virtual ~UnknownSink();
+    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+};
+
+// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
+// src: RTTI (BSTEventSource)
+class Unknown {
+public:
+    BSSpinLock lock;
+    BSTArray<UnknownSink*> sinks;
+    BSTArray<UnknownSink*> pendingRegisters;
+    BSTArray<UnknownSink*> pendingUnregisters;
+    int8_t notifying;
+
+    void BSTEventSource_BSProceduralGeomEvent_Notify(const UnknownEvent* event);
+};
+
+// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
+// unregistered meanwhile; a sink that returns non-zero stops the notification.
+void Unknown::BSTEventSource_BSProceduralGeomEvent_Notify(const UnknownEvent* event)
+{
+    BSSpinLock_Lock(&lock, nullptr);
+    if (!notifying && pendingRegisters.size) {
+        for (auto& sink : pendingRegisters) {
+            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
+                sinks.Add(sink);
+            }
+        }
+        pendingRegisters.Clear();
+    }
+    ++notifying;
+    for (auto& sink : sinks) {
+        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+            if (sink->ProcessEvent(event, this)) {
+                break;
+            }
+        }
+    }
+    if (!--notifying && pendingUnregisters.size) {
+        for (auto& sink : pendingUnregisters) {
+            uint32_t index = sinks.GetItemIndex(sink);
+            if (index != (uint32_t)-1) {
+                sinks.RemoveFast(index);
+            }
+        }
+        pendingUnregisters.Clear();
+    }
+    lock.Unlock();
+}
+}   // namespace ns_BSTEventSource_BSProceduralGeomEvent_Notify
 
 // @f4 0x142af54d0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSProceduralLightningController {

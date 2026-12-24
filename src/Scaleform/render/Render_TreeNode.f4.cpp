@@ -3,7 +3,7 @@
 #include <new>
 
 // @f4 0x1421cc140
-namespace ns_Scaleform_ConstructAlt_Render_TreeNode {
+namespace ns_Scaleform_ConstructAlt_TreeContainer_ContextImpl {
 namespace Scaleform {
 
 typedef size_t UPInt;
@@ -73,7 +73,7 @@ template Render::TreeContainer::NodeData* ConstructAlt<Render::TreeContainer::No
     void* p, const Render::ContextImpl::NonlocalCloneArg<Render::TreeContainer::NodeData>& source);
 
 }
-}   // namespace ns_Scaleform_ConstructAlt_Render_TreeNode
+}   // namespace ns_Scaleform_ConstructAlt_TreeContainer_ContextImpl
 
 // @f4 0x1421cef00
 namespace ns_Scaleform_Render_TreeNode_SetFilters {

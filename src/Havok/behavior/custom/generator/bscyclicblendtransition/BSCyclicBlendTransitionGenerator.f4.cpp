@@ -91,7 +91,7 @@ BSCyclicBlendTransitionGenerator::BSCyclicBlendTransitionGenerator(hkFinishLoade
 
 // @f4 0x141f647f0
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_BSCyclicBlendTransitionGenerator_ctor_BSCyclicBlendTransitionGenerator {
+namespace ns_BSCyclicBlendTransitionGenerator_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -317,5 +317,5 @@ BSCyclicBlendTransitionGenerator::BSCyclicBlendTransitionGenerator(const BSCycli
     m_eBlendCurve(arToCopy.m_eBlendCurve), m_pTempOutput(0), m_currentMode(MODE_INACTIVE)
 {
 }
-}   // namespace ns_BSCyclicBlendTransitionGenerator_ctor_BSCyclicBlendTransitionGenerator
+}   // namespace ns_BSCyclicBlendTransitionGenerator_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")

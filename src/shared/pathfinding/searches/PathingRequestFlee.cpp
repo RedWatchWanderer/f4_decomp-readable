@@ -8,7 +8,7 @@
 #include "MemoryManager.h"
 
 // @f4 0x140791ee0
-namespace ns_PathingRequestFlee_ctor_void {
+namespace ns_PathingRequestFlee_ctor {
 struct Object
 {
 	void** pVtable;
@@ -16,19 +16,19 @@ struct Object
 	unsigned int uiValue;
 };
 extern void* PathingRequestFlee_vftable[];
-void PathingRequest_ctor_void(Object* apThis);
+void PathingRequest_ctor(Object* apThis);
 
-Object* PathingRequestFlee_ctor_void(Object* apThis)
+Object* PathingRequestFlee_ctor(Object* apThis)
 {
-	PathingRequest_ctor_void(apThis);
+	PathingRequest_ctor(apThis);
 	apThis->pVtable = PathingRequestFlee_vftable;
 	apThis->uiValue = 0x43000000;
 	return apThis;
 }
-}   // namespace ns_PathingRequestFlee_ctor_void
+}   // namespace ns_PathingRequestFlee_ctor
 
 // @f4 0x140791f20
-namespace ns_PathingRequestFlee_ctor_PathingRequestFlee {
+namespace ns_PathingRequestFlee_ctor_2 {
 struct Object
 {
 	void** pVtable;
@@ -42,17 +42,17 @@ struct Source
 	unsigned int u140;
 };
 
-void PathingRequest_ctor_PathingRequest(Object* apThis, Source* apOther);
+void PathingRequest_ctor_2(Object* apThis, Source* apOther);
 extern void* PathingRequestFlee_vftable[];
 
-Object* PathingRequestFlee_ctor_PathingRequestFlee(Object* apThis, Source* apOther)
+Object* PathingRequestFlee_ctor_2(Object* apThis, Source* apOther)
 {
-	PathingRequest_ctor_PathingRequest(apThis, apOther);
+	PathingRequest_ctor_2(apThis, apOther);
 	apThis->pVtable = PathingRequestFlee_vftable;
 	apThis->u140 = apOther->u140;
 	return apThis;
 }
-}   // namespace ns_PathingRequestFlee_ctor_PathingRequestFlee
+}   // namespace ns_PathingRequestFlee_ctor_2
 
 // @f4 0x140791f60
 namespace ns_PathingRequestFlee_operator_assign {
@@ -105,13 +105,13 @@ void PathingRequestFlee::CopyTo(PathingRequestFlee& destination) const
 // @f4 0x140791fd0
 namespace ns_PathingRequestFlee_GetType {
 extern int icrc_PathingRequestFlee;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int PathingRequestFlee_GetType()
 {
     if (icrc_PathingRequestFlee == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestFlee, "PathingRequestFlee", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlee, "PathingRequestFlee", 0, 0);
     }
     return icrc_PathingRequestFlee;
 }
@@ -120,13 +120,13 @@ int PathingRequestFlee_GetType()
 // @f4 0x140792010
 namespace ns_PathingRequestFlee_GetClassType {
 extern int icrc_PathingRequestFlee;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int PathingRequestFlee_GetClassType()
 {
     if (icrc_PathingRequestFlee == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestFlee, "PathingRequestFlee", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlee, "PathingRequestFlee", 0, 0);
     }
     return icrc_PathingRequestFlee;
 }
@@ -197,8 +197,8 @@ void PathingRequestFlee_Read(Object* apThis, Arg1* apArg1)
 namespace ns_AutoRegisterCreator_ctor_PathingRequestFlee {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_108[];
-extern const void* const AutoRegisterCreator_vftable_83[];
+extern const void* const AutoRegisterFactory_vftable_PathingRequestFlee[];
+extern const void* const AutoRegisterCreator_vftable_PathingRequestFlee[];
 
 struct FixedString {
     const char* data;
@@ -209,24 +209,24 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_QuestPathingRequest();
+FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator1407920c0 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator1407920c0* AutoRegisterCreator_ctor_PathingRequestFlee(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_PathingRequestFlee(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator1407920c0* AutoRegisterCreator1407920c0::AutoRegisterCreator_ctor_PathingRequestFlee(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_PathingRequestFlee(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_108;
+    vftable = AutoRegisterFactory_vftable_PathingRequestFlee;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(BSTSingletonImplicit_QInstance_QuestPathingRequest()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_83;
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(BSTSingletonImplicit_QInstance_BSPathingRequest()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_PathingRequestFlee;
     return this;
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PathingRequestFlee
@@ -255,7 +255,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -265,7 +265,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_QuestPathingRequest();
+FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -279,14 +279,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<PathingRequestFlee, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<BSPathingRequest>* creator = this;
-    BSTSingletonImplicit_QInstance_QuestPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(key, creator);
+    BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingRequestFlee
 
 // @f4 0x140792160
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlee {
-extern const uint8_t AutoRegisterFactory_vftable_108;
-extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_6;
+extern const uint8_t AutoRegisterFactory_vftable_PathingRequestFlee;
+extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestFlee;
 
 struct Factory {
     const void* vtable;
@@ -302,11 +302,11 @@ struct FactoryInstance {
     FactoryManager manager;
 };
 
-FactoryInstance* BSTSingletonImplicit_QInstance_QuestPathingRequest();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
+FactoryInstance* BSTSingletonImplicit_QInstance_BSPathingRequest();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
 bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
                    Factory** owner, bool* inserted);
-void BSTScatterTableBase_Rehash_QuestPathingRequest(FactoryManager* manager);
+void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
 Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlee(Factory* factory, uint32_t id)
@@ -317,14 +317,14 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlee(Factory*
 
     owner = factory;
     uint32_t key = id;
-    factory->vtable = &AutoRegisterFactory_vftable_108;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_QuestPathingRequest()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    factory->vtable = &AutoRegisterFactory_vftable_PathingRequestFlee;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
     while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
-        BSTScatterTableBase_Rehash_QuestPathingRequest(manager);
+        BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
-    factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_6;
+    factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestFlee;
     return factory;
 }
 }   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlee
@@ -500,7 +500,7 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* PathingRequestFlee_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void PathingRequest_ctor_void(Result1*);
+void PathingRequest_ctor(Result1*);
 
 Result1* BSTDerivedCreator_PathingRequestFlee_BSPathingRequest_Create()
 {
@@ -511,7 +511,7 @@ Result1* BSTDerivedCreator_PathingRequestFlee_BSPathingRequest_Create()
 	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x148, 0, false));
 	if (r1)
 	{
-	PathingRequest_ctor_void(r1);
+	PathingRequest_ctor(r1);
 	r1->u140 = 0x43000000;
 	r1->pVtable = PathingRequestFlee_vftable;
 	return r1;
@@ -545,7 +545,7 @@ namespace ns_init_autoRegisterPathingRequestFlee {
 extern int icrc_PathingRequestFlee;
 extern unsigned char autoRegisterPathingRequestFlee[];
 void AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlee(void*, int);
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 void atexit_atonexit(void (*)());
 void atexit_autoRegisterPathingRequestFlee();
 
@@ -553,7 +553,7 @@ void init_autoRegisterPathingRequestFlee()
 {
     if (icrc_PathingRequestFlee == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestFlee, "PathingRequestFlee", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlee, "PathingRequestFlee", 0, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlee(autoRegisterPathingRequestFlee, icrc_PathingRequestFlee);
     atexit_atonexit(atexit_autoRegisterPathingRequestFlee);

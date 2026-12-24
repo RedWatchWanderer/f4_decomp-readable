@@ -6,8 +6,8 @@
 // @f4 0x142203d50
 namespace ns_Scaleform_GFx_InteractiveObject_ctor {
 // GFx::InteractiveObject vftables (DisplayObject part, second part)
-extern const void* const Scaleform_GFx_InteractiveObject_vftable[];
-extern const void* const Scaleform_GFx_InteractiveObject_vftable_2[];
+extern const void* const Scaleform_GFx_InteractiveObject_vftable_RefCountBaseWeakSupport[];
+extern const void* const Scaleform_GFx_InteractiveObject_vftable_LogBase[];
 
 namespace Scaleform
 {
@@ -93,7 +93,7 @@ namespace Scaleform
         // src: PC_PDB_2019 0x142203d50
         InteractiveObject::InteractiveObject(MovieDefImpl* pbindingDefImpl, ASMovieRootBase* pasRoot, InteractiveObject* pparent, ResourceId id)
             : DisplayObject(pasRoot, pparent, id),
-              pDefImpl((vfptr = Scaleform_GFx_InteractiveObject_vftable, vfptr18 = Scaleform_GFx_InteractiveObject_vftable_2, pbindingDefImpl)),
+              pDefImpl((vfptr = Scaleform_GFx_InteractiveObject_vftable_RefCountBaseWeakSupport, vfptr18 = Scaleform_GFx_InteractiveObject_vftable_LogBase, pbindingDefImpl)),
               Flags(0x10), TabIndex(0), FocusGroupMask(0), RollOverCnt(0), pDisplayCallback(0), DisplayCallbackUserPtr(0)
         {
             SetInteractiveObjectFlag();
@@ -117,16 +117,16 @@ struct Object
     void* mb0; // +0xb0
 };
 
-extern unsigned char Scaleform_GFx_InteractiveObject_vftable[];
-extern unsigned char Scaleform_GFx_InteractiveObject_vftable_2[];
+extern unsigned char Scaleform_GFx_InteractiveObject_vftable_RefCountBaseWeakSupport[];
+extern unsigned char Scaleform_GFx_InteractiveObject_vftable_LogBase[];
 void Scaleform_GFx_Resource_Release(void*);
 void Scaleform_GFx_DisplayObject_dtor(void*);
 void Scaleform_GFx_InteractiveObject_RemoveFromPlayList(Object*);
 
 void Scaleform_GFx_InteractiveObject_dtor(Object* apArg1)
 {
-    apArg1->m0 = Scaleform_GFx_InteractiveObject_vftable;
-    apArg1->m18 = Scaleform_GFx_InteractiveObject_vftable_2;
+    apArg1->m0 = Scaleform_GFx_InteractiveObject_vftable_RefCountBaseWeakSupport;
+    apArg1->m18 = Scaleform_GFx_InteractiveObject_vftable_LogBase;
     Scaleform_GFx_InteractiveObject_RemoveFromPlayList(apArg1);
     if (apArg1->mb0 != 0)
     {
@@ -137,7 +137,7 @@ void Scaleform_GFx_InteractiveObject_dtor(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_InteractiveObject_dtor
 
 // @f4 0x142203e60
-namespace ns_Scaleform_Ptr_Scaleform_GFx_CharacterHandle_operator_assign_Scaleform_Ptr_Scaleform_GFx_CharacterHandle {
+namespace ns_Scaleform_Ptr_Scaleform_GFx_CharacterHandle_operator_assign_GFx_InteractiveObject {
 namespace Scaleform {
 class MemoryHeap {
 public:
@@ -191,7 +191,7 @@ const Ptr<GFx::CharacterHandle>& Ptr<GFx::CharacterHandle>::operator=(const Ptr<
     pObject = src.pObject;
     return *this;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_CharacterHandle_operator_assign_Scaleform_Ptr_Scaleform_GFx_CharacterHandle
+}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_CharacterHandle_operator_assign_GFx_InteractiveObject
 
 // @f4 0x142203ed0
 namespace ns_Scaleform_GFx_InteractiveObject_scalar_deleting_dtor {
@@ -225,16 +225,16 @@ struct Object2
 };
 
 extern Object2* Scaleform_Memory_pGlobalHeap;
-extern unsigned char Scaleform_GFx_InteractiveObject_vftable[];
-extern unsigned char Scaleform_GFx_InteractiveObject_vftable_2[];
+extern unsigned char Scaleform_GFx_InteractiveObject_vftable_RefCountBaseWeakSupport[];
+extern unsigned char Scaleform_GFx_InteractiveObject_vftable_LogBase[];
 void Scaleform_GFx_Resource_Release(void*);
 void Scaleform_GFx_DisplayObject_dtor(void*);
 void Scaleform_GFx_InteractiveObject_RemoveFromPlayList(Object*, int);
 
 void* Scaleform_GFx_InteractiveObject_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
-    apArg1->m0 = Scaleform_GFx_InteractiveObject_vftable;
-    apArg1->m18 = Scaleform_GFx_InteractiveObject_vftable_2;
+    apArg1->m0 = Scaleform_GFx_InteractiveObject_vftable_RefCountBaseWeakSupport;
+    apArg1->m18 = Scaleform_GFx_InteractiveObject_vftable_LogBase;
     Scaleform_GFx_InteractiveObject_RemoveFromPlayList(apArg1, apArg2);
     if (apArg1->mb0 != 0)
     {
@@ -811,7 +811,7 @@ namespace Scaleform
 namespace ns_Scaleform_GFx_InteractiveObject_CreateRenderNode {
 typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 extern uint8_t Scaleform_Render_TreeContainer_NodeData_vftable[];
-extern void Scaleform_Render_TreeNode_NodeData_ctor_Scaleform_Render_ContextImpl_EntryData_EntryType(uint64_t, uint64_t);
+extern void Scaleform_Render_TreeNode_NodeData_ctor_EntryData(uint64_t, uint64_t);
 extern uint64_t Scaleform_Render_ContextImpl_Context_createEntryHelper(uint64_t, uint64_t);
 extern void Scaleform_Render_ContextImpl_Entry_destroyHelper(uint64_t);
 
@@ -823,7 +823,7 @@ int64_t * Scaleform_GFx_InteractiveObject_CreateRenderNode(uint64_t argument1,in
 
   value2 = (uint64_t *)((Callback3R)(*(uint64_t *)(*(int64_t *)*argument3 + 0x50)))((uint64_t)((int64_t *)*argument3), (uint64_t)(0xa0), (uint64_t)(0));
   if (value2 != (uint64_t *)0x0) {
-    Scaleform_Render_TreeNode_NodeData_ctor_Scaleform_Render_ContextImpl_EntryData_EntryType((uint64_t)(value2), (uint64_t)(2));
+    Scaleform_Render_TreeNode_NodeData_ctor_EntryData((uint64_t)(value2), (uint64_t)(2));
     *value2 = reinterpret_cast<uint64_t>(Scaleform_Render_TreeContainer_NodeData_vftable);
     value2[0x13] = 0;
     value2[0x12] = 0;
@@ -897,7 +897,7 @@ uint32_t Scaleform_GFx_InteractiveObject_GetCursorType(const Scaleform::GFx::Int
 }   // namespace ns_Scaleform_GFx_InteractiveObject_GetCursorType
 
 // @f4 0x1422045a0
-namespace ns_Scaleform_GFx_InteractiveObject_GetFocusGroupMask_GFx_InteractiveObject {
+namespace ns_Scaleform_GFx_InteractiveObject_GetFocusGroupMask {
 // unsigned short Scaleform::GFx::InteractiveObject::GetFocusGroupMask()
 // src: PC_PDB_2019 0x1422045a0
 namespace Scaleform { namespace GFx {
@@ -925,10 +925,10 @@ unsigned short InteractiveObject::GetFocusGroupMask()
 }
 
 }}
-}   // namespace ns_Scaleform_GFx_InteractiveObject_GetFocusGroupMask_GFx_InteractiveObject
+}   // namespace ns_Scaleform_GFx_InteractiveObject_GetFocusGroupMask
 
 // @f4 0x1422045f0
-namespace ns_Scaleform_GFx_InteractiveObject_GetFocusGroupMask_GFx_InteractiveObject_2 {
+namespace ns_Scaleform_GFx_InteractiveObject_GetFocusGroupMask_2 {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 namespace Scaleform { namespace GFx {
@@ -945,7 +945,7 @@ struct InteractiveObject
 
 }}
 
-unsigned short Scaleform_GFx_InteractiveObject_GetFocusGroupMask_GFx_InteractiveObject_2(const Scaleform::GFx::InteractiveObject* object)
+unsigned short Scaleform_GFx_InteractiveObject_GetFocusGroupMask_2(const Scaleform::GFx::InteractiveObject* object)
 {
     unsigned short mask = object->focusGroupMask;
     if (mask != 0)
@@ -955,7 +955,7 @@ unsigned short Scaleform_GFx_InteractiveObject_GetFocusGroupMask_GFx_Interactive
         parent->focusGroupMask = parent->parent->GetFocusGroupMask();
     return parent->focusGroupMask;
 }
-}   // namespace ns_Scaleform_GFx_InteractiveObject_GetFocusGroupMask_GFx_InteractiveObject_2
+}   // namespace ns_Scaleform_GFx_InteractiveObject_GetFocusGroupMask_2
 
 // @f4 0x142204660
 namespace ns_Scaleform_GFx_InteractiveObject_GetRenderContainer {
@@ -1187,7 +1187,7 @@ void InteractiveObject::InsertToPlayListAfter(InteractiveObject* pafterCh)
 }   // namespace ns_Scaleform_GFx_InteractiveObject_InsertToPlayListAfter
 
 // @f4 0x142204700
-namespace ns_Scaleform_GFx_InteractiveObject_IsFocusAllowed_GFx_InteractiveObject {
+namespace ns_Scaleform_GFx_InteractiveObject_IsFocusAllowed {
 // virtual bool Scaleform::GFx::InteractiveObject::IsFocusAllowed(Scaleform::GFx::MovieImpl* proot, unsigned int controllerIdx)
 // src: PC_PDB_2019 0x142204700
 namespace Scaleform { namespace GFx {
@@ -1227,10 +1227,10 @@ bool InteractiveObject::IsFocusAllowed(MovieImpl* proot, unsigned int controller
 }
 
 }}
-}   // namespace ns_Scaleform_GFx_InteractiveObject_IsFocusAllowed_GFx_InteractiveObject
+}   // namespace ns_Scaleform_GFx_InteractiveObject_IsFocusAllowed
 
 // @f4 0x142204750
-namespace ns_Scaleform_GFx_InteractiveObject_IsFocusAllowed_GFx_InteractiveObject_2 {
+namespace ns_Scaleform_GFx_InteractiveObject_IsFocusAllowed_2 {
 struct MaskNode
 {
     uint8_t unk00[0x38];
@@ -1239,7 +1239,7 @@ struct MaskNode
     uint16_t mask;
 };
 
-uint16_t Scaleform_GFx_InteractiveObject_GetFocusGroupMask_GFx_InteractiveObject(MaskNode* node);
+uint16_t Scaleform_GFx_InteractiveObject_GetFocusGroupMask(MaskNode* node);
 
 bool Scaleform_GFx_InteractiveObject_IsFocusAllowed(MaskNode* node, uint8_t* base, uint32_t index)
 {
@@ -1257,14 +1257,14 @@ bool Scaleform_GFx_InteractiveObject_IsFocusAllowed(MaskNode* node, uint8_t* bas
         {
             MaskNode* grandparent = parent->parent;
             if (grandparent != 0)
-                parent->mask = Scaleform_GFx_InteractiveObject_GetFocusGroupMask_GFx_InteractiveObject(grandparent);
+                parent->mask = Scaleform_GFx_InteractiveObject_GetFocusGroupMask(grandparent);
         }
         mask = current->mask;
     }
 
     return (mask & (1u << bit)) != 0;
 }
-}   // namespace ns_Scaleform_GFx_InteractiveObject_IsFocusAllowed_GFx_InteractiveObject_2
+}   // namespace ns_Scaleform_GFx_InteractiveObject_IsFocusAllowed_2
 
 // @f4 0x1422047b0
 namespace ns_Scaleform_GFx_InteractiveObject_IsFocusEnabled {
@@ -1340,7 +1340,7 @@ namespace ns_Scaleform_GFx_InteractiveObject_IsFocusRectEnabled {
 // An explicit focus-rect setting (both flag bits set = enabled) wins; otherwise the answer comes from the parent
 // interactive object, and is true at the top.
 
-class InteractiveObject1422047f0
+class LocalInteractiveObject
 {
 public:
     virtual void v000();
@@ -1348,14 +1348,14 @@ public:
     bool Scaleform_GFx_InteractiveObject_IsFocusRectEnabled() const;
 
     // Virtual functions at slots 68 (the parent interactive object) and 88 (this function).
-    InteractiveObject1422047f0* GetParentInteractive(bool flag) const
+    LocalInteractiveObject* GetParentInteractive(bool flag) const
     {
-        typedef InteractiveObject1422047f0* (*Fn)(const InteractiveObject1422047f0*, bool);
+        typedef LocalInteractiveObject* (*Fn)(const LocalInteractiveObject*, bool);
         return ((Fn)(*(void* const* const*)this)[68])(this, flag);
     }
     bool CallIsFocusRectEnabled() const
     {
-        typedef bool (*Fn)(const InteractiveObject1422047f0*);
+        typedef bool (*Fn)(const LocalInteractiveObject*);
         return ((Fn)(*(void* const* const*)this)[88])(this);
     }
 
@@ -1363,12 +1363,12 @@ public:
     uint32_t Flags;
 };
 
-bool InteractiveObject1422047f0::Scaleform_GFx_InteractiveObject_IsFocusRectEnabled() const
+bool LocalInteractiveObject::Scaleform_GFx_InteractiveObject_IsFocusRectEnabled() const
 {
     uint32_t focusRect = Flags & 0x180;
     if (focusRect)
         return focusRect == 0x180;
-    InteractiveObject1422047f0* parent = GetParentInteractive(true);
+    LocalInteractiveObject* parent = GetParentInteractive(true);
     if (parent && parent != this)
         return parent->CallIsFocusRectEnabled();
     return true;
@@ -1711,7 +1711,7 @@ void Scaleform_GFx_InteractiveObject_OnUnloading(void)
 }   // namespace ns_Scaleform_GFx_InteractiveObject_OnUnloading
 
 // @f4 0x142204a90
-namespace ns_Scaleform_GFx_InteractiveObject_RemoveDisplayObject_void {
+namespace ns_Scaleform_GFx_InteractiveObject_RemoveDisplayObject {
 // void Scaleform::GFx::InteractiveObject::RemoveDisplayObject()
 // src: PC_PDB_2019 0x142204a90
 namespace Scaleform { namespace GFx {
@@ -1766,7 +1766,7 @@ void InteractiveObject::RemoveDisplayObject()
 }
 
 }}
-}   // namespace ns_Scaleform_GFx_InteractiveObject_RemoveDisplayObject_void
+}   // namespace ns_Scaleform_GFx_InteractiveObject_RemoveDisplayObject
 
 // @f4 0x142204ae0
 namespace ns_Scaleform_GFx_InteractiveObject_RemoveFromOptimizedPlayList {

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
+#include <xmmintrin.h>
 #include "BSTArray.h"
 #include "Setting.h"
 
@@ -16,6 +17,38 @@ BSDynPosData* BSDynPosData_CreateClone(BSDynPosData* self)
     return self;
 }
 }   // namespace ns_BSDynPosData_CreateClone
+
+// @f4 0x142aefa10
+namespace ns_init_BSDynPosData_TagS {
+class BSFixedString;
+
+extern BSFixedString BSDynPosData_TagS;
+extern BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
+extern int atexit_atonexit(void (*callback)());
+extern void atexit_BSDynPosData_TagS();
+
+// src: The initializer's string literal supplies the name.
+void InitializeDynPosDataFixedString()
+{
+    BSFixedString_ctor_char(&BSDynPosData_TagS, "DynPosData");
+    atexit_atonexit(atexit_BSDynPosData_TagS);
+}
+}   // namespace ns_init_BSDynPosData_TagS
+
+// @f4 0x142aefa40
+namespace ns_init_BSDynPosData_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration BSDynPosData_ms_RTTI;
+extern TypeInfo NiExtraData_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the BSDynPosData type by name.  src: STRING "BSDynPosData"
+void init_BSDynPosData_ms_RTTI()
+{
+    NiRTTI_ctor(&BSDynPosData_ms_RTTI, "BSDynPosData", &NiExtraData_ms_RTTI);
+}
+}   // namespace ns_init_BSDynPosData_ms_RTTI
 
 // @f4 0x142bfe0d0
 namespace ns_atexit_BSDynPosData_TagS {

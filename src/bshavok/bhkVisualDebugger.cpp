@@ -6,6 +6,8 @@
 #include "hkPlanarPrelude.h"
 #include <new>
 #include <stdint.h>
+#include "BSTArray.h"
+#include "BSSpinLock.h"
 
 // @f4 0x141dc92b0
 namespace ns_bhkVisualDebugger_KillSDM {
@@ -41,12 +43,12 @@ void bhkVisualDebugger_Step()
 
 // @f4 0x141dc92f0
 namespace ns_bhkVisualDebugger_SetObjectColor {
-extern __declspec(thread) volatile int etMemContextS_2;
+extern __declspec(thread) volatile int etMemContextS;
 
 // src: reasoned; touches the thread-local value (reads it and writes it back). Name unknown.
 void bhkVisualDebugger_SetObjectColor()
 {
-    etMemContextS_2 = etMemContextS_2;
+    etMemContextS = etMemContextS;
 }
 }   // namespace ns_bhkVisualDebugger_SetObjectColor
 
@@ -177,7 +179,7 @@ void bhkVisualDebugger_RemoveThread()
 // @f4 0x141dc9410
 namespace ns_UpdateDebugColor {
 // Does nothing (an empty override or callback).
-void UpdateDebugColor_void()
+void UpdateDebugColor()
 {
 }
 }   // namespace ns_UpdateDebugColor
@@ -203,8 +205,8 @@ extern void* hkSingleton_hkProcessFactory_s_instance;
 
 int hkProcessFactory_getProcessId(void* table, const char* name);
 
-extern const char string_1985[];  // "NP Shapes (All)"
-extern const char string_1554[];  // "NP Shapes"
+extern const char str_NP_Shapes_All[];  // "NP Shapes (All)"
+extern const char str_NP_Shapes[];  // "NP Shapes"
 
 inline bool HasShapeId(int i, const char* name)
 {
@@ -221,7 +223,7 @@ Result* GetLocalShapeViewer()
     {
         if (i >= LocalProcessA_m_size)
             break;
-        if (HasShapeId(i, string_1985) || HasShapeId(i, string_1554))
+        if (HasShapeId(i, str_NP_Shapes_All) || HasShapeId(i, str_NP_Shapes))
         {
             Node* n = LocalProcessA[i];
             result = n ? (Result*)((char*)n - 0x10) : 0;
@@ -233,7 +235,7 @@ Result* GetLocalShapeViewer()
 }   // namespace ns_GetLocalShapeViewer
 
 // @f4 0x141dc9850
-namespace ns_lambda_c9146813_operator_call {
+namespace ns_bhkVisualDebugger_lambda_c9146813_operator_call {
 struct Target {
     virtual void Unused0();
     virtual void Unused1();
@@ -298,9 +300,296 @@ struct Target {
 
 // Applies the value the second holder points to on the target the first holder points to (its virtual function 58,
 // flag set); returns 1.
-uint32_t lambda_c9146813_operator_call(Target** target, void** value)
+uint32_t bhkVisualDebugger_lambda_c9146813_operator_call(Target** target, void** value)
 {
     (*target)->Apply(*value, true);
     return 1;
 }
-}   // namespace ns_lambda_c9146813_operator_call
+}   // namespace ns_bhkVisualDebugger_lambda_c9146813_operator_call
+
+// @f4 0x142af8c90
+namespace ns_init_ColorLock {
+extern int ColorLock_uiLockCount;
+
+void init_ColorLock()
+{
+    ColorLock_uiLockCount = 0;
+}
+}   // namespace ns_init_ColorLock
+
+// @f4 0x142af8ca0
+namespace ns_init_LocalProcessA {
+void atexit_LocalProcessA();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_LocalProcessA()
+{
+    atexit_atonexit(atexit_LocalProcessA);
+}
+}   // namespace ns_init_LocalProcessA
+
+// @f4 0x142af8cb0
+namespace ns_init_WorldLock {
+extern int WorldLock_uiLockCount;
+
+void init_WorldLock()
+{
+    WorldLock_uiLockCount = 0;
+}
+}   // namespace ns_init_WorldLock
+
+// @f4 0x142af8cc0
+namespace ns_init_bhavokDebugS {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
+extern Setting bhavokDebugS;   // INISetting "bHavokDebug:HAVOK"
+void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
+void atexit_bhavokDebugS();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the INISetting "bHavokDebug:HAVOK": registers it with the INISettingCollection.
+// src: STRING "bHavokDebug:HAVOK" (the key of the setting at bhavokDebugS)
+void InitINISetting_bHavokDebug_HAVOK()
+{
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(&bhavokDebugS);
+    etMemContextS = uiSaved;
+    atexit_atonexit(atexit_bhavokDebugS);
+}
+}   // namespace ns_init_bhavokDebugS
+
+// @f4 0x142af8d20
+namespace ns_init_bregisterAllVDBViewersS {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
+extern Setting bregisterAllVDBViewersS;   // INISetting "bRegisterAllVDBViewers:HAVOK"
+void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
+void atexit_bregisterAllVDBViewersS();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the INISetting "bRegisterAllVDBViewers:HAVOK": registers it with the INISettingCollection.
+// src: STRING "bRegisterAllVDBViewers:HAVOK" (the key of the setting at bregisterAllVDBViewersS)
+void InitINISetting_bRegisterAllVDBViewers_HAVOK()
+{
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(&bregisterAllVDBViewersS);
+    etMemContextS = uiSaved;
+    atexit_atonexit(atexit_bregisterAllVDBViewersS);
+}
+}   // namespace ns_init_bregisterAllVDBViewersS
+
+// @f4 0x142af8d80
+namespace ns_init_bshowDisabledAsserts {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
+extern Setting bshowDisabledAsserts;   // INISetting "bshowDisabledAsserts:HAVOK"
+void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
+void atexit_bshowDisabledAsserts();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the INISetting "bshowDisabledAsserts:HAVOK": registers it with the INISettingCollection.
+// src: STRING "bshowDisabledAsserts:HAVOK" (the key of the setting at bshowDisabledAsserts)
+void InitINISetting_bshowDisabledAsserts_HAVOK()
+{
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(&bshowDisabledAsserts);
+    etMemContextS = uiSaved;
+    atexit_atonexit(atexit_bshowDisabledAsserts);
+}
+}   // namespace ns_init_bshowDisabledAsserts
+
+// @f4 0x142af8de0
+namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkVisualDebugger {
+extern float fHk2BSScaleSC_bhkVisualDebugger;
+extern float fBS2HkScaleSC_bhkVisualDebugger;
+
+// Derives one global setting from another at startup.
+void init_bhkConvert_fBS2HkScaleSC_bhkVisualDebugger()
+{
+    fBS2HkScaleSC_bhkVisualDebugger = 1.0f / fHk2BSScaleSC_bhkVisualDebugger;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkVisualDebugger
+
+// @f4 0x142af8e00
+namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkVisualDebugger {
+extern float fBS2HkScaleSC_bhkVisualDebugger;
+extern float vBS2HkScaleSC_bhkVisualDebugger;
+extern float vBS2HkScaleSC_m128_f32_1_bhkVisualDebugger;
+extern float vBS2HkScaleSC_m128_f32_2_bhkVisualDebugger;
+
+void init_bhkConvert_vBS2HkScaleSC_bhkVisualDebugger()
+{
+	vBS2HkScaleSC_bhkVisualDebugger = fBS2HkScaleSC_bhkVisualDebugger;
+	vBS2HkScaleSC_m128_f32_1_bhkVisualDebugger = fBS2HkScaleSC_bhkVisualDebugger;
+	vBS2HkScaleSC_m128_f32_2_bhkVisualDebugger = fBS2HkScaleSC_bhkVisualDebugger;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkVisualDebugger
+
+// @f4 0x142af8e30
+namespace ns_init_bhkConvert_vHk2BSScaleSC_bhkVisualDebugger {
+extern float fHk2BSScaleSC_bhkVisualDebugger;
+extern float vHk2BSScaleSC_bhkVisualDebugger;
+extern float vHk2BSScaleSC_m128_f32_1_bhkVisualDebugger;
+extern float vHk2BSScaleSC_m128_f32_2_bhkVisualDebugger;
+
+void init_bhkConvert_vHk2BSScaleSC_bhkVisualDebugger()
+{
+	vHk2BSScaleSC_bhkVisualDebugger = fHk2BSScaleSC_bhkVisualDebugger;
+	vHk2BSScaleSC_m128_f32_1_bhkVisualDebugger = fHk2BSScaleSC_bhkVisualDebugger;
+	vHk2BSScaleSC_m128_f32_2_bhkVisualDebugger = fHk2BSScaleSC_bhkVisualDebugger;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_bhkVisualDebugger
+
+// @f4 0x142c00760
+namespace ns_atexit_LocalProcessA {
+// Stand-in (Q5 flagged until include/ has the class).
+class Obj {
+public:
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4(void*, uint32_t);
+};
+
+extern Obj hkContainerHeapAllocator_s_alloc;
+extern void* LocalProcessA;
+extern uint32_t LocalProcessA_m_size;
+extern uint32_t LocalProcessA_m_capacityAndFlags;
+
+void atexit_LocalProcessA()
+{
+    uint32_t v = LocalProcessA_m_capacityAndFlags;
+    LocalProcessA_m_size = 0;
+    if ((int)v >= 0) {
+        Obj* gp = &hkContainerHeapAllocator_s_alloc;
+        gp->Slot4(LocalProcessA, (v & 0x3fffffff) * 8);
+    }
+    LocalProcessA = 0;
+    LocalProcessA_m_capacityAndFlags = 0x80000000u;
+}
+}   // namespace ns_atexit_LocalProcessA
+
+// @f4 0x142c007c0
+namespace ns_atexit_bhavokDebugS {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
+class INISettingCollection
+{
+public:
+	virtual ~INISettingCollection();
+	virtual void Add(Setting* apSetting);
+	virtual void Remove(Setting* apSetting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+extern void* bhavokDebugS;
+extern unsigned char SettingT_INISettingCollection_vftable[];
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(void* apSetting);
+
+// src: STRING "bHavokDebug:HAVOK" (the key of the setting at bhavokDebugS)
+void DestroyINISetting_bHavokDebug_HAVOK()
+{
+	bhavokDebugS = SettingT_INISettingCollection_vftable;
+	SettingT_INISettingCollection_InitCollection();
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bhavokDebugS));
+	Setting_dtor(&bhavokDebugS);
+}
+}   // namespace ns_atexit_bhavokDebugS
+
+// @f4 0x142c00800
+namespace ns_atexit_bregisterAllVDBViewersS {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
+class INISettingCollection
+{
+public:
+	virtual ~INISettingCollection();
+	virtual void Add(Setting* apSetting);
+	virtual void Remove(Setting* apSetting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+extern void* bregisterAllVDBViewersS;
+extern unsigned char SettingT_INISettingCollection_vftable[];
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(void* apSetting);
+
+// src: STRING "bRegisterAllVDBViewers:HAVOK" (the key of the setting at bregisterAllVDBViewersS)
+void DestroyINISetting_bRegisterAllVDBViewers_HAVOK()
+{
+	bregisterAllVDBViewersS = SettingT_INISettingCollection_vftable;
+	SettingT_INISettingCollection_InitCollection();
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bregisterAllVDBViewersS));
+	Setting_dtor(&bregisterAllVDBViewersS);
+}
+}   // namespace ns_atexit_bregisterAllVDBViewersS
+
+// @f4 0x142c00840
+namespace ns_atexit_bshowDisabledAsserts {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
+class INISettingCollection
+{
+public:
+	virtual ~INISettingCollection();
+	virtual void Add(Setting* apSetting);
+	virtual void Remove(Setting* apSetting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+extern void* bshowDisabledAsserts;
+extern unsigned char SettingT_INISettingCollection_vftable[];
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(void* apSetting);
+
+// src: STRING "bshowDisabledAsserts:HAVOK" (the key of the setting at bshowDisabledAsserts)
+void DestroyINISetting_bshowDisabledAsserts_HAVOK()
+{
+	bshowDisabledAsserts = SettingT_INISettingCollection_vftable;
+	SettingT_INISettingCollection_InitCollection();
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bshowDisabledAsserts));
+	Setting_dtor(&bshowDisabledAsserts);
+}
+}   // namespace ns_atexit_bshowDisabledAsserts

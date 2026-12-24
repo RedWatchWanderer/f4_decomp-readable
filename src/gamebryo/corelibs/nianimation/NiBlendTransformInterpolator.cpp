@@ -9,40 +9,40 @@
 // @f4 0x141c24620
 namespace ns_NiBlendTransformInterpolator_CreateClone {
 extern "C" {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern void* NiBlendTransformInterpolator_vftable[];
 void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
-void NiBlendInterpolator_ctor_void(void* mem);
+void NiBlendInterpolator_ctor(void* mem);
 void NiBlendInterpolator_CopyMembers(void* self, void* prop, void* arg);
 }
 
-struct _141c24620_Tls {
+struct Tls {
     uint32_t prev;
-    _141c24620_Tls(uint32_t v) : prev(etMemContextS_2) {
-        etMemContextS_2 = v;
+    Tls(uint32_t v) : prev(etMemContextS) {
+        etMemContextS = v;
     }
-    ~_141c24620_Tls() {
-        etMemContextS_2 = prev;
+    ~Tls() {
+        etMemContextS = prev;
     }
 };
 
-struct _141c24620_Obj {
+struct Obj {
     void* vtbl;
 };
 
 // Allocates a property under guarded TLS mode and attaches it to the target object.
 // src: RTTI
 void* CreateGuardedProperty(void* self, void* arg) {
-    _141c24620_Tls guard(0x74);
+    Tls guard(0x74);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    _141c24620_Obj* obj = (_141c24620_Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x48, 0, false);
+    Obj* obj = (Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x48, 0, false);
     if (obj) {
-        NiBlendInterpolator_ctor_void(obj);
+        NiBlendInterpolator_ctor(obj);
         obj->vtbl = NiBlendTransformInterpolator_vftable;
     } else {
         obj = 0;
@@ -122,14 +122,14 @@ public:
 };
 
 // Per-thread heap guard: .tls + 0x9c0 (template VA 0x146a8c9c0).
-extern __declspec(thread) int etMemContextS_2[1];
+extern __declspec(thread) int etMemContextS[1];
 
 extern unsigned char MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, unsigned int* state);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int align, unsigned int flags);
-void NiBlendInterpolator_ctor_void(void* self);
+void NiBlendInterpolator_ctor(void* self);
 
 // The saved guard value kept in a holder object.
 struct Holder
@@ -140,26 +140,26 @@ struct Holder
 NiBlendTransformInterpolator* NiBlendTransformInterpolator_CreateObject()
 {
     Holder holder;
-    holder.saved = etMemContextS_2[0];
-    etMemContextS_2[0] = 0x74;
+    holder.saved = etMemContextS[0];
+    etMemContextS[0] = 0x74;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);
     if (mem != 0)
     {
-        NiBlendInterpolator_ctor_void(mem);
+        NiBlendInterpolator_ctor(mem);
         ((NiBlendTransformInterpolator*)mem)
             ->NiBlendTransformInterpolator::NiBlendTransformInterpolator();
-        etMemContextS_2[0] = holder.saved;
+        etMemContextS[0] = holder.saved;
         return (NiBlendTransformInterpolator*)mem;
     }
-    etMemContextS_2[0] = holder.saved;
+    etMemContextS[0] = holder.saved;
     return 0;
 }
 }   // namespace ns_NiBlendTransformInterpolator_CreateObject
 
 // @f4 0x141c24810
-namespace ns_NiBlendTransformInterpolator_ctor_bool_float_u_char {
+namespace ns_NiBlendTransformInterpolator_ctor_bool {
 // The object under construction: its vtable pointer comes first.
 struct ConstructedObject
 {
@@ -167,21 +167,21 @@ struct ConstructedObject
 };
 
 // Base constructor of the object.
-void NiBlendInterpolator_ctor_bool_float_u_char(ConstructedObject* object);
+void NiBlendInterpolator_ctor_bool(ConstructedObject* object);
 
 extern const char NiBlendTransformInterpolator_vftable;
 
 // Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* NiBlendTransformInterpolator_ctor_bool_float_u_char(ConstructedObject* object)
+ConstructedObject* NiBlendTransformInterpolator_ctor_bool(ConstructedObject* object)
 {
-    NiBlendInterpolator_ctor_bool_float_u_char(object);
+    NiBlendInterpolator_ctor_bool(object);
     object->vtable = &NiBlendTransformInterpolator_vftable;
     return object;
 }
-}   // namespace ns_NiBlendTransformInterpolator_ctor_bool_float_u_char
+}   // namespace ns_NiBlendTransformInterpolator_ctor_bool
 
 // @f4 0x141c24840
-namespace ns_NiBlendTransformInterpolator_Update_float_NiObjectNET_NiQuatTransform {
+namespace ns_NiBlendTransformInterpolator_Update_NiQuatTransform {
 class NiObjectNET;
 struct NiQuatTransform;
 
@@ -214,7 +214,7 @@ bool Update(NiBlendTransformInterpolatorUpdateView* interpolator, float time, Ni
     interpolator->lastTime = time;
     return result;
 }
-}   // namespace ns_NiBlendTransformInterpolator_Update_float_NiObjectNET_NiQuatTransform
+}   // namespace ns_NiBlendTransformInterpolator_Update_NiQuatTransform
 
 // @f4 0x141c248c0
 namespace ns_NiBlendTransformInterpolator_IsTransformValueSupported {
@@ -238,26 +238,26 @@ void NiBlendTransformInterpolator_CreateCloneInPlace(void)
 }   // namespace ns_NiBlendTransformInterpolator_CreateCloneInPlace
 
 // @f4 0x141c248e0
-namespace ns_NiBlendTransformInterpolator_ctor_void {
+namespace ns_NiBlendTransformInterpolator_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiBlendTransformInterpolator_vftable[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* NiBlendTransformInterpolator_ctor_void();
+    CombatInventoryItem* NiBlendTransformInterpolator_ctor();
 };
 // Base class constructor.
-void NiBlendInterpolator_ctor_void(CombatInventoryItem* item);
+void NiBlendInterpolator_ctor(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiBlendTransformInterpolator_ctor_void()
+CombatInventoryItem* CombatInventoryItem::NiBlendTransformInterpolator_ctor()
 {
-    NiBlendInterpolator_ctor_void(this);
+    NiBlendInterpolator_ctor(this);
     vftable = NiBlendTransformInterpolator_vftable;
     return this;
 }
-}   // namespace ns_NiBlendTransformInterpolator_ctor_void
+}   // namespace ns_NiBlendTransformInterpolator_ctor
 
 // @f4 0x141c24910
 namespace ns_NiBlendTransformInterpolator_InterpolatorIsCorrectType {
@@ -403,7 +403,7 @@ void NiQuaternion_SetValues(Vector4* object, float x, float y, float z, float w)
 }   // namespace ns_NiQuaternion_SetValues
 
 // @f4 0x141c25080
-namespace ns_NiBlendTransformInterpolator_Update_float_NiObjectNET_float {
+namespace ns_NiBlendTransformInterpolator_Update {
 // src: PC_PDB_2019 0x141c25080
 class NiObjectNET;
 
@@ -428,51 +428,51 @@ bool NiBlendTransformInterpolator::Update(float fTime, NiObjectNET* pkInterpTarg
 {
     return NiInterpolator::Update(fTime, pkInterpTarget, kValue.x);
 }
-}   // namespace ns_NiBlendTransformInterpolator_Update_float_NiObjectNET_float
+}   // namespace ns_NiBlendTransformInterpolator_Update
 
 // @f4 0x141c25090
-namespace ns_NiBlendTransformInterpolator_Update_float_NiObjectNET_NiColorA {
-void NiInterpolator_Update_float_NiObjectNET_NiColorA();
+namespace ns_NiBlendTransformInterpolator_Update_NiColorA {
+void NiInterpolator_Update_NiColorA();
 
-void NiBlendTransformInterpolator_Update_float_NiObjectNET_NiColorA(void)
+void NiBlendTransformInterpolator_Update_NiColorA(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiColorA();
+    NiInterpolator_Update_NiColorA();
     return;
 }
-}   // namespace ns_NiBlendTransformInterpolator_Update_float_NiObjectNET_NiColorA
+}   // namespace ns_NiBlendTransformInterpolator_Update_NiColorA
 
 // @f4 0x141c250a0
-namespace ns_NiBlendTransformInterpolator_Update_float_NiObjectNET_NiPoint3 {
-void NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+namespace ns_NiBlendTransformInterpolator_Update_NiPoint3 {
+void NiInterpolator_Update_NiPoint3();
 
-void NiBlendTransformInterpolator_Update_float_NiObjectNET_NiPoint3(void)
+void NiBlendTransformInterpolator_Update_NiPoint3(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+    NiInterpolator_Update_NiPoint3();
     return;
 }
-}   // namespace ns_NiBlendTransformInterpolator_Update_float_NiObjectNET_NiPoint3
+}   // namespace ns_NiBlendTransformInterpolator_Update_NiPoint3
 
 // @f4 0x141c250b0
-namespace ns_NiBlendTransformInterpolator_Update_float_NiObjectNET_NiQuaternion {
-void NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+namespace ns_NiBlendTransformInterpolator_Update_NiQuaternion {
+void NiInterpolator_Update_NiQuaternion();
 
-void NiBlendTransformInterpolator_Update_float_NiObjectNET_NiQuaternion(void)
+void NiBlendTransformInterpolator_Update_NiQuaternion(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+    NiInterpolator_Update_NiQuaternion();
     return;
 }
-}   // namespace ns_NiBlendTransformInterpolator_Update_float_NiObjectNET_NiQuaternion
+}   // namespace ns_NiBlendTransformInterpolator_Update_NiQuaternion
 
 // @f4 0x141c250c0
-namespace ns_NiBlendTransformInterpolator_Update_float_NiObjectNET_bool {
-void NiInterpolator_Update_float_NiObjectNET_bool();
+namespace ns_NiBlendTransformInterpolator_Update_bool {
+void NiInterpolator_Update_bool();
 
-void NiBlendTransformInterpolator_Update_float_NiObjectNET_bool(void)
+void NiBlendTransformInterpolator_Update_bool(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_bool();
+    NiInterpolator_Update_bool();
     return;
 }
-}   // namespace ns_NiBlendTransformInterpolator_Update_float_NiObjectNET_bool
+}   // namespace ns_NiBlendTransformInterpolator_Update_bool
 
 // @f4 0x142af0ba0
 namespace ns_init_NiBlendTransformInterpolator_ms_RTTI {

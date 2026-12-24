@@ -7,7 +7,7 @@
 #include <intrin.h>
 
 // @f4 0x14018a690
-namespace ns_BGSDecalNode_ctor_NiNode_bool {
+namespace ns_BGSDecalNode_ctor_NiNode {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apAlloc);
 extern void BSTArrayBase_ctor(BSTArrayBase* apBase);
 
@@ -32,12 +32,12 @@ struct NiUpdateData
 extern BSFixedString FixedStrings_strSkinnedDecalNode;
 extern BSFixedString FixedStrings_strDecalNode;
 extern uint32_t S19_BGSDecalNode;
-extern NiUpdateData UpdateData_BGSDecalNode;
+extern NiUpdateData UpdateData;
 
 class NiAVObject;
 class NiNode;
 
-extern void NiObjectNET_SetName_NiObjectNET(NiNode* apThis, const BSFixedString& arName);
+extern void NiObjectNET_SetName(NiNode* apThis, const BSFixedString& arName);
 extern void NiAVObject_Update(NiNode* apThis, NiUpdateData& arData);
 
 template <class T>
@@ -107,11 +107,11 @@ BGSDecalNode::BGSDecalNode(NiNode* apNode, bool abSkinnedNode)
 {
     if (abSkinnedNode)
     {
-        NiObjectNET_SetName_NiObjectNET(this, FixedStrings_strSkinnedDecalNode);
+        NiObjectNET_SetName(this, FixedStrings_strSkinnedDecalNode);
     }
     else
     {
-        NiObjectNET_SetName_NiObjectNET(this, FixedStrings_strDecalNode);
+        NiObjectNET_SetName(this, FixedStrings_strDecalNode);
     }
     if (apNode)
     {
@@ -120,11 +120,11 @@ BGSDecalNode::BGSDecalNode(NiNode* apNode, bool abSkinnedNode)
     if ((S19_BGSDecalNode & 1) == 0)
     {
         S19_BGSDecalNode |= 1;
-        UpdateData_BGSDecalNode.Init();
+        UpdateData.Init();
     }
-    NiAVObject_Update(this, UpdateData_BGSDecalNode);
+    NiAVObject_Update(this, UpdateData);
 }
-}   // namespace ns_BGSDecalNode_ctor_NiNode_bool
+}   // namespace ns_BGSDecalNode_ctor_NiNode
 
 // @f4 0x14018a790
 namespace ns_BGSDecalNode_dtor {
@@ -227,7 +227,7 @@ public:
     }
 };
 class BGSDecalManager { public: void RemoveDecal(unsigned int,bool); };
-extern BGSDecalManager* BSTSingletonSDMBase_pinstanceS_48;
+extern BGSDecalManager* BSTSingletonSDMBase_pinstanceS_BGSDecalManager;
 class BGSDecalNode : public NiNode {
 public:
     BSTArray<NiPointer<BSTempEffect> > DecalA;
@@ -238,7 +238,7 @@ public:
 // src: PC_PDB_2019 0x14018a790
 BGSDecalNode::~BGSDecalNode() {
     for (NiPointer<BSTempEffect>& effect : DecalA)
-        BSTSingletonSDMBase_pinstanceS_48->RemoveDecal(effect->uiEffectID,false);
+        BSTSingletonSDMBase_pinstanceS_BGSDecalManager->RemoveDecal(effect->uiEffectID,false);
 }
 static_assert(sizeof(NiObjectNET)==40,"Object NET layout");
 static_assert(sizeof(NiAVObject)==288,"AV object layout");

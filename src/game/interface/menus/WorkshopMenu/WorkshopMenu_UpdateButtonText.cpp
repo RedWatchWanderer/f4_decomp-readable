@@ -130,7 +130,7 @@ class ViewCasterBase {
 public:
   RefHandle QActivatePickRef() const;
 };
-extern ViewCasterBase *BSTSingletonSDMBase_pinstanceS_58;
+extern ViewCasterBase *BSTSingletonSDMBase_pinstanceS_ViewCaster;
 extern RefHandle Workshop_hLastPlacedSplineMarker, Workshop_hPlacementItem;
 extern BGSPerk *WorkshopLocalLeaderPerk_DO_pForm;
 extern BGSKeyword *WorkShopObject_DO_pForm, *WNPC_Command_KW_pForm, *WNPC_Move_KW_pForm, *WNPC_Caravan_KW_pForm;
@@ -163,7 +163,7 @@ bool ItemIsPowerConnection(const TESObjectREFR &);
 namespace nsWorkshopMenu {
 bool ItemCanBeRepaired(const TESObjectREFR *);
 }
-extern Actor *PlayerCharacter_GetActorDoingPlayerCommand_PlayerCharacter(PlayerCharacter *);
+extern Actor *PlayerCharacter_GetActorDoingPlayerCommand(PlayerCharacter *);
 class PlayerCharacter : public Actor {};
 extern unsigned char Actor_GetPerkRank(Actor *, const BGSPerk *);
 extern Workshop::WorkshopMenuNode Workshop_WireNode;
@@ -188,7 +188,7 @@ void WorkshopMenu::UpdateButtonText() {
   using namespace Workshop;
   if (!MenuObj.IsDisplayObject())
     return;
-  TESObjectREFR *picked = Lookup(BSTSingletonSDMBase_pinstanceS_58->QActivatePickRef());
+  TESObjectREFR *picked = Lookup(BSTSingletonSDMBase_pinstanceS_ViewCaster->QActivatePickRef());
   NiPointer<TESObjectREFR> splast = Lookup(Workshop_hLastPlacedSplineMarker);
   NiPointer<TESObjectREFR> spplacementRef = Lookup(Workshop_hPlacementItem);
   TESObjectREFR *placement = spplacementRef;
@@ -223,7 +223,7 @@ void WorkshopMenu::UpdateButtonText() {
                                    powerConnection,
                                    buildable,
                                    picked && IsLivingActor(picked),
-                                   PlayerCharacter_GetActorDoingPlayerCommand_PlayerCharacter(pPlayer_2) && !deadActor,
+                                   PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2) && !deadActor,
                                    picked && !deadActor && HasKeyword(picked, WorkShopObject_DO_pForm),
                                    ItemNeedsRepair(placement) &&
                                        !nsWorkshopMenu::ItemCanBeRepaired(placement),

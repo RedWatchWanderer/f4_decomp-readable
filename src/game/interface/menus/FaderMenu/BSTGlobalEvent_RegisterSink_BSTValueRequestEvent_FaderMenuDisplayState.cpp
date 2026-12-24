@@ -88,19 +88,19 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 };
 
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<FaderMenuDisplayState > >::EventSource  // src: modding community (Buffout 4 PDB)
-BSTGlobalEvent::EventSource<BSTValueRequestEvent<FaderMenuDisplayState > >* BSTGlobalEvent_EventSource_ctor_HUDDataModel(void* storage,
+BSTGlobalEvent::EventSource<BSTValueRequestEvent<FaderMenuDisplayState > >* BSTGlobalEvent_EventSource_ctor_FaderMenuDisplayState(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<FaderMenuDisplayState > >* BSTSingletonSDMBase_pinstanceS_186;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_85[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<FaderMenuDisplayState > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_FaderMenuDisplayState[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<BSTValueRequestEvent<FaderMenuDisplayState > >(BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState > >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_186) {
-        BSTSingletonSDMBase_pinstanceS_186 = BSTGlobalEvent_EventSource_ctor_HUDDataModel(BSTSingletonSDMOpStaticBuffer_cBuffer_85, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState = BSTGlobalEvent_EventSource_ctor_FaderMenuDisplayState(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_FaderMenuDisplayState, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_186->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState->RegisterSink(sink);
 }

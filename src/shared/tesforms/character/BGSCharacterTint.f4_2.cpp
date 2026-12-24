@@ -1,186 +1,287 @@
 // Functions of shared/tesforms/character/BGSCharacterTint in the original source (src: PDB 1.10.155).
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "TESForm.h"
+#include "MemoryManager.h"
 #include "BSTArray.h"
-#include "BSSimpleList.h"
-#include "CHUNK_ID.h"
 #include <new>
 
-// @f4 0x1402a6c90
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BGSCharacterTint_Template_Group_Load {
-#define BSTARRAY_SPECIAL_MEMBERS
+// @f4 0x1402a5c40
+namespace ns_BGSCharacterTint_Template_Groups_AddGroup {
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* initState);
 
-enum TES_RETURN_CODE {
-    kTESReturn_None = 0
+void BGSLocalizedString_ctor(void* object);
+void BGSLocalizedString_SetString(void* object, void* source);
+void BSTArrayHeapAllocator_ctor(void* allocator);
+void BSTArrayBase_ctor(void* arrayBase);
+
+// Returns the heap, setting it up on first use.
+inline MemoryManager& GetMemoryManager()
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    return MemoryManager_Instance_cbuffer;
+}
+
+// The 0x28-byte entry this function creates.
+struct EntryBase {
+    EntryBase() { BGSLocalizedString_ctor(this); }
+    void* header;
 };
 
-struct FORM {
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t formID;
-    uint32_t versionControl;
-    uint16_t formVersion;
-    uint16_t vcVersion;
+struct Entry : EntryBase {
+    static void* operator new(size_t size) { return GetMemoryManager().Allocate(size, 0, false); }
+
+    Entry() : index(-1), count(0) {}
+
+    int32_t index;
+    uint32_t count;
+    struct Items {
+        Items()
+        {
+            BSTArrayHeapAllocator_ctor(&allocator);
+            BSTArrayBase_ctor(&base);
+        }
+        BSTArrayHeapAllocator allocator;
+        BSTArrayBase base;
+    } items;
 };
 
-struct TESFileHeader {
-    float version;
-    uint32_t formCount;
-    uint32_t nextObjectID;
+// An array of entry pointers.
+struct EntryList {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+
+    Entry* BGSCharacterTint_Template_Groups_AddGroup(void* source);
 };
 
-class TESObjectCELL;
-class TESBitArrayFile;
-struct FORM_GROUP;
+// Creates an entry, copies it from source when one is given, and appends it.
+Entry* EntryList::BGSCharacterTint_Template_Groups_AddGroup(void* source)
+{
+    Entry* entry = new Entry;
+    if (source) {
+        BGSLocalizedString_SetString(entry, source);
+    }
+    uint32_t index = base.AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&allocator), allocator.capacity, sizeof(Entry*));
+    if (index != 0xFFFFFFFF) {
+        new (&static_cast<Entry**>(allocator.data)[index]) Entry*(entry);
+    }
+    return entry;
+}
+}   // namespace ns_BGSCharacterTint_Template_Groups_AddGroup
 
-class TESFile {
+// @f4 0x1402a9db0
+namespace ns_BGSCharacterTint_Template_Group_dtor {
+// src: PC_PDB_2019 0x1402a9db0
+// BGSCharacterTint::Template::Group::~Group() (Shared/TESForms/Character/BGSCharacterTint.cpp): frees the entry list,
+// then the localized name.
+
+// BSTArrayBase / BSTArrayHeapAllocator destructors (not declared by the shared header yet).
+void BSTArrayBase_dtor(BSTArrayBase* base);
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+
+// src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
+class BSTSmallArrayHeapAllocatorCore
+{
 public:
-    bool NextChunk();
-    CHUNK_ID GetTESChunk();
-    bool GetChunkData(void* apData, uint32_t auiMaxBytes);
-    uint32_t GetChunkDataSize() const { return m_actualChunkSize; }
+    void Deallocate();
 
-    TES_RETURN_CODE m_lastError;
-    TESFile* pThreadSafeParent;
-    uint64_t ThreadSafeFileMap[6];
-    void* spPageCache;
-    void* m_pLockedFile;
-    void* m_pFile;
-    TESBitArrayFile* pFormUserDataBitArray;
-    TESBitArrayFile* pFormVersionBitArray;
-    TESBitArrayFile* pFormIDBitArray;
-    char m_Filename[260];
-    char m_Path[260];
-    char* m_pBuffer;
-    uint32_t m_uiBufferAllocSize;
-    uint32_t m_firstCellOffset;
-    uint32_t m_currCellOffset;
-    TESObjectCELL* m_pCurrCell;
-    uint32_t m_currRefOffset;
-    FORM m_currentform;
-    CHUNK_ID m_currentchunkID;
-    uint32_t m_actualChunkSize;
-    uint32_t m_filesize;
-    uint32_t m_fileoffset;
-    uint32_t m_formoffset;
-    uint32_t m_chunkoffset;
-    FORM m_saveform;
-    uint32_t m_saveformoffset;
-    uint32_t m_savechunkoffset;
-    BSSimpleList<FORM_GROUP*> m_grouplist;
-    bool bHasGroups;
-    uint64_t m_FileInfo[4];
-    TESFileHeader fileHeaderInfo;
-    uint32_t m_Flags;
-    BSSimpleList<char*> listMasters;
-    BSSimpleList<uint64_t*> listMastersData;
-    uint32_t iMasterCount;
-    TESFile** m_pMasterPtrs;
-    uint64_t DeletedFormTime;
-    uint8_t cCompileIndex;
-    uint16_t sSmallFileCompileIndex;
-    void* cCreatedBy[2];
-    void* cSummary[2];
-    char* pDecompressedFormBuffer;
-    uint32_t iDecompressedFormBufferSize;
-    void* pReservedDecompressionBuffer;
-    uint32_t iReservedDecompressionBufferSize;
-    void* pInteriorCellOffsetData;
+    unsigned int uiCapacity : 31;    // 00
+    unsigned int bLocal : 1;
 };
 
-class BGSLocalizedString {
+// src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>)
+template <unsigned int N>
+class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
+{
 public:
-    void SetString(const char* apStr);
-    void LoadChunk(TESFile& arFile);
+    void* GetBuffer() const { return bLocal ? (void*)Local : pHeap; }
+
+    union
+    {
+        void* pHeap;
+        char Local[N];
+    };                               // 08
+};
+
+// Storage access and allocator teardown for each allocator kind.
+inline void* GetArrayBuffer(const BSTArrayHeapAllocator& arAllocator)
+{
+    return arAllocator.data;
+}
+
+template <unsigned int N>
+inline void* GetArrayBuffer(const BSTSmallArrayHeapAllocator<N>& arAllocator)
+{
+    return arAllocator.GetBuffer();
+}
+
+inline void DestroyAllocator(BSTArrayHeapAllocator* apAllocator)
+{
+    BSTArrayHeapAllocator_dtor(apAllocator);
+}
+
+template <unsigned int N>
+inline void DestroyAllocator(BSTSmallArrayHeapAllocator<N>*)
+{
+}
+
+// src: PC_PDB_2019 (BSTArray<T, Allocator>)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    ~BSTArray()
+    {
+        if (GetArrayBuffer(*this)) {
+            unsigned int count = this->size;
+            T* items = (T*)GetArrayBuffer(*this);
+            for (unsigned int i = 0; i < count; ++i) {
+                items->~T();
+                ++items;
+            }
+            this->Deallocate();
+            this->size = 0;
+        }
+        BSTArrayBase_dtor(this);
+        DestroyAllocator(this);
+    }
+};
+
+// src: PC_PDB_2019 (BSTSmallArray<T, N>)
+template <class T, unsigned int N>
+class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> >
+{
+};
+
+// src: symbol map (~BSFixedStringCS is bound)
+class BSFixedStringCS
+{
+public:
+    ~BSFixedStringCS();
+
+    const char* data;
+};
+
+// src: PC_PDB_2019 (BGSLocalizedString)
+class BGSLocalizedString
+{
+public:
+    BSFixedStringCS kString;
+};
+
+// src: PC_PDB_2019 (BGSCharacterTint)
+class BGSCharacterTint
+{
+public:
+    class Template
+    {
+    public:
+        class Entry;
+
+        // src: PC_PDB_2019 (BGSCharacterTint::Template::Group)
+        class Group
+        {
+        public:
+            ~Group();
+
+            BGSLocalizedString Name;                                    // 00
+            unsigned int ID;                                            // 08
+            unsigned int ChargenIndex;                                  // 0c
+            BSTArray<Entry*, BSTArrayHeapAllocator> EntriesA;           // 10
+        };
+    };
+};
+
+BGSCharacterTint::Template::Group::~Group()
+{
+}
+}   // namespace ns_BGSCharacterTint_Template_Group_dtor
+
+// @f4 0x1402aa110
+namespace ns_BSContainer_ArrayElementDeleter_operator_call_Group {
+void BSTArrayBase_dtor(BSTArrayBase* apBase);
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apAllocator);
+
+void MemoryManager_UpdateInitState(MemoryManager* apManager, unsigned int* apFence);
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern unsigned int MemoryManager_Instance_uiinitFence;
+
+class BSFixedStringCS
+{
+public:
+    ~BSFixedStringCS();
 
     const char* pData;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
+class BGSLocalizedString : public BSFixedStringCS
+{
+};
+
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
+{
 public:
-    uint32_t Add(const T& arItem) {
-        uint32_t uiIndex;
+    ~BSTArray()
+    {
+        if (data)
         {
-            BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
-            uiIndex = AddUninitialized(kFunctor, this->capacity, sizeof(T));
+            Deallocate();
+            size = 0;
         }
-        if (uiIndex != 0xFFFFFFFF) {
-            T* pSlot = reinterpret_cast<T*>(this->data) + uiIndex;
-            if (pSlot) {
-                new (pSlot) T(arItem);
-            }
-        }
-        return uiIndex;
+        BSTArrayBase_dtor(this);
+        BSTArrayHeapAllocator_dtor(this);
     }
 };
 
-namespace BGSCharacterTint {
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        kStop = 0,
+        kContinue = 1
+    };
 
-enum EntrySlot {
-    kSlot_None = 0
-};
-
-namespace Template {
-
-class Entry {
-public:
-    static Entry* Create(EntrySlot aeSlot, uint16_t ausID, TESForm* apOwner);
-    void Load(TESFile* apFile);
-
-    void* vftable;
-    BGSLocalizedString Name;
-};
-
-class Group {
-public:
-    void Load(TESFile* apFile, TESForm* apOwner);
-
-    BGSLocalizedString Name;
-    uint32_t ID;
-    uint32_t ChargenIndex;
-    BSTArray<Entry*, BSTArrayHeapAllocator> EntriesA;
-};
-
-}
+    template <class T>
+    struct ArrayElementDeleter
+    {
+        ForEachResult operator()(T* apThing);
+    };
 }
 
-// src: PC_PDB_2019 0x1402a6c90
-void BGSCharacterTint::Template::Group::Load(TESFile* apFile, TESForm* apOwner) {
-    Name.LoadChunk(*apFile);
-    apFile->NextChunk();
+namespace BGSCharacterTint
+{
+    class Template
+    {
+    public:
+        class Entry;
 
-    bool bDone = false;
-    while (!bDone) {
-        uint32_t uislotAndID = 0;
-        switch (static_cast<uint32_t>(apFile->GetTESChunk())) {
-        case 0x45475454:
-            if (apFile->GetChunkDataSize() > 0) {
-                apFile->GetChunkData(&ChargenIndex, sizeof(ChargenIndex));
-            }
-            bDone = true;
-            break;
-
-        case 0x49544554:
-            apFile->GetChunkData(&uislotAndID, sizeof(uislotAndID));
+        class Group
+        {
+        public:
+            static void operator delete(void* apMemory)
             {
-                EntrySlot eSlot = static_cast<EntrySlot>(static_cast<uint16_t>(uislotAndID));
-                Entry* pEntry = Entry::Create(eSlot, static_cast<uint16_t>(uislotAndID >> 16), apOwner);
-                if (pEntry) {
-                    EntriesA.Add(pEntry);
-                    pEntry->Name.SetString("");
-                }
-                if (!apFile->NextChunk()) {
-                    return;
-                }
-                pEntry->Load(apFile);
+                if (MemoryManager_Instance_uiinitFence != 2)
+                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                MemoryManager_Instance_cbuffer.Deallocate(apMemory, false);
             }
-            break;
-        }
-    }
+
+            BGSLocalizedString Name;
+            unsigned int ID;
+            unsigned int ChargenIndex;
+            BSTArray<Entry*> EntriesA;
+        };
+    };
 }
-}   // namespace ns_BGSCharacterTint_Template_Group_Load
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// src: PC_PDB_2019 0x1402aa110
+template <>
+BSContainer::ForEachResult BSContainer::ArrayElementDeleter<BGSCharacterTint::Template::Group>::operator()(BGSCharacterTint::Template::Group* apThing)
+{
+    delete apThing;
+    return kContinue;
+}
+}   // namespace ns_BSContainer_ArrayElementDeleter_operator_call_Group

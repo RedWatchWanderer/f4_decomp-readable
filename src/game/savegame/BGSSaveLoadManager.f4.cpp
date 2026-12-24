@@ -1,607 +1,283 @@
 // Functions of game/savegame/BGSSaveLoadManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include <new>
-#include <string.h>
+#include <intrin.h>
+#include <windows.h>
 #include "MemoryManager.h"
+#include "BSFixedString.h"
+#include <new>
+#include "BSTArray_inst.h"
+#include <stdlib.h>
+#include <string.h>
 #include "Setting.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
 
-// @f4 0x140ced6f0
-namespace ns_BGSSaveLoadManager_DoLoadGame {
-static const unsigned MAX_PATH = 260;
-extern "C" __declspec(dllimport) int __stdcall CreateDirectoryA(const char *, void *);
-
-extern __declspec(thread) uint32_t etMemContextS_2;
-
-class MemoryManager;
-class TESDataHandler;
-class MessageMenuManager;
-class BGSSaveLoadGame;
-class BGSSaveLoadFile;
-class BGSSaveLoadManager;
-class PlayerCharacter;
-class IMessageBoxCallback;
-struct SavefileMetadata;
-struct BSString;
-class BSFixedString;
-class BSScrapArrayAllocator;
-
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, size_t aSize, unsigned auiAlignment, bool abAlignmentRequired);
-extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired);
-
-extern void PlayerCharacter_ScopedInventoryChangeMessageContext_ctor(void *self, bool, bool);
-extern void PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(void *self);
-extern const char *BGSSaveLoadFile_GetFileName(BGSSaveLoadFile *self);
-extern void SavefileMetadata_FillDataFromFileName(SavefileMetadata *self, const char *apSaveName);
-extern void SavefileMetadata_dtor(SavefileMetadata *self);
-extern bool TESDataHandler_CheckModsLoaded(TESDataHandler *self, bool abEverModded);
-extern void MessageMenuManager_CreateYesNoMessage(MessageMenuManager *self, const char *apHeaderText, const char *apBodyText,
-                          IMessageBoxCallback *apCallback, int aWarningContext, bool abReverse, bool aEnsureUnique);
-extern BGSSaveLoadFile *BGSSaveLoadFile_CreateFileA(const char *apFileName, bool abWrite, unsigned aiBufferSize);
-extern void BGSSaveLoadFile_SetSaveFileName(BGSSaveLoadFile *self, const char *apFileName);
-extern bool BGSSaveLoadFile_Open(BGSSaveLoadFile *self);
-extern void BGSSaveLoadFile_dtor(BGSSaveLoadFile *self);
-extern bool BGSSaveLoadManager_LoadGameHeader(BGSSaveLoadManager *self, BGSSaveLoadFile *apFile, bool aPushLevelInformationToLoadingMenu);
-extern bool BGSSaveLoadGame_LoadGame(BGSSaveLoadGame *self, BGSSaveLoadFile *apFile, bool abIgnoreMissingContent,
-                          void *arMissingFilesA);
-extern unsigned __int64 TranslateFileIDToPlayerID_char(const char *apFileID);
-extern void BGSSaveLoadManager_SetCurrentPlayerID(BGSSaveLoadManager *self, unsigned __int64 aPlayerID);
-extern void BGSSaveLoadManager_EndLoadGame(BGSSaveLoadManager *self);
-extern bool BSStringT_char_1_DynamicMemoryManagementPol_Set(BSString *self, const char *apString, unsigned __int64 auiMaxLen);
-extern BSString &BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(BSString *self, const char *apString);
-extern const char *BSFixedString_QString(const BSFixedString *self);
-extern const char *BSGameDataSystemUtility_GetDLCTitleForDLCMasterFile(const char *apMasterFileName);
-extern void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator *self);
-extern void BSTArrayBase_ctor(BSTArrayBase *self);
-extern void BSTArrayBase_dtor(BSTArrayBase *self);
-extern void BGSSaveLoadManager_GetFullPath(BGSSaveLoadManager *self, const char *apFileName, char *apFullPath, bool abWrite);
-extern void BGSSaveLoadStatsMap_OutputSaveLoadStats(const char *apSaveFileName, unsigned auiOutputStats);
-extern int PlayerCharacter_GetDifficultyLevel(const PlayerCharacter *self);
-extern BSFixedString &BSFixedString_operator_shl(BSFixedString *self, const char *apString);
-extern void BGSSaveLoadManager_DeleteSaveFile(BGSSaveLoadManager *self, const char *apFileName, int aiDeviceID,
-                          bool abSkipRemainingSavesCheck);
-extern BSFixedString *BSFixedString_ctor_void(BSFixedString *self);
-extern void BSFixedString_dtor(BSFixedString *self);
-extern BSFixedString &BSFixedString_operator_assign_BSFixedString_2(BSFixedString *self, BSFixedString *aRhs);
-extern bool BGSSaveLoadManager_UpdatePlayerIDUsed(BGSSaveLoadManager *self, unsigned __int64 aPlayerID);
-extern void BGSSaveLoadManager_BuildSaveGameList(BGSSaveLoadManager *self, unsigned __int64 aPlayerID);
-extern void BGSSaveLoadManager_SetMostRecentSaveGame(BGSSaveLoadManager *self, const char *apSaveFileName, int aiDeviceID);
-
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
-extern MessageMenuManager *BSTSingletonSDMBase_pinstanceS_39;
-extern BGSSaveLoadGame *pSaveLoadGame_2;
-extern PlayerCharacter *pPlayer_2;
-extern char pLoadGameMissingContentFileName[260];
-extern int iLoadGameMissingContentDeviceID;
-extern unsigned uiLoadGameMissingContentOutputStats;
-extern unsigned LoadGameMissingContentType;
-extern bool bDisplayMissingContentDialogue_uValue_str;
-extern char BSUtilities_pPersonalPath[];
-extern const char *sLocalSavePath_uValue_str;
-extern const char *sSaveGameContentIsMissing_uValue_str;
-extern const char string_2[];
-extern const char string_35[];
-extern const char string_783[];
-extern const char string_780[];
-extern const void *LoadGameMissingContentCallBack_vftable[];
-
-class MemoryManager {
-public:
-  static MemoryManager *GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-  }
-};
-
-struct MemoryContextScope {
-  explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-  ~MemoryContextScope() { etMemContextS_2 = saved; }
-  uint32_t saved;
-};
-
-struct ScopedInventoryChangeMessageContext {
-  ScopedInventoryChangeMessageContext(bool a, bool b) { PlayerCharacter_ScopedInventoryChangeMessageContext_ctor(this, a, b); }
-  ~ScopedInventoryChangeMessageContext() { PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(this); }
-  bool value;
-};
+// @f4 0x140cec500
+namespace ns_BGSSaveLoadThread_ExecuteTask {
+// BGSSaveLoadThread::ExecuteTask  src: PDB 1.10.155 0x140cec500
 
 class BSFixedString {
 public:
-  const char *data;
+    BSFixedString();
+    ~BSFixedString();
+    uint32_t QLength() const;
+    const char* QString() const;
+
+private:
+    const char* data;
 };
 
-struct BSString {
-  char *pString;
-  unsigned short usLen;
-  unsigned short usMaxLen;
-  explicit BSString(const char *text) : pString(0), usLen(0), usMaxLen(0) { BSStringT_char_1_DynamicMemoryManagementPol_Set(this, text, 0); }
-  BSString &operator+=(const char *text) { return BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(this, text); }
-};
-
-struct BSStringInit {
-  char *pString;
-  unsigned lengths;
-  BSStringInit() : pString(0), lengths(0) {}
-};
-
-struct SavefileMetadata {
-  char fileID[MAX_PATH];
-  unsigned unk104;
-  unsigned unk108;
-  unsigned __int64 unk110;
-  unsigned __int64 unk118;
-  unsigned __int64 playerID;
-  BSStringInit playerName;
-  BSStringInit locationName;
-  BSStringInit playTime;
-  union Flags {
-    Flags() : all(0) {}
-    unsigned all;
-    bool flag[4];
-  } unk158;
-  bool unk15c;
-  SavefileMetadata() : unk110(0), unk118(0), playerID(0), unk15c(false) {
-    memset(fileID, 0, sizeof(fileID));
-  }
-  ~SavefileMetadata() { SavefileMetadata_dtor(this); }
-  bool IsModded() const { return unk158.flag[3]; }
-  unsigned __int64 GetPlayerID() const {
-    unsigned __int64 id = playerID;
-    if (!id) {
-      id = 0;
-      if (fileID[0]) {
-        const char *p = strpbrk(fileID, string_780);
-        if (p)
-          id = TranslateFileIDToPlayerID_char(p + 1);
-      }
-    }
-    return id;
-  }
-};
-
-class BSScrapArrayAllocator {
-public:
-  void *allocator;
-  BSFixedString *data;
-  unsigned capacity;
-};
-
-struct BSScrapStringArray {
-  BSScrapArrayAllocator allocator;
-  BSTArrayBase base;
-  BSScrapStringArray() {
-    allocator.allocator = 0;
-    allocator.data = 0;
-    allocator.capacity = 0;
-    BSTArrayBase_ctor(&base);
-  }
-  ~BSScrapStringArray() {
-    BSFixedString *p = allocator.data;
-    if (p) {
-      unsigned n = base.size;
-      if (n) {
-        size_t count = n;
-        do {
-          BSFixedString_dtor(p);
-          ++p;
-        } while (--count);
-      }
-      BSScrapArrayAllocator_Deallocate(&allocator);
-      base.size = 0;
-    }
-    BSTArrayBase_dtor(&base);
-  }
-  unsigned size() const { return base.size; }
-  struct iterator {
-    BSFixedString *item;
-    bool operator!=(const iterator &other) const { return item != other.item; }
-    iterator &operator++() {
-      ++item;
-      return *this;
-    }
-  };
-  iterator begin() {
-    BSFixedString *p = allocator.data;
-    if (!base.size)
-      p = 0;
-    iterator it;
-    it.item = p;
-    return it;
-  }
-  iterator end() {
-    BSFixedString *p = 0;
-    if (base.size)
-      p = allocator.data + base.size;
-    iterator it;
-    it.item = p;
-    return it;
-  }
-};
-
-struct LoadGameMissingContentCallBack {
-  const void *const *vtable;
-  unsigned refCount;
-  LoadGameMissingContentCallBack() : refCount(0) { vtable = LoadGameMissingContentCallBack_vftable; }
-  static void *operator new(size_t size) { return MemoryManager_Allocate(MemoryManager::GetSingleton(), size, 0, false); }
-};
-
-class BGSSaveLoadFile {
-public:
-  char fileName[MAX_PATH];
-  static void operator delete(void *p) { MemoryManager_Deallocate(MemoryManager::GetSingleton(), p, false); }
-  ~BGSSaveLoadFile() { BGSSaveLoadFile_dtor(this); }
-};
-
-struct BGSSaveLoadFileEntry {
-  const char *fileName;
-};
+class BGSSaveLoadFile;
 
 class BGSSaveLoadManager {
 public:
-  virtual ~BGSSaveLoadManager();
-  struct SaveGameArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool empty() const { return !(size > 0); }
-    unsigned length() const { return size; }
-    BGSSaveLoadFileEntry **dataPtr() const { return static_cast<BGSSaveLoadFileEntry **>(data); }
-    BGSSaveLoadFileEntry *&operator[](unsigned i) const { return dataPtr()[i]; }
-    BGSSaveLoadFileEntry *lookup(unsigned i) const {
-      if (empty())
-        return 0;
-      return (*this)[i];
-    }
-  } SaveGameListA;
-  char pad20[0xd8 - 0x20];
-  unsigned __int64 DisplayPlayerID;
-  BSFixedString SavefileNameToDelete;
-  char pade8[0x130 - 0xe8];
-  BGSSaveLoadFile *pSaveLoadFile;
+    void CloseSaveFile(BGSSaveLoadFile* file, bool unk);
+    void BuildSaveGameList(uint64_t unk);
+    void DeleteSaveFile(const char* name, int unk, bool unk2);
 
-  bool DoLoadGame(const char *apFileName, int aiDeviceID, unsigned auiOutputStats, bool aCheckForMods,
-                  bool abIgnoreMissingContent);
+    uint8_t unk00[0xd8];
+    uint64_t unkD8;
+    uint8_t unkE0[0x50];
+    BGSSaveLoadFile* currentFile;
 };
 
-// The retail build has nothing to wait for once the file is closed.
-static inline bool IsSaveFileBusy(const char *) { return false; }
-static inline bool IsModdedSave(const char *apFileName) {
-  SavefileMetadata metadata;
-  SavefileMetadata_FillDataFromFileName(&metadata, apFileName);
-  return metadata.IsModded();
-}
+extern BGSSaveLoadManager* pSaveLoadManager;
 
-// src: PC_PDB_2019 0x140ced6f0
-bool BGSSaveLoadManager::DoLoadGame(const char *apFileName, int aiDeviceID, unsigned auiOutputStats,
-                                    bool aCheckForMods, bool abIgnoreMissingContent) {
-  MemoryContextScope memoryContext(0x58);
-  ScopedInventoryChangeMessageContext scopedMessageContext(true, false);
-  char pfileNameCopy[MAX_PATH];
-  if (pSaveLoadFile)
-    strcpy_s(pfileNameCopy, BGSSaveLoadFile_GetFileName(pSaveLoadFile));
-  else if (apFileName)
-    strcpy_s(pfileNameCopy, apFileName);
-
-  BGSSaveLoadFile *pfile = 0;
-  if (aCheckForMods && !IsModdedSave(pfileNameCopy) && TESDataHandler_CheckModsLoaded(BSTSingletonSDMBase_pinstanceS_17, false)) {
-    strcpy_s(pLoadGameMissingContentFileName, apFileName);
-    iLoadGameMissingContentDeviceID = aiDeviceID;
-    uiLoadGameMissingContentOutputStats = auiOutputStats;
-    LoadGameMissingContentType = 0x8000;
-    MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_39, string_2, "$LoadVanillaSaveWithMods",
-                  reinterpret_cast<IMessageBoxCallback *>(new LoadGameMissingContentCallBack), 6, false, false);
-  } else {
-    pfile = pSaveLoadFile;
-    if (!pfile) {
-      char pfileName[MAX_PATH];
-      strcpy_s(pfileName, apFileName);
-      size_t length = strlen(pfileName);
-      if (length < 4 || _stricmp(pfileName + length - 4, ".fos") != 0)
-        strcat_s(pfileName, ".fos");
-      char psavesDirectory[MAX_PATH];
-      strcpy_s(psavesDirectory, BSUtilities_pPersonalPath);
-      strcat_s(psavesDirectory, sLocalSavePath_uValue_str);
-      CreateDirectoryA(psavesDirectory, 0);
-      char pfullPath[MAX_PATH];
-      strcpy_s(pfullPath, psavesDirectory);
-      strcat_s(pfullPath, pfileName);
-      pfile = BGSSaveLoadFile_CreateFileA(pfullPath, false, 0x200000);
-      if (pfile) {
-        BGSSaveLoadFile_SetSaveFileName(pfile, apFileName);
-        BGSSaveLoadFile_Open(pfile);
-      }
-    }
-  }
-
-  bool result = false;
-  if (pfile) {
-    bool ignoreMissingContent = abIgnoreMissingContent;
-    if (!bDisplayMissingContentDialogue_uValue_str)
-      ignoreMissingContent = true;
-    if (BGSSaveLoadFile_Open(pfile)) {
-      if (BGSSaveLoadManager_LoadGameHeader(this, pfile, true)) {
-        BSScrapStringArray missingfilesA;
-        result = BGSSaveLoadGame_LoadGame(pSaveLoadGame_2, pfile, ignoreMissingContent, &missingfilesA);
-        if (result) {
-          SavefileMetadata nameParser;
-          SavefileMetadata_FillDataFromFileName(&nameParser, pfile->fileName);
-          BGSSaveLoadManager_SetCurrentPlayerID(this, nameParser.GetPlayerID());
-          BGSSaveLoadManager_EndLoadGame(this);
-        } else {
-          strcpy_s(pLoadGameMissingContentFileName, apFileName);
-          iLoadGameMissingContentDeviceID = aiDeviceID;
-          uiLoadGameMissingContentOutputStats = auiOutputStats;
-          LoadGameMissingContentType = 0x100;
-          BSString msgText(sSaveGameContentIsMissing_uValue_str);
-          if (missingfilesA.size() != 0) {
-            msgText += string_35;
-            int remaining = 10;
-            BSScrapStringArray::iterator it = missingfilesA.begin();
-            BSScrapStringArray::iterator end = missingfilesA.end();
-            for (; it != end; ++it) {
-              msgText += string_35;
-              const char *title = BSGameDataSystemUtility_GetDLCTitleForDLCMasterFile(BSFixedString_QString(it.item));
-              if (!title)
-                title = BSFixedString_QString(it.item);
-              msgText += title;
-              if (--remaining == 0) {
-                msgText += string_783;
-                break;
-              }
-            }
-          }
-          LoadGameMissingContentCallBack *pcallback = new LoadGameMissingContentCallBack;
-          char *ptext = msgText.pString;
-          MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_39, string_2, ptext ? ptext : string_2,
-                        reinterpret_cast<IMessageBoxCallback *>(pcallback), 6, false, false);
-          if (ptext)
-            MemoryManager_Deallocate(MemoryManager::GetSingleton(), ptext, false);
-        }
-      } else {
-        result = false;
-      }
-    }
-    if (pfile != pSaveLoadFile) {
-      char pfileName[MAX_PATH];
-      strcpy_s(pfileName, pfile->fileName);
-      delete pfile;
-      while (IsSaveFileBusy(pfileName)) {
-      }
-    }
-  }
-
-  if (result) {
-    if (auiOutputStats) {
-      char pfullPath[MAX_PATH];
-      BGSSaveLoadManager_GetFullPath(this, apFileName, pfullPath, false);
-      BGSSaveLoadStatsMap_OutputSaveLoadStats(pfullPath, auiOutputStats);
-    }
-    if (PlayerCharacter_GetDifficultyLevel(pPlayer_2) == 6 && _strnicmp(pfileNameCopy, "Exitsave", 8) == 0) {
-      char pdeletefile[MAX_PATH];
-      strcpy_s(pdeletefile, pfileNameCopy);
-      BSFixedString_operator_shl(&SavefileNameToDelete, pdeletefile);
-      BGSSaveLoadManager_DeleteSaveFile(this, BSFixedString_QString(&SavefileNameToDelete), -1, false);
-      {
-        BSFixedString empty;
-        BSFixedString_operator_assign_BSFixedString_2(&SavefileNameToDelete, BSFixedString_ctor_void(&empty));
-        BSFixedString_dtor(&empty);
-      }
-      if (!BGSSaveLoadManager_UpdatePlayerIDUsed(this, DisplayPlayerID)) {
-        BGSSaveLoadManager_BuildSaveGameList(this, DisplayPlayerID);
-        BGSSaveLoadFileEntry *entry = SaveGameListA.lookup(SaveGameListA.length() - 1);
-        if (entry)
-          BGSSaveLoadManager_SetMostRecentSaveGame(this, entry->fileName, aiDeviceID);
-      }
-    } else {
-      BGSSaveLoadManager_SetMostRecentSaveGame(this, pfileNameCopy, aiDeviceID);
-    }
-  }
-  return result;
-}
-}   // namespace ns_BGSSaveLoadManager_DoLoadGame
-
-// @f4 0x140cee030
-namespace ns_BGSSaveLoadManager_Quickload {
-class MemoryManager
-{
+class BSSaveDataSystemUtility {
 public:
-	void Deallocate(void* apMemory, bool abAligned);
-	static MemoryManager& GetSingleton();
+    static BSSaveDataSystemUtility& QInstance();
+
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Execute();
+};
+
+struct Task {
+    Task() : op(0), file(0), callback(0) {}
+
+    uint32_t op;
+    BGSSaveLoadFile* file;
+    void (*callback)(bool);
+    BSFixedString name;
+};
+
+struct TaskQueue {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual bool GetTask(Task* task);
+};
+
+struct BGSSaveLoadThread {
+    uint8_t unk00[0x51];
+    bool busy;
+    uint8_t unk52[0x2e];
+    TaskQueue queue;
+};
+
+void BGSSaveLoadThread_ExecuteTask(BGSSaveLoadThread* self)
+{
+    self->busy = true;
+
+    Task task;
+
+    while (self->queue.GetTask(&task)) {
+        uint32_t op = task.op;
+        bool closed = false;
+        bool deleteFile = false;
+
+        if (op & 1) {
+            if (task.file != pSaveLoadManager->currentFile) {
+                pSaveLoadManager->CloseSaveFile(task.file, true);
+            }
+            closed = true;
+            deleteFile = closed;
+        } else if (op & 2) {
+            if (task.file != pSaveLoadManager->currentFile) {
+                pSaveLoadManager->CloseSaveFile(task.file, true);
+            }
+            closed = true;
+            deleteFile = closed;
+        } else if (op & 4) {
+            pSaveLoadManager->BuildSaveGameList(pSaveLoadManager->unkD8);
+            closed = true;
+        } else if (op & 8) {
+            BSSaveDataSystemUtility::QInstance().Execute();
+        }
+
+        if (closed) {
+            if (task.name.QLength() != 0) {
+                pSaveLoadManager->DeleteSaveFile(task.name.QString(), -1, deleteFile);
+            }
+        }
+
+        if (task.callback) {
+            task.callback(closed);
+        }
+    }
+
+    self->busy = false;
+}
+}   // namespace ns_BGSSaveLoadThread_ExecuteTask
+
+// @f4 0x140cec960
+namespace ns_BGSSaveLoadManager_Create {
+// src: PC_PDB_2019 0x140cec960
+
+
+enum MEM_CONTEXT {
+    MEM_CONTEXT_SAVELOAD = 0x58
+};
+
+// Thread-local active memory allocation context (.tls + 0x9c0).
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
+struct AutoMemContext {
+    AutoMemContext(MEM_CONTEXT eNewContext) {
+        m_eOldContext = etMemContextS;
+        etMemContextS = eNewContext;
+    }
+
+    ~AutoMemContext() {
+        etMemContextS = m_eOldContext;
+    }
+
+    MEM_CONTEXT m_eOldContext;
+};
+
+class BSSaveDataSystemUtility {
+public:
+    enum RESULT {};
+
+    virtual ~BSSaveDataSystemUtility();
+    virtual void Initialize();
+    virtual void vslot02();
+    virtual void vslot03();
+    virtual void vslot04();
+    virtual uint32_t vslot05(const char* apName, uint64_t a2, uint64_t a3);
+
+    static BSSaveDataSystemUtility& QInstance();
+
+    // Unmodeled base/utility members up to callback pointers at +0x268..+0x278.
+    uint64_t m_sysUtilState[0x260 / 8];
+    void (*pSysUtilDeleteCompleteCallback)(RESULT);
+    uint64_t (*pSysUtilSaveIdCallback)(const char*);
+    void (*pSysUtilLoadNameCallback)(uint64_t, BSFixedString&);
+};
+
+class BGSSaveLoadFile;
+class BGSSaveLoadFileEntry;
+class NiTexture;
+
+template <class T>
+struct BGSSaveArray {
+    BSTArrayHeapAllocator alloc;
+    BSTArrayBase base;
+};
+
+// Layout matches PC_PDB_2019 (offsets 8..296, total size 0x980 / 2432 bytes).
+class BGSSaveLoadManager {
+public:
+    BGSSaveLoadManager();
+    static void Create();
 
 protected:
-	static void UpdateInitState(char* apBuffer, uint32_t* apFence);
+    static void SysUtilDeleteCompleteCallback(BSSaveDataSystemUtility::RESULT aeResult);
+
+public:
+    void* vtbl; // BSTEventSink<SPECIALMenuEvent::NameChangedEvent>
+    BGSSaveArray<BGSSaveLoadFileEntry*> SaveGameListA;
+    bool bIsSaveListBuilt;
+    unsigned int iSaveGameCount;
+    unsigned int iCurrentSaveGameNumber;
+    uint64_t SaveGameListBuildID;
+    unsigned int uiCurrentAutoSaveNumber;
+    bool bSimulatedMode;
+    bool bAutosaveDisabledForDiskspace;
+    unsigned int uiQueuedTasks;
+    unsigned int SaveOperationDelayCounter;
+    BGSSaveLoadFileEntry* pQueuedEntryToLoad;
+    uint64_t uiLastSaveTime;
+    bool bSavingAllowed;
+    char* pMostRecentSaveGame;
+    int iMostRecentSaveGameDeviceID;
+    uint64_t PlayerIDNameMap[6];
+    uint64_t EditorIdLocationMap[6];
+    uint64_t CurrentPlayerID;
+    uint64_t DisplayPlayerID;
+    BSFixedString SavefileNameToDelete;
+    uint64_t AutosaveFileNames[6];
+    BSFixedString QuicksaveFileName;
+    BSFixedString ExitsaveFileName;
+    bool bHasSaveData;
+    BGSSaveLoadFile* pSaveLoadFile;
+    bool bReturnedFromSysUtil;
+    bool bSysUtilLoadDataComplete;
+    void* pSysUtilSaveCompleteCallback;
+    void* pSysUtilLoadCompleteCallback;
+    uint64_t SaveDataCreateImage[3];
+    uint64_t SaveDataBackgroundImage[3];
+    uint64_t SaveDataIconEncodedImage[3];
+    NiTexture* spScreenshot;
+    uint64_t SaveLoadTasksThread[(2432 - 416) / 8];
 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
+extern BGSSaveLoadManager* pSaveLoadManager;
+// 0-arg vslot +0x98 thunk (/OPT:ICF-folded with ValidateUserAsync at 0x14292c1c0).
+extern bool BSSaveDataSystemUtility_GetCanSave(BSSaveDataSystemUtility*);
+extern uint64_t TranslateFileIDToPlayerID_char(const char*);
+extern void TranslatePlayerIDToPlayerNameSuffix(uint64_t, BSFixedString&);
 
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
+void BGSSaveLoadManager::Create() {
+    AutoMemContext memCtx(MEM_CONTEXT_SAVELOAD);
+
+    void* pMem = MemoryManager::Instance().Allocate(sizeof(BGSSaveLoadManager), 0, false);
+    if (pMem) {
+        pSaveLoadManager = new (pMem) BGSSaveLoadManager();
+    } else {
+        pSaveLoadManager = 0;
+    }
+
+    pSaveLoadManager->bHasSaveData =
+        (BSSaveDataSystemUtility_GetCanSave(&BSSaveDataSystemUtility::QInstance()) &&
+         BSSaveDataSystemUtility::QInstance().vslot05("-SAVE-", 0, 0) != 0) ? true : false;
+
+    BSSaveDataSystemUtility::QInstance().pSysUtilDeleteCompleteCallback =
+        &BGSSaveLoadManager::SysUtilDeleteCompleteCallback;
+    BSSaveDataSystemUtility::QInstance().pSysUtilSaveIdCallback = &TranslateFileIDToPlayerID_char;
+    BSSaveDataSystemUtility::QInstance().pSysUtilLoadNameCallback = &TranslatePlayerIDToPlayerNameSuffix;
 }
+}   // namespace ns_BGSSaveLoadManager_Create
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-	T* begin() { return !size ? 0 : static_cast<T*>(this->data); }
-	T* end() { return !size ? 0 : static_cast<T*>(this->data) + size; }
-	T* rbegin() { return !size ? 0 : static_cast<T*>(this->data) + (size - 1); }
-	T* rend() { return !size ? 0 : static_cast<T*>(this->data) - 1; }
-
-	void clear()
-	{
-		if (this->data)
-		{
-			Allocator::Deallocate();
-			size = 0;
-		}
-	}
-};
-
-class BGSSaveLoadFileEntry
-{
-public:
-	~BGSSaveLoadFileEntry();
-	bool IsQuicksave();
-
-	static void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
-
-	char* pFileName;
-};
-
-namespace BSJobs
-{
-	class JobList
-	{
-	public:
-		void AddJob(void (*apFunction)(void*), void* apData, const char* apName);
-		void Submit(JobList* apParent, bool abWait);
-		bool TryWait();
-		void BSJobs_JobList_Reset();
-		void Reset() { BSJobs_JobList_Reset(); }
-	};
-}
-
-extern BSJobs::JobList LoadGameJob_JList;
-
-class BGSSaveLoadManager;
-
-namespace LoadGameJob
-{
-	void JobFn(void* apData);
-
-	struct Data
-	{
-		Data(BGSSaveLoadManager* apManager, const char* apFileName) : pManager(apManager), pFileName(apFileName), iDeviceID(-1), uiFlags(0), bUnk38(false), bUnk39(true), bLoaded(false) {}
-
-		BGSSaveLoadManager* pManager;
-		const char* pFileName;
-		int iDeviceID;
-		unsigned int uiFlags;
-		bool bUnk38;
-		bool bUnk39;
-		bool bLoaded;
-	};
-}
-
-class Main
-{
-public:
-	static void ProcessWindowsMessages();
-};
-
-class SaveLoadMessageTypeEvent
-{
-public:
-	SaveLoadMessageTypeEvent(int aiType, bool abValue) : iType(aiType), bValue(abValue) {}
-
-	int iType;
-	bool bValue;
-};
-
-template <class Event>
-class BSTEventSource
-{
-public:
-	void Notify(const Event& arEvent);
-};
-
-class BSTGlobalEvent
-{
-public:
-	template <class Event>
-	class EventSource
-	{
-	public:
-		EventSource(void* apList);
-
-		uint64_t unk00;
-		uint64_t unk08;
-		BSTEventSource<Event> Source;
-	};
-
-	uint64_t unk00;
-	uint64_t unk08;
-	char EventSourceList[0x10];
-};
-
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;
-extern BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>* BSTSingletonSDMBase_pinstanceS_173;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_72[];
-
-class BGSSaveLoadManager
-{
-public:
-	virtual ~BGSSaveLoadManager();
-
-	void BuildSaveGameList(unsigned __int64 auiPlayerID);
-	bool Quickload();
-
-	__forceinline bool LoadQuicksave()
-	{
-		for (BGSSaveLoadFileEntry** it = SaveGameListA.rbegin(); it != SaveGameListA.rend(); --it)
-		{
-			if ((*it)->IsQuicksave())
-			{
-				const char* fileName = (*it)->pFileName;
-				if (fileName && *fileName)
-				{
-					LoadGameJob::Data job(this, fileName);
-					LoadGameJob_JList.AddJob(LoadGameJob::JobFn, &job, 0);
-					LoadGameJob_JList.Submit(0, false);
-					while (!LoadGameJob_JList.TryWait())
-						Main::ProcessWindowsMessages();
-					LoadGameJob_JList.Reset();
-					if (job.bLoaded)
-						return true;
-				}
-				break;
-			}
-		}
-		return false;
-	}
-
-
-	BSTArray<BGSSaveLoadFileEntry*> SaveGameListA;
-	bool bIsSaveListBuilt;
-	unsigned int iSaveGameCount;
-	char pad28[0xa8];
-	unsigned __int64 CurrentPlayerID;
-};
-
-// src: PC_PDB_2019 0x140cee030
-bool BGSSaveLoadManager::Quickload()
-{
-	BuildSaveGameList(CurrentPlayerID);
-	bool loaded = LoadQuicksave();
-	if (!loaded)
-	{
-		SaveLoadMessageTypeEvent event(5, true);
-		if (!BSTSingletonSDMBase_pinstanceS_173)
-			BSTSingletonSDMBase_pinstanceS_173 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_72) BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>(BSTSingletonSDMBase_pinstanceS_8->EventSourceList);
-		BSTSingletonSDMBase_pinstanceS_173->Source.Notify(event);
-	}
-	for (BGSSaveLoadFileEntry* entry : SaveGameListA)
-		delete entry;
-	SaveGameListA.clear();
-	bIsSaveListBuilt = false;
-	iSaveGameCount = 0;
-	return loaded;
-}
-}   // namespace ns_BGSSaveLoadManager_Quickload
-
-// @f4 0x140cee660
-namespace ns_BGSSaveLoadManager_ConvertSaveGames {
+// @f4 0x140ceeb90
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+namespace ns_BGSSaveLoadManager_BuildSaveGameList {
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+typedef unsigned __int64 PlayerIDType;
 typedef void *HANDLE;
-static const unsigned MAX_PATH = 260;
 struct FILETIME {
   unsigned long low, high;
 };
@@ -611,126 +287,348 @@ struct WIN32_FIND_DATAA {
   unsigned long nFileSizeHigh, nFileSizeLow, dwReserved0, dwReserved1;
   char cFileName[260], cAlternateFileName[14];
 };
-extern "C" __declspec(dllimport) HANDLE __stdcall
-FindFirstFileA(const char *, WIN32_FIND_DATAA *);
+extern "C" __declspec(dllimport) HANDLE __stdcall FindFirstFileA(const char *, WIN32_FIND_DATAA *);
+extern "C" __declspec(dllimport) int __stdcall FindNextFileA(HANDLE, WIN32_FIND_DATAA *);
 extern "C" __declspec(dllimport) int __stdcall FindClose(HANDLE);
-extern "C" __declspec(dllimport) int __stdcall CreateDirectoryA(const char *,
-                                                                void *);
-extern "C" __declspec(dllimport) int __stdcall
-FindNextFileA(HANDLE, WIN32_FIND_DATAA *);
-extern "C" __declspec(dllimport) int __stdcall DeleteFileA(const char *);
-
+extern "C" __declspec(dllimport) int __stdcall CreateDirectoryA(const char *, void *);
+extern __declspec(thread) unsigned etMemContextS;
 extern char BSUtilities_pPersonalPath[];
 extern const char *sLocalSavePath_uValue_str;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned NiFile_ms_iSeekSet, NiFile_ms_iSeekCur;
-extern int BSsprintf_char_u_int64_char(char *, size_t, const char *, ...);
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-class MemoryManager;
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
-class MemoryManager {
-public:
-  static MemoryManager *GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-  }
+extern const char str_empty_4[], str_empty_36[];
+extern unsigned SurvivalSaveFlag, ModdedSaveFlag, iAutoSaveCount_uValue_str;
+
+struct MemoryContextScope {
+  unsigned saved;
+  MemoryContextScope(unsigned value) : saved(etMemContextS) { etMemContextS = value; }
+  ~MemoryContextScope() { etMemContextS = saved; }
 };
-class NiFile {
-public:
-  enum OpenMode { ReadOnly, WriteOnly };
+struct SaveString {
+  char *text;
+  unsigned lengths;
+  SaveString() : text(0), lengths(0) {}
 };
-class BSFile {
+class SavefileMetadata {
 public:
-  BSFile(const char *, NiFile::OpenMode, size_t, bool);
-  virtual ~BSFile();
-  virtual char *GetBuffer();
-  virtual void SeekRelative(__int64);
-  virtual size_t GetPosition() const;
-  virtual void GetBufferInfo(void *);
-  virtual size_t ReadData(void *, size_t);
-  virtual size_t WriteData(const void *, size_t);
-  virtual void Seek(__int64, int);
-  virtual size_t GetFileSize() const;
-  virtual bool Open(bool, bool);
-  size_t position;
-  char fileState[0x1a0];
-  static void *operator new(size_t size) {
-    return MemoryManager_Allocate(MemoryManager::GetSingleton(), size, 0, false);
+  char FileNameA[260];
+  FILETIME CreationTimestamp;
+  unsigned __int64 PlayerLevel;
+  unsigned FilenameVersion, SaveGameNumber;
+  PlayerIDType PlayerID;
+  SaveString PlayerName, PlayerLocID, PlayTime;
+  bool IsValid, HasSaveNumber, NeedsSync, Modded;
+  bool Survival;
+  SavefileMetadata()
+      : PlayerLevel(0), FilenameVersion(0), SaveGameNumber(0), PlayerID(0), IsValid(false),
+        HasSaveNumber(false), NeedsSync(false), Modded(false), Survival(false) {
+    memset(FileNameA, 0, sizeof(FileNameA));
   }
-  size_t Read(void *buffer, size_t size) {
-    size_t n = ReadData(buffer, size);
-    position += n;
-    return n;
+  ~SavefileMetadata();
+  void FillDataFromFileName(const char *);
+  __forceinline PlayerIDType GetPlayerID() const {
+    if (PlayerID)
+      return PlayerID;
+    PlayerIDType id = 0;
+    if (FileNameA[0]) {
+      const char *part = strpbrk(FileNameA, str_empty_36);
+      if (part)
+        id = ParsePlayerID(++part);
+    }
+    return id;
   }
-  size_t Write(const void *buffer, size_t size) {
-    size_t n = WriteData(buffer, size);
-    position += n;
-    return n;
+
+  // The player field has eight hexadecimal digits and optional survival and modded flags.
+  static __forceinline PlayerIDType ParsePlayerID(const char *digits) {
+    PlayerIDType id = 0;
+    if (digits && *digits) {
+      char *end = 0;
+      id = _strtoui64(digits, &end, 16);
+      if (end - digits != 8)
+        id = 0;
+      else if (end) {
+        if (*end == 'S') {
+          id |= PlayerIDType(SurvivalSaveFlag) << 32;
+          ++end;
+        }
+        if (*end == 'M')
+          id |= PlayerIDType(ModdedSaveFlag) << 32;
+      }
+    }
+    return id;
   }
-};
-class BGSSaveLoadManager {
-public:
-  void ConvertSaveGames();
+
+  unsigned GetSaveNumber() const {
+    if (HasSaveNumber)
+      return SaveGameNumber;
+    unsigned result = 1;
+    if (!_strnicmp(FileNameA, "Autosave", 8))
+      result = atoi(FileNameA + 8);
+    else if (!_strnicmp(FileNameA, "Save", 4))
+      result = atoi(FileNameA + 4);
+    return result;
+  }
 };
 
-// src: PC_PDB_2019 0x140cee660
-void BGSSaveLoadManager::ConvertSaveGames() {
+class BGSSaveLoadFileEntry {
+public:
+  char *pFileName;
+  char *pPlayerName, *pPlayerTitle, *pLocation, *pPlayTime, *pRaceName;
+  int iVersion;
+  unsigned uiSaveGameNumber;
+};
+class BGSSaveLoadManager;
+struct SaveFilter {
+  PlayerIDType &id;
+  BGSSaveLoadManager *manager;
+  bool &collect;
+};
+// The filter receives its captured state first and the parsed metadata second.
+extern void BGSSaveLoadManager_lambda_5e6a89b4_operator_call(const SaveFilter *, const SavefileMetadata &);
+// The three predicates pass the entry's filename to prefix checks for
+// Autosave, Quicksave and Exitsave, in that order.
+extern bool BGSSaveLoadFileEntry_IsAutosave(BGSSaveLoadFileEntry *);
+extern bool BGSSaveLoadFileEntry_IsQuicksave(BGSSaveLoadFileEntry *);
+extern bool BGSSaveLoadFileEntry_IsExitsave(BGSSaveLoadFileEntry *);
+extern void BGSSaveLoadFileEntry_LoadData(BGSSaveLoadFileEntry *);
+typedef BSTArray<BGSSaveLoadFileEntry *, BSTArrayHeapAllocator> SaveGameArray;
+// ClearArray takes the list by reference and a flag to release its storage.
+extern void ClearArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator(SaveGameArray &, bool);
+extern void BSTScatterTableKernel_NoOpFunctor_uint_BSFixedString(const unsigned &, const BSFixedString &);
+extern void BSCRC32_GenerateCRC_2(unsigned &, unsigned, unsigned);
+
+struct NoOpPreviousValueFunctor {};
+template <typename Key> struct SaveEntry {
+  Key key;
+  BSFixedString value;
+  SaveEntry *next;
+  SaveEntry(const Key &k, const BSFixedString &v, SaveEntry *n) : key(k), value(v), next(n) {}
+};
+template <typename Key> struct SaveMap {
+  struct HashPolicy {
+  } policy;
+  struct Kernel {
+    typedef SaveEntry<Key> Entry;
+    unsigned flags, capacity, freeCount, lastFree;
+    Entry *sentinel;
+    void *allocator;
+    Entry *entries;
+    void Insert(const Key &, const BSFixedString &);
+  } kernel;
+  unsigned size() const { return kernel.capacity - kernel.freeCount; }
+};
+typedef SaveMap<unsigned>::Kernel SaveKernel;
+typedef SaveKernel::Entry AutosaveEntry;
+// The kernel is the receiver. Both allocation and insertion also receive the table.
+extern AutosaveEntry *BSTScatterTableKernel_GetNewEntry_uint_BSFixedString(SaveKernel *, AutosaveEntry *);
+extern void BSTScatterTableBase_Rehash_uint_BSFixedString(SaveKernel *);
+
+// ConstructEntry receives the destination, link and both source references.
+// @f4-second-body 0x140cf9430
+void BSTScatterTableKernel_ConstructEntry_uint_BSFixedString(AutosaveEntry *dest, AutosaveEntry *next, const unsigned &key,
+                   const BSFixedString &value) {
+  new (dest) AutosaveEntry(key, value, next);
+}
+
+// SetAtIfNotPresent passes the kernel first and the storage pointer second.
+// @f4-second-body 0x140cf6410
+int BSTScatterTableKernel_SetAtIfNotPresent_BGSSaveLoadManager(SaveKernel *self, AutosaveEntry *apTable, unsigned auiHashValue,
+                  const unsigned &aKey, const BSFixedString &aValue,
+                  NoOpPreviousValueFunctor &arPreviousValueHandler) {
+  int result = 0;
+  if (apTable) {
+    AutosaveEntry *slot = &apTable[(self->capacity - 1) & size_t(auiHashValue)];
+    if (!slot->next) {
+      new (slot) AutosaveEntry(aKey, aValue, self->sentinel);
+      --self->freeCount;
+      result = 1;
+    } else {
+      AutosaveEntry *current = slot;
+      do {
+        if (current->key == aKey) {
+          result = -1;
+          break;
+        }
+        current = current->next;
+      } while (current != self->sentinel);
+      if (!result) {
+        AutosaveEntry *available = BSTScatterTableKernel_GetNewEntry_uint_BSFixedString(self, apTable);
+        if (available) {
+          unsigned hash;
+          BSCRC32_GenerateCRC_2(hash, slot->key, 0);
+          AutosaveEntry *head = &apTable[(self->capacity - 1) & size_t(hash)];
+          if (slot == head) {
+            BSTScatterTableKernel_ConstructEntry_uint_BSFixedString(available, slot->next, aKey, aValue);
+            slot->next = available;
+          } else {
+            while (head->next != slot)
+              head = head->next;
+            memcpy_s(available, sizeof(AutosaveEntry), slot, sizeof(AutosaveEntry));
+            head->next = available;
+            BSTScatterTableKernel_ConstructEntry_uint_BSFixedString(slot, self->sentinel, aKey, aValue);
+          }
+          result = 1;
+        }
+      }
+    }
+  }
+  return result;
+}
+
+template <> __forceinline void SaveKernel::Insert(const unsigned &key, const BSFixedString &value) {
+  NoOpPreviousValueFunctor previous;
+  unsigned crc;
+  BSCRC32_GenerateCRC_2(crc, key, 0);
+  const unsigned hash = crc;
+  while (!BSTScatterTableKernel_SetAtIfNotPresent_BGSSaveLoadManager(this, entries, hash, key, value, previous))
+    BSTScatterTableBase_Rehash_uint_BSFixedString(this);
+}
+
+namespace SPECIALMenuEvent {
+struct NameChangedEvent;
+}
+class BGSSaveLoadManager : public BSTEventSink<SPECIALMenuEvent::NameChangedEvent> {
+public:
+  SaveGameArray SaveGameListA;
+  bool bIsSaveListBuilt;
+  unsigned iSaveGameCount, iCurrentSaveGameNumber;
+  PlayerIDType SaveGameListBuildID;
+  unsigned uiCurrentAutoSaveNumber;
+  bool bSimulatedMode, bAutosaveDisabledForDiskspace;
+  unsigned uiQueuedTasks;
+  unsigned SaveOperationDelayCounter;
+  BGSSaveLoadFileEntry *pQueuedEntryToLoad;
+  unsigned __int64 uiLastSaveTime;
+  bool bSavingAllowed;
+  char *pMostRecentSaveGame;
+  int iMostRecentSaveGameDeviceID;
+  SaveMap<PlayerIDType> PlayerIDNameMap;
+  SaveMap<BSFixedString> EditorIdLocationMap;
+  PlayerIDType CurrentPlayerID, DisplayPlayerID;
+  BSFixedString SavefileNameToDelete;
+  SaveMap<unsigned> AutosaveFileNames;
+  BSFixedString QuicksaveFileName, ExitsaveFileName;
+  void ConvertSaveGames();
+  void BuildSaveGameList(PlayerIDType aPlayerID);
+};
+
+typedef BGSSaveLoadFileEntry *File;
+typedef File *Cursor;
+struct ReverseIterator {
+  Cursor current;
+  ReverseIterator(Cursor slot) : current(slot) {}
+  bool operator!=(const ReverseIterator &other) const { return current != other.current; }
+  File operator*() const { return *current; }
+  ReverseIterator &operator++() {
+    --current;
+    return *this;
+  }
+};
+struct SaveFiles {
+  const SaveGameArray &files;
+  ReverseIterator begin() const {
+    Cursor data = static_cast<Cursor>(files.data);
+    return !files.size ? 0 : data + (files.size - 1);
+  }
+  ReverseIterator end() const {
+    Cursor data = static_cast<Cursor>(files.data);
+    return !files.size ? 0 : data - 1;
+  }
+};
+
+// src: PC_PDB_2019 0x140ceeb90
+void BGSSaveLoadManager::BuildSaveGameList(PlayerIDType aPlayerID) {
+  MemoryContextScope context(0x58);
+  ConvertSaveGames();
+  if (bIsSaveListBuilt) {
+    ClearArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator(SaveGameListA, true);
+    bIsSaveListBuilt = false;
+    iSaveGameCount = 0;
+  }
+  iCurrentSaveGameNumber = 1;
+  uiCurrentAutoSaveNumber = 0;
+  SaveGameListBuildID = aPlayerID;
+  bool bcollectplayerIDs = !PlayerIDNameMap.size() && !aPlayerID;
+  SaveFilter AddSaveGameFiltered = {aPlayerID, this, bcollectplayerIDs};
+  char searchPath[260];
   WIN32_FIND_DATAA data;
-  char psavesDirectory[MAX_PATH], searchPath[MAX_PATH];
-  strcpy_s(psavesDirectory, BSUtilities_pPersonalPath);
-  strcat_s(psavesDirectory, sLocalSavePath_uValue_str);
-  CreateDirectoryA(psavesDirectory, 0);
-  strcpy_s(searchPath, "XBoxSaves\\*");
+  strcpy_s(searchPath, BSUtilities_pPersonalPath);
+  strcat_s(searchPath, sLocalSavePath_uValue_str);
+  CreateDirectoryA(searchPath, 0);
+  strcat_s(searchPath, str_empty_4);
   strcat_s(searchPath, ".fos");
   HANDLE files = FindFirstFileA(searchPath, &data);
   if (files != reinterpret_cast<HANDLE>(-1)) {
     do {
       if (data.nFileSizeLow) {
-        char poldSavePath[MAX_PATH], pnewSavePath[MAX_PATH];
-        BSsprintf_char_u_int64_char(poldSavePath, sizeof(poldSavePath), "XBoxSaves\\%s",
-                      data.cFileName);
-        BSFile *input =
-            new BSFile(poldSavePath, NiFile::ReadOnly, 0x200000, false);
-        input->Open(false, false);
-        BSsprintf_char_u_int64_char(pnewSavePath, sizeof(pnewSavePath), "%s%s",
-                      psavesDirectory, data.cFileName);
-        size_t length = strlen(pnewSavePath);
-        strcpy_s(pnewSavePath + length - 4, sizeof(pnewSavePath) + 4 - length,
-                 ".fos");
-        BSFile *output =
-            new BSFile(pnewSavePath, NiFile::WriteOnly, 0x200000, false);
-        output->Open(false, false);
-        void *buffer =
-            MemoryManager_Allocate(MemoryManager::GetSingleton(), 0xaa000, 0, false);
-        size_t remaining = data.nFileSizeLow;
-        input->Seek(0xd000, NiFile_ms_iSeekSet);
-        remaining -= 0xd000;
-        bool first = true;
-        while (remaining) {
-          unsigned bytes = 0xaa000;
-          if (first)
-            bytes -= 0x1000;
-          size_t n = input->Read(buffer, bytes);
-          if (n)
-            output->Write(buffer, n);
-          unsigned skip = first ? 0x4000 : 0x2000;
-          input->Seek(skip, NiFile_ms_iSeekCur);
-          remaining -= n + skip;
-          first = false;
-        }
-        delete output;
-        delete input;
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), buffer, false);
-        DeleteFileA(poldSavePath);
+        SavefileMetadata saveParser;
+        saveParser.FillDataFromFileName(data.cFileName);
+        BGSSaveLoadManager_lambda_5e6a89b4_operator_call(&AddSaveGameFiltered, saveParser);
       }
     } while (FindNextFileA(files, &data));
     FindClose(files);
   }
+
+  bool allAutosaves = false;
+  SaveMap<unsigned>::Kernel &kernel = AutosaveFileNames.kernel;
+  {
+    SaveMap<unsigned>::Kernel::Entry *p = kernel.entries;
+    if (p) {
+      for (unsigned left = kernel.capacity; left; ++p) {
+        --left;
+        if (p->next) {
+          BSTScatterTableKernel_NoOpFunctor_uint_BSFixedString(p->key, p->value);
+          p->next = 0;
+          p->value.~BSFixedString();
+        }
+      }
+    } else {
+      kernel.capacity = 0;
+    }
+    kernel.freeCount = kernel.capacity;
+    kernel.lastFree = kernel.capacity;
+  }
+  QuicksaveFileName = BSFixedString();
+  ExitsaveFileName = BSFixedString();
+
+  SaveFiles saves = {SaveGameListA};
+  for (ReverseIterator it = saves.begin(); it != saves.end(); ++it) {
+    BGSSaveLoadFileEntry *entry = *it;
+    bool autosave = BGSSaveLoadFileEntry_IsAutosave(entry);
+    bool quicksave = BGSSaveLoadFileEntry_IsQuicksave(entry);
+    bool exitsave = BGSSaveLoadFileEntry_IsExitsave(entry);
+    const char *name = entry->pFileName;
+    SavefileMetadata saveParser;
+    saveParser.FillDataFromFileName(name);
+    if (saveParser.GetPlayerID() == aPlayerID) {
+      if (autosave) {
+        unsigned saveNumber = saveParser.GetSaveNumber();
+        if (!uiCurrentAutoSaveNumber)
+          uiCurrentAutoSaveNumber = saveNumber;
+        if (!allAutosaves) {
+          kernel.Insert(saveNumber, BSFixedString(name));
+          allAutosaves = kernel.capacity - kernel.freeCount == iAutoSaveCount_uValue_str;
+        }
+      } else if (quicksave && !QuicksaveFileName.QLength()) {
+        QuicksaveFileName = BSFixedString(name);
+      } else if (exitsave && !ExitsaveFileName.QLength()) {
+        ExitsaveFileName = BSFixedString(name);
+      }
+      if (iCurrentSaveGameNumber <= 1 && !quicksave && !autosave && !exitsave) {
+        if (entry->uiSaveGameNumber == ~0u)
+          BGSSaveLoadFileEntry_LoadData(entry);
+        iCurrentSaveGameNumber = entry->uiSaveGameNumber + 1;
+      }
+    }
+    if (iCurrentSaveGameNumber > 1 && uiCurrentAutoSaveNumber && allAutosaves &&
+        QuicksaveFileName.QLength() && ExitsaveFileName.QLength())
+      break;
+  }
+
+  uiCurrentAutoSaveNumber = uiCurrentAutoSaveNumber % iAutoSaveCount_uValue_str + 1;
+  bIsSaveListBuilt = true;
+  uiQueuedTasks &= ~0x1000;
 }
-}   // namespace ns_BGSSaveLoadManager_ConvertSaveGames
+}   // namespace ns_BGSSaveLoadManager_BuildSaveGameList
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
 // @f4 0x140cefc30
 namespace ns_BGSSaveLoadManager_IsSaveFileNameModded {
@@ -1228,8 +1126,8 @@ public:
 extern const char* sLevelAbbrev_uValue_str;
 extern const char* sDefaultPlayerName_uValue_str;
 extern const char* sPlayTime_uValue_str;
-extern const char string_798[];
-extern const char string_139[];
+extern const char str_s_s_u_s_s_s[];
+extern const char str_empty_19[];
 
 class BGSSaveLoadManager
 {
@@ -1295,11 +1193,11 @@ void BGSSaveLoadManager::CopySaveGames(bool bFromMemoryStick)
                         strcpy_s(pFile->cSubTitle, 0x80,
                                  (entry.GetLocation() && strlen(entry.GetLocation())) ? entry.GetLocation() : "Location");
                         const char* pPlayTime = entry.GetPlayTime() ? entry.GetPlayTime() : sPlayTime_uValue_str;
-                        const char* pRaceName = entry.GetPlayerRaceName() ? entry.GetPlayerRaceName() : string_139;
+                        const char* pRaceName = entry.GetPlayerRaceName() ? entry.GetPlayerRaceName() : str_empty_19;
                         const char* pPlayerName = entry.GetPlayerName() ? entry.GetPlayerName() : sDefaultPlayerName_uValue_str;
                         char cstring[0x100];
                         const char* pLevelText = sLevelAbbrev_uValue_str;
-                        FormatTextBuffer(cstring, 0x100, string_798, pPlayerName, pLevelText, entry.GetPlayerLevel(),
+                        FormatTextBuffer(cstring, 0x100, str_s_s_u_s_s_s, pPlayerName, pLevelText, entry.GetPlayerLevel(),
                                          pRaceName, sPlayTime_uValue_str, pPlayTime);
                         strcpy_s(pFile->cDetail, 0x400, cstring);
                         pFile->kIconImage = SaveDataIconEncodedImage;
@@ -1332,13 +1230,13 @@ void BGSSaveLoadManager::CopySaveGames(bool bFromMemoryStick)
 
 // @f4 0x140cf1130
 namespace ns_BGSSaveLoadManager_BufferSceneScreenShot {
-extern __declspec(thread) int etMemContextS_2;     // memory context (TLS)
+extern __declspec(thread) int etMemContextS;     // memory context (TLS)
 extern __declspec(thread) void* BSGraphics_pCurContext;   // TLS pointer tested before the screenshot
 
 struct AutoMemContext
 {
-	AutoMemContext(int aiContext) : iOld(etMemContextS_2) { etMemContextS_2 = aiContext; }
-	~AutoMemContext() { etMemContextS_2 = iOld; }
+	AutoMemContext(int aiContext) : iOld(etMemContextS) { etMemContextS = aiContext; }
+	~AutoMemContext() { etMemContextS = iOld; }
 	int iOld;
 };
 
@@ -1395,7 +1293,7 @@ void BGSSaveLoadManager::BufferSceneScreenShot()
 
 // @f4 0x140cf1c80
 namespace ns_BGSSaveLoadManager_ProcessEvent {
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &aiCRC, unsigned __int64 auiData, unsigned aInitialValue);
+extern void BSCRC32_GenerateCRC_uint64(unsigned &aiCRC, unsigned __int64 auiData, unsigned aInitialValue);
 
 class BSFixedString {
 public:
@@ -1436,7 +1334,7 @@ struct PlayerMap {
   PlayerEntry *entries;
   __forceinline bool find(const unsigned __int64 &key, PlayerEntry *&found) const {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(hash, key, 0);
     found = 0;
     if (entries) {
       PlayerEntry *entry = &entries[hash & (capacity - 1)];
@@ -1490,14 +1388,14 @@ BSEventNotifyControl BGSSaveLoadManager::ProcessEvent(const SPECIALMenuEvent::Na
 
 // @f4 0x140cf2e10
 namespace ns_BGSSaveLoadManager_AddSaveGame {
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContextScope {
     unsigned previous;
-    explicit MemoryContextScope(unsigned context) : previous(etMemContextS_2) {
-        etMemContextS_2 = context;
+    explicit MemoryContextScope(unsigned context) : previous(etMemContextS) {
+        etMemContextS = context;
     }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 };
 
 struct SavefileMetadata {
@@ -1589,7 +1487,7 @@ BGSSaveLoadFileEntry* BGSSaveLoadManager::AddSaveGame(const SavefileMetadata& ar
 }   // namespace ns_BGSSaveLoadManager_AddSaveGame
 
 // @f4 0x140cf4570
-namespace ns_lambda_5e6a89b4_operator_call {
+namespace ns_BGSSaveLoadManager_lambda_5e6a89b4_operator_call {
 typedef unsigned long long u64;
 extern "C" __declspec(dllimport) char *strpbrk(const char *, const char *);
 extern "C" __declspec(dllimport) int strcpy_s(char *, unsigned __int64, const char *);
@@ -1612,12 +1510,12 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned &aiCRC, u64 auiData, unsigned aInitialValue);
 }
 extern u64 TranslateFileIDToPlayerID_char(const char *apFileID);
-extern void TranslatePlayerIDToPlayerNameSuffix_u_int64_BSFixedString(u64 aPlayerID, BSFixedString &arNameSuffix);
-extern bool BSTScatterTableKernel_SetAt_BGSSaveLoadManager_3(void *self, void *apTable, unsigned hash, const u64 &key,
+extern void TranslatePlayerIDToPlayerNameSuffix(u64 aPlayerID, BSFixedString &arNameSuffix);
+extern bool BSTScatterTableKernel_SetAt_uint64_BSFixedString_NoOpPreviousValueFunctor(void *self, void *apTable, unsigned hash, const u64 &key,
                           const BSFixedString &value, void *prev);
-extern void BSTScatterTableBase_Rehash_BGSSaveLoadManager_3(void *self);
+extern void BSTScatterTableBase_Rehash_uint64_BSFixedString(void *self);
 extern const char *sDefaultPlayerName_uValue_str;
-extern char string_780[];
+extern char str_empty_36[];
 
 struct SavefileMetadata {
   char fileID[0x120];
@@ -1657,7 +1555,7 @@ static __forceinline unsigned __int64 Length(const char *s) { return strlen(s); 
 static __forceinline u64 FileIDFromName(const char *name) {
   u64 id = 0;
   if (name[0]) {
-    const char *p = strpbrk(name, string_780);
+    const char *p = strpbrk(name, str_empty_36);
     if (p)
       id = TranslateFileIDToPlayerID_char(p + 1);
   }
@@ -1702,7 +1600,7 @@ void lambda_5e6a89b4fd22cafb97abff21b4cdf78a::operator()(
     bool differs = playername.QLength() && !(playername == BSFixedString(sDefaultPlayerName_uValue_str));
     if (differs) {
       BSFixedString suffix;
-      TranslatePlayerIDToPlayerNameSuffix_u_int64_BSFixedString(fileID, suffix);
+      TranslatePlayerIDToPlayerNameSuffix(fileID, suffix);
       if (suffix.QLength()) {
         char ptemp[260] = "\0";
         strcpy_s(ptemp, 260, playername.QString());
@@ -1717,12 +1615,12 @@ void lambda_5e6a89b4fd22cafb97abff21b4cdf78a::operator()(
       BSCRC32::GenerateCRC(hash, fileID, 0);
       const unsigned hashValue = hash;
       NoOp noop;
-      while (!BSTScatterTableKernel_SetAt_BGSSaveLoadManager_3(&table, table.entries, hashValue, key, playername, &noop))
-        BSTScatterTableBase_Rehash_BGSSaveLoadManager_3(&table);
+      while (!BSTScatterTableKernel_SetAt_uint64_BSFixedString_NoOpPreviousValueFunctor(&table, table.entries, hashValue, key, playername, &noop))
+        BSTScatterTableBase_Rehash_uint64_BSFixedString(&table);
     }
   }
 }
-}   // namespace ns_lambda_5e6a89b4_operator_call
+}   // namespace ns_BGSSaveLoadManager_lambda_5e6a89b4_operator_call
 
 // @f4 0x140cf5880
 namespace ns_TESObjectCELL_ForEachReference_lambda_50a8b7ee {
@@ -2056,8 +1954,486 @@ BSContainer::ForEachResult TESObjectCELL::ForEachReference<lambda_50a8b7ee28d508
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_lambda_50a8b7ee
 
+// @f4 0x140cf6800
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSStringUtilities_Split_BSScrapArrayAllocator {
+// Source: disassembly of 0x140cf6800 (port of the twin 0x1412a5600 shape; Set body as in the twin's match) + PC_PDB_2019 facts: pdb_function name, params and locals (ptokContext, buff),
+// pdb_class BSStringT<char,-1,DynamicMemoryManagementPol> layout; shared BSTArray.h / MemoryManager.h; map callee names.
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 DynamicMemoryManagementPol<char,-1> (empty policy base)
+template <class T, int N>
+class DynamicMemoryManagementPol {
+protected:
+    uint64_t Allocate(uint64_t auiCount, T*& arpString);   // src: PC_PDB_2019 DynamicMemoryManagementPol::Allocate (map name, 0x140043110)
+    // src: reasoned (the policy's release of a string block, the pair of PC_PDB_2019 DynamicMemoryManagementPol::Allocate)
+    void Free(T* apString) { MemoryManager::Instance().Deallocate(apString, false); }
+};
+
+// @f4-second-body 0x140043110
+// src: PC_PDB_2019 DynamicMemoryManagementPol::Allocate (body from the game's disassembly of 0x140043110)
+template <class T, int N>
+uint64_t DynamicMemoryManagementPol<T, N>::Allocate(uint64_t auiCount, T*& arpString)
+{
+    if (auiCount > (uint64_t)N)
+        auiCount = (uint64_t)N;
+    T* pString = static_cast<T*>(MemoryManager::Instance().Allocate(auiCount, 0, false));   // src: reasoned (the new block)
+    arpString = pString;
+    return pString ? auiCount : 0;
+}
+
+// src: PC_PDB_2019 BSStringT<char,-1,DynamicMemoryManagementPol> (bscore/bsstring.h:459, 16 bytes)
+template <class T, int N, template <class, int> class Pol>
+class BSStringT : public Pol<T, N> {
+public:
+    BSStringT(const T* apString) : pString(0), sLen(0), sMaxLen(0) { Set(apString, 0); }
+    BSStringT(BSStringT&& arString) : sLen(arString.sLen)
+    {
+        unsigned short usMaxLen = arString.sMaxLen;   // src: reasoned (the taken max length); Q14: held so the source is cleared before the copy is stored, as the game's store order shows
+        arString.sLen = 0;
+        arString.sMaxLen = 0;
+        sMaxLen = usMaxLen;
+        T* pTaken = arString.pString;   // src: reasoned (the taken buffer); Q14: same store order
+        arString.pString = 0;
+        pString = pTaken;
+    }
+    ~BSStringT()
+    {
+        if (pString) {
+            this->Free(pString);
+            pString = 0;
+        }
+    }
+    bool Set(const T* apString, uint64_t auiLength);
+
+    T* pString;               // 0x00
+    unsigned short sLen;      // 0x08
+    unsigned short sMaxLen;   // 0x0a
+};
+
+// src: PC_PDB_2019 bscore/bstarray.h:255 (BSTArray<T, Allocator> : Allocator, BSTArrayBase; flag-only copy of BSTArray_inst.h)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    uint32_t Add(T&& arItem)
+    {
+        uint32_t uiIndex = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), Allocator::QAllocSize(), sizeof(T));   // src: reasoned (index of the new slot)
+        new (static_cast<T*>(Allocator::QBuffer()) + uiIndex) T(static_cast<T&&>(arItem));
+        return uiIndex;
+    }
+    void Clear(bool abFreeMemory)
+    {
+        if (Allocator::QBuffer()) {
+            DestructItems(0, size);
+            if (abFreeMemory)
+                Allocator::Deallocate();
+            size = 0;
+        }
+    }
+
+private:
+    void DestructItems(uint32_t auiStartIndex, uint32_t auiCount)
+    {
+        if (auiCount) {
+            T* pItem = static_cast<T*>(Allocator::QBuffer()) + auiStartIndex;   // src: reasoned (the item being destroyed)
+            for (uint32_t i = 0; i < auiCount; ++i, ++pItem)
+                pItem->~T();
+        }
+    }
+};
+
+// src: PC_PDB_2019 BSStringT<char,-1,DynamicMemoryManagementPol>::Set (map name of 0x140044040), body from its disassembly
+// @f4-second-body 0x140044040
+template <class T, int N, template <class, int> class Pol>
+bool BSStringT<T, N, Pol>::Set(const T* apString, uint64_t auiLength)
+{
+    uint64_t uiLen = apString ? strlen(apString) : 0;   // src: reasoned (length of the new text)
+    if (!auiLength)   // Q14: the length parameter reused as the wanted size, branch order as in the game
+        auiLength = uiLen + 1;
+    else
+        ++auiLength;
+    uint64_t uiSize = auiLength;   // src: reasoned (bytes wanted, the null included)
+    T* pOldString = pString;   // src: reasoned (the buffer before a reallocation, freed after the copy)
+    if (uiSize > sMaxLen) {
+        uint64_t uiAllocated = this->Allocate(uiSize, pString);   // src: reasoned (bytes the policy gave back)
+        sMaxLen = (unsigned short)(uiAllocated <= 0xffff ? uiAllocated : 0xffff);   // Q14: clamp written in the game's compare order
+        if (sMaxLen < uiSize)
+            uiSize = sMaxLen;
+    }
+    if (uiSize <= uiLen)
+        uiLen = uiSize - 1;
+    if (pString) {
+        if (apString) {
+            if (sMaxLen >= 1) {
+                uint64_t uiDestSize = sMaxLen < uiLen ? sMaxLen : uiLen;   // src: reasoned (the size passed to the copy)
+                if (apString + uiLen > pString && pString + uiDestSize > apString)
+                    memmove_s(pString, uiDestSize, apString, uiLen);
+                else
+                    memcpy_s(pString, uiDestSize, apString, uiLen);
+                pString[uiLen] = 0;
+                sLen = (unsigned short)(uiLen <= 0xffff ? uiLen : 0xffff);
+            } else {
+                sLen = 0;
+            }
+        } else if (uiSize) {
+            *pString = 0;
+            sLen = 0;
+        } else {
+            pString = 0;
+            sLen = 0;
+            sMaxLen = 0;
+        }
+        if (pOldString != pString && pOldString)
+            this->Free(pOldString);
+    }
+    return uiLen != 0;
+}
+
+typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;   // src: reasoned (short name for the PDB string type)
+
+extern "C" const char str_empty[];
+
+namespace BSStringUtilities {
+template <class String, class Allocator>
+void Split(const char* apString, const char* apSplitOn, BSTArray<String, Allocator>& arSplitStrings, bool abAllowEmptyFields);
+
+// src: PC_PDB_2019 0x140cf6800
+template <>
+void Split<BSString, BSScrapArrayAllocator>(const char* apString, const char* apSplitOn, BSTArray<BSString, BSScrapArrayAllocator>& arSplitStrings, bool abAllowEmptyFields)
+{
+    uint32_t uiLen = (uint32_t)strlen(apString) + 1;   // src: reasoned (buffer length, null included)
+    MemoryManager::AutoScrapBuffer buff(uiLen, 8);
+    char* pBuffer = static_cast<char*>(buff.pPtr);   // src: reasoned (the scrap copy that strtok_s cuts up)
+    strcpy_s(pBuffer, uiLen, apString);
+    arSplitStrings.Clear(true);
+
+    if (abAllowEmptyFields && uiLen > 1 && apSplitOn && *apString == *apSplitOn)
+        arSplitStrings.Add(BSString(str_empty));
+
+    char* ptokContext = 0;
+    for (char* pToken = strtok_s(pBuffer, apSplitOn, &ptokContext); pToken; pToken = strtok_s(0, apSplitOn, &ptokContext)) {   // src: reasoned (the current token)
+        arSplitStrings.Add(BSString(pToken));
+        if (abAllowEmptyFields) {
+            for (; *ptokContext && strchr(apSplitOn, *ptokContext); ++ptokContext) {
+                *ptokContext = 0;
+                arSplitStrings.Add(BSString(ptokContext));
+            }
+        }
+    }
+
+    if (abAllowEmptyFields && uiLen > 1 && strchr(apSplitOn, apString[uiLen - 2]))
+        arSplitStrings.Add(BSString(str_empty));
+}
+}
+}   // namespace ns_BSStringUtilities_Split_BSScrapArrayAllocator
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x140cf97d0
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_SavefileMetadata_FillDataFromFileName {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+struct _FILETIME
+{
+    uint32_t dwLowDateTime;
+    uint32_t dwHighDateTime;
+};
+
+// src: PC_PDB_2019 (class layout)
+class DynamicMemoryManagementPol
+{
+};
+
+// src: PC_PDB_2019 (class layout)
+template <typename CharType, int MaxLength, typename MemoryPolicy>
+class BSStringT : private MemoryPolicy
+{
+public:
+    BSStringT()
+        : pString(0)
+        , sLen(0)
+        , sMaxLen(0)
+    {
+    }
+
+    BSStringT(const CharType* string, uint64_t length = 0)
+        : pString(0)
+        , sLen(0)
+        , sMaxLen(0)
+    {
+        Set(string, length);
+    }
+
+    BSStringT(const BSStringT& other)
+        : pString(0)
+        , sLen(0)
+        , sMaxLen(0)
+    {
+        Set(other.QString(), 0);
+    }
+
+    ~BSStringT()
+    {
+        CharType* p = pString;
+        if (p)
+        {
+            MemoryManager::Instance().Deallocate(p, false);
+            pString = 0;
+        }
+    }
+
+    __declspec(noalias) bool Set(const CharType* string, uint64_t length);
+    BSStringT& operator+=(const CharType* string);
+
+    const CharType* QString() const { return pString ? pString : ""; }
+    uint32_t QLength() const { return sLen == 0xffff ? static_cast<uint32_t>(strlen(pString)) : sLen; }
+    void SetLength(uint64_t length) { sLen = static_cast<uint16_t>(length <= 0xffff ? length : 0xffff); }
+    void SetChar(uint64_t index, const CharType& value)
+    {
+        if (pString && index < QLength())
+        {
+            pString[index] = value;
+            if (value == 0)
+                SetLength(index);
+        }
+    }
+
+    CharType* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
+};
+
+typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
+
+// src: PC_PDB_2019 (class layout)
+template <typename ElementType, typename AllocatorType>
+class BSTArray : public AllocatorType, public BSTArrayBase
+{
+public:
+    ElementType& operator[](uint32_t index)
+    {
+        return static_cast<ElementType*>(AllocatorType::data)[index];
+    }
+
+    uint32_t QSize() const { return BSTArrayBase::size; }
+
+    void InitialReserve(uint32_t count)
+    {
+        BSTArrayAllocatorFunctor<AllocatorType> functor(this);
+        BSTArrayBase::InitialReserve(functor, count, sizeof(ElementType));
+    }
+
+    void Insert(uint32_t index, const ElementType& element)
+    {
+        BSTArrayAllocatorFunctor<AllocatorType> functor(this);
+        if (BSTArrayBase::InsertUninitialized(functor, AllocatorType::data, AllocatorType::QAllocSize(), index, sizeof(ElementType)))
+            new (&operator[](index)) ElementType(element);
+    }
+
+    void RemoveLast()
+    {
+        operator[](QSize() - 1).~ElementType();
+        --BSTArrayBase::size;
+    }
+
+    ~BSTArray()
+    {
+        ElementType* elements = static_cast<ElementType*>(AllocatorType::data);
+        if (elements)
+        {
+            uint32_t count = QSize();
+            for (uint32_t i = 0; i < count; ++i)
+            {
+                elements[i].~ElementType();
+            }
+            AllocatorType::Deallocate();
+            BSTArrayBase::size = 0;
+        }
+    }
+};
+
+typedef BSTArray<BSString, BSScrapArrayAllocator> BSScrapArray;
+
+namespace BSStringUtilities
+{
+    template <typename StringType, typename AllocatorType>
+    void Split(const char* string, const char* delimiters, BSTArray<StringType, AllocatorType>& array, bool allowEmpty);
+}
+
+bool BGSSaveLoadManager_IsSaveFileNameExitsave(const char* saveName);
+uint64_t TranslateFileIDToPlayerID_char(const char* fileID);
+
+extern uint32_t SurvivalSaveFlag;
+extern uint32_t ModdedSaveFlag;
+
+// src: PC_PDB_2019 (class layout)
+struct SavefileMetadata
+{
+    char FileNameA[260];
+    _FILETIME CreationTimestamp;
+    uint64_t PlayerLevel;
+    uint32_t FilenameVersion;
+    uint32_t SaveGameNumber;
+    uint64_t PlayerID;
+    BSString PlayerName;
+    BSString PlayerLocID;
+    BSString PlayTime;
+    bool IsValid;
+    bool HasSaveNumber;
+    bool NeedsSync;
+    bool Modded;
+    bool Survival;
+
+    void FillDataFromFileName(const char* apSaveName);
+};
+
+// src: PC_PDB_2019 0x140cf97d0
+void SavefileMetadata::FillDataFromFileName(const char* apSaveName)
+{
+    strcpy_s(FileNameA, sizeof(FileNameA), apSaveName);
+
+    BSScrapArray stringA;
+    stringA.InitialReserve(16);
+    BSStringUtilities::Split(apSaveName, "_", stringA, true);
+
+    IsValid = false;
+    if (stringA.QSize() != 0)
+    {
+        FilenameVersion = static_cast<uint32_t>(_strtoui64(stringA[stringA.QSize() - 1].QString(), NULL, 10));
+        switch (FilenameVersion)
+        {
+        case 1:
+            IsValid = stringA.QSize() >= 8;
+            break;
+        case 2:
+            IsValid = stringA.QSize() >= 7 && stringA.QSize() <= 8;
+            break;
+        default:
+            IsValid = false;
+            break;
+        }
+        stringA.RemoveLast();
+    }
+
+    if (IsValid)
+    {
+        HasSaveNumber = true;
+
+        const char* saveName = stringA[0].QString();
+        if (_strnicmp(saveName, "Autosave", 8) == 0)
+            SaveGameNumber = static_cast<uint32_t>(_strtoui64(saveName + 8, NULL, 10));
+        else if (saveName && _strnicmp(saveName, "Save", 4) == 0)
+            SaveGameNumber = static_cast<uint32_t>(_strtoui64(saveName + 4, NULL, 10));
+        else if (saveName && _strnicmp(saveName, "Quicksave", 9) == 0)
+            SaveGameNumber = static_cast<uint32_t>(_strtoui64(saveName + 9, NULL, 10));
+        else if (BGSSaveLoadManager_IsSaveFileNameExitsave(saveName))
+            SaveGameNumber = static_cast<uint32_t>(_strtoui64(saveName + 8, NULL, 10));
+        else
+            IsValid = false;
+    }
+
+    if (IsValid)
+    {
+        PlayerID = TranslateFileIDToPlayerID_char(stringA[1].QString());
+        if (stringA[1].QLength() > 8)
+        {
+            if ((PlayerID >> 32) & SurvivalSaveFlag)
+                Survival = true;
+            if ((PlayerID >> 32) & ModdedSaveFlag)
+                Modded = true;
+            BSString playername(stringA[1].QString() + ((Survival && Modded) ? 10u : 9u), 0);
+            stringA.Insert(2, playername);
+        }
+
+        PlayerLevel = _strtoui64(stringA[stringA.QSize() - 1].QString(), NULL, 10);
+        stringA.RemoveLast();
+
+        if (stringA[stringA.QSize() - 1].QLength() == 14)
+        {
+            BSString workString(stringA[stringA.QSize() - 1].QString(), 4);
+            _strtoui64(workString.QString(), NULL, 10);
+            workString.Set(stringA[stringA.QSize() - 1].QString() + 4, 2);
+            _strtoui64(workString.QString(), NULL, 10);
+            workString.Set(stringA[stringA.QSize() - 1].QString() + 6, 2);
+            _strtoui64(workString.QString(), NULL, 10);
+            workString.Set(stringA[stringA.QSize() - 1].QString() + 8, 2);
+            _strtoui64(workString.QString(), NULL, 10);
+            workString.Set(stringA[stringA.QSize() - 1].QString() + 10, 2);
+            _strtoui64(workString.QString(), NULL, 10);
+            workString.Set(stringA[stringA.QSize() - 1].QString() + 12, 2);
+            _strtoui64(workString.QString(), NULL, 10);
+        }
+        stringA.RemoveLast();
+
+        PlayTime.Set(stringA[stringA.QSize() - 1].QString(), 0);
+        stringA.RemoveLast();
+
+        PlayerLocID.Set(stringA[stringA.QSize() - 1].QString(), 0);
+        stringA.RemoveLast();
+
+        switch (FilenameVersion)
+        {
+        case 1:
+        {
+            PlayerName.Set(stringA[2].QString(), 0);
+            for (uint32_t i = 3; i < stringA.QSize(); ++i)
+            {
+                PlayerName += "_";
+                PlayerName += stringA[i].QString();
+            }
+            break;
+        }
+        case 2:
+        {
+            PlayerName.Set(stringA[2].QString(), 0);
+
+            const char* encodedName = stringA[2].pString;
+            uint64_t decodedLength = 0;
+            if (encodedName && encodedName[0] != '\0')
+            {
+                char encodedByteString[3];
+                while (encodedName[0] != '\0' && encodedName[1] != '\0')
+                {
+                    for (int64_t i = 0; i < 2; ++i)
+                    {
+                        char encodedChar = *encodedName++;
+                        if ((encodedChar >= '0' && encodedChar <= '9') || (encodedChar >= 'A' && encodedChar <= 'F'))
+                            encodedByteString[i] = encodedChar;
+                        else
+                        {
+                            IsValid = false;
+                            break;
+                        }
+                    }
+                    if (!IsValid)
+                        break;
+
+                    encodedByteString[2] = '\0';
+                    PlayerName.SetChar(decodedLength, static_cast<char>(_strtoui64(encodedByteString, NULL, 16)));
+                    ++decodedLength;
+                }
+                if (decodedLength)
+                    PlayerName.SetChar(decodedLength, '\0');
+            }
+            break;
+        }
+        default:
+            IsValid = false;
+            break;
+        }
+    }
+}
+}   // namespace ns_SavefileMetadata_FillDataFromFileName
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x140cfa9c0
-namespace ns_BSTArray_Insert_u_int_BSStringT_char_1_DynamicMemoryManagementPol {
+namespace ns_BSTArray_Insert_BSStringT {
 class ScrapArray : public BSScrapArrayAllocator
 {
 public:
@@ -2072,17 +2448,17 @@ struct BSStringT
     BSStringT(const BSStringT& src);
 };
 
-extern const char string_2[];
+extern const char str_empty[];
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
 bool BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT* self, const char* str, uint64_t maxLen);
 
 inline BSStringT::BSStringT(const BSStringT& src)
     : pString(0), sLen(0), sMaxLen(0)
 {
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(this, src.pString ? src.pString : string_2, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(this, src.pString ? src.pString : str_empty, 0);
 }
 
-bool BSTArray_Insert_u_int_BSStringT_char_1_DynamicMemoryManagementPol(ScrapArray* array, uint32_t index, const BSStringT* value)
+bool BSTArray_Insert_BSStringT(ScrapArray* array, uint32_t index, const BSStringT* value)
 {
     uint32_t capacity = array->capacity;
     void* data = array->data;
@@ -2095,7 +2471,7 @@ bool BSTArray_Insert_u_int_BSStringT_char_1_DynamicMemoryManagementPol(ScrapArra
     }
     return ok;
 }
-}   // namespace ns_BSTArray_Insert_u_int_BSStringT_char_1_DynamicMemoryManagementPol
+}   // namespace ns_BSTArray_Insert_BSStringT
 
 // @f4 0x140cfc870
 namespace ns_hknpWorld_getActiveBodies {

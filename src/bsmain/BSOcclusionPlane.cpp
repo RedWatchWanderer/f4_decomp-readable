@@ -1,14 +1,22 @@
 // Functions of bsmain/BSOcclusionPlane in the original source (src: PDB 1.10.155).
+#define NIPOINT3A_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "NiMatrix3.h"
+#include "NiObject.h"
+#include "NiPoint2.h"
+#include "NiRefObject.h"
 #include <stdint.h>
 #include <string.h>
-#include "NiRefObject.h"
 #include "BSTArray.h"
 #include <new>
 #include "NiPoint3.h"
+#include "Setting.h"
 
 // @f4 0x141cc9a10
 namespace ns_BSOcclusionPlane_CreateClone {
@@ -21,7 +29,7 @@ extern BSSpinLock MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* manager, BSSpinLock* lock);
 void* MemoryManager_Allocate(void* manager, uint32_t size, uint32_t align, bool aligned);
-void* BSOcclusionPlane_ctor_void(void* object);
+void* BSOcclusionPlane_ctor(void* object);
 void BSOcclusionShape_CopyMembers(void* self, void* object, void* arg);
 
 struct BSOcclusionPlane {
@@ -39,7 +47,7 @@ void* BSOcclusionPlane_CreateClone(BSOcclusionPlane* self, void* arg)
     void* storage = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x130, 0x10, true);
     BSOcclusionPlane* result;
     if (storage)
-        result = static_cast<BSOcclusionPlane*>(BSOcclusionPlane_ctor_void(storage));
+        result = static_cast<BSOcclusionPlane*>(BSOcclusionPlane_ctor(storage));
     else
         result = 0;
 
@@ -80,6 +88,99 @@ void BSOcclusionPlane_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u60 = v0;
 }
 }   // namespace ns_BSOcclusionPlane_CopyMembers
+
+// @f4 0x141cc9d20
+#pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_BSOcclusionPlane_UpdateVertices {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3A_SPECIAL_MEMBERS
+
+class NiPlane {
+public:
+    NiPoint3 m_kNormal;
+    float m_fConstant;
+};
+
+class NiFrustumPlanes {
+public:
+    NiPlane m_akCullingPlanes[6];
+    unsigned int m_uiActivePlanes, m_uiBasePlaneStates, m_Pad[2];
+};
+
+class BSOcclusionShape : public NiObject {
+public:
+    NiPoint3A kCenter;
+    NiMatrix3 kRotation;
+    int kCullResult;
+    bool bDirtyVertices;
+};
+
+class BSOcclusionPlane : public BSOcclusionShape {
+public:
+    NiPoint2 kHalfExtents;
+    NiFrustumPlanes kCachedPlanes;
+    NiPoint3 kCachedVertices[4];
+    bool bDisabledPlanes[4];
+    bool bTwoSided;
+    BSOcclusionPlane *pLinkedPlanes[4];
+
+    void UpdateVertices();
+};
+
+static inline __m128 packed(NiPoint3 p) {
+    // The cached corners use only the three spatial components.
+    __m128 value;
+    value.m128_f32[0] = p.x;
+    value.m128_f32[1] = p.y;
+    value.m128_f32[2] = p.z;
+    return value;
+}
+
+static inline NiPoint3A subtractOffset(const NiPoint3A &center, NiPoint3 offset) {
+    return NiPoint3A(_mm_sub_ps(center, packed(offset)));
+}
+
+static inline NiPoint3A addOffset(const NiPoint3A &center, NiPoint3 offset) {
+    return NiPoint3A(_mm_add_ps(center, packed(offset)));
+}
+
+static inline NiPoint3 rotateOffset(const NiMatrix3 &matrix, const NiPoint3 &point) {
+    NiPoint3 result;
+    const float xFromWidth = matrix.m_pEntry[0].v.x * point.x;
+    result.x = xFromWidth + matrix.m_pEntry[1].v.x * point.y + matrix.m_pEntry[2].v.x * point.z;
+    const float yFromWidth = matrix.m_pEntry[0].v.y * point.x;
+    result.y = yFromWidth + matrix.m_pEntry[1].v.y * point.y + matrix.m_pEntry[2].v.y * point.z;
+    const float zFromWidth = matrix.m_pEntry[0].v.z * point.x;
+    result.z = zFromWidth + matrix.m_pEntry[1].v.z * point.y + matrix.m_pEntry[2].v.z * point.z;
+    return result;
+}
+
+// src: PC_PDB_2019 0x141cc9d20
+void BSOcclusionPlane::UpdateVertices() {
+    if (bDirtyVertices) {
+        NiPoint3 localWidth(kHalfExtents.x, 0.0f, 0.0f);
+        NiPoint3 localHeight(0.0f, 0.0f, kHalfExtents.y);
+        NiPoint3 width = rotateOffset(kRotation, localWidth);
+        NiPoint3 height = rotateOffset(kRotation, localHeight);
+        NiPoint3 sum = width + height;
+        NiPoint3 difference = width - height;
+        kCachedVertices[3] = subtractOffset(kCenter, difference);
+        kCachedVertices[2] = subtractOffset(kCenter, sum);
+        kCachedVertices[1] = addOffset(kCenter, difference);
+        kCachedVertices[0] = addOffset(kCenter, sum);
+        bDirtyVertices = false;
+    }
+}
+}   // namespace ns_BSOcclusionPlane_UpdateVertices
+#pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x141cc9fa0
 namespace ns_BSOcclusionPlane_GetVertices {
@@ -152,7 +253,7 @@ struct NiPlane {
         return *this;
     }
 };
-NiPlane NiPlane_ctor_NiPoint3_NiPoint3_NiPoint3(const NiPoint3&, const NiPoint3&, const NiPoint3&);
+NiPlane NiPlane_ctor_NiPoint3_2(const NiPoint3&, const NiPoint3&, const NiPoint3&);
 
 struct NiFrustumPlanes {
     enum Plane { Near, Far, Left, Right, Top, Bottom };
@@ -179,21 +280,21 @@ void BSOcclusionPlane::UpdateFrustum(const NiPoint3& eye)
     NiPoint3 corner[4];
     memcpy_s(corner, sizeof(corner), cachedVertices, sizeof(cachedVertices));
     frustum.activePlanes = 0x3f;
-    NiPlane face = NiPlane_ctor_NiPoint3_NiPoint3_NiPoint3(corner[0], corner[1], corner[2]);
+    NiPlane face = NiPlane_ctor_NiPoint3_2(corner[0], corner[1], corner[2]);
     if (face.normal.Dot(eye) - face.constant > 0.0f) {
-        frustum.planes[NiFrustumPlanes::Near] = NiPlane_ctor_NiPoint3_NiPoint3_NiPoint3(corner[1], corner[0], corner[2]);
+        frustum.planes[NiFrustumPlanes::Near] = NiPlane_ctor_NiPoint3_2(corner[1], corner[0], corner[2]);
         frustum.DisablePlane(NiFrustumPlanes::Far);
-        frustum.planes[NiFrustumPlanes::Left] = NiPlane_ctor_NiPoint3_NiPoint3_NiPoint3(corner[1], corner[0], eye);
-        frustum.planes[NiFrustumPlanes::Right] = NiPlane_ctor_NiPoint3_NiPoint3_NiPoint3(corner[3], corner[2], eye);
-        frustum.planes[NiFrustumPlanes::Top] = NiPlane_ctor_NiPoint3_NiPoint3_NiPoint3(corner[0], corner[3], eye);
-        frustum.planes[NiFrustumPlanes::Bottom] = NiPlane_ctor_NiPoint3_NiPoint3_NiPoint3(corner[2], corner[1], eye);
+        frustum.planes[NiFrustumPlanes::Left] = NiPlane_ctor_NiPoint3_2(corner[1], corner[0], eye);
+        frustum.planes[NiFrustumPlanes::Right] = NiPlane_ctor_NiPoint3_2(corner[3], corner[2], eye);
+        frustum.planes[NiFrustumPlanes::Top] = NiPlane_ctor_NiPoint3_2(corner[0], corner[3], eye);
+        frustum.planes[NiFrustumPlanes::Bottom] = NiPlane_ctor_NiPoint3_2(corner[2], corner[1], eye);
     } else {
-        frustum.planes[NiFrustumPlanes::Near] = NiPlane_ctor_NiPoint3_NiPoint3_NiPoint3(corner[0], corner[1], corner[2]);
+        frustum.planes[NiFrustumPlanes::Near] = NiPlane_ctor_NiPoint3_2(corner[0], corner[1], corner[2]);
         frustum.DisablePlane(NiFrustumPlanes::Far);
-        frustum.planes[NiFrustumPlanes::Left] = NiPlane_ctor_NiPoint3_NiPoint3_NiPoint3(corner[0], corner[1], eye);
-        frustum.planes[NiFrustumPlanes::Right] = NiPlane_ctor_NiPoint3_NiPoint3_NiPoint3(corner[2], corner[3], eye);
-        frustum.planes[NiFrustumPlanes::Top] = NiPlane_ctor_NiPoint3_NiPoint3_NiPoint3(corner[3], corner[0], eye);
-        frustum.planes[NiFrustumPlanes::Bottom] = NiPlane_ctor_NiPoint3_NiPoint3_NiPoint3(corner[1], corner[2], eye);
+        frustum.planes[NiFrustumPlanes::Left] = NiPlane_ctor_NiPoint3_2(corner[0], corner[1], eye);
+        frustum.planes[NiFrustumPlanes::Right] = NiPlane_ctor_NiPoint3_2(corner[2], corner[3], eye);
+        frustum.planes[NiFrustumPlanes::Top] = NiPlane_ctor_NiPoint3_2(corner[3], corner[0], eye);
+        frustum.planes[NiFrustumPlanes::Bottom] = NiPlane_ctor_NiPoint3_2(corner[1], corner[2], eye);
     }
 
     if (disabledPlanes[0] == true) frustum.DisablePlane(NiFrustumPlanes::Left);
@@ -204,10 +305,10 @@ void BSOcclusionPlane::UpdateFrustum(const NiPoint3& eye)
 }   // namespace ns_BSOcclusionPlane_UpdateFrustumPlanes
 
 // @f4 0x141cca3b0
-namespace ns_BSOcclusionPlane_GetFrustumPlanes_NiPoint3_NiFrustumPlanes {
+namespace ns_BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes {
 uint64_t BSOcclusionPlane_UpdateFrustumPlanes();
 
-uint32_t BSOcclusionPlane_GetFrustumPlanes_NiPoint3_NiFrustumPlanes(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     BSOcclusionPlane_UpdateFrustumPlanes();
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x68);
@@ -268,10 +369,10 @@ uint32_t BSOcclusionPlane_GetFrustumPlanes_NiPoint3_NiFrustumPlanes(uint64_t arg
     *reinterpret_cast<uint32_t*>(arg3 + 0x6c) = value56;
     return value56;
 }
-}   // namespace ns_BSOcclusionPlane_GetFrustumPlanes_NiPoint3_NiFrustumPlanes
+}   // namespace ns_BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes
 
 // @f4 0x141cca4c0
-namespace ns_BSOcclusionPlane_GetFrustumPlanes_NiPoint3 {
+namespace ns_BSOcclusionPlane_GetFrustumPlanes {
 struct Object;
 
 struct Member68_Object
@@ -287,12 +388,12 @@ struct Object
 
 void BSOcclusionPlane_UpdateFrustumPlanes();
 
-void* BSOcclusionPlane_GetFrustumPlanes_NiPoint3(Object* apThis)
+void* BSOcclusionPlane_GetFrustumPlanes(Object* apThis)
 {
 	BSOcclusionPlane_UpdateFrustumPlanes();
 	return &apThis->k68;
 }
-}   // namespace ns_BSOcclusionPlane_GetFrustumPlanes_NiPoint3
+}   // namespace ns_BSOcclusionPlane_GetFrustumPlanes
 
 // @f4 0x141cca600
 namespace ns_BSOcclusionPlane_WithinAdjustedFrustum {
@@ -519,7 +620,7 @@ const NiRTTI* BSOcclusionPlane::GetRTTI() const
 }   // namespace ns_BSOcclusionPlane_GetRTTI
 
 // @f4 0x141ccb010
-namespace ns_NiMatrix3_GetRow_u_int_float {
+namespace ns_NiMatrix3_GetRow_BSOcclusionPlane {
 struct NiPoint4
 {
     struct
@@ -534,13 +635,13 @@ struct NiMatrix3
 };
 
 // NiMatrix3::GetRow  // src: PDB 1.10.155
-void NiMatrix3_GetRow_u_int_float(NiMatrix3* pThis, unsigned int uiRow, float* pRow)
+void NiMatrix3_GetRow_BSOcclusionPlane(NiMatrix3* pThis, unsigned int uiRow, float* pRow)
 {
     *pRow = *(&pThis->m_pEntry[0].v.x + uiRow);
     pRow[1] = *(&pThis->m_pEntry[1].v.x + uiRow);
     pRow[2] = *(&pThis->m_pEntry[2].v.x + uiRow);
 }
-}   // namespace ns_NiMatrix3_GetRow_u_int_float
+}   // namespace ns_NiMatrix3_GetRow_BSOcclusionPlane
 
 // @f4 0x141ccb030
 namespace ns_BSOcclusionPlane_QHalfExtents {
@@ -551,3 +652,108 @@ void* BSOcclusionPlane_QHalfExtents(void* self)
     return (char*)self + 0x60;
 }
 }   // namespace ns_BSOcclusionPlane_QHalfExtents
+
+// @f4 0x142af4ae0
+namespace ns_init_BSOcclusionPlane_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration BSOcclusionPlane_ms_RTTI;
+extern TypeInfo NiObject_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the BSOcclusionPlane type by name.  src: STRING "BSOcclusionPlane"
+void init_BSOcclusionPlane_ms_RTTI()
+{
+    NiRTTI_ctor(&BSOcclusionPlane_ms_RTTI, "BSOcclusionPlane", &NiObject_ms_RTTI);
+}
+}   // namespace ns_init_BSOcclusionPlane_ms_RTTI
+
+// @f4 0x142af4b00
+namespace ns_init_bFadePortals {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
+extern Setting bFadePortals;   // INISetting "bFadePortals:LOD"
+void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
+void atexit_bFadePortals();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the INISetting "bFadePortals:LOD": registers it with the INISettingCollection.
+// src: STRING "bFadePortals:LOD" (the key of the setting at bFadePortals)
+void InitINISetting_bFadePortals_LOD()
+{
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(&bFadePortals);
+    etMemContextS = uiSaved;
+    atexit_atonexit(atexit_bFadePortals);
+}
+}   // namespace ns_init_bFadePortals
+
+// @f4 0x142bfe620
+namespace ns_atexit_bFadePortals {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
+class INISettingCollection
+{
+public:
+	virtual ~INISettingCollection();
+	virtual void Add(Setting* apSetting);
+	virtual void Remove(Setting* apSetting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+extern void* bFadePortals;
+extern unsigned char SettingT_INISettingCollection_vftable[];
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(void* apSetting);
+
+// src: STRING "bFadePortals:LOD" (the key of the setting at bFadePortals)
+void DestroyINISetting_bFadePortals_LOD()
+{
+	bFadePortals = SettingT_INISettingCollection_vftable;
+	SettingT_INISettingCollection_InitCollection();
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bFadePortals));
+	Setting_dtor(&bFadePortals);
+}
+}   // namespace ns_atexit_bFadePortals
+
+// @f4 0x142bfe660
+namespace ns_atexit_fPortalFadeMultiplier {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
+class INISettingCollection
+{
+public:
+	virtual ~INISettingCollection();
+	virtual void Add(Setting* apSetting);
+	virtual void Remove(Setting* apSetting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+extern void* fPortalFadeMultiplier;
+extern unsigned char SettingT_INISettingCollection_vftable[];
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(void* apSetting);
+
+// src: STRING "fPortalFadeMultiplier:LOD" (the key of the setting at fPortalFadeMultiplier)
+void DestroyINISetting_fPortalFadeMultiplier_LOD()
+{
+	fPortalFadeMultiplier = SettingT_INISettingCollection_vftable;
+	SettingT_INISettingCollection_InitCollection();
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fPortalFadeMultiplier));
+	Setting_dtor(&fPortalFadeMultiplier);
+}
+}   // namespace ns_atexit_fPortalFadeMultiplier

@@ -203,14 +203,14 @@ public:
     // virtual list not emitted: no vftable symbol for hkExternalJobProfiler in the symbol map
     virtual ~hkExternalJobProfiler();   // the vptr at 0 (declared only)
 };
-extern "C" void hkSemaphore_release_hkSemaphore_int(hkSemaphore * semaphore, int count);   // hkSemaphore::release (PDB 1.10.155; no decorated name in the symbol map, so the call binds by address)
-extern "C" void hkSemaphore_acquire_hkSemaphore(hkSemaphore * semaphore);   // hkSemaphore::acquire (PDB 1.10.155; binds by address)
+extern "C" void hkSemaphore_release_hkWin32Semaphore_2(hkSemaphore * semaphore, int count);   // hkSemaphore::release (PDB 1.10.155; no decorated name in the symbol map, so the call binds by address)
+extern "C" void hkSemaphore_acquire_hkWin32Semaphore_2(hkSemaphore * semaphore);   // hkSemaphore::acquire (PDB 1.10.155; binds by address)
 
 // src: rebuilt from the listing and PDB layouts (PC_PDB_2019 0x1418f1b00); timer record modelled on Havok 2014.1 hkMonitorStream.inl HK_TIMER_INTERN (hkMonitorStream.inl:162-168); thread number as hkThreadLocalData<int>::getData (hkThreadLocalData.h win32 branch)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMonitorStream_m_instance;
-extern unsigned long hkThreadNumber_2;
-extern const char string_92[];
+extern unsigned long hkThreadNumber;
+extern const char str_Et[];
 
 struct hkl_TimerCommand
 {
@@ -228,7 +228,7 @@ struct hkl_MonitorStream
 
 __forceinline int hkl_getThreadNumber()
 {
-    return (int)(__int64)TlsGetValue(hkThreadNumber_2);
+    return (int)(__int64)TlsGetValue(hkThreadNumber);
 }
 
 __forceinline int hkJobQueue::findNextJob(hkJobQueue::JobQueueEntry& jobOut, hkJobQueue::DynamicData* data)
@@ -317,7 +317,7 @@ hkJobQueue::JobStatus hkJobQueue::findJobInternal(int queueIndexOfNewJob, hkJobQ
         if (data->m_numThreadsWaiting[m_cpuThreadIndexToSemaphoreIndex[0]] > 0)
         {
             data->m_numThreadsWaiting[m_cpuThreadIndexToSemaphoreIndex[0]]--;
-            hkSemaphore_release_hkSemaphore_int(m_queueSemaphores[m_cpuThreadIndexToSemaphoreIndex[0]], 1);
+            hkSemaphore_release_hkWin32Semaphore_2(m_queueSemaphores[m_cpuThreadIndexToSemaphoreIndex[0]], 1);
         }
     }
 
@@ -351,13 +351,13 @@ hkJobQueue::JobStatus hkJobQueue::findJobInternal(int queueIndexOfNewJob, hkJobQ
                 mStream.m_end = (char*)(h + 1);
             }
         }
-        hkSemaphore_acquire_hkSemaphore(m_queueSemaphores[mySemaphoreIndex]);
+        hkSemaphore_acquire_hkWin32Semaphore_2(m_queueSemaphores[mySemaphoreIndex]);
         {
             hkl_MonitorStream& mStream = *(hkl_MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
             if (mStream.m_end < mStream.m_capacityMinus16)
             {
                 hkl_TimerCommand* __restrict h = (hkl_TimerCommand*)mStream.m_end;
-                h->m_commandAndMonitor = string_92;
+                h->m_commandAndMonitor = str_Et;
                 h->m_time0 = (unsigned int)__rdtsc();
                 mStream.m_end = (char*)(h + 1);
             }

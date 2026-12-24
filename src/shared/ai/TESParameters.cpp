@@ -41,7 +41,7 @@ struct SCRIPT_PARAM_TYPE_INFO {
     bool bFlag4;
     bool bIsForm;
 };
-extern SCRIPT_PARAM_TYPE_INFO scriptParameterDefs_2[];
+extern SCRIPT_PARAM_TYPE_INFO scriptParameterDefs[];
 
 // src: PC_PDB_2019
 struct FUNCTION_DATA {
@@ -120,7 +120,7 @@ public:
         if (arFuncData.iFunction + 0x1000 == 0x1197) return FOScriptFunctions::GetParamIsTESForm(arFuncData, aiParam);
         if (aiParam < GetParamCount(arFuncData)) {
             const int32_t eType = scriptFunctions_2[arFuncData.iFunction].pParameters[aiParam].eParamType;
-            if (eType != 0x43) return scriptParameterDefs_2[eType].bIsForm;
+            if (eType != 0x43) return scriptParameterDefs[eType].bIsForm;
         }
         return false;
     }
@@ -179,7 +179,7 @@ void TESParameters::InitItem(TESForm* apOwner, FUNCTION_DATA* apFuncData, CONDIT
                     TESForm::AddCompileIndex(formID, pFile);
                     SetParameter(*apFuncData, i, TESForm::GetFormByNumericID(formID));
                     if (GetParameter(*apFuncData, i)) {
-                        if (scriptParameterDefs_2[scriptFunctions_2[apFuncData->iFunction].pParameters[i].eParamType].eType == 0xb) {
+                        if (scriptParameterDefs[scriptFunctions_2[apFuncData->iFunction].pParameters[i].eParamType].eType == 0xb) {
                             SetParameter(*apFuncData, i, dynamic_cast<MagicItem*>((TESForm*)GetParameter(*apFuncData, i)));
                             if (!GetParameter(*apFuncData, i)) {
                                 char ownerstring[0x200];
@@ -235,7 +235,7 @@ struct SCRIPT_PARAM_TYPE_INFO {
     bool bFlag4;
     bool bIsForm;
 };
-extern SCRIPT_PARAM_TYPE_INFO scriptParameterDefs_2[];
+extern SCRIPT_PARAM_TYPE_INFO scriptParameterDefs[];
 
 // src: PC_PDB_2019
 struct FUNCTION_DATA {
@@ -315,7 +315,7 @@ __forceinline MemoryManager& GetMemoryManager()
 // src: modding community
 class BSFixedString {
 public:
-    BSFixedString* BSFixedString_ctor_BSFixedString(const BSFixedString& arString);     // copy constructor
+    BSFixedString* BSFixedString_ctor_2(const BSFixedString& arString);     // copy constructor
     void BSFixedString_dtor();                                            // destructor
 
     const char* pData;
@@ -334,7 +334,7 @@ public:
         if (arFuncData.iFunction + 0x1000 == 0x1197) return FOScriptFunctions::GetParamIsTESForm(arFuncData, aiParam);
         if (aiParam < GetParamCount(arFuncData)) {
             const int32_t eType = scriptFunctions_2[arFuncData.iFunction].pParameters[aiParam].eParamType;
-            if (eType != 0x43) return scriptParameterDefs_2[eType].bIsForm;
+            if (eType != 0x43) return scriptParameterDefs[eType].bIsForm;
         }
         return false;
     }
@@ -411,7 +411,7 @@ void TESParameters::Copy(const FUNCTION_DATA& arFuncData, FUNCTION_DATA& arCopyT
             const BSFixedString* pString = (const BSFixedString*)arFuncData.pParam[i];
             if (pString) {
                 void* pMemory = GetMemoryManager().Allocate(sizeof(BSFixedString), 0, false);
-                arCopyToFuncData.pParam[i] = pMemory ? ((BSFixedString*)pMemory)->BSFixedString_ctor_BSFixedString(*pString) : 0;
+                arCopyToFuncData.pParam[i] = pMemory ? ((BSFixedString*)pMemory)->BSFixedString_ctor_2(*pString) : 0;
             } else {
                 arCopyToFuncData.pParam[i] = 0;
             }
@@ -555,7 +555,7 @@ struct SCRIPT_PARAM_TYPE_INFO {
     bool bFlag4;
     bool bIsForm;
 };
-extern SCRIPT_PARAM_TYPE_INFO scriptParameterDefs_2[];
+extern SCRIPT_PARAM_TYPE_INFO scriptParameterDefs[];
 
 // src: PC_PDB_2019
 struct FUNCTION_DATA {
@@ -583,7 +583,7 @@ public:
         if (arFuncData.iFunction + 0x1000 == 0x1197) return FOScriptFunctions::GetParamIsTESForm(arFuncData, aiParam);
         if (aiParam < GetParamCount(arFuncData)) {
             const int32_t eType = scriptFunctions_2[arFuncData.iFunction].pParameters[aiParam].eParamType;
-            if (eType != 0x43) return scriptParameterDefs_2[eType].bIsForm;
+            if (eType != 0x43) return scriptParameterDefs[eType].bIsForm;
         }
         return false;
     }
@@ -948,7 +948,7 @@ extern ConditionFunctionInfo scriptFunctions_2[];  // the condition functions
 
 void* operator_new(size_t size);                                      // allocates from the engine heap
 ConditionString* BSFixedString_ctor_char(ConditionString* string, const char* text);  // BSFixedString's constructor from text
-void BSFixedString_operator_assign_BSFixedString_2(ConditionString* string, const ConditionString* other);  // BSFixedString's assignment
+void BSFixedString_operator_assign_2(ConditionString* string, const ConditionString* other);  // BSFixedString's assignment
 void BSFixedString_dtor(ConditionString* string);                             // BSFixedString's destructor
 
 // src: reasoned name (sets a condition parameter; the real name is not known yet).
@@ -971,7 +971,7 @@ void TESParameters_SetParameter(ConditionData* condition, uint32_t index, void* 
                         *slot = memory ? BSFixedString_ctor_char(static_cast<ConditionString*>(memory), text) : NULL;
                     } else {
                         ConditionString temporary;
-                        BSFixedString_operator_assign_BSFixedString_2(string, BSFixedString_ctor_char(&temporary, text));
+                        BSFixedString_operator_assign_2(string, BSFixedString_ctor_char(&temporary, text));
                         BSFixedString_dtor(&temporary);
                     }
                 } else if (string) {
@@ -1027,57 +1027,57 @@ void TESParameters_SplitParameter(unsigned int auiArg0, Arg1* apArg1, Arg2* apAr
 }   // namespace ns_TESParameters_SplitParameter
 
 // @f4 0x14072e060
-namespace ns_lambda_9e2c02ee_ctor {
+namespace ns_TESParameters_lambda_9e2c02ee_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_9e2c02ee_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESParameters_lambda_9e2c02ee_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_9e2c02ee_ctor
+}   // namespace ns_TESParameters_lambda_9e2c02ee_ctor
 
 // @f4 0x14072e070
-namespace ns_lambda_9e2c02ee_operator_call {
+namespace ns_TESParameters_lambda_9e2c02ee_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_9e2c02ee_operator_call(uint32_t* key, uint64_t* value) {
+bool TESParameters_lambda_9e2c02ee_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_9e2c02ee_operator_call
+}   // namespace ns_TESParameters_lambda_9e2c02ee_operator_call
 
 // @f4 0x14072e0f0
-namespace ns_lambda_4b05d4aa_operator_call {
+namespace ns_TESParameters_lambda_4b05d4aa_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_4b05d4aa_operator_call(uint32_t* key, uint64_t* value) {
+bool TESParameters_lambda_4b05d4aa_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_4b05d4aa_operator_call
+}   // namespace ns_TESParameters_lambda_4b05d4aa_operator_call
 
 // @f4 0x14072e170
-namespace ns_lambda_e6eae850_operator_call {
+namespace ns_TESParameters_lambda_e6eae850_operator_call {
 struct Resource;
 struct ResourcePriorityQueue;
 
@@ -1090,54 +1090,54 @@ struct ResourceManager
     }
 };
 
-extern ResourceManager* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(ResourcePriorityQueue* queue, Resource* resource, uint32_t priority);
+extern ResourceManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(ResourcePriorityQueue* queue, Resource* resource, uint32_t priority);
 
 struct SetResourcePriority
 {
     uint32_t priority;
 
-    bool lambda_e6eae850_operator_call(Resource* const& entry) const;
+    bool TESParameters_lambda_e6eae850_operator_call(Resource* const& entry) const;
 };
 
-bool SetResourcePriority::lambda_e6eae850_operator_call(Resource* const& entry) const
+bool SetResourcePriority::TESParameters_lambda_e6eae850_operator_call(Resource* const& entry) const
 {
     Resource* resource = entry;
     if (resource)
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->GetPriorityQueue(), resource, priority);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->GetPriorityQueue(), resource, priority);
     return false;
 }
-}   // namespace ns_lambda_e6eae850_operator_call
+}   // namespace ns_TESParameters_lambda_e6eae850_operator_call
 
 // @f4 0x14072e200
-namespace ns_lambda_f28db584_operator_call {
+namespace ns_TESParameters_lambda_f28db584_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_f28db584_operator_call(void*, void** handle)
+bool TESParameters_lambda_f28db584_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_f28db584_operator_call
+}   // namespace ns_TESParameters_lambda_f28db584_operator_call
 
 // @f4 0x14072e220
-namespace ns_lambda_f28db584_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESParameters_lambda_f28db584_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_f28db584_helper_func_cdecl(void* const& item)
+bool TESParameters_lambda_f28db584_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_f28db584_helper_func_cdecl
+}   // namespace ns_TESParameters_lambda_f28db584_helper_func_cdecl
 
 // @f4 0x14072e250
-namespace ns_lambda_62537c59_operator_call {
+namespace ns_TESParameters_lambda_62537c59_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -1149,27 +1149,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_62537c59_operator_call(void* context, Entry** item)
+bool TESParameters_lambda_62537c59_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_62537c59_operator_call
+}   // namespace ns_TESParameters_lambda_62537c59_operator_call
 
 // @f4 0x14072e2a0
-namespace ns_lambda_62537c59_helper_func_cdecl {
+namespace ns_TESParameters_lambda_62537c59_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1177,26 +1177,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_62537c59_helper_func_cdecl(ManagedObject* const& object)
+bool TESParameters_lambda_62537c59_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_62537c59_helper_func_cdecl
+}   // namespace ns_TESParameters_lambda_62537c59_helper_func_cdecl
 
 // @f4 0x14072e320
-namespace ns_lambda_ddb6788f_operator_call {
+namespace ns_TESParameters_lambda_ddb6788f_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1204,26 +1204,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ddb6788f_operator_call(void* context, ManagedObject* const& object)
+bool TESParameters_lambda_ddb6788f_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_ddb6788f_operator_call
+}   // namespace ns_TESParameters_lambda_ddb6788f_operator_call
 
 // @f4 0x14072e370
-namespace ns_lambda_ddb6788f_helper_func_cdecl {
+namespace ns_TESParameters_lambda_ddb6788f_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1231,92 +1231,92 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ddb6788f_helper_func_cdecl(ManagedObject* const& object)
+bool TESParameters_lambda_ddb6788f_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_ddb6788f_helper_func_cdecl
+}   // namespace ns_TESParameters_lambda_ddb6788f_helper_func_cdecl
 
 // @f4 0x142a63a20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESParameters {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESParameters();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESParameters {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESParameters();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_TESParameters()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESParameters()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_TESParameters);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESParameters);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESParameters
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESParameters
 
 // @f4 0x142a63a30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESParameters_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESParameters_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESParameters {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESParameters();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_TESParameters_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESParameters()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_TESParameters_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESParameters);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESParameters_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESParameters
 
 // @f4 0x142a63a40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESParameters_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESParameters_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESParameters {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESParameters();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_TESParameters_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESParameters()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_TESParameters_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESParameters);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESParameters_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESParameters
 
 // @f4 0x142a63a50
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESParameters_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESParameters_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESParameters {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESParameters();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_TESParameters_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESParameters()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_TESParameters_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESParameters);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESParameters_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESParameters
 
 // @f4 0x142a63a60
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESParameters_5 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESParameters_5();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESParameters {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESParameters();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_TESParameters_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESParameters()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_TESParameters_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESParameters);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESParameters_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESParameters
 
 // @f4 0x142a63a70
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESParameters {
 extern unsigned char EmptyIdentifierSC_TESParameters[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_TESParameters()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TESParameters, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESParameters, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESParameters
 
@@ -1338,7 +1338,7 @@ int init_BSScript_Constants_sBaseObjectNameC_TESParameters()
 
 // @f4 0x142a63ab0
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_TESParameters {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_TESParameters[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1346,7 +1346,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_TESParameters();
 
 void init_BSScript_Constants_sEmptyStateNameC_TESParameters()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_TESParameters, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_TESParameters, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_TESParameters);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_TESParameters
@@ -1385,7 +1385,7 @@ int init_BSScript_Constants_sStateVarNameC_TESParameters()
 
 // @f4 0x142a63b40
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESParameters {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_TESParameters[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1393,7 +1393,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_TESParameters();
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESParameters()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_TESParameters, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_TESParameters, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_TESParameters);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESParameters
@@ -1415,49 +1415,49 @@ int init_ScriptShared_sUserFlagConditional_TESParameters()
 }   // namespace ns_init_ScriptShared_sUserFlagConditional_TESParameters
 
 // @f4 0x142bbd0b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESParameters {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESParameters {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESParameters()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESParameters()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESParameters
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESParameters
 
 // @f4 0x142bbd0c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESParameters_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESParameters {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESParameters_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESParameters()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESParameters_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESParameters
 
 // @f4 0x142bbd0d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESParameters_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESParameters {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESParameters_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESParameters()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESParameters_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESParameters
 
 // @f4 0x142bbd0e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESParameters_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESParameters {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESParameters_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESParameters()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESParameters_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESParameters
 
 // @f4 0x142bbd0f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESParameters_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESParameters {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESParameters_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESParameters()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESParameters_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESParameters
 
 // @f4 0x142bbd100
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_TESParameters {

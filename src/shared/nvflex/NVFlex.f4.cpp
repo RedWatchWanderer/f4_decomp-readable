@@ -1,4 +1,8 @@
 // Functions of shared/nvflex/NVFlex in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -7,6 +11,10 @@
 #include <intrin.h>
 #include "Actor.h"
 #include <math.h>
+#include "BSFixedString.h"
+#include "BSTArray_inst.h"
+#include "NiPoint3.h"
+#include <type_traits>
 #include "Setting.h"
 
 // @f4 0x140267d70
@@ -14,10 +22,6 @@ namespace ns_NVFlex_Initialize {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 
-class MemoryManager {
-public:
-    void *Allocate(unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
-};
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
@@ -37,7 +41,7 @@ public:
 
 extern "C" int flexInit(int version, void (*errorFunc)(int, const char *, const char *, int), int deviceIndex);
 extern void NVFlex_errorCallback(int, const char *, const char *, int);
-extern const char string_111[];
+extern const char str_Error_d_could_not_initialize_flex[];
 
 namespace NVFlex {
 class DebrisInstanceManager;
@@ -74,7 +78,7 @@ struct SimulationArray {
 extern bool bNVFlexEnable_uValue_str;
 extern bool NVFlex_disabled;
 extern char NVFlex_critSec[];
-extern NVFlex::DebrisInstanceManager *BSTSingletonSDMBase_pinstanceS_56;
+extern NVFlex::DebrisInstanceManager *BSTSingletonSDMBase_pinstanceS_NVFlex;
 extern NVFlex::FlexThread *NVFlex_flexThread;
 extern SimulationArray NVFlex_sims;
 
@@ -85,11 +89,11 @@ void Initialize() {
         EnterCriticalSection(NVFlex_critSec);
         int result = flexInit(90, NVFlex_errorCallback, -1);
         if (result) {
-            printf(string_111, result);
+            printf(str_Error_d_could_not_initialize_flex, result);
             NVFlex_disabled = true;
         } else {
-            if (!BSTSingletonSDMBase_pinstanceS_56)
-                BSTSingletonSDMBase_pinstanceS_56 = SingletonSDMOpShared<DebrisInstanceManager>::Create();
+            if (!BSTSingletonSDMBase_pinstanceS_NVFlex)
+                BSTSingletonSDMBase_pinstanceS_NVFlex = SingletonSDMOpShared<DebrisInstanceManager>::Create();
             NVFlex_disabled = false;
             Simulation *pSimulation = new Simulation();
             uint32_t uiCapacity = NVFlex_sims.allocator.capacity;
@@ -178,7 +182,7 @@ struct SimulationArray {
 extern bool bNVFlexEnable_uValue_str;
 extern bool NVFlex_disabled;
 extern char NVFlex_critSec[];
-extern NVFlex::DebrisInstanceManager *BSTSingletonSDMBase_pinstanceS_56;
+extern NVFlex::DebrisInstanceManager *BSTSingletonSDMBase_pinstanceS_NVFlex;
 extern NVFlex::DebrisInstanceManager *NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance;
 extern NVFlex::FlexThread *NVFlex_flexThread;
 extern SimulationArray NVFlex_sims;
@@ -196,14 +200,14 @@ void Shutdown() {
         for (FlexSimulation *pSimulation : NVFlex_sims)
             delete pSimulation;
         flexShutdown();
-        if (BSTSingletonSDMBase_pinstanceS_56) {
+        if (BSTSingletonSDMBase_pinstanceS_NVFlex) {
             DebrisInstanceManager *pInstance = NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance;
-            if (pInstance == BSTSingletonSDMBase_pinstanceS_56 && pInstance) {
+            if (pInstance == BSTSingletonSDMBase_pinstanceS_NVFlex && pInstance) {
                 NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance = 0;
                 if (!_InterlockedDecrement(&pInstance->refCount))
                     pInstance->DeleteThis();
             }
-            BSTSingletonSDMBase_pinstanceS_56 = 0;
+            BSTSingletonSDMBase_pinstanceS_NVFlex = 0;
         }
         LeaveCriticalSection(NVFlex_critSec);
     }
@@ -246,7 +250,7 @@ extern bool NVFlex_screenShot;
 extern bool bNVFlexEnable_uValue_str;
 extern bool NVFlex_disabled;
 extern unsigned char NVFlex_spawnCritSec[];
-extern const char string_2[];
+extern const char str_empty[];
 extern "C" __declspec(dllimport) void* __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void* __stdcall LeaveCriticalSection(void*);
 void* NVFlex_Timer_NVFlex_timer_CPU_ctor(void*, const char*);
@@ -288,9 +292,9 @@ void SpawnDebrisFromImpact(TESObjectCELL* cell, const char* collideeName, float 
     unsigned char t[32];
     NVFlex_Timer_NVFlex_timer_CPU_ctor(t, "NVFlex::SpawnDebrisFromImpact");
     if (!collideeName)
-        collideeName = string_2;
+        collideeName = str_empty;
     if (!nifName)
-        nifName = string_2;
+        nifName = str_empty;
     if (NVFlex_screenShot)
         TestScreenShot(nifName, matName, collideeName, NVFlex_screenShot);
     if (bNVFlexEnable_uValue_str && !NVFlex_disabled) {
@@ -426,7 +430,7 @@ extern bool NVFlex_disabled;
 extern DebrisSpawnArray NVFlex_creatureEvents;
 extern CriticalSectionStandIn NVFlex_spawnCritSec;
 
-void ProjectileLaunchData_ctor_void(ProjectileLaunchData* launchData);
+void ProjectileLaunchData_ctor_TESDataHandler(ProjectileLaunchData* launchData);
 CreatureTemplate* NVFlex_GetCreatureTemplate(const char* className);
 BGSProjectile* TESObjectWEAP_GetProjectile(TESObjectWEAP* weapon, TESAmmo* ammo, BSIntrusiveRefCountedObject* instanceData);
 const char* Actor_GetClassFullName(Actor* actor);
@@ -436,7 +440,7 @@ void BGSObjectInstance_operator_assign(BGSObjectInstance* target, const BGSObjec
 
 inline ProjectileLaunchData::ProjectileLaunchData()
 {
-    ProjectileLaunchData_ctor_void(this);
+    ProjectileLaunchData_ctor_TESDataHandler(this);
 }
 
 void NVFlex_SpawnDebrisFromCreature(const BGSObjectInstance& weapon, Actor& actor, BGSEquipIndex equipIndex)
@@ -503,8 +507,8 @@ struct Unknown_Functor {
 extern bool bNVFlexEnable_uValue_str;
 extern bool NVFlex_disabled;
 extern unsigned char NVFlex_spawnCritSec[];
-extern const char string_114[]; // "Non Weapon"
-extern const char string_113[]; // "Power Armor"
+extern const char str_Non_Weapon[]; // "Non Weapon"
+extern const char str_Power_Armor[]; // "Power Armor"
 extern "C" __declspec(dllimport) void* __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void* __stdcall LeaveCriticalSection(void*);
 
@@ -599,9 +603,9 @@ void SpawnExplosion(TESObjectCELL* cell, BGSExplosion* expBase, BGSObjectInstanc
             if (weapInst.object)
                 name = weapInst.object->fullName.GetFullName();
             else if (expBase->formID == 0x49193 || expBase->formID == 0x84284)
-                name = string_113;
+                name = str_Power_Armor;
             else
-                name = string_114;
+                name = str_Non_Weapon;
             SpawnExplosionEvent e;
             e.cell = cell;
             e.name = name;
@@ -625,12 +629,171 @@ void SpawnExplosion(TESObjectCELL* cell, BGSExplosion* expBase, BGSObjectInstanc
 }
 }   // namespace ns_NVFlex_SpawnExplosion
 
+// @f4 0x140268d50
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_NVFlex_ProcessDebrisEvents {
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+class TESObjectCELL;
+class hknpBSWorld;
+
+namespace NVFlex {
+struct DebrisTemplate {
+  const char *path;
+  void *asset;
+  float scale, frequency, normalVelocity, randomVelocity, lifetime;
+};
+struct SpawnDebrisEvent {
+  TESObjectCELL *cell;
+  float force, decalSize;
+  const char *nifName;
+  BSFixedString matName;
+  const char *collideeName;
+  NiPoint3 hitLoc, n;
+};
+extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
+
+extern const hknpBSWorld *getHavokWorld();
+// The lock and unlock calls have distinct targets and pass the world as the receiver.
+extern void hknpBSWorld_markForRead(const hknpBSWorld *);
+extern void hknpBSWorld_unmarkForRead(const hknpBSWorld *);
+extern void hknpBSWorld_unmarkForWrite(const hknpBSWorld *);
+struct WorldLock {
+  const hknpBSWorld *world;
+  enum Mode { Read, Write, None } mode;
+  WorldLock(const hknpBSWorld *w) : world(w), mode(Read) {
+    if (!bhkAutoWorldMark_UseEmptyMarks)
+      hknpBSWorld_markForRead(w);
+    else {
+      world = 0;
+      mode = None;
+    }
+  }
+  ~WorldLock() {
+    if (world) {
+      if (mode == Read)
+        hknpBSWorld_unmarkForRead(world);
+      else
+        hknpBSWorld_unmarkForWrite(world);
+    }
+  }
+};
+
+class Simulation {
+public:
+  void beginAddDebris(TESObjectCELL *cell);
+  bool addRigid(TESObjectCELL *cell, const NiPoint3 &pos, const NiPoint3 &vel,
+                const NiPoint3 &n, DebrisTemplate *debris);
+  void endAddDebris(TESObjectCELL *cell);
+};
+extern Simulation **NVFlex_sims;
+extern DebrisTemplate *GetDebris(const char *nifName, const BSFixedString &matName,
+                                  const char *collideeName, float decalSize);
+extern NiPoint3 NiPoint3Neg10To10(const NiPoint3 &offset);
+extern void ValidateSpawnLocation(const hknpBSWorld *apWorld, NiPoint3 origin,
+                                  NiPoint3 &pos, NiPoint3 &n);
+extern NiPoint3 NiPoint3Neg1To1(const NiPoint3 &base, float offset);
+
+template <class T> struct BSTArrayIterator {
+  BSTArrayIterator(T *p) : m_ptr(p) {}
+  BSTArrayIterator &operator++() {
+    ++m_ptr;
+    return *this;
+  }
+  bool operator!=(const BSTArrayIterator &other) const {
+    return m_ptr != other.m_ptr;
+  }
+  T &operator*() const { return *m_ptr; }
+
+  T *m_ptr;
+};
+
+typedef BSTArray<SpawnDebrisEvent, BSTArrayHeapAllocator> SpawnDebrisEvents;
+extern SpawnDebrisEvents NVFlex_debrisEvents;
+
+static inline BSTArrayIterator<SpawnDebrisEvent> begin(SpawnDebrisEvents &events) {
+  return events.size == 0 ? 0 : static_cast<SpawnDebrisEvent *>(events.data);
+}
+static inline BSTArrayIterator<SpawnDebrisEvent> end(SpawnDebrisEvents &events) {
+  return events.size == 0 ? 0 : static_cast<SpawnDebrisEvent *>(events.data) + events.size;
+}
+
+extern const char str_NVFlex_ProcessDebrisEvents[];
+namespace timer {
+class CPU;
+}
+template <class Clock> class Timer {
+public:
+  Timer(const char *);
+  ~Timer();
+  const char *name;
+  double enterTime;
+  bool myTimerOff;
+};
+
+// src: PC_PDB_2019 0x140268d50
+void ProcessDebrisEvents() {
+  Timer<timer::CPU> t(str_NVFlex_ProcessDebrisEvents);
+  bool validate = false;
+  const hknpBSWorld *world = getHavokWorld();
+  if (world) {
+    WorldLock lock(world);
+    validate = true;
+  }
+  // Reuse one slot for the event copy and release its material name after each batch.
+  std::aligned_storage<sizeof(SpawnDebrisEvent),
+                       std::alignment_of<SpawnDebrisEvent>::value>::type storage;
+  for (const auto &source : NVFlex_debrisEvents) {
+    SpawnDebrisEvent &event = *new (&storage) SpawnDebrisEvent(source);
+    const NiPoint3 offset = event.n * 20.0f;
+    float z = offset.z;
+    z += event.hitLoc.z;
+    NiPoint3 loc(event.hitLoc.x + offset.x, event.hitLoc.y + offset.y, z);
+    int count = int(event.force) > 1 ? int(event.force) : 1;
+    (*NVFlex_sims)->beginAddDebris(event.cell);
+    for (int i = 0; i < count; ++i) {
+      DebrisTemplate *debris = GetDebris(
+          event.nifName, event.matName, event.collideeName, event.decalSize);
+      if (debris) {
+        NiPoint3 pos = NiPoint3Neg10To10(loc);
+        NiPoint3 n = event.n;
+        if (validate)
+          ValidateSpawnLocation(world, event.hitLoc, pos, n);
+        NiPoint3 vel = NiPoint3Neg1To1(n * debris->normalVelocity, debris->randomVelocity);
+        if (!(*NVFlex_sims)->addRigid(event.cell, pos, vel, n, debris))
+          break;
+      }
+    }
+    (*NVFlex_sims)->endAddDebris(event.cell);
+    event.~SpawnDebrisEvent();
+  }
+  SpawnDebrisEvent *events = static_cast<SpawnDebrisEvent *>(NVFlex_debrisEvents.data);
+  if (events) {
+    unsigned count = NVFlex_debrisEvents.size;
+    for (unsigned i = 0; i < count; ++i)
+      events[i].~SpawnDebrisEvent();
+    NVFlex_debrisEvents.size = 0;
+  }
+}
+} // namespace NVFlex
+}   // namespace ns_NVFlex_ProcessDebrisEvents
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
 // @f4 0x1402692f0
 namespace ns_NVFlex_ProcessCreatureEvents {
 class NiPoint3;
 class TESObjectCELL;
 extern struct CreatureTemplate *NVFlex_GetCreatureTemplate(char const *creatureName);
-extern int BSRandom_Int_int_int(int aMin, int aMax);
+extern int BSRandom_Int_2(int aMin, int aMax);
 extern void NVFlex_Simulation_beginAddDebris(void *self, class TESObjectCELL *cell);
 extern struct DebrisTemplate *NVFlex_GetDebrisFromType(int type);
 extern class NiPoint3 NVFlex_NiPoint3Neg10To10(class NiPoint3 const &offset);
@@ -704,7 +867,7 @@ void ProcessCreatureEvents() {
     if (!creature)
       return;
     NiPoint3 origin = event.pos;
-    int count = BSRandom_Int_int_int(creature->minCount, creature->maxCount);
+    int count = BSRandom_Int_2(creature->minCount, creature->maxCount);
     NVFlex_Simulation_beginAddDebris(*NVFlex_sims, event.cell);
     for (int i = 0; i < count; ++i) {
       DebrisTemplate *debris = NVFlex_GetDebrisFromType(creature->type);

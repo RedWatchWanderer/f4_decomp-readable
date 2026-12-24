@@ -608,7 +608,7 @@ namespace BSResource
 // The model database's instance pointer, read at its use through its placeholder because the checker binds only
 // placeholders: the zero-initialised instance pointer of the database's singleton base (src: PDB 1.10.155), which the
 // game reads where a handle is released.
-extern BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_4;
+extern BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 namespace BSResource
 {
@@ -623,7 +623,7 @@ namespace BSResource
         static void Release(EntryType* apEntry)
         {
             if (apEntry)
-                BSTSingletonSDMBase_pinstanceS_4->Release(apEntry);
+                BSTSingletonSDMBase_pinstanceS_BSModelDB->Release(apEntry);
         }
 
         EntryType* GetPtr() const { return pEntry; }

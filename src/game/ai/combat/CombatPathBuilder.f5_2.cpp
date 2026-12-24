@@ -24,7 +24,7 @@ class BSNavmesh;
 extern BSNavmeshInfo *BSNavmesh_QNavmeshInfo(const BSNavmesh *);
 // The location constructors return their destination for the following copy and array insertion.
 extern BSPathingLocation *BSPathingLocation_ctor_NiPoint3_BSNavmeshInfo(BSPathingLocation *, const NiPoint3 &, const BSNavmeshInfo *);
-extern BSPathingLocation *BSPathingLocation_ctor_BSPathingLocation(BSPathingLocation *, const BSPathingLocation &);
+extern BSPathingLocation *BSPathingLocation_ctor_2(BSPathingLocation *, const BSPathingLocation &);
 extern void BSPathingLocation_dtor(BSPathingLocation *);
 class BSPathingNode {
 public:
@@ -54,15 +54,15 @@ typedef BSTArray<CombatNavmeshSearchNode, BSTArrayHeapAllocator> SearchNodes;
 typedef BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator> SearchLinks;
 typedef BSTArray<BSFastNavmeshTriLocation, BSScrapArrayAllocator> PathNodes;
 typedef BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator> PathLinks;
-extern void BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator(PathNodes *, const SearchNodes &);
-extern void BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator(PathLinks *, const SearchLinks &);
+extern void BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_CombatNavmeshSearchNode(PathNodes *, const SearchNodes &);
+extern void BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_CombatPathBuilder(PathLinks *, const SearchLinks &);
 template <class T, class Alloc> static inline T &At(const BSTArray<T, Alloc> &a, unsigned index) {
     return static_cast<T *>(a.data)[index];
 }
 template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
 public:
-    BSScrapArray(const SearchNodes &source) { BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator(this, source); }
-    BSScrapArray(const SearchLinks &source) { BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator(this, source); }
+    BSScrapArray(const SearchNodes &source) { BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_CombatNavmeshSearchNode(this, source); }
+    BSScrapArray(const SearchLinks &source) { BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_CombatPathBuilder(this, source); }
     T &operator[](unsigned index) { return static_cast<T *>(this->data)[index]; }
     ~BSScrapArray() {
         if (this->data) {
@@ -80,7 +80,7 @@ public:
     SearchNodes breakpoints;
 };
 extern float fCombatPathingTeleportNodeHeightOffset_uValue_str;
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 struct MovementMessage;
 struct MessageTable {
     void (*destroy)(MovementMessage *, unsigned);
@@ -114,7 +114,7 @@ struct MessagePointer {
 extern void BSPathingNode_SetActionAtNode(BSPathingNode *, const MessagePointer &);
 typedef BSTArray<BSPathingNode, BSTArrayHeapAllocator> SolutionNodes;
 // The by-value location is copied into a separate argument object before Add.
-extern unsigned BSTArray_Add_PathBuilderClosePoint(SolutionNodes *, BSPathingLocation *, NiPoint3);
+extern unsigned BSTArray_Add_BSPathingNode(SolutionNodes *, BSPathingLocation *, NiPoint3);
 class BSPathingSolution {
 public:
     char virtualPath[0x90];
@@ -126,7 +126,7 @@ public:
     }
     __forceinline void add(const BSPathingLocation &location) {
         BSPathingLocation copy;
-        BSTArray_Add_PathBuilderClosePoint(&CurrentPathingNodes, BSPathingLocation_ctor_BSPathingLocation(&copy, location), NiPoint3_ZERO_2);
+        BSTArray_Add_BSPathingNode(&CurrentPathingNodes, BSPathingLocation_ctor_2(&copy, location), NiPoint3_ZERO);
     }
 };
 class CombatPathBuilder;
@@ -140,7 +140,7 @@ template <class T, class U> struct ArrayEqualFunctor {
     ArrayEqualFunctor() {}
 };
 typedef ArrayEqualFunctor<CombatNavmeshSearchNode, CombatNavmeshSearchNode> EqualNode;
-extern unsigned Find_CombatPathBuilder(const SearchNodes &, const CombatNavmeshSearchNode &, unsigned, const EqualNode &);
+extern unsigned Find_CombatNavmeshSearchNode(const SearchNodes &, const CombatNavmeshSearchNode &, unsigned, const EqualNode &);
 class CombatPathBuilder {
 public:
     void *vtable;
@@ -161,7 +161,7 @@ bool CombatPathBuilder::ConstructPath(const CombatNavmeshSearch *apSearch) {
         const SearchNodes &breakpoints = apSearch->breakpoints;
         unsigned start = 0;
         for (unsigned i = 0; i < breakpoints.size + 1 && success; ++i) {
-            unsigned end = i < breakpoints.size ? Find_CombatPathBuilder(apSearch->nodes, At(breakpoints, i), 0, EqualNode())
+            unsigned end = i < breakpoints.size ? Find_CombatNavmeshSearchNode(apSearch->nodes, At(breakpoints, i), 0, EqualNode())
                                                 : apSearch->nodes.size - 1;
             success = CombatPathBuilderUtilities::SmoothPath(this, pathNodeArray, pathLinkArray, start, end);
             if (success && i < breakpoints.size) {

@@ -46,7 +46,7 @@ struct BSInputEventQueue {
 };
 
 // src: PC_PDB_2019 0x141b2d300
-void fn_141b2d300(BSInputEventQueue* self, BSInputEventReceiver& arReceiver) {
+void LocalFn(BSInputEventQueue* self, BSInputEventReceiver& arReceiver) {
     BSAutoReadLock guard(&self->InputLock);
     if (arReceiver.iLastEventTime == -1) {
         BSAutoReadLock inner(&self->InputLock);

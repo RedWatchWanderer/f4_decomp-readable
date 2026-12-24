@@ -92,16 +92,16 @@ extern uint8_t BGSTerrainManager_bCameraAboveMaxHeight;
 extern uint8_t BGSTerrainManager_bLockedUpdates;
 extern uint8_t BGSTerrainManager_bEnabled;
 extern uint8_t bUseNewTerrainSystem_uValue_str;
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern PlayerCharacter* pPlayer_2;
 extern TES* tes_2;
 extern BSSpinLock cameraTerrainLock;
 extern CamHolder* BGSTerrainManager_spLODRoot;
 extern BGSTerrainUpdateManager* BGSTerrainManager_pUpdateManager;
-extern DbObj* BSTSingletonSDMBase_pinstanceS_96;
-extern DbObj* BSTSingletonSDMBase_pinstanceS_95;
-extern DbObj* BSTSingletonSDMBase_pinstanceS_94;
+extern DbObj* BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
+extern DbObj* BSTSingletonSDMBase_pinstanceS_BGSBttDB;
+extern DbObj* BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
 
 class BGSTerrainManager;
 extern BGSTerrainManager* BGSTerrainManager_pActiveManager;
@@ -117,11 +117,11 @@ void BGSTerrainChunk_AllocateStaticData();
 void BGSDistantTreeBlock_AllocateStaticData(TESWorldSpace* ws);
 void BSShaderManager_SetLoadedRange(tagRECT* rect);
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ScopedValue {
-    ScopedValue() : saved(etMemContextS_2) { etMemContextS_2 = 0x51; }
-    ~ScopedValue() { etMemContextS_2 = saved; }
+    ScopedValue() : saved(etMemContextS) { etMemContextS = 0x51; }
+    ~ScopedValue() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -169,7 +169,7 @@ void BGSTerrainManager::Update(const NiPoint3& aViewPos, const UPDATE_TYPE& aeUp
 {
     ScopedValue sv;
     if (bMapMode) {
-        UI* const ui = BSTSingletonSDMBase_pinstanceS_26;
+        UI* const ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         if (!ui->GetMenuOpen(InterfaceStrings_QMapMenu())) {
             if (bHasLOD) {
                 bMapMode = false;
@@ -194,7 +194,7 @@ void BGSTerrainManager::Update(const NiPoint3& aViewPos, const UPDATE_TYPE& aeUp
     BGSTerrainNode_RefreshSettings();
     BGSTerrainManager_bCameraAboveMaxHeight = 0;
     if (!tes_2->interiorCell) {
-        if (!BSTSingletonSDMBase_pinstanceS_6->QCameraEquals(3)) {
+        if (!BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(3)) {
             TESObjectCELL* pcell = pPlayer_2->parentCell;
             if (pcell) {
                 fmaxHeight = real_00800000;
@@ -264,9 +264,9 @@ void BGSTerrainManager::Update(const NiPoint3& aViewPos, const UPDATE_TYPE& aeUp
                 BGSTerrainManager_Show();
                 BGSTerrainNode* root = pRootNode;
                 root->Update(viewPos, playerCell, 0xa7);
-                BSTSingletonSDMBase_pinstanceS_96->fn();
-                BSTSingletonSDMBase_pinstanceS_95->fn();
-                BSTSingletonSDMBase_pinstanceS_94->fn();
+                BSTSingletonSDMBase_pinstanceS_BGSBtrDB->fn();
+                BSTSingletonSDMBase_pinstanceS_BGSBttDB->fn();
+                BSTSingletonSDMBase_pinstanceS_BGSBtoDB->fn();
                 SetupActiveCullState();
                 root->uiNodeState &= 0xffffefff;
                 if (!bInitialUpdateDone)
@@ -289,9 +289,9 @@ void BGSTerrainManager::Update(const NiPoint3& aViewPos, const UPDATE_TYPE& aeUp
                         BGSTerrainNode* n = ImmediateUpdates.begin()[i];
                         if (n->QState(BGSTerrainNode::NEEDS_UPDATE)) {
                             n->Update(viewPos, playerCell, 0x87);
-                            BSTSingletonSDMBase_pinstanceS_96->fn();
-                            BSTSingletonSDMBase_pinstanceS_95->fn();
-                            BSTSingletonSDMBase_pinstanceS_94->fn();
+                            BSTSingletonSDMBase_pinstanceS_BGSBtrDB->fn();
+                            BSTSingletonSDMBase_pinstanceS_BGSBttDB->fn();
+                            BSTSingletonSDMBase_pinstanceS_BGSBtoDB->fn();
                             SetupActiveCullState();
                             n->uiNodeState &= 0xffffefff;
                         }

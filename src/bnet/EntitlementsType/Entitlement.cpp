@@ -12,7 +12,7 @@
 #include <type_traits>
 
 // @f4 0x142672a60
-namespace ns_bnet_EntitlementsType_Entitlement_ctor_void {
+namespace ns_bnet_EntitlementsType_Entitlement_ctor {
 // src: reasoned
 struct RangeBuf {
     volatile uint64_t pBegin, pCur; uint64_t pEnd, pCap;
@@ -49,7 +49,7 @@ struct Holder {
     char pad9[0x20];
     Quad m9;
 };
-Holder* bnet_EntitlementsType_Entitlement_ctor_void(Holder* self) {
+Holder* bnet_EntitlementsType_Entitlement_ctor(Holder* self) {
     self->m0.Init();
     self->m1.Init();
     self->m2.Init();
@@ -62,7 +62,7 @@ Holder* bnet_EntitlementsType_Entitlement_ctor_void(Holder* self) {
     self->m9.Init();
     return self;
 }
-}   // namespace ns_bnet_EntitlementsType_Entitlement_ctor_void
+}   // namespace ns_bnet_EntitlementsType_Entitlement_ctor
 
 // @f4 0x142672f70
 namespace ns_bnet_EntitlementsType_Entitlement_dtor {
@@ -175,17 +175,17 @@ template <size_t N> struct BNetText {
     return *this;
   }
 };
-void bnet_impl_detail_FixedString_Append_53(BNetText<50> *, const char *, size_t);
-void bnet_impl_detail_FixedString_Append_52(BNetText<200> *, const char *, size_t);
-void bnet_impl_detail_FixedString_Append_29(BNetText<80> *, const char *, size_t);
+void bnet_impl_detail_FixedString_Append_50_0(BNetText<50> *, const char *, size_t);
+void bnet_impl_detail_FixedString_Append_200_uint64(BNetText<200> *, const char *, size_t);
+void bnet_impl_detail_FixedString_Append_80_uint64(BNetText<80> *, const char *, size_t);
 template <> inline void BNetText<50>::append(const char *s, size_t n) {
-  bnet_impl_detail_FixedString_Append_53(this, s, n);
+  bnet_impl_detail_FixedString_Append_50_0(this, s, n);
 }
 template <> inline void BNetText<200>::append(const char *s, size_t n) {
-  bnet_impl_detail_FixedString_Append_52(this, s, n);
+  bnet_impl_detail_FixedString_Append_200_uint64(this, s, n);
 }
 template <> inline void BNetText<80>::append(const char *s, size_t n) {
-  bnet_impl_detail_FixedString_Append_29(this, s, n);
+  bnet_impl_detail_FixedString_Append_80_uint64(this, s, n);
 }
 struct EntitlementIdentifier {
   unsigned status, id;
@@ -195,11 +195,11 @@ struct BNetFixedString {
   void *type;
   size_t used;
   char text[256];
-  void bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_2(const char *, size_t);
+  void bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(const char *, size_t);
   BNetFixedString &operator=(const BNetFixedString &rhs) {
     used = 0;
     text[0] = 0;
-    bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_2(rhs.text, rhs.used);
+    bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(rhs.text, rhs.used);
     return *this;
   }
 };
@@ -209,7 +209,7 @@ struct RecordList {
   char storage[32];
 };
 void bnet_impl_FixedVector_int_8_1_bnet_impl_StdAllocator_int_operator_assign(RecordList *, const RecordList *);
-void bnet_impl_FixedVector_operator_assign_5(RecordList *, const RecordList *);
+void bnet_impl_FixedVector_operator_assign_Platform_8(RecordList *, const RecordList *);
 struct Entitlement {
   EntitlementIdentifier entitlementID;
   BNetText<200> description;
@@ -234,13 +234,13 @@ Entitlement *bnet_EntitlementsType_Entitlement_operator_assign(Entitlement *dest
   dest->consumable = src->consumable;
   dest->expired = src->expired;
   bnet_impl_FixedVector_int_8_1_bnet_impl_StdAllocator_int_operator_assign(&dest->platformIDs, &src->platformIDs);
-  bnet_impl_FixedVector_operator_assign_5(&dest->platforms, &src->platforms);
+  bnet_impl_FixedVector_operator_assign_Platform_8(&dest->platforms, &src->platforms);
   return dest;
 }
 }   // namespace ns_bnet_EntitlementsType_Entitlement_operator_assign
 
 // @f4 0x1426cef00
-namespace ns_bnet_EntitlementsType_Entitlement_ctor_bnet_EntitlementsType_Entitlement {
+namespace ns_bnet_EntitlementsType_Entitlement_ctor_2 {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 namespace bnet {
 enum Platform : int;
@@ -268,17 +268,17 @@ template <size_t N> struct BNetText {
     append(rhs.text(), rhs.length);
   }
 };
-void bnet_impl_detail_FixedString_Append_53(BNetText<50> *, const char *, size_t);
-void bnet_impl_detail_FixedString_Append_52(BNetText<200> *, const char *, size_t);
-void bnet_impl_detail_FixedString_Append_29(BNetText<80> *, const char *, size_t);
+void bnet_impl_detail_FixedString_Append_50_0(BNetText<50> *, const char *, size_t);
+void bnet_impl_detail_FixedString_Append_200_uint64(BNetText<200> *, const char *, size_t);
+void bnet_impl_detail_FixedString_Append_80_uint64(BNetText<80> *, const char *, size_t);
 template <> inline void BNetText<50>::append(const char *s, size_t n) {
-  bnet_impl_detail_FixedString_Append_53(this, s, n);
+  bnet_impl_detail_FixedString_Append_50_0(this, s, n);
 }
 template <> inline void BNetText<200>::append(const char *s, size_t n) {
-  bnet_impl_detail_FixedString_Append_52(this, s, n);
+  bnet_impl_detail_FixedString_Append_200_uint64(this, s, n);
 }
 template <> inline void BNetText<80>::append(const char *s, size_t n) {
-  bnet_impl_detail_FixedString_Append_29(this, s, n);
+  bnet_impl_detail_FixedString_Append_80_uint64(this, s, n);
 }
 template <int kPart> struct EntitlementIdentifier {
   unsigned status, id;
@@ -290,11 +290,11 @@ struct BNetFixedString {
   void *type;
   size_t used;
   char text[256];
-  void bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_2(const char *, size_t);
+  void bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(const char *, size_t);
   BNetFixedString(const BNetFixedString &rhs) {
     used = 0;
     text[0] = 0;
-    bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_2(rhs.text, rhs.used);
+    bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(rhs.text, rhs.used);
   }
 };
 template <class T> struct RecordList {
@@ -305,7 +305,7 @@ template <class T> struct RecordList {
 struct PlatformIDs;
 struct Platforms;
 PlatformIDs *bnet_impl_FixedVector_int_8_1_bnet_impl_StdAllocator_int_operator_assign(PlatformIDs *, const PlatformIDs *);
-Platforms *bnet_impl_FixedVector_operator_assign_5(Platforms *, const Platforms *);
+Platforms *bnet_impl_FixedVector_operator_assign_Platform_8(Platforms *, const Platforms *);
 struct PlatformIDs : RecordList<int> {
   PlatformIDs(const PlatformIDs &src) {
     count = 0;
@@ -315,7 +315,7 @@ struct PlatformIDs : RecordList<int> {
 struct Platforms : RecordList<bnet::Platform> {
   Platforms(const Platforms &src) {
     count = 0;
-    bnet_impl_FixedVector_operator_assign_5(this, &src);
+    bnet_impl_FixedVector_operator_assign_Platform_8(this, &src);
   }
 };
 struct Entitlement {
@@ -341,4 +341,4 @@ Entitlement::Entitlement(const Entitlement &src)
       franchiseID(src.franchiseID), businessID(src.businessID), inGameID(src.inGameID),
       status(src.status), stackable(src.stackable), consumable(src.consumable),
       expired(src.expired), platformIDs(src.platformIDs), platforms(src.platforms) {}
-}   // namespace ns_bnet_EntitlementsType_Entitlement_ctor_bnet_EntitlementsType_Entitlement
+}   // namespace ns_bnet_EntitlementsType_Entitlement_ctor_2

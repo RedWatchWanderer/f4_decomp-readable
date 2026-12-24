@@ -7,13 +7,13 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141f8d7d0
-namespace ns_hclStretchLinkConstraintSetMx_ctor_void {
+namespace ns_hclStretchLinkConstraintSetMx_ctor_hclStretchLinkConstraintSetMxCpu {
 extern void* hclStretchLinkConstraintSetMx_vftable[]; // the class vtable (hcl link constraint set)
 
 void hclConstraintSet_ctor_hclConstraintSetType(void* object, int type); // base constructor
 
 // A Havok hkArray header: data, size, capacity with the 'not owned' bit.
-struct hkArray_141f8d7d0
+struct LocalHkArray
 {
     void*    data;     // 0x00
     int32_t  size;     // 0x08
@@ -41,8 +41,8 @@ struct ConstraintSet
 
     void**       vtable; // 0x00
     uint8_t      unk08[0x18];
-    hkArray_141f8d7d0   links;  // 0x20
-    hkArray_141f8d7d0   extra;  // 0x30
+    LocalHkArray   links;  // 0x20
+    LocalHkArray   extra;  // 0x30
 };
 
 ConstraintSet* ConstraintSet::hclStretchLinkConstraintSetMx_ctor()
@@ -53,7 +53,7 @@ ConstraintSet* ConstraintSet::hclStretchLinkConstraintSetMx_ctor()
     extra.Init();
     return this;
 }
-}   // namespace ns_hclStretchLinkConstraintSetMx_ctor_void
+}   // namespace ns_hclStretchLinkConstraintSetMx_ctor_hclStretchLinkConstraintSetMxCpu
 
 // @f4 0x141f8d820
 namespace ns_hclStretchLinkConstraintSetMx_spuSupported {
@@ -79,7 +79,7 @@ namespace ns_hclStretchLinkConstraintSetMx_apply {
 extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
     extern unsigned long hkMonitorStream_m_instance;
-    extern const char string_92[];
+    extern const char str_Et[];
 }
 
 struct hkMonitorStream {
@@ -116,7 +116,7 @@ struct hkMonitorStream {
     void timerEnd() {
         if (memoryAvailable()) {
             TimerCommand* h = reinterpret_cast<TimerCommand*>(m_end);
-            h->m_commandAndMonitor = string_92;
+            h->m_commandAndMonitor = str_Et;
             h->m_time0 = static_cast<hkUint32>(__rdtsc());
             m_end = reinterpret_cast<char*>(h + 1);
         }

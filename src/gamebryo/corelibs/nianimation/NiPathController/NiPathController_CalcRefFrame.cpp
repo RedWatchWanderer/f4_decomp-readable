@@ -44,7 +44,7 @@ static inline DirectX::XMVECTOR XMVector3NormalizeLocal(const DirectX::XMVECTOR 
 
 // Header-inline NiMatrix3::MakeRotation (0x14027f2b0), carried as a second body so VC11 sees it only writes *self.
 // @f4-second-body 0x14027f2b0
-void NiMatrix3_MakeRotation_float_float_float_float(NiMatrix3 *self, float fAngle, float x, float y, float z) {
+void NiMatrix3_MakeRotation_utility(NiMatrix3 *self, float fAngle, float x, float y, float z) {
     NiPoint4 va;
     va.v.x = x; va.v.y = y; va.v.z = z; va.v.w = 0.0f;
     DirectX::XMMATRIX rotation = DirectX::XMMatrixRotationNormal(
@@ -83,7 +83,7 @@ inline NiMatrix3 NiMatrix3::operator*(const NiMatrix3 &mat) const {
 
 // Our helper wrapper matching Gamebryo's MakeRotation(float, const NiPoint3&) overload.
 static inline void MakeRotation(NiMatrix3 &kMat, float fAngle, const NiPoint3 &kAxis) {
-    NiMatrix3_MakeRotation_float_float_float_float(&kMat, fAngle, kAxis.x, kAxis.y, kAxis.z);
+    NiMatrix3_MakeRotation_utility(&kMat, fAngle, kAxis.x, kAxis.y, kAxis.z);
 }
 
 // Our helper matching Gamebryo's NiMatrix3::SetCol(unsigned int, const NiPoint3&).

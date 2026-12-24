@@ -615,7 +615,7 @@ struct DestructibleData {
 };
 
 // src: PC_PDB_2019 0x14013cb10
-bool fn_14013cb10(void* self) {
+bool LocalFn(void* self) {
     DestructibleData* data = BGSDestructibleObjectForm_GetDestructionForm(self);
     if (data && data->list) {
         uint32_t count = data->list->count;
@@ -631,7 +631,7 @@ bool fn_14013cb10(void* self) {
 }   // namespace ns_BGSDestructibleObjectForm_IsDangerousObject
 
 // @f4 0x14013cb90
-namespace ns_BGSDestructibleObjectForm_CalculateDangerousExplosionDamage_TESObjectREFR_float_float_BGSExplosion {
+namespace ns_BGSDestructibleObjectForm_CalculateDangerousExplosionDamage_TESObjectREFR {
 class BGSDestructibleObjectForm;
 class BGSExplosion;
 class ExtraDataList;
@@ -675,7 +675,7 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionDamage(TESObjectREFR
     }
     return v3;
 }
-}   // namespace ns_BGSDestructibleObjectForm_CalculateDangerousExplosionDamage_TESObjectREFR_float_float_BGSExplosion
+}   // namespace ns_BGSDestructibleObjectForm_CalculateDangerousExplosionDamage_TESObjectREFR
 
 // @f4 0x14013cd60
 namespace ns_BGSDestructibleObjectForm_CalculateDangerousExplosionTerminalTime {
@@ -1241,9 +1241,9 @@ __forceinline bool GetSmartPointer(const BSPointerHandle<TESObjectREFR>& arHandl
 
 extern float real_bf800000;
 extern __declspec(thread) uint32_t BGSSaveLoadGame_iThreadSpecificFlags;
-extern BGSSaveLoadGame* pSaveLoadGame_2;
+extern BGSSaveLoadGame* pSaveLoadGame;
 extern TES* tes_2;
-extern CombatThreatMap* BSTSingletonSDMBase_pinstanceS_46;
+extern CombatThreatMap* BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 
 void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* apRef)
 {
@@ -1268,7 +1268,7 @@ void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* apRef)
                     apRef->DetachAllChildRef3D();
                 }
                 apRef->v088(0, 0);
-                pSaveLoadGame_2->SetThreadAllowChanges(bAllow);
+                pSaveLoadGame->SetThreadAllowChanges(bAllow);
                 tes_2->AttachModel(apRef, apRef->pParentCell, 0, false, 0);
                 if (apRef->Get3D())
                 {
@@ -1308,7 +1308,7 @@ void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* apRef)
             apRef->Enable(true);
         BSPointerHandle<TESObjectREFR> href = GetHandleFor(apRef);
         Destructible::QDestructibleObjects().RemoveAt(href);
-        BSTSingletonSDMBase_pinstanceS_46->RemoveThreat(apRef);
+        BSTSingletonSDMBase_pinstanceS_CombatThreatMap->RemoveThreat(apRef);
         int cStage = pForm->pData ? pForm->pData->cNumStages : 0;
 
         const unsigned int* pHandle = HandleBits(apRef->GetHandle());

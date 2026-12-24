@@ -14,7 +14,7 @@ BSTScatterTableKernel_SetAt_BSScriptStructTypeInfo(void *self, void *apTable, un
               const BSFixedString &aKey, const unsigned int &aValue,
               void *arPreviousValueHandler); // BSTScatterTableKernel::SetAt
 // Rehash receives the same kernel by address.
-extern void BSTScatterTableBase_Rehash_BSSystemFileStreamer(void *self); // BSTScatterTableBase::Rehash
+extern void BSTScatterTableBase_Rehash_BSFixedString_uint(void *self); // BSTScatterTableBase::Rehash
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int &aiCRC, unsigned __int64 auiData,
@@ -142,7 +142,7 @@ public:
       const unsigned int hash = GetHash(key);
       NoOpPreviousValueFunctor kPrevious;
       while (!BSTScatterTableKernel_SetAt_BSScriptStructTypeInfo(this, entries, hash, key, value, &kPrevious))
-        BSTScatterTableBase_Rehash_BSSystemFileStreamer(this);
+        BSTScatterTableBase_Rehash_BSFixedString_uint(this);
     }
   };
 

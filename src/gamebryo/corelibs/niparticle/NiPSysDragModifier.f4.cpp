@@ -28,12 +28,12 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -45,7 +45,7 @@ class NiObject {
 class NiPSysDragModifier : public NiObject {
 public:
     // NiPSysDragModifier::NiPSysDragModifier  // src: modding community (Buffout 4 PDB)
-    NiPSysDragModifier* NiPSysDragModifier_ctor_void();
+    NiPSysDragModifier* NiPSysDragModifier_ctor();
 
     static NiObject* CreateObject();
 };
@@ -56,7 +56,7 @@ NiObject* NiPSysDragModifier::CreateObject()
     MemoryContextScope context(62);
     void* memory = GetMemoryManager().Allocate(0x50, 0, false);  // sizeof(NiPSysDragModifier)
     if (memory) {
-        return static_cast<NiPSysDragModifier*>(memory)->NiPSysDragModifier_ctor_void();
+        return static_cast<NiPSysDragModifier*>(memory)->NiPSysDragModifier_ctor();
     }
     return 0;
 }

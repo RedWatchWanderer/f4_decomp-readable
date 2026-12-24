@@ -165,7 +165,7 @@ public:
     };
 
     // src: PDB 1.10.155 (BSTScatterTableKernel<...>::NoOpFunctor for HitFilterSet map; no map name)
-    static void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_2(const KeyType&, const ValueType&);
+    static void BSTScatterTableKernel_NoOpFunctor_HitFilterSet(const KeyType&, const ValueType&);
     static void NoOpFunctor(const KeyType&, const ValueType&);
 
     unsigned int HashToIndex(unsigned int auiHashValue) const { return auiHashValue & (uiSize - 1); }
@@ -331,7 +331,7 @@ namespace GameScript
     }
 }
 
-// The hit filter map's NoOpFunctor has no shared-map name, so this instance's ClearImpl names its placeholder BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_2 (src: PDB 1.10.155).
+// The hit filter map's NoOpFunctor has no shared-map name, so this instance's ClearImpl names its placeholder BSTScatterTableKernel_NoOpFunctor_HitFilterSet (src: PDB 1.10.155).
 template <>
 inline void BSTScatterTableBase<BSTScatterTableTraits<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>,
                                                       BSTSmartPointer<GameScript::HitFilterSet, BSTSmartPointerIntrusiveRefCount>,
@@ -345,7 +345,7 @@ inline void BSTScatterTableBase<BSTScatterTableTraits<BSTSmartPointer<BSScript::
                                                           BSTScatterTableDefaultKVStorage,
                                                           BSTScatterTableDefaultHashPolicy<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> >,
                                                           BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::HitFilterSet, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage> >,
-                                                          8> >::BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_2,
+                                                          8> >::BSTScatterTableKernel_NoOpFunctor_HitFilterSet,
               abFreeMemory);
 }
 
@@ -365,7 +365,7 @@ struct HitRegistrationListRemoveVisit
 };
 
 // src: PDB 1.10.155 (GameScript::GetFromMapCallAndClear<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, GameScript::HitFilterSet, <lambda_cdd873e430e4582d344b27e94d45440f> >)
-void GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler(BSTHashMap<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::HitFilterSet, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable>& arMap,
+void GameScript_GetFromMapCallAndClear_HitFilterSet(BSTHashMap<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::HitFilterSet, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable>& arMap,
                    const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>& arKeyToFind,
                    const HitRegistrationListRemoveVisit& aFunctor);
 
@@ -383,7 +383,7 @@ inline void GameScript::Internal::HitRegistrationList::RemoveRegistration(const 
     const HitRegistrationListRemoveVisit visit = {
         ahCauseFilter, apSourceFilter, apProjectileFilter, aePowerHitFilter, aeSneakHitFilter, aeBashHitFilter, aeBlockHitFilter, abMatchFilter
     };
-    GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler(RegistrationMap, apObjToUnregister, visit);
+    GameScript_GetFromMapCallAndClear_HitFilterSet(RegistrationMap, apObjToUnregister, visit);
 }
 
 // The lambda of GameScript::CombatEventHandler::UnregisterForHitEvent, written out as the closure the compiler generates (its captures and
@@ -392,7 +392,7 @@ inline void GameScript::Internal::HitRegistrationList::RemoveRegistration(const 
 struct UnregisterForHitEventVisit
 {
     // src: PDB 1.10.155 (<lambda_4bdb1f7dcab3694cd5af1006044ddcb0>::operator(); no shared-map name)
-    void lambda_4bdb1f7d_operator_call(const BSTSmartPointer<GameScript::Internal::HitRegistrationList, BSTSmartPointerIntrusiveRefCount>& apHitList) const
+    void BGSGameScriptCombatEventHandler_lambda_4bdb1f7d_operator_call(const BSTSmartPointer<GameScript::Internal::HitRegistrationList, BSTSmartPointerIntrusiveRefCount>& apHitList) const
     {
         apHitList->RemoveRegistration(apObject, ahCauseFilter, apSourceFilter, apProjectileFilter, aePowerHitFilter, aeSneakHitFilter, aeBashHitFilter, aeBlockHitFilter, abMatchFilter);
     }
@@ -409,7 +409,7 @@ struct UnregisterForHitEventVisit
 };
 
 // src: PDB 1.10.155 (GameScript::GetFromMapCallAndClear<unsigned __int64, GameScript::Internal::HitRegistrationList, <lambda_4bdb1f7dcab3694cd5af1006044ddcb0> >)
-void GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler_3(BSTHashMap<unsigned __int64, BSTSmartPointer<GameScript::Internal::HitRegistrationList, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable>& arMap,
+void GameScript_GetFromMapCallAndClear_lambda_4bdb1f7d(BSTHashMap<unsigned __int64, BSTSmartPointer<GameScript::Internal::HitRegistrationList, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable>& arMap,
                    const unsigned __int64& arKeyToFind,
                    const UnregisterForHitEventVisit& aFunctor)
 {
@@ -420,7 +420,7 @@ void GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler_3(BSTHash
         bool bEmpty = !pvalue;
         if (!bEmpty)
         {
-            aFunctor.lambda_4bdb1f7d_operator_call(pvalue);
+            aFunctor.BGSGameScriptCombatEventHandler_lambda_4bdb1f7d_operator_call(pvalue);
             bEmpty = pvalue->QEmpty();
         }
         if (bEmpty)

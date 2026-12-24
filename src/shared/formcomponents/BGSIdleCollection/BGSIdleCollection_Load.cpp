@@ -17,16 +17,16 @@ public:
   unsigned iChunkSize;
 };
 extern int TESFile_GetTESChunk(TESFile *self);
-extern bool TESFile_GetChunkData_void_u_int(TESFile *self, void *apData, unsigned auiMaxSize);
+extern bool TESFile_GetChunkData_uint(TESFile *self, void *apData, unsigned auiMaxSize);
 extern void LoadBGSIdleCollectionHelper_LoadIdleArray(TESFile *apFile, unsigned char count,
                           TESIdleForm **&array);
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  explicit MemoryContext(unsigned category) : previous(etMemContextS_2) {
-    etMemContextS_2 = category;
+  explicit MemoryContext(unsigned category) : previous(etMemContextS) {
+    etMemContextS = category;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 class BGSIdleCollection {
   void *vtable;
@@ -57,15 +57,15 @@ void BGSIdleCollection::Load(TESFile *apFile) {
   if (IsIdleChunk(chunk)) {
     switch (chunk) {
     case IDLF:
-      TESFile_GetChunkData_void_u_int(apFile, &cIdleFlags, sizeof(cIdleFlags));
+      TESFile_GetChunkData_uint(apFile, &cIdleFlags, sizeof(cIdleFlags));
       break;
     case IDLC: {
       MemoryContext context(0x62);
       if (apFile->iChunkSize == 1) {
-        TESFile_GetChunkData_void_u_int(apFile, &cIdleCount, sizeof(cIdleCount));
+        TESFile_GetChunkData_uint(apFile, &cIdleCount, sizeof(cIdleCount));
       } else {
         unsigned icount = 0;
-        TESFile_GetChunkData_void_u_int(apFile, &icount, sizeof(icount));
+        TESFile_GetChunkData_uint(apFile, &icount, sizeof(icount));
         cIdleCount = static_cast<unsigned char>(icount);
       }
       if (cIdleCount) {
@@ -80,7 +80,7 @@ void BGSIdleCollection::Load(TESFile *apFile) {
       LoadBGSIdleCollectionHelper_LoadIdleArray(apFile, cIdleCount, pIdleArray);
       break;
     case IDLT:
-      TESFile_GetChunkData_void_u_int(apFile, &fTimerCheckForIdle, sizeof(fTimerCheckForIdle));
+      TESFile_GetChunkData_uint(apFile, &fTimerCheckForIdle, sizeof(fTimerCheckForIdle));
       break;
     }
   }

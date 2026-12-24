@@ -4,6 +4,9 @@
 #include <windows.h>
 #include <time.h>
 #include <intrin.h>
+#include <stdint.h>
+#include "BSTArray.h"
+#include "BSSpinLock.h"
 
 // @f4 0x1419325b0
 namespace ns_finishLoadedObjecthknpSparseCompactMapunsignedshort {
@@ -86,3 +89,16 @@ void* target(void* self, uint32_t flags) {
     return self;
 }
 }   // namespace ns_hknpSparseCompactMap_unsigned_short_scalar_deleting_dtor
+
+// @f4 0x142ae3140
+namespace ns_init_hknpSparseCompactMapunsignedshortClass {
+extern unsigned char hknpSparseCompactMapunsignedshort_typenameClass_Members[];
+extern unsigned char hknpSparseCompactMapunsignedshortClass[];
+
+void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hknpSparseCompactMapunsignedshortClass()
+{
+    hkClass_ctor(hknpSparseCompactMapunsignedshortClass, "hknpSparseCompactMapunsignedshort", 0, 40, 0, 0, 0, 0, hknpSparseCompactMapunsignedshort_typenameClass_Members, 4, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hknpSparseCompactMapunsignedshortClass

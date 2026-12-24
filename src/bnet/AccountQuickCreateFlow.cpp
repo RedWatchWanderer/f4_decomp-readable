@@ -59,7 +59,7 @@ struct _bnet_impl_UniquePtrFactory_Create_bnet_BeamAuthResult {
     }
 };
 
-extern "C" void* bnet_impl_Memory_New_187(void* a, void* b);
+extern "C" void* bnet_impl_Memory_New_BeamAuthResult_BeamUserData(void* a, void* b);
 void bnet_AuthenticationFlow_OnBeamAuthenticated(void* self, void* arg2, _bnet_impl_UniquePtrFactory_Create_bnet_BeamAuthResult* pair, uint64_t arg4, void* arg5);
 
 struct AuthFlowState {
@@ -77,7 +77,7 @@ struct AuthFlowState {
 // src: reasoned name 0x142653450
 void AuthFlowState::StartAuthStep(void* unused, void* arg3, uint64_t arg4) {
     (void)unused;
-    _bnet_impl_UniquePtrFactory_Create_bnet_BeamAuthResult pair(bnet_impl_Memory_New_187(field_190, arg3));
+    _bnet_impl_UniquePtrFactory_Create_bnet_BeamAuthResult pair(bnet_impl_Memory_New_BeamAuthResult_BeamUserData(field_190, arg3));
     if (!arg4) {
         fWeight = 0.67f;
         bnet_AuthenticationFlow_OnBeamAuthenticated(this, field_128, &pair, 0x4000000000001ULL, field_1a0);

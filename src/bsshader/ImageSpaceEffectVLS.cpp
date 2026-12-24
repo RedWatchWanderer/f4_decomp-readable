@@ -144,30 +144,30 @@ struct ImageSpaceEffectVLSLight {
 };
 extern void ImageSpaceEffect_SetEffectCount(ImageSpaceEffectVLSLight*,unsigned);
 extern void ImageSpaceShaderParam_ResizeConstantGroup(LightPass*,unsigned,unsigned);
-extern void ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(ImageSpaceEffectVLSLight*,unsigned,ShaderInterface*,LightPass*,unsigned);
-extern void ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(ImageSpaceEffectVLSLight*,unsigned,unsigned,unsigned);
+extern void ImageSpaceEffect_SetEffect(ImageSpaceEffectVLSLight*,unsigned,ShaderInterface*,LightPass*,unsigned);
+extern void ImageSpaceEffect_SetEffectInputs(ImageSpaceEffectVLSLight*,unsigned,unsigned,unsigned);
 void ImageSpaceEffectVLSLight_Setup(ImageSpaceEffectVLSLight* effect,ImageSpaceContext* context) {
     ImageSpaceEffect_SetEffectCount(effect,9);
     LightPass* pass=createLightPass();
     LightShader* shader=static_cast<LightShader*>(context->shaders->first);
     ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->stages-1,shader->textures);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect,7,shader,pass,0);
+    ImageSpaceEffect_SetEffect(effect,7,shader,pass,0);
     effect->setAt(7,pass);
-    ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(effect,7,0,1);
+    ImageSpaceEffect_SetEffectInputs(effect,7,0,1);
 
     pass=createLightPass();
     shader=static_cast<LightShader*>(context->shaders->second);
     ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->stages-1,shader->textures);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect,8,shader,pass,0);
+    ImageSpaceEffect_SetEffect(effect,8,shader,pass,0);
     effect->setAt(8,pass);
-    ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(effect,8,0,1);
+    ImageSpaceEffect_SetEffectInputs(effect,8,0,1);
 
     pass=createLightPass();
     shader=static_cast<LightShader*>(context->shaders->finalShader);
     ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->stages-1,shader->textures);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect,0,shader,pass,0);
+    ImageSpaceEffect_SetEffect(effect,0,shader,pass,0);
     effect->setAt(0,pass);
-    ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(effect,0,0,1);
+    ImageSpaceEffect_SetEffectInputs(effect,0,0,1);
 }
 }   // namespace ns_ImageSpaceEffectVLSLight_Setup
 
@@ -304,10 +304,10 @@ struct ScatterRenderContext {
 extern __declspec(thread) ScatterRenderContext *BSGraphics_pCurContext;
 extern ScatterRenderContext *BSGraphics_pDefaultContext;
 struct ScatterPlane;
-extern void NiPlane_ctor_void(ScatterPlane *);
+extern void NiPlane_ctor(ScatterPlane *);
 struct ScatterPlane {
     float x, y, z, distance;
-    ScatterPlane() { NiPlane_ctor_void(this); }
+    ScatterPlane() { NiPlane_ctor(this); }
 };
 struct ClipVolume {
     ScatterPlane planes[6];

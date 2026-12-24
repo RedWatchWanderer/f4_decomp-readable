@@ -31,8 +31,8 @@ protected:
 
 struct MemoryContextGuard
 {
-    MemoryContextGuard(uint32_t ctx) : uiOld(etMemContextS_2) { etMemContextS_2 = ctx; }
-    ~MemoryContextGuard() { etMemContextS_2 = uiOld; }
+    MemoryContextGuard(uint32_t ctx) : uiOld(etMemContextS) { etMemContextS = ctx; }
+    ~MemoryContextGuard() { etMemContextS = uiOld; }
     uint32_t uiOld;
 };
 

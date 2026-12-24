@@ -103,7 +103,7 @@ public:
 };
 
 // The end-list label "lt" (command "l" + type "t" + empty name) sits at 0x142dba830 in the listing.
-extern const char string_1374[];
+extern const char str_lt[];
 
 // src: Havok 2014.1.0 SDK hkMonitorStream.h:53-227 and hkMonitorStream.inl (timer lists, 32-bit TimerValue).
 class hkMonitorStream
@@ -157,7 +157,7 @@ public:
         if (memoryAvailable())
         {
             TimerCommand* h = reinterpret_cast<TimerCommand*>(getEnd());
-            h->m_commandAndMonitor = string_1374;
+            h->m_commandAndMonitor = str_lt;
             h->setTime();
             setEnd((char*)(h + 1));
         }

@@ -116,10 +116,10 @@ public:
     const BGSLocalizedString& GetMapNameForLocation(const NiPoint3& arWorldLoc) const;
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern const char* TESObjectCELL_sDefaultCellName_uValue_str;
 
-unsigned int* CopyDword0To0And4To4_1402967c0(unsigned int* apDest, const unsigned int* apSrc);
+unsigned int* CopyDword0To0And4To4(unsigned int* apDest, const unsigned int* apSrc);
 
 // src: PC_PDB_2019 0x1404939f0
 const BGSLocalizedString& TESWorldSpace::GetMapNameForLocation(const NiPoint3& arWorldLoc) const {
@@ -127,7 +127,7 @@ const BGSLocalizedString& TESWorldSpace::GetMapNameForLocation(const NiPoint3& a
     static NiPoint3 lastWorldLoc;
     static const TESWorldSpace* plastWorldSpace = 0;
 
-    if (!BSTSingletonSDMBase_pinstanceS_17)
+    if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler)
         return BGSLocalizedString::QEmptyString();
 
     if (plastWorldSpace != this || lastWorldLoc.x != arWorldLoc.x || lastWorldLoc.y != arWorldLoc.y || lastWorldLoc.z != arWorldLoc.z) {
@@ -135,11 +135,11 @@ const BGSLocalizedString& TESWorldSpace::GetMapNameForLocation(const NiPoint3& a
         plastWorldSpace = this;
         lastMapName = BGSLocalizedString::QEmptyString();
 
-        TESObjectCELL* pCell = BSTSingletonSDMBase_pinstanceS_17->GetCellFromWorldCoord(arWorldLoc.x, arWorldLoc.y, const_cast<TESWorldSpace*>(this), false);
+        TESObjectCELL* pCell = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetCellFromWorldCoord(arWorldLoc.x, arWorldLoc.y, const_cast<TESWorldSpace*>(this), false);
         if (pCell) {
             TESRegionDataMap* pMap = 0;
             if (pCell->GetRegionList(true)) {
-                TESRegionDataManager* pManager = BSTSingletonSDMBase_pinstanceS_17->pRegionDataManager;
+                TESRegionDataManager* pManager = BSTSingletonSDMBase_pinstanceS_TESDataHandler->pRegionDataManager;
                 pMap = pManager->GetAsMap(pCell->GetRegionList(true)->GetDerivedData(RDT_MAP, arWorldLoc, this));
             }
             if (pMap)
@@ -147,9 +147,9 @@ const BGSLocalizedString& TESWorldSpace::GetMapNameForLocation(const NiPoint3& a
             else
                 lastMapName = pCell->FullName;
         } else {
-            BSSimpleList<TESRegion*>* pNode = BSTSingletonSDMBase_pinstanceS_17->pRegionList;
+            BSSimpleList<TESRegion*>* pNode = BSTSingletonSDMBase_pinstanceS_TESDataHandler->pRegionList;
             TESRegionPoint regpt;
-            CopyDword0To0And4To4_1402967c0(reinterpret_cast<unsigned int*>(&regpt), reinterpret_cast<const unsigned int*>(&arWorldLoc));
+            CopyDword0To0And4To4(reinterpret_cast<unsigned int*>(&regpt), reinterpret_cast<const unsigned int*>(&arWorldLoc));
             int iPriority = -1;
             bool bFoundOverride = false;
             while (pNode && pNode->m_item) {
@@ -159,7 +159,7 @@ const BGSLocalizedString& TESWorldSpace::GetMapNameForLocation(const NiPoint3& a
                 BSSimpleList<TESRegionPointList*>* pPoints = pRegion->pPointLists;
                 if (!pPoints || (!pPoints->m_pkNext && !pPoints->m_item))
                     { pNode = pNode->m_pkNext; continue; }
-                TESRegionDataManager* pManager = BSTSingletonSDMBase_pinstanceS_17->pRegionDataManager;
+                TESRegionDataManager* pManager = BSTSingletonSDMBase_pinstanceS_TESDataHandler->pRegionDataManager;
                 TESRegionDataList* pDataList = pRegion->pDataList;
                 TESRegionDataMap* pMap = pManager->GetAsMap(pDataList->Find(RDT_MAP));
                 if (!pMap)

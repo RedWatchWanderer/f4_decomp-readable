@@ -22,7 +22,7 @@ public:
 };
 
 // Origin point the null sound reports as its position.
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 // The real constructor (called below) installs BSGameSound's own vtable.
 class __declspec(novtable) BSGameSound
@@ -45,7 +45,7 @@ public:
 };
 
 BSNullImplGameSound::BSNullImplGameSound() :
-    position(NiPoint3_ZERO_2)
+    position(NiPoint3_ZERO)
 {
 }
 }   // namespace ns_BSNullImplGameSound_ctor

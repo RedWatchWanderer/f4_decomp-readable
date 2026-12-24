@@ -332,9 +332,9 @@ public:
     }
 };
 
-static const __declspec(align(16)) hkFloat32 hknpMotionUtil_piTo512_hknpMotionUtil[4] = { 162.33804321289062f, 162.33804321289062f, 162.33804321289062f, 162.33804321289062f };
-static const __declspec(align(16)) hkFloat32 hknpMotionUtil_nearlyOne_hknpMotionUtil[4] = { 0.999f, 0.999f, 0.999f, 0.999f };
-static const __declspec(align(16)) hkFloat32 hknpMotionUtil_max255_hknpMotionUtil[4] = { 255.0f, 255.0f, 255.0f, 255.0f };
+static const __declspec(align(16)) hkFloat32 hknpMotionUtil_piTo512[4] = { 162.33804321289062f, 162.33804321289062f, 162.33804321289062f, 162.33804321289062f };
+static const __declspec(align(16)) hkFloat32 hknpMotionUtil_nearlyOne[4] = { 0.999f, 0.999f, 0.999f, 0.999f };
+static const __declspec(align(16)) hkFloat32 hknpMotionUtil_max255[4] = { 255.0f, 255.0f, 255.0f, 255.0f };
 
 namespace hknpInternalMotionUtilFunctions
 {
@@ -364,9 +364,9 @@ namespace hknpInternalMotionUtilFunctions
         angDistOut->setMul(angLen, radii);
 
         hkVector4f timAngleF;
-        timAngleF.setMul(angLen, *(const hkVector4f*)hknpMotionUtil_piTo512_hknpMotionUtil);
-        timAngleF.add(*(const hkVector4f*)hknpMotionUtil_nearlyOne_hknpMotionUtil);
-        timAngleF.setMin(timAngleF, *(const hkVector4f*)hknpMotionUtil_max255_hknpMotionUtil);
+        timAngleF.setMul(angLen, *(const hkVector4f*)hknpMotionUtil_piTo512);
+        timAngleF.add(*(const hkVector4f*)hknpMotionUtil_nearlyOne);
+        timAngleF.setMin(timAngleF, *(const hkVector4f*)hknpMotionUtil_max255);
         timAnglesOut->setConvertF32toU32(timAngleF);
     }
 }
@@ -410,7 +410,7 @@ public:
         dist.setMul(linLen, solverInfo->m_deltaTime);
         dist.add(angDist);
         dist.mul(solverInfo->m_distanceToLinearTim);
-        dist.add(*(const hkVector4f*)hknpMotionUtil_nearlyOne_hknpMotionUtil);
+        dist.add(*(const hkVector4f*)hknpMotionUtil_nearlyOne);
         hkIntVector distI;
         distI.setConvertF32toS32(dist);
         hkIntVector zero;

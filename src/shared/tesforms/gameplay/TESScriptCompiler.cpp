@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/TESScriptCompiler in the original source (src: PDB 1.10.155).
+#define BSSIMPLELIST_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include <string.h>
@@ -8,31 +9,31 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdint.h>
+#include <new>
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
-#include <new>
 #include <limits.h>
 #include <intrin.h>
 
 // @f4 0x1404e7250
-namespace ns_lambda_3917b636_operator_call_TESScriptCompiler {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_TESScriptCompiler_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_TESScriptCompiler(const uint32_t& key, void* const& item)
+bool TESScriptCompiler_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_TESScriptCompiler
+}   // namespace ns_TESScriptCompiler_lambda_3917b636_operator_call
 
 // @f4 0x1404e72a0
-namespace ns_lambda_4b841932_operator_call_TESScriptCompiler {
+namespace ns_TESScriptCompiler_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -52,118 +53,21 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_TESScriptCompiler(void* unused, Record** recordSlot) {
+bool TESScriptCompiler_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_TESScriptCompiler
-
-// @f4 0x1404e72f0
-namespace ns_ScriptCompileData_ctor {
-class DynamicMemoryManagementPol;
-class Script;
-class ScriptVariable;
-struct SCRIPT_REFERENCED_OBJECT;
-struct SCRIPT_LINE;
-
-template <class T, int N, class Policy>
-class BSStringT
-{
-public:
-    bool Set(const T* apString, size_t aLength);
-
-    T* pString;
-    unsigned int uiLength;
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern const char string_2[];
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t aSize, unsigned int aAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
-struct SCRIPT_HEADER
-{
-    unsigned int uiUnknown0;
-    unsigned int uiUnknown4;
-    unsigned int uiUnknown8;
-    unsigned int uiUnknownC;
-    unsigned int uiUnknown10;
-
-};
-
-class ScriptCompileData
-{
-public:
-    ScriptCompileData();
-
-    const char* input;
-    unsigned int uiInputOffset;
-    unsigned int eCompilerIndex;
-    BSStringT<char, -1, DynamicMemoryManagementPol> cScriptName;
-    unsigned int eLastError;
-    bool bIsPartialScript;
-    unsigned int uiLastLineNumber;
-    char* pOutput;
-    unsigned int uiOutputOffset;
-    SCRIPT_HEADER header;
-    BSSimpleList<ScriptVariable*> listVariables;
-    BSSimpleList<SCRIPT_REFERENCED_OBJECT*> listRefObjects;
-    Script* pCurrentScript;
-    BSSimpleList<SCRIPT_LINE*> listLines;
-};
-
-// src: PC_PDB_2019 0x1404e72f0
-ScriptCompileData::ScriptCompileData()
-{
-    cScriptName.pString = 0;
-    cScriptName.uiLength = 0;
-    listVariables.m_item = 0;
-    listVariables.m_pkNext = 0;
-    listRefObjects.m_item = 0;
-    listRefObjects.m_pkNext = 0;
-    listLines.m_item = 0;
-    listLines.m_pkNext = 0;
-    uiLastLineNumber = 0;
-    uiInputOffset = 0;
-    uiOutputOffset = 0;
-    char* pBuffer = static_cast<char*>(MemoryManager::GetSingleton().Allocate(0x4000, 0, false));
-    memset(pBuffer, 0, 0x4000);
-    pOutput = pBuffer;
-    memset(pBuffer, 0, 8);
-    memset(&header, 0, sizeof(header));
-    memset(pOutput, 0, 8);
-    bIsPartialScript = false;
-    eCompilerIndex = 0;
-    pCurrentScript = 0;
-    cScriptName.Set(string_2, 0);
-    eLastError = 0;
-}
-}   // namespace ns_ScriptCompileData_ctor
+}   // namespace ns_TESScriptCompiler_lambda_4b841932_operator_call
 
 // @f4 0x1404e73e0
 namespace ns_ScriptCompileData_dtor {
@@ -379,7 +283,7 @@ bool ScriptCompileData::GetVariable(SCRIPT_WORD* apCurrentWord)
 
 // @f4 0x1404e78f0
 namespace ns_ScriptCompileData_VerifyReferencedObjectList {
-extern uint8_t string_2[];
+extern uint8_t str_empty[];
 extern uint64_t ScriptCompiler_ScriptError(uint64_t, uint64_t, uint64_t);
 
 uint8_t ScriptCompileData_VerifyReferencedObjectList(int64_t argument1)
@@ -397,7 +301,7 @@ uint8_t ScriptCompileData_VerifyReferencedObjectList(int64_t argument1)
     }
     value2 = (uint64_t *)value2[1];
   } while ((value1[2] != 0) || (*(int *)(value1 + 3) != 0));
-  value4 = (uint8_t *)string_2;
+  value4 = (uint8_t *)str_empty;
   if ((uint8_t *)*value1 != (uint8_t *)0x0) {
     value4 = (uint8_t *)*value1;
   }
@@ -974,9 +878,9 @@ struct FindMovementIdleEnumHelper
 
 struct ConsoleManager;
 
-extern ScriptParameterTypeInfo scriptParameterDefs_2[];
-extern TESForm* pMapMarker_2;
-extern ConsoleManager* BSTSingletonSDMBase_pinstanceS_54;
+extern ScriptParameterTypeInfo scriptParameterDefs[];
+extern TESForm* pMapMarker;
+extern ConsoleManager* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern const char* animGroupInfo[];
 extern const char* sexName[];
 extern const char* TESActorBaseData_pAlignmentNames[];
@@ -987,7 +891,7 @@ extern const void* const FindMovementIdleEnumHelper_vftable[];
 
 int ScriptCompiler_GetNextWord(ScriptCompileData* compileData, SCRIPT_WORD* word, char* line, uint32_t* lineOffset, bool lookForVariable,
                   bool unknown);
-bool ScriptCompileData_GetReferencedObject_SCRIPT_WORD_bool_bool(ScriptCompileData* compileData, SCRIPT_WORD* word, bool unknown1, bool unknown2);
+bool ScriptCompileData_GetReferencedObject_SCRIPT_WORD(ScriptCompileData* compileData, SCRIPT_WORD* word, bool unknown1, bool unknown2);
 void ScriptCompiler_ScriptError(ScriptCompileData* compileData, const char* format, ...);
 void ConsoleLog_PrintLine(ConsoleManager* console, const char* format, ...);
 bool TESContainer_ContainerCanHoldType(uint8_t formType);
@@ -998,7 +902,7 @@ BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
 void BSFixedString_dtor(BSFixedString* string);
 const char* BSFixedString_QString(const BSFixedString* string);
 bool MiscStatManager_GetValue(const BSFixedString* name, uint32_t* stat);
-int BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uint32_t* result, const char* text, int unknown1, uint32_t unknown2);
+int BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* result, const char* text, int unknown1, uint32_t unknown2);
 BGSBaseAlias* TESQuest_GetAlias_BSFixedString(TESQuest* quest, const BSFixedString* name);
 int BSFurnitureMarkerUtils_GetFurnitureAnimationFilterTypeFromString(const BSFixedString* name);
 void IFormFactory_VisitObjectFactories(FindObjectTypeHelper* visitor);
@@ -1057,7 +961,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
 
     for (short index = 0; index < parameterCount; ++index)
     {
-        bool lookForVariable = scriptParameterDefs_2[parameters[index].type].lookForVariable;
+        bool lookForVariable = scriptParameterDefs[parameters[index].type].lookForVariable;
         SCRIPT_WORD word;
         int length = ScriptCompiler_GetNextWord(compileData, &word, line->line, &line->lineOffset, lookForVariable, false);
         if (!length)
@@ -1079,8 +983,8 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
         }
 
         bool isNullReference = false;
-        if (scriptParameterDefs_2[parameters[index].type].isReference &&
-            (!ScriptCompileData_GetReferencedObject_SCRIPT_WORD_bool_bool(compileData, &word, false, false) || !word.refIndex))
+        if (scriptParameterDefs[parameters[index].type].isReference &&
+            (!ScriptCompileData_GetReferencedObject_SCRIPT_WORD(compileData, &word, false, false) || !word.refIndex))
         {
             if (!parameters[index].optional || (_stricmp(word.text, "0") && _stricmp(word.text, "nullptr")))
             {
@@ -1093,7 +997,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
             isNullReference = true;
         }
 
-        if (scriptParameterDefs_2[parameters[index].type].isReference)
+        if (scriptParameterDefs[parameters[index].type].isReference)
         {
             if (!isNullReference)
             {
@@ -1168,7 +1072,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                             break;
 
                         case 24:
-                            if (reference->objectReference != pMapMarker_2)
+                            if (reference->objectReference != pMapMarker)
                             {
                                 char safeText[0x200];
                                 CopySafeText(safeText, word.text);
@@ -1772,7 +1676,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                     break;
 
                 default:
-                    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_54,
+                    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,
                                   "Param type '%d' (referenced object) unimplemented in ScriptCompiler::StandardCompile.",
                                   parameters[index].type);
                     return false;
@@ -2026,7 +1930,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                     return false;
                 }
                 uint32_t statHash = 0;
-                BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&statHash, BSFixedString_QString(&statName), 0, 0);
+                BSCRC32_GenerateCRC_char_ForceCaseMode(&statHash, BSFixedString_QString(&statName), 0, 0);
                 *reinterpret_cast<uint32_t*>(&line->output[line->outputLength]) = statHash;
                 line->outputLength += 4;
                 BSFixedString_dtor(&statName);
@@ -2181,7 +2085,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
             break;
 
             default:
-                ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_54, "Param type '%d' unimplemented in ScriptCompiler::StandardCompile.",
+                ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Param type '%d' unimplemented in ScriptCompiler::StandardCompile.",
                               parameters[index].type);
                 return false;
             }
@@ -2198,32 +2102,32 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
 }   // namespace ns_ScriptCompiler_StandardCompile
 
 // @f4 0x1404eae70
-namespace ns_ScriptCompiler_MessageBoxCompile_u_short_SCRIPT_PARAMETER_SCRIPT_LINE_ScriptCompileData {
-void ScriptCompiler_MessageBoxCompile_TESScriptCompiler(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned char);
+namespace ns_ScriptCompiler_MessageBoxCompile_TESScriptCompiler {
+void ScriptCompiler_MessageBoxCompile_bool(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned char);
 
-void ScriptCompiler_MessageBoxCompile_u_short_SCRIPT_PARAMETER_SCRIPT_LINE_ScriptCompileData(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+void ScriptCompiler_MessageBoxCompile_TESScriptCompiler(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
-	ScriptCompiler_MessageBoxCompile_TESScriptCompiler(auiArg0, auiArg1, auiArg2, auiArg3, 1, 0);
+	ScriptCompiler_MessageBoxCompile_bool(auiArg0, auiArg1, auiArg2, auiArg3, 1, 0);
 }
-}   // namespace ns_ScriptCompiler_MessageBoxCompile_u_short_SCRIPT_PARAMETER_SCRIPT_LINE_ScriptCompileData
+}   // namespace ns_ScriptCompiler_MessageBoxCompile_TESScriptCompiler
 
 // @f4 0x1404eae90
 namespace ns_ScriptCompiler_MessageCompile {
-void ScriptCompiler_MessageBoxCompile_TESScriptCompiler(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned char);
+void ScriptCompiler_MessageBoxCompile_bool(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned char);
 
 void ScriptCompiler_MessageCompile(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
-	ScriptCompiler_MessageBoxCompile_TESScriptCompiler(auiArg0, auiArg1, auiArg2, auiArg3, 0, 0);
+	ScriptCompiler_MessageBoxCompile_bool(auiArg0, auiArg1, auiArg2, auiArg3, 0, 0);
 }
 }   // namespace ns_ScriptCompiler_MessageCompile
 
 // @f4 0x1404eaeb0
 namespace ns_ScriptCompiler_OldMessageCompile {
-void ScriptCompiler_MessageBoxCompile_TESScriptCompiler(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned char);
+void ScriptCompiler_MessageBoxCompile_bool(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned char);
 
 void ScriptCompiler_OldMessageCompile(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
-	ScriptCompiler_MessageBoxCompile_TESScriptCompiler(auiArg0, auiArg1, auiArg2, auiArg3, 0, 1);
+	ScriptCompiler_MessageBoxCompile_bool(auiArg0, auiArg1, auiArg2, auiArg3, 0, 1);
 }
 }   // namespace ns_ScriptCompiler_OldMessageCompile
 
@@ -2283,9 +2187,9 @@ namespace ns_ScriptCompiler_ScriptError {
 class ScriptCompileData;
 class BSString;
 
-extern const char string_2[];
-extern const char string_223[];
-extern void* BSTSingletonSDMBase_pinstanceS_54;
+extern const char str_empty[];
+extern const char str_SCRIPTS_Script_s_line_u_s[];
+extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void* imp_vsprintf;
@@ -2339,11 +2243,11 @@ void ScriptCompiler::ScriptError(ScriptCompileData* apCompileData, const char* t
     result.length = 0;
 
     const char* scriptName = apCompileData->cScriptName.data;
-    const char* name = scriptName ? scriptName : string_2;
-    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&result, string_223, name, apCompileData->uiLastLineNumber, cErrorMessage);
+    const char* name = scriptName ? scriptName : str_empty;
+    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&result, str_SCRIPTS_Script_s_line_u_s, name, apCompileData->uiLastLineNumber, cErrorMessage);
 
     if (apCompileData->eCompilerIndex == 1)
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_54, cErrorMessage);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, cErrorMessage);
 
     char* data = result.data;
     if (data) {
@@ -2358,13 +2262,13 @@ void ScriptCompiler::ScriptError(ScriptCompileData* apCompileData, const char* t
 namespace ns_ScriptCompiler_GetFunctionDef {
 struct RecordDescriptor;
 
-extern RecordDescriptor scriptConsole_2[];
+extern RecordDescriptor scriptConsole[];
 extern RecordDescriptor scriptFunctions_2[];
 
 RecordDescriptor* ScriptCompiler_GetFunctionDef(int32_t recordId)
 {
     if (recordId >= 0x100 && recordId <= 0x308)
-        return reinterpret_cast<RecordDescriptor*>(reinterpret_cast<char*>(scriptConsole_2) + static_cast<int64_t>(recordId - 0x100) * 0x50);
+        return reinterpret_cast<RecordDescriptor*>(reinterpret_cast<char*>(scriptConsole) + static_cast<int64_t>(recordId - 0x100) * 0x50);
     if (recordId >= 0x1000 && recordId <= 0x1331)
         return reinterpret_cast<RecordDescriptor*>(reinterpret_cast<char*>(scriptFunctions_2) + static_cast<int64_t>(recordId - 0x1000) * 0x50);
     return 0;
@@ -2412,7 +2316,7 @@ struct TargetInfo {
 
 struct Context;
 
-extern char string_224;
+extern char str_You_need_to_start_scripts_with_scriptnam;
 uint32_t ScriptCompiler_GetNextExpression(Context* context, TargetInfo* target);
 bool ScriptCompiler_VerifyBlocks(Context* context, TargetInfo* target);
 void ScriptCompiler_ScriptError(TargetInfo* target, const void* text);
@@ -2437,14 +2341,14 @@ bool ScriptCompiler_Compile(Context* context, SourceInfo* source, TargetInfo* ta
         if (!target->field_24) {
             ListNode* node = &target->list;
             if (!node || (!node->next && !node->item)) {
-                ScriptCompiler_ScriptError(target, &string_224);
+                ScriptCompiler_ScriptError(target, &str_You_need_to_start_scripts_with_scriptnam);
                 return false;
             }
             int32_t kind = node->item->kind;
             if (kind == 0xffff)
                 return false;
             if (kind != 0x1d) {
-                ScriptCompiler_ScriptError(target, &string_224);
+                ScriptCompiler_ScriptError(target, &str_You_need_to_start_scripts_with_scriptnam);
                 return false;
             }
             if (!ScriptCompiler_VerifyBlocks(context, target))
@@ -2471,6 +2375,245 @@ bool ScriptCompiler_Compile(Context* context, SourceInfo* source, TargetInfo* ta
     return true;
 }
 }   // namespace ns_ScriptCompiler_Compile
+
+// @f4 0x1404ec590
+#pragma push_macro("BSSIMPLELIST_SPECIAL_MEMBERS")
+namespace ns_ScriptCompiler_GetNextExpression {
+#define BSSIMPLELIST_SPECIAL_MEMBERS
+
+extern const char str_Syntax_Error_s_Could_not_parse_this_line[]; // format for the line-read error
+extern const char str_Script_command_s_is_a_console_only_comma[]; // format for the console-only command error
+extern const char str_Script_command_s_not_found[]; // format for the command-not-found error
+extern const char str_Syntax_Error_Missing_script_name[]; // format for the missing script name error
+extern const char str_Syntax_Error_No_condition_specified_for[]; // format for the empty script name error
+
+class TESForm;
+class Script;
+class ScriptVariable;
+struct SCRIPT_REFERENCED_OBJECT;
+
+enum SCRIPT_OUTPUT {}; // src: PC_PDB_2019 0x1404ec590
+enum SCRIPT_ERROR {};
+enum COMPILER_NAME {};
+
+class DynamicMemoryManagementPol {};
+
+template <class T, int Length, class Policy>
+class BSStringT
+{
+public:
+    bool Set(const char* text, uint64_t length);
+
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
+    uint8_t unknown00c[4];
+};
+
+struct SCRIPT_LINE // src: PC_PDB_2019 (member layout)
+{
+    SCRIPT_LINE()
+    {
+        uiLineNumber = 0;
+        uiSize = 0;
+        uiOffset = 0;
+        uiOutputSize = 0;
+        eScriptError = (SCRIPT_ERROR)0;
+        memset(pLine, 0, sizeof(pLine));
+        memset(pOutput, 0, sizeof(pOutput));
+    }
+
+    uint32_t uiLineNumber;
+    char pLine[512];
+    uint32_t uiSize;
+    uint32_t uiOffset;
+    char pOutput[512];
+    uint32_t uiOutputSize;
+    SCRIPT_OUTPUT sExpression;
+    uint32_t uiRefObjectIndex;
+    SCRIPT_ERROR eScriptError;
+};
+
+struct SCRIPT_WORD // src: PC_PDB_2019 (member layout)
+{
+    SCRIPT_WORD()
+    {
+        uiRefObjectIndex = 0;
+        eFunctionCode = (SCRIPT_OUTPUT)0;
+        uiVariableID = 0;
+        cVariableType = 0;
+        pForm = 0;
+        memset(pText, 0, sizeof(pText));
+    }
+
+    char pText[512];
+    uint32_t uiRefObjectIndex;
+    char cVariableType;
+    SCRIPT_OUTPUT eFunctionCode;
+    uint32_t uiVariableID;
+    TESForm* pForm;
+};
+
+class ScriptCompileData // src: PC_PDB_2019 (member layout)
+{
+public:
+    const char* input;
+    uint32_t uiInputOffset;
+    COMPILER_NAME eCompilerIndex;
+    BSStringT<char, -1, DynamicMemoryManagementPol> cScriptName;
+    SCRIPT_ERROR eLastError;
+    bool bIsPartialScript;
+    uint8_t unknown025[3];
+    uint32_t uiLastLineNumber;
+    char* pOutput;
+    uint32_t uiOutputOffset;
+    uint8_t unknown03c[0x14];
+    BSSimpleList<ScriptVariable*> listVariables;
+    BSSimpleList<SCRIPT_REFERENCED_OBJECT*> listRefObjects;
+    Script* pCurrentScript;
+    BSSimpleList<SCRIPT_LINE*> listLines;
+};
+
+class ScriptCompiler // src: PC_PDB_2019 0x1404ec590
+{
+public:
+    static void ScriptError(ScriptCompileData* apCompileData, const char* format, ...);
+
+protected:
+    SCRIPT_OUTPUT GetNextExpression(ScriptCompileData* apCompileData);
+    static int GetNextLine(ScriptCompileData* apCompileData, SCRIPT_LINE* line);
+    static int GetNextWord(ScriptCompileData* apCompileData, SCRIPT_WORD* word, const char* text, uint32_t& offset, bool first, bool second);
+};
+
+
+namespace
+{
+    void CleanText(char* cleanedText, const char* text)
+    {
+        char* dest = cleanedText;
+        const char* source = text;
+        while (*source != 0 && (uint32_t)(source - text) < 0x1ff)
+        {
+            *dest++ = (*source == '%') ? '0' : *source;
+            ++source;
+        }
+        *dest = 0;
+    }
+
+    void CleanLineText(char* cleanedText, const char* text)
+    {
+        char* dest = cleanedText;
+        const char* source = text;
+        while (*source != 0 && (uint32_t)(source - text) < 0x1ff)
+        {
+            if (*source == '%') *dest = '0'; else *dest = *source;
+            ++dest; ++source;
+        }
+        *dest = 0;
+    }
+
+    __forceinline void AppendLine(BSSimpleList<SCRIPT_LINE*>* node, SCRIPT_LINE* line) // without the forced inline the compiled function is 1088 bytes and leaves the list append as a call
+    {
+        while (node->m_pkNext != 0)
+            node = node->m_pkNext;
+        if (node->m_item != 0)
+        {
+            BSSimpleList<SCRIPT_LINE*>* newNode = ::new (MemoryManager::Instance().Allocate(sizeof(BSSimpleList<SCRIPT_LINE*>), 0, false)) BSSimpleList<SCRIPT_LINE*>(line);
+            node->m_pkNext = newNode;
+        }
+        else
+        {
+            node->m_item = line;
+        }
+    }
+}
+
+SCRIPT_OUTPUT ScriptCompiler::GetNextExpression(ScriptCompileData* apCompileData) // src: PC_PDB_2019 0x1404ec590
+{
+    if (apCompileData->uiInputOffset >= strlen(apCompileData->input))
+        return (SCRIPT_OUTPUT)0xffff;
+
+    SCRIPT_LINE* line = ::new (MemoryManager::Instance().Allocate(sizeof(SCRIPT_LINE), 0, false)) SCRIPT_LINE;
+    line->uiLineNumber = apCompileData->uiLastLineNumber + 1;
+
+    int lineResult = GetNextLine(apCompileData, line);
+    if (lineResult == 0)
+    {
+        apCompileData->eLastError = line->eScriptError;
+        MemoryManager::Instance().Deallocate(line, false);
+        return (SCRIPT_OUTPUT)0xffff;
+    }
+    apCompileData->uiInputOffset += lineResult;
+
+    SCRIPT_WORD currentWord;
+    char* pLine = line->pLine; // the line text pointer, read again below
+    int wordResult = GetNextWord(apCompileData, &currentWord, pLine, line->uiOffset, true, true);
+    if (wordResult == 0)
+    {
+        char cleanedLine[512];
+        CleanLineText(cleanedLine, line->pLine);
+        ScriptError(apCompileData, str_Syntax_Error_s_Could_not_parse_this_line, cleanedLine);
+        delete line;
+        return (SCRIPT_OUTPUT)0xffff;
+    }
+
+    line->uiRefObjectIndex = currentWord.uiRefObjectIndex;
+    bool bIsFunctionCode = currentWord.cVariableType == 0x58; // tested again for the not-found branch below
+    if (bIsFunctionCode && (uint32_t)currentWord.eFunctionCode - 0x100 <= 0x208 && apCompileData->eCompilerIndex != 1)
+    {
+        char cleanedLine[512];
+        CleanText(cleanedLine, currentWord.pText);
+        ScriptError(apCompileData, str_Script_command_s_is_a_console_only_comma, cleanedLine);
+        delete line;
+        return (SCRIPT_OUTPUT)0xffff;
+    }
+    if (!bIsFunctionCode)
+    {
+        ++apCompileData->uiLastLineNumber;
+        char cleanedLine[512];
+        CleanText(cleanedLine, currentWord.pText);
+        ScriptError(apCompileData, str_Script_command_s_not_found, cleanedLine);
+        apCompileData->eLastError = (SCRIPT_ERROR)0xd;
+        delete line;
+        return (SCRIPT_OUTPUT)0xffff;
+    }
+
+    line->sExpression = currentWord.eFunctionCode;
+    line->uiSize -= line->uiOffset;
+    memmove_s(pLine, 0x200, line->pLine + line->uiOffset, line->uiSize + 1);
+    apCompileData->uiLastLineNumber = line->uiLineNumber;
+
+    if (line->sExpression == 0x1d)
+    {
+        uint32_t uiOffset = 0;
+        SCRIPT_WORD scriptWord;
+        int secondResult = GetNextWord(apCompileData, &scriptWord, pLine, uiOffset, false, false);
+        if (secondResult != 0)
+        {
+            apCompileData->cScriptName.Set(scriptWord.pText, 0);
+        }
+        else
+        {
+            ScriptError(apCompileData, str_Syntax_Error_Missing_script_name);
+            apCompileData->eLastError = (SCRIPT_ERROR)1;
+            delete line;
+            return (SCRIPT_OUTPUT)0xffff;
+        }
+    }
+
+    if ((line->sExpression == 0x16 || line->sExpression == 0x18) && pLine[0] == 0)
+    {
+        ScriptError(apCompileData, str_Syntax_Error_No_condition_specified_for);
+        apCompileData->eLastError = (SCRIPT_ERROR)6;
+        delete line;
+        return (SCRIPT_OUTPUT)0xffff;
+    }
+
+    AppendLine(&apCompileData->listLines, line);
+    return line->sExpression;
+}
+}   // namespace ns_ScriptCompiler_GetNextExpression
+#pragma pop_macro("BSSIMPLELIST_SPECIAL_MEMBERS")
 
 // @f4 0x1404eca70
 namespace ns_ScriptCompiler_GetNextLine {
@@ -2548,7 +2691,7 @@ int ScriptCompiler::GetNextLine(ScriptCompileData* apCompileData, SCRIPT_LINE* p
 // @f4 0x1404ecc00
 namespace ns_ScriptCompiler_VerifyBlocks {
 // The error text for a line that sits outside every begin/end block.
-extern const char string_237[];
+extern const char str_All_script_commands_must_be_inside_a_beg[];
 
 // One line of a console script being compiled.  src: PC_PDB_2019 (class name)
 struct ScriptLine {
@@ -2751,7 +2894,7 @@ bool ScriptCompiler::VerifyBlocks(ScriptCompileData* data)
         default:
             if (!inBlock) {
                 data->errorLine = line->lineNumber;
-                ScriptError(data, string_237);
+                ScriptError(data, str_All_script_commands_must_be_inside_a_beg);
                 return false;
             }
             break;
@@ -2849,7 +2992,7 @@ struct ScriptCompiler {
     ScriptLineNode lines;
 };
 
-extern const char string_238[];
+extern const char str_Mismatched_if_else_endif_block_starting[];
 
 void ScriptCompiler_ScriptError(ScriptCompiler* compiler, const char* format, ...);
 
@@ -2903,7 +3046,7 @@ int ScriptCompiler_CountIfLines(void* unused, ScriptCompiler* compiler, const ui
     }
     if (found)
         return count;
-    ScriptCompiler_ScriptError(compiler, string_238, *line);
+    ScriptCompiler_ScriptError(compiler, str_Mismatched_if_else_endif_block_starting, *line);
     return -1;
 }
 }   // namespace ns_ScriptCompiler_CountIfLines
@@ -2976,9 +3119,9 @@ struct ScriptToken {
     }
 };
 
-extern ScriptFunction scriptConsole_2[], scriptFunctions_2[];
+extern ScriptFunction scriptConsole[], scriptFunctions_2[];
 extern int ScriptCompiler_GetNextWord(ScriptCompileData*, ScriptToken*, const char*, unsigned*, bool, bool);
-extern bool ScriptCompileData_GetReferencedObject_SCRIPT_WORD_bool_bool(ScriptCompileData*, ScriptToken*, bool, bool);
+extern bool ScriptCompileData_GetReferencedObject_SCRIPT_WORD(ScriptCompileData*, ScriptToken*, bool, bool);
 extern void ScriptCompiler_ScriptError(ScriptCompileData*, const char*, ...);
 
 struct DiagnosticName {
@@ -3022,7 +3165,7 @@ unsigned ScriptCompiler_ReplaceVariablesAndFunctions(ScriptCompiler*, ScriptComp
                 written += 2;
                 ScriptFunction* function = 0;
                 if (token.opcode >= 0x100 && token.opcode < 0x309)
-                    function = &scriptConsole_2[token.opcode - 0x100];
+                    function = &scriptConsole[token.opcode - 0x100];
                 else if (token.opcode >= 0x1000 && token.opcode < 0x1332)
                     function = &scriptFunctions_2[token.opcode - 0x1000];
                 if (!function) {
@@ -3054,7 +3197,7 @@ unsigned ScriptCompiler_ReplaceVariablesAndFunctions(ScriptCompiler*, ScriptComp
                     written += 2;
                 }
             } else if (token.kind != 'G') {
-                if (token.reference || !ScriptCompileData_GetReferencedObject_SCRIPT_WORD_bool_bool(data, &token, false, false)) {
+                if (token.reference || !ScriptCompileData_GetReferencedObject_SCRIPT_WORD(data, &token, false, false)) {
                     ScriptCompiler_ScriptError(data, "Syntax Error.  Unknown command '%s'.", DiagnosticName(token.text).text);
                     return 0;
                 }
@@ -3109,7 +3252,7 @@ struct SCRIPT_FUNCTION
 // loops walk.
 extern SCRIPT_FUNCTION flow_2[];
 extern SCRIPT_FUNCTION scriptFunctions_2[];
-extern SCRIPT_FUNCTION scriptConsole_2[];
+extern SCRIPT_FUNCTION scriptConsole[];
 extern const char *scriptFunctions_0_pShortName[];
 extern const char *scriptFunctions_818_pShortName[];
 extern const char *scriptConsole_521_pShortName[];
@@ -3149,13 +3292,13 @@ char ScriptCompiler_GetFunction(SCRIPT_WORD *apWord) // ScriptCompiler::GetFunct
         ++i;
     } while ((__int64)pName < (__int64)scriptFunctions_818_pShortName);
 
-    pName = &scriptConsole_2[0].pShortName;
+    pName = &scriptConsole[0].pShortName;
     do
     {
         if (_stricmp(apWord->pText, pName[-1]) == 0 || _stricmp(apWord->pText, pName[0]) == 0)
         {
             apWord->cVariableType = 0x58;
-            apWord->eFunctionCode = scriptConsole_2[iConsole].eOutput;
+            apWord->eFunctionCode = scriptConsole[iConsole].eOutput;
             return 1;
         }
         pName += 10;
@@ -3269,12 +3412,12 @@ struct ScriptReference {
     TESForm* form;
 };
 extern bool ScriptCompileData_GetVariable(ScriptCompileData*, ScriptToken*);
-extern bool ScriptCompileData_GetReferencedObject_SCRIPT_WORD_bool_bool(ScriptCompileData*, ScriptToken*, bool, bool);
-extern ScriptReference* ScriptCompileData_GetReferencedObject_u_int(ScriptCompileData*, unsigned);
+extern bool ScriptCompileData_GetReferencedObject_SCRIPT_WORD(ScriptCompileData*, ScriptToken*, bool, bool);
+extern ScriptReference* ScriptCompileData_GetReferencedObject_uint(ScriptCompileData*, unsigned);
 extern bool ScriptCompiler_GetFunction(ScriptToken*);
 extern void ScriptCompiler_ScriptError(ScriptCompileData*, const char*, ...);
-extern const char string_230[], string_231[], string_232[], string_233[];
-extern const char string_234[], string_235[], string_236[];
+extern const char str_Syntax_Error_Mismatched_quotes[], str_Syntax_Error_Reference_not_allowed_in_th[], str_Syntax_Error_Invalid_reference_syntax[], str_Unknown_object_s[];
+extern const char str_Unknown_variable_or_function_s[], str_Syntax_error_Invalid_reference_s_only_qu[], str_Syntax_error_Functions_may_not_be_called[];
 
 int ScriptCompiler_GetNextWord(ScriptCompileData* context, ScriptToken* token, char* input,
                   unsigned& offset, bool allowReference, bool allowBase) {
@@ -3287,7 +3430,7 @@ int ScriptCompiler_GetNextWord(ScriptCompileData* context, ScriptToken* token, c
             if (input[i] == '"')
                 ++quotes;
         if (quotes < 2 || (quotes & 1)) {
-            ScriptCompiler_ScriptError(context, string_230);
+            ScriptCompiler_ScriptError(context, str_Syntax_Error_Mismatched_quotes);
             return 0;
         }
         char* open = strchr(input + offset, '"');
@@ -3302,18 +3445,18 @@ int ScriptCompiler_GetNextWord(ScriptCompileData* context, ScriptToken* token, c
         // A dot after a quoted name starts a qualified reference.
         if (input[offset] == '.') {
             if (!allowReference) {
-                ScriptCompiler_ScriptError(context, string_231);
+                ScriptCompiler_ScriptError(context, str_Syntax_Error_Reference_not_allowed_in_th);
                 return 0;
             }
             if (token->referenceIndex > 0) {
-                ScriptCompiler_ScriptError(context, string_232);
+                ScriptCompiler_ScriptError(context, str_Syntax_Error_Invalid_reference_syntax);
                 return 0;
             }
             ++offset;
-            if (!ScriptCompileData_GetReferencedObject_SCRIPT_WORD_bool_bool(context, token, false, allowBase)) {
+            if (!ScriptCompileData_GetReferencedObject_SCRIPT_WORD(context, token, false, allowBase)) {
                 char display[512];
                 token->diagnosticText(display);
-                ScriptCompiler_ScriptError(context, string_233, display);
+                ScriptCompiler_ScriptError(context, str_Unknown_object_s, display);
                 return 0;
             }
             return ScriptCompiler_GetNextWord(context, token, input, offset, true, allowBase);
@@ -3328,18 +3471,18 @@ int ScriptCompiler_GetNextWord(ScriptCompileData* context, ScriptToken* token, c
             if (token->text[length - 1] == '.') {
                 if (isalpha(static_cast<unsigned char>(token->text[0]))) {
                     if (!allowReference) {
-                        ScriptCompiler_ScriptError(context, string_231);
+                        ScriptCompiler_ScriptError(context, str_Syntax_Error_Reference_not_allowed_in_th);
                         return 0;
                     }
                     if (token->referenceIndex != 0) {
-                        ScriptCompiler_ScriptError(context, string_232);
+                        ScriptCompiler_ScriptError(context, str_Syntax_Error_Invalid_reference_syntax);
                         return 0;
                     }
                     token->text[length - 1] = 0;
-                    if (!ScriptCompileData_GetReferencedObject_SCRIPT_WORD_bool_bool(context, token, false, allowBase)) {
+                    if (!ScriptCompileData_GetReferencedObject_SCRIPT_WORD(context, token, false, allowBase)) {
                         char display[512];
                         token->diagnosticText(display);
-                        ScriptCompiler_ScriptError(context, string_233, display);
+                        ScriptCompiler_ScriptError(context, str_Unknown_object_s, display);
                         return 0;
                     }
                     return ScriptCompiler_GetNextWord(context, token, input, offset, true, allowBase);
@@ -3347,7 +3490,7 @@ int ScriptCompiler_GetNextWord(ScriptCompileData* context, ScriptToken* token, c
                 if (isdigit(static_cast<unsigned char>(token->text[0])) && allowReference &&
                     token->referenceIndex == 0 && !isdigit(static_cast<unsigned char>(input[offset]))) {
                     token->text[length - 1] = 0;
-                    if (ScriptCompileData_GetReferencedObject_SCRIPT_WORD_bool_bool(context, token, false, allowBase))
+                    if (ScriptCompileData_GetReferencedObject_SCRIPT_WORD(context, token, false, allowBase))
                         return ScriptCompiler_GetNextWord(context, token, input, offset, true, allowBase);
                     token->text[length - 1] = '.';
                 }
@@ -3361,19 +3504,19 @@ int ScriptCompiler_GetNextWord(ScriptCompileData* context, ScriptToken* token, c
             if (!ScriptCompileData_GetVariable(context, token) && !ScriptCompiler_GetFunction(token)) {
                 char display[512];
                 token->diagnosticText(display);
-                ScriptCompiler_ScriptError(context, string_234, display);
+                ScriptCompiler_ScriptError(context, str_Unknown_variable_or_function_s, display);
                 return 0;
             }
-            ScriptReference* ref = ScriptCompileData_GetReferencedObject_u_int(context, token->referenceIndex);
+            ScriptReference* ref = ScriptCompileData_GetReferencedObject_uint(context, token->referenceIndex);
             TESObjectREFR* object = dynamic_cast<TESObjectREFR*>(ref->form);
             TESQuest* quest = dynamic_cast<TESQuest*>(ref->form);
             if (!object && !quest && !allowBase) {
                 if (ref->form)
-                    ScriptCompiler_ScriptError(context, string_235, ref->form->GetFormEditorID());
+                    ScriptCompiler_ScriptError(context, str_Syntax_error_Invalid_reference_s_only_qu, ref->form->GetFormEditorID());
                 return 0;
             }
             if (quest && token->kind == 'X') {
-                ScriptCompiler_ScriptError(context, string_236);
+                ScriptCompiler_ScriptError(context, str_Syntax_error_Functions_may_not_be_called);
                 return 0;
             }
         }
@@ -3447,7 +3590,7 @@ bool AreParenthesesBalanced(const char* str, int pos) // src: reasoned (balances
 }   // namespace ns_ScriptCompiler_CheckParentheses
 
 // @f4 0x1404eda80
-namespace ns_lambda_0da86e2f_operator_call {
+namespace ns_TESScriptCompiler_lambda_0da86e2f_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -3460,17 +3603,17 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int lambda_0da86e2f_operator_call(void* self, Closable21e* target)
+int TESScriptCompiler_lambda_0da86e2f_operator_call(void* self, Closable21e* target)
 {
     if (target != NULL) {
         target->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_0da86e2f_operator_call
+}   // namespace ns_TESScriptCompiler_lambda_0da86e2f_operator_call
 
 // @f4 0x1404edab0
-namespace ns_lambda_0da86e2f_helper_func_cdecl {
+namespace ns_TESScriptCompiler_lambda_0da86e2f_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -3483,14 +3626,14 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_0da86e2f_helper_func_cdecl(Closable221* self)
+int TESScriptCompiler_lambda_0da86e2f_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_0da86e2f_helper_func_cdecl
+}   // namespace ns_TESScriptCompiler_lambda_0da86e2f_helper_func_cdecl
 
 // @f4 0x1404edb50
 namespace ns_axtoi {
@@ -3529,89 +3672,89 @@ int axtoi(char* hexStg)
 }   // namespace ns_axtoi
 
 // @f4 0x1404edc00
-namespace ns_lambda_70a65a26_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESScriptCompiler_lambda_70a65a26_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_70a65a26_operator_call(const uint32_t& key, void* const& item)
+bool TESScriptCompiler_lambda_70a65a26_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_70a65a26_operator_call
+}   // namespace ns_TESScriptCompiler_lambda_70a65a26_operator_call
 
 // @f4 0x1404edc80
-namespace ns_lambda_c54b83fc_operator_call {
+namespace ns_TESScriptCompiler_lambda_c54b83fc_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_c54b83fc_operator_call(uint32_t* key, uint64_t* value) {
+bool TESScriptCompiler_lambda_c54b83fc_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_c54b83fc_operator_call
+}   // namespace ns_TESScriptCompiler_lambda_c54b83fc_operator_call
 
 // @f4 0x1404edd00
-namespace ns_lambda_b2238477_operator_call {
+namespace ns_TESScriptCompiler_lambda_b2238477_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_b2238477_operator_call(uint32_t* key, uint64_t* value) {
+bool TESScriptCompiler_lambda_b2238477_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_b2238477_operator_call
+}   // namespace ns_TESScriptCompiler_lambda_b2238477_operator_call
 
 // @f4 0x1404edd90
-namespace ns_lambda_cb9107cb_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESScriptCompiler_lambda_cb9107cb_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_cb9107cb_operator_call(void*, void* entry)
+bool TESScriptCompiler_lambda_cb9107cb_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_cb9107cb_operator_call
+}   // namespace ns_TESScriptCompiler_lambda_cb9107cb_operator_call
 
 // @f4 0x1404eddb0
-namespace ns_lambda_cb9107cb_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESScriptCompiler_lambda_cb9107cb_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_cb9107cb_helper_func_cdecl(void* const& item)
+bool TESScriptCompiler_lambda_cb9107cb_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_cb9107cb_helper_func_cdecl
+}   // namespace ns_TESScriptCompiler_lambda_cb9107cb_helper_func_cdecl
 
 // @f4 0x1404ede00
-namespace ns_lambda_9d1976e6_operator_call {
+namespace ns_TESScriptCompiler_lambda_9d1976e6_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -3631,24 +3774,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_9d1976e6_operator_call(void* unused, Record** recordSlot) {
+bool TESScriptCompiler_lambda_9d1976e6_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_9d1976e6_operator_call
+}   // namespace ns_TESScriptCompiler_lambda_9d1976e6_operator_call
 
 // @f4 0x1404ede50
-namespace ns_lambda_9d1976e6_helper_func_cdecl {
+namespace ns_TESScriptCompiler_lambda_9d1976e6_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3656,26 +3799,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9d1976e6_helper_func_cdecl(ManagedObject* const& object)
+bool TESScriptCompiler_lambda_9d1976e6_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_9d1976e6_helper_func_cdecl
+}   // namespace ns_TESScriptCompiler_lambda_9d1976e6_helper_func_cdecl
 
 // @f4 0x1404edeb0
-namespace ns_lambda_8189c6e1_operator_call {
+namespace ns_TESScriptCompiler_lambda_8189c6e1_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -3695,24 +3838,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_8189c6e1_operator_call(void* unused, Record** recordSlot) {
+bool TESScriptCompiler_lambda_8189c6e1_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_8189c6e1_operator_call
+}   // namespace ns_TESScriptCompiler_lambda_8189c6e1_operator_call
 
 // @f4 0x1404edf00
-namespace ns_lambda_8189c6e1_helper_func_cdecl {
+namespace ns_TESScriptCompiler_lambda_8189c6e1_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3720,23 +3863,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_8189c6e1_helper_func_cdecl(ManagedObject* const& object)
+bool TESScriptCompiler_lambda_8189c6e1_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_8189c6e1_helper_func_cdecl
+}   // namespace ns_TESScriptCompiler_lambda_8189c6e1_helper_func_cdecl
 
 // @f4 0x1404ee030
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_579124e7 {
@@ -3875,7 +4018,7 @@ void BSSimpleList_SCRIPT_LINE_dtor(ListNode* list)
 }   // namespace ns_BSSimpleList_SCRIPT_LINE_dtor
 
 // @f4 0x1404ee350
-namespace ns_FindMovementIdleEnumHelper_operator_call_MovementLargeDelta_CurrentState {
+namespace ns_FindMovementIdleEnumHelper_operator_call_CurrentState {
 struct Localm118;
 struct Object;
 struct Arg1;
@@ -3901,13 +4044,13 @@ struct Arg1
 	unsigned int u4;
 };
 
-void MovementLargeDelta_GenerateIdleSelectionString_MovementLargeDelta_CurrentState_char_u_int(Arg1*, void*, unsigned int);
+void MovementLargeDelta_GenerateIdleSelectionString_CurrentState(Arg1*, void*, unsigned int);
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char*, const char*);
 
-unsigned int FindMovementIdleEnumHelper_operator_call_MovementLargeDelta_CurrentState(Object* apThis, Arg1* apArg1)
+unsigned int FindMovementIdleEnumHelper_operator_call_CurrentState(Object* apThis, Arg1* apArg1)
 {
 	Localm118 kLocalm118;
-	MovementLargeDelta_GenerateIdleSelectionString_MovementLargeDelta_CurrentState_char_u_int(apArg1, &kLocalm118, 0x104);
+	MovementLargeDelta_GenerateIdleSelectionString_CurrentState(apArg1, &kLocalm118, 0x104);
 	unsigned int r1 = (unsigned int)_stricmp((const char*)&kLocalm118, (const char*)apThis->u18);
 	unsigned char v0 = !(unsigned int)r1;
 	apThis->u20 = v0;
@@ -3920,10 +4063,10 @@ unsigned int FindMovementIdleEnumHelper_operator_call_MovementLargeDelta_Current
 	}
 	return 1;
 }
-}   // namespace ns_FindMovementIdleEnumHelper_operator_call_MovementLargeDelta_CurrentState
+}   // namespace ns_FindMovementIdleEnumHelper_operator_call_CurrentState
 
 // @f4 0x1404ee3d0
-namespace ns_FindMovementIdleEnumHelper_operator_call_MovementLargeDelta_DesiredState {
+namespace ns_FindMovementIdleEnumHelper_operator_call_DesiredState {
 struct Localm118;
 struct Object;
 struct Arg1;
@@ -3948,13 +4091,13 @@ struct Arg1
 	unsigned int u4;
 };
 
-void MovementLargeDelta_GenerateIdleSelectionString_MovementLargeDelta_DesiredState_char_u_int(Arg1*, void*, unsigned int);
+void MovementLargeDelta_GenerateIdleSelectionString_DesiredState(Arg1*, void*, unsigned int);
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char*, const char*);
 
-unsigned int FindMovementIdleEnumHelper_operator_call_MovementLargeDelta_DesiredState(Object* apThis, Arg1* apArg1)
+unsigned int FindMovementIdleEnumHelper_operator_call_DesiredState(Object* apThis, Arg1* apArg1)
 {
 	Localm118 kLocalm118;
-	MovementLargeDelta_GenerateIdleSelectionString_MovementLargeDelta_DesiredState_char_u_int(apArg1, &kLocalm118, 0x104);
+	MovementLargeDelta_GenerateIdleSelectionString_DesiredState(apArg1, &kLocalm118, 0x104);
 	unsigned int r1 = (unsigned int)_stricmp((const char*)&kLocalm118, (const char*)apThis->u18);
 	unsigned char v0 = !(unsigned int)r1;
 	apThis->u20 = v0;
@@ -3967,7 +4110,7 @@ unsigned int FindMovementIdleEnumHelper_operator_call_MovementLargeDelta_Desired
 	}
 	return 1;
 }
-}   // namespace ns_FindMovementIdleEnumHelper_operator_call_MovementLargeDelta_DesiredState
+}   // namespace ns_FindMovementIdleEnumHelper_operator_call_DesiredState
 
 // @f4 0x1404ee450
 namespace ns_BSSimpleList_SCRIPT_LINE_scalar_deleting_dtor {
@@ -4307,64 +4450,64 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESScriptCompiler
 
 // @f4 0x1429d1820
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptCompiler {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptCompiler();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptCompiler()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptCompiler);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptCompiler
 
 // @f4 0x1429d1830
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptCompiler {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptCompiler();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptCompiler()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptCompiler);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptCompiler
 
 // @f4 0x1429d1840
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptCompiler {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptCompiler();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptCompiler()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptCompiler);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptCompiler
 
 // @f4 0x1429d1850
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptCompiler {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptCompiler();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptCompiler()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptCompiler);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptCompiler
 
 // @f4 0x1429d1860
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_5 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_5();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESScriptCompiler {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESScriptCompiler();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESScriptCompiler()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESScriptCompiler);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESScriptCompiler
 
 // @f4 0x1429d1870
 namespace ns_init_DEG_15_TESScriptCompiler {
@@ -4392,11 +4535,11 @@ void init_DEG_1_TESScriptCompiler()
 // @f4 0x1429d18b0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESScriptCompiler {
 extern unsigned char EmptyIdentifierSC_TESScriptCompiler[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_TESScriptCompiler()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TESScriptCompiler, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESScriptCompiler, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESScriptCompiler
 
@@ -4515,46 +4658,46 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScriptCompiler
 
 // @f4 0x142b6c650
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptCompiler {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptCompiler()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptCompiler
 
 // @f4 0x142b6c660
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptCompiler {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptCompiler()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptCompiler
 
 // @f4 0x142b6c670
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptCompiler {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptCompiler()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptCompiler
 
 // @f4 0x142b6c680
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptCompiler {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptCompiler()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptCompiler
 
 // @f4 0x142b6c690
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESScriptCompiler {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESScriptCompiler()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESScriptCompiler_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESScriptCompiler

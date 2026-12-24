@@ -33,7 +33,7 @@ struct Object
 	unsigned int u8;
 };
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_111;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void BSIdleInputWatcher_ResetInputTime(unsigned __int64);
@@ -42,7 +42,7 @@ void PipboyCommandResult_ctor(unsigned __int64, unsigned int, unsigned char, uns
 
 void ClearIdleCommand_DoExecute(Object* apThis)
 {
-	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_111;
+	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher;
 	if (v0)
 	{
 	BSIdleInputWatcher_ResetInputTime(v0);

@@ -6,6 +6,8 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include <xmmintrin.h>
+#include <emmintrin.h>
 
 // @f4 0x141710380
 namespace ns_BSStateMachineCallbackSingleton_ctor {
@@ -13,7 +15,7 @@ extern void* IStateMachineCallbackSingleton_vftable[]; // ??_7IStateMachineCallb
 extern void* BSStateMachineCallbackSingleton_vftable[]; // ??_7BSStateMachineCallbackSingleton@@6B@
 
 struct Callback;
-extern Callback* BSTSingletonSDMBase_pinstanceS_102; // the singleton
+extern Callback* BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton; // the singleton
 
 // The interface part (vtable).
 struct Interface
@@ -37,7 +39,7 @@ Callback* Callback::BSStateMachineCallbackSingleton_ctor()
 {
     vtable = IStateMachineCallbackSingleton_vftable;
     SingletonBase* base = this;
-    BSTSingletonSDMBase_pinstanceS_102 = static_cast<Callback*>(base);
+    BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton = static_cast<Callback*>(base);
     vtable = BSStateMachineCallbackSingleton_vftable;
     return this;
 }
@@ -52,31 +54,31 @@ struct Object
 	void** pVtable;
 };
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_102;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton;
 extern void* IStateMachineCallbackSingleton_vftable[];
 
 void BSStateMachineCallbackSingleton_dtor(Object* apThis)
 {
-	BSTSingletonSDMBase_pinstanceS_102 = 0;
+	BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton = 0;
 	apThis->pVtable = IStateMachineCallbackSingleton_vftable;
 }
 }   // namespace ns_BSStateMachineCallbackSingleton_dtor
 
 // @f4 0x1417103f0
 namespace ns_BSStateMachineCallbackSingleton_KillSDM {
-extern "C" void* BSTSingletonSDMBase_pinstanceS_102;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton;
 extern "C" uint64_t IStateMachineCallbackSingleton_pInstance;
 
 extern "C" void BSStateMachineCallbackSingleton_KillSDM()
 {
-    void* obj = BSTSingletonSDMBase_pinstanceS_102;
+    void* obj = BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton;
     IStateMachineCallbackSingleton_pInstance = 0;
     if (obj != nullptr) {
         void** vtable = *reinterpret_cast<void***>(obj);
         typedef void (*Func)(void*, uint32_t);
         Func fn = reinterpret_cast<Func>(vtable[0]);
         fn(obj, 0);
-        BSTSingletonSDMBase_pinstanceS_102 = nullptr;
+        BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton = nullptr;
     }
 }
 }   // namespace ns_BSStateMachineCallbackSingleton_KillSDM
@@ -139,7 +141,7 @@ void StateMachineCallback::BSStateMachineCallbackSingleton_OnDeactivateImpl(Stat
 }   // namespace ns_BSStateMachineCallbackSingleton_OnDeactivateImpl
 
 // @f4 0x1417104e0
-namespace ns_lambda_872be271_operator_call {
+namespace ns_BSStateMachineCallbackSingleton_lambda_872be271_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -150,24 +152,24 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_872be271_operator_call(HandleOwner* owner, void** handle)
+bool BSStateMachineCallbackSingleton_lambda_872be271_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2((char*)BSTSingletonSDMBase_pinstanceS + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_872be271_operator_call
+}   // namespace ns_BSStateMachineCallbackSingleton_lambda_872be271_operator_call
 
 // @f4 0x141710570
-namespace ns_lambda_13ef19dc_operator_call {
+namespace ns_BSStateMachineCallbackSingleton_lambda_13ef19dc_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -175,26 +177,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_13ef19dc_operator_call(void* context, ManagedObject* const& object)
+bool BSStateMachineCallbackSingleton_lambda_13ef19dc_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_13ef19dc_operator_call
+}   // namespace ns_BSStateMachineCallbackSingleton_lambda_13ef19dc_operator_call
 
 // @f4 0x1417105c0
-namespace ns_lambda_13ef19dc_helper_func_cdecl {
+namespace ns_BSStateMachineCallbackSingleton_lambda_13ef19dc_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -202,23 +204,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_13ef19dc_helper_func_cdecl(ManagedObject* const& object)
+bool BSStateMachineCallbackSingleton_lambda_13ef19dc_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_13ef19dc_helper_func_cdecl
+}   // namespace ns_BSStateMachineCallbackSingleton_lambda_13ef19dc_helper_func_cdecl
 
 // @f4 0x1417106e0
 namespace ns_BSStateMachineCallbackSingleton_scalar_deleting_dtor {
@@ -232,13 +234,13 @@ struct Object
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IStateMachineCallbackSingleton_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-extern void* BSTSingletonSDMBase_pinstanceS_102;
+extern void* BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton;
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BSStateMachineCallbackSingleton_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
 {
-    BSTSingletonSDMBase_pinstanceS_102 = 0;
+    BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton = 0;
     apArg1->m0 = IStateMachineCallbackSingleton_vftable;
     if ((apArg2 & 1) != 0)
     {
@@ -288,7 +290,7 @@ public:
     virtual ~BSStateMachineCallbackSingleton();
 };
 
-extern BSStateMachineCallbackSingleton* BSTSingletonSDMBase_pinstanceS_102_global;  // the singleton, constructed in a static buffer
+extern BSStateMachineCallbackSingleton* BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSStateMachineCallbackSingleton,BSTSingletonSDMOpStaticBuffer>
 struct BSStateMachineCallbackSingletonSDM {
@@ -299,9 +301,9 @@ struct BSStateMachineCallbackSingletonSDM {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSStateMachineCallbackSingletonSDM::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_102_global) {
-        BSTSingletonSDMBase_pinstanceS_102_global->~BSStateMachineCallbackSingleton();
-        BSTSingletonSDMBase_pinstanceS_102_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton_global) {
+        BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton_global->~BSStateMachineCallbackSingleton();
+        BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton_global = nullptr;
     }
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSStateMachineCallbackSingleton
@@ -314,7 +316,7 @@ public:
     virtual ~BSStateMachineCallbackSingleton();
 };
 
-extern BSStateMachineCallbackSingleton* BSTSingletonSDMBase_pinstanceS_102_global;  // the singleton, constructed in a static buffer
+extern BSStateMachineCallbackSingleton* BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSStateMachineCallbackSingleton,BSTSingletonSDMOpStaticBuffer<BSStateMachineCallbackSingleton>>>
 struct BSStateMachineCallbackSingletonSDMBase {
@@ -325,9 +327,20 @@ struct BSStateMachineCallbackSingletonSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSStateMachineCallbackSingletonSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_102_global) {
-        BSTSingletonSDMBase_pinstanceS_102_global->~BSStateMachineCallbackSingleton();
-        BSTSingletonSDMBase_pinstanceS_102_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton_global) {
+        BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton_global->~BSStateMachineCallbackSingleton();
+        BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton_global = nullptr;
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSStateMachineCallbackSingleton
+
+// @f4 0x142ae11e0
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSStateMachineCallbackSingleton {
+extern unsigned char EmptyIdentifierSC_BSStateMachineCallbackSingleton[];
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_BSStateMachineCallbackSingleton()
+{
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSStateMachineCallbackSingleton, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSStateMachineCallbackSingleton

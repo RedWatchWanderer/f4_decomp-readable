@@ -35,7 +35,7 @@ public:
 	};
 };
 
-extern const char string_1508[];
+extern const char str_Y_NightlyJobs_06_23_Mon_05_Source_Common[];
 
 namespace hkGeometryProcessing
 {
@@ -394,7 +394,7 @@ bool hkgpConvexHullImpl::flushPending()
 		char assertBuf[512];
 		hkErrStream ostr(assertBuf, 512);
 		ostr << "Internal error";
-		if (hkError::messageError(0x642cf968, assertBuf, string_1508, 647))
+		if (hkError::messageError(0x642cf968, assertBuf, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 647))
 		{
 			__debugbreak();
 		}

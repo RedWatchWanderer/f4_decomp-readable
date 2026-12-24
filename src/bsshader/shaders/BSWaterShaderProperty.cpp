@@ -84,10 +84,10 @@ void BSWaterShaderProperty_CopyMembers(Object* object, Object* other)
 namespace ns_BSWaterShaderProperty_LoadBinary {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
-extern "C" void* ScrapHeap_Allocate_u_int64_u_int64(void* heap, uint32_t size, uint32_t align);
+extern "C" void* ScrapHeap_Allocate(void* heap, uint32_t size, uint32_t align);
 extern "C" void* BSWaterShaderMaterial_ctor(void* mem);
 extern "C" void BSShaderProperty_SetMaterial(void* self, uint32_t a, uint32_t b);
-extern "C" void BSShaderProperty_LoadBinary_NiStream_BSShaderMaterial(void* self, void* a, void* b);
+extern "C" void BSShaderProperty_LoadBinary_BSShaderMaterial(void* self, void* a, void* b);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
@@ -109,7 +109,7 @@ extern "C" void BSWaterShaderProperty_LoadBinary(Cls* self, Src* src)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    void* mem = ScrapHeap_Allocate_u_int64_u_int64(heap, 0x168, 8);
+    void* mem = ScrapHeap_Allocate(heap, 0x168, 8);
     void* obj;
     if (mem != nullptr) {
         obj = BSWaterShaderMaterial_ctor(mem);
@@ -118,7 +118,7 @@ extern "C" void BSWaterShaderProperty_LoadBinary(Cls* self, Src* src)
     }
     BSShaderProperty_SetMaterial(self, 0, 0);
     self->unk58 = obj;
-    BSShaderProperty_LoadBinary_NiStream_BSShaderMaterial(self, src, obj);
+    BSShaderProperty_LoadBinary_BSShaderMaterial(self, src, obj);
     void* rbx = src->unk398;
     void** vtbl = *reinterpret_cast<void***>(rbx);
     uint64_t r = reinterpret_cast<uint64_t(*)(void*, void*, uint32_t)>(vtbl[5])(rbx, &self->unk70, 4);
@@ -234,7 +234,7 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 extern "C" void* BSWaterShaderProperty_ctor(void* obj);
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
 
 struct AutoTag {
@@ -242,13 +242,13 @@ struct AutoTag {
 
     AutoTag(uint32_t v)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = v;
+        prev = etMemContextS;
+        etMemContextS = v;
     }
 
     ~AutoTag()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -1173,7 +1173,7 @@ bool Owner::BSWaterShaderProperty_QSSREnabled() const
 }   // namespace ns_BSWaterShaderProperty_QSSREnabled
 
 // @f4 0x1428325d0
-namespace ns_BSWaterShaderProperty_QWaterShaderMaterial_BSWaterShaderProperty {
+namespace ns_BSWaterShaderProperty_QWaterShaderMaterial {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -1189,10 +1189,10 @@ struct UnkObject {
     void* unk58;
 };
 
-void* BSWaterShaderProperty_QWaterShaderMaterial_BSWaterShaderProperty(UnkObject* self) {
+void* BSWaterShaderProperty_QWaterShaderMaterial(UnkObject* self) {
     return self->unk58;
 }
-}   // namespace ns_BSWaterShaderProperty_QWaterShaderMaterial_BSWaterShaderProperty
+}   // namespace ns_BSWaterShaderProperty_QWaterShaderMaterial
 
 // @f4 0x142b4bbe0
 namespace ns_init_BSWaterShaderProperty_WaterColorMult {
@@ -1227,7 +1227,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting BSWaterShaderProperty_bForceLowDetailWater;   // INISetting "bForceLowDetailWater:Water"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -1238,11 +1238,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "bForceLowDetailWater:Water" (the key of the setting at BSWaterShaderProperty_bForceLowDetailWater)
 void InitINISetting_bForceLowDetailWater_Water()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&BSWaterShaderProperty_bForceLowDetailWater);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_BSWaterShaderProperty_bForceLowDetailWater);
 }
 }   // namespace ns_init_BSWaterShaderProperty_bForceLowDetailWater

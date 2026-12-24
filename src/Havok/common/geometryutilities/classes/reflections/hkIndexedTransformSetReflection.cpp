@@ -157,7 +157,7 @@ namespace ns_init_hkIndexedTransformSetTypeInfo {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
-void* getVtablehkIndexedTransformSet_hkIndexedTransformSetReflection();
+void* getVtablehkIndexedTransformSet();
 void finishLoadedObjecthkIndexedTransformSet();
 void cleanupLoadedObjecthkIndexedTransformSet();
 
@@ -170,7 +170,7 @@ extern uint64_t hkIndexedTransformSetTypeInfo_m_size;
 
 void init_hkIndexedTransformSetTypeInfo()
 {
-    void* parent = getVtablehkIndexedTransformSet_hkIndexedTransformSetReflection();
+    void* parent = getVtablehkIndexedTransformSet();
     hkIndexedTransformSetTypeInfo_m_size = 0x68;
     hkIndexedTransformSetTypeInfo = "hkIndexedTransformSet";
     hkIndexedTransformSetTypeInfo_m_scopedName = "!hkIndexedTransformSet";

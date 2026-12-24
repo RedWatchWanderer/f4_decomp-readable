@@ -4,13 +4,13 @@
 #include "BSTArray.h"
 #include <new>
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for the lifetime of the scope.
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -153,27 +153,27 @@ public:
     bool SetSize(uint32_t auiSize);
 };
 
-extern const char string_1972[21];   // "bhkNPCollisionObject"
-extern const char string_1973[21];   // "bhknpCollisionObject"
-extern const char string_1974[17];   // "bhkPhysicsSystem"
-extern const char string_1975[17];   // "bhkRagdollSystem"
-extern const char string_1976[17];   // "BSClothExtraData"
+extern const char str_bhkNPCollisionObject[21];   // "bhkNPCollisionObject"
+extern const char str_bhknpCollisionObject[21];   // "bhknpCollisionObject"
+extern const char str_bhkPhysicsSystem[17];   // "bhkPhysicsSystem"
+extern const char str_bhkRagdollSystem[17];   // "bhkRagdollSystem"
+extern const char str_BSClothExtraData[17];   // "BSClothExtraData"
 extern bool hkBaseSystemIsInitialized;
 extern int iSolverBufferSizeSC;
-extern hkMemorySystem* pmemSysS_bhkWorld;
+extern hkMemorySystem* pmemSysS;
 extern char memSysBuffAS[];
-extern bhkMultithreadedSystem* BSTSingletonSDMBase_pinstanceS_90;
+extern bhkMultithreadedSystem* BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem;
 extern char BSTSingletonSDMOpStaticBuffer_bhkMultithreadedSystem_QBuffer_cBuffer[];
-extern bhkBipedOrientationController* BSTSingletonSDMBase_pinstanceS_351;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_219[];
-extern bhkCollisionFilter* BSTSingletonSDMBase_pinstanceS_53;
+extern bhkBipedOrientationController* BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_bhkBipedOrientationController[];
+extern bhkCollisionFilter* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
 extern char BSTSingletonSDMOpStaticBuffer_bhkCollisionFilter_QBuffer_cBuffer[];
-extern hknpBSShapeCodec* BSTSingletonSDMBase_pinstanceS_352;
+extern hknpBSShapeCodec* BSTSingletonSDMBase_pinstanceS_hknpBSShapeCodec;
 extern char BSTSingletonSDMOpStaticBuffer_hknpBSShapeCodec_QBuffer_cBuffer[];
-extern hknpBackfaceCollisionModifier* BSTSingletonSDMBase_pinstanceS_67;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_220[];
-extern bhkBlockStreamAllocator<2048>* pPersistentStreamAlloc_2;
-extern bhkBlockStreamAllocator<2048>* pStepLocalAlloc_2;
+extern hknpBackfaceCollisionModifier* BSTSingletonSDMBase_pinstanceS_hknpBackfaceCollisionModifier;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_hknpBackfaceCollisionModifier[];
+extern bhkBlockStreamAllocator<2048>* pPersistentStreamAlloc;
+extern bhkBlockStreamAllocator<2048>* pStepLocalAlloc;
 extern bhkCollisionFilter* bhkWorld_pFilter;
 extern uint32_t bhkWorld_uiactionPoolSize;
 extern BSTArray<hkRefPtr<hclBSClothParameterizedWindAction>, BSTArrayHeapAllocator> bhkWorld_WindActionPoolA;
@@ -195,43 +195,43 @@ void bhkWorld::InitSystem()
 
     _mm_setcsr(_mm_getcsr() | 0x8000);
 
-    pmemSysS_bhkWorld = new (memSysBuffAS) bhkMemorySystem();
-    hkMemorySystem_replaceInstance(pmemSysS_bhkWorld);
+    pmemSysS = new (memSysBuffAS) bhkMemorySystem();
+    hkMemorySystem_replaceInstance(pmemSysS);
 
     hkMemorySystem::FrameInfo frameInfo(iSolverBufferSizeSC);
-    hkMemoryRouter* pRouter = pmemSysS_bhkWorld->mainInit(frameInfo, hkMemorySystem::FLAG_ALL);
+    hkMemoryRouter* pRouter = pmemSysS->mainInit(frameInfo, hkMemorySystem::FLAG_ALL);
     bhkThreadMemoryRouter::SetMainInit();
     hkBaseSystem::init(pRouter, (void (*)(const char*, void*))BSprintf, 0);
     bhkVisualDebugger::AddThread();
 
-    NiStream::RegisterLoader(string_1972, CreateNS_bhkNPCollisionObject_Create);
-    NiStream::RegisterLoader(string_1973, CreateNS_bhkNPCollisionObject_Create);
-    NiStream::RegisterLoader(string_1974, CreateNS_bhkPhysicsSystem_Create);
-    NiStream::RegisterLoader(string_1975, CreateNS_bhkRagdollSystem_Create);
-    NiStream::RegisterLoader(string_1976, CreateNS_BSClothExtraData_Create);
+    NiStream::RegisterLoader(str_bhkNPCollisionObject, CreateNS_bhkNPCollisionObject_Create);
+    NiStream::RegisterLoader(str_bhknpCollisionObject, CreateNS_bhkNPCollisionObject_Create);
+    NiStream::RegisterLoader(str_bhkPhysicsSystem, CreateNS_bhkPhysicsSystem_Create);
+    NiStream::RegisterLoader(str_bhkRagdollSystem, CreateNS_bhkRagdollSystem_Create);
+    NiStream::RegisterLoader(str_BSClothExtraData, CreateNS_BSClothExtraData_Create);
 
-    if (!BSTSingletonSDMBase_pinstanceS_90)
-        BSTSingletonSDMBase_pinstanceS_90 = new (BSTSingletonSDMOpStaticBuffer_bhkMultithreadedSystem_QBuffer_cBuffer) bhkMultithreadedSystem();
-    if (!BSTSingletonSDMBase_pinstanceS_351)
-        BSTSingletonSDMBase_pinstanceS_351 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_219) bhkBipedOrientationController();
-    if (!BSTSingletonSDMBase_pinstanceS_53)
-        BSTSingletonSDMBase_pinstanceS_53 = new (BSTSingletonSDMOpStaticBuffer_bhkCollisionFilter_QBuffer_cBuffer) bhkCollisionFilter();
+    if (!BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem)
+        BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem = new (BSTSingletonSDMOpStaticBuffer_bhkMultithreadedSystem_QBuffer_cBuffer) bhkMultithreadedSystem();
+    if (!BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController)
+        BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController = new (BSTSingletonSDMOpStaticBuffer_cBuffer_bhkBipedOrientationController) bhkBipedOrientationController();
+    if (!BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter)
+        BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter = new (BSTSingletonSDMOpStaticBuffer_bhkCollisionFilter_QBuffer_cBuffer) bhkCollisionFilter();
 
     bhkCharacterController::InitSDM();
     bhkCollisionQuery::InitSDM();
     BSConnectPoint::RegisterLoaders();
 
-    if (!BSTSingletonSDMBase_pinstanceS_352)
-        BSTSingletonSDMBase_pinstanceS_352 = new (BSTSingletonSDMOpStaticBuffer_hknpBSShapeCodec_QBuffer_cBuffer) hknpBSShapeCodec();
-    if (!BSTSingletonSDMBase_pinstanceS_67)
-        BSTSingletonSDMBase_pinstanceS_67 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_220) hknpBackfaceCollisionModifier();
+    if (!BSTSingletonSDMBase_pinstanceS_hknpBSShapeCodec)
+        BSTSingletonSDMBase_pinstanceS_hknpBSShapeCodec = new (BSTSingletonSDMOpStaticBuffer_hknpBSShapeCodec_QBuffer_cBuffer) hknpBSShapeCodec();
+    if (!BSTSingletonSDMBase_pinstanceS_hknpBackfaceCollisionModifier)
+        BSTSingletonSDMBase_pinstanceS_hknpBackfaceCollisionModifier = new (BSTSingletonSDMOpStaticBuffer_cBuffer_hknpBackfaceCollisionModifier) hknpBackfaceCollisionModifier();
 
-    pPersistentStreamAlloc_2 = new bhkBlockStreamAllocator<2048>();
-    pStepLocalAlloc_2 = new bhkBlockStreamAllocator<2048>();
+    pPersistentStreamAlloc = new bhkBlockStreamAllocator<2048>();
+    pStepLocalAlloc = new bhkBlockStreamAllocator<2048>();
 
-    bhkWorld_pFilter = BSTSingletonSDMBase_pinstanceS_53;
-    if (pmemSysS_bhkWorld && hkMemoryRouter::getInstancePtr())
-        pmemSysS_bhkWorld->Unk_70();
+    bhkWorld_pFilter = BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
+    if (pmemSysS && hkMemoryRouter::getInstancePtr())
+        pmemSysS->Unk_70();
 
     bhkWorld_uiactionPoolSize = 10;
     bhkWorld_WindActionPoolA.SetSize(bhkWorld_uiactionPoolSize);

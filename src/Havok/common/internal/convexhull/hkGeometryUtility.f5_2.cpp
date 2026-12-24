@@ -8,7 +8,7 @@
 namespace ns_MinBoundingSphereFinder_SimplexBoundingSphere_Expand {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 extern const hkSimdFloat32 epsilon_hkGeometryUtility;
-extern const char string_1410[], string_1411[];
+extern const char str_SphereFinder_SimplexBoundingSphere_Expan[], str_ConvexHull_hkGeometryUtility_cpp[];
 extern const hkSimdFloat32 g_vectorfConstants_18_m128_f32_0, g_vectorfConstants_2_m128_f32_0;
 namespace {
 class MinBoundingSphereFinder {
@@ -95,8 +95,8 @@ void MinBoundingSphereFinder::SimplexBoundingSphere::Expand(const hkVector4f &ne
         {
           char assertBuf[512];
           hkErrStream ostr(assertBuf, sizeof(assertBuf));
-          ostr << string_1410;
-          if (hkError::messageError(0x4c74ccb1, assertBuf, string_1411, 1279))
+          ostr << str_SphereFinder_SimplexBoundingSphere_Expan;
+          if (hkError::messageError(0x4c74ccb1, assertBuf, str_ConvexHull_hkGeometryUtility_cpp, 1279))
             __debugbreak();
         }
         Expand(oldSimplex[b]);
@@ -108,8 +108,8 @@ void MinBoundingSphereFinder::SimplexBoundingSphere::Expand(const hkVector4f &ne
         {
           char assertBuf[512];
           hkErrStream ostr(assertBuf, sizeof(assertBuf));
-          ostr << string_1410;
-          if (hkError::messageError(0x4c74ccb1, assertBuf, string_1411, 1287))
+          ostr << str_SphereFinder_SimplexBoundingSphere_Expan;
+          if (hkError::messageError(0x4c74ccb1, assertBuf, str_ConvexHull_hkGeometryUtility_cpp, 1287))
             __debugbreak();
         }
       }

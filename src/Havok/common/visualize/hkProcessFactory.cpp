@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <windows.h>
 #include <intrin.h>
+#include <stdint.h>
 
 // @f4 0x1419d1020
 namespace ns_hkProcessFactory_getProcessName {
@@ -108,13 +109,13 @@ int hkProcessFactory::getProcessId(char const* name)
 }   // namespace ns_hkProcessFactory_getProcessId
 
 // @f4 0x1419d1110
-namespace ns_hkProcessFactory_createProcess_char_hkArray_hkProcessContext_hkContainerHeapAllocator {
+namespace ns_hkProcessFactory_createProcess_char {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern uint64_t hkProcessFactory_getProcessId(uint64_t, uint64_t);
-extern uint64_t hkProcessFactory_createProcess_int_hkArray_hkProcessContext_hkContainerHeapAllocator(uint64_t, uint32_t, uint64_t);
+extern uint64_t hkProcessFactory_createProcess_int(uint64_t, uint32_t, uint64_t);
 
-uint64_t hkProcessFactory_createProcess_char_hkArray_hkProcessContext_hkContainerHeapAllocator(int64_t argument1,uint64_t argument2,uint64_t argument3)
+uint64_t hkProcessFactory_createProcess_char(int64_t argument1,uint64_t argument2,uint64_t argument3)
 {
   uint64_t value1;
   int value2;
@@ -127,20 +128,20 @@ uint64_t hkProcessFactory_createProcess_char_hkArray_hkProcessContext_hkContaine
     value3 = 0;
   }
   else {
-    value3 = hkProcessFactory_createProcess_int_hkArray_hkProcessContext_hkContainerHeapAllocator((uint64_t)(argument1), (uint32_t)(value2), (uint64_t)(argument3));
+    value3 = hkProcessFactory_createProcess_int((uint64_t)(argument1), (uint32_t)(value2), (uint64_t)(argument3));
   }
   LeaveCriticalSection((void *)(value1));
   return value3;
 }
-}   // namespace ns_hkProcessFactory_createProcess_char_hkArray_hkProcessContext_hkContainerHeapAllocator
+}   // namespace ns_hkProcessFactory_createProcess_char
 
 // @f4 0x1419d1190
-namespace ns_hkProcessFactory_createProcess_int_hkArray_hkProcessContext_hkContainerHeapAllocator {
+namespace ns_hkProcessFactory_createProcess_int {
 typedef uint64_t (*Callback1R)(uint64_t);
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 
-uint64_t hkProcessFactory_createProcess_int_hkArray_hkProcessContext_hkContainerHeapAllocator(int64_t argument1,int argument2,uint64_t argument3)
+uint64_t hkProcessFactory_createProcess_int(int64_t argument1,int argument2,uint64_t argument3)
 {
   uint64_t value1;
   uint64_t value2;
@@ -151,7 +152,7 @@ uint64_t hkProcessFactory_createProcess_int_hkArray_hkProcessContext_hkContainer
   LeaveCriticalSection((void *)(value1));
   return value2;
 }
-}   // namespace ns_hkProcessFactory_createProcess_int_hkArray_hkProcessContext_hkContainerHeapAllocator
+}   // namespace ns_hkProcessFactory_createProcess_int
 
 // @f4 0x1419d1200
 namespace ns_hkProcessFactorycreate {
@@ -181,7 +182,7 @@ struct Item24
     uint8_t unk00[0x18];
 };
 
-void hkStringPtr_ctor_void(Item24* item);
+void hkStringPtr_ctor(Item24* item);
 
 void hkArrayUtil_construct_hkProcessFactory_ProcessIdPair(Item24* items, int count)
 {
@@ -193,7 +194,7 @@ void hkArrayUtil_construct_hkProcessFactory_ProcessIdPair(Item24* items, int cou
     do
     {
         if (current != 0)
-            hkStringPtr_ctor_void(current);
+            hkStringPtr_ctor(current);
         current = (Item24*)((uint8_t*)current + 0x18);
         --remaining;
     } while (remaining != 0);
@@ -223,11 +224,11 @@ void hkArrayUtil_destruct_hkProcessFactory_ProcessIdPair(Table* table, int count
 
 // @f4 0x1419d1310
 namespace ns_hkProcessFactory_ProcessIdPair_ctor {
-void hkStringPtr_ctor_void(void*);
+void hkStringPtr_ctor(void*);
 
 void* hkProcessFactory_ProcessIdPair_ctor(void* apArg1)
 {
-    hkStringPtr_ctor_void(apArg1);
+    hkStringPtr_ctor(apArg1);
     return apArg1;
 }
 }   // namespace ns_hkProcessFactory_ProcessIdPair_ctor
@@ -691,3 +692,18 @@ void Array::hkArray_clearAndDeallocate_hkProcessFactory()
     capacityAndFlags = (int32_t)0x80000000;
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkProcessFactory
+
+// @f4 0x142ae68b0
+namespace ns_init_hkSingletonRegisterhkProcessFactory {
+extern "C" {
+    extern void* hkSingletonInitList_2;
+    extern void* hkSingletonRegisterhkProcessFactory_m_next;
+    extern float hkSingletonRegisterhkProcessFactory;
+}
+
+void init_hkSingletonRegisterhkProcessFactory() {
+    void* temp = hkSingletonInitList_2;
+    hkSingletonRegisterhkProcessFactory_m_next = temp;
+    hkSingletonInitList_2 = (void*)&hkSingletonRegisterhkProcessFactory;
+}
+}   // namespace ns_init_hkSingletonRegisterhkProcessFactory

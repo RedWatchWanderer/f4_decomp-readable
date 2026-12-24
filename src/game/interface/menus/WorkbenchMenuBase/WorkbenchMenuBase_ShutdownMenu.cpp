@@ -26,10 +26,10 @@ extern "C" {
     void BSSoundHandle_Stop(void*);
     void TESFurniture_Activate(void*, void*, void*, int, int);
     int atexit(void (*)());
-    extern BSFixedString strWorkbenchItem3D_WorkbenchMenuBase;
+    extern BSFixedString strWorkbenchItem3D;
     extern BSFixedString BSFixedString_QEmptyString_empty;
     extern unsigned int BSFixedString_QEmptyString_local_static_guard;
-    extern char string_2[];
+    extern char str_empty[];
     extern void atexit_BSFixedString_QEmptyString_empty();
     extern char hCraftingSoundLoop[];
     extern void* pPlayer_2;
@@ -44,7 +44,7 @@ struct InitHelper {
     void run() throw() {
         flags |= 1;
         BSFixedString_QEmptyString_local_static_guard = flags;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit(&atexit_BSFixedString_QEmptyString_empty);
     }
 };
@@ -66,7 +66,7 @@ void WorkbenchMenuBase::ShutdownMenu() // src: PC_PDB_2019 0x140bea810
     VatsEffectControl_Disable(true);
     Inventory3DManager_End3D(&m_3DManager);
 
-    void* pRenderer = Interface3D_Renderer_GetByName(strWorkbenchItem3D_WorkbenchMenuBase);
+    void* pRenderer = Interface3D_Renderer_GetByName(strWorkbenchItem3D);
     if (pRenderer)
     {
         InitHelper init;

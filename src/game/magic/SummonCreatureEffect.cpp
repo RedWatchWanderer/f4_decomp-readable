@@ -15,20 +15,20 @@
 #include <atomic>
 
 // @f4 0x140c85120
-namespace ns_lambda_3917b636_operator_call_SummonCreatureEffect {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_SummonCreatureEffect_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_SummonCreatureEffect(unsigned int* apValue, void** appObject)
+bool SummonCreatureEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_SummonCreatureEffect
+}   // namespace ns_SummonCreatureEffect_lambda_3917b636_operator_call
 
 // @f4 0x140c85170
-namespace ns_lambda_4b841932_operator_call_SummonCreatureEffect {
+namespace ns_SummonCreatureEffect_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -36,29 +36,29 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_SummonCreatureEffect(void* context, ManagedObject* const& object)
+bool SummonCreatureEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_SummonCreatureEffect
+}   // namespace ns_SummonCreatureEffect_lambda_4b841932_operator_call
 
 // @f4 0x140c851c0
 namespace ns_SummonCreatureEffect_ctor {
 void ActiveEffect_ctor(char*);
 extern char SummonCreatureEffect_vftable[];
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
@@ -71,13 +71,13 @@ char* SummonCreatureEffect_ctor(char* arg0)
     *reinterpret_cast<char**>((arg0 + 0xB8)) = 0;
     *reinterpret_cast<uint16_t*>((arg0 + 0xC0)) = static_cast<uint16_t>(0);
     *reinterpret_cast<uint8_t*>((arg0 + 0xC2)) = static_cast<uint8_t>(0);
-    float value2 = NiPoint3_ZERO_2;
+    float value2 = NiPoint3_ZERO;
     *reinterpret_cast<float*>((arg0 + 0x98)) = value2;
     float value3 = NiPoint3_ZERO_y;
     *reinterpret_cast<float*>((arg0 + 0x9C)) = value3;
     float value4 = NiPoint3_ZERO_z;
     *reinterpret_cast<float*>((arg0 + 0xA0)) = value4;
-    float value5 = NiPoint3_ZERO_2;
+    float value5 = NiPoint3_ZERO;
     *reinterpret_cast<float*>((arg0 + 0xA4)) = value5;
     float value6 = NiPoint3_ZERO_y;
     *reinterpret_cast<float*>((arg0 + 0xA8)) = value6;
@@ -157,14 +157,14 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned) throw();
 
 // The thread's current allocation context id.  src: reasoned name
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Switches the thread's allocation context for a scope.  src: reasoned name
 struct AllocationContextScope {
     uint32_t saved;
 
-    AllocationContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AllocationContextScope() { etMemContextS_2 = saved; }
+    AllocationContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~AllocationContextScope() { etMemContextS = saved; }
 };
 
 // src: reasoned name
@@ -241,7 +241,7 @@ struct vc1 {
     virtual void* s1();
 };
 
-extern unsigned char BSTSingletonExplicit_pInstanceS[];
+extern unsigned char BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager[];
 extern unsigned char TaskQueueInterface_pInstance[];
 __int64 BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(__int64, __int64);
 __int64 BGSDynamicPersistenceManager_DemoteReference(__int64, __int64, __int64, int);
@@ -341,7 +341,7 @@ void SummonCreatureEffect_Finish(__int64 a0)
                         v1101 = (__int64)(v1004);
                         v1102 = (__int64)(v1036);
                         Actor_CleanupCommandedActor((__int64)(v1102), (__int64)(v1101));
-                        goto L140c8580f;
+                        goto LocalL;
                     }
                 }
                 v1116 = (__int64)(v1004);
@@ -355,8 +355,8 @@ void SummonCreatureEffect_Finish(__int64 a0)
                 v1148 = (__int64)(v1036);
                 TaskQueueInterface_QueueSet3DNull((__int64)(v1147), (__int64)(v1148));
             }
-            L140c8580f:;
-            v1162 = (__int64)((__int64)(*(__int64*)BSTSingletonExplicit_pInstanceS));
+            LocalL:;
+            v1162 = (__int64)((__int64)(*(__int64*)BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager));
             v1163 = (unsigned int)((unsigned int)0);
             v1164 = (__int64)(v1019);
             v1165 = (__int64)(v1036);
@@ -686,7 +686,7 @@ struct Object7
 
 
 extern int BSUntypedPointerHandle_21_5_hNull;
-extern void* BSTSingletonSDMBase_pinstanceS_15;
+extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 int BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(void*, Object4*);
 void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void*, void*);
 void* ActiveEffect_FinishLoadGame(void*, void*);
@@ -734,7 +734,7 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, void* apL
     if (apThis->mb8 != 0)
     {
         result4 = apThis->mb8->vf50(apLoadGameBuffer);
-        result5 = ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_15, apThis->mb8);
+        result5 = ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, apThis->mb8);
         if (value4 != 0)
         {
             apThis->mc2 = 0;
@@ -820,37 +820,37 @@ void SummonCreatureEffect::HandleEvent(const BSFixedString& event)
 }   // namespace ns_SummonCreatureEffect_HandleEvent
 
 // @f4 0x140c86890
-namespace ns_lambda_ea480e74_ctor {
-void* lambda_ea480e74_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_lambda_ea480e74_ctor
+namespace ns_SummonCreatureEffect_lambda_ea480e74_ctor {
+void* SummonCreatureEffect_lambda_ea480e74_ctor(void** self, void* value) { *self = value; return self; }
+}   // namespace ns_SummonCreatureEffect_lambda_ea480e74_ctor
 
 // @f4 0x140c868a0
-namespace ns_lambda_ea480e74_operator_call {
+namespace ns_SummonCreatureEffect_lambda_ea480e74_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* object);
 
 // Passes the object held in the slot to BSTArray_EquippedItem_BSScrapArrayAllocator_Add and reports success.
-int lambda_ea480e74_operator_call(void** slot)
+int SummonCreatureEffect_lambda_ea480e74_operator_call(void** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_ea480e74_operator_call
+}   // namespace ns_SummonCreatureEffect_lambda_ea480e74_operator_call
 
 // @f4 0x140c868d0
-namespace ns_lambda_be62b537_operator_call {
+namespace ns_SummonCreatureEffect_lambda_be62b537_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_be62b537_operator_call(Target** slot)
+int SummonCreatureEffect_lambda_be62b537_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_be62b537_operator_call
+}   // namespace ns_SummonCreatureEffect_lambda_be62b537_operator_call
 
 // @f4 0x140c868f0
-namespace ns_SummonPlacementEffect_ctor_NiPoint3_ActiveEffectReferenceEffectController {
+namespace ns_SummonPlacementEffect_ctor_NiPoint3 {
 struct PlacementController;
 struct WorldReference;
 
@@ -885,9 +885,9 @@ struct AnimationGraphHolder
 ReferenceEffect* ReferenceEffect_ctor_ReferenceEffectController(ReferenceEffect* effect, PlacementController* controller);
 AnimationGraphHolder* SimpleAnimationGraphManagerHolder_ctor(AnimationGraphHolder* holder);
 
-extern const char SummonPlacementEffect_vftable;
-extern const char SummonPlacementEffect_vftable_2;
-extern const char SummonPlacementEffect_vftable_3;
+extern const char SummonPlacementEffect_vftable_ReferenceEffect;
+extern const char SummonPlacementEffect_vftable_SimpleAnimationGraphManagerHolder;
+extern const char SummonPlacementEffect_vftable_BSTEventSink;
 
 struct PlacementPoint
 {
@@ -912,9 +912,9 @@ struct SummonPlacementEffect
     {
         ReferenceEffect_ctor_ReferenceEffectController(&effect, controller);
         SimpleAnimationGraphManagerHolder_ctor(&animation);
-        effect.dispatch = &SummonPlacementEffect_vftable;
-        animation.dispatch = &SummonPlacementEffect_vftable_2;
-        listenerDispatch = &SummonPlacementEffect_vftable_3;
+        effect.dispatch = &SummonPlacementEffect_vftable_ReferenceEffect;
+        animation.dispatch = &SummonPlacementEffect_vftable_SimpleAnimationGraphManagerHolder;
+        listenerDispatch = &SummonPlacementEffect_vftable_BSTEventSink;
         position.x = point.x;
         position.y = point.y;
         position.z = point.z;
@@ -925,16 +925,16 @@ struct SummonPlacementEffect
         reference = controller->dispatch->getReference(controller);
     }
 
-    SummonPlacementEffect* SummonPlacementEffect_ctor_NiPoint3_ActiveEffectReferenceEffectController(const PlacementPoint& point, PlacementController* controller);
+    SummonPlacementEffect* SummonPlacementEffect_ctor_NiPoint3(const PlacementPoint& point, PlacementController* controller);
 };
 
-SummonPlacementEffect* SummonPlacementEffect::SummonPlacementEffect_ctor_NiPoint3_ActiveEffectReferenceEffectController(const PlacementPoint& point,
+SummonPlacementEffect* SummonPlacementEffect::SummonPlacementEffect_ctor_NiPoint3(const PlacementPoint& point,
                                                           PlacementController* controller)
 {
     this->SummonPlacementEffect::SummonPlacementEffect(point, controller);
     return this;
 }
-}   // namespace ns_SummonPlacementEffect_ctor_NiPoint3_ActiveEffectReferenceEffectController
+}   // namespace ns_SummonPlacementEffect_ctor_NiPoint3
 
 // @f4 0x140c869a0
 namespace ns_SummonPlacementEffect_dtor {
@@ -981,9 +981,9 @@ struct Object4
 
 
 extern unsigned char BSTEventSink_BSAnimationGraphEvent_vftable[];
-extern unsigned char SummonPlacementEffect_vftable[];
-extern unsigned char SummonPlacementEffect_vftable_2[];
-extern unsigned char SummonPlacementEffect_vftable_3[];
+extern unsigned char SummonPlacementEffect_vftable_ReferenceEffect[];
+extern unsigned char SummonPlacementEffect_vftable_SimpleAnimationGraphManagerHolder[];
+extern unsigned char SummonPlacementEffect_vftable_BSTEventSink[];
 extern void* TaskQueueInterface_pInstance;
 extern void* pIOManager_2;
 void* IAnimationGraphManagerHolder_ClearAnimationGraphManager(Object2*);
@@ -994,10 +994,10 @@ void* IOManager_TryCancelTask(void*, void*, int);
 
 void SummonPlacementEffect_dtor(SummonPlacementEffect* apThis)
 {
-    apThis->m0 = SummonPlacementEffect_vftable;
+    apThis->m0 = SummonPlacementEffect_vftable_ReferenceEffect;
     Object2* sub = (Object2*)&apThis->m48;
-    sub->m0 = SummonPlacementEffect_vftable_2;
-    sub->m18 = SummonPlacementEffect_vftable_3;
+    sub->m0 = SummonPlacementEffect_vftable_SimpleAnimationGraphManagerHolder;
+    sub->m18 = SummonPlacementEffect_vftable_BSTEventSink;
     IAnimationGraphManagerHolder_ClearAnimationGraphManager(sub);
     if (apThis->m80 != 0)
     {
@@ -1108,15 +1108,15 @@ namespace ns_SummonPlacementEffect_Update {
 // addr: 0x140c86b40
 // src: Fallout 4 PC_PDB_2019 0x140c86b40 (SummonPlacementEffect::Update)
 
-struct BSHandleRefObject_140c86b40 {
+struct LocalBSHandleRefObject {
     virtual void V00();
     virtual void DeleteThis();
     volatile long m_uiRefCount;
 };
 
-struct TESObjectREFR_140c86b40 {
+struct LocalTESObjectREFR {
     char pad00[0x20];
-    BSHandleRefObject_140c86b40 handleRef;
+    LocalBSHandleRefObject handleRef;
 };
 
 struct BSAnimationUpdateData {
@@ -1134,7 +1134,7 @@ struct BSAnimationUpdateData {
     bool bFlag5;
 };
 
-struct SummonPlacementEffect_140c86b40 {
+struct LocalSummonPlacementEffect {
     void* vtbl;
     char pad08[8];
     float fLifetime;
@@ -1148,18 +1148,18 @@ struct SummonPlacementEffect_140c86b40 {
 };
 
 // SummonPlacementEffect::CheckArtReady
-bool SummonPlacementEffect_CheckArtReady(SummonPlacementEffect_140c86b40* self) throw();
+bool SummonPlacementEffect_CheckArtReady(LocalSummonPlacementEffect* self) throw();
 // BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t& handle, TESObjectREFR_140c86b40*& out) throw();
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t& handle, LocalTESObjectREFR*& out) throw();
 // IAnimationGraphManagerHolder::UpdateAnimationGraphManager
 bool IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateData(void* holder, const BSAnimationUpdateData& arUpdateData) throw();
 
 // SummonPlacementEffect::Update
-bool SummonPlacementEffect_Update(SummonPlacementEffect_140c86b40* self, float afTimeDelta) {
+bool SummonPlacementEffect_Update(LocalSummonPlacementEffect* self, float afTimeDelta) {
     bool result = true;
     if (SummonPlacementEffect_CheckArtReady(self)) {
         self->fAge += afTimeDelta;
-        TESObjectREFR_140c86b40* sptarget = 0;
+        LocalTESObjectREFR* sptarget = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->hTarget, sptarget);
         BSAnimationUpdateData updateData;
         updateData.fTime = afTimeDelta;
@@ -1178,7 +1178,7 @@ bool SummonPlacementEffect_Update(SummonPlacementEffect_140c86b40* self, float a
             result = false;
         }
         if (sptarget) {
-            BSHandleRefObject_140c86b40* ref = &sptarget->handleRef;
+            LocalBSHandleRefObject* ref = &sptarget->handleRef;
             if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0) {
                 ref->DeleteThis();
             }
@@ -1349,7 +1349,7 @@ public:
     uint32_t m_flags;       // 360
 };
 
-extern BGSSaveLoadGame* pSaveLoadGame_2;  // the save/load manager
+extern BGSSaveLoadGame* pSaveLoadGame;  // the save/load manager
 
 // src: PC_PDB_2019
 class IAnimationStreamWrite
@@ -1485,7 +1485,7 @@ void SummonPlacementEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
         apSaveGameBuffer->Write(ucversion);
         const uint32_t uistart = apSaveGameBuffer->StartVariableSizedValue();
         const uint32_t uiposition = apSaveGameBuffer->m_size;
-        SaveAnimationGraphManager(*saveStream, pSaveLoadGame_2->GetSaveAnimationGraphs());
+        SaveAnimationGraphManager(*saveStream, pSaveLoadGame->GetSaveAnimationGraphs());
         apSaveGameBuffer->SaveVariableSizedValue(apSaveGameBuffer->m_size - uiposition, uistart);
         saveStream->AnimationStreamSaveGame::~AnimationStreamSaveGame();
     }
@@ -1634,7 +1634,7 @@ public:
 };
 }
 
-extern "C" BSModelDB::DBType* BSTSingletonSDMBase_pinstanceS_4;
+extern "C" BSModelDB::DBType* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 namespace BSResource {
 template <class EntryT, class DB>
@@ -1643,7 +1643,7 @@ public:
     RHandleType() : entry(0) {}
     ~RHandleType() throw() {
         if (entry != 0) {
-            BSTSingletonSDMBase_pinstanceS_4->ReleaseEntry(entry);
+            BSTSingletonSDMBase_pinstanceS_BSModelDB->ReleaseEntry(entry);
         }
     }
     EntryT* entry;
@@ -1768,7 +1768,7 @@ void* BGSLoadFormData_ctor(void*);
 void* BGSLoadGameBuffer_ctor(void*);
 void* BGSLoadGameBuffer_dtor(void*);
 void* BGSLoadGameSubBuffer_CreateLoadFormData(Object2*, void*, int);
-unsigned char IAnimationGraphManagerHolder_LoadAnimationGraphManager_IAnimationStreamRead(void*, void*);
+unsigned char IAnimationGraphManagerHolder_LoadAnimationGraphManager(void*, void*);
 void* TESObjectREFR_LoadControllerManager(void*, void*, float);
 void* AnimationStreamLoadGame_dtor(void*);
 void* NiControllerManager_GetNiControllerManager(void*);
@@ -1791,7 +1791,7 @@ void SummonPlacementEffect_FinishLoadGame(SummonPlacementEffect* apThis, void* a
 
         loadStream.m0 = AnimationStreamLoadGame_vftable;
         loadStream.m8 = &lfb;
-        if (!IAnimationGraphManagerHolder_LoadAnimationGraphManager_IAnimationStreamRead((uint8_t*)apThis + 0x48, &loadStream))
+        if (!IAnimationGraphManagerHolder_LoadAnimationGraphManager((uint8_t*)apThis + 0x48, &loadStream))
         {
             Object3* artObject3D = apThis->m80;
             if (artObject3D != 0)
@@ -2086,46 +2086,46 @@ void AttachPlacementVisual(NodeOwner* owner, void* target) {
 }   // namespace ns_AttachPlacementVisual
 
 // @f4 0x140c873b0
-namespace ns_lambda_b22b85ad_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_SummonCreatureEffect_lambda_b22b85ad_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_b22b85ad_operator_call(unsigned int* apValue, void** appObject)
+bool SummonCreatureEffect_lambda_b22b85ad_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_b22b85ad_operator_call
+}   // namespace ns_SummonCreatureEffect_lambda_b22b85ad_operator_call
 
 // @f4 0x140c87430
-namespace ns_lambda_edbebc45_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_SummonCreatureEffect_lambda_edbebc45_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_edbebc45_operator_call(unsigned int* apValue, void** appObject)
+bool SummonCreatureEffect_lambda_edbebc45_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_edbebc45_operator_call
+}   // namespace ns_SummonCreatureEffect_lambda_edbebc45_operator_call
 
 // @f4 0x140c874b0
-namespace ns_lambda_d42c98c6_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_SummonCreatureEffect_lambda_d42c98c6_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_d42c98c6_operator_call(unsigned int* apValue, void** appObject)
+bool SummonCreatureEffect_lambda_d42c98c6_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_d42c98c6_operator_call
+}   // namespace ns_SummonCreatureEffect_lambda_d42c98c6_operator_call
 
 // @f4 0x140c87540
-namespace ns_lambda_754e3c5e_operator_call {
+namespace ns_SummonCreatureEffect_lambda_754e3c5e_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2133,26 +2133,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_754e3c5e_operator_call(void* context, ManagedObject* const& object)
+bool SummonCreatureEffect_lambda_754e3c5e_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_754e3c5e_operator_call
+}   // namespace ns_SummonCreatureEffect_lambda_754e3c5e_operator_call
 
 // @f4 0x140c87590
-namespace ns_lambda_754e3c5e_helper_func_cdecl {
+namespace ns_SummonCreatureEffect_lambda_754e3c5e_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2160,51 +2160,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_754e3c5e_helper_func_cdecl(ManagedObject* const& object)
+bool SummonCreatureEffect_lambda_754e3c5e_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_754e3c5e_helper_func_cdecl
+}   // namespace ns_SummonCreatureEffect_lambda_754e3c5e_helper_func_cdecl
 
 // @f4 0x140c87610
-namespace ns_lambda_f69d6173_operator_call {
+namespace ns_SummonCreatureEffect_lambda_f69d6173_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_f69d6173_operator_call(void*, void** handle)
+bool SummonCreatureEffect_lambda_f69d6173_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_f69d6173_operator_call
+}   // namespace ns_SummonCreatureEffect_lambda_f69d6173_operator_call
 
 // @f4 0x140c87630
-namespace ns_lambda_f69d6173_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_SummonCreatureEffect_lambda_f69d6173_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_f69d6173_helper_func_cdecl(void* apArg)
+bool SummonCreatureEffect_lambda_f69d6173_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_f69d6173_helper_func_cdecl
+}   // namespace ns_SummonCreatureEffect_lambda_f69d6173_helper_func_cdecl
 
 // @f4 0x140c87660
-namespace ns_lambda_71689667_operator_call {
+namespace ns_SummonCreatureEffect_lambda_71689667_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2212,26 +2212,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_71689667_operator_call(void* context, ManagedObject* const& object)
+bool SummonCreatureEffect_lambda_71689667_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_71689667_operator_call
+}   // namespace ns_SummonCreatureEffect_lambda_71689667_operator_call
 
 // @f4 0x140c876b0
-namespace ns_lambda_71689667_helper_func_cdecl {
+namespace ns_SummonCreatureEffect_lambda_71689667_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2239,26 +2239,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_71689667_helper_func_cdecl(ManagedObject* const& object)
+bool SummonCreatureEffect_lambda_71689667_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_71689667_helper_func_cdecl
+}   // namespace ns_SummonCreatureEffect_lambda_71689667_helper_func_cdecl
 
 // @f4 0x140c87790
-namespace ns_lambda_11ed4f80_operator_call {
+namespace ns_SummonCreatureEffect_lambda_11ed4f80_operator_call {
 // BSTArray<EquippedItem, BSScrapArrayAllocator>::Add (callee of this comparer).
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* array, const void* item);
 
@@ -2280,7 +2280,7 @@ struct ComparableItem {
 };
 
 // Form-type comparer for equipped items.  // src: PDB 1.10.155
-__int64 lambda_11ed4f80_operator_call(const ComparableItem* a1, const ComparableItem* a2)
+__int64 SummonCreatureEffect_lambda_11ed4f80_operator_call(const ComparableItem* a1, const ComparableItem* a2)
 {
     const ComparableForm* form1 = a1->pObject;
     const ComparableForm* form2 = a2->pObject;
@@ -2288,22 +2288,22 @@ __int64 lambda_11ed4f80_operator_call(const ComparableItem* a1, const Comparable
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(a1->pInstanceData->pArray, a2);
     return 1;
 }
-}   // namespace ns_lambda_11ed4f80_operator_call
+}   // namespace ns_SummonCreatureEffect_lambda_11ed4f80_operator_call
 
 // @f4 0x140c877d0
-namespace ns_lambda_6909323b_operator_call {
+namespace ns_SummonCreatureEffect_lambda_6909323b_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_6909323b_operator_call(void* apArg1)
+int SummonCreatureEffect_lambda_6909323b_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_6909323b_operator_call
+}   // namespace ns_SummonCreatureEffect_lambda_6909323b_operator_call
 
 // @f4 0x140c87810
-namespace ns_lambda_2a6320d0_operator_call {
+namespace ns_SummonCreatureEffect_lambda_2a6320d0_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -2333,11 +2333,11 @@ struct Functor
     }
 };
 
-uint32_t lambda_2a6320d0_operator_call(Functor* self, Form** form)
+uint32_t SummonCreatureEffect_lambda_2a6320d0_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_2a6320d0_operator_call
+}   // namespace ns_SummonCreatureEffect_lambda_2a6320d0_operator_call
 
 // @f4 0x140c87850
 namespace ns_ConcreteTempEffectFactory_SummonPlacementEffect_11_ctor {
@@ -2355,21 +2355,21 @@ void** ConcreteTempEffectFactory_SummonPlacementEffect_11_ctor(void** object)
 }   // namespace ns_ConcreteTempEffectFactory_SummonPlacementEffect_11_ctor
 
 // @f4 0x140c878c0
-namespace ns_SummonPlacementEffect_ctor_void {
+namespace ns_SummonPlacementEffect_ctor_SummonCreatureEffect {
 void SimpleAnimationGraphManagerHolder_ctor(char*);
-void ReferenceEffect_ctor_void(char*);
-extern char SummonPlacementEffect_vftable[];
-extern char SummonPlacementEffect_vftable_2[];
-extern char SummonPlacementEffect_vftable_3[];
+void ReferenceEffect_ctor(char*);
+extern char SummonPlacementEffect_vftable_ReferenceEffect[];
+extern char SummonPlacementEffect_vftable_SimpleAnimationGraphManagerHolder[];
+extern char SummonPlacementEffect_vftable_BSTEventSink[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* SummonPlacementEffect_ctor_void(char* arg0)
+char* SummonPlacementEffect_ctor_SummonCreatureEffect(char* arg0)
 {
-    ReferenceEffect_ctor_void(arg0);
+    ReferenceEffect_ctor(arg0);
     SimpleAnimationGraphManagerHolder_ctor((arg0 + 0x48));
-    *reinterpret_cast<char**>(arg0) = SummonPlacementEffect_vftable;
-    *reinterpret_cast<char**>((arg0 + 0x48)) = SummonPlacementEffect_vftable_2;
-    *reinterpret_cast<char**>((arg0 + 0x60)) = SummonPlacementEffect_vftable_3;
+    *reinterpret_cast<char**>(arg0) = SummonPlacementEffect_vftable_ReferenceEffect;
+    *reinterpret_cast<char**>((arg0 + 0x48)) = SummonPlacementEffect_vftable_SimpleAnimationGraphManagerHolder;
+    *reinterpret_cast<char**>((arg0 + 0x60)) = SummonPlacementEffect_vftable_BSTEventSink;
     *reinterpret_cast<char**>((arg0 + 0x68)) = 0;
     *reinterpret_cast<char**>((arg0 + 0x80)) = 0;
     *reinterpret_cast<char**>((arg0 + 0x88)) = 0;
@@ -2377,7 +2377,7 @@ char* SummonPlacementEffect_ctor_void(char* arg0)
     *reinterpret_cast<uint8_t*>((arg0 + 0x98)) = static_cast<uint8_t>(0);
     return arg0;
 }
-}   // namespace ns_SummonPlacementEffect_ctor_void
+}   // namespace ns_SummonPlacementEffect_ctor_SummonCreatureEffect
 
 // @f4 0x140c87930
 namespace ns_ConcreteTempEffectFactory_SummonPlacementEffect_11_dtor {
@@ -2670,7 +2670,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
-extern SummonPlacementEffect* SummonPlacementEffect_ctor_void(void* storage);
+extern SummonPlacementEffect* SummonPlacementEffect_ctor_SummonCreatureEffect(void* storage);
 
 template <class Effect, TEMP_EFFECT_TYPE Type>
 class ConcreteTempEffectFactory;
@@ -2693,7 +2693,7 @@ SummonPlacementEffect* ConcreteTempEffectFactory<SummonPlacementEffect, static_c
     const size_t objectSize = 0xa0;
     void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
     if (storage) {
-        return SummonPlacementEffect_ctor_void(storage);
+        return SummonPlacementEffect_ctor_SummonCreatureEffect(storage);
     }
     return nullptr;
 }
@@ -2882,73 +2882,73 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SummonCreatureEffect
 
 // @f4 0x142a98cb0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SummonCreatureEffect {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SummonCreatureEffect();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SummonCreatureEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SummonCreatureEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SummonCreatureEffect
 
 // @f4 0x142a98cc0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SummonCreatureEffect {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SummonCreatureEffect();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SummonCreatureEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SummonCreatureEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SummonCreatureEffect
 
 // @f4 0x142a98cd0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SummonCreatureEffect {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SummonCreatureEffect();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SummonCreatureEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SummonCreatureEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SummonCreatureEffect
 
 // @f4 0x142a98ce0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SummonCreatureEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SummonCreatureEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SummonCreatureEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SummonCreatureEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SummonCreatureEffect
 
 // @f4 0x142a98cf0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_5 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_5();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SummonCreatureEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SummonCreatureEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SummonCreatureEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SummonCreatureEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SummonCreatureEffect
 
 // @f4 0x142a98d00
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_6 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_6();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SummonCreatureEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SummonCreatureEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_6()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SummonCreatureEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_6);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SummonCreatureEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SummonCreatureEffect
 
 // @f4 0x142a98d10
 namespace ns_init_SummonPlacementEffect_ms_RTTI {
@@ -2991,11 +2991,11 @@ void init_DEG_1_SummonCreatureEffect()
 // @f4 0x142a98d70
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SummonCreatureEffect {
 extern unsigned char EmptyIdentifierSC_SummonCreatureEffect[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_SummonCreatureEffect()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_SummonCreatureEffect, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SummonCreatureEffect, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SummonCreatureEffect
 
@@ -3143,12 +3143,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -3160,58 +3160,58 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SummonCreatureEffect
 
 // @f4 0x142bd6290
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SummonCreatureEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SummonCreatureEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SummonCreatureEffect
 
 // @f4 0x142bd62a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SummonCreatureEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SummonCreatureEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SummonCreatureEffect
 
 // @f4 0x142bd62b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SummonCreatureEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SummonCreatureEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SummonCreatureEffect
 
 // @f4 0x142bd62c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SummonCreatureEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SummonCreatureEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SummonCreatureEffect
 
 // @f4 0x142bd62d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SummonCreatureEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SummonCreatureEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SummonCreatureEffect
 
 // @f4 0x142bd62e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SummonCreatureEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SummonCreatureEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SummonCreatureEffect_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SummonCreatureEffect
 
 // @f4 0x142bd62f0
 namespace ns_atexit_PlaceActorTagC {

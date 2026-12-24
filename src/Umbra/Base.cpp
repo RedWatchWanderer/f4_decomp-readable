@@ -135,7 +135,7 @@ IntBounds* BoundsBuilder::Umbra_Base_newArray_Umbra_RuntimeTomeGenerator_Externa
 }   // namespace ns_Umbra_Base_newArray_Umbra_RuntimeTomeGenerator_ExternalPortal
 
 // @f4 0x1428e4b50
-namespace ns_Umbra_Base_newArray {
+namespace ns_Umbra_Base_newArray_FifoEntry {
 inline void* operator new(size_t, void* where) throw() { return where; }
 struct Bound
 {
@@ -165,7 +165,7 @@ Bound* Umbra_Base_newArray(void* unused, Block* block, int count)
         new (&bounds[i]) Bound();
     return bounds;
 }
-}   // namespace ns_Umbra_Base_newArray
+}   // namespace ns_Umbra_Base_newArray_FifoEntry
 
 // @f4 0x1428e4bb0
 namespace ns_Umbra_Base_newArray_Umbra_RuntimeTomeGenerator_GeneratorTile {
@@ -232,7 +232,7 @@ void* StoreReturnTail::Apply(void* target, int value)
 }   // namespace ns_Umbra_Base_newArray_Umbra_RuntimeStructBuilder_HeapBlock
 
 // @f4 0x1428e4c10
-namespace ns_Umbra_Base_newArray_2 {
+namespace ns_Umbra_Base_newArray_KDSplit {
 // Stores the given value into the object and returns the field at +0x10.
 // src: reasoned name
 
@@ -251,7 +251,7 @@ void* StoreReturnTail::Apply(void* target, int value)
     *reinterpret_cast<int*>(base) = value;
     return base + 16;
 }
-}   // namespace ns_Umbra_Base_newArray_2
+}   // namespace ns_Umbra_Base_newArray_KDSplit
 
 // @f4 0x1428e4c20
 namespace ns_Umbra_Base_newArray_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_Node {

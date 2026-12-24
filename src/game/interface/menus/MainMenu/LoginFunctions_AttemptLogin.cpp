@@ -39,7 +39,7 @@ namespace BSPlatform
     };
 }
 
-extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;
+extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern BSString LoginFunctions_strLastUsername;
 extern BSString LoginFunctions_strLastPassword;
 extern unsigned int LoginFunctions_iAuthResult;
@@ -56,8 +56,8 @@ namespace LoginFunctions
         if (!astrUsername || !*astrUsername || !astrPassword || !*astrPassword)
             return false;
 
-        BSTSingletonSDMBase_pinstanceS_256->Logout();
-        const uint64_t uiRequest = BSTSingletonSDMBase_pinstanceS_256->LoginAsync(
+        BSTSingletonSDMBase_pinstanceS_BSPlatform->Logout();
+        const uint64_t uiRequest = BSTSingletonSDMBase_pinstanceS_BSPlatform->LoginAsync(
             astrUsername, astrPassword, LoginCallback);
 
         {

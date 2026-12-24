@@ -81,8 +81,8 @@ extern float fQuestScriptDelayTime_uValue_str;
 // Sets the thread's memory context for a scope and restores it on exit.
 struct MemoryContextScope {
     uint32_t uiPrevious;
-    explicit MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    explicit MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 };
 
 void Script::InitItem(TESForm* apOwner)
@@ -91,8 +91,8 @@ void Script::InitItem(TESForm* apOwner)
         return;
 
     // src: PC_PDB_2019 Script::InitItem function statics iquestScriptCount and fdelayTimes
-    static int iquestScriptCount_TESScript;
-    static float fdelayTimes_TESScript[8];
+    static int iquestScriptCount;
+    static float fdelayTimes[8];
     MemoryContextScope memContext(0x14);
 
     if (pParentQuest) {
@@ -149,14 +149,14 @@ void Script::InitItem(TESForm* apOwner)
     if (m_header.bIsQuestScript) {
         float fDelay = fQuestScriptDelayTime_uValue_str;
         if (fDelay > 0.0f) {
-            if (iquestScriptCount_TESScript == 0) {
+            if (iquestScriptCount == 0) {
                 float fTime = fDelay;
                 for (int j = 0; j < 8; ++j) {
                     fTime = fTime / 2.0f;
-                    fdelayTimes_TESScript[j] = fTime;
+                    fdelayTimes[j] = fTime;
                 }
             }
-            int iMask = iquestScriptCount_TESScript & 0xff;
+            int iMask = iquestScriptCount & 0xff;
             int k = 0;
             if (pParentQuest && pParentQuest->fQuestDelayTime > 0.0f) {
                 fQuestScriptDelay = 0.0f;
@@ -165,12 +165,12 @@ void Script::InitItem(TESForm* apOwner)
             } else {
                 while (iMask) {
                     if (iMask & 1)
-                        fQuestScriptDelay += fdelayTimes_TESScript[k];
+                        fQuestScriptDelay += fdelayTimes[k];
                     ++k;
                     iMask >>= 1;
                 }
             }
-            ++iquestScriptCount_TESScript;
+            ++iquestScriptCount;
         }
     }
     if (apOwner->cFormType == kFormTypeQuest)

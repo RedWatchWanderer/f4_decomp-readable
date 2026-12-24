@@ -1,449 +1,14 @@
 // Functions of shared/pathfinding/navmeshinfo/NavMeshInfoMap in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include <intrin.h>
 #include "BSTArray.h"
 #include <new>
 #include "BSSpinLock.h"
-#include "NiPoint3.h"
+#include <intrin.h>
+#include "MemoryManager.h"
 #include "TESForm.h"
-
-// @f4 0x14074d9b0
-namespace ns_NavMeshInfoMap_ctor {
-// A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
-// (CommonLibF4: the form type at +1A)
-class TESForm {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESForm();
-    virtual ~TESForm();
-    // src: PC_PDB_2019 (bound name)
-    void SetInitialized(bool initialized);
-    uint8_t pad08[0x12];
-    uint8_t formType;   // +1A
-    uint8_t pad1B[5];
-};
-// A form with bounds.  src: PC_PDB_2019 (class name)
-class TESBoundObject : public TESForm {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundObject();
-    virtual ~TESBoundObject();
-    uint8_t pad20[0x48];
-};
-// A form with bounds and animations.  src: PC_PDB_2019 (class name)
-class TESBoundAnimObject : public TESBoundObject {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundAnimObject();
-    virtual ~TESBoundAnimObject();
-};
-// The base of the forms' parts.  src: PC_PDB_2019 (class name)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-// A string from the string tables.  src: PC_PDB_2019 (class name)
-class BGSLocalizedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSLocalizedString();
-    ~BGSLocalizedString();
-    const char* data;
-};
-// A form's name.  src: PC_PDB_2019 (class name and field name)
-class TESFullName : public BaseFormComponent {
-public:
-    virtual ~TESFullName();
-    BGSLocalizedString fullName;   // +08
-};
-// A form's model with material swaps.  src: PC_PDB_2019 (class name)
-class BGSModelMaterialSwap : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSModelMaterialSwap();
-    virtual ~BGSModelMaterialSwap();
-    uint8_t pad08[0x38];
-};
-// A form that spells can target.  src: PC_PDB_2019 (class name)
-class TESMagicTargetForm {
-};
-// A form that can be destroyed.  src: PC_PDB_2019 (class name)
-class BGSDestructibleObjectForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSDestructibleObjectForm();
-    virtual ~BGSDestructibleObjectForm();
-    void* data;
-};
-// A form that opens and closes.  src: PC_PDB_2019 (class name)
-class BGSOpenCloseForm {
-public:
-    virtual ~BGSOpenCloseForm();
-};
-// The keyword lookups of a form.  src: PC_PDB_2019 (class name)
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
-// A form with keywords.  src: PC_PDB_2019 (class name)
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSKeywordForm();
-    virtual ~BGSKeywordForm();
-    uint8_t pad10[0x10];
-};
-// A form's property sheet.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class BGSPropertySheet : public BaseFormComponent {
-public:
-    BGSPropertySheet() : properties(0) {}
-    virtual ~BGSPropertySheet();
-    void* properties;   // +08
-};
-// A form's forced location reference type.  src: PC_PDB_2019 (class name)
-class BGSForcedLocRefType : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSForcedLocRefType();
-    virtual ~BGSForcedLocRefType();
-    void* forcedType;
-};
-// A form's terminal.  src: PC_PDB_2019 (class name)
-class BGSNativeTerminalForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSNativeTerminalForm();
-    virtual ~BGSNativeTerminalForm();
-    void* terminal;
-};
-
-// A form the navmesh can be cut by.  src: PC_PDB_2019 (class name); layout src: reasoned (one pointer, cleared)
-class BGSNavmeshableObject {
-public:
-    BGSNavmeshableObject() : data(0) {}
-    void* data;
-};
-
-// A lock that many readers or one writer can hold.  src: PC_PDB_2019 (class name); layout src: reasoned
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BSReadWriteLock();
-    volatile uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
-// A hash map with open chains in one block. Each map type has its own end mark.  src: modding community (Buffout 4
-// PDB, name); layout src: reasoned
-template <uint32_t* Sentinel>
-struct BSTHashMap {
-    BSTHashMap() : capacity(0), free(0), lastFree(0), sentinel(Sentinel), entries(0) {}
-    uint64_t unknown00;
-    uint32_t unknown08;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t lastFree;
-    uint32_t* sentinel;
-    uint64_t unknown20;
-    void* entries;
-};
-// The end marks of the two maps (0xDEADBEEF).  src: reasoned
-extern uint32_t BSTScatterTableKernel_deadbeef_151;
-extern uint32_t BSTScatterTableKernel_deadbeef_152;
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-// A BSTArray on the heap.  src: PC_PDB_2019 (class name BSTArray)
-struct NavMeshArray {
-    NavMeshArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-// The navmesh information of a world, seen from the pathing code.  src: PC_PDB_2019 (class name); size src: reasoned
-class BSNavmeshInfoMap {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BSNavmeshInfoMap();
-    virtual ~BSNavmeshInfoMap();
-    uint8_t pad08[0x8];
-};
-// The paths between navmeshes worked out in advance.  src: PC_PDB_2019 (class name); size src: reasoned
-class PrecomputedNavmeshInfoPathMap {
-public:
-    // src: PC_PDB_2019 (bound name)
-    PrecomputedNavmeshInfoPathMap();
-    uint8_t pad00[0x48];
-};
-
-// The navmesh information of a world.  src: PC_PDB_2019 (class name, field names)
-class NavMeshInfoMap : public TESForm, public BSNavmeshInfoMap, public PrecomputedNavmeshInfoPathMap {
-public:
-    // src: PC_PDB_2019 (bound name)
-    NavMeshInfoMap();
-    virtual ~NavMeshInfoMap();
-    bool bUpdateAll;
-    NavMeshArray StaleNavmeshInfos;
-    BSTHashMap<&BSTScatterTableKernel_deadbeef_151> InfoMap;
-    BSTHashMap<&BSTScatterTableKernel_deadbeef_152> CKNavMeshInfoMap;
-    BSReadWriteLock MapLock;
-    bool bInit;
-};
-
-NavMeshInfoMap::NavMeshInfoMap() : bUpdateAll(false), bInit(false)
-{
-    formType = 0x3e;
-}
-}   // namespace ns_NavMeshInfoMap_ctor
-
-// @f4 0x14074e430
-namespace ns_NavMeshInfoMap_FixupNumericIDs {
-extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-extern __declspec(thread) unsigned etMemContextS_2;
-
-struct MemoryContext {
-    unsigned previous;
-    __forceinline MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 73; }
-    __forceinline ~MemoryContext() { etMemContextS_2 = previous; }
-};
-
-struct ScrapFunctor {
-    const void* const* vtable;
-    void* allocator;
-};
-
-class BSScrapArrayAllocator {
-public:
-    void Deallocate();
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-};
-
-extern void BSTArrayBase_ctor(BSTArrayBase* self);
-extern void BSTArrayBase_dtor(BSTArrayBase* self);
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase* self, void* functor, unsigned reserve, unsigned itemSize);
-extern void BSNavmeshInfo_FixupNumericIDs(void* info, class BSPathingNumericIDVisitor& visitor);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned& crc, unsigned data, unsigned init);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned& crc, unsigned __int64 data, unsigned init);
-class NavMeshInfo;
-extern bool BSTScatterTableKernel_SetAt_NavMeshInfoMap(void* self, void* table, unsigned hash, unsigned const& key, NavMeshInfo* const& value, void* handler);
-extern void BSTScatterTableBase_Rehash_NavMeshInfoMap(void* self);
-extern bool BSTScatterTableKernel_SetAt_NavMeshInfoMap_2(void* self, void* table, unsigned hash, unsigned __int64 const& key, void* const& value, void* handler);
-extern void BSTScatterTableBase_Rehash_NavMeshInfoMap_2(void* self);
-
-class BSPathingNumericIDVisitor {
-public:
-    virtual void Unknown00();
-    virtual void GetNewID(unsigned& id);
-};
-
-template <class T>
-struct ScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-    __forceinline ScrapArray() {
-        allocator = 0;
-        data = 0;
-        capacity = 0;
-        BSTArrayBase_ctor(this);
-        size = 0;
-        ScrapFunctor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        functor.allocator = this;
-        BSTArrayBase_InitialReserve(this, &functor, 64, sizeof(T));
-    }
-    __forceinline ~ScrapArray() {
-        if (data) {
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-    }
-    __forceinline void Push(const T& value) {
-        ScrapFunctor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), capacity, sizeof(T));
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != 0xffffffff) {
-            new (&static_cast<T*>(data)[index]) T(value);
-        }
-    }
-};
-
-template <class K>
-struct Entry {
-    K key;
-    void* value;
-    Entry* next;
-};
-
-template <class K>
-struct Table {
-    unsigned flags, capacity, freeCount, lastFree;
-    Entry<K>* sentinel;
-    void* allocator;
-    Entry<K>* entries;
-};
-
-struct NoOp {};
-
-class NavMeshInfoMap {
-public:
-    char pad[0xa0];
-    Table<unsigned> InfoMap;
-    char pad2[0xd0 - 0xa0 - sizeof(Table<unsigned>)];
-    Table<unsigned __int64> CKNavMeshInfoMap;
-    void FixupNumericIDs(BSPathingNumericIDVisitor& arVisitor);
-};
-
-template <class K>
-__forceinline bool IsEmpty(const Entry<K>* cur, const Entry<K>* end) {
-    return cur < end && cur->next == 0;
-}
-
-template <class K>
-__forceinline Entry<K>* End(Table<K>& t) {
-    return t.entries ? t.entries + t.capacity : 0;
-}
-
-__forceinline unsigned Hash(unsigned key) {
-    unsigned crc;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(crc, key, 0);
-    return crc;
-}
-__forceinline unsigned Hash(unsigned __int64 key) {
-    unsigned crc;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(crc, key, 0);
-    return crc;
-}
-
-// Erases the entry at the cursor and returns the cursor of the next used entry.
-template <class K>
-__forceinline Entry<K>* Erase(Table<K>& t, Entry<K>* cur, Entry<K>* end) {
-    Entry<K>* e = cur;
-    if (e) {
-        Entry<K>* n = e->next;
-        if (n) {
-            Entry<K>* freed;
-            if (n == t.sentinel) {
-                Entry<K>* b = t.entries + ((t.capacity - 1) & Hash(e->key));
-                if (b != e) {
-                    Entry<K>* p = b;
-                    while (p->next != e)
-                        p = p->next;
-                    p->next = t.sentinel;
-                }
-                freed = e;
-                ++cur;
-            } else {
-                e->key = n->key;
-                e->value = n->value;
-                e->next = n->next;
-                freed = n;
-                if (n < e)
-                    ++cur;
-            }
-            freed->next = 0;
-            ++t.freeCount;
-        }
-        while (IsEmpty(cur, end))
-            ++cur;
-    }
-    return cur;
-}
-
-__forceinline void SetAt(Table<unsigned>& t, unsigned hash, const unsigned& key, NavMeshInfo* const& value) {
-    NoOp handler;
-    while (!BSTScatterTableKernel_SetAt_NavMeshInfoMap(&t, t.entries, hash, key, value, &handler))
-        BSTScatterTableBase_Rehash_NavMeshInfoMap(&t);
-}
-__forceinline void SetAt(Table<unsigned __int64>& t, unsigned hash, const unsigned __int64& key, void* const& value) {
-    NoOp handler;
-    while (!BSTScatterTableKernel_SetAt_NavMeshInfoMap_2(&t, t.entries, hash, key, value, &handler))
-        BSTScatterTableBase_Rehash_NavMeshInfoMap_2(&t);
-}
-
-// src: PC_PDB_2019 0x14074e430
-void NavMeshInfoMap::FixupNumericIDs(BSPathingNumericIDVisitor& arVisitor) {
-    MemoryContext context;
-    ScrapArray<NavMeshInfo*> changedInfos;
-    ScrapArray<unsigned> newInfoIDs;
-    Table<unsigned>& map = InfoMap;
-    Entry<unsigned>* cur = 0;
-    Entry<unsigned>* end = 0;
-    if (map.entries) {
-        cur = map.entries;
-        end = map.entries + map.capacity;
-        while (IsEmpty(cur, end))
-            ++cur;
-    }
-    while (cur != End(map)) {
-        unsigned id = 0;
-        NavMeshInfo* info = 0;
-        if (cur) {
-            id = cur->key;
-            info = (NavMeshInfo*)cur->value;
-        }
-        BSNavmeshInfo_FixupNumericIDs(info, arVisitor);
-        unsigned newID = id;
-        arVisitor.GetNewID(newID);
-        if (newID != id) {
-            changedInfos.Push(info);
-            newInfoIDs.Push(newID);
-            cur = Erase(map, cur, end);
-        } else {
-            do {
-                ++cur;
-            } while (cur < end && cur->next == 0);
-        }
-    }
-    for (unsigned i = 0; i < changedInfos.size; ++i) {
-        unsigned* keys = static_cast<unsigned*>(newInfoIDs.data);
-        NavMeshInfo** values = static_cast<NavMeshInfo**>(changedInfos.data);
-        SetAt(map, Hash(keys[i]), keys[i], values[i]);
-    }
-    ScrapArray<void*> changedWorlds;
-    ScrapArray<unsigned __int64> newWorldKeys;
-    Table<unsigned __int64>& ckmap = CKNavMeshInfoMap;
-    Entry<unsigned __int64>* ckcur = 0;
-    Entry<unsigned __int64>* ckend = 0;
-    if (ckmap.entries) {
-        ckcur = ckmap.entries;
-        ckend = ckmap.entries + ckmap.capacity;
-        while (IsEmpty(ckcur, ckend))
-            ++ckcur;
-    }
-    while (ckcur != End(ckmap)) {
-        void* arr = 0;
-        unsigned __int64 key = 0;
-        if (ckcur) {
-            arr = ckcur->value;
-            key = ckcur->key;
-        }
-        if (arr) {
-            unsigned worldNewID = (unsigned)(key >> 32);
-            unsigned worldID = worldNewID;
-            arVisitor.GetNewID(worldNewID);
-            if (worldNewID != worldID) {
-                changedWorlds.Push(arr);
-                newWorldKeys.Push(((unsigned __int64)worldNewID << 32) | (unsigned)key);
-                ckcur = Erase(ckmap, ckcur, ckend);
-            } else {
-                do {
-                    ++ckcur;
-                } while (ckcur < ckend && ckcur->next == 0);
-            }
-        } else {
-            ckcur = Erase(ckmap, ckcur, ckend);
-        }
-    }
-    for (unsigned i = 0; i < changedWorlds.size; ++i) {
-        unsigned __int64* keys = static_cast<unsigned __int64*>(newWorldKeys.data);
-        void** values = static_cast<void**>(changedWorlds.data);
-        SetAt(ckmap, Hash(keys[i]), keys[i], values[i]);
-    }
-}
-}   // namespace ns_NavMeshInfoMap_FixupNumericIDs
+#include "NiPoint3.h"
 
 // @f4 0x14074ee50
 namespace ns_NavMeshInfoMap_GetAllNavMeshInfo {
@@ -729,12 +294,12 @@ class BSTHashMap;
 template <class T0, class T1>
 struct BSTDefaultScatterTable;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 class AutoMemContext {
 public:
-    AutoMemContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    AutoMemContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -1060,13 +625,13 @@ class BSReadWriteLock {
 };
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *self);
 extern void BSReadWriteLock_UnlockWrite(BSReadWriteLock *self);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned &aiCRC, unsigned auiData,
+extern void BSCRC32_GenerateCRC_2(unsigned &aiCRC, unsigned auiData,
                           unsigned aInitialValue);
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 73; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  MemoryContext() : previous(etMemContextS) { etMemContextS = 73; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 struct WriteLockGuard {
   BSReadWriteLock *lock;
@@ -1114,7 +679,7 @@ void NavMeshInfoMap::RemoveNavMeshInfo(unsigned auiNavMeshID) {
   WriteLockGuard guard(MapLock);
   typedef BSTHashMap<unsigned, BSNavmeshInfo *>::Entry Entry;
   unsigned hash;
-  BSCRC32_GenerateCRC_u_int_u_int_u_int(hash, auiNavMeshID, 0);
+  BSCRC32_GenerateCRC_2(hash, auiNavMeshID, 0);
   Entry *found = 0;
   if (InfoMap.entries) {
     Entry *cursor = InfoMap.entries + ((InfoMap.capacity - 1) & size_t(hash));
@@ -1134,7 +699,7 @@ void NavMeshInfoMap::RemoveNavMeshInfo(unsigned auiNavMeshID) {
     info = found->value;
   if (hit) {
     unsigned eraseHash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(eraseHash, auiNavMeshID, 0);
+    BSCRC32_GenerateCRC_2(eraseHash, auiNavMeshID, 0);
     if (InfoMap.entries) {
       Entry *entry =
           InfoMap.entries + ((InfoMap.capacity - 1) & size_t(eraseHash));
@@ -1176,7 +741,7 @@ class NavMeshInfoMap;
 class TESFile;
 class TESForm;
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *self);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int &aiCRC, unsigned int auiData,
+extern void BSCRC32_GenerateCRC_2(unsigned int &aiCRC, unsigned int auiData,
                           unsigned int aInitialValue);
 extern void NavMeshInfoMap_RemoveInfoFromCellKeyMap(NavMeshInfoMap *self,
                           class BSNavmeshInfo *apNavMeshInfo);
@@ -1187,13 +752,13 @@ extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem,
                           bool abAlignmentRequired);
 extern void BSReadWriteLock_UnlockWrite(BSReadWriteLock *self);
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 struct MemoryContext {
   unsigned previous;
-  MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 73; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  MemoryContext() : previous(etMemContextS) { etMemContextS = 73; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 struct WriteGuard {
   BSReadWriteLock *lock;
@@ -1264,7 +829,7 @@ struct InfoTable {
   Entry *entries;
   bool Lookup(unsigned key, NavMeshInfo *&value) {
     unsigned crc;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(crc, key, 0);
+    BSCRC32_GenerateCRC_2(crc, key, 0);
     Entry *found = 0;
     if (entries) {
       Entry *e = entries + ((capacity - 1) & size_t(crc));
@@ -1318,7 +883,7 @@ void NavMeshInfoMap::DeleteNavMeshInfo(unsigned auiNavMeshID) {
     delete info;
     {
       unsigned crc;
-      BSCRC32_GenerateCRC_u_int_u_int_u_int(crc, auiNavMeshID, 0);
+      BSCRC32_GenerateCRC_2(crc, auiNavMeshID, 0);
       if (InfoMap.entries) {
         Entry *e = InfoMap.entries + ((InfoMap.capacity - 1) & size_t(crc));
         if (e->next) {
@@ -1350,6 +915,510 @@ void NavMeshInfoMap::DeleteNavMeshInfo(unsigned auiNavMeshID) {
 }
 }   // namespace ns_NavMeshInfoMap_DeleteNavMeshInfo
 
+// @f4 0x14074fa90
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_NavMeshInfoMap_Clear {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+extern __declspec(thread) unsigned etMemContextS;
+
+struct MemoryContext {
+    unsigned previous;
+    MemoryContext(unsigned current) : previous(etMemContextS) { etMemContextS = current; }
+    ~MemoryContext() { etMemContextS = previous; }
+};
+
+class BSReadWriteLock {
+public:
+    void LockForWrite();
+    void UnlockWrite();
+    unsigned writer, state;
+};
+template<class T> struct BSWriteLockPolicy {
+    static void Lock(T& lock) { lock.LockForWrite(); }
+    static void Unlock(T& lock) { lock.UnlockWrite(); }
+};
+
+class BSNavmeshInfo;
+class NavMeshInfo {
+public:
+    ~NavMeshInfo();
+    void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
+};
+template<class T, class A> class BSTArray : public A, public BSTArrayBase {
+public:
+    ~BSTArray() {
+        if (this->QBuffer()) {
+            this->Deallocate();
+            size = 0;
+        }
+    }
+    void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
+};
+typedef BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator> InfoArray;
+extern void ClearArray_BSNavmeshInfo_BSTArrayHeapAllocator(InfoArray&, bool);
+extern void BSTScatterTableKernel_NoOpFunctor_NavMeshInfo(unsigned const&, NavMeshInfo* const&);
+extern void BSTScatterTableKernel_NoOpFunctor_BSTArray_BSNavmeshInfo(uint64_t const&, InfoArray* const&);
+
+template<class K, class V, template<class, class> class Table> class BSTHashMap {
+public:
+    struct Entry { K key; V value; Entry* next; };
+    uint64_t allocatorState;
+    unsigned reserved, capacity, freeCount, freeOffset;
+    const Entry* sentinel;
+    uint64_t allocator;
+    Entry* entries;
+
+    Entry* End() const { return entries ? entries + capacity : 0; }
+
+    struct Iterator {
+        Entry* current;
+        Entry* end;
+        explicit Iterator(const BSTHashMap& table) : current(0), end(0) {
+            if (table.entries) {
+                current = table.entries;
+                end = table.End();
+                SkipEmpty();
+            }
+        }
+        bool AtEmpty() const { return current < end && !current->next; }
+        void SkipEmpty() { while (AtEmpty()) ++current; }
+        void Next(V& value) {
+            if (current) value = current->value;
+            do {
+                ++current;
+            } while (AtEmpty());
+        }
+    };
+    void Clear(void (*visit)(const K&, const V&)) {
+        Entry* entry = entries;
+        if (entry) {
+            for (unsigned remaining = capacity; remaining; ++entry) {
+                --remaining;
+                if (entry->next) {
+                    visit(entry->key, entry->value);
+                    entry->next = 0;
+                }
+            }
+        } else {
+            capacity = 0;
+        }
+        freeCount = capacity;
+        freeOffset = capacity;
+    }
+};
+
+class NavMeshInfoMap : public TESForm {
+public:
+    char navmeshMapBases[88];
+    bool bUpdateAll;
+    InfoArray StaleNavmeshInfos;
+    typedef BSTHashMap<unsigned, NavMeshInfo*, BSTDefaultScatterTable> InfoTable;
+    InfoTable InfoMap;
+    typedef BSTHashMap<uint64_t, InfoArray*, BSTDefaultScatterTable> ArrayTable;
+    ArrayTable CKNavMeshInfoMap;
+    BSReadWriteLock MapLock;
+    bool bInit;
+    void Clear();
+};
+
+// src: PC_PDB_2019 0x14074fa90
+void NavMeshInfoMap::Clear() {
+    MemoryContext context(0x49);
+    {
+        BSAutoLock<BSReadWriteLock, BSWriteLockPolicy> lock(MapLock);
+        ClearArray_BSNavmeshInfo_BSTArrayHeapAllocator(StaleNavmeshInfos, true);
+        NavMeshInfo* pinfo;
+        for (InfoTable::Iterator it(InfoMap); it.current != InfoMap.End();) {
+            it.Next(pinfo);
+            delete pinfo;
+        }
+        InfoMap.Clear(BSTScatterTableKernel_NoOpFunctor_NavMeshInfo);
+        InfoArray* parray;
+        for (ArrayTable::Iterator it(CKNavMeshInfoMap); it.current != CKNavMeshInfoMap.End();) {
+            it.Next(parray);
+            delete parray;
+        }
+        CKNavMeshInfoMap.Clear(BSTScatterTableKernel_NoOpFunctor_BSTArray_BSNavmeshInfo);
+        SetAltered(true);
+    }
+}
+}   // namespace ns_NavMeshInfoMap_Clear
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x140750c90
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_NavMeshInfoMap_AddInfoToCellKeyMap {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+extern __declspec(thread) unsigned int etMemContextS;
+
+class AutoMemContext {
+public:
+    AutoMemContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
+
+    uint32_t previous;
+};
+
+template <class T0, class T1, template <class, class> class T2>
+class BSTHashMap;
+template <class T0, class T1>
+struct BSTDefaultScatterTable;
+
+namespace BSCRC32 {
+void GenerateCRC(unsigned int& crc, unsigned __int64 value, unsigned int seed);
+}
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    BSTArray() {}
+
+    static void* operator new(size_t, void* memory) { return memory; }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
+
+    uint32_t Add(const T& item)
+    {
+        uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, sizeof(T));
+        if (index != 0xffffffff)
+            new (static_cast<T*>(this->data) + index) T(item);
+        return index;
+    }
+};
+
+struct BSTScatterTableDefaultKVStorage {
+    template <class E>
+    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
+    template <class E>
+    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
+    template <class E, class K, class V>
+    static void Construct(E& entry, const K& key, const V& value)
+    {
+        entry.first = key;
+        entry.second = value;
+    }
+};
+
+template <class K, class V, class Storage>
+struct BSTScatterTableEntry {
+    bool IsEmpty() const { return !next; }
+    const K& GetKey() const { return Storage::GetKey(*this); }
+    V& GetValue() { return Storage::GetValue(*this); }
+    BSTScatterTableEntry* GetNext() const { return next; }
+    void SetNext(BSTScatterTableEntry* entry) { next = entry; }
+    void Construct(const K& key, const V& value, BSTScatterTableEntry* nextEntry)
+    {
+        Storage::Construct(*this, key, value);
+        next = nextEntry;
+    }
+    void Relocate(const BSTScatterTableEntry& other) { memcpy_s(this, sizeof(BSTScatterTableEntry), &other, sizeof(other)); }
+
+    K first;
+    V second;
+    BSTScatterTableEntry* next;
+};
+
+template <class K>
+struct BSTScatterTableDefaultHashPolicy {
+    static bool Equal(const K& left, const K& right) { return left == right; }
+    static unsigned int Hash(const K& key)
+    {
+        unsigned int hash;
+        BSCRC32::GenerateCRC(hash, key, 0);
+        return hash;
+    }
+};
+
+template <class E>
+struct BSTScatterTableHeapAllocator {
+    uint64_t unk00;
+    E* entries;
+};
+
+template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int MinSize>
+struct BSTScatterTableTraits {
+    typedef K Key;
+    typedef V Value;
+    typedef Allocator AllocatorType;
+    typedef HashPolicy Hasher;
+    typedef BSTScatterTableEntry<K, V, Storage> Entry;
+};
+
+template <class Traits>
+class BSTScatterTableKernel {
+public:
+    typedef typename Traits::Key Key;
+    typedef typename Traits::Value Value;
+    typedef typename Traits::Entry Entry;
+
+    struct NoOpPreviousValueFunctor {
+        void operator()(const Value&) const {}
+    };
+
+    Entry* GetEntry(Entry* table, unsigned int hash) const { return table + (hash & (size - 1)); }
+
+    Entry* GetAt(Entry* table, unsigned int hash, const Key& key) const
+    {
+        Entry* found = 0;
+        if (table) {
+            Entry* entry = GetEntry(table, hash);
+            if (entry && entry->next) {
+                do {
+                    if (entry->first == key) {
+                        found = entry;
+                        break;
+                    }
+                    entry = entry->next;
+                } while (entry && entry != sentinel);
+            }
+        }
+        return found;
+    }
+
+    template <class T>
+    bool GetAt(Entry* table, unsigned int hash, const Key& key, T& value) const
+    {
+        Entry* entry = GetAt(table, hash, key);
+        bool found = entry != 0;
+        if (found)
+            value = entry->second;
+        return found;
+    }
+
+    Entry* GetNewEntry();
+
+    template <class F>
+    bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
+
+    uint32_t unk00;
+    uint32_t size;
+    uint32_t freeCount;
+    uint32_t lastFree;
+    Entry* sentinel;
+};
+
+// @f4-second-body 0x140751ec0
+template <class Traits>
+template <class F>
+bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
+{
+    if (table) {
+        Entry* entry = GetEntry(table, hash);
+        if (entry->IsEmpty()) {
+            entry->Construct(key, value, sentinel);
+            --freeCount;
+            return true;
+        }
+
+        Entry* current = entry;
+        do {
+            if (Traits::Hasher::Equal(current->GetKey(), key)) {
+                functor(current->GetValue());
+                current->GetValue() = value;
+                return true;
+            }
+            current = current->GetNext();
+        } while (current != sentinel);
+
+        Entry* fresh = GetNewEntry();
+        if (fresh) {
+            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
+            if (entry == home) {
+                fresh->Construct(key, value, entry->GetNext());
+                entry->SetNext(fresh);
+            } else {
+                while (home->GetNext() != entry)
+                    home = home->GetNext();
+                fresh->Relocate(*entry);
+                home->SetNext(fresh);
+                entry->Construct(key, value, sentinel);
+            }
+            return true;
+        }
+        return false;
+    }
+    return false;
+}
+
+template <class Traits>
+class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::AllocatorType {
+public:
+    typedef BSTScatterTableKernel<Traits> Kernel;
+
+    bool GetAtImpl(const typename Kernel::Key& key, typename Kernel::Value& value) const
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        return Kernel::GetAt(this->entries, hash, key, value);
+    }
+
+    __forceinline void SetAt(const typename Kernel::Key& key, const typename Kernel::Value& value)
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        typename Kernel::NoOpPreviousValueFunctor functor;
+        while (!Kernel::SetAt(this->entries, hash, key, value, functor))
+            Rehash();
+    }
+
+private:
+    void Rehash();
+};
+
+template <class K, class V, template <class, class> class Table>
+class BSTHashMap {
+public:
+    void SetAt(const K& key, const V& value) { table.SetAt(key, value); }
+    bool GetAt(const K& key, V& value) const { return table.GetAtImpl(key, value); }
+
+    uint64_t unk00;
+    BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<K>,
+        BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
+};
+
+template <class T, class Allocator, class U>
+uint32_t Find(BSTArray<T, Allocator>& array, const U& item)
+{
+    uint32_t found = 0xffffffff;
+    uint32_t count = array.size;
+    for (uint32_t i = 0; i < count && found == 0xffffffff; ++i) {
+        if (static_cast<T*>(array.data)[i] == item)
+            found = i;
+    }
+    return found;
+}
+
+// @f4-second-body 0x1407514d0
+template <class T, class Allocator>
+unsigned int AddUnique(BSTArray<T, Allocator>& arArray, const T& arItem)
+{
+    uint32_t index = Find(arArray, arItem);
+    if (index == 0xffffffff)
+        index = arArray.Add(arItem);
+    return index;
+}
+
+class TESObjectCELL : public TESForm {
+};
+
+class TESWorldSpace : public TESForm {
+};
+
+class BSPathingCell {
+public:
+    virtual ~BSPathingCell();
+
+    uint32_t uiRefCount;
+};
+
+struct PathingCellInfo {
+    uint32_t uiSpaceID;
+    uint32_t uiCellID;
+};
+
+class PathingCell : public BSPathingCell {
+public:
+    TESWorldSpace* GetWorldSpace() const;
+    TESObjectCELL* GetInteriorCell() const;
+
+    PathingCellInfo Info;
+};
+
+template <class T, class Manager>
+class BSTSmartPointer {
+public:
+    T* operator->() const { return pPtr; }
+    T* get() const { return pPtr; }
+
+    T* pPtr;
+};
+
+struct BSTSmartPointerIntrusiveRefCount;
+class BSPathingDoor;
+class BSNavmesh;
+class BSCompressedNavmeshBounds;
+
+class BSNavmeshInfo {
+public:
+    unsigned int NavMeshID;
+    NiPoint3 ApproxLocation;
+    BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>* pConnectedDoorsA;
+    unsigned int* pAdjacentMeshesA;
+    BSTArray<unsigned int, BSTArrayHeapAllocator> AdjacentDynamicMeshesA;
+    unsigned short usConnectedDoorCount;
+    unsigned short usAdjacentMeshCount;
+    float fPreferredPercent;
+    BSNavmesh* pNavMesh;
+    BSCompressedNavmeshBounds* pBounds;
+    BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> spCell;
+    unsigned short usPreferredStartIndex;
+    unsigned char uiFlags;
+};
+
+class NavMeshInfo;
+
+class NavMeshInfoMap {
+public:
+    typedef BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator> InfoArray;
+
+    void AddInfoToCellKeyMap(BSNavmeshInfo* apNavMeshInfo);
+
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    uint64_t unk78;
+    uint64_t unk80;
+    uint64_t unk88;
+    uint64_t unk90;
+    uint64_t unk98;
+    uint64_t unkA0;
+    uint64_t unkA8;
+    uint64_t unkB0;
+    uint64_t unkB8;
+    uint64_t unkC0;
+    BSTHashMap<unsigned __int64, InfoArray*, BSTDefaultScatterTable> CKNavMeshInfoMap;
+};
+
+// src: PC_PDB_2019 0x140750c90
+void NavMeshInfoMap::AddInfoToCellKeyMap(BSNavmeshInfo* apNavMeshInfo)
+{
+    AutoMemContext context(0x49);
+
+    TESObjectCELL* pInterior = static_cast<PathingCell*>(apNavMeshInfo->spCell.get())->GetInteriorCell();
+    uint32_t uiCellID = pInterior ? pInterior->iFormID : static_cast<PathingCell*>(apNavMeshInfo->spCell.get())->Info.uiCellID;
+    PathingCell* pCell = static_cast<PathingCell*>(apNavMeshInfo->spCell.get());
+    uint32_t uiSpaceID = 0;
+    if (!pCell->GetInteriorCell())
+        uiSpaceID = pCell->GetWorldSpace()->iFormID;
+    unsigned __int64 uikey = ((unsigned __int64)uiSpaceID << 32) | uiCellID;
+
+    InfoArray* thearray;
+    if (CKNavMeshInfoMap.GetAt(uikey, thearray)) {
+        AddUnique(*thearray, apNavMeshInfo);
+    } else {
+        thearray = new InfoArray;
+        thearray->Add(apNavMeshInfo);
+        CKNavMeshInfoMap.SetAt(uikey, thearray);
+    }
+}
+}   // namespace ns_NavMeshInfoMap_AddInfoToCellKeyMap
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x140750ee0
 namespace ns_NavMeshInfoMap_RemoveInfoFromCellKeyMap {
 class TESObjectCELL {
@@ -1375,12 +1444,12 @@ public:
 extern TESObjectCELL *PathingCell_GetInteriorCell(const PathingCell *);
 extern TESWorldSpace *PathingCell_GetWorldSpace(const PathingCell *);
 typedef unsigned __int64 CellKey;
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &, CellKey, unsigned);
-extern __declspec(thread) unsigned etMemContextS_2;
+extern void BSCRC32_GenerateCRC_uint64(unsigned &, CellKey, unsigned);
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 73; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  MemoryContext() : previous(etMemContextS) { etMemContextS = 73; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 class InfoArray : public BSTArrayHeapAllocator, public BSTArrayBase {};
 extern void BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Remove(InfoArray *, unsigned, unsigned);
@@ -1398,7 +1467,7 @@ struct CellKeyMap {
   Entry *entries;
   Entry *bucket(CellKey key) const {
     unsigned crc;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(crc, key, 0);
+    BSCRC32_GenerateCRC_uint64(crc, key, 0);
     if (!entries)
       return 0;
     return entries + ((capacity - 1) & size_t(crc));
@@ -1454,7 +1523,7 @@ void NavMeshInfoMap::RemoveInfoFromCellKeyMap(BSNavmeshInfo *apNavMeshInfo) {
         BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Remove(arr, index, 1);
         if (!arr->size) {
           unsigned crc;
-          BSCRC32_GenerateCRC_u_int_u_int64_u_int(crc, key, 0);
+          BSCRC32_GenerateCRC_uint64(crc, key, 0);
           if (map.entries) {
             Entry *e = map.entries + ((map.capacity - 1) & size_t(crc));
             if (e->next) {

@@ -8,7 +8,7 @@
 namespace ns_NiMeshParticleSystem_CreateClone {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
@@ -20,8 +20,8 @@ public:
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -30,10 +30,10 @@ class NiCloningProcess;
 class NiObject;
 
 // neutral stand-in: NiParticleSystem (ctor 0x141c57f20)
-class __declspec(align(16)) NiParticleSystem_ctor_void_
+class __declspec(align(16)) NiParticleSystem_ctor_
 {
 public:
-    NiParticleSystem_ctor_void_() throw();
+    NiParticleSystem_ctor_() throw();
 
     static void* operator new(size_t size) throw()
     {
@@ -50,12 +50,12 @@ public:
     virtual void v25();
     virtual NiObject* CreateClone(NiCloningProcess& kCloning);
 
-    void NiParticleSystem_CopyMembers(NiParticleSystem_ctor_void_* clone, NiCloningProcess& cloning) throw();   // CopyMembers
+    void NiParticleSystem_CopyMembers(NiParticleSystem_ctor_* clone, NiCloningProcess& cloning) throw();   // CopyMembers
 
     char data[0x1a0 - 8];
 };
 
-class NiMeshParticleSystem : public NiParticleSystem_ctor_void_
+class NiMeshParticleSystem : public NiParticleSystem_ctor_
 {
 public:
     NiMeshParticleSystem() throw() : m_fTime(0.0f), m_bUpdateControllers(true) {}
@@ -163,10 +163,10 @@ void NiMeshParticleSystem_IsEqual(void)
 }   // namespace ns_NiMeshParticleSystem_IsEqual
 
 // @f4 0x141c61480
-namespace ns_NiMeshParticleSystem_ctor_u_short_bool_bool_bool_u_int_u_int_bool {
-struct NiMeshParticleSystem_ctor_u_short_bool_bool_bool_u_int_u_int_bool_Data;
+namespace ns_NiMeshParticleSystem_ctor_ushort {
+struct NiMeshParticleSystem_ctor_ushort_Data;
 
-struct NiMeshParticleSystem_ctor_u_short_bool_bool_bool_u_int_u_int_bool_System {
+struct NiMeshParticleSystem_ctor_ushort_System {
     void** vtable;
     uint8_t base[0x198];
     uint32_t count;
@@ -175,28 +175,28 @@ struct NiMeshParticleSystem_ctor_u_short_bool_bool_bool_u_int_u_int_bool_System 
 
 void* MemoryManager_Allocate(void* pool, size_t size, size_t alignment, int flags);
 void MemoryManager_UpdateInitState(void* pool, void* flag);
-NiMeshParticleSystem_ctor_u_short_bool_bool_bool_u_int_u_int_bool_Data* NiMeshPSysData_ctor_u_short_bool_bool_u_int_u_int_bool(void* memory, uint16_t first, uint8_t second, uint8_t third, uint32_t fourth, uint32_t fifth, uint8_t sixth);
-void NiParticleSystem_ctor_NiPSysData_bool(NiMeshParticleSystem_ctor_u_short_bool_bool_bool_u_int_u_int_bool_System* system, NiMeshParticleSystem_ctor_u_short_bool_bool_bool_u_int_u_int_bool_Data* data, uint8_t flag);
+NiMeshParticleSystem_ctor_ushort_Data* NiMeshPSysData_ctor_ushort(void* memory, uint16_t first, uint8_t second, uint8_t third, uint32_t fourth, uint32_t fifth, uint8_t sixth);
+void NiParticleSystem_ctor_NiPSysData(NiMeshParticleSystem_ctor_ushort_System* system, NiMeshParticleSystem_ctor_ushort_Data* data, uint8_t flag);
 
 extern void* NiMeshParticleSystem_vftable[];
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
 // Constructor: builds the particle data block from the arguments, attaches it and installs the mesh particle system vtable.
-NiMeshParticleSystem_ctor_u_short_bool_bool_bool_u_int_u_int_bool_System* NiMeshParticleSystem_ctor_u_short_bool_bool_bool_u_int_u_int_bool(NiMeshParticleSystem_ctor_u_short_bool_bool_bool_u_int_u_int_bool_System* system, uint16_t first, uint8_t second, uint8_t third, uint8_t flag, uint32_t fourth, uint32_t fifth, uint8_t sixth)
+NiMeshParticleSystem_ctor_ushort_System* NiMeshParticleSystem_ctor_ushort(NiMeshParticleSystem_ctor_ushort_System* system, uint16_t first, uint8_t second, uint8_t third, uint8_t flag, uint32_t fourth, uint32_t fifth, uint8_t sixth)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xe0, 0, 0);
-    NiMeshParticleSystem_ctor_u_short_bool_bool_bool_u_int_u_int_bool_Data* data = memory ? NiMeshPSysData_ctor_u_short_bool_bool_u_int_u_int_bool(memory, first, second, third, fourth, fifth, sixth) : 0;
-    NiParticleSystem_ctor_NiPSysData_bool(system, data, flag);
+    NiMeshParticleSystem_ctor_ushort_Data* data = memory ? NiMeshPSysData_ctor_ushort(memory, first, second, third, fourth, fifth, sixth) : 0;
+    NiParticleSystem_ctor_NiPSysData(system, data, flag);
     system->count = 0;
     system->enabled = 1;
     system->vtable = NiMeshParticleSystem_vftable;
     return system;
 }
-}   // namespace ns_NiMeshParticleSystem_ctor_u_short_bool_bool_bool_u_int_u_int_bool
+}   // namespace ns_NiMeshParticleSystem_ctor_ushort
 
 // @f4 0x141c61560
 namespace ns_NiMeshParticleSystem_UpdateDownwardPass {
@@ -482,7 +482,7 @@ uint64_t NiMeshParticleSystem_SetSelectiveUpdateFlags(uint64_t arg1, uint64_t ar
 }   // namespace ns_NiMeshParticleSystem_SetSelectiveUpdateFlags
 
 // @f4 0x141c617d0
-namespace ns_NiMeshParticleSystem_ctor_void {
+namespace ns_NiMeshParticleSystem_ctor {
 struct Object
 {
 	void** pVtable;
@@ -491,17 +491,17 @@ struct Object
 	unsigned char u1a4;
 };
 extern void* NiMeshParticleSystem_vftable[];
-void NiParticleSystem_ctor_void(Object* apThis);
+void NiParticleSystem_ctor(Object* apThis);
 
-Object* NiMeshParticleSystem_ctor_void(Object* apThis)
+Object* NiMeshParticleSystem_ctor(Object* apThis)
 {
-	NiParticleSystem_ctor_void(apThis);
+	NiParticleSystem_ctor(apThis);
 	apThis->pVtable = NiMeshParticleSystem_vftable;
 	apThis->u1a0 = 0;
 	apThis->u1a4 = 1;
 	return apThis;
 }
-}   // namespace ns_NiMeshParticleSystem_ctor_void
+}   // namespace ns_NiMeshParticleSystem_ctor
 
 // @f4 0x141c61810
 namespace ns_NiMeshParticleSystem_UpdateWorldData {
@@ -677,12 +677,12 @@ void CreateNS_NiMeshParticleSystem_Create(void)
 
 // @f4 0x141c61990
 namespace ns_NiMeshParticleSystem_dtor {
-// NiMeshParticleSystem_dtor: runs NiTPointerListBase_RemoveAll_NiParticleSystem on its part at +0x170, then NiParticles_dtor on itself.
+// NiMeshParticleSystem_dtor: runs NiTPointerListBase_RemoveAll_NiPSysModifier on its part at +0x170, then NiParticles_dtor on itself.
 // src: reasoned (name unknown)
 struct Inner {
     uint64_t unk00;  // 00
 
-    void NiTPointerListBase_RemoveAll_NiParticleSystem();
+    void NiTPointerListBase_RemoveAll_NiPSysModifier();
 };
 
 struct Object {
@@ -740,7 +740,7 @@ struct Object {
 
 void Object::NiMeshParticleSystem_dtor()
 {
-    part.NiTPointerListBase_RemoveAll_NiParticleSystem();
+    part.NiTPointerListBase_RemoveAll_NiPSysModifier();
     NiParticles_dtor();
 }
 }   // namespace ns_NiMeshParticleSystem_dtor
@@ -760,11 +760,11 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, unsigned char);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* NiParticles_dtor(void*);
-void* NiTPointerListBase_RemoveAll_NiParticleSystem(void*, int);
+void* NiTPointerListBase_RemoveAll_NiPSysModifier(void*, int);
 
 void* NiMeshParticleSystem_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
-    NiTPointerListBase_RemoveAll_NiParticleSystem(&apArg1->m170, apArg2);
+    NiTPointerListBase_RemoveAll_NiPSysModifier(&apArg1->m170, apArg2);
     NiParticles_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {

@@ -199,9 +199,9 @@ namespace BSScript
     class ObjectTypeInfo;
     class LinkerProcessor;
 
-    struct ILinkerNotify_14279f0d0
+    struct ILinkerNotify
     {
-        virtual ~ILinkerNotify_14279f0d0();
+        virtual ~ILinkerNotify();
         virtual void OnObjectLinked(const BSTSmartPointer<ObjectTypeInfo>& arspObject) = 0;
     };
 
@@ -245,7 +245,7 @@ namespace BSScript
         void* unk08;                                      // 0x08
         void* pErrorLogger;                               // 0x10
         void* pLoader;                                    // 0x18
-        ILinkerNotify_14279f0d0* pNotifier;               // 0x20
+        ILinkerNotify* pNotifier;               // 0x20
         bool bAllowUnlinked;                              // 0x28
         unsigned __int64 unk30;                           // 0x30
         unsigned __int64 unk38;                           // 0x38
@@ -270,21 +270,21 @@ namespace BSScript
     };
 }
 
-struct CheckFunctionFunctor_14279f0d0
+struct CheckFunctionFunctor
 {
     BSScript::LinkerProcessor* pProcessor;
     BSScript::ObjectTypeInfo* pObject;
     bool* pbValid;
 };
 
-struct CheckStateFunctor_14279f0d0
+struct CheckStateFunctor
 {
-    CheckFunctionFunctor_14279f0d0* pFunc;
+    CheckFunctionFunctor* pFunc;
 };
 
 BSContainer::ForEachResult BSScript_ObjectTypeInfo_ForEachState_lambda_dfe4efeb(
     const BSScript::ObjectTypeInfo* apObject,
-    CheckStateFunctor_14279f0d0& arFunctor,
+    CheckStateFunctor& arFunctor,
     BSScript::ObjectTypeInfo::ParentTraversalOrder aeOrder);
 
 class lambda_adca726c99bbb16ae76c37c241f2092b
@@ -310,12 +310,12 @@ BSContainer::ForEachResult lambda_adca726c99bbb16ae76c37c241f2092b::operator()(c
                 pclass->SetLinkedInvalid();
 
             bool bValid = true;
-            CheckFunctionFunctor_14279f0d0 fnCheckFunc;
+            CheckFunctionFunctor fnCheckFunc;
             fnCheckFunc.pProcessor = pThis;
             fnCheckFunc.pObject = pclass.get();
             fnCheckFunc.pbValid = &bValid;
 
-            CheckStateFunctor_14279f0d0 fnCheckState;
+            CheckStateFunctor fnCheckState;
             fnCheckState.pFunc = &fnCheckFunc;
 
             BSScript_ObjectTypeInfo_ForEachState_lambda_dfe4efeb(pclass.get(), fnCheckState, BSScript::ObjectTypeInfo::kChildOnly);

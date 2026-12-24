@@ -5,7 +5,7 @@
 
 extern "C" {
 extern hkUint32 hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];
 }
 
@@ -577,7 +577,7 @@ void hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::processLeaf<hkcdTree
     const StaticNodeContext& leaf) const {
     StaticRayCast0* rc = wrapper.m_query;
     hkMonitorStreamLite* ms = static_cast<hkMonitorStreamLite*>(TlsGetValue(hkMonitorStream_m_instance));
-    ScopeTimer _t(ms, "TtprocessLeaf", string_92);
+    ScopeTimer _t(ms, "TtprocessLeaf", str_Et);
     processRayCastLeaf<false>(rc, leaf);
     rc->m_collector->hasHit();
 }

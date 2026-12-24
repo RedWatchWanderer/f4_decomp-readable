@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include <emmintrin.h>
 #include <new>
+#include "BSTArray.h"
 
 // @f4 0x1428d65d0
 namespace ns_ImageSpaceEffectHUDGlass_KillSDM {
@@ -25,8 +26,8 @@ struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t BSGraphics_gRenderer; // the renderer
-extern ImageSpaceTexture Blur1Tex_2; // Blur1Tex
-extern ImageSpaceTexture Blur2Tex_2; // Blur2Tex
+extern ImageSpaceTexture Blur1Tex; // Blur1Tex
+extern ImageSpaceTexture Blur2Tex; // Blur2Tex
 extern void* ImageSpaceEffectHUDGlass_vftable[]; // ImageSpaceEffectHUDGlass vtable
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -82,14 +83,14 @@ void ImageSpaceEffect_ctor(ImageSpaceEffectHUDGlass* effect);
 void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(ImageSpaceTextureArray* textures, uint32_t size);
 void ImageSpaceTexture_SetTextureRenderTarget(ImageSpaceTexture* texture, uint32_t format);
 void ImageSpaceEffect_SetEffectCount(ImageSpaceEffectHUDGlass* effect, int32_t count);
-BSDynamicTriShape* BSDynamicTriShape_ctor_u_int64_u_int_u_int_u_int(void* memory, uint64_t vertexDesc, uint32_t vertexCount, uint32_t triangleCount, uint32_t dataSize);
+BSDynamicTriShape* BSDynamicTriShape_ctor_uint64(void* memory, uint64_t vertexDesc, uint32_t vertexCount, uint32_t triangleCount, uint32_t dataSize);
 void* BSGraphics_Renderer_CreateDynamicTriShape(void* renderer, uint64_t vertexDesc, uint32_t vertexCount);
 void BSGeometry_SetRendererData(BSDynamicTriShape* shape, void* rendererData);
 
 inline BSDynamicTriShape* CreateQuadGeometry(uint64_t vertexDesc)
 {
     void* memory = AllocateAligned(0x1b0, 0x10);
-    BSDynamicTriShape* shape = memory ? BSDynamicTriShape_ctor_u_int64_u_int_u_int_u_int(memory, vertexDesc, 0x400, 0x200, 0x3000) : 0;
+    BSDynamicTriShape* shape = memory ? BSDynamicTriShape_ctor_uint64(memory, vertexDesc, 0x400, 0x200, 0x3000) : 0;
     return shape;
 }
 
@@ -102,10 +103,10 @@ ImageSpaceEffectHUDGlass* ImageSpaceEffectHUDGlass_ctor(ImageSpaceEffectHUDGlass
     effect->UsedQuads = false;
 
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&effect->textures, 4);
-    ImageSpaceTexture_SetTextureRenderTarget(&Blur1Tex_2, 0x18);
-    ImageSpaceTexture_SetTextureRenderTarget(&Blur2Tex_2, 0x19);
-    effect->textures.SetAt(2, &Blur1Tex_2);
-    effect->textures.SetAt(3, &Blur2Tex_2);
+    ImageSpaceTexture_SetTextureRenderTarget(&Blur1Tex, 0x18);
+    ImageSpaceTexture_SetTextureRenderTarget(&Blur2Tex, 0x19);
+    effect->textures.SetAt(2, &Blur1Tex);
+    effect->textures.SetAt(3, &Blur2Tex);
     ImageSpaceEffect_SetEffectCount(effect, 8);
 
     const uint64_t vertexDesc = 0x840000002000030ull;
@@ -192,10 +193,10 @@ extern void ImageSpaceShaderParam_SetBlurClearMode(void* param);
 // ImageSpaceShaderParam::ResizeConstantGroup  // src: PDB 1.10.155
 extern void ImageSpaceShaderParam_ResizeConstantGroup(void* param, unsigned int vertexSize, unsigned int pixelSize);
 // ImageSpaceEffect::SetEffect  // src: PDB 1.10.155
-extern void ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(void* self, unsigned int index, void* effect, void* param, unsigned int destTarget);
+extern void ImageSpaceEffect_SetEffect(void* self, unsigned int index, void* effect, void* param, unsigned int destTarget);
 // ImageSpaceEffect::SetEffectInputs  // src: PDB 1.10.155
-extern void ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(void* self, unsigned int index, unsigned int input, unsigned int filter);
-extern void ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(void* self, unsigned int index, unsigned int input1, unsigned int input2, unsigned int filter1, unsigned int filter2);
+extern void ImageSpaceEffect_SetEffectInputs(void* self, unsigned int index, unsigned int input, unsigned int filter);
+extern void ImageSpaceEffect_SetEffectInputs_2(void* self, unsigned int index, unsigned int input1, unsigned int input2, unsigned int filter1, unsigned int filter2);
 
 struct ImageSpaceEffect;
 struct ImageSpaceShaderParam;
@@ -301,13 +302,13 @@ ImageSpaceShaderParam* ImageSpaceEffectHUDGlass::SetupHelper(
         }
     }
     this->pEffectParamList.m_pBase[auiIndex] = param;
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(this, auiIndex, (void*)(pTextureBases + 35), param, auiDestTarget);
+    ImageSpaceEffect_SetEffect(this, auiIndex, (void*)(pTextureBases + 35), param, auiDestTarget);
 
     if (auiInputTarget1 != 0xffffffffu) {
         if (auiInputTarget2 == 0xffffffffu)
-            ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(this, auiIndex, auiInputTarget1, 1u);
+            ImageSpaceEffect_SetEffectInputs(this, auiIndex, auiInputTarget1, 1u);
         else
-            ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(this, auiIndex, auiInputTarget1, auiInputTarget2, 1u, 1u);
+            ImageSpaceEffect_SetEffectInputs_2(this, auiIndex, auiInputTarget1, auiInputTarget2, 1u, 1u);
     }
     return param;
 }
@@ -325,7 +326,7 @@ struct Object
 
 extern unsigned char fDownSample1024[];
 void* NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(void*, int);
-void ImageSpaceShaderParam_SetPixelConstant_int_float_int(void*, int, void*, int);
+void ImageSpaceShaderParam_SetPixelConstant_3(void*, int, void*, int);
 void* ImageSpaceEffect_SetEffectCount(void*, int);
 void* ImageSpaceEffectHUDGlass_SetupHelper(void*, void*, int, int, int, int, int);
 
@@ -340,7 +341,7 @@ void ImageSpaceEffectHUDGlass_Setup(Object* apArg1, void* apArg2)
     ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apArg2, 0 + 4, 0x9c, 1, 0, 2);
     ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apArg2, 0 + 5, 0 + 0x48, 0, 1, -1);
     ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apArg2, 0 + 7, 0xce, 0, -1, -1);
-    ImageSpaceShaderParam_SetPixelConstant_int_float_int(result4, 0 + 2, fDownSample1024, 0 + 0x40);
+    ImageSpaceShaderParam_SetPixelConstant_3(result4, 0 + 2, fDownSample1024, 0 + 0x40);
 }
 }   // namespace ns_ImageSpaceEffectHUDGlass_Setup
 
@@ -348,7 +349,7 @@ void ImageSpaceEffectHUDGlass_Setup(Object* apArg1, void* apArg2)
 namespace ns_ImageSpaceEffectHUDGlass_Render {
 // ImageSpaceEffectHUDGlass::Render  // src: PDB 1.10.155
 
-extern "C" const char string_3546[];    // "HUDGlass Clear"
+extern "C" const char str_HUDGlass_Clear[];    // "HUDGlass Clear"
 extern "C" void* BSGraphics_pDefaultContext;           // BSGraphics::pDefaultContext  // src: CommonLibF4
 extern "C" unsigned char BSGraphics_gRenderer[]; // BSGraphics::gRenderer  // src: PDB 1.10.155
 extern "C" unsigned tls_index;        // _tls_index  // src: PDB 1.10.155
@@ -457,7 +458,7 @@ void ImageSpaceEffectHUDGlass::Render(BSDynamicTriShape* apGeometry, ImageSpaceE
 
     if (this->bClearMode)
     {
-        BSGraphics_Renderer_PushDebugMarker(BSGraphics_gRenderer, string_3546);
+        BSGraphics_Renderer_PushDebugMarker(BSGraphics_gRenderer, str_HUDGlass_Clear);
         ImageSpaceEffect_ApplyEffectTextures(this, 7);
 
         for (int i = 0; i < 15; ++i)
@@ -583,8 +584,8 @@ public:
     ImageSpaceTexture** pTextures;           // BSTArray data
 };
 
-extern float fSrcWidth_2;   // fSrcWidth
-extern float fSrcHeight_2;   // fSrcHeight
+extern float fSrcWidth;   // fSrcWidth
+extern float fSrcHeight;   // fSrcHeight
 
 // src: PC_PDB_2019 0x1428d6e60
 bool ImageSpaceEffectHUDGlass::UpdateParams(ImageSpaceEffectParam* apParam)
@@ -594,10 +595,10 @@ bool ImageSpaceEffectHUDGlass::UpdateParams(ImageSpaceEffectParam* apParam)
     int iwidth;
     int iheight;
     pTextures[1]->GetDimensions(iwidth, iheight);
-    fSrcWidth_2 = fOne / static_cast<float>(iwidth);
-    fSrcHeight_2 = fOne / static_cast<float>(iheight);
+    fSrcWidth = fOne / static_cast<float>(iwidth);
+    fSrcHeight = fOne / static_cast<float>(iheight);
     ImageSpaceShaderParam* param = pShaderParams[1];
-    param->SetPixelConstant(1, fSrcWidth_2, fSrcHeight_2, fZero, fZero);
+    param->SetPixelConstant(1, fSrcWidth, fSrcHeight, fZero, fZero);
     param->SetPixelConstant(0, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, 2.0f / (static_cast<float>(iwidth) * BSGraphics_gRenderTargetManager_fDynamicWidthRatio),
                             2.0f / (static_cast<float>(iheight) * BSGraphics_gRenderTargetManager_fDynamicHeightRatio));
 
@@ -673,7 +674,7 @@ struct QuadVertex {
 };
 
 extern bool bDoHUDQuads_uValue_str, b49909_warnOnce;
-extern float fHUDQuadsOffset_uValue_str, fSrcWidth_2, fSrcHeight_2;
+extern float fHUDQuadsOffset_uValue_str, fSrcWidth, fSrcHeight;
 extern const __m128 anonymous_namespace_CreateQuadData_XMTwo, DirectX_g_XMNegativeOne, anonymous_namespace_CreateQuadData_g_XMNegateZW;
 extern QuadVertex *BSDynamicTriShape_LockDynamicData(QuadBuffer *);
 extern void BSDynamicTriShape_UnlockDynamicData(QuadBuffer *);
@@ -688,8 +689,8 @@ bool ImageSpaceEffectHUDGlass_UpdateGeometry(HUDGlassPass *pass, QuadBuffer *buf
     unsigned count = elements->size;
     scale *= fHUDQuadsOffset_uValue_str;
     __declspec(align(16)) float expansion[4] = {
-        -(fSrcWidth_2 * scale), fSrcWidth_2 * scale,
-        -(fSrcHeight_2 * scale), fSrcHeight_2 * scale};
+        -(fSrcWidth * scale), fSrcWidth * scale,
+        -(fSrcHeight * scale), fSrcHeight * scale};
     __m128 offset = _mm_load_ps(expansion);
     if (count > 256)
       count = 256;
@@ -859,16 +860,16 @@ extern float BSShaderManager_St_fPipboyScreenEmitIntensity;
 extern float BSShaderManager_St_fMenuScreenAlpha;
 extern uint32_t BSShaderManager_St_uiPipboyScreenTarget;
 void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(ShaderPassState* state, uint32_t a, uint32_t b, uint32_t c, bool d);
-void BSGraphics_RenderTargetManager_SetTextureRenderTarget_u_int_int_bool(ShaderPassState* state, uint32_t a, uint32_t b, uint32_t c);
+void BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(ShaderPassState* state, uint32_t a, uint32_t b, uint32_t c);
 
-ShaderBufferSlot* BSGraphics_Context_GetConstantBuffer_BSGraphics_PixelShader_BSGraphics_ConstantGroupLevel(RenderContext* context, const ShaderBufferLayout* layout, int32_t bank);
+ShaderBufferSlot* BSGraphics_Context_GetConstantBuffer_PixelShader(RenderContext* context, const ShaderBufferLayout* layout, int32_t bank);
 void BSGraphics_CheckCurrentThread();
 
 void BSImagespaceShaderHUDGlassCopy::SetupGeometry(uint32_t)
 {
     ShaderBufferLayout* layout = BSShader_pCurrentPixelShader;
     BSGraphics_CheckCurrentThread();
-    ShaderBufferSlot* slot = BSGraphics_Context_GetConstantBuffer_BSGraphics_PixelShader_BSGraphics_ConstantGroupLevel(BSGraphics_pCurContext, layout, 2);
+    ShaderBufferSlot* slot = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, 2);
     if (slot->buffer) {
         MappedResource mapped;
         BSGraphics_pContext->Map(slot->buffer, mapped);
@@ -901,7 +902,7 @@ void BSImagespaceShaderHUDGlassCopy::SetupGeometry(uint32_t)
         binding = slot->buffer;
     }
     GetTextureStage().SetFilterMode(0, 1);
-    BSGraphics_RenderTargetManager_SetTextureRenderTarget_u_int_int_bool(&BSGraphics_gRenderTargetManager, 0, BSShaderManager_St_uiPipboyScreenTarget, 0);
+    BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 0, BSShaderManager_St_uiPipboyScreenTarget, 0);
 }
 }   // namespace ns_BSImagespaceShaderHUDGlassCopy_SetupGeometry
 
@@ -988,7 +989,7 @@ extern GlobalState* BSGraphics_pDefaultContext;
 
 extern "C" void BSGraphics_Renderer_PushDebugMarker(void*, const char*);
 extern "C" void BSGraphics_Renderer_PopDebugMarker(void*);
-extern "C" void BSRenderPass_ctor_BSShader_BSShaderProperty_BSGeometry_u_int_u_char_BSLight(void*, void*, void*, void*, uint32_t, uint8_t, void**);
+extern "C" void BSRenderPass_ctor_BSShader(void*, void*, void*, void*, uint32_t, uint8_t, void**);
 extern "C" bool BSBatchRenderer_RenderPassImmediately(void*, uint32_t, bool);
 extern "C" void BSBatchRenderer_EndPass();
 extern "C" void BSRenderPass_dtor(void*);
@@ -1009,7 +1010,7 @@ void BSImagespaceShaderHUDGlassCopy_Render(Shader* self, void* apGeometry, void*
     BSGraphics_Renderer_PushDebugMarker(&BSGraphics_gRenderer, "BSImagespaceShaderHUDGlassCopy");
 
     RenderPass pass;
-    BSRenderPass_ctor_BSShader_BSShaderProperty_BSGeometry_u_int_u_char_BSLight(&pass, (void*)((char*)self - 0x118), 0, geometry, 0, 0, 0);
+    BSRenderPass_ctor_BSShader(&pass, (void*)((char*)self - 0x118), 0, geometry, 0, 0, 0);
 
     GlobalState* base = BSGraphics_pCurContext;
     RenderState* state = getRenderState(base);
@@ -1032,7 +1033,7 @@ void BSImagespaceShaderHUDGlassCopy_Render(Shader* self, void* apGeometry, void*
 }   // namespace ns_BSImagespaceShaderHUDGlassCopy_Render
 
 // @f4 0x1428d77c0
-namespace ns_lambda_25963de8_operator_call {
+namespace ns_ImageSpaceEffectHUDGlass_lambda_25963de8_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -1043,46 +1044,46 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_23;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
-void BSResource_Streamer_RescheduleEntry_TES_2(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_25963de8_operator_call(HandleOwner* owner, void** handle)
+bool ImageSpaceEffectHUDGlass_lambda_25963de8_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_TES_2((char*)BSTSingletonSDMBase_pinstanceS_23 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_25963de8_operator_call
+}   // namespace ns_ImageSpaceEffectHUDGlass_lambda_25963de8_operator_call
 
 // @f4 0x1428d7850
-namespace ns_lambda_feff27c9_operator_call {
+namespace ns_ImageSpaceEffectHUDGlass_lambda_feff27c9_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_feff27c9_operator_call(void*, void** handle)
+bool ImageSpaceEffectHUDGlass_lambda_feff27c9_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_feff27c9_operator_call
+}   // namespace ns_ImageSpaceEffectHUDGlass_lambda_feff27c9_operator_call
 
 // @f4 0x1428d7870
-namespace ns_lambda_feff27c9_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_ImageSpaceEffectHUDGlass_lambda_feff27c9_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_feff27c9_helper_func_cdecl(void* apArg)
+bool ImageSpaceEffectHUDGlass_lambda_feff27c9_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_feff27c9_helper_func_cdecl
+}   // namespace ns_ImageSpaceEffectHUDGlass_lambda_feff27c9_helper_func_cdecl
 
 // @f4 0x1428d7900
 namespace ns_ImageSpaceEffectHUDGlass_scalar_deleting_dtor {
@@ -1179,9 +1180,9 @@ struct SettingCollection
     virtual void Add(IniSetting* setting);
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
-extern IniSetting bDoHUDQuads_2;
+extern IniSetting bDoHUDQuads;
 
 void SettingT_INISettingCollection_InitCollection();
 void atexit_bDoHUDQuads();
@@ -1189,11 +1190,11 @@ int atexit_atonexit(void (*cleanup)());
 
 int init_bDoHUDQuads()
 {
-    int32_t* context = &etMemContextS_2;
-    int32_t previous = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    int32_t* context = &etMemContextS;
+    int32_t previous = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&bDoHUDQuads_2);
+    SettingT_INISettingCollection_pCollection->Add(&bDoHUDQuads);
     *context = previous;
 
     return atexit_atonexit(atexit_bDoHUDQuads);
@@ -1212,22 +1213,138 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
-extern Setting bDoHUDQuadsMerge_2;   // INISetting "bDoHUDQuadsMerge:Display"
+extern Setting bDoHUDQuadsMerge;   // INISetting "bDoHUDQuadsMerge:Display"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
 void atexit_bDoHUDQuadsMerge();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INISetting "bDoHUDQuadsMerge:Display": registers it with the INISettingCollection.
-// src: STRING "bDoHUDQuadsMerge:Display" (the key of the setting at bDoHUDQuadsMerge_2)
+// src: STRING "bDoHUDQuadsMerge:Display" (the key of the setting at bDoHUDQuadsMerge)
 void InitINISetting_bDoHUDQuadsMerge_Display()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&bDoHUDQuadsMerge_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INISettingCollection_pCollection->Add(&bDoHUDQuadsMerge);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_bDoHUDQuadsMerge);
 }
 }   // namespace ns_init_bDoHUDQuadsMerge
+
+// @f4 0x142c0ba80
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ImageSpaceEffectHUDGlass {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ImageSpaceEffectHUDGlass()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ImageSpaceEffectHUDGlass
+
+// @f4 0x142c0ba90
+namespace ns_atexit_Blur1Tex {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char Blur1Tex;
+void ImageSpaceTexture_dtor(void *object);
+
+void atexit_Blur1Tex() { ImageSpaceTexture_dtor(&Blur1Tex); }
+}   // namespace ns_atexit_Blur1Tex
+
+// @f4 0x142c0baa0
+namespace ns_atexit_Blur2Tex {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char Blur2Tex;
+void ImageSpaceTexture_dtor(void *object);
+
+void atexit_Blur2Tex() { ImageSpaceTexture_dtor(&Blur2Tex); }
+}   // namespace ns_atexit_Blur2Tex
+
+// @f4 0x142c0bab0
+namespace ns_atexit_bDoHUDQuads {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
+class INISettingCollection
+{
+public:
+	virtual ~INISettingCollection();
+	virtual void Add(Setting* apSetting);
+	virtual void Remove(Setting* apSetting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+extern void* bDoHUDQuads;
+extern unsigned char SettingT_INISettingCollection_vftable[];
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(void* apSetting);
+
+// src: STRING "bDoHUDQuads:Display" (the key of the setting at bDoHUDQuads)
+void DestroyINISetting_bDoHUDQuads_Display()
+{
+	bDoHUDQuads = SettingT_INISettingCollection_vftable;
+	SettingT_INISettingCollection_InitCollection();
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bDoHUDQuads));
+	Setting_dtor(&bDoHUDQuads);
+}
+}   // namespace ns_atexit_bDoHUDQuads
+
+// @f4 0x142c0baf0
+namespace ns_atexit_bDoHUDQuadsMerge {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
+class INISettingCollection
+{
+public:
+	virtual ~INISettingCollection();
+	virtual void Add(Setting* apSetting);
+	virtual void Remove(Setting* apSetting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+extern void* bDoHUDQuadsMerge;
+extern unsigned char SettingT_INISettingCollection_vftable[];
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(void* apSetting);
+
+// src: STRING "bDoHUDQuadsMerge:Display" (the key of the setting at bDoHUDQuadsMerge)
+void DestroyINISetting_bDoHUDQuadsMerge_Display()
+{
+	bDoHUDQuadsMerge = SettingT_INISettingCollection_vftable;
+	SettingT_INISettingCollection_InitCollection();
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bDoHUDQuadsMerge));
+	Setting_dtor(&bDoHUDQuadsMerge);
+}
+}   // namespace ns_atexit_bDoHUDQuadsMerge
+
+// @f4 0x142c0bb30
+namespace ns_atexit_fHUDQuadsOffset {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
+class INISettingCollection
+{
+public:
+	virtual ~INISettingCollection();
+	virtual void Add(Setting* apSetting);
+	virtual void Remove(Setting* apSetting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+extern void* fHUDQuadsOffset;
+extern unsigned char SettingT_INISettingCollection_vftable[];
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(void* apSetting);
+
+// src: STRING "fHUDQuadsOffset:Display" (the key of the setting at fHUDQuadsOffset)
+void DestroyINISetting_fHUDQuadsOffset_Display()
+{
+	fHUDQuadsOffset = SettingT_INISettingCollection_vftable;
+	SettingT_INISettingCollection_InitCollection();
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fHUDQuadsOffset));
+	Setting_dtor(&fHUDQuadsOffset);
+}
+}   // namespace ns_atexit_fHUDQuadsOffset

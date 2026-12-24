@@ -6,12 +6,12 @@
 #include <intrin.h>
 #include <new>
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 class AutoMemContext {
 public:
-    AutoMemContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    AutoMemContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -388,7 +388,7 @@ public:
     bool PromoteReference(TESObjectREFR* apRef, TESForm* apOwner);
 };
 
-extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS;
+extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
 
 struct UnloadedRefData {
@@ -478,7 +478,7 @@ void BGSLargeRefData::PromoteLargeRefsForCell(TESObjectCELL* apCell)
                 TESForm* pform = TESForm_GetFormByNumericID(uirefid);
                 NiPointer<TESObjectREFR> spref(pform ? const_cast<TESForm*>(pform)->IsReference() : 0);
                 if (spref && spref->GetFlag3() && spref->GetParentCell() == pskycell) {
-                    BSTSingletonExplicit_pInstanceS->PromoteReference(spref.m_pObject, apCell);
+                    BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager->PromoteReference(spref.m_pObject, apCell);
                     spref->pExtraList->AddLargeRefOwnerCell(apCell);
                 } else {
                     refdata.iRefID = uirefid;

@@ -108,7 +108,7 @@ inline typename BSPointerHandle<T,U>::Pointer BSPointerHandle<T,U>::get() const 
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2((void *)this,&result);
     return result;
 }
-extern Form *pXMarker_2;
+extern Form *pXMarker;
 extern float fAIDistanceRadiusMinLocation_uValue_str;
 // src: PC_PDB_2019 0x14071bb70
 bool TESPackage::IsActorAtSecondLocation(Actor *apMobileObject, Actor *apPackageowner,
@@ -144,7 +144,7 @@ bool TESPackage::IsActorAtSecondLocation(Actor *apMobileObject, Actor *apPackage
                 if (!Actor_GetProcessLevel(apPackageowner)) loccoord=AIProcess_GetFurnitureEntryPosition(apPackageowner->currentProcess);
                 radius=20;
                 fixedRadius=true;
-            } else if (ref->pBaseObject->vtable->IsHeadingMarker(ref->pBaseObject) || ref->pBaseObject == pXMarker_2) {
+            } else if (ref->pBaseObject->vtable->IsHeadingMarker(ref->pBaseObject) || ref->pBaseObject == pXMarker) {
                 radius=20;
                 fixedRadius=true;
             } else if (Actor *target=ref->formType==65 ? static_cast<Actor *>(ref) : 0) {
@@ -533,7 +533,7 @@ inline float GetXYDistance(const NiPoint3& a, const NiPoint3& b)
 // src: modding-community layout (the pointer to the player character)
 extern Actor* pPlayer_2;
 // A base object whose references are reached like heading markers.
-extern TESForm* pXMarker_2;
+extern TESForm* pXMarker;
 
 // src: PC_PDB_2019 (TESPackage: its TESForm base is at 0)
 // src: RTTI (IsActorAtRefTarget in virtual slot 4C)
@@ -613,7 +613,7 @@ bool TESPackage::IsActorAtRefTarget(Actor* apMobileObject, int aiExtraRadius)
         } else {
             iRadius = (int)sptargref->TESObjectREFR_GetModelBoundSize() + 20;
         }
-    } else if (sptargref->pObjectReference->IsHeadingMarker() || sptargref->pObjectReference == pXMarker_2) {
+    } else if (sptargref->pObjectReference->IsHeadingMarker() || sptargref->pObjectReference == pXMarker) {
         // A heading marker is reached within 20 units.
         iRadius = 20;
         bExactRadius = true;

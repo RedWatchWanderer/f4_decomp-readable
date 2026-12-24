@@ -83,7 +83,7 @@ inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
-void NiPoint3_LoadBinary_NiStream(NiPoint3* point, NiStream* stream);
+void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysBombModifier
 {
 	char pad00[0x38];
@@ -100,7 +100,7 @@ void NiPSysBombModifier_LoadBinary(NiPSysBombModifier* self, NiStream* stream)
 {
 	NiPSysModifier_LoadBinary(self, stream);
 	NiStream_ReadLinkID(stream);
-	NiPoint3_LoadBinary_NiStream(&self->bombAxis, stream);
+	NiPoint3_LoadBinary(&self->bombAxis, stream);
 	StreamRead(stream, &self->decay, 4);
 	StreamRead(stream, &self->deltaV, 4);
 	StreamRead(stream, &self->decayType, 4);
@@ -160,7 +160,7 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual uint64_t Invoke(uint64_t) = 0;
 };
-uint64_t NiPoint3_SaveBinary_NiStream(uint64_t, uint64_t);
+uint64_t NiPoint3_SaveBinary(uint64_t, uint64_t);
 class DispatchInterface_4a {
 public:
     virtual void ReservedSlot0() = 0;
@@ -207,7 +207,7 @@ uint64_t NiPSysBombModifier_SaveBinary(uint64_t arg1, uint64_t arg2)
     NiPSysModifier_SaveBinary();
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
     reinterpret_cast<DispatchInterface_24*>(arg2)->Invoke(value3);
-    NiPoint3_SaveBinary_NiStream(arg1 + 0x38, arg2);
+    NiPoint3_SaveBinary(arg1 + 0x38, arg2);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
     const uint64_t callResult4 = reinterpret_cast<DispatchInterface_4a*>(value6)->Invoke(arg1 + 0x44, 4);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult4);
@@ -225,14 +225,14 @@ uint64_t NiPSysBombModifier_SaveBinary(uint64_t arg1, uint64_t arg2)
 }   // namespace ns_NiPSysBombModifier_SaveBinary
 
 // @f4 0x141c6ab60
-namespace ns_NiPSysBombModifier_ctor_NiPSysBombModifier {
+namespace ns_NiPSysBombModifier_ctor_char {
 class BSFixedString;
 class NiAVObject;
 class NiPSysModifier;
 
 BSFixedString* BSFixedString_ctor_char(BSFixedString* str, const char* text);
 void BSFixedString_dtor(BSFixedString* str) throw();
-void NiPSysModifier_ctor_BSFixedString_u_int(NiPSysModifier* modifier, const BSFixedString& name, uint32_t order) throw();
+void NiPSysModifier_ctor_BSFixedString(NiPSysModifier* modifier, const BSFixedString& name, uint32_t order) throw();
 
 // The engine's interned string handle.
 class BSFixedString
@@ -255,7 +255,7 @@ public:
     NiPSysModifier(const char* name, uint32_t order)
     {
         BSFixedString fixedName;
-        NiPSysModifier_ctor_BSFixedString_u_int(this, *BSFixedString_ctor_char(&fixedName, name), order);
+        NiPSysModifier_ctor_BSFixedString(this, *BSFixedString_ctor_char(&fixedName, name), order);
         BSFixedString_dtor(&fixedName);
     }
     virtual ~NiPSysModifier();
@@ -295,7 +295,7 @@ NiPSysBombModifier::NiPSysBombModifier(const char* name, NiAVObject* bombObject,
       decayType(decayType), symmType(symmType)
 {
 }
-}   // namespace ns_NiPSysBombModifier_ctor_NiPSysBombModifier
+}   // namespace ns_NiPSysBombModifier_ctor_char
 
 // @f4 0x141c6b210
 namespace ns_NiPSysBombModifier_ProcessClone {
@@ -303,7 +303,7 @@ namespace ns_NiPSysBombModifier_ProcessClone {
 // cloned field object (no null test here), else keeps the original one.
 
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 void NiPSysModifier_ProcessClone(NiObject* self, void* cloning);
 
 struct CloneMap {
@@ -316,7 +316,7 @@ struct CloneMap {
     bool Lookup(NiObject* k, NiObject*& v) const
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, (uint64_t)k, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)k, 0);
         Entry* result = 0;
         if (entries) {
             Entry* e = &entries[hash & (capacity - 1)];
@@ -368,9 +368,9 @@ void NiPSysBombModifier_ProcessClone(Owner* self, NiCloningProcess* cloning)
 }   // namespace ns_NiPSysBombModifier_ProcessClone
 
 // @f4 0x141c6b320
-namespace ns_NiPSysBombModifier_ctor_void {
+namespace ns_NiPSysBombModifier_ctor {
 // The engine modifier constructor this type derives from.  src: reasoned name
-extern "C" void NiPSysModifier_ctor_void(void* self);
+extern "C" void NiPSysModifier_ctor(void* self);
 
 // The vtable of NiPSysBombModifier.  src: RTTI
 extern "C" char NiPSysBombModifier_vftable[];
@@ -395,7 +395,7 @@ struct NiPSysBombModifier {
 // Builds a bomb modifier with its default position and no target.  src: reasoned name
 NiPSysBombModifier* BuildBombModifier(NiPSysBombModifier* self)
 {
-    NiPSysModifier_ctor_void(self);
+    NiPSysModifier_ctor(self);
     self->vtable = NiPSysBombModifier_vftable;
     self->target = NULL;
     float* position = &self->positionX;
@@ -408,7 +408,7 @@ NiPSysBombModifier* BuildBombModifier(NiPSysBombModifier* self)
     self->symmType = 0;
     return self;
 }
-}   // namespace ns_NiPSysBombModifier_ctor_void
+}   // namespace ns_NiPSysBombModifier_ctor
 
 // @f4 0x141c6b380
 namespace ns_CreateNS_NiPSysBombModifier_Create {

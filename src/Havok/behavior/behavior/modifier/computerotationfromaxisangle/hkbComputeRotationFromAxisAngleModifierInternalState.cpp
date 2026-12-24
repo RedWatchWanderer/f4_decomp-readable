@@ -86,7 +86,7 @@ void hkbComputeRotationFromAxisAngleModifier_setInternalState(Target* target, co
 }   // namespace ns_hkbComputeRotationFromAxisAngleModifier_setInternalState
 
 // @f4 0x141fcab00
-namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_ctor_void {
+namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_ctor {
 struct Object;
 
 struct Object
@@ -97,16 +97,16 @@ struct Object
 
 extern unsigned char hkbComputeRotationFromAxisAngleModifierInternalState_vftable[];
 
-Object* hkbComputeRotationFromAxisAngleModifierInternalState_ctor_void(Object* apArg1)
+Object* hkbComputeRotationFromAxisAngleModifierInternalState_ctor(Object* apArg1)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hkbComputeRotationFromAxisAngleModifierInternalState_vftable;
     return apArg1;
 }
-}   // namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_ctor_void
+}   // namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_ctor
 
 // @f4 0x141fcab20
-namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_operator_new_u_int64 {
+namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_operator_new_2 {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
@@ -128,9 +128,9 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbComputeRotationFromAxisAngleModifierInternalState_operator_new_u_int64(unsigned long long value)
+void hkbComputeRotationFromAxisAngleModifierInternalState_operator_new_2(unsigned long long value)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     data->handler->Handle(static_cast<uint32_t>(value));
 }
-}   // namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_operator_new_u_int64
+}   // namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_operator_new_2

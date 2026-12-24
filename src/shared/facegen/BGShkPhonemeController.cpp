@@ -14,27 +14,27 @@
 #include <stdlib.h>
 
 // @f4 0x140666780
-namespace ns_lambda_3917b636_operator_call_BGShkPhonemeController {
+namespace ns_BGShkPhonemeController_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_BGShkPhonemeController(uint32_t* key, uint64_t* value) {
+bool BGShkPhonemeController_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGShkPhonemeController
+}   // namespace ns_BGShkPhonemeController_lambda_3917b636_operator_call
 
 // @f4 0x1406667d0
-namespace ns_lambda_4b841932_operator_call_BGShkPhonemeController {
+namespace ns_BGShkPhonemeController_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -54,21 +54,21 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_BGShkPhonemeController(void* unused, Record** recordSlot) {
+bool BGShkPhonemeController_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGShkPhonemeController
+}   // namespace ns_BGShkPhonemeController_lambda_4b841932_operator_call
 
 // @f4 0x1406668e0
 namespace ns_BGShkPhonemeController_Init {
@@ -126,8 +126,8 @@ bool BGShkPhonemeController_Init(BGShkPhonemeController* pThis, PhonemeSetupData
 
 // @f4 0x140666940
 namespace ns_BGShkPhonemeController_FindTarget {
-extern const char string_81[];   // "F"
-extern const char string_451[];   // "BSFaceGenNiNodeSkinned"
+extern const char str_F[];   // "F"
+extern const char str_BSFaceGenNiNodeSkinned[];   // "BSFaceGenNiNodeSkinned"
 
 // NiRefObject.h is layout-only for the reference count; BSFixedString.h has no members yet, so the
 // string handle is declared here with the members this controller uses.
@@ -233,8 +233,8 @@ public:
 // src: PC_PDB_2019 0x140666940
 bool BGShkPhonemeController::FindTarget(const char* apName, NiAVObject* apRoot)
 {
-    if (_stricmp(apName, string_81) == 0)
-        apName = string_451;
+    if (_stricmp(apName, str_F) == 0)
+        apName = str_BSFaceGenNiNodeSkinned;
 
     // The base looks the name up; a phoneme target has to be a BSFaceGenNiNode to stay attached.
 
@@ -266,7 +266,7 @@ bool BGShkPhonemeController::FindTarget(const char* apName, NiAVObject* apRoot)
 }   // namespace ns_BGShkPhonemeController_FindTarget
 
 // @f4 0x140666b00
-namespace ns_BSTScatterTableBase_KillTable_BGShkPhonemeController {
+namespace ns_BSTScatterTableBase_KillTable_BShkNonTransformController {
 struct FixedString {
     const void* entry;
 };
@@ -291,7 +291,7 @@ struct NameTable {
 
 typedef void (*ReleaseEntry)(FixedString& name, void*& value);
 
-void BSTScatterTableBase_KillTable_BGShkPhonemeController(NameTable* table, ReleaseEntry release, bool resetStorage)
+void BSTScatterTableBase_KillTable_BShkNonTransformController(NameTable* table, ReleaseEntry release, bool resetStorage)
 {
     NameTableEntry* entry = table->entries;
     if (entry) {
@@ -320,10 +320,10 @@ void BSTScatterTableBase_KillTable_BGShkPhonemeController(NameTable* table, Rele
     table->freeCount = capacity;
     table->nextFree = capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BGShkPhonemeController
+}   // namespace ns_BSTScatterTableBase_KillTable_BShkNonTransformController
 
 // @f4 0x140666ba0
-namespace ns_BSTScatterTableKernel_SetAt_BGShkPhonemeController {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
 {
@@ -348,10 +348,10 @@ struct ScatterEntry
 };
 
 // CRC-32 of a 64-bit value into a_result.
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
+void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
 
 // Builds an entry in place (null-tested) from its next link, key and value.
-void BSTScatterTableKernel_ConstructEntry_BGShkPhonemeController(ScatterEntry* a_entry, ScatterEntry* a_next, const BSFixedString& a_key, void* const& a_value);
+void BSTScatterTableKernel_ConstructEntry_BShkNonTransformController(ScatterEntry* a_entry, ScatterEntry* a_next, const BSFixedString& a_key, void* const& a_value);
 
 struct ScatterTable
 {
@@ -361,7 +361,7 @@ struct ScatterTable
 	uint32_t m_lastFree;           // 0C
 	ScatterEntry* m_eolPtr;   // 10
 
-	ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGShkPhonemeController(ScatterEntry* a_entries);
+	ScatterEntry* BSTScatterTableKernel_GetNewEntry_BShkNonTransformController(ScatterEntry* a_entries);
 
 	// The entry holding the key in the chain that starts at a_start, or null.
 	ScatterEntry* Find(ScatterEntry* a_start, const BSFixedString& a_key) const
@@ -375,11 +375,11 @@ struct ScatterTable
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_BGShkPhonemeController(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BGShkPhonemeController(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value)
 {
 	bool inserted = false;
 	if (a_entries) {
@@ -394,13 +394,13 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BGShkPhonemeController(ScatterEnt
 				found->m_value = a_value;
 				inserted = true;
 			} else {
-				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGShkPhonemeController(a_entries);
+				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BShkNonTransformController(a_entries);
 				if (freeEntry) {
 					unsigned int hash;
-					BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, (unsigned long long)entry->m_key.m_data, 0);
+					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
 					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_BGShkPhonemeController(freeEntry, entry->m_next, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_BShkNonTransformController(freeEntry, entry->m_next, a_key, a_value);
 						entry->m_next = freeEntry;
 					} else {
 						ScatterEntry* prev = home;
@@ -409,7 +409,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BGShkPhonemeController(ScatterEnt
 						}
 						memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
 						prev->m_next = freeEntry;
-						BSTScatterTableKernel_ConstructEntry_BGShkPhonemeController(entry, m_eolPtr, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_BShkNonTransformController(entry, m_eolPtr, a_key, a_value);
 					}
 					inserted = true;
 				}
@@ -418,55 +418,55 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BGShkPhonemeController(ScatterEnt
 	}
 	return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGShkPhonemeController
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController
 
 // @f4 0x140666d10
-namespace ns_BSTScatterTableBase_SetAtImpl_BGShkPhonemeController {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* crc, const void* key, uint32_t seed); // CRC-32 of a pointer
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController {
+void BSCRC32_GenerateCRC_uint64(uint32_t* crc, const void* key, uint32_t seed); // CRC-32 of a pointer
 
 // src: modding community (BSTHashMap)
 struct HashMap
 {
-    void BSTScatterTableBase_SetAtImpl_BGShkPhonemeController(void* const* key, void* value, void* extra);
-    bool BSTScatterTableKernel_SetAt_BGShkPhonemeController(void* entries, uint32_t hash, void* const* key, void* value, void* extra); // tries to insert
-    void BSTScatterTableBase_Rehash_BGShkPhonemeController();                                                                       // grows the table
+    void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController(void* const* key, void* value, void* extra);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController(void* entries, uint32_t hash, void* const* key, void* value, void* extra); // tries to insert
+    void BSTScatterTableBase_Rehash_BShkNonTransformController();                                                                       // grows the table
 
     uint8_t unk000[0x318];
     void*   entries; // 0x318
 };
 
 // insert: retries after growing the table until the entry fits.
-void HashMap::BSTScatterTableBase_SetAtImpl_BGShkPhonemeController(void* const* key, void* value, void* extra)
+void HashMap::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController(void* const* key, void* value, void* extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     uint32_t h = hash;
-    while (!BSTScatterTableKernel_SetAt_BGShkPhonemeController(entries, h, key, value, extra))
-        BSTScatterTableBase_Rehash_BGShkPhonemeController();
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController(entries, h, key, value, extra))
+        BSTScatterTableBase_Rehash_BShkNonTransformController();
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGShkPhonemeController
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController
 
 // @f4 0x140666db0
 namespace ns_AutoRegisterCreator_ctor_BGShkPhonemeController {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGShkPhonemeController, BShkNonTransformController>, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32>>
-extern const void* const AutoRegisterFactory_vftable_17;
+extern const void* const AutoRegisterFactory_vftable_BGShkPhonemeController;
 // vtable of AutoRegisterCreator<BGShkPhonemeController, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32>>
-extern const void* const AutoRegisterCreator_vftable_16;
+extern const void* const AutoRegisterCreator_vftable_BGShkPhonemeController;
 
 class BSFixedString;
 
-void* BSTSingletonImplicit_QInstance_BGShkPhonemeController();
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_BShkNonTransformController(void* creators, const BSFixedString& key, const void* const* creator);
+void* BSTSingletonImplicit_QInstance_BShkNonTransformController();
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(void* creators, const BSFixedString& key, const void* const* creator);
 
 // src: RTTI AutoRegisterCreator<BGShkPhonemeController, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32>>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the BShkNonTransformController
 // factory manager, then the derived vtable is installed.
 const void** AutoRegisterCreator_BGShkPhonemeController(const void** creator, const BSFixedString& key)
 {
-    *creator = &AutoRegisterFactory_vftable_17;
+    *creator = &AutoRegisterFactory_vftable_BGShkPhonemeController;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_BShkNonTransformController(static_cast<char*>(BSTSingletonImplicit_QInstance_BGShkPhonemeController()) + 8, key, &self);
-    *creator = &AutoRegisterCreator_vftable_16;
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(static_cast<char*>(BSTSingletonImplicit_QInstance_BShkNonTransformController()) + 8, key, &self);
+    *creator = &AutoRegisterCreator_vftable_BGShkPhonemeController;
     return creator;
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGShkPhonemeController
@@ -474,48 +474,48 @@ const void** AutoRegisterCreator_BGShkPhonemeController(const void** creator, co
 // @f4 0x140666e00
 namespace ns_AutoRegisterFactory_ctor_BGShkPhonemeController {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGShkPhonemeController, BShkNonTransformController>, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32>>
-extern const void* const AutoRegisterFactory_vftable_17;
+extern const void* const AutoRegisterFactory_vftable_BGShkPhonemeController;
 
 class BSFixedString;
 
-void* BSTSingletonImplicit_QInstance_BGShkPhonemeController();
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_BShkNonTransformController(void* creators, const BSFixedString& key, const void* const* creator);
+void* BSTSingletonImplicit_QInstance_BShkNonTransformController();
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(void* creators, const BSFixedString& key, const void* const* creator);
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGShkPhonemeController, BShkNonTransformController>, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32>>
 // (constructor): registers the creator under its key with the BShkNonTransformController factory manager.
 const void** AutoRegisterFactory_BGShkPhonemeController(const void** creator, const BSFixedString& key)
 {
-    *creator = &AutoRegisterFactory_vftable_17;
+    *creator = &AutoRegisterFactory_vftable_BGShkPhonemeController;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_BShkNonTransformController(static_cast<char*>(BSTSingletonImplicit_QInstance_BGShkPhonemeController()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(static_cast<char*>(BSTSingletonImplicit_QInstance_BShkNonTransformController()) + 8, key, &self);
     return creator;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGShkPhonemeController
 
 // @f4 0x140666f00
-namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSFixedString_IBSTCreator_BShkNonTransformController {
-void BSFixedString_ctor_BSFixedString(void*, void*, void*);
+namespace ns_BSTScatterTableDefaultKVStorage_ctor_BShkNonTransformController {
+void BSFixedString_ctor_2(void*, void*, void*);
 
-void* BSTScatterTableDefaultKVStorage_ctor_BSFixedString_IBSTCreator_BShkNonTransformController(void* apArg1, void* apArg2, void* apArg3)
+void* BSTScatterTableDefaultKVStorage_ctor_BShkNonTransformController(void* apArg1, void* apArg2, void* apArg3)
 {
-    BSFixedString_ctor_BSFixedString(apArg1, apArg2, apArg3);
+    BSFixedString_ctor_2(apArg1, apArg2, apArg3);
     *(void**)((uint8_t*)apArg1 + 8) = *(void**)(apArg3);
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSFixedString_IBSTCreator_BShkNonTransformController
+}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BShkNonTransformController
 
 // @f4 0x140666f30
-namespace ns_BSTScatterTableEntry_ctor_BGShkPhonemeController {
+namespace ns_BSTScatterTableEntry_ctor_BShkNonTransformController {
 struct BSFixedString
 {
-    void BSFixedString_ctor_BSFixedString(const char* text); // constructor
+    void BSFixedString_ctor_2(const char* text); // constructor
 
     const char* data;
 };
 
 struct Entry
 {
-    Entry* BSTScatterTableEntry_ctor_BGShkPhonemeController(void* value, const char* name, const uint64_t* data);
+    Entry* BSTScatterTableEntry_ctor_BShkNonTransformController(void* value, const char* name, const uint64_t* data);
 
     BSFixedString name;  // 0x00
     uint64_t                data;  // 0x08
@@ -523,14 +523,14 @@ struct Entry
 };
 
 // Constructor: the name, a copy of the data and the value.
-Entry* Entry::BSTScatterTableEntry_ctor_BGShkPhonemeController(void* value, const char* name, const uint64_t* data)
+Entry* Entry::BSTScatterTableEntry_ctor_BShkNonTransformController(void* value, const char* name, const uint64_t* data)
 {
-    this->name.BSFixedString_ctor_BSFixedString(name);
+    this->name.BSFixedString_ctor_2(name);
     this->data = *data;
     this->value = value;
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_BGShkPhonemeController
+}   // namespace ns_BSTScatterTableEntry_ctor_BShkNonTransformController
 
 // @f4 0x140667000
 namespace ns_BGShkPhonemeController_ctor {
@@ -552,28 +552,28 @@ struct Object
 };
 
 extern void* BGShkPhonemeController_vftable[];
-void BSFixedString_ctor_void(void*);
+void BSFixedString_ctor(void*);
 
 Object* BGShkPhonemeController_ctor(Object* apThis)
 {
 	apThis->u8 = 0;
 	apThis->u10 = 0;
 	apThis->pVtable = BGShkPhonemeController_vftable;
-	BSFixedString_ctor_void(&apThis->k18);
+	BSFixedString_ctor(&apThis->k18);
 	apThis->u22 = 6;
 	return apThis;
 }
 }   // namespace ns_BGShkPhonemeController_ctor
 
 // @f4 0x1406670f0
-namespace ns_BSTScatterTableBase_dtor_BGShkPhonemeController {
+namespace ns_BSTScatterTableBase_dtor_BShkNonTransformController {
 struct Entry {
     void* unk00;
     void* unk08;
     void* unk10;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_BSFixedString_IBSTCreator_BShkNonTransformController(void* self, void** slot);
+void BSTScatterTableKernel_NoOpFunctor_BShkNonTransformController(void* self, void** slot);
 void BSFixedString_dtor(void* self);
 
 class Container {
@@ -586,7 +586,7 @@ public:
     Entry* entries;
 };
 
-void BSTScatterTableBase_dtor_BGShkPhonemeController(Container* self)
+void BSTScatterTableBase_dtor_BShkNonTransformController(Container* self)
 {
     Entry* e = self->entries;
     if (e) {
@@ -594,7 +594,7 @@ void BSTScatterTableBase_dtor_BGShkPhonemeController(Container* self)
         while (n != 0) {
             --n;
             if (e->unk10 != 0) {
-                BSTScatterTableKernel_NoOpFunctor_BSFixedString_IBSTCreator_BShkNonTransformController(e, &e->unk08);
+                BSTScatterTableKernel_NoOpFunctor_BShkNonTransformController(e, &e->unk08);
                 e->unk10 = 0;
                 BSFixedString_dtor(e);
             }
@@ -610,7 +610,7 @@ void BSTScatterTableBase_dtor_BGShkPhonemeController(Container* self)
         self->unk0c = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_BGShkPhonemeController
+}   // namespace ns_BSTScatterTableBase_dtor_BShkNonTransformController
 
 // @f4 0x140667200
 namespace ns_BGShkPhonemeController_dtor {
@@ -779,14 +779,14 @@ IBSTCreator<BShkNonTransformController>* BSTDerivedCreator_BGShkPhonemeControlle
 }   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGShkPhonemeController
 
 // @f4 0x1406673e0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGShkPhonemeController {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BShkNonTransformController {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGShkPhonemeController(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_BShkNonTransformController(void* apArg1, int apArg2)
 {
     *(void**)((char*)apArg1 + 0x10) = 0;
     BSFixedString_dtor(apArg1, apArg2);
@@ -800,7 +800,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGShkPhonemeController(void* apA
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGShkPhonemeController
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BShkNonTransformController
 
 // @f4 0x140667440
 namespace ns_IBSTCreator_BShkNonTransformController_scalar_deleting_dtor {
@@ -963,7 +963,7 @@ Object* BShkNonTransformController_scalar_deleting_dtor(Object* apThis, unsigned
 }   // namespace ns_BShkNonTransformController_scalar_deleting_dtor
 
 // @f4 0x140667600
-namespace ns_BSTScatterTableKernel_ConstructEntry_BGShkPhonemeController {
+namespace ns_BSTScatterTableKernel_ConstructEntry_BShkNonTransformController {
 struct Owner;
 struct Target;
 
@@ -973,7 +973,7 @@ struct FixedString
     const char* data;
 };
 
-void BSFixedString_ctor_BSFixedString(FixedString* string, const char* text);
+void BSFixedString_ctor_2(FixedString* string, const char* text);
 
 // Named link: a name, its target and the owner.
 struct NamedLink
@@ -984,16 +984,16 @@ struct NamedLink
 };
 
 // Builds a link in the given storage, if any.
-void BSTScatterTableKernel_ConstructEntry_BGShkPhonemeController(NamedLink* link, Owner* owner, const char* name, Target* const* target)
+void BSTScatterTableKernel_ConstructEntry_BShkNonTransformController(NamedLink* link, Owner* owner, const char* name, Target* const* target)
 {
     if (link)
     {
-        BSFixedString_ctor_BSFixedString(&link->name, name);
+        BSFixedString_ctor_2(&link->name, name);
         link->target = *target;
         link->owner = owner;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGShkPhonemeController
+}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BShkNonTransformController
 
 // @f4 0x140667650
 namespace ns_BSTDerivedCreator_Create_BGShkPhonemeController {
@@ -1002,7 +1002,7 @@ extern int MemoryManager_Instance_uiinitFence;       // its initialization state
 
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-void BSFixedString_ctor_void(void* self) throw();
+void BSFixedString_ctor(void* self) throw();
 
 // src: RTTI (BShkNonTransformController base of BGShkPhonemeController)
 class BShkNonTransformController
@@ -1020,7 +1020,7 @@ class BGShkPhonemeController : public BShkNonTransformController
 public:
     BGShkPhonemeController() throw()
     {
-        BSFixedString_ctor_void(&sub);
+        BSFixedString_ctor(&sub);
         flags = 6;
     }
     virtual ~BGShkPhonemeController();
@@ -1065,23 +1065,23 @@ void BSTDerivedCreator_Destroy_BGShkPhonemeController(void*, BShkNonTransformCon
 #pragma pop_macro("BShkNonTransformController_DESTRUCTOR_DECLARED")
 
 // @f4 0x140667700
-namespace ns_BSTScatterTableKernel_DestructEntry_BGShkPhonemeController {
+namespace ns_BSTScatterTableKernel_DestructEntry_BShkNonTransformController {
 void BSFixedString_dtor(void*);
 
 class TESObjectREFR {
 public:
-    void BSTScatterTableKernel_DestructEntry_BGShkPhonemeController();
+    void BSTScatterTableKernel_DestructEntry_BShkNonTransformController();
 };
 
-void TESObjectREFR::BSTScatterTableKernel_DestructEntry_BGShkPhonemeController()
+void TESObjectREFR::BSTScatterTableKernel_DestructEntry_BShkNonTransformController()
 {
     *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x10) = nullptr;
     BSFixedString_dtor(this);
 }
-}   // namespace ns_BSTScatterTableKernel_DestructEntry_BGShkPhonemeController
+}   // namespace ns_BSTScatterTableKernel_DestructEntry_BShkNonTransformController
 
 // @f4 0x140667710
-namespace ns_BShkNonTransformController_FindTarget_BShkNonTransformController_ConstructionInfo {
+namespace ns_BShkNonTransformController_FindTarget_ConstructionInfo {
 struct Arg1;
 class Object;
 
@@ -1112,7 +1112,7 @@ void BShkNonTransformController_FindTarget(Object* apThis, Arg1* apArg1)
 {
 	apThis->V3(&apArg1->k54, apArg1->u8);
 }
-}   // namespace ns_BShkNonTransformController_FindTarget_BShkNonTransformController_ConstructionInfo
+}   // namespace ns_BShkNonTransformController_FindTarget_ConstructionInfo
 
 // @f4 0x140667720
 namespace ns_BSFaceGenAnimationData_GetMorphValue {
@@ -1138,7 +1138,7 @@ extern "C" float BSFaceGenAnimationData_GetMorphValue(TargetStruct* self, uint32
 }   // namespace ns_BSFaceGenAnimationData_GetMorphValue
 
 // @f4 0x140667740
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGShkPhonemeController {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BShkNonTransformController {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -1156,7 +1156,7 @@ struct ScatterTable24 {
 };
 
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BGShkPhonemeController(ScatterTable24* table, ScatterEntry24* entries)
+ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BShkNonTransformController(ScatterTable24* table, ScatterEntry24* entries)
 {
     ScatterEntry24* result = NULL;
     const uint32_t freeCount = table->freeCount;
@@ -1173,7 +1173,7 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BGShkPhonemeController(Scatter
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGShkPhonemeController
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BShkNonTransformController
 
 // @f4 0x1406677d0
 namespace ns_BShkNonTransformController_Init {
@@ -1196,12 +1196,12 @@ uint8_t BShkNonTransformController_Init(uint64_t arg1, uint64_t arg2, uint64_t a
 }   // namespace ns_BShkNonTransformController_Init
 
 // @f4 0x140667820
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_IBSTCreator_BShkNonTransformController {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BShkNonTransformController {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSFixedString_IBSTCreator_BShkNonTransformController()
+void BSTScatterTableKernel_NoOpFunctor_BShkNonTransformController()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_IBSTCreator_BShkNonTransformController
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BShkNonTransformController
 
 // @f4 0x140667830
 namespace ns_BGShkPhonemeController_QFaceGenNiNodeTarget {
@@ -1217,7 +1217,7 @@ void* BGShkPhonemeController_QFaceGenNiNodeTarget(UnkObject* self) {
 }   // namespace ns_BGShkPhonemeController_QFaceGenNiNodeTarget
 
 // @f4 0x140667840
-namespace ns_BSTSingletonImplicit_QInstance_BGShkPhonemeController {
+namespace ns_BSTSingletonImplicit_QInstance_BShkNonTransformController {
 // src: PC_PDB_2019 0x140667840
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BShkNonTransformController>,64,BSTSingletonImplicit> >::QInstance
 
@@ -1245,7 +1245,7 @@ struct FactoryMapEntry
 };
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
-extern char BSTScatterTableKernel_deadbeef_142;
+extern char BSTScatterTableKernel_deadbeef_BShkNonTransformController;
 
 // src: PC_PDB_2019 (BSTFactoryManager: a BSTStaticHashMap<Key, const Creator*, N>, reduced)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -1254,7 +1254,7 @@ class BSTFactoryManager
 public:
     typedef FactoryMapEntry<Key, Creator> Entry;
 
-    BSTFactoryManager() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel((Entry*)&BSTScatterTableKernel_deadbeef_142), pEntries(0) {}
+    BSTFactoryManager() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel((Entry*)&BSTScatterTableKernel_deadbeef_BShkNonTransformController), pEntries(0) {}
     ~BSTFactoryManager();
 
     uint64_t uiHashPad;                 // 00
@@ -1276,19 +1276,19 @@ public:
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<BShkNonTransformController>, 32, BSTSingletonImplicit> FactoryInstance;
 
-extern unsigned int BSTSingletonImplicit_initBarrier_11;
-extern uint32_t BSTSingletonImplicit_local_static_guard_15;
-extern FactoryInstance BSTSingletonImplicit_instance_11;
-void atexit_BSTSingletonImplicit_instance_BGShkPhonemeController();
+extern unsigned int BSTSingletonImplicit_initBarrier_BShkNonTransformController;
+extern uint32_t BSTSingletonImplicit_local_static_guard_BShkNonTransformController;
+extern FactoryInstance BSTSingletonImplicit_instance_BShkNonTransformController;
+void atexit_BSTSingletonImplicit_instance_BShkNonTransformController();
 
 template <>
 FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 {
     struct SpinCounter { unsigned int uiCount; };
-    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_11;
+    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_BShkNonTransformController;
     if (uiBarrier != 2)
     {
-        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_11, 1, 0);
+        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_BShkNonTransformController, 1, 0);
         if (uiBarrier == 1)
         {
             SpinCounter spin = { 0 };
@@ -1303,29 +1303,29 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
                 {
                     Sleep(1);
                 }
-                uiBarrier = BSTSingletonImplicit_initBarrier_11;
+                uiBarrier = BSTSingletonImplicit_initBarrier_BShkNonTransformController;
             } while (uiBarrier == 1);
         }
     }
 
-    if (!(BSTSingletonImplicit_local_static_guard_15 & 1))
+    if (!(BSTSingletonImplicit_local_static_guard_BShkNonTransformController & 1))
     {
-        BSTSingletonImplicit_local_static_guard_15 |= 1;
-        new (&BSTSingletonImplicit_instance_11) FactoryInstance;
-        atexit(atexit_BSTSingletonImplicit_instance_BGShkPhonemeController);
+        BSTSingletonImplicit_local_static_guard_BShkNonTransformController |= 1;
+        new (&BSTSingletonImplicit_instance_BShkNonTransformController) FactoryInstance;
+        atexit(atexit_BSTSingletonImplicit_instance_BShkNonTransformController);
     }
 
     if (uiBarrier == 0)
     {
         _mm_mfence();
-        BSTSingletonImplicit_initBarrier_11 = 2;
+        BSTSingletonImplicit_initBarrier_BShkNonTransformController = 2;
     }
-    return BSTSingletonImplicit_instance_11;
+    return BSTSingletonImplicit_instance_BShkNonTransformController;
 }
-}   // namespace ns_BSTSingletonImplicit_QInstance_BGShkPhonemeController
+}   // namespace ns_BSTSingletonImplicit_QInstance_BShkNonTransformController
 
 // @f4 0x140667980
-namespace ns_BSTFactoryManager_RegisterFactory_BSFixedString_IBSTCreator_BShkNonTransformController {
+namespace ns_BSTFactoryManager_RegisterFactory_BShkNonTransformController {
 struct Arg;
 
 // An object with a member at +0x08.  src: reasoned name
@@ -1337,25 +1337,25 @@ struct Holder {
     char unknown000[8];
     Member member;
 
-    bool BSTFactoryManager_RegisterFactory_BSFixedString_IBSTCreator_BShkNonTransformController(Arg* first, Arg* second);
+    bool BSTFactoryManager_RegisterFactory_BShkNonTransformController(Arg* first, Arg* second);
 };
 
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_BShkNonTransformController(Member* member, Arg* first, Arg** second);
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(Member* member, Arg* first, Arg** second);
 
 // Hands both arguments to the member; always succeeds.
-bool Holder::BSTFactoryManager_RegisterFactory_BSFixedString_IBSTCreator_BShkNonTransformController(Arg* first, Arg* second)
+bool Holder::BSTFactoryManager_RegisterFactory_BShkNonTransformController(Arg* first, Arg* second)
 {
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_BShkNonTransformController(&member, first, &second);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(&member, first, &second);
     return true;
 }
-}   // namespace ns_BSTFactoryManager_RegisterFactory_BSFixedString_IBSTCreator_BShkNonTransformController
+}   // namespace ns_BSTFactoryManager_RegisterFactory_BShkNonTransformController
 
 // @f4 0x1406679a0
-namespace ns_BSTScatterTableBase_Rehash_BGShkPhonemeController {
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
-extern void BSTScatterTableKernel_SetAt_BGShkPhonemeController_2(void* table, void* entries, uint32_t hash, void* entry);
+namespace ns_BSTScatterTableBase_Rehash_BShkNonTransformController {
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(void* table, void* entries, uint32_t hash, void* entry);
 
-void BSTScatterTableBase_Rehash_BGShkPhonemeController(void* self)
+void BSTScatterTableBase_Rehash_BShkNonTransformController(void* self)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t oldCap = *reinterpret_cast<uint32_t*>(base + 0x4);
@@ -1381,17 +1381,17 @@ void BSTScatterTableBase_Rehash_BGShkPhonemeController(void* self)
             --n;
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *reinterpret_cast<uint64_t*>(oldEntries), 0);
-                BSTScatterTableKernel_SetAt_BGShkPhonemeController_2(self, *reinterpret_cast<void**>(base + 0x318), hash, oldEntries);
+                BSCRC32_GenerateCRC_uint64(&hash, *reinterpret_cast<uint64_t*>(oldEntries), 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(self, *reinterpret_cast<void**>(base + 0x318), hash, oldEntries);
             }
             oldEntries += 0x18;
         } while (n != 0);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BGShkPhonemeController
+}   // namespace ns_BSTScatterTableBase_Rehash_BShkNonTransformController
 
 // @f4 0x140667a60
-namespace ns_BSTScatterTableKernel_SetAt_BGShkPhonemeController_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2 {
 struct HashEntry
 {
     uint64_t key;
@@ -1408,10 +1408,10 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGShkPhonemeController(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_BShkNonTransformController(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BGShkPhonemeController_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
     bool inserted = false;
     if (entries) {
@@ -1421,9 +1421,9 @@ bool BSTScatterTableKernel_SetAt_BGShkPhonemeController_2(HashTable* table, Hash
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGShkPhonemeController(table, entries);
+            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BShkNonTransformController(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
@@ -1442,14 +1442,14 @@ bool BSTScatterTableKernel_SetAt_BGShkPhonemeController_2(HashTable* table, Hash
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGShkPhonemeController_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2
 
 // @f4 0x140667bb0
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_BShkNonTransformController {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2 {
 // Engine helpers, bound by address.
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(void* result, void* key, bool flag);
-extern bool BSTScatterTableKernel_SetAt_BGShkPhonemeController(void* self, void* list, uint32_t value, void* arg2, void* arg3, uint8_t* out);
-extern void BSTScatterTableBase_Rehash_BGShkPhonemeController(void* self);
+extern void BSCRC32_GenerateCRC_uint64(void* result, void* key, bool flag);
+extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController(void* self, void* list, uint32_t value, void* arg2, void* arg3, uint8_t* out);
+extern void BSTScatterTableBase_Rehash_BShkNonTransformController(void* self);
 
 // The owning object: it keeps a list handle at 0x318.
 struct Object {
@@ -1457,26 +1457,26 @@ struct Object {
     void* list;
 };
 
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_BShkNonTransformController(Object* self, void** arg2, void* arg3)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(Object* self, void** arg2, void* arg3)
 {
     uint32_t scratch;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&scratch, *arg2, false);
+    BSCRC32_GenerateCRC_uint64(&scratch, *arg2, false);
     uint32_t value = scratch;
     uint8_t out;
-    while (!BSTScatterTableKernel_SetAt_BGShkPhonemeController(self, self->list, value, arg2, arg3, &out))
-        BSTScatterTableBase_Rehash_BGShkPhonemeController(self);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController(self, self->list, value, arg2, arg3, &out))
+        BSTScatterTableBase_Rehash_BShkNonTransformController(self);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_BShkNonTransformController
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2
 
 // @f4 0x142bb6190
-namespace ns_atexit_BSTSingletonImplicit_instance_BGShkPhonemeController {
+namespace ns_atexit_BSTSingletonImplicit_instance_BShkNonTransformController {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char instance_at_8_BGShkPhonemeController;
-void BSTScatterTableBase_dtor_BGShkPhonemeController(void *object);
+void BSTScatterTableBase_dtor_BShkNonTransformController(void *object);
 
-void atexit_BSTSingletonImplicit_instance_BGShkPhonemeController() { BSTScatterTableBase_dtor_BGShkPhonemeController(&instance_at_8_BGShkPhonemeController); }
-}   // namespace ns_atexit_BSTSingletonImplicit_instance_BGShkPhonemeController
+void atexit_BSTSingletonImplicit_instance_BShkNonTransformController() { BSTScatterTableBase_dtor_BShkNonTransformController(&instance_at_8_BGShkPhonemeController); }
+}   // namespace ns_atexit_BSTSingletonImplicit_instance_BShkNonTransformController
 
 // @f4 0x142bb61a0
 namespace ns_atexit_registerPhonemeController {

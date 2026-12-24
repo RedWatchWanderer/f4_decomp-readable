@@ -286,7 +286,7 @@ enum NiMemEventType
 struct MemoryManager
 {
     static void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* initState);
-    void* MemoryManager_Reallocate_void_u_int64_u_int_bool(void* memory, uint64_t size, uint32_t alignment, bool alignmentRequired);
+    void* MemoryManager_Reallocate_uint(void* memory, uint64_t size, uint32_t alignment, bool alignmentRequired);
 };
 
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -309,8 +309,8 @@ public:
 void* BSNiAllocator::ReallocateExternal(void* pvMemory, unsigned __int64& stSizeInBytes, unsigned __int64& stAlignment, NiMemEventType eEventType, bool bProvideAccurateSizeOnDeallocate, unsigned __int64 stSizeCurrent, char const* pcFile, int iLine, char const* pcFunction)
 {
     if (eEventType == NI_EXTERNAL_ALIGNEDREALLOC)
-        return GetMemoryManager().MemoryManager_Reallocate_void_u_int64_u_int_bool(pvMemory, stSizeInBytes, (uint32_t)stAlignment, true);
-    return GetMemoryManager().MemoryManager_Reallocate_void_u_int64_u_int_bool(pvMemory, stSizeInBytes, 0, false);
+        return GetMemoryManager().MemoryManager_Reallocate_uint(pvMemory, stSizeInBytes, (uint32_t)stAlignment, true);
+    return GetMemoryManager().MemoryManager_Reallocate_uint(pvMemory, stSizeInBytes, 0, false);
 }
 }   // namespace ns_BSNiAllocator_ReallocateExternal
 
@@ -437,10 +437,10 @@ void* ScalarDeletingDestructor(NiAllocator* object, unsigned int flags)
 
 // @f4 0x141b3f8a0
 namespace ns_MemoryManager_ReallocateAligned {
-void MemoryManager_Reallocate_void_u_int64_u_int_bool(void* first, void* second, void* third, void* fourth, uint8_t fifth);
+void MemoryManager_Reallocate_uint(void* first, void* second, void* third, void* fourth, uint8_t fifth);
 
 void MemoryManager_ReallocateAligned(void* first, void* second, void* third, void* fourth)
 {
-    MemoryManager_Reallocate_void_u_int64_u_int_bool(first, second, third, fourth, 1);
+    MemoryManager_Reallocate_uint(first, second, third, fourth, 1);
 }
 }   // namespace ns_MemoryManager_ReallocateAligned

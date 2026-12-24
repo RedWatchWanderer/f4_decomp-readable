@@ -32,7 +32,7 @@ struct ApplyColorUpdateEventSource {
     BSTEventSource<ApplyColorUpdateEvent> source;
 };
 
-extern ApplyColorUpdateEventSource* BSTSingletonSDMBase_pinstanceS_355;
+extern ApplyColorUpdateEventSource* BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent;
 
 class BSGFxDisplayObject {
 public:
@@ -85,8 +85,8 @@ public:
 // src: PC_PDB_2019 0x1420f16d0
 BSGFxShaderFXTarget::~BSGFxShaderFXTarget() throw()
 {
-    if (BSTSingletonSDMBase_pinstanceS_355)
-        BSTSingletonSDMBase_pinstanceS_355->source.UnregisterSink(this);
+    if (BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent)
+        BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent->source.UnregisterSink(this);
 
 }
 }   // namespace ns_BSGFxShaderFXTarget_dtor
@@ -115,7 +115,7 @@ void BSGFxShaderFXTarget::AppendShaderFXInfos(BSTArray<UIShaderFXInfo>* colorFX,
 }   // namespace ns_BSGFxShaderFXTarget_AppendShaderFXInfos
 
 // @f4 0x1420f1c20
-namespace ns_BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes_float {
+namespace ns_BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes {
 extern const float real_3f800000;
 extern const float real_3f000000;
 
@@ -138,10 +138,10 @@ struct Obj
     char pad90[0x1c];
     int mode;           // 0xac
 
-    void BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes_float(int mode, float f);
+    void BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(int mode, float f);
 };
 
-void Obj::BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes_float(int m, float f)
+void Obj::BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(int m, float f)
 {
     mode = m;
     BSGFxShaderFXTarget_ApplyBackgroundColorFromType(this);
@@ -151,10 +151,10 @@ void Obj::BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes_float(
     p2.Set(t, one);
     flags |= 1;
 }
-}   // namespace ns_BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes_float
+}   // namespace ns_BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes
 
 // @f4 0x1420f1c90
-namespace ns_BSGFxShaderFXTarget_EnableShadedBackground_NiColor_float {
+namespace ns_BSGFxShaderFXTarget_EnableShadedBackground_NiColor {
 struct Object;
 struct Object2;
 
@@ -183,7 +183,7 @@ struct Object2
 };
 
 
-int BSGFxShaderFXTarget_EnableShadedBackground_NiColor_float(Object* apArg1, Object2* apArg2, float apArg3)
+int BSGFxShaderFXTarget_EnableShadedBackground_NiColor(Object* apArg1, Object2* apArg2, float apArg3)
 {
     apArg1->mac = 4;
     apArg1->m68 = apArg2->m0;
@@ -198,7 +198,7 @@ int BSGFxShaderFXTarget_EnableShadedBackground_NiColor_float(Object* apArg1, Obj
     apArg1->m8c |= 1;
     return value;
 }
-}   // namespace ns_BSGFxShaderFXTarget_EnableShadedBackground_NiColor_float
+}   // namespace ns_BSGFxShaderFXTarget_EnableShadedBackground_NiColor
 
 // @f4 0x1420f1cf0
 namespace ns_BSGFxShaderFXTarget_EnableVerticalGradient {
@@ -307,7 +307,7 @@ void BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(Object* apThis, unsigned int a
 }   // namespace ns_BSGFxShaderFXTarget_CreateAndSetFiltersToHUD
 
 // @f4 0x1420f1de0
-namespace ns_BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor_float {
+namespace ns_BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor {
 struct Object
 {
 	char pad00[0xa8];
@@ -315,15 +315,15 @@ struct Object
 };
 void BSGFxShaderFXTarget_EnableColorMultipliers(Object* apThis);
 
-void BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor_float(Object* apThis)
+void BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor(Object* apThis)
 {
 	apThis->ua8 = 7;
 	BSGFxShaderFXTarget_EnableColorMultipliers(apThis);
 }
-}   // namespace ns_BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor_float
+}   // namespace ns_BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor
 
 // @f4 0x1420f1e00
-namespace ns_BSGFxShaderFXTarget_CreateAndSetFiltersToColor_u_int_u_int_u_int_float {
+namespace ns_BSGFxShaderFXTarget_CreateAndSetFiltersToColor_uint {
 extern float real_3b808081;
 
 struct Color4f {
@@ -340,7 +340,7 @@ struct ColorTarget {
     int mode;
 };
 
-void BSGFxShaderFXTarget_CreateAndSetFiltersToColor_u_int_u_int_u_int_float(ColorTarget* target, uint8_t r, uint8_t g, uint8_t b, float alpha)
+void BSGFxShaderFXTarget_CreateAndSetFiltersToColor_uint(ColorTarget* target, uint8_t r, uint8_t g, uint8_t b, float alpha)
 {
     float scale = real_3b808081;
     Color4f color;
@@ -350,7 +350,7 @@ void BSGFxShaderFXTarget_CreateAndSetFiltersToColor_u_int_u_int_u_int_float(Colo
     color.b = (float)b * scale;
     BSGFxShaderFXTarget_EnableColorMultipliers(target, &color, alpha);
 }
-}   // namespace ns_BSGFxShaderFXTarget_CreateAndSetFiltersToColor_u_int_u_int_u_int_float
+}   // namespace ns_BSGFxShaderFXTarget_CreateAndSetFiltersToColor_uint
 
 // @f4 0x1420f1e70
 namespace ns_BSGFxShaderFXTarget_SetUseAlphaForDropshadow {
@@ -424,7 +424,7 @@ int BSGFxShaderFXTarget::ProcessEvent(const ShaderFXEvent&, BSTEventSource*)
 namespace ns_BSGFxShaderFXTarget_GetFlashObjectShadedBackgroundSettings {
 extern "C" bool BSGFxObject_HasMember(void* self, const char* name);
 extern "C" bool BSGFxObject_GetMemberBool(void* self, const char* name);
-extern "C" void BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes_float(void* self, int a, float b);
+extern "C" void BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(void* self, int a, float b);
 extern "C" float real_3f800000;
 
 struct Cls {
@@ -439,7 +439,7 @@ extern "C" void BSGFxShaderFXTarget_GetFlashObjectShadedBackgroundSettings(Cls* 
     if ((self->unk10 & 0x8f) == 0xa) {
         if (BSGFxObject_HasMember(&self->unk08, "bUseShadedBackground")) {
             if (BSGFxObject_GetMemberBool(&self->unk08, "bUseShadedBackground")) {
-                BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes_float(self, 1, real_3f800000);
+                BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(self, 1, real_3f800000);
             }
         }
     }
@@ -470,7 +470,7 @@ public:
     char pad00[0x40];
 };
 
-template <class T> class BSTArray_1420f20d0
+template <class T> class LocalBSTArray
 {
 public:
     unsigned int size() const { return uiSize; }
@@ -504,7 +504,7 @@ private:
     NiRect<float> GetScreenSpaceBounds() const;
     void GetColorBoundRects(BSTObjectArena<ShaderFXBounds, BSTObjectArenaScrapAlloc, 32>& arOutArena) const;
     char pad50[0x40];
-    BSTArray_1420f20d0<BSGFxShaderFXTarget*> ShaderFXObjectsA; // +0x90
+    LocalBSTArray<BSGFxShaderFXTarget*> ShaderFXObjectsA; // +0x90
 };
 
 void BSGFxShaderFXTarget::GetColorBoundRects(BSTObjectArena<ShaderFXBounds, BSTObjectArenaScrapAlloc, 32>& arOutArena) const
@@ -783,7 +783,7 @@ NiRectF ShaderFXUtils_TransformQuad(const NiRectF& rect, float dx, float dy, flo
 }   // namespace ns_ShaderFXUtils_TransformQuad
 
 // @f4 0x1420f2de0
-namespace ns_BSTObjectArena_Add_NiRect_float_float {
+namespace ns_BSTObjectArena_Add_BSGFxShaderFXTarget {
 // The 0x14-byte entry appended to the arena.  src: reasoned name
 struct Quad
 {
@@ -807,7 +807,7 @@ struct Arena
 extern "C" ArenaEntry* BSTObjectArena_Reserve_BSGFxShaderFXTarget(Arena* pArena);
 
 // Appends one entry and returns its index.  src: reasoned name
-int32_t BSTObjectArena_Add_NiRect_float_float(Arena* pArena, const ArenaEntry* pEntry, float fValue)
+int32_t BSTObjectArena_Add_BSGFxShaderFXTarget(Arena* pArena, const ArenaEntry* pEntry, float fValue)
 {
     ArenaEntry* pNew = BSTObjectArena_Reserve_BSGFxShaderFXTarget(pArena);
     if (pNew != NULL)
@@ -817,10 +817,10 @@ int32_t BSTObjectArena_Add_NiRect_float_float(Arena* pArena, const ArenaEntry* p
     }
     return pArena->m_iCount - 1;
 }
-}   // namespace ns_BSTObjectArena_Add_NiRect_float_float
+}   // namespace ns_BSTObjectArena_Add_BSGFxShaderFXTarget
 
 // @f4 0x1420f2e40
-namespace ns_BSTArray_Add_NiRect_float_UIShaderColors {
+namespace ns_BSTArray_Add_UIShaderFXInfo {
 template <class T>
 class NiRect {
 public:
@@ -888,16 +888,16 @@ uint32_t BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator>::
         ConstructItem(&static_cast<UIShaderFXInfo*>(pBuffer)[uiIndex], aP0, aP1);
     return uiIndex;
 }
-}   // namespace ns_BSTArray_Add_NiRect_float_UIShaderColors
+}   // namespace ns_BSTArray_Add_UIShaderFXInfo
 
 // @f4 0x1420f2fd0
-namespace ns_Find_BSGFxShaderFXTarget {
+namespace ns_Find_ApplyColorUpdateEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_BSGFxShaderFXTarget(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_ApplyColorUpdateEvent(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -906,10 +906,10 @@ int32_t Find_BSGFxShaderFXTarget(BSTPointerArray* array, void* const* key, uint3
     }
     return index;
 }
-}   // namespace ns_Find_BSGFxShaderFXTarget
+}   // namespace ns_Find_ApplyColorUpdateEvent_ArrayEqualFunctor
 
 // @f4 0x1420f3020
-namespace ns_Find_BSGFxShaderFXTarget_2 {
+namespace ns_Find_BSTEventSink_ApplyColorUpdateEvent {
 struct BSTEventSinkApplyColorUpdateEvent;  // BSTEventSink<ApplyColorUpdateEvent>
 
 // BSTArray<BSTEventSink<ApplyColorUpdateEvent>*, BSTArrayHeapAllocator>
@@ -928,41 +928,41 @@ uint32_t Find(BSTEventSinkApplyColorUpdateEventPtrArray& array, BSTEventSinkAppl
     }
     return index;
 }
-}   // namespace ns_Find_BSGFxShaderFXTarget_2
+}   // namespace ns_Find_BSTEventSink_ApplyColorUpdateEvent
 
 // @f4 0x1420f3070
-namespace ns_BSTSingletonSDM_InitSDM_BSGFxShaderFXTarget {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_222[];
-extern void* BSTSingletonSDMBase_pinstanceS_355;
+namespace ns_BSTSingletonSDM_InitSDM_ApplyColorUpdateEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent;
 void* BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSGFxShaderFXTarget(void* apArg1)
+void BSTSingletonSDM_InitSDM_ApplyColorUpdateEvent(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_355 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_355 = BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_222, apArg1);
+        BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent = BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSGFxShaderFXTarget
+}   // namespace ns_BSTSingletonSDM_InitSDM_ApplyColorUpdateEvent
 
 // @f4 0x1420f30a0
-namespace ns_BSTSingletonSDMBase_InitSDM_BSGFxShaderFXTarget {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_222[];
-extern void* BSTSingletonSDMBase_pinstanceS_355;
+namespace ns_BSTSingletonSDMBase_InitSDM_ApplyColorUpdateEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent;
 void* BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_BSGFxShaderFXTarget(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_ApplyColorUpdateEvent(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_355 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_355 = BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_222, apArg1);
+        BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent = BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSGFxShaderFXTarget
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_ApplyColorUpdateEvent
 
 // @f4 0x1420f30d0
-namespace ns_IsInArray_BSGFxShaderFXTarget {
-// Private type for IsInArray_BSGFxShaderFXTarget (shared headers do not define it yet — Q5 debt).
+namespace ns_IsInArray_ApplyColorUpdateEvent_ArrayEqualFunctor {
+// Private type for IsInArray_ApplyColorUpdateEvent_ArrayEqualFunctor (shared headers do not define it yet — Q5 debt).
 struct PointerArray {
     void** items;              // 0x000
     char pad0008[8];
@@ -971,7 +971,7 @@ struct PointerArray {
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_BSGFxShaderFXTarget(PointerArray* self, void* const* candidate)
+bool IsInArray_ApplyColorUpdateEvent_ArrayEqualFunctor(PointerArray* self, void* const* candidate)
 {
     int found = -1;
 
@@ -986,18 +986,18 @@ bool IsInArray_BSGFxShaderFXTarget(PointerArray* self, void* const* candidate)
 
     return found != -1;
 }
-}   // namespace ns_IsInArray_BSGFxShaderFXTarget
+}   // namespace ns_IsInArray_ApplyColorUpdateEvent_ArrayEqualFunctor
 
 // @f4 0x1420f3130
-namespace ns_IsInArray_BSGFxShaderFXTarget_2 {
+namespace ns_IsInArray_BSTEventSink_ApplyColorUpdateEvent {
 // A BSTArray of pointers.
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase
 {
-    bool IsInArray_BSGFxShaderFXTarget_2(void* const& item) const;
+    bool IsInArray_BSTEventSink_ApplyColorUpdateEvent(void* const& item) const;
 };
 
 // Returns whether the array holds the given pointer.
-bool PointerArray::IsInArray_BSGFxShaderFXTarget_2(void* const& item) const
+bool PointerArray::IsInArray_BSTEventSink_ApplyColorUpdateEvent(void* const& item) const
 {
     int index = -1;
     for (uint32_t i = 0; i < size && index == -1; ++i)
@@ -1009,7 +1009,7 @@ bool PointerArray::IsInArray_BSGFxShaderFXTarget_2(void* const& item) const
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_BSGFxShaderFXTarget_2
+}   // namespace ns_IsInArray_BSTEventSink_ApplyColorUpdateEvent
 
 // @f4 0x1420f3190
 namespace ns_BSTGlobalEvent_Notify_ApplyColorUpdateEvent {
@@ -1026,18 +1026,18 @@ struct Owner {
     Part part;
 };
 
-extern Owner* BSTSingletonSDMBase_pinstanceS_355;
-extern Owner* BSTSingletonSDMBase_pinstanceS_8;
-extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_222;
+extern Owner* BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent;
+extern Owner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent;
 Owner* BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_ctor(Pool* pool, Part* part);
 void BSTEventSource_ApplyColorUpdateEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
 void BSTGlobalEvent_Notify_ApplyColorUpdateEvent(Item* item)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_355)
-        BSTSingletonSDMBase_pinstanceS_355 = BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_222, &BSTSingletonSDMBase_pinstanceS_8->part);
-    BSTEventSource_ApplyColorUpdateEvent_Notify(&BSTSingletonSDMBase_pinstanceS_355->part, item);
+    if (!BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent)
+        BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent = BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
+    BSTEventSource_ApplyColorUpdateEvent_Notify(&BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent->part, item);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_ApplyColorUpdateEvent
 
@@ -1279,13 +1279,13 @@ namespace ns_BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_dtor {
 struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_ApplyColorUpdateEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-extern void* BSTSingletonSDMBase_pinstanceS_355;
+extern void* BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent;
 
 void BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_dtor(RegisteredObject* self)
 {
     BSTEventSource_ApplyColorUpdateEvent_dtor(&self->cleanupMember);
     self->dispatch = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_355 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent = nullptr;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_dtor
 
@@ -1337,13 +1337,13 @@ struct MemoryManager
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-extern void* BSTSingletonSDMBase_pinstanceS_355;  // the singleton instance
+extern void* BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent;  // the singleton instance
 
 template <class T>
 struct BSTSingletonSDM
 {
-	BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_355 = static_cast<T*>(this); }
-	~BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_355 = 0; }
+	BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent = static_cast<T*>(this); }
+	~BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent = 0; }
 
 	bool unk00;  // 00
 };
@@ -1443,7 +1443,7 @@ uint32_t BSTEventSinkApplyColorUpdateEventPtrArray::Add(BSTEventSinkApplyColorUp
 }   // namespace ns_BSTArray_BSTEventSink_ApplyColorUpdateEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x1420f3a60
-namespace ns_BSTArray_AddUninitialized_BSGFxShaderFXTarget {
+namespace ns_BSTArray_AddUninitialized_ApplyColorUpdateEvent {
 struct BSTEventSinkApplyColorUpdateEvent;  // BSTEventSink<ApplyColorUpdateEvent>
 
 // BSTArray<BSTEventSink<ApplyColorUpdateEvent>*, BSTArrayHeapAllocator>
@@ -1458,7 +1458,7 @@ uint32_t BSTEventSinkApplyColorUpdateEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkApplyColorUpdateEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSGFxShaderFXTarget
+}   // namespace ns_BSTArray_AddUninitialized_ApplyColorUpdateEvent
 
 // @f4 0x1420f3aa0
 namespace ns_BSTObjectArena_Begin_BSGFxShaderFXTarget {
@@ -1674,14 +1674,14 @@ void BSTObjectArena<BSGFxShaderFXTarget_ShaderFXBoundsItem, BSTObjectArenaScrapA
 }   // namespace ns_BSTObjectArena_ClearFront_BSGFxShaderFXTarget
 
 // @f4 0x1420f3db0
-namespace ns_BSTSingletonSDM_KillSDM_BSGFxShaderFXTarget {
+namespace ns_BSTSingletonSDM_KillSDM_ApplyColorUpdateEvent {
 // BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceApplyColorUpdateEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceApplyColorUpdateEvent();
 };
 
-extern BSTGlobalEvent_EventSourceApplyColorUpdateEvent* BSTSingletonSDMBase_pinstanceS_355_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceApplyColorUpdateEvent* BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceApplyColorUpdateEventSDM {
@@ -1692,22 +1692,22 @@ struct BSTGlobalEvent_EventSourceApplyColorUpdateEventSDM {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceApplyColorUpdateEventSDM::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_355_global) {
-        BSTSingletonSDMBase_pinstanceS_355_global->~BSTGlobalEvent_EventSourceApplyColorUpdateEvent();
-        BSTSingletonSDMBase_pinstanceS_355_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent_global->~BSTGlobalEvent_EventSourceApplyColorUpdateEvent();
+        BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_BSGFxShaderFXTarget
+}   // namespace ns_BSTSingletonSDM_KillSDM_ApplyColorUpdateEvent
 
 // @f4 0x1420f3de0
-namespace ns_BSTSingletonSDMBase_KillSDM_BSGFxShaderFXTarget {
+namespace ns_BSTSingletonSDMBase_KillSDM_ApplyColorUpdateEvent {
 // BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceApplyColorUpdateEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceApplyColorUpdateEvent();
 };
 
-extern BSTGlobalEvent_EventSourceApplyColorUpdateEvent* BSTSingletonSDMBase_pinstanceS_355_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceApplyColorUpdateEvent* BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>>>>
 struct BSTGlobalEvent_EventSourceApplyColorUpdateEventSDMBase {
@@ -1718,15 +1718,15 @@ struct BSTGlobalEvent_EventSourceApplyColorUpdateEventSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceApplyColorUpdateEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_355_global) {
-        BSTSingletonSDMBase_pinstanceS_355_global->~BSTGlobalEvent_EventSourceApplyColorUpdateEvent();
-        BSTSingletonSDMBase_pinstanceS_355_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent_global->~BSTGlobalEvent_EventSourceApplyColorUpdateEvent();
+        BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSGFxShaderFXTarget
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_ApplyColorUpdateEvent
 
 // @f4 0x1420f3e10
-namespace ns_BSTArray_MoveItems_BSGFxShaderFXTarget {
+namespace ns_BSTArray_MoveItems_ApplyColorUpdateEvent {
 struct BSTEventSinkApplyColorUpdateEvent;  // BSTEventSink<ApplyColorUpdateEvent>
 
 // BSTArray<BSTEventSink<ApplyColorUpdateEvent>*, BSTArrayHeapAllocator>
@@ -1739,7 +1739,7 @@ void BSTEventSinkApplyColorUpdateEventPtrArray::MoveItems(uint32_t destIndex, ui
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkApplyColorUpdateEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_BSGFxShaderFXTarget
+}   // namespace ns_BSTArray_MoveItems_ApplyColorUpdateEvent
 
 // @f4 0x1420f3e40
 namespace ns_BSTEventSource_ApplyColorUpdateEvent_Notify {
@@ -1944,7 +1944,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent >* BSTSingletonSDMBase_pinstanceS_355;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent >* BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -1952,9 +1952,9 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ApplyColorUpdateEvent >::Proces
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_355) {
-        BSTSingletonSDMBase_pinstanceS_355->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_355 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent) {
+        BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
@@ -2031,8 +2031,8 @@ void BSTEventSource_ApplyColorUpdateEvent_RegisterSink(RegistrationLists* lists,
 }   // namespace ns_BSTEventSource_ApplyColorUpdateEvent_RegisterSink
 
 // @f4 0x1420f43c0
-namespace ns_BSTArray_RemoveFast_BSGFxShaderFXTarget {
-void BSTArray_RemoveFast_BSGFxShaderFXTarget(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_ApplyColorUpdateEvent {
+void BSTArray_RemoveFast_ApplyColorUpdateEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -2045,7 +2045,7 @@ void BSTArray_RemoveFast_BSGFxShaderFXTarget(void* storage, uint32_t first, uint
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSGFxShaderFXTarget
+}   // namespace ns_BSTArray_RemoveFast_ApplyColorUpdateEvent
 
 // @f4 0x1420f4420
 namespace ns_BSTObjectArena_RemoveHeadPage_BSGFxShaderFXTarget {
@@ -2171,7 +2171,7 @@ struct EventSinkLists
     uint8_t notifying;
 };
 
-void BSTArray_RemoveFast_BSGFxShaderFXTarget(SinkArray* list, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_ApplyColorUpdateEvent(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
 void BSTEventSource_ApplyColorUpdateEvent_UnregisterSink(EventSinkLists* source, void* sink)
@@ -2199,7 +2199,7 @@ void BSTEventSource_ApplyColorUpdateEvent_UnregisterSink(EventSinkLists* source,
         SinkArray* list = &source->sinks;
         uint32_t found = list->Find(sink);
         if (found != 0xFFFFFFFF)
-            BSTArray_RemoveFast_BSGFxShaderFXTarget(list, found, 1);
+            BSTArray_RemoveFast_ApplyColorUpdateEvent(list, found, 1);
     }
     uint32_t index = source->pendingRegisters.Find(sink);
     if (index != 0xFFFFFFFF)
@@ -2209,7 +2209,7 @@ void BSTEventSource_ApplyColorUpdateEvent_UnregisterSink(EventSinkLists* source,
 }   // namespace ns_BSTEventSource_ApplyColorUpdateEvent_UnregisterSink
 
 // @f4 0x1420f4720
-namespace ns_BSTObjectArena_begin_void_BSGFxShaderFXTarget {
+namespace ns_BSTObjectArena_begin_BSGFxShaderFXTarget {
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundary280(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
@@ -2235,7 +2235,7 @@ uint64_t* BuildChunkIteratorAtBoundary280(const uintptr_t* fields, uint64_t* res
     result[1] = selected[1];
     return result;
 }
-}   // namespace ns_BSTObjectArena_begin_void_BSGFxShaderFXTarget
+}   // namespace ns_BSTObjectArena_begin_BSGFxShaderFXTarget
 
 // @f4 0x142b15270
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BSGFxShaderFXTarget {

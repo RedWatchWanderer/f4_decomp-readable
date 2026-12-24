@@ -61,7 +61,7 @@ extern void hkbGeneratorOutputUtils_overlayPaletteTrack(const hkbGeneratorOutput
 extern void hkString_memSet(void* buf, int val, int n);
 // The mode copy takes a source address as its second argument and copies eight bytes.
 extern void hkString_memCpy(void* dst, const void* src, int n);
-extern void hkMapBase_ctor_hkMap(void* self, void* buffer, int sizeInBytes);
+extern void hkMapBase_ctor_uint64(void* self, void* buffer, int sizeInBytes);
 
 class hkInfoIndexMap : public hkPointerMap<int, int>
 {
@@ -165,7 +165,7 @@ void hkbRagdollModifierUtils::poweredRagdollControlsModifierModify(
             const int mapBytes = hkPointerMap<int, int>::getSizeInBytesFor(n);
             hkLocalBuffer<char> mapStorage(mapBytes);
             hkInfoIndexMap weightToIndex;
-            hkMapBase_ctor_hkMap(&weightToIndex, mapStorage.m_data, mapBytes);
+            hkMapBase_ctor_uint64(&weightToIndex, mapStorage.m_data, mapBytes);
             hkLocalBuffer<hkReal> uniqueWeights(n + 1);
             if (n < numPalette)
             {

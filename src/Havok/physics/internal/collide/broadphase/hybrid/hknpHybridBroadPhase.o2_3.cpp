@@ -818,7 +818,7 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_unsigned_int_hkContainerTempAllocator_dtor
 
 // @f4 0x141798e50
-namespace ns_hkArray_dtor_hknpHybridBroadPhase {
+namespace ns_hkArray_dtor_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase {
 // src: PC_PDB_2019 0x140060630 (twin 0x141798e50)
 
 struct hkMemoryAllocator {
@@ -853,10 +853,10 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_dtor_hknpHybridBroadPhase
+}   // namespace ns_hkArray_dtor_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase
 
 // @f4 0x141798eb0
-namespace ns_hkArray_dtor_hknpHybridBroadPhase_2 {
+namespace ns_hkArray_dtor_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase_2 {
 // src: PC_PDB_2019 0x141798eb0
 // hkArray<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node const*,
 //         hkContainerHeapAllocator>::~hkArray
@@ -927,10 +927,10 @@ hkArray<T, Allocator>::~hkArray()
 }
 
 template class hkArray<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node const*, hkContainerHeapAllocator>;
-}   // namespace ns_hkArray_dtor_hknpHybridBroadPhase_2
+}   // namespace ns_hkArray_dtor_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase_2
 
 // @f4 0x141798f10
-namespace ns_hkArray_dtor_hknpHybridBroadPhase_3 {
+namespace ns_hkArray_dtor_hknpHybridAabbTree_Node_hkContainerTempAllocator {
 // src: PC_PDB_2019 0x140060630 (twin 0x141798f10)
 
 struct hkMemoryAllocator {
@@ -965,7 +965,7 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_dtor_hknpHybridBroadPhase_3
+}   // namespace ns_hkArray_dtor_hknpHybridAabbTree_Node_hkContainerTempAllocator
 
 // @f4 0x141798f70
 namespace ns_hkArray_BuildWorkStruct_hkContainerTempAllocator_dtor {
@@ -1006,7 +1006,7 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_BuildWorkStruct_hkContainerTempAllocator_dtor
 
 // @f4 0x141798fd0
-namespace ns_hkArray_dtor_hknpHybridBroadPhase_4 {
+namespace ns_hkArray_dtor_TraverseHelper {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141798fd0)
 
 struct hkMemoryAllocator {
@@ -1041,4 +1041,4 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_dtor_hknpHybridBroadPhase_4
+}   // namespace ns_hkArray_dtor_TraverseHelper

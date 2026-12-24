@@ -43,7 +43,7 @@ public:
 // hkMonitorStream::m_instance: the thread's monitor stream
 extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream_m_instance;
 
-extern const char string_92[];   // "Et": the timer-end command
+extern const char str_Et[];   // "Et": the timer-end command
 
 enum hkJobType
 {
@@ -192,7 +192,7 @@ hkJobQueue::JobStatus hkJobQueue::finishJobAndGetNextJob(const JobQueueEntry* ol
             if (mStream->m_end < mStream->m_capacityMinus16)
             {
                 hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream->m_end);
-                h->m_commandAndMonitor = string_92;
+                h->m_commandAndMonitor = str_Et;
                 h->setTime();
                 mStream->m_end = reinterpret_cast<char*>(h + 1);
             }
@@ -229,7 +229,7 @@ public:
 // hkMonitorStream::m_instance: the thread's monitor stream
 extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream_m_instance;
 
-extern const char string_92[];   // "Et": the timer-end command
+extern const char str_Et[];   // "Et": the timer-end command
 
 enum hkJobType
 {
@@ -335,7 +335,7 @@ hkJobQueue::JobStatus hkJobQueue::finishAddAndGetNextJob(hkJobType oldJobType, J
             if (mStream->m_end < mStream->m_capacityMinus16)
             {
                 hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream->m_end);
-                h->m_commandAndMonitor = string_92;
+                h->m_commandAndMonitor = str_Et;
                 h->setTime();
                 mStream->m_end = reinterpret_cast<char*>(h + 1);
             }
@@ -348,7 +348,7 @@ hkJobQueue::JobStatus hkJobQueue::finishAddAndGetNextJob(hkJobType oldJobType, J
 // @f4 0x1418f0470
 namespace ns_hkJobQueue_releaseOneWaitingThread {
 class hkSemaphore;
-void hkSemaphore_release_hkSemaphore_int(hkSemaphore* semaphore, int count);   // hkSemaphore::release
+void hkSemaphore_release_hkWin32Semaphore_2(hkSemaphore* semaphore, int count);   // hkSemaphore::release
 
 struct hkJobQueueEntryQueue
 {
@@ -414,13 +414,13 @@ void hkJobQueue::releaseOneWaitingThread(DynamicData* data)
 
 release:
     data->m_numThreadsWaiting[i]--;
-    hkSemaphore_release_hkSemaphore_int(m_queueSemaphores[i], 1);
+    hkSemaphore_release_hkWin32Semaphore_2(m_queueSemaphores[i], 1);
 }
 }   // namespace ns_hkJobQueue_releaseOneWaitingThread
 
 // @f4 0x1418f0580
 namespace ns_hkJobQueue_checkQueueAndReleaseOneWaitingThread {
-extern void hkSemaphore_release_hkSemaphore_int(uint64_t, uint64_t);
+extern void hkSemaphore_release_hkWin32Semaphore_2(uint64_t, uint64_t);
 extern void hkJobQueue_releaseOneWaitingThread(uint64_t, uint64_t);
 
 void hkJobQueue_checkQueueAndReleaseOneWaitingThread(int64_t argument1,int argument2,int64_t argument3)
@@ -433,7 +433,7 @@ void hkJobQueue_checkQueueAndReleaseOneWaitingThread(int64_t argument1,int argum
     value2 = *(short *)(value1 + 0x2a);
     if (value2 != 0) {
       *(short *)(value1 + 0x2a) = value2 + -1;
-      hkSemaphore_release_hkSemaphore_int((uint64_t)(*(uint64_t *)(argument1 + 0xa0 + (int64_t)argument2 * 8)), (uint64_t)(1));
+      hkSemaphore_release_hkWin32Semaphore_2((uint64_t)(*(uint64_t *)(argument1 + 0xa0 + (int64_t)argument2 * 8)), (uint64_t)(1));
       return;
     }
   }
@@ -444,7 +444,7 @@ void hkJobQueue_checkQueueAndReleaseOneWaitingThread(int64_t argument1,int argum
 
 // @f4 0x1418f05c0
 namespace ns_hkJobQueue_releaseWaitingThreads {
-extern "C" void hkSemaphore_release_hkSemaphore_int(void*, int);
+extern "C" void hkSemaphore_release_hkWin32Semaphore_2(void*, int);
 
 class hkJobQueue
 {
@@ -481,7 +481,7 @@ void hkJobQueue::releaseWaitingThreads(DynamicData* data)
         {
             do
             {
-                hkSemaphore_release_hkSemaphore_int(*semaphores, 1);
+                hkSemaphore_release_hkWin32Semaphore_2(*semaphores, 1);
                 --count;
             } while (count > 0);
         }
@@ -757,7 +757,7 @@ void hkDeallocateChunk_hkJobQueue_JobQueueEntry(hkJobQueue::JobQueueEntry* ptr, 
 }   // namespace ns_hkDeallocateChunk_hkJobQueue_JobQueueEntry
 
 // @f4 0x1418f08d0
-namespace ns_hkArray_int_hkContainerHeapAllocator_ctor_hkArray_int_hkContainerHeapAllocator {
+namespace ns_hkArray_int_hkContainerHeapAllocator_ctor_hkJobQueue {
 typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -981,7 +981,7 @@ protected:
 
 
 template hkArray<int, hkContainerHeapAllocator>::hkArray(const hkArray<int, hkContainerHeapAllocator>& a);
-}   // namespace ns_hkArray_int_hkContainerHeapAllocator_ctor_hkArray_int_hkContainerHeapAllocator
+}   // namespace ns_hkArray_int_hkContainerHeapAllocator_ctor_hkJobQueue
 
 // @f4 0x1418f09f0
 namespace ns_hkQueue_hkJobQueue_JobQueueEntry_ctor {

@@ -3,10 +3,10 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <algorithm>
 #include <cstdint>
-#include "MemoryManager.h"
 #include <new>
 #include <string.h>
 
@@ -30,11 +30,6 @@ void MemoryManager_UpdateInitState(void* manager, unsigned* state) throw();
 void BSTArrayBase_dtor(void* base) throw();
 void BSTArrayHeapAllocator_dtor(void* allocator) throw();
 void BSTArrayHeapAllocator_Deallocate(void* allocator) throw();
-
-class MemoryManager {
-public:
-    void Deallocate(void* memory, bool aligned) throw();
-};
 
 struct Bucket : BSTArrayHeapAllocator, BSTArrayBase
 {
@@ -87,29 +82,29 @@ void BSNavmeshGrid::Clear()
 }   // namespace ns_BSNavmeshGrid_Clear
 
 // @f4 0x14250c510
-namespace ns_BSNavmeshGrid_GetTriangleDataForAABB_NiPoint3_NiPoint3_BSTArray_u_short_BSTArrayHeapAllocator {
+namespace ns_BSNavmeshGrid_GetTriangleDataForAABB_BSTArray {
 void BSNavmeshGrid_DoGetTriangleDataForAABB_BSTArrayHeapAllocator();
 
-void BSNavmeshGrid_GetTriangleDataForAABB_NiPoint3_NiPoint3_BSTArray_u_short_BSTArrayHeapAllocator(void)
+void BSNavmeshGrid_GetTriangleDataForAABB_BSTArray(void)
 {
     BSNavmeshGrid_DoGetTriangleDataForAABB_BSTArrayHeapAllocator();
     return;
 }
-}   // namespace ns_BSNavmeshGrid_GetTriangleDataForAABB_NiPoint3_NiPoint3_BSTArray_u_short_BSTArrayHeapAllocator
+}   // namespace ns_BSNavmeshGrid_GetTriangleDataForAABB_BSTArray
 
 // @f4 0x14250c520
-namespace ns_BSNavmeshGrid_GetTriangleDataForAABB_NiPoint3_NiPoint3_BSScrapArray_u_short {
+namespace ns_BSNavmeshGrid_GetTriangleDataForAABB_BSScrapArray {
 void BSNavmeshGrid_DoGetTriangleDataForAABB_BSScrapArrayAllocator();
 
-void BSNavmeshGrid_GetTriangleDataForAABB_NiPoint3_NiPoint3_BSScrapArray_u_short(void)
+void BSNavmeshGrid_GetTriangleDataForAABB_BSScrapArray(void)
 {
     BSNavmeshGrid_DoGetTriangleDataForAABB_BSScrapArrayAllocator();
     return;
 }
-}   // namespace ns_BSNavmeshGrid_GetTriangleDataForAABB_NiPoint3_NiPoint3_BSScrapArray_u_short
+}   // namespace ns_BSNavmeshGrid_GetTriangleDataForAABB_BSScrapArray
 
 // @f4 0x14250c8c0
-namespace ns_BSNavmeshGrid_IsTriangleInGridCell_u_short_u_int {
+namespace ns_BSNavmeshGrid_IsTriangleInGridCell_2 {
 // BSTArray<unsigned short, BSTArrayHeapAllocator> — layout from matched functions
 class BSTArray_unsigned_short :
     public BSTArrayHeapAllocator,
@@ -129,7 +124,7 @@ public:
 };
 
 // BSNavmeshGrid::IsTriangleInGridCell  // src: PDB 1.10.155
-bool BSNavmeshGrid_IsTriangleInGridCell_u_short_u_int(BSNavmeshGrid* self, unsigned short aiTriangle, unsigned int aiIndex)
+bool BSNavmeshGrid_IsTriangleInGridCell_2(BSNavmeshGrid* self, unsigned short aiTriangle, unsigned int aiIndex)
 {
     BSTArray_unsigned_short* pArray = &self->GridData[aiIndex];
     int iFound = -1;
@@ -150,7 +145,7 @@ scan:
 done:
     return iFound != -1;
 }
-}   // namespace ns_BSNavmeshGrid_IsTriangleInGridCell_u_short_u_int
+}   // namespace ns_BSNavmeshGrid_IsTriangleInGridCell_2
 
 // @f4 0x14250c920
 namespace ns_BSNavmeshGrid_GetGridPosition {
@@ -255,7 +250,7 @@ void Object2::BSNavmeshGrid_Write(Object* apArg2)
 }   // namespace ns_BSNavmeshGrid_Write
 
 // @f4 0x14250cfd0
-namespace ns_ArrayBuildHeap_BSNavmeshGrid {
+namespace ns_ArrayBuildHeap_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator {
 struct HeapArray {
     uint64_t unk00;
     uint16_t* elements;
@@ -270,7 +265,7 @@ struct SortFunctor {
 };
 
 // src: PC_PDB_2019 0x14250cfd0
-void ArrayBuildHeap_BSNavmeshGrid(HeapArray* arArray, uint32_t auiStart, uint32_t auiEnd, SortFunctor arFunctor)
+void ArrayBuildHeap_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator(HeapArray* arArray, uint32_t auiStart, uint32_t auiEnd, SortFunctor arFunctor)
 {
     uint32_t root = auiStart;
     uint32_t index = auiStart;
@@ -294,10 +289,10 @@ void ArrayBuildHeap_BSNavmeshGrid(HeapArray* arArray, uint32_t auiStart, uint32_
     }
     arArray->elements[root] = rootValue;
 }
-}   // namespace ns_ArrayBuildHeap_BSNavmeshGrid
+}   // namespace ns_ArrayBuildHeap_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator
 
 // @f4 0x14250d080
-namespace ns_ArrayBuildHeap_BSNavmeshGrid_2 {
+namespace ns_ArrayBuildHeap_ushort {
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
@@ -339,37 +334,37 @@ void ArrayBuildHeap(BSTArray<T, Allocator>& arArray, unsigned int auiStart, unsi
 }
 
 template void ArrayBuildHeap<unsigned short, ArrayQuickSortFunctor<unsigned short>, BSTArrayHeapAllocator>(BSTArray<unsigned short, BSTArrayHeapAllocator>&, unsigned int, unsigned int, const ArrayQuickSortFunctor<unsigned short>&);
-}   // namespace ns_ArrayBuildHeap_BSNavmeshGrid_2
+}   // namespace ns_ArrayBuildHeap_ushort
 
 // @f4 0x14250d900
-namespace ns_HeapSort_BSNavmeshGrid {
+namespace ns_HeapSort_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator {
 struct Heap {
     char pad[8];
     uint16_t* items;
     char pad2[8];
     uint32_t count;
 };
-void ArrayBuildHeap_BSNavmeshGrid(Heap* heap, int start, int end, void* cmp);
+void ArrayBuildHeap_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator(Heap* heap, int start, int end, void* cmp);
 
 static inline void Swap(uint16_t& a, uint16_t& b) { uint16_t t = a; a = b; b = t; }
 
-void HeapSort_BSNavmeshGrid(Heap* heap, void* cmp)
+void HeapSort_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator(Heap* heap, void* cmp)
 {
     uint32_t n = heap->count;
     if (n > 1) {
         for (int i = (int)(n >> 1) - 1; i >= 0; --i)
-            ArrayBuildHeap_BSNavmeshGrid(heap, i, heap->count, cmp);
+            ArrayBuildHeap_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator(heap, i, heap->count, cmp);
         for (int last = heap->count - 1; last > 0; --last) {
             uint16_t* d = heap->items;
             Swap(d[0], d[last]);
-            ArrayBuildHeap_BSNavmeshGrid(heap, 0, last, cmp);
+            ArrayBuildHeap_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator(heap, 0, last, cmp);
         }
     }
 }
-}   // namespace ns_HeapSort_BSNavmeshGrid
+}   // namespace ns_HeapSort_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator
 
 // @f4 0x14250d9b0
-namespace ns_HeapSort_BSNavmeshGrid_2 {
+namespace ns_HeapSort_ushort {
 struct Comparison;
 struct IndexArray
 {
@@ -377,28 +372,28 @@ struct IndexArray
     size_t capacity;
     uint32_t count;
 
-    void HeapSort_BSNavmeshGrid_2(const Comparison& compare);
+    void HeapSort_ushort(const Comparison& compare);
 };
 
-void ArrayBuildHeap_BSNavmeshGrid_2(IndexArray* array, int32_t root, uint32_t limit, const Comparison& compare);
+void ArrayBuildHeap_ushort(IndexArray* array, int32_t root, uint32_t limit, const Comparison& compare);
 
-void IndexArray::HeapSort_BSNavmeshGrid_2(const Comparison& compare)
+void IndexArray::HeapSort_ushort(const Comparison& compare)
 {
     const uint32_t size = count;
     if (size > 1)
     {
         for (int32_t root = (size >> 1) - 1; root >= 0; --root)
-            ArrayBuildHeap_BSNavmeshGrid_2(this, root, count, compare);
+            ArrayBuildHeap_ushort(this, root, count, compare);
 
         for (int32_t last = count - 1; last > 0; --last)
         {
             uint16_t* values = entries;
             std::swap(values[0], values[last]);
-            ArrayBuildHeap_BSNavmeshGrid_2(this, 0, last, compare);
+            ArrayBuildHeap_ushort(this, 0, last, compare);
         }
     }
 }
-}   // namespace ns_HeapSort_BSNavmeshGrid_2
+}   // namespace ns_HeapSort_ushort
 
 // @f4 0x14250da50
 namespace ns_HeapSort_unsigned_short_BSScrapArrayAllocator {
@@ -558,7 +553,7 @@ void HeapSort_unsigned_short_BSTArrayHeapAllocator(BSTArray<uint16_t, BSTArrayHe
 }   // namespace ns_HeapSort_unsigned_short_BSTArrayHeapAllocator
 
 // @f4 0x14250dda0
-namespace ns_IsInArray_BSNavmeshGrid {
+namespace ns_IsInArray_ushort_ArrayEqualFunctor {
 // src: REASONED reports whether an entry has a matching key.
 bool ContainsWordKeyAt0Stride2(const BSTArrayHeapAllocator* entries, const uint16_t* key) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -571,7 +566,7 @@ bool ContainsWordKeyAt0Stride2(const BSTArrayHeapAllocator* entries, const uint1
     }
     return result != UINT32_MAX;
 }
-}   // namespace ns_IsInArray_BSNavmeshGrid
+}   // namespace ns_IsInArray_ushort_ArrayEqualFunctor
 
 // @f4 0x14250de00
 namespace ns_IsInArray_unsigned_short_BSTArrayHeapAllocator_unsigned_short {
@@ -697,7 +692,7 @@ void* BSTArray_unsigned_short_BSTArrayHeapAllocator_vector_deleting_dtor(Element
 }   // namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_vector_deleting_dtor
 
 // @f4 0x14250e010
-namespace ns_BSTArray_Add_BSTArray_u_short_BSTArrayHeapAllocator {
+namespace ns_BSTArray_Add_ushort {
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -709,7 +704,7 @@ struct KeywordPointerArray
 };
 
 // Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_Add_BSTArray_u_short_BSTArrayHeapAllocator(KeywordPointerArray* array, Keyword* const& keyword)
+uint32_t BSTArray_Add_ushort(KeywordPointerArray* array, Keyword* const& keyword)
 {
     const uint32_t capacity = array->storage.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
@@ -717,7 +712,7 @@ uint32_t BSTArray_Add_BSTArray_u_short_BSTArrayHeapAllocator(KeywordPointerArray
     new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTArray_u_short_BSTArrayHeapAllocator
+}   // namespace ns_BSTArray_Add_ushort
 
 // @f4 0x14250e070
 namespace ns_AddTriangleArray {
@@ -744,7 +739,7 @@ struct CellList
 
 // Records the cell at (x, y) in the list, if the coordinates are inside the grid.
 // src: reasoned name
-void AddTriangleArray_BSNavmeshGrid(CellList* self, Grid* grid, int x, int y)
+void AddTriangleArray(CellList* self, Grid* grid, int x, int y)
 {
     if (x < 0)
         return;
@@ -768,7 +763,7 @@ void AddTriangleArray_BSNavmeshGrid(CellList* self, Grid* grid, int x, int y)
 }   // namespace ns_AddTriangleArray
 
 // @f4 0x14250e0f0
-namespace ns_BSTArray_AddUninitialized_BSNavmeshGrid {
+namespace ns_BSTArray_AddUninitialized_ushort {
 struct BSTArrayUshortBSTArrayHeapAllocator;  // BSTArray<ushort,BSTArrayHeapAllocator>
 
 // BSTArray<BSTArray<ushort,BSTArrayHeapAllocator>*, BSTArrayHeapAllocator>
@@ -783,7 +778,7 @@ uint32_t BSTArrayUshortBSTArrayHeapAllocatorPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTArrayUshortBSTArrayHeapAllocator*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSNavmeshGrid
+}   // namespace ns_BSTArray_AddUninitialized_ushort
 
 // @f4 0x14250e140
 namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_MoveItems {
@@ -807,7 +802,7 @@ void BSTArray_unsigned_short_BSScrapArrayAllocator_RemoveFast(void* self, uint32
 }   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_RemoveFast
 
 // @f4 0x14250e200
-namespace ns_BSPathingStream_Trait_Write_BSPathingStreamWrite_BSTArray_u_short_BSTArrayHeapAllocator {
+namespace ns_BSPathingStream_Trait_Write_BSTArray_ushort {
 struct Stream;
 
 struct StreamVtbl {
@@ -830,7 +825,7 @@ struct Source {
     uint32_t count;
 };
 
-bool BSPathingStream_Trait_Write_BSPathingStreamWrite_BSTArray_u_short_BSTArrayHeapAllocator(Stream* stream, Source* source)
+bool BSPathingStream_Trait_Write_ushort(Stream* stream, Source* source)
 {
     uint32_t count = source->count;
     stream->vtbl->unk20(stream, count);
@@ -838,4 +833,4 @@ bool BSPathingStream_Trait_Write_BSPathingStreamWrite_BSTArray_u_short_BSTArrayH
         stream->vtbl->unk30(stream, source->values[i]);
     return true;
 }
-}   // namespace ns_BSPathingStream_Trait_Write_BSPathingStreamWrite_BSTArray_u_short_BSTArrayHeapAllocator
+}   // namespace ns_BSPathingStream_Trait_Write_BSTArray_ushort

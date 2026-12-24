@@ -1,1458 +1,1949 @@
 // Functions of game/script/bindings/BGSTESObjectREFRBindings in the original source (src: PDB 1.10.155).
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include <string.h>
 #include "BSTArray.h"
-#include "BSScrapArray.h"
-#include "NiPoint3.h"
+#include <new>
 #include <intrin.h>
 #include "BSSpinLock.h"
-#include <new>
+#include "NiRefObject.h"
+#include "TESForm.h"
+#include "NiPoint3.h"
+#include <stdlib.h>
 
-// @f4 0x141405770
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_GameScript_mem_ObjectReference_FindAllReferencesOfType {
-#define BSTARRAY_SPECIAL_MEMBERS
+// @f4 0x1413fbbe0
+namespace ns_GameScript_AddNonRefItem {
+// BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-// src: PC_PDB_2019 (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement((long*)&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    unsigned int uiRefCount;
-};
-
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-};
-
-// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
-template <class T> class NiPointer
-{
-public:
-    NiPointer(const NiPointer& aRhs)
-    {
-        T* pObject = aRhs.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
-
-// src: PC_PDB_2019 (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void Slot08();
-    virtual void Slot10();
-    virtual void Slot18();
-    virtual void Slot20();
-    virtual void Slot28();
-    virtual void Slot30();
-    virtual void Slot38();
-    virtual void Slot40();
-    virtual void Slot48();
-    virtual void Slot50();
-    virtual void Slot58();
-    virtual void Slot60();
-    virtual void Slot68();
-    virtual void Slot70();
-    virtual void Slot78();
-    virtual void Slot80();
-    virtual void Slot88();
-    virtual void Slot90();
-    virtual void Slot98();
-    virtual void SlotA0();
-    virtual void SlotA8();
-    virtual void SlotB0();
-    virtual void SlotB8();
-    virtual void SlotC0();
-    virtual void SlotC8();
-    virtual void SlotD0();
-    virtual void SlotD8();
-    virtual void SlotE0();
-    virtual void SlotE8();
-    virtual void SlotF0();
-    virtual void SlotF8();
-    virtual void Slot100();
-    virtual void Slot108();
-    virtual void Slot110();
-    virtual void Slot118();
-    virtual void Slot120();
-    virtual void Slot128();
-    virtual void Slot130();
-    virtual void Slot138();
-    virtual void Slot140();
-    virtual void Slot148();
-    virtual void Slot150();
-    virtual void Slot158();
-    virtual void Slot160();
-    virtual void Slot168();
-    virtual bool IsBoundObject() const;
-
-    void* SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
-
-// src: PC_PDB_2019 (NiPoint3A)
-class NiPoint3A : public NiPoint3
-{
-public:
-    float w;
-};
-
-// src: PC_PDB_2019 (OBJ_REFR)
-struct OBJ_REFR
-{
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    void* pObjectReference;
-};
-
-class TESObjectCELL;
-
-// src: PC_PDB_2019 (TESObjectREFR)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    char pad030[0x88];
-    TESObjectCELL* pParentCell;
-    OBJ_REFR data;
-};
-
-class BGSKeyword;
-class BGSListForm;
+class ScrapHeap;
+class TESGlobal;
 class TESBoundObject;
+struct DoorOwner;
 
-// The allocator block of an array, cleared on construction.
-template <class Allocator> class BSTArrayAllocatorBlock : public Allocator
-{
-public:
-    BSTArrayAllocatorBlock()
-    {
-        this->heap = 0;
-        this->data = 0;
-        this->capacity = 0;
+namespace BSScript {
+    class IVirtualMachine;
+
+    namespace ErrorLogger {
+        // How bad a logged script error is.  src: PC_PDB_2019 BSScript::ErrorLogger::Severity
+        enum Severity {
+            Info = 0,
+            Warning = 1,
+            Error = 2,
+            Fatal = 3
+        };
     }
-};
-
-// src: PC_PDB_2019 (BSTArray)
-template <class T, class Allocator> class BSTArray : public BSTArrayAllocatorBlock<Allocator>, public BSTArrayBase
-{
-public:
-    BSTArray(uint32_t auiReserve)
-    {
-        BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
-        InitialReserve(kFunctor, auiReserve, sizeof(T));
-    }
-    ~BSTArray()
-    {
-        if (this->data)
-        {
-            T* pItem = static_cast<T*>(this->data);
-            uint32_t uiSize = size;
-            for (uint32_t i = 0; i < uiSize; ++i)
-                pItem[i].~T();
-            Allocator::Deallocate();
-            size = 0;
-        }
-    }
-
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-
-    void push_back(const T& arItem)
-    {
-        BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
-        uint32_t uiIndex = AddUninitialized(kFunctor, this->capacity, sizeof(T));
-        T* pItem = static_cast<T*>(this->data) + uiIndex;
-        if (pItem)
-            *pItem = arItem;
-    }
-
-    template <class U> uint32_t Add(U aItem);
-};
-
-// src: PC_PDB_2019 (BSScrapArray)
-template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
-{
-public:
-    BSScrapArray(uint32_t auiReserve) : BSTArray<T, BSScrapArrayAllocator>(auiReserve) {}
-};
-
-// src: PC_PDB_2019 (TES)
-class TES
-{
-public:
-    bool CollectAllReferencesOfAnyBaseObjectOfSetWithinRadius(const BSScrapArray<TESBoundObject*>& arObjects, const NiPoint3& arCenter,
-                                                              float afRadius, BSScrapArray<NiPointer<TESObjectREFR> >& arRefsOut) const;
-};
-
-namespace BSScript
-{
-class ICachedErrorMessage
-{
-public:
-    ICachedErrorMessage();
-    virtual ~ICachedErrorMessage();
-    virtual void GetErrorMsg(BSFixedString& aMessage) const = 0;
-};
-
-namespace Internal
-{
-template <class F> class CachedErrorMessageImpl : public ICachedErrorMessage
-{
-public:
-    CachedErrorMessageImpl(const F& aErrorFunctor) : errorFunctor(aErrorFunctor) {}
-    virtual void GetErrorMsg(BSFixedString& aMessage) const;
-
-    F errorFunctor;
-    BSFixedString cachedMessage;
-};
-} // namespace Internal
-
-enum ErrorLogger_Severity
-{
-    Severity_Info,
-    Severity_Warning,
-    Severity_Error,
-    Severity_Fatal
-};
-
-class IVirtualMachine
-{
-public:
-    virtual void Slot00();
-    virtual void Slot08();
-    virtual void Slot10();
-    virtual void Slot18();
-    virtual void Slot20();
-    virtual void Slot28();
-    virtual void Slot30();
-    virtual void Slot38();
-    virtual void Slot40();
-    virtual void Slot48();
-    virtual void Slot50();
-    virtual void Slot58();
-    virtual void Slot60();
-    virtual void Slot68();
-    virtual void Slot70();
-    virtual void Slot78();
-    virtual void Slot80();
-    virtual void Slot88();
-    virtual void Slot90();
-    virtual void Slot98();
-    virtual void SlotA0();
-    virtual void SlotA8();
-    virtual void SlotB0();
-    virtual void SlotB8();
-    virtual void SlotC0();
-    virtual void SlotC8();
-    virtual void SlotD0();
-    virtual void SlotD8();
-    virtual void SlotE0();
-    virtual void SlotE8();
-    virtual void SlotF0();
-    virtual void SlotF8();
-    virtual void Slot100();
-    virtual void Slot108();
-    virtual void Slot110();
-    virtual void Slot118();
-    virtual void Slot120();
-    virtual void Slot128();
-    virtual void Slot130();
-    virtual void Slot138();
-    virtual void Slot140();
-    virtual void Slot148();
-    virtual void Slot150();
-    virtual void Slot158();
-    virtual void Slot160();
-    virtual void Slot168();
-    virtual void Slot170();
-    virtual void Slot178();
-    virtual void Slot180();
-    virtual void Slot188();
-    virtual void Slot190();
-    virtual void Slot198();
-    virtual void Slot1A0();
-    virtual void Slot1A8();
-    virtual void Slot1B0();
-    virtual void Slot1B8();
-    virtual void Slot1C0();
-    virtual void Slot1C8();
-    virtual void Slot1D0();
-    virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
-};
-
-// src: PC_PDB_2019 (BSScript::TypeInfo)
-class TypeInfo
-{
-public:
-    TypeInfo() : uiData(0) {}
-    TypeInfo(const TypeInfo& arType) : uiData(arType.uiData) {}
-
-    union
-    {
-        uint32_t eRawType;
-        uintptr_t uiData;
-    };
-};
-
-// src: PC_PDB_2019 (BSScript::Variable)
-class Variable
-{
-public:
-    Variable() : varType()
-    {
-        varType.eRawType = 0;
-        value.p = 0;
-    }
-
-
-    void Swap(Variable& arOther)
-    {
-        TypeInfo kType(arOther.varType);
-        arOther.varType = varType;
-        varType = kType;
-        void* pValue = arOther.value.p;
-        arOther.value.p = value.p;
-        value.p = pValue;
-    }
-
-    void ChangeType(const TypeInfo& arType)
-    {
-        Variable kNew;
-        kNew.varType = arType;
-        Swap(kNew);
-        kNew.Cleanup();
-    }
-
-    TypeInfo varType;
-    union
-    {
-        int i;
-        void* p;
-    } value;
-
-private:
-    void Cleanup();
-};
-
-// src: PC_PDB_2019 (BSScript::ArrayWrapper)
-template <class T> class ArrayWrapper
-{
-public:
-    ArrayWrapper(IVirtualMachine& arVM) { kWrappedVar.ChangeType(QTypeInfo(arVM)); }
-
-    static TypeInfo QTypeInfo(IVirtualMachine& arVM);
-    template <class Allocator> void ReplaceArray(const BSTArray<T, Allocator>& arArray, IVirtualMachine& arVM);
-
-    Variable kWrappedVar;
-};
-} // namespace BSScript
-
-// Gathers every bound object of a form list into the object array.
-struct BoundObjectListCollector
-{
-    BSScrapArray<TESBoundObject*>* pObjects;
-};
-
-// BGSListForm::ForEachInList with the bound-object-gathering visitor.
-void BGSListForm_ForEachInList_lambda_f0f57a00(BGSListForm* apList, BoundObjectListCollector& arVisitor);
-
-extern TES* tes_2;
-extern const char string_1243[];
-
-namespace GameScript
-{
-// src: PC_PDB_2019 0x141405770
-BSScript::ArrayWrapper<TESObjectREFR*> mem_ObjectReference_FindAllReferencesOfType(BSScript::IVirtualMachine* apVM, unsigned int auiStackID,
-                                                                                    TESObjectREFR* apSelf, TESForm* arg1, float arg2)
-{
-    BSScript::ArrayWrapper<TESObjectREFR*> kResult(*apVM);
-    if (arg1 && (arg1->IsBoundObject() || arg1->cFormType == 0x5e))
-    {
-        BSScrapArray<TESBoundObject*> objectA(16);
-        if (arg1->IsBoundObject())
-        {
-            objectA.push_back(reinterpret_cast<TESBoundObject*>(arg1));
-        }
-        else
-        {
-            BoundObjectListCollector kVisitor = {&objectA};
-            BGSListForm_ForEachInList_lambda_f0f57a00(reinterpret_cast<BGSListForm*>(arg1), kVisitor);
-        }
-        if (objectA.size)
-        {
-            BSScrapArray<NiPointer<TESObjectREFR> > temparray(128);
-            if (tes_2->CollectAllReferencesOfAnyBaseObjectOfSetWithinRadius(objectA, apSelf->data.Location, arg2, temparray))
-            {
-                BSScrapArray<TESObjectREFR*> outrefA(temparray.size);
-                for (uint32_t i = 0; i < temparray.size; ++i)
-                    outrefA.Add(temparray[i]);
-                kResult.ReplaceArray(outrefA, *apVM);
-            }
-        }
-    }
-    else
-    {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(string_1243), auiStackID, BSScript::Severity_Error);
-    }
-    return kResult;
 }
-} // namespace GameScript
-}   // namespace ns_GameScript_mem_ObjectReference_FindAllReferencesOfType
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141405b00
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_GameScript_mem_ObjectReference_FindAllReferencesWithKeyword {
-#define BSTARRAY_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement((long*)&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    unsigned int uiRefCount;
-};
-
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-};
-
-// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
-template <class T> class NiPointer
-{
-public:
-    NiPointer(const NiPointer& aRhs)
-    {
-        T* pObject = aRhs.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
-
-// src: PC_PDB_2019 (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void Slot08();
-    virtual void Slot10();
-    virtual void Slot18();
-    virtual void Slot20();
-    virtual void Slot28();
-    virtual void Slot30();
-    virtual void Slot38();
-    virtual void Slot40();
-    virtual void Slot48();
-    virtual void Slot50();
-    virtual void Slot58();
-    virtual void Slot60();
-    virtual void Slot68();
-    virtual void Slot70();
-    virtual void Slot78();
-    virtual void Slot80();
-    virtual void Slot88();
-    virtual void Slot90();
-    virtual void Slot98();
-    virtual void SlotA0();
-    virtual void SlotA8();
-    virtual void SlotB0();
-    virtual void SlotB8();
-    virtual void SlotC0();
-    virtual void SlotC8();
-    virtual void SlotD0();
-    virtual void SlotD8();
-    virtual void SlotE0();
-    virtual void SlotE8();
-    virtual void SlotF0();
-    virtual void SlotF8();
-    virtual void Slot100();
-    virtual void Slot108();
-    virtual void Slot110();
-    virtual void Slot118();
-    virtual void Slot120();
-    virtual void Slot128();
-    virtual void Slot130();
-    virtual void Slot138();
-    virtual void Slot140();
-    virtual void Slot148();
-    virtual void Slot150();
-    virtual void Slot158();
-    virtual void Slot160();
-    virtual void Slot168();
-    virtual bool IsBoundObject() const;
-
-    void* SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
-
-// src: PC_PDB_2019 (NiPoint3A)
-class NiPoint3A : public NiPoint3
-{
-public:
-    float w;
-};
-
-// src: PC_PDB_2019 (OBJ_REFR)
-struct OBJ_REFR
-{
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    void* pObjectReference;
-};
-
-class TESObjectCELL;
-
-// src: PC_PDB_2019 (TESObjectREFR)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    char pad030[0x88];
-    TESObjectCELL* pParentCell;
-    OBJ_REFR data;
-};
-
-class BGSKeyword;
-class BGSListForm;
-
-// The allocator block of an array, cleared on construction.
-template <class Allocator> class BSTArrayAllocatorBlock : public Allocator
-{
-public:
-    BSTArrayAllocatorBlock()
-    {
-        this->heap = 0;
-        this->data = 0;
-        this->capacity = 0;
-    }
-};
-
-// src: PC_PDB_2019 (BSTArray)
-template <class T, class Allocator> class BSTArray : public BSTArrayAllocatorBlock<Allocator>, public BSTArrayBase
-{
-public:
-    BSTArray(uint32_t auiReserve)
-    {
-        BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
-        InitialReserve(kFunctor, auiReserve, sizeof(T));
-    }
-    ~BSTArray()
-    {
-        if (this->data)
-        {
-            T* pItem = static_cast<T*>(this->data);
-            uint32_t uiSize = size;
-            for (uint32_t i = 0; i < uiSize; ++i)
-                pItem[i].~T();
-            Allocator::Deallocate();
-            size = 0;
-        }
-    }
-
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-
-    void push_back(const T& arItem)
-    {
-        BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
-        uint32_t uiIndex = AddUninitialized(kFunctor, this->capacity, sizeof(T));
-        T* pItem = static_cast<T*>(this->data) + uiIndex;
-        if (pItem)
-            *pItem = arItem;
-    }
-
-    template <class U> uint32_t Add(U aItem);
-};
-
-// src: PC_PDB_2019 (BSScrapArray)
-template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
-{
-public:
-    BSScrapArray(uint32_t auiReserve) : BSTArray<T, BSScrapArrayAllocator>(auiReserve) {}
-};
-
-// src: PC_PDB_2019 (TES)
-class TES
-{
-public:
-    bool CollectAllReferencesWithKeywordsWithinRadius(const BSScrapArray<BGSKeyword*>& arKeywords, const NiPoint3& arCenter, float afRadius,
-                                                      BSScrapArray<NiPointer<TESObjectREFR> >& arRefsOut) const;
-};
-
-namespace BSScript
-{
-class ICachedErrorMessage
-{
-public:
-    ICachedErrorMessage();
-    virtual ~ICachedErrorMessage();
-    virtual void GetErrorMsg(BSFixedString& aMessage) const = 0;
-};
-
-namespace Internal
-{
-template <class F> class CachedErrorMessageImpl : public ICachedErrorMessage
-{
-public:
-    CachedErrorMessageImpl(const F& aErrorFunctor) : errorFunctor(aErrorFunctor) {}
-    virtual void GetErrorMsg(BSFixedString& aMessage) const;
-
-    F errorFunctor;
-    BSFixedString cachedMessage;
-};
-} // namespace Internal
-
-enum ErrorLogger_Severity
-{
-    Severity_Info,
-    Severity_Warning,
-    Severity_Error,
-    Severity_Fatal
-};
-
-class IVirtualMachine
-{
-public:
-    virtual void Slot00();
-    virtual void Slot08();
-    virtual void Slot10();
-    virtual void Slot18();
-    virtual void Slot20();
-    virtual void Slot28();
-    virtual void Slot30();
-    virtual void Slot38();
-    virtual void Slot40();
-    virtual void Slot48();
-    virtual void Slot50();
-    virtual void Slot58();
-    virtual void Slot60();
-    virtual void Slot68();
-    virtual void Slot70();
-    virtual void Slot78();
-    virtual void Slot80();
-    virtual void Slot88();
-    virtual void Slot90();
-    virtual void Slot98();
-    virtual void SlotA0();
-    virtual void SlotA8();
-    virtual void SlotB0();
-    virtual void SlotB8();
-    virtual void SlotC0();
-    virtual void SlotC8();
-    virtual void SlotD0();
-    virtual void SlotD8();
-    virtual void SlotE0();
-    virtual void SlotE8();
-    virtual void SlotF0();
-    virtual void SlotF8();
-    virtual void Slot100();
-    virtual void Slot108();
-    virtual void Slot110();
-    virtual void Slot118();
-    virtual void Slot120();
-    virtual void Slot128();
-    virtual void Slot130();
-    virtual void Slot138();
-    virtual void Slot140();
-    virtual void Slot148();
-    virtual void Slot150();
-    virtual void Slot158();
-    virtual void Slot160();
-    virtual void Slot168();
-    virtual void Slot170();
-    virtual void Slot178();
-    virtual void Slot180();
-    virtual void Slot188();
-    virtual void Slot190();
-    virtual void Slot198();
-    virtual void Slot1A0();
-    virtual void Slot1A8();
-    virtual void Slot1B0();
-    virtual void Slot1B8();
-    virtual void Slot1C0();
-    virtual void Slot1C8();
-    virtual void Slot1D0();
-    virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
-};
-
-// src: PC_PDB_2019 (BSScript::TypeInfo)
-class TypeInfo
-{
-public:
-    TypeInfo() : uiData(0) {}
-    TypeInfo(const TypeInfo& arType) : uiData(arType.uiData) {}
-
-    union
-    {
-        uint32_t eRawType;
-        uintptr_t uiData;
+namespace BSContainer {
+    // What a ForEach functor tells the loop.  src: PC_PDB_2019 BSContainer::ForEachResult
+    enum ForEachResult {
+        Stop = 0,
+        Continue = 1
     };
-};
-
-// src: PC_PDB_2019 (BSScript::Variable)
-class Variable
-{
-public:
-    Variable() : varType()
-    {
-        varType.eRawType = 0;
-        value.p = 0;
-    }
-
-
-    void Swap(Variable& arOther)
-    {
-        TypeInfo kType(arOther.varType);
-        arOther.varType = varType;
-        varType = kType;
-        void* pValue = arOther.value.p;
-        arOther.value.p = value.p;
-        value.p = pValue;
-    }
-
-    void ChangeType(const TypeInfo& arType)
-    {
-        Variable kNew;
-        kNew.varType = arType;
-        Swap(kNew);
-        kNew.Cleanup();
-    }
-
-    TypeInfo varType;
-    union
-    {
-        int i;
-        void* p;
-    } value;
-
-private:
-    void Cleanup();
-};
-
-// src: PC_PDB_2019 (BSScript::ArrayWrapper)
-template <class T> class ArrayWrapper
-{
-public:
-    ArrayWrapper(IVirtualMachine& arVM) { kWrappedVar.ChangeType(QTypeInfo(arVM)); }
-
-    static TypeInfo QTypeInfo(IVirtualMachine& arVM);
-    template <class Allocator> void ReplaceArray(const BSTArray<T, Allocator>& arArray, IVirtualMachine& arVM);
-
-    Variable kWrappedVar;
-};
-} // namespace BSScript
-
-// Gathers every keyword of a form list into the keyword array.
-struct KeywordListCollector
-{
-    BSScrapArray<BGSKeyword*>* pKeywords;
-};
-
-// BGSListForm::ForEachInList with the keyword-gathering visitor.
-void BGSListForm_ForEachInList_lambda_c7f7a956(BGSListForm* apList, KeywordListCollector& arVisitor);
-
-extern TES* tes_2;
-extern const char string_1244[];
-
-namespace GameScript
-{
-// src: PC_PDB_2019 0x141405b00
-BSScript::ArrayWrapper<TESObjectREFR*> mem_ObjectReference_FindAllReferencesWithKeyword(BSScript::IVirtualMachine* apVM, unsigned int auiStackID,
-                                                                                         TESObjectREFR* apSelf, TESForm* arg1, float arg2)
-{
-    BSScript::ArrayWrapper<TESObjectREFR*> kResult(*apVM);
-    if (arg1 && (arg1->cFormType == 4 || arg1->cFormType == 0x5e))
-    {
-        BSScrapArray<BGSKeyword*> keywordA(16);
-        if (arg1->cFormType == 4)
-        {
-            keywordA.push_back(reinterpret_cast<BGSKeyword*>(arg1));
-        }
-        else
-        {
-            KeywordListCollector kVisitor = {&keywordA};
-            BGSListForm_ForEachInList_lambda_c7f7a956(reinterpret_cast<BGSListForm*>(arg1), kVisitor);
-        }
-        if (keywordA.size)
-        {
-            BSScrapArray<NiPointer<TESObjectREFR> > temparray(128);
-            if (tes_2->CollectAllReferencesWithKeywordsWithinRadius(keywordA, apSelf->data.Location, arg2, temparray))
-            {
-                BSScrapArray<TESObjectREFR*> outrefA(temparray.size);
-                for (uint32_t i = 0; i < temparray.size; ++i)
-                    outrefA.Add(temparray[i]);
-                kResult.ReplaceArray(outrefA, *apVM);
-            }
-        }
-    }
-    else
-    {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(string_1244), auiStackID, BSScript::Severity_Error);
-    }
-    return kResult;
 }
-} // namespace GameScript
-}   // namespace ns_GameScript_mem_ObjectReference_FindAllReferencesWithKeyword
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141406cf0
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_GameScript_mem_ObjectReference_GetLinkedRefChain {
-#define BSTARRAY_SPECIAL_MEMBERS
+// The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
+class BSScrapArrayAllocator {
+public:
+    void Deallocate();
 
-struct TESObjectREFR;
-struct BGSKeyword;
-
-extern unsigned char BSScript_Internal_CachedErrorMessageImpl_lambda_9b68ddba_vftable[];
-
-extern "C" TESObjectREFR* TESObjectREFR_GetLinkedRef(TESObjectREFR*, BGSKeyword*);
-void BSScript_ArrayWrapper_TESObjectREFR_ReplaceArray_BSScrapArrayAllocator(void*, void*, void*);
-void BSFixedString_ctor_void(void*);
-void BSFixedString_dtor(void*);
-void BSScript_ICachedErrorMessage_ctor(void*) throw();
-void BSScript_ICachedErrorMessage_dtor(void*);
-
-struct CachedErrorMsg {
-    void* vftable;
-    unsigned int** argPtr;
-    uint64_t str;
+    ScrapHeap* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
-struct AllocInit : public BSScrapArrayAllocator {
-    AllocInit() {
-        heap = 0;
-        data = 0;
-        capacity = 0;
+// A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
+struct Unknown_Functor {
+    const void* const* vtable;
+    BSScrapArrayAllocator* allocator;
+};
+
+// BSTArrayBase::BSTArrayBase, BSTArrayBase::~BSTArrayBase and BSTArrayBase::InitialReserve.  src: f4decomp_symbols.json
+void BSTArrayBase_ctor(BSTArrayBase* base) throw();
+void BSTArrayBase_dtor(BSTArrayBase* base) throw();
+bool BSTArrayBase_InitialReserve(BSTArrayBase* base, const Unknown_Functor& functor, uint32_t count, uint32_t itemSize);
+
+// A BSTArray on the scrap allocator.  src: PC_PDB_2019 BSScrapArray
+template <class T>
+class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
+public:
+    BSScrapArray()
+    {
+        pScrapHeap = nullptr;
+        pBuffer = nullptr;
+        uiAllocSize = 0;
+        BSTArrayBase_ctor(this);
     }
-};
-
-struct BSScrapArray : public AllocInit, public BSTArrayBase {
-    ~BSScrapArray() {
-        if (data) {
+    explicit BSScrapArray(uint32_t count)
+    {
+        pScrapHeap = nullptr;
+        pBuffer = nullptr;
+        uiAllocSize = 0;
+        BSTArrayBase_ctor(this);
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+        functor.allocator = this;
+        BSTArrayBase_InitialReserve(this, functor, count, sizeof(T));
+    }
+    ~BSScrapArray()
+    {
+        if (pBuffer) {
+            T* item = Data();
+            uint32_t count = size;
+            for (uint32_t i = 0; i < count; ++i) {
+                item->~T();
+                ++item;
+            }
             Deallocate();
             size = 0;
         }
+        BSTArrayBase_dtor(this);
     }
-    void push_back(TESObjectREFR* item) {
-        uint32_t idx = AddUninitialized(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(this), capacity, 8);
-        if (idx != (uint32_t)-1) {
-            TESObjectREFR** slot = &((TESObjectREFR**)data)[idx];
-            if (slot) {
-                *slot = item;
+
+    T* Data() const { return static_cast<T*>(pBuffer); }
+
+    T* begin() const
+    {
+        T* first;
+        if (size == 0) {
+            first = nullptr;
+        } else {
+            first = Data();
+        }
+        return first;
+    }
+    T* end() const
+    {
+        T* last;
+        if (size == 0) {
+            last = nullptr;
+        } else {
+            last = Data() + size;
+        }
+        return last;
+    }
+
+    template <class F>
+    BSContainer::ForEachResult ForEach(const F& functor) const
+    {
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        for (T* it = begin(), *last = end(); it != last; ++it) {
+            result = functor(*it);
+            if (result != BSContainer::Continue) {
+                break;
             }
         }
+        return result;
     }
-    int32_t GetItemIndex(TESObjectREFR* item) const {
-        int32_t idx = -1;
-        uint32_t count = size;
-        uint32_t i = 0;
-        if (i < count) {
-            TESObjectREFR** p = (TESObjectREFR**)data;
-            do {
-                if (idx != -1) {
-                    return idx;
-                }
-                if (*p == item) {
-                    idx = (int32_t)i;
-                }
-                ++i;
-                ++p;
-            } while (i < count);
+
+    void Add(const T& item)
+    {
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+        functor.allocator = this;
+        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), uiAllocSize, sizeof(T));
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (index != 0xffffffff) {
+            new (Data() + index) T(item);
         }
-        return idx;
     }
 };
 
-void* GameScript_mem_ObjectReference_GetLinkedRefChain(void* result, void* apVM, unsigned int auiStackID, TESObjectREFR* apSelf, BGSKeyword* arg1, unsigned int arg2)
-{
-    uint32_t maxCount = arg2;
-    if (maxCount > 0x80) {
-        unsigned int* pArg2 = &arg2;
-        arg2 = 0x80;
-        CachedErrorMsg err;
-        BSScript_ICachedErrorMessage_ctor(&err);
-        err.vftable = BSScript_Internal_CachedErrorMessageImpl_lambda_9b68ddba_vftable;
-        err.argPtr = &pArg2;
-        BSFixedString_ctor_void(&err.str);
-        ((void (*)(void*, void*, unsigned int, int))(*(void***)apVM)[60])(apVM, &err, auiStackID, 1);
-        BSFixedString_dtor(&err.str);
-        BSScript_ICachedErrorMessage_dtor(&err);
-        maxCount = arg2;
-    }
+// The form types.  src: PC_PDB_2019 ENUM_FORM_ID
+enum ENUM_FORM_ID {
+    LVLI_ID = 56,
+    ACHR_ID = 65,
+    FLST_ID = 94
+};
 
-    BSScrapArray chainA;
-    chainA.InitialReserve(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&chainA), maxCount, 8);
+// The base of every form.  src: PC_PDB_2019 TESForm (layout)
+class TESForm {
+public:
+    virtual void Unk000();
+    virtual void Unk008();
+    virtual void Unk010();
+    virtual void Unk018();
+    virtual void Unk020();
+    virtual void Unk028();
+    virtual void Unk030();
+    virtual void Unk038();
+    virtual void Unk040();
+    virtual void Unk048();
+    virtual void Unk050();
+    virtual void Unk058();
+    virtual void Unk060();
+    virtual void Unk068();
+    virtual void Unk070();
+    virtual void Unk078();
+    virtual void Unk080();
+    virtual void Unk088();
+    virtual void Unk090();
+    virtual void Unk098();
+    virtual void Unk0a0();
+    virtual void Unk0a8();
+    virtual void Unk0b0();
+    virtual void Unk0b8();
+    virtual void Unk0c0();
+    virtual void Unk0c8();
+    virtual void Unk0d0();
+    virtual void Unk0d8();
+    virtual void Unk0e0();
+    virtual void Unk0e8();
+    virtual void Unk0f0();
+    virtual void Unk0f8();
+    virtual void Unk100();
+    virtual void Unk108();
+    virtual void Unk110();
+    virtual void Unk118();
+    virtual void Unk120();
+    virtual void Unk128();
+    virtual void Unk130();
+    virtual void Unk138();
+    virtual void Unk140();
+    virtual void Unk148();
+    virtual void Unk150();
+    virtual void Unk158();
+    virtual void Unk160();
+    virtual void Unk168();
+    virtual bool Unk170() const;
 
-    TESObjectREFR* cur = TESObjectREFR_GetLinkedRef(apSelf, arg1);
-    if (cur) {
-        uint32_t curSize = chainA.size;
-    loop_top:
-        if (curSize < arg2) {
-            chainA.push_back(cur);
-            cur = TESObjectREFR_GetLinkedRef(cur, arg1);
-            if (cur) {
-                curSize = chainA.size;
-                if (chainA.GetItemIndex(cur) == -1) {
-                    goto loop_top;
-                }
-            }
-        }
-    }
+    ENUM_FORM_ID GetFormType() const { return static_cast<ENUM_FORM_ID>(cFormType); }
 
-    *(uint64_t*)result = 0;
-    ((int*)result)[0] = 0;
-    *((uint64_t*)result + 1) = 0;
-    BSScript_ArrayWrapper_TESObjectREFR_ReplaceArray_BSScrapArrayAllocator(result, &chainA, apVM);
-    return result;
+    void* pSourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
+};
+
+// Who owns an item and its condition.  src: PC_PDB_2019 ContainerItemExtra
+class ContainerItemExtra {
+public:
+    ContainerItemExtra();
+    ~ContainerItemExtra();
+
+    TESForm* pOwnerForm;
+    void* pUnion;
+    float fHealthMult;
+};
+
+// A BSTTuple<BGSKeyword*, unsigned int>.  src: PC_PDB_2019 (element type)
+struct Unknown_KeywordChance {
+    void* first;
+    uint32_t second;
+};
+
+// The level and keyword chances an instance is made for.  src: PC_PDB_2019 INSTANCE_FILTER
+struct INSTANCE_FILTER {
+    INSTANCE_FILTER() : uiLevelOverride(0), cTierStartLevel(0), cAltLevelsPerTier(0), bEpic(false) {}
+
+    uint32_t uiLevelOverride;
+    uint8_t cTierStartLevel;
+    uint8_t cAltLevelsPerTier;
+    bool bEpic;
+    BSScrapArray<Unknown_KeywordChance> KeywordChanceA;
+};
+
+// An object a leveled list or a script hands out.  src: PC_PDB_2019 CALCED_OBJECT
+struct CALCED_OBJECT {
+    CALCED_OBJECT() : pObject(nullptr), pOverrideName(nullptr), iCount(0) {}
+    CALCED_OBJECT(const CALCED_OBJECT& arOther) { *this = arOther; }
+
+    const CALCED_OBJECT& operator=(const CALCED_OBJECT& arOther);
+
+    TESForm* pObject;
+    const char* pOverrideName;
+    int iCount;
+    ContainerItemExtra ItemExtra;
+    INSTANCE_FILTER InstanceFilter;
+};
+
+// The leveled list types.  src: PC_PDB_2019 LeveledListAllBelowForce
+enum LeveledListAllBelowForce {
+    LLABF_NONE = 0
+};
+
+// A leveled list.  src: PC_PDB_2019 TESLeveledList
+class TESLeveledList {
+public:
+    void CalculateCurrentFormList(uint16_t ausLevel, uint16_t ausCount, BSScrapArray<CALCED_OBJECT>& arOutA, LeveledListAllBelowForce aeForce, bool abCalcAllLevels, INSTANCE_FILTER* apFilter, const char* apOverrideName);
+};
+
+// A leveled item.  src: PC_PDB_2019 TESLevItem (layout)
+class TESLevItem : public TESForm {
+public:
+    uint64_t unk020;
+    uint64_t unk028;
+    uint64_t unk030;
+    uint64_t unk038;
+    uint64_t unk040;
+    uint64_t unk048;
+    uint64_t unk050;
+    uint64_t unk058;
+    uint64_t unk060;
+    TESLeveledList leveledList;
+};
+
+class BGSListForm;
+
+// Adds every form of a list.  src: PC_PDB_2019 (lambda of AddNonRefItem)
+struct Unknown_AddListItem {
+    Unknown_AddListItem(BSScrapArray<CALCED_OBJECT>& arCalcobjA, uint32_t& aruiCount) : rCalcobjA(arCalcobjA), ruiCount(aruiCount) {}
+
+    BSScrapArray<CALCED_OBJECT>& rCalcobjA;
+    uint32_t& ruiCount;
+};
+
+// A list of forms.  src: PC_PDB_2019 BGSListForm
+class BGSListForm : public TESForm {
+public:
+    // BGSListForm::ForEachInList.  src: PC_PDB_2019 0x14141daf0
+    void ForEachInList(const Unknown_AddListItem& arFunctor);
+};
+
+// A handle.  src: PC_PDB_2019 BSUntypedPointerHandle
+template <int A, int B>
+class BSUntypedPointerHandle {
+public:
+    uint32_t iHandle;
+};
+
+// A handle to a reference.  src: PC_PDB_2019 BSPointerHandle
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Handle {
+public:
+    BSPointerHandle() { this->iHandle = 0; }
+    BSPointerHandle(const BSPointerHandle& other) { this->iHandle = other.iHandle; }
+};
+
+// A reference in the world.  src: PC_PDB_2019 TESObjectREFR
+class TESObjectREFR : public TESForm {
+public:
+    int16_t GetCalcLevel() const;
+    void AddCalcedObjectsToInventory(const BSScrapArray<CALCED_OBJECT>& arCalcedObjectsA, bool abSilent, TESForm* apContainer);
+    BSPointerHandle<TESObjectREFR> GetHandle();
+};
+
+// An actor.  src: PC_PDB_2019 Actor
+class Actor : public TESObjectREFR {
+};
+
+namespace ActorUtils {
+    bool ShouldRedressForObject(const Actor& arActor, const TESBoundObject& arObject);
 }
-}   // namespace ns_GameScript_mem_ObjectReference_GetLinkedRefChain
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14141e210
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_ExtraDataList_ForEachLinkedRefChildPair_lambda_815e26d7 {
-// The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
-// The lambda is the one GameScript's mem_ObjectReference_GetLinkedRefChildren passes to this ForEachLinkedRefChildPair instance.
-// The shared header's own switch: it declares the allocator functor's virtual destructor and const members, which
-// the game's code uses (the functor's vtable reset after each addition).
-#define BSTARRAY_SPECIAL_MEMBERS
-
-// src: PDB 1.10.155 (function name; class, base, member, method, parameter and enumerator names, the closure's members,
-// layouts)
-
-// src: PDB 1.10.155 (enumerators)
-namespace BSContainer
-{
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+namespace SendUIMessage {
+    void SendInventoryUpdateMessage(const BSPointerHandle<TESObjectREFR>& arRef, const TESBoundObject* apObject);
 }
 
-// src: PDB 1.10.155 (the enumerator used here)
-enum EXTRA_DATA_TYPE
-{
-    EXTRA_LINKED_REF_CHILDREN = 0x51
-};
+void SetDoorMode(DoorOwner* apOwner, bool abMode);
 
-class BGSKeyword;
-class HandleManager;
+namespace GameScript {
+    void LogFormError(const TESForm* apForm, const char* apError, BSScript::IVirtualMachine* apVM, uint32_t auiStackID, BSScript::ErrorLogger::Severity aeSeverity);
+}
 
-// src: PDB 1.10.155 (members, virtual slots 0 and 1)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
+// The player.  src: f4decomp_symbols.json
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
-    unsigned int m_uiRefCount;
-};
+// Asks whether the actor has to dress again for an object.  src: PC_PDB_2019 (lambda of AddNonRefItem)
+struct Unknown_CheckRedress {
+    explicit Unknown_CheckRedress(Actor*& arpActor) : rpActor(arpActor) {}
 
-// src: PDB 1.10.155 (base, IncRefCount, DecRefCount, QHandleEntryIndex)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    // The low ten bits count the references; the bits from 11 up hold the object's handle entry index.
-    void DecRefCount()
+    BSContainer::ForEachResult operator()(const CALCED_OBJECT& arObject) const
     {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
+        return ActorUtils::ShouldRedressForObject(*rpActor, *reinterpret_cast<const TESBoundObject*>(arObject.pObject)) ? BSContainer::Stop : BSContainer::Continue;
     }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
+
+    Actor*& rpActor;
 };
 
-// src: PDB 1.10.155 (member, the constructor, the destructor, getPtr, the conversion, the arrow, the assignment from an
-// object, Acquire, Release and their parameters); an assignment takes the new object through Acquire, stores it, then lets the
-// old one go through Release, as the game does
-template <class T>
-class NiPointer
+// Adds an item that is not a reference to the target's inventory.  src: PC_PDB_2019 0x1413fbbe0
+void GameScript_AddNonRefItem(TESObjectREFR* apTarget, TESForm* apItem, uint32_t auiCount, bool abSilent, uint32_t auiStackID, BSScript::IVirtualMachine* apVM)
 {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* previous = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(previous);
+    int16_t level = apTarget->GetCalcLevel();
+    BSScrapArray<CALCED_OBJECT> calcobjA(16);
+    switch (apItem->GetFormType()) {
+    case LVLI_ID:
+        static_cast<TESLevItem*>(apItem)->leveledList.CalculateCurrentFormList(level, static_cast<uint16_t>(auiCount), calcobjA, LLABF_NONE, true, nullptr, nullptr);
+        break;
+    case FLST_ID:
+        if (auiCount > 0) {
+            Unknown_AddListItem addItem(calcobjA, auiCount);
+            static_cast<BGSListForm*>(apItem)->ForEachInList(addItem);
+        } else {
+            return;
         }
-        return *this;
+        break;
+    default:
+        if (!apItem->Unk170()) {
+            GameScript::LogFormError(apItem, "cannot be added to an object's inventory", apVM, auiStackID, BSScript::ErrorLogger::Error);
+            return;
+        }
+        if (auiCount > 0) {
+            CALCED_OBJECT temp;
+            temp.pObject = apItem;
+            temp.iCount = auiCount;
+            calcobjA.Add(temp);
+        } else {
+            return;
+        }
+        break;
     }
-
-    T* getPtr() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
+    apTarget->AddCalcedObjectsToInventory(calcobjA, abSilent, nullptr);
+    Actor* actor = apTarget->GetFormType() == ACHR_ID ? static_cast<Actor*>(apTarget) : nullptr;
+    if (actor && apTarget != TESObjectREFR_pPlayerRefr) {
+        if (calcobjA.ForEach(Unknown_CheckRedress(actor)) == BSContainer::Stop) {
+            SetDoorMode(reinterpret_cast<DoorOwner*>(actor), false);
+        }
     }
+    SendUIMessage::SendInventoryUpdateMessage(apTarget->GetHandle(), nullptr);
+}
+}   // namespace ns_GameScript_AddNonRefItem
 
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
+// @f4 0x1413fc1e0
+namespace ns_GameScript_AddInventoryRefItem {
+// Moves an item out of another reference into this container reference, or reports that this reference is not a
+// container.
 
-    T* m_pObject;
-};
-
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
-
-// src: PDB 1.10.155 (bases); a private stand-in until include/ has it
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
-// src: PDB 1.10.155 (member, IsBitwiseNull, SetBitwiseNull, QIndex, QAge): an entry index in the low bits, the entry's
-// age above it
+// src: PC_PDB_2019 (class name)
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
 {
 public:
-    bool IsBitwiseNull() const { return iBits == 0; }
-    void SetBitwiseNull() { iBits = 0; }
-    unsigned int QIndex() const { return iBits & ((1 << IndexBits) - 1); }
-    unsigned int QAge() const { return iBits & (((1 << AgeBits) - 1) << IndexBits); }
-
-    unsigned int iBits;
+    uint32_t handle;
 };
 
-// src: PDB 1.10.155 (base, the copy constructor and its parameter, member-wise)
+// src: PC_PDB_2019 (class name)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
+class BSPointerHandle
 {
 public:
-    BSPointerHandle(const BSPointerHandle& ahThat) : Handle(ahThat) {}
+    BSPointerHandle() {}
+
+    Handle handle;
 };
 
-// src: PDB 1.10.155 (the nested entry with its members, IsInUse, QAge and IsValid)
-template <class Handle>
-class BSPointerHandleManager
-{
-public:
-    class Entry
-    {
-    public:
-        // In use: the bit above the index and age bits.
-        unsigned int IsInUse() const { return iHandleEntryBits & (1 << 26); }
-        unsigned int QAge() const { return iHandleEntryBits & 0x3E00000; }
-        bool IsValid(unsigned int aiAge) const { return IsInUse() && QAge() == aiAge; }
-
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
-
-// BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries (src: PDB 1.10.155)
-extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[0x200000];
-
-// src: PDB 1.10.155 (GetSmartPointer and its parameters)
-template <class T, class Manager>
-class BSPointerHandleManagerInterface
-{
-public:
-    // The header's body: the game keeps it out of line, and this unit's code shows it saw the body. A handle that no
-    // longer resolves is cleared.
-    static bool GetSmartPointer(BSPointerHandle<T>& aHandle, NiPointer<T>& spSmartPointerOut)
-    {
-        if (!aHandle.IsBitwiseNull())
-        {
-            const unsigned int uiIndex = aHandle.QIndex();
-            const unsigned int uiAge = aHandle.QAge();
-            BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-            spSmartPointerOut = static_cast<T*>(entry.spPointer.m_pObject);
-            if (!entry.IsValid(uiAge) || spSmartPointerOut->QHandleEntryIndex() != uiIndex)
-            {
-                aHandle.SetBitwiseNull();
-                spSmartPointerOut = 0;
-            }
-        }
-        else
-        {
-            spSmartPointerOut = 0;
-        }
-        return spSmartPointerOut != 0;
-    }
-};
-
-// src: PDB 1.10.155 (base, the constructor from a handle and its parameter)
-template <class Interface>
-class BSPointerHandleSmartPointer : public NiPointer<TESObjectREFR>
-{
-public:
-    BSPointerHandleSmartPointer(BSPointerHandle<TESObjectREFR>& ahHandle) { Interface::GetSmartPointer(ahHandle, *this); }
-};
-
-class ScrapHeap;
-
-// src: PDB 1.10.155 (members, QAllocSize and QBuffer); a private stand-in until include/ has it
-class BSScrapArrayAllocator
-{
-public:
-    unsigned int QAllocSize() const { return uiAllocSize; }
-    void* QBuffer() { return pBuffer; }
-    const void* QBuffer() const { return pBuffer; }
-
-    ScrapHeap* pScrapHeap;
-    void* pBuffer;
-    unsigned int uiAllocSize;
-};
-
-// src: PDB 1.10.155 (members; QBuffer with the body of the game's own copies 0x14000e7d0); a private stand-in until
-// include/ has it
+// src: PC_PDB_2019 (class name)
 class BSTSmallArrayHeapAllocatorCore
 {
 public:
-    void* QBuffer()
-    {
-        if (uiUsingInternalBuffer)
-            return Buffer.InternalA;
-        return Buffer.pExternal;
-    }
+    // src: PC_PDB_2019 0x141b11be0
+    void Deallocate();
 
-    unsigned int uiAllocSize : 31;
-    unsigned int uiUsingInternalBuffer : 1;
-    union
-    {
-        unsigned char InternalA[8];
-        void* pExternal;
-    } Buffer;
+    uint32_t capacity : 31;
+    uint32_t local : 1;
 };
 
-// src: PDB 1.10.155 (the buffer union and QBuffer); the union's byte view is not used here
-template <unsigned int BufferBytes>
-class BSTSmallArrayHeapAllocator
+// src: PC_PDB_2019 (class name)
+template <uint32_t LOCAL_SIZE>
+class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
 {
 public:
-    void* QBuffer() { return ExtendedBuffer.Core.QBuffer(); }
+    void* GetData() { return local ? static_cast<void*>(localData) : heapData; }
 
-    union
-    {
-        BSTSmallArrayHeapAllocatorCore Core;
-        uint8_t unknown000[BufferBytes + 0x8];
-    } ExtendedBuffer;
+    union {
+        void* heapData;
+        char localData[LOCAL_SIZE];
+    };
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor and the comparison with their parameters); the copy
-// constructor member-wise and the destructor empty, as the game's own copies of this instance are (0x1400a8050,
-// 0x1400ab040)
-template <class T>
-class BSTArrayConstIterator
+void BSTArrayBase_dtor(BSTArrayBase* array);
+
+// src: PC_PDB_2019 (class name)
+template <class T, uint32_t LOCAL_COUNT>
+class BSTSmallArray : public BSTSmallArrayHeapAllocator<sizeof(T) * LOCAL_COUNT>, public BSTArrayBase
 {
 public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    BSTArrayConstIterator(const BSTArrayConstIterator& aIt) : pCurrent(aIt.pCurrent) {}
-    ~BSTArrayConstIterator() {}
-
-    bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
-
-protected:
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (base, the constructors, the destructor, dereference and increment with their parameters); the copy
-// constructor member-wise and the destructor empty, as the game's own copies of this instance are (0x1400a8120,
-// 0x1400ab0d0)
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-    BSTArrayIterator(const BSTArrayIterator& aIt) : BSTArrayConstIterator<T>(aIt) {}
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return const_cast<T&>(*this->pCurrent); }
-    BSTArrayIterator& operator++()
+    ~BSTSmallArray()
     {
-        ++this->pCurrent;
-        return *this;
-    }
-};
-
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QAllocSize, QEmpty, begin, end, operator[], Add,
-// AddUninitialized and ConstructItems with their parameters); the inline members with their bodies as the template
-// defines them; an empty array gives null iterators, as the game's own copies of begin and end do (0x1400149a0,
-// 0x1400149c0)
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    unsigned int QAllocSize() const { return BlockAllocator::QAllocSize(); }
-
-    // BSTArrayBase's QEmpty in the PDB, which the shared header does not declare, with the body of its copy 0x140014810
-    bool QEmpty() const { return size == 0; }
-
-    BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(QEmpty() ? 0 : static_cast<T*>(this->QBuffer())); }
-    BSTArrayIterator<T> end() { return BSTArrayIterator<T>(QEmpty() ? 0 : static_cast<T*>(this->QBuffer()) + size); }
-
-    const T& operator[](unsigned int aiIndex) const { return static_cast<const T*>(this->QBuffer())[aiIndex]; }
-
-    unsigned int Add(const T& aValue)
-    {
-        unsigned int index = AddUninitialized();
-        if (index != 0xFFFFFFFF)
-            ConstructItems<const T&>(index, 1, aValue);
-        return index;
-    }
-
-private:
-    unsigned int AddUninitialized()
-    {
-        return BSTArrayBase::AddUninitialized(BSTArrayAllocatorFunctor<BlockAllocator>(this), QAllocSize(), sizeof(T));
-    }
-
-    template <class ItemArgument>
-    void ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, ItemArgument aP0)
-    {
-        T* item = static_cast<T*>(this->QBuffer()) + aiStartIndex;
-        for (unsigned int i = 0; i < aiCount; ++i)
-        {
-            new (item) T(aP0);
-            ++item;
+        if (this->GetData()) {
+            this->Deallocate();
+            size = 0;
         }
+        BSTArrayBase_dtor(this);
     }
 };
 
-// src: PDB 1.10.155 (base)
-template <class T>
-class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+class TESBoundObject;
+class ExtraDataList;
+class NiPoint3;
+class TESContainer;
+
+// src: PC_PDB_2019 (class name)
+class TESForm
 {
+public:
+    virtual ~TESForm();
 };
 
-// src: PDB 1.10.155 (base); the allocator's buffer holds the array's first items
-template <class T, unsigned int ItemCount>
-class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * ItemCount> >
+// src: PC_PDB_2019 (class name)
+enum ITEM_REMOVE_REASON
 {
+    kItemRemoveReason_Unk4 = 4
 };
 
-// src: PDB 1.10.155 (the comparison and its parameters)
-template <class Item, class Sought>
-struct ArrayEqualFunctor
+// src: PC_PDB_2019 (class name)
+class TESObjectREFR : public TESForm
 {
-    bool operator()(const Item& arOne, const Sought& arTwo) const { return arOne == arTwo; }
-};
-
-// src: PDB 1.10.155 (Find with its parameters)
-template <class Item, class EqualFunctor, class BlockAllocator, class Sought>
-unsigned int Find(const BSTArray<Item, BlockAllocator>& arArray, const Sought& arValue, unsigned int aiStartIndex,
-                  const EqualFunctor& arFunctor)
-{
-    unsigned int index = 0xFFFFFFFF;
-    for (unsigned int i = aiStartIndex; i < arArray.size && index == 0xFFFFFFFF; ++i)
+public:
+    // src: PC_PDB_2019 (class name)
+    struct RemoveItemData
     {
-        if (arFunctor(arArray[i], arValue))
-            index = i;
-    }
-    return index;
-}
+        // src: PC_PDB_2019 0x140236510
+        RemoveItemData(TESBoundObject* object, int count, ITEM_REMOVE_REASON reason, uint32_t stackCount,
+            TESObjectREFR* otherContainer, const NiPoint3* dropLocation, const NiPoint3* rotation);
 
-// src: PDB 1.10.155 (Find with its parameters)
-template <class Item, class BlockAllocator, class Sought>
-unsigned int Find(const BSTArray<Item, BlockAllocator>& arArray, const Sought& arValue)
-{
-    return Find(arArray, arValue, 0, ArrayEqualFunctor<Item, Sought>());
-}
-
-// src: PDB 1.10.155 (AddUnique with its parameters)
-template <class Item, class BlockAllocator>
-unsigned int AddUnique(BSTArray<Item, BlockAllocator>& arArray, const Item& arValue)
-{
-    unsigned int index = Find(arArray, arValue);
-    if (index == 0xFFFFFFFF)
-        index = arArray.Add(arValue);
-    return index;
-}
-
-// src: PDB 1.10.155 (LockForRead and UnlockRead); a private stand-in until include/ has it
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint8_t unknown000[0x8];
-};
-
-// src: PDB 1.10.155 (Lock and Unlock with their parameter): the read-lock policy of the shared header's BSAutoLock
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& aLock) { aLock.LockForRead(); }
-    static void Unlock(T& aLock) { aLock.UnlockRead(); }
-};
-
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-private:
-    uint8_t unknown008[0x10];
-};
-
-// src: PDB 1.10.155 (members, GetExtraData and its parameter); a private stand-in until include/ has it
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char acType) const;
-
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
-
-// src: PDB 1.10.155 (member)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
-
-// src: PDB 1.10.155 (base, members, the nested child type with its members); a private stand-in until include/ has it
-class ExtraLinkedRefChildren : public BSExtraData
-{
-public:
-    struct LinkedRefChild
-    {
-        BGSKeyword* pKeyword;
-        BSPointerHandle<TESObjectREFR> hREFR;
+        BSTSmallArray<ExtraDataList*, 2> extraLists;
+        uint64_t unk20;
+        uint64_t unk28;
+        uint64_t unk30;
+        uint64_t unk38;
+        uint64_t unk40;
+        uint64_t unk48;
     };
 
-    BSTSmallArray<LinkedRefChild, 1> LinkedChildrenA;
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
+    virtual void Unk37();
+    virtual void Unk38();
+    virtual void Unk39();
+    virtual void Unk3A();
+    virtual void Unk3B();
+    virtual void Unk3C();
+    virtual void Unk3D();
+    virtual void Unk3E();
+    virtual void Unk3F();
+    virtual void Unk40();
+    virtual void Unk41();
+    virtual void Unk42();
+    virtual void Unk43();
+    virtual void Unk44();
+    virtual void Unk45();
+    virtual void Unk46();
+    virtual void Unk47();
+    virtual void Unk48();
+    virtual void Unk49();
+    virtual void Unk4A();
+    virtual void Unk4B();
+    virtual void Unk4C();
+    virtual void Unk4D();
+    virtual void Unk4E();
+    virtual void Unk4F();
+    virtual void Unk50();
+    virtual void Unk51();
+    virtual void Unk52();
+    virtual void Unk53();
+    virtual void Unk54();
+    virtual void Unk55();
+    virtual void Unk56();
+    virtual void Unk57();
+    virtual void Unk58();
+    virtual void Unk59();
+    virtual void Unk5A();
+    virtual void Unk5B();
+    virtual void Unk5C();
+    virtual void Unk5D();
+    virtual void Unk5E();
+    virtual void Unk5F();
+    virtual void Unk60();
+    virtual void Unk61();
+    virtual void Unk62();
+    virtual void Unk63();
+    virtual void Unk64();
+    virtual void Unk65();
+    virtual void Unk66();
+    virtual void Unk67();
+    virtual void Unk68();
+    virtual void Unk69();
+    virtual void Unk6A();
+    virtual void Unk6B();
+    virtual void Unk6C();
+    // Removes an item from this reference; Actor overrides it (0x140dadd90).  src: reasoned name
+    virtual BSPointerHandle<TESObjectREFR> RemoveItem(RemoveItemData& data);
+
+    // src: PC_PDB_2019 0x140411410
+    BSPointerHandle<TESObjectREFR> GetHandle();
 };
 
-// src: PDB 1.10.155 (base, members, GetExtraData and its parameter, the member template ForEachLinkedRefChildPair and its
-// parameter); GetExtraData with the body of its own copy 0x1400436a0 (the lock is mutable: the const member locks it);
-// a private stand-in until include/ has it
-class ExtraDataList : public BSIntrusiveRefCounted
+// src: PC_PDB_2019 (class name)
+class PlayerCharacter
 {
 public:
-    BSExtraData* GetExtraData(unsigned char acType) const
+    // src: PC_PDB_2019 (class name)
+    class ScopedInventoryChangeMessageContext
     {
-        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> locker(ExtraRWLock);
-        return ExtraData.GetExtraData(acType);
-    }
+    public:
+        // src: PC_PDB_2019 0x140ec2130
+        ScopedInventoryChangeMessageContext(bool unk00, bool unk01);
+        // src: PC_PDB_2019 0x140ec2180
+        ~ScopedInventoryChangeMessageContext();
 
-    template <class PairFunctor>
-    void ForEachLinkedRefChildPair(const PairFunctor& arFunc);
-
-    BaseExtraList ExtraData;
-    mutable BSReadWriteLock ExtraRWLock;
+        bool unk00;
+        bool unk01;
+    };
 };
 
-// src: PDB 1.10.155 (the closure's members in its order and kind, its constructor, its call operator with its
-// parameters and local; the closure's name is ours): mem_ObjectReference_GetLinkedRefChildren's lambda, which gathers,
-// once each, the linked children whose keyword is the one asked for
-struct LinkedRefChildCollector
+namespace SendUIMessage
 {
-    LinkedRefChildCollector(BGSKeyword*& arg1, BSScrapArray<TESObjectREFR*>& childrenA) : arg1(arg1), childrenA(childrenA)
-    {
-    }
+    // src: PC_PDB_2019 0x1412b9820
+    void SendInventoryUpdateMessage(const BSPointerHandle<TESObjectREFR>& handle, const TESBoundObject* object);
+}
 
-    BSContainer::ForEachResult operator()(BGSKeyword* apKeyword, BSPointerHandle<TESObjectREFR> ahLinkedRef) const
-    {
-        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(ahLinkedRef);
-        if (spref && apKeyword == arg1)
-            AddUnique(childrenA, spref.getPtr());
-        return BSContainer::Continue;
-    }
-
-    BGSKeyword*& arg1;
-    BSScrapArray<TESObjectREFR*>& childrenA;
-};
-
-// The instance is written as its explicit specialization; the body is the template's. Each linked child of the list is
-// passed to the functor, keyword and handle, while it answers Continue.
-template <>
-void ExtraDataList::ForEachLinkedRefChildPair<LinkedRefChildCollector>(const LinkedRefChildCollector& arFunc)
+namespace BSScript
 {
-    ExtraLinkedRefChildren* pextra = static_cast<ExtraLinkedRefChildren*>(GetExtraData(EXTRA_LINKED_REF_CHILDREN));
-    if (pextra)
+    class IVirtualMachine;
+}
+
+namespace BSScript
+{
+    namespace ErrorLogger
     {
-        for (ExtraLinkedRefChildren::LinkedRefChild& child : pextra->LinkedChildrenA)
+        // src: PC_PDB_2019 (enum name)
+        enum Severity
         {
-            if (arFunc(child.pKeyword, child.hREFR) != BSContainer::Continue)
-                break;
-        }
+            kInfo,
+            kWarning,
+            kError
+        };
     }
 }
-}   // namespace ns_ExtraDataList_ForEachLinkedRefChildPair_lambda_815e26d7
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+namespace GameScript
+{
+    // src: PC_PDB_2019 0x141359110
+    void LogFormError(const TESForm* form, const char* message, BSScript::IVirtualMachine* vm, uint32_t stackID,
+        BSScript::ErrorLogger::Severity severity);
+}
+
+TESContainer* TESObjectREFR_HasContainer(TESObjectREFR* ref);
+bool GameScript_FindInventoryObj(TESObjectREFR* ref, uint16_t itemIndex, TESBoundObject** object, uint32_t* count);
+
+void GameScript_AddInventoryRefItem(TESObjectREFR* container, TESObjectREFR* source, uint16_t itemIndex, bool unk2, uint32_t stackID,
+    BSScript::IVirtualMachine* vm)
+{
+    if (TESObjectREFR_HasContainer(container)) {
+        PlayerCharacter::ScopedInventoryChangeMessageContext context(unk2, false);
+        if (source != container) {
+            TESBoundObject* object = 0;
+            uint32_t count = 0;
+            if (GameScript_FindInventoryObj(source, itemIndex, &object, &count)) {
+                TESObjectREFR::RemoveItemData data(object, 1, kItemRemoveReason_Unk4, count, container, 0, 0);
+                source->RemoveItem(data);
+                SendUIMessage::SendInventoryUpdateMessage(container->GetHandle(), 0);
+            }
+        }
+    } else {
+        GameScript::LogFormError(container, "is not a container", vm, stackID, BSScript::ErrorLogger::kError);
+    }
+}
+}   // namespace ns_GameScript_AddInventoryRefItem
+
+// @f4 0x1413fc950
+namespace ns_GameScript_RemoveRefItem {
+class TESBoundObject;
+class TESFile;
+class NiPoint3;
+class TESObjectREFR;
+class HandleManager;
+
+// src: PC_PDB_2019 0x140411410
+template <unsigned int IndexBits, unsigned int AgeShift>
+class BSUntypedPointerHandle {
+public:
+    unsigned int handle;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle {
+public:
+    Handle handle;
+};
+
+typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
+
+// src: PC_PDB_2019 0x140236510
+enum ITEM_REMOVE_REASON {
+    kRemove = 0,
+    kTransfer = 4
+};
+
+class BSTSmallArrayHeapAllocatorCore {
+public:
+    void Deallocate(); // src: PC_PDB_2019 0x141b11be0
+};
+
+void BSTArrayBase_dtor(BSTArrayBase* array);
+
+// src: reasoned from the inline stack ID storage and array cleanup.
+class RemoveItemStackAllocator : public BSTSmallArrayHeapAllocatorCore {
+protected:
+    enum { kInlineStorage = 0x80000000u };
+    unsigned int capacityAndFlags;
+    union {
+        unsigned int* allocatedStackIDs;
+        unsigned int inlineStackIDs[4];
+    };
+};
+
+class RemoveItemStackIDs : private RemoveItemStackAllocator, public BSTArrayBase {
+public:
+    ~RemoveItemStackIDs()
+    {
+        if ((capacityAndFlags & kInlineStorage) || allocatedStackIDs) {
+            Deallocate();
+            size = 0;
+        }
+        BSTArrayBase_dtor(this);
+    }
+};
+
+// src: reasoned from the reference-count release and handle mask.
+class BSHandleRefObject {
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) {
+            DeleteThis();
+        }
+    }
+
+private:
+    volatile long refCount;
+};
+
+// src: PC_PDB_2019 0x140153690
+class TESForm {
+public:
+    virtual ~TESForm();
+
+    // Unidentified virtual slots preceding SetDelete.
+    virtual void ReservedVirtual1();
+    virtual void ReservedVirtual2();
+    virtual void ReservedVirtual3();
+    virtual void ReservedVirtual4();
+    virtual void ReservedVirtual5();
+    virtual void ReservedVirtual6();
+    virtual void ReservedVirtual7();
+    virtual void ReservedVirtual8();
+    virtual void ReservedVirtual9();
+    virtual void ReservedVirtual10();
+    virtual void ReservedVirtual11();
+    virtual void ReservedVirtual12();
+    virtual void ReservedVirtual13();
+    virtual void ReservedVirtual14();
+    virtual void ReservedVirtual15();
+    virtual void ReservedVirtual16();
+    virtual void ReservedVirtual17();
+    virtual void ReservedVirtual18();
+    virtual void ReservedVirtual19();
+    virtual void ReservedVirtual20();
+    virtual void ReservedVirtual21();
+    virtual void ReservedVirtual22();
+    virtual void ReservedVirtual23();
+    virtual void ReservedVirtual24();
+    virtual void ReservedVirtual25();
+    virtual void ReservedVirtual26();
+    virtual void ReservedVirtual27();
+    virtual void ReservedVirtual28();
+    virtual void ReservedVirtual29();
+    virtual void ReservedVirtual30();
+    virtual void ReservedVirtual31();
+    virtual void ReservedVirtual32();
+    virtual void ReservedVirtual33();
+    virtual void ReservedVirtual34();
+    virtual void ReservedVirtual35();
+    virtual void ReservedVirtual36();
+    virtual void ReservedVirtual37();
+    virtual void ReservedVirtual38();
+    virtual void ReservedVirtual39();
+
+    virtual void SetDelete(bool deleted);
+    TESFile* GetFile(int index);
+
+    bool IsDeleted() const { return ((formFlags >> 5) & 1) != 0; }
+
+private:
+    void* sourceFiles;
+    unsigned int formFlags;
+    unsigned int formID;
+    unsigned short inGameFormFlags;
+    unsigned char formType;
+};
+
+// src: PC_PDB_2019 0x1413fc950
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+public:
+    struct RemoveItemData {
+        RemoveItemData(TESBoundObject* object, int count, ITEM_REMOVE_REASON reason, unsigned int stackID,
+            TESObjectREFR* destination, const NiPoint3* dropLocation, const NiPoint3* rotation);
+
+        RemoveItemStackIDs stackIDs;
+        TESBoundObject* object;
+        int count;
+        ITEM_REMOVE_REASON reason;
+        TESObjectREFR* destination;
+        const NiPoint3* dropLocation;
+        const NiPoint3* rotation;
+    };
+
+    // Unidentified virtual slots preceding RemoveItem.
+    virtual void ReservedVirtual41();
+    virtual void ReservedVirtual42();
+    virtual void ReservedVirtual43();
+    virtual void ReservedVirtual44();
+    virtual void ReservedVirtual45();
+    virtual void ReservedVirtual46();
+    virtual void ReservedVirtual47();
+    virtual void ReservedVirtual48();
+    virtual void ReservedVirtual49();
+    virtual void ReservedVirtual50();
+    virtual void ReservedVirtual51();
+    virtual void ReservedVirtual52();
+    virtual void ReservedVirtual53();
+    virtual void ReservedVirtual54();
+    virtual void ReservedVirtual55();
+    virtual void ReservedVirtual56();
+    virtual void ReservedVirtual57();
+    virtual void ReservedVirtual58();
+    virtual void ReservedVirtual59();
+    virtual void ReservedVirtual60();
+    virtual void ReservedVirtual61();
+    virtual void ReservedVirtual62();
+    virtual void ReservedVirtual63();
+    virtual void ReservedVirtual64();
+    virtual void ReservedVirtual65();
+    virtual void ReservedVirtual66();
+    virtual void ReservedVirtual67();
+    virtual void ReservedVirtual68();
+    virtual void ReservedVirtual69();
+    virtual void ReservedVirtual70();
+    virtual void ReservedVirtual71();
+    virtual void ReservedVirtual72();
+    virtual void ReservedVirtual73();
+    virtual void ReservedVirtual74();
+    virtual void ReservedVirtual75();
+    virtual void ReservedVirtual76();
+    virtual void ReservedVirtual77();
+    virtual void ReservedVirtual78();
+    virtual void ReservedVirtual79();
+    virtual void ReservedVirtual80();
+    virtual void ReservedVirtual81();
+    virtual void ReservedVirtual82();
+    virtual void ReservedVirtual83();
+    virtual void ReservedVirtual84();
+    virtual void ReservedVirtual85();
+    virtual void ReservedVirtual86();
+    virtual void ReservedVirtual87();
+    virtual void ReservedVirtual88();
+    virtual void ReservedVirtual89();
+    virtual void ReservedVirtual90();
+    virtual void ReservedVirtual91();
+    virtual void ReservedVirtual92();
+    virtual void ReservedVirtual93();
+    virtual void ReservedVirtual94();
+    virtual void ReservedVirtual95();
+    virtual void ReservedVirtual96();
+    virtual void ReservedVirtual97();
+    virtual void ReservedVirtual98();
+    virtual void ReservedVirtual99();
+    virtual void ReservedVirtual100();
+    virtual void ReservedVirtual101();
+    virtual void ReservedVirtual102();
+    virtual void ReservedVirtual103();
+    virtual void ReservedVirtual104();
+    virtual void ReservedVirtual105();
+    virtual void ReservedVirtual106();
+    virtual void ReservedVirtual107();
+    virtual void ReservedVirtual108();
+
+    virtual ObjectRefHandle RemoveItem(RemoveItemData& data);
+    bool RemoveInventoryRef(TESObjectREFR* item, TESObjectREFR* destination, bool deleteItem);
+    ObjectRefHandle GetHandle();
+};
+
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ObjectRefHandle& handle, TESObjectREFR*& result);
+
+// src: PC_PDB_2019 0x140ec2130
+class PlayerCharacter {
+public:
+    class ScopedInventoryChangeMessageContext {
+    public:
+        ScopedInventoryChangeMessageContext(bool silent, bool suppressSound);
+        ~ScopedInventoryChangeMessageContext();
+
+    private:
+        bool previousSilent;
+        bool previousSuppressSound;
+    };
+};
+
+namespace BSScript {
+    // src: PC_PDB_2019 0x141394560
+    class ErrorLogger {
+    public:
+        enum Severity { kError = 2 };
+    };
+
+    class IVirtualMachine {
+    public:
+        template <class T>
+        void PostErrorToLogger(T& message, unsigned int stackID, ErrorLogger::Severity severity) const;
+    };
+}
+
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
+bool GameScript_FindInventoryObj(TESObjectREFR* container, unsigned short uniqueID, TESBoundObject*& object,
+    unsigned int& stackID);
+void GameScript_DeleteRefr(TESObjectREFR* item);
+
+namespace GameScript {
+    // src: PC_PDB_2019 0x1413fc950
+    void RemoveRefItem(TESObjectREFR* apContainer, TESObjectREFR* apItem, unsigned short ausUniqueID,
+        bool abSilent, TESObjectREFR* apDestContainer, unsigned int auiStackID,
+        BSScript::IVirtualMachine* apVM)
+    {
+        PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(abSilent, false);
+        ObjectRefHandle removedHandle;
+        if (ausUniqueID) {
+            TESBoundObject* pboundObj = 0;
+            unsigned int uifoundStackID = 0;
+            if (!GameScript_FindInventoryObj(apContainer, ausUniqueID, pboundObj, uifoundStackID)) {
+                return;
+            }
+            TESObjectREFR::RemoveItemData removeData(pboundObj, 1, apDestContainer ? kTransfer : kRemove,
+                uifoundStackID, apDestContainer, 0, 0);
+            removedHandle = apContainer->RemoveItem(removeData);
+        } else {
+            bool removed = apContainer->RemoveInventoryRef(apItem, apDestContainer, false);
+            removedHandle = apItem->GetHandle();
+            if (!removed) {
+                return;
+            }
+        }
+        const ObjectRefHandle handle = removedHandle;
+        TESObjectREFR* premovedItemPtr = 0;
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, premovedItemPtr);
+        TESObjectREFR* const removedItem = premovedItemPtr;
+        if (!removedItem) {
+            return;
+        }
+        if (!removedItem->IsDeleted()) {
+            if (removedItem != TESObjectREFR_pPlayerRefr) {
+                removedItem->SetDelete(true);
+                if (!removedItem->GetFile(0)) {
+                    GameScript_DeleteRefr(removedItem);
+                }
+            } else {
+                apVM->PostErrorToLogger("Cannot remove and delete the player", auiStackID,
+                    BSScript::ErrorLogger::kError);
+            }
+        }
+        removedItem->DecRefCount();
+    }
+}
+}   // namespace ns_GameScript_RemoveRefItem
+
+// @f4 0x1413fe100
+namespace ns_GameScript_DropRefIfNecessary {
+class TESBoundObject;
+class ExtraDataList;
+class HandleManager;
+class TESObjectREFR;
+
+void BSTArrayBase_ctor(BSTArrayBase* array);
+void BSTArrayBase_dtor(BSTArrayBase* array);
+
+// Intrusive reference count of the engine's refcounted objects.
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
+    void DecRefCount() {
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0) {
+            DeleteThis();
+        }
+    }
+
+    uint32_t m_uiRefCount;
+};
+
+class BSHandleRefObject : public NiRefObject {};
+
+template <class T>
+class NiPointer {
+public:
+    NiPointer(T* object = nullptr) : m_pObject(object) {
+        if (m_pObject) {
+            m_pObject->IncRefCount();
+        }
+    }
+    ~NiPointer() {
+        if (m_pObject) {
+            m_pObject->DecRefCount();
+        }
+    }
+    NiPointer& operator=(const NiPointer& other) {
+        if (m_pObject != other.m_pObject) {
+            T* old = m_pObject;
+            if (other.m_pObject) {
+                other.m_pObject->IncRefCount();
+            }
+            m_pObject = other.m_pObject;
+            if (old) {
+                old->DecRefCount();
+            }
+        }
+        return *this;
+    }
+    NiPointer& operator=(T* object) {
+        if (m_pObject != object) {
+            if (object) {
+                object->IncRefCount();
+            }
+            T* old = m_pObject;
+            m_pObject = object;
+            if (old) {
+                old->DecRefCount();
+            }
+        }
+        return *this;
+    }
+    T* operator->() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
+class BSUntypedPointerHandle {
+public:
+    BSUntypedPointerHandle() {}
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : iHandle(other.iHandle) {}
+
+    uint32_t iHandle;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
+class BSPointerHandle : public Handle {
+public:
+    BSPointerHandle() {}
+    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
+};
+
+// One slot of the reference handle table.
+struct HandleEntry {
+    uint32_t iBits;
+    BSHandleRefObject* pPointer;
+};
+
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+template <class T, class Manager>
+class BSPointerHandleManagerInterface {
+public:
+    static bool GetSmartPointer(const BSPointerHandle<T>& aHandle, NiPointer<T>& arSmartPointer) {
+        uint32_t handle = aHandle.iHandle;
+        if (handle) {
+            uint32_t index = handle & 0x1fffff;
+            uint32_t age = handle & 0x3e00000;
+            HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+            arSmartPointer = entry.pPointer ? static_cast<T*>(entry.pPointer) : nullptr;
+            uint32_t bits = entry.iBits;
+            if (!(bits & 0x4000000) || (bits & 0x3e00000) != age || (arSmartPointer->m_uiRefCount >> 11) != index) {
+                arSmartPointer = nullptr;
+            }
+        } else {
+            arSmartPointer = nullptr;
+        }
+        return arSmartPointer != nullptr;
+    }
+};
+
+template <class Interface>
+class BSPointerHandleSmartPointer : public NiPointer<TESObjectREFR> {
+public:
+    BSPointerHandleSmartPointer(BSPointerHandle<TESObjectREFR> aHandle) { Interface::GetSmartPointer(aHandle, *this); }
+};
+
+extern BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;
+
+class BSTSmallArrayHeapAllocatorCore {
+public:
+    void Deallocate();
+
+    uint32_t iCapacity : 31;
+    uint32_t bLocal : 1;
+};
+
+template <uint32_t BUFFER_SIZE>
+class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
+public:
+    BSTSmallArrayHeapAllocator() {
+        iCapacity = 0;
+        bLocal = 1;
+    }
+    uint32_t GetCapacity() const { return iCapacity; }
+    void* GetBuffer() { return bLocal ? static_cast<void*>(cLocalBuffer) : pHeapBuffer; }
+    bool IsAllocated() const { return bLocal || pHeapBuffer; }
+
+    union {
+        void* pHeapBuffer;
+        char cLocalBuffer[BUFFER_SIZE];
+    };
+};
+
+template <class T, uint32_t N>
+class BSTSmallArray : public BSTSmallArrayHeapAllocator<sizeof(T) * N>, public BSTArrayBase {
+public:
+    typedef BSTSmallArrayHeapAllocator<sizeof(T) * N> Allocator;
+
+    BSTSmallArray() { BSTArrayBase_ctor(this); }
+    ~BSTSmallArray() {
+        if (Allocator::IsAllocated()) {
+            Allocator::Deallocate();
+            size = 0;
+        }
+        BSTArrayBase_dtor(this);
+    }
+    uint32_t Add(const T& aItem) {
+        BSTArrayAllocatorFunctor<Allocator> functor(this);
+        uint32_t index = AddUninitialized(functor, Allocator::GetCapacity(), sizeof(T));
+        if (index != 0xffffffff) {
+            new (static_cast<T*>(Allocator::GetBuffer()) + index) T(aItem);
+        }
+        return index;
+    }
+};
+
+class TESObjectCELL;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class BSActiveGraphIfInactiveEvent;
+class BSAnimationGraphEvent;
+namespace BGSInventoryListEvent {
+class Event;
+}
+namespace ActorValueEvents {
+class ActorValueChangedEvent;
+}
+template <class Event>
+class BSTEventSource;
+
+// The 0x10-byte vector of the engine, padded for SSE loads.
+struct __declspec(align(16)) NiPoint3A {
+    float x;
+    float y;
+    float z;
+};
+
+template <class Event>
+class BSTEventSink {
+public:
+    virtual ~BSTEventSink();
+    virtual int ProcessEvent(const Event& aEvent, BSTEventSource<Event>* apSource);
+};
+
+// The engine's dynamic array of pointers: heap allocator first, then the element count.
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {};
+
+template <class Event>
+class BSTEventSource {
+public:
+    BSTArray<BSTEventSink<Event>*> Sinks;
+    BSTArray<BSTEventSink<Event>*> PendingRegisters;
+    BSTArray<BSTEventSink<Event>*> PendingUnregisters;
+    BSSpinLock Lock;
+    bool bNotifying;
+};
+
+class IAnimationGraphManagerHolder {
+public:
+    virtual ~IAnimationGraphManagerHolder();
+};
+
+class IKeywordFormBase {
+public:
+    virtual ~IKeywordFormBase();
+};
+
+class ActorValueOwner {
+public:
+    virtual ~ActorValueOwner();
+};
+
+struct OBJ_REFR {
+    NiPoint3A Angle;
+    NiPoint3A Location;
+    TESBoundObject* pObjectReference;
+};
+
+template <class T, class RefCountPolicy>
+class BSTSmartPointer {
+public:
+    T* operator->() const { return pObject; }
+
+    T* pObject;
+};
+
+class BSTSmartPointerIntrusiveRefCount;
+
+class TESForm {
+public:
+    virtual ~TESForm();
+    // Virtual functions 0x01-0x6c of the form and reference classes, not used here.
+    virtual void Unknown01();
+    virtual void Unknown02();
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual void Unknown05();
+    virtual void Unknown06();
+    virtual void Unknown07();
+    virtual void Unknown08();
+    virtual void Unknown09();
+    virtual void Unknown0A();
+    virtual void Unknown0B();
+    virtual void Unknown0C();
+    virtual void Unknown0D();
+    virtual void Unknown0E();
+    virtual void Unknown0F();
+    virtual void Unknown10();
+    virtual void Unknown11();
+    virtual void Unknown12();
+    virtual void Unknown13();
+    virtual void Unknown14();
+    virtual void Unknown15();
+    virtual void Unknown16();
+    virtual void Unknown17();
+    virtual void Unknown18();
+    virtual void Unknown19();
+    virtual void Unknown1A();
+    virtual void Unknown1B();
+    virtual void Unknown1C();
+    virtual void Unknown1D();
+    virtual void Unknown1E();
+    virtual void Unknown1F();
+    virtual void Unknown20();
+    virtual void Unknown21();
+    virtual void Unknown22();
+    virtual void Unknown23();
+    virtual void Unknown24();
+    virtual void Unknown25();
+    virtual void Unknown26();
+    virtual void Unknown27();
+    virtual void Unknown28();
+    virtual void Unknown29();
+    virtual void Unknown2A();
+    virtual void Unknown2B();
+    virtual void Unknown2C();
+    virtual void Unknown2D();
+    virtual void Unknown2E();
+    virtual void Unknown2F();
+    virtual void Unknown30();
+    virtual void Unknown31();
+    virtual void Unknown32();
+    virtual void Unknown33();
+    virtual void Unknown34();
+    virtual void Unknown35();
+    virtual void Unknown36();
+    virtual void Unknown37();
+    virtual void Unknown38();
+    virtual void Unknown39();
+    virtual void Unknown3A();
+    virtual void Unknown3B();
+    virtual void Unknown3C();
+    virtual void Unknown3D();
+    virtual void Unknown3E();
+    virtual void Unknown3F();
+    virtual void Unknown40();
+    virtual void Unknown41();
+    virtual void Unknown42();
+    virtual void Unknown43();
+    virtual void Unknown44();
+    virtual void Unknown45();
+    virtual void Unknown46();
+    virtual void Unknown47();
+    virtual void Unknown48();
+    virtual void Unknown49();
+    virtual void Unknown4A();
+    virtual void Unknown4B();
+    virtual void Unknown4C();
+    virtual void Unknown4D();
+    virtual void Unknown4E();
+    virtual void Unknown4F();
+    virtual void Unknown50();
+    virtual void Unknown51();
+    virtual void Unknown52();
+    virtual void Unknown53();
+    virtual void Unknown54();
+    virtual void Unknown55();
+    virtual void Unknown56();
+    virtual void Unknown57();
+    virtual void Unknown58();
+    virtual void Unknown59();
+    virtual void Unknown5A();
+    virtual void Unknown5B();
+    virtual void Unknown5C();
+    virtual void Unknown5D();
+    virtual void Unknown5E();
+    virtual void Unknown5F();
+    virtual void Unknown60();
+    virtual void Unknown61();
+    virtual void Unknown62();
+    virtual void Unknown63();
+    virtual void Unknown64();
+    virtual void Unknown65();
+    virtual void Unknown66();
+    virtual void Unknown67();
+    virtual void Unknown68();
+    virtual void Unknown69();
+    virtual void Unknown6A();
+    virtual void Unknown6B();
+    virtual void Unknown6C();
+
+    void* pSourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
+};
+
+class TESObjectREFR : public TESForm,
+                      public BSHandleRefObject,
+                      public BSTEventSink<BSActiveGraphIfInactiveEvent>,
+                      public BSTEventSink<BSAnimationGraphEvent>,
+                      public BSTEventSink<BGSInventoryListEvent::Event>,
+                      public IAnimationGraphManagerHolder,
+                      public IKeywordFormBase,
+                      public ActorValueOwner,
+                      public BSTEventSource<ActorValueEvents::ActorValueChangedEvent> {
+public:
+    struct RemoveItemData {
+        __forceinline RemoveItemData(TESBoundObject* apObject, int32_t aiCount, uint32_t auiStackID)
+            : pObject(apObject), iCount(aiCount), eReason(3), pOtherContainer(nullptr), pDropLoc(nullptr),
+              pRotate(nullptr) {
+            if (auiStackID != 0xffffffff) {
+                StackData.Add(auiStackID);
+            }
+        }
+
+        BSTSmallArray<uint32_t, 4> StackData;
+        TESBoundObject* pObject;
+        int32_t iCount;
+        int32_t eReason;
+        TESObjectREFR* pOtherContainer;
+        const NiPoint3A* pDropLoc;
+        const NiPoint3A* pRotate;
+    };
+
+    virtual BSPointerHandle<TESObjectREFR> RemoveItem(RemoveItemData& arData);
+    bool RemoveInventoryRef(TESObjectREFR* apRef, TESObjectREFR* apOtherContainer, bool abSendEvent);
+    BSPointerHandle<TESObjectREFR> GetHandle();
+
+    TESObjectCELL* pParentCell;
+    OBJ_REFR data;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
+    BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;
+    uint16_t usRefScale;
+    uint8_t eModelState;
+    bool bPredestroyed;
+};
+
+static_assert(sizeof(TESObjectREFR) == 0x110, "TESObjectREFR size");
+
+class ExtraDataList {
+public:
+    BSPointerHandle<TESObjectREFR> GetContainerReferenceHandle() const;
+};
+
+namespace SendUIMessage {
+void SendInventoryUpdateMessage(const BSPointerHandle<TESObjectREFR>& aRefHandle, const TESBoundObject* apObject);
+}
+
+bool GameScript_FindInventoryObj(TESObjectREFR& aObj, unsigned short aUniqueID, TESBoundObject*& apBoundObj, uint32_t& auiStackID);
+
+namespace GameScript {
+namespace {
+
+typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefHandleManager;
+
+// src: PC_PDB_2019 0x1413fe100
+void DropRefIfNecessary(TESObjectREFR& aObjOrContainer, unsigned short aUniqueID,
+                        BSPointerHandleSmartPointer<RefHandleManager>& arspObjInWorld) {
+    arspObjInWorld = BSPointerHandleSmartPointer<RefHandleManager>(BSUntypedPointerHandle_21_5_hNull);
+    if (aUniqueID) {
+        TESBoundObject* pboundObj = nullptr;
+        uint32_t inventoryStackID = 0;
+        if (GameScript_FindInventoryObj(aObjOrContainer, aUniqueID, pboundObj, inventoryStackID)) {
+            TESObjectREFR::RemoveItemData removeData(pboundObj, 1, inventoryStackID);
+            arspObjInWorld = BSPointerHandleSmartPointer<RefHandleManager>(aObjOrContainer.RemoveItem(removeData));
+        }
+    } else {
+        BSPointerHandleSmartPointer<RefHandleManager> spcurrentContainer(
+            aObjOrContainer.spExtraList->GetContainerReferenceHandle());
+        TESObjectREFR* pcurrentContainer = spcurrentContainer;
+        if (pcurrentContainer) {
+            pcurrentContainer->RemoveInventoryRef(&aObjOrContainer, nullptr, true);
+            SendUIMessage::SendInventoryUpdateMessage(pcurrentContainer->GetHandle(), nullptr);
+        }
+        arspObjInWorld = BSPointerHandleSmartPointer<RefHandleManager>(aObjOrContainer.GetHandle());
+    }
+}
+
+}  // namespace
+}  // namespace GameScript
+}   // namespace ns_GameScript_DropRefIfNecessary
+
+// @f4 0x1414070f0
+namespace ns_GameScript_mem_ObjectReference_GetLocRefTypes {
+void BSTArrayBase_ctor(BSTArrayBase* apArray);
+void BSTArrayBase_dtor(BSTArrayBase* apArray);
+bool BSTArrayBase_InitialReserve(BSTArrayBase* apArray, const BSTArrayBase::IAllocatorFunctor& arAllocator, uint32_t auiCapacity, uint32_t auiItemSize);
+
+// The thread scrap-heap block of a BSTArray.  src: PC_PDB_2019 (BSScrapArrayAllocator)
+class BSScrapArrayAllocator
+{
+public:
+    BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiBufferSize(0) {}
+    void Deallocate();
+
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiBufferSize;
+};
+
+// src: PC_PDB_2019 (BSTArray)
+template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    BSTArray(uint32_t auiReserve)
+    {
+        BSTArrayBase_ctor(this);
+        BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
+        BSTArrayBase_InitialReserve(this, kFunctor, auiReserve, sizeof(T));
+    }
+    ~BSTArray()
+    {
+        if (this->pBuffer)
+        {
+            Allocator::Deallocate();
+            size = 0;
+        }
+        BSTArrayBase_dtor(this);
+    }
+
+    void push_back(const T& arItem)
+    {
+        BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
+        uint32_t uiIndex = AddUninitialized(kFunctor, this->uiBufferSize, sizeof(T));
+        if (uiIndex != 0xffffffff)
+        {
+            T* pItem = static_cast<T*>(this->pBuffer) + uiIndex;
+            if (pItem)
+                *pItem = arItem;
+        }
+    }
+};
+
+class BGSLocationRefType;
+
+// src: PC_PDB_2019 (TESObjectREFR)
+class TESObjectREFR
+{
+public:
+    const BSTArray<BGSLocationRefType*, BSTArrayHeapAllocator>* GetLocRefTypeArray() const;
+    BGSLocationRefType* GetBaseLocationRefType() const;
+};
+
+namespace BSScript
+{
+class IVirtualMachine;
+
+// src: PC_PDB_2019 (BSScript::TypeInfo)
+class TypeInfo
+{
+public:
+    TypeInfo() : uiData(0) {}
+    TypeInfo(const TypeInfo& arType) : uiData(arType.uiData) {}
+
+    union
+    {
+        uint32_t eRawType;
+        uintptr_t uiData;
+    };
+};
+
+// src: PC_PDB_2019 (BSScript::Variable)
+class Variable
+{
+public:
+    Variable() : varType()
+    {
+        varType.eRawType = 0;
+        value.p = 0;
+    }
+
+    void ChangeType(const TypeInfo& arType)
+    {
+        Variable kOld;
+        kOld.varType = varType;
+        varType = arType;
+        kOld.value = value;
+        value.p = 0;
+        kOld.Cleanup();
+    }
+
+    TypeInfo varType;
+    union
+    {
+        int i;
+        void* p;
+    } value;
+
+private:
+    void Cleanup();
+};
+
+// src: PC_PDB_2019 (BSScript::ArrayWrapper)
+template <class T> class ArrayWrapper
+{
+public:
+    ArrayWrapper(IVirtualMachine& arVM) { kWrappedVar.ChangeType(QTypeInfo(arVM)); }
+
+    static TypeInfo QTypeInfo(IVirtualMachine& arVM);
+    template <class Allocator> void ReplaceArray(const BSTArray<T, Allocator>& arArray, IVirtualMachine& arVM);
+
+    Variable kWrappedVar;
+};
+} // namespace BSScript
+
+namespace GameScript
+{
+// src: PC_PDB_2019 0x1414070f0
+BSScript::ArrayWrapper<BGSLocationRefType*> mem_ObjectReference_GetLocRefTypes(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, TESObjectREFR* apSelf)
+{
+    BSScript::ArrayWrapper<BGSLocationRefType*> kResult(*apVM);
+    const BSTArray<BGSLocationRefType*, BSTArrayHeapAllocator>* pArray = apSelf->GetLocRefTypeArray();
+    if (pArray)
+    {
+        kResult.ReplaceArray(*pArray, *apVM);
+    }
+    else
+    {
+        BGSLocationRefType* pBaseType = apSelf->GetBaseLocationRefType();
+        if (pBaseType)
+        {
+            BSTArray<BGSLocationRefType*, BSScrapArrayAllocator> tempA(1);
+            tempA.push_back(pBaseType);
+            kResult.ReplaceArray(tempA, *apVM);
+        }
+    }
+    return kResult;
+}
+} // namespace GameScript
+}   // namespace ns_GameScript_mem_ObjectReference_GetLocRefTypes
+
+// @f4 0x141407dd0
+namespace ns_GameScript_mem_ObjectReference_GetWorkshopResourceObjects {
+class ActorValueInfo;
+class BGSInventoryList;
+class BGSKeyword;
+class ExtraDataList;
+class ScrapHeap;
+class TESBoundObject;
+class TESFile;
+class TESObjectCELL;
+struct LOADED_REF_DATA;
+
+void BSTArrayBase_ctor(BSTArrayBase*);
+void BSTArrayBase_dtor(BSTArrayBase*);
+
+// src: reasoned name from the scrap heap allocator layout
+class BSScrapArrayAllocator {
+public:
+    BSScrapArrayAllocator() : heap(nullptr), data(nullptr), capacity(0) {}
+    void Deallocate();
+
+    ScrapHeap* heap;
+    void* data;
+    unsigned int capacity;
+};
+
+// src: PC_PDB_2019 0x14141ff50
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    BSTArray() { BSTArrayBase_ctor(this); }
+    ~BSTArray()
+    {
+        if (this->data) {
+            this->Deallocate();
+            size = 0;
+        }
+        BSTArrayBase_dtor(this);
+    }
+};
+
+// src: modding community
+class BSHandleRefObject {
+public:
+    virtual ~BSHandleRefObject();
+
+    unsigned int refCount;
+};
+
+// src: PC_PDB_2019 0x141407dd0
+struct BSActiveGraphIfInactiveEvent;
+struct BSAnimationGraphEvent;
+namespace BGSInventoryListEvent {
+struct Event;
+}
+namespace ActorValueEvents {
+struct ActorValueChangedEvent;
+}
+template <class Event>
+class BSTEventSink {
+public:
+    virtual ~BSTEventSink();
+};
+
+class IAnimationGraphManagerHolder {
+public:
+    virtual ~IAnimationGraphManagerHolder();
+};
+
+class IKeywordFormBase {
+public:
+    virtual ~IKeywordFormBase();
+};
+
+class ActorValueOwner {
+public:
+    virtual ~ActorValueOwner();
+};
+
+// src: modding community
+template <class Event>
+class BSTEventSource {
+    BSTArray<BSTEventSink<Event>*> sinks;
+    BSTArray<BSTEventSink<Event>*> pendingRegistrations;
+    BSTArray<BSTEventSink<Event>*> pendingUnregistrations;
+    BSSpinLock lock;
+    bool notifying;
+};
+
+// src: modding community
+struct __declspec(align(16)) NiPoint3A {
+    float x;
+    float y;
+    float z;
+};
+
+// src: PC_PDB_2019 0x141407dd0
+struct OBJ_REFR {
+    NiPoint3A angle;
+    NiPoint3A location;
+    TESBoundObject* objectReference;
+};
+
+// src: PC_PDB_2019 0x141407dd0
+class TESObjectREFR : public TESForm,
+                      public BSHandleRefObject,
+                      public BSTEventSink<BSActiveGraphIfInactiveEvent>,
+                      public BSTEventSink<BSAnimationGraphEvent>,
+                      public BSTEventSink<BGSInventoryListEvent::Event>,
+                      public IAnimationGraphManagerHolder,
+                      public IKeywordFormBase,
+                      public ActorValueOwner,
+                      public BSTEventSource<ActorValueEvents::ActorValueChangedEvent> {
+public:
+    TESObjectCELL* pParentCell;
+    OBJ_REFR data;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
+    ExtraDataList* spExtraList;
+    unsigned short usRefScale;
+    unsigned char eModelState;
+    bool bPredestroyed;
+};
+
+// src: PC_PDB_2019 0x141b41ca0
+class BSFixedString {
+public:
+    BSFixedString();
+    ~BSFixedString();
+
+private:
+    const char* data;
+};
+
+namespace BSScript {
+
+// src: PC_PDB_2019 0x14270a120
+class ICachedErrorMessage {
+public:
+    ICachedErrorMessage();
+    virtual ~ICachedErrorMessage();
+    virtual const BSFixedString& GetErrorMessage() const = 0;
+};
+
+namespace Internal {
+
+// src: RTTI
+template <class Message>
+class CachedErrorMessageImpl : public ICachedErrorMessage {
+public:
+    explicit CachedErrorMessageImpl(Message message) : message(message) {}
+    virtual const BSFixedString& GetErrorMessage() const;
+
+private:
+    Message message;
+    BSFixedString cachedMessage;
+};
+
+}  // namespace Internal
+
+// src: PC_PDB_2019 0x14273fc70
+class ErrorLogger {
+public:
+    enum Severity {
+        kWarning = 2
+    };
+};
+
+// src: PC_PDB_2019 0x141407dd0
+class IVirtualMachine {
+public:
+    virtual ~IVirtualMachine();
+    virtual void UnidentifiedVirtual01() = 0;
+    virtual void UnidentifiedVirtual02() = 0;
+    virtual void UnidentifiedVirtual03() = 0;
+    virtual void UnidentifiedVirtual04() = 0;
+    virtual void UnidentifiedVirtual05() = 0;
+    virtual void UnidentifiedVirtual06() = 0;
+    virtual void UnidentifiedVirtual07() = 0;
+    virtual void UnidentifiedVirtual08() = 0;
+    virtual void UnidentifiedVirtual09() = 0;
+    virtual void UnidentifiedVirtual0A() = 0;
+    virtual void UnidentifiedVirtual0B() = 0;
+    virtual void UnidentifiedVirtual0C() = 0;
+    virtual void UnidentifiedVirtual0D() = 0;
+    virtual void UnidentifiedVirtual0E() = 0;
+    virtual void UnidentifiedVirtual0F() = 0;
+    virtual void UnidentifiedVirtual10() = 0;
+    virtual void UnidentifiedVirtual11() = 0;
+    virtual void UnidentifiedVirtual12() = 0;
+    virtual void UnidentifiedVirtual13() = 0;
+    virtual void UnidentifiedVirtual14() = 0;
+    virtual void UnidentifiedVirtual15() = 0;
+    virtual void UnidentifiedVirtual16() = 0;
+    virtual void UnidentifiedVirtual17() = 0;
+    virtual void UnidentifiedVirtual18() = 0;
+    virtual void UnidentifiedVirtual19() = 0;
+    virtual void UnidentifiedVirtual1A() = 0;
+    virtual void UnidentifiedVirtual1B() = 0;
+    virtual void UnidentifiedVirtual1C() = 0;
+    virtual void UnidentifiedVirtual1D() = 0;
+    virtual void UnidentifiedVirtual1E() = 0;
+    virtual void UnidentifiedVirtual1F() = 0;
+    virtual void UnidentifiedVirtual20() = 0;
+    virtual void UnidentifiedVirtual21() = 0;
+    virtual void UnidentifiedVirtual22() = 0;
+    virtual void UnidentifiedVirtual23() = 0;
+    virtual void UnidentifiedVirtual24() = 0;
+    virtual void UnidentifiedVirtual25() = 0;
+    virtual void UnidentifiedVirtual26() = 0;
+    virtual void UnidentifiedVirtual27() = 0;
+    virtual void UnidentifiedVirtual28() = 0;
+    virtual void UnidentifiedVirtual29() = 0;
+    virtual void UnidentifiedVirtual2A() = 0;
+    virtual void UnidentifiedVirtual2B() = 0;
+    virtual void UnidentifiedVirtual2C() = 0;
+    virtual void UnidentifiedVirtual2D() = 0;
+    virtual void UnidentifiedVirtual2E() = 0;
+    virtual void UnidentifiedVirtual2F() = 0;
+    virtual void UnidentifiedVirtual30() = 0;
+    virtual void UnidentifiedVirtual31() = 0;
+    virtual void UnidentifiedVirtual32() = 0;
+    virtual void UnidentifiedVirtual33() = 0;
+    virtual void UnidentifiedVirtual34() = 0;
+    virtual void UnidentifiedVirtual35() = 0;
+    virtual void UnidentifiedVirtual36() = 0;
+    virtual void UnidentifiedVirtual37() = 0;
+    virtual void UnidentifiedVirtual38() = 0;
+    virtual void UnidentifiedVirtual39() = 0;
+    virtual void UnidentifiedVirtual3A() = 0;
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage&, unsigned int, ErrorLogger::Severity) const = 0;
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage&, ErrorLogger::Severity) const = 0;
+};
+
+// src: PC_PDB_2019 0x141444030
+class TypeInfo {
+public:
+    enum RawType { kNone };
+
+    TypeInfo() : bits(0) {}
+    void SetRawType(RawType type) { rawType = type; }
+
+private:
+    union {
+        uintptr_t bits;
+        RawType rawType;
+    };
+};
+
+// src: PC_PDB_2019 0x1426f0960
+class Variable {
+public:
+    Variable() { type.SetRawType(TypeInfo::kNone); value = 0; }
+    ~Variable() { Cleanup(); }
+
+    void SetType(const TypeInfo& newType)
+    {
+        Variable replacement(newType);
+        Swap(replacement);
+    }
+
+private:
+    explicit Variable(const TypeInfo& initialType) : type(initialType), value(0) {}
+
+    void Swap(Variable& other)
+    {
+        TypeInfo previousType = type;
+        type = other.type;
+        other.type = previousType;
+
+        uintptr_t previousValue = value;
+        value = other.value;
+        other.value = previousValue;
+    }
+
+    void Cleanup();
+
+    TypeInfo type;
+    uintptr_t value;
+};
+
+// src: PC_PDB_2019 0x141444030
+template <class T>
+class ArrayWrapper {
+public:
+    explicit ArrayWrapper(IVirtualMachine& vm) { array.SetType(QTypeInfo(vm)); }
+    static TypeInfo QTypeInfo(IVirtualMachine& vm);
+
+    template <class Allocator>
+    void ReplaceArray(const BSTArray<T, Allocator>& values, IVirtualMachine& vm);
+
+private:
+    Variable array;
+};
+
+}  // namespace BSScript
+
+// src: PC_PDB_2019 0x1401f2ce0
+namespace Workshop {
+bool IsWorkshopActi(const TESObjectREFR&);
+BGSKeyword* GetWorkshopLinkedRefKeyword();
+}
+
+extern const char str_Only_Workshop_references_can_contain_Wor_2[];
+
+namespace GameScript {
+namespace {
+
+// src: PC_PDB_2019 0x14141e140
+struct GetWorkshopResourceObjectsLinkedRefChildVisitor {
+    BSTArray<TESObjectREFR*, BSScrapArrayAllocator>* objects;
+    const ActorValueInfo* resource;
+    unsigned int count;
+};
+
+}  // namespace
+}  // namespace GameScript
+
+void ExtraDataList_ForEachLinkedRefChild_GetWorkshopResourceObjectsLinkedRefChildVisitor(ExtraDataList*, GameScript::GetWorkshopResourceObjectsLinkedRefChildVisitor&, BGSKeyword*);
+
+namespace GameScript {
+namespace {
+
+// src: PC_PDB_2019 0x141407dd0
+BSScript::ArrayWrapper<TESObjectREFR*> mem_ObjectReference_GetWorkshopResourceObjects(
+    BSScript::IVirtualMachine* apVM, unsigned int auiStackID, TESObjectREFR* apSelf,
+    const ActorValueInfo* arg1, unsigned int arg2)
+{
+    BSScript::ArrayWrapper<TESObjectREFR*> result(*apVM);
+    if (Workshop::IsWorkshopActi(*apSelf)) {
+        BSTArray<TESObjectREFR*, BSScrapArrayAllocator> temparray;
+        ExtraDataList* extraList = apSelf->spExtraList;
+        GetWorkshopResourceObjectsLinkedRefChildVisitor visitor = { &temparray, arg1, arg2 };
+        ExtraDataList_ForEachLinkedRefChild_GetWorkshopResourceObjectsLinkedRefChildVisitor(extraList, visitor, Workshop::GetWorkshopLinkedRefKeyword());
+        result.ReplaceArray(temparray, *apVM);
+    } else {
+        BSScript::Internal::CachedErrorMessageImpl<const char*> message(str_Only_Workshop_references_can_contain_Wor_2);
+        apVM->PostCachedErrorToLogger(message, auiStackID, BSScript::ErrorLogger::kWarning);
+    }
+    return result;
+}
+
+}  // namespace
+}  // namespace GameScript
+}   // namespace ns_GameScript_mem_ObjectReference_GetWorkshopResourceObjects

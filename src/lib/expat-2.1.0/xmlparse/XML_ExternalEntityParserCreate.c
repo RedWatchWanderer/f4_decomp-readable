@@ -218,9 +218,9 @@ enum XML_ParamEntityParsing {
   XML_PARAM_ENTITY_PARSING_ALWAYS
 };
 
-// XML_ParserFree (src: expat 2.1.0 expat.h), declared and called through its placeholder XML_ParserFree_2: the shared symbol map does not name it
+// XML_ParserFree (src: expat 2.1.0 expat.h), declared and called through its placeholder XML_ParserFree: the shared symbol map does not name it
 XMLPARSEAPI(void)
-XML_ParserFree_2(XML_Parser parser);
+XML_ParserFree(XML_Parser parser);
 
 // src: expat 2.1.0 internal.h
 #define PTRCALL
@@ -311,8 +311,8 @@ typedef struct prolog_state {
   int documentEntity;
   int inEntityValue;
 } PROLOG_STATE;
-// XmlPrologStateInitExternalEntity (src: expat 2.1.0 xmlrole.h), declared and called through its placeholder XmlPrologStateInitExternalEntity_2: the shared symbol map does not name it
-void XmlPrologStateInitExternalEntity_2(PROLOG_STATE *);
+// XmlPrologStateInitExternalEntity (src: expat 2.1.0 xmlrole.h), declared and called through its placeholder XmlPrologStateInitExternalEntity: the shared symbol map does not name it
+void XmlPrologStateInitExternalEntity(PROLOG_STATE *);
 
 // src: expat 2.1.0 xmlparse.c
 typedef const XML_Char *KEY;
@@ -471,26 +471,26 @@ typedef enum XML_Error PTRCALL Processor(XML_Parser parser,
                                          const char *end,
                                          const char **endPtr);
 /* expat declares externalParEntInitProcessor static (file-local); the game keeps it as a function of its own, so it is declared here without static, because C cannot declare a static function without its body. */
-// externalParEntInitProcessor (src: expat 2.1.0 xmlparse.c), declared and used through its placeholder externalParEntInitProcessor_2: the shared symbol map does not name it
-Processor externalParEntInitProcessor_2;
+// externalParEntInitProcessor (src: expat 2.1.0 xmlparse.c), declared and used through its placeholder externalParEntInitProcessor: the shared symbol map does not name it
+Processor externalParEntInitProcessor;
 /* expat declares externalEntityInitProcessor static (file-local); the game keeps it as a function of its own, so it is declared here without static, because C cannot declare a static function without its body. */
-// externalEntityInitProcessor (src: expat 2.1.0 xmlparse.c), declared and used through its placeholder externalEntityInitProcessor_2: the shared symbol map does not name it
-Processor externalEntityInitProcessor_2;
+// externalEntityInitProcessor (src: expat 2.1.0 xmlparse.c), declared and used through its placeholder externalEntityInitProcessor: the shared symbol map does not name it
+Processor externalEntityInitProcessor;
 
 /* expat declares setContext static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
 XML_Bool
 setContext(XML_Parser parser, const XML_Char *context);
 
 /* expat declares dtdCopy static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
-// dtdCopy (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder dtdCopy_2: the shared symbol map does not name it
+// dtdCopy (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder dtdCopy: the shared symbol map does not name it
 int
-dtdCopy_2(XML_Parser oldParser,
+dtdCopy(XML_Parser oldParser,
         DTD *newDtd, const DTD *oldDtd, const XML_Memory_Handling_Suite *ms);
 
 /* expat declares parserCreate static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
-// parserCreate (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder parserCreate_2: the shared symbol map does not name it
+// parserCreate (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder parserCreate: the shared symbol map does not name it
 XML_Parser
-parserCreate_2(const XML_Char *encodingName,
+parserCreate(const XML_Char *encodingName,
              const XML_Memory_Handling_Suite *memsuite,
              const XML_Char *nameSep,
              DTD *dtd);
@@ -697,10 +697,10 @@ XML_ExternalEntityParserCreate(XML_Parser oldParser,
   if (ns) {
     XML_Char tmp[2];
     *tmp = namespaceSeparator;
-    parser = parserCreate_2(encodingName, &parser->m_mem, tmp, newDtd);
+    parser = parserCreate(encodingName, &parser->m_mem, tmp, newDtd);
   }
   else {
-    parser = parserCreate_2(encodingName, &parser->m_mem, NULL, newDtd);
+    parser = parserCreate(encodingName, &parser->m_mem, NULL, newDtd);
   }
 
   if (!parser)
@@ -743,12 +743,12 @@ XML_ExternalEntityParserCreate(XML_Parser oldParser,
   prologState.inEntityValue = oldInEntityValue;
   if (context) {
 #endif /* XML_DTD */
-    if (!dtdCopy_2(oldParser, _dtd, oldDtd, &parser->m_mem)
+    if (!dtdCopy(oldParser, _dtd, oldDtd, &parser->m_mem)
       || !setContext(parser, context)) {
-      XML_ParserFree_2(parser);
+      XML_ParserFree(parser);
       return NULL;
     }
-    processor = externalEntityInitProcessor_2;
+    processor = externalEntityInitProcessor;
 #ifdef XML_DTD
   }
   else {
@@ -760,8 +760,8 @@ XML_ExternalEntityParserCreate(XML_Parser oldParser,
        This would leave those prefixes with dangling pointers.
     */
     isParamEntity = XML_TRUE;
-    XmlPrologStateInitExternalEntity_2(&prologState);
-    processor = externalParEntInitProcessor_2;
+    XmlPrologStateInitExternalEntity(&prologState);
+    processor = externalParEntInitProcessor;
   }
 #endif /* XML_DTD */
   return parser;

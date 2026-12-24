@@ -152,7 +152,7 @@ extern void* (*bnet_impl_Memory_s_allocator)(size_t uiSize);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* pBlock);
 
 // "platform.response" contains non-string value
-extern const char string_2972[];
+extern const char str_platform_response_contains_non_string_va[];
 
 namespace bnet
 {
@@ -313,7 +313,7 @@ namespace bnet
                 void reserve(unsigned __int64 uiCount)
                 {
                     if (uiCount > capacity())
-                        std_vector_reserve_27(this, uiCount);
+                        std_vector_reserve_Status(this, uiCount);
                 }
             };
 
@@ -351,15 +351,15 @@ namespace bnet
 }
 
 // Out-of-line members of bnet's containers, at their own addresses.
-void bnet_impl_FixedVector_push_back_bnet_Status_ExtServerStatusResult_StatusEntry(bnet::Status::ExtServerStatusResult::FixedVector<4>* pVector,
+void bnet_impl_FixedVector_push_back_Status(bnet::Status::ExtServerStatusResult::FixedVector<4>* pVector,
                              const bnet::Status::ExtServerStatusResult::StatusEntry* pEntry);
-extern "C" void std_vector_reserve_27(bnet::Status::ExtServerStatusResult::FixedVector<4>* pVector,
+extern "C" void std_vector_reserve_Status(bnet::Status::ExtServerStatusResult::FixedVector<4>* pVector,
                              unsigned __int64 uiCount);
 extern "C" void bnet_Status_ExtServerStatusResultConverter_ConvertStatusEntry(const bnet::ElementNode* pNode,
                              bnet::Status::ExtServerStatusResult::StatusEntry* pEntry,
                              bnet::BNetError* pError, bnet::_impl::FixedString512* pMessage);
 bnet::UniquePtr<bnet::Status::ExtServerStatusResult> bnet_impl_UniquePtrFactory_Create_bnet_Status_ExtServerStatusResult(bnet::Status::ExtServerStatusResult* pObject) throw();
-extern "C" void bnet_impl_detail_FixedString_Append_14(bnet::_impl::FixedString512* pString, const char* pszText,
+extern "C" void bnet_impl_detail_FixedString_Append_char_512_0_uint64(bnet::_impl::FixedString512* pString, const char* pszText,
                              unsigned __int64 uiLength);
 extern "C" unsigned __int64 bnet_impl_StringUtil_CodePointLength_char(const char* pszText);
 
@@ -382,14 +382,14 @@ bnet::Status::ExtServerStatusResultConverter::ConvertStatuses(const ElementNode*
         {
             arMessage.m_length = 0;
             arMessage.m_buffer[0] = 0;
-            bnet_impl_detail_FixedString_Append_14(&arMessage, string_2972, bnet_impl_StringUtil_CodePointLength_char(string_2972));
+            bnet_impl_detail_FixedString_Append_char_512_0_uint64(&arMessage, str_platform_response_contains_non_string_va, bnet_impl_StringUtil_CodePointLength_char(str_platform_response_contains_non_string_va));
             arError = (BNetError)0x2000000000006LL;
             return UniquePtr<ExtServerStatusResult>();
         }
 
         {
             ExtServerStatusResult::StatusEntry kEntry;
-            bnet_impl_FixedVector_push_back_bnet_Status_ExtServerStatusResult_StatusEntry(&pResult->m_statuses, &kEntry);
+            bnet_impl_FixedVector_push_back_Status(&pResult->m_statuses, &kEntry);
         }
 
         bnet_Status_ExtServerStatusResultConverter_ConvertStatusEntry(pChild, &pResult->m_statuses.back(), &arError, &arMessage);

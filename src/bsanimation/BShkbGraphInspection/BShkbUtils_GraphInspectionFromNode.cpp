@@ -104,8 +104,8 @@ struct BSTScrapSet
 
 void BSTObjectArenaScrapAllocBase_ctor(BSTScrapSet* apAlloc) throw();                      // Q14: BSTObjectArenaScrapAllocBase::BSTObjectArenaScrapAllocBase
 void* BSTObjectArenaScrapAlloc_Allocate(BSTScrapSet* apAlloc, unsigned int auiSize) throw(); // Q14: BSTObjectArenaScrapAlloc::Allocate
-void BSTBTreePolicy_dtor_BShkbAnimationGraph(BSTScrapSet* apPolicy);                           // BSTBTreePolicy<...>::~BSTBTreePolicy
-bool GraphInspectionHelper_BShkbGraphInspection(hkbContext& arContext, const BShkbUtils::GraphInspectionConfiguration& arConfig,
+void BSTBTreePolicy_dtor_hkbNode(BSTScrapSet* apPolicy);                           // BSTBTreePolicy<...>::~BSTBTreePolicy
+bool GraphInspectionHelper(hkbContext& arContext, const BShkbUtils::GraphInspectionConfiguration& arConfig,
                    BShkbUtils::GraphInspectionFunctor& arInspect, hkbNode& arNode,
                    BShkbUtils::RecursionParameters* apParams, BSTScrapSet* apNodeMap) throw(); // Q14: GraphInspectionHelper
 
@@ -124,7 +124,7 @@ BSTScrapSet::BSTScrapSet()
 
 BSTScrapSet::~BSTScrapSet()
 {
-    BSTBTreePolicy_dtor_BShkbAnimationGraph(this);
+    BSTBTreePolicy_dtor_hkbNode(this);
 }
 
 namespace BShkbUtils
@@ -163,7 +163,7 @@ bool BShkbUtils::GraphInspectionFromNode(const BShkbUtils::GraphInspectionConfig
             params.bUseNodeMap = true;
             params.InactiveAndDepth = arConfig.bInitiallyInactive != 0;
             BSTScrapSet nodeMap;
-            bResult = GraphInspectionHelper_BShkbGraphInspection(arContext, arConfig, arInspect, arNode, &params, &nodeMap);
+            bResult = GraphInspectionHelper(arContext, arConfig, arInspect, arNode, &params, &nodeMap);
         }
     }
     return bResult;

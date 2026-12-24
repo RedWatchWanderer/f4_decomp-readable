@@ -3,6 +3,12 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
+#include <thr/xtimec.h>
+#include <random>
+#include <stdexcept>
+#include <stdlib.h>
+#include <windows.h>
+#include <stdio.h>
 #include <cstdint>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -32,10 +38,10 @@ void bnet_AccessToken_dtor(Object* apArg1)
 }   // namespace ns_bnet_AccessToken_dtor
 
 // @f4 0x142650350
-namespace ns_bnet_AccessToken_ctor {
+namespace ns_bnet_AccessToken_ctor_int {
 struct Codec {
-    void bnet_impl_detail_FixedString_ctor_16(void* source, uint32_t kind);
-    Codec* bnet_AccessToken_ctor(void* source, uint32_t kind);
+    void bnet_impl_detail_FixedString_ctor_char_1100(void* source, uint32_t kind);
+    Codec* bnet_AccessToken_ctor_int(void* source, uint32_t kind);
 
     uint64_t unk00;
     uint64_t unk08;
@@ -184,9 +190,9 @@ struct Codec {
 
 // Sets the object up through the shared step, then picks its mode from the kind code: 0x4F4C gives 5, 0x4F4D gives
 // 4, 0x4F4E gives 3 and anything else 0. Returns the object.
-Codec* Codec::bnet_AccessToken_ctor(void* source, uint32_t kind)
+Codec* Codec::bnet_AccessToken_ctor_int(void* source, uint32_t kind)
 {
-    bnet_impl_detail_FixedString_ctor_16(source, kind);
+    bnet_impl_detail_FixedString_ctor_char_1100(source, kind);
     switch (kind) {
     case 0x4F4C:
         mode = 5;
@@ -203,10 +209,10 @@ Codec* Codec::bnet_AccessToken_ctor(void* source, uint32_t kind)
     }
     return this;
 }
-}   // namespace ns_bnet_AccessToken_ctor
+}   // namespace ns_bnet_AccessToken_ctor_int
 
 // @f4 0x1426503e0
-namespace ns_bnet_AccessToken_ctor_bnet_AccessToken {
+namespace ns_bnet_AccessToken_ctor {
 struct Arg1;
 struct Object;
 
@@ -222,15 +228,15 @@ struct Object
 	unsigned int u470;
 };
 
-void bnet_impl_detail_FixedString_ctor_16();
+void bnet_impl_detail_FixedString_ctor_char_1100();
 
-Object* bnet_AccessToken_ctor_bnet_AccessToken(Object* apThis, Arg1* apArg1)
+Object* bnet_AccessToken_ctor(Object* apThis, Arg1* apArg1)
 {
-	bnet_impl_detail_FixedString_ctor_16();
+	bnet_impl_detail_FixedString_ctor_char_1100();
 	apThis->u470 = apArg1->u470;
 	return apThis;
 }
-}   // namespace ns_bnet_AccessToken_ctor_bnet_AccessToken
+}   // namespace ns_bnet_AccessToken_ctor
 
 // @f4 0x142650f20
 namespace ns_bnet_AccessToken_GetTokenTypeFromStatusCode {
@@ -245,6 +251,14 @@ int32_t bnet_AccessToken_GetTokenTypeFromStatusCode(uint32_t messageCode)
     }
 }
 }   // namespace ns_bnet_AccessToken_GetTokenTypeFromStatusCode
+
+// @f4 0x14267f850
+namespace ns_bnet_AccessToken_IsSet {
+bool bnet_AccessToken_IsSet(const void* self)
+{
+    return *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(self) + 0x470) != 0x6u;
+}
+}   // namespace ns_bnet_AccessToken_IsSet
 
 // @f4 0x1426bf2a0
 namespace ns_bnet_AccessToken_operator_assign {
@@ -274,7 +288,7 @@ struct Object2
 };
 
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(Object*, Object2*);
-void bnet_impl_detail_FixedString_Append_46(Object*, void*, void*);
+void bnet_impl_detail_FixedString_Append_1100_uint64(Object*, void*, void*);
 
 Object* bnet_AccessToken_operator_assign(Object* apArg1, Object2* apArg2)
 {
@@ -290,7 +304,7 @@ Object* bnet_AccessToken_operator_assign(Object* apArg1, Object2* apArg2)
     else
     {
         auto t1 = apArg2->m18;
-        bnet_impl_detail_FixedString_Append_46(apArg1, &apArg2->m20, (t1));
+        bnet_impl_detail_FixedString_Append_1100_uint64(apArg1, &apArg2->m20, (t1));
     }
     apArg2->m18 = 0;
     apArg2->m20 = 0;
@@ -301,18 +315,18 @@ Object* bnet_AccessToken_operator_assign(Object* apArg1, Object2* apArg2)
 }   // namespace ns_bnet_AccessToken_operator_assign
 
 // @f4 0x1426c3f00
-namespace ns_bnet_AccessToken_ctor_2 {
+namespace ns_bnet_AccessToken_ctor_Type {
 struct Object {
     char pad00[0x470];
     uint32_t id;  // 470
 };
-void bnet_impl_detail_FixedString_ctor_16(Object* object, void* argument);
+void bnet_impl_detail_FixedString_ctor_char_1100(Object* object, void* argument);
 
-// Initializes through bnet_impl_detail_FixedString_ctor_16 and stores the id at +0x470.
-Object* bnet_AccessToken_ctor_2(Object* object, void* argument, uint32_t id)
+// Initializes through bnet_impl_detail_FixedString_ctor_char_1100 and stores the id at +0x470.
+Object* bnet_AccessToken_ctor_Type(Object* object, void* argument, uint32_t id)
 {
-    bnet_impl_detail_FixedString_ctor_16(object, argument);
+    bnet_impl_detail_FixedString_ctor_char_1100(object, argument);
     object->id = id;
     return object;
 }
-}   // namespace ns_bnet_AccessToken_ctor_2
+}   // namespace ns_bnet_AccessToken_ctor_Type

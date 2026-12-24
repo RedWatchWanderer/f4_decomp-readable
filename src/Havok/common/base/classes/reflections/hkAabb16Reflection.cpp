@@ -22,3 +22,28 @@ void cleanupLoadedObjecthkAabb16()
 {
 }
 }   // namespace ns_cleanupLoadedObjecthkAabb16
+
+// @f4 0x142ae9130
+namespace ns_init_hkAabb16Class {
+class hkClass;
+class hkClassEnum;
+class hkClassMember;
+class hkCustomAttributes;
+
+extern hkClass hkAabb16Class;
+extern hkClassMember const hkAabb16Class_Members[];
+
+// Constructs an hkClass in place (Havok reflection: name, parent, size, interfaces, enums, members, defaults,
+// attributes, flags, version).
+void hkClass_ctor(hkClass* cls, const char* className, const hkClass* parentClass, int objectSizeInBytes,
+                   const hkClass* const* implementedInterfaces, int numImplementedInterfaces,
+                   const hkClassEnum* declaredEnums, int numDeclaredEnums,
+                   const hkClassMember* declaredMembers, int numDeclaredMembers,
+                   const void* defaults, const hkCustomAttributes* attributes, uint32_t flags, uint32_t version);
+
+// src: string in the exe ("hkAabb16"); named like the bound hkClassInit_ siblings
+void hkClassInit_hkAabb16()
+{
+    hkClass_ctor(&hkAabb16Class, "hkAabb16", 0, 0x10, 0, 0, 0, 0, hkAabb16Class_Members, 4, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkAabb16Class

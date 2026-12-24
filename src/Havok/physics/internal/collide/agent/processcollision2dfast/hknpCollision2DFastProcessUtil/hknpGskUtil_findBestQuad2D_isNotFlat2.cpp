@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-extern const hkUint8 hkMath_g_popcount_table8_2[16];
+extern const hkUint8 hkMath_g_popcount_table8[16];
 extern __declspec(align(16)) const hkUint32 xmm_00000001000000010000000100000001[4];
 
 class hknpGskUtil {
@@ -48,7 +48,7 @@ int hknpGskUtil::findBestQuad2D_isNotFlat2(const float* __restrict contacts_u,
         contacts4.m_x.load<4>(contacts_u + i);
         contacts4.m_y.load<4>(contacts_v + i);
         const hkVector4fComparison activePoints4 = *active++;
-        numHits += hkMath_g_popcount_table8_2[activePoints4.getMask()];
+        numHits += hkMath_g_popcount_table8[activePoints4.getMask()];
         hkVector4f distance4, negDistance;
         distance4.load<4>(distances + i);
         negDistance.setNeg<4>(distance4);

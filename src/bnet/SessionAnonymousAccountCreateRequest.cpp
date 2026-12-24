@@ -21,7 +21,7 @@ namespace bnet
     };
 
     class JsonWriter;
-    void bnet_impl_JsonBuilder_ObjectBegin_void(JsonWriter* apThis);                                         // begins the body object
+    void bnet_impl_JsonBuilder_ObjectBegin(JsonWriter* apThis);                                         // begins the body object
     void bnet_impl_JsonBuilder_AddKeyValue_char(JsonWriter* apThis, const char* apName, const char* apValue); // adds a string member
     void bnet_impl_JsonBuilder_ObjectEnd(JsonWriter* apThis);                                         // ends the body object
 
@@ -31,7 +31,7 @@ namespace bnet
 
     class BaseHttpRequest;
     class HttpRequestAnonymousAccount_bnet_SessionTokenRequest_ctor;
-    void bnet_BaseHttpRequest_AddPlatform_void(BaseHttpRequest* apThis);
+    void bnet_BaseHttpRequest_AddPlatform(BaseHttpRequest* apThis);
 
     class __declspec(novtable) BaseHttpRequest
     {
@@ -62,8 +62,8 @@ namespace bnet
         const AnonymousAccountCallback& akCallback) :
         HttpRequestAnonymousAccount_bnet_SessionTokenRequest_ctor(apSession, "/create-anonymous-account", akCallback)
     {
-        bnet_BaseHttpRequest_AddPlatform_void(this);
-        bnet_impl_JsonBuilder_ObjectBegin_void(&Body());
+        bnet_BaseHttpRequest_AddPlatform(this);
+        bnet_impl_JsonBuilder_ObjectBegin(&Body());
         bnet_impl_JsonBuilder_AddKeyValue_char(&Body(), "language", bnet_LanguageEnumToString(bnet_GlobalInfo_GetLanguage(apSession)));
         if (bnet_GlobalInfo_GetProduct(apSession)->acClientId[0])
             bnet_impl_JsonBuilder_AddKeyValue_char(&Body(), "client_id", bnet_GlobalInfo_GetProduct(apSession)->acClientId);

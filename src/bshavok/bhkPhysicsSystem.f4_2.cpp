@@ -1,530 +1,581 @@
 // Functions of bshavok/bhkPhysicsSystem in the original source (src: PDB 1.10.155).
+#define HKVOLATILE_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "Setting.h"
 #include "hkPlanarPrelude.h"
-#include <intrin.h>
-#include "havok_base.h"
 
-// @f4 0x141d850a0
-namespace ns_bhkRagdollSystem_CreateClone {
-class NiObject;
-class NiCloningProcess;
-class NiNode;
-class BSGeometry;
+// @f4 0x141d85e50
+#pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
+namespace ns_ScaleSystem {
+#define HKVOLATILE_SPECIAL_MEMBERS
 
-namespace BSCRC32 {
-    void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiData, unsigned int auiSeed);
-}
-
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
+// Q14: Stack-backed array with Havok heap fallback, following hkLocalArray.h.
+template <typename T>
+class hkLocalArray : public hkArray<T>
+{
 public:
-    static MemoryManager& GetSingleton()
+    hkLocalArray(int capacity)
+        : m_initialCapacity(capacity)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
+        this->m_data = (capacity ? hkAllocateStack<T>(capacity) : 0);
+        this->m_capacityAndFlags = capacity | hkArray<T>::DONT_DEALLOCATE_FLAG;
+        m_localMemory = this->m_data;
     }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
+    hkBool wasReallocated() const { return m_localMemory != this->m_data; }
+    __forceinline ~hkLocalArray()
+    {
+        if (wasReallocated() != true)
+        {
+            hkArray<T>::clear();
+        }
+        hkDeallocateStack<T>(m_localMemory, m_initialCapacity);
+    }
+    T* m_localMemory;
+    int m_initialCapacity;
 };
 
-// Files this thread's allocations under a memory context until the end of the scope.
-class ScopedMemoryContext {
-public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
-
-private:
-    uint32_t uiPrevious;
+class hkLocalFrame : public hkReferencedObject
+{
 };
 
-// The engine's hash map (BSTScatterTable): buckets of { key, value, next }, chains end at a sentinel.
-// src: PC_PDB_2019 (class name).  Reasoned layout of the members used here.
-template <class K, class V>
-class BSTHashMap {
+class hknpShape : public hkReferencedObject
+{
 public:
-    struct Entry {
-        K key;
-        V value;
-        Entry* pNext;
+    hkUint16 m_flags;                                                      // 0x10
+    hkUint8 m_numShapeKeyBits;                                             // 0x12
+    hkUint8 m_dispatchType;                                                // 0x13
+    float m_convexRadius;                                                  // 0x14
+    hkUint64 m_userData;                                                   // 0x18
+};
+
+struct hknpCollisionFlags : hkFlags<void, int> {};
+
+class hknpSurfaceVelocity;
+
+class hknpMaterial
+{
+public:
+    enum TriggerType : int;
+    enum CombinePolicy : int;
+    enum MassChangerCategory : int;
+
+    hknpMaterial(const hknpMaterial&);
+    hknpMaterial& operator=(const hknpMaterial&);
+
+    hkStringPtr m_name;                                                    // 0x00
+    hkUint32 m_isExclusive;                                                // 0x08
+    hknpCollisionFlags m_flags;                                            // 0x0c
+    hkEnum<TriggerType, hkUint8> m_triggerType;                            // 0x10
+    hkUFloat8 m_triggerManifoldTolerance;                                  // 0x11
+    hkHalf m_dynamicFriction;                                              // 0x12
+    hkHalf m_staticFriction;                                               // 0x14
+    hkHalf m_restitution;                                                  // 0x16
+    hkEnum<CombinePolicy, hkUint8> m_frictionCombinePolicy;                // 0x18
+    hkEnum<CombinePolicy, hkUint8> m_restitutionCombinePolicy;             // 0x19
+    hkHalf m_weldingTolerance;                                             // 0x1a
+    float m_maxContactImpulse;                                             // 0x1c
+    float m_fractionOfClippedImpulseToApply;                               // 0x20
+    hkEnum<MassChangerCategory, hkUint8> m_massChangerCategory;            // 0x24
+    hkHalf m_massChangerHeavyObjectFactor;                                 // 0x26
+    hkHalf m_softContactForceFactor;                                       // 0x28
+    hkHalf m_softContactDampFactor;                                        // 0x2a
+    hkUFloat8 m_softContactSeperationVelocity;                             // 0x2c
+    hknpSurfaceVelocity* m_surfaceVelocity;                                // 0x30
+    hkHalf m_disablingCollisionsBetweenCvxCvxDynamicObjectsDistance;       // 0x38
+    hkUint64 m_userData;                                                   // 0x40
+    hkBool m_isShared;                                                     // 0x48
+};
+
+// The library declares this class 16-byte aligned (its arrays are copied with aligned vector moves).
+class __declspec(align(16)) hknpMotionProperties
+{
+public:
+    hkUint32 m_isExclusive;                                                // 0x00
+    enum FlagsEnum : int;
+    hkFlags<FlagsEnum, hkUint32> m_flags;                                  // 0x04
+    float m_gravityFactor;                                                 // 0x08
+    float m_timeFactor;                                                    // 0x0c
+    float m_maxLinearSpeed;                                                // 0x10
+    float m_maxAngularSpeed;                                               // 0x14
+    float m_linearDamping;                                                 // 0x18
+    float m_angularDamping;                                                // 0x1c
+    float m_solverStabilizationSpeedThreshold;                             // 0x20
+    float m_solverStabilizationSpeedReduction;                             // 0x24
+    float m_maxDistSqrd;                                                   // 0x28
+    float m_maxRotSqrd;                                                    // 0x2c
+    float m_invBlockSize;                                                  // 0x30
+    hkInt16 m_pathingUpperThreshold;                                       // 0x34
+    hkInt16 m_pathingLowerThreshold;                                       // 0x36
+    hkUint8 m_numDeactivationFrequencyPasses;                              // 0x38
+    hkUint8 m_deactivationVelocityScaleSquare;                             // 0x39
+    hkUint8 m_minimumPathingVelocityScaleSquare;                           // 0x3a
+    hkUint8 m_spikingVelocityScaleThresholdSquared;                        // 0x3b
+    hkUint8 m_minimumSpikingVelocityScaleSquared;                          // 0x3c
+};
+
+struct hknpMotionPropertiesIdBaseDiscriminant {};
+typedef hkHandle<hkUint16, 0xffff, hknpMotionPropertiesIdBaseDiscriminant> hknpMotionPropertiesId;
+
+class hknpMotionCinfo
+{
+public:
+    hknpMotionPropertiesId m_motionPropertiesId;                           // 0x00
+    hkBool m_enableDeactivation;                                           // 0x02
+    float m_inverseMass;                                                   // 0x04
+    float m_massFactor;                                                    // 0x08
+    float m_maxLinearAccelerationDistancePerStep;                          // 0x0c
+    float m_maxRotationToPreventTunneling;                                 // 0x10
+    hkVector4f m_inverseInertiaLocal;                                      // 0x20
+    hkVector4f m_centerOfMassWorld;                                        // 0x30
+    hkQuaternionf m_orientation;                                           // 0x40
+    hkVector4f m_linearVelocity;                                           // 0x50
+    hkVector4f m_angularVelocity;                                          // 0x60
+};
+
+struct hknpMotionIdBaseDiscriminant {};
+struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdBaseDiscriminant> {};
+
+struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
+struct hknpBodyQualityId : hkHandle<hkUint8, 0xff, struct hknpBodyQualityIdBaseDiscriminant> {};
+struct hknpMaterialId : hkHandle<hkUint16, 0xffff, struct hknpMaterialIdBaseDiscriminant> {};
+
+struct hknpBody { enum SpuFlagsEnum : int; };
+
+struct hknpBodyCinfo
+{
+    hknpBodyCinfo(const hknpBodyCinfo&);
+    hknpBodyCinfo& operator=(const hknpBodyCinfo&);
+
+    const hknpShape* m_shape;                                              // 0x00
+    hknpBodyId m_reservedBodyId;                                           // 0x08
+    hknpMotionId m_motionId;                                               // 0x0c
+    hknpBodyQualityId m_qualityId;                                         // 0x10
+    hknpMaterialId m_materialId;                                           // 0x12
+    hkUint32 m_collisionFilterInfo;                                        // 0x14
+    hknpCollisionFlags m_flags;                                            // 0x18
+    float m_collisionLookAheadDistance;                                    // 0x1c
+    hkStringPtr m_name;                                                    // 0x20
+    hkUint64 m_userData;                                                   // 0x28
+    hkVector4f m_position;                                                 // 0x30
+    hkQuaternionf m_orientation;                                           // 0x40
+    hkFlags<hknpBody::SpuFlagsEnum, hkUint8> m_spuFlags;                   // 0x50
+    hkRefPtr<hkLocalFrame> m_localFrame;                                   // 0x58
+};
+
+class hkpConstraintData : public hkReferencedObject
+{
+public:
+    enum ConstraintType
+    {
+        CONSTRAINT_TYPE_BALLANDSOCKET = 0,
+        CONSTRAINT_TYPE_HINGE = 1,
+        CONSTRAINT_TYPE_LIMITEDHINGE = 2,
+        CONSTRAINT_TYPE_POINTTOPATH = 3,
+        CONSTRAINT_TYPE_PRISMATIC = 6,
+        CONSTRAINT_TYPE_RAGDOLL = 7,
+        CONSTRAINT_TYPE_STIFFSPRING = 8,
+        CONSTRAINT_TYPE_WHEEL = 9,
+        CONSTRAINT_TYPE_GENERIC = 10,
+        CONSTRAINT_TYPE_CONTACT = 11,
+        CONSTRAINT_TYPE_BREAKABLE = 12,
+        CONSTRAINT_TYPE_MALLEABLE = 13,
+        CONSTRAINT_TYPE_POINTTOPLANE = 14,
+        CONSTRAINT_TYPE_PULLEY = 15,
+        CONSTRAINT_TYPE_ROTATIONAL = 16,
+        CONSTRAINT_TYPE_HINGE_LIMITS = 18,
+        CONSTRAINT_TYPE_RAGDOLL_LIMITS = 19,
+        CONSTRAINT_TYPE_CUSTOM = 20,
+        CONSTRAINT_TYPE_RACK_AND_PINION = 21,
+        CONSTRAINT_TYPE_COG_WHEEL = 22,
+        CONSTRAINT_TYPE_FIXED = 23,
+        CONSTRAINT_TYPE_DEFORMABLE_FIXED = 24,
+        CONSTRAINT_TYPE_LINEAR_SLACK = 25
     };
 
-    bool GetAt(K akKey, V& arValue) const
+    virtual int getType() const;                                           // 0x20
+    virtual void unknown028();                                             // 0x28
+    virtual void unknown030();                                             // 0x30
+    virtual void unknown038();                                             // 0x38
+    virtual void unknown040();                                             // 0x40
+    virtual void unknown048();                                             // 0x48
+    virtual void unknown050();                                             // 0x50
+    virtual void unknown058();                                             // 0x58
+    virtual void unknown060();                                             // 0x60
+    virtual void unknown068();                                             // 0x68
+    virtual void unknown070();                                             // 0x70
+    virtual void unknown078();                                             // 0x78
+    virtual void unknown080();                                             // 0x80
+    virtual void unknown088();                                             // 0x88
+    virtual void unknown090();                                             // 0x90
+    virtual void unknown098();                                             // 0x98
+    virtual void unknown0a0();                                             // 0xa0
+    virtual void unknown0a8();                                             // 0xa8
+    virtual void unknown0b0();                                             // 0xb0
+    virtual void unknown0b8();                                             // 0xb8
+    virtual void unknown0c0();                                             // 0xc0
+
+    hkUint64 m_userData;                                                   // 0x10
+};
+
+class hkpWrappedConstraintData : public hkpConstraintData
+{
+public:
+    virtual hkpConstraintData* accessWrappedConstraintData();              // 0xc8
+
+    hkRefPtr<hkpConstraintData> m_constraintData;                          // 0x18
+};
+
+struct hknpConstraint { enum FlagsEnum : int; };
+
+class hknpConstraintCinfo
+{
+public:
+    hknpConstraintCinfo& operator=(const hknpConstraintCinfo&);
+
+    hkRefPtr<hkpConstraintData> m_constraintData;                          // 0x00
+    hknpBodyId m_bodyA;                                                    // 0x08
+    hknpBodyId m_bodyB;                                                    // 0x0c
+    hkFlags<hknpConstraint::FlagsEnum, hkUint8> m_flags;                   // 0x10
+};
+
+class hknpPhysicsSystemData : public hkReferencedObject
+{
+public:
+    hkArray<hknpMaterial, hkContainerHeapAllocator> m_materials;           // 0x10
+    hkArray<hknpMotionProperties, hkContainerHeapAllocator> m_motionProperties;// 0x20
+    hkArray<hknpMotionCinfo, hkContainerHeapAllocator> m_motionCinfos;     // 0x30
+    hkArray<hknpBodyCinfo, hkContainerHeapAllocator> m_bodyCinfos;         // 0x40
+    hkArray<hknpConstraintCinfo, hkContainerHeapAllocator> m_constraintCinfos;// 0x50
+    hkArray<hkRefPtr<const hkReferencedObject>, hkContainerHeapAllocator> m_referencedObjects;// 0x60
+    hkStringPtr m_name;                                                    // 0x70
+};
+
+namespace bhkUtilFunctions
+{
+    hknpShape* ScaleShape(const hknpShape&, const hkVector4f&);
+}
+
+namespace hkpConstraintDataUtils
+{
+    hkpConstraintData* cloneIfCanHaveMotors(const hkpConstraintData*);
+    hkpConstraintData* deepClone(const hkpConstraintData*);
+}
+
+struct hkpConstraintAtom
+{
+    hkUint16 m_type;                                                       // 0x00
+};
+
+struct hkpSetLocalTranslationsConstraintAtom : public hkpConstraintAtom
+{
+    hkVector4f m_translationA;                                             // 0x10
+    hkVector4f m_translationB;                                             // 0x20
+};
+
+struct hkpSetLocalTransformsConstraintAtom : public hkpConstraintAtom
+{
+    hkTransformf m_transformA;                                             // 0x10
+    hkTransformf m_transformB;                                             // 0x50
+};
+
+struct hkpBallAndSocketConstraintData : public hkpConstraintData
+{
+    struct Atoms { hkpSetLocalTranslationsConstraintAtom m_pivots; };
+    Atoms m_atoms;                                                         // 0x20
+};
+
+struct hkpStiffSpringConstraintData : public hkpConstraintData
+{
+    struct Atoms { hkpSetLocalTranslationsConstraintAtom m_pivots; };
+    Atoms m_atoms;                                                         // 0x20
+};
+
+struct hkpPulleyConstraintData : public hkpConstraintData
+{
+    struct Atoms { hkpSetLocalTranslationsConstraintAtom m_translations; };
+    Atoms m_atoms;                                                         // 0x20
+};
+
+struct hkpHingeConstraintData : public hkpConstraintData
+{
+    struct Atoms { hkpSetLocalTransformsConstraintAtom m_transforms; };
+    Atoms m_atoms;                                                         // 0x20
+};
+
+struct hkpLimitedHingeConstraintData : public hkpConstraintData
+{
+    struct Atoms { hkpSetLocalTransformsConstraintAtom m_transforms; };
+    Atoms m_atoms;                                                         // 0x20
+};
+
+struct hkpPrismaticConstraintData : public hkpConstraintData
+{
+    struct Atoms { hkpSetLocalTransformsConstraintAtom m_transforms; };
+    Atoms m_atoms;                                                         // 0x20
+};
+
+struct hkpRagdollConstraintData : public hkpConstraintData
+{
+    struct Atoms { hkpSetLocalTransformsConstraintAtom m_transforms; };
+    Atoms m_atoms;                                                         // 0x20
+};
+
+struct hkpWheelConstraintData : public hkpConstraintData
+{
+    struct Atoms { hkpSetLocalTransformsConstraintAtom m_transforms; };
+    Atoms m_atoms;                                                         // 0x20
+};
+
+struct hkpPointToPlaneConstraintData : public hkpConstraintData
+{
+    struct Atoms { hkpSetLocalTransformsConstraintAtom m_transforms; };
+    Atoms m_atoms;                                                         // 0x20
+};
+
+struct hkpRackAndPinionConstraintData : public hkpConstraintData
+{
+    struct Atoms { hkpSetLocalTransformsConstraintAtom m_transforms; };
+    Atoms m_atoms;                                                         // 0x20
+};
+
+struct hkpCogWheelConstraintData : public hkpConstraintData
+{
+    struct Atoms { hkpSetLocalTransformsConstraintAtom m_transforms; };
+    Atoms m_atoms;                                                         // 0x20
+};
+
+struct hkpFixedConstraintData : public hkpConstraintData
+{
+    struct Atoms { hkpSetLocalTransformsConstraintAtom m_transforms; };
+    Atoms m_atoms;                                                         // 0x20
+};
+
+struct hkpDeformableFixedConstraintData : public hkpConstraintData
+{
+    struct Atoms { hkpSetLocalTransformsConstraintAtom m_transforms; };
+    Atoms m_atoms;                                                         // 0x20
+};
+
+struct hkpLinearSlackConstraintData : public hkpConstraintData
+{
+    struct Atoms { hkpSetLocalTransformsConstraintAtom m_transforms; };
+    Atoms m_atoms;                                                         // 0x20
+};
+
+struct hknpShapeScalingUtil
+{
+    struct ShapePair
     {
-        unsigned int uiHash;
-        const unsigned __int64 uiKeyBits = reinterpret_cast<unsigned __int64>(akKey);
-        BSCRC32::GenerateCRC(uiHash, uiKeyBits, 0);
-        Entry* pFound = nullptr;
-        if (pEntries) {
-            Entry* pEntry = &pEntries[uiHash & (uiCapacity - 1)];
-            const bool bHasChain = pEntry && pEntry->pNext;
-            if (bHasChain) {
-                do {
-                    if (pEntry->key == akKey) {
-                        pFound = pEntry;
+        hkRefPtr<const hknpShape> m_originalShape;
+        hkRefPtr<const hknpShape> m_scaledShape;
+    };
+};
+
+namespace
+{
+// src: PC_PDB_2019 0x141d85e50
+hknpPhysicsSystemData* ScaleSystem(hknpPhysicsSystemData& arNewSystemData, const hknpPhysicsSystemData& arSystem, const hkSimdFloat32& afScale)
+{
+    arNewSystemData.m_materials = arSystem.m_materials;
+    arNewSystemData.m_motionProperties = arSystem.m_motionProperties;
+    arNewSystemData.m_motionCinfos = arSystem.m_motionCinfos;
+    arNewSystemData.m_bodyCinfos = arSystem.m_bodyCinfos;
+    arNewSystemData.m_constraintCinfos = arSystem.m_constraintCinfos;
+    arNewSystemData.m_referencedObjects = arSystem.m_referencedObjects;
+
+    for (int i = 0; i < arNewSystemData.m_constraintCinfos.getSize(); ++i)
+    {
+        hkRefPtr<hkpConstraintData> clonedData;
+        clonedData.setAndDontIncrementRefCount(hkpConstraintDataUtils::cloneIfCanHaveMotors(arNewSystemData.m_constraintCinfos[i].m_constraintData));
+        if (!clonedData)
+        {
+            clonedData.setAndDontIncrementRefCount(hkpConstraintDataUtils::deepClone(arNewSystemData.m_constraintCinfos[i].m_constraintData));
+        }
+        if (clonedData)
+        {
+            hkpSetLocalTranslationsConstraintAtom* translations = 0;
+            hkpSetLocalTransformsConstraintAtom* transforms = 0;
+            hkpConstraintData* data = clonedData;
+            hkBool done = false;
+            while (done == false && data)
+            {
+                switch (data->getType())
+                {
+                case hkpConstraintData::CONSTRAINT_TYPE_BREAKABLE:
+                case hkpConstraintData::CONSTRAINT_TYPE_MALLEABLE:
+                    data = static_cast<hkpWrappedConstraintData*>(data)->accessWrappedConstraintData();
+                    break;
+                case hkpConstraintData::CONSTRAINT_TYPE_BALLANDSOCKET:
+                    {
+                        hkpBallAndSocketConstraintData* ballAndSocket = static_cast<hkpBallAndSocketConstraintData*>(data);
+                        translations = &ballAndSocket->m_atoms.m_pivots;
+                        done = true;
                         break;
                     }
-                    pEntry = pEntry->pNext;
-                } while (pEntry && pEntry != pSentinel);
+                case hkpConstraintData::CONSTRAINT_TYPE_STIFFSPRING:
+                    {
+                        hkpStiffSpringConstraintData* stiffSpring = static_cast<hkpStiffSpringConstraintData*>(data);
+                        translations = &stiffSpring->m_atoms.m_pivots;
+                        done = true;
+                        break;
+                    }
+                case hkpConstraintData::CONSTRAINT_TYPE_PULLEY:
+                    {
+                        hkpPulleyConstraintData* pulley = static_cast<hkpPulleyConstraintData*>(data);
+                        translations = &pulley->m_atoms.m_translations;
+                        done = true;
+                        break;
+                    }
+                case hkpConstraintData::CONSTRAINT_TYPE_HINGE:
+                    {
+                        hkpHingeConstraintData* hinge = static_cast<hkpHingeConstraintData*>(data);
+                        transforms = &hinge->m_atoms.m_transforms;
+                        done = true;
+                        break;
+                    }
+                case hkpConstraintData::CONSTRAINT_TYPE_LIMITEDHINGE:
+                    {
+                        hkpLimitedHingeConstraintData* limitedHinge = static_cast<hkpLimitedHingeConstraintData*>(data);
+                        transforms = &limitedHinge->m_atoms.m_transforms;
+                        done = true;
+                        break;
+                    }
+                case hkpConstraintData::CONSTRAINT_TYPE_PRISMATIC:
+                    {
+                        hkpPrismaticConstraintData* prismatic = static_cast<hkpPrismaticConstraintData*>(data);
+                        transforms = &prismatic->m_atoms.m_transforms;
+                        done = true;
+                        break;
+                    }
+                case hkpConstraintData::CONSTRAINT_TYPE_RAGDOLL:
+                    {
+                        hkpRagdollConstraintData* ragdoll = static_cast<hkpRagdollConstraintData*>(data);
+                        transforms = &ragdoll->m_atoms.m_transforms;
+                        done = true;
+                        break;
+                    }
+                case hkpConstraintData::CONSTRAINT_TYPE_WHEEL:
+                    {
+                        hkpWheelConstraintData* wheel = static_cast<hkpWheelConstraintData*>(data);
+                        transforms = &wheel->m_atoms.m_transforms;
+                        done = true;
+                        break;
+                    }
+                case hkpConstraintData::CONSTRAINT_TYPE_POINTTOPLANE:
+                    {
+                        hkpPointToPlaneConstraintData* pointToPlane = static_cast<hkpPointToPlaneConstraintData*>(data);
+                        transforms = &pointToPlane->m_atoms.m_transforms;
+                        done = true;
+                        break;
+                    }
+                case hkpConstraintData::CONSTRAINT_TYPE_RACK_AND_PINION:
+                    {
+                        hkpRackAndPinionConstraintData* rackAndPinion = static_cast<hkpRackAndPinionConstraintData*>(data);
+                        transforms = &rackAndPinion->m_atoms.m_transforms;
+                        done = true;
+                        break;
+                    }
+                case hkpConstraintData::CONSTRAINT_TYPE_COG_WHEEL:
+                    {
+                        hkpCogWheelConstraintData* cogWheel = static_cast<hkpCogWheelConstraintData*>(data);
+                        transforms = &cogWheel->m_atoms.m_transforms;
+                        done = true;
+                        break;
+                    }
+                case hkpConstraintData::CONSTRAINT_TYPE_FIXED:
+                    {
+                        hkpFixedConstraintData* fixed = static_cast<hkpFixedConstraintData*>(data);
+                        transforms = &fixed->m_atoms.m_transforms;
+                        done = true;
+                        break;
+                    }
+                case hkpConstraintData::CONSTRAINT_TYPE_DEFORMABLE_FIXED:
+                    {
+                        hkpDeformableFixedConstraintData* deformableFixed = static_cast<hkpDeformableFixedConstraintData*>(data);
+                        transforms = &deformableFixed->m_atoms.m_transforms;
+                        done = true;
+                        break;
+                    }
+                case hkpConstraintData::CONSTRAINT_TYPE_LINEAR_SLACK:
+                    {
+                        hkpLinearSlackConstraintData* linearSlack = static_cast<hkpLinearSlackConstraintData*>(data);
+                        transforms = &linearSlack->m_atoms.m_transforms;
+                        done = true;
+                        break;
+                    }
+                default:
+                    done = true;
+                    break;
+                }
+            }
+            if (transforms)
+            {
+                hkVector4f& translationA = transforms->m_transformA.getTranslation();
+                hkVector4f& translationB = transforms->m_transformB.getTranslation();
+                translationA.mul(afScale);
+                translationB.mul(afScale);
+            }
+            if (translations)
+            {
+                hkVector4f& pivotA = translations->m_translationA;
+                hkVector4f& pivotB = translations->m_translationB;
+                pivotA.mul(afScale);
+                pivotB.mul(afScale);
+            }
+            arNewSystemData.m_constraintCinfos[i].m_constraintData = clonedData;
+            clonedData->removeReference();
+            clonedData.unsetAndDontDecrementRefCount();
+        }
+    }
+
+    hkLocalArray<hknpShapeScalingUtil::ShapePair> convertedShapeA(arNewSystemData.m_bodyCinfos.getSize());
+    hkVector4f scale;
+    scale.setAll(afScale);
+
+    // Q14: Reuse the body index across the shape and motion passes.
+    int i;
+    for (i = 0; i < arNewSystemData.m_bodyCinfos.getSize(); ++i)
+    {
+        const hknpShape* shape = arNewSystemData.m_bodyCinfos[i].m_shape;
+        if (shape)
+        {
+            hknpShape* scaledShape = bhkUtilFunctions::ScaleShape(*shape, scale);
+            scaledShape->m_userData = shape->m_userData;
+            hknpShapeScalingUtil::ShapePair pair;
+            pair.m_originalShape = shape;
+            pair.m_scaledShape.setAndDontIncrementRefCount(scaledShape);
+            convertedShapeA.pushBack(pair);
+            arNewSystemData.m_bodyCinfos[i].m_shape = pair.m_scaledShape;
+            int referencedIndex = arNewSystemData.m_referencedObjects.indexOf(shape);
+            if (referencedIndex != -1)
+            {
+                arNewSystemData.m_referencedObjects[referencedIndex] = pair.m_scaledShape.val();
             }
         }
-        const bool bFound = pFound != nullptr;
-        if (bFound) {
-            arValue = pFound->value;
-        }
-        return bFound;
     }
 
-    uint64_t uiUnk00;
-    unsigned int uiSize;
-    unsigned int uiCapacity;
-    unsigned int uiFree;
-    unsigned int uiLastFree;
-    Entry* pSentinel;
-    void* pAllocator;
-    Entry* pEntries;
-};
+    hkSimdFloat32 s_5;
+    hkSimdFloat32 s_3;
+    s_3.setMul(afScale, afScale);
+    s_3.mul(afScale);
+    s_5 = s_3 * (afScale * afScale);
+    s_3.setReciprocal(s_3);
+    s_5.setReciprocal(s_5);
 
-// src: PC_PDB_2019 (class and member names)
-class NiCloningProcess {
-public:
-    BSTHashMap<NiObject*, NiObject*> m_kCloneMap;
-};
-
-// src: PC_PDB_2019 (class name).  Only the slots this function calls are named (RTTI casts).
-class NiObject {
-protected:
-    NiObject();
-
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual void VirtualFunction02();
-    virtual void VirtualFunction03();
-    virtual NiNode* IsNode();               // slot 4
-    virtual void VirtualFunction05();
-    virtual void VirtualFunction06();
-    virtual void VirtualFunction07();
-    virtual BSGeometry* IsGeometry();       // slot 8
-    virtual void VirtualFunction09();
-    virtual void VirtualFunction10();
-    virtual void VirtualFunction11();
-    virtual void VirtualFunction12();
-    virtual void VirtualFunction13();
-    virtual void VirtualFunction14();
-    virtual void VirtualFunction15();
-    virtual void VirtualFunction16();
-    virtual void VirtualFunction17();
-    virtual void VirtualFunction18();
-    virtual void VirtualFunction19();
-    virtual void VirtualFunction20();
-    virtual void VirtualFunction21();
-    virtual void VirtualFunction22();
-    virtual void VirtualFunction23();
-    virtual void VirtualFunction24();
-    virtual void VirtualFunction25();
-    virtual NiObject* CreateClone(NiCloningProcess& kCloning);   // slot 26
-    virtual void VirtualFunction27();
-    virtual void VirtualFunction28();
-    virtual void VirtualFunction29();
-    virtual void VirtualFunction30();
-    virtual void VirtualFunction31();
-    virtual void ProcessClone(NiCloningProcess& kCloning);   // slot 32
-    virtual void VirtualFunction33();
-    virtual void VirtualFunction34();
-    virtual void VirtualFunction35();
-    virtual void VirtualFunction36();
-    virtual void VirtualFunction37();
-    virtual void VirtualFunction38();
-    virtual void VirtualFunction39();
-    virtual void VirtualFunction40();
-    virtual void VirtualFunction41();
-    virtual void PostLinkObject(NiObject* apObject);   // slot 42 (reasoned name)
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
+    for (i = 0; i < arNewSystemData.m_bodyCinfos.getSize(); ++i)
     {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0) {
-            DeleteThis();
+        if (arNewSystemData.m_bodyCinfos[i].m_flags.noneIsSet(5) && arNewSystemData.m_bodyCinfos[i].m_motionId.isValid())
+        {
+            hknpMotionCinfo& motionCinfo = arNewSystemData.m_motionCinfos[arNewSystemData.m_bodyCinfos[i].m_motionId.value()];
+            motionCinfo.m_inverseMass *= s_3.getReal();
+            motionCinfo.m_inverseInertiaLocal.mul(s_5);
+            motionCinfo.m_centerOfMassWorld.mul(afScale);
         }
+        hknpBodyCinfo& bodyCinfo = arNewSystemData.m_bodyCinfos[i];
+        bodyCinfo.m_position.mul(afScale);
     }
 
-    volatile long m_uiRefCount;
-};
-
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = nullptr) : m_pObject(pObject)
-    {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-    NiPointer& operator=(const NiPointer& kPtr)
-    {
-        if (m_pObject != kPtr.m_pObject) {
-            if (kPtr.m_pObject) {
-                kPtr.m_pObject->IncRefCount();
-            }
-            T* pOld = m_pObject;
-            m_pObject = kPtr.m_pObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
-
-class hknpPhysicsSystemData : public hkReferencedObject {
-};
-class hknpPhysicsSystem : public hkReferencedObject {
-};
-
-// src: PC_PDB_2019 (class and member names)
-class bhkPhysicsSystem : public NiObject {
-public:
-    bhkPhysicsSystem() : ActivateOnAdd(false) {}
-
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
-
-    virtual NiObject* CreateClone(NiCloningProcess& arCloning);
-
-    hkRefPtr<hknpPhysicsSystemData> spSystemData;
-    hkRefPtr<hknpPhysicsSystem> spSystemInstance;
-    bool ActivateOnAdd;
-};
-
-// src: PC_PDB_2019 (class and member names)
-class bhkRagdollSystem : public bhkPhysicsSystem {
-public:
-    virtual NiObject* CreateClone(NiCloningProcess& arCloning);
-    void CopyMembers(bhkRagdollSystem* apDest, NiCloningProcess& arCloning);
-};
-
-// src: PC_PDB_2019 0x141d850a0
-NiObject* bhkRagdollSystem::CreateClone(NiCloningProcess& arCloning)
-{
-    ScopedMemoryContext kContext(0x32);
-    NiObject* pkClone = nullptr;
-    arCloning.m_kCloneMap.GetAt(this, pkClone);
-    if (pkClone) {
-        return pkClone;
-    }
-    bhkRagdollSystem* pkNew = new bhkRagdollSystem;
-    CopyMembers(pkNew, arCloning);
-    return pkNew;
+    return &arNewSystemData;
 }
-}   // namespace ns_bhkRagdollSystem_CreateClone
-
-// @f4 0x141d85d20
-namespace ns_bhkRagdollSystem_CreateRagdollInterface {
-class hkbnpPhysicsInterface;
-
-// Private views of the classes involved (layouts per the development-build symbols).
-class hknpWorld;
-class hknpRagdoll : public hkReferencedObject
-{
-public:
-    void* pUnknown10;
-    hknpWorld* m_world;  // 18 (private view)
-};
-
-class hkbnpRagdollInterface : public hkReferencedObject
-{
-public:
-    hkbnpRagdollInterface(hkbnpPhysicsInterface* physicsInterface, hknpRagdoll* ragdoll);
-    void* pUnknown10;
-    void* pUnknown18;
-    void* pUnknown20;
-    void* pUnknown28;
-    void* pUnknown30;
-    void* pUnknown38;
-    void* pUnknown40;
-    void* pUnknown48;
-    void* pUnknown50;
-    void* pUnknown58;
-};
-
-class bhkWorld;
-class hknpWorld
-{
-public:
-    void* pUnknown00;
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-    void* pUnknown20;
-    void* pUnknown28;
-    void* pUnknown30;
-    void* pUnknown38;
-    void* pUnknown40;
-    void* pUnknown48;
-    void* pUnknown50;
-    void* pUnknown58;
-    void* pUnknown60;
-    void* pUnknown68;
-    void* pUnknown70;
-    void* pUnknown78;
-    void* pUnknown80;
-    void* pUnknown88;
-    void* pUnknown90;
-    void* pUnknown98;
-    void* pUnknownA0;
-    void* pUnknownA8;
-    void* pUnknownB0;
-    void* pUnknownB8;
-    void* pUnknownC0;
-    void* pUnknownC8;
-    void* pUnknownD0;
-    void* pUnknownD8;
-    void* pUnknownE0;
-    void* pUnknownE8;
-    void* pUnknownF0;
-    void* pUnknownF8;
-    void* pUnknown100;
-    void* pUnknown108;
-    void* pUnknown110;
-    void* pUnknown118;
-    void* pUnknown120;
-    void* pUnknown128;
-    void* pUnknown130;
-    void* pUnknown138;
-    void* pUnknown140;
-    void* pUnknown148;
-    void* pUnknown150;
-    void* pUnknown158;
-    void* pUnknown160;
-    void* pUnknown168;
-    void* pUnknown170;
-    void* pUnknown178;
-    void* pUnknown180;
-    void* pUnknown188;
-    void* pUnknown190;
-    void* pUnknown198;
-    void* pUnknown1A0;
-    void* pUnknown1A8;
-    void* pUnknown1B0;
-    void* pUnknown1B8;
-    void* pUnknown1C0;
-    void* pUnknown1C8;
-    void* pUnknown1D0;
-    void* pUnknown1D8;
-    void* pUnknown1E0;
-    void* pUnknown1E8;
-    void* pUnknown1F0;
-    void* pUnknown1F8;
-    void* pUnknown200;
-    void* pUnknown208;
-    void* pUnknown210;
-    void* pUnknown218;
-    void* pUnknown220;
-    void* pUnknown228;
-    void* pUnknown230;
-    void* pUnknown238;
-    void* pUnknown240;
-    void* pUnknown248;
-    void* pUnknown250;
-    void* pUnknown258;
-    void* pUnknown260;
-    void* pUnknown268;
-    void* pUnknown270;
-    void* pUnknown278;
-    void* pUnknown280;
-    void* pUnknown288;
-    void* pUnknown290;
-    void* pUnknown298;
-    void* pUnknown2A0;
-    void* pUnknown2A8;
-    void* pUnknown2B0;
-    void* pUnknown2B8;
-    void* pUnknown2C0;
-    void* pUnknown2C8;
-    void* pUnknown2D0;
-    void* pUnknown2D8;
-    void* pUnknown2E0;
-    void* pUnknown2E8;
-    void* pUnknown2F0;
-    void* pUnknown2F8;
-    void* pUnknown300;
-    void* pUnknown308;
-    void* pUnknown310;
-    void* pUnknown318;
-    void* pUnknown320;
-    void* pUnknown328;
-    void* pUnknown330;
-    void* pUnknown338;
-    void* pUnknown340;
-    void* pUnknown348;
-    void* pUnknown350;
-    void* pUnknown358;
-    void* pUnknown360;
-    void* pUnknown368;
-    void* pUnknown370;
-    void* pUnknown378;
-    void* pUnknown380;
-    void* pUnknown388;
-    void* pUnknown390;
-    void* pUnknown398;
-    void* pUnknown3A0;
-    void* pUnknown3A8;
-    void* pUnknown3B0;
-    void* pUnknown3B8;
-    void* pUnknown3C0;
-    void* pUnknown3C8;
-    void* pUnknown3D0;
-    void* pUnknown3D8;
-    void* pUnknown3E0;
-    void* pUnknown3E8;
-    void* pUnknown3F0;
-    void* pUnknown3F8;
-    void* pUnknown400;
-    void* pUnknown408;
-    void* pUnknown410;
-    void* pUnknown418;
-    void* pUnknown420;
-    void* pUnknown428;
-    void* pUnknown430;
-    void* pUnknown438;
-    void* pUnknown440;
-    void* pUnknown448;
-    void* pUnknown450;
-    void* pUnknown458;
-    void* pUnknown460;
-    void* pUnknown468;
-    void* pUnknown470;
-    void* pUnknown478;
-    void* pUnknown480;
-    void* pUnknown488;
-    void* pUnknown490;
-    void* pUnknown498;
-    void* pUnknown4A0;
-    void* pUnknown4A8;
-    void* pUnknown4B0;
-    void* pUnknown4B8;
-    void* pUnknown4C0;
-    void* pUnknown4C8;
-    void* pUnknown4D0;
-    void* pUnknown4D8;
-    void* pUnknown4E0;
-    void* pUnknown4E8;
-    void* pUnknown4F0;
-    void* pUnknown4F8;
-    void* pUnknown500;
-    void* pUnknown508;
-    void* pUnknown510;
-    void* pUnknown518;
-    void* pUnknown520;
-    void* pUnknown528;
-    void* pUnknown530;
-    void* pUnknown538;
-    void* pUnknown540;
-    void* pUnknown548;
-    void* pUnknown550;
-    void* pUnknown558;
-    void* pUnknown560;
-    void* pUnknown568;
-    void* pUnknown570;
-    void* pUnknown578;
-    void* pUnknown580;
-    void* pUnknown588;
-    void* pUnknown590;
-    void* pUnknown598;
-    void* pUnknown5A0;
-    void* pUnknown5A8;
-    void* pUnknown5B0;
-    void* pUnknown5B8;
-    void* pUnknown5C0;
-    void* pUnknown5C8;
-    void* pUnknown5D0;
-    void* pUnknown5D8;
-    void* pUnknown5E0;
-    void* pUnknown5E8;
-    void* pUnknown5F0;
-    void* pUnknown5F8;
-    void* pUnknown600;
-    void* pUnknown608;
-    void* pUnknown610;
-    void* pUnknown618;
-    void* pUnknown620;
-    void* pUnknown628;
-    void* pUnknown630;
-    void* pUnknown638;
-    void* pUnknown640;
-    void* pUnknown648;
-    void* pUnknown650;
-    void* pUnknown658;
-    void* pUnknown660;
-    void* pUnknown668;
-    void* pUnknown670;
-    void* pUnknown678;
-    void* pUnknown680;
-    void* pUnknown688;
-    void* pUnknown690;
-    void* pUnknown698;
-    void* pUnknown6A0;
-    void* pUnknown6A8;
-    void* pUnknown6B0;
-    void* pUnknown6B8;
-    void* pUnknown6C0;
-    void* pUnknown6C8;
-    bhkWorld* pOwner;  // 6D0 (owning bhkWorld)
-};
-
-class bhkWorld
-{
-public:
-    void* pUnknown00;
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-    void* pUnknown20;
-    void* pUnknown28;
-    hkbnpPhysicsInterface* pPhysicsInterface;  // 30
-};
-
-
-class bhkRagdollSystem
-{
-public:
-    void* pUnknown00;
-    void* pUnknown08;
-    void* pUnknown10;
-    hknpRagdoll* pRagdoll;  // 18
-    bhkWorld* GetWorld() const
-    {
-        bhkWorld* world = 0;
-        if (pRagdoll && pRagdoll->m_world)
-            world = pRagdoll->m_world->pOwner;
-        return world;
-    }
-    hkbnpRagdollInterface* CreateRagdollInterface() const;
-};
-
-// src: PC_PDB_2019 0x141d85d20
-hkbnpRagdollInterface* bhkRagdollSystem::CreateRagdollInterface() const
-{
-    hkbnpRagdollInterface* ragdollInterface = 0;
-    if (pRagdoll)
-        ragdollInterface = new hkbnpRagdollInterface(GetWorld()->pPhysicsInterface, pRagdoll);
-    return ragdollInterface;
 }
-}   // namespace ns_bhkRagdollSystem_CreateRagdollInterface
+}   // namespace ns_ScaleSystem
+#pragma pop_macro("HKVOLATILE_SPECIAL_MEMBERS")

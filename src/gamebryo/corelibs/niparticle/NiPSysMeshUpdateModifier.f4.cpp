@@ -234,9 +234,9 @@ public:
     BSStreamHeader m_BSStreamHeader;
 };
 
-extern unsigned int NiTArray_local_static_guard;
-extern NiPointer<NiAVObject> NiTArray_tcmp;
-void atexit_NiTArray_tcmp_NiNode();
+extern unsigned int NiTArray_local_static_guard_NiAVObject_NiTNewInterface;
+extern NiPointer<NiAVObject> NiTArray_tcmp_NiAVObject_NiTNewInterface;
+void atexit_NiTArray_tcmp_NiAVObject_NiTNewInterface();
 extern "C" int atexit(void (*)(void));
 
 // src: PDB 1.10.155 (NiTArray::SetAt, the instance for NiPointer<NiAVObject>: the template's body, its static written out)
@@ -245,21 +245,21 @@ extern "C" int atexit(void (*)(void));
 template <>
 inline void NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject> > >::SetAt(unsigned int auiIndex, const NiPointer<NiAVObject>& arElement)
 {
-    if (!(NiTArray_local_static_guard & 1)) {
-        unsigned int uiGuard = NiTArray_local_static_guard | 1;
-        NiTArray_tcmp.m_pObject = 0;
-        NiTArray_local_static_guard = uiGuard;
-        atexit(atexit_NiTArray_tcmp_NiNode);
+    if (!(NiTArray_local_static_guard_NiAVObject_NiTNewInterface & 1)) {
+        unsigned int uiGuard = NiTArray_local_static_guard_NiAVObject_NiTNewInterface | 1;
+        NiTArray_tcmp_NiAVObject_NiTNewInterface.m_pObject = 0;
+        NiTArray_local_static_guard_NiAVObject_NiTNewInterface = uiGuard;
+        atexit(atexit_NiTArray_tcmp_NiAVObject_NiTNewInterface);
     }
     if (auiIndex >= m_usSize) {
         m_usSize = auiIndex + 1;
-        if (arElement != NiTArray_tcmp)
+        if (arElement != NiTArray_tcmp_NiAVObject_NiTNewInterface)
             m_usESize++;
-    } else if (arElement != NiTArray_tcmp) {
-        if (m_pBase[auiIndex] == NiTArray_tcmp)
+    } else if (arElement != NiTArray_tcmp_NiAVObject_NiTNewInterface) {
+        if (m_pBase[auiIndex] == NiTArray_tcmp_NiAVObject_NiTNewInterface)
             m_usESize++;
     } else {
-        if (m_pBase[auiIndex] != NiTArray_tcmp)
+        if (m_pBase[auiIndex] != NiTArray_tcmp_NiAVObject_NiTNewInterface)
             m_usESize--;
     }
     m_pBase[auiIndex] = arElement;
@@ -316,11 +316,11 @@ protected:
 class MemoryContextScope
 {
 public:
-    explicit MemoryContextScope(uint32_t context) : previous(etMemContextS_2)
+    explicit MemoryContextScope(uint32_t context) : previous(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 private:
     uint32_t previous;
 };
@@ -421,11 +421,11 @@ struct Object
 
 extern void* NiPSysMeshUpdateModifier_vftable[];
 extern void* NiTObjectArray_NiPointer_NiAVObject_vftable[];
-void NiPSysModifier_ctor_BSFixedString_u_int(Object*, const BSFixedString&, unsigned int);
+void NiPSysModifier_ctor_BSFixedString(Object*, const BSFixedString&, unsigned int);
 
 Object* NiPSysMeshUpdateModifier_ctor(Object* apThis, const char* apArg1)
 {
-	NiPSysModifier_ctor_BSFixedString_u_int(apThis, BSFixedString(apArg1), 0x1964);
+	NiPSysModifier_ctor_BSFixedString(apThis, BSFixedString(apArg1), 0x1964);
 	apThis->pVtable = NiPSysMeshUpdateModifier_vftable;
 	apThis->u40 = 0;
 	apThis->pVtable30 = NiTObjectArray_NiPointer_NiAVObject_vftable;
@@ -438,8 +438,8 @@ Object* NiPSysMeshUpdateModifier_ctor(Object* apThis, const char* apArg1)
 // @f4 0x141c65b30
 namespace ns_NiPSysMeshUpdateModifier_Initialize {
 class NiObject;
-extern void BSTScatterTableBase_dtor_BGSGrassManager_2(void *table);
-extern void BSTScatterTableBase_dtor_BGSGrassManager(void *table);
+extern void BSTScatterTableBase_dtor_NiObject_bool_256(void *table);
+extern void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(void *table);
 
 template <class Value> class CloneTable {
 public:
@@ -456,14 +456,14 @@ public:
   explicit CloneTable(const void *end) : base(end) {}
 };
 template <> inline CloneTable<NiObject *>::TableBase::~TableBase() {
-  BSTScatterTableBase_dtor_BGSGrassManager(this);
+  BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(this);
 }
 template <> inline CloneTable<bool>::TableBase::~TableBase() {
-  BSTScatterTableBase_dtor_BGSGrassManager_2(this);
+  BSTScatterTableBase_dtor_NiObject_bool_256(this);
 }
 
-extern const unsigned char BSTScatterTableKernel_deadbeef_38[];
-extern const unsigned char BSTScatterTableKernel_deadbeef_39[];
+extern const unsigned char BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256[];
+extern const unsigned char BSTScatterTableKernel_deadbeef_NiObject_bool_256[];
 extern unsigned NiObjectNET_ms_eCopyType;
 extern unsigned char NiObjectNET_ms_cAppendCharacter;
 
@@ -475,7 +475,7 @@ public:
   char m_cAppendChar;
   NiPoint3 Scale;
   NiCloningProcess(float scaleFactor)
-      : m_kCloneMap(BSTScatterTableKernel_deadbeef_38), m_kProcessMap(BSTScatterTableKernel_deadbeef_39),
+      : m_kCloneMap(BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256), m_kProcessMap(BSTScatterTableKernel_deadbeef_NiObject_bool_256),
         m_eCopyType(NiObjectNET_ms_eCopyType), m_cAppendChar(NiObjectNET_ms_cAppendCharacter) {
     Scale.z = scaleFactor;
     Scale.y = scaleFactor;

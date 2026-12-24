@@ -32,8 +32,8 @@ extern BSFixedString BSConnectPoint_Parents_TagS;
 
 // parentNameStr, its init guard and its exit destructor.
 extern BSFixedString anonymous_namespace_ForEachConnectPoint_lambda_5a6045c1_parentNameStr;
-extern unsigned int anonymous_namespace_ForEachConnectPoint_local_static_guard;
-void __cdecl atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop_7();
+extern unsigned int anonymous_namespace_ForEachConnectPoint_local_static_guard_lambda_5a6045c1;
+void __cdecl atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_5a6045c1();
 
 class NiAVObject;
 struct BSActiveGraphIfInactiveEvent;
@@ -515,11 +515,11 @@ TESObjectREFR* GetSnappedReference(const TESObjectREFR& arRefr, const NiPoint3& 
                     if (pExtra)
                     {
                         // Q14: parentNameStr is a function-local static in the source; its guard and exit destructor are spelled out because the symbol map has no names for them.
-                        if (!(anonymous_namespace_ForEachConnectPoint_local_static_guard & 1))
+                        if (!(anonymous_namespace_ForEachConnectPoint_local_static_guard_lambda_5a6045c1 & 1))
                         {
-                            anonymous_namespace_ForEachConnectPoint_local_static_guard |= 1;
+                            anonymous_namespace_ForEachConnectPoint_local_static_guard_lambda_5a6045c1 |= 1;
                             new (&anonymous_namespace_ForEachConnectPoint_lambda_5a6045c1_parentNameStr) BSFixedString("WorkshopConnectPoints");
-                            atexit(atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop_7);
+                            atexit(atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_5a6045c1);
                         }
                         ConnectPointFilter filter = { &pParentName, &captures };
                         static_cast<ConnectPointsExtraData*>(pExtra)->connectPoints.BSTArray_ForEach_lambda_6406f82a(filter);

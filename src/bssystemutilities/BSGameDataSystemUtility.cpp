@@ -8,6 +8,9 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include <xmmintrin.h>
+#include <emmintrin.h>
+#include <new>
 
 // @f4 0x14292b870
 namespace ns_BSGameDataSystemUtility_dtor {
@@ -434,7 +437,7 @@ uint8_t BSGameDataSystemUtility_ShouldRegisterArchive(char *argument1)
 
 // @f4 0x14292bca0
 namespace ns_BSGameDataSystemUtility_GetDLCMasterFile {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char pDLCMasterFileNamesA[];
 
 uint64_t BSGameDataSystemUtility_GetDLCMasterFile(uint64_t arg1)
@@ -443,7 +446,7 @@ uint64_t BSGameDataSystemUtility_GetDLCMasterFile(uint64_t arg1)
         const uint64_t value1 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(pDLCMasterFileNamesA) + (static_cast<uint64_t>(static_cast<uint32_t>(arg1)) * 8));
         return value1;
     }
-    return reinterpret_cast<uintptr_t>(string_2);
+    return reinterpret_cast<uintptr_t>(str_empty);
 }
 }   // namespace ns_BSGameDataSystemUtility_GetDLCMasterFile
 
@@ -551,7 +554,7 @@ BSGameDataSystemUtility::BSGameDataSystemUtility()
 
 // @f4 0x14292be40
 namespace ns_ReadInCCList {
-extern const char string_140[];
+extern const char str_empty_20[];
 extern const char* pCCListFilename;
 extern BSTArrayHeapAllocator CCFileNamesA;
 extern unsigned CCFileNamesA_iSize;
@@ -588,7 +591,7 @@ struct StreamPtr
     Stream* pPtr;
 };
 
-void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(AutoScrapBuffer* buffer, uint64_t size, uint64_t alignment);
+void MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer* buffer, uint64_t size, uint64_t alignment);
 void MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer* buffer);
 uint32_t BSResource_GetOrCreateStream(const char* filename, StreamPtr* out, bool flag, void* location);
 void BSStringUtilities_Split_BSFixedString_BSTArrayHeapAllocator(char* buffer, const char* delimiters, void* outArray, bool flag);
@@ -637,7 +640,7 @@ void ReadInCCList()
                 uint64_t bytesread;
                 unsigned sizePlusOne = uiTotalSize + 1;
                 AutoScrapBuffer buff;
-                MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&buff, sizePlusOne, 8);
+                MemoryManager_AutoScrapBuffer_ctor_uint64(&buff, sizePlusOne, 8);
                 bytesread = 0;
                 char* buffer = (char*)buff.pPtr;
                 if ((spstream.pPtr->uiFlags & 1) == 0 &&
@@ -645,7 +648,7 @@ void ReadInCCList()
                 {
                     buffer[uiTotalSize] = 0;
                     _strlwr_s(buffer, sizePlusOne);
-                    BSStringUtilities_Split_BSFixedString_BSTArrayHeapAllocator(buffer, string_140, &CCFileNamesA, false);
+                    BSStringUtilities_Split_BSFixedString_BSTArrayHeapAllocator(buffer, str_empty_20, &CCFileNamesA, false);
                 }
                 MemoryManager_AutoScrapBuffer_dtor(&buff);
             }
@@ -790,6 +793,23 @@ void BSGameDataSystemUtility_UnregisterDLC(BSGameDataSystemUtility*)
 {
 }
 }   // namespace ns_BSGameDataSystemUtility_UnregisterDLC
+
+// @f4 0x142b50820
+namespace ns_init_CCFileNamesA {
+extern unsigned char CCFileNamesA[];
+extern unsigned char CCFileNamesA_iSize[];
+void BSTArrayBase_ctor(void*);
+void BSTArrayHeapAllocator_ctor(void*);
+void atexit_atonexit(void (*)());
+void atexit_CCFileNamesA();
+
+void init_CCFileNamesA()
+{
+    BSTArrayHeapAllocator_ctor(CCFileNamesA);
+    BSTArrayBase_ctor(CCFileNamesA_iSize);
+    atexit_atonexit(atexit_CCFileNamesA);
+}
+}   // namespace ns_init_CCFileNamesA
 
 // @f4 0x142c0bce0
 namespace ns_atexit_CCFileNamesA {

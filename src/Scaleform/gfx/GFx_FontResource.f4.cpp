@@ -6,7 +6,7 @@
 
 // @f4 0x142305410
 #pragma push_macro("SF_HASHNODE_ASSIGN_DECLARED")
-namespace ns_Scaleform_HashSetBase_add_GFx_FontResource_3 {
+namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_ResourceId_GFx_FontResource {
 #define SF_HASHNODE_ASSIGN_DECLARED
 
 // src: PC_PDB_2019 0x142305410
@@ -450,11 +450,11 @@ void HashSetType::add<KeyType>(void* pmemAddr, const KeyType& key, Scaleform::UP
 
     naturalEntry->SetCachedHash(hashValue);
 }
-}   // namespace ns_Scaleform_HashSetBase_add_GFx_FontResource_3
+}   // namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_ResourceId_GFx_FontResource
 #pragma pop_macro("SF_HASHNODE_ASSIGN_DECLARED")
 
 // @f4 0x1423058f0
-namespace ns_Scaleform_HashSetBase_add_GFx_FontResource_6 {
+namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_ResourceId_GFx_FontResource_2 {
 // src: PC_PDB_2019 0x1423058f0
 // Scaleform/GFx/GFx_FontResource.cpp (template from Scaleform/Kernel/SF_Hash.h)
 
@@ -902,10 +902,10 @@ void HashSetType::add<KeyType>(void* pmemAddr, const KeyType& key, Scaleform::UP
 
     naturalEntry->SetCachedHash(hashValue);
 }
-}   // namespace ns_Scaleform_HashSetBase_add_GFx_FontResource_6
+}   // namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_ResourceId_GFx_FontResource_2
 
 // @f4 0x1423066e0
-namespace ns_Scaleform_GFx_FontData_ctor_char_u_int {
+namespace ns_Scaleform_GFx_FontData_ctor_char {
 typedef unsigned __int64 Scaleform_UPInt;
 
 // strcpy_s (the game calls it through this unnamed CRT thunk)
@@ -1095,7 +1095,7 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_FontData_ctor_char_u_int
+}   // namespace ns_Scaleform_GFx_FontData_ctor_char
 
 // @f4 0x142306be0
 namespace ns_Scaleform_GFx_GFxSystemFontResourceKey_ctor {
@@ -1252,7 +1252,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_GFxSystemFontResourceKey_ctor
 
 // @f4 0x142306d60
-namespace ns_Scaleform_GFx_TextureGlyphData_ctor_Scaleform_GFx_TextureGlyphData {
+namespace ns_Scaleform_GFx_TextureGlyphData_ctor_GFx_FontResource {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_FontResource.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // Note: volatile is copied from the library's own declaration: RefCount (Kernel/SF_RefCount.h:70).
@@ -2198,7 +2198,7 @@ TextureGlyphData::TextureGlyphData(const TextureGlyphData& orig)
     }
 }
 }}
-}   // namespace ns_Scaleform_GFx_TextureGlyphData_ctor_Scaleform_GFx_TextureGlyphData
+}   // namespace ns_Scaleform_GFx_TextureGlyphData_ctor_GFx_FontResource
 
 // @f4 0x142309b20
 namespace ns_Scaleform_GFx_FontResource_CreateFontResource {

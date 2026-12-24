@@ -344,7 +344,7 @@ class BSMultiBoundNode
 public:
     virtual ~BSMultiBoundNode() {}
 
-    void BSNiNode_ctor_void();
+    void BSNiNode_ctor();
 
     unsigned char pad008[0x138];
     void* multiBound;
@@ -359,7 +359,7 @@ BSMultiBoundNode* BSMultiBoundNode_CreateObject()
     }
     BSMultiBoundNode* node = static_cast<BSMultiBoundNode*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x150, 0x10, true));
     if (node) {
-        node->BSNiNode_ctor_void();
+        node->BSNiNode_ctor();
         node->BSMultiBoundNode::~BSMultiBoundNode();
         node->multiBound = 0;
         *reinterpret_cast<unsigned long long*>(&node->cullingMode) = 0;
@@ -370,7 +370,7 @@ BSMultiBoundNode* BSMultiBoundNode_CreateObject()
 }   // namespace ns_BSMultiBoundNode_CreateObject
 
 // @f4 0x141cd8790
-namespace ns_BSMultiBoundNode_ctor_void {
+namespace ns_BSMultiBoundNode_ctor {
 struct Object
 {
 	void** pVtable;
@@ -379,21 +379,21 @@ struct Object
 	unsigned __int64 u148;
 };
 extern void* BSMultiBoundNode_vftable[];
-void BSNiNode_ctor_void(Object* apThis);
+void BSNiNode_ctor(Object* apThis);
 
-Object* BSMultiBoundNode_ctor_void(Object* apThis)
+Object* BSMultiBoundNode_ctor(Object* apThis)
 {
-	BSNiNode_ctor_void(apThis);
+	BSNiNode_ctor(apThis);
 	apThis->pVtable = BSMultiBoundNode_vftable;
 	apThis->u140 = 0;
 	apThis->u148 = 0;
 	return apThis;
 }
-}   // namespace ns_BSMultiBoundNode_ctor_void
+}   // namespace ns_BSMultiBoundNode_ctor
 
 // @f4 0x141cd87d0
 namespace ns_BSMultiBoundNode_ctor_NiNode {
-extern "C" void BSNiNode_ctor_NiNode_bool(void* self, void* param, uint8_t flag);
+extern "C" void BSNiNode_ctor_NiNode(void* self, void* param, uint8_t flag);
 extern "C" void* BSMultiBoundNode_vftable;
 
 struct BSMultiBoundNode_141cd87d0 {
@@ -405,7 +405,7 @@ struct BSMultiBoundNode_141cd87d0 {
 
 extern "C" BSMultiBoundNode_141cd87d0* BSMultiBoundNode_ctor_NiNode(BSMultiBoundNode_141cd87d0* self, void* param)
 {
-    BSNiNode_ctor_NiNode_bool(self, param, 1);
+    BSNiNode_ctor_NiNode(self, param, 1);
     self->vtable = &BSMultiBoundNode_vftable;
     self->unk140 = nullptr;
     self->unk148 = nullptr;
@@ -1191,7 +1191,7 @@ class NiRTTI;
 class BSMultiBoundNode;
 extern const NiRTTI BSMultiBoundNode_ms_RTTI;
 
-// src: RTTI identifies the receiver of BSMultiBoundNode_GetRTTI_void. The modding community identifies slot 2 as GetRTTI.
+// src: RTTI identifies the receiver of BSMultiBoundNode_GetRTTI_2. The modding community identifies slot 2 as GetRTTI.
 const NiRTTI* BSMultiBoundNode_GetRTTI(const BSMultiBoundNode*)
 {
     return &BSMultiBoundNode_ms_RTTI;

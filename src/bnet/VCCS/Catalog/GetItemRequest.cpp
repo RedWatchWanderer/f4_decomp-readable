@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x14268b640
-namespace ns_bnet_VCCS_Catalog_GetItemRequest_ctor {
+namespace ns_bnet_VCCS_Catalog_GetItemRequest_ctor_char {
 struct CbBase;
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* apMemory);
@@ -117,10 +117,10 @@ bnet::VCCS::Catalog::GetItemRequest::GetItemRequest(const void* apUrl, const Cat
     bnet_BaseHttpRequest_AddFingerprint();
     bnet_BaseHttpRequest_AddVCCSLanguage();
 }
-}   // namespace ns_bnet_VCCS_Catalog_GetItemRequest_ctor
+}   // namespace ns_bnet_VCCS_Catalog_GetItemRequest_ctor_char
 
 // @f4 0x14268b730
-namespace ns_bnet_VCCS_Catalog_GetItemRequest_ctor_2 {
+namespace ns_bnet_VCCS_Catalog_GetItemRequest_ctor_char_IncludeFulfillmentsT {
 struct CbBase;
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* apMemory);
@@ -235,10 +235,10 @@ bnet::VCCS::Catalog::GetItemRequest::GetItemRequest(const void* apUrl, const Cat
     bnet_BaseHttpRequest_AddFingerprint();
     bnet_BaseHttpRequest_AddVCCSLanguage();
 }
-}   // namespace ns_bnet_VCCS_Catalog_GetItemRequest_ctor_2
+}   // namespace ns_bnet_VCCS_Catalog_GetItemRequest_ctor_char_IncludeFulfillmentsT
 
 // @f4 0x14268b830
-namespace ns_bnet_VCCS_Catalog_GetItemRequest_ctor_3 {
+namespace ns_bnet_VCCS_Catalog_GetItemRequest_ctor_char_CatalogId {
 struct CbBase;
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
@@ -273,7 +273,7 @@ struct OptionalFulfillments {
     OptionalFulfillments() : present(false) {}
 };
 
-CatalogUrl bnet_VCCS_Catalog_BuildUrl_bnet_VCCS_Catalog_CatalogId(const char* externalId, const unsigned& catalogId,
+CatalogUrl bnet_VCCS_Catalog_BuildUrl_bnet_VCCS_Catalog_CatalogId_char(const char* externalId, const unsigned& catalogId,
                          const OptionalFulfillments& includeFulfillments);
 
 namespace bnet {
@@ -303,7 +303,7 @@ void bnet_BaseHttpRequest_AddVCCSLanguage(GetItemRequest*);
 // src: RTTI GetItemRequest@Catalog@VCCS@bnet
 GetItemRequest::GetItemRequest(const void* context, const char* externalId, unsigned catalogId,
                                const CbBase& callback)
-    : ItemHttpRequest(10, context, bnet_VCCS_Catalog_BuildUrl_bnet_VCCS_Catalog_CatalogId(externalId, catalogId, OptionalFulfillments()).text(),
+    : ItemHttpRequest(10, context, bnet_VCCS_Catalog_BuildUrl_bnet_VCCS_Catalog_CatalogId_char(externalId, catalogId, OptionalFulfillments()).text(),
                       0, callback, false) {
     bnet_BaseHttpRequest_AddBNETKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
@@ -311,10 +311,10 @@ GetItemRequest::GetItemRequest(const void* context, const char* externalId, unsi
 }
 } }
 }
-}   // namespace ns_bnet_VCCS_Catalog_GetItemRequest_ctor_3
+}   // namespace ns_bnet_VCCS_Catalog_GetItemRequest_ctor_char_CatalogId
 
 // @f4 0x14268b920
-namespace ns_bnet_VCCS_Catalog_GetItemRequest_ctor_4 {
+namespace ns_bnet_VCCS_Catalog_GetItemRequest_ctor_CatalogId_IncludeFulfillmentsT {
 struct CbBase;
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
@@ -353,7 +353,7 @@ struct OptionalFulfillments {
     }
 };
 
-CatalogUrl bnet_VCCS_Catalog_BuildUrl_bnet_VCCS_Catalog_CatalogId(const char* externalId, const unsigned& catalogId,
+CatalogUrl bnet_VCCS_Catalog_BuildUrl_bnet_VCCS_Catalog_CatalogId_char(const char* externalId, const unsigned& catalogId,
                          const OptionalFulfillments& includeFulfillments);
 
 namespace bnet {
@@ -383,7 +383,7 @@ void bnet_BaseHttpRequest_AddVCCSLanguage(GetItemRequest*);
 // src: RTTI GetItemRequest@Catalog@VCCS@bnet
 GetItemRequest::GetItemRequest(const void* context, const char* externalId, unsigned catalogId, bool includeFulfillments,
                                const CbBase& callback)
-    : ItemHttpRequest(10, context, bnet_VCCS_Catalog_BuildUrl_bnet_VCCS_Catalog_CatalogId(externalId, catalogId, OptionalFulfillments(includeFulfillments)).text(),
+    : ItemHttpRequest(10, context, bnet_VCCS_Catalog_BuildUrl_bnet_VCCS_Catalog_CatalogId_char(externalId, catalogId, OptionalFulfillments(includeFulfillments)).text(),
                       0, callback, false) {
     bnet_BaseHttpRequest_AddBNETKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
@@ -391,10 +391,10 @@ GetItemRequest::GetItemRequest(const void* context, const char* externalId, unsi
 }
 } }
 }
-}   // namespace ns_bnet_VCCS_Catalog_GetItemRequest_ctor_4
+}   // namespace ns_bnet_VCCS_Catalog_GetItemRequest_ctor_CatalogId_IncludeFulfillmentsT
 
 // @f4 0x14268ba20
-namespace ns_bnet_VCCS_Catalog_GetItemRequest_ctor_5 {
+namespace ns_bnet_VCCS_Catalog_GetItemRequest_ctor_ItemId {
 struct CbBase;
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
@@ -467,10 +467,10 @@ GetItemRequest::GetItemRequest(const void* context, unsigned itemId,
 }
 } }
 }
-}   // namespace ns_bnet_VCCS_Catalog_GetItemRequest_ctor_5
+}   // namespace ns_bnet_VCCS_Catalog_GetItemRequest_ctor_ItemId
 
 // @f4 0x14268bb00
-namespace ns_bnet_VCCS_Catalog_GetItemRequest_ctor_6 {
+namespace ns_bnet_VCCS_Catalog_GetItemRequest_ctor_ItemId_IncludeFulfillmentsT {
 struct CbBase;
 struct RequestOptions;
 
@@ -568,7 +568,7 @@ GetItemRequest::GetItemRequest(const void* apContext, unsigned int auiCount, boo
 }
 
 }
-}   // namespace ns_bnet_VCCS_Catalog_GetItemRequest_ctor_6
+}   // namespace ns_bnet_VCCS_Catalog_GetItemRequest_ctor_ItemId_IncludeFulfillmentsT
 
 // @f4 0x14268c630
 namespace ns_bnet_VCCS_Catalog_GetItemRequest_ApplyResponse {
@@ -642,7 +642,7 @@ struct BNetHandler {
 
 extern "C" {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
-void bnet_HttpRequest_SetResponseInfo_18(BNetHandler* self, BNetHttpResponse* resp);
+void bnet_HttpRequest_SetResponseInfo_Catalog(BNetHandler* self, BNetHttpResponse* resp);
 uint32_t bnet_HttpResponse_GetCode(BNetHttpResponse* resp);
 uint64_t bnet_StatusCodeToVCCSError(uint32_t status, uint32_t sub);
 bool bnet_HttpResponse_HasError(BNetHttpResponse* resp);
@@ -650,12 +650,12 @@ void* bnet_HttpResponse_GetData(BNetHttpResponse* resp);
 int bnet_ElementNode_GetNode(void* json, const char* key, void** outNode);
 __declspec(noalias) void bnet_impl_UniquePtrFactory_Create_bnet_VCCS_Catalog_Item(BNetScopedData* self, void* ptr) throw(...);
 void bnet_VCCS_Catalog_Converter_ConvertItem(void* node, void* dst, uint64_t* errCode, BNetErrorBuf* errBuf);
-void bnet_impl_UniquePtrFactory_StaticCast_78(bnet::UniquePtr<bnet::BaseCallback>* out, BNetResponseData** src) throw(...);
-void* bnet_VCCS_Catalog_Item_ctor_void(void* mem);
+void bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_VCCS_Catalog_Item(bnet::UniquePtr<bnet::BaseCallback>* out, BNetResponseData** src) throw(...);
+void* bnet_VCCS_Catalog_Item_ctor(void* mem);
 }
 template <class T>
 inline bnet::UniquePtr<T>::UniquePtr(const bnet::UniquePtr<T>& other) {
-    bnet_impl_UniquePtrFactory_StaticCast_78(this, (BNetResponseData**)&other);
+    bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_VCCS_Catalog_Item(this, (BNetResponseData**)&other);
 }
 
 
@@ -666,7 +666,7 @@ inline BNetScopedData::BNetScopedData(BNetPayload* p) {
 static inline BNetPayload* AllocPayload() {
     void* mem = bnet_impl_Memory_s_allocator(sizeof(BNetPayload));
     if (mem) {
-        mem = bnet_VCCS_Catalog_Item_ctor_void(mem);
+        mem = bnet_VCCS_Catalog_Item_ctor(mem);
     }
     return static_cast<BNetPayload*>(mem);
 }
@@ -674,7 +674,7 @@ static inline BNetPayload* AllocPayload() {
 // Parses a BNet JSON response payload, logs errors on failure, and stores the parsed object in the result holder.
 // src: reasoned name
 bnet::UniquePtr<bnet::BaseCallback> BNetHandler::HandleResponse(BNetHttpResponse* resp) {
-    bnet_HttpRequest_SetResponseInfo_18(this, resp);
+    bnet_HttpRequest_SetResponseInfo_Catalog(this, resp);
     uint32_t status = resp->statusCode;
     uint32_t sub = bnet_HttpResponse_GetCode(resp);
     uint64_t errCode = bnet_StatusCodeToVCCSError(status, sub);

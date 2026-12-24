@@ -144,11 +144,11 @@ class BSGFxObject : public Value, public UsesBSGFXFunctionHandler {
 public:
 };
 // GetMember receives a hidden result pointer after the object and returns it to the child constructor.
-extern ManagedValue *BSGFxObject_GetMember_char(const BSGFxObject *self, ManagedValue *result, const char *name);
+extern ManagedValue *BSGFxObject_GetMember(const BSGFxObject *self, ManagedValue *result, const char *name);
 struct ChildValue : ManagedValue {
     ChildValue() : ManagedValue(Uninitialized) {}
     const Value &get(const BSGFxObject *self, const char *name) {
-        return *BSGFxObject_GetMember_char(self, this, name);
+        return *BSGFxObject_GetMember(self, this, name);
     }
 };
 class BSGFxDisplayObject : public BSGFxObject {
@@ -236,9 +236,9 @@ public:
     void *EventSourceSDMKiller;
 };
 typedef BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingVATSCritAnim> > CritEventSource;
-extern CritEventSource *BSTSingletonSDMBase_pinstanceS_210;
-extern CritEventSource BSTSingletonSDMOpStaticBuffer_cBuffer_109;
-extern BSTGlobalEvent *BSTSingletonSDMBase_pinstanceS_8;
+extern CritEventSource *BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim;
+extern CritEventSource BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingVATSCritAnim;
+extern BSTGlobalEvent *BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 // Registration takes the event source subobject and its sink.
 extern void BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_RegisterSink(void *self, void *pSink);
 extern void BSTValueEventSource_ShowingVATSCritAnim_BroadcastEvent(void *self);
@@ -257,9 +257,9 @@ template<class T> class BSTValueEventSource : public BSTEventSink<BSTValueReques
 public:
     __forceinline BSTValueEventSource() : DataLock() {
 
-        if (!BSTSingletonSDMBase_pinstanceS_210)
-            BSTSingletonSDMBase_pinstanceS_210 = new (&BSTSingletonSDMOpStaticBuffer_cBuffer_109) CritEventSource(&BSTSingletonSDMBase_pinstanceS_8->EventSourceSDMKiller);
-        BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_RegisterSink(&BSTSingletonSDMBase_pinstanceS_210->source, this);
+        if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim)
+            BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim = new (&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingVATSCritAnim) CritEventSource(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->EventSourceSDMKiller);
+        BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_RegisterSink(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim->source, this);
         BSTValueEventSource_ShowingVATSCritAnim_BroadcastEvent(this);
     }
 };
@@ -297,9 +297,9 @@ struct CommandActor {
     ~CommandActor() { if (actor) actor->BSHandleRefObject::DecRefCount(); }
 };
 
-extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_20;
-extern PlayerControls *BSTSingletonSDMBase_pinstanceS_85;
-extern VATS *BSTSingletonSDMBase_pinstanceS_57;
+extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern PlayerControls *BSTSingletonSDMBase_pinstanceS_PlayerControls;
+extern VATS *BSTSingletonSDMBase_pinstanceS_VATS;
 extern PlayerCharacter *pPlayer_2;
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 extern const unsigned VATSMenuPrivate_TargetableParts[16];
@@ -311,11 +311,11 @@ extern bool BSInputEnableManager_AllocateNewLayer(BSInputEnableManager *self, vo
 extern void BSInputEnableManager_EnableUserEvent(BSInputEnableManager *self, unsigned int auiLayer, unsigned int auiUserEventFlags, bool abEnable, int aeSenderID);
 extern void BSInputEnableManager_EnableOtherEvent(BSInputEnableManager *self, unsigned int auiLayer, unsigned int auiOtherEventFlags, bool abEnable, int aeSenderID);
 extern void PlayerControls_SetupHeldStatesForForceRelease(PlayerControls *self);
-extern void BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes_float(BSGFxShaderFXTarget *self, int aeColorType, float aBackgroundRectScale);
+extern void BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(BSGFxShaderFXTarget *self, int aeColorType, float aBackgroundRectScale);
 extern void BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(BSGFxShaderFXTarget *self, int aeColorType, float aBrightness);
 // SetMember takes the address of the numeric movie value.
-extern bool BSGFxObject_SetMember_char_Scaleform_GFx_Value(BSGFxObject *self, char const * name, void * val);
-extern class Actor * PlayerCharacter_GetActorDoingPlayerCommand_PlayerCharacter(PlayerCharacter *self);
+extern bool BSGFxObject_SetMember_Scaleform(BSGFxObject *self, char const * name, void * val);
+extern class Actor * PlayerCharacter_GetActorDoingPlayerCommand(PlayerCharacter *self);
 extern void Actor_SetCommandState(Actor *self, bool abFlag, bool abWorkShopCommandMode);
 extern void VATS_ClearCommandList(VATS *self);
 extern void VATS_CreateVATSLight(VATS *self);
@@ -398,13 +398,13 @@ VatsMenuObj::VatsMenuObj(Movie &arMovie)
       fTargetSelectTimer(0), fUpdateTargetsTimer(0), MeleeMaxStraightLineDist(0), MeleeMaxValidDistance(0),
       MeleeMinDistToApplyDmgBonus(0), MeleeDmgMultAtMaxDist(0), bWantFreeLook(false), bExitInputPressed(false),
       bCameraFocusedOnPart(false), bMeleeAttacking(false), bPlayerCoverPeeking(false) {
-    BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_20, &spInputLayer, "VATS Menu Input Layer");
-    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_20, spInputLayer->uiLayerID, ~0u, false, 2);
-    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_20, spInputLayer->uiLayerID, 0x80a, true, 2);
+    BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &spInputLayer, "VATS Menu Input Layer");
+    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer->uiLayerID, ~0u, false, 2);
+    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer->uiLayerID, 0x80a, true, 2);
     if (bVATSMovementEvents_uValue_str)
-        BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_20, spInputLayer->uiLayerID, 1, true, 2);
-    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_20, spInputLayer->uiLayerID, 0x20, false, 2);
-    PlayerControls_SetupHeldStatesForForceRelease(BSTSingletonSDMBase_pinstanceS_85);
+        BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer->uiLayerID, 1, true, 2);
+    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer->uiLayerID, 0x20, false, 2);
+    PlayerControls_SetupHeldStatesForForceRelease(BSTSingletonSDMBase_pinstanceS_PlayerControls);
 
     BodyPartTargetableA.resize(26);
     for (unsigned i = 0; i < BodyPartTargetableA.size; ++i)
@@ -419,16 +419,16 @@ VatsMenuObj::VatsMenuObj(Movie &arMovie)
     AddShaderObject(ShaderFXObjectsA, &FourLeafInstance);
     AddFunction(*this, &VatsMenuObj::OnCritAnimationComplete, BSFixedStringCS("OnCritAnimationComplete"), ApplyCriticalInstance);
     AddFunction(*this, &VatsMenuObj::OnCritAnimationComplete, BSFixedStringCS("OnCritAnimationComplete"), FourLeafInstance);
-    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes_float(&ResistancesInstance, 1, 1.0f);
+    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(&ResistancesInstance, 1, 1.0f);
     BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(&ApplyCriticalInstance, 2, 1.0f);
     BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(&FourLeafInstance, 2, 1.0f);
     ManagedValue partDistMult(fVATSPartSelectDistanceWeight_uValue_str);
-    BSGFxObject_SetMember_char_Scaleform_GFx_Value(this, "PartSelectDistanceWeight", &partDistMult);
-    CommandActor commandActor(PlayerCharacter_GetActorDoingPlayerCommand_PlayerCharacter(pPlayer_2));
+    BSGFxObject_SetMember_Scaleform(this, "PartSelectDistanceWeight", &partDistMult);
+    CommandActor commandActor(PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2));
     if (commandActor.actor)
         Actor_SetCommandState(commandActor.actor, false, false);
-    VATS_ClearCommandList(BSTSingletonSDMBase_pinstanceS_57);
-    VATS_CreateVATSLight(BSTSingletonSDMBase_pinstanceS_57);
+    VATS_ClearCommandList(BSTSingletonSDMBase_pinstanceS_VATS);
+    VATS_CreateVATSLight(BSTSingletonSDMBase_pinstanceS_VATS);
     BGSObjectInstanceT<TESObjectWEAP> playerWeapon;
     Actor_GetCurrentWeapon(pPlayer_2, &playerWeapon, BGSEquipIndex_DEFAULT);
     bMeleeAttacking = ActionPoints_IsMeleeAttackAction(ActionPoints_GetAttackAction(playerWeapon.pObject ? playerWeapon.pObject->WeaponData.eType : 0));

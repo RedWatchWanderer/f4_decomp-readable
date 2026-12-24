@@ -1,12 +1,12 @@
 #include "f4_common.h"
 
-struct HINSTANCE_14296b800;
+struct HINSTANCE;
 
 extern "C" __declspec(dllimport) void __stdcall SetLastError(unsigned long dwErrCode);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError();
 extern "C" __declspec(dllimport) void* __stdcall LocalFree(void* hMem);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject);
-extern "C" __declspec(dllimport) HINSTANCE_14296b800* __stdcall LoadLibraryExW(const wchar_t* lpLibFileName, void* hFile, unsigned long dwFlags);
+extern "C" __declspec(dllimport) HINSTANCE* __stdcall LoadLibraryExW(const wchar_t* lpLibFileName, void* hFile, unsigned long dwFlags);
 extern "C" int __cdecl nvVerifyFileSignatureW(const wchar_t* pszFileName, int* pbSignedByNvidia);
 
 // Resolves the module name to the LocalAlloc'd full path LoadLibraryEx would load
@@ -17,11 +17,11 @@ void* LockFileForGenericReadAccess(const wchar_t* pszPath);
 int OverrideSignatureVerificationFailure(const wchar_t* pszFileName, unsigned long dwError);
 
 // src: PC_PDB_2019 0x14296b800 (loads a module only when its file is signed, optionally by NVIDIA)
-extern "C" HINSTANCE_14296b800* __cdecl nvLoadSignedLibraryExW(const wchar_t* pszFileName, unsigned long dwFlags, int bRequireNvidiaSigner)
+extern "C" HINSTANCE* __cdecl nvLoadSignedLibraryExW(const wchar_t* pszFileName, unsigned long dwFlags, int bRequireNvidiaSigner)
 {
     wchar_t* pszWideFileName = 0;
     void* hLockedFile = (void*)-1;
-    HINSTANCE_14296b800* hResult = 0;
+    HINSTANCE* hResult = 0;
 
     SetLastError(0);
 

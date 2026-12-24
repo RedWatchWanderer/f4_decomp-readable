@@ -45,31 +45,31 @@ char* hkpRagdollLimitsData_isValid(__int64 a0, char* a1)
         v1020 = (unsigned char)hkRotationf_isOrthonormal((void*)(v1022), (float)(v1021));
         if (v1020 != (unsigned char)0) {
             v1035 = (unsigned char)((unsigned char)1);
-            goto L14192c8fa;
+            goto LocalL;
         }
     }
     v1035 = (unsigned char)((unsigned char)0);
-    L14192c8fa:;
+    LocalL:;
     *(unsigned char*)((char*)(v1006)) = (unsigned char)(v1035);
     if (v1035 != (unsigned char)0) {
         v1036 = (float)((float)(*(float*)real_c2c80000));
         if (!(v1036 != (float)*(float*)((char*)(v1004) + 184))) {
             v1037 = (unsigned char)((unsigned char)1);
-            goto L14192c917;
+            goto LCopy;
         }
     }
     v1037 = (unsigned char)((unsigned char)0);
-    L14192c917:;
+    LCopy:;
     *(unsigned char*)((char*)(v1006)) = (unsigned char)(v1037);
     if (v1037 != (unsigned char)0) {
         v1038 = (float)((float)0);
         if (!(v1038 > (float)*(float*)((char*)(v1004) + 188))) {
             v1039 = (unsigned char)((unsigned char)1);
-            goto L14192c92f;
+            goto LType;
         }
     }
     v1039 = (unsigned char)((unsigned char)0);
-    L14192c92f:;
+    LType:;
     *(unsigned char*)((char*)(v1006)) = (unsigned char)(v1039);
     if (v1039 != (unsigned char)0) {
         v1040 = (float)((float)(*(float*)real_40490fdb));

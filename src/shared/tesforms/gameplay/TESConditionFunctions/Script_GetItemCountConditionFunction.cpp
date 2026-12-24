@@ -167,7 +167,7 @@ struct ContainerItemFunctor {
 
 extern "C" TESContainer* TESObjectREFR_HasContainer(TESObjectREFR* apRefr);
 extern "C" unsigned int TESContainer_ForEachContainerObject_lambda_e89c6a3b(TESContainer* apContainer, ContainerItemFunctor* apFunctor);
-extern "C" ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;
+extern "C" ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) char Script_m_bSystemOutput;
 
 class Script : public TESForm {
@@ -181,7 +181,7 @@ bool Script::GetItemCountConditionFunction(ConditionCheckParams& arData, void* a
     afReturnValue = 0.0f;
     if (!TESObjectREFR_HasContainer(arData.pActionRef)) {
         if (Script_m_bSystemOutput != 0)
-            BSTSingletonSDMBase_pinstanceS_54->PrintLine("Calling Reference is not a Container Object");
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Calling Reference is not a Container Object");
         return true;
     }
 
@@ -201,6 +201,6 @@ bool Script::GetItemCountConditionFunction(ConditionCheckParams& arData, void* a
 
     afReturnValue = static_cast<float>(getItemCount.uiCount);
     if (Script_m_bSystemOutput != 0)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("GetItemCount >> %0.2f", afReturnValue);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("GetItemCount >> %0.2f", afReturnValue);
     return true;
 }

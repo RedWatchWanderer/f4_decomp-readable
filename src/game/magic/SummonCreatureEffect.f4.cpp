@@ -1,9 +1,20 @@
 // Functions of game/magic/SummonCreatureEffect in the original source (src: PDB 1.10.155).
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <math.h>
 #include <new>
+#include "NiObject.h"
+#include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "NiPoint3.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140c85af0
 namespace ns_SummonCreatureEffect_DoSummon {
@@ -120,8 +131,8 @@ struct NEW_REFR_DATA {
 };
 
 class TESDataHandler { public: ObjectRefHandle CreateReferenceAtLocation(NEW_REFR_DATA&); };
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
-extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 extern ActorHandle* BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(ActorHandle* result, Actor*);
 template <class T> class NiPointer {
 public:
@@ -182,11 +193,11 @@ extern class Actor * MagicTarget_GetTargetAsActor(MagicTarget *self);
 extern class EffectSetting * ActiveEffect_QEffectSetting(ActiveEffect const *self);
 extern class TESWorldSpace * TESObjectREFR_GetWorldSpace(TESObjectREFR const *self);
 extern void TESObjectREFR_SetLocationOnReference(TESObjectREFR *self, class NiPoint3 const & arPoint);
-extern bool Actor_ChangeProcessLevel_bool_bool_bool(Actor *self, bool & abDeleteMeOut, bool abImmediate, bool abNeedToAdd);
+extern bool Actor_ChangeProcessLevel_bool(Actor *self, bool & abDeleteMeOut, bool abImmediate, bool abNeedToAdd);
 extern bool BGSDynamicPersistenceManager_PromoteReference(BGSDynamicPersistenceManager *self, class TESObjectREFR * apRef, class TESForm * apOwner);
 extern int AiFormulas_GetSoundLevelValue(int aeSoundLevel, float afSoundLevelMult);
 extern void AIProcess_SetActorsDetectionEvent(AIProcess *self, class Actor * __formal, class NiPoint3 const & arLocation, int aiSoundLevel, class TESObjectREFR * apRef);
-extern void DeferredDeleter_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(void * ahRef);
+extern void DeferredDeleter_Add_BSPointerHandle(void * ahRef);
 extern void TESObjectREFR_SetDelete(TESObjectREFR *self, bool abDeleted);
 // src: PC_PDB_2019 0x140c85af0
 void SummonCreatureEffect::DoSummon() {
@@ -215,7 +226,7 @@ void SummonCreatureEffect::DoSummon() {
     refData.clearStillLoadingFlag = true;
     refData.initializeScripts = true;
     refData.initiallyDisabled = false;
-    ObjectRefHandle hcreatureRef = BSTSingletonSDMBase_pinstanceS_17->CreateReferenceAtLocation(refData);
+    ObjectRefHandle hcreatureRef = BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData);
     RefManager::GetSmartPointer(hcreatureRef, spcreatureref);
     TESObjectREFR* ref = spcreatureref.ptr;
     if (ref) {
@@ -228,13 +239,13 @@ void SummonCreatureEffect::DoSummon() {
             TESObjectREFR_SetLocationOnReference(actor, AppearLocation);
             actor->Methods()->MoveHavok(actor, false);
             bool bdeleteCreature;
-            Actor_ChangeProcessLevel_bool_bool_bool(actor, bdeleteCreature, false, false);
-            BGSDynamicPersistenceManager_PromoteReference(BSTSingletonExplicit_pInstanceS, actor, owner);
+            Actor_ChangeProcessLevel_bool(actor, bdeleteCreature, false, false);
+            BGSDynamicPersistenceManager_PromoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, actor, owner);
             if (AIProcess* process = owner->pCurrentProcess)
                 AIProcess_SetActorsDetectionEvent(process, owner, AppearLocation, AiFormulas_GetSoundLevelValue(0, 1.0f), actor);
             if (bdeleteCreature) {
                 ObjectRefHandle handle;
-                DeferredDeleter_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(actor->GetHandle(&handle));
+                DeferredDeleter_Add_BSPointerHandle(actor->GetHandle(&handle));
             } else {
                 bPlacement = true;
                 bSummonStarted = false;
@@ -662,8 +673,8 @@ public:
     bool FindClosestLocationForSphere(BSPathingLocation& arStart, float afSearchRadius, float afSphereRadius, BSPathingLocation& arFoundLocation, BSPathingAvoidNodeArray* apAvoidNodes, unsigned char aeTraversalFlags, bool abCheckLOS) const;
 };
 
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
-inline Pathing* Pathing::QInstance() { return BSTSingletonSDMBase_pinstanceS_3; }
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
+inline Pathing* Pathing::QInstance() { return BSTSingletonSDMBase_pinstanceS_Pathing; }
 
 extern float fSummonedCreatureSearchRadius_uValue_str;         // summon search distance (512.0)
 extern const float real_3f000000;   // 0.5f
@@ -716,6 +727,442 @@ bool SummonCreatureEffect::GetBestSummonLocation(Actor* apOwnerActor, NiPoint3& 
 }
 }   // namespace ns_SummonCreatureEffect_GetBestSummonLocation
 
+// @f4 0x140c86370
+#pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_SummonCreatureEffect_SaveGame {
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x140c86370 (function name, parameter and locals)
+// src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases and layouts of the stand-in types; untouched ranges are gaps named by their offset)
+
+class Actor;
+class HandleManager;
+
+struct BSAnimationGraphEvent;
+class BGSLoadGameBuffer;
+class BSDynamicTriShape;
+enum BSEventNotifyControl;
+class BSFadeNode;
+class BSFixedString;
+class BSGeometry;
+class BSLines;
+class BSMultiBoundNode;
+class BSSegmentedTriShape;
+class BSSubIndexTriShape;
+class BSTempEffect;
+class BSTriShape;
+class BSAnimationGraphManager;
+class BShkbAnimationGraph;
+class NiAVObject;
+class NiCloningProcess;
+class NiControllerManager;
+class NiGeometry;
+class NiLight;
+class NiNode;
+class NiObjectGroup;
+class NiParticleSystem;
+class NiParticles;
+class NiRTTI;
+class NiStream;
+class NiSwitchNode;
+class NiTriBasedGeom;
+class NiTriShape;
+class NiTriStrips;
+enum TEMP_EFFECT_TYPE;
+class bhkBlendCollisionObject;
+class bhkLimitedHingeConstraint;
+class bhkNPCollisionObject;
+class bhkNiCollisionObject;
+class bhkRigidBody;
+template <class T0> class BSTEventSource;
+template <class T0, template <class> class T1> class BSTSmartPointer;
+template <class T0> struct BSTSmartPointerIntrusiveRefCount;
+
+// src: PDB 1.10.155 (class template, member, the default and copy constructors, the destructor, the assignment from a pointer, the
+// dereference, getPtr, the comparison with a pointer and the conversion, Acquire and Release); the bodies as the game's own
+// copies of the reference instance have them
+template <class TObject>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
+    ~NiPointer() { Release(m_pObject); }
+
+    NiPointer& operator=(TObject* apObject)
+    {
+        if (m_pObject != apObject)
+        {
+            TObject* pOldObject = m_pObject;
+            m_pObject = Acquire(apObject);
+            Release(pOldObject);
+        }
+        return *this;
+    }
+
+    operator TObject*() const { return m_pObject; }
+    TObject* operator->() const { return m_pObject; }
+    TObject* getPtr() const { return m_pObject; }
+    bool operator!=(TObject* pObject) const { return m_pObject != pObject; }
+
+protected:
+    TObject* Acquire(TObject* apObject)
+    {
+        if (apObject)
+            apObject->IncRefCount();
+        return apObject;
+    }
+
+    void Release(TObject* apObject)
+    {
+        if (apObject)
+            apObject->DecRefCount();
+    }
+
+    TObject* m_pObject;
+};
+
+// src: PDB 1.10.155 (class template, its nested class Entry: the members, IsValid, QAge and IsInUse); the bodies as
+// the game's own copies of the 21 / 5 instance have them
+template <class TUntyped>
+class BSPointerHandleManager
+{
+public:
+    class Entry
+    {
+    public:
+        bool IsValid(unsigned int aiAge) const { return IsInUse() && QAge() == aiAge; }
+        unsigned int QAge() const { return iHandleEntryBits & 0x3e00000; }
+        unsigned int IsInUse() const { return iHandleEntryBits & 0x4000000; }
+
+        unsigned int iHandleEntryBits;
+        NiPointer<BSHandleRefObject> spPointer;
+    };
+};
+
+// BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries (src: PDB 1.10.155), the handle table: one
+// instance of a class-template static the shared map does not name, read through its placeholder
+extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+// src: PDB 1.10.155 (class template, ObjectType, static GetSmartPointer with its parameters, both overloads);
+// GetSmartPointer as the engine's header defines it, with the body of the game's own copy of this instance
+// (0x140023740): the handle's entry gives the object, kept only while the entry is in use, of the handle's age,
+// and still names that entry
+template <class T, class TManager>
+class BSPointerHandleManagerInterface
+{
+public:
+    typedef T ObjectType;
+
+    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut)
+    {
+        if (aHandle.iBits != 0)
+        {
+            const unsigned int uiEntryIndex = aHandle.iBits & 0x1fffff;
+            const unsigned int uiEntryAge = aHandle.iBits & 0x3e00000;
+            const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rentry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
+            spSmartPointerOut = static_cast<T*>(rentry.spPointer.getPtr());
+            if (!rentry.IsValid(uiEntryAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiEntryIndex)
+            {
+                aHandle.iBits = 0;
+                spSmartPointerOut = 0;
+            }
+        }
+        else
+        {
+            spSmartPointerOut = 0;
+        }
+        return spSmartPointerOut != 0;
+    }
+    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);
+};
+
+// src: PDB 1.10.155 (class template, base over its interface, the constructors from a handle and from a const handle and
+// their parameter name)
+template <class TInterface>
+class BSPointerHandleSmartPointer : public NiPointer<typename TInterface::ObjectType>
+{
+public:
+    BSPointerHandleSmartPointer(BSPointerHandle<typename TInterface::ObjectType, BSUntypedPointerHandle<21, 5> >& ahHandle)
+    {
+        TInterface::GetSmartPointer(ahHandle, *this);
+    }
+    BSPointerHandleSmartPointer(const BSPointerHandle<typename TInterface::ObjectType, BSUntypedPointerHandle<21, 5> >& ahHandle)
+    {
+        BSPointerHandle<typename TInterface::ObjectType, BSUntypedPointerHandle<21, 5> > hHandle = ahHandle;
+        TInterface::GetSmartPointer(hHandle, *this);
+    }
+};
+
+// src: PDB 1.10.155 (bases over the shared header types; the size, 0x110)
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    uint8_t unknown030[0xe0];
+};
+
+// src: PDB 1.10.155 (base; the size, 0x490)
+class Actor : public TESObjectREFR
+{
+public:
+    uint8_t unknown110[0x380];
+};
+
+// src: PDB 1.10.155 (member)
+class BGSSaveLoadBuffer
+{
+public:
+    char* pBuffer;
+};
+
+// src: PDB 1.10.155 (base, the virtual destructor and slots, ExpandBuffer, SaveDataEndian, SaveFormID and their parameters, the
+// SaveData overloads with their bodies as the game's own copies of them have them, members at their offsets, the size, 0x18)
+class BGSSaveGameBuffer
+{
+public:
+    virtual ~BGSSaveGameBuffer();
+    virtual TESForm* GetForm();
+    virtual TESObjectREFR* GetReference();
+    virtual Actor* GetActor();
+
+    void ExpandBuffer(unsigned int auiMinSize);
+    void SaveDataEndian(const void* apData, unsigned int auiSize, unsigned int auiElementSize, unsigned int aiUnusuedMetaDataArg);
+    void SaveFormID(const TESForm* apForm, unsigned int aiUnusuedMetaDataArg);
+    void SaveFormID(unsigned int aiFormID, unsigned int aiUnusuedMetaDataArg);
+
+    void SaveData(const bool* apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg)
+    {
+        if (auiSize == sizeof(bool))
+        {
+            bool bValue = *apData;
+            unsigned int uiNewPosition = iBufferPosition + auiSize;
+            if (uiNewPosition > iBufferSize)
+                ExpandBuffer(uiNewPosition);
+            *reinterpret_cast<bool*>(Buffer.pBuffer + iBufferPosition) = bValue;
+            iBufferPosition = uiNewPosition;
+        }
+        else
+        {
+            SaveDataEndian(apData, auiSize, sizeof(bool), aiUnusuedMetaDataArg);
+        }
+    }
+
+    void SaveData(const NiPoint3* apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg)
+    {
+        if (auiSize == sizeof(NiPoint3))
+            SaveSimpleData(*apData);
+        else
+            SaveDataEndian(apData, auiSize, sizeof(float), aiUnusuedMetaDataArg);
+    }
+
+    template <class T>
+    void SaveSimpleData(T aData)
+    {
+        unsigned int uiNewPosition = iBufferPosition + sizeof(T);
+        if (uiNewPosition > iBufferSize)
+            ExpandBuffer(uiNewPosition);
+        *reinterpret_cast<T*>(Buffer.pBuffer + iBufferPosition) = aData;
+        iBufferPosition = uiNewPosition;
+    }
+
+    BGSSaveLoadBuffer Buffer;
+    unsigned int iBufferSize;
+    unsigned int iBufferPosition;
+};
+
+// src: PDB 1.10.155 (member, the size, 0x10)
+struct BGSSaveLoadFormHeader
+{
+    uint8_t unknown000[0x10];
+};
+
+// src: PDB 1.10.155 (base, the virtual slots, members at their offsets, the size, 0x30)
+class BGSSaveFormBuffer : public BGSSaveGameBuffer
+{
+public:
+    virtual TESForm* GetForm();
+    virtual TESObjectREFR* GetReference();
+    virtual Actor* GetActor();
+
+    BGSSaveLoadFormHeader Header;
+    TESForm* pForm;
+};
+
+// src: PDB 1.10.155 (member at its offset, the size, 0x4)
+struct BSIntrusiveRefCounted
+{
+    unsigned int uiRefCount;
+};
+
+class MagicTarget;
+
+// src: PDB 1.10.155 (base, the destructor, virtual slots 1 to 26, parameter names, static member, the size, 0x98; untouched
+// ranges are gaps named by their offset)
+class ActiveEffect : public BSIntrusiveRefCounted
+{
+public:
+    virtual ~ActiveEffect();
+    virtual void AdjustForPerks(Actor* apCaster, MagicTarget* apTarget);
+    virtual void OnAdd(MagicTarget*);
+    virtual void OnRemove();
+    virtual TESObjectREFR* GetVisualsTarget() const;
+    virtual void Update(float);
+    virtual void EvaluateConditions(float afTimeDelta, bool abForceUpdate);
+    virtual void EvaluateActiveStatus(float afTimeDelta, bool abForceUpdate);
+    virtual bool IsCausingHealthDamage();
+    virtual bool IsCausingRadDamage();
+    virtual void SetLocation(const NiPoint3&);
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+    virtual void Revert(BGSLoadFormBuffer*);
+    virtual int Compare(ActiveEffect* apCompare);
+    virtual void HandleEvent(const BSFixedString&);
+    virtual void SwitchAttachedRoot(NiNode*, NiNode*);
+    virtual void HandleQueuedStart();
+    virtual bool ShouldDispelOnDeath() const;
+    virtual bool GetAllowMultipleCastingSourceStacking() const;
+    virtual void ClearTargetImpl();
+    virtual void Start();
+    virtual void Finish();
+    virtual bool CanFinish() const;
+    virtual bool CheckCustomSkillUseConditions() const;
+    virtual float GetCustomSkillUseMagnitudeMultiplier(float) const;
+
+    static const unsigned int uiTypeID;
+
+    unsigned char unknown00c[0x8c];
+};
+
+// src: PDB 1.10.155 (base, the destructor, virtual slots 2 to 39 (overload groups in descending slot order), static member, the size, 0x10)
+// src: PDB 1.10.155 (base, the destructor, virtual slots 40 to 57, parameter names, static members, the size, 0x30, gaps named by their offset)
+class BSTempEffect : public NiObject
+{
+public:
+    virtual ~BSTempEffect();
+    virtual void Initialize();
+    virtual void Attach();
+    virtual void Detach();
+    virtual bool Update(float afTimeDelta);
+    virtual NiAVObject* Get3D() const;
+    virtual bool GetManagerHandlesSaveLoad() const;
+    virtual bool GetClearWhenCellIsUnloaded() const;
+    virtual TEMP_EFFECT_TYPE GetType() const;
+    virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);
+    virtual void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
+    virtual void FinishLoadGame(BGSLoadGameBuffer*);
+    virtual bool IsInterfaceEffect() const;
+    virtual void SetInterfaceEffect(bool);
+    virtual bool GetStackable() const;
+    virtual bool GetStackableMatch(BSTempEffect*) const;
+    virtual void Push();
+    virtual void Pop();
+    virtual void HandleDeferredDeleteImpl();
+
+    static const NiRTTI ms_RTTI;
+    static unsigned int uiNextID;
+
+    unsigned char unknown010[0x20];
+};
+
+// src: PDB 1.10.155 (base, the destructor, virtual slots 58 to 67, static members, the size, 0x48, gaps named by their offset)
+class ReferenceEffect : public BSTempEffect
+{
+public:
+    virtual ~ReferenceEffect();
+    virtual bool Init();
+    virtual void Suspend();
+    virtual void Resume();
+    virtual void Update3D();
+    virtual void ClearTarget();
+    virtual void UpdateParentCell(NiAVObject* apRoot);
+    virtual void UpdatePosition();
+    virtual NiAVObject* GetAttachRoot();
+    virtual bool GetAttached() const;
+    virtual void DetachImpl();
+
+    static const NiRTTI ms_RTTI;
+    static bool bUpdating;
+
+    unsigned char unknown030[0x18];
+};
+
+// src: PDB 1.10.155 (base, the destructor, virtual slot 26, the overrides declared, the size, 0x18, gaps named by their offset)
+class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder
+{
+public:
+    virtual ~SimpleAnimationGraphManagerHolder();
+    virtual void BackgroundTaskFinishedLoading();
+    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arspAnimGraphMgr) const;
+    virtual bool SetAnimationGraphManagerImpl(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arspAnimGraphMgr);
+    virtual bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>& aspAnimGraph);
+
+    unsigned char unknown008[0x10];
+};
+
+// src: PDB 1.10.155 (bases, the destructor, the override declared, static member, the size, 0xa0, gaps named by their offset)
+class SummonPlacementEffect : public ReferenceEffect, public SimpleAnimationGraphManagerHolder, public BSTEventSink<BSAnimationGraphEvent>
+{
+public:
+    virtual ~SummonPlacementEffect();
+    virtual BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent& arEventC, BSTEventSource<BSAnimationGraphEvent>*);
+
+    static const NiRTTI ms_RTTI;
+
+    unsigned char unknown068[0x38];
+};
+
+// src: PDB 1.10.155 (base, the destructor, the overrides declared, members at their offsets, the size, 0xc8)
+class SummonCreatureEffect : public ActiveEffect
+{
+public:
+    virtual ~SummonCreatureEffect();
+    virtual void Update(float);
+    virtual void SetLocation(const NiPoint3&);
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+    virtual void HandleEvent(const BSFixedString&);
+    virtual void ClearTargetImpl();
+    virtual void Start();
+    virtual void Finish();
+    virtual float GetCustomSkillUseMagnitudeMultiplier(float) const;
+
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QSummonedCreature() const;
+
+    NiPoint3 AppearLocation;                                          // 98
+    NiPoint3 AppearRotation;                                          // a4
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hSummonedCreature;  // b0
+    NiPointer<SummonPlacementEffect> spSummonVisual;                  // b8
+    bool bPlacement;                                                  // c0
+    bool bSummonStarted;                                              // c1
+    bool bSummonVisualPlaced;                                         // c2
+};
+
+// src: PC_PDB_2019 0x140c86370
+void SummonCreatureEffect::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
+{
+    ActiveEffect::SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveData(&bPlacement, sizeof(bPlacement), 0);
+    apSaveGameBuffer->SaveData(&bSummonStarted, sizeof(bSummonStarted), 0);
+    apSaveGameBuffer->SaveData(&bSummonVisualPlaced, sizeof(bSummonVisualPlaced), 0);
+    apSaveGameBuffer->SaveData(&AppearLocation, sizeof(AppearLocation), 0);
+    apSaveGameBuffer->SaveData(&AppearRotation, sizeof(AppearRotation), 0);
+    apSaveGameBuffer->SaveFormID(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> >(hSummonedCreature), 0);
+    bool bvisualExists = spSummonVisual != 0;
+    apSaveGameBuffer->SaveData(&bvisualExists, sizeof(bvisualExists), 0);
+    if (spSummonVisual)
+        spSummonVisual->SaveGame(apSaveGameBuffer);
+}
+}   // namespace ns_SummonCreatureEffect_SaveGame
+#pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
 // @f4 0x140c865a0
 namespace ns_SummonCreatureEffect_LoadGame {
 typedef uint64_t vfunc_t(...);
@@ -743,15 +1190,15 @@ protected:
 
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 bool BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(uint8_t *, uint8_t *);
 
-uint64_t SummonPlacementEffect_ctor_void(uint8_t *);
+uint64_t SummonPlacementEffect_ctor_SummonCreatureEffect(uint8_t *);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 inline uint32_t DecRef(int64_t *p)
@@ -784,7 +1231,7 @@ void SummonCreatureEffect_LoadGame(uint8_t *self,uint8_t *a1)
         }
         this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0xa0, 0, false)));
         if (this_00 != (uint8_t *)0x0) {
-            v3 = (int64_t *)SummonPlacementEffect_ctor_void(this_00);
+            v3 = (int64_t *)SummonPlacementEffect_ctor_SummonCreatureEffect(this_00);
         }
         else {
             v3 = (int64_t *)0x0;

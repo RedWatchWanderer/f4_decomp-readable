@@ -14,7 +14,7 @@ extern __declspec(align(16)) const hkInt32 coeff2_hkQuaternionf[4]; // quadAsin 
 extern __declspec(align(16)) const hkInt32 coeff1_hkQuaternionf[4]; // quadAsin coeff1
 extern __declspec(align(16)) const hkInt32 coeff0_hkQuaternionf[4]; // quadAsin coeff0
 
-static __forceinline __m128 quadAsin_14169b940(const __m128& xx)
+static __forceinline __m128 LocalQuadAsin(const __m128& xx)
 {
     __m128 a = _mm_andnot_ps(*(__m128*)hkMath_hkSse_signMask, xx); a = _mm_min_ps(*(__m128*)hkMath_hkSse_floatOne, a);
     __m128 sign = _mm_and_ps(*(__m128*)hkMath_hkSse_signMask, xx);
@@ -45,22 +45,22 @@ static __forceinline __m128 quadAsin_14169b940(const __m128& xx)
     return zz;
 }
 
-static __forceinline __m128 quadAcos_14169b940(const __m128& xx)
+static __forceinline __m128 LocalQuadAcos(const __m128& xx)
 {
-    __m128 x = _mm_sub_ps(*(__m128*)hkMath_hkSse_piOver2, quadAsin_14169b940(xx));
+    __m128 x = _mm_sub_ps(*(__m128*)hkMath_hkSse_piOver2, LocalQuadAsin(xx));
     return x;
 }
 
-static __forceinline hkSimdFloat32 aCos_14169b940(const hkSimdFloat32& r)
+static __forceinline hkSimdFloat32 LocalACos(const hkSimdFloat32& r)
 {
     hkSimdFloat32 result;
-    result.m_real = quadAcos_14169b940(r.m_real);
+    result.m_real = LocalQuadAcos(r.m_real);
     return result;
 }
 
 hkSimdFloat32 hkQuaternionf::getAngleSr() const
 {
     hkSimdFloat32 absAngle; absAngle.setAbs(getRealPart());
-    hkSimdFloat32 angle = aCos_14169b940(absAngle);
+    hkSimdFloat32 angle = LocalACos(absAngle);
     return angle + angle;
 }

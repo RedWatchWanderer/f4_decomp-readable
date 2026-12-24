@@ -136,7 +136,7 @@ namespace BGSCharacterTint
 }   // namespace ns_BGSCharacterTint_Template_Palette_RemoveNullColorValues
 
 // @f4 0x1402a7e10
-namespace ns_BSTArray_ConditionalRemove_lambda_2cea112d_bool {
+namespace ns_BSTArray_ConditionalRemove_lambda_2cea112d {
 namespace BSContainer
 {
     enum ForEachResult
@@ -277,4 +277,4 @@ void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveF
 
 template void BSTArray<ColorValue>::ConditionalRemove<lambda_2cea112ddc37862d98df20efa6b09fc5>(
     const lambda_2cea112ddc37862d98df20efa6b09fc5& aFunctor, bool abRemoveFast);
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_2cea112d_bool
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_2cea112d

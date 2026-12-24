@@ -1,1874 +1,1632 @@
 // Functions of shared/tesforms/world/TESObjectCELL in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "NiMatrix3.h"
-#include "TESForm.h"
-#include <xmmintrin.h>
-#include <emmintrin.h>
-#include "BSTArray.h"
+#include "hkPlanarPrelude.h"
 #include <intrin.h>
-#include <stdint.h>
 #include <string.h>
+#include "BSTArray.h"
+#include "MemoryManager.h"
 
-// @f4 0x1403be460
-namespace ns_TESObjectCELL_GetHasTempData {
-struct Flags
+// @f4 0x1403df160
+namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_end {
+struct Page
 {
-	char pad00[0x40];
-	unsigned char ucLow : 4;
-	unsigned char ucField : 1;
+    unsigned char data[0x100];
+    Page* next;
 };
 
-bool TESObjectCELL_GetHasTempData(const Flags* apThis)
+struct Position
 {
-	return apThis->ucField;
+    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
+
+    unsigned char* where;
+    void* owner;
+};
+
+struct PagedBuffer
+{
+    uint8_t unknown000[0x18];
+    Page* page;
+    uint8_t unknown020[0x8];
+    unsigned char* start;
+
+    Position BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_end() const;
+};
+
+Position PagedBuffer::BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_end() const
+{
+    unsigned char* where = start;
+    if (page && where >= page->data + 0x100 && page->next)
+        where = page->next->data;
+    return Position(where, 0);
 }
-}   // namespace ns_TESObjectCELL_GetHasTempData
+}   // namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_end
 
-// @f4 0x1403be470
-namespace ns_TESObjectCELL_SetHasTempData {
-// An object with 16-bit flags at +0x40.  src: reasoned name
-struct Flags {
-    char unknown000[0x40];
-    uint16_t bits;
-
-    void TESObjectCELL_SetHasTempData(bool on);
-};
-
-// Turns flag 0x10 on or off.
-void Flags::TESObjectCELL_SetHasTempData(bool on)
+// @f4 0x1403df1a0
+namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_end {
+struct Result
 {
-    if (on)
-        bits |= 0x10;
-    else
-        bits &= ~0x10;
-}
-}   // namespace ns_TESObjectCELL_SetHasTempData
-
-// @f4 0x1403be490
-namespace ns_TESObjectCELL_GetVisibilityFilename {
-class TESFile;
-class TESForm;
-class TESObjectCELL;
-int BSsprintf(char *, unsigned __int64, char const *, ...);
-class TESForm {
-public:
-    TESFile * GetFile(int);
-};
-class TESObjectCELL {
-public:
-    void GetVisibilityFilename(char * apOutBuffer, unsigned int auiBufferSize) const;
-};
-
-inline bool bit_7(uint32_t f) { return (f >> 7) & 1; }
-
-// src: PC_PDB_2019 0x1403be490
-void TESObjectCELL::GetVisibilityFilename(char * apOutBuffer, unsigned int auiBufferSize) const
-{
-    uint8_t *self = (uint8_t *)this;
-    uint8_t *v1;
-    uint32_t v2;
-
-    if ((apOutBuffer != (char *)0x0) && (auiBufferSize != 0)) {
-        v1 = ((uint8_t *)(((TESForm *)((uint8_t *)self))->GetFile(0)));
-        if ((v1 != (uint8_t *)0x0) && (!bit_7(*(uint32_t *)(self + 0x10)))) {
-            v2 = *(uint32_t *)(self + 0xe8);
-            if (v2 == 0xffffffff) {
-                v2 = *(uint32_t *)(self + 0x14);
-            }
-            BSsprintf(apOutBuffer, auiBufferSize, (char const *)("Data\\Vis\\%s\\%08X.uvd"), v1 + 0x70, v2 & 0xffffff);
-            return;
-        }
-        *apOutBuffer = '\0';
-    }
-    return;
-}
-}   // namespace ns_TESObjectCELL_GetVisibilityFilename
-
-// @f4 0x1403be530
-namespace ns_TESObjectCELL_QueueVisibilityData {
-class TESFile
-{
-public:
-    char pad00[0x70];
-    char filename[0x104];       // 0x70
-};
-
-class TESForm
-{
-public:
-    TESFile* GetFile(int index);
-
-    bool IsFlag80() const { return (flags >> 7) & 1; }
-
-    void* vtable;               // 0x00
-    char pad08[0x10 - 0x8];
-    uint32_t flags;             // 0x10
-    uint32_t formID;            // 0x14
-};
-
-int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-
-// Streamed resource entry; bits 28-30 of the flags are its state.
-struct ResourceEntry
-{
-    char pad00[0xC];
-    volatile uint32_t flags;    // 0x0C: updated by the loader threads
-    char pad10[0x20 - 0x10];
-
-    bool IsLoaded() const
-    {
-        uint32_t state = flags & 0x70000000;
-        return state == 0x30000000 || state == 0x40000000;
-    }
-};
-
-int BSPrecomputedVisibility_BSVisDB_Request_BSVisDB_2(const char* path, ResourceEntry** entry, uint32_t flag);
-
-class VisibilityOwner : public TESForm
-{
-public:
-    void TESObjectCELL_QueueVisibilityData();
-
-    char pad18[0xE0 - 0x18];
-    ResourceEntry* visibility;    // 0xE0
-    uint32_t visibilityID;                  // 0xE8
-    uint16_t field_ec;                      // 0xEC
-};
-
-void VisibilityOwner::TESObjectCELL_QueueVisibilityData()
-{
-    if (!visibility || !visibility->IsLoaded())
-    {
-        TESFile* file = GetFile(0);
-        if (file && !IsFlag80())
-        {
-            uint32_t id = visibilityID;
-            if (id == 0xFFFFFFFF)
-                id = formID;
-            char path[0x104];
-            FormatTextBuffer(path, sizeof(path), "Data\\Vis\\%s\\%08X.uvd", file->filename, id & 0xFFFFFF);
-            if (path[0] && BSPrecomputedVisibility_BSVisDB_Request_BSVisDB_2(path, &visibility, 1) != 1)
-                return;
-        }
-        field_ec = 0;
-    }
-}
-}   // namespace ns_TESObjectCELL_QueueVisibilityData
-
-// @f4 0x1403be5f0
-namespace ns_TESObjectCELL_LoadAndAttachVisibilityData {
-class TESFile
-{
-public:
-    char pad00[0x70];
-    char filename[0x104];       // 0x70
-};
-
-class TESForm
-{
-public:
-    TESFile* GetFile(int index);
-
-    bool IsFlag80() const { return (flags >> 7) & 1; }
-
-    void* vtable;               // 0x00
-    char pad08[0x10 - 0x8];
-    uint32_t flags;             // 0x10
-    uint32_t formID;            // 0x14
-};
-
-int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-
-// Streamed resource entry; bits 28-30 of the flags are its state.
-struct ResourceEntry
-{
-    char pad00[0xC];
-    volatile uint32_t flags;    // 0x0C: updated by the loader threads
-    char pad10[0x20 - 0x10];
-    void* data;                 // 0x20
-
-    bool IsLoaded() const
-    {
-        uint32_t state = flags & 0x70000000;
-        return state == 0x30000000 || state == 0x40000000;
-    }
-};
-
-void BSPrecomputedVisibility_BSVisDB_Demand_BSVisDB_2(const char* path, ResourceEntry** entry);
-void BSPrecomputedVisibility_MultiCellVisibilityData_AddCellVisibilityData(void* manager, uint32_t formID, void** data);
-
-extern void* BSTSingletonSDMBase_pinstanceS_31;
-
-class VisibilityOwner : public TESForm
-{
-public:
-    void TESObjectCELL_LoadAndAttachVisibilityData();
-
-    char pad18[0xE0 - 0x18];
-    ResourceEntry* visibility;    // 0xE0
-    uint32_t visibilityID;                  // 0xE8: -1 = use the form ID
-};
-
-// Requests the form's precomputed visibility file (Data\Vis\<plugin>\<id>.uvd) and registers it once loaded.
-void VisibilityOwner::TESObjectCELL_LoadAndAttachVisibilityData()
-{
-    if (!visibility || !visibility->IsLoaded())
-    {
-        TESFile* file = GetFile(0);
-        if (file && !IsFlag80())
-        {
-            uint32_t id = visibilityID;
-            if (id == 0xFFFFFFFF)
-                id = formID;
-            char path[0x104];
-            FormatTextBuffer(path, sizeof(path), "Data\\Vis\\%s\\%08X.uvd", file->filename, id & 0xFFFFFF);
-            if (path[0])
-                BSPrecomputedVisibility_BSVisDB_Demand_BSVisDB_2(path, &visibility);
-        }
-    }
-    if (visibility && visibility->IsLoaded() && visibility->data)
-        BSPrecomputedVisibility_MultiCellVisibilityData_AddCellVisibilityData(BSTSingletonSDMBase_pinstanceS_31, formID, &visibility->data);
-}
-}   // namespace ns_TESObjectCELL_LoadAndAttachVisibilityData
-
-// @f4 0x1403be700
-namespace ns_TESObjectCELL_LoadedVisibleDistantRef {
-struct Target
-{
-    uint8_t  unk000[0x1b8];
-    uint32_t unk1B8; // 0x1b8
-};
-
-struct Data
-{
-    virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
-    virtual void unk04();
-    virtual void unk05();
-    virtual Target* GetTarget(); // slot 6
-
-    uint8_t  unk008[0x100];
-    uint64_t flags; // 0x108
+    char* ptr;
+    uint64_t extra;
 };
 
 struct Source
 {
-    Data* GetData() { return ((Data* (*)(Source*))(*(void***)this)[140])(this); }
+    char pad00[0x18];
+    char* base;                 // 0x18
+    char pad20[0x28 - 0x20];
+    char* fallback;             // 0x28
+
+    Result* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_end(Result* out);
 };
 
-struct Object
+Result* Source::BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_end(Result* out)
 {
-    void TESObjectCELL_LoadedVisibleDistantRef(Source* source);
-};
-
-void Object::TESObjectCELL_LoadedVisibleDistantRef(Source* source)
-{
-    Data* data = source->GetData();
-    if ((uint8_t)(data->flags >> 14) & 1)
+    char* result = fallback;
+    if (base)
     {
-        Target* target = data->GetTarget();
-        if (target)
+        char** slot = (char**)(base + 0x100);
+        if (result >= (char*)slot)
         {
-            target->unk1B8 = 0;
+            if (*slot)
+                result = *slot;
         }
     }
+    out->ptr = result;
+    out->extra = 0;
+    return out;
 }
-}   // namespace ns_TESObjectCELL_LoadedVisibleDistantRef
+}   // namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_end
 
-// @f4 0x1403be750
-namespace ns_TESObjectCELL_QReadyToHideLOD {
-struct Object;
-struct Type1_d0;
-
-struct Object
+// @f4 0x1403df1e0
+namespace ns_BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_end {
+struct Page
 {
-	char pad00[0xd0];
-	Type1_d0* pd0;
+    unsigned char data[0x100];
+    Page* next;
 };
 
-struct Type1_d0
+struct Position
 {
-	char pad00[0x1f8];
-	unsigned __int64 u1f8;
-	char pad200[0x10];
-	unsigned int u210;
+    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
+
+    unsigned char* where;
+    void* owner;
 };
 
-extern unsigned __int64 appTimer_uiLastTime;
-
-unsigned char TESObjectCELL_QReadyToHideLOD(Object* apThis)
+struct PagedBuffer
 {
-	Type1_d0* v0 = apThis->pd0;
-	if (v0)
-	{
-	unsigned __int64 v1 = v0->u1f8;
-	if (appTimer_uiLastTime > v1)
-	{
-	if (v0->u210)
-	{
-	return 1;
-	}
-	}
-	}
-	return 0;
-}
-}   // namespace ns_TESObjectCELL_QReadyToHideLOD
+    uint8_t unknown000[0x18];
+    Page* page;
+    uint8_t unknown020[0x8];
+    unsigned char* start;
 
-// @f4 0x1403be920
-namespace ns_TESObjectCELL_GetLoadingTempData {
-// Thread-local byte holding the cell's temporary loading data.  // src: PDB 1.10.155
-extern __declspec(thread) unsigned char TESObjectCELL_bLoadingTempData;
-
-// TESObjectCELL::GetLoadingTempData  // src: PDB 1.10.155
-unsigned char TESObjectCELL_GetLoadingTempData()
-{
-    return TESObjectCELL_bLoadingTempData;
-}
-}   // namespace ns_TESObjectCELL_GetLoadingTempData
-
-// @f4 0x1403be950
-namespace ns_TESObjectCELL_SetLoadingTempData {
-extern __declspec(thread) uint8_t TESObjectCELL_bLoadingTempData;
-// src: reasoned — assigns the thread-local processing flag.
-void SetThreadProcessingFlag(uint8_t value) { TESObjectCELL_bLoadingTempData = value; }
-}   // namespace ns_TESObjectCELL_SetLoadingTempData
-
-// @f4 0x1403be980
-namespace ns_TESObjectCELL_RENDER_DATA_ctor {
-// src: reasoned name
-struct Limits {
-    uint32_t first;
-    uint32_t second;
-    uint32_t third;
-    uint32_t fourth;
-    int64_t last;
-    uint32_t count;
-
-    Limits* TESObjectCELL_RENDER_DATA_ctor();
+    Position BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_end() const;
 };
 
-// Starts with the default limits.
-Limits* Limits::TESObjectCELL_RENDER_DATA_ctor()
+Position PagedBuffer::BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_end() const
 {
-    first = 1200;
-    second = 800000;
-    third = 100;
-    fourth = 15;
-    last = -1;
-    count = 8;
-    return this;
+    unsigned char* where = start;
+    if (page && where >= page->data + 0x100 && page->next)
+        where = page->next->data;
+    return Position(where, 0);
 }
-}   // namespace ns_TESObjectCELL_RENDER_DATA_ctor
+}   // namespace ns_BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_end
 
-// @f4 0x1403be9c0
-namespace ns_TESObjectCELL_RENDER_TEST_DATA_ctor {
-void TESObjectCELL_DefaultRenderTestCallback();
-
-class TESObjectCELL {
-public:
-    struct RENDER_DATA {
-        int32_t unk00;
-        int32_t unk04;
-        int32_t unk08;
-        int32_t unk0C;
-        int64_t unk10;
-        int32_t unk18;
-        int32_t unk1C;
-
-        RENDER_DATA()
-            : unk00(0x4B0)
-            , unk04(0xC3500)
-            , unk08(0x64)
-            , unk0C(0x0F)
-            , unk10(-1)
-            , unk18(8)
-        {}
-    };
-
-    struct RENDER_TEST_DATA {
-        RENDER_DATA Thresholds;
-        void (*pFailureCallbackFunc)();
-        void* pFailureCallbackData;
-
-        RENDER_TEST_DATA();
-    };
-};
-
-// src: PC_PDB_2019 0x1403be9c0
-TESObjectCELL::RENDER_TEST_DATA::RENDER_TEST_DATA()
-    : Thresholds()
-    , pFailureCallbackFunc(&TESObjectCELL_DefaultRenderTestCallback)
-    , pFailureCallbackData(0)
-{}
-}   // namespace ns_TESObjectCELL_RENDER_TEST_DATA_ctor
-
-// @f4 0x1403bef30
-namespace ns_TESObjectCELL_RenderTestPos {
-namespace DirectX {
-void XMScalarSinCos(float *sine, float *cosine, float radians);
-}
-extern const __m128 DirectX_g_XMIdentityR2, DirectX_g_XMIdentityR0, DirectX_g_XMNegateX, DirectX_g_XMNegateY;
-
-static inline void makeZRotation(NiMatrix3 &rot, float angle) {
-    float sinAngle, cosAngle;
-    DirectX::XMScalarSinCos(&sinAngle, &cosAngle, angle);
-    __m128 c = _mm_set_ss(cosAngle), s = _mm_set_ss(sinAngle);
-    __m128 x = _mm_unpacklo_ps(c, s);
-    _mm_store_ps(rot.m_pEntry[0].m_pt, x);
-    _mm_store_ps(rot.m_pEntry[1].m_pt, _mm_mul_ps(_mm_shuffle_ps(x, x, 0xe1), DirectX_g_XMNegateX));
-    _mm_store_ps(rot.m_pEntry[2].m_pt, DirectX_g_XMIdentityR2);
-}
-
-static inline void makeXRotation(NiMatrix3 &rot, float angle) {
-    float sinAngle, cosAngle;
-    DirectX::XMScalarSinCos(&sinAngle, &cosAngle, angle);
-    const __m128 &c = _mm_set_ss(cosAngle);
-    const __m128 &s = _mm_set_ss(sinAngle);
-    const __m128 &y = _mm_shuffle_ps(c, s, 0xc3);
-    _mm_store_ps(rot.m_pEntry[0].m_pt, DirectX_g_XMIdentityR0);
-    _mm_store_ps(rot.m_pEntry[1].m_pt, y);
-    _mm_store_ps(rot.m_pEntry[2].m_pt, _mm_mul_ps(_mm_shuffle_ps(y, y, 0xd8), DirectX_g_XMNegateY));
-}
-
-static inline __m128 rotateRow(__m128 row, const __m128 &xAxis, const __m128 &yAxis, const __m128 &zAxis) {
-    const __m128 &xLane = _mm_shuffle_ps(row, row, 0);
-    const __m128 &yLane = _mm_shuffle_ps(row, row, 0x55);
-    const __m128 &zLane = _mm_shuffle_ps(row, row, 0xaa);
-    __m128 x = _mm_mul_ps(xLane, xAxis);
-    __m128 y = _mm_mul_ps(yLane, yAxis);
-    __m128 z = _mm_mul_ps(zLane, zAxis);
-    return _mm_add_ps(_mm_add_ps(y, x), z);
-}
-
-static inline void copyRotation(NiMatrix3 &dest, const NiMatrix3 &src) {
-    _mm_store_ps(dest.m_pEntry[0].m_pt, _mm_load_ps(src.m_pEntry[0].m_pt));
-    _mm_store_ps(dest.m_pEntry[1].m_pt, _mm_load_ps(src.m_pEntry[1].m_pt));
-    _mm_store_ps(dest.m_pEntry[2].m_pt, _mm_load_ps(src.m_pEntry[2].m_pt));
-}
-
-extern float DEG_TO_RAD_TESObjectCELL;
-class TESObjectCELL : public TESForm {
-public:
-  struct RENDER_TEST_DATA;
-  static bool RenderTestPosRot(TESObjectCELL *, const NiPoint3 &,
-                               const NiMatrix3 &, RENDER_TEST_DATA *);
-  static bool RenderTestPos(TESObjectCELL *, const NiPoint3 &,
-                            RENDER_TEST_DATA *);
-};
-
-// src: PC_PDB_2019 0x1403bef30
-bool TESObjectCELL::RenderTestPos(TESObjectCELL *apCell,
-                                  const NiPoint3 &aTestPos,
-                                  RENDER_TEST_DATA *apTestData) {
-  bool passed = true;
-  int pitch = 45;
-  for (size_t elevations = 3; elevations; --elevations) {
-    float radiansPerDegree = DEG_TO_RAD_TESObjectCELL;
-    NiMatrix3 pitchRotation;
-    const float &pitchRadians = -(pitch * radiansPerDegree);
-    makeXRotation(pitchRotation, pitchRadians);
-    pitch -= 45;
-
-    int yaw = 0;
-    size_t directions = 8;
-    for (;;) {
-      NiMatrix3 yawRotation;
-      makeZRotation(yawRotation, -(yaw * radiansPerDegree));
-      NiMatrix3 testrot;
-      copyRotation(testrot, pitchRotation);
-
-      yaw += 45;
-
-      NiMatrix3 product;
-      const __m128 xAxis = _mm_load_ps(yawRotation.m_pEntry[0].m_pt);
-      const __m128 yAxis = _mm_load_ps(yawRotation.m_pEntry[1].m_pt);
-      const __m128 zAxis = _mm_load_ps(yawRotation.m_pEntry[2].m_pt);
-      _mm_store_ps(product.m_pEntry[0].m_pt,
-                   rotateRow(_mm_load_ps(testrot.m_pEntry[0].m_pt), xAxis, yAxis, zAxis));
-      _mm_store_ps(product.m_pEntry[1].m_pt,
-                   rotateRow(_mm_load_ps(testrot.m_pEntry[1].m_pt), xAxis, yAxis, zAxis));
-      {
-        const __m128 row = _mm_load_ps(testrot.m_pEntry[2].m_pt);
-        __m128 x = _mm_mul_ps(_mm_shuffle_ps(row, row, 0), xAxis);
-        __m128 y = _mm_mul_ps(_mm_shuffle_ps(row, row, 0x55), yAxis);
-        __m128 z = _mm_mul_ps(_mm_shuffle_ps(row, row, 0xaa), zAxis);
-        _mm_store_ps(product.m_pEntry[2].m_pt, _mm_add_ps(_mm_add_ps(y, x), z));
-      }
-      copyRotation(testrot, product);
-
-      if (!RenderTestPosRot(apCell, aTestPos, testrot, apTestData))
-        passed = false;
-      if (!--directions)
-        break;
-      radiansPerDegree = DEG_TO_RAD_TESObjectCELL;
+// @f4 0x1403df220
+namespace ns_BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_64_end {
+// src: REASONED builds the current iterator state, following the next chunk when needed.
+uintptr_t* GetCurrentChunkIteratorAtBoundary200(const uintptr_t* fields, uintptr_t* result) {
+    const uintptr_t chunk = fields[3];
+    uintptr_t current = fields[5];
+    if (chunk && current >= chunk + 0x200) {
+        const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x200);
+        current = next ? next : current;
     }
-  }
-  return passed;
-}
-}   // namespace ns_TESObjectCELL_RenderTestPos
-
-// @f4 0x1403c6730
-namespace ns_hknpClosestPointFuncs_externMeshVsShape_TESObjectCELL {
-// The masks that keep the leading bits of a key, indexed by the bits in use.
-extern unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
-
-// A sub-shape key and the number of bits it uses so far.
-struct KeyPath
-{
-    // Appends a child index in the next numBits bits; the unused low bits stay set.
-    void Append(int index, int numBits)
-    {
-        int newSize = size + numBits;
-        key = (key & hknpShapeKeyPath_usedBitsMaskTable[size]) | (((index + 1) << (sizeof(key) * 8 - newSize)) - 1);
-        size += numBits;
-    }
-
-    unsigned int key;           // 0x00
-    int size;                   // 0x04
-};
-
-// A collection of child shapes.
-struct ChildCollection
-{
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual int GetCount();
-    virtual void GetChild(int index, void* child);
-    virtual unsigned short GetChildKey(int index);
-};
-
-// A shape whose children are walked.
-struct Shape
-{
-    char pad00[0x12];
-    unsigned char keyBits;                  // 0x12
-    char pad13[0x60 - 0x13];
-    ChildCollection* children;    // 0x60
-};
-
-// The shape a child is unpacked into.
-struct ChildShape
-{
-    char pad00[0x14];
-    unsigned int filterInfo;    // 0x14
-};
-
-// The query being run (0x38 bytes).
-struct Query
-{
-    void* unk00;                // 0x00
-    void* unk08;                // 0x08
-    void* unk10;                // 0x10
-    void* unk18;                // 0x18
-    void* shape;                // 0x20
-    void* unk28;                // 0x28
-    void* unk30;                // 0x30
-};
-
-// The per-shape context of the query (0x60 bytes).
-struct Context
-{
-    Context(const Context& other)
-        : unk00(other.unk00), unk08(other.unk08), unk10(other.unk10), path(other.path), unk20(other.unk20),
-          unk34(other.unk34), unk38(other.unk38), unk40(other.unk40), unk50(other.unk50)
-    {
-        unk28 = 0;
-        unk30 = other.unk30;
-    }
-
-    void* unk00;                // 0x00
-    void* unk08;                // 0x08
-    void* unk10;                // 0x10
-    KeyPath path;     // 0x18
-    void* unk20;                // 0x20
-    void* unk28;                // 0x28
-    int unk30;                  // 0x30
-    int unk34;                  // 0x34
-    int unk38;                  // 0x38
-    __m128 unk40;               // 0x40
-    __m128 unk50;               // 0x50
-};
-
-struct Filter
-{
-    char pad00[0x14];
-    unsigned int filterInfo;    // 0x14
-};
-
-// Told about each child before it is processed.
-struct ChildListener
-{
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void OnChild(unsigned short childKey, int kind, void* context0, void* context8, Shape* shape,
-                         unsigned int key, ChildShape* child, void** queryData);
-};
-
-struct Walker
-{
-    void* dispatcher;                       // 0x00
-    ChildListener* listener;      // 0x08
-    ChildShape* childShape;       // 0x10
-};
-
-struct ChildData
-{
-    __m128 unk00;
-};
-
-// The bounds of a child: lower and upper corner.
-struct ChildBounds
-{
-    ChildData lower;
-    ChildData upper;
-};
-
-void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData* out0,
-                   ChildData* out1);
-void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, Query* query, Context* context,
-                   const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
-
-void hknpClosestPointFuncs_externMeshVsShape_TESObjectCELL(Walker* walker, const Query* query, const Context* context,
-                   const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9)
-{
-    Shape* shape = (Shape*)query->shape;
-    ChildCollection* children = shape->children;
-    for (int i = 0; i < children->GetCount(); ++i)
-    {
-        ChildData data;
-        children->GetChild(i, &data);
-        ChildShape* child = walker->childShape;
-        ChildBounds bounds;
-        hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
-        child->filterInfo = filter->filterInfo;
-
-        Context childContext(*context);
-        childContext.path.Append(i, shape->keyBits);
-
-        Query childQuery = *query;
-        childQuery.shape = child;
-
-        if (walker->listener)
-        {
-            unsigned short childKey = children->GetChildKey(i);
-            walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
-                                      &childQuery.unk08);
-        }
-        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, arg5, arg6, arg7, arg8, arg9);
-    }
-}
-}   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_TESObjectCELL
-
-// @f4 0x1403c6970
-namespace ns_hknpClosestPointFuncs_compoundVsShape_TESObjectCELL {
-// stand-in: hkVector4 (Havok SIMD vector)
-struct hkVector4 {
-    hkVector4() {}
-    hkVector4(const hkVector4& v) { m_quad = v.m_quad; }
-    void operator=(const hkVector4& v) { m_quad = v.m_quad; }
-
-    __m128 m_quad;
-};
-
-// stand-in: hkTransform (rotation columns, then the translation)
-struct hkTransform {
-    // sets this to the transform from the query space into the instance space (not bound yet)
-    void hkTransformf_setMul(const hkTransform& a, const hkTransform& b);
-
-    hkVector4 m_col[4];
-};
-
-// aTc = aTb * bTc
-inline void SetMul(hkTransform& out, const hkTransform& aTb, const hkTransform& bTc)
-{
-    const __m128 c0 = aTb.m_col[0].m_quad;
-    const __m128 c1 = aTb.m_col[1].m_quad;
-    const __m128 c2 = aTb.m_col[2].m_quad;
-    for (int i = 3; i >= 0; i--) {
-        const hkVector4& b = bTc.m_col[i];
-        const __m128 b0 = _mm_shuffle_ps(b.m_quad, b.m_quad, _MM_SHUFFLE(0, 0, 0, 0));
-        const __m128 b1 = _mm_shuffle_ps(b.m_quad, b.m_quad, _MM_SHUFFLE(1, 1, 1, 1));
-        const __m128 b2 = _mm_shuffle_ps(b.m_quad, b.m_quad, _MM_SHUFFLE(2, 2, 2, 2));
-        out.m_col[i].m_quad = _mm_add_ps(_mm_add_ps(_mm_mul_ps(c0, b0), _mm_mul_ps(c1, b1)), _mm_mul_ps(c2, b2));
-    }
-    out.m_col[3].m_quad = _mm_add_ps(out.m_col[3].m_quad, aTb.m_col[3].m_quad);
-}
-
-extern const hkVector4 g_vectorfConstants_3_m128_f32_0;   // (1, 1, 1, 1)
-extern const hkVector4 g_vectorfConstants_35_m128_f32_0;   // the scale tolerance
-extern const uint32_t hknpShapeKeyPath_usedBitsMaskTable[];  // key masks by the number of bits used
-
-// stand-in: hknpShape
-struct hknpShape {
-    uint8_t pad00[0x12];
-    uint8_t m_numShapeKeyBits;          // 12
-    uint8_t pad13;
-    float m_convexRadius;               // 14
-};
-
-// stand-in: hknpShapeInstance (0x80 bytes)
-struct hknpShapeInstance {
-    hkTransform m_transform;            // 00 (w of the first column holds flags)
-    hkVector4 m_scale;                  // 40
-    const hknpShape* m_shape;           // 50
-    uint16_t m_shapeTag;                // 58
-    uint8_t pad5a[0x60 - 0x5a];
-    uint8_t m_isFree;                   // 60
-    uint8_t pad61[0x80 - 0x61];
-};
-
-// stand-in: hknpStaticCompoundShape
-struct hknpStaticCompoundShape : hknpShape {
-    uint8_t pad18[0x60 - 0x18];
-    // walks the instances in use (free slots are skipped)
-    struct Iterator {
-        Iterator(const hknpStaticCompoundShape& shape) : m_shape(shape), m_index(-1) { next(); }
-        void next()
-        {
-            while (++m_index < m_shape.m_instanceCount) {
-                if (!m_shape.m_instances[(int16_t)m_index].m_isFree)
-                    return;
-            }
-            m_index = -1;
-        }
-        bool isValid() const { return m_index != -1; }
-        int16_t getIndex() const { return (int16_t)m_index; }
-
-        const hknpStaticCompoundShape& m_shape;
-        int m_index;
-    };
-
-    hknpShapeInstance* m_instances;     // 60
-    int m_instanceCount;                // 68
-};
-
-// stand-in: the shape key path of a query
-struct hknpShapeKeyPath {
-    // appends the key of a child to the path
-    void appendSubKey(uint32_t subKey, uint8_t numBits)
-    {
-        const int newSize = m_size + numBits;
-        m_key = (((subKey + 1) << (sizeof(m_key) * 8 - newSize)) - 1) | (m_key & hknpShapeKeyPath_usedBitsMaskTable[m_size]);
-        m_size += numBits;
-    }
-
-    uint32_t m_key;
-    int m_size;
-};
-
-// stand-in: hkPadSpu<T> (a plain wrapper on PC)
-template <class T>
-class hkPadSpu {
-public:
-    hkPadSpu() {}
-    hkPadSpu(T v) : m_storage(v) {}
-    operator T() const { return m_storage; }
-    T operator->() const { return m_storage; }
-
-private:
-    T m_storage;
-};
-
-// stand-in: hknpShapeQueryInfo
-struct hknpShapeQueryInfo {
-    hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
-    {
-        m_body = other.m_body;
-        m_rootShape = other.m_rootShape;
-        m_parentShape = other.m_parentShape;
-        m_shapeKeyPath = other.m_shapeKeyPath;
-        m_shapeToWorld = other.m_shapeToWorld;
-        m_shapeAabb = other.m_shapeAabb;
-        m_shapeIsScaled = other.m_shapeIsScaled;
-        m_shapeHasFlippedFaces = other.m_shapeHasFlippedFaces;
-        m_shapeConvexRadius = other.m_shapeConvexRadius;
-        m_shapeScale = other.m_shapeScale;
-        m_shapeScaleOffset = other.m_shapeScaleOffset;
-    }
-
-    hkPadSpu<const void*> m_body;                 // 00
-    hkPadSpu<const hknpShape*> m_rootShape;       // 08
-    hkPadSpu<const hknpShape*> m_parentShape;     // 10
-    hknpShapeKeyPath m_shapeKeyPath;    // 18
-    hkPadSpu<const hkTransform*> m_shapeToWorld;  // 20
-    hkPadSpu<const void*> m_shapeAabb;            // 28
-    hkPadSpu<float> m_shapeConvexRadius;          // 30
-    hkPadSpu<int> m_shapeIsScaled;                // 34
-    hkPadSpu<int> m_shapeHasFlippedFaces;         // 38
-    hkVector4 m_shapeScale;             // 40
-    hkVector4 m_shapeScaleOffset;       // 50
-};
-
-// stand-in: the target of the query and its filter data
-struct hknpQueryFilterData {
-    uint64_t q0;
-    uint64_t q1;
-};
-
-struct QueryTarget {
-    uint64_t q00;                       // 00
-    hknpQueryFilterData m_filterData;   // 08
-    uint64_t q18;                       // 18
-    const hknpShape* m_shape;           // 20
-    uint64_t q28;                       // 28
-    uint64_t q30;                       // 30
-};
-
-// stand-in: hknpShapeTagCodec
-struct hknpShapeTagCodec {
-    virtual void vf00();
-    virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
-    virtual void decode(uint16_t shapeTag, int context, const void* body, const hknpShape* rootShape,
-        const hknpShape* parentShape, uint32_t shapeKey, const hknpShape* shape, hknpQueryFilterData* filterData);
-};
-
-struct hknpCollisionQueryContext;
-
-// stand-in: the dispatcher of shape queries
-struct hknpCollisionQueryDispatcher {
-    // runs the query against a shape (not bound yet)
-    void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
-        const void* query, const void* queryInfo, const void* queryFilterData, const hkTransform& queryToTarget,
-        bool swapped, void* collector);
-};
-
-struct hknpCollisionQueryContext {
-    hknpCollisionQueryDispatcher* m_dispatcher;     // 00
-    hknpShapeTagCodec* m_shapeTagCodec;             // 08
-};
-
-// src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
-void hknpClosestPointFuncs_compoundVsShape_TESObjectCELL(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
-    const void* query, const void* queryInfo, const void* queryFilterData, const hkTransform& queryToTarget, bool swapped,
-    void* collector)
-{
-    const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)target.m_shape;
-    for (hknpStaticCompoundShape::Iterator it(*shape); it.isValid(); it.next()) {
-        const hknpShapeInstance& instance = shape->m_instances[it.getIndex()];
-
-        hkTransform queryToInstance;
-        queryToInstance.hkTransformf_setMul(queryToTarget, instance.m_transform);
-
-        hkTransform instanceToWorld;
-        SetMul(instanceToWorld, *targetInfo.m_shapeToWorld, instance.m_transform);
-
-        const hknpShape* childShape = instance.m_shape;
-        hknpShapeQueryInfo instanceInfo = targetInfo;
-        instanceInfo.m_shapeKeyPath.appendSubKey(it.getIndex(), shape->m_numShapeKeyBits);
-        instanceInfo.m_shapeToWorld = &instanceToWorld;
-        instanceInfo.m_shapeAabb = 0;
-        instanceInfo.m_shapeConvexRadius = childShape->m_convexRadius;
-
-        __m128 scale = instance.m_scale.m_quad;
-        __m128 diff = _mm_sub_ps(scale, g_vectorfConstants_3_m128_f32_0.m_quad);
-        diff = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(diff), 1), 1));
-        if ((_mm_movemask_ps(_mm_cmple_ps(diff, g_vectorfConstants_35_m128_f32_0.m_quad)) & 7) != 7) {
-            instanceInfo.m_shapeIsScaled = 1;
-            instanceInfo.m_shapeHasFlippedFaces = ~(instance.m_transform.m_col[0].m_quad.m128_u32[3] >> 5) & 1;
-            instanceInfo.m_shapeScale.m_quad = scale;
-            instanceInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
-        }
-
-        QueryTarget instanceTarget = target;
-        instanceTarget.m_shape = childShape;
-        if (context->m_shapeTagCodec)
-            context->m_shapeTagCodec->decode(instance.m_shapeTag, 4, targetInfo.m_body, targetInfo.m_rootShape, shape,
-                instanceInfo.m_shapeKeyPath.m_key, childShape, &instanceTarget.m_filterData);
-
-        context->m_dispatcher->hknpCollisionQueryDispatcherBase_getClosestPoints(context, instanceTarget, instanceInfo, query, queryInfo, queryFilterData,
-            queryToInstance, swapped, collector);
-    }
-}
-}   // namespace ns_hknpClosestPointFuncs_compoundVsShape_TESObjectCELL
-
-// @f4 0x1403c6cb0
-namespace ns_hknpClosestPointFuncs_compoundVsCompound_TESObjectCELL {
-struct CollisionContext;
-struct ShapeInfo;
-struct ShapeTransform;
-struct ClosestPointsCollector;
-
-struct CollisionShape
-{
-    void* vtable;
-    uint32_t referenceState;
-    uint32_t flags;
-    uint16_t dispatchFlags;
-    uint8_t dispatchType;
-};
-
-struct ClosestPointsQuery
-{
-    unsigned char queryFilter[0x20];
-    CollisionShape* shape;
-};
-
-void hknpClosestPointFuncs_getClosestPointsFlipped_TESObjectCELL(CollisionContext* context, const ClosestPointsQuery& query,
-                   const ShapeInfo& queryInfo, const CollisionShape* target,
-                   const void* targetFilter, const ShapeInfo& targetInfo,
-                   const ShapeTransform& queryToTarget, bool swapped, ClosestPointsCollector* collector);
-
-void hknpClosestPointFuncs_compoundVsShape_TESObjectCELL(CollisionContext* context, const ClosestPointsQuery& query,
-                   const ShapeInfo& queryInfo, const CollisionShape* target,
-                   const void* targetFilter, const ShapeInfo& targetInfo,
-                   const ShapeTransform& queryToTarget, bool swapped, ClosestPointsCollector* collector);
-
-void hknpClosestPointFuncs_compoundVsCompound_TESObjectCELL(CollisionContext* context, const ClosestPointsQuery& query,
-                  const ShapeInfo& queryInfo, const CollisionShape* target,
-                  const void* targetFilter, const ShapeInfo& targetInfo,
-                  const ShapeTransform& queryToTarget, bool swapped, ClosestPointsCollector* collector)
-{
-    if (query.shape->dispatchType > target->dispatchType)
-        hknpClosestPointFuncs_getClosestPointsFlipped_TESObjectCELL(context, query, queryInfo, target, targetFilter, targetInfo, queryToTarget, swapped, collector);
-    else
-        hknpClosestPointFuncs_compoundVsShape_TESObjectCELL(context, query, queryInfo, target, targetFilter, targetInfo, queryToTarget, swapped, collector);
-}
-}   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_TESObjectCELL
-
-// @f4 0x1403db070
-namespace ns_NavMeshArray_GetNavMeshByIndex {
-struct BSReadWriteLock
-{
-    void LockForRead() throw();
-    void UnlockRead() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
-
-struct BSAutoReadLock
-{
-    explicit BSAutoReadLock(BSReadWriteLock* l) throw() : lock(l) { lock->LockForRead(); }
-    ~BSAutoReadLock() throw() { lock->UnlockRead(); }
-
-    BSReadWriteLock* lock;
-};
-
-class NavMesh
-{
-public:
-    char pad00[0x30];
-    volatile long refCount;     // 0x30
-};
-
-struct NavMeshPtr
-{
-    NavMeshPtr() throw() : pPtr(0) {}
-    explicit NavMeshPtr(NavMesh* p) throw() : pPtr(p)
-    {
-        if (pPtr)
-            _InterlockedIncrement(&pPtr->refCount);
-    }
-    NavMesh* pPtr;
-};
-
-extern BSReadWriteLock NavMeshArray_ArrayAccessLock;
-
-class NavMeshArray
-{
-public:
-    NavMesh** data;         // 0x00
-    uint32_t capacity;      // 0x08
-    uint32_t pad0c;
-    uint32_t size;          // 0x10
-
-    // src: PC_PDB_2019 0x1403db070
-    NavMeshPtr GetNavMeshByIndex(uint32_t aiNavMeshIndex);
-};
-
-NavMeshPtr NavMeshArray::GetNavMeshByIndex(uint32_t aiNavMeshIndex)
-{
-    BSAutoReadLock guard(&NavMeshArray_ArrayAccessLock);
-    if (aiNavMeshIndex >= size)
-        return NavMeshPtr();
-    return NavMeshPtr(data[aiNavMeshIndex]);
-}
-}   // namespace ns_NavMeshArray_GetNavMeshByIndex
-
-// @f4 0x1403db0f0
-namespace ns_BSTScatterTableKernel_GetNewEntry_TESObjectCELL {
-// BSTScatterTableEntry<NiNode*, TESObjectREFR*>: one slot of the hash table.
-struct NiNodeTESObjectREFREntry {
-    void* key;
-    void* value;
-    NiNodeTESObjectREFREntry* next;
-};
-
-// BSTScatterTableKernel for keys NiNode* and values TESObjectREFR*: the counts of a hash table.
-struct NiNodeTESObjectREFREntryKernel {
-    uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    NiNodeTESObjectREFREntry* BSTScatterTableKernel_GetNewEntry_TESObjectCELL(NiNodeTESObjectREFREntry* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-NiNodeTESObjectREFREntry* NiNodeTESObjectREFREntryKernel::BSTScatterTableKernel_GetNewEntry_TESObjectCELL(NiNodeTESObjectREFREntry* entries)
-{
-    NiNodeTESObjectREFREntry* entry = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
-        do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
-            }
-        } while (!entry);
-        --freeCount;
-    }
-    return entry;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESObjectCELL
-
-// @f4 0x1403db150
-namespace ns_BSTScatterTableKernel_GetNewEntry_TESObjectCELL_2 {
-// BSTScatterTableEntry<bhkPhysicsSystem*, bhkPhysicsSystem*>: one slot of the hash table.
-struct BhkPhysicsSystemBhkPhysicsSystemEntry {
-    void* key;
-    void* value;
-    BhkPhysicsSystemBhkPhysicsSystemEntry* next;
-};
-
-// BSTScatterTableKernel for keys bhkPhysicsSystem* and values bhkPhysicsSystem*: the counts of a hash table.
-struct BhkPhysicsSystemBhkPhysicsSystemEntryKernel {
-    uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BhkPhysicsSystemBhkPhysicsSystemEntry* BSTScatterTableKernel_GetNewEntry_TESObjectCELL_2(BhkPhysicsSystemBhkPhysicsSystemEntry* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BhkPhysicsSystemBhkPhysicsSystemEntry* BhkPhysicsSystemBhkPhysicsSystemEntryKernel::BSTScatterTableKernel_GetNewEntry_TESObjectCELL_2(BhkPhysicsSystemBhkPhysicsSystemEntry* entries)
-{
-    BhkPhysicsSystemBhkPhysicsSystemEntry* entry = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
-        do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
-            }
-        } while (!entry);
-        --freeCount;
-    }
-    return entry;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESObjectCELL_2
-
-// @f4 0x1403db1b0
-namespace ns_BSTScatterTableKernel_GetNewEntry_TESObjectCELL_3 {
-struct HashEntry
-{
-    uint64_t value;     // 00
-    HashEntry* next;    // 08
-};
-
-struct HashTable
-{
-    uint32_t unk00;       // 00
-    uint32_t capacity;    // 04
-    uint32_t freeCount;   // 08
-    uint32_t freeOffset;  // 0C
-};
-
-// Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry* BSTScatterTableKernel_GetNewEntry_TESObjectCELL_3(HashTable* table, HashEntry* entries)
-{
-    HashEntry* result = 0;
-    if (table->freeCount != 0) {
-        uint32_t mask = table->capacity - 1;
-        do {
-            table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* entry = &entries[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
-            }
-        } while (result == 0);
-        --table->freeCount;
-    }
+    result[0] = current;
+    result[1] = 0;
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESObjectCELL_3
+}   // namespace ns_BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_64_end
 
-// @f4 0x1403db200
-namespace ns_NiTPointerListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_GetNext {
-// A chain of fixed nodes whose head pointer lives inside another object, so this function is
-// handed the address of that pointer rather than the pointer itself. Only the first link slot is
-// followed and only the address of the payload is handed back, so nothing here claims what the
-// other slot holds or what the payload is; the first argument is never consulted either.
-struct Node
-{
-    Node* links[2];
-    unsigned long long payload;
+// @f4 0x1403df260
+namespace ns_hkPtrAndInt_hkSlot_unsigned_int_3_getInt {
+struct Self {
+    unsigned int value;
 };
 
-void* NiTPointerListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_GetNext(void* context, Node** head)
+// src: reasoned — low two bits of the field at offset 0
+unsigned int hkPtrAndInt_hkSlot_unsigned_int_3_getInt(Self* self)
 {
-    void* result = &(*head)->payload;
-    Node* next = (*head)->links[0];
-    *head = next;
-    return result;
+    return self->value & 3;
 }
-}   // namespace ns_NiTPointerListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_GetNext
+}   // namespace ns_hkPtrAndInt_hkSlot_unsigned_int_3_getInt
 
-// @f4 0x1403db210
-namespace ns_BGSEncounterZone_GetNoZone {
-extern void* BGSEncounterZone_pNoZone;
-
-void* BGSEncounterZone_GetNoZone()
-{
-    return BGSEncounterZone_pNoZone;
-}
-}   // namespace ns_BGSEncounterZone_GetNoZone
-
-// @f4 0x1403db220
-namespace ns_TESWorldSpace_GetNorthRotation {
-float TESWorldSpace_GetNorthRotation(const void* self)
-{
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x2b8);
-}
-}   // namespace ns_TESWorldSpace_GetNorthRotation
-
-// @f4 0x1403db230
-namespace ns_BSTScatterTableKernel_GetOccupied_TESObjectCELL {
-// addr: 0x140cd2190
-// src: reasoned name
-
-struct Node {
-    char pad[0x10];
-    void* field10;
-};
-
-Node* BSTScatterTableKernel_GetOccupied_TESObjectCELL(Node* cur, Node* end)
-{
-    auto keepGoing = [](Node* c, Node* e) {
-        return c < e && c->field10 == nullptr;
-    };
-    while (keepGoing(cur, end))
-        cur = (Node*)((char*)cur + 0x18);
-    return cur;
-}
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_TESObjectCELL
-
-// @f4 0x1403db250
-namespace ns_BSTScatterTableKernel_GetOccupied_TESObjectCELL_2 {
-// BSTScatterTableKernel_GetOccupied_TESObjectCELL_2: the first entry in [a_begin, a_end) whose pointer at +0x08 is set (a_end when none is).
-// src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
-struct Entry {
-    uint64_t unk00;  // 00
-    void*    value;  // 08
-};
-
-// An entry is skipped while it is inside the range and its pointer is empty.
-static bool IsEmpty(const Entry* a_it, const Entry* a_end)
-{
-    return a_it < a_end && a_it->value == 0;
-}
-
-Entry* BSTScatterTableKernel_GetOccupied_TESObjectCELL_2(Entry* a_begin, Entry* a_end)
-{
-    while (IsEmpty(a_begin, a_end)) {
-        ++a_begin;
-    }
-    return a_begin;
-}
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_TESObjectCELL_2
-
-// @f4 0x1403db270
-namespace ns_BSTScatterTableKernel_GetOccupied_TESObjectCELL_3 {
-// addr: 0x140cd2190
-// src: reasoned name
-
-struct Node {
-    char pad[0x10];
-    void* field10;
-};
-
-Node* BSTScatterTableKernel_GetOccupied_TESObjectCELL_3(Node* cur, Node* end)
-{
-    auto keepGoing = [](Node* c, Node* e) {
-        return c < e && c->field10 == nullptr;
-    };
-    while (keepGoing(cur, end))
-        cur = (Node*)((char*)cur + 0x18);
-    return cur;
-}
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_TESObjectCELL_3
-
-// @f4 0x1403db290
-namespace ns_BSTScatterTableKernel_GetOccupied_TESObjectCELL_4 {
-// addr: 0x140cd2190
-// src: reasoned name
-
-struct Node {
-    char pad[0x10];
-    void* field10;
-};
-
-Node* BSTScatterTableKernel_GetOccupied_TESObjectCELL_4(Node* cur, Node* end)
-{
-    auto keepGoing = [](Node* c, Node* e) {
-        return c < e && c->field10 == nullptr;
-    };
-    while (keepGoing(cur, end))
-        cur = (Node*)((char*)cur + 0x18);
-    return cur;
-}
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_TESObjectCELL_4
-
-// @f4 0x1403db2b0
-namespace ns_BSTScatterTableKernel_GetOccupied_TESObjectCELL_5 {
-// addr: 0x140cd2190
-// src: reasoned name
-
-struct Node {
-    char pad[0x10];
-    void* field10;
-};
-
-Node* BSTScatterTableKernel_GetOccupied_TESObjectCELL_5(Node* cur, Node* end)
-{
-    auto keepGoing = [](Node* c, Node* e) {
-        return c < e && c->field10 == nullptr;
-    };
-    while (keepGoing(cur, end))
-        cur = (Node*)((char*)cur + 0x18);
-    return cur;
-}
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_TESObjectCELL_5
-
-// @f4 0x1403db2d0
-namespace ns_BSTScatterTableKernel_GetOccupied_TESObjectCELL_6 {
-// BSTScatterTableKernel_GetOccupied_TESObjectCELL_6: the first entry in [a_begin, a_end) whose pointer at +0x08 is set (a_end when none is).
-// src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
-struct Entry {
-    uint64_t unk00;  // 00
-    void*    value;  // 08
-};
-
-// An entry is skipped while it is inside the range and its pointer is empty.
-static bool IsEmpty(const Entry* a_it, const Entry* a_end)
-{
-    return a_it < a_end && a_it->value == 0;
-}
-
-Entry* BSTScatterTableKernel_GetOccupied_TESObjectCELL_6(Entry* a_begin, Entry* a_end)
-{
-    while (IsEmpty(a_begin, a_end)) {
-        ++a_begin;
-    }
-    return a_begin;
-}
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_TESObjectCELL_6
-
-// @f4 0x1403db2f0
-namespace ns_BGSCombinedCellGeometryDB_Data_GetPhysicsNode {
-struct RefCounted
-{
-    virtual void unk00();
-    virtual void release();
-
-    long refCount;
-};
-
-struct Holder
-{
-    char unk00[0x60];
-    RefCounted* ptr;
-};
-
-void BGSCombinedCellGeometryDB_Data_GetPhysicsNode(Holder* holder, RefCounted** slot)
-{
-    RefCounted* previous = *slot;
-    RefCounted* incoming = holder->ptr;
-
-    if (previous != incoming)
-    {
-        if (incoming != 0)
-            _InterlockedIncrement(&incoming->refCount);
-
-        *slot = incoming;
-
-        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
-            previous->release();
-    }
-}
-}   // namespace ns_BGSCombinedCellGeometryDB_Data_GetPhysicsNode
-
-// @f4 0x1403db320
-namespace ns_BSTSmartPointer_GetPtr_TESObjectCELL {
-// Returns the first pointer-sized field of the object. Name unknown.
-struct BSTSmartPointer_GetPtr_TESObjectCELL_Holder
-{
-    void* pFirst;  // 00
-};
-
-void* BSTSmartPointer_GetPtr_TESObjectCELL(const BSTSmartPointer_GetPtr_TESObjectCELL_Holder* apHolder)
-{
-    return apHolder->pFirst;
-}
-}   // namespace ns_BSTSmartPointer_GetPtr_TESObjectCELL
-
-// @f4 0x1403db330
-namespace ns_BSTSmartPointer_GetPtr_TESObjectCELL_2 {
+// @f4 0x1403df270
+namespace ns_NiPointer_BSLeafAnimNode_getPtr {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint64_t value;
 };
 
 // Reads the value through argument 1.
-uint64_t BSTSmartPointer_GetPtr_TESObjectCELL_2(Owner* p) { return p->value; }
-}   // namespace ns_BSTSmartPointer_GetPtr_TESObjectCELL_2
+uint64_t NiPointer_BSLeafAnimNode_getPtr(Owner* p) { return p->value; }
+}   // namespace ns_NiPointer_BSLeafAnimNode_getPtr
 
-// @f4 0x1403db340
-namespace ns_BGSCombinedCellGeometryDB_Data_GetRootNode {
-struct Object;
-struct Local8;
+// @f4 0x1403df280
+namespace ns_hkPtrAndInt_hkSlot_unsigned_int_3_getPtr {
+// src: REASONED returns the field with the observed unsigned shift or mask applied.
+uint64_t MaskQwordAt0ByFFFFFFFFFFFFFFFC(const uint64_t* fields) {
+    return static_cast<uint64_t>(fields[0]) & 0xfffffffffffffffc;
+}
+}   // namespace ns_hkPtrAndInt_hkSlot_unsigned_int_3_getPtr
 
-struct Member38_Object
-{
-	char data[0x20];
-	unsigned __int64 u20;
+// @f4 0x1403df290
+namespace ns_hknpRayCastQueryResult_getShapeCollisionFilterInfo {
+// Stand-in for the pointed-to type until include/ defines it.
+struct Owner {
+    uint8_t unknown0[76];
+    int value;
 };
+
+// Reads the value through argument 1.
+int hknpRayCastQueryResult_getShapeCollisionFilterInfo(Owner* p) { return p->value; }
+}   // namespace ns_hknpRayCastQueryResult_getShapeCollisionFilterInfo
+
+// @f4 0x1403df2a0
+namespace ns_hkSignal2_MemberSlot_matchMethod_FOCollisionListener {
+struct hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2 {
+    uint64_t unk00;
+    uint32_t unk08;
+    uint32_t unk0c;
+};
+
+struct hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint32_t unk20;
+};
+
+extern "C" int hkSignal2_MemberSlot_matchMethod_FOCollisionListener(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* arg, uint32_t type)
+{
+    uint8_t typeMatch = (type == 0x10);
+    uint64_t value = arg->unk00;
+    uint8_t match;
+    if (value == self->unk18 && (value == 0 || arg->unk08 == self->unk20)) {
+        match = 1;
+    } else {
+        match = 0;
+    }
+    if (typeMatch && match) {
+        return 1;
+    }
+    return 0;
+}
+}   // namespace ns_hkSignal2_MemberSlot_matchMethod_FOCollisionListener
+
+// @f4 0x1403df2e0
+namespace ns_hknpShapeQueryInterface_queryPoint_hkTransformf {
+// src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
+// target: ?queryPoint@hknpShapeQueryInterface@@SAXPEAUhknpCollisionQueryContext@@AEBUhknpPointQuery@@AEBVhknpShape@@AEBVhkTransformf@@PEAVhknpCollisionQueryCollector@@@Z
+// unit:   -Zi -Wall -WX -O2 -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -YuAppPCH.h -Gd -TP
+// source: Shared/TESForms/World/TESObjectCELL.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
+template<class T0> class hkBlockStream;
+template<class T0> class hkRelArray;
+class hkBlockStreamAllocator;
+namespace hkBlockStreamBase {
+	struct Block;
+}
+namespace hkBlockStreamBase {
+	class Stream;
+}
+struct hkDiagonalizedMassProperties;
+struct hkGeometry;
+class hkRefCountedProperties;
+namespace hkcdGsk {
+	struct Cache;
+}
+class hkcdVertex;
+struct hknpAabbQuery;
+struct hknpCdBody;
+struct hknpClosestPointsQuery;
+struct hknpCollisionDispatchType;
+class hknpCollisionFilter;
+struct hknpCollisionQuery;
+class hknpCollisionQueryCollector;
+struct hknpCollisionQueryContext;
+class hknpCollisionQueryDispatcherBase;
+class hknpConvexPolytopeShape;
+class hknpConvexShape;
+struct hknpMaterialId;
+struct hknpMaterialIdBaseDiscriminant;
+struct hknpPointQuery;
+struct hknpQueryFilterData;
+struct hknpRayCastQuery;
+class hknpShape;
+struct hknpShapeCastQuery;
+struct hknpShapeCollector;
+struct hknpShapeKeyMask;
+struct hknpShapeQueryInfo;
+class hknpShapeQueryInterface;
+class hknpShapeSignals;
+class hknpShapeTagCodec;
+struct hknpShapeType;
+struct hknpSolverInfo;
+class hknpTriangleShape;
+class hknpShapeQueryInterface
+{
+public:
+	static void queryPoint(hknpCollisionQueryContext * queryContext, hknpPointQuery const & query, hknpShape const & targetShape, hkTransformf const & targetShapeTransform, hknpCollisionQueryCollector * collector);
+};
+struct hknpCollisionQueryContext
+{
+	const hknpCollisionQueryDispatcherBase* m_dispatcher;
+	const hknpShapeTagCodec* m_shapeTagCodec;
+	hknpTriangleShape* m_queryTriangle;
+	hknpTriangleShape* m_targetTriangle;
+	unsigned int m_externallyAllocatedTriangles;
+};
+namespace hkBlockStreamBase {
+	class Stream
+	{
+	public:
+		hkBlockStreamAllocator* m_allocator;
+		int m_numTotalElements;
+		hkBlockStreamBase::Stream* m_blockStreamPpu;
+		hkBool m_partiallyFreed;
+		hkBool m_zeroNewBlocks;
+		hkBool m_isLocked;
+		hkBool m_spuWronglySentConsumedBlockStreamBack;
+		hkInplaceArrayAligned16<hkBlockStreamBase::Block *,24,hkContainerHeapAllocator> m_blocks;
+	};
+}
+template<class T0> class hkBlockStream : public hkBlockStreamBase::Stream
+{
+public:
+	class Writer;
+};
+struct hknpCollisionDispatchType
+{
+	enum Enum {};
+};
+struct hknpShapeType
+{
+	enum Enum {};
+};
+class hknpShape : public hkReferencedObject
+{
+public:
+	struct BuildSurfaceGeometryConfig;
+	struct GetShapeKeysConfig;
+	struct MassConfig;
+	struct SdfContactPoint;
+	struct SdfQuery;
+	enum FlagsEnum {};
+	virtual ~hknpShape();
+	virtual hknpShapeType::Enum getType() const;
+	virtual int calcSize() const;
+	virtual void calcAabb(hkTransformf const & transform, hkAabb & aabbOut) const;
+	virtual hknpShapeSignals * getMutationSignals();
+	virtual int getNumberOfSupportVertices() const;
+	virtual hkcdVertex const * getSupportVertices(hkcdVertex * vertexBuffer, int bufferSize) const;
+	virtual void getSupportingVertex(hkVector4f const & direction, hkcdVertex * vertexBufferOut) const;
+	virtual void convertVertexIdsToVertices(unsigned char const * ids, int numIds, hkcdVertex * verticesOut) const;
+	virtual int getNumberOfFaces() const;
+	virtual void getFaceInfo(int faceId, hkVector4f & planeOut, int & minAngleOut) const;
+	virtual int getFaceVertices(int faceId, hkVector4f & planeOut, hkcdVertex * const vertexBufferOut) const;
+	virtual int getSupportingFace(hkVector4f const & direction, hkVector4f const & surfacePoint, hkcdGsk::Cache const * gskCache, bool useB, unsigned int prevFaceId, hkVector4f & planeOut, int & minAngleOut) const;
+	virtual float calcMinAngleBetweenFaces() const;
+	virtual void getSignedDistances(hknpShape::SdfQuery const & query, hknpShape::SdfContactPoint * contactsOut) const;
+	virtual int getSignedDistanceContacts(hknpCdBody const & queryBody, float maxDistance, int vertexIdOffset, hkBlockStream<hknpShape::SdfContactPoint>::Writer & contactPointsOut) const;
+	virtual hknpShapeKeyMask * createShapeKeyMask() const;
+	virtual int getShapeKeys(unsigned int * shapeKeysOut, int capacity, unsigned int previousKey, hknpShape::GetShapeKeysConfig const & config) const;
+	virtual int getLeafShapes(unsigned int const * keys, int numKeys, hknpShapeCollector * collector) const;
+	virtual void castRayImpl(hknpCollisionQueryContext * queryContext, hknpRayCastQuery const & query, hknpQueryFilterData const & targetShapeFilterData, hknpShapeQueryInfo const & targetShapeInfo, hknpCollisionQueryCollector * collector) const;
+	virtual void queryPointImpl(hknpCollisionQueryContext * queryContext, hknpPointQuery const & query, hknpQueryFilterData const & targetShapeFilterData, hknpShapeQueryInfo const & targetShapeInfo, hknpCollisionQueryCollector * collector) const;
+	virtual void queryAabbImpl(hknpCollisionQueryContext * queryContext, hknpAabbQuery const & query, hknpShapeQueryInfo const & queryShapeInfo, hknpQueryFilterData const & targetShapeFilterData, hknpShapeQueryInfo const & targetShapeInfo, hknpCollisionQueryCollector * collector, hkAabb * nmpInOut) const;
+	virtual void queryAabbImpl(hknpCollisionQueryContext * queryContext, hknpAabbQuery const & query, hknpShapeQueryInfo const & queryShapeInfo, hknpQueryFilterData const & targetShapeFilterData, hknpShapeQueryInfo const & targetShapeInfo, hkArray<unsigned int,hkContainerHeapAllocator> * hits, hkAabb * nmpInOut) const;
+	virtual int selectLevelOfDetail(hknpSolverInfo const & si, hknpCdBody const & partner, int previousLevelOfDetail) const;
+	virtual void buildMassProperties(hknpShape::MassConfig const & massConfig, hkDiagonalizedMassProperties & massPropertiesOut) const;
+	virtual hkResult buildSurfaceGeometry(hknpShape::BuildSurfaceGeometryConfig const & config, hkGeometry * geometryOut) const;
+	virtual void checkConsistency() const;
+	hkFlags<hknpShape::FlagsEnum,unsigned short> m_flags;
+	unsigned char m_numShapeKeyBits;
+	hkEnum<hknpCollisionDispatchType::Enum,unsigned char> m_dispatchType;
+	float m_convexRadius;
+	unsigned __int64 m_userData;
+	hkRefCountedProperties* m_properties;
+	unsigned char pad_0028[0x8];
+};
+struct hknpMaterialId : public hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>
+{
+	hknpMaterialId() {}
+	explicit hknpMaterialId(int value) : hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>(value) {}
+	hknpMaterialId(const hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>& handle) : hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>(handle) {}
+};
+struct hknpQueryFilterData
+{
+	hknpMaterialId m_materialId;
+	hkPadSpu<unsigned int> m_collisionFilterInfo;
+	hkPadSpu<unsigned __int64> m_userData;
+};
+struct hknpCollisionQuery
+{
+	hkPadSpu<hknpCollisionFilter *> m_filter;
+	hknpQueryFilterData m_filterData;
+	unsigned char m_levelOfDetail;
+};
+struct hknpPointQuery : public hknpCollisionQuery
+{
+	hkVector4f m_point;
+	hkPadSpu<float> m_maxDistance;
+};
+struct hknpMaterialIdBaseDiscriminant
+{
+};
+class hknpCollisionQueryCollector : public hkBaseObject
+{
+public:
+	int m_hints;
+	hkSimdFloat32 m_earlyOutThreshold;
+};
+extern const hkVector4f xmm_3f8000003f8000003f8000003f800000;
+struct hknpShapeQueryInfo
+{
+    __m128i m_a;
+    unsigned __int64 m_b;
+    int m_c;
+    int m_d;
+    const hkTransformf* m_shapeToWorld;
+    unsigned __int64 m_e;
+    float m_f;
+    int m_g;
+    int m_h;
+    int m_pad;
+    hkVector4f m_i;
+    hkVector4f m_j;
+    hknpShapeQueryInfo()
+    {
+        m_a = _mm_setzero_si128();
+        m_d = 0;
+        m_b = 0;
+        m_i = xmm_3f8000003f8000003f8000003f800000;
+        m_j.setZero();
+        m_f = 0.0f;
+        m_e = 0;
+        m_g = 0;
+        m_h = 0;
+    }
+};
+struct hkTimerEntry
+{
+    const char* m_label;
+    unsigned int m_ticks;
+};
+struct hkMonitorStreamHolder
+{
+    unsigned __int64 m_start;
+    hkTimerEntry* m_cursor;
+    unsigned __int64 m_pad;
+    hkTimerEntry* m_end;
+};
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+extern unsigned long hkMonitorStream_m_instance;
+extern const char str_Et[];
+inline void hkTimerRecord(hkMonitorStreamHolder* stream, const char* label)
+{
+    if (stream->m_cursor < stream->m_end)
+    {
+        hkTimerEntry* entry = stream->m_cursor;
+        entry->m_label = label;
+        entry->m_ticks = (unsigned int)__rdtsc();
+        stream->m_cursor = entry + 1;
+    }
+}
+void hknpShapeQueryInterface::queryPoint(hknpCollisionQueryContext * queryContext, hknpPointQuery const & query, hknpShape const & targetShape, hkTransformf const & targetShapeTransform, hknpCollisionQueryCollector * collector)
+{
+    hkMonitorStreamHolder* stream = (hkMonitorStreamHolder*)TlsGetValue(hkMonitorStream_m_instance);
+    hkTimerRecord(stream, "TtQueryPoint");
+    hknpQueryFilterData targetShapeFilterData;
+    targetShapeFilterData.m_materialId = hknpMaterialId::invalid();
+    targetShapeFilterData.m_collisionFilterInfo = 0;
+    targetShapeFilterData.m_userData = 0;
+    hknpShapeQueryInfo targetShapeInfo;
+    targetShapeInfo.m_c = -1;
+    targetShapeInfo.m_shapeToWorld = &targetShapeTransform;
+    targetShape.queryPointImpl(queryContext, query, targetShapeFilterData, targetShapeInfo, collector);
+    hkTimerRecord(stream, str_Et);
+}
+}   // namespace ns_hknpShapeQueryInterface_queryPoint_hkTransformf
+
+// @f4 0x1429cbf10
+namespace ns_init_TESObjectCELL_AutoWaterListLock {
+void atexit_TESObjectCELL_AutoWaterListLock();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_TESObjectCELL_AutoWaterListLock()
+{
+    atexit_atonexit(atexit_TESObjectCELL_AutoWaterListLock);
+}
+}   // namespace ns_init_TESObjectCELL_AutoWaterListLock
+
+// @f4 0x1429cbf20
+namespace ns_init_TESObjectCELL_AutoWaterReflectList {
+void atexit_TESObjectCELL_AutoWaterReflectList();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_TESObjectCELL_AutoWaterReflectList()
+{
+    atexit_atonexit(atexit_TESObjectCELL_AutoWaterReflectList);
+}
+}   // namespace ns_init_TESObjectCELL_AutoWaterReflectList
+
+// @f4 0x1429cbf30
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL
+
+// @f4 0x1429cbf60
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectCELL {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
+void BSReadWriteLock_ctor(void*);
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectCELL()
+{
+    BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectCELL
+
+// @f4 0x1429cbf70
+namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESObjectCELL {
+// Padded rows of the global orientation matrix, four floats per row.
+extern float Scaleform_Render_Matrix3x4_float_Identity[12];
+
+// Clears each padded row of the matrix and sets its diagonal element to one.
+void init_Scaleform_Render_Matrix3x4_float_Identity_TESObjectCELL()
+{
+    memset(&Scaleform_Render_Matrix3x4_float_Identity[0], 0, 4 * sizeof(float));
+    Scaleform_Render_Matrix3x4_float_Identity[0] = 1.0f;
+    memset(&Scaleform_Render_Matrix3x4_float_Identity[4], 0, 4 * sizeof(float));
+    Scaleform_Render_Matrix3x4_float_Identity[5] = 1.0f;
+    memset(&Scaleform_Render_Matrix3x4_float_Identity[8], 0, 4 * sizeof(float));
+    Scaleform_Render_Matrix3x4_float_Identity[10] = 1.0f;
+}
+}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESObjectCELL
+
+// @f4 0x1429cbfc0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectCELL {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectCELL();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectCELL()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectCELL);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectCELL
+
+// @f4 0x1429cbfd0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectCELL {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectCELL();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectCELL()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectCELL);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectCELL
+
+// @f4 0x1429cbfe0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectCELL {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectCELL();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectCELL()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectCELL);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectCELL
+
+// @f4 0x1429cbff0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectCELL {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectCELL();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectCELL()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectCELL);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectCELL
+
+// @f4 0x1429cc000
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectCELL {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectCELL();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectCELL()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectCELL);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectCELL
+
+// @f4 0x1429cc010
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESObjectCELL {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESObjectCELL();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESObjectCELL()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESObjectCELL);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESObjectCELL
+
+// @f4 0x1429cc020
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectCELL {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectCELL();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectCELL()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectCELL);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectCELL
+
+// @f4 0x1429cc030
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectCELL {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectCELL();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectCELL()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectCELL);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectCELL
+
+// @f4 0x1429cc040
+namespace ns_init_TESObjectCELL_fSeenDataUpdateRadius {
+class Setting;
+
+extern __declspec(thread) unsigned int etMemContextS;
+void SettingT_GameSettingCollection_InitCollection();
+
+class GameSettingCollection
+{
+public:
+    virtual ~GameSettingCollection();
+    virtual void Add(Setting* apSetting);
+    static void Register(Setting* apSetting, float afDefault);
+};
+
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
+
+inline void GameSettingCollection::Register(Setting* apSetting, float afDefault)
+{
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
+    SettingT_GameSettingCollection_InitCollection();
+    SettingT_GameSettingCollection_pCollection->Add(apSetting);
+    etMemContextS = uiSaved;
+}
+
+extern Setting TESObjectCELL_fSeenDataUpdateRadius;
+void SettingDestructor_fSeenDataUpdateRadius();
+int atexit_atonexit(void (*apFunc)());
+
+// src: STRING "fSeenDataUpdateRadius"
+void InitGameSetting_fSeenDataUpdateRadius()
+{
+    GameSettingCollection::Register(&TESObjectCELL_fSeenDataUpdateRadius, 1024.0f);
+    atexit_atonexit(SettingDestructor_fSeenDataUpdateRadius);
+}
+}   // namespace ns_init_TESObjectCELL_fSeenDataUpdateRadius
+
+// @f4 0x1429cc0b0
+namespace ns_init_TESObjectCELL_fSkyCellRefProcessDistanceMult {
+class Setting;
+
+extern __declspec(thread) unsigned int etMemContextS;
+void SettingT_GameSettingCollection_InitCollection();
+
+class GameSettingCollection
+{
+public:
+    virtual ~GameSettingCollection();
+    virtual void Add(Setting* apSetting);
+    static void Register(Setting* apSetting, float afDefault);
+};
+
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
+
+inline void GameSettingCollection::Register(Setting* apSetting, float afDefault)
+{
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
+    SettingT_GameSettingCollection_InitCollection();
+    SettingT_GameSettingCollection_pCollection->Add(apSetting);
+    etMemContextS = uiSaved;
+}
+
+extern Setting TESObjectCELL_fSkyCellRefProcessDistanceMult;
+void SettingDestructor_fSkyCellRefProcessDistanceMult();
+int atexit_atonexit(void (*apFunc)());
+
+// src: STRING "fSkyCellRefProcessDistanceMult"
+void InitGameSetting_fSkyCellRefProcessDistanceMult()
+{
+    GameSettingCollection::Register(&TESObjectCELL_fSkyCellRefProcessDistanceMult, 10.0f);
+    atexit_atonexit(SettingDestructor_fSkyCellRefProcessDistanceMult);
+}
+}   // namespace ns_init_TESObjectCELL_fSkyCellRefProcessDistanceMult
+
+// @f4 0x1429cc120
+namespace ns_init_TESObjectCELL_iHoursToClearCorpses {
+class GameSettingCollectionForRegistration {
+public:
+    virtual void Destroy();
+    virtual void Register(void* setting);
+};
+
+extern __declspec(thread) uint32_t etMemContextS;
+extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
+extern unsigned char TESObjectCELL_iHoursToClearCorpses[];
+void SettingT_GameSettingCollection_InitCollection();
+void atexit_TESObjectCELL_iHoursToClearCorpses();
+int atexit_atonexit(void (*callback)());
+
+// src: string iHoursToClearCorpses; registers the game setting and its exit handler.
+int RegisterIHoursToClearCorpses() {
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
+    SettingT_GameSettingCollection_InitCollection();
+    SettingT_GameSettingCollection_pCollection->Register(TESObjectCELL_iHoursToClearCorpses);
+    etMemContextS = previousCategory;
+    return atexit_atonexit(atexit_TESObjectCELL_iHoursToClearCorpses);
+}
+}   // namespace ns_init_TESObjectCELL_iHoursToClearCorpses
+
+// @f4 0x1429cc180
+namespace ns_init_TESObjectCELL_iHoursToRespawnCell {
+class GameSettingCollectionForRegistration {
+public:
+    virtual void Destroy();
+    virtual void Register(void* setting);
+};
+
+extern __declspec(thread) uint32_t etMemContextS;
+extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
+extern unsigned char TESObjectCELL_iHoursToRespawnCell[];
+void SettingT_GameSettingCollection_InitCollection();
+void atexit_TESObjectCELL_iHoursToRespawnCell();
+int atexit_atonexit(void (*callback)());
+
+// src: string iHoursToRespawnCell; registers the game setting and its exit handler.
+int RegisterIHoursToRespawnCell() {
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
+    SettingT_GameSettingCollection_InitCollection();
+    SettingT_GameSettingCollection_pCollection->Register(TESObjectCELL_iHoursToRespawnCell);
+    etMemContextS = previousCategory;
+    return atexit_atonexit(atexit_TESObjectCELL_iHoursToRespawnCell);
+}
+}   // namespace ns_init_TESObjectCELL_iHoursToRespawnCell
+
+// @f4 0x1429cc1e0
+namespace ns_init_TESObjectCELL_iHoursToRespawnCellCleared {
+struct GameSetting;
+
+struct GameSettings
+{
+    virtual void Destroy();
+    virtual void Add(GameSetting* setting);
+};
+
+extern __declspec(thread) int32_t etMemContextS;
+extern GameSettings* SettingT_GameSettingCollection_pCollection;
+extern GameSetting TESObjectCELL_iHoursToRespawnCellCleared;
+
+void SettingT_GameSettingCollection_InitCollection();
+void atexit_TESObjectCELL_iHoursToRespawnCellCleared();
+int atexit_atonexit(void (*cleanup)());
+
+int init_TESObjectCELL_iHoursToRespawnCellCleared()
+{
+    int32_t* context = &etMemContextS;
+    int32_t previous = etMemContextS;
+    etMemContextS = 0x63;
+    SettingT_GameSettingCollection_InitCollection();
+    SettingT_GameSettingCollection_pCollection->Add(&TESObjectCELL_iHoursToRespawnCellCleared);
+    *context = previous;
+
+    return atexit_atonexit(atexit_TESObjectCELL_iHoursToRespawnCellCleared);
+}
+}   // namespace ns_init_TESObjectCELL_iHoursToRespawnCellCleared
+
+// @f4 0x1429cc240
+namespace ns_init_TESObjectCELL_sDefaultCellName {
+class GameSettingCollectionForRegistration {
+public:
+    virtual void Destroy();
+    virtual void Register(void* setting);
+};
+
+extern __declspec(thread) uint32_t etMemContextS;
+extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
+extern unsigned char TESObjectCELL_sDefaultCellName[];
+void SettingT_GameSettingCollection_InitCollection();
+void atexit_TESObjectCELL_sDefaultCellName();
+int atexit_atonexit(void (*callback)());
+
+// src: string sDefaultCellName; registers the game setting and its exit handler.
+int RegisterSDefaultCellName() {
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
+    SettingT_GameSettingCollection_InitCollection();
+    SettingT_GameSettingCollection_pCollection->Register(TESObjectCELL_sDefaultCellName);
+    etMemContextS = previousCategory;
+    return atexit_atonexit(atexit_TESObjectCELL_sDefaultCellName);
+}
+}   // namespace ns_init_TESObjectCELL_sDefaultCellName
+
+// @f4 0x1429cc2a0
+namespace ns_init_TESObjectCELL_sDefaultInteriorCubeMapName {
+class GameSettingCollectionForRegistration {
+public:
+    virtual void Destroy();
+    virtual void Register(void* setting);
+};
+
+extern __declspec(thread) uint32_t etMemContextS;
+extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
+extern unsigned char TESObjectCELL_sDefaultInteriorCubeMapName[];
+void SettingT_GameSettingCollection_InitCollection();
+void atexit_TESObjectCELL_sDefaultInteriorCubeMapName();
+int atexit_atonexit(void (*callback)());
+
+// src: string sDefaultCubeMap; registers the game setting and its exit handler.
+int RegisterSDefaultCubeMap() {
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
+    SettingT_GameSettingCollection_InitCollection();
+    SettingT_GameSettingCollection_pCollection->Register(TESObjectCELL_sDefaultInteriorCubeMapName);
+    etMemContextS = previousCategory;
+    return atexit_atonexit(atexit_TESObjectCELL_sDefaultInteriorCubeMapName);
+}
+}   // namespace ns_init_TESObjectCELL_sDefaultInteriorCubeMapName
+
+// @f4 0x1429cc300
+namespace ns_init_CELLJobs_AnimatedRefJobDataA {
+extern unsigned char CELLJobs_AnimatedRefJobDataA[];
+extern unsigned char CELLJobs_AnimatedRefJobDataA_iSize[];
+void BSTArrayBase_ctor(void*);
+void BSTArrayHeapAllocator_ctor(void*);
+void atexit_atonexit(void (*)());
+void atexit_CELLJobs_AnimatedRefJobDataA();
+
+void init_CELLJobs_AnimatedRefJobDataA()
+{
+    BSTArrayHeapAllocator_ctor(CELLJobs_AnimatedRefJobDataA);
+    BSTArrayBase_ctor(CELLJobs_AnimatedRefJobDataA_iSize);
+    atexit_atonexit(atexit_CELLJobs_AnimatedRefJobDataA);
+}
+}   // namespace ns_init_CELLJobs_AnimatedRefJobDataA
+
+// @f4 0x1429cc330
+namespace ns_init_CellDecalApplier {
+void TESObjectREFR_Events_RegisterForCellReadyToApplyDecals(void* object);
+void atexit_atonexit(void (*callback)());
+void atexit_CellDecalApplier();
+extern uint64_t CellDecalApplier;
+
+// Runs the setup routine on the static object, then hands the completion
+// callback to the registrar.
+void init_CellDecalApplier() {
+    TESObjectREFR_Events_RegisterForCellReadyToApplyDecals(&CellDecalApplier);
+    atexit_atonexit(atexit_CellDecalApplier);
+}
+}   // namespace ns_init_CellDecalApplier
+
+// @f4 0x1429cc350
+namespace ns_init_DEG_15_TESObjectCELL {
+extern float DEG_1_TESObjectCELL;
+extern float real_41700000;
+extern float DEG_15_TESObjectCELL;
+
+void init_DEG_15_TESObjectCELL()
+{
+	DEG_15_TESObjectCELL = real_41700000 * DEG_1_TESObjectCELL;
+}
+}   // namespace ns_init_DEG_15_TESObjectCELL
+
+// @f4 0x1429cc370
+namespace ns_init_DEG_1_TESObjectCELL {
+extern float DEG_TO_RAD_TESObjectCELL;
+extern float DEG_1_TESObjectCELL;
+
+void init_DEG_1_TESObjectCELL()
+{
+    DEG_1_TESObjectCELL = DEG_TO_RAD_TESObjectCELL;
+}
+}   // namespace ns_init_DEG_1_TESObjectCELL
+
+// @f4 0x1429cc390
+namespace ns_init_EMSystemTurfLink_DO {
+extern unsigned char EMSystemTurfLink_DO[];
+void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
+void atexit_atonexit(void (*)());
+void atexit_EMSystemTurfLink_DO();
+
+void init_EMSystemTurfLink_DO()
+{
+    BGSDefaultObject_ctor(EMSystemTurfLink_DO, "EMSystemTurfLink", 4, "This is the keyword used to link EMS actors to their turf.");
+    atexit_atonexit(atexit_EMSystemTurfLink_DO);
+}
+}   // namespace ns_init_EMSystemTurfLink_DO
+
+// @f4 0x1429cc3d0
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectCELL {
+extern unsigned char EmptyIdentifierSC_TESObjectCELL[];
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectCELL()
+{
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESObjectCELL, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectCELL
+
+// @f4 0x1429cc3e0
+namespace ns_init_HoursToRespawnCellClearedMult_DO {
+extern unsigned char HoursToRespawnCellClearedMult_DO[];
+void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
+void atexit_atonexit(void (*)());
+void atexit_HoursToRespawnCellClearedMult_DO();
+
+void init_HoursToRespawnCellClearedMult_DO()
+{
+    BGSDefaultObject_ctor(HoursToRespawnCellClearedMult_DO, "HoursToRespawnCellClearedMult_DO", 0xb, "Global multiplier for the iHoursToRespawnCellCleared GameSetting");
+    atexit_atonexit(atexit_HoursToRespawnCellClearedMult_DO);
+}
+}   // namespace ns_init_HoursToRespawnCellClearedMult_DO
+
+// @f4 0x1429cc420
+namespace ns_init_HoursToRespawnCellMult_DO {
+extern unsigned char HoursToRespawnCellMult_DO[];
+void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
+void atexit_atonexit(void (*)());
+void atexit_HoursToRespawnCellMult_DO();
+
+void init_HoursToRespawnCellMult_DO()
+{
+    BGSDefaultObject_ctor(HoursToRespawnCellMult_DO, "HoursToRespawnCellMult_DO", 0xb, "Global multiplier for the iHoursToRespawnCell GameSetting");
+    atexit_atonexit(atexit_HoursToRespawnCellMult_DO);
+}
+}   // namespace ns_init_HoursToRespawnCellMult_DO
+
+// @f4 0x1429cc460
+namespace ns_init_SetLowestLock {
+extern int SetLowestLock_uiLockCount;
+
+void init_SetLowestLock()
+{
+    SetLowestLock_uiLockCount = 0;
+}
+}   // namespace ns_init_SetLowestLock
+
+// @f4 0x1429cc470
+namespace ns_init_Skip3DLoadOnVertibird_DO {
+extern unsigned char Skip3DLoadOnVertibird_DO[];
+void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
+void atexit_atonexit(void (*)());
+void atexit_Skip3DLoadOnVertibird_DO();
+
+void init_Skip3DLoadOnVertibird_DO()
+{
+    BGSDefaultObject_ctor(Skip3DLoadOnVertibird_DO, "Skip3DLoadOnVertibird", 4, "Put this keyword on an object to have it skip 3D load during vertibird flights.");
+    atexit_atonexit(atexit_Skip3DLoadOnVertibird_DO);
+}
+}   // namespace ns_init_Skip3DLoadOnVertibird_DO
+
+// @f4 0x1429cc630
+namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectCELL {
+extern float fHk2BSScaleSC_TESObjectCELL;
+extern float fBS2HkScaleSC_TESObjectCELL;
+
+void init_bhkConvert_fBS2HkScaleSC_TESObjectCELL()
+{
+    fBS2HkScaleSC_TESObjectCELL = 1.0f / fHk2BSScaleSC_TESObjectCELL;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectCELL
+
+// @f4 0x1429cc6c0
+namespace ns_init_HavokWorldProps_fIntHavokWorldSizeSC {
+extern float fHk2BSScaleSC_TESObjectCELL;
+extern float real_454b2000;
+extern float fIntHavokWorldSizeSC;
+
+void init_HavokWorldProps_fIntHavokWorldSizeSC()
+{
+	fIntHavokWorldSizeSC = real_454b2000 * fHk2BSScaleSC_TESObjectCELL;
+}
+}   // namespace ns_init_HavokWorldProps_fIntHavokWorldSizeSC
+
+// @f4 0x1429cc6e0
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectCELL {
+extern float DEG_15_TESObjectCELL;
+extern float fMaxAngleToConsiderForwardC_TESObjectCELL;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectCELL()
+{
+    fMaxAngleToConsiderForwardC_TESObjectCELL = DEG_15_TESObjectCELL;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectCELL
+
+// @f4 0x1429cc700
+namespace ns_init_Movement_Constants_fSmallAngleS_TESObjectCELL {
+extern float DEG_1_TESObjectCELL;
+extern float fSmallAngleS_TESObjectCELL;
+
+void init_Movement_Constants_fSmallAngleS_TESObjectCELL()
+{
+    fSmallAngleS_TESObjectCELL = DEG_1_TESObjectCELL;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_TESObjectCELL
+
+// @f4 0x1429cc720
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESObjectCELL {
+extern float DEG_1_TESObjectCELL;
+extern float fSmallAngleSpeedS_TESObjectCELL;
+
+void init_Movement_Constants_fSmallAngleSpeedS_TESObjectCELL()
+{
+    fSmallAngleSpeedS_TESObjectCELL = DEG_1_TESObjectCELL;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESObjectCELL
+
+// @f4 0x1429cc930
+namespace ns_init_pDrawName {
+class BSFixedString;
+
+extern BSFixedString pDrawName;
+extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
+extern void atexit_pDrawName();
+extern int atexit_atonexit(void (*cleanup)());
+
+void init_pDrawName()
+{
+    BSFixedString_ctor_char(&pDrawName, "MaxHeightNode");
+    atexit_atonexit(atexit_pDrawName);
+}
+}   // namespace ns_init_pDrawName
+
+// @f4 0x1429cc960
+namespace ns_init_pMaxHeightPath {
+extern unsigned char pMaxHeightPath[];
+void BSFixedString_ctor_char(void*, const char*);
+void atexit_atonexit(void (*)());
+void atexit_pMaxHeightPath();
+
+void init_pMaxHeightPath()
+{
+    BSFixedString_ctor_char(pMaxHeightPath, "Data\\MaxHeights");
+    atexit_atonexit(atexit_pMaxHeightPath);
+}
+}   // namespace ns_init_pMaxHeightPath
+
+// @f4 0x1429cc990
+namespace ns_init_pVisDataPath {
+extern unsigned char pVisDataPath[];
+void BSFixedString_ctor_char(void*, const char*);
+void atexit_atonexit(void (*)());
+void atexit_pVisDataPath();
+
+void init_pVisDataPath()
+{
+    BSFixedString_ctor_char(pVisDataPath, "Data\\Vis");
+    atexit_atonexit(atexit_pVisDataPath);
+}
+}   // namespace ns_init_pVisDataPath
+
+// @f4 0x1429cc9c0
+namespace ns_init_sCellFactory {
+extern unsigned char sCellFactory[];
+void IFormFactory_RegisterFormFactory(unsigned char, void*);
+void atexit_atonexit(void (*)());
+void atexit_sCellFactory();
+
+void init_sCellFactory()
+{
+    IFormFactory_RegisterFormFactory(0x3f, sCellFactory);
+    atexit_atonexit(atexit_sCellFactory);
+}
+}   // namespace ns_init_sCellFactory
+
+// @f4 0x1429ccb10
+namespace ns_init_bhkConvert_vBS2HkScaleSC_TESObjectCELL {
+extern "C" float fBS2HkScaleSC_TESObjectCELL;
+extern "C" float vBS2HkScaleSC_TESObjectCELL;
+extern "C" float vBS2HkScaleSC_m128_f32_1_TESObjectCELL;
+extern "C" float vBS2HkScaleSC_m128_f32_2_TESObjectCELL;
+
+// src: reasoned name - copies the source float into the three component globals.
+void init_bhkConvert_vBS2HkScaleSC_TESObjectCELL()
+{
+    float v = fBS2HkScaleSC_TESObjectCELL;
+    vBS2HkScaleSC_TESObjectCELL = v;
+    vBS2HkScaleSC_m128_f32_1_TESObjectCELL = v;
+    vBS2HkScaleSC_m128_f32_2_TESObjectCELL = v;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESObjectCELL
+
+// @f4 0x1429ccb40
+namespace ns_init_bhkConvert_vHk2BSScaleSC_TESObjectCELL {
+extern "C" float fHk2BSScaleSC_TESObjectCELL;
+extern "C" float vHk2BSScaleSC_TESObjectCELL;
+extern "C" float vHk2BSScaleSC_m128_f32_1_TESObjectCELL;
+extern "C" float vHk2BSScaleSC_m128_f32_2_TESObjectCELL;
+
+// src: reasoned name - copies the source float into the three component globals.
+void init_bhkConvert_vHk2BSScaleSC_TESObjectCELL()
+{
+    float v = fHk2BSScaleSC_TESObjectCELL;
+    vHk2BSScaleSC_TESObjectCELL = v;
+    vHk2BSScaleSC_m128_f32_1_TESObjectCELL = v;
+    vHk2BSScaleSC_m128_f32_2_TESObjectCELL = v;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESObjectCELL
+
+// @f4 0x142b68fa0
+namespace ns_atexit_TESObjectCELL_AutoWaterListLock {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_TESObjectCELL_AutoWaterListLock()
+{
+}
+}   // namespace ns_atexit_TESObjectCELL_AutoWaterListLock
+
+// @f4 0x142b68fb0
+namespace ns_atexit_TESObjectCELL_AutoWaterReflectList {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char TESObjectCELL_AutoWaterReflectList;
+void BSSimpleList_dtor(void *object);
+
+void atexit_TESObjectCELL_AutoWaterReflectList() { BSSimpleList_dtor(&TESObjectCELL_AutoWaterReflectList); }
+}   // namespace ns_atexit_TESObjectCELL_AutoWaterReflectList
+
+// @f4 0x142b68fc0
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL {
+struct NiRefObj {
+    virtual ~NiRefObj();
+    virtual void DeleteThis();
+    long refCount;
+};
+
+struct NiPtrElem {
+    NiRefObj* ptr;
+    uint64_t unk08;
+};
+
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+
+// src: reasoned name (atexit NiPointer array destructor)
+void DestroyNiPtrArray() {
+    int i = 0x1fffff;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    for (; i >= 0; --i) {
+        --p;
+        NiRefObj* obj = p->ptr;
+        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
+            obj->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL
+
+// @f4 0x142b69020
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectCELL {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectCELL()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectCELL
+
+// @f4 0x142b69030
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectCELL {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectCELL()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectCELL
+
+// @f4 0x142b69040
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectCELL {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectCELL()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectCELL
+
+// @f4 0x142b69050
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectCELL {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectCELL()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectCELL
+
+// @f4 0x142b69060
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectCELL {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectCELL()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectCELL
+
+// @f4 0x142b69070
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESObjectCELL {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESObjectCELL()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESObjectCELL
+
+// @f4 0x142b69080
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectCELL {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectCELL()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectCELL
+
+// @f4 0x142b69090
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectCELL {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectCELL()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectCELL
+
+// @f4 0x142b690a0
+namespace ns_atexit_TESObjectCELL_fSeenDataUpdateRadius {
+extern "C" void SettingT_GameSettingCollection_InitCollection();
+extern "C" void Setting_dtor(void *setting);
+extern "C" char SettingT_GameSettingCollection_vftable;
+
+struct SettingCollection
+{
+    virtual void v0();
+    virtual void v1();
+    virtual void Remove(void *setting);
+};
+extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
+
+// src: STRING "fSeenDataUpdateRadius" - the setting object's key; resets its vptr, removes it from its collection
+// and tail-calls the setting destructor.
+extern "C" void *TESObjectCELL_fSeenDataUpdateRadius;
+
+void SettingDestructor_fSeenDataUpdateRadius()
+{
+    TESObjectCELL_fSeenDataUpdateRadius = &SettingT_GameSettingCollection_vftable;
+
+    SettingT_GameSettingCollection_InitCollection();
+    SettingT_GameSettingCollection_pCollection->Remove(&TESObjectCELL_fSeenDataUpdateRadius);
+
+    Setting_dtor(&TESObjectCELL_fSeenDataUpdateRadius);
+}
+}   // namespace ns_atexit_TESObjectCELL_fSeenDataUpdateRadius
+
+// @f4 0x142b690e0
+namespace ns_atexit_TESObjectCELL_fSkyCellRefProcessDistanceMult {
+extern "C" void SettingT_GameSettingCollection_InitCollection();
+extern "C" void Setting_dtor(void *setting);
+extern "C" char SettingT_GameSettingCollection_vftable;
+
+struct SettingCollection
+{
+    virtual void v0();
+    virtual void v1();
+    virtual void Remove(void *setting);
+};
+extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
+
+// src: STRING "fSkyCellRefProcessDistanceMult" - the setting object's key; resets its vptr, removes it from its collection
+// and tail-calls the setting destructor.
+extern "C" void *TESObjectCELL_fSkyCellRefProcessDistanceMult;
+
+void SettingDestructor_fSkyCellRefProcessDistanceMult()
+{
+    TESObjectCELL_fSkyCellRefProcessDistanceMult = &SettingT_GameSettingCollection_vftable;
+
+    SettingT_GameSettingCollection_InitCollection();
+    SettingT_GameSettingCollection_pCollection->Remove(&TESObjectCELL_fSkyCellRefProcessDistanceMult);
+
+    Setting_dtor(&TESObjectCELL_fSkyCellRefProcessDistanceMult);
+}
+}   // namespace ns_atexit_TESObjectCELL_fSkyCellRefProcessDistanceMult
+
+// @f4 0x142b69120
+namespace ns_atexit_TESObjectCELL_iHoursToClearCorpses {
+extern "C" void SettingT_GameSettingCollection_InitCollection();
+extern "C" void Setting_dtor(void *setting);
+extern "C" char SettingT_GameSettingCollection_vftable;
+
+struct SettingCollection
+{
+    virtual void v0();
+    virtual void v1();
+    virtual void Remove(void *setting);
+};
+extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
+
+// src: STRING "iHoursToClearCorpses" - the setting object's key; resets its vptr, removes it from its collection
+// and tail-calls the setting destructor.
+extern "C" void *TESObjectCELL_iHoursToClearCorpses;
+
+void SettingDestructor_iHoursToClearCorpses()
+{
+    TESObjectCELL_iHoursToClearCorpses = &SettingT_GameSettingCollection_vftable;
+
+    SettingT_GameSettingCollection_InitCollection();
+    SettingT_GameSettingCollection_pCollection->Remove(&TESObjectCELL_iHoursToClearCorpses);
+
+    Setting_dtor(&TESObjectCELL_iHoursToClearCorpses);
+}
+}   // namespace ns_atexit_TESObjectCELL_iHoursToClearCorpses
+
+// @f4 0x142b69160
+namespace ns_atexit_TESObjectCELL_iHoursToRespawnCell {
+extern "C" void SettingT_GameSettingCollection_InitCollection();
+extern "C" void Setting_dtor(void *setting);
+extern "C" char SettingT_GameSettingCollection_vftable;
+
+struct SettingCollection
+{
+    virtual void v0();
+    virtual void v1();
+    virtual void Remove(void *setting);
+};
+extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
+
+// src: STRING "iHoursToRespawnCell" - the setting object's key; resets its vptr, removes it from its collection
+// and tail-calls the setting destructor.
+extern "C" void *TESObjectCELL_iHoursToRespawnCell;
+
+void SettingDestructor_iHoursToRespawnCell()
+{
+    TESObjectCELL_iHoursToRespawnCell = &SettingT_GameSettingCollection_vftable;
+
+    SettingT_GameSettingCollection_InitCollection();
+    SettingT_GameSettingCollection_pCollection->Remove(&TESObjectCELL_iHoursToRespawnCell);
+
+    Setting_dtor(&TESObjectCELL_iHoursToRespawnCell);
+}
+}   // namespace ns_atexit_TESObjectCELL_iHoursToRespawnCell
+
+// @f4 0x142b691a0
+namespace ns_atexit_TESObjectCELL_iHoursToRespawnCellCleared {
+extern "C" void SettingT_GameSettingCollection_InitCollection();
+extern "C" void Setting_dtor(void *setting);
+extern "C" char SettingT_GameSettingCollection_vftable;
+
+struct SettingCollection
+{
+    virtual void v0();
+    virtual void v1();
+    virtual void Remove(void *setting);
+};
+extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
+
+// src: STRING "iHoursToRespawnCellCleared" - the setting object's key; resets its vptr, removes it from its collection
+// and tail-calls the setting destructor.
+extern "C" void *TESObjectCELL_iHoursToRespawnCellCleared;
+
+void SettingDestructor_iHoursToRespawnCellCleared()
+{
+    TESObjectCELL_iHoursToRespawnCellCleared = &SettingT_GameSettingCollection_vftable;
+
+    SettingT_GameSettingCollection_InitCollection();
+    SettingT_GameSettingCollection_pCollection->Remove(&TESObjectCELL_iHoursToRespawnCellCleared);
+
+    Setting_dtor(&TESObjectCELL_iHoursToRespawnCellCleared);
+}
+}   // namespace ns_atexit_TESObjectCELL_iHoursToRespawnCellCleared
+
+// @f4 0x142b691e0
+namespace ns_atexit_TESObjectCELL_sDefaultCellName {
+extern "C" void SettingT_GameSettingCollection_InitCollection();
+extern "C" void Setting_dtor(void *setting);
+extern "C" char SettingT_GameSettingCollection_vftable;
+
+struct SettingCollection
+{
+    virtual void v0();
+    virtual void v1();
+    virtual void Remove(void *setting);
+};
+extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
+
+// src: STRING "sDefaultCellName" - the setting object's key; resets its vptr, removes it from its collection
+// and tail-calls the setting destructor.
+extern "C" void *TESObjectCELL_sDefaultCellName;
+
+void SettingDestructor_sDefaultCellName()
+{
+    TESObjectCELL_sDefaultCellName = &SettingT_GameSettingCollection_vftable;
+
+    SettingT_GameSettingCollection_InitCollection();
+    SettingT_GameSettingCollection_pCollection->Remove(&TESObjectCELL_sDefaultCellName);
+
+    Setting_dtor(&TESObjectCELL_sDefaultCellName);
+}
+}   // namespace ns_atexit_TESObjectCELL_sDefaultCellName
+
+// @f4 0x142b69220
+namespace ns_atexit_TESObjectCELL_sDefaultInteriorCubeMapName {
+extern "C" void SettingT_GameSettingCollection_InitCollection();
+extern "C" void Setting_dtor(void *setting);
+extern "C" char SettingT_GameSettingCollection_vftable;
+
+struct SettingCollection
+{
+    virtual void v0();
+    virtual void v1();
+    virtual void Remove(void *setting);
+};
+extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
+
+// src: STRING "sDefaultCubeMap" - the setting object's key; resets its vptr, removes it from its collection
+// and tail-calls the setting destructor.
+extern "C" void *TESObjectCELL_sDefaultInteriorCubeMapName;
+
+void SettingDestructor_sDefaultCubeMap()
+{
+    TESObjectCELL_sDefaultInteriorCubeMapName = &SettingT_GameSettingCollection_vftable;
+
+    SettingT_GameSettingCollection_InitCollection();
+    SettingT_GameSettingCollection_pCollection->Remove(&TESObjectCELL_sDefaultInteriorCubeMapName);
+
+    Setting_dtor(&TESObjectCELL_sDefaultInteriorCubeMapName);
+}
+}   // namespace ns_atexit_TESObjectCELL_sDefaultInteriorCubeMapName
+
+// @f4 0x142b69260
+namespace ns_atexit_CELLJobs_AnimatedRefJobDataA {
+struct Object;
+struct Object2;
 
 struct Object
 {
-	char pad00[0x38];
-	Member38_Object k38;
+    Object2* m0; // +0x0
 };
 
-struct Local8
+struct Object2
 {
-	unsigned int u0;
-	char pad04[0x4];
+    virtual void vf0();
+    virtual void vf1();
+    int m8; // +0x8
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(void*, unsigned int, unsigned int);
-void BSTScatterTableKernel_GetAt_TESObjectCELL_5(void*, unsigned __int64, unsigned int, void*, unsigned __int64);
 
-void BGSCombinedCellGeometryDB_Data_GetRootNode(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
+extern int CELLJobs_AnimatedRefJobDataA_iSize;
+extern void* CELLJobs_AnimatedRefJobDataA;
+void BSTArrayBase_dtor(void*);
+void BSTArrayHeapAllocator_Deallocate(void*);
+void BSTArrayHeapAllocator_dtor(void*);
+
+void atexit_CELLJobs_AnimatedRefJobDataA()
 {
-	Member38_Object* t = &apThis->k38;
-	Local8 kLocal8;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&kLocal8, auiArg1, 0);
-	BSTScatterTableKernel_GetAt_TESObjectCELL_5(t, t->u20, kLocal8.u0, &auiArg1, auiArg2);
+    Object* value7 = (Object*)CELLJobs_AnimatedRefJobDataA;
+    if (CELLJobs_AnimatedRefJobDataA != 0)
+    {
+        Object* value6 = (Object*)CELLJobs_AnimatedRefJobDataA;
+        if (CELLJobs_AnimatedRefJobDataA_iSize != 0)
+        {
+            void* value = CELLJobs_AnimatedRefJobDataA;
+            int value2 = CELLJobs_AnimatedRefJobDataA_iSize;
+            Object* cur = (Object*)value;
+            unsigned __int64 cur2 = (unsigned int)value2;
+            do
+            {
+                if (cur->m0 != 0)
+                {
+                    Object2* value5 = cur->m0;
+                    long count0 = _InterlockedDecrement((long*)&cur->m0->m8);
+                    if (count0 == 0)
+                    {
+                        value5->vf1();
+                    }
+                }
+                cur = (Object*)((uint8_t*)cur + 0x18);
+                cur2 = cur2 - 1;
+            } while ((cur2) != 0);
+            value6 = cur;
+        }
+        BSTArrayHeapAllocator_Deallocate(&CELLJobs_AnimatedRefJobDataA);
+        CELLJobs_AnimatedRefJobDataA_iSize = 0;
+        value7 = value6;
+    }
+    BSTArrayBase_dtor(&CELLJobs_AnimatedRefJobDataA_iSize);
+    BSTArrayHeapAllocator_dtor(&CELLJobs_AnimatedRefJobDataA);
 }
-}   // namespace ns_BGSCombinedCellGeometryDB_Data_GetRootNode
+}   // namespace ns_atexit_CELLJobs_AnimatedRefJobDataA
 
-// @f4 0x1403db430
-namespace ns_BSTScatterTableDefaultHashPolicy_NiNode_Hash {
-struct Key;
-struct Context;
+// @f4 0x142b692e0
+namespace ns_atexit_CellDecalApplier {
+extern void* CellDecalApplier;
+extern void* DecalApplier_vftable[];
+extern void* BSTEventSink_TESCellReadyToApplyDecalsEvent_vftable[];
+void TESObjectREFR_Events_UnregisterForCellReadyToApplyDecals(void* apThis);
 
-// A 32-bit handle.  src: reasoned name
-struct Handle {
-    uint32_t value;
+void atexit_CellDecalApplier()
+{
+	CellDecalApplier = DecalApplier_vftable;
+	TESObjectREFR_Events_UnregisterForCellReadyToApplyDecals(&CellDecalApplier);
+	CellDecalApplier = BSTEventSink_TESCellReadyToApplyDecalsEvent_vftable;
+}
+}   // namespace ns_atexit_CellDecalApplier
+
+// @f4 0x142b69320
+namespace ns_atexit_EMSystemTurfLink_DO {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char EMSystemTurfLink_DO;
+void BGSDefaultObject_dtor(void *object);
+
+void atexit_EMSystemTurfLink_DO() { BGSDefaultObject_dtor(&EMSystemTurfLink_DO); }
+}   // namespace ns_atexit_EMSystemTurfLink_DO
+
+// @f4 0x142b69330
+namespace ns_atexit_HoursToRespawnCellClearedMult_DO {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char HoursToRespawnCellClearedMult_DO;
+void BGSDefaultObject_dtor(void *object);
+
+void atexit_HoursToRespawnCellClearedMult_DO() { BGSDefaultObject_dtor(&HoursToRespawnCellClearedMult_DO); }
+}   // namespace ns_atexit_HoursToRespawnCellClearedMult_DO
+
+// @f4 0x142b69340
+namespace ns_atexit_HoursToRespawnCellMult_DO {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char HoursToRespawnCellMult_DO;
+void BGSDefaultObject_dtor(void *object);
+
+void atexit_HoursToRespawnCellMult_DO() { BGSDefaultObject_dtor(&HoursToRespawnCellMult_DO); }
+}   // namespace ns_atexit_HoursToRespawnCellMult_DO
+
+// @f4 0x142b69350
+namespace ns_atexit_Skip3DLoadOnVertibird_DO {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char Skip3DLoadOnVertibird_DO;
+void BGSDefaultObject_dtor(void *object);
+
+void atexit_Skip3DLoadOnVertibird_DO() { BGSDefaultObject_dtor(&Skip3DLoadOnVertibird_DO); }
+}   // namespace ns_atexit_Skip3DLoadOnVertibird_DO
+
+// @f4 0x142b69460
+namespace ns_atexit_TESObjectCELL_EnumReferencesCloseToPointFromInterior_checkedcells {
+struct Node {
+    Node* next;
+    uint64_t unk08;
+    void* unk10;
 };
-
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(Handle* handle, Key* key, int flags);
-
-// Returns the handle for the key.
-uint32_t BSTScatterTableDefaultHashPolicy_NiNode_Hash(Context* context, Key** key)
-{
-    Handle handle;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&handle, *key, 0);
-    return handle.value;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_NiNode_Hash
-
-// @f4 0x1403db450
-namespace ns_BSTScatterTableDefaultHashPolicy_bhkPhysicsSystem_Hash {
-struct Key;
-struct Context;
-
-// A 32-bit handle.  src: reasoned name
-struct Handle {
-    uint32_t value;
-};
-
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(Handle* handle, Key* key, int flags);
-
-// Returns the handle for the key.
-uint32_t BSTScatterTableDefaultHashPolicy_bhkPhysicsSystem_Hash(Context* context, Key** key)
-{
-    Handle handle;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&handle, *key, 0);
-    return handle.value;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_bhkPhysicsSystem_Hash
-
-// @f4 0x1403db470
-namespace ns_BSTScatterTableDefaultHashPolicy_Hash_TESObjectCELL {
-struct Key;
-struct Context;
-
-// A 32-bit handle.  src: reasoned name
-struct Handle {
-    uint32_t value;
-};
-
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(Handle* handle, Key* key, int flags);
-
-// Returns the handle for the key.
-uint32_t BSTScatterTableDefaultHashPolicy_Hash_TESObjectCELL(Context* context, Key** key)
-{
-    Handle handle;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&handle, *key, 0);
-    return handle.value;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_Hash_TESObjectCELL
-
-// @f4 0x1403db5d0
-namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_InitialReserve {
-struct DispatchView { const void* dispatch; void* receiver; };
-extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
-
-void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_InitialReserve(void* self, uint32_t index)
-{
-    DispatchView view = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, index, 8);
-}
-}   // namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_InitialReserve
-
-// @f4 0x1403db720
-namespace ns_NiMatrix3_MakeXRotation {
-namespace DirectX {
-void XMScalarSinCos(float* pSin, float* pCos, float Value);
-}
-
-extern "C" const __m128 DirectX_g_XMIdentityR0;
-extern "C" const __m128 DirectX_g_XMNegateY;
-
-struct XMMATRIX3_ { __m128 r[3]; };
-struct XMMATRIX_ { __m128 r[4]; };
-extern "C" const __m128 DirectX_g_XMMaskX;
-
-inline XMMATRIX_ XMMatrixRotationX_(float Angle)
-{
-    float fSinAngle;
-    float fCosAngle;
-    DirectX::XMScalarSinCos(&fSinAngle, &fCosAngle, Angle);
-
-    __m128 vSin = _mm_set_ss(fSinAngle);
-    __m128 vCos = _mm_set_ss(fCosAngle);
-    vCos = _mm_shuffle_ps(vCos, vSin, _MM_SHUFFLE(3, 0, 0, 3));
-    XMMATRIX_ M;
-    M.r[0] = DirectX_g_XMIdentityR0;
-    M.r[1] = vCos;
-    vCos = _mm_shuffle_ps(vCos, vCos, _MM_SHUFFLE(3, 1, 2, 0));
-    vCos = _mm_mul_ps(vCos, DirectX_g_XMNegateY);
-    M.r[2] = vCos;
-    M.r[3] = DirectX_g_XMMaskX;
-    return M;
-}
-
-class NiPoint4 {
-public:
-    __m128 m_kVector;
-};
-
-class NiMatrix3 {
-public:
-    void MakeXRotation(float fAngle);
-    NiPoint4 m_pEntry[3];
-};
-
-// src: PC_PDB_2019 0x1403db720
-void NiMatrix3::MakeXRotation(float fAngle)
-{
-    XMMATRIX_ kRot = XMMatrixRotationX_(-fAngle);
-    *(XMMATRIX3_*)this = *(XMMATRIX3_*)&kRot;
-}
-}   // namespace ns_NiMatrix3_MakeXRotation
-
-// @f4 0x1403db790
-namespace ns_BSTArray_MoveItems_TESObjectCELL {
-struct LOADED_CELL_DATA_AnimatedRefObject;  // LOADED_CELL_DATA::AnimatedRefObject
-
-// BSTArray<LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>
-struct LOADED_CELL_DATA_AnimatedRefObjectArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void LOADED_CELL_DATA_AnimatedRefObjectArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(LOADED_CELL_DATA::AnimatedRefObject) */);
-}
-}   // namespace ns_BSTArray_MoveItems_TESObjectCELL
-
-// @f4 0x1403db7c0
-namespace ns_BSTArray_MoveItems_TESObjectCELL_2 {
-struct Array
-{
-	BSTArrayHeapAllocator kAlloc;
-	BSTArrayBase kBase;
-};
-
-void BSTArray_MoveItems_TESObjectCELL(char* apThis, uint32_t auiDest, uint32_t auiSource, uint32_t auiCount)
-{
-	Array* pArray = reinterpret_cast<Array*>(apThis + 8);
-	pArray->kBase.MoveItems(pArray->kAlloc.data, auiDest, auiSource, auiCount, 0x10);
-}
-}   // namespace ns_BSTArray_MoveItems_TESObjectCELL_2
-
-// @f4 0x1403db7f0
-namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_MoveItems {
-struct NiPointerTESObjectREFR;  // NiPointer<TESObjectREFR>
-
-// BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>
-struct NiPointerTESObjectREFRArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void NiPointerTESObjectREFRArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(NiPointer<TESObjectREFR>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_MoveItems
-
-// @f4 0x1403db820
-namespace ns_BSTBTreePolicy_MoveToNode_TESObjectCELL {
-void BSTBTreePolicy_MoveToNode_TESObjectCELL(int64_t argument1,uint32_t argument2,int64_t argument3,uint64_t argument4,uint32_t argument5)
-
-{
-
-  if (argument5 != 0) {
-
-    memcpy_s((void*)((uint64_t)argument2 * 0x10 + argument1), (size_t)((uint64_t)argument5 << 4), (const void*)((argument4 & 0xffffffff) * 0x10 + argument3), (size_t)((uint64_t)argument5 << 4));
-
-    memcpy_s((void*)(argument1 + ((uint64_t)argument2 + 0x15) * 8), (size_t)((uint64_t)argument5 * 8), (const void*)((argument4 & 0xffffffff) * 8 + 0xa8 + argument3), (size_t)((uint64_t)argument5 * 8));
-
-  }
-
-  return;
-
-}
-}   // namespace ns_BSTBTreePolicy_MoveToNode_TESObjectCELL
-
-// @f4 0x1403db8c0
-namespace ns_NiTPointerListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_NewItem {
-class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
+extern int32_t MemoryManager_Instance_uiinitFence;
+extern Node* checkedcells;
+extern void* checkedcells_m_pkTail;
+extern uint32_t checkedcells_at_10;
 
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 
-void* NiTPointerListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_NewItem()
+void atexit_TESObjectCELL_EnumReferencesCloseToPointFromInterior_checkedcells()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 24, 0, false);
-}
-}   // namespace ns_NiTPointerListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_NewItem
-
-// @f4 0x1403db900
-namespace ns_BSTBTreePolicy_NewNode_TESObjectCELL {
-struct FreeNode;
-
-void* BSTObjectArenaScrapAlloc_Allocate(void* allocator, uint32_t size);
-
-struct FreeNode
-{
-    uint8_t unk00[0xA0];
-    FreeNode* next;
-    uint8_t unk00A8[0x50];
-    uint32_t unk0F8;
-};
-
-struct NodePool
-{
-    uint8_t unk00[0x0C];
-    uint32_t allocatedCount;
-    uint8_t unk10[0x08];
-    FreeNode* freeList;
-};
-
-FreeNode* BSTBTreePolicy_NewNode_TESObjectCELL(NodePool* pool)
-{
-    FreeNode* node = pool->freeList;
-
-    if (node != 0)
+    Node* next = checkedcells;
+    while (next != 0)
     {
-        pool->freeList = node->next;
+        Node* node = next;
+        next = next->next;
+        node->unk10 = 0;
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(node, false);
     }
-    else
-    {
-        node = (FreeNode*)BSTObjectArenaScrapAlloc_Allocate(pool, 0x100);
-        pool->allocatedCount += 10;
-    }
-
-    node->next = 0;
-    node->unk0F8 = 0;
-    return node;
+    checkedcells_at_10 = 0;
+    checkedcells = 0;
+    checkedcells_m_pkTail = 0;
 }
-}   // namespace ns_BSTBTreePolicy_NewNode_TESObjectCELL
+}   // namespace ns_atexit_TESObjectCELL_EnumReferencesCloseToPointFromInterior_checkedcells
 
-// @f4 0x1403db950
-namespace ns_BSTScatterTableKernel_NoOpFunctor_TESObjectCELL {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_TESObjectCELL()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESObjectCELL
+// @f4 0x142b694f0
+namespace ns_atexit_TESObjectCELL_Load3D_dynamicNode {
+// Same code as 0x142a62da0 (matched). Original name unknown.
 
-// @f4 0x1403db960
-namespace ns_BSTScatterTableKernel_NoOpFunctor_NiNode_TESObjectREFR {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_NiNode_TESObjectREFR()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiNode_TESObjectREFR
+extern char dynamicNode;
+void BSFixedString_dtor(void *object);
 
-// @f4 0x1403db970
-namespace ns_BSTScatterTableKernel_NoOpFunctor_bhkPhysicsSystem_bhkPhysicsSystem {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_bhkPhysicsSystem_bhkPhysicsSystem()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_bhkPhysicsSystem_bhkPhysicsSystem
+void atexit_TESObjectCELL_Load3D_dynamicNode() { BSFixedString_dtor(&dynamicNode); }
+}   // namespace ns_atexit_TESObjectCELL_Load3D_dynamicNode
 
-// @f4 0x1403db980
-namespace ns_BSTScatterTableKernel_NoOpFunctor_TESObjectCELL_2 {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_TESObjectCELL_2()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESObjectCELL_2
+// @f4 0x142b69680
+namespace ns_atexit_CELLJobs_PostRenderUpdateJob_maxStrC {
+// Same code as 0x142a62da0 (matched). Original name unknown.
 
-// @f4 0x1403db990
-namespace ns_BSTScatterTableKernel_NoOpFunctor_TESObjectCELL_3 {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_TESObjectCELL_3()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESObjectCELL_3
+extern char maxStrC;
+void BSFixedString_dtor(void *object);
 
-// @f4 0x1403db9a0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_TESObjectCELL_4 {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_TESObjectCELL_4()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESObjectCELL_4
+void atexit_CELLJobs_PostRenderUpdateJob_maxStrC() { BSFixedString_dtor(&maxStrC); }
+}   // namespace ns_atexit_CELLJobs_PostRenderUpdateJob_maxStrC
 
-// @f4 0x1403db9b0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_TESObjectCELL_5 {
-void BSTScatterTableKernel_NoOpFunctor_TESObjectCELL_5()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESObjectCELL_5
+// @f4 0x142b69690
+namespace ns_atexit_CELLJobs_PostRenderUpdateJob_minStrC {
+// Same code as 0x142a62da0 (matched). Original name unknown.
 
-// @f4 0x1403db9c0
-namespace ns_BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_64_PageEnd {
-void* BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_64_PageEnd(void* rcx)
-{
-    return (void*)((uintptr_t)rcx + 0x200);
-}
-}   // namespace ns_BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_64_PageEnd
+extern char minStrC;
+void BSFixedString_dtor(void *object);
 
-// @f4 0x1403db9d0
-namespace ns_BSTObjectArena_CollectedObjectData_BSTObjectArenaScrapAlloc_64_PageEnd {
-struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_CollectedObjectData_BSTObjectArenaScrapAlloc_64_PageEnd(Obj* self) { return (Obj*)((char*)self + 0x3000); }
-}   // namespace ns_BSTObjectArena_CollectedObjectData_BSTObjectArenaScrapAlloc_64_PageEnd
+void atexit_CELLJobs_PostRenderUpdateJob_minStrC() { BSFixedString_dtor(&minStrC); }
+}   // namespace ns_atexit_CELLJobs_PostRenderUpdateJob_minStrC
 
-// @f4 0x1403db9e0
-namespace ns_BSTObjectArena_hknpBodyCinfo_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd {
-struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_hknpBodyCinfo_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd(Obj* self) { return (Obj*)((char*)self + 0xc00); }
-}   // namespace ns_BSTObjectArena_hknpBodyCinfo_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd
+// @f4 0x142b696a0
+namespace ns_atexit_pDrawName {
+// Same code as 0x142a62da0 (matched). Original name unknown.
 
-// @f4 0x1403db9f0
-namespace ns_BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_64_PageEnd {
-void* BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_64_PageEnd(void* rcx)
-{
-    return (void*)((uintptr_t)rcx + 0x200);
-}
-}   // namespace ns_BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_64_PageEnd
+extern char pDrawName;
+void BSFixedString_dtor(void *object);
 
-// @f4 0x1403dba00
-namespace ns_BSTObjectArena_PageEnd_TESObjectCELL {
-void* BSTObjectArena_PageEnd_TESObjectCELL(void* rcx)
-{
-    return (void*)((uintptr_t)rcx + 0x100);
-}
-}   // namespace ns_BSTObjectArena_PageEnd_TESObjectCELL
+void atexit_pDrawName() { BSFixedString_dtor(&pDrawName); }
+}   // namespace ns_atexit_pDrawName
 
-// @f4 0x1403dba10
-namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_PageEnd {
-void* BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_PageEnd(void* rcx)
-{
-    return (void*)((uintptr_t)rcx + 0x100);
-}
-}   // namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_PageEnd
+// @f4 0x142b696b0
+namespace ns_atexit_pMaxHeightPath {
+// Same code as 0x142a62da0 (matched). Original name unknown.
 
-// @f4 0x1403dba20
-namespace ns_BSTObjectArena_PageEnd_TESObjectCELL_2 {
-void* BSTObjectArena_PageEnd_TESObjectCELL_2(void* rcx)
-{
-    return (void*)((uintptr_t)rcx + 0x100);
-}
-}   // namespace ns_BSTObjectArena_PageEnd_TESObjectCELL_2
+extern char pMaxHeightPath;
+void BSFixedString_dtor(void *object);
 
-// @f4 0x1403dba30
-namespace ns_BSTObjectArena_PageEnd_TESObjectCELL_3 {
-void* BSTObjectArena_PageEnd_TESObjectCELL_3(void* rcx)
-{
-    return (void*)((uintptr_t)rcx + 0x200);
-}
-}   // namespace ns_BSTObjectArena_PageEnd_TESObjectCELL_3
+void atexit_pMaxHeightPath() { BSFixedString_dtor(&pMaxHeightPath); }
+}   // namespace ns_atexit_pMaxHeightPath
 
-// @f4 0x1403dba40
-namespace ns_BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_64_PageEndT {
-void* BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_64_PageEndT(void* rcx)
-{
-    return (void*)((uintptr_t)rcx + 0x200);
-}
-}   // namespace ns_BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_64_PageEndT
+// @f4 0x142b696c0
+namespace ns_atexit_pVisDataPath {
+// Same code as 0x142a62da0 (matched). Original name unknown.
 
-// @f4 0x1403dba50
-namespace ns_BSTObjectArena_PageEndT_TESObjectCELL {
-struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEndT_TESObjectCELL(Obj* self) { return (Obj*)((char*)self + 0xc00); }
-}   // namespace ns_BSTObjectArena_PageEndT_TESObjectCELL
+extern char pVisDataPath;
+void BSFixedString_dtor(void *object);
 
-// @f4 0x1403dba60
-namespace ns_BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_64_PageEndT {
-void* BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_64_PageEndT(void* rcx)
-{
-    return (void*)((uintptr_t)rcx + 0x200);
-}
-}   // namespace ns_BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_64_PageEndT
-
-// @f4 0x1403dba70
-namespace ns_BSTObjectArena_PageEndT_TESObjectCELL_2 {
-void* BSTObjectArena_PageEndT_TESObjectCELL_2(void* rcx)
-{
-    return (void*)((uintptr_t)rcx + 0x100);
-}
-}   // namespace ns_BSTObjectArena_PageEndT_TESObjectCELL_2
-
-// @f4 0x1403dba80
-namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_PageEndT {
-void* BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_PageEndT(void* rcx)
-{
-    return (void*)((uintptr_t)rcx + 0x100);
-}
-}   // namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_PageEndT
-
-// @f4 0x1403dba90
-namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_PageEndT {
-void* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_PageEndT(void* rcx)
-{
-    return (void*)((uintptr_t)rcx + 0x100);
-}
-}   // namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_PageEndT
-
-// @f4 0x1403dbaa0
-namespace ns_BSTObjectArena_PageEndT_TESObjectCELL_3 {
-void* BSTObjectArena_PageEndT_TESObjectCELL_3(void* rcx)
-{
-    return (void*)((uintptr_t)rcx + 0x100);
-}
-}   // namespace ns_BSTObjectArena_PageEndT_TESObjectCELL_3
-
-// @f4 0x1403dbab0
-namespace ns_BSTObjectArena_PageEndT_TESObjectCELL_4 {
-void* BSTObjectArena_PageEndT_TESObjectCELL_4(void* rcx)
-{
-    return (void*)((uintptr_t)rcx + 0x200);
-}
-}   // namespace ns_BSTObjectArena_PageEndT_TESObjectCELL_4
-
-// @f4 0x1403dbac0
-namespace ns_DecalApplier_ProcessEvent {
-extern "C" {
-    void TESObjectCELL_UpdateAllDecals(void* param);
-}
-
-int32_t DecalApplier_ProcessEvent(void* param_rcx, void** param_rdx)
-{
-    void* ptr = *param_rdx;
-
-    if (ptr != nullptr)
-    {
-        TESObjectCELL_UpdateAllDecals(ptr);
-        return 0;
-    }
-
-    return 0;
-}
-}   // namespace ns_DecalApplier_ProcessEvent
-
-// @f4 0x1403dbb40
-namespace ns_BSTBTreePolicy_QContainsKeyImpl_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5 {
-struct BTreeNode
-{
-    uint32_t keys[8];
-    BTreeNode* children[9];
-    uint32_t count;
-};
-
-struct BTree
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    BTreeNode* root;
-};
-
-bool BSTBTreePolicy_QContainsKeyImpl_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(BTree* tree, const uint32_t* key)
-{
-    if (tree->root)
-    {
-        BTreeNode* node = tree->root;
-        bool found = false;
-        do
-        {
-            uint32_t count = node->count;
-            uint32_t lo = 0;
-            uint32_t hi = count;
-            if (count)
-            {
-                do
-                {
-                    uint32_t mid = (hi + lo) >> 1;
-                    if (*key <= node->keys[mid])
-                        hi = mid;
-                    else
-                        lo = mid + 1;
-                } while (lo < hi);
-                if (hi < count && node->keys[hi] == *key)
-                {
-                    found = true;
-                    break;
-                }
-            }
-            node = node->children[hi];
-        } while (node);
-        return found;
-    }
-    return false;
-}
-}   // namespace ns_BSTBTreePolicy_QContainsKeyImpl_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5
+void atexit_pVisDataPath() { BSFixedString_dtor(&pVisDataPath); }
+}   // namespace ns_atexit_pVisDataPath

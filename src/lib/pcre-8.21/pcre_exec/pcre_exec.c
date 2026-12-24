@@ -18,11 +18,9 @@
 #define POSIX_MALLOC_THRESHOLD 10
 #define _pcre_default_tables pcre_default_tables
 #define _pcre_is_newline pcre_is_newline
-#define _pcre_try_flipped pcre_try_flipped_2
-#define _pcre_valid_utf8 pcre_valid_utf8_2
+#define _pcre_try_flipped pcre_try_flipped
+#define _pcre_valid_utf8 pcre_valid_utf8
 #define _pcre_was_newline pcre_was_newline
-#define pcre_free pcre_free_2
-#define pcre_malloc pcre_malloc_2
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"

@@ -210,7 +210,7 @@ bool BSNavmeshInfoSearch::Pathfind(BSPathingLockData* apActorLockData,
 }   // namespace ns_BSNavmeshInfoSearch_Pathfind
 
 // @f4 0x1424fc820
-namespace ns_AStarSearch_GetOrCreateAStarNode_BSNavmeshInfoSearch {
+namespace ns_AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch {
 struct Node;
 
 struct Node
@@ -224,11 +224,11 @@ struct Node
     __int64 m30; // +0x30
 };
 
-signed char BSTBTreePolicy_GetAtImpl_BSNavmeshInfoSearch(__int64, __int64, __int64);
-__int64 BSTObjectArena_Reserve_BSNavmeshInfoSearch(__int64);
-void BSTBTreePolicy_SetAtImpl_BSNavmeshInfoSearch_2(__int64, __int64, __int64);
+signed char BSTBTreePolicy_GetAtImpl_BSNavmeshInfo(__int64, __int64, __int64);
+__int64 BSTObjectArena_Reserve_BSNavmeshInfo(__int64);
+void BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch_2(__int64, __int64, __int64);
 
-int AStarSearch_GetOrCreateAStarNode_BSNavmeshInfoSearch(__int64 a0, __int64 a1, float a2, __int64 a3, __int64 a4)
+int AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch(__int64 a0, __int64 a1, float a2, __int64 a3, __int64 a4)
 {
     __int64 v1006;
     __int64 v1007;
@@ -263,12 +263,12 @@ int AStarSearch_GetOrCreateAStarNode_BSNavmeshInfoSearch(__int64 a0, __int64 a1,
     v1010 = (__int64)(v1007);
     v1011 = (__int64)(v1006);
     v1012 = (__int64)((__int64)(a3));
-    v1017 = (unsigned char)BSTBTreePolicy_GetAtImpl_BSNavmeshInfoSearch((__int64)(v1010), (__int64)(v1008), (__int64)(v1011));
+    v1017 = (unsigned char)BSTBTreePolicy_GetAtImpl_BSNavmeshInfo((__int64)(v1010), (__int64)(v1008), (__int64)(v1011));
     if (v1017 != (unsigned char)0) {
         v1026 = (__int64)(*(__int64*)((char*)(v1006)));
         if (!(v1009 < (float)*(float*)((char*)(v1026)))) {
             v1027 = (unsigned int)((int)2);
-            goto L1424fc90a;
+            goto LocalL;
         }
         v1028 = (__int64)(*(__int64*)((char*)(v1026) + 40));
         if (v1028 != (__int64)0) {
@@ -286,11 +286,11 @@ int AStarSearch_GetOrCreateAStarNode_BSNavmeshInfoSearch(__int64 a0, __int64 a1,
         v1033 = (__int64)(*(__int64*)((char*)(v1006)));
         *(float*)((char*)(v1033)) = (float)(v1009);
         v1027 = (unsigned int)((unsigned int)(v1032) + (unsigned int)1);
-        goto L1424fc90a;
+        goto LocalL;
     }
     v1034 = (__int64)(*(__int64*)((char*)(v1012)));
     v1035 = (__int64)(*(__int64*)((char*)(v1012) + 8));
-    v1040 = (__int64)BSTObjectArena_Reserve_BSNavmeshInfoSearch((__int64)(v1034));
+    v1040 = (__int64)BSTObjectArena_Reserve_BSNavmeshInfo((__int64)(v1034));
     v1049 = (unsigned int)((unsigned int)0);
     if (v1040 != (__int64)0) {
         ((Node*)v1040)->m0 = (__int64)(v1049);
@@ -312,34 +312,34 @@ int AStarSearch_GetOrCreateAStarNode_BSNavmeshInfoSearch(__int64 a0, __int64 a1,
     v1054 = (__int64)(v1007);
     *(float*)((char*)(v1053)) = (float)(v1009);
     v1055 = (__int64)((__int64)&a1);
-    BSTBTreePolicy_SetAtImpl_BSNavmeshInfoSearch_2((__int64)(v1054), (__int64)(v1055), (__int64)(v1052));
+    BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch_2((__int64)(v1054), (__int64)(v1055), (__int64)(v1052));
     v1027 = (unsigned int)((unsigned int)(v1049));
-    L1424fc90a:;
+    LocalL:;
     return (int)((int)(v1027));
 }
-}   // namespace ns_AStarSearch_GetOrCreateAStarNode_BSNavmeshInfoSearch
+}   // namespace ns_AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch
 
 // @f4 0x1424fe150
-namespace ns_AStarSearch_BuildPathStep_BSNavmeshInfoSearch {
-struct _1424fe150_Node {
+namespace ns_AStarSearch_BuildPathStep_BSNavmeshInfo {
+struct Node {
     float f00;
     float f04;
     uint8_t pad08[0x18];
-    _1424fe150_Node* parent;
-    _1424fe150_Node** prev;
-    _1424fe150_Node* next;
+    Node* parent;
+    Node** prev;
+    Node* next;
 };
 
-struct _1424fe150_SmallArray {
+struct SmallArray {
     uint32_t capacityFlags;
     uint32_t pad04;
     union {
-        _1424fe150_Node** heapData;
-        _1424fe150_Node* inlineData[22];
+        Node** heapData;
+        Node* inlineData[22];
     };
     uint32_t size;
 
-    _1424fe150_Node** Data() {
+    Node** Data() {
         return (capacityFlags & 0x80000000u) ? inlineData : heapData;
     }
     void Clear() {
@@ -349,27 +349,27 @@ struct _1424fe150_SmallArray {
     }
 };
 
-struct _1424fe150_SearchCtx {
+struct SearchCtx {
     virtual void V0() = 0;
-    virtual void GetNeighbors(_1424fe150_Node* n, _1424fe150_SmallArray* out) = 0;
-    virtual bool IsGoal(_1424fe150_Node* n) = 0;
+    virtual void GetNeighbors(Node* n, SmallArray* out) = 0;
+    virtual bool IsGoal(Node* n) = 0;
 
     uint8_t pad08[0x60];
     uint8_t bucketState68[8];
-    _1424fe150_Node* buckets[20];
-    _1424fe150_Node* bestNode;
-    _1424fe150_Node* curNode;
+    Node* buckets[20];
+    Node* bestNode;
+    Node* curNode;
     uint8_t pad120[0x18];
-    _1424fe150_SmallArray arr;
+    SmallArray arr;
 
     bool AdvanceSearch();
 };
 
-extern "C" void AStarQueue_AddNode(void* ctx, _1424fe150_Node* n);
+extern "C" void AStarQueue_AddNode(void* ctx, Node* n);
 
 // Advances one search step over neighbors and selects the next open node.
 // src: reasoned name
-bool _1424fe150_SearchCtx::AdvanceSearch() {
+bool SearchCtx::AdvanceSearch() {
     if (IsGoal(curNode)) {
         bestNode = curNode;
         curNode = 0;
@@ -378,7 +378,7 @@ bool _1424fe150_SearchCtx::AdvanceSearch() {
     arr.Clear();
     GetNeighbors(curNode, &arr);
     for (uint32_t i = 0; i < arr.size; ++i) {
-        _1424fe150_Node* n = arr.Data()[i];
+        Node* n = arr.Data()[i];
         float f0 = n->f00;
         float f1 = n->f04;
         if (n->prev) {
@@ -389,7 +389,7 @@ bool _1424fe150_SearchCtx::AdvanceSearch() {
         }
         n->prev = 0;
         n->next = 0;
-        _1424fe150_Node* cur = curNode;
+        Node* cur = curNode;
         if (cur->f00 > f0) {
             n->f00 = cur->f00;
         }
@@ -404,9 +404,9 @@ bool _1424fe150_SearchCtx::AdvanceSearch() {
             bestNode = n;
         }
     }
-    _1424fe150_Node* next = 0;
+    Node* next = 0;
     uint32_t i = 0;
-    _1424fe150_Node** b = buckets;
+    Node** b = buckets;
     for (; i < 20; ++i, ++b) {
         if (*b) {
             next = *b;
@@ -424,4 +424,4 @@ bool _1424fe150_SearchCtx::AdvanceSearch() {
     curNode = next;
     return false;
 }
-}   // namespace ns_AStarSearch_BuildPathStep_BSNavmeshInfoSearch
+}   // namespace ns_AStarSearch_BuildPathStep_BSNavmeshInfo

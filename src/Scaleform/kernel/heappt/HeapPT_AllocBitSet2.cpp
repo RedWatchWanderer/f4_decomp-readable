@@ -25,7 +25,7 @@ Object* Scaleform_HeapPT_AllocBitSet2_ctor(Object* object, uint64_t count)
 }   // namespace ns_Scaleform_HeapPT_AllocBitSet2_ctor
 
 // @f4 0x14241eb80
-namespace ns_Scaleform_HeapPT_AllocBitSet2_Alloc_u_int64_u_int64_Scaleform_Heap_HeapSegment {
+namespace ns_Scaleform_HeapPT_AllocBitSet2_Alloc {
 // src: PDB 1.10.155
 namespace Scaleform {
 namespace Heap {
@@ -78,7 +78,7 @@ public:
 }
 
 extern "C" {
-void* Scaleform_HeapPT_FreeBin_PullBest_u_int64_u_int64_u_int64(void* pbin, unsigned __int64 size, unsigned __int64 minAlignShift, unsigned __int64 alignMask);
+void* Scaleform_HeapPT_FreeBin_PullBest(void* pbin, unsigned __int64 size, unsigned __int64 minAlignShift, unsigned __int64 alignMask);
 unsigned char* Scaleform_HeapPT_ListBin_GetAlignedPtr(void* pnode, unsigned __int64 alignMask);
 void Scaleform_HeapPT_FreeBin_Push(void* pbin, void* pnode);
 unsigned char Scaleform_Alg_UpperBit(unsigned __int64 size);
@@ -89,7 +89,7 @@ void Scaleform_Heap_BitSet2_MarkBusy(unsigned int* pbits, unsigned __int64 start
 void* Scaleform::HeapPT::AllocBitSet2::Alloc(unsigned __int64 bytes, unsigned __int64 alignSize, Scaleform::Heap::HeapSegment** allocSeg)
 {
     unsigned __int64 minAlignShift = MinAlignShift;
-    Scaleform::HeapPT::BinTNode* node = (Scaleform::HeapPT::BinTNode*)Scaleform_HeapPT_FreeBin_PullBest_u_int64_u_int64_u_int64(&Bin, bytes >> minAlignShift, minAlignShift, alignSize - 1);
+    Scaleform::HeapPT::BinTNode* node = (Scaleform::HeapPT::BinTNode*)Scaleform_HeapPT_FreeBin_PullBest(&Bin, bytes >> minAlignShift, minAlignShift, alignSize - 1);
     if (node != nullptr)
     {
         Scaleform::Heap::HeapSegment* pSegment = node->pSegment;
@@ -167,10 +167,10 @@ void* Scaleform::HeapPT::AllocBitSet2::Alloc(unsigned __int64 bytes, unsigned __
     }
     return node;
 }
-}   // namespace ns_Scaleform_HeapPT_AllocBitSet2_Alloc_u_int64_u_int64_Scaleform_Heap_HeapSegment
+}   // namespace ns_Scaleform_HeapPT_AllocBitSet2_Alloc
 
 // @f4 0x14241edd0
-namespace ns_Scaleform_HeapPT_AllocBitSet2_Alloc_u_int64_Scaleform_Heap_HeapSegment {
+namespace ns_Scaleform_HeapPT_AllocBitSet2_Alloc_2 {
 // src: PC_PDB_2019 0x14241edd0
 
 struct HeapSegment {
@@ -199,13 +199,13 @@ struct AllocBitSet2 {
 };
 
 extern "C" {
-    TreeNode* Scaleform_HeapPT_FreeBin_PullBest_u_int64(AllocBin* bin, size_t blocks);
+    TreeNode* Scaleform_HeapPT_FreeBin_PullBest_2(AllocBin* bin, size_t blocks);
     void Scaleform_HeapPT_FreeBin_Push(AllocBin* bin, TreeNode* node);
     void Scaleform_Heap_BitSet2_MarkBusy(uint32_t* bitset, ptrdiff_t idx, size_t blocks, int val);
 }
 
 uint8_t* Scaleform_HeapPT_AllocBitSet2_Alloc(AllocBitSet2* self, size_t size, HeapSegment** outSeg) {
-    TreeNode* node = Scaleform_HeapPT_FreeBin_PullBest_u_int64(&self->bin, size >> self->minAlignShift);
+    TreeNode* node = Scaleform_HeapPT_FreeBin_PullBest_2(&self->bin, size >> self->minAlignShift);
     if (node) {
         size_t shift = self->minAlignShift;
         HeapSegment* seg = node->seg;
@@ -244,7 +244,7 @@ uint8_t* Scaleform_HeapPT_AllocBitSet2_Alloc(AllocBitSet2* self, size_t size, He
     }
     return (uint8_t*)node;
 }
-}   // namespace ns_Scaleform_HeapPT_AllocBitSet2_Alloc_u_int64_Scaleform_Heap_HeapSegment
+}   // namespace ns_Scaleform_HeapPT_AllocBitSet2_Alloc_2
 
 // @f4 0x14241ef30
 namespace ns_Scaleform_HeapPT_AllocBitSet2_Free {
@@ -575,7 +575,7 @@ void Scaleform_HeapPT_FreeBin_MakeNode(const void* src, SsoString* dest, uint64_
 }   // namespace ns_Scaleform_HeapPT_FreeBin_MakeNode
 
 // @f4 0x14241f290
-namespace ns_Scaleform_Heap_BitSet2_MarkBusy_u_long_u_int64_u_int64_u_int64 {
+namespace ns_Scaleform_Heap_BitSet2_MarkBusy_HeapPT_AllocBitSet2 {
 // Writes one 2-bit symbol into a packed array of 32-bit words, sixteen symbols per word.
 static inline void SetSymbol(uint32_t* words, size_t index, uint32_t symbol)
 {
@@ -634,7 +634,7 @@ void Scaleform_Heap_BitSet2_MarkBusy(uint32_t* words, size_t index, size_t lengt
     }
     }
 }
-}   // namespace ns_Scaleform_Heap_BitSet2_MarkBusy_u_long_u_int64_u_int64_u_int64
+}   // namespace ns_Scaleform_Heap_BitSet2_MarkBusy_HeapPT_AllocBitSet2
 
 // @f4 0x14241f790
 namespace ns_Scaleform_HeapPT_AllocBitSet2_ReallocInPlace {

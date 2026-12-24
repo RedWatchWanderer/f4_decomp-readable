@@ -11,7 +11,7 @@
 // @f4 0x141bd4b10
 namespace ns_NiStringsExtraData_CreateClone {
 struct NiStringsExtraData;
-void NiExtraData_ctor_void(NiStringsExtraData* data);
+void NiExtraData_ctor(NiStringsExtraData* data);
 
 struct NiStringsExtraData {
     void** vtable;
@@ -23,7 +23,7 @@ struct NiStringsExtraData {
     NiStringsExtraData* CreateClone(void* cloneContext);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void* NiStringsExtraData_vftable;
@@ -33,8 +33,8 @@ void NiStringsExtraData_CopyMembers(NiStringsExtraData* original, NiStringsExtra
 
 struct AllocationScope {
     unsigned int previous;
-    AllocationScope() : previous(etMemContextS_2) { etMemContextS_2 = 0x3c; }
-    ~AllocationScope() { etMemContextS_2 = previous; }
+    AllocationScope() : previous(etMemContextS) { etMemContextS = 0x3c; }
+    ~AllocationScope() { etMemContextS = previous; }
 };
 NiStringsExtraData* NiStringsExtraData::CreateClone(void* cloneContext)
 {
@@ -44,7 +44,7 @@ NiStringsExtraData* NiStringsExtraData::CreateClone(void* cloneContext)
 
     NiStringsExtraData* clone = static_cast<NiStringsExtraData*>(MemoryManager_Instance_cbuffer.Allocate(sizeof(NiStringsExtraData), 0, false));
     if (clone) {
-        NiExtraData_ctor_void(clone);
+        NiExtraData_ctor(clone);
         clone->strings = 0;
         clone->vtable = &NiStringsExtraData_vftable;
         clone->stringCount = 0;

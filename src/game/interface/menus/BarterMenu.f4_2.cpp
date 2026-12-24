@@ -352,8 +352,8 @@ class BGSInventoryInterface
 public:
     const BGSInventoryItem* RequestInventoryItem(const unsigned int& aruiHandle) const;
 };
-extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;
-extern unsigned int BSTScatterTableKernel_deadbeef_181;
+extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
+extern unsigned int BSTScatterTableKernel_deadbeef_uint_int;
 
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
 // (Its use: inner real-stack match inside RealStackEntryVisit)
@@ -384,7 +384,7 @@ public:
     unsigned int QStackID(unsigned int auiIndex) const { return usStackIndexA[auiIndex]; }
     void ForEachEntryStack(const RealStackMatchVisit& arFunctor) const
     {
-        const BGSInventoryItem* pItem = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(hInvHandle);
+        const BGSInventoryItem* pItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(hInvHandle);
         if (pItem)
         {
             unsigned int uiOurStackID = 0;
@@ -458,7 +458,7 @@ public:
     };
 
     BSTScatterTableKernel()
-        : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_181)) {}
+        : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_uint_int)) {}
 
     unsigned int QSize() const { return uiSize - uiFree; }
 
@@ -772,7 +772,7 @@ struct RealStackEntryVisit
     bool& foundRealStack;
     BSContainer::ForEachResult operator()(const InventoryUserUIInterfaceEntry& arEntry) const
     {
-        if (BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(arEntry.hInvHandle) == pitem)
+        if (BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry.hInvHandle) == pitem)
         {
             arEntry.ForEachEntryStack(RealStackMatchVisit(psourceEntry, foundRealStack, arEntry));
         }
@@ -824,7 +824,7 @@ void BarterMenu::DoItemTransfer(unsigned int auiItemIndex, unsigned int auiAmoun
     const InventoryUserUIInterfaceEntry* psourceEntry = GetInventoryItemByListIndex(abFromContainer, auiItemIndex);
     if (!psourceEntry) return;
 
-    const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(psourceEntry->hInvHandle);
+    const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(psourceEntry->hInvHandle);
     if (!pitem) return;
 
     bool isTentative = false;

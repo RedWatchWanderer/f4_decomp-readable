@@ -78,7 +78,7 @@ public:
   VertexBuffer *CreateVertexBuffer(unsigned &auiDataSize, void *apData, unsigned auiStride, uint64_t);
 };
 
-VertexBuffer vb_BSGraphicsRenderer_2;
+VertexBuffer vb_BSGraphicsRenderer_BSGraphics_Renderer_CreateVertexBuffer;
 extern unsigned S20_BSGraphicsRenderer;
 
 // src: PC_PDB_2019 0x141d0d530
@@ -125,7 +125,7 @@ VertexBuffer *Renderer::CreateVertexBuffer(unsigned &auiDataSize, void *apData,
     return result;
   }
   if (!auiDataSize) {
-    VertexBuffer &empty = vb_BSGraphicsRenderer_2;
+    VertexBuffer &empty = vb_BSGraphicsRenderer_BSGraphics_Renderer_CreateVertexBuffer;
     if (!(S20_BSGraphicsRenderer & 1)) {
       S20_BSGraphicsRenderer |= 1;
       empty.Initialize();

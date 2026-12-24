@@ -1,14 +1,184 @@
 // Functions of bsplatform/BSBDKHelpers in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <string.h>
+#include <vector>
 #include <new>
-#include <utility>
 #include <stdint.h>
+#include <stdarg.h>
+#include <string.h>
+#include <string>
 #include <algorithm>
+#include <wchar.h>
+#include <stdio.h>
+#include <assert.h>
+#include <ctype.h>
+#include <windows.h>
+#include <intrin.h>
+#include <utility>
 #include "Setting.h"
 #include <stdlib.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+
+// @f4 0x14259bba0
+namespace ns_FormatWideStringV {
+extern "C" __declspec(dllimport) int __cdecl _vswprintf_c_l(wchar_t* buffer, size_t count, const wchar_t* format, void* locale, va_list arguments);
+
+// Formats into the wide buffer with the current locale (_vswprintf_c_l without a locale).
+int FormatWideStringV(wchar_t* buffer, size_t count, const wchar_t* format, va_list arguments)
+{
+    return _vswprintf_c_l(buffer, count, format, 0, arguments);
+}
+}   // namespace ns_FormatWideStringV
+
+// @f4 0x14259bdb0
+namespace ns_BSPlatform_ConvertBdk {
+uint8_t BSPlatform_ConvertBdk(int value)
+{
+    switch (value)
+    {
+    case 1: return 0;
+    case 2: return 1;
+    case 3: return 2;
+    case 4: return 6;
+    case 5: return 3;
+    case 6: return 4;
+    case 7: return 5;
+    default: return 8;
+    }
+}
+}   // namespace ns_BSPlatform_ConvertBdk
+
+// @f4 0x14259be10
+namespace ns_BSPlatform_GetBDKPlatform {
+// Maps 0 to 3, 1 to 2 and 2 to 1; anything else gives 3.  src: reasoned name
+int ReverseThreeWayIndex(int value)
+{
+    switch (value) {
+    case 0:
+        return 3;
+    case 1:
+        return 2;
+    case 2:
+        return 1;
+    default:
+        return 3;
+    }
+}
+}   // namespace ns_BSPlatform_GetBDKPlatform
+
+// @f4 0x14259be40
+namespace ns_BSPlatform_GetBDKAbuseType {
+// src: reasoned name. The only caller passes the result as the reason of a "bnet::Ugc::Flag" request from BSModsManager;
+// reasons 1..7 carry over unchanged and anything else becomes 0.
+int ToBNetUgcFlagReason(int reason)
+{
+    switch (reason) {
+    case 0: return 0;
+    case 1: return 1;
+    case 2: return 2;
+    case 3: return 3;
+    case 4: return 4;
+    case 5: return 5;
+    case 6: return 6;
+    case 7: return 7;
+    default: return 0;
+    }
+}
+}   // namespace ns_BSPlatform_GetBDKAbuseType
+
+// @f4 0x14259beb0
+namespace ns_BSPlatform_GetBDKSortType {
+// Maps a kind to a value (1 -> 1; 2 -> 2; 3 -> 3; 4 -> 4; 5 -> 5; 6 -> 6; 7 -> 7; 8 -> 8; 9 -> 9; 10 -> 10; 11 ->
+// 11; 12 -> 12; 13 -> 13; 14 -> 14; 15 -> 15; 16 -> 16; anything else -> 0). Real names unknown.
+
+int32_t BSPlatform_GetBDKSortType(int32_t kind)
+{
+    switch (kind) {
+    case 1:
+        return 1;
+    case 2:
+        return 2;
+    case 3:
+        return 3;
+    case 4:
+        return 4;
+    case 5:
+        return 5;
+    case 6:
+        return 6;
+    case 7:
+        return 7;
+    case 8:
+        return 8;
+    case 9:
+        return 9;
+    case 10:
+        return 10;
+    case 11:
+        return 11;
+    case 12:
+        return 12;
+    case 13:
+        return 13;
+    case 14:
+        return 14;
+    case 15:
+        return 15;
+    case 16:
+        return 16;
+    case 0:
+        return 0;
+    default:
+        return 0;
+    }
+}
+}   // namespace ns_BSPlatform_GetBDKSortType
+
+// @f4 0x14259bf80
+namespace ns_BSPlatform_GetBDKSortOrder {
+// Is the value 0x10?
+int BSPlatform_GetBDKSortOrder(int a_value)
+{
+	return a_value == 0x10;
+}
+}   // namespace ns_BSPlatform_GetBDKSortOrder
+
+// @f4 0x14259bf90
+namespace ns_BSPlatform_GetBDKLanguageFromBGSLanguage {
+extern "C" __declspec(dllimport) int __stdcall _stricmp(const char*, const char*);
+extern "C" const char str_esmx;
+extern "C" const char str_es_419;
+extern "C" const char str_ptbr;
+extern "C" const char str_pt_BR;
+
+extern "C" const char* BSPlatform_GetBDKLanguageFromBGSLanguage(const char* name)
+{
+    if (_stricmp(name, &str_esmx) == 0) {
+        return &str_es_419;
+    }
+    if (_stricmp(name, &str_ptbr) == 0) {
+        return &str_pt_BR;
+    }
+    return name;
+}
+}   // namespace ns_BSPlatform_GetBDKLanguageFromBGSLanguage
+
+// @f4 0x14259bff0
+namespace ns_BSPlatform_GetBNetPlatform {
+// Maps 1 to 2 and 2 to 1; anything else gives 0.  src: reasoned name
+// What the values stand for is not known yet.
+int SwapOneAndTwo(int value)
+{
+    switch (value) {
+    case 1:
+        return 2;
+    case 2:
+        return 1;
+    default:
+        return 0;
+    }
+}
+}   // namespace ns_BSPlatform_GetBNetPlatform
 
 // @f4 0x14259c010
 namespace ns_BSPlatform_GetBNetResult {
@@ -23,12 +193,12 @@ extern bool binit_BSBDKHelpers;
 extern ResultMap mapBNetResultMapping_BSBDKHelpers;
 
 ResultMapping* std_make_pair_bnet_BNetError_BSPlatform_BNetResult(ResultMapping*, const uint64_t&, const uint32_t&);
-ResultMapping* std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_pair_bnet_BNetError_BSPlatform_BNetResult_void(ResultMapping*, const ResultMapping*, int);
-void BSTStaticHashMap_ctor_BSBDKHelpers(ResultMap*);
+ResultMapping* std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers(ResultMapping*, const ResultMapping*, int);
+void BSTStaticHashMap_ctor_bnet(ResultMap*);
 int atexit_atonexit(void (*)());
 void atexit_BSPlatform_GetBNetResult_mapBNetResultMapping();
-void BSTHashMapBase_SetAt_bnet_BNetError_BSPlatform_BNetResult(ResultMap*, const uint64_t*, const uint32_t*);
-void BSTHashMapBase_GetAt_bnet_BNetError_BSPlatform_BNetResult(ResultMap*, const uint64_t*, uint32_t*);
+void BSTHashMapBase_SetAt_bnet(ResultMap*, const uint64_t*, const uint32_t*);
+void BSTHashMapBase_GetAt_bnet(ResultMap*, const uint64_t*, uint32_t*);
 
 static void InitializeMapping(ResultMapping& dest, uint64_t code, uint32_t value) {
     dest.serviceCode = code;
@@ -190,12 +360,12 @@ uint32_t BSPlatform_GetBNetResult(uint64_t serviceCode) {
         InitializeMapping(arrayBNetResultMapping_BSBDKHelpers[147], 0x0007000000000049ull, 238); // UgcGetNotificationsNotFound
         InitializeMapping(arrayBNetResultMapping_BSBDKHelpers[148], 0x000700000000004aull, 239); // UgcReadNotificationBadRequest
         ResultMapping entry = {0x000700000000004bull, 240};
-        std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_pair_bnet_BNetError_BSPlatform_BNetResult_void(&arrayBNetResultMapping_BSBDKHelpers[149], &entry, 0);
+        std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers(&arrayBNetResultMapping_BSBDKHelpers[149], &entry, 0);
         uint64_t serviceValue;
         const auto constructMapping = [&](size_t index, uint64_t code, uint32_t result) {
             resultValue = result;
             serviceValue = code;
-            std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_pair_bnet_BNetError_BSPlatform_BNetResult_void(&arrayBNetResultMapping_BSBDKHelpers[index], std_make_pair_bnet_BNetError_BSPlatform_BNetResult(&entry, serviceValue, resultValue), 0);
+            std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers(&arrayBNetResultMapping_BSBDKHelpers[index], std_make_pair_bnet_BNetError_BSPlatform_BNetResult(&entry, serviceValue, resultValue), 0);
         };
         constructMapping(150, 0x000700000000004cull, 241);
         constructMapping(151, 0x000700000000004dull, 242);
@@ -367,18 +537,18 @@ uint32_t BSPlatform_GetBNetResult(uint64_t serviceCode) {
     }
     if (!(initialized & 2)) {
         S1_BSBDKHelpers = initialized | 2;
-        BSTStaticHashMap_ctor_BSBDKHelpers(&mapBNetResultMapping_BSBDKHelpers);
+        BSTStaticHashMap_ctor_bnet(&mapBNetResultMapping_BSBDKHelpers);
         atexit_atonexit(atexit_BSPlatform_GetBNetResult_mapBNetResultMapping);
     }
     if (!binit_BSBDKHelpers) {
         binit_BSBDKHelpers = true;
         for (size_t index = 0; index < 317; ++index) {
             const ResultMapping &entry = arrayBNetResultMapping_BSBDKHelpers[index];
-            BSTHashMapBase_SetAt_bnet_BNetError_BSPlatform_BNetResult(&mapBNetResultMapping_BSBDKHelpers, &entry.serviceCode, &entry.result);
+            BSTHashMapBase_SetAt_bnet(&mapBNetResultMapping_BSBDKHelpers, &entry.serviceCode, &entry.result);
         }
     }
     resultValue = 4;
-    BSTHashMapBase_GetAt_bnet_BNetError_BSPlatform_BNetResult(&mapBNetResultMapping_BSBDKHelpers, &serviceCode, &resultValue);
+    BSTHashMapBase_GetAt_bnet(&mapBNetResultMapping_BSBDKHelpers, &serviceCode, &resultValue);
     return resultValue;
 }
 }   // namespace ns_BSPlatform_GetBNetResult
@@ -443,12 +613,12 @@ extern ResultName arrayBNetResultMapping_BSBDKHelpers_2[324];
 extern uint32_t S2_BSBDKHelpers;
 extern bool binit_BSBDKHelpers_2;
 extern NameTable mapBNetResultMapping_BSBDKHelpers_2;
-void BSTStaticHashMap_ctor_BSBDKHelpers_2(NameTable*);
+void BSTStaticHashMap_ctor_char(NameTable*);
 void atexit_BSPlatform_GetBNetResultString_mapBNetResultMapping();
 int atexit_atonexit(void (*)());
-void BSTHashMapBase_SetAt_BSPlatform_BNetResult_char(NameTable*, const uint32_t*, const char* const*);
-void BSTHashMapBase_GetAt_BSPlatform_BNetResult_char(NameTable*, const uint32_t*, const char**);
-ResultName* std_pair_BSPlatform_BNetResult_char_ctor_pair_BSPlatform_BNetResult_char_void(ResultName*, const ResultName*, int);
+void BSTHashMapBase_SetAt_char(NameTable*, const uint32_t*, const char* const*);
+void BSTHashMapBase_GetAt_BSPlatform_324(NameTable*, const uint32_t*, const char**);
+ResultName* std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers(ResultName*, const ResultName*, int);
 ResultName* std_make_pair_BSPlatform_BNetResult_char_32(ResultName*, const uint32_t&, const char*);
 ResultName* std_make_pair_BSPlatform_BNetResult_char_30(ResultName*, const uint32_t&, const char*);
 ResultName* std_make_pair_BSPlatform_BNetResult_char_21(ResultName*, const uint32_t&, const char*);
@@ -497,7 +667,7 @@ static void SetName(ResultName& entry, uint32_t code, const char* name) {
 }
 
 static const char* FindName(NameTable* table, const uint32_t& code, const char* fallback) {
-    BSTHashMapBase_GetAt_BSPlatform_BNetResult_char(table, &code, &fallback);
+    BSTHashMapBase_GetAt_BSPlatform_324(table, &code, &fallback);
     return fallback;
 }
 
@@ -662,11 +832,11 @@ const char* BSPlatform_GetBNetResultString(uint32_t resultCode) {
         SetName(arrayBNetResultMapping_BSBDKHelpers_2[154], 156, "BNET_USL_SERVICE_DISABLED");
         SetName(arrayBNetResultMapping_BSBDKHelpers_2[155], 157, "BNET_USL_PARAMETER_INVALID_OR_MISSING");
         ResultName entry = {158, "BNET_USL_PROFANITY_OR_INVALID_HEADER_OR_PARAMETER"};
-        std_pair_BSPlatform_BNetResult_char_ctor_pair_BSPlatform_BNetResult_char_void(&arrayBNetResultMapping_BSBDKHelpers_2[156], &entry, 0);
+        std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers(&arrayBNetResultMapping_BSBDKHelpers_2[156], &entry, 0);
         uint32_t code;
         const auto addName = [&](size_t index, uint32_t value, const char* text, NameConstructor construct) {
             code = value;
-            std_pair_BSPlatform_BNetResult_char_ctor_pair_BSPlatform_BNetResult_char_void(&arrayBNetResultMapping_BSBDKHelpers_2[index], construct(&entry, code, text), 0);
+            std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers(&arrayBNetResultMapping_BSBDKHelpers_2[index], construct(&entry, code, text), 0);
         };
         addName(157, 159, "BNET_USL_INVALID_INPUT_RECEIVED", std_make_pair_BSPlatform_BNetResult_char_32);
         addName(158, 160, "BNET_USL_SYNTAX_ERROR_IN_JSON", std_make_pair_BSPlatform_BNetResult_char_30);
@@ -838,14 +1008,14 @@ const char* BSPlatform_GetBNetResultString(uint32_t resultCode) {
     }
     if (!(initialized & 2)) {
         S2_BSBDKHelpers = initialized | 2;
-        BSTStaticHashMap_ctor_BSBDKHelpers_2(&mapBNetResultMapping_BSBDKHelpers_2);
+        BSTStaticHashMap_ctor_char(&mapBNetResultMapping_BSBDKHelpers_2);
         atexit_atonexit(atexit_BSPlatform_GetBNetResultString_mapBNetResultMapping);
     }
     if (!binit_BSBDKHelpers_2) {
         binit_BSBDKHelpers_2 = true;
         for (size_t i = 0; i < 324; ++i) {
             const ResultName& entry = arrayBNetResultMapping_BSBDKHelpers_2[i];
-            BSTHashMapBase_SetAt_BSPlatform_BNetResult_char(&mapBNetResultMapping_BSBDKHelpers_2, &entry.code, &entry.name);
+            BSTHashMapBase_SetAt_char(&mapBNetResultMapping_BSBDKHelpers_2, &entry.code, &entry.name);
         }
     }
     return FindName(&mapBNetResultMapping_BSBDKHelpers_2, resultCode, "");
@@ -857,16 +1027,16 @@ namespace ns_BSPlatform_GetBNetResultUserMessage {
 struct ResultName { uint32_t code; const char* name; };
 struct NameTable;
 typedef ResultName* (*NameConstructor)(ResultName*, const uint32_t&, const char*);
-extern ResultName arrayBNetResultMapping_BSBDKHelpers_3[324];
+extern ResultName arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[324];
 extern uint32_t S3_BSBDKHelpers;
-extern bool binit_BSBDKHelpers_3;
-extern NameTable mapBNetResultMapping_BSBDKHelpers_3;
-void BSTStaticHashMap_ctor_BSBDKHelpers_2(NameTable*);
+extern bool binit_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage;
+extern NameTable mapBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage;
+void BSTStaticHashMap_ctor_char(NameTable*);
 void atexit_BSPlatform_GetBNetResultUserMessage_mapBNetResultMapping();
 int atexit_atonexit(void (*)());
-void BSTHashMapBase_SetAt_BSPlatform_BNetResult_char(NameTable*, const uint32_t*, const char* const*);
-void BSTHashMapBase_GetAt_BSPlatform_BNetResult_char(NameTable*, const uint32_t*, const char**);
-ResultName* std_pair_BSPlatform_BNetResult_char_ctor_pair_BSPlatform_BNetResult_char_void(ResultName*, const ResultName*, int);
+void BSTHashMapBase_SetAt_char(NameTable*, const uint32_t*, const char* const*);
+void BSTHashMapBase_GetAt_BSPlatform_324(NameTable*, const uint32_t*, const char**);
+ResultName* std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers(ResultName*, const ResultName*, int);
 ResultName* std_make_pair_BSPlatform_BNetResult_char_23(ResultName*, const uint32_t&, const char*);
 ResultName* std_make_pair_BSPlatform_BNetResult_char_21(ResultName*, const uint32_t&, const char*);
 ResultName* std_make_pair_BSPlatform_BNetResult_char_12(ResultName*, const uint32_t&, const char*);
@@ -916,7 +1086,7 @@ static void SetName(ResultName& entry, uint32_t code, const char* name) {
 }
 
 static const char* FindName(NameTable* table, const uint32_t& code, const char* fallback) {
-    BSTHashMapBase_GetAt_BSPlatform_BNetResult_char(table, &code, &fallback);
+    BSTHashMapBase_GetAt_BSPlatform_324(table, &code, &fallback);
     return fallback;
 }
 
@@ -924,168 +1094,168 @@ const char* BSPlatform_GetBNetResultUserMessage(uint32_t resultCode) {
     uint32_t initialized = S3_BSBDKHelpers;
     if (!(initialized & 1)) {
         S3_BSBDKHelpers = initialized |= 1;
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[0], 0, "The Bethesda.net operation completed successfully.");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[1], 1, "The Bethesda.net operation is still in progress.");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[2], 2, "The Bethesda.net request ID was invalid.");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[3], 3, "An invalid argument was used.");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[4], 4, "An unknown error occurred.");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[5], 5, "Bethesda.net is not enabled.");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[6], 6, "Bethesda.net is not initialized.");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[7], 7, "The Bethesda.net user is not logged in.");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[8], 8, "Invalid URL");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[9], 9, "Unrecognized URL Scheme");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[10], 10, "An unknown method was used.");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[11], 11, "Already Connected");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[12], 12, "Cannot Connect");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[13], 13, "Timeout");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[14], 14, "DNS Error");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[15], 15, "Cancelled");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[16], 16, "An HTTP client error has occurred.");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[17], 17, "An HTTP server error has occurred.");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[18], 18, "An unknown HTTP response code was returned.");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[19], 19, "User Expired");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[20], 20, "WinHTTP: Out of Handles");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[21], 21, "WinHTTP: Internal Error");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[22], 22, "WinHTTP: Invalid Option");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[23], 23, "WinHTTP: Option Not Settable");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[24], 24, "WinHTTP: Shutdown");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[25], 25, "WinHTTP: Login Failure");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[26], 26, "WinHTTP: Incorrect Handle Type");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[27], 27, "WinHTTP: Incorrect Handle State");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[28], 28, "WinHTTP: Connection Error");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[29], 29, "WinHTTP: Resend Request");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[30], 30, "WinHTTP: Client Auth Cert Needed");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[31], 31, "WinHTTP: Cannot Call Before Open");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[32], 32, "WinHTTP: Cannot Call Before Send");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[33], 33, "WinHTTP: Cannot Call After Send");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[34], 34, "WinHTTP: Cannot Call After Open");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[35], 35, "WinHTTP: Header Not Found");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[36], 36, "WinHTTP: Invalid Server Response");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[37], 37, "WinHTTP: Invalid header");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[38], 38, "WinHTTP: Invalid Query Request");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[39], 39, "WinHTTP: Header Already Exists");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[40], 40, "WinHTTP: Redirect Failed");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[41], 41, "WinHTTP: AutoProxy Service Error");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[42], 42, "WinHTTP: Bad AutoProxy Script");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[43], 43, "WinHTTP: Unable to Download Script");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[44], 44, "WinHTTP: Unhandled Script Type");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[45], 45, "WinHTTP: Script Execution Error");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[46], 46, "WinHTTP: Not Initialized");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[47], 47, "WinHTTP: Secure Failure");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[48], 48, "WinHTTP: Secure Cert Date Invalid");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[49], 49, "WinHTTP: Secure Cert CN Invalid");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[50], 50, "WinHTTP: Secure Invalid CA");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[51], 51, "WinHTTP: Secure Cert Revocation Failed");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[52], 52, "WinHTTP: Secure Channel Error");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[53], 53, "WinHTTP: Secure Invalid Cert");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[54], 54, "WinHTTP: Secure Cert Revoked");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[55], 55, "WinHTTP: Secure Cert Wrong Usage");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[56], 56, "WinHTTP: Auto Detection Failed");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[57], 57, "WinHTTP: Header Count Exceeded");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[58], 58, "WinHTTP: Header Size Overflow");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[59], 59, "WinHTTP: Chunked Encoding Header Size Overflow");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[60], 60, "WinHTTP: Response Drain Overflow");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[61], 61, "WinHTTP: Client Cert No Private Key");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[62], 62, "WinHTTP: Client Cert No Access Key");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[63], 63, "Internal Windows Error: Not Enough Memory");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[64], 64, "Internal Windows Error: Insufficient Buffer");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[65], 65, "Internal Windows Error: Invalid Handle");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[66], 66, "Internal Windows Error: No More Files");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[67], 67, "Internal Windows Error: No More Items");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[68], 68, "Internal Windows Error: Not Supported");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[69], 69, "Internal Xbox One Error: Unexpected");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[70], 70, "Internal Xbox One Error: Fail");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[71], 71, "Internal Xbox One Error: Invalid Argument");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[72], 72, "Internal Xbox One Error: Access Denied");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[73], 73, "Internal Xbox One Error: No Session");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[74], 74, "Internal Xbox One Error: Data Not Available");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[75], 75, "Internal Xbox One Error: Download Failure");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[76], 76, "Internal Xbox One Error: Authentication Required");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[77], 77, "Internal Xbox One Error: No Valid Media");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[78], 78, "Internal Xbox One Error: Invalid Request");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[79], 79, "Internal Xbox One Error: Unknown Protocol");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[80], 80, "Internal Xbox One Error: Security Problem");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[81], 81, "Internal Xbox One Error: Cannot Load Data");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[82], 82, "Internal Xbox One Error: Cannot Instantiate Object");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[83], 83, "Internal Xbox One Error: Invalid Certificate");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[84], 84, "Internal Xbox One Error: Redirect Failed");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[85], 85, "Internal Xbox One Error: Redirect To Directory");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[86], 86, "Internal PS4 Error: NET Bad F");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[87], 87, "Internal PS4 Error: NET Not Empty");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[88], 88, "Internal PS4 Error: NET Invalid");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[89], 89, "Internal PS4 Error: NET File");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[90], 90, "Internal PS4 Error: NET Name Too Long");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[91], 91, "Internal PS4 Error: SSL Out of Size");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[92], 92, "Internal PS4 Error: HTTP Already Init");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[93], 93, "Internal PS4 Error: HTTP Before Init");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[94], 94, "Internal PS4 Error: HTTP Busy");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[95], 95, "Internal PS4 Error: HTTP Invalid ID");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[96], 96, "Internal PS4 Error: HTTP Invalid Version");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[97], 97, "Internal PS4 Error: HTTP SSL");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[98], 98, "Internal PS4 Error: HTTP Again");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[99], 99, "Internal PS4 Error: HTTP Proxy");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[100], 100, "Internal PS4 Error: HTTP Out of Size");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[101], 101, "Internal PS4 Error: HTTP Invalid Value");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[102], 102, "Internal PS4 Error: HTTP Invalid Cert");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[103], 103, "Internal PS4 Error: HTTP Before Send");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[104], 104, "Internal PS4 Error: HTTP After Send");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[105], 105, "Internal PS4 Error: HTTP Read by Head");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[106], 106, "Invalid Username or Password");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[107], 107, "Account Not Linked");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[108], 108, "External Authentication Error");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[109], 109, "One Time Password (OTP) Required");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[110], 110, "Unaccepted Legal Document");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[111], 111, "Outside Grace Period");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[112], 112, "The Bethesda.net account is not COPPA compliant.");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[113], 115, "The Bethesda.net account has been banned.");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[114], 116, "The Bethesda.net account has been banned.");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[115], 117, "The Bethesda.net account has been banned.");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[116], 118, "This device has been banned");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[117], 119, "The username is already taken.");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[118], 120, "The email address is already taken.");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[119], 121, "The username is invalid.");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[120], 122, "The password is invalid.");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[121], 123, "The email address is invalid.");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[122], 124, "The legal document ID is invalid.");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[123], 125, "The country is invalid.");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[124], 126, "The COPPA compliant setting is invalid.");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[125], 127, "The secret answer is invalid.");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[126], 128, "The secret answer is invalid.");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[127], 129, "The language is invalid.");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[128], 130, "Bad Request");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[129], 131, "Invalid JSON");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[130], 132, "Missing JSON Parameters");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[131], 133, "Required Data Missing");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[132], 134, "Data Mismatch");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[133], 135, "API Communication Error");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[134], 136, "Unauthorized");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[135], 137, "Invalid Data");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[136], 138, "Invalid Access Token");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[137], 139, "Invalid or Missing Access API Key");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[138], 140, "Invalid or Missing Server API Key");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[139], 141, "Invalid Server API Key Permission");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[140], 142, "No Server API Key Permission");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[141], 143, "Invalid Server API Key for Remote Access");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[142], 144, "Forbidden");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[143], 145, "Unknown Endpoint");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[144], 146, "Unknown Account");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[145], 147, "Method Not Allowed");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[146], 148, "Conflict");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[147], 149, "Object Already Exists");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[148], 150, "Unprocessable Entity");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[149], 151, "Invalid Object Data");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[150], 152, "Too Many Requests");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[151], 153, "Server Error");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[152], 154, "Operational Error");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[153], 155, "Maintenance in Progress");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[154], 156, "Service Disabled");
-        SetName(arrayBNetResultMapping_BSBDKHelpers_3[155], 157, "Parameter Invalid or Missing");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[0], 0, "The Bethesda.net operation completed successfully.");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[1], 1, "The Bethesda.net operation is still in progress.");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[2], 2, "The Bethesda.net request ID was invalid.");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[3], 3, "An invalid argument was used.");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[4], 4, "An unknown error occurred.");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[5], 5, "Bethesda.net is not enabled.");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[6], 6, "Bethesda.net is not initialized.");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[7], 7, "The Bethesda.net user is not logged in.");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[8], 8, "Invalid URL");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[9], 9, "Unrecognized URL Scheme");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[10], 10, "An unknown method was used.");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[11], 11, "Already Connected");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[12], 12, "Cannot Connect");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[13], 13, "Timeout");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[14], 14, "DNS Error");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[15], 15, "Cancelled");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[16], 16, "An HTTP client error has occurred.");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[17], 17, "An HTTP server error has occurred.");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[18], 18, "An unknown HTTP response code was returned.");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[19], 19, "User Expired");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[20], 20, "WinHTTP: Out of Handles");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[21], 21, "WinHTTP: Internal Error");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[22], 22, "WinHTTP: Invalid Option");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[23], 23, "WinHTTP: Option Not Settable");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[24], 24, "WinHTTP: Shutdown");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[25], 25, "WinHTTP: Login Failure");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[26], 26, "WinHTTP: Incorrect Handle Type");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[27], 27, "WinHTTP: Incorrect Handle State");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[28], 28, "WinHTTP: Connection Error");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[29], 29, "WinHTTP: Resend Request");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[30], 30, "WinHTTP: Client Auth Cert Needed");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[31], 31, "WinHTTP: Cannot Call Before Open");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[32], 32, "WinHTTP: Cannot Call Before Send");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[33], 33, "WinHTTP: Cannot Call After Send");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[34], 34, "WinHTTP: Cannot Call After Open");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[35], 35, "WinHTTP: Header Not Found");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[36], 36, "WinHTTP: Invalid Server Response");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[37], 37, "WinHTTP: Invalid header");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[38], 38, "WinHTTP: Invalid Query Request");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[39], 39, "WinHTTP: Header Already Exists");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[40], 40, "WinHTTP: Redirect Failed");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[41], 41, "WinHTTP: AutoProxy Service Error");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[42], 42, "WinHTTP: Bad AutoProxy Script");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[43], 43, "WinHTTP: Unable to Download Script");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[44], 44, "WinHTTP: Unhandled Script Type");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[45], 45, "WinHTTP: Script Execution Error");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[46], 46, "WinHTTP: Not Initialized");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[47], 47, "WinHTTP: Secure Failure");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[48], 48, "WinHTTP: Secure Cert Date Invalid");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[49], 49, "WinHTTP: Secure Cert CN Invalid");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[50], 50, "WinHTTP: Secure Invalid CA");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[51], 51, "WinHTTP: Secure Cert Revocation Failed");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[52], 52, "WinHTTP: Secure Channel Error");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[53], 53, "WinHTTP: Secure Invalid Cert");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[54], 54, "WinHTTP: Secure Cert Revoked");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[55], 55, "WinHTTP: Secure Cert Wrong Usage");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[56], 56, "WinHTTP: Auto Detection Failed");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[57], 57, "WinHTTP: Header Count Exceeded");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[58], 58, "WinHTTP: Header Size Overflow");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[59], 59, "WinHTTP: Chunked Encoding Header Size Overflow");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[60], 60, "WinHTTP: Response Drain Overflow");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[61], 61, "WinHTTP: Client Cert No Private Key");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[62], 62, "WinHTTP: Client Cert No Access Key");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[63], 63, "Internal Windows Error: Not Enough Memory");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[64], 64, "Internal Windows Error: Insufficient Buffer");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[65], 65, "Internal Windows Error: Invalid Handle");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[66], 66, "Internal Windows Error: No More Files");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[67], 67, "Internal Windows Error: No More Items");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[68], 68, "Internal Windows Error: Not Supported");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[69], 69, "Internal Xbox One Error: Unexpected");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[70], 70, "Internal Xbox One Error: Fail");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[71], 71, "Internal Xbox One Error: Invalid Argument");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[72], 72, "Internal Xbox One Error: Access Denied");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[73], 73, "Internal Xbox One Error: No Session");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[74], 74, "Internal Xbox One Error: Data Not Available");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[75], 75, "Internal Xbox One Error: Download Failure");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[76], 76, "Internal Xbox One Error: Authentication Required");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[77], 77, "Internal Xbox One Error: No Valid Media");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[78], 78, "Internal Xbox One Error: Invalid Request");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[79], 79, "Internal Xbox One Error: Unknown Protocol");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[80], 80, "Internal Xbox One Error: Security Problem");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[81], 81, "Internal Xbox One Error: Cannot Load Data");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[82], 82, "Internal Xbox One Error: Cannot Instantiate Object");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[83], 83, "Internal Xbox One Error: Invalid Certificate");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[84], 84, "Internal Xbox One Error: Redirect Failed");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[85], 85, "Internal Xbox One Error: Redirect To Directory");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[86], 86, "Internal PS4 Error: NET Bad F");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[87], 87, "Internal PS4 Error: NET Not Empty");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[88], 88, "Internal PS4 Error: NET Invalid");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[89], 89, "Internal PS4 Error: NET File");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[90], 90, "Internal PS4 Error: NET Name Too Long");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[91], 91, "Internal PS4 Error: SSL Out of Size");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[92], 92, "Internal PS4 Error: HTTP Already Init");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[93], 93, "Internal PS4 Error: HTTP Before Init");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[94], 94, "Internal PS4 Error: HTTP Busy");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[95], 95, "Internal PS4 Error: HTTP Invalid ID");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[96], 96, "Internal PS4 Error: HTTP Invalid Version");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[97], 97, "Internal PS4 Error: HTTP SSL");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[98], 98, "Internal PS4 Error: HTTP Again");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[99], 99, "Internal PS4 Error: HTTP Proxy");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[100], 100, "Internal PS4 Error: HTTP Out of Size");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[101], 101, "Internal PS4 Error: HTTP Invalid Value");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[102], 102, "Internal PS4 Error: HTTP Invalid Cert");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[103], 103, "Internal PS4 Error: HTTP Before Send");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[104], 104, "Internal PS4 Error: HTTP After Send");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[105], 105, "Internal PS4 Error: HTTP Read by Head");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[106], 106, "Invalid Username or Password");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[107], 107, "Account Not Linked");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[108], 108, "External Authentication Error");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[109], 109, "One Time Password (OTP) Required");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[110], 110, "Unaccepted Legal Document");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[111], 111, "Outside Grace Period");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[112], 112, "The Bethesda.net account is not COPPA compliant.");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[113], 115, "The Bethesda.net account has been banned.");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[114], 116, "The Bethesda.net account has been banned.");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[115], 117, "The Bethesda.net account has been banned.");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[116], 118, "This device has been banned");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[117], 119, "The username is already taken.");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[118], 120, "The email address is already taken.");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[119], 121, "The username is invalid.");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[120], 122, "The password is invalid.");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[121], 123, "The email address is invalid.");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[122], 124, "The legal document ID is invalid.");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[123], 125, "The country is invalid.");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[124], 126, "The COPPA compliant setting is invalid.");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[125], 127, "The secret answer is invalid.");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[126], 128, "The secret answer is invalid.");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[127], 129, "The language is invalid.");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[128], 130, "Bad Request");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[129], 131, "Invalid JSON");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[130], 132, "Missing JSON Parameters");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[131], 133, "Required Data Missing");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[132], 134, "Data Mismatch");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[133], 135, "API Communication Error");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[134], 136, "Unauthorized");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[135], 137, "Invalid Data");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[136], 138, "Invalid Access Token");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[137], 139, "Invalid or Missing Access API Key");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[138], 140, "Invalid or Missing Server API Key");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[139], 141, "Invalid Server API Key Permission");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[140], 142, "No Server API Key Permission");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[141], 143, "Invalid Server API Key for Remote Access");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[142], 144, "Forbidden");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[143], 145, "Unknown Endpoint");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[144], 146, "Unknown Account");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[145], 147, "Method Not Allowed");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[146], 148, "Conflict");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[147], 149, "Object Already Exists");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[148], 150, "Unprocessable Entity");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[149], 151, "Invalid Object Data");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[150], 152, "Too Many Requests");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[151], 153, "Server Error");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[152], 154, "Operational Error");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[153], 155, "Maintenance in Progress");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[154], 156, "Service Disabled");
+        SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[155], 157, "Parameter Invalid or Missing");
         ResultName entry = {158, "Profanity or Invalid Header or Parameter"};
-        std_pair_BSPlatform_BNetResult_char_ctor_pair_BSPlatform_BNetResult_char_void(&arrayBNetResultMapping_BSBDKHelpers_3[156], &entry, 0);
+        std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers(&arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[156], &entry, 0);
         uint32_t code;
         const auto addName = [&](size_t index, uint32_t value, const char* text, NameConstructor construct) {
             code = value;
-            std_pair_BSPlatform_BNetResult_char_ctor_pair_BSPlatform_BNetResult_char_void(&arrayBNetResultMapping_BSBDKHelpers_3[index], construct(&entry, code, text), 0);
+            std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers(&arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[index], construct(&entry, code, text), 0);
         };
         addName(157, 159, "Invalid Input Received", std_make_pair_BSPlatform_BNetResult_char_23);
         addName(158, 160, "Syntax Error in JSON", std_make_pair_BSPlatform_BNetResult_char_21);
@@ -1257,53 +1427,53 @@ const char* BSPlatform_GetBNetResultUserMessage(uint32_t resultCode) {
     }
     if (!(initialized & 2)) {
         S3_BSBDKHelpers = initialized | 2;
-        BSTStaticHashMap_ctor_BSBDKHelpers_2(&mapBNetResultMapping_BSBDKHelpers_3);
+        BSTStaticHashMap_ctor_char(&mapBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage);
         atexit_atonexit(atexit_BSPlatform_GetBNetResultUserMessage_mapBNetResultMapping);
     }
-    if (!binit_BSBDKHelpers_3) {
-        binit_BSBDKHelpers_3 = true;
+    if (!binit_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage) {
+        binit_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage = true;
         for (size_t i = 0; i < 324; ++i) {
-            const ResultName& entry = arrayBNetResultMapping_BSBDKHelpers_3[i];
-            BSTHashMapBase_SetAt_BSPlatform_BNetResult_char(&mapBNetResultMapping_BSBDKHelpers_3, &entry.code, &entry.name);
+            const ResultName& entry = arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[i];
+            BSTHashMapBase_SetAt_char(&mapBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage, &entry.code, &entry.name);
         }
     }
-    return FindName(&mapBNetResultMapping_BSBDKHelpers_3, resultCode, "");
+    return FindName(&mapBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage, resultCode, "");
 }
 }   // namespace ns_BSPlatform_GetBNetResultUserMessage
 
 // @f4 0x1425a4f60
-namespace ns_std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_pair_bnet_BNetError_BSPlatform_BNetResult_void {
+namespace ns_std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers {
 // A pointer and a 32-bit value.
 struct PointerAndValue
 {
 	void* m_pointer;       // 00
 	unsigned int m_value;  // 08
 
-	PointerAndValue* std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_pair_bnet_BNetError_BSPlatform_BNetResult_void(const PointerAndValue& a_other);
+	PointerAndValue* std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers(const PointerAndValue& a_other);
 };
 
 // Copies the other record into this one; returns this.
-PointerAndValue* PointerAndValue::std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_pair_bnet_BNetError_BSPlatform_BNetResult_void(const PointerAndValue& a_other)
+PointerAndValue* PointerAndValue::std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers(const PointerAndValue& a_other)
 {
 	m_pointer = a_other.m_pointer;
 	m_value = a_other.m_value;
 	return this;
 }
-}   // namespace ns_std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_pair_bnet_BNetError_BSPlatform_BNetResult_void
+}   // namespace ns_std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers
 
 // @f4 0x1425a4f70
-namespace ns_std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_bnet_BNetError_BSPlatform_BNetResult_void {
-extern "C" void* std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_bnet_BNetError_BSPlatform_BNetResult_void(void* dest, void* src, uint32_t* val)
+namespace ns_std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers_2 {
+extern "C" void* std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers_2(void* dest, void* src, uint32_t* val)
 {
     *reinterpret_cast<uint64_t*>(dest) = *reinterpret_cast<uint64_t*>(src);
     *reinterpret_cast<uint32_t*>((uint8_t*)dest + 8) = *val;
 
     return dest;
 }
-}   // namespace ns_std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_bnet_BNetError_BSPlatform_BNetResult_void
+}   // namespace ns_std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers_2
 
 // @f4 0x1425a4f80
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_5_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_5 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1312,7 +1482,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_5_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_5(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1321,10 +1491,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_5_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_5
 
 // @f4 0x1425a4f90
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_8_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_8 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1333,7 +1503,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_8_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_8(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1342,10 +1512,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_8_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_8
 
 // @f4 0x1425a4fa0
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_9_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_9 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1354,7 +1524,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_9_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_9(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1363,10 +1533,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_9_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_9
 
 // @f4 0x1425a4fb0
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_10_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_10 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1375,7 +1545,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_10_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_10(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1384,10 +1554,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_10_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_10
 
 // @f4 0x1425a4fc0
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_16_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_16 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1396,7 +1566,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_16_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_16(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1405,10 +1575,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_16_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_16
 
 // @f4 0x1425a4fd0
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_17_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_17 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1417,7 +1587,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_17_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_17(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1426,10 +1596,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_17_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_17
 
 // @f4 0x1425a4fe0
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_18_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_18 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1438,7 +1608,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_18_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_18(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1447,10 +1617,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_18_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_18
 
 // @f4 0x1425a4ff0
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_19_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_19 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1459,7 +1629,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_19_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_19(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1468,10 +1638,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_19_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_19
 
 // @f4 0x1425a5000
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_20_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_20 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1480,7 +1650,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_20_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_20(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1489,10 +1659,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_20_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_20
 
 // @f4 0x1425a5010
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_21_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_21 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1501,7 +1671,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_21_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_21(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1510,10 +1680,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_21_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_21
 
 // @f4 0x1425a5020
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_22_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_22 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1522,7 +1692,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_22_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_22(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1531,10 +1701,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_22_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_22
 
 // @f4 0x1425a5030
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_23_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_23 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1543,7 +1713,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_23_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_23(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1552,21 +1722,21 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_23_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_23
 
 // @f4 0x1425a5040
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_24_void {
-void *std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_24_void(void *object, const uint32_t *source, uint64_t second) {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_24 {
+void *std_pair_BSPlatform_BNetResult_char_ctor_24(void *object, const uint32_t *source, uint64_t second) {
   uint32_t value = *source;
   char *bytes = static_cast<char *>(object);
   *reinterpret_cast<uint64_t *>(bytes + 8) = second;
   *reinterpret_cast<uint32_t *>(object) = value;
   return object;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_24_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_24
 
 // @f4 0x1425a5050
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_25_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_25 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1575,7 +1745,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_25_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_25(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1584,10 +1754,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_25_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_25
 
 // @f4 0x1425a5060
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_26_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_26 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1596,7 +1766,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_26_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_26(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1605,10 +1775,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_26_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_26
 
 // @f4 0x1425a5070
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_27_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_27 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1617,7 +1787,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_27_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_27(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1626,10 +1796,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_27_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_27
 
 // @f4 0x1425a5080
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_28_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_28 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1638,7 +1808,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_28_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_28(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1647,10 +1817,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_28_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_28
 
 // @f4 0x1425a5090
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_29_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_29 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1659,7 +1829,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_29_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_29(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1668,10 +1838,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_29_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_29
 
 // @f4 0x1425a50a0
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_30_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_30 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1680,7 +1850,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_30_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_30(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1689,10 +1859,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_30_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_30
 
 // @f4 0x1425a50b0
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_31_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_31 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1701,7 +1871,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_31_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_31(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1710,10 +1880,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_31_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_31
 
 // @f4 0x1425a50c0
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_32_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_32 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1722,7 +1892,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_32_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_32(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1731,10 +1901,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_32_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_32
 
 // @f4 0x1425a50d0
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_33_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_33 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1743,7 +1913,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_33_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_33(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1752,10 +1922,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_33_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_33
 
 // @f4 0x1425a50e0
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_34_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_34 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1764,7 +1934,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_34_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_34(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1773,10 +1943,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_34_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_34
 
 // @f4 0x1425a50f0
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_35_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_35 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1785,7 +1955,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_35_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_35(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1794,10 +1964,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_35_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_35
 
 // @f4 0x1425a5100
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_36_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_36 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1806,7 +1976,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_36_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_36(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1815,10 +1985,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_36_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_36
 
 // @f4 0x1425a5110
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_37_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_37 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1827,7 +1997,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_37_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_37(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1836,10 +2006,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_37_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_37
 
 // @f4 0x1425a5120
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_38_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_38 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1848,7 +2018,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_38_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_38(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1857,10 +2027,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_38_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_38
 
 // @f4 0x1425a5130
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_39_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_39 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1869,7 +2039,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_39_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_39(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1878,10 +2048,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_39_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_39
 
 // @f4 0x1425a5140
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_40_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_40 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1890,7 +2060,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_40_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_40(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1899,10 +2069,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_40_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_40
 
 // @f4 0x1425a5150
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_41_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_41 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1911,7 +2081,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_41_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_41(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1920,10 +2090,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_41_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_41
 
 // @f4 0x1425a5160
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_42_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_42 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1932,7 +2102,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_42_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_42(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1941,10 +2111,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_42_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_42
 
 // @f4 0x1425a5170
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_43_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_43 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1953,7 +2123,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_43_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_43(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1962,10 +2132,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_43_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_43
 
 // @f4 0x1425a5180
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_44_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_44 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1974,7 +2144,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_44_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_44(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -1983,10 +2153,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_44_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_44
 
 // @f4 0x1425a5190
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_45_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_45 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -1995,7 +2165,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_45_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_45(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -2004,10 +2174,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_45_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_45
 
 // @f4 0x1425a51a0
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_46_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_46 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -2016,7 +2186,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_46_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_46(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -2025,10 +2195,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_46_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_46
 
 // @f4 0x1425a51b0
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_47_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_47 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -2037,7 +2207,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_47_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_47(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -2046,10 +2216,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_47_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_47
 
 // @f4 0x1425a51c0
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_48_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_48 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -2058,7 +2228,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_48_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_48(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -2067,10 +2237,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_48_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_48
 
 // @f4 0x1425a51d0
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_49_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_49 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -2079,7 +2249,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_49_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_49(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -2088,10 +2258,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_49_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_49
 
 // @f4 0x1425a51e0
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_50_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_50 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -2100,7 +2270,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_50_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_50(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -2109,10 +2279,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_50_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_50
 
 // @f4 0x1425a51f0
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_51_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_51 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -2121,7 +2291,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_51_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_51(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -2130,10 +2300,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_51_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_51
 
 // @f4 0x1425a5200
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_52_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_52 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -2142,7 +2312,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_52_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_52(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -2151,10 +2321,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_52_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_52
 
 // @f4 0x1425a5210
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_54_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_54 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -2163,7 +2333,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_54_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_54(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -2172,10 +2342,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_54_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_54
 
 // @f4 0x1425a5220
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_55_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_55 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -2184,7 +2354,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_55_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_55(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -2193,10 +2363,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_55_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_55
 
 // @f4 0x1425a5230
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_56_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_56 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -2205,7 +2375,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_56_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_56(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -2214,10 +2384,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_56_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_56
 
 // @f4 0x1425a5240
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_57_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_57 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -2226,7 +2396,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_57_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_57(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -2235,10 +2405,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_57_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_57
 
 // @f4 0x1425a5250
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_60_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_60 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -2247,7 +2417,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_60_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_60(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -2256,10 +2426,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_60_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_60
 
 // @f4 0x1425a5260
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_61_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_61 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -2268,7 +2438,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_61_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_61(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -2277,10 +2447,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_61_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_61
 
 // @f4 0x1425a5270
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_62_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_62 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -2289,7 +2459,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_62_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_62(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -2298,10 +2468,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_62_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_62
 
 // @f4 0x1425a5280
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_65_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_65 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -2310,7 +2480,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_65_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_65(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -2319,10 +2489,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_65_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_65
 
 // @f4 0x1425a5290
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_11_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_11 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -2331,7 +2501,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_11_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_11(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -2340,10 +2510,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_11_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_11
 
 // @f4 0x1425a52a0
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_12_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_12 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -2352,7 +2522,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_12_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_12(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -2361,10 +2531,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_12_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_12
 
 // @f4 0x1425a52b0
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_13_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_13 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -2373,7 +2543,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_13_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_13(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -2382,10 +2552,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_13_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_13
 
 // @f4 0x1425a52c0
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_14_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_14 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -2394,7 +2564,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_14_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_14(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -2403,10 +2573,10 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_14_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_14
 
 // @f4 0x1425a52d0
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_15_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_15 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
     unsigned int count;             // 0x00
@@ -2415,7 +2585,7 @@ struct CountedCell25a4 {
 };
 
 // Initializes the cell from a source count and a fresh link.
-CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_15_void(CountedCell25a4* self,
+CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_15(CountedCell25a4* self,
                                const CountedCell25a4* source,
                                void* link)
 {
@@ -2424,87 +2594,87 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_
     self->count = incoming;
     return self;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSPlatform_BNetResult_char_15_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_15
 
 // @f4 0x1425a52e0
-namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_pair_BSPlatform_BNetResult_char_void {
+namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers {
 // A 32-bit value and a pointer.
 struct ValueAndPointer
 {
 	unsigned int m_value;  // 00
 	void* m_pointer;       // 08
 
-	ValueAndPointer* std_pair_BSPlatform_BNetResult_char_ctor_pair_BSPlatform_BNetResult_char_void(const ValueAndPointer& a_other);
+	ValueAndPointer* std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers(const ValueAndPointer& a_other);
 };
 
 // Copies the other record into this one; returns this.
-ValueAndPointer* ValueAndPointer::std_pair_BSPlatform_BNetResult_char_ctor_pair_BSPlatform_BNetResult_char_void(const ValueAndPointer& a_other)
+ValueAndPointer* ValueAndPointer::std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers(const ValueAndPointer& a_other)
 {
 	m_value = a_other.m_value;
 	m_pointer = a_other.m_pointer;
 	return this;
 }
-}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_pair_BSPlatform_BNetResult_char_void
+}   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers
 
 // @f4 0x1425a52f0
-namespace ns_BSCRC32_CRC_bnet_BNetError_bnet_BNetError_u_int {
+namespace ns_BSCRC32_CRC_bnet_BNetError_BSBDKHelpers {
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
-// BSCRC32_CRC_bnet_BNetError_bnet_BNetError_u_int: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_bnet_BNetError_bnet_BNetError_u_int(uint64_t* value, uint32_t seed)
+// BSCRC32_CRC_bnet_BNetError_BSBDKHelpers: hash a 64-bit value with the supplied seed.
+uint32_t BSCRC32_CRC_bnet_BNetError_BSBDKHelpers(uint64_t* value, uint32_t seed)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_bnet_BNetError_bnet_BNetError_u_int
+}   // namespace ns_BSCRC32_CRC_bnet_BNetError_BSBDKHelpers
 
 // @f4 0x1425a5310
-namespace ns_BSCRC32_CRC_bnet_BNetError_bnet_BNetError_u_int_BSIntToType_8 {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t*, uint64_t, uint32_t);
+namespace ns_BSCRC32_CRC_bnet_BNetError_BSIntToType {
+void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
-uint32_t BSCRC32_CRC_bnet_BNetError_bnet_BNetError_u_int_BSIntToType_8(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_bnet_BNetError_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
 {
     uint32_t value;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&value, *source, scale);
+    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
     return value;
 }
-}   // namespace ns_BSCRC32_CRC_bnet_BNetError_bnet_BNetError_u_int_BSIntToType_8
+}   // namespace ns_BSCRC32_CRC_bnet_BNetError_BSIntToType
 
 // @f4 0x1425a5330
-namespace ns_BSCRC32_CRC_BSPlatform_BNetResult_BSPlatform_BNetResult_u_int {
+namespace ns_BSCRC32_CRC_BSPlatform_BNetResult_BSBDKHelpers {
 // A 32-bit handle.  src: reasoned name
 struct Handle {
     uint32_t value;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(Handle* handle, uint32_t id, int flags);
+void BSCRC32_GenerateCRC_2(Handle* handle, uint32_t id, int flags);
 
 // The handle for the id.
-uint32_t BSCRC32_CRC_BSPlatform_BNetResult_BSPlatform_BNetResult_u_int(const uint32_t* id, int flags)
+uint32_t BSCRC32_CRC_BSPlatform_BNetResult_BSBDKHelpers(const uint32_t* id, int flags)
 {
     Handle handle;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, *id, flags);
+    BSCRC32_GenerateCRC_2(&handle, *id, flags);
     return handle.value;
 }
-}   // namespace ns_BSCRC32_CRC_BSPlatform_BNetResult_BSPlatform_BNetResult_u_int
+}   // namespace ns_BSCRC32_CRC_BSPlatform_BNetResult_BSBDKHelpers
 
 // @f4 0x1425a5350
-namespace ns_BSCRC32_CRC_BSPlatform_BNetResult_BSPlatform_BNetResult_u_int_BSIntToType_4 {
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(int* apOut, int aiA, int aiB);
+namespace ns_BSCRC32_CRC_BSPlatform_BNetResult_BSIntToType {
+void BSCRC32_GenerateCRC_2(int* apOut, int aiA, int aiB);
 
-int BSCRC32_CRC_BSPlatform_BNetResult_BSPlatform_BNetResult_u_int_BSIntToType_4(int* apThis, int aiValue, void* apUnused)
+int BSCRC32_CRC_BSPlatform_BNetResult_BSIntToType(int* apThis, int aiValue, void* apUnused)
 {
 	int iResult;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&iResult, *apThis, aiValue);
+	BSCRC32_GenerateCRC_2(&iResult, *apThis, aiValue);
 	return iResult;
 }
-}   // namespace ns_BSCRC32_CRC_BSPlatform_BNetResult_BSPlatform_BNetResult_u_int_BSIntToType_4
+}   // namespace ns_BSCRC32_CRC_BSPlatform_BNetResult_BSIntToType
 
 // @f4 0x1425a5370
-namespace ns_BSTScatterTableKernel_GetAt_BSBDKHelpers {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers {
 struct TableEntry
 {
 	uint32_t key;
@@ -2521,7 +2691,7 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSBDKHelpers(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
 {
 	TableEntry* found = NULL;
 	if (entries)
@@ -2545,10 +2715,10 @@ bool BSTScatterTableKernel_GetAt_BSBDKHelpers(TableHeader* table, TableEntry* en
 		*value = found->value;
 	return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSBDKHelpers
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers
 
 // @f4 0x1425a53e0
-namespace ns_BSTScatterTableKernel_GetAt_BSBDKHelpers_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers {
 struct TableEntry {
     void* key;
     uint32_t value;
@@ -2563,7 +2733,7 @@ struct Table {
 };
 
 // Looks up a key in a chained table and copies the found value out.
-bool BSTScatterTableKernel_GetAt_BSBDKHelpers_2(Table* table, TableEntry* entries, uint32_t hash, void** key, uint32_t* result)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers(Table* table, TableEntry* entries, uint32_t hash, void** key, uint32_t* result)
 {
     TableEntry* found = 0;
     if (entries) {
@@ -2584,13 +2754,13 @@ bool BSTScatterTableKernel_GetAt_BSBDKHelpers_2(Table* table, TableEntry* entrie
     }
     return hit;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSBDKHelpers_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers
 
 // @f4 0x1425a5450
-namespace ns_BSTScatterTableBase_KillTable_void_bnet_BNetError_BSPlatform_BNetResult_bool {
+namespace ns_BSTScatterTableBase_KillTable_bnet {
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_void_bnet_BNetError_BSPlatform_BNetResult_bool(void* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_bnet(void* self, VisitFn fn, bool resetCount)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint8_t* entries = *reinterpret_cast<uint8_t**>(base + 0x3018);
@@ -2615,13 +2785,13 @@ void BSTScatterTableBase_KillTable_void_bnet_BNetError_BSPlatform_BNetResult_boo
     *reinterpret_cast<uint32_t*>(base + 0x8) = cap;
     *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_bnet_BNetError_BSPlatform_BNetResult_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_bnet
 
 // @f4 0x1425a54e0
-namespace ns_BSTScatterTableBase_KillTable_void_BSPlatform_BNetResult_char_bool {
+namespace ns_BSTScatterTableBase_KillTable_BSPlatform_324 {
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_void_BSPlatform_BNetResult_char_bool(void* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_BSPlatform_324(void* self, VisitFn fn, bool resetCount)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint8_t* entries = *reinterpret_cast<uint8_t**>(base + 0x3018);
@@ -2646,10 +2816,10 @@ void BSTScatterTableBase_KillTable_void_BSPlatform_BNetResult_char_bool(void* se
     *reinterpret_cast<uint32_t*>(base + 0x8) = cap;
     *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_BSPlatform_BNetResult_char_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_BSPlatform_324
 
 // @f4 0x1425a5570
-namespace ns_BSTScatterTableKernel_SetAt_BSBDKHelpers {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers {
 struct ScatterEntry {
     uint64_t key;
     uint32_t value;
@@ -2659,8 +2829,8 @@ struct ScatterEntry {
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSBDKHelpers(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_bnet(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -2691,10 +2861,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
                 cur = cur->next;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSBDKHelpers(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_bnet(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) ScatterEntry(*key, *value, entry->next);
@@ -2714,10 +2884,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSBDKHelpers
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers
 
 // @f4 0x1425a56e0
-namespace ns_BSTScatterTableKernel_SetAt_BSBDKHelpers_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers {
 struct ScatterEntry {
     uint32_t key;
     uint64_t value;
@@ -2728,8 +2898,8 @@ struct ScatterEntry {
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSBDKHelpers_2(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPlatform_324(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -2762,10 +2932,10 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint3
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSBDKHelpers_2(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPlatform_324(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) ScatterEntry(*key, *value, entry->next);
@@ -2785,14 +2955,14 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint3
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSBDKHelpers_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers
 
 // @f4 0x1425a5850
-namespace ns_BSTScatterTableBase_SetAtImpl_BSBDKHelpers {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers {
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* outSlot, void*, unsigned int);
-unsigned char BSTScatterTableKernel_SetAt_BSBDKHelpers(void* self, void* list, unsigned int index, void* item, void* arg5, void* arg6);
-void BSTScatterTableBase_Rehash_BSBDKHelpers(void* self);
+void BSCRC32_GenerateCRC_uint64(unsigned int* outSlot, void*, unsigned int);
+unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers(void* self, void* list, unsigned int index, void* item, void* arg5, void* arg6);
+void BSTScatterTableBase_Rehash_bnet(void* self);
 }
 
 struct EntryOwner
@@ -2808,24 +2978,24 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, v
     unsigned int index;
     unsigned char result;
 
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&slot, *item, 0);
+    BSCRC32_GenerateCRC_uint64(&slot, *item, 0);
     index = slot;
-    result = BSTScatterTableKernel_SetAt_BSBDKHelpers(self, self->entryList_3018, index, item, arg3, arg4);
+    result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers(self, self->entryList_3018, index, item, arg3, arg4);
     while (result == 0)
     {
-        BSTScatterTableBase_Rehash_BSBDKHelpers(self);
-        result = BSTScatterTableKernel_SetAt_BSBDKHelpers(self, self->entryList_3018, index, item, arg3, arg4);
+        BSTScatterTableBase_Rehash_bnet(self);
+        result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers(self, self->entryList_3018, index, item, arg3, arg4);
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSBDKHelpers
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers
 
 // @f4 0x1425a58f0
-namespace ns_BSTScatterTableBase_SetAtImpl_BSBDKHelpers_2 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers {
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* outSlot, unsigned int, unsigned int);
-unsigned char BSTScatterTableKernel_SetAt_BSBDKHelpers_2(void* self, void* list, unsigned int index, void* item, void* arg5, void* arg6);
-void BSTScatterTableBase_Rehash_BSBDKHelpers_2(void* self);
+void BSCRC32_GenerateCRC_2(unsigned int* outSlot, unsigned int, unsigned int);
+unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers(void* self, void* list, unsigned int index, void* item, void* arg5, void* arg6);
+void BSTScatterTableBase_Rehash_BSPlatform_324(void* self);
 }
 
 struct EntryOwner
@@ -2841,17 +3011,17 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, v
     unsigned int index;
     unsigned char result;
 
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&slot, *(unsigned int*)item, 0);
+    BSCRC32_GenerateCRC_2(&slot, *(unsigned int*)item, 0);
     index = slot;
-    result = BSTScatterTableKernel_SetAt_BSBDKHelpers_2(self, self->entryList_3018, index, item, arg3, arg4);
+    result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers(self, self->entryList_3018, index, item, arg3, arg4);
     while (result == 0)
     {
-        BSTScatterTableBase_Rehash_BSBDKHelpers_2(self);
-        result = BSTScatterTableKernel_SetAt_BSBDKHelpers_2(self, self->entryList_3018, index, item, arg3, arg4);
+        BSTScatterTableBase_Rehash_BSPlatform_324(self);
+        result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers(self, self->entryList_3018, index, item, arg3, arg4);
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSBDKHelpers_2
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers
 
 // @f4 0x1425a5d00
 namespace ns_std_make_pair_bnet_BNetError_BSPlatform_BNetResult {
@@ -4004,23 +4174,23 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_15(CountedCell25a4* se
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_15
 
 // @f4 0x1425a6070
-namespace ns_BSTHashMap_ctor_BSBDKHelpers {
-extern char BSTScatterTableKernel_deadbeef_397;
+namespace ns_BSTHashMap_ctor_bnet {
+extern char BSTScatterTableKernel_deadbeef_bnet;
 
-void* BSTHashMap_ctor_BSBDKHelpers(void* rcx)
+void* BSTHashMap_ctor_bnet(void* rcx)
 {
     *(uint64_t*)((uint8_t*)rcx + 0x0c) = 0;
     *(uint32_t*)((uint8_t*)rcx + 0x14) = 0;
-    *(void**)((uint8_t*)rcx + 0x18) = (void*)&BSTScatterTableKernel_deadbeef_397;
+    *(void**)((uint8_t*)rcx + 0x18) = (void*)&BSTScatterTableKernel_deadbeef_bnet;
     *(uint64_t*)((uint8_t*)rcx + 0x3020) = 0;
     return rcx;
 }
-}   // namespace ns_BSTHashMap_ctor_BSBDKHelpers
+}   // namespace ns_BSTHashMap_ctor_bnet
 
 // @f4 0x1425a6090
-namespace ns_BSTHashMap_ctor_BSBDKHelpers_2 {
+namespace ns_BSTHashMap_ctor_char {
 // src: the offsets, widths and order are the machine code of the function itself.
-extern char BSTScatterTableKernel_deadbeef_398;
+extern char BSTScatterTableKernel_deadbeef_BSPlatform_324;
 
 #pragma pack(push, 1)
 struct Target
@@ -4034,37 +4204,37 @@ struct Target
 };
 #pragma pack(pop)
 
-Target* BSTHashMap_ctor_BSBDKHelpers_2(Target* self)
+Target* BSTHashMap_ctor_char(Target* self)
 {
     self->field_00c = 0;
     self->field_014 = 0;
-    self->field_018 = &BSTScatterTableKernel_deadbeef_398;
+    self->field_018 = &BSTScatterTableKernel_deadbeef_BSPlatform_324;
     self->field_3020 = 0;
 
     return self;
 }
-}   // namespace ns_BSTHashMap_ctor_BSBDKHelpers_2
+}   // namespace ns_BSTHashMap_ctor_char
 
 // @f4 0x1425a60b0
-namespace ns_BSTHashMapBase_ctor_BSBDKHelpers {
-extern char BSTScatterTableKernel_deadbeef_397;
+namespace ns_BSTHashMapBase_ctor_bnet {
+extern char BSTScatterTableKernel_deadbeef_bnet;
 
-void* BSTHashMapBase_ctor_BSBDKHelpers(void* rcx)
+void* BSTHashMapBase_ctor_bnet(void* rcx)
 {
     *(uint64_t*)((uint8_t*)rcx + 0x0c) = 0;
     *(uint32_t*)((uint8_t*)rcx + 0x14) = 0;
-    *(void**)((uint8_t*)rcx + 0x18) = (void*)&BSTScatterTableKernel_deadbeef_397;
+    *(void**)((uint8_t*)rcx + 0x18) = (void*)&BSTScatterTableKernel_deadbeef_bnet;
     *(uint64_t*)((uint8_t*)rcx + 0x3020) = 0;
     return rcx;
 }
-}   // namespace ns_BSTHashMapBase_ctor_BSBDKHelpers
+}   // namespace ns_BSTHashMapBase_ctor_bnet
 
 // @f4 0x1425a60d0
-namespace ns_BSTHashMapBase_ctor_BSBDKHelpers_2 {
-extern char BSTScatterTableKernel_deadbeef_398;
+namespace ns_BSTHashMapBase_ctor_BSPlatform_324 {
+extern char BSTScatterTableKernel_deadbeef_BSPlatform_324;
 
 #pragma pack(push, 4)
-struct BSTHashMapBase_ctor_BSBDKHelpers_2_Buffer {
+struct BSTHashMapBase_ctor_BSPlatform_324_Buffer {
     char unknown0[0xc];
     uint64_t first;
     uint32_t second;
@@ -4072,42 +4242,42 @@ struct BSTHashMapBase_ctor_BSBDKHelpers_2_Buffer {
     char unknown20[0x3000];
     uint64_t last;
 
-    BSTHashMapBase_ctor_BSBDKHelpers_2_Buffer* BSTHashMapBase_ctor_BSBDKHelpers_2();
+    BSTHashMapBase_ctor_BSPlatform_324_Buffer* BSTHashMapBase_ctor_BSPlatform_324();
 };
 #pragma pack(pop)
 
 // Resets the buffer header: clears the counters and points the table at the shared empty table.
-BSTHashMapBase_ctor_BSBDKHelpers_2_Buffer* BSTHashMapBase_ctor_BSBDKHelpers_2_Buffer::BSTHashMapBase_ctor_BSBDKHelpers_2()
+BSTHashMapBase_ctor_BSPlatform_324_Buffer* BSTHashMapBase_ctor_BSPlatform_324_Buffer::BSTHashMapBase_ctor_BSPlatform_324()
 {
     first = 0;
     second = 0;
-    table = &BSTScatterTableKernel_deadbeef_398;
+    table = &BSTScatterTableKernel_deadbeef_BSPlatform_324;
     last = 0;
     return this;
 }
-}   // namespace ns_BSTHashMapBase_ctor_BSBDKHelpers_2
+}   // namespace ns_BSTHashMapBase_ctor_BSPlatform_324
 
 // @f4 0x1425a60f0
-namespace ns_BSTScatterTable_ctor_BSBDKHelpers {
-extern char BSTScatterTableKernel_deadbeef_397;
+namespace ns_BSTScatterTable_ctor_bnet {
+extern char BSTScatterTableKernel_deadbeef_bnet;
 
-void* BSTScatterTable_ctor_BSBDKHelpers(void* obj)
+void* BSTScatterTable_ctor_bnet(void* obj)
 {
     *(uint64_t*)((uint8_t*)obj + 0x04) = 0;
     *(uint32_t*)((uint8_t*)obj + 0x0c) = 0;
-    *(void**)((uint8_t*)obj + 0x10) = (void*)&BSTScatterTableKernel_deadbeef_397;
+    *(void**)((uint8_t*)obj + 0x10) = (void*)&BSTScatterTableKernel_deadbeef_bnet;
     *(uint64_t*)((uint8_t*)obj + 0x3018) = 0;
     return obj;
 }
-}   // namespace ns_BSTScatterTable_ctor_BSBDKHelpers
+}   // namespace ns_BSTScatterTable_ctor_bnet
 
 // @f4 0x1425a6110
-namespace ns_BSTScatterTable_ctor_BSBDKHelpers_2 {
+namespace ns_BSTScatterTable_ctor_char {
 // src: reasoned name
 // Clears the bookkeeping words of a fresh 0x3020-byte data block and tags it with the shared descriptor, then
 // hands the block back.
 
-extern char BSTScatterTableKernel_deadbeef_398;
+extern char BSTScatterTableKernel_deadbeef_BSPlatform_324;
 
 struct LargeBlock
 {
@@ -4120,27 +4290,27 @@ struct LargeBlock
     uint64_t    unknown_3018;
 };
 
-LargeBlock* BSTScatterTable_ctor_BSBDKHelpers_2(LargeBlock* block)
+LargeBlock* BSTScatterTable_ctor_char(LargeBlock* block)
 {
     block->unknown_04 = 0;
     block->unknown_08 = 0;
     block->unknown_0c = 0;
-    block->descriptor = &BSTScatterTableKernel_deadbeef_398;
+    block->descriptor = &BSTScatterTableKernel_deadbeef_BSPlatform_324;
     block->unknown_3018 = 0;
 
     return block;
 }
-}   // namespace ns_BSTScatterTable_ctor_BSBDKHelpers_2
+}   // namespace ns_BSTScatterTable_ctor_char
 
 // @f4 0x1425a6130
-namespace ns_BSTScatterTableBase_ctor_BSBDKHelpers {
+namespace ns_BSTScatterTableBase_ctor_bnet {
 struct ScatterEntry
 {
     uint64_t unk00;
     void* next;
 };
 
-extern ScatterEntry BSTScatterTableKernel_deadbeef_397;
+extern ScatterEntry BSTScatterTableKernel_deadbeef_bnet;
 
 struct FixedScatterTable
 {
@@ -4152,23 +4322,23 @@ struct FixedScatterTable
     uint8_t storage[0x3000];
     ScatterEntry* entries;
 
-    FixedScatterTable* BSTScatterTableBase_ctor_BSBDKHelpers();
+    FixedScatterTable* BSTScatterTableBase_ctor_bnet();
 };
 
-FixedScatterTable* FixedScatterTable::BSTScatterTableBase_ctor_BSBDKHelpers()
+FixedScatterTable* FixedScatterTable::BSTScatterTableBase_ctor_bnet()
 {
     capacity = 0;
     freeCount = 0;
     lastFree = 0;
-    sentinel = &BSTScatterTableKernel_deadbeef_397;
+    sentinel = &BSTScatterTableKernel_deadbeef_bnet;
     entries = 0;
     return this;
 }
-}   // namespace ns_BSTScatterTableBase_ctor_BSBDKHelpers
+}   // namespace ns_BSTScatterTableBase_ctor_bnet
 
 // @f4 0x1425a6150
-namespace ns_BSTScatterTableBase_ctor_BSBDKHelpers_2 {
-extern char BSTScatterTableKernel_deadbeef_398;
+namespace ns_BSTScatterTableBase_ctor_BSPlatform_324 {
+extern char BSTScatterTableKernel_deadbeef_BSPlatform_324;
 
 struct LargeBlock
 {
@@ -4181,17 +4351,17 @@ struct LargeBlock
     uint64_t    unknown_3018;
 };
 
-LargeBlock* BSTScatterTableBase_ctor_BSBDKHelpers_2(LargeBlock* block)
+LargeBlock* BSTScatterTableBase_ctor_BSPlatform_324(LargeBlock* block)
 {
     block->unknown_04 = 0;
     block->unknown_08 = 0;
     block->unknown_0c = 0;
-    block->descriptor = &BSTScatterTableKernel_deadbeef_398;
+    block->descriptor = &BSTScatterTableKernel_deadbeef_BSPlatform_324;
     block->unknown_3018 = 0;
 
     return block;
 }
-}   // namespace ns_BSTScatterTableBase_ctor_BSBDKHelpers_2
+}   // namespace ns_BSTScatterTableBase_ctor_BSPlatform_324
 
 // @f4 0x1425a6170
 namespace ns_BSTScatterTableDefaultHashPolicy_bnet_BNetError_ctor {
@@ -4211,15 +4381,15 @@ void* BSTScatterTableDefaultHashPolicy_BSPlatform_BNetResult_ctor(void* value)
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BSPlatform_BNetResult_ctor
 
 // @f4 0x1425a6190
-namespace ns_BSTScatterTableDefaultKVStorage_ctor_bnet_BNetError_BSPlatform_BNetResult {
-extern "C" void* BSTScatterTableDefaultKVStorage_ctor_bnet_BNetError_BSPlatform_BNetResult(void* dest, void* src, uint32_t* val)
+namespace ns_BSTScatterTableDefaultKVStorage_ctor_bnet {
+extern "C" void* BSTScatterTableDefaultKVStorage_ctor_bnet(void* dest, void* src, uint32_t* val)
 {
     *reinterpret_cast<uint64_t*>(dest) = *reinterpret_cast<uint64_t*>(src);
     *reinterpret_cast<uint32_t*>((uint8_t*)dest + 8) = *val;
 
     return dest;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_bnet_BNetError_BSPlatform_BNetResult
+}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_bnet
 
 // @f4 0x1425a61a0
 namespace ns_BSTScatterTableDefaultKVStorage_BSPlatform_BNetResult_char_ctor {
@@ -4232,7 +4402,7 @@ uint8_t* CopyInputsToDwordAt0AndQwordAt8(uint8_t* fields, const uint32_t* first,
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSPlatform_BNetResult_char_ctor
 
 // @f4 0x1425a61b0
-namespace ns_BSTScatterTableEntry_ctor_BSBDKHelpers {
+namespace ns_BSTScatterTableEntry_ctor_bnet {
 struct Arg2;
 struct Object;
 struct Arg3;
@@ -4255,7 +4425,7 @@ struct Arg3
 	unsigned int u0;
 };
 
-Object* BSTScatterTableEntry_ctor_BSBDKHelpers(Object* apThis, unsigned __int64 auiArg1, Arg2* apArg2, Arg3* apArg3)
+Object* BSTScatterTableEntry_ctor_bnet(Object* apThis, unsigned __int64 auiArg1, Arg2* apArg2, Arg3* apArg3)
 {
 	apThis->u0 = apArg2->u0;
 	unsigned int v0 = apArg3->u0;
@@ -4263,10 +4433,10 @@ Object* BSTScatterTableEntry_ctor_BSBDKHelpers(Object* apThis, unsigned __int64 
 	apThis->u8 = v0;
 	return apThis;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_BSBDKHelpers
+}   // namespace ns_BSTScatterTableEntry_ctor_bnet
 
 // @f4 0x1425a61d0
-namespace ns_BSTScatterTableEntry_ctor_BSBDKHelpers_2 {
+namespace ns_BSTScatterTableEntry_ctor_BSPlatform_BNetResult {
 // src: REASONED initializes one value field and the fields supplied through both input pointers.
 uint8_t* InitializeThreeInputsAt0And10And8(uint8_t* fields, uintptr_t value, const uint32_t* first, const uintptr_t* second) {
     *reinterpret_cast<uint32_t*>(fields + 0) = first[0];
@@ -4275,11 +4445,11 @@ uint8_t* InitializeThreeInputsAt0And10And8(uint8_t* fields, uintptr_t value, con
     *reinterpret_cast<uint64_t*>(fields + 8) = extra;
     return fields;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_BSBDKHelpers_2
+}   // namespace ns_BSTScatterTableEntry_ctor_BSPlatform_BNetResult
 
 // @f4 0x1425a61f0
-namespace ns_BSTScatterTableKernel_ctor_BSBDKHelpers {
-extern char BSTScatterTableKernel_deadbeef_397;
+namespace ns_BSTScatterTableKernel_ctor_bnet {
+extern char BSTScatterTableKernel_deadbeef_bnet;
 
 struct Thing
 {
@@ -4290,17 +4460,17 @@ struct Thing
     char* ptr;
 };
 
-Thing* BSTScatterTableKernel_ctor_BSBDKHelpers(Thing* self)
+Thing* BSTScatterTableKernel_ctor_bnet(Thing* self)
 {
     self->a = self->b = 0;
     self->c = 0;
-    self->ptr = &BSTScatterTableKernel_deadbeef_397;
+    self->ptr = &BSTScatterTableKernel_deadbeef_bnet;
     return self;
 }
-}   // namespace ns_BSTScatterTableKernel_ctor_BSBDKHelpers
+}   // namespace ns_BSTScatterTableKernel_ctor_bnet
 
 // @f4 0x1425a6210
-namespace ns_BSTScatterTableKernel_ctor_BSBDKHelpers_2 {
+namespace ns_BSTScatterTableKernel_ctor_char {
 #pragma pack(push, 1)
 struct Object
 {
@@ -4310,25 +4480,25 @@ struct Object
 	void** pVtable10;
 };
 #pragma pack(pop)
-extern void* BSTScatterTableKernel_deadbeef_398[];
+extern void* BSTScatterTableKernel_deadbeef_BSPlatform_324[];
 
-Object* BSTScatterTableKernel_ctor_BSBDKHelpers_2(Object* apThis)
+Object* BSTScatterTableKernel_ctor_char(Object* apThis)
 {
 	apThis->u4 = 0;
 	apThis->uc = 0;
-	apThis->pVtable10 = BSTScatterTableKernel_deadbeef_398;
+	apThis->pVtable10 = BSTScatterTableKernel_deadbeef_BSPlatform_324;
 	return apThis;
 }
-}   // namespace ns_BSTScatterTableKernel_ctor_BSBDKHelpers_2
+}   // namespace ns_BSTScatterTableKernel_ctor_char
 
 // @f4 0x1425a6230
-namespace ns_BSTStaticHashMap_ctor_BSBDKHelpers {
-extern const char BSTScatterTableKernel_deadbeef_397[];
+namespace ns_BSTStaticHashMap_ctor_bnet {
+extern const char BSTScatterTableKernel_deadbeef_bnet[];
 
 // Reasoned: constructor; empty buffer with the default name.
-struct BSTStaticHashMap_ctor_BSBDKHelpers_Buffer
+struct BSTStaticHashMap_ctor_bnet_Buffer
 {
-    BSTStaticHashMap_ctor_BSBDKHelpers_Buffer* BSTStaticHashMap_ctor_BSBDKHelpers();
+    BSTStaticHashMap_ctor_bnet_Buffer* BSTStaticHashMap_ctor_bnet();
 
     uint8_t  unk00[0xc];
     uint32_t    a;    // 0x0c
@@ -4339,26 +4509,26 @@ struct BSTStaticHashMap_ctor_BSBDKHelpers_Buffer
     void*       data; // 0x3020
 };
 
-BSTStaticHashMap_ctor_BSBDKHelpers_Buffer* BSTStaticHashMap_ctor_BSBDKHelpers_Buffer::BSTStaticHashMap_ctor_BSBDKHelpers()
+BSTStaticHashMap_ctor_bnet_Buffer* BSTStaticHashMap_ctor_bnet_Buffer::BSTStaticHashMap_ctor_bnet()
 {
 
     a = 0;
-    name = BSTScatterTableKernel_deadbeef_397;
+    name = BSTScatterTableKernel_deadbeef_bnet;
     b = 0;
     c = 0;
     data = NULL;
     return this;
 }
-}   // namespace ns_BSTStaticHashMap_ctor_BSBDKHelpers
+}   // namespace ns_BSTStaticHashMap_ctor_bnet
 
 // @f4 0x1425a6250
-namespace ns_BSTStaticHashMap_ctor_BSBDKHelpers_2 {
-extern const char BSTScatterTableKernel_deadbeef_398[];
+namespace ns_BSTStaticHashMap_ctor_char {
+extern const char BSTScatterTableKernel_deadbeef_BSPlatform_324[];
 
 // Reasoned: constructor; empty buffer with the default name.
-struct BSTStaticHashMap_ctor_BSBDKHelpers_2_Buffer
+struct BSTStaticHashMap_ctor_char_Buffer
 {
-    BSTStaticHashMap_ctor_BSBDKHelpers_2_Buffer* BSTStaticHashMap_ctor_BSBDKHelpers_2();
+    BSTStaticHashMap_ctor_char_Buffer* BSTStaticHashMap_ctor_char();
 
     uint8_t  unk00[0xc];
     uint32_t    a;    // 0x0c
@@ -4369,20 +4539,20 @@ struct BSTStaticHashMap_ctor_BSBDKHelpers_2_Buffer
     void*       data; // 0x3020
 };
 
-BSTStaticHashMap_ctor_BSBDKHelpers_2_Buffer* BSTStaticHashMap_ctor_BSBDKHelpers_2_Buffer::BSTStaticHashMap_ctor_BSBDKHelpers_2()
+BSTStaticHashMap_ctor_char_Buffer* BSTStaticHashMap_ctor_char_Buffer::BSTStaticHashMap_ctor_char()
 {
     a = 0;
-    name = BSTScatterTableKernel_deadbeef_398;
+    name = BSTScatterTableKernel_deadbeef_BSPlatform_324;
     b = 0;
     c = 0;
     data = NULL;
     return this;
 }
-}   // namespace ns_BSTStaticHashMap_ctor_BSBDKHelpers_2
+}   // namespace ns_BSTStaticHashMap_ctor_char
 
 // @f4 0x1425a6270
 namespace ns_BSTStaticHashMapBase_ScatterTableType_ctor {
-extern const char BSTScatterTableKernel_deadbeef_397[];
+extern const char BSTScatterTableKernel_deadbeef_bnet[];
 
 // Reasoned: constructor; empty buffer with the default name.
 struct BSTStaticHashMapBase_ScatterTableType_ctor_Buffer
@@ -4401,7 +4571,7 @@ struct BSTStaticHashMapBase_ScatterTableType_ctor_Buffer
 BSTStaticHashMapBase_ScatterTableType_ctor_Buffer* BSTStaticHashMapBase_ScatterTableType_ctor_Buffer::BSTStaticHashMapBase_ScatterTableType_ctor()
 {
     a = 0;
-    name = BSTScatterTableKernel_deadbeef_397;
+    name = BSTScatterTableKernel_deadbeef_bnet;
     b = 0;
     c = 0;
     data = NULL;
@@ -4411,7 +4581,7 @@ BSTStaticHashMapBase_ScatterTableType_ctor_Buffer* BSTStaticHashMapBase_ScatterT
 
 // @f4 0x1425a6290
 namespace ns_BSTStaticHashMapBase_ScatterTableType_BSPlatform_BNetResult_char_ctor {
-extern const char BSTScatterTableKernel_deadbeef_398[];
+extern const char BSTScatterTableKernel_deadbeef_BSPlatform_324[];
 
 // Reasoned: constructor; empty buffer with the default name.
 struct BSTStaticHashMapBase_ScatterTableType_BSPlatform_BNetResult_char_ctor_Buffer
@@ -4430,7 +4600,7 @@ struct BSTStaticHashMapBase_ScatterTableType_BSPlatform_BNetResult_char_ctor_Buf
 BSTStaticHashMapBase_ScatterTableType_BSPlatform_BNetResult_char_ctor_Buffer* BSTStaticHashMapBase_ScatterTableType_BSPlatform_BNetResult_char_ctor_Buffer::BSTStaticHashMapBase_ScatterTableType_BSPlatform_BNetResult_char_ctor()
 {
     a = 0;
-    name = BSTScatterTableKernel_deadbeef_398;
+    name = BSTScatterTableKernel_deadbeef_BSPlatform_324;
     b = 0;
     c = 0;
     data = NULL;
@@ -4439,7 +4609,7 @@ BSTStaticHashMapBase_ScatterTableType_BSPlatform_BNetResult_char_ctor_Buffer* BS
 }   // namespace ns_BSTStaticHashMapBase_ScatterTableType_BSPlatform_BNetResult_char_ctor
 
 // @f4 0x1425a62b0
-namespace ns_BSTHashMap_dtor_BSBDKHelpers {
+namespace ns_BSTHashMap_dtor_bnet {
 struct Object;
 
 struct Object
@@ -4448,16 +4618,16 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_dtor_BSBDKHelpers(void*);
+void BSTScatterTableBase_dtor_bnet(void*);
 
-void BSTHashMap_dtor_BSBDKHelpers(Object* apArg1)
+void BSTHashMap_dtor_bnet(Object* apArg1)
 {
-    BSTScatterTableBase_dtor_BSBDKHelpers(&apArg1->m8);
+    BSTScatterTableBase_dtor_bnet(&apArg1->m8);
 }
-}   // namespace ns_BSTHashMap_dtor_BSBDKHelpers
+}   // namespace ns_BSTHashMap_dtor_bnet
 
 // @f4 0x1425a62c0
-namespace ns_BSTHashMap_dtor_BSBDKHelpers_2 {
+namespace ns_BSTHashMap_dtor_char {
 struct Object;
 
 struct Object
@@ -4466,16 +4636,16 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_dtor_BSBDKHelpers_2(void*);
+void BSTScatterTableBase_dtor_BSPlatform_324(void*);
 
-void BSTHashMap_dtor_BSBDKHelpers_2(Object* apArg1)
+void BSTHashMap_dtor_char(Object* apArg1)
 {
-    BSTScatterTableBase_dtor_BSBDKHelpers_2(&apArg1->m8);
+    BSTScatterTableBase_dtor_BSPlatform_324(&apArg1->m8);
 }
-}   // namespace ns_BSTHashMap_dtor_BSBDKHelpers_2
+}   // namespace ns_BSTHashMap_dtor_char
 
 // @f4 0x1425a62d0
-namespace ns_BSTHashMapBase_dtor_BSBDKHelpers {
+namespace ns_BSTHashMapBase_dtor_bnet {
 struct Object;
 
 struct Object
@@ -4484,16 +4654,16 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_dtor_BSBDKHelpers(void*);
+void BSTScatterTableBase_dtor_bnet(void*);
 
-void BSTHashMapBase_dtor_BSBDKHelpers(Object* apArg1)
+void BSTHashMapBase_dtor_bnet(Object* apArg1)
 {
-    BSTScatterTableBase_dtor_BSBDKHelpers(&apArg1->m8);
+    BSTScatterTableBase_dtor_bnet(&apArg1->m8);
 }
-}   // namespace ns_BSTHashMapBase_dtor_BSBDKHelpers
+}   // namespace ns_BSTHashMapBase_dtor_bnet
 
 // @f4 0x1425a62e0
-namespace ns_BSTHashMapBase_dtor_BSBDKHelpers_2 {
+namespace ns_BSTHashMapBase_dtor_char {
 struct Object;
 
 struct Object
@@ -4502,38 +4672,38 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_dtor_BSBDKHelpers_2(void*);
+void BSTScatterTableBase_dtor_BSPlatform_324(void*);
 
-void BSTHashMapBase_dtor_BSBDKHelpers_2(Object* apArg1)
+void BSTHashMapBase_dtor_char(Object* apArg1)
 {
-    BSTScatterTableBase_dtor_BSBDKHelpers_2(&apArg1->m8);
+    BSTScatterTableBase_dtor_BSPlatform_324(&apArg1->m8);
 }
-}   // namespace ns_BSTHashMapBase_dtor_BSBDKHelpers_2
+}   // namespace ns_BSTHashMapBase_dtor_char
 
 // @f4 0x1425a62f0
-namespace ns_BSTScatterTable_dtor_BSBDKHelpers {
-void BSTScatterTableBase_dtor_BSBDKHelpers();
+namespace ns_BSTScatterTable_dtor_bnet {
+void BSTScatterTableBase_dtor_bnet();
 
-void BSTScatterTable_dtor_BSBDKHelpers(void)
+void BSTScatterTable_dtor_bnet(void)
 {
-    BSTScatterTableBase_dtor_BSBDKHelpers();
+    BSTScatterTableBase_dtor_bnet();
     return;
 }
-}   // namespace ns_BSTScatterTable_dtor_BSBDKHelpers
+}   // namespace ns_BSTScatterTable_dtor_bnet
 
 // @f4 0x1425a6300
-namespace ns_BSTScatterTable_dtor_BSBDKHelpers_2 {
-void BSTScatterTableBase_dtor_BSBDKHelpers_2();
+namespace ns_BSTScatterTable_dtor_char {
+void BSTScatterTableBase_dtor_BSPlatform_324();
 
-void BSTScatterTable_dtor_BSBDKHelpers_2(void)
+void BSTScatterTable_dtor_char(void)
 {
-    BSTScatterTableBase_dtor_BSBDKHelpers_2();
+    BSTScatterTableBase_dtor_BSPlatform_324();
     return;
 }
-}   // namespace ns_BSTScatterTable_dtor_BSBDKHelpers_2
+}   // namespace ns_BSTScatterTable_dtor_char
 
 // @f4 0x1425a6310
-namespace ns_BSTScatterTableBase_dtor_BSBDKHelpers {
+namespace ns_BSTScatterTableBase_dtor_bnet {
 struct InlineScatterBucket {
     uintptr_t key;
     uintptr_t value;
@@ -4550,7 +4720,7 @@ struct InlineScatterTable512 {
     InlineScatterBucket* buckets;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_bnet_BNetError_BSPlatform_BNetResult(uintptr_t* key, uintptr_t* value);
+void BSTScatterTableKernel_NoOpFunctor_bnet(uintptr_t* key, uintptr_t* value);
 
 // src: reasoned name from destroying occupied buckets and resetting the inline scatter table.
 void ClearInlineScatterTable512(InlineScatterTable512* table)
@@ -4561,7 +4731,7 @@ void ClearInlineScatterTable512(InlineScatterTable512* table)
         while (remaining != 0) {
             --remaining;
             if (bucket->next) {
-                BSTScatterTableKernel_NoOpFunctor_bnet_BNetError_BSPlatform_BNetResult(&bucket->key, &bucket->value);
+                BSTScatterTableKernel_NoOpFunctor_bnet(&bucket->key, &bucket->value);
                 bucket->next = nullptr;
             }
             ++bucket;
@@ -4575,10 +4745,10 @@ void ClearInlineScatterTable512(InlineScatterTable512* table)
     }
     table->nextFree = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_BSBDKHelpers
+}   // namespace ns_BSTScatterTableBase_dtor_bnet
 
 // @f4 0x1425a63a0
-namespace ns_BSTScatterTableBase_dtor_BSBDKHelpers_2 {
+namespace ns_BSTScatterTableBase_dtor_BSPlatform_324 {
 struct InlineScatterBucket {
     uintptr_t key;
     uintptr_t value;
@@ -4595,7 +4765,7 @@ struct InlineScatterTable512 {
     InlineScatterBucket* buckets;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_BSPlatform_BNetResult_char(uintptr_t* key, uintptr_t* value);
+void BSTScatterTableKernel_NoOpFunctor_BSPlatform_324(uintptr_t* key, uintptr_t* value);
 
 // src: reasoned name from destroying occupied buckets and resetting the inline scatter table.
 void ClearInlineScatterTable512(InlineScatterTable512* table)
@@ -4606,7 +4776,7 @@ void ClearInlineScatterTable512(InlineScatterTable512* table)
         while (remaining != 0) {
             --remaining;
             if (bucket->next) {
-                BSTScatterTableKernel_NoOpFunctor_BSPlatform_BNetResult_char(&bucket->key, &bucket->value);
+                BSTScatterTableKernel_NoOpFunctor_BSPlatform_324(&bucket->key, &bucket->value);
                 bucket->next = nullptr;
             }
             ++bucket;
@@ -4620,10 +4790,10 @@ void ClearInlineScatterTable512(InlineScatterTable512* table)
     }
     table->nextFree = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_BSBDKHelpers_2
+}   // namespace ns_BSTScatterTableBase_dtor_BSPlatform_324
 
 // @f4 0x1425a64f0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSBDKHelpers {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_bnet {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -4637,7 +4807,7 @@ struct OwnedObject
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BSBDKHelpers(OwnedObject* object, uint32_t flags)
+void* BSTScatterTableEntry_scalar_deleting_dtor_bnet(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
@@ -4649,10 +4819,10 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSBDKHelpers(OwnedObject* object
     }
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSBDKHelpers
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_bnet
 
 // @f4 0x1425a6540
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSBDKHelpers_2 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPlatform_BNetResult {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4667,17 +4837,17 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BSBDKHelpers_2(void** self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSPlatform_BNetResult(void** self, uint32_t flags) {
     self[2] = nullptr;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSBDKHelpers_2
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPlatform_BNetResult
 
 // @f4 0x1425a6630
-namespace ns_BSTHashMapBase_GetAt_bnet_BNetError_BSPlatform_BNetResult {
+namespace ns_BSTHashMapBase_GetAt_bnet {
 struct Object;
 
 struct Object
@@ -4686,16 +4856,16 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_bnet_BNetError_BSPlatform_BNetResult(void*);
+void BSTScatterTableBase_GetAtImpl_bnet(void*);
 
-void BSTHashMapBase_GetAt_bnet_BNetError_BSPlatform_BNetResult(Object* apArg1)
+void BSTHashMapBase_GetAt_bnet(Object* apArg1)
 {
-    BSTScatterTableBase_GetAtImpl_bnet_BNetError_BSPlatform_BNetResult(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_bnet(&apArg1->m8);
 }
-}   // namespace ns_BSTHashMapBase_GetAt_bnet_BNetError_BSPlatform_BNetResult
+}   // namespace ns_BSTHashMapBase_GetAt_bnet
 
 // @f4 0x1425a6640
-namespace ns_BSTHashMapBase_GetAt_BSPlatform_BNetResult_char {
+namespace ns_BSTHashMapBase_GetAt_BSPlatform_324 {
 struct Object;
 
 struct Object
@@ -4704,16 +4874,16 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_BSPlatform_BNetResult_char(void*);
+void BSTScatterTableBase_GetAtImpl_BSPlatform_324(void*);
 
-void BSTHashMapBase_GetAt_BSPlatform_BNetResult_char(Object* apArg1)
+void BSTHashMapBase_GetAt_BSPlatform_324(Object* apArg1)
 {
-    BSTScatterTableBase_GetAtImpl_BSPlatform_BNetResult_char(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_BSPlatform_324(&apArg1->m8);
 }
-}   // namespace ns_BSTHashMapBase_GetAt_BSPlatform_BNetResult_char
+}   // namespace ns_BSTHashMapBase_GetAt_BSPlatform_324
 
 // @f4 0x1425a6650
-namespace ns_BSTScatterTableKernel_GetAt_BSBDKHelpers_3 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2 {
 struct TableEntry {
     uint64_t key;
     uint64_t value;
@@ -4726,10 +4896,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BSBDKHelpers_3(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSBDKHelpers_3(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -4746,10 +4916,10 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSBDKHelpers_3(TableEntry* ta
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSBDKHelpers_3
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2
 
 // @f4 0x1425a66b0
-namespace ns_BSTScatterTableKernel_GetAt_BSBDKHelpers_4 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2 {
 struct TableEntry {
     uint32_t key;
     uint32_t pad04;
@@ -4763,10 +4933,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BSBDKHelpers_4(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSBDKHelpers_4(TableEntry* table, uint32_t hash, const uint32_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2(TableEntry* table, uint32_t hash, const uint32_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -4783,11 +4953,11 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSBDKHelpers_4(TableEntry* ta
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSBDKHelpers_4
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2
 
 // @f4 0x1425a6710
-namespace ns_BSTScatterTableBase_GetAtImpl_bnet_BNetError_BSPlatform_BNetResult {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+namespace ns_BSTScatterTableBase_GetAtImpl_bnet {
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 struct Entry { uint64_t key; uint32_t value; Entry* next; };
 
@@ -4802,7 +4972,7 @@ struct Table {
     __forceinline Entry* find(const uint64_t& key)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, key, 0);
         Entry* result = 0;
         if (entries) {
             Entry* e = &entries[hash & (capacity - 1)];
@@ -4826,10 +4996,10 @@ bool ScatterTableGet(Table* table, const uint64_t& key, uint32_t& value)
         value = entry->value;
     return found;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_bnet_BNetError_BSPlatform_BNetResult
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_bnet
 
 // @f4 0x1425a67b0
-namespace ns_BSTScatterTableBase_GetAtImpl_BSPlatform_BNetResult_char {
+namespace ns_BSTScatterTableBase_GetAtImpl_BSPlatform_324 {
 // One 0x18-byte slot of the table: the key, the value, and the chain link
 // (a slot is in use only while the link is set).  src: reasoned name
 // (the table's clear loop destroys the value of every slot with a set link)
@@ -4851,7 +5021,7 @@ struct ScatterTable {
     ScatterEntry* m_pSlots;   // 0x3018
 };
 
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 // Reports whether the slot was found and copies its value out.
 // src: reasoned name (the caller's results are read through the out pointer)
@@ -4864,10 +5034,10 @@ static inline bool StoreValue(ScatterEntry* entry, void** out)
 }
 
 // Looks the key up in the scatter table.  src: reasoned name
-bool BSTScatterTableBase_GetAtImpl_BSPlatform_BNetResult_char(ScatterTable* self, uint32_t* key, void** out)
+bool BSTScatterTableBase_GetAtImpl_BSPlatform_324(ScatterTable* self, uint32_t* key, void** out)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
 
     ScatterEntry* found = NULL;
     ScatterEntry* slot = self->m_pSlots;
@@ -4887,10 +5057,10 @@ bool BSTScatterTableBase_GetAtImpl_BSPlatform_BNetResult_char(ScatterTable* self
     }
     return StoreValue(found, out);
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSPlatform_BNetResult_char
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSPlatform_324
 
 // @f4 0x1425a6850
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSBDKHelpers {
+namespace ns_BSTScatterTableKernel_GetNewEntry_bnet {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
 
 // BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure>*>: one slot of the hash table.
@@ -4908,11 +5078,11 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel_GetNewEntry_BSBDKHelpers(BSFixedStringIBSTCreatorIProcedureEntry* entries);
+    BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel_GetNewEntry_bnet(BSFixedStringIBSTCreatorIProcedureEntry* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_BSBDKHelpers(BSFixedStringIBSTCreatorIProcedureEntry* entries)
+BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_bnet(BSFixedStringIBSTCreatorIProcedureEntry* entries)
 {
     BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
     if (freeCount) {
@@ -4927,10 +5097,10 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSBDKHelpers
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_bnet
 
 // @f4 0x1425a68b0
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSBDKHelpers_2 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BSPlatform_324 {
 // BSTScatterTableEntry: pNext at 0x10, 24 bytes total // src: PDB 1.10.155
 struct ScatterEntry
 {
@@ -4948,11 +5118,11 @@ struct ScatterKernel
     unsigned int uiLastFree;
     ScatterEntry* pTerminator;
 
-    ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSBDKHelpers_2(ScatterEntry* apTable);
+    ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPlatform_324(ScatterEntry* apTable);
 };
 
 // BSTScatterTableKernel<...>::GetNewEntry  // src: PDB 1.10.155
-ScatterEntry* ScatterKernel::BSTScatterTableKernel_GetNewEntry_BSBDKHelpers_2(ScatterEntry* apTable)
+ScatterEntry* ScatterKernel::BSTScatterTableKernel_GetNewEntry_BSPlatform_324(ScatterEntry* apTable)
 {
     unsigned int freeCount = uiFree;
     ScatterEntry* result = nullptr;
@@ -4969,57 +5139,57 @@ ScatterEntry* ScatterKernel::BSTScatterTableKernel_GetNewEntry_BSBDKHelpers_2(Sc
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSBDKHelpers_2
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSPlatform_324
 
 // @f4 0x1425a6910
 namespace ns_BSTScatterTableDefaultHashPolicy_bnet_BNetError_Hash {
 // Hashes one 64-bit value and stores the result through the first pointer.
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 // Hashes the value the caller points at, starting from a zero seed.
 uint32_t BSTScatterTableDefaultHashPolicy_bnet_BNetError_Hash(void* unused, const uint64_t* value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
     return hash;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_bnet_BNetError_Hash
 
 // @f4 0x1425a6930
 namespace ns_BSTScatterTableDefaultHashPolicy_BSPlatform_BNetResult_Hash {
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* out, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
 
 uint32_t BSTScatterTableDefaultHashPolicy_BSPlatform_BNetResult_Hash(void* self, const uint32_t* key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
     return hash;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BSPlatform_BNetResult_Hash
 
 // @f4 0x1425a6a30
-namespace ns_BSTScatterTableKernel_NoOpFunctor_bnet_BNetError_BSPlatform_BNetResult {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_bnet {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_bnet_BNetError_BSPlatform_BNetResult()
+void BSTScatterTableKernel_NoOpFunctor_bnet()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_bnet_BNetError_BSPlatform_BNetResult
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_bnet
 
 // @f4 0x1425a6a40
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPlatform_BNetResult_char {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPlatform_324 {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSPlatform_BNetResult_char()
+void BSTScatterTableKernel_NoOpFunctor_BSPlatform_324()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPlatform_BNetResult_char
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPlatform_324
 
 // @f4 0x1425a6a50
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSBDKHelpers {
-void* BSTScatterTableDefaultKVStorage_QKey_BSBDKHelpers(void* value)
+namespace ns_BSTScatterTableDefaultKVStorage_QKey_bnet {
+void* BSTScatterTableDefaultKVStorage_QKey_bnet(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSBDKHelpers
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_bnet
 
 // @f4 0x1425a6a60
 namespace ns_BSTScatterTableDefaultKVStorage_BSPlatform_BNetResult_char_QKey {
@@ -5030,56 +5200,56 @@ void* BSTScatterTableDefaultKVStorage_BSPlatform_BNetResult_char_QKey(void* valu
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSPlatform_BNetResult_char_QKey
 
 // @f4 0x1425a6a70
-namespace ns_BSTScatterTableEntry_QKey_BSBDKHelpers {
+namespace ns_BSTScatterTableEntry_QKey_bnet {
 // Returns its argument unchanged.
-void* BSTScatterTableEntry_QKey_BSBDKHelpers(void* object)
+void* BSTScatterTableEntry_QKey_bnet(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BSBDKHelpers
+}   // namespace ns_BSTScatterTableEntry_QKey_bnet
 
 // @f4 0x1425a6a80
-namespace ns_BSTScatterTableEntry_QKey_BSBDKHelpers_2 {
-void* BSTScatterTableEntry_QKey_BSBDKHelpers_2(void* value)
+namespace ns_BSTScatterTableEntry_QKey_BSPlatform_BNetResult {
+void* BSTScatterTableEntry_QKey_BSPlatform_BNetResult(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BSBDKHelpers_2
+}   // namespace ns_BSTScatterTableEntry_QKey_BSPlatform_BNetResult
 
 // @f4 0x1425a6a90
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSBDKHelpers {
-extern char BSTScatterTableKernel_deadbeef_397;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_bnet {
+extern char BSTScatterTableKernel_deadbeef_bnet;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_BSBDKHelpers() const;
+    const void* BSTScatterTableKernel_QTerminatorAddr_bnet() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BSBDKHelpers() const
+const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_bnet() const
 {
-    return &BSTScatterTableKernel_deadbeef_397;
+    return &BSTScatterTableKernel_deadbeef_bnet;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSBDKHelpers
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_bnet
 
 // @f4 0x1425a6aa0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSBDKHelpers_2 {
-extern char BSTScatterTableKernel_deadbeef_398;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSPlatform_324 {
+extern char BSTScatterTableKernel_deadbeef_BSPlatform_324;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_BSBDKHelpers_2() const;
+    const void* BSTScatterTableKernel_QTerminatorAddr_BSPlatform_324() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BSBDKHelpers_2() const
+const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BSPlatform_324() const
 {
-    return &BSTScatterTableKernel_deadbeef_398;
+    return &BSTScatterTableKernel_deadbeef_BSPlatform_324;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSBDKHelpers_2
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSPlatform_324
 
 // @f4 0x1425a6ab0
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSBDKHelpers {
+namespace ns_BSTScatterTableDefaultKVStorage_QValue_bnet {
 // A block whose second pointer slot sits at offset 0x08.
 struct OwnedBlockC {
     void* unk00;
@@ -5087,11 +5257,11 @@ struct OwnedBlockC {
 };
 
 // Returns the address of the block's pointer slot at 0x08.
-void** BSTScatterTableDefaultKVStorage_QValue_BSBDKHelpers(OwnedBlockC* self)
+void** BSTScatterTableDefaultKVStorage_QValue_bnet(OwnedBlockC* self)
 {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSBDKHelpers
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_bnet
 
 // @f4 0x1425a6ac0
 namespace ns_BSTScatterTableDefaultKVStorage_BSPlatform_BNetResult_char_QValue {
@@ -5108,7 +5278,7 @@ void** BSTScatterTableDefaultKVStorage_BSPlatform_BNetResult_char_QValue(Accesso
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSPlatform_BNetResult_char_QValue
 
 // @f4 0x1425a6ad0
-namespace ns_BSTScatterTableEntry_QValue_BSBDKHelpers {
+namespace ns_BSTScatterTableEntry_QValue_bnet {
 // src: reasoned name: accessor returning the address of the member at offset 0x08.
 
 struct Accessor {
@@ -5116,13 +5286,13 @@ struct Accessor {
     void* m_value;    // 0x08
 };
 
-void** BSTScatterTableEntry_QValue_BSBDKHelpers(Accessor* self) {
+void** BSTScatterTableEntry_QValue_bnet(Accessor* self) {
     return &self->m_value;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_BSBDKHelpers
+}   // namespace ns_BSTScatterTableEntry_QValue_bnet
 
 // @f4 0x1425a6ae0
-namespace ns_BSTScatterTableEntry_QValue_BSBDKHelpers_2 {
+namespace ns_BSTScatterTableEntry_QValue_BSPlatform_BNetResult {
 // src: reasoned name: accessor returning the address of the member at offset 0x08.
 
 struct Accessor {
@@ -5130,17 +5300,17 @@ struct Accessor {
     void* m_value;  // 0x08
 };
 
-void** BSTScatterTableEntry_QValue_BSBDKHelpers_2(Accessor* self) {
+void** BSTScatterTableEntry_QValue_BSPlatform_BNetResult(Accessor* self) {
     return &self->m_value;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_BSBDKHelpers_2
+}   // namespace ns_BSTScatterTableEntry_QValue_BSPlatform_BNetResult
 
 // @f4 0x1425a6af0
-namespace ns_BSTScatterTableBase_Rehash_BSBDKHelpers {
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
-extern void BSTScatterTableKernel_SetAt_BSBDKHelpers_3(void* table, void* entries, uint32_t hash, void* entry);
+namespace ns_BSTScatterTableBase_Rehash_bnet {
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2(void* table, void* entries, uint32_t hash, void* entry);
 
-void BSTScatterTableBase_Rehash_BSBDKHelpers(void* self)
+void BSTScatterTableBase_Rehash_bnet(void* self)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t oldCap = *reinterpret_cast<uint32_t*>(base + 0x4);
@@ -5166,17 +5336,17 @@ void BSTScatterTableBase_Rehash_BSBDKHelpers(void* self)
             --n;
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *reinterpret_cast<uint64_t*>(oldEntries), 0);
-                BSTScatterTableKernel_SetAt_BSBDKHelpers_3(self, *reinterpret_cast<void**>(base + 0x3018), hash, oldEntries);
+                BSCRC32_GenerateCRC_uint64(&hash, *reinterpret_cast<uint64_t*>(oldEntries), 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2(self, *reinterpret_cast<void**>(base + 0x3018), hash, oldEntries);
             }
             oldEntries += 0x18;
         } while (n != 0);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BSBDKHelpers
+}   // namespace ns_BSTScatterTableBase_Rehash_bnet
 
 // @f4 0x1425a6ba0
-namespace ns_BSTScatterTableBase_Rehash_BSBDKHelpers_2 {
+namespace ns_BSTScatterTableBase_Rehash_BSPlatform_324 {
 struct Entry
 {
     uint32_t key;                     // 0x00
@@ -5196,11 +5366,11 @@ struct Table
     Entry* entries;         // 0x3018
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BSBDKHelpers_4(Table* table, Entry* entries, uint32_t hash, Entry* entry);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2(Table* table, Entry* entries, uint32_t hash, Entry* entry);
 
 // Doubles the capacity (0x200 when empty) into the inline storage, clears it, and re-inserts the old entries.
-void BSTScatterTableBase_Rehash_BSBDKHelpers_2(Table* table)
+void BSTScatterTableBase_Rehash_BSPlatform_324(Table* table)
 {
     uint32_t oldCapacity = table->capacity;
     Entry* old = table->entries;
@@ -5226,17 +5396,17 @@ void BSTScatterTableBase_Rehash_BSBDKHelpers_2(Table* table)
             if (old->next)
             {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, old->key, 0);
-                BSTScatterTableKernel_SetAt_BSBDKHelpers_4(table, table->entries, hash, old);
+                BSCRC32_GenerateCRC_2(&hash, old->key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2(table, table->entries, hash, old);
             }
             ++old;
         }
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BSBDKHelpers_2
+}   // namespace ns_BSTScatterTableBase_Rehash_BSPlatform_324
 
 // @f4 0x1425a6c50
-namespace ns_BSTHashMapBase_SetAt_bnet_BNetError_BSPlatform_BNetResult {
+namespace ns_BSTHashMapBase_SetAt_bnet {
 struct Object;
 
 struct Object
@@ -5245,16 +5415,16 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_SetAtImpl_bnet_BNetError_BSPlatform_BNetResult(void*);
+void BSTScatterTableBase_SetAtImpl_bnet(void*);
 
-void BSTHashMapBase_SetAt_bnet_BNetError_BSPlatform_BNetResult(Object* apArg1)
+void BSTHashMapBase_SetAt_bnet(Object* apArg1)
 {
-    BSTScatterTableBase_SetAtImpl_bnet_BNetError_BSPlatform_BNetResult(&apArg1->m8);
+    BSTScatterTableBase_SetAtImpl_bnet(&apArg1->m8);
 }
-}   // namespace ns_BSTHashMapBase_SetAt_bnet_BNetError_BSPlatform_BNetResult
+}   // namespace ns_BSTHashMapBase_SetAt_bnet
 
 // @f4 0x1425a6c60
-namespace ns_BSTHashMapBase_SetAt_BSPlatform_BNetResult_char {
+namespace ns_BSTHashMapBase_SetAt_char {
 struct Object;
 
 struct Object
@@ -5263,16 +5433,16 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_SetAtImpl_BSPlatform_BNetResult_char(void*);
+void BSTScatterTableBase_SetAtImpl_BSPlatform_324(void*);
 
-void BSTHashMapBase_SetAt_BSPlatform_BNetResult_char(Object* apArg1)
+void BSTHashMapBase_SetAt_char(Object* apArg1)
 {
-    BSTScatterTableBase_SetAtImpl_BSPlatform_BNetResult_char(&apArg1->m8);
+    BSTScatterTableBase_SetAtImpl_BSPlatform_324(&apArg1->m8);
 }
-}   // namespace ns_BSTHashMapBase_SetAt_BSPlatform_BNetResult_char
+}   // namespace ns_BSTHashMapBase_SetAt_char
 
 // @f4 0x1425a6c70
-namespace ns_BSTScatterTableKernel_SetAt_BSBDKHelpers_3 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2 {
 struct ScatterEntry
 {
     uint64_t key;
@@ -5289,11 +5459,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSBDKHelpers(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_bnet(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSBDKHelpers_3(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -5304,9 +5474,9 @@ bool BSTScatterTableKernel_SetAt_BSBDKHelpers_3(ScatterTable* table, ScatterEntr
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSBDKHelpers(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_bnet(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -5326,10 +5496,10 @@ bool BSTScatterTableKernel_SetAt_BSBDKHelpers_3(ScatterTable* table, ScatterEntr
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSBDKHelpers_3
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2
 
 // @f4 0x1425a6dc0
-namespace ns_BSTScatterTableKernel_SetAt_BSBDKHelpers_4 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2 {
 struct ScatterEntry
 {
     uint32_t key;
@@ -5346,11 +5516,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSBDKHelpers_2(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPlatform_324(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSBDKHelpers_4(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -5361,9 +5531,9 @@ bool BSTScatterTableKernel_SetAt_BSBDKHelpers_4(ScatterTable* table, ScatterEntr
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSBDKHelpers_2(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPlatform_324(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -5383,12 +5553,12 @@ bool BSTScatterTableKernel_SetAt_BSBDKHelpers_4(ScatterTable* table, ScatterEntr
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSBDKHelpers_4
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2
 
 // @f4 0x1425a6f10
-namespace ns_BSTScatterTableBase_SetAtImpl_bnet_BNetError_BSPlatform_BNetResult {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2 {
 // CRC-32 of a 64-bit value.
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& crc, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t& crc, uint64_t value, uint32_t seed);
 
 // Empty hint filled by the insert helper.
 struct InsertHint {
@@ -5411,24 +5581,24 @@ struct PointerScatterTable {
     TableEntry storage[512];
     TableEntry* entries;  // +0x3018
 
-    bool BSTScatterTableKernel_SetAt_BSBDKHelpers(TableEntry* table, uint32_t hash, const uint64_t& key, const uint64_t& value, InsertHint& hint);
-    void BSTScatterTableBase_Rehash_BSBDKHelpers();
-    void BSTScatterTableBase_SetAtImpl_bnet_BNetError_BSPlatform_BNetResult(const uint64_t& key, const uint64_t& value);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers(TableEntry* table, uint32_t hash, const uint64_t& key, const uint64_t& value, InsertHint& hint);
+    void BSTScatterTableBase_Rehash_bnet();
+    void BSTScatterTableBase_SetAtImpl_bnet(const uint64_t& key, const uint64_t& value);
 };
 
 // Inserts key/value, growing the table until the insert succeeds.
-void PointerScatterTable::BSTScatterTableBase_SetAtImpl_bnet_BNetError_BSPlatform_BNetResult(const uint64_t& key, const uint64_t& value) {
+void PointerScatterTable::BSTScatterTableBase_SetAtImpl_bnet(const uint64_t& key, const uint64_t& value) {
     uint32_t crc;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(crc, key, 0);
+    BSCRC32_GenerateCRC_uint64(crc, key, 0);
     uint32_t hash = crc;
     InsertHint hint;
-    while (!BSTScatterTableKernel_SetAt_BSBDKHelpers(entries, hash, key, value, hint))
-        BSTScatterTableBase_Rehash_BSBDKHelpers();
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers(entries, hash, key, value, hint))
+        BSTScatterTableBase_Rehash_bnet();
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_bnet_BNetError_BSPlatform_BNetResult
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2
 
 // @f4 0x1425a6fa0
-namespace ns_BSTScatterTableBase_SetAtImpl_BSPlatform_BNetResult_char {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2 {
 struct Table
 {
     uint8_t pad0[0x3018];
@@ -5437,43 +5607,43 @@ struct Table
 
 struct NoOpPreviousValueFunctor {};
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(void*, int, int);
-bool BSTScatterTableKernel_SetAt_BSBDKHelpers_2(void*, void*, int, void*, void*, void*);
-void BSTScatterTableBase_Rehash_BSBDKHelpers_2(void*);
+void BSCRC32_GenerateCRC_2(void*, int, int);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers(void*, void*, int, void*, void*, void*);
+void BSTScatterTableBase_Rehash_BSPlatform_324(void*);
 
-bool BSTScatterTableBase_SetAtImpl_BSPlatform_BNetResult_char(Table* apThis, int* aKey, void* aValue)
+bool BSTScatterTableBase_SetAtImpl_BSPlatform_324(Table* apThis, int* aKey, void* aValue)
 {
     NoOpPreviousValueFunctor functor;
     int hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *aKey, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
     int value = hash;
-    bool bRet = BSTScatterTableKernel_SetAt_BSBDKHelpers_2(apThis, apThis->pTable, value, aKey, aValue, &functor);
+    bool bRet = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers(apThis, apThis->pTable, value, aKey, aValue, &functor);
     while (!bRet)
     {
-        BSTScatterTableBase_Rehash_BSBDKHelpers_2(apThis);
-        bRet = BSTScatterTableKernel_SetAt_BSBDKHelpers_2(apThis, apThis->pTable, value, aKey, aValue, &functor);
+        BSTScatterTableBase_Rehash_BSPlatform_324(apThis);
+        bRet = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers(apThis, apThis->pTable, value, aKey, aValue, &functor);
     }
     return bRet;
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSPlatform_BNetResult_char
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2
 
 // @f4 0x1425a8110
-namespace ns_std_Adjust_heap {
+namespace ns_std_Adjust_heap_StringCountryPair {
 struct HeapEntry
 {
     uint64_t unk00;
     uint64_t unk08;
 };
 
-int bnet_impl_StringUtil_Compare_char_char(uint64_t first, uint64_t second);
+int bnet_impl_StringUtil_Compare_char(uint64_t first, uint64_t second);
 
-void std_Adjust_heap(HeapEntry* heap, int64_t hole, int64_t count, HeapEntry* value)
+void std_Adjust_heap_StringCountryPair(HeapEntry* heap, int64_t hole, int64_t count, HeapEntry* value)
 {
     int64_t child = 2 * (hole + 1);
     int64_t top = hole;
     while (child < count)
     {
-        if (bnet_impl_StringUtil_Compare_char_char(heap[child].unk00, heap[child - 1].unk00) < 0)
+        if (bnet_impl_StringUtil_Compare_char(heap[child].unk00, heap[child - 1].unk00) < 0)
             --child;
         heap[hole] = heap[child];
         hole = child;
@@ -5487,7 +5657,7 @@ void std_Adjust_heap(HeapEntry* heap, int64_t hole, int64_t count, HeapEntry* va
     int64_t parent = (hole - 1) / 2;
     while (top < hole)
     {
-        if (bnet_impl_StringUtil_Compare_char_char(heap[parent].unk00, value->unk00) >= 0)
+        if (bnet_impl_StringUtil_Compare_char(heap[parent].unk00, value->unk00) >= 0)
             break;
         heap[hole] = heap[parent];
         hole = parent;
@@ -5495,41 +5665,41 @@ void std_Adjust_heap(HeapEntry* heap, int64_t hole, int64_t count, HeapEntry* va
     }
     heap[hole] = *value;
 }
-}   // namespace ns_std_Adjust_heap
+}   // namespace ns_std_Adjust_heap_StringCountryPair
 
 // @f4 0x1425a8290
-namespace ns_std_Insertion_sort1 {
+namespace ns_std_Insertion_sort1_StringCountryPair {
 typedef struct { void* key; void* value; } SortEntry;
-extern "C" int bnet_impl_StringUtil_Compare_char_char(void*, void*);
+extern "C" int bnet_impl_StringUtil_Compare_char(void*, void*);
 typedef struct {
     bool operator()(SortEntry const& a, SortEntry const& b) const {
-        return bnet_impl_StringUtil_Compare_char_char(a.key, b.key) < 0;
+        return bnet_impl_StringUtil_Compare_char(a.key, b.key) < 0;
     }
 } SortPred;
 // src: MSVC 2012 <algorithm> _Insertion_sort1
 // src: reasoned from the target's insertion-sort body
 template void std::_Insertion_sort1<SortEntry*, SortPred, SortEntry>(SortEntry*, SortEntry*, SortPred, SortEntry*);
-}   // namespace ns_std_Insertion_sort1
+}   // namespace ns_std_Insertion_sort1_StringCountryPair
 
 // @f4 0x1425a83a0
 namespace ns_std_Insertion_sort_bnet_StringCountryPair_lambda_57038108 {
 struct Reference { void *value; };
-void std_Insertion_sort1(void *a, void *b, void *c, bool flag);
+void std_Insertion_sort1_StringCountryPair(void *a, void *b, void *c, bool flag);
 
 void std_Insertion_sort_bnet_StringCountryPair_lambda_57038108(void *a, Reference unused, void *c)
 {
-    std_Insertion_sort1(a, unused.value, c, false);
+    std_Insertion_sort1_StringCountryPair(a, unused.value, c, false);
 }
 }   // namespace ns_std_Insertion_sort_bnet_StringCountryPair_lambda_57038108
 
 // @f4 0x1425a83d0
-namespace ns_std_Lower_bound {
+namespace ns_std_Lower_bound_StringCountryPair {
 struct StringEntry {
     const char* key;
     const char* value;
 };
 
-int bnet_impl_StringUtil_Compare_char_char(const char* left, const char* right);
+int bnet_impl_StringUtil_Compare_char(const char* left, const char* right);
 
 struct CompareField {
     int32_t offset;
@@ -5538,11 +5708,11 @@ struct CompareField {
     {
         const char* bytes = reinterpret_cast<const char*>(&entry);
         const char* field = *reinterpret_cast<const char* const*>(bytes + offset);
-        return bnet_impl_StringUtil_Compare_char_char(field, name) < 0;
+        return bnet_impl_StringUtil_Compare_char(field, name) < 0;
     }
 };
 
-const StringEntry* std_Lower_bound(const StringEntry* first, const StringEntry* last,
+const StringEntry* std_Lower_bound_StringCountryPair(const StringEntry* first, const StringEntry* last,
                                  const char* const& name, CompareField compare)
 {
     ptrdiff_t count = last - first;
@@ -5558,22 +5728,22 @@ const StringEntry* std_Lower_bound(const StringEntry* first, const StringEntry* 
     }
     return first;
 }
-}   // namespace ns_std_Lower_bound
+}   // namespace ns_std_Lower_bound_StringCountryPair
 
 // @f4 0x1425a8460
-namespace ns_std_Make_heap {
+namespace ns_std_Make_heap_StringCountryPair {
 // src: PDB 1.10.155 -- std::_Make_heap<Pair*, __int64, Pair, Lambda>
-struct Pair_1425a8460
+struct LocalPair
 {
     uint64_t key;
     uint64_t value;
 };
 
-extern "C" int bnet_impl_StringUtil_Compare_char_char(uint64_t left, uint64_t right);
+extern "C" int bnet_impl_StringUtil_Compare_char(uint64_t left, uint64_t right);
 
-void std_Make_heap(Pair_1425a8460* first, Pair_1425a8460* last)
+void std_Make_heap_StringCountryPair(LocalPair* first, LocalPair* last)
 {
-    typedef Pair_1425a8460 T;
+    typedef LocalPair T;
     typedef intptr_t Diff;
     Diff bottom = last - first;
     for (Diff hole = bottom / 2; 0 < hole; )
@@ -5586,7 +5756,7 @@ void std_Make_heap(Pair_1425a8460* first, Pair_1425a8460* last)
         Diff h = hole;
         for (; idx < bottom; idx = 2 * idx + 2)
         {
-            if (bnet_impl_StringUtil_Compare_char_char(first[idx].key, first[idx - 1].key) < 0)
+            if (bnet_impl_StringUtil_Compare_char(first[idx].key, first[idx - 1].key) < 0)
                 --idx;
             first[h] = first[idx];
             h = idx;
@@ -5597,7 +5767,7 @@ void std_Make_heap(Pair_1425a8460* first, Pair_1425a8460* last)
             h = bottom - 1;
         }
         Diff anc = (h - 1) / 2;
-        for (; top < h && bnet_impl_StringUtil_Compare_char_char(first[anc].key, val.key) < 0; anc = (h - 1) / 2)
+        for (; top < h && bnet_impl_StringUtil_Compare_char(first[anc].key, val.key) < 0; anc = (h - 1) / 2)
         {
             first[h] = first[anc];
             h = anc;
@@ -5605,11 +5775,11 @@ void std_Make_heap(Pair_1425a8460* first, Pair_1425a8460* last)
         first[h] = val;
     }
 }
-}   // namespace ns_std_Make_heap
+}   // namespace ns_std_Make_heap_StringCountryPair
 
 // @f4 0x1425a8600
 namespace ns_std_Med3_bnet_StringCountryPair_lambda_57038108 {
-int32_t bnet_impl_StringUtil_Compare_char_char(const void* a_lhs, const void* a_rhs);  // compare keys
+int32_t bnet_impl_StringUtil_Compare_char(const void* a_lhs, const void* a_rhs);  // compare keys
 
 struct SortPair
 {
@@ -5619,7 +5789,7 @@ struct SortPair
 
 inline bool KeyLess(const SortPair& a_lhs, const SortPair& a_rhs)
 {
-	return bnet_impl_StringUtil_Compare_char_char(a_lhs.key, a_rhs.key) < 0;
+	return bnet_impl_StringUtil_Compare_char(a_lhs.key, a_rhs.key) < 0;
 }
 
 void std_Med3_bnet_StringCountryPair_lambda_57038108(SortPair* a_first, SortPair* a_mid, SortPair* a_last)
@@ -5673,7 +5843,7 @@ void std_Median_bnet_StringCountryPair_lambda_57038108(StringCountryPair* first,
 
 // @f4 0x1425a8800
 namespace ns_std_Pop_heap_bnet_StringCountryPair_lambda_57038108 {
-uint64_t std_Adjust_heap(uint64_t, uint32_t, uint64_t, uint64_t, uint8_t);
+uint64_t std_Adjust_heap_StringCountryPair(uint64_t, uint32_t, uint64_t, uint64_t, uint8_t);
 
 uint64_t std_Pop_heap_bnet_StringCountryPair_lambda_57038108(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
@@ -5690,13 +5860,13 @@ uint64_t std_Pop_heap_bnet_StringCountryPair_lambda_57038108(uint64_t arg1, uint
     *reinterpret_cast<uint64_t*>(arg2 - 0x10) = value5;
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
     *reinterpret_cast<uint64_t*>(arg2 - 0x8) = value7;
-    const uint64_t callResult1 = std_Adjust_heap(arg1, 0, static_cast<uint64_t>((static_cast<int64_t>(((arg2 - arg1) - 16)) >> 4)), reinterpret_cast<uintptr_t>(&localState1), static_cast<uint8_t>(arg3));
+    const uint64_t callResult1 = std_Adjust_heap_StringCountryPair(arg1, 0, static_cast<uint64_t>((static_cast<int64_t>(((arg2 - arg1) - 16)) >> 4)), reinterpret_cast<uintptr_t>(&localState1), static_cast<uint8_t>(arg3));
     return callResult1;
 }
 }   // namespace ns_std_Pop_heap_bnet_StringCountryPair_lambda_57038108
 
 // @f4 0x1425a8850
-namespace ns_std_Pop_heap {
+namespace ns_std_Pop_heap_StringCountryPair {
 // A 16-byte element.
 struct Element
 {
@@ -5710,18 +5880,18 @@ struct Less
     bool unused;
 };
 
-void std_Adjust_heap(Element* first, int start, int64_t count, void* d, Less pred);
+void std_Adjust_heap_StringCountryPair(Element* first, int start, int64_t count, void* d, Less pred);
 
 // Copies the first element out, then processes the range.
-void std_Pop_heap(Element* first, Element* last, Element* out, void* d, Less pred)
+void std_Pop_heap_StringCountryPair(Element* first, Element* last, Element* out, void* d, Less pred)
 {
     *out = *first;
-    std_Adjust_heap(first, 0, last - first, d, pred);
+    std_Adjust_heap_StringCountryPair(first, 0, last - first, d, pred);
 }
-}   // namespace ns_std_Pop_heap
+}   // namespace ns_std_Pop_heap_StringCountryPair
 
 // @f4 0x1425a8890
-namespace ns_std_Pop_heap_0 {
+namespace ns_std_Pop_heap_0_StringCountryPair {
 // A heap element holds a country string plus its associated data. // src: PDB 1.10.155
 struct CountryStringPair {
     __int64 value0;
@@ -5733,25 +5903,25 @@ struct CountryPairComparator {
     char state;
 };
 
-extern "C" void std_Adjust_heap(CountryStringPair* first, __int64 holeIndex, __int64 bottom,
+extern "C" void std_Adjust_heap_StringCountryPair(CountryStringPair* first, __int64 holeIndex, __int64 bottom,
                               CountryStringPair* value, CountryPairComparator comp);
 
 // std::_Pop_heap_0 over country/string pairs: move the last element to the root and sift it down.
 // src: PDB 1.10.155
-void std_Pop_heap_0(CountryStringPair* first, CountryStringPair* last, CountryPairComparator comp,
+void std_Pop_heap_0_StringCountryPair(CountryStringPair* first, CountryStringPair* last, CountryPairComparator comp,
                    CountryStringPair* result)
 {
     CountryStringPair value;
     value = last[-1];
     last[-1] = *first;
-    std_Adjust_heap(first, 0, ((char*)last - (char*)first - 16) >> 4, &value, comp);
+    std_Adjust_heap_StringCountryPair(first, 0, ((char*)last - (char*)first - 16) >> 4, &value, comp);
 }
-}   // namespace ns_std_Pop_heap_0
+}   // namespace ns_std_Pop_heap_0_StringCountryPair
 
 // @f4 0x1425a88f0
-namespace ns_std_Push_heap {
+namespace ns_std_Push_heap_StringCountryPair {
 // Compares a heap entry with the inserted element.  src: reasoned name
-extern "C" int bnet_impl_StringUtil_Compare_char_char(void* aEntry, void* aValue);
+extern "C" int bnet_impl_StringUtil_Compare_char(void* aEntry, void* aValue);
 
 // A 16-byte priority-queue entry.
 // src: reasoned name
@@ -5763,12 +5933,12 @@ struct HeapEntry
 
 // Sifts the element up the binary heap from the given position.
 // src: reasoned name
-void std_Push_heap(HeapEntry* aHeap, long long aIndex, long long aFirst, const HeapEntry* aItem)
+void std_Push_heap_StringCountryPair(HeapEntry* aHeap, long long aIndex, long long aFirst, const HeapEntry* aItem)
 {
     long long parent = (aIndex - 1) / 2;
     while (aFirst < aIndex)
     {
-        if (bnet_impl_StringUtil_Compare_char_char(aHeap[parent].m_pField0, aItem->m_pField0) >= 0)
+        if (bnet_impl_StringUtil_Compare_char(aHeap[parent].m_pField0, aItem->m_pField0) >= 0)
             break;
         aHeap[aIndex] = aHeap[parent];
         aIndex = parent;
@@ -5776,7 +5946,7 @@ void std_Push_heap(HeapEntry* aHeap, long long aIndex, long long aFirst, const H
     }
     aHeap[aIndex] = *aItem;
 }
-}   // namespace ns_std_Push_heap
+}   // namespace ns_std_Push_heap_StringCountryPair
 
 // @f4 0x1425a89c0
 namespace ns_std_Sort_bnet_StringCountryPair_int64_lambda_57038108 {
@@ -5794,13 +5964,13 @@ struct SortRange {
 };
 
 SortRange std_Unguarded_partition_bnet_StringCountryPair_lambda_57038108(SortEntry* apFirst, SortEntry* apLast, SortPredicate aPred);                               // std::_Unguarded_partition
-void std_Insertion_sort1(SortEntry* apFirst, SortEntry* apLast, SortPredicate aPred, SortEntry*);                        // std::_Insertion_sort1
-void std_Make_heap(SortEntry* apFirst, SortEntry* apLast, SortPredicate aPred, int64_t*, SortEntry*);              // std::_Make_heap
+void std_Insertion_sort1_StringCountryPair(SortEntry* apFirst, SortEntry* apLast, SortPredicate aPred, SortEntry*);                        // std::_Insertion_sort1
+void std_Make_heap_StringCountryPair(SortEntry* apFirst, SortEntry* apLast, SortPredicate aPred, int64_t*, SortEntry*);              // std::_Make_heap
 void std_Sort_heap_bnet_StringCountryPair_lambda_57038108(SortEntry* apFirst, SortEntry* apLast, SortPredicate aPred);                                    // std::sort_heap
 
 inline void MakeHeap(SortEntry* apFirst, SortEntry* apLast, SortPredicate aPred) {
     if (1 < apLast - apFirst)
-        std_Make_heap(apFirst, apLast, aPred, 0, 0);
+        std_Make_heap_StringCountryPair(apFirst, apLast, aPred, 0, 0);
 }
 
 // std::_Sort<SortEntry*, __int64, SortPredicate>: introsort (quicksort, heap sort after too many divisions, insertion sort for small ranges).
@@ -5821,7 +5991,7 @@ void std_Sort_bnet_StringCountryPair_int64_lambda_57038108(SortEntry* apFirst, S
         MakeHeap(apFirst, apLast, aPred);
         std_Sort_heap_bnet_StringCountryPair_lambda_57038108(apFirst, apLast, aPred);
     } else if (1 < iCount) {
-        std_Insertion_sort1(apFirst, apLast, aPred, 0);
+        std_Insertion_sort1_StringCountryPair(apFirst, apLast, aPred, 0);
     }
 }
 }   // namespace ns_std_Sort_bnet_StringCountryPair_int64_lambda_57038108
@@ -5829,10 +5999,10 @@ void std_Sort_bnet_StringCountryPair_int64_lambda_57038108(SortEntry* apFirst, S
 // @f4 0x1425a8b10
 namespace ns_std_Sort_heap_bnet_StringCountryPair_lambda_57038108 {
 // std_Sort_heap_bnet_StringCountryPair_lambda_57038108: 156 bytes.
-// src: bnet::FixedVector assign-with-move helper (reasoned from disasm + sibling bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_ctor_char).
+// src: bnet::FixedVector assign-with-move helper (reasoned from disasm + sibling bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_ctor).
 typedef struct { unsigned __int64 a, b; } Elem;
 typedef struct { unsigned char f; } FB;
-extern "C" void std_Adjust_heap(Elem*, void*, __int64, Elem*, unsigned char);
+extern "C" void std_Adjust_heap_StringCountryPair(Elem*, void*, __int64, Elem*, unsigned char);
 
 void std_Sort_heap_bnet_StringCountryPair_lambda_57038108(Elem* dst, Elem* src, FB flag)
 {
@@ -5840,7 +6010,7 @@ void std_Sort_heap_bnet_StringCountryPair_lambda_57038108(Elem* dst, Elem* src, 
     if ((n & 0xfffffffffffffff0LL) > 0x10)
     {
         Elem* tail = src - 1;
-        auto call = [&](Elem* t) { std_Adjust_heap(dst, 0, (n - 0x10) >> 4, t, flag.f); };
+        auto call = [&](Elem* t) { std_Adjust_heap_StringCountryPair(dst, 0, (n - 0x10) >> 4, t, flag.f); };
         for (;;)
         {
             Elem tmp = *tail;
@@ -5871,13 +6041,13 @@ void* std_forward_lambda_57038108(void* value)
 }   // namespace ns_std_forward_lambda_57038108
 
 // @f4 0x1425a8ee0
-namespace ns_std_forward {
+namespace ns_std_forward_AlgorithmUtil {
 // Returns its argument unchanged.
-void* std_forward(void* object)
+void* std_forward_AlgorithmUtil(void* object)
 {
     return object;
 }
-}   // namespace ns_std_forward
+}   // namespace ns_std_forward_AlgorithmUtil
 
 // @f4 0x1425a8ef0
 namespace ns_std_iter_swap_bnet_StringCountryPair_bnet_A0x46af65c9_StringCountryPair {
@@ -5896,25 +6066,25 @@ void std_iter_swap_bnet_StringCountryPair_bnet_A0x46af65c9_StringCountryPair(Pai
 }   // namespace ns_std_iter_swap_bnet_StringCountryPair_bnet_A0x46af65c9_StringCountryPair
 
 // @f4 0x1425a8f10
-namespace ns_std_lower_bound_2 {
-void std_Lower_bound(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
+namespace ns_std_lower_bound_StringCountryPair {
+void std_Lower_bound_StringCountryPair(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
-void std_lower_bound_2(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+void std_lower_bound_StringCountryPair(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
-	std_Lower_bound(auiArg0, auiArg1, auiArg2, auiArg3, 0);
+	std_Lower_bound_StringCountryPair(auiArg0, auiArg1, auiArg2, auiArg3, 0);
 }
-}   // namespace ns_std_lower_bound_2
+}   // namespace ns_std_lower_bound_StringCountryPair
 
 // @f4 0x1425a8f30
 namespace ns_std_make_heap_bnet_StringCountryPair_lambda_57038108 {
-uint64_t std_Make_heap(uint64_t, uint64_t, uint64_t, uint32_t, uint64_t);
+uint64_t std_Make_heap_StringCountryPair(uint64_t, uint64_t, uint64_t, uint32_t, uint64_t);
 
 uint64_t std_make_heap_bnet_StringCountryPair_lambda_57038108(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     if (static_cast<int64_t>(((arg2 - arg1) & 0xfffffffffffffff0ULL)) <= static_cast<int64_t>(16)) {
         return ((arg2 - arg1) & 0xfffffffffffffff0ULL);
     }
-    const uint64_t callResult1 = std_Make_heap(arg1, arg2, arg3, 0, 0);
+    const uint64_t callResult1 = std_Make_heap_StringCountryPair(arg1, arg2, arg3, 0, 0);
     return callResult1;
 }
 }   // namespace ns_std_make_heap_bnet_StringCountryPair_lambda_57038108
@@ -5942,8 +6112,8 @@ void std_sort_bnet_StringCountryPair_lambda_57038108(std_sort_bnet_StringCountry
 }   // namespace ns_std_sort_bnet_StringCountryPair_lambda_57038108
 
 // @f4 0x1425a8fb0
-namespace ns_std_sort_heap_bnet_StringCountryPair_lambda_57038108_2 {
-// std_sort_heap_bnet_StringCountryPair_lambda_57038108_2: a sort entry point: passes the range and the (empty) comparison object on to std_Sort_heap_bnet_StringCountryPair_lambda_57038108. The
+namespace ns_std_sort_heap_bnet_StringCountryPair_lambda_57038108 {
+// std_sort_heap_bnet_StringCountryPair_lambda_57038108: a sort entry point: passes the range and the (empty) comparison object on to std_Sort_heap_bnet_StringCountryPair_lambda_57038108. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
@@ -5952,11 +6122,11 @@ struct Less {
 
 void std_Sort_heap_bnet_StringCountryPair_lambda_57038108(void* a_first, void* a_last, Less a_pred);
 
-void std_sort_heap_bnet_StringCountryPair_lambda_57038108_2(void* a_first, void* a_last, Less a_pred)
+void std_sort_heap_bnet_StringCountryPair_lambda_57038108(void* a_first, void* a_last, Less a_pred)
 {
     std_Sort_heap_bnet_StringCountryPair_lambda_57038108(a_first, a_last, a_pred);
 }
-}   // namespace ns_std_sort_heap_bnet_StringCountryPair_lambda_57038108_2
+}   // namespace ns_std_sort_heap_bnet_StringCountryPair_lambda_57038108
 
 // @f4 0x1425a91a0
 namespace ns_GetCountryPairSingleton {
@@ -6009,7 +6179,7 @@ struct CountryEntry {
 };
 
 CountryEntry* std_forward_bnet_StringCountryPair(CountryEntry* val);
-CountryEntry* bnet_impl_Memory_PlacementNew_void_bnet_StringCountryPair(CountryEntry* dst, const CountryEntry* src);
+CountryEntry* bnet_impl_Memory_PlacementNew_StringCountryPair(CountryEntry* dst, const CountryEntry* src);
 
 template <typename T, size_t N>
 struct FixedArray {
@@ -6031,8 +6201,8 @@ struct FixedArray {
         }
     }
 
-    T* bnet_impl_FixedVector_StaticBuffer(size_t idx);
-    void bnet_impl_FixedVector_push_back_bnet_StringCountryPair(const T* entry);
+    T* bnet_impl_FixedVector_StaticBuffer_StringCountryPair_237_0(size_t idx);
+    void bnet_impl_FixedVector_push_back_StringCountryPair(const T* entry);
 };
 
 struct CountrySorter {
@@ -6129,168 +6299,168 @@ FixedArray<CountryEntry, 237> CountryBuilder::std_forward_bnet_StringCountryPair
         CountryEntry entry("GI", 80);
         size_t next = result.count + 1;
         if (next <= 237) {
-            bnet_impl_Memory_PlacementNew_void_bnet_StringCountryPair(result.bnet_impl_FixedVector_StaticBuffer(next - 1), std_forward_bnet_StringCountryPair(&entry));
+            bnet_impl_Memory_PlacementNew_StringCountryPair(result.bnet_impl_FixedVector_StaticBuffer_StringCountryPair_237_0(next - 1), std_forward_bnet_StringCountryPair(&entry));
             ++result.count;
         }
     }
     {
         CountryEntry tmp;
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GR", 81));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GL", 82));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GD", 83));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GP", 84));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GU", 85));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GT", 86));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GG", 87));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GN", 88));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GW", 89));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GY", 90));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("HT", 91));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("HM", 92));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("HN", 93));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("HK", 94));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("HU", 95));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IS", 96));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IN", 97));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ID", 98));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IQ", 99));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IE", 100));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IM", 101));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IL", 102));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IT", 103));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("JM", 104));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("JP", 105));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("JE", 106));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("JO", 107));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KZ", 108));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KE", 109));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KI", 110));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KW", 111));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KG", 112));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LA", 113));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LV", 114));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LB", 115));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LS", 116));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LR", 117));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LY", 118));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LI", 119));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LT", 120));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LU", 121));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MO", 122));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MK", 123));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MG", 124));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MW", 125));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MY", 126));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MV", 127));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ML", 128));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MT", 129));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MH", 130));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MQ", 131));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MR", 132));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MU", 133));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("YT", 134));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MX", 135));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("FM", 136));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MD", 137));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MC", 138));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MN", 139));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ME", 140));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MS", 141));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MA", 142));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MZ", 143));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MM", 144));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NA", 145));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NR", 146));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NP", 147));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NL", 148));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NC", 149));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NZ", 150));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NI", 151));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NE", 152));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NG", 153));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NU", 154));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NF", 155));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MP", 156));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NO", 157));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("OM", 158));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PK", 159));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PW", 160));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PS", 161));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PA", 162));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PG", 163));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PY", 164));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PE", 165));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PH", 166));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PN", 167));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PL", 168));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PT", 169));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PR", 170));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("QA", 171));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("CG", 172));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GM", 173));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("RO", 174));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("RU", 175));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("RW", 176));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("BL", 177));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SH", 178));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KN", 179));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LC", 180));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PM", 181));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("VC", 182));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MF", 183));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("WS", 184));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SM", 185));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ST", 186));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SA", 187));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SN", 188));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("RS", 189));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SC", 190));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SL", 191));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SG", 192));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SX", 193));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SK", 194));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SI", 195));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SB", 196));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SO", 197));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ZA", 198));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GS", 199));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KR", 200));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ES", 201));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LK", 202));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SR", 203));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SJ", 204));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SZ", 205));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SE", 206));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("CH", 207));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TW", 208));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TJ", 209));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TZ", 210));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TH", 211));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TG", 212));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TK", 213));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TO", 214));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TT", 215));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TN", 216));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TR", 217));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TM", 218));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TC", 219));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TV", 220));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("VI", 221));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("UG", 222));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("UA", 223));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("AE", 224));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GB", 225));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("US", 226));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("UY", 227));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("UZ", 228));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("VU", 229));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("VA", 230));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("VE", 231));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("VN", 232));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("WF", 233));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("YE", 234));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ZM", 235));
-        result.bnet_impl_FixedVector_push_back_bnet_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ZW", 236));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GR", 81));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GL", 82));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GD", 83));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GP", 84));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GU", 85));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GT", 86));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GG", 87));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GN", 88));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GW", 89));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GY", 90));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("HT", 91));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("HM", 92));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("HN", 93));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("HK", 94));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("HU", 95));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IS", 96));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IN", 97));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ID", 98));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IQ", 99));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IE", 100));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IM", 101));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IL", 102));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IT", 103));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("JM", 104));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("JP", 105));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("JE", 106));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("JO", 107));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KZ", 108));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KE", 109));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KI", 110));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KW", 111));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KG", 112));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LA", 113));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LV", 114));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LB", 115));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LS", 116));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LR", 117));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LY", 118));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LI", 119));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LT", 120));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LU", 121));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MO", 122));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MK", 123));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MG", 124));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MW", 125));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MY", 126));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MV", 127));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ML", 128));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MT", 129));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MH", 130));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MQ", 131));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MR", 132));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MU", 133));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("YT", 134));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MX", 135));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("FM", 136));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MD", 137));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MC", 138));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MN", 139));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ME", 140));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MS", 141));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MA", 142));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MZ", 143));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MM", 144));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NA", 145));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NR", 146));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NP", 147));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NL", 148));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NC", 149));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NZ", 150));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NI", 151));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NE", 152));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NG", 153));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NU", 154));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NF", 155));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MP", 156));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NO", 157));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("OM", 158));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PK", 159));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PW", 160));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PS", 161));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PA", 162));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PG", 163));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PY", 164));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PE", 165));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PH", 166));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PN", 167));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PL", 168));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PT", 169));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PR", 170));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("QA", 171));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("CG", 172));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GM", 173));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("RO", 174));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("RU", 175));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("RW", 176));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("BL", 177));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SH", 178));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KN", 179));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LC", 180));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PM", 181));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("VC", 182));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MF", 183));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("WS", 184));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SM", 185));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ST", 186));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SA", 187));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SN", 188));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("RS", 189));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SC", 190));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SL", 191));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SG", 192));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SX", 193));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SK", 194));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SI", 195));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SB", 196));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SO", 197));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ZA", 198));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GS", 199));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KR", 200));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ES", 201));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LK", 202));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SR", 203));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SJ", 204));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SZ", 205));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SE", 206));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("CH", 207));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TW", 208));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TJ", 209));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TZ", 210));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TH", 211));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TG", 212));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TK", 213));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TO", 214));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TT", 215));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TN", 216));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TR", 217));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TM", 218));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TC", 219));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TV", 220));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("VI", 221));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("UG", 222));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("UA", 223));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("AE", 224));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GB", 225));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("US", 226));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("UY", 227));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("UZ", 228));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("VU", 229));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("VA", 230));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("VE", 231));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("VN", 232));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("WF", 233));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("YE", 234));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ZM", 235));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ZW", 236));
     }
     CountrySorter sorter;
     sorter.std_Sort_bnet_StringCountryPair_int64_lambda_57038108_caller_2(result);
@@ -6300,12 +6470,12 @@ FixedArray<CountryEntry, 237> CountryBuilder::std_forward_bnet_StringCountryPair
 
 // @f4 0x1425ab7c0
 namespace ns_bnet_impl_StringUtil_Compare_caller_2 {
-int bnet_impl_StringUtil_Compare_char_char(const void* first, const void* second);
+int bnet_impl_StringUtil_Compare_char(const void* first, const void* second);
 
-// Comparison functor: answers whether the first held value orders before the second (bnet_impl_StringUtil_Compare_char_char is negative).
+// Comparison functor: answers whether the first held value orders before the second (bnet_impl_StringUtil_Compare_char is negative).
 bool bnet_impl_StringUtil_Compare_caller_2(const void* functor, void* const* first, void* const* second)
 {
-    return bnet_impl_StringUtil_Compare_char_char(*first, *second) < 0;
+    return bnet_impl_StringUtil_Compare_char(*first, *second) < 0;
 }
 }   // namespace ns_bnet_impl_StringUtil_Compare_caller_2
 
@@ -6529,24 +6699,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object
 
 // @f4 0x142b41af0
-namespace ns_init_std_num_put_id_2 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_2()
+void init_std_num_put_id_char_back_insert_iterator_basic_string()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_2
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string
 
 // @f4 0x142b41b00
-namespace ns_init_std_num_put_id_3 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_3()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_3
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string
 
 // @f4 0x142b41b10
 namespace ns_init_std_Error_objects_int_Generic_object {
@@ -6588,24 +6758,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_2
 
 // @f4 0x142b41b40
-namespace ns_init_std_num_put_id_4 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_2 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_4()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_2()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_4
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_2
 
 // @f4 0x142b41b50
-namespace ns_init_std_num_put_id_5 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_2 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_5()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_2()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_5
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_2
 
 // @f4 0x142b41b60
 namespace ns_init_std_Error_objects_int_Generic_object_2 {
@@ -6647,24 +6817,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_3
 
 // @f4 0x142b41b90
-namespace ns_init_std_num_put_id_6 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_3 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_6()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_3()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_6
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_3
 
 // @f4 0x142b41ba0
-namespace ns_init_std_num_put_id_7 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_3 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_7()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_3()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_7
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_3
 
 // @f4 0x142b41bb0
 namespace ns_std_forward_bnet_StringCountryPair_caller_2 {
@@ -6697,9 +6867,9 @@ namespace ns_atexit_BSPlatform_GetBNetResult_mapBNetResultMapping {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char mapBNetResultMapping_at_8_BSBDKHelpers;
-void BSTScatterTableBase_dtor_BSBDKHelpers(void *object);
+void BSTScatterTableBase_dtor_bnet(void *object);
 
-void atexit_BSPlatform_GetBNetResult_mapBNetResultMapping() { BSTScatterTableBase_dtor_BSBDKHelpers(&mapBNetResultMapping_at_8_BSBDKHelpers); }
+void atexit_BSPlatform_GetBNetResult_mapBNetResultMapping() { BSTScatterTableBase_dtor_bnet(&mapBNetResultMapping_at_8_BSBDKHelpers); }
 }   // namespace ns_atexit_BSPlatform_GetBNetResult_mapBNetResultMapping
 
 // @f4 0x142c043d0
@@ -6707,9 +6877,9 @@ namespace ns_atexit_BSPlatform_GetBNetResultString_mapBNetResultMapping {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char mapBNetResultMapping_at_8_BSBDKHelpers_2;
-void BSTScatterTableBase_dtor_BSBDKHelpers_2(void *object);
+void BSTScatterTableBase_dtor_BSPlatform_324(void *object);
 
-void atexit_BSPlatform_GetBNetResultString_mapBNetResultMapping() { BSTScatterTableBase_dtor_BSBDKHelpers_2(&mapBNetResultMapping_at_8_BSBDKHelpers_2); }
+void atexit_BSPlatform_GetBNetResultString_mapBNetResultMapping() { BSTScatterTableBase_dtor_BSPlatform_324(&mapBNetResultMapping_at_8_BSBDKHelpers_2); }
 }   // namespace ns_atexit_BSPlatform_GetBNetResultString_mapBNetResultMapping
 
 // @f4 0x142c043e0
@@ -6717,9 +6887,9 @@ namespace ns_atexit_BSPlatform_GetBNetResultUserMessage_mapBNetResultMapping {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char mapBNetResultMapping_at_8_BSBDKHelpers_3;
-void BSTScatterTableBase_dtor_BSBDKHelpers_2(void *object);
+void BSTScatterTableBase_dtor_BSPlatform_324(void *object);
 
-void atexit_BSPlatform_GetBNetResultUserMessage_mapBNetResultMapping() { BSTScatterTableBase_dtor_BSBDKHelpers_2(&mapBNetResultMapping_at_8_BSBDKHelpers_3); }
+void atexit_BSPlatform_GetBNetResultUserMessage_mapBNetResultMapping() { BSTScatterTableBase_dtor_BSPlatform_324(&mapBNetResultMapping_at_8_BSBDKHelpers_3); }
 }   // namespace ns_atexit_BSPlatform_GetBNetResultUserMessage_mapBNetResultMapping
 
 // @f4 0x142c043f0
@@ -6846,14 +7016,14 @@ struct StaticHandle
     void* object;
 };
 
-void bnet_impl_FixedVector_ClearStaticBuffer(StaticHandle* handle);
+void bnet_impl_FixedVector_ClearStaticBuffer_StringCountryPair(StaticHandle* handle);
 
 extern StaticHandle bnet_CountryStringToEnum_data;
 
 // Releases the static handle at exit and clears its pointer.
 void bnet_impl_FixedVector_ClearStaticBuffer_caller()
 {
-    bnet_impl_FixedVector_ClearStaticBuffer(&bnet_CountryStringToEnum_data);
+    bnet_impl_FixedVector_ClearStaticBuffer_StringCountryPair(&bnet_CountryStringToEnum_data);
     bnet_CountryStringToEnum_data.object = NULL;
 }
 }   // namespace ns_bnet_impl_FixedVector_ClearStaticBuffer_caller

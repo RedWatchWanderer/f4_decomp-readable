@@ -39,14 +39,14 @@ public:
 };
 
 extern float fFavorRequestWaitTimer_uValue_str;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_26;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern uint8_t * pPlayer_2;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 void Actor_SetCommandState(uint8_t *self,bool a1,bool a2)
@@ -72,7 +72,7 @@ void Actor_SetCommandState(uint8_t *self,bool a1,bool a2)
             Actor_SetCommandState(v5,false,false);
         }
         ((::PlayerCharacter *)(pPlayer_2))->SetActorDoingPlayerCommand((::Actor *)(self));
-        this_00 = BSTSingletonSDMBase_pinstanceS_26;
+        this_00 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         v6 = ((uint8_t *)&(::InterfaceStrings::QTerminalMenu()));
         v3 = ((::UI *)(this_00))->GetMenuOpen(*(::BSFixedString const *)(v6));
         if (!v3) {
@@ -92,7 +92,7 @@ void Actor_SetCommandState(uint8_t *self,bool a1,bool a2)
             v4 = (char)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)pPlayer_2 + 0x270)))(pPlayer_2));
             if (v4 != '\0') {
                 pPlayer_2[0xe02] = (uint8_t)((uint8_t)pPlayer_2[0xe02] | 8);
-                goto LAB_140d8a56b;
+                goto LAB;
             }
         }
         v4 = (char)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0x7f0)))(self));
@@ -102,7 +102,7 @@ void Actor_SetCommandState(uint8_t *self,bool a1,bool a2)
         ((::PlayerCharacter *)(pPlayer_2))->SetActorDoingPlayerCommand((::Actor *)((uint8_t *)0x0));
         return;
     }
-LAB_140d8a56b:
+LAB:
     ;
     return;
 }

@@ -74,7 +74,7 @@ hclBendStiffnessConstraintSetMx::hclBendStiffnessConstraintSetMx()
 }   // namespace ns_hclBendStiffnessConstraintSetMx_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141df5230
-namespace ns_hkArray_dtor_hclBendStiffnessConstraintSetMxReflectio {
+namespace ns_hkArray_dtor_hclBendStiffnessConstraintSetMx_Batch {
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -90,7 +90,7 @@ struct hkArray48 {
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_dtor_hclBendStiffnessConstraintSetMxReflectio(hkArray48* self) {
+void hkArray_dtor_hclBendStiffnessConstraintSetMx_Batch(hkArray48* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -99,10 +99,10 @@ void hkArray_dtor_hclBendStiffnessConstraintSetMxReflectio(hkArray48* self) {
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_dtor_hclBendStiffnessConstraintSetMxReflectio
+}   // namespace ns_hkArray_dtor_hclBendStiffnessConstraintSetMx_Batch
 
 // @f4 0x141df5290
-namespace ns_hkArray_dtor_hclBendStiffnessConstraintSetMxReflectio_2 {
+namespace ns_hkArray_dtor_hclBendStiffnessConstraintSetMx_Single {
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -118,7 +118,7 @@ struct hkArray48 {
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_dtor_hclBendStiffnessConstraintSetMxReflectio_2(hkArray48* self) {
+void hkArray_dtor_hclBendStiffnessConstraintSetMx_Single(hkArray48* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -127,7 +127,7 @@ void hkArray_dtor_hclBendStiffnessConstraintSetMxReflectio_2(hkArray48* self) {
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_dtor_hclBendStiffnessConstraintSetMxReflectio_2
+}   // namespace ns_hkArray_dtor_hclBendStiffnessConstraintSetMx_Single
 
 // @f4 0x141df5310
 namespace ns_hclBendStiffnessConstraintSetMx_dtor {
@@ -326,7 +326,7 @@ void Array::hkArrayBase_hclBendStiffnessConstraintSetMx_Single_clearAndDeallocat
 }   // namespace ns_hkArrayBase_hclBendStiffnessConstraintSetMx_Single_clearAndDeallocate
 
 // @f4 0x141df5520
-namespace ns_hkArray_clearAndDeallocate_hclBendStiffnessConstraintSetMxReflectio {
+namespace ns_hkArray_clearAndDeallocate_hclBendStiffnessConstraintSetMx_Batch {
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -342,7 +342,7 @@ struct hkArray48 {
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclBendStiffnessConstraintSetMxReflectio(hkArray48* self) {
+void hkArray_clearAndDeallocate_hclBendStiffnessConstraintSetMx_Batch(hkArray48* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -351,10 +351,10 @@ void hkArray_clearAndDeallocate_hclBendStiffnessConstraintSetMxReflectio(hkArray
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclBendStiffnessConstraintSetMxReflectio
+}   // namespace ns_hkArray_clearAndDeallocate_hclBendStiffnessConstraintSetMx_Batch
 
 // @f4 0x141df5580
-namespace ns_hkArray_clearAndDeallocate_hclBendStiffnessConstraintSetMxReflectio_2 {
+namespace ns_hkArray_clearAndDeallocate_hclBendStiffnessConstraintSetMx_Single {
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -370,7 +370,7 @@ struct hkArray48 {
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclBendStiffnessConstraintSetMxReflectio_2(hkArray48* self) {
+void hkArray_clearAndDeallocate_hclBendStiffnessConstraintSetMx_Single(hkArray48* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -379,7 +379,7 @@ void hkArray_clearAndDeallocate_hclBendStiffnessConstraintSetMxReflectio_2(hkArr
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclBendStiffnessConstraintSetMxReflectio_2
+}   // namespace ns_hkArray_clearAndDeallocate_hclBendStiffnessConstraintSetMx_Single
 
 // @f4 0x142b0aff0
 namespace ns_init_hclBendStiffnessConstraintSetMxBatchClass {
@@ -429,8 +429,8 @@ extern void (*hclBendStiffnessConstraintSetMxTypeInfo_m_finishLoadedObjectFuncti
 extern void (*hclBendStiffnessConstraintSetMxTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclBendStiffnessConstraintSetMxTypeInfo_m_vtable;
 extern unsigned __int64 hclBendStiffnessConstraintSetMxTypeInfo_m_size;
-extern char string_2189[];
-extern char string_2190[];
+extern char str_hclBendStiffnessConstraintSetMx[];
+extern char str_hclBendStiffnessConstraintSetMx_2[];
 void* getVtablehclBendStiffnessConstraintSetMx();
 void finishLoadedObjecthclBendStiffnessConstraintSetMx();
 void cleanupLoadedObjecthclBendStiffnessConstraintSetMx();
@@ -438,8 +438,8 @@ void cleanupLoadedObjecthclBendStiffnessConstraintSetMx();
 void init_hclBendStiffnessConstraintSetMxTypeInfo()
 {
 	void* pResult = getVtablehclBendStiffnessConstraintSetMx();
-	hclBendStiffnessConstraintSetMxTypeInfo = string_2189;
-	hclBendStiffnessConstraintSetMxTypeInfo_m_scopedName = string_2190;
+	hclBendStiffnessConstraintSetMxTypeInfo = str_hclBendStiffnessConstraintSetMx;
+	hclBendStiffnessConstraintSetMxTypeInfo_m_scopedName = str_hclBendStiffnessConstraintSetMx_2;
 	hclBendStiffnessConstraintSetMxTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclBendStiffnessConstraintSetMx;
 	hclBendStiffnessConstraintSetMxTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclBendStiffnessConstraintSetMx;
 	hclBendStiffnessConstraintSetMxTypeInfo_m_vtable = pResult;

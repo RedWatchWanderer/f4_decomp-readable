@@ -9,9 +9,13 @@
 #include <cstdarg>
 #include <stdlib.h>
 #include <algorithm>
+#include <thr/xtimec.h>
+#include <random>
+#include <stdexcept>
+#include <windows.h>
+#include <stdio.h>
 #include <intrin.h>
 #include <cstring>
-#include <stdio.h>
 #include <wchar.h>
 #include <math.h>
 #include <memory>
@@ -21,30 +25,29 @@
 #include <xutility>
 #include <xmemory>
 #include <type_traits>
-#include <stdexcept>
 #include <stddef.h>
 #include <iterator>
 
 // @f4 0x142674990
-namespace ns_std_vector_Umove_14 {
+namespace ns_std_vector_Umove_JsonBuilder {
 struct Tag
 {
 };
-void std_Uninit_move_19(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+void std_Uninit_move_JsonBuilder(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
 
-void std_vector_Umove_12(void* apThis, void* apA, void* apB, void* apC)
+void std_vector_Umove_JsonBuilder(void* apThis, void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_move_19(apA, apB, apC, &kTag, 0, kTag);
+	std_Uninit_move_JsonBuilder(apA, apB, apC, &kTag, 0, kTag);
 }
-}   // namespace ns_std_vector_Umove_14
+}   // namespace ns_std_vector_Umove_JsonBuilder
 
 // @f4 0x1426749d0
-namespace ns_std_Uninit_move_23 {
+namespace ns_std_Uninit_move_JsonBuilder {
 // addr: 0x1425e85f0
 // src: Fallout copy helper
 
-void* std_Uninit_move_19(const uint64_t* begin, const uint64_t* end, uint64_t* output)
+void* std_Uninit_move_JsonBuilder(const uint64_t* begin, const uint64_t* end, uint64_t* output)
 {
     try {
         if (begin != end) {
@@ -61,27 +64,27 @@ void* std_Uninit_move_19(const uint64_t* begin, const uint64_t* end, uint64_t* o
     }
     return output;
 }
-}   // namespace ns_std_Uninit_move_23
+}   // namespace ns_std_Uninit_move_JsonBuilder
 
 // @f4 0x142674a10
-namespace ns_std_Uninitialized_move_20 {
+namespace ns_std_Uninitialized_move_JsonBuilder {
 struct Entry;
 struct EntryAllocator;
 struct ElementwiseCopy {};
 
-Entry** std_Uninit_move_19(Entry* const* first, Entry* const* last, Entry** destination,
+Entry** std_Uninit_move_JsonBuilder(Entry* const* first, Entry* const* last, Entry** destination,
                       EntryAllocator& allocator, Entry** iteratorTag, ElementwiseCopy category);
 
-Entry** std_Uninitialized_move_14(Entry* const* first, Entry* const* last, Entry** destination,
+Entry** std_Uninitialized_move_JsonBuilder(Entry* const* first, Entry* const* last, Entry** destination,
                       EntryAllocator& allocator)
 {
     ElementwiseCopy category;
-    return std_Uninit_move_19(first, last, destination, allocator, 0, category);
+    return std_Uninit_move_JsonBuilder(first, last, destination, allocator, 0, category);
 }
-}   // namespace ns_std_Uninitialized_move_20
+}   // namespace ns_std_Uninitialized_move_JsonBuilder
 
 // @f4 0x142676490
-namespace ns_std_vector_Reallocate_17 {
+namespace ns_std_vector_Reallocate_JsonBuilder {
 // std::vector<8-byte bnet element, bnet allocator>::_Reallocate
 struct Elem { void* p; };
 typedef Elem StatusEntry;
@@ -95,17 +98,17 @@ struct Alloc
     void deallocate(StatusEntry* _Ptr, unsigned __int64) { bnet_impl_detail_ToValue_ctor_helper(_Ptr); }
 };
 struct NonscalarTag {};
-inline NonscalarTag _Ptr_cat_142676490(StatusEntry*, StatusEntry*)
+inline NonscalarTag Ptr_cat(StatusEntry*, StatusEntry*)
 {
     NonscalarTag _Cat;
     return _Cat;
 }
 
 class StatusEntryVector;
-StatusEntry* std_Uninit_move_19(StatusEntry* _First, StatusEntry* _Last, StatusEntry* _Dest, Alloc& _Al, StatusEntry* _Pval, NonscalarTag _Tag); // _Uninitialized_move
-inline StatusEntry* _Uninitialized_move_142676490(StatusEntry* _First, StatusEntry* _Last, StatusEntry* _Dest, Alloc& _Al)
+StatusEntry* std_Uninit_move_JsonBuilder(StatusEntry* _First, StatusEntry* _Last, StatusEntry* _Dest, Alloc& _Al, StatusEntry* _Pval, NonscalarTag _Tag); // _Uninitialized_move
+inline StatusEntry* Uninitialized_move(StatusEntry* _First, StatusEntry* _Last, StatusEntry* _Dest, Alloc& _Al)
 {
-    return std_Uninit_move_19(_First, _Last, _Dest, _Al, (StatusEntry*)0, _Ptr_cat_142676490(_First, _Dest));
+    return std_Uninit_move_JsonBuilder(_First, _Last, _Dest, _Al, (StatusEntry*)0, Ptr_cat(_First, _Dest));
 }
 
 class StatusEntryVector
@@ -115,16 +118,16 @@ public:
     unsigned __int64 size() const { return _Mylast - _Myfirst; }
     StatusEntry* _Umove(StatusEntry* _First, StatusEntry* _Last, StatusEntry* _Ptr)
     {
-        return _Uninitialized_move_142676490(_First, _Last, _Ptr, _Getal());
+        return Uninitialized_move(_First, _Last, _Ptr, _Getal());
     }
-    void std_vector_Reallocate_17(unsigned __int64 _Count); // _Reallocate
+    void std_vector_Reallocate_JsonBuilder(unsigned __int64 _Count); // _Reallocate
 
     StatusEntry* _Myfirst;
     StatusEntry* _Mylast;
     StatusEntry* _Myend;
 };
 
-void StatusEntryVector::std_vector_Reallocate_17(unsigned __int64 _Count)
+void StatusEntryVector::std_vector_Reallocate_JsonBuilder(unsigned __int64 _Count)
 {
     Alloc _Al = _Getal();
     StatusEntry* _Ptr = _Al.allocate(_Count);
@@ -146,15 +149,15 @@ void StatusEntryVector::std_vector_Reallocate_17(unsigned __int64 _Count)
     _Mylast = _Ptr + _Size;
     _Myfirst = _Ptr;
 }
-}   // namespace ns_std_vector_Reallocate_17
+}   // namespace ns_std_vector_Reallocate_JsonBuilder
 
 // @f4 0x142676530
-namespace ns_std_vector_Reserve_29 {
+namespace ns_std_vector_Reserve_JsonBuilder {
 // Pointer vector: make room for count more elements (std::vector::_Reserve pattern), growing by half.
 
-void std_vector_Reallocate_17(std::vector<void*>* vec, unsigned __int64 newCapacity);
+void std_vector_Reallocate_JsonBuilder(std::vector<void*>* vec, unsigned __int64 newCapacity);
 
-void std_vector_Reserve_18(std::vector<void*>* vec, unsigned __int64 count)
+void std_vector_Reserve_JsonBuilder(std::vector<void*>* vec, unsigned __int64 count)
 {
     if ((unsigned __int64)(vec->_Myend - vec->_Mylast) < count)
     {
@@ -165,55 +168,55 @@ void std_vector_Reserve_18(std::vector<void*>* vec, unsigned __int64 count)
         cap = vec->max_size() - cap / 2 < cap ? 0 : cap + cap / 2;
         if (cap < needed)
             cap = needed;
-        std_vector_Reallocate_17(vec, cap);
+        std_vector_Reallocate_JsonBuilder(vec, cap);
     }
 }
-}   // namespace ns_std_vector_Reserve_29
+}   // namespace ns_std_vector_Reserve_JsonBuilder
 
 // @f4 0x1426765d0
-namespace ns_std_vector_Xlen_15 {
-// std_vector_Xlen_15: a std::vector growth check that failed: throws length_error("vector<T> too long").
+namespace ns_std_vector_Xlen_JsonBuilder {
+// std_vector_Xlen_JsonBuilder: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
-void std_vector_Xlen_15()
+void std_vector_Xlen_JsonBuilder()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_15
+}   // namespace ns_std_vector_Xlen_JsonBuilder
 
 // @f4 0x142676870
-namespace ns_std_vector_push_back_bnet_impl_JsonBuilder_LevelData {
+namespace ns_std_vector_push_back_JsonBuilder {
 struct PointerVector {
     void** first;
     void** last;
     void** end;
 };
 
-void std_vector_Reserve_18(PointerVector* vector, size_t count);
+void std_vector_Reserve_JsonBuilder(PointerVector* vector, size_t count);
 
 // Appends a copy of an element, handling a source that lies inside the vector.
-void std_vector_push_back_bnet_impl_JsonBuilder_LevelData(PointerVector* vector, void** value)
+void std_vector_push_back_JsonBuilder(PointerVector* vector, void** value)
 {
     if (value < vector->last && vector->first <= value) {
         size_t index = value - vector->first;
         if (vector->last == vector->end)
-            std_vector_Reserve_18(vector, 1);
+            std_vector_Reserve_JsonBuilder(vector, 1);
         void** slot = vector->last;
         if (slot)
             *slot = vector->first[index];
     } else {
         if (vector->last == vector->end)
-            std_vector_Reserve_18(vector, 1);
+            std_vector_Reserve_JsonBuilder(vector, 1);
         void** slot = vector->last;
         if (slot)
             *slot = *value;
     }
     ++vector->last;
 }
-}   // namespace ns_std_vector_push_back_bnet_impl_JsonBuilder_LevelData
+}   // namespace ns_std_vector_push_back_JsonBuilder
 
 // @f4 0x1426769a0
-namespace ns_std_vector_reserve_30 {
+namespace ns_std_vector_reserve_JsonBuilder {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -222,19 +225,19 @@ struct Vector {
     void** last;
     void** end;
 };
-void std_vector_Reallocate_17(Vector* vector, size_t count);
+void std_vector_Reallocate_JsonBuilder(Vector* vector, size_t count);
 
 // Reserves room for count pointers.
-void std_vector_reserve_19(Vector* vector, size_t count)
+void std_vector_reserve_JsonBuilder(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->first) < count) {
         if (count > 0x1FFFFFFFFFFFFFFF) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_17(vector, count);
+        std_vector_Reallocate_JsonBuilder(vector, count);
     }
 }
-}   // namespace ns_std_vector_reserve_30
+}   // namespace ns_std_vector_reserve_JsonBuilder
 
 // @f4 0x14267d4b0
 namespace ns_std_uniform_real_double_operator_call {
@@ -261,28 +264,28 @@ double std_uniform_real_double_operator_call(RandomRange* self)
 }   // namespace ns_std_uniform_real_double_operator_call
 
 // @f4 0x14267d990
-namespace ns_std_Copy_impl_wchar_t_wchar_t_wchar_t_wchar_t_wchar_t {
+namespace ns_std_Copy_impl_wchar_t_wchar_t {
 extern void* (*imp_memmove)(void* destination, const void* source, uint64_t count);
 
-uint64_t* std_Copy_impl_wchar_t_wchar_t_wchar_t_wchar_t_wchar_t(uint64_t* sourceBegin, uint64_t* sourceEnd, uint64_t* destination)
+uint64_t* std_Copy_impl_wchar_t_wchar_t(uint64_t* sourceBegin, uint64_t* sourceEnd, uint64_t* destination)
 {
     uint64_t count = sourceEnd - sourceBegin;
     imp_memmove(destination, sourceBegin, count * sizeof(uint64_t));
     return destination + count;
 }
-}   // namespace ns_std_Copy_impl_wchar_t_wchar_t_wchar_t_wchar_t_wchar_t
+}   // namespace ns_std_Copy_impl_wchar_t_wchar_t
 
 // @f4 0x14267d9d0
-namespace ns_std_Copy_impl_wchar_t_wchar_t_wchar_t_wchar_t_wchar_t_Scalar_ptr_iterator_tag {
+namespace ns_std_Copy_impl_wchar_t_wchar_t_Scalar_ptr_iterator_tag {
 extern void* (*imp_memmove)(void* dest, const void* src, size_t n);
 
-uint64_t* std_Copy_impl_wchar_t_wchar_t_wchar_t_wchar_t_wchar_t_Scalar_ptr_iterator_tag(uint64_t* first, uint64_t* last, uint64_t* dest)
+uint64_t* std_Copy_impl_wchar_t_wchar_t_Scalar_ptr_iterator_tag(uint64_t* first, uint64_t* last, uint64_t* dest)
 {
     size_t count = last - first;
     imp_memmove(dest, first, count * sizeof(uint64_t));
     return dest + count;
 }
-}   // namespace ns_std_Copy_impl_wchar_t_wchar_t_wchar_t_wchar_t_wchar_t_Scalar_ptr_iterator_tag
+}   // namespace ns_std_Copy_impl_wchar_t_wchar_t_Scalar_ptr_iterator_tag
 
 // @f4 0x14267dab0
 namespace ns_std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Ucopy_wchar_t {
@@ -298,22 +301,22 @@ struct Tag7dab0
 {
 };
 
-int std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t(void* a_first, void* a_second, void* a_third, Result7dab0* a_result, Tag7dab0 a_tag);
+int std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_Nonscalar_ptr_iterator_tag(void* a_first, void* a_second, void* a_third, Result7dab0* a_result, Tag7dab0 a_tag);
 
-// Drops its first argument and calls std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t with the other three, a local result block and a tag.
+// Drops its first argument and calls std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_Nonscalar_ptr_iterator_tag with the other three, a local result block and a tag.
 int std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Ucopy_wchar_t(void* a_context, void* a_first, void* a_second, void* a_third)
 {
 	Result7dab0 result;
-	return std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t(a_first, a_second, a_third, &result, Tag7dab0());
+	return std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_Nonscalar_ptr_iterator_tag(a_first, a_second, a_third, &result, Tag7dab0());
 }
 }   // namespace ns_std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Ucopy_wchar_t
 
 // @f4 0x14267dae0
-namespace ns_std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t {
+namespace ns_std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_Nonscalar_ptr_iterator_tag {
 // addr: 0x1425e85f0
 // src: Fallout copy helper
 
-void* std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t(const uint64_t* begin, const uint64_t* end, uint64_t* output)
+void* std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_Nonscalar_ptr_iterator_tag(const uint64_t* begin, const uint64_t* end, uint64_t* output)
 {
     try {
         if (begin != end) {
@@ -330,33 +333,33 @@ void* std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t(const uint6
     }
     return output;
 }
-}   // namespace ns_std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t
+}   // namespace ns_std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_Nonscalar_ptr_iterator_tag
 
 // @f4 0x14267db20
-namespace ns_std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_2 {
+namespace ns_std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_Scalar_ptr_iterator_tag {
 struct Tag
 {
 };
-void std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t(void* apA, void* apB, void* apC, void* apD, Tag aTag);
+void std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_Nonscalar_ptr_iterator_tag(void* apA, void* apB, void* apC, void* apD, Tag aTag);
 
-void std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_2(void* apA, void* apB, void* apC, void* apD)
+void std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_Scalar_ptr_iterator_tag(void* apA, void* apB, void* apC, void* apD)
 {
-	std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t(apA, apB, apC, apD, Tag());
+	std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_Nonscalar_ptr_iterator_tag(apA, apB, apC, apD, Tag());
 }
-}   // namespace ns_std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_2
+}   // namespace ns_std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_Scalar_ptr_iterator_tag
 
 // @f4 0x14267db40
-namespace ns_std_Uninitialized_copy_5 {
+namespace ns_std_Uninitialized_copy_wchar_t_bnet {
 struct Tag
 {
 };
-void std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t(void* apA, void* apB, void* apC, void* apD, Tag aTag);
+void std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_Nonscalar_ptr_iterator_tag(void* apA, void* apB, void* apC, void* apD, Tag aTag);
 
-void std_Uninitialized_copy_5(void* apA, void* apB, void* apC, void* apD)
+void std_Uninitialized_copy_wchar_t_bnet(void* apA, void* apB, void* apC, void* apD)
 {
-	std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t(apA, apB, apC, apD, Tag());
+	std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_Nonscalar_ptr_iterator_tag(apA, apB, apC, apD, Tag());
 }
-}   // namespace ns_std_Uninitialized_copy_5
+}   // namespace ns_std_Uninitialized_copy_wchar_t_bnet
 
 // @f4 0x14267e450
 namespace ns_std_random_device_ctor {
@@ -385,8 +388,8 @@ struct CopyTag {};
 
 extern "C" {
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
-    StringPtr* std_Copy_impl_wchar_t_wchar_t_wchar_t_wchar_t_wchar_t(StringPtr*, StringPtr*, StringPtr*) throw(...);
-    StringPtr* std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t(StringPtr*, StringPtr*, StringPtr*, const StringAlloc&, CopyTag) throw(...);
+    StringPtr* std_Copy_impl_wchar_t_wchar_t(StringPtr*, StringPtr*, StringPtr*) throw(...);
+    StringPtr* std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_Nonscalar_ptr_iterator_tag(StringPtr*, StringPtr*, StringPtr*, const StringAlloc&, CopyTag) throw(...);
     void std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Tidy_2(StringVector*);  // src: reasoned from _Tidy on copy failure
     bool std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Buy(StringVector*, size_t) throw(...);
 }
@@ -429,15 +432,15 @@ StringVector& StringVector::operator=(const StringVector& _Right) {
                 _Mylast = _Myfirst + _Right.size();
             } else if (rsize <= capacity()) {
                 StringPtr* _Ptr = _Right._Myfirst + size();
-                std_Copy_impl_wchar_t_wchar_t_wchar_t_wchar_t_wchar_t(_Right._Myfirst, _Ptr, _Myfirst);
-                _Mylast = std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t(_Ptr, _Right._Mylast, _Mylast, _Getal(), CopyTag());
+                std_Copy_impl_wchar_t_wchar_t(_Right._Myfirst, _Ptr, _Myfirst);
+                _Mylast = std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_Nonscalar_ptr_iterator_tag(_Ptr, _Right._Mylast, _Mylast, _Getal(), CopyTag());
             } else {
                 if (_Myfirst != 0) {
                     bnet_impl_detail_ToValue_ctor_helper(_Myfirst);
                 }
                 if (std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Buy(this, _Right.size())) {
                     try {
-                        _Mylast = std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t(_Right._Myfirst, _Right._Mylast, _Myfirst, _Getal(), CopyTag());
+                        _Mylast = std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_Nonscalar_ptr_iterator_tag(_Right._Myfirst, _Right._Mylast, _Myfirst, _Getal(), CopyTag());
                     } catch (...) {
                         std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Tidy_2(this);
                         throw;
@@ -450,152 +453,45 @@ StringVector& StringVector::operator=(const StringVector& _Right) {
 }
 }   // namespace ns_std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_operator_assign_2
 
-// @f4 0x142680240
-namespace ns_std_Adjust_heap_5 {
-// src: PDB 1.10.155
+// @f4 0x14267fa60
+namespace ns_std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Buy {
+// A vector of pointers whose storage comes from an allocation hook held in a global function pointer.
+typedef void* (*AllocateHook)(unsigned long long a_size);
+extern AllocateHook bnet_impl_Memory_s_allocator;
 
-int bnet_impl_StringUtil_Compare_char_char_u_int64(const void* apFirst, const void* apSecond, size_t auiCount);
-
-namespace bnet {
-	template <class T>
-	class BasicSubString {
-	public:
-		const T* m_pData;
-		size_t m_uiLength;
-
-		BasicSubString& operator=(const BasicSubString& arOther)
-		{
-			m_pData = arOther.m_pData;
-			m_uiLength = arOther.m_uiLength;
-			return *this;
-		}
-
-		size_t GetLength() const { return m_uiLength; }
-
-		int LengthOrder(const BasicSubString& arOther) const
-		{
-			int iOrder = 0;
-			if (m_uiLength != arOther.m_uiLength)
-				iOrder = m_uiLength > arOther.m_uiLength ? 1 : -1;
-			return iOrder;
-		}
-
-		int Compare(const BasicSubString& arOther) const
-		{
-			int iResult = bnet_impl_StringUtil_Compare_char_char_u_int64(m_pData, arOther.m_pData, std::min(GetLength(), arOther.GetLength()));
-			if (iResult == 0)
-				iResult = LengthOrder(arOther);
-			return iResult;
-		}
-	};
-
-	template <class Name, class Value>
-	class HttpHeader {
-	public:
-		Name m_kName;
-		Value m_kValue;
-
-		HttpHeader(const HttpHeader& arOther)
-		{
-			m_kName.m_uiLength = arOther.m_kName.m_uiLength;
-			m_kName.m_pData = arOther.m_kName.m_pData;
-			m_kValue.m_pData = arOther.m_kValue.m_pData;
-			m_kValue.m_uiLength = arOther.m_kValue.m_uiLength;
-		}
-
-		bool operator<(const HttpHeader& arOther) const { return m_kName.Compare(arOther.m_kName) < 0; }
-	};
-}
-
-typedef bnet::HttpHeader<bnet::BasicSubString<char>, bnet::BasicSubString<char> > HttpHeaderT;
-
-void std_Push_heap_5(HttpHeaderT* apFirst, __int64 aiHole, __int64 aiTop, HttpHeaderT&& arValue);
-
-void std_Adjust_heap_5(HttpHeaderT* apFirst, __int64 aiHole, __int64 aiBottom, HttpHeaderT&& arValue)
+struct PointerVector
 {
-	__int64 iTop = aiHole;
-	__int64 iIdx = 2 * aiHole + 2;
-	for (; iIdx < aiBottom; iIdx = 2 * iIdx + 2) {
-		if (*(apFirst + iIdx) < *(apFirst + (iIdx - 1)))
-			--iIdx;
-		*(apFirst + aiHole) = std::move(*(apFirst + iIdx));
-		aiHole = iIdx;
-	}
-	if (iIdx == aiBottom) {
-		*(apFirst + aiHole) = std::move(*(apFirst + (aiBottom - 1)));
-		aiHole = aiBottom - 1;
-	}
-	std_Push_heap_5(apFirst, aiHole, iTop, std::move(arValue));
+	void** m_first;
+	void** m_last;
+	void** m_end;
+
+	bool std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Buy(unsigned long long a_capacity);
+};
+
+// Buys fresh storage for a_capacity pointers (the vector starts empty); false when the capacity is zero.
+bool PointerVector::std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Buy(unsigned long long a_capacity)
+{
+	m_first = 0;
+	m_last = 0;
+	m_end = 0;
+	if (a_capacity == 0)
+		return false;
+	if (a_capacity > 0x1fffffffffffffffULL)
+		std::_Xlength_error("vector<T> too long");
+	m_first = static_cast<void**>(bnet_impl_Memory_s_allocator(a_capacity * sizeof(void*)));
+	m_last = m_first;
+	m_end = m_first + a_capacity;
+	return true;
 }
-}   // namespace ns_std_Adjust_heap_5
-
-// @f4 0x142680450
-namespace ns_std_Insertion_sort1_5 {
-// src: PDB 1.10.155
-
-int bnet_impl_StringUtil_Compare_char_char_u_int64(const void* apFirst, const void* apSecond, size_t auiCount);
-
-namespace bnet {
-	template <class T>
-	class BasicSubString {
-	public:
-		const T* m_pData;
-		size_t m_uiLength;
-
-		BasicSubString& operator=(const BasicSubString& arOther)
-		{
-			m_pData = arOther.m_pData;
-			m_uiLength = arOther.m_uiLength;
-			return *this;
-		}
-
-		size_t GetLength() const { return m_uiLength; }
-
-		int LengthOrder(const BasicSubString& arOther) const
-		{
-			int iOrder = 0;
-			if (m_uiLength != arOther.m_uiLength)
-				iOrder = m_uiLength > arOther.m_uiLength ? 1 : -1;
-			return iOrder;
-		}
-
-		int Compare(const BasicSubString& arOther) const
-		{
-			int iResult = bnet_impl_StringUtil_Compare_char_char_u_int64(m_pData, arOther.m_pData, std::min(GetLength(), arOther.GetLength()));
-			if (iResult == 0)
-				iResult = LengthOrder(arOther);
-			return iResult;
-		}
-	};
-
-	template <class Name, class Value>
-	class HttpHeader {
-	public:
-		Name m_kName;
-		Value m_kValue;
-
-		HttpHeader(const HttpHeader& arOther)
-		{
-			m_kName.m_uiLength = arOther.m_kName.m_uiLength;
-			m_kName.m_pData = arOther.m_kName.m_pData;
-			m_kValue.m_pData = arOther.m_kValue.m_pData;
-			m_kValue.m_uiLength = arOther.m_kValue.m_uiLength;
-		}
-
-		bool operator<(const HttpHeader& arOther) const { return m_kName.Compare(arOther.m_kName) < 0; }
-	};
-}
-
-template void std::_Insertion_sort1<bnet::HttpHeader<bnet::BasicSubString<char>, bnet::BasicSubString<char> >*, bnet::HttpHeader<bnet::BasicSubString<char>, bnet::BasicSubString<char> > >(bnet::HttpHeader<bnet::BasicSubString<char>, bnet::BasicSubString<char> >*, bnet::HttpHeader<bnet::BasicSubString<char>, bnet::BasicSubString<char> >*, bnet::HttpHeader<bnet::BasicSubString<char>, bnet::BasicSubString<char> >*);
-}   // namespace ns_std_Insertion_sort1_5
+}   // namespace ns_std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Buy
 
 // @f4 0x142680660
-namespace ns_std_Lower_bound_5 {
+namespace ns_std_Lower_bound_HttpHeader {
 struct Elem { char data[32]; };
 
 typedef bool (*Pred)(const Elem&, void*);
 
-Elem* std_Lower_bound_5(Elem* first, Elem* last, void** value, Pred pred)
+Elem* std_Lower_bound_HttpHeader(Elem* first, Elem* last, void** value, Pred pred)
 {
     int64_t count = last - first;
     while (count > 0) {
@@ -610,13 +506,13 @@ Elem* std_Lower_bound_5(Elem* first, Elem* last, void** value, Pred pred)
     }
     return first;
 }
-}   // namespace ns_std_Lower_bound_5
+}   // namespace ns_std_Lower_bound_HttpHeader
 
 // @f4 0x1426806f0
-namespace ns_std_Make_heap_6 {
+namespace ns_std_Make_heap_HttpHeader {
 // src: PDB 1.10.155
 
-int bnet_impl_StringUtil_Compare_char_char_u_int64(const void* apFirst, const void* apSecond, size_t auiCount);
+int bnet_impl_StringUtil_Compare_char_uint64(const void* apFirst, const void* apSecond, size_t auiCount);
 
 namespace bnet {
 	template <class T>
@@ -644,7 +540,7 @@ namespace bnet {
 
 		int Compare(const BasicSubString& arOther) const
 		{
-			int iResult = bnet_impl_StringUtil_Compare_char_char_u_int64(m_pData, arOther.m_pData, std::min(GetLength(), arOther.GetLength()));
+			int iResult = bnet_impl_StringUtil_Compare_char_uint64(m_pData, arOther.m_pData, std::min(GetLength(), arOther.GetLength()));
 			if (iResult == 0)
 				iResult = LengthOrder(arOther);
 			return iResult;
@@ -669,21 +565,21 @@ namespace bnet {
 
 typedef bnet::HttpHeader<bnet::BasicSubString<char>, bnet::BasicSubString<char> > HttpHeaderT;
 
-void std_Adjust_heap_5(HttpHeaderT* apFirst, __int64 aiHole, __int64 aiBottom, HttpHeaderT&& arValue);
+void std_Adjust_heap_HttpHeader(HttpHeaderT* apFirst, __int64 aiHole, __int64 aiBottom, HttpHeaderT&& arValue);
 
-void std_Make_heap_6(HttpHeaderT* apFirst, HttpHeaderT* apLast, __int64* apDiff, HttpHeaderT* apValue)
+void std_Make_heap_HttpHeader(HttpHeaderT* apFirst, HttpHeaderT* apLast, __int64* apDiff, HttpHeaderT* apValue)
 {
 	__int64 iBottom = apLast - apFirst;
 	for (__int64 iHole = iBottom / 2; 0 < iHole;) {
 		--iHole;
 		HttpHeaderT kValue = std::move(*(apFirst + iHole));
-		std_Adjust_heap_5(apFirst, iHole, iBottom, std::move(kValue));
+		std_Adjust_heap_HttpHeader(apFirst, iHole, iBottom, std::move(kValue));
 	}
 }
-}   // namespace ns_std_Make_heap_6
+}   // namespace ns_std_Make_heap_HttpHeader
 
 // @f4 0x142680790
-namespace ns_std_Med3_2 {
+namespace ns_std_Med3_HttpHeader {
 // src: PDB 1.10.155
 
 namespace bnet {
@@ -720,34 +616,34 @@ namespace bnet {
 }
 
 template void std::_Med3<bnet::HttpHeader<bnet::BasicSubString<char>, bnet::BasicSubString<char> >*>(bnet::HttpHeader<bnet::BasicSubString<char>, bnet::BasicSubString<char> >*, bnet::HttpHeader<bnet::BasicSubString<char>, bnet::BasicSubString<char> >*, bnet::HttpHeader<bnet::BasicSubString<char>, bnet::BasicSubString<char> >*);
-}   // namespace ns_std_Med3_2
+}   // namespace ns_std_Med3_HttpHeader
 
 // @f4 0x1426808a0
-namespace ns_std_Median_2 {
+namespace ns_std_Median_HttpHeader {
 struct Entry {
     unsigned __int64 unk00, unk08, unk10, unk18;
 };
-void std_Med3_2(Entry*, Entry*, Entry*);
+void std_Med3_HttpHeader(Entry*, Entry*, Entry*);
 
-void std_Median_2(Entry* first, Entry* middle, Entry* last)
+void std_Median_HttpHeader(Entry* first, Entry* middle, Entry* last)
 {
     if (last - first > 40) {
         __int64 step = (last - first + 1) / 8;
-        std_Med3_2(first, first + step, first + 2 * step);
-        std_Med3_2(middle - step, middle, middle + step);
-        std_Med3_2(last - 2 * step, last - step, last);
-        std_Med3_2(first + step, middle, last - step);
+        std_Med3_HttpHeader(first, first + step, first + 2 * step);
+        std_Med3_HttpHeader(middle - step, middle, middle + step);
+        std_Med3_HttpHeader(last - 2 * step, last - step, last);
+        std_Med3_HttpHeader(first + step, middle, last - step);
     } else {
-        std_Med3_2(first, middle, last);
+        std_Med3_HttpHeader(first, middle, last);
     }
 }
-}   // namespace ns_std_Median_2
+}   // namespace ns_std_Median_HttpHeader
 
 // @f4 0x142680a30
-namespace ns_std_Pop_heap_3 {
-extern "C" void std_Adjust_heap_5(void* self, void* a, void* b, void* c);
+namespace ns_std_Pop_heap_HttpHeader {
+extern "C" void std_Adjust_heap_HttpHeader(void* self, void* a, void* b, void* c);
 
-extern "C" void std_Pop_heap_3(void* self, uint8_t* ptr)
+extern "C" void std_Pop_heap_HttpHeader(void* self, uint8_t* ptr)
 {
     uint64_t tmp[4];
     tmp[0] = *reinterpret_cast<uint64_t*>(ptr - 0x20);
@@ -760,15 +656,15 @@ extern "C" void std_Pop_heap_3(void* self, uint8_t* ptr)
     *reinterpret_cast<uint64_t*>(ptr - 0x08) = *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 0x18);
     int64_t diff = reinterpret_cast<int64_t>(ptr) - reinterpret_cast<int64_t>(self);
     int64_t count = (diff - 0x20) >> 5;
-    std_Adjust_heap_5(self, nullptr, reinterpret_cast<void*>(count), tmp);
+    std_Adjust_heap_HttpHeader(self, nullptr, reinterpret_cast<void*>(count), tmp);
 }
-}   // namespace ns_std_Pop_heap_3
+}   // namespace ns_std_Pop_heap_HttpHeader
 
 // @f4 0x142680ad0
-namespace ns_std_Pop_heap_0_4 {
-extern "C" void std_Adjust_heap_5(void* self, void* a, void* b, void* c);
+namespace ns_std_Pop_heap_0_HttpHeader {
+extern "C" void std_Adjust_heap_HttpHeader(void* self, void* a, void* b, void* c);
 
-extern "C" void std_Pop_heap_0_4(void* self, uint8_t* ptr)
+extern "C" void std_Pop_heap_0_HttpHeader(void* self, uint8_t* ptr)
 {
     uint64_t tmp[4];
     tmp[0] = *reinterpret_cast<uint64_t*>(ptr - 0x20);
@@ -781,75 +677,15 @@ extern "C" void std_Pop_heap_0_4(void* self, uint8_t* ptr)
     *reinterpret_cast<uint64_t*>(ptr - 0x08) = *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 0x18);
     int64_t diff = reinterpret_cast<int64_t>(ptr) - reinterpret_cast<int64_t>(self);
     int64_t count = (diff - 0x20) >> 5;
-    std_Adjust_heap_5(self, nullptr, reinterpret_cast<void*>(count), tmp);
+    std_Adjust_heap_HttpHeader(self, nullptr, reinterpret_cast<void*>(count), tmp);
 }
-}   // namespace ns_std_Pop_heap_0_4
-
-// @f4 0x142680b50
-namespace ns_std_Push_heap_5 {
-// src: PDB 1.10.155
-
-int bnet_impl_StringUtil_Compare_char_char_u_int64(const void* apFirst, const void* apSecond, size_t auiCount);
-
-namespace bnet {
-	template <class T>
-	class BasicSubString {
-	public:
-		const T* m_pData;
-		size_t m_uiLength;
-
-		BasicSubString& operator=(const BasicSubString& arOther)
-		{
-			m_pData = arOther.m_pData;
-			m_uiLength = arOther.m_uiLength;
-			return *this;
-		}
-
-		size_t GetLength() const { return m_uiLength; }
-
-		int LengthOrder(const BasicSubString& arOther) const
-		{
-			int iOrder = 0;
-			if (m_uiLength != arOther.m_uiLength)
-				iOrder = m_uiLength > arOther.m_uiLength ? 1 : -1;
-			return iOrder;
-		}
-
-		int Compare(const BasicSubString& arOther) const
-		{
-			int iResult = bnet_impl_StringUtil_Compare_char_char_u_int64(m_pData, arOther.m_pData, std::min(GetLength(), arOther.GetLength()));
-			if (iResult == 0)
-				iResult = LengthOrder(arOther);
-			return iResult;
-		}
-	};
-
-	template <class Name, class Value>
-	class HttpHeader {
-	public:
-		Name m_kName;
-		Value m_kValue;
-
-		HttpHeader(const HttpHeader& arOther)
-		{
-			m_kName.m_uiLength = arOther.m_kName.m_uiLength;
-			m_kName.m_pData = arOther.m_kName.m_pData;
-			m_kValue.m_pData = arOther.m_kValue.m_pData;
-			m_kValue.m_uiLength = arOther.m_kValue.m_uiLength;
-		}
-
-		bool operator<(const HttpHeader& arOther) const { return m_kName.Compare(arOther.m_kName) < 0; }
-	};
-}
-
-template void std::_Push_heap<bnet::HttpHeader<bnet::BasicSubString<char>, bnet::BasicSubString<char> >*, __int64, bnet::HttpHeader<bnet::BasicSubString<char>, bnet::BasicSubString<char> >>(bnet::HttpHeader<bnet::BasicSubString<char>, bnet::BasicSubString<char> >*, __int64, __int64, bnet::HttpHeader<bnet::BasicSubString<char>, bnet::BasicSubString<char> >&&);
-}   // namespace ns_std_Push_heap_5
+}   // namespace ns_std_Pop_heap_0_HttpHeader
 
 // @f4 0x142680c80
-namespace ns_std_Sort_2 {
+namespace ns_std_Sort_HttpHeader {
 // src: PDB 1.10.155
 
-int bnet_impl_StringUtil_Compare_char_char_u_int64(const void* apFirst, const void* apSecond, size_t auiCount);
+int bnet_impl_StringUtil_Compare_char_uint64(const void* apFirst, const void* apSecond, size_t auiCount);
 
 namespace bnet {
 	template <class T>
@@ -877,7 +713,7 @@ namespace bnet {
 
 		int Compare(const BasicSubString& arOther) const
 		{
-			int iResult = bnet_impl_StringUtil_Compare_char_char_u_int64(m_pData, arOther.m_pData, std::min(GetLength(), arOther.GetLength()));
+			int iResult = bnet_impl_StringUtil_Compare_char_uint64(m_pData, arOther.m_pData, std::min(GetLength(), arOther.GetLength()));
 			if (iResult == 0)
 				iResult = LengthOrder(arOther);
 			return iResult;
@@ -904,81 +740,81 @@ namespace bnet {
 
 typedef bnet::HttpHeader<bnet::BasicSubString<char>, bnet::BasicSubString<char> > HttpHeaderT;
 
-std::pair<HttpHeaderT*, HttpHeaderT*> std_Unguarded_partition_3(HttpHeaderT* apFirst, HttpHeaderT* apLast);
-void std_Make_heap_6(HttpHeaderT* apFirst, HttpHeaderT* apLast, __int64* apDiff, HttpHeaderT* apValue);
-void std_Sort_heap_2(HttpHeaderT* apFirst, HttpHeaderT* apLast);
-void std_Insertion_sort1_5(HttpHeaderT* apFirst, HttpHeaderT* apLast, HttpHeaderT* apValue);
+std::pair<HttpHeaderT*, HttpHeaderT*> std_Unguarded_partition_HttpHeader(HttpHeaderT* apFirst, HttpHeaderT* apLast);
+void std_Make_heap_HttpHeader(HttpHeaderT* apFirst, HttpHeaderT* apLast, __int64* apDiff, HttpHeaderT* apValue);
+void std_Sort_heap_HttpHeader(HttpHeaderT* apFirst, HttpHeaderT* apLast);
+void std_Insertion_sort1_HttpHeader(HttpHeaderT* apFirst, HttpHeaderT* apLast, HttpHeaderT* apValue);
 
-void std_Sort_2(HttpHeaderT* apFirst, HttpHeaderT* apLast, __int64 aiIdeal)
+void std_Sort_HttpHeader(HttpHeaderT* apFirst, HttpHeaderT* apLast, __int64 aiIdeal)
 {
 	__int64 iCount;
 	for (; 32 < (iCount = apLast - apFirst) && 0 < aiIdeal;) {
-		std::pair<HttpHeaderT*, HttpHeaderT*> kMid = std_Unguarded_partition_3(apFirst, apLast);
+		std::pair<HttpHeaderT*, HttpHeaderT*> kMid = std_Unguarded_partition_HttpHeader(apFirst, apLast);
 		aiIdeal /= 2;
 		aiIdeal += aiIdeal / 2;
 		if (kMid.first - apFirst < apLast - kMid.second) {
-			std_Sort_2(apFirst, kMid.first, aiIdeal);
+			std_Sort_HttpHeader(apFirst, kMid.first, aiIdeal);
 			apFirst = kMid.second;
 		} else {
-			std_Sort_2(kMid.second, apLast, aiIdeal);
+			std_Sort_HttpHeader(kMid.second, apLast, aiIdeal);
 			apLast = kMid.first;
 		}
 	}
 	if (32 < iCount) {
 		if (1 < apLast - apFirst)
-			std_Make_heap_6(apFirst, apLast, 0, 0);
-		std_Sort_heap_2(apFirst, apLast);
+			std_Make_heap_HttpHeader(apFirst, apLast, 0, 0);
+		std_Sort_heap_HttpHeader(apFirst, apLast);
 	} else if (1 < iCount) {
-		std_Insertion_sort1_5(apFirst, apLast, 0);
+		std_Insertion_sort1_HttpHeader(apFirst, apLast, 0);
 	}
 }
-}   // namespace ns_std_Sort_2
+}   // namespace ns_std_Sort_HttpHeader
 
 // @f4 0x142680e70
-namespace ns_std_vector_Umove_15 {
+namespace ns_std_vector_Umove_HttpHeader_BasicSubString {
 struct Tag
 {
 };
-void std_Uninit_move_20(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+void std_Uninit_move_HttpHeader_BasicSubString(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
 
-void std_vector_Umove_13(void* apThis, void* apA, void* apB, void* apC)
+void std_vector_Umove_HttpHeader_BasicSubString(void* apThis, void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_move_20(apA, apB, apC, &kTag, 0, kTag);
+	std_Uninit_move_HttpHeader_BasicSubString(apA, apB, apC, &kTag, 0, kTag);
 }
-}   // namespace ns_std_vector_Umove_15
+}   // namespace ns_std_vector_Umove_HttpHeader_BasicSubString
 
 // @f4 0x1426814b0
-namespace ns_std_Uninitialized_move_21 {
-// std_Uninitialized_move_15: passes its four arguments on to std_Uninit_move_20 with a null fifth argument and an empty tag object
+namespace ns_std_Uninitialized_move_HttpHeader_BasicSubString {
+// std_Uninitialized_move_HttpHeader_BasicSubString: passes its four arguments on to std_Uninit_move_HttpHeader_BasicSubString with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
 // src: reasoned (name unknown)
 
 struct Tag {
 };
 
-void std_Uninit_move_20(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+void std_Uninit_move_HttpHeader_BasicSubString(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_15(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_HttpHeader_BasicSubString(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     Tag tag;
-    std_Uninit_move_20(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_HttpHeader_BasicSubString(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
 }
-}   // namespace ns_std_Uninitialized_move_21
+}   // namespace ns_std_Uninitialized_move_HttpHeader_BasicSubString
 
 // @f4 0x142681630
-namespace ns_std_lower_bound_6 {
-void* std_Lower_bound_5(void* a, void* b, void* c, void* d, void* e);
+namespace ns_std_lower_bound_HttpHeader {
+void* std_Lower_bound_HttpHeader(void* a, void* b, void* c, void* d, void* e);
 
-// Calls std_Lower_bound_5 with a null fifth argument.
-void* std_lower_bound_6(void* a, void* b, void* c, void* d)
+// Calls std_Lower_bound_HttpHeader with a null fifth argument.
+void* std_lower_bound_HttpHeader(void* a, void* b, void* c, void* d)
 {
-    return std_Lower_bound_5(a, b, c, d, 0);
+    return std_Lower_bound_HttpHeader(a, b, c, d, 0);
 }
-}   // namespace ns_std_lower_bound_6
+}   // namespace ns_std_lower_bound_HttpHeader
 
 // @f4 0x142681e60
-namespace ns_std_vector_dtor_17 {
+namespace ns_std_vector_dtor_HttpHeader_BasicSubString {
 extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
 
 struct Object
@@ -988,7 +824,7 @@ struct Object
     void* field3;
 };
 
-void std_vector_dtor_17(Object* apArg1)
+void std_vector_dtor_HttpHeader_BasicSubString(Object* apArg1)
 {
     void* ptr = apArg1->field1;
     if (ptr) {
@@ -998,27 +834,27 @@ void std_vector_dtor_17(Object* apArg1)
         apArg1->field3 = nullptr;
     }
 }
-}   // namespace ns_std_vector_dtor_17
+}   // namespace ns_std_vector_dtor_HttpHeader_BasicSubString
 
 // @f4 0x142683650
-namespace ns_std_vector_Destroy_5 {
+namespace ns_std_vector_Destroy_BasicSubString {
 // Does nothing (an empty override or callback).
-void std_vector_Destroy_4()
+void std_vector_Destroy_BasicSubString()
 {
 }
-}   // namespace ns_std_vector_Destroy_5
+}   // namespace ns_std_vector_Destroy_BasicSubString
 
 // @f4 0x142683660
-namespace ns_std_Vector_alloc_Getal_5 {
+namespace ns_std_Vector_alloc_Getal_HttpHeader {
 // Returns its second argument unchanged.
-void* std_Vector_alloc_Getal_5(void* object, void* value)
+void* std_Vector_alloc_Getal_HttpHeader(void* object, void* value)
 {
     return value;
 }
-}   // namespace ns_std_Vector_alloc_Getal_5
+}   // namespace ns_std_Vector_alloc_Getal_HttpHeader
 
 // @f4 0x142683670
-namespace ns_std_vector_Grow_to_13 {
+namespace ns_std_vector_Grow_to_BasicSubString {
 struct Element {
     char data[0x20];
 };
@@ -1029,7 +865,7 @@ struct Vector {
 };
 
 // The capacity to grow to for count 32-byte elements (half again, at least count).
-size_t std_vector_Grow_to_13(const Vector* vector, size_t count)
+size_t std_vector_Grow_to_BasicSubString(const Vector* vector, size_t count)
 {
     size_t capacity = vector->end - vector->first;
     capacity = 0x7FFFFFFFFFFFFFF - capacity / 2 < capacity ? 0 : capacity + capacity / 2;
@@ -1038,27 +874,27 @@ size_t std_vector_Grow_to_13(const Vector* vector, size_t count)
     }
     return capacity;
 }
-}   // namespace ns_std_vector_Grow_to_13
+}   // namespace ns_std_vector_Grow_to_BasicSubString
 
 // @f4 0x1426836b0
-namespace ns_std_vector_Inside_3 {
+namespace ns_std_vector_Inside_BasicSubString {
 struct Obj {
     unsigned __int64 m_start;
     unsigned __int64 m_end;
 };
-bool std_vector_Inside_3(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
-}   // namespace ns_std_vector_Inside_3
+bool std_vector_Inside_BasicSubString(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
+}   // namespace ns_std_vector_Inside_BasicSubString
 
 // @f4 0x1426836d0
-namespace ns_std_vector_Orphan_range_8 {
+namespace ns_std_vector_Orphan_range_BasicSubString {
 // Does nothing (an empty override or callback).
-void std_vector_Orphan_range_8()
+void std_vector_Orphan_range_BasicSubString()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_8
+}   // namespace ns_std_vector_Orphan_range_BasicSubString
 
 // @f4 0x1426836e0
-namespace ns_std_vector_Reallocate_18 {
+namespace ns_std_vector_Reallocate_HttpHeader_BasicSubString {
 // src: reasoned name (VS2012 std::vector<T, bnet::_impl::StdAllocator<T>>::_Reallocate for a 32-byte element): moves the
 // elements into a new block of the requested capacity and frees the old one.
 
@@ -1103,7 +939,7 @@ struct Record32
 typedef bnet::_impl::StdAllocator<Record32> Record32Allocator;
 
 // std::_Uninit_move<Record32*, Record32*, Record32Allocator, Record32>
-Record32* std_Uninit_move_20(Record32* first, Record32* last, Record32* dest, Record32Allocator& al, Record32* valType,
+Record32* std_Uninit_move_HttpHeader_BasicSubString(Record32* first, Record32* last, Record32* dest, Record32Allocator& al, Record32* valType,
                         _Nonscalar_ptr_iterator_tag tag);
 
 class Record32Vector
@@ -1125,7 +961,7 @@ void Record32Vector::_Reallocate(size_t _Count)
     try
     {
         Record32Allocator al = _Getal();
-        std_Uninit_move_20(_Myfirst, _Mylast, _Ptr, al, (Record32*)0, _Ptr_cat(_Myfirst, _Ptr));
+        std_Uninit_move_HttpHeader_BasicSubString(_Myfirst, _Mylast, _Ptr, al, (Record32*)0, _Ptr_cat(_Myfirst, _Ptr));
     }
     catch (...)
     {
@@ -1141,10 +977,10 @@ void Record32Vector::_Reallocate(size_t _Count)
     _Mylast = _Ptr + _Size;
     _Myfirst = _Ptr;
 }
-}   // namespace ns_std_vector_Reallocate_18
+}   // namespace ns_std_vector_Reallocate_HttpHeader_BasicSubString
 
 // @f4 0x142683780
-namespace ns_std_vector_Reserve_31 {
+namespace ns_std_vector_Reserve_HttpHeader_BasicSubString {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -1156,7 +992,7 @@ struct Vector {
     Element* last;
     Element* end;
 };
-void std_vector_Reallocate_18(Vector* vector, size_t capacity);
+void std_vector_Reallocate_HttpHeader_BasicSubString(Vector* vector, size_t capacity);
 
 // The capacity to grow to for count elements (half again, at least count).
 inline size_t GrowTo(const Vector* vector, size_t count)
@@ -1169,21 +1005,21 @@ inline size_t GrowTo(const Vector* vector, size_t count)
     return capacity;
 }
 
-// Makes room for count more 0x20-byte elements (reallocation by std_vector_Reallocate_18).
-void std_vector_Reserve_20(Vector* vector, size_t count)
+// Makes room for count more 0x20-byte elements (reallocation by std_vector_Reallocate_HttpHeader_BasicSubString).
+void std_vector_Reserve_HttpHeader(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->last) < count) {
         size_t size = vector->last - vector->first;
         if (0x7FFFFFFFFFFFFFF - size < count) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_18(vector, GrowTo(vector, size + count));
+        std_vector_Reallocate_HttpHeader_BasicSubString(vector, GrowTo(vector, size + count));
     }
 }
-}   // namespace ns_std_vector_Reserve_31
+}   // namespace ns_std_vector_Reserve_HttpHeader_BasicSubString
 
 // @f4 0x142683810
-namespace ns_std_vector_Tidy_18 {
+namespace ns_std_vector_Tidy_HttpHeader_BasicSubString {
 extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
 
 struct Object
@@ -1193,7 +1029,7 @@ struct Object
     void* field3;
 };
 
-void std_vector_Tidy_18(Object* apArg1)
+void std_vector_Tidy_HttpHeader_BasicSubString(Object* apArg1)
 {
     void* ptr = apArg1->field1;
     if (ptr) {
@@ -1203,22 +1039,22 @@ void std_vector_Tidy_18(Object* apArg1)
         apArg1->field3 = nullptr;
     }
 }
-}   // namespace ns_std_vector_Tidy_18
+}   // namespace ns_std_vector_Tidy_HttpHeader_BasicSubString
 
 // @f4 0x142683850
-namespace ns_std_vector_Xlen_16 {
-// std_vector_Xlen_16: a std::vector growth check that failed: throws length_error("vector<T> too long").
+namespace ns_std_vector_Xlen_HttpHeader_BasicSubString {
+// std_vector_Xlen_HttpHeader_BasicSubString: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
-void std_vector_Xlen_16()
+void std_vector_Xlen_HttpHeader_BasicSubString()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_16
+}   // namespace ns_std_vector_Xlen_HttpHeader_BasicSubString
 
 // @f4 0x142683bd0
-namespace ns_std_vector_push_back_13 {
-extern "C" void std_vector_Reserve_20(void* self, int a);
+namespace ns_std_vector_push_back_HttpHeader_BasicSubString {
+extern "C" void std_vector_Reserve_HttpHeader(void* self, int a);
 
 struct Cls {
     void* begin;
@@ -1226,7 +1062,7 @@ struct Cls {
     void* capacityEnd;
 };
 
-extern "C" void std_vector_push_back_13(Cls* self, uint64_t index)
+extern "C" void std_vector_push_back_HttpHeader_BasicSubString(Cls* self, uint64_t index)
 {
     void* rax = self->end;
     void* rdi = reinterpret_cast<void*>(index);
@@ -1234,13 +1070,13 @@ extern "C" void std_vector_push_back_13(Cls* self, uint64_t index)
         reinterpret_cast<uint64_t>(self->begin) <= index) {
         rdi = reinterpret_cast<void*>(index - reinterpret_cast<uint64_t>(self->begin));
         if (rax == self->capacityEnd) {
-            std_vector_Reserve_20(self, 1);
+            std_vector_Reserve_HttpHeader(self, 1);
         }
         rdi = reinterpret_cast<void*>(reinterpret_cast<uint64_t>(rdi) & 0xffffffffffffffe0ULL);
         rdi = reinterpret_cast<void*>(reinterpret_cast<uint64_t>(rdi) + reinterpret_cast<uint64_t>(self->begin));
     } else {
         if (rax == self->capacityEnd) {
-            std_vector_Reserve_20(self, 1);
+            std_vector_Reserve_HttpHeader(self, 1);
         }
     }
     void* rcx = self->end;
@@ -1252,10 +1088,10 @@ extern "C" void std_vector_push_back_13(Cls* self, uint64_t index)
     }
     self->end = reinterpret_cast<uint8_t*>(self->end) + 0x20;
 }
-}   // namespace ns_std_vector_push_back_13
+}   // namespace ns_std_vector_push_back_HttpHeader_BasicSubString
 
 // @f4 0x142683de0
-namespace ns_std_vector_reserve_32 {
+namespace ns_std_vector_reserve_HttpHeader_BasicSubString {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -1267,50 +1103,50 @@ struct Vector {
     Element* last;
     Element* end;
 };
-void std_vector_Reallocate_18(Vector* vector, size_t count);
+void std_vector_Reallocate_HttpHeader_BasicSubString(Vector* vector, size_t count);
 
 // Reserves room for count 32-byte elements.
-void std_vector_reserve_21(Vector* vector, size_t count)
+void std_vector_reserve_HttpHeader(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->first) < count) {
         if (count > 0x7FFFFFFFFFFFFFF) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_18(vector, count);
+        std_vector_Reallocate_HttpHeader_BasicSubString(vector, count);
     }
 }
-}   // namespace ns_std_vector_reserve_32
+}   // namespace ns_std_vector_reserve_HttpHeader_BasicSubString
 
 // @f4 0x142684a50
 namespace ns_hmac_memory {
 typedef uint64_t vfunc_t(...);
 
 extern uint8_t hmac_memory_data;
-uint8_t crypt_argchk_2(char *, char *, uint32_t);
-uint64_t hash_is_valid_2(int);
-uint32_t hmac_init_2(uint8_t *, int, int64_t, uint32_t);
-uint32_t hmac_process_2(uint8_t *, int64_t, uint32_t);
-uint32_t hmac_done_2(uint8_t *, int64_t, int64_t);
+uint8_t crypt_argchk(char *, char *, uint32_t);
+uint64_t hash_is_valid(int);
+uint32_t hmac_init(uint8_t *, int, int64_t, uint32_t);
+uint32_t hmac_process(uint8_t *, int64_t, uint32_t);
+uint32_t hmac_done(uint8_t *, int64_t, int64_t);
 
-uint32_t hmac_memory_2(int a1,int64_t a2,uint32_t a3,int64_t a4, uint32_t a5,int64_t a6,int64_t a7)
+uint32_t hmac_memory(int a1,int64_t a2,uint32_t a3,int64_t a4, uint32_t a5,int64_t a6,int64_t a7)
 {
     uint32_t v1;
     uint64_t v2;
     uint8_t *_Memory;
 
     if (a2 == 0) {
-        crypt_argchk_2("key != NULL","src\\mac\\hmac\\hmac_memory.c",0x27);
+        crypt_argchk("key != NULL","src\\mac\\hmac\\hmac_memory.c",0x27);
     }
     if (a4 == 0) {
-        crypt_argchk_2("in != NULL","src\\mac\\hmac\\hmac_memory.c",0x28);
+        crypt_argchk("in != NULL","src\\mac\\hmac\\hmac_memory.c",0x28);
     }
     if (a6 == 0) {
-        crypt_argchk_2("out != NULL","src\\mac\\hmac\\hmac_memory.c",0x29);
+        crypt_argchk("out != NULL","src\\mac\\hmac\\hmac_memory.c",0x29);
     }
     if (a7 == 0) {
-        crypt_argchk_2("outlen != NULL","src\\mac\\hmac\\hmac_memory.c",0x2a);
+        crypt_argchk("outlen != NULL","src\\mac\\hmac\\hmac_memory.c",0x2a);
     }
-    v2 = hash_is_valid_2(a1);
+    v2 = hash_is_valid(a1);
     if ((int)v2 == 0) {
         if (*(vfunc_t **)(&hmac_memory_data + (int64_t)a1 * 0x80) != (vfunc_t *)0x0) {
             v2 = (**(vfunc_t **)(&hmac_memory_data + (int64_t)a1 * 0x80)) (a2,a3,a4,a5,a6,a7);
@@ -1321,13 +1157,13 @@ uint32_t hmac_memory_2(int a1,int64_t a2,uint32_t a3,int64_t a4, uint32_t a5,int
                 v2 = 0xd;
             }
             else {
-                v1 = hmac_init_2(_Memory,a1,a2,a3);
+                v1 = hmac_init(_Memory,a1,a2,a3);
                 v2 = (uint64_t)v1;
                 if (v1 == 0) {
-                    v1 = hmac_process_2(_Memory,a4,a5);
+                    v1 = hmac_process(_Memory,a4,a5);
                     v2 = (uint64_t)v1;
                     if (v1 == 0) {
-                        v1 = hmac_done_2(_Memory,a6,a7);
+                        v1 = hmac_done(_Memory,a6,a7);
                         v2 = (uint64_t)v1;
                     }
                 }
@@ -1340,10 +1176,10 @@ uint32_t hmac_memory_2(int a1,int64_t a2,uint32_t a3,int64_t a4, uint32_t a5,int
 }   // namespace ns_hmac_memory
 
 // @f4 0x142687330
-namespace ns_std_Destroy_range_22 {
+namespace ns_std_Destroy_range_bnet_FixedString {
 extern "C" void (__fastcall* bnet_impl_detail_ToValue_ctor_helper)(void* p);
 
-struct _142687330_Item {
+struct Item {
     void* a;
     void* b;
     void* c;
@@ -1351,8 +1187,8 @@ struct _142687330_Item {
 };
 
 // src: reasoned name
-void __fastcall DestroyRange(_142687330_Item* first, _142687330_Item* last) {
-    for (_142687330_Item* it = first; it != last; ++it) {
+void __fastcall DestroyRange(Item* first, Item* last) {
+    for (Item* it = first; it != last; ++it) {
         if (it && it->a) {
             bnet_impl_detail_ToValue_ctor_helper(it->a);
             it->a = 0;
@@ -1361,13 +1197,13 @@ void __fastcall DestroyRange(_142687330_Item* first, _142687330_Item* last) {
         }
     }
 }
-}   // namespace ns_std_Destroy_range_22
+}   // namespace ns_std_Destroy_range_bnet_FixedString
 
 // @f4 0x142687390
-namespace ns_std_Destroy_range_23 {
+namespace ns_std_Destroy_range_bnet_FixedString_32_1_0_char_Nonscalar_ptr_iterator_tag {
 extern "C" void (__fastcall* bnet_impl_detail_ToValue_ctor_helper)(void* p);
 
-struct _142687390_Item {
+struct Item {
     void* a;
     void* b;
     void* c;
@@ -1375,8 +1211,8 @@ struct _142687390_Item {
 };
 
 // src: reasoned name
-void __fastcall DestroyRange(_142687390_Item* first, _142687390_Item* last) {
-    for (_142687390_Item* it = first; it != last; ++it) {
+void __fastcall DestroyRange(Item* first, Item* last) {
+    for (Item* it = first; it != last; ++it) {
         if (it && it->a) {
             bnet_impl_detail_ToValue_ctor_helper(it->a);
             it->a = 0;
@@ -1385,10 +1221,10 @@ void __fastcall DestroyRange(_142687390_Item* first, _142687390_Item* last) {
         }
     }
 }
-}   // namespace ns_std_Destroy_range_23
+}   // namespace ns_std_Destroy_range_bnet_FixedString_32_1_0_char_Nonscalar_ptr_iterator_tag
 
 // @f4 0x142687480
-namespace ns_std_Alloc_destroy_Fn_10 {
+namespace ns_std_Alloc_destroy_Fn_32_0 {
 struct ArrayBuffer
 {
     void* data;
@@ -1400,7 +1236,7 @@ typedef void (*DataReleaser)(void* data);
 
 extern DataReleaser bnet_impl_detail_ToValue_ctor_helper;
 
-void std_Alloc_destroy_Fn_10(void* object, void* context, ArrayBuffer* buffer)
+void std_Alloc_destroy_Fn_32_0(void* object, void* context, ArrayBuffer* buffer)
 {
     if (buffer != NULL)
     {
@@ -1413,12 +1249,12 @@ void std_Alloc_destroy_Fn_10(void* object, void* context, ArrayBuffer* buffer)
         }
     }
 }
-}   // namespace ns_std_Alloc_destroy_Fn_10
+}   // namespace ns_std_Alloc_destroy_Fn_32_0
 
 // @f4 0x1426874b0
-namespace ns_std_Alloc_construct_Fn_12 {
+namespace ns_std_Alloc_construct_Fn_32_0_Wrap_int {
 
-extern void bnet_impl_detail_FixedString_Append_65(void* object, void* value);
+extern void bnet_impl_detail_FixedString_Append_char_32_0(void* object, void* value);
 
 struct TextStorage {
     TextStorage() : first(0), last(0), end(0) {}
@@ -1435,7 +1271,7 @@ struct Text {
         length = 0;
         local[0] = 0;
         storage.last = storage.first;
-        bnet_impl_detail_FixedString_Append_65(this, value);
+        bnet_impl_detail_FixedString_Append_char_32_0(this, value);
     }
 
     TextStorage storage;
@@ -1443,19 +1279,19 @@ struct Text {
     char local[8];
 };
 
-void std_Alloc_construct_Fn_12(void* a1, void* a2, void* dest, void* src)
+void std_Alloc_construct_Fn_32_0_Wrap_int(void* a1, void* a2, void* dest, void* src)
 {
     ::new (dest) Text(*(void**)src);
 }
 
-}   // namespace ns_std_Alloc_construct_Fn_12
+}   // namespace ns_std_Alloc_construct_Fn_32_0_Wrap_int
 
 // @f4 0x142687500
-namespace ns_std_Alloc_construct_Fn_13 {
-// A bnet fixed-buffer string; its move constructor is bnet_impl_detail_FixedString_ctor_22.
+namespace ns_std_Alloc_construct_Fn_FixedString_32_0 {
+// A bnet fixed-buffer string; its move constructor is bnet_impl_detail_FixedString_ctor_32_0.
 struct FixedString;
 
-FixedString* bnet_impl_detail_FixedString_ctor_22(FixedString* a_this, FixedString& a_source);
+FixedString* bnet_impl_detail_FixedString_ctor_32_0(FixedString* a_this, FixedString& a_source);
 
 struct FixedString {
     char* m_begin;
@@ -1464,7 +1300,7 @@ struct FixedString {
     uint64_t m_size;
     char m_buffer;
 
-    FixedString(FixedString&& a_source) { bnet_impl_detail_FixedString_ctor_22(this, a_source); }
+    FixedString(FixedString&& a_source) { bnet_impl_detail_FixedString_ctor_32_0(this, a_source); }
 };
 
 // The string's allocator (stateless, without a construct member of its own).
@@ -1474,14 +1310,14 @@ struct StringAllocator
 
 // std::_Alloc_construct's default path for an allocator without construct: a placement new of the string at
 // a_where, moved from a_value (nothing when a_where is null). The tag and the allocator are not used.
-void std_Alloc_construct_Fn_13(std::_Wrap_int, StringAllocator&, FixedString* a_where, FixedString&& a_value)
+void std_Alloc_construct_Fn_FixedString_32_0(std::_Wrap_int, StringAllocator&, FixedString* a_where, FixedString&& a_value)
 {
     ::new (static_cast<void*>(a_where)) FixedString(std::forward<FixedString>(a_value));
 }
-}   // namespace ns_std_Alloc_construct_Fn_13
+}   // namespace ns_std_Alloc_construct_Fn_FixedString_32_0
 
 // @f4 0x142687530
-namespace ns_std_vector_Insert_5 {
+namespace ns_std_vector_Insert_32_0 {
 // 64-byte element stored by the vector this insert works on.
 struct Element64
 {
@@ -1507,17 +1343,17 @@ struct ElementAlloc
 
 extern unsigned __int64 bnet_impl_Memory_s_allocator;
 extern unsigned __int64 bnet_impl_detail_ToValue_ctor_helper;
-extern const char string_117[];
+extern const char str_vector_T_too_long[];
 
 struct Element64Vector;
 
-Element64* std_Uninit_move_21(Element64* first, Element64* last, Element64* dest,
+Element64* std_Uninit_move_32_0(Element64* first, Element64* last, Element64* dest,
                          ElementAlloc* alloc, void* reserved, ElementAlloc tag);
-Element64* std_Uninit_copy_7(char** first, char** last, Element64* dest,
+Element64* std_Uninit_copy_32_0(char** first, char** last, Element64* dest,
                          ElementAlloc* alloc, ElementAlloc tag);
-void std_Rotate(Element64* first, Element64* mid, Element64* last,
+void std_Rotate_32_0(Element64* first, Element64* mid, Element64* last,
                    __int64* distance, Element64* value);
-void std_vector_Destroy_5(Element64Vector* owner, Element64* first, Element64* last);
+void std_vector_Destroy_32_0(Element64Vector* owner, Element64* first, Element64* last);
 
 struct Element64Vector
 {
@@ -1567,22 +1403,22 @@ struct Element64Vector
 
     Element64* moveRange(Element64* from, Element64* to, Element64* dest, ElementAlloc* alloc) const
     {
-        return std_Uninit_move_21(from, to, dest, alloc, 0, *alloc);
+        return std_Uninit_move_32_0(from, to, dest, alloc, 0, *alloc);
     }
 
     Element64* copyRange(char** from, char** to, Element64* dest, ElementAlloc* alloc) const
     {
-        return std_Uninit_copy_7(from, to, dest, alloc, *alloc);
+        return std_Uninit_copy_32_0(from, to, dest, alloc, *alloc);
     }
 
-    void std_vector_Insert_5(ConstIterator where, char** from, char** to, ForwardTag tag);
+    void std_vector_Insert_32_0(ConstIterator where, char** from, char** to, ForwardTag tag);
 };
 
 // Inserts the pointers of [from, to) in front of where.  The elements they name
 // are appended past the end and rotated into place when the spare capacity is
 // enough, otherwise a bigger block is built and the old one released.
 // src: PDB 1.10.155
-void Element64Vector::std_vector_Insert_5(ConstIterator where, char** from, char** to, ForwardTag tag)
+void Element64Vector::std_vector_Insert_32_0(ConstIterator where, char** from, char** to, ForwardTag tag)
 {
     unsigned __int64 count = to - from;
     ElementAlloc alloc;
@@ -1593,7 +1429,7 @@ void Element64Vector::std_vector_Insert_5(ConstIterator where, char** from, char
     if (unused() < count)
     {
         if (maxSize() - size() < count)
-            std::_Xlength_error(string_117);
+            std::_Xlength_error(str_vector_T_too_long);
 
         unsigned __int64 newCapacity = growTo(size() + count);
         Element64* newvec = allocate(newCapacity);
@@ -1607,7 +1443,7 @@ void Element64Vector::std_vector_Insert_5(ConstIterator where, char** from, char
         }
         catch (...)
         {
-            std_vector_Destroy_5(this, newvec, pos);
+            std_vector_Destroy_32_0(this, newvec, pos);
             deallocate(newvec);
             throw;
         }
@@ -1615,7 +1451,7 @@ void Element64Vector::std_vector_Insert_5(ConstIterator where, char** from, char
         count += size();
         if (first != 0)
         {
-            std_vector_Destroy_5(this, first, last);
+            std_vector_Destroy_32_0(this, first, last);
             deallocate(first);
         }
 
@@ -1629,14 +1465,14 @@ void Element64Vector::std_vector_Insert_5(ConstIterator where, char** from, char
 
         Element64* newLast = last + count;
         if (where.target != last && last != newLast)
-            std_Rotate(where.target, last, newLast, 0, 0);
+            std_Rotate_32_0(where.target, last, newLast, 0, 0);
         last += count;
     }
 }
-}   // namespace ns_std_vector_Insert_5
+}   // namespace ns_std_vector_Insert_32_0
 
 // @f4 0x142687770
-namespace ns_std_Move_6 {
+namespace ns_std_Move_32_0 {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 struct DynamicCharacters {
@@ -1693,26 +1529,26 @@ typedef DynFixedString String;
 static_assert(sizeof(String) == 64, "fixed string stride");
 
 // src: the bound append helper and the forward traversal of consecutive string objects.
-String* std_Move_6(String* first, String* last, String* destination)
+String* std_Move_32_0(String* first, String* last, String* destination)
 {
     for (; first != last; ++first, ++destination)
         *destination = std::move(*first);
     return destination;
 }
-}   // namespace ns_std_Move_6
+}   // namespace ns_std_Move_32_0
 
 // @f4 0x142687870
 namespace ns_std_Rotate_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char {
-void std_Rotate(void* apA, void* apB, void* apC, int aiD, void* apE);
+void std_Rotate_32_0(void* apA, void* apB, void* apC, int aiD, void* apE);
 
 void std_Rotate_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char(void* apA, void* apB, void* apC)
 {
-	std_Rotate(apA, apB, apC, 0, 0);
+	std_Rotate_32_0(apA, apB, apC, 0, 0);
 }
 }   // namespace ns_std_Rotate_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char
 
 // @f4 0x142687890
-namespace ns_std_Rotate {
+namespace ns_std_Rotate_32_0 {
 namespace stub64 {
 struct Elem64 { char data[64]; };
 }
@@ -1723,10 +1559,10 @@ inline void swap(Elem64& a, Elem64& b) { std_swap_bnet_impl_FixedString_32_1_0_b
 
 // src: PC_PDB_2019 0x142687890
 template void std::_Rotate<stub64::Elem64*, __int64, stub64::Elem64>(stub64::Elem64*, stub64::Elem64*, stub64::Elem64*, __int64*, stub64::Elem64*);
-}   // namespace ns_std_Rotate
+}   // namespace ns_std_Rotate_32_0
 
 // @f4 0x142687970
-namespace ns_std_vector_Ucopy_3 {
+namespace ns_std_vector_Ucopy_32_0 {
 struct Element;
 
 // The vector's allocator (empty, returned by value) and the iterator-category tag (empty, passed by value).
@@ -1744,7 +1580,7 @@ inline NonscalarTag PointerCategory(Element*, Element*)
 	return category;
 }
 
-Element* std_Uninit_copy_7(Element* a_first, Element* a_last, Element* a_dest,
+Element* std_Uninit_copy_32_0(Element* a_first, Element* a_last, Element* a_dest,
 	ElementAllocator& a_allocator, NonscalarTag a_tag);
 
 // A vector of elements (VC2012 std::vector shape): copies a range into raw storage.
@@ -1756,21 +1592,21 @@ struct ElementVector
 
 	ElementAllocator GetAllocator() const { return ElementAllocator(); }
 
-	Element* std_vector_Ucopy_3(Element* a_first, Element* a_last, Element* a_dest);
+	Element* std_vector_Ucopy_32_0(Element* a_first, Element* a_last, Element* a_dest);
 };
 
 // Copies [a_first, a_last) into the uninitialised storage at a_dest with the vector's allocator (the shape of
 // std::vector::_Ucopy) and returns the end of the copy.
-Element* ElementVector::std_vector_Ucopy_3(Element* a_first, Element* a_last,
+Element* ElementVector::std_vector_Ucopy_32_0(Element* a_first, Element* a_last,
 	Element* a_dest)
 {
 	ElementAllocator allocator = GetAllocator();
-	return std_Uninit_copy_7(a_first, a_last, a_dest, allocator, PointerCategory(a_first, a_dest));
+	return std_Uninit_copy_32_0(a_first, a_last, a_dest, allocator, PointerCategory(a_first, a_dest));
 }
-}   // namespace ns_std_vector_Ucopy_3
+}   // namespace ns_std_vector_Ucopy_32_0
 
 // @f4 0x1426879a0
-namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Umove_char_char_char_char {
+namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Umove_char {
 extern __int64 std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char(char** first, char** last, char** dest,
                              void* alloc, char** constructed,
                              std::_Nonscalar_ptr_iterator_tag scalarTag);
@@ -1785,24 +1621,24 @@ __int64 std_vector_char_bnet_impl_StdAllocator_char_Umove_char(__int64 context, 
     return std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char(first, last, dest, wrapState, (char**)0,
                          std::_Nonscalar_ptr_iterator_tag());
 }
-}   // namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Umove_char_char_char_char
+}   // namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Umove_char
 
 // @f4 0x1426879d0
-namespace ns_std_vector_Umove_16 {
+namespace ns_std_vector_Umove_32_0 {
 struct Tag
 {
 };
-void std_Uninit_move_21(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+void std_Uninit_move_32_0(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
 
-void std_vector_Umove_14(void* apThis, void* apA, void* apB, void* apC)
+void std_vector_Umove_32_0(void* apThis, void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_move_21(apA, apB, apC, &kTag, 0, kTag);
+	std_Uninit_move_32_0(apA, apB, apC, &kTag, 0, kTag);
 }
-}   // namespace ns_std_vector_Umove_16
+}   // namespace ns_std_vector_Umove_32_0
 
 // @f4 0x142687a20
-namespace ns_std_Uninit_copy_7 {
+namespace ns_std_Uninit_copy_32_0 {
 namespace bnet
 {
     enum LoggerSeverity
@@ -1826,10 +1662,10 @@ struct LoggerState
 };
 
 extern void* bnet_Logger_s_logFct;
-extern const char string_2710[];
+extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 extern LoggerState bnet_Logger_s_minSeverity;
 unsigned long long bnet_impl_StringUtil_CodePointLength_char(const char* a_text);
-extern "C" void std_Wrap_alloc_destroy_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char(void* alloc, void* elem);
+extern "C" void std_Wrap_alloc_destroy_32_0(void* alloc, void* elem);
 
 struct Vec
 {
@@ -1850,7 +1686,7 @@ struct DynFixedString
         vec.clear();
         if (a_text == 0) {
             if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity.unk00 <= 4 && bnet_Logger_s_minSeverity.unk04 >= 0)
-                bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::kSeverityError, string_2710, "Appending FixedString with nullptr");
+                bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::kSeverityError, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
         } else {
             Append(a_text, bnet_impl_StringUtil_CodePointLength_char(a_text));
         }
@@ -1872,10 +1708,10 @@ struct DynFixedString
 
 struct Allocator
 {
-    void destroy(DynFixedString* a_string) { std_Wrap_alloc_destroy_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char(this, a_string); }
+    void destroy(DynFixedString* a_string) { std_Wrap_alloc_destroy_32_0(this, a_string); }
 };
 
-DynFixedString* std_Uninit_copy_7(const char* const* first, const char* const* last, DynFixedString* output, Allocator& a_alloc)
+DynFixedString* std_Uninit_copy_32_0(const char* const* first, const char* const* last, DynFixedString* output, Allocator& a_alloc)
 {
     DynFixedString* next = output;
     try {
@@ -1888,10 +1724,10 @@ DynFixedString* std_Uninit_copy_7(const char* const* first, const char* const* l
     }
     return output;
 }
-}   // namespace ns_std_Uninit_copy_7
+}   // namespace ns_std_Uninit_copy_32_0
 
 // @f4 0x142687af0
-namespace ns_std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char {
+namespace ns_std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char_Nonscalar_ptr_iterator_tag {
 // addr: 0x1425e85f0
 // src: Fallout copy helper
 
@@ -1912,10 +1748,10 @@ void* std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char(const uint64_t*
     }
     return output;
 }
-}   // namespace ns_std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char
+}   // namespace ns_std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char_Nonscalar_ptr_iterator_tag
 
 // @f4 0x142687b30
-namespace ns_std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char_2 {
+namespace ns_std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char_Scalar_ptr_iterator_tag {
 struct NonscalarPtrIteratorTag {};
 
 void* std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
@@ -1925,10 +1761,10 @@ void* UninitializedCopy(void* first, void* last, void* dest, void* allocator)
 {
     return std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char(first, last, dest, allocator, 0, NonscalarPtrIteratorTag());
 }
-}   // namespace ns_std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char_2
+}   // namespace ns_std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char_Scalar_ptr_iterator_tag
 
 // @f4 0x142687b50
-namespace ns_std_Uninit_move_25 {
+namespace ns_std_Uninit_move_32_0 {
 // src: shared symbol map (move constructor)
 class FixedStringMove
 {
@@ -1942,7 +1778,7 @@ private:
 typedef FixedStringMove FixedString;
 
 struct StringRangeAllocator;
-void std_Wrap_alloc_destroy_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char(StringRangeAllocator* allocator, FixedString* value);
+void std_Wrap_alloc_destroy_32_0(StringRangeAllocator* allocator, FixedString* value);
 
 inline void ConstructMovedString(FixedString* where, FixedString&& value)
 {
@@ -1950,7 +1786,7 @@ inline void ConstructMovedString(FixedString* where, FixedString&& value)
 }
 
 // Move-constructs a range, rolling back the constructed prefix if a move throws.
-FixedString* std_Uninit_move_21(FixedString* first, FixedString* last, FixedString* dest,
+FixedString* std_Uninit_move_32_0(FixedString* first, FixedString* last, FixedString* dest,
                            StringRangeAllocator& allocator)
 {
     FixedString* next = dest;
@@ -1959,29 +1795,29 @@ FixedString* std_Uninit_move_21(FixedString* first, FixedString* last, FixedStri
             ConstructMovedString(dest, static_cast<FixedString&&>(*first));
     } catch (...) {
         for (; next != dest; ++next)
-            std_Wrap_alloc_destroy_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char(&allocator, next);
+            std_Wrap_alloc_destroy_32_0(&allocator, next);
         throw;
     }
     return dest;
 }
-}   // namespace ns_std_Uninit_move_25
+}   // namespace ns_std_Uninit_move_32_0
 
 // @f4 0x142687bb0
-namespace ns_std_Uninitialized_copy_6 {
+namespace ns_std_Uninitialized_copy_32_0 {
 struct Tag
 {
 };
-void std_Uninit_copy_7(void* apA, void* apB, void* apC, void* apD, Tag aTag);
+void std_Uninit_copy_32_0(void* apA, void* apB, void* apC, void* apD, Tag aTag);
 
-void std_Uninitialized_copy_6(void* apA, void* apB, void* apC, void* apD)
+void std_Uninitialized_copy_32_0(void* apA, void* apB, void* apC, void* apD)
 {
 	Tag kTag;
-	std_Uninit_copy_7(apA, apB, apC, apD, kTag);
+	std_Uninit_copy_32_0(apA, apB, apC, apD, kTag);
 }
-}   // namespace ns_std_Uninitialized_copy_6
+}   // namespace ns_std_Uninitialized_copy_32_0
 
 // @f4 0x142687bd0
-namespace ns_std_Uninitialized_move_char_char_char_Wrap_alloc_bnet_impl_StdAllocator_char {
+namespace ns_std_Uninitialized_move_char {
 struct NonscalarPtrIteratorTag {};
 
 void* std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
@@ -1991,28 +1827,28 @@ void* UninitializedCopy(void* first, void* last, void* dest, void* allocator)
 {
     return std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char(first, last, dest, allocator, 0, NonscalarPtrIteratorTag());
 }
-}   // namespace ns_std_Uninitialized_move_char_char_char_Wrap_alloc_bnet_impl_StdAllocator_char
+}   // namespace ns_std_Uninitialized_move_char
 
 // @f4 0x142687bf0
-namespace ns_std_Uninitialized_move_22 {
-// std_Uninitialized_move_16: passes its four arguments on to std_Uninit_move_21 with a null fifth argument and an empty tag object
+namespace ns_std_Uninitialized_move_32_0 {
+// std_Uninitialized_move_32_0: passes its four arguments on to std_Uninit_move_32_0 with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
 // src: reasoned (name unknown)
 
 struct Tag {
 };
 
-void std_Uninit_move_21(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+void std_Uninit_move_32_0(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_16(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_32_0(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     Tag tag;
-    std_Uninit_move_21(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_32_0(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
 }
-}   // namespace ns_std_Uninitialized_move_22
+}   // namespace ns_std_Uninitialized_move_32_0
 
 // @f4 0x142687da0
-namespace ns_std_vector_assign_char_char {
+namespace ns_std_vector_assign_32_0 {
 struct Element64;
 struct ForwardTag
 {
@@ -2024,21 +1860,21 @@ struct Element64Vector
     Element64* last;
     Element64* end;
 
-    void std_vector_clear_11();
-    void std_vector_Insert_5(Element64* where, const void* from, const void* to, ForwardTag tag);
-    void std_vector_assign_char_char(const void* from, const void* to);
+    void std_vector_clear_32_0();
+    void std_vector_Insert_32_0(Element64* where, const void* from, const void* to, ForwardTag tag);
+    void std_vector_assign_32_0(const void* from, const void* to);
 };
 
-void Element64Vector::std_vector_assign_char_char(const void* from, const void* to)
+void Element64Vector::std_vector_assign_32_0(const void* from, const void* to)
 {
-    std_vector_clear_11();
+    std_vector_clear_32_0();
     ForwardTag tag;
-    std_vector_Insert_5(first, from, to, tag);
+    std_vector_Insert_32_0(first, from, to, tag);
 }
-}   // namespace ns_std_vector_assign_char_char
+}   // namespace ns_std_vector_assign_32_0
 
 // @f4 0x142687e10
-namespace ns_std_Wrap_alloc_construct_9 {
+namespace ns_std_Wrap_alloc_construct_bnet_FixedString_32 {
 namespace bnet
 {
 namespace _impl
@@ -2065,7 +1901,7 @@ public:
     char m_inlineBuf[32];
 };
 
-void bnet_impl_detail_FixedString_Append_65(void* self, const char* str);
+void bnet_impl_detail_FixedString_Append_char_32_0(void* self, const char* str);
 
 DynFixedString::DynFixedString(const char* str)
     : m_heap()
@@ -2073,7 +1909,7 @@ DynFixedString::DynFixedString(const char* str)
 {
     m_inlineBuf[0] = 0;
     m_heap.clear();
-    bnet_impl_detail_FixedString_Append_65(this, str);
+    bnet_impl_detail_FixedString_Append_char_32_0(this, str);
 }
 
 struct Allocator
@@ -2087,29 +1923,29 @@ void Allocator::construct(DynFixedString* ptr, const char* const& str)
     ::new ((void*)ptr) DynFixedString(str);
 }
 
-void std_Wrap_alloc_construct_9(Allocator* alloc, DynFixedString* ptr, const char* const& str)
+void std_Wrap_alloc_construct_bnet_FixedString_32(Allocator* alloc, DynFixedString* ptr, const char* const& str)
 {
     alloc->construct(ptr, str);
 }
-}   // namespace ns_std_Wrap_alloc_construct_9
+}   // namespace ns_std_Wrap_alloc_construct_bnet_FixedString_32
 
 // @f4 0x142687e60
-namespace ns_std_allocator_traits_construct_12 {
+namespace ns_std_allocator_traits_construct_bnet_FixedString_32 {
 // bnet-style fixed string (same shape as bnet::_impl::_detail::FixedString, PC_PDB_2019 0x1425dc310):
 // std::vector<char> storage + length + inline buffer. Neutral stand-in name: this instantiation's
-// Append(const char*) (bnet_impl_detail_FixedString_Append_65) is not in the symbol map, so the buffer size is unknown.
-class FixedString_142687e60
+// Append(const char*) (bnet_impl_detail_FixedString_Append_char_32_0) is not in the symbol map, so the buffer size is unknown.
+class LocalFixedString
 {
 public:
-    FixedString_142687e60(const char* s) : m_length(0)
+    LocalFixedString(const char* s) : m_length(0)
     {
         m_buffer[0] = 0;
         m_data.clear();
-        bnet_impl_detail_FixedString_Append_65(s);
+        bnet_impl_detail_FixedString_Append_char_32_0(s);
     }
 
 private:
-    void bnet_impl_detail_FixedString_Append_65(const char* s);     // Append
+    void bnet_impl_detail_FixedString_Append_char_32_0(const char* s);     // Append
 
     std::vector<char> m_data;       // 0x00
     size_t m_length;                // 0x18
@@ -2120,54 +1956,54 @@ private:
 class Allocator
 {
 public:
-    void std_allocator_traits_construct_12(FixedString_142687e60* p, const char* const& s);
+    void std_allocator_traits_construct_bnet_FixedString_32(LocalFixedString* p, const char* const& s);
 };
 
-void Allocator::std_allocator_traits_construct_12(FixedString_142687e60* p, const char* const& s)
+void Allocator::std_allocator_traits_construct_bnet_FixedString_32(LocalFixedString* p, const char* const& s)
 {
-    ::new ((void*)p) FixedString_142687e60(s);
+    ::new ((void*)p) LocalFixedString(s);
 }
-}   // namespace ns_std_allocator_traits_construct_12
+}   // namespace ns_std_allocator_traits_construct_bnet_FixedString_32
 
 // @f4 0x142687eb0
-namespace ns_std_Wrap_alloc_construct_10 {
+namespace ns_std_Wrap_alloc_construct_bnet_FixedString_32_2 {
 // src: PC_PDB_2019 0x142687eb0 (a std allocator construct<T> instantiation that copy-constructs in place; the PDB gives each one's exact name)
-void bnet_impl_detail_FixedString_ctor_22(void *destination, const void *source);
+void bnet_impl_detail_FixedString_ctor_32_0(void *destination, const void *source);
 
 struct Element {
     char storage[1];
-    Element(const Element &other) { bnet_impl_detail_FixedString_ctor_22(this, &other); }
+    Element(const Element &other) { bnet_impl_detail_FixedString_ctor_32_0(this, &other); }
 };
 
-void std_Wrap_alloc_construct_10(void *allocator, Element *where, const Element &value)
+void std_Wrap_alloc_construct_bnet_FixedString_32_2(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
     ::new (static_cast<void *>(where)) Element(value);
 }
-}   // namespace ns_std_Wrap_alloc_construct_10
+}   // namespace ns_std_Wrap_alloc_construct_bnet_FixedString_32_2
 
 // @f4 0x142687ee0
-namespace ns_std_allocator_traits_construct_13 {
+namespace ns_std_allocator_traits_construct_bnet_FixedString_32_2 {
 // src: PC_PDB_2019 0x142687ee0 (a std allocator construct<T> instantiation that copy-constructs in place; the PDB gives each one's exact name)
-void bnet_impl_detail_FixedString_ctor_22(void *destination, const void *source);
+void bnet_impl_detail_FixedString_ctor_32_0(void *destination, const void *source);
 
 struct Element {
     char storage[1];
-    Element(const Element &other) { bnet_impl_detail_FixedString_ctor_22(this, &other); }
+    Element(const Element &other) { bnet_impl_detail_FixedString_ctor_32_0(this, &other); }
 };
 
-void std_allocator_traits_construct_13(void *allocator, Element *where, const Element &value)
+void std_allocator_traits_construct_bnet_FixedString_32_2(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
     ::new (static_cast<void *>(where)) Element(value);
 }
-}   // namespace ns_std_allocator_traits_construct_13
+}   // namespace ns_std_allocator_traits_construct_bnet_FixedString_32_2
 
 // @f4 0x142687f40
-namespace ns_std_Wrap_alloc_destroy_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char {
+namespace ns_std_Wrap_alloc_destroy_32_0 {
 extern void* bnet_impl_detail_ToValue_ctor_helper;
 
-void std_Wrap_alloc_destroy_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char(void* apArg1, void* apArg2)
+void std_Wrap_alloc_destroy_32_0(void* apArg1, void* apArg2)
 {
     if (apArg2 != 0)
     {
@@ -2183,13 +2019,13 @@ void std_Wrap_alloc_destroy_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_
         }
     }
 }
-}   // namespace ns_std_Wrap_alloc_destroy_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char
+}   // namespace ns_std_Wrap_alloc_destroy_32_0
 
 // @f4 0x142687f70
-namespace ns_std_allocator_traits_destroy_10 {
+namespace ns_std_allocator_traits_destroy_32_0 {
 extern void* bnet_impl_detail_ToValue_ctor_helper;
 
-void std_allocator_traits_destroy_9(void* apArg1, void* apArg2)
+void std_allocator_traits_destroy_32_0(void* apArg1, void* apArg2)
 {
     if (apArg2 != 0)
     {
@@ -2205,10 +2041,10 @@ void std_allocator_traits_destroy_9(void* apArg1, void* apArg2)
         }
     }
 }
-}   // namespace ns_std_allocator_traits_destroy_10
+}   // namespace ns_std_allocator_traits_destroy_32_0
 
 // @f4 0x142688040
-namespace ns_std_vector_insert_6 {
+namespace ns_std_vector_insert_32_0 {
 struct Element {
     uint8_t bytes[0x40];
 };
@@ -2221,44 +2057,44 @@ struct Iterator {
 };
 
 struct Vector;
-void std_vector_Insert_5(Vector* self, Iterator where, void* a, void* b, InsertTag tag);
+void std_vector_Insert_32_0(Vector* self, Iterator where, void* a, void* b, InsertTag tag);
 
 struct Vector {
     Element* first;
     Element* last;
     Element* end;
 
-    Iterator std_vector_insert_6(Iterator where, void* a, void* b);
+    Iterator std_vector_insert_32_0(Iterator where, void* a, void* b);
 };
 
 // src: reasoned
-Iterator Vector::std_vector_insert_6(Iterator where, void* a, void* b) {
+Iterator Vector::std_vector_insert_32_0(Iterator where, void* a, void* b) {
     ptrdiff_t offset = where.ptr - first;
     InsertTag tag;
-    std_vector_Insert_5(this, where, a, b, tag);
+    std_vector_Insert_32_0(this, where, a, b, tag);
     return Iterator(first + offset);
 }
-}   // namespace ns_std_vector_insert_6
+}   // namespace ns_std_vector_insert_32_0
 
 // @f4 0x142688100
-namespace ns_std_rotate_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char_2 {
+namespace ns_std_rotate_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char {
 struct Element {
     char data[0x40];
 };
-void std_Rotate(Element* first, Element* middle, Element* last, void* a, void* b);
+void std_Rotate_32_0(Element* first, Element* middle, Element* last, void* a, void* b);
 
-// Rotates [first, last) at middle (std_Rotate), returning where first's element ends up.
-Element* std_rotate_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char_2(Element* first, Element* middle, Element* last)
+// Rotates [first, last) at middle (std_Rotate_32_0), returning where first's element ends up.
+Element* std_rotate_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char(Element* first, Element* middle, Element* last)
 {
     if (first != middle && middle != last) {
-        std_Rotate(first, middle, last, 0, 0);
+        std_Rotate_32_0(first, middle, last, 0, 0);
     }
     return first + (last - middle);
 }
-}   // namespace ns_std_rotate_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char_2
+}   // namespace ns_std_rotate_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char
 
 // @f4 0x142688d80
-namespace ns_std_vector_char_bnet_impl_StdAllocator_char_dtor_void {
+namespace ns_std_vector_char_bnet_impl_StdAllocator_char_dtor {
 extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
 
 struct Object
@@ -2268,7 +2104,7 @@ struct Object
     void* field3;
 };
 
-void std_vector_char_bnet_impl_StdAllocator_char_dtor_void(Object* apArg1)
+void std_vector_char_bnet_impl_StdAllocator_char_dtor(Object* apArg1)
 {
     void* ptr = apArg1->field1;
     if (ptr) {
@@ -2278,24 +2114,24 @@ void std_vector_char_bnet_impl_StdAllocator_char_dtor_void(Object* apArg1)
         apArg1->field3 = nullptr;
     }
 }
-}   // namespace ns_std_vector_char_bnet_impl_StdAllocator_char_dtor_void
+}   // namespace ns_std_vector_char_bnet_impl_StdAllocator_char_dtor
 
 // @f4 0x142688db0
-namespace ns_std_vector_dtor_18 {
-void std_vector_Tidy_19();
+namespace ns_std_vector_dtor_32_0 {
+void std_vector_Tidy_32_0();
 
-void std_vector_dtor_18(void)
+void std_vector_dtor_32_0(void)
 {
-    std_vector_Tidy_19();
+    std_vector_Tidy_32_0();
     return;
 }
-}   // namespace ns_std_vector_dtor_18
+}   // namespace ns_std_vector_dtor_32_0
 
 // @f4 0x142689ce0
-namespace ns_std_vector_Destroy_6 {
+namespace ns_std_vector_Destroy_32_0 {
 extern "C" void (__fastcall* bnet_impl_detail_ToValue_ctor_helper_address)(void* p);
 
-struct _142689ce0_Item {
+struct Item {
     void* a;
     void* b;
     void* c;
@@ -2303,8 +2139,8 @@ struct _142689ce0_Item {
 };
 
 // src: reasoned name
-void __fastcall DestroyRange(_142689ce0_Item* unused, _142689ce0_Item* first, _142689ce0_Item* last) {
-    for (_142689ce0_Item* it = first; it != last; ++it) {
+void __fastcall DestroyRange(Item* unused, Item* first, Item* last) {
+    for (Item* it = first; it != last; ++it) {
         if (it && it->a) {
             bnet_impl_detail_ToValue_ctor_helper_address(it->a);
             it->a = 0;
@@ -2313,10 +2149,10 @@ void __fastcall DestroyRange(_142689ce0_Item* unused, _142689ce0_Item* first, _1
         }
     }
 }
-}   // namespace ns_std_vector_Destroy_6
+}   // namespace ns_std_vector_Destroy_32_0
 
 // @f4 0x142689e30
-namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Reallocate_u_int64 {
+namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Reallocate {
 // Reallocates a vector of pointers to hold exactly the requested capacity, moving the existing elements into the
 // new block through the module's allocation hooks (std::vector::_Reallocate shape).
 
@@ -2348,10 +2184,10 @@ struct PointerVector
     void** last;
     void** end;
 
-    void std_vector_char_bnet_impl_StdAllocator_char_Reallocate_u_int64(size_t newCapacity);
+    void std_vector_char_bnet_impl_StdAllocator_char_Reallocate(size_t newCapacity);
 };
 
-void PointerVector::std_vector_char_bnet_impl_StdAllocator_char_Reallocate_u_int64(size_t newCapacity)
+void PointerVector::std_vector_char_bnet_impl_StdAllocator_char_Reallocate(size_t newCapacity)
 {
     PointerAllocator allocator;
     void** newBlock = allocator.allocate(newCapacity);
@@ -2371,10 +2207,10 @@ void PointerVector::std_vector_char_bnet_impl_StdAllocator_char_Reallocate_u_int
     last = newBlock + oldSize;
     first = newBlock;
 }
-}   // namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Reallocate_u_int64
+}   // namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Reallocate
 
 // @f4 0x142689ec0
-namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Reserve_u_int64 {
+namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Reserve {
 struct PointerVector
 {
     void** first;
@@ -2395,24 +2231,24 @@ struct PointerVector
         return capacity;
     }
 
-    void std_vector_char_bnet_impl_StdAllocator_char_Reallocate_u_int64(size_t capacity);
-    void std_vector_char_bnet_impl_StdAllocator_char_Reserve_u_int64(size_t additional);
+    void std_vector_char_bnet_impl_StdAllocator_char_Reallocate(size_t capacity);
+    void std_vector_char_bnet_impl_StdAllocator_char_Reserve(size_t additional);
 };
 
-void PointerVector::std_vector_char_bnet_impl_StdAllocator_char_Reserve_u_int64(size_t additional)
+void PointerVector::std_vector_char_bnet_impl_StdAllocator_char_Reserve(size_t additional)
 {
     if (UnusedCapacity() < additional)
     {
         if (MaxSize() - Size() < additional)
             std::_Xlength_error("vector<T> too long");
 
-        return std_vector_char_bnet_impl_StdAllocator_char_Reallocate_u_int64(GrowthCapacity(Size() + additional));
+        return std_vector_char_bnet_impl_StdAllocator_char_Reallocate(GrowthCapacity(Size() + additional));
     }
 }
-}   // namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Reserve_u_int64
+}   // namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Reserve
 
 // @f4 0x142689f50
-namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Tidy_void {
+namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Tidy {
 extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
 
 struct Object
@@ -2422,7 +2258,7 @@ struct Object
     void* field3;
 };
 
-void std_vector_char_bnet_impl_StdAllocator_char_Tidy_void(Object* apArg1)
+void std_vector_char_bnet_impl_StdAllocator_char_Tidy(Object* apArg1)
 {
     void* ptr = apArg1->field1;
     if (ptr) {
@@ -2432,10 +2268,10 @@ void std_vector_char_bnet_impl_StdAllocator_char_Tidy_void(Object* apArg1)
         apArg1->field3 = nullptr;
     }
 }
-}   // namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Tidy_void
+}   // namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Tidy
 
 // @f4 0x142689f80
-namespace ns_std_vector_Tidy_19 {
+namespace ns_std_vector_Tidy_32_0 {
 extern "C" void* bnet_impl_detail_ToValue_ctor_helper_address;
 
 struct Cls {
@@ -2444,7 +2280,7 @@ struct Cls {
     uint8_t* unk10;
 };
 
-extern "C" void std_vector_Tidy_19(Cls* self)
+extern "C" void std_vector_Tidy_32_0(Cls* self)
 {
     uint8_t* rbx = self->begin;
     if (rbx != nullptr) {
@@ -2469,32 +2305,32 @@ extern "C" void std_vector_Tidy_19(Cls* self)
         self->unk10 = nullptr;
     }
 }
-}   // namespace ns_std_vector_Tidy_19
+}   // namespace ns_std_vector_Tidy_32_0
 
 // @f4 0x14268a020
-namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Xlen_void {
-// std_vector_char_bnet_impl_StdAllocator_char_Xlen_void: a std::vector growth check that failed: throws length_error("vector<T> too long").
+namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Xlen {
+// std_vector_char_bnet_impl_StdAllocator_char_Xlen: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
-void std_vector_char_bnet_impl_StdAllocator_char_Xlen_void()
+void std_vector_char_bnet_impl_StdAllocator_char_Xlen()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Xlen_void
+}   // namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Xlen
 
 // @f4 0x14268a040
-namespace ns_std_vector_Xlen_17 {
-// std_vector_Xlen_17: a std::vector growth check that failed: throws length_error("vector<T> too long").
+namespace ns_std_vector_Xlen_32_0 {
+// std_vector_Xlen_32_0: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
-void std_vector_Xlen_17()
+void std_vector_Xlen_32_0()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_17
+}   // namespace ns_std_vector_Xlen_32_0
 
 // @f4 0x14268a1c0
-namespace ns_std_vector_clear_11 {
+namespace ns_std_vector_clear_32_0 {
 struct Element64
 {
     void* text;
@@ -2509,12 +2345,12 @@ struct Element64Vector
     Element64* last;
     Element64* end;
 
-    void std_vector_clear_11();  // std::vector<FixedString>::clear  // src: PDB 1.10.155
+    void std_vector_clear_32_0();  // std::vector<FixedString>::clear  // src: PDB 1.10.155
 };
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* text);
 
-void Element64Vector::std_vector_clear_11()
+void Element64Vector::std_vector_clear_32_0()
 {
     Element64* const lastElement = last;
     if (first != lastElement)
@@ -2538,10 +2374,10 @@ void Element64Vector::std_vector_clear_11()
         last = first;
     }
 }
-}   // namespace ns_std_vector_clear_11
+}   // namespace ns_std_vector_clear_32_0
 
 // @f4 0x14268a380
-namespace ns_std_vector_erase_9 {
+namespace ns_std_vector_erase_32_0 {
 struct Entry {
     void* object;
     void (*release)(void*);
@@ -2558,29 +2394,29 @@ struct Iterator : IteratorTag {
 struct EntryArray {
     Entry* first;
     Entry* last;
-    Iterator std_vector_erase_9(Iterator from, Iterator to);
+    Iterator std_vector_erase_32_0(Iterator from, Iterator to);
 };
 
-Entry* std_Move_6(Entry* from, Entry* to, Entry* dest, IteratorTag tag);
-void std_vector_Destroy_5(EntryArray* array, Entry* from, Entry* to);
-void std_vector_clear_11(EntryArray* array);
+Entry* std_Move_32_0(Entry* from, Entry* to, Entry* dest, IteratorTag tag);
+void std_vector_Destroy_32_0(EntryArray* array, Entry* from, Entry* to);
+void std_vector_clear_32_0(EntryArray* array);
 
 // Removes the entries in [from, to) and returns an iterator to the entry now at 'from'.
-Iterator EntryArray::std_vector_erase_9(Iterator from, Iterator to)
+Iterator EntryArray::std_vector_erase_32_0(Iterator from, Iterator to)
 {
     if (from.position == first && to.position == last) {
-        std_vector_clear_11(this);
+        std_vector_clear_32_0(this);
         return from;
     }
     if (from.position != to.position) {
-        Entry* newLast = std_Move_6(to.position, last, from.position, from);
-        std_vector_Destroy_5(this, newLast, last);
+        Entry* newLast = std_Move_32_0(to.position, last, from.position, from);
+        std_vector_Destroy_32_0(this, newLast, last);
         last = newLast;
         return from;
     }
     return from;
 }
-}   // namespace ns_std_vector_erase_9
+}   // namespace ns_std_vector_erase_32_0
 
 // @f4 0x14268a530
 namespace ns_std_vector_char_bnet_impl_StdAllocator_char_push_back {
@@ -2590,7 +2426,7 @@ struct PointerVector {
     void** end;
 };
 
-void std_vector_char_bnet_impl_StdAllocator_char_Reserve_u_int64(PointerVector* vector, size_t count);
+void std_vector_char_bnet_impl_StdAllocator_char_Reserve(PointerVector* vector, size_t count);
 
 // Appends a copy of an element, handling a source that lies inside the vector.
 void std_vector_char_bnet_impl_StdAllocator_char_push_back(PointerVector* vector, void** value)
@@ -2598,13 +2434,13 @@ void std_vector_char_bnet_impl_StdAllocator_char_push_back(PointerVector* vector
     if (value < vector->last && vector->first <= value) {
         size_t index = value - vector->first;
         if (vector->last == vector->end)
-            std_vector_char_bnet_impl_StdAllocator_char_Reserve_u_int64(vector, 1);
+            std_vector_char_bnet_impl_StdAllocator_char_Reserve(vector, 1);
         void** slot = vector->last;
         if (slot)
             *slot = vector->first[index];
     } else {
         if (vector->last == vector->end)
-            std_vector_char_bnet_impl_StdAllocator_char_Reserve_u_int64(vector, 1);
+            std_vector_char_bnet_impl_StdAllocator_char_Reserve(vector, 1);
         void** slot = vector->last;
         if (slot)
             *slot = *value;
@@ -2623,7 +2459,7 @@ struct Vector {
     void** last;
     void** end;
 };
-void std_vector_char_bnet_impl_StdAllocator_char_Reallocate_u_int64(Vector* vector, size_t count);
+void std_vector_char_bnet_impl_StdAllocator_char_Reallocate(Vector* vector, size_t count);
 
 // Reserves room for count pointers.
 void std_vector_char_bnet_impl_StdAllocator_char_reserve_2(Vector* vector, size_t count)
@@ -2632,23 +2468,23 @@ void std_vector_char_bnet_impl_StdAllocator_char_reserve_2(Vector* vector, size_
         if (count > 0x1FFFFFFFFFFFFFFF) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_char_bnet_impl_StdAllocator_char_Reallocate_u_int64(vector, count);
+        std_vector_char_bnet_impl_StdAllocator_char_Reallocate(vector, count);
     }
 }
 }   // namespace ns_std_vector_char_bnet_impl_StdAllocator_char_reserve_2
 
 // @f4 0x14268af70
-namespace ns_std_Destroy_range_24 {
-struct _Vec_14268af70 {
+namespace ns_std_Destroy_range_LocalizationData {
+struct Vec {
     void* first;
     void* last;
     void* end;
 };
 
-struct _Elem_14268af70 {
-    _Vec_14268af70 a;
+struct Elem {
+    Vec a;
     uint8_t pad18[0x30];
-    _Vec_14268af70 b;
+    Vec b;
     uint8_t pad_tail[0x138];
 };
 
@@ -2656,7 +2492,7 @@ extern "C" {
 extern void (* const bnet_impl_detail_ToValue_ctor_helper)(void*);
 }
 
-static __forceinline void ClearVec(_Vec_14268af70* v) {
+static __forceinline void ClearVec(Vec* v) {
     if (v->first) {
         bnet_impl_detail_ToValue_ctor_helper(v->first);
         v->first = 0;
@@ -2665,7 +2501,7 @@ static __forceinline void ClearVec(_Vec_14268af70* v) {
     }
 }
 
-static __forceinline void DestroyElem(_Elem_14268af70* e) {
+static __forceinline void DestroyElem(Elem* e) {
     if (e) {
         ClearVec(&e->b);
         ClearVec(&e->a);
@@ -2674,15 +2510,15 @@ static __forceinline void DestroyElem(_Elem_14268af70* e) {
 
 // Destroys vector pairs across [0x48] stride 0x198.
 // src: reasoned name
-void DestroyRange(_Elem_14268af70* first, _Elem_14268af70* last) {
+void DestroyRange(Elem* first, Elem* last) {
     for (; first != last; ++first) {
         DestroyElem(first);
     }
 }
-}   // namespace ns_std_Destroy_range_24
+}   // namespace ns_std_Destroy_range_LocalizationData
 
 // @f4 0x14268b010
-namespace ns_std_Destroy_range_25 {
+namespace ns_std_Destroy_range_Fulfillment {
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* handle);
 
@@ -2723,7 +2559,7 @@ struct Element {
     bool active;            // +0x290
 };
 
-void std_Destroy_range_13(Element* first, Element* last)
+void std_Destroy_range_Fulfillment(Element* first, Element* last)
 {
     for (; first != last; ++first) {
         if (first)
@@ -2731,10 +2567,10 @@ void std_Destroy_range_13(Element* first, Element* last)
     }
 }
 
-}   // namespace ns_std_Destroy_range_25
+}   // namespace ns_std_Destroy_range_Fulfillment
 
 // @f4 0x14268b0a0
-namespace ns_std_Alloc_destroy_Fn_11 {
+namespace ns_std_Alloc_destroy_Fn_Catalog {
 extern "C" void* bnet_impl_detail_ToValue_ctor_helper;
 
 struct Cls {
@@ -2747,7 +2583,7 @@ struct Cls {
     void* p58;
 };
 
-extern "C" void std_Alloc_destroy_Fn_11(Cls* self, void* a2, Cls* a3)
+extern "C" void std_Alloc_destroy_Fn_Catalog(Cls* self, void* a2, Cls* a3)
 {
     if (a3 == nullptr) {
         return;
@@ -2767,10 +2603,10 @@ extern "C" void std_Alloc_destroy_Fn_11(Cls* self, void* a2, Cls* a3)
         a3->p10 = nullptr;
     }
 }
-}   // namespace ns_std_Alloc_destroy_Fn_11
+}   // namespace ns_std_Alloc_destroy_Fn_Catalog
 
 // @f4 0x14268b100
-namespace ns_std_Alloc_destroy_Fn_12 {
+namespace ns_std_Alloc_destroy_Fn_Fulfillment {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* handle);
 
 class Member_bnet_VCCS_Fulfillment_Details_dtor
@@ -2813,18 +2649,18 @@ public:
     bool active;                        // 0x290
 };
 
-void std_Alloc_destroy_Fn_12(void* unused0, void* unused1, Elem* p)
+void std_Alloc_destroy_Fn_Fulfillment(void* unused0, void* unused1, Elem* p)
 {
     if (p)
         p->~Elem();
 }
-}   // namespace ns_std_Alloc_destroy_Fn_12
+}   // namespace ns_std_Alloc_destroy_Fn_Fulfillment
 
 // @f4 0x14268b180
-namespace ns_std_Wrap_alloc_destroy_bnet_VCCS_Catalog_LocalizationData_FieldData {
+namespace ns_std_Wrap_alloc_destroy_Catalog {
 extern "C" void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
-struct std_Wrap_alloc_destroy_bnet_ExternalIdAccountInfo_Struct
+struct std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct
 {
     void* unk00;
     void* unk08;
@@ -2840,7 +2676,7 @@ struct std_Wrap_alloc_destroy_bnet_ExternalIdAccountInfo_Struct
     void* unk58;
 };
 
-extern "C" void std_Wrap_alloc_destroy_bnet_VCCS_Catalog_LocalizationData_FieldData(std_Wrap_alloc_destroy_bnet_ExternalIdAccountInfo_Struct* self, std_Wrap_alloc_destroy_bnet_ExternalIdAccountInfo_Struct* obj)
+extern "C" void std_Wrap_alloc_destroy_Catalog(std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct* self, std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct* obj)
 {
     if (obj == nullptr)
         return;
@@ -2863,13 +2699,13 @@ extern "C" void std_Wrap_alloc_destroy_bnet_VCCS_Catalog_LocalizationData_FieldD
         obj->unk10 = nullptr;
     }
 }
-}   // namespace ns_std_Wrap_alloc_destroy_bnet_VCCS_Catalog_LocalizationData_FieldData
+}   // namespace ns_std_Wrap_alloc_destroy_Catalog
 
 // @f4 0x14268b1e0
-namespace ns_std_allocator_traits_destroy_11 {
+namespace ns_std_allocator_traits_destroy_Catalog {
 extern "C" void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
-struct std_Wrap_alloc_destroy_bnet_ExternalIdAccountInfo_Struct
+struct std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct
 {
     void* unk00;
     void* unk08;
@@ -2885,7 +2721,7 @@ struct std_Wrap_alloc_destroy_bnet_ExternalIdAccountInfo_Struct
     void* unk58;
 };
 
-extern "C" void std_allocator_traits_destroy_10(std_Wrap_alloc_destroy_bnet_ExternalIdAccountInfo_Struct* self, std_Wrap_alloc_destroy_bnet_ExternalIdAccountInfo_Struct* obj)
+extern "C" void std_allocator_traits_destroy_Catalog(std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct* self, std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct* obj)
 {
     if (obj == nullptr)
         return;
@@ -2908,10 +2744,10 @@ extern "C" void std_allocator_traits_destroy_10(std_Wrap_alloc_destroy_bnet_Exte
         obj->unk10 = nullptr;
     }
 }
-}   // namespace ns_std_allocator_traits_destroy_11
+}   // namespace ns_std_allocator_traits_destroy_Catalog
 
 // @f4 0x14268b240
-namespace ns_std_Wrap_alloc_destroy_bnet_VCCS_Fulfillment_Item {
+namespace ns_std_Wrap_alloc_destroy_Fulfillment {
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* handle);
 
@@ -2952,18 +2788,18 @@ struct Element {
     bool active;            // +0x290
 };
 
-// std_Wrap_alloc_destroy_bnet_VCCS_Fulfillment_Item: forwards a request to the object's subobject, then releases
+// std_Wrap_alloc_destroy_Fulfillment: forwards a request to the object's subobject, then releases
 // the object's held data pointers. // src: reasoned name (cleanup path).
-void std_Wrap_alloc_destroy_bnet_VCCS_Fulfillment_Item(void* unused, Element* object, uint64_t arg3, uint64_t arg4)
+void std_Wrap_alloc_destroy_Fulfillment(void* unused, Element* object, uint64_t arg3, uint64_t arg4)
 {
     if (object)
         object->~Element();
 }
 
-}   // namespace ns_std_Wrap_alloc_destroy_bnet_VCCS_Fulfillment_Item
+}   // namespace ns_std_Wrap_alloc_destroy_Fulfillment
 
 // @f4 0x14268b2a0
-namespace ns_std_allocator_traits_destroy_12 {
+namespace ns_std_allocator_traits_destroy_Fulfillment {
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* handle);
 
@@ -3004,64 +2840,64 @@ struct Element {
     bool active;            // +0x290
 };
 
-// std_allocator_traits_destroy_11: forwards a request to the object's subobject, then releases
+// std_allocator_traits_destroy_Fulfillment: forwards a request to the object's subobject, then releases
 // the object's held data pointers. // src: reasoned name (cleanup path).
-void std_allocator_traits_destroy_11(void* unused, Element* object, uint64_t arg3, uint64_t arg4)
+void std_allocator_traits_destroy_Fulfillment(void* unused, Element* object, uint64_t arg3, uint64_t arg4)
 {
     if (object)
         object->~Element();
 }
 
-}   // namespace ns_std_allocator_traits_destroy_12
+}   // namespace ns_std_allocator_traits_destroy_Fulfillment
 
 // @f4 0x14268bf00
-namespace ns_std_vector_dtor_19 {
+namespace ns_std_vector_dtor_LocalizationData {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* apMemory);
-void std_vector_Destroy_6(void* apThis, void* apFirst, void* apLast);
+void std_vector_Destroy_LocalizationData(void* apThis, void* apFirst, void* apLast);
 
-void std_vector_dtor_19(void** apThis)
+void std_vector_dtor_LocalizationData(void** apThis)
 {
 	if (apThis[0])
 	{
-		std_vector_Destroy_6(apThis, apThis[0], apThis[1]);
+		std_vector_Destroy_LocalizationData(apThis, apThis[0], apThis[1]);
 		bnet_impl_detail_ToValue_ctor_helper(apThis[0]);
 		apThis[0] = 0;
 		apThis[1] = 0;
 		apThis[2] = 0;
 	}
 }
-}   // namespace ns_std_vector_dtor_19
+}   // namespace ns_std_vector_dtor_LocalizationData
 
 // @f4 0x14268bf40
-namespace ns_std_vector_dtor_20 {
+namespace ns_std_vector_dtor_Fulfillment {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* apMemory);
-void std_vector_Destroy_bnet_VCCS_Fulfillment_Item_bnet_VCCS_Fulfillment_Item(void* apThis, void* apFirst, void* apLast);
+void std_vector_Destroy_Fulfillment(void* apThis, void* apFirst, void* apLast);
 
-void std_vector_dtor_20(void** apThis)
+void std_vector_dtor_Fulfillment(void** apThis)
 {
 	if (apThis[0])
 	{
-		std_vector_Destroy_bnet_VCCS_Fulfillment_Item_bnet_VCCS_Fulfillment_Item(apThis, apThis[0], apThis[1]);
+		std_vector_Destroy_Fulfillment(apThis, apThis[0], apThis[1]);
 		bnet_impl_detail_ToValue_ctor_helper(apThis[0]);
 		apThis[0] = 0;
 		apThis[1] = 0;
 		apThis[2] = 0;
 	}
 }
-}   // namespace ns_std_vector_dtor_20
+}   // namespace ns_std_vector_dtor_Fulfillment
 
 // @f4 0x14268cd80
-namespace ns_std_vector_Destroy_7 {
-struct _Vec_14268cd80 {
+namespace ns_std_vector_Destroy_LocalizationData {
+struct Vec {
     void* first;
     void* last;
     void* end;
 };
 
-struct _Elem_14268cd80 {
-    _Vec_14268cd80 a;
+struct Elem {
+    Vec a;
     uint8_t pad18[0x30];
-    _Vec_14268cd80 b;
+    Vec b;
     uint8_t pad_tail[0x138];
 };
 
@@ -3069,7 +2905,7 @@ extern "C" {
 extern void (* const bnet_impl_detail_ToValue_ctor_helper)(void*);
 }
 
-static __forceinline void ClearVec(_Vec_14268cd80* v) {
+static __forceinline void ClearVec(Vec* v) {
     if (v->first) {
         bnet_impl_detail_ToValue_ctor_helper(v->first);
         v->first = 0;
@@ -3078,7 +2914,7 @@ static __forceinline void ClearVec(_Vec_14268cd80* v) {
     }
 }
 
-static __forceinline void DestroyElem(_Elem_14268cd80* e) {
+static __forceinline void DestroyElem(Elem* e) {
     if (e) {
         ClearVec(&e->b);
         ClearVec(&e->a);
@@ -3087,15 +2923,15 @@ static __forceinline void DestroyElem(_Elem_14268cd80* e) {
 
 // Destroys vector pairs across [0x48] stride 0x198.
 // src: reasoned name
-void DestroyRange(void* unused, _Elem_14268cd80* first, _Elem_14268cd80* last) {
+void DestroyRange(void* unused, Elem* first, Elem* last) {
     for (; first != last; ++first) {
         DestroyElem(first);
     }
 }
-}   // namespace ns_std_vector_Destroy_7
+}   // namespace ns_std_vector_Destroy_LocalizationData
 
 // @f4 0x14268ce10
-namespace ns_std_vector_Destroy_bnet_VCCS_Fulfillment_Item_bnet_VCCS_Fulfillment_Item {
+namespace ns_std_vector_Destroy_Fulfillment {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* a_handle);
 void bnet_VCCS_Fulfillment_Details_dtor(void* a_object);
 
@@ -3225,55 +3061,55 @@ struct Allocator
 {
 };
 
-void std_vector_Destroy_bnet_VCCS_Fulfillment_Item_bnet_VCCS_Fulfillment_Item(Allocator* a_alloc, Item* first, Item* last)
+void std_vector_Destroy_Fulfillment(Allocator* a_alloc, Item* first, Item* last)
 {
 	for (Item* current = first; current != last; ++current) {
 		if (current)
 			current->~Item();
 	}
 }
-}   // namespace ns_std_vector_Destroy_bnet_VCCS_Fulfillment_Item_bnet_VCCS_Fulfillment_Item
+}   // namespace ns_std_vector_Destroy_Fulfillment
 
 // @f4 0x14268cec0
-namespace ns_std_vector_Tidy_20 {
+namespace ns_std_vector_Tidy_LocalizationData {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* apMemory);
-void std_vector_Destroy_6(void* apThis, void* apFirst, void* apLast);
+void std_vector_Destroy_LocalizationData(void* apThis, void* apFirst, void* apLast);
 
-void std_vector_Tidy_20(void** apThis)
+void std_vector_Tidy_LocalizationData(void** apThis)
 {
 	if (apThis[0])
 	{
-		std_vector_Destroy_6(apThis, apThis[0], apThis[1]);
+		std_vector_Destroy_LocalizationData(apThis, apThis[0], apThis[1]);
 		bnet_impl_detail_ToValue_ctor_helper(apThis[0]);
 		apThis[0] = 0;
 		apThis[1] = 0;
 		apThis[2] = 0;
 	}
 }
-}   // namespace ns_std_vector_Tidy_20
+}   // namespace ns_std_vector_Tidy_LocalizationData
 
 // @f4 0x14268cf00
-namespace ns_std_vector_Tidy_21 {
+namespace ns_std_vector_Tidy_Fulfillment {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* apMemory);
-void std_vector_Destroy_bnet_VCCS_Fulfillment_Item_bnet_VCCS_Fulfillment_Item(void* apThis, void* apFirst, void* apLast);
+void std_vector_Destroy_Fulfillment(void* apThis, void* apFirst, void* apLast);
 
-void std_vector_Tidy_21(void** apThis)
+void std_vector_Tidy_Fulfillment(void** apThis)
 {
 	if (apThis[0])
 	{
-		std_vector_Destroy_bnet_VCCS_Fulfillment_Item_bnet_VCCS_Fulfillment_Item(apThis, apThis[0], apThis[1]);
+		std_vector_Destroy_Fulfillment(apThis, apThis[0], apThis[1]);
 		bnet_impl_detail_ToValue_ctor_helper(apThis[0]);
 		apThis[0] = 0;
 		apThis[1] = 0;
 		apThis[2] = 0;
 	}
 }
-}   // namespace ns_std_vector_Tidy_21
+}   // namespace ns_std_vector_Tidy_Fulfillment
 
 // @f4 0x14268cfe0
-namespace ns_std_vector_clear_12 {
+namespace ns_std_vector_clear_Catalog {
 extern "C" {
-    void std_vector_Destroy_6(void* param1, void* param2, void* param3);
+    void std_vector_Destroy_LocalizationData(void* param1, void* param2, void* param3);
 }
 
 struct TargetObject {
@@ -3281,22 +3117,22 @@ struct TargetObject {
     void* unk_field_1;
 };
 
-void std_vector_clear_12(TargetObject* self, void* unk_arg1) {
+void std_vector_clear_Catalog(TargetObject* self, void* unk_arg1) {
     void* arg_r8 = self->unk_field_1;
     void* arg_rdx = self->unk_field_0;
 
-    std_vector_Destroy_6(self, arg_rdx, arg_r8);
+    std_vector_Destroy_LocalizationData(self, arg_rdx, arg_r8);
 
     self->unk_field_0 = self->unk_field_0;
 
     self->unk_field_1 = self->unk_field_0;
 }
-}   // namespace ns_std_vector_clear_12
+}   // namespace ns_std_vector_clear_Catalog
 
 // @f4 0x14268d010
-namespace ns_std_vector_clear_13 {
+namespace ns_std_vector_clear_Fulfillment {
 extern "C" {
-    void std_vector_Destroy_bnet_VCCS_Fulfillment_Item_bnet_VCCS_Fulfillment_Item(void* param1, void* param2, void* param3);
+    void std_vector_Destroy_Fulfillment(void* param1, void* param2, void* param3);
 }
 
 struct TargetObject {
@@ -3304,17 +3140,17 @@ struct TargetObject {
     void* unk_field_1;
 };
 
-void std_vector_clear_13(TargetObject* self, void* unk_arg1) {
+void std_vector_clear_Fulfillment(TargetObject* self, void* unk_arg1) {
     void* arg_r8 = self->unk_field_1;
     void* arg_rdx = self->unk_field_0;
 
-    std_vector_Destroy_bnet_VCCS_Fulfillment_Item_bnet_VCCS_Fulfillment_Item(self, arg_rdx, arg_r8);
+    std_vector_Destroy_Fulfillment(self, arg_rdx, arg_r8);
 
     self->unk_field_0 = self->unk_field_0;
 
     self->unk_field_1 = self->unk_field_0;
 }
-}   // namespace ns_std_vector_clear_13
+}   // namespace ns_std_vector_clear_Fulfillment
 
 // @f4 0x14268d950
 namespace ns_std_Copy_impl_bnet_VCCS_AssociatedMedia_bnet_VCCS_AssociatedMedia {
@@ -3341,11 +3177,11 @@ struct FixedStr
     }
 };
 
-void bnet_impl_detail_FixedString_Append_52(FixedStr<200>* apThis, const char* apData, unsigned long long auiLen);
-void bnet_impl_detail_FixedString_Append_68(FixedStr<1000>* apThis, const char* apData, unsigned long long auiLen);
+void bnet_impl_detail_FixedString_Append_200_uint64(FixedStr<200>* apThis, const char* apData, unsigned long long auiLen);
+void bnet_impl_detail_FixedString_Append_1000_0(FixedStr<1000>* apThis, const char* apData, unsigned long long auiLen);
 
-template<> inline void FixedStr<200>::Append(const char* apData, unsigned long long auiLen) { bnet_impl_detail_FixedString_Append_52(this, apData, auiLen); }
-template<> inline void FixedStr<1000>::Append(const char* apData, unsigned long long auiLen) { bnet_impl_detail_FixedString_Append_68(this, apData, auiLen); }
+template<> inline void FixedStr<200>::Append(const char* apData, unsigned long long auiLen) { bnet_impl_detail_FixedString_Append_200_uint64(this, apData, auiLen); }
+template<> inline void FixedStr<1000>::Append(const char* apData, unsigned long long auiLen) { bnet_impl_detail_FixedString_Append_1000_0(this, apData, auiLen); }
 
 struct Entry
 {
@@ -3364,8 +3200,8 @@ Entry* std_Copy_impl_bnet_VCCS_AssociatedMedia_bnet_VCCS_AssociatedMedia(const E
 
 // @f4 0x14268da50
 namespace ns_std_Copy_impl {
-void bnet_impl_detail_FixedString_Append_3(void*, const void*, void*);
-void bnet_impl_detail_FixedString_Append_67(void*, const char*, size_t);
+void bnet_impl_detail_FixedString_Append_40_uint64(void*, const void*, void*);
+void bnet_impl_detail_FixedString_Append_300_uint64(void*, const char*, size_t);
 
 struct StringMember
 {
@@ -3380,7 +3216,7 @@ struct StringMember
         length = 0;
         buffer[0] = 0;
         size = data;
-        bnet_impl_detail_FixedString_Append_3(this, rhs.limit == rhs.data ? (const void*)rhs.buffer : rhs.data, rhs.length);
+        bnet_impl_detail_FixedString_Append_40_uint64(this, rhs.limit == rhs.data ? (const void*)rhs.buffer : rhs.data, rhs.length);
         return *this;
     }
 };
@@ -3400,7 +3236,7 @@ struct BufferMember
         size = data;
         void* pData = rhs.data;
         void* pLength = rhs.length;
-        bnet_impl_detail_FixedString_Append_67(this, rhs.limit == pData ? rhs.buffer : (const char*)rhs.data, (size_t)pLength);
+        bnet_impl_detail_FixedString_Append_300_uint64(this, rhs.limit == pData ? rhs.buffer : (const char*)rhs.data, (size_t)pLength);
         return *this;
     }
 };
@@ -3597,7 +3433,7 @@ typedef std::vector<char, bnet::_impl::StdAllocator<char> > CharVector;
 struct Name {
     Name& operator=(const Name& arOther) {
         Clear();
-        bnet_impl_detail_FixedString_Append_52(arOther.c_str(), arOther.size());
+        bnet_impl_detail_FixedString_Append_200_uint64(arOther.c_str(), arOther.size());
         return *this;
     }
     void Clear() {
@@ -3609,7 +3445,7 @@ struct Name {
         return kHeap.capacity() ? &*kHeap.begin() : acBuffer;
     }
     unsigned __int64 size() const { return uiLength; }
-    void bnet_impl_detail_FixedString_Append_52(const char* apText, unsigned __int64 auiLength);   // Append
+    void bnet_impl_detail_FixedString_Append_200_uint64(const char* apText, unsigned __int64 auiLength);   // Append
 
     CharVector kHeap;
     unsigned __int64 uiLength;
@@ -3617,9 +3453,9 @@ struct Name {
 };
 
 // The map's StringRecord: three fixed strings (only their heap vectors matter to its destructor).
-struct StringRecord_142611f30 {
-    StringRecord_142611f30(const StringRecord_142611f30& arOther);
-    StringRecord_142611f30& operator=(const StringRecord_142611f30& arOther);
+struct LocalStringRecord {
+    LocalStringRecord(const LocalStringRecord& arOther);
+    LocalStringRecord& operator=(const LocalStringRecord& arOther);
 
     CharVector kFirst;              // 0x00
     unsigned __int64 uiFirstLength;
@@ -3639,25 +3475,25 @@ struct Optional {
             if (arOther.bEngaged) {
                 Value() = arOther.Value();
             } else {
-                Value().StringRecord_142611f30::~StringRecord_142611f30();
+                Value().LocalStringRecord::~LocalStringRecord();
                 bEngaged = false;
             }
         } else if (arOther.bEngaged) {
-            ::new (&Value()) StringRecord_142611f30(arOther.Value());
+            ::new (&Value()) LocalStringRecord(arOther.Value());
             bEngaged = true;
         }
         return *this;
     }
-    StringRecord_142611f30& Value() { return *reinterpret_cast<StringRecord_142611f30*>(acValue); }
-    const StringRecord_142611f30& Value() const { return *reinterpret_cast<const StringRecord_142611f30*>(acValue); }
+    LocalStringRecord& Value() { return *reinterpret_cast<LocalStringRecord*>(acValue); }
+    const LocalStringRecord& Value() const { return *reinterpret_cast<const LocalStringRecord*>(acValue); }
 
-    unsigned char acValue[sizeof(StringRecord_142611f30)];
+    unsigned char acValue[sizeof(LocalStringRecord)];
     bool bEngaged;
 };
 
 // The part of a record assigned out of line (0x518 bytes).
 struct Details {
-    Details& bnet_impl_FixedVector_operator_assign_7(const Details& arOther);   // its copy assignment
+    Details& bnet_impl_FixedVector_operator_assign_AssociatedMedia(const Details& arOther);   // its copy assignment
 
     unsigned char acData[0x518];
 };
@@ -3682,7 +3518,7 @@ public:
         kName = arOther.kName;
         iThird = arOther.iThird;
         iFourth = arOther.iFourth;
-        kDetails.bnet_impl_FixedVector_operator_assign_7(arOther.kDetails);
+        kDetails.bnet_impl_FixedVector_operator_assign_AssociatedMedia(arOther.kDetails);
         kOptional = arOther.kOptional;
         return *this;
     }
@@ -3703,7 +3539,7 @@ RequestRecord* std_Copy_impl_bnet_VCCS_Price_bnet_VCCS_Price(const RequestRecord
 }   // namespace ns_std_Copy_impl_bnet_VCCS_Price_bnet_VCCS_Price
 
 // @f4 0x14268de10
-namespace ns_std_Destroy_range_26 {
+namespace ns_std_Destroy_range_bnet_VCCS_Catalog_Item {
 typedef uint8_t SlotStorage4BD8[0x4bd8];
 extern void bnet_VCCS_Catalog_Item_dtor(SlotStorage4BD8*);
 
@@ -3715,10 +3551,10 @@ void DestroySlotRangeOfStride4BD8(SlotStorage4BD8* begin, SlotStorage4BD8* end) 
         }
     }
 }
-}   // namespace ns_std_Destroy_range_26
+}   // namespace ns_std_Destroy_range_bnet_VCCS_Catalog_Item
 
 // @f4 0x14268de50
-namespace ns_std_Destroy_range_27 {
+namespace ns_std_Destroy_range_VCCS_Catalog_Item_Nonscalar_ptr_iterator_tag {
 typedef uint8_t SlotStorage4BD8[0x4bd8];
 extern void bnet_VCCS_Catalog_Item_dtor(SlotStorage4BD8*);
 
@@ -3730,10 +3566,10 @@ void DestroySlotRangeOfStride4BD8(SlotStorage4BD8* begin, SlotStorage4BD8* end) 
         }
     }
 }
-}   // namespace ns_std_Destroy_range_27
+}   // namespace ns_std_Destroy_range_VCCS_Catalog_Item_Nonscalar_ptr_iterator_tag
 
 // @f4 0x14268dea0
-namespace ns_std_Alloc_construct_Fn_14 {
+namespace ns_std_Alloc_construct_Fn_bnet_VCCS_AssociatedMedia {
 struct Arg;
 
 struct Obj_bnet_VCCS_AssociatedMedia_ctor
@@ -3742,14 +3578,14 @@ struct Obj_bnet_VCCS_AssociatedMedia_ctor
     void* data[2];
 };
 
-void std_Alloc_construct_Fn_14(void* alloc, void* unused, Obj_bnet_VCCS_AssociatedMedia_ctor* dest, Arg* arg)
+void std_Alloc_construct_Fn_bnet_VCCS_AssociatedMedia(void* alloc, void* unused, Obj_bnet_VCCS_AssociatedMedia_ctor* dest, Arg* arg)
 {
     new (dest) Obj_bnet_VCCS_AssociatedMedia_ctor(arg);
 }
-}   // namespace ns_std_Alloc_construct_Fn_14
+}   // namespace ns_std_Alloc_construct_Fn_bnet_VCCS_AssociatedMedia
 
 // @f4 0x14268dee0
-namespace ns_std_Alloc_construct_Fn_15 {
+namespace ns_std_Alloc_construct_Fn_bnet_VCCS_Catalog {
 class Object_bnet_VCCS_Catalog_LocalizationData_FieldData_ctor
 {
 public:
@@ -3760,24 +3596,24 @@ public:
 
 void operator delete(void*, void*) throw();
 
-void std_Alloc_construct_Fn_15(void* unused0, void* unused1, void* mem, void* arg)
+void std_Alloc_construct_Fn_bnet_VCCS_Catalog(void* unused0, void* unused1, void* mem, void* arg)
 {
     new (mem) Object_bnet_VCCS_Catalog_LocalizationData_FieldData_ctor(arg);
 }
-}   // namespace ns_std_Alloc_construct_Fn_15
+}   // namespace ns_std_Alloc_construct_Fn_bnet_VCCS_Catalog
 
 // @f4 0x14268df30
-namespace ns_std_Alloc_construct_Fn_16 {
-// The element type; its constructor from another element is bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item.
+namespace ns_std_Alloc_construct_Fn_Catalog_Item {
+// The element type; its constructor from another element is bnet_VCCS_Catalog_Item_ctor_2.
 struct Element;
 
-Element* bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item(Element* a_this, Element& a_source);
+Element* bnet_VCCS_Catalog_Item_ctor_2(Element* a_this, Element& a_source);
 
 struct Element
 {
     void* m_unk00;
 
-    Element(Element&& a_source) { bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item(this, a_source); }
+    Element(Element&& a_source) { bnet_VCCS_Catalog_Item_ctor_2(this, a_source); }
 };
 
 // The element's allocator (stateless, without a construct member of its own).
@@ -3787,14 +3623,14 @@ struct ElementAllocator
 
 // std::_Alloc_construct's default path for an allocator without construct: a placement new of the element at
 // a_where from a_value (nothing when a_where is null). The tag and the allocator are not used.
-void std_Alloc_construct_Fn_16(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
+void std_Alloc_construct_Fn_Catalog_Item(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
 {
     ::new (static_cast<void*>(a_where)) Element(std::forward<Element>(a_value));
 }
-}   // namespace ns_std_Alloc_construct_Fn_16
+}   // namespace ns_std_Alloc_construct_Fn_Catalog_Item
 
 // @f4 0x14268df70
-namespace ns_std_Alloc_construct_Fn_17 {
+namespace ns_std_Alloc_construct_Fn_bnet_VCCS_Fulfillment {
 // The element type; its constructor from another element is bnet_VCCS_Fulfillment_Item_ctor.
 struct Element;
 
@@ -3814,24 +3650,24 @@ struct ElementAllocator
 
 // std::_Alloc_construct's default path for an allocator without construct: a placement new of the element at
 // a_where from a_value (nothing when a_where is null). The tag and the allocator are not used.
-void std_Alloc_construct_Fn_17(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
+void std_Alloc_construct_Fn_bnet_VCCS_Fulfillment(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
 {
     ::new (static_cast<void*>(a_where)) Element(std::forward<Element>(a_value));
 }
-}   // namespace ns_std_Alloc_construct_Fn_17
+}   // namespace ns_std_Alloc_construct_Fn_bnet_VCCS_Fulfillment
 
 // @f4 0x14268dfb0
-namespace ns_std_Alloc_construct_Fn_18 {
-// The element type; its constructor from another element is bnet_VCCS_Price_ctor_bnet_VCCS_Price.
+namespace ns_std_Alloc_construct_Fn_bnet_VCCS_Price {
+// The element type; its constructor from another element is bnet_VCCS_Price_ctor.
 struct Element;
 
-Element* bnet_VCCS_Price_ctor_bnet_VCCS_Price(Element* a_this, Element& a_source);
+Element* bnet_VCCS_Price_ctor(Element* a_this, Element& a_source);
 
 struct Element
 {
     void* m_unk00;
 
-    Element(Element&& a_source) { bnet_VCCS_Price_ctor_bnet_VCCS_Price(this, a_source); }
+    Element(Element&& a_source) { bnet_VCCS_Price_ctor(this, a_source); }
 };
 
 // The element's allocator (stateless, without a construct member of its own).
@@ -3841,120 +3677,120 @@ struct ElementAllocator
 
 // std::_Alloc_construct's default path for an allocator without construct: a placement new of the element at
 // a_where from a_value (nothing when a_where is null). The tag and the allocator are not used.
-void std_Alloc_construct_Fn_18(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
+void std_Alloc_construct_Fn_bnet_VCCS_Price(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
 {
     ::new (static_cast<void*>(a_where)) Element(std::forward<Element>(a_value));
 }
-}   // namespace ns_std_Alloc_construct_Fn_18
+}   // namespace ns_std_Alloc_construct_Fn_bnet_VCCS_Price
 
 // @f4 0x14268dff0
-namespace ns_std_vector_Ucopy_4 {
+namespace ns_std_vector_Ucopy_AssociatedMedia {
 struct CopiedRecord;
 typedef std::_Wrap_alloc<std::allocator<CopiedRecord> > RecordAllocator;
-extern CopiedRecord *std_Uninit_copy_8(const CopiedRecord *first,
+extern CopiedRecord *std_Uninit_copy_AssociatedMedia(const CopiedRecord *first,
     const CopiedRecord *last, CopiedRecord *destination,
     RecordAllocator &allocator, std::_Nonscalar_ptr_iterator_tag tag);
 class UninitializedRangeCopier {
 public:
-  CopiedRecord *std_vector_Ucopy_4(const CopiedRecord *first,
+  CopiedRecord *std_vector_Ucopy_AssociatedMedia(const CopiedRecord *first,
       const CopiedRecord *last, CopiedRecord *destination);
 };
 // src: reasoned allocator-aware non-scalar range-copy dispatch.
-CopiedRecord *UninitializedRangeCopier::std_vector_Ucopy_4(
+CopiedRecord *UninitializedRangeCopier::std_vector_Ucopy_AssociatedMedia(
     const CopiedRecord *first, const CopiedRecord *last,
     CopiedRecord *destination) {
   RecordAllocator allocator;
   std::_Nonscalar_ptr_iterator_tag tag;
-  return std_Uninit_copy_8(first, last, destination, allocator,
+  return std_Uninit_copy_AssociatedMedia(first, last, destination, allocator,
                      tag);
 }
-}   // namespace ns_std_vector_Ucopy_4
+}   // namespace ns_std_vector_Ucopy_AssociatedMedia
 
 // @f4 0x14268e020
-namespace ns_std_vector_Ucopy_5 {
+namespace ns_std_vector_Ucopy_Catalog {
 struct CopiedRecord;
 typedef std::_Wrap_alloc<std::allocator<CopiedRecord> > RecordAllocator;
-extern CopiedRecord *std_Uninit_copy_9(const CopiedRecord *first,
+extern CopiedRecord *std_Uninit_copy_Catalog(const CopiedRecord *first,
     const CopiedRecord *last, CopiedRecord *destination,
     RecordAllocator &allocator, std::_Nonscalar_ptr_iterator_tag tag);
 class UninitializedRangeCopier {
 public:
-  CopiedRecord *std_vector_Ucopy_5(const CopiedRecord *first,
+  CopiedRecord *std_vector_Ucopy_Catalog(const CopiedRecord *first,
       const CopiedRecord *last, CopiedRecord *destination);
 };
 // src: reasoned allocator-aware non-scalar range-copy dispatch.
-CopiedRecord *UninitializedRangeCopier::std_vector_Ucopy_5(
+CopiedRecord *UninitializedRangeCopier::std_vector_Ucopy_Catalog(
     const CopiedRecord *first, const CopiedRecord *last,
     CopiedRecord *destination) {
   RecordAllocator allocator;
   std::_Nonscalar_ptr_iterator_tag tag;
-  return std_Uninit_copy_9(first, last, destination, allocator,
+  return std_Uninit_copy_Catalog(first, last, destination, allocator,
                      tag);
 }
-}   // namespace ns_std_vector_Ucopy_5
+}   // namespace ns_std_vector_Ucopy_Catalog
 
 // @f4 0x14268e050
-namespace ns_std_vector_Ucopy_6 {
+namespace ns_std_vector_Ucopy_Fulfillment {
 struct CopiedRecord;
 typedef std::_Wrap_alloc<std::allocator<CopiedRecord> > RecordAllocator;
-extern CopiedRecord *std_Uninit_copy_10(const CopiedRecord *first,
+extern CopiedRecord *std_Uninit_copy_Fulfillment(const CopiedRecord *first,
     const CopiedRecord *last, CopiedRecord *destination,
     RecordAllocator &allocator, std::_Nonscalar_ptr_iterator_tag tag);
 class UninitializedRangeCopier {
 public:
-  CopiedRecord *std_vector_Ucopy_6(const CopiedRecord *first,
+  CopiedRecord *std_vector_Ucopy_Fulfillment(const CopiedRecord *first,
       const CopiedRecord *last, CopiedRecord *destination);
 };
 // src: reasoned allocator-aware non-scalar range-copy dispatch.
-CopiedRecord *UninitializedRangeCopier::std_vector_Ucopy_6(
+CopiedRecord *UninitializedRangeCopier::std_vector_Ucopy_Fulfillment(
     const CopiedRecord *first, const CopiedRecord *last,
     CopiedRecord *destination) {
   RecordAllocator allocator;
   std::_Nonscalar_ptr_iterator_tag tag;
-  return std_Uninit_copy_10(first, last, destination, allocator,
+  return std_Uninit_copy_Fulfillment(first, last, destination, allocator,
                      tag);
 }
-}   // namespace ns_std_vector_Ucopy_6
+}   // namespace ns_std_vector_Ucopy_Fulfillment
 
 // @f4 0x14268e080
-namespace ns_std_vector_Ucopy_bnet_VCCS_Price_bnet_VCCS_Price_bnet_VCCS_Price {
+namespace ns_std_vector_Ucopy_VCCS {
 struct CopiedRecord;
 typedef std::_Wrap_alloc<std::allocator<CopiedRecord> > RecordAllocator;
-extern CopiedRecord *std_Uninit_copy_11(const CopiedRecord *first,
+extern CopiedRecord *std_Uninit_copy_VCCS_Price_Nonscalar_ptr_iterator_tag(const CopiedRecord *first,
     const CopiedRecord *last, CopiedRecord *destination,
     RecordAllocator &allocator, std::_Nonscalar_ptr_iterator_tag tag);
 class UninitializedRangeCopier {
 public:
-  CopiedRecord *std_vector_Ucopy_bnet_VCCS_Price_bnet_VCCS_Price_bnet_VCCS_Price(const CopiedRecord *first,
+  CopiedRecord *std_vector_Ucopy_VCCS(const CopiedRecord *first,
       const CopiedRecord *last, CopiedRecord *destination);
 };
 // src: reasoned allocator-aware non-scalar range-copy dispatch.
-CopiedRecord *UninitializedRangeCopier::std_vector_Ucopy_bnet_VCCS_Price_bnet_VCCS_Price_bnet_VCCS_Price(
+CopiedRecord *UninitializedRangeCopier::std_vector_Ucopy_VCCS(
     const CopiedRecord *first, const CopiedRecord *last,
     CopiedRecord *destination) {
   RecordAllocator allocator;
   std::_Nonscalar_ptr_iterator_tag tag;
-  return std_Uninit_copy_11(first, last, destination, allocator,
+  return std_Uninit_copy_VCCS_Price_Nonscalar_ptr_iterator_tag(first, last, destination, allocator,
                      tag);
 }
-}   // namespace ns_std_vector_Ucopy_bnet_VCCS_Price_bnet_VCCS_Price_bnet_VCCS_Price
+}   // namespace ns_std_vector_Ucopy_VCCS
 
 // @f4 0x14268e0b0
-namespace ns_std_vector_Umove_17 {
-void std_Uninit_move_22(uintptr_t a, uintptr_t b, uintptr_t c, uint8_t* d, uint64_t e, uint8_t f);
+namespace ns_std_vector_Umove_Catalog_Item {
+void std_Uninit_move_Catalog_Item(uintptr_t a, uintptr_t b, uintptr_t c, uint8_t* d, uint64_t e, uint8_t f);
 
-void std_vector_Umove_15(uintptr_t a, uintptr_t b, uintptr_t c, uintptr_t d)
+void std_vector_Umove_Catalog_Item(uintptr_t a, uintptr_t b, uintptr_t c, uintptr_t d)
 {
     uint64_t holder;
     uint8_t* p = reinterpret_cast<uint8_t*>(&holder);
-    std_Uninit_move_22(b, c, d, p, 0, *p);
+    std_Uninit_move_Catalog_Item(b, c, d, p, 0, *p);
 }
-}   // namespace ns_std_vector_Umove_17
+}   // namespace ns_std_vector_Umove_Catalog_Item
 
 // @f4 0x14268e0f0
-namespace ns_std_Uninit_copy_8 {
+namespace ns_std_Uninit_copy_AssociatedMedia {
 void bnet_VCCS_AssociatedMedia_ctor(void* dst, void* src);
-extern "C" void std_Wrap_alloc_destroy_bnet_VCCS_AssociatedMedia(void* alloc, void* elem);
+extern "C" void std_Wrap_alloc_destroy_AssociatedMedia(void* alloc, void* elem);
 
 struct Elem {
     uint8_t unk00[0x4f8];
@@ -3962,10 +3798,10 @@ struct Elem {
 };
 
 struct Alloc {
-    void destroy(Elem* p) { std_Wrap_alloc_destroy_bnet_VCCS_AssociatedMedia(this, p); }
+    void destroy(Elem* p) { std_Wrap_alloc_destroy_AssociatedMedia(this, p); }
 };
 
-Elem* std_Uninit_copy_8(Elem* _First, Elem* _Last, Elem* _Dest, Alloc& _Al) {
+Elem* std_Uninit_copy_AssociatedMedia(Elem* _First, Elem* _Last, Elem* _Dest, Alloc& _Al) {
     Elem* _Next = _Dest;
     try {
         for (; _First != _Last; ++_Dest, ++_First) {
@@ -3979,14 +3815,14 @@ Elem* std_Uninit_copy_8(Elem* _First, Elem* _Last, Elem* _Dest, Alloc& _Al) {
     }
     return _Dest;
 }
-}   // namespace ns_std_Uninit_copy_8
+}   // namespace ns_std_Uninit_copy_AssociatedMedia
 
 // @f4 0x14268e160
-namespace ns_std_Uninit_copy_9 {
+namespace ns_std_Uninit_copy_Catalog {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* p);   // the Bethesda.net free function
 
 // src: unknown helper called by the original cleanup funclet (no name in f4decomp_symbols.json)
-void std_Wrap_alloc_destroy_bnet_VCCS_Catalog_LocalizationData_FieldData(void* alloc, void* value);
+void std_Wrap_alloc_destroy_Catalog(void* alloc, void* value);
 
 namespace bnet
 {
@@ -4018,7 +3854,7 @@ namespace _impl
         T* allocate(size_t count);
         void deallocate(T* p, size_t) { bnet_impl_detail_ToValue_ctor_helper(p); }
 
-        void destroy(T* p) { std_Wrap_alloc_destroy_bnet_VCCS_Catalog_LocalizationData_FieldData(this, p); }
+        void destroy(T* p) { std_Wrap_alloc_destroy_Catalog(this, p); }
     };
 
     // src: RTTI (bnet::_impl::FixedString<N, ..., Alloc>, reduced)
@@ -4065,12 +3901,12 @@ namespace bnet
 template bnet::HttpField* std::_Uninit_copy<const bnet::HttpField*, bnet::HttpField*, bnet::_impl::StdAllocator<bnet::HttpField> >(
     const bnet::HttpField*, const bnet::HttpField*, bnet::HttpField*, std::_Wrap_alloc<bnet::_impl::StdAllocator<bnet::HttpField> >&,
     std::_Nonscalar_ptr_iterator_tag);
-}   // namespace ns_std_Uninit_copy_9
+}   // namespace ns_std_Uninit_copy_Catalog
 
 // @f4 0x14268e1d0
-namespace ns_std_Uninit_copy_10 {
+namespace ns_std_Uninit_copy_Fulfillment {
 void bnet_VCCS_Fulfillment_Item_ctor(void* dst, void* src);
-extern "C" void std_Wrap_alloc_destroy_bnet_VCCS_Fulfillment_Item(void* alloc, void* elem);
+extern "C" void std_Wrap_alloc_destroy_Fulfillment(void* alloc, void* elem);
 
 struct Elem {
     uint8_t unk00[0x298];
@@ -4078,10 +3914,10 @@ struct Elem {
 };
 
 struct Alloc {
-    void destroy(Elem* p) { std_Wrap_alloc_destroy_bnet_VCCS_Fulfillment_Item(this, p); }
+    void destroy(Elem* p) { std_Wrap_alloc_destroy_Fulfillment(this, p); }
 };
 
-Elem* std_Uninit_copy_10(Elem* _First, Elem* _Last, Elem* _Dest, Alloc& _Al) {
+Elem* std_Uninit_copy_Fulfillment(Elem* _First, Elem* _Last, Elem* _Dest, Alloc& _Al) {
     Elem* _Next = _Dest;
     try {
         for (; _First != _Last; ++_Dest, ++_First) {
@@ -4095,10 +3931,10 @@ Elem* std_Uninit_copy_10(Elem* _First, Elem* _Last, Elem* _Dest, Alloc& _Al) {
     }
     return _Dest;
 }
-}   // namespace ns_std_Uninit_copy_10
+}   // namespace ns_std_Uninit_copy_Fulfillment
 
 // @f4 0x14268e240
-namespace ns_std_Uninit_copy_11 {
+namespace ns_std_Uninit_copy_VCCS_Price_Nonscalar_ptr_iterator_tag {
 // src: Copy constructor symbol and element stride. Record contents are opaque.
 class RequestRecord
 {
@@ -4114,7 +3950,7 @@ void bnet_VCCS_Price_dtor(RequestRecord* record);
 
 // src: PDB 1.10.155
 // std::_Uninit_copy for non-scalar pointers. The copy constructor identifies RequestRecord.
-RequestRecord* std_Uninit_copy_11(RequestRecord* first, RequestRecord* last,
+RequestRecord* std_Uninit_copy_VCCS_Price_Nonscalar_ptr_iterator_tag(RequestRecord* first, RequestRecord* last,
     RequestRecord* destination, std::_Wrap_alloc<std::allocator<RequestRecord> >& allocator,
     std::_Nonscalar_ptr_iterator_tag)
 {
@@ -4134,28 +3970,28 @@ RequestRecord* std_Uninit_copy_11(RequestRecord* first, RequestRecord* last,
     }
     return destination;
 }
-}   // namespace ns_std_Uninit_copy_11
+}   // namespace ns_std_Uninit_copy_VCCS_Price_Nonscalar_ptr_iterator_tag
 
 // @f4 0x14268e2a0
-namespace ns_std_Uninit_move_26 {
+namespace ns_std_Uninit_move_Catalog_Item {
 extern "C" void bnet_VCCS_Catalog_Item_dtor(void*);
 
-namespace bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item {
+namespace bnet_VCCS_Catalog_Item_ctor_2 {
 struct Elem {
     uint8_t data[0x4bd8];
     Elem(const Elem& other);
     ~Elem() { bnet_VCCS_Catalog_Item_dtor(this); }
 };
-} // namespace bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item
+} // namespace bnet_VCCS_Catalog_Item_ctor_2
 
-bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item::Elem* std_Uninit_move_22(
-    bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item::Elem* first,
-    bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item::Elem* last,
-    bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item::Elem* dest) {
-    bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item::Elem* next = dest;
+bnet_VCCS_Catalog_Item_ctor_2::Elem* std_Uninit_move_Catalog_Item(
+    bnet_VCCS_Catalog_Item_ctor_2::Elem* first,
+    bnet_VCCS_Catalog_Item_ctor_2::Elem* last,
+    bnet_VCCS_Catalog_Item_ctor_2::Elem* dest) {
+    bnet_VCCS_Catalog_Item_ctor_2::Elem* next = dest;
     try {
         for (; first != last; ++dest, ++first) {
-            ::new (static_cast<void*>(dest)) bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item::Elem(*first);
+            ::new (static_cast<void*>(dest)) bnet_VCCS_Catalog_Item_ctor_2::Elem(*first);
         }
     } catch (...) {
         for (; next != dest; ++next) {
@@ -4167,84 +4003,84 @@ bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item::Elem* std_Uninit_move_22(
     }
     return dest;
 }
-}   // namespace ns_std_Uninit_move_26
+}   // namespace ns_std_Uninit_move_Catalog_Item
 
 // @f4 0x14268e300
-namespace ns_std_Uninitialized_copy_7 {
+namespace ns_std_Uninitialized_copy_AssociatedMedia {
 struct Tag
 {
 };
-void std_Uninit_copy_8(void* apA, void* apB, void* apC, void* apD, Tag aTag);
+void std_Uninit_copy_AssociatedMedia(void* apA, void* apB, void* apC, void* apD, Tag aTag);
 
-void std_Uninitialized_copy_7(void* apA, void* apB, void* apC, void* apD)
+void std_Uninitialized_copy_AssociatedMedia(void* apA, void* apB, void* apC, void* apD)
 {
 	Tag kTag;
-	std_Uninit_copy_8(apA, apB, apC, apD, kTag);
+	std_Uninit_copy_AssociatedMedia(apA, apB, apC, apD, kTag);
 }
-}   // namespace ns_std_Uninitialized_copy_7
+}   // namespace ns_std_Uninitialized_copy_AssociatedMedia
 
 // @f4 0x14268e320
-namespace ns_std_Uninitialized_copy_8 {
+namespace ns_std_Uninitialized_copy_Catalog {
 struct Tag
 {
 };
-void std_Uninit_copy_9(void* apA, void* apB, void* apC, void* apD, Tag aTag);
+void std_Uninit_copy_Catalog(void* apA, void* apB, void* apC, void* apD, Tag aTag);
 
-void std_Uninitialized_copy_8(void* apA, void* apB, void* apC, void* apD)
+void std_Uninitialized_copy_Catalog(void* apA, void* apB, void* apC, void* apD)
 {
 	Tag kTag;
-	std_Uninit_copy_9(apA, apB, apC, apD, kTag);
+	std_Uninit_copy_Catalog(apA, apB, apC, apD, kTag);
 }
-}   // namespace ns_std_Uninitialized_copy_8
+}   // namespace ns_std_Uninitialized_copy_Catalog
 
 // @f4 0x14268e340
-namespace ns_std_Uninitialized_copy_9 {
+namespace ns_std_Uninitialized_copy_Fulfillment {
 struct Tag
 {
 };
-void std_Uninit_copy_10(void* apA, void* apB, void* apC, void* apD, Tag aTag);
+void std_Uninit_copy_Fulfillment(void* apA, void* apB, void* apC, void* apD, Tag aTag);
 
-void std_Uninitialized_copy_9(void* apA, void* apB, void* apC, void* apD)
+void std_Uninitialized_copy_Fulfillment(void* apA, void* apB, void* apC, void* apD)
 {
 	Tag kTag;
-	std_Uninit_copy_10(apA, apB, apC, apD, kTag);
+	std_Uninit_copy_Fulfillment(apA, apB, apC, apD, kTag);
 }
-}   // namespace ns_std_Uninitialized_copy_9
+}   // namespace ns_std_Uninitialized_copy_Fulfillment
 
 // @f4 0x14268e360
-namespace ns_std_Uninitialized_copy_10 {
+namespace ns_std_Uninitialized_copy_bnet_VCCS_Price {
 struct Tag
 {
 };
-void std_Uninit_copy_11(void* apA, void* apB, void* apC, void* apD, Tag aTag);
+void std_Uninit_copy_VCCS_Price_Nonscalar_ptr_iterator_tag(void* apA, void* apB, void* apC, void* apD, Tag aTag);
 
-void std_Uninitialized_copy_10(void* apA, void* apB, void* apC, void* apD)
+void std_Uninitialized_copy_bnet_VCCS_Price(void* apA, void* apB, void* apC, void* apD)
 {
 	Tag kTag;
-	std_Uninit_copy_11(apA, apB, apC, apD, kTag);
+	std_Uninit_copy_VCCS_Price_Nonscalar_ptr_iterator_tag(apA, apB, apC, apD, kTag);
 }
-}   // namespace ns_std_Uninitialized_copy_10
+}   // namespace ns_std_Uninitialized_copy_bnet_VCCS_Price
 
 // @f4 0x14268e380
-namespace ns_std_Uninitialized_move_23 {
-// std_Uninitialized_move_17: passes its four arguments on to std_Uninit_move_22 with a null fifth argument and an empty tag object
+namespace ns_std_Uninitialized_move_Catalog_Item {
+// std_Uninitialized_move_Catalog_Item: passes its four arguments on to std_Uninit_move_Catalog_Item with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
 // src: reasoned (name unknown)
 
 struct Tag {
 };
 
-void std_Uninit_move_22(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+void std_Uninit_move_Catalog_Item(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_17(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_Catalog_Item(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     Tag tag;
-    std_Uninit_move_22(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_Catalog_Item(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
 }
-}   // namespace ns_std_Uninitialized_move_23
+}   // namespace ns_std_Uninitialized_move_Catalog_Item
 
 // @f4 0x14268e3c0
-namespace ns_std_Wrap_alloc_construct_11 {
+namespace ns_std_Wrap_alloc_construct_bnet_VCCS_AssociatedMedia {
 // addr: 0x1426d1710
 // src: reasoned
 
@@ -4253,14 +4089,14 @@ struct S_bnet_VCCS_AssociatedMedia_ctor
     S_bnet_VCCS_AssociatedMedia_ctor(const S_bnet_VCCS_AssociatedMedia_ctor& other);
 };
 
-void std_Wrap_alloc_construct_11(void* unused, S_bnet_VCCS_AssociatedMedia_ctor* ptr, const S_bnet_VCCS_AssociatedMedia_ctor& val)
+void std_Wrap_alloc_construct_bnet_VCCS_AssociatedMedia(void* unused, S_bnet_VCCS_AssociatedMedia_ctor* ptr, const S_bnet_VCCS_AssociatedMedia_ctor& val)
 {
     ::new (ptr) S_bnet_VCCS_AssociatedMedia_ctor(val);
 }
-}   // namespace ns_std_Wrap_alloc_construct_11
+}   // namespace ns_std_Wrap_alloc_construct_bnet_VCCS_AssociatedMedia
 
 // @f4 0x14268e3f0
-namespace ns_std_allocator_traits_construct_14 {
+namespace ns_std_allocator_traits_construct_bnet_VCCS_AssociatedMedia {
 // addr: 0x1426d1710
 // src: reasoned
 
@@ -4269,14 +4105,14 @@ struct S_bnet_VCCS_AssociatedMedia_ctor
     S_bnet_VCCS_AssociatedMedia_ctor(const S_bnet_VCCS_AssociatedMedia_ctor& other);
 };
 
-void std_allocator_traits_construct_14(void* unused, S_bnet_VCCS_AssociatedMedia_ctor* ptr, const S_bnet_VCCS_AssociatedMedia_ctor& val)
+void std_allocator_traits_construct_bnet_VCCS_AssociatedMedia(void* unused, S_bnet_VCCS_AssociatedMedia_ctor* ptr, const S_bnet_VCCS_AssociatedMedia_ctor& val)
 {
     ::new (ptr) S_bnet_VCCS_AssociatedMedia_ctor(val);
 }
-}   // namespace ns_std_allocator_traits_construct_14
+}   // namespace ns_std_allocator_traits_construct_bnet_VCCS_AssociatedMedia
 
 // @f4 0x14268e420
-namespace ns_std_Wrap_alloc_construct_12 {
+namespace ns_std_Wrap_alloc_construct_bnet_VCCS_Catalog {
 // src: PC_PDB_2019 0x14268e420 (a std allocator construct<T> instantiation that copy-constructs in place; the PDB gives each one's exact name)
 void bnet_VCCS_Catalog_LocalizationData_FieldData_ctor(void *destination, const void *source);
 
@@ -4285,15 +4121,15 @@ struct Element {
     Element(const Element &other) { bnet_VCCS_Catalog_LocalizationData_FieldData_ctor(this, &other); }
 };
 
-void std_Wrap_alloc_construct_12(void *allocator, Element *where, const Element &value)
+void std_Wrap_alloc_construct_bnet_VCCS_Catalog(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
     ::new (static_cast<void *>(where)) Element(value);
 }
-}   // namespace ns_std_Wrap_alloc_construct_12
+}   // namespace ns_std_Wrap_alloc_construct_bnet_VCCS_Catalog
 
 // @f4 0x14268e450
-namespace ns_std_allocator_traits_construct_15 {
+namespace ns_std_allocator_traits_construct_bnet_VCCS_Catalog {
 // src: PC_PDB_2019 0x14268e450 (a std allocator construct<T> instantiation that copy-constructs in place; the PDB gives each one's exact name)
 void bnet_VCCS_Catalog_LocalizationData_FieldData_ctor(void *destination, const void *source);
 
@@ -4302,49 +4138,49 @@ struct Element {
     Element(const Element &other) { bnet_VCCS_Catalog_LocalizationData_FieldData_ctor(this, &other); }
 };
 
-void std_allocator_traits_construct_15(void *allocator, Element *where, const Element &value)
+void std_allocator_traits_construct_bnet_VCCS_Catalog(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
     ::new (static_cast<void *>(where)) Element(value);
 }
-}   // namespace ns_std_allocator_traits_construct_15
+}   // namespace ns_std_allocator_traits_construct_bnet_VCCS_Catalog
 
 // @f4 0x14268e480
-namespace ns_std_Wrap_alloc_construct_bnet_VCCS_Catalog_Item_bnet_VCCS_Catalog_Item {
+namespace ns_std_Wrap_alloc_construct_Catalog_Item {
 // src: PC_PDB_2019 0x14268e480 (a std allocator construct<T> instantiation that copy-constructs in place; the PDB gives each one's exact name)
-void bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item(void *destination, const void *source);
+void bnet_VCCS_Catalog_Item_ctor_2(void *destination, const void *source);
 
 struct Element {
     char storage[1];
-    Element(const Element &other) { bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item(this, &other); }
+    Element(const Element &other) { bnet_VCCS_Catalog_Item_ctor_2(this, &other); }
 };
 
-void std_Wrap_alloc_construct_bnet_VCCS_Catalog_Item_bnet_VCCS_Catalog_Item(void *allocator, Element *where, const Element &value)
+void std_Wrap_alloc_construct_Catalog_Item(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
     ::new (static_cast<void *>(where)) Element(value);
 }
-}   // namespace ns_std_Wrap_alloc_construct_bnet_VCCS_Catalog_Item_bnet_VCCS_Catalog_Item
+}   // namespace ns_std_Wrap_alloc_construct_Catalog_Item
 
 // @f4 0x14268e4b0
-namespace ns_std_allocator_traits_construct_16 {
+namespace ns_std_allocator_traits_construct_Catalog_Item {
 // src: PC_PDB_2019 0x14268e4b0 (a std allocator construct<T> instantiation that copy-constructs in place; the PDB gives each one's exact name)
-void bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item(void *destination, const void *source);
+void bnet_VCCS_Catalog_Item_ctor_2(void *destination, const void *source);
 
 struct Element {
     char storage[1];
-    Element(const Element &other) { bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item(this, &other); }
+    Element(const Element &other) { bnet_VCCS_Catalog_Item_ctor_2(this, &other); }
 };
 
-void std_allocator_traits_construct_16(void *allocator, Element *where, const Element &value)
+void std_allocator_traits_construct_Catalog_Item(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
     ::new (static_cast<void *>(where)) Element(value);
 }
-}   // namespace ns_std_allocator_traits_construct_16
+}   // namespace ns_std_allocator_traits_construct_Catalog_Item
 
 // @f4 0x14268e4e0
-namespace ns_std_Wrap_alloc_construct_13 {
+namespace ns_std_Wrap_alloc_construct_bnet_VCCS_Fulfillment {
 class Element_bnet_VCCS_Fulfillment_Item_ctor
 {
 public:
@@ -4355,17 +4191,17 @@ public:
 class Allocator
 {
 public:
-    void std_Wrap_alloc_construct_13(Element_bnet_VCCS_Fulfillment_Item_ctor* ptr, const Element_bnet_VCCS_Fulfillment_Item_ctor& value);
+    void std_Wrap_alloc_construct_bnet_VCCS_Fulfillment(Element_bnet_VCCS_Fulfillment_Item_ctor* ptr, const Element_bnet_VCCS_Fulfillment_Item_ctor& value);
 };
 
-void Allocator::std_Wrap_alloc_construct_13(Element_bnet_VCCS_Fulfillment_Item_ctor* ptr, const Element_bnet_VCCS_Fulfillment_Item_ctor& value)
+void Allocator::std_Wrap_alloc_construct_bnet_VCCS_Fulfillment(Element_bnet_VCCS_Fulfillment_Item_ctor* ptr, const Element_bnet_VCCS_Fulfillment_Item_ctor& value)
 {
     ::new ((void*)ptr) Element_bnet_VCCS_Fulfillment_Item_ctor(value);
 }
-}   // namespace ns_std_Wrap_alloc_construct_13
+}   // namespace ns_std_Wrap_alloc_construct_bnet_VCCS_Fulfillment
 
 // @f4 0x14268e510
-namespace ns_std_allocator_traits_construct_17 {
+namespace ns_std_allocator_traits_construct_bnet_VCCS_Fulfillment {
 // src: PC_PDB_2019 0x14268e510 (a std allocator construct<T> instantiation that copy-constructs in place; the PDB gives each one's exact name)
 void bnet_VCCS_Fulfillment_Item_ctor(void *destination, const void *source);
 
@@ -4374,49 +4210,49 @@ struct Element {
     Element(const Element &other) { bnet_VCCS_Fulfillment_Item_ctor(this, &other); }
 };
 
-void std_allocator_traits_construct_17(void *allocator, Element *where, const Element &value)
+void std_allocator_traits_construct_bnet_VCCS_Fulfillment(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
     ::new (static_cast<void *>(where)) Element(value);
 }
-}   // namespace ns_std_allocator_traits_construct_17
+}   // namespace ns_std_allocator_traits_construct_bnet_VCCS_Fulfillment
 
 // @f4 0x14268e540
-namespace ns_std_Wrap_alloc_construct_14 {
+namespace ns_std_Wrap_alloc_construct_bnet_VCCS_Price {
 // src: PC_PDB_2019 0x14268e540 (a std allocator construct<T> instantiation that copy-constructs in place; the PDB gives each one's exact name)
-void bnet_VCCS_Price_ctor_bnet_VCCS_Price(void *destination, const void *source);
+void bnet_VCCS_Price_ctor(void *destination, const void *source);
 
 struct Element {
     char storage[1];
-    Element(const Element &other) { bnet_VCCS_Price_ctor_bnet_VCCS_Price(this, &other); }
+    Element(const Element &other) { bnet_VCCS_Price_ctor(this, &other); }
 };
 
-void std_Wrap_alloc_construct_14(void *allocator, Element *where, const Element &value)
+void std_Wrap_alloc_construct_bnet_VCCS_Price(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
     ::new (static_cast<void *>(where)) Element(value);
 }
-}   // namespace ns_std_Wrap_alloc_construct_14
+}   // namespace ns_std_Wrap_alloc_construct_bnet_VCCS_Price
 
 // @f4 0x14268e570
-namespace ns_std_allocator_traits_construct_18 {
-class Elem_bnet_VCCS_Price_ctor_bnet_VCCS_Price
+namespace ns_std_allocator_traits_construct_bnet_VCCS_Price {
+class Elem_bnet_VCCS_Price_ctor
 {
 public:
-    Elem_bnet_VCCS_Price_ctor_bnet_VCCS_Price(const Elem_bnet_VCCS_Price_ctor_bnet_VCCS_Price& other);
+    Elem_bnet_VCCS_Price_ctor(const Elem_bnet_VCCS_Price_ctor& other);
     static void* operator new(size_t, void* p) { return p; }
     static void operator delete(void*, void*) {}
     char data[0x710];
 };
 
-void std_allocator_traits_construct_18(void* unused, Elem_bnet_VCCS_Price_ctor_bnet_VCCS_Price* dest, const Elem_bnet_VCCS_Price_ctor_bnet_VCCS_Price& src)
+void std_allocator_traits_construct_bnet_VCCS_Price(void* unused, Elem_bnet_VCCS_Price_ctor* dest, const Elem_bnet_VCCS_Price_ctor& src)
 {
-    new ((void*)dest) Elem_bnet_VCCS_Price_ctor_bnet_VCCS_Price(src);
+    new ((void*)dest) Elem_bnet_VCCS_Price_ctor(src);
 }
-}   // namespace ns_std_allocator_traits_construct_18
+}   // namespace ns_std_allocator_traits_construct_bnet_VCCS_Price
 
 // @f4 0x14268f880
-namespace ns_std_vector_dtor_21 {
+namespace ns_std_vector_dtor_Catalog_Item {
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void*);
 
 struct Elem {
@@ -4428,13 +4264,13 @@ struct Vec {
     Elem* last;
     Elem* end;
 
-    void std_vector_dtor_21();
+    void std_vector_dtor_Catalog_Item();
 };
 
 void bnet_VCCS_Catalog_Item_dtor(Elem* p);
 
 // src: reasoned name (destroy and free element range)
-void Vec::std_vector_dtor_21() {
+void Vec::std_vector_dtor_Catalog_Item() {
     Elem* p = first;
     if (p) {
         for (Elem* q = last; p != q; ++p) {
@@ -4448,10 +4284,10 @@ void Vec::std_vector_dtor_21() {
         end = 0;
     }
 }
-}   // namespace ns_std_vector_dtor_21
+}   // namespace ns_std_vector_dtor_Catalog_Item
 
 // @f4 0x142690050
-namespace ns_std_vector_operator_assign_3 {
+namespace ns_std_vector_operator_assign_AssociatedMedia {
 // src: PDB 1.10.155
 namespace bnet {
 namespace VCCS {
@@ -4487,41 +4323,41 @@ typedef std::vector<Media, MediaAllocator> MediaVector;
 
 extern "C" {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr);
-void std_vector_Destroy_bnet_VCCS_AssociatedMedia_bnet_VCCS_AssociatedMedia(MediaVector* self, Media* first, Media* last);
-void std_vector_Tidy_8(MediaVector* self);
+void std_vector_Destroy_AssociatedMedia(MediaVector* self, Media* first, Media* last);
+void std_vector_Tidy_AssociatedMedia(MediaVector* self);
 Media* std_Copy_impl_bnet_VCCS_AssociatedMedia_bnet_VCCS_AssociatedMedia(Media* first, Media* last, Media* dst, MediaAllocator tag) throw(...);
-Media* std_Uninit_copy_8(Media* first, Media* last, Media* dst, MediaAllocator* alloc, MediaAllocator tag) throw(...);
-bool std_vector_Buy(MediaVector* self, size_t count) throw(...);
+Media* std_Uninit_copy_AssociatedMedia(Media* first, Media* last, Media* dst, MediaAllocator* alloc, MediaAllocator tag) throw(...);
+bool std_vector_Buy_AssociatedMedia(MediaVector* self, size_t count) throw(...);
 }
 
 // src: PDB 1.10.155
 MediaVector& MediaVector::operator=(const MediaVector& rhs) {
     if (this != &rhs) {
         if (rhs.first == rhs.last) {
-            std_vector_Destroy_bnet_VCCS_AssociatedMedia_bnet_VCCS_AssociatedMedia(this, first, last);
+            std_vector_Destroy_AssociatedMedia(this, first, last);
             last = first;
         } else if (static_cast<size_t>(rhs.last - rhs.first) <= static_cast<size_t>(last - first)) {
             MediaAllocator tag;
             Media* copyEnd = std_Copy_impl_bnet_VCCS_AssociatedMedia_bnet_VCCS_AssociatedMedia(rhs.first, rhs.last, first, tag);
-            std_vector_Destroy_bnet_VCCS_AssociatedMedia_bnet_VCCS_AssociatedMedia(this, copyEnd, last);
+            std_vector_Destroy_AssociatedMedia(this, copyEnd, last);
             last = first + (rhs.last - rhs.first);
         } else if (static_cast<size_t>(rhs.last - rhs.first) <= static_cast<size_t>(end - first)) {
             MediaAllocator tag;
             Media* mid = rhs.first + (last - first);
             std_Copy_impl_bnet_VCCS_AssociatedMedia_bnet_VCCS_AssociatedMedia(rhs.first, mid, first, tag);
-            last = std_Uninit_copy_8(mid, rhs.last, last, &tag, tag);
+            last = std_Uninit_copy_AssociatedMedia(mid, rhs.last, last, &tag, tag);
         } else {
             if (first) {
-                std_vector_Destroy_bnet_VCCS_AssociatedMedia_bnet_VCCS_AssociatedMedia(this, first, last);
+                std_vector_Destroy_AssociatedMedia(this, first, last);
                 bnet_impl_detail_ToValue_ctor_helper(first);
             }
-            if (std_vector_Buy(this, static_cast<size_t>(rhs.last - rhs.first))) {
+            if (std_vector_Buy_AssociatedMedia(this, static_cast<size_t>(rhs.last - rhs.first))) {
                 try {
                     MediaAllocator tag;
                     MediaAllocator alloc;
-                    last = std_Uninit_copy_8(rhs.first, rhs.last, first, &alloc, tag);
+                    last = std_Uninit_copy_AssociatedMedia(rhs.first, rhs.last, first, &alloc, tag);
                 } catch (...) {
-                    std_vector_Tidy_8(this);
+                    std_vector_Tidy_AssociatedMedia(this);
                     throw;
                 }
             }
@@ -4529,10 +4365,10 @@ MediaVector& MediaVector::operator=(const MediaVector& rhs) {
     }
     return *this;
 }
-}   // namespace ns_std_vector_operator_assign_3
+}   // namespace ns_std_vector_operator_assign_AssociatedMedia
 
 // @f4 0x142690220
-namespace ns_std_vector_operator_assign_4 {
+namespace ns_std_vector_operator_assign_Catalog {
 // std::vector<char,bnet::_impl::StdAllocator<char> >, the dynamic tail of a FixedString.  // src: PDB 1.10.155
 struct LocalizationCharVector
 {
@@ -4580,19 +4416,19 @@ struct LocalizationNonScalarTag
 class LocalizationFieldDataVector;
 
 // std::vector<FieldData>::_Destroy, the destructor of a range of elements.
-void std_vector_Destroy_6(LocalizationFieldDataVector* apVector, LocalizationFieldData* apFirst,
+void std_vector_Destroy_LocalizationData(LocalizationFieldDataVector* apVector, LocalizationFieldData* apFirst,
                    LocalizationFieldData* apLast);
 // std::_Copy_impl<FieldData*, FieldData*>: assignment copy over elements that already exist.
 LocalizationFieldData* std_Copy_impl(LocalizationFieldData* apFirst, LocalizationFieldData* apLast,
                                      LocalizationFieldData* apDest, LocalizationNonScalarTag aTag);
 // std::_Uninit_copy<FieldData*, FieldData*, StdAllocator>: copy construction of new elements.
-LocalizationFieldData* std_Uninit_copy_9(LocalizationFieldData* apFirst, LocalizationFieldData* apLast,
+LocalizationFieldData* std_Uninit_copy_Catalog(LocalizationFieldData* apFirst, LocalizationFieldData* apLast,
                                      LocalizationFieldData* apDest, LocalizationFieldDataAllocator& arAllocator,
                                      LocalizationNonScalarTag aTag);
 // std::vector<FieldData>::_Buy: takes storage for the given number of elements.
-bool std_vector_Buy_2(LocalizationFieldDataVector* apVector, unsigned __int64 auiCapacity);
+bool std_vector_Buy_Catalog(LocalizationFieldDataVector* apVector, unsigned __int64 auiCapacity);
 // std::vector<FieldData>::_Tidy: releases the elements and their storage.
-void std_vector_Tidy_20(LocalizationFieldDataVector* apVector);
+void std_vector_Tidy_LocalizationData(LocalizationFieldDataVector* apVector);
 
 // bnet's own deallocator, called with the block to release.
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* apBlock);
@@ -4626,40 +4462,40 @@ LocalizationFieldDataVector& LocalizationFieldDataVector::operator=(const Locali
     pointer pSourceEnd = arRight._Mylast;
     if (pSourceBegin == pSourceEnd)
     {   // nothing to copy: drop the elements, keep the storage
-        std_vector_Destroy_6(this, _Myfirst, _Mylast);
+        std_vector_Destroy_LocalizationData(this, _Myfirst, _Mylast);
         _Mylast = _Myfirst;
     }
     else if (arRight.size() <= size())
     {   // enough elements in place: assign over them, then destroy the tail
         pointer pCopied = std_Copy_impl(arRight._Myfirst, arRight._Mylast, _Myfirst, LocalizationNonScalarTag());
-        std_vector_Destroy_6(this, pCopied, _Mylast);
+        std_vector_Destroy_LocalizationData(this, pCopied, _Mylast);
         _Mylast = _Myfirst + arRight.size();
     }
     else if (arRight.size() <= capacity())
     {   // the storage is long enough: assign over the elements in place, build the rest at the end
         pointer pMiddle = arRight._Myfirst + size();
         std_Copy_impl(arRight._Myfirst, pMiddle, _Myfirst, LocalizationNonScalarTag());
-        _Mylast = std_Uninit_copy_9(pMiddle, arRight._Mylast, _Mylast, LocalizationFieldDataAllocator(),
+        _Mylast = std_Uninit_copy_Catalog(pMiddle, arRight._Mylast, _Mylast, LocalizationFieldDataAllocator(),
                                 LocalizationNonScalarTag());
     }
     else
     {   // too long for the storage: give the old block back, take a new one and build every element in it
         if (_Myfirst != 0)
         {
-            std_vector_Destroy_6(this, _Myfirst, _Mylast);
+            std_vector_Destroy_LocalizationData(this, _Myfirst, _Mylast);
             bnet_impl_detail_ToValue_ctor_helper(_Myfirst);
         }
 
-        if (std_vector_Buy_2(this, arRight.size()))
+        if (std_vector_Buy_Catalog(this, arRight.size()))
         {
             try
             {
-                _Mylast = std_Uninit_copy_9(arRight._Myfirst, arRight._Mylast, _Myfirst,
+                _Mylast = std_Uninit_copy_Catalog(arRight._Myfirst, arRight._Mylast, _Myfirst,
                                         LocalizationFieldDataAllocator(), LocalizationNonScalarTag());
             }
             catch (...)
             {   // an element could not be built: give the new storage back
-                std_vector_Tidy_20(this);
+                std_vector_Tidy_LocalizationData(this);
                 throw;
             }
         }
@@ -4667,10 +4503,10 @@ LocalizationFieldDataVector& LocalizationFieldDataVector::operator=(const Locali
 
     return *this;
 }
-}   // namespace ns_std_vector_operator_assign_4
+}   // namespace ns_std_vector_operator_assign_Catalog
 
 // @f4 0x1426903f0
-namespace ns_std_vector_operator_assign_5 {
+namespace ns_std_vector_operator_assign_Fulfillment {
 // src: PDB 1.10.155
 namespace bnet {
     namespace VCCS {
@@ -4709,41 +4545,41 @@ typedef std::vector<Item, ItemAllocator> ItemVector;
 
 extern "C" {
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr);
-    void std_vector_Destroy_bnet_VCCS_Fulfillment_Item_bnet_VCCS_Fulfillment_Item(ItemVector* self, Item* first, Item* last);
-    void std_vector_Tidy_21(ItemVector* self);
+    void std_vector_Destroy_Fulfillment(ItemVector* self, Item* first, Item* last);
+    void std_vector_Tidy_Fulfillment(ItemVector* self);
     Item* std_Copy_impl_bnet_VCCS_Fulfillment_Item_bnet_VCCS_Fulfillment_Item(Item* first, Item* last, Item* dst, ItemAllocator tag);
-    Item* std_Uninit_copy_10(Item* first, Item* last, Item* dst, ItemAllocator* alloc, ItemAllocator tag);
-    bool std_vector_Buy_3(ItemVector* self, size_t count);
+    Item* std_Uninit_copy_Fulfillment(Item* first, Item* last, Item* dst, ItemAllocator* alloc, ItemAllocator tag);
+    bool std_vector_Buy_Fulfillment(ItemVector* self, size_t count);
 }
 
 // src: PDB 1.10.155
 ItemVector& ItemVector::operator=(const ItemVector& rhs) {
     if (this != &rhs) {
         if (rhs.first == rhs.last) {
-            std_vector_Destroy_bnet_VCCS_Fulfillment_Item_bnet_VCCS_Fulfillment_Item(this, first, last);
+            std_vector_Destroy_Fulfillment(this, first, last);
             last = first;
         } else if (static_cast<size_t>(rhs.last - rhs.first) <= static_cast<size_t>(last - first)) {
             ItemAllocator tag;
             Item* copyEnd = std_Copy_impl_bnet_VCCS_Fulfillment_Item_bnet_VCCS_Fulfillment_Item(rhs.first, rhs.last, first, tag);
-            std_vector_Destroy_bnet_VCCS_Fulfillment_Item_bnet_VCCS_Fulfillment_Item(this, copyEnd, last);
+            std_vector_Destroy_Fulfillment(this, copyEnd, last);
             last = first + (rhs.last - rhs.first);
         } else if (static_cast<size_t>(rhs.last - rhs.first) <= static_cast<size_t>(end - first)) {
             ItemAllocator tag;
             Item* mid = rhs.first + (last - first);
             std_Copy_impl_bnet_VCCS_Fulfillment_Item_bnet_VCCS_Fulfillment_Item(rhs.first, mid, first, tag);
-            last = std_Uninit_copy_10(mid, rhs.last, last, &tag, tag);
+            last = std_Uninit_copy_Fulfillment(mid, rhs.last, last, &tag, tag);
         } else {
             if (first) {
-                std_vector_Destroy_bnet_VCCS_Fulfillment_Item_bnet_VCCS_Fulfillment_Item(this, first, last);
+                std_vector_Destroy_Fulfillment(this, first, last);
                 bnet_impl_detail_ToValue_ctor_helper(first);
             }
-            if (std_vector_Buy_3(this, static_cast<size_t>(rhs.last - rhs.first))) {
+            if (std_vector_Buy_Fulfillment(this, static_cast<size_t>(rhs.last - rhs.first))) {
                 try {
                     ItemAllocator tag;
                     ItemAllocator allocator;
-                    last = std_Uninit_copy_10(rhs.first, rhs.last, first, &allocator, tag);
+                    last = std_Uninit_copy_Fulfillment(rhs.first, rhs.last, first, &allocator, tag);
                 } catch (...) {
-                    std_vector_Tidy_21(this);
+                    std_vector_Tidy_Fulfillment(this);
                     throw;
                 }
             }
@@ -4751,10 +4587,10 @@ ItemVector& ItemVector::operator=(const ItemVector& rhs) {
     }
     return *this;
 }
-}   // namespace ns_std_vector_operator_assign_5
+}   // namespace ns_std_vector_operator_assign_Fulfillment
 
 // @f4 0x1426905c0
-namespace ns_std_vector_operator_assign_6 {
+namespace ns_std_vector_operator_assign_VCCS_Price {
 // src: PDB 1.10.155
 namespace bnet {
     class VCCS {
@@ -4790,7 +4626,7 @@ extern "C" {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr);
 void std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_VCCS_Price(Price* first, Price* last, PriceAllocator* alloc, PriceAllocator tag);
 Price* std_Copy_impl_bnet_VCCS_Price_bnet_VCCS_Price(Price* first, Price* last, Price* dst, PriceAllocator tag);
-Price* std_Uninit_copy_11(Price* first, Price* last, Price* dst, PriceAllocator* alloc, PriceAllocator tag);
+Price* std_Uninit_copy_VCCS_Price_Nonscalar_ptr_iterator_tag(Price* first, Price* last, Price* dst, PriceAllocator* alloc, PriceAllocator tag);
 void std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_Tidy(PriceVector* self);
 bool std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_Buy(PriceVector* self, size_t count);
 }
@@ -4811,7 +4647,7 @@ PriceVector& PriceVector::operator=(const PriceVector& rhs) {
             PriceAllocator alloc;
             Price* mid = rhs.first + (last - first);
             std_Copy_impl_bnet_VCCS_Price_bnet_VCCS_Price(rhs.first, mid, first, alloc);
-            last = std_Uninit_copy_11(mid, rhs.last, last, &alloc, alloc);
+            last = std_Uninit_copy_VCCS_Price_Nonscalar_ptr_iterator_tag(mid, rhs.last, last, &alloc, alloc);
         } else {
             if (first) {
                 PriceAllocator alloc;
@@ -4823,7 +4659,7 @@ PriceVector& PriceVector::operator=(const PriceVector& rhs) {
                 try {
                     PriceAllocator alloc;
                     PriceAllocator rangeAlloc;
-                    last = std_Uninit_copy_11(rhs.first, rhs.last, first, &rangeAlloc, alloc);
+                    last = std_Uninit_copy_VCCS_Price_Nonscalar_ptr_iterator_tag(rhs.first, rhs.last, first, &rangeAlloc, alloc);
                 } catch (...) {
                     std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_Tidy(this);
                     throw;
@@ -4833,10 +4669,10 @@ PriceVector& PriceVector::operator=(const PriceVector& rhs) {
     }
     return *this;
 }
-}   // namespace ns_std_vector_operator_assign_6
+}   // namespace ns_std_vector_operator_assign_VCCS_Price
 
 // @f4 0x142691a10
-namespace ns_std_vector_Buy {
+namespace ns_std_vector_Buy_AssociatedMedia {
 // Reports a vector length over the allocator's maximum; lives in msvcp110.dll.
 namespace std {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xlength_error(char const *);
@@ -4856,15 +4692,15 @@ struct AssociatedMediaVector {
 	pointer _Myend;		// end of allocated storage
 
 	// std::vector<bnet::VCCS::AssociatedMedia, bnet::_impl::StdAllocator<bnet::VCCS::AssociatedMedia> >::_Buy  // src: PDB 1.10.155
-	bool std_vector_Buy(unsigned __int64 _Capacity);
+	bool std_vector_Buy_AssociatedMedia(unsigned __int64 _Capacity);
 };
 
-extern const char string_117[];	// "vector<T> too long"
+extern const char str_vector_T_too_long[];	// "vector<T> too long"
 extern unsigned __int64 bnet_impl_Memory_s_allocator;	// bnet allocator hook, called with the byte count
 
 typedef void* (*AllocateFn)(unsigned __int64);
 
-bool AssociatedMediaVector::std_vector_Buy(unsigned __int64 _Capacity)
+bool AssociatedMediaVector::std_vector_Buy_AssociatedMedia(unsigned __int64 _Capacity)
 {	// allocate array with _Capacity elements
 	this->_Myfirst = pointer();
 	this->_Mylast = pointer();
@@ -4873,7 +4709,7 @@ bool AssociatedMediaVector::std_vector_Buy(unsigned __int64 _Capacity)
 	if (_Capacity == 0)
 		return (false);
 	else if (((unsigned __int64)-1) / sizeof(AssociatedMedia) < _Capacity)
-		std::_Xlength_error(string_117);
+		std::_Xlength_error(str_vector_T_too_long);
 	else
 	{	// nonempty array, allocate storage
 		this->_Myfirst = (pointer)((AllocateFn)bnet_impl_Memory_s_allocator)(_Capacity * sizeof(AssociatedMedia));
@@ -4882,22 +4718,22 @@ bool AssociatedMediaVector::std_vector_Buy(unsigned __int64 _Capacity)
 	}
 	return (true);
 }
-}   // namespace ns_std_vector_Buy
+}   // namespace ns_std_vector_Buy_AssociatedMedia
 
 // @f4 0x142691a80
-namespace ns_std_vector_Buy_2 {
+namespace ns_std_vector_Buy_Catalog {
 extern uint64_t (*bnet_impl_Memory_s_allocator)(uint64_t);
 
-extern unsigned char string_117[];
+extern unsigned char str_vector_T_too_long[];
 
-bool std_vector_Buy_2(uint64_t arg1, uint64_t arg2)
+bool std_vector_Buy_Catalog(uint64_t arg1, uint64_t arg2)
 {
     *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
     if (!(arg2 == 0)) {
         if (!(arg2 <= 0xa0a0a0a0a0a0a0ULL)) {
-            std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>(string_117)));
+            std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>(str_vector_T_too_long)));
         }
         const uint64_t callResult1 = bnet_impl_Memory_s_allocator((arg2 * 0x198));
         *reinterpret_cast<uint64_t*>(arg1) = callResult1;
@@ -4907,10 +4743,10 @@ bool std_vector_Buy_2(uint64_t arg1, uint64_t arg2)
     }
     return static_cast<bool>(0);
 }
-}   // namespace ns_std_vector_Buy_2
+}   // namespace ns_std_vector_Buy_Catalog
 
 // @f4 0x142691af0
-namespace ns_std_vector_Buy_3 {
+namespace ns_std_vector_Buy_Fulfillment {
 struct VectorElement
 {
     unsigned char storage[0x298];
@@ -4924,10 +4760,10 @@ struct ElementVector
     VectorElement* last;
     VectorElement* limit;
 
-    bool std_vector_Buy_3(size_t count);
+    bool std_vector_Buy_Fulfillment(size_t count);
 };
 
-bool ElementVector::std_vector_Buy_3(size_t count)
+bool ElementVector::std_vector_Buy_Fulfillment(size_t count)
 {
     first = 0;
     last = 0;
@@ -4946,13 +4782,13 @@ bool ElementVector::std_vector_Buy_3(size_t count)
     limit = reinterpret_cast<VectorElement*>(storage + bytes);
     return true;
 }
-}   // namespace ns_std_vector_Buy_3
+}   // namespace ns_std_vector_Buy_Fulfillment
 
 // @f4 0x142691b60
 namespace ns_std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_Buy {
 extern "C" void* imp_Xlength_error_std_YAXPEBD_Z;
 extern "C" void* bnet_impl_Memory_s_allocator;
-extern "C" char string_117[];
+extern "C" char str_vector_T_too_long[];
 
 struct Vec {
     void* begin;
@@ -4969,7 +4805,7 @@ extern "C" bool std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Pric
         return false;
     }
     if (count > 0x243f6f0243f6f0ULL) {
-        reinterpret_cast<void(*)(const char*)>(imp_Xlength_error_std_YAXPEBD_Z)(string_117);
+        reinterpret_cast<void(*)(const char*)>(imp_Xlength_error_std_YAXPEBD_Z)(str_vector_T_too_long);
         __debugbreak();
     }
     uint64_t bytes = count * 0x710;
@@ -4982,7 +4818,7 @@ extern "C" bool std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Pric
 }   // namespace ns_std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_Buy
 
 // @f4 0x142691c20
-namespace ns_std_vector_Destroy_bnet_VCCS_Catalog_Item_bnet_VCCS_Catalog_Item {
+namespace ns_std_vector_Destroy_Catalog_Item {
 struct Element {
     char data[0x4bd8];
 };
@@ -4997,16 +4833,16 @@ inline void Destroy(Element* element)
 }
 
 // Destroys the elements of [first, last).
-void std_vector_Destroy_bnet_VCCS_Catalog_Item_bnet_VCCS_Catalog_Item(void* allocator, Element* first, Element* last)
+void std_vector_Destroy_Catalog_Item(void* allocator, Element* first, Element* last)
 {
     for (; first != last; ++first) {
         Destroy(first);
     }
 }
-}   // namespace ns_std_vector_Destroy_bnet_VCCS_Catalog_Item_bnet_VCCS_Catalog_Item
+}   // namespace ns_std_vector_Destroy_Catalog_Item
 
 // @f4 0x142691c70
-namespace ns_std_vector_Grow_to_14 {
+namespace ns_std_vector_Grow_to_Catalog_Item {
 // bnet::VCCS::Catalog::Item storage, 19416 bytes per element.  // src: PDB 1.10.155
 struct CatalogItem
 {
@@ -5023,7 +4859,7 @@ struct CatalogVector
 
 // Grow the vector's capacity by 50%, or to the requested count, whichever is
 // larger.  std::vector<CatalogItem>::_Grow_to  // src: PDB 1.10.155
-size_t std_vector_Grow_to_14(CatalogVector* vec, size_t requested)
+size_t std_vector_Grow_to_Catalog_Item(CatalogVector* vec, size_t requested)
 {
     size_t capacity = (size_t)(vec->endOfStorage - vec->first);
     const size_t maxCapacity = (size_t)-1 / sizeof(CatalogItem);
@@ -5032,27 +4868,27 @@ size_t std_vector_Grow_to_14(CatalogVector* vec, size_t requested)
         capacity = requested;
     return capacity;
 }
-}   // namespace ns_std_vector_Grow_to_14
+}   // namespace ns_std_vector_Grow_to_Catalog_Item
 
 // @f4 0x142691cd0
-namespace ns_std_vector_Inside_bnet_VCCS_Catalog_Item {
+namespace ns_std_vector_Inside_Catalog_Item {
 struct Obj {
     unsigned __int64 m_start;
     unsigned __int64 m_end;
 };
-bool std_vector_Inside_bnet_VCCS_Catalog_Item(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
-}   // namespace ns_std_vector_Inside_bnet_VCCS_Catalog_Item
+bool std_vector_Inside_Catalog_Item(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
+}   // namespace ns_std_vector_Inside_Catalog_Item
 
 // @f4 0x142691cf0
-namespace ns_std_vector_Orphan_range_bnet_VCCS_Catalog_Item_bnet_VCCS_Catalog_Item {
+namespace ns_std_vector_Orphan_range_Catalog_Item {
 // Does nothing (an empty override or callback).
-void std_vector_Orphan_range_bnet_VCCS_Catalog_Item_bnet_VCCS_Catalog_Item()
+void std_vector_Orphan_range_Catalog_Item()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_bnet_VCCS_Catalog_Item_bnet_VCCS_Catalog_Item
+}   // namespace ns_std_vector_Orphan_range_Catalog_Item
 
 // @f4 0x142691d00
-namespace ns_std_vector_Reallocate_19 {
+namespace ns_std_vector_Reallocate_Catalog_Item {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
@@ -5066,22 +4902,22 @@ typedef Elem Element;
 static_assert(sizeof(Element) == 0x4bd8, "object stride");
 struct ElementAllocator {};
 struct MoveTag {};
-Element* std_Uninit_move_22(Element* first, Element* last,
+Element* std_Uninit_move_Catalog_Item(Element* first, Element* last,
     Element* destination, ElementAllocator& alloc, Element*, MoveTag);
 
 inline Element* MoveRange(Element* begin, Element* end, Element* out) {
     ElementAllocator alloc;
     MoveTag tag;
-    return std_Uninit_move_22(begin, end, out, alloc, nullptr, tag);
+    return std_Uninit_move_Catalog_Item(begin, end, out, alloc, nullptr, tag);
 }
 struct Vector {
     Element* first;
     Element* last;
     Element* limit;
-    void std_vector_Reallocate_19(size_t count);
+    void std_vector_Reallocate_Catalog_Item(size_t count);
 };
 // src: the range move and element destruction in this target establish the element stride and cleanup.
-void Vector::std_vector_Reallocate_19(size_t count) {
+void Vector::std_vector_Reallocate_Catalog_Item(size_t count) {
     Element* replacement = static_cast<Element*>(bnet_impl_Memory_s_allocator(count * sizeof(Element)));
     try {
         MoveRange(first, last, replacement);
@@ -5100,10 +4936,10 @@ void Vector::std_vector_Reallocate_19(size_t count) {
     last = replacement + previousSize;
     first = replacement;
 }
-}   // namespace ns_std_vector_Reallocate_19
+}   // namespace ns_std_vector_Reallocate_Catalog_Item
 
 // @f4 0x142691df0
-namespace ns_std_vector_Reserve_33 {
+namespace ns_std_vector_Reserve_Catalog_Item {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -5115,24 +4951,24 @@ struct Vector {
     Element* last;
     Element* end;
 };
-size_t std_vector_Grow_to_14(Vector* vector, size_t count);
-void std_vector_Reallocate_19(Vector* vector, size_t capacity);
+size_t std_vector_Grow_to_Catalog_Item(Vector* vector, size_t count);
+void std_vector_Reallocate_Catalog_Item(Vector* vector, size_t capacity);
 
-// Makes room for count more 0x4bd8-byte elements (growth from std_vector_Grow_to_14, reallocation by std_vector_Reallocate_19).
-void std_vector_Reserve_22(Vector* vector, size_t count)
+// Makes room for count more 0x4bd8-byte elements (growth from std_vector_Grow_to_Catalog_Item, reallocation by std_vector_Reallocate_Catalog_Item).
+void std_vector_Reserve_Catalog_Item(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->last) < count) {
         size_t size = vector->last - vector->first;
         if (0x36017A0A56485 - size < count) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_19(vector, std_vector_Grow_to_14(vector, size + count));
+        std_vector_Reallocate_Catalog_Item(vector, std_vector_Grow_to_Catalog_Item(vector, size + count));
     }
 }
-}   // namespace ns_std_vector_Reserve_33
+}   // namespace ns_std_vector_Reserve_Catalog_Item
 
 // @f4 0x142691e90
-namespace ns_std_vector_Tidy_22 {
+namespace ns_std_vector_Tidy_Catalog_Item {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 struct Elem {
@@ -5144,13 +4980,13 @@ struct Vec {
     Elem* last;
     Elem* end;
 
-    void std_vector_Tidy_22();
+    void std_vector_Tidy_Catalog_Item();
 };
 
 void bnet_VCCS_Catalog_Item_dtor(Elem* p);
 
 // src: reasoned name (destroy and free element range)
-void Vec::std_vector_Tidy_22() {
+void Vec::std_vector_Tidy_Catalog_Item() {
     Elem* p = first;
     if (p) {
         for (Elem* q = last; p != q; ++p) {
@@ -5164,51 +5000,51 @@ void Vec::std_vector_Tidy_22() {
         end = 0;
     }
 }
-}   // namespace ns_std_vector_Tidy_22
+}   // namespace ns_std_vector_Tidy_Catalog_Item
 
 // @f4 0x142691f30
-namespace ns_std_vector_Xlen_18 {
-// std_vector_Xlen_18: a std::vector growth check that failed: throws length_error("vector<T> too long").
+namespace ns_std_vector_Xlen_AssociatedMedia {
+// std_vector_Xlen_AssociatedMedia: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
-void std_vector_Xlen_18()
+void std_vector_Xlen_AssociatedMedia()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_18
+}   // namespace ns_std_vector_Xlen_AssociatedMedia
 
 // @f4 0x142691f50
-namespace ns_std_vector_Xlen_19 {
-// std_vector_Xlen_19: a std::vector growth check that failed: throws length_error("vector<T> too long").
+namespace ns_std_vector_Xlen_LocalizationData {
+// std_vector_Xlen_LocalizationData: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
-void std_vector_Xlen_19()
+void std_vector_Xlen_LocalizationData()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_19
+}   // namespace ns_std_vector_Xlen_LocalizationData
 
 // @f4 0x142691f70
-namespace ns_std_vector_Xlen_20 {
-// std_vector_Xlen_20: a std::vector growth check that failed: throws length_error("vector<T> too long").
+namespace ns_std_vector_Xlen_Catalog_Item {
+// std_vector_Xlen_Catalog_Item: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
-void std_vector_Xlen_20()
+void std_vector_Xlen_Catalog_Item()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_20
+}   // namespace ns_std_vector_Xlen_Catalog_Item
 
 // @f4 0x142691f90
-namespace ns_std_vector_Xlen_21 {
-// std_vector_Xlen_21: a std::vector growth check that failed: throws length_error("vector<T> too long").
+namespace ns_std_vector_Xlen_Fulfillment {
+// std_vector_Xlen_Fulfillment: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
-void std_vector_Xlen_21()
+void std_vector_Xlen_Fulfillment()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_21
+}   // namespace ns_std_vector_Xlen_Fulfillment
 
 // @f4 0x142691fb0
 namespace ns_std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_Xlen {
@@ -5222,16 +5058,16 @@ void std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_Xlen()
 }   // namespace ns_std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_Xlen
 
 // @f4 0x142692520
-namespace ns_std_vector_push_back_bnet_VCCS_Catalog_Item {
+namespace ns_std_vector_push_back_Catalog_Item {
 // src: PDB 1.10.155
 
 struct Item;
-void bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item(Item* dst, const Item* src);
-void std_vector_Reserve_22(void* self, size_t count);
+void bnet_VCCS_Catalog_Item_ctor_2(Item* dst, const Item* src);
+void std_vector_Reserve_Catalog_Item(void* self, size_t count);
 
 struct Item {
     uint8_t unk00[0x4bd8];
-    Item(const Item& o) { bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item(this, &o); }
+    Item(const Item& o) { bnet_VCCS_Catalog_Item_ctor_2(this, &o); }
 };
 
 struct Vec {
@@ -5251,22 +5087,22 @@ void Vec::push_back(const Item& _Val)
     if (&_Val < _Mylast && _Myfirst <= &_Val) {
         size_t _Idx = &_Val - _Myfirst;
         if (_Mylast == _Myend) {
-            std_vector_Reserve_22(this, 1);
+            std_vector_Reserve_Catalog_Item(this, 1);
         }
         const Item& _Ref = _Myfirst[_Idx];
         construct(_Mylast, _Ref);
     } else {
         if (_Mylast == _Myend) {
-            std_vector_Reserve_22(this, 1);
+            std_vector_Reserve_Catalog_Item(this, 1);
         }
         construct(_Mylast, _Val);
     }
     ++_Mylast;
 }
-}   // namespace ns_std_vector_push_back_bnet_VCCS_Catalog_Item
+}   // namespace ns_std_vector_push_back_Catalog_Item
 
 // @f4 0x142692600
-namespace ns_std_vector_reserve_34 {
+namespace ns_std_vector_reserve_Catalog_Item {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -5278,19 +5114,19 @@ struct Vector {
     Element* last;
     Element* end;
 };
-void std_vector_Reallocate_19(Vector* vector, size_t count);
+void std_vector_Reallocate_Catalog_Item(Vector* vector, size_t count);
 
 // Reserves room for count 0x4bd8-byte elements.
-void std_vector_reserve_23(Vector* vector, size_t count)
+void std_vector_reserve_Catalog_Item(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->first) < count) {
         if (count > 0x36017A0A56485) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_19(vector, count);
+        std_vector_Reallocate_Catalog_Item(vector, count);
     }
 }
-}   // namespace ns_std_vector_reserve_34
+}   // namespace ns_std_vector_reserve_Catalog_Item
 
 // @f4 0x142692d90
 namespace ns_std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_CMS_Message {
@@ -5308,7 +5144,7 @@ void DestroySlotRangeOfStride448(SlotStorage448* begin, SlotStorage448* end) {
 }   // namespace ns_std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_CMS_Message
 
 // @f4 0x142692dd0
-namespace ns_std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_CMS_Message_2 {
+namespace ns_std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_CMS_Message_Nonscalar_ptr_iterator_tag {
 typedef uint8_t SlotStorage448[0x448];
 extern void bnet_CMS_Message_dtor(SlotStorage448*);
 
@@ -5320,35 +5156,35 @@ void DestroySlotRangeOfStride448(SlotStorage448* begin, SlotStorage448* end) {
         }
     }
 }
-}   // namespace ns_std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_CMS_Message_2
+}   // namespace ns_std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_CMS_Message_Nonscalar_ptr_iterator_tag
 
 // @f4 0x142692e20
-namespace ns_std_Alloc_construct_Fn_19 {
+namespace ns_std_Alloc_construct_Fn_CMS_Message_Wrap_int {
 struct Empty {};
 
-void bnet_CMS_Message_ctor_void(void*);
+void bnet_CMS_Message_ctor_2(void*);
 
-void std_Alloc_construct_Fn_19(void* a, void* b, void* c, Empty d)
+void std_Alloc_construct_Fn_CMS_Message_Wrap_int(void* a, void* b, void* c, Empty d)
 {
     if (c != 0)
     {
-        bnet_CMS_Message_ctor_void(c);
+        bnet_CMS_Message_ctor_2(c);
     }
 }
-}   // namespace ns_std_Alloc_construct_Fn_19
+}   // namespace ns_std_Alloc_construct_Fn_CMS_Message_Wrap_int
 
 // @f4 0x142692e50
-namespace ns_std_Alloc_construct_Fn_20 {
-// The element type; its constructor from another element is bnet_CMS_Message_ctor_bnet_CMS_Message.
+namespace ns_std_Alloc_construct_Fn_CMS_Message_int {
+// The element type; its constructor from another element is bnet_CMS_Message_ctor.
 struct Element;
 
-Element* bnet_CMS_Message_ctor_bnet_CMS_Message(Element* a_this, Element& a_source);
+Element* bnet_CMS_Message_ctor(Element* a_this, Element& a_source);
 
 struct Element
 {
     void* m_unk00;
 
-    Element(Element&& a_source) { bnet_CMS_Message_ctor_bnet_CMS_Message(this, a_source); }
+    Element(Element&& a_source) { bnet_CMS_Message_ctor(this, a_source); }
 };
 
 // The element's allocator (stateless, without a construct member of its own).
@@ -5358,28 +5194,28 @@ struct ElementAllocator
 
 // std::_Alloc_construct's default path for an allocator without construct: a placement new of the element at
 // a_where from a_value (nothing when a_where is null). The tag and the allocator are not used.
-void std_Alloc_construct_Fn_20(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
+void std_Alloc_construct_Fn_CMS_Message_int(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
 {
     ::new (static_cast<void*>(a_where)) Element(std::forward<Element>(a_value));
 }
-}   // namespace ns_std_Alloc_construct_Fn_20
+}   // namespace ns_std_Alloc_construct_Fn_CMS_Message_int
 
 // @f4 0x142692e90
-namespace ns_std_vector_Umove_bnet_CMS_Message_bnet_CMS_Message_bnet_CMS_Message {
+namespace ns_std_vector_Umove_CMS {
 struct Tag
 {
 };
-void std_Uninit_move_23(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+void std_Uninit_move_CMS(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
 
-void std_vector_Umove_bnet_CMS_Message_bnet_CMS_Message_bnet_CMS_Message(void* apThis, void* apA, void* apB, void* apC)
+void std_vector_Umove_CMS(void* apThis, void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_move_23(apA, apB, apC, &kTag, 0, kTag);
+	std_Uninit_move_CMS(apA, apB, apC, &kTag, 0, kTag);
 }
-}   // namespace ns_std_vector_Umove_bnet_CMS_Message_bnet_CMS_Message_bnet_CMS_Message
+}   // namespace ns_std_vector_Umove_CMS
 
 // @f4 0x142692ed0
-namespace ns_std_Uninit_move_27 {
+namespace ns_std_Uninit_move_CMS {
 // src: PDB 1.10.155
 
 struct Elem {
@@ -5387,8 +5223,8 @@ struct Elem {
     __forceinline Elem(Elem& o);
     ~Elem();
 };
-void bnet_CMS_Message_ctor_bnet_CMS_Message(Elem* dst, Elem* src);
-inline Elem::Elem(Elem& o) { bnet_CMS_Message_ctor_bnet_CMS_Message(this, &o); }
+void bnet_CMS_Message_ctor(Elem* dst, Elem* src);
+inline Elem::Elem(Elem& o) { bnet_CMS_Message_ctor(this, &o); }
 
 // src: exception rollback destroys a constructed element only when its slot is non-null.
 void DestroyElement_bnet_CMS_Message_dtor(Elem* element);
@@ -5411,58 +5247,58 @@ Elem* UninitMove(Elem* _First, Elem* _Last, Elem* _Dest, Alloc& _Al) {
     }
     return _Dest;
 }
-}   // namespace ns_std_Uninit_move_27
+}   // namespace ns_std_Uninit_move_CMS
 
 // @f4 0x142692f30
-namespace ns_std_Uninitialized_move_24 {
-// std_Uninitialized_move_18: passes its four arguments on to std_Uninit_move_23 with a null fifth argument and an empty tag object
+namespace ns_std_Uninitialized_move_CMS {
+// std_Uninitialized_move_CMS: passes its four arguments on to std_Uninit_move_CMS with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
 // src: reasoned (name unknown)
 
 struct Tag {
 };
 
-void std_Uninit_move_23(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+void std_Uninit_move_CMS(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_18(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_CMS(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     Tag tag;
-    std_Uninit_move_23(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_CMS(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
 }
-}   // namespace ns_std_Uninitialized_move_24
+}   // namespace ns_std_Uninitialized_move_CMS
 
 // @f4 0x142692f80
-namespace ns_std_Wrap_alloc_construct_bnet_CMS_Message_bnet_CMS_Message {
-// src: placeholder name std_Wrap_alloc_construct_bnet_CMS_Message_bnet_CMS_Message (no PDB entry for this address)
+namespace ns_std_Wrap_alloc_construct_CMS {
+// src: placeholder name std_Wrap_alloc_construct_CMS (no PDB entry for this address)
 // allocator_traits<...>::construct for a 64-character fixed string: move-construct in place.
-void bnet_CMS_Message_ctor_bnet_CMS_Message(void *dst, void *src);
+void bnet_CMS_Message_ctor(void *dst, void *src);
 
 struct FixedString64 {
-	FixedString64(FixedString64 &other) { bnet_CMS_Message_ctor_bnet_CMS_Message(this, &other); }
+	FixedString64(FixedString64 &other) { bnet_CMS_Message_ctor(this, &other); }
 };
 
-void std_Wrap_alloc_construct_bnet_CMS_Message_bnet_CMS_Message(void *allocator, FixedString64 *ptr, FixedString64 *value)
+void std_Wrap_alloc_construct_CMS(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
 	::new (static_cast<void *>(ptr)) FixedString64(*value);
 }
-}   // namespace ns_std_Wrap_alloc_construct_bnet_CMS_Message_bnet_CMS_Message
+}   // namespace ns_std_Wrap_alloc_construct_CMS
 
 // @f4 0x142692fb0
-namespace ns_std_allocator_traits_construct_19 {
+namespace ns_std_allocator_traits_construct_CMS {
 // src: PC_PDB_2019 0x142692fb0 (a std allocator construct<T> instantiation that copy-constructs in place; the PDB gives each one's exact name)
-void bnet_CMS_Message_ctor_bnet_CMS_Message(void *destination, const void *source);
+void bnet_CMS_Message_ctor(void *destination, const void *source);
 
 struct Element {
     char storage[1];
-    Element(const Element &other) { bnet_CMS_Message_ctor_bnet_CMS_Message(this, &other); }
+    Element(const Element &other) { bnet_CMS_Message_ctor(this, &other); }
 };
 
-void std_allocator_traits_construct_19(void *allocator, Element *where, const Element &value)
+void std_allocator_traits_construct_CMS(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
     ::new (static_cast<void *>(where)) Element(value);
 }
-}   // namespace ns_std_allocator_traits_construct_19
+}   // namespace ns_std_allocator_traits_construct_CMS
 
 // @f4 0x142693890
 namespace ns_std_vector_bnet_CMS_Message_bnet_impl_StdAllocator_bnet_CMS_Message_dtor {
@@ -5500,7 +5336,7 @@ void Vec::std_vector_bnet_CMS_Message_bnet_impl_StdAllocator_bnet_CMS_Message_dt
 }   // namespace ns_std_vector_bnet_CMS_Message_bnet_impl_StdAllocator_bnet_CMS_Message_dtor
 
 // @f4 0x1426944a0
-namespace ns_std_vector_Destroy_bnet_CMS_Message_bnet_CMS_Message {
+namespace ns_std_vector_Destroy_CMS {
 struct Element {
     char data[0x448];
 };
@@ -5515,16 +5351,16 @@ inline void Destroy(Element* element)
 }
 
 // Destroys the elements of [first, last).
-void std_vector_Destroy_bnet_CMS_Message_bnet_CMS_Message(void* allocator, Element* first, Element* last)
+void std_vector_Destroy_CMS(void* allocator, Element* first, Element* last)
 {
     for (; first != last; ++first) {
         Destroy(first);
     }
 }
-}   // namespace ns_std_vector_Destroy_bnet_CMS_Message_bnet_CMS_Message
+}   // namespace ns_std_vector_Destroy_CMS
 
 // @f4 0x1426944f0
-namespace ns_std_vector_Grow_to_15 {
+namespace ns_std_vector_Grow_to_CMS {
 struct Element {
     char data[0x448];
 };
@@ -5535,7 +5371,7 @@ struct Vector {
 };
 
 // The capacity to grow to for count 0x448-byte elements (half again, at least count).
-size_t std_vector_Grow_to_15(Vector* vector, size_t count)
+size_t std_vector_Grow_to_CMS(Vector* vector, size_t count)
 {
     size_t capacity = vector->end - vector->first;
     capacity = 0x3BCBADC7F10D14 - capacity / 2 < capacity ? 0 : capacity + capacity / 2;
@@ -5544,27 +5380,27 @@ size_t std_vector_Grow_to_15(Vector* vector, size_t count)
     }
     return capacity;
 }
-}   // namespace ns_std_vector_Grow_to_15
+}   // namespace ns_std_vector_Grow_to_CMS
 
 // @f4 0x142694550
-namespace ns_std_vector_Inside_bnet_CMS_Message {
+namespace ns_std_vector_Inside_CMS {
 struct Obj {
     unsigned __int64 m_start;
     unsigned __int64 m_end;
 };
-bool std_vector_Inside_bnet_CMS_Message(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
-}   // namespace ns_std_vector_Inside_bnet_CMS_Message
+bool std_vector_Inside_CMS(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
+}   // namespace ns_std_vector_Inside_CMS
 
 // @f4 0x142694570
-namespace ns_std_vector_Orphan_range_bnet_CMS_Message_bnet_CMS_Message {
+namespace ns_std_vector_Orphan_range_CMS {
 // Does nothing (an empty override or callback).
-void std_vector_Orphan_range_bnet_CMS_Message_bnet_CMS_Message()
+void std_vector_Orphan_range_CMS()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_bnet_CMS_Message_bnet_CMS_Message
+}   // namespace ns_std_vector_Orphan_range_CMS
 
 // @f4 0x142694580
-namespace ns_std_vector_Reallocate_20 {
+namespace ns_std_vector_Reallocate_CMS {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
@@ -5578,22 +5414,22 @@ typedef Elem Element;
 static_assert(sizeof(Element) == 0x448, "object stride");
 struct ElementAllocator {};
 struct MoveTag {};
-Element* std_Uninit_move_23(Element* first, Element* last,
+Element* std_Uninit_move_CMS(Element* first, Element* last,
     Element* destination, ElementAllocator& alloc, Element*, MoveTag);
 
 inline Element* MoveRange(Element* begin, Element* end, Element* out) {
     ElementAllocator alloc;
     MoveTag tag;
-    return std_Uninit_move_23(begin, end, out, alloc, nullptr, tag);
+    return std_Uninit_move_CMS(begin, end, out, alloc, nullptr, tag);
 }
 struct Vector {
     Element* first;
     Element* last;
     Element* limit;
-    void std_vector_Reallocate_20(size_t count);
+    void std_vector_Reallocate_CMS(size_t count);
 };
 // src: the range move and element destruction in this target establish the element stride and cleanup.
-void Vector::std_vector_Reallocate_20(size_t count) {
+void Vector::std_vector_Reallocate_CMS(size_t count) {
     Element* replacement = static_cast<Element*>(bnet_impl_Memory_s_allocator(count * sizeof(Element)));
     try {
         MoveRange(first, last, replacement);
@@ -5612,10 +5448,10 @@ void Vector::std_vector_Reallocate_20(size_t count) {
     last = replacement + previousSize;
     first = replacement;
 }
-}   // namespace ns_std_vector_Reallocate_20
+}   // namespace ns_std_vector_Reallocate_CMS
 
 // @f4 0x142694670
-namespace ns_std_vector_Reserve_35 {
+namespace ns_std_vector_Reserve_CMS {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -5627,21 +5463,21 @@ struct Vector {
     Element* last;
     Element* end;
 };
-size_t std_vector_Grow_to_15(Vector* vector, size_t count);
-void std_vector_Reallocate_20(Vector* vector, size_t capacity);
+size_t std_vector_Grow_to_CMS(Vector* vector, size_t count);
+void std_vector_Reallocate_CMS(Vector* vector, size_t capacity);
 
-// Makes room for count more 0x448-byte elements (growth from std_vector_Grow_to_15, reallocation by std_vector_Reallocate_20).
-void std_vector_Reserve_24(Vector* vector, size_t count)
+// Makes room for count more 0x448-byte elements (growth from std_vector_Grow_to_CMS, reallocation by std_vector_Reallocate_CMS).
+void std_vector_Reserve_CMS(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->last) < count) {
         size_t size = vector->last - vector->first;
         if (0x3BCBADC7F10D14 - size < count) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_20(vector, std_vector_Grow_to_15(vector, size + count));
+        std_vector_Reallocate_CMS(vector, std_vector_Grow_to_CMS(vector, size + count));
     }
 }
-}   // namespace ns_std_vector_Reserve_35
+}   // namespace ns_std_vector_Reserve_CMS
 
 // @f4 0x142694710
 namespace ns_std_vector_bnet_CMS_Message_bnet_impl_StdAllocator_bnet_CMS_Message_Tidy {
@@ -5702,7 +5538,7 @@ void* std_vector_bnet_CMS_Message_bnet_impl_StdAllocator_bnet_CMS_Message_back(O
 }   // namespace ns_std_vector_bnet_CMS_Message_bnet_impl_StdAllocator_bnet_CMS_Message_back
 
 // @f4 0x1426948b0
-namespace ns_std_vector_capacity {
+namespace ns_std_vector_capacity_CMS {
 // A 1096-byte element.
 struct Element1096 {
     uint64_t unk000;
@@ -5844,15 +5680,15 @@ struct Element1096 {
     uint64_t unk440;
 };
 
-// std_vector_capacity: std::vector::capacity for 1096-byte elements.  src: reasoned name (placeholder kept)
-size_t std_vector_capacity(const std::vector<Element1096>* items)
+// std_vector_capacity_CMS: std::vector::capacity for 1096-byte elements.  src: reasoned name (placeholder kept)
+size_t std_vector_capacity_CMS(const std::vector<Element1096>* items)
 {
     return items->capacity();
 }
-}   // namespace ns_std_vector_capacity
+}   // namespace ns_std_vector_capacity_CMS
 
 // @f4 0x1426949b0
-namespace ns_std_vector_clear_14 {
+namespace ns_std_vector_clear_CMS {
 struct Elem
 {
     uint8_t data[0x448];
@@ -5864,10 +5700,10 @@ struct ElemVector
     Elem* first;  // 0x00
     Elem* last;   // 0x08
 
-    void std_vector_clear_14();
+    void std_vector_clear_CMS();
 };
 
-void ElemVector::std_vector_clear_14()
+void ElemVector::std_vector_clear_CMS()
 {
     Elem* end = last;
     for (Elem* p = first; p != end; ++p)
@@ -5877,12 +5713,12 @@ void ElemVector::std_vector_clear_14()
     }
     last = first;
 }
-}   // namespace ns_std_vector_clear_14
+}   // namespace ns_std_vector_clear_CMS
 
 // @f4 0x142694b70
-namespace ns_std_vector_emplace_back {
-extern "C" void std_vector_Reserve_24(void* self, int flag);
-extern "C" void bnet_CMS_Message_ctor_void(void* self);
+namespace ns_std_vector_emplace_back_CMS {
+extern "C" void std_vector_Reserve_CMS(void* self, int flag);
+extern "C" void bnet_CMS_Message_ctor_2(void* self);
 
 struct Container {
     uint64_t unk00;
@@ -5890,38 +5726,38 @@ struct Container {
     uint8_t* end;
 };
 
-extern "C" void std_vector_emplace_back(Container* self)
+extern "C" void std_vector_emplace_back_CMS(Container* self)
 {
     if (self->current == self->end) {
-        std_vector_Reserve_24(self, 1);
+        std_vector_Reserve_CMS(self, 1);
     }
     if (self->current != nullptr) {
-        bnet_CMS_Message_ctor_void(self->current);
+        bnet_CMS_Message_ctor_2(self->current);
     }
     self->current += 0x448;
 }
-}   // namespace ns_std_vector_emplace_back
+}   // namespace ns_std_vector_emplace_back_CMS
 
 // @f4 0x142694cc0
-namespace ns_std_vector_push_back_bnet_CMS_Message {
-// 0x448-byte element; bnet_CMS_Message_ctor_bnet_CMS_Message is its copy ctor.
-class Elem_bnet_CMS_Message_ctor_bnet_CMS_Message
+namespace ns_std_vector_push_back_CMS {
+// 0x448-byte element; bnet_CMS_Message_ctor is its copy ctor.
+class Elem_bnet_CMS_Message_ctor
 {
 public:
-    Elem_bnet_CMS_Message_ctor_bnet_CMS_Message(const Elem_bnet_CMS_Message_ctor_bnet_CMS_Message& other);
+    Elem_bnet_CMS_Message_ctor(const Elem_bnet_CMS_Message_ctor& other);
     char data[0x448];
 };
 
 // Stand-in for the std::vector<Elem> instantiation (MSVC 2012 <vector> layout): its _Reserve
-// (std_vector_Reserve_24) is not in the symbol map, so the real <vector> push_back cannot bind it.
+// (std_vector_Reserve_CMS) is not in the symbol map, so the real <vector> push_back cannot bind it.
 // push_back is the verbatim VS2012 <vector> body.
 class Vec
 {
 public:
-    typedef Elem_bnet_CMS_Message_ctor_bnet_CMS_Message value_type;
+    typedef Elem_bnet_CMS_Message_ctor value_type;
 
-    void std_vector_push_back_bnet_CMS_Message(const value_type& _Val);     // push_back
-    void std_vector_Reserve_24(size_t _Count);              // _Reserve
+    void std_vector_push_back_CMS(const value_type& _Val);     // push_back
+    void std_vector_Reserve_CMS(size_t _Count);              // _Reserve
 
 private:
     bool _Inside(const value_type* _Ptr) const
@@ -5938,28 +5774,28 @@ private:
     value_type* _Myend;         // 0x10
 };
 
-void Vec::std_vector_push_back_bnet_CMS_Message(const value_type& _Val)
+void Vec::std_vector_push_back_CMS(const value_type& _Val)
 {
     if (_Inside(&_Val))
     {
         size_t _Idx = &_Val - _Myfirst;
         if (_Mylast == _Myend)
-            std_vector_Reserve_24(1);
+            std_vector_Reserve_CMS(1);
         _Getal().construct(_Mylast, _Myfirst[_Idx]);
         ++_Mylast;
     }
     else
     {
         if (_Mylast == _Myend)
-            std_vector_Reserve_24(1);
+            std_vector_Reserve_CMS(1);
         _Getal().construct(_Mylast, _Val);
         ++_Mylast;
     }
 }
-}   // namespace ns_std_vector_push_back_bnet_CMS_Message
+}   // namespace ns_std_vector_push_back_CMS
 
 // @f4 0x142694e60
-namespace ns_std_vector_reserve_36 {
+namespace ns_std_vector_reserve_CMS {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -5971,32 +5807,32 @@ struct Vector {
     Element* last;
     Element* end;
 };
-void std_vector_Reallocate_20(Vector* vector, size_t count);
+void std_vector_Reallocate_CMS(Vector* vector, size_t count);
 
 // Reserves room for count 0x448-byte elements.
-void std_vector_reserve_25(Vector* vector, size_t count)
+void std_vector_reserve_CMS(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->first) < count) {
         if (count > 0x3BCBADC7F10D14) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_20(vector, count);
+        std_vector_Reallocate_CMS(vector, count);
     }
 }
-}   // namespace ns_std_vector_reserve_36
+}   // namespace ns_std_vector_reserve_CMS
 
 // @f4 0x142695240
-namespace ns_std_Destroy_range_28 {
-struct _Vec_142695240 {
+namespace ns_std_Destroy_range_Status {
+struct Vec {
     void* first;
     void* last;
     void* end;
 };
 
-struct _Elem_142695240 {
-    _Vec_142695240 a;
+struct Elem {
+    Vec a;
     uint8_t pad18[0x48];
-    _Vec_142695240 b;
+    Vec b;
     uint8_t pad_tail[0x48];
 };
 
@@ -6004,7 +5840,7 @@ extern "C" {
 extern void (* const bnet_impl_detail_ToValue_ctor_helper_address)(void*);
 }
 
-static __forceinline void ClearVec(_Vec_142695240* v) {
+static __forceinline void ClearVec(Vec* v) {
     if (v->first) {
         bnet_impl_detail_ToValue_ctor_helper_address(v->first);
         v->first = 0;
@@ -6013,7 +5849,7 @@ static __forceinline void ClearVec(_Vec_142695240* v) {
     }
 }
 
-static __forceinline void DestroyElem(_Elem_142695240* e) {
+static __forceinline void DestroyElem(Elem* e) {
     if (e) {
         ClearVec(&e->b);
         ClearVec(&e->a);
@@ -6022,32 +5858,32 @@ static __forceinline void DestroyElem(_Elem_142695240* e) {
 
 // Destroys vector pairs across [0x60] stride 0xc0.
 // src: reasoned name
-void DestroyRange(_Elem_142695240* first, _Elem_142695240* last) {
+void DestroyRange(Elem* first, Elem* last) {
     for (; first != last; ++first) {
         DestroyElem(first);
     }
 }
-}   // namespace ns_std_Destroy_range_28
+}   // namespace ns_std_Destroy_range_Status
 
 // @f4 0x1426952e0
-namespace ns_std_Alloc_destroy_Fn_13 {
+namespace ns_std_Alloc_destroy_Fn_Status {
 extern "C" void (__fastcall *bnet_impl_detail_ToValue_ctor_helper_address)(void* ptr);
 
-struct _Vec_1426952e0 {
+struct Vec {
     void* ptr;
     void* end;
     void* cap;
 };
 
-struct _Pair_1426952e0 {
-    _Vec_1426952e0 a;
+struct Pair {
+    Vec a;
     uint8_t pad18[0x48];
-    _Vec_1426952e0 b;
+    Vec b;
 };
 
 // Releases both vector buffers in the pair if non-null and zeroes their bounds.
 // src: reasoned name
-void FreePair(void* unused1, void* unused2, _Pair_1426952e0* p) {
+void FreePair(void* unused1, void* unused2, Pair* p) {
     if (p) {
         if (p->b.ptr) {
             bnet_impl_detail_ToValue_ctor_helper_address(p->b.ptr);
@@ -6063,10 +5899,10 @@ void FreePair(void* unused1, void* unused2, _Pair_1426952e0* p) {
         }
     }
 }
-}   // namespace ns_std_Alloc_destroy_Fn_13
+}   // namespace ns_std_Alloc_destroy_Fn_Status
 
 // @f4 0x142695340
-namespace ns_std_Alloc_construct_Fn_21 {
+namespace ns_std_Alloc_construct_Fn_Status {
 namespace bnet {
 namespace Status {
 
@@ -6090,28 +5926,28 @@ struct StatusEntryAllocator
 
 // std::_Alloc_construct's default path for an allocator without construct: copy-constructs a_value into the
 // memory at a_where (nothing when a_where is null). The tag and the allocator are not used.
-void std_Alloc_construct_Fn_21(std::_Wrap_int, StatusEntryAllocator&, bnet::Status::ExtServerStatusResult::StatusEntry* a_where, const bnet::Status::ExtServerStatusResult::StatusEntry& a_value)
+void std_Alloc_construct_Fn_Status(std::_Wrap_int, StatusEntryAllocator&, bnet::Status::ExtServerStatusResult::StatusEntry* a_where, const bnet::Status::ExtServerStatusResult::StatusEntry& a_value)
 {
     ::new (static_cast<void*>(a_where)) bnet::Status::ExtServerStatusResult::StatusEntry(a_value);
 }
-}   // namespace ns_std_Alloc_construct_Fn_21
+}   // namespace ns_std_Alloc_construct_Fn_Status
 
 // @f4 0x142695380
-namespace ns_std_vector_Umove_18 {
+namespace ns_std_vector_Umove_Status {
 struct Tag
 {
 };
-void std_Uninit_move_24(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+void std_Uninit_move_Status(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
 
-void std_vector_Umove_16(void* apThis, void* apA, void* apB, void* apC)
+void std_vector_Umove_Status(void* apThis, void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_move_24(apA, apB, apC, &kTag, 0, kTag);
+	std_Uninit_move_Status(apA, apB, apC, &kTag, 0, kTag);
 }
-}   // namespace ns_std_vector_Umove_18
+}   // namespace ns_std_vector_Umove_Status
 
 // @f4 0x1426953c0
-namespace ns_std_Uninit_move_28 {
+namespace ns_std_Uninit_move_Status {
 // src: PDB 1.10.155
 
 namespace bnet {
@@ -6129,7 +5965,7 @@ struct ExtServerStatusResult {
 
 struct Alloc {
     // src: rollback invokes the allocator with the element slot.
-    void std_Wrap_alloc_destroy_bnet_Status_ExtServerStatusResult_StatusEntry_(bnet::Status::ExtServerStatusResult::StatusEntry* p);
+    void std_Wrap_alloc_destroy_Status_(bnet::Status::ExtServerStatusResult::StatusEntry* p);
 };
 
 bnet::Status::ExtServerStatusResult::StatusEntry* UninitMove(
@@ -6145,34 +5981,34 @@ bnet::Status::ExtServerStatusResult::StatusEntry* UninitMove(
         }
     } catch (...) {
         for (; _Next != _Dest; ++_Next) {
-            _Al.std_Wrap_alloc_destroy_bnet_Status_ExtServerStatusResult_StatusEntry_(_Next);
+            _Al.std_Wrap_alloc_destroy_Status_(_Next);
         }
         throw;
     }
     return _Dest;
 }
-}   // namespace ns_std_Uninit_move_28
+}   // namespace ns_std_Uninit_move_Status
 
 // @f4 0x142695430
-namespace ns_std_Uninitialized_move_25 {
-// std_Uninitialized_move_19: passes its four arguments on to std_Uninit_move_24 with a null fifth argument and an empty tag object
+namespace ns_std_Uninitialized_move_Status {
+// std_Uninitialized_move_Status: passes its four arguments on to std_Uninit_move_Status with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
 // src: reasoned (name unknown)
 
 struct Tag {
 };
 
-void std_Uninit_move_24(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+void std_Uninit_move_Status(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_19(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_Status(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     Tag tag;
-    std_Uninit_move_24(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_Status(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
 }
-}   // namespace ns_std_Uninitialized_move_25
+}   // namespace ns_std_Uninitialized_move_Status
 
 // @f4 0x142695470
-namespace ns_std_Wrap_alloc_construct_15 {
+namespace ns_std_Wrap_alloc_construct_Status {
 namespace bnet {
 namespace Status {
 
@@ -6191,19 +6027,19 @@ public:
 
 // The allocator of a container of status entries (it holds no state).
 struct StatusEntryAllocator {
-    void std_Wrap_alloc_construct_15(bnet::Status::ExtServerStatusResult::StatusEntry* a_where, const bnet::Status::ExtServerStatusResult::StatusEntry& a_value);
+    void std_Wrap_alloc_construct_Status(bnet::Status::ExtServerStatusResult::StatusEntry* a_where, const bnet::Status::ExtServerStatusResult::StatusEntry& a_value);
 };
 
 // Copy-constructs a_value into the memory at a_where (nothing when a_where is null).
-void StatusEntryAllocator::std_Wrap_alloc_construct_15(bnet::Status::ExtServerStatusResult::StatusEntry* a_where, const bnet::Status::ExtServerStatusResult::StatusEntry& a_value)
+void StatusEntryAllocator::std_Wrap_alloc_construct_Status(bnet::Status::ExtServerStatusResult::StatusEntry* a_where, const bnet::Status::ExtServerStatusResult::StatusEntry& a_value)
 {
     ::new (static_cast<void*>(a_where)) bnet::Status::ExtServerStatusResult::StatusEntry(a_value);
 }
-}   // namespace ns_std_Wrap_alloc_construct_15
+}   // namespace ns_std_Wrap_alloc_construct_Status
 
 // @f4 0x1426954a0
-namespace ns_std_allocator_traits_construct_20 {
-// src: placeholder name std_allocator_traits_construct_20 (no PDB entry for this address)
+namespace ns_std_allocator_traits_construct_Status {
+// src: placeholder name std_allocator_traits_construct_Status (no PDB entry for this address)
 // allocator_traits<...>::construct for a 64-character fixed string: move-construct in place.
 void bnet_Status_ExtServerStatusResult_StatusEntry_ctor(void *dst, void *src);
 
@@ -6211,31 +6047,31 @@ struct FixedString64 {
 	FixedString64(FixedString64 &other) { bnet_Status_ExtServerStatusResult_StatusEntry_ctor(this, &other); }
 };
 
-void std_allocator_traits_construct_20(void *allocator, FixedString64 *ptr, FixedString64 *value)
+void std_allocator_traits_construct_Status(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
 	::new (static_cast<void *>(ptr)) FixedString64(*value);
 }
-}   // namespace ns_std_allocator_traits_construct_20
+}   // namespace ns_std_allocator_traits_construct_Status
 
 // @f4 0x1426954d0
-namespace ns_std_Wrap_alloc_destroy_bnet_Status_ExtServerStatusResult_StatusEntry {
+namespace ns_std_Wrap_alloc_destroy_Status {
 extern "C" void (__fastcall *bnet_impl_detail_ToValue_ctor_helper_address)(void* ptr);
 
-struct _Vec_1426954d0 {
+struct Vec {
     void* ptr;
     void* end;
     void* cap;
 };
 
-struct _Pair_1426954d0 {
-    _Vec_1426954d0 a;
+struct Pair {
+    Vec a;
     uint8_t pad18[0x48];
-    _Vec_1426954d0 b;
+    Vec b;
 };
 
 // Releases both vector buffers in the pair if non-null and zeroes their bounds.
 // src: reasoned name
-void FreePair(void* unused, _Pair_1426954d0* p) {
+void FreePair(void* unused, Pair* p) {
     if (p) {
         if (p->b.ptr) {
             bnet_impl_detail_ToValue_ctor_helper_address(p->b.ptr);
@@ -6251,27 +6087,27 @@ void FreePair(void* unused, _Pair_1426954d0* p) {
         }
     }
 }
-}   // namespace ns_std_Wrap_alloc_destroy_bnet_Status_ExtServerStatusResult_StatusEntry
+}   // namespace ns_std_Wrap_alloc_destroy_Status
 
 // @f4 0x142695530
-namespace ns_std_allocator_traits_destroy_13 {
+namespace ns_std_allocator_traits_destroy_Status {
 extern "C" void (__fastcall *bnet_impl_detail_ToValue_ctor_helper_address)(void* ptr);
 
-struct _Vec_142695530 {
+struct Vec {
     void* ptr;
     void* end;
     void* cap;
 };
 
-struct _Pair_142695530 {
-    _Vec_142695530 a;
+struct Pair {
+    Vec a;
     uint8_t pad18[0x48];
-    _Vec_142695530 b;
+    Vec b;
 };
 
 // Releases both vector buffers in the pair if non-null and zeroes their bounds.
 // src: reasoned name
-void FreePair(void* unused, _Pair_142695530* p) {
+void FreePair(void* unused, Pair* p) {
     if (p) {
         if (p->b.ptr) {
             bnet_impl_detail_ToValue_ctor_helper_address(p->b.ptr);
@@ -6287,38 +6123,38 @@ void FreePair(void* unused, _Pair_142695530* p) {
         }
     }
 }
-}   // namespace ns_std_allocator_traits_destroy_13
+}   // namespace ns_std_allocator_traits_destroy_Status
 
 // @f4 0x142695a30
-namespace ns_std_vector_dtor_22 {
+namespace ns_std_vector_dtor_Status {
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void* apMemory);
-void std_vector_Destroy_7(void* apThis, void* apFirst, void* apLast);
+void std_vector_Destroy_Status(void* apThis, void* apFirst, void* apLast);
 
-void std_vector_dtor_22(void** apThis)
+void std_vector_dtor_Status(void** apThis)
 {
 	if (apThis[0])
 	{
-		std_vector_Destroy_7(apThis, apThis[0], apThis[1]);
+		std_vector_Destroy_Status(apThis, apThis[0], apThis[1]);
 		bnet_impl_detail_ToValue_ctor_helper_address(apThis[0]);
 		apThis[0] = 0;
 		apThis[1] = 0;
 		apThis[2] = 0;
 	}
 }
-}   // namespace ns_std_vector_dtor_22
+}   // namespace ns_std_vector_dtor_Status
 
 // @f4 0x142696860
-namespace ns_std_vector_Destroy_8 {
-struct _Vec_142696860 {
+namespace ns_std_vector_Destroy_Status {
+struct Vec {
     void* first;
     void* last;
     void* end;
 };
 
-struct _Elem_142696860 {
-    _Vec_142696860 a;
+struct Elem {
+    Vec a;
     uint8_t pad18[0x48];
-    _Vec_142696860 b;
+    Vec b;
     uint8_t pad_tail[0x48];
 };
 
@@ -6326,7 +6162,7 @@ extern "C" {
 extern void (* const bnet_impl_detail_ToValue_ctor_helper)(void*);
 }
 
-static __forceinline void ClearVec(_Vec_142696860* v) {
+static __forceinline void ClearVec(Vec* v) {
     if (v->first) {
         bnet_impl_detail_ToValue_ctor_helper(v->first);
         v->first = 0;
@@ -6335,7 +6171,7 @@ static __forceinline void ClearVec(_Vec_142696860* v) {
     }
 }
 
-static __forceinline void DestroyElem(_Elem_142696860* e) {
+static __forceinline void DestroyElem(Elem* e) {
     if (e) {
         ClearVec(&e->b);
         ClearVec(&e->a);
@@ -6344,16 +6180,16 @@ static __forceinline void DestroyElem(_Elem_142696860* e) {
 
 // Destroys vector pairs across [0x60] stride 0xc0.
 // src: reasoned name
-void DestroyRange(void* unused, _Elem_142696860* first, _Elem_142696860* last) {
+void DestroyRange(void* unused, Elem* first, Elem* last) {
     for (; first != last; ++first) {
         DestroyElem(first);
     }
 }
-}   // namespace ns_std_vector_Destroy_8
+}   // namespace ns_std_vector_Destroy_Status
 
 // @f4 0x142696900
-namespace ns_std_vector_Grow_to_16 {
-size_t std_vector_Grow_to_16(const uint8_t* const* vec, size_t count)
+namespace ns_std_vector_Grow_to_Status {
+size_t std_vector_Grow_to_Status(const uint8_t* const* vec, size_t count)
 {
     size_t cap = static_cast<size_t>((vec[2] - vec[0]) / 192);
     const size_t maxSize = 0x155555555555555ULL;
@@ -6367,27 +6203,27 @@ size_t std_vector_Grow_to_16(const uint8_t* const* vec, size_t count)
     }
     return cap;
 }
-}   // namespace ns_std_vector_Grow_to_16
+}   // namespace ns_std_vector_Grow_to_Status
 
 // @f4 0x142696960
-namespace ns_std_vector_Inside_bnet_Status_ExtServerStatusResult_StatusEntry {
+namespace ns_std_vector_Inside_Status {
 struct Obj {
     unsigned __int64 m_start;
     unsigned __int64 m_end;
 };
-bool std_vector_Inside_bnet_Status_ExtServerStatusResult_StatusEntry(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
-}   // namespace ns_std_vector_Inside_bnet_Status_ExtServerStatusResult_StatusEntry
+bool std_vector_Inside_Status(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
+}   // namespace ns_std_vector_Inside_Status
 
 // @f4 0x142696980
-namespace ns_std_vector_Orphan_range_9 {
+namespace ns_std_vector_Orphan_range_Status {
 // Does nothing (an empty override or callback).
-void std_vector_Orphan_range_9()
+void std_vector_Orphan_range_Status()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_9
+}   // namespace ns_std_vector_Orphan_range_Status
 
 // @f4 0x142696990
-namespace ns_std_vector_Reallocate_21 {
+namespace ns_std_vector_Reallocate_Status {
 // std::vector<bnet::Status::ExtServerStatusResult::StatusEntry, bnet allocator>::_Reallocate
 namespace bnet { namespace Status { class ExtServerStatusResult {
 public:
@@ -6409,19 +6245,19 @@ struct Alloc
     void deallocate(StatusEntry* _Ptr, unsigned __int64) { bnet_impl_detail_ToValue_ctor_helper(_Ptr); }
 };
 struct NonscalarTag {};
-inline NonscalarTag _Ptr_cat_142696990(StatusEntry*, StatusEntry*)
+inline NonscalarTag Ptr_cat(StatusEntry*, StatusEntry*)
 {
     NonscalarTag _Cat;
     return _Cat;
 }
 
 class StatusEntryVector;
-StatusEntry* std_Uninit_move_24(StatusEntry* _First, StatusEntry* _Last, StatusEntry* _Dest, Alloc& _Al, StatusEntry* _Pval, NonscalarTag _Tag); // _Uninitialized_move
-inline StatusEntry* _Uninitialized_move_142696990(StatusEntry* _First, StatusEntry* _Last, StatusEntry* _Dest, Alloc& _Al)
+StatusEntry* std_Uninit_move_Status(StatusEntry* _First, StatusEntry* _Last, StatusEntry* _Dest, Alloc& _Al, StatusEntry* _Pval, NonscalarTag _Tag); // _Uninitialized_move
+inline StatusEntry* Uninitialized_move(StatusEntry* _First, StatusEntry* _Last, StatusEntry* _Dest, Alloc& _Al)
 {
-    return std_Uninit_move_24(_First, _Last, _Dest, _Al, (StatusEntry*)0, _Ptr_cat_142696990(_First, _Dest));
+    return std_Uninit_move_Status(_First, _Last, _Dest, _Al, (StatusEntry*)0, Ptr_cat(_First, _Dest));
 }
-void std_vector_Destroy_7(StatusEntryVector* apThis, StatusEntry* _First, StatusEntry* _Last) throw(); // _Destroy
+void std_vector_Destroy_Status(StatusEntryVector* apThis, StatusEntry* _First, StatusEntry* _Last) throw(); // _Destroy
 
 class StatusEntryVector
 {
@@ -6430,16 +6266,16 @@ public:
     unsigned __int64 size() const { return _Mylast - _Myfirst; }
     StatusEntry* _Umove(StatusEntry* _First, StatusEntry* _Last, StatusEntry* _Ptr)
     {
-        return _Uninitialized_move_142696990(_First, _Last, _Ptr, _Getal());
+        return Uninitialized_move(_First, _Last, _Ptr, _Getal());
     }
-    void std_vector_Reallocate_21(unsigned __int64 _Count); // _Reallocate
+    void std_vector_Reallocate_Status(unsigned __int64 _Count); // _Reallocate
 
     StatusEntry* _Myfirst;
     StatusEntry* _Mylast;
     StatusEntry* _Myend;
 };
 
-void StatusEntryVector::std_vector_Reallocate_21(unsigned __int64 _Count)
+void StatusEntryVector::std_vector_Reallocate_Status(unsigned __int64 _Count)
 {
     Alloc _Al = _Getal();
     StatusEntry* _Ptr = _Al.allocate(_Count);
@@ -6455,17 +6291,17 @@ void StatusEntryVector::std_vector_Reallocate_21(unsigned __int64 _Count)
     unsigned __int64 _Size = size();
     if (_Myfirst != 0)
     {
-        std_vector_Destroy_7(this, _Myfirst, _Mylast);
+        std_vector_Destroy_Status(this, _Myfirst, _Mylast);
         _Al.deallocate(_Myfirst, _Myend - _Myfirst);
     }
     _Myend = _Ptr + _Count;
     _Mylast = _Ptr + _Size;
     _Myfirst = _Ptr;
 }
-}   // namespace ns_std_vector_Reallocate_21
+}   // namespace ns_std_vector_Reallocate_Status
 
 // @f4 0x142696a60
-namespace ns_std_vector_Reserve_37 {
+namespace ns_std_vector_Reserve_Status {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -6477,55 +6313,55 @@ struct Vector {
     Element* last;
     Element* end;
 };
-size_t std_vector_Grow_to_16(Vector* vector, size_t count);
-void std_vector_Reallocate_21(Vector* vector, size_t capacity);
+size_t std_vector_Grow_to_Status(Vector* vector, size_t count);
+void std_vector_Reallocate_Status(Vector* vector, size_t capacity);
 
-// Makes room for count more 0xc0-byte elements (growth from std_vector_Grow_to_16, reallocation by std_vector_Reallocate_21).
-void std_vector_Reserve_26(Vector* vector, size_t count)
+// Makes room for count more 0xc0-byte elements (growth from std_vector_Grow_to_Status, reallocation by std_vector_Reallocate_Status).
+void std_vector_Reserve_Status(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->last) < count) {
         size_t size = vector->last - vector->first;
         if (0x155555555555555 - size < count) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_21(vector, std_vector_Grow_to_16(vector, size + count));
+        std_vector_Reallocate_Status(vector, std_vector_Grow_to_Status(vector, size + count));
     }
 }
-}   // namespace ns_std_vector_Reserve_37
+}   // namespace ns_std_vector_Reserve_Status
 
 // @f4 0x142696b00
-namespace ns_std_vector_Tidy_23 {
+namespace ns_std_vector_Tidy_Status {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* apMemory);
-void std_vector_Destroy_7(void* apThis, void* apFirst, void* apLast);
+void std_vector_Destroy_Status(void* apThis, void* apFirst, void* apLast);
 
-void std_vector_Tidy_23(void** apThis)
+void std_vector_Tidy_Status(void** apThis)
 {
 	if (apThis[0])
 	{
-		std_vector_Destroy_7(apThis, apThis[0], apThis[1]);
+		std_vector_Destroy_Status(apThis, apThis[0], apThis[1]);
 		bnet_impl_detail_ToValue_ctor_helper(apThis[0]);
 		apThis[0] = 0;
 		apThis[1] = 0;
 		apThis[2] = 0;
 	}
 }
-}   // namespace ns_std_vector_Tidy_23
+}   // namespace ns_std_vector_Tidy_Status
 
 // @f4 0x142696b70
-namespace ns_std_vector_Xlen_22 {
-// std_vector_Xlen_22: a std::vector growth check that failed: throws length_error("vector<T> too long").
+namespace ns_std_vector_Xlen_Status {
+// std_vector_Xlen_Status: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
-void std_vector_Xlen_22()
+void std_vector_Xlen_Status()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_22
+}   // namespace ns_std_vector_Xlen_Status
 
 // @f4 0x142696cf0
-namespace ns_std_vector_clear_15 {
+namespace ns_std_vector_clear_Status {
 extern "C" {
-    void std_vector_Destroy_7(void* param1, void* param2, void* param3);
+    void std_vector_Destroy_Status(void* param1, void* param2, void* param3);
 }
 
 struct TargetObject {
@@ -6533,20 +6369,20 @@ struct TargetObject {
     void* unk_field_1;
 };
 
-void std_vector_clear_15(TargetObject* self, void* unk_arg1) {
+void std_vector_clear_Status(TargetObject* self, void* unk_arg1) {
     void* arg_r8 = self->unk_field_1;
     void* arg_rdx = self->unk_field_0;
 
-    std_vector_Destroy_7(self, arg_rdx, arg_r8);
+    std_vector_Destroy_Status(self, arg_rdx, arg_r8);
 
     self->unk_field_0 = self->unk_field_0;
 
     self->unk_field_1 = self->unk_field_0;
 }
-}   // namespace ns_std_vector_clear_15
+}   // namespace ns_std_vector_clear_Status
 
 // @f4 0x142696f30
-namespace ns_std_vector_push_back_bnet_Status_ExtServerStatusResult_StatusEntry {
+namespace ns_std_vector_push_back_Status {
 // std::vector<bnet::Status::ExtServerStatusResult::StatusEntry>::push_back
 namespace bnet { namespace Status { class ExtServerStatusResult {
 public:
@@ -6568,36 +6404,36 @@ public:
         return (_Ptr < _Mylast && _Myfirst <= _Ptr);
     }
     std::allocator<StatusEntry> _Getal() const { return std::allocator<StatusEntry>(); }
-    void std_vector_Reserve_26(unsigned __int64 _Count); // _Reserve
-    void std_vector_push_back_bnet_Status_ExtServerStatusResult_StatusEntry(const StatusEntry& _Val);  // push_back
+    void std_vector_Reserve_Status(unsigned __int64 _Count); // _Reserve
+    void std_vector_push_back_Status(const StatusEntry& _Val);  // push_back
 
     StatusEntry* _Myfirst;
     StatusEntry* _Mylast;
     StatusEntry* _Myend;
 };
 
-void StatusEntryVector::std_vector_push_back_bnet_Status_ExtServerStatusResult_StatusEntry(const StatusEntry& _Val)
+void StatusEntryVector::std_vector_push_back_Status(const StatusEntry& _Val)
 {
     if (_Inside(&_Val))
     {
         unsigned __int64 _Idx = &_Val - _Myfirst;
         if (_Mylast == _Myend)
-            std_vector_Reserve_26(1);
+            std_vector_Reserve_Status(1);
         _Getal().construct(_Mylast, _Myfirst[_Idx]);
         ++_Mylast;
     }
     else
     {
         if (_Mylast == _Myend)
-            std_vector_Reserve_26(1);
+            std_vector_Reserve_Status(1);
         _Getal().construct(_Mylast, _Val);
         ++_Mylast;
     }
 }
-}   // namespace ns_std_vector_push_back_bnet_Status_ExtServerStatusResult_StatusEntry
+}   // namespace ns_std_vector_push_back_Status
 
 // @f4 0x1426970e0
-namespace ns_std_vector_reserve_38 {
+namespace ns_std_vector_reserve_Status {
 // A 192-byte element.  src: reasoned name
 struct Element {
     uint8_t m_pad00[0xc0];
@@ -6611,7 +6447,7 @@ struct ElementVector {
 };
 
 // Reallocates the vector for the requested element count.  src: reasoned name
-extern "C" void std_vector_Reallocate_21(void* vector, size_t count);
+extern "C" void std_vector_Reallocate_Status(void* vector, size_t count);
 
 // The standard library's length-error reporter.  src: CRT
 namespace std {
@@ -6628,12 +6464,12 @@ void ReserveElements(ElementVector* self, size_t count)
     if (count > (size_t)-1 / sizeof(Element))
         std::_Xlength_error("vector<T> too long");
 
-    std_vector_Reallocate_21(self, count);
+    std_vector_Reallocate_Status(self, count);
 }
-}   // namespace ns_std_vector_reserve_38
+}   // namespace ns_std_vector_reserve_Status
 
 // @f4 0x142698a40
-namespace ns_std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_reserve_4 {
+namespace ns_std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_reserve_2 {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -6645,7 +6481,7 @@ struct Vector {
 void std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Reallocate_2(Vector* vector, size_t count);
 
 // Reserves room for count 16-bit elements.
-void std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_reserve_4(Vector* vector, size_t count)
+void std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_reserve_2(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->first) < count) {
         if (count > 0x7FFFFFFFFFFFFFFF) {
@@ -6654,7 +6490,7 @@ void std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_reserve_4(Vector* vector,
         std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Reallocate_2(vector, count);
     }
 }
-}   // namespace ns_std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_reserve_4
+}   // namespace ns_std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_reserve_2
 
 // @f4 0x142698b70
 namespace ns_Sha256_Final {
@@ -6704,7 +6540,7 @@ void Sha256_Final(SHA256State &state, unsigned char *output) {
 }   // namespace ns_Sha256_Final
 
 // @f4 0x142698d90
-namespace ns_Sha256_Init_2 {
+namespace ns_Sha256_Init {
 // Initialise a SHA-256 context: the eight IV words, then clear the bit counter.
 // src: reasoned name (the constants are the FIPS 180-2 SHA-256 initial hash values)
 
@@ -6713,7 +6549,7 @@ struct Sha256Ctx {
     uint64_t bitCount;   // 0x20
 };
 
-void Sha256_Init_2(Sha256Ctx* self)
+void Sha256_Init(Sha256Ctx* self)
 {
     self->state[0] = 0x6a09e667;
     self->state[1] = 0xbb67ae85;
@@ -6725,7 +6561,7 @@ void Sha256_Init_2(Sha256Ctx* self)
     self->state[7] = 0x5be0cd19;
     self->bitCount = 0;
 }
-}   // namespace ns_Sha256_Init_2
+}   // namespace ns_Sha256_Init
 
 // @f4 0x142699d70
 namespace ns_std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_CdpChunk {
@@ -6754,7 +6590,7 @@ void std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_CdpChunk(std_D
 }   // namespace ns_std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_CdpChunk
 
 // @f4 0x142699dd0
-namespace ns_std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_CdpChunk_2 {
+namespace ns_std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_CdpChunk_Nonscalar_ptr_iterator_tag {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 struct BufferStorage
@@ -6783,7 +6619,7 @@ struct BufferedEntry
     uint8_t inlineBuffer[0x48];
 };
 
-void std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_CdpChunk_2(BufferedEntry* first, BufferedEntry* last)
+void std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_CdpChunk_Nonscalar_ptr_iterator_tag(BufferedEntry* first, BufferedEntry* last)
 {
     for (; first != last; ++first)
     {
@@ -6791,7 +6627,7 @@ void std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_CdpChunk_2(Buf
             first->storage.Release();
     }
 }
-}   // namespace ns_std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_CdpChunk_2
+}   // namespace ns_std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_CdpChunk_Nonscalar_ptr_iterator_tag
 
 // @f4 0x142699e70
 namespace ns_std_Alloc_destroy_Fn_bnet_impl_StdAllocator_bnet_CdpChunk_bnet_CdpChunk {
@@ -6818,7 +6654,7 @@ void std_Alloc_destroy_Fn_bnet_impl_StdAllocator_bnet_CdpChunk_bnet_CdpChunk(voi
 }   // namespace ns_std_Alloc_destroy_Fn_bnet_impl_StdAllocator_bnet_CdpChunk_bnet_CdpChunk
 
 // @f4 0x142699eb0
-namespace ns_std_Alloc_construct_Fn_22 {
+namespace ns_std_Alloc_construct_Fn_CdpChunk {
 namespace bnet {
 namespace _impl {
 
@@ -6857,11 +6693,11 @@ struct Wrapper
     }
 };
 
-void std_Alloc_construct_Fn_22(void* unused1, void* unused2, Wrapper* destination, Wrapper* source)
+void std_Alloc_construct_Fn_CdpChunk(void* unused1, void* unused2, Wrapper* destination, Wrapper* source)
 {
     ::new ((void*)destination) Wrapper(static_cast<Wrapper&&>(*source));
 }
-}   // namespace ns_std_Alloc_construct_Fn_22
+}   // namespace ns_std_Alloc_construct_Fn_CdpChunk
 
 // @f4 0x142699f00
 namespace ns_std_Move_bnet_CdpChunk_bnet_CdpChunk {
@@ -6888,7 +6724,7 @@ public:
 extern void* bnet_Logger_s_logFct;          // the log sink, when one is set
 extern int bnet_Logger_s_minSeverity;            // the most severe level that is logged
 extern int bnet_Logger_s_maxDetail;            // the logging threshold
-extern const char string_2710[];   // the library's log category
+extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];   // the library's log category
 
 namespace bnet {
 namespace _impl {
@@ -6984,23 +6820,23 @@ NamedRecord* std_Move_bnet_CdpChunk_bnet_CdpChunk(NamedRecord* apFirst, NamedRec
 }   // namespace ns_std_Move_bnet_CdpChunk_bnet_CdpChunk
 
 // @f4 0x14269a030
-namespace ns_std_vector_Umove_bnet_CdpChunk_bnet_CdpChunk_bnet_CdpChunk {
+namespace ns_std_vector_Umove_CdpChunk {
 struct Tag
 {
 };
-void std_Uninit_move_25(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+void std_Uninit_move_CdpChunk(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
 
-void std_vector_Umove_bnet_CdpChunk_bnet_CdpChunk_bnet_CdpChunk(void* apThis, void* apA, void* apB, void* apC)
+void std_vector_Umove_CdpChunk(void* apThis, void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_move_25(apA, apB, apC, &kTag, 0, kTag);
+	std_Uninit_move_CdpChunk(apA, apB, apC, &kTag, 0, kTag);
 }
-}   // namespace ns_std_vector_Umove_bnet_CdpChunk_bnet_CdpChunk_bnet_CdpChunk
+}   // namespace ns_std_vector_Umove_CdpChunk
 
 // @f4 0x14269a070
-namespace ns_std_Uninit_def_fill_n_12 {
+namespace ns_std_Uninit_def_fill_n_CdpChunk {
 struct NamedCountEntry;
-void std_Wrap_alloc_destroy_bnet_CdpChunk(void* apThis, NamedCountEntry* apItem);
+void std_Wrap_alloc_destroy_CdpChunk(void* apThis, NamedCountEntry* apItem);
 
 namespace bnet
 {
@@ -7018,7 +6854,7 @@ public:
     }
     void destroy(T* apItem)
     {
-        std_Wrap_alloc_destroy_bnet_CdpChunk(this, apItem);
+        std_Wrap_alloc_destroy_CdpChunk(this, apItem);
     }
 };
 
@@ -7075,7 +6911,7 @@ struct NamedCountEntry
 
 // src: reasoned name; the standard library's default-construct-n over raw storage (std::_Uninit_def_fill_n shape)
 // Default-constructs aCount entries in raw storage, destroying the ones already built if a constructor throws.
-void std_Uninit_def_fill_n_12(NamedCountEntry* apFirst, size_t aCount, bnet::_impl::StdAllocator<NamedCountEntry>& arAllocator)
+void std_Uninit_def_fill_n_CdpChunk(NamedCountEntry* apFirst, size_t aCount, bnet::_impl::StdAllocator<NamedCountEntry>& arAllocator)
 {
     NamedCountEntry* pNext = apFirst;
     try
@@ -7090,12 +6926,12 @@ void std_Uninit_def_fill_n_12(NamedCountEntry* apFirst, size_t aCount, bnet::_im
         throw;
     }
 }
-}   // namespace ns_std_Uninit_def_fill_n_12
+}   // namespace ns_std_Uninit_def_fill_n_CdpChunk
 
 // @f4 0x14269a0e0
-namespace ns_std_Uninit_move_29 {
+namespace ns_std_Uninit_move_CdpChunk {
 // Destroys one element through the allocator.
-void std_Wrap_alloc_destroy_bnet_CdpChunk(void* allocator, void* element);
+void std_Wrap_alloc_destroy_CdpChunk(void* allocator, void* element);
 
 namespace bnet {
 namespace _impl {
@@ -7103,7 +6939,7 @@ template <class T>
 class StdAllocator : public std::allocator<T> {
 public:
     StdAllocator() throw() {}
-    void destroy(T* p) { std_Wrap_alloc_destroy_bnet_CdpChunk(this, p); }
+    void destroy(T* p) { std_Wrap_alloc_destroy_CdpChunk(this, p); }
 };
 
 namespace _detail {
@@ -7142,42 +6978,42 @@ typedef bnet::_impl::StdAllocator<TargetElement> TargetAlloc;
 
 template TargetElement* std::_Uninit_move<TargetElement*, TargetElement*, TargetAlloc, TargetElement>(
     TargetElement*, TargetElement*, TargetElement*, std::_Wrap_alloc<TargetAlloc>&, TargetElement*, std::_Nonscalar_ptr_iterator_tag);
-}   // namespace ns_std_Uninit_move_29
+}   // namespace ns_std_Uninit_move_CdpChunk
 
 // @f4 0x14269a150
-namespace ns_std_Uninitialized_default_fill_n_7 {
+namespace ns_std_Uninitialized_default_fill_n_CdpChunk {
 struct Tag
 {
 };
-void std_Uninit_def_fill_n_12(void* apA, void* apB, void* apC, void* apD, Tag aTag);
+void std_Uninit_def_fill_n_CdpChunk(void* apA, void* apB, void* apC, void* apD, Tag aTag);
 
-void std_Uninitialized_default_fill_n_7(void* apA, void* apB, void* apC)
+void std_Uninitialized_default_fill_n_CdpChunk(void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_def_fill_n_12(apA, apB, apC, 0, kTag);
+	std_Uninit_def_fill_n_CdpChunk(apA, apB, apC, 0, kTag);
 }
-}   // namespace ns_std_Uninitialized_default_fill_n_7
+}   // namespace ns_std_Uninitialized_default_fill_n_CdpChunk
 
 // @f4 0x14269a170
-namespace ns_std_Uninitialized_move_26 {
-// std_Uninitialized_move_20: passes its four arguments on to std_Uninit_move_25 with a null fifth argument and an empty tag object
+namespace ns_std_Uninitialized_move_CdpChunk {
+// std_Uninitialized_move_CdpChunk: passes its four arguments on to std_Uninit_move_CdpChunk with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
 // src: reasoned (name unknown)
 
 struct Tag {
 };
 
-void std_Uninit_move_25(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+void std_Uninit_move_CdpChunk(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_20(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_CdpChunk(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     Tag tag;
-    std_Uninit_move_25(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_CdpChunk(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
 }
-}   // namespace ns_std_Uninitialized_move_26
+}   // namespace ns_std_Uninitialized_move_CdpChunk
 
 // @f4 0x14269a1e0
-namespace ns_std_Wrap_alloc_construct_bnet_CdpChunk_bnet_CdpChunk {
+namespace ns_std_Wrap_alloc_construct_CdpChunk {
 class Field
 {
 public:
@@ -7190,7 +7026,7 @@ public:
     Field(Field&& other);
 };
 
-void bnet_impl_detail_FixedString_ctor_BSModsManager(void* dst, void* src);
+void bnet_impl_detail_FixedString_ctor_char_64(void* dst, void* src);
 
 class Obj
 {
@@ -7206,20 +7042,20 @@ public:
             m_f1 = other.m_f1;
             void* d = &m_field;
             void* s = &other.m_field;
-            bnet_impl_detail_FixedString_ctor_BSModsManager(d, s);
+            bnet_impl_detail_FixedString_ctor_char_64(d, s);
         }
     }
 };
 
 // src: PC_PDB_2019 0x14269a1e0
-void std_Wrap_alloc_construct_bnet_CdpChunk_bnet_CdpChunk(void* self, Obj* dst, Obj& src)
+void std_Wrap_alloc_construct_CdpChunk(void* self, Obj* dst, Obj& src)
 {
     new (dst) Obj(static_cast<Obj&&>(src), dst);
 }
-}   // namespace ns_std_Wrap_alloc_construct_bnet_CdpChunk_bnet_CdpChunk
+}   // namespace ns_std_Wrap_alloc_construct_CdpChunk
 
 // @f4 0x14269a220
-namespace ns_std_allocator_traits_construct_21 {
+namespace ns_std_allocator_traits_construct_CdpChunk {
 class Field
 {
 public:
@@ -7232,7 +7068,7 @@ public:
     Field(Field&& other);
 };
 
-void bnet_impl_detail_FixedString_ctor_BSModsManager(void* dst, void* src);
+void bnet_impl_detail_FixedString_ctor_char_64(void* dst, void* src);
 
 class Obj
 {
@@ -7248,20 +7084,20 @@ public:
             m_f1 = other.m_f1;
             void* d = &m_field;
             void* s = &other.m_field;
-            bnet_impl_detail_FixedString_ctor_BSModsManager(d, s);
+            bnet_impl_detail_FixedString_ctor_char_64(d, s);
         }
     }
 };
 
 // src: PC_PDB_2019 0x14269a220
-void std_allocator_traits_construct_21(void* self, Obj* dst, Obj& src)
+void std_allocator_traits_construct_CdpChunk(void* self, Obj* dst, Obj& src)
 {
     new (dst) Obj(static_cast<Obj&&>(src), dst);
 }
-}   // namespace ns_std_allocator_traits_construct_21
+}   // namespace ns_std_allocator_traits_construct_CdpChunk
 
 // @f4 0x14269a260
-namespace ns_std_Wrap_alloc_destroy_bnet_CdpChunk {
+namespace ns_std_Wrap_alloc_destroy_CdpChunk {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* block);
 struct Object {
     char pad00[0x10];
@@ -7271,7 +7107,7 @@ struct Object {
 };
 
 // Frees the object's block at +0x10 through the function at 0x1465a34c0 and clears it.
-void std_Wrap_alloc_destroy_bnet_CdpChunk(void* self, Object* object)
+void std_Wrap_alloc_destroy_CdpChunk(void* self, Object* object)
 {
     if (object) {
         if (object->first) {
@@ -7282,10 +7118,10 @@ void std_Wrap_alloc_destroy_bnet_CdpChunk(void* self, Object* object)
         }
     }
 }
-}   // namespace ns_std_Wrap_alloc_destroy_bnet_CdpChunk
+}   // namespace ns_std_Wrap_alloc_destroy_CdpChunk
 
 // @f4 0x14269a2a0
-namespace ns_std_allocator_traits_destroy_bnet_impl_StdAllocator_bnet_CdpChunk_bnet_CdpChunk {
+namespace ns_std_allocator_traits_destroy_CdpChunk {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* block);
 struct Object {
     char pad00[0x10];
@@ -7295,7 +7131,7 @@ struct Object {
 };
 
 // Frees the object's block at +0x10 through the function at 0x1465a34c0 and clears it.
-void std_allocator_traits_destroy_bnet_impl_StdAllocator_bnet_CdpChunk_bnet_CdpChunk(void* self, Object* object)
+void std_allocator_traits_destroy_CdpChunk(void* self, Object* object)
 {
     if (object) {
         if (object->first) {
@@ -7306,7 +7142,7 @@ void std_allocator_traits_destroy_bnet_impl_StdAllocator_bnet_CdpChunk_bnet_CdpC
         }
     }
 }
-}   // namespace ns_std_allocator_traits_destroy_bnet_impl_StdAllocator_bnet_CdpChunk_bnet_CdpChunk
+}   // namespace ns_std_allocator_traits_destroy_CdpChunk
 
 // @f4 0x14269ab00
 namespace ns_std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_dtor {
@@ -7320,12 +7156,12 @@ void std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_dtor(void)
 }   // namespace ns_std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_dtor
 
 // @f4 0x14269be30
-namespace ns_std_Vector_const_iterator_Compat_5 {
+namespace ns_std_Vector_const_iterator_Compat_CdpChunk {
 // Does nothing (an empty override or callback).
-void std_Vector_const_iterator_Compat_5()
+void std_Vector_const_iterator_Compat_CdpChunk()
 {
 }
-}   // namespace ns_std_Vector_const_iterator_Compat_5
+}   // namespace ns_std_Vector_const_iterator_Compat_CdpChunk
 
 // @f4 0x14269be40
 namespace ns_std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Destroy {
@@ -7417,12 +7253,12 @@ Result Object::std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Mak
 }   // namespace ns_std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Make_iter
 
 // @f4 0x14269bf40
-namespace ns_std_vector_Orphan_range_bnet_CdpChunk_bnet_CdpChunk {
+namespace ns_std_vector_Orphan_range_CdpChunk {
 // Does nothing (an empty override or callback).
-void std_vector_Orphan_range_bnet_CdpChunk_bnet_CdpChunk()
+void std_vector_Orphan_range_CdpChunk()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_bnet_CdpChunk_bnet_CdpChunk
+}   // namespace ns_std_vector_Orphan_range_CdpChunk
 
 // @f4 0x14269bf50
 namespace ns_std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Reallocate {
@@ -7476,12 +7312,12 @@ public:
 };
 }}
 typedef std::_Wrap_alloc<bnet::_impl::StdAllocator<Element> > RangeAllocator;
-Element* std_Uninit_move_25(Element* first, Element* last, Element* out,
+Element* std_Uninit_move_CdpChunk(Element* first, Element* last, Element* out,
                        RangeAllocator& alloc, Element*, std::_Nonscalar_ptr_iterator_tag);
 inline Element* MoveRange(Element* first, Element* last, Element* out) {
     RangeAllocator alloc;
     std::_Nonscalar_ptr_iterator_tag tag;
-    return std_Uninit_move_25(first, last, out, alloc, nullptr, tag);
+    return std_Uninit_move_CdpChunk(first, last, out, alloc, nullptr, tag);
 }
 struct Vector {
     Element* first;
@@ -7512,7 +7348,7 @@ void Vector::std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Reall
 }   // namespace ns_std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Reallocate
 
 // @f4 0x14269c050
-namespace ns_std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Reserve_u_int64 {
+namespace ns_std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Reserve {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -7528,7 +7364,7 @@ size_t std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Grow_to(Vec
 void std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Reallocate(Vector* vector, size_t capacity);
 
 // Makes room for count more 0x70-byte elements (growth from std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Grow_to, reallocation by std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Reallocate).
-void std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Reserve_u_int64(Vector* vector, size_t count)
+void std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Reserve(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->last) < count) {
         size_t size = vector->last - vector->first;
@@ -7538,7 +7374,7 @@ void std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Reserve_u_int
         std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Reallocate(vector, std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Grow_to(vector, size + count));
     }
 }
-}   // namespace ns_std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Reserve_u_int64
+}   // namespace ns_std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Reserve
 
 // @f4 0x14269c0f0
 namespace ns_std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Tidy {
@@ -7729,7 +7565,7 @@ public:
     Element* last;
     Element* limit;
 
-    void std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Reserve_u_int64(size_t extra);
+    void std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Reserve(size_t extra);
     void std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_push_back(Element&& entry);
 };
 
@@ -7740,11 +7576,11 @@ void NameRecordVector::std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpC
     if (&entry < last && first <= &entry) {
         size_t index = &entry - first;
         if (last == limit)
-            std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Reserve_u_int64(1);
+            std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Reserve(1);
         std::allocator_traits<std::allocator<Element> >::construct(allocator, last, std::move(first[index]));
     } else {
         if (last == limit)
-            std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Reserve_u_int64(1);
+            std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Reserve(1);
         std::allocator_traits<std::allocator<Element> >::construct(allocator, last, std::move(entry));
     }
     ++last;
@@ -7860,19 +7696,19 @@ typedef std::_Wrap_alloc<bnet::_impl::StdAllocator<bnet::CdpChunk> > ChunkAlloc;
 
 bnet::CdpChunk* std_Move_bnet_CdpChunk_bnet_CdpChunk(bnet::CdpChunk* first, bnet::CdpChunk* last, bnet::CdpChunk* dest,
                               std::_Nonscalar_ptr_iterator_tag tag);
-void std_Uninit_def_fill_n_12(bnet::CdpChunk* first, size_t count, ChunkAlloc& al, bnet::CdpChunk* val,
+void std_Uninit_def_fill_n_CdpChunk(bnet::CdpChunk* first, size_t count, ChunkAlloc& al, bnet::CdpChunk* val,
                    std::_Nonscalar_ptr_iterator_tag tag);
 
 inline void UninitializedDefaultFillN(bnet::CdpChunk* first, size_t count, ChunkAlloc& al)
 {
-    std_Uninit_def_fill_n_12(first, count, al, std::_Val_type(first), std::_Ptr_cat(first, first));
+    std_Uninit_def_fill_n_CdpChunk(first, count, al, std::_Val_type(first), std::_Ptr_cat(first, first));
 }
 
 struct ChunkVector : ChunkVec
 {
     void std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_clear();
     void std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Destroy(bnet::CdpChunk* first, bnet::CdpChunk* last);
-    void std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Reserve_u_int64(size_t count);
+    void std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Reserve(size_t count);
     void std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Tidy();
     void std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_resize(size_t _Newsize);
 };
@@ -7895,7 +7731,7 @@ void ChunkVector::std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_
     else if (size() < _Newsize)
     {
         _Alty _Alval(this->_Getal());
-        std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Reserve_u_int64(_Newsize - size());
+        std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Reserve(_Newsize - size());
         try
         {
             UninitializedDefaultFillN(this->_Mylast, _Newsize - size(), _Alval);
@@ -7911,15 +7747,15 @@ void ChunkVector::std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_
 }   // namespace ns_std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_resize
 
 // @f4 0x14269ee10
-namespace ns_std_Find_if_bnet_ElementNode_bnet_KeyIs_bnet_ElementNode_bnet_ElementNode_bnet_KeyIs {
-int bnet_impl_StringUtil_Compare_char_char_u_int64(__int64, __int64, __int64);
+namespace ns_std_Find_if_bnet_ElementNode_bnet_KeyIs {
+int bnet_impl_StringUtil_Compare_char_uint64(__int64, __int64, __int64);
 
 static inline const uint64_t& min_id(const uint64_t& a, const uint64_t& b)
 {
     return b < a ? b : a;
 }
 
-__int64 std_Find_if_bnet_ElementNode_bnet_KeyIs_bnet_ElementNode_bnet_ElementNode_bnet_KeyIs(__int64 first, __int64 last, __int64 key)
+__int64 std_Find_if_bnet_ElementNode_bnet_KeyIs(__int64 first, __int64 last, __int64 key)
 {
     __int64 cursor;
     unsigned int r;
@@ -7934,7 +7770,7 @@ __int64 std_Find_if_bnet_ElementNode_bnet_KeyIs_bnet_ElementNode_bnet_ElementNod
                 uint64_t keyValue = *(uint64_t*)((char*)key + 8);
                 uint64_t nodekey = *(uint64_t*)cursor;
                 auto t1 = *(__int64*)((char*)cursor - 8);
-                r = bnet_impl_StringUtil_Compare_char_char_u_int64(t1, *(__int64*)key, min_id(nodekey, keyValue));
+                r = bnet_impl_StringUtil_Compare_char_uint64(t1, *(__int64*)key, min_id(nodekey, keyValue));
                 if ((uint64_t)r <= 0) {
                     nodekey2 = *(__int64*)cursor;
                     keyValue2 = *(__int64*)((char*)key + 8);
@@ -7957,24 +7793,24 @@ __int64 std_Find_if_bnet_ElementNode_bnet_KeyIs_bnet_ElementNode_bnet_ElementNod
     return first;
 }
 }
-}   // namespace ns_std_Find_if_bnet_ElementNode_bnet_KeyIs_bnet_ElementNode_bnet_ElementNode_bnet_KeyIs
+}   // namespace ns_std_Find_if_bnet_ElementNode_bnet_KeyIs
 
 // @f4 0x14269ef30
-namespace ns_std_vector_Umove_19 {
+namespace ns_std_vector_Umove_BasicSubString_char {
 struct Tag
 {
 };
-void std_Uninit_move_26(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+void std_Uninit_move_BasicSubString_char(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
 
-void std_vector_Umove_17(void* apThis, void* apA, void* apB, void* apC)
+void std_vector_Umove_BasicSubString_char(void* apThis, void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_move_26(apA, apB, apC, &kTag, 0, kTag);
+	std_Uninit_move_BasicSubString_char(apA, apB, apC, &kTag, 0, kTag);
 }
-}   // namespace ns_std_vector_Umove_19
+}   // namespace ns_std_vector_Umove_BasicSubString_char
 
 // @f4 0x14269ef80
-namespace ns_std_Uninit_move_30 {
+namespace ns_std_Uninit_move_BasicSubString_char {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
 struct Elem16
@@ -7985,7 +7821,7 @@ struct Elem16
 
 struct Alloc { int unk; };
 
-Elem16* std_Uninit_move_26(Elem16* first, Elem16* last, Elem16* dest, Alloc& al)
+Elem16* std_Uninit_move_BasicSubString_char(Elem16* first, Elem16* last, Elem16* dest, Alloc& al)
 {
     Elem16* start = dest;
     try
@@ -8004,29 +7840,29 @@ Elem16* std_Uninit_move_26(Elem16* first, Elem16* last, Elem16* dest, Alloc& al)
     }
     return dest;
 }
-}   // namespace ns_std_Uninit_move_30
+}   // namespace ns_std_Uninit_move_BasicSubString_char
 
 // @f4 0x14269efc0
-namespace ns_std_Uninitialized_move_27 {
-// std_Uninitialized_move_21: passes its four arguments on to std_Uninit_move_26 with a null fifth argument and an empty tag object
+namespace ns_std_Uninitialized_move_BasicSubString_char {
+// std_Uninitialized_move_BasicSubString_char: passes its four arguments on to std_Uninit_move_BasicSubString_char with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
 // src: reasoned (name unknown)
 
 struct Tag {
 };
 
-void std_Uninit_move_26(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+void std_Uninit_move_BasicSubString_char(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_21(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_BasicSubString_char(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     Tag tag;
-    std_Uninit_move_26(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_BasicSubString_char(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
 }
-}   // namespace ns_std_Uninitialized_move_27
+}   // namespace ns_std_Uninitialized_move_BasicSubString_char
 
 // @f4 0x14269f060
 namespace ns_std_find_if_bnet_ElementNode_bnet_KeyIs {
-uint64_t std_Find_if_bnet_ElementNode_bnet_KeyIs_bnet_ElementNode_bnet_ElementNode_bnet_KeyIs(uint64_t, uint64_t, uint64_t);
+uint64_t std_Find_if_bnet_ElementNode_bnet_KeyIs(uint64_t, uint64_t, uint64_t);
 
 uint64_t std_find_if_bnet_ElementNode_bnet_KeyIs(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
@@ -8039,13 +7875,13 @@ uint64_t std_find_if_bnet_ElementNode_bnet_KeyIs(uint64_t arg1, uint64_t arg2, u
     localState1.value1 = value1;
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg3 + 0x8);
     localState1.value2 = value3;
-    const uint64_t callResult1 = std_Find_if_bnet_ElementNode_bnet_KeyIs_bnet_ElementNode_bnet_ElementNode_bnet_KeyIs(arg1, arg2, reinterpret_cast<uintptr_t>(&localState1));
+    const uint64_t callResult1 = std_Find_if_bnet_ElementNode_bnet_KeyIs(arg1, arg2, reinterpret_cast<uintptr_t>(&localState1));
     return callResult1;
 }
 }   // namespace ns_std_find_if_bnet_ElementNode_bnet_KeyIs
 
 // @f4 0x14269f220
-namespace ns_std_vector_dtor_23 {
+namespace ns_std_vector_dtor_BasicSubString_char {
 extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
 
 struct Object
@@ -8055,7 +7891,7 @@ struct Object
     void* field3;
 };
 
-void std_vector_dtor_23(Object* apArg1)
+void std_vector_dtor_BasicSubString_char(Object* apArg1)
 {
     void* ptr = apArg1->field1;
     if (ptr) {
@@ -8065,10 +7901,10 @@ void std_vector_dtor_23(Object* apArg1)
         apArg1->field3 = nullptr;
     }
 }
-}   // namespace ns_std_vector_dtor_23
+}   // namespace ns_std_vector_dtor_BasicSubString_char
 
 // @f4 0x1426a0500
-namespace ns_std_vector_Reallocate_22 {
+namespace ns_std_vector_Reallocate_BasicSubString_char {
 // The VS2012 std::vector<T>::_Reallocate of a 16-byte element, with the unit's allocation hooks (reasoned name pending).
 extern void* (*bnet_impl_Memory_s_allocator)(size_t aSize);   // the unit's allocation hook
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void* apBlock);    // the unit's free hook
@@ -8100,13 +7936,13 @@ inline _Nonscalar_ptr_iterator_tag _Ptr_cat(VectorItem*&, VectorItem*&)
 }
 
 // std::_Uninit_move<VectorItem*, VectorItem*, ItemAllocator, VectorItem>
-VectorItem* std_Uninit_move_26(VectorItem* _First, VectorItem* _Last, VectorItem* _Dest,
+VectorItem* std_Uninit_move_BasicSubString_char(VectorItem* _First, VectorItem* _Last, VectorItem* _Dest,
                             ItemAllocator& _Al, VectorItem* _Valty, _Nonscalar_ptr_iterator_tag _Tag);
 
 class ItemVector
 {
 public:
-    void std_vector_Reallocate_22(size_t _Count);
+    void std_vector_Reallocate_BasicSubString_char(size_t _Count);
 
     void _Destroy(VectorItem* _First, VectorItem* _Last)
     {
@@ -8120,13 +7956,13 @@ public:
     VectorItem* _Myend;     // 10
 };
 
-void ItemVector::std_vector_Reallocate_22(size_t _Count)
+void ItemVector::std_vector_Reallocate_BasicSubString_char(size_t _Count)
 {
     ItemAllocator _Al;
     VectorItem* _Ptr = _Al.allocate(_Count);
 
     try {
-        std_Uninit_move_26(_Myfirst, _Mylast, _Ptr, _Al, (VectorItem*)0, _Ptr_cat(_Myfirst, _Ptr));
+        std_Uninit_move_BasicSubString_char(_Myfirst, _Mylast, _Ptr, _Al, (VectorItem*)0, _Ptr_cat(_Myfirst, _Ptr));
     } catch (...) {
         _Al.deallocate(_Ptr, _Count);
         throw;
@@ -8142,10 +7978,10 @@ void ItemVector::std_vector_Reallocate_22(size_t _Count)
     _Mylast = _Ptr + _Size;
     _Myfirst = _Ptr;
 }
-}   // namespace ns_std_vector_Reallocate_22
+}   // namespace ns_std_vector_Reallocate_BasicSubString_char
 
 // @f4 0x1426a05a0
-namespace ns_std_vector_Reserve_39 {
+namespace ns_std_vector_Reserve_BasicSubString_char {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -8157,7 +7993,7 @@ struct Vector {
     Element* last;
     Element* end;
 };
-void std_vector_Reallocate_22(Vector* vector, size_t capacity);
+void std_vector_Reallocate_BasicSubString_char(Vector* vector, size_t capacity);
 
 // The capacity to grow to for count elements (half again, at least count).
 inline size_t GrowTo(const Vector* vector, size_t count)
@@ -8170,21 +8006,21 @@ inline size_t GrowTo(const Vector* vector, size_t count)
     return capacity;
 }
 
-// Makes room for count more 0x10-byte elements (reallocation by std_vector_Reallocate_22).
-void std_vector_Reserve_28(Vector* vector, size_t count)
+// Makes room for count more 0x10-byte elements (reallocation by std_vector_Reallocate_BasicSubString_char).
+void std_vector_Reserve_BasicSubString_char(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->last) < count) {
         size_t size = vector->last - vector->first;
         if (0xFFFFFFFFFFFFFFF - size < count) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_22(vector, GrowTo(vector, size + count));
+        std_vector_Reallocate_BasicSubString_char(vector, GrowTo(vector, size + count));
     }
 }
-}   // namespace ns_std_vector_Reserve_39
+}   // namespace ns_std_vector_Reserve_BasicSubString_char
 
 // @f4 0x1426a0630
-namespace ns_std_vector_Tidy_24 {
+namespace ns_std_vector_Tidy_BasicSubString_char {
 extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
 
 struct Object
@@ -8194,7 +8030,7 @@ struct Object
     void* field3;
 };
 
-void std_vector_Tidy_24(Object* apArg1)
+void std_vector_Tidy_BasicSubString_char(Object* apArg1)
 {
     void* ptr = apArg1->field1;
     if (ptr) {
@@ -8204,22 +8040,22 @@ void std_vector_Tidy_24(Object* apArg1)
         apArg1->field3 = nullptr;
     }
 }
-}   // namespace ns_std_vector_Tidy_24
+}   // namespace ns_std_vector_Tidy_BasicSubString_char
 
 // @f4 0x1426a0670
-namespace ns_std_vector_Xlen_23 {
-// std_vector_Xlen_23: a std::vector growth check that failed: throws length_error("vector<T> too long").
+namespace ns_std_vector_Xlen_BasicSubString_char {
+// std_vector_Xlen_BasicSubString_char: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
-void std_vector_Xlen_23()
+void std_vector_Xlen_BasicSubString_char()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_23
+}   // namespace ns_std_vector_Xlen_BasicSubString_char
 
 // @f4 0x1426a0990
-namespace ns_std_vector_push_back_bnet_BasicSubString_char {
-extern "C" void std_vector_Reserve_28(void* self, int flag);
+namespace ns_std_vector_push_back_BasicSubString_char {
+extern "C" void std_vector_Reserve_BasicSubString_char(void* self, int flag);
 
 struct Cls {
     uint8_t* begin;
@@ -8227,19 +8063,19 @@ struct Cls {
     uint8_t* capacity;
 };
 
-extern "C" void std_vector_push_back_bnet_BasicSubString_char(Cls* self, uint8_t* pos)
+extern "C" void std_vector_push_back_BasicSubString_char(Cls* self, uint8_t* pos)
 {
     uint8_t* rax = self->end;
     uint8_t* rdi = pos;
     if (pos < rax && self->begin <= pos) {
         uint64_t diff = static_cast<uint64_t>(pos - self->begin);
         if (rax == self->capacity) {
-            std_vector_Reserve_28(self, 1);
+            std_vector_Reserve_BasicSubString_char(self, 1);
         }
         rdi = reinterpret_cast<uint8_t*>((diff & 0xfffffffffffffff0ULL) + reinterpret_cast<uint64_t>(self->begin));
     } else {
         if (rax == self->capacity) {
-            std_vector_Reserve_28(self, 1);
+            std_vector_Reserve_BasicSubString_char(self, 1);
         }
     }
     uint8_t* rcx = self->end;
@@ -8249,10 +8085,10 @@ extern "C" void std_vector_push_back_bnet_BasicSubString_char(Cls* self, uint8_t
     }
     self->end += 0x10;
 }
-}   // namespace ns_std_vector_push_back_bnet_BasicSubString_char
+}   // namespace ns_std_vector_push_back_BasicSubString_char
 
 // @f4 0x1426a0a60
-namespace ns_std_vector_reserve_40 {
+namespace ns_std_vector_reserve_BasicSubString_char {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -8264,19 +8100,19 @@ struct Vector {
     Element* last;
     Element* end;
 };
-void std_vector_Reallocate_22(Vector* vector, size_t count);
+void std_vector_Reallocate_BasicSubString_char(Vector* vector, size_t count);
 
 // Reserves room for count 16-byte elements.
-void std_vector_reserve_29(Vector* vector, size_t count)
+void std_vector_reserve_BasicSubString_char(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->first) < count) {
         if (count > 0xFFFFFFFFFFFFFFF) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_22(vector, count);
+        std_vector_Reallocate_BasicSubString_char(vector, count);
     }
 }
-}   // namespace ns_std_vector_reserve_40
+}   // namespace ns_std_vector_reserve_BasicSubString_char
 
 // @f4 0x1426a2a00
 namespace ns_std_Copy_impl_bnet_MediaImageFile_bnet_MediaImageFile {
@@ -8336,7 +8172,7 @@ struct Element
 	Storage storage;
 };
 
-void bnet_impl_detail_FixedString_Append_67(Element* destination, void* buffer, unsigned long long size);
+void bnet_impl_detail_FixedString_Append_300_uint64(Element* destination, void* buffer, unsigned long long size);
 
 Element* std_Copy_impl_bnet_MediaImageFile_bnet_MediaImageFile(Element* first, Element* last, Element* destination)
 {
@@ -8347,7 +8183,7 @@ Element* std_Copy_impl_bnet_MediaImageFile_bnet_MediaImageFile(Element* first, E
 
 		unsigned long long size = first->storage.unk08;
 		void* buffer = first->storage.unk00 == first->unk00 ? &first->storage.unk10 : first->unk00;
-		bnet_impl_detail_FixedString_Append_67(destination, buffer, size);
+		bnet_impl_detail_FixedString_Append_300_uint64(destination, buffer, size);
 		destination->storage.unk140 = first->storage.unk140;
 		destination->storage.unk148 = first->storage.unk148;
 		destination->storage.unk150 = first->storage.unk150;
@@ -8374,7 +8210,7 @@ void DestroySlotRangeOfStride4A0(SlotStorage4A0* begin, SlotStorage4A0* end) {
 }   // namespace ns_std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_UgcComment
 
 // @f4 0x1426a2b10
-namespace ns_std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_UgcComment_2 {
+namespace ns_std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_UgcComment_Nonscalar_ptr_iterator_tag {
 typedef uint8_t SlotStorage4A0[0x4a0];
 extern void bnet_UgcComment_dtor(SlotStorage4A0*);
 
@@ -8386,15 +8222,15 @@ void DestroySlotRangeOfStride4A0(SlotStorage4A0* begin, SlotStorage4A0* end) {
         }
     }
 }
-}   // namespace ns_std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_UgcComment_2
+}   // namespace ns_std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_UgcComment_Nonscalar_ptr_iterator_tag
 
 // @f4 0x1426a3100
-namespace ns_std_Alloc_construct_Fn_23 {
-// std_Alloc_construct_Fn_23: allocator construct of a (FixedString, vector) pair by move
-struct FixedString_1426a9130
+namespace ns_std_Alloc_construct_Fn_MediaImage {
+// std_Alloc_construct_Fn_MediaImage: allocator construct of a (FixedString, vector) pair by move
+struct LocalFixedString
 {
-    FixedString_1426a9130(FixedString_1426a9130&& arOther);
-    ~FixedString_1426a9130();
+    LocalFixedString(LocalFixedString&& arOther);
+    ~LocalFixedString();
     char data[0x68];
 };
 
@@ -8411,9 +8247,9 @@ struct Vector : VectorVal
 {
     Vector(Vector&& arOther) : pEnd(0)
     {
-        bnet_impl_FixedVector_operator_assign_16(arOther);
+        bnet_impl_FixedVector_operator_assign_MediaImageFile_3_1_2(arOther);
     }
-    void bnet_impl_FixedVector_operator_assign_16(Vector& arOther); // _Assign_rv
+    void bnet_impl_FixedVector_operator_assign_MediaImageFile_3_1_2(Vector& arOther); // _Assign_rv
 
     void* pEnd;
 };
@@ -8421,23 +8257,23 @@ struct Vector : VectorVal
 struct Pair
 {
     Pair(Pair&& arOther) : first(std::move(arOther.first)), second(std::move(arOther.second)) {}
-    FixedString_1426a9130 first;   // +0x00
+    LocalFixedString first;   // +0x00
     Vector second;       // +0x68
 };
 
 struct Allocator
 {
-    void std_Alloc_construct_Fn_23(void* apUnused, Pair* apWhere, Pair&& arValue);
+    void std_Alloc_construct_Fn_MediaImage(void* apUnused, Pair* apWhere, Pair&& arValue);
 };
 
-void Allocator::std_Alloc_construct_Fn_23(void* apUnused, Pair* apWhere, Pair&& arValue)
+void Allocator::std_Alloc_construct_Fn_MediaImage(void* apUnused, Pair* apWhere, Pair&& arValue)
 {
     ::new ((void*)apWhere) Pair(std::move(arValue));
 }
-}   // namespace ns_std_Alloc_construct_Fn_23
+}   // namespace ns_std_Alloc_construct_Fn_MediaImage
 
 // @f4 0x1426a3180
-namespace ns_std_Alloc_construct_Fn_24 {
+namespace ns_std_Alloc_construct_Fn_bnet_MediaImageFile_int {
 // The element type; its constructor from another element is bnet_MediaImageFile_ctor_2.
 struct Element;
 
@@ -8457,14 +8293,14 @@ struct ElementAllocator
 
 // std::_Alloc_construct's default path for an allocator without construct: a placement new of the element at
 // a_where from a_value (nothing when a_where is null). The tag and the allocator are not used.
-void std_Alloc_construct_Fn_24(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
+void std_Alloc_construct_Fn_bnet_MediaImageFile_int(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
 {
     ::new (static_cast<void*>(a_where)) Element(std::forward<Element>(a_value));
 }
-}   // namespace ns_std_Alloc_construct_Fn_24
+}   // namespace ns_std_Alloc_construct_Fn_bnet_MediaImageFile_int
 
 // @f4 0x1426a31b0
-namespace ns_std_Alloc_construct_Fn_25 {
+namespace ns_std_Alloc_construct_Fn_bnet_MediaImageFile_int_2 {
 // The element type; its constructor from another element is bnet_MediaImageFile_ctor.
 struct Element;
 
@@ -8484,36 +8320,36 @@ struct ElementAllocator
 
 // std::_Alloc_construct's default path for an allocator without construct: a placement new of the element at
 // a_where from a_value (nothing when a_where is null). The tag and the allocator are not used.
-void std_Alloc_construct_Fn_25(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
+void std_Alloc_construct_Fn_bnet_MediaImageFile_int_2(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
 {
     ::new (static_cast<void*>(a_where)) Element(std::forward<Element>(a_value));
 }
-}   // namespace ns_std_Alloc_construct_Fn_25
+}   // namespace ns_std_Alloc_construct_Fn_bnet_MediaImageFile_int_2
 
 // @f4 0x1426a31f0
-namespace ns_std_Alloc_construct_Fn_26 {
-struct Base_bnet_impl_detail_FixedString_ctor_29
+namespace ns_std_Alloc_construct_Fn_MediaLink {
+struct Base_bnet_impl_detail_FixedString_ctor_char_70
 {
-    Base_bnet_impl_detail_FixedString_ctor_29(const Base_bnet_impl_detail_FixedString_ctor_29& src);
-    ~Base_bnet_impl_detail_FixedString_ctor_29();
+    Base_bnet_impl_detail_FixedString_ctor_char_70(const Base_bnet_impl_detail_FixedString_ctor_char_70& src);
+    ~Base_bnet_impl_detail_FixedString_ctor_char_70();
     char data[0x68];
 };
 
 struct Member;
-void bnet_impl_detail_FixedString_ctor_24(Member* self, const Member& src);
+void bnet_impl_detail_FixedString_ctor_char_300(Member* self, const Member& src);
 
 struct Member
 {
     char data[0x80];
 };
 
-struct Elem : Base_bnet_impl_detail_FixedString_ctor_29
+struct Elem : Base_bnet_impl_detail_FixedString_ctor_char_70
 {
-    Elem(const Elem& src) : Base_bnet_impl_detail_FixedString_ctor_29(src), a68(src.a68)
+    Elem(const Elem& src) : Base_bnet_impl_detail_FixedString_ctor_char_70(src), a68(src.a68)
     {
         Member* d = &m70;
         const Member* s = &src.m70;
-        bnet_impl_detail_FixedString_ctor_24(d, *s);
+        bnet_impl_detail_FixedString_ctor_char_300(d, *s);
     }
 
     int a68;
@@ -8523,38 +8359,38 @@ struct Elem : Base_bnet_impl_detail_FixedString_ctor_29
 
 struct Allocator
 {
-    void std_Alloc_construct_Fn_26(void* unused, Elem* where, const Elem& src);
+    void std_Alloc_construct_Fn_MediaLink(void* unused, Elem* where, const Elem& src);
 };
 
-void Allocator::std_Alloc_construct_Fn_26(void* unused, Elem* where, const Elem& src)
+void Allocator::std_Alloc_construct_Fn_MediaLink(void* unused, Elem* where, const Elem& src)
 {
     new ((void*)where) Elem(src);
 }
-}   // namespace ns_std_Alloc_construct_Fn_26
+}   // namespace ns_std_Alloc_construct_Fn_MediaLink
 
 // @f4 0x1426a3250
-namespace ns_std_Alloc_construct_Fn_27 {
-// std_Alloc_construct_Fn_27: placement copy-constructs an object into storage the caller
+namespace ns_std_Alloc_construct_Fn_bnet_VCCS_Price_2 {
+// std_Alloc_construct_Fn_bnet_VCCS_Price_2: placement copy-constructs an object into storage the caller
 // provides. The copy constructor is out of line at 0x14268f600.
-struct _bnet_VCCS_Price_ctor_bnet_VCCS_Price
+struct _bnet_VCCS_Price_ctor
 {
     int unk00;
 
-    _bnet_VCCS_Price_ctor_bnet_VCCS_Price(const _bnet_VCCS_Price_ctor_bnet_VCCS_Price& src);
+    _bnet_VCCS_Price_ctor(const _bnet_VCCS_Price_ctor& src);
 };
 
-void std_Alloc_construct_Fn_27(void* unused, void* unused2, _bnet_VCCS_Price_ctor_bnet_VCCS_Price* dest, const _bnet_VCCS_Price_ctor_bnet_VCCS_Price* src)
+void std_Alloc_construct_Fn_bnet_VCCS_Price_2(void* unused, void* unused2, _bnet_VCCS_Price_ctor* dest, const _bnet_VCCS_Price_ctor* src)
 {
-    new (dest) _bnet_VCCS_Price_ctor_bnet_VCCS_Price(*src);
+    new (dest) _bnet_VCCS_Price_ctor(*src);
 }
-}   // namespace ns_std_Alloc_construct_Fn_27
+}   // namespace ns_std_Alloc_construct_Fn_bnet_VCCS_Price_2
 
 // @f4 0x1426a3290
-namespace ns_std_Alloc_construct_Fn_28 {
-// A bnet fixed-buffer string; its move constructor is bnet_impl_detail_FixedString_ctor_28.
+namespace ns_std_Alloc_construct_Fn_UgcAuthor {
+// A bnet fixed-buffer string; its move constructor is bnet_impl_detail_FixedString_ctor_char_40.
 struct FixedString;
 
-FixedString* bnet_impl_detail_FixedString_ctor_28(FixedString* a_this, FixedString& a_source);
+FixedString* bnet_impl_detail_FixedString_ctor_char_40(FixedString* a_this, FixedString& a_source);
 
 struct FixedString {
     char* m_begin;
@@ -8563,7 +8399,7 @@ struct FixedString {
     uint64_t m_size;
     char m_buffer;
 
-    FixedString(FixedString&& a_source) { bnet_impl_detail_FixedString_ctor_28(this, a_source); }
+    FixedString(FixedString&& a_source) { bnet_impl_detail_FixedString_ctor_char_40(this, a_source); }
 };
 
 // The string's allocator (stateless, without a construct member of its own).
@@ -8573,24 +8409,24 @@ struct StringAllocator
 
 // std::_Alloc_construct's default path for an allocator without construct: a placement new of the string at
 // a_where, moved from a_value (nothing when a_where is null). The tag and the allocator are not used.
-void std_Alloc_construct_Fn_28(std::_Wrap_int, StringAllocator&, FixedString* a_where, FixedString&& a_value)
+void std_Alloc_construct_Fn_UgcAuthor(std::_Wrap_int, StringAllocator&, FixedString* a_where, FixedString&& a_value)
 {
     ::new (static_cast<void*>(a_where)) FixedString(std::forward<FixedString>(a_value));
 }
-}   // namespace ns_std_Alloc_construct_Fn_28
+}   // namespace ns_std_Alloc_construct_Fn_UgcAuthor
 
 // @f4 0x1426a32e0
-namespace ns_std_Alloc_construct_Fn_29 {
-// The element type; its constructor from another element is bnet_UgcComment_ctor_bnet_UgcComment.
+namespace ns_std_Alloc_construct_Fn_UgcComment {
+// The element type; its constructor from another element is bnet_UgcComment_ctor.
 struct Element;
 
-Element* bnet_UgcComment_ctor_bnet_UgcComment(Element* a_this, Element& a_source);
+Element* bnet_UgcComment_ctor(Element* a_this, Element& a_source);
 
 struct Element
 {
     void* m_unk00;
 
-    Element(Element&& a_source) { bnet_UgcComment_ctor_bnet_UgcComment(this, a_source); }
+    Element(Element&& a_source) { bnet_UgcComment_ctor(this, a_source); }
 };
 
 // The element's allocator (stateless, without a construct member of its own).
@@ -8600,24 +8436,24 @@ struct ElementAllocator
 
 // std::_Alloc_construct's default path for an allocator without construct: a placement new of the element at
 // a_where from a_value (nothing when a_where is null). The tag and the allocator are not used.
-void std_Alloc_construct_Fn_29(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
+void std_Alloc_construct_Fn_UgcComment(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
 {
     ::new (static_cast<void*>(a_where)) Element(std::forward<Element>(a_value));
 }
-}   // namespace ns_std_Alloc_construct_Fn_29
+}   // namespace ns_std_Alloc_construct_Fn_UgcComment
 
 // @f4 0x1426a3320
-namespace ns_std_Alloc_construct_Fn_30 {
-// The element type; its constructor from another element is bnet_UgcContent_ctor_bnet_UgcContent.
+namespace ns_std_Alloc_construct_Fn_UgcContent {
+// The element type; its constructor from another element is bnet_UgcContent_ctor_2.
 struct Element;
 
-Element* bnet_UgcContent_ctor_bnet_UgcContent(Element* a_this, Element& a_source);
+Element* bnet_UgcContent_ctor_2(Element* a_this, Element& a_source);
 
 struct Element
 {
     void* m_unk00;
 
-    Element(Element&& a_source) { bnet_UgcContent_ctor_bnet_UgcContent(this, a_source); }
+    Element(Element&& a_source) { bnet_UgcContent_ctor_2(this, a_source); }
 };
 
 // The element's allocator (stateless, without a construct member of its own).
@@ -8627,15 +8463,15 @@ struct ElementAllocator
 
 // std::_Alloc_construct's default path for an allocator without construct: a placement new of the element at
 // a_where from a_value (nothing when a_where is null). The tag and the allocator are not used.
-void std_Alloc_construct_Fn_30(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
+void std_Alloc_construct_Fn_UgcContent(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
 {
     ::new (static_cast<void*>(a_where)) Element(std::forward<Element>(a_value));
 }
-}   // namespace ns_std_Alloc_construct_Fn_30
+}   // namespace ns_std_Alloc_construct_Fn_UgcContent
 
 // @f4 0x1426a3360
-namespace ns_std_Alloc_construct_Fn_31 {
-// src: placeholder name std_Alloc_construct_Fn_31 (no PDB entry for this address)
+namespace ns_std_Alloc_construct_Fn_UgcNotification {
+// src: placeholder name std_Alloc_construct_Fn_UgcNotification (no PDB entry for this address)
 // Construct one element in place (placement new, so the slot is null-tested).
 void bnet_UgcNotification_ctor(void *dst, void *src);
 
@@ -8643,15 +8479,15 @@ struct Element {
 	Element(Element &other) { bnet_UgcNotification_ctor(this, &other); }
 };
 
-void std_Alloc_construct_Fn_31(void *allocator, void *unused, Element *ptr, Element *value)
+void std_Alloc_construct_Fn_UgcNotification(void *allocator, void *unused, Element *ptr, Element *value)
 {
 	::new (static_cast<void *>(ptr)) Element(*value);
 }
-}   // namespace ns_std_Alloc_construct_Fn_31
+}   // namespace ns_std_Alloc_construct_Fn_UgcNotification
 
 // @f4 0x1426a33a0
-namespace ns_std_Alloc_construct_Fn_32 {
-// src: placeholder name std_Alloc_construct_Fn_32 (no PDB entry for this address)
+namespace ns_std_Alloc_construct_Fn_UgcReleaseNote {
+// src: placeholder name std_Alloc_construct_Fn_UgcReleaseNote (no PDB entry for this address)
 // Construct one element in place (placement new, so the slot is null-tested).
 void bnet_UgcReleaseNote_ctor(void *dst, void *src);
 
@@ -8659,14 +8495,14 @@ struct Element {
 	Element(Element &other) { bnet_UgcReleaseNote_ctor(this, &other); }
 };
 
-void std_Alloc_construct_Fn_32(void *allocator, void *unused, Element *ptr, Element *value)
+void std_Alloc_construct_Fn_UgcReleaseNote(void *allocator, void *unused, Element *ptr, Element *value)
 {
 	::new (static_cast<void *>(ptr)) Element(*value);
 }
-}   // namespace ns_std_Alloc_construct_Fn_32
+}   // namespace ns_std_Alloc_construct_Fn_UgcReleaseNote
 
 // @f4 0x1426a33d0
-namespace ns_std_vector_Insert_7 {
+namespace ns_std_vector_Insert_FixedString_10 {
 // src: reasoned - VC11 std::vector<bnet::_impl::element (48 bytes)>::_Insert(where, first, last, forward_iterator_tag)
 struct FixedString64 { char data[48]; };  // src: reasoned (element stride 48)
 struct FixedStringAlloc { };              // src: reasoned (stateless StdAllocator)
@@ -8678,14 +8514,14 @@ struct FixedStringVector { FixedString64* first; FixedString64* last; FixedStrin
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
-size_t std_vector_Grow_to_9(FixedStringVector* self, size_t count);
-FixedString64* std_Uninit_move_15(FixedString64* first, FixedString64* last, FixedString64* dest, FixedStringAlloc& al, FixedString64* valType, NonscalarPtrTag tag);
-FixedString64* std_Uninit_copy_13(FixedStringIter first, FixedStringIter last, FixedString64* dest, FixedStringAlloc& al, NonscalarPtrTag tag);
-void std_rotate_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_2(FixedString64* first, FixedString64* mid, FixedString64* last);
-void std_vector_Destroy_BSModsManager(FixedStringVector* self, FixedString64* first, FixedString64* last);
+size_t std_vector_Grow_to_FixedString_10(FixedStringVector* self, size_t count);
+FixedString64* std_Uninit_move_FixedString_10(FixedString64* first, FixedString64* last, FixedString64* dest, FixedStringAlloc& al, FixedString64* valType, NonscalarPtrTag tag);
+FixedString64* std_Uninit_copy_FixedString_10(FixedStringIter first, FixedStringIter last, FixedString64* dest, FixedStringAlloc& al, NonscalarPtrTag tag);
+void std_rotate_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char(FixedString64* first, FixedString64* mid, FixedString64* last);
+void std_vector_Destroy_FixedString_10(FixedStringVector* self, FixedString64* first, FixedString64* last);
 namespace std { __declspec(noreturn) __declspec(dllimport) void __cdecl _Xlength_error(const char*); }
 
-void std_vector_Insert_7(FixedStringVector* self, FixedStringIter where, FixedStringIter first, FixedStringIter last)
+void std_vector_Insert_FixedString_10(FixedStringVector* self, FixedStringIter where, FixedStringIter first, FixedStringIter last)
 {
   size_t count = last.ptr - first.ptr;
   if (count == 0)
@@ -8694,26 +8530,26 @@ void std_vector_Insert_7(FixedStringVector* self, FixedStringIter where, FixedSt
   {
     if (0x555555555555555ull - (size_t)(self->last - self->first) < count)
       std::_Xlength_error("vector<T> too long");
-    size_t capacity = std_vector_Grow_to_9(self, (size_t)(self->last - self->first) + count);
+    size_t capacity = std_vector_Grow_to_FixedString_10(self, (size_t)(self->last - self->first) + count);
     FixedString64* newvec = (FixedString64*)bnet_impl_Memory_s_allocator(capacity * sizeof(FixedString64));
     FixedString64* ptr = newvec;
     try
     {
       FixedStringAlloc al;
-      ptr = std_Uninit_move_15(self->first, where.ptr, newvec, al, ValType(self->first), PtrCat(self->first, newvec));
-      ptr = std_Uninit_copy_13(first, last, ptr, al, PtrCat(first.ptr, ptr));
-      std_Uninit_move_15(where.ptr, self->last, ptr, al, ValType(where.ptr), PtrCat(where.ptr, ptr));
+      ptr = std_Uninit_move_FixedString_10(self->first, where.ptr, newvec, al, ValType(self->first), PtrCat(self->first, newvec));
+      ptr = std_Uninit_copy_FixedString_10(first, last, ptr, al, PtrCat(first.ptr, ptr));
+      std_Uninit_move_FixedString_10(where.ptr, self->last, ptr, al, ValType(where.ptr), PtrCat(where.ptr, ptr));
     }
     catch (...)
     {
-      std_vector_Destroy_BSModsManager(self, newvec, ptr);
+      std_vector_Destroy_FixedString_10(self, newvec, ptr);
       bnet_impl_detail_ToValue_ctor_helper(newvec);
       throw;
     }
     count += self->last - self->first;
     if (self->first != 0)
     {
-      std_vector_Destroy_BSModsManager(self, self->first, self->last);
+      std_vector_Destroy_FixedString_10(self, self->first, self->last);
       bnet_impl_detail_ToValue_ctor_helper(self->first);
     }
     self->end = newvec + capacity;
@@ -8723,15 +8559,15 @@ void std_vector_Insert_7(FixedStringVector* self, FixedStringIter where, FixedSt
   else
   {
     FixedStringAlloc al;
-    std_Uninit_copy_13(first, last, self->last, al, PtrCat(first.ptr, self->last));
-    std_rotate_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_2(where.ptr, self->last, self->last + count);
+    std_Uninit_copy_FixedString_10(first, last, self->last, al, PtrCat(first.ptr, self->last));
+    std_rotate_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char(where.ptr, self->last, self->last + count);
     self->last += count;
   }
 }
-}   // namespace ns_std_vector_Insert_7
+}   // namespace ns_std_vector_Insert_FixedString_10
 
 // @f4 0x1426a35f0
-namespace ns_std_vector_Insert_8 {
+namespace ns_std_vector_Insert_FixedString_64 {
 // src: reasoned - VC11 std::vector<bnet::_impl::FixedString<64,1,1,StdAllocator<char>>>::_Insert(where, first, last, forward_iterator_tag)
 struct FixedString64 { char data[96]; };  // src: reasoned (element stride 96)
 struct FixedStringAlloc { };              // src: reasoned (stateless StdAllocator)
@@ -8743,14 +8579,14 @@ struct FixedStringVector { FixedString64* first; FixedString64* last; FixedStrin
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
-size_t std_vector_Grow_to_BSModsManager(FixedStringVector* self, size_t count);
-FixedString64* std_Uninit_move_BSModsManager(FixedString64* first, FixedString64* last, FixedString64* dest, FixedStringAlloc& al, FixedString64* valType, NonscalarPtrTag tag);
-FixedString64* std_Uninit_copy_14(FixedStringIter first, FixedStringIter last, FixedString64* dest, FixedStringAlloc& al, NonscalarPtrTag tag);
-void std_rotate_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_2(FixedString64* first, FixedString64* mid, FixedString64* last);
-void std_vector_Destroy_BSModsManager_3(FixedStringVector* self, FixedString64* first, FixedString64* last);
+size_t std_vector_Grow_to_FixedString_64(FixedStringVector* self, size_t count);
+FixedString64* std_Uninit_move_FixedString_64(FixedString64* first, FixedString64* last, FixedString64* dest, FixedStringAlloc& al, FixedString64* valType, NonscalarPtrTag tag);
+FixedString64* std_Uninit_copy_FixedString_64(FixedStringIter first, FixedStringIter last, FixedString64* dest, FixedStringAlloc& al, NonscalarPtrTag tag);
+void std_rotate_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(FixedString64* first, FixedString64* mid, FixedString64* last);
+void std_vector_Destroy_FixedString_64(FixedStringVector* self, FixedString64* first, FixedString64* last);
 namespace std { __declspec(noreturn) __declspec(dllimport) void __cdecl _Xlength_error(const char*); }
 
-void std_vector_Insert_8(FixedStringVector* self, FixedStringIter where, FixedStringIter first, FixedStringIter last)
+void std_vector_Insert_FixedString_64(FixedStringVector* self, FixedStringIter where, FixedStringIter first, FixedStringIter last)
 {
   size_t count = last.ptr - first.ptr;
   if (count == 0)
@@ -8759,26 +8595,26 @@ void std_vector_Insert_8(FixedStringVector* self, FixedStringIter where, FixedSt
   {
     if (0x2aaaaaaaaaaaaaaull - (size_t)(self->last - self->first) < count)
       std::_Xlength_error("vector<T> too long");
-    size_t capacity = std_vector_Grow_to_BSModsManager(self, (size_t)(self->last - self->first) + count);
+    size_t capacity = std_vector_Grow_to_FixedString_64(self, (size_t)(self->last - self->first) + count);
     FixedString64* newvec = (FixedString64*)bnet_impl_Memory_s_allocator(capacity * sizeof(FixedString64));
     FixedString64* ptr = newvec;
     try
     {
       FixedStringAlloc al;
-      ptr = std_Uninit_move_BSModsManager(self->first, where.ptr, newvec, al, ValType(self->first), PtrCat(self->first, newvec));
-      ptr = std_Uninit_copy_14(first, last, ptr, al, PtrCat(first.ptr, ptr));
-      std_Uninit_move_BSModsManager(where.ptr, self->last, ptr, al, ValType(where.ptr), PtrCat(where.ptr, ptr));
+      ptr = std_Uninit_move_FixedString_64(self->first, where.ptr, newvec, al, ValType(self->first), PtrCat(self->first, newvec));
+      ptr = std_Uninit_copy_FixedString_64(first, last, ptr, al, PtrCat(first.ptr, ptr));
+      std_Uninit_move_FixedString_64(where.ptr, self->last, ptr, al, ValType(where.ptr), PtrCat(where.ptr, ptr));
     }
     catch (...)
     {
-      std_vector_Destroy_BSModsManager_3(self, newvec, ptr);
+      std_vector_Destroy_FixedString_64(self, newvec, ptr);
       bnet_impl_detail_ToValue_ctor_helper(newvec);
       throw;
     }
     count += self->last - self->first;
     if (self->first != 0)
     {
-      std_vector_Destroy_BSModsManager_3(self, self->first, self->last);
+      std_vector_Destroy_FixedString_64(self, self->first, self->last);
       bnet_impl_detail_ToValue_ctor_helper(self->first);
     }
     self->end = newvec + capacity;
@@ -8788,15 +8624,15 @@ void std_vector_Insert_8(FixedStringVector* self, FixedStringIter where, FixedSt
   else
   {
     FixedStringAlloc al;
-    std_Uninit_copy_14(first, last, self->last, al, PtrCat(first.ptr, self->last));
-    std_rotate_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_2(where.ptr, self->last, self->last + count);
+    std_Uninit_copy_FixedString_64(first, last, self->last, al, PtrCat(first.ptr, self->last));
+    std_rotate_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(where.ptr, self->last, self->last + count);
     self->last += count;
   }
 }
-}   // namespace ns_std_vector_Insert_8
+}   // namespace ns_std_vector_Insert_FixedString_64
 
 // @f4 0x1426a3810
-namespace ns_std_vector_Insert_9 {
+namespace ns_std_vector_Insert_FixedString_128 {
 // src: reasoned - VC11 std::vector<bnet::_impl::FixedString<128,1,1,StdAllocator<char>>>::_Insert(where, first, last, forward_iterator_tag)
 struct FixedString64 { char data[160]; };  // src: reasoned (element stride 160)
 struct FixedStringAlloc { };              // src: reasoned (stateless StdAllocator)
@@ -8808,14 +8644,14 @@ struct FixedStringVector { FixedString64* first; FixedString64* last; FixedStrin
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
-size_t std_vector_Grow_to_8(FixedStringVector* self, size_t count);
-FixedString64* std_Uninit_move_14(FixedString64* first, FixedString64* last, FixedString64* dest, FixedStringAlloc& al, FixedString64* valType, NonscalarPtrTag tag);
-FixedString64* std_Uninit_copy_15(FixedStringIter first, FixedStringIter last, FixedString64* dest, FixedStringAlloc& al, NonscalarPtrTag tag);
-void std_rotate_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_2(FixedString64* first, FixedString64* mid, FixedString64* last);
-void std_vector_Destroy_BSModsManager_4(FixedStringVector* self, FixedString64* first, FixedString64* last);
+size_t std_vector_Grow_to_FixedString_128(FixedStringVector* self, size_t count);
+FixedString64* std_Uninit_move_FixedString_128(FixedString64* first, FixedString64* last, FixedString64* dest, FixedStringAlloc& al, FixedString64* valType, NonscalarPtrTag tag);
+FixedString64* std_Uninit_copy_FixedString_128(FixedStringIter first, FixedStringIter last, FixedString64* dest, FixedStringAlloc& al, NonscalarPtrTag tag);
+void std_rotate_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char(FixedString64* first, FixedString64* mid, FixedString64* last);
+void std_vector_Destroy_FixedString_128(FixedStringVector* self, FixedString64* first, FixedString64* last);
 namespace std { __declspec(noreturn) __declspec(dllimport) void __cdecl _Xlength_error(const char*); }
 
-void std_vector_Insert_9(FixedStringVector* self, FixedStringIter where, FixedStringIter first, FixedStringIter last)
+void std_vector_Insert_FixedString_128(FixedStringVector* self, FixedStringIter where, FixedStringIter first, FixedStringIter last)
 {
   size_t count = last.ptr - first.ptr;
   if (count == 0)
@@ -8824,26 +8660,26 @@ void std_vector_Insert_9(FixedStringVector* self, FixedStringIter where, FixedSt
   {
     if (0x199999999999999ull - (size_t)(self->last - self->first) < count)
       std::_Xlength_error("vector<T> too long");
-    size_t capacity = std_vector_Grow_to_8(self, (size_t)(self->last - self->first) + count);
+    size_t capacity = std_vector_Grow_to_FixedString_128(self, (size_t)(self->last - self->first) + count);
     FixedString64* newvec = (FixedString64*)bnet_impl_Memory_s_allocator(capacity * sizeof(FixedString64));
     FixedString64* ptr = newvec;
     try
     {
       FixedStringAlloc al;
-      ptr = std_Uninit_move_14(self->first, where.ptr, newvec, al, ValType(self->first), PtrCat(self->first, newvec));
-      ptr = std_Uninit_copy_15(first, last, ptr, al, PtrCat(first.ptr, ptr));
-      std_Uninit_move_14(where.ptr, self->last, ptr, al, ValType(where.ptr), PtrCat(where.ptr, ptr));
+      ptr = std_Uninit_move_FixedString_128(self->first, where.ptr, newvec, al, ValType(self->first), PtrCat(self->first, newvec));
+      ptr = std_Uninit_copy_FixedString_128(first, last, ptr, al, PtrCat(first.ptr, ptr));
+      std_Uninit_move_FixedString_128(where.ptr, self->last, ptr, al, ValType(where.ptr), PtrCat(where.ptr, ptr));
     }
     catch (...)
     {
-      std_vector_Destroy_BSModsManager_4(self, newvec, ptr);
+      std_vector_Destroy_FixedString_128(self, newvec, ptr);
       bnet_impl_detail_ToValue_ctor_helper(newvec);
       throw;
     }
     count += self->last - self->first;
     if (self->first != 0)
     {
-      std_vector_Destroy_BSModsManager_4(self, self->first, self->last);
+      std_vector_Destroy_FixedString_128(self, self->first, self->last);
       bnet_impl_detail_ToValue_ctor_helper(self->first);
     }
     self->end = newvec + capacity;
@@ -8853,15 +8689,15 @@ void std_vector_Insert_9(FixedStringVector* self, FixedStringIter where, FixedSt
   else
   {
     FixedStringAlloc al;
-    std_Uninit_copy_15(first, last, self->last, al, PtrCat(first.ptr, self->last));
-    std_rotate_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_2(where.ptr, self->last, self->last + count);
+    std_Uninit_copy_FixedString_128(first, last, self->last, al, PtrCat(first.ptr, self->last));
+    std_rotate_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char(where.ptr, self->last, self->last + count);
     self->last += count;
   }
 }
-}   // namespace ns_std_vector_Insert_9
+}   // namespace ns_std_vector_Insert_FixedString_128
 
 // @f4 0x1426a3a30
-namespace ns_std_vector_Insert_10 {
+namespace ns_std_vector_Insert_MediaImage {
 // src: reasoned - VC11 std::vector<bnet::_impl::element (1264 bytes)>::_Insert(where, first, last, forward_iterator_tag)
 struct FixedString64 { char data[1264]; };  // src: reasoned (element stride 1264)
 struct FixedStringAlloc { };              // src: reasoned (stateless StdAllocator)
@@ -8873,14 +8709,14 @@ struct FixedStringVector { FixedString64* first; FixedString64* last; FixedStrin
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
-size_t std_vector_Grow_to_17(FixedStringVector* self, size_t count);
-FixedString64* std_Uninit_move_27(FixedString64* first, FixedString64* last, FixedString64* dest, FixedStringAlloc& al, FixedString64* valType, NonscalarPtrTag tag);
-FixedString64* std_Uninit_copy_16(FixedStringIter first, FixedStringIter last, FixedString64* dest, FixedStringAlloc& al, NonscalarPtrTag tag);
-void std_rotate_bnet_MediaImage_bnet_MediaImage_bnet_MediaImage_bnet_MediaImage(FixedString64* first, FixedString64* mid, FixedString64* last);
+size_t std_vector_Grow_to_MediaImage(FixedStringVector* self, size_t count);
+FixedString64* std_Uninit_move_MediaImage(FixedString64* first, FixedString64* last, FixedString64* dest, FixedStringAlloc& al, FixedString64* valType, NonscalarPtrTag tag);
+FixedString64* std_Uninit_copy_MediaImage(FixedStringIter first, FixedStringIter last, FixedString64* dest, FixedStringAlloc& al, NonscalarPtrTag tag);
+void std_rotate_bnet_MediaImage(FixedString64* first, FixedString64* mid, FixedString64* last);
 void std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_MediaImage(FixedString64* first, FixedString64* last, FixedStringAlloc& al, NonscalarPtrTag tag);
 namespace std { __declspec(noreturn) __declspec(dllimport) void __cdecl _Xlength_error(const char*); }
 
-void std_vector_Insert_10(FixedStringVector* self, FixedStringIter where, FixedStringIter first, FixedStringIter last)
+void std_vector_Insert_MediaImage(FixedStringVector* self, FixedStringIter where, FixedStringIter first, FixedStringIter last)
 {
   size_t count = last.ptr - first.ptr;
   if (count == 0)
@@ -8889,15 +8725,15 @@ void std_vector_Insert_10(FixedStringVector* self, FixedStringIter where, FixedS
   {
     if (0x33d91d2a2067b2ull - (size_t)(self->last - self->first) < count)
       std::_Xlength_error("vector<T> too long");
-    size_t capacity = std_vector_Grow_to_17(self, (size_t)(self->last - self->first) + count);
+    size_t capacity = std_vector_Grow_to_MediaImage(self, (size_t)(self->last - self->first) + count);
     FixedString64* newvec = (FixedString64*)bnet_impl_Memory_s_allocator(capacity * sizeof(FixedString64));
     FixedString64* ptr = newvec;
     FixedStringAlloc al;
     try
     {
-      ptr = std_Uninit_move_27(self->first, where.ptr, newvec, al, ValType(self->first), PtrCat(self->first, newvec));
-      ptr = std_Uninit_copy_16(first, last, ptr, al, PtrCat(first.ptr, ptr));
-      std_Uninit_move_27(where.ptr, self->last, ptr, al, ValType(where.ptr), PtrCat(where.ptr, ptr));
+      ptr = std_Uninit_move_MediaImage(self->first, where.ptr, newvec, al, ValType(self->first), PtrCat(self->first, newvec));
+      ptr = std_Uninit_copy_MediaImage(first, last, ptr, al, PtrCat(first.ptr, ptr));
+      std_Uninit_move_MediaImage(where.ptr, self->last, ptr, al, ValType(where.ptr), PtrCat(where.ptr, ptr));
     }
     catch (...)
     {
@@ -8918,15 +8754,15 @@ void std_vector_Insert_10(FixedStringVector* self, FixedStringIter where, FixedS
   else
   {
     FixedStringAlloc al;
-    std_Uninit_copy_16(first, last, self->last, al, PtrCat(first.ptr, self->last));
-    std_rotate_bnet_MediaImage_bnet_MediaImage_bnet_MediaImage_bnet_MediaImage(where.ptr, self->last, self->last + count);
+    std_Uninit_copy_MediaImage(first, last, self->last, al, PtrCat(first.ptr, self->last));
+    std_rotate_bnet_MediaImage(where.ptr, self->last, self->last + count);
     self->last += count;
   }
 }
-}   // namespace ns_std_vector_Insert_10
+}   // namespace ns_std_vector_Insert_MediaImage
 
 // @f4 0x1426a3c50
-namespace ns_std_vector_Insert_11 {
+namespace ns_std_vector_Insert_MediaImageFile {
 // src: reasoned - VC11 std::vector<bnet::_impl::element (376 bytes)>::_Insert(where, first, last, forward_iterator_tag)
 struct FixedString64 { char data[376]; };  // src: reasoned (element stride 376)
 struct FixedStringAlloc { };              // src: reasoned (stateless StdAllocator)
@@ -8938,14 +8774,14 @@ struct FixedStringVector { FixedString64* first; FixedString64* last; FixedStrin
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
-size_t std_vector_Grow_to_18(FixedStringVector* self, size_t count);
-FixedString64* std_Uninit_move_28(FixedString64* first, FixedString64* last, FixedString64* dest, FixedStringAlloc& al, FixedString64* valType, NonscalarPtrTag tag);
-FixedString64* std_Uninit_copy_17(FixedStringIter first, FixedStringIter last, FixedString64* dest, FixedStringAlloc& al, NonscalarPtrTag tag);
-void std_rotate_bnet_MediaImageFile_bnet_MediaImageFile_bnet_MediaImageFile_bnet_MediaImageFile(FixedString64* first, FixedString64* mid, FixedString64* last);
-void std_vector_Destroy_bnet_MediaImageFile_bnet_MediaImageFile(FixedStringVector* self, FixedString64* first, FixedString64* last);
+size_t std_vector_Grow_to_MediaImageFile(FixedStringVector* self, size_t count);
+FixedString64* std_Uninit_move_MediaImageFile(FixedString64* first, FixedString64* last, FixedString64* dest, FixedStringAlloc& al, FixedString64* valType, NonscalarPtrTag tag);
+FixedString64* std_Uninit_copy_move_iterator_MediaImageFile(FixedStringIter first, FixedStringIter last, FixedString64* dest, FixedStringAlloc& al, NonscalarPtrTag tag);
+void std_rotate_bnet_MediaImageFile(FixedString64* first, FixedString64* mid, FixedString64* last);
+void std_vector_Destroy_MediaImageFile(FixedStringVector* self, FixedString64* first, FixedString64* last);
 namespace std { __declspec(noreturn) __declspec(dllimport) void __cdecl _Xlength_error(const char*); }
 
-void std_vector_Insert_11(FixedStringVector* self, FixedStringIter where, FixedStringIter first, FixedStringIter last)
+void std_vector_Insert_MediaImageFile(FixedStringVector* self, FixedStringIter where, FixedStringIter first, FixedStringIter last)
 {
   size_t count = last.ptr - first.ptr;
   if (count == 0)
@@ -8954,26 +8790,26 @@ void std_vector_Insert_11(FixedStringVector* self, FixedStringIter where, FixedS
   {
     if (0xae4c415c9882b9ull - (size_t)(self->last - self->first) < count)
       std::_Xlength_error("vector<T> too long");
-    size_t capacity = std_vector_Grow_to_18(self, (size_t)(self->last - self->first) + count);
+    size_t capacity = std_vector_Grow_to_MediaImageFile(self, (size_t)(self->last - self->first) + count);
     FixedString64* newvec = (FixedString64*)bnet_impl_Memory_s_allocator(capacity * sizeof(FixedString64));
     FixedString64* ptr = newvec;
     try
     {
       FixedStringAlloc al;
-      ptr = std_Uninit_move_28(self->first, where.ptr, newvec, al, ValType(self->first), PtrCat(self->first, newvec));
-      ptr = std_Uninit_copy_17(first, last, ptr, al, PtrCat(first.ptr, ptr));
-      std_Uninit_move_28(where.ptr, self->last, ptr, al, ValType(where.ptr), PtrCat(where.ptr, ptr));
+      ptr = std_Uninit_move_MediaImageFile(self->first, where.ptr, newvec, al, ValType(self->first), PtrCat(self->first, newvec));
+      ptr = std_Uninit_copy_move_iterator_MediaImageFile(first, last, ptr, al, PtrCat(first.ptr, ptr));
+      std_Uninit_move_MediaImageFile(where.ptr, self->last, ptr, al, ValType(where.ptr), PtrCat(where.ptr, ptr));
     }
     catch (...)
     {
-      std_vector_Destroy_bnet_MediaImageFile_bnet_MediaImageFile(self, newvec, ptr);
+      std_vector_Destroy_MediaImageFile(self, newvec, ptr);
       bnet_impl_detail_ToValue_ctor_helper(newvec);
       throw;
     }
     count += self->last - self->first;
     if (self->first != 0)
     {
-      std_vector_Destroy_bnet_MediaImageFile_bnet_MediaImageFile(self, self->first, self->last);
+      std_vector_Destroy_MediaImageFile(self, self->first, self->last);
       bnet_impl_detail_ToValue_ctor_helper(self->first);
     }
     self->end = newvec + capacity;
@@ -8983,15 +8819,15 @@ void std_vector_Insert_11(FixedStringVector* self, FixedStringIter where, FixedS
   else
   {
     FixedStringAlloc al;
-    std_Uninit_copy_17(first, last, self->last, al, PtrCat(first.ptr, self->last));
-    std_rotate_bnet_MediaImageFile_bnet_MediaImageFile_bnet_MediaImageFile_bnet_MediaImageFile(where.ptr, self->last, self->last + count);
+    std_Uninit_copy_move_iterator_MediaImageFile(first, last, self->last, al, PtrCat(first.ptr, self->last));
+    std_rotate_bnet_MediaImageFile(where.ptr, self->last, self->last + count);
     self->last += count;
   }
 }
-}   // namespace ns_std_vector_Insert_11
+}   // namespace ns_std_vector_Insert_MediaImageFile
 
 // @f4 0x1426a3e70
-namespace ns_std_vector_Insert_12 {
+namespace ns_std_vector_Insert_MediaLink {
 // src: reasoned - VC11 std::vector<bnet::_impl::element (448 bytes)>::_Insert(where, first, last, forward_iterator_tag)
 struct FixedString64 { char data[448]; };  // src: reasoned (element stride 448)
 struct FixedStringAlloc { };              // src: reasoned (stateless StdAllocator)
@@ -9004,13 +8840,13 @@ extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 size_t std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Grow_to(FixedStringVector* self, size_t count);
-FixedString64* std_Uninit_move_29(FixedString64* first, FixedString64* last, FixedString64* dest, FixedStringAlloc& al, FixedString64* valType, NonscalarPtrTag tag);
-FixedString64* std_Uninit_copy_18(FixedStringIter first, FixedStringIter last, FixedString64* dest, FixedStringAlloc& al, NonscalarPtrTag tag);
-void std_rotate_bnet_MediaLink_bnet_MediaLink_bnet_MediaLink_bnet_MediaLink(FixedString64* first, FixedString64* mid, FixedString64* last);
+FixedString64* std_Uninit_move_MediaLink(FixedString64* first, FixedString64* last, FixedString64* dest, FixedStringAlloc& al, FixedString64* valType, NonscalarPtrTag tag);
+FixedString64* std_Uninit_copy_MediaLink(FixedStringIter first, FixedStringIter last, FixedString64* dest, FixedStringAlloc& al, NonscalarPtrTag tag);
+void std_rotate_bnet_MediaLink(FixedString64* first, FixedString64* mid, FixedString64* last);
 void std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Destroy(FixedStringVector* self, FixedString64* first, FixedString64* last);
 namespace std { __declspec(noreturn) __declspec(dllimport) void __cdecl _Xlength_error(const char*); }
 
-void std_vector_Insert_12(FixedStringVector* self, FixedStringIter where, FixedStringIter first, FixedStringIter last)
+void std_vector_Insert_MediaLink(FixedStringVector* self, FixedStringIter where, FixedStringIter first, FixedStringIter last)
 {
   size_t count = last.ptr - first.ptr;
   if (count == 0)
@@ -9025,9 +8861,9 @@ void std_vector_Insert_12(FixedStringVector* self, FixedStringIter where, FixedS
     try
     {
       FixedStringAlloc al;
-      ptr = std_Uninit_move_29(self->first, where.ptr, newvec, al, ValType(self->first), PtrCat(self->first, newvec));
-      ptr = std_Uninit_copy_18(first, last, ptr, al, PtrCat(first.ptr, ptr));
-      std_Uninit_move_29(where.ptr, self->last, ptr, al, ValType(where.ptr), PtrCat(where.ptr, ptr));
+      ptr = std_Uninit_move_MediaLink(self->first, where.ptr, newvec, al, ValType(self->first), PtrCat(self->first, newvec));
+      ptr = std_Uninit_copy_MediaLink(first, last, ptr, al, PtrCat(first.ptr, ptr));
+      std_Uninit_move_MediaLink(where.ptr, self->last, ptr, al, ValType(where.ptr), PtrCat(where.ptr, ptr));
     }
     catch (...)
     {
@@ -9048,15 +8884,15 @@ void std_vector_Insert_12(FixedStringVector* self, FixedStringIter where, FixedS
   else
   {
     FixedStringAlloc al;
-    std_Uninit_copy_18(first, last, self->last, al, PtrCat(first.ptr, self->last));
-    std_rotate_bnet_MediaLink_bnet_MediaLink_bnet_MediaLink_bnet_MediaLink(where.ptr, self->last, self->last + count);
+    std_Uninit_copy_MediaLink(first, last, self->last, al, PtrCat(first.ptr, self->last));
+    std_rotate_bnet_MediaLink(where.ptr, self->last, self->last + count);
     self->last += count;
   }
 }
-}   // namespace ns_std_vector_Insert_12
+}   // namespace ns_std_vector_Insert_MediaLink
 
 // @f4 0x1426a4090
-namespace ns_std_vector_Insert_13 {
+namespace ns_std_vector_Insert_VCCS {
 // src: reasoned - VC11 std::vector<bnet::_impl::element (1808 bytes)>::_Insert(where, first, last, forward_iterator_tag)
 struct FixedString64 { char data[1808]; };  // src: reasoned (element stride 1808)
 struct FixedStringAlloc { };              // src: reasoned (stateless StdAllocator)
@@ -9068,14 +8904,14 @@ struct FixedStringVector { FixedString64* first; FixedString64* last; FixedStrin
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
-size_t std_vector_Grow_to_19(FixedStringVector* self, size_t count);
-FixedString64* std_Uninit_move_30(FixedString64* first, FixedString64* last, FixedString64* dest, FixedStringAlloc& al, FixedString64* valType, NonscalarPtrTag tag);
-FixedString64* std_Uninit_copy_19(FixedStringIter first, FixedStringIter last, FixedString64* dest, FixedStringAlloc& al, NonscalarPtrTag tag);
-void std_rotate_bnet_VCCS_Price_bnet_VCCS_Price_bnet_VCCS_Price_bnet_VCCS_Price(FixedString64* first, FixedString64* mid, FixedString64* last);
+size_t std_vector_Grow_to_Price(FixedStringVector* self, size_t count);
+FixedString64* std_Uninit_move_Price(FixedString64* first, FixedString64* last, FixedString64* dest, FixedStringAlloc& al, FixedString64* valType, NonscalarPtrTag tag);
+FixedString64* std_Uninit_copy_move_iterator_VCCS_Price(FixedStringIter first, FixedStringIter last, FixedString64* dest, FixedStringAlloc& al, NonscalarPtrTag tag);
+void std_rotate_bnet_VCCS_Price(FixedString64* first, FixedString64* mid, FixedString64* last);
 void std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_VCCS_Price(FixedString64* first, FixedString64* last, FixedStringAlloc& al, NonscalarPtrTag tag);
 namespace std { __declspec(noreturn) __declspec(dllimport) void __cdecl _Xlength_error(const char*); }
 
-void std_vector_Insert_13(FixedStringVector* self, FixedStringIter where, FixedStringIter first, FixedStringIter last)
+void std_vector_Insert_VCCS(FixedStringVector* self, FixedStringIter where, FixedStringIter first, FixedStringIter last)
 {
   size_t count = last.ptr - first.ptr;
   if (count == 0)
@@ -9084,15 +8920,15 @@ void std_vector_Insert_13(FixedStringVector* self, FixedStringIter where, FixedS
   {
     if (0x243f6f0243f6f0ull - (size_t)(self->last - self->first) < count)
       std::_Xlength_error("vector<T> too long");
-    size_t capacity = std_vector_Grow_to_19(self, (size_t)(self->last - self->first) + count);
+    size_t capacity = std_vector_Grow_to_Price(self, (size_t)(self->last - self->first) + count);
     FixedString64* newvec = (FixedString64*)bnet_impl_Memory_s_allocator(capacity * sizeof(FixedString64));
     FixedString64* ptr = newvec;
     FixedStringAlloc al;
     try
     {
-      ptr = std_Uninit_move_30(self->first, where.ptr, newvec, al, ValType(self->first), PtrCat(self->first, newvec));
-      ptr = std_Uninit_copy_19(first, last, ptr, al, PtrCat(first.ptr, ptr));
-      std_Uninit_move_30(where.ptr, self->last, ptr, al, ValType(where.ptr), PtrCat(where.ptr, ptr));
+      ptr = std_Uninit_move_Price(self->first, where.ptr, newvec, al, ValType(self->first), PtrCat(self->first, newvec));
+      ptr = std_Uninit_copy_move_iterator_VCCS_Price(first, last, ptr, al, PtrCat(first.ptr, ptr));
+      std_Uninit_move_Price(where.ptr, self->last, ptr, al, ValType(where.ptr), PtrCat(where.ptr, ptr));
     }
     catch (...)
     {
@@ -9113,15 +8949,15 @@ void std_vector_Insert_13(FixedStringVector* self, FixedStringIter where, FixedS
   else
   {
     FixedStringAlloc al;
-    std_Uninit_copy_19(first, last, self->last, al, PtrCat(first.ptr, self->last));
-    std_rotate_bnet_VCCS_Price_bnet_VCCS_Price_bnet_VCCS_Price_bnet_VCCS_Price(where.ptr, self->last, self->last + count);
+    std_Uninit_copy_move_iterator_VCCS_Price(first, last, self->last, al, PtrCat(first.ptr, self->last));
+    std_rotate_bnet_VCCS_Price(where.ptr, self->last, self->last + count);
     self->last += count;
   }
 }
-}   // namespace ns_std_vector_Insert_13
+}   // namespace ns_std_vector_Insert_VCCS
 
 // @f4 0x1426a42b0
-namespace ns_std_vector_Insert_14 {
+namespace ns_std_vector_Insert_UgcReleaseNote {
 // src: reasoned - VC11 std::vector<bnet::_impl::element (816 bytes)>::_Insert(where, first, last, forward_iterator_tag)
 struct FixedString64 { char data[816]; };  // src: reasoned (element stride 816)
 struct FixedStringAlloc { };              // src: reasoned (stateless StdAllocator)
@@ -9133,14 +8969,14 @@ struct FixedStringVector { FixedString64* first; FixedString64* last; FixedStrin
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
-size_t std_vector_Grow_to_23(FixedStringVector* self, size_t count);
-FixedString64* std_Uninit_move_35(FixedString64* first, FixedString64* last, FixedString64* dest, FixedStringAlloc& al, FixedString64* valType, NonscalarPtrTag tag);
-FixedString64* std_Uninit_copy_20(FixedStringIter first, FixedStringIter last, FixedString64* dest, FixedStringAlloc& al, NonscalarPtrTag tag);
-void std_rotate_bnet_UgcReleaseNote_bnet_UgcReleaseNote_bnet_UgcReleaseNote_bnet_UgcReleaseNote(FixedString64* first, FixedString64* mid, FixedString64* last);
-void std_vector_Destroy_bnet_UgcReleaseNote_bnet_UgcReleaseNote(FixedStringVector* self, FixedString64* first, FixedString64* last);
+size_t std_vector_Grow_to_UgcReleaseNote(FixedStringVector* self, size_t count);
+FixedString64* std_Uninit_move_UgcReleaseNote(FixedString64* first, FixedString64* last, FixedString64* dest, FixedStringAlloc& al, FixedString64* valType, NonscalarPtrTag tag);
+FixedString64* std_Uninit_copy_UgcReleaseNote(FixedStringIter first, FixedStringIter last, FixedString64* dest, FixedStringAlloc& al, NonscalarPtrTag tag);
+void std_rotate_bnet_UgcReleaseNote(FixedString64* first, FixedString64* mid, FixedString64* last);
+void std_vector_Destroy_UgcReleaseNote(FixedStringVector* self, FixedString64* first, FixedString64* last);
 namespace std { __declspec(noreturn) __declspec(dllimport) void __cdecl _Xlength_error(const char*); }
 
-void std_vector_Insert_14(FixedStringVector* self, FixedStringIter where, FixedStringIter first, FixedStringIter last)
+void std_vector_Insert_UgcReleaseNote(FixedStringVector* self, FixedStringIter where, FixedStringIter first, FixedStringIter last)
 {
   size_t count = last.ptr - first.ptr;
   if (count == 0)
@@ -9149,26 +8985,26 @@ void std_vector_Insert_14(FixedStringVector* self, FixedStringIter where, FixedS
   {
     if (0x50505050505050ull - (size_t)(self->last - self->first) < count)
       std::_Xlength_error("vector<T> too long");
-    size_t capacity = std_vector_Grow_to_23(self, (size_t)(self->last - self->first) + count);
+    size_t capacity = std_vector_Grow_to_UgcReleaseNote(self, (size_t)(self->last - self->first) + count);
     FixedString64* newvec = (FixedString64*)bnet_impl_Memory_s_allocator(capacity * sizeof(FixedString64));
     FixedString64* ptr = newvec;
     try
     {
       FixedStringAlloc al;
-      ptr = std_Uninit_move_35(self->first, where.ptr, newvec, al, ValType(self->first), PtrCat(self->first, newvec));
-      ptr = std_Uninit_copy_20(first, last, ptr, al, PtrCat(first.ptr, ptr));
-      std_Uninit_move_35(where.ptr, self->last, ptr, al, ValType(where.ptr), PtrCat(where.ptr, ptr));
+      ptr = std_Uninit_move_UgcReleaseNote(self->first, where.ptr, newvec, al, ValType(self->first), PtrCat(self->first, newvec));
+      ptr = std_Uninit_copy_UgcReleaseNote(first, last, ptr, al, PtrCat(first.ptr, ptr));
+      std_Uninit_move_UgcReleaseNote(where.ptr, self->last, ptr, al, ValType(where.ptr), PtrCat(where.ptr, ptr));
     }
     catch (...)
     {
-      std_vector_Destroy_bnet_UgcReleaseNote_bnet_UgcReleaseNote(self, newvec, ptr);
+      std_vector_Destroy_UgcReleaseNote(self, newvec, ptr);
       bnet_impl_detail_ToValue_ctor_helper(newvec);
       throw;
     }
     count += self->last - self->first;
     if (self->first != 0)
     {
-      std_vector_Destroy_bnet_UgcReleaseNote_bnet_UgcReleaseNote(self, self->first, self->last);
+      std_vector_Destroy_UgcReleaseNote(self, self->first, self->last);
       bnet_impl_detail_ToValue_ctor_helper(self->first);
     }
     self->end = newvec + capacity;
@@ -9178,15 +9014,15 @@ void std_vector_Insert_14(FixedStringVector* self, FixedStringIter where, FixedS
   else
   {
     FixedStringAlloc al;
-    std_Uninit_copy_20(first, last, self->last, al, PtrCat(first.ptr, self->last));
-    std_rotate_bnet_UgcReleaseNote_bnet_UgcReleaseNote_bnet_UgcReleaseNote_bnet_UgcReleaseNote(where.ptr, self->last, self->last + count);
+    std_Uninit_copy_UgcReleaseNote(first, last, self->last, al, PtrCat(first.ptr, self->last));
+    std_rotate_bnet_UgcReleaseNote(where.ptr, self->last, self->last + count);
     self->last += count;
   }
 }
-}   // namespace ns_std_vector_Insert_14
+}   // namespace ns_std_vector_Insert_UgcReleaseNote
 
 // @f4 0x1426a44e0
-namespace ns_std_vector_Insert_15 {
+namespace ns_std_vector_Insert_Platform_move_iterator {
 // src: reasoned - VC11 std::vector<bnet::Platform, bnet::_impl::StdAllocator<bnet::Platform>>::_Insert(where, first, last, forward_iterator_tag)
 enum Platform { };                        // src: reasoned (bnet::Platform, 4-byte enum)
 struct PlatformAlloc { };                 // src: reasoned (stateless StdAllocator)
@@ -9196,13 +9032,13 @@ struct PlatformIter { Platform* ptr; };   // src: reasoned (vector iterator)
 struct PlatformVector { Platform* first; Platform* last; Platform* end; };
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
-Platform* std_Uninit_move_BSModsManager_2(Platform* first, Platform* last, Platform* dest, PlatformAlloc& al, Platform* valType, ScalarPtrTag tag);
-Platform* std_Uninit_copy_21(PlatformIter first, PlatformIter last, Platform* dest, PlatformAlloc& al, ScalarPtrTag tag);
+Platform* std_Uninit_move_Platform(Platform* first, Platform* last, Platform* dest, PlatformAlloc& al, Platform* valType, ScalarPtrTag tag);
+Platform* std_Uninit_copy_move_iterator_Platform(PlatformIter first, PlatformIter last, Platform* dest, PlatformAlloc& al, ScalarPtrTag tag);
 void std_Rotate_bnet_Platform_int64_bnet_Platform(Platform* first, Platform* mid, Platform* last, long long* dist, Platform* valType);
 inline void Rotate(Platform* first, Platform* mid, Platform* last) { if (first != mid && mid != last) std_Rotate_bnet_Platform_int64_bnet_Platform(first, mid, last, 0, 0); }  // src: reasoned (inlined std::rotate)
 namespace std { __declspec(noreturn) __declspec(dllimport) void __cdecl _Xlength_error(const char*); }
 
-void std_vector_Insert_15(PlatformVector* self, PlatformIter where, PlatformIter first, PlatformIter last)
+void std_vector_Insert_Platform_move_iterator(PlatformVector* self, PlatformIter where, PlatformIter first, PlatformIter last)
 {
   size_t count = last.ptr - first.ptr;
   if (count == 0)
@@ -9221,9 +9057,9 @@ void std_vector_Insert_15(PlatformVector* self, PlatformIter where, PlatformIter
     try
     {
       PlatformAlloc al;
-      ptr = std_Uninit_move_BSModsManager_2(self->first, where.ptr, newvec, al, 0, ScalarPtrTag());
-      ptr = std_Uninit_copy_21(first, last, ptr, al, PtrCat(first.ptr, ptr));
-      std_Uninit_move_BSModsManager_2(where.ptr, self->last, ptr, al, 0, ScalarPtrTag());
+      ptr = std_Uninit_move_Platform(self->first, where.ptr, newvec, al, 0, ScalarPtrTag());
+      ptr = std_Uninit_copy_move_iterator_Platform(first, last, ptr, al, PtrCat(first.ptr, ptr));
+      std_Uninit_move_Platform(where.ptr, self->last, ptr, al, 0, ScalarPtrTag());
     }
     catch (...)
     {
@@ -9240,15 +9076,15 @@ void std_vector_Insert_15(PlatformVector* self, PlatformIter where, PlatformIter
   else
   {
     PlatformAlloc al;
-    std_Uninit_copy_21(first, last, self->last, al, PtrCat(first.ptr, self->last));
+    std_Uninit_copy_move_iterator_Platform(first, last, self->last, al, PtrCat(first.ptr, self->last));
     Rotate(where.ptr, self->last, self->last + count);
     self->last += count;
   }
 }
-}   // namespace ns_std_vector_Insert_15
+}   // namespace ns_std_vector_Insert_Platform_move_iterator
 
 // @f4 0x1426a4840
-namespace ns_std_Move_7 {
+namespace ns_std_Move_FixedString_10 {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 template<class Char> struct DynamicCharacters {
@@ -9313,13 +9149,13 @@ typedef bnet::_impl::_detail::FixedString<char, 10, true, true, bnet::_impl::Std
 static_assert(sizeof(String) == 48, "fixed string stride");
 
 // src: the bound append helper and the forward traversal of consecutive string objects.
-String* std_Move_7(String* first, String* last, String* destination)
+String* std_Move_FixedString_10(String* first, String* last, String* destination)
 {
     for (; first != last; ++first, ++destination)
         *destination = std::move(*first);
     return destination;
 }
-}   // namespace ns_std_Move_7
+}   // namespace ns_std_Move_FixedString_10
 
 // @f4 0x1426a4930
 namespace ns_std_Move_bnet_MediaImage_bnet_MediaImage {
@@ -9355,7 +9191,7 @@ struct TextField {
     DynamicCharacters heap;
     size_t length;
     char local[72];
-    void bnet_impl_detail_FixedString_Append_77(const char*, size_t);
+    void bnet_impl_detail_FixedString_Append_70_uint64(const char*, size_t);
     size_t Capacity() const { return heap.limit - heap.first; }
     const char* Data() const { return Capacity() ? heap.first : local; }
     void Clear() {
@@ -9369,7 +9205,7 @@ struct TextField {
             heap = std::move(source.heap);
             length = source.length;
         } else {
-            bnet_impl_detail_FixedString_Append_77(source.Data(), source.length);
+            bnet_impl_detail_FixedString_Append_70_uint64(source.Data(), source.length);
         }
         source.Clear();
         return *this;
@@ -9378,14 +9214,14 @@ struct TextField {
 struct ElementContainer {
     void* pointers[3];
     unsigned char state[0x488 - 24];
-    void bnet_impl_FixedVector_operator_assign_15(ElementContainer&);
+    void bnet_impl_FixedVector_operator_assign_MediaImageFile_3_1(ElementContainer&);
 };
 struct TextRecord {
     TextField text;
     ElementContainer elements;
     TextRecord& operator=(TextRecord&& other) {
         text = std::move(other.text);
-        elements.bnet_impl_FixedVector_operator_assign_15(other.elements);
+        elements.bnet_impl_FixedVector_operator_assign_MediaImageFile_3_1(other.elements);
         return *this;
     }
 };
@@ -9432,7 +9268,7 @@ struct TextField {
     DynamicCharacters heap;
     size_t length;
     char local[304];
-    void bnet_impl_detail_FixedString_Append_67(const char*, size_t);
+    void bnet_impl_detail_FixedString_Append_300_uint64(const char*, size_t);
     size_t Capacity() const { return heap.limit - heap.first; }
     const char* Data() const { return Capacity() ? heap.first : local; }
     void Clear() {
@@ -9446,7 +9282,7 @@ struct TextField {
             heap = std::move(source.heap);
             length = source.length;
         } else {
-            bnet_impl_detail_FixedString_Append_67(source.Data(), source.length);
+            bnet_impl_detail_FixedString_Append_300_uint64(source.Data(), source.length);
         }
         source.Clear();
         return *this;
@@ -9503,7 +9339,7 @@ public:
 extern void* bnet_Logger_s_logFct;          // the log sink, when one is set
 extern int bnet_Logger_s_minSeverity;            // the most severe level that is logged
 extern int bnet_Logger_s_maxDetail;            // the logging threshold
-extern const char string_2710[];   // the library's log category
+extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];   // the library's log category
 
 namespace bnet {
 namespace _impl {
@@ -9567,12 +9403,12 @@ struct FixedString72 : FixedStringData<72> {
             kHeap = std::move(arOther.kHeap);
             uiLength = arOther.size();
         } else {
-            bnet_impl_detail_FixedString_Append_77(arOther.c_str(), arOther.size());
+            bnet_impl_detail_FixedString_Append_70_uint64(arOther.c_str(), arOther.size());
         }
         arOther.Clear();
         return *this;
     }
-    void bnet_impl_detail_FixedString_Append_77(const char* apText, unsigned __int64 auiLength);   // Append
+    void bnet_impl_detail_FixedString_Append_70_uint64(const char* apText, unsigned __int64 auiLength);   // Append
 };
 
 // FixedString<char,300,1,1>.
@@ -9583,12 +9419,12 @@ struct FixedString300 : FixedStringData<300> {
             kHeap = std::move(arOther.kHeap);
             uiLength = arOther.size();
         } else {
-            bnet_impl_detail_FixedString_Append_67(arOther.c_str(), arOther.size());
+            bnet_impl_detail_FixedString_Append_300_uint64(arOther.c_str(), arOther.size());
         }
         arOther.Clear();
         return *this;
     }
-    void bnet_impl_detail_FixedString_Append_67(const char* apText, unsigned __int64 auiLength);   // Append
+    void bnet_impl_detail_FixedString_Append_300_uint64(const char* apText, unsigned __int64 auiLength);   // Append
 };
 
 // A record (0x1c0 bytes): a name, a value and a text.
@@ -9660,7 +9496,7 @@ typedef std::vector<char, bnet::_impl::StdAllocator<char> > CharVector;
 struct Name {
     Name& operator=(const Name& arOther) {
         Clear();
-        bnet_impl_detail_FixedString_Append_52(arOther.c_str(), arOther.size());
+        bnet_impl_detail_FixedString_Append_200_uint64(arOther.c_str(), arOther.size());
         return *this;
     }
     void Clear() {
@@ -9672,7 +9508,7 @@ struct Name {
         return kHeap.capacity() ? &*kHeap.begin() : acBuffer;
     }
     unsigned __int64 size() const { return uiLength; }
-    void bnet_impl_detail_FixedString_Append_52(const char* apText, unsigned __int64 auiLength);   // Append
+    void bnet_impl_detail_FixedString_Append_200_uint64(const char* apText, unsigned __int64 auiLength);   // Append
 
     CharVector kHeap;
     unsigned __int64 uiLength;
@@ -9680,9 +9516,9 @@ struct Name {
 };
 
 // The map's StringRecord: three fixed strings (only their heap vectors matter to its destructor).
-struct StringRecord_142611f30 {
-    StringRecord_142611f30(const StringRecord_142611f30& arOther);
-    StringRecord_142611f30& operator=(const StringRecord_142611f30& arOther);
+struct LocalStringRecord {
+    LocalStringRecord(const LocalStringRecord& arOther);
+    LocalStringRecord& operator=(const LocalStringRecord& arOther);
 
     CharVector kFirst;              // 0x00
     unsigned __int64 uiFirstLength;
@@ -9702,25 +9538,25 @@ struct Optional {
             if (arOther.bEngaged) {
                 Value() = arOther.Value();
             } else {
-                Value().StringRecord_142611f30::~StringRecord_142611f30();
+                Value().LocalStringRecord::~LocalStringRecord();
                 bEngaged = false;
             }
         } else if (arOther.bEngaged) {
-            ::new (&Value()) StringRecord_142611f30(arOther.Value());
+            ::new (&Value()) LocalStringRecord(arOther.Value());
             bEngaged = true;
         }
         return *this;
     }
-    StringRecord_142611f30& Value() { return *reinterpret_cast<StringRecord_142611f30*>(acValue); }
-    const StringRecord_142611f30& Value() const { return *reinterpret_cast<const StringRecord_142611f30*>(acValue); }
+    LocalStringRecord& Value() { return *reinterpret_cast<LocalStringRecord*>(acValue); }
+    const LocalStringRecord& Value() const { return *reinterpret_cast<const LocalStringRecord*>(acValue); }
 
-    unsigned char acValue[sizeof(StringRecord_142611f30)];
+    unsigned char acValue[sizeof(LocalStringRecord)];
     bool bEngaged;
 };
 
 // The part of a record assigned out of line (0x518 bytes).
 struct Details {
-    Details& bnet_impl_FixedVector_operator_assign_7(const Details& arOther);   // its copy assignment
+    Details& bnet_impl_FixedVector_operator_assign_AssociatedMedia(const Details& arOther);   // its copy assignment
 
     unsigned char acData[0x518];
 };
@@ -9745,7 +9581,7 @@ public:
         kName = arOther.kName;
         iThird = arOther.iThird;
         iFourth = arOther.iFourth;
-        kDetails.bnet_impl_FixedVector_operator_assign_7(arOther.kDetails);
+        kDetails.bnet_impl_FixedVector_operator_assign_AssociatedMedia(arOther.kDetails);
         kOptional = arOther.kOptional;
         return *this;
     }
@@ -9866,7 +9702,7 @@ class String40 {
 public:
     String40& operator=(const String40& arOther) {
         Clear();
-        bnet_impl_detail_FixedString_Append_39(arOther.c_str(), arOther.size());
+        bnet_impl_detail_FixedString_Append_33_uint64(arOther.c_str(), arOther.size());
         return *this;
     }
     void Clear() {
@@ -9876,7 +9712,7 @@ public:
     }
     const char* c_str() const { return kHeap.capacity() ? &*kHeap.begin() : acBuffer; }
     unsigned __int64 size() const { return uiLength; }
-    void bnet_impl_detail_FixedString_Append_39(const char* apText, unsigned __int64 auiLength);   // Append
+    void bnet_impl_detail_FixedString_Append_33_uint64(const char* apText, unsigned __int64 auiLength);   // Append
 
 private:
     CharVector kHeap;
@@ -9905,20 +9741,20 @@ Record* std_Move_bnet_UgcReleaseNote_bnet_UgcReleaseNote(const Record* apFirst, 
 
 // @f4 0x1426a5130
 namespace ns_std_Rotate_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char {
-void std_Rotate_2(void* apA, void* apB, void* apC, int aiD, void* apE);
+void std_Rotate_10(void* apA, void* apB, void* apC, int aiD, void* apE);
 
 void std_Rotate_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char(void* apA, void* apB, void* apC)
 {
-	std_Rotate_2(apA, apB, apC, 0, 0);
+	std_Rotate_10(apA, apB, apC, 0, 0);
 }
 }   // namespace ns_std_Rotate_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char
 
 // @f4 0x1426a5150
-namespace ns_std_Rotate_2 {
+namespace ns_std_Rotate_10 {
 // src: reasoned 0x1426a5150
 struct E48 { char b[0x30]; };
 void std_swap_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char(E48* dst, E48* src);
-void std_Rotate_2(E48* first, E48* mid, E48* last)
+void std_Rotate_10(E48* first, E48* mid, E48* last)
 {
     long long shift = mid - first;
     long long count = last - first;
@@ -9941,20 +9777,20 @@ void std_Rotate_2(E48* first, E48* mid, E48* last)
         }
     }
 }
-}   // namespace ns_std_Rotate_2
+}   // namespace ns_std_Rotate_10
 
 // @f4 0x1426a5290
 namespace ns_std_Rotate_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char {
-void std_Rotate_3(void* apA, void* apB, void* apC, int aiD, void* apE);
+void std_Rotate_64(void* apA, void* apB, void* apC, int aiD, void* apE);
 
 void std_Rotate_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(void* apA, void* apB, void* apC)
 {
-	std_Rotate_3(apA, apB, apC, 0, 0);
+	std_Rotate_64(apA, apB, apC, 0, 0);
 }
 }   // namespace ns_std_Rotate_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char
 
 // @f4 0x1426a52b0
-namespace ns_std_Rotate_3 {
+namespace ns_std_Rotate_64 {
 // Element type of the rotated range: bnet::_impl::FixedString<64,1,1,bnet::_impl::StdAllocator<char>>
 // (a std::vector<char> followed by the inline character buffer).  // src: PDB 1.10.155
 struct FixedString64
@@ -9972,7 +9808,7 @@ void std_swap_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(FixedStri
 // Rotates [_First, _Last) so that _Mid becomes the first element, by following
 // the cycles of the shift, one cycle per divisor of the range length.
 // src: PDB 1.10.155 std::_Rotate<FixedString<64,1,1,StdAllocator<char>>*>
-void std_Rotate_3(FixedString64 *_First, FixedString64 *_Mid, FixedString64 *_Last,
+void std_Rotate_64(FixedString64 *_First, FixedString64 *_Mid, FixedString64 *_Last,
                    __int64 *_Count, FixedString64 *_Temp)
 {
     __int64 midMinusFirst = _Mid - _First;
@@ -10014,24 +9850,24 @@ void std_Rotate_3(FixedString64 *_First, FixedString64 *_Mid, FixedString64 *_La
         }
     }
 }
-}   // namespace ns_std_Rotate_3
+}   // namespace ns_std_Rotate_64
 
 // @f4 0x1426a53f0
 namespace ns_std_Rotate_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char {
-void std_Rotate_4(void* apA, void* apB, void* apC, int aiD, void* apE);
+void std_Rotate_128(void* apA, void* apB, void* apC, int aiD, void* apE);
 
 void std_Rotate_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char(void* apA, void* apB, void* apC)
 {
-	std_Rotate_4(apA, apB, apC, 0, 0);
+	std_Rotate_128(apA, apB, apC, 0, 0);
 }
 }   // namespace ns_std_Rotate_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char
 
 // @f4 0x1426a5410
-namespace ns_std_Rotate_4 {
+namespace ns_std_Rotate_128 {
 // src: reasoned 0x1426a5410
 struct E160 { char b[0xa0]; };
 void std_swap_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char(E160* dst, E160* src);
-void std_Rotate_4(E160* first, E160* mid, E160* last)
+void std_Rotate_128(E160* first, E160* mid, E160* last)
 {
     long long shift = mid - first;
     long long count = last - first;
@@ -10054,7 +9890,7 @@ void std_Rotate_4(E160* first, E160* mid, E160* last)
         }
     }
 }
-}   // namespace ns_std_Rotate_4
+}   // namespace ns_std_Rotate_128
 
 // @f4 0x1426a5550
 namespace ns_std_Rotate_bnet_MediaImage {
@@ -10243,30 +10079,30 @@ void std_Rotate_bnet_UgcReleaseNote(void* apA, void* apB, void* apC)
 }   // namespace ns_std_Rotate_bnet_UgcReleaseNote
 
 // @f4 0x1426a5d50
-namespace ns_std_vector_Ucopy_bnet_MediaImageFile_bnet_MediaImageFile_bnet_MediaImageFile {
+namespace ns_std_vector_Ucopy_MediaImageFile {
 struct CopiedRecord;
 typedef std::_Wrap_alloc<std::allocator<CopiedRecord> > RecordAllocator;
-extern CopiedRecord *std_Uninit_copy_12(const CopiedRecord *first,
+extern CopiedRecord *std_Uninit_copy_MediaImageFile_Nonscalar_ptr_iterator_tag(const CopiedRecord *first,
     const CopiedRecord *last, CopiedRecord *destination,
     RecordAllocator &allocator, std::_Nonscalar_ptr_iterator_tag tag);
 class UninitializedRangeCopier {
 public:
-  CopiedRecord *std_vector_Ucopy_bnet_MediaImageFile_bnet_MediaImageFile_bnet_MediaImageFile(const CopiedRecord *first,
+  CopiedRecord *std_vector_Ucopy_MediaImageFile(const CopiedRecord *first,
       const CopiedRecord *last, CopiedRecord *destination);
 };
 // src: reasoned allocator-aware non-scalar range-copy dispatch.
-CopiedRecord *UninitializedRangeCopier::std_vector_Ucopy_bnet_MediaImageFile_bnet_MediaImageFile_bnet_MediaImageFile(
+CopiedRecord *UninitializedRangeCopier::std_vector_Ucopy_MediaImageFile(
     const CopiedRecord *first, const CopiedRecord *last,
     CopiedRecord *destination) {
   RecordAllocator allocator;
   std::_Nonscalar_ptr_iterator_tag tag;
-  return std_Uninit_copy_12(first, last, destination, allocator,
+  return std_Uninit_copy_MediaImageFile_Nonscalar_ptr_iterator_tag(first, last, destination, allocator,
                      tag);
 }
-}   // namespace ns_std_vector_Ucopy_bnet_MediaImageFile_bnet_MediaImageFile_bnet_MediaImageFile
+}   // namespace ns_std_vector_Ucopy_MediaImageFile
 
 // @f4 0x1426a5d80
-namespace ns_std_vector_Ucopy_7 {
+namespace ns_std_vector_Ucopy_FixedString_10 {
 // An element iterator passed by value (one pointer).
 struct ElementIterator
 {
@@ -10285,7 +10121,7 @@ struct ElementAllocator
 	ElementAllocator(const ElementAllocator&) {}
 };
 
-void* std_Uninit_copy_13(ElementIterator a_first, ElementIterator a_last, void* a_dest, ElementAllocator& a_allocator, NonscalarTag a_tag);
+void* std_Uninit_copy_FixedString_10(ElementIterator a_first, ElementIterator a_last, void* a_dest, ElementAllocator& a_allocator, NonscalarTag a_tag);
 
 inline NonscalarTag PtrCat(ElementIterator&, void*&)
 {
@@ -10295,7 +10131,7 @@ inline NonscalarTag PtrCat(ElementIterator&, void*&)
 
 inline void* UninitializedCopy(ElementIterator a_first, ElementIterator a_last, void* a_dest, ElementAllocator& a_allocator)
 {
-	return std_Uninit_copy_13(a_first, a_last, a_dest, a_allocator, PtrCat(a_first, a_dest));
+	return std_Uninit_copy_FixedString_10(a_first, a_last, a_dest, a_allocator, PtrCat(a_first, a_dest));
 }
 
 // A vector with a stateless allocator.
@@ -10303,19 +10139,19 @@ struct ElementVectora5d80
 {
 	ElementAllocator GetAllocator() const { return ElementAllocator(); }
 
-	void* std_vector_Ucopy_7(ElementIterator a_first, ElementIterator a_last, void* a_dest);
+	void* std_vector_Ucopy_FixedString_10(ElementIterator a_first, ElementIterator a_last, void* a_dest);
 };
 
 // Copies [first, last) into raw storage at dest with the vector's allocator: the uninitialised copy, non-scalar form.
-void* ElementVectora5d80::std_vector_Ucopy_7(ElementIterator a_first, ElementIterator a_last, void* a_dest)
+void* ElementVectora5d80::std_vector_Ucopy_FixedString_10(ElementIterator a_first, ElementIterator a_last, void* a_dest)
 {
 	ElementAllocator allocator(GetAllocator());
 	return UninitializedCopy(a_first, a_last, a_dest, allocator);
 }
-}   // namespace ns_std_vector_Ucopy_7
+}   // namespace ns_std_vector_Ucopy_FixedString_10
 
 // @f4 0x1426a5dc0
-namespace ns_std_vector_Ucopy_8 {
+namespace ns_std_vector_Ucopy_FixedString_64 {
 // An element iterator passed by value (one pointer).
 struct ElementIterator
 {
@@ -10334,7 +10170,7 @@ struct ElementAllocator
 	ElementAllocator(const ElementAllocator&) {}
 };
 
-void* std_Uninit_copy_14(ElementIterator a_first, ElementIterator a_last, void* a_dest, ElementAllocator& a_allocator, NonscalarTag a_tag);
+void* std_Uninit_copy_FixedString_64(ElementIterator a_first, ElementIterator a_last, void* a_dest, ElementAllocator& a_allocator, NonscalarTag a_tag);
 
 inline NonscalarTag PtrCat(ElementIterator&, void*&)
 {
@@ -10344,7 +10180,7 @@ inline NonscalarTag PtrCat(ElementIterator&, void*&)
 
 inline void* UninitializedCopy(ElementIterator a_first, ElementIterator a_last, void* a_dest, ElementAllocator& a_allocator)
 {
-	return std_Uninit_copy_14(a_first, a_last, a_dest, a_allocator, PtrCat(a_first, a_dest));
+	return std_Uninit_copy_FixedString_64(a_first, a_last, a_dest, a_allocator, PtrCat(a_first, a_dest));
 }
 
 // A vector with a stateless allocator.
@@ -10352,19 +10188,19 @@ struct ElementVectora5dc0
 {
 	ElementAllocator GetAllocator() const { return ElementAllocator(); }
 
-	void* std_vector_Ucopy_8(ElementIterator a_first, ElementIterator a_last, void* a_dest);
+	void* std_vector_Ucopy_FixedString_64(ElementIterator a_first, ElementIterator a_last, void* a_dest);
 };
 
 // Copies [first, last) into raw storage at dest with the vector's allocator: the uninitialised copy, non-scalar form.
-void* ElementVectora5dc0::std_vector_Ucopy_8(ElementIterator a_first, ElementIterator a_last, void* a_dest)
+void* ElementVectora5dc0::std_vector_Ucopy_FixedString_64(ElementIterator a_first, ElementIterator a_last, void* a_dest)
 {
 	ElementAllocator allocator(GetAllocator());
 	return UninitializedCopy(a_first, a_last, a_dest, allocator);
 }
-}   // namespace ns_std_vector_Ucopy_8
+}   // namespace ns_std_vector_Ucopy_FixedString_64
 
 // @f4 0x1426a5e00
-namespace ns_std_vector_Ucopy_9 {
+namespace ns_std_vector_Ucopy_FixedString_128 {
 // An element iterator passed by value (one pointer).
 struct ElementIterator
 {
@@ -10383,7 +10219,7 @@ struct ElementAllocator
 	ElementAllocator(const ElementAllocator&) {}
 };
 
-void* std_Uninit_copy_15(ElementIterator a_first, ElementIterator a_last, void* a_dest, ElementAllocator& a_allocator, NonscalarTag a_tag);
+void* std_Uninit_copy_FixedString_128(ElementIterator a_first, ElementIterator a_last, void* a_dest, ElementAllocator& a_allocator, NonscalarTag a_tag);
 
 inline NonscalarTag PtrCat(ElementIterator&, void*&)
 {
@@ -10393,7 +10229,7 @@ inline NonscalarTag PtrCat(ElementIterator&, void*&)
 
 inline void* UninitializedCopy(ElementIterator a_first, ElementIterator a_last, void* a_dest, ElementAllocator& a_allocator)
 {
-	return std_Uninit_copy_15(a_first, a_last, a_dest, a_allocator, PtrCat(a_first, a_dest));
+	return std_Uninit_copy_FixedString_128(a_first, a_last, a_dest, a_allocator, PtrCat(a_first, a_dest));
 }
 
 // A vector with a stateless allocator.
@@ -10401,19 +10237,19 @@ struct ElementVectora5e00
 {
 	ElementAllocator GetAllocator() const { return ElementAllocator(); }
 
-	void* std_vector_Ucopy_9(ElementIterator a_first, ElementIterator a_last, void* a_dest);
+	void* std_vector_Ucopy_FixedString_128(ElementIterator a_first, ElementIterator a_last, void* a_dest);
 };
 
 // Copies [first, last) into raw storage at dest with the vector's allocator: the uninitialised copy, non-scalar form.
-void* ElementVectora5e00::std_vector_Ucopy_9(ElementIterator a_first, ElementIterator a_last, void* a_dest)
+void* ElementVectora5e00::std_vector_Ucopy_FixedString_128(ElementIterator a_first, ElementIterator a_last, void* a_dest)
 {
 	ElementAllocator allocator(GetAllocator());
 	return UninitializedCopy(a_first, a_last, a_dest, allocator);
 }
-}   // namespace ns_std_vector_Ucopy_9
+}   // namespace ns_std_vector_Ucopy_FixedString_128
 
 // @f4 0x1426a5e40
-namespace ns_std_vector_Ucopy_10 {
+namespace ns_std_vector_Ucopy_MediaImage {
 // An element iterator passed by value (one pointer).
 struct ElementIterator
 {
@@ -10432,7 +10268,7 @@ struct ElementAllocator
 	ElementAllocator(const ElementAllocator&) {}
 };
 
-void* std_Uninit_copy_16(ElementIterator a_first, ElementIterator a_last, void* a_dest, ElementAllocator& a_allocator, NonscalarTag a_tag);
+void* std_Uninit_copy_MediaImage(ElementIterator a_first, ElementIterator a_last, void* a_dest, ElementAllocator& a_allocator, NonscalarTag a_tag);
 
 inline NonscalarTag PtrCat(ElementIterator&, void*&)
 {
@@ -10442,7 +10278,7 @@ inline NonscalarTag PtrCat(ElementIterator&, void*&)
 
 inline void* UninitializedCopy(ElementIterator a_first, ElementIterator a_last, void* a_dest, ElementAllocator& a_allocator)
 {
-	return std_Uninit_copy_16(a_first, a_last, a_dest, a_allocator, PtrCat(a_first, a_dest));
+	return std_Uninit_copy_MediaImage(a_first, a_last, a_dest, a_allocator, PtrCat(a_first, a_dest));
 }
 
 // A vector with a stateless allocator.
@@ -10450,19 +10286,19 @@ struct ElementVectora5e40
 {
 	ElementAllocator GetAllocator() const { return ElementAllocator(); }
 
-	void* std_vector_Ucopy_10(ElementIterator a_first, ElementIterator a_last, void* a_dest);
+	void* std_vector_Ucopy_MediaImage(ElementIterator a_first, ElementIterator a_last, void* a_dest);
 };
 
 // Copies [first, last) into raw storage at dest with the vector's allocator: the uninitialised copy, non-scalar form.
-void* ElementVectora5e40::std_vector_Ucopy_10(ElementIterator a_first, ElementIterator a_last, void* a_dest)
+void* ElementVectora5e40::std_vector_Ucopy_MediaImage(ElementIterator a_first, ElementIterator a_last, void* a_dest)
 {
 	ElementAllocator allocator(GetAllocator());
 	return UninitializedCopy(a_first, a_last, a_dest, allocator);
 }
-}   // namespace ns_std_vector_Ucopy_10
+}   // namespace ns_std_vector_Ucopy_MediaImage
 
 // @f4 0x1426a5e80
-namespace ns_std_vector_Ucopy_11 {
+namespace ns_std_vector_Ucopy_MediaImageFile_move_iterator {
 // An element iterator passed by value (one pointer).
 struct ElementIterator
 {
@@ -10481,7 +10317,7 @@ struct ElementAllocator
 	ElementAllocator(const ElementAllocator&) {}
 };
 
-void* std_Uninit_copy_17(ElementIterator a_first, ElementIterator a_last, void* a_dest, ElementAllocator& a_allocator, NonscalarTag a_tag);
+void* std_Uninit_copy_move_iterator_MediaImageFile(ElementIterator a_first, ElementIterator a_last, void* a_dest, ElementAllocator& a_allocator, NonscalarTag a_tag);
 
 inline NonscalarTag PtrCat(ElementIterator&, void*&)
 {
@@ -10491,7 +10327,7 @@ inline NonscalarTag PtrCat(ElementIterator&, void*&)
 
 inline void* UninitializedCopy(ElementIterator a_first, ElementIterator a_last, void* a_dest, ElementAllocator& a_allocator)
 {
-	return std_Uninit_copy_17(a_first, a_last, a_dest, a_allocator, PtrCat(a_first, a_dest));
+	return std_Uninit_copy_move_iterator_MediaImageFile(a_first, a_last, a_dest, a_allocator, PtrCat(a_first, a_dest));
 }
 
 // A vector with a stateless allocator.
@@ -10499,19 +10335,19 @@ struct ElementVectora5e80
 {
 	ElementAllocator GetAllocator() const { return ElementAllocator(); }
 
-	void* std_vector_Ucopy_11(ElementIterator a_first, ElementIterator a_last, void* a_dest);
+	void* std_vector_Ucopy_MediaImageFile_move_iterator(ElementIterator a_first, ElementIterator a_last, void* a_dest);
 };
 
 // Copies [first, last) into raw storage at dest with the vector's allocator: the uninitialised copy, non-scalar form.
-void* ElementVectora5e80::std_vector_Ucopy_11(ElementIterator a_first, ElementIterator a_last, void* a_dest)
+void* ElementVectora5e80::std_vector_Ucopy_MediaImageFile_move_iterator(ElementIterator a_first, ElementIterator a_last, void* a_dest)
 {
 	ElementAllocator allocator(GetAllocator());
 	return UninitializedCopy(a_first, a_last, a_dest, allocator);
 }
-}   // namespace ns_std_vector_Ucopy_11
+}   // namespace ns_std_vector_Ucopy_MediaImageFile_move_iterator
 
 // @f4 0x1426a5ec0
-namespace ns_std_vector_Ucopy_12 {
+namespace ns_std_vector_Ucopy_MediaLink {
 // An element iterator passed by value (one pointer).
 struct ElementIterator
 {
@@ -10530,7 +10366,7 @@ struct ElementAllocator
 	ElementAllocator(const ElementAllocator&) {}
 };
 
-void* std_Uninit_copy_18(ElementIterator a_first, ElementIterator a_last, void* a_dest, ElementAllocator& a_allocator, NonscalarTag a_tag);
+void* std_Uninit_copy_MediaLink(ElementIterator a_first, ElementIterator a_last, void* a_dest, ElementAllocator& a_allocator, NonscalarTag a_tag);
 
 inline NonscalarTag PtrCat(ElementIterator&, void*&)
 {
@@ -10540,7 +10376,7 @@ inline NonscalarTag PtrCat(ElementIterator&, void*&)
 
 inline void* UninitializedCopy(ElementIterator a_first, ElementIterator a_last, void* a_dest, ElementAllocator& a_allocator)
 {
-	return std_Uninit_copy_18(a_first, a_last, a_dest, a_allocator, PtrCat(a_first, a_dest));
+	return std_Uninit_copy_MediaLink(a_first, a_last, a_dest, a_allocator, PtrCat(a_first, a_dest));
 }
 
 // A vector with a stateless allocator.
@@ -10548,19 +10384,19 @@ struct ElementVectora5ec0
 {
 	ElementAllocator GetAllocator() const { return ElementAllocator(); }
 
-	void* std_vector_Ucopy_12(ElementIterator a_first, ElementIterator a_last, void* a_dest);
+	void* std_vector_Ucopy_MediaLink(ElementIterator a_first, ElementIterator a_last, void* a_dest);
 };
 
 // Copies [first, last) into raw storage at dest with the vector's allocator: the uninitialised copy, non-scalar form.
-void* ElementVectora5ec0::std_vector_Ucopy_12(ElementIterator a_first, ElementIterator a_last, void* a_dest)
+void* ElementVectora5ec0::std_vector_Ucopy_MediaLink(ElementIterator a_first, ElementIterator a_last, void* a_dest)
 {
 	ElementAllocator allocator(GetAllocator());
 	return UninitializedCopy(a_first, a_last, a_dest, allocator);
 }
-}   // namespace ns_std_vector_Ucopy_12
+}   // namespace ns_std_vector_Ucopy_MediaLink
 
 // @f4 0x1426a5f00
-namespace ns_std_vector_Ucopy_13 {
+namespace ns_std_vector_Ucopy_VCCS_Price_move_iterator {
 // An element iterator passed by value (one pointer).
 struct ElementIterator
 {
@@ -10579,7 +10415,7 @@ struct ElementAllocator
 	ElementAllocator(const ElementAllocator&) {}
 };
 
-void* std_Uninit_copy_19(ElementIterator a_first, ElementIterator a_last, void* a_dest, ElementAllocator& a_allocator, NonscalarTag a_tag);
+void* std_Uninit_copy_move_iterator_VCCS_Price(ElementIterator a_first, ElementIterator a_last, void* a_dest, ElementAllocator& a_allocator, NonscalarTag a_tag);
 
 inline NonscalarTag PtrCat(ElementIterator&, void*&)
 {
@@ -10589,7 +10425,7 @@ inline NonscalarTag PtrCat(ElementIterator&, void*&)
 
 inline void* UninitializedCopy(ElementIterator a_first, ElementIterator a_last, void* a_dest, ElementAllocator& a_allocator)
 {
-	return std_Uninit_copy_19(a_first, a_last, a_dest, a_allocator, PtrCat(a_first, a_dest));
+	return std_Uninit_copy_move_iterator_VCCS_Price(a_first, a_last, a_dest, a_allocator, PtrCat(a_first, a_dest));
 }
 
 // A vector with a stateless allocator.
@@ -10597,19 +10433,19 @@ struct ElementVectora5f00
 {
 	ElementAllocator GetAllocator() const { return ElementAllocator(); }
 
-	void* std_vector_Ucopy_13(ElementIterator a_first, ElementIterator a_last, void* a_dest);
+	void* std_vector_Ucopy_VCCS_Price_move_iterator(ElementIterator a_first, ElementIterator a_last, void* a_dest);
 };
 
 // Copies [first, last) into raw storage at dest with the vector's allocator: the uninitialised copy, non-scalar form.
-void* ElementVectora5f00::std_vector_Ucopy_13(ElementIterator a_first, ElementIterator a_last, void* a_dest)
+void* ElementVectora5f00::std_vector_Ucopy_VCCS_Price_move_iterator(ElementIterator a_first, ElementIterator a_last, void* a_dest)
 {
 	ElementAllocator allocator(GetAllocator());
 	return UninitializedCopy(a_first, a_last, a_dest, allocator);
 }
-}   // namespace ns_std_vector_Ucopy_13
+}   // namespace ns_std_vector_Ucopy_VCCS_Price_move_iterator
 
 // @f4 0x1426a5f40
-namespace ns_std_vector_Ucopy_14 {
+namespace ns_std_vector_Ucopy_UgcReleaseNote {
 // An element iterator passed by value (one pointer).
 struct ElementIterator
 {
@@ -10628,7 +10464,7 @@ struct ElementAllocator
 	ElementAllocator(const ElementAllocator&) {}
 };
 
-void* std_Uninit_copy_20(ElementIterator a_first, ElementIterator a_last, void* a_dest, ElementAllocator& a_allocator, NonscalarTag a_tag);
+void* std_Uninit_copy_UgcReleaseNote(ElementIterator a_first, ElementIterator a_last, void* a_dest, ElementAllocator& a_allocator, NonscalarTag a_tag);
 
 inline NonscalarTag PtrCat(ElementIterator&, void*&)
 {
@@ -10638,7 +10474,7 @@ inline NonscalarTag PtrCat(ElementIterator&, void*&)
 
 inline void* UninitializedCopy(ElementIterator a_first, ElementIterator a_last, void* a_dest, ElementAllocator& a_allocator)
 {
-	return std_Uninit_copy_20(a_first, a_last, a_dest, a_allocator, PtrCat(a_first, a_dest));
+	return std_Uninit_copy_UgcReleaseNote(a_first, a_last, a_dest, a_allocator, PtrCat(a_first, a_dest));
 }
 
 // A vector with a stateless allocator.
@@ -10646,19 +10482,19 @@ struct ElementVectora5f40
 {
 	ElementAllocator GetAllocator() const { return ElementAllocator(); }
 
-	void* std_vector_Ucopy_14(ElementIterator a_first, ElementIterator a_last, void* a_dest);
+	void* std_vector_Ucopy_UgcReleaseNote(ElementIterator a_first, ElementIterator a_last, void* a_dest);
 };
 
 // Copies [first, last) into raw storage at dest with the vector's allocator: the uninitialised copy, non-scalar form.
-void* ElementVectora5f40::std_vector_Ucopy_14(ElementIterator a_first, ElementIterator a_last, void* a_dest)
+void* ElementVectora5f40::std_vector_Ucopy_UgcReleaseNote(ElementIterator a_first, ElementIterator a_last, void* a_dest)
 {
 	ElementAllocator allocator(GetAllocator());
 	return UninitializedCopy(a_first, a_last, a_dest, allocator);
 }
-}   // namespace ns_std_vector_Ucopy_14
+}   // namespace ns_std_vector_Ucopy_UgcReleaseNote
 
 // @f4 0x1426a5f80
-namespace ns_std_vector_Ucopy_15 {
+namespace ns_std_vector_Ucopy_Platform_move_iterator {
 // An element iterator passed by value (one pointer).
 struct ElementIterator
 {
@@ -10677,7 +10513,7 @@ struct ElementAllocator
 	ElementAllocator(const ElementAllocator&) {}
 };
 
-void* std_Uninit_copy_21(ElementIterator a_first, ElementIterator a_last, void* a_dest, ElementAllocator& a_allocator, NonscalarTag a_tag);
+void* std_Uninit_copy_move_iterator_Platform(ElementIterator a_first, ElementIterator a_last, void* a_dest, ElementAllocator& a_allocator, NonscalarTag a_tag);
 
 inline NonscalarTag PtrCat(ElementIterator&, void*&)
 {
@@ -10687,7 +10523,7 @@ inline NonscalarTag PtrCat(ElementIterator&, void*&)
 
 inline void* UninitializedCopy(ElementIterator a_first, ElementIterator a_last, void* a_dest, ElementAllocator& a_allocator)
 {
-	return std_Uninit_copy_21(a_first, a_last, a_dest, a_allocator, PtrCat(a_first, a_dest));
+	return std_Uninit_copy_move_iterator_Platform(a_first, a_last, a_dest, a_allocator, PtrCat(a_first, a_dest));
 }
 
 // A vector with a stateless allocator.
@@ -10695,151 +10531,151 @@ struct ElementVectora5f80
 {
 	ElementAllocator GetAllocator() const { return ElementAllocator(); }
 
-	void* std_vector_Ucopy_15(ElementIterator a_first, ElementIterator a_last, void* a_dest);
+	void* std_vector_Ucopy_Platform_move_iterator(ElementIterator a_first, ElementIterator a_last, void* a_dest);
 };
 
 // Copies [first, last) into raw storage at dest with the vector's allocator: the uninitialised copy, non-scalar form.
-void* ElementVectora5f80::std_vector_Ucopy_15(ElementIterator a_first, ElementIterator a_last, void* a_dest)
+void* ElementVectora5f80::std_vector_Ucopy_Platform_move_iterator(ElementIterator a_first, ElementIterator a_last, void* a_dest)
 {
 	ElementAllocator allocator(GetAllocator());
 	return UninitializedCopy(a_first, a_last, a_dest, allocator);
 }
-}   // namespace ns_std_vector_Ucopy_15
+}   // namespace ns_std_vector_Ucopy_Platform_move_iterator
 
 // @f4 0x1426a5fc0
-namespace ns_std_vector_Umove_bnet_MediaImage_bnet_MediaImage_bnet_MediaImage {
+namespace ns_std_vector_Umove_MediaImage {
 struct Tag
 {
 };
-void std_Uninit_move_27(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+void std_Uninit_move_MediaImage(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
 
-void std_vector_Umove_bnet_MediaImage_bnet_MediaImage_bnet_MediaImage(void* apThis, void* apA, void* apB, void* apC)
+void std_vector_Umove_MediaImage(void* apThis, void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_move_27(apA, apB, apC, &kTag, 0, kTag);
+	std_Uninit_move_MediaImage(apA, apB, apC, &kTag, 0, kTag);
 }
-}   // namespace ns_std_vector_Umove_bnet_MediaImage_bnet_MediaImage_bnet_MediaImage
+}   // namespace ns_std_vector_Umove_MediaImage
 
 // @f4 0x1426a6000
-namespace ns_std_vector_Umove_bnet_MediaImageFile_bnet_MediaImageFile_bnet_MediaImageFile {
+namespace ns_std_vector_Umove_MediaImageFile {
 struct Tag
 {
 };
-void std_Uninit_move_28(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+void std_Uninit_move_MediaImageFile(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
 
-void std_vector_Umove_bnet_MediaImageFile_bnet_MediaImageFile_bnet_MediaImageFile(void* apThis, void* apA, void* apB, void* apC)
+void std_vector_Umove_MediaImageFile(void* apThis, void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_move_28(apA, apB, apC, &kTag, 0, kTag);
+	std_Uninit_move_MediaImageFile(apA, apB, apC, &kTag, 0, kTag);
 }
-}   // namespace ns_std_vector_Umove_bnet_MediaImageFile_bnet_MediaImageFile_bnet_MediaImageFile
+}   // namespace ns_std_vector_Umove_MediaImageFile
 
 // @f4 0x1426a6040
-namespace ns_std_vector_Umove_bnet_MediaLink_bnet_MediaLink_bnet_MediaLink {
+namespace ns_std_vector_Umove_MediaLink {
 struct Tag
 {
 };
-void std_Uninit_move_29(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+void std_Uninit_move_MediaLink(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
 
-void std_vector_Umove_bnet_MediaLink_bnet_MediaLink_bnet_MediaLink(void* apThis, void* apA, void* apB, void* apC)
+void std_vector_Umove_MediaLink(void* apThis, void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_move_29(apA, apB, apC, &kTag, 0, kTag);
+	std_Uninit_move_MediaLink(apA, apB, apC, &kTag, 0, kTag);
 }
-}   // namespace ns_std_vector_Umove_bnet_MediaLink_bnet_MediaLink_bnet_MediaLink
+}   // namespace ns_std_vector_Umove_MediaLink
 
 // @f4 0x1426a6080
-namespace ns_std_vector_Umove_bnet_VCCS_Price_bnet_VCCS_Price_bnet_VCCS_Price {
+namespace ns_std_vector_Umove_Price {
 struct Tag
 {
 };
-void std_Uninit_move_30(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+void std_Uninit_move_Price(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
 
-void std_vector_Umove_bnet_VCCS_Price_bnet_VCCS_Price_bnet_VCCS_Price(void* apThis, void* apA, void* apB, void* apC)
+void std_vector_Umove_Price(void* apThis, void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_move_30(apA, apB, apC, &kTag, 0, kTag);
+	std_Uninit_move_Price(apA, apB, apC, &kTag, 0, kTag);
 }
-}   // namespace ns_std_vector_Umove_bnet_VCCS_Price_bnet_VCCS_Price_bnet_VCCS_Price
+}   // namespace ns_std_vector_Umove_Price
 
 // @f4 0x1426a60c0
-namespace ns_std_vector_Umove_bnet_UgcAuthor_bnet_UgcAuthor_bnet_UgcAuthor {
+namespace ns_std_vector_Umove_UgcAuthor {
 struct Tag
 {
 };
-void std_Uninit_move_31(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+void std_Uninit_move_UgcAuthor(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
 
-void std_vector_Umove_bnet_UgcAuthor_bnet_UgcAuthor_bnet_UgcAuthor(void* apThis, void* apA, void* apB, void* apC)
+void std_vector_Umove_UgcAuthor(void* apThis, void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_move_31(apA, apB, apC, &kTag, 0, kTag);
+	std_Uninit_move_UgcAuthor(apA, apB, apC, &kTag, 0, kTag);
 }
-}   // namespace ns_std_vector_Umove_bnet_UgcAuthor_bnet_UgcAuthor_bnet_UgcAuthor
+}   // namespace ns_std_vector_Umove_UgcAuthor
 
 // @f4 0x1426a6100
-namespace ns_std_vector_Umove_bnet_UgcComment_bnet_UgcComment_bnet_UgcComment {
+namespace ns_std_vector_Umove_UgcComment {
 struct Tag
 {
 };
-void std_Uninit_move_32(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+void std_Uninit_move_UgcComment(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
 
-void std_vector_Umove_bnet_UgcComment_bnet_UgcComment_bnet_UgcComment(void* apThis, void* apA, void* apB, void* apC)
+void std_vector_Umove_UgcComment(void* apThis, void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_move_32(apA, apB, apC, &kTag, 0, kTag);
+	std_Uninit_move_UgcComment(apA, apB, apC, &kTag, 0, kTag);
 }
-}   // namespace ns_std_vector_Umove_bnet_UgcComment_bnet_UgcComment_bnet_UgcComment
+}   // namespace ns_std_vector_Umove_UgcComment
 
 // @f4 0x1426a6140
-namespace ns_std_vector_Umove_bnet_UgcContent_bnet_UgcContent_bnet_UgcContent {
+namespace ns_std_vector_Umove_UgcContent {
 struct Tag
 {
 };
-void std_Uninit_move_33(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+void std_Uninit_move_UgcContent(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
 
-void std_vector_Umove_bnet_UgcContent_bnet_UgcContent_bnet_UgcContent(void* apThis, void* apA, void* apB, void* apC)
+void std_vector_Umove_UgcContent(void* apThis, void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_move_33(apA, apB, apC, &kTag, 0, kTag);
+	std_Uninit_move_UgcContent(apA, apB, apC, &kTag, 0, kTag);
 }
-}   // namespace ns_std_vector_Umove_bnet_UgcContent_bnet_UgcContent_bnet_UgcContent
+}   // namespace ns_std_vector_Umove_UgcContent
 
 // @f4 0x1426a6180
-namespace ns_std_vector_Umove_20 {
+namespace ns_std_vector_Umove_UgcNotification {
 struct Tag
 {
 };
-void std_Uninit_move_34(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+void std_Uninit_move_UgcNotification(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
 
-void std_vector_Umove_18(void* apThis, void* apA, void* apB, void* apC)
+void std_vector_Umove_UgcNotification(void* apThis, void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_move_34(apA, apB, apC, &kTag, 0, kTag);
+	std_Uninit_move_UgcNotification(apA, apB, apC, &kTag, 0, kTag);
 }
-}   // namespace ns_std_vector_Umove_20
+}   // namespace ns_std_vector_Umove_UgcNotification
 
 // @f4 0x1426a61c0
-namespace ns_std_vector_Umove_bnet_UgcReleaseNote_bnet_UgcReleaseNote_bnet_UgcReleaseNote {
+namespace ns_std_vector_Umove_UgcReleaseNote {
 struct Tag
 {
 };
-void std_Uninit_move_35(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+void std_Uninit_move_UgcReleaseNote(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
 
-void std_vector_Umove_bnet_UgcReleaseNote_bnet_UgcReleaseNote_bnet_UgcReleaseNote(void* apThis, void* apA, void* apB, void* apC)
+void std_vector_Umove_UgcReleaseNote(void* apThis, void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_move_35(apA, apB, apC, &kTag, 0, kTag);
+	std_Uninit_move_UgcReleaseNote(apA, apB, apC, &kTag, 0, kTag);
 }
-}   // namespace ns_std_vector_Umove_bnet_UgcReleaseNote_bnet_UgcReleaseNote_bnet_UgcReleaseNote
+}   // namespace ns_std_vector_Umove_UgcReleaseNote
 
 // @f4 0x1426a6270
-namespace ns_std_Uninit_copy_12 {
-// Uninitialized move of 0x178-byte elements with exception rollback via std_Wrap_alloc_destroy_bnet_MediaImageFile.
+namespace ns_std_Uninit_copy_MediaImageFile_Nonscalar_ptr_iterator_tag {
+// Uninitialized move of 0x178-byte elements with exception rollback via std_Wrap_alloc_destroy_MediaImageFile.
 // src: reasoned name
 
 struct Elem;
 extern void bnet_MediaImageFile_ctor_2(Elem* dst, Elem* src);
-extern void std_Wrap_alloc_destroy_bnet_MediaImageFile(void* alloc, Elem* p);
+extern void std_Wrap_alloc_destroy_MediaImageFile(void* alloc, Elem* p);
 
 struct Elem
 {
@@ -10849,7 +10685,7 @@ struct Elem
 
 struct Alloc
 {
-    void destroy(Elem* p) { std_Wrap_alloc_destroy_bnet_MediaImageFile(this, p); }
+    void destroy(Elem* p) { std_Wrap_alloc_destroy_MediaImageFile(this, p); }
 };
 
 Elem* UninitMove(Elem* first, Elem* last, Elem* dest, Alloc& alloc)
@@ -10872,13 +10708,13 @@ Elem* UninitMove(Elem* first, Elem* last, Elem* dest, Alloc& alloc)
     }
     return dest;
 }
-}   // namespace ns_std_Uninit_copy_12
+}   // namespace ns_std_Uninit_copy_MediaImageFile_Nonscalar_ptr_iterator_tag
 
 // @f4 0x1426a62e0
-namespace ns_std_Uninit_copy_13 {
-// Uninitialized move of 10-char bnet FixedString elements with exception rollback via std_Wrap_alloc_destroy_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char.
+namespace ns_std_Uninit_copy_FixedString_10 {
+// Uninitialized move of 10-char bnet FixedString elements with exception rollback via std_Wrap_alloc_destroy_FixedString_10.
 
-extern void std_Wrap_alloc_destroy_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char(void* alloc, void* ptr);
+extern void std_Wrap_alloc_destroy_FixedString_10(void* alloc, void* ptr);
 
 namespace bnet
 {
@@ -10894,7 +10730,7 @@ public:
     {
         new (static_cast<void*>(ptr)) U(static_cast<U&&>(val));
     }
-    void destroy(T* ptr) { std_Wrap_alloc_destroy_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char(this, ptr); }
+    void destroy(T* ptr) { std_Wrap_alloc_destroy_FixedString_10(this, ptr); }
 };
 
 namespace _detail
@@ -10925,7 +10761,7 @@ struct MoveIter
     StringItem* ptr;
 };
 
-StringItem* std_Uninit_copy_13(MoveIter first, MoveIter last, StringItem* dest, bnet::_impl::StdAllocator<StringItem>& alloc)
+StringItem* std_Uninit_copy_FixedString_10(MoveIter first, MoveIter last, StringItem* dest, bnet::_impl::StdAllocator<StringItem>& alloc)
 {
     StringItem* next = dest;
     try
@@ -10945,14 +10781,14 @@ StringItem* std_Uninit_copy_13(MoveIter first, MoveIter last, StringItem* dest, 
     }
     return dest;
 }
-}   // namespace ns_std_Uninit_copy_13
+}   // namespace ns_std_Uninit_copy_FixedString_10
 
 // @f4 0x1426a6360
-namespace ns_std_Uninit_copy_14 {
+namespace ns_std_Uninit_copy_FixedString_64 {
 // Uninitialized move of 64-byte bnet FixedString elements via std::move_iterator with exception rollback.
 // src: reasoned name
 
-extern void std_Wrap_alloc_destroy_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(void* alloc, void* elem);
+extern void std_Wrap_alloc_destroy_FixedString_64(void* alloc, void* elem);
 
 namespace bnet
 {
@@ -10982,7 +10818,7 @@ namespace _impl
 
         T* allocate(size_t count);
         void deallocate(T* p, size_t);
-        void destroy(T* p) { std_Wrap_alloc_destroy_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(this, p); }
+        void destroy(T* p) { std_Wrap_alloc_destroy_FixedString_64(this, p); }
     };
 
 namespace _detail
@@ -11023,14 +10859,14 @@ FixedStr* UninitMove(
     }
     return dest;
 }
-}   // namespace ns_std_Uninit_copy_14
+}   // namespace ns_std_Uninit_copy_FixedString_64
 
 // @f4 0x1426a63e0
-namespace ns_std_Uninit_copy_15 {
+namespace ns_std_Uninit_copy_FixedString_128 {
 // Uninitialized move of bnet FixedString elements via std::move_iterator with exception rollback.
 // src: reasoned name
 
-extern void std_Wrap_alloc_destroy_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char(void* alloc, void* elem);
+extern void std_Wrap_alloc_destroy_FixedString_128(void* alloc, void* elem);
 
 namespace bnet
 {
@@ -11060,7 +10896,7 @@ namespace _impl
 
         T* allocate(size_t count);
         void deallocate(T* p, size_t);
-        void destroy(T* p) { std_Wrap_alloc_destroy_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char(this, p); }
+        void destroy(T* p) { std_Wrap_alloc_destroy_FixedString_128(this, p); }
     };
 
 namespace _detail
@@ -11101,14 +10937,14 @@ FixedStr* UninitMove(
     }
     return dest;
 }
-}   // namespace ns_std_Uninit_copy_15
+}   // namespace ns_std_Uninit_copy_FixedString_128
 
 // @f4 0x1426a6460
-namespace ns_std_Uninit_copy_16 {
-struct FixedString_1426a9130
+namespace ns_std_Uninit_copy_MediaImage {
+struct LocalFixedString
 {
-	FixedString_1426a9130(FixedString_1426a9130&& a_other);
-	~FixedString_1426a9130();
+	LocalFixedString(LocalFixedString&& a_other);
+	~LocalFixedString();
 
 	unsigned long long unk00;
 	unsigned long long unk08;
@@ -11137,9 +10973,9 @@ struct MediaImageBuffer
 
 struct MediaImageData
 {
-	MediaImageData(const MediaImageData& a_other) : kBuffer(), unk18(0) { bnet_impl_FixedVector_operator_assign_16(a_other); }
+	MediaImageData(const MediaImageData& a_other) : kBuffer(), unk18(0) { bnet_impl_FixedVector_operator_assign_MediaImageFile_3_1_2(a_other); }
 	~MediaImageData();
-	MediaImageData& bnet_impl_FixedVector_operator_assign_16(const MediaImageData& a_other);
+	MediaImageData& bnet_impl_FixedVector_operator_assign_MediaImageFile_3_1_2(const MediaImageData& a_other);
 
 	MediaImageBuffer kBuffer;
 	unsigned long long unk18;
@@ -11148,13 +10984,13 @@ struct MediaImageData
 struct MediaImage
 {
 	MediaImage(MediaImage&& a_other) :
-		unk00(static_cast<FixedString_1426a9130&&>(a_other.unk00)),
+		unk00(static_cast<LocalFixedString&&>(a_other.unk00)),
 		unk68(a_other.unk68)
 	{
 	}
 	~MediaImage();
 
-	FixedString_1426a9130 unk00;
+	LocalFixedString unk00;
 	MediaImageData unk68;
 	unsigned long long unk88;
 	unsigned long long unk90;
@@ -11309,7 +11145,7 @@ struct MoveIterator
 	bool operator!=(const MoveIterator& a_other) const { return m_current != a_other.m_current; }
 };
 
-MediaImage* std_Uninit_copy_16(MoveIterator first, MoveIterator last, MediaImage* output, void* a_alloc)
+MediaImage* std_Uninit_copy_MediaImage(MoveIterator first, MoveIterator last, MediaImage* output, void* a_alloc)
 {
 	MediaImage* next = output;
 	try {
@@ -11322,19 +11158,19 @@ MediaImage* std_Uninit_copy_16(MoveIterator first, MoveIterator last, MediaImage
 	}
 	return output;
 }
-}   // namespace ns_std_Uninit_copy_16
+}   // namespace ns_std_Uninit_copy_MediaImage
 
 // @f4 0x1426a6500
-namespace ns_std_Uninit_copy_17 {
+namespace ns_std_Uninit_copy_move_iterator_MediaImageFile {
 // src: reasoned name (VS2012 std::_Uninit_copy through std::move_iterator, i.e. an uninitialized move, for a 0x178-byte
 // Bethesda.net record): move-constructs [first, last) into raw storage at dest while a vector grows; on an exception it
 // destroys what it built and rethrows.
 
 // Bethesda.net fixed-capacity string (0x150 bytes); its move constructor is not inlined in the game.
-struct FixedString_1426a8e00
+struct FixedString
 {
-    FixedString_1426a8e00(FixedString_1426a8e00&& other);
-    ~FixedString_1426a8e00();
+    FixedString(FixedString&& other);
+    ~FixedString();
 
     char* m_begin;        // 00
     char* m_end;          // 08
@@ -11347,7 +11183,7 @@ struct FixedString_1426a8e00
 struct Elem
 {
     Elem(Elem&& other)
-        : m_name(static_cast<FixedString_1426a8e00&&>(other.m_name)),
+        : m_name(static_cast<FixedString&&>(other.m_name)),
           m_type(other.m_type),
           m_value(other.m_value),
           m_flags(other.m_flags),
@@ -11356,7 +11192,7 @@ struct Elem
     {
     }
 
-    FixedString_1426a8e00 m_name;   // 000
+    FixedString m_name;   // 000
     int m_type;                     // 150
     void* m_value;                  // 158
     int m_flags;                    // 160
@@ -11395,7 +11231,7 @@ namespace _impl
 
         T* allocate(size_t count);
         void deallocate(T* p, size_t) { bnet_impl_detail_ToValue_ctor_helper(p); }
-        void destroy(T* p) { extern void std_Wrap_alloc_destroy_bnet_MediaImageFile(void*, void*); std_Wrap_alloc_destroy_bnet_MediaImageFile(this, p); }
+        void destroy(T* p) { extern void std_Wrap_alloc_destroy_MediaImageFile(void*, void*); std_Wrap_alloc_destroy_MediaImageFile(this, p); }
     };
 }
 }
@@ -11420,14 +11256,14 @@ Elem* UninitMove(MoveIt _First, MoveIt _Last, Elem* _Dest, ElemAlloc& _Al,
     }
     return _Dest;
 }
-}   // namespace ns_std_Uninit_copy_17
+}   // namespace ns_std_Uninit_copy_move_iterator_MediaImageFile
 
 // @f4 0x1426a65c0
-namespace ns_std_Uninit_copy_18 {
-struct FixedString_1426a9130
+namespace ns_std_Uninit_copy_MediaLink {
+struct LocalFixedString
 {
-	FixedString_1426a9130(FixedString_1426a9130&& a_other);
-	~FixedString_1426a9130();
+	LocalFixedString(LocalFixedString&& a_other);
+	~LocalFixedString();
 
 	unsigned long long unk00;
 	unsigned long long unk08;
@@ -11444,10 +11280,10 @@ struct FixedString_1426a9130
 	unsigned long long unk60;
 };
 
-struct FixedString_1426a8e00
+struct FixedString
 {
-	FixedString_1426a8e00(FixedString_1426a8e00&& a_other);
-	~FixedString_1426a8e00();
+	FixedString(FixedString&& a_other);
+	~FixedString();
 
 	unsigned long long unk00;
 	unsigned long long unk08;
@@ -11500,14 +11336,14 @@ struct Value
 	{
 	}
 
-	FixedString_1426a8e00 unk00;
+	FixedString unk00;
 };
 
 struct Record
 {
 	Record(Record&& a_other);
 
-	FixedString_1426a9130 unk00;
+	LocalFixedString unk00;
 	unsigned int unk68;
 	Value unk70;
 };
@@ -11523,7 +11359,7 @@ struct Allocator
 {
 };
 
-extern void std_Wrap_alloc_destroy_bnet_MediaLink(Allocator* a_alloc, Record* a_record);
+extern void std_Wrap_alloc_destroy_MediaLink(Allocator* a_alloc, Record* a_record);
 
 struct MoveIterator
 {
@@ -11533,7 +11369,7 @@ struct MoveIterator
 	bool operator!=(const MoveIterator& a_other) const { return m_current != a_other.m_current; }
 };
 
-Record* std_Uninit_copy_18(MoveIterator first, MoveIterator last, Record* output, Allocator& a_alloc)
+Record* std_Uninit_copy_MediaLink(MoveIterator first, MoveIterator last, Record* output, Allocator& a_alloc)
 {
 	Record* next = output;
 	try {
@@ -11541,15 +11377,15 @@ Record* std_Uninit_copy_18(MoveIterator first, MoveIterator last, Record* output
 			new (output) Record(static_cast<Record&&>(*first));
 	} catch (...) {
 		for (; next != output; ++next)
-			std_Wrap_alloc_destroy_bnet_MediaLink(&a_alloc, next);
+			std_Wrap_alloc_destroy_MediaLink(&a_alloc, next);
 		throw;
 	}
 	return output;
 }
-}   // namespace ns_std_Uninit_copy_18
+}   // namespace ns_std_Uninit_copy_MediaLink
 
 // @f4 0x1426a6650
-namespace ns_std_Uninit_copy_19 {
+namespace ns_std_Uninit_copy_move_iterator_VCCS_Price {
 // Uninitialized copy of RequestRecord elements from an iterator range with exception rollback.
 
 class RequestRecord
@@ -11569,7 +11405,7 @@ struct RequestRecordIter
     RequestRecord& operator*() const { return *ptr; }
 };
 
-RequestRecord* std_Uninit_copy_19(
+RequestRecord* std_Uninit_copy_move_iterator_VCCS_Price(
     RequestRecordIter first,
     RequestRecordIter last,
     RequestRecord* dest,
@@ -11595,10 +11431,10 @@ RequestRecord* std_Uninit_copy_19(
     }
     return dest;
 }
-}   // namespace ns_std_Uninit_copy_19
+}   // namespace ns_std_Uninit_copy_move_iterator_VCCS_Price
 
 // @f4 0x1426a66c0
-namespace ns_std_Uninit_copy_20 {
+namespace ns_std_Uninit_copy_UgcReleaseNote {
 // src: PDB 1.10.155
 namespace bnet
 {
@@ -11625,7 +11461,7 @@ typedef std::_Wrap_alloc<bnet::_impl::StdAllocator<bnet::UgcReleaseNote> > Relea
 void bnet_UgcReleaseNote_dtor(bnet::UgcReleaseNote* note);
 
 // src: PDB 1.10.155 - std::_Uninit_copy
-bnet::UgcReleaseNote* std_Uninit_copy_20(ReleaseNoteMoveIterator first, ReleaseNoteMoveIterator last,
+bnet::UgcReleaseNote* std_Uninit_copy_UgcReleaseNote(ReleaseNoteMoveIterator first, ReleaseNoteMoveIterator last,
     bnet::UgcReleaseNote* output, ReleaseNoteAllocator&, std::_Nonscalar_ptr_iterator_tag)
 {
     bnet::UgcReleaseNote* next = output;
@@ -11641,10 +11477,10 @@ bnet::UgcReleaseNote* std_Uninit_copy_20(ReleaseNoteMoveIterator first, ReleaseN
     }
     return output;
 }
-}   // namespace ns_std_Uninit_copy_20
+}   // namespace ns_std_Uninit_copy_UgcReleaseNote
 
 // @f4 0x1426a6730
-namespace ns_std_Uninit_copy_21 {
+namespace ns_std_Uninit_copy_move_iterator_Platform {
 // vector<unsigned int> const iterator (pointer wrapper, passed by value)
 struct UIntIterator
 {
@@ -11660,7 +11496,7 @@ struct UIntAllocator
 };
 
 // std::_Uninit_copy-style copy into raw storage
-uint32_t* std_Uninit_copy_21(UIntIterator first, UIntIterator last, uint32_t* dest, UIntAllocator& al)
+uint32_t* std_Uninit_copy_move_iterator_Platform(UIntIterator first, UIntIterator last, uint32_t* dest, UIntAllocator& al)
 {
     uint32_t* next = dest;
     try {
@@ -11673,18 +11509,18 @@ uint32_t* std_Uninit_copy_21(UIntIterator first, UIntIterator last, uint32_t* de
     }
     return dest;
 }
-}   // namespace ns_std_Uninit_copy_21
+}   // namespace ns_std_Uninit_copy_move_iterator_Platform
 
 // @f4 0x1426a6770
-namespace ns_std_Uninit_move_31 {
+namespace ns_std_Uninit_move_MediaImage {
 // Move-constructs a range of 0x4f0-byte entries (a fixed string and a four-word container, rest left
 // untouched) into uninitialised storage (uninitialized move), destroying the already built entries
 // if a constructor throws. Returns the end of the destination.
-// src: reasoned: FixedString_1426a9130 (move ctor named in the map), Container with its member bnet_impl_FixedVector_operator_assign_16 (the unnamed move helper), Entry, std_Uninit_move_27
-struct FixedString_1426a9130 {
+// src: reasoned: LocalFixedString (move ctor named in the map), Container with its member bnet_impl_FixedVector_operator_assign_MediaImageFile_3_1_2 (the unnamed move helper), Entry, std_Uninit_move_MediaImage
+struct LocalFixedString {
     __int64 data[13];
-    FixedString_1426a9130(FixedString_1426a9130&& o);
-    ~FixedString_1426a9130();
+    LocalFixedString(LocalFixedString&& o);
+    ~LocalFixedString();
 };
 struct Inner {
     __int64 w0, w1, w2;
@@ -11695,20 +11531,20 @@ struct Container {
     Inner inner;
     __int64 w3;
 
-    Container(Container&& o) : w3(0) { bnet_impl_FixedVector_operator_assign_16(o); }
-    void bnet_impl_FixedVector_operator_assign_16(Container& o);
+    Container(Container&& o) : w3(0) { bnet_impl_FixedVector_operator_assign_MediaImageFile_3_1_2(o); }
+    void bnet_impl_FixedVector_operator_assign_MediaImageFile_3_1_2(Container& o);
 };
 struct Entry {
-    FixedString_1426a9130 s;
+    LocalFixedString s;
     Container c;
     __int64 rest[0x468 / 8];
-    Entry(Entry&& o) : s(static_cast<FixedString_1426a9130&&>(o.s)), c(static_cast<Container&&>(o.c)) {}
+    Entry(Entry&& o) : s(static_cast<LocalFixedString&&>(o.s)), c(static_cast<Container&&>(o.c)) {}
 };
 extern void bnet_MediaImage_dtor(Entry* p);
 struct Alloc { void destroy(Entry* p) { if (p) bnet_MediaImage_dtor(p); } };
 inline void construct(Entry* where, Entry&& v) { new ((void*)where) Entry(static_cast<Entry&&>(v)); }
 
-Entry* std_Uninit_move_27(Entry* first, Entry* last, Entry* dest, Alloc& al)
+Entry* std_Uninit_move_MediaImage(Entry* first, Entry* last, Entry* dest, Alloc& al)
 {
     Entry* next = dest;
     try {
@@ -11721,15 +11557,15 @@ Entry* std_Uninit_move_27(Entry* first, Entry* last, Entry* dest, Alloc& al)
     }
     return dest;
 }
-}   // namespace ns_std_Uninit_move_31
+}   // namespace ns_std_Uninit_move_MediaImage
 
 // @f4 0x1426a6810
-namespace ns_std_Uninit_move_32 {
+namespace ns_std_Uninit_move_MediaImageFile {
 // src: reasoned from the fixed string move constructor and storage size
-struct FixedString_1426a8e00 {
+struct FixedString {
     __int64 data[42];
-    FixedString_1426a8e00(FixedString_1426a8e00&& other);
-    ~FixedString_1426a8e00();
+    FixedString(FixedString&& other);
+    ~FixedString();
 };
 
 // src: PDB 1.10.155
@@ -11740,7 +11576,7 @@ namespace bnet {
             : name(std::move(other.name)), a(other.a), b(other.b), c(other.c),
               d(other.d), e(other.e) {}
 
-        FixedString_1426a8e00 name;
+        FixedString name;
         int a;
         __int64 b;
         int c;
@@ -11750,12 +11586,12 @@ namespace bnet {
 
     namespace _impl {
         template<class T> class StdAllocator;
-        void std_Wrap_alloc_destroy_bnet_MediaImageFile(StdAllocator<MediaImageFile>* alloc, MediaImageFile* image);
+        void std_Wrap_alloc_destroy_MediaImageFile(StdAllocator<MediaImageFile>* alloc, MediaImageFile* image);
 
         template<class T>
         class StdAllocator : public std::allocator<T> {
         public:
-            void destroy(T* image) { std_Wrap_alloc_destroy_bnet_MediaImageFile(this, image); }
+            void destroy(T* image) { std_Wrap_alloc_destroy_MediaImageFile(this, image); }
         };
     }
 }
@@ -11766,7 +11602,7 @@ typedef bnet::_impl::StdAllocator<Image> ImageAllocator;
 
 // src: PDB 1.10.155
 // std::_Uninit_move for bnet::MediaImageFile
-Image* std_Uninit_move_28(Image* first, Image* last, Image* dest,
+Image* std_Uninit_move_MediaImageFile(Image* first, Image* last, Image* dest,
                      std::_Wrap_alloc<ImageAllocator>& alloc, Image*,
                      std::_Nonscalar_ptr_iterator_tag)
 {
@@ -11781,38 +11617,38 @@ Image* std_Uninit_move_28(Image* first, Image* last, Image* dest,
     }
     return dest;
 }
-}   // namespace ns_std_Uninit_move_32
+}   // namespace ns_std_Uninit_move_MediaImageFile
 
 // @f4 0x1426a68c0
-namespace ns_std_Uninit_move_33 {
+namespace ns_std_Uninit_move_MediaLink {
 // Move-constructs a range of entries (a string, an int and a second string) into uninitialised
 // storage (uninitialized move), destroying the already built entries if a constructor throws.
 // Returns the end of the destination.
-// src: reasoned: FixedString_1426a9130 and FixedString_1426a8e00 (move ctors named in the map), Entry, Alloc, std_Uninit_move_29
-struct FixedString_1426a9130 {
+// src: reasoned: LocalFixedString and FixedString (move ctors named in the map), Entry, Alloc, std_Uninit_move_MediaLink
+struct LocalFixedString {
     __int64 data[13];
-    FixedString_1426a9130(FixedString_1426a9130&& o);
-    ~FixedString_1426a9130();
+    LocalFixedString(LocalFixedString&& o);
+    ~LocalFixedString();
 };
-struct FixedString_1426a8e00 {
+struct FixedString {
     __int64 data[42];
-    FixedString_1426a8e00(FixedString_1426a8e00&& o);
-    ~FixedString_1426a8e00();
+    FixedString(FixedString&& o);
+    ~FixedString();
 };
-struct Moved : FixedString_1426a8e00 {
-    Moved(Moved&& o) : FixedString_1426a8e00(static_cast<FixedString_1426a8e00&&>(o)) {}
+struct Moved : FixedString {
+    Moved(Moved&& o) : FixedString(static_cast<FixedString&&>(o)) {}
 };
 struct Entry {
-    FixedString_1426a9130 a;
+    LocalFixedString a;
     int n;
     Moved b;
-    Entry(Entry&& o) : a(static_cast<FixedString_1426a9130&&>(o.a)), n(o.n), b(static_cast<Moved&&>(o.b)) {}
+    Entry(Entry&& o) : a(static_cast<LocalFixedString&&>(o.a)), n(o.n), b(static_cast<Moved&&>(o.b)) {}
 };
-extern void std_Wrap_alloc_destroy_bnet_MediaLink(void* alloc, Entry* p);
-struct Alloc { void destroy(Entry* p) { std_Wrap_alloc_destroy_bnet_MediaLink(this, p); } };
+extern void std_Wrap_alloc_destroy_MediaLink(void* alloc, Entry* p);
+struct Alloc { void destroy(Entry* p) { std_Wrap_alloc_destroy_MediaLink(this, p); } };
 inline void construct(Entry* where, Entry&& v) { new ((void*)where) Entry(static_cast<Entry&&>(v)); }
 
-Entry* std_Uninit_move_29(Entry* first, Entry* last, Entry* dest, Alloc& al)
+Entry* std_Uninit_move_MediaLink(Entry* first, Entry* last, Entry* dest, Alloc& al)
 {
     Entry* next = dest;
     try {
@@ -11825,10 +11661,10 @@ Entry* std_Uninit_move_29(Entry* first, Entry* last, Entry* dest, Alloc& al)
     }
     return dest;
 }
-}   // namespace ns_std_Uninit_move_33
+}   // namespace ns_std_Uninit_move_MediaLink
 
 // @f4 0x1426a6940
-namespace ns_std_Uninit_move_34 {
+namespace ns_std_Uninit_move_Price {
 // Uninitialized copy of RequestRecord elements with exception rollback via bnet_VCCS_Price_dtor.
 
 class RequestRecord
@@ -11840,7 +11676,7 @@ public:
 
 extern void bnet_VCCS_Price_dtor(RequestRecord* record);
 
-RequestRecord* std_Uninit_move_30(RequestRecord* first, RequestRecord* last, RequestRecord* dest)
+RequestRecord* std_Uninit_move_Price(RequestRecord* first, RequestRecord* last, RequestRecord* dest)
 {
     RequestRecord* next = dest;
     try
@@ -11857,23 +11693,23 @@ RequestRecord* std_Uninit_move_30(RequestRecord* first, RequestRecord* last, Req
     }
     return dest;
 }
-}   // namespace ns_std_Uninit_move_34
+}   // namespace ns_std_Uninit_move_Price
 
 // @f4 0x1426a69a0
-namespace ns_std_Uninit_move_35 {
+namespace ns_std_Uninit_move_UgcAuthor {
 // Move-constructs a range of fixed-size strings into uninitialized storage (uninitialized move),
 // destroying the already built strings if a constructor throws. Returns the end of the destination.
-// src: FixedString move ctor in shared symbol map; reasoned: std_Uninit_move_31
+// src: FixedString move ctor in shared symbol map; reasoned: std_Uninit_move_UgcAuthor
 struct FixedString {
     __int64 data[9];
     FixedString(FixedString&& o);
     ~FixedString();
 };
 typedef FixedString Str;
-void std_Wrap_alloc_destroy_bnet_UgcAuthor(void* al, Str* p);
+void std_Wrap_alloc_destroy_UgcAuthor(void* al, Str* p);
 inline void construct(Str* where, Str&& v) { ::new ((void*)where) Str(static_cast<Str&&>(v)); }
 
-Str* std_Uninit_move_31(Str* first, Str* last, Str* dest, void* al)
+Str* std_Uninit_move_UgcAuthor(Str* first, Str* last, Str* dest, void* al)
 {
     Str* next = dest;
     try {
@@ -11881,26 +11717,26 @@ Str* std_Uninit_move_31(Str* first, Str* last, Str* dest, void* al)
             construct(dest, static_cast<Str&&>(*first));
     } catch (...) {
         for (; next != dest; ++next)
-            std_Wrap_alloc_destroy_bnet_UgcAuthor(al, next);
+            std_Wrap_alloc_destroy_UgcAuthor(al, next);
         throw;
     }
     return dest;
 }
-}   // namespace ns_std_Uninit_move_35
+}   // namespace ns_std_Uninit_move_UgcAuthor
 
 // @f4 0x1426a6a00
-namespace ns_std_Uninit_move_36 {
+namespace ns_std_Uninit_move_UgcComment {
 // Uninitialized move of 0x4a0-byte elements with exception rollback via bnet_UgcComment_dtor.
 // src: reasoned name
 
 struct Elem;
-extern void bnet_UgcComment_ctor_bnet_UgcComment(Elem* dst, Elem* src);
+extern void bnet_UgcComment_ctor(Elem* dst, Elem* src);
 extern void bnet_UgcComment_dtor(Elem* p);
 
 struct Elem
 {
     uint8_t unk00[0x4a0];
-    Elem(Elem& other) { bnet_UgcComment_ctor_bnet_UgcComment(this, &other); }
+    Elem(Elem& other) { bnet_UgcComment_ctor(this, &other); }
 };
 
 struct Alloc
@@ -11932,10 +11768,10 @@ Elem* UninitMove(Elem* first, Elem* last, Elem* dest, Alloc& alloc)
     }
     return dest;
 }
-}   // namespace ns_std_Uninit_move_36
+}   // namespace ns_std_Uninit_move_UgcComment
 
 // @f4 0x1426a6a60
-namespace ns_std_Uninit_move_37 {
+namespace ns_std_Uninit_move_UgcContent {
 // src: PDB 1.10.155
 
 struct Elem {
@@ -11943,8 +11779,8 @@ struct Elem {
     __forceinline Elem(Elem& o);
     ~Elem();
 };
-void bnet_UgcContent_ctor_bnet_UgcContent(Elem* dst, Elem* src);
-inline Elem::Elem(Elem& o) { bnet_UgcContent_ctor_bnet_UgcContent(this, &o); }
+void bnet_UgcContent_ctor_2(Elem* dst, Elem* src);
+inline Elem::Elem(Elem& o) { bnet_UgcContent_ctor_2(this, &o); }
 
 // src: exception rollback destroys a constructed element only when its slot is non-null.
 void DestroyElement_bnet_UgcContent_dtor(Elem* element);
@@ -11967,10 +11803,10 @@ Elem* UninitMove(Elem* _First, Elem* _Last, Elem* _Dest, Alloc& _Al) {
     }
     return _Dest;
 }
-}   // namespace ns_std_Uninit_move_37
+}   // namespace ns_std_Uninit_move_UgcContent
 
 // @f4 0x1426a6ac0
-namespace ns_std_Uninit_move_38 {
+namespace ns_std_Uninit_move_UgcNotification {
 // src: PDB 1.10.155
 // std::_Uninit_move for bnet::UgcNotification.
 // src: Fixed string move constructors from the shared map, member order inferred from construction.
@@ -11991,15 +11827,15 @@ public:
     ~FixedString();
 };
 } }
-struct FixedString_1426a91c0 {
+struct FixedStringCopy {
     __int64 data[6];
-    FixedString_1426a91c0(FixedString_1426a91c0&& o);
-    ~FixedString_1426a91c0();
+    FixedStringCopy(FixedStringCopy&& o);
+    ~FixedStringCopy();
 };
-struct FixedString_1426a9010 {
+struct LocalFixedString {
     __int64 data[9];
-    FixedString_1426a9010(FixedString_1426a9010&& o);
-    ~FixedString_1426a9010();
+    LocalFixedString(LocalFixedString&& o);
+    ~LocalFixedString();
 };
 typedef bnet::_impl::FixedString<20, true, true, bnet::_impl::StdAllocator<char> > S20;
 typedef bnet::_impl::_detail::FixedString<char, 256, true, true, bnet::_impl::StdAllocator<char> > S256;
@@ -12010,16 +11846,16 @@ template <class B> struct Moved : B {
 namespace bnet {
 class UgcNotification {
 public:
-    FixedString_1426a91c0 a;
+    FixedStringCopy a;
     Moved<S20> b;
     Moved<S256> c;
-    Moved<FixedString_1426a9010> d;
+    Moved<LocalFixedString> d;
     Moved<S10> e;
     UgcNotification(UgcNotification&& o)
-        : a(static_cast<FixedString_1426a91c0&&>(o.a)),
+        : a(static_cast<FixedStringCopy&&>(o.a)),
           b(static_cast<Moved<S20>&&>(o.b)),
           c(static_cast<Moved<S256>&&>(o.c)),
-          d(static_cast<Moved<FixedString_1426a9010>&&>(o.d)),
+          d(static_cast<Moved<LocalFixedString>&&>(o.d)),
           e(static_cast<Moved<S10>&&>(o.e)) {}
 };
 }
@@ -12055,10 +11891,10 @@ template UgcNotification* _Uninit_move(
     _Wrap_alloc<bnet::_impl::StdAllocator<UgcNotification> >&,
     UgcNotification*, _Nonscalar_ptr_iterator_tag);
 }
-}   // namespace ns_std_Uninit_move_38
+}   // namespace ns_std_Uninit_move_UgcNotification
 
 // @f4 0x1426a6b70
-namespace ns_std_Uninit_move_39 {
+namespace ns_std_Uninit_move_UgcReleaseNote {
 // Uninitialized move of 0x330-byte elements with exception rollback via bnet_UgcReleaseNote_dtor.
 // src: reasoned name
 
@@ -12101,312 +11937,312 @@ Elem* UninitMove(Elem* first, Elem* last, Elem* dest, Alloc& alloc)
     }
     return dest;
 }
-}   // namespace ns_std_Uninit_move_39
+}   // namespace ns_std_Uninit_move_UgcReleaseNote
 
 // @f4 0x1426a6bd0
-namespace ns_std_Uninitialized_copy_11 {
+namespace ns_std_Uninitialized_copy_bnet_MediaImageFile {
 struct Tag
 {
 };
-void std_Uninit_copy_12(void* apA, void* apB, void* apC, void* apD, Tag aTag);
+void std_Uninit_copy_MediaImageFile_Nonscalar_ptr_iterator_tag(void* apA, void* apB, void* apC, void* apD, Tag aTag);
 
-void std_Uninitialized_copy_11(void* apA, void* apB, void* apC, void* apD)
+void std_Uninitialized_copy_bnet_MediaImageFile(void* apA, void* apB, void* apC, void* apD)
 {
 	Tag kTag;
-	std_Uninit_copy_12(apA, apB, apC, apD, kTag);
+	std_Uninit_copy_MediaImageFile_Nonscalar_ptr_iterator_tag(apA, apB, apC, apD, kTag);
 }
-}   // namespace ns_std_Uninitialized_copy_11
+}   // namespace ns_std_Uninitialized_copy_bnet_MediaImageFile
 
 // @f4 0x1426a6bf0
-namespace ns_std_Uninitialized_copy_12 {
+namespace ns_std_Uninitialized_copy_FixedString_10 {
 struct Tag
 {
 };
-void std_Uninit_copy_13(void* apA, void* apB, void* apC, void* apD, Tag aTag);
+void std_Uninit_copy_FixedString_10(void* apA, void* apB, void* apC, void* apD, Tag aTag);
 
-void std_Uninitialized_copy_12(void* apA, void* apB, void* apC, void* apD)
+void std_Uninitialized_copy_FixedString_10(void* apA, void* apB, void* apC, void* apD)
 {
 	Tag kTag;
-	std_Uninit_copy_13(apA, apB, apC, apD, kTag);
+	std_Uninit_copy_FixedString_10(apA, apB, apC, apD, kTag);
 }
-}   // namespace ns_std_Uninitialized_copy_12
+}   // namespace ns_std_Uninitialized_copy_FixedString_10
 
 // @f4 0x1426a6c10
-namespace ns_std_Uninitialized_copy_13 {
+namespace ns_std_Uninitialized_copy_FixedString_64 {
 struct Tag
 {
 };
-void std_Uninit_copy_14(void* apA, void* apB, void* apC, void* apD, Tag aTag);
+void std_Uninit_copy_FixedString_64(void* apA, void* apB, void* apC, void* apD, Tag aTag);
 
-void std_Uninitialized_copy_13(void* apA, void* apB, void* apC, void* apD)
+void std_Uninitialized_copy_FixedString_64(void* apA, void* apB, void* apC, void* apD)
 {
 	Tag kTag;
-	std_Uninit_copy_14(apA, apB, apC, apD, kTag);
+	std_Uninit_copy_FixedString_64(apA, apB, apC, apD, kTag);
 }
-}   // namespace ns_std_Uninitialized_copy_13
+}   // namespace ns_std_Uninitialized_copy_FixedString_64
 
 // @f4 0x1426a6c30
-namespace ns_std_Uninitialized_copy_14 {
+namespace ns_std_Uninitialized_copy_FixedString_128 {
 struct Tag
 {
 };
-void std_Uninit_copy_15(void* apA, void* apB, void* apC, void* apD, Tag aTag);
+void std_Uninit_copy_FixedString_128(void* apA, void* apB, void* apC, void* apD, Tag aTag);
 
-void std_Uninitialized_copy_14(void* apA, void* apB, void* apC, void* apD)
+void std_Uninitialized_copy_FixedString_128(void* apA, void* apB, void* apC, void* apD)
 {
 	Tag kTag;
-	std_Uninit_copy_15(apA, apB, apC, apD, kTag);
+	std_Uninit_copy_FixedString_128(apA, apB, apC, apD, kTag);
 }
-}   // namespace ns_std_Uninitialized_copy_14
+}   // namespace ns_std_Uninitialized_copy_FixedString_128
 
 // @f4 0x1426a6c50
-namespace ns_std_Uninitialized_copy_15 {
+namespace ns_std_Uninitialized_copy_MediaImage {
 struct Tag
 {
 };
-void std_Uninit_copy_16(void* apA, void* apB, void* apC, void* apD, Tag aTag);
+void std_Uninit_copy_MediaImage(void* apA, void* apB, void* apC, void* apD, Tag aTag);
 
-void std_Uninitialized_copy_15(void* apA, void* apB, void* apC, void* apD)
+void std_Uninitialized_copy_MediaImage(void* apA, void* apB, void* apC, void* apD)
 {
 	Tag kTag;
-	std_Uninit_copy_16(apA, apB, apC, apD, kTag);
+	std_Uninit_copy_MediaImage(apA, apB, apC, apD, kTag);
 }
-}   // namespace ns_std_Uninitialized_copy_15
+}   // namespace ns_std_Uninitialized_copy_MediaImage
 
 // @f4 0x1426a6c70
-namespace ns_std_Uninitialized_copy_16 {
+namespace ns_std_Uninitialized_copy_move_iterator_MediaImageFile {
 struct Tag
 {
 };
-void std_Uninit_copy_17(void* apA, void* apB, void* apC, void* apD, Tag aTag);
+void std_Uninit_copy_move_iterator_MediaImageFile(void* apA, void* apB, void* apC, void* apD, Tag aTag);
 
-void std_Uninitialized_copy_16(void* apA, void* apB, void* apC, void* apD)
+void std_Uninitialized_copy_move_iterator_MediaImageFile(void* apA, void* apB, void* apC, void* apD)
 {
 	Tag kTag;
-	std_Uninit_copy_17(apA, apB, apC, apD, kTag);
+	std_Uninit_copy_move_iterator_MediaImageFile(apA, apB, apC, apD, kTag);
 }
-}   // namespace ns_std_Uninitialized_copy_16
+}   // namespace ns_std_Uninitialized_copy_move_iterator_MediaImageFile
 
 // @f4 0x1426a6c90
-namespace ns_std_Uninitialized_copy_17 {
+namespace ns_std_Uninitialized_copy_MediaLink {
 struct Tag
 {
 };
-void std_Uninit_copy_18(void* apA, void* apB, void* apC, void* apD, Tag aTag);
+void std_Uninit_copy_MediaLink(void* apA, void* apB, void* apC, void* apD, Tag aTag);
 
-void std_Uninitialized_copy_17(void* apA, void* apB, void* apC, void* apD)
+void std_Uninitialized_copy_MediaLink(void* apA, void* apB, void* apC, void* apD)
 {
 	Tag kTag;
-	std_Uninit_copy_18(apA, apB, apC, apD, kTag);
+	std_Uninit_copy_MediaLink(apA, apB, apC, apD, kTag);
 }
-}   // namespace ns_std_Uninitialized_copy_17
+}   // namespace ns_std_Uninitialized_copy_MediaLink
 
 // @f4 0x1426a6cb0
-namespace ns_std_Uninitialized_copy_18 {
+namespace ns_std_Uninitialized_copy_move_iterator_VCCS_Price {
 struct Tag
 {
 };
-void std_Uninit_copy_19(void* apA, void* apB, void* apC, void* apD, Tag aTag);
+void std_Uninit_copy_move_iterator_VCCS_Price(void* apA, void* apB, void* apC, void* apD, Tag aTag);
 
-void std_Uninitialized_copy_18(void* apA, void* apB, void* apC, void* apD)
+void std_Uninitialized_copy_move_iterator_VCCS_Price(void* apA, void* apB, void* apC, void* apD)
 {
 	Tag kTag;
-	std_Uninit_copy_19(apA, apB, apC, apD, kTag);
+	std_Uninit_copy_move_iterator_VCCS_Price(apA, apB, apC, apD, kTag);
 }
-}   // namespace ns_std_Uninitialized_copy_18
+}   // namespace ns_std_Uninitialized_copy_move_iterator_VCCS_Price
 
 // @f4 0x1426a6cd0
-namespace ns_std_Uninitialized_copy_19 {
+namespace ns_std_Uninitialized_copy_UgcReleaseNote {
 struct Tag
 {
 };
-void std_Uninit_copy_20(void* apA, void* apB, void* apC, void* apD, Tag aTag);
+void std_Uninit_copy_UgcReleaseNote(void* apA, void* apB, void* apC, void* apD, Tag aTag);
 
-void std_Uninitialized_copy_19(void* apA, void* apB, void* apC, void* apD)
+void std_Uninitialized_copy_UgcReleaseNote(void* apA, void* apB, void* apC, void* apD)
 {
 	Tag kTag;
-	std_Uninit_copy_20(apA, apB, apC, apD, kTag);
+	std_Uninit_copy_UgcReleaseNote(apA, apB, apC, apD, kTag);
 }
-}   // namespace ns_std_Uninitialized_copy_19
+}   // namespace ns_std_Uninitialized_copy_UgcReleaseNote
 
 // @f4 0x1426a6cf0
-namespace ns_std_Uninitialized_copy_20 {
+namespace ns_std_Uninitialized_copy_move_iterator_Platform {
 struct Tag
 {
 };
-void std_Uninit_copy_21(void* apA, void* apB, void* apC, void* apD, Tag aTag);
+void std_Uninit_copy_move_iterator_Platform(void* apA, void* apB, void* apC, void* apD, Tag aTag);
 
-void std_Uninitialized_copy_20(void* apA, void* apB, void* apC, void* apD)
+void std_Uninitialized_copy_move_iterator_Platform(void* apA, void* apB, void* apC, void* apD)
 {
 	Tag kTag;
-	std_Uninit_copy_21(apA, apB, apC, apD, kTag);
+	std_Uninit_copy_move_iterator_Platform(apA, apB, apC, apD, kTag);
 }
-}   // namespace ns_std_Uninitialized_copy_20
+}   // namespace ns_std_Uninitialized_copy_move_iterator_Platform
 
 // @f4 0x1426a6d10
-namespace ns_std_Uninitialized_move_28 {
-// std_Uninitialized_move_22: passes its four arguments on to std_Uninit_move_27 with a null fifth argument and an empty tag object
+namespace ns_std_Uninitialized_move_MediaImage {
+// std_Uninitialized_move_MediaImage: passes its four arguments on to std_Uninit_move_MediaImage with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
 // src: reasoned (name unknown)
 
 struct Tag {
 };
 
-void std_Uninit_move_27(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+void std_Uninit_move_MediaImage(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_22(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_MediaImage(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     Tag tag;
-    std_Uninit_move_27(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_MediaImage(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
 }
-}   // namespace ns_std_Uninitialized_move_28
+}   // namespace ns_std_Uninitialized_move_MediaImage
 
 // @f4 0x1426a6d30
-namespace ns_std_Uninitialized_move_29 {
-// std_Uninitialized_move_23: passes its four arguments on to std_Uninit_move_28 with a null fifth argument and an empty tag object
+namespace ns_std_Uninitialized_move_MediaImageFile {
+// std_Uninitialized_move_MediaImageFile: passes its four arguments on to std_Uninit_move_MediaImageFile with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
 // src: reasoned (name unknown)
 
 struct Tag {
 };
 
-void std_Uninit_move_28(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+void std_Uninit_move_MediaImageFile(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_23(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_MediaImageFile(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     Tag tag;
-    std_Uninit_move_28(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_MediaImageFile(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
 }
-}   // namespace ns_std_Uninitialized_move_29
+}   // namespace ns_std_Uninitialized_move_MediaImageFile
 
 // @f4 0x1426a6d50
-namespace ns_std_Uninitialized_move_30 {
-// std_Uninitialized_move_24: passes its four arguments on to std_Uninit_move_29 with a null fifth argument and an empty tag object
+namespace ns_std_Uninitialized_move_MediaLink {
+// std_Uninitialized_move_MediaLink: passes its four arguments on to std_Uninit_move_MediaLink with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
 // src: reasoned (name unknown)
 
 struct Tag {
 };
 
-void std_Uninit_move_29(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+void std_Uninit_move_MediaLink(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_24(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_MediaLink(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     Tag tag;
-    std_Uninit_move_29(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_MediaLink(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
 }
-}   // namespace ns_std_Uninitialized_move_30
+}   // namespace ns_std_Uninitialized_move_MediaLink
 
 // @f4 0x1426a6d70
-namespace ns_std_Uninitialized_move_31 {
-// std_Uninitialized_move_25: passes its four arguments on to std_Uninit_move_30 with a null fifth argument and an empty tag object
+namespace ns_std_Uninitialized_move_Price {
+// std_Uninitialized_move_Price: passes its four arguments on to std_Uninit_move_Price with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
 // src: reasoned (name unknown)
 
 struct Tag {
 };
 
-void std_Uninit_move_30(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+void std_Uninit_move_Price(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_25(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_Price(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     Tag tag;
-    std_Uninit_move_30(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_Price(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
 }
-}   // namespace ns_std_Uninitialized_move_31
+}   // namespace ns_std_Uninitialized_move_Price
 
 // @f4 0x1426a6d90
-namespace ns_std_Uninitialized_move_32 {
-// std_Uninitialized_move_26: passes its four arguments on to std_Uninit_move_31 with a null fifth argument and an empty tag object
+namespace ns_std_Uninitialized_move_UgcAuthor {
+// std_Uninitialized_move_UgcAuthor: passes its four arguments on to std_Uninit_move_UgcAuthor with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
 // src: reasoned (name unknown)
 
 struct Tag {
 };
 
-void std_Uninit_move_31(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+void std_Uninit_move_UgcAuthor(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_26(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_UgcAuthor(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     Tag tag;
-    std_Uninit_move_31(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_UgcAuthor(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
 }
-}   // namespace ns_std_Uninitialized_move_32
+}   // namespace ns_std_Uninitialized_move_UgcAuthor
 
 // @f4 0x1426a6db0
-namespace ns_std_Uninitialized_move_33 {
-// std_Uninitialized_move_27: passes its four arguments on to std_Uninit_move_32 with a null fifth argument and an empty tag object
+namespace ns_std_Uninitialized_move_UgcComment {
+// std_Uninitialized_move_UgcComment: passes its four arguments on to std_Uninit_move_UgcComment with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
 // src: reasoned (name unknown)
 
 struct Tag {
 };
 
-void std_Uninit_move_32(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+void std_Uninit_move_UgcComment(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_27(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_UgcComment(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     Tag tag;
-    std_Uninit_move_32(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_UgcComment(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
 }
-}   // namespace ns_std_Uninitialized_move_33
+}   // namespace ns_std_Uninitialized_move_UgcComment
 
 // @f4 0x1426a6dd0
-namespace ns_std_Uninitialized_move_34 {
-// std_Uninitialized_move_28: passes its four arguments on to std_Uninit_move_33 with a null fifth argument and an empty tag object
+namespace ns_std_Uninitialized_move_UgcContent {
+// std_Uninitialized_move_UgcContent: passes its four arguments on to std_Uninit_move_UgcContent with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
 // src: reasoned (name unknown)
 
 struct Tag {
 };
 
-void std_Uninit_move_33(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+void std_Uninit_move_UgcContent(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_28(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_UgcContent(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     Tag tag;
-    std_Uninit_move_33(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_UgcContent(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
 }
-}   // namespace ns_std_Uninitialized_move_34
+}   // namespace ns_std_Uninitialized_move_UgcContent
 
 // @f4 0x1426a6df0
-namespace ns_std_Uninitialized_move_35 {
-// std_Uninitialized_move_29: passes its four arguments on to std_Uninit_move_34 with a null fifth argument and an empty tag object
+namespace ns_std_Uninitialized_move_UgcNotification {
+// std_Uninitialized_move_UgcNotification: passes its four arguments on to std_Uninit_move_UgcNotification with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
 // src: reasoned (name unknown)
 
 struct Tag {
 };
 
-void std_Uninit_move_34(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+void std_Uninit_move_UgcNotification(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_29(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_UgcNotification(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     Tag tag;
-    std_Uninit_move_34(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_UgcNotification(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
 }
-}   // namespace ns_std_Uninitialized_move_35
+}   // namespace ns_std_Uninitialized_move_UgcNotification
 
 // @f4 0x1426a6e10
-namespace ns_std_Uninitialized_move_36 {
-// std_Uninitialized_move_30: passes its four arguments on to std_Uninit_move_35 with a null fifth argument and an empty tag object
+namespace ns_std_Uninitialized_move_UgcReleaseNote {
+// std_Uninitialized_move_UgcReleaseNote: passes its four arguments on to std_Uninit_move_UgcReleaseNote with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
 // src: reasoned (name unknown)
 
 struct Tag {
 };
 
-void std_Uninit_move_35(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+void std_Uninit_move_UgcReleaseNote(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_30(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_UgcReleaseNote(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     Tag tag;
-    std_Uninit_move_35(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_UgcReleaseNote(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
 }
-}   // namespace ns_std_Uninitialized_move_36
+}   // namespace ns_std_Uninitialized_move_UgcReleaseNote
 
 // @f4 0x1426a6fa0
-namespace ns_std_vector_assign_3 {
+namespace ns_std_vector_assign_FixedString_10 {
 // Empty iterator-category tag, passed by value.
 struct ForwardIteratorTag
 {
@@ -12438,25 +12274,25 @@ struct ElementVector
 	Element* m_last;
 	Element* m_end;
 
-	void std_vector_clear_BSModsManager();
-	void std_vector_Insert_7(Element* a_where, ElementIterator a_first, ElementIterator a_last, ForwardIteratorTag a_category);
+	void std_vector_clear_FixedString_10();
+	void std_vector_Insert_FixedString_10(Element* a_where, ElementIterator a_first, ElementIterator a_last, ForwardIteratorTag a_category);
 	void Insert(Element* a_where, ElementIterator a_first, ElementIterator a_last)
 	{
-		std_vector_Insert_7(a_where, a_first, a_last, IteratorCategory(a_first));
+		std_vector_Insert_FixedString_10(a_where, a_first, a_last, IteratorCategory(a_first));
 	}
-	void std_vector_assign_3(ElementIterator a_first, ElementIterator a_last);
+	void std_vector_assign_FixedString_10(ElementIterator a_first, ElementIterator a_last);
 };
 
 // Builds the vector from the range [a_first, a_last).
-void ElementVector::std_vector_assign_3(ElementIterator a_first, ElementIterator a_last)
+void ElementVector::std_vector_assign_FixedString_10(ElementIterator a_first, ElementIterator a_last)
 {
-	std_vector_clear_BSModsManager();
+	std_vector_clear_FixedString_10();
 	Insert(m_begin, a_first, a_last);
 }
-}   // namespace ns_std_vector_assign_3
+}   // namespace ns_std_vector_assign_FixedString_10
 
 // @f4 0x1426a6fe0
-namespace ns_std_vector_assign_4 {
+namespace ns_std_vector_assign_FixedString_64 {
 // Empty iterator-category tag, passed by value.
 struct ForwardIteratorTag
 {
@@ -12488,25 +12324,25 @@ struct ElementVector
 	Element* m_last;
 	Element* m_end;
 
-	void std_vector_clear_BSModsManager_3();
-	void std_vector_Insert_8(Element* a_where, ElementIterator a_first, ElementIterator a_last, ForwardIteratorTag a_category);
+	void std_vector_clear_FixedString_64();
+	void std_vector_Insert_FixedString_64(Element* a_where, ElementIterator a_first, ElementIterator a_last, ForwardIteratorTag a_category);
 	void Insert(Element* a_where, ElementIterator a_first, ElementIterator a_last)
 	{
-		std_vector_Insert_8(a_where, a_first, a_last, IteratorCategory(a_first));
+		std_vector_Insert_FixedString_64(a_where, a_first, a_last, IteratorCategory(a_first));
 	}
-	void std_vector_assign_4(ElementIterator a_first, ElementIterator a_last);
+	void std_vector_assign_FixedString_64(ElementIterator a_first, ElementIterator a_last);
 };
 
 // Builds the vector from the range [a_first, a_last).
-void ElementVector::std_vector_assign_4(ElementIterator a_first, ElementIterator a_last)
+void ElementVector::std_vector_assign_FixedString_64(ElementIterator a_first, ElementIterator a_last)
 {
-	std_vector_clear_BSModsManager_3();
+	std_vector_clear_FixedString_64();
 	Insert(m_begin, a_first, a_last);
 }
-}   // namespace ns_std_vector_assign_4
+}   // namespace ns_std_vector_assign_FixedString_64
 
 // @f4 0x1426a7020
-namespace ns_std_vector_assign_5 {
+namespace ns_std_vector_assign_FixedString_128 {
 // Empty iterator-category tag, passed by value.
 struct ForwardIteratorTag
 {
@@ -12538,25 +12374,25 @@ struct ElementVector
 	Element* m_last;
 	Element* m_end;
 
-	void std_vector_clear_BSModsManager_4();
-	void std_vector_Insert_9(Element* a_where, ElementIterator a_first, ElementIterator a_last, ForwardIteratorTag a_category);
+	void std_vector_clear_FixedString_128();
+	void std_vector_Insert_FixedString_128(Element* a_where, ElementIterator a_first, ElementIterator a_last, ForwardIteratorTag a_category);
 	void Insert(Element* a_where, ElementIterator a_first, ElementIterator a_last)
 	{
-		std_vector_Insert_9(a_where, a_first, a_last, IteratorCategory(a_first));
+		std_vector_Insert_FixedString_128(a_where, a_first, a_last, IteratorCategory(a_first));
 	}
-	void std_vector_assign_5(ElementIterator a_first, ElementIterator a_last);
+	void std_vector_assign_FixedString_128(ElementIterator a_first, ElementIterator a_last);
 };
 
 // Builds the vector from the range [a_first, a_last).
-void ElementVector::std_vector_assign_5(ElementIterator a_first, ElementIterator a_last)
+void ElementVector::std_vector_assign_FixedString_128(ElementIterator a_first, ElementIterator a_last)
 {
-	std_vector_clear_BSModsManager_4();
+	std_vector_clear_FixedString_128();
 	Insert(m_begin, a_first, a_last);
 }
-}   // namespace ns_std_vector_assign_5
+}   // namespace ns_std_vector_assign_FixedString_128
 
 // @f4 0x1426a7060
-namespace ns_std_vector_assign_6 {
+namespace ns_std_vector_assign_MediaImage {
 // Stand-in for the collection whose first two words are read as lookup keys.
 struct Holder {
     uint64_t m0;
@@ -12570,18 +12406,18 @@ union ArgWord {
 };
 
 extern "C" void std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_erase(Holder* self, uint64_t* out, uint64_t key0, uint64_t key1);
-extern "C" void std_vector_Insert_10(Holder* self, uint64_t key0, uint64_t value, uint64_t upper, uint8_t flag);
+extern "C" void std_vector_Insert_MediaImage(Holder* self, uint64_t key0, uint64_t value, uint64_t upper, uint8_t flag);
 
-// std_vector_assign_6: real name unknown (accepted FUN_ placeholder).
-void std_vector_assign_6(Holder* self, volatile ArgWord arg2, volatile uint64_t arg3) {
+// std_vector_assign_MediaImage: real name unknown (accepted FUN_ placeholder).
+void std_vector_assign_MediaImage(Holder* self, volatile ArgWord arg2, volatile uint64_t arg3) {
     uint64_t out;
     std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_erase(self, &out, self->m0, self->m8);
-    std_vector_Insert_10(self, self->m0, arg2.word, arg3, arg2.flag);
+    std_vector_Insert_MediaImage(self, self->m0, arg2.word, arg3, arg2.flag);
 }
-}   // namespace ns_std_vector_assign_6
+}   // namespace ns_std_vector_assign_MediaImage
 
 // @f4 0x1426a70b0
-namespace ns_std_vector_assign_7 {
+namespace ns_std_vector_assign_MediaImageFile {
 // Empty iterator-category tag, passed by value.
 struct ForwardIteratorTag
 {
@@ -12613,41 +12449,41 @@ struct ElementVector
 	Element* m_last;
 	Element* m_end;
 
-	void std_vector_clear_4();
-	void std_vector_Insert_11(Element* a_where, ElementIterator a_first, ElementIterator a_last, ForwardIteratorTag a_category);
+	void std_vector_clear_MediaImageFile();
+	void std_vector_Insert_MediaImageFile(Element* a_where, ElementIterator a_first, ElementIterator a_last, ForwardIteratorTag a_category);
 	void Insert(Element* a_where, ElementIterator a_first, ElementIterator a_last)
 	{
-		std_vector_Insert_11(a_where, a_first, a_last, IteratorCategory(a_first));
+		std_vector_Insert_MediaImageFile(a_where, a_first, a_last, IteratorCategory(a_first));
 	}
-	void std_vector_assign_7(ElementIterator a_first, ElementIterator a_last);
+	void std_vector_assign_MediaImageFile(ElementIterator a_first, ElementIterator a_last);
 };
 
 // Builds the vector from the range [a_first, a_last).
-void ElementVector::std_vector_assign_7(ElementIterator a_first, ElementIterator a_last)
+void ElementVector::std_vector_assign_MediaImageFile(ElementIterator a_first, ElementIterator a_last)
 {
-	std_vector_clear_4();
+	std_vector_clear_MediaImageFile();
 	Insert(m_begin, a_first, a_last);
 }
-}   // namespace ns_std_vector_assign_7
+}   // namespace ns_std_vector_assign_MediaImageFile
 
 // @f4 0x1426a70f0
-namespace ns_std_vector_assign_8 {
+namespace ns_std_vector_assign_MediaLink {
 struct Elem;
 struct RangeOwner { Elem* first; Elem* last; };
 void std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Destroy(void* owner, Elem* first, Elem* last);
-void std_vector_Insert_12(RangeOwner* owner, Elem* first, uintptr_t value, uintptr_t extra, unsigned char tag);
+void std_vector_Insert_MediaLink(RangeOwner* owner, Elem* first, uintptr_t value, uintptr_t extra, unsigned char tag);
 union Value { volatile uintptr_t whole; unsigned char byte; };
-void std_vector_assign_8(RangeOwner* owner, Value value, Value extra)
+void std_vector_assign_MediaLink(RangeOwner* owner, Value value, Value extra)
 {
     std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Destroy(owner, owner->first, owner->last);
     Elem* first = owner->first;
     owner->last = first;
-    std_vector_Insert_12(owner, first, value.whole, extra.whole, value.byte);
+    std_vector_Insert_MediaLink(owner, first, value.whole, extra.whole, value.byte);
 }
-}   // namespace ns_std_vector_assign_8
+}   // namespace ns_std_vector_assign_MediaLink
 
 // @f4 0x1426a7140
-namespace ns_std_vector_assign_9 {
+namespace ns_std_vector_assign_VCCS {
 // Stand-in for the collection whose first two words are read as lookup keys.
 struct Holder {
     uint64_t m0;
@@ -12661,18 +12497,18 @@ union ArgWord {
 };
 
 extern "C" void std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_erase(Holder* self, uint64_t* out, uint64_t key0, uint64_t key1);
-extern "C" void std_vector_Insert_13(Holder* self, uint64_t key0, uint64_t value, uint64_t upper, uint8_t flag);
+extern "C" void std_vector_Insert_VCCS(Holder* self, uint64_t key0, uint64_t value, uint64_t upper, uint8_t flag);
 
-// std_vector_assign_9: real name unknown (accepted FUN_ placeholder).
-void std_vector_assign_9(Holder* self, volatile ArgWord arg2, volatile uint64_t arg3) {
+// std_vector_assign_VCCS: real name unknown (accepted FUN_ placeholder).
+void std_vector_assign_VCCS(Holder* self, volatile ArgWord arg2, volatile uint64_t arg3) {
     uint64_t out;
     std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_erase(self, &out, self->m0, self->m8);
-    std_vector_Insert_13(self, self->m0, arg2.word, arg3, arg2.flag);
+    std_vector_Insert_VCCS(self, self->m0, arg2.word, arg3, arg2.flag);
 }
-}   // namespace ns_std_vector_assign_9
+}   // namespace ns_std_vector_assign_VCCS
 
 // @f4 0x1426a7190
-namespace ns_std_vector_assign_10 {
+namespace ns_std_vector_assign_UgcReleaseNote {
 // Stand-in for the collection whose first two words are read as lookup keys.
 struct Holder {
     uint64_t m0;
@@ -12685,20 +12521,20 @@ union ArgWord {
     uint8_t flag;
 };
 
-extern "C" void std_vector_erase_12(Holder* self, uint64_t* out, uint64_t key0, uint64_t key1);
-extern "C" void std_vector_Insert_14(Holder* self, uint64_t key0, uint64_t value, uint64_t upper, uint8_t flag);
+extern "C" void std_vector_erase_UgcReleaseNote(Holder* self, uint64_t* out, uint64_t key0, uint64_t key1);
+extern "C" void std_vector_Insert_UgcReleaseNote(Holder* self, uint64_t key0, uint64_t value, uint64_t upper, uint8_t flag);
 
-// std_vector_assign_10: real name unknown (accepted FUN_ placeholder).
-void std_vector_assign_10(Holder* self, volatile ArgWord arg2, volatile uint64_t arg3) {
+// std_vector_assign_UgcReleaseNote: real name unknown (accepted FUN_ placeholder).
+void std_vector_assign_UgcReleaseNote(Holder* self, volatile ArgWord arg2, volatile uint64_t arg3) {
     uint64_t out;
-    std_vector_erase_12(self, &out, self->m0, self->m8);
-    std_vector_Insert_14(self, self->m0, arg2.word, arg3, arg2.flag);
+    std_vector_erase_UgcReleaseNote(self, &out, self->m0, self->m8);
+    std_vector_Insert_UgcReleaseNote(self, self->m0, arg2.word, arg3, arg2.flag);
 }
-}   // namespace ns_std_vector_assign_10
+}   // namespace ns_std_vector_assign_UgcReleaseNote
 
 // @f4 0x1426a71e0
 #pragma push_macro("PRE")
-namespace ns_std_vector_assign_11 {
+namespace ns_std_vector_assign_Platform_move_iterator {
 // src: PC_PDB_2019 0x1426a71e0
 // std::vector<bnet::Platform, bnet::_impl::StdAllocator<bnet::Platform> >::assign<move_iterator>
 // src: PDB 1.10.155 0x1426a71e0
@@ -12717,26 +12553,26 @@ struct Iter
 {
     void* ptr;
 };
-extern "C" void std_vector_Insert_15(Vec*, void*, Iter, Iter, FwdTag);
+extern "C" void std_vector_Insert_Platform_move_iterator(Vec*, void*, Iter, Iter, FwdTag);
 #define PRE unsigned __int64 raw = *(unsigned __int64*)&first; FwdTag tag = (FwdTag&)raw;
 struct Holder { void* p; };
-void std_vector_assign_11(Vec* self, Iter first, Iter last)
+void std_vector_assign_Platform_move_iterator(Vec* self, Iter first, Iter last)
 {
     PRE
     Holder h; h.p = self->begin;
     self->finish = h.p;
-    std_vector_Insert_15(self, h.p, first, last, tag);
+    std_vector_Insert_Platform_move_iterator(self, h.p, first, last, tag);
 }
-}   // namespace ns_std_vector_assign_11
+}   // namespace ns_std_vector_assign_Platform_move_iterator
 #pragma pop_macro("PRE")
 
 // @f4 0x1426a7210
-namespace ns_std_Wrap_alloc_construct_bnet_MediaImage_bnet_MediaImage {
-// std_Wrap_alloc_construct_bnet_MediaImage_bnet_MediaImage: allocator construct of a (FixedString, vector) pair by move
-struct FixedString_1426a9130
+namespace ns_std_Wrap_alloc_construct_MediaImage {
+// std_Wrap_alloc_construct_MediaImage: allocator construct of a (FixedString, vector) pair by move
+struct LocalFixedString
 {
-    FixedString_1426a9130(FixedString_1426a9130&& arOther);
-    ~FixedString_1426a9130();
+    LocalFixedString(LocalFixedString&& arOther);
+    ~LocalFixedString();
     char data[0x68];
 };
 
@@ -12753,9 +12589,9 @@ struct Vector : VectorVal
 {
     Vector(Vector&& arOther) : pEnd(0)
     {
-        bnet_impl_FixedVector_operator_assign_16(arOther);
+        bnet_impl_FixedVector_operator_assign_MediaImageFile_3_1_2(arOther);
     }
-    void bnet_impl_FixedVector_operator_assign_16(Vector& arOther); // _Assign_rv
+    void bnet_impl_FixedVector_operator_assign_MediaImageFile_3_1_2(Vector& arOther); // _Assign_rv
 
     void* pEnd;
 };
@@ -12763,28 +12599,28 @@ struct Vector : VectorVal
 struct Pair
 {
     Pair(Pair&& arOther) : first(std::move(arOther.first)), second(std::move(arOther.second)) {}
-    FixedString_1426a9130 first;   // +0x00
+    LocalFixedString first;   // +0x00
     Vector second;       // +0x68
 };
 
 struct Allocator
 {
-    void std_Wrap_alloc_construct_bnet_MediaImage_bnet_MediaImage(Pair* apWhere, Pair&& arValue);
+    void std_Wrap_alloc_construct_MediaImage(Pair* apWhere, Pair&& arValue);
 };
 
-void Allocator::std_Wrap_alloc_construct_bnet_MediaImage_bnet_MediaImage(Pair* apWhere, Pair&& arValue)
+void Allocator::std_Wrap_alloc_construct_MediaImage(Pair* apWhere, Pair&& arValue)
 {
     ::new ((void*)apWhere) Pair(std::move(arValue));
 }
-}   // namespace ns_std_Wrap_alloc_construct_bnet_MediaImage_bnet_MediaImage
+}   // namespace ns_std_Wrap_alloc_construct_MediaImage
 
 // @f4 0x1426a7280
-namespace ns_std_allocator_traits_construct_22 {
-// std_allocator_traits_construct_22: allocator construct of a (FixedString, vector) pair by move
-struct FixedString_1426a9130
+namespace ns_std_allocator_traits_construct_MediaImage {
+// std_allocator_traits_construct_MediaImage: allocator construct of a (FixedString, vector) pair by move
+struct LocalFixedString
 {
-    FixedString_1426a9130(FixedString_1426a9130&& arOther);
-    ~FixedString_1426a9130();
+    LocalFixedString(LocalFixedString&& arOther);
+    ~LocalFixedString();
     char data[0x68];
 };
 
@@ -12801,9 +12637,9 @@ struct Vector : VectorVal
 {
     Vector(Vector&& arOther) : pEnd(0)
     {
-        bnet_impl_FixedVector_operator_assign_16(arOther);
+        bnet_impl_FixedVector_operator_assign_MediaImageFile_3_1_2(arOther);
     }
-    void bnet_impl_FixedVector_operator_assign_16(Vector& arOther); // _Assign_rv
+    void bnet_impl_FixedVector_operator_assign_MediaImageFile_3_1_2(Vector& arOther); // _Assign_rv
 
     void* pEnd;
 };
@@ -12811,23 +12647,23 @@ struct Vector : VectorVal
 struct Pair
 {
     Pair(Pair&& arOther) : first(std::move(arOther.first)), second(std::move(arOther.second)) {}
-    FixedString_1426a9130 first;   // +0x00
+    LocalFixedString first;   // +0x00
     Vector second;       // +0x68
 };
 
 struct Allocator
 {
-    void std_allocator_traits_construct_22(Pair* apWhere, Pair&& arValue);
+    void std_allocator_traits_construct_MediaImage(Pair* apWhere, Pair&& arValue);
 };
 
-void Allocator::std_allocator_traits_construct_22(Pair* apWhere, Pair&& arValue)
+void Allocator::std_allocator_traits_construct_MediaImage(Pair* apWhere, Pair&& arValue)
 {
     ::new ((void*)apWhere) Pair(std::move(arValue));
 }
-}   // namespace ns_std_allocator_traits_construct_22
+}   // namespace ns_std_allocator_traits_construct_MediaImage
 
 // @f4 0x1426a72f0
-namespace ns_std_Wrap_alloc_construct_16 {
+namespace ns_std_Wrap_alloc_construct_bnet_MediaImageFile {
 // src: PC_PDB_2019 0x1426a72f0 (a std allocator construct<T> instantiation that copy-constructs in place; the PDB gives each one's exact name)
 void bnet_MediaImageFile_ctor_2(void *destination, const void *source);
 
@@ -12836,15 +12672,15 @@ struct Element {
     Element(const Element &other) { bnet_MediaImageFile_ctor_2(this, &other); }
 };
 
-void std_Wrap_alloc_construct_16(void *allocator, Element *where, const Element &value)
+void std_Wrap_alloc_construct_bnet_MediaImageFile(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
     ::new (static_cast<void *>(where)) Element(value);
 }
-}   // namespace ns_std_Wrap_alloc_construct_16
+}   // namespace ns_std_Wrap_alloc_construct_bnet_MediaImageFile
 
 // @f4 0x1426a7320
-namespace ns_std_allocator_traits_construct_23 {
+namespace ns_std_allocator_traits_construct_bnet_MediaImageFile {
 void bnet_MediaImageFile_ctor_2(void* self, void* arg);
 
 class T
@@ -12858,15 +12694,15 @@ public:
 };
 
 // src: PC_PDB_2019 0x1426a7320
-void std_allocator_traits_construct_23(void* self, T* dst, void* arg)
+void std_allocator_traits_construct_bnet_MediaImageFile(void* self, T* dst, void* arg)
 {
     new (dst) T(arg, dst);
 }
-}   // namespace ns_std_allocator_traits_construct_23
+}   // namespace ns_std_allocator_traits_construct_bnet_MediaImageFile
 
 // @f4 0x1426a7350
-namespace ns_std_Wrap_alloc_construct_17 {
-// std_Wrap_alloc_construct_17: placement copy-constructs an object into storage the caller
+namespace ns_std_Wrap_alloc_construct_bnet_MediaImageFile_2 {
+// std_Wrap_alloc_construct_bnet_MediaImageFile_2: placement copy-constructs an object into storage the caller
 // provides. The copy constructor is out of line at 0x1426a9840.
 struct _bnet_MediaImageFile_ctor
 {
@@ -12875,14 +12711,14 @@ struct _bnet_MediaImageFile_ctor
     _bnet_MediaImageFile_ctor(const _bnet_MediaImageFile_ctor& src);
 };
 
-void std_Wrap_alloc_construct_17(void* unused, _bnet_MediaImageFile_ctor* dest, const _bnet_MediaImageFile_ctor* src)
+void std_Wrap_alloc_construct_bnet_MediaImageFile_2(void* unused, _bnet_MediaImageFile_ctor* dest, const _bnet_MediaImageFile_ctor* src)
 {
     new (dest) _bnet_MediaImageFile_ctor(*src);
 }
-}   // namespace ns_std_Wrap_alloc_construct_17
+}   // namespace ns_std_Wrap_alloc_construct_bnet_MediaImageFile_2
 
 // @f4 0x1426a7380
-namespace ns_std_allocator_traits_construct_24 {
+namespace ns_std_allocator_traits_construct_bnet_MediaImageFile_2 {
 // src: PC_PDB_2019 0x1426a7380 (a std allocator construct<T> instantiation that copy-constructs in place; the PDB gives each one's exact name)
 void bnet_MediaImageFile_ctor(void *destination, const void *source);
 
@@ -12891,30 +12727,30 @@ struct Element {
     Element(const Element &other) { bnet_MediaImageFile_ctor(this, &other); }
 };
 
-void std_allocator_traits_construct_24(void *allocator, Element *where, const Element &value)
+void std_allocator_traits_construct_bnet_MediaImageFile_2(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
     ::new (static_cast<void *>(where)) Element(value);
 }
-}   // namespace ns_std_allocator_traits_construct_24
+}   // namespace ns_std_allocator_traits_construct_bnet_MediaImageFile_2
 
 // @f4 0x1426a73b0
-namespace ns_std_Wrap_alloc_construct_bnet_MediaLink_bnet_MediaLink {
+namespace ns_std_Wrap_alloc_construct_MediaLink {
 // std::allocator-style construct: copy-constructs a bnet value in place.
-void bnet_impl_detail_FixedString_ctor_29(void* self, const void* other); // copy-constructs the base part
-void bnet_impl_detail_FixedString_ctor_24(void* self, const void* other);  // copy-constructs the member
+void bnet_impl_detail_FixedString_ctor_char_70(void* self, const void* other); // copy-constructs the base part
+void bnet_impl_detail_FixedString_ctor_char_300(void* self, const void* other);  // copy-constructs the member
 
 struct Base
 {
     char data[0x68];
-    Base(const Base& other) { bnet_impl_detail_FixedString_ctor_29(this, &other); }
+    Base(const Base& other) { bnet_impl_detail_FixedString_ctor_char_70(this, &other); }
     ~Base();
 };
 
 struct Member
 {
     void* data[2];
-    Member(const Member& other) { bnet_impl_detail_FixedString_ctor_24(this, &other); }
+    Member(const Member& other) { bnet_impl_detail_FixedString_ctor_char_300(this, &other); }
     ~Member();
 };
 
@@ -12929,32 +12765,32 @@ struct Value : Base
 
 struct Allocator
 {
-    void std_Wrap_alloc_construct_bnet_MediaLink_bnet_MediaLink(Value* p, const Value& value);
+    void std_Wrap_alloc_construct_MediaLink(Value* p, const Value& value);
 };
 
-void Allocator::std_Wrap_alloc_construct_bnet_MediaLink_bnet_MediaLink(Value* p, const Value& value)
+void Allocator::std_Wrap_alloc_construct_MediaLink(Value* p, const Value& value)
 {
     ::new ((void*)p) Value(value);
 }
-}   // namespace ns_std_Wrap_alloc_construct_bnet_MediaLink_bnet_MediaLink
+}   // namespace ns_std_Wrap_alloc_construct_MediaLink
 
 // @f4 0x1426a7410
-namespace ns_std_allocator_traits_construct_25 {
+namespace ns_std_allocator_traits_construct_MediaLink {
 // std::allocator-style construct: copy-constructs a bnet value in place.
-void bnet_impl_detail_FixedString_ctor_29(void* self, const void* other); // copy-constructs the base part
-void bnet_impl_detail_FixedString_ctor_24(void* self, const void* other);  // copy-constructs the member
+void bnet_impl_detail_FixedString_ctor_char_70(void* self, const void* other); // copy-constructs the base part
+void bnet_impl_detail_FixedString_ctor_char_300(void* self, const void* other);  // copy-constructs the member
 
 struct Base
 {
     char data[0x68];
-    Base(const Base& other) { bnet_impl_detail_FixedString_ctor_29(this, &other); }
+    Base(const Base& other) { bnet_impl_detail_FixedString_ctor_char_70(this, &other); }
     ~Base();
 };
 
 struct Member
 {
     void* data[2];
-    Member(const Member& other) { bnet_impl_detail_FixedString_ctor_24(this, &other); }
+    Member(const Member& other) { bnet_impl_detail_FixedString_ctor_char_300(this, &other); }
     ~Member();
 };
 
@@ -12969,21 +12805,21 @@ struct Value : Base
 
 struct Allocator
 {
-    void std_allocator_traits_construct_25(Value* p, const Value& value);
+    void std_allocator_traits_construct_MediaLink(Value* p, const Value& value);
 };
 
-void Allocator::std_allocator_traits_construct_25(Value* p, const Value& value)
+void Allocator::std_allocator_traits_construct_MediaLink(Value* p, const Value& value)
 {
     ::new ((void*)p) Value(value);
 }
-}   // namespace ns_std_allocator_traits_construct_25
+}   // namespace ns_std_allocator_traits_construct_MediaLink
 
 // @f4 0x1426a7470
-namespace ns_std_Wrap_alloc_construct_18 {
-class Elem_bnet_VCCS_Price_ctor_bnet_VCCS_Price
+namespace ns_std_Wrap_alloc_construct_bnet_VCCS_Price_2 {
+class Elem_bnet_VCCS_Price_ctor
 {
 public:
-    Elem_bnet_VCCS_Price_ctor_bnet_VCCS_Price(const Elem_bnet_VCCS_Price_ctor_bnet_VCCS_Price& other);
+    Elem_bnet_VCCS_Price_ctor(const Elem_bnet_VCCS_Price_ctor& other);
     static void* operator new(size_t, void* p) { return p; }
     static void operator delete(void*, void*) {}
     char data[0x20];
@@ -12991,56 +12827,56 @@ public:
 
 struct Allocator
 {
-    void std_Wrap_alloc_construct_18(Elem_bnet_VCCS_Price_ctor_bnet_VCCS_Price* p, const Elem_bnet_VCCS_Price_ctor_bnet_VCCS_Price& v);
+    void std_Wrap_alloc_construct_bnet_VCCS_Price_2(Elem_bnet_VCCS_Price_ctor* p, const Elem_bnet_VCCS_Price_ctor& v);
 };
 
-void Allocator::std_Wrap_alloc_construct_18(Elem_bnet_VCCS_Price_ctor_bnet_VCCS_Price* p, const Elem_bnet_VCCS_Price_ctor_bnet_VCCS_Price& v)
+void Allocator::std_Wrap_alloc_construct_bnet_VCCS_Price_2(Elem_bnet_VCCS_Price_ctor* p, const Elem_bnet_VCCS_Price_ctor& v)
 {
-    new (p) Elem_bnet_VCCS_Price_ctor_bnet_VCCS_Price(v);
+    new (p) Elem_bnet_VCCS_Price_ctor(v);
 }
-}   // namespace ns_std_Wrap_alloc_construct_18
+}   // namespace ns_std_Wrap_alloc_construct_bnet_VCCS_Price_2
 
 // @f4 0x1426a74a0
-namespace ns_std_allocator_traits_construct_26 {
-// src: placeholder name std_allocator_traits_construct_26 (no PDB entry for this address)
+namespace ns_std_allocator_traits_construct_bnet_VCCS_Price_2 {
+// src: placeholder name std_allocator_traits_construct_bnet_VCCS_Price_2 (no PDB entry for this address)
 // allocator_traits<...>::construct for a 64-character fixed string: move-construct in place.
-void bnet_VCCS_Price_ctor_bnet_VCCS_Price(void *dst, void *src);
+void bnet_VCCS_Price_ctor(void *dst, void *src);
 
 struct FixedString64 {
-	FixedString64(FixedString64 &other) { bnet_VCCS_Price_ctor_bnet_VCCS_Price(this, &other); }
+	FixedString64(FixedString64 &other) { bnet_VCCS_Price_ctor(this, &other); }
 };
 
-void std_allocator_traits_construct_26(void *allocator, FixedString64 *ptr, FixedString64 *value)
+void std_allocator_traits_construct_bnet_VCCS_Price_2(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
 	::new (static_cast<void *>(ptr)) FixedString64(*value);
 }
-}   // namespace ns_std_allocator_traits_construct_26
+}   // namespace ns_std_allocator_traits_construct_bnet_VCCS_Price_2
 
 // @f4 0x1426a74d0
-namespace ns_std_Wrap_alloc_construct_bnet_UgcAuthor_bnet_UgcAuthor {
+namespace ns_std_Wrap_alloc_construct_UgcAuthor {
 // src: PC_PDB_2019 0x1426a74d0 (a std allocator construct<T> instantiation that copy-constructs in place; the PDB gives each one's exact name)
-void bnet_impl_detail_FixedString_ctor_28(void *destination, const void *source);
+void bnet_impl_detail_FixedString_ctor_char_40(void *destination, const void *source);
 
 struct Element {
     char storage[1];
-    Element(const Element &other) { bnet_impl_detail_FixedString_ctor_28(this, &other); }
+    Element(const Element &other) { bnet_impl_detail_FixedString_ctor_char_40(this, &other); }
 };
 
-void std_Wrap_alloc_construct_bnet_UgcAuthor_bnet_UgcAuthor(void *allocator, Element *where, const Element &value)
+void std_Wrap_alloc_construct_UgcAuthor(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
     ::new (static_cast<void *>(where)) Element(value);
 }
-}   // namespace ns_std_Wrap_alloc_construct_bnet_UgcAuthor_bnet_UgcAuthor
+}   // namespace ns_std_Wrap_alloc_construct_UgcAuthor
 
 // @f4 0x1426a7500
-namespace ns_std_allocator_traits_construct_27 {
+namespace ns_std_allocator_traits_construct_UgcAuthor {
 struct ConfigEntry;
-ConfigEntry* bnet_impl_detail_FixedString_ctor_28(ConfigEntry* self, ConfigEntry& other);
+ConfigEntry* bnet_impl_detail_FixedString_ctor_char_40(ConfigEntry* self, ConfigEntry& other);
 
 struct ConfigEntry
 {
-    ConfigEntry(ConfigEntry&& other) { bnet_impl_detail_FixedString_ctor_28(this, other); }
+    ConfigEntry(ConfigEntry&& other) { bnet_impl_detail_FixedString_ctor_char_40(this, other); }
 
     void* textFirst;
     void* textLast;
@@ -13051,82 +12887,82 @@ struct ConfigEntry
 
 struct ConfigEntryAllocator
 {
-    void std_allocator_traits_construct_27(ConfigEntry* where, ConfigEntry&& value);
+    void std_allocator_traits_construct_UgcAuthor(ConfigEntry* where, ConfigEntry&& value);
 };
 
-void ConfigEntryAllocator::std_allocator_traits_construct_27(ConfigEntry* where, ConfigEntry&& value)
+void ConfigEntryAllocator::std_allocator_traits_construct_UgcAuthor(ConfigEntry* where, ConfigEntry&& value)
 {
     ::new (static_cast<void*>(where)) ConfigEntry(std::move(value));
 }
-}   // namespace ns_std_allocator_traits_construct_27
+}   // namespace ns_std_allocator_traits_construct_UgcAuthor
 
 // @f4 0x1426a7530
-namespace ns_std_Wrap_alloc_construct_bnet_UgcComment_bnet_UgcComment {
-// src: placeholder name std_Wrap_alloc_construct_bnet_UgcComment_bnet_UgcComment (no PDB entry for this address)
+namespace ns_std_Wrap_alloc_construct_UgcComment {
+// src: placeholder name std_Wrap_alloc_construct_UgcComment (no PDB entry for this address)
 // allocator_traits<...>::construct for a 64-character fixed string: move-construct in place.
-void bnet_UgcComment_ctor_bnet_UgcComment(void *dst, void *src);
+void bnet_UgcComment_ctor(void *dst, void *src);
 
 struct FixedString64 {
-	FixedString64(FixedString64 &other) { bnet_UgcComment_ctor_bnet_UgcComment(this, &other); }
+	FixedString64(FixedString64 &other) { bnet_UgcComment_ctor(this, &other); }
 };
 
-void std_Wrap_alloc_construct_bnet_UgcComment_bnet_UgcComment(void *allocator, FixedString64 *ptr, FixedString64 *value)
+void std_Wrap_alloc_construct_UgcComment(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
 	::new (static_cast<void *>(ptr)) FixedString64(*value);
 }
-}   // namespace ns_std_Wrap_alloc_construct_bnet_UgcComment_bnet_UgcComment
+}   // namespace ns_std_Wrap_alloc_construct_UgcComment
 
 // @f4 0x1426a7560
-namespace ns_std_allocator_traits_construct_28 {
-// src: placeholder name std_allocator_traits_construct_28 (no PDB entry for this address)
+namespace ns_std_allocator_traits_construct_UgcComment {
+// src: placeholder name std_allocator_traits_construct_UgcComment (no PDB entry for this address)
 // allocator_traits<...>::construct for a 64-character fixed string: move-construct in place.
-void bnet_UgcComment_ctor_bnet_UgcComment(void *dst, void *src);
+void bnet_UgcComment_ctor(void *dst, void *src);
 
 struct FixedString64 {
-	FixedString64(FixedString64 &other) { bnet_UgcComment_ctor_bnet_UgcComment(this, &other); }
+	FixedString64(FixedString64 &other) { bnet_UgcComment_ctor(this, &other); }
 };
 
-void std_allocator_traits_construct_28(void *allocator, FixedString64 *ptr, FixedString64 *value)
+void std_allocator_traits_construct_UgcComment(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
 	::new (static_cast<void *>(ptr)) FixedString64(*value);
 }
-}   // namespace ns_std_allocator_traits_construct_28
+}   // namespace ns_std_allocator_traits_construct_UgcComment
 
 // @f4 0x1426a7590
-namespace ns_std_Wrap_alloc_construct_bnet_UgcContent_bnet_UgcContent {
+namespace ns_std_Wrap_alloc_construct_UgcContent {
 // src: PC_PDB_2019 0x1426a7590 (a std allocator construct<T> instantiation that copy-constructs in place; the PDB gives each one's exact name)
-void bnet_UgcContent_ctor_bnet_UgcContent(void *destination, const void *source);
+void bnet_UgcContent_ctor_2(void *destination, const void *source);
 
 struct Element {
     char storage[1];
-    Element(const Element &other) { bnet_UgcContent_ctor_bnet_UgcContent(this, &other); }
+    Element(const Element &other) { bnet_UgcContent_ctor_2(this, &other); }
 };
 
-void std_Wrap_alloc_construct_bnet_UgcContent_bnet_UgcContent(void *allocator, Element *where, const Element &value)
+void std_Wrap_alloc_construct_UgcContent(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
     ::new (static_cast<void *>(where)) Element(value);
 }
-}   // namespace ns_std_Wrap_alloc_construct_bnet_UgcContent_bnet_UgcContent
+}   // namespace ns_std_Wrap_alloc_construct_UgcContent
 
 // @f4 0x1426a75c0
-namespace ns_std_allocator_traits_construct_29 {
-// src: placeholder name std_allocator_traits_construct_29 (no PDB entry for this address)
+namespace ns_std_allocator_traits_construct_UgcContent {
+// src: placeholder name std_allocator_traits_construct_UgcContent (no PDB entry for this address)
 // allocator_traits<...>::construct for a 64-character fixed string: move-construct in place.
-void bnet_UgcContent_ctor_bnet_UgcContent(void *dst, void *src);
+void bnet_UgcContent_ctor_2(void *dst, void *src);
 
 struct FixedString64 {
-	FixedString64(FixedString64 &other) { bnet_UgcContent_ctor_bnet_UgcContent(this, &other); }
+	FixedString64(FixedString64 &other) { bnet_UgcContent_ctor_2(this, &other); }
 };
 
-void std_allocator_traits_construct_29(void *allocator, FixedString64 *ptr, FixedString64 *value)
+void std_allocator_traits_construct_UgcContent(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
 	::new (static_cast<void *>(ptr)) FixedString64(*value);
 }
-}   // namespace ns_std_allocator_traits_construct_29
+}   // namespace ns_std_allocator_traits_construct_UgcContent
 
 // @f4 0x1426a75f0
-namespace ns_std_Wrap_alloc_construct_bnet_UgcNotification_bnet_UgcNotification {
+namespace ns_std_Wrap_alloc_construct_UgcNotification {
 // src: PC_PDB_2019 0x1426a75f0 (a std allocator construct<T> instantiation that copy-constructs in place; the PDB gives each one's exact name)
 void bnet_UgcNotification_ctor(void *destination, const void *source);
 
@@ -13135,16 +12971,16 @@ struct Element {
     Element(const Element &other) { bnet_UgcNotification_ctor(this, &other); }
 };
 
-void std_Wrap_alloc_construct_bnet_UgcNotification_bnet_UgcNotification(void *allocator, Element *where, const Element &value)
+void std_Wrap_alloc_construct_UgcNotification(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
     ::new (static_cast<void *>(where)) Element(value);
 }
-}   // namespace ns_std_Wrap_alloc_construct_bnet_UgcNotification_bnet_UgcNotification
+}   // namespace ns_std_Wrap_alloc_construct_UgcNotification
 
 // @f4 0x1426a7620
-namespace ns_std_allocator_traits_construct_30 {
-// src: placeholder name std_allocator_traits_construct_30 (no PDB entry for this address)
+namespace ns_std_allocator_traits_construct_UgcNotification {
+// src: placeholder name std_allocator_traits_construct_UgcNotification (no PDB entry for this address)
 // allocator_traits<...>::construct for a 64-character fixed string: move-construct in place.
 void bnet_UgcNotification_ctor(void *dst, void *src);
 
@@ -13152,15 +12988,15 @@ struct FixedString64 {
 	FixedString64(FixedString64 &other) { bnet_UgcNotification_ctor(this, &other); }
 };
 
-void std_allocator_traits_construct_30(void *allocator, FixedString64 *ptr, FixedString64 *value)
+void std_allocator_traits_construct_UgcNotification(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
 	::new (static_cast<void *>(ptr)) FixedString64(*value);
 }
-}   // namespace ns_std_allocator_traits_construct_30
+}   // namespace ns_std_allocator_traits_construct_UgcNotification
 
 // @f4 0x1426a7650
-namespace ns_std_Wrap_alloc_construct_bnet_UgcReleaseNote_bnet_UgcReleaseNote {
-// src: placeholder name std_Wrap_alloc_construct_bnet_UgcReleaseNote_bnet_UgcReleaseNote (no PDB entry for this address)
+namespace ns_std_Wrap_alloc_construct_UgcReleaseNote {
+// src: placeholder name std_Wrap_alloc_construct_UgcReleaseNote (no PDB entry for this address)
 // allocator_traits<...>::construct for a 64-character fixed string: move-construct in place.
 void bnet_UgcReleaseNote_ctor(void *dst, void *src);
 
@@ -13168,15 +13004,15 @@ struct FixedString64 {
 	FixedString64(FixedString64 &other) { bnet_UgcReleaseNote_ctor(this, &other); }
 };
 
-void std_Wrap_alloc_construct_bnet_UgcReleaseNote_bnet_UgcReleaseNote(void *allocator, FixedString64 *ptr, FixedString64 *value)
+void std_Wrap_alloc_construct_UgcReleaseNote(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
 	::new (static_cast<void *>(ptr)) FixedString64(*value);
 }
-}   // namespace ns_std_Wrap_alloc_construct_bnet_UgcReleaseNote_bnet_UgcReleaseNote
+}   // namespace ns_std_Wrap_alloc_construct_UgcReleaseNote
 
 // @f4 0x1426a7680
-namespace ns_std_allocator_traits_construct_31 {
-// src: placeholder name std_allocator_traits_construct_31 (no PDB entry for this address)
+namespace ns_std_allocator_traits_construct_UgcReleaseNote {
+// src: placeholder name std_allocator_traits_construct_UgcReleaseNote (no PDB entry for this address)
 // allocator_traits<...>::construct for a 64-character fixed string: move-construct in place.
 void bnet_UgcReleaseNote_ctor(void *dst, void *src);
 
@@ -13184,14 +13020,14 @@ struct FixedString64 {
 	FixedString64(FixedString64 &other) { bnet_UgcReleaseNote_ctor(this, &other); }
 };
 
-void std_allocator_traits_construct_31(void *allocator, FixedString64 *ptr, FixedString64 *value)
+void std_allocator_traits_construct_UgcReleaseNote(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
 	::new (static_cast<void *>(ptr)) FixedString64(*value);
 }
-}   // namespace ns_std_allocator_traits_construct_31
+}   // namespace ns_std_allocator_traits_construct_UgcReleaseNote
 
 // @f4 0x1426a7930
-namespace ns_std_vector_insert_16 {
+namespace ns_std_vector_insert_FixedString_10 {
 struct InsertElement30
 {
     char data[0x30];
@@ -13221,28 +13057,28 @@ inline ForwardInsertIteratorTag IteratorCategory(const InsertIterator30&)
     return ForwardInsertIteratorTag();
 }
 
-void std_vector_Insert_7(void* vec, InsertElement30* where, InsertElement30* first, InsertElement30* last, ForwardInsertIteratorTag tag);
+void std_vector_Insert_FixedString_10(void* vec, InsertElement30* where, InsertElement30* first, InsertElement30* last, ForwardInsertIteratorTag tag);
 
 struct InsertVector30
 {
     InsertElement30* first;
     InsertElement30* last;
     InsertElement30* end;
-    InsertIterator30 std_vector_insert_16(InsertIterator30 where, InsertElement30* rangeFirst, InsertElement30* rangeLast, InsertIterator30 out, unsigned char flag);
+    InsertIterator30 std_vector_insert_FixedString_10(InsertIterator30 where, InsertElement30* rangeFirst, InsertElement30* rangeLast, InsertIterator30 out, unsigned char flag);
 };
 
 // src: PC_PDB_2019 1426a7930
-InsertIterator30 InsertVector30::std_vector_insert_16(InsertIterator30 where, InsertElement30* rangeFirst, InsertElement30* rangeLast, InsertIterator30 out, unsigned char flag)
+InsertIterator30 InsertVector30::std_vector_insert_FixedString_10(InsertIterator30 where, InsertElement30* rangeFirst, InsertElement30* rangeLast, InsertIterator30 out, unsigned char flag)
 {
     long long offset = where.ptr - this->first;
-    std_vector_Insert_7(this, where.ptr, rangeFirst, rangeLast, IteratorCategory(where));
+    std_vector_Insert_FixedString_10(this, where.ptr, rangeFirst, rangeLast, IteratorCategory(where));
     out.ptr = this->first + offset;
     return out;
 }
-}   // namespace ns_std_vector_insert_16
+}   // namespace ns_std_vector_insert_FixedString_10
 
 // @f4 0x1426a79b0
-namespace ns_std_vector_insert_17 {
+namespace ns_std_vector_insert_FixedString_64 {
 struct BufferedEntry
 {
     char* begin;
@@ -13266,21 +13102,21 @@ struct EntryVector
     BufferedEntry* last;
     BufferedEntry* limit;
 
-    void std_vector_Insert_8(EntryIterator where, BufferedEntry* firstEntry, BufferedEntry* lastEntry,
+    void std_vector_Insert_FixedString_64(EntryIterator where, BufferedEntry* firstEntry, BufferedEntry* lastEntry,
                      std::forward_iterator_tag);
-    EntryIterator std_vector_insert_17(EntryIterator where, BufferedEntry* firstEntry, BufferedEntry* lastEntry);
+    EntryIterator std_vector_insert_FixedString_64(EntryIterator where, BufferedEntry* firstEntry, BufferedEntry* lastEntry);
 };
 
-EntryIterator EntryVector::std_vector_insert_17(EntryIterator where, BufferedEntry* firstEntry, BufferedEntry* lastEntry)
+EntryIterator EntryVector::std_vector_insert_FixedString_64(EntryIterator where, BufferedEntry* firstEntry, BufferedEntry* lastEntry)
 {
     const size_t index = where.entry - first;
-    std_vector_Insert_8(where, firstEntry, lastEntry, std::_Iter_cat(firstEntry));
+    std_vector_Insert_FixedString_64(where, firstEntry, lastEntry, std::_Iter_cat(firstEntry));
     return EntryIterator(first + index);
 }
-}   // namespace ns_std_vector_insert_17
+}   // namespace ns_std_vector_insert_FixedString_64
 
 // @f4 0x1426a7a30
-namespace ns_std_vector_insert_18 {
+namespace ns_std_vector_insert_FixedString_128 {
 struct VectorElementA0
 {
     char data[0xa0];
@@ -13314,27 +13150,27 @@ inline RandomAccessIteratorTag IteratorCategory(const VectorIteratorA0&)
     return RandomAccessIteratorTag();
 }
 
-extern "C" void std_vector_Insert_9(void* vec, VectorElementA0* where, VectorElementA0* first, VectorElementA0* last, ForwardIteratorTag tag);
+extern "C" void std_vector_Insert_FixedString_128(void* vec, VectorElementA0* where, VectorElementA0* first, VectorElementA0* last, ForwardIteratorTag tag);
 
 struct VectorA0
 {
     VectorElementA0* first;
     VectorElementA0* last;
     VectorElementA0* end;
-    VectorIteratorA0 std_vector_insert_18(VectorIteratorA0 where, VectorElementA0* rangeFirst, VectorElementA0* rangeLast, unsigned char flag);
+    VectorIteratorA0 std_vector_insert_FixedString_128(VectorIteratorA0 where, VectorElementA0* rangeFirst, VectorElementA0* rangeLast, unsigned char flag);
 };
 
 // src: PC_PDB_2019 0x1426a7a30
-VectorIteratorA0 VectorA0::std_vector_insert_18(VectorIteratorA0 where, VectorElementA0* rangeFirst, VectorElementA0* rangeLast, unsigned char flag)
+VectorIteratorA0 VectorA0::std_vector_insert_FixedString_128(VectorIteratorA0 where, VectorElementA0* rangeFirst, VectorElementA0* rangeLast, unsigned char flag)
 {
     long long offset = where.ptr - this->first;
-    std_vector_Insert_9(this, where.ptr, rangeFirst, rangeLast, IteratorCategory(where));
+    std_vector_Insert_FixedString_128(this, where.ptr, rangeFirst, rangeLast, IteratorCategory(where));
     return VectorIteratorA0(this->first + offset);
 }
-}   // namespace ns_std_vector_insert_18
+}   // namespace ns_std_vector_insert_FixedString_128
 
 // @f4 0x1426a7ab0
-namespace ns_std_vector_insert_19 {
+namespace ns_std_vector_insert_MediaImage {
 // A 1264-byte vector element (layout not needed here).
 struct VectorElement4F0
 {
@@ -13371,7 +13207,7 @@ inline RandomAccessIteratorTag IteratorCategory(const VectorIterator4F0&)
     return RandomAccessIteratorTag();
 }
 
-void std_vector_Insert_10(void* vec, VectorElement4F0* where, VectorElement4F0* first, VectorElement4F0* last, ForwardIteratorTag tag);
+void std_vector_Insert_MediaImage(void* vec, VectorElement4F0* where, VectorElement4F0* first, VectorElement4F0* last, ForwardIteratorTag tag);
 
 struct Vector4F0
 {
@@ -13387,13 +13223,13 @@ struct Vector4F0
 VectorIterator4F0 Vector4F0::InsertRange(VectorIterator4F0 where, VectorElement4F0* rangeFirst, VectorElement4F0* rangeLast)
 {
     long long offset = where.ptr - first;
-    std_vector_Insert_10(this, where.ptr, rangeFirst, rangeLast, IteratorCategory(where));
+    std_vector_Insert_MediaImage(this, where.ptr, rangeFirst, rangeLast, IteratorCategory(where));
     return VectorIterator4F0(first + offset);
 }
-}   // namespace ns_std_vector_insert_19
+}   // namespace ns_std_vector_insert_MediaImage
 
 // @f4 0x1426a7b30
-namespace ns_std_vector_insert_20 {
+namespace ns_std_vector_insert_MediaImageFile {
 struct VectorElement178
 {
     char data[0x178];
@@ -13427,28 +13263,28 @@ inline RandomAccessIteratorTag IteratorCategory(const VectorIterator178&)
     return RandomAccessIteratorTag();
 }
 
-extern "C" void std_vector_Insert_11(void* vec, VectorElement178* where, VectorElement178* first, VectorElement178* last, ForwardIteratorTag tag);
+extern "C" void std_vector_Insert_MediaImageFile(void* vec, VectorElement178* where, VectorElement178* first, VectorElement178* last, ForwardIteratorTag tag);
 
 struct Vector178
 {
     VectorElement178* first;
     VectorElement178* last;
     VectorElement178* end;
-    VectorIterator178 std_vector_insert_19(VectorIterator178 where, VectorElement178* rangeFirst, VectorElement178* rangeLast);
+    VectorIterator178 std_vector_insert_MediaImageFile(VectorIterator178 where, VectorElement178* rangeFirst, VectorElement178* rangeLast);
 };
 
 // src: reasoned name (std::vector<T>::insert(where, first, last) for a 376-byte element): inserts the range and
 
-VectorIterator178 Vector178::std_vector_insert_19(VectorIterator178 where, VectorElement178* rangeFirst, VectorElement178* rangeLast)
+VectorIterator178 Vector178::std_vector_insert_MediaImageFile(VectorIterator178 where, VectorElement178* rangeFirst, VectorElement178* rangeLast)
 {
     long long offset = where.ptr - this->first;
-    std_vector_Insert_11(this, where.ptr, rangeFirst, rangeLast, IteratorCategory(where));
+    std_vector_Insert_MediaImageFile(this, where.ptr, rangeFirst, rangeLast, IteratorCategory(where));
     return VectorIterator178(this->first + offset);
 }
-}   // namespace ns_std_vector_insert_20
+}   // namespace ns_std_vector_insert_MediaImageFile
 
 // @f4 0x1426a7bb0
-namespace ns_std_vector_insert_21 {
+namespace ns_std_vector_insert_MediaLink {
 struct VectorElement1C0
 {
     char data[0x1c0];
@@ -13482,27 +13318,27 @@ inline RandomAccessIteratorTag IteratorCategory(const VectorIterator1C0&)
     return RandomAccessIteratorTag();
 }
 
-extern "C" void std_vector_Insert_12(void* vec, VectorElement1C0* where, VectorElement1C0* first, VectorElement1C0* last, ForwardIteratorTag tag);
+extern "C" void std_vector_Insert_MediaLink(void* vec, VectorElement1C0* where, VectorElement1C0* first, VectorElement1C0* last, ForwardIteratorTag tag);
 
 struct Vector1C0
 {
     VectorElement1C0* first;
     VectorElement1C0* last;
     VectorElement1C0* end;
-    VectorIterator1C0 std_vector_insert_20(VectorIterator1C0 where, VectorElement1C0* rangeFirst, VectorElement1C0* rangeLast);
+    VectorIterator1C0 std_vector_insert_MediaLink(VectorIterator1C0 where, VectorElement1C0* rangeFirst, VectorElement1C0* rangeLast);
 };
 
 // src: PC_PDB_2019 1426a7bb0
-VectorIterator1C0 Vector1C0::std_vector_insert_20(VectorIterator1C0 where, VectorElement1C0* rangeFirst, VectorElement1C0* rangeLast)
+VectorIterator1C0 Vector1C0::std_vector_insert_MediaLink(VectorIterator1C0 where, VectorElement1C0* rangeFirst, VectorElement1C0* rangeLast)
 {
     long long offset = where.ptr - this->first;
-    std_vector_Insert_12(this, where.ptr, rangeFirst, rangeLast, IteratorCategory(where));
+    std_vector_Insert_MediaLink(this, where.ptr, rangeFirst, rangeLast, IteratorCategory(where));
     return VectorIterator1C0(this->first + offset);
 }
-}   // namespace ns_std_vector_insert_21
+}   // namespace ns_std_vector_insert_MediaLink
 
 // @f4 0x1426a7c30
-namespace ns_std_vector_insert_22 {
+namespace ns_std_vector_insert_VCCS {
 struct VectorElement710
 {
     char data[0x710];
@@ -13536,27 +13372,27 @@ static inline RandomAccessIteratorTag IteratorCategory(const VectorIterator710&)
     return RandomAccessIteratorTag();
 }
 
-extern "C" void std_vector_Insert_13(void* vec, VectorElement710* where, VectorElement710* first, VectorElement710* last, ForwardIteratorTag tag);
+extern "C" void std_vector_Insert_VCCS(void* vec, VectorElement710* where, VectorElement710* first, VectorElement710* last, ForwardIteratorTag tag);
 
 struct Vector710
 {
     VectorElement710* first;
     VectorElement710* last;
     VectorElement710* end;
-    VectorIterator710 std_vector_insert_21(VectorIterator710 where, VectorElement710* rangeFirst, VectorElement710* rangeLast, ForwardIteratorTag tag);
+    VectorIterator710 std_vector_insert_VCCS(VectorIterator710 where, VectorElement710* rangeFirst, VectorElement710* rangeLast, ForwardIteratorTag tag);
 };
 
 // src: PC_PDB_2019 0x1426a7c30
-VectorIterator710 Vector710::std_vector_insert_21(VectorIterator710 where, VectorElement710* rangeFirst, VectorElement710* rangeLast, ForwardIteratorTag tag)
+VectorIterator710 Vector710::std_vector_insert_VCCS(VectorIterator710 where, VectorElement710* rangeFirst, VectorElement710* rangeLast, ForwardIteratorTag tag)
 {
     long long offset = where.ptr - this->first;
-    std_vector_Insert_13(this, where.ptr, rangeFirst, rangeLast, IteratorCategory(where));
+    std_vector_Insert_VCCS(this, where.ptr, rangeFirst, rangeLast, IteratorCategory(where));
     return VectorIterator710(this->first + offset);
 }
-}   // namespace ns_std_vector_insert_22
+}   // namespace ns_std_vector_insert_VCCS
 
 // @f4 0x1426a7cb0
-namespace ns_std_vector_insert_23 {
+namespace ns_std_vector_insert_UgcReleaseNote {
 struct VectorElement330
 {
     char data[0x330];
@@ -13590,32 +13426,32 @@ inline RandomAccessIteratorTag IteratorCategory(const VectorIterator330&)
     return RandomAccessIteratorTag();
 }
 
-extern "C" void std_vector_Insert_14(void* vec, VectorElement330* where, VectorElement330* first, VectorElement330* last, ForwardIteratorTag tag);
+extern "C" void std_vector_Insert_UgcReleaseNote(void* vec, VectorElement330* where, VectorElement330* first, VectorElement330* last, ForwardIteratorTag tag);
 
 struct Vector330
 {
     VectorElement330* first;
     VectorElement330* last;
     VectorElement330* end;
-    VectorIterator330 std_vector_insert_22(VectorIterator330 where, VectorElement330* rangeFirst, VectorElement330* rangeLast, unsigned char flag);
+    VectorIterator330 std_vector_insert_UgcReleaseNote(VectorIterator330 where, VectorElement330* rangeFirst, VectorElement330* rangeLast, unsigned char flag);
 };
 
 // src: PC_PDB_2019 1426a7cb0
-VectorIterator330 Vector330::std_vector_insert_22(VectorIterator330 where, VectorElement330* rangeFirst, VectorElement330* rangeLast, unsigned char flag)
+VectorIterator330 Vector330::std_vector_insert_UgcReleaseNote(VectorIterator330 where, VectorElement330* rangeFirst, VectorElement330* rangeLast, unsigned char flag)
 {
     long long offset = where.ptr - this->first;
-    std_vector_Insert_14(this, where.ptr, rangeFirst, rangeLast, IteratorCategory(where));
+    std_vector_Insert_UgcReleaseNote(this, where.ptr, rangeFirst, rangeLast, IteratorCategory(where));
     return VectorIterator330(this->first + offset);
 }
-}   // namespace ns_std_vector_insert_23
+}   // namespace ns_std_vector_insert_UgcReleaseNote
 
 // @f4 0x1426a7d30
-namespace ns_std_vector_insert_24 {
+namespace ns_std_vector_insert_Platform_move_iterator {
 struct forward_iterator_tag {
 };
 
 struct IntVector;
-void std_vector_Insert_15(IntVector* vector, int32_t* where, const int32_t* first, const int32_t* last, forward_iterator_tag tag);
+void std_vector_Insert_Platform_move_iterator(IntVector* vector, int32_t* where, const int32_t* first, const int32_t* last, forward_iterator_tag tag);
 
 struct IntIterator {
     __forceinline IntIterator(int32_t* ptr) : ptr(ptr) {}
@@ -13624,7 +13460,7 @@ struct IntIterator {
 };
 
 struct IntVector {
-    IntIterator std_vector_insert_23(IntIterator where, const int32_t* first, const int32_t* last);
+    IntIterator std_vector_insert_Platform_move_iterator(IntIterator where, const int32_t* first, const int32_t* last);
 
     int32_t* begin;
     int32_t* end;
@@ -13632,103 +13468,103 @@ struct IntVector {
 };
 
 // src: VS2012 <vector> (insert(where, first, last))
-IntIterator IntVector::std_vector_insert_23(IntIterator where, const int32_t* first, const int32_t* last) {
+IntIterator IntVector::std_vector_insert_Platform_move_iterator(IntIterator where, const int32_t* first, const int32_t* last) {
     ptrdiff_t offset = where.ptr - begin;
     forward_iterator_tag tag;
-    std_vector_Insert_15(this, where.ptr, first, last, tag);
+    std_vector_Insert_Platform_move_iterator(this, where.ptr, first, last, tag);
     return IntIterator(begin + offset);
 }
-}   // namespace ns_std_vector_insert_24
+}   // namespace ns_std_vector_insert_Platform_move_iterator
 
 // @f4 0x1426a80b0
-namespace ns_std_rotate_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_2 {
+namespace ns_std_rotate_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char {
 struct Element {
     char data[0x30];
 };
-void std_Rotate_2(Element* first, Element* middle, Element* last, void* a, void* b);
+void std_Rotate_10(Element* first, Element* middle, Element* last, void* a, void* b);
 
-// Rotates [first, last) at middle (std_Rotate_2), returning where first's element ends up.
-Element* std_rotate_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_2(Element* first, Element* middle, Element* last)
+// Rotates [first, last) at middle (std_Rotate_10), returning where first's element ends up.
+Element* std_rotate_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char(Element* first, Element* middle, Element* last)
 {
     if (first != middle && middle != last) {
-        std_Rotate_2(first, middle, last, 0, 0);
+        std_Rotate_10(first, middle, last, 0, 0);
     }
     return first + (last - middle);
 }
-}   // namespace ns_std_rotate_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_2
+}   // namespace ns_std_rotate_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char
 
 // @f4 0x1426a8120
-namespace ns_std_rotate_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_2 {
+namespace ns_std_rotate_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char {
 struct Element {
     char data[0x60];
 };
-void std_Rotate_3(Element* first, Element* middle, Element* last, void* a, void* b);
+void std_Rotate_64(Element* first, Element* middle, Element* last, void* a, void* b);
 
-// Rotates [first, last) at middle (std_Rotate_3), returning where first's element ends up.
-Element* std_rotate_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_2(Element* first, Element* middle, Element* last)
+// Rotates [first, last) at middle (std_Rotate_64), returning where first's element ends up.
+Element* std_rotate_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(Element* first, Element* middle, Element* last)
 {
     if (first != middle && middle != last) {
-        std_Rotate_3(first, middle, last, 0, 0);
+        std_Rotate_64(first, middle, last, 0, 0);
     }
     return first + (last - middle);
 }
-}   // namespace ns_std_rotate_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_2
+}   // namespace ns_std_rotate_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char
 
 // @f4 0x1426a8190
-namespace ns_std_rotate_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_2 {
+namespace ns_std_rotate_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char {
 // One 0xa0-byte element of the container.  src: reasoned name
 struct Element {
     char pad00[0xa0];
 };
 
-void std_Rotate_4(Element* begin, Element* position, Element* end, uint32_t flags, void* extra);
+void std_Rotate_128(Element* begin, Element* position, Element* end, uint32_t flags, void* extra);
 
 // Destroys the elements between two positions and returns the matching iterator.  src: reasoned name
-Element* std_rotate_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_2(Element* begin, Element* position, Element* end)
+Element* std_rotate_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char(Element* begin, Element* position, Element* end)
 {
     if (begin != position && position != end)
-        std_Rotate_4(begin, position, end, 0, NULL);
+        std_Rotate_128(begin, position, end, 0, NULL);
 
     return begin + (end - position);
 }
-}   // namespace ns_std_rotate_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_2
+}   // namespace ns_std_rotate_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char
 
 // @f4 0x1426a8200
-namespace ns_std_rotate_bnet_MediaImage_bnet_MediaImage_bnet_MediaImage_bnet_MediaImage {
+namespace ns_std_rotate_bnet_MediaImage {
 struct Element {
     char data[0x4f0];
 };
 void std_Rotate_bnet_MediaImage_int64_bnet_MediaImage(Element* first, Element* middle, Element* last, void* a, void* b);
 
 // Rotates [first, last) at middle (std_Rotate_bnet_MediaImage_int64_bnet_MediaImage), returning where first's element ends up.
-Element* std_rotate_bnet_MediaImage_bnet_MediaImage_bnet_MediaImage_bnet_MediaImage(Element* first, Element* middle, Element* last)
+Element* std_rotate_bnet_MediaImage(Element* first, Element* middle, Element* last)
 {
     if (first != middle && middle != last) {
         std_Rotate_bnet_MediaImage_int64_bnet_MediaImage(first, middle, last, 0, 0);
     }
     return first + (last - middle);
 }
-}   // namespace ns_std_rotate_bnet_MediaImage_bnet_MediaImage_bnet_MediaImage_bnet_MediaImage
+}   // namespace ns_std_rotate_bnet_MediaImage
 
 // @f4 0x1426a8270
-namespace ns_std_rotate_bnet_MediaImageFile_bnet_MediaImageFile_bnet_MediaImageFile_bnet_MediaImageFile {
+namespace ns_std_rotate_bnet_MediaImageFile {
 struct Element {
     char data[0x178];
 };
 void std_Rotate_bnet_MediaImageFile_int64_bnet_MediaImageFile(Element* first, Element* middle, Element* last, void* a, void* b);
 
 // Rotates [first, last) at middle (std_Rotate_bnet_MediaImageFile_int64_bnet_MediaImageFile), returning where first's element ends up.
-Element* std_rotate_bnet_MediaImageFile_bnet_MediaImageFile_bnet_MediaImageFile_bnet_MediaImageFile(Element* first, Element* middle, Element* last)
+Element* std_rotate_bnet_MediaImageFile(Element* first, Element* middle, Element* last)
 {
     if (first != middle && middle != last) {
         std_Rotate_bnet_MediaImageFile_int64_bnet_MediaImageFile(first, middle, last, 0, 0);
     }
     return first + (last - middle);
 }
-}   // namespace ns_std_rotate_bnet_MediaImageFile_bnet_MediaImageFile_bnet_MediaImageFile_bnet_MediaImageFile
+}   // namespace ns_std_rotate_bnet_MediaImageFile
 
 // @f4 0x1426a82e0
-namespace ns_std_rotate_bnet_MediaLink_bnet_MediaLink_bnet_MediaLink_bnet_MediaLink {
+namespace ns_std_rotate_bnet_MediaLink {
 namespace bnet
 {
 struct MediaLink
@@ -13741,33 +13577,33 @@ void std_Rotate_bnet_MediaLink_int64_bnet_MediaLink(bnet::MediaLink* first, bnet
                    void* differenceTag, void* valueTag);
 
 // std::rotate over a range of media links.  // src: PDB 1.10.155
-bnet::MediaLink* std_rotate_bnet_MediaLink_bnet_MediaLink_bnet_MediaLink_bnet_MediaLink(bnet::MediaLink* first, bnet::MediaLink* middle, bnet::MediaLink* last)
+bnet::MediaLink* std_rotate_bnet_MediaLink(bnet::MediaLink* first, bnet::MediaLink* middle, bnet::MediaLink* last)
 {
     if (first != middle && middle != last)
         std_Rotate_bnet_MediaLink_int64_bnet_MediaLink(first, middle, last, nullptr, nullptr);
     return first + (last - middle);
 }
-}   // namespace ns_std_rotate_bnet_MediaLink_bnet_MediaLink_bnet_MediaLink_bnet_MediaLink
+}   // namespace ns_std_rotate_bnet_MediaLink
 
 // @f4 0x1426a8350
-namespace ns_std_rotate_bnet_VCCS_Price_bnet_VCCS_Price_bnet_VCCS_Price_bnet_VCCS_Price {
+namespace ns_std_rotate_bnet_VCCS_Price {
 struct Element {
     char data[0x710];
 };
 void std_Rotate_bnet_VCCS_Price_int64_bnet_VCCS_Price(Element* first, Element* middle, Element* last, void* a, void* b);
 
 // Rotates [first, last) at middle (std_Rotate_bnet_VCCS_Price_int64_bnet_VCCS_Price), returning where first's element ends up.
-Element* std_rotate_bnet_VCCS_Price_bnet_VCCS_Price_bnet_VCCS_Price_bnet_VCCS_Price(Element* first, Element* middle, Element* last)
+Element* std_rotate_bnet_VCCS_Price(Element* first, Element* middle, Element* last)
 {
     if (first != middle && middle != last) {
         std_Rotate_bnet_VCCS_Price_int64_bnet_VCCS_Price(first, middle, last, 0, 0);
     }
     return first + (last - middle);
 }
-}   // namespace ns_std_rotate_bnet_VCCS_Price_bnet_VCCS_Price_bnet_VCCS_Price_bnet_VCCS_Price
+}   // namespace ns_std_rotate_bnet_VCCS_Price
 
 // @f4 0x1426a83c0
-namespace ns_std_rotate_bnet_UgcReleaseNote_bnet_UgcReleaseNote_bnet_UgcReleaseNote_bnet_UgcReleaseNote {
+namespace ns_std_rotate_bnet_UgcReleaseNote {
 // src: reasoned name (VS2012 <algorithm> std::rotate shape, instantiated for a 0x330-byte element type):
 // rotates [first, last) so mid becomes the first element, through the random-access _Rotate helper, and returns
 // where the old first element ended up.
@@ -13786,10 +13622,10 @@ Element330* RotateElements330(Element330* first, Element330* mid, Element330* la
     first += last - mid;
     return first;
 }
-}   // namespace ns_std_rotate_bnet_UgcReleaseNote_bnet_UgcReleaseNote_bnet_UgcReleaseNote_bnet_UgcReleaseNote
+}   // namespace ns_std_rotate_bnet_UgcReleaseNote
 
 // @f4 0x1426ab350
-namespace ns_std_vector_operator_assign_7 {
+namespace ns_std_vector_operator_assign_FixedString_10 {
 struct Value
 {
     uint64_t unknown000;
@@ -13797,13 +13633,13 @@ struct Value
     uint64_t unknown010;
 };
 
-void std_vector_Tidy_BSModsManager(Value* object);
+void std_vector_Tidy_FixedString_10(Value* object);
 
-Value* std_vector_operator_assign_6(Value* object, Value* source)
+Value* std_vector_operator_assign_FixedString_10(Value* object, Value* source)
 {
     if (object != source)
     {
-        std_vector_Tidy_BSModsManager(object);
+        std_vector_Tidy_FixedString_10(object);
         object->unknown000 = source->unknown000;
         object->unknown008 = source->unknown008;
         object->unknown010 = source->unknown010;
@@ -13813,10 +13649,10 @@ Value* std_vector_operator_assign_6(Value* object, Value* source)
     }
     return object;
 }
-}   // namespace ns_std_vector_operator_assign_7
+}   // namespace ns_std_vector_operator_assign_FixedString_10
 
 // @f4 0x1426ab3a0
-namespace ns_std_vector_operator_assign_8 {
+namespace ns_std_vector_operator_assign_FixedString_64 {
 struct Value
 {
     uint64_t unknown000;
@@ -13824,13 +13660,13 @@ struct Value
     uint64_t unknown010;
 };
 
-void std_vector_Tidy_BSModsManager_3(Value* object);
+void std_vector_Tidy_FixedString_64(Value* object);
 
-Value* std_vector_operator_assign_7(Value* object, Value* source)
+Value* std_vector_operator_assign_FixedString_64(Value* object, Value* source)
 {
     if (object != source)
     {
-        std_vector_Tidy_BSModsManager_3(object);
+        std_vector_Tidy_FixedString_64(object);
         object->unknown000 = source->unknown000;
         object->unknown008 = source->unknown008;
         object->unknown010 = source->unknown010;
@@ -13840,10 +13676,10 @@ Value* std_vector_operator_assign_7(Value* object, Value* source)
     }
     return object;
 }
-}   // namespace ns_std_vector_operator_assign_8
+}   // namespace ns_std_vector_operator_assign_FixedString_64
 
 // @f4 0x1426ab3f0
-namespace ns_std_vector_operator_assign_9 {
+namespace ns_std_vector_operator_assign_FixedString_128 {
 struct Value
 {
     uint64_t unknown000;
@@ -13851,13 +13687,13 @@ struct Value
     uint64_t unknown010;
 };
 
-void std_vector_Tidy_BSModsManager_4(Value* object);
+void std_vector_Tidy_FixedString_128(Value* object);
 
-Value* std_vector_operator_assign_8(Value* object, Value* source)
+Value* std_vector_operator_assign_FixedString_128(Value* object, Value* source)
 {
     if (object != source)
     {
-        std_vector_Tidy_BSModsManager_4(object);
+        std_vector_Tidy_FixedString_128(object);
         object->unknown000 = source->unknown000;
         object->unknown008 = source->unknown008;
         object->unknown010 = source->unknown010;
@@ -13867,10 +13703,10 @@ Value* std_vector_operator_assign_8(Value* object, Value* source)
     }
     return object;
 }
-}   // namespace ns_std_vector_operator_assign_9
+}   // namespace ns_std_vector_operator_assign_FixedString_128
 
 // @f4 0x1426ab440
-namespace ns_std_vector_operator_assign_10 {
+namespace ns_std_vector_operator_assign_MediaImage {
 struct Entry;
 
 struct EntryAllocator
@@ -13899,10 +13735,10 @@ struct EntryVector
         }
     }
 
-    EntryVector& std_vector_operator_assign_9(EntryVector&& source);
+    EntryVector& std_vector_operator_assign_MediaImage(EntryVector&& source);
 };
 
-EntryVector& EntryVector::std_vector_operator_assign_9(EntryVector&& source)
+EntryVector& EntryVector::std_vector_operator_assign_MediaImage(EntryVector&& source)
 {
     if (this != &source)
     {
@@ -13916,4 +13752,111 @@ EntryVector& EntryVector::std_vector_operator_assign_9(EntryVector&& source)
     }
     return *this;
 }
-}   // namespace ns_std_vector_operator_assign_10
+}   // namespace ns_std_vector_operator_assign_MediaImage
+
+// @f4 0x1426ab4c0
+namespace ns_std_vector_operator_assign_MediaImageFile {
+struct Value
+{
+    uint64_t unknown000;
+    uint64_t unknown008;
+    uint64_t unknown010;
+};
+
+void std_vector_Tidy_MediaImageFile(Value* object);
+
+Value* std_vector_operator_assign_MediaImageFile(Value* object, Value* source)
+{
+    if (object != source)
+    {
+        std_vector_Tidy_MediaImageFile(object);
+        object->unknown000 = source->unknown000;
+        object->unknown008 = source->unknown008;
+        object->unknown010 = source->unknown010;
+        source->unknown000 = 0;
+        source->unknown008 = 0;
+        source->unknown010 = 0;
+    }
+    return object;
+}
+}   // namespace ns_std_vector_operator_assign_MediaImageFile
+
+// @f4 0x1426ab510
+namespace ns_std_vector_operator_assign_MediaImageFile_2 {
+// src: PDB 1.10.155
+namespace bnet {
+class MediaImageFile {
+    // Only the element size and alignment are needed for vector arithmetic.
+    std::aligned_storage<376, 8>::type storage;
+};
+
+namespace _impl {
+template <class T> class StdAllocator {};
+}
+}
+
+namespace std {
+template <class T, class Allocator> class vector;
+}
+
+typedef bnet::MediaImageFile Image;
+typedef bnet::_impl::StdAllocator<Image> ImageAllocator;
+typedef std::vector<Image, ImageAllocator> ImageVector;
+
+extern "C" {
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr);
+void std_vector_Tidy_MediaImageFile(ImageVector* self);
+void std_vector_clear_MediaImageFile(ImageVector* self);
+void std_vector_Destroy_MediaImageFile(ImageVector* self, Image* first, Image* last);
+Image* std_Copy_impl_bnet_MediaImageFile_bnet_MediaImageFile(Image* first, Image* last, Image* dst, ImageAllocator tag) throw(...);
+Image* std_Uninit_copy_MediaImageFile_Nonscalar_ptr_iterator_tag(Image* first, Image* last, Image* dst, ImageAllocator* alloc, ImageAllocator tag) throw(...);
+bool std_vector_Buy_MediaImageFile(ImageVector* self, size_t count) throw(...);
+}
+
+namespace std {
+template <> class vector<Image, ImageAllocator> {
+    Image* first;
+    Image* last;
+    Image* end;
+
+public:
+    ImageVector& operator=(const ImageVector& rhs);
+};
+}
+
+// Copy-assigns a vector of 0x178-byte elements, reusing capacity or reallocating when needed.
+// src: PDB 1.10.155
+ImageVector& ImageVector::operator=(const ImageVector& rhs) {
+    if (this != &rhs) {
+        if (rhs.first == rhs.last) {
+            std_vector_clear_MediaImageFile(this);
+        } else if (static_cast<size_t>(rhs.last - rhs.first) <= static_cast<size_t>(last - first)) {
+            ImageAllocator tag;
+            Image* ptr = std_Copy_impl_bnet_MediaImageFile_bnet_MediaImageFile(rhs.first, rhs.last, first, tag);
+            std_vector_Destroy_MediaImageFile(this, ptr, last);
+            last = first + (rhs.last - rhs.first);
+        } else if (static_cast<size_t>(rhs.last - rhs.first) <= static_cast<size_t>(end - first)) {
+            ImageAllocator tag;
+            Image* mid = rhs.first + (last - first);
+            std_Copy_impl_bnet_MediaImageFile_bnet_MediaImageFile(rhs.first, mid, first, tag);
+            last = std_Uninit_copy_MediaImageFile_Nonscalar_ptr_iterator_tag(mid, rhs.last, last, &tag, tag);
+        } else {
+            if (first) {
+                std_vector_Destroy_MediaImageFile(this, first, last);
+                bnet_impl_detail_ToValue_ctor_helper(first);
+            }
+            if (std_vector_Buy_MediaImageFile(this, static_cast<size_t>(rhs.last - rhs.first))) {
+                try {
+                    ImageAllocator tag;
+                    ImageAllocator alloc;
+                    last = std_Uninit_copy_MediaImageFile_Nonscalar_ptr_iterator_tag(rhs.first, rhs.last, first, &alloc, tag);
+                } catch (...) {
+                    std_vector_Tidy_MediaImageFile(this);
+                    throw;
+                }
+            }
+        }
+    }
+    return *this;
+}
+}   // namespace ns_std_vector_operator_assign_MediaImageFile_2

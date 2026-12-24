@@ -3,15 +3,15 @@
 
 // @f4 0x141b61c30
 namespace ns_BTar_Extract {
-extern const char string_2[];
-extern const char string_1916[];
+extern const char str_empty[];
+extern const char str_s_11[];
 class FixedStringBuffer260 {
 public:
   char storage[260];
   char *text;
   unsigned length;
   FixedStringBuffer260() : text(0), length(0) {}
-  const char *c_str() const { return text ? text : string_2; }
+  const char *c_str() const { return text ? text : str_empty; }
 };
 extern int FormatFixedString260(FixedStringBuffer260 *, const char *, ...);
 
@@ -40,7 +40,7 @@ namespace BTar {
 enum Result { kSuccess = 0, kBadFormat = 1, kEmpty = 2, kReadError = 3 };
 Result Extract(const BSStorage &aSource, const char *apDestinationFolder, const BSScrapArray<BSFixedString> *apExtensionBlacklist, BSStorage *apFileManifest);
 }
-extern int ExtractFile_BSStorage_BSFixedString_BSScrapArray_BSFixedString_BSStorage(const BSStorage &aBTarFile, const BSFixedString &aFolder, const BSScrapArray<BSFixedString> *apExtensionBlacklist, BSStorage *apFileManifest);
+extern int ExtractFile(const BSStorage &aBTarFile, const BSFixedString &aFolder, const BSScrapArray<BSFixedString> *apExtensionBlacklist, BSStorage *apFileManifest);
 
 template <class T> static inline BTar::Result ReadValue(const BSStorage &aSource, T &aValue) {
   T value;
@@ -92,12 +92,12 @@ BTar::Result BTar::Extract(const BSStorage &aSource, const char *apDestinationFo
       folderWithSlash = apDestinationFolder;
     else {
       FixedStringBuffer260 folderBuffer;
-      FormatFixedString260(&folderBuffer, string_1916, apDestinationFolder);
+      FormatFixedString260(&folderBuffer, str_s_11, apDestinationFolder);
       folderWithSlash = folderBuffer.c_str();
     }
   }
   for (int i = 0; i < fileCount && result == kSuccess; ++i)
-    result = (Result)ExtractFile_BSStorage_BSFixedString_BSScrapArray_BSFixedString_BSStorage(aSource, folderWithSlash, apExtensionBlacklist, apFileManifest);
+    result = (Result)ExtractFile(aSource, folderWithSlash, apExtensionBlacklist, apFileManifest);
   }
   return result;
 }

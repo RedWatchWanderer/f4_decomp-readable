@@ -89,7 +89,7 @@ static __forceinline __m128 unitQuadAtan2(const __m128& y, const __m128& x)
 	}
 
 // src: PC_PDB_2019 0x141932150
-hkSimdFloat32 hkVector4UtilImpl_float_atan2_hkSimdFloat32_hkSimdFloat32(hkSimdFloat32Parameter y, hkSimdFloat32Parameter x)
+hkSimdFloat32 hkVector4UtilImpl_float_atan2_hkSimdFloat32(hkSimdFloat32Parameter y, hkSimdFloat32Parameter x)
 {
     hkSimdFloat32 result;
     result.m_real = unitQuadAtan2(y.m_real, x.m_real);

@@ -570,7 +570,7 @@ void HUDExperienceMeter::UpdateDisplayObject()
 }   // namespace ns_HUDExperienceMeter_UpdateDisplayObject
 
 // @f4 0x140a2f2d0
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDExperienceMeter {
+namespace ns_BSTGlobalEvent_EventSource_ctor_ExperienceMeterDisplayEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -595,7 +595,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExperienceMeterDisplayEvent> >* BSTSingletonSDMBase_pinstanceS_154;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExperienceMeterDisplayEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -637,14 +637,14 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_154 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExperienceMeterDisplayEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExperienceMeterDisplayEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExperienceMeterDisplayEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDExperienceMeter
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2f380
 namespace ns_BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_ctor {
@@ -671,7 +671,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent>* BSTSingletonSDMBase_pinstanceS_153;
+extern BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -713,7 +713,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_153 = static_cast<BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent = static_cast<BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent>*>(this);
 }
 
 // src: RTTI (vtable)

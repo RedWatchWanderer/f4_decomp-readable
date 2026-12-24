@@ -6,7 +6,7 @@
 #include <intrin.h>
 
 // @f4 0x1409dd880
-namespace ns_VATSFaceEmotionManager_ProcessEvent_VATSCommand_BSTEventSource_VATSCommand {
+namespace ns_VATSFaceEmotionManager_ProcessEvent_VATSCommand {
 enum BSEventNotifyControl {
     kContinue = 0,
     kStop = 1
@@ -297,9 +297,9 @@ public:
 };
 
 extern "C" {
-    extern VATS* BSTSingletonSDMBase_pinstanceS_57;
-    extern const BSFixedString sSighting_VATSEmotions;  // sSighting
-    extern const BSFixedString sShooting_VATSEmotions;  // sShooting
+    extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
+    extern const BSFixedString sSighting;  // sSighting
+    extern const BSFixedString sShooting;  // sShooting
     extern const char* sexName_1;
 }
 
@@ -312,7 +312,7 @@ public:
 
 // src: PC_PDB_2019 0x1409dd880
 BSEventNotifyControl VATSFaceEmotionManager::ProcessEvent(const VATSCommand& arEvt, BSTEventSource<VATSCommand>*) {
-    Actor* actor = BSTSingletonSDMBase_pinstanceS_57->spAttacker;
+    Actor* actor = BSTSingletonSDMBase_pinstanceS_VATS->spAttacker;
     NiPointer<Actor> spActor(actor);
     if (actor) {
         AIProcess* pProcess = actor->pCurrentProcess;
@@ -321,20 +321,20 @@ BSEventNotifyControl VATSFaceEmotionManager::ProcessEvent(const VATSCommand& arE
                 bool transitioned = false;
                 if (actor->GetSex() == kFemale) {
                     char buffer[256];  // Holds the prefixed expression name.
-                    BSsprintf(buffer, sizeof(buffer), "%s%s", sexName_1, sSighting_VATSEmotions.QString());
+                    BSsprintf(buffer, sizeof(buffer), "%s%s", sexName_1, sSighting.QString());
                     transitioned = pProcess->TransitionToExpression(*actor, BSFixedString(buffer));
                 }
                 if (!transitioned)
-                    pProcess->TransitionToExpression(*actor, sSighting_VATSEmotions);
+                    pProcess->TransitionToExpression(*actor, sSighting);
             } else {
                 bool transitioned = false;
                 if (actor->GetSex() == kFemale) {
                     char buffer[256];  // Holds the prefixed expression name.
-                    BSsprintf(buffer, sizeof(buffer), "%s%s", sexName_1, sShooting_VATSEmotions.QString());
+                    BSsprintf(buffer, sizeof(buffer), "%s%s", sexName_1, sShooting.QString());
                     transitioned = pProcess->TransitionToExpression(*actor, BSFixedString(buffer));
                 }
                 if (!transitioned)
-                    pProcess->TransitionToExpression(*actor, sShooting_VATSEmotions);
+                    pProcess->TransitionToExpression(*actor, sShooting);
             }
         }
     }
@@ -342,4 +342,4 @@ BSEventNotifyControl VATSFaceEmotionManager::ProcessEvent(const VATSCommand& arE
 }
 
 }
-}   // namespace ns_VATSFaceEmotionManager_ProcessEvent_VATSCommand_BSTEventSource_VATSCommand
+}   // namespace ns_VATSFaceEmotionManager_ProcessEvent_VATSCommand

@@ -146,7 +146,7 @@ extern void TESObjectREFR_SetAngleOnReference(TESObjectREFR*, const NiPoint3&);
 // The event takes the address of the same reference and a 32-bit event kind.
 extern void TESObjectREFR_Events_SendTranslationEvent(const MovingReference&, int);
 // Add takes an owning copy of the resolved pointer by value.
-extern unsigned BSTArray_Add_TESObjectCELL(MovedRefs*, MovingReference);
+extern unsigned BSTArray_Add_NiPointer_TESObjectREFR_BSScrapArrayAllocator(MovedRefs*, MovingReference);
 
 struct lambda_ecfda5c3102a05b11775d84485693087 {
     TESObjectCELL* cell;
@@ -193,7 +193,7 @@ int lambda_ecfda5c3102a05b11775d84485693087::operator()(const RefHandle& href, b
         Methods(spref.m_pObject)->Update3DPosition(spref.m_pObject, done);
         if (!cell->IsInterior() && cell->pWorldSpace && !cell->IsPersistent() &&
             cell->GetWorldSpace()->GetCellFromWorldCoord(spref->data.Location) != cell)
-            BSTArray_Add_TESObjectCELL(moved, spref);
+            BSTArray_Add_NiPointer_TESObjectREFR_BSScrapArrayAllocator(moved, spref);
     } else {
         abRemove = true;
     }

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include "MemoryManager.h"
+#include <xmmintrin.h>
 #include "BSSpinLock.h"
 
 // @f4 0x140086ec0
@@ -10,7 +11,7 @@ extern char MemoryManager_Instance_cbuffer[];          // the memory manager's s
 extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
 
 // The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 extern const float real_bf800000;   // -1.0f
 extern const float real_3f800000;   // 1.0f
@@ -35,8 +36,8 @@ protected:
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -131,13 +132,13 @@ struct ExtraCreatureAwakeSound : BSExtraData
     AwakeSound sound;
 };
 
-extern __declspec(thread) int32_t etMemContextS_2; // current allocation context of this thread
+extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
 extern const float real_3f800000; // default awake sound volume
 
 ExtraCreatureAwakeSound* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t type);
-void ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, uint8_t type);
+void ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, uint8_t type);
 void ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
@@ -158,10 +159,10 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 // Stores the awake sound in the list's type-0x79 record, creating the record when missing; a missing or default
@@ -185,7 +186,7 @@ void ExtraDataList_SetCreatureAwakeSound(ExtraDataList* list, const AwakeSound* 
     }
     else
     {
-        ExtraDataList_RemoveExtra_u_char(list, 0x79);
+        ExtraDataList_RemoveExtra_uchar(list, 0x79);
     }
     scope.Leave();
 }
@@ -193,14 +194,14 @@ void ExtraDataList_SetCreatureAwakeSound(ExtraDataList* list, const AwakeSound* 
 
 // @f4 0x140092240
 namespace ns_ExtraDataList_SetLightFOV {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -329,7 +330,7 @@ void ExtraDataList::SetLightFOV(float afFOV)
 
 // @f4 0x140092460
 namespace ns_ExtraDataList_SetLightFade {
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct AllocationContextScope
 {
@@ -337,13 +338,13 @@ struct AllocationContextScope
 
     void Enter(int32_t aContext)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = aContext;
+        previous = etMemContextS;
+        etMemContextS = aContext;
     }
 
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -506,14 +507,14 @@ void ExtraDataList::SetLightFade(float afFade)
 
 // @f4 0x1400928c0
 namespace ns_ExtraDataList_SetLightShadowDepthBias {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -642,7 +643,7 @@ void ExtraDataList::SetLightShadowDepthBias(float afShadowDepthBias)
 
 // @f4 0x140092af0
 namespace ns_ExtraDataList_SetLightSpotNearClip {
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 
@@ -659,12 +660,12 @@ struct ThreadMemoryContextScope {
     int32_t previousContext;
 
     void Enter(int32_t context) {
-        previousContext = etMemContextS_2;
-        etMemContextS_2 = context;
+        previousContext = etMemContextS;
+        etMemContextS = context;
     }
 
     void Leave() {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 };
 
@@ -790,14 +791,14 @@ void ExtraDataList::SetLightSpotNearClip(float afSpotNearClip) {
 
 // @f4 0x140097af0
 namespace ns_ExtraDataList_SetFavorCost {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;      // cbuffer
 extern int MemoryManager_Instance_uiinitFence;       // uiinitFence
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -862,11 +863,95 @@ void ExtraDataList::SetFavorCost(float afCost)
 }
 }   // namespace ns_ExtraDataList_SetFavorCost
 
+// @f4 0x140099ec0
+namespace ns_ExtraDataList_SetWaterCurrentLinearVelocity {
+// src: PC_PDB_2019 0x140099ec0
+// ExtraDataList::SetWaterCurrentLinearVelocity: stores a water current's linear velocity in the reference's current
+// action array, creating the array only for a non-zero velocity, and adding a new action if there is none yet.
+
+// src: PC_PDB_2019 (NiPoint3)
+class NiPoint3
+{
+public:
+    bool operator==(const NiPoint3& arPt) const { return x == arPt.x && y == arPt.y && z == arPt.z; }
+
+    float x;    // 00
+    float y;    // 04
+    float z;    // 08
+};
+
+// NiPoint3::ZERO (not in the shared symbol map yet)
+extern const NiPoint3 NiPoint3_ZERO;
+
+namespace BSCurrent {
+
+    // src: PC_PDB_2019 (BSCurrent::Velocities)
+    class Velocities
+    {
+    protected:
+        static void SetVel(const __m128& arIn, __m128& arOut);
+
+        __m128 vLinear;     // 00
+    };
+
+    // src: PC_PDB_2019 (BSCurrent::Action)
+    class Action : public Velocities
+    {
+    public:
+        enum TYPE
+        {
+            LINEAR = 0
+        };
+
+        void SetLinearVelocity(const __m128& arVel) { SetVel(arVel, vLinear); }
+    };
+
+    // src: PC_PDB_2019 (BSCurrent::ActionArray)
+    class ActionArray
+    {
+    public:
+        Action* GetFirstActionOfType(Action::TYPE aeType, Action* apAfter) const;
+        Action* Add(const __m128& arLinear, const __m128& arAngular);
+    };
+}
+
+// src: PC_PDB_2019 (ExtraDataList)
+class ExtraDataList
+{
+public:
+    BSCurrent::ActionArray* GetWaterCurrentActionArray(bool abCreate, unsigned int auiFlags);
+    void SetWaterCurrentLinearVelocity(const NiPoint3& arVelocity);
+};
+
+void ExtraDataList::SetWaterCurrentLinearVelocity(const NiPoint3& arVelocity)
+{
+    BSCurrent::ActionArray* pArray = GetWaterCurrentActionArray(!(NiPoint3_ZERO == arVelocity), 0x400);
+    if (pArray)
+    {
+        BSCurrent::Action* pAction = pArray->GetFirstActionOfType(BSCurrent::Action::LINEAR, 0);
+        __m128 vel;
+        vel.m128_f32[0] = arVelocity.x;
+        vel.m128_f32[1] = arVelocity.y;
+        vel.m128_f32[2] = arVelocity.z;
+        vel.m128_f32[3] = 0.0f;
+        if (!pAction)
+        {
+            __m128 zero = _mm_setzero_ps();
+            pArray->Add(vel, zero);
+        }
+        else
+        {
+            pAction->SetLinearVelocity(vel);
+        }
+    }
+}
+}   // namespace ns_ExtraDataList_SetWaterCurrentLinearVelocity
+
 // @f4 0x14009a330
 namespace ns_ExtraDataList_SetWaterCurrentZoneLinearVelocity {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
@@ -907,7 +992,7 @@ void Owner::ExtraDataList_SetWaterCurrentZoneLinearVelocity(const Vec3* v)
     Node_ExtraWaterCurrentZoneData_ctor* node = ExtraDataList_GetExtraData(0xab);
     if (!node)
     {
-        if (v->x == NiPoint3_ZERO_2 && v->y == NiPoint3_ZERO_y && v->z == NiPoint3_ZERO_z)
+        if (v->x == NiPoint3_ZERO && v->y == NiPoint3_ZERO_y && v->z == NiPoint3_ZERO_z)
             return;
         node = new Node_ExtraWaterCurrentZoneData_ctor();
         ExtraDataList_AddExtra(node);
@@ -938,7 +1023,7 @@ extern "C" void ExtraDataList_AddExtra(void* aTarget, void* aValue);
 
 // The default vector the new object is compared against.
 // src: data in the executable
-extern "C" float NiPoint3_ZERO_2;
+extern "C" float NiPoint3_ZERO;
 extern "C" float NiPoint3_ZERO_y;
 extern "C" float NiPoint3_ZERO_z;
 
@@ -960,7 +1045,7 @@ void ExtraDataList_SetWaterCurrentZoneAngularVelocity(void* self, const float* a
 
     if (!obj)
     {
-        if (NiPoint3_ZERO_2 == aVec[0] &&
+        if (NiPoint3_ZERO == aVec[0] &&
             NiPoint3_ZERO_y == aVec[1] &&
             NiPoint3_ZERO_z == aVec[2])
             return;

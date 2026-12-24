@@ -34,14 +34,14 @@ public:
 };
 
 enum MEM_CONTEXT { kCharacterPositionContext = 0x38 };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 extern const hkVector4f g_vectorfConstants_2_m128_f32_0;
 
 class AutoMemContext {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
 private:
     MEM_CONTEXT previous;
@@ -757,7 +757,7 @@ void Actor::AttachWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, BGSE
 }   // namespace ns_Actor_AttachWeapon
 
 // @f4 0x140d8c020
-namespace ns_Actor_ChangeProcessLevel_bool_bool_bool {
+namespace ns_Actor_ChangeProcessLevel_bool {
 // src: PC_PDB_2019 0x140d8c020
 
 // src: PDB 1.10.155 (field layouts, virtual slots and enumerators)
@@ -1200,8 +1200,8 @@ public:
 class TES { public: bool IsCellLoaded(TESObjectCELL* cell, bool); };
 class BGSSaveLoadGame { public: void UnloadForm(TESForm* form, bool); };
 
-extern BSSpinLock ChangeProcessLock_2;         // ChangeProcessLock
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;      // ProcessLists::pinstanceS
+extern BSSpinLock ChangeProcessLock;         // ChangeProcessLock
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;      // ProcessLists::pinstanceS
 extern Actor* TESObjectREFR_pPlayerRefr;
 class PlayerCharacter : public Actor {
 public:
@@ -1210,7 +1210,7 @@ public:
 extern PlayerCharacter* pPlayer_2;
 inline PlayerCharacter* PlayerCharacter::GetSingleton() { return pPlayer_2; }
 extern TES* tes_2;
-extern BGSSaveLoadGame* pSaveLoadGame_2;
+extern BGSSaveLoadGame* pSaveLoadGame;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern const float real_3f800000;
 
@@ -1222,7 +1222,7 @@ inline ActorHandle Actor::GetHandle() {
 
 bool Actor::ChangeProcessLevel(bool& abDeleteMeOut, bool abImmediate, bool abNeedToAdd)
 {
-    SpinLockGuard guard(ChangeProcessLock_2);
+    SpinLockGuard guard(ChangeProcessLock);
     abDeleteMeOut = false;
     if (!pCurrentProcess)
         return false;
@@ -1234,12 +1234,12 @@ bool Actor::ChangeProcessLevel(bool& abDeleteMeOut, bool abImmediate, bool abNee
             if (GetInWrongProcessLevel()) {
                 for (unsigned int i = 0; i < PROCESS_TYPE_COUNT; ++i) {
                     if (i != static_cast<unsigned int>(desired))
-                        BSTSingletonSDMBase_pinstanceS_15->RemoveReference(GetHandle(), static_cast<PROCESS_TYPE>(i));
+                        BSTSingletonSDMBase_pinstanceS_ProcessLists->RemoveReference(GetHandle(), static_cast<PROCESS_TYPE>(i));
                 }
                 SetInWrongProcessLevel(false);
             }
             if (this != TESObjectREFR_pPlayerRefr)
-                BSTSingletonSDMBase_pinstanceS_15->AddReferenceUnique(GetHandle(), desired);
+                BSTSingletonSDMBase_pinstanceS_ProcessLists->AddReferenceUnique(GetHandle(), desired);
         }
         return true;
     }
@@ -1306,7 +1306,7 @@ bool Actor::ChangeProcessLevel(bool& abDeleteMeOut, bool abImmediate, bool abNee
             if (!CheckSummonedActor(true) && pParentCell) {
                 DispelPermanentMagic(true, true, true, true, false);
                 Dispel(false);
-                pSaveLoadGame_2->UnloadForm(this, false);
+                pSaveLoadGame->UnloadForm(this, false);
             }
             abDeleteMeOut = true;
             return false;
@@ -1314,7 +1314,7 @@ bool Actor::ChangeProcessLevel(bool& abDeleteMeOut, bool abImmediate, bool abNee
     }
     return true;
 }
-}   // namespace ns_Actor_ChangeProcessLevel_bool_bool_bool
+}   // namespace ns_Actor_ChangeProcessLevel_bool
 
 // @f4 0x140d8c470
 namespace ns_Actor_ChangeProcessLevel_PROCESS_TYPE {
@@ -1384,8 +1384,8 @@ public:
     void RemoveReference(BSPointerHandle<Actor> handle, PROCESS_TYPE level);
 };
 
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
-extern BSSpinLock ChangeProcessLock_2;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
+extern BSSpinLock ChangeProcessLock;
 
 class ExtraDataList {
 public:
@@ -1591,13 +1591,13 @@ public:
 // src: PC_PDB_2019 0x140d8c470
 bool Actor::ChangeProcessLevel(PROCESS_TYPE newLevel)
 {
-    ChangeProcessLock_2.Lock();
+    ChangeProcessLock.Lock();
     bool changed = false;
     if (newLevel == PROCESS_TYPE_NONE) {
         if (currentProcess) {
             PROCESS_TYPE oldLevel = currentProcess->GetProcessLevel();
             changed = true;
-            BSTSingletonSDMBase_pinstanceS_15->RemoveReference(GetHandle(), oldLevel);
+            BSTSingletonSDMBase_pinstanceS_ProcessLists->RemoveReference(GetHandle(), oldLevel);
             Set3D(0, true);
             delete currentProcess;
             currentProcess = 0;
@@ -1605,7 +1605,7 @@ bool Actor::ChangeProcessLevel(PROCESS_TYPE newLevel)
     } else {
         if (!currentProcess) {
             currentProcess = new AIProcess();
-            BSTSingletonSDMBase_pinstanceS_15->AddReference(GetHandle(), PROCESS_TYPE_LOW);
+            BSTSingletonSDMBase_pinstanceS_ProcessLists->AddReference(GetHandle(), PROCESS_TYPE_LOW);
         }
         PROCESS_TYPE oldLevel = GetCurrentProcessLevel();
         if (oldLevel != newLevel) {
@@ -1639,7 +1639,7 @@ bool Actor::ChangeProcessLevel(PROCESS_TYPE newLevel)
             }
         }
     }
-    ChangeProcessLock_2.Unlock();
+    ChangeProcessLock.Unlock();
     return changed;
 }
 }   // namespace ns_Actor_ChangeProcessLevel_PROCESS_TYPE
@@ -1654,17 +1654,17 @@ namespace InterfaceStrings
 }
 
 class UI;
-extern UI* BSTSingletonSDMBase_pinstanceS_26;            // UI::pinstance
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;            // UI::pinstance
 
 class UI
 {
 public:
-    static UI* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_26; }
+    static UI* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer; }
     bool GetMenuOpen(const BSFixedString& arMenu);
 };
 
 extern const float fBS2HkScaleSC_Actor;    // fBS2HkScale
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 // stand-in for the Bethesda hknpWorld subclass (only the members used here)
 class hknpBSWorld
@@ -1761,12 +1761,12 @@ public:
     bool GetImmobile() const { return (uiFlags >> 9) & 1; }
 };
 
-struct pSaveLoadGame_2_t
+struct pSaveLoadGame_t
 {
     hkUint8 pad000[0x360];
     hkUint32 uiFlags;   // 360
 };
-extern pSaveLoadGame_2_t* pSaveLoadGame_2;
+extern pSaveLoadGame_t* pSaveLoadGame;
 
 // stand-in for NiTFlags<unsigned int, Actor>
 template <class T, class OWNER>
@@ -1840,16 +1840,16 @@ void Actor::SetProcessMe(bool abFlags, bool abStopVoice)
             bhkWorldLock lock(pController->bhkNPCollisionObject_GetWorld(), bhkWorldLock::kWrite);
             pController->SetImmobile(!abFlags || IsImmobileRace());
             hkVector4f velocity;
-            velocity(0) = fBS2HkScaleSC_Actor * NiPoint3_ZERO_2.x;
-            velocity(1) = fBS2HkScaleSC_Actor * NiPoint3_ZERO_2.y;
-            velocity(2) = fBS2HkScaleSC_Actor * NiPoint3_ZERO_2.z;
+            velocity(0) = fBS2HkScaleSC_Actor * NiPoint3_ZERO.x;
+            velocity(1) = fBS2HkScaleSC_Actor * NiPoint3_ZERO.y;
+            velocity(2) = fBS2HkScaleSC_Actor * NiPoint3_ZERO.z;
             velocity(3) = 0.0f;
             pController->SetLinearVelocity(velocity);
             pController->bhkNPCollisionObject_SetAngularVelocity(hkVector4f::getZero());
         }
     }
     if (VirtualSlot140())
-        pCurrentProcess->SetEyeTrackingState(!((pSaveLoadGame_2->uiFlags >> 1) & 1), this);
+        pCurrentProcess->SetEyeTrackingState(!((pSaveLoadGame->uiFlags >> 1) & 1), this);
 }
 }   // namespace ns_Actor_SetProcessMe
 #pragma pop_macro("VSLOT")

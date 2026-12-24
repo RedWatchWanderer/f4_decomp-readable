@@ -188,7 +188,7 @@ public:
   char queryState[0xde - 0x80];
   bool bPickFailed;
 };
-extern VATS *BSTSingletonSDMBase_pinstanceS_57;
+extern VATS *BSTSingletonSDMBase_pinstanceS_VATS;
 extern Actor *TESObjectREFR_pPlayerRefr;
 extern float fHk2BSScaleSC_MagicCaster;
 class BGSImpactData;
@@ -204,7 +204,7 @@ extern bool ActionPoints_IsAttackAction(int aeAction) throw();
 extern void VATS_SetFirstProjectile(VATS *self, void *aspProjectile) throw();
 extern void VATS_SetLastProjectile(VATS *self, void *aspProjectile) throw();
 extern class BGSMaterialType *
-Projectile_GetMaterialAtImpact_Projectile(Projectile *self, class TESObjectREFR *apTargetRef,
+Projectile_GetMaterialAtImpact_hknpCollisionResult(Projectile *self, class TESObjectREFR *apTargetRef,
               class NiPoint3 const &arHitLocation,
               struct hknpCollisionResult const &arResult,
               class NiNode *apClosestBone, int aeDamagedLimb) throw();
@@ -255,12 +255,12 @@ bool MagicCaster::FireProjectile(BGSProjectile *apProjectileBase,
   data.pSpell = pCurrentSpell;
   data.eCastingSource = GetCastingSource();
   data.pParentCell = apShooter ? static_cast<RefEx *>(apShooter)->GetParentCell() : 0;
-  if (apShooter && apShooter == TESObjectREFR_pPlayerRefr && BSTSingletonSDMBase_pinstanceS_57->eMode == 1 &&
+  if (apShooter && apShooter == TESObjectREFR_pPlayerRefr && BSTSingletonSDMBase_pinstanceS_VATS->eMode == 1 &&
       apProjectileBase &&
       (apProjectileBase->GetType() == 0x40000 ||
        apProjectileBase->GetType() == 0x80000)) {
     CommandPtr spcmd;
-    if (VATS_GetCurrentAction(BSTSingletonSDMBase_pinstanceS_57, &spcmd)) {
+    if (VATS_GetCurrentAction(BSTSingletonSDMBase_pinstanceS_VATS, &spcmd)) {
       NiPointer<TESObjectREFR> sptarget;
       BSPointerHandleManagerInterface<
           TESObjectREFR, HandleManager>::GetSmartPointer(spcmd.ptr->hTarget,
@@ -290,22 +290,22 @@ bool MagicCaster::FireProjectile(BGSProjectile *apProjectileBase,
   BSPointerHandleManagerInterface<Projectile, HandleManager>::GetSmartPointer(
       hproj, spprojectile);
   CommandPtr spvatsCommand;
-  if (BSTSingletonSDMBase_pinstanceS_57->eMode == 1) {
-    Actor *attacker = BSTSingletonSDMBase_pinstanceS_57->spVATSAttacker;
+  if (BSTSingletonSDMBase_pinstanceS_VATS->eMode == 1) {
+    Actor *attacker = BSTSingletonSDMBase_pinstanceS_VATS->spVATSAttacker;
     if (GetCasterActor() == attacker)
-      VATS_GetCurrentAction(BSTSingletonSDMBase_pinstanceS_57, &spvatsCommand);
+      VATS_GetCurrentAction(BSTSingletonSDMBase_pinstanceS_VATS, &spvatsCommand);
     if (spvatsCommand.ptr && spvatsCommand.ptr->ucFireShots &&
         ActionPoints_IsAttackAction(spvatsCommand.ptr->eAction) &&
-        !BSTSingletonSDMBase_pinstanceS_57->spFirstProjectile) {
-      VATS_SetFirstProjectile(BSTSingletonSDMBase_pinstanceS_57, &spprojectile);
+        !BSTSingletonSDMBase_pinstanceS_VATS->spFirstProjectile) {
+      VATS_SetFirstProjectile(BSTSingletonSDMBase_pinstanceS_VATS, &spprojectile);
       spvatsCommand.ptr->ShotFired();
       if (!spvatsCommand.ptr->ucFireShots)
-        VATS_SetLastProjectile(BSTSingletonSDMBase_pinstanceS_57, &spprojectile);
+        VATS_SetLastProjectile(BSTSingletonSDMBase_pinstanceS_VATS, &spprojectile);
     }
   }
   if (spprojectile.ptr && spprojectile.ptr->IsMine() && apPickData &&
       !apPickData->bPickFailed) {
-    BGSMaterialType *material = Projectile_GetMaterialAtImpact_Projectile(spprojectile.ptr, 0, arOrigin,
+    BGSMaterialType *material = Projectile_GetMaterialAtImpact_hknpCollisionResult(spprojectile.ptr, 0, arOrigin,
                                               apPickData->npResult, 0, -1);
     unsigned id = material ? material->materialID : 0;
     const hkVector4f &normal = apPickData->npResult.normal;

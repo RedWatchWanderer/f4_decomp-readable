@@ -4,7 +4,7 @@
 #include "havok_base.h"
 
 // @f4 0x14150e680
-namespace ns_hkcdGsk_rayCast_hkcdGsk {
+namespace ns_hkcdGsk_rayCast_hkFourTransposedPointsf {
 class hkcdVertex : public hkVector4f
 {};
 
@@ -70,4 +70,4 @@ bool hkcdGsk::rayCast(const hkFourTransposedPointsf* points, int numVertices, co
     const hkcdGsk_Vector4Shape shape = { vertices.begin(), numVertices };
     return hkcdGskBase::castRay(&shape, input, output.m_fraction, output.m_normal);
 }
-}   // namespace ns_hkcdGsk_rayCast_hkcdGsk
+}   // namespace ns_hkcdGsk_rayCast_hkFourTransposedPointsf

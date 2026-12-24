@@ -268,7 +268,7 @@ void BSLookIKNote_CopyMembers(Object* apThis, Arg1* apArg1)
 }   // namespace ns_BSLookIKNote_CopyMembers
 
 // @f4 0x141c48f10
-namespace ns_BSLookIKNote_ctor_float_float_BSLookIKNote_LOOKIK_STATE {
+namespace ns_BSLookIKNote_ctor_LOOKIK_STATE {
 struct Object;
 
 struct Object
@@ -294,7 +294,7 @@ Object* BSLookIKNote_ctor(Object* apThis, float afArg1, float afArg2, unsigned i
 	apThis->u1c = (unsigned int)auiArg3;
 	return apThis;
 }
-}   // namespace ns_BSLookIKNote_ctor_float_float_BSLookIKNote_LOOKIK_STATE
+}   // namespace ns_BSLookIKNote_ctor_LOOKIK_STATE
 
 // @f4 0x141c48f80
 namespace ns_BSLookIKNote_ctor_float {
@@ -334,7 +334,7 @@ BSLookIKNote::BSLookIKNote(float duration)
 }   // namespace ns_BSLookIKNote_ctor_float
 
 // @f4 0x141c48fd0
-namespace ns_BSLookIKNote_ctor_void {
+namespace ns_BSLookIKNote_ctor {
 class NiObject
 {
 protected:
@@ -372,7 +372,7 @@ public:
 BSLookIKNote::BSLookIKNote() : BSAnimNote(ANT_LOOKIK), fGain(0.0f), eState(LOOKIK_STATE_0)
 {
 }
-}   // namespace ns_BSLookIKNote_ctor_void
+}   // namespace ns_BSLookIKNote_ctor
 
 // @f4 0x141c49150
 namespace ns_CreateNS_BSLookIKNote_Create {

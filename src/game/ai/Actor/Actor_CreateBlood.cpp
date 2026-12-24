@@ -113,7 +113,7 @@ inline XMMATRIX XMMatrixRotationZ(float angle)
 extern const __m128 DirectX_g_XMInfinity;
 extern unsigned int S42_Actor;
 extern unsigned __int64 customDecalCollision_Actor;
-extern unsigned __int64 customDecalCollision_Actor_2;
+extern unsigned __int64 customDecalCollision_Actor_Actor_CreateBlood;
 
 #include "NiPoint3A.h"
 #include "NiMatrix3.h"
@@ -244,8 +244,8 @@ namespace BGSBodyPartDefs { enum LIMB_ENUM { LIMB_NONE = -1 }; }
 
 // The thread's memory context, set for the duration of a scope.
 // Q14: accessors of the thread's memory context, kept for the compiled form.
-inline uint32_t GetMemContext() { return etMemContextS_2; }
-inline void SetMemContext(uint32_t auiContext) { etMemContextS_2 = auiContext; }
+inline uint32_t GetMemContext() { return etMemContextS; }
+inline void SetMemContext(uint32_t auiContext) { etMemContextS = auiContext; }
 
 class AutoMemContext
 {
@@ -1137,7 +1137,7 @@ public:
     void AddDecal(DECAL_CREATION_DATA& arData, bool abForce, BGSDecalGroup* apGroup);
 };
 
-extern BGSDecalManager* BSTSingletonSDMBase_pinstanceS_48;   // the decal manager
+extern BGSDecalManager* BSTSingletonSDMBase_pinstanceS_BGSDecalManager;   // the decal manager
 
 class BSTempEffectParticle
 {
@@ -1152,7 +1152,7 @@ struct BloodDecalCounter
     uint32_t unk050;
     unsigned int uiCount;   // 0x54
 };
-extern BloodDecalCounter* BSTSingletonSDMBase_pinstanceS_75;
+extern BloodDecalCounter* BSTSingletonSDMBase_pinstanceS_CombatManager;
 extern unsigned int iMaxHiPerfCombatCount_uValue_str;   // the blood decal limit
 extern unsigned int Main_iSceneIsComplex;   // the blood decal limit is on
 
@@ -1200,7 +1200,7 @@ void Actor::CreateBlood(float, const HitData& arHitData)
 
     if (Main_iSceneIsComplex)
     {
-        if (BSTSingletonSDMBase_pinstanceS_75->uiCount <= iMaxHiPerfCombatCount_uValue_str || this == GetPlayerRefr() || !spattacker || spattacker == GetPlayerRefr())
+        if (BSTSingletonSDMBase_pinstanceS_CombatManager->uiCount <= iMaxHiPerfCombatCount_uValue_str || this == GetPlayerRefr() || !spattacker || spattacker == GetPlayerRefr())
         {
             float distance = bloodvector.Length();
             if (distance > fMaxDistance)
@@ -1370,12 +1370,12 @@ void Actor::CreateBlood(float, const HitData& arHitData)
     if ((S42_Actor & 2) == 0)
     {
         S42_Actor |= 2;
-        customDecalCollision_Actor_2 = DecalCaster::GenerateDecalLayerCollisions(DecalCaster::CUSTOM_PICK_DEFAULT, false);
+        customDecalCollision_Actor_Actor_CreateBlood = DecalCaster::GenerateDecalLayerCollisions(DecalCaster::CUSTOM_PICK_DEFAULT, false);
     }
     bhkPickData pd(CFilter(0x60000), bloodorigin, to);
     hknpAllHitsCollector collector;
     pd.pnpCollector = &collector;
-    pd.CustomCollideLayers = customDecalCollision_Actor_2;
+    pd.CustomCollideLayers = customDecalCollision_Actor_Actor_CreateBlood;
     pd.eCollectorType = bhkPickData::COLLECTOR_ALL_HITS;
     pWorld->PickObject(pd);
 
@@ -1434,7 +1434,7 @@ void Actor::CreateBlood(float, const HitData& arHitData)
         if (!pCell || !pCell->IsInterior())
             pCell = tes->GetCellForPoint(contactPoint);
         data.pParentCell = pCell;
-        BSTSingletonSDMBase_pinstanceS_48->AddDecal(data, false, 0);
+        BSTSingletonSDMBase_pinstanceS_BGSDecalManager->AddDecal(data, false, 0);
         bPlaced = true;
     }
 }

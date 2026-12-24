@@ -137,12 +137,12 @@ void * hknpGroupCollisionFilter::operator new(unsigned __int64, void * arg1)
 }   // namespace ns_hknpGroupCollisionFilterBase_operator_new
 
 // @f4 0x141e063a0
-namespace ns_hknpGroupCollisionFilter_operator_new_u_int64_void {
-void* hknpGroupCollisionFilter_operator_new_u_int64_void(__int64, void* p)
+namespace ns_hknpGroupCollisionFilter_operator_new_hknpGroupCollisionFilterReflection {
+void* hknpGroupCollisionFilter_operator_new_hknpGroupCollisionFilterReflection(__int64, void* p)
 {
     return p;
 }
-}   // namespace ns_hknpGroupCollisionFilter_operator_new_u_int64_void
+}   // namespace ns_hknpGroupCollisionFilter_operator_new_hknpGroupCollisionFilterReflection
 
 // @f4 0x142b10d40
 namespace ns_init_hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516Class {
@@ -166,8 +166,8 @@ extern void (*hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig555
 extern void (*hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516TypeInfo_m_cleanupLoadedObjectFu)();
 extern void* hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516TypeInfo_m_vtable;
 extern unsigned __int64 hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516TypeInfo_m_size;
-extern char string_2256[];
-extern char string_2257[];
+extern char str_hknpGroupCollisionFilterBasehknpGroupCol[];
+extern char str_hknpGroupCollisionFilterBasehknpGroupCol_2[];
 void* getVtablehknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516();
 void finishLoadedObjecthknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516();
 void cleanupLoadedObjecthknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516();
@@ -175,8 +175,8 @@ void cleanupLoadedObjecthknpGroupCollisionFilterBasehknpGroupCollisionFilterType
 void init_hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516TypeInfo()
 {
 	void* pResult = getVtablehknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516();
-	hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516TypeInfo = string_2256;
-	hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516TypeInfo_m_scopedName = string_2257;
+	hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516TypeInfo = str_hknpGroupCollisionFilterBasehknpGroupCol;
+	hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516TypeInfo_m_scopedName = str_hknpGroupCollisionFilterBasehknpGroupCol_2;
 	hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516TypeInfo_m_finishLoadedObjectFun = finishLoadedObjecthknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516;
 	hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516TypeInfo_m_cleanupLoadedObjectFu = cleanupLoadedObjecthknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516;
 	hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516TypeInfo_m_vtable = pResult;
@@ -205,8 +205,8 @@ extern void (*hknpGroupCollisionFilterTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hknpGroupCollisionFilterTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hknpGroupCollisionFilterTypeInfo_m_vtable;
 extern unsigned __int64 hknpGroupCollisionFilterTypeInfo_m_size;
-extern char string_2254[];
-extern char string_2255[];
+extern char str_hknpGroupCollisionFilter[];
+extern char str_hknpGroupCollisionFilter_2[];
 void* getVtablehknpGroupCollisionFilter();
 void finishLoadedObjecthknpGroupCollisionFilter();
 void cleanupLoadedObjecthknpGroupCollisionFilter();
@@ -214,8 +214,8 @@ void cleanupLoadedObjecthknpGroupCollisionFilter();
 void init_hknpGroupCollisionFilterTypeInfo()
 {
 	void* pResult = getVtablehknpGroupCollisionFilter();
-	hknpGroupCollisionFilterTypeInfo = string_2254;
-	hknpGroupCollisionFilterTypeInfo_m_scopedName = string_2255;
+	hknpGroupCollisionFilterTypeInfo = str_hknpGroupCollisionFilter;
+	hknpGroupCollisionFilterTypeInfo_m_scopedName = str_hknpGroupCollisionFilter_2;
 	hknpGroupCollisionFilterTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthknpGroupCollisionFilter;
 	hknpGroupCollisionFilterTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpGroupCollisionFilter;
 	hknpGroupCollisionFilterTypeInfo_m_vtable = pResult;

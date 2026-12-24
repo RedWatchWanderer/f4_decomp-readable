@@ -63,14 +63,14 @@ struct WriteStackLambda
 };
 
 // vftable of the _Func_impl holding the lambda
-extern const void* const std_Func_impl_vftable_126[];
+extern const void* const std_Func_impl_vftable_lambda_d82ec403[];
 
 // the _Func_impl holding the lambda
 class __declspec(novtable) WriteStackLambdaImpl : public ExtraDataFunctionImplBase
 {
 public:
     WriteStackLambdaImpl(WriteStackLambda& arLambda, const BSTThreadScrapSTLAllocator<void>& arAllocator)
-        : ExtraDataFunctionImplBase(std_Func_impl_vftable_126), kLambda(arLambda), kAllocator(arAllocator)
+        : ExtraDataFunctionImplBase(std_Func_impl_vftable_lambda_d82ec403), kLambda(arLambda), kAllocator(arAllocator)
     {
     }
 

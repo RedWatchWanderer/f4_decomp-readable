@@ -154,8 +154,8 @@ struct CrippledSlotVisitor {
 static __declspec(thread) const BGSEquipSlot *pSlotCurrentlyBeingReplaced;
 extern PlayerCharacter *TESObjectREFR_pPlayerRefr;
 extern PlayerCharacter *pPlayer_2;
-extern Setting sCantEquipAttackCondition_2;
-extern Setting sCantUnequipGeneric_2;
+extern Setting sCantEquipAttackCondition;
+extern Setting sCantUnequipGeneric;
 
 // The slot walk receives two closures by reference. Only the second captures state.
 extern void BGSEquipSlot_ForEachBaseSlot_lambda_b46c7991_lambda_5a997000(const BGSEquipSlot *apSlot, const EmptySlotVisitor &arFirst,
@@ -228,7 +228,7 @@ bool ActorEquipManager::Equip(Actor *apEquipper, SpellItem *apEquipItem,
     if (bcrippled) {
       ballowEquip = false;
       if (apEquipper == TESObjectREFR_pPlayerRefr)
-        SendHUDMessage_ShowHUDMessage(sCantEquipAttackCondition_2.uValue.str, 0, true, true);
+        SendHUDMessage_ShowHUDMessage(sCantEquipAttackCondition.uValue.str, 0, true, true);
     }
   }
   if (ballowEquip && slot && process && !arParams.bForceEquip) {
@@ -237,7 +237,7 @@ bool ActorEquipManager::Equip(Actor *apEquipper, SpellItem *apEquipItem,
     CanUnequipVisitor canUnequip = {ballowEquip, apEquipper};
     itemsToUnequipA.ForEach(canUnequip);
     if (!ballowEquip && apEquipper == TESObjectREFR_pPlayerRefr)
-      SendHUDMessage_ShowHUDMessage(sCantUnequipGeneric_2.uValue.str, 0, true, true);
+      SendHUDMessage_ShowHUDMessage(sCantUnequipGeneric.uValue.str, 0, true, true);
   }
   if (ballowEquip) {
     BGSEquipIndex equipIndex;

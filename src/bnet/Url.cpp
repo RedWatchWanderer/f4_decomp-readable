@@ -55,11 +55,11 @@ struct Object
 	unsigned char ufc1;
 };
 
-void bnet_impl_detail_FixedString_ctor_21();
+void bnet_impl_detail_FixedString_ctor_4000_0();
 
-Object* bnet_Url_ctor_bnet_Url(Object* apThis, Arg1* apArg1)
+Object* bnet_Url_ctor(Object* apThis, Arg1* apArg1)
 {
-	bnet_impl_detail_FixedString_ctor_21();
+	bnet_impl_detail_FixedString_ctor_4000_0();
 	apThis->ufc0 = (unsigned char)apArg1->ufc0;
 	apThis->ufc1 = (unsigned char)apArg1->ufc1;
 	return apThis;
@@ -136,7 +136,7 @@ struct TextBuffer
 };
 
 struct Body;
-void bnet_impl_detail_FixedString_Append_61(Body* a_object);
+void bnet_impl_detail_FixedString_Append_char_4000_0(Body* a_object);
 
 struct Body
 {
@@ -144,7 +144,7 @@ struct Body
     {
         m_buffer[0] = 0;
         m_data.Clear();
-        bnet_impl_detail_FixedString_Append_61(this);
+        bnet_impl_detail_FixedString_Append_char_4000_0(this);
     }
 
     TextBuffer m_data;
@@ -170,7 +170,7 @@ Object::Object()
 }   // namespace ns_bnet_Url_ctor_char
 
 // @f4 0x1426842c0
-namespace ns_bnet_Url_ctor_char_bnet_QuerySeparator {
+namespace ns_bnet_Url_ctor_QuerySeparator {
 struct DynFixedString
 {
     std::vector<char> m_heap;
@@ -183,28 +183,28 @@ struct DynFixedString
     {
         m_buf[0] = '\0';
         m_heap.clear();
-        bnet_impl_detail_FixedString_Append_61(this, text);
+        bnet_impl_detail_FixedString_Append_char_4000_0(this, text);
     }
 
-    static void bnet_impl_detail_FixedString_Append_61(DynFixedString* str, const char* text);
+    static void bnet_impl_detail_FixedString_Append_char_4000_0(DynFixedString* str, const char* text);
 };
 
-struct bnet_Url_ctor_char_bnet_QuerySeparator
+struct bnet_Url_ctor_QuerySeparator
 {
     DynFixedString m_str;
     uint8_t m_unkFC0;
     uint8_t m_unkFC1;
 
-    bnet_Url_ctor_char_bnet_QuerySeparator(const char* text, uint8_t flag);
+    bnet_Url_ctor_QuerySeparator(const char* text, uint8_t flag);
 };
 
-bnet_Url_ctor_char_bnet_QuerySeparator::bnet_Url_ctor_char_bnet_QuerySeparator(const char* text, uint8_t flag)
+bnet_Url_ctor_QuerySeparator::bnet_Url_ctor_QuerySeparator(const char* text, uint8_t flag)
     : m_str(text)
     , m_unkFC0(0)
     , m_unkFC1(flag)
 {
 }
-}   // namespace ns_bnet_Url_ctor_char_bnet_QuerySeparator
+}   // namespace ns_bnet_Url_ctor_QuerySeparator
 
 // @f4 0x142684500
 namespace ns_bnet_Url_operator_assign {
@@ -281,7 +281,7 @@ struct FixedText
     }
 };
 
-void bnet_impl_detail_FixedString_Append_62(FixedText* text, const char* input, size_t length);
+void bnet_impl_detail_FixedString_Append_4000_0_uint64(FixedText* text, const char* input, size_t length);
 
 FixedText* bnet_Url_operator_assign(FixedText* destination, const FixedText& source)
 {
@@ -289,7 +289,7 @@ FixedText* bnet_Url_operator_assign(FixedText* destination, const FixedText& sou
     destination->inlineText[0] = '\0';
     destination->heapEnd = destination->heapBegin;
 
-    bnet_impl_detail_FixedString_Append_62(destination, source.Data(), source.length);
+    bnet_impl_detail_FixedString_Append_4000_0_uint64(destination, source.Data(), source.length);
     destination->truncated = source.truncated;
     destination->formatError = source.formatError;
     return destination;
@@ -298,11 +298,11 @@ FixedText* bnet_Url_operator_assign(FixedText* destination, const FixedText& sou
 
 // @f4 0x1426847d0
 namespace ns_bnet_Url_AppendKey {
-uint64_t bnet_impl_detail_FixedString_Append_62(uint64_t, uint64_t, uint32_t);
-uint64_t bnet_impl_detail_FixedString_Append_61(uint64_t, uint64_t);
+uint64_t bnet_impl_detail_FixedString_Append_4000_0_uint64(uint64_t, uint64_t, uint32_t);
+uint64_t bnet_impl_detail_FixedString_Append_char_4000_0(uint64_t, uint64_t);
 
-extern unsigned char string_13[];
-extern unsigned char string_321[];
+extern unsigned char str_empty_8[];
+extern unsigned char str_empty_23[];
 
 uint8_t bnet_Url_AppendKey(uint64_t arg1, uint64_t arg2)
 {
@@ -315,13 +315,13 @@ uint8_t bnet_Url_AppendKey(uint64_t arg1, uint64_t arg2)
                 const uint64_t value351 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
                 *reinterpret_cast<uint8_t*>(arg1 + 0xfc0) = 1;
                 if (!(value351 <= 0)) {
-                    const uint64_t callResult711 = bnet_impl_detail_FixedString_Append_62(arg1, reinterpret_cast<uintptr_t>(string_321), 1);
+                    const uint64_t callResult711 = bnet_impl_detail_FixedString_Append_4000_0_uint64(arg1, reinterpret_cast<uintptr_t>(str_empty_23), 1);
                 }
             } else {
-                const uint64_t callResult711 = bnet_impl_detail_FixedString_Append_62(arg1, arg1 + 0xfc1, 1);
+                const uint64_t callResult711 = bnet_impl_detail_FixedString_Append_4000_0_uint64(arg1, arg1 + 0xfc1, 1);
             }
-            bnet_impl_detail_FixedString_Append_61(arg1, arg2);
-            bnet_impl_detail_FixedString_Append_62(arg1, reinterpret_cast<uintptr_t>(string_13), 1);
+            bnet_impl_detail_FixedString_Append_char_4000_0(arg1, arg2);
+            bnet_impl_detail_FixedString_Append_4000_0_uint64(arg1, reinterpret_cast<uintptr_t>(str_empty_8), 1);
             result = 1;
         } else {
             result = 0;
@@ -336,7 +336,7 @@ uint8_t bnet_Url_AppendKey(uint64_t arg1, uint64_t arg2)
 // @f4 0x142684860
 namespace ns_bnet_Url_AppendPath {
 // src: reasoned name. Appends one percent-encoded path segment to a URL being built in a fixed-capacity string:
-// adds the '/' separator unless the URL already ends with one, then encodes the segment (callee bnet_impl_StringUtil_PercentEncode
+// adds the '/' separator unless the URL already ends with one, then encodes the segment (callee bnet_impl_StringUtil_PercentEncode_4000_0
 // escapes every character that is not URL-unreserved). Does nothing once the string has overflowed or for an
 // empty segment.
 
@@ -358,7 +358,7 @@ public:
     bool bOverflow;                 // +FC0
 };
 
-void bnet_impl_StringUtil_PercentEncode(const char* str, DynFixedString* url);   // append str URL-encoded
+void bnet_impl_StringUtil_PercentEncode_4000_0(const char* str, DynFixedString* url);   // append str URL-encoded
 
 void AppendUrlPathSegment(DynFixedString* url, const char* segment)
 {
@@ -367,34 +367,34 @@ void AppendUrlPathSegment(DynFixedString* url, const char* segment)
         if (!length || url->Back() != '/') {
             url->Append("/", 1);
         }
-        bnet_impl_StringUtil_PercentEncode(segment, url);
+        bnet_impl_StringUtil_PercentEncode_4000_0(segment, url);
     }
 }
 }   // namespace ns_bnet_Url_AppendPath
 
 // @f4 0x1426848d0
-namespace ns_bnet_Url_AppendQuery_char_char {
-void bnet_impl_StringUtil_PercentEncode(void*, void*);
+namespace ns_bnet_Url_AppendQuery {
+void bnet_impl_StringUtil_PercentEncode_4000_0(void*, void*);
 uint8_t bnet_Url_AppendKey();
 
-void bnet_Url_AppendQuery_char_char(void* object, void*, void* object2)
+void bnet_Url_AppendQuery(void* object, void*, void* object2)
 {
     if (object2 != 0) {
         if (bnet_Url_AppendKey() != 0) {
-            bnet_impl_StringUtil_PercentEncode(object2, object);
+            bnet_impl_StringUtil_PercentEncode_4000_0(object2, object);
         }
     }
 }
-}   // namespace ns_bnet_Url_AppendQuery_char_char
+}   // namespace ns_bnet_Url_AppendQuery
 
 // @f4 0x142684910
-namespace ns_bnet_Url_AppendQuery_char_bnet_QueryArray {
+namespace ns_bnet_Url_AppendQuery_QueryArray {
 // permuter: matched under flags: /O2 /GS- /MD /EHsc /GR
 
-extern void bnet_impl_detail_FixedString_Append_62(uint64_t, int64_t, uint64_t);
+extern void bnet_impl_detail_FixedString_Append_4000_0_uint64(uint64_t, int64_t, uint64_t);
 extern int8_t bnet_Url_AppendKey(void);
 
-void bnet_Url_AppendQuery_char_bnet_QueryArray(uint64_t url, uint64_t key, uint64_t* query) {
+void bnet_Url_AppendQuery_QueryArray(uint64_t url, uint64_t key, uint64_t* query) {
     if (bnet_Url_AppendKey()) {
         uint64_t length = query[3];
         uint64_t value;
@@ -404,7 +404,7 @@ void bnet_Url_AppendQuery_char_bnet_QueryArray(uint64_t url, uint64_t key, uint6
         } else {
             value = (uint64_t)((char*)query + 0x20);
         }
-        bnet_impl_detail_FixedString_Append_62(url, value, length);
+        bnet_impl_detail_FixedString_Append_4000_0_uint64(url, value, length);
     }
 }
-}   // namespace ns_bnet_Url_AppendQuery_char_bnet_QueryArray
+}   // namespace ns_bnet_Url_AppendQuery_QueryArray

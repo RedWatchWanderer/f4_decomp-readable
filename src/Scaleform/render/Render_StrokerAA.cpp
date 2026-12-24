@@ -109,7 +109,7 @@ InputState* Scaleform_Render_StrokerAA_WidthsType_ctor(InputState* state)
 }   // namespace ns_Scaleform_Render_StrokerAA_WidthsType_ctor
 
 // @f4 0x1423899d0
-namespace ns_Scaleform_Render_ArrayPaged_operator_index_Render_StrokerAA {
+namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokerAA_TriangleType_16_Render_StrokerAA {
 // One 12-byte entry.  src: reasoned name
 struct Entry {
     char unknown000[0xc];
@@ -120,18 +120,18 @@ struct PagedArray {
     char unknown000[0x20];
     Entry** pages;
 
-    Entry* Scaleform_Render_ArrayPaged_operator_index_Render_StrokerAA(uint64_t index) const;
+    Entry* Scaleform_Render_ArrayPaged_operator_index_StrokerAA_TriangleType_16_Render_StrokerAA(uint64_t index) const;
 };
 
 // The entry at the index.
-Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Render_StrokerAA(uint64_t index) const
+Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_StrokerAA_TriangleType_16_Render_StrokerAA(uint64_t index) const
 {
     return &pages[index >> 4][index & 15];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Render_StrokerAA
+}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokerAA_TriangleType_16_Render_StrokerAA
 
 // @f4 0x1423899f0
-namespace ns_Scaleform_Render_ArrayPaged_operator_index_Render_StrokerAA_2 {
+namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokerAA_TriangleType_16_Render_StrokerAA_2 {
 // One 12-byte entry.  src: reasoned name
 struct Entry {
     char unknown000[0xc];
@@ -142,18 +142,18 @@ struct PagedArray {
     char unknown000[0x20];
     Entry** pages;
 
-    Entry* Scaleform_Render_ArrayPaged_operator_index_Render_StrokerAA_2(uint64_t index) const;
+    Entry* Scaleform_Render_ArrayPaged_operator_index_StrokerAA_TriangleType_16_Render_StrokerAA_2(uint64_t index) const;
 };
 
 // The entry at the index.
-Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Render_StrokerAA_2(uint64_t index) const
+Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_StrokerAA_TriangleType_16_Render_StrokerAA_2(uint64_t index) const
 {
     return &pages[index >> 4][index & 15];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Render_StrokerAA_2
+}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokerAA_TriangleType_16_Render_StrokerAA_2
 
 // @f4 0x142389a10
-namespace ns_Scaleform_Render_ArrayPaged_operator_index_Render_StrokerAA_3 {
+namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokerAA_VertexType_16_Render_StrokerAA {
 // One 12-byte entry.  src: reasoned name
 struct Entry {
     char unknown000[0xc];
@@ -164,18 +164,18 @@ struct PagedArray {
     char unknown000[0x20];
     Entry** pages;
 
-    Entry* Scaleform_Render_ArrayPaged_operator_index_Render_StrokerAA_3(uint64_t index) const;
+    Entry* Scaleform_Render_ArrayPaged_operator_index_StrokerAA_VertexType_16_Render_StrokerAA(uint64_t index) const;
 };
 
 // The entry at the index.
-Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Render_StrokerAA_3(uint64_t index) const
+Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_StrokerAA_VertexType_16_Render_StrokerAA(uint64_t index) const
 {
     return &pages[index >> 4][index & 15];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Render_StrokerAA_3
+}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokerAA_VertexType_16_Render_StrokerAA
 
 // @f4 0x142389a30
-namespace ns_Scaleform_Render_ArrayPaged_operator_index_Render_StrokerAA_4 {
+namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokerAA_VertexType_16_Render_StrokerAA_2 {
 // One 12-byte entry.  src: reasoned name
 struct Entry {
     char unknown000[0xc];
@@ -186,15 +186,15 @@ struct PagedArray {
     char unknown000[0x20];
     Entry** pages;
 
-    Entry* Scaleform_Render_ArrayPaged_operator_index_Render_StrokerAA_4(uint64_t index) const;
+    Entry* Scaleform_Render_ArrayPaged_operator_index_StrokerAA_VertexType_16_Render_StrokerAA_2(uint64_t index) const;
 };
 
 // The entry at the index.
-Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Render_StrokerAA_4(uint64_t index) const
+Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_StrokerAA_VertexType_16_Render_StrokerAA_2(uint64_t index) const
 {
     return &pages[index >> 4][index & 15];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Render_StrokerAA_4
+}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokerAA_VertexType_16_Render_StrokerAA_2
 
 // @f4 0x142389a50
 namespace ns_Scaleform_Render_StrokerAA_scalar_deleting_dtor {
@@ -211,7 +211,7 @@ void** Scaleform_Render_StrokerAA_scalar_deleting_dtor(void** apThis, unsigned i
 }   // namespace ns_Scaleform_Render_StrokerAA_scalar_deleting_dtor
 
 // @f4 0x142389a80
-namespace ns_Scaleform_Render_StrokerAA_AddVertex_float_float {
+namespace ns_Scaleform_Render_StrokerAA_AddVertex {
 // Applies the point to the owner's sub-object.  src: reasoned name
 extern "C" void Scaleform_Render_StrokePath_AddVertex(void* aSub, float* aPoint);
 
@@ -223,7 +223,7 @@ struct Self
 
 // Builds the point and applies it.
 // src: reasoned name
-void Scaleform_Render_StrokerAA_AddVertex_float_float(Self* self, float a2, float a3)
+void Scaleform_Render_StrokerAA_AddVertex(Self* self, float a2, float a3)
 {
     float point[3];
     point[0] = a2;
@@ -231,7 +231,7 @@ void Scaleform_Render_StrokerAA_AddVertex_float_float(Self* self, float a2, floa
     point[2] = 0.0f;
     Scaleform_Render_StrokePath_AddVertex((char*)self + 0x40, point);
 }
-}   // namespace ns_Scaleform_Render_StrokerAA_AddVertex_float_float
+}   // namespace ns_Scaleform_Render_StrokerAA_AddVertex
 
 // @f4 0x142389ab0
 namespace ns_Scaleform_Render_StrokerAA_Clear {
@@ -1683,28 +1683,28 @@ int Scaleform_Render_StrokerAA_GetMeshVertexCount(const Record* record)
 }   // namespace ns_Scaleform_Render_StrokerAA_GetMeshVertexCount
 
 // @f4 0x14238a630
-namespace ns_Scaleform_Render_ArrayPaged_GetSize_Render_StrokerAA {
+namespace ns_Scaleform_Render_ArrayPaged_GetSize_StrokerAA_TriangleType {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
 };
 
-void* Scaleform_Render_ArrayPaged_GetSize_Render_StrokerAA(UnkObject* self) {
+void* Scaleform_Render_ArrayPaged_GetSize_StrokerAA_TriangleType(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_Render_StrokerAA
+}   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_StrokerAA_TriangleType
 
 // @f4 0x14238a640
-namespace ns_Scaleform_Render_ArrayPaged_GetSize_Render_StrokerAA_2 {
+namespace ns_Scaleform_Render_ArrayPaged_GetSize_StrokerAA_VertexType {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
 };
 
-void* Scaleform_Render_ArrayPaged_GetSize_Render_StrokerAA_2(UnkObject* self) {
+void* Scaleform_Render_ArrayPaged_GetSize_StrokerAA_VertexType(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_Render_StrokerAA_2
+}   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_StrokerAA_VertexType
 
 // @f4 0x14238a650
 namespace ns_Scaleform_Render_StrokerAA_GetTrianglesI16 {
@@ -1968,7 +1968,7 @@ bool StrokerAA::MitersIntersect(float ax, float ay, float bx, float by,
 }   // namespace ns_Scaleform_Render_StrokerAA_MitersIntersect
 
 // @f4 0x14238aab0
-namespace ns_Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_StrokerAA_TriangleType {
+namespace ns_Scaleform_Render_ArrayPaged_PushBack_StrokerAA_TriangleType {
 struct Element
 {
     uint32_t unknown000;
@@ -1985,14 +1985,14 @@ struct Container
     Element** blocks;
 };
 
-void Scaleform_Render_ArrayPaged_allocPage_Render_StrokerAA(Container* container, uint64_t index);
+void Scaleform_Render_ArrayPaged_allocPage_StrokerAA_TriangleType(Container* container, uint64_t index);
 
-void Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_StrokerAA_TriangleType(Container* container, Element* source)
+void Scaleform_Render_ArrayPaged_PushBack_StrokerAA_TriangleType(Container* container, Element* source)
 {
     uint64_t index = container->count >> 4;
     if (index >= container->capacity)
     {
-        Scaleform_Render_ArrayPaged_allocPage_Render_StrokerAA(container, index);
+        Scaleform_Render_ArrayPaged_allocPage_StrokerAA_TriangleType(container, index);
     }
     uint32_t slot = (uint32_t)container->count & 0xf;
     Element* block = container->blocks[index];
@@ -2002,10 +2002,10 @@ void Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_StrokerAA_TriangleTyp
     dest->unknown008 = source->unknown008;
     ++container->count;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_StrokerAA_TriangleType
+}   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_StrokerAA_TriangleType
 
 // @f4 0x14238ab20
-namespace ns_Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_StrokerAA_VertexType {
+namespace ns_Scaleform_Render_ArrayPaged_PushBack_StrokerAA_VertexType {
 struct Element
 {
     uint32_t unknown000;
@@ -2022,14 +2022,14 @@ struct Container
     Element** blocks;
 };
 
-void Scaleform_Render_ArrayPaged_allocPage_Render_StrokerAA_2(Container* container, uint64_t index);
+void Scaleform_Render_ArrayPaged_allocPage_StrokerAA_VertexType(Container* container, uint64_t index);
 
-void Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_StrokerAA_VertexType(Container* container, Element* source)
+void Scaleform_Render_ArrayPaged_PushBack_StrokerAA_VertexType(Container* container, Element* source)
 {
     uint64_t index = container->count >> 4;
     if (index >= container->capacity)
     {
-        Scaleform_Render_ArrayPaged_allocPage_Render_StrokerAA_2(container, index);
+        Scaleform_Render_ArrayPaged_allocPage_StrokerAA_VertexType(container, index);
     }
     uint32_t slot = (uint32_t)container->count & 0xf;
     Element* block = container->blocks[index];
@@ -2039,7 +2039,7 @@ void Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_StrokerAA_VertexType(
     dest->unknown008 = source->unknown008;
     ++container->count;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_StrokerAA_VertexType
+}   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_StrokerAA_VertexType
 
 // @f4 0x14238ab90
 namespace ns_Scaleform_Render_StrokerAA_SetToleranceParam {
@@ -2345,7 +2345,7 @@ struct Object
     Table   table;   // +0x90
 };
 
-extern "C" void Scaleform_Render_ArrayPaged_allocPage_Render_StrokerAA(Table* table, uint64_t index);
+extern "C" void Scaleform_Render_ArrayPaged_allocPage_StrokerAA_TriangleType(Table* table, uint64_t index);
 
 // Appends one 12-byte record to the chunked store.  src: reasoned name
 void Scaleform_Render_StrokerAA_addTriangle(Object* self, uint32_t a2, uint32_t a3, uint32_t a4)
@@ -2354,7 +2354,7 @@ void Scaleform_Render_StrokerAA_addTriangle(Object* self, uint32_t a2, uint32_t 
 
     uint64_t index = table->count >> 4;
     if (index >= table->capacity)
-        Scaleform_Render_ArrayPaged_allocPage_Render_StrokerAA(table, index);
+        Scaleform_Render_ArrayPaged_allocPage_StrokerAA_TriangleType(table, index);
 
     Entry* entry = &table->chunks[index][table->count & 0xf];
     *entry = Entry(a2, a3, a4);
@@ -2363,7 +2363,7 @@ void Scaleform_Render_StrokerAA_addTriangle(Object* self, uint32_t a2, uint32_t 
 }   // namespace ns_Scaleform_Render_StrokerAA_addTriangle
 
 // @f4 0x14238b020
-namespace ns_Scaleform_Render_StrokerAA_addVertex_float_float_u_int_u_int {
+namespace ns_Scaleform_Render_StrokerAA_addVertex {
 namespace Scaleform { namespace Render {
 
 struct TessBase { char pad00[8]; };
@@ -2423,10 +2423,10 @@ unsigned int StrokerAA::addVertex(float x, float y, unsigned int style, unsigned
 
 
 }}
-}   // namespace ns_Scaleform_Render_StrokerAA_addVertex_float_float_u_int_u_int
+}   // namespace ns_Scaleform_Render_StrokerAA_addVertex
 
 // @f4 0x14238b0c0
-namespace ns_Scaleform_Render_ArrayPaged_allocPage_Render_StrokerAA {
+namespace ns_Scaleform_Render_ArrayPaged_allocPage_StrokerAA_TriangleType {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
@@ -2446,10 +2446,10 @@ void InsertArenaPointerTableBlockOfSizeC0(uintptr_t* fields, size_t index) {
     reinterpret_cast<void**>(fields[4])[index] = entry;
     ++fields[2];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Render_StrokerAA
+}   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_StrokerAA_TriangleType
 
 // @f4 0x14238b160
-namespace ns_Scaleform_Render_ArrayPaged_allocPage_Render_StrokerAA_2 {
+namespace ns_Scaleform_Render_ArrayPaged_allocPage_StrokerAA_VertexType {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
@@ -2469,7 +2469,7 @@ void InsertArenaPointerTableBlockOfSizeC0(uintptr_t* fields, size_t index) {
     reinterpret_cast<void**>(fields[4])[index] = entry;
     ++fields[2];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Render_StrokerAA_2
+}   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_StrokerAA_VertexType
 
 // @f4 0x14238b200
 namespace ns_Scaleform_Render_StrokerAA_calcBevelJoin {
@@ -2492,7 +2492,7 @@ struct Stroker {
     void* pathState[3]; unsigned style[2]; float strokeState[4]; float tolerance;
     unsigned char tessellationState[0x84]; unsigned solidVertex[2], fringeVertex[2];
 };
-unsigned Scaleform_Render_StrokerAA_addVertex_float_float_u_int_u_int(Stroker*, float, float, unsigned, unsigned);
+unsigned Scaleform_Render_StrokerAA_addVertex(Stroker*, float, float, unsigned, unsigned);
 void Scaleform_Render_StrokerAA_addTriangle(Stroker*, unsigned, unsigned, unsigned);
 static inline float Interpolate(float start, float end, float factor) {
     return (end - start) * factor + start;
@@ -2531,11 +2531,11 @@ void Scaleform_Render_StrokerAA_calcBevelJoin(Stroker* stroker, const Point* ver
                 (widths->aaLimit[0] - fringe)) / (2 * fringeSpan);
             float startX = (vertex->x - join->side[0].solid.x);
             float startY = (vertex->y - join->side[0].solid.y);
-            core = Scaleform_Render_StrokerAA_addVertex_float_float_u_int_u_int(stroker,
+            core = Scaleform_Render_StrokerAA_addVertex(stroker,
                 Interpolate(startX, join->solidPoint[0].x, coreFactor),
                 Interpolate(startY, join->solidPoint[0].y, coreFactor), stroker->style[0], 1);
         } else {
-            core = Scaleform_Render_StrokerAA_addVertex_float_float_u_int_u_int(stroker,
+            core = Scaleform_Render_StrokerAA_addVertex(stroker,
                 (vertex->x - join->side[0].solid.x),
                 (vertex->y - join->side[0].solid.y), stroker->style[0], 1);
             float fringe = join->solidDistance[1];
@@ -2548,14 +2548,14 @@ void Scaleform_Render_StrokerAA_calcBevelJoin(Stroker* stroker, const Point* ver
         if (widths->fringe[0]) {
             float startX = (vertex->x - join->side[0].fringe.x);
             float startY = (vertex->y - join->side[0].fringe.y);
-            fringe = Scaleform_Render_StrokerAA_addVertex_float_float_u_int_u_int(stroker,
+            fringe = Scaleform_Render_StrokerAA_addVertex(stroker,
                 Interpolate(startX, join->fringePoint[0].x, fringeFactor),
                 Interpolate(startY, join->fringePoint[0].y, fringeFactor), stroker->style[0], 0);
         } else {
             fringe = core;
         }
-        unsigned opposite = widths->separateStyles ? Scaleform_Render_StrokerAA_addVertex_float_float_u_int_u_int(stroker, solidX, solidY, stroker->style[1], 1) : core;
-        unsigned oppositeFringe = widths->fringe[1] ? Scaleform_Render_StrokerAA_addVertex_float_float_u_int_u_int(stroker,
+        unsigned opposite = widths->separateStyles ? Scaleform_Render_StrokerAA_addVertex(stroker, solidX, solidY, stroker->style[1], 1) : core;
+        unsigned oppositeFringe = widths->fringe[1] ? Scaleform_Render_StrokerAA_addVertex(stroker,
             edgeX, edgeY, stroker->style[1], 0) : opposite;
         if (widths->solid[0] || widths->solid[1]) {
             Scaleform_Render_StrokerAA_addTriangle(stroker, stroker->solidVertex[0], opposite, core);
@@ -2574,9 +2574,9 @@ void Scaleform_Render_StrokerAA_calcBevelJoin(Stroker* stroker, const Point* ver
         stroker->fringeVertex[1] = oppositeFringe;
         stroker->fringeVertex[0] = fringe;
         if (split) {
-            stroker->solidVertex[1] = Scaleform_Render_StrokerAA_addVertex_float_float_u_int_u_int(stroker,
+            stroker->solidVertex[1] = Scaleform_Render_StrokerAA_addVertex(stroker,
                 (join->side[1].nextSolid.x + vertex->x), (join->side[1].nextSolid.y + vertex->y), stroker->style[1], 1);
-            stroker->fringeVertex[1] = widths->fringe[1] ? Scaleform_Render_StrokerAA_addVertex_float_float_u_int_u_int(stroker,
+            stroker->fringeVertex[1] = widths->fringe[1] ? Scaleform_Render_StrokerAA_addVertex(stroker,
                 (join->side[1].nextFringe.x + vertex->x), (join->side[1].nextFringe.y + vertex->y), stroker->style[1], 0) : opposite;
         }
         if (widths->aaWidth[0] - join->solidDistance[1] > stroker->tolerance * 0.25f * 0.25f) {
@@ -2584,18 +2584,18 @@ void Scaleform_Render_StrokerAA_calcBevelJoin(Stroker* stroker, const Point* ver
                 if (mode == 0) {
                     float startX = (vertex->x - join->side[0].nextSolid.x);
                     float startY = (vertex->y - join->side[0].nextSolid.y);
-                    core = Scaleform_Render_StrokerAA_addVertex_float_float_u_int_u_int(stroker,
+                    core = Scaleform_Render_StrokerAA_addVertex(stroker,
                         Interpolate(startX, join->solidPoint[0].x, coreFactor),
                         Interpolate(startY, join->solidPoint[0].y, coreFactor), stroker->style[0], 1);
                 } else {
-                    core = Scaleform_Render_StrokerAA_addVertex_float_float_u_int_u_int(stroker,
+                    core = Scaleform_Render_StrokerAA_addVertex(stroker,
                         (vertex->x - join->side[0].nextSolid.x), (vertex->y - join->side[0].nextSolid.y), stroker->style[0], 1);
                 }
             }
             if (widths->fringe[0]) {
                 float startX = (vertex->x - join->side[0].nextFringe.x);
                 float startY = (vertex->y - join->side[0].nextFringe.y);
-                fringe = Scaleform_Render_StrokerAA_addVertex_float_float_u_int_u_int(stroker,
+                fringe = Scaleform_Render_StrokerAA_addVertex(stroker,
                     Interpolate(startX, join->fringePoint[0].x, fringeFactor),
                     Interpolate(startY, join->fringePoint[0].y, fringeFactor), stroker->style[0], 0);
             } else {
@@ -2634,11 +2634,11 @@ void Scaleform_Render_StrokerAA_calcBevelJoin(Stroker* stroker, const Point* ver
                 (widths->aaLimit[1] - fringe)) / (2 * fringeSpan);
             float startX = (join->side[1].solid.x + vertex->x);
             float startY = (join->side[1].solid.y + vertex->y);
-            core = Scaleform_Render_StrokerAA_addVertex_float_float_u_int_u_int(stroker,
+            core = Scaleform_Render_StrokerAA_addVertex(stroker,
                 Interpolate(startX, join->solidPoint[1].x, coreFactor),
                 Interpolate(startY, join->solidPoint[1].y, coreFactor), stroker->style[1], 1);
         } else {
-            core = Scaleform_Render_StrokerAA_addVertex_float_float_u_int_u_int(stroker,
+            core = Scaleform_Render_StrokerAA_addVertex(stroker,
                 (join->side[1].solid.x + vertex->x),
                 (join->side[1].solid.y + vertex->y), stroker->style[1], 1);
             float fringe = join->solidDistance[3];
@@ -2651,14 +2651,14 @@ void Scaleform_Render_StrokerAA_calcBevelJoin(Stroker* stroker, const Point* ver
         if (widths->fringe[1]) {
             float startX = (join->side[1].fringe.x + vertex->x);
             float startY = (join->side[1].fringe.y + vertex->y);
-            fringe = Scaleform_Render_StrokerAA_addVertex_float_float_u_int_u_int(stroker,
+            fringe = Scaleform_Render_StrokerAA_addVertex(stroker,
                 Interpolate(startX, join->fringePoint[1].x, fringeFactor),
                 Interpolate(startY, join->fringePoint[1].y, fringeFactor), stroker->style[1], 0);
         } else {
             fringe = core;
         }
-        unsigned opposite = widths->separateStyles ? Scaleform_Render_StrokerAA_addVertex_float_float_u_int_u_int(stroker, solidX, solidY, stroker->style[0], 1) : core;
-        unsigned oppositeFringe = widths->fringe[0] ? Scaleform_Render_StrokerAA_addVertex_float_float_u_int_u_int(stroker,
+        unsigned opposite = widths->separateStyles ? Scaleform_Render_StrokerAA_addVertex(stroker, solidX, solidY, stroker->style[0], 1) : core;
+        unsigned oppositeFringe = widths->fringe[0] ? Scaleform_Render_StrokerAA_addVertex(stroker,
             edgeX, edgeY, stroker->style[0], 0) : opposite;
         if (widths->solid[0] || widths->solid[1]) {
             Scaleform_Render_StrokerAA_addTriangle(stroker, stroker->solidVertex[1], core, opposite);
@@ -2677,9 +2677,9 @@ void Scaleform_Render_StrokerAA_calcBevelJoin(Stroker* stroker, const Point* ver
         stroker->solidVertex[1] = core;
         stroker->fringeVertex[1] = fringe;
         if (split) {
-            stroker->solidVertex[0] = Scaleform_Render_StrokerAA_addVertex_float_float_u_int_u_int(stroker,
+            stroker->solidVertex[0] = Scaleform_Render_StrokerAA_addVertex(stroker,
                 (vertex->x - join->side[0].nextSolid.x), (vertex->y - join->side[0].nextSolid.y), stroker->style[0], 1);
-            stroker->fringeVertex[0] = widths->fringe[0] ? Scaleform_Render_StrokerAA_addVertex_float_float_u_int_u_int(stroker,
+            stroker->fringeVertex[0] = widths->fringe[0] ? Scaleform_Render_StrokerAA_addVertex(stroker,
                 (vertex->x - join->side[0].nextFringe.x), (vertex->y - join->side[0].nextFringe.y), stroker->style[0], 0) : opposite;
         }
         if (widths->aaWidth[1] - join->solidDistance[3] > stroker->tolerance * 0.25f * 0.25f) {
@@ -2687,18 +2687,18 @@ void Scaleform_Render_StrokerAA_calcBevelJoin(Stroker* stroker, const Point* ver
                 if (mode == 0) {
                     float startX = (join->side[1].nextSolid.x + vertex->x);
                     float startY = (join->side[1].nextSolid.y + vertex->y);
-                    core = Scaleform_Render_StrokerAA_addVertex_float_float_u_int_u_int(stroker,
+                    core = Scaleform_Render_StrokerAA_addVertex(stroker,
                         Interpolate(startX, join->solidPoint[1].x, coreFactor),
                         Interpolate(startY, join->solidPoint[1].y, coreFactor), stroker->style[1], 1);
                 } else {
-                    core = Scaleform_Render_StrokerAA_addVertex_float_float_u_int_u_int(stroker,
+                    core = Scaleform_Render_StrokerAA_addVertex(stroker,
                         (join->side[1].nextSolid.x + vertex->x), (join->side[1].nextSolid.y + vertex->y), stroker->style[1], 1);
                 }
             }
             if (widths->fringe[1]) {
                 float startX = (join->side[1].nextFringe.x + vertex->x);
                 float startY = (join->side[1].nextFringe.y + vertex->y);
-                fringe = Scaleform_Render_StrokerAA_addVertex_float_float_u_int_u_int(stroker,
+                fringe = Scaleform_Render_StrokerAA_addVertex(stroker,
                     Interpolate(startX, join->fringePoint[1].x, fringeFactor),
                     Interpolate(startY, join->fringePoint[1].y, fringeFactor), stroker->style[1], 0);
             } else {
@@ -3585,13 +3585,13 @@ public:
         *dataPtr() = val;
         ++Size;
     }
-    void Scaleform_Render_ArrayPaged_allocPage_Render_StrokerAA(UPInt nb);
+    void Scaleform_Render_ArrayPaged_allocPage_StrokerAA_TriangleType(UPInt nb);
 private:
     TriangleType* dataPtr()
     {
         UPInt nb = Size >> 4;
         if (nb >= NumPages)
-            Scaleform_Render_ArrayPaged_allocPage_Render_StrokerAA(nb);
+            Scaleform_Render_ArrayPaged_allocPage_StrokerAA_TriangleType(nb);
         return Pages[nb] + (Size & 15);
     }
     LinearHeap*    pHeap;
@@ -4201,7 +4201,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_StrokerAA_calcWidths
 
 // @f4 0x14238e2a0
-namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Render_StrokerAA {
+namespace ns_Scaleform_Render_ArrayPaged_dataPtr_StrokerAA_TriangleType {
 struct Element
 {
     uint32_t unknown000;
@@ -4218,23 +4218,23 @@ struct Object
     Element** blocks;
 };
 
-void Scaleform_Render_ArrayPaged_allocPage_Render_StrokerAA(Object* object, uint64_t blockIndex);
+void Scaleform_Render_ArrayPaged_allocPage_StrokerAA_TriangleType(Object* object, uint64_t blockIndex);
 
-Element* Scaleform_Render_ArrayPaged_dataPtr_Render_StrokerAA(Object* object)
+Element* Scaleform_Render_ArrayPaged_dataPtr_StrokerAA_TriangleType(Object* object)
 {
     uint64_t blockIndex = object->count >> 4;
     if (blockIndex >= object->capacity)
     {
-        Scaleform_Render_ArrayPaged_allocPage_Render_StrokerAA(object, blockIndex);
+        Scaleform_Render_ArrayPaged_allocPage_StrokerAA_TriangleType(object, blockIndex);
     }
     uint32_t slot = (uint32_t)object->count & 0xf;
     Element* block = object->blocks[blockIndex];
     return &block[slot];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Render_StrokerAA
+}   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_StrokerAA_TriangleType
 
 // @f4 0x14238e2f0
-namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Render_StrokerAA_2 {
+namespace ns_Scaleform_Render_ArrayPaged_dataPtr_StrokerAA_VertexType {
 struct Element
 {
     uint32_t unknown000;
@@ -4251,17 +4251,17 @@ struct Object
     Element** blocks;
 };
 
-void Scaleform_Render_ArrayPaged_allocPage_Render_StrokerAA_2(Object* object, uint64_t blockIndex);
+void Scaleform_Render_ArrayPaged_allocPage_StrokerAA_VertexType(Object* object, uint64_t blockIndex);
 
-Element* Scaleform_Render_ArrayPaged_dataPtr_Render_StrokerAA_2(Object* object)
+Element* Scaleform_Render_ArrayPaged_dataPtr_StrokerAA_VertexType(Object* object)
 {
     uint64_t blockIndex = object->count >> 4;
     if (blockIndex >= object->capacity)
     {
-        Scaleform_Render_ArrayPaged_allocPage_Render_StrokerAA_2(object, blockIndex);
+        Scaleform_Render_ArrayPaged_allocPage_StrokerAA_VertexType(object, blockIndex);
     }
     uint32_t slot = (uint32_t)object->count & 0xf;
     Element* block = object->blocks[blockIndex];
     return &block[slot];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Render_StrokerAA_2
+}   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_StrokerAA_VertexType

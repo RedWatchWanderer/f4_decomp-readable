@@ -224,7 +224,7 @@ public:
     BSReadWriteLock Lock;
 };
 
-extern CombatManager* BSTSingletonSDMBase_pinstanceS_75;
+extern CombatManager* BSTSingletonSDMBase_pinstanceS_CombatManager;
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* apLock);
 void BSReadWriteLock_UnlockWrite(BSReadWriteLock* apLock);
@@ -237,8 +237,8 @@ struct ActorSmartPtr
 };
 BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >* Actor_GetActorHandle(Actor* apActor, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >* apOut);
 void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >* apOut, Actor* apActor);
-void BSTArray_CopyTo_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator(const BSTArray<CombatSearchLocation, BSTArrayHeapAllocator>* apSrc, BSTArray<CombatSearchLocation, BSTArrayHeapAllocator>* apDst);
-void BSTArray_CopyTo_BSTArray_CombatSearchDoor_BSTArrayHeapAllocator(const BSTArray<CombatSearchDoor, BSTArrayHeapAllocator>* apSrc, BSTArray<CombatSearchDoor, BSTArrayHeapAllocator>* apDst);
+void BSTArray_CopyTo_CombatSearchLocation(const BSTArray<CombatSearchLocation, BSTArrayHeapAllocator>* apSrc, BSTArray<CombatSearchLocation, BSTArrayHeapAllocator>* apDst);
+void BSTArray_CopyTo_CombatSearchDoor(const BSTArray<CombatSearchDoor, BSTArrayHeapAllocator>* apSrc, BSTArray<CombatSearchDoor, BSTArrayHeapAllocator>* apDst);
 void BSTArray_ForEach_lambda_1c7708f3(BSTArray<NiPointer<CombatCluster>, BSTArrayHeapAllocator>* apArray, void* apFunctor);
 void CombatBlackboard_Merge(CombatBlackboard* apDst, const CombatBlackboard* apSrc);
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
@@ -257,7 +257,7 @@ struct ClusterLambdaRef { ClusterLambda* pLambda; };
 CombatGroup* CombatGroup::SplitGroup(const MemberArena& arCombatMemberArena)
 {
     WriteLockGuard lock(&Lock);
-    CombatGroup* pnewGroup = BSTSingletonSDMBase_pinstanceS_75->CreateCombatGroup();
+    CombatGroup* pnewGroup = BSTSingletonSDMBase_pinstanceS_CombatManager->CreateCombatGroup();
 
     MemberArena::Iterator it = arCombatMemberArena.GetBegin();
     ActorMember* pStop = arCombatMemberArena.GetEnd();
@@ -298,8 +298,8 @@ CombatGroup* CombatGroup::SplitGroup(const MemberArena& arCombatMemberArena)
     pnewGroup->fSearchStartedTimeStamp = fSearchStartedTimeStamp;
     const CombatGroup* __restrict pSrc = this;
     pnewGroup->GetSearchCenterMut() = pSrc->GetSearchCenter();
-    BSTArray_CopyTo_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator(&SearchLocations, &pnewGroup->SearchLocations);
-    BSTArray_CopyTo_BSTArray_CombatSearchDoor_BSTArrayHeapAllocator(&SearchTeleportDoors, &pnewGroup->SearchTeleportDoors);
+    BSTArray_CopyTo_CombatSearchLocation(&SearchLocations, &pnewGroup->SearchLocations);
+    BSTArray_CopyTo_CombatSearchDoor(&SearchTeleportDoors, &pnewGroup->SearchTeleportDoors);
 
     if (spPathingLOSGridMap) {
         pnewGroup->spPathingLOSGridMap = new BSPathingLOSGridMap();

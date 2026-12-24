@@ -17,13 +17,13 @@ struct NiPoint3 {
     NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
 };
 
-extern char BSTScatterTableKernel_deadbeef_4[4];
+extern char BSTScatterTableKernel_deadbeef[4];
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
 struct LOSMapHash {
-    LOSMapHash() : unk0c(0), unk10(0), unk14(0), sentinel(BSTScatterTableKernel_deadbeef_4), unk28(0), unk30(0) {}
+    LOSMapHash() : unk0c(0), unk10(0), unk14(0), sentinel(BSTScatterTableKernel_deadbeef), unk28(0), unk30(0) {}
     uint32_t unk00;
     uint32_t unk04;
     uint32_t unk08;
@@ -89,7 +89,7 @@ struct Object
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
-void BSTArray_dtor_NavMeshSearchFitSphere_2(void*);
+void BSTArray_dtor_BSTSmartPointer_BSNavmesh(void*);
 void BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(void*);
 
 void BSPathingLOSMap_dtor(Object* apThis)
@@ -103,7 +103,7 @@ void BSPathingLOSMap_dtor(Object* apThis)
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
 	}
-	BSTArray_dtor_NavMeshSearchFitSphere_2(&apThis->k38);
+	BSTArray_dtor_BSTSmartPointer_BSNavmesh(&apThis->k38);
 	BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(&apThis->k8);
 }
 }   // namespace ns_BSPathingLOSMap_dtor
@@ -115,7 +115,7 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 extern const void *BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned &, unsigned, unsigned);
+extern void BSCRC32_GenerateCRC_2(unsigned &, unsigned, unsigned);
 extern bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(void *, void *, unsigned, const unsigned &,
                           const unsigned &, void *);
 extern void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(void *);
@@ -227,7 +227,7 @@ bool BSPathingLOSMap::Setup(const MeshArena &aNavMeshes) {
     if (mesh)
       _InterlockedIncrement(&mesh->refCount);
     unsigned id = mesh->QNavmeshID(), hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(hash, id, 0);
+    BSCRC32_GenerateCRC_2(hash, id, 0);
     MeshOffsets::Kernel::NoOpPreviousValueFunctor previousValueHandler;
     MeshOffsets::Kernel &kernel = NavMeshToOffsetMap.kernel;
     const unsigned savedHash = hash;
@@ -527,7 +527,7 @@ struct Table
     char* BSPathingLOSMap_GetArrayForNavMesh(uint32_t key);
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 inline HashEntry* Find(Table* table, HashEntry* entries, uint32_t hash, const uint32_t* key)
 {
@@ -555,7 +555,7 @@ inline HashEntry* Find(Table* table, HashEntry* entries, uint32_t hash, const ui
 char* Table::BSPathingLOSMap_GetArrayForNavMesh(uint32_t key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     HashEntry* found = Find(this, entries, hash, &key);
     uint32_t offset = 0;
     bool ok = found != 0;
@@ -647,7 +647,7 @@ void BSPathingLOSMap_ClearUnseenTriangles(char* object)
 
 // @f4 0x142520350
 namespace ns_BSPathingLOSMap_IsNavMeshInMap {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 struct Entry { uint32_t key; Entry* next; };
 
@@ -662,7 +662,7 @@ struct Table {
     __forceinline Entry* find(const uint32_t& key)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
         Entry* result = 0;
         if (entries) {
             Entry* e = &entries[hash & (capacity - 1)];

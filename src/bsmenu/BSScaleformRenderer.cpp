@@ -37,15 +37,15 @@ void Scaleform_Render_RBGenericImpl_RenderBufferManager_EndFrame(SFRenderBufferM
 bool UI_QUseLargeCacheRenderMode(const uint32_t* data);
 
 extern uint8_t bScaleformLargeCacheModeAllowed_uValue_str;
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 void SFRenderBufferManager_EndFrame(SFRenderBufferManager* self)
 {
     Scaleform_Render_RBGenericImpl_RenderBufferManager_EndFrame(self);
 
     // Only query the UI instance once it is initialized and present.
-    int useLargeCache = bScaleformLargeCacheModeAllowed_uValue_str != 0 && BSTSingletonSDMBase_pinstanceS_26 != nullptr
-                     && UI_QUseLargeCacheRenderMode(static_cast<const uint32_t*>(BSTSingletonSDMBase_pinstanceS_26));
+    int useLargeCache = bScaleformLargeCacheModeAllowed_uValue_str != 0 && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer != nullptr
+                     && UI_QUseLargeCacheRenderMode(static_cast<const uint32_t*>(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer));
     self->flags = static_cast<uint8_t>(useLargeCache) ? 0xFD8000u : 0u;
 }
 }   // namespace ns_SFRenderBufferManager_EndFrame
@@ -55,14 +55,14 @@ namespace ns_SFRenderBufferManager_UseLargeCacheReusePolicy {
 struct Manager;
 
 extern bool bScaleformLargeCacheModeAllowed_uValue_str;
-extern Manager* BSTSingletonSDMBase_pinstanceS_26;
+extern Manager* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 bool UI_QUseLargeCacheRenderMode(Manager* manager);
 
 // True when the feature is enabled, the manager exists, and the manager's check passes.
 bool SFRenderBufferManager_UseLargeCacheReusePolicy()
 {
-    return bScaleformLargeCacheModeAllowed_uValue_str && BSTSingletonSDMBase_pinstanceS_26 && UI_QUseLargeCacheRenderMode(BSTSingletonSDMBase_pinstanceS_26);
+    return bScaleformLargeCacheModeAllowed_uValue_str && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer && UI_QUseLargeCacheRenderMode(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
 }
 }   // namespace ns_SFRenderBufferManager_UseLargeCacheReusePolicy
 

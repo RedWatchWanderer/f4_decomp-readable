@@ -123,15 +123,15 @@ struct BrowseParams : public _detail::UgcFilterInfo {
       : sort(s), order(o), offset(start), limit(count) {}
 };
 } // namespace bnet
-extern void bnet_impl_detail_FixedString_Append_BSModsManager_2(void *, const char *, size_t);
-extern void bnet_impl_detail_FixedString_Append_BSModsManager_12(void *, const char *, size_t);
+extern void bnet_impl_detail_FixedString_Append_10_uint64(void *, const char *, size_t);
+extern void bnet_impl_detail_FixedString_Append_128_uint64(void *, const char *, size_t);
 extern size_t bnet_impl_StringUtil_CodePointLength_char(const char *);
 extern void *bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity, bnet_Logger_s_maxDetail;
-extern const char string_2710[];
+extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 extern void bnet_Logger_Log_bnet_BdkMemoryLogT(int, const char *, ...);
-extern void bnet_impl_detail_FixedString_Append_BSModsManager_3(void *, const char *);
-extern void bnet_impl_detail_FixedString_Append_BSModsManager_9(void *, const char *);
+extern void bnet_impl_detail_FixedString_Append_char_256(void *, const char *);
+extern void bnet_impl_detail_FixedString_Append_char_64(void *, const char *);
 extern const char *BSPlatform_GetProductName();
 extern int BSPlatform_GetBDKSortOrder(int);
 extern int BSPlatform_GetBDKSortType(int);
@@ -143,20 +143,20 @@ static __forceinline void assignPlatform(bnet::EditString<10> &dest,
   dest.clear();
   if (!platform) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-      bnet_Logger_Log_bnet_BdkMemoryLogT(4, string_2710, "Appending FixedString with nullptr");
+      bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
     return;
   }
-  bnet_impl_detail_FixedString_Append_BSModsManager_2(&dest, platform, bnet_impl_StringUtil_CodePointLength_char(platform));
+  bnet_impl_detail_FixedString_Append_10_uint64(&dest, platform, bnet_impl_StringUtil_CodePointLength_char(platform));
 }
 static __forceinline void assignProduct(bnet::EditString<128> &dest,
                                         const char *currency) {
   dest.clear();
   if (!currency) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-      bnet_Logger_Log_bnet_BdkMemoryLogT(4, string_2710, "Appending FixedString with nullptr");
+      bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
     return;
   }
-  bnet_impl_detail_FixedString_Append_BSModsManager_12(&dest, currency, bnet_impl_StringUtil_CodePointLength_char(currency));
+  bnet_impl_detail_FixedString_Append_128_uint64(&dest, currency, bnet_impl_StringUtil_CodePointLength_char(currency));
 }
 struct SearchCallback;
 namespace BSPlatform {
@@ -185,11 +185,11 @@ public:
 };
 struct Operation;
 extern void bnet_impl_Observer_Release(Operation *);
-extern void bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(Operation *, const Operation *);
+extern void bnet_AsyncOperationProxy_ctor(Operation *, const Operation *);
 struct Operation {
   void *observer[3];
   uint64_t id;
-  Operation(const Operation &o) { bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(this, &o); }
+  Operation(const Operation &o) { bnet_AsyncOperationProxy_ctor(this, &o); }
   ~Operation() { bnet_impl_Observer_Release(this); }
 };
 class BSAsyncRequestBase {
@@ -302,13 +302,13 @@ uint64_t BSModsManager::SearchContentAsync(const BSSearchParams &params,
     const char *text = search.searchText.text;
     if (text && *text) {
       info.searchText.clear();
-      bnet_impl_detail_FixedString_Append_BSModsManager_3(&info.searchText, text);
+      bnet_impl_detail_FixedString_Append_char_256(&info.searchText, text);
     }
 
     const char *author = authorString.text;
     if (author && *author) {
       browse.author.clear();
-      bnet_impl_detail_FixedString_Append_BSModsManager_9(&browse.author, author);
+      bnet_impl_detail_FixedString_Append_char_64(&browse.author, author);
     }
     Categories categories;
     BSPlatform_BSSearchParams_GetCategories(&params, &categories);

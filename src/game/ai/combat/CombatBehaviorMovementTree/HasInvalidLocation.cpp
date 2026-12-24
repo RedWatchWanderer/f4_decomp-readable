@@ -13,7 +13,7 @@ class Pathing
 public:
     BSPathingLocation MakePathingLocation(const Actor* actor);
 };
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3; // src: PC_PDB_2019, Pathing singleton
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing; // src: PC_PDB_2019, Pathing singleton
 extern const float real_7f7fffff; // src: reasoned, elapsed time for a cleared stamp
 extern float AITimer_fTimer; // src: reasoned, current AI time
 extern SettingT<GameSettingCollection> fCombatQuestActorOffNavmeshTimeThreshold; // src: PC_PDB_2019
@@ -249,7 +249,7 @@ public:
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread; // src: reasoned, current behavior thread
-extern BSFixedString findValidLocationLinkName_CombatBehaviorMovementTree; // src: PC_PDB_2019, findValidLocationLinkName
+extern BSFixedString findValidLocationLinkName; // src: PC_PDB_2019, findValidLocationLinkName
 extern unsigned int S3_CombatBehaviorMovementTree; // src: reasoned, link name initialization guard
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
 void atexit_HasInvalidLocation_findValidLocationLinkName(); // src: reasoned, link name exit destructor
@@ -258,7 +258,7 @@ void atexit_HasInvalidLocation_findValidLocationLinkName(); // src: reasoned, li
 bool HasInvalidLocation(Actor* apActor)
 {
     bool invalid = false;
-    BSPathingLocation actorPathingLocation = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(apActor);
+    BSPathingLocation actorPathingLocation = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(apActor);
 
     AITimeStamp lastOnNavmesh;
     {
@@ -287,11 +287,11 @@ bool HasInvalidLocation(Actor* apActor)
     if (!(S3_CombatBehaviorMovementTree & 1u))
     {
         S3_CombatBehaviorMovementTree |= 1u;
-        BSFixedString_ctor_char(&findValidLocationLinkName_CombatBehaviorMovementTree, "Find Valid Location Link");
+        BSFixedString_ctor_char(&findValidLocationLinkName, "Find Valid Location Link");
         atexit(atexit_HasInvalidLocation_findValidLocationLinkName);
     }
 
-    if (node && node->GetName().pData == findValidLocationLinkName_CombatBehaviorMovementTree.pData)
+    if (node && node->GetName().pData == findValidLocationLinkName.pData)
     {
         invalid = true;
     }

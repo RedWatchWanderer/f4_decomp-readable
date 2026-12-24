@@ -1,24 +1,26 @@
 // Functions of bsmain/BSTextureDB in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "NiPointer_NiTexture.h"
+#include "BSFixedString.h"
+#include "NiRefObject.h"
 #include <cstdint>
 #include <new>
-#include "BSFixedString.h"
 
 // @f4 0x141c95ac0
 namespace ns_BSTextureDB_DBTraits_Create {
 enum MEM_CONTEXT { kTextureContext = 0x40 };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext {
 public:
-    AutoMemContext(MEM_CONTEXT context, bool, const char*, int) : previousContext(etMemContextS_2)
+    AutoMemContext(MEM_CONTEXT context, bool, const char*, int) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
-    ~AutoMemContext() { etMemContextS_2 = previousContext; }
+    ~AutoMemContext() { etMemContextS = previousContext; }
 
 private:
     MEM_CONTEXT previousContext;
@@ -164,7 +166,7 @@ enum MEM_CONTEXT
 };
 
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does not name
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread's memory
 // context is set for the scope and the old one put back at its end; the other arguments do not change the code
@@ -179,10 +181,10 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = etMemContextS_2;
-        etMemContextS_2 = memContext;
+        iOldMemContext = etMemContextS;
+        etMemContextS = memContext;
     }
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
 private:
     MEM_CONTEXT iOldMemContext;
@@ -334,13 +336,13 @@ namespace BSResource {
     };
 }
 
-extern "C" TextureDB* BSTSingletonSDMBase_pinstanceS_23;
+extern "C" TextureDB* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 template <>
 inline TextureHandle::~RHandleType() {
     TextureEntry* pEntry = this->pEntry;
     if (pEntry) {
-        TextureDB* pDB = BSTSingletonSDMBase_pinstanceS_23;
+        TextureDB* pDB = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
         if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(pEntry))
             pDB->ReleaseQueue.Push(pEntry);
     }
@@ -392,19 +394,19 @@ protected:
 extern uint8_t BSTextureDB_NiTextureDBForwarded_vftable;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_23;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern uint64_t * ITextureDB_pHandler;
 extern uint64_t * BSTextureDB_pNiTextureDB;
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_215;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTextureDB;
+extern __declspec(thread) uint32_t etMemContextS;
 uint8_t * BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance();
 
 uint64_t BSResource_EntryDB_BSTextureDB_DBTraits_ctor(uint8_t *);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // src: PC_PDB_2019 0x141c95d60
@@ -417,18 +419,18 @@ void BSTextureDB::InitSDM()
     home_8 = (uint8_t *)0x0;
     MemoryContextScope ctx0(0x11);
     BSResource::GetLocationRoot(*(BSResource::Location * *)(&home_8), false);
-    if (BSTSingletonSDMBase_pinstanceS_23 == (uint8_t *)0x0) {
-        BSTSingletonSDMBase_pinstanceS_23 = (uint8_t *)BSResource_EntryDB_BSTextureDB_DBTraits_ctor((uint8_t *)&BSTSingletonSDMOpStaticBuffer_cBuffer_215);
+    if (BSTSingletonSDMBase_pinstanceS_BSTextureDB == (uint8_t *)0x0) {
+        BSTSingletonSDMBase_pinstanceS_BSTextureDB = (uint8_t *)BSResource_EntryDB_BSTextureDB_DBTraits_ctor((uint8_t *)&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTextureDB);
     }
-    *(uint8_t **)(BSTSingletonSDMBase_pinstanceS_23 + 0x100) = home_8;
+    *(uint8_t **)(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x100) = home_8;
     BSTextureDB::InitNullTextures();
-    v2 = BSTSingletonSDMBase_pinstanceS_23;
+    v2 = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
     v3 = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance();
     BSResource::RegisterDBForExtension(*(uint32_t *)(v3 + 4), (BSResource::IEntryDB *)(v2));
-    v2 = BSTSingletonSDMBase_pinstanceS_23;
+    v2 = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
     v3 = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance();
     BSResource::RegisterDBForExtension(*(uint32_t *)(v3 + 0x10), (BSResource::IEntryDB *)(v2));
-    v2 = BSTSingletonSDMBase_pinstanceS_23;
+    v2 = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
     v3 = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance();
     BSResource::RegisterDBForExtension(*(uint32_t *)(v3 + 0x1c), (BSResource::IEntryDB *)(v2));
     if (ITextureDB_pHandler == (uint64_t *)0x0) {
@@ -447,7 +449,7 @@ void BSTextureDB::InitSDM()
 }   // namespace ns_BSTextureDB_InitSDM
 
 // @f4 0x141c961e0
-namespace ns_BSTextureDB_Request_BSTextureDB_2 {
+namespace ns_BSTextureDB_Request_ID {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -492,12 +494,12 @@ struct StreamPtr {
 };
 namespace SDirectory2 {
 class Cursor;
-bool BSResource_SDirectory2_Retrieve_BSResourceArchive2(Cursor &, StreamPtr &);
+bool BSResource_SDirectory2_Retrieve_Stream(Cursor &, StreamPtr &);
 } // namespace SDirectory2
 struct EntryBase;
-void BSResource_EntryBase_ctor_BSResource_ID(EntryBase *, const ID &);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(EntryBase *, const ID &);
 struct EntryBase {
-  explicit EntryBase(const ID &arID) throw() { BSResource_EntryBase_ctor_BSResource_ID(this, arID); }
+  explicit EntryBase(const ID &arID) throw() { BSResource_EntryBase_ctor_BSResourceEntryDB(this, arID); }
 
   ID NameID;
   BSTAtomicValue<volatile unsigned> Ctrl;
@@ -591,30 +593,30 @@ class CursorInitializer {
 public:
   BSResource::SDirectory2::Cursor *&cursor;
   void operator()(BSResource::ResourceEntry &entry) const {
-    BSResource::SDirectory2::BSResource_SDirectory2_Retrieve_BSResourceArchive2(*cursor, entry.pStream);
+    BSResource::SDirectory2::BSResource_SDirectory2_Retrieve_Stream(*cursor, entry.pStream);
   }
 };
 namespace BSResource {
 
-extern ResourceEntry BSResource_REntryCache_deadbeef_14;
-ResourceEntry **BSResource_REntryCache_Search_ChargenUtils(Cache *, const ID &, ResourceEntry *);
-ResourceEntry *BSResource_REntryCache_Create_ChargenUtils(Cache *, const ID &);
-void BSResource_REntryCache_RemoveTombstones_ChargenUtils(Cache *);
+extern ResourceEntry BSResource_REntryCache_deadbeef_NiTexture;
+ResourceEntry **BSResource_REntryCache_Search_NiTexture(Cache *, const ID &, ResourceEntry *);
+ResourceEntry *BSResource_REntryCache_Create_NiPointer_NiTexture_BSTextureDB(Cache *, const ID &);
+void BSResource_REntryCache_RemoveTombstones_NiTexture(Cache *);
 
 // The cache is the receiver and the final argument holds the captured cursor.
 // @f4-second-body 0x141c987d0
-ResourceEntry *BSResource_REntryCache_Acquire_BSResource_ID_lambda_e1726938(Cache *cache, const ID &arID,
+ResourceEntry *BSResource_REntryCache_Acquire_lambda_e1726938(Cache *cache, const ID &arID,
               const CursorInitializer &arFunctor) {
   ResourceEntry *result = 0;
   BSSafeSleep spins;
   do {
     cache->AcquireReadCtrl(spins);
-    ResourceEntry **slot = BSResource_REntryCache_Search_ChargenUtils(cache, arID, &BSResource_REntryCache_deadbeef_14);
+    ResourceEntry **slot = BSResource_REntryCache_Search_NiTexture(cache, arID, &BSResource_REntryCache_deadbeef_NiTexture);
     ResourceEntry *old = 0;
     unsigned reused = 0;
     if (slot) {
       old = *slot;
-      reused = old == &BSResource_REntryCache_deadbeef_14;
+      reused = old == &BSResource_REntryCache_deadbeef_NiTexture;
     }
     if (!reused && old) {
       old->Ctrl.increment();
@@ -625,11 +627,11 @@ ResourceEntry *BSResource_REntryCache_Acquire_BSResource_ID_lambda_e1726938(Cach
       if (!cache->TryAcquireWriteOrResetCtrl(spins)) {
         continue;
       }
-      result = BSResource_REntryCache_Create_ChargenUtils(cache, arID);
+      result = BSResource_REntryCache_Create_NiPointer_NiTexture_BSTextureDB(cache, arID);
       arFunctor(*result);
       if (cache->TableSize > 32 &&
           cache->TombstoneCount > cache->TableSize / 2) {
-        BSResource_REntryCache_RemoveTombstones_ChargenUtils(cache);
+        BSResource_REntryCache_RemoveTombstones_NiTexture(cache);
         cache->insert(cache->ppTable, cache->TableSize, result);
       } else {
         *slot = result;
@@ -649,7 +651,7 @@ ResourceEntry *BSResource_REntryCache_Acquire_BSResource_ID_lambda_e1726938(Cach
       memset(slots, 0, size_t(count) * sizeof(*slots));
       for (unsigned i = 0; i < cache->TableSize; ++i) {
         ResourceEntry *const &old = cache->ppTable[i];
-        if (old && old != &BSResource_REntryCache_deadbeef_14)
+        if (old && old != &BSResource_REntryCache_deadbeef_NiTexture)
           cache->insert(slots, count, old);
       }
       result = new ResourceEntry(arID);
@@ -720,8 +722,8 @@ public:
 
 using namespace BSTextureDB;
 using namespace BSResource;
-extern Database *BSTSingletonSDMBase_pinstanceS_23;
-extern TextureEntry *BSResource_REntryCache_AcquireIfExist_ChargenUtils(void *, const ID &);
+extern Database *BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+extern TextureEntry *BSResource_REntryCache_AcquireIfExist_NiTexture(void *, const ID &);
 extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(SDirectory2::Cursor *);
 template <class T, class Policy> class BSTSmartPointer;
 template <>
@@ -752,13 +754,13 @@ static __forceinline ErrorCode requestEntry(const ID &arID,
                                             const DBTraits::ArgsType &args,
                                             unsigned auiPriority) {
   ErrorCode result = NotFound;
-  Database::EntryDBBase &db = BSTSingletonSDMBase_pinstanceS_23->base;
-  TextureEntry *entry = BSResource_REntryCache_AcquireIfExist_ChargenUtils(&db.cache, arID);
+  Database::EntryDBBase &db = BSTSingletonSDMBase_pinstanceS_BSTextureDB->base;
+  TextureEntry *entry = BSResource_REntryCache_AcquireIfExist_NiTexture(&db.cache, arID);
   if (!entry) {
     Reader reader = SDirectory2::GetReader();
     if (BSResource_SDirectory2_Exists(*reader.ptr, arID)) {
       CursorInitializer init = {reader.ptr};
-      entry = BSResource_REntryCache_Acquire_BSResource_ID_lambda_e1726938(&db.cache, arID, init);
+      entry = BSResource_REntryCache_Acquire_lambda_e1726938(&db.cache, arID, init);
     }
   }
   if (entry) {
@@ -796,10 +798,631 @@ ErrorCode Request(const ID &arID, TextureHandle &arResult, bool abIsCubeMap,
   return result;
 }
 } // namespace BSTextureDB
-}   // namespace ns_BSTextureDB_Request_BSTextureDB_2
+}   // namespace ns_BSTextureDB_Request_ID
+
+// @f4 0x141c96760
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+namespace ns_BSTextureDB_Demand_BSResource {
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+
+// src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method and template argument names, the
+// layouts of the stand-in types; untouched ranges are gaps named by their offset)
+class NiTexture;
+
+template <class TObjectType, class TPolicyType>
+class BSTSmartPointer;
+
+struct BSTSmartPointerIntrusiveRefCount;
+
+namespace BSResource
+{
+    class Stream;
+}
+
+// src: PDB 1.10.155 (the smart pointer: the member, the constructor, the destructor, the assignments and the conversions)
+template <class TObjectType>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+    NiPointer(TObjectType* apObject) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
+
+    NiPointer& operator=(TObjectType* apObject)
+    {
+        if (m_pObject != apObject)
+        {
+            TObjectType* pPrevious = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
+            m_pObject = apObject;
+            if (pPrevious)
+                pPrevious->DecRefCount();
+        }
+        return *this;
+    }
+
+    NiPointer& operator=(const NiPointer& arOther)
+    {
+        if (m_pObject != arOther.m_pObject)
+        {
+            TObjectType* pPrevious = m_pObject;
+            TObjectType* pObject = arOther.m_pObject;
+            if (pObject)
+                pObject->IncRefCount();
+            m_pObject = pObject;
+            if (pPrevious)
+                pPrevious->DecRefCount();
+        }
+        return *this;
+    }
+
+    TObjectType* m_pObject;
+};
+
+// src: PDB 1.10.155 (the base and the layout up to the members used)
+class NiTexture : public NiRefObject
+{
+};
+
+namespace BSGraphics
+{
+    // src: PDB 1.10.155 (struct, members)
+    struct TextureHeader
+    {
+        TextureHeader() : ui64(0) {}
+
+        union
+        {
+            unsigned __int64 ui64;
+            struct
+            {
+                unsigned short uiHeight;
+                unsigned short uiWidth;
+                unsigned char uiMipCount;
+                unsigned char uiFormat;
+                unsigned char uiFlags;
+                unsigned char uiTilemode;
+            };
+        };
+    };
+}
+
+namespace BSTextureDB
+{
+    // src: PDB 1.10.155 (struct, member and method names)
+    struct DBTraits
+    {
+        class ArgsType
+        {
+        public:
+            ArgsType() {}
+            ArgsType(unsigned int auiLoadLevel, bool abIsCubeMap, bool abReplicateCubeMap, bool abIsDDX, bool abIsSRGB, bool aAllowDegrade)
+                : uiLoadLevel(auiLoadLevel), bIsCubeMap(abIsCubeMap), bReplicateCubeMap(abReplicateCubeMap),
+                  bIsDDX(abIsDDX), bIsSRGB(abIsSRGB), AllowDegrade(aAllowDegrade)
+            {
+            }
+            ArgsType(const ArgsType& aRhs)
+                : uiLoadLevel(aRhs.uiLoadLevel), bIsCubeMap(aRhs.bIsCubeMap), bReplicateCubeMap(aRhs.bReplicateCubeMap),
+                  bIsDDX(aRhs.bIsDDX), bIsSRGB(aRhs.bIsSRGB), AllowDegrade(aRhs.AllowDegrade)
+            {
+            }
+
+            unsigned int uiLoadLevel;
+            bool bIsCubeMap;
+            bool bReplicateCubeMap;
+            bool bIsDDX;
+            bool bIsSRGB;
+            bool AllowDegrade;
+        };
+
+        static void Create(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>& arStream, const char* apName, const ArgsType& arArgs, NiPointer<NiTexture>& arResult);
+    };
+}
+
+namespace BSResource
+{
+    class Stream;
+    class AsyncStream;
+    class ICacheDriveOp;
+    struct Info;
+    struct BSEventFlag;
+    struct Location;
+    enum SeekMode {};
+
+    // src: PDB 1.10.155 (enumeration and enumerators)
+    enum ErrorCode
+    {
+        EC_NONE = 0,
+        EC_NOT_EXIST = 1,
+        EC_INVALID_PATH = 2,
+        EC_FILE_ERROR = 3,
+        EC_INVALID_TYPE = 4,
+        EC_MEMORY_ERROR = 5,
+        EC_BUSY = 6,
+        EC_INVALID_PARAM = 7,
+        EC_UNSUPPORTED = 8
+    };
+
+    // src: PDB 1.10.155 (struct, members)
+    struct FileID
+    {
+        unsigned int uiFile;
+        unsigned int uiExt;
+    };
+
+    // src: PDB 1.10.155 (the resource identifier: its members)
+    struct ID : public FileID
+    {
+        unsigned int uiDir;
+    };
+
+    // src: PDB 1.10.155 (the directory-and-path members used)
+    struct DAP
+    {
+    };
+
+    // src: PDB 1.10.155 (the atomic value: its volatile member)
+    template <class TValueType>
+    struct BSTAtomicValue
+    {
+        volatile TValueType Value;
+    };
+
+    // src: PDB 1.10.155 (class, virtual slots, members)
+    class StreamBase
+    {
+    public:
+        virtual ~StreamBase();
+        virtual ErrorCode DoOpen() = 0;
+        virtual void DoClose() = 0;
+        virtual unsigned __int64 DoGetKey() const;
+        virtual ErrorCode DoGetInfo(Info& arInfo);
+
+        unsigned int uiTotalSize;
+        unsigned int uiFlags;
+    };
+
+    // src: PDB 1.10.155 (the stream base: its virtual slots to the tagged-read pair)
+    class Stream : public StreamBase
+    {
+    public:
+        virtual ~Stream();
+        virtual void DoClone(BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount>& arStream) const = 0;
+        virtual ErrorCode DoRead(void* apBuffer, unsigned __int64 aui64Size, unsigned __int64& arRead) const = 0;
+        virtual ErrorCode DoReadAt(void* apBuffer, unsigned __int64 aui64Size, unsigned __int64 aui64Offset, unsigned __int64& arRead) const;
+        virtual ErrorCode DoWrite(const void* apBuffer, unsigned __int64 aui64Size, unsigned __int64& arWritten) const = 0;
+        virtual ErrorCode DoSeek(__int64 ai64Offset, SeekMode aeMode, unsigned __int64& arPosition) const = 0;
+        virtual ErrorCode DoSetEndOfStream();
+        virtual ErrorCode DoPrefetchAt(unsigned __int64 aui64Offset, unsigned __int64 aui64Size, unsigned int auiCount) const;
+        virtual ErrorCode DoStartTaggedPrioritizedRead(void* apBuffer, unsigned __int64 aui64Size, unsigned __int64 aui64Offset, unsigned int auiCount, volatile unsigned int* apEvent, unsigned int& arRead, BSEventFlag* apFlag) const;
+        virtual ErrorCode DoWaitTags(volatile unsigned int* apEvent, unsigned int auiCount, BSEventFlag* apFlag) const;
+        virtual ErrorCode DoPrefetchAll(unsigned int auiCount) const;
+        virtual bool DoGetName(BSFixedString& arName) const;
+        virtual ErrorCode DoCreateAsync(BSTSmartPointer<AsyncStream, BSTSmartPointerIntrusiveRefCount>& arStream) const;
+        virtual bool DoQTaggedPrioritizedReadSupported() const;
+        virtual ErrorCode DoCreateOp(BSTSmartPointer<ICacheDriveOp, BSTSmartPointerIntrusiveRefCount>& arOp, const char* apName) const;
+        virtual bool DoGetIsFromArchive() const;
+    };
+}
+
+// src: PDB 1.10.155 (the intrusive smart pointer over its reference-count policy)
+template <class TObjectType, class TPolicyType>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer() : pPtr(0) {}
+    ~BSTSmartPointer() { TPolicyType::Release(pPtr); }
+
+    TObjectType* operator->() const { return pPtr; }
+    TObjectType& operator*() const { return *pPtr; }
+
+    TObjectType* pPtr;
+};
+
+// src: PDB 1.10.155 (the intrusive reference-count policy)
+struct BSTSmartPointerIntrusiveRefCount
+{
+    static void Release(BSResource::Stream* pStream)
+    {
+        if (pStream)
+        {
+            unsigned int uiCount = pStream->uiFlags;
+            unsigned int uiNewCount;
+            unsigned int uiExpectedCount;
+            do
+            {
+                uiExpectedCount = uiCount;
+                uiNewCount = uiCount - 0x1000;
+                uiCount = _InterlockedCompareExchange(reinterpret_cast<long*>(&pStream->uiFlags), uiNewCount, uiExpectedCount);
+            } while (uiCount != uiExpectedCount);
+            if ((uiNewCount & 0xfffff000) == 0)
+                delete pStream;
+        }
+    }
+};
+
+namespace BSResource
+{
+    // src: PDB 1.10.155 (struct, members)
+    struct EntryBase
+    {
+        ID NameID;
+        BSTAtomicValue<unsigned int volatile> Ctrl;
+        BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount> pStream;
+    };
+
+    // src: PDB 1.10.155 (the entry base fields and the data member)
+    template <class TValueType, class TArgsType>
+    class Entry : public EntryBase
+    {
+    public:
+        Entry* pNext;
+        TValueType Data;
+        unsigned int UserFlags;
+    };
+
+    // src: PDB 1.10.155 (the entry database traits)
+    template <class TDBTraits, class TEntryDBType>
+    struct EntryDBTraits
+    {
+        struct CArgs
+        {
+            typename TDBTraits::ArgsType UserArgs;
+            BSFixedString NameText;
+        };
+    };
+
+    template <class TTraitsType>
+    class EntryDB;
+
+    // src: PDB 1.10.155 (the release queue and its bucket push)
+    template <class TEntryType>
+    class EntryQueue
+    {
+    public:
+        void Push(TEntryType* pEntry);
+
+        unsigned char unknown000[0x8];
+        TEntryType* pHead;
+        TEntryType** ppTail;
+    };
+
+    // src: PDB 1.10.155 (struct, members)
+    template <class TEntryType, unsigned int kBucketCount>
+    class EntryBucketQueue
+    {
+    public:
+        void Push(TEntryType* apEntry, unsigned int auiOffset)
+        {
+            unsigned int uiBucket = auiOffset;
+            uiBucket += uiStep;
+            Buckets[uiBucket % kBucketCount].Push(apEntry);
+        }
+
+        EntryQueue<TEntryType> Buckets[kBucketCount];
+        volatile unsigned int uiStep;
+    };
+
+    // src: PDB 1.10.155 (the database base helper: the bucket step)
+    struct EntryDBBaseUtil
+    {
+        Location* pRootLocation;
+        unsigned int ResourcePriorityBase;
+        bool bAllowDeadLoadSkipping;
+
+        enum RequestAction
+        {
+            RA_NONE = 0,
+            RA_LOAD = 1
+        };
+
+        ErrorCode DemandEntryAction(const char* apName, EntryBase* pEntry, BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount>& arStream, RequestAction& arAction, bool abFlag) const;
+        static void PostDemandEntryAction(EntryBase* pEntry);
+        static bool ReleaseEntryAction(EntryBase* pEntry);
+        static ErrorCode RequestUserCreateAction(EntryBase* pEntry);
+        static ErrorCode RequestUserCreateAction(EntryBase* pEntry, const BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount>& arStream);
+    };
+
+    namespace SDirectory2
+    {
+        class Cursor;
+
+        // src: PDB 1.10.155 (the handle policy: its release)
+        struct HandlePolicy
+        {
+            static void ReleaseReader(Cursor* pCursor);
+        };
+
+        // src: PDB 1.10.155 (the reader handle policy)
+        struct ReaderHandlePolicy : HandlePolicy
+        {
+            static void Release(Cursor* pCursor) { HandlePolicy::ReleaseReader(pCursor); }
+        };
+
+        BSTSmartPointer<Cursor, ReaderHandlePolicy> GetReader();
+        bool Exists(Cursor& arCursor, const ID& arID);
+    }
+
+    typedef EntryDBTraits<BSTextureDB::DBTraits, EntryDB<BSTextureDB::DBTraits> > TextureTraits;
+    typedef Entry<NiPointer<NiTexture>, TextureTraits::CArgs> TextureEntry;
+
+    // src: PDB 1.10.155 (the cache traits)
+    template <class TValueType, class TArgsType, class TDAPType, unsigned int kCacheSize>
+    struct EntryCacheTraits
+    {
+    };
+
+    typedef EntryCacheTraits<NiPointer<NiTexture>, TextureTraits::CArgs, DAP, 64> TextureCacheTraits;
+
+    // src: PDB 1.10.155 (the cache: its control word and lookups)
+    template <class TTraitsType>
+    class REntryCache
+    {
+    public:
+        template <class TFunctorType>
+        TextureEntry* Acquire(const ID& arID, const TFunctorType& arFunctor);
+        TextureEntry* AcquireIfExist(const ID& arID);
+
+        BSTAtomicValue<unsigned int volatile> Ctrl;
+        TextureEntry** ppTable;
+        unsigned int TableSize;
+        unsigned int TombstoneCount;
+        unsigned int Active;
+        unsigned int MaxActive;
+        unsigned int Misses;
+        unsigned char unknown024[0x5c];
+    };
+
+    typedef REntryCache<TextureCacheTraits> TextureCache;
+
+    template <class TEntryType, class TEntryDBType>
+    class RHandleType;
+
+    typedef RHandleType<TextureEntry, EntryDB<BSTextureDB::DBTraits> > TextureHandle;
+
+    template <class TTraitsType>
+    struct EntryDBBase;
+
+    // src: PDB 1.10.155 (the database base for the texture traits: the demand entry points)
+    template <>
+    struct EntryDBBase<EntryDBTraits<BSTextureDB::DBTraits, EntryDB<BSTextureDB::DBTraits> > > : public EntryDBBaseUtil
+    {
+        void Release(TextureEntry* apEntry)
+        {
+            if (ReleaseEntryAction(apEntry))
+                ReleaseQueue.Push(apEntry, 63);
+        }
+
+        ErrorCode DemandEntry(const char* apNameText, TextureEntry* apEntry, TextureHandle& arResult, const BSTextureDB::DBTraits::ArgsType& arUserArgs, bool abSearchIfNoStream);
+        ErrorCode Demand(const char* apNameText, const ID& arNameID, TextureHandle& arResult, bool abCreateIfNotExist, const BSTextureDB::DBTraits::ArgsType& arUserArgs);
+
+        unsigned char unknown010[0x70];
+        TextureCache ECache;
+        unsigned char unknown100[0x22500];
+        EntryBucketQueue<TextureEntry, 64> ReleaseQueue;
+        unsigned char unknown22c08[0x78];
+    };
+
+    // src: PDB 1.10.155 (class, bases, virtual slots)
+    class IEntryDB
+    {
+    public:
+        struct NotifyLoadDone;
+
+        virtual ~IEntryDB();
+        virtual void CancelLoads() = 0;
+        virtual void FlushReleases() = 0;
+        virtual bool DoLoadIfSameOrBetter(unsigned int auiPriority) = 0;
+        virtual void DoMergeLoadsFromTo(unsigned int auiFrom, unsigned int auiTo) = 0;
+        virtual unsigned int UserFlush(NotifyLoadDone* apNotify, unsigned int auiCount) = 0;
+
+        unsigned char unknown008[0xf8];
+    };
+
+    extern EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+
+    // src: PDB 1.10.155 (the database: its layout up to the members used)
+    template <class TDBTraits>
+    class EntryDB : public IEntryDB, public EntryDBBase<EntryDBTraits<TDBTraits, EntryDB<TDBTraits> > >
+    {
+    public:
+        unsigned char unknown22d80[0x80];
+    };
+}
+
+extern BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+
+namespace BSResource
+{
+    // src: PDB 1.10.155 (the resource handle type: its entry member, release and assignment)
+    template <class TEntryType, class TEntryDBType>
+    class RHandleType
+    {
+    public:
+        RHandleType() : pEntry(0) {}
+        ~RHandleType() { Release(pEntry); }
+
+        static void Release(TEntryType* apEntry)
+        {
+            if (apEntry)
+                BSTSingletonSDMBase_pinstanceS_BSTextureDB->Release(apEntry);
+        }
+
+        RHandleType& operator=(TEntryType* apEntry)
+        {
+            TEntryType* pOldEntry = pEntry;
+            if (apEntry != pOldEntry)
+            {
+                pEntry = apEntry;
+                Release(pOldEntry);
+            }
+            return *this;
+        }
+
+        bool operator==(TEntryType* apEntry) { return pEntry == apEntry; }
+        TEntryType* operator->() const { return pEntry; }
+
+        TEntryType* pEntry;
+    };
+}
+
+namespace BSTextureStreamer
+{
+    // src: PDB 1.10.155 (struct, members, methods)
+    struct TextureDescHeader
+    {
+        TextureDescHeader(unsigned short ausChunkOffset);
+        ~TextureDescHeader();
+
+        BSResource::ID ID;
+        unsigned char ucDataFileIndex;
+        unsigned char ucChunkCount;
+        unsigned short usChunkOffset;
+    };
+
+    // src: PDB 1.10.155 (the chunk description)
+    struct ChunkDesc
+    {
+        ChunkDesc();
+        ~ChunkDesc();
+
+        unsigned __int64 uiDataFileOffset;
+        unsigned int uiSize;
+        unsigned int uiUncompressedSize;
+        unsigned short usMipFirst;
+        unsigned short usMipLast;
+        unsigned int uiPadding;
+    };
+
+    // src: PDB 1.10.155 (the streamed texture description and its constructor)
+    template <class TNativeType>
+    struct NativeDesc : public TextureDescHeader
+    {
+        NativeDesc() : TextureDescHeader(0), Info() { usChunkOffset = 0x18; }
+
+        BSGraphics::TextureHeader Info;
+        ChunkDesc ChunkA[4];
+        BSFixedString StreamName;
+    };
+
+    bool GetDesc(const BSResource::ID& arID, NativeDesc<BSGraphics::TextureHeader>& arDesc);
+    bool DemandLoadForHandle(const BSResource::TextureHandle& arHandle, const char* apName, const NativeDesc<BSGraphics::TextureHeader>& arDesc, bool abIsSRGB, unsigned int auiLoadLevel, bool abAllowDegrade);
+}
+
+void BSResource_REntryCache_NoOpFunctor_NiTexture(const BSResource::TextureEntry& arEntry); // src: PDB 1.10.155 0x140cb9e00
+BSResource::ErrorCode BSTextureStreamer_WaitForStreamedHandle(const BSResource::TextureHandle& arHandle); // src: PDB 1.10.155 0x141caef40, BSTextureStreamer::WaitForStreamedHandle
+
+// src: PDB 1.10.155 (the lookup closure's reader-pointer member and call operator; its own name is the compiler's)
+class lambda_e172693833dabca52a34d69e587c0514
+{
+public:
+    BSTSmartPointer<BSResource::SDirectory2::Cursor, BSResource::SDirectory2::ReaderHandlePolicy>* pReader;
+};
+
+// src: PDB 1.10.155 (DemandEntry of the texture database base)
+inline BSResource::ErrorCode BSResource::EntryDBBase<BSResource::TextureTraits>::DemandEntry(const char* apNameText, BSResource::TextureEntry* apEntry, BSResource::TextureHandle& arResult, const BSTextureDB::DBTraits::ArgsType& arUserArgs, bool abSearchIfNoStream)
+{
+    BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> pcurr;
+    BSResource::EntryDBBaseUtil::RequestAction eaction = BSResource::EntryDBBaseUtil::RA_NONE;
+    BSResource::ErrorCode eResult = DemandEntryAction(apNameText, apEntry, pcurr, eaction, abSearchIfNoStream);
+    arResult = apEntry;
+    if (eaction == BSResource::EntryDBBaseUtil::RA_LOAD)
+    {
+        const char* pcName = apNameText;
+        BSFixedString streamName;
+        if (!pcName || !*pcName)
+        {
+            if (pcurr->DoGetName(streamName))
+                pcName = streamName.QString();
+        }
+        BSTextureDB::DBTraits::Create(pcurr, pcName, arUserArgs, apEntry->Data);
+        BSResource::EntryDBBaseUtil::PostDemandEntryAction(apEntry);
+    }
+    return eResult;
+}
+
+// src: PDB 1.10.155 (Demand of the texture database base)
+inline BSResource::ErrorCode BSResource::EntryDBBase<BSResource::TextureTraits>::Demand(const char* apNameText, const BSResource::ID& arNameID, BSResource::TextureHandle& arResult, bool abCreateIfNotExist, const BSTextureDB::DBTraits::ArgsType& arUserArgs)
+{
+    BSResource::ErrorCode eResult = BSResource::EC_NOT_EXIST;
+    BSResource::TextureEntry* pEntry = nullptr;
+    if (abCreateIfNotExist)
+    {
+        pEntry = ECache.Acquire(arNameID, ns_BSTextureDB_Demand_BSResource::BSResource_REntryCache_NoOpFunctor_NiTexture);
+    }
+    else
+    {
+        pEntry = ECache.AcquireIfExist(arNameID);
+        if (!pEntry)
+        {
+            BSTSmartPointer<BSResource::SDirectory2::Cursor, BSResource::SDirectory2::ReaderHandlePolicy> reader = BSResource::SDirectory2::GetReader();
+            if (BSResource::SDirectory2::Exists(*reader, arNameID))
+            {
+                lambda_e172693833dabca52a34d69e587c0514 aReader;
+                aReader.pReader = &reader;
+                pEntry = ECache.Acquire(arNameID, aReader);
+            }
+        }
+    }
+    if (pEntry)
+    {
+        if (arResult == pEntry)
+            arResult = nullptr;
+        eResult = DemandEntry(apNameText, pEntry, arResult, arUserArgs, abCreateIfNotExist);
+    }
+    return eResult;
+}
+
+namespace BSTextureDB
+{
+    // src: PC_PDB_2019 0x141c96760
+    BSResource::ErrorCode Demand(const BSResource::ID& arID, NiPointer<NiTexture>& arResult, bool abIsCubeMap, unsigned int auiLoadLevel, bool abReplicateCubeMap, bool abIsSRGB, bool aAllowDegrade)
+    {
+        BSResource::TextureHandle handle;
+        arResult = 0;
+
+        BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader> desc;
+
+        BSResource::ErrorCode eResult;
+        if (BSTextureStreamer::GetDesc(arID, desc))
+        {
+            eResult = BSResource::EC_UNSUPPORTED;
+            BSResource::TextureEntry* pEntry = BSTSingletonSDMBase_pinstanceS_BSTextureDB->ECache.Acquire(arID, BSResource_REntryCache_NoOpFunctor_NiTexture);
+            if (pEntry)
+            {
+                if (handle == pEntry)
+                    handle = nullptr;
+                eResult = BSResource::EntryDBBaseUtil::RequestUserCreateAction(pEntry);
+            }
+            handle = pEntry;
+            if (eResult == BSResource::EC_NOT_EXIST)
+            {
+                if (BSTextureStreamer::DemandLoadForHandle(handle, 0, desc, abIsSRGB, auiLoadLevel, aAllowDegrade))
+                    eResult = BSResource::EC_NONE;
+                else
+                    eResult = BSResource::EC_FILE_ERROR;
+            }
+            else if (eResult == BSResource::EC_BUSY)
+            {
+                eResult = BSTextureStreamer_WaitForStreamedHandle(handle);
+            }
+        }
+        else
+        {
+            eResult = BSTSingletonSDMBase_pinstanceS_BSTextureDB->Demand(0, arID, handle, false, DBTraits::ArgsType(auiLoadLevel, abIsCubeMap, abReplicateCubeMap, false, abIsSRGB, aAllowDegrade));
+        }
+
+        if (eResult == BSResource::EC_NONE)
+            arResult = handle->Data;
+
+        return eResult;
+    }
+}
+}   // namespace ns_BSTextureDB_Demand_BSResource
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
 // @f4 0x141c97ef0
-namespace ns_BSTextureDB_QueuedHandles_AddRequest_char_bool_bool_u_int_bool_bool_bool {
+namespace ns_BSTextureDB_QueuedHandles_AddRequest_char {
 // src: PC_PDB_2019 0x141c97ef0
 
 class NiTexture;
@@ -875,14 +1498,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_23;
+extern "C" BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_23;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -979,10 +1602,10 @@ void BSTextureDB::QueuedHandles::AddRequest(const char* apName, bool ab1, bool a
         break;
     }
 }
-}   // namespace ns_BSTextureDB_QueuedHandles_AddRequest_char_bool_bool_u_int_bool_bool_bool
+}   // namespace ns_BSTextureDB_QueuedHandles_AddRequest_char
 
 // @f4 0x141c984c0
-namespace ns_BSTextureDB_StreamerRequest_BSTextureDB_2 {
+namespace ns_BSTextureDB_StreamerRequest_ID {
 class BSFixedString {
     const char* data;
 
@@ -1090,7 +1713,7 @@ BSResource::ErrorCode StreamerRequest(TextureHandle& arHandle, const BSResource:
     return result;
 }
 }
-}   // namespace ns_BSTextureDB_StreamerRequest_BSTextureDB_2
+}   // namespace ns_BSTextureDB_StreamerRequest_ID
 
 // @f4 0x141c99d10
 namespace ns_BSTextureStreamer_NativeDesc_BSGraphics_TextureHeader_dtor {
@@ -1211,14 +1834,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_23;
+extern "C" BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_23;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -1390,7 +2013,7 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSTextureDB::DBTraits, BS
 }   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSTextureDB
 
 // @f4 0x141c9b4f0
-namespace ns_BSResource_Streamer_PopBestRequest_BSTextureDB {
+namespace ns_BSResource_Streamer_PopBestRequest_NiTexture {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -1462,14 +2085,14 @@ struct CArgs {
 
 } // namespace BSResource
 
-extern bool BSResource_Streamer_ConsumeToSchedule_ModelLoader_3(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_BSTextureDB(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern void* BSFixedString_operator_assign_BSFixedString(void* dst, const void* src);
-extern void BSTIntrusiveRBTree_Remove_ModelLoader_3(BSResource::StreamRequest* pReq);
-extern void BSResource_Streamer_ReleaseRequestList_ModelLoader_3(void* streamer, BSResource::StreamRequest*& arpDeadHead);
+extern bool BSResource_Streamer_ConsumeToSchedule_NiTexture(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_NiTexture(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern void* BSFixedString_operator_assign(void* dst, const void* src);
+extern void BSTIntrusiveRBTree_Remove_NiTexture(BSResource::StreamRequest* pReq);
+extern void BSResource_Streamer_ReleaseRequestList_NiTexture(void* streamer, BSResource::StreamRequest*& arpDeadHead);
 
 inline BSResource::BSFixedString& BSResource::BSFixedString::operator=(const BSResource::BSFixedString& rhs) {
-    BSFixedString_operator_assign_BSFixedString(this, &rhs);
+    BSFixedString_operator_assign(this, &rhs);
     return *this;
 }
 
@@ -1495,11 +2118,11 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
     Entry* pResult = 0;
     StreamRequest* pDeadHead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_ModelLoader_3(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_NiTexture(this, &pDeadHead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSTextureDB(this, &pDeadHead);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_NiTexture(this, &pDeadHead);
             if (pReq) {
                 pResult = pReq->pEntry;
                 *apArgs = aArgs[(uint32_t)(pReq - aRequests)];
@@ -1526,7 +2149,7 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                     }
                     pBestNode = next;
                 }
-                BSTIntrusiveRBTree_Remove_ModelLoader_3(pReq);
+                BSTIntrusiveRBTree_Remove_NiTexture(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
                 StreamRequest* oldHead = pDeadHead;
@@ -1536,18 +2159,18 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_ModelLoader_3(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_NiTexture(this, &pDeadHead));
 
-    BSResource_Streamer_ReleaseRequestList_ModelLoader_3(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_NiTexture(this, pDeadHead);
     return pResult;
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_PopBestRequest_BSTextureDB
+}   // namespace ns_BSResource_Streamer_PopBestRequest_NiTexture
 
 // @f4 0x141c9b6d0
 namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSTextureDB {
-// Finds the entries registered under id in the list at +0x100 and offers each to BSResource_EntryDBBase_LoadEntryFromQueue_ModelLoader until one is taken.
+// Finds the entries registered under id in the list at +0x100 and offers each to BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB until one is taken.
 // Returns whether any entry was found.
 
 // src: symbol map (destructor bound at 0x141b41e60)
@@ -1559,23 +2182,23 @@ public:
     void* data;
 };
 
-void BSFixedString_ctor_void(BSFixedString* string);   // empty-string constructor (placeholder until shared)
+void BSFixedString_ctor(BSFixedString* string);   // empty-string constructor (placeholder until shared)
 
 struct SearchState
 {
-    SearchState() : current(NULL), first(true) { BSFixedString_ctor_void(&name); }
+    SearchState() : current(NULL), first(true) { BSFixedString_ctor(&name); }
 
     void* current;         // 00
     bool first;            // 08
     BSFixedString name;    // 10
 };
 
-void* BSResource_Streamer_PopRequestIfSameOrBetter_BSTextureDB(void* list, uint32_t id, SearchState* state);
+void* BSResource_Streamer_PopRequestIfSameOrBetter_NiTexture(void* list, uint32_t id, SearchState* state);
 
 class Owner
 {
 public:
-    bool BSResource_EntryDBBase_LoadEntryFromQueue_ModelLoader(void* entry, SearchState* state, bool flag);
+    bool BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB(void* entry, SearchState* state, bool flag);
     bool BSResource_EntryDBBase_PopIfSameOrBetter_BSTextureDB(uint32_t id, bool flag);
 
     char pad[0x100];
@@ -1585,13 +2208,13 @@ public:
 bool Owner::BSResource_EntryDBBase_PopIfSameOrBetter_BSTextureDB(uint32_t id, bool flag)
 {
     SearchState state;
-    void* entry = BSResource_Streamer_PopRequestIfSameOrBetter_BSTextureDB(list, id, &state);
+    void* entry = BSResource_Streamer_PopRequestIfSameOrBetter_NiTexture(list, id, &state);
     bool found = entry != NULL;
-    if (found && !BSResource_EntryDBBase_LoadEntryFromQueue_ModelLoader(entry, &state, flag))
+    if (found && !BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB(entry, &state, flag))
     {
-        while ((entry = BSResource_Streamer_PopRequestIfSameOrBetter_BSTextureDB(list, id, &state)) != NULL)
+        while ((entry = BSResource_Streamer_PopRequestIfSameOrBetter_NiTexture(list, id, &state)) != NULL)
         {
-            if (BSResource_EntryDBBase_LoadEntryFromQueue_ModelLoader(entry, &state, flag))
+            if (BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB(entry, &state, flag))
                 break;
         }
     }
@@ -1600,7 +2223,7 @@ bool Owner::BSResource_EntryDBBase_PopIfSameOrBetter_BSTextureDB(uint32_t id, bo
 }   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSTextureDB
 
 // @f4 0x141c9c0c0
-namespace ns_BSResource_Streamer_Request_BSTextureDB {
+namespace ns_BSResource_Streamer_Request_NiTexture {
 namespace BSStringPool { class Entry; }
 
 class BSFixedString {
@@ -1750,4 +2373,4 @@ bool BSResource::Streamer<BSResource::TextureHandle, 1024>::Request(Entry<NiPoin
     }
     return bResult;
 }
-}   // namespace ns_BSResource_Streamer_Request_BSTextureDB
+}   // namespace ns_BSResource_Streamer_Request_NiTexture

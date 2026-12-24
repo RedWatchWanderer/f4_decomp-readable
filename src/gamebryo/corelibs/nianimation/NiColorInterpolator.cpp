@@ -252,8 +252,8 @@ public:
 class NiColorA
 {
 public:
-    void NiColorA_LoadBinary_NiStream(NiStream& stream);   // reads the color
-    void NiColorA_SaveBinary_NiStream(NiStream& stream);   // writes the color
+    void NiColorA_LoadBinary(NiStream& stream);   // reads the color
+    void NiColorA_SaveBinary(NiStream& stream);   // writes the color
 
     float r;
     float g;
@@ -287,7 +287,7 @@ public:
 void NiColorInterpolator::NiColorInterpolator_LoadBinary(NiStream& stream)
 {
     NiKeyBasedInterpolator::NiKeyBasedInterpolator_LoadBinary(stream);
-    value.NiColorA_LoadBinary_NiStream(stream);
+    value.NiColorA_LoadBinary(stream);
     data = static_cast<NiColorData*>(stream.NiStream_ResolveLinkID());
 }
 }   // namespace ns_NiColorInterpolator_LoadBinary
@@ -527,8 +527,8 @@ public:
 class NiColorA
 {
 public:
-    void NiColorA_LoadBinary_NiStream(NiStream& stream);   // reads the color
-    void NiColorA_SaveBinary_NiStream(NiStream& stream);   // writes the color
+    void NiColorA_LoadBinary(NiStream& stream);   // reads the color
+    void NiColorA_SaveBinary(NiStream& stream);   // writes the color
 
     float r;
     float g;
@@ -562,7 +562,7 @@ public:
 void NiColorInterpolator::NiColorInterpolator_SaveBinary(NiStream& stream)
 {
     NiKeyBasedInterpolator::NiKeyBasedInterpolator_SaveBinary(stream);
-    value.NiColorA_SaveBinary_NiStream(stream);
+    value.NiColorA_SaveBinary(stream);
     stream.SaveLinkID(data);
 }
 }   // namespace ns_NiColorInterpolator_SaveBinary
@@ -594,19 +594,19 @@ enum MEM_CONTEXT : int
     kColorInterpolator = 0x74
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:
@@ -1081,7 +1081,7 @@ void NiColorInterpolator_dtor(RefOwner* self)
 }   // namespace ns_NiColorInterpolator_dtor
 
 // @f4 0x141c1f630
-namespace ns_NiPointer_NiColorData_operator_assign_NiColorData {
+namespace ns_NiPointer_NiColorData_operator_assign_NiColorInterpolator {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1097,7 +1097,7 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiColorData_operator_assign_NiColorData(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiColorData_operator_assign_NiColorInterpolator(RefCell42a* self, RefCounted42a* next)
 {
     RefCounted42a* prev = self->held;
 
@@ -1115,7 +1115,7 @@ RefCell42a* NiPointer_NiColorData_operator_assign_NiColorData(RefCell42a* self, 
 
     return self;
 }
-}   // namespace ns_NiPointer_NiColorData_operator_assign_NiColorData
+}   // namespace ns_NiPointer_NiColorData_operator_assign_NiColorInterpolator
 
 // @f4 0x141c1f680
 namespace ns_NiColorInterpolator_scalar_deleting_dtor {
@@ -1213,55 +1213,55 @@ void NiColorInterpolator_SetColorData(RefHolder_141c1f760* holder, RefObject_141
 }   // namespace ns_NiColorInterpolator_SetColorData
 
 // @f4 0x141c1f790
-namespace ns_NiColorInterpolator_Update_float_NiObjectNET_float {
-extern "C" bool NiInterpolator_Update_float_NiObjectNET_float(void* self, float time, void* target, float& value);
+namespace ns_NiColorInterpolator_Update {
+extern "C" bool NiInterpolator_Update(void* self, float time, void* target, float& value);
 // src: PC_PDB_2019 0x141c1f790
-bool NiColorInterpolator_Update_float_NiObjectNET_float(void* self, float time, void* target, float& value) { return NiInterpolator_Update_float_NiObjectNET_float(self, time, target, value); }
-}   // namespace ns_NiColorInterpolator_Update_float_NiObjectNET_float
+bool NiColorInterpolator_Update(void* self, float time, void* target, float& value) { return NiInterpolator_Update(self, time, target, value); }
+}   // namespace ns_NiColorInterpolator_Update
 
 // @f4 0x141c1f7a0
-namespace ns_NiColorInterpolator_Update_float_NiObjectNET_NiPoint3 {
-void NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+namespace ns_NiColorInterpolator_Update_NiPoint3 {
+void NiInterpolator_Update_NiPoint3();
 
-void NiColorInterpolator_Update_float_NiObjectNET_NiPoint3(void)
+void NiColorInterpolator_Update_NiPoint3(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+    NiInterpolator_Update_NiPoint3();
     return;
 }
-}   // namespace ns_NiColorInterpolator_Update_float_NiObjectNET_NiPoint3
+}   // namespace ns_NiColorInterpolator_Update_NiPoint3
 
 // @f4 0x141c1f7b0
-namespace ns_NiColorInterpolator_Update_float_NiObjectNET_NiQuatTransform {
-void NiInterpolator_Update_float_NiObjectNET_NiQuatTransform();
+namespace ns_NiColorInterpolator_Update_NiQuatTransform {
+void NiInterpolator_Update_NiQuatTransform();
 
-void NiColorInterpolator_Update_float_NiObjectNET_NiQuatTransform(void)
+void NiColorInterpolator_Update_NiQuatTransform(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiQuatTransform();
+    NiInterpolator_Update_NiQuatTransform();
     return;
 }
-}   // namespace ns_NiColorInterpolator_Update_float_NiObjectNET_NiQuatTransform
+}   // namespace ns_NiColorInterpolator_Update_NiQuatTransform
 
 // @f4 0x141c1f7c0
-namespace ns_NiColorInterpolator_Update_float_NiObjectNET_NiQuaternion {
-void NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+namespace ns_NiColorInterpolator_Update_NiQuaternion {
+void NiInterpolator_Update_NiQuaternion();
 
-void NiColorInterpolator_Update_float_NiObjectNET_NiQuaternion(void)
+void NiColorInterpolator_Update_NiQuaternion(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+    NiInterpolator_Update_NiQuaternion();
     return;
 }
-}   // namespace ns_NiColorInterpolator_Update_float_NiObjectNET_NiQuaternion
+}   // namespace ns_NiColorInterpolator_Update_NiQuaternion
 
 // @f4 0x141c1f7d0
-namespace ns_NiColorInterpolator_Update_float_NiObjectNET_bool {
-void NiInterpolator_Update_float_NiObjectNET_bool();
+namespace ns_NiColorInterpolator_Update_bool {
+void NiInterpolator_Update_bool();
 
-void NiColorInterpolator_Update_float_NiObjectNET_bool(void)
+void NiColorInterpolator_Update_bool(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_bool();
+    NiInterpolator_Update_bool();
     return;
 }
-}   // namespace ns_NiColorInterpolator_Update_float_NiObjectNET_bool
+}   // namespace ns_NiColorInterpolator_Update_bool
 
 // @f4 0x142af0a80
 namespace ns_init_NiColorInterpolator_ms_RTTI {

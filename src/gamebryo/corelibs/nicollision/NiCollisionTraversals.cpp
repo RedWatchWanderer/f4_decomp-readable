@@ -44,7 +44,7 @@ NiCollisionTraversals::IFindIntersections::~IFindIntersections()
 // @f4 0x141bdc270
 namespace ns_NiCollisionTraversals_InstallSpecializedIntersection {
 extern "C" void* NiCollisionTraversals_gInstalledIntersectionTests;
-extern "C" uint32_t NiCollisionTraversals_gInstalledIntersectionTests_part;
+extern "C" uint32_t NiCollisionTraversals_gInstalledIntersectionTests_at_10;
 extern "C" void BSTArray_Add_NiCollisionTraversals(void* self, void* ptr);
 
 extern "C" void NiCollisionTraversals_InstallSpecializedIntersection(void* self)
@@ -53,7 +53,7 @@ extern "C" void NiCollisionTraversals_InstallSpecializedIntersection(void* self)
     if (r9 == nullptr) {
         return;
     }
-    uint32_t r10d = NiCollisionTraversals_gInstalledIntersectionTests_part;
+    uint32_t r10d = NiCollisionTraversals_gInstalledIntersectionTests_at_10;
     uint32_t eax = 0xFFFFFFFF;
     uint32_t edx = 0;
     if (r10d != 0) {
@@ -658,7 +658,7 @@ int NiCollisionTraversals::TestPropagateCollisions(float fDeltaTime, NiCollision
 }   // namespace ns_NiCollisionTraversals_TestPropagateCollisions
 
 // @f4 0x141bdcda0
-namespace ns_NiCollisionTraversals_TestCollisions_float_NiCollisionGroup_Record_NiCollisionGroup_Record {
+namespace ns_NiCollisionTraversals_TestCollisions {
 struct Shape
 {
     char pad00[0x34];
@@ -707,10 +707,10 @@ bool NiCollisionTraversals_TestCollisions(float t, Object* a, Object* b)
     }
     return result;
 }
-}   // namespace ns_NiCollisionTraversals_TestCollisions_float_NiCollisionGroup_Record_NiCollisionGroup_Record
+}   // namespace ns_NiCollisionTraversals_TestCollisions
 
 // @f4 0x141bdce80
-namespace ns_NiCollisionTraversals_TestCollisions_float_NiCollisionGroup_Record_NiCollisionGroup_Record_bool {
+namespace ns_NiCollisionTraversals_TestCollisions_bool {
 struct Object;
 struct Entry;
 struct Node;
@@ -797,7 +797,7 @@ int NiCollisionTraversals::TestCollisions(float deltaTime, Object* record0, Node
     }
     return count;
 }
-}   // namespace ns_NiCollisionTraversals_TestCollisions_float_NiCollisionGroup_Record_NiCollisionGroup_Record_bool
+}   // namespace ns_NiCollisionTraversals_TestCollisions_bool
 
 // @f4 0x141bdcf20
 namespace ns_NiCollisionTraversals_TestCollisionsForRecord0 {
@@ -1442,7 +1442,7 @@ int PropagateCollisions(float fDeltaTime, NiCollisionGroup::Record& kRecord0,
 namespace ns_NiCollisionTraversals_FindCollisions {
 // src: PC_PDB_2019 0x141bdd440
 
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 class NiCollisionData { public: char collisionState[0x34]; int mode; };
 class NiAVObject { public: char sceneState[0x100]; NiCollisionData* collision; };
 class NiCollisionGroup {
@@ -1466,7 +1466,7 @@ public:
         void* triangle0;
         void* triangle1;
         Intersect() : root0(0),root1(0),object0(0),object1(0),
-            point(NiPoint3_ZERO_2),normal0(NiPoint3_ZERO_2),normal1(NiPoint3_ZERO_2),triangle0(0),triangle1(0) { time = 0.0f; }
+            point(NiPoint3_ZERO),normal0(NiPoint3_ZERO),normal1(NiPoint3_ZERO),triangle0(0),triangle1(0) { time = 0.0f; }
     };
 };
 namespace NiCollisionTraversals {
@@ -3125,13 +3125,13 @@ bool NiCollisionTraversals::FindIntersectionsSwitchNode(const NiPoint3& kOrigin,
 }   // namespace ns_NiCollisionTraversals_FindIntersectionsSwitchNode
 
 // @f4 0x141bdea40
-namespace ns_Find_NiCollisionTraversals {
+namespace ns_Find_BSTSmartPointer_NiCollisionTraversals_IFindIntersections_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_NiCollisionTraversals(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTSmartPointer_NiCollisionTraversals_IFindIntersections_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -3140,10 +3140,10 @@ int32_t Find_NiCollisionTraversals(BSTPointerArray* array, void* const* key, uin
     }
     return index;
 }
-}   // namespace ns_Find_NiCollisionTraversals
+}   // namespace ns_Find_BSTSmartPointer_NiCollisionTraversals_IFindIntersections_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor
 
 // @f4 0x141bdea90
-namespace ns_Find_NiCollisionTraversals_2 {
+namespace ns_Find_BSTSmartPointer_NiCollisionTraversals_IFindIntersections_BSTSmartPointerIntrusiveRefCount_BSTArray {
 struct PointerArray
 {
     void** entries;
@@ -3151,10 +3151,10 @@ struct PointerArray
     uint32_t allocatorFlags;
     uint32_t count;
 
-    int32_t Find_NiCollisionTraversals_2(void* const& key) const;
+    int32_t Find_BSTSmartPointer_NiCollisionTraversals_IFindIntersections_BSTSmartPointerIntrusiveRefCount_BSTArray(void* const& key) const;
 };
 
-int32_t PointerArray::Find_NiCollisionTraversals_2(void* const& key) const
+int32_t PointerArray::Find_BSTSmartPointer_NiCollisionTraversals_IFindIntersections_BSTSmartPointerIntrusiveRefCount_BSTArray(void* const& key) const
 {
     int32_t result = -1;
     uint32_t index = 0;
@@ -3166,7 +3166,7 @@ int32_t PointerArray::Find_NiCollisionTraversals_2(void* const& key) const
     }
     return result;
 }
-}   // namespace ns_Find_NiCollisionTraversals_2
+}   // namespace ns_Find_BSTSmartPointer_NiCollisionTraversals_IFindIntersections_BSTSmartPointerIntrusiveRefCount_BSTArray
 
 // @f4 0x141bdeae0
 namespace ns_BSTArray_ForEach_NiCollisionTraversals {
@@ -3240,8 +3240,8 @@ uint32_t BSTArray_ForEach_NiCollisionTraversals(const EntryArray* entries, Searc
 }   // namespace ns_BSTArray_ForEach_NiCollisionTraversals
 
 // @f4 0x141bdebb0
-namespace ns_IsInArray_NiCollisionTraversals {
-// Private type for IsInArray_NiCollisionTraversals (shared headers do not define it yet — Q5 debt).
+namespace ns_IsInArray_BSTSmartPointer_NiCollisionTraversals_IFindIntersections_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor {
+// Private type for IsInArray_BSTSmartPointer_NiCollisionTraversals_IFindIntersections_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor (shared headers do not define it yet — Q5 debt).
 struct PointerArray {
     void** items;              // 0x000
     char pad0008[8];
@@ -3250,7 +3250,7 @@ struct PointerArray {
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_NiCollisionTraversals(PointerArray* self, void* const* candidate)
+bool IsInArray_BSTSmartPointer_NiCollisionTraversals_IFindIntersections_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(PointerArray* self, void* const* candidate)
 {
     int found = -1;
 
@@ -3265,10 +3265,10 @@ bool IsInArray_NiCollisionTraversals(PointerArray* self, void* const* candidate)
 
     return found != -1;
 }
-}   // namespace ns_IsInArray_NiCollisionTraversals
+}   // namespace ns_IsInArray_BSTSmartPointer_NiCollisionTraversals_IFindIntersections_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor
 
 // @f4 0x141bdec10
-namespace ns_IsInArray_NiCollisionTraversals_2 {
+namespace ns_IsInArray_NiCollisionTraversals {
 namespace NiCollisionTraversals
 {
 // Interface for collision intersection testing traversals.  src: PDB 1.10.155
@@ -3292,7 +3292,7 @@ struct IntersectionTestArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // IsInArray<BSTSmartPointer<NiCollisionTraversals::IFindIntersections,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator,BSTSmartPointer<NiCollisionTraversals::IFindIntersections,BSTSmartPointerIntrusiveRefCount> >  // src: PDB 1.10.155
-bool IsInArray_NiCollisionTraversals_2(const IntersectionTestArray* arArray, const IntersectionTestPtr* arValue)
+bool IsInArray_NiCollisionTraversals(const IntersectionTestArray* arArray, const IntersectionTestPtr* arValue)
 {
     uint32_t iSize = arArray->size;
     int foundIndex = -1;
@@ -3313,7 +3313,7 @@ scan:
 done:
     return foundIndex != -1;
 }
-}   // namespace ns_IsInArray_NiCollisionTraversals_2
+}   // namespace ns_IsInArray_NiCollisionTraversals
 
 // @f4 0x141bdec70
 namespace ns_BSTArray_ctor_NiCollisionTraversals {
@@ -3457,7 +3457,7 @@ public:
 };
 
 // NiPoint3::ZERO, NiPoint2::ZERO and NiColorA::BLACK (src: PDB 1.10.155), static members the shared map does not name
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 extern const NiPoint2 NiPoint2_ZERO;
 extern const NiColorA NiColorA_BLACK;
 
@@ -3492,7 +3492,7 @@ public:
 
 // A pick record of pObject: no intersection, normal or texture point yet, no vertices, black.
 NiPick::Record::Record(NiAVObject* pObject)
-    : m_intersect(NiPoint3_ZERO_2), m_normal(NiPoint3_ZERO_2), m_fDistance(0.0f), m_texture(NiPoint2_ZERO),
+    : m_intersect(NiPoint3_ZERO), m_normal(NiPoint3_ZERO), m_fDistance(0.0f), m_texture(NiPoint2_ZERO),
       m_usTriangleIndex(0)
 {
     Initialize(pObject);
@@ -4011,7 +4011,7 @@ void BSTSmartPointerNiCollisionTraversals_IFindIntersectionsBSTSmartPointerIntru
 
 // @f4 0x141bdf6a0
 namespace ns_BSTArray_RemoveFast_NiCollisionTraversals {
-struct _141bdf6a0_Ref {
+struct Ref {
     void* vtbl;
     volatile long refCount;
     void Delete(int d) {
@@ -4020,18 +4020,18 @@ struct _141bdf6a0_Ref {
     }
 };
 
-struct _141bdf6a0_Ptr {
-    _141bdf6a0_Ref* p;
-    ~_141bdf6a0_Ptr() {
-        _141bdf6a0_Ref* r = p;
+struct Ptr {
+    Ref* p;
+    ~Ptr() {
+        Ref* r = p;
         if (r && _InterlockedDecrement(&r->refCount) == 0) {
             r->Delete(1);
         }
     }
 };
 
-struct _141bdf6a0_Arr {
-    _141bdf6a0_Ptr* data;
+struct Arr {
+    Ptr* data;
     uint32_t pad08;
     uint32_t cap;
     uint32_t size;
@@ -4040,17 +4040,17 @@ struct _141bdf6a0_Arr {
     void __fastcall RemoveRange(uint32_t idx, uint32_t count);
 };
 
-void __fastcall _141bdf6a0_Arr::RemoveRange(uint32_t idx, uint32_t count) {
+void __fastcall Arr::RemoveRange(uint32_t idx, uint32_t count) {
     uint32_t tail = size - idx - count;
     uint32_t moveCnt = count;
     if (tail < count) {
         moveCnt = tail;
     }
-    _141bdf6a0_Ptr* p = &data[idx];
+    Ptr* p = &data[idx];
     if (count) {
         uint64_t i = count;
         do {
-            p->~_141bdf6a0_Ptr();
+            p->~Ptr();
             ++p;
             --i;
         } while (i);
@@ -4252,7 +4252,7 @@ bool NiCollisionTraversals_InstalledIntersectionTests_TestApplies(InstalledInter
 // @f4 0x142af06f0
 namespace ns_init_NiCollisionTraversals_gInstalledIntersectionTests {
 extern unsigned char NiCollisionTraversals_gInstalledIntersectionTests[];
-extern unsigned char NiCollisionTraversals_gInstalledIntersectionTests_part[];
+extern unsigned char NiCollisionTraversals_gInstalledIntersectionTests_at_10[];
 void BSTArrayBase_ctor(void*);
 void BSTArrayHeapAllocator_ctor(void*);
 void atexit_atonexit(void (*)());
@@ -4261,7 +4261,7 @@ void atexit_NiCollisionTraversals_gInstalledIntersectionTests();
 void init_NiCollisionTraversals_gInstalledIntersectionTests()
 {
     BSTArrayHeapAllocator_ctor(NiCollisionTraversals_gInstalledIntersectionTests);
-    BSTArrayBase_ctor(NiCollisionTraversals_gInstalledIntersectionTests_part);
+    BSTArrayBase_ctor(NiCollisionTraversals_gInstalledIntersectionTests_at_10);
     atexit_atonexit(atexit_NiCollisionTraversals_gInstalledIntersectionTests);
 }
 }   // namespace ns_init_NiCollisionTraversals_gInstalledIntersectionTests

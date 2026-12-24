@@ -126,19 +126,19 @@ namespace GameScript
         };
 
         // takes the matching filters out of a script's filter set (kept copy 0x1412f46a0)
-        void BSTArray_ConditionalRemove_lambda_20562221_bool(BSTArray<HitFilter, BSTArrayHeapAllocator>* apFilters, HitFilter aFilter, bool abAll);
+        void BSTArray_ConditionalRemove_lambda_20562221(BSTArray<HitFilter, BSTArrayHeapAllocator>* apFilters, HitFilter aFilter, bool abAll);
 
         // takes one filter out of a script's filter set; the values it is matched by stay with the caller
         struct HitFilterFunctor;
 
         // the functor's own work (kept copy 0x1412ee960)
-        inline void lambda_cdd873e4_operator_call(const HitFilterFunctor& arFunctor, const BSTSmartPointer<HitFilterSet, BSTSmartPointerIntrusiveRefCount>& arFilterSet);
+        inline void BGSGameScriptCombatEventHandler_lambda_cdd873e4_operator_call(const HitFilterFunctor& arFunctor, const BSTSmartPointer<HitFilterSet, BSTSmartPointerIntrusiveRefCount>& arFilterSet);
 
         struct HitFilterFunctor
         {
             void operator()(const BSTSmartPointer<HitFilterSet, BSTSmartPointerIntrusiveRefCount>& arFilterSet) const
             {
-                lambda_cdd873e4_operator_call(*this, arFilterSet);
+                BGSGameScriptCombatEventHandler_lambda_cdd873e4_operator_call(*this, arFilterSet);
             }
 
             const unsigned __int64* m_pScriptObject;   // 0x00
@@ -152,7 +152,7 @@ namespace GameScript
         };
 
         // one filter is built from the captured values and taken out
-        inline void lambda_cdd873e4_operator_call(const HitFilterFunctor& arFunctor, const BSTSmartPointer<HitFilterSet, BSTSmartPointerIntrusiveRefCount>& arFilterSet)
+        inline void BGSGameScriptCombatEventHandler_lambda_cdd873e4_operator_call(const HitFilterFunctor& arFunctor, const BSTSmartPointer<HitFilterSet, BSTSmartPointerIntrusiveRefCount>& arFilterSet)
         {
             HitFilter filter;
             filter.uiScriptObject = *arFunctor.m_pScriptObject;
@@ -163,7 +163,7 @@ namespace GameScript
             filter.uiProjectile = *arFunctor.m_pProjectile;
             filter.uiCollision = *arFunctor.m_pCollision;
             filter.bBlockAttack = *arFunctor.m_pbBlockAttack;
-            BSTArray_ConditionalRemove_lambda_20562221_bool(&arFilterSet->Filters, filter, true);
+            BSTArray_ConditionalRemove_lambda_20562221(&arFilterSet->Filters, filter, true);
         }
     }
 }

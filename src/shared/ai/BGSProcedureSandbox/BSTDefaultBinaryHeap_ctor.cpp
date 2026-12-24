@@ -3,13 +3,13 @@
 struct BSTArrayBase;
 
 // One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry_1406fc190
+struct PointerEntry
 {
     void* value;
 };
 
-// BSTArray<PointerEntry_1406fc190, BSTArrayHeapAllocator>
-struct PointerEntryArray_1406fc190 : BSTArrayHeapAllocator
+// BSTArray<PointerEntry, BSTArrayHeapAllocator>
+struct PointerEntryArray : BSTArrayHeapAllocator
 {
     BSTArrayBase count;
 };
@@ -20,11 +20,11 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray_1406fc190* BSTDefaultBinaryHeap_ctor_BGSProcedureSandbox(PointerEntryArray_1406fc190* array, uint32_t capacity)
+PointerEntryArray* BSTDefaultBinaryHeap_ctor_BSTTuple(PointerEntryArray* array, uint32_t capacity)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry_1406fc190));
+    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
     return array;
 }

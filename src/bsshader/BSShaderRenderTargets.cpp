@@ -355,42 +355,42 @@ void BSShaderRenderTargets_Create() {
 }   // namespace ns_BSShaderRenderTargets_Create
 
 // @f4 0x1428975c0
-namespace ns_lambda_c92cf1b4_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BSShaderRenderTargets_lambda_c92cf1b4_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_c92cf1b4_operator_call(unsigned int* apValue, void** appObject)
+bool BSShaderRenderTargets_lambda_c92cf1b4_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_c92cf1b4_operator_call
+}   // namespace ns_BSShaderRenderTargets_lambda_c92cf1b4_operator_call
 
 // @f4 0x142897650
-namespace ns_lambda_d5f144a1_operator_call {
+namespace ns_BSShaderRenderTargets_lambda_d5f144a1_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_d5f144a1_operator_call(void*, void** handle)
+bool BSShaderRenderTargets_lambda_d5f144a1_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_d5f144a1_operator_call
+}   // namespace ns_BSShaderRenderTargets_lambda_d5f144a1_operator_call
 
 // @f4 0x142897670
-namespace ns_lambda_d5f144a1_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSShaderRenderTargets_lambda_d5f144a1_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_d5f144a1_helper_func_cdecl(void* apArg)
+bool BSShaderRenderTargets_lambda_d5f144a1_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_d5f144a1_helper_func_cdecl
+}   // namespace ns_BSShaderRenderTargets_lambda_d5f144a1_helper_func_cdecl
 
 // @f4 0x142b4ee80
 namespace ns_init_uPipboyTargetWidth {
@@ -404,22 +404,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton
-extern Setting uPipboyTargetWidth_2;   // INIPrefSetting "uPipboyTargetWidth:Display"
+extern Setting uPipboyTargetWidth;   // INIPrefSetting "uPipboyTargetWidth:Display"
 void SettingT_INIPrefSettingCollection_InitCollection();   // creates the INIPrefSettingCollection singleton on first use
 void atexit_uPipboyTargetWidth();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INIPrefSetting "uPipboyTargetWidth:Display": registers it with the INIPrefSettingCollection.
-// src: STRING "uPipboyTargetWidth:Display" (the key of the setting at uPipboyTargetWidth_2)
+// src: STRING "uPipboyTargetWidth:Display" (the key of the setting at uPipboyTargetWidth)
 void InitINIPrefSetting_uPipboyTargetWidth_Display()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection();
-    SettingT_INIPrefSettingCollection_pCollection->Add(&uPipboyTargetWidth_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INIPrefSettingCollection_pCollection->Add(&uPipboyTargetWidth);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_uPipboyTargetWidth);
 }
 }   // namespace ns_init_uPipboyTargetWidth
@@ -438,17 +438,17 @@ public:
 };
 
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
-extern void* uPipboyTargetWidth_2;
+extern void* uPipboyTargetWidth;
 extern unsigned char SettingT_INIPrefSettingCollection_vftable[];
 void SettingT_INIPrefSettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "uPipboyTargetWidth:Display" (the key of the setting at uPipboyTargetWidth_2)
+// src: STRING "uPipboyTargetWidth:Display" (the key of the setting at uPipboyTargetWidth)
 void DestroyINIPrefSetting_uPipboyTargetWidth_Display()
 {
-	uPipboyTargetWidth_2 = SettingT_INIPrefSettingCollection_vftable;
+	uPipboyTargetWidth = SettingT_INIPrefSettingCollection_vftable;
 	SettingT_INIPrefSettingCollection_InitCollection();
-	SettingT_INIPrefSettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&uPipboyTargetWidth_2));
-	Setting_dtor(&uPipboyTargetWidth_2);
+	SettingT_INIPrefSettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&uPipboyTargetWidth));
+	Setting_dtor(&uPipboyTargetWidth);
 }
 }   // namespace ns_atexit_uPipboyTargetWidth

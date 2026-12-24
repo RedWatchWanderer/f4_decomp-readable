@@ -89,33 +89,33 @@ struct LipSynchEntryDB
     BSResourceEntryBucketQueue releaseQueue; // 0x2700
 };
 
-extern LipSynchEntryDB* BSTSingletonSDMBase_pinstanceS_22;
-extern NMFM_InternalInstanceData* pUpdateList_2;
-extern NMFM_InternalInstanceData* pFreeList_2;
+extern LipSynchEntryDB* BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
+extern NMFM_InternalInstanceData* pUpdateList;
+extern NMFM_InternalInstanceData* pFreeList;
 extern unsigned char InternalStore[];
 extern unsigned char EmptyIdentifierSC_NonMorphFaceManagement[];
-extern BSSpinLock ProtectInternalDataLock_3;
+extern BSSpinLock ProtectInternalDataLock_2;
 
 void NMFM_InternalInstanceData_dtor(NMFM_InternalInstanceData* pInstanceData);
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void* pEntry);
-void BSResource_EntryQueue_Push_BGSProcedureHeadtrack(BSResourceEntryQueue* pQueue, void* pEntry);
+void BSResource_EntryQueue_Push_LipSynchAnim(BSResourceEntryQueue* pQueue, void* pEntry);
 
 namespace
 {
 // src: PC_PDB_2019 0x1409c4ca0
 void ReleaseInternalHandleData()
 {
-    for (NMFM_InternalInstanceData* pInstanceData = pUpdateList_2; pUpdateList_2 != nullptr; pInstanceData = pUpdateList_2)
+    for (NMFM_InternalInstanceData* pInstanceData = pUpdateList; pUpdateList != nullptr; pInstanceData = pUpdateList)
     {
-        ProtectInternalDataLock_3.Lock();
+        ProtectInternalDataLock_2.Lock();
 
         NMFM_InternalInstanceData* pPrevious = nullptr;
-        for (NMFM_InternalInstanceData* pCurrent = pUpdateList_2; pCurrent != nullptr; pPrevious = pCurrent, pCurrent = pCurrent->pNext)
+        for (NMFM_InternalInstanceData* pCurrent = pUpdateList; pCurrent != nullptr; pPrevious = pCurrent, pCurrent = pCurrent->pNext)
         {
             if (pCurrent == pInstanceData)
             {
-                if (pCurrent == pUpdateList_2)
-                    pUpdateList_2 = pUpdateList_2->pNext;
+                if (pCurrent == pUpdateList)
+                    pUpdateList = pUpdateList->pNext;
                 else
                     pPrevious->pNext = pCurrent->pNext;
                 break;
@@ -136,17 +136,17 @@ void ReleaseInternalHandleData()
             if (pEntry != nullptr)
             {
                 pInstanceData->hAnim.pEntry = nullptr;
-                LipSynchEntryDB* pEntryDB = BSTSingletonSDMBase_pinstanceS_22;
+                LipSynchEntryDB* pEntryDB = BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
                 if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(pEntry))
                 {
                     BSResourceEntryBucketQueue* pBucketQueue = &pEntryDB->releaseQueue;
                     uint32_t uiNextStep = pBucketQueue->uiStep + 1;
-                    BSResource_EntryQueue_Push_BGSProcedureHeadtrack(&pBucketQueue->buckets[static_cast<size_t>(uiNextStep) & 1], pEntry);
+                    BSResource_EntryQueue_Push_LipSynchAnim(&pBucketQueue->buckets[static_cast<size_t>(uiNextStep) & 1], pEntry);
                 }
             }
 
             GraphManagerHandle& spGraphManager = pInstanceData->spGraphManager;
-            pInstanceData->pNext = pFreeList_2;
+            pInstanceData->pNext = pFreeList;
             BSAnimationGraphManager* pGraphManager = spGraphManager.pPtr;
             if (pGraphManager != nullptr)
             {
@@ -154,10 +154,10 @@ void ReleaseInternalHandleData()
                 if (_InterlockedDecrement(&pGraphManager->uiRefCount) == 0)
                     delete pGraphManager;
             }
-            pFreeList_2 = pInstanceData;
+            pFreeList = pInstanceData;
         }
 
-        ProtectInternalDataLock_3.Unlock();
+        ProtectInternalDataLock_2.Unlock();
     }
 }
 }

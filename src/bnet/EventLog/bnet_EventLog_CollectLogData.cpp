@@ -132,7 +132,7 @@ struct EventLogResult
 typedef bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo> LogCallback;
 
 extern bnet::InternalBNet* bnet_g_bnet;
-bnet::EventLogResult bnet_AsyncOperationProxy_ctor_void();   // empty result
+bnet::EventLogResult bnet_AsyncOperationProxy_ctor_2();   // empty result
 bnet::EventLogResult bnet_EventLog_DoCollectLogData(const bnet::EventData& kData, uint32_t uiLevel, const bnet::LogContext& kContext,
                                    const bnet::LogDetails& kDetails, const LogCallback& kCallback);
 
@@ -155,7 +155,7 @@ EventLogResult CollectLogData(const EventData& kData, uint32_t uiLevel, const Lo
             else
                 pPosted->Call();
         }
-        return bnet_AsyncOperationProxy_ctor_void();
+        return bnet_AsyncOperationProxy_ctor_2();
     }
     return bnet_EventLog_DoCollectLogData(kData, uiLevel, kContext, kDetails, kCallback);
 }

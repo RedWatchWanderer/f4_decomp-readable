@@ -226,8 +226,8 @@ namespace BSResource
         static T& QInstance()
         {
             // the function-local static pinstanceS of BSTSingletonSDMBase<...>::QInstancePtr for this EntryDB (src: PDB 1.10.155); the shared map names no symbol there
-            extern T* BSTSingletonSDMBase_pinstanceS_16;
-            return *BSTSingletonSDMBase_pinstanceS_16;
+            extern T* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+            return *BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
         }
     };
 

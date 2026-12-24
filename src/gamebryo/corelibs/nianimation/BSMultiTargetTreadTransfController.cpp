@@ -74,11 +74,11 @@ static inline void* HeapAllocate(size_t size) {
     return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
 }
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextSave {
-    explicit ContextSave(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSave(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
@@ -123,7 +123,7 @@ BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController_CreateClo
 }   // namespace ns_BSMultiTargetTreadTransfController_CreateClone
 
 // @f4 0x141c1a930
-namespace ns_BSMultiTargetTreadTransfController_ctor_void {
+namespace ns_BSMultiTargetTreadTransfController_ctor {
 struct Object
 {
 	void** pVtable;
@@ -137,7 +137,7 @@ struct Object
 extern void* BSMultiTargetTreadTransfController_vftable[];
 void NiInterpController_ctor(Object* apThis);
 
-Object* BSMultiTargetTreadTransfController_ctor_void(Object* apThis)
+Object* BSMultiTargetTreadTransfController_ctor(Object* apThis)
 {
 	NiInterpController_ctor(apThis);
 	apThis->pVtable = BSMultiTargetTreadTransfController_vftable;
@@ -147,10 +147,10 @@ Object* BSMultiTargetTreadTransfController_ctor_void(Object* apThis)
 	apThis->u60 = 0;
 	return apThis;
 }
-}   // namespace ns_BSMultiTargetTreadTransfController_ctor_void
+}   // namespace ns_BSMultiTargetTreadTransfController_ctor
 
 // @f4 0x141c1a970
-namespace ns_BSMultiTargetTreadTransfController_ctor_u_short_u_short {
+namespace ns_BSMultiTargetTreadTransfController_ctor_ushort {
 struct Object2;
 
 struct Object {
@@ -167,7 +167,7 @@ void BSMultiTargetTreadTransfController_AllocateStorage(Object* self, uint16_t a
 
 extern char BSMultiTargetTreadTransfController_vftable;
 
-Object* BSMultiTargetTreadTransfController_ctor_u_short_u_short(Object* self, uint16_t first, uint16_t second, uint16_t third)
+Object* BSMultiTargetTreadTransfController_ctor_ushort(Object* self, uint16_t first, uint16_t second, uint16_t third)
 {
     NiInterpController_ctor((Object2*)self);
     self->vtable = &BSMultiTargetTreadTransfController_vftable;
@@ -178,7 +178,7 @@ Object* BSMultiTargetTreadTransfController_ctor_u_short_u_short(Object* self, ui
     BSMultiTargetTreadTransfController_AllocateStorage(self, first, second);
     return self;
 }
-}   // namespace ns_BSMultiTargetTreadTransfController_ctor_u_short_u_short
+}   // namespace ns_BSMultiTargetTreadTransfController_ctor_ushort
 
 // @f4 0x141c1a9e0
 namespace ns_BSMultiTargetTreadTransfController_dtor {
@@ -188,7 +188,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 void MemoryManager_Deallocate(void* buffer, void* block, bool zero);
 void MemoryManager_UpdateInitState(void* buffer, unsigned* state);
-void NiFree_void(void* block);
+void NiFree_NiMemoryDefines(void* block);
 void NiTimeController_dtor(void* controller);
 }
 
@@ -241,7 +241,7 @@ void BSMultiTargetTreadTransfController_dtor(Controller* controller)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, link, false);
     }
-    NiFree_void(controller->pLinksA);
+    NiFree_NiMemoryDefines(controller->pLinksA);
 
     NiTimeController_dtor(controller);
 }
@@ -288,7 +288,7 @@ uint64_t BSMultiTargetTreadTransfController_GetInterpolatorTarget(uint64_t arg1,
 }   // namespace ns_BSMultiTargetTreadTransfController_GetInterpolatorTarget
 
 // @f4 0x141c1ab00
-namespace ns_BSMultiTargetTreadTransfController_SetInterpolatorTarget_BSMultiTargetTreadTransfController {
+namespace ns_BSMultiTargetTreadTransfController_SetInterpolatorTarget_BSTreadTransfInterpolator {
 struct Entry
 {
     uint16_t unknown000;
@@ -309,7 +309,7 @@ struct Object
     Entry** unknown058;
 };
 
-void BSMultiTargetTreadTransfController_SetInterpolatorTarget_BSMultiTargetTreadTransfController(Object* object, uint16_t index, Source* source, uint16_t value, void* context)
+void BSMultiTargetTreadTransfController_SetInterpolatorTarget_BSTreadTransfInterpolator(Object* object, uint16_t index, Source* source, uint16_t value, void* context)
 {
     object->unknown058[index]->unknown008 = source;
     object->unknown058[index]->unknown010 = context;
@@ -319,11 +319,11 @@ void BSMultiTargetTreadTransfController_SetInterpolatorTarget_BSMultiTargetTread
         source->unknown108 |= 0x80;
     }
 }
-}   // namespace ns_BSMultiTargetTreadTransfController_SetInterpolatorTarget_BSMultiTargetTreadTransfController
+}   // namespace ns_BSMultiTargetTreadTransfController_SetInterpolatorTarget_BSTreadTransfInterpolator
 
 // @f4 0x141c1ab50
-namespace ns_BSMultiTargetTreadTransfController_SetInterpolatorTarget_u_short_NiAVObject {
-void BSMultiTargetTreadTransfController_SetInterpolatorTarget_u_short_NiAVObject(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+namespace ns_BSMultiTargetTreadTransfController_SetInterpolatorTarget {
+void BSMultiTargetTreadTransfController_SetInterpolatorTarget(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(arg2))) * 8));
@@ -334,7 +334,7 @@ void BSMultiTargetTreadTransfController_SetInterpolatorTarget_u_short_NiAVObject
     *reinterpret_cast<uint64_t*>(arg3 + 0x108) = (*reinterpret_cast<const uint64_t*>(arg3 + 0x108) | 0x80);
     return;
 }
-}   // namespace ns_BSMultiTargetTreadTransfController_SetInterpolatorTarget_u_short_NiAVObject
+}   // namespace ns_BSMultiTargetTreadTransfController_SetInterpolatorTarget
 
 // @f4 0x141c1ab80
 namespace ns_BSMultiTargetTreadTransfController_GetInterpolatorTargetIndex {

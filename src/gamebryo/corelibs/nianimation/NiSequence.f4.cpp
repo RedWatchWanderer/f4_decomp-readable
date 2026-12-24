@@ -9,7 +9,7 @@
 
 // @f4 0x141c44fb0
 namespace ns_NiSequence_dtor {
-void NiFree_void(void* pvMemory);
+void NiFree_NiMemoryDefines(void* pvMemory);
 
 extern volatile long NiRefObject_ms_uiObjects;
 
@@ -100,7 +100,7 @@ template <class T>
 class NiTMallocInterface
 {
 public:
-    static void Deallocate(T* pArray) { NiFree_void(pArray); }
+    static void Deallocate(T* pArray) { NiFree_NiMemoryDefines(pArray); }
 };
 
 template <class T>
@@ -175,19 +175,19 @@ public:
 // src: PC_PDB_2019 0x141c44fb0
 NiSequence::~NiSequence()
 {
-    NiFree_void(m_pcName);
+    NiFree_NiMemoryDefines(m_pcName);
 
     for (unsigned int ui = 0; ui < m_kCtrl.GetSize(); ui++)
     {
         m_kCtrl.RemoveAt(ui);
         char* pcName = m_kObjectName.RemoveAt(ui);
-        NiFree_void(pcName);
+        NiFree_NiMemoryDefines(pcName);
     }
 }
 }   // namespace ns_NiSequence_dtor
 
 // @f4 0x141c451f0
-namespace ns_NiSequence_CreateFromKFFile_NiStream_u_int_NiPointer_NiSequence_char {
+namespace ns_NiSequence_CreateFromKFFile_NiStream {
 // src: PC_PDB_2019 NiRTTI
 class NiRTTI {
 public:
@@ -348,10 +348,10 @@ void NiSequence::CreateFromKFFile(const NiStream& kStream, unsigned int uiIndex,
         aspSequence = 0;
     }
 }
-}   // namespace ns_NiSequence_CreateFromKFFile_NiStream_u_int_NiPointer_NiSequence_char
+}   // namespace ns_NiSequence_CreateFromKFFile_NiStream
 
 // @f4 0x141c460e0
-namespace ns_NiTArray_SetSize_NiSequence {
+namespace ns_NiTArray_SetSize_NiTransformController {
 // The base of Gamebryo's reference-counted objects.  src: RTTI
 class NiRefObject {
 public:
@@ -481,4 +481,4 @@ void NiTArray<NiPointer<NiTransformController>, NiTNewInterface<NiPointer<NiTran
     }
     NiTNewInterface<NiPointer<NiTransformController> >::Deallocate(saved);
 }
-}   // namespace ns_NiTArray_SetSize_NiSequence
+}   // namespace ns_NiTArray_SetSize_NiTransformController

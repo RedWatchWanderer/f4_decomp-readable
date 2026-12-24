@@ -70,7 +70,7 @@ class RenderTargetManager;
 
 extern void ImageSpaceTexture_SetTextureDepthBuffer(ImageSpaceTexture* self, int aiDepthBuffer);
 extern void BSGraphics_RenderTargetManager_AcquireRenderTarget(BSGraphics::RenderTargetManager* self, int aRenderTarget);
-extern void ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(ImageSpaceShaderParam* self, int aiIndex, float afVal0, float afVal1, float afVal2, float afVal3);
+extern void ImageSpaceShaderParam_SetPixelConstant_2(ImageSpaceShaderParam* self, int aiIndex, float afVal0, float afVal1, float afVal2, float afVal3);
 extern void ImageSpaceShaderParam_SetVertexConstant(ImageSpaceShaderParam* self, int aiIndex, float afVal0, float afVal1, float afVal2, float afVal3);
 extern int ImageSpaceTexture_GetRenderTarget(const ImageSpaceTexture* self);
 extern void ImageSpaceTexture_SetTextureRenderTarget(ImageSpaceTexture* self, int aiRenderTarget);
@@ -200,10 +200,10 @@ void ImageSpaceEffectBokehDepthOfField::Render(BSTriShape* apGeometry, ImageSpac
     BSGraphics_RenderTargetManager_AcquireRenderTarget(&BSGraphics_gRenderTargetManager, 0x55);
 
     ImageSpaceShaderParam* pparam = static_cast<ImageSpaceShaderParam*>(pEffectParamList.m_pBase[0]);
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pparam, 0, fNearEdge, fFarEdge, fRange, fRange);
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pparam, 1, fPixelX, fPixelXSkew, fPixelY, fSamples);
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pparam, 2, fVignetteRadius, fVignetteStrength, fStrength, fBlurFar);
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pparam, 3, fDepthScale, fDepthSum, fDepthRange, fFar);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 0, fNearEdge, fFarEdge, fRange, fRange);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 1, fPixelX, fPixelXSkew, fPixelY, fSamples);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 2, fVignetteRadius, fVignetteStrength, fStrength, fBlurFar);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 3, fDepthScale, fDepthSum, fDepthRange, fFar);
     ImageSpaceShaderParam_SetVertexConstant(pparam, 0, fWidth, fHeight, fHalfWidth, fHalfHeight);
     if (BSGraphics_gRenderTargetManager_bIsDynamicResolutionCurrentlyActivated)
         pparam->unk0c = true;
@@ -216,7 +216,7 @@ void ImageSpaceEffectBokehDepthOfField::Render(BSTriShape* apGeometry, ImageSpac
     peffect->Render(apGeometry, pparam);
 
     pparam = static_cast<ImageSpaceShaderParam*>(pEffectParamList.m_pBase[1]);
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pparam, 1, fPixelX, fPixelXSkew, fPixelY, fSamples);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 1, fPixelX, fPixelXSkew, fPixelY, fSamples);
     ImageSpaceTexture_SetTextureRenderTarget(&pdst, 0x54);
     ImageSpaceTexture_SetTextureRenderTarget(&psrc2, 0x55);
     peffect = pEffectList.m_pBase[1];
@@ -225,7 +225,7 @@ void ImageSpaceEffectBokehDepthOfField::Render(BSTriShape* apGeometry, ImageSpac
     peffect->Render(apGeometry, pparam);
 
     pparam = static_cast<ImageSpaceShaderParam*>(pEffectParamList.m_pBase[2]);
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pparam, 1, fPixelX, fPixelXSkew, fPixelY, fSamples);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 1, fPixelX, fPixelXSkew, fPixelY, fSamples);
     ImageSpaceTexture_SetTextureRenderTarget(&pdst, 0x55);
     ImageSpaceTexture_SetTextureRenderTarget(&psrc2, 0x54);
     peffect = pEffectList.m_pBase[2];
@@ -234,14 +234,14 @@ void ImageSpaceEffectBokehDepthOfField::Render(BSTriShape* apGeometry, ImageSpac
     peffect->Render(apGeometry, pparam);
 
     pparam = static_cast<ImageSpaceShaderParam*>(bOverride ? pEffectParamList.m_pBase[4] : pEffectParamList.m_pBase[3]);
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pparam, 0, fNearEdge, fFarEdge, fRange, fRange);
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pparam, 1, fPixelX, fPixelXSkew, fPixelY, fSamples);
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pparam, 2, fVignetteRadius, fVignetteStrength, fStrength, fBlurFar);
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pparam, 3, fDepthScale, fDepthSum, fDepthRange, fFar);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 0, fNearEdge, fFarEdge, fRange, fRange);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 1, fPixelX, fPixelXSkew, fPixelY, fSamples);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 2, fVignetteRadius, fVignetteStrength, fStrength, fBlurFar);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 3, fDepthScale, fDepthSum, fDepthRange, fFar);
     if (bOverride) {
         NiColorA tint = BSWaterShader_kUnderwaterFogColor * BSWaterShaderProperty_WaterColorMult;
-        ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pparam, 4, tint.r, tint.g, tint.b, tint.a);
-        ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pparam, 5, BSWaterShader_kUnderwaterFogParams.r, BSWaterShader_kUnderwaterFogParams.g, BSWaterShader_kUnderwaterFogParams.b, 0.0f);
+        ImageSpaceShaderParam_SetPixelConstant_2(pparam, 4, tint.r, tint.g, tint.b, tint.a);
+        ImageSpaceShaderParam_SetPixelConstant_2(pparam, 5, BSWaterShader_kUnderwaterFogParams.r, BSWaterShader_kUnderwaterFogParams.g, BSWaterShader_kUnderwaterFogParams.b, 0.0f);
     }
     ImageSpaceShaderParam_SetVertexConstant(pparam, 0, fWidth, fHeight, fHalfWidth, fHalfHeight);
     ImageSpaceTexture_SetTextureRenderTarget(&pdst, ImageSpaceTexture_GetRenderTarget(textures.m_pBase[1]));

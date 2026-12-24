@@ -28,7 +28,7 @@ inline void* GameHeapAllocateAligned(size_t size, uint32_t alignment)
 class DebrisInstanceNode;
 struct NodeSource;
 
-DebrisInstanceNode* NVFlex_DebrisInstanceNode_ctor_void(void* memory);
+DebrisInstanceNode* NVFlex_DebrisInstanceNode_ctor(void* memory);
 
 class DebrisInstanceNode
 {
@@ -41,7 +41,7 @@ public:
 DebrisInstanceNode* DebrisInstanceNode::NVFlex_DebrisInstanceNode_CreateClone(NodeSource* source)
 {
     void* memory = GameHeapAllocateAligned(0x1f0, 0x10);
-    DebrisInstanceNode* clone = memory ? NVFlex_DebrisInstanceNode_ctor_void(memory) : 0;
+    DebrisInstanceNode* clone = memory ? NVFlex_DebrisInstanceNode_ctor(memory) : 0;
     NVFlex_DebrisInstanceNode_CopyMembers(clone, source);
     return clone;
 }
@@ -315,7 +315,7 @@ void TransformTracker::NVFlex_DebrisInstanceNode_UpdateWorldData()
 }   // namespace ns_NVFlex_DebrisInstanceNode_UpdateWorldData
 
 // @f4 0x1428349f0
-namespace ns_NVFlex_DebrisInstanceNode_ctor_void {
+namespace ns_NVFlex_DebrisInstanceNode_ctor {
 struct Object;
 
 struct Object
@@ -333,13 +333,13 @@ struct Object
 extern unsigned char NVFlex_DebrisInstanceNode_vftable[];
 void* BSFixedString_ctor_char(void*, const char*);
 void BSFixedString_dtor(void*);
-void NiObjectNET_SetName_NiObjectNET_2(void*, void*);
-void BSNiNode_ctor_void(void*);
+void NiObjectNET_SetName_2(void*, void*);
+void BSNiNode_ctor(void*);
 
-void* NVFlex_DebrisInstanceNode_ctor_void(Object* apArg1)
+void* NVFlex_DebrisInstanceNode_ctor(Object* apArg1)
 {
     __int64 tmp;
-    BSNiNode_ctor_void(apArg1);
+    BSNiNode_ctor(apArg1);
     apArg1->m0 = NVFlex_DebrisInstanceNode_vftable;
     apArg1->m1c0 = 0;
     (&apArg1->m1c8)[0] = 0;
@@ -347,31 +347,31 @@ void* NVFlex_DebrisInstanceNode_ctor_void(Object* apArg1)
     apArg1->m1d8 = 0;
     apArg1->m148 = 0;
     void* result2 = BSFixedString_ctor_char(&tmp, "FLEX");
-    NiObjectNET_SetName_NiObjectNET_2(apArg1, result2);
+    NiObjectNET_SetName_2(apArg1, result2);
     BSFixedString_dtor(&tmp);
     return apArg1;
 }
-}   // namespace ns_NVFlex_DebrisInstanceNode_ctor_void
+}   // namespace ns_NVFlex_DebrisInstanceNode_ctor
 
 // @f4 0x142834a70
-namespace ns_NVFlex_DebrisInstanceNode_ctor_u_int64_BSGeometry {
-extern uint8_t string_110[];
+namespace ns_NVFlex_DebrisInstanceNode_ctor_uint64 {
+extern uint8_t str_FLEX[];
 extern uint8_t NVFlex_DebrisInstanceNode_vftable[];
-void BSNiNode_ctor_void();
+void BSNiNode_ctor();
 uint64_t BSFixedString_ctor_char(uint64_t, uint64_t);
-void NiObjectNET_SetName_NiObjectNET_2(uint64_t, uint64_t);
+void NiObjectNET_SetName_2(uint64_t, uint64_t);
 void BSFixedString_dtor(uint64_t);
 void NVFlex_DebrisInstanceNode_CacheProperties(uint64_t);
 void NVFlex_DebrisInstanceNode_CachePreviousWorldTransform(uint64_t);
 void NVFlex_DebrisInstanceNode_CacheWorldTransform(uint64_t);
 
-uint64_t * NVFlex_DebrisInstanceNode_ctor_u_int64_BSGeometry(uint64_t *argument1,uint64_t argument2,int64_t argument3)
+uint64_t * NVFlex_DebrisInstanceNode_ctor_uint64(uint64_t *argument1,uint64_t argument2,int64_t argument3)
 
 {
   uint64_t value1;
   uint8_t auStackX_8 [8];
 
-  BSNiNode_ctor_void();
+  BSNiNode_ctor();
   argument1[0x28] = argument2;
   *argument1 = (uint64_t)NVFlex_DebrisInstanceNode_vftable;
   argument1[0x29] = argument3;
@@ -382,15 +382,15 @@ uint64_t * NVFlex_DebrisInstanceNode_ctor_u_int64_BSGeometry(uint64_t *argument1
   argument1[0x39] = 0;
   argument1[0x3a] = 0;
   argument1[0x3b] = 0;
-  value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8),(uint64_t)((uint64_t)string_110));
-  NiObjectNET_SetName_NiObjectNET_2((uint64_t)(argument1),(uint64_t)(value1));
+  value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8),(uint64_t)((uint64_t)str_FLEX));
+  NiObjectNET_SetName_2((uint64_t)(argument1),(uint64_t)(value1));
   BSFixedString_dtor((uint64_t)(auStackX_8));
   NVFlex_DebrisInstanceNode_CacheProperties((uint64_t)(argument1));
   NVFlex_DebrisInstanceNode_CachePreviousWorldTransform((uint64_t)(argument1));
   NVFlex_DebrisInstanceNode_CacheWorldTransform((uint64_t)(argument1));
   return argument1;
 }
-}   // namespace ns_NVFlex_DebrisInstanceNode_ctor_u_int64_BSGeometry
+}   // namespace ns_NVFlex_DebrisInstanceNode_ctor_uint64
 
 // @f4 0x142834b30
 namespace ns_NVFlex_DebrisInstanceNode_CacheProperties {
@@ -555,42 +555,42 @@ void NVFlex::DebrisInstanceNode::CacheProperties()
 }   // namespace ns_NVFlex_DebrisInstanceNode_CacheProperties
 
 // @f4 0x142834d50
-namespace ns_lambda_dde78b9c_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_DebrisInstanceNode_lambda_dde78b9c_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_dde78b9c_operator_call(unsigned int* apValue, void** appObject)
+bool DebrisInstanceNode_lambda_dde78b9c_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_dde78b9c_operator_call
+}   // namespace ns_DebrisInstanceNode_lambda_dde78b9c_operator_call
 
 // @f4 0x142834de0
-namespace ns_lambda_78ff440d_operator_call {
+namespace ns_DebrisInstanceNode_lambda_78ff440d_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_78ff440d_operator_call(void*, void** handle)
+bool DebrisInstanceNode_lambda_78ff440d_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_78ff440d_operator_call
+}   // namespace ns_DebrisInstanceNode_lambda_78ff440d_operator_call
 
 // @f4 0x142834e00
-namespace ns_lambda_78ff440d_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_DebrisInstanceNode_lambda_78ff440d_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_78ff440d_helper_func_cdecl(void* apArg)
+bool DebrisInstanceNode_lambda_78ff440d_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_78ff440d_helper_func_cdecl
+}   // namespace ns_DebrisInstanceNode_lambda_78ff440d_helper_func_cdecl
 
 // @f4 0x142834e50
 namespace ns_NVFlex_DebrisInstanceNode_scalar_deleting_dtor {

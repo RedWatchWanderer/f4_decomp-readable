@@ -1,14 +1,18 @@
 // Functions of game/ai/combat/CombatTargetSelector in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "Actor.h"
+#include "AITimer.h"
+#include "NiPoint3.h"
 #include "MemoryManager.h"
 #include <new>
 #include <float.h>
-#include "NiPoint3.h"
 
 // @f4 0x1410a29e0
-namespace ns_lambda_3917b636_operator_call_CombatTargetSelector {
+namespace ns_CombatTargetSelector_lambda_3917b636_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -19,24 +23,24 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_4;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_3917b636_operator_call_CombatTargetSelector(HandleOwner* owner, void** handle)
+bool CombatTargetSelector_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper((char*)BSTSingletonSDMBase_pinstanceS_4 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_CombatTargetSelector
+}   // namespace ns_CombatTargetSelector_lambda_3917b636_operator_call
 
 // @f4 0x1410a2a30
-namespace ns_lambda_4b841932_operator_call_CombatTargetSelector {
+namespace ns_CombatTargetSelector_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -44,23 +48,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_CombatTargetSelector(void* context, ManagedObject* const& object)
+bool CombatTargetSelector_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_CombatTargetSelector
+}   // namespace ns_CombatTargetSelector_lambda_4b841932_operator_call
 
 // @f4 0x1410a2a80
 namespace ns_CombatTargetSelector_ctor {
@@ -346,14 +350,14 @@ void CombatTargetSelector_FinishLoadGame()
 // @f4 0x1410a2d00
 namespace ns_CombatTargetSelector_GetObjectType {
 extern uint32_t CombatTargetSelector_GetClassType_local_static_guard, CombatTargetSelector_GetClassType_uiclassType;
-extern const char string_940[];
+extern const char str_CombatTargetSelector[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatTargetSelector; caches the registered type ID.
 uint32_t CombatTargetSelector_GetObjectType() {
     if (!(CombatTargetSelector_GetClassType_local_static_guard & 1)) {
         CombatTargetSelector_GetClassType_local_static_guard |= 1;
-        return CombatTargetSelector_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_940);
+        return CombatTargetSelector_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTargetSelector);
     }
     return CombatTargetSelector_GetClassType_uiclassType;
 }
@@ -391,8 +395,8 @@ extern unsigned char CombatTargetSelector_vftable[];
 extern unsigned char CombatTargetSelectorStandard_vftable[];
 void CombatEventSource_Register(void*, int, void*);
 void CombatController_AddTargetSelector(void*, void*, int);
-void CombatPtr_ctor_void(void*, void*);
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPtr_CombatUnreachableTargetAddedEvent();
+void CombatPtr_ctor(void*, void*);
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard();
 
 void* CombatTargetSelectorStandard_ctor(Object* apArg1, void* apArg2, int apArg3)
 {
@@ -409,9 +413,9 @@ void* CombatTargetSelectorStandard_ctor(Object* apArg1, void* apArg2, int apArg3
     (&apArg1->m0)[0] = CombatTargetSelectorStandard_vftable;
     apArg1->m28 = 0xff7fffff;
     apArg1->m2c = 0xff7fffff;
-    CombatPtr_ctor_void(&tmp, apArg1);
+    CombatPtr_ctor(&tmp, apArg1);
     void* value = apArg1->m10;
-    tmp.m10 = (void*)CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPtr_CombatUnreachableTargetAddedEvent;
+    tmp.m10 = (void*)CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard;
     CombatEventSource_Register(value, CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID, &tmp);
     return apArg1;
 }
@@ -422,7 +426,7 @@ namespace ns_CombatTargetSelectorStandard_dtor {
 extern "C" void* CombatTargetSelectorStandard_vftable;
 extern "C" void* CombatTargetSelector_vftable;
 extern "C" int CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;
-extern "C" void CombatPtr_ctor_void(void* self, void* obj);
+extern "C" void CombatPtr_ctor(void* self, void* obj);
 extern "C" void CombatEventSource_Unregister(void* self, int a, void* b);
 extern "C" void CombatController_RemoveTargetSelector(void* self, void* obj);
 extern "C" void CombatObjectBase_dtor(void* self);
@@ -438,7 +442,7 @@ extern "C" void CombatTargetSelectorStandard_dtor(CombatTargetSelectorStandard* 
     self->vtable = &CombatTargetSelectorStandard_vftable;
     if (self->unk10 != nullptr) {
         uint8_t local[16];
-        CombatPtr_ctor_void(local, self);
+        CombatPtr_ctor(local, self);
         CombatEventSource_Unregister(self->unk10, CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID, local);
     }
     void* p = self->unk10;
@@ -467,7 +471,7 @@ struct Localm18
 };
 
 extern unsigned int CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;
-void CombatPtr_ctor_void(void*, Object*);
+void CombatPtr_ctor(void*, Object*);
 void CombatEventSource_Unregister(unsigned __int64, unsigned int, void*);
 
 void CombatTargetSelectorStandard_ClearCombatController(Object* apThis)
@@ -475,7 +479,7 @@ void CombatTargetSelectorStandard_ClearCombatController(Object* apThis)
 	Localm18 kLocalm18;
 	if (apThis->u10)
 	{
-	CombatPtr_ctor_void(&kLocalm18, apThis);
+	CombatPtr_ctor(&kLocalm18, apThis);
 	CombatEventSource_Unregister(apThis->u10, CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID, &kLocalm18);
 	apThis->u10 = 0;
 	return;
@@ -582,8 +586,8 @@ struct Localm28
 };
 
 extern unsigned int CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPtr_CombatUnreachableTargetAddedEvent();
-void CombatPtr_ctor_void(void*, Object*);
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard();
+void CombatPtr_ctor(void*, Object*);
 void CombatEventSource_Register(unsigned __int64, unsigned int, void*);
 
 void CombatTargetSelectorStandard_FinishLoadGame(Object* apThis)
@@ -591,10 +595,10 @@ void CombatTargetSelectorStandard_FinishLoadGame(Object* apThis)
 	Localm28 kLocalm28;
 	if (apThis->u10)
 	{
-	CombatPtr_ctor_void(&kLocalm28, apThis);
+	CombatPtr_ctor(&kLocalm28, apThis);
 	unsigned int v0 = CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;
 	unsigned __int64 v1 = apThis->u10;
-	kLocalm28.pfn10 = CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPtr_CombatUnreachableTargetAddedEvent;
+	kLocalm28.pfn10 = CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard;
 	CombatEventSource_Register(v1, v0, &kLocalm28);
 	}
 }
@@ -603,18 +607,189 @@ void CombatTargetSelectorStandard_FinishLoadGame(Object* apThis)
 // @f4 0x1410a3120
 namespace ns_CombatTargetSelectorStandard_GetObjectType {
 extern uint32_t CombatTargetSelectorStandard_GetClassType_local_static_guard, CombatTargetSelectorStandard_GetClassType_uiclassType;
-extern const char string_941[];
+extern const char str_CombatTargetSelectorStandard[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatTargetSelectorStandard; caches the registered type ID.
 uint32_t CombatTargetSelectorStandard_GetObjectType() {
     if (!(CombatTargetSelectorStandard_GetClassType_local_static_guard & 1)) {
         CombatTargetSelectorStandard_GetClassType_local_static_guard |= 1;
-        return CombatTargetSelectorStandard_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_941);
+        return CombatTargetSelectorStandard_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTargetSelectorStandard);
     }
     return CombatTargetSelectorStandard_GetClassType_uiclassType;
 }
 }   // namespace ns_CombatTargetSelectorStandard_GetObjectType
+
+// @f4 0x1410a3c20
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+namespace ns_CombatTargetSelectorStandard_CheckAcquiringTargetDetection {
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x14108d640
+class CombatState {
+public:
+    bool GetTargetLastSuspectedLocation(NiPoint3& location) const;
+};
+
+// src: Reasoned name from the range comparison. The preceding fields are unresolved.
+class CombatDetectionData {
+    uint64_t unk000;
+    uint64_t unk008;
+    uint64_t unk010;
+    uint64_t unk018;
+    uint64_t unk020;
+    uint64_t unk028;
+    uint64_t unk030;
+    uint64_t unk038;
+    uint64_t unk040;
+    uint64_t unk048;
+    uint64_t unk050;
+    uint64_t unk058;
+    uint64_t unk060;
+    uint64_t unk068;
+    uint64_t unk070;
+    uint64_t unk078;
+    uint64_t unk080;
+    uint64_t unk088;
+    uint64_t unk090;
+    uint64_t unk098;
+    uint64_t unk0A0;
+    uint64_t unk0A8;
+    uint64_t unk0B0;
+    uint64_t unk0B8;
+    uint64_t unk0C0;
+    uint64_t unk0C8;
+    uint64_t unk0D0;
+    uint64_t unk0D8;
+    uint64_t unk0E0;
+    uint64_t unk0E8;
+    uint64_t unk0F0;
+    uint64_t unk0F8;
+    uint64_t unk100;
+    uint64_t unk108;
+    uint64_t unk110;
+    uint64_t unk118;
+    uint64_t unk120;
+    uint64_t unk128;
+    uint64_t unk130;
+    uint64_t unk138;
+    uint64_t unk140;
+    uint64_t unk148;
+    uint64_t unk150;
+    uint64_t unk158;
+    uint64_t unk160;
+    uint64_t unk168;
+    uint64_t unk170;
+    uint64_t unk178;
+    uint64_t unk180;
+    uint64_t unk188;
+    uint64_t unk190;
+    uint64_t unk198;
+    uint64_t unk1A0;
+    uint64_t unk1A8;
+    uint64_t unk1B0;
+    uint64_t unk1B8;
+    uint64_t unk1C0;
+    uint64_t unk1C8;
+    uint64_t unk1D0;
+    uint32_t unk1D8;
+
+public:
+    float detectionRadius;
+};
+
+// src: PC_PDB_2019 0x14089c630
+class CombatController {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+
+public:
+    CombatState* state;
+    CombatDetectionData* detectionData;
+};
+
+// src: PC_PDB_2019 0x1408c0660
+class CombatPositionMap {
+public:
+    enum POSITION {
+        kDestination // src: Reasoned name for the reserved movement destination.
+    };
+
+    bool GetReservedPosition(Actor* actor, NiPoint3& position, POSITION type) const;
+};
+
+// src: PC_PDB_2019 0x1410b6b10
+class CombatUtilities {
+public:
+    static float CalculateDistanceSquared(const TESObjectREFR* reference, const NiPoint3& point);
+};
+
+extern CombatPositionMap* BSTSingletonSDMBase_pinstanceS_CombatPositionMap;
+
+// src: PC_PDB_2019 0x1410a2a80
+class CombatTargetSelector {
+public:
+    virtual ~CombatTargetSelector();
+
+private:
+    uint64_t unk08;
+
+protected:
+    CombatController* controller;
+
+private:
+    uint64_t unk18;
+    uint64_t unk20;
+};
+
+class CombatTargetSelectorStandard : public CombatTargetSelector {
+protected:
+    bool CheckAcquiringTargetDetection(Actor& arAttacker) const;
+
+private:
+    AITimer UpdateTimer;
+};
+
+// src: PC_PDB_2019 0x1410a3c20
+bool CombatTargetSelectorStandard::CheckAcquiringTargetDetection(Actor& arAttacker) const
+{
+    bool detected = false;
+    NiPoint3 targetLocation = NiPoint3::ZERO;
+    const CombatState& state = *controller->state;
+    if (state.GetTargetLastSuspectedLocation(targetLocation)) {
+        const float radius = controller->detectionData->detectionRadius;
+        struct DetectionDistances {
+            float attackerSquared;
+            float radiusSquared;
+        };
+        const DetectionDistances distances = {
+            CombatUtilities::CalculateDistanceSquared(&arAttacker, targetLocation),
+            radius * radius
+        };
+        if (distances.attackerSquared > distances.radiusSquared) {
+            NiPoint3 destination = NiPoint3::ZERO;
+            if (BSTSingletonSDMBase_pinstanceS_CombatPositionMap->GetReservedPosition(&arAttacker, destination, CombatPositionMap::kDestination)) {
+                const NiPoint3 offset = destination - targetLocation;
+                if (offset.Dot(offset) < distances.radiusSquared) {
+                    detected = true;
+                }
+            }
+        }
+    }
+    return detected;
+}
+}   // namespace ns_CombatTargetSelectorStandard_CheckAcquiringTargetDetection
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
 // @f4 0x1410a3d70
 namespace ns_CombatTargetSelectorStandard_ProcessEvent {
@@ -734,7 +909,7 @@ struct PreferredRefHandle {
 
 class PreferredSaveBuffer;
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const PreferredRefHandle& handle, PreferrededReferencePointer& reference) throw();  // looks the handle up
-void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(PreferredSaveBuffer* buffer, PreferrededReference* reference, int unk) throw();      // writes a reference
+void BGSSaveGameBuffer_SaveFormID_TESForm(PreferredSaveBuffer* buffer, PreferrededReference* reference, int unk) throw();      // writes a reference
 void AITimer_SaveGame(void* value, PreferredSaveBuffer* buffer);  // saves the member at +0x28
 // src: RTTI (.?AVCombatTargetSelectorPreferred@@, a CombatTargetSelector); fields from this function
 struct PreferredSaveView {
@@ -755,7 +930,7 @@ void CombatTargetSelectorPreferred_SaveGame(PreferredSaveView* object, Preferred
     target.object = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(PreferredRefHandle(object->preferred), target);
     PreferrededReference* reference = target.object;
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(buffer, reference, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, reference, 0);
     // the NiPointer's release
     if (reference) {
         PreferredHandleRefObject* ref = &reference->handleRef;
@@ -806,14 +981,14 @@ void CombatTargetSelectorPreferred_LoadGame(TargetSelectorPreferredLoadView* sel
 // @f4 0x1410a3f10
 namespace ns_CombatTargetSelectorPreferred_GetObjectType {
 extern uint32_t CombatTargetSelectorPreferred_GetClassType_local_static_guard, CombatTargetSelectorPreferred_GetClassType_uiclassType;
-extern const char string_942[];
+extern const char str_CombatTargetSelectorPreferred[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatTargetSelectorPreferred; caches the registered type ID.
 uint32_t CombatTargetSelectorPreferred_GetObjectType() {
     if (!(CombatTargetSelectorPreferred_GetClassType_local_static_guard & 1)) {
         CombatTargetSelectorPreferred_GetClassType_local_static_guard |= 1;
-        return CombatTargetSelectorPreferred_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_942);
+        return CombatTargetSelectorPreferred_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTargetSelectorPreferred);
     }
     return CombatTargetSelectorPreferred_GetClassType_uiclassType;
 }
@@ -955,14 +1130,14 @@ Out* CombatTargetSelectorFixed_SelectTarget(void* self, Out* out)
 // @f4 0x1410a40a0
 namespace ns_CombatTargetSelectorFixed_GetObjectType {
 extern uint32_t CombatTargetSelectorFixed_GetClassType_local_static_guard, CombatTargetSelectorFixed_GetClassType_uiclassType;
-extern const char string_943[];
+extern const char str_CombatTargetSelectorFixed[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatTargetSelectorFixed; caches the registered type ID.
 uint32_t CombatTargetSelectorFixed_GetObjectType() {
     if (!(CombatTargetSelectorFixed_GetClassType_local_static_guard & 1)) {
         CombatTargetSelectorFixed_GetClassType_local_static_guard |= 1;
-        return CombatTargetSelectorFixed_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_943);
+        return CombatTargetSelectorFixed_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTargetSelectorFixed);
     }
     return CombatTargetSelectorFixed_GetClassType_uiclassType;
 }
@@ -1049,72 +1224,72 @@ void CombatTargetSelectorRandom_LoadGame(TargetSelectorRandomLoadView* selector,
 // @f4 0x1410a4450
 namespace ns_CombatTargetSelectorRandom_GetObjectType {
 extern uint32_t CombatTargetSelectorRandom_GetClassType_local_static_guard, CombatTargetSelectorRandom_GetClassType_uiclassType;
-extern const char string_944[];
+extern const char str_CombatTargetSelectorRandom[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatTargetSelectorRandom; caches the registered type ID.
 uint32_t CombatTargetSelectorRandom_GetObjectType() {
     if (!(CombatTargetSelectorRandom_GetClassType_local_static_guard & 1)) {
         CombatTargetSelectorRandom_GetClassType_local_static_guard |= 1;
-        return CombatTargetSelectorRandom_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_944);
+        return CombatTargetSelectorRandom_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTargetSelectorRandom);
     }
     return CombatTargetSelectorRandom_GetClassType_uiclassType;
 }
 }   // namespace ns_CombatTargetSelectorRandom_GetObjectType
 
 // @f4 0x1410a4680
-namespace ns_lambda_58af1f00_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatTargetSelector_lambda_58af1f00_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_58af1f00_operator_call(unsigned int* apValue, void** appObject)
+bool CombatTargetSelector_lambda_58af1f00_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_58af1f00_operator_call
+}   // namespace ns_CombatTargetSelector_lambda_58af1f00_operator_call
 
 // @f4 0x1410a4700
-namespace ns_lambda_27d590f8_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatTargetSelector_lambda_27d590f8_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_27d590f8_operator_call(unsigned int* apValue, void** appObject)
+bool CombatTargetSelector_lambda_27d590f8_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_27d590f8_operator_call
+}   // namespace ns_CombatTargetSelector_lambda_27d590f8_operator_call
 
 // @f4 0x1410a4790
-namespace ns_lambda_92b5e963_operator_call {
+namespace ns_CombatTargetSelector_lambda_92b5e963_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_92b5e963_operator_call(void*, void** handle)
+bool CombatTargetSelector_lambda_92b5e963_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_92b5e963_operator_call
+}   // namespace ns_CombatTargetSelector_lambda_92b5e963_operator_call
 
 // @f4 0x1410a47b0
-namespace ns_lambda_92b5e963_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CombatTargetSelector_lambda_92b5e963_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_92b5e963_helper_func_cdecl(void* entry)
+bool CombatTargetSelector_lambda_92b5e963_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_92b5e963_helper_func_cdecl
+}   // namespace ns_CombatTargetSelector_lambda_92b5e963_helper_func_cdecl
 
 // @f4 0x1410a4800
-namespace ns_lambda_7c97d870_operator_call {
+namespace ns_CombatTargetSelector_lambda_7c97d870_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1122,26 +1297,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_7c97d870_operator_call(void* context, ManagedObject* const& object)
+bool CombatTargetSelector_lambda_7c97d870_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_7c97d870_operator_call
+}   // namespace ns_CombatTargetSelector_lambda_7c97d870_operator_call
 
 // @f4 0x1410a4850
-namespace ns_lambda_7c97d870_helper_func_cdecl {
+namespace ns_CombatTargetSelector_lambda_7c97d870_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1149,28 +1324,28 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_7c97d870_helper_func_cdecl(ManagedObject* const& object)
+bool CombatTargetSelector_lambda_7c97d870_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_7c97d870_helper_func_cdecl
+}   // namespace ns_CombatTargetSelector_lambda_7c97d870_helper_func_cdecl
 
 // @f4 0x1410a48c0
 namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatTargetSelectorStandard {
-void CombatPtr_ctor_void(void*);
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPtr_CombatUnreachableTargetAddedEvent(void);
+void CombatPtr_ctor(void*);
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard(void);
 
 struct Object {
     uint8_t pad0[0x10];
@@ -1179,15 +1354,15 @@ struct Object {
 
 void* CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatTargetSelectorStandard(void* apArg1)
 {
-    CombatPtr_ctor_void(apArg1);
+    CombatPtr_ctor(apArg1);
     Object* obj = static_cast<Object*>(apArg1);
-    obj->vtable = &CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPtr_CombatUnreachableTargetAddedEvent;
+    obj->vtable = &CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard;
     return apArg1;
 }
 }   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatTargetSelectorStandard
 
 // @f4 0x1410a48f0
-namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPtr_CombatUnreachableTargetAddedEvent {
+namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard {
 struct Target {
     char pad0[0x18];
     uint32_t id;
@@ -1203,14 +1378,14 @@ struct Arg {
 Target* CombatPtr_GetObjectA(void* self);
 uint32_t* Actor_GetActorHandle(void* key, uint32_t* out);
 
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPtr_CombatUnreachableTargetAddedEvent(void* self, Arg* arg)
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard(void* self, Arg* arg)
 {
     Target* t = CombatPtr_GetObjectA(self);
     uint32_t tmp;
     if (*Actor_GetActorHandle(arg->key, &tmp) == t->id)
         t->value = -1.0f;
 }
-}   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPtr_CombatUnreachableTargetAddedEvent
+}   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard
 
 // @f4 0x1410a4960
 namespace ns_AutoRegisterCombatObject_CombatTargetSelectorFixed_ctor {
@@ -1228,16 +1403,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_390;
+extern char AutoRegisterFactory_vftable_CombatTargetSelectorFixed;
 extern char AutoRegisterCombatObject_CombatTargetSelectorFixed_vftable;
 extern unsigned int CombatTargetSelectorFixed_GetClassType_uiclassType;
 extern unsigned int CombatTargetSelectorFixed_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatTargetSelectorFixed_ctor(Registrant* object)
@@ -1251,12 +1426,12 @@ Registrant* AutoRegisterCombatObject_CombatTargetSelectorFixed_ctor(Registrant* 
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_390;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatTargetSelectorFixed;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatTargetSelectorFixed_vftable;
     return object;
@@ -1279,16 +1454,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_389;
+extern char AutoRegisterFactory_vftable_CombatTargetSelectorPreferred;
 extern char AutoRegisterCombatObject_CombatTargetSelectorPreferred_vftable;
 extern unsigned int CombatTargetSelectorPreferred_GetClassType_uiclassType;
 extern unsigned int CombatTargetSelectorPreferred_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatTargetSelectorPreferred_ctor(Registrant* object)
@@ -1302,12 +1477,12 @@ Registrant* AutoRegisterCombatObject_CombatTargetSelectorPreferred_ctor(Registra
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_389;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatTargetSelectorPreferred;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatTargetSelectorPreferred_vftable;
     return object;
@@ -1330,16 +1505,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_391;
+extern char AutoRegisterFactory_vftable_CombatTargetSelectorRandom;
 extern char AutoRegisterCombatObject_CombatTargetSelectorRandom_vftable;
 extern unsigned int CombatTargetSelectorRandom_GetClassType_uiclassType;
 extern unsigned int CombatTargetSelectorRandom_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatTargetSelectorRandom_ctor(Registrant* object)
@@ -1353,12 +1528,12 @@ Registrant* AutoRegisterCombatObject_CombatTargetSelectorRandom_ctor(Registrant*
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_391;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatTargetSelectorRandom;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatTargetSelectorRandom_vftable;
     return object;
@@ -1381,16 +1556,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_388;
+extern char AutoRegisterFactory_vftable_CombatTargetSelectorStandard;
 extern char AutoRegisterCombatObject_CombatTargetSelectorStandard_vftable;
 extern unsigned int CombatTargetSelectorStandard_GetClassType_uiclassType;
 extern unsigned int CombatTargetSelectorStandard_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatTargetSelectorStandard_ctor(Registrant* object)
@@ -1404,12 +1579,12 @@ Registrant* AutoRegisterCombatObject_CombatTargetSelectorStandard_ctor(Registran
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_388;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatTargetSelectorStandard;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatTargetSelectorStandard_vftable;
     return object;
@@ -1417,7 +1592,7 @@ Registrant* AutoRegisterCombatObject_CombatTargetSelectorStandard_ctor(Registran
 }   // namespace ns_AutoRegisterCombatObject_CombatTargetSelectorStandard_ctor
 
 // @f4 0x1410a4d20
-namespace ns_AutoRegisterCreator_ctor_CombatTargetSelector {
+namespace ns_AutoRegisterCreator_ctor_CombatTargetSelectorFixed {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatObjectBase;
@@ -1440,7 +1615,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1450,7 +1625,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1465,7 +1640,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -1484,14 +1659,14 @@ AutoRegisterCreator<CombatTargetSelectorFixed, BSTCreateFactoryManager<uint32_t,
     : AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorFixed, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatTargetSelector
+}   // namespace ns_AutoRegisterCreator_ctor_CombatTargetSelectorFixed
 
 // @f4 0x1410a4d70
-namespace ns_AutoRegisterCreator_ctor_CombatTargetSelector_2 {
+namespace ns_AutoRegisterCreator_ctor_CombatTargetSelectorPreferred {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_389[];
-extern const void* const AutoRegisterCreator_vftable_221[];
+extern const void* const AutoRegisterFactory_vftable_CombatTargetSelectorPreferred[];
+extern const void* const AutoRegisterCreator_vftable_CombatTargetSelectorPreferred[];
 
 struct FixedString {
     const char* data;
@@ -1502,30 +1677,30 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator1410a4d70 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator1410a4d70* AutoRegisterCreator_ctor_CombatTargetSelector(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_CombatTargetSelectorPreferred(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator1410a4d70* AutoRegisterCreator1410a4d70::AutoRegisterCreator_ctor_CombatTargetSelector(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatTargetSelectorPreferred(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_389;
+    vftable = AutoRegisterFactory_vftable_CombatTargetSelectorPreferred;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_221;
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_CombatTargetSelectorPreferred;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatTargetSelector_2
+}   // namespace ns_AutoRegisterCreator_ctor_CombatTargetSelectorPreferred
 
 // @f4 0x1410a4dc0
-namespace ns_AutoRegisterCreator_ctor_CombatTargetSelector_3 {
+namespace ns_AutoRegisterCreator_ctor_CombatTargetSelectorRandom {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatObjectBase;
@@ -1548,7 +1723,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1558,7 +1733,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1573,7 +1748,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -1592,14 +1767,14 @@ AutoRegisterCreator<CombatTargetSelectorRandom, BSTCreateFactoryManager<uint32_t
     : AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorRandom, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatTargetSelector_3
+}   // namespace ns_AutoRegisterCreator_ctor_CombatTargetSelectorRandom
 
 // @f4 0x1410a4e10
-namespace ns_AutoRegisterCreator_ctor_CombatTargetSelector_4 {
+namespace ns_AutoRegisterCreator_ctor_CombatTargetSelectorStandard {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_388[];
-extern const void* const AutoRegisterCreator_vftable_220[];
+extern const void* const AutoRegisterFactory_vftable_CombatTargetSelectorStandard[];
+extern const void* const AutoRegisterCreator_vftable_CombatTargetSelectorStandard[];
 
 struct FixedString {
     const char* data;
@@ -1610,30 +1785,30 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator1410a4e10 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator1410a4e10* AutoRegisterCreator_ctor_CombatTargetSelector_2(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_CombatTargetSelectorStandard(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator1410a4e10* AutoRegisterCreator1410a4e10::AutoRegisterCreator_ctor_CombatTargetSelector_2(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatTargetSelectorStandard(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_388;
+    vftable = AutoRegisterFactory_vftable_CombatTargetSelectorStandard;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_220;
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_CombatTargetSelectorStandard;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatTargetSelector_4
+}   // namespace ns_AutoRegisterCreator_ctor_CombatTargetSelectorStandard
 
 // @f4 0x1410a4e60
-namespace ns_AutoRegisterFactory_ctor_CombatTargetSelector {
+namespace ns_AutoRegisterFactory_ctor_CombatTargetSelectorFixed {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatObjectBase;
@@ -1656,7 +1831,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1666,7 +1841,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1680,34 +1855,34 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorFixed, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatTargetSelector
+}   // namespace ns_AutoRegisterFactory_ctor_CombatTargetSelectorFixed
 
 // @f4 0x1410a4eb0
-namespace ns_AutoRegisterFactory_ctor_CombatTargetSelector_2 {
+namespace ns_AutoRegisterFactory_ctor_CombatTargetSelectorPreferred {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorPreferred, CombatObjectBase>,
 // BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>
-extern const void* const AutoRegisterFactory_vftable_389;
+extern const void* const AutoRegisterFactory_vftable_CombatTargetSelectorPreferred;
 
-void* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(void* creators, const unsigned int& key, const void* const* creator);
+void* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* creators, const unsigned int& key, const void* const* creator);
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorPreferred, CombatObjectBase>, ...>
 // (constructor): registers the factory under its key with the combat object factory manager.
 const void** AutoRegisterFactory_CombatTargetSelectorPreferred(const void** factory, const unsigned int& key)
 {
-    *factory = &AutoRegisterFactory_vftable_389;
+    *factory = &AutoRegisterFactory_vftable_CombatTargetSelectorPreferred;
     const void* self = factory;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(static_cast<char*>(BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(static_cast<char*>(BSTSingletonImplicit_QInstance_CombatObjectBase()) + 8, key, &self);
     return factory;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatTargetSelector_2
+}   // namespace ns_AutoRegisterFactory_ctor_CombatTargetSelectorPreferred
 
 // @f4 0x1410a4f00
-namespace ns_AutoRegisterFactory_ctor_CombatTargetSelector_3 {
+namespace ns_AutoRegisterFactory_ctor_CombatTargetSelectorRandom {
 // vftable (src: RTTI): the AutoRegisterFactory.
-extern const void* const AutoRegisterFactory_vftable_391[];
+extern const void* const AutoRegisterFactory_vftable_CombatTargetSelectorRandom[];
 
 struct Key {
     const void* data;
@@ -1718,29 +1893,29 @@ struct FactoryManager {
     char factories[1];   // 08 (map key -> creator)
 };
 // The factory manager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 // Register a creator under a key.
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(void* factories, const Key& key, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* factories, const Key& key, void* const& creator);
 
 // Stand-in for the AutoRegisterFactory.
-struct AutoRegisterFactory1410a4f00 {
+struct LocalAutoRegisterFactory {
     const void* const* vftable;
 
-    AutoRegisterFactory1410a4f00* AutoRegisterFactory_ctor_CombatTargetSelector(const Key& key);
+    LocalAutoRegisterFactory* AutoRegisterFactory_ctor_CombatTargetSelectorRandom(const Key& key);
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-AutoRegisterFactory1410a4f00* AutoRegisterFactory1410a4f00::AutoRegisterFactory_ctor_CombatTargetSelector(const Key& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_CombatTargetSelectorRandom(const Key& key)
 {
-    vftable = AutoRegisterFactory_vftable_391;
+    vftable = AutoRegisterFactory_vftable_CombatTargetSelectorRandom;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->factories, key, self);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, key, self);
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatTargetSelector_3
+}   // namespace ns_AutoRegisterFactory_ctor_CombatTargetSelectorRandom
 
 // @f4 0x1410a4f50
-namespace ns_AutoRegisterFactory_ctor_CombatTargetSelector_4 {
+namespace ns_AutoRegisterFactory_ctor_CombatTargetSelectorStandard {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatObjectBase;
@@ -1763,7 +1938,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1773,7 +1948,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1787,14 +1962,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorStandard, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatTargetSelector_4
+}   // namespace ns_AutoRegisterFactory_ctor_CombatTargetSelectorStandard
 
 // @f4 0x1410a4fe0
-namespace ns_CombatDelegate_void_cdecl_CombatUnreachableTargetAddedEvent_ctor_void_void_CombatPtr_CombatUnreachableTargetAddedEvent {
+namespace ns_CombatDelegate_void_cdecl_CombatUnreachableTargetAddedEvent_ctor_CombatTargetSelector {
 extern "C" {
-    void CombatPtr_ctor_void(void* param);
+    void CombatPtr_ctor(void* param);
 }
 
 struct TargetObject {
@@ -1804,12 +1979,12 @@ struct TargetObject {
     uint64_t unk_field_3;
 };
 
-TargetObject* CombatDelegate_void_cdecl_CombatUnreachableTargetAddedEvent_ctor_void_void_CombatPtr_CombatUnreachableTargetAddedEvent(TargetObject* self, void* unk_arg1, void* unk_arg2) {
-    CombatPtr_ctor_void(self);
+TargetObject* CombatDelegate_void_cdecl_CombatUnreachableTargetAddedEvent_ctor_CombatTargetSelector(TargetObject* self, void* unk_arg1, void* unk_arg2) {
+    CombatPtr_ctor(self);
     ((TargetObject*)self)->unk_field_2 = unk_arg2;
     return self;
 }
-}   // namespace ns_CombatDelegate_void_cdecl_CombatUnreachableTargetAddedEvent_ctor_void_void_CombatPtr_CombatUnreachableTargetAddedEvent
+}   // namespace ns_CombatDelegate_void_cdecl_CombatUnreachableTargetAddedEvent_ctor_CombatTargetSelector
 
 // @f4 0x1410a5480
 namespace ns_CombatTargetSelectorFixed_dtor {
@@ -1840,7 +2015,7 @@ namespace ns_CombatTargetSelectorPreferred_dtor {
 extern "C" void* CombatTargetSelectorStandard_vftable;
 extern "C" void* CombatTargetSelector_vftable;
 extern "C" int CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;
-extern "C" void CombatPtr_ctor_void(void* self, void* obj);
+extern "C" void CombatPtr_ctor(void* self, void* obj);
 extern "C" void CombatEventSource_Unregister(void* self, int a, void* b);
 extern "C" void CombatController_RemoveTargetSelector(void* self, void* obj);
 extern "C" void CombatObjectBase_dtor(void* self);
@@ -1856,7 +2031,7 @@ extern "C" void CombatTargetSelectorPreferred_dtor(CombatTargetSelectorStandard*
     self->vtable = &CombatTargetSelectorStandard_vftable;
     if (self->unk10 != nullptr) {
         uint8_t local[16];
-        CombatPtr_ctor_void(local, self);
+        CombatPtr_ctor(local, self);
         CombatEventSource_Unregister(self->unk10, CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID, local);
     }
     void* p = self->unk10;
@@ -1966,7 +2141,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatTargetSelectorFixe
 }   // namespace ns_AutoRegisterCombatObject_CombatTargetSelectorFixed_scalar_deleting_dtor
 
 // @f4 0x1410a55c0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatTargetSelector {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatTargetSelectorPreferred {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2036,7 +2211,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatTargetSelectorPref
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatTargetSelector
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatTargetSelectorPreferred
 
 // @f4 0x1410a5610
 namespace ns_AutoRegisterCombatObject_CombatTargetSelectorRandom_scalar_deleting_dtor {
@@ -2112,7 +2287,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatTargetSelectorRand
 }   // namespace ns_AutoRegisterCombatObject_CombatTargetSelectorRandom_scalar_deleting_dtor
 
 // @f4 0x1410a5660
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatTargetSelector_2 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatTargetSelectorStandard {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2182,10 +2357,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatTargetSelectorStan
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatTargetSelector_2
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatTargetSelectorStandard
 
 // @f4 0x1410a56b0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTargetSelector {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTargetSelectorFixed {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2246,10 +2421,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatTargetSelectorFixed, BS
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTargetSelector
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTargetSelectorFixed
 
 // @f4 0x1410a5700
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTargetSelector_2 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTargetSelectorPreferred {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2310,10 +2485,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatTargetSelectorPreferred
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTargetSelector_2
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTargetSelectorPreferred
 
 // @f4 0x1410a5750
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTargetSelector_3 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTargetSelectorRandom {
 class CombatObjectBase;
 struct MemoryManager;
 
@@ -2339,7 +2514,7 @@ class IBSTCreator
 public:
     virtual ~IBSTCreator() {}
 
-    IBSTCreator* AutoRegisterCreator_scalar_deleting_dtor_CombatTargetSelector(uint8_t deleteFlags)
+    IBSTCreator* AutoRegisterCreator_scalar_deleting_dtor_CombatTargetSelectorRandom(uint8_t deleteFlags)
     {
         this->IBSTCreator::~IBSTCreator();
         if (deleteFlags & 1)
@@ -2351,10 +2526,10 @@ public:
 };
 
 template class IBSTCreator<CombatObjectBase>;
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTargetSelector_3
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTargetSelectorRandom
 
 // @f4 0x1410a57a0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTargetSelector_4 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTargetSelectorStandard {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2415,10 +2590,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatTargetSelectorStandard,
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTargetSelector_4
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTargetSelectorStandard
 
 // @f4 0x1410a57f0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTargetSelector {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTargetSelectorFixed {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2470,10 +2645,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatTarge
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTargetSelector
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTargetSelectorFixed
 
 // @f4 0x1410a5840
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTargetSelector_2 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTargetSelectorPreferred {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2525,10 +2700,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatTarge
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTargetSelector_2
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTargetSelectorPreferred
 
 // @f4 0x1410a5890
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTargetSelector_3 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTargetSelectorRandom {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2580,10 +2755,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatTarge
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTargetSelector_3
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTargetSelectorRandom
 
 // @f4 0x1410a58e0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTargetSelector_4 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTargetSelectorStandard {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2635,10 +2810,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatTarge
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTargetSelector_4
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTargetSelectorStandard
 
 // @f4 0x1410a5930
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTargetSelector {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTargetSelectorFixed {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2679,10 +2854,10 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatTargetSelectorFixed, Comb
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTargetSelector
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTargetSelectorFixed
 
 // @f4 0x1410a5980
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTargetSelector_2 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTargetSelectorPreferred {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2723,10 +2898,10 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatTargetSelectorPreferred, 
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTargetSelector_2
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTargetSelectorPreferred
 
 // @f4 0x1410a59d0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTargetSelector_3 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTargetSelectorRandom {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2767,10 +2942,10 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatTargetSelectorRandom, Com
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTargetSelector_3
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTargetSelectorRandom
 
 // @f4 0x1410a5a20
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTargetSelector_4 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTargetSelectorStandard {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2811,7 +2986,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatTargetSelectorStandard, C
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTargetSelector_4
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTargetSelectorStandard
 
 // @f4 0x1410a5a70
 namespace ns_CombatTargetSelector_scalar_deleting_dtor {
@@ -2915,7 +3090,7 @@ extern unsigned char CombatTargetSelectorStandard_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* CombatEventSource_Unregister(void*, int, void*);
 void* CombatController_RemoveTargetSelector(void*, Object*);
-void* CombatPtr_ctor_void(void*, Object*);
+void* CombatPtr_ctor(void*, Object*);
 void* CombatObjectBase_dtor(Object*);
 void* MemoryManager_Deallocate(void*, Object*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
@@ -2926,7 +3101,7 @@ Object* CombatTargetSelectorPreferred_scalar_deleting_dtor(Object* apArg1, int a
     apArg1->m0 = CombatTargetSelectorStandard_vftable;
     if (apArg1->m10 != 0)
     {
-        CombatPtr_ctor_void(tmp, apArg1);
+        CombatPtr_ctor(tmp, apArg1);
         CombatEventSource_Unregister(apArg1->m10, CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID, tmp);
     }
     void* value3 = apArg1->m10;
@@ -3004,7 +3179,7 @@ struct Handle
     void* data[2];
 };
 
-void CombatPtr_ctor_void(Handle* out, void* owner) throw();
+void CombatPtr_ctor(Handle* out, void* owner) throw();
 void CombatEventSource_Unregister(void* target, uint32_t id, Handle* handle) throw();
 void CombatController_RemoveTargetSelector(void* target, void* owner) throw();
 
@@ -3042,7 +3217,7 @@ public:
         if (target)
         {
             Handle handle;
-            CombatPtr_ctor_void(&handle, this);
+            CombatPtr_ctor(&handle, this);
             CombatEventSource_Unregister(target, CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID, &handle);
         }
     }
@@ -3428,14 +3603,14 @@ void CombatTargetSelector_Disable(Unk* obj) {
 // @f4 0x1410a5ff0
 namespace ns_CombatTargetSelector_GetClassType {
 extern uint32_t CombatTargetSelector_GetClassType_local_static_guard, CombatTargetSelector_GetClassType_uiclassType;
-extern const char string_940[];
+extern const char str_CombatTargetSelector[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatTargetSelector; caches the registered type ID.
 uint32_t CombatTargetSelector_GetClassType() {
     if (!(CombatTargetSelector_GetClassType_local_static_guard & 1)) {
         CombatTargetSelector_GetClassType_local_static_guard |= 1;
-        return CombatTargetSelector_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_940);
+        return CombatTargetSelector_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTargetSelector);
     }
     return CombatTargetSelector_GetClassType_uiclassType;
 }
@@ -3444,14 +3619,14 @@ uint32_t CombatTargetSelector_GetClassType() {
 // @f4 0x1410a6030
 namespace ns_CombatTargetSelectorFixed_GetClassType {
 extern uint32_t CombatTargetSelectorFixed_GetClassType_local_static_guard, CombatTargetSelectorFixed_GetClassType_uiclassType;
-extern const char string_943[];
+extern const char str_CombatTargetSelectorFixed[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatTargetSelectorFixed; caches the registered type ID.
 uint32_t CombatTargetSelectorFixed_GetClassType() {
     if (!(CombatTargetSelectorFixed_GetClassType_local_static_guard & 1)) {
         CombatTargetSelectorFixed_GetClassType_local_static_guard |= 1;
-        return CombatTargetSelectorFixed_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_943);
+        return CombatTargetSelectorFixed_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTargetSelectorFixed);
     }
     return CombatTargetSelectorFixed_GetClassType_uiclassType;
 }
@@ -3460,14 +3635,14 @@ uint32_t CombatTargetSelectorFixed_GetClassType() {
 // @f4 0x1410a6070
 namespace ns_CombatTargetSelectorPreferred_GetClassType {
 extern uint32_t CombatTargetSelectorPreferred_GetClassType_local_static_guard, CombatTargetSelectorPreferred_GetClassType_uiclassType;
-extern const char string_942[];
+extern const char str_CombatTargetSelectorPreferred[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatTargetSelectorPreferred; caches the registered type ID.
 uint32_t CombatTargetSelectorPreferred_GetClassType() {
     if (!(CombatTargetSelectorPreferred_GetClassType_local_static_guard & 1)) {
         CombatTargetSelectorPreferred_GetClassType_local_static_guard |= 1;
-        return CombatTargetSelectorPreferred_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_942);
+        return CombatTargetSelectorPreferred_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTargetSelectorPreferred);
     }
     return CombatTargetSelectorPreferred_GetClassType_uiclassType;
 }
@@ -3476,14 +3651,14 @@ uint32_t CombatTargetSelectorPreferred_GetClassType() {
 // @f4 0x1410a60b0
 namespace ns_CombatTargetSelectorRandom_GetClassType {
 extern uint32_t CombatTargetSelectorRandom_GetClassType_local_static_guard, CombatTargetSelectorRandom_GetClassType_uiclassType;
-extern const char string_944[];
+extern const char str_CombatTargetSelectorRandom[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatTargetSelectorRandom; caches the registered type ID.
 uint32_t CombatTargetSelectorRandom_GetClassType() {
     if (!(CombatTargetSelectorRandom_GetClassType_local_static_guard & 1)) {
         CombatTargetSelectorRandom_GetClassType_local_static_guard |= 1;
-        return CombatTargetSelectorRandom_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_944);
+        return CombatTargetSelectorRandom_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTargetSelectorRandom);
     }
     return CombatTargetSelectorRandom_GetClassType_uiclassType;
 }
@@ -3492,14 +3667,14 @@ uint32_t CombatTargetSelectorRandom_GetClassType() {
 // @f4 0x1410a60f0
 namespace ns_CombatTargetSelectorStandard_GetClassType {
 extern uint32_t CombatTargetSelectorStandard_GetClassType_local_static_guard, CombatTargetSelectorStandard_GetClassType_uiclassType;
-extern const char string_941[];
+extern const char str_CombatTargetSelectorStandard[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatTargetSelectorStandard; caches the registered type ID.
 uint32_t CombatTargetSelectorStandard_GetClassType() {
     if (!(CombatTargetSelectorStandard_GetClassType_local_static_guard & 1)) {
         CombatTargetSelectorStandard_GetClassType_local_static_guard |= 1;
-        return CombatTargetSelectorStandard_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_941);
+        return CombatTargetSelectorStandard_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTargetSelectorStandard);
     }
     return CombatTargetSelectorStandard_GetClassType_uiclassType;
 }
@@ -3575,37 +3750,37 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatTargetSelector
 
 // @f4 0x142abad60
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatTargetSelector {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetSelector {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetSelector();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetSelector();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatTargetSelector()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetSelector()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetSelector);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetSelector);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatTargetSelector
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetSelector
 
 // @f4 0x142abad70
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatTargetSelector_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetSelector {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetSelector_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetSelector();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatTargetSelector_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetSelector()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetSelector_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetSelector);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatTargetSelector_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetSelector
 
 // @f4 0x142abad80
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatTargetSelector_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetSelector {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetSelector_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetSelector();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatTargetSelector_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetSelector()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetSelector_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetSelector);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatTargetSelector_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetSelector
 
 // @f4 0x142abad90
 namespace ns_init_CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID_CombatTargetSelector {
@@ -3673,11 +3848,11 @@ void init_DEG_90_CombatTargetSelector()
 // @f4 0x142abae30
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatTargetSelector {
 extern unsigned char EmptyIdentifierSC_CombatTargetSelector[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_CombatTargetSelector()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_CombatTargetSelector, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatTargetSelector, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatTargetSelector
 
@@ -3833,12 +4008,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -3850,31 +4025,31 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTargetSelector
 
 // @f4 0x142beae50
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetSelector {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetSelector {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetSelector()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetSelector()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetSelector
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetSelector
 
 // @f4 0x142beae60
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetSelector_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetSelector {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetSelector_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetSelector()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetSelector_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetSelector
 
 // @f4 0x142beae70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetSelector_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetSelector {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetSelector_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetSelector()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetSelector_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetSelector
 
 // @f4 0x142beaec0
 namespace ns_atexit_registerCombatTargetSelectorFixed {

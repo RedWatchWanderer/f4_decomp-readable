@@ -19,16 +19,16 @@ struct WeaponAnimationGraphManagerHolder
     int m20; // +0x20
 };
 
-extern uint8_t WeaponAnimationGraphManagerHolder_vftable[];
-extern unsigned char WeaponAnimationGraphManagerHolder_vftable_2[];
+extern uint8_t WeaponAnimationGraphManagerHolder_vftable_IAnimationGraphManagerHolder[];
+extern unsigned char WeaponAnimationGraphManagerHolder_vftable_BSTEventSink[];
 void IAnimationGraphManagerHolder_ctor(void*);
 
 void* WeaponAnimationGraphManagerHolder_ctor(WeaponAnimationGraphManagerHolder* apThis)
 {
     IAnimationGraphManagerHolder_ctor(apThis);
     apThis->m10 = 0;
-    (&apThis->m0)[0] = WeaponAnimationGraphManagerHolder_vftable;
-    apThis->m8 = WeaponAnimationGraphManagerHolder_vftable_2;
+    (&apThis->m0)[0] = WeaponAnimationGraphManagerHolder_vftable_IAnimationGraphManagerHolder;
+    apThis->m8 = WeaponAnimationGraphManagerHolder_vftable_BSTEventSink;
     (&apThis->m18)[0] = 0;
     (&apThis->m20)[0] = 0;
     return apThis;
@@ -37,8 +37,8 @@ void* WeaponAnimationGraphManagerHolder_ctor(WeaponAnimationGraphManagerHolder* 
 
 // @f4 0x140822430
 namespace ns_WeaponAnimationGraphManagerHolder_dtor {
-extern "C" void* WeaponAnimationGraphManagerHolder_vftable;
-extern "C" void* WeaponAnimationGraphManagerHolder_vftable_2;
+extern "C" void* WeaponAnimationGraphManagerHolder_vftable_IAnimationGraphManagerHolder;
+extern "C" void* WeaponAnimationGraphManagerHolder_vftable_BSTEventSink;
 extern "C" void* BSTEventSink_BSAnimationGraphEvent_vftable;
 extern "C" void IAnimationGraphManagerHolder_dtor(void* self);
 
@@ -57,8 +57,8 @@ struct WeaponAnimationGraphManagerHolder {
 
 extern "C" void WeaponAnimationGraphManagerHolder_dtor(WeaponAnimationGraphManagerHolder* self)
 {
-    self->vtable = &WeaponAnimationGraphManagerHolder_vftable;
-    self->vtable08 = &WeaponAnimationGraphManagerHolder_vftable_2;
+    self->vtable = &WeaponAnimationGraphManagerHolder_vftable_IAnimationGraphManagerHolder;
+    self->vtable08 = &WeaponAnimationGraphManagerHolder_vftable_BSTEventSink;
     RefCounted* p = self->ptr18;
     if (p != nullptr) {
         if (_InterlockedDecrement(&p->refCount) == 0) {
@@ -101,11 +101,11 @@ extern "C" bool WeaponAnimationGraphManagerHolder_CreateWeaponManager(Cls* self,
 
 // @f4 0x1408224f0
 namespace ns_WeaponAnimationGraphManagerHolder_TargetWeaponManager {
-void IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject_bool(void*, void*, unsigned char);
+void IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject(void*, void*, unsigned char);
 
 void WeaponAnimationGraphManagerHolder_TargetWeaponManager(void* apArg1, void* apArg2)
 {
-    IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject_bool(apArg1, apArg2, 1);
+    IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject(apArg1, apArg2, 1);
 }
 }   // namespace ns_WeaponAnimationGraphManagerHolder_TargetWeaponManager
 
@@ -360,7 +360,7 @@ extern "C" void WeaponAnimationGraphManagerHolder_DetachWeaponManagerImpl(Cls* s
 }   // namespace ns_WeaponAnimationGraphManagerHolder_DetachWeaponManagerImpl
 
 // @f4 0x140822920
-namespace ns_lambda_44e762e2_operator_call {
+namespace ns_WeaponAnimationGraphManagerHolder_lambda_44e762e2_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -374,24 +374,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_44e762e2_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool WeaponAnimationGraphManagerHolder_lambda_44e762e2_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_44e762e2_operator_call
+}   // namespace ns_WeaponAnimationGraphManagerHolder_lambda_44e762e2_operator_call
 
 // @f4 0x1408229a0
-namespace ns_lambda_85ee85fe_operator_call {
+namespace ns_WeaponAnimationGraphManagerHolder_lambda_85ee85fe_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -405,24 +405,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_85ee85fe_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool WeaponAnimationGraphManagerHolder_lambda_85ee85fe_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_85ee85fe_operator_call
+}   // namespace ns_WeaponAnimationGraphManagerHolder_lambda_85ee85fe_operator_call
 
 // @f4 0x140822a30
-namespace ns_lambda_7e0992a2_operator_call {
+namespace ns_WeaponAnimationGraphManagerHolder_lambda_7e0992a2_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -430,26 +430,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_7e0992a2_operator_call(void* context, ManagedObject* const& object)
+bool WeaponAnimationGraphManagerHolder_lambda_7e0992a2_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_7e0992a2_operator_call
+}   // namespace ns_WeaponAnimationGraphManagerHolder_lambda_7e0992a2_operator_call
 
 // @f4 0x140822a80
-namespace ns_lambda_7e0992a2_helper_func_cdecl {
+namespace ns_WeaponAnimationGraphManagerHolder_lambda_7e0992a2_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -457,58 +457,58 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_7e0992a2_helper_func_cdecl(ManagedObject* const& object)
+bool WeaponAnimationGraphManagerHolder_lambda_7e0992a2_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_7e0992a2_helper_func_cdecl
+}   // namespace ns_WeaponAnimationGraphManagerHolder_lambda_7e0992a2_helper_func_cdecl
 
 // @f4 0x140822b00
-namespace ns_lambda_a9dbbb9f_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_WeaponAnimationGraphManagerHolder_lambda_a9dbbb9f_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_a9dbbb9f_operator_call(void*, void* entry)
+bool WeaponAnimationGraphManagerHolder_lambda_a9dbbb9f_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_a9dbbb9f_operator_call
+}   // namespace ns_WeaponAnimationGraphManagerHolder_lambda_a9dbbb9f_operator_call
 
 // @f4 0x140822b20
-namespace ns_lambda_a9dbbb9f_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_WeaponAnimationGraphManagerHolder_lambda_a9dbbb9f_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_a9dbbb9f_helper_func_cdecl(void* const& item)
+bool WeaponAnimationGraphManagerHolder_lambda_a9dbbb9f_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_a9dbbb9f_helper_func_cdecl
+}   // namespace ns_WeaponAnimationGraphManagerHolder_lambda_a9dbbb9f_helper_func_cdecl
 
 // @f4 0x140822b60
 namespace ns_WeaponAnimationGraphManagerHolder_scalar_deleting_dtor {
 // Reference: saved FNV nimaterialcolorcontroller.cpp retained-member/base/delete workflow; target's secondary event-sink vptr transitions independently resolved.
 struct Child {virtual ~Child();long count;};inline void Release(Child* p){if(p && !_InterlockedDecrement(&p->count))delete p;}
-struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;extern const unsigned char WeaponAnimationGraphManagerHolder_vftable[],WeaponAnimationGraphManagerHolder_vftable_2[],BSTEventSink_BSAnimationGraphEvent_vftable[];
+struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;extern const unsigned char WeaponAnimationGraphManagerHolder_vftable_IAnimationGraphManagerHolder[],WeaponAnimationGraphManagerHolder_vftable_BSTEventSink[],BSTEventSink_BSAnimationGraphEvent_vftable[];
 // src: original RTTI WeaponAnimationGraphManagerHolder and BSTEventSink<BSAnimationGraphEvent>.
 struct WeaponAnimationGraphManagerHolder {const void* vtable0;const void* vtable8;void* field10;Child* child;void IAnimationGraphManagerHolder_dtor();WeaponAnimationGraphManagerHolder* WeaponAnimationGraphManagerHolder_scalar_deleting_dtor(unsigned);};
-WeaponAnimationGraphManagerHolder* WeaponAnimationGraphManagerHolder::WeaponAnimationGraphManagerHolder_scalar_deleting_dtor(unsigned flags){vtable0=WeaponAnimationGraphManagerHolder_vftable;vtable8=WeaponAnimationGraphManagerHolder_vftable_2;Release(child);vtable8=BSTEventSink_BSAnimationGraphEvent_vftable;IAnimationGraphManagerHolder_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
+WeaponAnimationGraphManagerHolder* WeaponAnimationGraphManagerHolder::WeaponAnimationGraphManagerHolder_scalar_deleting_dtor(unsigned flags){vtable0=WeaponAnimationGraphManagerHolder_vftable_IAnimationGraphManagerHolder;vtable8=WeaponAnimationGraphManagerHolder_vftable_BSTEventSink;Release(child);vtable8=BSTEventSink_BSAnimationGraphEvent_vftable;IAnimationGraphManagerHolder_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
 }   // namespace ns_WeaponAnimationGraphManagerHolder_scalar_deleting_dtor
 
 // @f4 0x142a6cac0
@@ -532,40 +532,40 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Weapon
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WeaponAnimationGraphManagerHolder
 
 // @f4 0x142a6caf0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_WeaponAnimationGraphManagerHolder {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_WeaponAnimationGraphManagerHolder;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WeaponAnimationGraphManagerHolder {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WeaponAnimationGraphManagerHolder;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_WeaponAnimationGraphManagerHolder(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_WeaponAnimationGraphManagerHolder);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WeaponAnimationGraphManagerHolder(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WeaponAnimationGraphManagerHolder);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_WeaponAnimationGraphManagerHolder
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WeaponAnimationGraphManagerHolder
 
 // @f4 0x142a6cb00
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_WeaponAnimationGraphManagerHolder_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_WeaponAnimationGraphManagerHolder_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WeaponAnimationGraphManagerHolder {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WeaponAnimationGraphManagerHolder;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_WeaponAnimationGraphManagerHolder_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_WeaponAnimationGraphManagerHolder_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WeaponAnimationGraphManagerHolder(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WeaponAnimationGraphManagerHolder);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_WeaponAnimationGraphManagerHolder_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WeaponAnimationGraphManagerHolder
 
 // @f4 0x142a6cb10
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_WeaponAnimationGraphManagerHolder {
 extern unsigned char EmptyIdentifierSC_WeaponAnimationGraphManagerHolder[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_WeaponAnimationGraphManagerHolder()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_WeaponAnimationGraphManagerHolder, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_WeaponAnimationGraphManagerHolder, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_WeaponAnimationGraphManagerHolder
 
 // @f4 0x142a6cb20
 namespace ns_init_UncullBoneTagC {
 struct BSFixedString;
-extern BSFixedString UncullBoneTagC_WeaponAnimationGraphManagerHolder;
+extern BSFixedString UncullBoneTagC;
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
 void atexit_UncullBoneTagC();
 int atexit_atonexit(void (*function)());
@@ -573,7 +573,7 @@ int atexit_atonexit(void (*function)());
 // Builds the global "UncullBone" string and schedules its release.  src: STRING "UncullBone"
 int init_UncullBoneTagC()
 {
-    BSFixedString_ctor_char(&UncullBoneTagC_WeaponAnimationGraphManagerHolder, "UncullBone");
+    BSFixedString_ctor_char(&UncullBoneTagC, "UncullBone");
     return atexit_atonexit(atexit_UncullBoneTagC);
 }
 }   // namespace ns_init_UncullBoneTagC
@@ -591,12 +591,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -608,29 +608,29 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WeaponAnimationGraphManagerHolder
 
 // @f4 0x142bc2b90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_WeaponAnimationGraphManagerHolder {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WeaponAnimationGraphManagerHolder {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_WeaponAnimationGraphManagerHolder()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WeaponAnimationGraphManagerHolder()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_WeaponAnimationGraphManagerHolder
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WeaponAnimationGraphManagerHolder
 
 // @f4 0x142bc2ba0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_WeaponAnimationGraphManagerHolder_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WeaponAnimationGraphManagerHolder {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_WeaponAnimationGraphManagerHolder_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WeaponAnimationGraphManagerHolder()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_WeaponAnimationGraphManagerHolder_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WeaponAnimationGraphManagerHolder
 
 // @f4 0x142bc2bb0
 namespace ns_atexit_UncullBoneTagC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char UncullBoneTagC_WeaponAnimationGraphManagerHolder;
+extern char UncullBoneTagC;
 void BSFixedString_dtor(void *object);
 
-void atexit_UncullBoneTagC() { BSFixedString_dtor(&UncullBoneTagC_WeaponAnimationGraphManagerHolder); }
+void atexit_UncullBoneTagC() { BSFixedString_dtor(&UncullBoneTagC); }
 }   // namespace ns_atexit_UncullBoneTagC

@@ -26,22 +26,22 @@ class InventoryItemDisplayData;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 // The thread's current memory context id (thread-local, +0x9c0 in the TLS block; no symbol in the map).
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct BSMemoryContextScope {
-  explicit BSMemoryContextScope(unsigned auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-  ~BSMemoryContextScope() { etMemContextS_2 = uiPrevious; }
+  explicit BSMemoryContextScope(unsigned auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+  ~BSMemoryContextScope() { etMemContextS = uiPrevious; }
   unsigned uiPrevious;
 };
 
-extern const char string_2[];
+extern const char str_empty[];
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
-extern ControlMap *BSTSingletonSDMBase_pinstanceS_84;
-extern UI *BSTSingletonSDMBase_pinstanceS_26;
-extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_20;
+extern ControlMap *BSTSingletonSDMBase_pinstanceS_ControlMap;
+extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 class BSStringT {
 public:
-  const char *c_str() const { return pString ? pString : string_2; }
+  const char *c_str() const { return pString ? pString : str_empty; }
   char *pString;
   unsigned short sLen, sMaxLen;
 };
@@ -53,13 +53,13 @@ public:
   void *pData;
 };
 extern BSFixedStringCS &BSFixedStringCS_operator_shl(BSFixedStringCS *, const char *apString);
-extern void BSFixedString_ctor_void(BSFixedString *);
+extern void BSFixedString_ctor(BSFixedString *);
 extern void BSFixedString_dtor(BSFixedString *);
 extern BSFixedString &BSFixedString_operator_shl(BSFixedString *, const char *apString);
 // The shared BSFixedString is data-only: this adds the constructor, destructor and assignment the game calls.
 class BSFixedStringValue : public BSFixedString {
 public:
-  BSFixedStringValue() { BSFixedString_ctor_void(this); }
+  BSFixedStringValue() { BSFixedString_ctor(this); }
   ~BSFixedStringValue() { BSFixedString_dtor(this); }
   void operator=(const char *apString) { BSFixedString_operator_shl(this, apString); }
 };
@@ -72,7 +72,7 @@ public:
   T *pObject;
 };
 typedef BSPointerHandleSmartPointer<TESObjectREFR> ObjectRefSmartPointer;
-extern void *BSPointerHandleSmartPointer_scalar_deleting_dtor_Workshop(ObjectRefSmartPointer *, unsigned);
+extern void *BSPointerHandleSmartPointer_scalar_deleting_dtor_TESObjectREFR(ObjectRefSmartPointer *, unsigned);
 
 class BSTSmallArrayHeapAllocatorCore {
 public:
@@ -109,13 +109,13 @@ public:
     char buttonState[0x10];
   };
 };
-extern MultiActivateManager *BSTSingletonSDMBase_pinstanceS_221;
+extern MultiActivateManager *BSTSingletonSDMBase_pinstanceS_MultiActivateManager;
 typedef BSTSmallArray<MultiActivateManager::ButtonInfo, 4> ButtonInfoArray;
 extern void MultiActivateManager_CopyOutButtonDataArray(const MultiActivateManager *, ButtonInfoArray &arOutButtonsA);
-extern void BSTArray_DestructItems_HUDQuickContainerDataModel_12(ButtonInfoArray *, unsigned aiStartIndex, unsigned aiCount);
+extern void BSTArray_DestructItems_MultiActivateManager(ButtonInfoArray *, unsigned aiStartIndex, unsigned aiCount);
 template <> inline ButtonInfoArray::~BSTSmallArray() {
   if (QBuffer()) {
-    BSTArray_DestructItems_HUDQuickContainerDataModel_12(this, 0, size);
+    BSTArray_DestructItems_MultiActivateManager(this, 0, size);
     Deallocate();
     size = 0;
   }
@@ -157,7 +157,7 @@ inline void BSTConstructCopy(QuickContainerStateData *apItem, const QuickContain
 }
 template <class T> inline void BSTDestruct(T *apItem) { apItem->~T(); }
 inline void BSTDestruct(QuickContainerStateData *apItem) { QuickContainerStateData_scalar_deleting_dtor(apItem, 0); }
-inline void BSTDestruct(ObjectRefSmartPointer *apItem) { BSPointerHandleSmartPointer_scalar_deleting_dtor_Workshop(apItem, 0); }
+inline void BSTDestruct(ObjectRefSmartPointer *apItem) { BSPointerHandleSmartPointer_scalar_deleting_dtor_TESObjectREFR(apItem, 0); }
 
 template <class T> class BSTOptional {
 public:
@@ -299,13 +299,13 @@ extern int HUDQuickContainerDataModel_CalculateMode(const HUDQuickContainerDataM
 // reference.
 extern void HUDQuickContainerDataModel_UpdateInventoryInterface(HUDQuickContainerDataModel *, const ObjectRefHandle &ahContainerRef, bool aShouldHideList);
 extern void HUDQuickContainerDataModel_PopulateItemList(HUDQuickContainerDataModel *, ItemDisplayArray &arDataA);
-extern void CloseContainer_TESObjectREFR(TESObjectREFR &arContainer);
+extern void CloseContainer(TESObjectREFR &arContainer);
 extern const HUDModeType &HUDMode_QActivateTypeMode();
 extern void SendHUDMessage_PushHudMode(const HUDModeType &arHUDMode);
 extern void ControlMap_PushInputContext(ControlMap *, int aeNewActiveContext);
 extern void ControlMap_SetInputContext(ControlMap *, int aeContext, bool aPush);
 extern void UI_OnEnterExitItemMenu(UI *, bool aEntered);
-extern bool BSInputEnableManager_UserEventEnabled_u_int(const BSInputEnableManager *, unsigned auiUserEventFlags);
+extern bool BSInputEnableManager_UserEventEnabled(const BSInputEnableManager *, unsigned auiUserEventFlags);
 extern const char *TESObjectREFR_GetDisplayFullName(TESObjectREFR *);
 struct REFR_LOCK {
   char lockData[0x10];
@@ -332,7 +332,7 @@ inline bool IsLocked(const TESObjectREFR *apRef) {
 // called through their addresses.
 struct UserEventActivationEnabledFunc {
   typedef bool Result;
-  bool operator()() const { return BSInputEnableManager_UserEventEnabled_u_int(BSTSingletonSDMBase_pinstanceS_20, 0xc); }
+  bool operator()() const { return BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 0xc); }
 };
 typedef BSTCachedCalculation<UserEventActivationEnabledFunc> UserEventActivationEnabled;
 
@@ -359,8 +359,8 @@ typedef BSTCachedCalculation<NextContainerRefFunc> NextContainerRef;
 
 struct GetNextInventoryRef {
   // The lambda's operator(), bound through its address.
-  ObjectRefHandle lambda_4b60d288_operator_call() const;
-  ObjectRefHandle operator()() const { return lambda_4b60d288_operator_call(); }
+  ObjectRefHandle HUDQuickContainerDataModel_lambda_4b60d288_operator_call() const;
+  ObjectRefHandle operator()() const { return HUDQuickContainerDataModel_lambda_4b60d288_operator_call(); }
   NextContainerRef &nextContainerRef;
 };
 struct NextInventoryRefFunc {
@@ -385,10 +385,10 @@ struct RolloverSuppressedFunc {
 typedef BSTCachedCalculation<RolloverSuppressedFunc> RolloverSuppressed;
 
 struct NextShowQuickContainerFunc;
-extern bool lambda_7c8da3a7_operator_call(const NextShowQuickContainerFunc *);
+extern bool HUDQuickContainerDataModel_lambda_7c8da3a7_operator_call(const NextShowQuickContainerFunc *);
 struct NextShowQuickContainerFunc {
   typedef bool Result;
-  bool operator()() const { return lambda_7c8da3a7_operator_call(this); }
+  bool operator()() const { return HUDQuickContainerDataModel_lambda_7c8da3a7_operator_call(this); }
   NextContainerSmartPointer &spnextContainer;
   RolloverSuppressed &rolloverSuppressed;
   HUDQuickContainerDataModel *pModel;
@@ -397,10 +397,10 @@ struct NextShowQuickContainerFunc {
 typedef BSTCachedCalculation<NextShowQuickContainerFunc> NextShowQuickContainer;
 
 struct ShowingQuickContainerFunc;
-extern bool lambda_af2669b5_operator_call(const ShowingQuickContainerFunc *);
+extern bool HUDQuickContainerDataModel_lambda_af2669b5_operator_call(const ShowingQuickContainerFunc *);
 struct ShowingQuickContainerFunc {
   typedef bool Result;
-  bool operator()() const { return lambda_af2669b5_operator_call(this); }
+  bool operator()() const { return HUDQuickContainerDataModel_lambda_af2669b5_operator_call(this); }
   HUDQuickContainerDataModel *pModel;
 };
 typedef BSTCachedCalculation<ShowingQuickContainerFunc> ShowingQuickContainer;
@@ -471,10 +471,10 @@ struct SitWaitMenuOpenFunc {
 typedef BSTCachedCalculation<SitWaitMenuOpenFunc> SitWaitMenuOpen;
 
 struct NextShowPerkButtonFunc;
-extern bool lambda_8bbd63e6_operator_call(const NextShowPerkButtonFunc *);
+extern bool HUDQuickContainerDataModel_lambda_8bbd63e6_operator_call(const NextShowPerkButtonFunc *);
 struct NextShowPerkButtonFunc {
   typedef bool Result;
-  bool operator()() const { return lambda_8bbd63e6_operator_call(this); }
+  bool operator()() const { return HUDQuickContainerDataModel_lambda_8bbd63e6_operator_call(this); }
   NextShowQuickContainer &nextShowQuickContainer;
   NumMultiActivateButtons &numMultiActivateButtons;
   SitWaitMenuOpen &sitWaitMenuOpen;
@@ -490,20 +490,20 @@ extern MultiActivateManager::ButtonInfo &BSTCachedCalculation_lambda_02b2de47_op
 template <> inline MultiActivateManager::ButtonInfo &PerkButtonInfo::operator()() { return BSTCachedCalculation_lambda_02b2de47_operator_call(this); }
 
 struct PerkButtonEnabledFunc;
-extern bool lambda_37a85bee_operator_call(const PerkButtonEnabledFunc *);
+extern bool HUDQuickContainerDataModel_lambda_37a85bee_operator_call(const PerkButtonEnabledFunc *);
 struct PerkButtonEnabledFunc {
   typedef bool Result;
-  bool operator()() const { return lambda_37a85bee_operator_call(this); }
+  bool operator()() const { return HUDQuickContainerDataModel_lambda_37a85bee_operator_call(this); }
   UserEventActivationEnabled &userEventActivationEnabled;
   PerkButtonInfo &perkButtonInfo;
 };
 typedef BSTCalculation<PerkButtonEnabledFunc> PerkButtonEnabled;
 
 struct RefreshQuickContainerFunc;
-extern bool lambda_c31f32b3_operator_call(const RefreshQuickContainerFunc *);
+extern bool HUDQuickContainerDataModel_lambda_c31f32b3_operator_call(const RefreshQuickContainerFunc *);
 struct RefreshQuickContainerFunc {
   typedef bool Result;
-  bool operator()() const { return lambda_c31f32b3_operator_call(this); }
+  bool operator()() const { return HUDQuickContainerDataModel_lambda_c31f32b3_operator_call(this); }
   ShowQuickContainerChanged &showQuickContainerChanged;
   ShowingQuickContainer &showingQuickContainer;
   NextShowQuickContainer &nextShowQuickContainer;
@@ -520,10 +520,10 @@ struct ShowPerkButtonChangedFunc {
 typedef BSTCachedCalculation<ShowPerkButtonChangedFunc> ShowPerkButtonChanged;
 
 struct UpdatePerkButtonInputFunc;
-extern bool lambda_85629900_operator_call(const UpdatePerkButtonInputFunc *);
+extern bool HUDQuickContainerDataModel_lambda_85629900_operator_call(const UpdatePerkButtonInputFunc *);
 struct UpdatePerkButtonInputFunc {
   typedef bool Result;
-  bool operator()() const { return lambda_85629900_operator_call(this); }
+  bool operator()() const { return HUDQuickContainerDataModel_lambda_85629900_operator_call(this); }
   RefreshQuickContainer &refreshQuickContainer;
   NextShowPerkButton &nextShowPerkButton;
   ShowPerkButtonChanged &showPerkButtonChanged;
@@ -560,10 +560,10 @@ struct AddedDroppedItemsFunc {
 typedef BSTCachedCalculation<AddedDroppedItemsFunc> AddedDroppedItems;
 
 struct NextAddedDroppedItemsFunc;
-extern bool lambda_e659b711_operator_call(const NextAddedDroppedItemsFunc *);
+extern bool HUDQuickContainerDataModel_lambda_e659b711_operator_call(const NextAddedDroppedItemsFunc *);
 struct NextAddedDroppedItemsFunc {
   typedef bool Result;
-  bool operator()() const { return lambda_e659b711_operator_call(this); }
+  bool operator()() const { return HUDQuickContainerDataModel_lambda_e659b711_operator_call(this); }
   RefreshQuickContainer &refreshQuickContainer;
   AddedToNextContainer &addedToNextContainer;
   ShowingQuickContainer &showingQuickContainer;
@@ -581,9 +581,9 @@ struct CannotUseDueToCombatFunc {
 typedef BSTCachedCalculation<CannotUseDueToCombatFunc> CannotUseDueToCombat;
 
 struct GetAButtonEnabled;
-extern bool lambda_5a8bd09f_operator_call(const GetAButtonEnabled *);
+extern bool HUDQuickContainerDataModel_lambda_5a8bd09f_operator_call(const GetAButtonEnabled *);
 struct GetAButtonEnabled {
-  bool operator()() const { return lambda_5a8bd09f_operator_call(this); }
+  bool operator()() const { return HUDQuickContainerDataModel_lambda_5a8bd09f_operator_call(this); }
   UserEventActivationEnabled &userEventActivationEnabled;
   NextContainerSmartPointer &spnextContainer;
   CannotUseDueToCombat &cannotUseDueToCombat;
@@ -592,10 +592,10 @@ struct GetAButtonEnabled {
 };
 
 struct NextSelectedClipIndexFunc;
-extern int lambda_7fcb73db_operator_call(const NextSelectedClipIndexFunc *);
+extern int HUDQuickContainerDataModel_lambda_7fcb73db_operator_call(const NextSelectedClipIndexFunc *);
 struct NextSelectedClipIndexFunc {
   typedef int Result;
-  int operator()() const { return lambda_7fcb73db_operator_call(this); }
+  int operator()() const { return HUDQuickContainerDataModel_lambda_7fcb73db_operator_call(this); }
   QuickContainerStateData &nextQuickContainerData;
   UserEventActivationEnabled &userEventActivationEnabled;
   HUDQuickContainerDataModel *pModel;
@@ -603,9 +603,9 @@ struct NextSelectedClipIndexFunc {
 typedef BSTCalculation<NextSelectedClipIndexFunc> NextSelectedClipIndex;
 
 struct GetNextContainerActivated;
-extern bool lambda_8f1d8f8f_operator_call(const GetNextContainerActivated *);
+extern bool HUDQuickContainerDataModel_lambda_8f1d8f8f_operator_call(const GetNextContainerActivated *);
 struct GetNextContainerActivated {
-  bool operator()() const { return lambda_8f1d8f8f_operator_call(this); }
+  bool operator()() const { return HUDQuickContainerDataModel_lambda_8f1d8f8f_operator_call(this); }
   RefreshQuickContainer &refreshQuickContainer;
   ShowingQuickContainer &showingQuickContainer;
   CurrentState &currentState;
@@ -613,10 +613,10 @@ struct GetNextContainerActivated {
 };
 
 struct ContainerSizeGrewFunc;
-extern bool lambda_e3098e7f_operator_call(const ContainerSizeGrewFunc *);
+extern bool HUDQuickContainerDataModel_lambda_e3098e7f_operator_call(const ContainerSizeGrewFunc *);
 struct ContainerSizeGrewFunc {
   typedef bool Result;
-  bool operator()() const { return lambda_e3098e7f_operator_call(this); }
+  bool operator()() const { return HUDQuickContainerDataModel_lambda_e3098e7f_operator_call(this); }
   ShowingQuickContainer &showingQuickContainer;
   CurrentState &currentState;
   QuickContainerStateData &nextQuickContainerData;
@@ -662,7 +662,7 @@ void HUDQuickContainerDataModel::UpdateHUDModel() {
   ShowQuickContainerChangedFunc showQuickContainerChangedFunc = {showingQuickContainer, nextShowQuickContainer};
   ShowQuickContainerChanged showQuickContainerChanged(showQuickContainerChangedFunc);
   ButtonInfoArray multiActivateButtonsA;
-  MultiActivateManager_CopyOutButtonDataArray(BSTSingletonSDMBase_pinstanceS_221, multiActivateButtonsA);
+  MultiActivateManager_CopyOutButtonDataArray(BSTSingletonSDMBase_pinstanceS_MultiActivateManager, multiActivateButtonsA);
   NumMultiActivateButtonsFunc numMultiActivateButtonsFunc = {multiActivateButtonsA};
   NumMultiActivateButtons numMultiActivateButtons(numMultiActivateButtonsFunc);
   SitWaitMenuOpen sitWaitMenuOpen((SitWaitMenuOpenFunc()));
@@ -681,12 +681,12 @@ void HUDQuickContainerDataModel::UpdateHUDModel() {
     HUDQuickContainerDataModel_ResetQuickContainerModelData(this);
   if (refreshQuickContainer() && showingQuickContainer()) {
     if (spcurrentContainer())
-      CloseContainer_TESObjectREFR(*spcurrentContainer());
+      CloseContainer(*spcurrentContainer());
   }
   if (refreshQuickContainer() && nextShowQuickContainer()) {
     SendHUDMessage_PushHudMode(HUDMode_QActivateTypeMode());
-    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_84, 0x19);
-    UI_OnEnterExitItemMenu(BSTSingletonSDMBase_pinstanceS_26, true);
+    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 0x19);
+    UI_OnEnterExitItemMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, true);
   }
   ShowPerkButtonChangedFunc showPerkButtonChangedFunc = {currentShowPerkButton, nextShowPerkButton};
   ShowPerkButtonChanged showPerkButtonChanged(showPerkButtonChangedFunc);
@@ -694,7 +694,7 @@ void HUDQuickContainerDataModel::UpdateHUDModel() {
                                                          showPerkButtonChanged};
   UpdatePerkButtonInput updatePerkButtonInput(updatePerkButtonInputFunc);
   if (updatePerkButtonInput())
-    ControlMap_SetInputContext(BSTSingletonSDMBase_pinstanceS_84, 0x1c, nextShowPerkButton());
+    ControlMap_SetInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 0x1c, nextShowPerkButton());
   bool changed;
   if (nextShowQuickContainer()) {
     QuickContainerStateData nextQuickContainerData;

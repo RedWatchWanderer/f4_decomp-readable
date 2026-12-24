@@ -5,7 +5,7 @@
 #include <string.h>
 
 // @f4 0x14231faf0
-namespace ns_Scaleform_GFx_ConstShapeWithStyles_ctor_Scaleform_GFx_ShapeDataBase_EmptyShape {
+namespace ns_Scaleform_GFx_ConstShapeWithStyles_ctor_ShapeDataBase {
 struct Object
 {
 	void** pVtable;
@@ -20,7 +20,7 @@ struct Object
 extern void* Scaleform_GFx_ConstShapeWithStyles_vftable[];
 void Scaleform_GFx_ShapeDataBase_ctor(Object* apThis);
 
-Object* Scaleform_GFx_ConstShapeWithStyles_ctor_Scaleform_GFx_ShapeDataBase_EmptyShape(Object* apThis)
+Object* Scaleform_GFx_ConstShapeWithStyles_ctor_ShapeDataBase(Object* apThis)
 {
 	Scaleform_GFx_ShapeDataBase_ctor(apThis);
 	apThis->pVtable = Scaleform_GFx_ConstShapeWithStyles_vftable;
@@ -32,7 +32,7 @@ Object* Scaleform_GFx_ConstShapeWithStyles_ctor_Scaleform_GFx_ShapeDataBase_Empt
 	apThis->u48 = 0;
 	return apThis;
 }
-}   // namespace ns_Scaleform_GFx_ConstShapeWithStyles_ctor_Scaleform_GFx_ShapeDataBase_EmptyShape
+}   // namespace ns_Scaleform_GFx_ConstShapeWithStyles_ctor_ShapeDataBase
 
 // @f4 0x14231fb30
 namespace ns_Scaleform_GFx_MorphCharacterDef_ctor {
@@ -70,18 +70,18 @@ extern "C" TargetObj* Scaleform_GFx_MorphCharacterDef_ctor(volatile TargetObj* s
 }   // namespace ns_Scaleform_GFx_MorphCharacterDef_ctor
 
 // @f4 0x14231fb70
-namespace ns_Scaleform_Array_dtor_GFx_MorphCharacter {
-void Scaleform_ArrayDataBase_dtor_GFx_MorphCharacter();
+namespace ns_Scaleform_Array_dtor_Render_FillStyleType {
+void Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH();
 
-void Scaleform_Array_dtor_GFx_MorphCharacter(void)
+void Scaleform_Array_dtor_Render_FillStyleType(void)
 {
-    Scaleform_ArrayDataBase_dtor_GFx_MorphCharacter();
+    Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH();
     return;
 }
-}   // namespace ns_Scaleform_Array_dtor_GFx_MorphCharacter
+}   // namespace ns_Scaleform_Array_dtor_Render_FillStyleType
 
 // @f4 0x14231fb80
-namespace ns_Scaleform_Array_dtor_GFx_MorphCharacter_2 {
+namespace ns_Scaleform_Array_dtor_Render_StrokeStyleType {
 namespace Scaleform
 {
     // src: PC_PDB_2019 0x14231fb80
@@ -133,21 +133,21 @@ namespace Scaleform
     Array<Render::StrokeStyleType, 2, ArrayDefaultPolicy>::~Array()
     {}
 }
-}   // namespace ns_Scaleform_Array_dtor_GFx_MorphCharacter_2
+}   // namespace ns_Scaleform_Array_dtor_Render_StrokeStyleType
 
 // @f4 0x14231fb90
-namespace ns_Scaleform_ArrayBase_dtor_GFx_MorphCharacter {
-void Scaleform_ArrayDataBase_dtor_GFx_MorphCharacter();
+namespace ns_Scaleform_ArrayBase_dtor_FillStyleType_AllocatorGH {
+void Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH();
 
-void Scaleform_ArrayBase_dtor_GFx_MorphCharacter(void)
+void Scaleform_ArrayBase_dtor_FillStyleType_AllocatorGH(void)
 {
-    Scaleform_ArrayDataBase_dtor_GFx_MorphCharacter();
+    Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH();
     return;
 }
-}   // namespace ns_Scaleform_ArrayBase_dtor_GFx_MorphCharacter
+}   // namespace ns_Scaleform_ArrayBase_dtor_FillStyleType_AllocatorGH
 
 // @f4 0x14231fba0
-namespace ns_Scaleform_ArrayBase_dtor_GFx_MorphCharacter_2 {
+namespace ns_Scaleform_ArrayBase_dtor_StrokeStyleType_AllocatorGH {
 // src: PC_PDB_2019 0x14231fba0
 namespace Scaleform {
 namespace Render {
@@ -193,32 +193,32 @@ ArrayBase<StrokeStyleData>::~ArrayBase()
 {
 }
 }
-}   // namespace ns_Scaleform_ArrayBase_dtor_GFx_MorphCharacter_2
+}   // namespace ns_Scaleform_ArrayBase_dtor_StrokeStyleType_AllocatorGH
 
 // @f4 0x14231fbb0
-namespace ns_Scaleform_ArrayData_dtor_GFx_MorphCharacter {
-void Scaleform_ArrayDataBase_dtor_GFx_MorphCharacter();
+namespace ns_Scaleform_ArrayData_dtor_Render_FillStyleType {
+void Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH();
 
-void Scaleform_ArrayData_dtor_GFx_MorphCharacter(void)
+void Scaleform_ArrayData_dtor_Render_FillStyleType(void)
 {
-    Scaleform_ArrayDataBase_dtor_GFx_MorphCharacter();
+    Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH();
     return;
 }
-}   // namespace ns_Scaleform_ArrayData_dtor_GFx_MorphCharacter
+}   // namespace ns_Scaleform_ArrayData_dtor_Render_FillStyleType
 
 // @f4 0x14231fbc0
-namespace ns_Scaleform_ArrayData_dtor_GFx_MorphCharacter_2 {
-void Scaleform_ArrayDataBase_dtor_GFx_MorphCharacter_2();
+namespace ns_Scaleform_ArrayData_dtor_Render_StrokeStyleType {
+void Scaleform_ArrayDataBase_dtor_StrokeStyleType_AllocatorGH();
 
-void Scaleform_ArrayData_dtor_GFx_MorphCharacter_2(void)
+void Scaleform_ArrayData_dtor_Render_StrokeStyleType(void)
 {
-    Scaleform_ArrayDataBase_dtor_GFx_MorphCharacter_2();
+    Scaleform_ArrayDataBase_dtor_StrokeStyleType_AllocatorGH();
     return;
 }
-}   // namespace ns_Scaleform_ArrayData_dtor_GFx_MorphCharacter_2
+}   // namespace ns_Scaleform_ArrayData_dtor_Render_StrokeStyleType
 
 // @f4 0x14231fbd0
-namespace ns_Scaleform_ArrayDataBase_dtor_GFx_MorphCharacter {
+namespace ns_Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH {
 struct Counted;
 void Scaleform_RefCountImpl_Release(Counted* object);
 
@@ -266,24 +266,24 @@ inline void DestructArray(Element* elements, size_t count)
 
 // The storage of an array: its elements and how many there are.
 struct ElementArray {
-    void Scaleform_ArrayDataBase_dtor_GFx_MorphCharacter();
+    void Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH();
 
     Element* data;
     size_t size;
 };
 
 // Ends all elements and gives the storage back.
-void ElementArray::Scaleform_ArrayDataBase_dtor_GFx_MorphCharacter()
+void ElementArray::Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH()
 {
     DestructArray(data, size);
     if (data) {
         Scaleform_Memory_pGlobalHeap->Free(data);
     }
 }
-}   // namespace ns_Scaleform_ArrayDataBase_dtor_GFx_MorphCharacter
+}   // namespace ns_Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH
 
 // @f4 0x14231fc50
-namespace ns_Scaleform_ArrayDataBase_dtor_GFx_MorphCharacter_2 {
+namespace ns_Scaleform_ArrayDataBase_dtor_StrokeStyleType_AllocatorGH {
 struct Allocator;
 
 struct Object
@@ -320,7 +320,7 @@ struct Manager
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayDataBase_dtor_GFx_MorphCharacter_2(Owner* owner)
+void Scaleform_ArrayDataBase_dtor_StrokeStyleType_AllocatorGH(Owner* owner)
 {
     uint64_t count = owner->count;
     Object* entry = owner->data + count - 1;
@@ -336,7 +336,7 @@ void Scaleform_ArrayDataBase_dtor_GFx_MorphCharacter_2(Owner* owner)
     if (owner->data)
         (*reinterpret_cast<Manager**>(&Scaleform_Memory_pGlobalHeap))->unk60(owner->data);
 }
-}   // namespace ns_Scaleform_ArrayDataBase_dtor_GFx_MorphCharacter_2
+}   // namespace ns_Scaleform_ArrayDataBase_dtor_StrokeStyleType_AllocatorGH
 
 // @f4 0x14231fce0
 namespace ns_Scaleform_GFx_MorphCharacterDef_dtor {
@@ -546,8 +546,8 @@ bool Scaleform_GFx_MorphCharacterDef_NeedsResolving_Object::Scaleform_GFx_MorphC
 }   // namespace ns_Scaleform_GFx_MorphCharacterDef_NeedsResolving
 
 // @f4 0x142320180
-namespace ns_Scaleform_ArrayBase_PushBack_GFx_MorphCharacter {
-extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_MorphCharacter(void* self, void* a, uint64_t count);
+namespace ns_Scaleform_ArrayBase_PushBack_Render_FillStyleType_AllocatorGH {
+extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_AllocatorGH(void* self, void* a, uint64_t count);
 extern "C" void Scaleform_RefCountImpl_AddRef(void* ptr);
 
 struct Cls {
@@ -561,10 +561,10 @@ struct Elem {
     void* ptr08;
 };
 
-extern "C" void Scaleform_ArrayBase_PushBack_GFx_MorphCharacter(Cls* self, Elem* item)
+extern "C" void Scaleform_ArrayBase_PushBack_Render_FillStyleType_AllocatorGH(Cls* self, Elem* item)
 {
     uint64_t count = self->size + 1;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_MorphCharacter(self, self, count);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_AllocatorGH(self, self, count);
     uint64_t n = self->size;
     uint8_t* base = static_cast<uint8_t*>(self->data) - 0x10;
     Elem* slot = reinterpret_cast<Elem*>(base + (n << 4));
@@ -577,10 +577,10 @@ extern "C" void Scaleform_ArrayBase_PushBack_GFx_MorphCharacter(Cls* self, Elem*
         slot->ptr08 = item->ptr08;
     }
 }
-}   // namespace ns_Scaleform_ArrayBase_PushBack_GFx_MorphCharacter
+}   // namespace ns_Scaleform_ArrayBase_PushBack_Render_FillStyleType_AllocatorGH
 
 // @f4 0x1423201e0
-namespace ns_Scaleform_ArrayData_PushBack_GFx_MorphCharacter {
+namespace ns_Scaleform_ArrayData_PushBack_Render_FillStyleType_AllocatorGH {
 // A counted object.
 struct Counted {
     void Scaleform_RefCountImpl_AddRef() throw();
@@ -609,20 +609,20 @@ struct NumberedObject {
 
 // The storage of a growing array of the pairs.
 struct NumberedObjectArray {
-    void Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_MorphCharacter(const void* heapAddress, size_t newSize);
-    void Scaleform_ArrayData_PushBack_Scaleform_Render_FillStyleType(const NumberedObject& value);
+    void Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_AllocatorGH(const void* heapAddress, size_t newSize);
+    void Scaleform_ArrayData_PushBack_FillStyleType(const NumberedObject& value);
 
     NumberedObject* data;
     size_t size;
 };
 
 // Appends a copy of the value.
-void NumberedObjectArray::Scaleform_ArrayData_PushBack_Scaleform_Render_FillStyleType(const NumberedObject& value)
+void NumberedObjectArray::Scaleform_ArrayData_PushBack_FillStyleType(const NumberedObject& value)
 {
-    Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_MorphCharacter(this, size + 1);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_AllocatorGH(this, size + 1);
     new (&data[size - 1]) NumberedObject(value);
 }
-}   // namespace ns_Scaleform_ArrayData_PushBack_GFx_MorphCharacter
+}   // namespace ns_Scaleform_ArrayData_PushBack_Render_FillStyleType_AllocatorGH
 
 // @f4 0x142321c20
 namespace ns_Scaleform_GFx_Stream_ReadVariableCount {
@@ -688,7 +688,7 @@ uint32_t StreamReader::Scaleform_GFx_Stream_ReadVariableCount()
 }   // namespace ns_Scaleform_GFx_Stream_ReadVariableCount
 
 // @f4 0x142321cb0
-namespace ns_Scaleform_ArrayDataBase_Reserve_GFx_MorphCharacter {
+namespace ns_Scaleform_ArrayDataBase_Reserve_FillStyleType_AllocatorGH {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
 
@@ -804,10 +804,10 @@ void ArrayDataBase<Scaleform::Render::FillStyleType, AllocatorGH<Scaleform::Rend
     }
 }
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_GFx_MorphCharacter
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_FillStyleType_AllocatorGH
 
 // @f4 0x142321d50
-namespace ns_Scaleform_ArrayDataBase_Reserve_GFx_MorphCharacter_2 {
+namespace ns_Scaleform_ArrayDataBase_Reserve_StrokeStyleType_AllocatorGH {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
 
@@ -930,10 +930,10 @@ void ArrayDataBase<Scaleform::Render::StrokeStyleType, AllocatorGH<Scaleform::Re
     }
 }
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_GFx_MorphCharacter_2
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_StrokeStyleType_AllocatorGH
 
 // @f4 0x142321df0
-namespace ns_Scaleform_ArrayBase_Resize_GFx_MorphCharacter {
+namespace ns_Scaleform_ArrayBase_Resize_StrokeStyleType_AllocatorGH {
 struct Element
 {
     uint8_t unknown000[0x18];
@@ -947,12 +947,12 @@ struct ElementArray
     uint64_t count;
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_MorphCharacter_2(ElementArray* array, ElementArray* other, uint64_t count);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_AllocatorGH(ElementArray* array, ElementArray* other, uint64_t count);
 
-void Scaleform_ArrayBase_Resize_GFx_MorphCharacter(ElementArray* array, uint64_t count)
+void Scaleform_ArrayBase_Resize_StrokeStyleType_AllocatorGH(ElementArray* array, uint64_t count)
 {
     uint64_t oldCount = array->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_MorphCharacter_2(array, array, count);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_AllocatorGH(array, array, count);
     if (count <= oldCount)
         return;
     Element* element = array->elements + oldCount;
@@ -968,10 +968,10 @@ void Scaleform_ArrayBase_Resize_GFx_MorphCharacter(ElementArray* array, uint64_t
         --remaining;
     }
 }
-}   // namespace ns_Scaleform_ArrayBase_Resize_GFx_MorphCharacter
+}   // namespace ns_Scaleform_ArrayBase_Resize_StrokeStyleType_AllocatorGH
 
 // @f4 0x142321e60
-namespace ns_Scaleform_ArrayData_Resize_GFx_MorphCharacter {
+namespace ns_Scaleform_ArrayData_Resize_StrokeStyleType_AllocatorGH {
 struct Element
 {
     uint8_t unknown000[0x18];
@@ -985,12 +985,12 @@ struct ElementArray
     uint64_t count;
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_MorphCharacter_2(ElementArray* array, ElementArray* other, uint64_t count);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_AllocatorGH(ElementArray* array, ElementArray* other, uint64_t count);
 
-void Scaleform_ArrayData_Resize_GFx_MorphCharacter(ElementArray* array, uint64_t count)
+void Scaleform_ArrayData_Resize_StrokeStyleType_AllocatorGH(ElementArray* array, uint64_t count)
 {
     uint64_t oldCount = array->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_MorphCharacter_2(array, array, count);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_AllocatorGH(array, array, count);
     if (count <= oldCount)
         return;
     Element* element = array->elements + oldCount;
@@ -1006,12 +1006,12 @@ void Scaleform_ArrayData_Resize_GFx_MorphCharacter(ElementArray* array, uint64_t
         --remaining;
     }
 }
-}   // namespace ns_Scaleform_ArrayData_Resize_GFx_MorphCharacter
+}   // namespace ns_Scaleform_ArrayData_Resize_StrokeStyleType_AllocatorGH
 
 // @f4 0x142321ed0
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_MorphCharacter {
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_AllocatorGH {
 extern "C" void Scaleform_RefCountImpl_Release(void* object);
-extern "C" void Scaleform_ArrayDataBase_Reserve_GFx_MorphCharacter(void* self, void* allocator, size_t newCapacity);
+extern "C" void Scaleform_ArrayDataBase_Reserve_FillStyleType(void* self, void* allocator, size_t newCapacity);
 
 // One element of the array.  src: reasoned name
 struct Element
@@ -1029,7 +1029,7 @@ struct Container
 };
 
 // src: reasoned name — resizes the array, releasing the removed elements.
-void Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_MorphCharacter(Container* self, void* allocator, size_t newSize)
+void Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_AllocatorGH(Container* self, void* allocator, size_t newSize)
 {
     size_t size = self->m_uSize;
     if (newSize < size)
@@ -1045,13 +1045,13 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_MorphCharacter(Container* sel
         }
 
         if (newSize < self->m_uCapacity / 2)
-            Scaleform_ArrayDataBase_Reserve_GFx_MorphCharacter(self, allocator, newSize);
+            Scaleform_ArrayDataBase_Reserve_FillStyleType(self, allocator, newSize);
 
         self->m_uSize = newSize;
     }
     else if (newSize > self->m_uCapacity)
     {
-        Scaleform_ArrayDataBase_Reserve_GFx_MorphCharacter(self, allocator, newSize + newSize / 4);
+        Scaleform_ArrayDataBase_Reserve_FillStyleType(self, allocator, newSize + newSize / 4);
         self->m_uSize = newSize;
     }
     else
@@ -1059,7 +1059,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_MorphCharacter(Container* sel
         self->m_uSize = newSize;
     }
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_MorphCharacter
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_AllocatorGH
 
 // @f4 0x142b245f0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_MorphCharacter {

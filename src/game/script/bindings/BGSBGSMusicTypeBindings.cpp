@@ -10,23 +10,23 @@
 
 // @f4 0x1413b11e0
 namespace ns_GameScript_mem_MusicType_Add {
-extern void* BSTSingletonSDMBase_pinstanceS_77;
+extern void* BSTSingletonSDMBase_pinstanceS_TESAudio;
 void TESAudio_ScriptedMusicState_Add(void*, void*, void*);
 
 void GameScript_mem_MusicType_Add(void* apArg1, void* apArg2, void* apArg3)
 {
-    TESAudio_ScriptedMusicState_Add(BSTSingletonSDMBase_pinstanceS_77, apArg3, apArg3);
+    TESAudio_ScriptedMusicState_Add(BSTSingletonSDMBase_pinstanceS_TESAudio, apArg3, apArg3);
 }
 }   // namespace ns_GameScript_mem_MusicType_Add
 
 // @f4 0x1413b1200
 namespace ns_GameScript_mem_MusicType_Remove {
-extern void* BSTSingletonSDMBase_pinstanceS_77;
+extern void* BSTSingletonSDMBase_pinstanceS_TESAudio;
 void TESAudio_ScriptedMusicState_Remove(void*, void*, void*);
 
 void GameScript_mem_MusicType_Remove(void* apArg1, void* apArg2, void* apArg3)
 {
-    TESAudio_ScriptedMusicState_Remove(BSTSingletonSDMBase_pinstanceS_77, apArg3, apArg3);
+    TESAudio_ScriptedMusicState_Remove(BSTSingletonSDMBase_pinstanceS_TESAudio, apArg3, apArg3);
 }
 }   // namespace ns_GameScript_mem_MusicType_Remove
 
@@ -44,8 +44,8 @@ void GameScript_BindBGSMusicTypeTypeToScript(void** owner)
 
 // @f4 0x1413b13d0
 namespace ns_BSScript_NativeFunction0_BGSMusicType_void_ctor {
-extern __declspec(thread) unsigned int etMemContextS_2;
-void BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
+extern __declspec(thread) unsigned int etMemContextS;
+void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
 extern void* BSScript_NativeFunction0_BGSMusicType_void_vftable[];
 struct TypeInfo
 {
@@ -60,8 +60,8 @@ struct Param
 struct ContextScope
 {
 	unsigned int uiSaved;
-	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS_2; etMemContextS_2 = auiContext; }
-	~ContextScope() { etMemContextS_2 = uiSaved; }
+	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
+	~ContextScope() { etMemContextS = uiSaved; }
 };
 struct ParamArray
 {
@@ -80,7 +80,7 @@ struct NativeFunction
 
 NativeFunction* BSScript_NativeFunction0_BGSMusicType_void_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(apThis, apName, apObject, false, 0);
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, false, 0);
 	apThis->pCallback = apCallback;
 	apThis->vptr = BSScript_NativeFunction0_BGSMusicType_void_vftable;
 	{
@@ -115,7 +115,7 @@ void* BSScript_NativeFunction0_BGSMusicType_void_scalar_deleting_dtor(void* apAr
 }   // namespace ns_BSScript_NativeFunction0_BGSMusicType_void_scalar_deleting_dtor
 
 // @f4 0x1413b14c0
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSMusicTypeBindings {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSMusicType {
 struct PapyrusVariable
 {
     union
@@ -170,7 +170,7 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* vm, uint32_t
     BSScript_Variable_Cleanup(&none);
     return succeeded;
 }
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSMusicTypeBindings
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSMusicType
 
 // @f4 0x1413b15a0
 namespace ns_BSScript_TypeTraits_BGSMusicType_ExtractFromVariable {
@@ -334,7 +334,7 @@ public:
 }  // namespace BSScript
 
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSMusicTypeBindings(BSScript::Variable& baseValue, BSScript::NativeFunction0<BGSMusicType, void>::Callback callback,
+bool BSScript_NativeFunction0_StubHandler_CallStub_BGSMusicType(BSScript::Variable& baseValue, BSScript::NativeFunction0<BGSMusicType, void>::Callback callback,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 
 namespace BSScript {
@@ -345,7 +345,7 @@ bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtual
                                                    Variable& result, const StackFrame& frame) const
 {
     BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSMusicTypeBindings(baseValue, callback, vm, stackID, result);
+    return BSScript_NativeFunction0_StubHandler_CallStub_BGSMusicType(baseValue, callback, vm, stackID, result);
 }
 
 template bool NativeFunction0<BGSMusicType, void>::MarshallAndDispatch(
@@ -362,12 +362,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct _1413b16e0_Mgr {
+struct Mgr {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" _1413b16e0_Mgr* BSScript_Object_pHandlePolicy;
+extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -402,7 +402,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSMusicTypeBindings()
 
 // @f4 0x142ad7530
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSMusicTypeBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSMusicTypeBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -410,7 +410,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSMusicTypeBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSBGSMusicTypeBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSMusicTypeBindings, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSMusicTypeBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSMusicTypeBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSMusicTypeBindings
@@ -449,7 +449,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSMusicTypeBindings()
 
 // @f4 0x142ad75c0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSMusicTypeBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSMusicTypeBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -457,7 +457,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSMusicTypeBindi
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSMusicTypeBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSMusicTypeBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSMusicTypeBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSMusicTypeBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSMusicTypeBindings

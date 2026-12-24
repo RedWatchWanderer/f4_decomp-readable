@@ -56,7 +56,7 @@ public:
     float m_headingOffset;
 };
 
-extern hkBool HasHeadingLimits_BSDirectAtModifier(const BSDirectAtModifier& arMod);
+extern hkBool HasHeadingLimits(const BSDirectAtModifier& arMod);
 namespace BSCustomUtils { void Wrap(float& arVal, float aMinC, float aMaxC); }
 
 // External linkage retains the standalone definition of the unit-local function.
@@ -65,7 +65,7 @@ hkBool WrapForNoYawLimit(BSDirectAtModifier& arMod, float& aYawTargetOffset)
 {
     const float pi = 3.14159265358979323846f;
     hkBool adjusted = false;
-    if (!HasHeadingLimits_BSDirectAtModifier(arMod) &&
+    if (!HasHeadingLimits(arMod) &&
         (hkMath::fabs(aYawTargetOffset) > pi / 2 || hkMath::fabs(arMod.m_headingOffset) > pi / 2)) {
         float wrappedHeading = aYawTargetOffset;
         float wrappedOffset = arMod.m_headingOffset;

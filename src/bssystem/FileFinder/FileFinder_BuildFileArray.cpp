@@ -28,7 +28,7 @@ extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown141b4f050Functor {
+struct Unknown_Functor {
     const void* const* vtable;
     BSTArrayHeapAllocator* allocator;
 };
@@ -61,7 +61,7 @@ bool Join(const char* apFirst, const char* apSecond, BSStaticStringT<260>& arRes
 }
 
 // BSTArrayBase::SetAllocSize  src: f4decomp_symbols.json
-bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, const Unknown141b4f050Functor& functor, uint32_t allocSize, uint32_t newAllocSize, uint32_t itemSize);
+bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, const Unknown_Functor& functor, uint32_t allocSize, uint32_t newAllocSize, uint32_t itemSize);
 
 // The engine's dynamic array.  src: PC_PDB_2019 (BSTArray layout)
 template <class T, class Allocator>
@@ -74,7 +74,7 @@ public:
     void Reserve(uint32_t count)
     {
         if (count > capacity) {
-            Unknown141b4f050Functor functor;
+            Unknown_Functor functor;
             functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             functor.allocator = this;
             BSTArrayBase_SetAllocSize(this, functor, capacity, count, sizeof(BSFixedString));
@@ -83,7 +83,7 @@ public:
 
     void Add(const char* apString)
     {
-        Unknown141b4f050Functor functor;
+        Unknown_Functor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         functor.allocator = this;
         uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSFixedString));

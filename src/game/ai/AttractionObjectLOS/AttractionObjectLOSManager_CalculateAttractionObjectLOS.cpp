@@ -11,17 +11,17 @@
 #include <intrin.h>
 
 extern void *AllocateDefaultAlignedBytes(unsigned __int64);
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 extern BSSpinLock AttractMapLock;
 extern float AITimer_fTimer;
 extern float DEG_360_AttractionObjectLOS;
 
 struct MemoryContext {
   unsigned previous;
-  explicit MemoryContext(unsigned id) : previous(etMemContextS_2) {
-    etMemContextS_2 = id;
+  explicit MemoryContext(unsigned id) : previous(etMemContextS) {
+    etMemContextS = id;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -65,11 +65,11 @@ struct NoOpPreviousValueFunctor {};
 struct Kernel;
 // SetAt reads the retained pointer by address. The caller takes one reference on either
 // path and releases it directly after the queue check, so the local is a raw pointer.
-extern bool BSTScatterTableKernel_SetAt_AttractionObjectLOS(Kernel *self, Entry *apTable, unsigned auiHashValue,
+extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS(Kernel *self, Entry *apTable, unsigned auiHashValue,
                           const unsigned __int64 &aKey, CacheEntry *const &aValue,
                           NoOpPreviousValueFunctor &arPreviousValueHandler);
-extern void BSTScatterTableBase_Rehash_AttractionObjectLOS(Kernel *self);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &aiCRC, unsigned __int64 auiData, unsigned aInitialValue);
+extern void BSTScatterTableBase_Rehash_AttractionObjectLOSUtils(Kernel *self);
+extern void BSCRC32_GenerateCRC_uint64(unsigned &aiCRC, unsigned __int64 auiData, unsigned aInitialValue);
 
 struct Kernel {
   unsigned flags, capacity, freeCount, lastFree;
@@ -78,7 +78,7 @@ struct Kernel {
   Entry *entries;
   __forceinline Entry *Find(unsigned __int64 key) {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(hash, key, 0);
     Entry *match = 0;
     if (entries) {
       Entry *e = &entries[hash & (capacity - 1)];
@@ -98,11 +98,11 @@ struct Kernel {
   __forceinline void SetAt(unsigned __int64 hashKey, const unsigned __int64 &key,
                            CacheEntry *const &value) {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, hashKey, 0);
+    BSCRC32_GenerateCRC_uint64(hash, hashKey, 0);
     unsigned hashValue = hash;
     NoOpPreviousValueFunctor handler;
-    while (!BSTScatterTableKernel_SetAt_AttractionObjectLOS(this, entries, hashValue, key, value, handler))
-      BSTScatterTableBase_Rehash_AttractionObjectLOS(this);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS(this, entries, hashValue, key, value, handler))
+      BSTScatterTableBase_Rehash_AttractionObjectLOSUtils(this);
   }
 };
 
@@ -135,7 +135,7 @@ public:
 };
 
 // Insert takes the same pointer slot by address. The final release reads that slot again.
-extern bool BSTArray_Insert_u_int_NiPointer_AttractionObjectLOSUtils_CacheEntry(void *self, unsigned aiIndex, CacheEntry *const &aValue);
+extern bool BSTArray_Insert_AttractionObjectLOSUtils(void *self, unsigned aiIndex, CacheEntry *const &aValue);
 
 // src: PC_PDB_2019 0x1408350f0
 bool AttractionObjectLOSManager::CalculateAttractionObjectLOS(Actor *apActor, TESObjectREFR *apTarget, float afFOV) {
@@ -177,7 +177,7 @@ bool AttractionObjectLOSManager::CalculateAttractionObjectLOS(Actor *apActor, TE
         result = entry->bResult;
       } else if (!entry->bQueued) {
         AttractionObjectLOSQueueLock.Lock();
-        BSTArray_Insert_u_int_NiPointer_AttractionObjectLOSUtils_CacheEntry(&QueuedCachedAttractionObjectLOSArray, 0, spcachedAttractionObjectLOS);
+        BSTArray_Insert_AttractionObjectLOSUtils(&QueuedCachedAttractionObjectLOSArray, 0, spcachedAttractionObjectLOS);
         entry->bQueued = true;
         AttractionObjectLOSQueueLock.Unlock();
       }

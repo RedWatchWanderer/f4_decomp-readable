@@ -4,7 +4,7 @@
 
 // @f4 0x142655e30
 namespace ns_bnet_AddFingerprintRequest_ctor {
-extern const char string_2809[];                 // "application/json"
+extern const char str_application_json[];                 // "application/json"
 extern unsigned __int64 bnet_ENDPOINT_3;
 extern void (__cdecl *bnet_impl_detail_ToValue_ctor_helper)(void* pBuffer);
 
@@ -49,13 +49,13 @@ void bnet_BaseHttpRequest_AddContentType(void* self, const char* contentType);
 void bnet_BaseHttpRequest_AddFingerprint(void* self);
 
 
-struct bnet_HttpRequest_ctor_
+struct bnet_HttpRequest_ctor_bnet_std_
 {
-    bnet_HttpRequest_ctor_(int kind, void* session, const char* url, int flags, void* callback, bool flag);
-    virtual ~bnet_HttpRequest_ctor_();
+    bnet_HttpRequest_ctor_bnet_std_(int kind, void* session, const char* url, int flags, void* callback, bool flag);
+    virtual ~bnet_HttpRequest_ctor_bnet_std_();
 };
 
-struct AddFingerprintRequest : bnet_HttpRequest_ctor_
+struct AddFingerprintRequest : bnet_HttpRequest_ctor_bnet_std_
 {
     // bnet::AddFingerprintRequest::AddFingerprintRequest  // src: PDB 1.10.155
     AddFingerprintRequest(void* arg2, void* user, void* callback);
@@ -63,10 +63,10 @@ struct AddFingerprintRequest : bnet_HttpRequest_ctor_
 };
 
 AddFingerprintRequest::AddFingerprintRequest(void* arg2, void* user, void* callback)
-    : bnet_HttpRequest_ctor_(1, arg2, bnet_AccountUtil_GenerateAddFingerprintUrl((const char*)bnet_ENDPOINT_3, bnet_User_GetId(user)).m_url.c_str(), 1, callback, false)
+    : bnet_HttpRequest_ctor_bnet_std_(1, arg2, bnet_AccountUtil_GenerateAddFingerprintUrl((const char*)bnet_ENDPOINT_3, bnet_User_GetId(user)).m_url.c_str(), 1, callback, false)
 {
     bnet_BaseHttpRequest_AddBNETorBEAMKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
-    bnet_BaseHttpRequest_AddContentType(this, string_2809);
+    bnet_BaseHttpRequest_AddContentType(this, str_application_json);
 }
 }   // namespace ns_bnet_AddFingerprintRequest_ctor

@@ -58,7 +58,7 @@ public:
     }
 
     // The same removal, compiled out of line.
-    void Scaleform_RadixTreeMulti_Remove_Scaleform_HeapPT_DualTNode(T* node);
+    void Scaleform_RadixTreeMulti_Remove_HeapPT(T* node);
 
     const T* FindBestGrEq(UPInt key) const { return Tree.FindGrEq(key); }
 
@@ -68,7 +68,7 @@ public:
         T* best = const_cast<T*>(Tree.FindGrEq(key));
         if (best) {
             best = best->pNext;
-            Scaleform_RadixTreeMulti_Remove_Scaleform_HeapPT_DualTNode(best);
+            Scaleform_RadixTreeMulti_Remove_HeapPT(best);
         }
         return best;
     }

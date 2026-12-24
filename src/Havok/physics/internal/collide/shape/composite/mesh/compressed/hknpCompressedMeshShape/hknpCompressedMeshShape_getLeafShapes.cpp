@@ -7,11 +7,11 @@
 #include <new.h>
 #include "hkPlanarPrelude.h"
 
-extern "C" const __m128i hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer;
-extern "C" const __m128i hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_2;
-extern "C" const __m128i hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_3;
-extern "C" const char string_1398[];
-extern "C" const char string_1397[];
+extern "C" const __m128i hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64;
+extern "C" const __m128i hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint;
+extern "C" const __m128i hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_ushort;
+extern "C" const char str_P_P4_Other_DevRel_Clients_Bethesda_Insti[];
+extern "C" const char str_Collide_Shape_Composite_Mesh_Compressed[];
 
 // src: PDB 1.10.155 (hkcdVertex, assign and the vector base)
 class hkcdVertex : public hkVector4f
@@ -583,7 +583,7 @@ struct hkcdStaticMeshTreeBase::VertexCODEC<hkUint32, 11, 11>
     {
         config.m_origin = aabb.m_min;
         config.m_scale.setSub(aabb.m_max, aabb.m_min);
-        config.m_scale.mul((const hkVector4f&)hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_2);
+        config.m_scale.mul((const hkVector4f&)hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint);
     }
 };
 
@@ -620,7 +620,7 @@ struct hkcdStaticMeshTreeBase::VertexCODEC<hkUint64, 21, 21>
     {
         config.m_origin = aabb.m_min;
         config.m_scale.setSub(aabb.m_max, aabb.m_min);
-        config.m_scale.mul((const hkVector4f&)hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer);
+        config.m_scale.mul((const hkVector4f&)hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64);
     }
 };
 
@@ -642,7 +642,7 @@ struct hkcdStaticMeshTreeBase::VertexCODEC<hkUint16, 5, 5>
     {
         config.m_origin = aabb.m_min;
         config.m_scale.setSub(aabb.m_max, aabb.m_min);
-        config.m_scale.mul((const hkVector4f&)hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_3);
+        config.m_scale.mul((const hkVector4f&)hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_ushort);
     }
 };
 
@@ -834,7 +834,7 @@ struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase
                 char assertBuf[512];
                 hkErrStream ostr(assertBuf, sizeof(assertBuf));
                 ostr << "Compression method #" << getCustomPrimitiveCompressionMode(primitiveIndex) << " not implemented";
-                if (hkError::messageError(0x902f09ed, assertBuf, string_1398, 0x1f3))
+                if (hkError::messageError(0x902f09ed, assertBuf, str_P_P4_Other_DevRel_Clients_Bethesda_Insti, 0x1f3))
                 {
                     __debugbreak();
                 }
@@ -1189,7 +1189,7 @@ int hknpCompressedMeshShape::getLeafShapes(const unsigned int* keys, int numKeys
                     char assertBuf[512];
                     hkErrStream ostr(assertBuf, sizeof(assertBuf));
                     ostr << "Compression method #" << decoder.getCustomPrimitiveCompressionMode(primitiveIndex) << " not implemented";
-                    if (hkError::messageError(0x902f09ed, assertBuf, string_1398, 0x1f3))
+                    if (hkError::messageError(0x902f09ed, assertBuf, str_P_P4_Other_DevRel_Clients_Bethesda_Insti, 0x1f3))
                     {
                         __debugbreak();
                     }
@@ -1281,7 +1281,7 @@ int hknpCompressedMeshShape::getLeafShapes(const unsigned int* keys, int numKeys
             char assertBuf[512];
             hkErrStream ostr(assertBuf, sizeof(assertBuf));
             ostr << "Unknown primitive type in compressed mesh";
-            if (hkError::messageError(0x3e89bfa8, assertBuf, string_1397, 0x29e))
+            if (hkError::messageError(0x3e89bfa8, assertBuf, str_Collide_Shape_Composite_Mesh_Compressed, 0x29e))
             {
                 __debugbreak();
             }

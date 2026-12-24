@@ -15,8 +15,8 @@
 class MemoryContextScope
 {
 public:
-    explicit MemoryContextScope(uint32_t auiContext) : uiPreviousContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPreviousContext; }
+    explicit MemoryContextScope(uint32_t auiContext) : uiPreviousContext(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPreviousContext; }
 
 private:
     uint32_t uiPreviousContext;
@@ -449,7 +449,7 @@ public:
     float GetHour() const;
 };
 
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;   // Calendar::pinstanceS
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;   // Calendar::pinstanceS
 
 namespace
 {
@@ -526,7 +526,7 @@ void ProcessLists::RunActorUpdate(Actor* apActor, bool abOnlyPackages, float afT
                                     if (sptarget)
                                     {
                                         if (sptarget->GetCurrentProcess() && sptarget->GetCurrentProcessType() != 0)
-                                            sptarget->GetCurrentProcess()->SetLastTimeProcessed(BSTSingletonSDMBase_pinstanceS_34->GetHour() - 1.0f, true);
+                                            sptarget->GetCurrentProcess()->SetLastTimeProcessed(BSTSingletonSDMBase_pinstanceS_Calendar->GetHour() - 1.0f, true);
                                     }
                                 }
                             }

@@ -141,13 +141,13 @@ struct ScopedValue : Value
 class BSGFxFunctionBase;
 typedef BSTArray<std::unique_ptr<BSGFxFunctionBase>, BSTArrayHeapAllocator> Functions;
 // Cleanup receives the address of the function array before the value releases its object.
-extern void BSTArray_dtor_HUDMessages_9(Functions*);
+extern void BSTArray_dtor_BSGFxFunctionBase(Functions*);
 class UsesBSGFXFunctionHandler
 {
     Functions pFunctionsA;
 
   public:
-    ~UsesBSGFXFunctionHandler() { BSTArray_dtor_HUDMessages_9(&pFunctionsA); }
+    ~UsesBSGFXFunctionHandler() { BSTArray_dtor_BSGFxFunctionBase(&pFunctionsA); }
 };
 
 class BSGFxObject : public ScopedValue, public UsesBSGFXFunctionHandler

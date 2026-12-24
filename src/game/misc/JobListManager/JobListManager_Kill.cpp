@@ -89,7 +89,7 @@ namespace JobListManager
 
 // The serving thread's instance pointer: the zero-initialised function-local static pinstanceS of the singleton
 // base's QInstancePtr (src: PDB 1.10.155), read inside that helper through its placeholder.
-extern JobListManager::ServingThread* BSTSingletonSDMBase_pinstanceS_263;
+extern JobListManager::ServingThread* BSTSingletonSDMBase_pinstanceS_JobListManager;
 
 // src: PDB 1.10.155 (the singleton base over the traits: the bases, QInstancePtr and QInstance)
 template <class T, class StaticBuffer>
@@ -97,7 +97,7 @@ struct BSTSingletonSDMBase<BSTSDMTraits<T, StaticBuffer> > : public BSTSDMTraits
 {
     static T*& QInstancePtr()
     {
-        return BSTSingletonSDMBase_pinstanceS_263;
+        return BSTSingletonSDMBase_pinstanceS_JobListManager;
     }
 
     static T& QInstance()
@@ -290,10 +290,10 @@ void JobListManager::Kill()
     while (rServingThread.bRunning)
         Sleep(0);
 
-    if (BSTSingletonSDMBase_pinstanceS_263)
+    if (BSTSingletonSDMBase_pinstanceS_JobListManager)
     {
-        BSTSingletonSDMBase_pinstanceS_263->~ServingThread();
-        BSTSingletonSDMBase_pinstanceS_263 = 0;
+        BSTSingletonSDMBase_pinstanceS_JobListManager->~ServingThread();
+        BSTSingletonSDMBase_pinstanceS_JobListManager = 0;
     }
 
     JobListManager_pPostPhysicsUpdateJobList.reset();

@@ -281,7 +281,7 @@ bool NiControllerManager::IsEqual(NiObject* pkObject)
 }   // namespace ns_NiControllerManager_IsEqual
 
 // @f4 0x141c0c8f0
-namespace ns_NiControllerManager_ctor_NiAVObject_bool {
+namespace ns_NiControllerManager_ctor_NiAVObject {
 template <class T>
 class NiPointer {
 public:
@@ -424,8 +424,8 @@ public:
 };
 
 // The end-of-chain markers of the two hash tables this function builds (one per table type)
-extern uint32_t BSTScatterTableKernel_deadbeef_366;
-extern uint32_t BSTScatterTableKernel_deadbeef_363;
+extern uint32_t BSTScatterTableKernel_deadbeef_NiControllerSequence;
+extern uint32_t BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject;
 
 template <class K, class V>
 struct BSTScatterTableEntry {
@@ -487,7 +487,7 @@ public:
     virtual ~NiDefaultAVObjectPalette();
     virtual void ResetAndFillFromScenegraph();
 
-    BSTHashMap<BSFixedString, NiAVObject*, &BSTScatterTableKernel_deadbeef_363> m_kHash;
+    BSTHashMap<BSFixedString, NiAVObject*, &BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject> m_kHash;
     NiAVObject* m_pkScene;
 };
 
@@ -509,7 +509,7 @@ public:
 
     NiTObjectArray<NiPointer<NiControllerSequence> > m_kSequenceArray;
     NiTPrimitiveSet<NiControllerSequence*> m_kActiveSequences;
-    BSTHashMap<BSFixedString, NiControllerSequence*, &BSTScatterTableKernel_deadbeef_366> m_kStringMap;
+    BSTHashMap<BSFixedString, NiControllerSequence*, &BSTScatterTableKernel_deadbeef_NiControllerSequence> m_kStringMap;
     BSAnimNoteListener* pListener;
     bool m_bCumulative;
     NiTObjectSet<NiPointer<NiControllerSequence> > m_kTempBlendSeqs;
@@ -524,7 +524,7 @@ NiControllerManager::NiControllerManager(NiAVObject* pkTarget, bool bCumulativeA
     m_spObjectPalette = new NiDefaultAVObjectPalette(pkTarget);
     pListener = new BSAnimNoteListener;
 }
-}   // namespace ns_NiControllerManager_ctor_NiAVObject_bool
+}   // namespace ns_NiControllerManager_ctor_NiAVObject
 
 // @f4 0x141c0cb20
 namespace ns_NiControllerManager_dtor {
@@ -594,8 +594,8 @@ public:
 
 void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
-void BSTScatterTableBase_dtor_NiControllerManager(void* table);
-void NiFree_void(void* data);
+void BSTScatterTableBase_dtor_NiControllerSequence(void* table);
+void NiFree_NiMemoryDefines(void* data);
 
 
 template <class T>
@@ -645,7 +645,7 @@ public:
 
 struct StringTable
 {
-    ~StringTable() { BSTScatterTableBase_dtor_NiControllerManager(this); }
+    ~StringTable() { BSTScatterTableBase_dtor_NiControllerSequence(this); }
     char data[0x28];
 };
 
@@ -667,7 +667,7 @@ struct NiTObjectSet
 template <class T>
 struct NiTPrimitiveSet
 {
-    ~NiTPrimitiveSet() { NiFree_void(m_pBase); }
+    ~NiTPrimitiveSet() { NiFree_NiMemoryDefines(m_pBase); }
     T* m_pBase;
     uint32_t m_uiSize;
     uint32_t m_uiAllocated;
@@ -698,7 +698,7 @@ NiControllerManager::~NiControllerManager()
 }   // namespace ns_NiControllerManager_dtor
 
 // @f4 0x141c0cce0
-namespace ns_NiControllerManager_AddSequenceFromFile_char_u_int_BSFixedString {
+namespace ns_NiControllerManager_AddSequenceFromFile_char {
 class BSFixedString {
 public:
     BSFixedString(const char* apString);
@@ -1088,10 +1088,10 @@ NiControllerSequence* NiControllerManager::AddSequenceFromFile(const char* pcFil
         return spSequence;
     return 0;
 }
-}   // namespace ns_NiControllerManager_AddSequenceFromFile_char_u_int_BSFixedString
+}   // namespace ns_NiControllerManager_AddSequenceFromFile_char
 
 // @f4 0x141c0cf00
-namespace ns_NiControllerManager_AddSequenceFromFile_NiStream_u_int_BSFixedString {
+namespace ns_NiControllerManager_AddSequenceFromFile_NiStream {
 class BSFixedString {
 public:
     BSFixedString(const char* apString);
@@ -1482,7 +1482,7 @@ NiControllerSequence* NiControllerManager::AddSequenceFromFile(const NiStream& k
         return spSequence;
     return 0;
 }
-}   // namespace ns_NiControllerManager_AddSequenceFromFile_NiStream_u_int_BSFixedString
+}   // namespace ns_NiControllerManager_AddSequenceFromFile_NiStream
 
 // @f4 0x141c0d120
 namespace ns_NiControllerManager_AddAllSequencesFromFile {
@@ -2288,7 +2288,7 @@ bool NiControllerManager::AddSequence(NiControllerSequence* pkSequence, const BS
 }   // namespace ns_NiControllerManager_AddSequence
 
 // @f4 0x141c0d690
-namespace ns_NiControllerManager_RemoveSequence_NiControllerSequence_NiPointer_NiControllerSequence {
+namespace ns_NiControllerManager_RemoveSequence_NiPointer {
 class BSFixedString {
 public:
     ~BSFixedString();
@@ -2649,7 +2649,7 @@ void NiControllerManager::RemoveSequence(NiControllerSequence* pkSequence, NiPoi
     }
     aspControllerSequence = 0;
 }
-}   // namespace ns_NiControllerManager_RemoveSequence_NiControllerSequence_NiPointer_NiControllerSequence
+}   // namespace ns_NiControllerManager_RemoveSequence_NiPointer
 
 // @f4 0x141c0f370
 namespace ns_NiControllerManager_ProcessClone {
@@ -2757,7 +2757,7 @@ public:
   bool NiControllerSequence_StoreTargets(NiAVObject *);
 };
 class NiAVObjectPalette : public NiObject {};
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned *, unsigned __int64, unsigned);
+void BSCRC32_GenerateCRC_uint64(unsigned *, unsigned __int64, unsigned);
 class NiCloningProcess {
 public:
   struct Node {
@@ -2773,7 +2773,7 @@ public:
 
   Node *Find(NiObject *key) const {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, reinterpret_cast<unsigned __int64>(key), 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<unsigned __int64>(key), 0);
     Node *found = 0;
     if (entries) {
       Node *node = entries + (hash & (capacity - 1));
@@ -2805,10 +2805,10 @@ template <class T> struct NiTObjectArray {
 template <class T> struct NiTObjectSet {
   T *data;
   unsigned capacity, size;
-  void NiTSet_Realloc_NiControllerManager(unsigned);
+  void NiTSet_Realloc_NiPointer(unsigned);
   void Add(const T &value) {
     if (size == capacity)
-      NiTSet_Realloc_NiControllerManager(capacity ? 2 * capacity : 1);
+      NiTSet_Realloc_NiPointer(capacity ? 2 * capacity : 1);
     data[size++] = value;
   }
 };
@@ -2862,7 +2862,7 @@ void NiControllerManager::ProcessClone(NiCloningProcess &kCloning) {
 }   // namespace ns_NiControllerManager_ProcessClone
 
 // @f4 0x141c11b10
-namespace ns_NiTArray_SetSize_NiControllerManager {
+namespace ns_NiTArray_SetSize_NiControllerSequence {
 // The base of Gamebryo's reference-counted objects.  src: RTTI
 class NiRefObject {
 public:
@@ -2992,4 +2992,4 @@ void NiTArray<NiPointer<NiControllerSequence>, NiTNewInterface<NiPointer<NiContr
     }
     NiTNewInterface<NiPointer<NiControllerSequence> >::Deallocate(saved);
 }
-}   // namespace ns_NiTArray_SetSize_NiControllerManager
+}   // namespace ns_NiTArray_SetSize_NiControllerSequence

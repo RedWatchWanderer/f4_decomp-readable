@@ -1,17 +1,144 @@
 // Functions of shared/havok/BGSMotorAction in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSFixedString.h"
+#include "NiAVObject.h"
+#include "NiRefObject.h"
+#include "hkPlanarPrelude.h"
+#include <cstdint>
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
-#include "hkPlanarPrelude.h"
-#include "BSFixedString.h"
 #include "TESObjectREFR.h"
-#include "NiRefObject.h"
 #include "NiPointer.h"
 
+// @f4 0x140059c20
+namespace ns_BGSMotorAction_GetVelForce {
+struct BSReadWriteLock {
+    uint32_t data[2];
+};
+
+extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
+
+struct ScopedReadLock {
+    BSReadWriteLock* m_lock;
+    explicit ScopedReadLock(BSReadWriteLock* lock) : m_lock(lock) {
+        BSReadWriteLock_LockForRead(m_lock);
+    }
+    ~ScopedReadLock() {
+        if (m_lock) {
+            BSReadWriteLock_UnlockRead(m_lock);
+        }
+    }
+};
+
+struct Sub20 {
+    uint8_t unk00[0x20];
+    __m128 vec20;
+};
+
+struct Inner100 {
+    uint8_t unk00[8];
+    uint8_t sub8[0x18];
+    BSReadWriteLock lock20;
+};
+
+struct Obj0059c20 {
+    uint8_t unk00[0x100];
+    Inner100* inner100;
+};
+
+extern void* BaseExtraList_GetExtraData(void* sub, uint8_t key);
+extern Sub20* ExtraInitActions_Find(void* entry, uint32_t idx);
+
+// src: PC_PDB_2019 0x140059c20
+bool LocalFn(Obj0059c20* self, __m128* outVec) {
+    Inner100* inner = self->inner100;
+    void* e;
+    {
+        ScopedReadLock guard(&inner->lock20);
+        e = BaseExtraList_GetExtraData(inner->sub8, 0x16);
+    }
+    if (e) {
+        Sub20* s = ExtraInitActions_Find(e, 1);
+        if (s) {
+            *outVec = s->vec20;
+            return true;
+        }
+    }
+    return false;
+}
+}   // namespace ns_BGSMotorAction_GetVelForce
+
+// @f4 0x140059df0
+namespace ns_BGSMotorAction_IsOn {
+struct BSReadWriteLock
+{
+    void BSReadWriteLock_LockForRead() throw();     // LockForWrite
+    void BSReadWriteLock_UnlockRead() throw();     // UnlockWrite
+
+    uint32_t writerThread;
+    volatile uint32_t lockCount;
+};
+
+struct BSAutoWriteLock
+{
+    explicit BSAutoWriteLock(BSReadWriteLock* lock) throw() : lock(lock) { lock->BSReadWriteLock_LockForRead(); }
+    ~BSAutoWriteLock() throw()
+    {
+        if (lock)
+            lock->BSReadWriteLock_UnlockRead();
+    }
+
+    BSReadWriteLock* lock;
+};
+
+struct Result
+{
+    char pad00[0x30];
+    uint8_t flag;               // 0x30
+};
+
+struct Table
+{
+    char pad00[8];
+    char entries[0x18];         // 0x08
+    BSReadWriteLock lock;     // 0x20
+};
+
+struct Found;
+Found* BaseExtraList_GetExtraData(void* entries, uint8_t kind);
+Result* ExtraInitActions_Find(Found* found, int arg);
+
+struct Owner
+{
+    char pad00[0x100];
+    Table* table;     // 0x100
+
+    bool BGSMotorAction_IsOn();
+};
+
+bool Owner::BGSMotorAction_IsOn()
+{
+    Table* t = table;
+    Found* found;
+    {
+        BSAutoWriteLock guard(&t->lock);
+        found = BaseExtraList_GetExtraData(t->entries, 0x16);
+    }
+    if (found)
+    {
+        Result* r = ExtraInitActions_Find(found, 1);
+        if (r && r->flag)
+            return true;
+    }
+    return false;
+}
+}   // namespace ns_BGSMotorAction_IsOn
+
 // @f4 0x14005a250
-namespace ns_BGSMotorAction_FanMotor_ctor_BSFixedString_hkVector4f_bool {
+namespace ns_BGSMotorAction_FanMotor_ctor_BSFixedString {
 // src: PC_PDB_2019 0x14005a250 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -65,7 +192,7 @@ BGSMotorAction::FanMotor::FanMotor(BSFixedString const& arTarget, hkVector4f con
     : spAction(), Target(arTarget), VelForce(*(const __m128*)((const uint8_t*)&arVelForce + 0x0)), bOn(abOn)
 {
 }
-}   // namespace ns_BGSMotorAction_FanMotor_ctor_BSFixedString_hkVector4f_bool
+}   // namespace ns_BGSMotorAction_FanMotor_ctor_BSFixedString
 
 // @f4 0x14005aaa0
 namespace ns_BSTDerivedCreator_BGSMotorAction_FanMotor_InitActionI_Create {
@@ -111,11 +238,11 @@ struct BSTDerivedCreator {
 };
 
 // BSFixedString::BSFixedString  // src: modding community (Buffout 4 PDB)
-void BSFixedString_ctor_void(void* string);
+void BSFixedString_ctor(void* string);
 
 // A string kept once in the engine's string table.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 struct BSFixedString {
-    BSFixedString() { BSFixedString_ctor_void(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
 
     const char* data;
 };
@@ -398,3 +525,118 @@ unsigned int FanMotor::OnInit(TESObjectREFR& arReference)
 }
 }
 }   // namespace ns_BGSMotorAction_FanMotor_OnInit
+
+// @f4 0x14005b030
+namespace ns_BGSMotorAction_FanMotor_Remove {
+struct NiAVObject : public NiRefObject
+{
+};
+
+template <typename T>
+struct NiPointer
+{
+    T* m_pObject;
+
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer()
+    {
+        if (m_pObject)
+        {
+            m_pObject->DecRefCount();
+        }
+    }
+};
+
+struct BSFlattenedBoneRef
+{
+    NiPointer<NiAVObject> spBone;
+    int iIndex;
+
+    BSFlattenedBoneRef() : iIndex(-1) {}
+};
+
+struct TESObjectREFR_VTable
+{
+    void* slots[0x460 / 8];
+    NiAVObject* (__fastcall* Get3D)(const TESObjectREFR*);
+};
+
+struct bhkNPCollisionObject;
+struct hknpBSWorld;
+
+struct InitActionI
+{
+    virtual ~InitActionI();
+    void* upNext;
+};
+
+namespace BGSMotorAction
+{
+    enum Errors
+    {
+        ERR_OK = 0,
+        ERR_NO_3D = 1,
+        ERR_BAD_TARGET = 2,
+        ERR_NO_WORLD = 3,
+        ERR_ALREADY_ADDED = 4,
+        ERR_NOT_FOUND = 5
+    };
+
+    struct Action : public hkReferencedObject
+    {
+    };
+
+    struct FanMotor : public InitActionI
+    {
+        mutable hkRefPtr<Action> spAction;
+        BSFixedString Target;
+        hkVector4f VelForce;
+        bool bOn;
+
+        Errors Remove(TESObjectREFR& arReference) const;
+    };
+}
+
+extern "C" bool BSFlattenedBoneTree_GetBoneByName(NiAVObject*, const BSFixedString&, BSFlattenedBoneRef&) throw();
+bhkNPCollisionObject* bhkNPCollisionObject_GetbhkNPCollisionObject(NiAVObject*);
+hknpBSWorld* bhkNPCollisionObject_AccessWorld(bhkNPCollisionObject*);
+bool BGSMotorAction_Action_Detach(BGSMotorAction::Action*, hknpBSWorld*);
+
+BGSMotorAction::Errors BGSMotorAction::FanMotor::Remove(TESObjectREFR& arReference) const
+{
+    Errors result = ERR_NOT_FOUND;
+    if (spAction)
+    {
+        result = ERR_NO_3D;
+        NiAVObject* p3D = (*(TESObjectREFR_VTable**)&arReference)->Get3D(&arReference);
+        if (p3D)
+        {
+            BSFlattenedBoneRef refData;
+            if (BSFlattenedBoneTree_GetBoneByName(p3D, Target, refData))
+            {
+                if (refData.spBone.m_pObject)
+                {
+                    bhkNPCollisionObject* pCol = bhkNPCollisionObject_GetbhkNPCollisionObject(refData.spBone.m_pObject);
+                    if (pCol)
+                    {
+                        hknpBSWorld* pWorld = bhkNPCollisionObject_AccessWorld(pCol);
+                        if (pWorld)
+                        {
+                            BGSMotorAction_Action_Detach(spAction, pWorld);
+                            result = ERR_OK;
+                        }
+                        else
+                        {
+                            result = ERR_NO_WORLD;
+                        }
+                    }
+                }
+            }
+        }
+
+        spAction = 0;
+    }
+
+    return result;
+}
+}   // namespace ns_BGSMotorAction_FanMotor_Remove

@@ -9,7 +9,7 @@
 #include "TESForm.h"
 
 // @f4 0x1409dd170
-namespace ns_lambda_3763db3e_ctor_VATSEmotions {
+namespace ns_VATSEmotions_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -17,16 +17,16 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor_VATSEmotions(PairB220* self, void* first, void* second)
+PairB220* VATSEmotions_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
 {
     self->first = first;
     self->second = second;
     return self;
 }
-}   // namespace ns_lambda_3763db3e_ctor_VATSEmotions
+}   // namespace ns_VATSEmotions_lambda_3763db3e_ctor
 
 // @f4 0x1409dd190
-namespace ns_lambda_3763db3e_operator_call_VATSEmotions {
+namespace ns_VATSEmotions_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -36,10 +36,10 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_operator_call_VATSEmotions(void **item);
+    bool VATSEmotions_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::lambda_3763db3e_operator_call_VATSEmotions(void **item)
+bool HolderStub::VATSEmotions_lambda_3763db3e_operator_call(void **item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
     void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
@@ -49,27 +49,27 @@ bool HolderStub::lambda_3763db3e_operator_call_VATSEmotions(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_VATSEmotions
+}   // namespace ns_VATSEmotions_lambda_3763db3e_operator_call
 
 // @f4 0x1409dd1d0
-namespace ns_lambda_3917b636_ctor_VATSEmotions {
+namespace ns_VATSEmotions_lambda_3917b636_ctor {
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
-    Handle32& lambda_3917b636_ctor_VATSEmotions(const Handle32& other);
+    Handle32& VATSEmotions_lambda_3917b636_ctor(const Handle32& other);
 
     uint32_t value;  // 00
 };
 
 // Copies the other's value (one instance of the wrapper's assignment).
-Handle32& Handle32::lambda_3917b636_ctor_VATSEmotions(const Handle32& other)
+Handle32& Handle32::VATSEmotions_lambda_3917b636_ctor(const Handle32& other)
 {
     value = other.value;
     return *this;
 }
-}   // namespace ns_lambda_3917b636_ctor_VATSEmotions
+}   // namespace ns_VATSEmotions_lambda_3917b636_ctor
 
 // @f4 0x1409dd1e0
-namespace ns_lambda_3917b636_operator_call_VATSEmotions {
+namespace ns_VATSEmotions_lambda_3917b636_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -83,24 +83,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_operator_call_VATSEmotions(const RegistryKey* key, RegistryItem* const& item)
+bool VATSEmotions_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_VATSEmotions
+}   // namespace ns_VATSEmotions_lambda_3917b636_operator_call
 
 // @f4 0x1409dd230
-namespace ns_lambda_4b841932_operator_call_VATSEmotions {
+namespace ns_VATSEmotions_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -108,51 +108,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_VATSEmotions(void* context, ManagedObject* const& object)
+bool VATSEmotions_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_VATSEmotions
+}   // namespace ns_VATSEmotions_lambda_4b841932_operator_call
 
 // @f4 0x1409dd290
-namespace ns_lambda_f2983797_operator_call {
+namespace ns_VATSEmotions_lambda_f2983797_operator_call {
 class VisitedItem;
 
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(VisitedItem* item);  // handles one item
 
 // src: reasoned name (one instance of a visitor template). Hands the item to its handler and asks for the next.
-uint32_t lambda_f2983797_operator_call(VisitedItem* const& item)
+uint32_t VATSEmotions_lambda_f2983797_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(item);
     return 1;
 }
-}   // namespace ns_lambda_f2983797_operator_call
+}   // namespace ns_VATSEmotions_lambda_f2983797_operator_call
 
 // @f4 0x1409dd2c0
-namespace ns_lambda_c41512d4_operator_call {
+namespace ns_VATSEmotions_lambda_c41512d4_operator_call {
 class VisitedItem;
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // handles one item
 
 // src: reasoned name (one instance of a visitor template). Hands the item to its handler and asks for the next.
-uint32_t lambda_c41512d4_operator_call(VisitedItem* const& item)
+uint32_t VATSEmotions_lambda_c41512d4_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(item);
     return 1;
 }
-}   // namespace ns_lambda_c41512d4_operator_call
+}   // namespace ns_VATSEmotions_lambda_c41512d4_operator_call
 
 // @f4 0x1409dd2e0
 namespace ns_FaceEmotionalIdles_InitVATSFaceIdles {
@@ -186,7 +186,7 @@ void FaceEmotionalIdles_KillVATSFaceIdles()
 }   // namespace ns_FaceEmotionalIdles_KillVATSFaceIdles
 
 // @f4 0x1409dd350
-namespace ns_lambda_2959e1a8_operator_call {
+namespace ns_VATSEmotions_lambda_2959e1a8_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -200,24 +200,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_2959e1a8_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool VATSEmotions_lambda_2959e1a8_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_2959e1a8_operator_call
+}   // namespace ns_VATSEmotions_lambda_2959e1a8_operator_call
 
 // @f4 0x1409dd3d0
-namespace ns_lambda_169c4059_operator_call {
+namespace ns_VATSEmotions_lambda_169c4059_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -231,49 +231,49 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_169c4059_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool VATSEmotions_lambda_169c4059_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_169c4059_operator_call
+}   // namespace ns_VATSEmotions_lambda_169c4059_operator_call
 
 // @f4 0x1409dd460
-namespace ns_lambda_f5da435d_operator_call {
+namespace ns_VATSEmotions_lambda_f5da435d_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_f5da435d_operator_call(void*, void** handle)
+bool VATSEmotions_lambda_f5da435d_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_f5da435d_operator_call
+}   // namespace ns_VATSEmotions_lambda_f5da435d_operator_call
 
 // @f4 0x1409dd480
-namespace ns_lambda_f5da435d_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_VATSEmotions_lambda_f5da435d_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_f5da435d_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+bool VATSEmotions_lambda_f5da435d_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_lambda_f5da435d_helper_func_cdecl
+}   // namespace ns_VATSEmotions_lambda_f5da435d_helper_func_cdecl
 
 // @f4 0x1409dd4d0
-namespace ns_lambda_f4cfb301_operator_call {
+namespace ns_VATSEmotions_lambda_f4cfb301_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -281,26 +281,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f4cfb301_operator_call(void* context, ManagedObject* const& object)
+bool VATSEmotions_lambda_f4cfb301_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_f4cfb301_operator_call
+}   // namespace ns_VATSEmotions_lambda_f4cfb301_operator_call
 
 // @f4 0x1409dd520
-namespace ns_lambda_f4cfb301_helper_func_cdecl {
+namespace ns_VATSEmotions_lambda_f4cfb301_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -308,26 +308,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f4cfb301_helper_func_cdecl(ManagedObject* const& object)
+bool VATSEmotions_lambda_f4cfb301_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_f4cfb301_helper_func_cdecl
+}   // namespace ns_VATSEmotions_lambda_f4cfb301_helper_func_cdecl
 
 // @f4 0x1409dd5c0
-namespace ns_lambda_5d33b360_operator_call {
+namespace ns_VATSEmotions_lambda_5d33b360_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -345,31 +345,31 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_5d33b360_operator_call(TypeMatcher* matcher, Form** slot)
+int VATSEmotions_lambda_5d33b360_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_5d33b360_operator_call
+}   // namespace ns_VATSEmotions_lambda_5d33b360_operator_call
 
 // @f4 0x1409dd600
-namespace ns_lambda_40d54f6f_operator_call {
+namespace ns_VATSEmotions_lambda_40d54f6f_operator_call {
 class VisitedItem;
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // handles one item
 
 // src: reasoned name (one instance of a visitor template). Hands the item its holder points at to the handler and
 // asks for the next.
-uint32_t lambda_40d54f6f_operator_call(VisitedItem* const* const& holder)
+uint32_t VATSEmotions_lambda_40d54f6f_operator_call(VisitedItem* const* const& holder)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*holder);
     return 1;
 }
-}   // namespace ns_lambda_40d54f6f_operator_call
+}   // namespace ns_VATSEmotions_lambda_40d54f6f_operator_call
 
 // @f4 0x1409dd640
-namespace ns_lambda_1f952b89_operator_call {
+namespace ns_VATSEmotions_lambda_1f952b89_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -387,13 +387,13 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_1f952b89_operator_call(TypeMatcher* matcher, Form** slot)
+int VATSEmotions_lambda_1f952b89_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_1f952b89_operator_call
+}   // namespace ns_VATSEmotions_lambda_1f952b89_operator_call
 
 // @f4 0x1409dd700
 namespace ns_BSTEventSink_VATSEvents_ModeChange_scalar_deleting_dtor {
@@ -484,7 +484,7 @@ void* VATSFaceEmotionManager_scalar_deleting_dtor(void** self, uint32_t flags) {
 }   // namespace ns_VATSFaceEmotionManager_scalar_deleting_dtor
 
 // @f4 0x1409dd800
-namespace ns_VATSFaceEmotionManager_ProcessEvent_VATSEvents_ModeChange_BSTEventSource_VATSEvents_ModeChange {
+namespace ns_VATSFaceEmotionManager_ProcessEvent_VATSEvents {
 struct Object;
 struct Object2;
 struct Object3;
@@ -518,7 +518,7 @@ struct Object4
 };
 
 
-extern Object2* BSTSingletonSDMBase_pinstanceS_57;
+extern Object2* BSTSingletonSDMBase_pinstanceS_VATS;
 extern void* pPlayer_2;
 void* Actor_SetFaceToArchetypeExpression(void*);
 
@@ -526,11 +526,11 @@ int VATSFaceEmotionManager_ProcessEvent(void* apArg1, Object* apArg2)
 {
     if (apArg2->m4 == 0)
     {
-        Object3* value3 = BSTSingletonSDMBase_pinstanceS_57->m98;
-        if (BSTSingletonSDMBase_pinstanceS_57->m98 != 0)
+        Object3* value3 = BSTSingletonSDMBase_pinstanceS_VATS->m98;
+        if (BSTSingletonSDMBase_pinstanceS_VATS->m98 != 0)
         {
-            void* value = BSTSingletonSDMBase_pinstanceS_57->m98;
-            _InterlockedIncrement((long*)&BSTSingletonSDMBase_pinstanceS_57->m98->m28);
+            void* value = BSTSingletonSDMBase_pinstanceS_VATS->m98;
+            _InterlockedIncrement((long*)&BSTSingletonSDMBase_pinstanceS_VATS->m98->m28);
             Actor_SetFaceToArchetypeExpression(value);
             value3 = (Object3*)value;
         }
@@ -550,7 +550,7 @@ int VATSFaceEmotionManager_ProcessEvent(void* apArg1, Object* apArg2)
     }
     return 0;
 }
-}   // namespace ns_VATSFaceEmotionManager_ProcessEvent_VATSEvents_ModeChange_BSTEventSource_VATSEvents_ModeChange
+}   // namespace ns_VATSFaceEmotionManager_ProcessEvent_VATSEvents
 
 // @f4 0x142a748a0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSEmotions {
@@ -584,48 +584,48 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_V
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_VATSEmotions
 
 // @f4 0x142a748e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSEmotions {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSEmotions;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSEmotions()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSEmotions);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSEmotions
 
 // @f4 0x142a748f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATSEmotions {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions_2;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATSEmotions;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATSEmotions()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions_2);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATSEmotions);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATSEmotions
 
 // @f4 0x142a74900
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSEmotions {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions_3;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSEmotions;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSEmotions()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions_3);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSEmotions);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSEmotions
 
 // @f4 0x142a74910
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions_4 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATSEmotions {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions_4;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATSEmotions;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATSEmotions()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions_4);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATSEmotions);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATSEmotions
 
 // @f4 0x142a74920
 namespace ns_init_DEG_15_VATSEmotions {
@@ -653,11 +653,11 @@ void init_DEG_1_VATSEmotions()
 // @f4 0x142a74960
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_VATSEmotions {
 extern unsigned char EmptyIdentifierSC_VATSEmotions[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_VATSEmotions()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_VATSEmotions, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_VATSEmotions, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_VATSEmotions
 
@@ -734,14 +734,14 @@ int RegisterExitDestructor_VATSFaceEmotionManager()
 namespace ns_init_sShooting {
 class BSFixedString;
 
-extern BSFixedString sShooting_VATSEmotions;
+extern BSFixedString sShooting;
 extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
 extern void atexit_sShooting();
 extern int atexit_atonexit(void (*cleanup)());
 
 void init_sShooting()
 {
-    BSFixedString_ctor_char(&sShooting_VATSEmotions, "CombatShooting");
+    BSFixedString_ctor_char(&sShooting, "CombatShooting");
     atexit_atonexit(atexit_sShooting);
 }
 }   // namespace ns_init_sShooting
@@ -750,14 +750,14 @@ void init_sShooting()
 namespace ns_init_sSighting {
 class BSFixedString;
 
-extern BSFixedString sSighting_VATSEmotions;
+extern BSFixedString sSighting;
 extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
 extern void atexit_sSighting();
 extern int atexit_atonexit(void (*cleanup)());
 
 void init_sSighting()
 {
-    BSFixedString_ctor_char(&sSighting_VATSEmotions, "CombatSighting");
+    BSFixedString_ctor_char(&sSighting, "CombatSighting");
     atexit_atonexit(atexit_sSighting);
 }
 }   // namespace ns_init_sSighting
@@ -805,12 +805,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -822,40 +822,40 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSEmotions
 
 // @f4 0x142bc67b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSEmotions {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSEmotions()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSEmotions
 
 // @f4 0x142bc67c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATSEmotions {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATSEmotions()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATSEmotions
 
 // @f4 0x142bc67d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSEmotions {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSEmotions()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSEmotions
 
 // @f4 0x142bc67e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATSEmotions {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATSEmotions()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATSEmotions_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATSEmotions
 
 // @f4 0x142bc67f0
 namespace ns_atexit_mgr {
@@ -888,18 +888,18 @@ void atexit_mgr()
 namespace ns_atexit_sShooting {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char sShooting_VATSEmotions;
+extern char sShooting;
 void BSFixedString_dtor(void *object);
 
-void atexit_sShooting() { BSFixedString_dtor(&sShooting_VATSEmotions); }
+void atexit_sShooting() { BSFixedString_dtor(&sShooting); }
 }   // namespace ns_atexit_sShooting
 
 // @f4 0x142bc6820
 namespace ns_atexit_sSighting {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char sSighting_VATSEmotions;
+extern char sSighting;
 void BSFixedString_dtor(void *object);
 
-void atexit_sSighting() { BSFixedString_dtor(&sSighting_VATSEmotions); }
+void atexit_sSighting() { BSFixedString_dtor(&sSighting); }
 }   // namespace ns_atexit_sSighting

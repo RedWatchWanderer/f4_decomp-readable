@@ -13,7 +13,7 @@ public:
     float x, y, z;
     NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
 };
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 class BGSStaticCollection {
 public:
@@ -21,7 +21,7 @@ public:
         NiPoint3 location;
         NiPoint3 angle;
         float scale;
-        REF_COL_DATA() : location(NiPoint3_ZERO_2), angle(NiPoint3_ZERO_2), scale(-1.0f) {}
+        REF_COL_DATA() : location(NiPoint3_ZERO), angle(NiPoint3_ZERO), scale(-1.0f) {}
         bool operator==(const REF_COL_DATA& rhs) const { return memcmp(this, &rhs, sizeof(REF_COL_DATA)) == 0; }
     };
 };

@@ -592,7 +592,7 @@ public:
     }
 };
 
-extern ModelLoader* BSTSingletonSDMBase_pinstanceS_14;   // ModelLoader::pinstanceS
+extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;   // ModelLoader::pinstanceS
 
 class HandleManager;
 struct HandleEntry
@@ -641,11 +641,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -802,11 +802,11 @@ bool QueuedReference::BackgroundClone()
             if (tes_2->CanAttach3D(spref) && !spref->TESObjectREFR::Get3D()) {
                 bool bQueueAnimations = CreateAnimationGraph(spref);
                 unsigned int uiLevel = GetDesiredDegradeLevel(spref->data.Location, 0.0f);
-                unsigned int uiOldLevel = BSTSingletonSDMBase_pinstanceS_14->SetTextureLoadLevel(uiLevel);
+                unsigned int uiOldLevel = BSTSingletonSDMBase_pinstanceS_ModelLoader->SetTextureLoadLevel(uiLevel);
                 NiTexture::SetLoadLevel(uiLevel);
                 spCloned3D = spref->Load3D(true);
                 NiTexture::SetLoadLevel(uiOldLevel);
-                BSTSingletonSDMBase_pinstanceS_14->SetTextureLoadLevel(uiOldLevel);
+                BSTSingletonSDMBase_pinstanceS_ModelLoader->SetTextureLoadLevel(uiOldLevel);
                 if (spCloned3D) {
                     if (spref->GetEditorDead())
                         bhkNPCollisionObject::ResetSim(spCloned3D, true);
@@ -1049,7 +1049,7 @@ public:
     }
 };
 
-extern ModelLoader* BSTSingletonSDMBase_pinstanceS_14;   // ModelLoader::pinstanceS
+extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;   // ModelLoader::pinstanceS
 
 class HandleManager;
 struct HandleEntry
@@ -1098,11 +1098,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -1331,7 +1331,7 @@ void QueuedReference::DoRequestHandles()
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(BSPointerHandle<TESObjectREFR>(hRef), spref);
     if (spref) {
         unsigned int uiOldLevel = ModelLoader_uiTextureLoadLevel;
-        BSTSingletonSDMBase_pinstanceS_14->SetTextureLoadLevel(GetDesiredDegradeLevel(spref->data.ptPosition, 0.0f));
+        BSTSingletonSDMBase_pinstanceS_ModelLoader->SetTextureLoadLevel(GetDesiredDegradeLevel(spref->data.ptPosition, 0.0f));
         AutoMemContext kMemContext(eContext, false, 0, 0);
         if (spref->GetVisibleDistant() && !spref->Get3D())
             UseDistant3D();
@@ -1344,7 +1344,7 @@ void QueuedReference::DoRequestHandles()
                     PopulateProjectToLoadArray(*spref, rEntry.Handle.pEntry->Data);
             }
         }
-        BSTSingletonSDMBase_pinstanceS_14->SetTextureLoadLevel(uiOldLevel);
+        BSTSingletonSDMBase_pinstanceS_ModelLoader->SetTextureLoadLevel(uiOldLevel);
     }
 }
 }   // namespace ns_QueuedReference_DoRequestHandles
@@ -1352,12 +1352,12 @@ void QueuedReference::DoRequestHandles()
 // @f4 0x1400e20c0
 namespace ns_QueuedReference_DoAttach3D {
 extern __declspec(thread) uint32_t ModelLoader_uiTextureLoadLevel;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 
@@ -1519,7 +1519,7 @@ public:
     void RemoveReferenceFromMap(BSPointerHandle<TESObjectREFR> ahRef);
     void LoadAddonNodes(TESObjectREFR* apRef, NiNode* apNode);
 };
-extern ModelLoader* BSTSingletonSDMBase_pinstanceS_14;
+extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
 uint32_t GetDesiredDegradeLevel(const NiPoint3& arPos, float afDist);
 
@@ -1586,7 +1586,7 @@ void QueuedReference::DoAttach3D()
                             uint32_t saved = ModelLoader_uiTextureLoadLevel;
                             ModelLoader_uiTextureLoadLevel = GetDesiredDegradeLevel(*(const NiPoint3*)spref->kLocation, 0.0f);
                             ModelLoader::BoundObjectInfo info(spref->pObjectReference, spref, false);
-                            BSTSingletonSDMBase_pinstanceS_14->LoadAddonNodes(spref, models[idx].pEntry->pNode);
+                            BSTSingletonSDMBase_pinstanceS_ModelLoader->LoadAddonNodes(spref, models[idx].pEntry->pNode);
                             ModelLoader_uiTextureLoadLevel = saved;
                         }
                     }
@@ -1612,7 +1612,7 @@ void QueuedReference::DoAttach3D()
                     spref->AttachAllChildRef3D();
                 }
                 state = 2;
-                BSTSingletonSDMBase_pinstanceS_14->RemoveReferenceFromMap(hRef);
+                BSTSingletonSDMBase_pinstanceS_ModelLoader->RemoveReferenceFromMap(hRef);
             }
             else {
                 (*(void (**)(QueuedReference*))(*(int64_t*)this + 0x68))(this);
@@ -1764,7 +1764,7 @@ public:
   char pad0[0x1300];
   BackgroundProcessThread *pBackgroundProcessThread;
 };
-extern ModelLoader *BSTSingletonSDMBase_pinstanceS_14;
+extern ModelLoader *BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
 class QueuedFile : public IOTask {
 public:
@@ -1816,7 +1816,7 @@ void QueuedReference::DoTaskFinishedWork(void *apThis) {
            spref->IsMarker() || spref->GetExtraList()->GetPrimitive() || spref->pObjectReference->cFormType == 0x25 ||
            spref->pObjectReference->cFormType == 0x35) &&
           spref != TESObjectREFR_pPlayerRefr && tes_2->CanAttach3D(spref) && !spref->TESObjectREFR::Get3D()) {
-        BackgroundProcessThread *pThread = BSTSingletonSDMBase_pinstanceS_14->pBackgroundProcessThread;
+        BackgroundProcessThread *pThread = BSTSingletonSDMBase_pinstanceS_ModelLoader->pBackgroundProcessThread;
         pThread->ProcessTaskQueue.Push(pThis);
         pThread->SignalTask();
       } else {
@@ -2104,11 +2104,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -2463,13 +2463,13 @@ public:
   static void GarbageCollectHavokThreadMemory();
 };
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  explicit MemoryContext(unsigned id) : previous(etMemContextS_2) {
-    etMemContextS_2 = id;
+  explicit MemoryContext(unsigned id) : previous(etMemContextS) {
+    etMemContextS = id;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 class IOTask {
@@ -2584,27 +2584,27 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
 extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned auiAlignment, bool abAlignmentRequired);
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
     unsigned previous;
-    explicit MemoryContext(unsigned id) : previous(etMemContextS_2) { etMemContextS_2 = id; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    explicit MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 
-extern ModelLoader *BSTSingletonSDMBase_pinstanceS_14;
+extern ModelLoader *BSTSingletonSDMBase_pinstanceS_ModelLoader;
 template <class T> struct BSTSingletonSDM {
     char cPadding;
-    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_14 = static_cast<T *>(this); }
+    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_ModelLoader = static_cast<T *>(this); }
 };
 
-extern const char BSTScatterTableKernel_deadbeef_17;
+extern const char BSTScatterTableKernel_deadbeef_QueuedReference;
 struct QueuedReferenceMap {
     char policy[12];
     unsigned capacity, freeCount, freeOffset;
     const void *sentinel;
     void *allocator;
     void *entries;
-    QueuedReferenceMap() : capacity(0), freeCount(0), freeOffset(0), sentinel(&BSTScatterTableKernel_deadbeef_17), entries(0) {}
+    QueuedReferenceMap() : capacity(0), freeCount(0), freeOffset(0), sentinel(&BSTScatterTableKernel_deadbeef_QueuedReference), entries(0) {}
 };
 
 class BSReadWriteLock {
@@ -2650,10 +2650,10 @@ public:
 };
 
 extern void UpdateQueueCallback();
-extern void UpdateSecondaryQueueCallback_void();
+extern void UpdateSecondaryQueueCallback();
 extern void LoadQueuedPriorityCallback();
 extern void LoadQueuedPriorityStartedCallback();
-extern void GetExternalCountCallback_void();
+extern void GetExternalCountCallback();
 void WaitForWorkerThread();
 void SignalWorkerFromOtherThread();
 
@@ -2679,10 +2679,10 @@ ModelLoader::ModelLoader() {
     bHasDelayedFree = false;
     if (pIOManager_2) {
         pIOManager_2->pfnCallback13f0 = UpdateQueueCallback;
-        pIOManager_2->pfnCallback13f8 = UpdateSecondaryQueueCallback_void;
+        pIOManager_2->pfnCallback13f8 = UpdateSecondaryQueueCallback;
         pIOManager_2->pfnCallback1400 = LoadQueuedPriorityCallback;
         pIOManager_2->pfnCallback1408 = LoadQueuedPriorityStartedCallback;
-        pIOManager_2->pfnCallback13e8 = GetExternalCountCallback_void;
+        pIOManager_2->pfnCallback13e8 = GetExternalCountCallback;
         pIOManager_2->pfnWaitForWorker = WaitForWorkerThread;
         pIOManager_2->pfnSignalWorker = SignalWorkerFromOtherThread;
     }
@@ -2691,14 +2691,14 @@ ModelLoader::ModelLoader() {
 
 // @f4 0x1400e3b80
 namespace ns_ModelLoader_QueueHead {
-extern __declspec(thread) uint32_t etMemContextS_2; // thread memory context
+extern __declspec(thread) uint32_t etMemContextS; // thread memory context
 
 struct ScopedMemoryContext {
   explicit ScopedMemoryContext(uint32_t context) throw()
-      : saved(etMemContextS_2) {
-    etMemContextS_2 = context;
+      : saved(etMemContextS) {
+    etMemContextS = context;
   }
-  ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+  ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
   uint32_t saved;
 };
@@ -3345,7 +3345,7 @@ public:
       delete this;
   }
 };
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned *, unsigned, unsigned);
+extern void BSCRC32_GenerateCRC_2(unsigned *, unsigned, unsigned);
 template <class T> class NiPointer {
   T *ptr;
 
@@ -3479,7 +3479,7 @@ bool ModelLoader::UpdateReferencesToQueue() {
       if (vacated) {
         if (vacated == DelayedQueue.sentinel) {
           unsigned hash;
-          BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, slot->key, 0);
+          BSCRC32_GenerateCRC_2(&hash, slot->key, 0);
           Entry *previous =
               DelayedQueue.entries + (hash & (DelayedQueue.capacity - 1));
           if (previous != slot) {
@@ -3511,11 +3511,11 @@ bool ModelLoader::UpdateReferencesToQueue() {
 
 // @f4 0x1400e5000
 namespace ns_ModelLoader_CopyFilenameList {
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
     unsigned previous;
-    explicit MemoryContext(unsigned id) : previous(etMemContextS_2) { etMemContextS_2 = id; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    explicit MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 
 typedef BSSimpleList<const char *> FilenameList;
@@ -3609,7 +3609,7 @@ public:
       delete this;
   }
 };
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned *, unsigned, unsigned);
+extern void BSCRC32_GenerateCRC_2(unsigned *, unsigned, unsigned);
 template <class T> class NiPointer {
   T *ptr;
 
@@ -3644,7 +3644,7 @@ template <class K, class V, class Policy> class BSTHashMap;
 typedef BSTHashMap<Handle, NiPointer<QueuedReference>, BSTDefaultScatterTable>
     QueueTable;
 
-extern void BSTScatterTableKernel_NoOpFunctor_ModelLoader(const Handle &, const NiPointer<QueuedReference> &);
+extern void BSTScatterTableKernel_NoOpFunctor_QueuedReference(const Handle &, const NiPointer<QueuedReference> &);
 
 template <>
 class BSTHashMap<Handle, NiPointer<QueuedReference>, BSTDefaultScatterTable> {
@@ -3703,7 +3703,7 @@ public:
         --n;
         if (e->next) {
           Handle k = e->key;
-          BSTScatterTableKernel_NoOpFunctor_ModelLoader(k, e->value);
+          BSTScatterTableKernel_NoOpFunctor_QueuedReference(k, e->value);
           e->clear();
         }
         ++e;
@@ -3805,7 +3805,7 @@ void ModelLoader::CancelAllFiles() {
         if (vacated) {
           if (vacated == QueuedReferences.sentinel) {
             unsigned hash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, slot->key.handle, 0);
+            BSCRC32_GenerateCRC_2(&hash, slot->key.handle, 0);
             Entry *previous = QueuedReferences.entries +
                               (hash & (QueuedReferences.capacity - 1));
             if (previous != slot) {
@@ -3854,8 +3854,8 @@ struct ModelDBFlags
     unsigned int bUnused : 1;
 };
 
-extern ModelDBFlags* pSaveLoadGame_2;
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
+extern ModelDBFlags* pSaveLoadGame;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 namespace BGSCombinedCellGeometryDB
 {
@@ -3874,14 +3874,14 @@ void ProcessEmbeddedRegion(unsigned char* apData, bool abMemoryPass);
 class BSMemoryContext
 {
 public:
-    BSMemoryContext(uint32_t auiContext) : m_uiPrevious(etMemContextS_2)
+    BSMemoryContext(uint32_t auiContext) : m_uiPrevious(etMemContextS)
     {
-        etMemContextS_2 = auiContext;
+        etMemContextS = auiContext;
     }
 
     ~BSMemoryContext()
     {
-        etMemContextS_2 = m_uiPrevious;
+        etMemContextS = m_uiPrevious;
     }
 
 private:
@@ -3903,9 +3903,9 @@ void ModelLoader::ClearUnusedModels(bool abMemoryPass)
 
     BGSCombinedCellGeometryDB::PurgeCache(abMemoryPass);
 
-    if (!abMemoryPass && pSaveLoadGame_2 != 0)
+    if (!abMemoryPass && pSaveLoadGame != 0)
     {
-        bool bUnused = pSaveLoadGame_2->bUnused;
+        bool bUnused = pSaveLoadGame->bUnused;
         if (bUnused)
         {
             bHasDelayedFree = true;
@@ -3913,7 +3913,7 @@ void ModelLoader::ClearUnusedModels(bool abMemoryPass)
         }
     }
 
-    ProcessEmbeddedRegion(BSTSingletonSDMBase_pinstanceS_4, abMemoryPass);
+    ProcessEmbeddedRegion(BSTSingletonSDMBase_pinstanceS_BSModelDB, abMemoryPass);
     BSStaticTriShapeDB::FlushReleases(abMemoryPass);
     bHasDelayedFree = false;
 }
@@ -4005,12 +4005,12 @@ struct ModelQueue {
   unsigned lock;
   ModelEntry *head, **tail;
 };
-extern void BSResource_EntryQueue_Push_BGSDeferredPathHelper(void *, void *);
+extern void BSResource_EntryQueue_Push_NiNode(void *, void *);
 struct ReleaseQueue {
   ModelQueue buckets[512];
   volatile unsigned step;
   void PushAbsolute(ModelEntry *entry, unsigned n) {
-    BSResource_EntryQueue_Push_BGSDeferredPathHelper(&buckets[n % 512], entry);
+    BSResource_EntryQueue_Push_NiNode(&buckets[n % 512], entry);
   }
   void Push(ModelEntry *entry, unsigned delay) {
     PushAbsolute(entry, step + delay);
@@ -4020,7 +4020,7 @@ struct ModelDatabase {
   char cacheAndStreamer[0x88700];
   ReleaseQueue queue;
 };
-extern ModelDatabase *BSTSingletonSDMBase_pinstanceS_4;
+extern ModelDatabase *BSTSingletonSDMBase_pinstanceS_BSModelDB;
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void *);
 
 struct ModelHandle {
@@ -4029,7 +4029,7 @@ struct ModelHandle {
   ~ModelHandle() {
     ModelEntry *current = entry;
     if (current) {
-      ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_4;
+      ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
       if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(current))
         db->queue.Push(current, 511);
     }
@@ -4048,10 +4048,10 @@ struct ModelArgs {
     postProcess = 1;
   }
 };
-extern int BSModelDB_Demand_BSModelDB(const char *, void *, void *);
+extern int BSModelDB_Demand_BSResource(const char *, void *, void *);
 
 extern NiRTTI BSValueNode_ms_RTTI;
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 class ModelLoader {
 public:
@@ -4063,11 +4063,11 @@ void ModelLoader::LoadAddons(NiNode *apNode) {
   if (!apNode)
     return;
   if (apNode->IsKindOf(&BSValueNode_ms_RTTI)) {
-    BGSAddonNode *pAddon = BSTSingletonSDMBase_pinstanceS_17->GetAddonNode(static_cast<BSValueNode *>(apNode)->iValue);
+    BGSAddonNode *pAddon = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetAddonNode(static_cast<BSValueNode *>(apNode)->iValue);
     if (pAddon && !pAddon->IsDisabled()) {
       ModelHandle handle;
       ModelArgs args;
-      BSModelDB_Demand_BSModelDB(pAddon->model.GetModel(), &handle, &args);
+      BSModelDB_Demand_BSResource(pAddon->model.GetModel(), &handle, &args);
     }
   }
   for (unsigned int i = 0; i < apNode->m_children.GetSize(); ++i) {
@@ -4141,7 +4141,7 @@ struct StoreFunctor
     ObjectPtr* result;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_out, uint32_t a_key, uint32_t a_seed);
+void BSCRC32_GenerateCRC_2(uint32_t* a_out, uint32_t a_key, uint32_t a_seed);
 
 struct ObjectMap;
 void BSTScatterTableKernel_ConditionalRemoveAt_ModelLoader(ObjectMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, StoreFunctor* a_functor);
@@ -4152,7 +4152,7 @@ struct ObjectMap
     void Find(const uint32_t& a_key, ObjectPtr& a_result)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, a_key, 0);
+        BSCRC32_GenerateCRC_2(&hash, a_key, 0);
         StoreFunctor functor = { &a_result };
         BSTScatterTableKernel_ConditionalRemoveAt_ModelLoader(this, entries, hash, &a_key, &functor);
     }
@@ -4160,7 +4160,7 @@ struct ObjectMap
     void Remove(const uint32_t& a_key)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, a_key, 0);
+        BSCRC32_GenerateCRC_2(&hash, a_key, 0);
         bool wasRemoved;
         BSTScatterTableKernel_ConditionalRemoveAt_ModelLoader_2(this, entries, hash, &a_key, &wasRemoved);
     }
@@ -4250,17 +4250,17 @@ void ModelLoader_CancelReferenceHelper(Handler* a_this, Requester* a_requester, 
 namespace ns_QueuedTree_QueueModels {
 // src: PC_PDB_2019 0x1400e5a70
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern __declspec(thread) uint32_t ModelLoader_uiTextureLoadLevel;
 
 struct ContextScope {
     int32_t iPrevious;
 
-    ContextScope(int32_t aiContext) : iPrevious(etMemContextS_2) {
-        etMemContextS_2 = aiContext;
+    ContextScope(int32_t aiContext) : iPrevious(etMemContextS) {
+        etMemContextS = aiContext;
     }
     ~ContextScope() {
-        etMemContextS_2 = iPrevious;
+        etMemContextS = iPrevious;
     }
 };
 
@@ -4424,12 +4424,12 @@ public:
 
 int32_t TES_GetLODMult(TESBoundObject* apObject);
 bool TESObjectREFR_GetVisibleDistant(const TESObjectREFR* apRef);
-void TESModelDB_TESQueuedHandles_AddRequest_TESModel_BSModelDB_DBTraits_ArgsType(QueuedReference* apHandles, TESModel* apModel, const ArgsType& arArgs);
+void TESModelDB_TESQueuedHandles_AddRequest(QueuedReference* apHandles, TESModel* apModel, const ArgsType& arArgs);
 
 inline void QueuedTree::QueueModel(TESModel* apModel, const ArgsType& arArgs)
 {
     uint32_t uiPrevCount = uiCount;
-    TESModelDB_TESQueuedHandles_AddRequest_TESModel_BSModelDB_DBTraits_ArgsType(this, apModel, arArgs);
+    TESModelDB_TESQueuedHandles_AddRequest(this, apModel, arArgs);
     if (uiPrevCount < uiCount) {
         uiFirstHandle = uiPrevCount;
     }
@@ -4570,7 +4570,7 @@ public:
 };
 
 // The tree manager singleton.
-extern BSTreeManager* BSTSingletonSDMBase_pinstanceS_25;   // src: PC_PDB_2019 (BSTreeManager::pinstanceS)
+extern BSTreeManager* BSTSingletonSDMBase_pinstanceS_BSTreeManager;   // src: PC_PDB_2019 (BSTreeManager::pinstanceS)
 
 // src: RTTI (QueuedReference; its base classes are folded in, the members before 308 are not used here)
 class QueuedReference
@@ -4704,9 +4704,9 @@ void QueuedTree::DoAttach()
         NiAVObject* pTree = p3D;
         if (pTree) {
             if (pTree->GetRTTI() == &BSTreeNode_ms_RTTI)
-                BSTSingletonSDMBase_pinstanceS_25->AddSkinnedTree((BSTreeNode*)pTree);
+                BSTSingletonSDMBase_pinstanceS_BSTreeManager->AddSkinnedTree((BSTreeNode*)pTree);
             else if (pTree->GetRTTI() == &BSLeafAnimNode_ms_RTTI)
-                BSTSingletonSDMBase_pinstanceS_25->AddTree((BSLeafAnimNode*)pTree);
+                BSTSingletonSDMBase_pinstanceS_BSTreeManager->AddTree((BSLeafAnimNode*)pTree);
         }
         // Attach the loaded model to the reference.
         DoAttach3D();
@@ -4964,8 +4964,8 @@ public:
 class MemoryContextScope
 {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -5115,13 +5115,13 @@ namespace ns_QueuedCharacter_BackgroundClone {
 // QueuedCharacter::BackgroundClone (Shared/FileIO/ModelLoader.cpp): clones the queued reference on the loader thread,
 // then attaches the head parts with the reference and its 3D published to this thread.
 
-extern __declspec(thread) uint32_t etMemContextS_2;   // this thread's memory context
+extern __declspec(thread) uint32_t etMemContextS;   // this thread's memory context
 
 // Switches the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -5226,12 +5226,12 @@ bool QueuedCharacter::BackgroundClone()
 
 // @f4 0x1400e6250
 namespace ns_QueuedCharacter_QueueModels {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 
@@ -5370,10 +5370,10 @@ class ModelLoader {
 public:
     void QueueHead(BSPointerHandle<TESObjectREFR> ahRef, NiPointer<QueuedHead>& arHead, IO_TASK_PRIORITY aePriority, QueuedFile* apFile);
 };
-extern ModelLoader* BSTSingletonSDMBase_pinstanceS_14;
-inline ModelLoader* GetModelLoader() { return BSTSingletonSDMBase_pinstanceS_14; }
+extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
+inline ModelLoader* GetModelLoader() { return BSTSingletonSDMBase_pinstanceS_ModelLoader; }
 
-void CreateBipedAnim_ModelLoader(BSTSmartPointer<BipedAnim>& arBiped, TESObjectREFR* apRef);
+void CreateBipedAnim(BSTSmartPointer<BipedAnim>& arBiped, TESObjectREFR* apRef);
 
 class QueuedReference {
 public:
@@ -5410,7 +5410,7 @@ void QueuedCharacter::QueueModels()
         TESNPC* pnpc = spref->pObjectReference;
         BSTSmartPointer<BipedAnim> spbipedAnim((*(BSTSmartPointer<BipedAnim>& (**)(TESObjectREFR*))(*(int64_t*)spref.pObject + 0x510))(spref));
         if (!spbipedAnim)
-            CreateBipedAnim_ModelLoader(spbipedAnim, spref);
+            CreateBipedAnim(spbipedAnim, spref);
         if (spbipedAnim) {
             bool bupdate = false;
             Actor* pactor = spref->cFormType == 0x41 ? (Actor*)spref.pObject : 0;
@@ -5509,7 +5509,7 @@ public:
 };
 
 // ModelLoader* pinstanceS
-extern ModelLoader* BSTSingletonSDMBase_pinstanceS_14;
+extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
 namespace
 {
@@ -5520,13 +5520,13 @@ namespace
     // expands here; that function always answers true, so "!= false" stands for the "&&" with its result.
     bool UpdateSecondaryQueueCallback()
     {
-        ModelLoader* pLoader = BSTSingletonSDMBase_pinstanceS_14;
+        ModelLoader* pLoader = BSTSingletonSDMBase_pinstanceS_ModelLoader;
         {
             NiPointer<IOTask> spTask;
             for (pLoader->SecondaryQueue.Pop(spTask); spTask; pLoader->SecondaryQueue.Pop(spTask))
                 spTask->PostProcess();
         }
-        return BSTSingletonSDMBase_pinstanceS_14->UpdateReferencesToQueue() != false;
+        return BSTSingletonSDMBase_pinstanceS_ModelLoader->UpdateReferencesToQueue() != false;
     }
 }
 }   // namespace ns_UpdateSecondaryQueueCallback
@@ -5565,7 +5565,7 @@ int BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Add_char(FixedString
 }   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Add_char
 
 // @f4 0x1400e7490
-namespace ns_BSTScatterTableBase_ForEachImpl_PriorityUpdater {
+namespace ns_BSTScatterTableBase_ForEachImpl_QueuedReference {
 class HandleManager;
 class TESObjectCELL;
 
@@ -5882,7 +5882,7 @@ void QueuedRefTable::ForEachImpl<PriorityUpdater>(const PriorityUpdater& aFuncto
         aFunctor(hKey, it->value);
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_PriorityUpdater
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_QueuedReference
 
 // @f4 0x1400ea190
 namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_dtor {
@@ -6287,7 +6287,7 @@ namespace BSResource {
     };
 }
 
-extern "C" BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_4;
+extern "C" BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 
 namespace BSResource {
@@ -6297,7 +6297,7 @@ namespace BSResource {
         ~RHandleType() {
             T* pE = this->pEntry;
             if (pE) {
-                DB* pDB = BSTSingletonSDMBase_pinstanceS_4;
+                DB* pDB = BSTSingletonSDMBase_pinstanceS_BSModelDB;
                 if (EntryDBBaseUtil::ReleaseEntryAction((EntryBase*)pE)) {
                     pDB->ReleaseQueue.Push(pE);
                 }
@@ -6335,7 +6335,7 @@ BSFaceGenPendingHeadData::~BSFaceGenPendingHeadData() {
 }   // namespace ns_BSFaceGenPendingHeadData_dtor
 
 // @f4 0x1400eaba0
-namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_ModelLoader {
+namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSTextureDB_2 {
 class NiTexture;
 template <class T> class NiPointer { public: T* m_pObject; };
 class BSFixedString {
@@ -6378,14 +6378,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_23;
+extern "C" BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_23;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -6408,7 +6408,7 @@ public:
 // src: PC_PDB_2019 0x1400eaba0
 template <>
 BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 2>::HandleEntry::~HandleEntry() {}
-}   // namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_ModelLoader
+}   // namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSTextureDB_2
 
 // @f4 0x1400ebb00
 namespace ns_PriorityUpdater_operator_call {
@@ -6612,7 +6612,7 @@ BSContainer::ForEachResult PriorityUpdater::operator()(const BSPointerHandle<TES
 }   // namespace ns_PriorityUpdater_operator_call
 
 // @f4 0x1400ed720
-namespace ns_BSTArray_Clear_ModelLoader {
+namespace ns_BSTArray_Clear_BSTextureDB_48 {
 class NiTexture;
 template <class T> class NiPointer { public: T* m_pObject; };
 class BSFixedString {
@@ -6655,14 +6655,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_23;
+extern "C" BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_23;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -6721,13 +6721,13 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abDeallocat
         uiSize = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_ModelLoader
+}   // namespace ns_BSTArray_Clear_BSTextureDB_48
 
 // @f4 0x1400edc60
 namespace ns_ExtraDataList_ClearFurnitureEntryData {
 void BSReadWriteLock_LockForWrite(void* lock);
 void BSReadWriteLock_UnlockWrite(void* lock);
-void BaseExtraList_RemoveExtra_u_char(void* object, uint8_t value);
+void BaseExtraList_RemoveExtra_uchar(void* object, uint8_t value);
 
 struct LockScope {
     LockScope(void* lock) : held(lock) {
@@ -6751,12 +6751,12 @@ struct Node {
 void ExtraDataList_ClearFurnitureEntryData(Node* self)
 {
     LockScope scope(&self->lock);
-    BaseExtraList_RemoveExtra_u_char(&self->unk08, 0xd4);
+    BaseExtraList_RemoveExtra_uchar(&self->unk08, 0xd4);
 }
 }   // namespace ns_ExtraDataList_ClearFurnitureEntryData
 
 // @f4 0x1400edd10
-namespace ns_BSResource_Streamer_ConsumeToSchedule_ModelLoader {
+namespace ns_BSResource_Streamer_ConsumeToSchedule_ModelDB {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
 struct RingQueue;
@@ -6866,11 +6866,11 @@ struct Manager
     Task* removed;                // 90498
     uint32_t count;                         // 904A0
 
-    void BSResource_Streamer_ScheduleRequest_ModelLoader(Task* task);
-    bool BSResource_Streamer_ConsumeToSchedule_ModelLoader(Task** deferred);
+    void BSResource_Streamer_ScheduleRequest_ModelDB(Task* task);
+    bool BSResource_Streamer_ConsumeToSchedule_ModelDB(Task** deferred);
 };
 
-bool Manager::BSResource_Streamer_ConsumeToSchedule_ModelLoader(Task** deferred)
+bool Manager::BSResource_Streamer_ConsumeToSchedule_ModelDB(Task** deferred)
 {
     SimpleLocker locker(&lock);
     bool inserted = false;
@@ -6879,7 +6879,7 @@ bool Manager::BSResource_Streamer_ConsumeToSchedule_ModelLoader(Task** deferred)
         _mm_mfence();
         Resource* resource = task->resource;
         if (resource && resource->IsReady()) {
-            BSResource_Streamer_ScheduleRequest_ModelLoader(task);
+            BSResource_Streamer_ScheduleRequest_ModelDB(task);
             uint32_t index = (uint32_t)((uintptr_t)task->resource >> 4) & kTableMask;
             uint32_t found = kTableSize;
             for (uint32_t probes = kTableSize; found == kTableSize && probes; --probes) {
@@ -6903,10 +6903,10 @@ bool Manager::BSResource_Streamer_ConsumeToSchedule_ModelLoader(Task** deferred)
     }
     return inserted;
 }
-}   // namespace ns_BSResource_Streamer_ConsumeToSchedule_ModelLoader
+}   // namespace ns_BSResource_Streamer_ConsumeToSchedule_ModelDB
 
 // @f4 0x1400ede80
-namespace ns_BSResource_Streamer_ConsumeToSchedule_ModelLoader_2 {
+namespace ns_BSResource_Streamer_ConsumeToSchedule_TRI {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -6960,8 +6960,8 @@ struct AutoLightLock {
 
 } // namespace BSResource
 
-extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_ModelLoader_2(void* queue);
-extern void BSResource_Streamer_ScheduleRequest_ModelLoader_2(void* streamer, BSResource::StreamRequest* req);
+extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_TRI(void* queue);
+extern void BSResource_Streamer_ScheduleRequest_TRI(void* streamer, BSResource::StreamRequest* req);
 
 namespace BSResource {
 
@@ -6983,13 +6983,13 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
     AutoLightLock guard(kLock);
     bool bScheduled = false;
 
-    for (StreamRequest* pReq = BSTLocklessQueue_PtrMultiProdCons_Next_ModelLoader_2(kQueue); pReq != 0; pReq = BSTLocklessQueue_PtrMultiProdCons_Next_ModelLoader_2(kQueue)) {
+    for (StreamRequest* pReq = BSTLocklessQueue_PtrMultiProdCons_Next_TRI(kQueue); pReq != 0; pReq = BSTLocklessQueue_PtrMultiProdCons_Next_TRI(kQueue)) {
         _mm_mfence();
         Entry* pEntry = pReq->pEntry;
         if (pEntry) {
             uint32_t state = pEntry->uiState & 0x70000000;
             if (state != 0x30000000 && state != 0x40000000 && state != 0x50000000) {
-                BSResource_Streamer_ScheduleRequest_ModelLoader_2(this, pReq);
+                BSResource_Streamer_ScheduleRequest_TRI(this, pReq);
                 uint32_t idx = (uint32_t)(((uintptr_t)pReq->pEntry >> 4) & 0x3ff);
                 uint32_t slot = 0x400;
                 uint32_t probes = 0x400;
@@ -7020,10 +7020,10 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_ConsumeToSchedule_ModelLoader_2
+}   // namespace ns_BSResource_Streamer_ConsumeToSchedule_TRI
 
 // @f4 0x1400edff0
-namespace ns_BSResource_Streamer_ConsumeToSchedule_ModelLoader_3 {
+namespace ns_BSResource_Streamer_ConsumeToSchedule_NiTexture {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -7077,8 +7077,8 @@ struct AutoLightLock {
 
 } // namespace BSResource
 
-extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_ModelLoader_3(void* queue);
-extern void BSResource_Streamer_ScheduleRequest_ModelLoader_3(void* streamer, BSResource::StreamRequest* req);
+extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_NiTexture(void* queue);
+extern void BSResource_Streamer_ScheduleRequest_NiTexture(void* streamer, BSResource::StreamRequest* req);
 
 namespace BSResource {
 
@@ -7100,13 +7100,13 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
     AutoLightLock guard(kLock);
     bool bScheduled = false;
 
-    for (StreamRequest* pReq = BSTLocklessQueue_PtrMultiProdCons_Next_ModelLoader_3(kQueue); pReq != 0; pReq = BSTLocklessQueue_PtrMultiProdCons_Next_ModelLoader_3(kQueue)) {
+    for (StreamRequest* pReq = BSTLocklessQueue_PtrMultiProdCons_Next_NiTexture(kQueue); pReq != 0; pReq = BSTLocklessQueue_PtrMultiProdCons_Next_NiTexture(kQueue)) {
         _mm_mfence();
         Entry* pEntry = pReq->pEntry;
         if (pEntry) {
             uint32_t state = pEntry->uiState & 0x70000000;
             if (state != 0x30000000 && state != 0x40000000 && state != 0x50000000) {
-                BSResource_Streamer_ScheduleRequest_ModelLoader_3(this, pReq);
+                BSResource_Streamer_ScheduleRequest_NiTexture(this, pReq);
                 uint32_t idx = (uint32_t)(((uintptr_t)pReq->pEntry >> 4) & 0x7ff);
                 uint32_t slot = 0x800;
                 uint32_t probes = 0x800;
@@ -7137,10 +7137,10 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_ConsumeToSchedule_ModelLoader_3
+}   // namespace ns_BSResource_Streamer_ConsumeToSchedule_NiTexture
 
 // @f4 0x1400ee320
-namespace ns_BSTArray_DestructItems_ModelLoader {
+namespace ns_BSTArray_DestructItems_BSTextureDB_2 {
 namespace BSTextureDB { struct DBTraits; }
 class BSFixedString {
     const char* data;
@@ -7157,7 +7157,7 @@ struct ReleaseQueue {
     BSResource::EntryBase* head;
     BSResource::EntryBase** tail;
 };
-void BSResource_EntryQueue_Push_ModelLoader_5(ReleaseQueue* queue, BSResource::EntryBase* entry);
+void BSResource_EntryQueue_Push_NiTexture(ReleaseQueue* queue, BSResource::EntryBase* entry);
 struct ReleaseState {
     unsigned char precedingState[0x22700];
     struct {
@@ -7166,11 +7166,11 @@ struct ReleaseState {
         void Push(BSResource::EntryBase* apEntry, unsigned int auiStepDelay) {
             auiStepDelay += uiStep;
             auiStepDelay &= 63;
-            BSResource_EntryQueue_Push_ModelLoader_5(&Buckets[auiStepDelay], apEntry);
+            BSResource_EntryQueue_Push_NiTexture(&Buckets[auiStepDelay], apEntry);
         }
     } ReleaseQueueData;
 };
-extern ReleaseState* BSTSingletonSDMBase_pinstanceS_23;
+extern ReleaseState* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(BSResource::EntryBase* entry);
 
 template <class DB, unsigned int Count>
@@ -7182,7 +7182,7 @@ public:
             ~HandleType() {
                 if (entry) {
                     BSResource::EntryBase* released = entry;
-                    ReleaseState* state = BSTSingletonSDMBase_pinstanceS_23;
+                    ReleaseState* state = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
                     if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(released))
                         state->ReleaseQueueData.Push(released, 63);
                 }
@@ -7224,7 +7224,7 @@ void BSTArray<TextureHandleEntry, BSTSmallArrayHeapAllocator<48> >::DestructItem
         } while (--remaining);
     }
 }
-}   // namespace ns_BSTArray_DestructItems_ModelLoader
+}   // namespace ns_BSTArray_DestructItems_BSTextureDB_2
 
 // @f4 0x1400ee6d0
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_Force {
@@ -7278,8 +7278,8 @@ struct TextureDB {
     TextureDBBase database;
 };
 
-TextureEntry* BSResource_Streamer_PopMatchingEntry_ModelLoader_3(TextureStreamer*, const TextureEntry*, TextureLoadArguments&);
-bool BSResource_EntryDBBase_LoadEntryFromQueue_ModelLoader(TextureDBBase*, TextureEntry*, const TextureLoadArguments&, bool);
+TextureEntry* BSResource_Streamer_PopMatchingEntry_NiTexture(TextureStreamer*, const TextureEntry*, TextureLoadArguments&);
+bool BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB(TextureDBBase*, TextureEntry*, const TextureLoadArguments&, bool);
 
 enum TextureLoadResult {
     kLoadSuccess = 0,
@@ -7295,8 +7295,8 @@ TextureLoadResult BSResource_EntryDB_BSTextureDB_DBTraits_Force(TextureDB* db, c
         TextureDBBase& database = db->database;
         {
             TextureLoadArguments arguments;
-            if (BSResource_Streamer_PopMatchingEntry_ModelLoader_3(&database.streamer, entry, arguments))
-                BSResource_EntryDBBase_LoadEntryFromQueue_ModelLoader(&database, entry, arguments, false);
+            if (BSResource_Streamer_PopMatchingEntry_NiTexture(&database.streamer, entry, arguments))
+                BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB(&database, entry, arguments, false);
         }
 
         const uint32_t loadedState = entry->control & 0x70000000u;
@@ -7308,7 +7308,7 @@ TextureLoadResult BSResource_EntryDB_BSTextureDB_DBTraits_Force(TextureDB* db, c
 }   // namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_Force
 
 // @f4 0x1400ef830
-namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_ModelLoader {
+namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB {
 class BSFixedString {
 public:
     BSFixedString();
@@ -7524,10 +7524,10 @@ bool BSResource::EntryDBBase<
     }
     return bLoaded;
 }
-}   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_ModelLoader
+}   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB
 
 // @f4 0x1400ef9a0
-namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_ModelLoader_2 {
+namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_ModelDB {
 class BSFixedString {
 public:
     BSFixedString();
@@ -7745,10 +7745,10 @@ bool BSResource::EntryDBBase<
     }
     return bLoaded;
 }
-}   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_ModelLoader_2
+}   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_ModelDB
 
 // @f4 0x1400efb10
-namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_ModelLoader_3 {
+namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_TRI {
 class BSFixedString {
 public:
     BSFixedString();
@@ -7963,10 +7963,10 @@ bool BSResource::EntryDBBase<
     }
     return bLoaded;
 }
-}   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_ModelLoader_3
+}   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_TRI
 
 // @f4 0x1400f1cd0
-namespace ns_BSResource_Streamer_ReleaseRequest_ModelLoader {
+namespace ns_BSResource_Streamer_ReleaseRequest_ModelDB {
 class BSFixedString {
 public:
     const char* data;
@@ -8025,14 +8025,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_28;
+extern "C" BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_28;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_ModelDB;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -8073,10 +8073,10 @@ void BSResource::Streamer<BSResource::TargetHandle, 4096>::ReleaseRequest(
 {
     ReleaseRequestImpl(apReq);
 }
-}   // namespace ns_BSResource_Streamer_ReleaseRequest_ModelLoader
+}   // namespace ns_BSResource_Streamer_ReleaseRequest_ModelDB
 
 // @f4 0x1400f1d90
-namespace ns_BSResource_Streamer_ReleaseRequest_ModelLoader_2 {
+namespace ns_BSResource_Streamer_ReleaseRequest_TRI {
 class BSFixedString
 {
 public:
@@ -8109,14 +8109,14 @@ struct SlotFreeList
 {
     uint8_t unk0000[0x2200];
 
-    void BSTLocklessQueue_PtrMultiProdCons_Add_ModelLoader_2(PoolSlot* slot);
+    void BSTLocklessQueue_PtrMultiProdCons_Add_TRI(PoolSlot* slot);
 };
 
 struct PendingQueue
 {
     uint8_t unk00[0x18];
 
-    void BSResource_EntryQueue_Push_ModelLoader_4(TaskObject* object);
+    void BSResource_EntryQueue_Push_TRI(TaskObject* object);
 };
 
 struct PendingQueueRing
@@ -8131,7 +8131,7 @@ struct QueueManager
     PendingQueueRing pendingQueues;  // 11700
 };
 
-extern QueueManager* BSTSingletonSDMBase_pinstanceS_27;
+extern QueueManager* BSTSingletonSDMBase_pinstanceS_TRI;
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(TaskObject* object);
 
 struct SlotPool
@@ -8141,34 +8141,34 @@ struct SlotPool
     SlotFreeList freeList;   // c200
     SlotName names[0x288];   // e400
 
-    void BSResource_Streamer_ReleaseRequest_ModelLoader(PoolSlot* slot);
+    void BSResource_Streamer_ReleaseRequest_BSTSmartPointer(PoolSlot* slot);
 };
 
 // Releases a slot: clears its object, destroys its names, returns it to the free list and
 // queues the object on the previous frame's queue.
-void SlotPool::BSResource_Streamer_ReleaseRequest_ModelLoader(PoolSlot* slot)
+void SlotPool::BSResource_Streamer_ReleaseRequest_BSTSmartPointer(PoolSlot* slot)
 {
     ObjectHolder held = { slot->object };
     slot->object = 0;
     uint32_t index = static_cast<uint32_t>(slot - slots);
     names[index].~SlotName();
-    freeList.BSTLocklessQueue_PtrMultiProdCons_Add_ModelLoader_2(slot);
+    freeList.BSTLocklessQueue_PtrMultiProdCons_Add_TRI(slot);
     if (held.object)
     {
-        QueueManager* manager = BSTSingletonSDMBase_pinstanceS_27;
+        QueueManager* manager = BSTSingletonSDMBase_pinstanceS_TRI;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(held.object))
         {
             PendingQueueRing& ring = manager->pendingQueues;
             uint32_t previous = ring.frame + 31;
             const uint32_t* frame = &previous;
-            ring.queues[*frame & 31].BSResource_EntryQueue_Push_ModelLoader_4(held.object);
+            ring.queues[*frame & 31].BSResource_EntryQueue_Push_TRI(held.object);
         }
     }
 }
-}   // namespace ns_BSResource_Streamer_ReleaseRequest_ModelLoader_2
+}   // namespace ns_BSResource_Streamer_ReleaseRequest_TRI
 
 // @f4 0x1400f1e50
-namespace ns_BSResource_Streamer_ReleaseRequest_ModelLoader_3 {
+namespace ns_BSResource_Streamer_ReleaseRequest_NiTexture {
 class NiTexture;
 template <class T> class NiPointer { public: T* m_pObject; };
 class BSFixedString {
@@ -8229,14 +8229,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_23;
+extern "C" BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_23;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -8277,10 +8277,10 @@ void BSResource::Streamer<BSResource::TargetHandle, 1024>::ReleaseRequest(
 {
     ReleaseRequestImpl(apReq);
 }
-}   // namespace ns_BSResource_Streamer_ReleaseRequest_ModelLoader_3
+}   // namespace ns_BSResource_Streamer_ReleaseRequest_NiTexture
 
 // @f4 0x1400f2120
-namespace ns_BSResource_Streamer_ReleaseRequestList_ModelLoader_3 {
+namespace ns_BSResource_Streamer_ReleaseRequestList_NiTexture {
 class NiTexture;
 template <class T> class NiPointer { public: T* m_pObject; };
 class BSFixedString {
@@ -8341,14 +8341,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_23;
+extern "C" BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_23;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -8396,16 +8396,16 @@ void BSResource::Streamer<BSResource::TargetHandle, 1024>::ReleaseRequestList(
     }
     apHead = 0;
 }
-}   // namespace ns_BSResource_Streamer_ReleaseRequestList_ModelLoader_3
+}   // namespace ns_BSResource_Streamer_ReleaseRequestList_NiTexture
 
 // @f4 0x1400f3cb0
 namespace ns_QueuedHead_TryCompleteTask {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -8526,7 +8526,7 @@ public:
     SEX GetSex() const throw();
 };
 
-extern const TESNPC* TESNPC_GetRootFaceNPC_TESNPC(const TESNPC* self) throw();  // TESNPC::GetRootFaceNPC
+extern const TESNPC* TESNPC_GetRootFaceNPC(const TESNPC* self) throw();  // TESNPC::GetRootFaceNPC
 
 namespace BSFaceGenUtils
 {
@@ -8584,7 +8584,7 @@ bool QueuedHead::TryCompleteTask()
             {
                 TESNPC* pMale = PlayerSpouseFemale_pForm;
                 TESNPC* pFemale = PlayerSpouseMale_pForm;
-                const TESNPC* pFaceNPC = TESNPC_GetRootFaceNPC_TESNPC(pBaseNPC);
+                const TESNPC* pFaceNPC = TESNPC_GetRootFaceNPC(pBaseNPC);
                 if (pMale && pFemale && pFaceNPC)
                 {
                     if (pPlayer_2->GetSex() == 0)

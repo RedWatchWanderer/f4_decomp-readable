@@ -9,7 +9,7 @@
 #include "BSTArray.h"
 
 // @f4 0x14115bbb0
-namespace ns_lambda_3763db3e_ctor_CombatBehaviorLowCombat {
+namespace ns_CombatBehaviorLowCombat_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -17,16 +17,16 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor_CombatBehaviorLowCombat(PairB220* self, void* first, void* second)
+PairB220* CombatBehaviorLowCombat_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
 {
     self->first = first;
     self->second = second;
     return self;
 }
-}   // namespace ns_lambda_3763db3e_ctor_CombatBehaviorLowCombat
+}   // namespace ns_CombatBehaviorLowCombat_lambda_3763db3e_ctor
 
 // @f4 0x14115bbd0
-namespace ns_lambda_3763db3e_operator_call_CombatBehaviorLowCombat {
+namespace ns_CombatBehaviorLowCombat_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -36,10 +36,10 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_operator_call_CombatBehaviorLowCombat(void **item);
+    bool CombatBehaviorLowCombat_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::lambda_3763db3e_operator_call_CombatBehaviorLowCombat(void **item)
+bool HolderStub::CombatBehaviorLowCombat_lambda_3763db3e_operator_call(void **item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
     void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
@@ -49,33 +49,33 @@ bool HolderStub::lambda_3763db3e_operator_call_CombatBehaviorLowCombat(void **it
 
     return *this->slot == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_CombatBehaviorLowCombat
+}   // namespace ns_CombatBehaviorLowCombat_lambda_3763db3e_operator_call
 
 // @f4 0x14115bc10
-namespace ns_lambda_3917b636_ctor_CombatBehaviorLowCombat {
+namespace ns_CombatBehaviorLowCombat_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor_CombatBehaviorLowCombat(unsigned int* self, const unsigned int* source)
+unsigned int* CombatBehaviorLowCombat_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_3917b636_ctor_CombatBehaviorLowCombat
+}   // namespace ns_CombatBehaviorLowCombat_lambda_3917b636_ctor
 
 // @f4 0x14115bc20
-namespace ns_lambda_3917b636_operator_call_CombatBehaviorLowCombat {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatBehaviorLowCombat_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_CombatBehaviorLowCombat(unsigned int* apValue, void** appObject)
+bool CombatBehaviorLowCombat_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_CombatBehaviorLowCombat
+}   // namespace ns_CombatBehaviorLowCombat_lambda_3917b636_operator_call
 
 // @f4 0x14115bc70
-namespace ns_lambda_4b841932_operator_call_CombatBehaviorLowCombat {
+namespace ns_CombatBehaviorLowCombat_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -87,31 +87,31 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_CombatBehaviorLowCombat(void* context, Entry** item)
+bool CombatBehaviorLowCombat_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_CombatBehaviorLowCombat
+}   // namespace ns_CombatBehaviorLowCombat_lambda_4b841932_operator_call
 
 // @f4 0x14115c040
 namespace ns_CombatBehaviorPursueTarget_Update {
 struct CombatBehaviorThread;
 
 // src: PDB 1.10.155 (CombatBehaviorThread::Ascend)
-void CombatBehaviorThread_Ascend_void(CombatBehaviorThread* thread);
+void CombatBehaviorThread_Ascend(CombatBehaviorThread* thread);
 
 struct CombatPath
 {
@@ -137,7 +137,7 @@ void CombatBehaviorPursueTarget_Update(CombatBehaviorPursueTarget* self)
 	if ((unsigned int)(self->path->eState - 1) > 3)
 	{
 		extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-		CombatBehaviorThread_Ascend_void(CombatBehaviorController_pCurrentThread);
+		CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
 	}
 }
 }   // namespace ns_CombatBehaviorPursueTarget_Update
@@ -155,11 +155,11 @@ struct Holder {
     Res* ptr;       // +0x00
 };
 
-extern "C" Res* CombatObjectT_Load_CombatObject(Res*);
+extern "C" Res* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(Res*);
 
 void CombatBehaviorPursueTarget_LoadGame(Holder* self, Res* p)
 {
-    Res* np = CombatObjectT_Load_CombatObject(p);
+    Res* np = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(p);
     Res* old = self->ptr;
     if (old == np) return;
     if (np) _InterlockedIncrement(&np->ref);
@@ -172,7 +172,7 @@ void CombatBehaviorPursueTarget_LoadGame(Holder* self, Res* p)
 }   // namespace ns_CombatBehaviorPursueTarget_LoadGame
 
 // @f4 0x14115c150
-namespace ns_lambda_e0e23801_operator_call {
+namespace ns_CombatBehaviorLowCombat_lambda_e0e23801_operator_call {
 struct Node
 {
     uint8_t unk00;
@@ -190,7 +190,7 @@ struct NodeRef
     Node* node;
 };
 
-uint32_t lambda_e0e23801_operator_call(NodeRef* a_this, Node* a_node)
+uint32_t CombatBehaviorLowCombat_lambda_e0e23801_operator_call(NodeRef* a_this, Node* a_node)
 {
     if ((a_node->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
@@ -199,10 +199,10 @@ uint32_t lambda_e0e23801_operator_call(NodeRef* a_this, Node* a_node)
     }
     return 0;
 }
-}   // namespace ns_lambda_e0e23801_operator_call
+}   // namespace ns_CombatBehaviorLowCombat_lambda_e0e23801_operator_call
 
 // @f4 0x14115c1c0
-namespace ns_lambda_c48594d8_operator_call {
+namespace ns_CombatBehaviorLowCombat_lambda_c48594d8_operator_call {
 struct Node
 {
     uint8_t unk00;
@@ -220,7 +220,7 @@ struct NodeRef
     Node* node;
 };
 
-uint32_t lambda_c48594d8_operator_call(NodeRef* a_this, Node* a_node)
+uint32_t CombatBehaviorLowCombat_lambda_c48594d8_operator_call(NodeRef* a_this, Node* a_node)
 {
     if ((a_node->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
@@ -229,10 +229,10 @@ uint32_t lambda_c48594d8_operator_call(NodeRef* a_this, Node* a_node)
     }
     return 0;
 }
-}   // namespace ns_lambda_c48594d8_operator_call
+}   // namespace ns_CombatBehaviorLowCombat_lambda_c48594d8_operator_call
 
 // @f4 0x14115c230
-namespace ns_lambda_9bdb7ca2_operator_call {
+namespace ns_CombatBehaviorLowCombat_lambda_9bdb7ca2_operator_call {
 struct Node {
     uint8_t unk00;
     uint8_t unk01;
@@ -244,7 +244,7 @@ typedef bool (*PredFn)(Node*, Node*);
 extern PredFn** CombatMathUtilities_pCheckIntersectionFunctionArray;
 
 // src: reasoned name (evaluate node predicate via 2D dispatch table)
-int lambda_9bdb7ca2_operator_call(Node** a, Node* b) {
+int CombatBehaviorLowCombat_lambda_9bdb7ca2_operator_call(Node** a, Node* b) {
     if ((b->flags & 0x80) != 0) {
         Node* n = *a;
         if (CombatMathUtilities_pCheckIntersectionFunctionArray[b->type][n->type](b, n) != ((b->flags & 1) != 0)) {
@@ -253,61 +253,61 @@ int lambda_9bdb7ca2_operator_call(Node** a, Node* b) {
     }
     return true;
 }
-}   // namespace ns_lambda_9bdb7ca2_operator_call
+}   // namespace ns_CombatBehaviorLowCombat_lambda_9bdb7ca2_operator_call
 
 // @f4 0x14115c9e0
-namespace ns_lambda_c7c79430_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatBehaviorLowCombat_lambda_c7c79430_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_c7c79430_operator_call(unsigned int* apValue, void** appObject)
+bool CombatBehaviorLowCombat_lambda_c7c79430_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_c7c79430_operator_call
+}   // namespace ns_CombatBehaviorLowCombat_lambda_c7c79430_operator_call
 
 // @f4 0x14115ca60
-namespace ns_lambda_6e8edd80_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatBehaviorLowCombat_lambda_6e8edd80_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_6e8edd80_operator_call(unsigned int* apValue, void** appObject)
+bool CombatBehaviorLowCombat_lambda_6e8edd80_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_6e8edd80_operator_call
+}   // namespace ns_CombatBehaviorLowCombat_lambda_6e8edd80_operator_call
 
 // @f4 0x14115caf0
-namespace ns_lambda_5ae8a7b0_operator_call {
+namespace ns_CombatBehaviorLowCombat_lambda_5ae8a7b0_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_5ae8a7b0_operator_call(void*, void** handle)
+bool CombatBehaviorLowCombat_lambda_5ae8a7b0_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_5ae8a7b0_operator_call
+}   // namespace ns_CombatBehaviorLowCombat_lambda_5ae8a7b0_operator_call
 
 // @f4 0x14115cb10
-namespace ns_lambda_5ae8a7b0_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CombatBehaviorLowCombat_lambda_5ae8a7b0_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_5ae8a7b0_helper_func_cdecl(void* entry)
+bool CombatBehaviorLowCombat_lambda_5ae8a7b0_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_5ae8a7b0_helper_func_cdecl
+}   // namespace ns_CombatBehaviorLowCombat_lambda_5ae8a7b0_helper_func_cdecl
 
 // @f4 0x14115cb60
-namespace ns_lambda_1a5629dd_operator_call {
+namespace ns_CombatBehaviorLowCombat_lambda_1a5629dd_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -315,26 +315,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_1a5629dd_operator_call(void* context, ManagedObject* const& object)
+bool CombatBehaviorLowCombat_lambda_1a5629dd_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_1a5629dd_operator_call
+}   // namespace ns_CombatBehaviorLowCombat_lambda_1a5629dd_operator_call
 
 // @f4 0x14115cbb0
-namespace ns_lambda_1a5629dd_helper_func_cdecl {
+namespace ns_CombatBehaviorLowCombat_lambda_1a5629dd_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -342,26 +342,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_1a5629dd_helper_func_cdecl(ManagedObject* const& object)
+bool CombatBehaviorLowCombat_lambda_1a5629dd_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_1a5629dd_helper_func_cdecl
+}   // namespace ns_CombatBehaviorLowCombat_lambda_1a5629dd_helper_func_cdecl
 
 // @f4 0x14115cce0
-namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat {
+namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorFunc2_TESObjectREFR {
 extern "C" void* CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor(void* aSub);
 extern "C" void* CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(void* aSub);
 
@@ -372,17 +372,17 @@ struct Self
     float m_f10;
 };
 
-int CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat(Self* self)
+int CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorFunc2_TESObjectREFR(Self* self)
 {
     void* a = CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor((char*)self + 9);
     void* b = CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor((char*)self + 8);
     float r = self->m_pfn0(b, a);
     return !(r >= self->m_f10);
 }
-}   // namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat
+}   // namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorFunc2_TESObjectREFR
 
 // @f4 0x14115cd80
-namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat_3 {
+namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatGroup {
 class CallbackInput;
 
 // src: reasoned layout from this function: an object holding a test callback first
@@ -393,14 +393,14 @@ struct OwnerCallbackHolder {
 CallbackInput* CombatBehaviorController_GetCurrentCombatGroup(OwnerCallbackHolder* owner);   // the input for the test
 
 // src: the function's name is not known. Returns the owner's callback applied to CombatBehaviorController_GetCurrentCombatGroup(owner).
-uint32_t CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat_3(OwnerCallbackHolder* owner)
+uint32_t CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatGroup(OwnerCallbackHolder* owner)
 {
     return owner->test(CombatBehaviorController_GetCurrentCombatGroup(owner));
 }
-}   // namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat_3
+}   // namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatGroup
 
 // @f4 0x14115cda0
-namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat_4 {
+namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatState_bool {
 class CallbackInput;
 
 // src: reasoned layout from this function: an object holding a test callback first
@@ -411,29 +411,29 @@ struct OwnerCallbackHolder {
 CallbackInput* CombatBehaviorController_GetCurrentCombatState(OwnerCallbackHolder* owner);   // the input for the test
 
 // src: the function's name is not known. Returns the owner's callback applied to CombatBehaviorController_GetCurrentCombatState(owner).
-uint32_t CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat_4(OwnerCallbackHolder* owner)
+uint32_t CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatState_bool(OwnerCallbackHolder* owner)
 {
     return owner->test(CombatBehaviorController_GetCurrentCombatState(owner));
 }
-}   // namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat_4
+}   // namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatState_bool
 
 // @f4 0x14115cdc0
-namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat_5 {
+namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatController {
 uint64_t CombatBehaviorController_GetCurrentCombatController();
 uint64_t CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(uint64_t);
 typedef uint64_t (*MemberCallback_24)(uint64_t, uint64_t);
 
-uint32_t CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat_5(uint64_t arg1)
+uint32_t CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorMemberFunc1(uint64_t arg1)
 {
     const uint64_t callResult131 = CombatBehaviorController_GetCurrentCombatController();
     const uint64_t callResult251 = CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(arg1 + 0x8);
     const uint64_t callResult361 = (*reinterpret_cast<const MemberCallback_24*>(arg1))(callResult131, callResult251);
     return static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint8_t>(callResult361) == 0));
 }
-}   // namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat_5
+}   // namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatController
 
 // @f4 0x14115ce00
-namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat_6 {
+namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat {
 class CallbackInput;
 
 // src: reasoned layout from this function: an object holding a test callback first
@@ -444,14 +444,14 @@ struct NegatedCallbackOwner {
 CallbackInput* CombatBehaviorController_GetCurrentCombatState(NegatedCallbackOwner* owner);   // the input for the test
 
 // src: the function's name is not known. Returns 1 when the owner's callback fails for CombatBehaviorController_GetCurrentCombatState(owner), else 0.
-uint32_t CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat_6(NegatedCallbackOwner* owner)
+uint32_t CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat(NegatedCallbackOwner* owner)
 {
     return owner->test(CombatBehaviorController_GetCurrentCombatState(owner)) ? 0 : 1;
 }
-}   // namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat_6
+}   // namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat
 
 // @f4 0x14115ce30
-namespace ns_CombatBehaviorMemberFunc1_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat {
+namespace ns_CombatBehaviorMemberFunc1_operator_cast_unsigned_int_unsigned_int_CombatController {
 uint64_t CombatBehaviorController_GetCurrentCombatController();
 uint64_t CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(uint64_t);
 typedef uint64_t (*MemberCallback_24)(uint64_t, uint64_t);
@@ -463,10 +463,10 @@ uint32_t CombatBehaviorMemberFunc1_operator_cast_unsigned_int_unsigned_int(uint6
     const uint64_t callResult361 = (*reinterpret_cast<const MemberCallback_24*>(arg1))(callResult131, callResult251);
     return static_cast<uint32_t>(static_cast<uint8_t>(callResult361));
 }
-}   // namespace ns_CombatBehaviorMemberFunc1_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat
+}   // namespace ns_CombatBehaviorMemberFunc1_operator_cast_unsigned_int_unsigned_int_CombatController
 
 // @f4 0x14115ce70
-namespace ns_CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat {
+namespace ns_CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_CombatGroup {
 class CallbackInput;
 
 // src: reasoned layout from this function: an object holding a test callback first
@@ -477,14 +477,14 @@ struct OwnerCallbackHolder {
 CallbackInput* CombatBehaviorController_GetCurrentCombatGroup(OwnerCallbackHolder* owner);   // the input for the test
 
 // src: the function's name is not known. Returns the owner's callback applied to CombatBehaviorController_GetCurrentCombatGroup(owner).
-uint32_t CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat(OwnerCallbackHolder* owner)
+uint32_t CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_CombatGroup(OwnerCallbackHolder* owner)
 {
     return owner->test(CombatBehaviorController_GetCurrentCombatGroup(owner));
 }
-}   // namespace ns_CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat
+}   // namespace ns_CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_CombatGroup
 
 // @f4 0x14115ce90
-namespace ns_CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat_2 {
+namespace ns_CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_CombatState {
 class CallbackInput;
 
 // src: reasoned layout from this function: an object holding a test callback first
@@ -495,29 +495,29 @@ struct OwnerCallbackHolder {
 CallbackInput* CombatBehaviorController_GetCurrentCombatState(OwnerCallbackHolder* owner);   // the input for the test
 
 // src: the function's name is not known. Returns the owner's callback applied to CombatBehaviorController_GetCurrentCombatState(owner).
-uint32_t CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat_2(OwnerCallbackHolder* owner)
+uint32_t CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_CombatState(OwnerCallbackHolder* owner)
 {
     return owner->test(CombatBehaviorController_GetCurrentCombatState(owner));
 }
-}   // namespace ns_CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat_2
+}   // namespace ns_CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_CombatState
 
 // @f4 0x14115ceb0
-namespace ns_CombatBehaviorUnaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat {
+namespace ns_CombatBehaviorUnaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorMemberFunc1 {
 uint64_t CombatBehaviorController_GetCurrentCombatController();
 uint64_t CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(uint64_t);
 typedef uint64_t (*MemberCallback_24)(uint64_t, uint64_t);
 
-uint32_t CombatBehaviorUnaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat(uint64_t arg1)
+uint32_t CombatBehaviorUnaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorMemberFunc1(uint64_t arg1)
 {
     const uint64_t callResult131 = CombatBehaviorController_GetCurrentCombatController();
     const uint64_t callResult251 = CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(arg1 + 0x8);
     const uint64_t callResult361 = (*reinterpret_cast<const MemberCallback_24*>(arg1))(callResult131, callResult251);
     return static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint8_t>(callResult361) == 0));
 }
-}   // namespace ns_CombatBehaviorUnaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat
+}   // namespace ns_CombatBehaviorUnaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorMemberFunc1
 
 // @f4 0x14115cef0
-namespace ns_CombatBehaviorUnaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat_2 {
+namespace ns_CombatBehaviorUnaryExpression_operator_cast_unsigned_int_unsigned_int_CombatState {
 class CallbackInput;
 
 // src: reasoned layout from this function: an object holding a test callback first
@@ -528,18 +528,18 @@ struct NegatedCallbackOwner {
 CallbackInput* CombatBehaviorController_GetCurrentCombatState(NegatedCallbackOwner* owner);   // the input for the test
 
 // src: the function's name is not known. Returns 1 when the owner's callback fails for CombatBehaviorController_GetCurrentCombatState(owner), else 0.
-uint32_t CombatBehaviorUnaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat_2(NegatedCallbackOwner* owner)
+uint32_t CombatBehaviorUnaryExpression_operator_cast_unsigned_int_unsigned_int_CombatState(NegatedCallbackOwner* owner)
 {
     return owner->test(CombatBehaviorController_GetCurrentCombatState(owner)) ? 0 : 1;
 }
-}   // namespace ns_CombatBehaviorUnaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat_2
+}   // namespace ns_CombatBehaviorUnaryExpression_operator_cast_unsigned_int_unsigned_int_CombatState
 
 // @f4 0x14115cf20
-namespace ns_CombatBehaviorFunc2_operator_cast_float_float_CombatBehaviorLowCombat {
+namespace ns_CombatBehaviorFunc2_operator_cast_float_float_TESObjectREFR {
 extern "C" void* CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor(void* self);
 extern "C" void* CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(void* self);
 
-extern "C" void CombatBehaviorFunc2_operator_cast_float_float_CombatBehaviorLowCombat(void* self)
+extern "C" void CombatBehaviorFunc2_operator_cast_float_float_TESObjectREFR(void* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     void* a = CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor(p + 9);
@@ -547,10 +547,10 @@ extern "C" void CombatBehaviorFunc2_operator_cast_float_float_CombatBehaviorLowC
     void (*fn)(void*, void*) = reinterpret_cast<void (*)(void*, void*)>(*reinterpret_cast<void**>(self));
     fn(b, a);
 }
-}   // namespace ns_CombatBehaviorFunc2_operator_cast_float_float_CombatBehaviorLowCombat
+}   // namespace ns_CombatBehaviorFunc2_operator_cast_float_float_TESObjectREFR
 
 // @f4 0x14115cf60
-namespace ns_CombatBehaviorExpression_operator_cast_float_CombatBehaviorLowCombat {
+namespace ns_CombatBehaviorExpression_operator_cast_float_CombatBehaviorFunc2 {
 class Actor;
 class TESObjectREFR;
 
@@ -605,65 +605,65 @@ CombatBehaviorExpression<DistanceFunction>::operator< <float>(const float& arVal
 {
     return CombatBehaviorExpression<DistanceComparison>(DistanceComparison(value, arValue1));
 }
-}   // namespace ns_CombatBehaviorExpression_operator_cast_float_CombatBehaviorLowCombat
+}   // namespace ns_CombatBehaviorExpression_operator_cast_float_CombatBehaviorFunc2
 
 // @f4 0x14115cfc0
-namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorLowCombat {
-void CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat(void* apThis);
+namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorFunc2 {
+void CombatBehaviorTree_AddValueNodeT_TESObjectREFR(void* apThis);
 
-void* CombatBehaviorTree_AddValueNode_CombatBehaviorLowCombat(void* apThis)
+void* CombatBehaviorTree_AddValueNode_CombatBehaviorFunc2(void* apThis)
 {
-	CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat(apThis);
+	CombatBehaviorTree_AddValueNodeT_TESObjectREFR(apThis);
 	return apThis;
 }
-}   // namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorLowCombat
+}   // namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorFunc2
 
 // @f4 0x14115cfe0
-namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorLowCombat_2 {
-void CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_2(void* apThis);
+namespace ns_CombatBehaviorTree_AddValueNode_CombatGroup {
+void CombatBehaviorTree_AddValueNodeT_CombatGroup(void* apThis);
 
-void* CombatBehaviorTree_AddValueNode_CombatBehaviorLowCombat_2(void* apThis)
+void* CombatBehaviorTree_AddValueNode_CombatGroup(void* apThis)
 {
-	CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_2(apThis);
+	CombatBehaviorTree_AddValueNodeT_CombatGroup(apThis);
 	return apThis;
 }
-}   // namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorLowCombat_2
+}   // namespace ns_CombatBehaviorTree_AddValueNode_CombatGroup
 
 // @f4 0x14115d000
-namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorLowCombat_3 {
-void CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_3(void* apThis);
+namespace ns_CombatBehaviorTree_AddValueNode_CombatState_bool {
+void CombatBehaviorTree_AddValueNodeT_CombatState_bool(void* apThis);
 
-void* CombatBehaviorTree_AddValueNode_CombatBehaviorLowCombat_3(void* apThis)
+void* CombatBehaviorTree_AddValueNode_CombatState_bool(void* apThis)
 {
-	CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_3(apThis);
+	CombatBehaviorTree_AddValueNodeT_CombatState_bool(apThis);
 	return apThis;
 }
-}   // namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorLowCombat_3
+}   // namespace ns_CombatBehaviorTree_AddValueNode_CombatState_bool
 
 // @f4 0x14115d020
-namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorLowCombat_4 {
-void CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_4(void* apThis);
+namespace ns_CombatBehaviorTree_AddValueNode_CombatController {
+void CombatBehaviorTree_AddValueNodeT_CombatController(void* apThis);
 
-void* CombatBehaviorTree_AddValueNode_CombatBehaviorLowCombat_4(void* apThis)
+void* CombatBehaviorTree_AddValueNode_CombatController(void* apThis)
 {
-	CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_4(apThis);
+	CombatBehaviorTree_AddValueNodeT_CombatController(apThis);
 	return apThis;
 }
-}   // namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorLowCombat_4
+}   // namespace ns_CombatBehaviorTree_AddValueNode_CombatController
 
 // @f4 0x14115d040
-namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorLowCombat_5 {
-void CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_5(void* apThis);
+namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorUnaryExpression_CombatState {
+void CombatBehaviorTree_AddValueNodeT_CombatBehaviorUnaryExpression_CombatState(void* apThis);
 
-void* CombatBehaviorTree_AddValueNode_CombatBehaviorLowCombat_5(void* apThis)
+void* CombatBehaviorTree_AddValueNode_CombatBehaviorUnaryExpression_CombatState(void* apThis)
 {
-	CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_5(apThis);
+	CombatBehaviorTree_AddValueNodeT_CombatBehaviorUnaryExpression_CombatState(apThis);
 	return apThis;
 }
-}   // namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorLowCombat_5
+}   // namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorUnaryExpression_CombatState
 
 // @f4 0x14115d170
-namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_2 {
+namespace ns_CombatBehaviorTree_AddValueNodeT_CombatGroup {
 struct Allocator {
     uint32_t state;
 };
@@ -686,19 +686,19 @@ struct Owner {
 
 extern Allocator MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern char CombatBehaviorTreeValueNodeT_vftable_21;
+extern char CombatBehaviorTreeValueNodeT_vftable_CombatGroup;
 
 void MemoryManager_UpdateInitState(Allocator* allocator, int* guard);
 void* MemoryManager_Allocate(Allocator* allocator, size_t size, uint32_t alignment, bool flag);
 void CombatBehaviorTreeNode_ctor(Node* node);
 FixedString* BSFixedString_ctor_char(FixedString* string, const char* text);
-void BSFixedString_operator_assign_BSFixedString_2(FixedString* target, FixedString* source);
+void BSFixedString_operator_assign_2(FixedString* target, FixedString* source);
 void BSFixedString_dtor(FixedString* string);
-int BSsprintf_char_u_int64_char(char* buffer, size_t size, const char* format, ...);
+int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 void CombatBehaviorTree_AddNode(void* result, const char* text, Node* node);
 
 // Builds a node, registers the name on the owner and hands the node to the result.
-void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_2(void* result, const char* name, void** value, Owner* owner)
+void* CombatBehaviorTree_AddValueNodeT_CombatGroup(void* result, const char* name, void** value, Owner* owner)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -706,7 +706,7 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_2(void* result, c
     Node* node;
     if (memory) {
         CombatBehaviorTreeNode_ctor(memory);
-        memory->vtable = &CombatBehaviorTreeValueNodeT_vftable_21;
+        memory->vtable = &CombatBehaviorTreeValueNodeT_vftable_CombatGroup;
         memory->field_28 = owner;
         memory->field_30 = *value;
         node = memory;
@@ -714,17 +714,17 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_2(void* result, c
         node = 0;
     }
     FixedString string;
-    BSFixedString_operator_assign_BSFixedString_2(&owner->field_08, BSFixedString_ctor_char(&string, name));
+    BSFixedString_operator_assign_2(&owner->field_08, BSFixedString_ctor_char(&string, name));
     BSFixedString_dtor(&string);
     char buffer[0x104];
-    BSsprintf_char_u_int64_char(buffer, 0x104, "ValueNode - %s", name);
+    BSsprintf_char_uint64(buffer, 0x104, "ValueNode - %s", name);
     CombatBehaviorTree_AddNode(result, buffer, node);
     return result;
 }
-}   // namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_2
+}   // namespace ns_CombatBehaviorTree_AddValueNodeT_CombatGroup
 
 // @f4 0x14115d260
-namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_3 {
+namespace ns_CombatBehaviorTree_AddValueNodeT_CombatState_bool {
 struct Allocator {
     uint32_t state;
 };
@@ -747,19 +747,19 @@ struct Owner {
 
 extern Allocator MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern char CombatBehaviorTreeValueNodeT_vftable_17;
+extern char CombatBehaviorTreeValueNodeT_vftable_CombatState_bool;
 
 void MemoryManager_UpdateInitState(Allocator* allocator, int* guard);
 void* MemoryManager_Allocate(Allocator* allocator, size_t size, uint32_t alignment, bool flag);
 void CombatBehaviorTreeNode_ctor(Node* node);
 FixedString* BSFixedString_ctor_char(FixedString* string, const char* text);
-void BSFixedString_operator_assign_BSFixedString_2(FixedString* target, FixedString* source);
+void BSFixedString_operator_assign_2(FixedString* target, FixedString* source);
 void BSFixedString_dtor(FixedString* string);
-int BSsprintf_char_u_int64_char(char* buffer, size_t size, const char* format, ...);
+int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 void CombatBehaviorTree_AddNode(void* result, const char* text, Node* node);
 
 // Builds a node, registers the name on the owner and hands the node to the result.
-void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_3(void* result, const char* name, void** value, Owner* owner)
+void* CombatBehaviorTree_AddValueNodeT_CombatState_bool(void* result, const char* name, void** value, Owner* owner)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -767,7 +767,7 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_3(void* result, c
     Node* node;
     if (memory) {
         CombatBehaviorTreeNode_ctor(memory);
-        memory->vtable = &CombatBehaviorTreeValueNodeT_vftable_17;
+        memory->vtable = &CombatBehaviorTreeValueNodeT_vftable_CombatState_bool;
         memory->field_28 = owner;
         memory->field_30 = *value;
         node = memory;
@@ -775,17 +775,17 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_3(void* result, c
         node = 0;
     }
     FixedString string;
-    BSFixedString_operator_assign_BSFixedString_2(&owner->field_08, BSFixedString_ctor_char(&string, name));
+    BSFixedString_operator_assign_2(&owner->field_08, BSFixedString_ctor_char(&string, name));
     BSFixedString_dtor(&string);
     char buffer[0x104];
-    BSsprintf_char_u_int64_char(buffer, 0x104, "ValueNode - %s", name);
+    BSsprintf_char_uint64(buffer, 0x104, "ValueNode - %s", name);
     CombatBehaviorTree_AddNode(result, buffer, node);
     return result;
 }
-}   // namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_3
+}   // namespace ns_CombatBehaviorTree_AddValueNodeT_CombatState_bool
 
 // @f4 0x14115d450
-namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_5 {
+namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorUnaryExpression_CombatState {
 struct Allocator {
     uint32_t state;
 };
@@ -808,19 +808,19 @@ struct Owner {
 
 extern Allocator MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern char CombatBehaviorTreeValueNodeT_vftable_20;
+extern char CombatBehaviorTreeValueNodeT_vftable_CombatBehaviorUnaryExpression_CombatState;
 
 void MemoryManager_UpdateInitState(Allocator* allocator, int* guard);
 void* MemoryManager_Allocate(Allocator* allocator, size_t size, uint32_t alignment, bool flag);
 void CombatBehaviorTreeNode_ctor(Node* node);
 FixedString* BSFixedString_ctor_char(FixedString* string, const char* text);
-void BSFixedString_operator_assign_BSFixedString_2(FixedString* target, FixedString* source);
+void BSFixedString_operator_assign_2(FixedString* target, FixedString* source);
 void BSFixedString_dtor(FixedString* string);
-int BSsprintf_char_u_int64_char(char* buffer, size_t size, const char* format, ...);
+int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 void CombatBehaviorTree_AddNode(void* result, const char* text, Node* node);
 
 // Builds a node, registers the name on the owner and hands the node to the result.
-void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_5(void* result, const char* name, void** value, Owner* owner)
+void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorUnaryExpression_CombatState(void* result, const char* name, void** value, Owner* owner)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -828,7 +828,7 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_5(void* result, c
     Node* node;
     if (memory) {
         CombatBehaviorTreeNode_ctor(memory);
-        memory->vtable = &CombatBehaviorTreeValueNodeT_vftable_20;
+        memory->vtable = &CombatBehaviorTreeValueNodeT_vftable_CombatBehaviorUnaryExpression_CombatState;
         memory->field_28 = owner;
         memory->field_30 = *value;
         node = memory;
@@ -836,14 +836,14 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_5(void* result, c
         node = 0;
     }
     FixedString string;
-    BSFixedString_operator_assign_BSFixedString_2(&owner->field_08, BSFixedString_ctor_char(&string, name));
+    BSFixedString_operator_assign_2(&owner->field_08, BSFixedString_ctor_char(&string, name));
     BSFixedString_dtor(&string);
     char buffer[0x104];
-    BSsprintf_char_u_int64_char(buffer, 0x104, "ValueNode - %s", name);
+    BSsprintf_char_uint64(buffer, 0x104, "ValueNode - %s", name);
     CombatBehaviorTree_AddNode(result, buffer, node);
     return result;
 }
-}   // namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorLowCombat_5
+}   // namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorUnaryExpression_CombatState
 
 // @f4 0x14115d540
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorAttackLow {
@@ -909,24 +909,24 @@ Iter Arr::CombatBehaviorStack_Allocate_CombatBehaviorPursueTarget() {
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorPursueTarget
 
 // @f4 0x14115d690
-namespace ns_CombatBehaviorTree_CreateExpression_CombatBehaviorLowCombat {
+namespace ns_CombatBehaviorTree_CreateExpression_TESObjectREFR {
 struct Pair {
     void* first;
     uint64_t second;
 };
 
-// CombatBehaviorTree_CreateExpression_CombatBehaviorLowCombat: returns a pair holding the given pointer, copied from a local.  src: reasoned name (placeholder kept)
-Pair* CombatBehaviorTree_CreateExpression_CombatBehaviorLowCombat(Pair* result, void* first)
+// CombatBehaviorTree_CreateExpression_TESObjectREFR: returns a pair holding the given pointer, copied from a local.  src: reasoned name (placeholder kept)
+Pair* CombatBehaviorTree_CreateExpression_TESObjectREFR(Pair* result, void* first)
 {
     Pair local;
     local.first = first;
     *result = local;
     return result;
 }
-}   // namespace ns_CombatBehaviorTree_CreateExpression_CombatBehaviorLowCombat
+}   // namespace ns_CombatBehaviorTree_CreateExpression_TESObjectREFR
 
 // @f4 0x14115d6b0
-namespace ns_CombatBehaviorTree_CreateExpression_CombatBehaviorLowCombat_2 {
+namespace ns_CombatBehaviorTree_CreateExpression_CombatController {
 // A saved pair of 64-bit values copied around by the engine.  src: reasoned name
 // (the two-word payload and the "return the destination" convention identify it).
 struct SavedPair {
@@ -943,7 +943,7 @@ SavedPair* CopySavedPair(SavedPair* self, uint64_t value) {
     self->second = saved.second;
     return self;
 }
-}   // namespace ns_CombatBehaviorTree_CreateExpression_CombatBehaviorLowCombat_2
+}   // namespace ns_CombatBehaviorTree_CreateExpression_CombatController
 
 // @f4 0x14115d6f0
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorAttackLow {
@@ -1160,7 +1160,7 @@ DispatchObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_ctor
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_ctor
 
 // @f4 0x14115dac0
-namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorLowCombat {
+namespace ns_CombatBehaviorTreeValueNodeT_ctor_TESObjectREFR {
 struct Object;
 struct Arg1;
 
@@ -1183,30 +1183,30 @@ struct Arg1
 	unsigned __int64 u18;
 };
 
-extern void* CombatBehaviorTreeValueNodeT_vftable_19[];
+extern void* CombatBehaviorTreeValueNodeT_vftable_TESObjectREFR[];
 void CombatBehaviorTreeNode_ctor();
 
-Object* CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorLowCombat(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2)
+Object* CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorUnaryExpression(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2)
 {
 	CombatBehaviorTreeNode_ctor();
 	apThis->u28 = auiArg2;
-	apThis->pVtable = CombatBehaviorTreeValueNodeT_vftable_19;
+	apThis->pVtable = CombatBehaviorTreeValueNodeT_vftable_TESObjectREFR;
 	apThis->u30 = apArg1->u0;
 	apThis->u38 = apArg1->u8;
 	apThis->u40 = apArg1->u10;
 	apThis->u48 = apArg1->u18;
 	return apThis;
 }
-}   // namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorLowCombat
+}   // namespace ns_CombatBehaviorTreeValueNodeT_ctor_TESObjectREFR
 
 // @f4 0x14115db20
-namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorLowCombat_2 {
+namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatGroup {
 // CombatBehaviorTreeValueNodeT<I, CombatBehaviorExpression<...>>: a behavior tree node that evaluates a bound
 // member-function expression.  src: RTTI
 struct CombatBehaviorExpressionMemberFunc8 {
     void* function;
 };
-struct CombatBehaviorTreeValueNodeT_14115db20 {
+struct LocalCombatBehaviorTreeValueNodeT {
     const void* const* vtable;
     uint8_t node[0x20];
     void* value;
@@ -1214,30 +1214,30 @@ struct CombatBehaviorTreeValueNodeT_14115db20 {
 };
 
 // vtable of this CombatBehaviorTreeValueNodeT instantiation (src: RTTI)
-extern const void* const CombatBehaviorTreeValueNodeT_vftable_21[];
+extern const void* const CombatBehaviorTreeValueNodeT_vftable_CombatGroup[];
 // CombatBehaviorTreeNode base constructor
 void CombatBehaviorTreeNode_ctor(void* node);
 
 // src: RTTI: constructor of
 // ??_7?$CombatBehaviorTreeValueNodeT@IV?$CombatBehaviorExpression@V?$CombatBehaviorMemberFunc@VCombatGroup@@P81@EBA_NXZ@@@@@@6B@
-CombatBehaviorTreeValueNodeT_14115db20* ConstructCombatBehaviorTreeValueNodeT(CombatBehaviorTreeValueNodeT_14115db20* object, const CombatBehaviorExpressionMemberFunc8& expression, void* value)
+LocalCombatBehaviorTreeValueNodeT* ConstructCombatBehaviorTreeValueNodeT(LocalCombatBehaviorTreeValueNodeT* object, const CombatBehaviorExpressionMemberFunc8& expression, void* value)
 {
     CombatBehaviorTreeNode_ctor(object);
     object->value = value;
-    object->vtable = CombatBehaviorTreeValueNodeT_vftable_21;
+    object->vtable = CombatBehaviorTreeValueNodeT_vftable_CombatGroup;
     object->expression = expression;
     return object;
 }
-}   // namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorLowCombat_2
+}   // namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatGroup
 
 // @f4 0x14115db70
-namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorLowCombat_3 {
+namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatState_bool {
 // CombatBehaviorTreeValueNodeT<I, CombatBehaviorExpression<...>>: a behavior tree node that evaluates a bound
 // member-function expression.  src: RTTI
 struct CombatBehaviorExpressionMemberFunc8 {
     void* function;
 };
-struct CombatBehaviorTreeValueNodeT_14115db70 {
+struct LocalCombatBehaviorTreeValueNodeT {
     const void* const* vtable;
     uint8_t node[0x20];
     void* value;
@@ -1245,31 +1245,31 @@ struct CombatBehaviorTreeValueNodeT_14115db70 {
 };
 
 // vtable of this CombatBehaviorTreeValueNodeT instantiation (src: RTTI)
-extern const void* const CombatBehaviorTreeValueNodeT_vftable_17[];
+extern const void* const CombatBehaviorTreeValueNodeT_vftable_CombatState_bool[];
 // CombatBehaviorTreeNode base constructor
 void CombatBehaviorTreeNode_ctor(void* node);
 
 // src: RTTI: constructor of
 // ??_7?$CombatBehaviorTreeValueNodeT@IV?$CombatBehaviorExpression@V?$CombatBehaviorMemberFunc@VCombatState@@P81@EBA_NXZ@@@@@@6B@
-CombatBehaviorTreeValueNodeT_14115db70* ConstructCombatBehaviorTreeValueNodeT(CombatBehaviorTreeValueNodeT_14115db70* object, const CombatBehaviorExpressionMemberFunc8& expression, void* value)
+LocalCombatBehaviorTreeValueNodeT* ConstructCombatBehaviorTreeValueNodeT(LocalCombatBehaviorTreeValueNodeT* object, const CombatBehaviorExpressionMemberFunc8& expression, void* value)
 {
     CombatBehaviorTreeNode_ctor(object);
     object->value = value;
-    object->vtable = CombatBehaviorTreeValueNodeT_vftable_17;
+    object->vtable = CombatBehaviorTreeValueNodeT_vftable_CombatState_bool;
     object->expression = expression;
     return object;
 }
-}   // namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorLowCombat_3
+}   // namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatState_bool
 
 // @f4 0x14115dbc0
-namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorLowCombat_4 {
+namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatController {
 // CombatBehaviorTreeValueNodeT<I, CombatBehaviorExpression<...>>: a behavior tree node that evaluates a bound
 // member-function expression.  src: RTTI
 struct CombatBehaviorExpressionMemberFunc16 {
     void* function;
     uintptr_t adjustor;
 };
-struct CombatBehaviorTreeValueNodeT_14115dbc0 {
+struct LocalCombatBehaviorTreeValueNodeT {
     const void* const* vtable;
     uint8_t node[0x20];
     void* value;
@@ -1277,30 +1277,30 @@ struct CombatBehaviorTreeValueNodeT_14115dbc0 {
 };
 
 // vtable of this CombatBehaviorTreeValueNodeT instantiation (src: RTTI)
-extern const void* const CombatBehaviorTreeValueNodeT_vftable_18[];
+extern const void* const CombatBehaviorTreeValueNodeT_vftable_CombatController[];
 // CombatBehaviorTreeNode base constructor
 void CombatBehaviorTreeNode_ctor(void* node);
 
 // src: RTTI: constructor of
 // ??_7?$CombatBehaviorTreeValueNodeT@IV?$CombatBehaviorExpression@V?$CombatBehaviorUnaryExpression@V?$CombatBehaviorMemberFunc1@VCombatController@@P81@EBA_NPEAVActor@@@ZVCombatBehaviorAttacker@CombatBehaviorTree@@@@UOpNot@@@@@@@@6B@
-CombatBehaviorTreeValueNodeT_14115dbc0* ConstructCombatBehaviorTreeValueNodeT(CombatBehaviorTreeValueNodeT_14115dbc0* object, const CombatBehaviorExpressionMemberFunc16& expression, void* value)
+LocalCombatBehaviorTreeValueNodeT* ConstructCombatBehaviorTreeValueNodeT(LocalCombatBehaviorTreeValueNodeT* object, const CombatBehaviorExpressionMemberFunc16& expression, void* value)
 {
     CombatBehaviorTreeNode_ctor(object);
     object->value = value;
-    object->vtable = CombatBehaviorTreeValueNodeT_vftable_18;
+    object->vtable = CombatBehaviorTreeValueNodeT_vftable_CombatController;
     object->expression = expression;
     return object;
 }
-}   // namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorLowCombat_4
+}   // namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatController
 
 // @f4 0x14115dc10
-namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorLowCombat_5 {
+namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorUnaryExpression_CombatState {
 // CombatBehaviorTreeValueNodeT<I, CombatBehaviorExpression<...>>: a behavior tree node that evaluates a bound
 // member-function expression.  src: RTTI
 struct CombatBehaviorExpressionMemberFunc8 {
     void* function;
 };
-struct CombatBehaviorTreeValueNodeT_14115dc10 {
+struct LocalCombatBehaviorTreeValueNodeT {
     const void* const* vtable;
     uint8_t node[0x20];
     void* value;
@@ -1308,21 +1308,21 @@ struct CombatBehaviorTreeValueNodeT_14115dc10 {
 };
 
 // vtable of this CombatBehaviorTreeValueNodeT instantiation (src: RTTI)
-extern const void* const CombatBehaviorTreeValueNodeT_vftable_20[];
+extern const void* const CombatBehaviorTreeValueNodeT_vftable_CombatBehaviorUnaryExpression_CombatState[];
 // CombatBehaviorTreeNode base constructor
 void CombatBehaviorTreeNode_ctor(void* node);
 
 // src: RTTI: constructor of
 // ??_7?$CombatBehaviorTreeValueNodeT@IV?$CombatBehaviorExpression@V?$CombatBehaviorUnaryExpression@V?$CombatBehaviorMemberFunc@VCombatState@@P81@EBA_NXZ@@UOpNot@@@@@@@@6B@
-CombatBehaviorTreeValueNodeT_14115dc10* ConstructCombatBehaviorTreeValueNodeT(CombatBehaviorTreeValueNodeT_14115dc10* object, const CombatBehaviorExpressionMemberFunc8& expression, void* value)
+LocalCombatBehaviorTreeValueNodeT* ConstructCombatBehaviorTreeValueNodeT(LocalCombatBehaviorTreeValueNodeT* object, const CombatBehaviorExpressionMemberFunc8& expression, void* value)
 {
     CombatBehaviorTreeNode_ctor(object);
     object->value = value;
-    object->vtable = CombatBehaviorTreeValueNodeT_vftable_20;
+    object->vtable = CombatBehaviorTreeValueNodeT_vftable_CombatBehaviorUnaryExpression_CombatState;
     object->expression = expression;
     return object;
 }
-}   // namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorLowCombat_5
+}   // namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorUnaryExpression_CombatState
 
 // @f4 0x14115dca0
 namespace ns_CombatBehaviorTreeLowCombat_ctor {
@@ -1347,7 +1347,7 @@ CombatBehaviorTreeLowCombat* ConstructCombatBehaviorTreeLowCombat(CombatBehavior
 }   // namespace ns_CombatBehaviorTreeLowCombat_ctor
 
 // @f4 0x14115ddc0
-namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorLowCombat {
+namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorAttackLow {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1372,10 +1372,10 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorAttack
     }
     return object;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorLowCombat
+}   // namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorAttackLow
 
 // @f4 0x14115de20
-namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorLowCombat_2 {
+namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorPursueTarget {
 struct MemoryManager;
 struct CombatPursueTargetNode;
 
@@ -1388,10 +1388,10 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned
 
 struct CombatPursueTargetNode
 {
-    CombatPursueTargetNode* CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorLowCombat(uint32_t flags);
+    CombatPursueTargetNode* CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorPursueTarget(uint32_t flags);
 };
 
-CombatPursueTargetNode* CombatPursueTargetNode::CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorLowCombat(uint32_t flags)
+CombatPursueTargetNode* CombatPursueTargetNode::CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorPursueTarget(uint32_t flags)
 {
     CombatBehaviorTreeNode_dtor(this);
     if (flags & 1)
@@ -1402,10 +1402,10 @@ CombatPursueTargetNode* CombatPursueTargetNode::CombatBehaviorTreeNodeObject_sca
     }
     return this;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorLowCombat_2
+}   // namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorPursueTarget
 
 // @f4 0x14115de80
-namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorLowCombat {
+namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorAttackLow {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1430,10 +1430,10 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorAt
     }
     return object;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorLowCombat
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorAttackLow
 
 // @f4 0x14115dee0
-namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorLowCombat_2 {
+namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorPursueTarget {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1458,10 +1458,10 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorPu
     }
     return object;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorLowCombat_2
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorPursueTarget
 
 // @f4 0x14115df40
-namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorLowCombat {
+namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_TESObjectREFR {
 struct CombatObject;
 struct MemoryManager;
 
@@ -1472,7 +1472,7 @@ void CombatBehaviorTreeNode_dtor(CombatObject* object);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* object, bool aligned);
 
-CombatObject* CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorLowCombat(CombatObject* object, uint32_t flags)
+CombatObject* CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorBinaryExpression(CombatObject* object, uint32_t flags)
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1)
@@ -1483,10 +1483,10 @@ CombatObject* CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorLo
     }
     return object;
 }
-}   // namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorLowCombat
+}   // namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_TESObjectREFR
 
 // @f4 0x14115dfa0
-namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorLowCombat_2 {
+namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatGroup {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1515,10 +1515,10 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeValueNodeT<unsigned int, Combat
     }
     return object;
 }
-}   // namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorLowCombat_2
+}   // namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatGroup
 
 // @f4 0x14115e000
-namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorLowCombat_3 {
+namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatState_bool {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1547,17 +1547,17 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeValueNodeT<unsigned int, Combat
     }
     return object;
 }
-}   // namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorLowCombat_3
+}   // namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatState_bool
 
 // @f4 0x14115e060
-namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorLowCombat_4 {
+namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatController {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBehaviorTreeNode_dtor(void*, int);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorLowCombat_2(void* apArg1, int apArg2)
+void* CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatController(void* apArg1, int apArg2)
 {
     CombatBehaviorTreeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -1570,10 +1570,10 @@ void* CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorLowCombat_
     }
     return apArg1;
 }
-}   // namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorLowCombat_4
+}   // namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatController
 
 // @f4 0x14115e0c0
-namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorLowCombat_5 {
+namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorUnaryExpression_CombatState {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1606,7 +1606,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeValueNodeT<unsigned int, Combat
     }
     return object;
 }
-}   // namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorLowCombat_5
+}   // namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorUnaryExpression_CombatState
 
 // @f4 0x14115e120
 namespace ns_CombatBehaviorPursueTarget_scalar_deleting_dtor {
@@ -1653,13 +1653,13 @@ struct CombatBehaviorThread;
 // src: reasoned name. The behavior-tree thread this OS thread is running, in .tls (offset 0x8f0).
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-void CombatBehaviorThread_Ascend_void(CombatBehaviorThread* thread);  // makes the current node's parent the current node
+void CombatBehaviorThread_Ascend(CombatBehaviorThread* thread);  // makes the current node's parent the current node
 
 // src: RTTI (slot 5 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackLow>'s vtable) and a reasoned name: the node is done, so the running behavior
 // thread goes back to its parent node.
 void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackLow>* node)
 {
-    CombatBehaviorThread_Ascend_void(CombatBehaviorController_pCurrentThread);
+    CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackLow_Abort
 
@@ -1679,13 +1679,13 @@ struct CombatBehaviorThread;
 // src: reasoned name. The behavior-tree thread this OS thread is running, in .tls (offset 0x8f0).
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-void CombatBehaviorThread_Ascend_void(CombatBehaviorThread* thread);  // makes the current node's parent the current node
+void CombatBehaviorThread_Ascend(CombatBehaviorThread* thread);  // makes the current node's parent the current node
 
 // src: RTTI (slot 5 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorPursueTarget>'s vtable) and a reasoned name: the node is done, so the running behavior
 // thread goes back to its parent node.
 void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorPursueTarget>* node)
 {
-    CombatBehaviorThread_Ascend_void(CombatBehaviorController_pCurrentThread);
+    CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_Abort
 
@@ -1794,86 +1794,86 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_Exit(void* owne
 
 // @f4 0x14115e2c0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackLow_GetClassType {
-extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_101;
-extern unsigned char CombatBehaviorTreeNodeObjectBase_type_79[];
+extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAttackLow;
+extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAttackLow[];
 void BSFixedString_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
-void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLowCombat();
+void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAttackLow();
 
 void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackLow_GetClassType()
 {
-    if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_101 & 1) == 0)
+    if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAttackLow & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_101 = CombatBehaviorTreeNodeObjectBase_local_static_guard_101 | 1;
-        BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_79, "CombatBehaviorTreeNodeObject");
-        atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLowCombat);
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAttackLow = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAttackLow | 1;
+        BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAttackLow, "CombatBehaviorTreeNodeObject");
+        atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAttackLow);
     }
-    return CombatBehaviorTreeNodeObjectBase_type_79;
+    return CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAttackLow;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackLow_GetClassType
 
 // @f4 0x14115e320
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_GetClassType {
-extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_102;
-extern unsigned char CombatBehaviorTreeNodeObjectBase_type_80[];
+extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPursueTarget;
+extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPursueTarget[];
 void BSFixedString_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
-void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLowCombat_2();
+void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPursueTarget();
 
 void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_GetClassType()
 {
-    if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_102 & 1) == 0)
+    if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPursueTarget & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_102 = CombatBehaviorTreeNodeObjectBase_local_static_guard_102 | 1;
-        BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_80, "CombatBehaviorTreeNodeObject");
-        atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLowCombat_2);
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPursueTarget = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPursueTarget | 1;
+        BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPursueTarget, "CombatBehaviorTreeNodeObject");
+        atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPursueTarget);
     }
-    return CombatBehaviorTreeNodeObjectBase_type_80;
+    return CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPursueTarget;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_GetClassType
 
 // @f4 0x14115e380
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackLow_GetType {
-extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_101;
-extern unsigned char CombatBehaviorTreeNodeObjectBase_type_79[];
+extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAttackLow;
+extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAttackLow[];
 void BSFixedString_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
-void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLowCombat();
+void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAttackLow();
 
 void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackLow_GetType()
 {
-    if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_101 & 1) == 0)
+    if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAttackLow & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_101 = CombatBehaviorTreeNodeObjectBase_local_static_guard_101 | 1;
-        BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_79, "CombatBehaviorTreeNodeObject");
-        atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLowCombat);
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAttackLow = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAttackLow | 1;
+        BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAttackLow, "CombatBehaviorTreeNodeObject");
+        atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAttackLow);
     }
-    return CombatBehaviorTreeNodeObjectBase_type_79;
+    return CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAttackLow;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackLow_GetType
 
 // @f4 0x14115e3e0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_GetType {
-extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_102;
-extern unsigned char CombatBehaviorTreeNodeObjectBase_type_80[];
+extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPursueTarget;
+extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPursueTarget[];
 void BSFixedString_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
-void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLowCombat_2();
+void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPursueTarget();
 
 void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_GetType()
 {
-    if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_102 & 1) == 0)
+    if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPursueTarget & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_102 = CombatBehaviorTreeNodeObjectBase_local_static_guard_102 | 1;
-        BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_80, "CombatBehaviorTreeNodeObject");
-        atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLowCombat_2);
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPursueTarget = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPursueTarget | 1;
+        BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPursueTarget, "CombatBehaviorTreeNodeObject");
+        atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPursueTarget);
     }
-    return CombatBehaviorTreeNodeObjectBase_type_80;
+    return CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPursueTarget;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_GetType
 
 // @f4 0x14115e440
-namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorLowCombat {
+namespace ns_CombatBehaviorTreeValueNodeT_GetValue_TESObjectREFR {
 // src: RTTI
 class Actor;
 
@@ -1926,14 +1926,14 @@ static bool Evaluate(const Node* node)
 	return !(CombatBehaviorController_GetCurrentCombatState()->*node->m_stateFunc)() && !(node->m_measure.m_func(node->m_measure.m_attacker, node->m_measure.m_target) >= node->m_value);
 }
 
-unsigned int CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorLowCombat(const Node* node)
+unsigned int CombatBehaviorTreeValueNodeT_GetValue_TESObjectREFR(const Node* node)
 {
 	return Evaluate(node);
 }
-}   // namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorLowCombat
+}   // namespace ns_CombatBehaviorTreeValueNodeT_GetValue_TESObjectREFR
 
 // @f4 0x14115e4a0
-namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorLowCombat_2 {
+namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatGroup {
 class CallbackInput;
 
 // src: reasoned layout from this function: an object holding a test callback at +0x30
@@ -1945,14 +1945,14 @@ struct CallbackOwner {
 CallbackInput* CombatBehaviorController_GetCurrentCombatGroup(CallbackOwner* owner);   // the input for the test
 
 // src: the function's name is not known. Returns the owner's +0x30 callback applied to CombatBehaviorController_GetCurrentCombatGroup(owner).
-uint32_t CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorLowCombat_2(CallbackOwner* owner)
+uint32_t CombatBehaviorTreeValueNodeT_GetValue_CombatGroup(CallbackOwner* owner)
 {
     return owner->test(CombatBehaviorController_GetCurrentCombatGroup(owner));
 }
-}   // namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorLowCombat_2
+}   // namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatGroup
 
 // @f4 0x14115e4c0
-namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorLowCombat_3 {
+namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatState_bool {
 class CallbackInput;
 
 // src: reasoned layout from this function: an object holding a test callback at +0x30
@@ -1964,49 +1964,49 @@ struct CallbackOwner {
 CallbackInput* CombatBehaviorController_GetCurrentCombatState(CallbackOwner* owner);   // the input for the test
 
 // src: the function's name is not known. Returns the owner's +0x30 callback applied to CombatBehaviorController_GetCurrentCombatState(owner).
-uint32_t CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorLowCombat_3(CallbackOwner* owner)
+uint32_t CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorMemberFunc_CombatState(CallbackOwner* owner)
 {
     return owner->test(CombatBehaviorController_GetCurrentCombatState(owner));
 }
-}   // namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorLowCombat_3
+}   // namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatState_bool
 
 // @f4 0x14115e4e0
-namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorLowCombat_4 {
+namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatController {
 uint64_t CombatBehaviorController_GetCurrentCombatController();
 uint64_t CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(uint64_t);
 typedef uint64_t (*MemberCallback_24)(uint64_t, uint64_t);
 
-uint32_t CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorLowCombat_4(uint64_t arg1)
+uint32_t CombatBehaviorTreeValueNodeT_GetValue_CombatController(uint64_t arg1)
 {
     const uint64_t callResult131 = CombatBehaviorController_GetCurrentCombatController();
     const uint64_t callResult251 = CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(arg1 + 0x38);
     const uint64_t callResult361 = (*reinterpret_cast<const MemberCallback_24*>(arg1 + 0x30))(callResult131, callResult251);
     return static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint8_t>(callResult361) == 0));
 }
-}   // namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorLowCombat_4
+}   // namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatController
 
 // @f4 0x14115e520
-namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorLowCombat_5 {
-class __single_inheritance CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorLowCombat_5_Target;
-typedef bool (CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorLowCombat_5_Target::*CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorLowCombat_5_Method)();
+namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorUnaryExpression_CombatState {
+class __single_inheritance CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorUnaryExpression_CombatState_Target;
+typedef bool (CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorUnaryExpression_CombatState_Target::*CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorUnaryExpression_CombatState_Method)();
 
-struct CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorLowCombat_5_Call;
-CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorLowCombat_5_Target* CombatBehaviorController_GetCurrentCombatState(CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorLowCombat_5_Call* call);
+struct CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorUnaryExpression_CombatState_Call;
+CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorUnaryExpression_CombatState_Target* CombatBehaviorController_GetCurrentCombatState(CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorUnaryExpression_CombatState_Call* call);
 
 // Reasoned: a negated bound member call (method at 0x30).
-struct CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorLowCombat_5_Call
+struct CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorUnaryExpression_CombatState_Call
 {
-    uint32_t CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorLowCombat_5();
+    uint32_t CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorUnaryExpression_CombatState();
 
     uint8_t              unk00[0x30];
-    CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorLowCombat_5_Method method; // 0x30
+    CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorUnaryExpression_CombatState_Method method; // 0x30
 };
 
-uint32_t CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorLowCombat_5_Call::CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorLowCombat_5()
+uint32_t CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorUnaryExpression_CombatState_Call::CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorUnaryExpression_CombatState()
 {
     return !(CombatBehaviorController_GetCurrentCombatState(this)->*method)();
 }
-}   // namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorLowCombat_5
+}   // namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorUnaryExpression_CombatState
 
 // @f4 0x14115e550
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackLow_LoadGame {
@@ -2024,7 +2024,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackLow_LoadGame(void* apA
 // @f4 0x14115e580
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_LoadGame {
 extern "C" void CombatBehaviorStack_CheckBuffer(void* self, uint32_t size);
-extern "C" void* CombatObjectT_Load_CombatObject(void* self);
+extern "C" void* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* self);
 
 struct Cls {
     void* unk00;
@@ -2050,7 +2050,7 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_Load
         *reinterpret_cast<void**>(rcx) = nullptr;
     }
     uint8_t* rbx = static_cast<uint8_t*>(obj->unk00) + obj->unk120;
-    void* rax = CombatObjectT_Load_CombatObject(arg);
+    void* rax = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(arg);
     void* rcx2 = *reinterpret_cast<void**>(rbx);
     if (rcx2 != rax) {
         if (rax != nullptr) {
@@ -2078,11 +2078,11 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackLow_SaveGame()
 
 // @f4 0x14115e610
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_SaveGame {
-void CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(void* apA, void* apB);
+void CombatObjectT_Save_CombatObject(void* apA, void* apB);
 
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_SaveGame(void* apUnused, char* apThis, void* apArg)
 {
-	CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(apArg, *reinterpret_cast<void**>(*reinterpret_cast<char**>(apThis) + *reinterpret_cast<unsigned int*>(apThis + 0x120)));
+	CombatObjectT_Save_CombatObject(apArg, *reinterpret_cast<void**>(*reinterpret_cast<char**>(apThis) + *reinterpret_cast<unsigned int*>(apThis + 0x120)));
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_SaveGame
 
@@ -2134,7 +2134,7 @@ struct CombatBehaviorThread {
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread; // current combat behavior thread
 
-void CombatBehaviorThread_Ascend_void(CombatBehaviorThread* thread);
+void CombatBehaviorThread_Ascend(CombatBehaviorThread* thread);
 
 class CombatBehaviorPursueTargetNode {
 public:
@@ -2148,7 +2148,7 @@ void CombatBehaviorPursueTargetNode::UpdateObject(CombatBehaviorThread* thread)
         reinterpret_cast<CombatBehaviorPursueTarget**>(thread->objectBase + thread->objectOffset);
     (*slot)->Update();
     if ((*slot)->state - 1 > 3)
-        CombatBehaviorThread_Ascend_void(CombatBehaviorController_pCurrentThread);
+        CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_Update
 
@@ -2218,37 +2218,37 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorLowCombat
 
 // @f4 0x142abe0a0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorLowCombat {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorLowCombat {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorLowCombat();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorLowCombat();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorLowCombat()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorLowCombat()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorLowCombat);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorLowCombat);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorLowCombat
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorLowCombat
 
 // @f4 0x142abe0b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorLowCombat_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorLowCombat {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorLowCombat_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorLowCombat();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorLowCombat_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorLowCombat()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorLowCombat_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorLowCombat);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorLowCombat_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorLowCombat
 
 // @f4 0x142abe0c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorLowCombat_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorLowCombat {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorLowCombat_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorLowCombat();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorLowCombat_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorLowCombat()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorLowCombat_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorLowCombat);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorLowCombat_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorLowCombat
 
 // @f4 0x142abe0d0
 namespace ns_init_DEG_15_CombatBehaviorLowCombat {
@@ -2276,11 +2276,11 @@ void init_DEG_1_CombatBehaviorLowCombat()
 // @f4 0x142abe110
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorLowCombat {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorLowCombat[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorLowCombat()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_CombatBehaviorLowCombat, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorLowCombat, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorLowCombat
 
@@ -2399,12 +2399,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -2416,31 +2416,31 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorLowCombat
 
 // @f4 0x142bec8a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorLowCombat {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorLowCombat {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorLowCombat()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorLowCombat()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorLowCombat
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorLowCombat
 
 // @f4 0x142bec8b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorLowCombat_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorLowCombat {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorLowCombat_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorLowCombat()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorLowCombat_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorLowCombat
 
 // @f4 0x142bec8c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorLowCombat_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorLowCombat {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorLowCombat_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorLowCombat()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorLowCombat_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorLowCombat
 
 // @f4 0x142bec8d0
 namespace ns_atexit_LowCombatTree {
@@ -2453,21 +2453,21 @@ void atexit_LowCombatTree() { CombatBehaviorTree_dtor(&LowCombatTree); }
 }   // namespace ns_atexit_LowCombatTree
 
 // @f4 0x142bec8e0
-namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLowCombat {
+namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAttackLow {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char CombatBehaviorTreeNodeObjectBase_type_79;
+extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAttackLow;
 void BSFixedString_dtor(void *object);
 
-void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLowCombat() { BSFixedString_dtor(&CombatBehaviorTreeNodeObjectBase_type_79); }
-}   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLowCombat
+void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAttackLow() { BSFixedString_dtor(&CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAttackLow); }
+}   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAttackLow
 
 // @f4 0x142bec8f0
-namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLowCombat_2 {
+namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPursueTarget {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char CombatBehaviorTreeNodeObjectBase_type_80;
+extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPursueTarget;
 void BSFixedString_dtor(void *object);
 
-void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLowCombat_2() { BSFixedString_dtor(&CombatBehaviorTreeNodeObjectBase_type_80); }
-}   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLowCombat_2
+void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPursueTarget() { BSFixedString_dtor(&CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPursueTarget); }
+}   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPursueTarget

@@ -92,7 +92,7 @@ hclBoneSpaceMeshMeshDeformPNTBOperator::hclBoneSpaceMeshMeshDeformPNTBOperator()
 }   // namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141df6bf0
-namespace ns_hkArray_dtor_hclBoneSpaceMeshMeshDeformPNTBOperatorRe {
+namespace ns_hkArray_dtor_hclBoneSpaceDeformer_LocalBlockPNTB {
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -108,7 +108,7 @@ struct hkArray48 {
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_dtor_hclBoneSpaceMeshMeshDeformPNTBOperatorRe(hkArray48* self) {
+void hkArray_dtor_hclBoneSpaceDeformer_LocalBlockPNTB(hkArray48* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -117,16 +117,16 @@ void hkArray_dtor_hclBoneSpaceMeshMeshDeformPNTBOperatorRe(hkArray48* self) {
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_dtor_hclBoneSpaceMeshMeshDeformPNTBOperatorRe
+}   // namespace ns_hkArray_dtor_hclBoneSpaceDeformer_LocalBlockPNTB
 
 // @f4 0x141df6c50
-namespace ns_hkArray_dtor_hclBoneSpaceMeshMeshDeformPNTBOperatorRe_2 {
+namespace ns_hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB {
 typedef void (*BufFreeFn)(void* self, void* p, int numBytes);
 struct HeapAllocator { BufFreeFn* vtable; };
 extern HeapAllocator hkContainerHeapAllocator_s_alloc;
 struct hkArray1024 { void* data; int size; int capacityAndFlags; void clearAndDeallocate(); };
 void hkArray1024::clearAndDeallocate() { size = 0; if (capacityAndFlags >= 0) hkContainerHeapAllocator_s_alloc.vtable[4](&hkContainerHeapAllocator_s_alloc, data, (capacityAndFlags & 0x3fffffff) * 1024); data = 0; capacityAndFlags = 0x80000000; }
-}   // namespace ns_hkArray_dtor_hclBoneSpaceMeshMeshDeformPNTBOperatorRe_2
+}   // namespace ns_hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB
 
 // @f4 0x141df6ce0
 namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_operator_delete {
@@ -285,7 +285,7 @@ void hkArrayBase<hclBoneSpaceDeformer::LocalBlockPNTB>::_clearAndDeallocate(hkMe
 }   // namespace ns_hkArrayBase_hclBoneSpaceDeformer_LocalBlockPNTB_clearAndDeallocate
 
 // @f4 0x141df6de0
-namespace ns_hkArrayBase_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNTBOperatorRe {
+namespace ns_hkArrayBase_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB {
 class MemoryAllocator
 {
 public:
@@ -310,14 +310,14 @@ public:
         kDontDeallocate = (int32_t)0x80000000
     };
 
-    void hkArrayBase_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNTBOperatorRe(MemoryAllocator& allocator);
+    void hkArrayBase_clearAndDeallocate_hclBoneSpaceDeformer(MemoryAllocator& allocator);
 
     Element* _data;
     int32_t _size;
     int32_t _capacityAndFlags;
 };
 
-void hkArray::hkArrayBase_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNTBOperatorRe(MemoryAllocator& allocator)
+void hkArray::hkArrayBase_clearAndDeallocate_hclBoneSpaceDeformer(MemoryAllocator& allocator)
 {
     _size = 0;
     if ((_capacityAndFlags & kDontDeallocate) == 0)
@@ -332,10 +332,10 @@ void hkArray::hkArrayBase_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNTBOpera
         _capacityAndFlags = kDontDeallocate;
     }
 }
-}   // namespace ns_hkArrayBase_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNTBOperatorRe
+}   // namespace ns_hkArrayBase_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB
 
 // @f4 0x141df6e60
-namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNTBOperatorRe {
+namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockPNTB {
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -351,7 +351,7 @@ struct hkArray48 {
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNTBOperatorRe(hkArray48* self) {
+void hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockPNTB(hkArray48* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -360,13 +360,53 @@ void hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNTBOperatorRe(hkArray
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNTBOperatorRe
+}   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockPNTB
 
 // @f4 0x141df6ec0
-namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNTBOperatorRe_2 {
+namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB {
 typedef void (*BufFreeFn)(void* self, void* p, int numBytes);
 struct HeapAllocator { BufFreeFn* vtable; };
 extern HeapAllocator hkContainerHeapAllocator_s_alloc;
 struct hkArray1024 { void* data; int size; int capacityAndFlags; void clearAndDeallocate(); };
 void hkArray1024::clearAndDeallocate() { size = 0; if (capacityAndFlags >= 0) hkContainerHeapAllocator_s_alloc.vtable[4](&hkContainerHeapAllocator_s_alloc, data, (capacityAndFlags & 0x3fffffff) * 1024); data = 0; capacityAndFlags = 0x80000000; }
-}   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceMeshMeshDeformPNTBOperatorRe_2
+}   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB
+
+// @f4 0x142b0b4b0
+namespace ns_init_hclBoneSpaceMeshMeshDeformPNTBOperatorClass {
+extern const char hclBoneSpaceMeshMeshDeformPNTBOperatorClass_Members[];
+extern unsigned char hclBoneSpaceMeshMeshDeformOperatorClass[];
+extern unsigned char hclBoneSpaceMeshMeshDeformPNTBOperatorClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, const char*, uint32_t, int64_t, int64_t, int, uint32_t);
+
+void init_hclBoneSpaceMeshMeshDeformPNTBOperatorClass()
+{
+    hkClass_ctor(hclBoneSpaceMeshMeshDeformPNTBOperatorClass, "hclBoneSpaceMeshMeshDeformPNTBOperator", hclBoneSpaceMeshMeshDeformOperatorClass, 184, 0, 0, 0, 0, hclBoneSpaceMeshMeshDeformPNTBOperatorClass_Members, 2, 0, 0, 0, 1);
+}
+}   // namespace ns_init_hclBoneSpaceMeshMeshDeformPNTBOperatorClass
+
+// @f4 0x142b0b520
+namespace ns_init_hclBoneSpaceMeshMeshDeformPNTBOperatorTypeInfo {
+extern const void* hclBoneSpaceMeshMeshDeformPNTBOperatorTypeInfo;
+extern const void* hclBoneSpaceMeshMeshDeformPNTBOperatorTypeInfo_m_scopedName;
+extern void (*hclBoneSpaceMeshMeshDeformPNTBOperatorTypeInfo_m_finishLoadedObjectFunction)();
+extern void (*hclBoneSpaceMeshMeshDeformPNTBOperatorTypeInfo_m_cleanupLoadedObjectFunction)();
+extern void* hclBoneSpaceMeshMeshDeformPNTBOperatorTypeInfo_m_vtable;
+extern unsigned __int64 hclBoneSpaceMeshMeshDeformPNTBOperatorTypeInfo_m_size;
+extern char str_hclBoneSpaceMeshMeshDeformPNTBOperator[];
+extern char str_hclBoneSpaceMeshMeshDeformPNTBOperator_2[];
+void* getVtablehclBoneSpaceMeshMeshDeformPNTBOperator();
+void finishLoadedObjecthclBoneSpaceMeshMeshDeformPNTBOperator();
+void cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNTBOperator();
+
+void init_hclBoneSpaceMeshMeshDeformPNTBOperatorTypeInfo()
+{
+	void* pResult = getVtablehclBoneSpaceMeshMeshDeformPNTBOperator();
+	hclBoneSpaceMeshMeshDeformPNTBOperatorTypeInfo = str_hclBoneSpaceMeshMeshDeformPNTBOperator;
+	hclBoneSpaceMeshMeshDeformPNTBOperatorTypeInfo_m_scopedName = str_hclBoneSpaceMeshMeshDeformPNTBOperator_2;
+	hclBoneSpaceMeshMeshDeformPNTBOperatorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclBoneSpaceMeshMeshDeformPNTBOperator;
+	hclBoneSpaceMeshMeshDeformPNTBOperatorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNTBOperator;
+	hclBoneSpaceMeshMeshDeformPNTBOperatorTypeInfo_m_vtable = pResult;
+	hclBoneSpaceMeshMeshDeformPNTBOperatorTypeInfo_m_size = 0xb8;
+}
+}   // namespace ns_init_hclBoneSpaceMeshMeshDeformPNTBOperatorTypeInfo

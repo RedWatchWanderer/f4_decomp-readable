@@ -3905,7 +3905,7 @@ float TextMeshProvider::snapX(const GlyphRunData& data) const
 namespace ns_Scaleform_Render_TextMeshProvider_addTextureGlyph {
 extern void Scaleform_RefCountImpl_AddRef(void *);
 extern void Scaleform_RefCountImpl_Release(void *);
-extern void Scaleform_Render_ArrayPaged_allocPage_Render_TextMeshProvider(void *, unsigned __int64);
+extern void Scaleform_Render_ArrayPaged_allocPage_TmpTextMeshEntry(void *, unsigned __int64);
 extern char Scaleform_Render_RasterGlyphVertex_Format[], Scaleform_Render_ImageGlyphVertex_Format[];
 
 namespace Scaleform { class MemoryHeap; namespace Render {
@@ -4013,7 +4013,7 @@ struct EntryArray {
     TmpTextMeshEntry **Pages;
     void PushBack(const TmpTextMeshEntry &entry) {
         unsigned __int64 page = Size >> 6;
-        if (page >= NumPages) Scaleform_Render_ArrayPaged_allocPage_Render_TextMeshProvider(this,page);
+        if (page >= NumPages) Scaleform_Render_ArrayPaged_allocPage_TmpTextMeshEntry(this,page);
         Pages[page][Size & 63] = entry;
         ++Size;
     }

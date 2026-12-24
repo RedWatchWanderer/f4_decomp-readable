@@ -13,23 +13,23 @@
 #include "BaseFormComponent.h"
 
 // @f4 0x14004ec50
-namespace ns_lambda_3917b636_operator_call_BGSMod_Filter {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_BGSMod_Filter_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_BGSMod_Filter(const uint32_t& key, void* const& item)
+bool BGSMod_Filter_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSMod_Filter
+}   // namespace ns_BGSMod_Filter_lambda_3917b636_operator_call
 
 // @f4 0x14004eca0
-namespace ns_lambda_4b841932_operator_call_BGSMod_Filter {
+namespace ns_BGSMod_Filter_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -37,23 +37,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_BGSMod_Filter(void* context, ManagedObject* const& object)
+bool BGSMod_Filter_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSMod_Filter
+}   // namespace ns_BGSMod_Filter_lambda_4b841932_operator_call
 
 // @f4 0x14004ecf0
 namespace ns_BGSMod_Filter_Data_CreateAndLoad {
@@ -355,19 +355,19 @@ const char* Reader::PopString()
 }   // namespace ns_BGSMod_Filter_Reader_PopString
 
 // @f4 0x14004f400
-namespace ns_BGSMod_Filter_Compiler_2048_Push_BGSMod_Filter_OP {
+namespace ns_BGSMod_Filter_Compiler_2048_Push_OP {
 struct F4Buffer400 {
     char data[0x800];
     uint32_t pos;
 };
 
-void BGSMod_Filter_Compiler_2048_Push_BGSMod_Filter_OP(F4Buffer400* self, uint16_t value) {
+void BGSMod_Filter_Compiler_2048_Push_OP(F4Buffer400* self, uint16_t value) {
     if (self->pos < 0x800) {
         *(uint16_t*)(self->data + self->pos) = value;
         self->pos += 2;
     }
 }
-}   // namespace ns_BGSMod_Filter_Compiler_2048_Push_BGSMod_Filter_OP
+}   // namespace ns_BGSMod_Filter_Compiler_2048_Push_OP
 
 // @f4 0x14004f420
 namespace ns_BGSMod_Filter_Compiler_2048_Push_int {
@@ -462,15 +462,15 @@ bool BGSMod_Filter_Compiler_2048_Push_char(MessageBuffer* buffer, const char* te
 }   // namespace ns_BGSMod_Filter_Compiler_2048_Push_char
 
 // @f4 0x14004f590
-namespace ns_BGSMod_Filter_Compiler_2048_Push_BGSMod_Filter_OP_char {
-extern char string_15;
-extern char string_16;
+namespace ns_BGSMod_Filter_Compiler_2048_Push_OP_char {
+extern char str_d;
+extern char str_f;
 
 void BGSMod_Filter_Compiler_2048_Push_char(void* target, const char* str);
 void BGSMod_Filter_Compiler_2048_Push_int(void* target, int value);
 void BGSMod_Filter_Compiler_2048_Push_float(void* target, float value);
 
-bool BGSMod_Filter_Compiler_2048_Push_BGSMod_Filter_OP_char(void* target, int type, const char* str)
+bool BGSMod_Filter_Compiler_2048_Push_OP_char(void* target, int type, const char* str)
 {
     bool ok = false;
     switch (type)
@@ -482,7 +482,7 @@ bool BGSMod_Filter_Compiler_2048_Push_BGSMod_Filter_OP_char(void* target, int ty
     case 1:
     {
         int value;
-        if (sscanf_s(str, &string_15, &value) == 1)
+        if (sscanf_s(str, &str_d, &value) == 1)
         {
             BGSMod_Filter_Compiler_2048_Push_int(target, value);
             ok = true;
@@ -492,7 +492,7 @@ bool BGSMod_Filter_Compiler_2048_Push_BGSMod_Filter_OP_char(void* target, int ty
     case 0:
     {
         float value;
-        if (sscanf_s(str, &string_16, &value) == 1)
+        if (sscanf_s(str, &str_f, &value) == 1)
         {
             BGSMod_Filter_Compiler_2048_Push_float(target, value);
             ok = true;
@@ -502,7 +502,7 @@ bool BGSMod_Filter_Compiler_2048_Push_BGSMod_Filter_OP_char(void* target, int ty
     }
     return ok;
 }
-}   // namespace ns_BGSMod_Filter_Compiler_2048_Push_BGSMod_Filter_OP_char
+}   // namespace ns_BGSMod_Filter_Compiler_2048_Push_OP_char
 
 // @f4 0x14004fc60
 namespace ns_BGSMod_Filter_Tester_Run {

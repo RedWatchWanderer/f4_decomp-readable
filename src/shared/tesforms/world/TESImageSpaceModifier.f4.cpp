@@ -125,12 +125,12 @@ public:
 };
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 // Sets the thread's memory context for its lifetime.  src: reasoned
 class MemoryContextScope {
 public:
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 // A point on a plane.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
@@ -242,7 +242,7 @@ public:
     uint32_t chunkSize;          // +0x2b8
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 enum MEM_CONTEXT { MEM_CONTEXT_FORMS = 0x62 };
 
@@ -251,10 +251,10 @@ class AutoMemContext
 public:
     AutoMemContext(MEM_CONTEXT aeContext, bool abForce, const char* apFile, int aiLine)
     {
-        ePrevious = (MEM_CONTEXT)etMemContextS_2;
-        etMemContextS_2 = aeContext;
+        ePrevious = (MEM_CONTEXT)etMemContextS;
+        etMemContextS = aeContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = ePrevious; }
+    ~AutoMemContext() { etMemContextS = ePrevious; }
     MEM_CONTEXT ePrevious;
 };
 
@@ -408,14 +408,14 @@ void    TESForm_LoadForm(TESImageSpaceModifier* form, TESFile* file);
 void    TESForm_SetInitialized(TESImageSpaceModifier* form, bool done);
 int32_t TESFile_GetTESChunk(TESFile* file);
 bool    TESFile_NextChunk(TESFile* file);
-bool    TESFile_GetChunkData_void_u_int(TESFile* file, void* buffer, uint32_t size);
+bool    TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
 void    TESForm_LoadVMData(TESImageSpaceModifier* form, TESFile* file);
-void    MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
+void    MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
 void    MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
 void    BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
 void    TESForm_LoadSoundTagComponent(TESImageSpaceModifier* form, TESFile* file);
-NiRefObject* LoadChunk_TESFile_u_int_bool_float(TESFile* file, uint32_t* id, uint8_t flags, float scale);
-NiRefObject* LoadChunkColor_TESFile_u_int_bool_NiColorA(TESFile* file, uint32_t* id, uint8_t flags, const DefaultColor& color);
+NiRefObject* LoadChunk(TESFile* file, uint32_t* id, uint8_t flags, float scale);
+NiRefObject* LoadChunkColor(TESFile* file, uint32_t* id, uint8_t flags, const DefaultColor& color);
 void    NiPointer_NiFloatInterpolator_operator_assign(TextureRef* ref, NiRefObject* object);
 void    NiPointer_NiColorInterpolator_operator_assign(ColorRef* ref, NiRefObject* object);
 extern "C" const float TESImageSpaceModifier_fOpDefault[];
@@ -432,25 +432,25 @@ bool TESImageSpaceModifier::Load(TESFile* apFile)
         {
             switch (chunk) {
             case 'MANB':
-                base.Set(LoadChunk_TESFile_u_int_bool_float(apFile, &baseId, flags, 0.0f));
+                base.Set(LoadChunk(apFile, &baseId, flags, 0.0f));
                 break;
             case '5MAN':
-                NiPointer_NiFloatInterpolator_operator_assign(&name5, LoadChunk_TESFile_u_int_bool_float(apFile, &name5Id, flags, 0.0f));
+                NiPointer_NiFloatInterpolator_operator_assign(&name5, LoadChunk(apFile, &name5Id, flags, 0.0f));
                 break;
             case '4MAN':
-                NiPointer_NiFloatInterpolator_operator_assign(&name4, LoadChunk_TESFile_u_int_bool_float(apFile, &name4Id, flags, 0.0f));
+                NiPointer_NiFloatInterpolator_operator_assign(&name4, LoadChunk(apFile, &name4Id, flags, 0.0f));
                 break;
             case '3MAN':
-                NiPointer_NiColorInterpolator_operator_assign(&name3, LoadChunkColor_TESFile_u_int_bool_NiColorA(apFile, &name3Id, flags, DefaultColor(1.0f, 1.0f, 1.0f, 0.0f)));
+                NiPointer_NiColorInterpolator_operator_assign(&name3, LoadChunkColor(apFile, &name3Id, flags, DefaultColor(1.0f, 1.0f, 1.0f, 0.0f)));
                 break;
             case '2MAN':
-                NiPointer_NiFloatInterpolator_operator_assign(&name2, LoadChunk_TESFile_u_int_bool_float(apFile, &name2Id, flags, 0.0f));
+                NiPointer_NiFloatInterpolator_operator_assign(&name2, LoadChunk(apFile, &name2Id, flags, 0.0f));
                 break;
             case '1MAN':
-                name1.Set(LoadChunk_TESFile_u_int_bool_float(apFile, &name1Id, flags, 0.0f));
+                name1.Set(LoadChunk(apFile, &name1Id, flags, 0.0f));
                 break;
             case '6MAN':
-                name6.Set(LoadChunk_TESFile_u_int_bool_float(apFile, &name6Id, flags, 0.0f));
+                name6.Set(LoadChunk(apFile, &name6Id, flags, 0.0f));
                 break;
             case 'DNBO':
                 LoadBounds(apFile);
@@ -460,7 +460,7 @@ bool TESImageSpaceModifier::Load(TESFile* apFile)
                     AutoMemContext context(MEM_CONTEXT_FORMS, false, 0, 0);
                     ScrapBuffer buffer(apFile->chunkSize, 8);
                     char* text = buffer.data;
-                    TESFile_GetChunkData_void_u_int(apFile, text, apFile->chunkSize);
+                    TESFile_GetChunkData_uint(apFile, text, apFile->chunkSize);
                     SetFormEditorID(text);
                 }
                 break;
@@ -468,31 +468,31 @@ bool TESImageSpaceModifier::Load(TESFile* apFile)
                 TESForm_LoadVMData(this, apFile);
                 break;
             case 'MAND':
-                TESFile_GetChunkData_void_u_int(apFile, &flags, 0xfc);
+                TESFile_GetChunkData_uint(apFile, &flags, 0xfc);
                 break;
             case 'MANR':
-                r.Set(LoadChunk_TESFile_u_int_bool_float(apFile, &rId, flags, 0.0f));
+                r.Set(LoadChunk(apFile, &rId, flags, 0.0f));
                 break;
             case 'MANV':
-                NiPointer_NiFloatInterpolator_operator_assign(&v, LoadChunk_TESFile_u_int_bool_float(apFile, &vId, flags, 0.0f));
+                NiPointer_NiFloatInterpolator_operator_assign(&v, LoadChunk(apFile, &vId, flags, 0.0f));
                 break;
             case 'MANS':
-                NiPointer_NiFloatInterpolator_operator_assign(&s, LoadChunk_TESFile_u_int_bool_float(apFile, &sId, flags, 0.0f));
+                NiPointer_NiFloatInterpolator_operator_assign(&s, LoadChunk(apFile, &sId, flags, 0.0f));
                 break;
             case 'MANU':
-                NiPointer_NiFloatInterpolator_operator_assign(&u, LoadChunk_TESFile_u_int_bool_float(apFile, &uId, flags, 0.0f));
+                NiPointer_NiFloatInterpolator_operator_assign(&u, LoadChunk(apFile, &uId, flags, 0.0f));
                 break;
             case 'MANT':
-                NiPointer_NiColorInterpolator_operator_assign(&tint, LoadChunkColor_TESFile_u_int_bool_NiColorA(apFile, &tintId, flags, DefaultColor(1.0f, 1.0f, 1.0f, 0.0f)));
+                NiPointer_NiColorInterpolator_operator_assign(&tint, LoadChunkColor(apFile, &tintId, flags, DefaultColor(1.0f, 1.0f, 1.0f, 0.0f)));
                 break;
             case 'MANW':
-                NiPointer_NiFloatInterpolator_operator_assign(&w, LoadChunk_TESFile_u_int_bool_float(apFile, &wId, flags, 0.0f));
+                NiPointer_NiFloatInterpolator_operator_assign(&w, LoadChunk(apFile, &wId, flags, 0.0f));
                 break;
             case 'MANX':
-                NiPointer_NiFloatInterpolator_operator_assign(&x, LoadChunk_TESFile_u_int_bool_float(apFile, &xId, flags, 0.0f));
+                NiPointer_NiFloatInterpolator_operator_assign(&x, LoadChunk(apFile, &xId, flags, 0.0f));
                 break;
             case 'MANY':
-                NiPointer_NiFloatInterpolator_operator_assign(&y, LoadChunk_TESFile_u_int_bool_float(apFile, &yId, flags, 0.0f));
+                NiPointer_NiFloatInterpolator_operator_assign(&y, LoadChunk(apFile, &yId, flags, 0.0f));
                 break;
             case 'NRTP':
                 LoadPattern(apFile);
@@ -501,7 +501,7 @@ bool TESImageSpaceModifier::Load(TESFile* apFile)
                 if ((uint32_t)(chunk - 0x44414900) <= 0xff) {
                     int32_t slot = chunk & 0x3f;
                     int32_t layer = (chunk >> 6) & 3;
-                    slots[slot][layer].Set(LoadChunk_TESFile_u_int_bool_float(apFile, &slotIds[slot][layer], flags, TESImageSpaceModifier_fOpDefault[layer]));
+                    slots[slot][layer].Set(LoadChunk(apFile, &slotIds[slot][layer], flags, TESImageSpaceModifier_fOpDefault[layer]));
                 }
                 break;
             case 'ETBO':
@@ -535,21 +535,21 @@ namespace ns_ConcreteObjectFormFactory_TESImageSpaceModifier_93_60_6_ctor {
 class TESImageSpaceModifier;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_14039bb70 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_14039bb70(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_14039bb70();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_14039bb70* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_14039bb70 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_14039bb70(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 

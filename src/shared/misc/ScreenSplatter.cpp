@@ -1,10 +1,61 @@
 // Functions of shared/misc/ScreenSplatter in the original source (src: PDB 1.10.155).
+#define NIREFOBJECTDECREF_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
+#include "NiPoint3.h"
+#include "NiRefObject.h"
 #include <intrin.h>
+#include <xmmintrin.h>
 #include "BSTArray.h"
 #include <type_traits>
 #include <stdint.h>
 #include <stdlib.h>
+
+// @f4 0x1401e4ab0
+namespace ns_BSSplatterExtraData_InitSDM {
+// The engine's fixed string.  src: RTTI (BSFixedString)
+class BSFixedString {
+public:
+    BSFixedString(const char* pString);
+    ~BSFixedString();
+    void* m_pData;   // +0x00
+};
+
+// The global fixed string.  src: data in the executable
+extern "C" BSFixedString BSSplatterExtraData_sTag;
+
+// The new string contents.  src: data in the executable
+extern "C" char str_SPD[];
+
+// Swaps the two fixed strings.  src: traced callee
+extern "C" void BSFixedString_operator_assign_2(BSFixedString* pFirst, BSFixedString* pSecond);
+
+// Replaces the global fixed string with a new one.  src: reasoned name
+//
+// Taking the address of the temporary uses the constructor's return value
+// (`mov rdx,rax`), which is what the game does.
+void BSSplatterExtraData_InitSDM()
+{
+    BSFixedString_operator_assign_2(&BSSplatterExtraData_sTag, &BSFixedString(str_SPD));
+}
+}   // namespace ns_BSSplatterExtraData_InitSDM
+
+// @f4 0x1401e4ee0
+namespace ns_ScreenSplatter_Clear {
+extern int ScreenSplatter_uiCount;
+extern unsigned char ScreenSplatter_bEnabled;
+extern void* ScreenSplatter_spRoot;
+void NiNode_DetachAllChildren(void*);
+
+void ScreenSplatter_Clear()
+{
+    if (ScreenSplatter_bEnabled != 0)
+    {
+        NiNode_DetachAllChildren(ScreenSplatter_spRoot);
+        ScreenSplatter_uiCount = 0;
+    }
+}
+}   // namespace ns_ScreenSplatter_Clear
 
 // @f4 0x1401e51c0
 namespace ns_ScreenSplatter_Shutdown {
@@ -65,20 +116,20 @@ void ScreenSplatter::Shutdown()
 }   // namespace ns_ScreenSplatter_Shutdown
 
 // @f4 0x1401e6170
-namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_ctor_u_int_u_int {
+namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_ctor_uint {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);  // BSTArrayHeapAllocator constructor
 void BSTArrayBase_ctor(BSTArrayBase* a_base);  // BSTArrayBase constructor
 bool BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_capacity, uint32_t a_itemSize);  // initial reserve
 
 struct ShortArray
 {
-	ShortArray* BSTArray_unsigned_short_BSTArrayHeapAllocator_ctor_u_int_u_int(uint32_t a_capacity, uint32_t a_size);
+	ShortArray* BSTArray_unsigned_short_BSTArrayHeapAllocator_ctor_uint(uint32_t a_capacity, uint32_t a_size);
 
 	BSTArrayHeapAllocator allocator;  // 00
 	BSTArrayBase          base;       // 10
 };
 
-ShortArray* ShortArray::BSTArray_unsigned_short_BSTArrayHeapAllocator_ctor_u_int_u_int(uint32_t a_capacity, uint32_t a_size)
+ShortArray* ShortArray::BSTArray_unsigned_short_BSTArrayHeapAllocator_ctor_uint(uint32_t a_capacity, uint32_t a_size)
 {
 	BSTArrayHeapAllocator_ctor(&allocator);
 	BSTArrayBase_ctor(&base);
@@ -88,7 +139,7 @@ ShortArray* ShortArray::BSTArray_unsigned_short_BSTArrayHeapAllocator_ctor_u_int
 		base.size = a_size;
 	return this;
 }
-}   // namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_ctor_u_int_u_int
+}   // namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_ctor_uint
 
 // @f4 0x1401e6250
 namespace ns_BSSplatterExtraData_ctor {
@@ -148,7 +199,7 @@ struct TextureReleaseQueue
     std::aligned_storage<24, 8>::type queueState;
 };
 
-extern "C" void BSResource_EntryQueue_Push_ModelLoader_5(TextureReleaseQueue* queue, BSResource::EntryBase* entry);
+extern "C" void BSResource_EntryQueue_Push_NiTexture(TextureReleaseQueue* queue, BSResource::EntryBase* entry);
 
 // src: reasoned names for the texture database state and its deferred release ring.
 struct TextureEntryDB
@@ -162,12 +213,12 @@ struct TextureEntryDB
         if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(entry))
         {
             const unsigned int previousIndex = releaseQueueIndex + 63u;
-            BSResource_EntryQueue_Push_ModelLoader_5(&releaseQueues[static_cast<size_t>(previousIndex) & 63u], entry);
+            BSResource_EntryQueue_Push_NiTexture(&releaseQueues[static_cast<size_t>(previousIndex) & 63u], entry);
         }
     }
 };
 
-extern "C" TextureEntryDB* BSTSingletonSDMBase_pinstanceS_23;
+extern "C" TextureEntryDB* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 // src: the resource handle type recorded for Handles in the constructor's class layout.
 class TextureHandle
@@ -182,7 +233,7 @@ public:
             BSResource::EntryBase* previous = entry;
             entry = replacement;
             if (previous)
-                BSTSingletonSDMBase_pinstanceS_23->Release(previous);
+                BSTSingletonSDMBase_pinstanceS_BSTextureDB->Release(previous);
         }
         return *this;
     }
@@ -298,7 +349,7 @@ NiExtraData* BSSplatterExtraData_scalar_deleting_dtor(NiExtraData* data, uint32_
 
 // @f4 0x1401e6540
 namespace ns_ScreenSplatterTextureManager_Begin {
-uint64_t BSTextureDB_Request_BSTextureDB(uint64_t, uint64_t, uint8_t, uint32_t, uint32_t, uint32_t, uint8_t, uint8_t, uint8_t);
+uint64_t BSTextureDB_Request_char(uint64_t, uint64_t, uint8_t, uint32_t, uint32_t, uint32_t, uint8_t, uint8_t, uint8_t);
 
 extern uint64_t sBloodSplatterAlpha01OPTFilename_uValue_str;
 extern uint64_t sBloodSplatterColor01OPTFilename_uValue_str;
@@ -307,11 +358,11 @@ extern uint64_t sBloodSplatterFlare01Filename_uValue_str;
 uint64_t ScreenSplatterTextureManager_Begin(uint64_t arg1)
 {
     const uint64_t value1 = sBloodSplatterAlpha01OPTFilename_uValue_str;
-    BSTextureDB_Request_BSTextureDB(value1, arg1 + 0x8, 1, 0, 0, 0, 0, 0, 1);
+    BSTextureDB_Request_char(value1, arg1 + 0x8, 1, 0, 0, 0, 0, 0, 1);
     const uint64_t value3 = sBloodSplatterColor01OPTFilename_uValue_str;
-    BSTextureDB_Request_BSTextureDB(value3, arg1, 1, 0, 0, 0, static_cast<uint8_t>(0), static_cast<uint8_t>(0), 1);
+    BSTextureDB_Request_char(value3, arg1, 1, 0, 0, 0, static_cast<uint8_t>(0), static_cast<uint8_t>(0), 1);
     const uint64_t value5 = sBloodSplatterFlare01Filename_uValue_str;
-    const uint64_t callResult3 = BSTextureDB_Request_BSTextureDB(value5, arg1 + 0x10, 1, 0, 0, 0, static_cast<uint8_t>(0), static_cast<uint8_t>(0), 1);
+    const uint64_t callResult3 = BSTextureDB_Request_char(value5, arg1 + 0x10, 1, 0, 0, 0, static_cast<uint8_t>(0), static_cast<uint8_t>(0), 1);
     return callResult3;
 }
 }   // namespace ns_ScreenSplatterTextureManager_Begin
@@ -443,13 +494,13 @@ extern "C" {
     // Register a cleanup callback to run at process exit.
     int __cdecl atexit_atonexit(void (__cdecl* cleanup)());
     // src: PDB 1.10.155 `dynamic atexit destructor for 'instance'`
-    void __cdecl atexit_BSTSingletonImplicit_instance_ScreenSplatter();
+    void __cdecl atexit_BSTSingletonImplicit_instance_ScreenSplatterTextureManager();
     __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 }
 
 // Thread-safe initialization state of the function-local static.
 extern "C" volatile long BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance_initBarrier;                  // init barrier: 0 idle, 1 initializing, 2 ready
-extern "C" int BSTSingletonImplicit_local_static_guard_8;                            // local static guard
+extern "C" int BSTSingletonImplicit_local_static_guard_ScreenSplatterTextureManager;                            // local static guard
 extern "C" ScreenSplatterTextureManager BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance_instance;   // the singleton instance
 
 // src: PDB 1.10.155 BSTSingletonImplicit<ScreenSplatterTextureManager>::QInstance
@@ -470,12 +521,12 @@ extern "C" ScreenSplatterTextureManager* BSTSingletonImplicit_ScreenSplatterText
         }
     }
 
-    int guard = BSTSingletonImplicit_local_static_guard_8;
+    int guard = BSTSingletonImplicit_local_static_guard_ScreenSplatterTextureManager;
     if ((guard & 1) == 0)
     {
-        BSTSingletonImplicit_local_static_guard_8 = guard | 1;
+        BSTSingletonImplicit_local_static_guard_ScreenSplatterTextureManager = guard | 1;
         ScreenSplatterTextureManager_ctor(&BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance_instance);
-        atexit_atonexit(atexit_BSTSingletonImplicit_instance_ScreenSplatter);
+        atexit_atonexit(atexit_BSTSingletonImplicit_instance_ScreenSplatterTextureManager);
     }
 
     ScreenSplatterTextureManager* instance = &BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance_instance;
@@ -521,9 +572,9 @@ public:
 
 extern "C" {
     bool __fastcall BSResource_EntryDBBaseUtil_ReleaseEntryAction(TextureEntry* pEntry);
-    void __fastcall BSResource_EntryQueue_Push_ModelLoader_5(ReleaseBucket* pBucket, TextureEntry* pEntry);
+    void __fastcall BSResource_EntryQueue_Push_NiTexture(ReleaseBucket* pBucket, TextureEntry* pEntry);
 }
-extern "C" TextureEntryDB* BSTSingletonSDMBase_pinstanceS_23;
+extern "C" TextureEntryDB* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 void ScreenSplatterTextureManager::ReleaseAll() {
     TextureHandle* pHandle = Handles;
@@ -531,11 +582,11 @@ void ScreenSplatterTextureManager::ReleaseAll() {
         TextureEntry* pEntry = pHandle->pEntry;
         if (pEntry != nullptr) {
             pHandle->pEntry = nullptr;
-            TextureEntryDB* pDB = BSTSingletonSDMBase_pinstanceS_23;
+            TextureEntryDB* pDB = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
             if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(pEntry)) {
                 uint32_t idx = pDB->ReleaseQueue.uiStep + 0x3f;
                 idx &= 0x3f;
-                BSResource_EntryQueue_Push_ModelLoader_5(&pDB->ReleaseQueue.Buckets[idx], pEntry);
+                BSResource_EntryQueue_Push_NiTexture(&pDB->ReleaseQueue.Buckets[idx], pEntry);
             }
         }
         ++pHandle;
@@ -589,7 +640,7 @@ void RegisterType_BSSplatterExtraData()
 
 // @f4 0x1429b38a0
 namespace ns_init_BSSplatterExtraData_sTag {
-void BSFixedString_ctor_void(void* object);
+void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
 void atexit_BSSplatterExtraData_sTag();
 extern uint64_t BSSplatterExtraData_sTag;
@@ -597,7 +648,7 @@ extern uint64_t BSSplatterExtraData_sTag;
 // Runs the setup routine on the static object, then hands the completion
 // callback to the registrar.
 void init_BSSplatterExtraData_sTag() {
-    BSFixedString_ctor_void(&BSSplatterExtraData_sTag);
+    BSFixedString_ctor(&BSSplatterExtraData_sTag);
     atexit_atonexit(atexit_BSSplatterExtraData_sTag);
 }
 }   // namespace ns_init_BSSplatterExtraData_sTag
@@ -648,6 +699,22 @@ void BSFixedString_dtor(void *object);
 
 void atexit_BSSplatterExtraData_sTag() { BSFixedString_dtor(&BSSplatterExtraData_sTag); }
 }   // namespace ns_atexit_BSSplatterExtraData_sTag
+
+// @f4 0x142b5b2b0
+#pragma push_macro("NIREFOBJECTDECREF_SPECIAL_MEMBERS")
+namespace ns_atexit_ScreenSplatter_spCamera {
+#define NIREFOBJECTDECREF_SPECIAL_MEMBERS
+
+extern NiRefObject* ScreenSplatter_spCamera;
+
+// Exit-time destructor of the global counted pointer: gives back the reference it holds.
+void atexit_ScreenSplatter_spCamera()
+{
+    if (ScreenSplatter_spCamera)
+        ScreenSplatter_spCamera->DecRefCount();
+}
+}   // namespace ns_atexit_ScreenSplatter_spCamera
+#pragma pop_macro("NIREFOBJECTDECREF_SPECIAL_MEMBERS")
 
 // @f4 0x142b5b2d0
 namespace ns_atexit_ScreenSplatter_spRoot {

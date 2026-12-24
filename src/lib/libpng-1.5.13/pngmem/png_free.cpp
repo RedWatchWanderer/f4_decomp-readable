@@ -12,7 +12,7 @@ struct B_ { char pad0[0x10]; };
 extern "C" { void free_2(B_*); }
 
 // src: PC_PDB_2019 0x1424796f0
-void png_free_2(A_* apA, B_* apB) {
+void png_free(A_* apA, B_* apB) {
     if (apA == 0) {
         return;
     }

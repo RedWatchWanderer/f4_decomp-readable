@@ -80,7 +80,7 @@ struct HavokTypeInfo
 };
 
 extern HavokTypeInfo hkaPredictiveCompressedAnimationTypeInfo;
-void finishLoadedObjecthkaPredictiveCompressedAnimation_hkaPredictiveCompressedAnimationReflecti(void* object, int finishing);
+void finishLoadedObjecthkaPredictiveCompressedAnimation(void* object, int finishing);
 void cleanupLoadedObjecthkaPredictiveCompressedAnimation(void* object);
 const void* getVtablehkaPredictiveCompressedAnimation();
 
@@ -89,7 +89,7 @@ void init_hkaPredictiveCompressedAnimationTypeInfo()
     const void* animationVtable = getVtablehkaPredictiveCompressedAnimation();
     hkaPredictiveCompressedAnimationTypeInfo.name = "hkaPredictiveCompressedAnimation";
     hkaPredictiveCompressedAnimationTypeInfo.scopedName = "!hkaPredictiveCompressedAnimation";
-    hkaPredictiveCompressedAnimationTypeInfo.finish = finishLoadedObjecthkaPredictiveCompressedAnimation_hkaPredictiveCompressedAnimationReflecti;
+    hkaPredictiveCompressedAnimationTypeInfo.finish = finishLoadedObjecthkaPredictiveCompressedAnimation;
     hkaPredictiveCompressedAnimationTypeInfo.cleanup = cleanupLoadedObjecthkaPredictiveCompressedAnimation;
     hkaPredictiveCompressedAnimationTypeInfo.vtable = animationVtable;
     hkaPredictiveCompressedAnimationTypeInfo.objectSize = 0xc0;

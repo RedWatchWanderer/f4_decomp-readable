@@ -9,7 +9,7 @@
 #include <intrin.h>
 
 // @f4 0x140779f40
-namespace ns_PathingLockData_CanTraverse_PathingLockData_3 {
+namespace ns_PathingLockData_CanTraverse_bool {
 class TESActorBase;
 class Actor;
 class PlayerCharacter;
@@ -218,7 +218,7 @@ bool PathingLockData::CanTraverse(const BSTSmartPointer<BSPathingDoor>& aspDoor,
     }
     return bresult;
 }
-}   // namespace ns_PathingLockData_CanTraverse_PathingLockData_3
+}   // namespace ns_PathingLockData_CanTraverse_bool
 
 // @f4 0x14077a150
 namespace ns_PathingLockData_Write {

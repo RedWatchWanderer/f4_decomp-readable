@@ -16,11 +16,11 @@ void NiPoint3_SDMInit()
 // @f4 0x141bc5550
 namespace ns_NiPoint3_SDMShutdown {
 extern void* NiPoint3_ms_pSqrtTable;
-void NiFree_void(void*);
+void NiFree_NiMemoryDefines(void*);
 
 void NiPoint3_SDMShutdown()
 {
-    NiFree_void(NiPoint3_ms_pSqrtTable);
+    NiFree_NiMemoryDefines(NiPoint3_ms_pSqrtTable);
     NiPoint3_ms_pSqrtTable = 0;
 }
 }   // namespace ns_NiPoint3_SDMShutdown

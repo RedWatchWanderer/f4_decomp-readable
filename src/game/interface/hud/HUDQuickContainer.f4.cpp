@@ -409,9 +409,9 @@ private:
 };
 
 class InventoryItemDisplayData;
-class _SmallArr_140a8c770 {
+class SmallArr {
 public:
-    ~_SmallArr_140a8c770() { Clear(); }
+    ~SmallArr() { Clear(); }
     void Clear();
 private:
     unsigned int capacity;
@@ -421,7 +421,7 @@ private:
 
 // src: reasoned layout of the quick-container snapshot
 struct QuickContainerStateData {
-    _SmallArr_140a8c770 items;
+    SmallArr items;
     unsigned int itemListState[2];
     BSFixedStringCS activateButtonText;
     BSFixedString containerName;
@@ -682,7 +682,7 @@ void HUDQuickContainer::SetColor() {
 }   // namespace ns_HUDQuickContainer_SetColor
 
 // @f4 0x140a8b020
-namespace ns_BSTArray_Add_Scaleform_GFx_Value {
+namespace ns_BSTArray_Add_BSGFxObject {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<280> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -786,14 +786,14 @@ struct Unknown_Array {
         return items;
     }
 
-    uint32_t BSTArray_Add_Scaleform_GFx_Value(Scaleform::GFx::Value aP0);
+    uint32_t BSTArray_Add_BSGFxObject(Scaleform::GFx::Value aP0);
 
     Unknown_Allocator allocator;
     BSTArrayBase base;
 };
 
 // Appends an object built on the value; returns its index, or -1 when there is no room.  src: PC_PDB_2019 0x140a8b020
-uint32_t Unknown_Array::BSTArray_Add_Scaleform_GFx_Value(Scaleform::GFx::Value aP0)
+uint32_t Unknown_Array::BSTArray_Add_BSGFxObject(Scaleform::GFx::Value aP0)
 {
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280_vftable;
@@ -806,7 +806,7 @@ uint32_t Unknown_Array::BSTArray_Add_Scaleform_GFx_Value(Scaleform::GFx::Value a
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_Scaleform_GFx_Value
+}   // namespace ns_BSTArray_Add_BSGFxObject
 
 // @f4 0x140a8b700
 namespace ns_BSGFxObject_InvokeT_int {
@@ -888,7 +888,7 @@ void BSGFxObject::InvokeT(const char* name, int32_t arg)
 }   // namespace ns_BSGFxObject_InvokeT_int
 
 // @f4 0x140a8c2a0
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDQuickContainer {
+namespace ns_BSTGlobalEvent_EventSource_ctor_ControlsRemappedEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -913,7 +913,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ControlsRemappedEvent> >* BSTSingletonSDMBase_pinstanceS_220;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ControlsRemappedEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -955,17 +955,17 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_220 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ControlsRemappedEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ControlsRemappedEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<ControlsRemappedEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDQuickContainer
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_ControlsRemappedEvent
 
 // @f4 0x140a8c350
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDQuickContainer_2 {
+namespace ns_BSTGlobalEvent_EventSource_ctor_QuickContainerStateEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -990,7 +990,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateEvent> >* BSTSingletonSDMBase_pinstanceS_217;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1032,14 +1032,14 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_217 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDQuickContainer_2
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_QuickContainerStateEvent
 
 // @f4 0x140a8c400
 namespace ns_BSTGlobalEvent_EventSource_ControlsRemappedEvent_ctor {
@@ -1066,7 +1066,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<ControlsRemappedEvent>* BSTSingletonSDMBase_pinstanceS_219;
+extern BSTGlobalEvent::EventSource<ControlsRemappedEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1108,7 +1108,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_219 = static_cast<BSTGlobalEvent::EventSource<ControlsRemappedEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent = static_cast<BSTGlobalEvent::EventSource<ControlsRemappedEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -1142,7 +1142,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<QuickContainerStateEvent>* BSTSingletonSDMBase_pinstanceS_218;
+extern BSTGlobalEvent::EventSource<QuickContainerStateEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1184,7 +1184,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_218 = static_cast<BSTGlobalEvent::EventSource<QuickContainerStateEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent = static_cast<BSTGlobalEvent::EventSource<QuickContainerStateEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -1275,13 +1275,13 @@ struct GlobalEventSource
 	uint64_t unk10;
 };
 
-extern GlobalEventSource* BSTSingletonSDMBase_pinstanceS_218;
+extern GlobalEventSource* BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent;
 
 template <class T>
 BSTValueEventSink<T>::~BSTValueEventSink()
 {
-	if (BSTSingletonSDMBase_pinstanceS_218)
-		BSTEventSource_QuickContainerStateEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_218->unk10, this);
+	if (BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent)
+		BSTEventSource_QuickContainerStateEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent->unk10, this);
 }
 
 template class BSTValueEventSink<QuickContainerStateEvent>;

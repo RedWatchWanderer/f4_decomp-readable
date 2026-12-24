@@ -4,7 +4,7 @@
 
 // @f4 0x141c73f40
 namespace ns_NiPSysInitialRotAngleCtlr_CreateClone {
-extern __declspec(thread) uint32_t etMemContextS_2; // per-thread memory context id
+extern __declspec(thread) uint32_t etMemContextS; // per-thread memory context id
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 extern void MemoryManager_UpdateInitState(void* pool, int* initFlag) throw();
@@ -14,14 +14,14 @@ extern const void* const NiPSysInitialRotAngleCtlr_vftable[];
 
 // Sets the thread's current memory context for the lifetime of the scope.
 struct ScopedMemoryContext {
-    ScopedMemoryContext(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() { etMemContextS_2 = saved; }
+    ScopedMemoryContext(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() { etMemContextS = saved; }
     uint32_t saved;
 };
 
 class NiCloningProcess;
 class NiPSysInitialRotAngleCtlr;
-extern void NiPSysModifierFloatCtlr_ctor_void(NiPSysInitialRotAngleCtlr* controller) throw();
+extern void NiPSysModifierFloatCtlr_ctor(NiPSysInitialRotAngleCtlr* controller) throw();
 extern void NiPSysModifierFloatCtlr_CopyMembers(NiPSysInitialRotAngleCtlr* source, NiPSysInitialRotAngleCtlr* clone, NiCloningProcess& cloning) throw();
 
 // src: RTTI NiPSysInitialRotAngleCtlr
@@ -41,7 +41,7 @@ public:
     }
     NiPSysInitialRotAngleCtlr()
     {
-        NiPSysModifierFloatCtlr_ctor_void(this);
+        NiPSysModifierFloatCtlr_ctor(this);
         vtable = NiPSysInitialRotAngleCtlr_vftable;
     }
     NiPSysInitialRotAngleCtlr* CreateClone(NiCloningProcess& cloning);
@@ -130,18 +130,18 @@ DispatchObject* NiPSysInitialRotAngleCtlr_ctor_char(DispatchObject* self)
 }   // namespace ns_NiPSysInitialRotAngleCtlr_ctor_char
 
 // @f4 0x141c74150
-namespace ns_NiPSysInitialRotAngleCtlr_ctor_void {
+namespace ns_NiPSysInitialRotAngleCtlr_ctor {
 struct DispatchObject { const void* dispatch; };
 extern const char NiPSysInitialRotAngleCtlr_vftable[];
-void NiPSysModifierFloatCtlr_ctor_void(DispatchObject* self);
+void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 
-DispatchObject* NiPSysInitialRotAngleCtlr_ctor_void(DispatchObject* self)
+DispatchObject* NiPSysInitialRotAngleCtlr_ctor(DispatchObject* self)
 {
-    NiPSysModifierFloatCtlr_ctor_void(self);
+    NiPSysModifierFloatCtlr_ctor(self);
     self->dispatch = NiPSysInitialRotAngleCtlr_vftable;
     return self;
 }
-}   // namespace ns_NiPSysInitialRotAngleCtlr_ctor_void
+}   // namespace ns_NiPSysInitialRotAngleCtlr_ctor
 
 // @f4 0x141c74180
 namespace ns_NiPSysInitialRotAngleCtlr_InterpTargetIsCorrectType {

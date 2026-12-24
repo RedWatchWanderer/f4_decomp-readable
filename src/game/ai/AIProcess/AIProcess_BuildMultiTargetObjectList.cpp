@@ -210,7 +210,7 @@ BSContainer::ForEachResult TESContainer_ForEachContainerObject_lambda_d139ecb7(T
 
 extern const float real_7f7fffff;
 extern SettingT<GameSettingCollection> fAIAcquireObjectDistance; // src: PC_PDB_2019 0x14371a8f0
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;   // TESDataHandler::pinstanceS
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // TESDataHandler::pinstanceS
 
 // src: PC_PDB_2019 0x140e2d300
 void AIProcess_BuildMultiTargetObjectList(AIProcess* process, Actor* apActor, TESObjectREFR* pref, PACKAGE_OBJECT_TYPE eType)
@@ -289,13 +289,13 @@ void AIProcess_BuildMultiTargetObjectList(AIProcess* process, Actor* apActor, TE
                 facquireDist = real_7f7fffff;
             else
                 facquireDist = fAIAcquireObjectDistance.uValue.f;
-            BSTSingletonSDMBase_pinstanceS_17->EnumReferencesCloseToPoint(pCell, pointB, facquireDist, pointB, facquireDist, AIProcessPriv::EvaluateReferenceforAcquire, (__int64)&results);
+            BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(pCell, pointB, facquireDist, pointB, facquireDist, AIProcessPriv::EvaluateReferenceforAcquire, (__int64)&results);
         }
         else
         {
             if (process->CurrentPackage.pPackage == nullptr || !process->CurrentPackage.pPackage->GetAcquireRadius(apActor, facquireDist))
                 facquireDist = fAIAcquireObjectDistance.uValue.f;
-            BSTSingletonSDMBase_pinstanceS_17->EnumReferencesCloseToPoint(pParentCell, pointB, facquireDist, aPoint2, facquireDist, AIProcessPriv::EvaluateReferenceforAcquire, (__int64)&results);
+            BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(pParentCell, pointB, facquireDist, aPoint2, facquireDist, AIProcessPriv::EvaluateReferenceforAcquire, (__int64)&results);
         }
         if (process->pHigh != nullptr || process->pMiddleHigh != nullptr)
             AIProcess_EvaluateOrderAcquireList_High(process, results);

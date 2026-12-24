@@ -8,7 +8,7 @@
 #include <emmintrin.h>
 
 // @f4 0x141946f00
-namespace ns_hkcdConvexPenetrationUtil_getPointForSimplex_hkcdConvexPenetrationUtil {
+namespace ns_hkcdConvexPenetrationUtil_getPointForSimplex {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 struct hkVector4f
@@ -46,7 +46,7 @@ namespace hkcdWingedEdge
     };
 }
 
-void hkcdConvexPenetrationUtil_getPointForSimplex_hkcdConvexPenetrationUtil(hkcdConvexPenetrationUtil* object, const hkVector4f& point,
+void hkcdConvexPenetrationUtil_getPointForSimplex(hkcdConvexPenetrationUtil* object, const hkVector4f& point,
                    hkcdWingedEdge::Vertex* vertex)
 {
     hkVector4f firstPoint;
@@ -61,7 +61,7 @@ void hkcdConvexPenetrationUtil_getPointForSimplex_hkcdConvexPenetrationUtil(hkcd
         _mm_unpackhi_ps(firstPoint.unknown000, secondPoint.unknown000),
         0xc4);
 }
-}   // namespace ns_hkcdConvexPenetrationUtil_getPointForSimplex_hkcdConvexPenetrationUtil
+}   // namespace ns_hkcdConvexPenetrationUtil_getPointForSimplex
 
 // @f4 0x141946f80
 namespace ns_hkcdConvexPenetrationUtil_findBestProjection {

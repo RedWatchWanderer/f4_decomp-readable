@@ -276,7 +276,7 @@ struct QueryContext {
   void findMultipleCells(const QueryPoint *, QueryCell *, int);
 };
 extern bool Umbra_KDTraversal_MultiPointTraverse_next(PointQuery *, TreeNode &, unsigned &);
-extern void Umbra_QueryContext_mapTile_Umbra_MappedTile_int(QueryContext *, TileLocation *, int);
+extern void Umbra_QueryContext_mapTile_MappedTile(QueryContext *, TileLocation *, int);
 extern int Umbra_KDTree_rank(const TreeData *, int);
 extern int Umbra_ImpTile_getCellIndex(const TileHeader *, int, const QueryPoint *);
 
@@ -295,7 +295,7 @@ void QueryContext::findMultipleCells(const QueryPoint *points, QueryCell *locati
   while (Umbra_KDTraversal_MultiPointTraverse_next(&outer, slot, slotMask)) {
     TileLocation found;
     found.tile = 0;
-    Umbra_QueryContext_mapTile_Umbra_MappedTile_int(this, &found, slot.index);
+    Umbra_QueryContext_mapTile_MappedTile(this, &found, slot.index);
     const TileHeader *tile = found.tile;
     DataArray tileSplits(tile, tile->splitOffset, 4, static_cast<int>(tile->splitCount));
     const unsigned *tileWords = getTreeWords(tile);

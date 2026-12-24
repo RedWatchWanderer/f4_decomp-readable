@@ -618,7 +618,7 @@ extern "C" const char* sNoAmmo_uValue_str;
 // A HUD message string pointer stored in a global the map does not name.
 extern "C" const char* sVATSMessageZeroChance_uValue_str;
 // The VATS queue object, a global the map does not name.
-extern "C" VATS* BSTSingletonSDMBase_pinstanceS_57;
+extern "C" VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 
 // src: PC_PDB_2019 0x140bdb7a0 (the same unit's GetCurrentTarget: the target under the heading index, or none)
 // Q14: our body of the same unit's callee, not yet checked at its own address; the caller sees that it keeps no pointer to the target
@@ -817,7 +817,7 @@ void VATSMenuPrivate::VatsMenuObj::QueueAction()
 				rHitData.uiFlags |= 0x3000;
 				rHitData.InitializeHitData(BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>(spCommand));
 			}
-			BSTSingletonSDMBase_pinstanceS_57->QueueAction(*spCommand);
+			BSTSingletonSDMBase_pinstanceS_VATS->QueueAction(*spCommand);
 		}
 		QueuedActions.Add(newActionGroup);
 		RefreshActions(true);

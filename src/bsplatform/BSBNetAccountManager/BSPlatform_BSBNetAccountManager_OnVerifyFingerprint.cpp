@@ -14,7 +14,7 @@ enum BNetError : __int64  // src: PDB 1.10.155
     BNET_ERROR_CLIENT = 0,
 };
 
-void BSPlatform_BSBNetLogger_SubmitResponseForLogging_u_int64_bnet_BNetError_bnet_HttpResponseInfo(__int64, BNetError, const void*);
+void BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(__int64, BNetError, const void*);
 void* BSPlatform_BSBethesdaPlatform_GetRequest(void*, __int64);
 void BSPlatform_BSBethesdaPlatform_DeleteRequest(void*, __int64);
 int BSPlatform_GetBNetResult(BNetError);
@@ -54,7 +54,7 @@ struct AccountManager
 
 void AccountManager::BSPlatform_BSBNetAccountManager_OnVerifyFingerprint(__int64 operationId, bool result, BNetError errorCode, const void* httpResponse)
 {
-    BSPlatform_BSBNetLogger_SubmitResponseForLogging_u_int64_bnet_BNetError_bnet_HttpResponseInfo(operationId, errorCode, httpResponse);
+    BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(operationId, errorCode, httpResponse);
 
     void* request = BSPlatform_BSBethesdaPlatform_GetRequest(this->parent, operationId);
     if (request != nullptr)

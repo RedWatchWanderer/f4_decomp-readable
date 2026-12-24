@@ -41,13 +41,13 @@ struct NiPSysMeshUpdateModifier
     MeshArray meshes;
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void NiPSysModifier_ctor_void(NiPSysMeshUpdateModifier* modifier);
+void NiPSysModifier_ctor(NiPSysMeshUpdateModifier* modifier);
 void NiPSysMeshUpdateModifier_CopyMembers(const NiPSysMeshUpdateModifier* source, NiPSysMeshUpdateModifier* clone,
                    NiCloningProcess& process);
 
@@ -57,18 +57,18 @@ struct AllocationContext
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
 inline NiPSysMeshUpdateModifier* InitializeMeshModifier(NiPSysMeshUpdateModifier* modifier)
 {
-    NiPSysModifier_ctor_void(modifier);
+    NiPSysModifier_ctor(modifier);
     modifier->NiPSysMeshUpdateModifier::NiPSysMeshUpdateModifier();
     return modifier;
 }
@@ -558,7 +558,7 @@ void PostLinkObject(NiPSysMeshUpdateModifier* modifier, NiStream& stream)
 }   // namespace ns_NiPSysMeshUpdateModifier_PostLinkObject
 
 // @f4 0x141c65de0
-namespace ns_NiPSysMeshUpdateModifier_ctor_void {
+namespace ns_NiPSysMeshUpdateModifier_ctor {
 // The modifier's vtable.  src: RTTI (??_7NiPSysMeshUpdateModifier@@6B@)
 extern "C" char NiPSysMeshUpdateModifier_vftable[];
 
@@ -567,7 +567,7 @@ extern "C" char NiPSysMeshUpdateModifier_vftable[];
 extern "C" char NiTObjectArray_NiPointer_NiAVObject_vftable[];
 
 // Constructs the particle-system base modifier.  src: reasoned name
-extern "C" void NiPSysModifier_ctor_void(void* self);
+extern "C" void NiPSysModifier_ctor(void* self);
 
 // A mesh-update modifier with an array of object pointers.  src: reasoned name
 struct NiPSysMeshUpdateModifier {
@@ -582,7 +582,7 @@ struct NiPSysMeshUpdateModifier {
 // Builds a mesh-update modifier.  src: reasoned name
 NiPSysMeshUpdateModifier* BuildMeshUpdateModifier(NiPSysMeshUpdateModifier* self)
 {
-    NiPSysModifier_ctor_void(self);
+    NiPSysModifier_ctor(self);
 
     self->vtable = NiPSysMeshUpdateModifier_vftable;
     self->arraySize = 0;
@@ -592,7 +592,7 @@ NiPSysMeshUpdateModifier* BuildMeshUpdateModifier(NiPSysMeshUpdateModifier* self
 
     return self;
 }
-}   // namespace ns_NiPSysMeshUpdateModifier_ctor_void
+}   // namespace ns_NiPSysMeshUpdateModifier_ctor
 
 // @f4 0x141c65e30
 namespace ns_CreateNS_NiPSysMeshUpdateModifier_Create {
@@ -636,7 +636,7 @@ struct ParticleObjectModifier : ParticleModifier
     ModifierObjectArray targets;
 };
 
-extern const void* const NiTArray_vftable[];
+extern const void* const NiTArray_vftable_NiAVObject_NiTNewInterface[];
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -647,7 +647,7 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned
 
 ParticleObjectModifier* NiPSysMeshUpdateModifier_scalar_deleting_dtor(ParticleObjectModifier* modifier, uint32_t deletionFlags)
 {
-    modifier->targets.vtable = NiTArray_vftable;
+    modifier->targets.vtable = NiTArray_vftable_NiAVObject_NiTNewInterface;
     NiTNewInterface_NiPointer_NiAVObject_Deallocate(modifier->targets.objects);
     NiPSysModifier_dtor(modifier);
     if (deletionFlags & 1)
@@ -690,7 +690,7 @@ struct Object3
 };
 
 
-Object3* NiObject_Clone_void(void*);
+Object3* NiObject_Clone(void*);
 void* NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(Object2*, int, void*);
 
 void NiMeshPSysData_FillPool(Object* apArg1, int apArg2, void* apArg3)
@@ -709,7 +709,7 @@ void NiMeshPSysData_FillPool(Object* apArg1, int apArg2, void* apArg3)
                 Object3* result;
                 do
                 {
-                    result = (Object3*)NiObject_Clone_void(apArg3);
+                    result = (Object3*)NiObject_Clone(apArg3);
                     tmp = result;
                     if (result != 0)
                     {
@@ -775,7 +775,7 @@ void* NiParticlesData_GetRotationAngles(C* self)
 }   // namespace ns_NiParticlesData_GetRotationAngles
 
 // @f4 0x141c65fa0
-namespace ns_NiTArray_GetSize_NiPSysMeshUpdateModifier {
+namespace ns_NiTArray_GetSize_NiTObjectArray {
 struct C {
     long long unk00;
     long long unk08;
@@ -784,14 +784,14 @@ struct C {
     unsigned short unk12;
 };
 
-unsigned short NiTArray_GetSize_NiPSysMeshUpdateModifier(C* self)
+unsigned short NiTArray_GetSize_NiTObjectArray(C* self)
 {
     return self->unk12;
 }
-}   // namespace ns_NiTArray_GetSize_NiPSysMeshUpdateModifier
+}   // namespace ns_NiTArray_GetSize_NiTObjectArray
 
 // @f4 0x141c65fb0
-namespace ns_NiTArray_RemoveEnd_NiPSysMeshUpdateModifier {
+namespace ns_NiTArray_RemoveEnd_NiTNewInterface {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
 class Object
@@ -816,7 +816,7 @@ struct Stack
     uint16_t count;             // 0x14
 };
 
-Ptr* NiTArray_RemoveEnd_NiPSysMeshUpdateModifier(Stack* self, Ptr* out, void* unused1, void* unused2)
+Ptr* NiTArray_RemoveEnd_NiTNewInterface(Stack* self, Ptr* out, void* unused1, void* unused2)
 {
     if (self->size == 0)
     {
@@ -844,7 +844,7 @@ Ptr* NiTArray_RemoveEnd_NiPSysMeshUpdateModifier(Stack* self, Ptr* out, void* un
         top->Destroy();
     return out;
 }
-}   // namespace ns_NiTArray_RemoveEnd_NiPSysMeshUpdateModifier
+}   // namespace ns_NiTArray_RemoveEnd_NiTNewInterface
 
 // @f4 0x142af2c00
 namespace ns_init_NiPSysMeshUpdateModifier_ms_RTTI {

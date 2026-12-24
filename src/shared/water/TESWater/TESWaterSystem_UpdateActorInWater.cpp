@@ -126,12 +126,12 @@ public:
 };
 
 extern const NiPoint2 NiPoint2_ZERO;   // a zero 2D point
-extern const NiPoint3 NiPoint3_ZERO_2;   // a zero 3D point
+extern const NiPoint3 NiPoint3_ZERO;   // a zero 3D point
 
 class WadingWaterData
 {
 public:
-    WadingWaterData() : fDisplaceOffset(NiPoint2_ZERO), fLastDisplaceOffset(NiPoint2_ZERO), fLastPosition(NiPoint3_ZERO_2) {}
+    WadingWaterData() : fDisplaceOffset(NiPoint2_ZERO), fLastDisplaceOffset(NiPoint2_ZERO), fLastPosition(NiPoint3_ZERO) {}
 
     NiPoint2 fDisplaceOffset;       // 0x0
     NiPoint2 fLastDisplaceOffset;   // 0x8

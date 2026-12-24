@@ -193,7 +193,7 @@ TomeCollection::~TomeCollection()
 }   // namespace ns_Umbra_TomeCollection_dtor
 
 // @f4 0x1428a3520
-namespace ns_Umbra_TomeCollection_build {
+namespace ns_Umbra_TomeCollection_build_Vector3 {
 // A 3-component float vector.  src: reasoned name
 struct Vector3 {
     float x;
@@ -204,7 +204,7 @@ struct Vector3 {
 int Umbra_ImpTomeCollection_build(uint64_t a, void* b, void* c, float* values, void* d, uint64_t e);
 
 // Compares two boxes and forwards the segment test with the aligned sizes.  src: reasoned name
-int Umbra_TomeCollection_build(uint64_t size, void* arg2, void* arg3, const Vector3* upper, const Vector3* lower,
+int Umbra_TomeCollection_build_Vector3(uint64_t size, void* arg2, void* arg3, const Vector3* upper, const Vector3* lower,
                   void* arg6, uint64_t otherSize)
 {
     if (size == 0)
@@ -230,10 +230,10 @@ int Umbra_TomeCollection_build(uint64_t size, void* arg2, void* arg3, const Vect
 
     return Umbra_ImpTomeCollection_build(size, arg2, arg3, values, arg6, otherSize);
 }
-}   // namespace ns_Umbra_TomeCollection_build
+}   // namespace ns_Umbra_TomeCollection_build_Vector3
 
 // @f4 0x1428a35e0
-namespace ns_Umbra_TomeCollection_build_Umbra_Tome_int_Umbra_Allocator_Umbra_TomeCollection {
+namespace ns_Umbra_TomeCollection_build {
 struct Bounds {
     float minX, minY, minZ;
     float maxX, maxY, maxZ;
@@ -242,7 +242,7 @@ struct Bounds {
 void Umbra_ImpTomeCollection_build(void* a, void* b, void* c, Bounds* bounds, void* d, void* e);
 
 static void* Al(void* p) { if (!p) return 0; return (void*)(((uintptr_t)p + 7) & ~(uintptr_t)7); }
-void Umbra_TomeCollection_build_Umbra_Tome_int_Umbra_Allocator_Umbra_TomeCollection(void* a, void* b, void* c, void* d, void* e)
+void Umbra_TomeCollection_build(void* a, void* b, void* c, void* d, void* e)
 {
     void* pa = Al(a);
     void* pe = Al(e);
@@ -255,7 +255,7 @@ void Umbra_TomeCollection_build_Umbra_Tome_int_Umbra_Allocator_Umbra_TomeCollect
     bounds.maxZ = -3.402823466e+38f;
     Umbra_ImpTomeCollection_build(pa, b, c, &bounds, d, pe);
 }
-}   // namespace ns_Umbra_TomeCollection_build_Umbra_Tome_int_Umbra_Allocator_Umbra_TomeCollection
+}   // namespace ns_Umbra_TomeCollection_build
 
 // @f4 0x1428a37e0
 namespace ns_Umbra_TomeCollection_deserialize {
@@ -878,7 +878,7 @@ void* Umbra_TomeCollection_getTome(void* handle, uint32_t index)
 }   // namespace ns_Umbra_TomeCollection_getTome
 
 // @f4 0x1428a4f50
-namespace ns_Umbra_TomeCollection_init_Umbra_Allocator {
+namespace ns_Umbra_TomeCollection_init_Allocator {
 extern const void* const Umbra_Allocator_vftable[];
 extern const void* const Umbra_UserCallbackAllocator_vftable[];
 extern const void* const Umbra_SingleBlockAllocator_vftable[];
@@ -988,10 +988,10 @@ void TomeCollection::init(Allocator* allocator)
     new (m_mem) ImpTomeCollection(allocator);
 }
 }
-}   // namespace ns_Umbra_TomeCollection_init_Umbra_Allocator
+}   // namespace ns_Umbra_TomeCollection_init_Allocator
 
 // @f4 0x1428a5010
-namespace ns_Umbra_TomeCollection_init_void_u_int64 {
+namespace ns_Umbra_TomeCollection_init_uint64 {
 extern const void* const Umbra_Allocator_vftable[];
 extern const void* const Umbra_UserCallbackAllocator_vftable[];
 extern const void* const Umbra_SingleBlockAllocator_vftable[];
@@ -1099,4 +1099,4 @@ void TomeCollection::init(void* buffer, size_t size)
     new (m_mem) ImpTomeCollection(buffer, size);
 }
 }
-}   // namespace ns_Umbra_TomeCollection_init_void_u_int64
+}   // namespace ns_Umbra_TomeCollection_init_uint64

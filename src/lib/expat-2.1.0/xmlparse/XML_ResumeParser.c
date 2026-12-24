@@ -16,11 +16,8 @@ typedef unsigned char XML_Bool;
 
 enum XML_Status {
   XML_STATUS_ERROR = 0,
-#define XML_STATUS_ERROR XML_STATUS_ERROR
   XML_STATUS_OK = 1,
-#define XML_STATUS_OK XML_STATUS_OK
   XML_STATUS_SUSPENDED = 2
-#define XML_STATUS_SUSPENDED XML_STATUS_SUSPENDED
 };
 
 enum XML_Error {
@@ -469,8 +466,8 @@ typedef enum XML_Error PTRCALL Processor(XML_Parser parser,
                                          const char *end,
                                          const char **endPtr);
 /* expat declares errorProcessor static (file-local); the game keeps it as a function of its own, so it is declared here without static, because C cannot declare a static function without its body. */
-// errorProcessor (src: expat 2.1.0 xmlparse.c), declared and used through its placeholder errorProcessor_2: the shared symbol map gives the name errorProcessor to another address (0x142355ff0)
-Processor errorProcessor_2;
+// errorProcessor (src: expat 2.1.0 xmlparse.c), declared and used through its placeholder errorProcessor: the shared symbol map gives the name errorProcessor to another address (0x142355ff0)
+Processor errorProcessor;
 
 struct XML_ParserStruct {
   /* The first member must be userData so that the XML_GetUserData
@@ -597,7 +594,7 @@ XML_ResumeParser(XML_Parser parser)
 
   if (errorCode != XML_ERROR_NONE) {
     eventEndPtr = eventPtr;
-    processor = errorProcessor_2;
+    processor = errorProcessor;
     return XML_STATUS_ERROR;
   }
   else {

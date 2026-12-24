@@ -4,7 +4,7 @@
 #include <intrin.h>
 
 // @f4 0x1401e7030
-namespace ns_lambda_b4f61d57_operator_call_TESCalendar {
+namespace ns_TESCalendar_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -17,7 +17,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_TESCalendar(FlagHolder14b5* self, void* unused, void* arg)
+int TESCalendar_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -28,11 +28,11 @@ int lambda_b4f61d57_operator_call_TESCalendar(FlagHolder14b5* self, void* unused
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_TESCalendar
+}   // namespace ns_TESCalendar_lambda_b4f61d57_operator_call
 
 // @f4 0x1401e7090
-namespace ns_lambda_8070c6ed_operator_call_TESCalendar {
-// lambda_8070c6ed_operator_call_TESCalendar: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
+namespace ns_TESCalendar_lambda_8070c6ed_operator_call {
+// TESCalendar_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
 
@@ -51,17 +51,17 @@ struct Callback {
     bool*              result;   // 00
     Checker* checker;  // 08
 
-    uint32_t lambda_8070c6ed_operator_call_TESCalendar(void* a_key, Item* a_item);
+    uint32_t TESCalendar_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::lambda_8070c6ed_operator_call_TESCalendar(void* a_key, Item* a_item)
+uint32_t Callback::TESCalendar_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
         *result &= checker->Unk04(a_item);
     }
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_TESCalendar
+}   // namespace ns_TESCalendar_lambda_8070c6ed_operator_call
 
 // @f4 0x1429b55b0
 namespace ns_init_sTimeSpanSunset {
@@ -71,20 +71,20 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
-extern unsigned char sTimeSpanSunset_TESCalendar[];
+extern unsigned char sTimeSpanSunset[];
 void SettingT_GameSettingCollection_InitCollection();
 void atexit_sTimeSpanSunset();
 int atexit_atonexit(void (*callback)());
 
 // src: string sTimeSpanSunset; registers the game setting and its exit handler.
 int RegisterSTimeSpanSunset() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sTimeSpanSunset_TESCalendar);
-    etMemContextS_2 = previousCategory;
+    SettingT_GameSettingCollection_pCollection->Register(sTimeSpanSunset);
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sTimeSpanSunset);
 }
 }   // namespace ns_init_sTimeSpanSunset
@@ -107,16 +107,16 @@ void SettingT_GameSettingCollection_InitCollection();
 void Setting_dtor(Setting* setting);
 
 extern const unsigned char SettingT_GameSettingCollection_vftable[];  // the setting type's vtable
-extern Setting sTimeSpanSunset_TESCalendar;
+extern Setting sTimeSpanSunset;
 extern SettingCollection* SettingT_GameSettingCollection_pCollection;
 
 // The destructor of a static setting object, written out as the function the compiler generates; its first line is
 // the vtable reset the compiler performs. It then removes the setting from its collection and runs the base destructor.
 void atexit_sTimeSpanSunset()
 {
-    sTimeSpanSunset_TESCalendar.vtable = SettingT_GameSettingCollection_vftable;
+    sTimeSpanSunset.vtable = SettingT_GameSettingCollection_vftable;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Remove(&sTimeSpanSunset_TESCalendar);
-    Setting_dtor(&sTimeSpanSunset_TESCalendar);
+    SettingT_GameSettingCollection_pCollection->Remove(&sTimeSpanSunset);
+    Setting_dtor(&sTimeSpanSunset);
 }
 }   // namespace ns_atexit_sTimeSpanSunset

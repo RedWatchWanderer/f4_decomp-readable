@@ -14,7 +14,7 @@
 #include "BSTArray.h"
 
 // @f4 0x1401ce9f0
-namespace ns_lambda_3763db3e_ctor_GlobalFunc {
+namespace ns_GlobalFunc_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -22,16 +22,16 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor_GlobalFunc(PairB220* self, void* first, void* second)
+PairB220* GlobalFunc_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
 {
     self->first = first;
     self->second = second;
     return self;
 }
-}   // namespace ns_lambda_3763db3e_ctor_GlobalFunc
+}   // namespace ns_GlobalFunc_lambda_3763db3e_ctor
 
 // @f4 0x1401cea10
-namespace ns_lambda_3763db3e_operator_call_GlobalFunc {
+namespace ns_GlobalFunc_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -41,10 +41,10 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_operator_call_GlobalFunc(void **item);
+    bool GlobalFunc_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::lambda_3763db3e_operator_call_GlobalFunc(void **item)
+bool HolderStub::GlobalFunc_lambda_3763db3e_operator_call(void **item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
     void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
@@ -54,7 +54,7 @@ bool HolderStub::lambda_3763db3e_operator_call_GlobalFunc(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_GlobalFunc
+}   // namespace ns_GlobalFunc_lambda_3763db3e_operator_call
 
 // @f4 0x1401cea50
 namespace ns_FillUserNameGlobal {
@@ -177,10 +177,10 @@ struct NiNodeVTable {
 
 extern "C" const char* BSFixedString_QString(BSFixedString* self);  // BSFixedString::QString  src: PDB 1.10.155
 
-extern "C" const char string_71[];  // "Scb"
-extern "C" const char string_72[];  // "FadeNode "
+extern "C" const char str_Scb[];  // "Scb"
+extern "C" const char str_FadeNode[];  // "FadeNode "
 
-extern "C" char RemoveScabbard_NiNode(NiNode* apNode)
+extern "C" char RemoveScabbard(NiNode* apNode)
 {
     NiNode* node = apNode;
     if (node != nullptr)
@@ -196,12 +196,12 @@ extern "C" char RemoveScabbard_NiNode(NiNode* apNode)
             if (name == nullptr)
                 continue;
 
-            if (_stricmp(name, string_71) == 0)
+            if (_stricmp(name, str_Scb) == 0)
             {
                 ((NiNodeVTable*)node->vtable)->DetachChildAt_2(node, i);
                 return true;
             }
-            if (_strnicmp(name, string_72, 9) == 0)
+            if (_strnicmp(name, str_FadeNode, 9) == 0)
             {
                 node = ((NiObjectVTable*)child->vtable)->IsNode_2(child);
                 if (node != nullptr)
@@ -375,7 +375,7 @@ struct Pack {
 void BSVisit_TraverseScenegraphGeometries_lambda_96f0f7dd(Object* object, Pack* pack);
 
 // Runs the worker with a cleared result slot.
-void TintScenegraph_NiAVObject_NiColorA(Object* object, Arg* arg)
+void TintScenegraph(Object* object, Arg* arg)
 {
     void* result = 0;
     Pack pack = { &result, arg };
@@ -385,7 +385,7 @@ void TintScenegraph_NiAVObject_NiColorA(Object* object, Arg* arg)
 
 // @f4 0x1401cedc0
 namespace ns_UnTintScenegraph {
-// UnTintScenegraph_NiAVObject: starts a recursive walk of a scene object's tree (BSVisit_TraverseScenegraphGeometries_lambda_986b3433) with a fresh visitor, and returns
+// UnTintScenegraph: starts a recursive walk of a scene object's tree (BSVisit_TraverseScenegraphGeometries_lambda_986b3433) with a fresh visitor, and returns
 // the walk's answer. The visitor is a private stand-in: it holds no state (its work is inlined in the walk).
 
 struct WalkVisitor
@@ -394,7 +394,7 @@ struct WalkVisitor
 
 int BSVisit_TraverseScenegraphGeometries_lambda_986b3433(void* object, const WalkVisitor& visitor);   // the recursive walk
 
-int UnTintScenegraph_NiAVObject(void* object)
+int UnTintScenegraph(void* object)
 {
     return BSVisit_TraverseScenegraphGeometries_lambda_986b3433(object, WalkVisitor());
 }
@@ -439,7 +439,7 @@ struct SearchQuery
 void GetCollisionObjectIndex();
 void bhkWorld_DoObjectRec(void* world, SearchQuery* query, void (*callback)());
 
-int32_t GetCollisionObjectIndexInSceneGraph_NiAVObject_bhkNPCollisionObject_bool_bool_bool(void* world, void* target, bool flag0, bool flag1, bool flag2)
+int32_t GetCollisionObjectIndexInSceneGraph(void* world, void* target, bool flag0, bool flag1, bool flag2)
 {
     SearchQuery query;
     query.target = target;
@@ -483,7 +483,7 @@ extern "C" void bhkWorld_DoObjectRec(void* ctx, Task* task, void (*callback)());
 extern "C" void GetCollisionObjectByIndex();
 
 // Builds the task and runs it.
-extern "C" void* GetCollisionObjectByIndexInSceneGraph_NiAVObject_int_bool_bool_bool(void* ctx, int32_t index, bool first, bool second, bool third)
+extern "C" void* GetCollisionObjectByIndexInSceneGraph(void* ctx, int32_t index, bool first, bool second, bool third)
 {
     Task task;
     task.value = 0;
@@ -611,14 +611,14 @@ int GetObjectCountInSceneGraph(NiAVObject* object, bool skipDecals, bool skipSki
 
 // @f4 0x1401cf010
 namespace ns_GetObjectIndexInSceneGraph {
-extern bool RecurseAndGetObjectIndexInSceneGraph_NiAVObject_NiAVObject_int_bool_bool(void *owner, const void *key, uint32_t *index,
+extern bool RecurseAndGetObjectIndexInSceneGraph_NiAVObject_int(void *owner, const void *key, uint32_t *index,
                           bool firstOption, bool secondOption);
 
 // src: reasoned optional index lookup with an invalid-index sentinel.
 int32_t FindOptionalKeyIndex(void *owner, const void *key, bool firstOption,
                             bool secondOption) {
   uint32_t index = 0;
-  if (RecurseAndGetObjectIndexInSceneGraph_NiAVObject_NiAVObject_int_bool_bool(owner, key, &index, firstOption, secondOption))
+  if (RecurseAndGetObjectIndexInSceneGraph_NiAVObject_int(owner, key, &index, firstOption, secondOption))
     return static_cast<int32_t>(index);
   return -1;
 }
@@ -626,16 +626,16 @@ int32_t FindOptionalKeyIndex(void *owner, const void *key, bool firstOption,
 
 // @f4 0x1401cf050
 namespace ns_GetObjectByIndexInSceneGraph {
-uint64_t RecurseAndGetObjectByIndexInSceneGraph_NiAVObject_int_bool_bool(uint64_t, uint64_t);
+uint64_t RecurseAndGetObjectByIndexInSceneGraph(uint64_t, uint64_t);
 
-uint64_t GetObjectByIndexInSceneGraph_NiAVObject_int_bool_bool(uint64_t arg1, uint64_t arg2)
+uint64_t GetObjectByIndexInSceneGraph(uint64_t arg1, uint64_t arg2)
 {
     uint32_t outputValue1;
     if (!(static_cast<uint32_t>(arg2) != 0xffffffffu)) {
         return static_cast<uint64_t>(0);
     }
     outputValue1 = static_cast<uint32_t>(arg2);
-    const uint64_t callResult1 = RecurseAndGetObjectByIndexInSceneGraph_NiAVObject_int_bool_bool(arg1, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = RecurseAndGetObjectByIndexInSceneGraph(arg1, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
 }   // namespace ns_GetObjectByIndexInSceneGraph
@@ -749,26 +749,26 @@ int GetGeometryCountInSceneGraph(NiAVObject* apRoot, bool abIgnoreDecals, bool a
 }   // namespace ns_GetGeometryCountInSceneGraph
 
 // @f4 0x1401cf1e0
-namespace ns_GetGeometryIndexInSceneGraph_NiAVObject_NiAVObject_bool_bool_bool {
-bool RecurseAndGetGeometryIndexInSceneGraph_NiAVObject_NiAVObject_int_bool_bool_bool(uint64_t object, void* context, uint32_t* count, uint8_t flags, uint8_t value, uint8_t input);
+namespace ns_GetGeometryIndexInSceneGraph_GlobalFunc {
+bool RecurseAndGetGeometryIndexInSceneGraph_GlobalFunc(uint64_t object, void* context, uint32_t* count, uint8_t flags, uint8_t value, uint8_t input);
 
-uint32_t GetGeometryIndexInSceneGraph_NiAVObject_NiAVObject_bool_bool_bool(uint64_t object, void* context, uint8_t flags, uint8_t value, uint8_t input)
+uint32_t GetGeometryIndexInSceneGraph_GlobalFunc(uint64_t object, void* context, uint8_t flags, uint8_t value, uint8_t input)
 {
     uint32_t count = 0;
-    return RecurseAndGetGeometryIndexInSceneGraph_NiAVObject_NiAVObject_int_bool_bool_bool(object, context, &count, flags, value, input) ? count : -1;
+    return RecurseAndGetGeometryIndexInSceneGraph_GlobalFunc(object, context, &count, flags, value, input) ? count : -1;
 }
-}   // namespace ns_GetGeometryIndexInSceneGraph_NiAVObject_NiAVObject_bool_bool_bool
+}   // namespace ns_GetGeometryIndexInSceneGraph_GlobalFunc
 
 // @f4 0x1401cf220
-namespace ns_GetGeometryIndexInSceneGraph_NiAVObject_BSShaderProperty_bool_bool_bool {
-bool RecurseAndGetGeometryIndexInSceneGraph_NiAVObject_BSShaderProperty_int_bool_bool_bool(uint64_t object, void* context, uint32_t* count, uint8_t flags, uint8_t value, uint8_t input);
+namespace ns_GetGeometryIndexInSceneGraph_BSShaderProperty {
+bool RecurseAndGetGeometryIndexInSceneGraph_BSShaderProperty(uint64_t object, void* context, uint32_t* count, uint8_t flags, uint8_t value, uint8_t input);
 
-uint32_t GetGeometryIndexInSceneGraph_NiAVObject_BSShaderProperty_bool_bool_bool(uint64_t object, void* context, uint8_t flags, uint8_t value, uint8_t input)
+uint32_t GetGeometryIndexInSceneGraph_BSShaderProperty(uint64_t object, void* context, uint8_t flags, uint8_t value, uint8_t input)
 {
     uint32_t count = 0;
-    return RecurseAndGetGeometryIndexInSceneGraph_NiAVObject_BSShaderProperty_int_bool_bool_bool(object, context, &count, flags, value, input) ? count : -1;
+    return RecurseAndGetGeometryIndexInSceneGraph_BSShaderProperty(object, context, &count, flags, value, input) ? count : -1;
 }
-}   // namespace ns_GetGeometryIndexInSceneGraph_NiAVObject_BSShaderProperty_bool_bool_bool
+}   // namespace ns_GetGeometryIndexInSceneGraph_BSShaderProperty
 
 // @f4 0x1401cf260
 namespace ns_GetGeometryByIndexInSceneGraph {
@@ -826,7 +826,7 @@ public:
 extern NiRTTI NiTimeController_ms_RTTI;   // NiTimeController RTTI
 
 // src: PC_PDB_2019 0x1401cf2a0
-NiTimeController* FindFirstNiTimeControllerRecurse_NiAVObject(NiAVObject* apObject)
+NiTimeController* FindFirstNiTimeControllerRecurse(NiAVObject* apObject)
 {
     NiTimeController* pController = apObject->GetController(&NiTimeController_ms_RTTI);
     if (pController)
@@ -841,7 +841,7 @@ NiTimeController* FindFirstNiTimeControllerRecurse_NiAVObject(NiAVObject* apObje
             NiAVObject* pChild = pNode->m_ppChildren[i];
             if (pChild)
             {
-                pController = FindFirstNiTimeControllerRecurse_NiAVObject(pChild);
+                pController = FindFirstNiTimeControllerRecurse(pChild);
             }
         }
     }
@@ -888,21 +888,21 @@ NiCamera* FindFirstNiCameraRecurse(NiAVObject* apObject) {
 
 // @f4 0x1401cf520
 namespace ns_NodeInFrustum {
-struct NodeInFrustum_NiAVObject_NiCamera_Part
+struct NodeInFrustum_Part
 {
     uint8_t data[8];
 };
 
-bool BoundInFrustum_NiBound_NiCamera(NodeInFrustum_NiAVObject_NiCamera_Part* part);
+bool BoundInFrustum_NiBound_NiCamera(NodeInFrustum_Part* part);
 
-struct NodeInFrustum_NiAVObject_NiCamera_Object
+struct NodeInFrustum_Object
 {
     uint8_t            unk00[0xb0];
-    NodeInFrustum_NiAVObject_NiCamera_Part part; // 0xb0
+    NodeInFrustum_Part part; // 0xb0
 };
 
 // Reasoned: BoundInFrustum_NiBound_NiCamera of the object's part at 0xb0 (false without an object).
-bool NodeInFrustum_NiAVObject_NiCamera(NodeInFrustum_NiAVObject_NiCamera_Object* object)
+bool NodeInFrustum(NodeInFrustum_Object* object)
 {
     return object ? BoundInFrustum_NiBound_NiCamera(&object->part) : false;
 }
@@ -927,11 +927,11 @@ extern uint32_t cullPlanes_m_uiActivePlanes;
 extern uint32_t cullPlanes_m_uiBasePlaneStates;
 extern NiCamera* plastCamera;
 extern void* appTimer_uiLastTime;
-extern void* ilasttime_GlobalFunc;
+extern void* ilasttime;
 extern __m128 xmm_80000000800000008000000080000000;
 extern float cullPlanes_planes[24];
 
-void NiPlane_ctor_void(void* plane);
+void NiPlane_ctor(void* plane);
 void NiFrustumPlanes_Set_NiCamera(void* planes, NiCamera const* camera);
 
 // src: PC_PDB_2019 0x1401cf540
@@ -947,18 +947,18 @@ bool BoundInFrustum(NiBound const& aBound, NiCamera* apCamera)
         uint8_t* plane = cullPlanes;
         for (int i = 5; i >= 0; --i)
         {
-            NiPlane_ctor_void(plane);
+            NiPlane_ctor(plane);
             plane += 0x10;
         }
         cullPlanes_m_uiActivePlanes = 0x3f;
         cullPlanes_m_uiBasePlaneStates = 0x3f;
     }
 
-    if (plastCamera != apCamera || ilasttime_GlobalFunc != appTimer_uiLastTime)
+    if (plastCamera != apCamera || ilasttime != appTimer_uiLastTime)
     {
         NiFrustumPlanes_Set_NiCamera(cullPlanes, apCamera);
         plastCamera = apCamera;
-        ilasttime_GlobalFunc = appTimer_uiLastTime;
+        ilasttime = appTimer_uiLastTime;
     }
 
     float radius = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(aBound.radius), xmm_80000000800000008000000080000000));
@@ -990,7 +990,7 @@ struct NiBound
 bool BoundInFrustum_NiBound_NiCamera(const NiBound* bound, void* object);
 
 // Whether the sphere at the centre with the radius touches the object (false without an object).
-bool PointInFrustum_NiPoint3_NiCamera_float(const NiPoint3* center, void* object, float radius)
+bool PointInFrustum(const NiPoint3* center, void* object, float radius)
 {
     if (!object)
         return false;
@@ -1039,7 +1039,7 @@ struct SceneNode
     uint16_t childCount;
 };
 
-void SetPhase_NiObjectNET_float(const SceneObject* object, float phase)
+void SetPhase(const SceneObject* object, float phase)
 {
     if (object)
     {
@@ -1050,7 +1050,7 @@ void SetPhase_NiObjectNET_float(const SceneObject* object, float phase)
         if (node)
         {
             for (uint32_t index = 0; index < node->childCount; ++index)
-                SetPhase_NiObjectNET_float(node->children[index], phase);
+                SetPhase(node->children[index], phase);
         }
     }
 }
@@ -1058,7 +1058,7 @@ void SetPhase_NiObjectNET_float(const SceneObject* object, float phase)
 
 // @f4 0x1401cfa70
 namespace ns_GetLocationCellOrWorld {
-bool GetLocationCellOrWorld_TESForm_TESObjectCELL_TESWorldSpace(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+bool GetLocationCellOrWorld_TESForm_TESObjectCELL(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     *reinterpret_cast<uint64_t*>(arg2) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(arg3) = static_cast<uint64_t>(0);
@@ -1080,7 +1080,7 @@ bool GetLocationCellOrWorld_TESForm_TESObjectCELL_TESWorldSpace(uint64_t arg1, u
 
 // @f4 0x1401cfaa0
 namespace ns_GetLocationCell {
-struct GetLocationCell_TESForm_NiPoint3_Struct
+struct GetLocationCell_Struct
 {
     uint8_t unk00[0x1a];
     uint8_t unk1a;
@@ -1091,7 +1091,7 @@ extern "C" {
     void* TESWorldSpace_GetCellFromWorldCoord(void* self);
 }
 
-extern "C" void* GetLocationCell_TESForm_NiPoint3(GetLocationCell_TESForm_NiPoint3_Struct* self)
+extern "C" void* GetLocationCell(GetLocationCell_Struct* self)
 {
     if (!self)
     {
@@ -1125,7 +1125,7 @@ void CullChildMarkersOn3D_GlobalFunc(void *object, unsigned char value) {
 }   // namespace ns_CullChildMarkersOn3D_GlobalFunc
 
 // @f4 0x1401cfbe0
-namespace ns_lambda_96f0f7dd_operator_call {
+namespace ns_GlobalFunc_lambda_96f0f7dd_operator_call {
 void* AllocateDefaultAlignedBytes(uint64_t size) throw();
 
 struct RefCounted {
@@ -1224,10 +1224,10 @@ struct Functor {
     SharedDataBlock** block;    // 0x00
     uint32_t* values;              // 0x08
 
-    int lambda_96f0f7dd_operator_call(Actor* actor);
+    int GlobalFunc_lambda_96f0f7dd_operator_call(Actor* actor);
 };
 
-int Functor::lambda_96f0f7dd_operator_call(Actor* actor)
+int Functor::GlobalFunc_lambda_96f0f7dd_operator_call(Actor* actor)
 {
     SharedDataUser* user = actor->user;
     if (user && user->IsEnabled()) {
@@ -1262,10 +1262,10 @@ int Functor::lambda_96f0f7dd_operator_call(Actor* actor)
     }
     return 0;
 }
-}   // namespace ns_lambda_96f0f7dd_operator_call
+}   // namespace ns_GlobalFunc_lambda_96f0f7dd_operator_call
 
 // @f4 0x1401cfcd0
-namespace ns_lambda_986b3433_operator_call {
+namespace ns_GlobalFunc_lambda_986b3433_operator_call {
 extern "C" void BSEffectShaderData_scalar_deleting_dtor(void* self, int32_t flag);
 extern "C" void BSShaderProperty_ClearRenderPasses(void* self);
 extern "C" void* BSGraphics_gState_pDefaultTextureWhite_m_pObject;
@@ -1300,7 +1300,7 @@ struct Container {
     Obj* unk138;
 };
 
-extern "C" int32_t lambda_986b3433_operator_call(Container* self, Container* param_rdx)
+extern "C" int32_t GlobalFunc_lambda_986b3433_operator_call(Container* self, Container* param_rdx)
 {
     Obj* obj = param_rdx->unk138;
     if (obj == nullptr) {
@@ -1328,10 +1328,10 @@ extern "C" int32_t lambda_986b3433_operator_call(Container* self, Container* par
     BSShaderProperty_ClearRenderPasses(obj);
     return 0;
 }
-}   // namespace ns_lambda_986b3433_operator_call
+}   // namespace ns_GlobalFunc_lambda_986b3433_operator_call
 
 // @f4 0x1401cfd50
-namespace ns_lambda_986b3433_helper_func_cdecl {
+namespace ns_GlobalFunc_lambda_986b3433_helper_func_cdecl {
 extern void* BSGraphics_gState_pDefaultTextureWhite_m_pObject;
 
 struct Shared
@@ -1420,10 +1420,10 @@ public:
     char pad00[0x138];
     Child* child;           // 0x138
 
-    int lambda_986b3433_helper_func_cdecl();
+    int GlobalFunc_lambda_986b3433_helper_func_cdecl();
 };
 
-int Owner::lambda_986b3433_helper_func_cdecl()
+int Owner::GlobalFunc_lambda_986b3433_helper_func_cdecl()
 {
     Child* c = child;
     if (c && c->Check())
@@ -1443,7 +1443,7 @@ int Owner::lambda_986b3433_helper_func_cdecl()
     }
     return 0;
 }
-}   // namespace ns_lambda_986b3433_helper_func_cdecl
+}   // namespace ns_GlobalFunc_lambda_986b3433_helper_func_cdecl
 
 // @f4 0x1401cfe70
 namespace ns_GetCollisionObjectIndex {
@@ -1793,7 +1793,7 @@ NiAVObject* RecurseAndGetObjectByIndexInSceneGraph(NiAVObject* apRoot, int& ariI
 }   // namespace ns_RecurseAndGetObjectByIndexInSceneGraph
 
 // @f4 0x1401d01e0
-namespace ns_RecurseAndGetGeometryIndexInSceneGraph_NiAVObject_NiAVObject_int_bool_bool_bool {
+namespace ns_RecurseAndGetGeometryIndexInSceneGraph_GlobalFunc {
 struct Collection;
 
 struct Subject
@@ -1861,10 +1861,10 @@ bool RecurseAndGetGeometryIndexInSceneGraph(Subject* apRoot, Subject* apObject, 
     }
     return false;
 }
-}   // namespace ns_RecurseAndGetGeometryIndexInSceneGraph_NiAVObject_NiAVObject_int_bool_bool_bool
+}   // namespace ns_RecurseAndGetGeometryIndexInSceneGraph_GlobalFunc
 
 // @f4 0x1401d0360
-namespace ns_RecurseAndGetGeometryIndexInSceneGraph_NiAVObject_BSShaderProperty_int_bool_bool_bool {
+namespace ns_RecurseAndGetGeometryIndexInSceneGraph_BSShaderProperty {
 class NiRTTI;
 class NiNode;
 class BSGeometry;
@@ -1957,7 +1957,7 @@ bool RecurseAndGetGeometryIndexInSceneGraph(NiAVObject *apRoot, BSShaderProperty
   }
   return false;
 }
-}   // namespace ns_RecurseAndGetGeometryIndexInSceneGraph_NiAVObject_BSShaderProperty_int_bool_bool_bool
+}   // namespace ns_RecurseAndGetGeometryIndexInSceneGraph_BSShaderProperty
 
 // @f4 0x1401d0530
 namespace ns_RecurseAndGetGeometryByIndexInSceneGraph {
@@ -2068,7 +2068,7 @@ int ResetParticleSystems(Self* self)
 }   // namespace ns_ResetParticleSystems
 
 // @f4 0x1401d0700
-namespace ns_lambda_fd467079_operator_call {
+namespace ns_GlobalFunc_lambda_fd467079_operator_call {
 struct JsonValue {
     uint64_t data[24];
 };
@@ -2085,7 +2085,7 @@ struct lambda_fd467079604679cd9eea2070834c9966 {
 };
 
 extern "C" void Json_Reader_ctor(JsonReader* reader);
-extern "C" bool Json_Reader_parse_char_char_Json_Value_bool(JsonReader* reader, const char* begin, const char* end,
+extern "C" bool Json_Reader_parse_jsoncpp(JsonReader* reader, const char* begin, const char* end,
                               JsonValue* value, bool collectComments);
 extern "C" void Json_Reader_dtor(JsonReader* reader);
 
@@ -2107,74 +2107,74 @@ void lambda_fd467079604679cd9eea2070834c9966::operator()(const char* apBuffer, u
         }
         ++end;
         bool collectComments = false;
-        bool parsed = Json_Reader_parse_char_char_Json_Value_bool(&kreader, apBuffer, end, value, collectComments);
+        bool parsed = Json_Reader_parse_jsoncpp(&kreader, apBuffer, end, value, collectComments);
         *result = parsed;
         break;
     }
 
     Json_Reader_dtor(&kreader);
 }
-}   // namespace ns_lambda_fd467079_operator_call
+}   // namespace ns_GlobalFunc_lambda_fd467079_operator_call
 
 // @f4 0x1401d07a0
-namespace ns_lambda_5d2eec91_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_GlobalFunc_lambda_5d2eec91_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_5d2eec91_operator_call(const uint32_t& key, void* const& item)
+bool GlobalFunc_lambda_5d2eec91_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_5d2eec91_operator_call
+}   // namespace ns_GlobalFunc_lambda_5d2eec91_operator_call
 
 // @f4 0x1401d0820
-namespace ns_lambda_a552e173_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_GlobalFunc_lambda_a552e173_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_a552e173_operator_call(const uint32_t& key, void* const& item)
+bool GlobalFunc_lambda_a552e173_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_a552e173_operator_call
+}   // namespace ns_GlobalFunc_lambda_a552e173_operator_call
 
 // @f4 0x1401d08b0
-namespace ns_lambda_3abe72d7_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_GlobalFunc_lambda_3abe72d7_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_3abe72d7_operator_call(void*, void* entry)
+bool GlobalFunc_lambda_3abe72d7_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_3abe72d7_operator_call
+}   // namespace ns_GlobalFunc_lambda_3abe72d7_operator_call
 
 // @f4 0x1401d08d0
-namespace ns_lambda_3abe72d7_helper_func_cdecl {
+namespace ns_GlobalFunc_lambda_3abe72d7_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_3abe72d7_helper_func_cdecl(void** handle)
+bool GlobalFunc_lambda_3abe72d7_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_3abe72d7_helper_func_cdecl
+}   // namespace ns_GlobalFunc_lambda_3abe72d7_helper_func_cdecl
 
 // @f4 0x1401d0960
-namespace ns_lambda_a3d253e7_operator_call {
+namespace ns_GlobalFunc_lambda_a3d253e7_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2182,26 +2182,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a3d253e7_operator_call(void* context, ManagedObject* const& object)
+bool GlobalFunc_lambda_a3d253e7_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_a3d253e7_operator_call
+}   // namespace ns_GlobalFunc_lambda_a3d253e7_operator_call
 
 // @f4 0x1401d09b0
-namespace ns_lambda_a3d253e7_helper_func_cdecl {
+namespace ns_GlobalFunc_lambda_a3d253e7_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2209,23 +2209,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a3d253e7_helper_func_cdecl(ManagedObject* const& object)
+bool GlobalFunc_lambda_a3d253e7_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_a3d253e7_helper_func_cdecl
+}   // namespace ns_GlobalFunc_lambda_a3d253e7_helper_func_cdecl
 
 // @f4 0x1401d0a50
 namespace ns_BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_GlobalFunc {
@@ -2318,7 +2318,7 @@ int BSVisit_TraverseScenegraphAVObjects_EditorMarkerRemover(TraversalNode* node,
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_EditorMarkerRemover
 
 // @f4 0x1401d0bf0
-namespace ns_BSVisit_TraverseScenegraphGeometries_NiAVObject_BSVisit_BSVisitControl_BSGeometry {
+namespace ns_BSVisit_TraverseScenegraphGeometries_BSGeometry {
 struct SceneNode;
 struct SceneGeometry;
 
@@ -2388,7 +2388,7 @@ struct SceneNode
 typedef int (*GeometryVisitor)(SceneGeometry* a_geometry);
 
 // Visits every geometry under an object until the visitor returns 1.
-int BSVisit_TraverseScenegraphGeometries_NiAVObject_BSVisit_BSVisitControl_BSGeometry(SceneObject* a_object, GeometryVisitor a_visitor)
+int BSVisit_TraverseScenegraphGeometries_BSGeometry(SceneObject* a_object, GeometryVisitor a_visitor)
 {
 	int result = 0;
 	if (a_object)
@@ -2407,14 +2407,14 @@ int BSVisit_TraverseScenegraphGeometries_NiAVObject_BSVisit_BSVisitControl_BSGeo
 				for (unsigned int i = 0; i < count && result != 1; ++i)
 				{
 					SceneObject* child = node->m_children.m_data[i];
-					result = BSVisit_TraverseScenegraphGeometries_NiAVObject_BSVisit_BSVisitControl_BSGeometry(child, a_visitor);
+					result = BSVisit_TraverseScenegraphGeometries_BSGeometry(child, a_visitor);
 				}
 			}
 		}
 	}
 	return result;
 }
-}   // namespace ns_BSVisit_TraverseScenegraphGeometries_NiAVObject_BSVisit_BSVisitControl_BSGeometry
+}   // namespace ns_BSVisit_TraverseScenegraphGeometries_BSGeometry
 
 // @f4 0x1401d0ca0
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_96f0f7dd {
@@ -2443,7 +2443,7 @@ struct Node {
 };
 
 // Visits one leaf; 1 stops the walk.
-int lambda_96f0f7dd_operator_call(void* visitor, Leaf* leaf);
+int GlobalFunc_lambda_96f0f7dd_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_96f0f7dd(Object* object, void* visitor)
@@ -2451,7 +2451,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_96f0f7dd(Object* object, void* v
     int result = 0;
     if (object) {
         if (Leaf* leaf = object->AsLeaf()) {
-            result = lambda_96f0f7dd_operator_call(visitor, leaf);
+            result = GlobalFunc_lambda_96f0f7dd_operator_call(visitor, leaf);
         } else if (Node* node = object->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
@@ -2493,7 +2493,7 @@ struct Node {
 };
 
 // Visits one leaf; 1 stops the walk.
-int lambda_986b3433_operator_call(void* visitor, Leaf* leaf);
+int GlobalFunc_lambda_986b3433_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_986b3433(Object* object, void* visitor)
@@ -2501,7 +2501,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_986b3433(Object* object, void* v
     int result = 0;
     if (object) {
         if (Leaf* leaf = object->AsLeaf()) {
-            result = lambda_986b3433_operator_call(visitor, leaf);
+            result = GlobalFunc_lambda_986b3433_operator_call(visitor, leaf);
         } else if (Node* node = object->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
@@ -2543,7 +2543,7 @@ struct Node {
 };
 
 // Visits one leaf; 1 stops the walk.
-int lambda_f103ab6d_operator_call(void* visitor, Leaf* leaf);
+int GlobalFunc_lambda_f103ab6d_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_f103ab6d(Object* object, void* visitor)
@@ -2551,7 +2551,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_f103ab6d(Object* object, void* v
     int result = 0;
     if (object) {
         if (Leaf* leaf = object->AsLeaf()) {
-            result = lambda_f103ab6d_operator_call(visitor, leaf);
+            result = GlobalFunc_lambda_f103ab6d_operator_call(visitor, leaf);
         } else if (Node* node = object->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
@@ -2614,12 +2614,12 @@ void std_allocator_traits_std_allocator_Json_Value_destroy_Json_Value_GlobalFunc
 }   // namespace ns_std_allocator_traits_std_allocator_Json_Value_destroy_Json_Value_GlobalFunc
 
 // @f4 0x1401d0f50
-namespace ns_std_Wrap_alloc_destroy_GlobalFunc {
+namespace ns_std_Wrap_alloc_destroy_Json_Reader_ErrorInfo_GlobalFunc {
 // Does nothing (an empty override or callback).
-void std_Wrap_alloc_destroy_GlobalFunc()
+void std_Wrap_alloc_destroy_Json_Reader_ErrorInfo_GlobalFunc()
 {
 }
-}   // namespace ns_std_Wrap_alloc_destroy_GlobalFunc
+}   // namespace ns_std_Wrap_alloc_destroy_Json_Reader_ErrorInfo_GlobalFunc
 
 // @f4 0x1401d0f60
 namespace ns_std_allocator_Json_Reader_ErrorInfo_destroy_Json_Reader_ErrorInfo_GlobalFunc {
@@ -2630,12 +2630,12 @@ void std_allocator_Json_Reader_ErrorInfo_destroy_Json_Reader_ErrorInfo_GlobalFun
 }   // namespace ns_std_allocator_Json_Reader_ErrorInfo_destroy_Json_Reader_ErrorInfo_GlobalFunc
 
 // @f4 0x1401d0f70
-namespace ns_std_allocator_traits_destroy_GlobalFunc {
+namespace ns_std_allocator_traits_destroy_Json_Reader_ErrorInfo_GlobalFunc {
 // Does nothing (an empty override or callback).
-void std_allocator_traits_destroy_GlobalFunc()
+void std_allocator_traits_destroy_Json_Reader_ErrorInfo_GlobalFunc()
 {
 }
-}   // namespace ns_std_allocator_traits_destroy_GlobalFunc
+}   // namespace ns_std_allocator_traits_destroy_Json_Reader_ErrorInfo_GlobalFunc
 
 // @f4 0x1401d0f80
 namespace ns_std_Wrap_alloc_std_allocator_Json_Value_destroy_Json_Value_GlobalFunc_2 {
@@ -2678,22 +2678,22 @@ void std_allocator_std_Container_proxy_destroy_std_Container_proxy()
 }   // namespace ns_std_allocator_std_Container_proxy_destroy_std_Container_proxy
 
 // @f4 0x1401d0fd0
-namespace ns_std_allocator_traits_destroy_allocator_Container_proxy_Container_proxy {
+namespace ns_std_allocator_traits_destroy_Container_proxy {
 // Does nothing (an empty override or callback).
-void std_allocator_traits_destroy_allocator_Container_proxy_Container_proxy()
+void std_allocator_traits_destroy_Container_proxy()
 {
 }
-}   // namespace ns_std_allocator_traits_destroy_allocator_Container_proxy_Container_proxy
+}   // namespace ns_std_allocator_traits_destroy_Container_proxy
 
 // @f4 0x1401d0fe0
-namespace ns_std_Wrap_alloc_destroy_GlobalFunc_2 {
+namespace ns_std_Wrap_alloc_destroy_Json_Reader_ErrorInfo_GlobalFunc_2 {
 extern void Json_Reader_ErrorInfo_dtor(void* value);
 
-void std_Wrap_alloc_destroy_GlobalFunc_2(void*, void* value)
+void std_Wrap_alloc_destroy_Json_Reader_ErrorInfo_GlobalFunc_2(void*, void* value)
 {
     Json_Reader_ErrorInfo_dtor(value);
 }
-}   // namespace ns_std_Wrap_alloc_destroy_GlobalFunc_2
+}   // namespace ns_std_Wrap_alloc_destroy_Json_Reader_ErrorInfo_GlobalFunc_2
 
 // @f4 0x1401d0ff0
 namespace ns_std_allocator_Json_Reader_ErrorInfo_destroy_Json_Reader_ErrorInfo_GlobalFunc_2 {
@@ -2706,14 +2706,14 @@ void std_allocator_Json_Reader_ErrorInfo_destroy_Json_Reader_ErrorInfo_GlobalFun
 }   // namespace ns_std_allocator_Json_Reader_ErrorInfo_destroy_Json_Reader_ErrorInfo_GlobalFunc_2
 
 // @f4 0x1401d1000
-namespace ns_std_allocator_traits_destroy_GlobalFunc_2 {
+namespace ns_std_allocator_traits_destroy_Json_Reader_ErrorInfo_GlobalFunc_2 {
 extern void Json_Reader_ErrorInfo_dtor(void* value);
 
-void std_allocator_traits_destroy_GlobalFunc_2(void*, void* value)
+void std_allocator_traits_destroy_Json_Reader_ErrorInfo_GlobalFunc_2(void*, void* value)
 {
     Json_Reader_ErrorInfo_dtor(value);
 }
-}   // namespace ns_std_allocator_traits_destroy_GlobalFunc_2
+}   // namespace ns_std_allocator_traits_destroy_Json_Reader_ErrorInfo_GlobalFunc_2
 
 // @f4 0x1401d1010
 namespace ns_NiPointer_NiAVObjectPalette_ctor {
@@ -2939,14 +2939,14 @@ Object* NiAlphaProperty_ctor(Object* apThis)
 
 // @f4 0x1401d11f0
 namespace ns_NiFrustumPlanes_ctor {
-uint64_t NiPlane_ctor_void(uint64_t);
+uint64_t NiPlane_ctor(uint64_t);
 
 uint64_t NiFrustumPlanes_ctor(uint64_t arg1)
 {
     uint64_t loopValue1 = arg1;
     uint32_t loopValue2 = 5;
     do {
-        NiPlane_ctor_void(loopValue1);
+        NiPlane_ctor(loopValue1);
         loopValue1 = (loopValue1 + 16);
         loopValue2 = (loopValue2 - 1);
     } while (static_cast<int32_t>(loopValue2) >= 0);
@@ -2976,7 +2976,7 @@ VtableObject* NiProperty_ctor(VtableObject* object)
 }   // namespace ns_NiProperty_ctor
 
 // @f4 0x1401d12c0
-namespace ns_std_Deque_alloc_dtor_GlobalFunc {
+namespace ns_std_Deque_alloc_dtor_Value {
 namespace std
 {
     struct _Container_proxy;
@@ -3004,17 +3004,17 @@ inline void FreeContainerProxy(void* proxy)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, proxy, false);
 }
 
-void std_Deque_alloc_dtor_GlobalFunc(std::_Container_base12* container)
+void std_Deque_alloc_dtor_Value(std::_Container_base12* container)
 {
     container->_Orphan_all();
     FreeContainerProxy(container->_Myproxy);
     container->_Myproxy = 0;
     container->~_Container_base12();
 }
-}   // namespace ns_std_Deque_alloc_dtor_GlobalFunc
+}   // namespace ns_std_Deque_alloc_dtor_Value
 
 // @f4 0x1401d1320
-namespace ns_std_Deque_alloc_dtor_GlobalFunc_2 {
+namespace ns_std_Deque_alloc_dtor_Reader {
 namespace std {
 struct __declspec(dllimport) _Container_base12
 {
@@ -3034,7 +3034,7 @@ struct Object : std::_Container_base12
     void* buffer;
 };
 
-void std_Deque_alloc_dtor_GlobalFunc_2(Object* collection)
+void std_Deque_alloc_dtor_Reader(Object* collection)
 {
     collection->_Orphan_all();
     void* buffer = collection->buffer;
@@ -3044,7 +3044,7 @@ void std_Deque_alloc_dtor_GlobalFunc_2(Object* collection)
     collection->buffer = 0;
     collection->_Container_base12::~_Container_base12();
 }
-}   // namespace ns_std_Deque_alloc_dtor_GlobalFunc_2
+}   // namespace ns_std_Deque_alloc_dtor_Reader
 
 // @f4 0x1401d13a0
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_dtor {
@@ -3607,7 +3607,7 @@ public:
 
 extern unsigned char bLoadMarkers_uValue_str;
 extern unsigned char bShowMarkersGame_uValue_str;
-extern char string_73[];
+extern char str_EditorMarker[];
 unsigned __int64 BSFixedString_QString(void*);
 unsigned __int64 BSstristr_BGSModelMaterialSwap(unsigned __int64, void*);
 
@@ -3619,7 +3619,7 @@ unsigned int EditorMarkerRemover_operator_call(void*, Arg1* apArg1)
 	if (r0)
 	{
 	unsigned __int64 r1 = BSFixedString_QString(&apArg1->k10);
-	unsigned __int64 r2 = BSstristr_BGSModelMaterialSwap(r1, string_73);
+	unsigned __int64 r2 = BSstristr_BGSModelMaterialSwap(r1, str_EditorMarker);
 	if (r2)
 	{
 	if (bLoadMarkers_uValue_str)
@@ -4193,7 +4193,7 @@ void std_basic_string_char_std_char_traits_char_std_allocator_char_Eos(StringBuf
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Eos
 
 // @f4 0x1401d1f80
-namespace ns_std_Deque_alloc_Free_proxy_GlobalFunc {
+namespace ns_std_Deque_alloc_Free_proxy_Value {
 namespace std {
 struct _Container_proxy;
 
@@ -4227,10 +4227,10 @@ void MemoryManagerContainerProxyBase::_Free_proxy()
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, proxy, false);
     _Myproxy = 0;
 }
-}   // namespace ns_std_Deque_alloc_Free_proxy_GlobalFunc
+}   // namespace ns_std_Deque_alloc_Free_proxy_Value
 
 // @f4 0x1401d1fe0
-namespace ns_std_Deque_alloc_Free_proxy_GlobalFunc_2 {
+namespace ns_std_Deque_alloc_Free_proxy_Reader {
 // src: PC_PDB_2019 0x1401d1fe0
 // std::_Deque_alloc<0, std::_Deque_base_types<Json::Reader::ErrorInfo, std::allocator<Json::Reader::ErrorInfo> > >::_Free_proxy
 // Original source file: Shared/Misc/GlobalFunc.cpp
@@ -4272,7 +4272,7 @@ void _Deque_alloc::_Free_proxy()
 	((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(pMap, false);
 	_Pmap = 0;
 }
-}   // namespace ns_std_Deque_alloc_Free_proxy_GlobalFunc_2
+}   // namespace ns_std_Deque_alloc_Free_proxy_Reader
 
 // @f4 0x1401d20a0
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Tidy {
@@ -4637,44 +4637,44 @@ void std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2(void*, void* bl
 }   // namespace ns_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2
 
 // @f4 0x1429afa50
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GlobalFunc {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GlobalFunc;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GlobalFunc(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GlobalFunc);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GlobalFunc
 
 // @f4 0x1429afa60
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GlobalFunc {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GlobalFunc;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GlobalFunc(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GlobalFunc);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GlobalFunc
 
 // @f4 0x1429afa70
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GlobalFunc {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GlobalFunc;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GlobalFunc(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GlobalFunc);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GlobalFunc
 
 // @f4 0x1429afa80
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc_4 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc_4;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GlobalFunc {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GlobalFunc;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc_4(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc_4);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GlobalFunc(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GlobalFunc);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GlobalFunc
 
 // @f4 0x1429afa90
 namespace ns_init_FixedStrings_ActorMobilityNotFullyCrippled {
@@ -4695,9 +4695,9 @@ int init_FixedStrings_ActorMobilityNotFullyCrippled()
 // @f4 0x1429afac0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_GlobalFunc {
 extern char EmptyIdentifierSC_GlobalFunc;
-void SubgraphIdentifier_ctor_u_int64(void *object, int value);
+void SubgraphIdentifier_ctor_uint64(void *object, int value);
 
-void init_SubgraphDataUtils_EmptyIdentifierSC_GlobalFunc() { SubgraphIdentifier_ctor_u_int64(&EmptyIdentifierSC_GlobalFunc, 0); }
+void init_SubgraphDataUtils_EmptyIdentifierSC_GlobalFunc() { SubgraphIdentifier_ctor_uint64(&EmptyIdentifierSC_GlobalFunc, 0); }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_GlobalFunc
 
 // @f4 0x1429afad0
@@ -5915,7 +5915,7 @@ namespace ns_init_FixedStrings_strInitialStumbleDirection {
 // FixedStrings::`dynamic initializer for 'strInitialStumbleDirection''
 // src: PDB 1.10.155
 
-extern const char string_77[];     // "fStumbleDir"
+extern const char str_fStumbleDir[];     // "fStumbleDir"
 extern unsigned char FixedStrings_strInitialStumbleDirection[];  // FixedStrings::strInitialStumbleDirection
 
 void BSFixedString_ctor_char(void* fixedString, const char* text);  // BSFixedString::BSFixedString
@@ -5924,7 +5924,7 @@ int atexit_atonexit(void (*func)());                        // atexit
 
 void init_FixedStrings_strInitialStumbleDirection()
 {
-    BSFixedString_ctor_char(FixedStrings_strInitialStumbleDirection, string_77);
+    BSFixedString_ctor_char(FixedStrings_strInitialStumbleDirection, str_fStumbleDir);
     atexit_atonexit(atexit_FixedStrings_strInitialStumbleDirection);
 }
 }   // namespace ns_init_FixedStrings_strInitialStumbleDirection
@@ -7973,40 +7973,40 @@ void init_bhkConvert_vHk2BSScaleSC_GlobalFunc()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_GlobalFunc
 
 // @f4 0x142b59c00
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GlobalFunc {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GlobalFunc()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GlobalFunc
 
 // @f4 0x142b59c10
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GlobalFunc {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GlobalFunc()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GlobalFunc
 
 // @f4 0x142b59c20
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GlobalFunc {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GlobalFunc()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GlobalFunc
 
 // @f4 0x142b59c30
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GlobalFunc {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GlobalFunc()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_GlobalFunc_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GlobalFunc
 
 // @f4 0x142b59c40
 namespace ns_atexit_FixedStrings_ActorMobilityNotFullyCrippled {

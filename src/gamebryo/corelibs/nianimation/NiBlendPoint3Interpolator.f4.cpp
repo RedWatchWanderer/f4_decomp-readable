@@ -4,7 +4,7 @@
 
 // @f4 0x141c322f0
 namespace ns_NiBlendPoint3Interpolator_CreateClone {
-extern __declspec(thread) unsigned etMemContextS_2;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS_2){etMemContextS_2=v;}~Tag(){etMemContextS_2=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
+extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 // src: PC_PDB_2019 0x141c322f0
 class NiCloningProcess;class NiObject{public:virtual ~NiObject();long refs;unsigned fC;};class NiBlendInterpolator:public NiObject{public:void*f10;void*f18;void*f20;void*f28;void*f30;void*f38;void*f40;void CopyMembers(NiBlendInterpolator*,NiCloningProcess&);protected:NiBlendInterpolator();};class NiPoint3{public:float x,y,z;NiPoint3(const NiPoint3&o):x(o.x),y(o.y),z(o.z){}};extern NiPoint3 NiInterpolator_INVALID_POINT3;class NiBlendPoint3Interpolator:public NiBlendInterpolator{public:NiPoint3 m_kPoint3Value;bool m_bValidValue;NiBlendPoint3Interpolator():m_kPoint3Value(NiInterpolator_INVALID_POINT3),m_bValidValue(false){}virtual ~NiBlendPoint3Interpolator();virtual NiObject*CreateClone(NiCloningProcess&);};
 NiObject* NiBlendPoint3Interpolator::CreateClone(NiCloningProcess&kCloning){Tag tag(0x74);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void*memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(NiBlendPoint3Interpolator),0,false);NiBlendPoint3Interpolator*result=memory?new(memory)NiBlendPoint3Interpolator:0;CopyMembers(result,kCloning);result->m_kPoint3Value=m_kPoint3Value;result->m_bValidValue=m_bValidValue;return result;}
@@ -33,14 +33,14 @@ extern float NiInterpolator_INVALID_POINT3_y;
 extern float NiInterpolator_INVALID_POINT3_z;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
-uint8_t NiBlendInterpolator_ctor_void(uint8_t *);
+uint8_t NiBlendInterpolator_ctor(uint8_t *);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // src: PC_PDB_2019 0x141c32570
@@ -56,7 +56,7 @@ NiObject * NiBlendPoint3Interpolator::CreateObject()
     }
     self = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x58, 0, false)));
     if (self != (uint8_t *)0x0) {
-        NiBlendInterpolator_ctor_void(self);
+        NiBlendInterpolator_ctor(self);
         *(uint8_t ***)self = (uint8_t **)(&NiBlendPoint3Interpolator_vftable);
         *(float *)(self + 0x48) = NiInterpolator_INVALID_POINT3;
         *(float *)(self + 0x4c) = NiInterpolator_INVALID_POINT3_y;

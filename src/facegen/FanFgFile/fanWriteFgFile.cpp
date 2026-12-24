@@ -43,7 +43,7 @@ public:
     char pad08[0x50 - 0x08];
 };
 
-bool writeCoordData_FanFgFile(FutBinaryFileC& bfile, unsigned int egmKey, unsigned int egtKey, unsigned int a4, unsigned int a5,
+bool writeCoordData(FutBinaryFileC& bfile, unsigned int egmKey, unsigned int egtKey, unsigned int a4, unsigned int a5,
                    const FR2MatrixVTC<float>& coordGs, const FR2MatrixVTC<float>& coordGa,
                    const FR2MatrixVTC<float>& coordTs, const FR2MatrixVTC<float>& coordTa);   // writeCoordData
 
@@ -55,5 +55,5 @@ bool fanWriteFgFile(const std::string& fname, unsigned int egmKey, unsigned int 
     FutBinaryFileC bfile(std::string("FRFG0001"));
     if (!bfile.openForOverwrite(fname))
         return false;
-    return writeCoordData_FanFgFile(bfile, egmKey, egtKey, 0, 0, coordGs, coordGa, coordTs, coordTa);
+    return writeCoordData(bfile, egmKey, egtKey, 0, 0, coordGs, coordGa, coordTs, coordTa);
 }

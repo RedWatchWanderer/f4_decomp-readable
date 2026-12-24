@@ -20,7 +20,7 @@ struct png_struct_def {
   png_uint_32 io_state;
 };
 
-extern void png_write_data_2(png_structp, png_const_bytep, png_size_t);
+extern void png_write_data(png_structp, png_const_bytep, png_size_t);
 
 void png_write_sig(png_structp png_ptr)
 {
@@ -28,7 +28,7 @@ void png_write_sig(png_structp png_ptr)
 
    png_ptr->io_state = 0x12;
 
-   png_write_data_2(png_ptr, &png_signature[png_ptr->sig_bytes],
+   png_write_data(png_ptr, &png_signature[png_ptr->sig_bytes],
       (png_size_t)(8 - png_ptr->sig_bytes));
 
    if (png_ptr->sig_bytes < 3)

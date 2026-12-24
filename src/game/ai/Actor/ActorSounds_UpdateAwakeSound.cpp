@@ -52,10 +52,10 @@ struct BGSAwakeSoundData {
 };
 extern TES* tes_2;
 extern unsigned short uAwakeSoundTransitionTimeMS_uValue_str;
-extern class NiAVObject * TESObjectREFR_Get3D_void(TESObjectREFR const *self);
+extern class NiAVObject * TESObjectREFR_Get3D(TESObjectREFR const *self);
 extern bool TES_IsCellLoaded(TES *self, class TESObjectCELL * apCell, bool abIgnorebuffered);
 extern bool GetLifeStateStopsAwakeSound(class Actor const & arActor, class CreatureSounds const & arCreatureSounds);
-extern bool GetFurnitureStopsAwakeSound_Actor(class Actor const & arActor);
+extern bool GetFurnitureStopsAwakeSound(class Actor const & arActor);
 extern class BGSKeyword const * ActorUtils_GetKeywordForType(class Actor const & arActor, int aeType);
 extern class BSFixedString const & CreatureSounds_QAwakeTag();
 extern class BGSSoundDescriptorForm const * CreatureSounds_PickCreatureSound(CreatureSounds const *self, class BSFixedString const & arTag, class BGSKeyword const * apFilterKeyword);
@@ -80,12 +80,12 @@ void ActorSounds::UpdateAwakeSound(Actor& arActor)
 {
     const BGSSoundDescriptorForm* descriptor = 0;
     unsigned descriptorID = 0;
-    NiAVObject* object = TESObjectREFR_Get3D_void(&arActor);
+    NiAVObject* object = TESObjectREFR_Get3D(&arActor);
     if (object && TES_IsCellLoaded(tes_2, arActor.pParentCell, true)) {
         const TESNPC* base = static_cast<const TESNPC*>(arActor.data.pObjectReference);
         if (base) {
             const CreatureSounds* sounds = base->GetEffectiveCreatureSounds();
-            if (sounds && !GetLifeStateStopsAwakeSound(arActor, *sounds) && !GetFurnitureStopsAwakeSound_Actor(arActor)) {
+            if (sounds && !GetLifeStateStopsAwakeSound(arActor, *sounds) && !GetFurnitureStopsAwakeSound(arActor)) {
                 const BGSKeyword* filter = ActorUtils_GetKeywordForType(arActor, 7);
                 descriptor = CreatureSounds_PickCreatureSound(sounds, CreatureSounds_QAwakeTag(), filter);
                 descriptorID = descriptor ? descriptor->iFormID : 0;

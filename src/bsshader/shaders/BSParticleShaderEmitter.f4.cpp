@@ -5,7 +5,7 @@
 #include <new>
 
 // @f4 0x14284b650
-namespace ns_BSTArray_ConstructItems_u_int_u_int_BSFlattenedBoneRef_BSFlattenedBoneRef {
+namespace ns_BSTArray_ConstructItems_BSParticleShaderGeometryEmitter {
 class NiAVObject {
 public:
     virtual ~NiAVObject();
@@ -76,10 +76,10 @@ void BSTArray<BonePair, BSTArrayHeapAllocator>::ConstructItems<BSFlattenedBoneRe
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) BonePair(aP0, aP1);
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_BSFlattenedBoneRef_BSFlattenedBoneRef
+}   // namespace ns_BSTArray_ConstructItems_BSParticleShaderGeometryEmitter
 
 // @f4 0x14284bd60
-namespace ns_BSTArray_ConstructDefaultItems_BSParticleShaderEmitter {
+namespace ns_BSTArray_ConstructDefaultItems_BSParticleShaderGeometryEmitter {
 struct ArrayAllocatorStorage
 {
 	void BSTArrayHeapAllocator_ctor();  // construct
@@ -112,18 +112,18 @@ struct ListEntry
 
 struct EntryArray
 {
-	void BSTArray_ConstructDefaultItems_BSParticleShaderEmitter(uint32_t a_start, uint32_t a_count);
+	void BSTArray_ConstructDefaultItems_BSParticleShaderGeometryEmitter(uint32_t a_start, uint32_t a_count);
 
 	ListEntry* data;  // 00
 };
 
-void EntryArray::BSTArray_ConstructDefaultItems_BSParticleShaderEmitter(uint32_t a_start, uint32_t a_count)
+void EntryArray::BSTArray_ConstructDefaultItems_BSParticleShaderGeometryEmitter(uint32_t a_start, uint32_t a_count)
 {
 	ListEntry* entry = data + a_start;
 	for (uint32_t i = 0; i < a_count; ++i, ++entry)
 		new (entry) ListEntry();
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_BSParticleShaderEmitter
+}   // namespace ns_BSTArray_ConstructDefaultItems_BSParticleShaderGeometryEmitter
 
 // @f4 0x14284c530
 namespace ns_NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetSize {

@@ -6,27 +6,27 @@
 #include <intrin.h>
 
 // @f4 0x140af86f0
-namespace ns_lambda_3917b636_operator_call_MapMarker {
+namespace ns_MapMarker_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_MapMarker(uint32_t* key, uint64_t* value) {
+bool MapMarker_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_MapMarker
+}   // namespace ns_MapMarker_lambda_3917b636_operator_call
 
 // @f4 0x140af8740
-namespace ns_lambda_4b841932_operator_call_MapMarker {
+namespace ns_MapMarker_lambda_4b841932_operator_call {
 struct Asset
 {
     void* vtable;
@@ -45,22 +45,22 @@ struct AssetManager
     AssetRegistry registry;
 };
 
-extern AssetManager* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(AssetRegistry* registry, Asset* asset);
+extern AssetManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(AssetRegistry* registry, Asset* asset);
 
-bool lambda_4b841932_operator_call_MapMarker(const void*, Asset* const& entry)
+bool MapMarker_lambda_4b841932_operator_call(const void*, Asset* const& entry)
 {
     Asset* asset = entry;
-    AssetManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    AssetManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     const uint32_t kind = asset->referenceState & 0x70000000u;
     if (kind == 0x10000000u || kind == 0x20000000u)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&manager->registry, asset);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&manager->registry, asset);
         (void)asset->referenceState;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_MapMarker
+}   // namespace ns_MapMarker_lambda_4b841932_operator_call
 
 // @f4 0x140af92d0
 namespace ns_MapMarker_DeletePlayerMarker {
@@ -73,77 +73,77 @@ void* MapMarker_DeletePlayerMarker(void) {
 }   // namespace ns_MapMarker_DeletePlayerMarker
 
 // @f4 0x140af92f0
-namespace ns_lambda_4960f988_ctor {
-void* lambda_4960f988_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_lambda_4960f988_ctor
+namespace ns_MapMarker_lambda_4960f988_ctor {
+void* MapMarker_lambda_4960f988_ctor(void** self, void* value) { *self = value; return self; }
+}   // namespace ns_MapMarker_lambda_4960f988_ctor
 
 // @f4 0x140af93e0
-namespace ns_lambda_1e5c69da_operator_call {
+namespace ns_MapMarker_lambda_1e5c69da_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_1e5c69da_operator_call(uint32_t* key, uint64_t* value) {
+bool MapMarker_lambda_1e5c69da_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_1e5c69da_operator_call
+}   // namespace ns_MapMarker_lambda_1e5c69da_operator_call
 
 // @f4 0x140af9460
-namespace ns_lambda_cb54e77c_operator_call {
+namespace ns_MapMarker_lambda_cb54e77c_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_cb54e77c_operator_call(uint32_t* key, uint64_t* value) {
+bool MapMarker_lambda_cb54e77c_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_cb54e77c_operator_call
+}   // namespace ns_MapMarker_lambda_cb54e77c_operator_call
 
 // @f4 0x140af94f0
-namespace ns_lambda_67283596_operator_call {
+namespace ns_MapMarker_lambda_67283596_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_67283596_operator_call(void*, void** handle)
+bool MapMarker_lambda_67283596_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_67283596_operator_call
+}   // namespace ns_MapMarker_lambda_67283596_operator_call
 
 // @f4 0x140af9510
-namespace ns_lambda_67283596_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_MapMarker_lambda_67283596_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_67283596_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+bool MapMarker_lambda_67283596_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_lambda_67283596_helper_func_cdecl
+}   // namespace ns_MapMarker_lambda_67283596_helper_func_cdecl
 
 // @f4 0x140af9560
-namespace ns_lambda_cd7c7de6_operator_call {
+namespace ns_MapMarker_lambda_cd7c7de6_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -155,27 +155,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_cd7c7de6_operator_call(void* context, Entry** item)
+bool MapMarker_lambda_cd7c7de6_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_cd7c7de6_operator_call
+}   // namespace ns_MapMarker_lambda_cd7c7de6_operator_call
 
 // @f4 0x140af95b0
-namespace ns_lambda_cd7c7de6_helper_func_cdecl {
+namespace ns_MapMarker_lambda_cd7c7de6_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -183,23 +183,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_cd7c7de6_helper_func_cdecl(ManagedObject* const& object)
+bool MapMarker_lambda_cd7c7de6_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_cd7c7de6_helper_func_cdecl
+}   // namespace ns_MapMarker_lambda_cd7c7de6_helper_func_cdecl
 
 // @f4 0x142a826e0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MapMarker {
@@ -233,70 +233,70 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MapMarker
 
 // @f4 0x142a82720
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MapMarker {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MapMarker {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MapMarker();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_MapMarker()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MapMarker()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MapMarker);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MapMarker
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MapMarker
 
 // @f4 0x142a82730
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MapMarker_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MapMarker {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MapMarker();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_MapMarker_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MapMarker()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MapMarker);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MapMarker_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MapMarker
 
 // @f4 0x142a82740
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MapMarker_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MapMarker {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MapMarker();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_MapMarker_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MapMarker()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MapMarker);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MapMarker_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MapMarker
 
 // @f4 0x142a82750
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MapMarker_4 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MapMarker {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker_4();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MapMarker();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_MapMarker_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MapMarker()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MapMarker);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MapMarker_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MapMarker
 
 // @f4 0x142a82760
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MapMarker_5 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MapMarker {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker_5();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MapMarker();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_MapMarker_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MapMarker()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MapMarker);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MapMarker_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MapMarker
 
 // @f4 0x142a82770
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MapMarker_6 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MapMarker {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker_6();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MapMarker();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_MapMarker_6()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MapMarker()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker_6);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MapMarker);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MapMarker_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MapMarker
 
 // @f4 0x142a82780
 namespace ns_init_MapMarker_hPlayerMarkerLoc_S {
@@ -335,11 +335,11 @@ void init_DEG_1_MapMarker()
 // @f4 0x142a827d0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MapMarker {
 extern unsigned char EmptyIdentifierSC_MapMarker[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_MapMarker()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_MapMarker, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MapMarker, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MapMarker
 
@@ -433,12 +433,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -450,55 +450,55 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MapMarker
 
 // @f4 0x142bcb8c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MapMarker {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MapMarker()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MapMarker
 
 // @f4 0x142bcb8d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MapMarker {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MapMarker()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MapMarker
 
 // @f4 0x142bcb8e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MapMarker {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MapMarker()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MapMarker
 
 // @f4 0x142bcb8f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MapMarker {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MapMarker()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MapMarker
 
 // @f4 0x142bcb900
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MapMarker {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MapMarker()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MapMarker
 
 // @f4 0x142bcb910
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MapMarker {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MapMarker()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MapMarker_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MapMarker

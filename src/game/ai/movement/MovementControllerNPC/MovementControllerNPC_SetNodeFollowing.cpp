@@ -12,13 +12,13 @@ public:
     void SetNodeFollowing();
 };
 
-extern uint8_t * BSTSingletonExplicit_pInstanceS_13;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern uint8_t * BSTSingletonExplicit_pInstanceS_ActiveSetForNodeFollowingActorDescription;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // src: PC_PDB_2019 0x140f28db0
@@ -29,7 +29,7 @@ void MovementControllerNPC::SetNodeFollowing()
     bool v3;
 
     MemoryContextScope ctx0(0x4c);
-    v2 = BSTSingletonExplicit_pInstanceS_13;
+    v2 = BSTSingletonExplicit_pInstanceS_ActiveSetForNodeFollowingActorDescription;
     v3 = ((::MovementControllerAI *)((uint8_t *)self))->ActivateSet(*(::MovementControllerActiveSetDescription const *)(v2));
     if (v3) {
         *(uint32_t *)(self + 0x198) = 6;

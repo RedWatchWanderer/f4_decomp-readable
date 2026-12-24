@@ -21,10 +21,10 @@ struct BSTArrayBase_ctor_ : public BSTArrayBase
 };
 
 template <class T>
-class BSTArray_1428c9200 : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_
+class LocalBSTArray : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_
 {
 public:
-    BSTArray_1428c9200() throw() {}
+    LocalBSTArray() throw() {}
 };
 
 extern float fShadowBiasScale_uValue_str;
@@ -45,10 +45,10 @@ public:
     BSShadowLight() throw();
     virtual void Slot0();
 
-    BSTArray_1428c9200<void*> arrayA;   // 0x198
+    LocalBSTArray<void*> arrayA;   // 0x198
     uint32_t field1b0;                  // 0x1b0
     uint32_t field1b4;                  // 0x1b4
-    BSTArray_1428c9200<void*> arrayB;   // 0x1b8
+    LocalBSTArray<void*> arrayB;   // 0x1b8
     float field1d0;                     // 0x1d0
     uint8_t field1d4;                   // 0x1d4
     char pad1d5[3];
@@ -624,52 +624,52 @@ int BSShadowLight_QGodrayGridResolution(Obj* self) { return self->m_value; }
 }   // namespace ns_BSShadowLight_QGodrayGridResolution
 
 // @f4 0x1428c9b10
-namespace ns_lambda_f62cc7fc_ctor {
+namespace ns_BSShadowLight_lambda_f62cc7fc_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_f62cc7fc_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSShadowLight_lambda_f62cc7fc_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_f62cc7fc_ctor
+}   // namespace ns_BSShadowLight_lambda_f62cc7fc_ctor
 
 // @f4 0x1428c9b20
-namespace ns_lambda_f62cc7fc_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BSShadowLight_lambda_f62cc7fc_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_f62cc7fc_operator_call(unsigned int* apValue, void** appObject)
+bool BSShadowLight_lambda_f62cc7fc_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_f62cc7fc_operator_call
+}   // namespace ns_BSShadowLight_lambda_f62cc7fc_operator_call
 
 // @f4 0x1428c9bb0
-namespace ns_lambda_3e471345_operator_call {
+namespace ns_BSShadowLight_lambda_3e471345_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_3e471345_operator_call(void*, void** handle)
+bool BSShadowLight_lambda_3e471345_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_3e471345_operator_call
+}   // namespace ns_BSShadowLight_lambda_3e471345_operator_call
 
 // @f4 0x1428c9bd0
-namespace ns_lambda_3e471345_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSShadowLight_lambda_3e471345_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_3e471345_helper_func_cdecl(void* apArg)
+bool BSShadowLight_lambda_3e471345_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_3e471345_helper_func_cdecl
+}   // namespace ns_BSShadowLight_lambda_3e471345_helper_func_cdecl
 
 // @f4 0x1428c9c00
 namespace ns_BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_ctor {

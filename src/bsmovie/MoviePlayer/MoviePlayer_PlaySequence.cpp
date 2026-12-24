@@ -1,7 +1,7 @@
 #include "MemoryManager.h"
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void*, long, long*);
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 extern bool bPreloadIntroSequence_uValue_str;
 
 class Movie {
@@ -22,8 +22,8 @@ inline void* operator new[](size_t bytes) { return MemoryManager::Instance().All
 inline void operator delete[](void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 struct MovieMemoryContext {
     unsigned previous;
-    MovieMemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 70; }
-    ~MovieMemoryContext() { etMemContextS_2 = previous; }
+    MovieMemoryContext() : previous(etMemContextS) { etMemContextS = 70; }
+    ~MovieMemoryContext() { etMemContextS = previous; }
 };
 struct BSSemaphore { void* handle; };
 class MoviePlayer {

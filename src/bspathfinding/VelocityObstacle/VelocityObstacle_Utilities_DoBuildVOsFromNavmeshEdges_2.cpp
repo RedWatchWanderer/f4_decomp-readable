@@ -92,7 +92,7 @@ struct VertHandle;
 typedef ScrapArray<VertHandle> EdgeList;
 struct Arena;
 extern void BSTObjectArenaScrapAllocBase_ctor(void *) throw();
-extern void BSTObjectArena_dtor_BGSProcedureRange(Arena *) throw();
+extern void BSTObjectArena_dtor_BSNavmesh(Arena *) throw();
 struct Arena {
   void *heap, *head, **next, *tail, *free, *endValue, *firstValue;
   unsigned size;
@@ -106,7 +106,7 @@ struct Arena {
     firstValue = 0;
     size = 0;
   }
-  ~Arena() { BSTObjectArena_dtor_BGSProcedureRange(this); }
+  ~Arena() { BSTObjectArena_dtor_BSNavmesh(this); }
 };
 struct EdgeVisitor;
 extern void BSPathing_EdgeFoundVisitor_dtor(EdgeVisitor *) throw();

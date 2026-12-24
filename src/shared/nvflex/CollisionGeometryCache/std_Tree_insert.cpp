@@ -8,62 +8,62 @@ inline void* operator new(unsigned __int64, void* _Where) { return _Where; }
 inline void operator delete(void*, void*) {}
 
 // std::pair<char const*, double>
-struct Pair_140259b10
+struct LocalPair
 {
     const char* first;
     double second;
 };
 
 // std::pair<char const* const, double>
-struct CPair_140259b10
+struct CPair
 {
     const char* const first;
     double second;
 
-    CPair_140259b10(Pair_140259b10&& _Right) : first(_Right.first), second(_Right.second) {}
+    CPair(LocalPair&& _Right) : first(_Right.first), second(_Right.second) {}
 };
 
 // std::_Tree_node
-struct Node_140259b10
+struct Node
 {
-    Node_140259b10* _Left;
-    Node_140259b10* _Parent;
-    Node_140259b10* _Right;
+    Node* _Left;
+    Node* _Parent;
+    Node* _Right;
     char _Color;
     char _Isnil;
-    CPair_140259b10 _Myval;
+    CPair _Myval;
 };
 
 // std::_Tree_const_iterator / _Tree_iterator
-struct Iter_140259b10
+struct Iter
 {
-    Node_140259b10* _Ptr;
+    Node* _Ptr;
 };
 
 // std::_Tree<std::_Tmap_traits<char const*, double, ...>>
-class Tree_140259b10
+class Tree
 {
 public:
     // _Buynode0
-    Node_140259b10* std_Tree_buy_Buynode0_CollisionGeometryCache();
+    Node* std_Tree_buy_Buynode0_char_double();
     // _Insert_hint
-    Iter_140259b10 std_Tree_Insert_hint_CollisionGeometryCache(Iter_140259b10 _Where, CPair_140259b10& _Val, Node_140259b10* _Node);
+    Iter std_Tree_Insert_hint_char_double(Iter _Where, CPair& _Val, Node* _Node);
 
-    Node_140259b10* _Buynode(Pair_140259b10&& _Val)
+    Node* _Buynode(LocalPair&& _Val)
     {
-        Node_140259b10* _Pnode = std_Tree_buy_Buynode0_CollisionGeometryCache();
+        Node* _Pnode = std_Tree_buy_Buynode0_char_double();
         _Pnode->_Color = 0;
         _Pnode->_Isnil = 0;
-        new ((void*)&_Pnode->_Myval) CPair_140259b10(static_cast<Pair_140259b10&&>(_Val));
+        new ((void*)&_Pnode->_Myval) CPair(static_cast<LocalPair&&>(_Val));
         return _Pnode;
     }
 
     // insert
-    Iter_140259b10 std_Tree_insert_CollisionGeometryCache(Iter_140259b10 _Where, Pair_140259b10&& _Val);
+    Iter std_Tree_insert_double(Iter _Where, LocalPair&& _Val);
 };
 
-Iter_140259b10 Tree_140259b10::std_Tree_insert_CollisionGeometryCache(Iter_140259b10 _Where, Pair_140259b10&& _Val)
+Iter Tree::std_Tree_insert_double(Iter _Where, LocalPair&& _Val)
 {
-    Node_140259b10* _Newnode = _Buynode(static_cast<Pair_140259b10&&>(_Val));
-    return std_Tree_Insert_hint_CollisionGeometryCache(_Where, _Newnode->_Myval, _Newnode);
+    Node* _Newnode = _Buynode(static_cast<LocalPair&&>(_Val));
+    return std_Tree_Insert_hint_char_double(_Where, _Newnode->_Myval, _Newnode);
 }

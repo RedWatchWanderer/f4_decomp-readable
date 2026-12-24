@@ -15,7 +15,7 @@ struct BSString {
   void BSStringT_char_1_DynamicMemoryManagementPol_Set(const char *, unsigned);
   void BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(const char *);
 };
-extern void BSsprintf_char_u_int64_char(char *, unsigned, const char *, ...);
+extern void BSsprintf_char_uint64(char *, unsigned, const char *, ...);
 extern const char *sLevelAbbrev_uValue_str;
 extern const char *sRequirementsText_uValue_str;
 struct ActorValueInfo {
@@ -66,12 +66,12 @@ void BGSPerk::BuildDescriptionString(BSString &out) const {
   signed char needed = requiredLevel;
   if (needed > 0) {
     if (needed <= pPlayer_2->Actor_GetLevel())
-      BSsprintf_char_u_int64_char(level, sizeof(level), "%s %d", sLevelAbbrev_uValue_str,
+      BSsprintf_char_uint64(level, sizeof(level), "%s %d", sLevelAbbrev_uValue_str,
                     requiredLevel);
     else {
       const char *suffix = close.BSFixedString_QString();
       signed char displayLevel = requiredLevel;
-      BSsprintf_char_u_int64_char(level, sizeof(level), "%s%s %d%s", gray.BSFixedString_QString(),
+      BSsprintf_char_uint64(level, sizeof(level), "%s%s %d%s", gray.BSFixedString_QString(),
                     sLevelAbbrev_uValue_str, displayLevel, suffix);
     }
   }
@@ -96,9 +96,9 @@ void BGSPerk::BuildDescriptionString(BSString &out) const {
                     condition->TESConditionItem_GetComparisonValue());
     int amount = static_cast<int>(condition->TESConditionItem_GetComparisonValue());
     if (met)
-      BSsprintf_char_u_int64_char(requirement, sizeof(requirement), "%s %d", name, amount);
+      BSsprintf_char_uint64(requirement, sizeof(requirement), "%s %d", name, amount);
     else
-      BSsprintf_char_u_int64_char(requirement, sizeof(requirement), "%s%s %d%s",
+      BSsprintf_char_uint64(requirement, sizeof(requirement), "%s%s %d%s",
                     gray.BSFixedString_QString(), name, amount, close.BSFixedString_QString());
   }
   if (level[0] || requirement[0]) {

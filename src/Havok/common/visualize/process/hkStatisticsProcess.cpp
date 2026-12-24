@@ -1,10 +1,47 @@
 // Functions of Havok/common/visualize/process/hkStatisticsProcess in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <cstdint>
+#include <stdint.h>
 #include "hkPlanarPrelude.h"
 #include <new>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+
+// @f4 0x141a8f8a0
+namespace ns_hkStatisticsProcess_create {
+typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
+extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
+extern uint64_t hkStatisticsProcess_ctor(uint64_t, uint64_t);
+
+int64_t hkStatisticsProcess_create(uint64_t argument1)
+{
+  int64_t value1;
+
+  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x70));
+  if (value1 != 0) {
+    value1 = hkStatisticsProcess_ctor((uint64_t)(value1), (uint64_t)(argument1));
+    if (value1 != 0) {
+      return value1 + 0x10;
+    }
+  }
+  return 0;
+}
+}   // namespace ns_hkStatisticsProcess_create
+
+// @f4 0x141a8f900
+namespace ns_hkStatisticsProcess_registerProcess {
+extern int hkStatisticsProcess_m_tag;
+extern void* hkSingleton_hkProcessFactory_s_instance;
+int hkProcessFactory_registerProcess(void*, const char*, void (*)());
+void hkStatisticsProcess_create();
+
+void hkStatisticsProcess_registerProcess()
+{
+    hkStatisticsProcess_m_tag = hkProcessFactory_registerProcess(hkSingleton_hkProcessFactory_s_instance, "Statistics", hkStatisticsProcess_create);
+}
+}   // namespace ns_hkStatisticsProcess_registerProcess
 
 // @f4 0x141a903b0
 namespace ns_hkMemoryAllocator_bufAlloc_char_hkStatisticsProcess {
@@ -31,7 +68,7 @@ struct Item16
     uint8_t unk00[0x10];
 };
 
-void hkMonitorStreamStringMap_StringMap_ctor_void(Item16* item);
+void hkMonitorStreamStringMap_StringMap_ctor_hkMonitorStreamAnalyzer(Item16* item);
 
 void hkArrayUtil_construct_hkMonitorStreamStringMap_StringMap(Item16* items, int count)
 {
@@ -43,7 +80,7 @@ void hkArrayUtil_construct_hkMonitorStreamStringMap_StringMap(Item16* items, int
     do
     {
         if (current != 0)
-            hkMonitorStreamStringMap_StringMap_ctor_void(current);
+            hkMonitorStreamStringMap_StringMap_ctor_hkMonitorStreamAnalyzer(current);
         current = (Item16*)((uint8_t*)current + 0x10);
         --remaining;
     } while (remaining != 0);
@@ -615,17 +652,17 @@ struct Object
     uint64_t unk08;
 };
 
-struct EntryArray_141a909a0
+struct EntryArray
 {
     Object* data;
     int32_t size;
     uint32_t flags;
 };
 
-void hkArrayUtil_reserveMore(void* lock, EntryArray_141a909a0* array, uint32_t count);
-void hkMonitorStreamStringMap_StringMap_ctor_void(Item16*);
+void hkArrayUtil_reserveMore(void* lock, EntryArray* array, uint32_t count);
+void hkMonitorStreamStringMap_StringMap_ctor_hkMonitorStreamAnalyzer(Item16*);
 
-Object* hkArrayBase_hkMonitorStreamStringMap_StringMap_expandOne(EntryArray_141a909a0* array, void* lock)
+Object* hkArrayBase_hkMonitorStreamStringMap_StringMap_expandOne(EntryArray* array, void* lock)
 {
     uint32_t limit = array->flags & 0x3fffffff;
     if (array->size == (int32_t)limit)
@@ -633,7 +670,7 @@ Object* hkArrayBase_hkMonitorStreamStringMap_StringMap_expandOne(EntryArray_141a
 
     Object* entry = array->data + array->size;
     if (entry != 0)
-        hkMonitorStreamStringMap_StringMap_ctor_void((Item16*)entry);
+        hkMonitorStreamStringMap_StringMap_ctor_hkMonitorStreamAnalyzer((Item16*)entry);
 
     return array->data + array->size++;
 }
@@ -689,7 +726,7 @@ template void hkArrayBase<hkMonitorStreamStringMap::StringMap>::clear();
 }   // namespace ns_hkArrayBase_hkMonitorStreamStringMap_StringMap_clear
 
 // @f4 0x141a90a70
-namespace ns_hkArray_clearAndDeallocate_hkStatisticsProcess {
+namespace ns_hkArray_clearAndDeallocate_GlobalFixup {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141a90a70)
 
 struct hkMemoryAllocator {
@@ -724,10 +761,10 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hkStatisticsProcess
+}   // namespace ns_hkArray_clearAndDeallocate_GlobalFixup
 
 // @f4 0x141a90ad0
-namespace ns_hkArray_clearAndDeallocate_hkStatisticsProcess_2 {
+namespace ns_hkArray_clearAndDeallocate_hkMonitorStreamStringMap {
 // src: PC_PDB_2019 0x141a90ad0
 class hkContainerHeapAllocator
 {
@@ -795,7 +832,7 @@ hkArray<T, A>::~hkArray()
 }
 
 template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
-}   // namespace ns_hkArray_clearAndDeallocate_hkStatisticsProcess_2
+}   // namespace ns_hkArray_clearAndDeallocate_hkMonitorStreamStringMap
 
 // @f4 0x141a90b90
 namespace ns_hkArrayBase_char_copyFromArray_hkStatisticsProcess {
@@ -838,8 +875,8 @@ hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBa
 }   // namespace ns_hkArrayBase_char_copyFromArray_hkStatisticsProcess
 
 // @f4 0x141a90c50
-namespace ns_hkArray_expandOne_hkStatisticsProcess {
-struct EntryArray_141a909a0;
+namespace ns_hkArray_expandOne_hkMonitorStreamStringMap {
+struct EntryArray;
 struct Item16;
 
 struct Object
@@ -848,7 +885,7 @@ struct Object
     uint64_t unk08;
 };
 
-struct EntryArray_141a90c50
+struct LocalEntryArray
 {
     Object* data;
     int32_t size;
@@ -856,21 +893,21 @@ struct EntryArray_141a90c50
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserveMore(void*,EntryArray_141a909a0*,uint32_t);
-void hkMonitorStreamStringMap_StringMap_ctor_void(Item16*);
+void hkArrayUtil_reserveMore(void*,EntryArray*,uint32_t);
+void hkMonitorStreamStringMap_StringMap_ctor_hkMonitorStreamAnalyzer(Item16*);
 
-Object* hkArray_expandOne_hkStatisticsProcess(EntryArray_141a90c50* array)
+Object* hkArray_expandOne_hkMonitorStreamStringMap(LocalEntryArray* array)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (EntryArray_141a909a0*)array, 0x10);
+        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (EntryArray*)array, 0x10);
 
     Object* entry = array->data + array->size;
     if (entry != 0)
-        hkMonitorStreamStringMap_StringMap_ctor_void((Item16*)entry);
+        hkMonitorStreamStringMap_StringMap_ctor_hkMonitorStreamAnalyzer((Item16*)entry);
 
     return array->data + array->size++;
 }
-}   // namespace ns_hkArray_expandOne_hkStatisticsProcess
+}   // namespace ns_hkArray_expandOne_hkMonitorStreamStringMap
 
 // @f4 0x141a90ce0
 namespace ns_hkStatisticsProcess_getProcessTag {

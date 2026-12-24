@@ -38,13 +38,13 @@ class BGSDynamicPersistenceManager {
   public:
     bool DemoteReference(TESObjectREFR *, TESForm *, bool);
 };
-extern BGSDynamicPersistenceManager *BSTSingletonExplicit_pInstanceS;
+extern BGSDynamicPersistenceManager *BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 extern IOManager *pIOManager_2;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
     unsigned previous;
-    explicit MemoryContext(unsigned value) : previous(etMemContextS_2) { etMemContextS_2 = value; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    explicit MemoryContext(unsigned value) : previous(etMemContextS) { etMemContextS = value; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 struct RefPromoteAutoLock;
 extern void BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(RefPromoteAutoLock *);
@@ -138,13 +138,13 @@ template <class Value> struct CellMap {
 };
 struct AlwaysMatchFunctor {};
 // ConditionalRemoveAt takes the task table, the hash and a reference to the cell key.
-extern bool BSTScatterTableKernel_ConditionalRemoveAt_BGSLargeRefData(CellMap<TaskPtr>::Kernel *, CellMap<TaskPtr>::Entry *, unsigned, const unsigned &,
+extern bool BSTScatterTableKernel_ConditionalRemoveAt_QueuedPromoteLargeReferencesTask(CellMap<TaskPtr>::Kernel *, CellMap<TaskPtr>::Entry *, unsigned, const unsigned &,
                           AlwaysMatchFunctor &);
 static __forceinline void RemoveTask(CellMap<TaskPtr>::Kernel &kernel, const unsigned &key) {
     unsigned hash;
     BSCRC32::GenerateCRC(hash, key, 0);
     AlwaysMatchFunctor match;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSLargeRefData(&kernel, kernel.entries, hash, key, match);
+    BSTScatterTableKernel_ConditionalRemoveAt_QueuedPromoteLargeReferencesTask(&kernel, kernel.entries, hash, key, match);
 }
 class BGSLargeRefData {
   public:
@@ -185,7 +185,7 @@ void BGSLargeRefData::DemoteLargeRefsForCell(TESObjectCELL *apCell) {
                     continue;
 
                 if (!HasFormFlag(ref, 21)) {
-                    if (BSTSingletonExplicit_pInstanceS->DemoteReference(ref, apCell, false)) {
+                    if (BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager->DemoteReference(ref, apCell, false)) {
                         if (ref->pParentCell && HasFormFlag(ref->pParentCell, 13)) {
                             const ReferenceVTable *methods =
                                 *reinterpret_cast<const ReferenceVTable *const *>(ref.ptr);

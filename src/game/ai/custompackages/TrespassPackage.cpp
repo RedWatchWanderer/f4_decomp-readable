@@ -11,20 +11,20 @@
 #include "NiPointer.h"
 
 // @f4 0x140f5bb50
-namespace ns_lambda_3917b636_operator_call_TrespassPackage {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_TrespassPackage_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_TrespassPackage(unsigned int* apValue, void** appObject)
+bool TrespassPackage_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_TrespassPackage
+}   // namespace ns_TrespassPackage_lambda_3917b636_operator_call
 
 // @f4 0x140f5bba0
-namespace ns_lambda_4b841932_operator_call_TrespassPackage {
+namespace ns_TrespassPackage_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -32,23 +32,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_TrespassPackage(void* context, ManagedObject* const& object)
+bool TrespassPackage_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_TrespassPackage
+}   // namespace ns_TrespassPackage_lambda_4b841932_operator_call
 
 // @f4 0x140f5bbf0
 namespace ns_Trespass_RegisterSink {
@@ -91,7 +91,7 @@ void Trespass_NotifyOfTrespass(void* apValue)
 }   // namespace ns_Trespass_NotifyOfTrespass
 
 // @f4 0x140f5bc80
-namespace ns_TrespassPackage_ctor_void {
+namespace ns_TrespassPackage_ctor {
 extern "C" void TESPackage_ctor(void* self);
 extern "C" void* TrespassPackage_vftable;
 
@@ -104,7 +104,7 @@ struct TrespassPackage {
     uint32_t unkDC;
 };
 
-extern "C" TrespassPackage* TrespassPackage_ctor_void(TrespassPackage* self)
+extern "C" TrespassPackage* TrespassPackage_ctor(TrespassPackage* self)
 {
     TESPackage_ctor(self);
     self->vtable = &TrespassPackage_vftable;
@@ -114,26 +114,26 @@ extern "C" TrespassPackage* TrespassPackage_ctor_void(TrespassPackage* self)
     self->unkDC = 3;
     return self;
 }
-}   // namespace ns_TrespassPackage_ctor_void
+}   // namespace ns_TrespassPackage_ctor
 
 // @f4 0x140f5bcd0
-namespace ns_TrespassPackage_ctor_Actor_TESForm_int {
+namespace ns_TrespassPackage_ctor_Actor {
 extern uint8_t TrespassPackage_vftable[];
 void TESPackage_ctor();
 void TESPackage_SetPackType(uint64_t, uint64_t);
-void PackageLocation_ctor_void(uint64_t);
+void PackageLocation_ctor(uint64_t);
 void PackageLocation_SetLocReference(uint64_t, uint64_t);
 void TESPackage_SetPackageLocation(uint64_t, uint64_t);
-void PackageTarget_ctor_void(uint64_t);
+void PackageTarget_ctor(uint64_t);
 void TESPackage_SetPackageTarget(uint64_t, uint64_t);
 void PackageTarget_SetTargType(uint64_t, uint64_t);
-void PackageTarget_SetTargReference_TESObjectREFR(uint64_t, uint64_t);
+void PackageTarget_SetTargReference(uint64_t, uint64_t);
 void PackageTarget_SetTargValue(uint64_t, uint32_t);
 void PackageTarget_dtor(uint64_t);
 void PackageLocation_dtor(uint64_t);
 
 uint64_t *
-TrespassPackage_ctor_Actor_TESForm_int(uint64_t *argument1,uint64_t argument2,uint64_t argument3,uint32_t argument4)
+TrespassPackage_ctor_Actor(uint64_t *argument1,uint64_t argument2,uint64_t argument3,uint32_t argument4)
 
 {
   uint8_t value1 [24];
@@ -145,14 +145,14 @@ TrespassPackage_ctor_Actor_TESForm_int(uint64_t *argument1,uint64_t argument2,ui
   argument1[0x1a] = argument3;
   TESPackage_SetPackType((uint64_t)(argument1),(uint64_t)(0x17));
   *(uint32_t *)(argument1 + 4) = *(uint32_t *)(argument1 + 4) | 6;
-  PackageLocation_ctor_void((uint64_t)(value2));
+  PackageLocation_ctor((uint64_t)(value2));
   PackageLocation_SetLocReference((uint64_t)(value2),(uint64_t)(argument2));
   TESPackage_SetPackageLocation((uint64_t)(argument1),(uint64_t)(value2));
-  PackageTarget_ctor_void((uint64_t)(value1));
+  PackageTarget_ctor((uint64_t)(value1));
   TESPackage_SetPackageTarget((uint64_t)(argument1),(uint64_t)(value1));
   *(uint32_t *)(argument1 + 0x18) = 0x12;
   PackageTarget_SetTargType((uint64_t)(argument1[8]),(uint64_t)(0));
-  PackageTarget_SetTargReference_TESObjectREFR((uint64_t)(argument1[8]),(uint64_t)(argument2));
+  PackageTarget_SetTargReference((uint64_t)(argument1[8]),(uint64_t)(argument2));
   PackageTarget_SetTargValue((uint64_t)(argument1[8]),(uint32_t)(400));
   *(uint32_t *)(argument1 + 0x1b) = 0xffffffff;
   *(uint32_t *)((int64_t)argument1 + 0xdc) = argument4;
@@ -161,7 +161,7 @@ TrespassPackage_ctor_Actor_TESForm_int(uint64_t *argument1,uint64_t argument2,ui
   PackageLocation_dtor((uint64_t)(value2));
   return argument1;
 }
-}   // namespace ns_TrespassPackage_ctor_Actor_TESForm_int
+}   // namespace ns_TrespassPackage_ctor_Actor
 
 // @f4 0x140f5bdf0
 namespace ns_TrespassPackage_dtor {
@@ -248,7 +248,7 @@ void TrespassPackage_ModWarning(Record* record, int value)
 namespace ns_TrespassPackage_SaveGame {
 extern "C" void TESPackage_SaveGame(void* self);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
-extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(void* self, void* data, uint32_t a);
+extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(void* self, void* data, uint32_t a);
 
 struct Src {
     uint8_t unk00[0xc8];
@@ -311,7 +311,7 @@ extern "C" void TrespassPackage_SaveGame(Src* src, Dst* dst)
     *reinterpret_cast<uint32_t*>(dst->data + dst->size) = v4;
     dst->size = idx;
 
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(dst, src->p_d0, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(dst, src->p_d0, 0);
 }
 }   // namespace ns_TrespassPackage_SaveGame
 
@@ -352,30 +352,30 @@ void TrespassPackage_LoadGame(TrespassPackageLoadView* package, TrespassPackageL
 }   // namespace ns_TrespassPackage_LoadGame
 
 // @f4 0x140f5c050
-namespace ns_lambda_54218c50_operator_call {
+namespace ns_TrespassPackage_lambda_54218c50_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_54218c50_operator_call(Target** slot)
+int TrespassPackage_lambda_54218c50_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_54218c50_operator_call
+}   // namespace ns_TrespassPackage_lambda_54218c50_operator_call
 
 // @f4 0x140f5c080
-namespace ns_lambda_a233c70f_operator_call {
+namespace ns_TrespassPackage_lambda_a233c70f_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_a233c70f_operator_call(Target** slot)
+int TrespassPackage_lambda_a233c70f_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_a233c70f_operator_call
+}   // namespace ns_TrespassPackage_lambda_a233c70f_operator_call
 
 // @f4 0x140f5c0a0
 namespace ns_Trespass_QEventSource {
@@ -421,58 +421,58 @@ void* Trespass_QEventSource()
 }   // namespace ns_Trespass_QEventSource
 
 // @f4 0x140f5c150
-namespace ns_lambda_e82d032a_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_TrespassPackage_lambda_e82d032a_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_e82d032a_operator_call(unsigned int* apValue, void** appObject)
+bool TrespassPackage_lambda_e82d032a_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_e82d032a_operator_call
+}   // namespace ns_TrespassPackage_lambda_e82d032a_operator_call
 
 // @f4 0x140f5c1d0
-namespace ns_lambda_dce50053_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_TrespassPackage_lambda_dce50053_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_dce50053_operator_call(unsigned int* apValue, void** appObject)
+bool TrespassPackage_lambda_dce50053_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_dce50053_operator_call
+}   // namespace ns_TrespassPackage_lambda_dce50053_operator_call
 
 // @f4 0x140f5c280
-namespace ns_lambda_bb4fedf1_operator_call {
+namespace ns_TrespassPackage_lambda_bb4fedf1_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_bb4fedf1_operator_call(void*, void** handle)
+bool TrespassPackage_lambda_bb4fedf1_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_bb4fedf1_operator_call
+}   // namespace ns_TrespassPackage_lambda_bb4fedf1_operator_call
 
 // @f4 0x140f5c2a0
-namespace ns_lambda_bb4fedf1_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TrespassPackage_lambda_bb4fedf1_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_bb4fedf1_helper_func_cdecl(void* entry)
+bool TrespassPackage_lambda_bb4fedf1_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_bb4fedf1_helper_func_cdecl
+}   // namespace ns_TrespassPackage_lambda_bb4fedf1_helper_func_cdecl
 
 // @f4 0x140f5c2f0
-namespace ns_lambda_7e657b3c_operator_call {
+namespace ns_TrespassPackage_lambda_7e657b3c_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -480,26 +480,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_7e657b3c_operator_call(void* context, ManagedObject* const& object)
+bool TrespassPackage_lambda_7e657b3c_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_7e657b3c_operator_call
+}   // namespace ns_TrespassPackage_lambda_7e657b3c_operator_call
 
 // @f4 0x140f5c340
-namespace ns_lambda_7e657b3c_helper_func_cdecl {
+namespace ns_TrespassPackage_lambda_7e657b3c_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -507,26 +507,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_7e657b3c_helper_func_cdecl(ManagedObject* const& object)
+bool TrespassPackage_lambda_7e657b3c_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_7e657b3c_helper_func_cdecl
+}   // namespace ns_TrespassPackage_lambda_7e657b3c_helper_func_cdecl
 
 // @f4 0x140f5c3c0
-namespace ns_lambda_d5a5ca68_operator_call {
+namespace ns_TrespassPackage_lambda_d5a5ca68_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -544,28 +544,28 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_d5a5ca68_operator_call(TypeMatcher* matcher, Form** slot)
+int TrespassPackage_lambda_d5a5ca68_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_d5a5ca68_operator_call
+}   // namespace ns_TrespassPackage_lambda_d5a5ca68_operator_call
 
 // @f4 0x140f5c400
-namespace ns_lambda_610e710a_operator_call {
+namespace ns_TrespassPackage_lambda_610e710a_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_610e710a_operator_call(void* apArg1)
+int TrespassPackage_lambda_610e710a_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_610e710a_operator_call
+}   // namespace ns_TrespassPackage_lambda_610e710a_operator_call
 
 // @f4 0x140f5c440
-namespace ns_lambda_81c0d4cd_operator_call {
+namespace ns_TrespassPackage_lambda_81c0d4cd_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -595,17 +595,17 @@ struct Functor
     }
 };
 
-uint32_t lambda_81c0d4cd_operator_call(Functor* self, Form** form)
+uint32_t TrespassPackage_lambda_81c0d4cd_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_81c0d4cd_operator_call
+}   // namespace ns_TrespassPackage_lambda_81c0d4cd_operator_call
 
 // @f4 0x140f5c4a0
-namespace ns_Find_TrespassPackage {
+namespace ns_Find_Trespass_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_TrespassPackage(Arr* arr, void* key, uint32_t start)
+int Find_Trespass_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
 {
     int result = -1;
     uint32_t count = arr->count;
@@ -615,17 +615,17 @@ int Find_TrespassPackage(Arr* arr, void* key, uint32_t start)
     }
     return result;
 }
-}   // namespace ns_Find_TrespassPackage
+}   // namespace ns_Find_Trespass_Event_ArrayEqualFunctor
 
 // @f4 0x140f5c4f0
-namespace ns_Find_TrespassPackage_2 {
+namespace ns_Find_BSTEventSink_Trespass_Event {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_TrespassPackage_2(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_Trespass_Event(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -635,10 +635,10 @@ int32_t Find_TrespassPackage_2(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_TrespassPackage_2
+}   // namespace ns_Find_BSTEventSink_Trespass_Event
 
 // @f4 0x140f5c540
-namespace ns_IsInArray_TrespassPackage {
+namespace ns_IsInArray_Trespass_Event_ArrayEqualFunctor {
 struct BSTEventSinkTrespass_Event;  // BSTEventSink<Trespass::Event>
 
 // BSTArray<BSTEventSink<Trespass::Event>*, BSTArrayHeapAllocator>
@@ -662,10 +662,10 @@ bool IsInArray(BSTEventSinkTrespass_EventPtrArray& array, BSTEventSinkTrespass_E
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TrespassPackage
+}   // namespace ns_IsInArray_Trespass_Event_ArrayEqualFunctor
 
 // @f4 0x140f5c5a0
-namespace ns_IsInArray_TrespassPackage_2 {
+namespace ns_IsInArray_BSTEventSink_Trespass_Event {
 struct BSTEventSinkTrespass_Event;  // BSTEventSink<Trespass::Event>
 
 // BSTArray<BSTEventSink<Trespass::Event>*, BSTArrayHeapAllocator>
@@ -684,7 +684,7 @@ bool IsInArray(BSTEventSinkTrespass_EventPtrArray& array, BSTEventSinkTrespass_E
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TrespassPackage_2
+}   // namespace ns_IsInArray_BSTEventSink_Trespass_Event
 
 // @f4 0x140f5c600
 namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_ctor {
@@ -888,7 +888,7 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTEventSink_Tr
 }   // namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_Add
 
 // @f4 0x140f5c8f0
-namespace ns_BSTArray_AddUninitialized_TrespassPackage {
+namespace ns_BSTArray_AddUninitialized_Trespass {
 struct BSTEventSinkTrespass_Event;  // BSTEventSink<Trespass::Event>
 
 // BSTArray<BSTEventSink<Trespass::Event>*, BSTArrayHeapAllocator>
@@ -903,7 +903,7 @@ uint32_t BSTEventSinkTrespass_EventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTrespass_Event*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TrespassPackage
+}   // namespace ns_BSTArray_AddUninitialized_Trespass
 
 // @f4 0x140f5c930
 namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_Clear {
@@ -1357,45 +1357,45 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TrespassPackage
 
 // @f4 0x142ab24f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TrespassPackage {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TrespassPackage();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TrespassPackage()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TrespassPackage);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TrespassPackage
 
 // @f4 0x142ab2500
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TrespassPackage {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TrespassPackage();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TrespassPackage()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TrespassPackage);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TrespassPackage
 
 // @f4 0x142ab2510
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TrespassPackage {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TrespassPackage();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TrespassPackage()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TrespassPackage);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TrespassPackage
 
 // @f4 0x142ab2520
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage_4 {
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage_4;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TrespassPackage {
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TrespassPackage;
 void atexit_atonexit(void *object);
 
-void init_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage_4() { atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage_4); }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage_4
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TrespassPackage() { atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TrespassPackage); }
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TrespassPackage
 
 // @f4 0x142ab2530
 namespace ns_init_DEG_15_TrespassPackage {
@@ -1423,11 +1423,11 @@ void init_DEG_1_TrespassPackage()
 // @f4 0x142ab2570
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TrespassPackage {
 extern unsigned char EmptyIdentifierSC_TrespassPackage[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_TrespassPackage()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TrespassPackage, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TrespassPackage, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TrespassPackage
 
@@ -1532,12 +1532,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -1549,40 +1549,40 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TrespassPackage
 
 // @f4 0x142be6af0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TrespassPackage {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TrespassPackage()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TrespassPackage
 
 // @f4 0x142be6b00
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TrespassPackage {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TrespassPackage()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TrespassPackage
 
 // @f4 0x142be6b10
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TrespassPackage {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TrespassPackage()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TrespassPackage
 
 // @f4 0x142be6b20
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TrespassPackage {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TrespassPackage()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TrespassPackage_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TrespassPackage
 
 // @f4 0x142be6b30
 namespace ns_atexit_Trespass_anonymous_namespace_QEventSource_evtSource {

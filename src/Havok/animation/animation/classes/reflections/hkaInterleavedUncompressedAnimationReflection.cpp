@@ -68,7 +68,7 @@ Object* hkaInterleavedUncompressedAnimation_ctor(Object* apArg1)
 namespace ns_hkaInterleavedUncompressedAnimation_dtor {
 class Allocator;
 
-class Allocator_141e13210 {
+class LocalAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -97,7 +97,7 @@ struct Object {
     Object2 second;
 };
 
-static inline void releaseBuffer(Allocator_141e13210* allocator, Object2* buffer, uint32_t elementSize)
+static inline void releaseBuffer(LocalAllocator* allocator, Object2* buffer, uint32_t elementSize)
 {
     int32_t count = buffer->count;
     buffer->field = 0;
@@ -114,7 +114,7 @@ void hkaAnimation_dtor(Object* object);
 
 void hkaInterleavedUncompressedAnimation_dtor(Object* object)
 {
-    Allocator_141e13210* allocator = reinterpret_cast<Allocator_141e13210*>(&hkContainerHeapAllocator_s_alloc);
+    LocalAllocator* allocator = reinterpret_cast<LocalAllocator*>(&hkContainerHeapAllocator_s_alloc);
     releaseBuffer(allocator, &object->second, 4);
     releaseBuffer(allocator, &object->first, 48);
     return hkaAnimation_dtor(object);
@@ -229,8 +229,8 @@ extern void (*hkaInterleavedUncompressedAnimationTypeInfo_m_finishLoadedObjectFu
 extern void (*hkaInterleavedUncompressedAnimationTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkaInterleavedUncompressedAnimationTypeInfo_m_vtable;
 extern unsigned __int64 hkaInterleavedUncompressedAnimationTypeInfo_m_size;
-extern char string_1590[];
-extern char string_2283[];
+extern char str_hkaInterleavedUncompressedAnimation[];
+extern char str_hkaInterleavedUncompressedAnimation_2[];
 void* getVtablehkaInterleavedUncompressedAnimation();
 void finishLoadedObjecthkaInterleavedUncompressedAnimation();
 void cleanupLoadedObjecthkaInterleavedUncompressedAnimation();
@@ -238,8 +238,8 @@ void cleanupLoadedObjecthkaInterleavedUncompressedAnimation();
 void init_hkaInterleavedUncompressedAnimationTypeInfo()
 {
 	void* pResult = getVtablehkaInterleavedUncompressedAnimation();
-	hkaInterleavedUncompressedAnimationTypeInfo = string_1590;
-	hkaInterleavedUncompressedAnimationTypeInfo_m_scopedName = string_2283;
+	hkaInterleavedUncompressedAnimationTypeInfo = str_hkaInterleavedUncompressedAnimation;
+	hkaInterleavedUncompressedAnimationTypeInfo_m_scopedName = str_hkaInterleavedUncompressedAnimation_2;
 	hkaInterleavedUncompressedAnimationTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkaInterleavedUncompressedAnimation;
 	hkaInterleavedUncompressedAnimationTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkaInterleavedUncompressedAnimation;
 	hkaInterleavedUncompressedAnimationTypeInfo_m_vtable = pResult;

@@ -68,7 +68,7 @@ Object* hkbBlendingTransitionEffectInternalState_ctor(Object* apArg1)
 
 // @f4 0x141de0620
 namespace ns_hkbBlendingTransitionEffectInternalState_dtor {
-class Object_141de0800;
+class LocalObject;
 
 class Allocator {
 public:
@@ -79,10 +79,10 @@ public:
     virtual void unk20(void* block, uint32_t bytes);
 };
 
-extern Object_141de0800 hkContainerHeapAllocator_s_alloc;
+extern LocalObject hkContainerHeapAllocator_s_alloc;
 extern char hkBaseObject_vftable;
 
-struct Object_141de0620 {
+struct Object {
     const void* const* vtable;
     uint8_t unk08[0x68];
     void* data;
@@ -90,7 +90,7 @@ struct Object_141de0620 {
     int32_t count;
 };
 
-void hkbBlendingTransitionEffectInternalState_dtor(Object_141de0620* object)
+void hkbBlendingTransitionEffectInternalState_dtor(Object* object)
 {
     object->unk78 = 0;
     if (object->count >= 0)

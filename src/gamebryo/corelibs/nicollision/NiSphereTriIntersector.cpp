@@ -29,7 +29,7 @@ public:
     }
 };
 
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 
 class NiTrigon
 {
@@ -37,7 +37,7 @@ public:
     NiPoint3 m_kOrigin;
     NiPoint3 m_kEdge0;
     NiPoint3 m_kEdge1;
-    NiTrigon() : m_kOrigin(NiPoint3_ZERO_2), m_kEdge0(NiPoint3_ZERO_2), m_kEdge1(NiPoint3_ZERO_2) {}
+    NiTrigon() : m_kOrigin(NiPoint3_ZERO), m_kEdge0(NiPoint3_ZERO), m_kEdge1(NiPoint3_ZERO) {}
 };
 
 class NiBoundingVolume
@@ -115,7 +115,7 @@ struct StoredPosition
     Vector3 position;
 };
 extern float real_3f800000;
-float NiSqrDistance_Compute_NiPoint3_NiTrigon_float_float(const Vector3*, const FloatMatrix3*, void*, void*);
+float NiSqrDistance_Compute_NiPoint3_NiTrigon(const Vector3*, const FloatMatrix3*, void*, void*);
 struct CollisionGeometry
 {
     unsigned char prefix[0x40];
@@ -135,7 +135,7 @@ float __thiscall CollisionGeometry::NiSphereTriIntersector_Pseudodistance(const 
     adjustedBasis.m00 = adjustedBasis.m00 + scaledTranslation.x;
     adjustedBasis.m01 = scaledTranslation.y + adjustedBasis.m01;
     adjustedBasis.m02 = scaledTranslation.z + adjustedBasis.m02;
-    return (float)(NiSqrDistance_Compute_NiPoint3_NiTrigon_float_float(&offsetPoint, &adjustedBasis, &param64, &param68) * scaling -
+    return (float)(NiSqrDistance_Compute_NiPoint3_NiTrigon(&offsetPoint, &adjustedBasis, &param64, &param68) * scaling -
                    real_3f800000);
 }
 }   // namespace ns_NiSphereTriIntersector_Pseudodistance

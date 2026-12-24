@@ -29,12 +29,12 @@ inline MemoryManager& MemoryManager::GetSingleton()
 }
 
 // current memory context of this thread
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct MemoryContextScope
 {
-    explicit MemoryContextScope(uint32_t aContext) : uiOld(etMemContextS_2) { etMemContextS_2 = aContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiOld; }
+    explicit MemoryContextScope(uint32_t aContext) : uiOld(etMemContextS) { etMemContextS = aContext; }
+    ~MemoryContextScope() { etMemContextS = uiOld; }
     uint32_t uiOld;
 };
 

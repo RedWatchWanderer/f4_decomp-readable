@@ -60,7 +60,7 @@ protected:
 };
 
 // vftable of the _Func_impl holding GetExternalServerStatus' lambda
-extern const void* const std_Func_impl_vftable_190[];
+extern const void* const std_Func_impl_vftable_lambda_d63480f7[];
 
 // the allocator of the _Func_impl: the game's operator new
 struct ExternalServerStatusLambdaAllocator
@@ -79,7 +79,7 @@ class __declspec(novtable) ExternalServerStatusLambdaImpl : public ExternalServe
 {
 public:
     ExternalServerStatusLambdaImpl(const ExternalServerStatusLambda& arLambda, const ExternalServerStatusLambdaAllocator& arAllocator)
-        : ExternalServerStatusFunctionImplBase(std_Func_impl_vftable_190), kLambda(arLambda), kAllocator(arAllocator)
+        : ExternalServerStatusFunctionImplBase(std_Func_impl_vftable_lambda_d63480f7), kLambda(arLambda), kAllocator(arAllocator)
     {
     }
 

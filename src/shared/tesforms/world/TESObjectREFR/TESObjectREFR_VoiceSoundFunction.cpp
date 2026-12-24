@@ -1,4 +1,4 @@
-extern const char string_88[];
+extern const char str_sound[];
 #include "Setting.h"
 extern SettingT<GameSettingCollection> fSubtitleSpeechDelay;
 #include "BSFixedString.h"
@@ -51,7 +51,7 @@ extern bool BSAudioManager_GetSoundHandle(BSAudioManager *self, class BSSoundHan
                           void *apData);
 extern class BGSSoundOutput *TESTopicInfo_GetSoundOutputModel(TESTopicInfo const *self);
 extern char const *BSFixedString_QString(BSFixedString const *self);
-extern int LipSynchAnimDB_Request_LipSynchAnim_2(char const *apNameText, void *arResult);
+extern int LipSynchAnimDB_Request_char(char const *apNameText, void *arResult);
 extern char const *BSResource_PrepareName(char *apBuffer, unsigned int auiBufferSize,
                                  char const *apName, char const *apPrefix);
 extern void RadioManager_RadioFile(unsigned int auiSceneID,
@@ -273,13 +273,13 @@ inline RefHandle HandleFor(TESObjectREFR *ref) {
     BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(h, ref);
   return h;
 }
-extern SubtitleManager *BSTSingletonSDMBase_pinstanceS_38;
+extern SubtitleManager *BSTSingletonSDMBase_pinstanceS_SubtitleManager;
 extern Actor *pPlayer_2;
 
 struct LipEntry;
 struct LipQueue {
   void *lock, *head, **tail;
-  void BSResource_EntryQueue_Push_BGSProcedureHeadtrack(LipEntry *entry) throw();
+  void BSResource_EntryQueue_Push_LipSynchAnim(LipEntry *entry) throw();
 };
 struct LipDatabase {
   char cache[0x2700];
@@ -289,11 +289,11 @@ struct LipDatabase {
     void Push(LipEntry *entry, unsigned delay) {
       delay += uiStep;
       delay &= 1;
-      buckets[delay].BSResource_EntryQueue_Push_BGSProcedureHeadtrack(entry);
+      buckets[delay].BSResource_EntryQueue_Push_LipSynchAnim(entry);
     }
   } releaseQueue;
 };
-extern LipDatabase *BSTSingletonSDMBase_pinstanceS_22;
+extern LipDatabase *BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
 class LipHandle {
 public:
   LipEntry *entry;
@@ -301,7 +301,7 @@ public:
   ~LipHandle() {
     if (entry) {
       LipEntry *released = entry;
-      LipDatabase *db = BSTSingletonSDMBase_pinstanceS_22;
+      LipDatabase *db = BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
       if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(released))
         db->releaseQueue.Push(released, 1);
     }
@@ -329,7 +329,7 @@ struct VoiceFile {
   char path[260];
   const char *name;
   explicit VoiceFile(const char *voice)
-      : id(name = BSResource_PrepareName(path, sizeof(path), voice, string_88)) {}
+      : id(name = BSResource_PrepareName(path, sizeof(path), voice, str_sound)) {}
 };
 // src: PC_PDB_2019 0x1403ee470
 bool TESObjectREFR::VoiceSoundFunction(BSSoundHandle &arOutHandle,
@@ -388,7 +388,7 @@ bool TESObjectREFR::VoiceSoundFunction(BSSoundHandle &arOutHandle,
         const char *voice = BSFixedString_QString(&response->strVoice);
         if (voice && *voice) {
           LipHandle hlipFile;
-          LipSynchAnimDB_Request_LipSynchAnim_2(voice, &hlipFile);
+          LipSynchAnimDB_Request_char(voice, &hlipFile);
           VoiceFile tmpID(voice);
           if (radio && GetCurrentScene())
             RadioManager_RadioFile(GetCurrentScene()->iFormID, *this, arOutHandle,
@@ -431,7 +431,7 @@ bool TESObjectREFR::VoiceSoundFunction(BSSoundHandle &arOutHandle,
         bool spokenToPlayer = apTarget == pPlayer_2 ||
                               (apOutputModel && !(apOutputModel->uiFlags & 1));
         if (!radio || !GetCurrentScene())
-          SubtitleManager_ShowSubtitle(BSTSingletonSDMBase_pinstanceS_38, this, response->cText, info,
+          SubtitleManager_ShowSubtitle(BSTSingletonSDMBase_pinstanceS_SubtitleManager, this, response->cText, info,
                         spokenToPlayer);
       }
     }

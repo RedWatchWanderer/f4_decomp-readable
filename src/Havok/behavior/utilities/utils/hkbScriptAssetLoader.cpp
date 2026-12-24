@@ -77,9 +77,9 @@ public:
 extern uint8_t * hkContainerHeapAllocator_s_alloc;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 void hkStringPtr_dtor(uint8_t *);
-void hkString_strFree_char_hkMemoryAllocator(char *, uint8_t *);
+void hkString_strFree_hkMemoryAllocator(char *, uint8_t *);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_clear(uint8_t *);
-uint8_t * hkCachedHashMap_getIterator_hkStringMap(uint8_t *);
+uint8_t * hkCachedHashMap_getIterator_hkContainerHeapAllocator(uint8_t *);
 uint64_t hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getKey(uint8_t *, uint8_t *);
 uint8_t * hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext(uint8_t *, uint8_t *);
 uint64_t hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue(uint8_t *, uint8_t *);
@@ -99,7 +99,7 @@ void hkbScriptAssetLoader::clearEntries()
     this_00 = (uint8_t *)(self + 0x18);
     {
     uint8_t home_8;
-    v1 = hkCachedHashMap_getIterator_hkStringMap(this_00);
+    v1 = hkCachedHashMap_getIterator_hkContainerHeapAllocator(this_00);
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(this_00,&home_8,v1);
     while (home_8 != (uint8_t)0x0) {
         _Var2 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue(this_00,v1);
@@ -124,11 +124,11 @@ void hkbScriptAssetLoader::clearEntries()
     }
     {
     uint8_t home_8;
-    v1 = hkCachedHashMap_getIterator_hkStringMap(this_00);
+    v1 = hkCachedHashMap_getIterator_hkContainerHeapAllocator(this_00);
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(this_00,&home_8,v1);
     while (home_8 != (uint8_t)0x0) {
         v4 = (char *)hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getKey(this_00,v1);
-        hkString_strFree_char_hkMemoryAllocator(v4,(uint8_t *)&hkContainerHeapAllocator_s_alloc);
+        hkString_strFree_hkMemoryAllocator(v4,(uint8_t *)&hkContainerHeapAllocator_s_alloc);
         v1 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext(this_00,v1);
         hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(this_00,&home_8,v1);
     }
@@ -560,7 +560,7 @@ template void hkStorageStringMap<hkbScriptAssetLoader::ScriptEntry*, hkContainer
 }   // namespace ns_hkStorageStringMap_clear_hkbScriptAssetLoader
 
 // @f4 0x141a5e370
-namespace ns_hkStorageStringMap_insert_char_hkbScriptAssetLoader_ScriptEntry {
+namespace ns_hkStorageStringMap_insert_hkbScriptAssetLoader {
 extern char hkContainerHeapAllocator_s_alloc;
 
 // src: PC_PDB_2019 0x1417c8ad0
@@ -633,7 +633,7 @@ struct StorageStringMap : StringMap {
 };
 
 // Sets the value stored under key, copying the key when it is new, and returns the stored key.
-const char* hkStorageStringMap_insert_char_hkbScriptAssetLoader_ScriptEntry(StorageStringMap* self, const char* key, Type* val)
+const char* hkStorageStringMap_insert_hkbScriptAssetLoader(StorageStringMap* self, const char* key, Type* val)
 {
     Dummy* it = self->findKey(key);
     if (!self->isValid(it))
@@ -648,7 +648,7 @@ const char* hkStorageStringMap_insert_char_hkbScriptAssetLoader_ScriptEntry(Stor
     }
     return key;
 }
-}   // namespace ns_hkStorageStringMap_insert_char_hkbScriptAssetLoader_ScriptEntry
+}   // namespace ns_hkStorageStringMap_insert_hkbScriptAssetLoader
 
 // @f4 0x141a5e420
 namespace ns_hkStringMap_isValid_hkbScriptAssetLoader {

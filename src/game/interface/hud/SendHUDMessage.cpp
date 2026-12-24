@@ -22,13 +22,13 @@ struct QueuedHandle {
 };
 
 const QueuedHandle* HUDMode_QInvalid();  // the empty handle
-void GenerateHUDMessage_BSFixedString_bool_BSFixedString(HandleQueueGlobal* queue, bool add, QueuedHandle* handle);  // queues the request
+void GenerateHUDMessage_SendHUDMessage(HandleQueueGlobal* queue, bool add, QueuedHandle* handle);  // queues the request
 
 // src: reasoned name (one instance of a template). Queues an add request for the handle unless it is empty.
 void SendHUDMessage_PushHudMode(QueuedHandle* handle)
 {
     if (handle->value != HUDMode_QInvalid()->value) {
-        GenerateHUDMessage_BSFixedString_bool_BSFixedString(&HUDCRC32_HDT_SET_MODE, true, handle);
+        GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, true, handle);
     }
 }
 }   // namespace ns_SendHUDMessage_PushHudMode
@@ -45,13 +45,13 @@ struct QueuedHandle {
 };
 
 const QueuedHandle* HUDMode_QInvalid();  // the empty handle
-void GenerateHUDMessage_BSFixedString_bool_BSFixedString(HandleQueueGlobal* queue, bool add, QueuedHandle* handle);  // queues the request
+void GenerateHUDMessage_SendHUDMessage(HandleQueueGlobal* queue, bool add, QueuedHandle* handle);  // queues the request
 
 // src: reasoned name (one instance of a template). Queues a remove request for the handle unless it is empty.
 void SendHUDMessage_PopHudMode(QueuedHandle* handle)
 {
     if (handle->value != HUDMode_QInvalid()->value) {
-        GenerateHUDMessage_BSFixedString_bool_BSFixedString(&HUDCRC32_HDT_SET_MODE, false, handle);
+        GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, false, handle);
     }
 }
 }   // namespace ns_SendHUDMessage_PopHudMode
@@ -59,7 +59,7 @@ void SendHUDMessage_PopHudMode(QueuedHandle* handle)
 // @f4 0x140ae2070
 namespace ns_SendHUDMessage_SetHUDMode {
 extern "C" void* HUDMode_QInvalid();
-extern "C" void GenerateHUDMessage_BSFixedString_bool_BSFixedString(void* a, uint8_t b, void* c);
+extern "C" void GenerateHUDMessage_SendHUDMessage(void* a, uint8_t b, void* c);
 extern "C" char HUDCRC32_HDT_SET_MODE;
 
 extern "C" void SendHUDMessage_SetHUDMode(void* self, uint8_t flag)
@@ -67,7 +67,7 @@ extern "C" void SendHUDMessage_SetHUDMode(void* self, uint8_t flag)
     void* p = HUDMode_QInvalid();
     void* v = *reinterpret_cast<void**>(p);
     if (*reinterpret_cast<void**>(self) != v) {
-        GenerateHUDMessage_BSFixedString_bool_BSFixedString(&HUDCRC32_HDT_SET_MODE, flag, self);
+        GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, flag, self);
     }
 }
 }   // namespace ns_SendHUDMessage_SetHUDMode
@@ -107,9 +107,9 @@ public:
 
 typedef BSTGlobalEvent::EventSource<PlayerWeaponReloadEvent> ReloadSource;
 
-extern ReloadSource* BSTSingletonSDMBase_pinstanceS_137;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_38[];
-extern char* BSTSingletonSDMBase_pinstanceS_8;
+extern ReloadSource* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerWeaponReloadEvent[];
+extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 namespace SendHUDMessage
 {
@@ -120,11 +120,11 @@ namespace SendHUDMessage
 void SendHUDMessage::OnPlayerReloaded()
 {
     PlayerWeaponReloadEvent kEvent(true, true);
-    ReloadSource* reg = BSTSingletonSDMBase_pinstanceS_137;
+    ReloadSource* reg = BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent;
     if (!reg)
     {
-        reg = new (BSTSingletonSDMOpStaticBuffer_cBuffer_38) ReloadSource(BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_137 = reg;
+        reg = new (BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerWeaponReloadEvent) ReloadSource(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent = reg;
     }
     reg->source.Notify(kEvent);
 }
@@ -133,9 +133,9 @@ void SendHUDMessage::OnPlayerReloaded()
 // @f4 0x140ae2110
 namespace ns_SendHUDMessage_OnPlayerSetWeaponState {
 extern "C" void* pPlayer_2;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_141;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_8;
-extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_42;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerSetWeaponStateEvent;
 extern "C" void* BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(void* a, void* b);
 extern "C" void BSTEventSource_PlayerSetWeaponStateEvent_Notify(void* a, void* b);
 
@@ -148,7 +148,7 @@ extern "C" void SendHUDMessage_OnPlayerSetWeaponState()
 {
     Cls* p = static_cast<Cls*>(pPlayer_2);
     uint32_t v = (p->f134 >> 1) & 7;
-    void* q = BSTSingletonSDMBase_pinstanceS_141;
+    void* q = BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent;
     struct {
         uint32_t value;
         uint8_t flag;
@@ -156,8 +156,8 @@ extern "C" void SendHUDMessage_OnPlayerSetWeaponState()
     local.flag = 1;
     local.value = v;
     if (q == nullptr) {
-        q = BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_42, (uint8_t*)BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_141 = q;
+        q = BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerSetWeaponStateEvent, (uint8_t*)BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent = q;
     }
     BSTEventSource_PlayerSetWeaponStateEvent_Notify((uint8_t*)q + 0x10, &local);
 }
@@ -169,7 +169,7 @@ extern uint8_t HUDCRC32_HDT_SET_MODE[];
 
 void** HUDMode_QAutoVanity(); // current
 void** HUDMode_QInvalid(); // previous
-void   GenerateHUDMessage_BSFixedString_bool_BSFixedString(void* manager, bool flag, void** current);
+void   GenerateHUDMessage_SendHUDMessage(void* manager, bool flag, void** current);
 
 // Notifies the manager when the current value changed.
 void SendHUDMessage_AutoVanityMode(bool flag)
@@ -177,7 +177,7 @@ void SendHUDMessage_AutoVanityMode(bool flag)
     void** current = HUDMode_QAutoVanity();
     if (*current != *HUDMode_QInvalid())
     {
-        GenerateHUDMessage_BSFixedString_bool_BSFixedString(HUDCRC32_HDT_SET_MODE, flag, current);
+        GenerateHUDMessage_SendHUDMessage(HUDCRC32_HDT_SET_MODE, flag, current);
     }
 }
 }   // namespace ns_SendHUDMessage_AutoVanityMode
@@ -194,12 +194,12 @@ struct IdHolder14 {
     uint32_t id;  // 14
 };
 
-void GenerateHUDMessage_BSFixedString_bool_char_u_int(RequestQueueGlobal* queue, bool add, void* extra, uint32_t id);  // queues the request
+void GenerateHUDMessage_uint(RequestQueueGlobal* queue, bool add, void* extra, uint32_t id);  // queues the request
 
 // src: reasoned name (a forwarder). Queues an add request for the holder's id.
 void SendHUDMessage_SendFlashMeterMessage(IdHolder14* holder)
 {
-    GenerateHUDMessage_BSFixedString_bool_char_u_int(&HUDCRC32_HDT_FLASH_METER, true, 0, holder->id);
+    GenerateHUDMessage_uint(&HUDCRC32_HDT_FLASH_METER, true, 0, holder->id);
 }
 }   // namespace ns_SendHUDMessage_SendFlashMeterMessage
 
@@ -223,9 +223,9 @@ extern "C" void BSFixedString_dtor(BSFixedString* str);
 extern "C" void BSFixedStringCS_dtor(BSFixedStringCS* str);
 
 extern BSFixedString HUDCRC32_HDT_QUEST_ADDED;
-extern BSTGlobalEventEventSourceHUDNotificationEvent BSTSingletonSDMOpStaticBuffer_cBuffer_92;
-extern void* BSTSingletonSDMBase_pinstanceS_8;
-extern BSTGlobalEventEventSourceHUDNotificationEvent* BSTSingletonSDMBase_pinstanceS_193;
+extern BSTGlobalEventEventSourceHUDNotificationEvent BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent;
+extern void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern BSTGlobalEventEventSourceHUDNotificationEvent* BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
 
 class HUDNotificationEvent
 {
@@ -248,10 +248,10 @@ void SendHUDMessage::DisplayQuestStarted(TESQuest& arQuest)
     HUDNotificationEvent event;
     HUDNotificationEvent* result = HUDNotificationEvent_ctor_BSFixedString_TESQuest(&event, HUDCRC32_HDT_QUEST_ADDED, arQuest);
     if (!result->valid) {
-        BSTGlobalEventEventSourceHUDNotificationEvent* source = BSTSingletonSDMBase_pinstanceS_193;
+        BSTGlobalEventEventSourceHUDNotificationEvent* source = BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
         if (!source) {
-            source = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_92, static_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_8) + 0x10);
-            BSTSingletonSDMBase_pinstanceS_193 = source;
+            source = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent, static_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer) + 0x10);
+            BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent = source;
         }
         BSTEventSource_HUDNotificationEvent_Notify(reinterpret_cast<BSTEventSourceHUDNotificationEvent*>(reinterpret_cast<uint8_t*>(source) + 0x10), result);
     }
@@ -264,9 +264,9 @@ void SendHUDMessage::DisplayQuestStarted(TESQuest& arQuest)
 // @f4 0x140ae2270
 namespace ns_SendHUDMessage_DisplayQuestFailed {
 extern "C" void* HUDCRC32_HDT_QUEST_FAILED;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_193;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_8;
-extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_92;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent;
 extern "C" void* HUDNotificationEvent_ctor_BSFixedString_TESQuest(void* self, void* a, void* b);
 extern "C" void* BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(void* self, void* a);
 extern "C" void BSTEventSource_HUDNotificationEvent_Notify(void* self, void* a);
@@ -278,10 +278,10 @@ extern "C" void SendHUDMessage_DisplayQuestFailed(void* a)
     uint8_t buf[0x38];
     void* r = HUDNotificationEvent_ctor_BSFixedString_TESQuest(buf, &HUDCRC32_HDT_QUEST_FAILED, a);
     if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(r) + 0x3C) == 0) {
-        void* p = BSTSingletonSDMBase_pinstanceS_193;
+        void* p = BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
         if (p == nullptr) {
-            p = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_92, reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_8) + 0x10);
-            BSTSingletonSDMBase_pinstanceS_193 = p;
+            p = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent, reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer) + 0x10);
+            BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent = p;
         }
         BSTEventSource_HUDNotificationEvent_Notify(reinterpret_cast<uint8_t*>(p) + 0x10, r);
     }
@@ -323,11 +323,11 @@ extern "C" void BSFixedStringCS_dtor(void* string);
 extern "C" void BSFixedString_dtor(void* string);
 
 // Cached global event source.  src: reasoned name
-extern "C" void* BSTSingletonSDMBase_pinstanceS_193;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
 // Static storage of the global event source.  src: reasoned name
-extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_92[];
+extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent[];
 // The engine's event manager.  src: reasoned name
-extern "C" char* BSTSingletonSDMBase_pinstanceS_8;
+extern "C" char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 // Builds the event record and queues it on the global source unless the record
 // says it is not ready.  src: reasoned name
@@ -337,10 +337,10 @@ void QueueEvent(void* a, const void* b)
     TempEvent* ev = (TempEvent*)HUDNotificationEvent_ctor_TESQuest_XPChangeData(&event, a, b);
 
     if (!ev->m_ready) {
-        void* source = BSTSingletonSDMBase_pinstanceS_193;
+        void* source = BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
         if (source == NULL) {
-            source = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_92, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-            BSTSingletonSDMBase_pinstanceS_193 = source;
+            source = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+            BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent = source;
         }
         BSTEventSource_HUDNotificationEvent_Notify((char*)source + 0x10, ev);
     }
@@ -354,10 +354,10 @@ void QueueEvent(void* a, const void* b)
 // @f4 0x140ae2370
 namespace ns_SendHUDMessage_DisplayObjectiveStarted {
 extern "C" void* HUDCRC32_HDT_OBJECTIVE_ADDED;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_193;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_8;
-extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_92;
-extern "C" void* HUDNotificationEvent_ctor_BSFixedString_BGSQuestObjective(void* self, void* a, void* b);
+extern "C" void* BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent;
+extern "C" void* HUDNotificationEvent_ctor_BGSQuestObjective(void* self, void* a, void* b);
 extern "C" void* BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(void* self, void* a);
 extern "C" void BSTEventSource_HUDNotificationEvent_Notify(void* self, void* a);
 extern "C" void BSFixedStringCS_dtor(void* self);
@@ -366,12 +366,12 @@ extern "C" void BSFixedString_dtor(void* self);
 extern "C" void SendHUDMessage_DisplayObjectiveStarted(void* a)
 {
     uint8_t buf[0x38];
-    void* r = HUDNotificationEvent_ctor_BSFixedString_BGSQuestObjective(buf, &HUDCRC32_HDT_OBJECTIVE_ADDED, a);
+    void* r = HUDNotificationEvent_ctor_BGSQuestObjective(buf, &HUDCRC32_HDT_OBJECTIVE_ADDED, a);
     if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(r) + 0x3C) == 0) {
-        void* p = BSTSingletonSDMBase_pinstanceS_193;
+        void* p = BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
         if (p == nullptr) {
-            p = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_92, reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_8) + 0x10);
-            BSTSingletonSDMBase_pinstanceS_193 = p;
+            p = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent, reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer) + 0x10);
+            BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent = p;
         }
         BSTEventSource_HUDNotificationEvent_Notify(reinterpret_cast<uint8_t*>(p) + 0x10, r);
     }
@@ -384,10 +384,10 @@ extern "C" void SendHUDMessage_DisplayObjectiveStarted(void* a)
 // @f4 0x140ae23f0
 namespace ns_SendHUDMessage_DisplayObjectiveFailed {
 extern "C" void* HUDCRC32_HDT_OBJECTIVE_FAILED;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_193;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_8;
-extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_92;
-extern "C" void* HUDNotificationEvent_ctor_BSFixedString_BGSQuestObjective(void* self, void* a, void* b);
+extern "C" void* BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent;
+extern "C" void* HUDNotificationEvent_ctor_BGSQuestObjective(void* self, void* a, void* b);
 extern "C" void* BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(void* self, void* a);
 extern "C" void BSTEventSource_HUDNotificationEvent_Notify(void* self, void* a);
 extern "C" void BSFixedStringCS_dtor(void* self);
@@ -396,12 +396,12 @@ extern "C" void BSFixedString_dtor(void* self);
 extern "C" void SendHUDMessage_DisplayObjectiveFailed(void* a)
 {
     uint8_t buf[0x38];
-    void* r = HUDNotificationEvent_ctor_BSFixedString_BGSQuestObjective(buf, &HUDCRC32_HDT_OBJECTIVE_FAILED, a);
+    void* r = HUDNotificationEvent_ctor_BGSQuestObjective(buf, &HUDCRC32_HDT_OBJECTIVE_FAILED, a);
     if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(r) + 0x3C) == 0) {
-        void* p = BSTSingletonSDMBase_pinstanceS_193;
+        void* p = BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
         if (p == nullptr) {
-            p = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_92, reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_8) + 0x10);
-            BSTSingletonSDMBase_pinstanceS_193 = p;
+            p = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent, reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer) + 0x10);
+            BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent = p;
         }
         BSTEventSource_HUDNotificationEvent_Notify(reinterpret_cast<uint8_t*>(p) + 0x10, r);
     }
@@ -434,7 +434,7 @@ struct EventSource {
 };
 
 // Builds the event record at `self` and returns it.  src: reasoned name
-extern "C" void* HUDNotificationEvent_ctor_BSFixedString_BGSQuestObjective(void* self, const void* a, void* b);
+extern "C" void* HUDNotificationEvent_ctor_BGSQuestObjective(void* self, const void* a, void* b);
 
 // Lazily builds the global event source.  src: reasoned name
 extern "C" EventSource* BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(void* storage, void* manager);
@@ -449,11 +449,11 @@ extern "C" void BSFixedStringCS_dtor(void* string);
 extern "C" void BSFixedString_dtor(void* string);
 
 // Cached global event source.  src: reasoned name
-extern "C" EventSource* BSTSingletonSDMBase_pinstanceS_193;
+extern "C" EventSource* BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
 // Static storage of the global event source.  src: reasoned name
-extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_92[];
+extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent[];
 // The engine's event manager.  src: reasoned name
-extern "C" char* BSTSingletonSDMBase_pinstanceS_8;
+extern "C" char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 // Name of the event this helper queues.  src: reasoned name
 extern "C" char HUDCRC32_HDT_OBJECTIVE_COMPLETED[];
 
@@ -462,13 +462,13 @@ extern "C" char HUDCRC32_HDT_OBJECTIVE_COMPLETED[];
 void SendHUDMessage_DisplayObjectiveComplete(void* self)
 {
     TempEvent event;
-    TempEvent* ev = (TempEvent*)HUDNotificationEvent_ctor_BSFixedString_BGSQuestObjective(&event, HUDCRC32_HDT_OBJECTIVE_COMPLETED, self);
+    TempEvent* ev = (TempEvent*)HUDNotificationEvent_ctor_BGSQuestObjective(&event, HUDCRC32_HDT_OBJECTIVE_COMPLETED, self);
 
     if (!ev->m_ready) {
-        EventSource* source = BSTSingletonSDMBase_pinstanceS_193;
+        EventSource* source = BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
         if (source == NULL) {
-            source = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_92, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-            BSTSingletonSDMBase_pinstanceS_193 = source;
+            source = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+            BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent = source;
         }
         BSTEventSource_HUDNotificationEvent_Notify(&source->m_pPendingList, ev);
     }
@@ -481,24 +481,24 @@ void SendHUDMessage_DisplayObjectiveComplete(void* self)
 
 // @f4 0x140ae24f0
 namespace ns_SendHUDMessage_ShowDiscoveryNotification {
-extern "C" void* HUDNotificationEvent_ctor_MapMarkerData_XPChangeData(void* out, void* a2, void* a3);
+extern "C" void* HUDNotificationEvent_ctor_MapMarkerData(void* out, void* a2, void* a3);
 extern "C" void* BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(void* self, void* a2);
 extern "C" void BSTEventSource_HUDNotificationEvent_Notify(void* self, void* a2);
 extern "C" void BSFixedStringCS_dtor(void* self);
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void* BSTSingletonSDMBase_pinstanceS_193;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_8;
-extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_92;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent;
 
 extern "C" void SendHUDMessage_ShowDiscoveryNotification(void* a1, void* a2)
 {
     uint8_t buf[0x40];
-    void* result = HUDNotificationEvent_ctor_MapMarkerData_XPChangeData(buf, a1, a2);
+    void* result = HUDNotificationEvent_ctor_MapMarkerData(buf, a1, a2);
     if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(result) + 0x3C) == 0) {
-        void* global = BSTSingletonSDMBase_pinstanceS_193;
+        void* global = BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
         if (global == nullptr) {
-            global = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_92, reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_8) + 0x10);
-            BSTSingletonSDMBase_pinstanceS_193 = global;
+            global = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent, reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer) + 0x10);
+            BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent = global;
         }
         BSTEventSource_HUDNotificationEvent_Notify(reinterpret_cast<uint8_t*>(global) + 0x10, result);
     }
@@ -513,7 +513,7 @@ namespace ns_SendHUDMessage_SetInsideMemoryHUDMode {
 struct HUDMode;
 HUDMode* HUDMode_QInsideMemory();
 HUDMode* HUDMode_QInvalid();
-void GenerateHUDMessage_BSFixedString_bool_BSFixedString(void* aGlobal, bool aInsideMemory, HUDMode* aMode);
+void GenerateHUDMessage_SendHUDMessage(void* aGlobal, bool aInsideMemory, HUDMode* aMode);
 
 extern unsigned char HUDCRC32_HDT_SET_MODE;
 
@@ -535,7 +535,7 @@ void SetInsideMemoryHUDMode(bool aInsideMemory)
     HUDMode* mode = HUDMode_QInsideMemory();
     HUDMode* invalid = HUDMode_QInvalid();
     if (*reinterpret_cast<void* const*>(mode) != *reinterpret_cast<void* const*>(invalid)) {
-        GenerateHUDMessage_BSFixedString_bool_BSFixedString(&HUDCRC32_HDT_SET_MODE, aInsideMemory, mode);
+        GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, aInsideMemory, mode);
     }
 }
 }
@@ -545,7 +545,7 @@ void SetInsideMemoryHUDMode(bool aInsideMemory)
 namespace ns_SendHUDMessage_SetCharGenHUDMode {
 extern "C" void* nsHUDModes_GetCharGenHUDMode(int index);
 extern "C" void* HUDMode_QInvalid();
-extern "C" void GenerateHUDMessage_BSFixedString_bool_BSFixedString(void* a, bool b, void* c);
+extern "C" void GenerateHUDMessage_SendHUDMessage(void* a, bool b, void* c);
 extern "C" void* pPlayer_2;
 extern "C" uint8_t HUDCRC32_HDT_SET_MODE;
 
@@ -557,19 +557,19 @@ extern "C" void SendHUDMessage_SetCharGenHUDMode(int index)
     void* p1 = nsHUDModes_GetCharGenHUDMode(1);
     void* q1 = HUDMode_QInvalid();
     if (*reinterpret_cast<void**>(p1) != *reinterpret_cast<void**>(q1)) {
-        GenerateHUDMessage_BSFixedString_bool_BSFixedString(&HUDCRC32_HDT_SET_MODE, index == 1, p1);
+        GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, index == 1, p1);
     }
 
     void* p2 = nsHUDModes_GetCharGenHUDMode(2);
     void* q2 = HUDMode_QInvalid();
     if (*reinterpret_cast<void**>(p2) != *reinterpret_cast<void**>(q2)) {
-        GenerateHUDMessage_BSFixedString_bool_BSFixedString(&HUDCRC32_HDT_SET_MODE, index == 2, p2);
+        GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, index == 2, p2);
     }
 
     void* p3 = nsHUDModes_GetCharGenHUDMode(3);
     void* q3 = HUDMode_QInvalid();
     if (*reinterpret_cast<void**>(p3) != *reinterpret_cast<void**>(q3)) {
-        GenerateHUDMessage_BSFixedString_bool_BSFixedString(&HUDCRC32_HDT_SET_MODE, index == 3, p3);
+        GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, index == 3, p3);
     }
 }
 }   // namespace ns_SendHUDMessage_SetCharGenHUDMode
@@ -578,7 +578,7 @@ extern "C" void SendHUDMessage_SetCharGenHUDMode(int index)
 namespace ns_SendHUDMessage_SetPowerArmorMode {
 extern "C" void* HUDMode_QPowerArmor();
 extern "C" void* HUDMode_QInvalid();
-extern "C" void GenerateHUDMessage_BSFixedString_bool_BSFixedString(void* a, uint8_t b, void* c);
+extern "C" void GenerateHUDMessage_SendHUDMessage(void* a, uint8_t b, void* c);
 extern "C" void* HUDCRC32_HDT_SET_MODE;
 
 extern "C" void SendHUDMessage_SetPowerArmorMode(uint8_t flag)
@@ -587,7 +587,7 @@ extern "C" void SendHUDMessage_SetPowerArmorMode(uint8_t flag)
     void* rax = HUDMode_QInvalid();
     void* rdx = *reinterpret_cast<void**>(rax);
     if (*reinterpret_cast<void**>(rbx) != rdx) {
-        GenerateHUDMessage_BSFixedString_bool_BSFixedString(&HUDCRC32_HDT_SET_MODE, flag, rbx);
+        GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, flag, rbx);
     }
 }
 }   // namespace ns_SendHUDMessage_SetPowerArmorMode
@@ -610,9 +610,9 @@ struct FlagState {
     bool flag;
 };
 
-extern ManagedObject* BSTSingletonSDMBase_pinstanceS_159;
-extern OwnerData* BSTSingletonSDMBase_pinstanceS_8;
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_59;
+extern ManagedObject* BSTSingletonSDMBase_pinstanceS_ClearHUDMessagesEvent;
+extern OwnerData* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_ClearHUDMessagesEvent;
 
 ManagedObject* BSTGlobalEvent_EventSource_ClearHUDMessagesEvent_ctor(const void* context, const void* data);
 void BSTEventSource_ClearHUDMessagesEvent_Notify(const void* object, bool* flag);
@@ -621,11 +621,11 @@ void SendHUDMessage_ClearMessages()
 {
     FlagState state = {};
 
-    ManagedObject* object = BSTSingletonSDMBase_pinstanceS_159;
+    ManagedObject* object = BSTSingletonSDMBase_pinstanceS_ClearHUDMessagesEvent;
     if (!object)
     {
-        object = BSTGlobalEvent_EventSource_ClearHUDMessagesEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_59, &BSTSingletonSDMBase_pinstanceS_8->unk10);
-        BSTSingletonSDMBase_pinstanceS_159 = object;
+        object = BSTGlobalEvent_EventSource_ClearHUDMessagesEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_ClearHUDMessagesEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unk10);
+        BSTSingletonSDMBase_pinstanceS_ClearHUDMessagesEvent = object;
     }
 
     BSTEventSource_ClearHUDMessagesEvent_Notify(&object->unk10, &state.flag);
@@ -635,11 +635,11 @@ void SendHUDMessage_ClearMessages()
 // @f4 0x140ae2730
 namespace ns_SendHUDMessage_UpdateHUDOpacity {
 extern unsigned char HUDCRC32_HDT_UPDATE_HUD_OPACITY[];
-void GenerateHUDMessage_BSFixedString_bool_char_u_int(void*, int, int, int);
+void GenerateHUDMessage_uint(void*, int, int, int);
 
 void SendHUDMessage_UpdateHUDOpacity()
 {
-    GenerateHUDMessage_BSFixedString_bool_char_u_int(HUDCRC32_HDT_UPDATE_HUD_OPACITY, 0, 0, 0);
+    GenerateHUDMessage_uint(HUDCRC32_HDT_UPDATE_HUD_OPACITY, 0, 0, 0);
 }
 }   // namespace ns_SendHUDMessage_UpdateHUDOpacity
 
@@ -673,7 +673,7 @@ extern uint32_t HUDMenuUtils_CameraPort_m_right;
 extern uint32_t HUDMenuUtils_CameraPort_m_top;
 extern uint32_t HUDMenuUtils_CameraPort_m_bottom;
 
-struct S_140ae2790 {
+struct LocalS {
     uint64_t m_o00, m_o08, m_o10, m_o18, m_o20, m_o28, m_o30, m_o38;
     uint64_t m_o40, m_o48, m_o50, m_o58, m_o60, m_o68, m_o70, m_o78;
     uint64_t m_o80, m_o88, m_o90, m_o98, m_oa0, m_oa8, m_ob0, m_ob8;
@@ -688,7 +688,7 @@ struct S_140ae2790 {
     uint32_t m_o190;
 };
 
-void HUDMenuUtils_CacheWorldToScreenMatrix(S_140ae2790* a1) {
+void HUDMenuUtils_CacheWorldToScreenMatrix(LocalS* a1) {
     if (!a1) {
         return;
     }
@@ -711,41 +711,41 @@ extern uint8_t HUDMenuUtils_CameraWorldToCam;
 extern uint8_t HUDMenuUtils_CameraPort;
 extern float real_3727c5ac;
 
-void NiCamera_WorldPtToScreenPt3_float_4_NiRect_float_NiPoint3_float_float_float_float(void* arg1, void* arg2, void* arg3, float* arg4, float* arg5, float* arg6, float arg7);
+void NiCamera_WorldPtToScreenPt3_NiRect(void* arg1, void* arg2, void* arg3, float* arg4, float* arg5, float* arg6, float arg7);
 
 void HUDMenuUtils_WorldPtToScreenPt3(void* arg1, float* arg2)
 {
     if (HUDMenuUtils_bHaveCameraData)
     {
         HUDMenuUtils_slHUDCameraLock.Lock(nullptr);
-        NiCamera_WorldPtToScreenPt3_float_4_NiRect_float_NiPoint3_float_float_float_float(&HUDMenuUtils_CameraWorldToCam, &HUDMenuUtils_CameraPort, arg1, arg2, arg2 + 1, arg2 + 2, real_3727c5ac);
+        NiCamera_WorldPtToScreenPt3_NiRect(&HUDMenuUtils_CameraWorldToCam, &HUDMenuUtils_CameraPort, arg1, arg2, arg2 + 1, arg2 + 2, real_3727c5ac);
         HUDMenuUtils_slHUDCameraLock.Unlock();
     }
 }
 }   // namespace ns_HUDMenuUtils_WorldPtToScreenPt3
 
 // @f4 0x140ae2900
-namespace ns_lambda_3917b636_operator_call_SendHUDMessage {
+namespace ns_SendHUDMessage_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_SendHUDMessage(uint32_t* key, uint64_t* value) {
+bool SendHUDMessage_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_SendHUDMessage
+}   // namespace ns_SendHUDMessage_lambda_3917b636_operator_call
 
 // @f4 0x140ae2950
-namespace ns_lambda_4b841932_operator_call_SendHUDMessage {
+namespace ns_SendHUDMessage_lambda_4b841932_operator_call {
 // Control word of a model database entry. // src: PDB 1.10.155
 struct ModelDBEntry
 {
@@ -753,27 +753,27 @@ struct ModelDBEntry
     volatile uint32_t Ctrl;
 };
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_4;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* aDatabase, ModelDBEntry* aEntry);
+extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* aDatabase, ModelDBEntry* aEntry);
 
 // Force-loads the model entry when its control word is in the pending state.
 // src: PDB 1.10.155 (<lambda_4b8419320259b2f2cc53891aa22d910e>::operator())
-char lambda_4b841932_operator_call_SendHUDMessage(void* aHandle, ModelDBEntry** aEntryPtr)
+char SendHUDMessage_lambda_4b841932_operator_call(void* aHandle, ModelDBEntry** aEntryPtr)
 {
     (void)aHandle;
     ModelDBEntry* entry = *aEntryPtr;
-    unsigned __int64 databasePtr = BSTSingletonSDMBase_pinstanceS_4;
+    unsigned __int64 databasePtr = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t state = entry->Ctrl & 0x70000000u;
     state += 0xF0000000u;
     if ((state & 0xEFFFFFFFu) == 0)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper((void*)(databasePtr + 0x100), entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB((void*)(databasePtr + 0x100), entry);
         (void)entry->Ctrl;
     }
     return 1;
 }
-}   // namespace ns_lambda_4b841932_operator_call_SendHUDMessage
+}   // namespace ns_SendHUDMessage_lambda_4b841932_operator_call
 
 // @f4 0x140ae29a0
 namespace ns_nsHUDNotifications_IsQuestNotification {
@@ -823,55 +823,55 @@ bool nsHUDNotifications_IsLocationDiscoveredNotification(const void *object) {
 // @f4 0x140ae2a20
 namespace ns_SendHUDMessage_RefreshMeters {
 extern unsigned char HUDCRC32_HDT_REFRESH_METERS[];
-void GenerateHUDMessage_BSFixedString_bool_char_u_int(void*, int, int, int);
+void GenerateHUDMessage_uint(void*, int, int, int);
 
 void SendHUDMessage_RefreshMeters()
 {
-    GenerateHUDMessage_BSFixedString_bool_char_u_int(HUDCRC32_HDT_REFRESH_METERS, 0, 0, 0);
+    GenerateHUDMessage_uint(HUDCRC32_HDT_REFRESH_METERS, 0, 0, 0);
 }
 }   // namespace ns_SendHUDMessage_RefreshMeters
 
 // @f4 0x140ae2a40
 namespace ns_SendHUDMessage_ShowHitIndicator {
 extern unsigned char HUDCRC32_HDT_SHOW_HIT_MARKER[];
-void GenerateHUDMessage_BSFixedString_bool_char_u_int(void*, int, int, int);
+void GenerateHUDMessage_uint(void*, int, int, int);
 
 void SendHUDMessage_ShowHitIndicator()
 {
-    GenerateHUDMessage_BSFixedString_bool_char_u_int(HUDCRC32_HDT_SHOW_HIT_MARKER, 0, 0, 0);
+    GenerateHUDMessage_uint(HUDCRC32_HDT_SHOW_HIT_MARKER, 0, 0, 0);
 }
 }   // namespace ns_SendHUDMessage_ShowHitIndicator
 
 // @f4 0x140ae2a60
 namespace ns_SendHUDMessage_SetForceShowMeter {
 extern unsigned char HUDCRC32_HDT_SET_FORCE_SHOW_METER[];
-void GenerateHUDMessage_BSFixedString_bool_char_u_int(void*, void*, int, int);
+void GenerateHUDMessage_uint(void*, void*, int, int);
 
 void SendHUDMessage_SetForceShowMeter(int apArg1, void* apArg2)
 {
-    GenerateHUDMessage_BSFixedString_bool_char_u_int(HUDCRC32_HDT_SET_FORCE_SHOW_METER, apArg2, 0, apArg1);
+    GenerateHUDMessage_uint(HUDCRC32_HDT_SET_FORCE_SHOW_METER, apArg2, 0, apArg1);
 }
 }   // namespace ns_SendHUDMessage_SetForceShowMeter
 
 // @f4 0x140ae2a80
 namespace ns_SendHUDMessage_ShowStealthMeter {
 extern char HUDCRC32_HDT_SHOW_STEALTH_METER[];
-void GenerateHUDMessage_BSFixedString_bool_char_float(void*, unsigned int, unsigned __int64, float);
+void GenerateHUDMessage_float(void*, unsigned int, unsigned __int64, float);
 
 void SendHUDMessage_ShowStealthMeter(unsigned __int64 auiArg0, float afArg1, unsigned char auiArg2)
 {
-	GenerateHUDMessage_BSFixedString_bool_char_float(HUDCRC32_HDT_SHOW_STEALTH_METER, (unsigned char)auiArg2, auiArg0, afArg1);
+	GenerateHUDMessage_float(HUDCRC32_HDT_SHOW_STEALTH_METER, (unsigned char)auiArg2, auiArg0, afArg1);
 }
 }   // namespace ns_SendHUDMessage_ShowStealthMeter
 
 // @f4 0x140ae2aa0
 namespace ns_SendHUDMessage_HideStealthMeter {
 extern unsigned char HUDCRC32_HDT_HIDE_STEALTH_METER[];
-void GenerateHUDMessage_BSFixedString_bool_char_u_int(void*, int, int, int);
+void GenerateHUDMessage_uint(void*, int, int, int);
 
 void SendHUDMessage_HideStealthMeter()
 {
-    GenerateHUDMessage_BSFixedString_bool_char_u_int(HUDCRC32_HDT_HIDE_STEALTH_METER, 0, 0, 0);
+    GenerateHUDMessage_uint(HUDCRC32_HDT_HIDE_STEALTH_METER, 0, 0, 0);
 }
 }   // namespace ns_SendHUDMessage_HideStealthMeter
 
@@ -881,35 +881,35 @@ class MessageQueue;
 
 extern MessageQueue HUDCRC32_HDT_SHOW_LOCATION;  // the queue
 
-void GenerateHUDMessage_BSFixedString_bool_char_u_int(MessageQueue* queue, bool flag, const char* text, void* extra);  // posts one message
+void GenerateHUDMessage_uint(MessageQueue* queue, bool flag, const char* text, void* extra);  // posts one message
 
 // src: reasoned name. Posts a non-empty text to the queue.
 void SendHUDMessage_ShowLocationName(const char* text)
 {
     if (text && *text) {
-        GenerateHUDMessage_BSFixedString_bool_char_u_int(&HUDCRC32_HDT_SHOW_LOCATION, true, text, 0);
+        GenerateHUDMessage_uint(&HUDCRC32_HDT_SHOW_LOCATION, true, text, 0);
     }
 }
 }   // namespace ns_SendHUDMessage_ShowLocationName
 
 // @f4 0x140ae2af0
 namespace ns_SendHUDMessage_ShowRadioMessage {
-extern "C" void* ShowHUDMessageEvent_ctor_char_char_bool_bool_bool(void* self, void* a, uint32_t b, uint8_t c, uint8_t d, uint8_t e);
+extern "C" void* ShowHUDMessageEvent_ctor_char(void* self, void* a, uint32_t b, uint8_t c, uint8_t d, uint8_t e);
 extern "C" void* BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(void* self, void* a);
 extern "C" void BSTEventSource_ShowHUDMessageEvent_Notify(void* self, void* a);
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void* BSTSingletonSDMBase_pinstanceS_171;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_8;
-extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_71;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_ShowHUDMessageEvent;
 
 extern "C" void SendHUDMessage_ShowRadioMessage(void* self)
 {
     uint8_t buf[0x20];
-    void* rbx = ShowHUDMessageEvent_ctor_char_char_bool_bool_bool(buf, self, 0, 1, 0, 1);
-    void* rax = BSTSingletonSDMBase_pinstanceS_171;
+    void* rbx = ShowHUDMessageEvent_ctor_char(buf, self, 0, 1, 0, 1);
+    void* rax = BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent;
     if (rax == nullptr) {
-        rax = BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_71, reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_8) + 0x10);
-        BSTSingletonSDMBase_pinstanceS_171 = rax;
+        rax = BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_ShowHUDMessageEvent, reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer) + 0x10);
+        BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent = rax;
     }
     BSTEventSource_ShowHUDMessageEvent_Notify(reinterpret_cast<uint8_t*>(rax) + 0x10, rbx);
     BSFixedString_dtor(buf + 8);
@@ -931,13 +931,13 @@ struct HUDPerkVaultBoyData {
     uint8_t pad2A;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_208;
-extern void* BSTSingletonSDMBase_pinstanceS_8;
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_107[];
+extern void* BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
+extern void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_HUDPerkVaultBoyData[];
 
-extern "C" void BSFixedString_ctor_void(void* str);
+extern "C" void BSFixedString_ctor(void* str);
 extern "C" void BSFixedString_dtor(void* str);
-extern "C" void* BSFixedString_operator_assign_BSFixedString(void* str, const void* other);
+extern "C" void* BSFixedString_operator_assign(void* str, const void* other);
 extern "C" void* BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(void* owner, void* arg);
 extern "C" void BSTEventSource_HUDPerkVaultBoyData_Notify(void* source, const void* data);
 
@@ -949,16 +949,16 @@ struct SendHUDMessage {
 void SendHUDMessage::ShowPerkVaultBoyOnHUD(const BSFixedStringRep& arPerkVaultBoySwfName, const void* apSoundForm)
 {
     HUDPerkVaultBoyData perkVBData;
-    BSFixedString_ctor_void(&perkVBData.swfName);
+    BSFixedString_ctor(&perkVBData.swfName);
     perkVBData.soundForm = nullptr;
     perkVBData.pad28 = 0x0; perkVBData.pad28_hi = 0x0;
     perkVBData.pad2A = 0;
-    BSFixedString_operator_assign_BSFixedString(&perkVBData.swfName, &arPerkVaultBoySwfName);
-    void* source = BSTSingletonSDMBase_pinstanceS_208;
+    BSFixedString_operator_assign(&perkVBData.swfName, &arPerkVaultBoySwfName);
+    void* source = BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
     perkVBData.soundForm = (void*)apSoundForm;
     if (source == nullptr) {
-        source = BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_107, (uint8_t*)BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_208 = source;
+        source = BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_HUDPerkVaultBoyData, (uint8_t*)BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData = source;
     }
     BSTEventSource_HUDPerkVaultBoyData_Notify((uint8_t*)source + 0x10, &perkVBData);
     BSFixedString_dtor(&perkVBData.swfName);
@@ -968,13 +968,13 @@ void SendHUDMessage::ShowPerkVaultBoyOnHUD(const BSFixedStringRep& arPerkVaultBo
 // @f4 0x140ae2cf0
 namespace ns_SendHUDMessage_ShowFatigueWarningOnHUD {
 // The lazily created singleton.  src: reasoned name
-extern "C" void* BSTSingletonSDMBase_pinstanceS_157;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent;
 
 // The creation context.  src: reasoned name
-extern "C" void* BSTSingletonSDMBase_pinstanceS_8;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 // The creation lock.  src: reasoned name
-extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_57;
+extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DisplayFatigueWarningEvent;
 
 // Creates the singleton.  src: reasoned name
 extern "C" void* BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor(void* a1, void* a2);
@@ -992,21 +992,21 @@ struct Flags
 
 void SendHUDMessage_ShowFatigueWarningOnHUD()
 {
-    void* p = BSTSingletonSDMBase_pinstanceS_157;
+    void* p = BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent;
     Flags f;
     f.a = 1;
     f.b = 1;
     if (p == NULL)
     {
-        p = BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_57, (char*)BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_157 = p;
+        p = BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DisplayFatigueWarningEvent, (char*)BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent = p;
     }
     BSTEventSource_DisplayFatigueWarningEvent_Notify((char*)p + 0x10, &f);
 }
 }   // namespace ns_SendHUDMessage_ShowFatigueWarningOnHUD
 
 // @f4 0x140ae2d40
-namespace ns_lambda_1ebe2d6e_operator_call {
+namespace ns_SendHUDMessage_lambda_1ebe2d6e_operator_call {
 // src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
 class SlotSixObject {
 public:
@@ -1022,20 +1022,20 @@ public:
 // src: reasoned name (one instance of a visitor functor template). Calls the object's slot 6 virtual when there
 // is an object, and asks for the next one; the functor itself is unused.
 struct SlotSixVisitor {
-    uint32_t lambda_1ebe2d6e_operator_call(SlotSixObject* object) const;
+    uint32_t SendHUDMessage_lambda_1ebe2d6e_operator_call(SlotSixObject* object) const;
 };
 
-uint32_t SlotSixVisitor::lambda_1ebe2d6e_operator_call(SlotSixObject* object) const
+uint32_t SlotSixVisitor::SendHUDMessage_lambda_1ebe2d6e_operator_call(SlotSixObject* object) const
 {
     if (object) {
         object->Slot06();
     }
     return 1;
 }
-}   // namespace ns_lambda_1ebe2d6e_operator_call
+}   // namespace ns_SendHUDMessage_lambda_1ebe2d6e_operator_call
 
 // @f4 0x140ae2d70
-namespace ns_lambda_1ebe2d6e_helper_func_cdecl {
+namespace ns_SendHUDMessage_lambda_1ebe2d6e_helper_func_cdecl {
 // src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
 class SlotSixObject {
 public:
@@ -1050,14 +1050,14 @@ public:
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
-uint32_t lambda_1ebe2d6e_helper_func_cdecl(SlotSixObject* object)
+uint32_t SendHUDMessage_lambda_1ebe2d6e_helper_func_cdecl(SlotSixObject* object)
 {
     if (object) {
         object->Slot06();
     }
     return 1;
 }
-}   // namespace ns_lambda_1ebe2d6e_helper_func_cdecl
+}   // namespace ns_SendHUDMessage_lambda_1ebe2d6e_helper_func_cdecl
 
 // @f4 0x140ae3240
 namespace ns_SendNotificationEvent {
@@ -1071,9 +1071,9 @@ struct Context {
     char data;
 };
 
-extern Context* BSTSingletonSDMBase_pinstanceS_8;
-extern Context* BSTSingletonSDMBase_pinstanceS_193;
-extern Context BSTSingletonSDMOpStaticBuffer_cBuffer_92;
+extern Context* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern Context* BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
+extern Context BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent;
 
 Context* BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(Context* object, void* context);
 void BSTEventSource_HUDNotificationEvent_Notify(void* state, Request* request);
@@ -1081,10 +1081,10 @@ void BSTEventSource_HUDNotificationEvent_Notify(void* state, Request* request);
 void SendNotificationEvent(Request* request)
 {
     if (!request->disabled) {
-        Context* context = BSTSingletonSDMBase_pinstanceS_193;
+        Context* context = BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
         if (!context) {
-            context = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_92, &BSTSingletonSDMBase_pinstanceS_8->data);
-            BSTSingletonSDMBase_pinstanceS_193 = context;
+            context = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
+            BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent = context;
         }
         BSTEventSource_HUDNotificationEvent_Notify(&context->data, request);
     }
@@ -1092,47 +1092,47 @@ void SendNotificationEvent(Request* request)
 }   // namespace ns_SendNotificationEvent
 
 // @f4 0x140ae32b0
-namespace ns_lambda_33594da9_operator_call {
+namespace ns_SendHUDMessage_lambda_33594da9_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_33594da9_operator_call(uint32_t* key, uint64_t* value) {
+bool SendHUDMessage_lambda_33594da9_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_33594da9_operator_call
+}   // namespace ns_SendHUDMessage_lambda_33594da9_operator_call
 
 // @f4 0x140ae3330
-namespace ns_lambda_7b1e95c9_operator_call {
+namespace ns_SendHUDMessage_lambda_7b1e95c9_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_7b1e95c9_operator_call(uint32_t* key, uint64_t* value) {
+bool SendHUDMessage_lambda_7b1e95c9_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_7b1e95c9_operator_call
+}   // namespace ns_SendHUDMessage_lambda_7b1e95c9_operator_call
 
 // @f4 0x140ae33c0
-namespace ns_lambda_960bdbf7_operator_call {
+namespace ns_SendHUDMessage_lambda_960bdbf7_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1140,26 +1140,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_960bdbf7_operator_call(void* context, ManagedObject* const& object)
+bool SendHUDMessage_lambda_960bdbf7_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_960bdbf7_operator_call
+}   // namespace ns_SendHUDMessage_lambda_960bdbf7_operator_call
 
 // @f4 0x140ae3410
-namespace ns_lambda_960bdbf7_helper_func_cdecl {
+namespace ns_SendHUDMessage_lambda_960bdbf7_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1167,48 +1167,48 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_960bdbf7_helper_func_cdecl(ManagedObject* const& object)
+bool SendHUDMessage_lambda_960bdbf7_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_960bdbf7_helper_func_cdecl
+}   // namespace ns_SendHUDMessage_lambda_960bdbf7_helper_func_cdecl
 
 // @f4 0x140ae3490
-namespace ns_lambda_ce000c75_operator_call {
+namespace ns_SendHUDMessage_lambda_ce000c75_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_ce000c75_operator_call(void*, void** handle)
+bool SendHUDMessage_lambda_ce000c75_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_ce000c75_operator_call
+}   // namespace ns_SendHUDMessage_lambda_ce000c75_operator_call
 
 // @f4 0x140ae34b0
-namespace ns_lambda_ce000c75_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_SendHUDMessage_lambda_ce000c75_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_ce000c75_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+bool SendHUDMessage_lambda_ce000c75_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_lambda_ce000c75_helper_func_cdecl
+}   // namespace ns_SendHUDMessage_lambda_ce000c75_helper_func_cdecl
 
 // @f4 0x140ae3610
 namespace ns_UIMessageDataFactory_CreateT_HUDData {
@@ -1257,18 +1257,18 @@ struct Owner {
     Part part;
 };
 
-extern Owner* BSTSingletonSDMBase_pinstanceS_159;
-extern Owner* BSTSingletonSDMBase_pinstanceS_8;
-extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_59;
+extern Owner* BSTSingletonSDMBase_pinstanceS_ClearHUDMessagesEvent;
+extern Owner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_ClearHUDMessagesEvent;
 Owner* BSTGlobalEvent_EventSource_ClearHUDMessagesEvent_ctor(Pool* pool, Part* part);
 void BSTEventSource_ClearHUDMessagesEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
 void BSTGlobalEvent_Notify_ClearHUDMessagesEvent(Item* item)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_159)
-        BSTSingletonSDMBase_pinstanceS_159 = BSTGlobalEvent_EventSource_ClearHUDMessagesEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_59, &BSTSingletonSDMBase_pinstanceS_8->part);
-    BSTEventSource_ClearHUDMessagesEvent_Notify(&BSTSingletonSDMBase_pinstanceS_159->part, item);
+    if (!BSTSingletonSDMBase_pinstanceS_ClearHUDMessagesEvent)
+        BSTSingletonSDMBase_pinstanceS_ClearHUDMessagesEvent = BSTGlobalEvent_EventSource_ClearHUDMessagesEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_ClearHUDMessagesEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
+    BSTEventSource_ClearHUDMessagesEvent_Notify(&BSTSingletonSDMBase_pinstanceS_ClearHUDMessagesEvent->part, item);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_ClearHUDMessagesEvent
 
@@ -1285,20 +1285,20 @@ struct Source {
 };
 
 // The lazily created manager, the source it is built from, and the creator.
-extern Manager* BSTSingletonSDMBase_pinstanceS_193;
-extern Source* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_92[];
+extern Manager* BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
+extern Source* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent[];
 Manager* BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(void* storage, void* source);
 void BSTEventSource_HUDNotificationEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
 void BSTGlobalEvent_Notify_HUDNotificationEvent(void* item)
 {
-    Manager* manager = BSTSingletonSDMBase_pinstanceS_193;
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
     if (manager == NULL)
     {
-        manager = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_92, BSTSingletonSDMBase_pinstanceS_8->data);
-        BSTSingletonSDMBase_pinstanceS_193 = manager;
+        manager = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
+        BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent = manager;
     }
     BSTEventSource_HUDNotificationEvent_Notify(manager->items, item);
 }
@@ -1319,18 +1319,18 @@ struct Owner {
     Part part;
 };
 
-extern Owner* BSTSingletonSDMBase_pinstanceS_208;
-extern Owner* BSTSingletonSDMBase_pinstanceS_8;
-extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_107;
+extern Owner* BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
+extern Owner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_HUDPerkVaultBoyData;
 Owner* BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(Pool* pool, Part* part);
 void BSTEventSource_HUDPerkVaultBoyData_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
 void BSTGlobalEvent_Notify_HUDPerkVaultBoyData(Item* item)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_208)
-        BSTSingletonSDMBase_pinstanceS_208 = BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_107, &BSTSingletonSDMBase_pinstanceS_8->part);
-    BSTEventSource_HUDPerkVaultBoyData_Notify(&BSTSingletonSDMBase_pinstanceS_208->part, item);
+    if (!BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData)
+        BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData = BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDPerkVaultBoyData, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
+    BSTEventSource_HUDPerkVaultBoyData_Notify(&BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData->part, item);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDPerkVaultBoyData
 
@@ -1349,18 +1349,18 @@ struct Owner {
     Part part;
 };
 
-extern Owner* BSTSingletonSDMBase_pinstanceS_171;
-extern Owner* BSTSingletonSDMBase_pinstanceS_8;
-extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_71;
+extern Owner* BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent;
+extern Owner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_ShowHUDMessageEvent;
 Owner* BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(Pool* pool, Part* part);
 void BSTEventSource_ShowHUDMessageEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
 void BSTGlobalEvent_Notify_ShowHUDMessageEvent(Item* item)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_171)
-        BSTSingletonSDMBase_pinstanceS_171 = BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_71, &BSTSingletonSDMBase_pinstanceS_8->part);
-    BSTEventSource_ShowHUDMessageEvent_Notify(&BSTSingletonSDMBase_pinstanceS_171->part, item);
+    if (!BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent)
+        BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent = BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_ShowHUDMessageEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
+    BSTEventSource_ShowHUDMessageEvent_Notify(&BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent->part, item);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_ShowHUDMessageEvent
 
@@ -1377,20 +1377,20 @@ struct Source {
 };
 
 // The lazily created manager, the source it is built from, and the creator.
-extern Manager* BSTSingletonSDMBase_pinstanceS_157;
-extern Source* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_57[];
+extern Manager* BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent;
+extern Source* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DisplayFatigueWarningEvent[];
 Manager* BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor(void* storage, void* source);
 void BSTEventSource_DisplayFatigueWarningEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
 void BSTGlobalEvent_Notify_DisplayFatigueWarningEvent(void* item)
 {
-    Manager* manager = BSTSingletonSDMBase_pinstanceS_157;
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent;
     if (manager == NULL)
     {
-        manager = BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_57, BSTSingletonSDMBase_pinstanceS_8->data);
-        BSTSingletonSDMBase_pinstanceS_157 = manager;
+        manager = BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DisplayFatigueWarningEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
+        BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent = manager;
     }
     BSTEventSource_DisplayFatigueWarningEvent_Notify(manager->items, item);
 }
@@ -1411,18 +1411,18 @@ struct Owner {
     Part part;
 };
 
-extern Owner* BSTSingletonSDMBase_pinstanceS_141;
-extern Owner* BSTSingletonSDMBase_pinstanceS_8;
-extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_42;
+extern Owner* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent;
+extern Owner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerSetWeaponStateEvent;
 Owner* BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(Pool* pool, Part* part);
 void BSTEventSource_PlayerSetWeaponStateEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
 void BSTGlobalEvent_Notify_PlayerSetWeaponStateEvent(Item* item)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_141)
-        BSTSingletonSDMBase_pinstanceS_141 = BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_42, &BSTSingletonSDMBase_pinstanceS_8->part);
-    BSTEventSource_PlayerSetWeaponStateEvent_Notify(&BSTSingletonSDMBase_pinstanceS_141->part, item);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent)
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent = BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerSetWeaponStateEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
+    BSTEventSource_PlayerSetWeaponStateEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent->part, item);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_PlayerSetWeaponStateEvent
 
@@ -1439,20 +1439,20 @@ struct Source {
 };
 
 // The lazily created manager, the source it is built from, and the creator.
-extern Manager* BSTSingletonSDMBase_pinstanceS_137;
-extern Source* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_38[];
+extern Manager* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent;
+extern Source* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerWeaponReloadEvent[];
 Manager* BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ctor(void* storage, void* source);
 void BSTEventSource_PlayerWeaponReloadEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
 void BSTGlobalEvent_Notify_PlayerWeaponReloadEvent(void* item)
 {
-    Manager* manager = BSTSingletonSDMBase_pinstanceS_137;
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent;
     if (manager == NULL)
     {
-        manager = BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_38, BSTSingletonSDMBase_pinstanceS_8->data);
-        BSTSingletonSDMBase_pinstanceS_137 = manager;
+        manager = BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerWeaponReloadEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent = manager;
     }
     BSTEventSource_PlayerWeaponReloadEvent_Notify(manager->items, item);
 }
@@ -1460,10 +1460,10 @@ void BSTGlobalEvent_Notify_PlayerWeaponReloadEvent(void* item)
 
 // @f4 0x140ae3a40
 namespace ns_HUDData_ctor {
-extern "C" void UIMessage_ctor_void(void* self);
+extern "C" void UIMessage_ctor(void* self);
 extern "C" void BSFixedString_ctor_char(void* self, int value);
-extern "C" void BSFixedStringCS_ctor_void(void* self);
-extern "C" void BSFixedString_ctor_void(void* self);
+extern "C" void BSFixedStringCS_ctor(void* self);
+extern "C" void BSFixedString_ctor(void* self);
 extern "C" void* HUDDataBase_vftable;
 extern "C" void* HUDData_vftable;
 
@@ -1486,13 +1486,13 @@ struct HUDData {
 
 extern "C" HUDData* HUDData_ctor(HUDData* self)
 {
-    UIMessage_ctor_void(self);
+    UIMessage_ctor(self);
     self->vtable = &HUDDataBase_vftable;
     BSFixedString_ctor_char(&self->unk18, 0);
     self->vtable = &HUDData_vftable;
     self->unk20 = 1;
-    BSFixedStringCS_ctor_void(&self->unk28);
-    BSFixedString_ctor_void(&self->unk30);
+    BSFixedStringCS_ctor(&self->unk28);
+    BSFixedString_ctor(&self->unk30);
     self->unk38 = 0;
     self->unk40 = 0;
     self->unk3c = 0;
@@ -1513,7 +1513,7 @@ public:
 // HUDDataBase vtable.  src: RTTI
 extern "C" void* HUDDataBase_vftable[];
 
-void UIMessage_ctor_void(void* self) throw();
+void UIMessage_ctor(void* self) throw();
 void BSFixedString_ctor_char(void* self, const char* text) throw();
 
 // A message that carries a HUD data base.  src: RTTI (HUDDataBase)
@@ -1527,7 +1527,7 @@ private:
 
 HUDDataBase::HUDDataBase(int32_t type)
 {
-    UIMessage_ctor_void(this);
+    UIMessage_ctor(this);
     *(void**)this = HUDDataBase_vftable;
     BSFixedString_ctor_char(m_name, 0);
     m_type = type;
@@ -1535,7 +1535,7 @@ HUDDataBase::HUDDataBase(int32_t type)
 }   // namespace ns_HUDDataBase_ctor
 
 // @f4 0x140ae3ae0
-namespace ns_HUDPerkVaultBoyData_ctor_void {
+namespace ns_HUDPerkVaultBoyData_ctor_SendHUDMessage {
 // HUDPerkVaultBoyData::HUDPerkVaultBoyData — src: PC_PDB_2019 0x140ae3ae0
 struct S24 {
     void* SwfName;
@@ -1544,9 +1544,9 @@ struct S24 {
     bool VATSCritFilledAnim;
     bool DialogueSpeechChallengeAnim;
 };
-void BSFixedString_ctor_void(S24* object);
-S24* HUDPerkVaultBoyData_ctor_void(S24* object) {
-    BSFixedString_ctor_void(object);
+void BSFixedString_ctor(S24* object);
+S24* HUDPerkVaultBoyData_ctor_SendHUDMessage(S24* object) {
+    BSFixedString_ctor(object);
     object->pSoundForm = 0;
     object->VATSCritAppliedAnim = false;
     object->VATSCritFilledAnim = false;
@@ -1554,7 +1554,7 @@ S24* HUDPerkVaultBoyData_ctor_void(S24* object) {
     result->DialogueSpeechChallengeAnim = false;
     return result;
 }
-}   // namespace ns_HUDPerkVaultBoyData_ctor_void
+}   // namespace ns_HUDPerkVaultBoyData_ctor_SendHUDMessage
 
 // @f4 0x140ae3c50
 namespace ns_HUDData_dtor {
@@ -2826,37 +2826,37 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_SendHUDMessage
 
 // @f4 0x142a81e90
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SendHUDMessage {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SendHUDMessage();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SendHUDMessage()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SendHUDMessage);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SendHUDMessage
 
 // @f4 0x142a81ea0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SendHUDMessage {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SendHUDMessage();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SendHUDMessage()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SendHUDMessage);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SendHUDMessage
 
 // @f4 0x142a81eb0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SendHUDMessage {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SendHUDMessage();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SendHUDMessage()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SendHUDMessage);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SendHUDMessage
 
 // @f4 0x142a81ec0
 namespace ns_init_DEG_15_SendHUDMessage {
@@ -2884,11 +2884,11 @@ void init_DEG_1_SendHUDMessage()
 // @f4 0x142a81f00
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SendHUDMessage {
 extern unsigned char EmptyIdentifierSC_SendHUDMessage[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_SendHUDMessage()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_SendHUDMessage, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SendHUDMessage, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SendHUDMessage
 
@@ -2992,12 +2992,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -3009,28 +3009,28 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SendHUDMessage
 
 // @f4 0x142bcb520
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SendHUDMessage {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SendHUDMessage()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SendHUDMessage
 
 // @f4 0x142bcb530
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SendHUDMessage {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SendHUDMessage()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SendHUDMessage
 
 // @f4 0x142bcb540
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SendHUDMessage {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SendHUDMessage()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SendHUDMessage

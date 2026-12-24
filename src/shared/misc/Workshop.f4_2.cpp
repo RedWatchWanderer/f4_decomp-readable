@@ -7,7 +7,7 @@
 #include <intrin.h>
 
 // @f4 0x140216f00
-namespace ns_lambda_e30d1162_operator_call {
+namespace ns_Workshop_lambda_e30d1162_operator_call {
 // Set while this thread already holds the physics world's lock.
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 
@@ -214,7 +214,7 @@ struct bhkWorldReadLock
 // Tests a triangle against the ground for workshop placement (a lambda in Workshop.cpp).
 struct GroundTriangleTest
 {
-    bool lambda_e30d1162_operator_call(const NiPoint3& arPoint0, const NiPoint3& arPoint1, const NiPoint3& arPoint2) const;
+    bool Workshop_lambda_e30d1162_operator_call(const NiPoint3& arPoint0, const NiPoint3& arPoint1, const NiPoint3& arPoint2) const;
 
     hknpBSWorld*& pPhysicsWorld;
     const TESObjectREFR*& pIgnore;
@@ -223,7 +223,7 @@ struct GroundTriangleTest
 };
 
 // src: PC_PDB_2019 0x140216f00 (lambda in Workshop.cpp)
-bool GroundTriangleTest::lambda_e30d1162_operator_call(const NiPoint3& arPoint0, const NiPoint3& arPoint1, const NiPoint3& arPoint2) const
+bool GroundTriangleTest::Workshop_lambda_e30d1162_operator_call(const NiPoint3& arPoint0, const NiPoint3& arPoint1, const NiPoint3& arPoint2) const
 {
     hkVector4f triPoint1HK;
     triPoint1HK.m_quad.m128_f32[0] = arPoint0.x * fBS2HkScaleSC_Workshop;
@@ -255,10 +255,10 @@ bool GroundTriangleTest::lambda_e30d1162_operator_call(const NiPoint3& arPoint0,
     }
     return intersectCollector.hasHit();
 }
-}   // namespace ns_lambda_e30d1162_operator_call
+}   // namespace ns_Workshop_lambda_e30d1162_operator_call
 
 // @f4 0x14022fcb0
-namespace ns_hknpCastShapeFuncs_shapeCastFlipped_Workshop {
+namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpCompressedMeshShape_Workshop {
 // The flipped shape cast for compressed mesh shapes: the unit's shapeCastFlipped template for castShapeFunc over
 // hknpCompressedMeshShape (src: PC_PDB_2019 0x14022fcb0). It sits in an anonymous namespace, so it keeps its FUN_ name.
 // It casts the target shape against the query shape instead, then flips the hits back for the caller's collectors.
@@ -398,7 +398,7 @@ public:
         bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector, hknpCollisionQueryCollector* startCollector);
 };
 
-void hknpCastShapeFuncs_shapeCastFlipped_Workshop(hknpCollisionQueryContext* queryContext, const hknpShapeCastQuery& query,
+void hknpCastShapeFuncs_shapeCastFlipped_hknpCompressedMeshShape_Workshop(hknpCollisionQueryContext* queryContext, const hknpShapeCastQuery& query,
     const hknpShapeQueryInfo& queryShapeInfo, const hknpShape* targetShape,
     const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo,
     const hkTransformf& queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector,
@@ -437,10 +437,10 @@ void hknpCastShapeFuncs_shapeCastFlipped_Workshop(hknpCollisionQueryContext* que
 
     hkAlgorithm::swap(queryContext->m_queryTriangle, queryContext->m_targetTriangle);
 }
-}   // namespace ns_hknpCastShapeFuncs_shapeCastFlipped_Workshop
+}   // namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpCompressedMeshShape_Workshop
 
 // @f4 0x14022fed0
-namespace ns_hknpCastShapeFuncs_shapeCastFlipped_Workshop_2 {
+namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpDynamicCompoundShape_Workshop {
 class hknpBody;
 class hknpCollisionFilter;
 class hknpCollisionQueryDispatcherBase;
@@ -638,10 +638,10 @@ template void shapeCastFlipped<&castShapeFunc<hknpDynamicCompoundShape> >(hknpCo
     hknpCollisionQueryCollector*);
 }
 }
-}   // namespace ns_hknpCastShapeFuncs_shapeCastFlipped_Workshop_2
+}   // namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpDynamicCompoundShape_Workshop
 
 // @f4 0x1402300f0
-namespace ns_hknpCastShapeFuncs_shapeCastFlipped_Workshop_3 {
+namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpExternMeshShape_Workshop {
 class hknpBody;
 class hknpCollisionFilter;
 class hknpCollisionQueryDispatcherBase;
@@ -839,10 +839,10 @@ template void shapeCastFlipped<&castShapeFunc<hknpExternMeshShape> >(hknpCollisi
     hknpCollisionQueryCollector*);
 }
 }
-}   // namespace ns_hknpCastShapeFuncs_shapeCastFlipped_Workshop_3
+}   // namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpExternMeshShape_Workshop
 
 // @f4 0x140230310
-namespace ns_hknpCastShapeFuncs_shapeCastFlipped_Workshop_4 {
+namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpHeightFieldShape_Workshop {
 class hknpBody;
 class hknpCollisionFilter;
 class hknpCollisionQueryDispatcherBase;
@@ -1040,10 +1040,10 @@ template void shapeCastFlipped<&castShapeFunc<hknpHeightFieldShape> >(hknpCollis
     hknpCollisionQueryCollector*);
 }
 }
-}   // namespace ns_hknpCastShapeFuncs_shapeCastFlipped_Workshop_4
+}   // namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpHeightFieldShape_Workshop
 
 // @f4 0x140230530
-namespace ns_hknpCastShapeFuncs_shapeCastFlipped_Workshop_5 {
+namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpStaticCompoundShape_Workshop {
 class hknpBody;
 class hknpCollisionFilter;
 class hknpCollisionQueryDispatcherBase;
@@ -1241,7 +1241,7 @@ template void shapeCastFlipped<&castShapeFunc<hknpStaticCompoundShape> >(hknpCol
     hknpCollisionQueryCollector*);
 }
 }
-}   // namespace ns_hknpCastShapeFuncs_shapeCastFlipped_Workshop_5
+}   // namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpStaticCompoundShape_Workshop
 
 // @f4 0x140241160
 namespace ns_Workshop_PlacementItemData_Clear {
@@ -1423,7 +1423,7 @@ void PlacementItemData::Clear() {
 }   // namespace ns_Workshop_PlacementItemData_Clear
 
 // @f4 0x140241d40
-namespace ns_BSTArray_DestructItems_Workshop_7 {
+namespace ns_BSTArray_DestructItems_BSConnectPoint {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
@@ -1472,4 +1472,4 @@ void BSTArray<ParentPtr, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartI
     for (unsigned i = 0; i < aiCount; ++i)
         first[i].~ParentPtr();
 }
-}   // namespace ns_BSTArray_DestructItems_Workshop_7
+}   // namespace ns_BSTArray_DestructItems_BSConnectPoint

@@ -429,7 +429,7 @@ BlendModeEffect::BlendModeEffect(TreeCacheNode* source, const MatrixPoolImpl::HM
 // @f4 0x14244ee70
 namespace ns_Scaleform_Render_ViewMatrix3DEffect_ctor {
 // src: reasoned name unknown; kept as the placeholder.
-// Sets up an object holding two entries (kinds 10 and 11), each keeping a counted reference made by Scaleform_Render_SortKey_ctor_Render_PrimitiveBundle_2.
+// Sets up an object holding two entries (kinds 10 and 11), each keeping a counted reference made by Scaleform_Render_SortKey_ctor_Matrix3x4Ref.
 
 class Manager
 {
@@ -458,7 +458,7 @@ struct Source
     void* unk08;
 };
 
-Ref Scaleform_Render_SortKey_ctor_Render_PrimitiveBundle_2(uint32_t kind, void* source);
+Ref Scaleform_Render_SortKey_ctor_Matrix3x4Ref(uint32_t kind, void* source);
 
 struct Entry
 {
@@ -505,8 +505,8 @@ Object* Object::Scaleform_Render_ViewMatrix3DEffect_ctor(void* owner, Source* so
     unk08 = context;
     vtbl = Scaleform_Render_ViewMatrix3DEffect_vftable;
     unk10 = 0;
-    InitEntry(&first, Scaleform_Render_SortKey_ctor_Render_PrimitiveBundle_2(10, source->unk08), owner);
-    InitEntry(&second, Scaleform_Render_SortKey_ctor_Render_PrimitiveBundle_2(11, 0), owner);
+    InitEntry(&first, Scaleform_Render_SortKey_ctor_Matrix3x4Ref(10, source->unk08), owner);
+    InitEntry(&second, Scaleform_Render_SortKey_ctor_Matrix3x4Ref(11, 0), owner);
     return this;
 }
 }   // namespace ns_Scaleform_Render_ViewMatrix3DEffect_ctor
@@ -1048,18 +1048,18 @@ namespace Scaleform
 
 // @f4 0x14244f280
 namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_dtor {
-struct Counted_14244f280 {
+struct Counted {
     uint8_t unk00[8];
     int32_t refCount;
 };
 
-void Scaleform_RefCountNTSImpl_Release(Counted_14244f280* object);
-void Scaleform_Render_Bundle_RemoveEntry(Counted_14244f280* object, void* target);
+void Scaleform_RefCountNTSImpl_Release(Counted* object);
+void Scaleform_Render_Bundle_RemoveEntry(Counted* object, void* target);
 
 struct Ref {
-    Counted_14244f280* object;
+    Counted* object;
 
-    Ref(Counted_14244f280* const& source)
+    Ref(Counted* const& source)
     {
         if (source != 0)
             ++source->refCount;
@@ -1082,7 +1082,7 @@ struct Slot {
     uint8_t unk00[0x18];
     Releaser* releaser;     // 0x18
     void* handle;                     // 0x20
-    Counted_14244f280* held;          // 0x28
+    Counted* held;          // 0x28
     uint8_t unk30[0x10];
 
     void Destroy()
@@ -1116,19 +1116,19 @@ void Scaleform_Render_ProjectionMatrix3DEffect_dtor(Object* self)
 
 // @f4 0x14244f340
 namespace ns_Scaleform_Render_UserDataEffect_dtor {
-struct Counted_14244f280;
+struct Counted;
 
-struct Counted_14244f340 {
+struct LocalCounted {
     uint8_t unk00[8];
     int32_t refCount;
 };
-void Scaleform_RefCountNTSImpl_Release(Counted_14244f280*);
-void Scaleform_Render_Bundle_RemoveEntry(Counted_14244f280*,void*);
+void Scaleform_RefCountNTSImpl_Release(Counted*);
+void Scaleform_Render_Bundle_RemoveEntry(Counted*,void*);
 
 struct Ref {
-    Counted_14244f340* object;
+    LocalCounted* object;
 
-    Ref(Counted_14244f340* const& source)
+    Ref(LocalCounted* const& source)
     {
         if (source != 0)
             ++source->refCount;
@@ -1137,7 +1137,7 @@ struct Ref {
     ~Ref()
     {
         if (object != 0)
-            Scaleform_RefCountNTSImpl_Release((Counted_14244f280*)object);
+            Scaleform_RefCountNTSImpl_Release((Counted*)object);
     }
 };
 
@@ -1151,17 +1151,17 @@ struct Slot {
     uint8_t unk00[0x18];
     Releaser* releaser;     // 0x18
     void* handle;                     // 0x20
-    Counted_14244f340* held;          // 0x28
+    LocalCounted* held;          // 0x28
     uint8_t unk30[0x10];
 
     void Destroy()
     {
         if (held != 0) {
             Ref temp(held);
-            Scaleform_Render_Bundle_RemoveEntry((Counted_14244f280*)temp.object, this);
+            Scaleform_Render_Bundle_RemoveEntry((Counted*)temp.object, this);
         }
         if (held != 0)
-            Scaleform_RefCountNTSImpl_Release((Counted_14244f280*)held);
+            Scaleform_RefCountNTSImpl_Release((Counted*)held);
         releaser->unk10(handle);
     }
 };
@@ -1185,19 +1185,19 @@ void Scaleform_Render_UserDataEffect_dtor(Object* self)
 
 // @f4 0x14244f400
 namespace ns_Scaleform_Render_ViewMatrix3DEffect_dtor {
-struct Counted_14244f280;
+struct Counted;
 
-struct Counted_14244f400 {
+struct LocalCounted {
     uint8_t unk00[8];
     int32_t refCount;
 };
-void Scaleform_RefCountNTSImpl_Release(Counted_14244f280*);
-void Scaleform_Render_Bundle_RemoveEntry(Counted_14244f280*,void*);
+void Scaleform_RefCountNTSImpl_Release(Counted*);
+void Scaleform_Render_Bundle_RemoveEntry(Counted*,void*);
 
 struct Ref {
-    Counted_14244f400* object;
+    LocalCounted* object;
 
-    Ref(Counted_14244f400* const& source)
+    Ref(LocalCounted* const& source)
     {
         if (source != 0)
             ++source->refCount;
@@ -1206,7 +1206,7 @@ struct Ref {
     ~Ref()
     {
         if (object != 0)
-            Scaleform_RefCountNTSImpl_Release((Counted_14244f280*)object);
+            Scaleform_RefCountNTSImpl_Release((Counted*)object);
     }
 };
 
@@ -1220,17 +1220,17 @@ struct Slot {
     uint8_t unk00[0x18];
     Releaser* releaser;     // 0x18
     void* handle;                     // 0x20
-    Counted_14244f400* held;          // 0x28
+    LocalCounted* held;          // 0x28
     uint8_t unk30[0x10];
 
     void Destroy()
     {
         if (held != 0) {
             Ref temp(held);
-            Scaleform_Render_Bundle_RemoveEntry((Counted_14244f280*)temp.object, this);
+            Scaleform_Render_Bundle_RemoveEntry((Counted*)temp.object, this);
         }
         if (held != 0)
-            Scaleform_RefCountNTSImpl_Release((Counted_14244f280*)held);
+            Scaleform_RefCountNTSImpl_Release((Counted*)held);
         releaser->unk10(handle);
     }
 };

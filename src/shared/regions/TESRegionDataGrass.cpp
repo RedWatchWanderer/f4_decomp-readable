@@ -6,19 +6,19 @@
 #include <stdint.h>
 
 // @f4 0x14028c5a0
-namespace ns_TESRegionDataGrass_ctor_void {
+namespace ns_TESRegionDataGrass_ctor {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
 
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
-// Stand-in for TESRegionData (src: RTTI); its default constructor is TESRegionData_ctor_void.
-class TESRegionData_ctor_void_
+// Stand-in for TESRegionData (src: RTTI); its default constructor is TESRegionData_ctor.
+class TESRegionData_ctor_
 {
 public:
-    TESRegionData_ctor_void_() throw();
-    virtual ~TESRegionData_ctor_void_();
+    TESRegionData_ctor_() throw();
+    virtual ~TESRegionData_ctor_();
 
     char pad08[0x10 - 0x8];
 };
@@ -27,7 +27,7 @@ struct GrassList;
 GrassList* TESRegionGrassObjectList_ctor(void* memory, bool flag) throw();
 
 // src: RTTI (class name)
-class TESRegionDataGrass : public TESRegionData_ctor_void_
+class TESRegionDataGrass : public TESRegionData_ctor_
 {
 public:
     TESRegionDataGrass() throw();
@@ -43,10 +43,10 @@ TESRegionDataGrass::TESRegionDataGrass() throw()
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
     grass = memory ? TESRegionGrassObjectList_ctor(memory, true) : 0;
 }
-}   // namespace ns_TESRegionDataGrass_ctor_void
+}   // namespace ns_TESRegionDataGrass_ctor
 
 // @f4 0x14028c620
-namespace ns_TESRegionDataGrass_ctor_TESRegionDataGrass {
+namespace ns_TESRegionDataGrass_ctor_2 {
 struct Object;
 struct Arg1;
 
@@ -64,22 +64,22 @@ struct Arg1
 };
 
 extern void* TESRegionDataGrass_vftable[];
-void TESRegionData_ctor_TESRegionData();
+void TESRegionData_ctor_2();
 unsigned __int64 TESRegionGrassObjectList_Copy(unsigned __int64, unsigned int);
 
-Object* TESRegionDataGrass_ctor_TESRegionDataGrass(Object* apThis, Arg1* apArg1)
+Object* TESRegionDataGrass_ctor_2(Object* apThis, Arg1* apArg1)
 {
-	TESRegionData_ctor_TESRegionData();
+	TESRegionData_ctor_2();
 	apThis->pVtable = TESRegionDataGrass_vftable;
 	unsigned __int64 r1 = TESRegionGrassObjectList_Copy(apArg1->u10, 0);
 	apThis->u10 = r1;
 	return apThis;
 }
-}   // namespace ns_TESRegionDataGrass_ctor_TESRegionDataGrass
+}   // namespace ns_TESRegionDataGrass_ctor_2
 
 // @f4 0x14028c670
 namespace ns_TESRegionDataGrass_ctor_TESRegionData {
-extern "C" void TESRegionData_ctor_TESRegionData(void* self);
+extern "C" void TESRegionData_ctor_2(void* self);
 extern "C" void* TESRegionGrassObjectList_Copy(void* self, uint32_t flags);
 extern "C" void MemoryManager_UpdateInitState(void* self, void* a);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t a, bool b);
@@ -96,7 +96,7 @@ struct Cls {
 
 extern "C" void* TESRegionDataGrass_ctor_TESRegionData(Cls* self, void* arg)
 {
-    TESRegionData_ctor_TESRegionData(self);
+    TESRegionData_ctor_2(self);
     self->vtable = &TESRegionDataGrass_vftable;
     void** vtbl = *reinterpret_cast<void***>(arg);
     uint32_t type = reinterpret_cast<uint32_t(*)(void*)>(vtbl[3])(arg);
@@ -162,12 +162,12 @@ extern const void* const TESRegionDataGrass_vftable[];
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-TESRegionDataGrass* TESRegionData_ctor_TESRegionData(TESRegionDataGrass* data, const TESRegionDataGrass& source);
+TESRegionDataGrass* TESRegionData_ctor_2(TESRegionDataGrass* data, const TESRegionDataGrass& source);
 TESRegionGrassObjectList* TESRegionGrassObjectList_Copy(const TESRegionGrassObjectList* source, TESRegionGrassObjectList* destination);
 
 inline TESRegionDataGrass* CopyGrassData(TESRegionDataGrass* data, const TESRegionDataGrass& source)
 {
-    TESRegionData_ctor_TESRegionData(data, source);
+    TESRegionData_ctor_2(data, source);
     data->vtable = TESRegionDataGrass_vftable;
     data->grassObjects = TESRegionGrassObjectList_Copy(source.grassObjects, 0);
     return data;

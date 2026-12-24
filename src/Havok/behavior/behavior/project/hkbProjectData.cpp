@@ -137,7 +137,7 @@ hkRefPtr_hkbProjectStringData_ctor_hkFinishLoadedObjectFlag::hkRefPtr_hkbProject
 }   // namespace ns_hkRefPtr_hkbProjectStringData_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x1418e2820
-namespace ns_hkRefPtr_hkbProjectStringData_ctor_void {
+namespace ns_hkRefPtr_hkbProjectStringData_ctor_hkbProjectData {
 struct Object;
 
 struct Object
@@ -146,12 +146,12 @@ struct Object
 };
 
 
-Object* hkRefPtr_hkbProjectStringData_ctor_void(Object* apArg1)
+Object* hkRefPtr_hkbProjectStringData_ctor_hkbProjectData(Object* apArg1)
 {
     apArg1->m0 = 0;
     return apArg1;
 }
-}   // namespace ns_hkRefPtr_hkbProjectStringData_ctor_void
+}   // namespace ns_hkRefPtr_hkbProjectStringData_ctor_hkbProjectData
 
 // @f4 0x1418e2830
 namespace ns_hkRefPtr_hkbProjectStringData_dtor {

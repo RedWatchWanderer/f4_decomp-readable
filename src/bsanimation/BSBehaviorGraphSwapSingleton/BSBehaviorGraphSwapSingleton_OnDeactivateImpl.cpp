@@ -57,7 +57,7 @@ public:
 };
 
 BShkbAnimationGraph* BShkbAnimationGraphHelpers_GetGraphFromContext(const hkbContext* arContext);
-int TryRemoveBehaviorGraphSwap_BShkbAnimationGraph_BShkbAnimationGraphSwapData_u_int(BShkbAnimationGraph* pGraph, BShkbAnimationGraphSwapData* pSwapData, uint32_t uiIndex);
+int TryRemoveBehaviorGraphSwap(BShkbAnimationGraph* pGraph, BShkbAnimationGraphSwapData* pSwapData, uint32_t uiIndex);
 void BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_RemoveFast(BSTArray<BehaviorGraphSwapData, BSTArrayHeapAllocator>* pArray, uint32_t uiIndex, uint32_t uiCount);
 void hkbStateMachine_removeState(hkbStateMachine* pStateMachine, int iStateID);
 
@@ -90,7 +90,7 @@ void BSBehaviorGraphSwapSingleton::OnDeactivateImpl(const hkbContext& arContext,
                 {
                     if (!static_cast<BehaviorGraphSwapData*>(pSwapData->SubBehaviorA.data)[uiIndex].IsInUse() ||
                         !static_cast<BehaviorGraphSwapData*>(pSwapData->SubBehaviorA.data)[uiIndex].bWaitingForRemove ||
-                        !TryRemoveBehaviorGraphSwap_BShkbAnimationGraph_BShkbAnimationGraphSwapData_u_int(pGraph, pSwapData, uiIndex))
+                        !TryRemoveBehaviorGraphSwap(pGraph, pSwapData, uiIndex))
                     {
                         ++uiIndex;
                         continue;

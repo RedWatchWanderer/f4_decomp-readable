@@ -49,7 +49,7 @@ namespace BSPlatform
     typedef BSTArray<BSCreation> CreationArray;
     typedef std::_Func_base<void, BNetResult, uint64_t, const CreationArray&> ErasedCreationsHandler;
 
-    extern const void* std_Func_impl_vftable_178[];
+    extern const void* std_Func_impl_vftable_lambda_5168267b[];
 
     struct FeaturedCreationsCapture
     {
@@ -65,7 +65,7 @@ namespace BSPlatform
     struct FeaturedCreationsHandler
     {
         explicit FeaturedCreationsHandler(FeaturedCreationsCapture captured)
-            : vtable(std_Func_impl_vftable_178), captured(captured)
+            : vtable(std_Func_impl_vftable_lambda_5168267b), captured(captured)
         {
         }
 

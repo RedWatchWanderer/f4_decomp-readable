@@ -451,9 +451,9 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSLight_spFadeNodeListFenceObject;
 void MemoryManager_UpdateInitState(void*, void*);
 void* MemoryManager_Allocate(void*, int, int, unsigned char);
-__int64 BSFadeNode_ctor_void(__int64);
+__int64 BSFadeNode_ctor(__int64);
 __int64 BSFixedString_ctor_char(__int64, __int64);
-void NiObjectNET_SetName_NiObjectNET_2(__int64, __int64);
+void NiObjectNET_SetName_2(__int64, __int64);
 void BSFixedString_dtor(__int64);
 }
 
@@ -464,7 +464,7 @@ void BSLight_InitSDM(__int64 dummy)
     }
     __int64 result = (__int64)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1c0, 0x10, 1);
     if (result != 0) {
-        result = BSFadeNode_ctor_void(result);
+        result = BSFadeNode_ctor(result);
     }
     __int64 old = (__int64)BSLight_spFadeNodeListFenceObject;
     if (old != result) {
@@ -483,7 +483,7 @@ void BSLight_InitSDM(__int64 dummy)
     }
     __int64 temp;
     __int64 str = BSFixedString_ctor_char((__int64)&temp, (__int64)"fence");
-    NiObjectNET_SetName_NiObjectNET_2(old, str);
+    NiObjectNET_SetName_2(old, str);
     BSFixedString_dtor((__int64)&temp);
 }
 }   // namespace ns_BSLight_InitSDM

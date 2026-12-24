@@ -251,7 +251,7 @@ public:
     bool QueuePostRenderCall(const BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount>& arFunctor);
 };
 
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 namespace GameScript
 {
@@ -307,7 +307,7 @@ namespace GameScript
                     new AddItemFunctor(apSelf->GetHandle(),
                         pForm ? pForm->GetFormID() : pContainer->GetFormID(),
                         arg1.GetUniqueID(), arg2, arg3, apVM, auiStackID));
-                bResult = BSTSingletonSDMBase_pinstanceS_45->QueuePostRenderCall(spFunctor);
+                bResult = BSTSingletonSDMBase_pinstanceS_GameVM->QueuePostRenderCall(spFunctor);
                 bReturnNone = false;
             }
             if (bReturnNone)

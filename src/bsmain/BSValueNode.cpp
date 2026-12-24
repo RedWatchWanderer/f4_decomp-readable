@@ -21,11 +21,11 @@ void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, boo
 
 class NiCloningProcess;
 
-class BSValueNodeBase_BSNiNode_ctor_void
+class BSValueNodeBase_BSNiNode_ctor
 {
 public:
-    BSValueNodeBase_BSNiNode_ctor_void() throw();
-    virtual ~BSValueNodeBase_BSNiNode_ctor_void() throw();
+    BSValueNodeBase_BSNiNode_ctor() throw();
+    virtual ~BSValueNodeBase_BSNiNode_ctor() throw();
 
     char pad08[0x140 - 0x8];
 };
@@ -39,7 +39,7 @@ struct ValueData
 };
 
 // src: RTTI (vtable ??_7BSValueNode@@6B@)
-class BSValueNode : public BSValueNodeBase_BSNiNode_ctor_void
+class BSValueNode : public BSValueNodeBase_BSNiNode_ctor
 {
 public:
     BSValueNode() throw()
@@ -438,11 +438,11 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 class NiCloningProcess;
 
-class BSValueNodeBase_BSNiNode_ctor_void
+class BSValueNodeBase_BSNiNode_ctor
 {
 public:
-    BSValueNodeBase_BSNiNode_ctor_void() throw();
-    virtual ~BSValueNodeBase_BSNiNode_ctor_void() throw();
+    BSValueNodeBase_BSNiNode_ctor() throw();
+    virtual ~BSValueNodeBase_BSNiNode_ctor() throw();
 
     char pad08[0x140 - 0x8];
 };
@@ -456,7 +456,7 @@ struct ValueData
 };
 
 // src: RTTI (vtable ??_7BSValueNode@@6B@)
-class BSValueNode : public BSValueNodeBase_BSNiNode_ctor_void
+class BSValueNode : public BSValueNodeBase_BSNiNode_ctor
 {
 public:
     BSValueNode() throw()
@@ -489,7 +489,7 @@ BSValueNode* BSValueNode_CreateObject()
 }   // namespace ns_BSValueNode_CreateObject
 
 // @f4 0x141cae350
-namespace ns_BSValueNode_ctor_void {
+namespace ns_BSValueNode_ctor {
 struct Object
 {
 	void** pVtable;
@@ -500,11 +500,11 @@ struct Object
 	volatile unsigned __int64 u148;
 };
 extern void* BSValueNode_vftable[];
-void BSNiNode_ctor_void(Object* apThis);
+void BSNiNode_ctor(Object* apThis);
 
-Object* BSValueNode_ctor_void(Object* apThis)
+Object* BSValueNode_ctor(Object* apThis)
 {
-	BSNiNode_ctor_void(apThis);
+	BSNiNode_ctor(apThis);
 	apThis->pVtable = BSValueNode_vftable;
 	apThis->u140 = 0;
 	apThis->u148 = 0;
@@ -512,7 +512,7 @@ Object* BSValueNode_ctor_void(Object* apThis)
 	apThis->u140 = 0;
 	return apThis;
 }
-}   // namespace ns_BSValueNode_ctor_void
+}   // namespace ns_BSValueNode_ctor
 
 // @f4 0x141cae3a0
 namespace ns_BSValueNode_ctor_NiNode {
@@ -550,13 +550,13 @@ struct ValueNode {
 };
 
 // Initialises the common value part.  src: reasoned name
-extern "C" void BSNiNode_ctor_NiNode_bool(void* pNode, ValueObject* pValue, uint32_t uiFlags);
+extern "C" void BSNiNode_ctor_NiNode(void* pNode, ValueObject* pValue, uint32_t uiFlags);
 
 // Builds a value node and copies the "is special" flag from the source value.
 // src: reasoned name
 ValueNode* BSValueNode_ctor_NiNode(ValueNode* pNode, ValueObject* pValue)
 {
-    BSNiNode_ctor_NiNode_bool(pNode, pValue, 0);
+    BSNiNode_ctor_NiNode(pNode, pValue, 0);
     pNode->m_pVtable = BSValueNode_vftable;
 
     pNode->m_ucVolatile = 0;
@@ -874,8 +874,8 @@ void CreateNS_BSValueNode_Create(void)
 }   // namespace ns_CreateNS_BSValueNode_Create
 
 // @f4 0x141cae720
-namespace ns_lambda_314b56da_operator_call {
-extern "C" void* lambda_314b56da_operator_call(void* self, void* obj)
+namespace ns_BSValueNode_lambda_314b56da_operator_call {
+extern "C" void* BSValueNode_lambda_314b56da_operator_call(void* self, void* obj)
 {
     uint8_t* vtable = *reinterpret_cast<uint8_t**>(obj);
     void* result = reinterpret_cast<void*(*)(void*)>(*reinterpret_cast<void**>(vtable + 0xA0))(obj);
@@ -887,23 +887,23 @@ extern "C" void* lambda_314b56da_operator_call(void* self, void* obj)
     }
     return reinterpret_cast<void*>(1);
 }
-}   // namespace ns_lambda_314b56da_operator_call
+}   // namespace ns_BSValueNode_lambda_314b56da_operator_call
 
 // @f4 0x141cae780
-namespace ns_lambda_b90ae9b8_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BSValueNode_lambda_b90ae9b8_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_b90ae9b8_operator_call(unsigned int* apValue, void** appObject)
+bool BSValueNode_lambda_b90ae9b8_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_b90ae9b8_operator_call
+}   // namespace ns_BSValueNode_lambda_b90ae9b8_operator_call
 
 // @f4 0x141cae810
-namespace ns_lambda_bdb518c9_operator_call {
+namespace ns_BSValueNode_lambda_bdb518c9_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -911,26 +911,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_bdb518c9_operator_call(void* context, ManagedObject* const& object)
+bool BSValueNode_lambda_bdb518c9_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_bdb518c9_operator_call
+}   // namespace ns_BSValueNode_lambda_bdb518c9_operator_call
 
 // @f4 0x141cae860
-namespace ns_lambda_bdb518c9_helper_func_cdecl {
+namespace ns_BSValueNode_lambda_bdb518c9_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -938,23 +938,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_bdb518c9_helper_func_cdecl(ManagedObject* const& object)
+bool BSValueNode_lambda_bdb518c9_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_bdb518c9_helper_func_cdecl
+}   // namespace ns_BSValueNode_lambda_bdb518c9_helper_func_cdecl
 
 // @f4 0x141cae8c0
 namespace ns_NiNode_ForEachChild_lambda_314b56da {
@@ -990,7 +990,7 @@ struct NiTObjectArray
     uint16_t count;
 };
 
-struct NiNode140cae8c0
+struct LocalNiNode
 {
     NiTObjectArray m_kChildren;
 };
@@ -1000,7 +1000,7 @@ struct lambda_314b56da7c7a3f16916a0c129823dea9
     uint8_t* bAppCulled;
 };
 
-static bool HasNext(NiNode140cae8c0 const* self, uint32_t index)
+static bool HasNext(LocalNiNode const* self, uint32_t index)
 {
     return index < self->m_kChildren.count && self != nullptr;
 }
@@ -1008,7 +1008,7 @@ static bool HasNext(NiNode140cae8c0 const* self, uint32_t index)
 // Real name (symbols of the 2019-10-20 PC development build):
 // NiNode::ForEachChild<<lambda_314b56da7c7a3f16916a0c129823dea9> >
 // src: PC_PDB_2019 0x141cae8c0
-BSContainer::ForEachResult NiNode_ForEachChild_lambda_314b56da(NiNode140cae8c0* self,
+BSContainer::ForEachResult NiNode_ForEachChild_lambda_314b56da(LocalNiNode* self,
                                          lambda_314b56da7c7a3f16916a0c129823dea9 const& aFunctor)
 {
     uint32_t index = 0;

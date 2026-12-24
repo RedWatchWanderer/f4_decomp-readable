@@ -140,8 +140,8 @@ struct MoveArmorToFurnitureFunctor
     TESObjectREFR*& rpArmorFurniture;
 };
 
-BSContainer::ForEachResult lambda_24d552ec_operator_call(const CollectWornArmorFunctor* apThis, BGSInventoryItem* apItem);
-BSContainer::ForEachResult lambda_6da538b7_operator_call(const MoveArmorToFurnitureFunctor* apThis, BGSInventoryItem* apItem);
+BSContainer::ForEachResult PowerArmor_lambda_24d552ec_operator_call(const CollectWornArmorFunctor* apThis, BGSInventoryItem* apItem);
+BSContainer::ForEachResult PowerArmor_lambda_6da538b7_operator_call(const MoveArmorToFurnitureFunctor* apThis, BGSInventoryItem* apItem);
 
 // src: PC_PDB_2019 0x1409d0f70
 void TransferWornArmorToFurniture(TESObjectREFR* apArmorFurniture, Actor& arWearer, TESObjectARMO& arPowerArmorObject)
@@ -156,7 +156,7 @@ void TransferWornArmorToFurniture(TESObjectREFR* apArmorFurniture, Actor& arWear
             BSAutoReadLock kLock(&pList->kRWLock);
             for (BGSInventoryItem& rItem : pList->data)
             {
-                if (HasIndexedStackActivity(&rItem, 0) && lambda_24d552ec_operator_call(&kCollect, &rItem) != BSContainer::FER_CONTINUE)
+                if (HasIndexedStackActivity(&rItem, 0) && PowerArmor_lambda_24d552ec_operator_call(&kCollect, &rItem) != BSContainer::FER_CONTINUE)
                     break;
             }
         }
@@ -165,7 +165,7 @@ void TransferWornArmorToFurniture(TESObjectREFR* apArmorFurniture, Actor& arWear
         MoveArmorToFurnitureFunctor kMove = { arWearer, apArmorFurniture };
         for (BGSInventoryItem& rItem : kWornItems)
         {
-            if (lambda_6da538b7_operator_call(&kMove, &rItem) != BSContainer::FER_CONTINUE)
+            if (PowerArmor_lambda_6da538b7_operator_call(&kMove, &rItem) != BSContainer::FER_CONTINUE)
                 break;
         }
     }

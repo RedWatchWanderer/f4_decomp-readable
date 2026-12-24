@@ -161,7 +161,7 @@ bool BSBoneSwitchGenerator::isValid(const hkbCharacter *character,
 }   // namespace ns_BSBoneSwitchGenerator_isValid
 
 // @f4 0x141f5ee70
-namespace ns_BSBoneSwitchGenerator_ctor_BSBoneSwitchGenerator {
+namespace ns_BSBoneSwitchGenerator_ctor_2 {
 class hkbNode : public hkReferencedObject
 {
     unsigned char bindableFields[0x20];
@@ -233,4 +233,4 @@ BSBoneSwitchGenerator::BSBoneSwitchGenerator(const BSBoneSwitchGenerator& other)
         m_children.pushBack(child);
     }
 }
-}   // namespace ns_BSBoneSwitchGenerator_ctor_BSBoneSwitchGenerator
+}   // namespace ns_BSBoneSwitchGenerator_ctor_2

@@ -145,14 +145,14 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 
-extern "C" void BSTArray_ForEach_BGSInventoryList_InventoryWeightFunctor(const void* dataA, InventoryWeightFunctor* func);
+extern "C" void BSTArray_ForEach_InventoryWeightFunctor(const void* dataA, InventoryWeightFunctor* func);
 
 // src: PC_PDB_2019 0x1401ac960
-float fn_1401ac960(const BGSInventoryList* self, InventoryWeightFunctor& arFunc) {
+float LocalFn(const BGSInventoryList* self, InventoryWeightFunctor& arFunc) {
     if (self->fCachedWeight == real_bf800000) {
         {
             BSAutoReadLock guard(const_cast<BSReadWriteLock*>(&self->RWLock));
-            BSTArray_ForEach_BGSInventoryList_InventoryWeightFunctor(&self->DataA, &arFunc);
+            BSTArray_ForEach_InventoryWeightFunctor(&self->DataA, &arFunc);
         }
         const_cast<BGSInventoryList*>(self)->fCachedWeight = arFunc.weight;
     }

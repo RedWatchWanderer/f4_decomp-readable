@@ -97,7 +97,7 @@ class hkInspectProcess : public hkReferencedObject, public hkProcess
 		hkPlatformObjectWriter::Cache* m_cache;
 };
 
-extern "C" const hkClass hkClassClass_2;	// hkClassClass (not in the shared map)
+extern "C" const hkClass hkClassClass;	// hkClassClass (not in the shared map)
 
 // Member data address for a member path (static helper in hkInspectProcess.cpp, not in the shared map)
 void* FindMemberItem(void* memberData, const hkArray<hkUint16>& memberPath, int pathIndex, hkClassMember::Type type, hkClassMember::Type subType, const hkClassMember& member);
@@ -121,7 +121,7 @@ void hkInspectProcess::consumeCommand( hkUint8 command )
 				const void* obj			= reinterpret_cast<const void*>(id);
 				const hkClass* klass	= reinterpret_cast<const hkClass*>(classId);
 				hkPointerMap<const void*, const hkClass*> writtenObjects;
-				const hkBool recur = (klass == &hkClassClass_2) || (flags & HK_INSPECT_FLAG_RECURSE);
+				const hkBool recur = (klass == &hkClassClass) || (flags & HK_INSPECT_FLAG_RECURSE);
 				writeObject(obj, *klass, recur, writtenObjects);
 
 				const int numObjs = m_autoUpdateList.getSize();

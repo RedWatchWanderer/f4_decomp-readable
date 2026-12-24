@@ -171,7 +171,7 @@ public:
     bool DemoteReference(TESObjectREFR* apReference, TESForm* apReason, bool abForce);
 };
 
-extern "C" BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS;
+extern "C" BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
 
 // src: PC_PDB_2019 0x14047d160
@@ -187,7 +187,7 @@ void TESObjectREFR::MakeTransmitterRepeater(TESObjectREFR* apTransmitterToRepeat
         {
             RadioManager::UnregisterRadioTransmitter(*this, 0);
             spExtraList->RemoveExtra(kRadioRepeater);
-            BSTSingletonExplicit_pInstanceS->DemoteReference(this, TESForm_GetFormByNumericID(uiPersistenceReason), false);
+            BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager->DemoteReference(this, TESForm_GetFormByNumericID(uiPersistenceReason), false);
         }
     }
     else if (apTransmitterToRepeat->spExtraList->HasExtra(kRadioData))
@@ -205,7 +205,7 @@ void TESObjectREFR::MakeTransmitterRepeater(TESObjectREFR* apTransmitterToRepeat
 
         pRepeater->SetTransmitter(apTransmitterToRepeat->GetHandle(), aUnlimitedRange, aInnerRadius, aOuterRadius);
 
-        BSTSingletonExplicit_pInstanceS->PromoteReference(this, TESForm_GetFormByNumericID(uiPersistenceReason));
+        BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager->PromoteReference(this, TESForm_GetFormByNumericID(uiPersistenceReason));
         RadioManager::RegisterRadioTransmitter(*this, 0, apTransmitterToRepeat);
     }
 }

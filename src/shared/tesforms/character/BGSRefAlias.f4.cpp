@@ -16,7 +16,7 @@ namespace ns_BGSRefAlias_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(MemoryManager* heap, int* initState);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -91,11 +91,11 @@ extern AliasMap BGSRefAlias_AllOverridePacksMap_at_8;
 extern AliasMap BGSRefAlias_AllLinkedAliasAMap_at_8;
 extern AliasMap AllDeathItemMap_at_8;
 extern AliasMap AllForcedVoiceMap_at_8;
-extern uint8_t* BSTSingletonSDMBase_pinstanceS_17;
+extern uint8_t* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 void TESCondition_dtor(void* fill);
 void BGSBaseAlias_RemoveFromLinkedExternalMap(void* alias);
-void BSTScatterTableKernel_ConditionalRemoveAt_BGSRefAlias_8(AliasMap* map, AliasEntry* entries, uint32_t hash, void** key, uint32_t* removed);
+void BSTScatterTableKernel_ConditionalRemoveAt_BGSVoiceType(AliasMap* map, AliasEntry* entries, uint32_t hash, void** key, uint32_t* removed);
 
 class BGSBaseAlias {
 public:
@@ -129,7 +129,7 @@ BGSRefAlias::~BGSRefAlias()
 
     uint32_t hash;
     {
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, (uint64_t)this, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)this, 0);
         if (BGSBaseAlias_AllForceIntoMap_at_8.entries) {
             AliasEntry* e = &BGSBaseAlias_AllForceIntoMap_at_8.entries[size_t(hash) & (BGSBaseAlias_AllForceIntoMap_at_8.capacity - 1)];
             if (e->next) {
@@ -442,7 +442,7 @@ BGSRefAlias::~BGSRefAlias()
         }
     }
 
-    if (!BSTSingletonSDMBase_pinstanceS_17[0x100d])
+    if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler[0x100d])
         BGSBaseAlias_RemoveFromLinkedExternalMap(this);
 
     {
@@ -473,7 +473,7 @@ BGSRefAlias::~BGSRefAlias()
     }
 
     void* key = this;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSRefAlias_8(&AllForcedVoiceMap_at_8, AllForcedVoiceMap_at_8.entries, (uint32_t)((uint64_t)this >> 3), &key, &hash);
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSVoiceType(&AllForcedVoiceMap_at_8, AllForcedVoiceMap_at_8.entries, (uint32_t)((uint64_t)this >> 3), &key, &hash);
 }
 }   // namespace ns_BGSRefAlias_dtor
 
@@ -774,20 +774,20 @@ extern Spells::Entry *BGSRefAlias_AllSpellArraysMap_pTable, *BGSRefAlias_AllSpel
 extern Factions::Entry *BGSRefAlias_AllFactionArraysMap_pTable, *BGSRefAlias_AllFactionArraysMap_pTerminator;
 extern Packages::Entry *BGSRefAlias_AllPackageArraysMap_pTable, *BGSRefAlias_AllPackageArraysMap_pTerminator;
 extern DisplayNames::Entry *BGSRefAlias_AllDisplayNamesMap_pTable, *BGSRefAlias_AllDisplayNamesMap_pTerminator;
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern TES* tes_2;
 enum MEM_CONTEXT { MC_GAME_QUESTS = 108 };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 bool TESForm_IsCreated(const TESForm*);
 
 struct AutoMemContext {
-    explicit AutoMemContext(MEM_CONTEXT context) : iOldMemContext(etMemContextS_2) {
-        etMemContextS_2 = context;
+    explicit AutoMemContext(MEM_CONTEXT context) : iOldMemContext(etMemContextS) {
+        etMemContextS = context;
     }
 
-    ~AutoMemContext() { etMemContextS_2 = iOldMemContext; }
+    ~AutoMemContext() { etMemContextS = iOldMemContext; }
     const MEM_CONTEXT iOldMemContext;
 };
 
@@ -822,7 +822,7 @@ void BGSRefAlias::ApplyToRef(RefHandle ahRef, bool abRecalc) const {
              !tes_2->IsCellLoaded(parentCell, false)) &&
             actor != TESObjectREFR_pPlayerRefr) {
             if (!actor->iLastSeenTime ||
-                (actor->GetRefRespawns() && actor->ShouldReset(BSTSingletonSDMBase_pinstanceS_34->GetHoursPassed(), true)))
+                (actor->GetRefRespawns() && actor->ShouldReset(BSTSingletonSDMBase_pinstanceS_Calendar->GetHoursPassed(), true)))
                 actor->HandleActorReset(true);
         }
 
@@ -940,11 +940,11 @@ public:
 namespace RadioManager {
 void UnregisterRadioTransmitter(TESObjectREFR &, unsigned);
 }
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 108; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  MemoryContext() : previous(etMemContextS) { etMemContextS = 108; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 template <class T> class NiPointer {
 public:

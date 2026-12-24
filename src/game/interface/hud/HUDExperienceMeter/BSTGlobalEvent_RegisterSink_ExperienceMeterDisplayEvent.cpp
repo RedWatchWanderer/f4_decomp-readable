@@ -89,16 +89,16 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent >* BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_ctor(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent >* BSTSingletonSDMBase_pinstanceS_153;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_53[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ExperienceMeterDisplayEvent[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<ExperienceMeterDisplayEvent >(BSTEventSink<ExperienceMeterDisplayEvent >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_153) {
-        BSTSingletonSDMBase_pinstanceS_153 = BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_53, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent = BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ExperienceMeterDisplayEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_153->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent->RegisterSink(sink);
 }

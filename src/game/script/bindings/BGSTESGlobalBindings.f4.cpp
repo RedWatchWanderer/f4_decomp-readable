@@ -63,12 +63,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -269,7 +269,7 @@ void BindTESGlobalToScript(const BSTSmartPointer<BSScript::IVirtualMachine>& apV
 }   // namespace ns_GameScript_BindTESGlobalToScript
 
 // @f4 0x1413f0f00
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTESGlobalBindings {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESGlobal {
 // src: PC_PDB_2019 0x1413f0f00
 
 class BSFixedString {
@@ -733,4 +733,4 @@ template bool NativeFunction0<TESGlobal, float>::StubHandler<float, false, Nativ
 
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTESGlobalBindings
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESGlobal

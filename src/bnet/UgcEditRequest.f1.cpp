@@ -10,7 +10,7 @@ extern const void *bnet_UgcEditRequest_ENDPOINT;
 extern void *bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity, bnet_Logger_s_maxDetail;
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
-extern const char string_2710[];
+extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 extern void bnet_Logger_Log_bnet_BdkMemoryLogT(int logLevel, char const *format, ...);
 extern size_t bnet_impl_StringUtil_CodePointLength_char(const char *text);
 
@@ -105,7 +105,7 @@ extern void bnet_impl_JsonBuilder_AddKeyValue_char(JsonBuilder *json, const char
 extern void bnet_impl_JsonBuilder_ArrayBegin_char(JsonBuilder *json, const char *key);
 extern void bnet_impl_JsonBuilder_Push_char(JsonBuilder *json, const char *value);
 extern void bnet_impl_JsonBuilder_ArrayEnd(JsonBuilder *json);
-extern void bnet_impl_detail_FixedString_Append_17(JsonBuilder *json, const char *value, size_t size);
+extern void bnet_impl_detail_FixedString_Append_4096_uint64(JsonBuilder *json, const char *value, size_t size);
 extern void bnet_impl_JsonBuilder_AddKey(JsonBuilder *json, const char *key);
 extern void bnet_impl_JsonBuilder_ObjectEnd(JsonBuilder *json);
 
@@ -119,10 +119,10 @@ public:
     void Append(const char *text) {
         if (!text) {
             if (LogWarnings())
-                bnet_Logger_Log_bnet_BdkMemoryLogT(4, string_2710, "Appending FixedString with nullptr");
+                bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
             return;
         }
-        bnet_impl_detail_FixedString_Append_17(this, text, bnet_impl_StringUtil_CodePointLength_char(text));
+        bnet_impl_detail_FixedString_Append_4096_uint64(this, text, bnet_impl_StringUtil_CodePointLength_char(text));
     }
 
     void Write(const char *value) {
@@ -145,7 +145,7 @@ public:
 
 extern void bnet_BaseHttpRequest_AddBNETKey(void *request);
 extern void bnet_BaseHttpRequest_AddFingerprint(void *request);
-extern void bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(void *request, const void *auth, bool enabled);
+extern void bnet_BaseHttpRequest_AddUserToken_User_bool(void *request, const void *auth, bool enabled);
 extern void bnet_BaseHttpRequest_AddContentType(void *request, const char *contentType);
 
 namespace bnet {
@@ -192,7 +192,7 @@ UgcEditRequest::UgcEditRequest(const User &user, const GlobalInfo &context, cons
     : EditRequest(6, &context, bnet_UgcEditRequest_ENDPOINT, 2, callback, false) {
     bnet_BaseHttpRequest_AddBNETKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
-    bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(this, &user, true);
+    bnet_BaseHttpRequest_AddUserToken_User_bool(this, &user, true);
     bnet_BaseHttpRequest_AddContentType(this, "application/json");
     json.BeginObject();
     bnet_impl_JsonBuilder_AddKeyValue_char(&json, "content_id", contentId);

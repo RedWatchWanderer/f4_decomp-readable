@@ -9,7 +9,7 @@
 
 // @f4 0x140ba11a0
 namespace ns_nsPlayBinkMenu_PlayBink {
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 
@@ -77,19 +77,19 @@ public:
     void AddMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeType, std::unique_ptr<T>& aspData);
 };
 
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 struct ScopedMemContext {
     int32_t iPrev;
 
     explicit ScopedMemContext(int32_t aiContext)
-        : iPrev(etMemContextS_2)
+        : iPrev(etMemContextS)
     {
-        etMemContextS_2 = aiContext;
+        etMemContextS = aiContext;
     }
 
     ~ScopedMemContext() {
-        etMemContextS_2 = iPrev;
+        etMemContextS = iPrev;
     }
 };
 
@@ -98,7 +98,7 @@ void nsPlayBinkMenu::PlayBink(const nsPlayBinkMenu::InitData& arInitData)
 {
     ScopedMemContext kContext(0x42);
     std::unique_ptr<nsPlayBinkMenu::InitDataMessage> spdata(new nsPlayBinkMenu::InitDataMessage(arInitData));
-    UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_35;
+    UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     pQueue->AddMessage(InterfaceStrings::QPlayBinkMenu(), UI_MESSAGE_TYPE_SHOW, spdata);
 }
 }   // namespace ns_nsPlayBinkMenu_PlayBink
@@ -224,7 +224,7 @@ public:
         Scaleform::GFx::Movie::ScaleModeType scaleMode, float backgroundAlpha);
 };
 // The Scaleform manager singleton.  src: PC_PDB_2019 (BSScaleformManager* pinstanceS)
-extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_52;
+extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
 // What a message to a menu asks.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
@@ -240,7 +240,7 @@ public:
     void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
 };
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The alpha of the shaded objects.  src: reasoned
 extern float real_3f800000;
@@ -342,7 +342,7 @@ PlayBinkMenu::PlayBinkMenu(const UIMessage& arMessage)
       MenuInitData(static_cast<const nsPlayBinkMenu::InitMessageData*>(arMessage.QData())->data)
 {
     menuFlags |= 0x48289;
-    BSTSingletonSDMBase_pinstanceS_52->LoadMovie(*this, uiMovie, "PlayBinkMenu", "root1.Menu_mc", Scaleform::GFx::Movie::kShowAll, 0.0f);
+    BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, uiMovie, "PlayBinkMenu", "root1.Menu_mc", Scaleform::GFx::Movie::kShowAll, 0.0f);
     BSGFxObject::make_unique_ptr(filterHolder, *uiMovie.pObject, "root1.Menu_mc");
     SetUpButtonBar(*filterHolder, "ButtonHintBar_mc", kGameplayHUDColor);
 }
@@ -466,7 +466,7 @@ public:
     bool PopInputContext(UserEvents::INPUT_CONTEXT_ID context);
 };
 // The control map.  src: PC_PDB_2019 (ControlMap* pinstanceS)
-extern ControlMap* BSTSingletonSDMBase_pinstanceS_84;
+extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
 // A Bink movie.  src: PC_PDB_2019 (class name)
 class Movie {
@@ -499,7 +499,7 @@ public:
     bool PlayBackground(const Movie::PlaybackSettings& settings);
 };
 // The movie player.  src: reasoned
-extern MoviePlayer* pMoviePlayer_2;
+extern MoviePlayer* pMoviePlayer;
 
 // System information.  src: PC_PDB_2019 (class name)
 class BSSystemUtility {
@@ -564,20 +564,20 @@ public:
     uint8_t eventSources[8];   // +10
 };
 // The global event singleton.  src: PC_PDB_2019 (BSTGlobalEvent* pinstanceS)
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 // The movie event's source, made on first use, and its storage.  src: PC_PDB_2019 (pinstanceS and cBuffer of
 // BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>)
-extern BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>* BSTSingletonSDMBase_pinstanceS_258;
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_152[];
+extern BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>* BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent;
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_BinkMovieStoppedPlayingEvent[];
 
 
 // The movie event's source.  src: reasoned (made in place on first use)
 __forceinline BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>* GetBinkMovieStoppedPlayingEventSource()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_258) {
-        BSTSingletonSDMBase_pinstanceS_258 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_152) BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>(BSTSingletonSDMBase_pinstanceS_8->eventSources);
+    if (!BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent) {
+        BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_BinkMovieStoppedPlayingEvent) BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->eventSources);
     }
-    return BSTSingletonSDMBase_pinstanceS_258;
+    return BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent;
 }
 
 // A movie played over the game ended.  src: reasoned
@@ -616,13 +616,13 @@ UI_MESSAGE_RESULTS PlayBinkMenu::ProcessMessage(UIMessage& message)
     UI_MESSAGE_RESULTS result;
     switch (message.type) {
     case kMessage_Show: {
-        BSTSingletonSDMBase_pinstanceS_84->PushInputContext(UserEvents::kContext_Menu);
-        BSTSingletonSDMBase_pinstanceS_84->PushInputContext(UserEvents::kContext_PlayBinkMenu);
+        BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::kContext_Menu);
+        BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::kContext_PlayBinkMenu);
         if (static_cast<bool>((MenuInitData.flags >> 2) & 1)) {
-            pMoviePlayer_2->PauseSound();
+            pMoviePlayer->PauseSound();
         }
         if (static_cast<bool>((MenuInitData.flags >> 3) & 1)) {
-            pMoviePlayer_2->PauseMusic();
+            pMoviePlayer->PauseMusic();
         }
         BSSysInfoSystemUtility::LANGUAGE language = BSSysInfoSystemUtility::GetLanguage(sLanguage.uValue.str);
         BSStringT<char, 260, FixedLengthMemoryManagementPol> suffix;
@@ -640,27 +640,27 @@ UI_MESSAGE_RESULTS PlayBinkMenu::ProcessMessage(UIMessage& message)
         }
         settings.bLoop = false;
         GetBinkMovieStoppedPlayingEventSource()->source.RegisterSink(this);
-        pMoviePlayer_2->PlayBackground(settings);
+        pMoviePlayer->PlayBackground(settings);
         result = kMessageResult_Handled;
         break;
     }
     case kMessage_Hide:
-        pMoviePlayer_2->Stop();
+        pMoviePlayer->Stop();
         {
             BSTEventSink<BinkMovieStoppedPlayingEvent>* sink = this;
-            if (BSTSingletonSDMBase_pinstanceS_258) {
-                BSTSingletonSDMBase_pinstanceS_258->source.UnregisterSink(sink);
+            if (BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent) {
+                BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent->source.UnregisterSink(sink);
             }
         }
         if (static_cast<bool>((MenuInitData.flags >> 2) & 1)) {
-            pMoviePlayer_2->UnPauseSound();
+            pMoviePlayer->UnPauseSound();
         }
         if (static_cast<bool>((MenuInitData.flags >> 3) & 1)) {
-            pMoviePlayer_2->UnPauseMusic();
+            pMoviePlayer->UnPauseMusic();
         }
         Main_bGameSystemsShouldUpdate = true;
-        BSTSingletonSDMBase_pinstanceS_84->PopInputContext(UserEvents::kContext_Menu);
-        BSTSingletonSDMBase_pinstanceS_84->PopInputContext(UserEvents::kContext_PlayBinkMenu);
+        BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(UserEvents::kContext_Menu);
+        BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(UserEvents::kContext_PlayBinkMenu);
         result = kMessageResult_Handled;
         break;
     default:
@@ -748,7 +748,7 @@ public:
     bool paused;                  // +41
 };
 // The movie player.  src: reasoned
-extern MoviePlayer* pMoviePlayer_2;
+extern MoviePlayer* pMoviePlayer;
 
 // The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name and virtual order)
 class SWFToCodeFunctionHandler {
@@ -785,7 +785,7 @@ void PlayBinkMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
 {
     IMenu::AdvanceMovie(afTimeDelta, auiTime);
     LastAdvanceMovieTime = auiTime;
-    MoviePlayer* player = pMoviePlayer_2;
+    MoviePlayer* player = pMoviePlayer;
     bool windowPassed = auiTime - TimeButtonWasPressed > uPlayBinkMenuSkipWindow.uValue.u;
     if (!player->IsPlaying() || (TimeButtonWasPressed && windowPassed)) {
         TimeButtonWasPressed = 0;
@@ -880,7 +880,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>* BSTSingletonSDMBase_pinstanceS_258;
+extern BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>* BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -922,7 +922,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_258 = static_cast<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent = static_cast<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -964,12 +964,12 @@ public:
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

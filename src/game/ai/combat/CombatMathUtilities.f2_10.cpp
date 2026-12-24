@@ -9,7 +9,7 @@
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_HalfSpace_NiPoint3 {
+namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace {
 // flags: /O2 /GS- /MD /EHsc /GR /fp:fast
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -72,7 +72,7 @@ NiPoint3 CalculateSupport(const HalfSpace& arHalfSpace, const NiPoint3& arDirect
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_HalfSpace_NiPoint3
+}   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

@@ -1,17 +1,717 @@
 // Functions of shared/animation/DynamicIdleDataSingleton in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSFixedString.h"
+#include "BSScrapArray.h"
+#include "BSTArray_inst.h"
+#include "TESObjectREFR.h"
+#include <xmmintrin.h>
+#include <emmintrin.h>
 #include "BSTArray.h"
 #include <stdint.h>
-#include "BSScrapArray.h"
 #include <string.h>
 #include <wchar.h>
 #include <new>
 #include <cstdint>
-#include "BSFixedString.h"
 #include <intrin.h>
 
+// @f4 0x1400376e0
+namespace ns_DynamicIdleDataSingleton_lambda_3763db3e_ctor {
+// Private stand-in (Q5 debt): a two-pointer record.
+struct PairB220 {
+    void* first;
+    void* second;
+};
+
+// Initializes the record from the two arguments and returns it.
+PairB220* DynamicIdleDataSingleton_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+{
+    self->first = first;
+    self->second = second;
+    return self;
+}
+}   // namespace ns_DynamicIdleDataSingleton_lambda_3763db3e_ctor
+
+// @f4 0x140037700
+namespace ns_DynamicIdleDataSingleton_lambda_3763db3e_operator_call {
+extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
+
+struct HolderStub
+{
+    void **current;
+    void **slot;
+
+    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
+    // entry into the slot when the two picks agree.
+    bool DynamicIdleDataSingleton_lambda_3763db3e_operator_call(void **item);
+};
+
+bool HolderStub::DynamicIdleDataSingleton_lambda_3763db3e_operator_call(void **item)
+{
+    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+
+    if (incoming == existing)
+        *this->slot = item;
+
+    return *this->slot == 0;
+}
+}   // namespace ns_DynamicIdleDataSingleton_lambda_3763db3e_operator_call
+
+// @f4 0x140037740
+namespace ns_IForEachDynamicIdleInDir_ctor {
+struct Obj {
+    void* m_value;
+};
+
+extern "C" char IForEachDynamicIdleInDir_vftable;
+Obj* IForEachDynamicIdleInDir_ctor(Obj* self) { self->m_value = &IForEachDynamicIdleInDir_vftable; return self; }
+}   // namespace ns_IForEachDynamicIdleInDir_ctor
+
+// @f4 0x140037760
+namespace ns_DynamicIdleDataSingleton_InitSDM {
+extern void* BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_DynamicIdleDataSingletonHelper;
+extern void* DynamicIdleDataSingletonHelper_ctor(void*);
+
+void DynamicIdleDataSingleton_InitSDM()
+{
+    if (!BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper)
+        BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper = DynamicIdleDataSingletonHelper_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_DynamicIdleDataSingletonHelper);
+}
+}   // namespace ns_DynamicIdleDataSingleton_InitSDM
+
+// @f4 0x140037790
+namespace ns_DynamicIdleDataSingleton_KillSDM {
+struct I {
+    virtual void vf0(uint32_t);
+};
+extern I* BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper;
+
+void DynamicIdleDataSingleton_KillSDM()
+{
+    I* p = BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper;
+    if (p) {
+        p->vf0(0);
+        BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper = nullptr;
+    }
+}
+}   // namespace ns_DynamicIdleDataSingleton_KillSDM
+
+// @f4 0x1400377f0
+namespace ns_DynamicIdleDataSingleton_GetFilePath {
+extern void* BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper;
+
+void DynamicIdleDataSingletonHelper_GetFilePath(void*, void*, void*, void*);
+
+void DynamicIdleDataSingleton_GetFilePath(void* object, void* object2, void* object3)
+{
+    DynamicIdleDataSingletonHelper_GetFilePath(BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper, object, object2, object3);
+}
+}   // namespace ns_DynamicIdleDataSingleton_GetFilePath
+
+// @f4 0x140037810
+namespace ns_DynamicIdleDataSingleton_GetWildcardFilePath {
+extern void* BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper;
+extern void DynamicIdleDataSingletonHelper_GetWildcardFilePath(void*, void*, void*, void*, void*);
+
+void DynamicIdleDataSingleton_GetWildcardFilePath(void* a, void* b, void* c, void* d)
+{
+    DynamicIdleDataSingletonHelper_GetWildcardFilePath(BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper, a, b, c, d);
+}
+}   // namespace ns_DynamicIdleDataSingleton_GetWildcardFilePath
+
+// @f4 0x140037840
+namespace ns_DynamicIdleDataSingleton_GetRandomFileName {
+
+// The TESObjectREFR slots past the TESForm ones, in table order.
+// src: PDB 1.10.155, reasoned as a view type
+class TESObjectREFRDynamicIdleView : public TESObjectREFR
+{
+public:
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
+    virtual void GetEditorLocation();
+    virtual void GetEditorLocationByPoints();
+    virtual void IsTalking();
+    virtual void ForceEditorLocation();
+    virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack();
+    virtual void SetDialoguewithPlayer();
+    virtual void AddDynamicIdleCRC(unsigned int auiCRC);
+    virtual void GetPreviousDynamicIdleCRCS(unsigned int* auiCRCs, unsigned int auiCount);
+};
+
+extern const char str_empty[];
+class FixedLengthMemoryManagementPol
+{
+public:
+    char pMemberString[260];
+};
+
+template <class CharType, int N, class Pol>
+class BSStringT : public Pol
+{
+public:
+    bool Set(const CharType* apString, unsigned long long auiLength);
+    operator const char*() const { return pString ? pString : str_empty; }
+    BSStringT& operator=(const CharType* path) {
+        Set(path, 0);
+        return *this;
+    }
+    CharType* pString;
+    unsigned short sLen;
+    unsigned short sMaxLen;
+};
+
+template <int N>
+class BSStaticStringT : public BSStringT<char, N, FixedLengthMemoryManagementPol>
+{
+public:
+    using BSStringT<char, N, FixedLengthMemoryManagementPol>::operator=;
+};
+
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+{
+public:
+    T& operator[](unsigned int auiIndex) { return static_cast<T*>(QBuffer())[auiIndex]; }
+};
+
+namespace BSRandom
+{
+    unsigned int UnsignedInt(unsigned int auiMax);
+}
+
+namespace BSResource
+{
+    // src: PDB 1.10.155
+    class FileID
+    {
+    public:
+        FileID(const char* apPath);
+        unsigned int uiFile;
+        unsigned int uiExt;
+    };
+}
+
+void BSTArray_ConditionalRemove_lambda_28326011(BSScrapArray<BSFixedString>* apArray, void* apFunctor, bool abRemove);
+
+
+namespace DynamicIdleDataSingleton
+{
+    bool GetRandomFileName(TESObjectREFR& arActor, BSScrapArray<BSFixedString>& arRandomFilenameA, BSStaticStringT<260>& arOutPath);
+}
+
+// Holds the state shared with the removal predicate.  // src: reasoned
+struct RemoveUsedFileFunctor
+{
+    BSScrapArray<BSFixedString>* arRandomFilenameA;
+    const unsigned int* initialSize;
+    unsigned int* uicrcA;
+    unsigned int* ui;
+};
+
+// Picks a random idle file that the actor has not used recently.
+// src: PC_PDB_2019 0x140037840
+bool DynamicIdleDataSingleton::GetRandomFileName(TESObjectREFR& arActor, BSScrapArray<BSFixedString>& arRandomFilenameA, BSStaticStringT<260>& arOutPath)
+{
+    bool found = true; // Q14: use one result, clearing it only for an empty array.
+    if (arRandomFilenameA.size > 0)
+    {
+        unsigned int uicrcA[3] = { 0 };
+        static_cast<TESObjectREFRDynamicIdleView&>(arActor).GetPreviousDynamicIdleCRCS(uicrcA, 3);
+
+        const unsigned int initialSize = arRandomFilenameA.size;
+
+        for (unsigned int ui = 0; ui < 3; ++ui)
+        {
+            RemoveUsedFileFunctor aFunctor = { &arRandomFilenameA, &initialSize, uicrcA, &ui };
+            BSTArray_ConditionalRemove_lambda_28326011(&arRandomFilenameA, &aFunctor, false);
+        }
+
+        const BSFixedString& selectedName = arRandomFilenameA[BSRandom::UnsignedInt(arRandomFilenameA.size)];
+        arOutPath = selectedName.QString();
+
+        BSResource::FileID selectedFileCRC(arOutPath);
+        static_cast<TESObjectREFRDynamicIdleView&>(arActor).AddDynamicIdleCRC(selectedFileCRC.uiFile);
+    }
+    else
+    {
+        found = false;
+    }
+    return found;
+}
+}   // namespace ns_DynamicIdleDataSingleton_GetRandomFileName
+
+// @f4 0x140037970
+namespace ns_DynamicIdleDataSingleton_QReplaceSymbol {
+// Returns the character code 0x24 ('$').
+char DynamicIdleDataSingleton_QReplaceSymbol()
+{
+    return 0x24;
+}
+}   // namespace ns_DynamicIdleDataSingleton_QReplaceSymbol
+
+// @f4 0x140037980
+namespace ns_DynamicIdleDataSingleton_QWildcardSymbol {
+// Returns the character code 0x2a ('*').
+char DynamicIdleDataSingleton_QWildcardSymbol()
+{
+    return 0x2a;
+}
+}   // namespace ns_DynamicIdleDataSingleton_QWildcardSymbol
+
+// @f4 0x140037990
+namespace ns_DynamicIdleDataSingleton_QVersionString {
+// Global object at 0x1458cedd8.
+extern uint8_t VersionStringSC[];
+
+// Returns the address of that global object.
+void* DynamicIdleDataSingleton_QVersionString()
+{
+    return VersionStringSC;
+}
+}   // namespace ns_DynamicIdleDataSingleton_QVersionString
+
+// @f4 0x1400379a0
+namespace ns_DynamicIdleDataSingleton_QArchetypeString {
+extern void* ArchetypeSymbolSC;
+
+// Returns the address of the global slot ArchetypeSymbolSC.
+void** DynamicIdleDataSingleton_QArchetypeString()
+{
+    return &ArchetypeSymbolSC;
+}
+}   // namespace ns_DynamicIdleDataSingleton_QArchetypeString
+
+// @f4 0x1400379b0
+namespace ns_DynamicIdleDataSingleton_QSubgraphString {
+extern void* SubgraphSymbolSC;
+
+// Returns the address of the global slot SubgraphSymbolSC.
+void** DynamicIdleDataSingleton_QSubgraphString()
+{
+    return &SubgraphSymbolSC;
+}
+}   // namespace ns_DynamicIdleDataSingleton_QSubgraphString
+
+// @f4 0x1400379c0
+namespace ns_DynamicIdleDataSingleton_QFlavorString {
+extern void* FlavorArchetypeSymbolSC;
+
+// Returns the address of the global slot FlavorArchetypeSymbolSC.
+void** DynamicIdleDataSingleton_QFlavorString()
+{
+    return &FlavorArchetypeSymbolSC;
+}
+}   // namespace ns_DynamicIdleDataSingleton_QFlavorString
+
+// @f4 0x1400379d0
+namespace ns_DynamicIdleDataSingleton_QDefaultArchetype {
+extern void* DefaultArchetypeNameSC;
+
+// Returns the address of the global slot DefaultArchetypeNameSC.
+void** DynamicIdleDataSingleton_QDefaultArchetype()
+{
+    return &DefaultArchetypeNameSC;
+}
+}   // namespace ns_DynamicIdleDataSingleton_QDefaultArchetype
+
+// @f4 0x1400379e0
+namespace ns_DynamicIdleDataSingleton_QArchetypePrefix {
+extern unsigned char DefaultArchetypePrefixSC[];
+
+unsigned char* DynamicIdleDataSingleton_QArchetypePrefix()
+{
+    return DefaultArchetypePrefixSC;
+}
+}   // namespace ns_DynamicIdleDataSingleton_QArchetypePrefix
+
+// @f4 0x1400379f0
+namespace ns_DynamicIdleDataSingleton_QFaceArchetypePrefix {
+extern void* DefaultArchetypeFacePrefixSC;
+
+// Returns the address of the global slot DefaultArchetypeFacePrefixSC.
+void** DynamicIdleDataSingleton_QFaceArchetypePrefix()
+{
+    return &DefaultArchetypeFacePrefixSC;
+}
+}   // namespace ns_DynamicIdleDataSingleton_QFaceArchetypePrefix
+
+// @f4 0x140037a00
+namespace ns_DynamicIdleDataSingleton_QFlavorPrefix {
+extern void* DefaultArchetypeFlavorPrefixSC;
+
+// Returns the address of the global slot DefaultArchetypeFlavorPrefixSC.
+void** DynamicIdleDataSingleton_QFlavorPrefix()
+{
+    return &DefaultArchetypeFlavorPrefixSC;
+}
+}   // namespace ns_DynamicIdleDataSingleton_QFlavorPrefix
+
+// @f4 0x140037a10
+namespace ns_DynamicIdleDataSingleton_QDefaultFlavorArchetypeName {
+extern unsigned char DefaultFlavorArchetypeNameSC[];
+
+void* DynamicIdleDataSingleton_QDefaultFlavorArchetypeName()
+{
+    return DefaultFlavorArchetypeNameSC;
+}
+}   // namespace ns_DynamicIdleDataSingleton_QDefaultFlavorArchetypeName
+
+// @f4 0x140037a20
+namespace ns_DynamicIdleDataSingleton_GetDefaultFlavor {
+extern char FlavorArchetypeSymbolSC;
+extern char DefaultArchetypePathDefaultSC;
+extern char DefaultFlavorArchetypeNameSC;
+extern uint32_t BSFixedString_QLength(void*);
+
+char* DynamicIdleDataSingleton_GetDefaultFlavor(char* str)
+{
+    size_t len = strlen(str);
+    uint32_t idx = BSFixedString_QLength(&FlavorArchetypeSymbolSC);
+    if (idx < len) {
+        size_t pos = BSFixedString_QLength(&FlavorArchetypeSymbolSC);
+        if (str[pos] == '\\')
+            return &DefaultArchetypePathDefaultSC;
+        return &DefaultFlavorArchetypeNameSC;
+    }
+    return &DefaultArchetypePathDefaultSC;
+}
+}   // namespace ns_DynamicIdleDataSingleton_GetDefaultFlavor
+
+// @f4 0x140037a80
+namespace ns_LoadDataFromFile {
+extern "C" int (__cdecl *imp_atoi)(const char*);
+
+extern unsigned char VersionStringSC[];
+
+void BSResourceNiBinaryStream_ctor_BSTSmartPointer(void*, void*, uint8_t, uint8_t);
+int BSResourceNiBinaryStream_GetLine(void*, char*, unsigned int, int);
+char* BSStringUtilities_Rstrip(char*);
+unsigned int BSFixedString_QLength(void*);
+void BSFixedString_ctor_char(void*, const char*);
+void* BSTObjectArenaScrapAlloc_Allocate(void*, int);
+void BSFixedString_ctor_2(void*, void*);
+void BSFixedString_dtor(void*);
+void BSResourceNiBinaryStream_dtor(void*);
+
+struct Arena
+{
+    uint64_t field0;
+    void* pHead;
+    void* ppTail;
+    void* pCurr;
+    void* pAvail;
+    char* pCurrAddPos;
+    char* pCurrHeadPos;
+    uint32_t Size;
+};
+
+void LoadDataFromFile(const void* aspDynamicIdleDataStream, Arena& arFileA)
+{
+    struct { __int64 q[40]; } lframe;
+    char* streamObj = (char*)&lframe;
+    char* readData = (char*)&lframe + 0x30;
+    bool flag = true;
+    BSResourceNiBinaryStream_ctor_BSTSmartPointer(streamObj, (void*)aspDynamicIdleDataStream, flag, flag);
+    BSResourceNiBinaryStream_GetLine(streamObj, readData, 260, 10);
+    BSStringUtilities_Rstrip(readData);
+    imp_atoi(readData + BSFixedString_QLength(VersionStringSC));
+    while (BSResourceNiBinaryStream_GetLine(streamObj, readData, 260, 10) != 0)
+    {
+        char temp[8];
+        BSFixedString_ctor_char(temp, BSStringUtilities_Rstrip(readData));
+        void* newPage;
+        if (arFileA.pCurr == nullptr || arFileA.pCurrAddPos == (char*)arFileA.pCurr + 0x100)
+        {
+            if (arFileA.pAvail != nullptr)
+            {
+                newPage = arFileA.pAvail;
+                arFileA.pAvail = *(void**)((char*)arFileA.pAvail + 0x100);
+            }
+            else
+            {
+                newPage = BSTObjectArenaScrapAlloc_Allocate(&arFileA, 0x108);
+            }
+            if (newPage != nullptr)
+            {
+                *(void**)((char*)newPage + 0x100) = nullptr;
+                *(void**)arFileA.ppTail = newPage;
+                arFileA.ppTail = (char*)newPage + 0x100;
+            }
+            else
+            {
+                newPage = nullptr;
+            }
+            arFileA.pCurr = newPage;
+            arFileA.pCurrAddPos = (char*)newPage;
+            if (arFileA.pCurrHeadPos == nullptr)
+                arFileA.pCurrHeadPos = (char*)newPage;
+        }
+        char* slot = arFileA.pCurrAddPos;
+        arFileA.Size++;
+        arFileA.pCurrAddPos = slot + 8;
+        if (slot != nullptr)
+            BSFixedString_ctor_2(slot, temp);
+        BSFixedString_dtor(temp);
+    }
+    BSResourceNiBinaryStream_dtor(streamObj);
+}
+}   // namespace ns_LoadDataFromFile
+
+// @f4 0x140037c30
+namespace ns_DynamicIdleDataSingleton_lambda_b2734f83_operator_call {
+struct DynamicIdleFileID { uint32_t low; uint32_t high; };
+
+struct BSTObjectArenaScrapAllocBase { uint64_t data[1]; };
+struct LocalBSFixedString { uint64_t data[2]; };
+
+struct BSTObjectArena {
+    BSTObjectArenaScrapAllocBase allocator;
+    LocalBSFixedString* begin;
+    LocalBSFixedString* end;
+    LocalBSFixedString* capacity;
+    __m128i pad38;
+    uint64_t f50;
+    uint32_t count;
+};
+
+extern "C" void BSTObjectArenaScrapAllocBase_ctor(BSTObjectArenaScrapAllocBase* allocator);
+extern "C" void LoadDataFromFile(void* stream, BSTObjectArena* fileA);
+extern "C" void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(BSTObjectArena* arena);
+extern "C" void DynamicIdleDataSingletonHelper_AddFilesToLookup(void* lookup, const BSTObjectArena* fileA);
+
+struct DynamicIdleDataSingletonLambda_b2734f835c468cebb533b29b4437f3ef {
+    const DynamicIdleFileID* currentFileID;
+    void* lookup;
+
+    // src: PC_PDB_2019 0x140037c30
+    int operator()(const DynamicIdleFileID& arFileID, void* arspStream);
+};
+
+// src: PC_PDB_2019 0x140037c30
+int DynamicIdleDataSingletonLambda_b2734f835c468cebb533b29b4437f3ef::operator()(const DynamicIdleFileID& arFileID, void* arspStream)
+{
+    uint64_t requestedID = static_cast<uint64_t>(arFileID.high) << 32 | arFileID.low;
+    const DynamicIdleFileID* current = currentFileID;
+    uint64_t currentID = static_cast<uint64_t>(current->high) << 32 | current->low;
+    if (requestedID != currentID) {
+        BSTObjectArena fileA;
+        BSTObjectArenaScrapAllocBase_ctor(&fileA.allocator);
+        fileA.begin = nullptr;
+        fileA.end = reinterpret_cast<LocalBSFixedString*>(&fileA.begin);
+        fileA.capacity = nullptr;
+        fileA.pad38 = _mm_castps_si128(_mm_setzero_ps());
+        fileA.f50 = 0;
+        fileA.count = 0;
+        LoadDataFromFile(arspStream, &fileA);
+        DynamicIdleDataSingletonHelper_AddFilesToLookup(lookup, &fileA);
+        BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(&fileA);
+    }
+    return 1;
+}
+}   // namespace ns_DynamicIdleDataSingleton_lambda_b2734f83_operator_call
+
+// @f4 0x140037ce0
+namespace ns_DynamicIdleDataSingleton_lambda_d19a0fdd_operator_call {
+void BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BGSAnimationSubGraphDataSingleton(void* apObject);
+
+int DynamicIdleDataSingleton_lambda_d19a0fdd_operator_call(void** appObject)
+{
+	BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BGSAnimationSubGraphDataSingleton(*appObject);
+	return 1;
+}
+}   // namespace ns_DynamicIdleDataSingleton_lambda_d19a0fdd_operator_call
+
+// @f4 0x140037d30
+namespace ns_DynamicIdleDataSingleton_lambda_28326011_operator_call {
+struct IndexedValueSource {
+    uint8_t reserved[0x18];
+    uint32_t count;
+};
+
+struct IndexedValueComparison {
+    const IndexedValueSource* source;
+    const uint32_t* inputCount;
+    const uint32_t* values;
+    const uint32_t* index;
+};
+
+extern "C" {
+void* BSFixedString_QString(void* input);
+void BSResource_FileID_ctor_char(uint32_t* value, void* input);
+}
+
+// src: indexed value comparison in the supplied disassembly
+int CompareIndexedValue(const IndexedValueComparison* self, void* input, bool* equal)
+{
+    const uint32_t minimum = static_cast<uint32_t>(*self->inputCount > 2u) + 1u;
+    if (self->source->count <= minimum)
+        return 0;
+
+    uint32_t value;
+    BSResource_FileID_ctor_char(&value, BSFixedString_QString(input));
+    *equal = value == self->values[*self->index];
+    return 1;
+}
+}   // namespace ns_DynamicIdleDataSingleton_lambda_28326011_operator_call
+
+// @f4 0x140037dc0
+namespace ns_DynamicIdleDataSingleton_lambda_658c3d81_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool DynamicIdleDataSingleton_lambda_658c3d81_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_DynamicIdleDataSingleton_lambda_658c3d81_operator_call
+
+// @f4 0x140037e40
+namespace ns_DynamicIdleDataSingleton_lambda_66f6e440_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool DynamicIdleDataSingleton_lambda_66f6e440_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_DynamicIdleDataSingleton_lambda_66f6e440_operator_call
+
+// @f4 0x140037ed0
+namespace ns_DynamicIdleDataSingleton_lambda_a9638997_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool DynamicIdleDataSingleton_lambda_a9638997_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_DynamicIdleDataSingleton_lambda_a9638997_operator_call
+
+// @f4 0x140037f20
+namespace ns_DynamicIdleDataSingleton_lambda_a9638997_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool DynamicIdleDataSingleton_lambda_a9638997_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_DynamicIdleDataSingleton_lambda_a9638997_helper_func_cdecl
+
+// @f4 0x140037fa0
+namespace ns_DynamicIdleDataSingleton_lambda_1ce9707e_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
+
+bool DynamicIdleDataSingleton_lambda_1ce9707e_operator_call(void*, void* entry)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    return true;
+}
+}   // namespace ns_DynamicIdleDataSingleton_lambda_1ce9707e_operator_call
+
+// @f4 0x140037fc0
+namespace ns_DynamicIdleDataSingleton_lambda_1ce9707e_helper_func_cdecl {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool DynamicIdleDataSingleton_lambda_1ce9707e_helper_func_cdecl(void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    return true;
+}
+}   // namespace ns_DynamicIdleDataSingleton_lambda_1ce9707e_helper_func_cdecl
+
+// @f4 0x140037ff0
+namespace ns_AddUnique_DynamicIdleDataSingletonHelper_FileInfo_BSTArrayHeapAllocator {
+// Keyed slot: the key and its value.
+struct KeyedSlot
+{
+    void* key;
+    void* value;  // 0x08
+};
+
+// Array of keyed slots.
+struct KeyedSlotArray
+{
+    KeyedSlot* data;
+    uint64_t capacity;  // 0x08
+    uint32_t size;      // 0x10
+
+    int Find(void* const& key) const
+    {
+        int index = -1;
+        for (uint32_t i = 0; i < size && index == -1; ++i)
+        {
+            if (data[i].key == key)
+                index = i;
+        }
+        return index;
+    }
+
+    int AddUnique_DynamicIdleDataSingletonHelper_FileInfo_BSTArrayHeapAllocator(void* const& key);
+};
+
+int BSTArray_Add_DynamicIdleDataSingletonHelper(KeyedSlotArray* slots, void* const& key);
+
+// Index of the slot with the key, adding one when there is none.
+int KeyedSlotArray::AddUnique_DynamicIdleDataSingletonHelper_FileInfo_BSTArrayHeapAllocator(void* const& key)
+{
+    int index = Find(key);
+    if (index == -1)
+        index = BSTArray_Add_DynamicIdleDataSingletonHelper(this, key);
+    return index;
+}
+}   // namespace ns_AddUnique_DynamicIdleDataSingletonHelper_FileInfo_BSTArrayHeapAllocator
+
 // @f4 0x140038090
-namespace ns_BSTArray_ConditionalRemove_lambda_28326011_bool {
+namespace ns_BSTArray_ConditionalRemove_lambda_28326011 {
 struct FixedString {
   const void *entry;
   const char *BSFixedString_QString() const;
@@ -62,7 +762,7 @@ struct NameFilter {
   const unsigned *hashes;
   const unsigned *index;
 };
-void BSTArray_ConditionalRemove_lambda_28326011_bool(StringList *list, const NameFilter &filter, bool unordered) {
+void BSTArray_ConditionalRemove_lambda_28326011(StringList *list, const NameFilter &filter, bool unordered) {
   StringIterator it(!list->count.size ? 0 : list->data());
   unsigned status = 1;
   for (; it != StringIterator(*list, list->count.size) && status == 1;) {
@@ -104,10 +804,10 @@ void BSTArray_ConditionalRemove_lambda_28326011_bool(StringList *list, const Nam
     }
   }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_28326011_bool
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_28326011
 
 // @f4 0x140038470
-namespace ns_Find_DynamicIdleDataSingleton {
+namespace ns_Find_DynamicIdleDataSingletonHelper_FileInfo_ArrayEqualFunctor {
 struct SearchEntry
 {
     void* value;
@@ -126,7 +826,7 @@ struct SearchValue
     void* value;
 };
 
-int Find_DynamicIdleDataSingleton(SearchArray* object, SearchValue* target, uint32_t startIndex)
+int Find_DynamicIdleDataSingletonHelper_FileInfo_ArrayEqualFunctor(SearchArray* object, SearchValue* target, uint32_t startIndex)
 {
     uint32_t count = object->count;
     int result = -1;
@@ -139,10 +839,10 @@ int Find_DynamicIdleDataSingleton(SearchArray* object, SearchValue* target, uint
     }
     return result;
 }
-}   // namespace ns_Find_DynamicIdleDataSingleton
+}   // namespace ns_Find_DynamicIdleDataSingletonHelper_FileInfo_ArrayEqualFunctor
 
 // @f4 0x1400384c0
-namespace ns_Find_DynamicIdleDataSingleton_2 {
+namespace ns_Find_DynamicIdleDataSingletonHelper_FileInfo_BSTArray {
 struct PointerEntry
 {
     void* key;
@@ -156,10 +856,10 @@ struct PointerArray
     uint32_t allocatorFlags;
     uint32_t count;
 
-    int32_t Find_DynamicIdleDataSingleton_2(void* const& key) const;
+    int32_t Find_DynamicIdleDataSingletonHelper_FileInfo_BSTArray(void* const& key) const;
 };
 
-int32_t PointerArray::Find_DynamicIdleDataSingleton_2(void* const& key) const
+int32_t PointerArray::Find_DynamicIdleDataSingletonHelper_FileInfo_BSTArray(void* const& key) const
 {
     int32_t result = -1;
     uint32_t index = 0;
@@ -171,10 +871,10 @@ int32_t PointerArray::Find_DynamicIdleDataSingleton_2(void* const& key) const
     }
     return result;
 }
-}   // namespace ns_Find_DynamicIdleDataSingleton_2
+}   // namespace ns_Find_DynamicIdleDataSingletonHelper_FileInfo_BSTArray
 
 // @f4 0x140038510
-namespace ns_BSTArray_ForEach_lambda_d19a0fdd {
+namespace ns_BSTArray_ForEach_DynamicIdleDataSingletonHelper {
 struct Record
 {
     uint64_t key;
@@ -209,7 +909,7 @@ struct AllocationFunctor
 
 uint32_t BSTArrayBase_AddUninitialized(uint32_t* count, AllocationFunctor* allocator,
                       uint32_t capacity, uint32_t elementSize);
-void BSFixedString_ctor_BSFixedString(Record** destination, const Record* record);
+void BSFixedString_ctor_2(Record** destination, const Record* record);
 
 struct AppendVisitor
 {
@@ -226,12 +926,12 @@ struct AppendVisitor
         if (slot != uint32_t(-1))
         {
             if (Record** entry = storage->records + slot)
-                BSFixedString_ctor_BSFixedString(entry, source);
+                BSFixedString_ctor_2(entry, source);
         }
     }
 };
 
-uint32_t BSTArray_ForEach_lambda_d19a0fdd(const RecordArray* source, const AppendVisitor* visitor)
+uint32_t BSTArray_ForEach_DynamicIdleDataSingletonHelper(const RecordArray* source, const AppendVisitor* visitor)
 {
     Record* first = 0;
     if (source->count)
@@ -243,7 +943,7 @@ uint32_t BSTArray_ForEach_lambda_d19a0fdd(const RecordArray* source, const Appen
         visitor->Append(first);
     return 1;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_d19a0fdd
+}   // namespace ns_BSTArray_ForEach_DynamicIdleDataSingletonHelper
 
 // @f4 0x1400385d0
 namespace ns_BSTScatterTableKernel_GetAt_DynamicIdleDataSingleton {
@@ -291,7 +991,7 @@ bool BSTScatterTableKernel_GetAt_DynamicIdleDataSingleton(TableHeader* table, Ta
 
 // @f4 0x140038640
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_KillTable_DynamicIdleDataSingleton {
+namespace ns_BSTScatterTableBase_KillTable_uint_BSTArray_DynamicIdleDataSingletonHelper_FileInfo {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
@@ -306,7 +1006,7 @@ struct ScatterTableCounts {
 };
 #endif
 
-void BSTScatterTableBase_KillTable_DynamicIdleDataSingleton(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
+void BSTScatterTableBase_KillTable_uint_BSTArray_DynamicIdleDataSingletonHelper_FileInfo(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
 {
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
@@ -334,11 +1034,11 @@ void BSTScatterTableBase_KillTable_DynamicIdleDataSingleton(unsigned char* table
     counts.freeCount = counts.capacity;
     counts.freeOffset = counts.capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_DynamicIdleDataSingleton
+}   // namespace ns_BSTScatterTableBase_KillTable_uint_BSTArray_DynamicIdleDataSingletonHelper_FileInfo
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
 // @f4 0x140038700
-namespace ns_BSTScatterTableBase_KillTable_DynamicIdleDataSingleton_2 {
+namespace ns_BSTScatterTableBase_KillTable_BSTArray_DynamicIdleDataSingletonHelper_FileInfo_BSContainer {
 struct Entry {
     void* field_00;
     void* data;
@@ -355,14 +1055,14 @@ struct Container {
     Entry* entries;
 };
 
-extern void BSTArray_dtor_DynamicIdleDataSingleton(void* object);
+extern void BSTArray_dtor_DynamicIdleDataSingletonHelper(void* object);
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern void MemoryManager_UpdateInitState(void* heap, void* state);
 extern void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
 // Releases the data of every entry in a container and optionally the entry storage.
-void BSTScatterTableBase_KillTable_DynamicIdleDataSingleton_2(Container* container, int unused, bool freeStorage)
+void BSTScatterTableBase_KillTable_BSTArray_DynamicIdleDataSingletonHelper_FileInfo_BSContainer(Container* container, int unused, bool freeStorage)
 {
     Entry* entries = container->entries;
     if (entries) {
@@ -374,7 +1074,7 @@ void BSTScatterTableBase_KillTable_DynamicIdleDataSingleton_2(Container* contain
                 if (entry->flag) {
                     void* data = entry->data;
                     if (data) {
-                        BSTArray_dtor_DynamicIdleDataSingleton(data);
+                        BSTArray_dtor_DynamicIdleDataSingletonHelper(data);
                         if (MemoryManager_Instance_uiinitFence != 2)
                             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, data, false);
@@ -398,7 +1098,7 @@ void BSTScatterTableBase_KillTable_DynamicIdleDataSingleton_2(Container* contain
     container->field_08 = container->count;
     container->field_0c = container->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_DynamicIdleDataSingleton_2
+}   // namespace ns_BSTScatterTableBase_KillTable_BSTArray_DynamicIdleDataSingletonHelper_FileInfo_BSContainer
 
 // @f4 0x140038800
 namespace ns_BSTScatterTableKernel_SetAt_DynamicIdleDataSingleton {
@@ -418,8 +1118,8 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingleton(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingletonHelper(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uintptr_t* value)
 {
@@ -456,10 +1156,10 @@ bool BSTScatterTableKernel_SetAt_DynamicIdleDataSingleton(HashTable* table, Hash
                 found->value = *value;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingleton(table, entries);
+                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingletonHelper(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
                         Fill(freeEntry, bucket->next, key, value);
@@ -482,7 +1182,7 @@ bool BSTScatterTableKernel_SetAt_DynamicIdleDataSingleton(HashTable* table, Hash
 }   // namespace ns_BSTScatterTableKernel_SetAt_DynamicIdleDataSingleton
 
 // @f4 0x140038970
-namespace ns_BSTScatterTableBase_SetAtImpl_DynamicIdleDataSingleton {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTArray_DynamicIdleDataSingleton {
 struct Key {
     uint32_t value;
 };
@@ -492,25 +1192,25 @@ struct Object {
     void* field_20;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(Key* key, uint32_t id, uint32_t flag);
+void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
 bool BSTScatterTableKernel_SetAt_DynamicIdleDataSingleton(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_DynamicIdleDataSingleton(Object* object);
+void BSTScatterTableBase_Rehash_DynamicIdleDataSingletonHelper(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_DynamicIdleDataSingleton(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTArray_DynamicIdleDataSingleton(Object* object, uint32_t* id, void* arg, void* extra)
 {
     Key key;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *id, 0);
     uint32_t value = key.value;
     while (!BSTScatterTableKernel_SetAt_DynamicIdleDataSingleton(object, object->field_20, value, id, arg, extra))
-        BSTScatterTableBase_Rehash_DynamicIdleDataSingleton(object);
+        BSTScatterTableBase_Rehash_DynamicIdleDataSingletonHelper(object);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_DynamicIdleDataSingleton
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTArray_DynamicIdleDataSingleton
 
 // @f4 0x140038a00
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
-namespace ns_BSScrapArray_BSFixedString_ctor_u_int {
+namespace ns_BSScrapArray_BSFixedString_ctor_DynamicIdleDataSingleton {
 #ifndef F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
 #define F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
 class ScrapHeap;
@@ -532,7 +1232,7 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_BSFixedString_ctor_u_int(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
+ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_BSFixedString_ctor_DynamicIdleDataSingleton(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
 {
     storage->allocator.heap = 0;
     storage->allocator.data = 0;
@@ -542,7 +1242,7 @@ ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_BSFixedString_ctor_u_int(Array
     BSTArrayBase_InitialReserve(&storage->array, allocate, count, 8);
     return storage;
 }
-}   // namespace ns_BSScrapArray_BSFixedString_ctor_u_int
+}   // namespace ns_BSScrapArray_BSFixedString_ctor_DynamicIdleDataSingleton
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
@@ -561,10 +1261,10 @@ void* BSStaticStringT_260_ctor_char(void* self, void* arg2)
 }   // namespace ns_BSStaticStringT_260_ctor_char
 
 // @f4 0x140038ac0
-namespace ns_BSStringT_char_260_FixedLengthMemoryManagementPol_ctor_char {
+namespace ns_BSStringT_char_260_FixedLengthMemoryManagementPol_ctor_DynamicIdleDataSingleton {
 extern "C" void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void* self, void* arg2, int zero);
 
-void* BSStringT_char_260_FixedLengthMemoryManagementPol_ctor_char(void* self, void* arg2)
+void* BSStringT_char_260_FixedLengthMemoryManagementPol_ctor_DynamicIdleDataSingleton(void* self, void* arg2)
 {
     void* a2 = arg2;
     *(uint64_t*)((char*)self + 0x108) = 0;
@@ -572,26 +1272,26 @@ void* BSStringT_char_260_FixedLengthMemoryManagementPol_ctor_char(void* self, vo
     BSStringT_char_260_FixedLengthMemoryManagementPol_Set(self, a2, 0);
     return self;
 }
-}   // namespace ns_BSStringT_char_260_FixedLengthMemoryManagementPol_ctor_char
+}   // namespace ns_BSStringT_char_260_FixedLengthMemoryManagementPol_ctor_DynamicIdleDataSingleton
 
 // @f4 0x140038b10
-namespace ns_BSTArray_ctor_DynamicIdleDataSingleton {
+namespace ns_BSTArray_ctor_DynamicIdleDataSingletonHelper {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_DynamicIdleDataSingleton(Obj* self)
+Obj* BSTArray_ctor_DynamicIdleDataSingletonHelper(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_DynamicIdleDataSingleton
+}   // namespace ns_BSTArray_ctor_DynamicIdleDataSingletonHelper
 
 // @f4 0x140038b30
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
-namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_ctor_u_int {
+namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_ctor_DynamicIdleDataSingleton {
 #ifndef F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
 #define F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
 class ScrapHeap;
@@ -613,7 +1313,7 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSTArray_BSFixedString_BSScrapArrayAllocator_ctor_u_int(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
+ArrayStorage<BSScrapArrayAllocator>* BSTArray_BSFixedString_BSScrapArrayAllocator_ctor_DynamicIdleDataSingleton(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
 {
     storage->allocator.heap = 0;
     storage->allocator.data = 0;
@@ -623,7 +1323,7 @@ ArrayStorage<BSScrapArrayAllocator>* BSTArray_BSFixedString_BSScrapArrayAllocato
     BSTArrayBase_InitialReserve(&storage->array, allocate, count, 8);
     return storage;
 }
-}   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_ctor_u_int
+}   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_ctor_DynamicIdleDataSingleton
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
@@ -659,34 +1359,34 @@ void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1
 }   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_ctor
 
 // @f4 0x140038e90
-namespace ns_DynamicIdleDataSingletonHelper_FileInfo_ctor_DynamicIdleDataSingletonHelper_FileInfo {
+namespace ns_DynamicIdleDataSingletonHelper_FileInfo_ctor {
 struct Object
 {
     uint8_t unknown000[0x8];
     uint64_t unknown008;
 };
 
-void BSFixedString_ctor_BSFixedString(void* object, void* source);
+void BSFixedString_ctor_2(void* object, void* source);
 
-Object* DynamicIdleDataSingletonHelper_FileInfo_ctor_DynamicIdleDataSingletonHelper_FileInfo(Object* object, Object* source)
+Object* DynamicIdleDataSingletonHelper_FileInfo_ctor(Object* object, Object* source)
 {
-    BSFixedString_ctor_BSFixedString(object, source);
-    BSFixedString_ctor_BSFixedString(&object->unknown008, &source->unknown008);
+    BSFixedString_ctor_2(object, source);
+    BSFixedString_ctor_2(&object->unknown008, &source->unknown008);
     return object;
 }
-}   // namespace ns_DynamicIdleDataSingletonHelper_FileInfo_ctor_DynamicIdleDataSingletonHelper_FileInfo
+}   // namespace ns_DynamicIdleDataSingletonHelper_FileInfo_ctor
 
 // @f4 0x140038ec0
-namespace ns_DynamicIdleDataSingletonHelper_FileInfo_ctor_BSFixedString_char {
-extern "C" void BSFixedString_ctor_BSFixedString(void* a, void* b, void* c);
+namespace ns_DynamicIdleDataSingletonHelper_FileInfo_ctor_BSFixedString {
+extern "C" void BSFixedString_ctor_2(void* a, void* b, void* c);
 extern "C" void BSFixedString_ctor_char(void* a, void* b);
-void* DynamicIdleDataSingletonHelper_FileInfo_ctor_BSFixedString_char(void* a, void* b, void* c)
+void* DynamicIdleDataSingletonHelper_FileInfo_ctor_BSFixedString(void* a, void* b, void* c)
 {
-    BSFixedString_ctor_BSFixedString(a, b, c);
+    BSFixedString_ctor_2(a, b, c);
     BSFixedString_ctor_char((char*)a + 8, c);
     return a;
 }
-}   // namespace ns_DynamicIdleDataSingletonHelper_FileInfo_ctor_BSFixedString_char
+}   // namespace ns_DynamicIdleDataSingletonHelper_FileInfo_ctor_BSFixedString
 
 // @f4 0x140038ef0
 namespace ns_BSScrapArray_BSFixedString_dtor {
@@ -751,7 +1451,7 @@ void BSStringT_char_260_FixedLengthMemoryManagementPol_dtor(ObjectState* state)
 }   // namespace ns_BSStringT_char_260_FixedLengthMemoryManagementPol_dtor
 
 // @f4 0x140038f90
-namespace ns_BSTArray_dtor_DynamicIdleDataSingleton {
+namespace ns_BSTArray_dtor_DynamicIdleDataSingletonHelper {
 typedef void* ArrayEntry[2];
 
 struct ArrayStorage : BSTArrayHeapAllocator, BSTArrayBase {};
@@ -782,7 +1482,7 @@ void DestroyArrayStorage(ArrayStorage* self)
     BSTArrayBase_dtor(self);
     BSTArrayHeapAllocator_dtor(self);
 }
-}   // namespace ns_BSTArray_dtor_DynamicIdleDataSingleton
+}   // namespace ns_BSTArray_dtor_DynamicIdleDataSingletonHelper
 
 // @f4 0x140039000
 namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_dtor {
@@ -909,7 +1609,7 @@ void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(StringQueue* 
 }   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor
 
 // @f4 0x1400391f0
-namespace ns_BSTScatterTableBase_dtor_DynamicIdleDataSingleton {
+namespace ns_BSTScatterTableBase_dtor_DynamicIdleDataSingletonHelper {
 struct Entry {
     void* value;
     void* owner;
@@ -926,21 +1626,21 @@ struct Collection {
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_DynamicIdleDataSingleton(Entry* entry, void** owner);
+void BSTScatterTableKernel_NoOpFunctor_DynamicIdleDataSingletonHelper(Entry* entry, void** owner);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_DynamicIdleDataSingleton(Collection* object)
+void BSTScatterTableBase_dtor_DynamicIdleDataSingletonHelper(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
         uint32_t count = object->size;
         while (count-- != 0) {
             if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_DynamicIdleDataSingleton(entry, &entry->owner);
+                BSTScatterTableKernel_NoOpFunctor_DynamicIdleDataSingletonHelper(entry, &entry->owner);
                 entry->data = 0;
             }
             ++entry;
@@ -959,7 +1659,7 @@ void BSTScatterTableBase_dtor_DynamicIdleDataSingleton(Collection* object)
     object->capacity = 0;
     object->flags = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_DynamicIdleDataSingleton
+}   // namespace ns_BSTScatterTableBase_dtor_DynamicIdleDataSingletonHelper
 
 // @f4 0x140039450
 namespace ns_DynamicIdleDataSingletonHelper_FileInfo_dtor {
@@ -988,18 +1688,18 @@ void* BSStaticStringT_260_operator_assign_char(void* self, void* a2)
 }   // namespace ns_BSStaticStringT_260_operator_assign_char
 
 // @f4 0x140039550
-namespace ns_BSContainer_HashMapDeleter_operator_call_DynamicIdleDataSingleton {
+namespace ns_BSContainer_HashMapDeleter_operator_call_DynamicIdleDataSingletonHelper {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void BSTArray_dtor_DynamicIdleDataSingleton(void*, void*, void*);
+void BSTArray_dtor_DynamicIdleDataSingletonHelper(void*, void*, void*);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-int BSContainer_HashMapDeleter_operator_call_DynamicIdleDataSingleton(void* apArg1, void* apArg2, void* apArg3)
+int BSContainer_HashMapDeleter_operator_call_DynamicIdleDataSingletonHelper(void* apArg1, void* apArg2, void* apArg3)
 {
     if (apArg3 != 0)
     {
-        BSTArray_dtor_DynamicIdleDataSingleton(apArg3, apArg2, apArg3);
+        BSTArray_dtor_DynamicIdleDataSingletonHelper(apArg3, apArg2, apArg3);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1008,7 +1708,7 @@ int BSContainer_HashMapDeleter_operator_call_DynamicIdleDataSingleton(void* apAr
     }
     return 1;
 }
-}   // namespace ns_BSContainer_HashMapDeleter_operator_call_DynamicIdleDataSingleton
+}   // namespace ns_BSContainer_HashMapDeleter_operator_call_DynamicIdleDataSingletonHelper
 
 // @f4 0x1400395a0
 namespace ns_BSStaticStringT_260_operator_add_assign_char {
@@ -1029,7 +1729,7 @@ extern "C" {
 bool __fastcall BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void* self, const char* str, size_t minSize);
 }
 
-struct BSStringT_1400395c0 {
+struct LocalBSStringT {
     uint8_t kBuf[0x108];
     char* pData;
     uint16_t usLen;
@@ -1042,12 +1742,12 @@ struct BSStringT_1400395c0 {
         return usLen;
     }
 
-    BSStringT_1400395c0& Append(const char* apStr);
+    LocalBSStringT& Append(const char* apStr);
 };
 
 // Appends a null-terminated string to a BSStringT buffer, resizing if necessary.
 // src: PC_PDB_2019 0x1400395c0
-BSStringT_1400395c0& BSStringT_1400395c0::Append(const char* apStr) {
+LocalBSStringT& LocalBSStringT::Append(const char* apStr) {
     if (apStr) {
         size_t addLen = strlen(apStr);
         size_t newLen = static_cast<size_t>(Length()) + addLen;
@@ -1080,16 +1780,16 @@ BSStringT_1400395c0& BSStringT_1400395c0::Append(const char* apStr) {
 }   // namespace ns_BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign
 
 // @f4 0x140039750
-namespace ns_BSTArray_scalar_deleting_dtor_DynamicIdleDataSingleton {
+namespace ns_BSTArray_scalar_deleting_dtor_DynamicIdleDataSingletonHelper {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void BSTArray_dtor_DynamicIdleDataSingleton(void* object);
+extern void BSTArray_dtor_DynamicIdleDataSingletonHelper(void* object);
 
-void* BSTArray_scalar_deleting_dtor_DynamicIdleDataSingleton(void* object, unsigned int flags)
+void* BSTArray_scalar_deleting_dtor_DynamicIdleDataSingletonHelper(void* object, unsigned int flags)
 {
-    BSTArray_dtor_DynamicIdleDataSingleton(object);
+    BSTArray_dtor_DynamicIdleDataSingletonHelper(object);
     if (flags & 1u) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1098,10 +1798,10 @@ void* BSTArray_scalar_deleting_dtor_DynamicIdleDataSingleton(void* object, unsig
     }
     return object;
 }
-}   // namespace ns_BSTArray_scalar_deleting_dtor_DynamicIdleDataSingleton
+}   // namespace ns_BSTArray_scalar_deleting_dtor_DynamicIdleDataSingletonHelper
 
 // @f4 0x1400397b0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_DynamicIdleDataSingleton {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_DynamicIdleDataSingletonHelper {
 // MemoryManager: the game's heap.
 class MemoryManager {
 public:
@@ -1129,11 +1829,11 @@ struct UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorE
     UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* next;
 
     // BSTScatterTableEntry::`scalar deleting destructor'  // src: modding community (Buffout 4 PDB)
-    UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* BSTScatterTableEntry_scalar_deleting_dtor_DynamicIdleDataSingleton(uint32_t flags);
+    UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* BSTScatterTableEntry_scalar_deleting_dtor_DynamicIdleDataSingletonHelper(uint32_t flags);
 };
 
 // Destroys the entry (it only clears its link) and frees it when bit 0 of flags is set.
-UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry::BSTScatterTableEntry_scalar_deleting_dtor_DynamicIdleDataSingleton(uint32_t flags)
+UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry::BSTScatterTableEntry_scalar_deleting_dtor_DynamicIdleDataSingletonHelper(uint32_t flags)
 {
     next = nullptr;
     if (flags & 1) {
@@ -1141,7 +1841,7 @@ UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* U
     }
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_DynamicIdleDataSingleton
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_DynamicIdleDataSingletonHelper
 
 // @f4 0x140039800
 namespace ns_DynamicIdleDataSingletonHelper_scalar_deleting_dtor {
@@ -1193,7 +1893,7 @@ void* DynamicIdleDataSingletonHelper_FileInfo_scalar_deleting_dtor(void* self, u
 }   // namespace ns_DynamicIdleDataSingletonHelper_FileInfo_scalar_deleting_dtor
 
 // @f4 0x1400398d0
-namespace ns_BSTArray_Add_DynamicIdleDataSingletonHelper_FileInfo {
+namespace ns_BSTArray_Add_DynamicIdleDataSingletonHelper {
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor)
 class BSFixedString {
 public:
@@ -1244,7 +1944,7 @@ uint32_t Unknown_Array::Push(const Unknown_Item& item)
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_DynamicIdleDataSingletonHelper_FileInfo
+}   // namespace ns_BSTArray_Add_DynamicIdleDataSingletonHelper
 
 // @f4 0x140039980
 namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_Add_DynamicIdleDataSingleton {
@@ -1252,7 +1952,7 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable;
 
 extern uint32_t BSTArrayBase_AddUninitialized(void* a1, void* a2, uint32_t a3, uint32_t a4);
-extern void BSFixedString_ctor_BSFixedString_2(void* a1, const void* a2);
+extern void BSFixedString_ctor_3(void* a1, const void* a2);
 
 struct Functor {
     const void* vftable;
@@ -1267,7 +1967,7 @@ uint32_t BSTArray_BSFixedString_BSScrapArrayAllocator_Add_DynamicIdleDataSinglet
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
     char* elem = *reinterpret_cast<char**>(static_cast<char*>(a1) + 8) + static_cast<uint64_t>(idx) * 8;
     if (elem) {
-        BSFixedString_ctor_BSFixedString_2(elem, a2);
+        BSFixedString_ctor_3(elem, a2);
     }
     return idx;
 }
@@ -1403,7 +2103,7 @@ void DynamicIdleDataSingletonHelper_AddFilesToLookup(Owner* owner, ChunkedArray*
 }   // namespace ns_DynamicIdleDataSingletonHelper_AddFilesToLookup
 
 // @f4 0x140039dd0
-namespace ns_BSTArray_AddUninitialized_DynamicIdleDataSingleton {
+namespace ns_BSTArray_AddUninitialized_DynamicIdleDataSingletonHelper {
 struct Outer {
     uint64_t f0;
     uint32_t count;
@@ -1411,16 +2111,16 @@ struct Outer {
     BSTArrayBase array;
 };
 
-uint32_t BSTArray_AddUninitialized_DynamicIdleDataSingleton(Outer* self)
+uint32_t BSTArray_AddUninitialized_DynamicIdleDataSingletonHelper(Outer* self)
 {
     uint32_t count = self->count;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> f((BSTArrayHeapAllocator*)self);
     return self->array.AddUninitialized(f, count, 0x10);
 }
-}   // namespace ns_BSTArray_AddUninitialized_DynamicIdleDataSingleton
+}   // namespace ns_BSTArray_AddUninitialized_DynamicIdleDataSingletonHelper
 
 // @f4 0x140039e10
-namespace ns_BSTScatterTableHeapAllocator_Allocate_DynamicIdleDataSingleton {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_DynamicIdleDataSingletonHelper {
 // MemoryManager: the game's heap.
 class MemoryManager {
 public:
@@ -1451,21 +2151,21 @@ struct UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorE
 // BSTScatterTableHeapAllocator<BSTScatterTableEntry<uint, BSTArray<DynamicIdleDataSingletonHelper::FileInfo,BSTArrayHeapAllocator>*>>
 struct UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntryAllocator {
     // BSTScatterTableHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-    void* BSTScatterTableHeapAllocator_Allocate_DynamicIdleDataSingleton(uint32_t count);
+    void* BSTScatterTableHeapAllocator_Allocate_DynamicIdleDataSingletonHelper(uint32_t count);
 };
 
 // Allocates the entry block for count entries.
-void* UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntryAllocator::BSTScatterTableHeapAllocator_Allocate_DynamicIdleDataSingleton(uint32_t count)
+void* UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntryAllocator::BSTScatterTableHeapAllocator_Allocate_DynamicIdleDataSingletonHelper(uint32_t count)
 {
     return GetMemoryManager().Allocate(count * sizeof(UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry), 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_DynamicIdleDataSingleton
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_DynamicIdleDataSingletonHelper
 
 // @f4 0x140039eb0
-namespace ns_BSTArray_Clear_DynamicIdleDataSingleton {
+namespace ns_BSTArray_Clear_DynamicIdleDataSingletonHelper {
 extern "C" void BSFixedString_dtor(void* member);
 
-void BSTArray_Clear_DynamicIdleDataSingleton(BSTArrayHeapAllocator* array, bool releaseStorage)
+void BSTArray_Clear_DynamicIdleDataSingletonHelper(BSTArrayHeapAllocator* array, bool releaseStorage)
 {
     uint64_t* item = static_cast<uint64_t*>(array->data);
     if (item) {
@@ -1486,7 +2186,7 @@ void BSTArray_Clear_DynamicIdleDataSingleton(BSTArrayHeapAllocator* array, bool 
         base->size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_DynamicIdleDataSingleton
+}   // namespace ns_BSTArray_Clear_DynamicIdleDataSingletonHelper
 
 // @f4 0x140039f30
 namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_Clear {
@@ -1652,7 +2352,7 @@ void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_ClearFront(S* self
 }   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_ClearFront
 
 // @f4 0x14003a1c0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_DynamicIdleDataSingleton {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_DynamicIdleDataSingletonHelper {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1667,7 +2367,7 @@ void FreeAllocatorEntry(void*, void* allocation)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_DynamicIdleDataSingleton
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_DynamicIdleDataSingletonHelper
 
 // @f4 0x14003a280
 namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_DestructItems {
@@ -1740,7 +2440,7 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_DynamicIdleDataSingleton_2(Entr
 }   // namespace ns_BSTScatterTableKernel_GetAt_DynamicIdleDataSingleton_2
 
 // @f4 0x14003a330
-namespace ns_BSTScatterTableBase_GetAtImpl_DynamicIdleDataSingleton {
+namespace ns_BSTScatterTableBase_GetAtImpl_DynamicIdleDataSingletonHelper {
 // One 24-byte slot of the table's bucket array, also used as the node of a
 // collision chain.
 struct TableBucket
@@ -1762,13 +2462,13 @@ struct HashTable
 };
 
 // Hashes a key into the table's bucket index space.
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 // Looks a key up in the hash table and reports its stored value.
-bool BSTScatterTableBase_GetAtImpl_DynamicIdleDataSingleton(HashTable* table, const uint32_t* key, uint64_t* out)
+bool BSTScatterTableBase_GetAtImpl_DynamicIdleDataSingletonHelper(HashTable* table, const uint32_t* key, uint64_t* out)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
 
     TableBucket* found = nullptr;
     if (table->buckets != nullptr)
@@ -1793,10 +2493,10 @@ bool BSTScatterTableBase_GetAtImpl_DynamicIdleDataSingleton(HashTable* table, co
         *out = found->value;
     return any;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_DynamicIdleDataSingleton
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_DynamicIdleDataSingletonHelper
 
 // @f4 0x14003a580
-namespace ns_BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingleton {
+namespace ns_BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingletonHelper {
 // BSTScatterTableEntry<uint, BSTArray<DynamicIdleDataSingletonHelper::FileInfo,BSTArrayHeapAllocator>*>: one slot of the hash table.
 struct UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry {
     uint32_t key;
@@ -1812,11 +2512,11 @@ struct UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorE
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingleton(UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* entries);
+    UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingletonHelper(UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntryKernel::BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingleton(UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* entries)
+UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntryKernel::BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingletonHelper(UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* entries)
 {
     UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* entry = nullptr;
     if (freeCount) {
@@ -1831,7 +2531,7 @@ UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* U
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingleton
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingletonHelper
 
 // @f4 0x14003a5e0
 namespace ns_DynamicIdleDataSingletonHelper_GetWildcardFilePath {
@@ -1840,7 +2540,7 @@ class BSReadWriteLock {
 };
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *self);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock *self);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned &aiCRC, unsigned auiData,
+extern void BSCRC32_GenerateCRC_2(unsigned &aiCRC, unsigned auiData,
                           unsigned aInitialValue);
 class BSAutoReadLock {
 public:
@@ -1875,7 +2575,7 @@ template <class T> struct Table {
   Slot<T> *entries;
   __forceinline Slot<T> *find(unsigned key) const {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(hash, key, 0);
+    BSCRC32_GenerateCRC_2(hash, key, 0);
     Slot<T> *match = 0;
     if (entries) {
       Slot<T> *iter = entries + ((capacity - 1) & hash);
@@ -1900,7 +2600,7 @@ template <class T> struct Table {
   }
 };
 
-extern const char string_2[], string_4[];
+extern const char str_empty[], str_hkx[];
 extern const char *BSFixedString_QString(const BSFixedString *) throw();
 extern unsigned BSFixedString_QLength(const BSFixedString *) throw();
 extern BSFixedString *BSFixedString_ctor_char(BSFixedString *, const char *) throw();
@@ -1920,7 +2620,7 @@ public:
   unsigned Length() const {
     return usLen == 0xffff ? static_cast<unsigned>(strlen(pString)) : usLen;
   }
-  const C *c_str() const { return pString ? pString : string_2; }
+  const C *c_str() const { return pString ? pString : str_empty; }
   bool Set(const C *, size_t);
   BSStringT &operator+=(const C *);
 };
@@ -1986,7 +2686,7 @@ bool DynamicIdleDataSingletonHelper::GetWildcardFilePath(
            WildCard::Match(BSFixedString_QString(&file.Filename), wildcardNoExt.c_str(),
                            0))) {
         BSStaticStringT<260> rpathWithExt(BSFixedString_QString(&file.FilePath));
-        rpathWithExt += string_4;
+        rpathWithExt += str_hkx;
         BSFixedString path;
         BSFixedString *added = BSFixedString_ctor_char(&path, rpathWithExt.c_str());
         arAnimPathListA.Add(static_cast<BSFixedString &&>(*added));
@@ -1999,30 +2699,30 @@ bool DynamicIdleDataSingletonHelper::GetWildcardFilePath(
 }   // namespace ns_DynamicIdleDataSingletonHelper_GetWildcardFilePath
 
 // @f4 0x14003a910
-namespace ns_BSTSingletonSDM_InitSDM_DynamicIdleDataSingleton {
-extern void* BSTSingletonSDMBase_pinstanceS_13;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_4;
+namespace ns_BSTSingletonSDM_InitSDM_DynamicIdleDataSingletonHelper {
+extern void* BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_DynamicIdleDataSingletonHelper;
 void* DynamicIdleDataSingletonHelper_ctor(void*);
 
-void BSTSingletonSDM_InitSDM_DynamicIdleDataSingleton()
+void BSTSingletonSDM_InitSDM_DynamicIdleDataSingletonHelper()
 {
-    if (BSTSingletonSDMBase_pinstanceS_13 == nullptr)
-        BSTSingletonSDMBase_pinstanceS_13 = DynamicIdleDataSingletonHelper_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_4);
+    if (BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper == nullptr)
+        BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper = DynamicIdleDataSingletonHelper_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_DynamicIdleDataSingletonHelper);
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_DynamicIdleDataSingleton
+}   // namespace ns_BSTSingletonSDM_InitSDM_DynamicIdleDataSingletonHelper
 
 // @f4 0x14003a940
-namespace ns_BSTSingletonSDMBase_InitSDM_DynamicIdleDataSingleton {
-extern void* BSTSingletonSDMBase_pinstanceS_13;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_4;
+namespace ns_BSTSingletonSDMBase_InitSDM_DynamicIdleDataSingletonHelper {
+extern void* BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_DynamicIdleDataSingletonHelper;
 void* DynamicIdleDataSingletonHelper_ctor(void*);
 
-void BSTSingletonSDMBase_InitSDM_DynamicIdleDataSingleton()
+void BSTSingletonSDMBase_InitSDM_DynamicIdleDataSingletonHelper()
 {
-    if (BSTSingletonSDMBase_pinstanceS_13 == nullptr)
-        BSTSingletonSDMBase_pinstanceS_13 = DynamicIdleDataSingletonHelper_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_4);
+    if (BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper == nullptr)
+        BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper = DynamicIdleDataSingletonHelper_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_DynamicIdleDataSingletonHelper);
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_DynamicIdleDataSingleton
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_DynamicIdleDataSingletonHelper
 
 // @f4 0x14003a970
 namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_InitialReserve {
@@ -2038,32 +2738,32 @@ void BSTArray_BSFixedString_BSScrapArrayAllocator_InitialReserve(void* self, uin
 }   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_InitialReserve
 
 // @f4 0x14003a9d0
-namespace ns_BSTSingletonSDM_KillSDM_DynamicIdleDataSingleton {
+namespace ns_BSTSingletonSDM_KillSDM_DynamicIdleDataSingletonHelper {
 struct Obj {
     virtual ~Obj() {}
 };
 
-extern Obj* BSTSingletonSDMBase_pinstanceS_13;
+extern Obj* BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper;
 
-void BSTSingletonSDM_KillSDM_DynamicIdleDataSingleton()
+void BSTSingletonSDM_KillSDM_DynamicIdleDataSingletonHelper()
 {
-    Obj* p = BSTSingletonSDMBase_pinstanceS_13;
+    Obj* p = BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper;
     if (p) {
         p->~Obj();
-        BSTSingletonSDMBase_pinstanceS_13 = nullptr;
+        BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_DynamicIdleDataSingleton
+}   // namespace ns_BSTSingletonSDM_KillSDM_DynamicIdleDataSingletonHelper
 
 // @f4 0x14003aa00
-namespace ns_BSTSingletonSDMBase_KillSDM_DynamicIdleDataSingleton {
+namespace ns_BSTSingletonSDMBase_KillSDM_DynamicIdleDataSingletonHelper {
 // DynamicIdleDataSingletonHelper: the singleton object (destroyed through its virtual destructor).
 class DynamicIdleDataSingletonHelper {
 public:
     virtual ~DynamicIdleDataSingletonHelper();
 };
 
-extern DynamicIdleDataSingletonHelper* BSTSingletonSDMBase_pinstanceS_13_global;  // the singleton, constructed in a static buffer
+extern DynamicIdleDataSingletonHelper* BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<DynamicIdleDataSingletonHelper,BSTSingletonSDMOpStaticBuffer<DynamicIdleDataSingletonHelper>>>
 struct DynamicIdleDataSingletonHelperSingleton {
@@ -2074,12 +2774,12 @@ struct DynamicIdleDataSingletonHelperSingleton {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void DynamicIdleDataSingletonHelperSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_13_global) {
-        BSTSingletonSDMBase_pinstanceS_13_global->~DynamicIdleDataSingletonHelper();
-        BSTSingletonSDMBase_pinstanceS_13_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper_global) {
+        BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper_global->~DynamicIdleDataSingletonHelper();
+        BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_DynamicIdleDataSingleton
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_DynamicIdleDataSingletonHelper
 
 // @f4 0x14003aa30
 namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_MoveItems {
@@ -2097,20 +2797,20 @@ void BSTArray_BSFixedString_BSScrapArrayAllocator_MoveItems(Arr* self, uint32_t 
 }   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_MoveItems
 
 // @f4 0x14003aa60
-namespace ns_BSTScatterTableKernel_NoOpFunctor_DynamicIdleDataSingleton {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_DynamicIdleDataSingletonHelper {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_DynamicIdleDataSingleton()
+void BSTScatterTableKernel_NoOpFunctor_DynamicIdleDataSingletonHelper()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_DynamicIdleDataSingleton
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_DynamicIdleDataSingletonHelper
 
 // @f4 0x14003aa70
-namespace ns_DynamicIdleDataSingletonHelper_ProcessEvent_DynamicIdleDataSingleton {
+namespace ns_DynamicIdleDataSingletonHelper_ProcessEvent_AnimationDataCleanupEvent {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
-void BSTArray_dtor_DynamicIdleDataSingleton(void* object);
+void BSTArray_dtor_DynamicIdleDataSingletonHelper(void* object);
 void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 void MemoryManager_Deallocate(void* manager, void* object, uint32_t flags);
 }
@@ -2142,7 +2842,7 @@ int ClearOccupiedEntries(EntryCleanupState* self)
                 if (entry->occupied) {
                     void* object = entry->object;
                     if (object) {
-                        BSTArray_dtor_DynamicIdleDataSingleton(object);
+                        BSTArray_dtor_DynamicIdleDataSingletonHelper(object);
                         if (MemoryManager_Instance_uiinitFence != 2) {
                             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                         }
@@ -2162,10 +2862,10 @@ int ClearOccupiedEntries(EntryCleanupState* self)
     self->secondIndex = count;
     return 0;
 }
-}   // namespace ns_DynamicIdleDataSingletonHelper_ProcessEvent_DynamicIdleDataSingleton
+}   // namespace ns_DynamicIdleDataSingletonHelper_ProcessEvent_AnimationDataCleanupEvent
 
 // @f4 0x14003ab30
-namespace ns_DynamicIdleDataSingletonHelper_ProcessEvent_DynamicIdleDataSingleton_2 {
+namespace ns_DynamicIdleDataSingletonHelper_ProcessEvent_AnimationDataSetupEvent {
 struct Localm28;
 struct Result1;
 struct Type;
@@ -2194,11 +2894,11 @@ struct Type
 	Member100_Type k100;
 };
 
-extern Type* BSTSingletonSDMBase_pinstanceS;
+extern Type* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 extern char ClipGeneratorDataRelativePathSC[];
 unsigned __int64 AnimationSystemUtils_GetDirectoryFileID();
-Result1* BSResource_ID_ctor_char(void*, void*);
-void BSResource_EntryDBBase_DirectoryForEachStream_u_int_lambda_b2734f83(void*, unsigned int, void*);
+Result1* BSResource_ID_ctor_char_BSResourceID(void*, void*);
+void BSResource_EntryDBBase_DirectoryForEachStream_lambda_b2734f83(void*, unsigned int, void*);
 
 unsigned int DynamicIdleDataSingletonHelper_ProcessEvent(unsigned __int64 auiArg0)
 {
@@ -2206,22 +2906,22 @@ unsigned int DynamicIdleDataSingletonHelper_ProcessEvent(unsigned __int64 auiArg
 	unsigned __int64 r0 = AnimationSystemUtils_GetDirectoryFileID();
 	kLocalm28.u18 = auiArg0;
 	kLocalm28.u10 = r0;
-	Result1* r1 = BSResource_ID_ctor_char(&kLocalm28, ClipGeneratorDataRelativePathSC);
-	BSResource_EntryDBBase_DirectoryForEachStream_u_int_lambda_b2734f83(&BSTSingletonSDMBase_pinstanceS->k100, r1->u8, &kLocalm28.u10);
+	Result1* r1 = BSResource_ID_ctor_char_BSResourceID(&kLocalm28, ClipGeneratorDataRelativePathSC);
+	BSResource_EntryDBBase_DirectoryForEachStream_lambda_b2734f83(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->k100, r1->u8, &kLocalm28.u10);
 	return 0;
 }
-}   // namespace ns_DynamicIdleDataSingletonHelper_ProcessEvent_DynamicIdleDataSingleton_2
+}   // namespace ns_DynamicIdleDataSingletonHelper_ProcessEvent_AnimationDataSetupEvent
 
 // @f4 0x14003ac90
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_Rehash_DynamicIdleDataSingleton {
+namespace ns_BSTScatterTableBase_Rehash_DynamicIdleDataSingletonHelper {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
 extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 extern bool BSTScatterTableKernel_SetAt_DynamicIdleDataSingleton_2(unsigned char* table, void* entries, uint32_t hash, const void* item);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
@@ -2245,7 +2945,7 @@ struct ScatterGrowSlot {
 };
 #endif
 
-void BSTScatterTableBase_Rehash_DynamicIdleDataSingleton(unsigned char* table)
+void BSTScatterTableBase_Rehash_DynamicIdleDataSingletonHelper(unsigned char* table)
 {
     typedef ScatterGrowSlot<uint32_t, 16> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
@@ -2272,7 +2972,7 @@ void BSTScatterTableBase_Rehash_DynamicIdleDataSingleton(unsigned char* table)
         for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, slot->key, 0);
+                BSCRC32_GenerateCRC_2(&hash, slot->key, 0);
                 BSTScatterTableKernel_SetAt_DynamicIdleDataSingleton_2(table, entries, hash, slot->item);
             }
         }
@@ -2282,7 +2982,7 @@ void BSTScatterTableBase_Rehash_DynamicIdleDataSingleton(unsigned char* table)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_DynamicIdleDataSingleton
+}   // namespace ns_BSTScatterTableBase_Rehash_DynamicIdleDataSingletonHelper
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
@@ -2350,7 +3050,7 @@ uint8_t * BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveAt(uint8_t *self, u
 }   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveAt
 
 // @f4 0x14003aed0
-namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveFast_BSTArrayIterator_BSFixedString {
+namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveFast_BSTArrayIterator {
 class ScrapHeap;
 class BSFixedString {
 public:
@@ -2393,10 +3093,10 @@ StringIterator StringArray::RemoveFast(StringIterator aWhere)
     --size;
     return StringIterator(*this, index);
 }
-}   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveFast_BSTArrayIterator_BSFixedString
+}   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x14003af80
-namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveFast_u_int_u_int {
+namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveFast_uint {
 extern "C" void BSFixedString_dtor(uint64_t* item);
 
 void BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveFast(void* self, uint32_t index, uint32_t count)
@@ -2422,7 +3122,7 @@ void BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveFast(void* self, uint32_
                      moveCount, sizeof(uint64_t));
     array->size -= count;
 }
-}   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveFast_u_int_u_int
+}   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveFast_uint
 
 // @f4 0x14003b020
 namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
@@ -2586,8 +3286,8 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingleton(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingletonHelper(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 bool BSTScatterTableKernel_SetAt_DynamicIdleDataSingleton_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
@@ -2599,9 +3299,9 @@ bool BSTScatterTableKernel_SetAt_DynamicIdleDataSingleton_2(HashTable* table, Ha
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingleton(table, entries);
+            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingletonHelper(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
@@ -2623,7 +3323,7 @@ bool BSTScatterTableKernel_SetAt_DynamicIdleDataSingleton_2(HashTable* table, Ha
 }   // namespace ns_BSTScatterTableKernel_SetAt_DynamicIdleDataSingleton_2
 
 // @f4 0x14003b320
-namespace ns_BSTScatterTableBase_SetAtImpl_DynamicIdleDataSingleton_2 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTArray_DynamicIdleDataSingleton_2 {
 // A hash map whose entry table sits at +0x20.
 struct HashMap
 {
@@ -2634,51 +3334,51 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_DynamicIdleDataSingleton(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_DynamicIdleDataSingleton(HashMap* map);
+void BSTScatterTableBase_Rehash_DynamicIdleDataSingletonHelper(HashMap* map);
 
 inline uint32_t CalcHash(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_DynamicIdleDataSingleton_2(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTArray_DynamicIdleDataSingleton_2(HashMap* map, const uint32_t* key, void* value)
 {
     uint32_t hash = CalcHash(*key);
     bool existed;
     while (!BSTScatterTableKernel_SetAt_DynamicIdleDataSingleton(map, map->entries, hash, key, value, &existed))
     {
-        BSTScatterTableBase_Rehash_DynamicIdleDataSingleton(map);
+        BSTScatterTableBase_Rehash_DynamicIdleDataSingletonHelper(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_DynamicIdleDataSingleton_2
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTArray_DynamicIdleDataSingleton_2
 
 // @f4 0x1429a2320
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DynamicIdleDataSingleton {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DynamicIdleDataSingleton();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DynamicIdleDataSingleton {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DynamicIdleDataSingleton();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_DynamicIdleDataSingleton()
+int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DynamicIdleDataSingleton()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DynamicIdleDataSingleton);
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DynamicIdleDataSingleton);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DynamicIdleDataSingleton
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DynamicIdleDataSingleton
 
 // @f4 0x1429a2330
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DynamicIdleDataSingleton_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DynamicIdleDataSingleton_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DynamicIdleDataSingleton {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DynamicIdleDataSingleton();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_DynamicIdleDataSingleton_2()
+int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DynamicIdleDataSingleton()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DynamicIdleDataSingleton_2);
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DynamicIdleDataSingleton);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DynamicIdleDataSingleton_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DynamicIdleDataSingleton
 
 // @f4 0x1429a2340
 namespace ns_init_ArchetypeSymbolSC {
@@ -2795,11 +3495,11 @@ int init_DefaultFlavorArchetypeNameSC()
 // @f4 0x1429a2490
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DynamicIdleDataSingleton {
 extern unsigned char EmptyIdentifierSC_DynamicIdleDataSingleton[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_DynamicIdleDataSingleton()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_DynamicIdleDataSingleton, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DynamicIdleDataSingleton, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DynamicIdleDataSingleton
 
@@ -2852,22 +3552,22 @@ int init_VersionStringSC()
 }   // namespace ns_init_VersionStringSC
 
 // @f4 0x142b525a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DynamicIdleDataSingleton {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DynamicIdleDataSingleton {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DynamicIdleDataSingleton()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DynamicIdleDataSingleton()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DynamicIdleDataSingleton
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DynamicIdleDataSingleton
 
 // @f4 0x142b525b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DynamicIdleDataSingleton_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DynamicIdleDataSingleton {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DynamicIdleDataSingleton_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DynamicIdleDataSingleton()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DynamicIdleDataSingleton_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DynamicIdleDataSingleton
 
 // @f4 0x142b525c0
 namespace ns_atexit_ArchetypeSymbolSC {

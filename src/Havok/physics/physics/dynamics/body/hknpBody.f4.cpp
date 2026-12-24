@@ -7,7 +7,7 @@
 
 // @f4 0x1414db1e0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hknpBodyCinfo_ctor_void {
+namespace ns_hknpBodyCinfo_ctor {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ??0hknpBodyCinfo@@QEAA@XZ
 // unit:   -Zi -W4 -WX- -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -YuPhysics/Physics/hknpPhysics.h -Gd -TP
@@ -188,5 +188,5 @@ hknpBodyCinfo::hknpBodyCinfo()
 	m_orientation.setIdentity();
 	m_localFrame = 0;
 }
-}   // namespace ns_hknpBodyCinfo_ctor_void
+}   // namespace ns_hknpBodyCinfo_ctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

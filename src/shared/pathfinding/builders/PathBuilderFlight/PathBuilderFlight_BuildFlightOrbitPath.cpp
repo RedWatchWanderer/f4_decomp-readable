@@ -634,7 +634,7 @@ inline AlignedPoint3A RotatePoint(const NiMatrix3& arRotation, const NiPoint3& a
 namespace MovementUtils { float ComputePitchOffsetBetweenVectors(const NiPoint3& arFrom, const NiPoint3& arTo); }
 namespace BSRandom { float Float(float afMin, float afMax); }
 static const float DEG_90_PathBuilderFlight = DEG_1_PathBuilderFlight * 90.0f;   // DEG_90
-static const float fFlightPathDefaultTurnSpeed_PathBuilderFlight = DEG_90_PathBuilderFlight;   // fFlightPathDefaultTurnSpeed
+static const float fFlightPathDefaultTurnSpeed = DEG_90_PathBuilderFlight;   // fFlightPathDefaultTurnSpeed
 extern unsigned char bFlightFavorXYCorrectionOnPathFailure_uValue_str;
 // Q14: small helpers of the callee bodies below
 inline float ClampValue(float fValue, float fLow, float fHigh) { if (fValue > fHigh) return fHigh; if (fValue < fLow) return fLow; return fValue; }
@@ -841,7 +841,7 @@ unsigned int PathBuilderFlight::GetFlightPositions(const BSTSmartPointer<Pathing
         NiPoint3 targetDir;
         GetMaxSpeeds(aspRequest, fspeed, fmaxTurnSpeed);
         if (fmaxTurnSpeed == 0.0f)
-            fmaxTurnSpeed = fFlightPathDefaultTurnSpeed_PathBuilderFlight;
+            fmaxTurnSpeed = fFlightPathDefaultTurnSpeed;
         if (fspeed < fStep)
             fspeed = fStep;
         float fMaxAngle = fStep / fspeed * fmaxTurnSpeed;

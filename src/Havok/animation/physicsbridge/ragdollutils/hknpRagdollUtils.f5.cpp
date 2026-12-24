@@ -30,11 +30,11 @@ void hkQueue_hknpRagdollUtils_ConstraintTreeNode_ctor(void* q)
     p[1] = 0;
     p[2] = 0;
 }
-extern const char string_1632[];
-extern const char string_1357[];
-extern const char string_1633[];
-extern const char string_1634[];
-extern const char string_1635[];
+extern const char str_Cyclic_constraint_graph_detected_in_ragd[];
+extern const char str_empty_42[];
+extern const char str_RagdollUtils_hknpRagdollUtils_cpp[];
+extern const char str_A_body_has_been_dropped_from_Physics_Sys[];
+extern const char str_bodies_have_been_dropped_from_Physics_Sy[];
 
 template <typename T>
 class hkQueueBase
@@ -244,8 +244,8 @@ hkBool reorderPhysicsSystem(hknpPhysicsSystemData* system, bool dropExtraBodies)
                 {
                     char assertBuf[512];
                     hkErrStream ostr(assertBuf, 512);
-                    ostr << string_1632;
-                    hkError_messageWarning(0xabba3529, assertBuf, string_1633, 103);
+                    ostr << str_Cyclic_constraint_graph_detected_in_ragd;
+                    hkError_messageWarning(0xabba3529, assertBuf, str_RagdollUtils_hknpRagdollUtils_cpp, 103);
                 }
                 return false;
             }
@@ -276,15 +276,15 @@ hkBool reorderPhysicsSystem(hknpPhysicsSystemData* system, bool dropExtraBodies)
                 {
                     char assertBuf[512];
                     hkErrStream ostr(assertBuf, 512);
-                    ostr << string_1634 << system->m_name << string_1357;
-                    hkError_messageWarning(0xabba54e, assertBuf, string_1633, 147);
+                    ostr << str_A_body_has_been_dropped_from_Physics_Sys << system->m_name << str_empty_42;
+                    hkError_messageWarning(0xabba54e, assertBuf, str_RagdollUtils_hknpRagdollUtils_cpp, 147);
                 }
                 else
                 {
                     char assertBuf[512];
                     hkErrStream ostr(assertBuf, 512);
-                    ostr << numMissingBodies << string_1635 << system->m_name << string_1357;
-                    hkError_messageWarning(0xabba54ef, assertBuf, string_1633, 151);
+                    ostr << numMissingBodies << str_bodies_have_been_dropped_from_Physics_Sy << system->m_name << str_empty_42;
+                    hkError_messageWarning(0xabba54ef, assertBuf, str_RagdollUtils_hknpRagdollUtils_cpp, 151);
                 }
             }
             else

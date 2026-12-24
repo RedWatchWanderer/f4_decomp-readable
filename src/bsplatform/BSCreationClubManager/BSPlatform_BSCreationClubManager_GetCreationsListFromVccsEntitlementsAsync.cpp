@@ -89,8 +89,8 @@ extern int BSPlatform_GetBDKSortOrder(int);
 extern int BSPlatform_GetBDKSortType(int);
 extern int bnet_GetCurrentPlatform();
 extern const char *bnet_PlatformEnumToString(int);
-extern void bnet_impl_detail_FixedString_Append_BSModsManager(void *, const char *);
-extern void bnet_impl_detail_FixedString_Append_BSModsManager_11(void *, const char *);
+extern void bnet_impl_detail_FixedString_Append_char_10(void *, const char *);
+extern void bnet_impl_detail_FixedString_Append_char_128(void *, const char *);
 extern bool &bnet_detail_Optional_bool_GetRefData_BSModsManager(bnet::OptionalBool *);
 extern const char *BSPlatform_GetProductName();
 struct CreationCallback;
@@ -120,11 +120,11 @@ public:
 };
 struct Operation;
 extern void bnet_impl_Observer_Release(Operation *);
-extern void bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(Operation *, const Operation *);
+extern void bnet_AsyncOperationProxy_ctor(Operation *, const Operation *);
 struct Operation {
   void *observer[3];
   uint64_t id;
-  Operation(const Operation &o) { bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(this, &o); }
+  Operation(const Operation &o) { bnet_AsyncOperationProxy_ctor(this, &o); }
   ~Operation() { bnet_impl_Observer_Release(this); }
 };
 class BSAsyncRequestBase {
@@ -170,9 +170,9 @@ private:
 using namespace BSPlatform;
 extern bool BSPlatform_BSBethesdaPlatform_AddRequest(BSBethesdaPlatform *, uint64_t, BSAsyncRequestBase *);
 extern void BSPlatform_BSBNetLogger_SubmitRequestForLogging(uint64_t, const char *);
-extern void *bnet_CallbackBind_vftable_21[];
+extern void *bnet_CallbackBind_vftable_UniquePtr_FixedVector_UgcContent_25_1_HttpResponseInfo_BSPlatform_BSCreationClubManager[];
 extern void *bnet_BaseCallback_vftable[];
-extern void *bnet_Callback_vftable_6[];
+extern void *bnet_Callback_vftable_UgcContent_25[];
 struct FixedMessage {
   size_t length;
   char text[0x208];
@@ -198,7 +198,7 @@ struct CallbackBase {
       : id(-1), active(false), response(0), release(0), userData(0), result(-1),
         status(-1) {}
   __forceinline ~CallbackBase() {
-    vtable = bnet_Callback_vftable_6;
+    vtable = bnet_Callback_vftable_UgcContent_25;
     if (release)
       release(response);
     response = 0;
@@ -212,7 +212,7 @@ struct CreationCallback : CallbackBase {
                                           bnet::BNetError,
                                           const bnet::HttpResponseInfo &);
   __forceinline CreationCallback(BSCreationClubManager *self) {
-    vtable = bnet_CallbackBind_vftable_21;
+    vtable = bnet_CallbackBind_vftable_UniquePtr_FixedVector_UgcContent_25_1_HttpResponseInfo_BSPlatform_BSCreationClubManager;
     manager = self;
     onCreate = &BSCreationClubManager::OnGetCreationsListFromVccsEntitlements;
   }
@@ -224,7 +224,7 @@ struct IdSpan {
 };
 extern Operation bnet_Ugc_ListContentByVccsEntitlementIds(const IdSpan &, const ContentFilter &,
                                const CreationCallback &);
-extern const char string_2787[];
+extern const char str_bnet_Ugc_ListContentByVccsEntitlementIds[];
 struct EntitlementIterator {
   const unsigned *current;
   const unsigned &operator*() const { return *current; }
@@ -274,10 +274,10 @@ uint64_t BSCreationClubManager::GetCreationsListFromVccsEntitlementsAsync(
                              count);
     const char *platform = bnet_PlatformEnumToString(bnet_GetCurrentPlatform());
     browseInfo.m_platform.clear();
-    bnet_impl_detail_FixedString_Append_BSModsManager(&browseInfo.m_platform, platform);
+    bnet_impl_detail_FixedString_Append_char_10(&browseInfo.m_platform, platform);
     const char *currency = BSPlatform_GetProductName();
     browseInfo.m_product.clear();
-    bnet_impl_detail_FixedString_Append_BSModsManager_11(&browseInfo.m_product, currency);
+    bnet_impl_detail_FixedString_Append_char_128(&browseInfo.m_product, currency);
     if (browseInfo.m_creationClubContent.present)
       bnet_detail_Optional_bool_GetRefData_BSModsManager(&browseInfo.m_creationClubContent) = true;
     else {
@@ -310,7 +310,7 @@ uint64_t BSCreationClubManager::GetCreationsListFromVccsEntitlementsAsync(
       typedef BSAsyncRequest<Completion> Request;
       Request *request = new Request(asyncProxy, std::move(aCallback));
       BSPlatform_BSBethesdaPlatform_AddRequest(pParent, id, request);
-      BSPlatform_BSBNetLogger_SubmitRequestForLogging(id, string_2787);
+      BSPlatform_BSBNetLogger_SubmitRequestForLogging(id, str_bnet_Ugc_ListContentByVccsEntitlementIds);
     }
   }
   return id;

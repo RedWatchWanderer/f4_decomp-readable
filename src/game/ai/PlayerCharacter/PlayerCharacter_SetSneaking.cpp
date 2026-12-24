@@ -441,15 +441,15 @@ public:
     };
 };
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;
-extern BSTGlobalEvent::EventSource<PickRefStateChangedEvent>* BSTSingletonSDMBase_pinstanceS_47;
-extern BSTGlobalEvent::EventSource<PickRefStateChangedEvent> BSTSingletonSDMOpStaticBuffer_cBuffer_5;
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern BSTGlobalEvent::EventSource<PickRefStateChangedEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent;
+extern BSTGlobalEvent::EventSource<PickRefStateChangedEvent> BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRefStateChangedEvent;
 
 // src: PDB 1.10.155 (the static pointer and storage for the event source used here)
 template <class TTraits>
 inline typename TTraits::Type*& BSTSingletonSDMBase<TTraits>::QInstancePtr()
 {
-    return BSTSingletonSDMBase_pinstanceS_47;
+    return BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent;
 }
 
 template <class TTraits>
@@ -457,7 +457,7 @@ template <class TArg>
 inline void BSTSingletonSDMBase<TTraits>::InitSDM(TArg aArg1)
 {
     if (!QInitialized())
-        QInstancePtr() = new (&BSTSingletonSDMOpStaticBuffer_cBuffer_5) typename TTraits::Type(aArg1);
+        QInstancePtr() = new (&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRefStateChangedEvent) typename TTraits::Type(aArg1);
 }
 
 // src: PDB 1.10.155 (class, the bases up to 0xb8 in the PDB's order, the members; the size, 0x110)
@@ -579,7 +579,7 @@ bool PlayerCharacter::SetSneaking(bool abSneaking)
     // Q14: the pick-ref state event (value true) is a named local; the PDB lists no local for it.
     PickRefStateChangedEvent pickRefStateChangedEvent;
     if (!BSTGlobalEvent::EventSource<PickRefStateChangedEvent>::QInitialized())
-        BSTGlobalEvent::EventSource<PickRefStateChangedEvent>::InitSDM(&BSTSingletonSDMBase_pinstanceS_8->EventSourceSDMKiller);
+        BSTGlobalEvent::EventSource<PickRefStateChangedEvent>::InitSDM(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->EventSourceSDMKiller);
     BSTGlobalEvent::EventSource<PickRefStateChangedEvent>::QInstance().Notify(pickRefStateChangedEvent);
 
     ShowStealthMeter(0.0f);

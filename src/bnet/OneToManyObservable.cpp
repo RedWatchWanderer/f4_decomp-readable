@@ -10,6 +10,10 @@
 #include <new>
 #include <assert.h>
 #include <xutility>
+#include <type_traits>
+#include <windows.h>
+#include <utility>
+#include <stdexcept>
 
 // @f4 0x1425e8d60
 namespace ns_bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_ctor {
@@ -324,9 +328,9 @@ struct ScopedLock
 
 struct Holder;
 
-void std_vector_Reserve_5(Holder* holder, uint64_t growBy);
-void bnet_impl_FixedVector_CopyStaticToDynamic_5(Holder* holder, uint64_t newCount);
-void std_vector_push_back_4(Holder* holder, void* const* value);
+void std_vector_Reserve_OneToManyObserver(Holder* holder, uint64_t growBy);
+void bnet_impl_FixedVector_CopyStaticToDynamic_OneToManyObserver(Holder* holder, uint64_t newCount);
+void std_vector_push_back_bnet_OneToManyObserver_ConfigurationEntry_2(Holder* holder, void* const* value);
 
 struct Holder
 {
@@ -381,14 +385,14 @@ void bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_AddObserver(Container
         {
             uint64_t index = &value - holder.first;
             if (holder.last == holder.capacityEnd)
-                std_vector_Reserve_5(&holder, 1);
+                std_vector_Reserve_OneToManyObserver(&holder, 1);
             Holder::Construct(holder.last, holder.first[index]);
             ++holder.last;
         }
         else
         {
             if (holder.last == holder.capacityEnd)
-                std_vector_Reserve_5(&holder, 1);
+                std_vector_Reserve_OneToManyObserver(&holder, 1);
             Holder::Construct(holder.last, item);
             ++holder.last;
         }
@@ -401,8 +405,8 @@ void bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_AddObserver(Container
         uint64_t capacity = (h2->first != h2->last) ? (uint64_t)(h2->capacityEnd - h2->first) : 10;
         if (newCount > capacity)
         {
-            bnet_impl_FixedVector_CopyStaticToDynamic_5(&holder, newCount);
-            std_vector_push_back_4(&holder, &value);
+            bnet_impl_FixedVector_CopyStaticToDynamic_OneToManyObserver(&holder, newCount);
+            std_vector_push_back_bnet_OneToManyObserver_ConfigurationEntry_2(&holder, &value);
             holder.count = holder.last - holder.first;
         }
         else
@@ -413,3 +417,92 @@ void bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_AddObserver(Container
     }
 }
 }   // namespace ns_bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_AddObserver
+
+// @f4 0x1425f5aa0
+namespace ns_bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_RemoveObserver {
+struct PointerListLock;
+
+// PointerList and PointerListLock are reasoned names: a pointer array that keeps
+// ten entries inline and moves to a heap vector when it grows past them.
+struct PointerList
+{
+    uint64_t uiUnknown00; // meaning unknown
+    std::vector<void*> overflow;
+    size_t count;
+    void* inlineEntries[10];
+    PointerListLock* lock;
+
+    void** begin()
+    {
+        if (!overflow.empty())
+            return overflow.data();
+        return inlineEntries;
+    }
+
+    void** end()
+    {
+        if (!overflow.empty())
+            return overflow.data() + count;
+        return inlineEntries + count;
+    }
+
+    void*& back()
+    {
+        if (!overflow.empty())
+            return overflow.data()[count - 1];
+        return inlineEntries[count - 1];
+    }
+
+    void pop_back()
+    {
+        const size_t oldCount = count;
+        if (oldCount) {
+            if (!overflow.empty())
+                overflow.pop_back();
+            count = oldCount - 1;
+        }
+    }
+};
+
+struct PointerListLock
+{
+    uint64_t uiUnknown00; // meaning unknown
+    uint64_t uiUnknown08; // meaning unknown
+    CRITICAL_SECTION section;
+};
+
+void bnet_impl_Mutex_lock(CRITICAL_SECTION* section);
+void bnet_impl_Mutex_unlock(CRITICAL_SECTION* section);
+
+struct ScopedLock
+{
+    PointerListLock* lock;
+
+    explicit ScopedLock(PointerListLock* value) : lock(value)
+    {
+        if (lock)
+            bnet_impl_Mutex_lock(&lock->section);
+    }
+
+    ~ScopedLock()
+    {
+        if (lock)
+            bnet_impl_Mutex_unlock(&lock->section);
+    }
+};
+
+// src: reasoned name (remove a pointer by replacing it with the last entry)
+void RemovePointerUnordered(PointerList* list, void* value)
+{
+    ScopedLock guard(list->lock);
+    void** it = list->begin();
+    void** stop = list->end();
+    for (; it != stop; ++it) {
+        if (*it == value) {
+            *it = list->back();
+            list->pop_back();
+            return;
+        }
+    }
+}
+}   // namespace ns_bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_RemoveObserver

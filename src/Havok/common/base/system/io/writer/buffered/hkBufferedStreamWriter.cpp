@@ -5,9 +5,10 @@
 #include <cstddef>
 #include <new>
 #include "BSTArray.h"
+#include <stdint.h>
 
 // @f4 0x141897210
-namespace ns_hkBufferedStreamWriter_ctor_void_int_hkBool {
+namespace ns_hkBufferedStreamWriter_ctor_hkBool {
 void hkString_memSet(void* dst, int value, int size) throw();
 
 class hkBool
@@ -55,7 +56,7 @@ hkBufferedStreamWriter::hkBufferedStreamWriter(void* mem, int memSize, hkBool me
     if (memoryIsString)
         hkString_memSet(mem, 0, memSize);
 }
-}   // namespace ns_hkBufferedStreamWriter_ctor_void_int_hkBool
+}   // namespace ns_hkBufferedStreamWriter_ctor_hkBool
 
 // @f4 0x141897270
 namespace ns_hkBufferedStreamWriter_dtor {
@@ -646,3 +647,15 @@ void* hkBufferedStreamWriter_getClassType()
     return hkBufferedStreamWriterClass;
 }
 }   // namespace ns_hkBufferedStreamWriter_getClassType
+
+// @f4 0x142ae21d0
+namespace ns_init_hkBufferedStreamWriterClass {
+extern unsigned char hkBufferedStreamWriterClass[];
+
+void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, int64_t, int, int64_t, int64_t, int, int);
+
+void init_hkBufferedStreamWriterClass()
+{
+    hkClass_ctor(hkBufferedStreamWriterClass, "hkBufferedStreamWriter", 0, 48, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkBufferedStreamWriterClass

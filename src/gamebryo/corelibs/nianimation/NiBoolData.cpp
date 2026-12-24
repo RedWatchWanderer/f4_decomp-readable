@@ -228,15 +228,15 @@ bool NiFloatData::Equals(NiFloatData* other)
 namespace ns_NiBoolData_CreateObject {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -449,7 +449,7 @@ NiBoolData::NiBoolData() throw()
 }   // namespace ns_NiBoolData_ctor
 
 // @f4 0x141c33b70
-namespace ns_NiPointer_NiBoolData_operator_assign_NiPointer_NiBoolData {
+namespace ns_NiPointer_NiBoolData_operator_assign {
 class OwnedRef {
 public:
     virtual ~OwnedRef();
@@ -458,7 +458,7 @@ public:
 };
 
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiBoolData_operator_assign_NiPointer_NiBoolData(OwnedRef** destination, OwnedRef* const* source) {
+OwnedRef** NiPointer_NiBoolData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
     auto previous = *destination;
     if (previous != next) {
@@ -472,7 +472,7 @@ OwnedRef** NiPointer_NiBoolData_operator_assign_NiPointer_NiBoolData(OwnedRef** 
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiBoolData_operator_assign_NiPointer_NiBoolData
+}   // namespace ns_NiPointer_NiBoolData_operator_assign
 
 // @f4 0x141c33bc0
 namespace ns_NiBoolKey_vector_deleting_dtor {

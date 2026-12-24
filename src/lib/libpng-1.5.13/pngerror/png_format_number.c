@@ -1,6 +1,6 @@
 #include "f4_common.h"
 
-extern const char str_0123456789ABCDEF[];
+extern const char str_0123456789ABCDEF_2[];
 
 // src: PDB 1.10.155 - libpng 1.5.13 png_format_number
 char* png_format_number(const char* start, char* end, int format, size_t number)
@@ -19,7 +19,7 @@ char* png_format_number(const char* start, char* end, int format, size_t number)
             mincount = 5;
             if (output || number % 10 != 0)
             {
-                *--end = str_0123456789ABCDEF[number % 10];
+                *--end = str_0123456789ABCDEF_2[number % 10];
                 output = 1;
             }
             number /= 10;
@@ -30,7 +30,7 @@ char* png_format_number(const char* start, char* end, int format, size_t number)
             /* fall through */
 
         case 1: // u
-            *--end = str_0123456789ABCDEF[number % 10];
+            *--end = str_0123456789ABCDEF_2[number % 10];
             number /= 10;
             break;
 
@@ -39,7 +39,7 @@ char* png_format_number(const char* start, char* end, int format, size_t number)
             /* fall through */
 
         case 3: // x
-            *--end = str_0123456789ABCDEF[number & 0xf];
+            *--end = str_0123456789ABCDEF_2[number & 0xf];
             number >>= 4;
             break;
 

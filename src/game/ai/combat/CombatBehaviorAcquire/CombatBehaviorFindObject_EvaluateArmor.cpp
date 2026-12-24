@@ -138,7 +138,7 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRef
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 extern const float real_bf800000;
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 extern SettingT<GameSettingCollection> fCombatAcquireArmorFindBatteryDistance;
 extern const float real_3f800000;
 extern const float real_7f7fffff;
@@ -158,7 +158,7 @@ class CombatAcquireObject
 public:
     CombatAcquireObject()
         : hObject(EmptyObjectRefHandle()), Object(nullptr, nullptr), fRadius(real_bf800000),
-          Position(NiPoint3_ZERO_2), fHeading(-FLT_MAX)
+          Position(NiPoint3_ZERO), fHeading(-FLT_MAX)
     {
     }
     CombatAcquireObject(const ObjectRefHandle& arHandle, const BGSObjectInstance& arObject,
@@ -498,7 +498,7 @@ static_assert(sizeof(FindObjectIterator) == 0x50, "Search iterator size");
 static_assert(sizeof(BGSInventoryList) == 0x80, "Inventory list size");
 static_assert(sizeof(ActorUtils::ArmorRatingVisitorBase) == 0x20, "Armor visitor base size");
 
-extern uint32_t BSTArray_Add_CombatAcquireObject_CombatAcquireObject_float(CombatBehaviorFindObject::ObjectArrayStorage*, CombatAcquireObject,
+extern uint32_t BSTArray_Add_CombatBehaviorFindObject(CombatBehaviorFindObject::ObjectArrayStorage*, CombatAcquireObject,
                               CombatAcquireObject, float);
 
 static_assert(sizeof(CombatBehaviorFindObject::ObjectArrayStorage) == 0x18, "object array layout");
@@ -575,7 +575,7 @@ void CombatBehaviorFindObject::EvaluateArmor(TESObjectREFR* apArmorRef, float af
                             float fRadius = TESObjectREFR_GetModelBoundXYSize(pBatteryRef);
                             ObjectRefHandle batteryHandle;
                             const ObjectRefHandle handle = TESObjectREFR_GetHandle(pBatteryRef, batteryHandle);
-                            batteryItem = CombatAcquireObject(handle, pBatteryList[uiIndex].Object, fRadius, NiPoint3_ZERO_2);
+                            batteryItem = CombatAcquireObject(handle, pBatteryList[uiIndex].Object, fRadius, NiPoint3_ZERO);
                         }
                     }
                 }
@@ -633,7 +633,7 @@ void CombatBehaviorFindObject::EvaluateArmor(TESObjectREFR* apArmorRef, float af
         {
             InteractionUtils::MarkerNode* pEntry = markerArray.QBuffer()->EntryPoints.QBuffer();
             const CombatAcquireObject armorObject = MakeArmorObject(*apArmorRef, *pEntry);
-            BSTArray_Add_CombatAcquireObject_CombatAcquireObject_float(&ObjectArray, armorObject, batteryItem, fScore);
+            BSTArray_Add_CombatBehaviorFindObject(&ObjectArray, armorObject, batteryItem, fScore);
         }
     }
 }

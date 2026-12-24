@@ -9,22 +9,22 @@
 #include "BSTArray.h"
 
 // @f4 0x1413e8fa0
-namespace ns_lambda_3763db3e_ctor_BGSTESEffectShaderBindings {
+namespace ns_BGSTESEffectShaderBindings_lambda_3763db3e_ctor {
 struct TwoPointers {
     void* first;
     void* second;
 };
 
-TwoPointers* lambda_3763db3e_ctor_BGSTESEffectShaderBindings(TwoPointers* ptr, void* first, void* second)
+TwoPointers* BGSTESEffectShaderBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
     ptr->second = second;
     return ptr;
 }
-}   // namespace ns_lambda_3763db3e_ctor_BGSTESEffectShaderBindings
+}   // namespace ns_BGSTESEffectShaderBindings_lambda_3763db3e_ctor
 
 // @f4 0x1413e8fc0
-namespace ns_lambda_3763db3e_operator_call_BGSTESEffectShaderBindings {
+namespace ns_BGSTESEffectShaderBindings_lambda_3763db3e_operator_call {
 void BSTSmartPointerPrivate_IfHelperDummy();
 
 typedef void (*BoolType)();
@@ -34,14 +34,14 @@ static inline BoolType ToBool(void* const* handle)
     return *handle == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy;
 }
 
-bool lambda_3763db3e_operator_call_BGSTESEffectShaderBindings(void*** self, void** other)
+bool BGSTESEffectShaderBindings_lambda_3763db3e_operator_call(void*** self, void** other)
 {
     if (ToBool(other) == ToBool(self[0])) {
         *self[1] = other;
     }
     return *self[1] == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_BGSTESEffectShaderBindings
+}   // namespace ns_BGSTESEffectShaderBindings_lambda_3763db3e_operator_call
 
 // @f4 0x1413e9170
 namespace ns_GameScript_mem_EffectShader_Stop {
@@ -50,7 +50,7 @@ struct FixedString
     const char* data;
 };
 
-void BSFixedString_ctor_void(FixedString* self) throw();
+void BSFixedString_ctor(FixedString* self) throw();
 void BSFixedString_dtor(FixedString* self) throw();
 void BSScript_ICachedErrorMessage_dtor(void* self) throw();
 
@@ -70,7 +70,7 @@ template <class T>
 class CachedErrorMessageImpl : public ErrorMessageBase_BSScript_ICachedErrorMessage_ctor
 {
 public:
-    CachedErrorMessageImpl(T v) throw() : value(v) { BSFixedString_ctor_void(&text); }
+    CachedErrorMessageImpl(T v) throw() : value(v) { BSFixedString_ctor(&text); }
     virtual void Dummy0() {}
     virtual void Dummy1() {}
     T value;
@@ -150,18 +150,18 @@ public:
 
 }
 
-extern const char string_1216[];
-extern void* BSTSingletonSDMBase_pinstanceS_15;
+extern const char str_Cannot_stop_an_effect_shader_on_a_None_o[];
+extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 void ProcessLists_FinishShaderEffect(void* a, void* b);
 void BSScript::Logger::GameScript_mem_EffectShader_Stop(uint32_t id, void* unused, void* object)
 {
     if (object)
     {
-        ProcessLists_FinishShaderEffect(BSTSingletonSDMBase_pinstanceS_15, object);
+        ProcessLists_FinishShaderEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, object);
         return;
     }
     {
-    BSScript::Internal::CachedErrorMessageImpl<const char*> msg(string_1216);
+    BSScript::Internal::CachedErrorMessageImpl<const char*> msg(str_Cannot_stop_an_effect_shader_on_a_None_o);
     Log(&msg, id, 2);
     BSFixedString_dtor(&msg.text);
     BSScript_ICachedErrorMessage_dtor(&msg);
@@ -195,33 +195,33 @@ void GameScript_BindTESEffectShaderTypeToScript(Holder* holder)
 }   // namespace ns_GameScript_BindTESEffectShaderTypeToScript
 
 // @f4 0x1413e9380
-namespace ns_lambda_7ca04166_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSTESEffectShaderBindings_lambda_7ca04166_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_7ca04166_operator_call(unsigned int* apValue, void** appObject)
+bool BGSTESEffectShaderBindings_lambda_7ca04166_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_7ca04166_operator_call
+}   // namespace ns_BGSTESEffectShaderBindings_lambda_7ca04166_operator_call
 
 // @f4 0x1413e9400
-namespace ns_lambda_0bc39e61_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSTESEffectShaderBindings_lambda_0bc39e61_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_0bc39e61_operator_call(unsigned int* apValue, void** appObject)
+bool BGSTESEffectShaderBindings_lambda_0bc39e61_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_0bc39e61_operator_call
+}   // namespace ns_BGSTESEffectShaderBindings_lambda_0bc39e61_operator_call
 
 // @f4 0x1413e9490
-namespace ns_lambda_405d0fc3_operator_call {
+namespace ns_BGSTESEffectShaderBindings_lambda_405d0fc3_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -229,26 +229,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_405d0fc3_operator_call(void* context, ManagedObject* const& object)
+bool BGSTESEffectShaderBindings_lambda_405d0fc3_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_405d0fc3_operator_call
+}   // namespace ns_BGSTESEffectShaderBindings_lambda_405d0fc3_operator_call
 
 // @f4 0x1413e94e0
-namespace ns_lambda_405d0fc3_helper_func_cdecl {
+namespace ns_BGSTESEffectShaderBindings_lambda_405d0fc3_helper_func_cdecl {
 // An entry of the store. Only the kind word this unit reads is named; the
 // entry's class sits in bits 28-30 of that word.
 struct StoreEntry {
@@ -272,22 +272,22 @@ struct EntryStore {
     uint64_t table;   // 0x100
 };
 
-extern "C" EntryStore* BSTSingletonSDMBase_pinstanceS;
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* table, StoreEntry* entry);
+extern "C" EntryStore* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* table, StoreEntry* entry);
 
 // Files the entry in the store when its kind word says it belongs to one of the
 // shared classes, then re-checks the word before reporting success.
 // src: reasoned name (the kind check and the store lookup are shared by the
 // whole family of functors around this block).
-bool lambda_405d0fc3_helper_func_cdecl(StoreEntry** slot)
+bool BGSTESEffectShaderBindings_lambda_405d0fc3_helper_func_cdecl(StoreEntry** slot)
 {
-    EntryStore* store = BSTSingletonSDMBase_pinstanceS;
+    EntryStore* store = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     StoreEntry* entry = *slot;
 
     switch (entry->kind & 0x70000000u) {
     case 0x10000000u:
     case 0x20000000u:
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&store->table, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&store->table, entry);
         if (entry->kind & 0x70000000u) {
             if (entry->kind)
                 return true;
@@ -296,42 +296,42 @@ bool lambda_405d0fc3_helper_func_cdecl(StoreEntry** slot)
     }
     return true;
 }
-}   // namespace ns_lambda_405d0fc3_helper_func_cdecl
+}   // namespace ns_BGSTESEffectShaderBindings_lambda_405d0fc3_helper_func_cdecl
 
 // @f4 0x1413e9560
-namespace ns_lambda_b2925ff1_operator_call {
+namespace ns_BGSTESEffectShaderBindings_lambda_b2925ff1_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_b2925ff1_operator_call(void*, void** handle)
+bool BGSTESEffectShaderBindings_lambda_b2925ff1_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_b2925ff1_operator_call
+}   // namespace ns_BGSTESEffectShaderBindings_lambda_b2925ff1_operator_call
 
 // @f4 0x1413e9580
-namespace ns_lambda_b2925ff1_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSTESEffectShaderBindings_lambda_b2925ff1_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_b2925ff1_helper_func_cdecl(void* entry)
+bool BGSTESEffectShaderBindings_lambda_b2925ff1_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_b2925ff1_helper_func_cdecl
+}   // namespace ns_BGSTESEffectShaderBindings_lambda_b2925ff1_helper_func_cdecl
 
 // @f4 0x1413e97f0
-namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSTESEffectShaderBindings {
+namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_TESEffectShader {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
-void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSTESEffectShaderBindings(void* apArg1, int apArg2)
+void* BSScript_NativeFunction1_scalar_deleting_dtor_TESEffectShader(void* apArg1, int apArg2)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -344,17 +344,17 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSTESEffectShaderBindings(v
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSTESEffectShaderBindings
+}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_TESEffectShader
 
 // @f4 0x1413e9850
-namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSTESEffectShaderBindings {
+namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_TESEffectShader {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
-void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSTESEffectShaderBindings(void* apArg1, int apArg2)
+void* BSScript_NativeFunction2_scalar_deleting_dtor_TESEffectShader(void* apArg1, int apArg2)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -367,10 +367,10 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSTESEffectShaderBindings(v
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSTESEffectShaderBindings
+}   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_TESEffectShader
 
 // @f4 0x1413e98b0
-namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSTESEffectShaderBindings {
+namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESEffectShader {
 struct PapyrusVariable
 {
     union
@@ -425,13 +425,13 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* object, void
     BSScript_Variable_Cleanup(&none);
     return succeeded;
 }
-}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSTESEffectShaderBindings
+}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESEffectShader
 
 // @f4 0x1413e9990
-namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSTESEffectShaderBindings {
+namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESEffectShader {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
-// BSScript_NativeFunction2_StubHandler_CallStub_BGSTESEffectShaderBindings: looks up the item for a context and hands it to a callback with a pointer and a float extra; then
+// BSScript_NativeFunction2_StubHandler_CallStub_TESEffectShader: looks up the item for a context and hands it to a callback with a pointer and a float extra; then
 // the script result is reset to a copy of the empty value (a static built on first use). Returns false when no item is
 // found.
 // Variable and TypeInfo are private stand-ins after CommonLibF4 (BSScript.h); the item and its source are opaque.
@@ -501,7 +501,7 @@ typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, void*
 
 Item* BSScript_TypeTraits_TESEffectShader_ExtractFromVariable(ItemSource* source, void* context);
 
-bool BSScript_NativeFunction2_StubHandler_CallStub_BGSTESEffectShaderBindings(ItemSource* source, ItemCallback callback, void* extra, float secondExtra, void* context, uint32_t argument,
+bool BSScript_NativeFunction2_StubHandler_CallStub_TESEffectShader(ItemSource* source, ItemCallback callback, void* extra, float secondExtra, void* context, uint32_t argument,
                    Variable* result)
 {
     bool found = true;
@@ -514,7 +514,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_BGSTESEffectShaderBindings(It
     empty.Swap(*result);
     return found;
 }
-}   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSTESEffectShaderBindings
+}   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESEffectShader
 
 // @f4 0x1413e9a90
 namespace ns_BSScript_TypeTraits_TESEffectShader_ExtractFromVariable {
@@ -615,10 +615,10 @@ bool TESFile::BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_HasStu
 }   // namespace ns_BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_HasStub
 
 // @f4 0x1413e9b60
-namespace ns_BSScript_NativeFunction2_HasStub_BGSTESEffectShaderBindings {
+namespace ns_BSScript_NativeFunction2_HasStub_TESEffectShader {
 class TESFile {
 public:
-    bool BSScript_NativeFunction2_HasStub_BGSTESEffectShaderBindings();
+    bool BSScript_NativeFunction2_HasStub_TESEffectShader();
 
     void* vtable;
 
@@ -626,11 +626,11 @@ public:
     void* handle;
 };
 
-bool TESFile::BSScript_NativeFunction2_HasStub_BGSTESEffectShaderBindings()
+bool TESFile::BSScript_NativeFunction2_HasStub_TESEffectShader()
 {
     return handle != 0;
 }
-}   // namespace ns_BSScript_NativeFunction2_HasStub_BGSTESEffectShaderBindings
+}   // namespace ns_BSScript_NativeFunction2_HasStub_TESEffectShader
 
 // @f4 0x1413e9b70
 namespace ns_BSScript_SelfTraits_TESEffectShader_IsValid {
@@ -648,7 +648,7 @@ bool NiObject::BSScript_SelfTraits_TESEffectShader_IsValid()
 }   // namespace ns_BSScript_SelfTraits_TESEffectShader_IsValid
 
 // @f4 0x1413e9b80
-namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSTESEffectShaderBindings {
+namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_TESEffectShader {
 class TESEffectShader;
 class TESObjectREFR;
 
@@ -697,7 +697,7 @@ public:
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
 BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
 TESObjectREFR* BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript::Variable* variable, BSScript::IVirtualMachine& vm);
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSTESEffectShaderBindings(BSScript::Variable& baseValue, BSScript::NativeFunction1<TESEffectShader, void, TESObjectREFR*>::Callback callback, TESObjectREFR* arg1,
+bool BSScript_NativeFunction1_StubHandler_CallStub_TESEffectShader(BSScript::Variable& baseValue, BSScript::NativeFunction1<TESEffectShader, void, TESObjectREFR*>::Callback callback, TESObjectREFR* arg1,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 
 namespace BSScript {
@@ -709,17 +709,17 @@ bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVir
 {
     uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
     A1 arg1 = 0 < frame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSTESEffectShaderBindings(baseValue, callback, arg1, vm, stackID, result);
+    return BSScript_NativeFunction1_StubHandler_CallStub_TESEffectShader(baseValue, callback, arg1, vm, stackID, result);
 }
 
 template bool NativeFunction1<TESEffectShader, void, TESObjectREFR*>::MarshallAndDispatch(
     Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result, const StackFrame& frame) const;
 
 }  // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSTESEffectShaderBindings
+}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_TESEffectShader
 
 // @f4 0x1413e9c20
-namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSTESEffectShaderBindings {
+namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_TESEffectShader {
 class TESEffectShader;
 class TESObjectREFR;
 
@@ -761,7 +761,7 @@ uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::
 BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
 int32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* var);
 TESObjectREFR* BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(const BSScript::Variable* var, BSScript::IVirtualMachine& vm);
-bool BSScript_NativeFunction2_StubHandler_CallStub_BGSTESEffectShaderBindings(BSScript::Variable& baseValue, void* callback, TESObjectREFR* arg1, float arg2, BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
+bool BSScript_NativeFunction2_StubHandler_CallStub_TESEffectShader(BSScript::Variable& baseValue, void* callback, TESObjectREFR* arg1, float arg2, BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 }
 
 static inline float UnpackFloat(const BSScript::Variable* v) {
@@ -793,9 +793,9 @@ bool BSScript::NativeFunction2<TESEffectShader, void, TESObjectREFR*, float>::Ma
     uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
     TESObjectREFR* arg1 = 0 < frame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : nullptr;
     float arg2 = 1 < frame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 1, page)) : 0.0f;
-    return BSScript_NativeFunction2_StubHandler_CallStub_BGSTESEffectShaderBindings(baseValue, callback, arg1, arg2, vm, stackID, result);
+    return BSScript_NativeFunction2_StubHandler_CallStub_TESEffectShader(baseValue, callback, arg1, arg2, vm, stackID, result);
 }
-}   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSTESEffectShaderBindings
+}   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_TESEffectShader
 
 // @f4 0x1413e9d10
 namespace ns_BSScript_TypeTraits_TESEffectShader_TypeMatches {
@@ -805,12 +805,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct _1413e9d10_Mgr {
+struct Mgr {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" _1413e9d10_Mgr* BSScript_Object_pHandlePolicy;
+extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -830,11 +830,11 @@ bool __fastcall CheckSlot(void* obj) {
 // @f4 0x142ada2d0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESEffectShaderBindings {
 extern unsigned char EmptyIdentifierSC_BGSTESEffectShaderBindings[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESEffectShaderBindings()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSTESEffectShaderBindings, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSTESEffectShaderBindings, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESEffectShaderBindings
 
@@ -856,7 +856,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESEffectShaderBindings()
 
 // @f4 0x142ada310
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESEffectShaderBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESEffectShaderBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -864,7 +864,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESEffectShaderBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESEffectShaderBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESEffectShaderBindings, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESEffectShaderBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESEffectShaderBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESEffectShaderBindings
@@ -903,7 +903,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESEffectShaderBindings()
 
 // @f4 0x142ada3a0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESEffectShaderBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESEffectShaderBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -911,7 +911,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESEffectShaderBi
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESEffectShaderBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESEffectShaderBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESEffectShaderBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESEffectShaderBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESEffectShaderBindings

@@ -19,7 +19,7 @@ class BGSSoundDescriptorForm;
 class BGSKeyword;
 
 extern int TESFile_GetTESChunk(TESFile* self);
-extern bool TESFile_GetChunkData_void_u_int(TESFile* self, void* apData, unsigned int auiMaxSize);
+extern bool TESFile_GetChunkData_uint(TESFile* self, void* apData, unsigned int auiMaxSize);
 extern bool TESFile_NextChunk(TESFile* self);
 extern bool BSTArrayBase_SetAllocSize(BSTArrayBase* self, void* arFunctor, unsigned int auiAllocSize, unsigned int auiNewAllocSize, unsigned int auiElemSize);
 
@@ -30,7 +30,7 @@ extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 class TESFile {
 public:
     int GetTESChunk() { return TESFile_GetTESChunk(this); }
-    bool GetChunkData(void* apData, unsigned int auiMaxSize) { return TESFile_GetChunkData_void_u_int(this, apData, auiMaxSize); }
+    bool GetChunkData(void* apData, unsigned int auiMaxSize) { return TESFile_GetChunkData_uint(this, apData, auiMaxSize); }
     bool NextChunk() { return TESFile_NextChunk(this); }
 };
 
@@ -160,7 +160,7 @@ void CreatureSounds_InitCreatureSounds(FormIdArray* owner, TESForm* form)
 
 // @f4 0x1405a1a90
 namespace ns_CreatureSounds_Copy {
-extern "C" void BSTArray_CopyTo_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator(void* self, void* other);
+extern "C" void BSTArray_CopyTo_CREATURE_SOUND(void* self, void* other);
 
 struct Target {
     void* data;
@@ -178,7 +178,7 @@ extern "C" void CreatureSounds_Copy(Target* self, Target* other)
         self->size = 0;
     }
     if (other != nullptr) {
-        BSTArray_CopyTo_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator(other, self);
+        BSTArray_CopyTo_CREATURE_SOUND(other, self);
         self->unk18 = other->unk18;
     }
 }
@@ -271,12 +271,12 @@ void* CreatureSounds_QAwakeTag()
 }   // namespace ns_CreatureSounds_QAwakeTag
 
 // @f4 0x1405a1b50
-namespace ns_lambda_4031924e_ctor {
-void* lambda_4031924e_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_lambda_4031924e_ctor
+namespace ns_CreatureSounds_lambda_4031924e_ctor {
+void* CreatureSounds_lambda_4031924e_ctor(void** self, void* value) { *self = value; return self; }
+}   // namespace ns_CreatureSounds_lambda_4031924e_ctor
 
 // @f4 0x1405a1b60
-namespace ns_lambda_4031924e_operator_call {
+namespace ns_CreatureSounds_lambda_4031924e_operator_call {
 class TESFile;
 
 // src: RTTI
@@ -293,7 +293,7 @@ class BGSKeyword : public TESForm {
 };
 
 struct ActorValueInfo;
-ActorValueInfo* BGSAudio_GetSoundDescriptor_u_int(uint32_t formID);
+ActorValueInfo* BGSAudio_GetSoundDescriptor_uint(uint32_t formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 struct KeywordValue {
@@ -306,19 +306,19 @@ struct OwnerRef {
 };
 
 struct KeywordResolver {
-    uint32_t lambda_4031924e_operator_call(KeywordValue* entry);
+    uint32_t CreatureSounds_lambda_4031924e_operator_call(KeywordValue* entry);
 
     OwnerRef* owner;
 };
 
 // Resolves the entry's plugin form ids against the owner's file.
-uint32_t KeywordResolver::lambda_4031924e_operator_call(KeywordValue* entry) {
+uint32_t KeywordResolver::CreatureSounds_lambda_4031924e_operator_call(KeywordValue* entry) {
     uint32_t id = 0;
     TESForm* form = owner->form;
     id = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(entry->value));
     if (id && form) {
         TESForm::AddCompileIndex(id, form->GetFile(-1));
-        entry->value = BGSAudio_GetSoundDescriptor_u_int(id);
+        entry->value = BGSAudio_GetSoundDescriptor_uint(id);
     }
     form = owner->form;
     id = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(entry->keyword));
@@ -328,52 +328,52 @@ uint32_t KeywordResolver::lambda_4031924e_operator_call(KeywordValue* entry) {
     }
     return 1;
 }
-}   // namespace ns_lambda_4031924e_operator_call
+}   // namespace ns_CreatureSounds_lambda_4031924e_operator_call
 
 // @f4 0x1405a1c90
-namespace ns_lambda_babdac70_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CreatureSounds_lambda_babdac70_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_babdac70_operator_call(const uint32_t& key, void* const& item)
+bool CreatureSounds_lambda_babdac70_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_babdac70_operator_call
+}   // namespace ns_CreatureSounds_lambda_babdac70_operator_call
 
 // @f4 0x1405a1d20
-namespace ns_lambda_a9248766_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CreatureSounds_lambda_a9248766_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_a9248766_operator_call(void*, void* entry)
+bool CreatureSounds_lambda_a9248766_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_a9248766_operator_call
+}   // namespace ns_CreatureSounds_lambda_a9248766_operator_call
 
 // @f4 0x1405a1d40
-namespace ns_lambda_a9248766_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CreatureSounds_lambda_a9248766_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_a9248766_helper_func_cdecl(void* const& item)
+bool CreatureSounds_lambda_a9248766_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_a9248766_helper_func_cdecl
+}   // namespace ns_CreatureSounds_lambda_a9248766_helper_func_cdecl
 
 // @f4 0x1405a1da0
-namespace ns_BSTArray_CopyTo_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator {
+namespace ns_BSTArray_CopyTo_CREATURE_SOUND {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -463,7 +463,7 @@ public:
 
 // Copies the items of source into target, reusing target's items first and adding the rest; false when target
 // cannot be grown.
-bool BSTArray_CopyTo_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator(const Unknown_Array* source, Unknown_Array* target)
+bool BSTArray_CopyTo_CREATURE_SOUND(const Unknown_Array* source, Unknown_Array* target)
 {
     bool result = true;
     if (target->size >= source->size) {
@@ -488,7 +488,7 @@ bool BSTArray_CopyTo_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator(const Unknown
     }
     return result;
 }
-}   // namespace ns_BSTArray_CopyTo_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator
+}   // namespace ns_BSTArray_CopyTo_CREATURE_SOUND
 
 // @f4 0x1405a1f40
 namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_ForEach_lambda_4031924e {
@@ -506,7 +506,7 @@ class BGSKeyword : public TESForm {
 };
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
-void* BGSAudio_GetSoundDescriptor_u_int(uint32_t formID);
+void* BGSAudio_GetSoundDescriptor_uint(uint32_t formID);
 
 struct KeywordEntry {
     union {
@@ -542,7 +542,7 @@ uint32_t KeywordEntryArray::BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_ForEac
         id = it->formID;
         if (id && owner) {
             TESForm::AddCompileIndex(id, owner->GetFile(-1));
-            it->form = BGSAudio_GetSoundDescriptor_u_int(id);
+            it->form = BGSAudio_GetSoundDescriptor_uint(id);
         }
         owner = (*context)->owner;
         id = it->keywordID;
@@ -647,15 +647,15 @@ inline void* operator new(size_t, void* apPlace) throw() { return apPlace; }
 inline void operator delete(void*, void*) throw() {}
 
 // NVFlex::Quaternion
-struct Quaternion_14025cae0
+struct LocalQuaternion
 {
-    Quaternion_14025cae0() : q0(0), q1(0) {}
+    LocalQuaternion() : q0(0), q1(0) {}
     uint64_t q0;
     uint64_t q1;
 };
 
 // NVFlex::PinnedArrayAllocator
-struct PinnedArrayAllocator_14025cae0
+struct LocalPinnedArrayAllocator
 {
     // Allocate
     bool BSTArrayHeapAllocator_Allocate(unsigned int auiCount, unsigned int auiElemSize);
@@ -666,7 +666,7 @@ struct PinnedArrayAllocator_14025cae0
 };
 
 // BSTArray of NVFlex::Quaternion with NVFlex::PinnedArrayAllocator
-struct QuatArray : public PinnedArrayAllocator_14025cae0
+struct QuatArray : public LocalPinnedArrayAllocator
 {
     unsigned int uiSize;
 
@@ -674,14 +674,14 @@ struct QuatArray : public PinnedArrayAllocator_14025cae0
     bool BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetSize(unsigned int aiNewSize);
 };
 
-static inline void ConstructItems(Quaternion_14025cae0* apItems, unsigned int auiCount)
+static inline void ConstructItems(LocalQuaternion* apItems, unsigned int auiCount)
 {
     if (auiCount)
     {
         size_t uiLeft = auiCount;
         do
         {
-            new (apItems) Quaternion_14025cae0;
+            new (apItems) LocalQuaternion;
             ++apItems;
         } while (--uiLeft);
     }
@@ -711,20 +711,20 @@ bool QuatArray::BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetSize(unsigned i
             {
                 if (uiOldCapacity == 0)
                 {
-                    bResult = BSTArrayHeapAllocator_Allocate(aiNewSize, sizeof(Quaternion_14025cae0));
+                    bResult = BSTArrayHeapAllocator_Allocate(aiNewSize, sizeof(LocalQuaternion));
                 }
                 else
                 {
-                    bResult = BSTArrayHeapAllocator_Reallocate(aiNewSize, uiOldSize, 0, 0, sizeof(Quaternion_14025cae0));
+                    bResult = BSTArrayHeapAllocator_Reallocate(aiNewSize, uiOldSize, 0, 0, sizeof(LocalQuaternion));
                 }
                 if (bResult)
                 {
-                    ConstructItems((Quaternion_14025cae0*)pData + uiSize, aiNewSize - uiSize);
+                    ConstructItems((LocalQuaternion*)pData + uiSize, aiNewSize - uiSize);
                 }
             }
             else if (aiNewSize >= uiOldSize)
             {
-                ConstructItems((Quaternion_14025cae0*)pData + uiOldSize, aiNewSize - uiOldSize);
+                ConstructItems((LocalQuaternion*)pData + uiOldSize, aiNewSize - uiOldSize);
             }
         }
     }

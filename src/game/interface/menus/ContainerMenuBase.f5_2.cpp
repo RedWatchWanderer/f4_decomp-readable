@@ -74,7 +74,7 @@ class BGSInventoryInterface {
 public:
   const BGSInventoryItem *RequestInventoryItem(const unsigned &) const;
 };
-extern BGSInventoryInterface *BSTSingletonSDMBase_pinstanceS_49;
+extern BGSInventoryInterface *BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 struct DamageValue {
   unsigned type;
   float value;
@@ -111,9 +111,9 @@ extern float CombatFormulas_GetWeaponDisplayRange(const BGSObjectInstance &);
 extern float CombatFormulas_GetWeaponDisplayAccuracy(const BGSObjectInstance &, class Actor *);
 struct WeightCompare {};
 struct HealthCompare {};
-extern int lambda_45b371ad_operator_call(const WeightCompare *, const BGSInventoryItem *, unsigned,
+extern int ContainerMenuBase_lambda_45b371ad_operator_call(const WeightCompare *, const BGSInventoryItem *, unsigned,
                          const BGSInventoryItem *, unsigned);
-extern int lambda_6b86165f_operator_call(const HealthCompare *, const BGSInventoryItem *, unsigned,
+extern int ContainerMenuBase_lambda_6b86165f_operator_call(const HealthCompare *, const BGSInventoryItem *, unsigned,
                          const BGSInventoryItem *, unsigned);
 class ContainerMenuBase {
 public:
@@ -173,8 +173,8 @@ int ContainerMenuBase::ItemSorter::Sort(unsigned aEntry1HandleID, unsigned aEntr
                                         unsigned auiEntry1StackID, unsigned auiEntry2StackID,
                                         SORT_ON_FIELD aSortField) {
   int result = 0;
-  const BGSInventoryItem *pitemA[2] = {BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(aEntry1HandleID),
-                                       BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(aEntry2HandleID)};
+  const BGSInventoryItem *pitemA[2] = {BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(aEntry1HandleID),
+                                       BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(aEntry2HandleID)};
   TESBoundObject *pobjA[2];
   for (unsigned i = 0; i < 2; ++i)
     pobjA[i] = pitemA[i] ? pitemA[i]->pObject : 0;
@@ -249,7 +249,7 @@ int ContainerMenuBase::ItemSorter::Sort(unsigned aEntry1HandleID, unsigned aEntr
       result = CompareValues(pitemA[0], auiEntry1StackID, pitemA[1], auiEntry2StackID);
       break;
     case Weight:
-      result = lambda_45b371ad_operator_call(&WeightSorter, pitemA[0], auiEntry1StackID, pitemA[1], auiEntry2StackID);
+      result = ContainerMenuBase_lambda_45b371ad_operator_call(&WeightSorter, pitemA[0], auiEntry1StackID, pitemA[1], auiEntry2StackID);
       break;
     }
     for (unsigned i = 0; !result && i < 6; ++i) {
@@ -267,10 +267,10 @@ int ContainerMenuBase::ItemSorter::Sort(unsigned aEntry1HandleID, unsigned aEntr
         result = CompareValues(pitemA[0], auiEntry1StackID, pitemA[1], auiEntry2StackID);
         break;
       case 4:
-        result = lambda_45b371ad_operator_call(&WeightSorter, pitemA[0], auiEntry1StackID, pitemA[1], auiEntry2StackID);
+        result = ContainerMenuBase_lambda_45b371ad_operator_call(&WeightSorter, pitemA[0], auiEntry1StackID, pitemA[1], auiEntry2StackID);
         break;
       case 5:
-        result = lambda_6b86165f_operator_call(&HealthSorter, pitemA[0], auiEntry1StackID, pitemA[1], auiEntry2StackID);
+        result = ContainerMenuBase_lambda_6b86165f_operator_call(&HealthSorter, pitemA[0], auiEntry1StackID, pitemA[1], auiEntry2StackID);
         break;
       }
     }

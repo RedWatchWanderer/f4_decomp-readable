@@ -8,18 +8,18 @@ namespace ns_Scaleform_Render_ShapeDataFloatMP_ctor {
 #define SF_NOVTABLE __declspec(novtable)
 
 // Render::MeshProvider_KeySupport vftables (RefCountBase part, MeshProvider part)
+extern const void* const Scaleform_Render_MeshProvider_KeySupport_vftable_RefCountBase[];
 extern const void* const Scaleform_Render_MeshProvider_KeySupport_vftable[];
-extern const void* const Scaleform_Render_MeshProvider_KeySupport_vftable_2[];
 // Render::ShapeDataFloatMP vftables (RefCountBase part, MeshProvider part)
-extern const void* const Scaleform_Render_ShapeDataFloatMP_vftable[];
-extern const void* const Scaleform_Render_ShapeDataFloatMP_vftable_2[];
+extern const void* const Scaleform_Render_ShapeDataFloatMP_vftable_RefCountBase[];
+extern const void* const Scaleform_Render_ShapeDataFloatMP_vftable_MeshProvider[];
 // Render::ShapeDataFloat vftable
 extern const void* const Scaleform_Render_ShapeDataFloat_vftable[];
 // Render::ShapeDataFloatTempl<ArrayLH_POD<UByte> > vftable (its store is dead here)
 extern const void* const Scaleform_Render_ShapeDataFloatTempl_vftable[];
 // Render::ShapeMeshProvider vftables (RefCountBase part, MeshProvider part)
-extern const void* const Scaleform_Render_ShapeMeshProvider_vftable[];
-extern const void* const Scaleform_Render_ShapeMeshProvider_vftable_2[];
+extern const void* const Scaleform_Render_ShapeMeshProvider_vftable_RefCountBase[];
+extern const void* const Scaleform_Render_ShapeMeshProvider_vftable_MeshProvider[];
 
 namespace Scaleform
 {
@@ -191,8 +191,8 @@ namespace Scaleform
     inline RefCountBase<Render::MeshProvider_KeySupport, 71>::RefCountBase()
     {
         Render::MeshProvider_KeySupport* self = static_cast<Render::MeshProvider_KeySupport*>(this);
-        *reinterpret_cast<const void* const**>(static_cast<RefCountBase<Render::MeshProvider_KeySupport, 71>*>(self)) = Scaleform_Render_MeshProvider_KeySupport_vftable;
-        *reinterpret_cast<const void* const**>(static_cast<Render::MeshProvider*>(self)) = Scaleform_Render_MeshProvider_KeySupport_vftable_2;
+        *reinterpret_cast<const void* const**>(static_cast<RefCountBase<Render::MeshProvider_KeySupport, 71>*>(self)) = Scaleform_Render_MeshProvider_KeySupport_vftable_RefCountBase;
+        *reinterpret_cast<const void* const**>(static_cast<Render::MeshProvider*>(self)) = Scaleform_Render_MeshProvider_KeySupport_vftable;
     }
 
     namespace Render
@@ -255,7 +255,7 @@ namespace Scaleform
             ShapeDataFloatTempl<ArrayLH_POD<unsigned char, 2, ArrayDefaultPolicy> > ShapeData2;
         };
 
-        // The game's ShapeMeshProvider vftables (Scaleform_Render_ShapeMeshProvider_vftable / Scaleform_Render_ShapeMeshProvider_vftable_2) have no symbol-map
+        // The game's ShapeMeshProvider vftables (Scaleform_Render_ShapeMeshProvider_vftable_RefCountBase / Scaleform_Render_ShapeMeshProvider_vftable_MeshProvider) have no symbol-map
         // names, so the ctor stores them by hand.
         class SF_NOVTABLE ShapeMeshProvider : public MeshProvider_KeySupport
         {
@@ -265,8 +265,8 @@ namespace Scaleform
             ShapeMeshProvider(ShapeDataInterface* shape, ShapeDataInterface* shapeMorph);
             ShapeMeshProvider() : pShapeData(0)
             {
-                *reinterpret_cast<const void* const**>(static_cast<RefCountBase<MeshProvider_KeySupport, 71>*>(this)) = Scaleform_Render_ShapeMeshProvider_vftable;
-                *reinterpret_cast<const void* const**>(static_cast<MeshProvider*>(this)) = Scaleform_Render_ShapeMeshProvider_vftable_2;
+                *reinterpret_cast<const void* const**>(static_cast<RefCountBase<MeshProvider_KeySupport, 71>*>(this)) = Scaleform_Render_ShapeMeshProvider_vftable_RefCountBase;
+                *reinterpret_cast<const void* const**>(static_cast<MeshProvider*>(this)) = Scaleform_Render_ShapeMeshProvider_vftable_MeshProvider;
             }
 
         private:
@@ -300,7 +300,7 @@ namespace Scaleform
             ArrayLH_POD<unsigned char, 2, ArrayDefaultPolicy> Container;
         };
 
-        // The game's ShapeDataFloatMP vftables (Scaleform_Render_ShapeDataFloatMP_vftable / Scaleform_Render_ShapeDataFloatMP_vftable_2) have no symbol-map
+        // The game's ShapeDataFloatMP vftables (Scaleform_Render_ShapeDataFloatMP_vftable_RefCountBase / Scaleform_Render_ShapeDataFloatMP_vftable_MeshProvider) have no symbol-map
         // names, so the ctor stores them by hand.
         class SF_NOVTABLE ShapeDataFloatMP : public ShapeMeshProvider
         {
@@ -312,8 +312,8 @@ namespace Scaleform
 
         // src: PC_PDB_2019 0x1423ff900
         ShapeDataFloatMP::ShapeDataFloatMP()
-            : pData((*reinterpret_cast<const void* const**>(static_cast<RefCountBase<MeshProvider_KeySupport, 71>*>(this)) = Scaleform_Render_ShapeDataFloatMP_vftable,
-                     *reinterpret_cast<const void* const**>(static_cast<MeshProvider*>(this)) = Scaleform_Render_ShapeDataFloatMP_vftable_2, (ShapeDataFloat*)0))
+            : pData((*reinterpret_cast<const void* const**>(static_cast<RefCountBase<MeshProvider_KeySupport, 71>*>(this)) = Scaleform_Render_ShapeDataFloatMP_vftable_RefCountBase,
+                     *reinterpret_cast<const void* const**>(static_cast<MeshProvider*>(this)) = Scaleform_Render_ShapeDataFloatMP_vftable_MeshProvider, (ShapeDataFloat*)0))
         {
             pData = *new (this) ShapeDataFloat();
         }

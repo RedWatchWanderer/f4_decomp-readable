@@ -98,10 +98,10 @@ class ProcessLists {
 public:
   void SuspendReferenceTempEffects(TESObjectREFR *apReference);
 };
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern Actor *pPlayer_2;
 // The initial scene query calls the reference implementation directly.
-extern NiAVObject *TESObjectREFR_Get3D_void(const TESObjectREFR *);
+extern NiAVObject *TESObjectREFR_Get3D(const TESObjectREFR *);
 // The process tests the reset flag as a 32-bit mask.
 enum RESET_3D_FLAGS : int;
 extern bool AIProcess_Get3DUpdateFlag(const AIProcess *, RESET_3D_FLAGS);
@@ -202,9 +202,9 @@ public:
 };
 }
 
-extern BSResource::ModelDatabase *BSTSingletonSDMBase_pinstanceS_4;
+extern BSResource::ModelDatabase *BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Clearing an empty slot calls the queue insertion out of line.
-extern void BSResource_EntryQueue_Push_BGSDeferredPathHelper(BSResource::EntryQueue<BSResource::ModelEntry> *, BSResource::ModelEntry *);
+extern void BSResource_EntryQueue_Push_NiNode(BSResource::EntryQueue<BSResource::ModelEntry> *, BSResource::ModelEntry *);
 
 namespace BSResource {
 template<class T, class Database> class RHandleType {
@@ -215,15 +215,15 @@ public:
     T *old = pEntry;
     if (old) {
       pEntry = 0;
-      Database *db = BSTSingletonSDMBase_pinstanceS_4;
+      Database *db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
       if (EntryDBBaseUtil::ReleaseEntryAction(old))
-        BSResource_EntryQueue_Push_BGSDeferredPathHelper(&db->ReleaseQueue.Bucket(511), old);
+        BSResource_EntryQueue_Push_NiNode(&db->ReleaseQueue.Bucket(511), old);
     }
   }
   ~RHandleType() {
     T *old = pEntry;
     if (old) {
-      Database *db = BSTSingletonSDMBase_pinstanceS_4;
+      Database *db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
       if (EntryDBBaseUtil::ReleaseEntryAction(old))
         db->ReleaseQueue.Bucket(511).Push(old);
     }
@@ -245,9 +245,9 @@ public:
 
 // src: PC_PDB_2019 0x1405b93f0
 void TESNPC::ReplaceRefModel(TESObjectREFR *apRef) {
-  BSTSingletonSDMBase_pinstanceS_15->SuspendReferenceTempEffects(apRef);
+  BSTSingletonSDMBase_pinstanceS_ProcessLists->SuspendReferenceTempEffects(apRef);
   BipedPointer pbiped(ReferenceMethods::For(apRef).GetBiped(apRef));
-  NiAVObject *root = TESObjectREFR_Get3D_void(apRef);
+  NiAVObject *root = TESObjectREFR_Get3D(apRef);
   Actor *actor = apRef->cFormType == 65 ? static_cast<Actor *>(apRef) : 0;
   int remaining = 1;
   if (apRef == pPlayer_2)

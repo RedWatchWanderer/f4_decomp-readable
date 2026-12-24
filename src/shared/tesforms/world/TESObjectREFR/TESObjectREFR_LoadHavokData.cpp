@@ -43,7 +43,7 @@ extern const float CELL_WIDTH_FLOAT;
 
 extern float fBS2HkScaleSC_TESObjectREFR;
 extern const BSFixedString FixedStrings_strLimbNodeName;
-extern class BGSDismembermentManager* BSTSingletonSDMBase_pinstanceS_50;
+extern class BGSDismembermentManager* BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager;
 extern const BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;
 
 namespace hkMath
@@ -1020,7 +1020,7 @@ void __cdecl LoadHavokData(TESObjectREFR* apThis, BGSLoadFormBuffer* apLoadGameB
                 dismemberLimbPhysicsData.push_back(cachedDismemBodyData);
             }
 
-            BSTSingletonSDMBase_pinstanceS_50->AddFinalizeDismembermentPhysicsLoad(CreateRefHandle(apThis), dismemberLimbPhysicsData);
+            BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager->AddFinalizeDismembermentPhysicsLoad(CreateRefHandle(apThis), dismemberLimbPhysicsData);
         }
 
         if (iMismatchCount != 0)

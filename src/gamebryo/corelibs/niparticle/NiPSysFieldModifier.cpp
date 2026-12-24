@@ -80,7 +80,7 @@ inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
-void NiPoint3_LoadBinary_NiStream(NiPoint3* point, NiStream* stream);
+void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysFieldModifier
 {
 	char pad00[0x38];
@@ -191,7 +191,7 @@ public:
 class NiPSysFieldModifier
 {
 public:
-    void SaveBinary_141c80460(NiStream* stream);
+    void LocalSaveBinary(NiStream* stream);
 
     uint8_t unk00[0x30];
     void*   fieldObject;  // 0x30
@@ -205,7 +205,7 @@ public:
 void NiPSysModifier_SaveBinary(NiPSysFieldModifier* modifier, NiStream* stream); // NiPSysModifier::SaveBinary
 
 // Virtual slot 30 (SaveBinary): the base part, the field object link, then the field settings.
-void NiPSysFieldModifier::SaveBinary_141c80460(NiStream* stream)
+void NiPSysFieldModifier::LocalSaveBinary(NiStream* stream)
 {
     NiPSysModifier_SaveBinary(this, stream);
     stream->SaveLinkID(fieldObject);
@@ -218,7 +218,7 @@ void NiPSysFieldModifier::SaveBinary_141c80460(NiStream* stream)
 }   // namespace ns_NiPSysFieldModifier_SaveBinary
 
 // @f4 0x141c805c0
-namespace ns_NiPSysFieldModifier_ctor_char_NiAVObject_float_float_bool_float {
+namespace ns_NiPSysFieldModifier_ctor_char {
 struct FixedString
 {
     const char* text;
@@ -229,7 +229,7 @@ class NiPSysFieldModifier;
 
 FixedString* BSFixedString_ctor_char(FixedString* string, const char* text);
 void BSFixedString_dtor(FixedString* string);
-void NiPSysModifier_ctor_BSFixedString_u_int(NiPSysFieldModifier* modifier, const FixedString* name, uint32_t order);
+void NiPSysModifier_ctor_BSFixedString(NiPSysFieldModifier* modifier, const FixedString* name, uint32_t order);
 
 class NiPSysFieldModifier
 {
@@ -242,7 +242,7 @@ public:
     {
     }
 
-    NiPSysFieldModifier* NiPSysFieldModifier_ctor_char_NiAVObject_float_float_bool_float(const char* name, SceneObject* object, float strength,
+    NiPSysFieldModifier* NiPSysFieldModifier_ctor_char(const char* name, SceneObject* object, float strength,
                                      float falloff, bool limited, float radius);
 
 private:
@@ -259,16 +259,16 @@ private:
     float maxDistanceSquared;
 };
 
-NiPSysFieldModifier* NiPSysFieldModifier::NiPSysFieldModifier_ctor_char_NiAVObject_float_float_bool_float(
+NiPSysFieldModifier* NiPSysFieldModifier::NiPSysFieldModifier_ctor_char(
     const char* name, SceneObject* object, float strength, float falloff, bool limited, float radius)
 {
     FixedString fieldName;
-    NiPSysModifier_ctor_BSFixedString_u_int(this, BSFixedString_ctor_char(&fieldName, name), 4000);
+    NiPSysModifier_ctor_BSFixedString(this, BSFixedString_ctor_char(&fieldName, name), 4000);
     BSFixedString_dtor(&fieldName);
     this->NiPSysFieldModifier::NiPSysFieldModifier(object, strength, falloff, limited, radius);
     return this;
 }
-}   // namespace ns_NiPSysFieldModifier_ctor_char_NiAVObject_float_float_bool_float
+}   // namespace ns_NiPSysFieldModifier_ctor_char
 
 // @f4 0x141c80650
 namespace ns_NiPSysFieldModifier_ProcessClone {
@@ -277,7 +277,7 @@ namespace ns_NiPSysFieldModifier_ProcessClone {
 
 struct NiObject;
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 void NiPSysModifier_ProcessClone(NiObject* self, void* cloning);
 
 struct CloneMap {
@@ -290,7 +290,7 @@ struct CloneMap {
     bool Lookup(NiObject* k, NiObject*& v) const
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, (uint64_t)k, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)k, 0);
         Entry* result = 0;
         if (entries) {
             Entry* e = &entries[hash & (capacity - 1)];
@@ -344,7 +344,7 @@ void NiPSysFieldModifier_ProcessClone(NiPSysFieldModifier* self, NiCloningProces
 }   // namespace ns_NiPSysFieldModifier_ProcessClone
 
 // @f4 0x141c80760
-namespace ns_NiPSysFieldModifier_ctor_void {
+namespace ns_NiPSysFieldModifier_ctor {
 #pragma pack(push, 1)
 struct Object
 {
@@ -357,12 +357,12 @@ struct Object
 	unsigned __int64 u44;
 };
 #pragma pack(pop)
-void NiPSysModifier_ctor_void(Object* apThis);
+void NiPSysModifier_ctor(Object* apThis);
 extern void* NiPSysFieldModifier_vftable[];
 
-Object* NiPSysFieldModifier_ctor_void(Object* apThis)
+Object* NiPSysFieldModifier_ctor(Object* apThis)
 {
-	NiPSysModifier_ctor_void(apThis);
+	NiPSysModifier_ctor(apThis);
 	apThis->pVtable = NiPSysFieldModifier_vftable;
 	apThis->u30 = 0;
 	apThis->u38 = 0;
@@ -370,7 +370,7 @@ Object* NiPSysFieldModifier_ctor_void(Object* apThis)
 	apThis->u44 = 0;
 	return apThis;
 }
-}   // namespace ns_NiPSysFieldModifier_ctor_void
+}   // namespace ns_NiPSysFieldModifier_ctor
 
 // @f4 0x141c807a0
 namespace ns_NiPSysFieldModifier_scalar_deleting_dtor {

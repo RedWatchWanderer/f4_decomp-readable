@@ -8,7 +8,7 @@
 #include "NiPoint3.h"
 
 // @f4 0x140a2e2e0
-namespace ns_lambda_3917b636_operator_call_HUDExperienceMeter {
+namespace ns_HUDExperienceMeter_lambda_3917b636_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -22,24 +22,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_operator_call_HUDExperienceMeter(const RegistryKey* key, RegistryItem* const& item)
+bool HUDExperienceMeter_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_HUDExperienceMeter
+}   // namespace ns_HUDExperienceMeter_lambda_3917b636_operator_call
 
 // @f4 0x140a2e330
-namespace ns_lambda_4b841932_operator_call_HUDExperienceMeter {
+namespace ns_HUDExperienceMeter_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -47,31 +47,31 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_HUDExperienceMeter(void* context, ManagedObject* const& object)
+bool HUDExperienceMeter_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_HUDExperienceMeter
+}   // namespace ns_HUDExperienceMeter_lambda_4b841932_operator_call
 
 // @f4 0x140a2e510
 namespace ns_HUDExperienceMeter_dtor {
-extern "C" void* HUDExperienceMeter_vftable;
-extern "C" void* HUDExperienceMeter_vftable_2;
+extern "C" void* HUDExperienceMeter_vftable_BSGFxDisplayObject;
+extern "C" void* HUDExperienceMeter_vftable_BSTEventSink;
 extern "C" void* BSTValueEventSink_ExperienceMeterDisplayEvent_vftable;
 extern "C" void* BSTEventSink_ExperienceMeterDisplayEvent_vftable;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_153;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent;
 extern "C" void BSTEventSource_ExperienceMeterDisplayEvent_UnregisterSink(void* self, void* sink);
 extern "C" void BSGFxShaderFXTarget_dtor(void* self);
 extern "C" void HUDComponentBase_dtor(void* self);
@@ -89,10 +89,10 @@ struct Cls {
 
 extern "C" void HUDExperienceMeter_dtor(Cls* self)
 {
-    *reinterpret_cast<void**>(self) = &HUDExperienceMeter_vftable;
-    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x50) = &HUDExperienceMeter_vftable_2;
+    *reinterpret_cast<void**>(self) = &HUDExperienceMeter_vftable_BSGFxDisplayObject;
+    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x50) = &HUDExperienceMeter_vftable_BSTEventSink;
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x3b8) = &BSTValueEventSink_ExperienceMeterDisplayEvent_vftable;
-    void* rcx = BSTSingletonSDMBase_pinstanceS_153;
+    void* rcx = BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent;
     if (rcx != nullptr) {
         BSTEventSource_ExperienceMeterDisplayEvent_UnregisterSink(reinterpret_cast<uint8_t*>(rcx) + 0x10, reinterpret_cast<uint8_t*>(self) + 0x3b8);
     }
@@ -109,7 +109,7 @@ extern "C" void HUDExperienceMeter_dtor(Cls* self)
 }   // namespace ns_HUDExperienceMeter_dtor
 
 // @f4 0x140a2e8b0
-namespace ns_lambda_013b96c5_operator_call {
+namespace ns_HUDExperienceMeter_lambda_013b96c5_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -123,24 +123,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_013b96c5_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDExperienceMeter_lambda_013b96c5_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_013b96c5_operator_call
+}   // namespace ns_HUDExperienceMeter_lambda_013b96c5_operator_call
 
 // @f4 0x140a2e930
-namespace ns_lambda_69f812a3_operator_call {
+namespace ns_HUDExperienceMeter_lambda_69f812a3_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -154,49 +154,49 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_69f812a3_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDExperienceMeter_lambda_69f812a3_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_69f812a3_operator_call
+}   // namespace ns_HUDExperienceMeter_lambda_69f812a3_operator_call
 
 // @f4 0x140a2e9c0
-namespace ns_lambda_b1e2890b_operator_call {
+namespace ns_HUDExperienceMeter_lambda_b1e2890b_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_b1e2890b_operator_call(void*, void** handle)
+bool HUDExperienceMeter_lambda_b1e2890b_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_b1e2890b_operator_call
+}   // namespace ns_HUDExperienceMeter_lambda_b1e2890b_operator_call
 
 // @f4 0x140a2e9e0
-namespace ns_lambda_b1e2890b_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_HUDExperienceMeter_lambda_b1e2890b_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_b1e2890b_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+bool HUDExperienceMeter_lambda_b1e2890b_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_lambda_b1e2890b_helper_func_cdecl
+}   // namespace ns_HUDExperienceMeter_lambda_b1e2890b_helper_func_cdecl
 
 // @f4 0x140a2ea30
-namespace ns_lambda_f0d0df91_operator_call {
+namespace ns_HUDExperienceMeter_lambda_f0d0df91_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -208,27 +208,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_f0d0df91_operator_call(void* context, Entry** item)
+bool HUDExperienceMeter_lambda_f0d0df91_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_f0d0df91_operator_call
+}   // namespace ns_HUDExperienceMeter_lambda_f0d0df91_operator_call
 
 // @f4 0x140a2ea80
-namespace ns_lambda_f0d0df91_helper_func_cdecl {
+namespace ns_HUDExperienceMeter_lambda_f0d0df91_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -236,33 +236,33 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f0d0df91_helper_func_cdecl(ManagedObject* const& object)
+bool HUDExperienceMeter_lambda_f0d0df91_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_f0d0df91_helper_func_cdecl
+}   // namespace ns_HUDExperienceMeter_lambda_f0d0df91_helper_func_cdecl
 
 // @f4 0x140a2eb60
-namespace ns_Find_HUDExperienceMeter {
+namespace ns_Find_BSTValueRequestEvent_ExperienceMeterDisplayEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_HUDExperienceMeter(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_BSTValueRequestEvent_ExperienceMeterDisplayEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
 {
     int32_t index = -1;
     for (uint32_t i = start; i < array->size && index == -1; ++i) {
@@ -272,17 +272,17 @@ int32_t Find_HUDExperienceMeter(const PointerArray* array, void* const& item, ui
     }
     return index;
 }
-}   // namespace ns_Find_HUDExperienceMeter
+}   // namespace ns_Find_BSTValueRequestEvent_ExperienceMeterDisplayEvent_ArrayEqualFunctor
 
 // @f4 0x140a2ebb0
-namespace ns_Find_HUDExperienceMeter_2 {
+namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item equal to
 // item, or -1.
-int32_t Find_HUDExperienceMeter_2(const PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_ExperienceMeterDisplayEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -292,17 +292,17 @@ int32_t Find_HUDExperienceMeter_2(const PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDExperienceMeter_2
+}   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2ec00
-namespace ns_Find_HUDExperienceMeter_3 {
+namespace ns_Find_ExperienceMeterDisplayEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_HUDExperienceMeter_3(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_ExperienceMeterDisplayEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
 {
     int32_t index = -1;
     for (uint32_t i = start; i < array->size && index == -1; ++i) {
@@ -312,10 +312,10 @@ int32_t Find_HUDExperienceMeter_3(const PointerArray* array, void* const& item, 
     }
     return index;
 }
-}   // namespace ns_Find_HUDExperienceMeter_3
+}   // namespace ns_Find_ExperienceMeterDisplayEvent_ArrayEqualFunctor
 
 // @f4 0x140a2ec50
-namespace ns_Find_HUDExperienceMeter_4 {
+namespace ns_Find_BSTEventSink_ExperienceMeterDisplayEvent {
 struct PointerArray
 {
     void** entries;
@@ -323,10 +323,10 @@ struct PointerArray
     uint32_t growth;
     uint32_t count;
 
-    uint32_t Find_HUDExperienceMeter_4(void* const& key) const;
+    uint32_t Find_BSTEventSink_ExperienceMeterDisplayEvent(void* const& key) const;
 };
 
-uint32_t PointerArray::Find_HUDExperienceMeter_4(void* const& key) const
+uint32_t PointerArray::Find_BSTEventSink_ExperienceMeterDisplayEvent(void* const& key) const
 {
     uint32_t position = UINT32_MAX;
     const uint32_t length = count;
@@ -339,100 +339,100 @@ uint32_t PointerArray::Find_HUDExperienceMeter_4(void* const& key) const
     }
     return position;
 }
-}   // namespace ns_Find_HUDExperienceMeter_4
+}   // namespace ns_Find_BSTEventSink_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2eca0
-namespace ns_BSTSingletonSDM_InitSDM_HUDExperienceMeter {
+namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_HUDExperienceMeter(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_ExperienceMeterDisplayEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_54;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_154;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ExperienceMeterDisplayEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_HUDExperienceMeter(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ExperienceMeterDisplayEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_154) {
-        BSTSingletonSDMBase_pinstanceS_154 = BSTGlobalEvent_EventSource_ctor_HUDExperienceMeter(&BSTSingletonSDMOpStaticBuffer_cBuffer_54, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent = BSTGlobalEvent_EventSource_ctor_ExperienceMeterDisplayEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ExperienceMeterDisplayEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDExperienceMeter
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2ecd0
-namespace ns_BSTSingletonSDM_InitSDM_HUDExperienceMeter_2 {
+namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ExperienceMeterDisplayEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
 LazyResult* BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_53;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_153;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ExperienceMeterDisplayEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_HUDExperienceMeter_2(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ExperienceMeterDisplayEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_153) {
-        BSTSingletonSDMBase_pinstanceS_153 = BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_53, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent = BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ExperienceMeterDisplayEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDExperienceMeter_2
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2ed00
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDExperienceMeter {
+namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_HUDExperienceMeter(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_ExperienceMeterDisplayEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_54;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_154;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ExperienceMeterDisplayEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_HUDExperienceMeter(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ExperienceMeterDisplayEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_154) {
-        BSTSingletonSDMBase_pinstanceS_154 = BSTGlobalEvent_EventSource_ctor_HUDExperienceMeter(&BSTSingletonSDMOpStaticBuffer_cBuffer_54, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent = BSTGlobalEvent_EventSource_ctor_ExperienceMeterDisplayEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ExperienceMeterDisplayEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDExperienceMeter
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2ed30
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDExperienceMeter_2 {
+namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ExperienceMeterDisplayEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
 LazyResult* BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_53;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_153;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ExperienceMeterDisplayEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_HUDExperienceMeter_2(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_EventSource_ExperienceMeterDisplayEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_153) {
-        BSTSingletonSDMBase_pinstanceS_153 = BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_53, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent = BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ExperienceMeterDisplayEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDExperienceMeter_2
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2ed60
-namespace ns_IsInArray_HUDExperienceMeter {
+namespace ns_IsInArray_BSTValueRequestEvent_ExperienceMeterDisplayEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_HUDExperienceMeter(const PointerArray* array, void* const& item)
+bool IsInArray_BSTValueRequestEvent_ExperienceMeterDisplayEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -442,16 +442,16 @@ bool IsInArray_HUDExperienceMeter(const PointerArray* array, void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDExperienceMeter
+}   // namespace ns_IsInArray_BSTValueRequestEvent_ExperienceMeterDisplayEvent_ArrayEqualFunctor
 
 // @f4 0x140a2edc0
-namespace ns_IsInArray_HUDExperienceMeter_2 {
+namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_HUDExperienceMeter_2(const PointerArray* array, void* const& item)
+bool IsInArray_BSTEventSink_BSTValueRequestEvent_ExperienceMeterDisplayEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -461,11 +461,11 @@ bool IsInArray_HUDExperienceMeter_2(const PointerArray* array, void* const& item
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDExperienceMeter_2
+}   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2ee20
-namespace ns_IsInArray_HUDExperienceMeter_3 {
-// Private type for IsInArray_HUDExperienceMeter_3 (shared headers do not define it yet — Q5 debt).
+namespace ns_IsInArray_ExperienceMeterDisplayEvent_ArrayEqualFunctor {
+// Private type for IsInArray_ExperienceMeterDisplayEvent_ArrayEqualFunctor (shared headers do not define it yet — Q5 debt).
 struct PointerArray {
     void** items;              // 0x000
     char pad0008[8];
@@ -474,7 +474,7 @@ struct PointerArray {
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_HUDExperienceMeter_3(PointerArray* self, void* const* candidate)
+bool IsInArray_ExperienceMeterDisplayEvent_ArrayEqualFunctor(PointerArray* self, void* const* candidate)
 {
     int found = -1;
 
@@ -489,10 +489,10 @@ bool IsInArray_HUDExperienceMeter_3(PointerArray* self, void* const* candidate)
 
     return found != -1;
 }
-}   // namespace ns_IsInArray_HUDExperienceMeter_3
+}   // namespace ns_IsInArray_ExperienceMeterDisplayEvent_ArrayEqualFunctor
 
 // @f4 0x140a2ee80
-namespace ns_IsInArray_HUDExperienceMeter_4 {
+namespace ns_IsInArray_BSTEventSink_ExperienceMeterDisplayEvent {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -500,7 +500,7 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_HUDExperienceMeter_4(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_ExperienceMeterDisplayEvent(PointerArray* array, void** key) {
     int index = -1;
     for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -509,7 +509,7 @@ bool IsInArray_HUDExperienceMeter_4(PointerArray* array, void** key) {
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDExperienceMeter_4
+}   // namespace ns_IsInArray_BSTEventSink_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2eee0
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
@@ -525,52 +525,52 @@ struct Descriptor
     uint8_t unknown010;
 };
 
-extern Singleton* BSTSingletonSDMBase_pinstanceS_154;
-extern Descriptor* BSTSingletonSDMBase_pinstanceS_8;
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_54[];
+extern Singleton* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent;
+extern Descriptor* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ExperienceMeterDisplayEvent[];
 
-Singleton* BSTGlobalEvent_EventSource_ctor_HUDExperienceMeter(void* source, void* descriptor);
+Singleton* BSTGlobalEvent_EventSource_ctor_ExperienceMeterDisplayEvent(void* source, void* descriptor);
 void* BSTEventSource_BSTValueRequestEvent_ExperienceMeterDisplayEvent_Notify(void* object, void* context);
 
 void* BSTGlobalEvent_Notify_BSTValueRequestEvent_ExperienceMeterDisplayEvent(void* context)
 {
-    Singleton* singleton = BSTSingletonSDMBase_pinstanceS_154;
+    Singleton* singleton = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent;
     if (singleton == NULL)
     {
-        singleton = BSTGlobalEvent_EventSource_ctor_HUDExperienceMeter(BSTSingletonSDMOpStaticBuffer_cBuffer_54, &BSTSingletonSDMBase_pinstanceS_8->unknown010);
-        BSTSingletonSDMBase_pinstanceS_154 = singleton;
+        singleton = BSTGlobalEvent_EventSource_ctor_ExperienceMeterDisplayEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ExperienceMeterDisplayEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unknown010);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent = singleton;
     }
     return BSTEventSource_BSTValueRequestEvent_ExperienceMeterDisplayEvent_Notify(&singleton->unknown010, context);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2efa0
-namespace ns_BSTArray_ctor_HUDExperienceMeter {
+namespace ns_BSTArray_ctor_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_HUDExperienceMeter(Obj* self)
+Obj* BSTArray_ctor_BSTValueRequestEvent_ExperienceMeterDisplayEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_HUDExperienceMeter
+}   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2efc0
-namespace ns_BSTArray_ctor_HUDExperienceMeter_2 {
+namespace ns_BSTArray_ctor_BSTEventSink_ExperienceMeterDisplayEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_HUDExperienceMeter_2(Obj* self)
+Obj* BSTArray_ctor_BSTEventSink_ExperienceMeterDisplayEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_HUDExperienceMeter_2
+}   // namespace ns_BSTArray_ctor_BSTEventSink_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2f010
 namespace ns_BSTEventSource_BSTValueRequestEvent_ExperienceMeterDisplayEvent_ctor {
@@ -592,9 +592,9 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class BSTEventSource_140a2f010 {
+class LocalBSTEventSource {
 public:
-    BSTEventSource_140a2f010();
+    LocalBSTEventSource();
     EventSourceSpinLock lock;
     EventSinkArray sinks;
     EventSinkArray pendingRegisters;
@@ -603,7 +603,7 @@ public:
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-BSTEventSource_140a2f010::BSTEventSource_140a2f010() : notifying(false)
+LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ExperienceMeterDisplayEvent_ctor
@@ -628,9 +628,9 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class BSTEventSource_140a2f080 {
+class LocalBSTEventSource {
 public:
-    BSTEventSource_140a2f080();
+    LocalBSTEventSource();
     EventSourceSpinLock lock;
     EventSinkArray sinks;
     EventSinkArray pendingRegisters;
@@ -639,7 +639,7 @@ public:
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-BSTEventSource_140a2f080::BSTEventSource_140a2f080() : notifying(false)
+LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_ExperienceMeterDisplayEvent_ctor
@@ -683,13 +683,13 @@ public: // members
 };
 
 // the value event source and the value request source this sink registers with, created on first use
-extern char* BSTSingletonSDMBase_pinstanceS_153;
-extern char* BSTSingletonSDMBase_pinstanceS_154;
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_53[];
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_54[];
-extern char* BSTSingletonSDMBase_pinstanceS_8;
+extern char* BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent;
+extern char* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent;
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ExperienceMeterDisplayEvent[];
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ExperienceMeterDisplayEvent[];
+extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 char* BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_ctor(void* storage, void* heap);
-char* BSTGlobalEvent_EventSource_ctor_HUDExperienceMeter(void* storage, void* heap);
+char* BSTGlobalEvent_EventSource_ctor_ExperienceMeterDisplayEvent(void* storage, void* heap);
 // register the sink with the event source; queue the sink for the current value
 void BSTEventSource_ExperienceMeterDisplayEvent_RegisterSink(void* source, BSTValueEventSink_ExperienceMeterDisplayEvent* sink);
 void BSTEventSource_BSTValueRequestEvent_ExperienceMeterDisplayEvent_Notify(void* source, BSTValueEventSink_ExperienceMeterDisplayEvent** sink);
@@ -697,24 +697,24 @@ void BSTEventSource_BSTValueRequestEvent_ExperienceMeterDisplayEvent_Notify(void
 // src: RTTI: constructor of BSTValueEventSink<ExperienceMeterDisplayEvent> (registers with the value event source)
 BSTValueEventSink_ExperienceMeterDisplayEvent::BSTValueEventSink_ExperienceMeterDisplayEvent()
 {
-    char* source = BSTSingletonSDMBase_pinstanceS_153;
+    char* source = BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent;
     if (!source) {
-        source = BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_53, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_153 = source;
+        source = BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ExperienceMeterDisplayEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent = source;
     }
     BSTEventSource_ExperienceMeterDisplayEvent_RegisterSink(source + 0x10, this);
     BSTValueEventSink_ExperienceMeterDisplayEvent* self = this;
-    char* requests = BSTSingletonSDMBase_pinstanceS_154;
+    char* requests = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent;
     if (!requests) {
-        requests = BSTGlobalEvent_EventSource_ctor_HUDExperienceMeter(BSTSingletonSDMOpStaticBuffer_cBuffer_54, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_154 = requests;
+        requests = BSTGlobalEvent_EventSource_ctor_ExperienceMeterDisplayEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ExperienceMeterDisplayEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent = requests;
     }
     BSTEventSource_BSTValueRequestEvent_ExperienceMeterDisplayEvent_Notify(requests + 0x10, &self);
 }
 }   // namespace ns_BSTValueEventSink_ExperienceMeterDisplayEvent_ctor
 
 // @f4 0x140a2f490
-namespace ns_BSTArray_dtor_HUDExperienceMeter {
+namespace ns_BSTArray_dtor_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 struct BSTEventSinkBSTValueRequestEventExperienceMeterDisplayEvent;  // BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -723,11 +723,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBSTValueRequestEventExperienceMeterDisplayEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_HUDExperienceMeter();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BSTValueRequestEvent_ExperienceMeterDisplayEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBSTValueRequestEventExperienceMeterDisplayEventPtrArray::BSTArray_dtor_HUDExperienceMeter()
+void BSTEventSinkBSTValueRequestEventExperienceMeterDisplayEventPtrArray::BSTArray_dtor_BSTValueRequestEvent_ExperienceMeterDisplayEvent()
 {
     if (data) {
         Deallocate();
@@ -736,10 +736,10 @@ void BSTEventSinkBSTValueRequestEventExperienceMeterDisplayEventPtrArray::BSTArr
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_HUDExperienceMeter
+}   // namespace ns_BSTArray_dtor_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2f4d0
-namespace ns_BSTArray_dtor_HUDExperienceMeter_2 {
+namespace ns_BSTArray_dtor_BSTEventSink_ExperienceMeterDisplayEvent {
 struct BSTEventSinkExperienceMeterDisplayEvent;  // BSTEventSink<ExperienceMeterDisplayEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -748,11 +748,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<ExperienceMeterDisplayEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkExperienceMeterDisplayEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_HUDExperienceMeter_2();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BSTEventSink_ExperienceMeterDisplayEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkExperienceMeterDisplayEventPtrArray::BSTArray_dtor_HUDExperienceMeter_2()
+void BSTEventSinkExperienceMeterDisplayEventPtrArray::BSTArray_dtor_BSTEventSink_ExperienceMeterDisplayEvent()
 {
     if (data) {
         Deallocate();
@@ -761,7 +761,7 @@ void BSTEventSinkExperienceMeterDisplayEventPtrArray::BSTArray_dtor_HUDExperienc
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_HUDExperienceMeter_2
+}   // namespace ns_BSTArray_dtor_BSTEventSink_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2f540
 namespace ns_BSTEventSource_BSTValueRequestEvent_ExperienceMeterDisplayEvent_dtor {
@@ -879,7 +879,7 @@ public:
 };
 
 struct LazyResult;
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_153;  // the event's value source (declared as elsewhere in this unit)
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent;  // the event's value source (declared as elsewhere in this unit)
 
 void BSTEventSource_ExperienceMeterDisplayEvent_UnregisterSink(void* eventSource, void* sink) throw();  // removes the sink from the event source
 
@@ -900,8 +900,8 @@ template <>
 inline BSTValueEventSink<ExperienceMeterDisplayEvent>::~BSTValueEventSink()
 {
     KeptValueForget forget = { &hasValue };
-    if (BSTSingletonSDMBase_pinstanceS_153) {
-        BSTEventSource_ExperienceMeterDisplayEvent_UnregisterSink(reinterpret_cast<BSTValueEventSourceSingleton<ExperienceMeterDisplayEvent>*>(BSTSingletonSDMBase_pinstanceS_153)->eventSource, this);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent) {
+        BSTEventSource_ExperienceMeterDisplayEvent_UnregisterSink(reinterpret_cast<BSTValueEventSourceSingleton<ExperienceMeterDisplayEvent>*>(BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent)->eventSource, this);
     }
 }
 
@@ -913,39 +913,39 @@ void BSTValueEventSink_ExperienceMeterDisplayEvent_dtor(BSTValueEventSink<Experi
 }   // namespace ns_BSTValueEventSink_ExperienceMeterDisplayEvent_dtor
 
 // @f4 0x140a2f740
-namespace ns_BSTGlobalEvent_EventSource_dtor_HUDExperienceMeter {
+namespace ns_BSTGlobalEvent_EventSource_dtor_ExperienceMeterDisplayEvent {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 // The event source's singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_154;
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent;
 
-struct EventSource140a2f740 {
+struct LocalEventSource {
     const void* const* vftable;  // 00
     char pad08[8];
     char source[0x50];           // 10
 
-    void BSTGlobalEvent_EventSource_dtor_HUDExperienceMeter();
+    void BSTGlobalEvent_EventSource_dtor_ExperienceMeterDisplayEvent();
 };
 // BSTEventSource destructor.
 void BSTEventSource_BSTValueRequestEvent_ExperienceMeterDisplayEvent_dtor(void* source);
 
 // BSTGlobalEvent::EventSource<...> destructor: destroy the source, become a KillSDMEvent sink, clear the singleton.
-void EventSource140a2f740::BSTGlobalEvent_EventSource_dtor_HUDExperienceMeter()
+void LocalEventSource::BSTGlobalEvent_EventSource_dtor_ExperienceMeterDisplayEvent()
 {
     BSTEventSource_BSTValueRequestEvent_ExperienceMeterDisplayEvent_dtor(source);
     vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_154 = NULL;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent = NULL;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_dtor_HUDExperienceMeter
+}   // namespace ns_BSTGlobalEvent_EventSource_dtor_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2f770
 namespace ns_BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_dtor {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 // The event source's singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_153;
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent;
 
-struct EventSource140a2f770 {
+struct LocalEventSource {
     const void* const* vftable;  // 00
     char pad08[8];
     char source[0x50];           // 10
@@ -956,11 +956,11 @@ struct EventSource140a2f770 {
 void BSTEventSource_ExperienceMeterDisplayEvent_dtor(void* source);
 
 // BSTGlobalEvent::EventSource<...> destructor: destroy the source, become a KillSDMEvent sink, clear the singleton.
-void EventSource140a2f770::BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_dtor()
+void LocalEventSource::BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_dtor()
 {
     BSTEventSource_ExperienceMeterDisplayEvent_dtor(source);
     vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_153 = NULL;
+    BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent = NULL;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_dtor
 
@@ -1042,7 +1042,7 @@ public:
 };
 
 struct LazyResult;
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_153;  // the event's value source (declared as elsewhere in this unit)
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent;  // the event's value source (declared as elsewhere in this unit)
 
 void BSTEventSource_ExperienceMeterDisplayEvent_UnregisterSink(void* eventSource, void* sink) throw();  // removes the sink from the event source
 
@@ -1050,8 +1050,8 @@ void BSTEventSource_ExperienceMeterDisplayEvent_UnregisterSink(void* eventSource
 template <>
 inline BSTValueEventSink<ExperienceMeterDisplayEvent>::~BSTValueEventSink()
 {
-    if (BSTSingletonSDMBase_pinstanceS_153) {
-        BSTEventSource_ExperienceMeterDisplayEvent_UnregisterSink(reinterpret_cast<BSTValueEventSourceSingleton<ExperienceMeterDisplayEvent>*>(BSTSingletonSDMBase_pinstanceS_153)->eventSource, this);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent) {
+        BSTEventSource_ExperienceMeterDisplayEvent_UnregisterSink(reinterpret_cast<BSTValueEventSourceSingleton<ExperienceMeterDisplayEvent>*>(BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent)->eventSource, this);
     }
     if (hasValue) {
         hasValue = false;
@@ -1074,7 +1074,7 @@ BSTValueEventSink<ExperienceMeterDisplayEvent>* BSTValueEventSink_ExperienceMete
 }   // namespace ns_BSTValueEventSink_ExperienceMeterDisplayEvent_scalar_deleting_dtor
 
 // @f4 0x140a2f950
-namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDExperienceMeter {
+namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 
@@ -1085,25 +1085,25 @@ void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // The event source's singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_154;
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent;
 
-struct EventSource140a2f950 {
+struct LocalEventSource {
     const void* const* vftable;  // 00
     char pad08[8];
     char source[0x50];           // 10 (BSTEventSource)
 
-    EventSource140a2f950* BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDExperienceMeter(uint32_t flags);
+    LocalEventSource* BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_ExperienceMeterDisplayEvent(uint32_t flags);
 };
 // BSTEventSource destructor.
 void BSTEventSource_BSTValueRequestEvent_ExperienceMeterDisplayEvent_dtor(void* source);
 
 // src: RTTI - BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExperienceMeterDisplayEvent> >, virtual function
 // slot 0: scalar deleting destructor; clears the singleton.
-EventSource140a2f950* EventSource140a2f950::BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDExperienceMeter(uint32_t flags)
+LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_ExperienceMeterDisplayEvent(uint32_t flags)
 {
     BSTEventSource_BSTValueRequestEvent_ExperienceMeterDisplayEvent_dtor(source);
     vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_154 = NULL;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent = NULL;
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1114,11 +1114,11 @@ EventSource140a2f950* EventSource140a2f950::BSTGlobalEvent_EventSource_scalar_de
     }
     return this;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDExperienceMeter
+}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2f9c0
-namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDExperienceMeter_2 {
-extern void* BSTSingletonSDMBase_pinstanceS_153;
+namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_ExperienceMeterDisplayEvent {
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent;
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
@@ -1135,11 +1135,11 @@ struct EventSinkObject {
 
 // Deleting destructor: tears down the registration, clears the global
 // instance pointer and frees the object when bit 0 of flags is set.
-void* BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDExperienceMeter_2(EventSinkObject* object, uint32_t flags)
+void* BSTGlobalEvent_EventSource_scalar_deleting_dtor_ExperienceMeterDisplayEvent(EventSinkObject* object, uint32_t flags)
 {
     BSTEventSource_ExperienceMeterDisplayEvent_dtor(&object->registration);
     object->vtable = &BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_153 = 0;
+    BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent = 0;
     if ((flags & 1) != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1148,7 +1148,7 @@ void* BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDExperienceMeter_2(Event
     }
     return object;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDExperienceMeter_2
+}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2fa30
 namespace ns_HUDExperienceMeter_scalar_deleting_dtor {
@@ -1174,7 +1174,7 @@ void* PooledObject_DeletingDestructor(void* object, unsigned int flags)
 }   // namespace ns_HUDExperienceMeter_scalar_deleting_dtor
 
 // @f4 0x140a2fa90
-namespace ns_BSTArray_Add_HUDExperienceMeter {
+namespace ns_BSTArray_Add_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -1182,7 +1182,7 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_HUDExperienceMeter(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_BSTValueRequestEvent_ExperienceMeterDisplayEvent(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
@@ -1194,7 +1194,7 @@ uint32_t BSTArray_Add_HUDExperienceMeter(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_HUDExperienceMeter
+}   // namespace ns_BSTArray_Add_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2faf0
 namespace ns_BSTArray_Add_BSTEventSink_ExperienceMeterDisplayEvent {
@@ -1220,7 +1220,7 @@ uint32_t BSTArray_Add_BSTEventSink_ExperienceMeterDisplayEvent(PointerArray* arr
 }   // namespace ns_BSTArray_Add_BSTEventSink_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2fb50
-namespace ns_BSTArray_AddUninitialized_HUDExperienceMeter {
+namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 struct BSTEventSinkBSTValueRequestEventExperienceMeterDisplayEvent;  // BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>>*, BSTArrayHeapAllocator>
@@ -1235,10 +1235,10 @@ uint32_t BSTEventSinkBSTValueRequestEventExperienceMeterDisplayEventPtrArray::Ad
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSTValueRequestEventExperienceMeterDisplayEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDExperienceMeter
+}   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2fb90
-namespace ns_BSTArray_AddUninitialized_HUDExperienceMeter_2 {
+namespace ns_BSTArray_AddUninitialized_BSTEventSink_ExperienceMeterDisplayEvent {
 struct BSTEventSinkExperienceMeterDisplayEvent;  // BSTEventSink<ExperienceMeterDisplayEvent>
 
 // BSTArray<BSTEventSink<ExperienceMeterDisplayEvent>*, BSTArrayHeapAllocator>
@@ -1253,10 +1253,10 @@ uint32_t BSTEventSinkExperienceMeterDisplayEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkExperienceMeterDisplayEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDExperienceMeter_2
+}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2fbd0
-namespace ns_BSTArray_Clear_HUDExperienceMeter {
+namespace ns_BSTArray_Clear_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 struct BSTEventSinkBSTValueRequestEventExperienceMeterDisplayEvent;  // BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>>*, BSTArrayHeapAllocator>
@@ -1274,10 +1274,10 @@ void BSTEventSinkBSTValueRequestEventExperienceMeterDisplayEventPtrArray::Clear(
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDExperienceMeter
+}   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2fc00
-namespace ns_BSTArray_Clear_HUDExperienceMeter_2 {
+namespace ns_BSTArray_Clear_BSTEventSink_ExperienceMeterDisplayEvent {
 struct BSTEventSinkExperienceMeterDisplayEvent;  // BSTEventSink<ExperienceMeterDisplayEvent>
 
 // BSTArray<BSTEventSink<ExperienceMeterDisplayEvent>*, BSTArrayHeapAllocator>
@@ -1295,17 +1295,17 @@ void BSTEventSinkExperienceMeterDisplayEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDExperienceMeter_2
+}   // namespace ns_BSTArray_Clear_BSTEventSink_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2fd60
-namespace ns_BSTSingletonSDM_KillSDM_HUDExperienceMeter {
+namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExperienceMeterDisplayEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventExperienceMeterDisplayEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventExperienceMeterDisplayEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventExperienceMeterDisplayEvent* BSTSingletonSDMBase_pinstanceS_154_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventExperienceMeterDisplayEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExperienceMeterDisplayEvent>>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventExperienceMeterDisplayEventSingleton {
@@ -1316,22 +1316,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventExperienceMeterDisplayEvent
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventExperienceMeterDisplayEventSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_154_global) {
-        BSTSingletonSDMBase_pinstanceS_154_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventExperienceMeterDisplayEvent();
-        BSTSingletonSDMBase_pinstanceS_154_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventExperienceMeterDisplayEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDExperienceMeter
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2fd90
-namespace ns_BSTSingletonSDM_KillSDM_HUDExperienceMeter_2 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ExperienceMeterDisplayEvent {
 // BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceExperienceMeterDisplayEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceExperienceMeterDisplayEvent();
 };
 
-extern BSTGlobalEvent_EventSourceExperienceMeterDisplayEvent* BSTSingletonSDMBase_pinstanceS_153_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceExperienceMeterDisplayEvent* BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceExperienceMeterDisplayEventSingleton {
@@ -1342,22 +1342,22 @@ struct BSTGlobalEvent_EventSourceExperienceMeterDisplayEventSingleton {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceExperienceMeterDisplayEventSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_153_global) {
-        BSTSingletonSDMBase_pinstanceS_153_global->~BSTGlobalEvent_EventSourceExperienceMeterDisplayEvent();
-        BSTSingletonSDMBase_pinstanceS_153_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent_global->~BSTGlobalEvent_EventSourceExperienceMeterDisplayEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDExperienceMeter_2
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2fdc0
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDExperienceMeter {
+namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExperienceMeterDisplayEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventExperienceMeterDisplayEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventExperienceMeterDisplayEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventExperienceMeterDisplayEvent* BSTSingletonSDMBase_pinstanceS_154_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventExperienceMeterDisplayEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExperienceMeterDisplayEvent>>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExperienceMeterDisplayEvent>>>>>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventExperienceMeterDisplayEventSDMBase {
@@ -1368,22 +1368,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventExperienceMeterDisplayEvent
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventExperienceMeterDisplayEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_154_global) {
-        BSTSingletonSDMBase_pinstanceS_154_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventExperienceMeterDisplayEvent();
-        BSTSingletonSDMBase_pinstanceS_154_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventExperienceMeterDisplayEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDExperienceMeter
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2fdf0
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDExperienceMeter_2 {
+namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ExperienceMeterDisplayEvent {
 // BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceExperienceMeterDisplayEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceExperienceMeterDisplayEvent();
 };
 
-extern BSTGlobalEvent_EventSourceExperienceMeterDisplayEvent* BSTSingletonSDMBase_pinstanceS_153_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceExperienceMeterDisplayEvent* BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent>>>>
 struct BSTGlobalEvent_EventSourceExperienceMeterDisplayEventSDMBase {
@@ -1394,15 +1394,15 @@ struct BSTGlobalEvent_EventSourceExperienceMeterDisplayEventSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceExperienceMeterDisplayEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_153_global) {
-        BSTSingletonSDMBase_pinstanceS_153_global->~BSTGlobalEvent_EventSourceExperienceMeterDisplayEvent();
-        BSTSingletonSDMBase_pinstanceS_153_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent_global->~BSTGlobalEvent_EventSourceExperienceMeterDisplayEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDExperienceMeter_2
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2fe20
-namespace ns_BSTArray_MoveItems_HUDExperienceMeter {
+namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 struct BSTEventSinkBSTValueRequestEventExperienceMeterDisplayEvent;  // BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>>*, BSTArrayHeapAllocator>
@@ -1415,10 +1415,10 @@ void BSTEventSinkBSTValueRequestEventExperienceMeterDisplayEventPtrArray::MoveIt
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventExperienceMeterDisplayEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDExperienceMeter
+}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2fe50
-namespace ns_BSTArray_MoveItems_HUDExperienceMeter_2 {
+namespace ns_BSTArray_MoveItems_BSTEventSink_ExperienceMeterDisplayEvent {
 struct BSTEventSinkExperienceMeterDisplayEvent;  // BSTEventSink<ExperienceMeterDisplayEvent>
 
 // BSTArray<BSTEventSink<ExperienceMeterDisplayEvent>*, BSTArrayHeapAllocator>
@@ -1431,7 +1431,7 @@ void BSTEventSinkExperienceMeterDisplayEventPtrArray::MoveItems(uint32_t destInd
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkExperienceMeterDisplayEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDExperienceMeter_2
+}   // namespace ns_BSTArray_MoveItems_BSTEventSink_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2fe80
 namespace ns_BSTEventSource_BSTValueRequestEvent_ExperienceMeterDisplayEvent_Notify {
@@ -1681,24 +1681,24 @@ int BSTValueEventSink_ExperienceMeterDisplayEvent_ProcessEvent()
 }   // namespace ns_BSTValueEventSink_ExperienceMeterDisplayEvent_ProcessEvent
 
 // @f4 0x140a30250
-namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDExperienceMeter {
+namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ExperienceMeterDisplayEvent {
 class SharedObjectForShutdown {
 public:
     virtual void Destroy(bool releaseStorage);
 };
-extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_154;
+extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent;
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(void* target, void* source);
 
 // src: REASONED; Runs the callback and releases the static object.
-int BSTGlobalEvent_EventSource_ProcessEvent_HUDExperienceMeter(void* source, void*, void* target) {
+int BSTGlobalEvent_EventSource_ProcessEvent_ExperienceMeterDisplayEvent(void* source, void*, void* target) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(target, source);
-    if (BSTSingletonSDMBase_pinstanceS_154) {
-        BSTSingletonSDMBase_pinstanceS_154->Destroy(false);
-        BSTSingletonSDMBase_pinstanceS_154 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent->Destroy(false);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent = nullptr;
     }
     return 0;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDExperienceMeter
+}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ExperienceMeterDisplayEvent
 
 // @f4 0x140a30290
 namespace ns_BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_ProcessEvent {
@@ -1744,7 +1744,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent >* BSTSingletonSDMBase_pinstanceS_153;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -1752,9 +1752,9 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent >::
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_153) {
-        BSTSingletonSDMBase_pinstanceS_153->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_153 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
@@ -1851,8 +1851,8 @@ void BSTEventSource_ExperienceMeterDisplayEvent_RegisterSink(EventSinkLists* sou
 }   // namespace ns_BSTEventSource_ExperienceMeterDisplayEvent_RegisterSink
 
 // @f4 0x140a305b0
-namespace ns_BSTArray_RemoveFast_HUDExperienceMeter {
-void BSTArray_RemoveFast_HUDExperienceMeter(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
+void BSTArray_RemoveFast_BSTValueRequestEvent_ExperienceMeterDisplayEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -1865,11 +1865,11 @@ void BSTArray_RemoveFast_HUDExperienceMeter(void* storage, uint32_t first, uint3
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDExperienceMeter
+}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
 // @f4 0x140a30610
-namespace ns_BSTArray_RemoveFast_HUDExperienceMeter_2 {
-void BSTArray_RemoveFast_HUDExperienceMeter_2(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTEventSink_ExperienceMeterDisplayEvent {
+void BSTArray_RemoveFast_BSTEventSink_ExperienceMeterDisplayEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -1882,13 +1882,13 @@ void BSTArray_RemoveFast_HUDExperienceMeter_2(void* storage, uint32_t first, uin
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDExperienceMeter_2
+}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_ExperienceMeterDisplayEvent
 
 // @f4 0x140a306a0
 namespace ns_BSTEventSource_ExperienceMeterDisplayEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDExperienceMeter_2(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTEventSink_ExperienceMeterDisplayEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -1979,7 +1979,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDExperienceMeter_2(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_ExperienceMeterDisplayEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -2018,11 +2018,11 @@ void init_DEG_1_HUDExperienceMeter()
 // @f4 0x142a79e20
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDExperienceMeter {
 extern unsigned char EmptyIdentifierSC_HUDExperienceMeter[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_HUDExperienceMeter()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_HUDExperienceMeter, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDExperienceMeter, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDExperienceMeter
 

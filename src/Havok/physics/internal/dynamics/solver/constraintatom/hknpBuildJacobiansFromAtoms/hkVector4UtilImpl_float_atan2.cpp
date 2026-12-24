@@ -89,7 +89,7 @@ static __forceinline __m128 unitQuadAtan2(const __m128& y, const __m128& x)
 	}
 
 // src: PC_PDB_2019 0x1419dda60
-void hkVector4UtilImpl_float_atan2_hkVector4f_hkVector4f_hkVector4f(hkVector4fParameter y, hkVector4fParameter x, hkVector4f& result)
+void hkVector4UtilImpl_float_atan2_hknpBuildJacobiansFromAtoms(hkVector4fParameter y, hkVector4fParameter x, hkVector4f& result)
 {
     result.m_quad = unitQuadAtan2(y.m_quad, x.m_quad);
 }

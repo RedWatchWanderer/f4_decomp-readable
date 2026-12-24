@@ -36,7 +36,7 @@ extern char MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern bool TaskQueueInterface_bActive;
 extern unsigned long TaskQueueInterface_ThreadID;
-extern BSSpinLock ActiveQueueLock_2;
+extern BSSpinLock ActiveQueueLock;
 
 struct BSPackedTask {
     uint32_t type;
@@ -80,9 +80,9 @@ void TaskQueueInterface::QueueHitData(TESObjectREFR* target, const HitData& hit)
     if (TaskQueueInterface_bActive) {
         unsigned long mainThread = TaskQueueInterface_ThreadID;
         if (mainThread != GetCurrentThreadId()) {
-            ActiveQueueLock_2.Lock();
+            ActiveQueueLock.Lock();
             bool ok = m_queue->Enqueue(task);
-            ActiveQueueLock_2.Unlock();
+            ActiveQueueLock.Unlock();
             if (ok) {
                 return;
             }

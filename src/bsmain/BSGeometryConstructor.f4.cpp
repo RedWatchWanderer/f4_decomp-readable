@@ -12,7 +12,7 @@ public:
     float x, y, z;
     NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
 };
-extern const NiPoint3 NiPoint3_ZERO_2; // NiPoint3::ZERO
+extern const NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO
 class NiColorA;
 class NiMatrix3;
 
@@ -44,12 +44,12 @@ public:
 void BSGeometryConstructor::AddOrientedWireBox(const NiPoint3& arLeftVertex, const NiPoint3& arRightVertex, float afDepth, float afHeight, const NiColorA& arColor, const NiMatrix3& arOrientation)
 {
     BSOrientedBoxConstructor orientedBoxConstructor(arLeftVertex, arRightVertex, afDepth, afHeight);
-    AddWireShape(orientedBoxConstructor, NiPoint3_ZERO_2, arColor, arOrientation);
+    AddWireShape(orientedBoxConstructor, NiPoint3_ZERO, arColor, arOrientation);
 }
 }   // namespace ns_BSGeometryConstructor_AddOrientedWireBox
 
 // @f4 0x141ce2c00
-namespace ns_BSGeometryConstructor_AddWireArrow_NiPoint3_NiPoint3_float_NiColorA_NiMatrix3 {
+namespace ns_BSGeometryConstructor_AddWireArrow {
 // src: PC_PDB_2019 0x141ce2c00
 
 class NiPoint3 {
@@ -95,10 +95,10 @@ void BSGeometryConstructor::AddWireArrow(const NiPoint3& arStart, const NiPoint3
     BSArrowConstructor kArrow(afSize, arEnd - arStart);
     AddWireShape(kArrow, arStart, arColor, arOrientation);
 }
-}   // namespace ns_BSGeometryConstructor_AddWireArrow_NiPoint3_NiPoint3_float_NiColorA_NiMatrix3
+}   // namespace ns_BSGeometryConstructor_AddWireArrow
 
 // @f4 0x141ce2e00
-namespace ns_BSGeometryConstructor_AddDisk_float_NiPoint3_NiColorA_NiMatrix3 {
+namespace ns_BSGeometryConstructor_AddDisk {
 class NiPoint3;
 class NiColorA;
 class NiMatrix3;
@@ -136,7 +136,7 @@ void BSGeometryConstructor::AddDisk(float afRadius, const NiPoint3& arCenter, co
     BSDiskConstructor kDisk(afRadius);
     AddShape(kDisk, arCenter, arColor, arOrientation);
 }
-}   // namespace ns_BSGeometryConstructor_AddDisk_float_NiPoint3_NiColorA_NiMatrix3
+}   // namespace ns_BSGeometryConstructor_AddDisk
 
 // @f4 0x141ce2ee0
 namespace ns_BSGeometryConstructor_AddShape {

@@ -8,11 +8,11 @@
 
 // @f4 0x141ddfb20
 namespace ns_hkbAttachmentModifier_staticClass {
-extern unsigned char hkbAttachmentModifierClass_2[];
+extern unsigned char hkbAttachmentModifierClass[];
 
 void* hkbAttachmentModifier_staticClass()
 {
-    return hkbAttachmentModifierClass_2;
+    return hkbAttachmentModifierClass;
 }
 }   // namespace ns_hkbAttachmentModifier_staticClass
 
@@ -74,11 +74,11 @@ void* getVtablehkbAttachmentModifier()
 namespace ns_init_hkbAttachmentModifierClass {
 // dynamic initializer for 'hkbAttachmentModifierClass'  // src: PDB 1.10.155
 
-extern const char string_1578[];        // "hkbAttachmentModifier"
+extern const char str_hkbAttachmentModifier[];        // "hkbAttachmentModifier"
 extern const unsigned char hkbAttachmentModifier_Members[];
 extern const unsigned char hkbAttachmentModifier_Default[];
-extern unsigned char hkbModifierClass_2[];
-extern unsigned char hkbAttachmentModifierClass_2[];
+extern unsigned char hkbModifierClass[];
+extern unsigned char hkbAttachmentModifierClass[];
 
 // hkClass constructor, 14-argument form.
 extern void* hkClass_ctor(void* object, const char* className,
@@ -93,9 +93,9 @@ extern void* hkClass_ctor(void* object, const char* className,
 void* init_hkbAttachmentModifierClass()
 {
     return hkClass_ctor(
-        hkbAttachmentModifierClass_2,   // object being constructed
-        string_1578,   // class name
-        hkbModifierClass_2,   // parent class (hkbModifierClass)
+        hkbAttachmentModifierClass,   // object being constructed
+        str_hkbAttachmentModifier,   // class name
+        hkbModifierClass,   // parent class (hkbModifierClass)
         208,             // object size in bytes
         nullptr,         // implemented interfaces
         0,               // number of implemented interfaces
@@ -118,13 +118,13 @@ extern void* hkbAttachmentModifierTypeInfo_m_finishLoadedObjectFunction;
 extern void* hkbAttachmentModifierTypeInfo_m_cleanupLoadedObjectFunction;
 extern void* hkbAttachmentModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbAttachmentModifierTypeInfo_m_size;
-void* getVtablehkbAttachmentModifier_hkbAttachmentModifierReflection();
+void* getVtablehkbAttachmentModifier();
 void finishLoadedObjecthkbAttachmentModifier(void* apObject);
 void cleanupLoadedObjecthkbAttachmentModifier(void* apObject);
 
 void init_hkbAttachmentModifierTypeInfo()
 {
-	void* pType = getVtablehkbAttachmentModifier_hkbAttachmentModifierReflection();
+	void* pType = getVtablehkbAttachmentModifier();
 	hkbAttachmentModifierTypeInfo = "hkbAttachmentModifier";
 	hkbAttachmentModifierTypeInfo_m_scopedName = "!hkbAttachmentModifier";
 	hkbAttachmentModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbAttachmentModifier;

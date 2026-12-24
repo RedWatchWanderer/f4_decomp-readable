@@ -12,7 +12,7 @@ class ConsoleLog {
 public:
     void PrintLine(const char* apFormat, ...);
 };
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 template <class T>
 class NiPointer {
@@ -113,6 +113,6 @@ bool Script::IsTorchOutConditionFunction(ConditionCheckParams& arData, void* apP
         }
     }
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("IsTorchOut >> %0.2f", afReturnValue);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsTorchOut >> %0.2f", afReturnValue);
     return true;
 }

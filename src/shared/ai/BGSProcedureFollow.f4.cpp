@@ -273,7 +273,7 @@ public:
     bool bSuccessCompletesPackage;
 };
 
-void* BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(const void* apParamArray, uint32_t auiIndex, TESPackage* apPackage);
+void* BGSProcedureBase_ParameterArray_GetParam_2(const void* apParamArray, uint32_t auiIndex, TESPackage* apPackage);
 
 class BGSProcedureFollow {
 public:
@@ -288,7 +288,7 @@ void BGSProcedureFollow::InitExecState(BGSProcessContext& arContext) const {
     BGSProcedureFollowExecState& rExecState = static_cast<BGSProcedureFollowExecState&>(arContext.rExecState);
     Actor* pActor = arContext.rParams.pActor;
 
-    IPackageData* pRawTarget = static_cast<IPackageData*>(BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(paramsData, 0, arContext.GetPackage()));
+    IPackageData* pRawTarget = static_cast<IPackageData*>(BGSProcedureBase_ParameterArray_GetParam_2(paramsData, 0, arContext.GetPackage()));
     BGSProcedureDataTarget* pTarget = static_cast<BGSProcedureDataTarget*>(pRawTarget);
     if (pTarget) {
         BGSProcedureTargetContext targContext;
@@ -316,10 +316,10 @@ void BGSProcedureFollow::InitExecState(BGSProcessContext& arContext) const {
             AIProcess_SetFollowTarget(pActor->pCurrentProcess, htarget);
         }
 
-        BGSProcedureDataBool* pBool3 = static_cast<BGSProcedureDataBool*>(BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(paramsData, 3, arContext.GetPackage()));
+        BGSProcedureDataBool* pBool3 = static_cast<BGSProcedureDataBool*>(BGSProcedureBase_ParameterArray_GetParam_2(paramsData, 3, arContext.GetPackage()));
         rExecState.bFlag69 = pBool3 ? pBool3->bValue : false;
 
-        BGSProcedureDataBool* pBool5 = static_cast<BGSProcedureDataBool*>(BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(paramsData, 5, arContext.GetPackage()));
+        BGSProcedureDataBool* pBool5 = static_cast<BGSProcedureDataBool*>(BGSProcedureBase_ParameterArray_GetParam_2(paramsData, 5, arContext.GetPackage()));
         rExecState.bFlag68 = pBool5 ? pBool5->bValue : false;
     } else {
         arContext.SetNodeFailed();
@@ -661,13 +661,13 @@ public:
     unsigned capacity;
     unsigned size;
     bool bPointerMode;
-    IPackageData *BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(unsigned, BGSPackageDataList &) const;
+    IPackageData *BGSProcedureBase_ParameterArray_GetParam_2(unsigned, BGSPackageDataList &) const;
   };
   virtual ~BGSProcedureBase();
   ParameterArray Parameters;
   IPackageDataAIWorldLocationHandle *AllocateLocation(BGSProcessContext &, unsigned, const IAIWorldLocation *&) const;
   bool GetBool(const BGSProcessContext &context, unsigned index) const {
-    IPackageData *pParam = Parameters.BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(index, context.Data());
+    IPackageData *pParam = Parameters.BGSProcedureBase_ParameterArray_GetParam_2(index, context.Data());
     return pParam ? pParam->Boolean() : false;
   }
 };
@@ -683,7 +683,7 @@ public:
 void BGSProcedureFollowTo::InitExecState(BGSProcessContext &arContext) const {
   BGSProcedureFollowToExecState *pState = arContext.state;
   Actor &actor = *arContext.package->actor;
-  TargetData *pTarget = static_cast<TargetData *>(Parameters.BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(0, arContext.Data()));
+  TargetData *pTarget = static_cast<TargetData *>(Parameters.BGSProcedureBase_ParameterArray_GetParam_2(0, arContext.Data()));
   if (pTarget) {
     TargetContext targContext(actor, arContext.package->package);
     ObjectHandle htarget = pTarget->GetTarget(targContext);

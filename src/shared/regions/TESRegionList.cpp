@@ -341,7 +341,7 @@ void TESRegionList_Clear(TESRegionList* regionList)
 }   // namespace ns_TESRegionList_Clear
 
 // @f4 0x1402926b0
-namespace ns_TESRegionList_Find_u_int {
+namespace ns_TESRegionList_Find_uint {
 struct Item {
     uint8_t unk00[0x14];
     uint32_t id;
@@ -359,7 +359,7 @@ struct Owner {
 };
 
 // The item with the id in the owner's list, or nothing.
-Item* TESRegionList_Find_u_int(Owner* owner, uint32_t id)
+Item* TESRegionList_Find_uint(Owner* owner, uint32_t id)
 {
     if (!owner)
         return nullptr;
@@ -370,22 +370,22 @@ Item* TESRegionList_Find_u_int(Owner* owner, uint32_t id)
     }
     return nullptr;
 }
-}   // namespace ns_TESRegionList_Find_u_int
+}   // namespace ns_TESRegionList_Find_uint
 
 // @f4 0x1402926e0
-namespace ns_TESRegionList_Find_BSStringT_char_1_DynamicMemoryManagementPol {
-extern char string_2[];
+namespace ns_TESRegionList_Find_BSStringT {
+extern char str_empty[];
 extern "C" void* TESRegionList_Find_char(void* self, const char* s);
 
-void* TESRegionList_Find_BSStringT_char_1_DynamicMemoryManagementPol(void* self, const char** p)
+void* TESRegionList_Find_BSStringT(void* self, const char** p)
 {
     if (!p)
         return nullptr;
     const char* r = *p;
-    const char* s = r ? r : string_2;
+    const char* s = r ? r : str_empty;
     return TESRegionList_Find_char(self, s);
 }
-}   // namespace ns_TESRegionList_Find_BSStringT_char_1_DynamicMemoryManagementPol
+}   // namespace ns_TESRegionList_Find_BSStringT
 
 // @f4 0x140292710
 namespace ns_TESRegionList_Find_char {
@@ -505,7 +505,7 @@ uint8_t TESRegionList_HasData(int64_t argument1,uint32_t argument2,char argument
 }   // namespace ns_TESRegionList_HasData
 
 // @f4 0x140292850
-namespace ns_TESRegionList_GetDerivedData_REGION_DATA_ID_NiPoint2_TESWorldSpace {
+namespace ns_TESRegionList_GetDerivedData_NiPoint2 {
 struct Local18;
 struct Arg2;
 
@@ -521,23 +521,23 @@ struct Arg2
 	float f4;
 };
 
-void TESRegionPoint_ctor_void(void*);
-void TESRegionList_GetDerivedData_REGION_DATA_ID_TESRegionPoint_TESWorldSpace(unsigned __int64, unsigned int, void*, unsigned __int64);
+void TESRegionPoint_ctor(void*);
+void TESRegionList_GetDerivedData_TESRegionPoint(unsigned __int64, unsigned int, void*, unsigned __int64);
 
-void TESRegionList_GetDerivedData_REGION_DATA_ID_NiPoint2_TESWorldSpace(unsigned __int64 auiArg0, unsigned int auiArg1, Arg2* apArg2, unsigned __int64 auiArg3)
+void TESRegionList_GetDerivedData_NiPoint2(unsigned __int64 auiArg0, unsigned int auiArg1, Arg2* apArg2, unsigned __int64 auiArg3)
 {
 	Local18 kLocal18;
-	TESRegionPoint_ctor_void(&kLocal18);
+	TESRegionPoint_ctor(&kLocal18);
 	float v0 = apArg2->f0;
 	float v1 = apArg2->f4;
 	kLocal18.f0 = v0;
 	kLocal18.f4 = v1;
-	TESRegionList_GetDerivedData_REGION_DATA_ID_TESRegionPoint_TESWorldSpace(auiArg0, (unsigned int)auiArg1, &kLocal18, auiArg3);
+	TESRegionList_GetDerivedData_TESRegionPoint(auiArg0, (unsigned int)auiArg1, &kLocal18, auiArg3);
 }
-}   // namespace ns_TESRegionList_GetDerivedData_REGION_DATA_ID_NiPoint2_TESWorldSpace
+}   // namespace ns_TESRegionList_GetDerivedData_NiPoint2
 
 // @f4 0x1402928c0
-namespace ns_TESRegionList_GetDerivedData_REGION_DATA_ID_NiPoint3_TESWorldSpace {
+namespace ns_TESRegionList_GetDerivedData_NiPoint3 {
 struct Local18;
 struct Arg2;
 
@@ -553,23 +553,23 @@ struct Arg2
 	float f4;
 };
 
-void TESRegionPoint_ctor_void(void*);
-void TESRegionList_GetDerivedData_REGION_DATA_ID_TESRegionPoint_TESWorldSpace(unsigned __int64, unsigned int, void*, unsigned __int64);
+void TESRegionPoint_ctor(void*);
+void TESRegionList_GetDerivedData_TESRegionPoint(unsigned __int64, unsigned int, void*, unsigned __int64);
 
-void TESRegionList_GetDerivedData_REGION_DATA_ID_NiPoint3_TESWorldSpace(unsigned __int64 auiArg0, unsigned int auiArg1, Arg2* apArg2, unsigned __int64 auiArg3)
+void TESRegionList_GetDerivedData_NiPoint3(unsigned __int64 auiArg0, unsigned int auiArg1, Arg2* apArg2, unsigned __int64 auiArg3)
 {
 	Local18 kLocal18;
-	TESRegionPoint_ctor_void(&kLocal18);
+	TESRegionPoint_ctor(&kLocal18);
 	float v0 = apArg2->f0;
 	float v1 = apArg2->f4;
 	kLocal18.f0 = v0;
 	kLocal18.f4 = v1;
-	TESRegionList_GetDerivedData_REGION_DATA_ID_TESRegionPoint_TESWorldSpace(auiArg0, (unsigned int)auiArg1, &kLocal18, auiArg3);
+	TESRegionList_GetDerivedData_TESRegionPoint(auiArg0, (unsigned int)auiArg1, &kLocal18, auiArg3);
 }
-}   // namespace ns_TESRegionList_GetDerivedData_REGION_DATA_ID_NiPoint3_TESWorldSpace
+}   // namespace ns_TESRegionList_GetDerivedData_NiPoint3
 
 // @f4 0x140292930
-namespace ns_TESRegionList_GetDerivedData_REGION_DATA_ID_TESRegionPoint_TESWorldSpace {
+namespace ns_TESRegionList_GetDerivedData_TESRegionPoint {
 class TESRegionPoint;
 class TESRegionPointList;
 class TESWorldSpace;
@@ -775,48 +775,48 @@ TESRegionData* TESRegionList::GetDerivedData(REGION_DATA_ID aeFind, TESRegionPoi
     }
     return result;
 }
-}   // namespace ns_TESRegionList_GetDerivedData_REGION_DATA_ID_TESRegionPoint_TESWorldSpace
+}   // namespace ns_TESRegionList_GetDerivedData_TESRegionPoint
 
 // @f4 0x140292dd0
-namespace ns_lambda_f10ab772_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESRegionList_lambda_f10ab772_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_f10ab772_operator_call(const uint32_t& key, void* const& item)
+bool TESRegionList_lambda_f10ab772_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_f10ab772_operator_call
+}   // namespace ns_TESRegionList_lambda_f10ab772_operator_call
 
 // @f4 0x140292e60
-namespace ns_lambda_278cbd02_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESRegionList_lambda_278cbd02_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_278cbd02_operator_call(void*, void* entry)
+bool TESRegionList_lambda_278cbd02_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_278cbd02_operator_call
+}   // namespace ns_TESRegionList_lambda_278cbd02_operator_call
 
 // @f4 0x140292e80
-namespace ns_lambda_278cbd02_helper_func_cdecl {
+namespace ns_TESRegionList_lambda_278cbd02_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_278cbd02_helper_func_cdecl(void** handle)
+bool TESRegionList_lambda_278cbd02_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_278cbd02_helper_func_cdecl
+}   // namespace ns_TESRegionList_lambda_278cbd02_helper_func_cdecl
 
 // @f4 0x140292ec0
 namespace ns_BSSimpleList_TESRegion_dtor {

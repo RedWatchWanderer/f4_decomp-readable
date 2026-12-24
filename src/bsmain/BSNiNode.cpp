@@ -115,7 +115,7 @@ void BSNiNode_CopyMembers(void)
 }   // namespace ns_BSNiNode_CopyMembers
 
 // @f4 0x141cd4710
-namespace ns_BSNiNode_ctor_void {
+namespace ns_BSNiNode_ctor {
 struct Object;
 
 struct Object
@@ -126,13 +126,13 @@ struct Object
 extern void* BSNiNode_vftable[];
 void NiNode_ctor(Object*, unsigned int);
 
-Object* BSNiNode_ctor_void(Object* apThis)
+Object* BSNiNode_ctor(Object* apThis)
 {
 	NiNode_ctor(apThis, 0);
 	apThis->pVtable = BSNiNode_vftable;
 	return apThis;
 }
-}   // namespace ns_BSNiNode_ctor_void
+}   // namespace ns_BSNiNode_ctor
 
 // @f4 0x141cd4a20
 namespace ns_BSNiNode_dtor {

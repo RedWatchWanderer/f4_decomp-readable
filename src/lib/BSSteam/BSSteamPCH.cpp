@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <windows.h>
+#include <intrin.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x142adf450
 namespace ns_init_std_Error_objects_int_Generic_object_BSSteamPCH {
@@ -43,25 +45,25 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_BSSteamPCH
 
 // @f4 0x142adf480
-namespace ns_init_std_num_put_id_BSSteamPCH {
-// src: init_std_num_put_id_BSSteamPCH (32 B, family cd1b24141a21b921, 15 members, zero variation).
+namespace ns_init_std_num_put_id_char_BSSteamPCH {
+// src: init_std_num_put_id_char_BSSteamPCH (32 B, family cd1b24141a21b921, 15 members, zero variation).
 // Two adjacent 16-byte thunks: each passes the address of a global object with a zero argument to the
 // callback pointer at imp_0id_locale_std_QEAA_K_Z and tail-jumps into it.
 
-extern "C" char std_num_put_id;
-extern "C" char std_num_put_id_2;
+extern "C" char std_num_put_id_char;
+extern "C" char std_num_put_id_wchar_t;
 extern "C" void (*imp_0id_locale_std_QEAA_K_Z)(void*, int);
 
-extern "C" void init_std_num_put_id_BSSteamPCH()
+extern "C" void init_std_num_put_id_char_BSSteamPCH()
 {
-    imp_0id_locale_std_QEAA_K_Z(&std_num_put_id, 0);
+    imp_0id_locale_std_QEAA_K_Z(&std_num_put_id_char, 0);
 }
 
-extern "C" void init_std_num_put_id_BSSteamPCH_2()
+extern "C" void init_std_num_put_id_wchar_t_BSSteamPCH()
 {
-    imp_0id_locale_std_QEAA_K_Z(&std_num_put_id_2, 0);
+    imp_0id_locale_std_QEAA_K_Z(&std_num_put_id_wchar_t, 0);
 }
-}   // namespace ns_init_std_num_put_id_BSSteamPCH
+}   // namespace ns_init_std_num_put_id_char_BSSteamPCH
 
 // @f4 0x142adf4a0
 namespace ns_init_DEG_10_BSSteamPCH {
@@ -240,3 +242,42 @@ void init_DEG_90_BSSteamPCH()
     DEG_90_BSSteamPCH = DEG_1_BSSteamPCH * 90.0f;
 }
 }   // namespace ns_init_DEG_90_BSSteamPCH
+
+// @f4 0x142bfbe80
+namespace ns_atexit_std_Error_objects_int_Generic_object_BSSteamPCH {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char std_error_category_vftable;
+extern void* std_Error_objects_int_Generic_object;
+
+void atexit_std_Error_objects_int_Generic_object_BSSteamPCH()
+{
+    std_Error_objects_int_Generic_object = &std_error_category_vftable;
+}
+}   // namespace ns_atexit_std_Error_objects_int_Generic_object_BSSteamPCH
+
+// @f4 0x142bfbe90
+namespace ns_atexit_std_Error_objects_int_Iostream_object_BSSteamPCH {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char std_error_category_vftable;
+extern void* std_Error_objects_int_Iostream_object;
+
+void atexit_std_Error_objects_int_Iostream_object_BSSteamPCH()
+{
+    std_Error_objects_int_Iostream_object = &std_error_category_vftable;
+}
+}   // namespace ns_atexit_std_Error_objects_int_Iostream_object_BSSteamPCH
+
+// @f4 0x142bfbea0
+namespace ns_atexit_std_Error_objects_int_System_object_BSSteamPCH {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char std_error_category_vftable;
+extern void* std_Error_objects_int_System_object;
+
+void atexit_std_Error_objects_int_System_object_BSSteamPCH()
+{
+    std_Error_objects_int_System_object = &std_error_category_vftable;
+}
+}   // namespace ns_atexit_std_Error_objects_int_System_object_BSSteamPCH

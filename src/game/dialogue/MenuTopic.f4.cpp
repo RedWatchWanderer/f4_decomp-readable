@@ -125,8 +125,8 @@ namespace DialogueMenuUtils {
 void HideButtons();
 }
 extern "C" PlayerCharacter* pPlayer_2;
-extern "C" MenuTopicManager* BSTSingletonSDMBase_pinstanceS_7;
-extern "C" SettingT<INISettingCollection> bDialogueSwingCameraNewPlayerInput_2; // src: STRING "bDialogueSwingCameraNewPlayerInput:Dialogue"
+extern "C" MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
+extern "C" SettingT<INISettingCollection> bDialogueSwingCameraNewPlayerInput; // src: STRING "bDialogueSwingCameraNewPlayerInput:Dialogue"
 
 // src: PC_PDB_2019 0x140ca2d00
 void MenuTopicManager::SetCanSkip(bool canSkip)
@@ -135,9 +135,9 @@ void MenuTopicManager::SetCanSkip(bool canSkip)
         NiPointer<TESObjectREFR> resolved;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(dialogueActorHandle, resolved);
         ScopedDialogueActor actor(resolved.get());
-        if (actor.get() && !bCanSkip && bDialogueSwingCameraNewPlayerInput_2.uValue.b)
+        if (actor.get() && !bCanSkip && bDialogueSwingCameraNewPlayerInput.uValue.b)
             pPlayer_2->StartDialogueRotation(nullptr, false);
-        BSTSingletonSDMBase_pinstanceS_7->bSkipInputEnabled = true;
+        BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bSkipInputEnabled = true;
         if (pPlayer_2->GetCurrentScene())
             pPlayer_2->GetCurrentScene()->SetDialogueSkippable();
         bCanSkip = canSkip;
@@ -147,7 +147,7 @@ void MenuTopicManager::SetCanSkip(bool canSkip)
     if (BGSScene* scene = pPlayer_2->GetCurrentScene())
         scene->ClearDialogueSkippable();
     bCanSkip = false;
-    BSTSingletonSDMBase_pinstanceS_7->bSkipInputEnabled = false;
+    BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bSkipInputEnabled = false;
     if (bDialogueButtonsVisible)
         DialogueMenuUtils::HideButtons();
     bDialogueButtonsVisible = false;
@@ -696,7 +696,7 @@ public:
 };
 
 // MenuTopicManager::pinstanceS
-extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_7;
+extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 // The player.
 extern PlayerCharacter* pPlayer_2;
 
@@ -729,14 +729,14 @@ void MenuTopicManager::OnMenuButtonPress(SCENE_ACTION_PLAYER_RESPONSE_TYPE aType
 
     if (!bAllowInput) {
         TryToInterruptDialogueLine(eSubtype);
-    } else if (BSTSingletonSDMBase_pinstanceS_7->bAllowInput) {
+    } else if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bAllowInput) {
         pPlayer_2->SetLastDialogueInput(aType);
         RefVirtualResult* pResult = pPlayer_2->Unk5C();
         if (pResult) {
             pResult->uiFlags &= ~0x400;
         }
         bCanSkip = false;
-        BSTSingletonSDMBase_pinstanceS_7->bShowhelpbutton = false;
+        BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bShowhelpbutton = false;
         if (bAllowInput) {
             DialogueMenuUtils::HideButtons();
         }
@@ -1254,8 +1254,8 @@ public:
 };
 
 extern Actor* pPlayer_2;
-extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_7;
-extern BGSSaveLoadGame* pSaveLoadGame_2;
+extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
+extern BGSSaveLoadGame* pSaveLoadGame;
 // How long the speaker keeps track of the player after the menu closes.
 extern const float real_bf800000;
 
@@ -1263,7 +1263,7 @@ extern const float real_bf800000;
 void MenuTopicManager::SpeakerShutMenu(TESObjectREFR* apRef, BGSScene* apCurrentScene, bool abShutMenu)
 {
     BGSScene* pPlayerScene = pPlayer_2->GetCurrentScene();
-    if (!BSTSingletonSDMBase_pinstanceS_7->bMenuOpen)
+    if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen)
         return;
     if (pPlayerScene && apCurrentScene != pPlayerScene && apCurrentScene)
         return;
@@ -1283,7 +1283,7 @@ void MenuTopicManager::SpeakerShutMenu(TESObjectREFR* apRef, BGSScene* apCurrent
     if (!pActor)
         pActor = (spspeaker->cFormType == 0x41) ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spspeaker)) : 0;
 
-    if (!static_cast<bool>((pSaveLoadGame_2->iGlobalFlags >> 1) & 1) && pActor && pActor->pCurrentProcess && !static_cast<bool>((pActor->iFormFlags >> 11) & 1)
+    if (!static_cast<bool>((pSaveLoadGame->iGlobalFlags >> 1) & 1) && pActor && pActor->pCurrentProcess && !static_cast<bool>((pActor->iFormFlags >> 11) & 1)
         && !static_cast<bool>((pActor->iFormFlags >> 5) & 1))
     {
         pActor->m_uFlags &= ~0x1000;

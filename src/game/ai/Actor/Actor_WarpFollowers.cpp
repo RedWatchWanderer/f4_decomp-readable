@@ -582,7 +582,7 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 };
 
 extern NiPointer<PlayerCharacter> pPlayer_2;   // pPlayer
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;   // Pathing singleton instance
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;   // Pathing singleton instance
 extern BSFixedString IMovementQueryPathingState_TypeString;   // IMovementQueryPathingState::TypeString
 extern SettingT<GameSettingCollection> fFollowerSpacingAtTeleportDoors;
 
@@ -609,14 +609,14 @@ void Actor::WarpFollowers(const NiPoint3& aLocation, float afAngle, float afPitc
     float fstartingParameter = 0.0f;
     bool bUsePath = false;
     BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount> spMovementControllerCopy = spMovementController;
-    BSPathingLocation startLoc = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(data.Location, apCell, apWorldspace);
+    BSPathingLocation startLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(data.Location, apCell, apWorldspace);
 
     if (spMovementControllerCopy)
     {
         IMovementQueryPathingState* pPathingState = static_cast<IMovementQueryPathingState*>(spMovementControllerCopy->GetInterface(IMovementQueryPathingState_TypeString));
         if (pPathingState && pPathingState->GetCurrentPath(sppath))
         {
-            BSPathingLocation startingPathingLoc = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(aLocation, apCell, apWorldspace);
+            BSPathingLocation startingPathingLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(aLocation, apCell, apWorldspace);
             BSPathingLocation ignoreOutLoc;
             if (!sppath->FindClosestPointOnVirtualPath(startingPathingLoc, ignoreOutLoc, fstartingParameter))
                 sppath = 0;
@@ -632,12 +632,12 @@ void Actor::WarpFollowers(const NiPoint3& aLocation, float afAngle, float afPitc
         BSPathfindingTemporary<PathingRequest> followPosRequest;
         followPosRequest.Start.SetLocation(startLoc);
         followPosRequest.ActorAttributes.SetLockHandlingType(BSPathingActorAttributes::LOCK_HANDLING_CANT_OPEN);
-        followPosRequest.Goal.SetLocation(BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(adjustedLoc, apCell, apWorldspace));
+        followPosRequest.Goal.SetLocation(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(adjustedLoc, apCell, apWorldspace));
         followPosRequest.SetAllowIncompletePath(true);
 
         BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest(&followPosRequest);
         BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> sppathBack(&followPosSolution);
-        if (BSTSingletonSDMBase_pinstanceS_3->BuildPath(BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>(spRequest), sppathBack))
+        if (BSTSingletonSDMBase_pinstanceS_Pathing->BuildPath(BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>(spRequest), sppathBack))
         {
             sppath = sppathBack;
             fstartingParameter = 0.0f;

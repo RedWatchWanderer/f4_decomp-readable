@@ -37,11 +37,11 @@ public:
 typedef BSPointerHandle<class TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 // Stand-in: the subgraph identifier of a behaviour graph.
-void SubgraphIdentifier_ctor_void(struct SubgraphIdentifier* apIdentifier);
+void SubgraphIdentifier_ctor_BSSubGraphDataTypes(struct SubgraphIdentifier* apIdentifier);
 struct SubgraphIdentifier
 {
     // Q14: the constructor's out-of-line body is called through its address name
-    SubgraphIdentifier() { SubgraphIdentifier_ctor_void(this); }
+    SubgraphIdentifier() { SubgraphIdentifier_ctor_BSSubGraphDataTypes(this); }
 
     uint64_t uiIdentifier;
 };
@@ -229,7 +229,7 @@ struct BSTArrayFunctorType<BSTAlignedHeapArrayAllocator<16>::BSTAlignedHeapArray
 
 template <class T, class Allocator> class BSTArray;
 struct CharacterData;
-void BSTArray_ConstructItems_u_int_u_int_CharacterData(BSTArray<CharacterData, BSTAlignedHeapArrayAllocator<16>::BSTAlignedHeapArrayAllocator_Allocator>* apArray,
+void BSTArray_ConstructItems_CharacterData(BSTArray<CharacterData, BSTAlignedHeapArrayAllocator<16>::BSTAlignedHeapArrayAllocator_Allocator>* apArray,
                    uint32_t auiStart, uint32_t auiCount, const CharacterData& arItem);
 
 template <class T, class Allocator>
@@ -264,7 +264,7 @@ public:
     {
         uint32_t uiIndex = AddUninitialized(Functor(this), this->iAllocSize, sizeof(T));
         if (uiIndex != 0xFFFFFFFF)
-            BSTArray_ConstructItems_u_int_u_int_CharacterData(this, uiIndex, 1, arItem);  // Q14: ConstructItems<const T&>, called through its address name
+            BSTArray_ConstructItems_CharacterData(this, uiIndex, 1, arItem);  // Q14: ConstructItems<const T&>, called through its address name
     }
 };
 
@@ -461,7 +461,7 @@ public:
     float fTimeMult;  // 84
 };
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;  // TESObjectREFR::pPlayerRefr
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;           // the VATS singleton
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;           // the VATS singleton
 
 // Stand-in: the per-character entry of a synchronised scene (0x150 bytes).
 struct CharacterData
@@ -531,7 +531,7 @@ bool BGSSynchronizedAnimationInstance::AddCharacter(ObjectRefHandle ahRefr, cons
             if (!pActor->ShouldBeRagdolled() && !pActor->IsKnockedOut())
             {
                 bResult = true;
-                if (pActor == TESObjectREFR_pPlayerRefr && BSTSingletonSDMBase_pinstanceS_57->fTimeMult != 0.0f)
+                if (pActor == TESObjectREFR_pPlayerRefr && BSTSingletonSDMBase_pinstanceS_VATS->fTimeMult != 0.0f)
                     bResult = false;
             }
             else

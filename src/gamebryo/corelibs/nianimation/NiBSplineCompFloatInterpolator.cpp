@@ -135,24 +135,24 @@ void Record::NiBSplineCompFloatInterpolator_SaveBinary(File* file)
 }   // namespace ns_NiBSplineCompFloatInterpolator_SaveBinary
 
 // @f4 0x141c373f0
-namespace ns_NiBSplineCompFloatInterpolator_ctor_NiBSplineData_u_int_NiBSplineBasisData {
+namespace ns_NiBSplineCompFloatInterpolator_ctor_NiBSplineData {
 struct Object
 {
 	void** pVtable;
 	char pad08[0x30];
 	unsigned __int64 u38;
 };
-void NiBSplineFloatInterpolator_ctor_NiBSplineData_u_int_NiBSplineBasisData(Object* apThis);
+void NiBSplineFloatInterpolator_ctor_NiBSplineData(Object* apThis);
 extern void* NiBSplineCompFloatInterpolator_vftable[];
 
-Object* NiBSplineCompFloatInterpolator_ctor_NiBSplineData_u_int_NiBSplineBasisData(Object* apThis)
+Object* NiBSplineCompFloatInterpolator_ctor_NiBSplineData(Object* apThis)
 {
-	NiBSplineFloatInterpolator_ctor_NiBSplineData_u_int_NiBSplineBasisData(apThis);
+	NiBSplineFloatInterpolator_ctor_NiBSplineData(apThis);
 	apThis->pVtable = NiBSplineCompFloatInterpolator_vftable;
 	apThis->u38 = 0x7f7fffff7f7fffff;
 	return apThis;
 }
-}   // namespace ns_NiBSplineCompFloatInterpolator_ctor_NiBSplineData_u_int_NiBSplineBasisData
+}   // namespace ns_NiBSplineCompFloatInterpolator_ctor_NiBSplineData
 
 // @f4 0x141c37430
 namespace ns_NiBSplineCompFloatInterpolator_ctor_float {
@@ -266,18 +266,18 @@ const NiRTTI* NiBSplineCompFloatInterpolator::GetRTTI() const
 }   // namespace ns_NiBSplineCompFloatInterpolator_GetRTTI
 
 // @f4 0x141c37650
-namespace ns_NiBSplineCompFloatInterpolator_Update_float_NiObjectNET_NiColorA {
-void NiInterpolator_Update_float_NiObjectNET_NiColorA();
+namespace ns_NiBSplineCompFloatInterpolator_Update_NiColorA {
+void NiInterpolator_Update_NiColorA();
 
-void NiBSplineCompFloatInterpolator_Update_float_NiObjectNET_NiColorA(void)
+void NiBSplineCompFloatInterpolator_Update_NiColorA(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiColorA();
+    NiInterpolator_Update_NiColorA();
     return;
 }
-}   // namespace ns_NiBSplineCompFloatInterpolator_Update_float_NiObjectNET_NiColorA
+}   // namespace ns_NiBSplineCompFloatInterpolator_Update_NiColorA
 
 // @f4 0x141c37660
-namespace ns_NiBSplineCompFloatInterpolator_Update_float_NiObjectNET_NiPoint3 {
+namespace ns_NiBSplineCompFloatInterpolator_Update_NiPoint3 {
 // src: PC_PDB_2019 0x141c37660
 class NiObjectNET;
 
@@ -302,40 +302,40 @@ bool NiBSplineCompFloatInterpolator::Update(float fTime, NiObjectNET* pkInterpTa
 {
     return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace ns_NiBSplineCompFloatInterpolator_Update_float_NiObjectNET_NiPoint3
+}   // namespace ns_NiBSplineCompFloatInterpolator_Update_NiPoint3
 
 // @f4 0x141c37670
-namespace ns_NiBSplineCompFloatInterpolator_Update_float_NiObjectNET_NiQuatTransform {
-void NiInterpolator_Update_float_NiObjectNET_NiQuatTransform();
+namespace ns_NiBSplineCompFloatInterpolator_Update_NiQuatTransform {
+void NiInterpolator_Update_NiQuatTransform();
 
-void NiBSplineCompFloatInterpolator_Update_float_NiObjectNET_NiQuatTransform(void)
+void NiBSplineCompFloatInterpolator_Update_NiQuatTransform(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiQuatTransform();
+    NiInterpolator_Update_NiQuatTransform();
     return;
 }
-}   // namespace ns_NiBSplineCompFloatInterpolator_Update_float_NiObjectNET_NiQuatTransform
+}   // namespace ns_NiBSplineCompFloatInterpolator_Update_NiQuatTransform
 
 // @f4 0x141c37680
-namespace ns_NiBSplineCompFloatInterpolator_Update_float_NiObjectNET_NiQuaternion {
-void NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+namespace ns_NiBSplineCompFloatInterpolator_Update_NiQuaternion {
+void NiInterpolator_Update_NiQuaternion();
 
-void NiBSplineCompFloatInterpolator_Update_float_NiObjectNET_NiQuaternion(void)
+void NiBSplineCompFloatInterpolator_Update_NiQuaternion(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+    NiInterpolator_Update_NiQuaternion();
     return;
 }
-}   // namespace ns_NiBSplineCompFloatInterpolator_Update_float_NiObjectNET_NiQuaternion
+}   // namespace ns_NiBSplineCompFloatInterpolator_Update_NiQuaternion
 
 // @f4 0x141c37690
-namespace ns_NiBSplineCompFloatInterpolator_Update_float_NiObjectNET_bool {
-void NiInterpolator_Update_float_NiObjectNET_bool();
+namespace ns_NiBSplineCompFloatInterpolator_Update_bool {
+void NiInterpolator_Update_bool();
 
-void NiBSplineCompFloatInterpolator_Update_float_NiObjectNET_bool(void)
+void NiBSplineCompFloatInterpolator_Update_bool(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_bool();
+    NiInterpolator_Update_bool();
     return;
 }
-}   // namespace ns_NiBSplineCompFloatInterpolator_Update_float_NiObjectNET_bool
+}   // namespace ns_NiBSplineCompFloatInterpolator_Update_bool
 
 // @f4 0x142af1650
 namespace ns_init_NiBSplineCompFloatInterpolator_ms_RTTI {

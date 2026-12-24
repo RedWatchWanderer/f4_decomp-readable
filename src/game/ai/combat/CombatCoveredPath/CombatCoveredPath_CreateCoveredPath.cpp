@@ -266,10 +266,10 @@ CombatCoverLocation *GetCoverLocation(const Actor &);
 extern void *operator_new(size_t);
 // The assignment takes the search result slot and its new object. The caller discards its result.
 extern void NiPointer_CombatCoverSearchResult_operator_assign(CombatCoverSearchResult **, CombatCoverSearchResult *);
-extern CombatPath *CombatPathUtilities_CreateCombatPath_CombatCoveredPath(Actor *, const CombatPathRequestCovered &, const CombatPathDestinationNone &,
+extern CombatPath *CombatPathUtilities_CreateCombatPath_CombatPathRequestCovered(Actor *, const CombatPathRequestCovered &, const CombatPathDestinationNone &,
                                  CombatFlagsT<__int64>);
 // This assignment targets the covered path slot. The caller discards its result.
-extern void NiPointer_CombatPath_operator_assign_CombatPath(CombatPath **, CombatPath *);
+extern void NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(CombatPath **, CombatPath *);
 
 // The start array is passed by address inside the request.
 extern void CombatPathingRequest_AddAlternatePathStarts(CombatPathingRequest *, const void *);
@@ -317,8 +317,8 @@ bool CombatCoveredPath::CreateCoveredPath(const SolutionPtr &arspPath) {
             }
             __int64 pathFlags = (__int64)eSpeed | 0x600400;
 
-            NiPointer_CombatPath_operator_assign_CombatPath(&spCoveredPath,
-                          CombatPathUtilities_CreateCombatPath_CombatCoveredPath(spactor.Get(),
+            NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spCoveredPath,
+                          CombatPathUtilities_CreateCombatPath_CombatPathRequestCovered(spactor.Get(),
                                         CombatPathRequestCovered(
                                             search.ptr, arspPath,
                                             CombatCoveredPathParameters(fromStart, fromGoal, heading, key)),

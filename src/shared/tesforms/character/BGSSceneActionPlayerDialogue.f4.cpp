@@ -107,7 +107,7 @@ public:
     BSPointerHandle<TESObjectREFR> hSpeaker;   // 0x14: speaker
 };
 
-extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_7;   // the menu topic manager singleton
+extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;   // the menu topic manager singleton
 
 namespace TESObjectREFR_Events
 {
@@ -128,7 +128,7 @@ public:
 // src: PC_PDB_2019 0x1402c4550
 void BGSSceneActionPlayerDialogue::SendHasSpeechChallenge(BGSScene* apParentScene)
 {
-    BSPointerHandle<TESObjectREFR> hSpeaker = BSTSingletonSDMBase_pinstanceS_7->hSpeaker;
+    BSPointerHandle<TESObjectREFR> hSpeaker = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hSpeaker;
     NiPointer<TESObjectREFR> spSpeaker;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(hSpeaker, spSpeaker);
     for (unsigned char i = 0; i < SCENE_ACTION_PLAYER_RESPONSE_COUNT; ++i)
@@ -136,7 +136,7 @@ void BGSSceneActionPlayerDialogue::SendHasSpeechChallenge(BGSScene* apParentScen
         TESTopicInfo* pInfo = GetCurrentTopicInfo(apParentScene, spSpeaker, static_cast<SCENE_ACTION_PLAYER_RESPONSE_TYPE>(i));
         if (pInfo && pInfo->GetChallengeLevel() != CHARISMA_CHALLENGE_NONE)
         {
-            NiPointer<TESObjectREFR> spActor(BSTSingletonSDMBase_pinstanceS_7->GetActorIsInDialogue());
+            NiPointer<TESObjectREFR> spActor(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->GetActorIsInDialogue());
             TESObjectREFR_Events::SendOnSpeechChallengeAvailable(spActor);
             break;
         }
@@ -317,7 +317,7 @@ extern void AIProcess_SetDialogHeadTrackTarget(AIProcess *self, Actor *apForActo
                           TESObjectREFR *apRef) throw();
 extern void MenuTopicManager_StopCamera(MenuTopicManager *self) throw();
 extern PlayerCharacter *pPlayer_2;
-extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_7;
+extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 class BGSSceneAction {
 public:
   virtual ~BGSSceneAction();
@@ -377,7 +377,7 @@ void BGSSceneActionPlayerDialogue::EndAction(BGSScene *apParentScene) {
   AIProcess_SetSpeakingTopic(pPlayer_2->pCurrentProcess, 0);
   AIProcess_ClearScriptHeadTrackTarget(pPlayer_2->pCurrentProcess, pPlayer_2);
   AIProcess_ClearDialogHeadTrackTarget(pPlayer_2->pCurrentProcess, pPlayer_2, false);
-  BSPointerHandleSmartPointer<TESObjectREFR> spref(BSTSingletonSDMBase_pinstanceS_7->hSpeaker);
+  BSPointerHandleSmartPointer<TESObjectREFR> spref(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hSpeaker);
   if (spref)
     AIProcess_SetDialogHeadTrackTarget(pPlayer_2->pCurrentProcess, pPlayer_2, spref);
   if (!QIsLooping())
@@ -385,7 +385,7 @@ void BGSSceneActionPlayerDialogue::EndAction(BGSScene *apParentScene) {
   bActive = false;
   iFlags &= ~0x6004000u;
   ePlayerInput = 4;
-  MenuTopicManager_StopCamera(BSTSingletonSDMBase_pinstanceS_7);
+  MenuTopicManager_StopCamera(BSTSingletonSDMBase_pinstanceS_MenuTopicManager);
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_EndAction
 
@@ -566,12 +566,12 @@ inline ObjectRefHandle QDialogueItemTarget(const Actor *apActor) {
     return apActor->hDialogueItemTarget;
 }
 
-extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_7;
-extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_6;
-extern ModelLoader *BSTSingletonSDMBase_pinstanceS_14;
-extern UI *BSTSingletonSDMBase_pinstanceS_26;
-extern bool bchallengesent_BGSSceneActionPlayerDialogue;
-extern ViewCasterBase *BSTSingletonSDMBase_pinstanceS_58;
+extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
+extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern ModelLoader *BSTSingletonSDMBase_pinstanceS_ModelLoader;
+extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern bool bchallengesent;
+extern ViewCasterBase *BSTSingletonSDMBase_pinstanceS_ViewCaster;
 extern Actor *TESObjectREFR_pPlayerRefr;
 extern PlayerCharacter *pPlayer_2;
 extern float appTimer_fDelta;
@@ -579,7 +579,7 @@ extern float real_bf800000; // -1.0f: the listing reads this global, not a poole
 extern float fAIPercentVoicePlayListenIdle_uValue_str; // 70.0: read before the call, so not a literal
 extern const char *sSpeechChallengeFailed_uValue_str;
 inline UI *GetUI() {
-    return BSTSingletonSDMBase_pinstanceS_26;
+    return BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 }
 inline PlayerCharacter *GetPlayer() {
     return pPlayer_2;
@@ -607,14 +607,14 @@ extern int TESTopicInfo_GetSuccessLevel(const TESTopicInfo *self);          // T
 extern void TESTopicInfo_SetSuccessLevel(TESTopicInfo *self, int aueLevel); // TESTopicInfo::SetSuccessLevel
 extern float AiFormulas_GetSpeechChallengeChance(float afCharisma, int aeChallengeLevel,
                            TESObjectREFR *apRefTarget);                 // AiFormulas::GetSpeechChallengeChance
-extern unsigned int BSRandom_UnsignedInt_u_int(unsigned int aMax);                   // BSRandom::UnsignedInt
+extern unsigned int BSRandom_UnsignedInt_uint(unsigned int aMax);                   // BSRandom::UnsignedInt
 extern void PlayerCharacter_SetChallengeTestInfo(PlayerCharacter *self, TESTopicInfo *apInfo); // PlayerCharacter::SetChallengeTestInfo
 extern void BGSScene_SetLastSpeakerID(BGSScene *self, unsigned int aiValue);        // BGSScene::SetLastSpeakerID
 extern void BGSScene_SetLastTarget(BGSScene *self, TESObjectREFR *apRef);        // BGSScene::SetLastTarget
 extern bool ModelLoader_IsReferenceQueued(const ModelLoader *self, const TESObjectREFR *apRef); // ModelLoader::IsReferenceQueued
 // The call passes the address of the returned handle, so use a reference for the trivial handle type.
 extern void AIProcess_SetDialogueTarget(AIProcess *self, const ActorHandle &hActor);
-extern bool AIProcess_ProcessGreet_Actor_TESTopic_TESTopicInfo_bool_bool_bool_bool(AIProcess *self, Actor *apActor, TESTopic *apGreetTopic, TESTopicInfo *apGreetTopicInfo,
+extern bool AIProcess_ProcessGreet_TESTopic(AIProcess *self, Actor *apActor, TESTopic *apGreetTopic, TESTopicInfo *apGreetTopicInfo,
                           bool abForceSub, bool abStop, bool abQue, bool abSayCallBack); // AIProcess::ProcessGreet
 extern BGSScene *TESTopicInfo_GetScene(const TESTopicInfo *self);                                // TESTopicInfo::GetScene
 extern void MenuTopicManager_SetCanSkip(MenuTopicManager *self, bool abSkip);  // MenuTopicManager::SetCanSkip
@@ -708,10 +708,10 @@ void BGSSceneActionPlayerDialogue::UpdateAction(BGSScene *apParentScene) {
     NiPointer<TESObjectREFR> spref = GetSmartPointer(pquest->GetAliasedRef(iActorID));
     if (spref) {
         Actor *pactor = AsActor(spref);
-        NiPointer<TESObjectREFR> spspeaker = GetSmartPointer(BSTSingletonSDMBase_pinstanceS_7->QSpeaker());
+        NiPointer<TESObjectREFR> spspeaker = GetSmartPointer(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->QSpeaker());
         if (spspeaker && V(spspeaker)->GetCurrentScene() == apParentScene) {
             if (spspeaker != spref) {
-                MenuTopicManager_SetSpeaker(BSTSingletonSDMBase_pinstanceS_7, spref);
+                MenuTopicManager_SetSpeaker(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, spref);
                 spspeaker = spref;
             }
             Actor *pspeakerActor = AsActor(spspeaker);
@@ -719,33 +719,33 @@ void BGSSceneActionPlayerDialogue::UpdateAction(BGSScene *apParentScene) {
                 if (ePlayerInput == 4) {
                     if (!V(spspeaker)->IsTalking()) {
                         AIProcess_ModAwarePlayerTimer(pPlayer_2->pCurrentProcess, real_bf800000 * appTimer_fDelta);
-                        if (BSTSingletonSDMBase_pinstanceS_7->bCanSkip)
-                            MenuTopicManager_StartCamera(BSTSingletonSDMBase_pinstanceS_7);
+                        if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bCanSkip)
+                            MenuTopicManager_StartCamera(BSTSingletonSDMBase_pinstanceS_MenuTopicManager);
                     }
                     NiPointer<TESObjectREFR> sphead = GetSmartPointer(pquest->GetAliasedRef(iDialogueTarget));
                     NiPointer<TESObjectREFR> spitem = GetSmartPointer(QDialogueItemTarget(pPlayer_2));
                     if (!sphead)
-                        sphead = MenuTopicManager_GetActorIsInDialogue(BSTSingletonSDMBase_pinstanceS_7) ? MenuTopicManager_GetActorIsInDialogue(BSTSingletonSDMBase_pinstanceS_7) : spitem.operator->();
+                        sphead = MenuTopicManager_GetActorIsInDialogue(BSTSingletonSDMBase_pinstanceS_MenuTopicManager) ? MenuTopicManager_GetActorIsInDialogue(BSTSingletonSDMBase_pinstanceS_MenuTopicManager) : spitem.operator->();
                     if (sphead && V(sphead)->Get3D()) {
                         if (!UI_GetMenuOpen_BSFixedString(GetUI(), InterfaceStrings_QDialogueMenu())) {
-                            if (BSTSingletonSDMBase_pinstanceS_7->fNotInMenuTimer <= 0.0f ||
+                            if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->fNotInMenuTimer <= 0.0f ||
                                 apParentScene->GetPreventPlayerExitDialogue()) {
-                                ViewCasterData currentVCData = BSTSingletonSDMBase_pinstanceS_58->GetViewCasterData();
+                                ViewCasterData currentVCData = BSTSingletonSDMBase_pinstanceS_ViewCaster->GetViewCasterData();
                                 NiPointer<TESObjectREFR> spcurrentpickref =
                                     GetSmartPointer(currentVCData.hActivatePickRef);
                                 if (spref->pLoadedData && spcurrentpickref == spref) {
-                                    if (BSTSingletonSDMBase_pinstanceS_7->bMenuOpen)
+                                    if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen)
                                         DialogueMenuUtils_OpenMenu();
                                     else
-                                        MenuTopicManager_Initialize(BSTSingletonSDMBase_pinstanceS_7, sphead, true, 0, false);
+                                        MenuTopicManager_Initialize(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, sphead, true, 0, false);
                                 }
                             }
                         }
-                        if (BSTSingletonSDMBase_pinstanceS_7->bAllowInput && !bchallengesent_BGSSceneActionPlayerDialogue) {
-                            bchallengesent_BGSSceneActionPlayerDialogue = true;
+                        if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bAllowInput && !bchallengesent) {
+                            bchallengesent = true;
                             BGSSceneActionPlayerDialogue_SendHasSpeechChallenge(this, apParentScene);
-                        } else if (BSTSingletonSDMBase_pinstanceS_7->bCanSkip) {
-                            BSTSingletonSDMBase_pinstanceS_7->bShowhelpbutton = true;
+                        } else if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bCanSkip) {
+                            BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bShowhelpbutton = true;
                         }
                     }
                 } else if (!V(pPlayer_2)->IsTalking()) {
@@ -759,14 +759,14 @@ void BGSSceneActionPlayerDialogue::UpdateAction(BGSScene *apParentScene) {
                     if (pinfo) {
                         if (TESTopicInfo_GetChallengeLevel(pinfo)) {
                             if (TESTopicInfo_GetSuccessLevel(pinfo) == -1) {
-                                if (BSTSingletonSDMBase_pinstanceS_7->bSpeechChallengeAlwaysSucceed)
+                                if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bSpeechChallengeAlwaysSucceed)
                                     TESTopicInfo_SetSuccessLevel(pinfo, 1);
-                                else if (BSTSingletonSDMBase_pinstanceS_7->bSpeechChallengeAlwaysFail)
+                                else if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bSpeechChallengeAlwaysFail)
                                     TESTopicInfo_SetSuccessLevel(pinfo, 0);
                                 else {
                                     float fchance = AiFormulas_GetSpeechChallengeChance(GetPlayer()->GetActorValue(Charisma()),
                                                                   TESTopicInfo_GetChallengeLevel(pinfo), spspeaker);
-                                    if (BSRandom_UnsignedInt_u_int(0xffffffff) % 100 < (unsigned int)fchance)
+                                    if (BSRandom_UnsignedInt_uint(0xffffffff) % 100 < (unsigned int)fchance)
                                         TESTopicInfo_SetSuccessLevel(pinfo, 1);
                                     else
                                         TESTopicInfo_SetSuccessLevel(pinfo, 0);
@@ -786,7 +786,7 @@ void BGSSceneActionPlayerDialogue::UpdateAction(BGSScene *apParentScene) {
                         BGSScene_SetLastSpeakerID(apParentScene, 0xfffffffe);
                         BGSScene_SetLastTarget(apParentScene, spspeaker);
                     }
-                    if (!ModelLoader_IsReferenceQueued(BSTSingletonSDMBase_pinstanceS_14, pPlayer_2) && pTopic) {
+                    if (!ModelLoader_IsReferenceQueued(BSTSingletonSDMBase_pinstanceS_ModelLoader, pPlayer_2) && pTopic) {
                         NiPointer<TESObjectREFR> sphead = GetSmartPointer(pquest->GetAliasedRef(iDialogueTarget));
                         if (sphead) {
                             if (AsActor(sphead))
@@ -795,7 +795,7 @@ void BGSSceneActionPlayerDialogue::UpdateAction(BGSScene *apParentScene) {
                             player->hDialogueItemTarget = V(sphead)->TESObjectREFR_GetHandle();
                         }
                         if (pinfo && pprocess &&
-                            AIProcess_ProcessGreet_Actor_TESTopic_TESTopicInfo_bool_bool_bool_bool(pprocess, pPlayer_2, pTopic, pinfo, false, false, false, false)) {
+                            AIProcess_ProcessGreet_TESTopic(pprocess, pPlayer_2, pTopic, pinfo, false, false, false, false)) {
                             pCurrentTopic = pinfo->pParentTopic;
                             iFlags |= 0x2000000;
                             if (TESTopicInfo_GetScene(pinfo) == apParentScene) {
@@ -803,7 +803,7 @@ void BGSSceneActionPlayerDialogue::UpdateAction(BGSScene *apParentScene) {
                                 apParentScene->m_uFlags |= 0x400;
                             }
                             apParentScene->uiFlags &= ~0x400;
-                            MenuTopicManager_SetCanSkip(BSTSingletonSDMBase_pinstanceS_7, false);
+                            MenuTopicManager_SetCanSkip(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, false);
                         } else {
                             EndAction(apParentScene);
                         }
@@ -828,10 +828,10 @@ void BGSSceneActionPlayerDialogue::UpdateAction(BGSScene *apParentScene) {
                             AIProcess *pprocess = pactor->pCurrentProcess;
                             V(pactor)->StopCurrentDialogue(false);
                             apParentScene->uiFlags |= 0x400;
-                            if ((PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_6, 12) || (pactor->nVisFlags & 7) == 7) &&
+                            if ((PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12) || (pactor->nVisFlags & 7) == 7) &&
                                 Actor_CanHeadTrack(pspeakerActor, *pPlayer_2, false) && TestFlag(22))
                                 Actor_CalculateIsFacingActor(pactor, pPlayer_2);
-                            if (!ModelLoader_IsReferenceQueued(BSTSingletonSDMBase_pinstanceS_14, pactor) && pTopic && pprocess) {
+                            if (!ModelLoader_IsReferenceQueued(BSTSingletonSDMBase_pinstanceS_ModelLoader, pactor) && pTopic && pprocess) {
                                 AIProcess_SetDialogueTarget(pprocess, V(pPlayer_2)->Actor_GetActorHandle());
                                 const ObjectRefHandle &h = AsRefHandle(V(pPlayer_2)->Actor_GetActorHandle());
                                 pactor->hDialogueItemTarget = h;
@@ -841,9 +841,9 @@ void BGSSceneActionPlayerDialogue::UpdateAction(BGSScene *apParentScene) {
                                     BGSScene_SetLastSpeakerID(apParentScene, iActorID);
                                     BGSScene_SetLastTarget(apParentScene, pPlayer_2);
                                 }
-                                if (AIProcess_ProcessGreet_Actor_TESTopic_TESTopicInfo_bool_bool_bool_bool(pprocess, pactor, pTopic, pinfo, false, false, false, false)) {
-                                    MenuTopicManager_StopCamera(BSTSingletonSDMBase_pinstanceS_7);
-                                    MenuTopicManager_StartCamera(BSTSingletonSDMBase_pinstanceS_7);
+                                if (AIProcess_ProcessGreet_TESTopic(pprocess, pactor, pTopic, pinfo, false, false, false, false)) {
+                                    MenuTopicManager_StopCamera(BSTSingletonSDMBase_pinstanceS_MenuTopicManager);
+                                    MenuTopicManager_StartCamera(BSTSingletonSDMBase_pinstanceS_MenuTopicManager);
                                     iFlags |= 0x4000;
                                     if (TESTopicInfo_GetScene(pinfo) == apParentScene) {
                                         iFlags |= 0x2000;
@@ -860,7 +860,7 @@ void BGSSceneActionPlayerDialogue::UpdateAction(BGSScene *apParentScene) {
                                 BGSScene_SetLastSpeakerID(apParentScene, iActorID);
                                 BGSScene_SetLastTarget(apParentScene, pPlayer_2);
                             }
-                            MenuTopicManager_SetCanSkip(BSTSingletonSDMBase_pinstanceS_7, false);
+                            MenuTopicManager_SetCanSkip(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, false);
                             if (ExtraDataList_GetSayToExtra(spspeaker->spExtraList.pPtr)) {
                                 iFlags |= 0x4000;
                             } else {
@@ -903,10 +903,10 @@ void BGSSceneActionPlayerDialogue::UpdateAction(BGSScene *apParentScene) {
                 BGSScene_StartWalkAway(apParentScene);
             }
         } else {
-            ViewCasterData currentVCData = BSTSingletonSDMBase_pinstanceS_58->GetViewCasterData();
+            ViewCasterData currentVCData = BSTSingletonSDMBase_pinstanceS_ViewCaster->GetViewCasterData();
             NiPointer<TESObjectREFR> spcurrentpickref = GetSmartPointer(currentVCData.hActivatePickRef);
             if (V(spref)->Get3D() && spcurrentpickref == spref) {
-                MenuTopicManager_SetSpeaker(BSTSingletonSDMBase_pinstanceS_7, spref);
+                MenuTopicManager_SetSpeaker(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, spref);
                 PlayerCharacter_SetLastDialogueInput(pPlayer_2, 4);
                 if (V(spref)->GetCurrentScene() &&
                     V(pPlayer_2)->GetCurrentScene() != V(spref)->GetCurrentScene()) {
@@ -1499,7 +1499,7 @@ public:
 // The singleton's instance pointer, read at its use through its placeholder because the checker binds only
 // placeholders: the zero-initialised function-local static pinstanceS of the singleton base's QInstancePtr (src: PDB 1.10.155),
 // which the game reads where the code calls QInstance().
-extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_19;   // BGSStoryTeller's pinstanceS (src: PDB 1.10.155)
+extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;   // BGSStoryTeller's pinstanceS (src: PDB 1.10.155)
 
 // src: PDB 1.10.155 (class, the destructor, members; the size, 0x20)
 class BGSSceneAction
@@ -1604,12 +1604,12 @@ TESTopicInfo* BGSSceneActionPlayerDialogue::GetCurrentTopicInfo(BGSScene* apPare
                 BGSKeyword* pKeyword = QResponseSubtypeKeyword(aeType);
                 DIALOGUE_SUBTYPE eSubtype = pKeyword ? DST_PLAYERDIALOGUE_CUSTOM : DST_PLAYERDIALOGUE_PLAYER_RUMOR;
 
-                pTopicInfo = BSTSingletonSDMBase_pinstanceS_19->GetRunningQuestTopicInfo(
+                pTopicInfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(
                     DT_PLAYERDIALOGUE, eSubtype, pPlayer_2, apTarget, 0, 0, pKeyword);
                 if (!pTopicInfo && eSubtype == DST_PLAYERDIALOGUE_PLAYER_RUMOR)
                 {
                     pPlayer_2->ClearRumorInfos();
-                    pTopicInfo = BSTSingletonSDMBase_pinstanceS_19->GetRunningQuestTopicInfo(
+                    pTopicInfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(
                         DT_PLAYERDIALOGUE, eSubtype, pPlayer_2, apTarget, 0, 0, QResponseSubtypeKeyword(aeType));
                 }
             }
@@ -1627,12 +1627,12 @@ TESTopicInfo* BGSSceneActionPlayerDialogue::GetCurrentTopicInfo(BGSScene* apPare
                 BGSKeyword* pKeyword = QNPCResponseSubtypeKeyword(aeType);
                 DIALOGUE_SUBTYPE eSubtype = pKeyword ? DST_PLAYERDIALOGUE_CUSTOM : DST_PLAYERDIALOGUE_PLAYER_RUMOR;
 
-                pTopicInfo = BSTSingletonSDMBase_pinstanceS_19->GetRunningQuestTopicInfo(
+                pTopicInfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(
                     DT_PLAYERDIALOGUE, eSubtype, spref, pPlayer_2, 0, 0, pKeyword);
                 if (!pTopicInfo && eSubtype == DST_PLAYERDIALOGUE_PLAYER_RUMOR)
                 {
                     pPlayer_2->ClearRumorInfos();
-                    pTopicInfo = BSTSingletonSDMBase_pinstanceS_19->GetRunningQuestTopicInfo(
+                    pTopicInfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(
                         DT_PLAYERDIALOGUE, eSubtype, spref, pPlayer_2, 0, 0, QNPCResponseSubtypeKeyword(aeType));
                 }
             }

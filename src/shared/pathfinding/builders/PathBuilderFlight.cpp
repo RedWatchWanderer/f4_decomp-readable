@@ -12,27 +12,27 @@
 #include "MemoryManager.h"
 
 // @f4 0x14079b400
-namespace ns_lambda_3917b636_operator_call_PathBuilderFlight {
+namespace ns_PathBuilderFlight_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_PathBuilderFlight(uint32_t* key, uint64_t* value) {
+bool PathBuilderFlight_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_PathBuilderFlight
+}   // namespace ns_PathBuilderFlight_lambda_3917b636_operator_call
 
 // @f4 0x14079b450
-namespace ns_lambda_4b841932_operator_call_PathBuilderFlight {
+namespace ns_PathBuilderFlight_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -40,49 +40,49 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_PathBuilderFlight(void* context, ManagedObject* const& object)
+bool PathBuilderFlight_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_PathBuilderFlight
+}   // namespace ns_PathBuilderFlight_lambda_4b841932_operator_call
 
 // @f4 0x14079b4b0
-namespace ns_lambda_29b99ba2_operator_call {
+namespace ns_PathBuilderFlight_lambda_29b99ba2_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_29b99ba2_operator_call(Target** slot)
+int PathBuilderFlight_lambda_29b99ba2_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_29b99ba2_operator_call
+}   // namespace ns_PathBuilderFlight_lambda_29b99ba2_operator_call
 
 // @f4 0x14079b4e0
-namespace ns_lambda_214aefa3_operator_call {
+namespace ns_PathBuilderFlight_lambda_214aefa3_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_214aefa3_operator_call(Target** slot)
+int PathBuilderFlight_lambda_214aefa3_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_214aefa3_operator_call
+}   // namespace ns_PathBuilderFlight_lambda_214aefa3_operator_call
 
 // @f4 0x1407a1010
 namespace ns_PathBuilderFlight_GetMaximumHeightAtLocation {
@@ -345,11 +345,11 @@ struct LandingActorFunctor {
     uint32_t operator()(uint32_t& arHandle) const;
 };
 
-extern "C" ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
-extern "C" uint32_t lambda_1db7676f_operator_call(const LandingActorFunctor* apFunctor, uint32_t* apHandle);
+extern "C" ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
+extern "C" uint32_t PathBuilderFlight_lambda_1db7676f_operator_call(const LandingActorFunctor* apFunctor, uint32_t* apHandle);
 
 inline uint32_t LandingActorFunctor::operator()(uint32_t& arHandle) const {
-    return lambda_1db7676f_operator_call(this, &arHandle);
+    return PathBuilderFlight_lambda_1db7676f_operator_call(this, &arHandle);
 }
 
 namespace PathBuilderFlight {
@@ -357,54 +357,54 @@ namespace PathBuilderFlight {
 void AddAvoidNodesForLandingActors(
     const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>& arspRef,
     BSPathingAvoidNodeArray& arAvoidNodeA) {
-    ProcessLists* pLists = BSTSingletonSDMBase_pinstanceS_15;
+    ProcessLists* pLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     pLists->highActorHandles.ForEach(LandingActorFunctor(arspRef, arAvoidNodeA));
 }
 }
 }   // namespace ns_PathBuilderFlight_AddAvoidNodesForLandingActors
 
 // @f4 0x1407a2000
-namespace ns_lambda_14507834_operator_call {
+namespace ns_PathBuilderFlight_lambda_14507834_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_14507834_operator_call(uint32_t* key, uint64_t* value) {
+bool PathBuilderFlight_lambda_14507834_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_14507834_operator_call
+}   // namespace ns_PathBuilderFlight_lambda_14507834_operator_call
 
 // @f4 0x1407a2080
-namespace ns_lambda_465b419e_operator_call {
+namespace ns_PathBuilderFlight_lambda_465b419e_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_465b419e_operator_call(uint32_t* key, uint64_t* value) {
+bool PathBuilderFlight_lambda_465b419e_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_465b419e_operator_call
+}   // namespace ns_PathBuilderFlight_lambda_465b419e_operator_call
 
 // @f4 0x1407a2110
-namespace ns_lambda_9a35fde6_operator_call {
+namespace ns_PathBuilderFlight_lambda_9a35fde6_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -416,27 +416,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_9a35fde6_operator_call(void* context, Entry** item)
+bool PathBuilderFlight_lambda_9a35fde6_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_9a35fde6_operator_call
+}   // namespace ns_PathBuilderFlight_lambda_9a35fde6_operator_call
 
 // @f4 0x1407a2160
-namespace ns_lambda_9a35fde6_helper_func_cdecl {
+namespace ns_PathBuilderFlight_lambda_9a35fde6_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -444,53 +444,53 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9a35fde6_helper_func_cdecl(ManagedObject* const& object)
+bool PathBuilderFlight_lambda_9a35fde6_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_9a35fde6_helper_func_cdecl
+}   // namespace ns_PathBuilderFlight_lambda_9a35fde6_helper_func_cdecl
 
 // @f4 0x1407a21e0
-namespace ns_lambda_5683a629_operator_call {
+namespace ns_PathBuilderFlight_lambda_5683a629_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_5683a629_operator_call(void*, void** handle)
+bool PathBuilderFlight_lambda_5683a629_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_5683a629_operator_call
+}   // namespace ns_PathBuilderFlight_lambda_5683a629_operator_call
 
 // @f4 0x1407a2200
-namespace ns_lambda_5683a629_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_PathBuilderFlight_lambda_5683a629_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_5683a629_helper_func_cdecl(void* const& item)
+bool PathBuilderFlight_lambda_5683a629_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_5683a629_helper_func_cdecl
+}   // namespace ns_PathBuilderFlight_lambda_5683a629_helper_func_cdecl
 
 // @f4 0x1407a2270
-namespace ns_lambda_16c74d9f_operator_call {
+namespace ns_PathBuilderFlight_lambda_16c74d9f_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -508,28 +508,28 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_16c74d9f_operator_call(TypeMatcher* matcher, Form** slot)
+int PathBuilderFlight_lambda_16c74d9f_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_16c74d9f_operator_call
+}   // namespace ns_PathBuilderFlight_lambda_16c74d9f_operator_call
 
 // @f4 0x1407a22b0
-namespace ns_lambda_625ab797_operator_call {
+namespace ns_PathBuilderFlight_lambda_625ab797_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_625ab797_operator_call(void* apArg1)
+int PathBuilderFlight_lambda_625ab797_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_625ab797_operator_call
+}   // namespace ns_PathBuilderFlight_lambda_625ab797_operator_call
 
 // @f4 0x1407a22f0
-namespace ns_lambda_db265b39_operator_call {
+namespace ns_PathBuilderFlight_lambda_db265b39_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -547,13 +547,13 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_db265b39_operator_call(TypeMatcher* matcher, Form** slot)
+int PathBuilderFlight_lambda_db265b39_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_db265b39_operator_call
+}   // namespace ns_PathBuilderFlight_lambda_db265b39_operator_call
 
 // @f4 0x1407a23a0
 namespace ns_BSTArray_Add_PathBuilderFlight {
@@ -612,7 +612,7 @@ template unsigned int BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::Add<N
 }   // namespace ns_BSTArray_Add_PathBuilderFlight
 
 // @f4 0x1407a2450
-namespace ns_BSTArray_ConstructItems_u_int_u_int_PathBuilderFlight_ActionInfo {
+namespace ns_BSTArray_ConstructItems_PathBuilderFlight {
 // src: PC_PDB_2019 0x1407a2450
 // BSTArray<PathBuilderFlight::ActionInfo,BSScrapArrayAllocator>::ConstructItems<PathBuilderFlight::ActionInfo const&>
 // (Shared/Pathfinding/Builders/PathBuilderFlight.cpp)
@@ -661,10 +661,10 @@ void BSTArray<T, Allocator>::ConstructItems(unsigned int aiStartIndex, unsigned 
 }
 
 template void BSTArray<PathBuilderFlight::ActionInfo, BSScrapArrayAllocator>::ConstructItems<const PathBuilderFlight::ActionInfo&>(unsigned int, unsigned int, const PathBuilderFlight::ActionInfo&);
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_PathBuilderFlight_ActionInfo
+}   // namespace ns_BSTArray_ConstructItems_PathBuilderFlight
 
 // @f4 0x1407a2650
-namespace ns_BSTArray_ConstructItems_PathBuilderFlight {
+namespace ns_BSTArray_ConstructItems_BSPathingAvoidNode_PathBuilderFlight {
 class NiPoint3 {
 public:
     float x, y, z;
@@ -697,14 +697,14 @@ void BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::ConstructItems<NiPoint
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) BSPathingAvoidNode(aP0, aP1, aP2);
 }
-}   // namespace ns_BSTArray_ConstructItems_PathBuilderFlight
+}   // namespace ns_BSTArray_ConstructItems_BSPathingAvoidNode_PathBuilderFlight
 
 // @f4 0x1407a27b0
 namespace ns_BSTArray_ForEach_lambda_1db7676f {
 class Visitor
 {
 public:
-    uint32_t lambda_1db7676f_operator_call(uint32_t* value);
+    uint32_t PathBuilderFlight_lambda_1db7676f_operator_call(uint32_t* value);
 };
 
 class ValueArray
@@ -725,7 +725,7 @@ uint32_t ValueArray::BSTArray_ForEach_lambda_1db7676f(Visitor* visitor)
     for (uint32_t* element = begin; element != end; ++element)
     {
         uint32_t value = *element;
-        result = visitor->lambda_1db7676f_operator_call(&value);
+        result = visitor->PathBuilderFlight_lambda_1db7676f_operator_call(&value);
         if (result != 1)
             break;
     }
@@ -734,7 +734,7 @@ uint32_t ValueArray::BSTArray_ForEach_lambda_1db7676f(Visitor* visitor)
 }   // namespace ns_BSTArray_ForEach_lambda_1db7676f
 
 // @f4 0x1407a2830
-namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderFlight {
+namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestFly {
 class PathingRequestFly;
 class PathBuilderFlight
 {
@@ -742,10 +742,10 @@ public:
     class PathBuilderFlyPath;
 };
 
-char* BSTSingletonImplicit_QInstance_QuestPathingRequest_2();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+char* BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase();
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 bool BSTScatterTableKernel_SetAt_QuestPathingRequest_2(char* registry, void* entries, unsigned int hash, unsigned int* key, void** factory, bool* inserted);
-void BSTScatterTableBase_Rehash_QuestPathingRequest_2(char* registry);
+void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(char* registry);
 
 // src: RTTI (AutoRegisterPathBuilderFactory<PathingRequestFly, PathBuilderFlight::PathBuilderFlyPath>)
 template <class Request, class Builder>
@@ -764,26 +764,26 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 {
     const unsigned int key = typeId;
     void* factory = this;
-    char* registry = BSTSingletonImplicit_QInstance_QuestPathingRequest_2() + 8;
+    char* registry = BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase() + 8;
     unsigned int hashOut;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hashOut, key, 0);
+    BSCRC32_GenerateCRC_2(&hashOut, key, 0);
     const unsigned int hash = hashOut;
     bool inserted;
     while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(registry, *(void**)(registry + 0x618), hash, &typeId, &factory, &inserted))
     {
-        BSTScatterTableBase_Rehash_QuestPathingRequest_2(registry);
+        BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(registry);
     }
 }
 
 template AutoRegisterPathBuilderFactory<PathingRequestFly, PathBuilderFlight::PathBuilderFlyPath>::AutoRegisterPathBuilderFactory(unsigned int);
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderFlight
+}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestFly
 
 // @f4 0x1407a28f0
-namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderFlight_2 {
-void* BSTSingletonImplicit_QInstance_QuestPathingRequest_2();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* out, unsigned int key, unsigned int seed);
+namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestFlyAction {
+void* BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase();
+void BSCRC32_GenerateCRC_2(unsigned int* out, unsigned int key, unsigned int seed);
 bool BSTScatterTableKernel_SetAt_QuestPathingRequest_2(void* table, void* nodes, unsigned int hash, unsigned int* key, void** value, void* slot);
-void BSTScatterTableBase_Rehash_QuestPathingRequest_2(void* table);
+void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(void* table);
 
 // One node of the pathing factory's class map.
 struct PathBuilderFactoryNode {
@@ -812,14 +812,14 @@ public:
 
 // Vtable of AutoRegisterPathBuilderFactory<PathingRequestFlyAction,
 // PathBuilderFlight::PathBuilderFlyActionPath>.  src: RTTI
-extern char AutoRegisterPathBuilderFactory_vftable_5;
+extern char AutoRegisterPathBuilderFactory_vftable_PathingRequestFlyAction;
 
 __forceinline bool InsertWithGrow(PathBuilderFactoryTable* table, unsigned int hash, unsigned int* key, void** value)
 {
     bool slot;
     while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(table, table->nodesPtr, hash, key, value, &slot))
     {
-        BSTScatterTableBase_Rehash_QuestPathingRequest_2(table);
+        BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(table);
     }
     return true;
 }
@@ -830,19 +830,19 @@ __forceinline bool InsertWithGrow(PathBuilderFactoryTable* table, unsigned int h
 void* RegisterFlyActionPathBuilderFactory(void* object, unsigned int classID)
 {
     unsigned int hashKey = classID;
-    *(void**)object = &AutoRegisterPathBuilderFactory_vftable_5;
+    *(void**)object = &AutoRegisterPathBuilderFactory_vftable_PathingRequestFlyAction;
     void* self = object;
-    PathingFactoryManager* manager = (PathingFactoryManager*)BSTSingletonImplicit_QInstance_QuestPathingRequest_2();
+    PathingFactoryManager* manager = (PathingFactoryManager*)BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase();
     PathBuilderFactoryTable* table = &manager->table;
     unsigned int hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, hashKey, 0);
+    BSCRC32_GenerateCRC_2(&hash, hashKey, 0);
     InsertWithGrow(table, hash, &classID, &self);
     return object;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderFlight_2
+}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestFlyAction
 
 // @f4 0x1407a29b0
-namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderFlight_3 {
+namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestFlyHover {
 class PathingRequestFlyHover;
 class PathBuilderFlight
 {
@@ -850,10 +850,10 @@ public:
     class PathBuilderFlyHoverPath;
 };
 
-char* BSTSingletonImplicit_QInstance_QuestPathingRequest_2();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+char* BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase();
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 bool BSTScatterTableKernel_SetAt_QuestPathingRequest_2(char* registry, void* entries, unsigned int hash, unsigned int* key, void** factory, bool* inserted);
-void BSTScatterTableBase_Rehash_QuestPathingRequest_2(char* registry);
+void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(char* registry);
 
 // src: RTTI (AutoRegisterPathBuilderFactory<PathingRequestFlyHover, PathBuilderFlight::PathBuilderFlyHoverPath>)
 template <class Request, class Builder>
@@ -872,22 +872,22 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 {
     const unsigned int key = typeId;
     void* factory = this;
-    char* registry = BSTSingletonImplicit_QInstance_QuestPathingRequest_2() + 8;
+    char* registry = BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase() + 8;
     unsigned int hashOut;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hashOut, key, 0);
+    BSCRC32_GenerateCRC_2(&hashOut, key, 0);
     const unsigned int hash = hashOut;
     bool inserted;
     while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(registry, *(void**)(registry + 0x618), hash, &typeId, &factory, &inserted))
     {
-        BSTScatterTableBase_Rehash_QuestPathingRequest_2(registry);
+        BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(registry);
     }
 }
 
 template AutoRegisterPathBuilderFactory<PathingRequestFlyHover, PathBuilderFlight::PathBuilderFlyHoverPath>::AutoRegisterPathBuilderFactory(unsigned int);
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderFlight_3
+}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestFlyHover
 
 // @f4 0x1407a2a70
-namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderFlight_4 {
+namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestFlyLand {
 class PathingRequestFlyLand;
 class PathBuilderFlight
 {
@@ -895,10 +895,10 @@ public:
     class PathBuilderFlyLandPath;
 };
 
-char* BSTSingletonImplicit_QInstance_QuestPathingRequest_2();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+char* BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase();
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 bool BSTScatterTableKernel_SetAt_QuestPathingRequest_2(char* registry, void* entries, unsigned int hash, unsigned int* key, void** factory, bool* inserted);
-void BSTScatterTableBase_Rehash_QuestPathingRequest_2(char* registry);
+void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(char* registry);
 
 // src: RTTI (AutoRegisterPathBuilderFactory<PathingRequestFlyLand, PathBuilderFlight::PathBuilderFlyLandPath>)
 template <class Request, class Builder>
@@ -917,22 +917,22 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 {
     const unsigned int key = typeId;
     void* factory = this;
-    char* registry = BSTSingletonImplicit_QInstance_QuestPathingRequest_2() + 8;
+    char* registry = BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase() + 8;
     unsigned int hashOut;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hashOut, key, 0);
+    BSCRC32_GenerateCRC_2(&hashOut, key, 0);
     const unsigned int hash = hashOut;
     bool inserted;
     while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(registry, *(void**)(registry + 0x618), hash, &typeId, &factory, &inserted))
     {
-        BSTScatterTableBase_Rehash_QuestPathingRequest_2(registry);
+        BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(registry);
     }
 }
 
 template AutoRegisterPathBuilderFactory<PathingRequestFlyLand, PathBuilderFlight::PathBuilderFlyLandPath>::AutoRegisterPathBuilderFactory(unsigned int);
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderFlight_4
+}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestFlyLand
 
 // @f4 0x1407a2b30
-namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderFlight_5 {
+namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestFlyOrbit {
 class PathingRequestFlyOrbit;
 class PathBuilderFlight
 {
@@ -940,10 +940,10 @@ public:
     class PathBuilderFlyOrbitPath;
 };
 
-char* BSTSingletonImplicit_QInstance_QuestPathingRequest_2();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+char* BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase();
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 bool BSTScatterTableKernel_SetAt_QuestPathingRequest_2(char* registry, void* entries, unsigned int hash, unsigned int* key, void** factory, bool* inserted);
-void BSTScatterTableBase_Rehash_QuestPathingRequest_2(char* registry);
+void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(char* registry);
 
 // src: RTTI (AutoRegisterPathBuilderFactory<PathingRequestFlyOrbit, PathBuilderFlight::PathBuilderFlyOrbitPath>)
 template <class Request, class Builder>
@@ -962,22 +962,22 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 {
     const unsigned int key = typeId;
     void* factory = this;
-    char* registry = BSTSingletonImplicit_QInstance_QuestPathingRequest_2() + 8;
+    char* registry = BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase() + 8;
     unsigned int hashOut;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hashOut, key, 0);
+    BSCRC32_GenerateCRC_2(&hashOut, key, 0);
     const unsigned int hash = hashOut;
     bool inserted;
     while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(registry, *(void**)(registry + 0x618), hash, &typeId, &factory, &inserted))
     {
-        BSTScatterTableBase_Rehash_QuestPathingRequest_2(registry);
+        BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(registry);
     }
 }
 
 template AutoRegisterPathBuilderFactory<PathingRequestFlyOrbit, PathBuilderFlight::PathBuilderFlyOrbitPath>::AutoRegisterPathBuilderFactory(unsigned int);
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderFlight_5
+}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestFlyOrbit
 
 // @f4 0x1407a2bf0
-namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderFlight_6 {
+namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestFlyTakeOff {
 class PathingRequestFlyTakeOff;
 class PathBuilderFlight
 {
@@ -985,10 +985,10 @@ public:
     class PathBuilderFlyTakeOffPath;
 };
 
-char* BSTSingletonImplicit_QInstance_QuestPathingRequest_2();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+char* BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase();
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 bool BSTScatterTableKernel_SetAt_QuestPathingRequest_2(char* registry, void* entries, unsigned int hash, unsigned int* key, void** factory, bool* inserted);
-void BSTScatterTableBase_Rehash_QuestPathingRequest_2(char* registry);
+void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(char* registry);
 
 // src: RTTI (AutoRegisterPathBuilderFactory<PathingRequestFlyTakeOff, PathBuilderFlight::PathBuilderFlyTakeOffPath>)
 template <class Request, class Builder>
@@ -1007,19 +1007,19 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 {
     const unsigned int key = typeId;
     void* factory = this;
-    char* registry = BSTSingletonImplicit_QInstance_QuestPathingRequest_2() + 8;
+    char* registry = BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase() + 8;
     unsigned int hashOut;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hashOut, key, 0);
+    BSCRC32_GenerateCRC_2(&hashOut, key, 0);
     const unsigned int hash = hashOut;
     bool inserted;
     while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(registry, *(void**)(registry + 0x618), hash, &typeId, &factory, &inserted))
     {
-        BSTScatterTableBase_Rehash_QuestPathingRequest_2(registry);
+        BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(registry);
     }
 }
 
 template AutoRegisterPathBuilderFactory<PathingRequestFlyTakeOff, PathBuilderFlight::PathBuilderFlyTakeOffPath>::AutoRegisterPathBuilderFactory(unsigned int);
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderFlight_6
+}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestFlyTakeOff
 
 // @f4 0x1407a2cb0
 namespace ns_BSScrapArray_PathBuilderFlight_ActionInfo_ctor {
@@ -1058,7 +1058,7 @@ ScrapRecordArray* BSScrapArray_PathBuilderFlight_ActionInfo_ctor(ScrapRecordArra
 }   // namespace ns_BSScrapArray_PathBuilderFlight_ActionInfo_ctor
 
 // @f4 0x1407a2d20
-namespace ns_BSScrapArray_NiPoint3_ctor_u_int {
+namespace ns_BSScrapArray_NiPoint3_ctor_uint_PathBuilderFlight {
 class ScrapHeap;
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1084,18 +1084,18 @@ NiPoint3ScrapArray* NiPoint3ScrapArray::BSScrapArray(uint32_t count)
     BSTArrayBase_InitialReserve(this, functor, count, 12  /* sizeof(NiPoint3) */);
     return this;
 }
-}   // namespace ns_BSScrapArray_NiPoint3_ctor_u_int
+}   // namespace ns_BSScrapArray_NiPoint3_ctor_uint_PathBuilderFlight
 
 // @f4 0x1407a2d90
-namespace ns_BSScrapArray_NiPoint3_ctor_u_int_u_int {
-void BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_u_int_u_int(void* apThis);
+namespace ns_BSScrapArray_NiPoint3_ctor_uint_PathBuilderFlight_2 {
+void BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_uint(void* apThis);
 
-void* BSScrapArray_NiPoint3_ctor_u_int_u_int(void* apThis)
+void* BSScrapArray_NiPoint3_ctor_uint(void* apThis)
 {
-	BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_u_int_u_int(apThis);
+	BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_uint(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScrapArray_NiPoint3_ctor_u_int_u_int
+}   // namespace ns_BSScrapArray_NiPoint3_ctor_uint_PathBuilderFlight_2
 
 // @f4 0x1407a2dc0
 namespace ns_BSTArray_PathBuilderFlight_ActionInfo_BSScrapArrayAllocator_ctor {
@@ -1127,7 +1127,7 @@ PathBuilderFlight_ActionInfoScrapBSTArray* PathBuilderFlight_ActionInfoScrapBSTA
 }   // namespace ns_BSTArray_PathBuilderFlight_ActionInfo_BSScrapArrayAllocator_ctor
 
 // @f4 0x1407a2e30
-namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_u_int {
+namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_uint_PathBuilderFlight {
 class ScrapHeap;
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1153,22 +1153,22 @@ NiPoint3ScrapBSTArray* NiPoint3ScrapBSTArray::BSTArray(uint32_t count)
     BSTArrayBase_InitialReserve(this, functor, count, 12  /* sizeof(NiPoint3) */);
     return this;
 }
-}   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_u_int
+}   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_uint_PathBuilderFlight
 
 // @f4 0x1407a2ea0
-namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_u_int_u_int {
+namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_uint_PathBuilderFlight_2 {
 extern "C" {
     extern void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
     void __fastcall BSTArrayBase_ctor(void* scrap);
     bool __fastcall BSTArrayBase_InitialReserve(void* scrap, void* functor, uint32_t count, uint32_t elemSz);
 }
 
-struct _1407a2ea0_Functor {
+struct Functor {
     void* vtbl;
     void* target;
 };
 
-struct _1407a2ea0_Arr {
+struct Arr {
     void* data;
     uint64_t f08;
     uint32_t f10;
@@ -1176,16 +1176,16 @@ struct _1407a2ea0_Arr {
     uint32_t size;
 
     // src: reasoned name
-    _1407a2ea0_Arr* __fastcall InitCap(uint32_t a, uint32_t b);
+    Arr* __fastcall InitCap(uint32_t a, uint32_t b);
 };
 
 // Initializes scrap array fields and reserves capacity up to max(a, b).
-_1407a2ea0_Arr* __fastcall _1407a2ea0_Arr::InitCap(uint32_t a, uint32_t b) {
+Arr* __fastcall Arr::InitCap(uint32_t a, uint32_t b) {
     data = 0;
     f08 = 0;
     f10 = 0;
     BSTArrayBase_ctor(&size);
-    _1407a2ea0_Functor fn;
+    Functor fn;
     fn.vtbl = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     size = 0;
     fn.target = this;
@@ -1196,7 +1196,7 @@ _1407a2ea0_Arr* __fastcall _1407a2ea0_Arr::InitCap(uint32_t a, uint32_t b) {
     }
     return this;
 }
-}   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_u_int_u_int
+}   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_uint_PathBuilderFlight_2
 
 // @f4 0x1407a31c0
 namespace ns_BSScrapArray_PathBuilderFlight_ActionInfo_dtor {
@@ -1330,7 +1330,7 @@ void HandleList::BSPathingAvoidNodeArray_dtor() {
 }   // namespace ns_BSPathingAvoidNodeArray_dtor
 
 // @f4 0x1407a3430
-namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlight {
+namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFly {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -1344,7 +1344,7 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlight(PolymorphicObject* object, uint32_t flags)
+void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFly(PolymorphicObject* object, uint32_t flags)
 {
     object->vtable = &IPathBuilderFactoryBase_vftable;
 
@@ -1360,10 +1360,10 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlight(Poly
 
     return object;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlight
+}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFly
 
 // @f4 0x1407a3480
-namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlight_2 {
+namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyAction {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -1377,7 +1377,7 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlight_2(PolymorphicObject* object, uint32_t flags)
+void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyAction(PolymorphicObject* object, uint32_t flags)
 {
     object->vtable = &IPathBuilderFactoryBase_vftable;
 
@@ -1393,10 +1393,10 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlight_2(Po
 
     return object;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlight_2
+}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyAction
 
 // @f4 0x1407a34d0
-namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlight_3 {
+namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyHover {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -1410,7 +1410,7 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlight_3(PolymorphicObject* object, uint32_t flags)
+void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyHover(PolymorphicObject* object, uint32_t flags)
 {
     object->vtable = &IPathBuilderFactoryBase_vftable;
 
@@ -1426,10 +1426,10 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlight_3(Po
 
     return object;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlight_3
+}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyHover
 
 // @f4 0x1407a3520
-namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlight_4 {
+namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyLand {
 struct MemoryManager;
 struct PathBuilderFactoryVTable;
 
@@ -1437,7 +1437,7 @@ struct FlyLandPathBuilderFactory
 {
     const PathBuilderFactoryVTable* vtable;
 
-    FlyLandPathBuilderFactory* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlight_4(uint32_t deletionFlags);
+    FlyLandPathBuilderFactory* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyLand(uint32_t deletionFlags);
 };
 
 extern const PathBuilderFactoryVTable IPathBuilderFactoryBase_vftable;
@@ -1447,7 +1447,7 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-FlyLandPathBuilderFactory* FlyLandPathBuilderFactory::AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlight_4(uint32_t deletionFlags)
+FlyLandPathBuilderFactory* FlyLandPathBuilderFactory::AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyLand(uint32_t deletionFlags)
 {
     vtable = &IPathBuilderFactoryBase_vftable;
     const uint32_t freeStorage = 1;
@@ -1459,10 +1459,10 @@ FlyLandPathBuilderFactory* FlyLandPathBuilderFactory::AutoRegisterPathBuilderFac
     }
     return this;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlight_4
+}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyLand
 
 // @f4 0x1407a3570
-namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlight_5 {
+namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyOrbit {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -1476,7 +1476,7 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlight_5(PolymorphicObject* object, uint32_t flags)
+void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyOrbit(PolymorphicObject* object, uint32_t flags)
 {
     object->vtable = &IPathBuilderFactoryBase_vftable;
 
@@ -1492,10 +1492,10 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlight_5(Po
 
     return object;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlight_5
+}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyOrbit
 
 // @f4 0x1407a35c0
-namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlight_6 {
+namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyTakeOff {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -1509,7 +1509,7 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlight_6(PolymorphicObject* object, uint32_t flags)
+void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyTakeOff(PolymorphicObject* object, uint32_t flags)
 {
     object->vtable = &IPathBuilderFactoryBase_vftable;
 
@@ -1525,7 +1525,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlight_6(Po
 
     return object;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlight_6
+}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyTakeOff
 
 // @f4 0x1407a3610
 namespace ns_BSPathingNode_scalar_deleting_dtor {
@@ -1575,7 +1575,7 @@ uint32_t UintArrayScrap::BSTArray_float_BSScrapArrayAllocator_Add_PathBuilderFli
 // @f4 0x1407a36e0
 namespace ns_BSTArray_PathBuilderFlight_ActionInfo_BSScrapArrayAllocator_Add {
 extern "C" void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-extern "C" void BSTArray_ConstructItems_u_int_u_int_PathBuilderFlight_ActionInfo(void* self, uint32_t index, uint32_t count, void* item);
+extern "C" void BSTArray_ConstructItems_PathBuilderFlight(void* self, uint32_t index, uint32_t count, void* item);
 
 struct BSScrapArrayAllocator {
     uint8_t unk00[0x10];
@@ -1590,7 +1590,7 @@ extern "C" uint32_t BSTArray_PathBuilderFlight_ActionInfo_BSScrapArrayAllocator_
     *(void**)&functor = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     uint32_t index = self->array.AddUninitialized(functor, self->size, 0x30);
     if (index != 0xFFFFFFFFU) {
-        BSTArray_ConstructItems_u_int_u_int_PathBuilderFlight_ActionInfo(self, index, 1, item);
+        BSTArray_ConstructItems_PathBuilderFlight(self, index, 1, item);
     }
     return index;
 }
@@ -1599,7 +1599,7 @@ extern "C" uint32_t BSTArray_PathBuilderFlight_ActionInfo_BSScrapArrayAllocator_
 // @f4 0x1407a3780
 namespace ns_BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_AddBack {
 extern "C" bool BSTList_CreateList_PathBuilderFlight(void* self);
-extern "C" void* BSTList_CreateNode_PathBuilderFlight_ActionPathData(void* self, void* value);
+extern "C" void* BSTList_CreateNode_PathBuilderFlight(void* self, void* value);
 
 // One node of the circular doubly linked list.  src: reasoned name
 struct LinkNode
@@ -1625,7 +1625,7 @@ bool BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_AddBack(Link
 {
     if (self->m_pHead || BSTList_CreateList_PathBuilderFlight(self))
     {
-        LinkNode* node = (LinkNode*)BSTList_CreateNode_PathBuilderFlight_ActionPathData(self, value);
+        LinkNode* node = (LinkNode*)BSTList_CreateNode_PathBuilderFlight(self, value);
         if (node)
         {
             node->m_pNext = self->m_pHead;
@@ -1688,7 +1688,7 @@ extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* init
 class ScrapHeap;
 
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
-extern void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, size_t bytes, uint32_t alignment);
+extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
 void* BSTListScrapAllocator_PathBuilderFlight_ActionPathData_Allocate()
 {
@@ -1696,7 +1696,7 @@ void* BSTListScrapAllocator_PathBuilderFlight_ActionPathData_Allocate()
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate_u_int64_u_int64(heap, 72, 8);
+    return ScrapHeap_Allocate(heap, 72, 8);
 }
 }   // namespace ns_BSTListScrapAllocator_PathBuilderFlight_ActionPathData_Allocate
 
@@ -1838,7 +1838,7 @@ void BSPathingSolution_ClearCurrentDetailedPath(Owner* owner)
 namespace ns_BSTList_CreateList_PathBuilderFlight {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
-extern "C" void* ScrapHeap_Allocate_u_int64_u_int64(void* self, uint32_t size, uint32_t align);
+extern "C" void* ScrapHeap_Allocate(void* self, uint32_t size, uint32_t align);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
@@ -1853,7 +1853,7 @@ extern "C" bool BSTList_CreateList_PathBuilderFlight(Node** self)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    Node* node = static_cast<Node*>(ScrapHeap_Allocate_u_int64_u_int64(heap, 0x48, 8));
+    Node* node = static_cast<Node*>(ScrapHeap_Allocate(heap, 0x48, 8));
     *self = node;
     if (node != nullptr) {
         node->next = node;
@@ -1865,7 +1865,7 @@ extern "C" bool BSTList_CreateList_PathBuilderFlight(Node** self)
 }   // namespace ns_BSTList_CreateList_PathBuilderFlight
 
 // @f4 0x1407a40c0
-namespace ns_BSTList_CreateNode_PathBuilderFlight_ActionPathData {
+namespace ns_BSTList_CreateNode_PathBuilderFlight {
 namespace PathBuilderFlight
 {
 // One leg of a flight path: entry/action directions and positions and the
@@ -1911,7 +1911,7 @@ extern "C" unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(unsigned char*, unsigned int*);
 extern "C" void* MemoryManager_GetThreadScrapHeap(void*);
-extern "C" void* ScrapHeap_Allocate_u_int64_u_int64(void*, size_t, size_t);
+extern "C" void* ScrapHeap_Allocate(void*, size_t, size_t);
 
 // Allocates a node in the thread's scrap heap and copies the payload into it.
 // src: PC_PDB_2019 0x1407a40c0
@@ -1920,7 +1920,7 @@ BSTListNode<T>* BSTList<T, Alloc>::CreateNode(const T& aP0)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTListNode<T>* node = (BSTListNode<T>*)ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer),
+    BSTListNode<T>* node = (BSTListNode<T>*)ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer),
         sizeof(BSTListNode<T>), __alignof(BSTListNode<T>));
     if (node != nullptr)
     {
@@ -1932,7 +1932,7 @@ BSTListNode<T>* BSTList<T, Alloc>::CreateNode(const T& aP0)
 }
 
 template class BSTList<PathBuilderFlight::ActionPathData, BSTListScrapAllocator>;
-}   // namespace ns_BSTList_CreateNode_PathBuilderFlight_ActionPathData
+}   // namespace ns_BSTList_CreateNode_PathBuilderFlight
 
 // @f4 0x1407a4180
 namespace ns_BSTListScrapAllocator_PathBuilderFlight_ActionPathData_Deallocate {
@@ -2123,7 +2123,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 
 bool BSTList_CreateList_PathBuilderFlight(void* source);
 void MemoryManager_UpdateInitState(void* lock, void* state);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* heap, uint32_t size, uint32_t alignment);
+void* ScrapHeap_Allocate(void* heap, uint32_t size, uint32_t alignment);
 
 Node** BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Insert(Node** source, Node** out, Node** list, const Data* data)
 {
@@ -2141,7 +2141,7 @@ Node** BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Insert(Nod
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     void* heap = MemoryManager_Instance_cbuffer.GetThreadScrapHeap();
-    Node* node = (Node*)ScrapHeap_Allocate_u_int64_u_int64(heap, 0x48, 8);
+    Node* node = (Node*)ScrapHeap_Allocate(heap, 0x48, 8);
     if (node == 0)
     {
         *out = *source;
@@ -2248,7 +2248,7 @@ void Array::BSTArray_BSPathingNode_BSTArrayHeapAllocator_SetAllocSize(uint32_t c
 }   // namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_SetAllocSize
 
 // @f4 0x1407a4710
-namespace ns_BSTArray_SetAllocSize_PathBuilderFlight {
+namespace ns_BSTArray_SetAllocSize_BSVirtualPathingNode {
 struct BSVirtualPathingNode;  // BSVirtualPathingNode
 
 // A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
@@ -2279,7 +2279,7 @@ void BSVirtualPathingNodeArraySmall112::SetAllocSize(uint32_t newSize)
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<112>> allocator(this);
     BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, 56  /* sizeof(BSVirtualPathingNode) */);
 }
-}   // namespace ns_BSTArray_SetAllocSize_PathBuilderFlight
+}   // namespace ns_BSTArray_SetAllocSize_BSVirtualPathingNode
 
 // @f4 0x142a66930
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathBuilderFlight {
@@ -2313,52 +2313,52 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PathBuilderFlight
 
 // @f4 0x142a66970
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathBuilderFlight {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathBuilderFlight();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathBuilderFlight()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathBuilderFlight);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathBuilderFlight
 
 // @f4 0x142a66980
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathBuilderFlight {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathBuilderFlight();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathBuilderFlight()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathBuilderFlight);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathBuilderFlight
 
 // @f4 0x142a66990
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PathBuilderFlight {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PathBuilderFlight();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PathBuilderFlight()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PathBuilderFlight);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PathBuilderFlight
 
 // @f4 0x142a669a0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PathBuilderFlight {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PathBuilderFlight();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PathBuilderFlight()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PathBuilderFlight);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PathBuilderFlight
 
 // @f4 0x142a669b0
 namespace ns_init_DEG_15_PathBuilderFlight {
@@ -2410,11 +2410,11 @@ void init_DEG_90_PathBuilderFlight()
 // @f4 0x142a66a30
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PathBuilderFlight {
 extern unsigned char EmptyIdentifierSC_PathBuilderFlight[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_PathBuilderFlight()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_PathBuilderFlight, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PathBuilderFlight, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PathBuilderFlight
 
@@ -2424,13 +2424,13 @@ namespace ns_init_PathBuilderFlight_autoRegisterPathBuilderFlyActionPath {
 extern unsigned char PathBuilderFlight_autoRegisterPathBuilderFlyActionPath[];
 
 uint32_t PathingRequestFlyAction_GetClassType();
-void AutoRegisterPathBuilderFactory_ctor_PathBuilderFlight_2(void*, uint32_t);
+void AutoRegisterPathBuilderFactory_ctor_PathingRequestFlyAction(void*, uint32_t);
 void atexit_atonexit(void (*)());
 void atexit_PathBuilderFlight_autoRegisterPathBuilderFlyActionPath();
 
 void init_PathBuilderFlight_autoRegisterPathBuilderFlyActionPath()
 {
-    AutoRegisterPathBuilderFactory_ctor_PathBuilderFlight_2(PathBuilderFlight_autoRegisterPathBuilderFlyActionPath, PathingRequestFlyAction_GetClassType());
+    AutoRegisterPathBuilderFactory_ctor_PathingRequestFlyAction(PathBuilderFlight_autoRegisterPathBuilderFlyActionPath, PathingRequestFlyAction_GetClassType());
     atexit_atonexit(atexit_PathBuilderFlight_autoRegisterPathBuilderFlyActionPath);
 }
 }   // namespace ns_init_PathBuilderFlight_autoRegisterPathBuilderFlyActionPath
@@ -2439,13 +2439,13 @@ void init_PathBuilderFlight_autoRegisterPathBuilderFlyActionPath()
 namespace ns_init_PathBuilderFlight_autoRegisterPathBuilderFlyHoverPath {
 extern char PathBuilderFlight_autoRegisterPathBuilderFlyHoverPath;
 int PathingRequestFlyHover_GetClassType();
-void AutoRegisterPathBuilderFactory_ctor_PathBuilderFlight_3(void* apThis, int aiValue);
+void AutoRegisterPathBuilderFactory_ctor_PathingRequestFlyHover(void* apThis, int aiValue);
 void atexit_PathBuilderFlight_autoRegisterPathBuilderFlyHoverPath();
 int atexit_atonexit(void (*apFunc)());
 
 void init_PathBuilderFlight_autoRegisterPathBuilderFlyHoverPath()
 {
-	AutoRegisterPathBuilderFactory_ctor_PathBuilderFlight_3(&PathBuilderFlight_autoRegisterPathBuilderFlyHoverPath, PathingRequestFlyHover_GetClassType());
+	AutoRegisterPathBuilderFactory_ctor_PathingRequestFlyHover(&PathBuilderFlight_autoRegisterPathBuilderFlyHoverPath, PathingRequestFlyHover_GetClassType());
 	atexit_atonexit(atexit_PathBuilderFlight_autoRegisterPathBuilderFlyHoverPath);
 }
 }   // namespace ns_init_PathBuilderFlight_autoRegisterPathBuilderFlyHoverPath
@@ -2454,13 +2454,13 @@ void init_PathBuilderFlight_autoRegisterPathBuilderFlyHoverPath()
 namespace ns_init_PathBuilderFlight_autoRegisterPathBuilderFlyLandPath {
 extern char PathBuilderFlight_autoRegisterPathBuilderFlyLandPath;
 int PathingRequestFlyLand_GetClassType();
-void AutoRegisterPathBuilderFactory_ctor_PathBuilderFlight_4(void* apThis, int aiValue);
+void AutoRegisterPathBuilderFactory_ctor_PathingRequestFlyLand(void* apThis, int aiValue);
 void atexit_PathBuilderFlight_autoRegisterPathBuilderFlyLandPath();
 int atexit_atonexit(void (*apFunc)());
 
 void init_PathBuilderFlight_autoRegisterPathBuilderFlyLandPath()
 {
-	AutoRegisterPathBuilderFactory_ctor_PathBuilderFlight_4(&PathBuilderFlight_autoRegisterPathBuilderFlyLandPath, PathingRequestFlyLand_GetClassType());
+	AutoRegisterPathBuilderFactory_ctor_PathingRequestFlyLand(&PathBuilderFlight_autoRegisterPathBuilderFlyLandPath, PathingRequestFlyLand_GetClassType());
 	atexit_atonexit(atexit_PathBuilderFlight_autoRegisterPathBuilderFlyLandPath);
 }
 }   // namespace ns_init_PathBuilderFlight_autoRegisterPathBuilderFlyLandPath
@@ -2469,13 +2469,13 @@ void init_PathBuilderFlight_autoRegisterPathBuilderFlyLandPath()
 namespace ns_init_PathBuilderFlight_autoRegisterPathBuilderFlyOrbitPath {
 extern char PathBuilderFlight_autoRegisterPathBuilderFlyOrbitPath;
 int PathingRequestFlyOrbit_GetClassType();
-void AutoRegisterPathBuilderFactory_ctor_PathBuilderFlight_5(void* apThis, int aiValue);
+void AutoRegisterPathBuilderFactory_ctor_PathingRequestFlyOrbit(void* apThis, int aiValue);
 void atexit_PathBuilderFlight_autoRegisterPathBuilderFlyOrbitPath();
 int atexit_atonexit(void (*apFunc)());
 
 void init_PathBuilderFlight_autoRegisterPathBuilderFlyOrbitPath()
 {
-	AutoRegisterPathBuilderFactory_ctor_PathBuilderFlight_5(&PathBuilderFlight_autoRegisterPathBuilderFlyOrbitPath, PathingRequestFlyOrbit_GetClassType());
+	AutoRegisterPathBuilderFactory_ctor_PathingRequestFlyOrbit(&PathBuilderFlight_autoRegisterPathBuilderFlyOrbitPath, PathingRequestFlyOrbit_GetClassType());
 	atexit_atonexit(atexit_PathBuilderFlight_autoRegisterPathBuilderFlyOrbitPath);
 }
 }   // namespace ns_init_PathBuilderFlight_autoRegisterPathBuilderFlyOrbitPath
@@ -2484,13 +2484,13 @@ void init_PathBuilderFlight_autoRegisterPathBuilderFlyOrbitPath()
 namespace ns_init_PathBuilderFlight_autoRegisterPathBuilderFlyPath {
 extern char PathBuilderFlight_autoRegisterPathBuilderFlyPath;
 int PathingRequestFly_GetClassType();
-void AutoRegisterPathBuilderFactory_ctor_PathBuilderFlight(void* apThis, int aiValue);
+void AutoRegisterPathBuilderFactory_ctor_PathingRequestFly(void* apThis, int aiValue);
 void atexit_PathBuilderFlight_autoRegisterPathBuilderFlyPath();
 int atexit_atonexit(void (*apFunc)());
 
 void init_PathBuilderFlight_autoRegisterPathBuilderFlyPath()
 {
-	AutoRegisterPathBuilderFactory_ctor_PathBuilderFlight(&PathBuilderFlight_autoRegisterPathBuilderFlyPath, PathingRequestFly_GetClassType());
+	AutoRegisterPathBuilderFactory_ctor_PathingRequestFly(&PathBuilderFlight_autoRegisterPathBuilderFlyPath, PathingRequestFly_GetClassType());
 	atexit_atonexit(atexit_PathBuilderFlight_autoRegisterPathBuilderFlyPath);
 }
 }   // namespace ns_init_PathBuilderFlight_autoRegisterPathBuilderFlyPath
@@ -2499,13 +2499,13 @@ void init_PathBuilderFlight_autoRegisterPathBuilderFlyPath()
 namespace ns_init_PathBuilderFlight_autoRegisterPathBuilderFlyTakeOffPath {
 extern char PathBuilderFlight_autoRegisterPathBuilderFlyTakeOffPath;
 int PathingRequestFlyTakeOff_GetClassType();
-void AutoRegisterPathBuilderFactory_ctor_PathBuilderFlight_6(void* apThis, int aiValue);
+void AutoRegisterPathBuilderFactory_ctor_PathingRequestFlyTakeOff(void* apThis, int aiValue);
 void atexit_PathBuilderFlight_autoRegisterPathBuilderFlyTakeOffPath();
 int atexit_atonexit(void (*apFunc)());
 
 void init_PathBuilderFlight_autoRegisterPathBuilderFlyTakeOffPath()
 {
-	AutoRegisterPathBuilderFactory_ctor_PathBuilderFlight_6(&PathBuilderFlight_autoRegisterPathBuilderFlyTakeOffPath, PathingRequestFlyTakeOff_GetClassType());
+	AutoRegisterPathBuilderFactory_ctor_PathingRequestFlyTakeOff(&PathBuilderFlight_autoRegisterPathBuilderFlyTakeOffPath, PathingRequestFlyTakeOff_GetClassType());
 	atexit_atonexit(atexit_PathBuilderFlight_autoRegisterPathBuilderFlyTakeOffPath);
 }
 }   // namespace ns_init_PathBuilderFlight_autoRegisterPathBuilderFlyTakeOffPath
@@ -2522,22 +2522,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
-extern Setting bFlightFavorXYCorrectionOnPathFailure_2;   // INISetting "bFlightFavorXYCorrectionOnPathFailure:Pathfinding"
+extern Setting bFlightFavorXYCorrectionOnPathFailure;   // INISetting "bFlightFavorXYCorrectionOnPathFailure:Pathfinding"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
 void atexit_bFlightFavorXYCorrectionOnPathFailure();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INISetting "bFlightFavorXYCorrectionOnPathFailure:Pathfinding": registers it with the INISettingCollection.
-// src: STRING "bFlightFavorXYCorrectionOnPathFailure:Pathfinding" (the key of the setting at bFlightFavorXYCorrectionOnPathFailure_2)
+// src: STRING "bFlightFavorXYCorrectionOnPathFailure:Pathfinding" (the key of the setting at bFlightFavorXYCorrectionOnPathFailure)
 void InitINISetting_bFlightFavorXYCorrectionOnPathFailure_Pathfinding()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&bFlightFavorXYCorrectionOnPathFailure_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INISettingCollection_pCollection->Add(&bFlightFavorXYCorrectionOnPathFailure);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_bFlightFavorXYCorrectionOnPathFailure);
 }
 }   // namespace ns_init_bFlightFavorXYCorrectionOnPathFailure
@@ -2557,11 +2557,11 @@ void init_bhkConvert_fBS2HkScaleSC_PathBuilderFlight()
 // @f4 0x142a66c50
 namespace ns_init_fFlightPathDefaultTurnSpeed {
 extern float DEG_90_PathBuilderFlight;
-extern float fFlightPathDefaultTurnSpeed_PathBuilderFlight;
+extern float fFlightPathDefaultTurnSpeed;
 
 void init_fFlightPathDefaultTurnSpeed()
 {
-    fFlightPathDefaultTurnSpeed_PathBuilderFlight = DEG_90_PathBuilderFlight;
+    fFlightPathDefaultTurnSpeed = DEG_90_PathBuilderFlight;
 }
 }   // namespace ns_init_fFlightPathDefaultTurnSpeed
 
@@ -2654,12 +2654,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -2671,40 +2671,40 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathBuilderFlight
 
 // @f4 0x142bbe6c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathBuilderFlight {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathBuilderFlight()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathBuilderFlight
 
 // @f4 0x142bbe6d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathBuilderFlight {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathBuilderFlight()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathBuilderFlight
 
 // @f4 0x142bbe6e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PathBuilderFlight {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PathBuilderFlight()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PathBuilderFlight
 
 // @f4 0x142bbe6f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PathBuilderFlight {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PathBuilderFlight()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlight_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PathBuilderFlight
 
 // @f4 0x142bbe700
 namespace ns_atexit_PathBuilderFlight_autoRegisterPathBuilderFlyActionPath {
@@ -2823,11 +2823,11 @@ public:
 };
 
 // The INI setting "bFlightFavorXYCorrectionOnPathFailure:Pathfinding".
-extern SettingT<INISettingCollection> bFlightFavorXYCorrectionOnPathFailure_2;
+extern SettingT<INISettingCollection> bFlightFavorXYCorrectionOnPathFailure;
 
 // Exit-time destructor of the INI setting "bFlightFavorXYCorrectionOnPathFailure:Pathfinding".  src: STRING "bFlightFavorXYCorrectionOnPathFailure:Pathfinding" (the setting's key)
 void DestroyINISetting_bFlightFavorXYCorrectionOnPathFailure_Pathfinding()
 {
-    bFlightFavorXYCorrectionOnPathFailure_2.~SettingT();
+    bFlightFavorXYCorrectionOnPathFailure.~SettingT();
 }
 }   // namespace ns_atexit_bFlightFavorXYCorrectionOnPathFailure

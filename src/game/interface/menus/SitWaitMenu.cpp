@@ -7,20 +7,20 @@
 #include "BSFixedString.h"
 
 // @f4 0x1412afc60
-namespace ns_lambda_3917b636_operator_call_SitWaitMenu {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_SitWaitMenu_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_SitWaitMenu(unsigned int* apValue, void** appObject)
+bool SitWaitMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_SitWaitMenu
+}   // namespace ns_SitWaitMenu_lambda_3917b636_operator_call
 
 // @f4 0x1412afcb0
-namespace ns_lambda_4b841932_operator_call_SitWaitMenu {
+namespace ns_SitWaitMenu_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -32,24 +32,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_SitWaitMenu(void* context, Entry** item)
+bool SitWaitMenu_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_SitWaitMenu
+}   // namespace ns_SitWaitMenu_lambda_4b841932_operator_call
 
 // @f4 0x1412afee0
 namespace ns_SitWaitMenu_dtor {
@@ -74,8 +74,8 @@ struct Object2
 
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern int SitWaitMenu_hFurnitureRef;
-extern unsigned char SitWaitMenu_vftable[];
-extern unsigned char SitWaitMenu_vftable_2[];
+extern unsigned char SitWaitMenu_vftable_SWFToCodeFunctionHandler[];
+extern unsigned char SitWaitMenu_vftable_BSInputEventUser[];
 void GameMenuBase_dtor(Object*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(Object2*);
@@ -84,8 +84,8 @@ void* BSFixedString_dtor(void*);
 
 void SitWaitMenu_dtor(Object* apArg1)
 {
-    apArg1->m0 = SitWaitMenu_vftable;
-    apArg1->m10 = SitWaitMenu_vftable_2;
+    apArg1->m0 = SitWaitMenu_vftable_SWFToCodeFunctionHandler;
+    apArg1->m10 = SitWaitMenu_vftable_BSInputEventUser;
     SitWaitMenu_hFurnitureRef = BSUntypedPointerHandle_21_5_hNull;
     Object2* sub = (Object2*)&apArg1->me0;
     void* value9 = sub->m0;
@@ -121,7 +121,7 @@ namespace ns_SitWaitMenu_OnMenuStackChanged {
 void IMenu_OnMenuStackChanged();
 void SitWaitMenu_UpdateSitWaitVisibility(char*);
 void ControlMap_SetInputContext(char*, uint32_t, uint8_t);
-extern char* BSTSingletonSDMBase_pinstanceS_84;
+extern char* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void SitWaitMenu_OnMenuStackChanged(char* arg0)
@@ -131,7 +131,7 @@ void SitWaitMenu_OnMenuStackChanged(char* arg0)
     SitWaitMenu_UpdateSitWaitVisibility(arg0);
     uint8_t value4 = *reinterpret_cast<uint8_t*>((arg0 + 0x61));
     if (value2 != value4) {
-        char* value5 = BSTSingletonSDMBase_pinstanceS_84;
+        char* value5 = BSTSingletonSDMBase_pinstanceS_ControlMap;
         ControlMap_SetInputContext(value5, 0x12, value4);
         uint8_t value7 = *reinterpret_cast<uint8_t*>((arg0 + 0x61));
         uint32_t value8 = value7 != 0 ? 0x12 : 0x22;
@@ -169,7 +169,7 @@ struct SitWaitMenu
     uint32_t ProcessMessage(UIMessage* message);
 };
 
-extern InputLayer* BSTSingletonSDMBase_pinstanceS_84;
+extern InputLayer* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
 uint32_t IMenu_ProcessMessage(SitWaitMenu* menu, UIMessage* message);
 const FixedString* InterfaceStrings_QSitWaitMenu();
@@ -190,7 +190,7 @@ uint32_t SitWaitMenu::ProcessMessage(UIMessage* message)
         SitWaitMenu_UpdateSitWaitVisibility(this);
         if (wasSitting != sitting)
         {
-            ControlMap_SetInputContext(BSTSingletonSDMBase_pinstanceS_84, 0x12, sitting);
+            ControlMap_SetInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 0x12, sitting);
             menuFlags = sitting ? 0x12 : 0x22;
         }
     }
@@ -229,8 +229,8 @@ struct MenuResourceManager;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern uint32_t SitWaitMenu_hFurnitureRef;
-extern WaitMenuConditions* BSTSingletonSDMBase_pinstanceS_76;
-extern MenuResourceManager* BSTSingletonSDMBase_pinstanceS_35;
+extern WaitMenuConditions* BSTSingletonSDMBase_pinstanceS_PipboyManager;
+extern MenuResourceManager* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 MenuResource* InterfaceStrings_QSitWaitMenu();
 void UIMessageQueue_AddMessage(MenuResourceManager* manager, MenuResource* resource, uint32_t operation);
@@ -250,13 +250,13 @@ void SitWaitMenu::Call(const WaitMenuEvent& event)
     if (event.type != 0 || SitWaitMenu_hFurnitureRef == BSUntypedPointerHandle_21_5_hNull) {
         return;
     }
-    WaitMenuConditions* conditions = BSTSingletonSDMBase_pinstanceS_76;
+    WaitMenuConditions* conditions = BSTSingletonSDMBase_pinstanceS_PipboyManager;
     if (conditions->firstBlocker || conditions->secondBlocker || conditions->blocked) {
         return;
     }
     SitWaitMenu_UpdateSitWaitVisibility(this);
     if (menuReady) {
-        MenuResourceManager* manager = BSTSingletonSDMBase_pinstanceS_35;
+        MenuResourceManager* manager = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         UIMessageQueue_AddMessage(manager, InterfaceStrings_QSitWaitMenu(), 3);
         uint32_t handle = SitWaitMenu_hFurnitureRef;
         SleepWaitMenu_ToggleOpenSleepWaitMenu(&handle, false);
@@ -267,7 +267,7 @@ void SitWaitMenu::Call(const WaitMenuEvent& event)
 // @f4 0x1412b02c0
 namespace ns_SitWaitMenu_OnExitFurniture {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-extern void* BSTSingletonSDMBase_pinstanceS_35;
+extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern uint32_t SitWaitMenu_hFurnitureRef;
 
 void* InterfaceStrings_QSitWaitMenu();
@@ -276,7 +276,7 @@ void UIMessageQueue_AddMessage(void*, void*, int);
 uint32_t SitWaitMenu_OnExitFurniture()
 {
     if (SitWaitMenu_hFurnitureRef != BSUntypedPointerHandle_21_5_hNull) {
-        void* value = BSTSingletonSDMBase_pinstanceS_35;
+        void* value = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         UIMessageQueue_AddMessage(value, InterfaceStrings_QSitWaitMenu(), 3);
         SitWaitMenu_hFurnitureRef = BSUntypedPointerHandle_21_5_hNull;
     }
@@ -324,9 +324,9 @@ public:
     bool unk1C6;
 };
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
-extern PipboyManager* BSTSingletonSDMBase_pinstanceS_76;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 
 class IMenu
 {
@@ -356,14 +356,14 @@ private:
 // src: PC_PDB_2019 0x1412b0310
 void SitWaitMenu::UpdateSitWaitVisibility()
 {
-    bool visible = !(BSTSingletonSDMBase_pinstanceS_26->GetMenuOpen(OverridingMenusA) || BSTSingletonSDMBase_pinstanceS_35->HasMessage(OverridingMenusA, UI_MESSAGE_SHOW) || BSTSingletonSDMBase_pinstanceS_76->unk1C6);
+    bool visible = !(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->GetMenuOpen(OverridingMenusA) || BSTSingletonSDMBase_pinstanceS_UIMessageQueue->HasMessage(OverridingMenusA, UI_MESSAGE_SHOW) || BSTSingletonSDMBase_pinstanceS_PipboyManager->unk1C6);
     SetMenuCanBeVisible(visible);
 }
 }   // namespace ns_SitWaitMenu_UpdateSitWaitVisibility
 
 // @f4 0x1412b0390
 namespace ns_SitWaitMenu_UpdateSitWaitVisibilityAndInputContext {
-extern void* BSTSingletonSDMBase_pinstanceS_84;
+extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
 void SitWaitMenu_UpdateSitWaitVisibility(void* obj);
 void ControlMap_SetInputContext(void* a, uint32_t b, uint8_t c);
@@ -381,14 +381,14 @@ void SitWaitMenu_UpdateSitWaitVisibilityAndInputContext(Target* p) {
     SitWaitMenu_UpdateSitWaitVisibility(p);
     uint8_t curFlag = p->flag;
     if (oldFlag != curFlag) {
-        ControlMap_SetInputContext(BSTSingletonSDMBase_pinstanceS_84, 0x12, curFlag);
+        ControlMap_SetInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 0x12, curFlag);
         p->state = p->flag ? 0x12 : 0x22;
     }
 }
 }   // namespace ns_SitWaitMenu_UpdateSitWaitVisibilityAndInputContext
 
 // @f4 0x1412b0400
-namespace ns_lambda_2b934b1a_operator_call {
+namespace ns_SitWaitMenu_lambda_2b934b1a_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -399,101 +399,101 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_2;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_2b934b1a_operator_call(HandleOwner* owner, void** handle)
+bool SitWaitMenu_lambda_2b934b1a_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation((char*)BSTSingletonSDMBase_pinstanceS_2 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_2b934b1a_operator_call
+}   // namespace ns_SitWaitMenu_lambda_2b934b1a_operator_call
 
 // @f4 0x1412b0480
-namespace ns_lambda_84fa61b1_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_SitWaitMenu_lambda_84fa61b1_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_84fa61b1_operator_call(unsigned int* apValue, void** appObject)
+bool SitWaitMenu_lambda_84fa61b1_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_84fa61b1_operator_call
+}   // namespace ns_SitWaitMenu_lambda_84fa61b1_operator_call
 
 // @f4 0x1412b0500
-namespace ns_lambda_2f416492_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_SitWaitMenu_lambda_2f416492_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_2f416492_operator_call(unsigned int* apValue, void** appObject)
+bool SitWaitMenu_lambda_2f416492_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_2f416492_operator_call
+}   // namespace ns_SitWaitMenu_lambda_2f416492_operator_call
 
 // @f4 0x1412b0580
-namespace ns_lambda_d9ff2aa7_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_SitWaitMenu_lambda_d9ff2aa7_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_d9ff2aa7_operator_call(unsigned int* apValue, void** appObject)
+bool SitWaitMenu_lambda_d9ff2aa7_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_d9ff2aa7_operator_call
+}   // namespace ns_SitWaitMenu_lambda_d9ff2aa7_operator_call
 
 // @f4 0x1412b0600
-namespace ns_lambda_3720a9e0_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
-void BSResource_Streamer_RescheduleEntry_TES(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_SitWaitMenu_lambda_3720a9e0_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3720a9e0_operator_call(unsigned int* apValue, void** appObject)
+bool SitWaitMenu_lambda_3720a9e0_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES(BSTSingletonSDMBase_pinstanceS_16 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3720a9e0_operator_call
+}   // namespace ns_SitWaitMenu_lambda_3720a9e0_operator_call
 
 // @f4 0x1412b0690
-namespace ns_lambda_111a945d_operator_call {
+namespace ns_SitWaitMenu_lambda_111a945d_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_111a945d_operator_call(void*, void** handle)
+bool SitWaitMenu_lambda_111a945d_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_111a945d_operator_call
+}   // namespace ns_SitWaitMenu_lambda_111a945d_operator_call
 
 // @f4 0x1412b06b0
-namespace ns_lambda_111a945d_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_SitWaitMenu_lambda_111a945d_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_111a945d_helper_func_cdecl(void* entry)
+bool SitWaitMenu_lambda_111a945d_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_111a945d_helper_func_cdecl
+}   // namespace ns_SitWaitMenu_lambda_111a945d_helper_func_cdecl
 
 // @f4 0x1412b0700
-namespace ns_lambda_943e8778_operator_call {
+namespace ns_SitWaitMenu_lambda_943e8778_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -505,27 +505,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_943e8778_operator_call(void* context, Entry** item)
+bool SitWaitMenu_lambda_943e8778_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_943e8778_operator_call
+}   // namespace ns_SitWaitMenu_lambda_943e8778_operator_call
 
 // @f4 0x1412b0750
-namespace ns_lambda_943e8778_helper_func_cdecl {
+namespace ns_SitWaitMenu_lambda_943e8778_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -533,26 +533,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_943e8778_helper_func_cdecl(ManagedObject* const& object)
+bool SitWaitMenu_lambda_943e8778_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_943e8778_helper_func_cdecl
+}   // namespace ns_SitWaitMenu_lambda_943e8778_helper_func_cdecl
 
 // @f4 0x1412b07b0
-namespace ns_lambda_b71f9a50_operator_call {
+namespace ns_SitWaitMenu_lambda_b71f9a50_operator_call {
 struct RefTarget {
     uint32_t unk00;
     uint32_t unk04;
@@ -560,24 +560,24 @@ struct RefTarget {
     volatile uint32_t flags;
 };
 
-extern char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* owner, RefTarget* target);
+extern char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* owner, RefTarget* target);
 
-bool lambda_b71f9a50_operator_call(void* unused, RefTarget** targetRef)
+bool SitWaitMenu_lambda_b71f9a50_operator_call(void* unused, RefTarget** targetRef)
 {
     RefTarget* target = *targetRef;
-    char* owner = BSTSingletonSDMBase_pinstanceS_4;
+    char* owner = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = target->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(owner + 0x100, target);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(owner + 0x100, target);
         target->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_b71f9a50_operator_call
+}   // namespace ns_SitWaitMenu_lambda_b71f9a50_operator_call
 
 // @f4 0x1412b0800
-namespace ns_lambda_b71f9a50_helper_func_cdecl {
+namespace ns_SitWaitMenu_lambda_b71f9a50_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -585,73 +585,73 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b71f9a50_helper_func_cdecl(ManagedObject* const& object)
+bool SitWaitMenu_lambda_b71f9a50_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_b71f9a50_helper_func_cdecl
+}   // namespace ns_SitWaitMenu_lambda_b71f9a50_helper_func_cdecl
 
 // @f4 0x1412b0860
-namespace ns_lambda_b50bfb76_operator_call {
+namespace ns_SitWaitMenu_lambda_b50bfb76_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_b50bfb76_operator_call(void*, void** handle)
+bool SitWaitMenu_lambda_b50bfb76_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_b50bfb76_operator_call
+}   // namespace ns_SitWaitMenu_lambda_b50bfb76_operator_call
 
 // @f4 0x1412b0880
-namespace ns_lambda_b50bfb76_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_SitWaitMenu_lambda_b50bfb76_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_b50bfb76_helper_func_cdecl(void* entry)
+bool SitWaitMenu_lambda_b50bfb76_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, entry);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, entry);
     return true;
 }
-}   // namespace ns_lambda_b50bfb76_helper_func_cdecl
+}   // namespace ns_SitWaitMenu_lambda_b50bfb76_helper_func_cdecl
 
 // @f4 0x1412b08b0
-namespace ns_lambda_b0b87be1_operator_call {
+namespace ns_SitWaitMenu_lambda_b0b87be1_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_b0b87be1_operator_call(void*, void** handle)
+bool SitWaitMenu_lambda_b0b87be1_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_lambda_b0b87be1_operator_call
+}   // namespace ns_SitWaitMenu_lambda_b0b87be1_operator_call
 
 // @f4 0x1412b08d0
-namespace ns_lambda_b0b87be1_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_16;
+namespace ns_SitWaitMenu_lambda_b0b87be1_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_b0b87be1_helper_func_cdecl(void* entry)
+bool SitWaitMenu_lambda_b0b87be1_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, entry);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, entry);
     return true;
 }
-}   // namespace ns_lambda_b0b87be1_helper_func_cdecl
+}   // namespace ns_SitWaitMenu_lambda_b0b87be1_helper_func_cdecl
 
 // @f4 0x1412b0900
 namespace ns_TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_ctor {
@@ -661,7 +661,7 @@ struct Menu;
 struct Registration;
 struct Argument;
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern UIPool BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 UI* UI_ctor(UIPool* pool);
 Menu* TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_CreateMenu(Argument* argument);
@@ -670,9 +670,9 @@ void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argum
 // Registers the SitWaitMenu creator with the UI, creating the UI on first use.  src: STRING "SitWaitMenu"
 Registration* TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_ctor(Registration* registration, Argument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "SitWaitMenu", TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_CreateMenu, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "SitWaitMenu", TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_CreateMenu, argument);
     return registration;
 }
 }   // namespace ns_TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_ctor
@@ -734,7 +734,7 @@ struct ScaleformHeap
     const HeapDispatch* dispatch;
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 
 SitWaitMenu* SitWaitMenu_ctor(void* storage, const MenuCreationContext* context);
@@ -745,13 +745,13 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -810,11 +810,11 @@ void init_DEG_1_SitWaitMenu()
 // @f4 0x142aceb40
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SitWaitMenu {
 extern unsigned char EmptyIdentifierSC_SitWaitMenu[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_SitWaitMenu()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_SitWaitMenu, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SitWaitMenu, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SitWaitMenu
 
@@ -865,7 +865,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_SitWaitMenu()
 
 // @f4 0x142acebd0
 namespace ns_init_g_SitWaitMenuFactory {
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
@@ -873,12 +873,12 @@ void TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_CreateMenu();
 
 uint64_t init_g_SitWaitMenuFactory()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "SitWaitMenu", (void*)&TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_CreateMenu, 0);
+    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "SitWaitMenu", (void*)&TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_SitWaitMenuFactory
 

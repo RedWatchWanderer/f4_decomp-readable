@@ -439,9 +439,9 @@ inline MemoryManager& GetMemoryManager()
 }
 
 struct Entry;
-void* BSXFlags_ctor_void(void* memory);
+void* BSXFlags_ctor(void* memory);
 
-struct Map_140fa3b30
+struct Map
 {
     Entry** entries;  // 00
     uint64_t capacity;          // 08
@@ -452,11 +452,11 @@ struct Map_140fa3b30
     Entry* NiExtraDataContainer_GetOrCreate_lambda_5aabf553(const void* key);
 };
 
-int NiExtraDataContainer_FindIndex(Map_140fa3b30* map, const void* key);
-void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(Map_140fa3b30* map, Entry* entry);
-void NiExtraDataContainer_CheckLargeSize(Map_140fa3b30* map);
+int NiExtraDataContainer_FindIndex(Map* map, const void* key);
+void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(Map* map, Entry* entry);
+void NiExtraDataContainer_CheckLargeSize(Map* map);
 
-Entry* Map_140fa3b30::NiExtraDataContainer_GetOrCreate_lambda_5aabf553(const void* key)
+Entry* Map::NiExtraDataContainer_GetOrCreate_lambda_5aabf553(const void* key)
 {
     BSAutoWriteLock locker(&lock);
     Entry* result;
@@ -465,7 +465,7 @@ Entry* Map_140fa3b30::NiExtraDataContainer_GetOrCreate_lambda_5aabf553(const voi
         result = entries[(uint32_t)index];
     } else {
         void* memory = GetMemoryManager().Allocate(0x20, 0, false);
-        result = memory ? (Entry*)BSXFlags_ctor_void(memory) : 0;
+        result = memory ? (Entry*)BSXFlags_ctor(memory) : 0;
         if (result) {
             BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(this, result);
             NiExtraDataContainer_CheckLargeSize(this);

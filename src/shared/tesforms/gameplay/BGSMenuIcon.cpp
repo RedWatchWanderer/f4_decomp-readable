@@ -10,8 +10,8 @@ namespace ns_BGSMenuIcon_ctor {
 extern "C" void TESForm_ctor(void* self);
 extern "C" void TESIcon_ctor(void* self);
 extern "C" void TESForm_InitializeData(void* self);
-extern "C" void* BGSMenuIcon_vftable;
-extern "C" void* BGSMenuIcon_vftable_2;
+extern "C" void* BGSMenuIcon_vftable_TESForm;
+extern "C" void* BGSMenuIcon_vftable_TESIcon;
 
 struct BGSMenuIcon {
     void* vtable;
@@ -25,8 +25,8 @@ extern "C" BGSMenuIcon* BGSMenuIcon_ctor(BGSMenuIcon* self)
 {
     TESForm_ctor(self);
     TESIcon_ctor(&self->vtable20);
-    self->vtable = &BGSMenuIcon_vftable;
-    self->vtable20 = &BGSMenuIcon_vftable_2;
+    self->vtable = &BGSMenuIcon_vftable_TESForm;
+    self->vtable20 = &BGSMenuIcon_vftable_TESIcon;
     TESForm_InitializeData(self);
     self->unk1a = 0x0A;
     return self;
@@ -41,16 +41,16 @@ struct Object
 	char pad08[0x18];
 	void** pVtable20;
 };
-extern void* BGSMenuIcon_vftable[];
-extern void* BGSMenuIcon_vftable_2[];
+extern void* BGSMenuIcon_vftable_TESForm[];
+extern void* BGSMenuIcon_vftable_TESIcon[];
 void TESForm_ClearData(Object* apThis);
 void TESTexture_dtor(void* apThis);
 void TESForm_dtor(Object* apThis);
 
 void BGSMenuIcon_dtor(Object* apThis)
 {
-	apThis->pVtable = BGSMenuIcon_vftable;
-	apThis->pVtable20 = BGSMenuIcon_vftable_2;
+	apThis->pVtable = BGSMenuIcon_vftable_TESForm;
+	apThis->pVtable20 = BGSMenuIcon_vftable_TESIcon;
 	TESForm_ClearData(apThis);
 	TESTexture_dtor(&apThis->pVtable20);
 	TESForm_dtor(apThis);
@@ -88,7 +88,7 @@ public:
     ChunkID TESFile_GetTESChunk();                                      // type of the current chunk
     bool NextChunk();
     void TESFile_GetChunkData_char(char* buffer);                             // reads the chunk as a string
-    bool TESFile_GetChunkData_void_u_int(void* buffer, uint32_t size);             // reads the current chunk
+    bool TESFile_GetChunkData_uint(void* buffer, uint32_t size);             // reads the current chunk
     template <class T> bool GetChunkDataStructStream(T& data);
 
     uint8_t pad000[0x2b0];
@@ -105,18 +105,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size_t size, size_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -250,9 +250,9 @@ bool BGSMenuIcon::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->TESFile_GetChunkData_void_u_int(editorID, file->m_chunkSize);
+            file->TESFile_GetChunkData_uint(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -453,8 +453,8 @@ struct Object
 };
 
 extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char BGSMenuIcon_vftable[];
-extern unsigned char BGSMenuIcon_vftable_2[];
+extern unsigned char BGSMenuIcon_vftable_TESForm[];
+extern unsigned char BGSMenuIcon_vftable_TESIcon[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* TESForm_dtor(void*);
 void* TESForm_ClearData(Object*, int);
@@ -464,8 +464,8 @@ void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSMenuIcon_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
-    apArg1->m0 = BGSMenuIcon_vftable;
-    apArg1->m20 = BGSMenuIcon_vftable_2;
+    apArg1->m0 = BGSMenuIcon_vftable_TESForm;
+    apArg1->m20 = BGSMenuIcon_vftable_TESIcon;
     TESForm_ClearData(apArg1, apArg2);
     TESTexture_dtor(&apArg1->m20);
     TESForm_dtor(apArg1);
@@ -490,8 +490,8 @@ extern "C" void TESIcon_ctor(void* self);
 extern "C" void TESForm_InitializeData(void* self);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
-extern "C" uint8_t BGSMenuIcon_vftable;
-extern "C" uint8_t BGSMenuIcon_vftable_2;
+extern "C" uint8_t BGSMenuIcon_vftable_TESForm;
+extern "C" uint8_t BGSMenuIcon_vftable_TESIcon;
 
 struct Cls {
     uint8_t unk00[0x1a];
@@ -507,8 +507,8 @@ extern "C" Cls* ConcreteFormFactory_BGSMenuIcon_10_Create()
     if (obj != nullptr) {
         TESForm_ctor(obj);
         TESIcon_ctor(reinterpret_cast<uint8_t*>(obj) + 0x20);
-        *reinterpret_cast<void**>(obj) = &BGSMenuIcon_vftable;
-        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x20) = &BGSMenuIcon_vftable_2;
+        *reinterpret_cast<void**>(obj) = &BGSMenuIcon_vftable_TESForm;
+        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x20) = &BGSMenuIcon_vftable_TESIcon;
         TESForm_InitializeData(obj);
         obj->unk1a = 0xa;
         return obj;

@@ -104,23 +104,23 @@ extern void BSCustomUtils_GetVectorRotation(class hkQuaternionf const &arQuat, c
 extern void hkbLodUtils_initPoseFromPartialPoseLocal(class hkbGeneratorOutput const &outputIn, class hkaSkeleton const *skeleton,
                           class hkbGeneratorPartitionInfo const &partitionInfo,
                           class hkQsTransformf *poseLocalOut, int numPoseLocalOut);
-extern void GetSourceBonePose_BSDirectAtModifier_hkaSkeleton_hkaPose_float(class BSDirectAtModifier &arMod, class hkaSkeleton const &arSkeleton,
+extern void GetSourceBonePose(class BSDirectAtModifier &arMod, class hkaSkeleton const &arSkeleton,
                           class hkaPose const &arPose, float aTimeStep);
-extern void GetSourceBoneTargetOffsets_BSDirectAtModifierUtils(class BSDirectAtModifier const &arMod, class hkBool aDirectAt,
+extern void GetSourceBoneTargetOffsets(class BSDirectAtModifier const &arMod, class hkBool aDirectAt,
                           class hkVector4f const &arTargetLocation,
                           class hkVector4f const &arSourceLocation, class hkVector4f const &arSourceDir,
                           float &arYawOffset, float &arPitchOffset);
-extern hkBool HasHeadingLimits_BSDirectAtModifier(const BSDirectAtModifier &arMod);
+extern hkBool HasHeadingLimits(const BSDirectAtModifier &arMod);
 namespace BSCustomUtils {
 void Wrap(float &arVal, float aMinC, float aMaxC);
 }
 
 // External linkage retains the standalone definition of the unit-local function.
 // @f4-second-body 0x142007e20
-hkBool WrapForNoYawLimit_BSDirectAtModifier_float(BSDirectAtModifier &arMod, float &aYawTargetOffset) {
+hkBool WrapForNoYawLimit(BSDirectAtModifier &arMod, float &aYawTargetOffset) {
   const float pi = 3.14159265358979323846f;
   hkBool adjusted = false;
-  if (!HasHeadingLimits_BSDirectAtModifier(arMod) &&
+  if (!HasHeadingLimits(arMod) &&
       (hkMath::fabs(aYawTargetOffset) > pi / 2 || hkMath::fabs(arMod.m_headingOffset) > pi / 2)) {
     float wrappedHeading = aYawTargetOffset;
     float wrappedOffset = arMod.m_headingOffset;
@@ -138,15 +138,15 @@ hkBool WrapForNoYawLimit_BSDirectAtModifier_float(BSDirectAtModifier &arMod, flo
 extern void ApplySourceWSCounterAct(class BSDirectAtModifier &arMod, class hkBool aDirectAt,
                           class hkVector4f const &arSourceDirWS, float aYawTargetOffset,
                           float aPitchTargetOffset);
-extern void UpdateGains_BSDirectAtModifier_hkBool_float(class BSDirectAtModifier &arMod, class hkBool aDirectAt, float aTimeStep);
+extern void UpdateGains(class BSDirectAtModifier &arMod, class hkBool aDirectAt, float aTimeStep);
 extern void UpdateAngles(class BSDirectAtModifier &arMod, float aYawTargetOffset,
                           float aPitchTargetOffset);
 extern void ApplyHeuristics(class BSDirectAtModifier &arMod, class hkBool aDirectAt,
                           float aYawTargetOffset, float aPitchTargetOffset);
-extern void ApplyTwistToPose_BSDirectAtModifierUtils(class hkaSkeleton const &arSkeleton, const hkArray<short> &arBoneChainIndices,
+extern void ApplyTwistToPose(class hkaSkeleton const &arSkeleton, const hkArray<short> &arBoneChainIndices,
                           int aStartBoneIndex, class hkVector4f const &arUp, float aYaw, float aPitch,
                           class hkbGeneratorOutput &arInOut, class hkaPose &arPose);
-extern void UnwrapForNoYawLimit_BSDirectAtModifier_hkBool(class BSDirectAtModifier &arMod, class hkBool aWasWrapped);
+extern void UnwrapForNoYawLimit(class BSDirectAtModifier &arMod, class hkBool aWasWrapped);
 extern void SetOutputVariables(class hkVector4f const &arCharacterDir, class hkVector4f const &arSourceDir,
                           class BSDirectAtModifier &arMod);
 extern void DrawDebugVisuals(class BSDirectAtModifier const &arMod,
@@ -173,7 +173,7 @@ void BSDirectAtModifierUtils::modifyInternal(BSDirectAtModifier &arMod, const hk
     hkaPose pose(&skeleton, storage);
     hkbLodUtils_initPoseFromPartialPoseLocal(arInOut, apSkeleton, arInOut.m_tracks->partition(), hkaPose_accessUnsyncedPoseLocalSpace(&pose).begin(),
                   apSkeleton->m_bones.getSize());
-    GetSourceBonePose_BSDirectAtModifier_hkaSkeleton_hkaPose_float(arMod, *apSkeleton, pose, arMod.m_timeStep);
+    GetSourceBonePose(arMod, *apSkeleton, pose, arMod.m_timeStep);
     hkQsTransformf sourceBonePoseCS;
     const hkQsTransformf &world = *arInOut.m_tracks->transforms(0);
     const hkQsTransformf &local = arMod.m_sourceBonePose;
@@ -186,17 +186,17 @@ void BSDirectAtModifierUtils::modifyInternal(BSDirectAtModifier &arMod, const hk
     BSCustomUtils_GetVectorRotation(sourceBonePoseCS.m_rotation, CharacterFwd, sourceDirCS);
     BSCustomUtils_GetVectorRotation(arMod.m_worldTransform.m_rotation, sourceDirCS, sourceDirWS);
     float targetHeadingOffset = 0, targetPitchOffset = 0;
-    GetSourceBoneTargetOffsets_BSDirectAtModifierUtils(arMod, directAt, arMod.m_targetLocation, sourceBonePoseCS.m_translation, sourceDirCS,
+    GetSourceBoneTargetOffsets(arMod, directAt, arMod.m_targetLocation, sourceBonePoseCS.m_translation, sourceDirCS,
                   targetHeadingOffset, targetPitchOffset);
-    hkBool wrappedForNoYawLimit = WrapForNoYawLimit_BSDirectAtModifier_float(arMod, targetHeadingOffset);
+    hkBool wrappedForNoYawLimit = WrapForNoYawLimit(arMod, targetHeadingOffset);
     const float pitchTarget = targetPitchOffset, yawTarget = targetHeadingOffset;
     ApplySourceWSCounterAct(arMod, directAt, sourceDirWS, yawTarget, pitchTarget);
-    UpdateGains_BSDirectAtModifier_hkBool_float(arMod, directAt, arMod.m_timeStep);
+    UpdateGains(arMod, directAt, arMod.m_timeStep);
     UpdateAngles(arMod, yawTarget, pitchTarget);
     ApplyHeuristics(arMod, directAt, yawTarget, pitchTarget);
-    ApplyTwistToPose_BSDirectAtModifierUtils(*apSkeleton, arMod.m_boneChainIndices, arMod.m_startBoneIndex, arWorldUpWS,
+    ApplyTwistToPose(*apSkeleton, arMod.m_boneChainIndices, arMod.m_startBoneIndex, arWorldUpWS,
                   arMod.m_headingOffset, arMod.m_pitchOffset, arInOut, pose);
-    UnwrapForNoYawLimit_BSDirectAtModifier_hkBool(arMod, wrappedForNoYawLimit);
+    UnwrapForNoYawLimit(arMod, wrappedForNoYawLimit);
     SetOutputVariables(characterDirCS, sourceDirCS, arMod);
     DrawDebugVisuals(arMod, sourceBonePoseCS);
     PostModify(arMod, sourceDirWS);

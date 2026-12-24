@@ -1,7 +1,7 @@
 #include "f4_common.h"
 
 // src: reasoned name: the Windows SDK strsafe.h worker StringLengthWorkerW, compiled into nvapi.lib
-long StringLengthWorkerW_nvSecureLoadLibrary(const wchar_t* psz, size_t cchMax, size_t* pcchLength)
+long StringLengthWorkerW(const wchar_t* psz, size_t cchMax, size_t* pcchLength)
 {
     long hr = 0;
     size_t cchOriginalMax = cchMax;

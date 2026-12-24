@@ -1,14 +1,17 @@
 // Functions of shared/ai/BGSDeferredPathHelper in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include <type_traits>
+#include <xmmintrin.h>
 #include <new>
 #include "BSScrapArray.h"
 
 // @f4 0x14000c490
-namespace ns_lambda_3763db3e_ctor_BGSDeferredPathHelper {
+namespace ns_BGSDeferredPathHelper_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -16,16 +19,16 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor_BGSDeferredPathHelper(PairB220* self, void* first, void* second)
+PairB220* BGSDeferredPathHelper_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
 {
     self->first = first;
     self->second = second;
     return self;
 }
-}   // namespace ns_lambda_3763db3e_ctor_BGSDeferredPathHelper
+}   // namespace ns_BGSDeferredPathHelper_lambda_3763db3e_ctor
 
 // @f4 0x14000c4b0
-namespace ns_lambda_3763db3e_operator_call_BGSDeferredPathHelper {
+namespace ns_BGSDeferredPathHelper_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -35,10 +38,10 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_operator_call_BGSDeferredPathHelper(void **item);
+    bool BGSDeferredPathHelper_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::lambda_3763db3e_operator_call_BGSDeferredPathHelper(void **item)
+bool HolderStub::BGSDeferredPathHelper_lambda_3763db3e_operator_call(void **item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
     void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
@@ -48,36 +51,36 @@ bool HolderStub::lambda_3763db3e_operator_call_BGSDeferredPathHelper(void **item
 
     return *this->slot == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_BGSDeferredPathHelper
+}   // namespace ns_BGSDeferredPathHelper_lambda_3763db3e_operator_call
 
 // @f4 0x14000c4f0
-namespace ns_lambda_3917b636_ctor_BGSDeferredPathHelper {
+namespace ns_BGSDeferredPathHelper_lambda_3917b636_ctor {
 // Copies a 32-bit value into the destination and returns the destination.
-uint32_t* lambda_3917b636_ctor_BGSDeferredPathHelper(uint32_t* dest, const uint32_t* src)
+uint32_t* BGSDeferredPathHelper_lambda_3917b636_ctor(uint32_t* dest, const uint32_t* src)
 {
     *dest = *src;
     return dest;
 }
-}   // namespace ns_lambda_3917b636_ctor_BGSDeferredPathHelper
+}   // namespace ns_BGSDeferredPathHelper_lambda_3917b636_ctor
 
 // @f4 0x14000c500
-namespace ns_lambda_3917b636_operator_call_BGSDeferredPathHelper {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_BGSDeferredPathHelper_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_BGSDeferredPathHelper(const uint32_t& key, void* const& item)
+bool BGSDeferredPathHelper_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSDeferredPathHelper
+}   // namespace ns_BGSDeferredPathHelper_lambda_3917b636_operator_call
 
 // @f4 0x14000c550
-namespace ns_lambda_4b841932_operator_call_BGSDeferredPathHelper {
+namespace ns_BGSDeferredPathHelper_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -85,23 +88,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_BGSDeferredPathHelper(void* context, ManagedObject* const& object)
+bool BGSDeferredPathHelper_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSDeferredPathHelper
+}   // namespace ns_BGSDeferredPathHelper_lambda_4b841932_operator_call
 
 // @f4 0x14000c7b0
 namespace ns_BGSDeferredPathHelper_CheckAndSetDeferredPath {
@@ -135,7 +138,7 @@ struct Own {
     uint8_t active;
 };
 
-void BSActorPathingMessage_ctor_void(Res* result);
+void BSActorPathingMessage_ctor_BSPathManager(Res* result);
 bool BSActorPathingMessageQueue_TryPop(void* source, Res* result);
 void Actor_SetPathfindingRequestAndPath(void* target, Ref** slot, Req** request, bool flag);
 
@@ -152,7 +155,7 @@ bool BGSDeferredPathHelper_CheckAndSetDeferredPath(Own* owner, void* target)
     if (owner->active)
     {
         Res res;
-        BSActorPathingMessage_ctor_void(&res);
+        BSActorPathingMessage_ctor_BSPathManager(&res);
 
         if (BSActorPathingMessageQueue_TryPop(owner->unk00, &res))
         {
@@ -229,9 +232,9 @@ struct Holder {
     Shared* shared;
     uint8_t active;
 };
-void BSActorPathingMessage_ctor_void(Res*);
+void BSActorPathingMessage_ctor_BSPathManager(Res*);
 bool BSActorPathingMessageQueue_TryPop(void*,Res*);
-void BSTSmartPointer_operator_assign_BGSDeferredPathHelper_2(void* argument, Request** request);
+void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(void* argument, Request** request);
 
 bool BGSDeferredPathHelper_CheckAndReturnDeferredPath(Holder* holder, void* argument)
 {
@@ -239,10 +242,10 @@ bool BGSDeferredPathHelper_CheckAndReturnDeferredPath(Holder* holder, void* argu
     if (holder->active)
     {
         Result result;
-        BSActorPathingMessage_ctor_void((Res*)&result);
+        BSActorPathingMessage_ctor_BSPathManager((Res*)&result);
         if (BSActorPathingMessageQueue_TryPop(holder->unk00, (Res*)&result) && result.unk00 == 0 && result.unk08 == holder->shared)
         {
-            BSTSmartPointer_operator_assign_BGSDeferredPathHelper_2(argument, &result.unk10);
+            BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(argument, &result.unk10);
 
             Shared* shared = holder->shared;
             if (shared)
@@ -279,64 +282,64 @@ bool BGSDeferredPathHelper_CheckAndReturnDeferredPath(Holder* holder, void* argu
 }   // namespace ns_BGSDeferredPathHelper_CheckAndReturnDeferredPath
 
 // @f4 0x14000ca30
-namespace ns_lambda_1414d023_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSDeferredPathHelper_lambda_1414d023_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_1414d023_operator_call(const uint32_t& key, void* const& item)
+bool BGSDeferredPathHelper_lambda_1414d023_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_1414d023_operator_call
+}   // namespace ns_BGSDeferredPathHelper_lambda_1414d023_operator_call
 
 // @f4 0x14000cab0
-namespace ns_lambda_4bc94722_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_BGSDeferredPathHelper_lambda_4bc94722_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_4bc94722_operator_call(const uint32_t& key, void* const& item)
+bool BGSDeferredPathHelper_lambda_4bc94722_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_4bc94722_operator_call
+}   // namespace ns_BGSDeferredPathHelper_lambda_4bc94722_operator_call
 
 // @f4 0x14000cb40
-namespace ns_lambda_30a44fcf_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSDeferredPathHelper_lambda_30a44fcf_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_30a44fcf_operator_call(void*, void* entry)
+bool BGSDeferredPathHelper_lambda_30a44fcf_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_30a44fcf_operator_call
+}   // namespace ns_BGSDeferredPathHelper_lambda_30a44fcf_operator_call
 
 // @f4 0x14000cb60
-namespace ns_lambda_30a44fcf_helper_func_cdecl {
+namespace ns_BGSDeferredPathHelper_lambda_30a44fcf_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_30a44fcf_helper_func_cdecl(void** handle)
+bool BGSDeferredPathHelper_lambda_30a44fcf_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_30a44fcf_helper_func_cdecl
+}   // namespace ns_BGSDeferredPathHelper_lambda_30a44fcf_helper_func_cdecl
 
 // @f4 0x14000cbb0
-namespace ns_lambda_96d1c8de_operator_call {
+namespace ns_BGSDeferredPathHelper_lambda_96d1c8de_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -344,26 +347,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_96d1c8de_operator_call(void* context, ManagedObject* const& object)
+bool BGSDeferredPathHelper_lambda_96d1c8de_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_96d1c8de_operator_call
+}   // namespace ns_BGSDeferredPathHelper_lambda_96d1c8de_operator_call
 
 // @f4 0x14000cc00
-namespace ns_lambda_96d1c8de_helper_func_cdecl {
+namespace ns_BGSDeferredPathHelper_lambda_96d1c8de_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -371,26 +374,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_96d1c8de_helper_func_cdecl(ManagedObject* const& object)
+bool BGSDeferredPathHelper_lambda_96d1c8de_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_96d1c8de_helper_func_cdecl
+}   // namespace ns_BGSDeferredPathHelper_lambda_96d1c8de_helper_func_cdecl
 
 // @f4 0x14000cc80
-namespace ns_BSTIntrusiveRBTree_Iterate_BGSDeferredPathHelper {
+namespace ns_BSTIntrusiveRBTree_Iterate_NiNode {
 struct NodeCC {
     void* pad0;
     void* pad8;
@@ -400,7 +403,7 @@ struct NodeCC {
     size_t p28;
 };
 
-NodeCC* BSTIntrusiveRBTree_Iterate_BGSDeferredPathHelper(NodeCC* self)
+NodeCC* BSTIntrusiveRBTree_Iterate_NiNode(NodeCC* self)
 {
     NodeCC* result = nullptr;
     if (self) {
@@ -434,10 +437,10 @@ NodeCC* BSTIntrusiveRBTree_Iterate_BGSDeferredPathHelper(NodeCC* self)
     }
     return result;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Iterate_BGSDeferredPathHelper
+}   // namespace ns_BSTIntrusiveRBTree_Iterate_NiNode
 
 // @f4 0x14000ccf0
-namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BGSDeferredPathHelper {
+namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper {
 struct TreeNode {
     void* field_00;
     void* field_08;
@@ -459,8 +462,8 @@ struct TreeNode {
     }
 };
 
-extern void BSTIntrusiveRBTree_Rotate_BGSDeferredPathHelper_2(TreeNode** root, TreeNode* node);
-extern void BSTIntrusiveRBTree_Rotate_BGSDeferredPathHelper(TreeNode** root, TreeNode* node);
+extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2(TreeNode** root, TreeNode* node);
+extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper(TreeNode** root, TreeNode* node);
 
 inline void RotateLeft(TreeNode** root, TreeNode* node)
 {
@@ -482,7 +485,7 @@ inline void RotateLeft(TreeNode** root, TreeNode* node)
 }
 
 // Rebalances a red-black tree after an erase when the doubly-black node is a left child.
-bool BSTIntrusiveRBTree_RebalanceAfterRemove_BGSDeferredPathHelper(TreeNode** root, TreeNode** node, TreeNode** parent)
+bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper(TreeNode** root, TreeNode** node, TreeNode** parent)
 {
     bool done = false;
     TreeNode* sibling = (*parent)->right;
@@ -502,22 +505,22 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BGSDeferredPathHelper(TreeNode** ro
         if (!outer || outer->IsBlack()) {
             inner->SetBlack();
             sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BGSDeferredPathHelper_2(root, sibling);
+            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2(root, sibling);
             sibling = (*parent)->right;
         }
         sibling->SetColor((*parent)->IsBlack());
         (*parent)->SetBlack();
         if (sibling->right)
             sibling->right->SetBlack();
-        BSTIntrusiveRBTree_Rotate_BGSDeferredPathHelper(root, *parent);
+        BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper(root, *parent);
         done = true;
     }
     return done;
 }
-}   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BGSDeferredPathHelper
+}   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper
 
 // @f4 0x14000ce30
-namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BGSDeferredPathHelper_2 {
+namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2 {
 struct TreeNode {
     void* field_00;
     void* field_08;
@@ -539,8 +542,8 @@ struct TreeNode {
     }
 };
 
-extern void BSTIntrusiveRBTree_Rotate_BGSDeferredPathHelper(TreeNode** root, TreeNode* node);
-extern void BSTIntrusiveRBTree_Rotate_BGSDeferredPathHelper_2(TreeNode** root, TreeNode* node);
+extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper(TreeNode** root, TreeNode* node);
+extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2(TreeNode** root, TreeNode* node);
 
 inline void RotateRight(TreeNode** root, TreeNode* node)
 {
@@ -562,7 +565,7 @@ inline void RotateRight(TreeNode** root, TreeNode* node)
 }
 
 // Rebalances a red-black tree after an erase when the doubly-black node is a right child.
-bool BSTIntrusiveRBTree_RebalanceAfterRemove_BGSDeferredPathHelper_2(TreeNode** root, TreeNode** node, TreeNode** parent)
+bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2(TreeNode** root, TreeNode** node, TreeNode** parent)
 {
     bool done = false;
     TreeNode* sibling = (*parent)->left;
@@ -582,22 +585,22 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BGSDeferredPathHelper_2(TreeNode** 
         if (!outer || outer->IsBlack()) {
             inner->SetBlack();
             sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_BGSDeferredPathHelper(root, sibling);
+            BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper(root, sibling);
             sibling = (*parent)->left;
         }
         sibling->SetColor((*parent)->IsBlack());
         (*parent)->SetBlack();
         if (sibling->left)
             sibling->left->SetBlack();
-        BSTIntrusiveRBTree_Rotate_BGSDeferredPathHelper_2(root, *parent);
+        BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2(root, *parent);
         done = true;
     }
     return done;
 }
-}   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BGSDeferredPathHelper_2
+}   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2
 
 // @f4 0x14000cf70
-namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BGSDeferredPathHelper {
+namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper {
 struct RbNode {
     void* m_key;            // 0x00
     void* m_value;          // 0x08
@@ -618,7 +621,7 @@ struct RbTree {
     RbNode* m_root;         // 0x00
 };
 
-bool BSTIntrusiveRBTree_ResolveInsertUpwards_BGSDeferredPathHelper(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
+bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_right;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
         (*b)->m_parentColor |= 1;
@@ -686,10 +689,10 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BGSDeferredPathHelper(RbTree* self,
     l->m_parentColor |= (unsigned __int64)(RbNode*)parent2;
     return true;
 }
-}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BGSDeferredPathHelper
+}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper
 
 // @f4 0x14000d0c0
-namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BGSDeferredPathHelper_2 {
+namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2 {
 struct RbNode {
     void* m_key;            // 0x00
     void* m_value;          // 0x08
@@ -710,7 +713,7 @@ struct RbTree {
     RbNode* m_root;         // 0x00
 };
 
-bool BSTIntrusiveRBTree_ResolveInsertUpwards_BGSDeferredPathHelper_2(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
+bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_left;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
         (*b)->m_parentColor |= 1;
@@ -778,10 +781,10 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BGSDeferredPathHelper_2(RbTree* sel
     l->m_parentColor |= (unsigned __int64)(RbNode*)parent2;
     return true;
 }
-}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BGSDeferredPathHelper_2
+}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2
 
 // @f4 0x14000d210
-namespace ns_BSTIntrusiveRBTree_Rotate_BGSDeferredPathHelper {
+namespace ns_BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper {
 struct NodeD {
     void* pad0;
     void* pad8;
@@ -791,7 +794,7 @@ struct NodeD {
     size_t link;
 };
 
-void BSTIntrusiveRBTree_Rotate_BGSDeferredPathHelper(NodeD** out, NodeD* node)
+void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper(NodeD** out, NodeD* node)
 {
     NodeD* a = node->p18;
     size_t link = node->link;
@@ -814,10 +817,10 @@ void BSTIntrusiveRBTree_Rotate_BGSDeferredPathHelper(NodeD** out, NodeD* node)
 
     a->link = (a->link & 1) | link;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Rotate_BGSDeferredPathHelper
+}   // namespace ns_BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper
 
 // @f4 0x14000d280
-namespace ns_BSTIntrusiveRBTree_Rotate_BGSDeferredPathHelper_2 {
+namespace ns_BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2 {
 struct TreeNode
 {
     uintptr_t key;
@@ -844,7 +847,7 @@ struct Tree
     TreeNode* root;
 };
 
-void BSTIntrusiveRBTree_Rotate_BGSDeferredPathHelper_2(Tree* tree, TreeNode* pivot)
+void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2(Tree* tree, TreeNode* pivot)
 {
     TreeNode* replacement = pivot->left;
     TreeNode* parent = pivot->Parent();
@@ -865,15 +868,15 @@ void BSTIntrusiveRBTree_Rotate_BGSDeferredPathHelper_2(Tree* tree, TreeNode* piv
 
     replacement->SetParent(parent);
 }
-}   // namespace ns_BSTIntrusiveRBTree_Rotate_BGSDeferredPathHelper_2
+}   // namespace ns_BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2
 
 // @f4 0x14000d2f0
-namespace ns_std_move_BGSDeferredPathHelper {
-void* std_move_BGSDeferredPathHelper(void* value)
+namespace ns_std_move_NiPointer {
+void* std_move_NiPointer(void* value)
 {
     return value;
 }
-}   // namespace ns_std_move_BGSDeferredPathHelper
+}   // namespace ns_std_move_NiPointer
 
 // @f4 0x14000d300
 namespace ns_BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_ctor {
@@ -916,25 +919,25 @@ namespace ns_BSActorPathingMessageQueue_ctor {
 // addr: 0x14000d3a0
 // src: reasoned name
 
-union U14000d3a0
+union LocalU
 {
     struct { volatile int32_t c; volatile int32_t d; } pair;
     volatile uint64_t q;
 };
 
-struct S14000d3a0
+struct LocalS
 {
     volatile int32_t a;                // +0x00
     char pad0[4];
     int32_t b;                 // +0x08
     char pad1[0x1c];
     char sub[8];               // +0x28
-    U14000d3a0 u;              // +0x30
+    LocalU u;              // +0x30
 };
 
 extern "C" void BSTArrayBase_ctor(void*);
 
-S14000d3a0* BSActorPathingMessageQueue_ctor(S14000d3a0* self)
+LocalS* BSActorPathingMessageQueue_ctor(LocalS* self)
 {
     self->a = 0;
     self->b = 0x80000000;
@@ -948,7 +951,7 @@ S14000d3a0* BSActorPathingMessageQueue_ctor(S14000d3a0* self)
 
 // @f4 0x14000d400
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSDeferredPathHelper {
-extern "C" void BSFixedString_ctor_void(void*);
+extern "C" void BSFixedString_ctor(void*);
 
 struct S {
     uint64_t f0;
@@ -957,12 +960,12 @@ struct S {
     uintptr_t obj10;
 };
 
-S* BSResource_EntryDBTraits_CArgs_ctor_BGSDeferredPathHelper(S* self)
+S* BSResource_EntryDBTraits_CArgs_ctor_BSModelDB(S* self)
 {
     memset(self, 0, 8);
     uint32_t f = *(uint32_t*)((char*)self + 8);
     self->flag8 = (uint8_t)((f & 0xed) | 0x2d);
-    BSFixedString_ctor_void(&self->obj10);
+    BSFixedString_ctor(&self->obj10);
     return self;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSDeferredPathHelper
@@ -979,19 +982,19 @@ struct ArrayStorage {
 };
 
 extern "C" {
-void BSTArray_DestructItems_BGSDeferredPathHelper(ArrayStorage* self, uint32_t first, uint32_t count);
+void BSTArray_DestructItems_BSActorPathingMessage(ArrayStorage* self, uint32_t first, uint32_t count);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(ArrayStorage* self);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 }
 
-void BSTArray_DestructItems_BGSDeferredPathHelper_cleanup(ArrayStorage* self);
+void BSTArray_DestructItems_BSActorPathingMessage_cleanup(ArrayStorage* self);
 
-void BSTArray_DestructItems_BGSDeferredPathHelper_cleanup(ArrayStorage* self)
+void BSTArray_DestructItems_BSActorPathingMessage_cleanup(ArrayStorage* self)
 {
     if ((self->capacityAndFlags & 0x80000000u)
             ? static_cast<void*>(self->inlineData)
             : self->heapData) {
-        BSTArray_DestructItems_BGSDeferredPathHelper(self, 0, self->base.size);
+        BSTArray_DestructItems_BSActorPathingMessage(self, 0, self->base.size);
         BSTSmallArrayHeapAllocatorCore_Deallocate(self);
         self->base.size = 0;
     }
@@ -1002,7 +1005,7 @@ void BSTArray_DestructItems_BGSDeferredPathHelper_cleanup(ArrayStorage* self)
 
 // @f4 0x14000d4d0
 namespace ns_BSTSmallArray_BSActorPathingMessage_1_dtor {
-extern "C" void BSTArray_DestructItems_BGSDeferredPathHelper(void* self, uint32_t a, uint32_t b);
+extern "C" void BSTArray_DestructItems_BSActorPathingMessage(void* self, uint32_t a, uint32_t b);
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* self);
 extern "C" void BSTArrayBase_dtor(void* self);
 
@@ -1023,7 +1026,7 @@ extern "C" void BSTSmallArray_BSActorPathingMessage_1_dtor(Cls* self)
         rax = self->data;
     }
     if (rax != nullptr) {
-        BSTArray_DestructItems_BGSDeferredPathHelper(self, 0, self->unk20);
+        BSTArray_DestructItems_BSActorPathingMessage(self, 0, self->unk20);
         BSTSmallArrayHeapAllocatorCore_Deallocate(self);
         self->unk20 = 0;
     }
@@ -1055,7 +1058,7 @@ void BSTSmartPointer_BSPathingSolution_BSTSmartPointerIntrusiveRefCount_dtor(S* 
 }   // namespace ns_BSTSmartPointer_BSPathingSolution_BSTSmartPointerIntrusiveRefCount_dtor
 
 // @f4 0x14000d5a0
-namespace ns_BSResource_RHandleType_dtor_BGSDeferredPathHelper {
+namespace ns_BSResource_RHandleType_dtor_NiNode {
 class NiNode;
 template <class T> class NiPointer { public: T* m_pObject; };
 namespace BSModelDB {
@@ -1103,14 +1106,14 @@ namespace BSResource {
     };
 }
 
-extern "C" BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_4;
+extern "C" BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 // src: PC_PDB_2019 0x14000d5a0
 template <>
 BSResource::RHandleType<NodeEntry, BSResource::EntryDB<BSModelDB::DBTraits> >::~RHandleType() {
     NodeEntry* pEntry = this->pEntry;
     if (pEntry) {
-        BSResource::EntryDB<BSModelDB::DBTraits>* pDB = BSTSingletonSDMBase_pinstanceS_4;
+        BSResource::EntryDB<BSModelDB::DBTraits>* pDB = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource::EntryDBBaseUtil::ReleaseEntryAction((BSResource::EntryBase*)pEntry)) {
             // The ring slot before the current one; kept as add/and like the shipped code.
             const uint64_t& ruiPrev = pDB->uiQueueIndex + 511;
@@ -1118,7 +1121,7 @@ BSResource::RHandleType<NodeEntry, BSResource::EntryDB<BSModelDB::DBTraits> >::~
         }
     }
 }
-}   // namespace ns_BSResource_RHandleType_dtor_BGSDeferredPathHelper
+}   // namespace ns_BSResource_RHandleType_dtor_NiNode
 
 // @f4 0x14000d610
 namespace ns_BSActorPathingMessage_dtor {
@@ -1186,7 +1189,7 @@ struct SmallArrayOwner
 };
 
 extern "C" {
-void BSTArray_DestructItems_BGSDeferredPathHelper(SmallArrayStorage* storage, uint32_t first, uint32_t count);
+void BSTArray_DestructItems_BSActorPathingMessage(SmallArrayStorage* storage, uint32_t first, uint32_t count);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallArrayStorage* storage);
 void BSTArrayBase_dtor(BSTArrayBase* count);
 }
@@ -1201,7 +1204,7 @@ void DestroySmallArrayStorage(SmallArrayOwner* self)
 
     if (data)
     {
-        BSTArray_DestructItems_BGSDeferredPathHelper(storage, 0, storage->count.size);
+        BSTArray_DestructItems_BSActorPathingMessage(storage, 0, storage->count.size);
         BSTSmallArrayHeapAllocatorCore_Deallocate(storage);
         storage->count.size = 0;
     }
@@ -1218,6 +1221,44 @@ void BSIntrusiveRefCounted_dtor()
 }
 }   // namespace ns_BSIntrusiveRefCounted_dtor
 
+// @f4 0x14000d6f0
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+namespace ns_BSResource_EntryDBTraits_CArgs_dtor_BSModelDB {
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x14000d6f0
+namespace BSModelDB {
+    struct DBTraits {
+        // The load arguments occupy 16 bytes and require no destruction.
+        typedef std::aligned_storage<16, 8>::type ArgsType;
+    };
+}
+
+namespace BSResource {
+    template <class Traits>
+    class EntryDB;
+
+    template <class Traits, class Database>
+    struct EntryDBTraits;
+
+    template <>
+    struct EntryDBTraits<BSModelDB::DBTraits, EntryDB<BSModelDB::DBTraits> > {
+        struct CArgs {
+            BSModelDB::DBTraits::ArgsType UserArgs;
+            BSFixedString NameText;
+
+            ~CArgs();
+        };
+    };
+
+    // src: PC_PDB_2019 0x14000d6f0
+    EntryDBTraits<BSModelDB::DBTraits, EntryDB<BSModelDB::DBTraits> >::CArgs::~CArgs()
+    {
+    }
+}
+}   // namespace ns_BSResource_EntryDBTraits_CArgs_dtor_BSModelDB
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+
 // @f4 0x14000d700
 namespace ns_BSResource_StreamerTraits_StreamRequest_dtor {
 // Does nothing (an empty override or callback).
@@ -1227,14 +1268,14 @@ void BSResource_StreamerTraits_StreamRequest_dtor()
 }   // namespace ns_BSResource_StreamerTraits_StreamRequest_dtor
 
 // @f4 0x14000d710
-namespace ns_BSTSmartPointer_operator_assign_BSActorPathingMessageQueue {
+namespace ns_BSTSmartPointer_operator_assign_BSActorPathingMessageQueue_BGSDeferredPathHelper {
 void BSActorPathingMessageQueue_scalar_deleting_dtor(void* obj, int mode);
 
 struct RefPtr {
     void* target;
 };
 
-RefPtr* BSTSmartPointer_operator_assign_BSActorPathingMessageQueue(RefPtr* self, void* rdx)
+RefPtr* BSTSmartPointer_operator_assign_BSActorPathingMessageQueue_BGSDeferredPathHelper(RefPtr* self, void* rdx)
 {
     void* rcx = self->target;
     if (rdx != rcx) {
@@ -1250,10 +1291,10 @@ RefPtr* BSTSmartPointer_operator_assign_BSActorPathingMessageQueue(RefPtr* self,
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BSActorPathingMessageQueue
+}   // namespace ns_BSTSmartPointer_operator_assign_BSActorPathingMessageQueue_BGSDeferredPathHelper
 
 // @f4 0x14000d750
-namespace ns_BSTSmartPointer_operator_assign_BGSDeferredPathHelper {
+namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper {
 struct RefObject
 {
     virtual void unknown000(uint32_t decrement) = 0;
@@ -1265,7 +1306,7 @@ struct RefPointerSlot
     RefObject* pointer;
 };
 
-RefPointerSlot* BSTSmartPointer_operator_assign_BGSDeferredPathHelper(RefPointerSlot* target, RefPointerSlot* source)
+RefPointerSlot* BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper(RefPointerSlot* target, RefPointerSlot* source)
 {
     RefObject* newPointer = source->pointer;
     RefObject* oldPointer = target->pointer;
@@ -1282,10 +1323,10 @@ RefPointerSlot* BSTSmartPointer_operator_assign_BGSDeferredPathHelper(RefPointer
     }
     return target;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BGSDeferredPathHelper
+}   // namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper
 
 // @f4 0x14000d790
-namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest {
+namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2 {
 struct RefCounted
 {
     virtual void unknown000(int mode) = 0;
@@ -1297,7 +1338,7 @@ struct PointerHolder
     RefCounted* value;
 };
 
-PointerHolder* BSTSmartPointer_operator_assign_BSPathingRequest(PointerHolder* holder, RefCounted* newValue)
+PointerHolder* BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2(PointerHolder* holder, RefCounted* newValue)
 {
     RefCounted* oldValue = holder->value;
     if (newValue != oldValue)
@@ -1310,10 +1351,10 @@ PointerHolder* BSTSmartPointer_operator_assign_BSPathingRequest(PointerHolder* h
     }
     return holder;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest
+}   // namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2
 
 // @f4 0x14000d7d0
-namespace ns_BSTSmartPointer_operator_assign_BGSDeferredPathHelper_2 {
+namespace ns_BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper {
 extern int MemoryManager_Instance_uiinitFence;
 extern void* MemoryManager_Instance_cbuffer;
 void BSPathingSolution_dtor(void*);
@@ -1323,7 +1364,7 @@ void MemoryManager_Deallocate(void*, void*, int);
 struct Ref { long count; };
 struct S { Ref* ptr; };
 
-S* BSTSmartPointer_operator_assign_BGSDeferredPathHelper_2(S* self, Ref** src)
+S* BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(S* self, Ref** src)
 {
     Ref* nu = *src;
     Ref* old = self->ptr;
@@ -1341,72 +1382,7 @@ S* BSTSmartPointer_operator_assign_BGSDeferredPathHelper_2(S* self, Ref** src)
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BGSDeferredPathHelper_2
-
-// @f4 0x14000d8c0
-namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_BGSDeferredPathHelper {
-// generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
-
-void BSFixedString_operator_assign_BSFixedString(void*, void*);
-
-namespace BSModelDB
-{
-struct DBTraits
-{
-    struct ArgsType
-    {
-        uint32_t eLODFadeMult;
-        uint32_t uiLoadLevel;
-        bool bPrepareAfterLoad : 1;
-        bool bFaceGenModel : 1;
-        bool bUseErrorMarker : 1;
-        bool bPerformProcess : 1;
-        bool bCreateFadeNode : 1;
-        bool bLoadTextures : 1;
-
-        ArgsType(const ArgsType& other)
-            : eLODFadeMult(other.eLODFadeMult)
-            , uiLoadLevel(other.uiLoadLevel)
-            , bPrepareAfterLoad(other.bPrepareAfterLoad)
-            , bFaceGenModel(other.bFaceGenModel)
-            , bUseErrorMarker(other.bUseErrorMarker)
-            , bPerformProcess(other.bPerformProcess)
-            , bCreateFadeNode(other.bCreateFadeNode)
-            , bLoadTextures(other.bLoadTextures)
-        {
-        }
-    };
-};
-}
-
-namespace BSResource
-{
-template <class T>
-class EntryDB
-{
-};
-
-template <class TDBTraits, class TEntryDB>
-class EntryDBTraits
-{
-public:
-    struct CArgs
-    {
-        CArgs(const CArgs& arRhs);
-
-        BSModelDB::DBTraits::ArgsType UserArgs;
-        BSFixedString NameText;
-    };
-};
-}
-
-// src: PC_PDB_2019 0x14000d8c0
-BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs::CArgs(const CArgs& arRhs)
-    : UserArgs(arRhs.UserArgs)
-{
-    BSFixedString_operator_assign_BSFixedString(&NameText, (void*)&arRhs.NameText);
-}
-}   // namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_BGSDeferredPathHelper
+}   // namespace ns_BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper
 
 // @f4 0x14000d9d0
 namespace ns_BSActorPathingMessage_scalar_deleting_dtor {
@@ -1583,14 +1559,14 @@ void* BSPathingSolution_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_BSPathingSolution_scalar_deleting_dtor
 
 // @f4 0x14000db30
-namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BGSDeferredPathHelper {
+namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSModelDB {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*);
 
-void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BGSDeferredPathHelper(void* apArg1, int apArg2)
+void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSModelDB(void* apArg1, int apArg2)
 {
     BSFixedString_dtor((char*)apArg1 + 0x10);
     if ((apArg2 & 1) != 0)
@@ -1603,29 +1579,29 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BGSDeferredPathHelper(
     }
     return apArg1;
 }
-}   // namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BGSDeferredPathHelper
+}   // namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSModelDB
 
 // @f4 0x14000dbd0
-namespace ns_BSResource_Streamer_AcquireEntry_BGSDeferredPathHelper {
-extern "C" void BSResource_EntryDBTraits_CArgs_operator_assign_BGSDeferredPathHelper(void* context, void* entry);
+namespace ns_BSResource_Streamer_AcquireEntry_NiNode {
+extern "C" void BSResource_EntryDBTraits_CArgs_operator_assign_BSModelDB(void* context, void* entry);
 
-void* BSResource_EntryDBTraits_CArgs_operator_assign_BGSDeferredPathHelper_owner(void* base, void* slot, void* context); // src: slot release
+void* BSResource_EntryDBTraits_CArgs_operator_assign_BSModelDB_owner(void* base, void* slot, void* context); // src: slot release
 
-void* BSResource_EntryDBTraits_CArgs_operator_assign_BGSDeferredPathHelper_owner(void* base, void* slot, void* context)
+void* BSResource_EntryDBTraits_CArgs_operator_assign_BSModelDB_owner(void* base, void* slot, void* context)
 {
     void*& value = *reinterpret_cast<void**>(static_cast<char*>(slot) + 0x38);
     void* result = value;
     const uint32_t index = static_cast<uint32_t>(
         (static_cast<char*>(slot) - static_cast<char*>(base) - 0x10000) >> 6);
-    BSResource_EntryDBTraits_CArgs_operator_assign_BGSDeferredPathHelper(context, static_cast<char*>(base) +
+    BSResource_EntryDBTraits_CArgs_operator_assign_BSModelDB(context, static_cast<char*>(base) +
         (static_cast<size_t>(index) * 3 + 0xe080) * 8);
     value = 0;
     return result;
 }
-}   // namespace ns_BSResource_Streamer_AcquireEntry_BGSDeferredPathHelper
+}   // namespace ns_BSResource_Streamer_AcquireEntry_NiNode
 
 // @f4 0x14000dc20
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BGSDeferredPathHelper {
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_NiNode {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
 namespace BSResource {
@@ -1686,32 +1662,32 @@ void BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamRequest, 8192, 0>::Add
         fetched = uiQueueFetched;
     }
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BGSDeferredPathHelper
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_NiNode
 
 // @f4 0x14000dcf0
-namespace ns_BSResource_EntryDBBase_CallFactoryCreate_BGSDeferredPathHelper {
+namespace ns_BSResource_EntryDBBase_CallFactoryCreate_BSModelDB {
 // addr: 0x14000dcf0
 // src: reasoned name
 
 extern "C" void BSModelDB_DBTraits_Create(void*, void*, void*, void*, void*);
 
-void BSResource_EntryDBBase_CallFactoryCreate_BGSDeferredPathHelper(void* a, void* b, void* c, void* d, char* e)
+void BSResource_EntryDBBase_CallFactoryCreate_BSModelDB(void* a, void* b, void* c, void* d, char* e)
 {
     BSModelDB_DBTraits_Create(b, c, d, e + 0x20, e + 0x28);
     goto done;
 done:;
 }
-}   // namespace ns_BSResource_EntryDBBase_CallFactoryCreate_BGSDeferredPathHelper
+}   // namespace ns_BSResource_EntryDBBase_CallFactoryCreate_BSModelDB
 
 // @f4 0x14000dd30
 namespace ns_BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Clear {
-extern void BSTArray_DestructItems_BGSDeferredPathHelper(void*, int, uint32_t);
+extern void BSTArray_DestructItems_BSActorPathingMessage(void*, int, uint32_t);
 extern void BSTSmallArrayHeapAllocatorCore_Deallocate(void*);
 void BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Clear(uint32_t* self, uint8_t flag)
 {
     void* p = (*self & 0x80000000u) ? (void*)(self + 2) : *(void**)(self + 2);
     if (!p) return;
-    BSTArray_DestructItems_BGSDeferredPathHelper(self, 0, *(uint32_t*)((char*)self + 0x20));
+    BSTArray_DestructItems_BSActorPathingMessage(self, 0, *(uint32_t*)((char*)self + 0x20));
     if (flag) BSTSmallArrayHeapAllocatorCore_Deallocate(self);
     *(uint32_t*)((char*)self + 0x20) = 0;
 }
@@ -1728,7 +1704,7 @@ struct HandleStateWord
     uint32_t state0c;
 };
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* arena, HandleStateWord* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* arena, HandleStateWord* object);
 
 // Moves the handle out of its pending state; non-zero when it ends up free.
 uint32_t BSResource_EntryDB_BSModelDB_DBTraits_Force(uint8_t* arena, HandleStateWord** slot)
@@ -1739,7 +1715,7 @@ uint32_t BSResource_EntryDB_BSModelDB_DBTraits_Force(uint8_t* arena, HandleState
     uint32_t state = object->state0c & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(arena + 0x100, object);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(arena + 0x100, object);
 
         state = object->state0c & 0x70000000;
         if (state != 0x30000000 && state != 0x40000000)
@@ -1750,8 +1726,891 @@ uint32_t BSResource_EntryDB_BSModelDB_DBTraits_Force(uint8_t* arena, HandleState
 }
 }   // namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_Force
 
+// @f4 0x14000e120
+namespace ns_BSTIntrusiveRBTree_Insert_NiNode {
+class NiNode;
+template <class T> class NiPointer {};
+namespace BSModelDB { struct DBTraits {}; }
+
+namespace BSResource {
+template <class T, class U> class Entry {};
+template <class T> class EntryDB {};
+template <class T, class U> struct EntryDBTraits { struct CArgs {}; };
+template <class T, class U> class RHandleType {};
+
+template <class HandleT, uint32_t N>
+struct StreamerTraits {
+    struct StreamRequest {
+        uint64_t KeyHigh;
+        uint64_t KeyLow;
+        StreamRequest* pLeft;
+        StreamRequest* pRight;
+        StreamRequest** ppRoot;
+        uint64_t ParentAndBlack;
+        StreamRequest** ppTableSlot;
+        void* pEntry;
+    };
+
+    struct StreamRequestKey {
+        const StreamRequest* pReq;
+
+        explicit StreamRequestKey(const StreamRequest* req) : pReq(req) {}
+
+        bool operator<(const StreamRequestKey& o) const {
+            return ((pReq->KeyHigh == o.pReq->KeyHigh) & (pReq->KeyLow < o.pReq->KeyLow)) | (pReq->KeyHigh < o.pReq->KeyHigh);
+        }
+
+        bool operator>(const StreamRequestKey& o) const {
+            return ((pReq->KeyHigh == o.pReq->KeyHigh) & (pReq->KeyLow > o.pReq->KeyLow)) | (pReq->KeyHigh > o.pReq->KeyHigh);
+        }
+    };
+
+    struct RBTNodeAccess {
+        static StreamRequest* GetLeftChild(const StreamRequest* n) { return n->pLeft; }
+        static StreamRequest* GetRightChild(const StreamRequest* n) { return n->pRight; }
+        static void SetLeftChild(StreamRequest* n, StreamRequest* c) { n->pLeft = c; }
+        static void SetRightChild(StreamRequest* n, StreamRequest* c) { n->pRight = c; }
+        static StreamRequest* GetParent(const StreamRequest* n) {
+            return reinterpret_cast<StreamRequest*>(n->ParentAndBlack & ~static_cast<uintptr_t>(1));
+        }
+        static bool IsRed(const StreamRequest* n) {
+            return (~n->ParentAndBlack & 1) != 0;
+        }
+        static StreamRequestKey GetKey(const StreamRequest* n);
+    };
+};
+
+}  // namespace BSResource
+
+typedef BSResource::StreamerTraits<
+    BSResource::RHandleType<
+        BSResource::Entry<
+            NiPointer<NiNode>,
+            BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>,
+        BSResource::EntryDB<BSModelDB::DBTraits> >,
+    4096> Traits;
+
+extern "C" const Traits::StreamRequest BSResource_StreamerTraits_MaxKeyValue_NiNode;
+
+template <>
+inline Traits::StreamRequestKey Traits::RBTNodeAccess::GetKey(const Traits::StreamRequest* n) {
+    return n ? StreamRequestKey(n) : StreamRequestKey(&BSResource_StreamerTraits_MaxKeyValue_NiNode);
+}
+
+template <class Node, class Key, class Access>
+class BSTIntrusiveRBTree {
+    struct LeftRight {};
+    struct RightLeft {};
+
+    template <class Dir>
+    static bool ResolveInsertUpwards(Node*& arpTreeRoot, Node*& apCurrent, Node*& apParent, Node* apGrandParent);
+
+public:
+    static void Insert(Node*& arpTreeRoot, Node* apInsertNode, Node*& arpCurrent);
+};
+
+// src: PC_PDB_2019 0x14000e120
+template <>
+void BSTIntrusiveRBTree<
+    Traits::StreamRequest,
+    Traits::StreamRequestKey,
+    Traits::RBTNodeAccess>::Insert(
+    Traits::StreamRequest*& arpTreeRoot,
+    Traits::StreamRequest* apInsertNode,
+    Traits::StreamRequest*& arpCurrent) {
+    if (!arpTreeRoot) {
+        apInsertNode->ParentAndBlack = 1;
+        apInsertNode->ppRoot = &arpTreeRoot;
+        apInsertNode->pLeft = 0;
+        apInsertNode->pRight = 0;
+        arpTreeRoot = apInsertNode;
+        arpCurrent = apInsertNode;
+        return;
+    }
+
+    Traits::StreamRequest* pparent;
+    Traits::StreamRequest* pcurrent = arpTreeRoot;
+    const Traits::StreamRequestKey& insertKey = Traits::RBTNodeAccess::GetKey(apInsertNode);
+    bool found = false;
+    do {
+        pparent = pcurrent;
+        const Traits::StreamRequestKey& curKey = Traits::RBTNodeAccess::GetKey(pcurrent);
+        if (insertKey < curKey) {
+            pcurrent = pcurrent->pLeft;
+        } else if (insertKey > curKey) {
+            pcurrent = pcurrent->pRight;
+        } else {
+            arpCurrent = pcurrent;
+            found = true;
+        }
+    } while (pcurrent && !found);
+
+    if (!found) {
+        Traits::StreamRequest* cur = apInsertNode;
+        Traits::StreamRequest* par = pparent;
+        apInsertNode->pLeft = 0;
+        apInsertNode->pRight = 0;
+        apInsertNode->ParentAndBlack = reinterpret_cast<uintptr_t>(par) & ~static_cast<uintptr_t>(1);
+        cur->ppRoot = &arpTreeRoot;
+        if (insertKey < Traits::RBTNodeAccess::GetKey(par)) {
+            par->pLeft = apInsertNode;
+        } else {
+            par->pRight = apInsertNode;
+        }
+        if (Traits::RBTNodeAccess::IsRed(par)) {
+            for (;;) {
+                Traits::StreamRequest* grandParent = Traits::RBTNodeAccess::GetParent(par);
+                bool done = (par == grandParent->pLeft)
+                    ? ResolveInsertUpwards<LeftRight>(arpTreeRoot, cur, pparent, grandParent)
+                    : ResolveInsertUpwards<RightLeft>(arpTreeRoot, cur, pparent, grandParent);
+                if (done) {
+                    break;
+                }
+                par = pparent;
+            }
+        }
+        arpCurrent = apInsertNode;
+    }
+}
+}   // namespace ns_BSTIntrusiveRBTree_Insert_NiNode
+
+// @f4 0x14000e4d0
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_NiNode {
+struct QueueE4 {
+    void* slots[0x2000];
+    volatile long head;
+    uint8_t pad0[0x7c];
+    volatile long c;
+    uint8_t pad1[0x7c];
+    volatile long tail;
+};
+
+void* BSTLocklessQueue_PtrMultiProdCons_Next_NiNode(QueueE4* self)
+{
+    long pos = self->head;
+    while (pos != self->tail) {
+        if (_InterlockedCompareExchange(&self->head, pos + 1, pos) == pos)
+            goto got;
+        pos = self->head;
+    }
+    return nullptr;
+
+got:
+    void* result = self->slots[(uint32_t)pos & 0x1fff];
+    self->slots[(uint32_t)pos & 0x1fff] = nullptr;
+
+    long cc = self->c;
+    if (self->slots[(uint32_t)self->c & 0x1fff] == nullptr) {
+        for (;;) {
+            if (self->c == self->head)
+                break;
+            if (_InterlockedCompareExchange(&self->c, cc + 1, cc) != cc)
+                break;
+            cc = self->c;
+            if (self->slots[(uint32_t)self->c & 0x1fff] == nullptr)
+                continue;
+            break;
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_NiNode
+
+// @f4 0x14000e590
+namespace ns_BSResource_Streamer_PopMatchingEntry_NiNode {
+extern "C" {
+__declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
+}
+
+namespace BSResource {
+
+struct Entry {
+    uint32_t pad00[3];
+    uint32_t uiState;
+};
+
+struct StreamRequest {
+    uint64_t uiKey;
+    uint8_t pad08[0x10];
+    StreamRequest* pNextDead;
+    uint8_t pad20[0x10];
+    StreamRequest** ppSlot;
+    Entry* pEntry;
+};
+
+struct LightLock {
+    volatile long lock;
+    void Lock() {
+        struct { uint32_t n; } spins = { 0 };
+        while (_InterlockedCompareExchange(&lock, 1, 0) != 0) {
+            if (spins.n < 10000) {
+                ++spins.n;
+                Sleep(0);
+            } else {
+                Sleep(1);
+            }
+        }
+        _mm_mfence();
+    }
+    void Unlock() {
+        _mm_mfence();
+        _InterlockedExchange(&lock, 0);
+    }
+};
+
+struct AutoLightLock {
+    LightLock* pLock;
+    explicit AutoLightLock(LightLock& rLock) : pLock(&rLock) {
+        pLock->Lock();
+    }
+    ~AutoLightLock() {
+        if (pLock) {
+            pLock->Unlock();
+        }
+    }
+};
+
+struct CArgs {
+    uint64_t data[3];
+};
+
+} // namespace BSResource
+
+extern "C" {
+void __fastcall BSResource_Streamer_ConsumeToSchedule_NiNode(void* streamer, BSResource::StreamRequest** appDeadHead);
+BSResource::StreamRequest* __fastcall BSResource_Streamer_TableFind_NiNode(void* streamer, const BSResource::Entry* entry);
+void __fastcall BSResource_EntryDBTraits_CArgs_operator_assign_BSModelDB(BSResource::CArgs* dst, const BSResource::CArgs* src);
+BSResource::StreamRequest* __fastcall BSTIntrusiveRBTree_Iterate_NiNode(BSResource::StreamRequest* node);
+void __fastcall BSTIntrusiveRBTree_Remove_NiNode(BSResource::StreamRequest* node);
+void __fastcall BSResource_Streamer_ReleaseRequestList_NiNode(void* streamer, BSResource::StreamRequest*& arpDeadHead);
+}
+
+namespace BSResource {
+
+struct Streamer {
+    uint8_t pad00[0x10000];
+    StreamRequest aRequests[1];
+    uint8_t padMid[0x603c0];
+    CArgs aArgs[4096];
+    LightLock kLock;
+    uint8_t padLock[0x8c];
+    StreamRequest* pBestNode;
+    StreamRequest* volatile pSentinel;
+    uint32_t uiActiveCount;
+
+    Entry* PopMatchingEntry(const Entry* apEntry, CArgs& arArgs);
+};
+
+// Pops a matching stream request for the given entry from the streamer queue.
+// src: PC_PDB_2019 0x14000e590
+Entry* Streamer::PopMatchingEntry(const Entry* apEntry, CArgs& arArgs) {
+    Entry* pResult = 0;
+    StreamRequest* pDeadHead = 0;
+    BSResource_Streamer_ConsumeToSchedule_NiNode(this, &pDeadHead);
+    {
+        AutoLightLock guard(kLock);
+        StreamRequest* pReq = BSResource_Streamer_TableFind_NiNode(this, apEntry);
+        if (pReq) {
+            pResult = pReq->pEntry;
+            BSResource_EntryDBTraits_CArgs_operator_assign_BSModelDB(&arArgs, &aArgs[static_cast<uint32_t>(pReq - aRequests)]);
+            pReq->pEntry = 0;
+            if (pReq == pBestNode) {
+                pBestNode = BSTIntrusiveRBTree_Iterate_NiNode(pReq);
+            }
+            BSTIntrusiveRBTree_Remove_NiNode(pReq);
+            StreamRequest** ppSlot = pReq->ppSlot;
+            *ppSlot = pSentinel;
+            StreamRequest* pOld = pDeadHead;
+            pReq->ppSlot = 0;
+            --uiActiveCount;
+            pDeadHead = pReq;
+            pReq->pNextDead = pOld;
+        }
+    }
+    BSResource_Streamer_ReleaseRequestList_NiNode(this, pDeadHead);
+    return pResult;
+}
+
+} // namespace BSResource
+}   // namespace ns_BSResource_Streamer_PopMatchingEntry_NiNode
+
+// @f4 0x14000e6f0
+namespace ns_BSResource_EntryQueue_Push_NiNode {
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long millis);
+
+// A node in the guarded link list; the slot that links the next node sits at +0x18.
+struct LinkNode {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    LinkNode* next;         // +0x18
+};
+
+// The guarded list this function appends to (stand-in until include/ has it: Q5).
+struct LinkQueue {
+    BSSpinLock lock;        // +0x00 owningThread is the acquire/release word
+    LinkNode* head;         // +0x08
+    LinkNode** tail;        // +0x10 slot the next node is linked into
+};
+
+void BSResource_EntryQueue_Push_NiNode(LinkQueue* queue, LinkNode* node)
+{
+    if (!node) return;
+
+    unsigned long count = 0;
+    while (_InterlockedCompareExchange((long*)&queue->lock.owningThread, 1, 0) != 0) {
+        if (count < 10000) {
+            ++count;
+            Sleep(0);
+        } else {
+            Sleep(1);
+        }
+    }
+
+    _mm_mfence();
+    *queue->tail = node;
+    queue->tail = &node->next;
+    _mm_mfence();
+
+    _InterlockedExchange((long*)&queue->lock.owningThread, 0);
+}
+}   // namespace ns_BSResource_EntryQueue_Push_NiNode
+
+// @f4 0x14000e820
+namespace ns_BSPathManager_QInstance {
+extern uint32_t BSPathManager_QInstance_local_static_guard;
+extern char BSPathManager_QInstance_instance;
+extern char atexit_BSPathManager_QInstance_instance;
+void BSPathManager_ctor(void*);
+void atexit_atonexit(void*);
+char* BSPathManager_QInstance()
+{
+    char* p = &BSPathManager_QInstance_instance;
+    uint32_t v = BSPathManager_QInstance_local_static_guard;
+    if (!(v & 1)) {
+        BSPathManager_QInstance_local_static_guard = v | 1;
+        BSPathManager_ctor(p);
+        atexit_atonexit(&atexit_BSPathManager_QInstance_instance);
+    }
+    return p;
+}
+}   // namespace ns_BSPathManager_QInstance
+
+// @f4 0x14000ea20
+namespace ns_BSTSmartPointerIntrusiveRefCount_BSPathingSolution_Release {
+extern int MemoryManager_Instance_uiinitFence;
+extern void* MemoryManager_Instance_cbuffer;
+void BSPathingSolution_dtor(void*);
+void MemoryManager_UpdateInitState(void*, void*);
+void MemoryManager_Deallocate(void*, void*, int);
+void BSTSmartPointerIntrusiveRefCount_BSPathingSolution_Release(long* rc)
+{
+    if (!rc) return;
+    if (_InterlockedDecrement(rc) == 0) {
+        BSPathingSolution_dtor(rc);
+        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rc, 0);
+    }
+}
+}   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSPathingSolution_Release
+
+// @f4 0x14000ea70
+namespace ns_BSResource_EntryDBBase_Release_BSModelDB {
+// BSResource::EntryDBBase<...>::Release
+// src: PC_PDB_2019
+//
+// Pushes an entry onto the release queue: the bucket is chosen from the current queue
+// count, so the queue fills as a ring. Buckets are 24 bytes and the live count follows
+// the array.
+
+struct Entry;
+
+extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(Entry *apEntry);
+extern "C" void BSResource_EntryQueue_Push_NiNode(void *apBucket, Entry *apEntry);
+
+struct Bucket
+{
+    char m_pad[0x18];
+};
+
+struct EntryBucketQueue
+{
+    Bucket       m_Buckets[512];         // +0x0000
+    unsigned int m_uiCount;             // +0x3000
+};
+
+struct EntryDBBase
+{
+    char             m_pad00[0x88600];
+    EntryBucketQueue ReleaseQueue;      // +0x88600
+
+    void Release(Entry *apEntry);
+};
+
+void EntryDBBase::Release(Entry *apEntry)
+{
+    if (!BSResource_EntryDBBaseUtil_ReleaseEntryAction(apEntry))
+        return;
+
+    EntryBucketQueue &queue = ReleaseQueue;
+
+    unsigned int a[1];
+    a[0] = queue.m_uiCount + 511;
+
+    Bucket *bucket = &queue.m_Buckets[a[0] & 511];
+    BSResource_EntryQueue_Push_NiNode(bucket, apEntry);
+}
+}   // namespace ns_BSResource_EntryDBBase_Release_BSModelDB
+
+// @f4 0x14000eac0
+namespace ns_BSResource_RHandleType_Release_NiNode {
+class NiNode;
+template <class T> class NiPointer {
+public:
+    T* m_pObject;
+};
+
+namespace BSModelDB {
+    struct DBTraits {};
+}
+
+namespace BSResource {
+    struct EntryBase {
+        uint64_t unk0;
+        uint64_t unk8;
+        uint64_t unk10;
+    };
+
+    template <class D> class EntryDB;
+
+    template <class D, class DB> struct EntryDBTraits {
+        struct CArgs {};
+    };
+
+    template <class T, class A> class Entry : public EntryBase {
+    public:
+        Entry* pNext;
+        T Data;
+        uint32_t UserFlags;
+    };
+
+    struct EntryDBBaseUtil {
+        static bool ReleaseEntryAction(EntryBase* apEntry);
+    };
+
+    template <class T> class EntryQueue {
+    public:
+        void* head;
+        void* tail;
+        uint32_t count;
+        void Push(T* apEntry);
+    };
+
+    template <class T, class DB> class RHandleType {
+    public:
+        static void Release(T* apEntry);
+    };
+}
+
+typedef BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs> ModelEntry;
+
+namespace BSResource {
+    template <> class EntryDB<BSModelDB::DBTraits> {
+    public:
+        uint8_t unk000[0x88700];
+        EntryQueue<ModelEntry> aQueues[512];
+        uint32_t uiQueueIndex;
+    };
+}
+
+extern "C" BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+
+// src: PC_PDB_2019 0x14000eac0
+template <>
+void BSResource::RHandleType<ModelEntry, BSResource::EntryDB<BSModelDB::DBTraits> >::Release(ModelEntry* apEntry) {
+    if (apEntry) {
+        BSResource::EntryDB<BSModelDB::DBTraits>* pDB = BSTSingletonSDMBase_pinstanceS_BSModelDB;
+        if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(apEntry)) {
+            // The ring slot before the current one; kept as add/and like the shipped code.
+            const uint64_t& ruiPrev = pDB->uiQueueIndex + 511;
+            pDB->aQueues[ruiPrev & 511].Push(apEntry);
+        }
+    }
+}
+}   // namespace ns_BSResource_RHandleType_Release_NiNode
+
+// @f4 0x14000eb20
+namespace ns_BSResource_Streamer_ReleaseRequest_NiNode {
+// addr: 0x14000eb20
+// src: PC_PDB_2019 0x14000eb20
+// src: public symbol name, PC_PDB_2019 0x14000eb20
+
+// BSFixedString
+struct LocalBSFixedString
+{
+    const char* pData;
+
+    ~LocalBSFixedString() { BSFixedString_dtor(); }
+
+    // release
+    void BSFixedString_dtor() throw();
+};
+
+// BSResource::EntryBase
+struct LocalEntryBase;
+
+// BSResource::EntryDBBaseUtil::ReleaseEntryAction
+bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(LocalEntryBase* apEntry) throw();
+
+// BSResource::EntryQueue
+struct LocalEntryQueue
+{
+    LocalEntryBase* pHead;
+    LocalEntryBase* pTail;
+    uint32_t uiCount;
+    uint32_t uiPad;
+
+    // Push
+    void BSResource_EntryQueue_Push_NiNode(LocalEntryBase* apEntry) throw();
+};
+
+// BSResource::EntryDB for model entries
+struct LocalEntryDB
+{
+    uint8_t pad00000[0x88700];
+    LocalEntryQueue queues[512];
+    uint32_t uiQueueIndex;
+};
+
+extern LocalEntryDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+
+// BSResource::RHandleType
+struct RHandle
+{
+    LocalEntryBase* pEntry;
+
+    RHandle(LocalEntryBase* apEntry) : pEntry(apEntry) {}
+
+    ~RHandle()
+    {
+        LocalEntryBase* pOld = pEntry;
+        if (pOld)
+        {
+            LocalEntryDB* pDB = BSTSingletonSDMBase_pinstanceS_BSModelDB;
+            if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(pOld))
+            {
+                uint32_t uiPrev = pDB->uiQueueIndex + 511;
+                uint64_t uiSlot = uiPrev ^ (uiPrev & ~511u);
+                ((LocalEntryQueue*)&((void**)pDB->queues)[uiSlot + uiSlot * 2])->BSResource_EntryQueue_Push_NiNode(pOld);
+            }
+        }
+    }
+};
+
+// BSResource::EntryDBTraits::CArgs
+struct LocalCArgs
+{
+    uint64_t uiKeyHigh;
+    uint64_t uiKeyLow;
+    LocalBSFixedString name;
+};
+
+// BSResource::StreamerTraits::StreamRequest
+struct LocalStreamRequest
+{
+    uint64_t uiKeyHigh;
+    uint64_t uiKeyLow;
+    uint8_t pad10[0x28];
+    LocalEntryBase* pEntry;
+};
+
+// BSTLocklessQueue::PtrMultiProdCons
+struct LocalPtrMultiProdCons
+{
+    LocalStreamRequest* cells[0x2000];
+    uint8_t areas[0x200];
+
+    // Add
+    void BSTLocklessQueue_PtrMultiProdCons_Add_NiNode(LocalStreamRequest* apObject) throw();
+};
+
+// resource streamer with 4096 request slots
+struct Streamer
+{
+    LocalStreamRequest* pTable[0x2000];
+    LocalStreamRequest objects[0x1000];
+    LocalPtrMultiProdCons freeList;
+    LocalPtrMultiProdCons queue;
+    LocalCArgs cargs[0x1000];
+
+    // ReleaseRequest
+    void BSResource_Streamer_ReleaseRequest_NiPointer(LocalStreamRequest* apReq);
+};
+
+void Streamer::BSResource_Streamer_ReleaseRequest_NiPointer(LocalStreamRequest* apReq)
+{
+    RHandle kHandle(apReq->pEntry);
+    apReq->pEntry = 0;
+
+    cargs[static_cast<uint32_t>(apReq - objects)].~LocalCArgs();
+
+    queue.BSTLocklessQueue_PtrMultiProdCons_Add_NiNode(apReq);
+}
+}   // namespace ns_BSResource_Streamer_ReleaseRequest_NiNode
+
+// @f4 0x14000ecd0
+namespace ns_BSTIntrusiveRBTree_Remove_NiNode {
+struct Node;
+extern "C" bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper(Node** root, Node** fixNode, Node** fixParent);
+extern "C" bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2(Node** root, Node** fixNode, Node** fixParent);
+
+struct Node {
+    uint8_t pad_0[0x10];
+    Node* left;
+    Node* right;
+    Node** root;
+    uintptr_t parentColor;
+};
+
+// Unlinks and rebalances a red-black tree node.
+// src: reasoned name
+void UnlinkRBNode(Node* z) {
+    bool isBlack = (z->parentColor & 1) != 0;
+    Node** rootPtr = z->root;
+    Node* leftNode = z->left;
+    Node* y = z;
+    Node* fixNode;
+    Node* fixParent;
+    Node* fn;
+    Node* fp;
+    Node* nRight;
+
+    if (!leftNode) {
+        fn = z->right;
+        fixNode = fn;
+    } else {
+        nRight = z->right;
+        if (!nRight) {
+            fn = leftNode;
+            fixNode = fn;
+        } else {
+            y = nRight;
+            while (y->left) {
+                y = y->left;
+            }
+            fn = y->right;
+            fixNode = fn;
+        }
+    }
+
+    if (y == z) {
+        fp = (Node*)(z->parentColor & ~(uintptr_t)1);
+        fixParent = fp;
+        if (fn) {
+            fn->parentColor &= 1;
+            fn->parentColor |= (uintptr_t)fp;
+        }
+        if (fp) {
+            if (z == fp->left) {
+                fp->left = fn;
+            } else {
+                fp->right = fn;
+            }
+        } else {
+            *rootPtr = fn;
+        }
+    } else {
+        leftNode->parentColor &= 1;
+        leftNode->parentColor |= (uintptr_t)y;
+        y->left = leftNode;
+        if (nRight == y) {
+            fp = y;
+            fixParent = fp;
+        } else {
+            fp = (Node*)(y->parentColor & ~(uintptr_t)1);
+            fixParent = fp;
+            if (fn) {
+                fn->parentColor &= 1;
+                fn->parentColor |= (uintptr_t)fp;
+            }
+            fp->left = fn;
+            y->right = nRight;
+            nRight->parentColor &= 1;
+            nRight->parentColor |= (uintptr_t)y;
+        }
+        Node* zParent = (Node*)(z->parentColor & ~(uintptr_t)1);
+        if (zParent) {
+            if (z == zParent->left) {
+                zParent->left = y;
+            } else {
+                zParent->right = y;
+            }
+        } else {
+            *rootPtr = y;
+        }
+        y->parentColor &= 1;
+        y->parentColor |= (uintptr_t)zParent;
+        bool yBlack = (y->parentColor & 1) != 0;
+        if (isBlack) y->parentColor |= 1;
+        else y->parentColor &= ~(uintptr_t)1;
+        isBlack = yBlack;
+    }
+
+    if (isBlack) {
+        bool stop = false;
+        while (!stop) {
+            if (fn == *rootPtr) break;
+            if (fn && (fn->parentColor & 1) == 0) break;
+            if ((fn == fp->left)
+                ? BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper(rootPtr, &fixNode, &fixParent)
+                : BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2(rootPtr, &fixNode, &fixParent)) {
+                fn = fixNode;
+                break;
+            }
+            fn = fixNode;
+            fp = fixParent;
+        }
+        if (fn) {
+            fn->parentColor |= 1;
+        }
+    }
+}
+}   // namespace ns_BSTIntrusiveRBTree_Remove_NiNode
+
+// @f4 0x14000eea0
+namespace ns_BSResource_Streamer_RescheduleEntry_NiNode {
+extern "C" {
+__declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
+}
+
+namespace BSResource {
+
+struct Entry {
+    uint32_t pad00[3];
+    volatile uint32_t uiState;
+};
+
+inline bool IsPending(const Entry* e) {
+    if (!e) {
+        return false;
+    }
+    uint32_t s = e->uiState & 0x70000000;
+    return s != 0x30000000 && s != 0x40000000 && s != 0x50000000;
+}
+
+struct StreamRequest {
+    uint64_t uiKey;
+    uint8_t pad08[0x10];
+    StreamRequest* pNextDead;
+    uint8_t pad20[0x18];
+    Entry* pEntry;
+};
+
+struct LightLock {
+    volatile long lock;
+    void Lock() {
+        struct { uint32_t n; } spins = { 0 };
+        while (_InterlockedCompareExchange(&lock, 1, 0) != 0) {
+            if (spins.n < 10000) {
+                ++spins.n;
+                Sleep(0);
+            } else {
+                Sleep(1);
+            }
+        }
+        _mm_mfence();
+    }
+    void Unlock() {
+        _mm_mfence();
+        _InterlockedExchange(&lock, 0);
+    }
+};
+
+struct AutoLightLock {
+    LightLock* pLock;
+    explicit AutoLightLock(LightLock& rLock) : pLock(&rLock) {
+        pLock->Lock();
+    }
+    ~AutoLightLock() {
+        if (pLock) {
+            pLock->Unlock();
+        }
+    }
+};
+
+} // namespace BSResource
+
+extern "C" {
+BSResource::StreamRequest* __fastcall BSResource_Streamer_TableFind_NiNode(void* streamer, const BSResource::Entry* entry);
+BSResource::StreamRequest* __fastcall BSTIntrusiveRBTree_Iterate_NiNode(BSResource::StreamRequest* node);
+void __fastcall BSTIntrusiveRBTree_Remove_NiNode(BSResource::StreamRequest* node);
+void __fastcall BSResource_Streamer_ScheduleRequest_NiNode(void* streamer, BSResource::StreamRequest* req);
+BSResource::StreamRequest* __fastcall BSTLocklessQueue_PtrMultiProdCons_Next_NiNode(void* queue);
+void __fastcall BSResource_Streamer_TableInsert_NiNode(void* streamer, BSResource::StreamRequest* req);
+void __fastcall BSResource_Streamer_ReleaseRequestList_NiNode(void* streamer, BSResource::StreamRequest*& deadHead);
+}
+
+namespace BSResource {
+
+struct Streamer {
+    uint8_t pad0[0x50000];
+    uint8_t kQueue[0x38400];
+    LightLock kLock;
+    uint8_t padLock[0x8c];
+    StreamRequest* pCurrent;
+
+    void RescheduleEntry(Entry* apEntry, uint32_t auiPriority);
+};
+
+// Reschedules a queued or active stream request to a higher priority.
+// src: PC_PDB_2019 0x14000eea0
+void Streamer::RescheduleEntry(Entry* apEntry, uint32_t auiPriority) {
+    if (!apEntry) {
+        return;
+    }
+    uint32_t state = apEntry->uiState & 0x70000000;
+    if (state == 0x30000000 || state == 0x40000000 || state == 0x50000000) {
+        return;
+    }
+
+    StreamRequest* pDeadHead = 0;
+    {
+        AutoLightLock guard(kLock);
+        StreamRequest* pReq = BSResource_Streamer_TableFind_NiNode(this, apEntry);
+        if (pReq) {
+            if (static_cast<uint32_t>(pReq->uiKey >> 32) > auiPriority) {
+                if (pReq == pCurrent) {
+                    pCurrent = BSTIntrusiveRBTree_Iterate_NiNode(pReq);
+                }
+                BSTIntrusiveRBTree_Remove_NiNode(pReq);
+                pReq->uiKey = (static_cast<uint64_t>(auiPriority) << 32) | static_cast<uint32_t>(pReq->uiKey);
+                BSResource_Streamer_ScheduleRequest_NiNode(this, pReq);
+            }
+        } else {
+            for (StreamRequest* pQReq = BSTLocklessQueue_PtrMultiProdCons_Next_NiNode(kQueue); pQReq != 0; pQReq = BSTLocklessQueue_PtrMultiProdCons_Next_NiNode(kQueue)) {
+                _mm_mfence();
+                if (IsPending(pQReq->pEntry)) {
+                    if (pQReq->pEntry == apEntry) {
+                        pQReq->uiKey = (pQReq->uiKey & 0xFFFFFFFFULL) | (static_cast<uint64_t>(auiPriority) << 32);
+                    }
+                    BSResource_Streamer_ScheduleRequest_NiNode(this, pQReq);
+                    BSResource_Streamer_TableInsert_NiNode(this, pQReq);
+                    continue;
+                }
+                StreamRequest* pOld = pDeadHead;
+                pDeadHead = pQReq;
+                pQReq->pNextDead = pOld;
+            }
+        }
+    }
+    BSResource_Streamer_ReleaseRequestList_NiNode(this, pDeadHead);
+}
+
+} // namespace BSResource
+}   // namespace ns_BSResource_Streamer_RescheduleEntry_NiNode
+
 // @f4 0x14000f080
-namespace ns_BSResource_Streamer_ScheduleRequest_BGSDeferredPathHelper {
+namespace ns_BSResource_Streamer_ScheduleRequest_NiNode {
 // addr: 0x1400f31f0
 // src: PC_PDB_2019 0x1400f31f0
 // src: public symbol name, PC_PDB_2019 0x1400f31f0
@@ -1763,7 +2622,7 @@ struct StreamRequest
 };
 
 // request used as the key when a null request is compared
-extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_5;
+extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_NiNode;
 
 // key wrapper built from a request pointer
 struct StreamRequestKey
@@ -1779,7 +2638,7 @@ struct StreamRequestKey
 };
 
 // BSTIntrusiveRBTree::Insert
-void BSTIntrusiveRBTree_Insert_BGSDeferredPathHelper(StreamRequest*& aprRoot, StreamRequest* apNode, StreamRequest*& aprCurr);
+void BSTIntrusiveRBTree_Insert_NiNode(StreamRequest*& aprRoot, StreamRequest* apNode, StreamRequest*& aprCurr);
 
 // resource streamer with 1024 request slots
 struct Streamer
@@ -1790,23 +2649,23 @@ struct Streamer
 
     static const StreamRequestKey& GetKey(StreamRequest* apReq)
     {
-        const StreamRequestKey& kKey = apReq ? StreamRequestKey(apReq) : StreamRequestKey(&BSResource_StreamerTraits_MaxKeyValue_5);
+        const StreamRequestKey& kKey = apReq ? StreamRequestKey(apReq) : StreamRequestKey(&BSResource_StreamerTraits_MaxKeyValue_NiNode);
         const StreamRequestKey* pKey = &kKey;
         return *pKey;
     }
 
     // ScheduleRequest
-    void BSResource_Streamer_ScheduleRequest_BGSDeferredPathHelper(StreamRequest* apReq);
+    void BSResource_Streamer_ScheduleRequest_NiNode(StreamRequest* apReq);
 };
 
-void Streamer::BSResource_Streamer_ScheduleRequest_BGSDeferredPathHelper(StreamRequest* apReq)
+void Streamer::BSResource_Streamer_ScheduleRequest_NiNode(StreamRequest* apReq)
 {
     StreamRequest* pcurr;
     if (GetKey(apReq) < GetKey(pFirst))
         pFirst = apReq;
-    BSTIntrusiveRBTree_Insert_BGSDeferredPathHelper(pRoot, apReq, pcurr);
+    BSTIntrusiveRBTree_Insert_NiNode(pRoot, apReq, pcurr);
 }
-}   // namespace ns_BSResource_Streamer_ScheduleRequest_BGSDeferredPathHelper
+}   // namespace ns_BSResource_Streamer_ScheduleRequest_NiNode
 
 // @f4 0x14000f140
 namespace ns_BSPathingStart_SetLocation {
@@ -1834,8 +2693,8 @@ void BSPathingRequest_SetOrigin(void* p)
 }   // namespace ns_BSPathingRequest_SetOrigin
 
 // @f4 0x14000f250
-namespace ns_BSResource_Streamer_TableFind_BGSDeferredPathHelper {
-void* BSResource_Streamer_TableFind_BGSDeferredPathHelper(const uint8_t* table, uint64_t key)
+namespace ns_BSResource_Streamer_TableFind_NiNode {
+void* BSResource_Streamer_TableFind_NiNode(const uint8_t* table, uint64_t key)
 {
     uint32_t remaining = *reinterpret_cast<const uint32_t*>(table + 0x884a0);
     uint32_t index = static_cast<uint32_t>(key >> 4) & 0x1fff;
@@ -1864,10 +2723,10 @@ void* BSResource_Streamer_TableFind_BGSDeferredPathHelper(const uint8_t* table, 
 
     return result;
 }
-}   // namespace ns_BSResource_Streamer_TableFind_BGSDeferredPathHelper
+}   // namespace ns_BSResource_Streamer_TableFind_NiNode
 
 // @f4 0x14000f2d0
-namespace ns_BSResource_Streamer_TableInsert_BGSDeferredPathHelper {
+namespace ns_BSResource_Streamer_TableInsert_NiNode {
 struct Node {
     char pad0[0x30];
     Node** slot;
@@ -1881,7 +2740,7 @@ struct Table {
     uint32_t count;
 };
 
-void BSResource_Streamer_TableInsert_BGSDeferredPathHelper(Table* table, Node* node) {
+void BSResource_Streamer_TableInsert_NiNode(Table* table, Node* node) {
     uint32_t index = (uint32_t)((node->hash >> 4) & 0x1fff);
     uint32_t found = 0x2000;
     for (uint32_t i = 0x2000; found == 0x2000 && i; --i) {
@@ -1895,10 +2754,10 @@ void BSResource_Streamer_TableInsert_BGSDeferredPathHelper(Table* table, Node* n
     *slot = node;
     ++table->count;
 }
-}   // namespace ns_BSResource_Streamer_TableInsert_BGSDeferredPathHelper
+}   // namespace ns_BSResource_Streamer_TableInsert_NiNode
 
 // @f4 0x14000f340
-namespace ns_BSResource_Streamer_TableRemove_BGSDeferredPathHelper {
+namespace ns_BSResource_Streamer_TableRemove_NiNode {
 struct Node {
     char pad0[0x30];
     Node** slot;
@@ -1912,24 +2771,24 @@ struct Table {
     uint32_t count;
 };
 
-void BSResource_Streamer_TableRemove_BGSDeferredPathHelper(Table* table, Node* node) {
+void BSResource_Streamer_TableRemove_NiNode(Table* table, Node* node) {
     *node->slot = table->sentinel;
     node->slot = nullptr;
     --table->count;
 }
-}   // namespace ns_BSResource_Streamer_TableRemove_BGSDeferredPathHelper
+}   // namespace ns_BSResource_Streamer_TableRemove_NiNode
 
 // @f4 0x14000f360
-namespace ns_BSResource_Streamer_UnscheduleRequest_BGSDeferredPathHelper {
+namespace ns_BSResource_Streamer_UnscheduleRequest_NiNode {
 struct Sf360 { char pad[0x88490]; void* p; };
-void* BSTIntrusiveRBTree_Iterate_BGSDeferredPathHelper(void*);
-void BSTIntrusiveRBTree_Remove_BGSDeferredPathHelper(void*);
-void BSResource_Streamer_UnscheduleRequest_BGSDeferredPathHelper(Sf360* self, void* p)
+void* BSTIntrusiveRBTree_Iterate_NiNode(void*);
+void BSTIntrusiveRBTree_Remove_NiNode(void*);
+void BSResource_Streamer_UnscheduleRequest_NiNode(Sf360* self, void* p)
 {
-    if (p == self->p) self->p = BSTIntrusiveRBTree_Iterate_BGSDeferredPathHelper(p);
-    BSTIntrusiveRBTree_Remove_BGSDeferredPathHelper(p);
+    if (p == self->p) self->p = BSTIntrusiveRBTree_Iterate_NiNode(p);
+    BSTIntrusiveRBTree_Remove_NiNode(p);
 }
-}   // namespace ns_BSResource_Streamer_UnscheduleRequest_BGSDeferredPathHelper
+}   // namespace ns_BSResource_Streamer_UnscheduleRequest_NiNode
 
 // @f4 0x1429a0010
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDeferredPathHelper {
@@ -1962,40 +2821,40 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSDeferredPathHelper
 
 // @f4 0x1429a0050
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDeferredPathHelper {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDeferredPathHelper();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDeferredPathHelper {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDeferredPathHelper();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BGSDeferredPathHelper()
+int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDeferredPathHelper()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDeferredPathHelper);
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDeferredPathHelper);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDeferredPathHelper
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDeferredPathHelper
 
 // @f4 0x1429a0060
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDeferredPathHelper_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDeferredPathHelper_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDeferredPathHelper {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDeferredPathHelper();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BGSDeferredPathHelper_2()
+int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDeferredPathHelper()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDeferredPathHelper_2);
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDeferredPathHelper);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDeferredPathHelper_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDeferredPathHelper
 
 // @f4 0x1429a0070
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDeferredPathHelper_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDeferredPathHelper_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDeferredPathHelper {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDeferredPathHelper();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BGSDeferredPathHelper_3()
+int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDeferredPathHelper()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDeferredPathHelper_3);
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDeferredPathHelper);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDeferredPathHelper_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDeferredPathHelper
 
 // @f4 0x1429a0080
 namespace ns_init_DEG_15_BGSDeferredPathHelper {
@@ -2023,11 +2882,11 @@ void init_DEG_1_BGSDeferredPathHelper()
 // @f4 0x1429a00c0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSDeferredPathHelper {
 extern unsigned char EmptyIdentifierSC_BGSDeferredPathHelper[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSDeferredPathHelper()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSDeferredPathHelper, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSDeferredPathHelper, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSDeferredPathHelper
 
@@ -2124,12 +2983,12 @@ struct CountedEntry {
     uint64_t field_8;
 };
 
-extern CountedEntry BSTSingletonSDMBase_pinstanceS_3;
+extern CountedEntry BSTSingletonSDMBase_pinstanceS_Pathing;
 
 // Walks the table backwards from its end, releasing each object reference.
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDeferredPathHelper() {
     int index = 0x1fffff;
-    CountedEntry* cursor = &BSTSingletonSDMBase_pinstanceS_3;
+    CountedEntry* cursor = &BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; index >= 0; --index) {
         --cursor;
         CountedObject* object = cursor->object;
@@ -2143,31 +3002,31 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDeferredPathHelper
 
 // @f4 0x142b51820
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDeferredPathHelper {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDeferredPathHelper {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDeferredPathHelper()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDeferredPathHelper()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDeferredPathHelper
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDeferredPathHelper
 
 // @f4 0x142b51830
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDeferredPathHelper_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDeferredPathHelper {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDeferredPathHelper_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDeferredPathHelper()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDeferredPathHelper_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDeferredPathHelper
 
 // @f4 0x142b51840
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDeferredPathHelper_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDeferredPathHelper {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDeferredPathHelper_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDeferredPathHelper()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDeferredPathHelper_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDeferredPathHelper
 
 // @f4 0x142b51850
 namespace ns_atexit_BSPathManager_QInstance_instance {

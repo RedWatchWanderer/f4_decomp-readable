@@ -38,8 +38,8 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-extern unsigned char FaderMenu_vftable[];
-extern unsigned char FaderMenu_vftable_2[];
+extern unsigned char FaderMenu_vftable_SWFToCodeFunctionHandler[];
+extern unsigned char FaderMenu_vftable_BSInputEventUser[];
 
 struct ObservedLayout1 {
     uint8_t unknown0[224];
@@ -50,8 +50,8 @@ struct ObservedLayout1 {
 
 uint64_t FaderMenu_dtor(const ObservedLayout1* typed1)
 {
-    *reinterpret_cast<uint64_t*>((reinterpret_cast<uintptr_t>(typed1) + 0xf8) - 0xf8) = reinterpret_cast<uintptr_t>(FaderMenu_vftable);
-    *reinterpret_cast<uint64_t*>((reinterpret_cast<uintptr_t>(typed1) + 0xf8) - 0xe8) = reinterpret_cast<uintptr_t>(FaderMenu_vftable_2);
+    *reinterpret_cast<uint64_t*>((reinterpret_cast<uintptr_t>(typed1) + 0xf8) - 0xf8) = reinterpret_cast<uintptr_t>(FaderMenu_vftable_SWFToCodeFunctionHandler);
+    *reinterpret_cast<uint64_t*>((reinterpret_cast<uintptr_t>(typed1) + 0xf8) - 0xe8) = reinterpret_cast<uintptr_t>(FaderMenu_vftable_BSInputEventUser);
     BSTValueEventSource_FaderMenuDisplayState_dtor((reinterpret_cast<uintptr_t>(typed1) + 0xf8));
     const uint64_t value491 = typed1->fieldf0;
     if (!(value491 == 0)) {
@@ -186,7 +186,7 @@ public:
     bool unknown251;              // +251
 };
 // The player controls singleton.  src: PC_PDB_2019 (PlayerControls* pinstanceS)
-extern PlayerControls* BSTSingletonSDMBase_pinstanceS_85;
+extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
 // Whether a fade may be closed.  src: PC_PDB_2019 (bound name)
 extern SettingT<INISettingCollection> bCloseMenu;
@@ -292,7 +292,7 @@ UI_MESSAGE_RESULTS FaderMenu::ProcessMessage(UIMessage& arMessage)
             }
             bBlockPlayerInput = data->blockPlayerInput;
             if (bBlockPlayerInput) {
-                BSTSingletonSDMBase_pinstanceS_85->unknown251 = true;
+                BSTSingletonSDMBase_pinstanceS_PlayerControls->unknown251 = true;
             }
         }
         break;
@@ -314,7 +314,7 @@ UI_MESSAGE_RESULTS FaderMenu::ProcessMessage(UIMessage& arMessage)
         m_FadeCallback.reset();
         result = kMessageResult_Handled;
         if (bBlockPlayerInput) {
-            BSTSingletonSDMBase_pinstanceS_85->unknown251 = false;
+            BSTSingletonSDMBase_pinstanceS_PlayerControls->unknown251 = false;
         }
         break;
     }
@@ -408,33 +408,33 @@ extern "C" void FaderMenu_FadeCallbackAccessor_Set(RefCounted** self, RefCounted
 }   // namespace ns_FaderMenu_FadeCallbackAccessor_Set
 
 // @f4 0x14126deb0
-namespace ns_lambda_15a60b39_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_FaderMenu_lambda_15a60b39_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_15a60b39_operator_call(unsigned int* apValue, void** appObject)
+bool FaderMenu_lambda_15a60b39_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_15a60b39_operator_call
+}   // namespace ns_FaderMenu_lambda_15a60b39_operator_call
 
 // @f4 0x14126df30
-namespace ns_lambda_a305c010_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_FaderMenu_lambda_a305c010_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_a305c010_operator_call(unsigned int* apValue, void** appObject)
+bool FaderMenu_lambda_a305c010_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_a305c010_operator_call
+}   // namespace ns_FaderMenu_lambda_a305c010_operator_call
 
 // @f4 0x14126dfc0
-namespace ns_lambda_9b56ccc8_operator_call {
+namespace ns_FaderMenu_lambda_9b56ccc8_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -446,27 +446,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_9b56ccc8_operator_call(void* context, Entry** item)
+bool FaderMenu_lambda_9b56ccc8_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_9b56ccc8_operator_call
+}   // namespace ns_FaderMenu_lambda_9b56ccc8_operator_call
 
 // @f4 0x14126e010
-namespace ns_lambda_9b56ccc8_helper_func_cdecl {
+namespace ns_FaderMenu_lambda_9b56ccc8_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -474,51 +474,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9b56ccc8_helper_func_cdecl(ManagedObject* const& object)
+bool FaderMenu_lambda_9b56ccc8_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_9b56ccc8_helper_func_cdecl
+}   // namespace ns_FaderMenu_lambda_9b56ccc8_helper_func_cdecl
 
 // @f4 0x14126e090
-namespace ns_lambda_1f88eee2_operator_call {
+namespace ns_FaderMenu_lambda_1f88eee2_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_1f88eee2_operator_call(void*, void** handle)
+bool FaderMenu_lambda_1f88eee2_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_1f88eee2_operator_call
+}   // namespace ns_FaderMenu_lambda_1f88eee2_operator_call
 
 // @f4 0x14126e0b0
-namespace ns_lambda_1f88eee2_helper_func_cdecl {
+namespace ns_FaderMenu_lambda_1f88eee2_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_1f88eee2_helper_func_cdecl(void* item)
+bool FaderMenu_lambda_1f88eee2_helper_func_cdecl(void* item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_1f88eee2_helper_func_cdecl
+}   // namespace ns_FaderMenu_lambda_1f88eee2_helper_func_cdecl
 
 // @f4 0x14126e0f0
 namespace ns_BSTGlobalEvent_Notify_FaderMenuDisplayState {
@@ -533,20 +533,20 @@ struct Source {
 };
 
 // The lazily created manager, the source it is built from, and the creator.
-extern Manager* BSTSingletonSDMBase_pinstanceS_188;
-extern Source* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_87[];
+extern Manager* BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState;
+extern Source* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_FaderMenuDisplayState[];
 Manager* BSTGlobalEvent_EventSource_FaderMenuDisplayState_ctor(void* storage, void* source);
 void BSTEventSource_FaderMenuDisplayState_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
 void BSTGlobalEvent_Notify_FaderMenuDisplayState(void* item)
 {
-    Manager* manager = BSTSingletonSDMBase_pinstanceS_188;
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState;
     if (manager == NULL)
     {
-        manager = BSTGlobalEvent_EventSource_FaderMenuDisplayState_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_87, BSTSingletonSDMBase_pinstanceS_8->data);
-        BSTSingletonSDMBase_pinstanceS_188 = manager;
+        manager = BSTGlobalEvent_EventSource_FaderMenuDisplayState_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_FaderMenuDisplayState, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
+        BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState = manager;
     }
     BSTEventSource_FaderMenuDisplayState_Notify(manager->items, item);
 }
@@ -555,10 +555,10 @@ void BSTGlobalEvent_Notify_FaderMenuDisplayState(void* item)
 // @f4 0x14126e260
 namespace ns_BSTValueEventSource_FaderMenuDisplayState_ctor {
 extern "C" void* BSTValueEventSource_FaderMenuDisplayState_vftable[];
-extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_186;
-extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_8;
-extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_85[];
-extern "C" uint8_t* BSTGlobalEvent_EventSource_ctor_HUDDataModel(void* guard, uint8_t* arg);
+extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState;
+extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_FaderMenuDisplayState[];
+extern "C" uint8_t* BSTGlobalEvent_EventSource_ctor_FaderMenuDisplayState(void* guard, uint8_t* arg);
 extern "C" void BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_RegisterSink(void* mgrPlus10, void* self);
 extern "C" void BSTValueEventSource_FaderMenuDisplayState_BroadcastEvent(void* self);
 
@@ -589,10 +589,10 @@ struct EventSource : EventSink, PadBase {
 // src: reasoned name
 EventSource::EventSource()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_186) {
-        BSTSingletonSDMBase_pinstanceS_186 = BSTGlobalEvent_EventSource_ctor_HUDDataModel(BSTSingletonSDMOpStaticBuffer_cBuffer_85, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState = BSTGlobalEvent_EventSource_ctor_FaderMenuDisplayState(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_FaderMenuDisplayState, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
     }
-    BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_RegisterSink(BSTSingletonSDMBase_pinstanceS_186 + 0x10, this);
+    BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_RegisterSink(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState + 0x10, this);
     BSTValueEventSource_FaderMenuDisplayState_BroadcastEvent(this);
 }
 }   // namespace ns_BSTValueEventSource_FaderMenuDisplayState_ctor
@@ -600,7 +600,7 @@ EventSource::EventSource()
 // @f4 0x14126e2d0
 namespace ns_TMenuFactory_FaderMenu_g_pFaderMenuNameA_ctor {
 extern unsigned char g_pFaderMenuNameA[];
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer[];
 
 void TMenuFactory_FaderMenu_g_pFaderMenuNameA_CreateMenu();
@@ -609,10 +609,10 @@ void UI_RegisterMenu(void*, void*, void (*)(), void*);
 
 void* TMenuFactory_FaderMenu_g_pFaderMenuNameA_ctor(void* object, void* object2)
 {
-    if (BSTSingletonSDMBase_pinstanceS_26 == 0) {
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer == 0) {
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, g_pFaderMenuNameA, TMenuFactory_FaderMenu_g_pFaderMenuNameA_CreateMenu, object2);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, g_pFaderMenuNameA, TMenuFactory_FaderMenu_g_pFaderMenuNameA_CreateMenu, object2);
     return object;
 }
 }   // namespace ns_TMenuFactory_FaderMenu_g_pFaderMenuNameA_ctor
@@ -621,7 +621,7 @@ void* TMenuFactory_FaderMenu_g_pFaderMenuNameA_ctor(void* object, void* object2)
 namespace ns_BSTValueEventSource_FaderMenuDisplayState_dtor {
 extern "C" void* BSTValueEventSource_FaderMenuDisplayState_vftable[];
 extern "C" void* BSTEventSink_BSTValueRequestEvent_FaderMenuDisplayState_vftable[];
-extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_186;
+extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState;
 extern "C" void BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_UnregisterSink(void* mgr, void* sink);
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, uint32_t arg);
 extern "C" void BSTValueEventSource_FaderMenuDisplayState_BroadcastEvent(void* self);
@@ -674,8 +674,8 @@ struct EventSource : EventSink {
 EventSource::~EventSource()
 {
     vtbl = BSTValueEventSource_FaderMenuDisplayState_vftable;
-    if (BSTSingletonSDMBase_pinstanceS_186) {
-        BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_UnregisterSink(BSTSingletonSDMBase_pinstanceS_186 + 0x10, this);
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState) {
+        BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_UnregisterSink(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState + 0x10, this);
     }
     {
         AutoSpinLock guard(&lock);
@@ -722,14 +722,14 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_FaderMenu(const Smar
 }   // namespace ns_BSTSmartPointer_operator_assign_FaderMenu
 
 // @f4 0x14126e4c0
-namespace ns_BSTSmartPointer_operator_assign_IFadeDoneCallback {
+namespace ns_BSTSmartPointer_operator_assign_FaderMenu_2 {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	long iRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_IFadeDoneCallback(RefCounted** apThis, RefCounted* apObject)
+RefCounted** BSTSmartPointer_operator_assign_FaderMenu_2(RefCounted** apThis, RefCounted* apObject)
 {
 	RefCounted* pOld = *apThis;
 	if (apObject != pOld)
@@ -742,7 +742,7 @@ RefCounted** BSTSmartPointer_operator_assign_IFadeDoneCallback(RefCounted** apTh
 	}
 	return apThis;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_IFadeDoneCallback
+}   // namespace ns_BSTSmartPointer_operator_assign_FaderMenu_2
 
 // @f4 0x14126e568
 namespace ns_FaderMenu_vector_deleting_dtor {
@@ -772,7 +772,7 @@ template void InstantiateVtable<FaderMenu>();
 }   // namespace ns_FaderMenu_vector_deleting_dtor
 
 // @f4 0x14126e580
-namespace ns_BSTEventSink_scalar_deleting_dtor_FaderMenu {
+namespace ns_BSTEventSink_scalar_deleting_dtor_FaderMenuDisplayState {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -804,7 +804,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<FaderMenuDispla
     }
     return object;
 }
-}   // namespace ns_BSTEventSink_scalar_deleting_dtor_FaderMenu
+}   // namespace ns_BSTEventSink_scalar_deleting_dtor_FaderMenuDisplayState
 
 // @f4 0x14126e5d0
 namespace ns_BSTValueEventSource_FaderMenuDisplayState_scalar_deleting_dtor {
@@ -876,10 +876,10 @@ extern "C" {
     void BSTValueEventSource_FaderMenuDisplayState_BroadcastEvent(void* obj);
 }
 
-struct _LockGuard_14126e780 {
+struct LockGuard {
     BSSpinLock* lock;
-    _LockGuard_14126e780(BSSpinLock* l) : lock(l) { BSSpinLock_Lock(l, 0); }
-    ~_LockGuard_14126e780() {
+    LockGuard(BSSpinLock* l) : lock(l) { BSSpinLock_Lock(l, 0); }
+    ~LockGuard() {
         if (lock) {
             uint32_t old = lock->lockCount;
             uint32_t next = old - 1;
@@ -894,7 +894,7 @@ struct _LockGuard_14126e780 {
     }
 };
 
-struct _Obj_14126e780 {
+struct Obj {
     uint8_t pad00[0x18];
     uint8_t flag;
     uint8_t pad_mid[0x3];
@@ -905,8 +905,8 @@ struct _Obj_14126e780 {
     void LockedReset();
 };
 
-void _Obj_14126e780::LockedReset() {
-    _LockGuard_14126e780 guard(&lock);
+void Obj::LockedReset() {
+    LockGuard guard(&lock);
     if (flag) {
         flag = 0;
     }
@@ -1256,7 +1256,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDDataModel_5(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTValueRequestEvent_FaderMenuDisplayState(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -1291,7 +1291,7 @@ void BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_UnregisterSink(Ob
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_HUDDataModel_5(&active, index, 1);
+            BSTArray_RemoveFast_BSTValueRequestEvent_FaderMenuDisplayState(&active, index, 1);
         }
     }
 
@@ -1371,43 +1371,43 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_FaderMenu
 
 // @f4 0x142ac88f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FaderMenu {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FaderMenu();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FaderMenu {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FaderMenu();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_FaderMenu()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FaderMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_FaderMenu);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FaderMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FaderMenu
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FaderMenu
 
 // @f4 0x142ac8900
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FaderMenu_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FaderMenu_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FaderMenu {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FaderMenu();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_FaderMenu_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FaderMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_FaderMenu_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FaderMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FaderMenu_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FaderMenu
 
 // @f4 0x142ac8910
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FaderMenu {
 extern unsigned char EmptyIdentifierSC_FaderMenu[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_FaderMenu()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_FaderMenu, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_FaderMenu, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FaderMenu
 
 // @f4 0x142ac8980
 namespace ns_init_g_FaderMenuFactory {
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
@@ -1415,12 +1415,12 @@ void TMenuFactory_FaderMenu_g_pFaderMenuNameA_CreateMenu();
 
 uint64_t init_g_FaderMenuFactory()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "FaderMenu", (void*)&TMenuFactory_FaderMenu_g_pFaderMenuNameA_CreateMenu, 0);
+    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "FaderMenu", (void*)&TMenuFactory_FaderMenu_g_pFaderMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_FaderMenuFactory
 
@@ -1437,12 +1437,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -1454,19 +1454,19 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FaderMenu
 
 // @f4 0x142bf17f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FaderMenu {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FaderMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FaderMenu()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FaderMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FaderMenu
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FaderMenu
 
 // @f4 0x142bf1800
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FaderMenu_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FaderMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FaderMenu_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FaderMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FaderMenu_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FaderMenu

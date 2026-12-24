@@ -67,8 +67,8 @@ extern void CryptLibrary_CryptLogger_Log(const char *, ...);
 extern void *(*CryptLibrary_CryptLibrary_sAllocator)(size_t);
 extern void (*CryptLibrary_Hasher_256_dtor_data)(void *);
 extern int CryptLibrary_Compressor_Compress_data, CryptLibrary_Compressor_Compress_data_2, CryptLibrary_Compressor_sConfig;
-extern char string_2903[], string_2902[], string_2901[], string_2906;
-extern wchar_t string_2904[], string_2905[];
+extern char str_Error_s_u_s_Out_of_memory_size_u_bytes[], str_src_Compressor_Compressor_cpp[], str_CryptLibrary_Compressor_Compress[], str_Debug_Compression_from_size_zu_zu_bytes;
+extern wchar_t str_src_Compressor_Compressor_cpp_2[], str_BufferListIndex_MAX_SCOPED_BUF[];
 // src: PDB 1.10.155
 ECompressorErrorCode Compressor::Compress(CompressorStream &stream) {
   if (!stream.input || !stream.inputSize)
@@ -89,7 +89,7 @@ ECompressorErrorCode Compressor::Compress(CompressorStream &stream) {
   state->availOut = capacity;
   void *output = CryptLibrary_CryptLibrary_sAllocator(capacity);
   if (!output) {
-    CryptLibrary_CryptLogger_Log(string_2903, string_2902, 245, string_2901, capacity);
+    CryptLibrary_CryptLogger_Log(str_Error_s_u_s_Out_of_memory_size_u_bytes, str_src_Compressor_Compressor_cpp, 245, str_CryptLibrary_Compressor_Compress, capacity);
     return OutOfMemory;
   }
   stream.outputSize = 0;
@@ -106,7 +106,7 @@ ECompressorErrorCode Compressor::Compress(CompressorStream &stream) {
       unsigned size = capacity - t1;
       stream.outputSize += size;
       if (count >= 10) {
-        _wassert(string_2905, string_2904, 269);
+        _wassert(str_BufferListIndex_MAX_SCOPED_BUF, str_src_Compressor_Compressor_cpp_2, 269);
         return CompressionFailed;
       }
       if (!CryptLibrary_ScopedBuffer_Allocate(&chunks[count], size))
@@ -126,7 +126,7 @@ ECompressorErrorCode Compressor::Compress(CompressorStream &stream) {
                CryptLibrary_ScopedBuffer_Get(&chunk), CryptLibrary_ScopedBuffer_Size(&chunk));
       offset += CryptLibrary_ScopedBuffer_Size(&chunk);
     }
-    CryptLibrary_CryptLogger_Log((&string_2906), stream.inputSize, offset,
+    CryptLibrary_CryptLogger_Log((&str_Debug_Compression_from_size_zu_zu_bytes), stream.inputSize, offset,
                   (1.0f - static_cast<float>(offset) / stream.inputSize) *
                       100.0f);
     CryptLibrary_Hasher_256_dtor_data(output);

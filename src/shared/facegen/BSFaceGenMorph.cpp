@@ -4,27 +4,27 @@
 #include <DirectXMath.h>
 
 // @f4 0x1406821f0
-namespace ns_lambda_3917b636_operator_call_BSFaceGenMorph {
+namespace ns_BSFaceGenMorph_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_BSFaceGenMorph(uint32_t* key, uint64_t* value) {
+bool BSFaceGenMorph_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BSFaceGenMorph
+}   // namespace ns_BSFaceGenMorph_lambda_3917b636_operator_call
 
 // @f4 0x140682240
-namespace ns_lambda_4b841932_operator_call_BSFaceGenMorph {
+namespace ns_BSFaceGenMorph_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -44,21 +44,21 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_BSFaceGenMorph(void* unused, Record** recordSlot) {
+bool BSFaceGenMorph_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BSFaceGenMorph
+}   // namespace ns_BSFaceGenMorph_lambda_4b841932_operator_call
 
 // @f4 0x1406826b0
 namespace ns_ApplyStatisticalMorphToGeometry {
@@ -188,13 +188,13 @@ struct MorphAccess {
   void *owner;
   void *data;
 };
-extern void CompactingStore_Accessor_ctor_void(MorphAccess *);
+extern void CompactingStore_Accessor_ctor(MorphAccess *);
 extern void CompactingStore_Accessor_dtor(MorphAccess *);
 void ApplyStatisticalMorphToBase(const HeadMorph *morph, float weight, MorphPoint *points,
                    unsigned count) {
   if (weight >= -1.0f && !(weight > 1.0f)) {
     MorphAccess access;
-    CompactingStore_Accessor_ctor_void(&access);
+    CompactingStore_Accessor_ctor(&access);
     const unsigned *indices = morph->indices.begin();
     unsigned first = morph->first;
     for (unsigned i = 0; i < count; ++i) {

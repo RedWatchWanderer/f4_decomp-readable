@@ -5,7 +5,7 @@
 
 // @f4 0x14236df70
 #pragma push_macro("SF_NOVTABLE")
-namespace ns_Scaleform_Render_MeshKeyManager_CreateMatchingKey_Render_MeshKey_2 {
+namespace ns_Scaleform_Render_MeshKeyManager_CreateMatchingKey_MeshProvider_KeySupport {
 #define SF_NOVTABLE __declspec(novtable)
 
 // Scaleform::Render::MeshKeySet vftable (no symbol-map name)
@@ -206,12 +206,12 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Render_MeshKeyManager_CreateMatchingKey_Render_MeshKey_2
+}   // namespace ns_Scaleform_Render_MeshKeyManager_CreateMatchingKey_MeshProvider_KeySupport
 #pragma pop_macro("SF_NOVTABLE")
 
 // @f4 0x14236e0a0
 namespace ns_Scaleform_Render_MeshKeyManager_DestroyAllKeys {
-extern "C" bool Scaleform_List_IsEmpty_Render_MeshKey(const void* list);
+extern "C" bool Scaleform_List_IsEmpty_MeshKeySet(const void* list);
 
 namespace Scaleform {
 
@@ -309,7 +309,7 @@ void MeshKeyManager::DestroyAllKeys() {
             MeshKeySet* p = tempList.GetFirst();
             p->RemoveNode();
             delete p;
-        } while (!Scaleform_List_IsEmpty_Render_MeshKey(&tempList));
+        } while (!Scaleform_List_IsEmpty_MeshKeySet(&tempList));
     }
     destroyKeySetList_NTS(KeySetList_Active);
 }
@@ -475,7 +475,7 @@ namespace Scaleform
 
     // The game's out-of-line copy of List<MeshKeySet, MeshKeySet>::IsEmpty has no name in the shared map.
     // src: PDB 1.10.155 (Scaleform::List<Scaleform::Render::MeshKeySet,Scaleform::Render::MeshKeySet>::IsEmpty, called as a free function over its this pointer)
-    bool Scaleform_List_IsEmpty_Render_MeshKey(const List<Render::MeshKeySet>* list);
+    bool Scaleform_List_IsEmpty_MeshKeySet(const List<Render::MeshKeySet>* list);
 
     namespace Render
     {
@@ -615,7 +615,7 @@ void MeshKeyManager::destroyKeySetList_NTS(KeySetListType type)
 
         keySet->RemoveNode();
         delete keySet;
-    } while (!Scaleform_List_IsEmpty_Render_MeshKey(&list));
+    } while (!Scaleform_List_IsEmpty_MeshKeySet(&list));
 }
 
 // src: PC_PDB_2019 0x14236e7e0 (function name)
@@ -636,7 +636,7 @@ extern "C" {
     __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 }
 void Scaleform_RefCountImpl_Release(void* p);
-bool Scaleform_List_IsEmpty_Render_MeshKey(const void* list);
+bool Scaleform_List_IsEmpty_MeshKeySet(const void* list);
 
 namespace Scaleform {
 
@@ -803,7 +803,7 @@ inline void MeshKeyManager::destroyKeySetList_NTS(KeySetListType type)
 
         keySet->RemoveNode();
         delete keySet;
-    } while(!Scaleform_List_IsEmpty_Render_MeshKey(&list));
+    } while(!Scaleform_List_IsEmpty_MeshKeySet(&list));
 }
 
 void MeshKeyManager::destroyKeySet(MeshKeySet* keySet)

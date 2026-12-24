@@ -10,7 +10,7 @@
 namespace ns_BGSAttractionRule_ctor {
 extern "C" void* BGSAttractionRule_vftable;
 extern "C" void TESForm_ctor(void* self);
-extern "C" void BSFixedString_ctor_void(void* self);
+extern "C" void BSFixedString_ctor(void* self);
 extern "C" void TESForm_InitializeData(void* self);
 extern "C" void TESForm_SetInitialized(void* self, bool flag);
 
@@ -33,7 +33,7 @@ extern "C" BGSAttractionRule* BGSAttractionRule_ctor(BGSAttractionRule* self)
     self->unk20 = nullptr;
     self->unk28 = 0;
     self->unk2c = 0;
-    BSFixedString_ctor_void(self->unk30);
+    BSFixedString_ctor(self->unk30);
     self->unk1a = 0x97;
     TESForm_InitializeData(self);
     TESForm_SetInitialized(self, true);
@@ -122,18 +122,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(uint32_t size, uint32_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(uint32_t size, uint32_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -258,7 +258,7 @@ bool BGSAttractionRule::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope editorScope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
             file->GetChunkData(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
@@ -525,7 +525,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BGSAttractionRule_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
 void TESForm_ctor(Result1*);
-void BSFixedString_ctor_void(void*);
+void BSFixedString_ctor(void*);
 void TESForm_InitializeData(Result1*);
 void TESForm_SetInitialized(Result1*, unsigned char);
 
@@ -543,7 +543,7 @@ Result1* ConcreteFormFactory_BGSAttractionRule_151_Create()
 	r1->u20 = 0;
 	r1->u28 = 0;
 	r1->u2c = 0;
-	BSFixedString_ctor_void(&r1->k30);
+	BSFixedString_ctor(&r1->k30);
 	r1->u1a = 0x97;
 	TESForm_InitializeData(r1);
 	TESForm_SetInitialized(r1, 1);

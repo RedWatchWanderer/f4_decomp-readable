@@ -44,7 +44,7 @@ namespace bnet
     QueryString BuildUrl(const Session* apSession, int aePlatform);
 
     class BaseHttpRequest;
-    class HttpRequestBlacklist_bnet_HttpRequest_ctor_5;
+    class HttpRequestBlacklist_bnet_HttpRequest_ctor_10_16;
     void bnet_BaseHttpRequest_AddBNETKey(BaseHttpRequest* apThis);
     void bnet_BaseHttpRequest_AddFingerprint(BaseHttpRequest* apThis);
 
@@ -55,14 +55,14 @@ namespace bnet
     };
 
     // HttpRequest<Callback<UniquePtr<const FixedVector<FixedString<10>,16>>, HttpResponseInfo>>
-    class __declspec(novtable) HttpRequestBlacklist_bnet_HttpRequest_ctor_5 : public BaseHttpRequest
+    class __declspec(novtable) HttpRequestBlacklist_bnet_HttpRequest_ctor_10_16 : public BaseHttpRequest
     {
     public:
-        HttpRequestBlacklist_bnet_HttpRequest_ctor_5(int aeKind, const Session* apSession, const char* apUrl, int aiFlags,
+        HttpRequestBlacklist_bnet_HttpRequest_ctor_10_16(int aeKind, const Session* apSession, const char* apUrl, int aiFlags,
             const BlacklistCallback& akCallback, bool abFlag);
     };
 
-    class UgcListBlacklistedRequest : public HttpRequestBlacklist_bnet_HttpRequest_ctor_5
+    class UgcListBlacklistedRequest : public HttpRequestBlacklist_bnet_HttpRequest_ctor_10_16
     {
     public:
         UgcListBlacklistedRequest(const Session* apSession, const BlacklistCallback& akCallback);
@@ -70,7 +70,7 @@ namespace bnet
     };
 
     UgcListBlacklistedRequest::UgcListBlacklistedRequest(const Session* apSession, const BlacklistCallback& akCallback) :
-        HttpRequestBlacklist_bnet_HttpRequest_ctor_5(6, apSession, BuildUrl(apSession, GetCurrentPlatform()).c_str(), 0, akCallback, false)
+        HttpRequestBlacklist_bnet_HttpRequest_ctor_10_16(6, apSession, BuildUrl(apSession, GetCurrentPlatform()).c_str(), 0, akCallback, false)
     {
         bnet_BaseHttpRequest_AddBNETKey(this);
         bnet_BaseHttpRequest_AddFingerprint(this);
@@ -138,7 +138,7 @@ public:
 // A view of a string in the reply.
 struct StringRef {
     // Unescapes the text.
-    __declspec(noalias) _impl::FixedString<10, 1, 1, _impl::StdAllocator<char> > bnet_JsonSubString_str_2() const;
+    __declspec(noalias) _impl::FixedString<10, 1, 1, _impl::StdAllocator<char> > bnet_JsonSubString_str_10_1() const;
 
     const char* pText;
     size_t uiLength;
@@ -220,9 +220,9 @@ public:
 
 // A unique pointer built by the SDK's out-of-line constructor.
 template <class T>
-class UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_26 : public UniquePtr<T> {
+class UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_FixedVector : public UniquePtr<T> {
 public:
-    __declspec(noalias) explicit UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_26(T* apObject);
+    __declspec(noalias) explicit UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_FixedVector(T* apObject);
 };
 
 // The SDK's error codes.
@@ -303,13 +303,13 @@ struct HttpResp {
 // The bnet result of an HTTP status.
 uint64_t bnet_StatusCodeToUslError(int aiStatus, int aiError);
 // The result of a finished request.
-bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_35(Unknown_Callback** appCallback);
+bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_BaseCallback(Unknown_Callback** appCallback);
 
 // "platform.response", "content" and their "not found" messages.
-extern const char string_2822[];
-extern const char string_2823[];
-extern const char string_2514[];
-extern const char string_2864[];
+extern const char str_platform_response[];
+extern const char str_platform_response_not_found_in_Json[];
+extern const char str_content[];
+extern const char str_content_not_found_in_platform_response[];
 
 // A request handler.  src: f4decomp_symbols.json (ReqHandler::OnHttpError)
 class ReqHandler {
@@ -342,24 +342,24 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_UgcListBlacklistedRequest_A
         return MakeResult(uiResult);
     }
     const bnet::ElementNode* pResponse;
-    if (apResp->bnet_HttpResponse_GetData()->GetNode(string_2822, &pResponse) != bnet::ElementNode::kOK) {
-        SetError(string_2823);
+    if (apResp->bnet_HttpResponse_GetData()->GetNode(str_platform_response, &pResponse) != bnet::ElementNode::kOK) {
+        SetError(str_platform_response_not_found_in_Json);
         return MakeResult(0x0002000000000005ull);
     }
-    bnet::UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_26<DynArray> spContent(
+    bnet::UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_FixedVector<DynArray> spContent(
         new (bnet_impl_Memory_s_allocator(sizeof(DynArray))) DynArray);
     bnet::StringRefArray kNames;
-    if (pResponse->GetSubStringArray(string_2514, kNames) != bnet::ElementNode::kOK) {
-        SetError(string_2864);
+    if (pResponse->GetSubStringArray(str_content, kNames) != bnet::ElementNode::kOK) {
+        SetError(str_content_not_found_in_platform_response);
         return MakeResult(0x0002000000000005ull);
     }
     DynArray* pContent = spContent.m_pObject;
     for (const bnet::StringRef* __restrict pName = kNames.begin(), * pEnd = kNames.end(); pName != pEnd; ++pName) {
-        pContent->push_back(pName->bnet_JsonSubString_str_2());
+        pContent->push_back(pName->bnet_JsonSubString_str_10_1());
     }
     Sort(pContent->begin(), pContent->end());
     m_pCallback->uiResult = uiResult;
     m_pCallback->kData = static_cast<bnet::UniquePtr<DynArray>&&>(spContent);
-    return bnet_impl_UniquePtrFactory_StaticCast_35(&m_pCallback);
+    return bnet_impl_UniquePtrFactory_StaticCast_BaseCallback(&m_pCallback);
 }
 }   // namespace ns_bnet_UgcListBlacklistedRequest_ApplyResponse

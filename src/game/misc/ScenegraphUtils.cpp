@@ -308,7 +308,7 @@ struct Node {
     Matrix local;   // 0x30
 };
 
-Matrix* NiTransform_operator_mul_NiTransform(Matrix* self, Matrix* result, const Matrix* other);
+Matrix* NiTransform_operator_mul_BGSInteractionUtils(Matrix* self, Matrix* result, const Matrix* other);
 
 bool ScenegraphUtils_AccumulateTransformToChildRec(Node* end, Node* node, Matrix* out)
 {
@@ -316,7 +316,7 @@ bool ScenegraphUtils_AccumulateTransformToChildRec(Node* end, Node* node, Matrix
         if (!node)
             break;
         Matrix temp;
-        *out = *NiTransform_operator_mul_NiTransform(out, &temp, &node->local);
+        *out = *NiTransform_operator_mul_BGSInteractionUtils(out, &temp, &node->local);
         node = node->parent;
     }
     return node != 0;

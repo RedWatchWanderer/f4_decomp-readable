@@ -19,7 +19,7 @@ enum ForEachResult
 };
 }
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& arHash, uint64_t auiKey, uint32_t auiSeed);
+void BSCRC32_GenerateCRC_uint64(uint32_t& arHash, uint64_t auiKey, uint32_t auiSeed);
 const char* TESFullName_GetFullName_TESForm(const TESForm* apForm);
 
 // src: PC_PDB_2019 (BSTScatterTableEntry<TESBoundObject*, unsigned int>)
@@ -38,7 +38,7 @@ struct NoOpPreviousValueFunctor
 inline uint32_t CalculateHash(TESBoundObject* const& arKey)
 {
     uint32_t uiHash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(uiHash, reinterpret_cast<uint64_t>(arKey), 0);
+    BSCRC32_GenerateCRC_uint64(uiHash, reinterpret_cast<uint64_t>(arKey), 0);
     return uiHash;
 }
 
@@ -48,7 +48,7 @@ struct IngredientCountMap
     bool Contains(TESBoundObject* const& arKey) const
     {
         uint32_t uiHash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(uiHash, reinterpret_cast<uint64_t>(arKey), 0);
+        BSCRC32_GenerateCRC_uint64(uiHash, reinterpret_cast<uint64_t>(arKey), 0);
         if (pEntries)
         {
             IngredientCountEntry* pEntry = &pEntries[uiHash & (uiCapacity - 1)];
@@ -76,15 +76,15 @@ struct IngredientCountMap
     IngredientCountEntry* pEntries;
 };
 
-bool BSTScatterTableKernel_SetAt_PowerArmorModMenu_2(IngredientCountMap* apMap, IngredientCountEntry* apEntries, uint32_t auiHash, TESBoundObject* const& arKey, const uint32_t& arValue, NoOpPreviousValueFunctor& arFunctor);
-void BSTScatterTableBase_Rehash_PowerArmorModMenu_2(IngredientCountMap* apMap);
+bool BSTScatterTableKernel_SetAt_PowerArmorModMenu(IngredientCountMap* apMap, IngredientCountEntry* apEntries, uint32_t auiHash, TESBoundObject* const& arKey, const uint32_t& arValue, NoOpPreviousValueFunctor& arFunctor);
+void BSTScatterTableBase_Rehash_PowerArmorModMenu(IngredientCountMap* apMap);
 
 inline void IngredientCountMap::Insert(TESBoundObject* const& arKey, const uint32_t& arValue)
 {
     uint32_t uiHash = CalculateHash(arKey);
     NoOpPreviousValueFunctor kNoOp;
-    while (!BSTScatterTableKernel_SetAt_PowerArmorModMenu_2(this, pEntries, uiHash, arKey, arValue, kNoOp))
-        BSTScatterTableBase_Rehash_PowerArmorModMenu_2(this);
+    while (!BSTScatterTableKernel_SetAt_PowerArmorModMenu(this, pEntries, uiHash, arKey, arValue, kNoOp))
+        BSTScatterTableBase_Rehash_PowerArmorModMenu(this);
 }
 
 // The owner of the ingredient counts.  src: PC_PDB_2019 (PowerArmorModMenu)
@@ -222,7 +222,7 @@ struct PowerArmorModMenuView
 };
 
 // The lambda that records how many of one ingredient are available.
-struct RecordIngredientFunctor_140ba4cf0
+struct RecordIngredientFunctor
 {
     IngredientCountOwner*& rpOwner;
     PowerArmorModMenuView* pMenu;
@@ -231,7 +231,7 @@ struct RecordIngredientFunctor_140ba4cf0
 };
 
 // src: PC_PDB_2019 0x140ba4cf0
-BSContainer::ForEachResult RecordIngredientFunctor_140ba4cf0::operator()(TESForm* apForm, void*) const
+BSContainer::ForEachResult RecordIngredientFunctor::operator()(TESForm* apForm, void*) const
 {
     if (!apForm->IsBoundObject() || IsEmptyName(TESFullName_GetFullName_TESForm(apForm)))
         return BSContainer::FER_CONTINUE;

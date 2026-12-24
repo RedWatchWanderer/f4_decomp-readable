@@ -58,7 +58,7 @@ public:
 
 extern void* BSScript_ObjectTypeInfo_vftable[];
 void BSScript_ObjectTypeInfo_Clear(Object*, unsigned int);
-void BSTArray_Clear_TESScriptFunctions_Console_4(void*, unsigned char);
+void BSTArray_Clear_TESScriptFunctions_Console(void*, unsigned char);
 void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_dtor(void*);
 void BSScript_IComplexType_dtor(Object*);
@@ -67,7 +67,7 @@ void BSScript_ObjectTypeInfo_dtor(Object* apThis)
 {
 	apThis->pVtable = BSScript_ObjectTypeInfo_vftable;
 	BSScript_ObjectTypeInfo_Clear(apThis, 0);
-	BSTArray_Clear_TESScriptFunctions_Console_4(&apThis->k28, 1);
+	BSTArray_Clear_TESScriptFunctions_Console(&apThis->k28, 1);
 	BSTArrayBase_dtor(&apThis->k38);
 	BSTArrayHeapAllocator_dtor(&apThis->k28);
 	apThis->k20.~BSFixedString();
@@ -308,7 +308,7 @@ namespace BSScript {
 // @f4 0x1426f3320
 namespace ns_BSScript_ObjectTypeInfo_HasVariableRecurse {
 __int64 BSFixedString_QString(__int64);
-__int64 BSScript_ObjectTypeInfo_BinarySearch_BSScript_ObjectTypeInfo_VariableInfo_u_int_char(__int64, __int64, int, __int64);
+__int64 BSScript_ObjectTypeInfo_BinarySearch_VariableInfo(__int64, __int64, int, __int64);
 
 bool BSScript_ObjectTypeInfo_HasVariableRecurse(__int64 a0, __int64 a1, bool a2)
 {
@@ -343,8 +343,8 @@ bool BSScript_ObjectTypeInfo_HasVariableRecurse(__int64 a0, __int64 a1, bool a2)
     v1007 = (unsigned int)(v1004 & (unsigned int)3);
     v1008 = (__int64)((__int64)(a0));
     if (v1007 != (unsigned int)3) {
-        if ((unsigned char)(a2) != (unsigned char)0) goto L1426f3387;
-        if (v1007 != (unsigned int)2) goto L1426f3387;
+        if ((unsigned char)(a2) != (unsigned char)0) goto LocalL;
+        if (v1007 != (unsigned int)2) goto LocalL;
     }
     v1009 = (__int64)((__int64)(a1));
     v1014 = (__int64)BSFixedString_QString((__int64)(v1009));
@@ -359,19 +359,19 @@ bool BSScript_ObjectTypeInfo_HasVariableRecurse(__int64 a0, __int64 a1, bool a2)
     t5 = (__int64)(v1029 << (int)3);
     v1031 = (__int64)(v1026 + t5);
     v1032 = (__int64)(v1008);
-    v1037 = (__int64)BSScript_ObjectTypeInfo_BinarySearch_BSScript_ObjectTypeInfo_VariableInfo_u_int_char((__int64)(v1032), (__int64)(v1031), (int)((int)(v1030)), (__int64)(v1025));
-    if (v1037 != (__int64)0) goto L1426f33b2;
-    L1426f3387:;
+    v1037 = (__int64)BSScript_ObjectTypeInfo_BinarySearch_VariableInfo((__int64)(v1032), (__int64)(v1031), (int)((int)(v1030)), (__int64)(v1025));
+    if (v1037 != (__int64)0) goto LCopy;
+    LocalL:;
     v1046 = (__int64)(*(__int64*)((char*)(v1008) + 24));
     if (v1046 != (__int64)0) {
         ;
         v1048 = (__int64)((a1));
         v1053 = ((((unsigned char)BSScript_ObjectTypeInfo_HasVariableRecurse((__int64)(v1046), (__int64)(v1048), (int)((int)(((unsigned char)(a2)))))) != 0) != 0) != 0;
-        if (v1053 != (unsigned char)0) goto L1426f33b2;
+        if (v1053 != (unsigned char)0) goto LCopy;
     }
     v1062 = (unsigned char)((unsigned char)0);
     vret = false; goto L_ret;
-    L1426f33b2:;
+    LCopy:;
     v1068 = (unsigned char)((unsigned char)1);
     L_ret:; return vret;
 }
@@ -408,7 +408,7 @@ namespace BSScript
 	// src: reasoned - looks a member's type up by name in the type's member table.
 	struct ObjectTypeInfo
 	{
-		NamedTypeEntry* BSScript_ObjectTypeInfo_BinarySearch_BSScript_ObjectTypeInfo_VariableInfo_u_int_char(void** a_first, uint32_t a_count, const void* a_key);
+		NamedTypeEntry* BSScript_ObjectTypeInfo_BinarySearch_VariableInfo(void** a_first, uint32_t a_count, const void* a_key);
 		TypeInfo GetVariable(const BSFixedString& a_name, bool a_allowPartial);
 
 		uint64_t unk00;  // 00
@@ -437,7 +437,7 @@ namespace BSScript
 			const void* key = a_name.BSFixedString_QString();
 			void** first = members + firstEntry;
 			uint32_t count = entryCount;
-			NamedTypeEntry* entry = BSScript_ObjectTypeInfo_BinarySearch_BSScript_ObjectTypeInfo_VariableInfo_u_int_char(first, count, key);
+			NamedTypeEntry* entry = BSScript_ObjectTypeInfo_BinarySearch_VariableInfo(first, count, key);
 			if (entry)
 				result.raw = entry->type;
 		}
@@ -447,7 +447,7 @@ namespace BSScript
 }   // namespace ns_BSScript_ObjectTypeInfo_GetVariable
 
 // @f4 0x1426f3620
-namespace ns_BSScript_ObjectTypeInfo_GetVariableIsConst_BSFixedString_bool {
+namespace ns_BSScript_ObjectTypeInfo_GetVariableIsConst_BSFixedString {
 namespace BSStringPool {
 class Entry;
 }
@@ -552,10 +552,10 @@ bool ObjectTypeInfo::GetVariableIsConst(const BSFixedString& name, bool requireV
     return result;
 }
 }
-}   // namespace ns_BSScript_ObjectTypeInfo_GetVariableIsConst_BSFixedString_bool
+}   // namespace ns_BSScript_ObjectTypeInfo_GetVariableIsConst_BSFixedString
 
 // @f4 0x1426f36a0
-namespace ns_BSScript_ObjectTypeInfo_GetVariableIsConst_u_int_bool {
+namespace ns_BSScript_ObjectTypeInfo_GetVariableIsConst_uint {
 struct Entry
 {
     uint8_t unk00[0x10];
@@ -586,7 +586,7 @@ bool Object::BSScript_ObjectTypeInfo_GetVariableIsConst(void* key, bool flag)
     }
     return false;
 }
-}   // namespace ns_BSScript_ObjectTypeInfo_GetVariableIsConst_u_int_bool
+}   // namespace ns_BSScript_ObjectTypeInfo_GetVariableIsConst_uint
 
 // @f4 0x1426f36e0
 namespace ns_BSScript_ObjectTypeInfo_VariableHasUserFlag {
@@ -625,19 +625,19 @@ bool BSScript_ObjectTypeInfo_VariableHasUserFlag(Container* container, Node* nod
 }   // namespace ns_BSScript_ObjectTypeInfo_VariableHasUserFlag
 
 // @f4 0x1426f3790
-namespace ns_BSScript_ObjectTypeInfo_GetVariableInitialValue_BSFixedString_BSScript_Variable_bool {
+namespace ns_BSScript_ObjectTypeInfo_GetVariableInitialValue_BSFixedString {
 uint32_t BSScript_ObjectTypeInfo_GetVariableIndex(void* object, void* key);
-void BSScript_ObjectTypeInfo_GetVariableInitialValue_u_int_BSScript_Variable_bool(void* object, uint32_t index, void* value, bool flag);
+void BSScript_ObjectTypeInfo_GetVariableInitialValue_uint(void* object, uint32_t index, void* value, bool flag);
 
-// Looks up the key's index (BSScript_ObjectTypeInfo_GetVariableIndex) and runs BSScript_ObjectTypeInfo_GetVariableInitialValue_u_int_BSScript_Variable_bool with it.
-void BSScript_ObjectTypeInfo_GetVariableInitialValue_BSFixedString_BSScript_Variable_bool(void* object, void* key, void* value, bool flag)
+// Looks up the key's index (BSScript_ObjectTypeInfo_GetVariableIndex) and runs BSScript_ObjectTypeInfo_GetVariableInitialValue_uint with it.
+void BSScript_ObjectTypeInfo_GetVariableInitialValue_BSFixedString(void* object, void* key, void* value, bool flag)
 {
-    BSScript_ObjectTypeInfo_GetVariableInitialValue_u_int_BSScript_Variable_bool(object, BSScript_ObjectTypeInfo_GetVariableIndex(object, key), value, flag);
+    BSScript_ObjectTypeInfo_GetVariableInitialValue_uint(object, BSScript_ObjectTypeInfo_GetVariableIndex(object, key), value, flag);
 }
-}   // namespace ns_BSScript_ObjectTypeInfo_GetVariableInitialValue_BSFixedString_BSScript_Variable_bool
+}   // namespace ns_BSScript_ObjectTypeInfo_GetVariableInitialValue_BSFixedString
 
 // @f4 0x1426f37e0
-namespace ns_BSScript_ObjectTypeInfo_GetVariableInitialValue_u_int_BSScript_Variable_bool {
+namespace ns_BSScript_ObjectTypeInfo_GetVariableInitialValue_uint {
 // Linked state of a script type inside its type hierarchy.  src: PDB 1.10.155
 enum LinkValidState
 {
@@ -790,13 +790,13 @@ bool BSScript::ObjectTypeInfo::GetVariableInitialValue(uint32_t auiVarIndex, BSS
     }
     return bFound;
 }
-}   // namespace ns_BSScript_ObjectTypeInfo_GetVariableInitialValue_u_int_BSScript_Variable_bool
+}   // namespace ns_BSScript_ObjectTypeInfo_GetVariableInitialValue_uint
 
 // @f4 0x1426f38d0
 namespace ns_BSScript_ObjectTypeInfo_HasProperty {
 // src: PC_PDB_2019 0x1426f38d0
 struct PropertyInfoX;
-void* BSScript_ObjectTypeInfo_BinarySearch_BSScript_ObjectTypeInfo_PropertyInfo_u_int_char(const void* self, void* base, unsigned int count, const char* name);
+void* BSScript_ObjectTypeInfo_BinarySearch_PropertyInfo(const void* self, void* base, unsigned int count, const char* name);
 class BSFixedString {
 public:
     const char* QString() const;
@@ -825,7 +825,7 @@ bool ObjectTypeInfo::HasProperty(const BSFixedString& asName, bool abCheckValid)
         const char* n = asName.QString();
         size_t idx = (size_t)uiInitialValueCount + (size_t)uiVariableCount;
         PropertyInfo* base = (PropertyInfo*)((char*)pData + 8 * (idx * 3 + (size_t)uiUserFlagCount));
-        if (BSScript_ObjectTypeInfo_BinarySearch_BSScript_ObjectTypeInfo_PropertyInfo_u_int_char(this, base, uiPropertyCount, n)) return true;
+        if (BSScript_ObjectTypeInfo_BinarySearch_PropertyInfo(this, base, uiPropertyCount, n)) return true;
     }
     return false;
 }
@@ -850,23 +850,23 @@ struct Grid_BSScript_ObjectTypeInfo_GetProperty {
 	uint8_t unk48[8];
 	uint64_t* cells;
 
-	Entry_BSScript_ObjectTypeInfo_GetProperty* BSScript_ObjectTypeInfo_BinarySearch_BSScript_ObjectTypeInfo_PropertyInfo_u_int_char(uint64_t* cell, uint32_t level, void* extra);
+	Entry_BSScript_ObjectTypeInfo_GetProperty* BSScript_ObjectTypeInfo_BinarySearch_PropertyInfo(uint64_t* cell, uint32_t level, void* extra);
 	Result_BSScript_ObjectTypeInfo_GetProperty* BSScript_ObjectTypeInfo_GetProperty(Result_BSScript_ObjectTypeInfo_GetProperty* out, void* key, bool strict);
 };
 
-void BSScript_PropertyTypeInfo_ctor_void(Result_BSScript_ObjectTypeInfo_GetProperty* out);
+void BSScript_PropertyTypeInfo_ctor_TESScriptFunctions_Console(Result_BSScript_ObjectTypeInfo_GetProperty* out);
 void* BSFixedString_QString(void* key);
 void BSScript_PropertyTypeInfo_operator_assign(Result_BSScript_ObjectTypeInfo_GetProperty* out, void* value);
 
 Result_BSScript_ObjectTypeInfo_GetProperty* Grid_BSScript_ObjectTypeInfo_GetProperty::BSScript_ObjectTypeInfo_GetProperty(Result_BSScript_ObjectTypeInfo_GetProperty* out, void* key, bool strict)
 {
-	BSScript_PropertyTypeInfo_ctor_void(out);
+	BSScript_PropertyTypeInfo_ctor_TESScriptFunctions_Console(out);
 	uint32_t kind = packedA & 3;
 	if (kind == 3 || (!strict && kind == 2)) {
 		void* extra = BSFixedString_QString(key);
 		size_t index = ((packedB & 0x3ff) + (((uint64_t)packedA >> 8) & 0x3ff)) * 3;
 		index += ((uint64_t)packedA >> 3) & 0x1f;
-		Entry_BSScript_ObjectTypeInfo_GetProperty* found = BSScript_ObjectTypeInfo_BinarySearch_BSScript_ObjectTypeInfo_PropertyInfo_u_int_char(&cells[index], (packedB >> 10) & 0x3ff, extra);
+		Entry_BSScript_ObjectTypeInfo_GetProperty* found = BSScript_ObjectTypeInfo_BinarySearch_PropertyInfo(&cells[index], (packedB >> 10) & 0x3ff, extra);
 		if (found)
 			BSScript_PropertyTypeInfo_operator_assign(out, &found->value);
 	}
@@ -1049,7 +1049,7 @@ public:T* pPtr;
  }
 };
 typedef BSTSmartPointer<BSScript::IFunction,BSTSmartPointerIntrusiveRefCount> FunctionPointer;
-extern void BSTSmartPointer_operator_assign_BSScript_IFunction(FunctionPointer*,BSScript::IFunction*);
+extern void BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo(FunctionPointer*,BSScript::IFunction*);
 namespace BSScript {
 struct FunctionVTable {
  void (*Destroy)(IFunction*,unsigned int);
@@ -1094,7 +1094,7 @@ bool ObjectTypeInfo::GetStaticFunction(const BSFixedString& name,FunctionPointer
    if(matches(function)) found=function;
    else node=node->next;
   }
-  if(found) {BSTSmartPointer_operator_assign_BSScript_IFunction(&output,found);result=true;}
+  if(found) {BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo(&output,found);result=true;}
  }
  return result;
 }
@@ -1460,8 +1460,8 @@ struct FunctionPointer {
         }
         return *this;
     }
-    FunctionPointer& BSTSmartPointer_operator_assign_BSScript_IFunction(IFunction* function);
-    FunctionPointer& BSTSmartPointer_operator_assign_TESScriptFunctions_Console(const FunctionPointer& other);
+    FunctionPointer& BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo(IFunction* function);
+    FunctionPointer& BSTSmartPointer_operator_assign_BSScript_IFunction_TESScriptFunctions_Console(const FunctionPointer& other);
 };
 
 struct FunctionNode {
@@ -1517,7 +1517,7 @@ bool ObjectTypeInfo::BSScript_ObjectTypeInfo_GetStateFunction(const BSFixedStrin
                 uint32_t count = info->GetFunctionCount();
                 FunctionPointer* found = BinarySearch(functions, count, name);
                 if (found) {
-                    function.BSTSmartPointer_operator_assign_TESScriptFunctions_Console(*found);
+                    function.BSTSmartPointer_operator_assign_BSScript_IFunction_TESScriptFunctions_Console(*found);
                     result = true;
                 }
             }
@@ -1534,7 +1534,7 @@ bool ObjectTypeInfo::BSScript_ObjectTypeInfo_GetStateFunction(const BSFixedStrin
                 node = node->next;
         }
         if (match) {
-            function.BSTSmartPointer_operator_assign_BSScript_IFunction(match);
+            function.BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo(match);
             result = true;
         }
     }
@@ -1624,8 +1624,8 @@ uint32_t BSScript_ObjectTypeInfo_GetVariableCount(Node* node)
 // @f4 0x1426f42d0
 namespace ns_BSScript_ObjectTypeInfo_GetVariableHash {
 extern "C" {
-void BSTScatterTableBase_ReserveImpl_BSScriptObjectTypeInfo(void* target, uint32_t count);
-void BSScript_ObjectTypeInfo_ForEachVariable_BSScriptObjectTypeInfo_3(void* self, void* info, int start);
+void BSTScatterTableBase_ReserveImpl_BSFixedString_BSTScatterTableScrapAllocator(void* target, uint32_t count);
+void BSScript_ObjectTypeInfo_ForEachVariable_MemberHashBuilderFunctor(void* self, void* info, int start);
 }
 
 // A node in the intrusive chain; the second word is the link and the
@@ -1678,11 +1678,11 @@ void BSScript_ObjectTypeInfo_GetVariableHash(ChainNode* self, void* target, bool
         count = (int)((bits >> 8) & 0x3ffu);
         start = 1;
     }
-    BSTScatterTableBase_ReserveImpl_BSScriptObjectTypeInfo((char*)target + 8, (uint32_t)count);
+    BSTScatterTableBase_ReserveImpl_BSFixedString_BSTScatterTableScrapAllocator((char*)target + 8, (uint32_t)count);
     ChainInfo info;
     info.owner = target;
     info.weight = total;
-    BSScript_ObjectTypeInfo_ForEachVariable_BSScriptObjectTypeInfo_3(self, &info, start);
+    BSScript_ObjectTypeInfo_ForEachVariable_MemberHashBuilderFunctor(self, &info, start);
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_GetVariableHash
 
@@ -1715,7 +1715,7 @@ extern "C" {
     void BSScrapArrayAllocator_Deallocate(void*);
     void BSFixedString_dtor(void*);
     unsigned int BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BGSAnimationSubGraphDataSingleton(BSScrapArray<BSFixedString>*, const BSFixedString&);
-    uint32_t BSScript_ObjectTypeInfo_ForEachVariable_BSScriptObjectTypeInfo_2(const void*, BSScrapArray<BSFixedString>*, unsigned int);
+    uint32_t BSScript_ObjectTypeInfo_ForEachVariable_MemberArrayBuilderFunctor(const void*, BSScrapArray<BSFixedString>*, unsigned int);
 }
 
 
@@ -1813,7 +1813,7 @@ void ObjectTypeInfo::GetVariableNameArray(BSScrapArray<BSFixedString>& arOut) co
     ForEachResult result = kContinue;
     if (eLinkedValid == 3) {
         if (pParentTypeInfo)
-            result = static_cast<ForEachResult>(BSScript_ObjectTypeInfo_ForEachVariable_BSScriptObjectTypeInfo_2(pParentTypeInfo, &builder, 0));
+            result = static_cast<ForEachResult>(BSScript_ObjectTypeInfo_ForEachVariable_MemberArrayBuilderFunctor(pParentTypeInfo, &builder, 0));
 
         VariableInfo* variable = reinterpret_cast<VariableInfo*>(static_cast<BSFixedString*>(pData) + uiUserFlagCount);
         VariableInfo* end = variable + uiVariableCount;
@@ -1861,13 +1861,13 @@ void ObjectTypeInfo::GetVariableNameArray(BSScrapArray<BSFixedString>& arOut) co
 // @f4 0x1426f4590
 namespace ns_BSScript_ObjectTypeInfo_GetNameForVariable {
 uint64_t BSScript_ObjectTypeInfo_GetVariableFromIndex(uint64_t, uint32_t);
-uint64_t BSFixedString_operator_assign_BSFixedString(uint64_t, uint64_t);
+uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 
 bool BSScript_ObjectTypeInfo_GetNameForVariable(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     const uint64_t callResult161 = BSScript_ObjectTypeInfo_GetVariableFromIndex(arg1, static_cast<uint32_t>(arg3));
     if (!(callResult161 == 0)) {
-        BSFixedString_operator_assign_BSFixedString(arg2, callResult161);
+        BSFixedString_operator_assign(arg2, callResult161);
     }
     return callResult161 != 0;
 }
@@ -1875,12 +1875,12 @@ bool BSScript_ObjectTypeInfo_GetNameForVariable(uint64_t arg1, uint64_t arg2, ui
 
 // @f4 0x1426f48c0
 namespace ns_BSScript_ObjectTypeInfo_MergePropertyGroups {
-void BSTArray_Clear_TESScriptFunctions_Console_4(void*, unsigned char, int);
+void BSTArray_Clear_TESScriptFunctions_Console(void*, unsigned char, int);
 void BSScript_ObjectTypeInfo_MergePropertyGroupsImpl(void*, void*, int);
 
 void BSScript_ObjectTypeInfo_MergePropertyGroups(void* apArg1, void* apArg2, int apArg3)
 {
-    BSTArray_Clear_TESScriptFunctions_Console_4(apArg2, 1, apArg3);
+    BSTArray_Clear_TESScriptFunctions_Console(apArg2, 1, apArg3);
     BSScript_ObjectTypeInfo_MergePropertyGroupsImpl(apArg1, apArg2, apArg3);
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_MergePropertyGroups
@@ -2055,7 +2055,7 @@ IFunction* ObjectTypeInfo::FindUnlinkedFunction(bool abStatic, BSFixedString con
 namespace ns_BSScript_SignaturesMatch {
 // src: modding community, interned string handle
 class BSFixedString;
-void BSFixedString_ctor_void(BSFixedString* string);
+void BSFixedString_ctor(BSFixedString* string);
 void BSFixedString_dtor(BSFixedString* string);
 
 class BSFixedString {
@@ -2108,7 +2108,7 @@ bool IFunction::HasSameSignature(const IFunction& other) const
         TypeInfo type;
         TypeInfo otherType;
         BSFixedString name;
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
         GetParam(index, name, type);
         other.GetParam(index, name, otherType);
         same = otherType.bits == type.bits;
@@ -2124,40 +2124,40 @@ bool IFunction::HasSameSignature(const IFunction& other) const
 }   // namespace ns_BSScript_SignaturesMatch
 
 // @f4 0x1426f7ce0
-namespace ns_lambda_97faa5de_operator_call {
+namespace ns_BSScriptObjectTypeInfo_lambda_97faa5de_operator_call {
 struct Target;
 void BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_97faa5de_operator_call(Target** slot)
+int BSScriptObjectTypeInfo_lambda_97faa5de_operator_call(Target** slot)
 {
     BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(*slot);
     return 1;
 }
-}   // namespace ns_lambda_97faa5de_operator_call
+}   // namespace ns_BSScriptObjectTypeInfo_lambda_97faa5de_operator_call
 
 // @f4 0x1426f7d00
-namespace ns_lambda_6288de46_operator_call {
+namespace ns_BSScriptObjectTypeInfo_lambda_6288de46_operator_call {
 const char* BSFixedString_QString(void*);
 
-int lambda_6288de46_operator_call(void*, void* object, void* object2)
+int BSScriptObjectTypeInfo_lambda_6288de46_operator_call(void*, void* object, void* object2)
 {
     return _stricmp(BSFixedString_QString(object), BSFixedString_QString(object2));
 }
-}   // namespace ns_lambda_6288de46_operator_call
+}   // namespace ns_BSScriptObjectTypeInfo_lambda_6288de46_operator_call
 
 // @f4 0x1426f7d40
-namespace ns_lambda_6288de46_helper_func_cdecl {
+namespace ns_BSScriptObjectTypeInfo_lambda_6288de46_helper_func_cdecl {
 const char* BSFixedString_QString(void*);
 
-int lambda_6288de46_helper_func_cdecl(void* object, void* object2)
+int BSScriptObjectTypeInfo_lambda_6288de46_helper_func_cdecl(void* object, void* object2)
 {
     return _stricmp(BSFixedString_QString(object), BSFixedString_QString(object2));
 }
-}   // namespace ns_lambda_6288de46_helper_func_cdecl
+}   // namespace ns_BSScriptObjectTypeInfo_lambda_6288de46_helper_func_cdecl
 
 // @f4 0x1426f7db0
-namespace ns_lambda_9091a531_operator_call {
+namespace ns_BSScriptObjectTypeInfo_lambda_9091a531_operator_call {
 struct Item {
     char pad00[8];
     uint64_t key;  // 08
@@ -2166,20 +2166,20 @@ struct Context {
     uint64_t* key;     // 00
     void** result;     // 08
 };
-void BSTSmartPointer_operator_assign_TESScriptFunctions_Console_2(void** result, Item** item);
+void BSTSmartPointer_operator_assign_BSScript_PropertyGroupInfo_TESScriptFunctions_Console(void** result, Item** item);
 
 // Takes the item when its key matches; true while nothing has been taken.
-bool lambda_9091a531_operator_call(Context* context, Item** item)
+bool BSScriptObjectTypeInfo_lambda_9091a531_operator_call(Context* context, Item** item)
 {
     if (*item && (*item)->key == *context->key) {
-        BSTSmartPointer_operator_assign_TESScriptFunctions_Console_2(context->result, item);
+        BSTSmartPointer_operator_assign_BSScript_PropertyGroupInfo_TESScriptFunctions_Console(context->result, item);
     }
     return *context->result == 0;
 }
-}   // namespace ns_lambda_9091a531_operator_call
+}   // namespace ns_BSScriptObjectTypeInfo_lambda_9091a531_operator_call
 
 // @f4 0x1426f7e20
-namespace ns_lambda_35d1acc0_operator_call {
+namespace ns_BSScriptObjectTypeInfo_lambda_35d1acc0_operator_call {
 // Element data reached through the search argument.  src: reasoned from field accesses
 struct MatchData
 {
@@ -2208,7 +2208,7 @@ struct SearchState
 
 uint32_t BSScript_ObjectTypeInfo_GetUserFlagValue(void* a1, void* a2, uint8_t a3);
 
-bool lambda_35d1acc0_operator_call(SearchState* state, SearchArg* arg)
+bool BSScriptObjectTypeInfo_lambda_35d1acc0_operator_call(SearchState* state, SearchArg* arg)
 {
     uint64_t key = *state->keyPtr;
 
@@ -2226,10 +2226,10 @@ bool lambda_35d1acc0_operator_call(SearchState* state, SearchArg* arg)
 
     return *state->flag == 0;
 }
-}   // namespace ns_lambda_35d1acc0_operator_call
+}   // namespace ns_BSScriptObjectTypeInfo_lambda_35d1acc0_operator_call
 
 // @f4 0x1426f7f90
-namespace ns_ArrayPartitionRecursive_BSScriptObjectTypeInfo {
+namespace ns_ArrayPartitionRecursive_lambda_6288de46 {
 // A string from the global string pool: one pointer to its pool entry.
 class BSFixedString {
 public:
@@ -2288,23 +2288,23 @@ unsigned int ArrayPartitionRecursive<BSFixedString, decltype(CompareNames), BSTA
     ArraySwap(arArray[aiLowIndex], arArray[high]);
     return high;
 }
-}   // namespace ns_ArrayPartitionRecursive_BSScriptObjectTypeInfo
+}   // namespace ns_ArrayPartitionRecursive_lambda_6288de46
 
 // @f4 0x1426f8090
-namespace ns_ArrayQuickSortRecursive_BSScriptObjectTypeInfo {
+namespace ns_ArrayQuickSortRecursive_lambda_6288de46 {
 struct SortedRange {
     char pad[0x10];
     unsigned int count;
 };
 
-unsigned int ArrayPartitionRecursive_BSScriptObjectTypeInfo(SortedRange* range, void* items, unsigned int low, unsigned int high);
+unsigned int ArrayPartitionRecursive_lambda_6288de46(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_BSScriptObjectTypeInfo(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_lambda_6288de46(SortedRange* range, void* items, unsigned int low, unsigned int high)
 {
     while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_BSScriptObjectTypeInfo(range, items, low, high);
+        unsigned int split = ArrayPartitionRecursive_lambda_6288de46(range, items, low, high);
         if (split != 0) {
-            ArrayQuickSortRecursive_BSScriptObjectTypeInfo(range, items, low, split - 1);
+            ArrayQuickSortRecursive_lambda_6288de46(range, items, low, split - 1);
         }
         if (split >= range->count - 1) {
             break;
@@ -2312,7 +2312,7 @@ void ArrayQuickSortRecursive_BSScriptObjectTypeInfo(SortedRange* range, void* it
         low = split + 1;
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_BSScriptObjectTypeInfo
+}   // namespace ns_ArrayQuickSortRecursive_lambda_6288de46
 
 // @f4 0x1426f8120
 namespace ns_BSSwap_BSScript_ObjectTypeInfo_NamedStateInfo {
@@ -2325,10 +2325,10 @@ public:
     const char* data;
 };
 
-extern "C" void BSFixedString_operator_assign_BSFixedString(BSFixedString* dst, const BSFixedString* src);
+extern "C" void BSFixedString_operator_assign(BSFixedString* dst, const BSFixedString* src);
 
 inline BSFixedString& BSFixedString::operator=(const BSFixedString& other) {
-    BSFixedString_operator_assign_BSFixedString(this, &other);
+    BSFixedString_operator_assign(this, &other);
     return *this;
 }
 
@@ -2360,21 +2360,21 @@ struct Entry
     uint8_t flag;           // 0x10
 };
 
-void BSFixedString_ctor_BSFixedString(Base* self, const Base* source) throw();
-void BSFixedString_operator_assign_BSFixedString(Base* self, const Base* source) throw();
+void BSFixedString_ctor_2(Base* self, const Base* source) throw();
+void BSFixedString_operator_assign(Base* self, const Base* source) throw();
 void BSFixedString_dtor(Base* self) throw();
 
 // Swaps two entries through a temporary.
 void BSSwap_BSScript_ObjectTypeInfo_VariableInfo(Entry* a, Entry* b)
 {
     Entry temp;
-    BSFixedString_ctor_BSFixedString(&temp.base, &b->base);
+    BSFixedString_ctor_2(&temp.base, &b->base);
     temp.value = b->value;
     temp.flag = b->flag;
-    BSFixedString_operator_assign_BSFixedString(&b->base, &a->base);
+    BSFixedString_operator_assign(&b->base, &a->base);
     b->value = a->value;
     b->flag = a->flag;
-    BSFixedString_operator_assign_BSFixedString(&a->base, &temp.base);
+    BSFixedString_operator_assign(&a->base, &temp.base);
     a->value = temp.value;
     a->flag = temp.flag;
     BSFixedString_dtor(&temp.base);
@@ -2382,7 +2382,7 @@ void BSSwap_BSScript_ObjectTypeInfo_VariableInfo(Entry* a, Entry* b)
 }   // namespace ns_BSSwap_BSScript_ObjectTypeInfo_VariableInfo
 
 // @f4 0x1426f8330
-namespace ns_BSScript_ObjectTypeInfo_BinarySearch_BSScript_ObjectTypeInfo_NamedStateInfo_u_int_char {
+namespace ns_BSScript_ObjectTypeInfo_BinarySearch_NamedStateInfo {
 struct NamedEntry
 {
     const char* name;
@@ -2392,10 +2392,10 @@ const char* BSFixedString_QString(const NamedEntry* entry);
 
 struct NameIndex
 {
-    NamedEntry* BSScript_ObjectTypeInfo_BinarySearch_BSScript_ObjectTypeInfo_NamedStateInfo_u_int_char(NamedEntry* entries, uint32_t count, const char* name);
+    NamedEntry* BSScript_ObjectTypeInfo_BinarySearch_NamedStateInfo(NamedEntry* entries, uint32_t count, const char* name);
 };
 
-NamedEntry* NameIndex::BSScript_ObjectTypeInfo_BinarySearch_BSScript_ObjectTypeInfo_NamedStateInfo_u_int_char(NamedEntry* entries, uint32_t count, const char* name)
+NamedEntry* NameIndex::BSScript_ObjectTypeInfo_BinarySearch_NamedStateInfo(NamedEntry* entries, uint32_t count, const char* name)
 {
     NamedEntry* found = 0;
     if (count != 0)
@@ -2418,17 +2418,17 @@ NamedEntry* NameIndex::BSScript_ObjectTypeInfo_BinarySearch_BSScript_ObjectTypeI
     }
     return found;
 }
-}   // namespace ns_BSScript_ObjectTypeInfo_BinarySearch_BSScript_ObjectTypeInfo_NamedStateInfo_u_int_char
+}   // namespace ns_BSScript_ObjectTypeInfo_BinarySearch_NamedStateInfo
 
 // @f4 0x1426f83d0
-namespace ns_BSScript_ObjectTypeInfo_BinarySearch_BSScript_ObjectTypeInfo_PropertyInfo_u_int_char {
+namespace ns_BSScript_ObjectTypeInfo_BinarySearch_PropertyInfo {
 struct BSFixedString { void* p; };
 const char* BSFixedString_QString(const BSFixedString*);
 struct Entry { BSFixedString name; char pad[0x40]; };
 struct Finder {
-    Entry* BSScript_ObjectTypeInfo_BinarySearch_BSScript_ObjectTypeInfo_PropertyInfo_u_int_char(Entry* entries, unsigned int count, const char* name);
+    Entry* BSScript_ObjectTypeInfo_BinarySearch_PropertyInfo(Entry* entries, unsigned int count, const char* name);
 };
-Entry* Finder::BSScript_ObjectTypeInfo_BinarySearch_BSScript_ObjectTypeInfo_PropertyInfo_u_int_char(Entry* entries, unsigned int count, const char* name) {
+Entry* Finder::BSScript_ObjectTypeInfo_BinarySearch_PropertyInfo(Entry* entries, unsigned int count, const char* name) {
     Entry* found = 0;
     if (count) {
         unsigned int lo = 0, hi = count;
@@ -2443,10 +2443,10 @@ Entry* Finder::BSScript_ObjectTypeInfo_BinarySearch_BSScript_ObjectTypeInfo_Prop
     }
     return found;
 }
-}   // namespace ns_BSScript_ObjectTypeInfo_BinarySearch_BSScript_ObjectTypeInfo_PropertyInfo_u_int_char
+}   // namespace ns_BSScript_ObjectTypeInfo_BinarySearch_PropertyInfo
 
 // @f4 0x1426f8460
-namespace ns_BSScript_ObjectTypeInfo_BinarySearch_BSScript_ObjectTypeInfo_VariableInfo_u_int_char {
+namespace ns_BSScript_ObjectTypeInfo_BinarySearch_VariableInfo {
 // One 24-byte element of the sorted name table.  The helper at 0x141b41fe0 reads
 // the display name from the record the first pointer refers to.
 struct NameEntry {
@@ -2460,7 +2460,7 @@ const char* BSFixedString_QString(NameEntry* entry);
 
 // Case-insensitive binary search of the name table; returns the matching entry
 // or null.  The exact game-side name of this routine is not known.
-NameEntry* BSScript_ObjectTypeInfo_BinarySearch_BSScript_ObjectTypeInfo_VariableInfo_u_int_char(void* owner, NameEntry* entries, uint32_t count, const char* name)
+NameEntry* BSScript_ObjectTypeInfo_BinarySearch_VariableInfo(void* owner, NameEntry* entries, uint32_t count, const char* name)
 {
     uint32_t lo = 0;
     NameEntry* found = nullptr;
@@ -2483,17 +2483,17 @@ NameEntry* BSScript_ObjectTypeInfo_BinarySearch_BSScript_ObjectTypeInfo_Variable
     }
     return found;
 }
-}   // namespace ns_BSScript_ObjectTypeInfo_BinarySearch_BSScript_ObjectTypeInfo_VariableInfo_u_int_char
+}   // namespace ns_BSScript_ObjectTypeInfo_BinarySearch_VariableInfo
 
 // @f4 0x1426f84f0
-namespace ns_BSScript_ObjectTypeInfo_BinarySearch_BSScriptObjectTypeInfo {
+namespace ns_BSScript_ObjectTypeInfo_BinarySearch_BSTSmartPointer {
 typedef uint64_t code_t(...);
 
 extern "C" __declspec(dllimport) int __stdcall _stricmp(const char *, const char *);
 
 void *BSFixedString_QString(void *);
 
-uint64_t *BSScript_ObjectTypeInfo_BinarySearch_BSScriptObjectTypeInfo(uint64_t a1, int64_t a2, uint32_t a3, char *a4)
+uint64_t *BSScript_ObjectTypeInfo_BinarySearch_BSTSmartPointer(uint64_t a1, int64_t a2, uint32_t a3, char *a4)
 {
     uint64_t *result = 0;
     if (a3 != 0)
@@ -2525,10 +2525,10 @@ uint64_t *BSScript_ObjectTypeInfo_BinarySearch_BSScriptObjectTypeInfo(uint64_t a
     }
     return result;
 }
-}   // namespace ns_BSScript_ObjectTypeInfo_BinarySearch_BSScriptObjectTypeInfo
+}   // namespace ns_BSScript_ObjectTypeInfo_BinarySearch_BSTSmartPointer
 
 // @f4 0x1426f85d0
-namespace ns_BSTArray_CopyTo_BSScriptObjectTypeInfo {
+namespace ns_BSTArray_CopyTo_PropertyGroupInfo {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -2592,7 +2592,7 @@ public:
     Unknown_Object* object;
 };
 
-Unknown_Ptr& BSTSmartPointer_operator_assign_TESScriptFunctions_Console_2(Unknown_Ptr* self, const Unknown_Ptr& other);
+Unknown_Ptr& BSTSmartPointer_operator_assign_BSScript_PropertyGroupInfo_TESScriptFunctions_Console(Unknown_Ptr* self, const Unknown_Ptr& other);
 
 // A position in an array.
 class Unknown_Iterator {
@@ -2611,7 +2611,7 @@ public:
 
 class Unknown_Array;
 
-void BSTArray_SetSize_BSScriptObjectTypeInfo(Unknown_Array* array, uint32_t size);
+void BSTArray_SetSize_PropertyGroupInfo(Unknown_Array* array, uint32_t size);
 
 // A BSTArray of property groups on the heap allocator.
 class Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2650,17 +2650,17 @@ public:
     }
 
     // Copies every property group of this array into other; false when other cannot grow.
-    bool BSTArray_CopyTo_BSScriptObjectTypeInfo(Unknown_Array& other);
+    bool BSTArray_CopyTo_PropertyGroupInfo(Unknown_Array& other);
 };
 
-bool Unknown_ScrapArray::BSTArray_CopyTo_BSScriptObjectTypeInfo(Unknown_Array& other)
+bool Unknown_ScrapArray::BSTArray_CopyTo_PropertyGroupInfo(Unknown_Array& other)
 {
     if (other.size >= size) {
         uint32_t index = 0;
         for (auto& item : *this) {
             other[index++].Assign(item);
         }
-        BSTArray_SetSize_BSScriptObjectTypeInfo(&other, size);
+        BSTArray_SetSize_PropertyGroupInfo(&other, size);
         return true;
     } else {
         if (other.capacity < size) {
@@ -2676,7 +2676,7 @@ bool Unknown_ScrapArray::BSTArray_CopyTo_BSScriptObjectTypeInfo(Unknown_Array& o
         for (auto& item : *this) {
             if (index < oldSize) {
                 Unknown_Ptr& slot = other[index++];
-                BSTSmartPointer_operator_assign_TESScriptFunctions_Console_2(&slot, item);
+                BSTSmartPointer_operator_assign_BSScript_PropertyGroupInfo_TESScriptFunctions_Console(&slot, item);
             } else {
                 Unknown_Functor functor;
                 functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -2691,7 +2691,7 @@ bool Unknown_ScrapArray::BSTArray_CopyTo_BSScriptObjectTypeInfo(Unknown_Array& o
     }
     return true;
 }
-}   // namespace ns_BSTArray_CopyTo_BSScriptObjectTypeInfo
+}   // namespace ns_BSTArray_CopyTo_PropertyGroupInfo
 
 // @f4 0x1426f87b0
 namespace ns_BSTArray_ForEach_lambda_35d1acc0 {
@@ -3008,14 +3008,14 @@ struct ElementList {
     void** end() const { return base.size == 0 ? 0 : static_cast<void**>(allocator.data) + base.size; }
 };
 
-int lambda_dfe4d123_operator_call(void* context, void** element);
+int BSScriptObjectTypeInfo_lambda_dfe4d123_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
 int BSTArray_ForEach_lambda_dfe4d123(ElementList* list, void* context)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = lambda_dfe4d123_operator_call(context, &element);
+        result = BSScriptObjectTypeInfo_lambda_dfe4d123_operator_call(context, &element);
         if (result != 1)
             break;
     }
@@ -3166,7 +3166,7 @@ BSContainer::ForEachResult BSScript::ObjectTypeInfo::ForEachPropertyGroup(Proper
 }   // namespace ns_BSScript_ObjectTypeInfo_ForEachPropertyGroup_lambda_35d1acc0
 
 // @f4 0x1426f8d20
-namespace ns_BSScript_ObjectTypeInfo_ForEachVariable_BSScriptObjectTypeInfo_2 {
+namespace ns_BSScript_ObjectTypeInfo_ForEachVariable_MemberArrayBuilderFunctor {
 // Appends the name of one member variable to the array the builder holds.
 // src: PDB 1.10.155 (BSTArray<BSFixedString, BSScrapArrayAllocator>::Add)
 void BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BGSAnimationSubGraphDataSingleton(void* apArray, const void* apVariable);
@@ -3298,10 +3298,10 @@ int32_t ObjectTypeInfo::ForEachVariable(MemberArrayBuilderFunctor* apFunctor, Pa
 
     return iResult;
 }
-}   // namespace ns_BSScript_ObjectTypeInfo_ForEachVariable_BSScriptObjectTypeInfo_2
+}   // namespace ns_BSScript_ObjectTypeInfo_ForEachVariable_MemberArrayBuilderFunctor
 
 // @f4 0x1426f8e30
-namespace ns_BSScript_ObjectTypeInfo_ForEachVariable_BSScriptObjectTypeInfo_3 {
+namespace ns_BSScript_ObjectTypeInfo_ForEachVariable_MemberHashBuilderFunctor {
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
 }
@@ -3439,7 +3439,7 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(
 template BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(
     MemberHashBuilderFunctor&, ParentTraversalOrder) const;
 }
-}   // namespace ns_BSScript_ObjectTypeInfo_ForEachVariable_BSScriptObjectTypeInfo_3
+}   // namespace ns_BSScript_ObjectTypeInfo_ForEachVariable_MemberHashBuilderFunctor
 
 // @f4 0x1426f9030
 namespace ns_BSTScatterTableKernel_GetAt_BSScriptObjectTypeInfo {
@@ -3551,9 +3551,9 @@ extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
 
 void BSScript_ICachedErrorMessage_ctor(void* object);
 void BSScript_ICachedErrorMessage_dtor(void* object);
-void BSFixedString_ctor_void(void* object);
+void BSFixedString_ctor(void* object);
 void BSFixedString_dtor(void* object);
-void BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(void* logger, void* message, uint32_t severity);
+void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(void* logger, void* message, uint32_t severity);
 
 struct CachedErrorMessageImpl {
     void* vtable;
@@ -3567,8 +3567,8 @@ void BSScript_ErrorLogger_PostError_char_1024(void* logger, void* lambda, uint32
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
     message.lambda = lambda;
-    BSFixedString_ctor_void(&message.cachedMessage);
-    BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(logger, &message, severity);
+    BSFixedString_ctor(&message.cachedMessage);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &message, severity);
     BSFixedString_dtor(&message.cachedMessage);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -3583,20 +3583,20 @@ struct CountedList {
     uint32_t count;
 };
 
-uint32_t ArrayPartitionRecursive_BSScriptObjectTypeInfo(CountedList* list, void* key, uint32_t first, uint32_t last);
-void ArrayQuickSortRecursive_BSScriptObjectTypeInfo(CountedList* list, void* key, uint32_t first, uint32_t last);
+uint32_t ArrayPartitionRecursive_lambda_6288de46(CountedList* list, void* key, uint32_t first, uint32_t last);
+void ArrayQuickSortRecursive_lambda_6288de46(CountedList* list, void* key, uint32_t first, uint32_t last);
 
 void QuickSort_BSFixedString_lambda_6288de46_BSTArrayHeapAllocator(CountedList* list, void* key) {
     uint32_t count = list->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_BSScriptObjectTypeInfo(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_lambda_6288de46(list, key, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_BSScriptObjectTypeInfo(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_lambda_6288de46(list, key, 0, found - 1);
             }
             if (found < list->count - 1) {
-                ArrayQuickSortRecursive_BSScriptObjectTypeInfo(list, key, found + 1, last);
+                ArrayQuickSortRecursive_lambda_6288de46(list, key, found + 1, last);
             }
         }
     }
@@ -3604,7 +3604,7 @@ void QuickSort_BSFixedString_lambda_6288de46_BSTArrayHeapAllocator(CountedList* 
 }   // namespace ns_QuickSort_BSFixedString_lambda_6288de46_BSTArrayHeapAllocator
 
 // @f4 0x1426f9450
-namespace ns_BSScript_ObjectTypeInfo_QuickSortRecursive_BSScript_ObjectTypeInfo_PropertyInfo_u_int {
+namespace ns_BSScript_ObjectTypeInfo_QuickSortRecursive_PropertyInfo {
 extern char const* BSFixedString_QString(BSFixedString const* self);
 extern void BSSwap_BSScript_ObjectTypeInfo_PropertyInfo(void* at1, void* at2);
 
@@ -3654,10 +3654,10 @@ void ObjectTypeInfo::QuickSortRecursive(PropertyInfo* apBase, unsigned auiCount)
         QuickSortRecursive(apBase + partition + 1, auiCount - partition - 1);
 }
 }
-}   // namespace ns_BSScript_ObjectTypeInfo_QuickSortRecursive_BSScript_ObjectTypeInfo_PropertyInfo_u_int
+}   // namespace ns_BSScript_ObjectTypeInfo_QuickSortRecursive_PropertyInfo
 
 // @f4 0x1426f97c0
-namespace ns_BSScript_ObjectTypeInfo_QuickSortRecursive_BSScriptObjectTypeInfo {
+namespace ns_BSScript_ObjectTypeInfo_QuickSortRecursive_BSTSmartPointer {
 struct ScriptName;
 extern const char *BSFixedString_QString(const ScriptName *name);
 namespace BSScript {
@@ -3725,7 +3725,7 @@ void BSScript_ObjectTypeInfo_QuickSortRecursive(ScriptFunctionSorter *sorter, Fu
   if (count - partition > 2)
     BSScript_ObjectTypeInfo_QuickSortRecursive(sorter, first + partition + 1, count - partition - 1);
 }
-}   // namespace ns_BSScript_ObjectTypeInfo_QuickSortRecursive_BSScriptObjectTypeInfo
+}   // namespace ns_BSScript_ObjectTypeInfo_QuickSortRecursive_BSTSmartPointer
 
 // @f4 0x1426f9a50
 namespace ns_BSTScatterTableKernel_SetAt_BSScriptObjectTypeInfo {
@@ -3734,11 +3734,11 @@ struct FixedStr {
 };
 
 extern "C" {
-void BSFixedString_ctor_BSFixedString(FixedStr* dst, const FixedStr* src);
+void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
 }
 
 struct ScatterEntry;
-extern "C" void BSTScatterTableKernel_ConstructEntry_BSScriptObjectTypeInfo(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const uint32_t* value);
+extern "C" void BSTScatterTableKernel_ConstructEntry_uint_BSTScatterTableScrapAllocator(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const uint32_t* value);
 
 struct ScatterEntry {
     FixedStr key;
@@ -3746,15 +3746,15 @@ struct ScatterEntry {
     ScatterEntry* next;
 
     ScatterEntry(ScatterEntry* nextEntry, const FixedStr& newKey, const uint32_t& newValue) {
-        BSFixedString_ctor_BSFixedString(&key, &newKey);
+        BSFixedString_ctor_2(&key, &newKey);
         value = newValue;
         next = nextEntry;
     }
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSScriptObjectTypeInfo(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, void* key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSFixedString_uint_BSTScatterTableScrapAllocator(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, void* key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -3785,13 +3785,13 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
                 cur = cur->next;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSScriptObjectTypeInfo(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedString_uint_BSTScatterTableScrapAllocator(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key.pData, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.pData, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_BSScriptObjectTypeInfo(freeEntry, entry->next, key, value);
+                        BSTScatterTableKernel_ConstructEntry_uint_BSTScatterTableScrapAllocator(freeEntry, entry->next, key, value);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -3799,7 +3799,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry_BSScriptObjectTypeInfo(entry, sentinel, key, value);
+                        BSTScatterTableKernel_ConstructEntry_uint_BSTScatterTableScrapAllocator(entry, sentinel, key, value);
                     }
                     result = true;
                 }
@@ -3811,7 +3811,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSScriptObjectTypeInfo
 
 // @f4 0x1426f9bc0
-namespace ns_BSTScatterTableBase_SetAtImpl_BSScriptObjectTypeInfo {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_uint_BSTScatterTableScrapAllocator_BSTScatterTableKernel {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -3820,21 +3820,21 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_BSScriptObjectTypeInfo(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
+void BSTScatterTableBase_Rehash_BSFixedString_uint_BSTScatterTableScrapAllocator(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSScriptObjectTypeInfo(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSScriptObjectTypeInfo(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSFixedString_uint_BSTScatterTableScrapAllocator_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
     while (!BSTScatterTableKernel_SetAt_BSScriptObjectTypeInfo(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_BSScriptObjectTypeInfo(table);
+        BSTScatterTableBase_Rehash_BSFixedString_uint_BSTScatterTableScrapAllocator(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSScriptObjectTypeInfo
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_uint_BSTScatterTableScrapAllocator_BSTScatterTableKernel
 
 // @f4 0x1426f9e20
 namespace ns_BSScript_MemberArrayBuilderFunctor_ctor {
@@ -3871,8 +3871,8 @@ void* BSScript_MemberArrayBuilderFunctor_ctor(BSScrapArray* array, uint32_t capa
 }   // namespace ns_BSScript_MemberArrayBuilderFunctor_ctor
 
 // @f4 0x1426f9ea0
-namespace ns_BSScript_ObjectTypeInfo_NamedStateInfo_ctor_BSScript_ObjectTypeInfo_NamedStateInfo {
-struct Object_1426f9f70 {
+namespace ns_BSScript_ObjectTypeInfo_NamedStateInfo_ctor_BSScriptObjectTypeInfo {
+struct LocalObject {
     char head[8];
     char value[1];  // 08
 };
@@ -3880,36 +3880,36 @@ struct Bits {
     uint32_t low : 9;
     uint32_t high : 23;
 };
-struct Object_1426f9ea0 {
+struct Object {
     char head[8];
     Bits bits;  // 08
 };
-void BSFixedString_ctor_BSFixedString(Object_1426f9f70* object);
+void BSFixedString_ctor_2(LocalObject* object);
 
-// Copy-constructs the object: its head through BSFixedString_ctor_BSFixedString, then both bit fields at +8.
-Object_1426f9ea0* BSScript_ObjectTypeInfo_NamedStateInfo_ctor_BSScript_ObjectTypeInfo_NamedStateInfo(Object_1426f9ea0* object, const Object_1426f9ea0* other)
+// Copy-constructs the object: its head through BSFixedString_ctor_2, then both bit fields at +8.
+Object* BSScript_ObjectTypeInfo_NamedStateInfo_ctor_BSScriptObjectTypeInfo(Object* object, const Object* other)
 {
-    BSFixedString_ctor_BSFixedString(reinterpret_cast<Object_1426f9f70*>(object));
+    BSFixedString_ctor_2(reinterpret_cast<LocalObject*>(object));
     object->bits.low = other->bits.low;
     object->bits.high = other->bits.high;
     return object;
 }
-}   // namespace ns_BSScript_ObjectTypeInfo_NamedStateInfo_ctor_BSScript_ObjectTypeInfo_NamedStateInfo
+}   // namespace ns_BSScript_ObjectTypeInfo_NamedStateInfo_ctor_BSScriptObjectTypeInfo
 
 // @f4 0x1426f9ef0
-namespace ns_BSScript_ObjectTypeInfo_NamedStateInfo_ctor_void {
-void BSFixedString_ctor_void(void* apThis);
+namespace ns_BSScript_ObjectTypeInfo_NamedStateInfo_ctor_BSScriptObjectTypeInfo_2 {
+void BSFixedString_ctor(void* apThis);
 
-void* BSScript_ObjectTypeInfo_NamedStateInfo_ctor_void(void* apThis)
+void* BSScript_ObjectTypeInfo_NamedStateInfo_ctor_BSScriptObjectTypeInfo_2(void* apThis)
 {
-	BSFixedString_ctor_void(apThis);
+	BSFixedString_ctor(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScript_ObjectTypeInfo_NamedStateInfo_ctor_void
+}   // namespace ns_BSScript_ObjectTypeInfo_NamedStateInfo_ctor_BSScriptObjectTypeInfo_2
 
 // @f4 0x1426f9f10
 namespace ns_BSScript_PropertyGroupInfo_ctor {
-extern "C" void BSFixedString_ctor_BSFixedString(void* self, void* src);
+extern "C" void BSFixedString_ctor_2(void* self, void* src);
 extern "C" void BSTArrayHeapAllocator_ctor(void* self);
 extern "C" void BSTArrayBase_ctor(void* self);
 
@@ -3931,8 +3931,8 @@ struct Cls {
 extern "C" Cls* BSScript_PropertyGroupInfo_ctor(Cls* self, void* a2, void* a3, uint32_t a4)
 {
     self->unk00 = 0;
-    BSFixedString_ctor_BSFixedString(&self->unk08, a2);
-    BSFixedString_ctor_BSFixedString(&self->unk10, a3);
+    BSFixedString_ctor_2(&self->unk08, a2);
+    BSFixedString_ctor_2(&self->unk10, a3);
     self->unk18 = a4;
     BSTArrayHeapAllocator_ctor(&self->unk20);
     BSTArrayBase_ctor(&self->unk30);
@@ -3941,52 +3941,52 @@ extern "C" Cls* BSScript_PropertyGroupInfo_ctor(Cls* self, void* a2, void* a3, u
 }   // namespace ns_BSScript_PropertyGroupInfo_ctor
 
 // @f4 0x1426f9f70
-namespace ns_BSScript_ObjectTypeInfo_PropertyInfo_ctor_BSScript_ObjectTypeInfo_PropertyInfo {
-struct Object_1426f9f70 {
+namespace ns_BSScript_ObjectTypeInfo_PropertyInfo_ctor_BSScriptObjectTypeInfo {
+struct LocalObject {
     char head[8];
     char value[1];  // 08
 };
-void BSFixedString_ctor_BSFixedString(Object_1426f9f70* object);
-void BSScript_PropertyTypeInfo_ctor_BSScript_PropertyTypeInfo(void* value, void* source);
+void BSFixedString_ctor_2(LocalObject* object);
+void BSScript_PropertyTypeInfo_ctor_BSScriptObjectTypeInfo(void* value, void* source);
 
-// Copy-constructs the object: its head through BSFixedString_ctor_BSFixedString, its value at +8 through BSScript_PropertyTypeInfo_ctor_BSScript_PropertyTypeInfo.
-Object_1426f9f70* BSScript_ObjectTypeInfo_PropertyInfo_ctor_BSScript_ObjectTypeInfo_PropertyInfo(Object_1426f9f70* object, Object_1426f9f70* other)
+// Copy-constructs the object: its head through BSFixedString_ctor_2, its value at +8 through BSScript_PropertyTypeInfo_ctor_BSScriptObjectTypeInfo.
+LocalObject* BSScript_ObjectTypeInfo_PropertyInfo_ctor_BSScriptObjectTypeInfo(LocalObject* object, LocalObject* other)
 {
-    BSFixedString_ctor_BSFixedString(object);
-    BSScript_PropertyTypeInfo_ctor_BSScript_PropertyTypeInfo(object->value, other->value);
+    BSFixedString_ctor_2(object);
+    BSScript_PropertyTypeInfo_ctor_BSScriptObjectTypeInfo(object->value, other->value);
     return object;
 }
-}   // namespace ns_BSScript_ObjectTypeInfo_PropertyInfo_ctor_BSScript_ObjectTypeInfo_PropertyInfo
+}   // namespace ns_BSScript_ObjectTypeInfo_PropertyInfo_ctor_BSScriptObjectTypeInfo
 
 // @f4 0x1426f9fa0
-namespace ns_BSScript_ObjectTypeInfo_PropertyInfo_ctor_void {
-// BSScript_ObjectTypeInfo_PropertyInfo_ctor_void: runs BSFixedString_ctor_void on itself and BSScript_PropertyTypeInfo_ctor_void on its part at +0x08; returns itself.
+namespace ns_BSScript_ObjectTypeInfo_PropertyInfo_ctor_BSScriptObjectTypeInfo_2 {
+// BSScript_ObjectTypeInfo_PropertyInfo_ctor_BSScriptObjectTypeInfo_2: runs BSFixedString_ctor on itself and BSScript_PropertyTypeInfo_ctor_TESScriptFunctions_Console on its part at +0x08; returns itself.
 // src: reasoned (name unknown)
 struct Part {
     uint64_t unk00;  // 00
 
-    void BSScript_PropertyTypeInfo_ctor_void();
+    void BSScript_PropertyTypeInfo_ctor_TESScriptFunctions_Console();
 };
 
 struct Object {
     uint64_t unk00;  // 00
     Part part;  // 08
 
-    void BSFixedString_ctor_void();
-    Object* BSScript_ObjectTypeInfo_PropertyInfo_ctor_void();
+    void BSFixedString_ctor();
+    Object* BSScript_ObjectTypeInfo_PropertyInfo_ctor_BSScriptObjectTypeInfo_2();
 };
 
-Object* Object::BSScript_ObjectTypeInfo_PropertyInfo_ctor_void()
+Object* Object::BSScript_ObjectTypeInfo_PropertyInfo_ctor_BSScriptObjectTypeInfo_2()
 {
-    BSFixedString_ctor_void();
-    part.BSScript_PropertyTypeInfo_ctor_void();
+    BSFixedString_ctor();
+    part.BSScript_PropertyTypeInfo_ctor_TESScriptFunctions_Console();
     return this;
 }
-}   // namespace ns_BSScript_ObjectTypeInfo_PropertyInfo_ctor_void
+}   // namespace ns_BSScript_ObjectTypeInfo_PropertyInfo_ctor_BSScriptObjectTypeInfo_2
 
 // @f4 0x1426f9fc0
-namespace ns_BSScript_PropertyTypeInfo_ctor_BSScript_PropertyTypeInfo {
-void BSFixedString_ctor_BSFixedString(BSFixedString* string, const BSFixedString* other);
+namespace ns_BSScript_PropertyTypeInfo_ctor_BSScriptObjectTypeInfo {
+void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* other);
 
 struct SharedRefObject {
     void* vtable;
@@ -4012,8 +4012,8 @@ public:
 // src: reasoned name (copy constructor: copies the strings and adds references to both shared objects)
 FixedStringRecord::FixedStringRecord(const FixedStringRecord& other)
 {
-    BSFixedString_ctor_BSFixedString(&name, &other.name);
-    BSFixedString_ctor_BSFixedString(&path, &other.path);
+    BSFixedString_ctor_2(&name, &other.name);
+    BSFixedString_ctor_2(&path, &other.path);
     value10 = other.value10;
     value18 = other.value18;
     first = other.first;
@@ -4026,9 +4026,9 @@ FixedStringRecord::FixedStringRecord(const FixedStringRecord& other)
     }
     value30 = other.value30;
     value34 = other.value34;
-    BSFixedString_ctor_BSFixedString(&extra, &other.extra);
+    BSFixedString_ctor_2(&extra, &other.extra);
 }
-}   // namespace ns_BSScript_PropertyTypeInfo_ctor_BSScript_PropertyTypeInfo
+}   // namespace ns_BSScript_PropertyTypeInfo_ctor_BSScriptObjectTypeInfo
 
 // @f4 0x1426fa070
 namespace ns_BSScript_ObjectTypeInfo_UserFlagInfo_ctor {
@@ -4036,13 +4036,13 @@ struct Object {
     char head[8];
     char value[1];  // 08
 };
-void BSFixedString_ctor_BSFixedString(Object* object);
+void BSFixedString_ctor_2(Object* object);
 
-// Constructs the object (when there is one) through BSFixedString_ctor_BSFixedString, then sets the flag bit in its first word.
+// Constructs the object (when there is one) through BSFixedString_ctor_2, then sets the flag bit in its first word.
 Object* BSScript_ObjectTypeInfo_UserFlagInfo_ctor(Object* object, void* other, bool flag)
 {
     if (object) {
-        BSFixedString_ctor_BSFixedString(object);
+        BSFixedString_ctor_2(object);
     }
     *reinterpret_cast<uint64_t*>(object->head) |= static_cast<uint8_t>(flag);
     return object;
@@ -4050,8 +4050,8 @@ Object* BSScript_ObjectTypeInfo_UserFlagInfo_ctor(Object* object, void* other, b
 }   // namespace ns_BSScript_ObjectTypeInfo_UserFlagInfo_ctor
 
 // @f4 0x1426fa0a0
-namespace ns_BSScript_ObjectTypeInfo_VariableInfo_ctor_BSScript_ObjectTypeInfo_VariableInfo {
-extern "C" void BSFixedString_ctor_BSFixedString(void* self, const void* other);
+namespace ns_BSScript_ObjectTypeInfo_VariableInfo_ctor_BSScriptObjectTypeInfo {
+extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 struct BSFixedString {
     void* unk00;
@@ -4059,27 +4059,27 @@ struct BSFixedString {
     uint8_t unk10;
 };
 
-extern "C" BSFixedString* BSScript_ObjectTypeInfo_VariableInfo_ctor_BSScript_ObjectTypeInfo_VariableInfo(BSFixedString* self, const BSFixedString* other)
+extern "C" BSFixedString* BSScript_ObjectTypeInfo_VariableInfo_ctor_BSScriptObjectTypeInfo(BSFixedString* self, const BSFixedString* other)
 {
-    BSFixedString_ctor_BSFixedString(self, other);
+    BSFixedString_ctor_2(self, other);
     self->unk08 = other->unk08;
     self->unk10 = other->unk10;
     return self;
 }
-}   // namespace ns_BSScript_ObjectTypeInfo_VariableInfo_ctor_BSScript_ObjectTypeInfo_VariableInfo
+}   // namespace ns_BSScript_ObjectTypeInfo_VariableInfo_ctor_BSScriptObjectTypeInfo
 
 // @f4 0x1426fa0e0
-namespace ns_BSScript_ObjectTypeInfo_VariableInfo_ctor_void {
-uint64_t BSFixedString_ctor_void();
+namespace ns_BSScript_ObjectTypeInfo_VariableInfo_ctor_BSScriptObjectTypeInfo_2 {
+uint64_t BSFixedString_ctor();
 
-uint64_t BSScript_ObjectTypeInfo_VariableInfo_ctor_void(uint64_t arg1)
+uint64_t BSScript_ObjectTypeInfo_VariableInfo_ctor_BSScriptObjectTypeInfo_2(uint64_t arg1)
 {
-    BSFixedString_ctor_void();
+    BSFixedString_ctor();
     *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 0;
     return arg1;
 }
-}   // namespace ns_BSScript_ObjectTypeInfo_VariableInfo_ctor_void
+}   // namespace ns_BSScript_ObjectTypeInfo_VariableInfo_ctor_BSScriptObjectTypeInfo_2
 
 // @f4 0x1426fa190
 namespace ns_BSScript_MemberArrayBuilderFunctor_dtor {
@@ -4109,7 +4109,7 @@ void BSScript_MemberArrayBuilderFunctor_dtor(void* self)
 }   // namespace ns_BSScript_MemberArrayBuilderFunctor_dtor
 
 // @f4 0x1426fa2c0
-namespace ns_BSTSmartPointer_operator_assign_BSScript_IFunction {
+namespace ns_BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo {
 // A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
 struct RefObject {
     virtual ~RefObject();
@@ -4120,11 +4120,11 @@ struct RefObject {
 struct RefPtr {
     RefObject* object;
 
-    RefPtr* BSTSmartPointer_operator_assign_BSScript_IFunction(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo(RefObject* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSScript_IFunction(RefObject* other)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo(RefObject* other)
 {
     RefObject* old = object;
     if (other != old) {
@@ -4136,10 +4136,10 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSScript_IFunction(RefObject* ot
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BSScript_IFunction
+}   // namespace ns_BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo
 
 // @f4 0x1426fa300
-namespace ns_BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo {
+namespace ns_BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo_BSScriptObjectTypeInfo {
 // A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
 struct RefObject {
     virtual ~RefObject();
@@ -4150,11 +4150,11 @@ struct RefObject {
 struct RefPtr {
     RefObject* object;
 
-    RefPtr* BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo_BSScriptObjectTypeInfo(RefObject* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo(RefObject* other)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo_BSScriptObjectTypeInfo(RefObject* other)
 {
     RefObject* old = object;
     if (other != old) {
@@ -4166,10 +4166,10 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo(RefObjec
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo
+}   // namespace ns_BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo_BSScriptObjectTypeInfo
 
 // @f4 0x1426fa360
-namespace ns_BSTSmartPointer_operator_assign_BSScript_PropertyGroupInfo {
+namespace ns_BSTSmartPointer_operator_assign_BSScript_PropertyGroupInfo_BSScriptObjectTypeInfo {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4185,7 +4185,7 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void** BSTSmartPointer_operator_assign_BSScript_PropertyGroupInfo(void** self, long* rhs) {
+void** BSTSmartPointer_operator_assign_BSScript_PropertyGroupInfo_BSScriptObjectTypeInfo(void** self, long* rhs) {
     long* old = static_cast<long*>(*self);
     if (rhs != old) {
         if (rhs != nullptr) {
@@ -4199,11 +4199,11 @@ void** BSTSmartPointer_operator_assign_BSScript_PropertyGroupInfo(void** self, l
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BSScript_PropertyGroupInfo
+}   // namespace ns_BSTSmartPointer_operator_assign_BSScript_PropertyGroupInfo_BSScriptObjectTypeInfo
 
 // @f4 0x1426fa3d0
 namespace ns_BSScript_ObjectTypeInfo_NamedStateInfo_operator_assign {
-struct Object_1426fa430 {
+struct LocalObject {
     char head[8];
     char value[1];  // 08
 };
@@ -4211,16 +4211,16 @@ struct Bits {
     uint32_t low : 9;
     uint32_t high : 23;
 };
-struct Object_1426fa3d0 {
+struct Object {
     char head[8];
     Bits bits;  // 08
 };
-void BSFixedString_operator_assign_BSFixedString(Object_1426fa430* object);
+void BSFixedString_operator_assign(LocalObject* object);
 
-// Copy-constructs the object: its head through BSFixedString_operator_assign_BSFixedString, then both bit fields at +8.
-Object_1426fa3d0* BSScript_ObjectTypeInfo_NamedStateInfo_operator_assign(Object_1426fa3d0* object, const Object_1426fa3d0* other)
+// Copy-constructs the object: its head through BSFixedString_operator_assign, then both bit fields at +8.
+Object* BSScript_ObjectTypeInfo_NamedStateInfo_operator_assign(Object* object, const Object* other)
 {
-    BSFixedString_operator_assign_BSFixedString(reinterpret_cast<Object_1426fa430*>(object));
+    BSFixedString_operator_assign(reinterpret_cast<LocalObject*>(object));
     object->bits.low = other->bits.low;
     object->bits.high = other->bits.high;
     return object;
@@ -4229,17 +4229,17 @@ Object_1426fa3d0* BSScript_ObjectTypeInfo_NamedStateInfo_operator_assign(Object_
 
 // @f4 0x1426fa430
 namespace ns_BSScript_ObjectTypeInfo_PropertyInfo_operator_assign {
-struct Object_1426fa430 {
+struct LocalObject {
     char head[8];
     char value[1];  // 08
 };
-void BSFixedString_operator_assign_BSFixedString(Object_1426fa430* object);
+void BSFixedString_operator_assign(LocalObject* object);
 void BSScript_PropertyTypeInfo_operator_assign(void* value, void* source);
 
-// Copy-constructs the object: its head through BSFixedString_operator_assign_BSFixedString, its value at +8 through BSScript_PropertyTypeInfo_operator_assign.
-Object_1426fa430* BSScript_ObjectTypeInfo_PropertyInfo_operator_assign(Object_1426fa430* object, Object_1426fa430* other)
+// Copy-constructs the object: its head through BSFixedString_operator_assign, its value at +8 through BSScript_PropertyTypeInfo_operator_assign.
+LocalObject* BSScript_ObjectTypeInfo_PropertyInfo_operator_assign(LocalObject* object, LocalObject* other)
 {
-    BSFixedString_operator_assign_BSFixedString(object);
+    BSFixedString_operator_assign(object);
     BSScript_PropertyTypeInfo_operator_assign(object->value, other->value);
     return object;
 }
@@ -4264,11 +4264,11 @@ struct Object
 	unsigned char u10;
 };
 
-void BSFixedString_operator_assign_BSFixedString();
+void BSFixedString_operator_assign();
 
 Object* BSScript_ObjectTypeInfo_VariableInfo_operator_assign(Object* apThis, Arg1* apArg1)
 {
-	BSFixedString_operator_assign_BSFixedString();
+	BSFixedString_operator_assign();
 	apThis->u8 = apArg1->u8;
 	apThis->u10 = (unsigned char)apArg1->u10;
 	return apThis;
@@ -4296,12 +4296,12 @@ struct IdHash
     unsigned int value;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(IdHash* a_out, void* a_key, unsigned int a_seed);
+void BSCRC32_GenerateCRC_uint64(IdHash* a_out, void* a_key, unsigned int a_seed);
 
 struct IdTable
 {
     bool BSTScatterTableKernel_SetAt_BSScriptObjectTypeInfo(void* a_entries, unsigned int a_hash, void** a_key, unsigned int* a_value, void** a_slot);
-    void BSTScatterTableBase_Rehash_BSScriptObjectTypeInfo();
+    void BSTScatterTableBase_Rehash_BSFixedString_uint_BSTScatterTableScrapAllocator();
 
     unsigned char pad00[0x20];
     void* entries;
@@ -4334,18 +4334,18 @@ unsigned int IdAssigner::BSScript_MemberHashBuilderFunctor_operator_call(void** 
     pending.id = nextID;
     nextID = pending.id + 1;
     IdTable* table = &owner->table;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&pending.hash, *a_key, 0);
+    BSCRC32_GenerateCRC_uint64(&pending.hash, *a_key, 0);
     unsigned int hashValue = pending.hash.value;
     void* slot;
     while (!table->BSTScatterTableKernel_SetAt_BSScriptObjectTypeInfo(table->entries, hashValue, a_key, &pending.id, &slot)) {
-        table->BSTScatterTableBase_Rehash_BSScriptObjectTypeInfo();
+        table->BSTScatterTableBase_Rehash_BSFixedString_uint_BSTScatterTableScrapAllocator();
     }
     return 1;
 }
 }   // namespace ns_BSScript_MemberHashBuilderFunctor_operator_call
 
 // @f4 0x1426fa780
-namespace ns_BSTSmartPointer_scalar_deleting_dtor_BSScriptObjectTypeInfo {
+namespace ns_BSTSmartPointer_scalar_deleting_dtor_IFunction {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4360,7 +4360,7 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTSmartPointer_scalar_deleting_dtor_BSScriptObjectTypeInfo(void** self, uint32_t flags) {
+void* BSTSmartPointer_scalar_deleting_dtor_IFunction(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
         typedef void (*ReleaseFn)(void*, uint32_t);
@@ -4371,7 +4371,7 @@ void* BSTSmartPointer_scalar_deleting_dtor_BSScriptObjectTypeInfo(void** self, u
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_scalar_deleting_dtor_BSScriptObjectTypeInfo
+}   // namespace ns_BSTSmartPointer_scalar_deleting_dtor_IFunction
 
 // @f4 0x1426fa7f0
 namespace ns_BSScript_ObjectTypeInfo_InitialValueInfo_scalar_deleting_dtor {
@@ -4631,27 +4631,27 @@ uint32_t BSTSmartPointerBSScript_PropertyGroupInfoBSTSmartPointerIntrusiveRefCou
 }   // namespace ns_BSTArray_AddUninitialized_BSScriptObjectTypeInfo
 
 // @f4 0x1426fb010
-namespace ns_BSTScatterTableKernel_ConstructEntry_BSScriptObjectTypeInfo {
-extern "C" void BSFixedString_ctor_BSFixedString(void* self, const void* other);
+namespace ns_BSTScatterTableKernel_ConstructEntry_uint_BSTScatterTableScrapAllocator {
+extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct BSFixedString_1405cf000 {
+struct LocalBSFixedString {
     void* unk00;
     uint32_t unk08;
     uint32_t pad0c;
     void* unk10;
 };
 
-extern "C" void BSTScatterTableKernel_ConstructEntry_BSScriptObjectTypeInfo(BSFixedString_1405cf000* self, void* a2, const void* a3, uint32_t* a4)
+extern "C" void BSTScatterTableKernel_ConstructEntry_uint_BSTScatterTableScrapAllocator(LocalBSFixedString* self, void* a2, const void* a3, uint32_t* a4)
 {
     if (self == nullptr) {
         return;
     }
-    BSFixedString_ctor_BSFixedString(self, a3);
+    BSFixedString_ctor_2(self, a3);
     uint32_t value = *a4;
     self->unk10 = a2;
     self->unk08 = value;
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSScriptObjectTypeInfo
+}   // namespace ns_BSTScatterTableKernel_ConstructEntry_uint_BSTScatterTableScrapAllocator
 
 // @f4 0x1426fb360
 namespace ns_BSScript_ObjectTypeInfo_FindLinkedEmptyStateMemberFunction_BSScriptObjectTypeInfo {
@@ -4664,7 +4664,7 @@ struct Obj {
     uint64_t* table;
 };
 
-extern "C" void* BSScript_ObjectTypeInfo_BinarySearch_BSScriptObjectTypeInfo(Obj* self, uint64_t* slot, uint32_t c, void* arg);
+extern "C" void* BSScript_ObjectTypeInfo_BinarySearch_BSTSmartPointer(Obj* self, uint64_t* slot, uint32_t c, void* arg);
 
 void* target(Obj* self, void* arg) {
     uint64_t a = (self->f44 >> 10) & 0x3FF;
@@ -4673,7 +4673,7 @@ void* target(Obj* self, void* arg) {
     uint64_t d = (self->f44 >> 20) & 0x1FF;
     uint64_t e = (self->f40 >> 3) & 0x1F;
     uint64_t idx = (a * 3 + b + c) * 3 + d + e;
-    return BSScript_ObjectTypeInfo_BinarySearch_BSScriptObjectTypeInfo(self, &self->table[idx], self->f48 & 0x7FF, arg);
+    return BSScript_ObjectTypeInfo_BinarySearch_BSTSmartPointer(self, &self->table[idx], self->f48 & 0x7FF, arg);
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_FindLinkedEmptyStateMemberFunction_BSScriptObjectTypeInfo
 
@@ -4688,7 +4688,7 @@ struct Obj {
     uint64_t* table;
 };
 
-extern "C" void* BSScript_ObjectTypeInfo_BinarySearch_BSScriptObjectTypeInfo(Obj* self, uint64_t* slot, uint32_t c, void* arg);
+extern "C" void* BSScript_ObjectTypeInfo_BinarySearch_BSTSmartPointer(Obj* self, uint64_t* slot, uint32_t c, void* arg);
 
 void* BSScript_ObjectTypeInfo_FindLinkedEmptyStateMemberFunction_BSScriptObjectTypeInfo_2(Obj* self, void* arg) {
     uint64_t a = (self->f44 >> 10) & 0x3FF;
@@ -4697,7 +4697,7 @@ void* BSScript_ObjectTypeInfo_FindLinkedEmptyStateMemberFunction_BSScriptObjectT
     uint64_t d = (self->f44 >> 20) & 0x1FF;
     uint64_t e = (self->f40 >> 3) & 0x1F;
     uint64_t idx = (a * 3 + b + c) * 3 + d + e;
-    return BSScript_ObjectTypeInfo_BinarySearch_BSScriptObjectTypeInfo(self, &self->table[idx], self->f48 & 0x7FF, arg);
+    return BSScript_ObjectTypeInfo_BinarySearch_BSTSmartPointer(self, &self->table[idx], self->f48 & 0x7FF, arg);
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_FindLinkedEmptyStateMemberFunction_BSScriptObjectTypeInfo_2
 
@@ -4778,7 +4778,7 @@ struct Obj {
     uint64_t* table;
 };
 
-extern "C" void* BSScript_ObjectTypeInfo_BinarySearch_BSScriptObjectTypeInfo(Obj* self, uint64_t* slot, uint32_t d, void* arg);
+extern "C" void* BSScript_ObjectTypeInfo_BinarySearch_BSTSmartPointer(Obj* self, uint64_t* slot, uint32_t d, void* arg);
 
 void* BSScript_ObjectTypeInfo_FindLinkedStaticFunction(Obj* self, void* arg) {
     uint64_t a = (self->f44 >> 10) & 0x3FF;
@@ -4786,7 +4786,7 @@ void* BSScript_ObjectTypeInfo_FindLinkedStaticFunction(Obj* self, void* arg) {
     uint64_t e = (self->f40 >> 3) & 0x1F;
     uint64_t c = self->f44 & 0x3FF;
     uint64_t idx = (a * 3 + b + c) * 3 + e;
-    return BSScript_ObjectTypeInfo_BinarySearch_BSScriptObjectTypeInfo(self, &self->table[idx], (self->f44 >> 20) & 0x1FF, arg);
+    return BSScript_ObjectTypeInfo_BinarySearch_BSTSmartPointer(self, &self->table[idx], (self->f44 >> 20) & 0x1FF, arg);
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_FindLinkedStaticFunction_BSScriptObjectTypeInfo
 
@@ -4801,7 +4801,7 @@ struct Obj {
     uint64_t* table;
 };
 
-extern "C" void* BSScript_ObjectTypeInfo_BinarySearch_BSScriptObjectTypeInfo(Obj* self, uint64_t* slot, uint32_t d, void* arg);
+extern "C" void* BSScript_ObjectTypeInfo_BinarySearch_BSTSmartPointer(Obj* self, uint64_t* slot, uint32_t d, void* arg);
 
 void* target(Obj* self, void* arg) {
     uint64_t a = (self->f44 >> 10) & 0x3FF;
@@ -4809,28 +4809,28 @@ void* target(Obj* self, void* arg) {
     uint64_t e = (self->f40 >> 3) & 0x1F;
     uint64_t c = self->f44 & 0x3FF;
     uint64_t idx = (a * 3 + b + c) * 3 + e;
-    return BSScript_ObjectTypeInfo_BinarySearch_BSScriptObjectTypeInfo(self, &self->table[idx], (self->f44 >> 20) & 0x1FF, arg);
+    return BSScript_ObjectTypeInfo_BinarySearch_BSTSmartPointer(self, &self->table[idx], (self->f44 >> 20) & 0x1FF, arg);
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_FindLinkedStaticFunction_BSScriptObjectTypeInfo_2
 
 // @f4 0x1426fb6e0
-namespace ns_BSTHashMapBase_GetAt_BSScriptObjectTypeInfo {
-extern "C" void BSFixedString_operator_assign_BSFixedString(void* self, void* ptr);
+namespace ns_BSTHashMapBase_GetAt_PropertyTypeInfo {
+extern "C" void BSFixedString_operator_assign(void* self, void* ptr);
 extern "C" void BSScript_PropertyTypeInfo_operator_assign(void* self, void* ptr);
 
-extern "C" void BSTHashMapBase_GetAt_BSScriptObjectTypeInfo(void* self, void** ptrPtr, void* r8, void* r9)
+extern "C" void BSTHashMapBase_GetAt_PropertyTypeInfo(void* self, void** ptrPtr, void* r8, void* r9)
 {
     void* ptr = *ptrPtr;
     if (ptr != nullptr) {
-        BSFixedString_operator_assign_BSFixedString(r8, ptr);
+        BSFixedString_operator_assign(r8, ptr);
         BSScript_PropertyTypeInfo_operator_assign(r9, reinterpret_cast<uint8_t*>(*ptrPtr) + 8);
     }
 }
-}   // namespace ns_BSTHashMapBase_GetAt_BSScriptObjectTypeInfo
+}   // namespace ns_BSTHashMapBase_GetAt_PropertyTypeInfo
 
 // @f4 0x1426fb720
-namespace ns_BSTHashMapBase_GetAt_BSScriptObjectTypeInfo_2 {
-void BSFixedString_operator_assign_BSFixedString(void* source, void* target);
+namespace ns_BSTHashMapBase_GetAt_TypeInfo {
+void BSFixedString_operator_assign(void* source, void* target);
 
 struct TargetData
 {
@@ -4843,15 +4843,15 @@ struct HandleData
     TargetData* target;
 };
 
-void BSTHashMapBase_GetAt_BSScriptObjectTypeInfo_2(void* object, HandleData* handle, void* source, void** result)
+void BSTHashMapBase_GetAt_TypeInfo(void* object, HandleData* handle, void* source, void** result)
 {
     if (handle->target != NULL)
     {
-        BSFixedString_operator_assign_BSFixedString(source, handle->target);
+        BSFixedString_operator_assign(source, handle->target);
         *result = handle->target->unknown008;
     }
 }
-}   // namespace ns_BSTHashMapBase_GetAt_BSScriptObjectTypeInfo_2
+}   // namespace ns_BSTHashMapBase_GetAt_TypeInfo
 
 // @f4 0x1426fb760
 namespace ns_BSTScatterTableKernel_GetAt_BSScriptObjectTypeInfo_3 {
@@ -4926,14 +4926,14 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSScriptObjectTypeInfo_4(Tabl
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSScriptObjectTypeInfo_4
 
 // @f4 0x1426fb820
-namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_u_int_BSScriptObjectTypeInfo {
+namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_uint_BSTScatterTableScrapAllocator {
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-bool BSTScatterTableBase_GetAtImpl_BSFixedString_u_int_BSScriptObjectTypeInfo(uint8_t* self, const uint64_t* keyPtr, uint32_t* outVal) {
+bool BSTScatterTableBase_GetAtImpl_BSFixedString_uint_BSTScatterTableScrapAllocator(uint8_t* self, const uint64_t* keyPtr, uint32_t* outVal) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *keyPtr, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *keyPtr, 0);
     uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
     uint8_t* found = nullptr;
     if (table != nullptr) {
@@ -4956,11 +4956,11 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_u_int_BSScriptObjectTypeInfo(ui
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_u_int_BSScriptObjectTypeInfo
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_uint_BSTScatterTableScrapAllocator
 
 // @f4 0x1426fb8c0
-namespace ns_BSTScatterTableBase_GetAtImpl_BSScriptObjectTypeInfo {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t *hash, const void *key, uint32_t unk);
+namespace ns_BSTScatterTableBase_GetAtImpl_BSTScrapHashMap_IFunction {
+void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
 // One chained entry of the map: the key, the value and the next entry.
 struct HashEntry {
@@ -4980,10 +4980,10 @@ struct HashTable {
     HashEntry *buckets;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_BSScriptObjectTypeInfo(HashTable *table, const void **key, uint64_t *out)
+bool BSTScatterTableBase_GetAtImpl_BSTScrapHashMap_IFunction(HashTable *table, const void **key, uint64_t *out)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
 
     HashEntry *found = 0;
     HashEntry *buckets = table->buckets;
@@ -5009,45 +5009,45 @@ bool BSTScatterTableBase_GetAtImpl_BSScriptObjectTypeInfo(HashTable *table, cons
 
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSScriptObjectTypeInfo
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSTScrapHashMap_IFunction
 
 // @f4 0x1426fb960
-namespace ns_BSTScatterTableBase_GetAtImpl_BSScriptObjectTypeInfo_2 {
-extern "C" void BSFixedString_operator_assign_BSFixedString(void* self, void* ptr);
+namespace ns_BSTScatterTableBase_GetAtImpl_PropertyTypeInfo {
+extern "C" void BSFixedString_operator_assign(void* self, void* ptr);
 extern "C" void BSScript_PropertyTypeInfo_operator_assign(void* self, void* ptr);
 
-extern "C" void BSTScatterTableBase_GetAtImpl_BSScriptObjectTypeInfo_2(void* self, void** ptrPtr, void* r8, void* r9)
+extern "C" void BSTScatterTableBase_GetAtImpl_PropertyTypeInfo(void* self, void** ptrPtr, void* r8, void* r9)
 {
     void* ptr = *ptrPtr;
     if (ptr != nullptr) {
-        BSFixedString_operator_assign_BSFixedString(r8, ptr);
+        BSFixedString_operator_assign(r8, ptr);
         BSScript_PropertyTypeInfo_operator_assign(r9, reinterpret_cast<uint8_t*>(*ptrPtr) + 8);
     }
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSScriptObjectTypeInfo_2
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_PropertyTypeInfo
 
 // @f4 0x1426fb9a0
-namespace ns_BSTScatterTableBase_GetAtImpl_BSScriptObjectTypeInfo_3 {
+namespace ns_BSTScatterTableBase_GetAtImpl_TypeInfo_ConstIterator {
 struct Obj
 {
     uint64_t pad;
     uint64_t value;     // 0x8
 };
 
-void BSFixedString_operator_assign_BSFixedString(void* dst, Obj* src) throw();
+void BSFixedString_operator_assign(void* dst, Obj* src) throw();
 
-void BSTScatterTableBase_GetAtImpl_BSScriptObjectTypeInfo_3(void* self, Obj** pp, void* dst, uint64_t* out) throw()
+void BSTScatterTableBase_GetAtImpl_TypeInfo_ConstIterator(void* self, Obj** pp, void* dst, uint64_t* out) throw()
 {
     if (*pp)
     {
-        BSFixedString_operator_assign_BSFixedString(dst, *pp);
+        BSFixedString_operator_assign(dst, *pp);
         *out = (*pp)->value;
     }
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSScriptObjectTypeInfo_3
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_TypeInfo_ConstIterator
 
 // @f4 0x1426fba10
-namespace ns_BSScript_ObjectTypeInfo_GetItemName_BSScriptObjectTypeInfo {
+namespace ns_BSScript_ObjectTypeInfo_GetItemName_BSTSmartPointer {
 class Source {
 public:
     virtual void Unk00();
@@ -5056,17 +5056,17 @@ public:
 void BSFixedString_QString(void* object);
 
 // Passes what the source returns (slot 1) to BSFixedString_QString.
-void BSScript_ObjectTypeInfo_GetItemName_BSScriptObjectTypeInfo(void* context, Source** holder)
+void BSScript_ObjectTypeInfo_GetItemName_BSTSmartPointer(void* context, Source** holder)
 {
     BSFixedString_QString((*holder)->Get());
 }
-}   // namespace ns_BSScript_ObjectTypeInfo_GetItemName_BSScriptObjectTypeInfo
+}   // namespace ns_BSScript_ObjectTypeInfo_GetItemName_BSTSmartPointer
 
 // @f4 0x1426fba30
-namespace ns_BSScript_ObjectTypeInfo_GetItemName_BSScript_ObjectTypeInfo_UserFlagInfo {
+namespace ns_BSScript_ObjectTypeInfo_GetItemName_UserFlagInfo {
 uint64_t BSFixedString_QString(uint64_t);
 
-uint64_t BSScript_ObjectTypeInfo_GetItemName_BSScript_ObjectTypeInfo_UserFlagInfo(uint64_t arg1, uint64_t arg2)
+uint64_t BSScript_ObjectTypeInfo_GetItemName_UserFlagInfo(uint64_t arg1, uint64_t arg2)
 {
     uint64_t outputValue1;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
@@ -5074,10 +5074,10 @@ uint64_t BSScript_ObjectTypeInfo_GetItemName_BSScript_ObjectTypeInfo_UserFlagInf
     const uint64_t callResult1 = BSFixedString_QString(reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
-}   // namespace ns_BSScript_ObjectTypeInfo_GetItemName_BSScript_ObjectTypeInfo_UserFlagInfo
+}   // namespace ns_BSScript_ObjectTypeInfo_GetItemName_UserFlagInfo
 
 // @f4 0x1426fbb10
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSScriptObjectTypeInfo {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_uint_BSTScatterTableScrapAllocator {
 // BSTScatterTableEntry<BSFixedString, uint>: one slot of the hash table.
 struct BSFixedStringUintEntry {
     void* key;
@@ -5093,11 +5093,11 @@ struct BSFixedStringUintEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringUintEntry* BSTScatterTableKernel_GetNewEntry_BSScriptObjectTypeInfo(BSFixedStringUintEntry* entries);
+    BSFixedStringUintEntry* BSTScatterTableKernel_GetNewEntry_BSFixedString_uint_BSTScatterTableScrapAllocator(BSFixedStringUintEntry* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringUintEntry* BSFixedStringUintEntryKernel::BSTScatterTableKernel_GetNewEntry_BSScriptObjectTypeInfo(BSFixedStringUintEntry* entries)
+BSFixedStringUintEntry* BSFixedStringUintEntryKernel::BSTScatterTableKernel_GetNewEntry_BSFixedString_uint_BSTScatterTableScrapAllocator(BSFixedStringUintEntry* entries)
 {
     BSFixedStringUintEntry* entry = nullptr;
     if (freeCount) {
@@ -5112,7 +5112,7 @@ BSFixedStringUintEntry* BSFixedStringUintEntryKernel::BSTScatterTableKernel_GetN
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSScriptObjectTypeInfo
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_uint_BSTScatterTableScrapAllocator
 
 // @f4 0x1426fbfe0
 namespace ns_BSScript_ObjectTypeInfo_UserFlagInfo_QName {
@@ -5129,7 +5129,7 @@ uint64_t BSScript_ObjectTypeInfo_UserFlagInfo_QName(uint64_t arg1)
 }   // namespace ns_BSScript_ObjectTypeInfo_UserFlagInfo_QName
 
 // @f4 0x1426fc330
-namespace ns_BSTScatterTableBase_Rehash_BSScriptObjectTypeInfo {
+namespace ns_BSTScatterTableBase_Rehash_BSFixedString_uint_BSTScatterTableScrapAllocator {
 struct Entry {
     void* key;
     void* field_08;
@@ -5146,17 +5146,17 @@ struct Table {
     Entry* entries;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, int flags);
-extern Entry* ScrapHeap_Allocate_u_int64_u_int64(void* allocator, size_t bytes, int alignment);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, int flags);
+extern Entry* ScrapHeap_Allocate(void* allocator, size_t bytes, int alignment);
 extern void ScrapHeap_Deallocate(void* allocator, void* memory);
 extern void BSTScatterTableKernel_SetAt_BSScriptObjectTypeInfo_2(Table* table, Entry* entries, uint32_t hash, Entry* entry);
 
 // Grows a hash table's entry array and reinserts the old entries.
-void BSTScatterTableBase_Rehash_BSScriptObjectTypeInfo(Table* table) {
+void BSTScatterTableBase_Rehash_BSFixedString_uint_BSTScatterTableScrapAllocator(Table* table) {
     uint32_t oldCount = table->capacity;
     Entry* oldEntries = table->entries;
     uint32_t newCount = oldCount != 0 ? oldCount * 2 : 8;
-    Entry* fresh = ScrapHeap_Allocate_u_int64_u_int64(table->allocator, newCount * sizeof(Entry), 16);
+    Entry* fresh = ScrapHeap_Allocate(table->allocator, newCount * sizeof(Entry), 16);
     table->capacity = newCount;
     table->field_08 = newCount;
     table->entries = fresh;
@@ -5177,7 +5177,7 @@ void BSTScatterTableBase_Rehash_BSScriptObjectTypeInfo(Table* table) {
             --remaining;
             if (entry->value != 0) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
+                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
                 BSTScatterTableKernel_SetAt_BSScriptObjectTypeInfo_2(table, table->entries, hash, entry);
             }
             ++entry;
@@ -5185,13 +5185,13 @@ void BSTScatterTableBase_Rehash_BSScriptObjectTypeInfo(Table* table) {
         ScrapHeap_Deallocate(table->allocator, oldEntries);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BSScriptObjectTypeInfo
+}   // namespace ns_BSTScatterTableBase_Rehash_BSFixedString_uint_BSTScatterTableScrapAllocator
 
 // @f4 0x1426fc410
-namespace ns_BSTScatterTableBase_ReserveImpl_BSScriptObjectTypeInfo {
+namespace ns_BSTScatterTableBase_ReserveImpl_BSFixedString_BSTScatterTableScrapAllocator {
 struct ScrapHeap;
 
-void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, size_t size, uint32_t alignment);
+void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, uint32_t alignment);
 
 // One 24-byte slot of the table; next is null while the slot is free.
 struct ScrapEntry
@@ -5212,11 +5212,11 @@ struct ScrapHashMap
     ScrapHeap* heap;      // 0x18
     ScrapEntry* entries;  // 0x20
 
-    void BSTScatterTableBase_ReserveImpl_BSScriptObjectTypeInfo(uint32_t minCapacity);
+    void BSTScatterTableBase_ReserveImpl_BSFixedString_BSTScatterTableScrapAllocator(uint32_t minCapacity);
 };
 
 // Allocates room for at least minCapacity entries (rounded up to a power of two) when the table has none yet.
-void ScrapHashMap::BSTScatterTableBase_ReserveImpl_BSScriptObjectTypeInfo(uint32_t minCapacity)
+void ScrapHashMap::BSTScatterTableBase_ReserveImpl_BSFixedString_BSTScatterTableScrapAllocator(uint32_t minCapacity)
 {
     if (minCapacity && !entries && !capacity)
     {
@@ -5224,7 +5224,7 @@ void ScrapHashMap::BSTScatterTableBase_ReserveImpl_BSScriptObjectTypeInfo(uint32
         uint32_t shifts = 31;
         while (size < minCapacity && shifts--)
             size += size;
-        entries = static_cast<ScrapEntry*>(ScrapHeap_Allocate_u_int64_u_int64(heap, size * sizeof(ScrapEntry), 16));
+        entries = static_cast<ScrapEntry*>(ScrapHeap_Allocate(heap, size * sizeof(ScrapEntry), 16));
         if (entries)
         {
             capacity = size;
@@ -5239,7 +5239,7 @@ void ScrapHashMap::BSTScatterTableBase_ReserveImpl_BSScriptObjectTypeInfo(uint32
         }
     }
 }
-}   // namespace ns_BSTScatterTableBase_ReserveImpl_BSScriptObjectTypeInfo
+}   // namespace ns_BSTScatterTableBase_ReserveImpl_BSFixedString_BSTScatterTableScrapAllocator
 
 // @f4 0x1426fc4e0
 namespace ns_BSTArray_SetAllocSize_BSScriptObjectTypeInfo {
@@ -5278,8 +5278,8 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSScriptObjectTypeInfo(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSFixedString_uint_BSTScatterTableScrapAllocator(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
 bool BSTScatterTableKernel_SetAt_BSScriptObjectTypeInfo_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
@@ -5293,9 +5293,9 @@ bool BSTScatterTableKernel_SetAt_BSScriptObjectTypeInfo_2(ScatterTable* table, S
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSScriptObjectTypeInfo(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedString_uint_BSTScatterTableScrapAllocator(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -5318,7 +5318,7 @@ bool BSTScatterTableKernel_SetAt_BSScriptObjectTypeInfo_2(ScatterTable* table, S
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSScriptObjectTypeInfo_2
 
 // @f4 0x1426fc680
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_u_int_BSScriptObjectTypeInfo {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_uint {
 struct HashMap
 {
     uint64_t unk00;
@@ -5328,23 +5328,23 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSScriptObjectTypeInfo(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_BSScriptObjectTypeInfo(HashMap* map);
+void BSTScatterTableBase_Rehash_BSFixedString_uint_BSTScatterTableScrapAllocator(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSFixedString_u_int_BSScriptObjectTypeInfo(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_uint(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
     while (!BSTScatterTableKernel_SetAt_BSScriptObjectTypeInfo(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_BSScriptObjectTypeInfo(map);
+        BSTScatterTableBase_Rehash_BSFixedString_uint_BSTScatterTableScrapAllocator(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_u_int_BSScriptObjectTypeInfo
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_uint
 
 // @f4 0x1426fc710
-namespace ns_BSTArray_SetSize_BSScriptObjectTypeInfo {
+namespace ns_BSTArray_SetSize_PropertyGroupInfo {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
@@ -5353,7 +5353,7 @@ void __fastcall MemoryManager_Deallocate(void*, void*, bool);
 void __fastcall BSScript_PropertyGroupInfo_dtor(void*);
 bool __fastcall BSTArrayHeapAllocator_Allocate(void*, uint32_t, uint32_t);
 bool __fastcall BSTArrayHeapAllocator_Reallocate(void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
-void __fastcall BSTArray_DestructItems_TESScriptFunctions_Console_2(void*, uint32_t, uint32_t);
+void __fastcall BSTArray_DestructItems_PropertyGroupInfo(void*, uint32_t, uint32_t);
 }
 
 struct RefObj {
@@ -5413,10 +5413,10 @@ struct SmartPtrArray : public SmartPtrHeapAlloc {
     }
 
     // src: PC_PDB_2019 0x1426fc710
-    bool BSTArray_SetSize_BSScriptObjectTypeInfo(uint32_t newSize);
+    bool BSTArray_SetSize_PropertyGroupInfo(uint32_t newSize);
 };
 
-bool SmartPtrArray::BSTArray_SetSize_BSScriptObjectTypeInfo(uint32_t newSize) {
+bool SmartPtrArray::BSTArray_SetSize_PropertyGroupInfo(uint32_t newSize) {
     bool ok = true;
     if (newSize == 0) {
         Clear();
@@ -5432,7 +5432,7 @@ bool SmartPtrArray::BSTArray_SetSize_BSScriptObjectTypeInfo(uint32_t newSize) {
             ConstructItems(size, newSize - size);
         }
     } else if (newSize < size) {
-        BSTArray_DestructItems_TESScriptFunctions_Console_2(this, newSize, size - newSize);
+        BSTArray_DestructItems_PropertyGroupInfo(this, newSize, size - newSize);
     } else {
         ConstructItems(size, newSize - size);
     }
@@ -5441,7 +5441,7 @@ bool SmartPtrArray::BSTArray_SetSize_BSScriptObjectTypeInfo(uint32_t newSize) {
     }
     return ok;
 }
-}   // namespace ns_BSTArray_SetSize_BSScriptObjectTypeInfo
+}   // namespace ns_BSTArray_SetSize_PropertyGroupInfo
 
 // @f4 0x1426fc980
 namespace ns_BSBitWriter_Write {
@@ -5575,7 +5575,7 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptObjectTypeInfo()
 
 // @f4 0x142b478d0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptObjectTypeInfo {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptObjectTypeInfo[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -5583,7 +5583,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptObjectTypeIn
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptObjectTypeInfo()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptObjectTypeInfo, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptObjectTypeInfo, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptObjectTypeInfo);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptObjectTypeInfo

@@ -75,9 +75,9 @@ public:
     }
 };
 
-extern "C" const BSFixedString sUnknownFilenameC_BSScriptCompiledScriptLoader; // sUnknownFilenameC
-extern "C" const BSFixedString sUnknownUsernameC_BSScriptCompiledScriptLoader; // sUnknownUsernameC
-extern "C" const BSFixedString sUnknownComputerNameC_BSScriptCompiledScriptLoader; // sUnknownComputerNameC
+extern "C" const BSFixedString sUnknownFilenameC; // sUnknownFilenameC
+extern "C" const BSFixedString sUnknownUsernameC; // sUnknownUsernameC
+extern "C" const BSFixedString sUnknownComputerNameC; // sUnknownComputerNameC
 
 namespace BSScript
 {
@@ -101,7 +101,7 @@ namespace BSScript
         };
     }
 
-    extern "C" void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger_(ErrorLogger* apLogger,
+    extern "C" void BSScript_ErrorLogger_PostCachedError_char_(ErrorLogger* apLogger,
         const ICachedErrorMessage& arMessage, const char* apFilename, ErrorLogger::Severity aeSeverity);
     extern "C" void BSScript_ErrorLogger_PostError_char_40_(ErrorLogger* apLogger,
         const char (&arMessage)[40], const char* apFilename, ErrorLogger::Severity aeSeverity);
@@ -158,7 +158,7 @@ namespace BSScript
         static __forceinline void PostHeaderError(ErrorLogger& arLogger, const char* apMessage, const char* apFilename)
         {
             Internal::CachedErrorMessageImpl<const char*> cached(apMessage);
-            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger_(&arLogger, cached, apFilename, ErrorLogger::ERR_FATAL);
+            BSScript_ErrorLogger_PostCachedError_char_(&arLogger, cached, apFilename, ErrorLogger::ERR_FATAL);
         }
 
         template<class T>
@@ -166,7 +166,7 @@ namespace BSScript
             T* apContext, const char* apFilename)
         {
             Internal::CachedHeaderError<T*> cached(arTable, apContext);
-            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger_(&arLogger, cached, apFilename, ErrorLogger::ERR_FATAL);
+            BSScript_ErrorLogger_PostCachedError_char_(&arLogger, cached, apFilename, ErrorLogger::ERR_FATAL);
         }
 
         ErrorLogger& rErrorHandler;
@@ -229,9 +229,9 @@ namespace BSScript
             }
         }
 
-        arUnlinkedClass.sSourceFilename = sUnknownFilenameC_BSScriptCompiledScriptLoader;
-        arUnlinkedClass.sUsername = sUnknownUsernameC_BSScriptCompiledScriptLoader;
-        arUnlinkedClass.sComputerName = sUnknownComputerNameC_BSScriptCompiledScriptLoader;
+        arUnlinkedClass.sSourceFilename = sUnknownFilenameC;
+        arUnlinkedClass.sUsername = sUnknownUsernameC;
+        arUnlinkedClass.sComputerName = sUnknownComputerNameC;
         if (success) {
             if (ucLoadFlags & 1) {
                 if (pScriptStore->ReadString(arUnlinkedClass.sSourceFilename, true)) {

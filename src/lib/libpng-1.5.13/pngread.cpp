@@ -3,14 +3,14 @@
 
 // @f4 0x14245c1a0
 namespace ns_png_read_update_info {
-void png_read_transform_info_2(void*, void*);
-void png_read_start_row_2(void*);
+void png_read_transform_info(void*, void*);
+void png_read_start_row(void*);
 
-void png_read_update_info_2(void* object, void* object2)
+void png_read_update_info(void* object, void* object2)
 {
     if (object != 0) {
-        png_read_start_row_2(object);
-        png_read_transform_info_2(object, object2);
+        png_read_start_row(object);
+        png_read_transform_info(object, object2);
     }
 }
 }   // namespace ns_png_read_update_info
@@ -22,13 +22,13 @@ struct Dummy
     int x;
 };
 
-void png_read_start_row_2(void*, Dummy);
+void png_read_start_row(void*, Dummy);
 
-void png_start_read_image_2(void* obj, Dummy d)
+void png_start_read_image(void* obj, Dummy d)
 {
     if (obj != 0)
     {
-        png_read_start_row_2(obj, d);
+        png_read_start_row(obj, d);
     }
 }
 }   // namespace ns_png_start_read_image

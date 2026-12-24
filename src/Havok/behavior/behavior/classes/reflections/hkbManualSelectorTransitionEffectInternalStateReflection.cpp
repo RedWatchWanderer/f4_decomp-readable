@@ -83,7 +83,7 @@ void* hkbManualSelectorTransitionEffectInternalState_dtor(Object* apArg1)
 }   // namespace ns_hkbManualSelectorTransitionEffectInternalState_dtor
 
 // @f4 0x141de5600
-namespace ns_hkbManualSelectorTransitionEffectInternalState_operator_new_u_int64_void {
+namespace ns_hkbManualSelectorTransitionEffectInternalState_operator_new {
 class hkbManualSelectorTransitionEffectInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -93,7 +93,7 @@ void * hkbManualSelectorTransitionEffectInternalState::operator new(unsigned __i
 {
     return arg1;
 }
-}   // namespace ns_hkbManualSelectorTransitionEffectInternalState_operator_new_u_int64_void
+}   // namespace ns_hkbManualSelectorTransitionEffectInternalState_operator_new
 
 // @f4 0x141de5610
 namespace ns_hkbManualSelectorTransitionEffectInternalState_operator_delete {

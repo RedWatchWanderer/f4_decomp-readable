@@ -30,12 +30,12 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -81,8 +81,8 @@ extern uint8_t MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void*, uint32_t*);
 void* MemoryManager_Allocate(void*, size_t, uint32_t, uint32_t);
-void NiBlendTransformInterpolator_ctor_void(void*);
-void* NiMalloc_u_int64(size_t);
+void NiBlendTransformInterpolator_ctor(void*);
+void* NiMalloc_uint64(size_t);
 
 struct BlendTransform
 {
@@ -92,7 +92,7 @@ struct BlendTransform
 
     BlendTransform()
     {
-        NiBlendTransformInterpolator_ctor_void(this);
+        NiBlendTransformInterpolator_ctor(this);
     }
     ~BlendTransform() {}
 
@@ -128,7 +128,7 @@ void NiMultiTargetTransformController::AllocateStorage(uint16_t usCount)
             _InterlockedIncrement(&mTransforms[i].mRefCount);
         }
         size_t bytes = (size_t)usCount * 8;
-        mTargets = (void**)NiMalloc_u_int64(bytes);
+        mTargets = (void**)NiMalloc_uint64(bytes);
         memset(mTargets, 0, bytes);
     }
 }

@@ -9,7 +9,7 @@
 #include <xmmintrin.h>
 
 // @f4 0x141f898e0
-namespace ns_hclScratchBufferDefinition_ctor_void {
+namespace ns_hclScratchBufferDefinition_ctor {
 struct Object
 {
 	void** pVtable;
@@ -22,11 +22,11 @@ struct Object
 	volatile unsigned short u58;
 };
 extern void* hclScratchBufferDefinition_vftable[];
-void hclBufferDefinition_ctor_void(Object* apThis);
+void hclBufferDefinition_ctor(Object* apThis);
 
-Object* hclScratchBufferDefinition_ctor_void(Object* apThis)
+Object* hclScratchBufferDefinition_ctor(Object* apThis)
 {
-	hclBufferDefinition_ctor_void(apThis);
+	hclBufferDefinition_ctor(apThis);
 	apThis->pVtable = hclScratchBufferDefinition_vftable;
 	apThis->u54 = 0x80000000;
 	apThis->u48 = 0;
@@ -35,4 +35,4 @@ Object* hclScratchBufferDefinition_ctor_void(Object* apThis)
 	apThis->u58 = 0;
 	return apThis;
 }
-}   // namespace ns_hclScratchBufferDefinition_ctor_void
+}   // namespace ns_hclScratchBufferDefinition_ctor

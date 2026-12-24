@@ -453,15 +453,15 @@ class BGSStoryTeller;
 
 extern PlayerCharacter* pPlayer_2;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern TES* tes_2;
-extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_19;
-extern Setting fAIDistanceRadiusMinLocation_2;
-extern Setting fAIMoveDistanceToRecalcFollowPath_2;
-extern Setting fAIPursueDistanceLineOfSight_2;
+extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
+extern Setting fAIDistanceRadiusMinLocation;
+extern Setting fAIMoveDistanceToRecalcFollowPath;
+extern Setting fAIPursueDistanceLineOfSight;
 extern float appTimer_fDelta;
 
-extern class TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess* self);
+extern class TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* self);
 extern bool PlayerCharacter_IsActorFollowingPlayer(PlayerCharacter* self, class Actor* apActor);
 extern float TESPackage_GetPackageRadiusActorToRefTarget(TESPackage* self, class Actor* apMobileObject, bool __formal);
 extern bool AIProcess_SetTargetForPackage(AIProcess* self, class Actor* apActor);
@@ -479,7 +479,7 @@ extern bool Actor_IsAllowedToSwim(Actor const* self);
 extern bool Actor_SwimsOnly(Actor const* self);
 extern int Actor_GetProcessLevel(Actor const* self);
 extern class TESWorldSpace* TESObjectREFR_GetWorldSpace(TESObjectREFR const* self);
-extern void Actor_WarpActorAndFollowers_Actor(Actor* self, class NiPoint3 const& aLocation, float afAngle, float afPitch, class TESObjectCELL* apCell, class TESWorldSpace* apWorldspace, bool abUseFollowerSpacing, bool abMoveFollowersEvenIfVisible, bool abUpdateData);
+extern void Actor_WarpActorAndFollowers_NiPoint3(Actor* self, class NiPoint3 const& aLocation, float afAngle, float afPitch, class TESObjectCELL* apCell, class TESWorldSpace* apWorldspace, bool abUseFollowerSpacing, bool abMoveFollowersEvenIfVisible, bool abUpdateData);
 extern bool TESObjectCELL_IsActorCellOwner(TESObjectCELL* self, class TESObjectREFR* apActor);
 extern void AIProcess_SetActionHeadTrackTarget(AIProcess* self, class Actor* apForActor, class TESObjectREFR* apRef);
 extern bool Actor_RequestLOS(Actor* self, class Actor* apTarget, int aePriority);
@@ -518,11 +518,11 @@ extern void bhkCharacterController_SetTrueState(bhkCharacterController* self, in
 extern void Actor_MakeMovementParametersRun(Actor* self, BSTSmartPointer<IMovementParameters>& aspRetParameters);
 extern void BSPathingRequest_SetActorAvoidanceParametersNoActor(BSPathingRequest* self);
 extern class TESForm* NavMesh_GetParentSpace(NavMesh const* self);
-extern void Actor_BuildRequest_Actor_3(Actor* self, const BSTSmartPointer<BSPathingRequest>& aspRequest, class NiPoint3 const& aGoalLocation, class TESForm* apSpace, float afTargetRadius, class BSPathingAvoidNodeArray* apAvoidNodes, bool abWalkingExitsOnly);
-extern void Actor_BuildRequest_Actor_2(Actor* self, const BSTSmartPointer<BSPathingRequest>& aspRequest, class NiPoint3 const& aGoalLocation, class TESObjectCELL* apCell, class TESWorldSpace* apWorldSpace, float afTargetRadius, class BSPathingAvoidNodeArray* apAvoidNodes, bool bWalkingExitsOnly);
-extern bool Actor_SetPathfindingGoal_Actor(Actor* self, const BSTSmartPointer<BSPathingRequest>& aspPathingRequest);
+extern void Actor_BuildRequest_TESForm(Actor* self, const BSTSmartPointer<BSPathingRequest>& aspRequest, class NiPoint3 const& aGoalLocation, class TESForm* apSpace, float afTargetRadius, class BSPathingAvoidNodeArray* apAvoidNodes, bool abWalkingExitsOnly);
+extern void Actor_BuildRequest_TESObjectCELL(Actor* self, const BSTSmartPointer<BSPathingRequest>& aspRequest, class NiPoint3 const& aGoalLocation, class TESObjectCELL* apCell, class TESWorldSpace* apWorldSpace, float afTargetRadius, class BSPathingAvoidNodeArray* apAvoidNodes, bool bWalkingExitsOnly);
+extern bool Actor_SetPathfindingGoal_BSTSmartPointer(Actor* self, const BSTSmartPointer<BSPathingRequest>& aspPathingRequest);
 extern bool Actor_IsPathing(Actor const* self);
-extern unsigned short ActorState_DoGetMoveMode_void(ActorState const* self);
+extern unsigned short ActorState_DoGetMoveMode(ActorState const* self);
 extern int AIProcess_CalculateMoveMode(AIProcess* self, class Actor* apActor, float afDistanceSq, float afShortDistSq, float afLongDistSq, bool balarmcombat, bool abpuretravel);
 extern void AIProcess_SetActorsAnimation(AIProcess* self, class Actor* apActor, int emovemode, bool abCheckAlwaysRun);
 extern int Actor_ModifyMoveModeForFollow(Actor* self, class Actor& arLeader, int emovemode, float afbaseRadius, float afDistToTargetSq);
@@ -540,7 +540,7 @@ extern float Actor_GetNormalizedAcceleration(Actor const* self);
 extern bool Actor_GetTurning(Actor const* self);
 extern bool Actor_IsContinuingPackageforPC(Actor* self);
 extern class TESTopicInfo* BGSStoryTeller_GetRunningQuestTopicInfo(BGSStoryTeller* self, int aeType, int aeSubtype, class TESObjectREFR* apActor, class TESObjectREFR* apTarget, class TESTopic* apPrevTopic, class BGSDialogueBranch* apBranch, class BGSKeyword* apKeyword);
-extern bool AIProcess_ProcessGreet_Actor_TESTopic_TESTopicInfo_bool_bool_bool_bool(AIProcess* self, class Actor* apActor, class TESTopic* apGreetTopic, class TESTopicInfo* apGreetTopicInfo, bool abForceSub, bool abStop, bool abQue, bool abSayCallBack);
+extern bool AIProcess_ProcessGreet_TESTopic(AIProcess* self, class Actor* apActor, class TESTopic* apGreetTopic, class TESTopicInfo* apGreetTopicInfo, bool abForceSub, bool abStop, bool abQue, bool abSayCallBack);
 
 inline bool IsNavMeshInCell(const NavMesh* apNavMesh, const TESObjectCELL* apCell)
 {
@@ -591,14 +591,14 @@ static inline float GetFollowRadius(TESPackage* apPackage, Actor* apActor, TESOb
             return fradius;
         }
     }
-    return fAIDistanceRadiusMinLocation_2.uValue.f;
+    return fAIDistanceRadiusMinLocation.uValue.f;
 }
 
 // AIProcess has a data-only declaration. The first parameter is the member receiver.
 // src: PC_PDB_2019 0x140e4ea40
 void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemovemode, bool abPursuit)
 {
-    TESPackage* ppackage = AIProcess_GetPackageThatIsRunning_AIProcess_2(self);
+    TESPackage* ppackage = AIProcess_GetPackageThatIsRunning_2(self);
     if (!ppackage || ((ppackage->PackData.iPackFlags >> 16) & 1)) {
         return;
     }
@@ -665,7 +665,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
             && ptarget != pPlayer_2 && !(ptarget->Get3D() && (ptarget->nVisFlags & 7) == 7)
             && !(static_cast<FollowActor*>(apActor)->Get3D() && (apActor->nVisFlags & 7) == 7)) {
             TESObjectCELL* pcell = ptarget->pParentCell;
-            Actor_WarpActorAndFollowers_Actor(apActor, ptarget->data.Location, ptarget->data.Angle.z, 0.0f, pcell, TESObjectREFR_GetWorldSpace(ptarget), true, true, true);
+            Actor_WarpActorAndFollowers_NiPoint3(apActor, ptarget->data.Location, ptarget->data.Angle.z, 0.0f, pcell, TESObjectREFR_GetWorldSpace(ptarget), true, true, true);
             return;
         }
     }
@@ -731,8 +731,8 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
                 targetloc.z = fwater;
             }
         }
-        if (fAIMoveDistanceToRecalcFollowPath_2.uValue.f < fnearRadius) {
-            fnearRadius = fAIMoveDistanceToRecalcFollowPath_2.uValue.f;
+        if (fAIMoveDistanceToRecalcFollowPath.uValue.f < fnearRadius) {
+            fnearRadius = fAIMoveDistanceToRecalcFollowPath.uValue.f;
         }
         float fextraRadius = pcombat ? 0.0f : 50.0f;
         float fstartRadius = AiFormulas_GetFollowRadiusStartMoving(fbaseRadius);
@@ -741,7 +741,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
             ExtraFollowerSwimBreadcrumbs* pcrumbs = ExtraDataList_GetOrCreateExtraFollowerSwimBreadcrumbs(apActor->spExtraList.pPtr);
             if (pcrumbs) {
                 apActor->AddChange(0x80000000);
-                ScopedLocation leaderLoc = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(sptarg);
+                ScopedLocation leaderLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(sptarg);
                 FindTriangleForLocationTraversableFilter filter(Actor_GetTraversalFlags(apActor), 0.0f, 64.0f);
                 if (BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&leaderLoc, filter) || BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(&leaderLoc, filter)) {
                     int estate = 0;
@@ -759,7 +759,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
                     if (ExtraFollowerSwimBreadcrumbs_GetFirstCrumb(pcrumbs)) {
                         if (Actor_DoesFly(apActor) || (estate == 2 && ActorState_DoGetMoveModeBits(apActor, 0x400)) || IsUnderwater(apActor)
                             || (estate == 1 && Actor_GetCharController(apActor) && hknpCharacterContext_getState(&Actor_GetCharController(apActor)->Context) == 0)) {
-                            ScopedLocation myLoc = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(apActor);
+                            ScopedLocation myLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(apActor);
                             FindTriangleForLocationTraversableFilter filter2(Actor_GetTraversalFlags(apActor), 0.0f, 64.0f);
                             if (BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&myLoc, filter2) || BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(&myLoc, filter2)) {
                                 const BSNavmeshInfo* pmyInfo = BSPathingLocation_GetBestNavMeshInfo(&myLoc);
@@ -807,14 +807,14 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
                                 BSPathingRequest_SetActorAvoidanceParametersNoActor(sppathRequest);
                             }
                             if (spnavMesh) {
-                                Actor_BuildRequest_Actor_3(apActor, BSTSmartPointer<BSPathingRequest>(sppathRequest), pcrumb->Location, NavMesh_GetParentSpace(spnavMesh), 100.0f, nullptr, false);
+                                Actor_BuildRequest_TESForm(apActor, BSTSmartPointer<BSPathingRequest>(sppathRequest), pcrumb->Location, NavMesh_GetParentSpace(spnavMesh), 100.0f, nullptr, false);
                             } else {
                                 // Q14: sprequest is our name; the symbols list no such local, but the bytes need a named one.
                                 BSTSmartPointer<BSPathingRequest> sprequest(sppathRequest);
                                 TESObjectCELL* pcell = apActor->pParentCell;
-                                Actor_BuildRequest_Actor_2(apActor, sprequest, pcrumb->Location, pcell, TESObjectREFR_GetWorldSpace(apActor), 100.0f, nullptr, false);
+                                Actor_BuildRequest_TESObjectCELL(apActor, sprequest, pcrumb->Location, pcell, TESObjectREFR_GetWorldSpace(apActor), 100.0f, nullptr, false);
                             }
-                            Actor_SetPathfindingGoal_Actor(apActor, sppathRequest);
+                            Actor_SetPathfindingGoal_BSTSmartPointer(apActor, sppathRequest);
                             targetloc = pcrumb->Location;
                         }
                     }
@@ -835,7 +835,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
                 }
             }
             if (abPursuit) {
-                if (fdistSq > fAIPursueDistanceLineOfSight_2.uValue.f * fAIPursueDistanceLineOfSight_2.uValue.f) {
+                if (fdistSq > fAIPursueDistanceLineOfSight.uValue.f * fAIPursueDistanceLineOfSight.uValue.f) {
                     if (!Actor_RequestLOS(apActor, sptarg, 3)) {
                         self->pMiddleHigh->fPursueTimer += appTimer_fDelta;
                         if (self->pMiddleHigh->fPursueTimer >= 30.0f) {
@@ -861,10 +861,10 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
                     // Q14: sprequest is our name; the symbols list no such local, but the bytes need a named one.
                     BSTSmartPointer<BSPathingRequest> sprequest(sppathRequest);
                     TESObjectCELL* pcell = sptarget->pParentCell;
-                    Actor_BuildRequest_Actor_2(apActor, sprequest, targetloc, pcell, TESObjectREFR_GetWorldSpace(sptarget), fslowRadius, nullptr, false);
+                    Actor_BuildRequest_TESObjectCELL(apActor, sprequest, targetloc, pcell, TESObjectREFR_GetWorldSpace(sptarget), fslowRadius, nullptr, false);
                 }
                 sppathRequest->spDefaultParameters = spparameters;
-                Actor_SetPathfindingGoal_Actor(apActor, sppathRequest);
+                Actor_SetPathfindingGoal_BSTSmartPointer(apActor, sppathRequest);
                 self->pMiddleHigh->lastSeenPosition = sptarget->data.Location;
             }
         }
@@ -872,7 +872,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
         if (!Actor_IsPathingComplete(apActor)) {
             bool balwaysRun = true;
             if (sptarg) {
-                balwaysRun = (ActorState_DoGetMoveMode_void(sptarg.operator->()) >> 7) & 1;
+                balwaysRun = (ActorState_DoGetMoveMode(sptarg.operator->()) >> 7) & 1;
             }
             // Q14: each branch makes its own movement update call; the compiler merges them, and the extra use orders the slots.
             if (aemovemode == -1) {
@@ -898,7 +898,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
     if (sppackTarget) {
         pleader = AsActor(sppackTarget);
     }
-    unsigned short emode = ActorState_DoGetMoveMode_void(apActor);
+    unsigned short emode = ActorState_DoGetMoveMode(apActor);
     if (pleader) {
         emode = Actor_ModifyMoveModeForFollow(apActor, *pleader, emode, fbaseRadius, fdistSq);
         ActorState_DoSetMoveMode(apActor, emode);
@@ -946,14 +946,14 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
             pprocess = apActor->pCurrentProcess;
         }
         if (Actor_IsContinuingPackageforPC(apActor) && pprocess) {
-            TESTopicInfo* pgreeting = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_19, 7, 86, apActor, pPlayer_2, nullptr, nullptr, nullptr);
+            TESTopicInfo* pgreeting = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 7, 86, apActor, pPlayer_2, nullptr, nullptr, nullptr);
             apActor->hDialogueItemTarget.iBits = pPlayer_2->GetHandle().iBits;
             if (pgreeting || QGreetingFlag(self)) {
                 TESTopic* ptopic = nullptr;
                 if (pgreeting) {
                     ptopic = pgreeting->pParentTopic;
                 }
-                AIProcess_ProcessGreet_Actor_TESTopic_TESTopicInfo_bool_bool_bool_bool(pprocess, apActor, ptopic, pgreeting, false, false, true, false);
+                AIProcess_ProcessGreet_TESTopic(pprocess, apActor, ptopic, pgreeting, false, false, true, false);
             }
         }
     }

@@ -122,8 +122,8 @@ namespace {
 bool BSTScatterTableKernel_SetAt_BGSAddonNode(void* pMap, ScatterTableEntry* pTable, unsigned int uiHash,
                    BGSAddonNodeSoundHandleExtra* const& arKey, AddonSoundEntryPointer& arValue,
                    NoOpPreviousValueFunctor& arFunctor);
-void BSTScatterTableBase_Rehash_BGSAddonNode(void* pMap);
-void PlayAddonLoopingSound_BSSoundHandle_BGSSoundDescriptorForm_float_NiAVObject(BSSoundHandle& arHandle, const BGSSoundDescriptorForm& arSound, float fDistance, NiAVObject& arRoot);
+void BSTScatterTableBase_Rehash_BGSAddonNodeSoundHandleExtra(void* pMap);
+void PlayAddonLoopingSound(BSSoundHandle& arHandle, const BGSSoundDescriptorForm& arSound, float fDistance, NiAVObject& arRoot);
 
 inline unsigned int GetAddonHash(BGSAddonNodeSoundHandleExtra* pKey)
 {
@@ -194,7 +194,7 @@ void InitAddonLoopingSound(BGSAddonNodeSoundHandleExtra& arNodeExtra, NiAVObject
 
             NoOpPreviousValueFunctor functor;
             while (!BSTScatterTableKernel_SetAt_BGSAddonNode(&AddonLoopingSoundMap_at_8, AddonLoopingSoundMap_pTable, uiHash, &arNodeExtra, newEntry, functor))
-                BSTScatterTableBase_Rehash_BGSAddonNode(&AddonLoopingSoundMap_at_8);
+                BSTScatterTableBase_Rehash_BGSAddonNodeSoundHandleExtra(&AddonLoopingSoundMap_at_8);
 
             if (pNew != 0 && _InterlockedDecrement(&pNew->uiRefCount) == 0) {
                 NiAVObject* pRoot = pNew->spRoot;
@@ -207,7 +207,7 @@ void InitAddonLoopingSound(BGSAddonNodeSoundHandleExtra& arNodeExtra, NiAVObject
         }
 
         if (withinRange)
-            PlayAddonLoopingSound_BSSoundHandle_BGSSoundDescriptorForm_float_NiAVObject(pExtra->SoundHandle, arSound, sqrtf(listenerDistanceSq), arRoot);
+            PlayAddonLoopingSound(pExtra->SoundHandle, arSound, sqrtf(listenerDistanceSq), arRoot);
     }
 
     AddonLoopLock.Unlock();

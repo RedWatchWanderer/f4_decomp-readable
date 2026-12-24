@@ -24,7 +24,7 @@ public:
 // src: PDB, monitor stream thread-local instance.
 extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
 // src: Reasoned from the end command in the monitor stream.
-extern const char string_92[];
+extern const char str_Et[];
 
 // src: RTTI and constraint set constructor, with a reasoned name for the type field.
 class hclConstraintSet : public hkReferencedObject
@@ -136,7 +136,7 @@ void hclBendStiffnessConstraintSetMx::_solveSinglesRestPoseConfig(hkVector4f* __
     {
         hkMonitorStream::TimerCommand* timer =
             reinterpret_cast<hkMonitorStream::TimerCommand*>(stream->m_end);
-        timer->m_command = string_92;
+        timer->m_command = str_Et;
         timer->m_time0 = static_cast<hkUint32>(__rdtsc());
         stream->m_end = reinterpret_cast<char*>(timer + 1);
     }

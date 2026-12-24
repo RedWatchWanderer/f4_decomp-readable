@@ -73,7 +73,7 @@ extern "C" float bnet_RetrieveExternalAccountJob_GetProgress(void* self)
 // @f4 0x142662620
 namespace ns_bnet_RetrieveExternalAccountJob_OnError {
 extern "C" bool bnet_Job_SetIfNoError(void* self);
-extern "C" void bnet_Callback_SetStatus_19(void* self, void* arg);
+extern "C" void bnet_Callback_SetStatus_UniquePtr_ExternalAccountInfo(void* self, void* arg);
 
 struct Cls {
     uint8_t unk00[0x188];
@@ -85,7 +85,7 @@ extern "C" void bnet_RetrieveExternalAccountJob_OnError(Cls* self, void* arg, vo
     if (bnet_Job_SetIfNoError(self)) {
         void* p = self->unk188;
         if (p != nullptr) {
-            bnet_Callback_SetStatus_19(p, arg3);
+            bnet_Callback_SetStatus_UniquePtr_ExternalAccountInfo(p, arg3);
         }
     }
 }
@@ -126,7 +126,7 @@ struct TaskOwner
 };
 
 bool bnet_Job_SetIfNoError(TaskOwner* owner, const TaskKey* key);
-void bnet_Callback_SetStatus_19(TaskState* state, const TaskOptions* options);
+void bnet_Callback_SetStatus_UniquePtr_ExternalAccountInfo(TaskState* state, const TaskOptions* options);
 
 void bnet_RetrieveExternalAccountJob_OnExternalAccountRetrieved(TaskOwner* owner, const void* reserved, TaskCallback* callback,
                    const TaskKey* key, const TaskOptions* options)
@@ -142,7 +142,7 @@ void bnet_RetrieveExternalAccountJob_OnExternalAccountRetrieved(TaskOwner* owner
         preparedState = owner->State();
     }
     if (preparedState)
-        bnet_Callback_SetStatus_19(preparedState, options);
+        bnet_Callback_SetStatus_UniquePtr_ExternalAccountInfo(preparedState, options);
     TaskState* state = owner->State();
     if (state)
     {

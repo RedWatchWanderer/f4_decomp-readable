@@ -3,6 +3,9 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <stdint.h>
+#include <xmmintrin.h>
+#include <emmintrin.h>
+#include <new>
 #include "BSTArray.h"
 
 // @f4 0x1428dd770
@@ -82,7 +85,7 @@ void BSDecalStructuredBufferManager_ReleaseBuffers(Object* object)
 namespace ns_BSDecalStructuredBufferManager_InvalidateBuffers {
 extern int BSGraphics_gRenderer;
 
-void BSGraphics_Renderer_DecRef_BSGraphics_StructuredBuffer(void* manager, void* handle);
+void BSGraphics_Renderer_DecRef_StructuredBuffer(void* manager, void* handle);
 
 struct HandleOwner {
     void* handles[2];
@@ -98,7 +101,7 @@ void BSDecalStructuredBufferManager_InvalidateBuffers(HandleOwner* owner)
         void* handle = *slot;
         if (handle != 0)
         {
-            BSGraphics_Renderer_DecRef_BSGraphics_StructuredBuffer(&BSGraphics_gRenderer, handle);
+            BSGraphics_Renderer_DecRef_StructuredBuffer(&BSGraphics_gRenderer, handle);
             *slot = 0;
         }
         ++slot;
@@ -108,7 +111,7 @@ void BSDecalStructuredBufferManager_InvalidateBuffers(HandleOwner* owner)
     void* extra = owner->extra;
     if (extra != 0)
     {
-        BSGraphics_Renderer_DecRef_BSGraphics_StructuredBuffer(&BSGraphics_gRenderer, extra);
+        BSGraphics_Renderer_DecRef_StructuredBuffer(&BSGraphics_gRenderer, extra);
         owner->extra = 0;
     }
 }
@@ -206,42 +209,53 @@ void BSDecalStructuredBufferManager_CheckBuffers(HandleOwner* buffer, uint32_t a
 }   // namespace ns_BSDecalStructuredBufferManager_CheckBuffers
 
 // @f4 0x1428dda30
-namespace ns_lambda_fce800ae_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BSDecalStructuredBufferManager_lambda_fce800ae_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_fce800ae_operator_call(unsigned int* apValue, void** appObject)
+bool BSDecalStructuredBufferManager_lambda_fce800ae_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_fce800ae_operator_call
+}   // namespace ns_BSDecalStructuredBufferManager_lambda_fce800ae_operator_call
 
 // @f4 0x1428ddac0
-namespace ns_lambda_8e37d6c1_operator_call {
+namespace ns_BSDecalStructuredBufferManager_lambda_8e37d6c1_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_8e37d6c1_operator_call(void*, void** handle)
+bool BSDecalStructuredBufferManager_lambda_8e37d6c1_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_8e37d6c1_operator_call
+}   // namespace ns_BSDecalStructuredBufferManager_lambda_8e37d6c1_operator_call
 
 // @f4 0x1428ddae0
-namespace ns_lambda_8e37d6c1_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSDecalStructuredBufferManager_lambda_8e37d6c1_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_8e37d6c1_helper_func_cdecl(void* apArg)
+bool BSDecalStructuredBufferManager_lambda_8e37d6c1_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_8e37d6c1_helper_func_cdecl
+}   // namespace ns_BSDecalStructuredBufferManager_lambda_8e37d6c1_helper_func_cdecl
+
+// @f4 0x142b502f0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSDecalStructuredBufferManager {
+void atexit_atonexit(void* object);
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSDecalStructuredBufferManager;
+
+void init_BSResource_StreamerTraits_MaxKeyValue_BSDecalStructuredBufferManager()
+{
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSDecalStructuredBufferManager);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSDecalStructuredBufferManager
 
 // @f4 0x142c0bc20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSDecalStructuredBufferManager {

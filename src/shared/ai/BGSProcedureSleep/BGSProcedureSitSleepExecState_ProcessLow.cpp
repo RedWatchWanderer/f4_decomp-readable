@@ -18,14 +18,14 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > TESObject
 
 extern float fAIMarkerDestinationRadius_uValue_str;   // fAIMarkerDestinationRadius
 // Thread-local memory context id at .tls + 0x9c0.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // Sets the thread's memory context for the scope and restores it on exit.  // src: reasoned
 struct MemoryContextScope
 {
     int iSavedContext;
-    explicit MemoryContextScope(int aiContext) : iSavedContext(etMemContextS_2) { etMemContextS_2 = aiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = iSavedContext; }
+    explicit MemoryContextScope(int aiContext) : iSavedContext(etMemContextS) { etMemContextS = aiContext; }
+    ~MemoryContextScope() { etMemContextS = iSavedContext; }
 };
 
 template <class T>
@@ -296,9 +296,9 @@ bool Actor_DoesFly(const Actor* apActor);   // Actor::DoesFly
 bool Actor_SetFlyState(Actor* apActor, FLY_STATE aeState);   // Actor::SetFlyState
 bool Actor_IsPathing(const Actor* apActor);   // Actor::IsPathing
 void Actor_GetCurrentPathingRequest(const Actor* apActor, BSPathingRequestPtr& arRequest);   // Actor::GetCurrentPathingRequest
-void Actor_BuildRequest_Actor_2(Actor* apActor, const BSPathingRequestPtr& arRequest, const NiPoint3& arLocation, TESObjectCELL* apCell,
+void Actor_BuildRequest_TESObjectCELL(Actor* apActor, const BSPathingRequestPtr& arRequest, const NiPoint3& arLocation, TESObjectCELL* apCell,
                    TESWorldSpace* apWorldSpace, float afRadius, BSPathingAvoidNodeArray* apAvoidNodes, bool abFlag);   // Actor::BuildRequest
-bool Actor_SetPathfindingGoal_Actor(Actor* apActor, const BSPathingRequestPtr& arRequest);   // Actor::SetPathfindingGoal
+bool Actor_SetPathfindingGoal_BSTSmartPointer(Actor* apActor, const BSPathingRequestPtr& arRequest);   // Actor::SetPathfindingGoal
 BGSKeyword* PowerArmor_GetFurnitureKeyword();   // PowerArmor::GetFurnitureKeyword
 
 namespace PowerArmor
@@ -413,10 +413,10 @@ void BGSProcedureSitSleepExecState::ProcessLow(BGSProcessContext& arContext)
                             spPathRequest = new PathingRequest;
                         }
                         TESObjectCELL* pParentCell = spfurniture->pParentCell;
-                        Actor_BuildRequest_Actor_2(&rProcessingActor, spPathRequest, spfurniture->data.Location, pParentCell, TESObjectREFR_GetWorldSpace(spfurniture), fAIMarkerDestinationRadius_uValue_str, nullptr, false);
+                        Actor_BuildRequest_TESObjectCELL(&rProcessingActor, spPathRequest, spfurniture->data.Location, pParentCell, TESObjectREFR_GetWorldSpace(spfurniture), fAIMarkerDestinationRadius_uValue_str, nullptr, false);
                         spPathRequest->Goal.Location.SetClientData(1, 2);
                         spPathRequest->SearchParameters.uiFlags &= ~1;
-                        Actor_SetPathfindingGoal_Actor(&rProcessingActor, spPathRequest);
+                        Actor_SetPathfindingGoal_BSTSmartPointer(&rProcessingActor, spPathRequest);
                     }
                     else
                     {

@@ -3,99 +3,14 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x142bfb430
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptBasicEventHandler {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
-// The handle table: 0x200000 entries ending at 0x1458cd038.
-extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
-
-// At exit: release every entry of the handle table, last to first.
-void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptBasicEventHandler()
-{
-    int32_t i = 0x200000 - 1;
-    HandleEntry* entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + 0x200000;
-    for (; i >= 0; --i)
-    {
-        --entry;
-        HandleRefObject* object = entry->object;
-        if (object != NULL && (_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
-        {
-            object->DeleteThis();
-        }
-    }
-}
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptBasicEventHandler
-
-// @f4 0x142bfb4e0
-namespace ns_atexit_PickPocketFailedEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char PickPocketFailedEventC;
-void BSFixedString_dtor(void *object);
-
-void atexit_PickPocketFailedEventC() { BSFixedString_dtor(&PickPocketFailedEventC); }
-}   // namespace ns_atexit_PickPocketFailedEventC
-
-// @f4 0x142bfb4f0
-namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptBasicEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sBaseObjectNameC_BGSGameScriptBasicEventHandler;
-void BSFixedString_dtor(void *object);
-
-void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptBasicEventHandler() { BSFixedString_dtor(&sBaseObjectNameC_BGSGameScriptBasicEventHandler); }
-}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptBasicEventHandler
-
-// @f4 0x142bfb500
-namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBasicEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sEmptyStateNameC_BGSGameScriptBasicEventHandler;
-void BSFixedString_dtor(void *object);
-
-void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBasicEventHandler() { BSFixedString_dtor(&sEmptyStateNameC_BGSGameScriptBasicEventHandler); }
-}   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBasicEventHandler
-
-// @f4 0x142bfb510
-namespace ns_atexit_sOnActivateEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sOnActivateEventC;
-void BSFixedString_dtor(void *object);
-
-void atexit_sOnActivateEventC() { BSFixedString_dtor(&sOnActivateEventC); }
-}   // namespace ns_atexit_sOnActivateEventC
-
-// @f4 0x142bfb520
-namespace ns_atexit_sOnAliasInitEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sOnAliasInitEventC_BGSGameScriptBasicEventHandler;
-void BSFixedString_dtor(void *object);
-
-void atexit_sOnAliasInitEventC() { BSFixedString_dtor(&sOnAliasInitEventC_BGSGameScriptBasicEventHandler); }
-}   // namespace ns_atexit_sOnAliasInitEventC
-
 // @f4 0x142bfb530
 namespace ns_atexit_sOnAliasResetEventC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char sOnAliasResetEventC_BGSGameScriptBasicEventHandler;
+extern char sOnAliasResetEventC;
 void BSFixedString_dtor(void *object);
 
-void atexit_sOnAliasResetEventC() { BSFixedString_dtor(&sOnAliasResetEventC_BGSGameScriptBasicEventHandler); }
+void atexit_sOnAliasResetEventC() { BSFixedString_dtor(&sOnAliasResetEventC); }
 }   // namespace ns_atexit_sOnAliasResetEventC
 
 // @f4 0x142bfb540
@@ -272,20 +187,20 @@ void atexit_sOnDyingEventC() { BSFixedString_dtor(&sOnDyingEventC); }
 namespace ns_atexit_sOnEffectFinishEventNameC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char sOnEffectFinishEventNameC_BGSGameScriptBasicEventHandler;
+extern char sOnEffectFinishEventNameC;
 void BSFixedString_dtor(void *object);
 
-void atexit_sOnEffectFinishEventNameC() { BSFixedString_dtor(&sOnEffectFinishEventNameC_BGSGameScriptBasicEventHandler); }
+void atexit_sOnEffectFinishEventNameC() { BSFixedString_dtor(&sOnEffectFinishEventNameC); }
 }   // namespace ns_atexit_sOnEffectFinishEventNameC
 
 // @f4 0x142bfb660
 namespace ns_atexit_sOnEffectStartEventNameC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char sOnEffectStartEventNameC_BGSGameScriptBasicEventHandler;
+extern char sOnEffectStartEventNameC;
 void BSFixedString_dtor(void *object);
 
-void atexit_sOnEffectStartEventNameC() { BSFixedString_dtor(&sOnEffectStartEventNameC_BGSGameScriptBasicEventHandler); }
+void atexit_sOnEffectStartEventNameC() { BSFixedString_dtor(&sOnEffectStartEventNameC); }
 }   // namespace ns_atexit_sOnEffectStartEventNameC
 
 // @f4 0x142bfb670
@@ -702,20 +617,20 @@ void atexit_sOnTranslationFailedEventC() { BSFixedString_dtor(&sOnTranslationFai
 namespace ns_atexit_sOnTrapHitStartEventC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char sOnTrapHitStartEventC_BGSGameScriptBasicEventHandler;
+extern char sOnTrapHitStartEventC;
 void BSFixedString_dtor(void *object);
 
-void atexit_sOnTrapHitStartEventC() { BSFixedString_dtor(&sOnTrapHitStartEventC_BGSGameScriptBasicEventHandler); }
+void atexit_sOnTrapHitStartEventC() { BSFixedString_dtor(&sOnTrapHitStartEventC); }
 }   // namespace ns_atexit_sOnTrapHitStartEventC
 
 // @f4 0x142bfb910
 namespace ns_atexit_sOnTrapHitStopEventC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char sOnTrapHitStopEventC_BGSGameScriptBasicEventHandler;
+extern char sOnTrapHitStopEventC;
 void BSFixedString_dtor(void *object);
 
-void atexit_sOnTrapHitStopEventC() { BSFixedString_dtor(&sOnTrapHitStopEventC_BGSGameScriptBasicEventHandler); }
+void atexit_sOnTrapHitStopEventC() { BSFixedString_dtor(&sOnTrapHitStopEventC); }
 }   // namespace ns_atexit_sOnTrapHitStopEventC
 
 // @f4 0x142bfb920

@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include <new>
 
 // @f4 0x1418b1e20
 namespace ns_hkbBehaviorLinkingUtils_allocateBehaviorDataAndStringData {
@@ -635,7 +636,7 @@ void hkbBehaviorLinkingUtils::unlinkBehavior(hkbBehaviorGraph &behavior) {
 }   // namespace ns_hkbBehaviorLinkingUtils_unlinkBehavior
 
 // @f4 0x1418b2eb0
-namespace ns_hkbBehaviorLinkingUtils_convertAnnotationsToTriggers_hkbBehaviorGraph_hkStringMap_int_hkContainerHeapAllocator {
+namespace ns_hkbBehaviorLinkingUtils_convertAnnotationsToTriggers_hkbBehaviorGraph {
 // Havok Behavior: converts the annotations of every clip generator in a behavior graph into clip triggers.
 
 // src: Havok (class name)
@@ -829,10 +830,10 @@ void hkbBehaviorLinkingUtils::convertAnnotationsToTriggers(
         }
     }
 }
-}   // namespace ns_hkbBehaviorLinkingUtils_convertAnnotationsToTriggers_hkbBehaviorGraph_hkStringMap_int_hkContainerHeapAllocator
+}   // namespace ns_hkbBehaviorLinkingUtils_convertAnnotationsToTriggers_hkbBehaviorGraph
 
 // @f4 0x1418b2fb0
-namespace ns_hkbBehaviorLinkingUtils_convertAnnotationsToTriggers_hkbBehaviorLinkingUtils_2 {
+namespace ns_hkbBehaviorLinkingUtils_convertAnnotationsToTriggers_hkbAnimationBindingWithTriggers {
 class hkbEventPayload : public hkReferencedObject {
 public:
   hkbEventPayload() {}
@@ -910,13 +911,13 @@ public:
   hkArray<Trigger> m_triggers;
 };
 
-extern unsigned __int64 hkCachedHashMap_getWithDefault_hkStringMap(void *self, unsigned __int64 key, unsigned __int64 def) throw();
+extern unsigned __int64 hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void *self, unsigned __int64 key, unsigned __int64 def) throw();
 
 template <class V, class A>
 class hkStringMap {
 public:
   __forceinline V getWithDefault(const char *key, V def) const throw() {
-    return (V)hkCachedHashMap_getWithDefault_hkStringMap((void *)this, (unsigned __int64)key, (unsigned __int64)def);
+    return (V)hkCachedHashMap_getWithDefault_hkContainerHeapAllocator((void *)this, (unsigned __int64)key, (unsigned __int64)def);
   }
 };
 
@@ -988,7 +989,7 @@ void hkbBehaviorLinkingUtils::convertAnnotationsToTriggers(hkbAnimationBindingWi
     }
   }
 }
-}   // namespace ns_hkbBehaviorLinkingUtils_convertAnnotationsToTriggers_hkbBehaviorLinkingUtils_2
+}   // namespace ns_hkbBehaviorLinkingUtils_convertAnnotationsToTriggers_hkbAnimationBindingWithTriggers
 
 // @f4 0x1418b35a0
 namespace ns_hkbBehaviorLinkingUtils_linkClipBindings {
@@ -1236,10 +1237,10 @@ struct hkbNodeInfo {
     hkArray<hkbNodeChildInfo> m_activeChildren;
 };
 
-extern void hkStringPtr_ctor_void(void *self) throw();
+extern void hkStringPtr_ctor(void *self) throw();
 extern void hkStringPtr_dtor(void *self) throw();
 struct ErrorString {
-    __forceinline ErrorString() throw() { hkStringPtr_ctor_void(this); }
+    __forceinline ErrorString() throw() { hkStringPtr_ctor(this); }
     __forceinline ~ErrorString() throw() { hkStringPtr_dtor(this); }
     char m_data[8];
 };
@@ -1605,3 +1606,199 @@ template <class T> struct Owner {
 // src: PC_PDB_2019 0x1418b5f80
 template struct Owner<hkbBehaviorGraphStringData>;
 }   // namespace ns_hkbBehaviorGraphStringData_dtor
+
+// @f4 0x1418b6550
+namespace ns_hkArrayBase_hkbBehaviorLinkingUtils_BundleBindingInfo_expandOne {
+typedef unsigned short hkUint16;
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+};
+
+class hkArrayUtil
+{
+public:
+    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
+
+    // Default-constructs n elements (the non-POD path).
+    template<typename T>
+    static void construct(T* t, int n)
+    {
+        for (int i = 0; i < n; ++i)
+        {
+            new (t + i) T();
+        }
+    }
+};
+
+template<typename T>
+class hkArrayBase
+{
+public:
+    enum { CAPACITY_MASK = 0x3FFFFFFF };
+
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+
+    // Appends one default-constructed element and returns it.
+    // src: PC_PDB_2019 0x1418b6550
+    T& _expandOne(hkMemoryAllocator& alloc)
+    {
+        if (m_size == getCapacity())
+        {
+            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
+        }
+        hkArrayUtil::construct(m_data + m_size, 1);
+        return m_data[m_size++];
+    }
+
+    T*  m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+struct hkStringMapOperations
+{
+};
+
+struct hkContainerHeapAllocator;
+
+template<typename OPS, typename Allocator>
+class hkCachedHashMap
+{
+public:
+    hkCachedHashMap(OPS ops = OPS());
+
+    void* m_elem;
+    int   m_numElems;
+    int   m_hashMod;
+    OPS   m_ops;
+};
+
+class hkbAssetBundle;
+
+class hkbBehaviorLinkingUtils
+{
+public:
+    struct BundleBindingInfo
+    {
+        hkbAssetBundle*                                                   m_bundle;
+        hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> m_nameMap;
+    };
+};
+
+template hkbBehaviorLinkingUtils::BundleBindingInfo& hkArrayBase<hkbBehaviorLinkingUtils::BundleBindingInfo>::_expandOne(hkMemoryAllocator& alloc);
+}   // namespace ns_hkArrayBase_hkbBehaviorLinkingUtils_BundleBindingInfo_expandOne
+
+// @f4 0x1418b6c20
+namespace ns_hkArray_expandOne_hkbBehaviorLinkingUtils {
+typedef unsigned short hkUint16;
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+};
+
+class hkArrayUtil
+{
+public:
+    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
+
+    // Default-constructs n elements (the non-POD path).
+    template<typename T>
+    static void construct(T* t, int n)
+    {
+        for (int i = 0; i < n; ++i)
+        {
+            new (t + i) T();
+        }
+    }
+};
+
+template<typename T>
+class hkArrayBase
+{
+public:
+    enum { CAPACITY_MASK = 0x3FFFFFFF };
+
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+
+    // Appends one default-constructed element and returns it.
+    // (Havok declares this HK_FORCE_INLINE.)
+    __forceinline T& _expandOne(hkMemoryAllocator& alloc)
+    {
+        if (m_size == getCapacity())
+        {
+            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
+        }
+        hkArrayUtil::construct(m_data + m_size, 1);
+        return m_data[m_size++];
+    }
+
+    T*  m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+struct hkStringMapOperations
+{
+};
+
+struct hkContainerHeapAllocator;
+
+template<typename OPS, typename Allocator>
+class hkCachedHashMap
+{
+public:
+    hkCachedHashMap(OPS ops = OPS());
+
+    void* m_elem;
+    int   m_numElems;
+    int   m_hashMod;
+    OPS   m_ops;
+};
+
+class hkbAssetBundle;
+
+class hkbBehaviorLinkingUtils
+{
+public:
+    struct BundleBindingInfo
+    {
+        hkbAssetBundle*                                                   m_bundle;
+        hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> m_nameMap;
+    };
+};
+
+struct hkContainerHeapAllocator
+{
+    struct Allocator : public hkMemoryAllocator
+    {
+    };
+
+    static hkMemoryAllocator& get(const void*);
+};
+
+// hkContainerHeapAllocator::s_alloc
+extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
+
+inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
+{
+    return hkContainerHeapAllocator_s_alloc;
+}
+
+template<typename T, typename Allocator>
+class hkArray : public hkArrayBase<T>
+{
+public:
+    // src: PC_PDB_2019 0x1418b6c20
+    T& expandOne()
+    {
+        return this->_expandOne(Allocator::get(this));
+    }
+};
+
+template hkbBehaviorLinkingUtils::BundleBindingInfo& hkArray<hkbBehaviorLinkingUtils::BundleBindingInfo, hkContainerHeapAllocator>::expandOne();
+}   // namespace ns_hkArray_expandOne_hkbBehaviorLinkingUtils

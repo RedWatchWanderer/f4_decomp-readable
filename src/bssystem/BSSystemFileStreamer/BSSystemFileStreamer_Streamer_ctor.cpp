@@ -36,7 +36,7 @@ public:BSTHashMap(void* sentinel):Base(sentinel){}
 #include "BSTArray.h"
 #include <windows.h>
 class BSFixedString;
-extern unsigned int BSTScatterTableKernel_deadbeef_360;
+extern unsigned int BSTScatterTableKernel_deadbeef_BSFixedString_uint;
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 void BSTArrayBase_ctor(BSTArrayBase*);
 template<class A>class ArrayAllocatorInit:public A{public:ArrayAllocatorInit(){BSTArrayHeapAllocator_ctor(this);}};
@@ -73,5 +73,5 @@ public:
  Streamer();
 };
 // src: PC_PDB_2019 0x141b4a180
-Streamer::Streamer():RegisteredPaths(&BSTScatterTableKernel_deadbeef_360),ControlEndPhase(true),ServicedFromCache(0),Misses(0),PinHits(0),PinMisses(0),uiUncacheRequestID(0),uiUncachedHandledID(0),pControlRequestQueue(0),pPhysicalRequestQueue(0),pCompletedPhysicalQueue(0),Entries(0),CacheTable(0),pAlloc(0),pAllocEnd(0),pTombstone(0),ppTombstoneSlot(&pTombstone),pOldestEntry(0),pOldestHot(0),pPageMemAddr(0),pPageMemAlloc(0),pPageMemEnd(0),pActiveControl(0),pPrioTree(0),pLowestPrio(0),pFileTree(0),uiCurrentID(0),ThreadEventTls(TlsAlloc()),HotEntryCount(0),bRun(false),bEnabled(false),bSignaledForWait(false){Control.pThis=this;PhysicalRead.pThis=this;}
+Streamer::Streamer():RegisteredPaths(&BSTScatterTableKernel_deadbeef_BSFixedString_uint),ControlEndPhase(true),ServicedFromCache(0),Misses(0),PinHits(0),PinMisses(0),uiUncacheRequestID(0),uiUncachedHandledID(0),pControlRequestQueue(0),pPhysicalRequestQueue(0),pCompletedPhysicalQueue(0),Entries(0),CacheTable(0),pAlloc(0),pAllocEnd(0),pTombstone(0),ppTombstoneSlot(&pTombstone),pOldestEntry(0),pOldestHot(0),pPageMemAddr(0),pPageMemAlloc(0),pPageMemEnd(0),pActiveControl(0),pPrioTree(0),pLowestPrio(0),pFileTree(0),uiCurrentID(0),ThreadEventTls(TlsAlloc()),HotEntryCount(0),bRun(false),bEnabled(false),bSignaledForWait(false){Control.pThis=this;PhysicalRead.pThis=this;}
 }

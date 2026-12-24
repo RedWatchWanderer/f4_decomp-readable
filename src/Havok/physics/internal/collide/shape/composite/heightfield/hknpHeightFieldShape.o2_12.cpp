@@ -1,189 +1,230 @@
 // Functions of Havok/physics/internal/collide/shape/composite/heightfield/hknpHeightFieldShape in the original source (src: PDB 1.10.155).
 #define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpHeightFieldShape
 #include "f4_common.h"
-#include "hkcdRay.h"
+#include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkcdRay.h"
+extern "C" {
+extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hknpHeightFieldShape[64];
+}
 
-// @f4 0x1414e6ac0
+// @f4 0x1414fce60
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hknpHeightFieldShape_castShapeImpl {
+namespace ns_QuadTreeWalker_0_0_getNextLeafExtendedRay {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define g_vectorfConstants g_vectorfConstants_2
 
-struct hknpCollisionQueryContext;
-struct hknpQueryFilterData;
-namespace hknpShapeType {
-enum Enum : int;
-}
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpHeightFieldShape
 
-class hknpShape : public hkReferencedObject {
-  public:
-    virtual hknpShapeType::Enum getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(const hkTransformf &, hkAabb &) const;
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits, m_dispatchType;
+
+struct hknpShapeCollector;
+namespace hknpShapeType { enum Enum : int; }
+class hknpShapeSignals;
+class hkcdVertex;
+struct hkcdGsk { struct Cache; };
+template<class T> class hkBlockStream { public: class Writer; };
+struct __declspec(align(16)) hknpShape : hkReferencedObject {
+    enum ScaleMode { Surface, Vertices };
+    unsigned short m_flags;
+    unsigned char m_numShapeKeyBits, m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void *m_properties;
-};
+    void* m_properties;
+    struct SdfQuery; struct SdfContactPoint; struct GetShapeKeysConfig;
+    virtual hknpShapeType::Enum getType(void) const;
+    virtual int calcSize(void) const;
+    virtual void calcAabb(hkTransformf const &,hkAabb &) const;
+    virtual hknpShapeSignals * getMutationSignals(void);
+    virtual int getNumberOfSupportVertices(void) const;
+    virtual hkcdVertex const * getSupportVertices(hkcdVertex *,int) const;
+    virtual void getSupportingVertex(hkVector4f const &,hkcdVertex *) const;
+    virtual void convertVertexIdsToVertices(unsigned char const *,int,hkcdVertex *) const;
+    virtual int getNumberOfFaces(void) const;
+    virtual void getFaceInfo(int,hkVector4f &,int &) const;
+    virtual int getFaceVertices(int,hkVector4f &,hkcdVertex * const) const;
+    virtual int getSupportingFace(hkVector4f const &,hkVector4f const &,hkcdGsk::Cache const *,bool,unsigned int,hkVector4f &,int &) const;
+    virtual float calcMinAngleBetweenFaces(void) const;
+    virtual void getSignedDistances(SdfQuery const &,SdfContactPoint *) const;
+    virtual int getSignedDistanceContacts(struct hknpCdBody const &,float,int,hkBlockStream<SdfContactPoint>::Writer &) const;
+    virtual struct hknpShapeKeyMask * createShapeKeyMask(void) const;
+    virtual int getShapeKeys(unsigned int *,int,unsigned int,GetShapeKeysConfig const &) const;
+    virtual int getLeafShapes(unsigned int const *,int,struct hknpShapeCollector *) const;
 
-struct hknpShapeCastQuery {
-    char m_filterData[0x20];
-    const hknpShape *m_shape;
-    hkcdRay m_ray;
-    hkPadSpu<float> m_accuracy, m_startTolerance, m_hitTolerance;
+    struct MassConfig;
+    struct BuildSurfaceGeometryConfig;
+    virtual void castRayImpl(class hknpCollisionQueryContext*, const class hknpRayCastQuery&, const class hknpQueryFilterData&, const class hknpShapeQueryInfo&, class hknpCollisionQueryCollector*) const;
+    virtual void queryPointImpl(hknpCollisionQueryContext*, const class hknpPointQuery&, const hknpQueryFilterData&, const hknpShapeQueryInfo&, hknpCollisionQueryCollector*) const;
+    virtual void queryAabbImpl(hknpCollisionQueryContext*, const class hknpAabbQuery&, const hknpShapeQueryInfo&, const hknpQueryFilterData&, const hknpShapeQueryInfo&, hkArray<unsigned>*, hkAabb*) const;
+    virtual void queryAabbImpl(hknpCollisionQueryContext*, const hknpAabbQuery&, const hknpShapeQueryInfo&, const hknpQueryFilterData&, const hknpShapeQueryInfo&, hknpCollisionQueryCollector*, hkAabb*) const;
+    virtual int selectLevelOfDetail(const class hknpSolverInfo&, const hknpCdBody&, int) const;
+    virtual void buildMassProperties(const MassConfig&, class hkDiagonalizedMassProperties&) const;
+    virtual hkResult buildSurfaceGeometry(const BuildSurfaceGeometryConfig&, class hkGeometry*) const;
+    virtual void checkConsistency() const;
 };
-
-struct hknpShapeQueryInfo {
-    const void *m_body;
-    const hknpShape *m_rootShape;
-    const hknpShape *m_parentShape;
-    hkUint32 m_shapeKey, m_numShapeKeyBits;
-    const hkTransformf *m_shapeToWorld;
-    const void *m_shapeKeyMask;
-    float m_shapeConvexRadius;
-    unsigned m_shapeIsScaled, m_shapeScaleMode;
-    hkVector4f m_shapeScale, m_shapeScaleOffset;
+class hknpCompositeShape : public hknpShape {
+    char m_edgeWeldingMap[40];
+    unsigned m_shapeTagCodecInfo;
 };
-
-class hknpCollisionQueryCollector {
-  public:
-    void *m_vtable;
-    int m_hints;
-    hkSimdFloat32 m_earlyOutThreshold;
-};
-
-class hknpHeightFieldShape : public hknpShape {
-  public:
-    char m_compositeData[0x60 - sizeof(hknpShape)];
+class hknpHeightFieldShapeCinfo;
+class hknpHeightFieldShape : public hknpCompositeShape {
+public:
+    hknpHeightFieldShape(const hknpHeightFieldShapeCinfo&);
     hkAabb m_aabb;
-    hkVector4f m_floatToIntScale;
-
-    static void castShapeImpl(hknpCollisionQueryContext *, const hknpShapeCastQuery &,
-                              const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &,
-                              const hknpShapeQueryInfo &, bool, hknpCollisionQueryCollector *,
-                              hknpCollisionQueryCollector *);
+    hkVector4f m_floatToIntScale, m_intToFloatScale;
+    int m_intSizeX, m_intSizeZ;
+    int m_numBitsX, m_numBitsZ;
+    char m_minMaxTree[48];
+    int m_minMaxTreeCoarseness;
+    hkBool m_includeShapeKeyInSdfContacts;
+    virtual void getQuadInfoAt(int x, int z, hkVector4f* heights, hkUint16* shapeTag, hkBool32* flip) const;
+    virtual void getMinMax(int level, int x, int z, hkVector4f* minY, hkVector4f* maxY) const;
 };
 
-static inline void scaledTransform(hkTransformf &result, const hkTransformf &base,
-                                   const hknpShapeQueryInfo &info) {
-    result.getColumn(0).setMul(info.m_shapeScale.getComponent<0>(), base.getColumn(0));
-    result.getColumn(1).setMul(info.m_shapeScale.getComponent<1>(), base.getColumn(1));
-    result.getColumn(2).setMul(info.m_shapeScale.getComponent<2>(), base.getColumn(2));
-    result.getColumn(3).setAdd(base.getColumn(3), info.m_shapeScaleOffset);
+namespace hknpHeightFieldShapeUtils {
+struct QuadTreeWalkerStackElement {
+  hkAabb m_aabb;
+  int m_level, m_x, m_z;
+  float m_minSquaredDist;
+};
+template<bool Descending>
+static __forceinline hkVector4fComparison compareByX(hkVector4f a, hkVector4f b) {
+  hkVector4f leftX, rightX;
+  leftX.setBroadcast<0>(a);
+  rightX.setBroadcast<0>(b);
+  if (Descending) return rightX.less(leftX);
+  return leftX.less(rightX);
+}
+static __forceinline void orderByX(hkVector4f &a, hkVector4f &b) {
+  hkVector4f left = a;
+  hkVector4f right = b;
+  hkVector4fComparison mask = compareByX<true>(right, left);
+  a.setSelect(mask, right, left);
+  b.setSelect(mask, left, right);
+}
+static __forceinline void sortByX(hkVector4f *values) {
+  hkVector4f left0 = values[0];
+  hkVector4f right0 = values[2];
+  hkVector4f x0, y0;
+  x0.setBroadcast<0>(left0);
+  y0.setBroadcast<0>(right0);
+  hkVector4fComparison cmp0 = x0.less(y0);
+  hkVector4f hi0;
+  hi0.setSelect(cmp0, right0, left0);
+  hkVector4f lo0;
+  lo0.setSelect(cmp0, left0, right0);
+  values[0] = hi0;
+  values[2] = lo0;
+  orderByX(values[1], values[3]);
+  orderByX(values[0], values[1]);
+  orderByX(values[2], values[3]);
+  orderByX(values[1], values[2]);
+}
+static __forceinline void descendQuadTreeWithExtendedRay(
+    QuadTreeWalkerStackElement *stack, int &stackSize, const hkAabb &aabb,
+    const hkVector4f &minY, const hkVector4f &maxY, int x, int z, int nextlevel,
+    const hkcdRay &ray, const hkVector4f &rayHalfExtent,
+    const hkSimdFloat32 &earlyOutHitFraction) {
+  --stackSize;
+  hkVector4f center;
+  center.setAdd(aabb.m_min, aabb.m_max);
+  center.mul(hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>());
+  hkVector4f fractions[4];
+  hkVector4fComparison mask[4];
+  mask[0].set(hkVector4ComparisonMask::MASK_NONE);
+  mask[1].set(hkVector4ComparisonMask::MASK_X);
+  mask[2].set(hkVector4ComparisonMask::MASK_XZ);
+  mask[3].set(hkVector4ComparisonMask::MASK_Z);
+  hkAabb subAabb[4];
+  for (int i = 0; i < 4; ++i) {
+    subAabb[i].m_min.setSelect(mask[i], center, aabb.m_min);
+    subAabb[i].m_max.setSelect(mask[i], aabb.m_max, center);
+    subAabb[i].m_min.setComponent<1>(minY.getComponent(i));
+    subAabb[i].m_max.setComponent<1>(maxY.getComponent(i));
+    hkVector4f nearPoint, farPoint, nearTime, farTime;
+    hkAabb expanded;
+    expanded.m_max.setAdd(rayHalfExtent, subAabb[i].m_max);
+    expanded.m_min.setSub(subAabb[i].m_min, rayHalfExtent);
+    expanded.m_min.sub(ray.m_origin);
+    expanded.m_max.sub(ray.m_origin);
+    nearPoint.setMul(ray.m_invDirection, expanded.m_min);
+    farPoint.setMul(ray.m_invDirection, expanded.m_max);
+    nearTime.setMin(nearPoint, farPoint);
+    farTime.setMax(nearPoint, farPoint);
+    hkSimdFloat32 entry, exit;
+    entry.setMax(nearTime.horizontalMax<3>(),
+                 hkSimdFloat32::getConstant<HK_QUADREAL_0>());
+    exit.setMin(farTime.horizontalMin<3>(), earlyOutHitFraction);
+    fractions[i].setAll(entry);
+    fractions[i].setInt24W(entry <= exit ? i : 8);
+  }
+  sortByX(fractions);
+  for (int i = 0; i < 4; ++i) {
+    int index = fractions[i].getInt16W();
+    if (index >= 4)
+      continue;
+    QuadTreeWalkerStackElement &newElement = stack[stackSize++];
+    newElement.m_level = nextlevel;
+    newElement.m_x = 2 * x + (((index + 1) >> 1) & 1);
+    newElement.m_z = 2 * z + ((index >> 1) & 1);
+    newElement.m_aabb = subAabb[index];
+  }
 }
 
-static __forceinline void setCastRay(hkcdRay &ray, hkVector4f &halfExtents, const hkAabb &bounds,
-                                     const hkVector4f &origin, const hkVector4f &direction,
-                                     const hkSimdFloat32 &fraction) {
-    hkVector4f dir;
-    dir.setXYZ_W(direction, fraction);
-    dir.zeroIfTrue(dir.equalZero());
-    hkVector4f &inverse = halfExtents;
-    inverse.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_MAX>(dir);
-    inverse.setInt24W(dir.greaterEqualZero().getMask<hkVector4ComparisonMask::MASK_XYZ>());
-    ray.m_direction = dir;
-    ray.m_origin = origin;
-    ray.m_invDirection = inverse;
-    bounds.getHalfExtents(halfExtents);
-}
+} // namespace hknpHeightFieldShapeUtils
 
-extern void
-hknpHeightFieldShape_castShape_0(struct hknpCollisionQueryContext *queryContext, struct hknpShapeCastQuery const *query,
-              struct hknpShapeQueryInfo const *queryShapeInfo, struct hkcdRay const &rayInTargetSpace,
-              class hkVector4f const &rayHalfExtentsInTargetSpace, struct hkcdRay const &ray,
-              class hkVector4f const &rayHalfExtents, class hknpHeightFieldShape const *targetShape,
-              struct hknpQueryFilterData const *targetShapeFilterData,
-              struct hknpShapeQueryInfo const *targetShapeInfo, class hkTransformf const &queryToTarget,
-              class hkTransformf const &targetToWorld, bool queryAndTargetSwapped,
-              class hknpCollisionQueryCollector *collector,
-              class hknpCollisionQueryCollector *startCollector);
-extern void
-hknpHeightFieldShape_castShape_1(struct hknpCollisionQueryContext *queryContext, struct hknpShapeCastQuery const *query,
-              struct hknpShapeQueryInfo const *queryShapeInfo, struct hkcdRay const &rayInTargetSpace,
-              class hkVector4f const &rayHalfExtentsInTargetSpace, struct hkcdRay const &ray,
-              class hkVector4f const &rayHalfExtents, class hknpHeightFieldShape const *targetShape,
-              struct hknpQueryFilterData const *targetShapeFilterData,
-              struct hknpShapeQueryInfo const *targetShapeInfo, class hkTransformf const &queryToTarget,
-              class hkTransformf const &targetToWorld, bool queryAndTargetSwapped,
-              class hknpCollisionQueryCollector *collector,
-              class hknpCollisionQueryCollector *startCollector);
+using hknpHeightFieldShapeUtils::QuadTreeWalkerStackElement;
+struct QuadTreeWalker {
+    QuadTreeWalkerStackElement m_stack[48];
+    int m_stackSize;
+    const hknpHeightFieldShape* m_shape;
+    struct QuadInfo {
+        hkVector4f m_heights;
+        hkUint16 m_shapeTag;
+        hkBool32 m_flip;
+    } m_quad;
+    struct QuadCollector {
+        const hknpHeightFieldShape* shape;
+        QuadInfo quad;
+        inline const QuadInfo& get(int x, int z) {
+            shape->getQuadInfoAt(x, z, &quad.m_heights, &quad.m_shapeTag, &quad.m_flip);
+            return quad;
+        }
+    } m_collector;
+};
 
-// src: PC_PDB_2019 0x1414e6ac0
-void hknpHeightFieldShape::castShapeImpl(
-    hknpCollisionQueryContext *queryContext, const hknpShapeCastQuery &query,
-    const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
-    const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
-    bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector,
-    hknpCollisionQueryCollector *startCollector) {
-    const hknpHeightFieldShape *heightField = static_cast<const hknpHeightFieldShape *>(targetShape);
-    hkcdRay rayInTargetSpace;
-    hkVector4f rayHalfExtentsInTargetSpace;
-    hkTransformf queryToTarget;
-    queryToTarget._setMulInverseMul(*targetShapeInfo.m_shapeToWorld, *queryShapeInfo.m_shapeToWorld);
-    hkSimdFloat32 aabbExpansion;
-    aabbExpansion.setMax(hkSimdFloat32::getConstant<HK_QUADREAL_0>(),
-                         hkSimdFloat32::fromFloat(query.m_startTolerance));
-    hkAabb intAabb;
-    {
-        hkTransformf queryToTargetWithScale;
-        scaledTransform(queryToTargetWithScale, queryToTarget, queryShapeInfo);
-        hkAabb localQueryAabb;
-        query.m_shape->calcAabb(queryToTargetWithScale, localQueryAabb);
-        localQueryAabb.expandBy(aabbExpansion);
-        intAabb.m_min.setMul(localQueryAabb.m_min, heightField->m_floatToIntScale);
-        intAabb.m_max.setMul(localQueryAabb.m_max, heightField->m_floatToIntScale);
+QuadTreeWalkerStackElement* QuadTreeWalker_0_0_getNextLeafExtendedRay(QuadTreeWalker& walker, const hkcdRay& ray, const hkVector4f& rayHalfExtent, const hkSimdFloat32& earlyOutHitFraction) {
+    while (walker.m_stackSize > 0) {
+        const QuadTreeWalkerStackElement& node = (walker.m_stack + walker.m_stackSize)[-1];
+        if (!node.m_level) {
+            if (node.m_x < walker.m_shape->m_intSizeX && node.m_z < walker.m_shape->m_intSizeZ) {
+                const QuadTreeWalkerStackElement& leaf = (walker.m_stack + walker.m_stackSize)[-1];
+                const QuadTreeWalker::QuadInfo& quad = walker.m_collector.get(leaf.m_x, leaf.m_z);
+                const hkUint16 shapeTag = quad.m_shapeTag;
+                --walker.m_stackSize;
+                walker.m_quad.m_heights = quad.m_heights;
+                walker.m_quad.m_shapeTag = shapeTag;
+                walker.m_quad.m_flip = quad.m_flip;
+                return &walker.m_stack[walker.m_stackSize];
+            }
+            --walker.m_stackSize;
+        } else {
+            hkVector4f maxY, minY;
+            minY.setBroadcast<1>(walker.m_stack[walker.m_stackSize - 1].m_aabb.m_min);
+            maxY.setBroadcast<1>(walker.m_stack[walker.m_stackSize - 1].m_aabb.m_max);
+            if (walker.m_stack[static_cast<ptrdiff_t>(walker.m_stackSize) - 1].m_level - 1 >= walker.m_shape->m_minMaxTreeCoarseness)
+                walker.m_shape->getMinMax(walker.m_stack[static_cast<ptrdiff_t>(walker.m_stackSize) - 1].m_level - 1, node.m_x, node.m_z, &minY, &maxY);
+            const QuadTreeWalkerStackElement& parent = (walker.m_stack + walker.m_stackSize)[-1];
+            hknpHeightFieldShapeUtils::descendQuadTreeWithExtendedRay(
+                walker.m_stack, walker.m_stackSize, walker.m_stack[walker.m_stackSize - 1].m_aabb, minY, maxY,
+                parent.m_x, parent.m_z, parent.m_level - 1, ray, rayHalfExtent, earlyOutHitFraction);
+        }
     }
-    hkVector4f origin, direction;
-    intAabb.getCenter(origin);
-    direction.setMul(query.m_ray.m_direction, heightField->m_floatToIntScale);
-    setCastRay(rayInTargetSpace, rayHalfExtentsInTargetSpace, intAabb, origin, direction,
-               collector->m_earlyOutThreshold);
-
-    hkVector4f gridOrigin = rayInTargetSpace.m_origin;
-    hkVector4f gridHalfExtents = rayHalfExtentsInTargetSpace;
-    hkVector4f gridDirection = rayInTargetSpace.m_direction;
-    if (!targetShapeInfo.m_shapeIsScaled) {
-        hknpHeightFieldShape_castShape_0(queryContext, &query, &queryShapeInfo, rayInTargetSpace,
-                      rayHalfExtentsInTargetSpace, rayInTargetSpace, rayHalfExtentsInTargetSpace,
-                      heightField, &targetShapeFilterData, &targetShapeInfo, queryToTarget,
-                      *targetShapeInfo.m_shapeToWorld, queryAndTargetSwapped, collector, startCollector);
-    } else {
-        hkVector4f invScale;
-        hkTransformf queryToWorldWithScale, targetToWorldWithScale;
-        scaledTransform(queryToWorldWithScale, *queryShapeInfo.m_shapeToWorld, queryShapeInfo);
-        scaledTransform(targetToWorldWithScale, *targetShapeInfo.m_shapeToWorld, targetShapeInfo);
-        hkVector4f queryAabbHalfExtentsWs;
-        hkcdRay rayInWorldSpace;
-        hkAabb queryAabbWs;
-        query.m_shape->calcAabb(queryToWorldWithScale, queryAabbWs);
-        queryAabbWs.expandBy(aabbExpansion);
-        hkVector4f rayStartWs, rayDirectionWs;
-        queryAabbWs.getCenter(rayStartWs);
-        rayDirectionWs._setRotatedDir(targetShapeInfo.m_shapeToWorld->getRotation(),
-                                      query.m_ray.m_direction);
-        setCastRay(rayInWorldSpace, queryAabbHalfExtentsWs, queryAabbWs, rayStartWs, rayDirectionWs,
-                   collector->m_earlyOutThreshold);
-
-        hkVector4f scale;
-        scale.m_quad = targetShapeInfo.m_shapeScale.m_quad;
-        gridOrigin.sub(targetShapeInfo.m_shapeScaleOffset);
-        invScale.setReciprocal<HK_ACC_23_BIT, HK_DIV_IGNORE>(scale);
-        rayInTargetSpace.m_direction.m_quad = _mm_mul_ps(invScale.m_quad, gridDirection.m_quad);
-        hkVector4f scaledOrigin = gridOrigin;
-        scaledOrigin.mul(invScale);
-        hkVector4f scaledHalfExtents = gridHalfExtents;
-        scaledHalfExtents.mul(invScale);
-        rayInTargetSpace.m_origin = scaledOrigin;
-        rayHalfExtentsInTargetSpace = scaledHalfExtents;
-        hknpHeightFieldShape_castShape_1(queryContext, &query, &queryShapeInfo, rayInTargetSpace,
-                      rayHalfExtentsInTargetSpace, rayInWorldSpace, queryAabbHalfExtentsWs, heightField,
-                      &targetShapeFilterData, &targetShapeInfo, queryToTarget, targetToWorldWithScale,
-                      queryAndTargetSwapped, collector, startCollector);
-    }
+    return 0;
 }
-}   // namespace ns_hknpHeightFieldShape_castShapeImpl
+}   // namespace ns_QuadTreeWalker_0_0_getNextLeafExtendedRay
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("g_vectorfConstants")

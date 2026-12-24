@@ -189,7 +189,7 @@ namespace BSGraphics
 extern "C"
 {
     void BSGraphics_Renderer_BuildVSStructuredBufferSRCommandBuffer(BSGraphics::Renderer* apRenderer, unsigned int auiSlot, BSGraphics::StructuredBuffer* apBuffer, BSGraphics::CommandBufferShaderResource* apOut);
-    void BSGraphics_Renderer_BuildVSBufferSRCommandBuffer_BSGraphicsRenderer(BSGraphics::Renderer* apRenderer, unsigned int auiSlot, BSGraphics::ByteBuffer* apBuffer, BSGraphics::CommandBufferShaderResource* apOut);
+    void BSGraphics_Renderer_BuildVSBufferSRCommandBuffer_ByteBuffer(BSGraphics::Renderer* apRenderer, unsigned int auiSlot, BSGraphics::ByteBuffer* apBuffer, BSGraphics::CommandBufferShaderResource* apOut);
 }
 
 // src: PDB 1.10.155
@@ -855,7 +855,7 @@ void* BSDFPrePassShader::CreateCommandBuffer(BSRenderPass* apCurrentPass)
         uiSRCount = 4;
         BSGraphics::gRenderer.BuildVSBufferSRCommandBuffer(4, pTriShape->pVB, &srbuf[0]);
         BSGraphics::gRenderer.BuildVSBufferSRCommandBuffer(6, pTriShape->pIB, &srbuf[1]);
-        BSGraphics_Renderer_BuildVSBufferSRCommandBuffer_BSGraphicsRenderer(&BSGraphics::gRenderer, 7, pMerged->pLookupTableBuffer, &srbuf[2]);
+        BSGraphics_Renderer_BuildVSBufferSRCommandBuffer_ByteBuffer(&BSGraphics::gRenderer, 7, pMerged->pLookupTableBuffer, &srbuf[2]);
         BSGraphics_Renderer_BuildVSStructuredBufferSRCommandBuffer(&BSGraphics::gRenderer, 8, pMerged->pShapeDataBuffer, &srbuf[3]);
 
         const unsigned int* pVSConsts = pMerged->pVertexShaderConstants;

@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include <stdint.h>
 
 // @f4 0x141a6b6b0
 namespace ns_finishLoadedObjecthkbBlenderGeneratorChild {
@@ -88,10 +89,51 @@ Object* hkbBlenderGeneratorChild_ctor(Object* apArg1)
 }   // namespace ns_hkbBlenderGeneratorChild_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141a6b730
-namespace ns_hkbBlenderGeneratorChild_operator_new_u_int64_void {
+namespace ns_hkbBlenderGeneratorChild_operator_new_hkbBlenderGeneratorChildReflection {
 // src: PC_PDB_2019 0x141a6b730  static void* hkbBlenderGeneratorChild::operator new(unsigned __int64, void* p)
-void* hkbBlenderGeneratorChild_operator_new_u_int64_void(unsigned __int64 size, void* p)
+void* hkbBlenderGeneratorChild_operator_new_hkbBlenderGeneratorChildReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbBlenderGeneratorChild_operator_new_u_int64_void
+}   // namespace ns_hkbBlenderGeneratorChild_operator_new_hkbBlenderGeneratorChildReflection
+
+// @f4 0x142ae8570
+namespace ns_init_hkbBlenderGeneratorChildClass {
+extern unsigned char hkbBlenderGeneratorChild_Default[];
+extern unsigned char hkbBlenderGeneratorChildClass_Members[];
+extern unsigned char hkbBlenderGeneratorChildClass[];
+extern unsigned char hkbBindableClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, uint32_t);
+
+void init_hkbBlenderGeneratorChildClass()
+{
+    hkClass_ctor(hkbBlenderGeneratorChildClass, "hkbBlenderGeneratorChild", hkbBindableClass, 80, 0, 0, 0, 0, hkbBlenderGeneratorChildClass_Members, 4, hkbBlenderGeneratorChild_Default, 0, 0, 2);
+}
+}   // namespace ns_init_hkbBlenderGeneratorChildClass
+
+// @f4 0x142ae85e0
+namespace ns_init_hkbBlenderGeneratorChildTypeInfo {
+extern const void* hkbBlenderGeneratorChildTypeInfo;
+extern const void* hkbBlenderGeneratorChildTypeInfo_m_scopedName;
+extern void (*hkbBlenderGeneratorChildTypeInfo_m_finishLoadedObjectFunction)();
+extern void (*hkbBlenderGeneratorChildTypeInfo_m_cleanupLoadedObjectFunction)();
+extern void* hkbBlenderGeneratorChildTypeInfo_m_vtable;
+extern unsigned __int64 hkbBlenderGeneratorChildTypeInfo_m_size;
+extern char str_hkbBlenderGeneratorChild[];
+extern char str_hkbBlenderGeneratorChild_2[];
+void* getVtablehkbBlenderGeneratorChild();
+void finishLoadedObjecthkbBlenderGeneratorChild();
+void cleanupLoadedObjecthkbBlenderGeneratorChild();
+
+void init_hkbBlenderGeneratorChildTypeInfo()
+{
+	void* pResult = getVtablehkbBlenderGeneratorChild();
+	hkbBlenderGeneratorChildTypeInfo = str_hkbBlenderGeneratorChild;
+	hkbBlenderGeneratorChildTypeInfo_m_scopedName = str_hkbBlenderGeneratorChild_2;
+	hkbBlenderGeneratorChildTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbBlenderGeneratorChild;
+	hkbBlenderGeneratorChildTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbBlenderGeneratorChild;
+	hkbBlenderGeneratorChildTypeInfo_m_vtable = pResult;
+	hkbBlenderGeneratorChildTypeInfo_m_size = 0x50;
+}
+}   // namespace ns_init_hkbBlenderGeneratorChildTypeInfo

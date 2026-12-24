@@ -1,6 +1,5 @@
 #include "f4_common.h"
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdPlanarGeometry
-#define setMul setMul
 #include "hkPlanarPrelude.h"
 
 // src: PC_PDB_2019 0x141f1ff10

@@ -6,7 +6,7 @@
 
 // @f4 0x141ef6000
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbTimerModifier_ctor_hkbTimerModifier {
+namespace ns_hkbTimerModifier_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -316,7 +316,7 @@ hkbTimerModifier::hkbTimerModifier(const hkbTimerModifier& mod) :
     hkbModifier(mod), m_alarmTimeSeconds(mod.m_alarmTimeSeconds), m_alarmEvent(mod.m_alarmEvent), m_secondsElapsed(0.0f)
 {
 }
-}   // namespace ns_hkbTimerModifier_ctor_hkbTimerModifier
+}   // namespace ns_hkbTimerModifier_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x141ef6260

@@ -82,7 +82,7 @@ bool IsEqual(NiColorInterpolator* interpolator, NiColorInterpolator* other)
 }   // namespace ns_NiColorInterpolator_IsEqual
 
 // @f4 0x141c1f0f0
-namespace ns_NiColorInterpolator_Update_float_NiObjectNET_NiColorA {
+namespace ns_NiColorInterpolator_Update_NiColorA {
 class NiColorA
 {
 public:
@@ -206,7 +206,7 @@ bool NiColorInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiCol
     m_fLastTime = fTime;
     return true;
 }
-}   // namespace ns_NiColorInterpolator_Update_float_NiObjectNET_NiColorA
+}   // namespace ns_NiColorInterpolator_Update_NiColorA
 
 // @f4 0x141c1f360
 namespace ns_NiColorInterpolator_GetChannelPosed {

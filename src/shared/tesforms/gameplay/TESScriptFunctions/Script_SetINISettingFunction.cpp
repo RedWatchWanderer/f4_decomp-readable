@@ -27,8 +27,8 @@ public:
 private:
   bool QCameraEquals(unsigned) const;
 };
-extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_54;
-extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_6;
+extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
+extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern SettingT<INIPrefSettingCollection> iDifficultySetting_G;
 extern SettingT<INISettingCollection> bStroud;
@@ -76,69 +76,69 @@ bool Script::SetINISettingFunction(const SCRIPT_PARAMETER *apParameters,
       setting->uValue.c = atoi(settingValue) != 0;
       SettingHandlerMap::SettingUpdated(*setting);
       if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("INISetting %s >> %i", settingName,
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("INISetting %s >> %i", settingName,
                                  setting->uValue.c != 0);
       break;
     case Setting::kInteger:
       setting->uValue.i = atoi(settingValue);
       SettingHandlerMap::SettingUpdated(*setting);
       if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("INISetting %s >> %i", settingName,
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("INISetting %s >> %i", settingName,
                                  setting->uValue.i);
       break;
     case Setting::kFloat:
       setting->uValue.f = static_cast<float>(atof(settingValue));
       SettingHandlerMap::SettingUpdated(*setting);
       if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("INISetting %s >> %.2f", settingName,
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("INISetting %s >> %.2f", settingName,
                                  setting->uValue.f);
       if (setting->pKey == BSSceneGraph_fDefaultWorldFOV.pKey ||
           setting->pKey == BSSceneGraph_fDefault1stPersonFOV.pKey) {
-        BSTSingletonSDMBase_pinstanceS_6->ResetFOVToDefaults();
-        if (BSTSingletonSDMBase_pinstanceS_6->InFirstPerson())
-          BSTSingletonSDMBase_pinstanceS_6->fov = BSSceneGraph_fDefault1stPersonFOV.uValue.f;
+        BSTSingletonSDMBase_pinstanceS_PlayerCamera->ResetFOVToDefaults();
+        if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->InFirstPerson())
+          BSTSingletonSDMBase_pinstanceS_PlayerCamera->fov = BSSceneGraph_fDefault1stPersonFOV.uValue.f;
         else
-          BSTSingletonSDMBase_pinstanceS_6->fov = BSSceneGraph_fDefaultWorldFOV.uValue.f;
+          BSTSingletonSDMBase_pinstanceS_PlayerCamera->fov = BSSceneGraph_fDefaultWorldFOV.uValue.f;
       }
       break;
     case Setting::kString:
       Setting_operator_assign_char(setting, settingValue);
       if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("INISetting %s >> '%s'", settingName,
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("INISetting %s >> '%s'", settingName,
                                  setting->uValue.str);
       break;
     case Setting::kRGB:
       setting->uValue.u = strtoul(settingValue, 0, 16) << 8;
       SettingHandlerMap::SettingUpdated(*setting);
       if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("INISetting %s >> %06x", settingName,
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("INISetting %s >> %06x", settingName,
                                  setting->uValue.u >> 8);
       break;
     case Setting::kRGBA:
       setting->uValue.u = strtoul(settingValue, 0, 16);
       SettingHandlerMap::SettingUpdated(*setting);
       if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("INISetting %s >> %08x", settingName,
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("INISetting %s >> %08x", settingName,
                                  setting->uValue.u);
       break;
     case Setting::kUnsigned: {
       int value = atoi(settingValue);
       if (value < 0)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("INISetting %s >> Invalid Value", settingName);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("INISetting %s >> Invalid Value", settingName);
       else {
         setting->uValue.u = value;
         SettingHandlerMap::SettingUpdated(*setting);
       }
       if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("INISetting %s >> %u", settingName,
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("INISetting %s >> %u", settingName,
                                  setting->uValue.u);
       break;
     }
     default:
-      BSTSingletonSDMBase_pinstanceS_54->PrintLine("INISetting %s >> UNKNOWN TYPE", settingName);
+      BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("INISetting %s >> UNKNOWN TYPE", settingName);
     }
   } else {
-    BSTSingletonSDMBase_pinstanceS_54->PrintLine("INISetting %s >> NOT FOUND", settingName);
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("INISetting %s >> NOT FOUND", settingName);
   }
   return true;
 }

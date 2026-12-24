@@ -100,13 +100,13 @@ namespace Scaleform
         }
 
         // The three constant byte patterns have no names in the shared map; they are read-only data of this unit.
-        extern const unsigned char GFxNaN_Bytes_GFx_ASUtils[8];
+        extern const unsigned char GFxNaN_Bytes[8];
         extern const unsigned char GFxPOSITIVE_INFINITY_Bytes[8];
         extern const unsigned char GFxNEGATIVE_INFINITY_Bytes[8];
 
         namespace NumberUtil
         {
-            static double NaN() { double v; memcpy(&v, GFxNaN_Bytes_GFx_ASUtils, sizeof(v)); return v; }
+            static double NaN() { double v; memcpy(&v, GFxNaN_Bytes, sizeof(v)); return v; }
             static double POSITIVE_INFINITY() { double v; memcpy(&v, GFxPOSITIVE_INFINITY_Bytes, sizeof(v)); return v; }
             static double NEGATIVE_INFINITY() { double v; memcpy(&v, GFxNEGATIVE_INFINITY_Bytes, sizeof(v)); return v; }
 

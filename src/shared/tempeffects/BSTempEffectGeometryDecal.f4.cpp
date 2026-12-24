@@ -8,7 +8,7 @@
 // @f4 0x140730ab0
 namespace ns_BSTempEffectGeometryDecal_dtor {
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void *apEntry);
-extern void BSResource_EntryQueue_Push_ModelLoader_5(void *self, void *apEntry);
+extern void BSResource_EntryQueue_Push_NiTexture(void *self, void *apEntry);
 
 template<class T> class NiPointer;
 class NiTexture;
@@ -22,7 +22,7 @@ namespace BSResource {
             ReleaseQueue buckets[64];
             volatile unsigned step;
             template<class T> void enqueue(T* entry, unsigned bucket) {
-                BSResource_EntryQueue_Push_ModelLoader_5(&buckets[bucket % 64], entry);
+                BSResource_EntryQueue_Push_NiTexture(&buckets[bucket % 64], entry);
             }
             template<class T> void release(T* entry) { enqueue(entry, step + 63); }
         };
@@ -39,11 +39,11 @@ namespace BSResource {
 typedef BSResource::EntryDB<BSTextureDB::DBTraits> TextureDB;
 typedef BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, TextureDB>::CArgs> TextureEntry;
 typedef BSResource::RHandleType<TextureEntry, TextureDB> TextureHandle;
-extern TextureDB* BSTSingletonSDMBase_pinstanceS_23;
+extern TextureDB* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 template<> inline TextureHandle::~RHandleType() {
     if (entry) {
-        TextureDB* db = BSTSingletonSDMBase_pinstanceS_23;
+        TextureDB* db = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
         TextureEntry* released = entry;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(released))
             db->releaseQueue.release(released);
@@ -115,11 +115,11 @@ public:
     unsigned short *pOldIndex;
     NiPointer<NiNode> spParent, spDecalParent;
 };
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
     unsigned previous;
-    MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 0x3b; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    MemoryContext() : previous(etMemContextS) { etMemContextS = 0x3b; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 class MemoryManager;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
@@ -210,11 +210,11 @@ public:
   NiPointer<NiNode> spParent, spDecalParent;
 };
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 0x3b; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  MemoryContext() : previous(etMemContextS) { etMemContextS = 0x3b; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 // src: PC_PDB_2019 0x140730c90
@@ -245,7 +245,7 @@ bool BSTempEffectGeometryDecal::SkinningCS() {
 namespace ns_BSTempEffectGeometryDecal_Attach {
 // src: PC_PDB_2019 0x140731fc0
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern uint64_t appTimer_uiLastTime;
 
 class NiUpdateData
@@ -371,7 +371,7 @@ public:
     void AddTempEffect(BSTempEffect* apEffect);
 };
 
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 class SkinnedDecalCSData;
 
@@ -398,8 +398,8 @@ public:
 
 struct MemoryContextScope
 {
-    MemoryContextScope(int32_t aiContext) : iPrevious(etMemContextS_2) { etMemContextS_2 = aiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = iPrevious; }
+    MemoryContextScope(int32_t aiContext) : iPrevious(etMemContextS) { etMemContextS = aiContext; }
+    ~MemoryContextScope() { etMemContextS = iPrevious; }
     int32_t iPrevious;
 };
 
@@ -434,7 +434,7 @@ void BSTempEffectGeometryDecal::Attach()
         NiUpdateData UpdateData;
         pDecalNode->Update(UpdateData);
         if (!bDecalLoaded)
-            BSTSingletonSDMBase_pinstanceS_15->AddTempEffect(this);
+            BSTSingletonSDMBase_pinstanceS_ProcessLists->AddTempEffect(this);
         spParent = 0;
     }
     else

@@ -5,29 +5,29 @@
 #include <string.h>
 
 // @f4 0x142204cc0
-namespace ns_Scaleform_Alg_LowerBound_GFx_DisplayList {
-extern void Scaleform_Alg_LowerBoundSliced_GFx_DisplayList(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
+namespace ns_Scaleform_Alg_LowerBound_DepthToIndexContainer {
+extern void Scaleform_Alg_LowerBoundSliced_DepthToIndexContainer(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void Scaleform_Alg_LowerBound_GFx_DisplayList(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void Scaleform_Alg_LowerBound_DepthToIndexContainer(int64_t argument1,uint64_t argument2,uint64_t argument3)
 {
-  Scaleform_Alg_LowerBoundSliced_GFx_DisplayList((uint64_t)(argument1), (uint64_t)(0), (uint64_t)(*(uint64_t *)(argument1 + 8)), (uint64_t)(argument2), (uint64_t)(argument3));
+  Scaleform_Alg_LowerBoundSliced_DepthToIndexContainer((uint64_t)(argument1), (uint64_t)(0), (uint64_t)(*(uint64_t *)(argument1 + 8)), (uint64_t)(argument2), (uint64_t)(argument3));
   return;
 }
-}   // namespace ns_Scaleform_Alg_LowerBound_GFx_DisplayList
+}   // namespace ns_Scaleform_Alg_LowerBound_DepthToIndexContainer
 
 // @f4 0x142204ce0
-namespace ns_Scaleform_Alg_LowerBound_GFx_DisplayList_2 {
-extern void Scaleform_Alg_LowerBoundSliced_GFx_DisplayList_2(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
+namespace ns_Scaleform_Alg_LowerBound_DisplayEntry {
+extern void Scaleform_Alg_LowerBoundSliced_DisplayEntry(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void Scaleform_Alg_LowerBound_GFx_DisplayList_2(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void Scaleform_Alg_LowerBound_DisplayEntry(int64_t argument1,uint64_t argument2,uint64_t argument3)
 {
-  Scaleform_Alg_LowerBoundSliced_GFx_DisplayList_2((uint64_t)(argument1), (uint64_t)(0), (uint64_t)(*(uint64_t *)(argument1 + 8)), (uint64_t)(argument2), (uint64_t)(argument3));
+  Scaleform_Alg_LowerBoundSliced_DisplayEntry((uint64_t)(argument1), (uint64_t)(0), (uint64_t)(*(uint64_t *)(argument1 + 8)), (uint64_t)(argument2), (uint64_t)(argument3));
   return;
 }
-}   // namespace ns_Scaleform_Alg_LowerBound_GFx_DisplayList_2
+}   // namespace ns_Scaleform_Alg_LowerBound_DisplayEntry
 
 // @f4 0x142204d00
-namespace ns_Scaleform_Alg_LowerBoundSliced_GFx_DisplayList {
+namespace ns_Scaleform_Alg_LowerBoundSliced_DepthToIndexContainer {
 struct Container
 {
     void** data;
@@ -35,7 +35,7 @@ struct Container
 
 typedef int (*Predicate)(void* element, uint32_t key);
 
-int64_t Scaleform_Alg_LowerBoundSliced_GFx_DisplayList(Container* container, int64_t low, int64_t high, uint32_t* key, Predicate predicate)
+int64_t Scaleform_Alg_LowerBoundSliced_DepthToIndexContainer(Container* container, int64_t low, int64_t high, uint32_t* key, Predicate predicate)
 {
     int64_t count = high - low;
     if (count > 0)
@@ -59,10 +59,10 @@ int64_t Scaleform_Alg_LowerBoundSliced_GFx_DisplayList(Container* container, int
     }
     return low;
 }
-}   // namespace ns_Scaleform_Alg_LowerBoundSliced_GFx_DisplayList
+}   // namespace ns_Scaleform_Alg_LowerBoundSliced_DepthToIndexContainer
 
 // @f4 0x142204da0
-namespace ns_Scaleform_Alg_LowerBoundSliced_GFx_DisplayList_2 {
+namespace ns_Scaleform_Alg_LowerBoundSliced_DisplayEntry {
 namespace Scaleform {
 
 typedef unsigned __int64 UPInt;
@@ -128,7 +128,7 @@ UPInt LowerBoundSliced(const Array& arr, UPInt start, UPInt end, const Value& va
 template UPInt LowerBoundSliced<ArrayLH<GFx::DisplayList::DisplayEntry, 2, ArrayDefaultPolicy>, int, int (*)(const GFx::DisplayList::DisplayEntry&, int)>(const ArrayLH<GFx::DisplayList::DisplayEntry, 2, ArrayDefaultPolicy>&, UPInt, UPInt, const int&, int (*)(const GFx::DisplayList::DisplayEntry&, int));
 
 } }
-}   // namespace ns_Scaleform_Alg_LowerBoundSliced_GFx_DisplayList_2
+}   // namespace ns_Scaleform_Alg_LowerBoundSliced_DisplayEntry
 
 // @f4 0x142204e50
 namespace ns_Scaleform_Alg_Swap_Scaleform_GFx_DisplayList_DisplayEntry {
@@ -242,7 +242,7 @@ Object* Scaleform_GFx_DisplayList_ctor(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_DisplayList_ctor
 
 // @f4 0x142205090
-namespace ns_Scaleform_ArrayBase_dtor_GFx_DisplayList {
+namespace ns_Scaleform_ArrayBase_dtor_DepthToIndexMapElem {
 struct Object;
 struct Object2;
 
@@ -270,25 +270,25 @@ struct Object2
 
 extern Object2* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayBase_dtor_GFx_DisplayList(Object* apArg1)
+void Scaleform_ArrayBase_dtor_DepthToIndexMapElem(Object* apArg1)
 {
     Scaleform_Memory_pGlobalHeap->vf12(apArg1->m0);
 }
-}   // namespace ns_Scaleform_ArrayBase_dtor_GFx_DisplayList
+}   // namespace ns_Scaleform_ArrayBase_dtor_DepthToIndexMapElem
 
 // @f4 0x1422050b0
-namespace ns_Scaleform_ArrayBase_dtor_GFx_DisplayList_2 {
-void Scaleform_ArrayDataBase_dtor_GFx_DisplayList_2();
+namespace ns_Scaleform_ArrayBase_dtor_DisplayEntry {
+void Scaleform_ArrayDataBase_dtor_DisplayEntry();
 
-void Scaleform_ArrayBase_dtor_GFx_DisplayList_2(void)
+void Scaleform_ArrayBase_dtor_DisplayEntry(void)
 {
-    Scaleform_ArrayDataBase_dtor_GFx_DisplayList_2();
+    Scaleform_ArrayDataBase_dtor_DisplayEntry();
     return;
 }
-}   // namespace ns_Scaleform_ArrayBase_dtor_GFx_DisplayList_2
+}   // namespace ns_Scaleform_ArrayBase_dtor_DisplayEntry
 
 // @f4 0x1422050c0
-namespace ns_Scaleform_ArrayData_dtor_GFx_DisplayList {
+namespace ns_Scaleform_ArrayData_dtor_DepthToIndexMapElem {
 struct Object;
 struct Object2;
 
@@ -316,25 +316,25 @@ struct Object2
 
 extern Object2* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayData_dtor_GFx_DisplayList(Object* apArg1)
+void Scaleform_ArrayData_dtor_DepthToIndexMapElem(Object* apArg1)
 {
     Scaleform_Memory_pGlobalHeap->vf12(apArg1->m0);
 }
-}   // namespace ns_Scaleform_ArrayData_dtor_GFx_DisplayList
+}   // namespace ns_Scaleform_ArrayData_dtor_DepthToIndexMapElem
 
 // @f4 0x1422050e0
-namespace ns_Scaleform_ArrayData_dtor_GFx_DisplayList_2 {
-void Scaleform_ArrayDataBase_dtor_GFx_DisplayList_2();
+namespace ns_Scaleform_ArrayData_dtor_DisplayEntry {
+void Scaleform_ArrayDataBase_dtor_DisplayEntry();
 
-void Scaleform_ArrayData_dtor_GFx_DisplayList_2(void)
+void Scaleform_ArrayData_dtor_DisplayEntry(void)
 {
-    Scaleform_ArrayDataBase_dtor_GFx_DisplayList_2();
+    Scaleform_ArrayDataBase_dtor_DisplayEntry();
     return;
 }
-}   // namespace ns_Scaleform_ArrayData_dtor_GFx_DisplayList_2
+}   // namespace ns_Scaleform_ArrayData_dtor_DisplayEntry
 
 // @f4 0x1422050f0
-namespace ns_Scaleform_ArrayDataBase_dtor_GFx_DisplayList {
+namespace ns_Scaleform_ArrayDataBase_dtor_DepthToIndexMapElem {
 struct Object;
 struct Object2;
 
@@ -362,14 +362,14 @@ struct Object2
 
 extern Object2* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayDataBase_dtor_GFx_DisplayList(Object* apArg1)
+void Scaleform_ArrayDataBase_dtor_DepthToIndexMapElem(Object* apArg1)
 {
     Scaleform_Memory_pGlobalHeap->vf12(apArg1->m0);
 }
-}   // namespace ns_Scaleform_ArrayDataBase_dtor_GFx_DisplayList
+}   // namespace ns_Scaleform_ArrayDataBase_dtor_DepthToIndexMapElem
 
 // @f4 0x142205110
-namespace ns_Scaleform_ArrayDataBase_dtor_GFx_DisplayList_2 {
+namespace ns_Scaleform_ArrayDataBase_dtor_DisplayEntry {
 // src: PC_PDB_2019 0x142205110
 class MemoryHeap {
 public:
@@ -382,7 +382,7 @@ namespace Scaleform { struct RefCountNTSImpl { void Release() const; }; }
 using Scaleform::RefCountNTSImpl;
 struct DisplayEntry { RefCountNTSImpl* ptr; void* b; };
 struct ArrayBase { DisplayEntry* Data; unsigned __int64 Size; };
-void Scaleform_ArrayDataBase_dtor_GFx_DisplayList_2(ArrayBase* self)
+void Scaleform_ArrayDataBase_dtor_DisplayEntry(ArrayBase* self)
 {
   unsigned __int64 n = self->Size;
   DisplayEntry* e = self->Data + (n - 1);
@@ -394,7 +394,7 @@ void Scaleform_ArrayDataBase_dtor_GFx_DisplayList_2(ArrayBase* self)
   }
   Scaleform_Memory_pGlobalHeap->Free(self->Data);
 }
-}   // namespace ns_Scaleform_ArrayDataBase_dtor_GFx_DisplayList_2
+}   // namespace ns_Scaleform_ArrayDataBase_dtor_DisplayEntry
 
 // @f4 0x1422051c0
 namespace ns_Scaleform_GFx_DisplayList_DisplayEntry_operator_assign {
@@ -440,7 +440,7 @@ struct Object
     void* m0; // +0x0
 };
 
-void operator_delete_void(void*);
+void operator_delete_BGSAIWorldLocation(void*);
 void Scaleform_RefCountNTSImpl_Release(void*, int);
 
 void* Scaleform_GFx_DisplayList_DisplayEntry_scalar_deleting_dtor(Object* apArg1, int apArg2)
@@ -451,14 +451,14 @@ void* Scaleform_GFx_DisplayList_DisplayEntry_scalar_deleting_dtor(Object* apArg1
     }
     if ((apArg2 & 1) != 0)
     {
-        operator_delete_void(apArg1);
+        operator_delete_BGSAIWorldLocation(apArg1);
     }
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_DisplayList_DisplayEntry_scalar_deleting_dtor
 
 // @f4 0x1422052a0
-namespace ns_Scaleform_GFx_DisplayList_AddDisplayObject_GFx_DisplayList {
+namespace ns_Scaleform_GFx_DisplayList_AddDisplayObject_CharPosInfo {
 // Adding a display object at a depth: whatever already sits at that depth is unloaded when asked, the object
 // takes its position, colour transform, matrix, ratio, clip depth, blend mode, filters and visibility from the
 // placement info, and is inserted into the list.
@@ -668,10 +668,10 @@ void DisplayList::AddDisplayObject(DisplayObjectBase* powner, const CharPosInfo&
 
 }
 }
-}   // namespace ns_Scaleform_GFx_DisplayList_AddDisplayObject_GFx_DisplayList
+}   // namespace ns_Scaleform_GFx_DisplayList_AddDisplayObject_CharPosInfo
 
 // @f4 0x1422053e0
-namespace ns_Scaleform_GFx_DisplayList_AddDisplayObject_GFx_DisplayList_2 {
+namespace ns_Scaleform_GFx_DisplayList_AddDisplayObject_uint64 {
 typedef void (*Callback1V)(uint64_t);
 extern void Scaleform_GFx_DisplayList_AddEntryAtIndex(void);
 
@@ -683,7 +683,7 @@ void Scaleform_GFx_DisplayList_AddDisplayObject(int64_t argument1,uint64_t argum
                      ((Callback1V)(*(uint64_t *)(*argument4 + 0x248)))((uint64_t)(argument4));
   return;
 }
-}   // namespace ns_Scaleform_GFx_DisplayList_AddDisplayObject_GFx_DisplayList_2
+}   // namespace ns_Scaleform_GFx_DisplayList_AddDisplayObject_uint64
 
 // @f4 0x142205410
 namespace ns_Scaleform_GFx_DisplayList_AddEntryAtIndex {
@@ -710,7 +710,7 @@ struct Object2
 };
 
 void Scaleform_RefCountNTSImpl_Release(void*);
-void Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_GFx_DisplayList_DisplayEntry(Object2*, void*, void*, Object*);
+void Scaleform_ArrayBase_InsertAt_DisplayList(Object2*, void*, void*, Object*);
 void Scaleform_GFx_DisplayList_InsertIntoRenderTree(void*, void*, void*);
 
 void Scaleform_GFx_DisplayList_AddEntryAtIndex(Object2* apArg1, void* apArg2, void* apArg3, Object* apArg4)
@@ -723,7 +723,7 @@ void Scaleform_GFx_DisplayList_AddEntryAtIndex(Object2* apArg1, void* apArg2, vo
         ++apArg4->m8;
     }
     ++apArg1->m28;
-    Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_GFx_DisplayList_DisplayEntry(apArg1, apArg3, &tmp, apArg4);
+    Scaleform_ArrayBase_InsertAt_DisplayList(apArg1, apArg3, &tmp, apArg4);
     Scaleform_GFx_DisplayList_InsertIntoRenderTree(apArg1, apArg2, apArg3);
     if ((apArg1->m2a & 2) != 0)
     {
@@ -931,7 +931,7 @@ struct Object5
 void* Scaleform_GFx_MovieImpl_AddMovieDefToKillList(void*, void*);
 void* Scaleform_RefCountNTSImpl_Release(void*);
 void* Scaleform_GFx_DisplayList_RemoveFromRenderTree(void*, Object*, int);
-void* Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_DisplayList(void*, void*, int);
+void* Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayList(void*, void*, int);
 void* memmove_2(void*, void*, unsigned __int64);
 
 // src: PC_PDB_2019 0x1422054c0
@@ -954,7 +954,7 @@ void DisplayList::Clear(Object* owner)
             value4->m0->m38 = 0;
             if ((unsigned __int64)this->m8 == 1)
             {
-                Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_DisplayList(this, this, 0);
+                Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayList(this, this, 0);
             }
             else
             {
@@ -969,7 +969,7 @@ void DisplayList::Clear(Object* owner)
         value12 = value4;
     }
     this->m20 = 0;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_DisplayList(this, this, 0);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayList(this, this, 0);
 }
 }
 }
@@ -1060,7 +1060,7 @@ bool Object3::Scaleform_GFx_ASString_Compare_CaseInsensitive_Resolved(Object* ap
 }   // namespace ns_Scaleform_GFx_ASString_Compare_CaseInsensitive_Resolved
 
 // @f4 0x142205760
-namespace ns_Scaleform_ConstructorMov_DestructArray_Scaleform_GFx_DisplayList_DisplayEntry_u_int64 {
+namespace ns_Scaleform_ConstructorMov_DestructArray_DisplayList {
 namespace Scaleform
 {
     typedef size_t UPInt;
@@ -1127,11 +1127,11 @@ namespace Scaleform
 
     template void ConstructorMov<GFx::DisplayList::DisplayEntry >::DestructArray(GFx::DisplayList::DisplayEntry* p, UPInt count);
 }
-}   // namespace ns_Scaleform_ConstructorMov_DestructArray_Scaleform_GFx_DisplayList_DisplayEntry_u_int64
+}   // namespace ns_Scaleform_ConstructorMov_DestructArray_DisplayList
 
 // @f4 0x1422057b0
-namespace ns_Scaleform_GFx_DisplayList_FindDisplayIndex_Scaleform_GFx_DisplayObjectBase {
-uint64_t Scaleform_GFx_DisplayList_FindDisplayIndex_Scaleform_GFx_DisplayObjectBase(uint64_t *argument1,int64_t argument2)
+namespace ns_Scaleform_GFx_DisplayList_FindDisplayIndex_DisplayObjectBase {
+uint64_t Scaleform_GFx_DisplayList_FindDisplayIndex_DisplayObjectBase(uint64_t *argument1,int64_t argument2)
 {
   uint64_t value1;
   int64_t *value2;
@@ -1149,7 +1149,7 @@ uint64_t Scaleform_GFx_DisplayList_FindDisplayIndex_Scaleform_GFx_DisplayObjectB
   }
   return 0xffffffffffffffff;
 }
-}   // namespace ns_Scaleform_GFx_DisplayList_FindDisplayIndex_Scaleform_GFx_DisplayObjectBase
+}   // namespace ns_Scaleform_GFx_DisplayList_FindDisplayIndex_DisplayObjectBase
 
 // @f4 0x1422057e0
 namespace ns_Scaleform_GFx_DisplayList_FindDisplayIndex_int {
@@ -1644,7 +1644,7 @@ DisplayObjectBase* DisplayList::GetDisplayObjectAtDepthAndUnmark(DisplayObjectBa
 }   // namespace ns_Scaleform_GFx_DisplayList_GetDisplayObjectAtDepthAndUnmark
 
 // @f4 0x1422064c0
-namespace ns_Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_GFx_DisplayList_DisplayEntry {
+namespace ns_Scaleform_ArrayBase_InsertAt_DisplayList {
 extern "C" void* memmove_2(void* dst, const void* src, size_t count);
 
 namespace Scaleform {
@@ -1746,7 +1746,7 @@ void Scaleform::ArrayBase<DisplayEntryArrayData>::InsertAt(
     if (dest)
         *dest = val;
 }
-}   // namespace ns_Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_GFx_DisplayList_DisplayEntry
+}   // namespace ns_Scaleform_ArrayBase_InsertAt_DisplayList
 
 // @f4 0x142206b80
 namespace ns_Scaleform_GFx_DisplayList_MoveDisplayObject {
@@ -2391,7 +2391,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_DisplayList_PropagateMouseEvent
 
 // @f4 0x142206e20
-namespace ns_Scaleform_ArrayData_PushBack_Scaleform_GFx_DisplayList_DepthToIndexMapElem {
+namespace ns_Scaleform_ArrayData_PushBack_DisplayList {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
 
@@ -2544,10 +2544,10 @@ void ArrayData<Scaleform::GFx::DisplayList::DepthToIndexMapElem, AllocatorLH<Sca
     AllocatorType::Construct(this->Data + this->Size - 1, val);
 }
 }
-}   // namespace ns_Scaleform_ArrayData_PushBack_Scaleform_GFx_DisplayList_DepthToIndexMapElem
+}   // namespace ns_Scaleform_ArrayData_PushBack_DisplayList
 
 // @f4 0x142206ea0
-namespace ns_Scaleform_ArrayBase_RemoveAt_GFx_DisplayList {
+namespace ns_Scaleform_ArrayBase_RemoveAt_DisplayList {
 void* memmove_2(void* destination, const void* source, unsigned __int64 size);   // CRT memmove
 
 namespace Scaleform {
@@ -2607,10 +2607,10 @@ void ArrayBase<Data>::RemoveAt(unsigned long long index)
 template class ArrayBase<DisplayEntryArrayData>;
 
 }
-}   // namespace ns_Scaleform_ArrayBase_RemoveAt_GFx_DisplayList
+}   // namespace ns_Scaleform_ArrayBase_RemoveAt_DisplayList
 
 // @f4 0x142206f20
-namespace ns_Scaleform_GFx_DisplayList_RemoveDisplayObject_Scaleform_GFx_DisplayObjectBase_int_Scaleform_GFx_ResourceId {
+namespace ns_Scaleform_GFx_DisplayList_RemoveDisplayObject_int {
 namespace Scaleform
 {
 // src: PC_PDB_2019 0x14210ecb0
@@ -2747,10 +2747,10 @@ void DisplayList::RemoveDisplayObject(DisplayObjectBase* owner, int depth, Resou
 
 } // namespace GFx
 } // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_DisplayList_RemoveDisplayObject_Scaleform_GFx_DisplayObjectBase_int_Scaleform_GFx_ResourceId
+}   // namespace ns_Scaleform_GFx_DisplayList_RemoveDisplayObject_int
 
 // @f4 0x142207000
-namespace ns_Scaleform_GFx_DisplayList_RemoveDisplayObject_GFx_DisplayList {
+namespace ns_Scaleform_GFx_DisplayList_RemoveDisplayObject {
 struct Object;
 struct Object2;
 
@@ -2770,7 +2770,7 @@ struct Object2
 
 void* Scaleform_GFx_DisplayList_UnloadDisplayObjectAtIndex(Object*, void*, __int64, void*);
 
-bool Scaleform_GFx_DisplayList_RemoveDisplayObject_GFx_DisplayList(Object* apArg1, void* apArg2, void* apArg3)
+bool Scaleform_GFx_DisplayList_RemoveDisplayObject(Object* apArg1, void* apArg2, void* apArg3)
 {
     void* value;
     void* value2;
@@ -2802,17 +2802,17 @@ bool Scaleform_GFx_DisplayList_RemoveDisplayObject_GFx_DisplayList(Object* apArg
     }
     return false;
 }
-}   // namespace ns_Scaleform_GFx_DisplayList_RemoveDisplayObject_GFx_DisplayList
+}   // namespace ns_Scaleform_GFx_DisplayList_RemoveDisplayObject
 
 // @f4 0x142207060
 namespace ns_Scaleform_GFx_DisplayList_RemoveEntryAtIndex {
-extern void Scaleform_ArrayBase_RemoveAt_GFx_DisplayList(uint64_t, uint64_t);
+extern void Scaleform_ArrayBase_RemoveAt_DisplayList(uint64_t, uint64_t);
 extern void Scaleform_GFx_DisplayList_RemoveFromRenderTree(void);
 
 void Scaleform_GFx_DisplayList_RemoveEntryAtIndex(int64_t argument1,uint64_t argument2,uint64_t argument3)
 {
   Scaleform_GFx_DisplayList_RemoveFromRenderTree();
-  Scaleform_ArrayBase_RemoveAt_GFx_DisplayList((uint64_t)(argument1), (uint64_t)(argument3));
+  Scaleform_ArrayBase_RemoveAt_DisplayList((uint64_t)(argument1), (uint64_t)(argument3));
   *(short *)(argument1 + 0x28) = *(short *)(argument1 + 0x28) + 1;
   *(uint64_t *)(argument1 + 0x20) = 0;
   if ((*(uint8_t *)(argument1 + 0x2a) & 2) != 0) {
@@ -3830,7 +3830,7 @@ void    DisplayList::ReplaceRenderTreeNode(DisplayObjectBase* owner, UPInt index
 }   // namespace ns_Scaleform_GFx_DisplayList_ReplaceRenderTreeNode
 
 // @f4 0x1422077d0
-namespace ns_Scaleform_ArrayDataBase_Reserve_GFx_DisplayList {
+namespace ns_Scaleform_ArrayDataBase_Reserve_DepthToIndexMapElem {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
 
@@ -3940,10 +3940,10 @@ void ArrayDataBase<Scaleform::GFx::DisplayList::DepthToIndexMapElem, AllocatorLH
     }
 }
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_GFx_DisplayList
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_DepthToIndexMapElem
 
 // @f4 0x142207870
-namespace ns_Scaleform_ArrayDataBase_Reserve_GFx_DisplayList_2 {
+namespace ns_Scaleform_ArrayDataBase_Reserve_DisplayEntry {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
 
@@ -4059,28 +4059,28 @@ void ArrayDataBase<Scaleform::GFx::DisplayList::DisplayEntry, AllocatorLH<Scalef
     }
 }
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_GFx_DisplayList_2
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_DisplayEntry
 
 // @f4 0x142207920
-namespace ns_Scaleform_ArrayData_Resize_GFx_DisplayList {
+namespace ns_Scaleform_ArrayData_Resize_DepthToIndexMapElem {
 struct Object {
     uint64_t* data;
     uint64_t count;
     uint64_t capacity;
 };
 
-void Scaleform_ArrayDataBase_Reserve_GFx_DisplayList(Object* array, Object* owner, uint64_t capacity);
+void Scaleform_ArrayDataBase_Reserve_DisplayList(Object* array, Object* owner, uint64_t capacity);
 
-void Scaleform_ArrayData_Resize_GFx_DisplayList(Object* array, uint64_t count)
+void Scaleform_ArrayData_Resize_DepthToIndexMapElem(Object* array, uint64_t count)
 {
     uint64_t oldCount = array->count;
 
     if (count < oldCount) {
         if (count < array->capacity / 2)
-            Scaleform_ArrayDataBase_Reserve_GFx_DisplayList(array, array, count);
+            Scaleform_ArrayDataBase_Reserve_DisplayList(array, array, count);
     } else {
         if (count > array->capacity)
-            Scaleform_ArrayDataBase_Reserve_GFx_DisplayList(array, array, count + count / 4);
+            Scaleform_ArrayDataBase_Reserve_DisplayList(array, array, count + count / 4);
     }
 
     array->count = count;
@@ -4096,11 +4096,11 @@ void Scaleform_ArrayData_Resize_GFx_DisplayList(Object* array, uint64_t count)
         }
     }
 }
-}   // namespace ns_Scaleform_ArrayData_Resize_GFx_DisplayList
+}   // namespace ns_Scaleform_ArrayData_Resize_DepthToIndexMapElem
 
 // @f4 0x1422079b0
-namespace ns_Scaleform_ArrayData_Resize_GFx_DisplayList_2 {
-void Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_DisplayList(void* array, void* self, uint64_t count);
+namespace ns_Scaleform_ArrayData_Resize_DisplayEntry {
+void Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayList(void* array, void* self, uint64_t count);
 
 struct Entry16 {
     void* unk00;
@@ -4112,10 +4112,10 @@ struct ArrayOwner {
     uint64_t size;
 };
 
-void Scaleform_ArrayData_Resize_GFx_DisplayList_2(ArrayOwner* array, uint64_t count)
+void Scaleform_ArrayData_Resize_DisplayEntry(ArrayOwner* array, uint64_t count)
 {
     uint64_t oldSize = array->size;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_DisplayList(array, array, count);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayList(array, array, count);
 
     if (count > oldSize) {
         Entry16* entry = &array->data[oldSize];
@@ -4130,32 +4130,32 @@ void Scaleform_ArrayData_Resize_GFx_DisplayList_2(ArrayOwner* array, uint64_t co
         }
     }
 }
-}   // namespace ns_Scaleform_ArrayData_Resize_GFx_DisplayList_2
+}   // namespace ns_Scaleform_ArrayData_Resize_DisplayEntry
 
 // @f4 0x142207a20
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_DisplayList {
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_DepthToIndexMapElem {
 struct ArrData {
     void* data;
     uint64_t size;
     uint64_t cap;
 };
 
-extern "C" void Scaleform_ArrayDataBase_Reserve_GFx_DisplayList(ArrData* self, void* heap, uint64_t newCap);
+extern "C" void Scaleform_ArrayDataBase_Reserve_DisplayList(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_GFx_DisplayList(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_DisplayList(self, heap, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_GFx_DisplayList(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_DisplayList(self, heap, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_DisplayList
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_DepthToIndexMapElem
 
 // @f4 0x142207a80
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_DisplayList_2 {
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayEntry {
 namespace Scaleform {
 
 typedef unsigned __int64 UPInt;
@@ -4256,7 +4256,7 @@ void ArrayDataBase<GFx::DisplayList::DisplayEntry, AllocatorLH<GFx::DisplayList:
 }
 
 }   // namespace Scaleform
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_DisplayList_2
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayEntry
 
 // @f4 0x142207b40
 namespace ns_Scaleform_GFx_DisplayList_DisplayEntry_SetDisplayObject {
@@ -4306,7 +4306,7 @@ struct DepthToIndexMapElem
     unsigned int MappedIndex;   // 0x4
 };
 
-void Scaleform_ArrayDataBase_Reserve_GFx_DisplayList(void* pArray, const void* pmem, UPInt newSize);
+void Scaleform_ArrayDataBase_Reserve_DisplayList(void* pArray, const void* pmem, UPInt newSize);
 
 class DepthToIndexContainer
 {
@@ -4337,12 +4337,12 @@ void DepthToIndexContainer::SetElement(UPInt index, int depth, unsigned int mapp
     if (newSize < mSize)
     {
         if (newSize < (mCapacity >> 1))
-            Scaleform_ArrayDataBase_Reserve_GFx_DisplayList(this, this, newSize);
+            Scaleform_ArrayDataBase_Reserve_DisplayList(this, this, newSize);
     }
     else
     {
         if (newSize > mCapacity)
-            Scaleform_ArrayDataBase_Reserve_GFx_DisplayList(this, this, newSize + (newSize >> 2));
+            Scaleform_ArrayDataBase_Reserve_DisplayList(this, this, newSize + (newSize >> 2));
     }
 
     mSize = newSize;

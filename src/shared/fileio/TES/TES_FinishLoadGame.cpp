@@ -226,12 +226,12 @@ namespace BGSAnimationSystemUtils {
 
 extern SettingT<INISettingCollection> iInteriorBufferSize;
 extern int iExteriorBufferSize_uValue_str;
-extern HeapArrayView<TESObjectCELL*> TransitionCellA_2;
+extern HeapArrayView<TESObjectCELL*> TransitionCellA;
 extern HeapArrayView<RefHandle> LoadedQueuedRefArray;
 extern TES* tes_2;
 extern void TESObjectCELL_SetAllRefsLoaded(TESObjectCELL* apCell);
 extern bool TESObjectREFR_TracksLoadEvents(const TESObjectREFR* apRef);
-extern bool IAnimationGraphManagerHolder_RevertAnimationGraphManager_bool(IAnimationGraphManagerHolder* apHolder, bool abKeepState);
+extern bool IAnimationGraphManagerHolder_RevertAnimationGraphManager(IAnimationGraphManagerHolder* apHolder, bool abKeepState);
 extern void AIProcess_InitActorAnimPose(AIProcess* apProcess, Actor* apActor);
 
 class NiAVObject;
@@ -266,7 +266,7 @@ void TES::FinishLoadGame(BGSLoadGameBuffer*) {
     }
     spLoadedAreaBound->Clear();
 
-    for (TESObjectCELL* cell : TransitionCellA_2) {
+    for (TESObjectCELL* cell : TransitionCellA) {
         if (cell) {
             SpinLockAcquire(cell->kSpinLock);
             for (int k = cell->ReferencesA.size - 1; k >= 0; --k) {
@@ -295,7 +295,7 @@ void TES::FinishLoadGame(BGSLoadGameBuffer*) {
                 if (!actor || !actor->pCurrentProcess) {
                     continue;
                 }
-                IAnimationGraphManagerHolder_RevertAnimationGraphManager_bool(static_cast<IAnimationGraphManagerHolder*>(actor), true);
+                IAnimationGraphManagerHolder_RevertAnimationGraphManager(static_cast<IAnimationGraphManagerHolder*>(actor), true);
                 BGSAnimationSystemUtils::InitializeActorInstant(*actor, true);
                 AIProcess_InitActorAnimPose(actor->pCurrentProcess, actor);
             }

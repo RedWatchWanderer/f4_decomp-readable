@@ -210,7 +210,7 @@ bool AnimationStanceDataHelperSingleton::AddStanceDataForSubgraph(
 
 // @f4 0x1416ad0d0
 namespace ns_AnimationStanceDataHelperSingleton_GetStanceDataForSubgraph {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 struct BSReadWriteLock
 {
@@ -240,7 +240,7 @@ struct Table
     BSReadWriteLock lock;     // 0x28
 };
 
-bool BSTScatterTableKernel_GetAt_AnimationStanceDataSingleton_3(Table* table, void* entries, uint32_t hash, const uint64_t* key, void** out) throw();
+bool BSTScatterTableKernel_GetAt_AnimationStanceDataSingleton(Table* table, void* entries, uint32_t hash, const uint64_t* key, void** out) throw();
 
 struct Owner
 {
@@ -257,8 +257,8 @@ bool Owner::AnimationStanceDataHelperSingleton_GetStanceDataForSubgraph(const ui
         BSAutoWriteLock guard(&table.lock);
         Table* t = &table;
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
-        if (BSTScatterTableKernel_GetAt_AnimationStanceDataSingleton_3(t, t->entries, hash, key, out) && *out)
+        BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+        if (BSTScatterTableKernel_GetAt_AnimationStanceDataSingleton(t, t->entries, hash, key, out) && *out)
             result = true;
         else
             result = false;

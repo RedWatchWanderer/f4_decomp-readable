@@ -14,13 +14,13 @@ class BGSLocation;
 class BGSTerrainManager;
 class TESWorldSpace;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 extern bool bDisableLargeRefs_uValue_str;
 
 struct MemoryContext {
     unsigned int uiPrevious;
-    MemoryContext(unsigned int auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContext() { etMemContextS_2 = uiPrevious; }
+    MemoryContext(unsigned int auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContext() { etMemContextS = uiPrevious; }
 };
 
 class TESFile {
@@ -65,7 +65,7 @@ extern bool TESFile_GetMaster(TESFile const *self);
 extern void TESForm_LoadForm(TESForm *self, TESFile *apFile);
 extern void TESForm_SetInitialized(TESForm *self, bool abInit);
 extern int TESFile_GetTESChunk(TESFile *self);
-extern bool TESFile_GetChunkData_void_u_int(TESFile *self, void *apData, unsigned int auiMaxSize);
+extern bool TESFile_GetChunkData_uint(TESFile *self, void *apData, unsigned int auiMaxSize);
 extern void TESForm_LoadVMData(TESForm const *self, TESFile *apFile);
 extern void TESFullName_LoadFullNameChunk(TESFullName *apFullName, TESFile *apFile);
 extern void BGSLargeRefData_LoadChunk(BGSLargeRefData *self, TESFile *apFile);
@@ -74,10 +74,10 @@ extern void TESTexture_LoadTextureChunk(TESTexture *apTexture, TESFile *apFile);
 extern void TESForm_LoadSoundTagComponent(TESForm *self, TESFile *apFile);
 extern void BGSMod_Template_Items_Load(BGSMod::Template::Items *self, TESFile *apFile);
 extern bool TESFile_NextChunk(TESFile *self);
-extern bool TESForm_IsDefaultForm_void(TESForm const *self);
+extern bool TESForm_IsDefaultForm(TESForm const *self);
 extern void BGSLargeRefData_ClearAllOverlapData(BGSLargeRefData *self);
-extern void BSTScatterTableBase_dtor_TESWorldSpace(void *apTable);
-extern void BSTScatterTableBase_ctor_TESWorldSpace(void *apTable, unsigned int auiSize);
+extern void BSTScatterTableBase_dtor_int_TESObjectCELL(void *apTable);
+extern void BSTScatterTableBase_ctor_TESObjectCELL(void *apTable, unsigned int auiSize);
 
 struct WorldCellMap {
     unsigned long long mapPad;
@@ -87,8 +87,8 @@ struct WorldCellMap {
         unsigned int uiFree;               // map +0x10
         char tableRest[0x1c];
     } table;
-    WorldCellMap(unsigned int auiSize) { BSTScatterTableBase_ctor_TESWorldSpace(&table, auiSize); }
-    ~WorldCellMap() { BSTScatterTableBase_dtor_TESWorldSpace(&table); }
+    WorldCellMap(unsigned int auiSize) { BSTScatterTableBase_ctor_TESObjectCELL(&table, auiSize); }
+    ~WorldCellMap() { BSTScatterTableBase_dtor_int_TESObjectCELL(&table); }
 };
 
 class TESWorldSpace : public TESForm, public TESFullName, public TESTexture {
@@ -158,19 +158,19 @@ bool TESWorldSpace::Load(TESFile *apFile)
         switch (iChunk) {
         case 0x334d414e: {
             unsigned int uitempint = 0;
-            TESFile_GetChunkData_void_u_int(apFile, &uitempint, 4);
+            TESFile_GetChunkData_uint(apFile, &uitempint, 4);
             pLODWater = reinterpret_cast<TESWaterForm *>(static_cast<uintptr_t>(uitempint));
             break;
         }
         case 0x324d414e: {
             unsigned int uitempint = 0;
-            TESFile_GetChunkData_void_u_int(apFile, &uitempint, 4);
+            TESFile_GetChunkData_uint(apFile, &uitempint, 4);
             pWorldWater = reinterpret_cast<TESWaterForm *>(static_cast<uintptr_t>(uitempint));
             break;
         }
         case 0x304d414e: {
             NiPoint2 tmpCoords;
-            TESFile_GetChunkData_void_u_int(apFile, &tmpCoords, 8);
+            TESFile_GetChunkData_uint(apFile, &tmpCoords, 8);
             MinimumCoords.x = MinimumCoords.x < tmpCoords.x ? MinimumCoords.x : tmpCoords.x;
             MinimumCoords.y = MinimumCoords.y < tmpCoords.y ? MinimumCoords.y : tmpCoords.y;
             if (TESFile_GetMaster(apFile))
@@ -179,25 +179,25 @@ bool TESWorldSpace::Load(TESFile *apFile)
         }
         case 0x344d414e: {
             float tempfloat = 0.0f;
-            TESFile_GetChunkData_void_u_int(apFile, &tempfloat, 4);
+            TESFile_GetChunkData_uint(apFile, &tempfloat, 4);
             fLODWaterHeight = tempfloat;
             break;
         }
         case 0x41544144:
             if (apFile->m_actualChunkSize == 4) {
                 unsigned int uitempint = 0;
-                TESFile_GetChunkData_void_u_int(apFile, &uitempint, 4);
+                TESFile_GetChunkData_uint(apFile, &uitempint, 4);
                 cFlags = static_cast<unsigned char>(uitempint);
             } else {
-                TESFile_GetChunkData_void_u_int(apFile, &cFlags, 1);
+                TESFile_GetChunkData_uint(apFile, &cFlags, 1);
             }
             break;
         case 0x414d414e:
-            TESFile_GetChunkData_void_u_int(apFile, &fDistantLODMult, 4);
+            TESFile_GetChunkData_uint(apFile, &fDistantLODMult, 4);
             break;
         case 0x394d414e: {
             NiPoint2 tmpCoords;
-            TESFile_GetChunkData_void_u_int(apFile, &tmpCoords, 8);
+            TESFile_GetChunkData_uint(apFile, &tmpCoords, 8);
             MaximumCoords.x = MaximumCoords.x > tmpCoords.x ? MaximumCoords.x : tmpCoords.x;
             MaximumCoords.y = MaximumCoords.y > tmpCoords.y ? MaximumCoords.y : tmpCoords.y;
             if (TESFile_GetMaster(apFile))
@@ -214,7 +214,7 @@ bool TESWorldSpace::Load(TESFile *apFile)
             MemoryContext kEditorContext(0x62);
             MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize, 8);
             char *pEditorID = static_cast<char *>(buffer.pPtr);
-            TESFile_GetChunkData_void_u_int(apFile, pEditorID, apFile->m_actualChunkSize);
+            TESFile_GetChunkData_uint(apFile, pEditorID, apFile->m_actualChunkSize);
             SetFormEditorID(pEditorID);
             break;
         }
@@ -223,26 +223,26 @@ bool TESWorldSpace::Load(TESFile *apFile)
             break;
         case 0x4d414e44: {
             float defdata[2];
-            TESFile_GetChunkData_void_u_int(apFile, defdata, 8);
+            TESFile_GetChunkData_uint(apFile, defdata, 8);
             fDefaultLandHeight = defdata[0];
             fDefaultWaterHeight = defdata[1];
             break;
         }
         case 0x4d414e43: {
             unsigned int uitempint = 0;
-            TESFile_GetChunkData_void_u_int(apFile, &uitempint, 4);
+            TESFile_GetChunkData_uint(apFile, &uitempint, 4);
             pClimate = reinterpret_cast<TESClimate *>(static_cast<uintptr_t>(uitempint));
             break;
         }
         case 0x4d414e4d:
-            TESFile_GetChunkData_void_u_int(apFile, WorldMapData, 0x10);
+            TESFile_GetChunkData_uint(apFile, WorldMapData, 0x10);
             break;
         case 0x4d414e52:
             BGSLargeRefData_LoadChunk(&LargeRefData, apFile);
             break;
         case 0x4d414e57: {
             unsigned int uitempint = 0;
-            TESFile_GetChunkData_void_u_int(apFile, &uitempint, 4);
+            TESFile_GetChunkData_uint(apFile, &uitempint, 4);
             pParentWorld = reinterpret_cast<TESWorldSpace *>(static_cast<uintptr_t>(uitempint));
             if (!pParentWorld)
                 sParentUseFlags = 0;
@@ -250,14 +250,14 @@ bool TESWorldSpace::Load(TESFile *apFile)
             break;
         }
         case 0x4d414e50:
-            TESFile_GetChunkData_void_u_int(apFile, &sParentUseFlags, 2);
+            TESFile_GetChunkData_uint(apFile, &sParentUseFlags, 2);
             break;
         case 0x4d414e4f:
-            TESFile_GetChunkData_void_u_int(apFile, WorldMapOffsetData, 0x10);
+            TESFile_GetChunkData_uint(apFile, WorldMapOffsetData, 0x10);
             break;
         case 0x4d414e5a: {
             unsigned int uitempint = 0;
-            TESFile_GetChunkData_void_u_int(apFile, &uitempint, 4);
+            TESFile_GetChunkData_uint(apFile, &uitempint, 4);
             pMusicType = reinterpret_cast<BGSMusicType *>(static_cast<uintptr_t>(uitempint));
             break;
         }
@@ -266,7 +266,7 @@ bool TESWorldSpace::Load(TESFile *apFile)
             if (uiSize) {
                 MemoryManager::AutoScrapBuffer buffer(uiSize, 8);
                 char *pName = static_cast<char *>(buffer.pPtr);
-                TESFile_GetChunkData_void_u_int(apFile, pName, uiSize);
+                TESFile_GetChunkData_uint(apFile, pName, uiSize);
                 TESTexture_SetTextureName(&CanopyShadowTexture, pName);
             }
             break;
@@ -274,10 +274,10 @@ bool TESWorldSpace::Load(TESFile *apFile)
         case 0x4d445441:
             if (apFile->m_actualChunkSize == 4) {
                 unsigned int uitempint = 0;
-                TESFile_GetChunkData_void_u_int(apFile, &uitempint, 4);
+                TESFile_GetChunkData_uint(apFile, &uitempint, 4);
                 cWorldFlags = static_cast<unsigned char>(uitempint);
             } else {
-                TESFile_GetChunkData_void_u_int(apFile, &cWorldFlags, 1);
+                TESFile_GetChunkData_uint(apFile, &cWorldFlags, 1);
             }
             break;
         case 0x4e4f4349:
@@ -285,7 +285,7 @@ bool TESWorldSpace::Load(TESFile *apFile)
             break;
         case 0x4e434c58: {
             unsigned int uitempint = 0;
-            TESFile_GetChunkData_void_u_int(apFile, &uitempint, 4);
+            TESFile_GetChunkData_uint(apFile, &uitempint, 4);
             pLocation = reinterpret_cast<BGSLocation *>(static_cast<uintptr_t>(uitempint));
             break;
         }
@@ -294,7 +294,7 @@ bool TESWorldSpace::Load(TESFile *apFile)
             if (uiSize) {
                 MemoryManager::AutoScrapBuffer buffer(uiSize, 8);
                 char *pName = static_cast<char *>(buffer.pPtr);
-                TESFile_GetChunkData_void_u_int(apFile, pName, uiSize);
+                TESFile_GetChunkData_uint(apFile, pName, uiSize);
                 TESTexture_SetTextureName(&WaterEnvMap, pName);
             }
             break;
@@ -307,13 +307,13 @@ bool TESWorldSpace::Load(TESFile *apFile)
             break;
         case 0x4e5a4558: {
             unsigned int uitempint = 0;
-            TESFile_GetChunkData_void_u_int(apFile, &uitempint, 4);
+            TESFile_GetChunkData_uint(apFile, &uitempint, 4);
             pEncounterZone = reinterpret_cast<BGSEncounterZone *>(static_cast<uintptr_t>(uitempint));
             break;
         }
         case 0x504d544c: {
             unsigned int uitempint = 0;
-            TESFile_GetChunkData_void_u_int(apFile, &uitempint, 4);
+            TESFile_GetChunkData_uint(apFile, &uitempint, 4);
             pLightingTemplate = reinterpret_cast<BGSLightingTemplate *>(static_cast<uintptr_t>(uitempint));
             break;
         }
@@ -328,11 +328,11 @@ bool TESWorldSpace::Load(TESFile *apFile)
         case 0x5444484d: {
             unsigned int uiSize = apFile->m_actualChunkSize;
             pMaxHeightData = new unsigned char[uiSize];
-            TESFile_GetChunkData_void_u_int(apFile, pMaxHeightData, uiSize);
+            TESFile_GetChunkData_uint(apFile, pMaxHeightData, uiSize);
             break;
         }
         case 0x52544357:
-            TESFile_GetChunkData_void_u_int(apFile, FixedCenter, 4);
+            TESFile_GetChunkData_uint(apFile, FixedCenter, 4);
             break;
         case 0x5453464f: {
             unsigned int uiSize = apFile->m_actualChunkSize;
@@ -342,7 +342,7 @@ bool TESWorldSpace::Load(TESFile *apFile)
                 if (pData->pCellFileOffsets)
                     delete[] pData->pCellFileOffsets;
                 pData->pCellFileOffsets = new unsigned int[uiCount];
-                TESFile_GetChunkData_void_u_int(apFile, pData->pCellFileOffsets, uiCount * 4);
+                TESFile_GetChunkData_uint(apFile, pData->pCellFileOffsets, uiCount * 4);
             }
             break;
         }
@@ -354,13 +354,13 @@ bool TESWorldSpace::Load(TESFile *apFile)
                 if (pData->pCellSizes)
                     delete[] pData->pCellSizes;
                 pData->pCellSizes = new unsigned int[uiCount];
-                TESFile_GetChunkData_void_u_int(apFile, pData->pCellSizes, uiCount * 4);
+                TESFile_GetChunkData_uint(apFile, pData->pCellSizes, uiCount * 4);
             }
             break;
         }
         case 0x56454c57: {
             unsigned char ptemp[4];
-            TESFile_GetChunkData_void_u_int(apFile, ptemp, 4);
+            TESFile_GetChunkData_uint(apFile, ptemp, 4);
             LvlDataCellStartX = ptemp[0];
             LvlDataCellStartY = ptemp[1];
             LvlDataCellWidthX = ptemp[2];
@@ -370,7 +370,7 @@ bool TESWorldSpace::Load(TESFile *apFile)
             if (TESFile_NextChunk(apFile) && TESFile_GetTESChunk(apFile) == 0x56454c57) {
                 if (apFile->m_actualChunkSize != uiSize)
                     memset(pLvlDataCellA, 0, uiSize);
-                TESFile_GetChunkData_void_u_int(apFile, pLvlDataCellA, uiSize);
+                TESFile_GetChunkData_uint(apFile, pLvlDataCellA, uiSize);
             } else {
                 memset(pLvlDataCellA, 0, uiSize);
             }
@@ -383,7 +383,7 @@ bool TESWorldSpace::Load(TESFile *apFile)
     }
     if (CellMap.table.uiSize - CellMap.table.uiFree == 0 && !(cFlags & 1)) {
         CellMap.~WorldCellMap();
-        new (&CellMap) WorldCellMap(TESForm_IsDefaultForm_void(this) ? 0x2000 : 0x400);
+        new (&CellMap) WorldCellMap(TESForm_IsDefaultForm(this) ? 0x2000 : 0x400);
     }
     if (bDisableLargeRefs_uValue_str)
         BGSLargeRefData_ClearAllOverlapData(&LargeRefData);

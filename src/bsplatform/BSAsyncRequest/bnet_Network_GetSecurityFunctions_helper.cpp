@@ -1,7 +1,6 @@
 #include "f4_common.h"
 
-#define lock lock
-#define _Resetp _std_shared_ptr_Resetp_2
+#define _Resetp _std_shared_ptr_Resetp_HINSTANCE_MemoryDeleter
 #include <memory>
 #undef lock
 #undef _Resetp
@@ -45,7 +44,7 @@ struct BnetAllocator
     void destroy(T* pointer);
 };
 
-extern template void std::shared_ptr<SecurityModule>::_std_shared_ptr_Resetp_2<SecurityModule, BnetDeleter, BnetAllocator<SecurityModule> >(SecurityModule*, BnetDeleter, BnetAllocator<SecurityModule>);
+extern template void std::shared_ptr<SecurityModule>::_std_shared_ptr_Resetp_HINSTANCE_MemoryDeleter<SecurityModule, BnetDeleter, BnetAllocator<SecurityModule> >(SecurityModule*, BnetDeleter, BnetAllocator<SecurityModule>);
 
 void bnet_impl_Mutex_lock(BnetMutex* mutex);
 void bnet_impl_Mutex_unlock(BnetMutex* mutex);

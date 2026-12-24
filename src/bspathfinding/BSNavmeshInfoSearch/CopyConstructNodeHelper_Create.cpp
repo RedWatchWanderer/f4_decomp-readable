@@ -2,34 +2,34 @@
 
 inline void* operator new(size_t, void* p) throw() { return p; }
 
-struct Rest_1424fe540
+struct Rest
 {
-    Rest_1424fe540() throw() : a(0), b(0), c(0), d(0), e(0) {}
+    Rest() throw() : a(0), b(0), c(0), d(0), e(0) {}
     uint64_t a, b, c, d, e;
 };
 
-struct Node_1424fe540
+struct Node
 {
-    explicit Node_1424fe540(const uint64_t& v) throw() : next(0), value(v) {}
+    explicit Node(const uint64_t& v) throw() : next(0), value(v) {}
     void* next;
     uint64_t value;
-    Rest_1424fe540 rest;
+    Rest rest;
 };
 
-struct Pool_1424fe540;
-Node_1424fe540* BSTObjectArena_Reserve_BSNavmeshInfoSearch(Pool_1424fe540* pool);
+struct Pool;
+Node* BSTObjectArena_Reserve_BSNavmeshInfo(Pool* pool);
 
-struct Builder_1424fe540
+struct Builder
 {
-    Pool_1424fe540* pool;       // 0x00
+    Pool* pool;       // 0x00
     const uint64_t* source;     // 0x08
 
-    Node_1424fe540* CopyConstructNodeHelper_Create_BSNavmeshInfoSearch();
+    Node* CopyConstructNodeHelper_Create_BSNavmeshInfo();
 };
 
-Node_1424fe540* Builder_1424fe540::CopyConstructNodeHelper_Create_BSNavmeshInfoSearch()
+Node* Builder::CopyConstructNodeHelper_Create_BSNavmeshInfo()
 {
     const uint64_t* src = source;
-    Node_1424fe540* node = BSTObjectArena_Reserve_BSNavmeshInfoSearch(pool);
-    return node ? new (node) Node_1424fe540(*src) : 0;
+    Node* node = BSTObjectArena_Reserve_BSNavmeshInfo(pool);
+    return node ? new (node) Node(*src) : 0;
 }

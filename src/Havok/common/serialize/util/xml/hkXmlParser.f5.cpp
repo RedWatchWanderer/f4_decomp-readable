@@ -114,7 +114,7 @@ public:
     {
         Characters(const char* t) : Node(CHARACTERS), text(t) {}
         // hkXmlParser::Characters::Characters(const char *, int)
-        Characters* hkXmlParser_Characters_ctor_char_int(const char*, int);
+        Characters* hkXmlParser_Characters_ctor_int(const char*, int);
         hkResult canonicalize(const char*);
 
         hkStringPtr text;
@@ -143,9 +143,9 @@ static inline hkBool isSpace(char c)
 void eatTag(char*, int, int, hkStreamReader*, hkArray<char, hkContainerHeapAllocator>* = 0);
 void eatText(char*, int, int, hkStreamReader*, hkArray<char, hkContainerHeapAllocator>&);
 // eatComment
-void eatComment_hkXmlParser(char*, int, int, hkStreamReader*);
+void eatComment(char*, int, int, hkStreamReader*);
 // extractAttributes
-hkResult extractAttributes_hkXmlParser(const char*, hkArray<hkXmlParser::Attribute, hkContainerHeapAllocator>&);
+hkResult extractAttributes(const char*, hkArray<hkXmlParser::Attribute, hkContainerHeapAllocator>&);
 
 // src: Havok 2013.2 SDK source, Common/Serialize/Util/Xml/hkXmlParser.cpp
 #define RETURN_FAILURE_IF(test, msg) if (test) { m_lastError.printf msg; return HK_FAILURE; }
@@ -189,7 +189,7 @@ hkResult hkXmlParser::nextNode(Node** ret, hkStreamReader* reader)
             }
             else if (bufSize >= 4 && hkString::strNcmp("!--", buf + 1, 3) == 0)
             {
-                eatComment_hkXmlParser(buf, bufSize, MAX_BUF_SIZE, sb);
+                eatComment(buf, bufSize, MAX_BUF_SIZE, sb);
             }
             else if (pendingChars.getSize() != 0)
             {
@@ -209,7 +209,7 @@ hkResult hkXmlParser::nextNode(Node** ret, hkStreamReader* reader)
                     if (l != 1 || s[0] != 0)
                     {
                         hkXmlParser::Characters* c = static_cast<hkXmlParser::Characters*>(hkXmlParser::Characters::operator new(sizeof(hkXmlParser::Characters))); // Q14: holds the allocated character node across its construction, kept for the bytes (1613 B with it, 1610 B without; the PDB lists no such local)
-                        *ret = c ? c->hkXmlParser_Characters_ctor_char_int(s, l) : c;
+                        *ret = c ? c->hkXmlParser_Characters_ctor_int(s, l) : c;
                     }
                     else
                     {
@@ -253,7 +253,7 @@ hkResult hkXmlParser::nextNode(Node** ret, hkStreamReader* reader)
                 hkArray<Attribute> attributes;
                 if (space != tag.getSize())
                 {
-                    if (extractAttributes_hkXmlParser(tag.begin() + space, attributes) == HK_FAILURE)
+                    if (extractAttributes(tag.begin() + space, attributes) == HK_FAILURE)
                     {
                         RETURN_FAILURE_IF(0, ("Cannot extract attributes"));
                     }

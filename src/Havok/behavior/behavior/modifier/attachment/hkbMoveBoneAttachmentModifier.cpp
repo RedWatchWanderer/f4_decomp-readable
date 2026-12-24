@@ -8,7 +8,7 @@
 #include <xmmintrin.h>
 
 // @f4 0x141ef1190
-namespace ns_hkbMoveBoneAttachmentModifier_ctor_void {
+namespace ns_hkbMoveBoneAttachmentModifier_ctor {
 struct Object;
 
 struct Object
@@ -25,23 +25,23 @@ struct Object
 };
 
 extern unsigned char hkbMoveBoneAttachmentModifier_vftable[];
-void hkStringPtr_ctor_void(void*);
+void hkStringPtr_ctor(void*);
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* hkbMoveBoneAttachmentModifier_ctor_void(Object* apArg1)
+void* hkbMoveBoneAttachmentModifier_ctor(Object* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x53);
     apArg1->m50 = 1;
     (&apArg1->m0)[0] = hkbMoveBoneAttachmentModifier_vftable;
     (&apArg1->m58)[0] = 0xffffffff;
-    hkStringPtr_ctor_void(&apArg1->m60);
-    hkStringPtr_ctor_void(&apArg1->m68);
+    hkStringPtr_ctor(&apArg1->m60);
+    hkStringPtr_ctor(&apArg1->m68);
     return apArg1;
 }
-}   // namespace ns_hkbMoveBoneAttachmentModifier_ctor_void
+}   // namespace ns_hkbMoveBoneAttachmentModifier_ctor
 
 // @f4 0x141ef11e0
-namespace ns_hkbMoveBoneAttachmentModifier_ctor_hkbMoveBoneAttachmentModifier {
+namespace ns_hkbMoveBoneAttachmentModifier_ctor_2 {
 struct Object;
 struct Object2;
 
@@ -72,28 +72,28 @@ struct Object2
 
 extern unsigned char hkbModifier_vftable[];
 extern unsigned char hkbMoveBoneAttachmentModifier_vftable[];
-void hkStringPtr_ctor_hkStringPtr(void*, void*);
-void hkbNode_ctor_hkbNode(void*, void*);
+void hkStringPtr_ctor_2(void*, void*);
+void hkbNode_ctor(void*, void*);
 
-void* hkbMoveBoneAttachmentModifier_ctor_hkbMoveBoneAttachmentModifier(Object2* apArg1, Object* apArg2)
+void* hkbMoveBoneAttachmentModifier_ctor_2(Object2* apArg1, Object* apArg2)
 {
-    hkbNode_ctor_hkbNode(apArg1, apArg2);
+    hkbNode_ctor(apArg1, apArg2);
     apArg1->m0 = hkbModifier_vftable;
     apArg1->m50 = apArg2->m50;
     apArg1->m0 = hkbMoveBoneAttachmentModifier_vftable;
     apArg1->m58 = apArg2->m58;
-    hkStringPtr_ctor_hkStringPtr(&apArg1->m60, &apArg2->m60);
-    hkStringPtr_ctor_hkStringPtr(&apArg1->m68, &apArg2->m68);
+    hkStringPtr_ctor_2(&apArg1->m60, &apArg2->m60);
+    hkStringPtr_ctor_2(&apArg1->m68, &apArg2->m68);
     return apArg1;
 }
-}   // namespace ns_hkbMoveBoneAttachmentModifier_ctor_hkbMoveBoneAttachmentModifier
+}   // namespace ns_hkbMoveBoneAttachmentModifier_ctor_2
 
 // @f4 0x141ef1250
 namespace ns_hkbMoveBoneAttachmentModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbMoveBoneAttachmentModifier_ctor_hkbMoveBoneAttachmentModifier(uint64_t, uint64_t);
+extern void hkbMoveBoneAttachmentModifier_ctor_2(uint64_t, uint64_t);
 
 void hkbMoveBoneAttachmentModifier_cloneNode(uint64_t argument1)
 {
@@ -104,7 +104,7 @@ void hkbMoveBoneAttachmentModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbMoveBoneAttachmentModifier_ctor_hkbMoveBoneAttachmentModifier((uint64_t)(value1), (uint64_t)(argument1));
+  hkbMoveBoneAttachmentModifier_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
   return;
 }
 }   // namespace ns_hkbMoveBoneAttachmentModifier_cloneNode

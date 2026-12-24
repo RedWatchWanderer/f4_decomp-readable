@@ -184,12 +184,12 @@ class ViewCaster : public ViewCasterBase {
 public:
   void UpdatePickRef(bhkWorld *, const NiPoint3 &, const NiPoint3 &, unsigned);
 };
-extern ViewCaster *BSTSingletonSDMBase_pinstanceS_58;
+extern ViewCaster *BSTSingletonSDMBase_pinstanceS_ViewCaster;
 class PlayerCamera {
 public:
   bool CanActivateObjects() const;
 };
-extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_6;
+extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 struct PickRefUpdateEvent {
   RefHandle Handle;
   bool HasChanged, ActivateDistChange, ConnectionTypeChange;
@@ -216,7 +216,7 @@ void PlayMenuSound(const char *);
 
 // src: PC_PDB_2019 0x140eb3980
 void PlayerCharacter::UpdatePickRef() {
-  ViewCaster *caster = BSTSingletonSDMBase_pinstanceS_58;
+  ViewCaster *caster = BSTSingletonSDMBase_pinstanceS_ViewCaster;
   ViewCasterData previousData = caster->GetViewCasterData();
   bhkWorld *world = pParentCell ? pParentCell->GetHavokWorld() : 0;
   NiPointer<TESObjectREFR> spprevPickRef;
@@ -224,7 +224,7 @@ void PlayerCharacter::UpdatePickRef() {
   bool wasClose = spprevPickRef.m_pObject
                       ? ObjectCloseEnoughToPickUp(spprevPickRef.m_pObject)
                       : false;
-  if (!BSTSingletonSDMBase_pinstanceS_6->CanActivateObjects()) {
+  if (!BSTSingletonSDMBase_pinstanceS_PlayerCamera->CanActivateObjects()) {
     caster->ResetViewCaster();
   } else if (world) {
     NiCamera *camera = Main_spWorldRoot->spCamera;

@@ -120,13 +120,13 @@ public:
 };
 extern TES* tes_2;
 class Main { public: char threadState[0x40]; unsigned mainThreadID; };
-extern Main* appMain_2;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern Main* appMain;
+extern __declspec(thread) unsigned etMemContextS;
 class AutoMemoryContext {
     unsigned previous;
 public:
-    AutoMemoryContext(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = previous; }
+    AutoMemoryContext(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = previous; }
 };
 class IOTask {
 public:
@@ -154,7 +154,7 @@ class ModelLoader {
 public:
     IOManager::ProcessQueue AttachDistant3DTaskQueue;
 };
-extern ModelLoader* BSTSingletonSDMBase_pinstanceS_14;
+extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 class QueuedReference {
     char queuedModelData[0x308 - 8];
 public:
@@ -174,7 +174,7 @@ void QueuedReference::AttachDistant3D(NiNode* apNode)
         NiMatrix3 rot;
         apNode->m_kLocal.m_Rotate = spref->GetOrientation(rot);
         apNode->m_kLocal.m_fScale = fabsf(spref->GetScale());
-        unsigned mainThreadID = appMain_2->mainThreadID;
+        unsigned mainThreadID = appMain->mainThreadID;
         if (mainThreadID == GetCurrentThreadId()) {
             spref->Set3DSimple(apNode, true);
             tes_2->AttachModel(spref, spref->pParentCell, 0, false, 0);
@@ -182,7 +182,7 @@ void QueuedReference::AttachDistant3D(NiNode* apNode)
         } else {
             AutoMemoryContext context(0x56);
             spAttachDistant3DTask.Set(new AttachDistant3DTask(spref, apNode));
-            BSTSingletonSDMBase_pinstanceS_14->AttachDistant3DTaskQueue.Push(spAttachDistant3DTask);
+            BSTSingletonSDMBase_pinstanceS_ModelLoader->AttachDistant3DTaskQueue.Push(spAttachDistant3DTask);
             context.Restore();
         }
     }

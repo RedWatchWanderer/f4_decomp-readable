@@ -91,8 +91,8 @@ public:
     T* operator->() const { return ptr; }
 };
 
-extern void BSPathingLocation_ctor_void(BSPathingLocation* self);
-extern BSPathingLocation* BSPathingLocation_ctor_NiPoint3_BSPathingLocation(BSPathingLocation* self, const NiPoint3& arLoc, const BSPathingLocation& arOther);
+extern void BSPathingLocation_ctor(BSPathingLocation* self);
+extern BSPathingLocation* BSPathingLocation_ctor_NiPoint3(BSPathingLocation* self, const NiPoint3& arLoc, const BSPathingLocation& arOther);
 extern void BSPathingLocation_dtor(BSPathingLocation* self);
 extern BSPathingLocation& BSPathingLocation_operator_assign(BSPathingLocation* self, const BSPathingLocation& arLoc);
 extern bool BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(BSPathingLocation* self, FindTriangleForLocationFilter& arFilter);
@@ -101,13 +101,13 @@ typedef BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> Pathing
 extern const PathingCellPtr& BSPathingLocation_GetCell(const BSPathingLocation* self);
 extern void BSPathingLocation_SetLocationAndCell(BSPathingLocation* self, const NiPoint3& arLocation, const PathingCellPtr& aspCell);
 // The mesh calls write an intrusive pointer through a single pointer-sized output.
-extern bool BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(const BSPathingLocation* self, RefPtr<BSNavmesh>& arRetNavMesh, unsigned short& arRetTriangle);
+extern bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(const BSPathingLocation* self, RefPtr<BSNavmesh>& arRetNavMesh, unsigned short& arRetTriangle);
 extern const BSNavmeshInfo* BSPathingLocation_GetBestNavMeshInfo(const BSPathingLocation* self);
-extern bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount(const BSNavmeshInfo* self, RefPtr<BSNavmesh>& aReturnNavMeshPtr);
+extern bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer(const BSNavmeshInfo* self, RefPtr<BSNavmesh>& aReturnNavMeshPtr);
 extern bool BSNavmesh_ComputeTriangleZForLocation(const BSNavmesh* self, unsigned short ausTriangleIndex, const NiPoint3& arLocation, float& arfRetZCoord);
 
 struct PathLoc : BSPathingLocation {
-    PathLoc() { BSPathingLocation_ctor_void(this); }
+    PathLoc() { BSPathingLocation_ctor(this); }
     ~PathLoc() { BSPathingLocation_dtor(this); }
 };
 
@@ -193,14 +193,14 @@ struct SolutionPtr {
 };
 
 class BSActorPathingMessage;
-extern void BSActorPathingMessage_ctor_void(BSActorPathingMessage* self);
+extern void BSActorPathingMessage_ctor_BSPathManager(BSActorPathingMessage* self);
 extern void BSActorPathingMessage_dtor(BSActorPathingMessage* self);
 class BSActorPathingMessage {
 public:
     int eType;
     void* requestData;
     BSPathingSolution* pSolution;
-    BSActorPathingMessage() { BSActorPathingMessage_ctor_void(this); }
+    BSActorPathingMessage() { BSActorPathingMessage_ctor_BSPathManager(this); }
     ~BSActorPathingMessage() { BSActorPathingMessage_dtor(this); }
 };
 class BSActorPathingMessageQueue;
@@ -321,7 +321,7 @@ void MovementPlannerAgentWarp::UpdateSmallDelta(const MovementPlannerUpdateDataS
                     if (BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&actorLoc, ignoreZFilter) && BSPathingLocation_HasNavMeshData(&actorLoc)) {
                         unsigned short tri;
                         RefPtr<BSNavmesh> navmesh;
-                        if (BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(&actorLoc, navmesh, tri) && tri < navmesh->Triangles.size) {
+                        if (BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(&actorLoc, navmesh, tri) && tri < navmesh->Triangles.size) {
                             bcentered = bwarp;
                             const BSNavmeshTriangle& triangle = static_cast<const BSNavmeshTriangle*>(navmesh->Triangles.QBuffer())[tri];
                             const NiPoint3* vertices = static_cast<const NiPoint3*>(navmesh->Vertices.QBuffer());
@@ -361,14 +361,14 @@ void MovementPlannerAgentWarp::UpdateSmallDelta(const MovementPlannerUpdateDataS
                         }
                         warpLoc = &WarpLocation;
                         BSPathingLocation temp;
-                        BSPathingLocation_operator_assign(warpLoc, *BSPathingLocation_ctor_NiPoint3_BSPathingLocation(&temp, warpPoint, actorLoc));
+                        BSPathingLocation_operator_assign(warpLoc, *BSPathingLocation_ctor_NiPoint3(&temp, warpPoint, actorLoc));
                         BSPathingLocation_dtor(&temp);
                     } else {
                         bvalid = false;
                     }
                     if (bvalid) {
                         RefPtr<BSNavmesh> spmesh;
-                        if (BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(warpLoc, filter) && BSPathingLocation_HasNavMeshData(warpLoc) && BSNavmeshInfo_GetNavMesh_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount(BSPathingLocation_GetBestNavMeshInfo(warpLoc), spmesh)) {
+                        if (BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(warpLoc, filter) && BSPathingLocation_HasNavMeshData(warpLoc) && BSNavmeshInfo_GetNavMesh_BSTSmartPointer(BSPathingLocation_GetBestNavMeshInfo(warpLoc), spmesh)) {
                             __declspec(align(16)) NiPoint3A point(warpLoc->Location);
                             BSNavmesh_ComputeTriangleZForLocation(spmesh.ptr, WarpLocation.usTriangle, point, point.z);
                             warpLoc->Location = point;

@@ -4,6 +4,90 @@
 #include <windows.h>
 #include <stdint.h>
 
+// @f4 0x141772910
+namespace ns_hknpMotionWeldTOICommand_printCommand {
+class hkOstream;
+class hknpWorld;
+
+struct hkVector4f
+{
+    float m[4];
+};
+
+struct hkcdManifold4
+{
+    char reserved0[0x10];
+    hkVector4f m_normal;
+    char reserved1[0x20];
+    hkVector4f m_pos0;
+    hkVector4f m_pos1;
+    hkVector4f m_pos2;
+    hkVector4f m_pos3;
+};
+
+class hknpContactSolverEvent
+{
+    void* m_vtable;
+public:
+    void calculateContactPointPositions(hknpWorld* world, hkcdManifold4* manifold) const;
+};
+
+class hknpMotionWeldTOICommand : public hknpContactSolverEvent
+{
+public:
+    unsigned int m_bodyIds[2];
+    void printCommand(hknpWorld* world, hkOstream& out) const;
+};
+
+extern "C" void hknpContactSolverEvent_calculateContactPointPositions(const hknpMotionWeldTOICommand* self, hknpWorld* world, hkcdManifold4* manifold);
+extern "C" hkOstream* hkOstream_operator_shl_char_2(hkOstream* stream, const char* text);
+extern "C" hkOstream* hkOstream_operator_shl_uint(hkOstream* stream, unsigned int value);
+extern "C" hkOstream* hkOstream_operator_shl_hkVector4f(hkOstream* stream, const hkVector4f& value);
+extern "C" char str_empty_14;
+
+void hknpMotionWeldTOICommand::printCommand(hknpWorld* world, hkOstream& out) const
+{
+    hkcdManifold4 manifold;
+    hknpContactSolverEvent_calculateContactPointPositions(this, world, &manifold);
+
+    unsigned int id1 = m_bodyIds[1];
+    unsigned int id0 = m_bodyIds[0];
+
+    hkOstream* stream = &out;
+    stream = hkOstream_operator_shl_char_2(stream, "hknpMotionWeldTOICommand bodyIds=");
+    stream = hkOstream_operator_shl_uint(stream, id0);
+    stream = hkOstream_operator_shl_char_2(stream, &str_empty_14);
+    stream = hkOstream_operator_shl_uint(stream, id1);
+    stream = hkOstream_operator_shl_char_2(stream, " normal=");
+    stream = hkOstream_operator_shl_hkVector4f(stream, manifold.m_normal);
+    stream = hkOstream_operator_shl_char_2(stream, " pos0=");
+    stream = hkOstream_operator_shl_hkVector4f(stream, manifold.m_pos0);
+    stream = hkOstream_operator_shl_char_2(stream, " pos1=");
+    stream = hkOstream_operator_shl_hkVector4f(stream, manifold.m_pos1);
+    stream = hkOstream_operator_shl_char_2(stream, " pos2=");
+    stream = hkOstream_operator_shl_hkVector4f(stream, manifold.m_pos2);
+    stream = hkOstream_operator_shl_char_2(stream, " pos3=");
+    stream = hkOstream_operator_shl_hkVector4f(stream, manifold.m_pos3);
+}
+}   // namespace ns_hknpMotionWeldTOICommand_printCommand
+
+// @f4 0x141772a20
+namespace ns_hknpAddContactConstraintRangeCommand_printCommand {
+extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
+extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
+
+void hknpAddContactConstraintRangeCommand_printCommand(int64_t argument1,uint64_t argument2,uint64_t argument3)
+{
+  uint32_t value1;
+  uint64_t value2;
+
+  value1 = *(uint32_t *)(argument1 + 8);
+  value2 = hkOstream_operator_shl_char_2((uint64_t)(argument3), (uint64_t)("hknpAddContactConstraintRangeCommand idA="));
+  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(value1));
+  return;
+}
+}   // namespace ns_hknpAddContactConstraintRangeCommand_printCommand
+
 // @f4 0x141773040
 namespace ns_hknpInternalCommandProcessor_print {
 // src: PDB 1.10.155 (class, members, the constructor and its parameter names, the nested enumeration and its enumerators, the size, 0x6)
@@ -356,7 +440,7 @@ void hknpInternalCommandProcessor::print(const hkCommand& command, hkOstream& st
 
 // @f4 0x1417732b0
 namespace ns_hknpAtomSolverForceClippedCommand_printCommand {
-void* hkOstream_operator_shl_hkOStream_2(void* stream, const char* text);
+void* hkOstream_operator_shl_char_2(void* stream, const char* text);
 void hkOstream_operator_shl_float(void* stream, float value);
 
 struct Object {
@@ -368,16 +452,16 @@ struct Object {
 
 void hknpAtomSolverForceClippedCommand_printCommand(Object* self, void* unused, void* stream)
 {
-    void* result = hkOstream_operator_shl_hkOStream_2(stream, "hknpAtomSolverForceClippedCommand factor=");
+    void* result = hkOstream_operator_shl_char_2(stream, "hknpAtomSolverForceClippedCommand factor=");
     hkOstream_operator_shl_float(result, self->factor);
 }
 }   // namespace ns_hknpAtomSolverForceClippedCommand_printCommand
 
 // @f4 0x1417732e0
 namespace ns_hknpCellIndexModifiedCommand_printCommand {
-extern uint64_t hkOstream_operator_shl_hkOStream_2(uint64_t, uint64_t);
+extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern uint64_t hkOstream_operator_shl_int(uint64_t, uint64_t);
-extern uint64_t hkOstream_operator_shl_u_int(uint64_t, uint64_t);
+extern uint64_t hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
 void hknpCellIndexModifiedCommand_printCommand(int64_t argument1,uint64_t argument2,uint64_t argument3)
 {
@@ -389,11 +473,11 @@ void hknpCellIndexModifiedCommand_printCommand(int64_t argument1,uint64_t argume
   value3 = *(uint32_t *)(argument1 + 8);
   value1 = *(uint8_t *)(argument1 + 0xd);
   value2 = *(uint8_t *)(argument1 + 0xc);
-  value4 = hkOstream_operator_shl_hkOStream_2((uint64_t)(argument3), (uint64_t)("CellIndexModifiedCommand Id="));
-  value4 = hkOstream_operator_shl_u_int((uint64_t)(value4), (uint64_t)(value3));
-  value4 = hkOstream_operator_shl_hkOStream_2((uint64_t)(value4), (uint64_t)(" OldCellIndex="));
+  value4 = hkOstream_operator_shl_char_2((uint64_t)(argument3), (uint64_t)("CellIndexModifiedCommand Id="));
+  value4 = hkOstream_operator_shl_uint((uint64_t)(value4), (uint64_t)(value3));
+  value4 = hkOstream_operator_shl_char_2((uint64_t)(value4), (uint64_t)(" OldCellIndex="));
   value4 = hkOstream_operator_shl_int((uint64_t)(value4), (uint64_t)(value2));
-  value4 = hkOstream_operator_shl_hkOStream_2((uint64_t)(value4), (uint64_t)(" NewCellIndex="));
+  value4 = hkOstream_operator_shl_char_2((uint64_t)(value4), (uint64_t)(" NewCellIndex="));
   hkOstream_operator_shl_int((uint64_t)(value4), (uint64_t)(value1));
   return;
 }
@@ -401,8 +485,8 @@ void hknpCellIndexModifiedCommand_printCommand(int64_t argument1,uint64_t argume
 
 // @f4 0x141773370
 namespace ns_hknpValidateTriggerEventCommand_printCommand {
-extern char string_1465[];
-extern char string_1466[];
+extern char str_hknpValidateTriggerEventCommand_id_0[];
+extern char str_id_1[];
 
 struct TriggerEvent
 {
@@ -412,16 +496,16 @@ struct TriggerEvent
     uint32_t id1;
 };
 
-void* hkOstream_operator_shl_hkOStream_2(void* stream, const char* text);
-void* hkOstream_operator_shl_u_int(void* stream, uint32_t value);
+void* hkOstream_operator_shl_char_2(void* stream, const char* text);
+void* hkOstream_operator_shl_uint(void* stream, uint32_t value);
 
 void hknpValidateTriggerEventCommand_printCommand(const TriggerEvent* event, void* unused, void* stream)
 {
     uint32_t id1 = event->id1;
     uint32_t id0 = event->id0;
-    void* result = hkOstream_operator_shl_hkOStream_2(stream, string_1465);
-    result = hkOstream_operator_shl_u_int(result, id0);
-    result = hkOstream_operator_shl_hkOStream_2(result, string_1466);
-    hkOstream_operator_shl_u_int(result, id1);
+    void* result = hkOstream_operator_shl_char_2(stream, str_hknpValidateTriggerEventCommand_id_0);
+    result = hkOstream_operator_shl_uint(result, id0);
+    result = hkOstream_operator_shl_char_2(result, str_id_1);
+    hkOstream_operator_shl_uint(result, id1);
 }
 }   // namespace ns_hknpValidateTriggerEventCommand_printCommand

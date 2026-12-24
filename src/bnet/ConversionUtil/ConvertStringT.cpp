@@ -15,37 +15,37 @@
 #include "BSSpinLock.h"
 
 // @f4 0x1426c5060
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert {
+namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_32_0 {
 extern "C" int bnet_ElementNode_GetString(void* self, void* a2, void* a3);
-extern "C" void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char(const void* view, void* out);
-extern "C" void bnet_impl_detail_FixedString_format_8(void* a1, const char* fmt, uint64_t a3, void* a4);
+extern "C" void bnet_JsonSubString_CopyTo_32_1(const void* view, void* out);
+extern "C" void bnet_impl_detail_FixedString_format_512_0(void* a1, const char* fmt, uint64_t a3, void* a4);
 
-struct bnet_ConversionUtil_ConvertStringT_Convert_Struct {
+struct bnet_ConversionUtil_ConvertStringT_Convert_32_0_Struct {
     uint64_t unk00;
     void* unk08;
     uint64_t* unk10;
     void* unk18;
 };
 
-extern "C" bool bnet_ConversionUtil_ConvertStringT_Convert(bnet_ConversionUtil_ConvertStringT_Convert_Struct* self, void* a2, void* a3)
+extern "C" bool bnet_ConversionUtil_ConvertStringT_Convert_32_0(bnet_ConversionUtil_ConvertStringT_Convert_32_0_Struct* self, void* a2, void* a3)
 {
     uint64_t view[2];
     view[0] = 0;
     view[1] = 0;
 
     if (bnet_ElementNode_GetString(self->unk08, a2, view) == 0) {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char(view, a3);
+        bnet_JsonSubString_CopyTo_32_1(view, a3);
         return true;
     }
 
-    bnet_impl_detail_FixedString_format_8(self->unk18, "%s: \"%s\" not found in JSON", self->unk00, a2);
+    bnet_impl_detail_FixedString_format_512_0(self->unk18, "%s: \"%s\" not found in JSON", self->unk00, a2);
     *self->unk10 = 0x2000000000005ULL;
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_32_0
 
 // @f4 0x1426c50f0
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_2 {
+namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_40_0 {
 struct JsonDocument;
 struct ErrorLog;
 
@@ -57,8 +57,8 @@ struct JsonValue
 };
 
 int bnet_ElementNode_GetString(JsonDocument* document, const char* name, JsonValue* value);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(JsonValue* value, void* out);
-void bnet_impl_detail_FixedString_format_8(ErrorLog* log, const char* format, const char* context, const char* name);
+void bnet_JsonSubString_CopyTo_40_1(JsonValue* value, void* out);
+void bnet_impl_detail_FixedString_format_512_0(ErrorLog* log, const char* format, const char* context, const char* name);
 
 // Reads named members out of a JSON object, logging and recording an error for missing ones.
 struct JsonObjectReader
@@ -68,27 +68,27 @@ struct JsonObjectReader
     uint64_t* result;      // 0x10
     ErrorLog* log;         // 0x18
 
-    bool bnet_ConversionUtil_ConvertStringT_Convert_2(const char* name, void* out);
+    bool bnet_ConversionUtil_ConvertStringT_Convert_40_0(const char* name, void* out);
 };
 
 // Reads member name into out; returns false (and records "not found") when the object lacks it.
-bool JsonObjectReader::bnet_ConversionUtil_ConvertStringT_Convert_2(const char* name, void* out)
+bool JsonObjectReader::bnet_ConversionUtil_ConvertStringT_Convert_40_0(const char* name, void* out)
 {
     JsonValue value = { 0, 0 };
     if (bnet_ElementNode_GetString(object, name, &value) == 0)
     {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(&value, out);
+        bnet_JsonSubString_CopyTo_40_1(&value, out);
         return true;
     }
-    bnet_impl_detail_FixedString_format_8(log, "%s: \"%s\" not found in JSON", context, name);
+    bnet_impl_detail_FixedString_format_512_0(log, "%s: \"%s\" not found in JSON", context, name);
     *result = 0x2000000000005;
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_2
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_40_0
 
 // @f4 0x1426c5180
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_3 {
-// bnet_ConversionUtil_ConvertStringT_Convert_3: reads the value of a key from a JSON object into the destination through bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char. When the
+namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_64_0 {
+// bnet_ConversionUtil_ConvertStringT_Convert_64_0: reads the value of a key from a JSON object into the destination through bnet_JsonSubString_CopyTo_64_1. When the
 // key is missing it logs "<reader name>: "<key>" not found in JSON", records error 5 (category 0x20000) and returns
 // false. The reader is a private stand-in in own words; EscapedStringView is named by the symbol
 // map.
@@ -99,7 +99,7 @@ struct EscapedStringView
     uint64_t unknown008;
 };
 
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(const EscapedStringView* view, void* destination);
+void bnet_JsonSubString_CopyTo_64_1(const EscapedStringView* view, void* destination);
 
 const uint64_t kKeyNotFound = 0x0002000000000005;   // error 5 in category 0x20000
 
@@ -115,21 +115,21 @@ struct JsonReader
 };
 
 int bnet_ElementNode_GetString(JsonObject* object, const char* key, EscapedStringView* view);
-void bnet_impl_detail_FixedString_format_8(Log* log, const char* format, ...);
+void bnet_impl_detail_FixedString_format_512_0(Log* log, const char* format, ...);
 
-bool bnet_ConversionUtil_ConvertStringT_Convert_3(JsonReader* reader, const char* key, void* destination)
+bool bnet_ConversionUtil_ConvertStringT_Convert_64_0(JsonReader* reader, const char* key, void* destination)
 {
     EscapedStringView view = {};
     if (bnet_ElementNode_GetString(reader->object, key, &view) == 0)
     {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(&view, destination);
+        bnet_JsonSubString_CopyTo_64_1(&view, destination);
         return true;
     }
-    bnet_impl_detail_FixedString_format_8(reader->log, "%s: \"%s\" not found in JSON", reader->name, key);
+    bnet_impl_detail_FixedString_format_512_0(reader->log, "%s: \"%s\" not found in JSON", reader->name, key);
     *reader->error = kKeyNotFound;
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_3
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_64_0
 
 // @f4 0x1426c5b40
 namespace ns_bnet_ConversionUtil_ConvertStringT_OnError {
@@ -149,20 +149,20 @@ struct Type1_10
 	unsigned __int64 u0;
 };
 
-extern char string_2967[];
-void bnet_impl_detail_FixedString_format_8(unsigned __int64, void*, unsigned __int64, unsigned __int64);
+extern char str_s_s_not_found_in_JSON[];
+void bnet_impl_detail_FixedString_format_512_0(unsigned __int64, void*, unsigned __int64, unsigned __int64);
 
 void bnet_ConversionUtil_ConvertStringT_OnError(Object* apThis, unsigned __int64 auiArg1)
 {
 	unsigned __int64 v0 = apThis->u18;
-	bnet_impl_detail_FixedString_format_8(v0, string_2967, apThis->u0, auiArg1);
+	bnet_impl_detail_FixedString_format_512_0(v0, str_s_s_not_found_in_JSON, apThis->u0, auiArg1);
 	Type1_10* v1 = apThis->p10;
 	apThis->p10->u0 = 0x2000000000005;
 }
 }   // namespace ns_bnet_ConversionUtil_ConvertStringT_OnError
 
 // @f4 0x1426c5ce0
-namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call {
+namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_32_bool {
 struct ConvertStringT
 {
     uint8_t pad0[0x8];
@@ -180,11 +180,11 @@ struct FlagBits
     bool value; // +0x0
 };
 
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char(void*, void*);
+void bnet_JsonSubString_CopyTo_32_1(void*, void*);
 int bnet_ElementNode_GetString(void*, void*, void*, unsigned char);
-bool bnet_ConversionUtil_ConvertStringT_Convert(ConvertStringT*, void*, void*, bool);
+bool bnet_ConversionUtil_ConvertStringT_Convert_32_0(ConvertStringT*, void*, void*, bool);
 
-bool bnet_ConversionUtil_ConvertStringT_operator_call(ConvertStringT* apArg1, void* apArg2, void* apArg3, unsigned char apArg4)
+bool bnet_ConversionUtil_ConvertStringT_operator_call_32_bool(ConvertStringT* apArg1, void* apArg2, void* apArg3, unsigned char apArg4)
 {
     FlagBits flags = {};
     if (apArg4 != 0)
@@ -194,24 +194,24 @@ bool bnet_ConversionUtil_ConvertStringT_operator_call(ConvertStringT* apArg1, vo
         tmp.m8 = 0;
         if (bnet_ElementNode_GetString(apArg1->m8, apArg2, &tmp, apArg4) == 0)
         {
-            bnet_JsonSubString_CopyTo_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char(&tmp, apArg3);
+            bnet_JsonSubString_CopyTo_32_1(&tmp, apArg3);
             return true;
         }
         return false;
     }
-    return bnet_ConversionUtil_ConvertStringT_Convert(apArg1, apArg2, apArg3, flags.value);
+    return bnet_ConversionUtil_ConvertStringT_Convert_32_0(apArg1, apArg2, apArg3, flags.value);
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_32_bool
 
 // @f4 0x1426c5d40
-namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_2 {
+namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_64_bool {
 // 16-byte value filled by the JSON lookup (zero-initialized before the call).
 struct Pair { uint64_t a; uint64_t b; };
 
 int bnet_ElementNode_GetString(void* inner, void* a, Pair* out);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(Pair* p, void* b);
+void bnet_JsonSubString_CopyTo_64_1(Pair* p, void* b);
 
-// Empty tag passed by value: bnet_ConversionUtil_ConvertStringT_Convert_3 (the "required field" reader that logs
+// Empty tag passed by value: bnet_ConversionUtil_ConvertStringT_Convert_64_0 (the "required field" reader that logs
 // "%s: \"%s\" not found in JSON") never reads its 4th argument, and the caller passes an
 // arbitrary register byte for it, as MSVC does for an empty class argument.
 struct Tag {};
@@ -220,35 +220,35 @@ struct Owner
 {
     char pad00[8];
     void* inner;        // 0x08
-    bool bnet_ConversionUtil_ConvertStringT_Convert_3(void* a, void* b, Tag tag);
-    bool bnet_ConversionUtil_ConvertStringT_operator_call_2(void* a, void* b, bool optional);
+    bool bnet_ConversionUtil_ConvertStringT_Convert_64_0(void* a, void* b, Tag tag);
+    bool bnet_ConversionUtil_ConvertStringT_operator_call_64_bool(void* a, void* b, bool optional);
 };
 
-bool Owner::bnet_ConversionUtil_ConvertStringT_operator_call_2(void* a, void* b, bool optional)
+bool Owner::bnet_ConversionUtil_ConvertStringT_operator_call_64_bool(void* a, void* b, bool optional)
 {
     if (optional)
     {
         Pair tmp = { 0, 0 };
         if (bnet_ElementNode_GetString(inner, a, &tmp) == 0)
         {
-            bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(&tmp, b);
+            bnet_JsonSubString_CopyTo_64_1(&tmp, b);
             return true;
         }
         return false;
     }
-    return bnet_ConversionUtil_ConvertStringT_Convert_3(a, b, Tag());
+    return bnet_ConversionUtil_ConvertStringT_Convert_64_0(a, b, Tag());
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_2
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_64_bool
 
 // @f4 0x1426c5dc0
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_4 {
+namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_32 {
 struct EscapedStringView {
     uint64_t a;
     uint64_t b;
 };
 extern "C" int bnet_ElementNode_GetString(void* p, void* key, EscapedStringView* out);
 void UnescapeString(const EscapedStringView* view, void* out);
-bool bnet_ConversionUtil_ConvertStringT_Convert_4(void** self, void* key, void* out) {
+bool bnet_ConversionUtil_ConvertStringT_Convert_32(void** self, void* key, void* out) {
     EscapedStringView view = {0, 0};
     if (bnet_ElementNode_GetString(self[1], key, &view) == 0) {
         UnescapeString(&view, out);
@@ -256,28 +256,28 @@ bool bnet_ConversionUtil_ConvertStringT_Convert_4(void** self, void* key, void* 
     }
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_4
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_32
 
 // @f4 0x1426c5e10
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_5 {
+namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_64 {
 extern int bnet_ElementNode_GetString(void* obj, void* arg, uint64_t* out);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(uint64_t* in, void* out);
+extern void bnet_JsonSubString_CopyTo_64_1(uint64_t* in, void* out);
 
-bool bnet_ConversionUtil_ConvertStringT_Convert_5(const void* self, void* arg, void* out)
+bool bnet_ConversionUtil_ConvertStringT_Convert_64(const void* self, void* arg, void* out)
 {
     uint64_t tmp[2];
     tmp[0] = 0;
     tmp[1] = 0;
     if (bnet_ElementNode_GetString(*reinterpret_cast<void* const*>(static_cast<const uint8_t*>(self) + 8), arg, tmp) == 0) {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(tmp, out);
+        bnet_JsonSubString_CopyTo_64_1(tmp, out);
         return true;
     }
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_5
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_64
 
 // @f4 0x1426c5e60
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_6 {
+namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_96_0 {
 struct JsonObject;
 struct JsonReaderLog;
 struct DecodedText;
@@ -303,26 +303,26 @@ struct JsonReader
 };
 
 int bnet_ElementNode_GetString(JsonObject* object, const char* key, TextView* text);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_96_1_1_bnet_impl_StdAllocator_char(const TextView* text, DecodedText* destination);
-void bnet_impl_detail_FixedString_format_8(JsonReaderLog* log, const char* format, ...);
+void bnet_JsonSubString_CopyTo_96_1(const TextView* text, DecodedText* destination);
+void bnet_impl_detail_FixedString_format_512_0(JsonReaderLog* log, const char* format, ...);
 
-bool bnet_ConversionUtil_ConvertStringT_Convert_6(JsonReader* reader, const char* key, DecodedText* destination)
+bool bnet_ConversionUtil_ConvertStringT_Convert_96_0(JsonReader* reader, const char* key, DecodedText* destination)
 {
     TextView text = { 0, 0 };
     if (bnet_ElementNode_GetString(reader->object, key, &text) == 0)
     {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_96_1_1_bnet_impl_StdAllocator_char(&text, destination);
+        bnet_JsonSubString_CopyTo_96_1(&text, destination);
         return true;
     }
 
-    bnet_impl_detail_FixedString_format_8(reader->log, "%s: \"%s\" not found in JSON", reader->context, key);
+    bnet_impl_detail_FixedString_format_512_0(reader->log, "%s: \"%s\" not found in JSON", reader->context, key);
     reader->error->code = JsonReadError::MissingKey;
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_6
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_96_0
 
 // @f4 0x1426c8690
-namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_3 {
+namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_256_0 {
 struct JsonParser;
 struct TextBuffer;
 struct JsonReader
@@ -337,22 +337,22 @@ struct TextView
 };
 
 int32_t bnet_ElementNode_GetString(JsonParser* parser, const char* key, TextView* text);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char(const TextView* text, TextBuffer* decoded);
+void bnet_JsonSubString_CopyTo_256_0(const TextView* text, TextBuffer* decoded);
 
-bool bnet_ConversionUtil_ConvertStringT_operator_call_3(const JsonReader* reader, const char* key, TextBuffer* decoded)
+bool bnet_ConversionUtil_ConvertStringT_operator_call_256_0(const JsonReader* reader, const char* key, TextBuffer* decoded)
 {
     TextView text = {};
     if (bnet_ElementNode_GetString(reader->parser, key, &text) == 0)
     {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char(&text, decoded);
+        bnet_JsonSubString_CopyTo_256_0(&text, decoded);
         return true;
     }
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_3
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_256_0
 
 // @f4 0x1426c86f0
-namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_4 {
+namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_33_OptionalT {
 struct Reader;
 struct Record
 {
@@ -367,22 +367,22 @@ struct RecordReader
 };
 
 int bnet_ElementNode_GetString(Reader* reader, uint32_t recordIndex, Record* record);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(Record* record, void* output);
+void bnet_JsonSubString_CopyTo_33_1(Record* record, void* output);
 
-bool bnet_ConversionUtil_ConvertStringT_operator_call_4(RecordReader* source, uint32_t recordIndex, void* output)
+bool bnet_ConversionUtil_ConvertStringT_operator_call_33_OptionalT(RecordReader* source, uint32_t recordIndex, void* output)
 {
     Record record = {};
     if (bnet_ElementNode_GetString(source->reader, recordIndex, &record) == 0)
     {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(&record, output);
+        bnet_JsonSubString_CopyTo_33_1(&record, output);
         return true;
     }
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_4
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_33_OptionalT
 
 // @f4 0x1426c8760
-namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_5 {
+namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_80_OptionalT {
 // A borrowed byte range: not owned, just a pointer and a count.
 struct StringRange {
     const char* data;
@@ -394,30 +394,30 @@ public:
     void* unk00;
     void* unk08;
 
-    bool bnet_ConversionUtil_ConvertStringT_operator_call_5(const char* key, void* dest);
+    bool bnet_ConversionUtil_ConvertStringT_operator_call_80_OptionalT(const char* key, void* dest);
 };
 
 int bnet_ElementNode_GetString(void* table, const char* key, StringRange* out);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_80_1_1_bnet_impl_StdAllocator_char(const StringRange* src, void* dest);
+void bnet_JsonSubString_CopyTo_80_1(const StringRange* src, void* dest);
 
-bool LookupTable::bnet_ConversionUtil_ConvertStringT_operator_call_5(const char* key, void* dest)
+bool LookupTable::bnet_ConversionUtil_ConvertStringT_operator_call_80_OptionalT(const char* key, void* dest)
 {
     StringRange range = {};
     if (bnet_ElementNode_GetString(unk08, key, &range) == 0)
     {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_80_1_1_bnet_impl_StdAllocator_char(&range, dest);
+        bnet_JsonSubString_CopyTo_80_1(&range, dest);
         return true;
     }
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_5
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_80_OptionalT
 
 // @f4 0x1426c9200
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_7 {
+namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_256_0 {
 uint64_t bnet_ElementNode_GetString(uint64_t, uint64_t, uint64_t);
-uint64_t bnet_JsonSubString_CopyTo_bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char(uint64_t, uint64_t);
+uint64_t bnet_JsonSubString_CopyTo_256_0(uint64_t, uint64_t);
 
-uint8_t bnet_ConversionUtil_ConvertStringT_Convert_7(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint8_t bnet_ConversionUtil_ConvertStringT_Convert_256_0(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -429,34 +429,34 @@ uint8_t bnet_ConversionUtil_ConvertStringT_Convert_7(uint64_t arg1, uint64_t arg
     localState1.value2 = static_cast<uint64_t>(0);
     const uint64_t callResult1 = bnet_ElementNode_GetString(value1, arg2, reinterpret_cast<uintptr_t>(&localState1));
     if (!(static_cast<uint32_t>(callResult1) != 0)) {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char(reinterpret_cast<uintptr_t>(&localState1), arg3);
+        bnet_JsonSubString_CopyTo_256_0(reinterpret_cast<uintptr_t>(&localState1), arg3);
         return 1;
     }
     return 0;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_7
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_256_0
 
 // @f4 0x1426c9250
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_8 {
+namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_33 {
 extern int bnet_ElementNode_GetString(void* obj, void* arg, uint64_t* out);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(uint64_t* in, void* out);
+extern void bnet_JsonSubString_CopyTo_33_1(uint64_t* in, void* out);
 
-bool bnet_ConversionUtil_ConvertStringT_Convert_8(const void* self, void* arg, void* out)
+bool bnet_ConversionUtil_ConvertStringT_Convert_33(const void* self, void* arg, void* out)
 {
     uint64_t tmp[2];
     tmp[0] = 0;
     tmp[1] = 0;
     if (bnet_ElementNode_GetString(*reinterpret_cast<void* const*>(static_cast<const uint8_t*>(self) + 0x8), arg, tmp) == 0) {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(tmp, out);
+        bnet_JsonSubString_CopyTo_33_1(tmp, out);
         return true;
     }
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_8
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_33
 
 // @f4 0x1426c92a0
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_9 {
-// bnet_ConversionUtil_ConvertStringT_Convert_9: reads the value of a key from a JSON object into the destination through bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char. When the
+namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_33_0 {
+// bnet_ConversionUtil_ConvertStringT_Convert_33_0: reads the value of a key from a JSON object into the destination through bnet_JsonSubString_CopyTo_33_1. When the
 // key is missing it logs "<reader name>: "<key>" not found in JSON", records error 5 (category 0x20000) and returns
 // false. The reader is a private stand-in in own words; EscapedStringView is named by the symbol
 // map.
@@ -467,7 +467,7 @@ struct EscapedStringView
     uint64_t unknown008;
 };
 
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(const EscapedStringView* view, void* destination);
+void bnet_JsonSubString_CopyTo_33_1(const EscapedStringView* view, void* destination);
 
 const uint64_t kKeyNotFound = 0x0002000000000005;   // error 5 in category 0x20000
 
@@ -483,25 +483,25 @@ struct JsonReader
 };
 
 int bnet_ElementNode_GetString(JsonObject* object, const char* key, EscapedStringView* view);
-void bnet_impl_detail_FixedString_format_8(Log* log, const char* format, ...);
+void bnet_impl_detail_FixedString_format_512_0(Log* log, const char* format, ...);
 
-bool bnet_ConversionUtil_ConvertStringT_Convert_9(JsonReader* reader, const char* key, void* destination)
+bool bnet_ConversionUtil_ConvertStringT_Convert_33_0(JsonReader* reader, const char* key, void* destination)
 {
     EscapedStringView view = {};
     if (bnet_ElementNode_GetString(reader->object, key, &view) == 0)
     {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(&view, destination);
+        bnet_JsonSubString_CopyTo_33_1(&view, destination);
         return true;
     }
-    bnet_impl_detail_FixedString_format_8(reader->log, "%s: \"%s\" not found in JSON", reader->name, key);
+    bnet_impl_detail_FixedString_format_512_0(reader->log, "%s: \"%s\" not found in JSON", reader->name, key);
     *reader->error = kKeyNotFound;
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_9
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_33_0
 
 // @f4 0x1426c9330
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_10 {
-// bnet_ConversionUtil_ConvertStringT_Convert_10: reads the value of a key from a JSON object into the destination through bnet_JsonSubString_CopyTo_bnet_impl_FixedString_50_1_1_bnet_impl_StdAllocator_char. When the
+namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_50_0 {
+// bnet_ConversionUtil_ConvertStringT_Convert_50_0: reads the value of a key from a JSON object into the destination through bnet_JsonSubString_CopyTo_50_1. When the
 // key is missing it logs "<reader name>: "<key>" not found in JSON", records error 5 (category 0x20000) and returns
 // false. The reader is a private stand-in in own words; EscapedStringView is named by the symbol
 // map.
@@ -512,7 +512,7 @@ struct EscapedStringView
     uint64_t unknown008;
 };
 
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_50_1_1_bnet_impl_StdAllocator_char(const EscapedStringView* view, void* destination);
+void bnet_JsonSubString_CopyTo_50_1(const EscapedStringView* view, void* destination);
 
 const uint64_t kKeyNotFound = 0x0002000000000005;   // error 5 in category 0x20000
 
@@ -528,25 +528,25 @@ struct JsonReader
 };
 
 int bnet_ElementNode_GetString(JsonObject* object, const char* key, EscapedStringView* view);
-void bnet_impl_detail_FixedString_format_8(Log* log, const char* format, ...);
+void bnet_impl_detail_FixedString_format_512_0(Log* log, const char* format, ...);
 
-bool bnet_ConversionUtil_ConvertStringT_Convert_10(JsonReader* reader, const char* key, void* destination)
+bool bnet_ConversionUtil_ConvertStringT_Convert_50_0(JsonReader* reader, const char* key, void* destination)
 {
     EscapedStringView view = {};
     if (bnet_ElementNode_GetString(reader->object, key, &view) == 0)
     {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_50_1_1_bnet_impl_StdAllocator_char(&view, destination);
+        bnet_JsonSubString_CopyTo_50_1(&view, destination);
         return true;
     }
-    bnet_impl_detail_FixedString_format_8(reader->log, "%s: \"%s\" not found in JSON", reader->name, key);
+    bnet_impl_detail_FixedString_format_512_0(reader->log, "%s: \"%s\" not found in JSON", reader->name, key);
     *reader->error = kKeyNotFound;
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_10
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_50_0
 
 // @f4 0x1426c93c0
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_11 {
-// bnet_ConversionUtil_ConvertStringT_Convert_11: reads the value of a key from a JSON object into the destination through bnet_JsonSubString_CopyTo_bnet_impl_FixedString_50_1_0_bnet_impl_StdAllocator_char. When the
+namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_50_0_2 {
+// bnet_ConversionUtil_ConvertStringT_Convert_50_0_2: reads the value of a key from a JSON object into the destination through bnet_JsonSubString_CopyTo_50_0. When the
 // key is missing it logs "<reader name>: "<key>" not found in JSON", records error 5 (category 0x20000) and returns
 // false. The reader is a private stand-in in own words; EscapedStringView is named by the symbol
 // map.
@@ -557,7 +557,7 @@ struct EscapedStringView
     uint64_t unknown008;
 };
 
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_50_1_0_bnet_impl_StdAllocator_char(const EscapedStringView* view, void* destination);
+void bnet_JsonSubString_CopyTo_50_0(const EscapedStringView* view, void* destination);
 
 const uint64_t kKeyNotFound = 0x0002000000000005;   // error 5 in category 0x20000
 
@@ -573,24 +573,24 @@ struct JsonReader
 };
 
 int bnet_ElementNode_GetString(JsonObject* object, const char* key, EscapedStringView* view);
-void bnet_impl_detail_FixedString_format_8(Log* log, const char* format, ...);
+void bnet_impl_detail_FixedString_format_512_0(Log* log, const char* format, ...);
 
-bool bnet_ConversionUtil_ConvertStringT_Convert_11(JsonReader* reader, const char* key, void* destination)
+bool bnet_ConversionUtil_ConvertStringT_Convert_50_0_2(JsonReader* reader, const char* key, void* destination)
 {
     EscapedStringView view = {};
     if (bnet_ElementNode_GetString(reader->object, key, &view) == 0)
     {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_50_1_0_bnet_impl_StdAllocator_char(&view, destination);
+        bnet_JsonSubString_CopyTo_50_0(&view, destination);
         return true;
     }
-    bnet_impl_detail_FixedString_format_8(reader->log, "%s: \"%s\" not found in JSON", reader->name, key);
+    bnet_impl_detail_FixedString_format_512_0(reader->log, "%s: \"%s\" not found in JSON", reader->name, key);
     *reader->error = kKeyNotFound;
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_11
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_50_0_2
 
 // @f4 0x1426c9450
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_12 {
+namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_80 {
 struct HuntContext {
     uint64_t node;
     uint64_t key;
@@ -602,22 +602,22 @@ struct LockOwner {
 };
 
 int bnet_ElementNode_GetString(void* owner, void* value, HuntContext* out);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_80_1_1_bnet_impl_StdAllocator_char(HuntContext* context, void* value);
+void bnet_JsonSubString_CopyTo_80_1(HuntContext* context, void* value);
 
-bool bnet_ConversionUtil_ConvertStringT_Convert_12(LockOwner* owner, void* value, void* callback)
+bool bnet_ConversionUtil_ConvertStringT_Convert_80(LockOwner* owner, void* value, void* callback)
 {
     HuntContext context = {};
     if (!bnet_ElementNode_GetString(owner->mutex, value, &context)) {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_80_1_1_bnet_impl_StdAllocator_char(&context, callback);
+        bnet_JsonSubString_CopyTo_80_1(&context, callback);
         return true;
     }
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_12
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_80
 
 // @f4 0x1426c94a0
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_13 {
-// bnet_ConversionUtil_ConvertStringT_Convert_13: reads the value of a key from a JSON object into the destination through bnet_JsonSubString_CopyTo_bnet_impl_FixedString_200_1_1_bnet_impl_StdAllocator_char. When the
+namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_200_0 {
+// bnet_ConversionUtil_ConvertStringT_Convert_200_0: reads the value of a key from a JSON object into the destination through bnet_JsonSubString_CopyTo_200_1. When the
 // key is missing it logs "<reader name>: "<key>" not found in JSON", records error 5 (category 0x20000) and returns
 // false. The reader is a private stand-in in own words; EscapedStringView is named by the symbol
 // map.
@@ -628,7 +628,7 @@ struct EscapedStringView
     uint64_t unknown008;
 };
 
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_200_1_1_bnet_impl_StdAllocator_char(const EscapedStringView* view, void* destination);
+void bnet_JsonSubString_CopyTo_200_1(const EscapedStringView* view, void* destination);
 
 const uint64_t kKeyNotFound = 0x0002000000000005;   // error 5 in category 0x20000
 
@@ -644,25 +644,25 @@ struct JsonReader
 };
 
 int bnet_ElementNode_GetString(JsonObject* object, const char* key, EscapedStringView* view);
-void bnet_impl_detail_FixedString_format_8(Log* log, const char* format, ...);
+void bnet_impl_detail_FixedString_format_512_0(Log* log, const char* format, ...);
 
-bool bnet_ConversionUtil_ConvertStringT_Convert_13(JsonReader* reader, const char* key, void* destination)
+bool bnet_ConversionUtil_ConvertStringT_Convert_200_0(JsonReader* reader, const char* key, void* destination)
 {
     EscapedStringView view = {};
     if (bnet_ElementNode_GetString(reader->object, key, &view) == 0)
     {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_200_1_1_bnet_impl_StdAllocator_char(&view, destination);
+        bnet_JsonSubString_CopyTo_200_1(&view, destination);
         return true;
     }
-    bnet_impl_detail_FixedString_format_8(reader->log, "%s: \"%s\" not found in JSON", reader->name, key);
+    bnet_impl_detail_FixedString_format_512_0(reader->log, "%s: \"%s\" not found in JSON", reader->name, key);
     *reader->error = kKeyNotFound;
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_13
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_200_0
 
 // @f4 0x1426ce330
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_14 {
-// bnet_ConversionUtil_ConvertStringT_Convert_14: reads the value of a key from a JSON object into the destination through bnet_JsonSubString_CopyTo_bnet_impl_FixedString_37_1_1_bnet_impl_StdAllocator_char. When the
+namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_37_0 {
+// bnet_ConversionUtil_ConvertStringT_Convert_37_0: reads the value of a key from a JSON object into the destination through bnet_JsonSubString_CopyTo_37_1. When the
 // key is missing it logs "<reader name>: "<key>" not found in JSON", records error 5 (category 0x20000) and returns
 // false. The reader is a private stand-in in own words; EscapedStringView is named by the symbol
 // map.
@@ -673,7 +673,7 @@ struct EscapedStringView
     uint64_t unknown008;
 };
 
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_37_1_1_bnet_impl_StdAllocator_char(const EscapedStringView* view, void* destination);
+void bnet_JsonSubString_CopyTo_37_1(const EscapedStringView* view, void* destination);
 
 const uint64_t kKeyNotFound = 0x0002000000000005;   // error 5 in category 0x20000
 
@@ -689,24 +689,24 @@ struct JsonReader
 };
 
 int bnet_ElementNode_GetString(JsonObject* object, const char* key, EscapedStringView* view);
-void bnet_impl_detail_FixedString_format_8(Log* log, const char* format, ...);
+void bnet_impl_detail_FixedString_format_512_0(Log* log, const char* format, ...);
 
-bool bnet_ConversionUtil_ConvertStringT_Convert_14(JsonReader* reader, const char* key, void* destination)
+bool bnet_ConversionUtil_ConvertStringT_Convert_37_0(JsonReader* reader, const char* key, void* destination)
 {
     EscapedStringView view = {};
     if (bnet_ElementNode_GetString(reader->object, key, &view) == 0)
     {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_37_1_1_bnet_impl_StdAllocator_char(&view, destination);
+        bnet_JsonSubString_CopyTo_37_1(&view, destination);
         return true;
     }
-    bnet_impl_detail_FixedString_format_8(reader->log, "%s: \"%s\" not found in JSON", reader->name, key);
+    bnet_impl_detail_FixedString_format_512_0(reader->log, "%s: \"%s\" not found in JSON", reader->name, key);
     *reader->error = kKeyNotFound;
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_14
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_37_0
 
 // @f4 0x1426ce3c0
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_15 {
+namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_80_0 {
 // Reads a named string field out of a bnet JSON element and reports a
 // descriptive parse failure on the owning reader object.
 
@@ -721,10 +721,10 @@ struct FixedStringBuffer;
 
 // src: reasoned
 int bnet_ElementNode_GetString(ElementNode* node, const char* name, JsonSubString& out);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_80_1_1_bnet_impl_StdAllocator_char(const JsonSubString& src, void* dest);
-void bnet_impl_detail_FixedString_format_8(FixedStringBuffer* message, const char* format, const char* readerName, const char* fieldName);
+void bnet_JsonSubString_CopyTo_80_1(const JsonSubString& src, void* dest);
+void bnet_impl_detail_FixedString_format_512_0(FixedStringBuffer* message, const char* format, const char* readerName, const char* fieldName);
 
-extern const char string_2967[];
+extern const char str_s_s_not_found_in_JSON[];
 
 // src: reasoned
 struct JsonReader
@@ -735,7 +735,7 @@ struct JsonReader
     FixedStringBuffer* message;
 };
 
-bool bnet_ConversionUtil_ConvertStringT_Convert_15(JsonReader* self, const char* fieldName, void* out)
+bool bnet_ConversionUtil_ConvertStringT_Convert_80_0(JsonReader* self, const char* fieldName, void* out)
 {
     JsonSubString value;
     value.text = nullptr;
@@ -743,91 +743,91 @@ bool bnet_ConversionUtil_ConvertStringT_Convert_15(JsonReader* self, const char*
 
     if (bnet_ElementNode_GetString(self->node, fieldName, value) == 0)
     {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_80_1_1_bnet_impl_StdAllocator_char(value, out);
+        bnet_JsonSubString_CopyTo_80_1(value, out);
         return true;
     }
 
-    bnet_impl_detail_FixedString_format_8(self->message, string_2967, self->readerName, fieldName);
+    bnet_impl_detail_FixedString_format_512_0(self->message, str_s_s_not_found_in_JSON, self->readerName, fieldName);
     *self->status = 0x2000000000005ULL;
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_15
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_80_0
 
 // @f4 0x1426d0630
-namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_6 {
+namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_300_OptionalT {
 extern int bnet_ElementNode_GetString(void* obj, void* arg, uint64_t* out);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_300_1_1_bnet_impl_StdAllocator_char(uint64_t* in, void* out);
+extern void bnet_JsonSubString_CopyTo_300_1(uint64_t* in, void* out);
 
-bool bnet_ConversionUtil_ConvertStringT_operator_call_6(const void* self, void* arg, void* out)
+bool bnet_ConversionUtil_ConvertStringT_operator_call_300_OptionalT(const void* self, void* arg, void* out)
 {
     uint64_t tmp[2];
     tmp[0] = 0;
     tmp[1] = 0;
     if (bnet_ElementNode_GetString(*reinterpret_cast<void* const*>(static_cast<const uint8_t*>(self) + 0x8), arg, tmp) == 0) {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_300_1_1_bnet_impl_StdAllocator_char(tmp, out);
+        bnet_JsonSubString_CopyTo_300_1(tmp, out);
         return true;
     }
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_6
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_300_OptionalT
 
 // @f4 0x1426d0680
-namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_7 {
+namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_40_OptionalT {
 extern int bnet_ElementNode_GetString(void* obj, void* arg, uint64_t* out);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(uint64_t* in, void* out);
+extern void bnet_JsonSubString_CopyTo_40_1(uint64_t* in, void* out);
 
-bool bnet_ConversionUtil_ConvertStringT_operator_call_7(const void* self, void* arg, void* out)
+bool bnet_ConversionUtil_ConvertStringT_operator_call_40_OptionalT(const void* self, void* arg, void* out)
 {
     uint64_t tmp[2];
     tmp[0] = 0;
     tmp[1] = 0;
     if (bnet_ElementNode_GetString(*reinterpret_cast<void* const*>(static_cast<const uint8_t*>(self) + 0x8), arg, tmp) == 0) {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(tmp, out);
+        bnet_JsonSubString_CopyTo_40_1(tmp, out);
         return true;
     }
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_7
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_40_OptionalT
 
 // @f4 0x1426d06d0
-namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_8 {
+namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_200_OptionalT {
 extern int bnet_ElementNode_GetString(void* obj, void* arg, uint64_t* out);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_200_1_1_bnet_impl_StdAllocator_char(uint64_t* in, void* out);
+extern void bnet_JsonSubString_CopyTo_200_1(uint64_t* in, void* out);
 
-bool bnet_ConversionUtil_ConvertStringT_operator_call_8(const void* self, void* arg, void* out)
+bool bnet_ConversionUtil_ConvertStringT_operator_call_200_OptionalT(const void* self, void* arg, void* out)
 {
     uint64_t tmp[2];
     tmp[0] = 0;
     tmp[1] = 0;
     if (bnet_ElementNode_GetString(*reinterpret_cast<void* const*>(static_cast<const uint8_t*>(self) + 0x8), arg, tmp) == 0) {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_200_1_1_bnet_impl_StdAllocator_char(tmp, out);
+        bnet_JsonSubString_CopyTo_200_1(tmp, out);
         return true;
     }
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_8
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_200_OptionalT
 
 // @f4 0x1426d0cf0
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_16 {
+namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_300 {
 extern int bnet_ElementNode_GetString(void* obj, void* arg, uint64_t* out);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_300_1_1_bnet_impl_StdAllocator_char(uint64_t* in, void* out);
+extern void bnet_JsonSubString_CopyTo_300_1(uint64_t* in, void* out);
 
-bool bnet_ConversionUtil_ConvertStringT_Convert_16(const void* self, void* arg, void* out)
+bool bnet_ConversionUtil_ConvertStringT_Convert_300(const void* self, void* arg, void* out)
 {
     uint64_t tmp[2];
     tmp[0] = 0;
     tmp[1] = 0;
     if (bnet_ElementNode_GetString(*reinterpret_cast<void* const*>(static_cast<const uint8_t*>(self) + 0x8), arg, tmp) == 0) {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_300_1_1_bnet_impl_StdAllocator_char(tmp, out);
+        bnet_JsonSubString_CopyTo_300_1(tmp, out);
         return true;
     }
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_16
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_300
 
 // @f4 0x1426d0d40
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_17 {
-// bnet_ConversionUtil_ConvertStringT_Convert_17: reads the value of a key from a JSON object into the destination through bnet_JsonSubString_CopyTo_bnet_impl_FixedString_300_1_1_bnet_impl_StdAllocator_char. When the
+namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_300_0 {
+// bnet_ConversionUtil_ConvertStringT_Convert_300_0: reads the value of a key from a JSON object into the destination through bnet_JsonSubString_CopyTo_300_1. When the
 // key is missing it logs "<reader name>: "<key>" not found in JSON", records error 5 (category 0x20000) and returns
 // false. The reader is a private stand-in in own words; EscapedStringView is named by the symbol
 // map.
@@ -838,7 +838,7 @@ struct EscapedStringView
     uint64_t unknown008;
 };
 
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_300_1_1_bnet_impl_StdAllocator_char(const EscapedStringView* view, void* destination);
+void bnet_JsonSubString_CopyTo_300_1(const EscapedStringView* view, void* destination);
 
 const uint64_t kKeyNotFound = 0x0002000000000005;   // error 5 in category 0x20000
 
@@ -854,61 +854,61 @@ struct JsonReader
 };
 
 int bnet_ElementNode_GetString(JsonObject* object, const char* key, EscapedStringView* view);
-void bnet_impl_detail_FixedString_format_8(Log* log, const char* format, ...);
+void bnet_impl_detail_FixedString_format_512_0(Log* log, const char* format, ...);
 
-bool bnet_ConversionUtil_ConvertStringT_Convert_17(JsonReader* reader, const char* key, void* destination)
+bool bnet_ConversionUtil_ConvertStringT_Convert_300_0(JsonReader* reader, const char* key, void* destination)
 {
     EscapedStringView view = {};
     if (bnet_ElementNode_GetString(reader->object, key, &view) == 0)
     {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_300_1_1_bnet_impl_StdAllocator_char(&view, destination);
+        bnet_JsonSubString_CopyTo_300_1(&view, destination);
         return true;
     }
-    bnet_impl_detail_FixedString_format_8(reader->log, "%s: \"%s\" not found in JSON", reader->name, key);
+    bnet_impl_detail_FixedString_format_512_0(reader->log, "%s: \"%s\" not found in JSON", reader->name, key);
     *reader->error = kKeyNotFound;
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_17
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_300_0
 
 // @f4 0x1426d0dd0
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_18 {
+namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_40 {
 extern int bnet_ElementNode_GetString(void* obj, void* arg, uint64_t* out);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(uint64_t* in, void* out);
+extern void bnet_JsonSubString_CopyTo_40_1(uint64_t* in, void* out);
 
-bool bnet_ConversionUtil_ConvertStringT_Convert_18(const void* self, void* arg, void* out)
+bool bnet_ConversionUtil_ConvertStringT_Convert_40(const void* self, void* arg, void* out)
 {
     uint64_t tmp[2];
     tmp[0] = 0;
     tmp[1] = 0;
     if (bnet_ElementNode_GetString(*reinterpret_cast<void* const*>(static_cast<const uint8_t*>(self) + 0x8), arg, tmp) == 0) {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(tmp, out);
+        bnet_JsonSubString_CopyTo_40_1(tmp, out);
         return true;
     }
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_18
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_40
 
 // @f4 0x1426d0e20
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_19 {
+namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_200 {
 extern int bnet_ElementNode_GetString(void* obj, void* arg, uint64_t* out);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_200_1_1_bnet_impl_StdAllocator_char(uint64_t* in, void* out);
+extern void bnet_JsonSubString_CopyTo_200_1(uint64_t* in, void* out);
 
-bool bnet_ConversionUtil_ConvertStringT_Convert_19(const void* self, void* arg, void* out)
+bool bnet_ConversionUtil_ConvertStringT_Convert_200(const void* self, void* arg, void* out)
 {
     uint64_t tmp[2];
     tmp[0] = 0;
     tmp[1] = 0;
     if (bnet_ElementNode_GetString(*reinterpret_cast<void* const*>(static_cast<const uint8_t*>(self) + 0x8), arg, tmp) == 0) {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_200_1_1_bnet_impl_StdAllocator_char(tmp, out);
+        bnet_JsonSubString_CopyTo_200_1(tmp, out);
         return true;
     }
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_19
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_200
 
 // @f4 0x1426d3890
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_20 {
-// bnet_ConversionUtil_ConvertStringT_Convert_20: reads the value of a key from a JSON object into the destination through bnet_JsonSubString_CopyTo_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char. When the
+namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_10_0 {
+// bnet_ConversionUtil_ConvertStringT_Convert_10_0: reads the value of a key from a JSON object into the destination through bnet_JsonSubString_CopyTo_10_1. When the
 // key is missing it logs "<reader name>: "<key>" not found in JSON", records error 5 (category 0x20000) and returns
 // false. The reader is a private stand-in in own words; EscapedStringView is named by the symbol
 // map.
@@ -919,7 +919,7 @@ struct EscapedStringView
     uint64_t unknown008;
 };
 
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char(const EscapedStringView* view, void* destination);
+void bnet_JsonSubString_CopyTo_10_1(const EscapedStringView* view, void* destination);
 
 const uint64_t kKeyNotFound = 0x0002000000000005;   // error 5 in category 0x20000
 
@@ -935,25 +935,25 @@ struct JsonReader
 };
 
 int bnet_ElementNode_GetString(JsonObject* object, const char* key, EscapedStringView* view);
-void bnet_impl_detail_FixedString_format_8(Log* log, const char* format, ...);
+void bnet_impl_detail_FixedString_format_512_0(Log* log, const char* format, ...);
 
-bool bnet_ConversionUtil_ConvertStringT_Convert_20(JsonReader* reader, const char* key, void* destination)
+bool bnet_ConversionUtil_ConvertStringT_Convert_10_0(JsonReader* reader, const char* key, void* destination)
 {
     EscapedStringView view = {};
     if (bnet_ElementNode_GetString(reader->object, key, &view) == 0)
     {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char(&view, destination);
+        bnet_JsonSubString_CopyTo_10_1(&view, destination);
         return true;
     }
-    bnet_impl_detail_FixedString_format_8(reader->log, "%s: \"%s\" not found in JSON", reader->name, key);
+    bnet_impl_detail_FixedString_format_512_0(reader->log, "%s: \"%s\" not found in JSON", reader->name, key);
     *reader->error = kKeyNotFound;
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_20
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_10_0
 
 // @f4 0x1426d3920
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_21 {
-// bnet_ConversionUtil_ConvertStringT_Convert_21: reads the value of a key from a JSON object into the destination through bnet_JsonSubString_CopyTo_bnet_impl_FixedString_500_1_1_bnet_impl_StdAllocator_char. When the
+namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_500_0 {
+// bnet_ConversionUtil_ConvertStringT_Convert_500_0: reads the value of a key from a JSON object into the destination through bnet_JsonSubString_CopyTo_500_1. When the
 // key is missing it logs "<reader name>: "<key>" not found in JSON", records error 5 (category 0x20000) and returns
 // false. The reader is a private stand-in in own words; EscapedStringView is named by the symbol
 // map.
@@ -964,7 +964,7 @@ struct EscapedStringView
     uint64_t unknown008;
 };
 
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_500_1_1_bnet_impl_StdAllocator_char(const EscapedStringView* view, void* destination);
+void bnet_JsonSubString_CopyTo_500_1(const EscapedStringView* view, void* destination);
 
 const uint64_t kKeyNotFound = 0x0002000000000005;   // error 5 in category 0x20000
 
@@ -980,25 +980,25 @@ struct JsonReader
 };
 
 int bnet_ElementNode_GetString(JsonObject* object, const char* key, EscapedStringView* view);
-void bnet_impl_detail_FixedString_format_8(Log* log, const char* format, ...);
+void bnet_impl_detail_FixedString_format_512_0(Log* log, const char* format, ...);
 
-bool bnet_ConversionUtil_ConvertStringT_Convert_21(JsonReader* reader, const char* key, void* destination)
+bool bnet_ConversionUtil_ConvertStringT_Convert_500_0(JsonReader* reader, const char* key, void* destination)
 {
     EscapedStringView view = {};
     if (bnet_ElementNode_GetString(reader->object, key, &view) == 0)
     {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_500_1_1_bnet_impl_StdAllocator_char(&view, destination);
+        bnet_JsonSubString_CopyTo_500_1(&view, destination);
         return true;
     }
-    bnet_impl_detail_FixedString_format_8(reader->log, "%s: \"%s\" not found in JSON", reader->name, key);
+    bnet_impl_detail_FixedString_format_512_0(reader->log, "%s: \"%s\" not found in JSON", reader->name, key);
     *reader->error = kKeyNotFound;
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_21
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_500_0
 
 // @f4 0x1426d7c80
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_22 {
-// bnet_ConversionUtil_ConvertStringT_Convert_22: reads field a_key from a JSON object into a_out. When the field is missing,
+namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_16_0 {
+// bnet_ConversionUtil_ConvertStringT_Convert_16_0: reads field a_key from a JSON object into a_out. When the field is missing,
 // logs "<reader>: "<key>" not found in JSON" and records error 0x2000000000005.
 
 struct JsonValue
@@ -1011,12 +1011,12 @@ struct JsonObject;
 struct JsonLog;
 
 int bnet_ElementNode_GetString(JsonObject* a_object, const char* a_key, JsonValue* a_value);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_16_1_0_bnet_impl_StdAllocator_char(JsonValue* a_value, void* a_out);
-void bnet_impl_detail_FixedString_format_8(JsonLog* a_log, const char* a_format, ...);
+void bnet_JsonSubString_CopyTo_16_0(JsonValue* a_value, void* a_out);
+void bnet_impl_detail_FixedString_format_512_0(JsonLog* a_log, const char* a_format, ...);
 
 struct JsonFieldReader
 {
-    bool bnet_ConversionUtil_ConvertStringT_Convert_22(const char* a_key, void* a_out);
+    bool bnet_ConversionUtil_ConvertStringT_Convert_16_0(const char* a_key, void* a_out);
 
     const char* name;
     JsonObject* object;
@@ -1024,23 +1024,23 @@ struct JsonFieldReader
     JsonLog* log;
 };
 
-bool JsonFieldReader::bnet_ConversionUtil_ConvertStringT_Convert_22(const char* a_key, void* a_out)
+bool JsonFieldReader::bnet_ConversionUtil_ConvertStringT_Convert_16_0(const char* a_key, void* a_out)
 {
     JsonValue value;
     value.type = 0;
     value.data = 0;
     if (bnet_ElementNode_GetString(object, a_key, &value) == 0) {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_16_1_0_bnet_impl_StdAllocator_char(&value, a_out);
+        bnet_JsonSubString_CopyTo_16_0(&value, a_out);
         return true;
     }
-    bnet_impl_detail_FixedString_format_8(log, "%s: \"%s\" not found in JSON", name, a_key);
+    bnet_impl_detail_FixedString_format_512_0(log, "%s: \"%s\" not found in JSON", name, a_key);
     *error = 0x2000000000005ULL;
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_22
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_16_0
 
 // @f4 0x1426d7d10
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_23 {
+namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_1000_0 {
 struct JsonObject;
 struct JsonReaderLog;
 struct JsonValue
@@ -1062,20 +1062,20 @@ struct JsonReader
 };
 
 int bnet_ElementNode_GetString(JsonObject* object, const char* key, JsonValue* value);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_1000_1_0_bnet_impl_StdAllocator_char(JsonValue* value, void* destination);
-void bnet_impl_detail_FixedString_format_8(JsonReaderLog* log, const char* format, ...);
+void bnet_JsonSubString_CopyTo_1000_0(JsonValue* value, void* destination);
+void bnet_impl_detail_FixedString_format_512_0(JsonReaderLog* log, const char* format, ...);
 
-bool bnet_ConversionUtil_ConvertStringT_Convert_23(JsonReader* reader, const char* key, void* destination)
+bool bnet_ConversionUtil_ConvertStringT_Convert_1000_0(JsonReader* reader, const char* key, void* destination)
 {
     JsonValue value = { 0, 0 };
     if (!bnet_ElementNode_GetString(reader->object, key, &value))
     {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_1000_1_0_bnet_impl_StdAllocator_char(&value, destination);
+        bnet_JsonSubString_CopyTo_1000_0(&value, destination);
         return true;
     }
 
-    bnet_impl_detail_FixedString_format_8(reader->log, "%s: \"%s\" not found in JSON", reader->context, key);
+    bnet_impl_detail_FixedString_format_512_0(reader->log, "%s: \"%s\" not found in JSON", reader->context, key);
     reader->error->code = JsonReadError::MissingKey;
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_23
+}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_1000_0

@@ -62,10 +62,10 @@ namespace std
 extern "C"
 {
 	void std_vector_int_bnet_impl_StdAllocator_int_Reallocate(IntegerArray*, unsigned __int64);
-	void std_vector_int_bnet_impl_StdAllocator_int_Reserve_u_int64(IntegerArray*, int);
+	void std_vector_int_bnet_impl_StdAllocator_int_Reserve(IntegerArray*, int);
 	void std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2(IntegerArray*, int*);
 	StringResult* bnet_BasicSubString_char_str(char*, StringResult*);
-	void bnet_impl_FixedVector_CopyStaticToDynamic_25(IntegerArray*, unsigned __int64);
+	void bnet_impl_FixedVector_CopyStaticToDynamic_int_32(IntegerArray*, unsigned __int64);
 	int bnet_ElementNode_GetNodeReference(void*, char*, ElementCollection**, int);
 }
 
@@ -110,7 +110,7 @@ extern "C" int bnet_ElementNode_GetIntegerArray(void* element_node, char* name, 
 					if (&vector_value >= values.end || values.begin > &vector_value)
 					{
 						if (values.end == values.capacity)
-							std_vector_int_bnet_impl_StdAllocator_int_Reserve_u_int64(&values, 1);
+							std_vector_int_bnet_impl_StdAllocator_int_Reserve(&values, 1);
 						if (values.end != nullptr)
 							*values.end = parsed_value;
 					}
@@ -118,7 +118,7 @@ extern "C" int bnet_ElementNode_GetIntegerArray(void* element_node, char* name, 
 					{
 						__int64 source_index = &vector_value - values.begin;
 						if (values.end == values.capacity)
-							std_vector_int_bnet_impl_StdAllocator_int_Reserve_u_int64(&values, 1);
+							std_vector_int_bnet_impl_StdAllocator_int_Reserve(&values, 1);
 						if (values.end != nullptr)
 							*values.end = values.begin[source_index];
 					}
@@ -130,7 +130,7 @@ extern "C" int bnet_ElementNode_GetIntegerArray(void* element_node, char* name, 
 					unsigned __int64 new_size = values.size + 1;
 					if (new_size > 32)
 					{
-						bnet_impl_FixedVector_CopyStaticToDynamic_25(&values, new_size);
+						bnet_impl_FixedVector_CopyStaticToDynamic_int_32(&values, new_size);
 						std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2(&values, &vector_value);
 						values.size = values.end - values.begin;
 					}
@@ -521,7 +521,7 @@ using namespace bnet;
 
 // Q14: the splitter only writes through its own arguments (what the original build knew of its unit); keeps the parts cached
 __declspec(noalias) void bnet_ElementNode_TokenizeString(const char* apPath, char acSeparator, PathParts& arParts);
-const JsonElement* std_Find_if_bnet_ElementNode_bnet_KeyIs_bnet_ElementNode_bnet_ElementNode_bnet_KeyIs(const JsonElement* apFirst, const JsonElement* apEnd, StringRef akKey);
+const JsonElement* std_Find_if_bnet_ElementNode_bnet_KeyIs(const JsonElement* apFirst, const JsonElement* apEnd, StringRef akKey);
 
 // src: reasoned name 0x14269fb20: resolves a dotted path from a parsed JSON element to the element it names and
 // checks its type (sibling of GetJsonElementValue, 0x14269fcc0, which returns the element's value instead).
@@ -553,7 +553,7 @@ JsonError GetJsonElement(const JsonElement* apElement, const char* apPath, const
     const JsonElement* pFound;
     for (;;)
     {
-        const JsonElement* pChild = std_Find_if_bnet_ElementNode_bnet_KeyIs_bnet_ElementNode_bnet_ElementNode_bnet_KeyIs(pFirst, pLast, kParts.GetPart(i));
+        const JsonElement* pChild = std_Find_if_bnet_ElementNode_bnet_KeyIs(pFirst, pLast, kParts.GetPart(i));
         if (pChild == pLast)
             return JSON_ERROR_NOT_FOUND;
         if (uiCount == i + 1)
@@ -672,13 +672,13 @@ inline const T* JsonChildArray<T>::end() const
     return pNodes + uiCount;
 }
 
-struct PathParts_14269fcc0
+struct LocalPathParts
 {
     std::vector<StringRef, _impl::StdAllocator<StringRef> > kHeap;
     size_t uiCount;
     StringRef akInlineParts[10];
 
-    PathParts_14269fcc0() : uiCount(0) {}
+    LocalPathParts() : uiCount(0) {}
     const StringRef& operator[](size_t auiIndex) const
     {
         return !kHeap.empty() ? kHeap[auiIndex] : akInlineParts[auiIndex];
@@ -715,8 +715,8 @@ struct PathParts_14269fcc0
 
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* apText);
 
-// Q14: Defined in-unit (as in the original TU) so intra-TU alias analysis proves PathParts does not escape across std_Find_if_bnet_ElementNode_bnet_KeyIs_bnet_ElementNode_bnet_ElementNode_bnet_KeyIs.
-void bnet_ElementNode_TokenizeString(const char* apText, char acSeparator, bnet::PathParts_14269fcc0& arParts)
+// Q14: Defined in-unit (as in the original TU) so intra-TU alias analysis proves PathParts does not escape across std_Find_if_bnet_ElementNode_bnet_KeyIs.
+void bnet_ElementNode_TokenizeString(const char* apText, char acSeparator, bnet::LocalPathParts& arParts)
 {
     arParts.clear();
     size_t uiStart = 0;
@@ -738,7 +738,7 @@ void bnet_ElementNode_TokenizeString(const char* apText, char acSeparator, bnet:
     }
 }
 
-const bnet::JsonElement* std_Find_if_bnet_ElementNode_bnet_KeyIs_bnet_ElementNode_bnet_ElementNode_bnet_KeyIs(
+const bnet::JsonElement* std_Find_if_bnet_ElementNode_bnet_KeyIs(
     const bnet::JsonElement* apFirst,
     const bnet::JsonElement* apLast,
     bnet::StringRef akName);
@@ -749,7 +749,7 @@ inline const bnet::JsonElement* FindChildByName(
     const bnet::JsonElement* apLast,
     bnet::StringRef akName)
 {
-    return std_Find_if_bnet_ElementNode_bnet_KeyIs_bnet_ElementNode_bnet_ElementNode_bnet_KeyIs(apFirst, apLast, akName);
+    return std_Find_if_bnet_ElementNode_bnet_KeyIs(apFirst, apLast, akName);
 }
 
 // src: reasoned name 0x14269fcc0: walks a dotted path from a parsed JSON element and extracts its raw value when its type matches.
@@ -770,7 +770,7 @@ bnet::JsonError GetJsonElementValue(
         return kJsonSuccess;
     }
 
-    PathParts_14269fcc0 kParts;
+    LocalPathParts kParts;
     bnet_ElementNode_TokenizeString(apPath, '.', kParts);
     if (kParts.size() == 0)
         return kJsonEmptyPath;
@@ -806,7 +806,7 @@ bnet::JsonError GetJsonElementValue(
 
 // @f4 0x14269ff50
 namespace ns_bnet_ElementNode_GetSizeType {
-extern char string_2954[];
+extern char str_Iu[];
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* p);
 
 namespace std
@@ -860,7 +860,7 @@ namespace _detail
 
     struct StringView
     {
-        _detail::FixedString<char, 32, 1, 1, StdAllocator<char> > bnet_BasicSubString_str() const;
+        _detail::FixedString<char, 32, 1, 1, StdAllocator<char> > bnet_BasicSubString_str_32() const;
 
         bool Contains(char c) const
         {
@@ -888,7 +888,7 @@ int bnet_ElementNode_GetSizeType(const void* apObject, const char* apKey, unsign
     {
         if (kView.Contains('.') || kView.Contains('-'))
             return 22;
-        sscanf_s(kView.bnet_BasicSubString_str().c_str(), string_2954, apValue);
+        sscanf_s(kView.bnet_BasicSubString_str_32().c_str(), str_Iu, apValue);
     }
     return iResult;
 }

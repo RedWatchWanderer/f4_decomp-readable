@@ -51,7 +51,7 @@ struct ActorMethods {
     static const ActorMethods& Get(Actor* actor) { return **reinterpret_cast<const ActorMethods* const*>(actor); }
 };
 extern Actor* pPlayer_2;
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 extern bool TESObjectREFR_CanUnequipObject(const TESObjectREFR*, const BGSObjectInstance&, const BGSEquipSlot*) throw();
 class AIProcess { public: NiNode* GetWeaponBone(const Actor&, const BipedPtr&, BGSEquipIndex) throw(); };
 extern void TESObjectREFR_SetItemOwnership(TESObjectREFR*, TESBoundObject*, unsigned, TESBoundObject*) throw();
@@ -94,9 +94,9 @@ int lambda_1d36bcd47426e10ec8ea27afcb2c2c39::operator()(const EquippedItem& arEq
             bone->worldRotate.ToEulerAnglesXYZ(rotate.x, rotate.y, rotate.z);
             replacement.assign(bone->GetChild(0));
         } else {
-            rotate.x = NiPoint3_ZERO_2.x;
-            rotate.y = NiPoint3_ZERO_2.y;
-            rotate.z = NiPoint3_ZERO_2.z;
+            rotate.x = NiPoint3_ZERO.x;
+            rotate.y = NiPoint3_ZERO.y;
+            rotate.z = NiPoint3_ZERO.z;
             replacement.assign(0);
         }
         if (setOwnership)

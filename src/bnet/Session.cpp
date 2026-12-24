@@ -202,7 +202,7 @@ AsyncOperationProxy bnet_Session_Resume(Session* apSession, const void* apArg)
 // @f4 0x1426c3a10
 namespace ns_bnet_Session_GameCodeAuthRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -232,7 +232,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -241,7 +241,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x1426c8530
 namespace ns_bnet_Session_GameAccountGameCodeAuthRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -271,7 +271,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }

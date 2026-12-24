@@ -19,7 +19,7 @@ template <class Q, class T, uint32_t N, uint32_t Z> class ObjQueueBase {
 };
 }
 
-extern "C" uint8_t BSResource_Streamer_deadbeef_15[];
+extern "C" uint8_t BSResource_Streamer_deadbeef_ScaleformFile[];
 
 struct BSNonReentrantSpinLock {
     uint32_t uiLock;
@@ -88,7 +88,7 @@ BSResource::Streamer<BSResource::TargetHandle, 2>::Streamer()
     : IDGen(0)
 {
     pRoot = 0;
-    pTombstone = reinterpret_cast<ReqT*>(BSResource_Streamer_deadbeef_15);
+    pTombstone = reinterpret_cast<ReqT*>(BSResource_Streamer_deadbeef_ScaleformFile);
     pLowest = 0;
     TableActive = 0;
     RescheduleSearchRequest.KeyHigh = 0;

@@ -69,8 +69,8 @@ public:
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -167,8 +167,8 @@ struct ImageSpaceManager {
 };
 extern ImageSpaceManager* ImageSpaceManager_pInstance;
 extern float ImageSpaceEffectScalableAmbientObscurance_fBias;
-extern void ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_3(ImageSpaceEffect*, int, int, int, int, int, int, int, int, int);
-extern void ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(ImageSpaceEffect*, int, ImageSpaceEffect*, ImageSpaceEffectParam*, int);
+extern void ImageSpaceEffect_SetEffectInputs_4(ImageSpaceEffect*, int, int, int, int, int, int, int, int, int);
+extern void ImageSpaceEffect_SetEffect(ImageSpaceEffect*, int, ImageSpaceEffect*, ImageSpaceEffectParam*, int);
 
 class ImageSpaceEffectScalableAmbientObscurance : public ImageSpaceEffect {
 public:
@@ -185,13 +185,13 @@ void ImageSpaceEffectScalableAmbientObscurance::ActivateEditorMode() {
     shader->bIsActive = true;
     param->ResizeConstantGroup(shader->VertexConstantNamesA.size - 1, shader->PixelConstantNamesA.size);
     pEffectParamList.SetAt(5, param);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_3(this, 5, 5, 3, 12, 4, 2, 0, 0, 0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(this, 5, shader, param, 11);
+    ImageSpaceEffect_SetEffectInputs_4(this, 5, 5, 3, 12, 4, 2, 0, 0, 0);
+    ImageSpaceEffect_SetEffect(this, 5, shader, param, 11);
     shader->bIsActive = true;
     param->ResizeConstantGroup(shader->VertexConstantNamesA.size - 1, shader->PixelConstantNamesA.size);
     pEffectParamList.SetAt(6, param);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_3(this, 6, 5, 3, 11, 4, 2, 0, 0, 0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(this, 6, shader, param, 12);
+    ImageSpaceEffect_SetEffectInputs_4(this, 6, 5, 3, 11, 4, 2, 0, 0, 0);
+    ImageSpaceEffect_SetEffect(this, 6, shader, param, 12);
     ImageSpaceEffectScalableAmbientObscurance_fBias = 5.0f;
     EditorMode = true;
 }

@@ -6,12 +6,12 @@
 #include <new>
 
 // @f4 0x1426dea10
-namespace ns_bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_char_u_int64_bool_bool {
+namespace ns_bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_bool {
 // Reads one named value out of a JSON object and records a diagnostic on failure.
 // The context pointer is forwarded to the lookup helper.
 
 int bnet_ElementNode_GetUnsignedLongLong(void* value, const char* name, void* context);
-void bnet_impl_detail_FixedString_format_8(void* errorLog, const char* format, const char* owner, const char* name);
+void bnet_impl_detail_FixedString_format_512_0(void* errorLog, const char* format, const char* owner, const char* name);
 
 struct JSONField
 {
@@ -21,28 +21,28 @@ struct JSONField
     void* errorLog;      // 0x18
 };
 
-bool bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_char_u_int64_bool_bool(JSONField* field, const char* name, void* context, bool optional, bool allowNull)
+bool bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_bool(JSONField* field, const char* name, void* context, bool optional, bool allowNull)
 {
     int status = bnet_ElementNode_GetUnsignedLongLong(field->value, name, context);
     if (status == 0)
         return true;
     if (status == 0x22) {
         if (!allowNull) {
-            bnet_impl_detail_FixedString_format_8(field->errorLog, "%s: \"%s\" was null in JSON", field->owner, name);
+            bnet_impl_detail_FixedString_format_512_0(field->errorLog, "%s: \"%s\" was null in JSON", field->owner, name);
             *field->result = 0x2000000000006;
         }
     } else if (!optional) {
         if (status == 0x21) {
-            bnet_impl_detail_FixedString_format_8(field->errorLog, "%s: \"%s\" not found in JSON", field->owner, name);
+            bnet_impl_detail_FixedString_format_512_0(field->errorLog, "%s: \"%s\" not found in JSON", field->owner, name);
             *field->result = 0x2000000000005;
         } else {
-            bnet_impl_detail_FixedString_format_8(field->errorLog, "%s: \"%s\" was invalid in JSON", field->owner, name);
+            bnet_impl_detail_FixedString_format_512_0(field->errorLog, "%s: \"%s\" was invalid in JSON", field->owner, name);
             *field->result = 0x2000000000006;
         }
     }
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_char_u_int64_bool_bool
+}   // namespace ns_bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_bool
 
 // @f4 0x1426e1a50
 namespace ns_bnet_ConversionUtil_ConvertUnsignedInteger64T_ctor {
@@ -66,12 +66,12 @@ extern "C" TargetStruct* bnet_ConversionUtil_ConvertUnsignedInteger64T_ctor(Targ
 }   // namespace ns_bnet_ConversionUtil_ConvertUnsignedInteger64T_ctor
 
 // @f4 0x1426e1b10
-namespace ns_bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_char_u_int64 {
-void* bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_char_u_int64_bool_bool(void* a, void* b, void* c, void* d, bool flag);
+namespace ns_bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call {
+void* bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_bool(void* a, void* b, void* c, void* d, bool flag);
 
-// Calls bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_char_u_int64_bool_bool with a null fourth argument and the flag clear.
-void* bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_char_u_int64(void* a, void* b, void* c)
+// Calls bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_bool with a null fourth argument and the flag clear.
+void* bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call(void* a, void* b, void* c)
 {
-    return bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_char_u_int64_bool_bool(a, b, c, 0, false);
+    return bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_bool(a, b, c, 0, false);
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_char_u_int64
+}   // namespace ns_bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call

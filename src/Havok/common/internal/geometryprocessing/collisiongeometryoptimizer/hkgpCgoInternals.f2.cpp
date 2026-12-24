@@ -69,7 +69,7 @@ namespace hkAlgorithm
 }   // namespace ns_hkAlgorithm_quickSortRecursive_float_hkAlgorithm_less_float
 
 // @f4 0x1419f5080
-namespace ns_hkAlgorithm_quickSortRecursive_hkgpCgoInternals {
+namespace ns_hkAlgorithm_quickSortRecursive_hkgpCgo {
 namespace hkgpCgo {
 struct ClusterData {
     float m_errorRange[2];
@@ -107,10 +107,10 @@ begin:
     if (j < h) { d = j; goto begin; }
 }
 }
-}   // namespace ns_hkAlgorithm_quickSortRecursive_hkgpCgoInternals
+}   // namespace ns_hkAlgorithm_quickSortRecursive_hkgpCgo
 
 // @f4 0x1419f52b0
-namespace ns_hkAlgorithm_quickSortRecursive_hkgpCgoInternals_3 {
+namespace ns_hkAlgorithm_quickSortRecursive_Set {
 namespace hkgpCgoInternal
 {
     struct Set
@@ -193,10 +193,10 @@ namespace hkAlgorithm
     typedef hkgpCgoInternal::Set Set;
     template void quickSortRecursive<Set, greater<Set> >(Set* pArr, int d, int h, greater<Set> cmpLess);
 }
-}   // namespace ns_hkAlgorithm_quickSortRecursive_hkgpCgoInternals_3
+}   // namespace ns_hkAlgorithm_quickSortRecursive_Set
 
 // @f4 0x1419f6630
-namespace ns_hkSortedTree_insertNode_hkgpCgoInternals {
+namespace ns_hkSortedTree_insertNode_hkgpCgoInternal {
 struct hkgpEdge
 {
     char pad00[0x40];
@@ -293,4 +293,4 @@ void hkSortedTree<hkgpCgoInternal::EdgeInfo*, hkgpCgoInternal::EdgeInfo, int, 16
         newNode.m_children[0] = 0;
     }
 }
-}   // namespace ns_hkSortedTree_insertNode_hkgpCgoInternals
+}   // namespace ns_hkSortedTree_insertNode_hkgpCgoInternal

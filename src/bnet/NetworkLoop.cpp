@@ -1,17 +1,59 @@
 // Functions of bnet/NetworkLoop in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
-#include <bitset>
-#include <intrin.h>
-#include <vector>
-#include <atomic>
-#include <type_traits>
 #include <utility>
-#include <stdexcept>
 #include <memory>
+#include <type_traits>
+#include <windows.h>
+#include <vector>
+#include <intrin.h>
+#include <stdexcept>
+#include <bitset>
+#include <atomic>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <string.h>
+
+// @f4 0x1425f4770
+namespace ns_bnet_NetworkLoop_GetSleepTime {
+struct Obj {
+    char m_pad_0x0[0xd448];
+    int m_value;
+};
+
+int bnet_NetworkLoop_GetSleepTime(Obj* self) { return self->m_value; }
+}   // namespace ns_bnet_NetworkLoop_GetSleepTime
+
+// @f4 0x1425f4790
+namespace ns_bnet_NetworkLoop_GetThreadId {
+// src: PDB 1.10.155 0x1425f4790
+struct Src { char pad[0xd588]; uint32_t value; uint8_t has; };
+
+struct Opt { volatile uint32_t value; uint8_t has; };
+Opt* bnet_NetworkLoop_GetThreadId(Src* src, Opt* out) {
+    Opt tmp[2]; tmp[0].value = 0;
+    out->has = src->has;
+    if (src->has) out->value = src->value;
+    return out;
+}
+}   // namespace ns_bnet_NetworkLoop_GetThreadId
+
+// @f4 0x1425f5f80
+namespace ns_bnet_NetworkLoop_Terminate {
+// Reasoned: sets the busy flag at 0xd468; returns the previous value.
+struct bnet_NetworkLoop_Terminate_Object
+{
+    long bnet_NetworkLoop_Terminate();
+
+    uint8_t       unk0000[0xd468];
+    volatile long busy; // 0xd468
+};
+
+long bnet_NetworkLoop_Terminate_Object::bnet_NetworkLoop_Terminate()
+{
+    return _InterlockedExchange(&busy, 1);
+}
+}   // namespace ns_bnet_NetworkLoop_Terminate
 
 // @f4 0x142646380
 namespace ns_bnet_NetworkLoop_ctor {
@@ -169,7 +211,7 @@ extern const void* const bnet_IProducerConsumerQueue_bnet_UniquePtr_bnet_Job_vft
 // `eh vector destructor iterator'
 void eh_vector_destructor_iterator(void* apArray, unsigned __int64 auiSize, int aiCount, void (*apDtor)(void*));
 // the destructor of one queue slot
-void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor(void* apSlot);
+void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job(void* apSlot);
 // the base destructor
 void bnet_detail_Composite_dtor(void* apThis);
 
@@ -196,7 +238,7 @@ struct JobQueueSlot {
 
 // src: RTTI (the fixed two-slot producer/consumer job queue)
 struct JobQueue : public IProducerConsumerQueueJob {
-    ~JobQueue() { eh_vector_destructor_iterator(Slots, sizeof(JobQueueSlot), 2, bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor); }
+    ~JobQueue() { eh_vector_destructor_iterator(Slots, sizeof(JobQueueSlot), 2, bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job); }
 
     void* pHead;              // 08
     JobQueueSlot Slots[2];    // 10
@@ -214,13 +256,13 @@ struct IHttpConnectionProvider {
 
 struct ConnectionListBase;
 struct ConnectionList;
-void std_vector_Tidy_14(ConnectionListBase* apList);   // the list's base destructor
-void bnet_impl_FixedVector_ClearStaticBuffer_15(ConnectionList* apList);   // clear when empty
-void std_vector_clear_8(ConnectionList* apList);   // clear when not empty
+void std_vector_Tidy_NetworkLoop(ConnectionListBase* apList);   // the list's base destructor
+void bnet_impl_FixedVector_ClearStaticBuffer_NetworkLoop(ConnectionList* apList);   // clear when empty
+void std_vector_clear_NetworkLoop(ConnectionList* apList);   // clear when not empty
 
 // src: RTTI (the list's storage, destroyed out of line)
 struct ConnectionListBase {
-    ~ConnectionListBase() { std_vector_Tidy_14(this); }
+    ~ConnectionListBase() { std_vector_Tidy_NetworkLoop(this); }
 
     void* pBegin;   // 00
     void* pEnd;     // 08
@@ -233,9 +275,9 @@ struct ConnectionList : public ConnectionListBase {
     ~ConnectionList()
     {
         if (pBegin == pEnd)
-            bnet_impl_FixedVector_ClearStaticBuffer_15(this);
+            bnet_impl_FixedVector_ClearStaticBuffer_NetworkLoop(this);
         else
-            std_vector_clear_8(this);
+            std_vector_clear_NetworkLoop(this);
         pExtra = 0;
     }
 };
@@ -311,7 +353,7 @@ bool bnet_JobProcessorCollection_DoIsCompleted(Record* object) {
 namespace ns_bnet_NetworkLoop_DoPump {
 extern "C"
 {
-    extern const char string_2[];
+    extern const char str_empty[];
     size_t bnet_impl_StringUtil_CodePointLength_char(const char* apStr);
 }
 
@@ -533,7 +575,7 @@ void bnet::NetworkLoop::DoPump()
     {
         bnet_OnInternalError_operator_call(&m_statusSink, &rStatus);
         rStatus.m_code = 0;
-        rStatus.m_message.Assign(string_2);
+        rStatus.m_message.Assign(str_empty);
     }
 
     if (IsRunning())
@@ -567,7 +609,7 @@ extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
 
-void bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(int level, const char* message);
+void bnet_Logger_Log_bnet_BdkNetworkLogT_char(int level, const char* message);
 
 namespace bnet {
 
@@ -595,7 +637,7 @@ Server* NetworkLoop::GetServerInfo(int index)
 {
     if (!IsActive(index)) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 5 && bnet_Logger_s_maxDetail >= 0)
-            bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(5, "Server not activated");
+            bnet_Logger_Log_bnet_BdkNetworkLogT_char(5, "Server not activated");
         return Begin();
     }
     int64_t slot = serverIndex[index];

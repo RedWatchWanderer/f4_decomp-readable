@@ -318,11 +318,11 @@ public:
 
 // pBoundMarker (src: PDB 1.10.155), a global the shared map does not name, read through its
 // placeholder
-extern TESBoundObject* pBoundMarker_2;
+extern TESBoundObject* pBoundMarker;
 
 // pRoomMarker (src: PDB 1.10.155), a global the shared map does not name, read through its
 // placeholder
-extern TESBoundObject* pRoomMarker_2;
+extern TESBoundObject* pRoomMarker;
 
 // src: PC_PDB_2019 0x1403e2bd0
 BSMultiBoundNode* TESObjectCELL::GetMultiBoundNode(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef)
@@ -332,7 +332,7 @@ BSMultiBoundNode* TESObjectCELL::GetMultiBoundNode(BSPointerHandle<TESObjectREFR
     if (pLoadedData && spref)
     {
         TESBoundObject* pObject = spref->data.pObjectReference;
-        if (pObject == pBoundMarker_2 || pObject == pRoomMarker_2)
+        if (pObject == pBoundMarker || pObject == pRoomMarker)
         {
             BSMultiBoundNode* pValue = 0;
             if (!GetMultiboundRefMap()->GetAtRaw(ahRef, pValue) || !pValue)

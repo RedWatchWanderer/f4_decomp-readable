@@ -1,6 +1,51 @@
 // Functions of Havok/physics/internal/collide/process/cvxhelper/hknpCvxCollisionProcessHelper in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include <emmintrin.h>
 #include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
+
+// @f4 0x141901b30
+namespace ns_hknpConvexConvexShapeBaseInterface_unpackCacheImpl {
+// src: PDB 1.10.155
+// Unpack a packed collision cache for two shape interfaces.
+
+struct hknpCacheHeader
+{
+    unsigned int  unk00;
+    unsigned char flags;
+};
+
+struct hknpShape
+{
+    virtual void v00() = 0;
+    virtual void v01() = 0;
+    virtual void v02() = 0;
+    virtual void v03() = 0;
+    virtual void v04() = 0;
+    virtual void v05() = 0;
+    virtual void v06() = 0;
+    virtual void v07() = 0;
+    virtual void v08() = 0;
+    virtual void v09() = 0;
+    virtual void v10() = 0;
+    virtual void unpack(const void* cache, int flags, void* extra) = 0;
+};
+
+void hknpConvexConvexShapeBaseInterface_unpackCacheImpl(void*,
+                   const hknpCacheHeader* cache,
+                   hknpShape* shapeA,
+                   hknpShape* shapeB,
+                   int* flagsA,
+                   void* extraA,
+                   int* flagsB,
+                   void* extraB)
+{
+    *flagsA = cache->flags >> 6;
+    *flagsB = cache->flags & 3;
+    shapeA->unpack(cache, *flagsA, extraA);
+    shapeB->unpack((const unsigned char*)cache + (cache->flags >> 6), *flagsB, extraB);
+}
+}   // namespace ns_hknpConvexConvexShapeBaseInterface_unpackCacheImpl
 
 // @f4 0x1419060a0
 namespace ns_hknpConvexConvexShapeBaseInterface_scalar_deleting_dtor {
@@ -183,3 +228,48 @@ void hknpConvexConvexShapeBaseInterface::_unpackCacheInlinedImpl(const hkcdGsk::
     sB->convertVertexIdsToVertices(cache->m_vertexIds + cache->getDimA(), dimB, verticesOfBinB);
 }
 }   // namespace ns_hknpConvexConvexShapeBaseInterface_unpackCacheInlinedImpl
+
+// @f4 0x1419083b0
+namespace ns_hknpConvexConvexShapeBaseInterface_getSupportingVertices {
+class hkcdVertex : public hkVector4f {};
+
+class hkcdShapeWithSupport
+{
+public:
+    virtual void UnknownVirtual00();
+    virtual void UnknownVirtual08();
+    virtual void UnknownVirtual10();
+    virtual void UnknownVirtual18();
+    virtual void UnknownVirtual20();
+    virtual void UnknownVirtual28();
+    virtual void UnknownVirtual30();
+    virtual void UnknownVirtual38();
+    virtual void UnknownVirtual40();
+    virtual void UnknownVirtual48();
+    virtual void getSupportingVertex(const hkVector4f& direction, hkcdVertex& vertexOut) const;
+};
+
+class hknpConvexConvexShapeBaseInterface
+{
+public:
+    virtual void UnknownVirtual00();
+    virtual void getSupportingVertices(const void* __restrict shapeA, const hkVector4f& directionA, const void* __restrict shapeB, const hkTransformf& aTb, hkcdVertex* __restrict vertexAinAOut, hkcdVertex* __restrict vertexBinBOut, hkVector4f* vertexBinAout) const;
+};
+
+// src: PC_PDB_2019 0x1419083b0
+void hknpConvexConvexShapeBaseInterface::getSupportingVertices(const void* __restrict shapeA, const hkVector4f& directionA, const void* __restrict shapeB, const hkTransformf& aTb, hkcdVertex* __restrict vertexAinAOut, hkcdVertex* __restrict vertexBinBOut, hkVector4f* vertexBinAout) const
+{
+    static_cast<const hkcdShapeWithSupport*>(shapeA)->getSupportingVertex(directionA, *vertexAinAOut);
+
+    hkVector4f negDir;
+    negDir.setNeg<4>(directionA);
+    hkVector4f directionB;
+    directionB._setRotatedInverseDir(aTb.getRotation(), negDir);
+    static_cast<const hkcdShapeWithSupport*>(shapeB)->getSupportingVertex(directionB, *vertexBinBOut);
+
+    const hkcdVertex& vertexBinB = *vertexBinBOut;
+    hkVector4f vertexB;
+    vertexB._setTransformedPos(aTb, vertexBinB);
+    vertexBinAout->setXYZ_W(vertexB, vertexBinB);
+}
+}   // namespace ns_hknpConvexConvexShapeBaseInterface_getSupportingVertices

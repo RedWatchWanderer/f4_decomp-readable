@@ -5,7 +5,7 @@
 #include <emmintrin.h>
 
 // @f4 0x141f7e920
-namespace ns_hclBonePlanesConstraintSet_ctor_void {
+namespace ns_hclBonePlanesConstraintSet_ctor_hclBonePlanesConstraintSetCpu {
 // src: PC_PDB_2019 0x141f7e920
 extern "C" void hclConstraintSet_ctor_hclConstraintSetType(void* a1, int);
 extern const unsigned long long hclBonePlanesConstraintSet_vftable;  // vtable address
@@ -30,7 +30,7 @@ void* hclBonePlanesConstraintSet_ctor(void* a1)
     obj->m_bonePlanes_size = (int)zero;
     return obj;
 }
-}   // namespace ns_hclBonePlanesConstraintSet_ctor_void
+}   // namespace ns_hclBonePlanesConstraintSet_ctor_hclBonePlanesConstraintSetCpu
 
 // @f4 0x141f7e960
 namespace ns_hclBonePlanesConstraintSet_dtor {

@@ -135,8 +135,8 @@ struct CutShape {
 extern int BSVisit_TraverseScenegraphAVObjects_lambda_ab6f60cb(NiNode*, CollectShapes&);
 extern int BSVisit_TraverseScenegraphNodes_lambda_9eb2dc37(NiNode*, FindOffset&);
 extern float BSGeometrySegmentData_FindClosestValidCutOffset(const BSGeometrySegmentData*, unsigned, const BSFixedString&, float);
-extern int lambda_566f5ad3_operator_call(const FindBone&, Shape&);
-extern int lambda_b9bbc979_operator_call(const CutShape&, Shape&);
+extern int BSDismember_lambda_566f5ad3_operator_call(const FindBone&, Shape&);
+extern int BSDismember_lambda_b9bbc979_operator_call(const CutShape&, Shape&);
 extern const __m128 BGSDismembermentManager_NegOneC;
 extern const NiTransform NiTransform_IDENTITY;
 
@@ -219,14 +219,14 @@ bool BGSDismembermentManager::DoCut(DismemberState& arInput, NiPointer<NiNode>& 
     Shape* it = shapeA.begin().current;
     Shape* last = shapeA.end().current;
     for (; it != last; ++it) {
-        if (lambda_566f5ad3_operator_call(findBone, *it) != 1)
+        if (BSDismember_lambda_566f5ad3_operator_call(findBone, *it) != 1)
             break;
     }
 
     if (foundBone) {
         CutShape cut = { &cutPos, &cutNormal, &bonedataxform, &arInput, this };
         for (Shape& shape : shapeA) {
-            if (lambda_b9bbc979_operator_call(cut, shape) != 1)
+            if (BSDismember_lambda_b9bbc979_operator_call(cut, shape) != 1)
                 break;
         }
         return true;

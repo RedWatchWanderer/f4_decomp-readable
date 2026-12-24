@@ -7,13 +7,13 @@
 namespace ns_hkbCompiledExpressionSet_getNextToken {
 extern const char *OPERATORS_2, *NUMBERS_2;
 extern hkError *hkSingleton_hkError_s_instance;
-extern unsigned __int64 hkCachedHashMap_getWithDefault_hkStringMap(void *, unsigned __int64,
+extern unsigned __int64 hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void *, unsigned __int64,
                                       unsigned __int64);
 template <class T, class Allocator> class hkStringMap {
 public:
   T getWithDefault(const char *key, T def) {
     return static_cast<T>(
-        hkCachedHashMap_getWithDefault_hkStringMap(this, reinterpret_cast<hkUlong>(key), def));
+        hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(this, reinterpret_cast<hkUlong>(key), def));
   }
 };
 
@@ -105,10 +105,10 @@ extern hkContainerHeapAllocator::Allocator hkContainerTempAllocator_s_alloc;
 inline hkMemoryAllocator &getTempAllocator() { return hkContainerTempAllocator_s_alloc; }
 
 class NumberBuf;
-extern void hkStringBuf_ctor_char_int(NumberBuf *self, const char *s, int len);
+extern void hkStringBuf_ctor_int(NumberBuf *self, const char *s, int len);
 class NumberBuf {
 public:
-  NumberBuf(const char *s, int len) { hkStringBuf_ctor_char_int(this, s, len); }
+  NumberBuf(const char *s, int len) { hkStringBuf_ctor_int(this, s, len); }
   ~NumberBuf() {
     m_size = 0;
     if (m_capacityAndFlags >= 0) {

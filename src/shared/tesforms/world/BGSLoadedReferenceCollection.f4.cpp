@@ -1,10 +1,14 @@
 // Functions of shared/tesforms/world/BGSLoadedReferenceCollection in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
-#include "BSTArray.h"
-#include <intrin.h>
+#include "BSScrapArray.h"
 #include <new>
+#include "NiPoint3.h"
+#include <intrin.h>
+#include "BSTArray.h"
 #include <string.h>
 
 // @f4 0x140379a70
@@ -207,7 +211,7 @@ void LoadedReferenceMap::AddReference(TESObjectREFR* apRef)
 // @f4 0x140379b50
 namespace ns_LoadedReferenceMap_RemoveReference {
 void BSReadWriteLock_LockForWrite(void*);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(void*, int, int);
+void BSCRC32_GenerateCRC_2(void*, int, int);
 void BSReadWriteLock_UnlockWrite(void*);
 extern "C" __declspec(dllimport) int __stdcall memcpy_s(void*, size_t, const void*, size_t);
 
@@ -245,7 +249,7 @@ struct HashMap
     __forceinline bool Remove(uint32_t key)
     {
         uint32_t crc;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&crc, key, 0);
+        BSCRC32_GenerateCRC_2(&crc, key, 0);
         Entry* curTable = table;
         bool result = false;
         if (curTable != 0)
@@ -303,8 +307,312 @@ bool LoadedReferenceMap::RemoveReference(void* apRef)
 }
 }   // namespace ns_LoadedReferenceMap_RemoveReference
 
+// @f4 0x14037a500
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BGSLoadedReferenceCollection_GatherObjects {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+class TESObjectREFR;
+class HandleManager;
+
+template <int A, int B>
+class BSUntypedPointerHandle {
+public:
+    BSUntypedPointerHandle() {}
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iHandle(arOther.iHandle) {}
+    uint32_t iHandle;
+};
+
+template <class T, class H = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public H {
+public:
+    BSPointerHandle() {}
+    BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
+};
+
+class BSHandleRefObject {
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0)
+            DeleteThis();
+    }
+    long uiRefCount;
+};
+
+template <class T>
+class NiPointer {
+public:
+    NiPointer() : pObject(0) {}
+    ~NiPointer()
+    {
+        if (pObject)
+            pObject->DecRefCount();
+    }
+    T* pObject;
+};
+
+template <class T, class M>
+class BSPointerHandleManagerInterface {
+public:
+    static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arspObject);
+};
+
+class TESForm {
+public:
+    virtual ~TESForm();
+    char pad08[0x18];
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    BSTArray(uint32_t n) { InitialReserve(BSTArrayAllocatorFunctor<Allocator>(this), n, sizeof(T)); }
+    ~BSTArray()
+    {
+        if (this->QBuffer()) {
+            this->Deallocate();
+            size = 0;
+        }
+    }
+    T* begin()
+    {
+        T* p = static_cast<T*>(this->data);
+        if (!size)
+            p = 0;
+        return p;
+    }
+    T* end()
+    {
+        if (!size)
+            return 0;
+        return static_cast<T*>(this->data) + size;
+    }
+    uint32_t Add(const T& item)
+    {
+        uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), this->QAllocSize(), sizeof(T));
+        new (static_cast<T*>(this->data) + index) T(item);
+        return index;
+    }
+};
+
+enum ENUM_FORM_ID {};
+
+class FindObjectIterator {
+public:
+    struct ObjectData {
+        char pad[0x18];
+    };
+    ENUM_FORM_ID eFormType;
+    void* pObject;
+    BSPointerHandle<TESObjectREFR> hActivatingRef;
+    BSPointerHandle<TESObjectREFR> hCurrentRef;
+    float fCurrentDistanceSquared;
+    BSTArray<ObjectData, BSScrapArrayAllocator> ObjectArray;
+    NiPoint3 SearchCenter;
+    float fSearchRadius;
+};
+
+namespace BSContainer {
+enum ForEachResult { kStop = 0, kContinue = 1 };
+}
+
+class BSReadWriteLock {
+public:
+    void LockForRead();
+    void UnlockRead();
+
+    uint32_t writerThread;
+    uint32_t lockCount;
+};
+
+class BSAutoReadLock {
+public:
+    BSAutoReadLock(BSReadWriteLock& target) : lock(&target) { lock->LockForRead(); }
+    ~BSAutoReadLock()
+    {
+        if (lock)
+            lock->UnlockRead();
+    }
+
+    BSReadWriteLock* lock;
+};
+
+struct LoadedReferenceEntry {
+    uint32_t first;
+    BSPointerHandle<TESObjectREFR> second;
+    LoadedReferenceEntry* next;
+};
+
+class LoadedReferenceHashMap {
+public:
+    class iterator {
+    public:
+        iterator() : entry(0), last(0) {}
+        iterator(LoadedReferenceEntry* apTable, uint32_t size) : entry(0), last(0)
+        {
+            if (apTable) {
+                entry = apTable;
+                last = apTable + size;
+                Skip();
+            }
+        }
+        explicit iterator(LoadedReferenceEntry* apEnd) : entry(apEnd), last(apEnd) {}
+
+        bool IsValid() const { return entry >= last || entry->next; }
+        void Skip()
+        {
+            while (!IsValid())
+                ++entry;
+        }
+        iterator& operator++()
+        {
+            do {
+                ++entry;
+            } while (entry < last && !entry->next);
+            return *this;
+        }
+        bool operator!=(const iterator& o) const { return entry != o.entry; }
+        LoadedReferenceEntry* operator->() const { return entry; }
+
+        LoadedReferenceEntry* entry;
+        LoadedReferenceEntry* last;
+    };
+
+    iterator begin() { return iterator(pEntries, uiCapacity); }
+    iterator end() { return iterator(pEntries ? pEntries + uiCapacity : 0); }
+
+    template <class F>
+    void ForEach(F& arFunctor)
+    {
+        iterator it = begin();
+        iterator itEnd = end();
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+            eResult = arFunctor(it->first, it->second);
+    }
+
+    char pad00[0xc];
+    uint32_t uiCapacity;
+    char pad10[0x18];
+    LoadedReferenceEntry* pEntries;
+};
+
+class LoadedReferenceMap {
+public:
+    BSReadWriteLock kLock;
+    LoadedReferenceHashMap kMap;
+};
+
+template <class T>
+class ArrayIterator {
+public:
+    ArrayIterator(T* p) : pItem(p) {}
+    ArrayIterator(const ArrayIterator& o) : pItem(o.pItem) {}
+    bool operator!=(const ArrayIterator& o) const { return pItem != o.pItem; }
+    ArrayIterator& operator++()
+    {
+        ++pItem;
+        return *this;
+    }
+    T& operator*() const { return *pItem; }
+
+    T* pItem;
+};
+
+typedef BSTArray<LoadedReferenceMap*, BSScrapArrayAllocator> MapArray;
+
+// the lambda of GatherObjects: every capture by reference
+struct GatherVisitor {
+    BSContainer::ForEachResult operator()(uint32_t auiKey, BSPointerHandle<TESObjectREFR> ahRef) const;
+
+    FindObjectIterator& rIterator;
+    LoadedReferenceMap*& rpmap;
+    MapArray& rmapArray;
+    NiPointer<TESObjectREFR>& rspactivatingRef;
+    unsigned int& ruiFindFlags;
+};
+
+BSContainer::ForEachResult BGSLoadedReferenceCollection_lambda_b7509ea5_operator_call(const GatherVisitor& arSelf, uint32_t auiKey, BSPointerHandle<TESObjectREFR>& arhRef);
+
+inline BSContainer::ForEachResult GatherVisitor::operator()(uint32_t auiKey, BSPointerHandle<TESObjectREFR> ahRef) const
+{
+    return BGSLoadedReferenceCollection_lambda_b7509ea5_operator_call(*this, auiKey, ahRef);
+}
+
+class BGSLoadedReferenceCollection {
+public:
+    LoadedReferenceMap ItemsMap;
+    LoadedReferenceMap WeaponsMap;
+    LoadedReferenceMap AmmoMap;
+    LoadedReferenceMap ContainersMap;
+    LoadedReferenceMap ActorsMap;
+    LoadedReferenceMap* GetFormTypeMap(ENUM_FORM_ID aeFormType);
+    void GatherObjects(FindObjectIterator& arIterator, unsigned int auiFindFlags);
+};
+
+struct ObjectDistanceFunctor {
+};
+
+template <class T, class F, class A>
+uint32_t ArrayPartitionRecursive(BSTArray<T, A>& arArray, const F& arFunctor, uint32_t auiFirst, uint32_t auiLast);
+
+void ArrayQuickSortRecursive_FindObjectIterator(BSTArray<FindObjectIterator::ObjectData, BSScrapArrayAllocator>& arArray, const ObjectDistanceFunctor& arFunctor, uint32_t auiFirst, uint32_t auiLast);
+
+
+template <class T, class F, class A>
+inline void ArrayQuickSort(BSTArray<T, A>& arArray, const F& aFunctor)
+{
+    uint32_t uiCount = arArray.size;
+    if (uiCount > 1) {
+        uint32_t uiLast = uiCount - 1;
+        if (uiLast) {
+            uint32_t uiPivot = ArrayPartitionRecursive(arArray, aFunctor, 0, uiLast);
+            if (uiPivot)
+                ArrayQuickSortRecursive_FindObjectIterator(arArray, aFunctor, 0, uiPivot - 1);
+            if (uiPivot < arArray.size - 1)
+                ArrayQuickSortRecursive_FindObjectIterator(arArray, aFunctor, uiPivot + 1, uiLast);
+        }
+    }
+}
+
+// src: PC_PDB_2019 0x14037a500
+void BGSLoadedReferenceCollection::GatherObjects(FindObjectIterator& arIterator, unsigned int auiFindFlags)
+{
+    NiPointer<TESObjectREFR> spactivatingRef;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arIterator.hActivatingRef, spactivatingRef);
+    MapArray mapArray(3);
+    LoadedReferenceMap* pTypeMap = GetFormTypeMap(arIterator.eFormType);
+    mapArray.Add(pTypeMap ? pTypeMap : &ItemsMap);
+    if (auiFindFlags & 1)
+        mapArray.Add(&ContainersMap);
+    if (auiFindFlags & 6)
+        mapArray.Add(&ActorsMap);
+    ArrayIterator<LoadedReferenceMap*> itBegin(mapArray.begin());
+    ArrayIterator<LoadedReferenceMap*> itEnd(mapArray.end());
+    for (ArrayIterator<LoadedReferenceMap*>& it = itBegin; it != itEnd; ++it) {
+        LoadedReferenceMap* pmap = *it;
+        LoadedReferenceMap* pCur = pmap;
+        GatherVisitor kVisitor = { arIterator, pmap, mapArray, spactivatingRef, auiFindFlags };
+        BSAutoReadLock kLock(pCur->kLock);
+        pCur->kMap.ForEach(kVisitor);
+    }
+    if (!(0.0f >= arIterator.fSearchRadius))
+        ArrayQuickSort(arIterator.ObjectArray, ObjectDistanceFunctor());
+}
+}   // namespace ns_BGSLoadedReferenceCollection_GatherObjects
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x14037b140
-namespace ns_BSTArray_Add_BGSLoadedReferenceCollection {
+namespace ns_BSTArray_Add_FindObjectIterator {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -372,7 +680,7 @@ class Unknown_Array {
 public:
     // Constructs an entry at the end from the three values; returns its index, -1 when the array cannot grow.
     // src: PC_PDB_2019 0x14037b140 (Add)
-    uint32_t BSTArray_Add_BGSLoadedReferenceCollection(Unknown_Handle aP0, BGSObjectInstance aP1, float aP2);
+    uint32_t BSTArray_Add_FindObjectIterator(Unknown_Handle aP0, BGSObjectInstance aP1, float aP2);
 
     static void Construct(Unknown_ObjectData* apItem, Unknown_Handle aP0, BGSObjectInstance aP1, float aP2)
     {
@@ -383,7 +691,7 @@ public:
     BSTArrayBase base;
 };
 
-uint32_t Unknown_Array::BSTArray_Add_BGSLoadedReferenceCollection(Unknown_Handle aP0, BGSObjectInstance aP1, float aP2)
+uint32_t Unknown_Array::BSTArray_Add_FindObjectIterator(Unknown_Handle aP0, BGSObjectInstance aP1, float aP2)
 {
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -395,10 +703,10 @@ uint32_t Unknown_Array::BSTArray_Add_BGSLoadedReferenceCollection(Unknown_Handle
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BGSLoadedReferenceCollection
+}   // namespace ns_BSTArray_Add_FindObjectIterator
 
 // @f4 0x14037b580
-namespace ns_BSTArray_ConstructItems_BGSLoadedReferenceCollection {
+namespace ns_BSTArray_ConstructItems_FindObjectIterator {
 class CountedObject {
 public:
     virtual void DeleteThis(uint32_t flags);
@@ -421,7 +729,7 @@ public:
 };
 
 struct ObjectRecord;
-void BGSObjectInstance_ctor_BGSObjectInstance(void* destination, const ObjectRecord* source);
+void BGSObjectInstance_ctor(void* destination, const ObjectRecord* source);
 
 // A weighted slot holding a counted object.
 // A counted object paired with its owner key.
@@ -432,7 +740,7 @@ struct ObjectRecord {
 
 struct WeightedSlot {
     WeightedSlot(uint32_t id, const ObjectRecord& object, float weight) : id(id) {
-        BGSObjectInstance_ctor_BGSObjectInstance(&this->object, &object);
+        BGSObjectInstance_ctor(&this->object, &object);
         this->weight = weight;
     }
 
@@ -448,7 +756,7 @@ struct WeightedSlotArray {
 };
 
 // Constructs count slots from start onwards, each holding id, object and weight.
-void BSTArray_ConstructItems_BGSLoadedReferenceCollection(WeightedSlotArray* array, uint32_t start, uint32_t count, const uint32_t* id, ObjectRecord object, float weight) {
+void BSTArray_ConstructItems_FindObjectIterator(WeightedSlotArray* array, uint32_t start, uint32_t count, const uint32_t* id, ObjectRecord object, float weight) {
     WeightedSlot* slot = array->slots + start;
     if (count) {
         size_t remaining = count;
@@ -460,7 +768,7 @@ void BSTArray_ConstructItems_BGSLoadedReferenceCollection(WeightedSlotArray* arr
         } while (--remaining);
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_BGSLoadedReferenceCollection
+}   // namespace ns_BSTArray_ConstructItems_FindObjectIterator
 
 // @f4 0x14037bb10
 namespace ns_TESObjectREFR_ForEachInventoryItem_FindObjectIterator {
@@ -541,8 +849,8 @@ struct ScatterEntry {
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSLoadedReferenceCollection(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_uint_BSPointerHandle_TESObjectREFR(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -575,10 +883,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* k
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSLoadedReferenceCollection(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_uint_BSPointerHandle_TESObjectREFR(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) ScatterEntry(*key, *value, entry->next);

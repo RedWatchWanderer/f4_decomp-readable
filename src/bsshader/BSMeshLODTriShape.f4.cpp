@@ -24,12 +24,12 @@ protected:
 };
 
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 class NiCloningProcess;
 class MemoryContext {
 public:
-    explicit MemoryContext(unsigned int current) : previous(etMemContextS_2) { etMemContextS_2 = current; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    explicit MemoryContext(unsigned int current) : previous(etMemContextS) { etMemContextS = current; }
+    ~MemoryContext() { etMemContextS = previous; }
 private:
     unsigned int previous;
 };
@@ -112,7 +112,7 @@ NiObject* BSMeshLODTriShape::CreateClone(NiCloningProcess& kCloning)
 
 // @f4 0x1428bd300
 namespace ns_BSMeshLODTriShape_OnVisible {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 class NiCullingProcess;
 
@@ -197,8 +197,8 @@ public:
 struct ScopedContext
 {
     uint32_t saved;
-    ScopedContext(uint32_t v) throw() { saved = etMemContextS_2; etMemContextS_2 = v; }
-    ~ScopedContext() throw() { etMemContextS_2 = saved; }
+    ScopedContext(uint32_t v) throw() { saved = etMemContextS; etMemContextS = v; }
+    ~ScopedContext() throw() { etMemContextS = saved; }
 };
 
 class BSMeshLODTriShape : public BSGeometry

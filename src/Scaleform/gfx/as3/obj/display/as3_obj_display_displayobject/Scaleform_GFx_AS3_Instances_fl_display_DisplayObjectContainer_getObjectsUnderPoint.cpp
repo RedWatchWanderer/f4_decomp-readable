@@ -877,7 +877,7 @@ private:
     VU      value;
 };
 // Q14: Value::Value(Object*) (0x142065d50) is called by address; it returns the new Value through the hidden result pointer, as the constructor does
-Value Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(Object* v);
+Value Scaleform_GFx_AS3_Value_ctor_Object(Object* v);
 
 template <int Stat> class RefCountCollector;
 }}}
@@ -1544,7 +1544,7 @@ namespace Instances { namespace fl_display
                 AvmDisplayObj* avobj = ToAvmDisplayObj(arr[i]->CharToScriptableObject_Unsafe());
                 if (!avobj->GetAS3Obj())
                     avobj->CreateASInstance(true);
-                asArray->PushBack(Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(avobj->GetAS3Obj()));
+                asArray->PushBack(Scaleform_GFx_AS3_Value_ctor_Object(avobj->GetAS3Obj()));
             }
         }
         result = asArray;

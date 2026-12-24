@@ -52,11 +52,11 @@ class TESDataHandler {
     char handlerState[0x68];
     FormArray pFormArrayA[159];
 };
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // The callback consumes a 16-bit row and a 32-bit column.
 struct AddItem;
-extern void lambda_f900566a_operator_call(AddItem *, TESForm *, unsigned short, unsigned, unsigned, bool);
+extern void WorkshopMenu_lambda_f900566a_operator_call(AddItem *, TESForm *, unsigned short, unsigned, unsigned, bool);
 struct WireVisitor {
     AddItem &add;
     WorkshopMenuNode *&node;
@@ -73,7 +73,7 @@ struct RecipeVisitor {
     bool &visible;
     bool &found;
 };
-extern int lambda_d1ab9ddc_operator_call(const RecipeVisitor *, TESForm *);
+extern int WorkshopMenu_lambda_d1ab9ddc_operator_call(const RecipeVisitor *, TESForm *);
 struct KeywordVisitor {
     BGSArtObject *&art;
     bool &special;
@@ -123,7 +123,7 @@ static inline TESForm **End(const FormArray &forms) {
 }
 
 template <class Visitor> static __forceinline void ForEachForm(WorkshopFormType type, const Visitor &visit) {
-    FormArray &forms = BSTSingletonSDMBase_pinstanceS_17->pFormArrayA[type];
+    FormArray &forms = BSTSingletonSDMBase_pinstanceS_TESDataHandler->pFormArrayA[type];
     TESForm **begin = Begin(forms);
     TESForm **end = End(forms);
     for (; begin != end; ++begin)
@@ -133,7 +133,7 @@ template <class Visitor> static __forceinline void ForEachForm(WorkshopFormType 
 
 struct FindRecipe {
     RecipeVisitor visitor;
-    __forceinline int operator()(TESForm *form) const { return lambda_d1ab9ddc_operator_call(&visitor, form); }
+    __forceinline int operator()(TESForm *form) const { return WorkshopMenu_lambda_d1ab9ddc_operator_call(&visitor, form); }
 };
 static __forceinline WorkshopMenuNode *&ChildAt(WorkshopMenuNode *owner, unsigned index) {
     return static_cast<WorkshopMenuNode **>(owner->ChildA.data)[index];
@@ -154,7 +154,7 @@ void VisitSelectedChildren(WorkshopMenuNode *owner, AddItem &arForEachFunc, unsi
                                                    BGSConstructibleObject_GetMenuArt(ChildAt(owner, uiindex)->pRecipe));
             bool wire = Workshop_CheckWire(ChildAt(owner, uiindex)->pRecipe);
             if (ChildAt(owner, uiindex)->pForm && !biconSpecialCase && !wire) {
-                lambda_f900566a_operator_call(&arForEachFunc, ChildAt(owner, uiindex)->pForm, ChildAt(owner, uiindex)->uiRow,
+                WorkshopMenu_lambda_f900566a_operator_call(&arForEachFunc, ChildAt(owner, uiindex)->pForm, ChildAt(owner, uiindex)->uiRow,
                               ChildAt(owner, uiindex)->uiColumn, ChildAt(owner, uiindex)->uiUniqueID,
                               abVisible);
                 ++uicolumn;
@@ -167,7 +167,7 @@ void VisitSelectedChildren(WorkshopMenuNode *owner, AddItem &arForEachFunc, unsi
                     selected = ChildAt(owner, uiindex)->pForm;
                 TESForm *pform = selected;
                 if (BGSConstructibleObject_GetMenuArt(ChildAt(owner, uiindex)->pRecipe)) {
-                    lambda_f900566a_operator_call(&arForEachFunc, BGSConstructibleObject_GetMenuArt(ChildAt(owner, uiindex)->pRecipe),
+                    WorkshopMenu_lambda_f900566a_operator_call(&arForEachFunc, BGSConstructibleObject_GetMenuArt(ChildAt(owner, uiindex)->pRecipe),
                                   ChildAt(owner, uiindex)->uiRow, ChildAt(owner, uiindex)->uiColumn,
                                   ChildAt(owner, uiindex)->uiUniqueID, abVisible);
                     ++uicolumn;
@@ -177,9 +177,9 @@ void VisitSelectedChildren(WorkshopMenuNode *owner, AddItem &arForEachFunc, unsi
                     ForEachForm(ArtObjectForm, visit);
                 } else if (wire) {
                     WireVisitor visit = {arForEachFunc, pnode, abVisible, uicolumn};
-                    TESDataHandler_ForEachFormOfType_lambda_039ecf35(BSTSingletonSDMBase_pinstanceS_17, ArtObjectForm, visit);
+                    TESDataHandler_ForEachFormOfType_lambda_039ecf35(BSTSingletonSDMBase_pinstanceS_TESDataHandler, ArtObjectForm, visit);
                 } else {
-                    lambda_f900566a_operator_call(&arForEachFunc, pnode->pRecipe->pCreatedItem, pnode->uiRow, pnode->uiColumn,
+                    WorkshopMenu_lambda_f900566a_operator_call(&arForEachFunc, pnode->pRecipe->pCreatedItem, pnode->uiRow, pnode->uiColumn,
                                   pnode->uiUniqueID, abVisible);
                     ++uicolumn;
                 }
@@ -187,7 +187,7 @@ void VisitSelectedChildren(WorkshopMenuNode *owner, AddItem &arForEachFunc, unsi
         } else if (ChildAt(owner, uiindex)->pFilterKeyword) {
             for (WorkshopMenuNode *pnode = ChildAt(owner, uiindex); !bfound && pnode;
                  pnode = pnode->pParent) {
-                FormArray &forms = BSTSingletonSDMBase_pinstanceS_17->pFormArrayA[ArtObjectForm];
+                FormArray &forms = BSTSingletonSDMBase_pinstanceS_TESDataHandler->pFormArrayA[ArtObjectForm];
                 TESForm **it = Begin(forms);
                 TESForm **end = End(forms);
                 for (; it != end; ++it) {
@@ -195,7 +195,7 @@ void VisitSelectedChildren(WorkshopMenuNode *owner, AddItem &arForEachFunc, unsi
                     if (art && art->keywords.HasKeyword(pnode->pFilterKeyword, nullptr)) {
                         unsigned short col = uicolumn++;
                         WorkshopMenuNode *display = ChildAt(owner, uiindex);
-                        lambda_f900566a_operator_call(&arForEachFunc, art, display->uiRow, col, display->uiUniqueID,
+                        WorkshopMenu_lambda_f900566a_operator_call(&arForEachFunc, art, display->uiRow, col, display->uiUniqueID,
                                       abVisible);
                         bfound = true;
                         break;

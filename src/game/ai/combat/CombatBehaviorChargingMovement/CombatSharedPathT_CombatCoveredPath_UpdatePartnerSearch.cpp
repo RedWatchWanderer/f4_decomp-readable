@@ -23,7 +23,7 @@ public:
 
 class Pathing;
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern float fCombatSharedPathPartnerFollowDistance_uValue_str, fCombatSharedPathMeetPartnerFollowPathMinimumLength_uValue_str, fCombatSharedPathStartPartnerPathDistance_uValue_str, fCombatSharedPathPartnerFollowSearchDistanceMult_uValue_str;
 extern const float CombatPath_DEFAULT_RADIUS;
 
@@ -187,7 +187,7 @@ public:
     CombatPathingSolution(const SolutionPtr& solution) : path(solution), parameter(0.0f) {}
 };
 
-extern void BSPathingLocation_ctor_BSPathingLocation(BSPathingLocation*, const BSPathingLocation&);
+extern void BSPathingLocation_ctor_2(BSPathingLocation*, const BSPathingLocation&);
 extern void BSPathingLocation_dtor(BSPathingLocation*);
 extern BSPathingLocation& BSPathingLocation_operator_assign(BSPathingLocation*, const BSPathingLocation&);
 extern float Actor_GetPathingRadius(const Actor*);
@@ -195,13 +195,13 @@ extern float Actor_GetPathingRadius(const Actor*);
 // Q14: Own the returned location and destroy the separate mutable copy after the proximity test.
 class ScopedLocation : public BSPathingLocation {
 public:
-    ScopedLocation(const BSPathingLocation& location) { BSPathingLocation_ctor_BSPathingLocation(this, location); }
+    ScopedLocation(const BSPathingLocation& location) { BSPathingLocation_ctor_2(this, location); }
     ~ScopedLocation() { BSPathingLocation_dtor(this); }
 };
 
 class Pathing {
 public:
-    static Pathing* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_3; }
+    static Pathing* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_Pathing; }
     ScopedLocation MakePathingLocation(const Actor*);
 };
 
@@ -293,7 +293,7 @@ public:
     void AddAvoidNode(const BSPathingAvoidNode&);
 };
 
-extern NiPointer<CombatPath>& NiPointer_CombatPath_operator_assign_CombatPath(NiPointer<CombatPath>*, CombatPath*);
+extern NiPointer<CombatPath>& NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(NiPointer<CombatPath>*, CombatPath*);
 
 class CombatCoveredPath : public CombatPath {
 public:
@@ -433,7 +433,7 @@ template<> void CombatSharedPathT<CombatCoveredPath>::UpdatePartnerSearch()
                 float distanceSquared = CombatUtilities::CalculateDistanceSquared(partner, spPath->LastNode()->Location);
                 if (distanceSquared < fPathLength * fPathLength) {
                     if (partnerLock.Lock()) {
-                        NiPointer_CombatPath_operator_assign_CombatPath(&spPartnerPath, CombatSharedPath::CreatePartnerPath(
+                        NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPartnerPath, CombatSharedPath::CreatePartnerPath(
                             *partnerLock.self.actor, *partnerLock.other.actor, *GetRequest(),
                             spPartnerFollowPath->GetRequest()->GetStart(), *spPath->LastNode(), fPathLength));
                         spPartnerPath->Queue();
@@ -448,7 +448,7 @@ template<> void CombatSharedPathT<CombatCoveredPath>::UpdatePartnerSearch()
                 spPartnerPath->GetRequest()->start.Location == spPartnerFollowPath->GetRequest()->start.Location &&
                 spPartnerPath->CalculatePathLocation(CombatPathUtilities::CalculateFollowDistance(
                     *partner, *owner, fCombatSharedPathPartnerFollowDistance_uValue_str), pathLocation)) {
-                NiPointer_CombatPath_operator_assign_CombatPath(&spMeetPartnerPath, CombatPathUtilities::CreatePath(owner, pathLocation,
+                NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spMeetPartnerPath, CombatPathUtilities::CreatePath(owner, pathLocation,
                     CombatPath_DEFAULT_RADIUS, (movementFlags & 0x7ff8) | (pathFlags & ~0x8000LL) | 0x400000));
                 spMeetPartnerPath->GetRequest()->start.SetLocation(*spPath->FirstNode());
                 spMeetPartnerPath->AddAvoidNode(CombatPathUtilities::CreateActorAvoidNode(

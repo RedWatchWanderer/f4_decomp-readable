@@ -304,7 +304,7 @@ public:
     virtual ~hkErrStream();
 };
 
-extern const char string_2002[];
+extern const char str_Invalid_runtime_buffer_doesn_t_match_exp[];
 extern "C" void hkError_messageWarning(unsigned int id, const char* message, const char* source, int line);
 
 struct ConstraintFields {
@@ -363,7 +363,7 @@ bool* hclClothInstance_checkInstanceValidity(ClothInstance* self, bool& valid)
             {
                 char buffer[0x200];
                 hkErrStream stream(buffer, 0x200);
-                stream << string_2002;
+                stream << str_Invalid_runtime_buffer_doesn_t_match_exp;
                 hkError_messageWarning(0xabbab123u, buffer, "Cloth\\hclClothInstance.cpp", 0x11a);
             }
             valid = false;

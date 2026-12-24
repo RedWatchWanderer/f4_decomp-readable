@@ -79,7 +79,7 @@ bool IsSegmentClear(void* space, const NiPoint3& start, const NiPoint3& end, flo
 
 // @f4 0x1407a1490
 namespace ns_PathBuilderFlight_PadSolution {
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -158,13 +158,13 @@ public:
     BSTArray<BSPathingNode, BSTArrayHeapAllocator> nodes;
 };
 
-BSPathingLocation* BSPathingLocation_ctor_BSPathingLocation_2(
+BSPathingLocation* BSPathingLocation_ctor_BSTSmartPointer(
     BSPathingLocation* self,
     const NiPoint3& arPos,
     const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>& aspCell);
-BSPathingLocation* BSPathingLocation_ctor_BSPathingLocation(BSPathingLocation* self, const BSPathingLocation* arOther);
+BSPathingLocation* BSPathingLocation_ctor_2(BSPathingLocation* self, const BSPathingLocation* arOther);
 void BSPathingLocation_dtor(BSPathingLocation* self);
-uint32_t BSTArray_Add_PathBuilderClosePoint(
+uint32_t BSTArray_Add_BSPathingNode(
     BSTArray<BSPathingNode, BSTArrayHeapAllocator>* self,
     BSPathingLocation* aLocation,
     NiPoint3* aTangent);
@@ -216,14 +216,14 @@ namespace PathBuilderFlight
             const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>& cell =
                 aspRequest.pPtr->startLocation.GetCell();
             BSPathingLocation padLoc;
-            BSPathingLocation* createdLoc = BSPathingLocation_ctor_BSPathingLocation_2(&padLoc, pos, cell);
+            BSPathingLocation* createdLoc = BSPathingLocation_ctor_BSTSmartPointer(&padLoc, pos, cell);
             NiPoint3 zeroTangent;
-            zeroTangent.x = NiPoint3_ZERO_2.x;
-            zeroTangent.y = NiPoint3_ZERO_2.y;
-            zeroTangent.z = NiPoint3_ZERO_2.z;
+            zeroTangent.x = NiPoint3_ZERO.x;
+            zeroTangent.y = NiPoint3_ZERO.y;
+            zeroTangent.z = NiPoint3_ZERO.z;
             BSPathingLocation copiedLoc;
-            BSPathingLocation* copyPtr = BSPathingLocation_ctor_BSPathingLocation(&copiedLoc, createdLoc);
-            BSTArray_Add_PathBuilderClosePoint(&destSolution->nodes, copyPtr, &zeroTangent);
+            BSPathingLocation* copyPtr = BSPathingLocation_ctor_2(&copiedLoc, createdLoc);
+            BSTArray_Add_BSPathingNode(&destSolution->nodes, copyPtr, &zeroTangent);
             BSPathingLocation_dtor(&padLoc);
         }
     }
@@ -251,7 +251,7 @@ struct NiPoint3 {
     }
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 struct PathPoint {
     NiPoint3 position;
@@ -275,7 +275,7 @@ void PathBuilderFlight_CalculateTangents(PathData* const* path) {
         return;
     for (unsigned i = 0; i < count; ++i) {
         PathPoint& point = (*path)->points[i];
-        if (point.tangent == NiPoint3_ZERO_2) {
+        if (point.tangent == NiPoint3_ZERO) {
             unsigned before = i == 0 ? 0 : i - 1;
             unsigned after = i == count - 1 ? count - 1 : i + 1;
             point.tangent = (*path)->points[after].position - (*path)->points[before].position;

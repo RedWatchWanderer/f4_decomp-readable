@@ -6,12 +6,12 @@
 // @f4 0x1427bdcc0
 namespace ns_BSShaderData_AddAlphaProperty {
 // The engine's thread-local memory context.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Selects a memory context for the current thread and restores the previous one on scope exit.  src: reasoned name
 struct AllocatorContext {
-    AllocatorContext(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AllocatorContext() { etMemContextS_2 = saved; }
+    AllocatorContext(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~AllocatorContext() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -331,12 +331,12 @@ namespace ns_BSShaderData_GetShaderProperty {
 // Creates the shader property that matches the shader data's type.
 
 // The thread's current memory context (allocations are filed under it).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Files the thread's allocations under one memory context for the life of the object.  src: reasoned name
 struct ScopedMemoryContext {
-    explicit ScopedMemoryContext(uint32_t context) { previous = etMemContextS_2; etMemContextS_2 = context; }
-    ~ScopedMemoryContext() { etMemContextS_2 = previous; }
+    explicit ScopedMemoryContext(uint32_t context) { previous = etMemContextS; etMemContextS = context; }
+    ~ScopedMemoryContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };

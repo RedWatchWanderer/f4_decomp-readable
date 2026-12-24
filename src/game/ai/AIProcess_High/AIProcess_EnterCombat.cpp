@@ -60,7 +60,7 @@ struct HighProcessData
 // Actor and process calls pass the receiver first. Both shared classes omit these methods.
 extern class TESPackage* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(AIProcess* self);                // AIProcess::GetRunOncePackage
 extern ACTOR_ASSISTANCE Actor_GetActorAggression(Actor* self);                     // Actor::GetActorAssistance
-extern FIGHT_REACTION Actor_GetFactionFightReaction_Actor(Actor* self, class Actor* apActor); // Actor::GetFactionFightReaction
+extern FIGHT_REACTION Actor_GetFactionFightReaction(Actor* self, class Actor* apActor); // Actor::GetFactionFightReaction
 extern bool Actor_IsAlarmed(Actor* self);                                 // Actor::IsAlarmed
 extern bool Actor_IsPlayerResistingArrest(Actor* self);                                 // Actor::IsPlayerResistingArrest
 extern void Actor_InitiateAlarm(Actor* self, class Crime* apCrime, int aiProcedureIndex, bool abSendAlarm,
@@ -75,7 +75,7 @@ extern void Actor_SetAngryAtPlayer(Actor* self, bool abFlag);                // 
 extern bool AIProcess_StopCurrentIdle(AIProcess* self, class Actor& arActor, bool abInstant,
                           bool abKillFlavor); // AIProcess::StopCurrentIdle
 extern SEX Actor_GetSex(Actor const* self);  // Actor::GetSex
-extern int BSsprintf_char_u_int64_char(char* apDest, unsigned __int64 auiSize, char const* apFormat, ...); // BSsprintf
+extern int BSsprintf_char_uint64(char* apDest, unsigned __int64 auiSize, char const* apFormat, ...); // BSsprintf
 extern bool AIProcess_TransitionToExpression(AIProcess* self, class Actor& arActor,
                           class BSFixedString const& arExpression); // AIProcess::TransitionToExpression
 extern bool AIProcess_EnterCombat_Low(AIProcess* self, Actor* apActor, Actor* apTarget, Actor* apAlly); // EnterCombat_Low
@@ -92,7 +92,7 @@ bool EnterCombat(AIProcess* self, Actor* apActor, Actor* apTarget, Actor* apAlly
     {
         TESPackage* package = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self);
         ACTOR_ASSISTANCE assistance = Actor_GetActorAggression(apActor);
-        FIGHT_REACTION reaction = Actor_GetFactionFightReaction_Actor(apActor, apTarget);
+        FIGHT_REACTION reaction = Actor_GetFactionFightReaction(apActor, apTarget);
         bool inCombat = (*reinterpret_cast<ActorVTable**>(apActor))->IsInCombat(apActor);
         if (!(apTarget && TestFlag(apTarget->uiFlags, 15)) && apTarget == pPlayer_2 &&
             TestFlag(*reinterpret_cast<const unsigned*>(apActor->m_uFlags), 30) && Actor_IsAlarmed(apActor) &&
@@ -129,7 +129,7 @@ bool EnterCombat(AIProcess* self, Actor* apActor, Actor* apTarget, Actor* apAlly
                 if (Actor_GetSex(apActor) == 1)
                 {
                     char buffer[256];
-                    BSsprintf_char_u_int64_char(buffer, sizeof(buffer), "%s%s", sexName_1, sCombatAnger.QString());
+                    BSsprintf_char_uint64(buffer, sizeof(buffer), "%s%s", sexName_1, sCombatAnger.QString());
                     changed = AIProcess_TransitionToExpression(self, *apActor, BSFixedString(buffer));
                 }
                 if (!changed)

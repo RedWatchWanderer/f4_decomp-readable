@@ -275,7 +275,7 @@ void Scaleform_GFx_AS3_Value_ReleaseInternal(Value *self) {
 
 // The assignment takes the destination value first and the string by reference.
 // @f4-second-body 0x1420810c0
-extern "C" void Scaleform_GFx_AS3_Value_Assign_Scaleform_GFx_ASString(Value *self, const ASString &v) {
+extern "C" void Scaleform_GFx_AS3_Value_Assign_ASString(Value *self, const ASString &v) {
     self->Release();
     if (v.pNode == &v.pNode->pManager->NullStringNode) {
         self->Flags = (self->Flags & ~31u) | 12;
@@ -286,7 +286,7 @@ extern "C" void Scaleform_GFx_AS3_Value_Assign_Scaleform_GFx_ASString(Value *sel
         ++self->value.objects.first.str->RefCount;
     }
 }
-__forceinline void Value::Assign(const ASString &v) { Scaleform_GFx_AS3_Value_Assign_Scaleform_GFx_ASString(this, v); }
+__forceinline void Value::Assign(const ASString &v) { Scaleform_GFx_AS3_Value_Assign_ASString(this, v); }
 struct ScopedValue : Value {
     ScopedValue() {}
     explicit ScopedValue(const ASString &s) : Value(s) {}

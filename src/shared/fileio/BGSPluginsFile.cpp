@@ -25,7 +25,7 @@ struct FixedStringBuffer260 {
 
 // The plugin list name prefix and the fallback text.  src: reasoned name
 extern "C" char BSUtilities_pLocalAppDataPath[];
-extern "C" char string_2[];
+extern "C" char str_empty[];
 
 // Formats a string into a fixed buffer; the BSFixedString constructor.
 // src: symbol table
@@ -37,7 +37,7 @@ void* PluginsFile_GetPluginsFileAndPath(void* self)
 {
     FixedStringBuffer260 buffer;
     BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sPlugins.txt", BSUtilities_pLocalAppDataPath);
-    const char* text = buffer.m_pData ? buffer.m_pData : string_2;
+    const char* text = buffer.m_pData ? buffer.m_pData : str_empty;
     BSFixedString_ctor_char(self, text);
     return self;
 }
@@ -128,7 +128,7 @@ const char* BSFixedString_QString(BSFixedString* apThis);
 
 // BSSystemFile::BSSystemFile(const char*, AccessMode, OpenMode, bool, unsigned __int64, bool)
 // src: PDB 1.10.155
-void BSSystemFile_ctor_BSSystemFile(BSSystemFile* apThis, const char* apFileName, unsigned int aeAccessMode,
+void BSSystemFile_ctor_char(BSSystemFile* apThis, const char* apFileName, unsigned int aeAccessMode,
                    unsigned int aeOpenMode, bool abAsync, unsigned __int64 auiReserved, bool abUnused);
 // BSSystemFile::~BSSystemFile()  // src: PDB 1.10.155
 void BSSystemFile_dtor(BSSystemFile* apThis);
@@ -170,7 +170,7 @@ namespace PluginsFile
         if (aFileList.size != 0 && bOk)
         {
             BSSystemFile pluginFile;
-            BSSystemFile_ctor_BSSystemFile(&pluginFile, BSFixedString_QString(&strdataFilename), 2, 2, false, 0, false);
+            BSSystemFile_ctor_char(&pluginFile, BSFixedString_QString(&strdataFilename), 2, 2, false, 0, false);
 
             if ((pluginFile.uiFlags & 0x3FFFFFFF) == 0)
             {
@@ -244,7 +244,7 @@ int32_t AddUnique_BSFixedString_BSTArrayHeapAllocator(SearchContext* context, vo
 }   // namespace ns_AddUnique_BSFixedString_BSTArrayHeapAllocator
 
 // @f4 0x140046830
-namespace ns_BSTArray_ConstructItems_BGSPluginsFile {
+namespace ns_BSTArray_ConstructItems_BSFixedString {
 // A fixed string handle: one pointer to the interned string data.
 class BSFixedString {
 public:
@@ -259,7 +259,7 @@ struct FixedStringArray {
 };
 
 // Constructs count strings at data[index], copying each one from value.
-void BSTArray_ConstructItems_BGSPluginsFile(FixedStringArray* array, uint32_t index, uint32_t count, const BSFixedString& value)
+void BSTArray_ConstructItems_BSFixedString(FixedStringArray* array, uint32_t index, uint32_t count, const BSFixedString& value)
 {
     BSFixedString* slot = array->data + index;
     if (count == 0)
@@ -272,18 +272,18 @@ void BSTArray_ConstructItems_BGSPluginsFile(FixedStringArray* array, uint32_t in
         ++slot;
     } while (--remaining);
 }
-}   // namespace ns_BSTArray_ConstructItems_BGSPluginsFile
+}   // namespace ns_BSTArray_ConstructItems_BSFixedString
 
 // @f4 0x140046880
-namespace ns_Find_BGSPluginsFile {
+namespace ns_Find_BSFixedString_ArrayEqualFunctor {
 // An engine array of 8-byte elements (pointers): the heap block, then the element count.  src: modding community (layout)
 class BSTPointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
-    int32_t Find_BGSPluginsFile(void* const& item, uint32_t startIndex) const;
+    int32_t Find_BSFixedString_ArrayEqualFunctor(void* const& item, uint32_t startIndex) const;
 };
 
 // Index of the first element equal to item at or after startIndex, or -1.
-int32_t BSTPointerArray::Find_BGSPluginsFile(void* const& item, uint32_t startIndex) const
+int32_t BSTPointerArray::Find_BSFixedString_ArrayEqualFunctor(void* const& item, uint32_t startIndex) const
 {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < size && index == -1; ++i) {
@@ -293,7 +293,7 @@ int32_t BSTPointerArray::Find_BGSPluginsFile(void* const& item, uint32_t startIn
     }
     return index;
 }
-}   // namespace ns_Find_BGSPluginsFile
+}   // namespace ns_Find_BSFixedString_ArrayEqualFunctor
 
 // @f4 0x1400468d0
 namespace ns_Find_BSFixedString_BSTArrayHeapAllocator_BSFixedString {
@@ -319,34 +319,34 @@ int32_t Find_BSFixedString_BSTArrayHeapAllocator_BSFixedString(PointerArray* arr
 namespace ns_SettingT_INISettingCollection_ctor_BGSPluginsFile {
 extern "C" {
     extern void* SettingT_INISettingCollection_vftable[];
-    extern __declspec(thread) uint32_t etMemContextS_2;
+    extern __declspec(thread) uint32_t etMemContextS;
     extern void __fastcall SettingT_INISettingCollection_InitCollection();
 }
 
-struct _140046930_Coll {
+struct Coll {
     virtual void v0() = 0;
     virtual void __fastcall Register(void* setting) = 0;
 };
 
-extern "C" _140046930_Coll* SettingT_INISettingCollection_pCollection;
+extern "C" Coll* SettingT_INISettingCollection_pCollection;
 
-struct _140046930_Setting {
+struct Setting {
     void* vtbl;
     void* name;
     void* defVal;
 
     // src: reasoned name
-    _140046930_Setting(void* a2, void* a3);
+    Setting(void* a2, void* a3);
 };
 
-_140046930_Setting::_140046930_Setting(void* a2, void* a3)
+Setting::Setting(void* a2, void* a3)
     : defVal(a2), name(a3), vtbl(SettingT_INISettingCollection_vftable)
 {
-    uint32_t saved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t saved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Register(this);
-    etMemContextS_2 = saved;
+    etMemContextS = saved;
 }
 }   // namespace ns_SettingT_INISettingCollection_ctor_BGSPluginsFile
 
@@ -355,7 +355,7 @@ namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile {
 struct SharedString
 {
     const void* entry;
-    SharedString* BSFixedString_ctor_BSFixedString(const SharedString& source);
+    SharedString* BSFixedString_ctor_2(const SharedString& source);
 };
 
 struct StringArrayStorage
@@ -392,7 +392,7 @@ uint32_t BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(StringA
     {
         SharedString* slot = array->entries + index;
         if (slot)
-            slot->BSFixedString_ctor_BSFixedString(value);
+            slot->BSFixedString_ctor_2(value);
     }
     return index;
 }
@@ -445,7 +445,7 @@ int FormatFixedString260(FixedStringBuffer260* output, const char* format, ...)
 
 // @f4 0x140046bc0
 namespace ns_BSStringT_char_260_FixedLengthMemoryManagementPol_VSPrintF {
-struct _140046bc0_BSString {
+struct BSString {
     uint8_t inlineBuf[0x108];
     char* data;
     uint16_t len;
@@ -456,7 +456,7 @@ struct _140046bc0_BSString {
     int Format(char* fmt, va_list args);
 };
 
-int _140046bc0_BSString::Format(char* fmt, va_list args) {
+int BSString::Format(char* fmt, va_list args) {
     char buf[0x1000];
     if (strlen(fmt) > 0x1000) {
         fmt[0xfff] = '\0';
@@ -519,22 +519,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
-extern Setting strPluginsFileHeader_2;   // INISetting "strPluginsFileHeader:General"
+extern Setting strPluginsFileHeader;   // INISetting "strPluginsFileHeader:General"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
 void atexit_strPluginsFileHeader();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INISetting "strPluginsFileHeader:General": registers it with the INISettingCollection.
-// src: STRING "strPluginsFileHeader:General" (the key of the setting at strPluginsFileHeader_2)
+// src: STRING "strPluginsFileHeader:General" (the key of the setting at strPluginsFileHeader)
 void InitINISetting_strPluginsFileHeader_General()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&strPluginsFileHeader_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INISettingCollection_pCollection->Add(&strPluginsFileHeader);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_strPluginsFileHeader);
 }
 }   // namespace ns_init_strPluginsFileHeader
@@ -578,11 +578,11 @@ public:
 };
 
 // The INI setting "strPluginsFileHeader:General".
-extern SettingT<INISettingCollection> strPluginsFileHeader_2;
+extern SettingT<INISettingCollection> strPluginsFileHeader;
 
 // Exit-time destructor of the INI setting "strPluginsFileHeader:General".  src: STRING "strPluginsFileHeader:General" (the setting's key)
 void DestroyINISetting_strPluginsFileHeader_General()
 {
-    strPluginsFileHeader_2.~SettingT();
+    strPluginsFileHeader.~SettingT();
 }
 }   // namespace ns_atexit_strPluginsFileHeader

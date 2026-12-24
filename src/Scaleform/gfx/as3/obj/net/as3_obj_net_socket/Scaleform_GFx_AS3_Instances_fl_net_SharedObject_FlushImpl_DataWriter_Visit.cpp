@@ -226,9 +226,9 @@ extern size_t Scaleform_LongFormatter_GetSize(const LongFormatter *);
 extern void Scaleform_GFx_AS3_Instances_fl_net_SharedObject_FlushImpl_DataWriter_VisitMembers(DataWriter *, Object *);
 // The insertion receives the table address twice, then the node references and
 // identity hash.
-extern void Scaleform_HashSetBase_add_AS3_Obj_Net_All(ObjectMap *, void *, const ObjectMap::NodeRef &,
+extern void Scaleform_HashSetBase_add_Object_IdentityHash(ObjectMap *, void *, const ObjectMap::NodeRef &,
                           size_t);
-extern const char string_2[];
+extern const char str_empty[];
 
 // The writer is local to the flush routine and receives its object in the first
 // argument. src: PC_PDB_2019 0x1421c8dd0
@@ -261,7 +261,7 @@ void DataWriter::Visit(const String &name, const Value &val) {
     break;
   }
   case Value::Undefined: {
-    String sval(string_2);
+    String sval(str_empty);
     pWriter->AddProperty(name, sval, 0);
     break;
   }
@@ -272,14 +272,14 @@ void DataWriter::Visit(const String &name, const Value &val) {
   }
   case Value::ObjectKind: {
     if (!val.value.VS._1.VObj) {
-      String sval(string_2);
+      String sval(str_empty);
       pWriter->AddProperty(name, sval, 1);
     } else {
       Object *pobj = val.value.VS._1.VObj;
       if (VisitedObjects.get(pobj))
         break;
       ObjectMap::NodeRef pair = {pobj, pobj};
-      Scaleform_HashSetBase_add_AS3_Obj_Net_All(&VisitedObjects, &VisitedObjects, pair,
+      Scaleform_HashSetBase_add_Object_IdentityHash(&VisitedObjects, &VisitedObjects, pair,
                     reinterpret_cast<size_t>(pobj));
       if (pobj->pTraits->TraitsType == 7 &&
           (static_cast<unsigned char>(

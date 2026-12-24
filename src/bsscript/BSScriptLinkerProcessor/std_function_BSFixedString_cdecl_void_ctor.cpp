@@ -1,16 +1,16 @@
 #include "f4_common.h"
+#include "MemoryManager.h"
 
 #include "f4_common.h"
 
 class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
-extern void* std_Func_impl_vftable_208[];
+void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
+extern void* std_Func_impl_vftable_lambda_193429bc[];
 struct Lambda { void* a; void* b; };
-inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate_u_int64_u_int64(apHeap, static_cast<unsigned int>(auiSize), 8); }
+inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate(apHeap, static_cast<unsigned int>(auiSize), 8); }
 void operator delete(void*, ScrapHeap*);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
@@ -25,10 +25,10 @@ struct FuncImpl
 	void** vptr;
 	Lambda kLambda;
 	void* pAlloc;
-	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_208), kLambda(a) {}
+	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_lambda_193429bc), kLambda(a) {}
 };
 
-void* std_function_BSFixedString_cdecl_void_ctor_BSScriptLinkerProcessor(char* apThis, void* apA, void* apB, const Lambda* apLambda)
+void* std_function_BSFixedString_cdecl_void_ctor_lambda_193429bc(char* apThis, void* apA, void* apB, const Lambda* apLambda)
 {
 	*reinterpret_cast<FuncImpl**>(apThis + 0x18) = new (Heap()) FuncImpl(*apLambda, Allocator());
 	return apThis;

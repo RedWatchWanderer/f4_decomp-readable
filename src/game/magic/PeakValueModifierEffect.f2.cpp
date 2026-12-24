@@ -160,7 +160,7 @@ void PeakValueModifierEffect::FindListPosition() {
 }   // namespace ns_PeakValueModifierEffect_FindListPosition
 
 // @f4 0x140c7a1f0
-namespace ns_lambda_6dce7675_operator_call {
+namespace ns_PeakValueModifierEffect_lambda_6dce7675_operator_call {
 void* ActiveEffect_QEffectSetting(void*);
 float ActiveEffect_GetMagnitude(void*);
 uint32_t PeakValueModifierEffect_IsPeakValueMatch(uint64_t a1,int64_t a2);
@@ -194,7 +194,7 @@ static inline bool Cond_6(int64_t * a2)
     return Cond_5(a2);
 }
 
-uint64_t lambda_6dce7675_operator_call(int64_t * a1,int64_t *a2)
+uint64_t PeakValueModifierEffect_lambda_6dce7675_operator_call(int64_t * a1,int64_t *a2)
 {
 
   void * __restrict pv2;
@@ -240,4 +240,4 @@ uint64_t lambda_6dce7675_operator_call(int64_t * a1,int64_t *a2)
     return 1;
   }
 }
-}   // namespace ns_lambda_6dce7675_operator_call
+}   // namespace ns_PeakValueModifierEffect_lambda_6dce7675_operator_call

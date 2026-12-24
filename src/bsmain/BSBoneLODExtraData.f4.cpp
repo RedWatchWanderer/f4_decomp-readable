@@ -45,7 +45,7 @@ public:
     const char* data;
 };
 
-extern const char string_2[];
+extern const char str_empty[];
 
 struct BoneLOD {
     uint32_t value;             // 0x00
@@ -61,7 +61,7 @@ struct BoneLODList {
 };
 
 void NiStream_LoadFixedString(NiStream& stream, BSFixedString& name) throw();
-void BSFixedString_operator_assign_BSFixedString(void* dst, const void* src) throw();
+void BSFixedString_operator_assign(void* dst, const void* src) throw();
 
 class BSBoneLODExtraData : public NiExtraData {
 public:
@@ -77,14 +77,14 @@ void BSBoneLODExtraData_LoadBinary(BSBoneLODExtraData* self, NiStream& stream, v
     {
         self->bones.BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_SetSize(count);
         uint32_t value = 0;
-        BSFixedString name(string_2);
+        BSFixedString name(str_empty);
         for (uint32_t i = 0; i < count; ++i)
         {
             stream.input->ReadBytes(&value, 4);
             NiStream_LoadFixedString(stream, name);
             BoneLOD* e = &self->bones.data[i];
             e->value = value;
-            BSFixedString_operator_assign_BSFixedString(&e->name, &name);
+            BSFixedString_operator_assign(&e->name, &name);
         }
     }
 }
@@ -97,12 +97,12 @@ extern char MemoryManager_Instance_cbuffer[];
 extern unsigned char BSBoneLODExtraData_vftable[];
 extern unsigned char BSBoneLODExtraData_TagS[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
-extern const char string_2[];
+extern const char str_empty[];
 extern void atexit_BSFixedString_QEmptyString_empty();
 
 void MemoryManager_UpdateInitState(void*, void*);
 void* MemoryManager_Allocate(void*, int, int, int);
-void NiExtraData_ctor_void(void*);
+void NiExtraData_ctor(void*);
 void BSTArrayHeapAllocator_ctor(void*);
 void BSTArrayBase_ctor(void*);
 void NiExtraData_SetName(void*, void*);
@@ -132,7 +132,7 @@ struct NodeBase {
     uint64_t refCount; // +0x8
     void* name; // +0x10
     __forceinline NodeBase() {
-        NiExtraData_ctor_void(this);
+        NiExtraData_ctor(this);
         ((void**)this)[0] = BSBoneLODExtraData_vftable;
     }
 };
@@ -153,7 +153,7 @@ Node* BSBoneLODExtraData_CreateObject()
     Node* node = storage ? new(storage) Node : 0;
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     NiExtraData_SetName(node, BSFixedString_QEmptyString_empty);

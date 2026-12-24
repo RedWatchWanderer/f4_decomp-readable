@@ -158,7 +158,7 @@ struct DynFixedString
     char* c_str() { return dynamic() ? m_begin : m_buffer; }
 };
 
-struct ElementNode1426cdc20
+struct LocalElementNode
 {
     int type;
     uint64_t data[8];
@@ -167,7 +167,7 @@ struct ElementNode1426cdc20
 struct bnet_DataMap_Initialize
 {
     DynFixedString m_body;
-    ElementNode1426cdc20 m_root;
+    LocalElementNode m_root;
     bool m_parsed;
 
     void Parse();

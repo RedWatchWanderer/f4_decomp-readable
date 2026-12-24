@@ -9,9 +9,9 @@
 // @f4 0x140a7ac80
 namespace ns_HUDPerkVaultBoyModel_ctor {
 extern unsigned char HUDPerkVaultBoyModel_vftable[];
-extern void* BSTSingletonSDMBase_pinstanceS_8;
-extern void* BSTSingletonSDMBase_pinstanceS_208;
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_107[];
+extern void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern void* BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_HUDPerkVaultBoyData[];
 
 extern "C" void BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_ctor(void*);
 extern "C" void BSTValueEventSink_ShowingPerkVaultBoyState_ctor(void*);
@@ -89,11 +89,11 @@ HUDPerkVaultBoyModel* HUDPerkVaultBoyModel_ctor(HUDPerkVaultBoyModel* self)
     (&self->DataLock.m0)[0] = (uint32_t)zero;
     (&self->DataLock.m4)[0] = (uint32_t)zero;
     eventSource = (void*)self->DataLock.both;
-    eventSource = BSTSingletonSDMBase_pinstanceS_208;
+    eventSource = BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
     if (!eventSource)
     {
-        eventSource = BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_107[0], (uint8_t*)BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        (&BSTSingletonSDMBase_pinstanceS_208)[0] = eventSource;
+        eventSource = BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDPerkVaultBoyData[0], (uint8_t*)BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        (&BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData)[0] = eventSource;
     }
     BSTEventSource_HUDPerkVaultBoyData_RegisterSink((uint8_t*)eventSource + 0x10, self);
     return self;
@@ -259,14 +259,14 @@ struct Obj {
 
 extern "C" {
 Item* BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_Reserve(void* sub8);
-void BSFixedString_ctor_BSFixedString(void* dst, const void* src);
+void BSFixedString_ctor_2(void* dst, const void* src);
 }
 
 void* HUDPerkVaultBoyModel_ProcessEvent(Obj* self, const Item* src) {
     LockGuard guard(&self->lock);
     Item* dst = BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_Reserve(self->sub8);
     if (dst) {
-        BSFixedString_ctor_BSFixedString(&dst->str, &src->str);
+        BSFixedString_ctor_2(&dst->str, &src->str);
         dst->ptr8 = src->ptr8;
         dst->b10 = src->b10;
         dst->b11 = src->b11;
@@ -277,47 +277,47 @@ void* HUDPerkVaultBoyModel_ProcessEvent(Obj* self, const Item* src) {
 }   // namespace ns_HUDPerkVaultBoyModel_ProcessEvent
 
 // @f4 0x140a7b2f0
-namespace ns_lambda_486da62b_operator_call {
+namespace ns_HUDPerkVaultBoyModel_lambda_486da62b_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_486da62b_operator_call(uint32_t* key, uint64_t* value) {
+bool HUDPerkVaultBoyModel_lambda_486da62b_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_486da62b_operator_call
+}   // namespace ns_HUDPerkVaultBoyModel_lambda_486da62b_operator_call
 
 // @f4 0x140a7b370
-namespace ns_lambda_81f865fd_operator_call {
+namespace ns_HUDPerkVaultBoyModel_lambda_81f865fd_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_81f865fd_operator_call(uint32_t* key, uint64_t* value) {
+bool HUDPerkVaultBoyModel_lambda_81f865fd_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_81f865fd_operator_call
+}   // namespace ns_HUDPerkVaultBoyModel_lambda_81f865fd_operator_call
 
 // @f4 0x140a7b400
-namespace ns_lambda_61552c9b_operator_call {
+namespace ns_HUDPerkVaultBoyModel_lambda_61552c9b_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -329,27 +329,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_61552c9b_operator_call(void* context, Entry** item)
+bool HUDPerkVaultBoyModel_lambda_61552c9b_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_61552c9b_operator_call
+}   // namespace ns_HUDPerkVaultBoyModel_lambda_61552c9b_operator_call
 
 // @f4 0x140a7b450
-namespace ns_lambda_61552c9b_helper_func_cdecl {
+namespace ns_HUDPerkVaultBoyModel_lambda_61552c9b_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -357,57 +357,57 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_61552c9b_helper_func_cdecl(ManagedObject* const& object)
+bool HUDPerkVaultBoyModel_lambda_61552c9b_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_61552c9b_helper_func_cdecl
+}   // namespace ns_HUDPerkVaultBoyModel_lambda_61552c9b_helper_func_cdecl
 
 // @f4 0x140a7b4d0
-namespace ns_lambda_0bb7c2cf_operator_call {
+namespace ns_HUDPerkVaultBoyModel_lambda_0bb7c2cf_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_0bb7c2cf_operator_call(void*, void** handle)
+bool HUDPerkVaultBoyModel_lambda_0bb7c2cf_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_0bb7c2cf_operator_call
+}   // namespace ns_HUDPerkVaultBoyModel_lambda_0bb7c2cf_operator_call
 
 // @f4 0x140a7b4f0
-namespace ns_lambda_0bb7c2cf_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_HUDPerkVaultBoyModel_lambda_0bb7c2cf_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_0bb7c2cf_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+bool HUDPerkVaultBoyModel_lambda_0bb7c2cf_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_lambda_0bb7c2cf_helper_func_cdecl
+}   // namespace ns_HUDPerkVaultBoyModel_lambda_0bb7c2cf_helper_func_cdecl
 
 // @f4 0x140a7b660
-namespace ns_Find_HUDPerkVaultBoyModel {
+namespace ns_Find_HUDPerkVaultBoyData_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_HUDPerkVaultBoyModel(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_HUDPerkVaultBoyData_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -416,17 +416,17 @@ int32_t Find_HUDPerkVaultBoyModel(BSTPointerArray* array, void* const* key, uint
     }
     return index;
 }
-}   // namespace ns_Find_HUDPerkVaultBoyModel
+}   // namespace ns_Find_HUDPerkVaultBoyData_ArrayEqualFunctor
 
 // @f4 0x140a7b6b0
-namespace ns_Find_HUDPerkVaultBoyModel_2 {
+namespace ns_Find_BSTEventSink_HUDPerkVaultBoyData {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_HUDPerkVaultBoyModel_2(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_HUDPerkVaultBoyData(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -436,16 +436,16 @@ int32_t Find_HUDPerkVaultBoyModel_2(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDPerkVaultBoyModel_2
+}   // namespace ns_Find_BSTEventSink_HUDPerkVaultBoyData
 
 // @f4 0x140a7b700
-namespace ns_Find_HUDPerkVaultBoyModel_3 {
+namespace ns_Find_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_HUDPerkVaultBoyModel_3(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -454,17 +454,17 @@ int32_t Find_HUDPerkVaultBoyModel_3(BSTPointerArray* array, void* const* key, ui
     }
     return index;
 }
-}   // namespace ns_Find_HUDPerkVaultBoyModel_3
+}   // namespace ns_Find_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim_ArrayEqualFunctor
 
 // @f4 0x140a7b750
-namespace ns_Find_HUDPerkVaultBoyModel_4 {
+namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_HUDPerkVaultBoyModel_4(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -474,16 +474,16 @@ int32_t Find_HUDPerkVaultBoyModel_4(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDPerkVaultBoyModel_4
+}   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7b7a0
-namespace ns_Find_HUDPerkVaultBoyModel_5 {
+namespace ns_Find_BSTValueRequestEvent_ShowingVATSCritAnim_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_HUDPerkVaultBoyModel_5(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_ShowingVATSCritAnim_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -492,17 +492,17 @@ int32_t Find_HUDPerkVaultBoyModel_5(BSTPointerArray* array, void* const* key, ui
     }
     return index;
 }
-}   // namespace ns_Find_HUDPerkVaultBoyModel_5
+}   // namespace ns_Find_BSTValueRequestEvent_ShowingVATSCritAnim_ArrayEqualFunctor
 
 // @f4 0x140a7b7f0
-namespace ns_Find_HUDPerkVaultBoyModel_6 {
+namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ShowingVATSCritAnim {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_HUDPerkVaultBoyModel_6(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_ShowingVATSCritAnim(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -512,16 +512,16 @@ int32_t Find_HUDPerkVaultBoyModel_6(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDPerkVaultBoyModel_6
+}   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ShowingVATSCritAnim
 
 // @f4 0x140a7b840
-namespace ns_Find_HUDPerkVaultBoyModel_7 {
+namespace ns_Find_ShowingDialogueSpeechChallengeAnim_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_HUDPerkVaultBoyModel_7(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_ShowingDialogueSpeechChallengeAnim_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -530,17 +530,17 @@ int32_t Find_HUDPerkVaultBoyModel_7(BSTPointerArray* array, void* const* key, ui
     }
     return index;
 }
-}   // namespace ns_Find_HUDPerkVaultBoyModel_7
+}   // namespace ns_Find_ShowingDialogueSpeechChallengeAnim_ArrayEqualFunctor
 
 // @f4 0x140a7b890
-namespace ns_Find_HUDPerkVaultBoyModel_8 {
+namespace ns_Find_BSTEventSink_ShowingDialogueSpeechChallengeAnim {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_HUDPerkVaultBoyModel_8(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_ShowingDialogueSpeechChallengeAnim(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -550,16 +550,16 @@ int32_t Find_HUDPerkVaultBoyModel_8(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDPerkVaultBoyModel_8
+}   // namespace ns_Find_BSTEventSink_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7b8e0
-namespace ns_Find_HUDPerkVaultBoyModel_9 {
+namespace ns_Find_ShowingVATSCritAnim_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_HUDPerkVaultBoyModel_9(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_ShowingVATSCritAnim_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -568,17 +568,17 @@ int32_t Find_HUDPerkVaultBoyModel_9(BSTPointerArray* array, void* const* key, ui
     }
     return index;
 }
-}   // namespace ns_Find_HUDPerkVaultBoyModel_9
+}   // namespace ns_Find_ShowingVATSCritAnim_ArrayEqualFunctor
 
 // @f4 0x140a7b930
-namespace ns_Find_HUDPerkVaultBoyModel_10 {
+namespace ns_Find_BSTEventSink_ShowingVATSCritAnim {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_HUDPerkVaultBoyModel_10(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_ShowingVATSCritAnim(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -588,160 +588,160 @@ int32_t Find_HUDPerkVaultBoyModel_10(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDPerkVaultBoyModel_10
+}   // namespace ns_Find_BSTEventSink_ShowingVATSCritAnim
 
 // @f4 0x140a7b980
-namespace ns_BSTSingletonSDM_InitSDM_HUDPerkVaultBoyModel {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_107[];
-extern void* BSTSingletonSDMBase_pinstanceS_208;
+namespace ns_BSTSingletonSDM_InitSDM_HUDPerkVaultBoyData {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_HUDPerkVaultBoyData[];
+extern void* BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
 void* BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_HUDPerkVaultBoyModel(void* apArg1)
+void BSTSingletonSDM_InitSDM_HUDPerkVaultBoyData(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_208 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_208 = BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_107, apArg1);
+        BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData = BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_HUDPerkVaultBoyData, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDPerkVaultBoyModel
+}   // namespace ns_BSTSingletonSDM_InitSDM_HUDPerkVaultBoyData
 
 // @f4 0x140a7b9b0
-namespace ns_BSTSingletonSDM_InitSDM_HUDPerkVaultBoyModel_2 {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_111[];
-extern void* BSTSingletonSDMBase_pinstanceS_212;
-void* BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoyModel(void*, void*);
+namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim[];
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim;
+void* BSTGlobalEvent_EventSource_ctor_ShowingDialogueSpeechChallengeAnim(void*, void*);
 
-void BSTSingletonSDM_InitSDM_HUDPerkVaultBoyModel_2(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_212 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_212 = BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoyModel(BSTSingletonSDMOpStaticBuffer_cBuffer_111, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim = BSTGlobalEvent_EventSource_ctor_ShowingDialogueSpeechChallengeAnim(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDPerkVaultBoyModel_2
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7b9e0
-namespace ns_BSTSingletonSDM_InitSDM_HUDPerkVaultBoyModel_3 {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_109[];
-extern void* BSTSingletonSDMBase_pinstanceS_210;
+namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingVATSCritAnim {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingVATSCritAnim[];
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim;
 void* BSTGlobalEvent_EventSource_BSTValueRequestEvent_ShowingVATSCritAnim_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_HUDPerkVaultBoyModel_3(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingVATSCritAnim(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_210 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_210 = BSTGlobalEvent_EventSource_BSTValueRequestEvent_ShowingVATSCritAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_109, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim = BSTGlobalEvent_EventSource_BSTValueRequestEvent_ShowingVATSCritAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingVATSCritAnim, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDPerkVaultBoyModel_3
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingVATSCritAnim
 
 // @f4 0x140a7ba10
-namespace ns_BSTSingletonSDM_InitSDM_HUDPerkVaultBoyModel_4 {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_110[];
-extern void* BSTSingletonSDMBase_pinstanceS_211;
+namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingDialogueSpeechChallengeAnim {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingDialogueSpeechChallengeAnim[];
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim;
 void* BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_HUDPerkVaultBoyModel_4(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingDialogueSpeechChallengeAnim(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_211 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_211 = BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_110, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim = BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingDialogueSpeechChallengeAnim, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDPerkVaultBoyModel_4
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7ba40
-namespace ns_BSTSingletonSDM_InitSDM_HUDPerkVaultBoyModel_5 {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_108[];
-extern void* BSTSingletonSDMBase_pinstanceS_209;
+namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingVATSCritAnim {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingVATSCritAnim[];
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim;
 void* BSTGlobalEvent_EventSource_ShowingVATSCritAnim_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_HUDPerkVaultBoyModel_5(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingVATSCritAnim(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_209 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_209 = BSTGlobalEvent_EventSource_ShowingVATSCritAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_108, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim = BSTGlobalEvent_EventSource_ShowingVATSCritAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingVATSCritAnim, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDPerkVaultBoyModel_5
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingVATSCritAnim
 
 // @f4 0x140a7ba70
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDPerkVaultBoyModel {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_107[];
-extern void* BSTSingletonSDMBase_pinstanceS_208;
+namespace ns_BSTSingletonSDMBase_InitSDM_HUDPerkVaultBoyData {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_HUDPerkVaultBoyData[];
+extern void* BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
 void* BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_HUDPerkVaultBoyModel(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_HUDPerkVaultBoyData(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_208 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_208 = BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_107, apArg1);
+        BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData = BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_HUDPerkVaultBoyData, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDPerkVaultBoyModel
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDPerkVaultBoyData
 
 // @f4 0x140a7baa0
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDPerkVaultBoyModel_2 {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_111[];
-extern void* BSTSingletonSDMBase_pinstanceS_212;
-void* BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoyModel(void*, void*);
+namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim[];
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim;
+void* BSTGlobalEvent_EventSource_ctor_ShowingDialogueSpeechChallengeAnim(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_HUDPerkVaultBoyModel_2(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_212 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_212 = BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoyModel(BSTSingletonSDMOpStaticBuffer_cBuffer_111, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim = BSTGlobalEvent_EventSource_ctor_ShowingDialogueSpeechChallengeAnim(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDPerkVaultBoyModel_2
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7bad0
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDPerkVaultBoyModel_3 {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_109[];
-extern void* BSTSingletonSDMBase_pinstanceS_210;
+namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingVATSCritAnim {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingVATSCritAnim[];
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim;
 void* BSTGlobalEvent_EventSource_BSTValueRequestEvent_ShowingVATSCritAnim_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_HUDPerkVaultBoyModel_3(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingVATSCritAnim(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_210 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_210 = BSTGlobalEvent_EventSource_BSTValueRequestEvent_ShowingVATSCritAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_109, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim = BSTGlobalEvent_EventSource_BSTValueRequestEvent_ShowingVATSCritAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingVATSCritAnim, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDPerkVaultBoyModel_3
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingVATSCritAnim
 
 // @f4 0x140a7bb00
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDPerkVaultBoyModel_4 {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_110[];
-extern void* BSTSingletonSDMBase_pinstanceS_211;
+namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ShowingDialogueSpeechChallengeAnim {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingDialogueSpeechChallengeAnim[];
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim;
 void* BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_HUDPerkVaultBoyModel_4(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_ShowingDialogueSpeechChallengeAnim(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_211 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_211 = BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_110, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim = BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingDialogueSpeechChallengeAnim, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDPerkVaultBoyModel_4
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7bb30
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDPerkVaultBoyModel_5 {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_108[];
-extern void* BSTSingletonSDMBase_pinstanceS_209;
+namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ShowingVATSCritAnim {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingVATSCritAnim[];
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim;
 void* BSTGlobalEvent_EventSource_ShowingVATSCritAnim_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_HUDPerkVaultBoyModel_5(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_ShowingVATSCritAnim(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_209 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_209 = BSTGlobalEvent_EventSource_ShowingVATSCritAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_108, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim = BSTGlobalEvent_EventSource_ShowingVATSCritAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingVATSCritAnim, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDPerkVaultBoyModel_5
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ShowingVATSCritAnim
 
 // @f4 0x140a7bb60
-namespace ns_IsInArray_HUDPerkVaultBoyModel {
+namespace ns_IsInArray_HUDPerkVaultBoyData_ArrayEqualFunctor {
 struct BSTEventSinkHUDPerkVaultBoyData;  // BSTEventSink<HUDPerkVaultBoyData>
 
 // BSTArray<BSTEventSink<HUDPerkVaultBoyData>*, BSTArrayHeapAllocator>
@@ -765,10 +765,10 @@ bool IsInArray(BSTEventSinkHUDPerkVaultBoyDataPtrArray& array, BSTEventSinkHUDPe
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDPerkVaultBoyModel
+}   // namespace ns_IsInArray_HUDPerkVaultBoyData_ArrayEqualFunctor
 
 // @f4 0x140a7bbc0
-namespace ns_IsInArray_HUDPerkVaultBoyModel_2 {
+namespace ns_IsInArray_BSTEventSink_HUDPerkVaultBoyData {
 struct BSTEventSinkHUDPerkVaultBoyData;  // BSTEventSink<HUDPerkVaultBoyData>
 
 // BSTArray<BSTEventSink<HUDPerkVaultBoyData>*, BSTArrayHeapAllocator>
@@ -787,10 +787,10 @@ bool IsInArray(BSTEventSinkHUDPerkVaultBoyDataPtrArray& array, BSTEventSinkHUDPe
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDPerkVaultBoyModel_2
+}   // namespace ns_IsInArray_BSTEventSink_HUDPerkVaultBoyData
 
 // @f4 0x140a7bc20
-namespace ns_IsInArray_HUDPerkVaultBoyModel_3 {
+namespace ns_IsInArray_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim_ArrayEqualFunctor {
 struct BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAnim;  // BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>*, BSTArrayHeapAllocator>
@@ -814,10 +814,10 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAni
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDPerkVaultBoyModel_3
+}   // namespace ns_IsInArray_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim_ArrayEqualFunctor
 
 // @f4 0x140a7bc80
-namespace ns_IsInArray_HUDPerkVaultBoyModel_4 {
+namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim {
 struct BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAnim;  // BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>*, BSTArrayHeapAllocator>
@@ -836,10 +836,10 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAni
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDPerkVaultBoyModel_4
+}   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7bce0
-namespace ns_IsInArray_HUDPerkVaultBoyModel_5 {
+namespace ns_IsInArray_BSTValueRequestEvent_ShowingVATSCritAnim_ArrayEqualFunctor {
 struct BSTEventSinkBSTValueRequestEventShowingVATSCritAnim;  // BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>*, BSTArrayHeapAllocator>
@@ -863,10 +863,10 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventShowingVATSCritAnimPtrArray& arra
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDPerkVaultBoyModel_5
+}   // namespace ns_IsInArray_BSTValueRequestEvent_ShowingVATSCritAnim_ArrayEqualFunctor
 
 // @f4 0x140a7bd40
-namespace ns_IsInArray_HUDPerkVaultBoyModel_6 {
+namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_ShowingVATSCritAnim {
 struct BSTEventSinkBSTValueRequestEventShowingVATSCritAnim;  // BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>*, BSTArrayHeapAllocator>
@@ -885,10 +885,10 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventShowingVATSCritAnimPtrArray& arra
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDPerkVaultBoyModel_6
+}   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_ShowingVATSCritAnim
 
 // @f4 0x140a7bda0
-namespace ns_IsInArray_HUDPerkVaultBoyModel_7 {
+namespace ns_IsInArray_ShowingDialogueSpeechChallengeAnim_ArrayEqualFunctor {
 struct BSTEventSinkShowingDialogueSpeechChallengeAnim;  // BSTEventSink<ShowingDialogueSpeechChallengeAnim>
 
 // BSTArray<BSTEventSink<ShowingDialogueSpeechChallengeAnim>*, BSTArrayHeapAllocator>
@@ -912,10 +912,10 @@ bool IsInArray(BSTEventSinkShowingDialogueSpeechChallengeAnimPtrArray& array, BS
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDPerkVaultBoyModel_7
+}   // namespace ns_IsInArray_ShowingDialogueSpeechChallengeAnim_ArrayEqualFunctor
 
 // @f4 0x140a7be00
-namespace ns_IsInArray_HUDPerkVaultBoyModel_8 {
+namespace ns_IsInArray_BSTEventSink_ShowingDialogueSpeechChallengeAnim {
 struct BSTEventSinkShowingDialogueSpeechChallengeAnim;  // BSTEventSink<ShowingDialogueSpeechChallengeAnim>
 
 // BSTArray<BSTEventSink<ShowingDialogueSpeechChallengeAnim>*, BSTArrayHeapAllocator>
@@ -934,10 +934,10 @@ bool IsInArray(BSTEventSinkShowingDialogueSpeechChallengeAnimPtrArray& array, BS
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDPerkVaultBoyModel_8
+}   // namespace ns_IsInArray_BSTEventSink_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7be60
-namespace ns_IsInArray_HUDPerkVaultBoyModel_9 {
+namespace ns_IsInArray_ShowingVATSCritAnim_ArrayEqualFunctor {
 struct BSTEventSinkShowingVATSCritAnim;  // BSTEventSink<ShowingVATSCritAnim>
 
 // BSTArray<BSTEventSink<ShowingVATSCritAnim>*, BSTArrayHeapAllocator>
@@ -961,10 +961,10 @@ bool IsInArray(BSTEventSinkShowingVATSCritAnimPtrArray& array, BSTEventSinkShowi
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDPerkVaultBoyModel_9
+}   // namespace ns_IsInArray_ShowingVATSCritAnim_ArrayEqualFunctor
 
 // @f4 0x140a7bec0
-namespace ns_IsInArray_HUDPerkVaultBoyModel_10 {
+namespace ns_IsInArray_BSTEventSink_ShowingVATSCritAnim {
 struct BSTEventSinkShowingVATSCritAnim;  // BSTEventSink<ShowingVATSCritAnim>
 
 // BSTArray<BSTEventSink<ShowingVATSCritAnim>*, BSTArrayHeapAllocator>
@@ -983,10 +983,10 @@ bool IsInArray(BSTEventSinkShowingVATSCritAnimPtrArray& array, BSTEventSinkShowi
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDPerkVaultBoyModel_10
+}   // namespace ns_IsInArray_BSTEventSink_ShowingVATSCritAnim
 
 // @f4 0x140a7bf20
-namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim {
+namespace ns_BSTGlobalEvent_Notify_HUDPerkVaultBoyModel {
 struct Pool;
 struct Item;
 
@@ -1000,20 +1000,20 @@ struct Owner {
     Part part;
 };
 
-extern Owner* BSTSingletonSDMBase_pinstanceS_212;
-extern Owner* BSTSingletonSDMBase_pinstanceS_8;
-extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_111;
-Owner* BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoyModel(Pool* pool, Part* part);
-void BSTEventSource_Notify_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim(Part* part, Item* item);
+extern Owner* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim;
+extern Owner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim;
+Owner* BSTGlobalEvent_EventSource_ctor_ShowingDialogueSpeechChallengeAnim(Pool* pool, Part* part);
+void BSTEventSource_Notify_ShowingDialogueSpeechChallengeAnim(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
-void BSTGlobalEvent_Notify_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim(Item* item)
+void BSTGlobalEvent_Notify_HUDPerkVaultBoyModel(Item* item)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_212)
-        BSTSingletonSDMBase_pinstanceS_212 = BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoyModel(&BSTSingletonSDMOpStaticBuffer_cBuffer_111, &BSTSingletonSDMBase_pinstanceS_8->part);
-    BSTEventSource_Notify_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim(&BSTSingletonSDMBase_pinstanceS_212->part, item);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim)
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim = BSTGlobalEvent_EventSource_ctor_ShowingDialogueSpeechChallengeAnim(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
+    BSTEventSource_Notify_ShowingDialogueSpeechChallengeAnim(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim->part, item);
 }
-}   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
+}   // namespace ns_BSTGlobalEvent_Notify_HUDPerkVaultBoyModel
 
 // @f4 0x140a7bf70
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_ShowingPerkVaultBoyState {
@@ -1030,18 +1030,18 @@ struct Owner {
     Part part;
 };
 
-extern Owner* BSTSingletonSDMBase_pinstanceS_204;
-extern Owner* BSTSingletonSDMBase_pinstanceS_8;
-extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_103;
-Owner* BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoy_2(Pool* pool, Part* part);
+extern Owner* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState;
+extern Owner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingPerkVaultBoyState;
+Owner* BSTGlobalEvent_EventSource_ctor_ShowingPerkVaultBoyState(Pool* pool, Part* part);
 void BSTEventSource_BSTValueRequestEvent_ShowingPerkVaultBoyState_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
 void BSTGlobalEvent_Notify_BSTValueRequestEvent_ShowingPerkVaultBoyState(Item* item)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_204)
-        BSTSingletonSDMBase_pinstanceS_204 = BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoy_2(&BSTSingletonSDMOpStaticBuffer_cBuffer_103, &BSTSingletonSDMBase_pinstanceS_8->part);
-    BSTEventSource_BSTValueRequestEvent_ShowingPerkVaultBoyState_Notify(&BSTSingletonSDMBase_pinstanceS_204->part, item);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState)
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState = BSTGlobalEvent_EventSource_ctor_ShowingPerkVaultBoyState(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingPerkVaultBoyState, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
+    BSTEventSource_BSTValueRequestEvent_ShowingPerkVaultBoyState_Notify(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState->part, item);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_ShowingPerkVaultBoyState
 
@@ -1060,18 +1060,18 @@ struct Owner {
     Part part;
 };
 
-extern Owner* BSTSingletonSDMBase_pinstanceS_210;
-extern Owner* BSTSingletonSDMBase_pinstanceS_8;
-extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_109;
+extern Owner* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim;
+extern Owner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingVATSCritAnim;
 Owner* BSTGlobalEvent_EventSource_BSTValueRequestEvent_ShowingVATSCritAnim_ctor(Pool* pool, Part* part);
 void BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
 void BSTGlobalEvent_Notify_BSTValueRequestEvent_ShowingVATSCritAnim(Item* item)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_210)
-        BSTSingletonSDMBase_pinstanceS_210 = BSTGlobalEvent_EventSource_BSTValueRequestEvent_ShowingVATSCritAnim_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_109, &BSTSingletonSDMBase_pinstanceS_8->part);
-    BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_Notify(&BSTSingletonSDMBase_pinstanceS_210->part, item);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim)
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim = BSTGlobalEvent_EventSource_BSTValueRequestEvent_ShowingVATSCritAnim_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingVATSCritAnim, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
+    BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_Notify(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim->part, item);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_ShowingVATSCritAnim
 
@@ -1088,20 +1088,20 @@ struct Source {
 };
 
 // The lazily created manager, the source it is built from, and the creator.
-extern Manager* BSTSingletonSDMBase_pinstanceS_205;
-extern Source* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_104[];
+extern Manager* BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent;
+extern Source* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDPerkVaultBoySwfDisplayEvent[];
 Manager* BSTGlobalEvent_EventSource_HUDPerkVaultBoySwfDisplayEvent_ctor(void* storage, void* source);
 void BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
 void BSTGlobalEvent_Notify_HUDPerkVaultBoySwfDisplayEvent(void* item)
 {
-    Manager* manager = BSTSingletonSDMBase_pinstanceS_205;
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent;
     if (manager == NULL)
     {
-        manager = BSTGlobalEvent_EventSource_HUDPerkVaultBoySwfDisplayEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_104, BSTSingletonSDMBase_pinstanceS_8->data);
-        BSTSingletonSDMBase_pinstanceS_205 = manager;
+        manager = BSTGlobalEvent_EventSource_HUDPerkVaultBoySwfDisplayEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDPerkVaultBoySwfDisplayEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
+        BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent = manager;
     }
     BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_Notify(manager->items, item);
 }
@@ -1120,20 +1120,20 @@ struct Source {
 };
 
 // The lazily created manager, the source it is built from, and the creator.
-extern Manager* BSTSingletonSDMBase_pinstanceS_209;
-extern Source* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_108[];
+extern Manager* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim;
+extern Source* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingVATSCritAnim[];
 Manager* BSTGlobalEvent_EventSource_ShowingVATSCritAnim_ctor(void* storage, void* source);
 void BSTEventSource_ShowingVATSCritAnim_RegisterSink(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
 void BSTGlobalEvent_RegisterSink_ShowingVATSCritAnim(void* item)
 {
-    Manager* manager = BSTSingletonSDMBase_pinstanceS_209;
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim;
     if (manager == NULL)
     {
-        manager = BSTGlobalEvent_EventSource_ShowingVATSCritAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_108, BSTSingletonSDMBase_pinstanceS_8->data);
-        BSTSingletonSDMBase_pinstanceS_209 = manager;
+        manager = BSTGlobalEvent_EventSource_ShowingVATSCritAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingVATSCritAnim, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim = manager;
     }
     BSTEventSource_ShowingVATSCritAnim_RegisterSink(manager->items, item);
 }
@@ -1154,46 +1154,46 @@ Obj* BSTArray_BSTEventSink_HUDPerkVaultBoyData_BSTArrayHeapAllocator_ctor(Obj* s
 }   // namespace ns_BSTArray_BSTEventSink_HUDPerkVaultBoyData_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140a7c2b0
-namespace ns_BSTArray_ctor_HUDPerkVaultBoyModel {
+namespace ns_BSTArray_ctor_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_HUDPerkVaultBoyModel(Obj* self)
+Obj* BSTArray_ctor_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_HUDPerkVaultBoyModel
+}   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7c2d0
-namespace ns_BSTArray_ctor_HUDPerkVaultBoyModel_2 {
+namespace ns_BSTArray_ctor_ShowingVATSCritAnim {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_HUDPerkVaultBoyModel_2(Obj* self)
+Obj* BSTArray_ctor_ShowingVATSCritAnim(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_HUDPerkVaultBoyModel_2
+}   // namespace ns_BSTArray_ctor_ShowingVATSCritAnim
 
 // @f4 0x140a7c2f0
-namespace ns_BSTArray_ctor_HUDPerkVaultBoyModel_3 {
+namespace ns_BSTArray_ctor_BSTEventSink_ShowingDialogueSpeechChallengeAnim {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_HUDPerkVaultBoyModel_3(Obj* self)
+Obj* BSTArray_ctor_BSTEventSink_ShowingDialogueSpeechChallengeAnim(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_HUDPerkVaultBoyModel_3
+}   // namespace ns_BSTArray_ctor_BSTEventSink_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7c310
 namespace ns_BSTArray_BSTEventSink_ShowingVATSCritAnim_BSTArrayHeapAllocator_ctor {
@@ -1253,7 +1253,7 @@ LockedLists140A7C400::LockedLists140A7C400() : flag(false)
 }   // namespace ns_BSTEventSource_HUDPerkVaultBoyData_ctor
 
 // @f4 0x140a7c470
-namespace ns_BSTEventSource_ctor_HUDPerkVaultBoyModel {
+namespace ns_BSTEventSource_ctor_ShowingDialogueSpeechChallengeAnim {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1293,7 +1293,7 @@ struct LockedLists140A7C470 {
 LockedLists140A7C470::LockedLists140A7C470() : flag(false)
 {
 }
-}   // namespace ns_BSTEventSource_ctor_HUDPerkVaultBoyModel
+}   // namespace ns_BSTEventSource_ctor_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7c4e0
 namespace ns_BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_ctor {
@@ -1425,8 +1425,8 @@ LockedLists140A7C5C0::LockedLists140A7C5C0() : flag(false)
 }   // namespace ns_BSTEventSource_ShowingVATSCritAnim_ctor
 
 // @f4 0x140a7c650
-namespace ns_BSTOptional_HUDPerkVaultBoyData_ctor_HUDPerkVaultBoyData {
-extern "C" void BSFixedString_ctor_BSFixedString(void* self, const void* other);
+namespace ns_BSTOptional_HUDPerkVaultBoyData_ctor_HUDPerkVaultBoyModel {
+extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 struct BSFixedString {
     void* unk00;
@@ -1439,10 +1439,10 @@ struct BSFixedString {
     uint8_t unk18;
 };
 
-extern "C" BSFixedString* BSTOptional_HUDPerkVaultBoyData_ctor_HUDPerkVaultBoyData(BSFixedString* self, const BSFixedString* other)
+extern "C" BSFixedString* BSTOptional_HUDPerkVaultBoyData_ctor_HUDPerkVaultBoyModel(BSFixedString* self, const BSFixedString* other)
 {
     self->unk18 = 0;
-    BSFixedString_ctor_BSFixedString(self, other);
+    BSFixedString_ctor_2(self, other);
     self->unk08 = other->unk08;
     self->unk10 = other->unk10;
     self->unk11 = other->unk11;
@@ -1450,11 +1450,11 @@ extern "C" BSFixedString* BSTOptional_HUDPerkVaultBoyData_ctor_HUDPerkVaultBoyDa
     self->unk18 = 1;
     return self;
 }
-}   // namespace ns_BSTOptional_HUDPerkVaultBoyData_ctor_HUDPerkVaultBoyData
+}   // namespace ns_BSTOptional_HUDPerkVaultBoyData_ctor_HUDPerkVaultBoyModel
 
 // @f4 0x140a7c8d0
 namespace ns_BSTValueEvent_HUDPerkVaultBoyData_ctor {
-extern "C" void BSFixedString_ctor_BSFixedString(void* self, const void* other);
+extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 struct BSFixedString {
     void* unk00;
@@ -1470,7 +1470,7 @@ struct BSFixedString {
 extern "C" BSFixedString* BSTValueEvent_HUDPerkVaultBoyData_ctor(BSFixedString* self, const BSFixedString* other)
 {
     self->unk18 = 0;
-    BSFixedString_ctor_BSFixedString(self, other);
+    BSFixedString_ctor_2(self, other);
     self->unk08 = other->unk08;
     self->unk10 = other->unk10;
     self->unk11 = other->unk11;
@@ -1540,35 +1540,35 @@ struct GlobalEventSourceHolder {
     char source[1];
 };
 
-extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_211;
-extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_212;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_110[];
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_111[];
-extern char* BSTSingletonSDMBase_pinstanceS_8;
+extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim;
+extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingDialogueSpeechChallengeAnim[];
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim[];
+extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 GlobalEventSourceHolder* BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_ctor(void* buffer, void* manager);
-GlobalEventSourceHolder* BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoyModel(void* buffer, void* manager);
+GlobalEventSourceHolder* BSTGlobalEvent_EventSource_ctor_ShowingDialogueSpeechChallengeAnim(void* buffer, void* manager);
 void BSTEventSource_ShowingDialogueSpeechChallengeAnim_RegisterSink(void* source, BSTEventSink<ShowingDialogueSpeechChallengeAnim>* sink);
-void BSTEventSource_Notify_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim(void* source, BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>* event);
+void BSTEventSource_Notify_ShowingDialogueSpeechChallengeAnim(void* source, BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>* event);
 
 template <>
 BSTValueEventSink<ShowingDialogueSpeechChallengeAnim>::BSTValueEventSink()
 {
-    GlobalEventSourceHolder* holder = BSTSingletonSDMBase_pinstanceS_211;
+    GlobalEventSourceHolder* holder = BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim;
     if (!holder) {
-        holder = BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_110, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_211 = holder;
+        holder = BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingDialogueSpeechChallengeAnim, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim = holder;
     }
     BSTEventSource_ShowingDialogueSpeechChallengeAnim_RegisterSink(holder->source, this);
 
     BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim> request;
     request.sink = this;
-    GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_212;
+    GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim;
     if (!requestHolder) {
-        requestHolder = BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoyModel(BSTSingletonSDMOpStaticBuffer_cBuffer_111, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_212 = requestHolder;
+        requestHolder = BSTGlobalEvent_EventSource_ctor_ShowingDialogueSpeechChallengeAnim(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim = requestHolder;
     }
-    BSTEventSource_Notify_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim(requestHolder->source, &request);
+    BSTEventSource_Notify_ShowingDialogueSpeechChallengeAnim(requestHolder->source, &request);
 }
 }   // namespace ns_BSTValueEventSink_ShowingDialogueSpeechChallengeAnim_ctor
 
@@ -1632,33 +1632,33 @@ struct GlobalEventSourceHolder {
     char source[1];
 };
 
-extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_207;
-extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_204;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_106[];
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_103[];
-extern char* BSTSingletonSDMBase_pinstanceS_8;
+extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState;
+extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingPerkVaultBoyState[];
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingPerkVaultBoyState[];
+extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 GlobalEventSourceHolder* BSTGlobalEvent_EventSource_ShowingPerkVaultBoyState_ctor(void* buffer, void* manager);
-GlobalEventSourceHolder* BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoy_2(void* buffer, void* manager);
+GlobalEventSourceHolder* BSTGlobalEvent_EventSource_ctor_ShowingPerkVaultBoyState(void* buffer, void* manager);
 void BSTEventSource_ShowingPerkVaultBoyState_RegisterSink(void* source, BSTEventSink<ShowingPerkVaultBoyState>* sink);
 void BSTEventSource_BSTValueRequestEvent_ShowingPerkVaultBoyState_Notify(void* source, BSTValueRequestEvent<ShowingPerkVaultBoyState>* event);
 
 template <>
 BSTValueEventSink<ShowingPerkVaultBoyState>::BSTValueEventSink()
 {
-    GlobalEventSourceHolder* holder = BSTSingletonSDMBase_pinstanceS_207;
+    GlobalEventSourceHolder* holder = BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState;
     if (!holder) {
-        holder = BSTGlobalEvent_EventSource_ShowingPerkVaultBoyState_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_106, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_207 = holder;
+        holder = BSTGlobalEvent_EventSource_ShowingPerkVaultBoyState_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingPerkVaultBoyState, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState = holder;
     }
     BSTEventSource_ShowingPerkVaultBoyState_RegisterSink(holder->source, this);
 
     BSTValueRequestEvent<ShowingPerkVaultBoyState> request;
     request.sink = this;
-    GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_204;
+    GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState;
     if (!requestHolder) {
-        requestHolder = BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoy_2(BSTSingletonSDMOpStaticBuffer_cBuffer_103, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_204 = requestHolder;
+        requestHolder = BSTGlobalEvent_EventSource_ctor_ShowingPerkVaultBoyState(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingPerkVaultBoyState, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState = requestHolder;
     }
     BSTEventSource_BSTValueRequestEvent_ShowingPerkVaultBoyState_Notify(requestHolder->source, &request);
 }
@@ -1724,11 +1724,11 @@ struct GlobalEventSourceHolder {
     char source[1];
 };
 
-extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_209;
-extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_210;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_108[];
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_109[];
-extern char* BSTSingletonSDMBase_pinstanceS_8;
+extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim;
+extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingVATSCritAnim[];
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingVATSCritAnim[];
+extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 GlobalEventSourceHolder* BSTGlobalEvent_EventSource_ShowingVATSCritAnim_ctor(void* buffer, void* manager);
 GlobalEventSourceHolder* BSTGlobalEvent_EventSource_BSTValueRequestEvent_ShowingVATSCritAnim_ctor(void* buffer, void* manager);
@@ -1738,19 +1738,19 @@ void BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_Notify(void* source
 template <>
 BSTValueEventSink<ShowingVATSCritAnim>::BSTValueEventSink()
 {
-    GlobalEventSourceHolder* holder = BSTSingletonSDMBase_pinstanceS_209;
+    GlobalEventSourceHolder* holder = BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim;
     if (!holder) {
-        holder = BSTGlobalEvent_EventSource_ShowingVATSCritAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_108, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_209 = holder;
+        holder = BSTGlobalEvent_EventSource_ShowingVATSCritAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingVATSCritAnim, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim = holder;
     }
     BSTEventSource_ShowingVATSCritAnim_RegisterSink(holder->source, this);
 
     BSTValueRequestEvent<ShowingVATSCritAnim> request;
     request.sink = this;
-    GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_210;
+    GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim;
     if (!requestHolder) {
-        requestHolder = BSTGlobalEvent_EventSource_BSTValueRequestEvent_ShowingVATSCritAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_109, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_210 = requestHolder;
+        requestHolder = BSTGlobalEvent_EventSource_BSTValueRequestEvent_ShowingVATSCritAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingVATSCritAnim, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim = requestHolder;
     }
     BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_Notify(requestHolder->source, &request);
 }
@@ -1759,11 +1759,11 @@ BSTValueEventSink<ShowingVATSCritAnim>::BSTValueEventSink()
 // @f4 0x140a7cb40
 namespace ns_BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_ctor {
 extern "C" void* BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_vftable[];
-extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_206;
-extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_8;
-extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_105[];
-extern "C" uint8_t* BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoy(void* guard, uint8_t* arg);
-extern "C" void BSTEventSource_RegisterSink_HUDPerkVaultBoyModel(void* mgrPlus10, void* self);
+extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent;
+extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent[];
+extern "C" uint8_t* BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoySwfDisplayEvent(void* guard, uint8_t* arg);
+extern "C" void BSTEventSource_RegisterSink_HUDPerkVaultBoySwfDisplayEvent(void* mgrPlus10, void* self);
 extern "C" void BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_BroadcastEvent(void* self);
 
 struct LockFields {
@@ -1793,17 +1793,17 @@ struct EventSource : EventSink, PadBase {
 // src: reasoned name
 EventSource::EventSource()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_206) {
-        BSTSingletonSDMBase_pinstanceS_206 = BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoy(BSTSingletonSDMOpStaticBuffer_cBuffer_105, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent = BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoySwfDisplayEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
     }
-    BSTEventSource_RegisterSink_HUDPerkVaultBoyModel(BSTSingletonSDMBase_pinstanceS_206 + 0x10, this);
+    BSTEventSource_RegisterSink_HUDPerkVaultBoySwfDisplayEvent(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent + 0x10, this);
     BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_BroadcastEvent(this);
 }
 }   // namespace ns_BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_ctor
 
 // @f4 0x140a7cf80
 namespace ns_HUDPerkVaultBoySwfDisplayEvent_ctor {
-extern "C" void BSFixedString_ctor_BSFixedString(void* self, const void* other);
+extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 struct BSFixedString {
     void* unk00;
@@ -1819,7 +1819,7 @@ struct BSFixedString {
 extern "C" BSFixedString* HUDPerkVaultBoySwfDisplayEvent_ctor(BSFixedString* self, const BSFixedString* other)
 {
     self->unk18 = 0;
-    BSFixedString_ctor_BSFixedString(self, other);
+    BSFixedString_ctor_2(self, other);
     self->unk08 = other->unk08;
     self->unk10 = other->unk10;
     self->unk11 = other->unk11;
@@ -1855,7 +1855,7 @@ void BSTEventSinkHUDPerkVaultBoyDataPtrArray::BSTArray_BSTEventSink_HUDPerkVault
 }   // namespace ns_BSTArray_BSTEventSink_HUDPerkVaultBoyData_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140a7d040
-namespace ns_BSTArray_dtor_HUDPerkVaultBoyModel {
+namespace ns_BSTArray_dtor_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim {
 struct BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAnim;  // BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -1864,11 +1864,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAnimPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_HUDPerkVaultBoyModel();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAnimPtrArray::BSTArray_dtor_HUDPerkVaultBoyModel()
+void BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAnimPtrArray::BSTArray_dtor_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim()
 {
     if (data) {
         Deallocate();
@@ -1877,10 +1877,10 @@ void BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAnimPtrArray:
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_HUDPerkVaultBoyModel
+}   // namespace ns_BSTArray_dtor_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7d080
-namespace ns_BSTArray_dtor_HUDPerkVaultBoyModel_2 {
+namespace ns_BSTArray_dtor_ShowingVATSCritAnim {
 struct BSTEventSinkBSTValueRequestEventShowingVATSCritAnim;  // BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -1889,11 +1889,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBSTValueRequestEventShowingVATSCritAnimPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_HUDPerkVaultBoyModel_2();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_ShowingVATSCritAnim();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBSTValueRequestEventShowingVATSCritAnimPtrArray::BSTArray_dtor_HUDPerkVaultBoyModel_2()
+void BSTEventSinkBSTValueRequestEventShowingVATSCritAnimPtrArray::BSTArray_dtor_ShowingVATSCritAnim()
 {
     if (data) {
         Deallocate();
@@ -1902,10 +1902,10 @@ void BSTEventSinkBSTValueRequestEventShowingVATSCritAnimPtrArray::BSTArray_dtor_
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_HUDPerkVaultBoyModel_2
+}   // namespace ns_BSTArray_dtor_ShowingVATSCritAnim
 
 // @f4 0x140a7d0c0
-namespace ns_BSTArray_dtor_HUDPerkVaultBoyModel_3 {
+namespace ns_BSTArray_dtor_BSTEventSink_ShowingDialogueSpeechChallengeAnim {
 struct BSTEventSinkShowingDialogueSpeechChallengeAnim;  // BSTEventSink<ShowingDialogueSpeechChallengeAnim>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -1914,11 +1914,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<ShowingDialogueSpeechChallengeAnim>*, BSTArrayHeapAllocator>
 struct BSTEventSinkShowingDialogueSpeechChallengeAnimPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_HUDPerkVaultBoyModel_3();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BSTEventSink_ShowingDialogueSpeechChallengeAnim();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkShowingDialogueSpeechChallengeAnimPtrArray::BSTArray_dtor_HUDPerkVaultBoyModel_3()
+void BSTEventSinkShowingDialogueSpeechChallengeAnimPtrArray::BSTArray_dtor_BSTEventSink_ShowingDialogueSpeechChallengeAnim()
 {
     if (data) {
         Deallocate();
@@ -1927,7 +1927,7 @@ void BSTEventSinkShowingDialogueSpeechChallengeAnimPtrArray::BSTArray_dtor_HUDPe
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_HUDPerkVaultBoyModel_3
+}   // namespace ns_BSTArray_dtor_BSTEventSink_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7d100
 namespace ns_BSTArray_BSTEventSink_ShowingVATSCritAnim_BSTArrayHeapAllocator_dtor {
@@ -2006,7 +2006,7 @@ void BSTEventSource_HUDPerkVaultBoyData_dtor(Object* object) {
 }   // namespace ns_BSTEventSource_HUDPerkVaultBoyData_dtor
 
 // @f4 0x140a7d2b0
-namespace ns_BSTEventSource_dtor_HUDPerkVaultBoyModel {
+namespace ns_BSTEventSource_dtor_ShowingDialogueSpeechChallengeAnim {
 struct ArrayStorage {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -2023,7 +2023,7 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_dtor_HUDPerkVaultBoyModel(Object* object) {
+void BSTEventSource_dtor_ShowingDialogueSpeechChallengeAnim(Object* object) {
     {
         ArrayStorage& array = object->third;
         if (array.allocator.data) {
@@ -2054,7 +2054,7 @@ void BSTEventSource_dtor_HUDPerkVaultBoyModel(Object* object) {
         BSTArrayHeapAllocator_dtor(&array.allocator);
     }
 }
-}   // namespace ns_BSTEventSource_dtor_HUDPerkVaultBoyModel
+}   // namespace ns_BSTEventSource_dtor_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7d350
 namespace ns_BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_dtor {
@@ -2315,7 +2315,7 @@ struct BSTValueEventSink_ShowingDialogueSpeechChallengeAnim {
 extern const void* const BSTValueEventSink_ShowingDialogueSpeechChallengeAnim_vftable[];
 extern const void* const BSTEventSink_ShowingDialogueSpeechChallengeAnim_vftable[];
 // the value event source this sink registers with (null once it is gone); its BSTEventSource lives at +0x10
-extern char* BSTSingletonSDMBase_pinstanceS_211;
+extern char* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim;
 // BSTEventSource<ShowingDialogueSpeechChallengeAnim>::UnregisterSink
 void BSTEventSource_ShowingDialogueSpeechChallengeAnim_UnregisterSink(void* source, void* sink);
 
@@ -2323,8 +2323,8 @@ void BSTEventSource_ShowingDialogueSpeechChallengeAnim_UnregisterSink(void* sour
 void DestroyBSTValueEventSink_ShowingDialogueSpeechChallengeAnim(BSTValueEventSink_ShowingDialogueSpeechChallengeAnim* sink)
 {
     sink->vtable = BSTValueEventSink_ShowingDialogueSpeechChallengeAnim_vftable;
-    if (BSTSingletonSDMBase_pinstanceS_211) {
-        BSTEventSource_ShowingDialogueSpeechChallengeAnim_UnregisterSink(BSTSingletonSDMBase_pinstanceS_211 + 0x10, sink);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim) {
+        BSTEventSource_ShowingDialogueSpeechChallengeAnim_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim + 0x10, sink);
     }
     bool& has = sink->hasValue;
     if (has) {
@@ -2347,7 +2347,7 @@ struct BSTValueEventSink_ShowingPerkVaultBoyState {
 extern const void* const BSTValueEventSink_ShowingPerkVaultBoyState_vftable[];
 extern const void* const BSTEventSink_ShowingPerkVaultBoyState_vftable[];
 // the value event source this sink registers with (null once it is gone); its BSTEventSource lives at +0x10
-extern char* BSTSingletonSDMBase_pinstanceS_207;
+extern char* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState;
 // BSTEventSource<ShowingPerkVaultBoyState>::UnregisterSink
 void BSTEventSource_ShowingPerkVaultBoyState_UnregisterSink(void* source, void* sink);
 
@@ -2355,8 +2355,8 @@ void BSTEventSource_ShowingPerkVaultBoyState_UnregisterSink(void* source, void* 
 void DestroyBSTValueEventSink_ShowingPerkVaultBoyState(BSTValueEventSink_ShowingPerkVaultBoyState* sink)
 {
     sink->vtable = BSTValueEventSink_ShowingPerkVaultBoyState_vftable;
-    if (BSTSingletonSDMBase_pinstanceS_207) {
-        BSTEventSource_ShowingPerkVaultBoyState_UnregisterSink(BSTSingletonSDMBase_pinstanceS_207 + 0x10, sink);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState) {
+        BSTEventSource_ShowingPerkVaultBoyState_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState + 0x10, sink);
     }
     bool& has = sink->hasValue;
     if (has) {
@@ -2379,7 +2379,7 @@ struct BSTValueEventSink_ShowingVATSCritAnim {
 extern const void* const BSTValueEventSink_ShowingVATSCritAnim_vftable[];
 extern const void* const BSTEventSink_ShowingVATSCritAnim_vftable[];
 // the value event source this sink registers with (null once it is gone); its BSTEventSource lives at +0x10
-extern char* BSTSingletonSDMBase_pinstanceS_209;
+extern char* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim;
 // BSTEventSource<ShowingVATSCritAnim>::UnregisterSink
 void BSTEventSource_ShowingVATSCritAnim_UnregisterSink(void* source, void* sink);
 
@@ -2387,8 +2387,8 @@ void BSTEventSource_ShowingVATSCritAnim_UnregisterSink(void* source, void* sink)
 void DestroyBSTValueEventSink_ShowingVATSCritAnim(BSTValueEventSink_ShowingVATSCritAnim* sink)
 {
     sink->vtable = BSTValueEventSink_ShowingVATSCritAnim_vftable;
-    if (BSTSingletonSDMBase_pinstanceS_209) {
-        BSTEventSource_ShowingVATSCritAnim_UnregisterSink(BSTSingletonSDMBase_pinstanceS_209 + 0x10, sink);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim) {
+        BSTEventSource_ShowingVATSCritAnim_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim + 0x10, sink);
     }
     bool& has = sink->hasValue;
     if (has) {
@@ -2401,7 +2401,7 @@ void DestroyBSTValueEventSink_ShowingVATSCritAnim(BSTValueEventSink_ShowingVATSC
 // @f4 0x140a7d890
 namespace ns_BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_dtor {
 extern const void* BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-extern void* BSTSingletonSDMBase_pinstanceS_208;
+extern void* BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
 extern void BSTEventSource_HUDPerkVaultBoyData_dtor(void* state);
 
 // src: RTTI BSTEventSink<BSTGlobalEvent::KillSDMEvent>; reasoned singleton cleanup name.
@@ -2409,33 +2409,33 @@ void DestroySingletonShutdownSinkState(void* object)
 {
     BSTEventSource_HUDPerkVaultBoyData_dtor(static_cast<char*>(object) + 0x10);
     *static_cast<const void**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_208 = 0;
+    BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData = 0;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_dtor
 
 // @f4 0x140a7d8c0
-namespace ns_BSTGlobalEvent_EventSource_dtor_HUDPerkVaultBoyModel {
+namespace ns_BSTGlobalEvent_EventSource_dtor_ShowingDialogueSpeechChallengeAnim {
 struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
-void BSTEventSource_dtor_HUDPerkVaultBoyModel(void* member);
+void BSTEventSource_dtor_ShowingDialogueSpeechChallengeAnim(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-extern void* BSTSingletonSDMBase_pinstanceS_212;
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim;
 
-void BSTGlobalEvent_EventSource_dtor_HUDPerkVaultBoyModel(RegisteredObject* self)
+void BSTGlobalEvent_EventSource_dtor_ShowingDialogueSpeechChallengeAnim(RegisteredObject* self)
 {
-    BSTEventSource_dtor_HUDPerkVaultBoyModel(&self->cleanupMember);
+    BSTEventSource_dtor_ShowingDialogueSpeechChallengeAnim(&self->cleanupMember);
     self->dispatch = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_212 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim = nullptr;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_dtor_HUDPerkVaultBoyModel
+}   // namespace ns_BSTGlobalEvent_EventSource_dtor_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7d8f0
 namespace ns_BSTGlobalEvent_EventSource_BSTValueRequestEvent_ShowingVATSCritAnim_dtor {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 // The event source's singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_210;
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim;
 
-struct EventSource140a7d8f0 {
+struct LocalEventSource {
     const void* const* vftable;  // 00
     char pad08[8];
     char source[0x50];           // 10
@@ -2446,11 +2446,11 @@ struct EventSource140a7d8f0 {
 void BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_dtor(void* source);
 
 // BSTGlobalEvent::EventSource<...> destructor: destroy the source, become a KillSDMEvent sink, clear the singleton.
-void EventSource140a7d8f0::BSTGlobalEvent_EventSource_BSTValueRequestEvent_ShowingVATSCritAnim_dtor()
+void LocalEventSource::BSTGlobalEvent_EventSource_BSTValueRequestEvent_ShowingVATSCritAnim_dtor()
 {
     BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_dtor(source);
     vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_210 = NULL;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim = NULL;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_BSTValueRequestEvent_ShowingVATSCritAnim_dtor
 
@@ -2459,9 +2459,9 @@ namespace ns_BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_dtor 
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 // The event source's singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_211;
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim;
 
-struct EventSource140a7d920 {
+struct LocalEventSource {
     const void* const* vftable;  // 00
     char pad08[8];
     char source[0x50];           // 10
@@ -2472,11 +2472,11 @@ struct EventSource140a7d920 {
 void BSTEventSource_ShowingDialogueSpeechChallengeAnim_dtor(void* source);
 
 // BSTGlobalEvent::EventSource<...> destructor: destroy the source, become a KillSDMEvent sink, clear the singleton.
-void EventSource140a7d920::BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_dtor()
+void LocalEventSource::BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_dtor()
 {
     BSTEventSource_ShowingDialogueSpeechChallengeAnim_dtor(source);
     vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_211 = NULL;
+    BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim = NULL;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_dtor
 
@@ -2485,13 +2485,13 @@ namespace ns_BSTGlobalEvent_EventSource_ShowingVATSCritAnim_dtor {
 struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_ShowingVATSCritAnim_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-extern void* BSTSingletonSDMBase_pinstanceS_209;
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim;
 
 void BSTGlobalEvent_EventSource_ShowingVATSCritAnim_dtor(RegisteredObject* self)
 {
     BSTEventSource_ShowingVATSCritAnim_dtor(&self->cleanupMember);
     self->dispatch = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_209 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim = nullptr;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ShowingVATSCritAnim_dtor
 
@@ -2549,7 +2549,7 @@ void* BSTEventSink<HUDPerkVaultBoyData>::BSTEventSink_HUDPerkVaultBoyData_scalar
 }   // namespace ns_BSTEventSink_HUDPerkVaultBoyData_scalar_deleting_dtor
 
 // @f4 0x140a7db80
-namespace ns_BSTEventSink_scalar_deleting_dtor_HUDPerkVaultBoyModel {
+namespace ns_BSTEventSink_scalar_deleting_dtor_HUDPerkVaultBoySwfDisplayEvent {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2565,14 +2565,14 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTEventSink_scalar_deleting_dtor_HUDPerkVaultBoyModel(void** self, uint32_t flags) {
+void* BSTEventSink_scalar_deleting_dtor_HUDPerkVaultBoySwfDisplayEvent(void** self, uint32_t flags) {
     *self = BSTEventSink_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent_vftable;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTEventSink_scalar_deleting_dtor_HUDPerkVaultBoyModel
+}   // namespace ns_BSTEventSink_scalar_deleting_dtor_HUDPerkVaultBoySwfDisplayEvent
 
 // @f4 0x140a7dbd0
 namespace ns_BSTEventSink_ShowingDialogueSpeechChallengeAnim_scalar_deleting_dtor {
@@ -2677,7 +2677,7 @@ void* BSTEventSink<ShowingVATSCritAnim>::BSTEventSink_ShowingVATSCritAnim_scalar
 }   // namespace ns_BSTEventSink_ShowingVATSCritAnim_scalar_deleting_dtor
 
 // @f4 0x140a7dcc0
-namespace ns_BSTValueEventSink_scalar_deleting_dtor_HUDPerkVaultBoyModel {
+namespace ns_BSTValueEventSink_scalar_deleting_dtor_ShowingDialogueSpeechChallengeAnim {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2719,7 +2719,7 @@ public:
     uint8_t value;
 };
 
-extern BSTValueEventSourceSingleton<ShowingDialogueSpeechChallengeAnim>* BSTSingletonSDMBase_pinstanceS_211;  // the event's value source
+extern BSTValueEventSourceSingleton<ShowingDialogueSpeechChallengeAnim>* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim;  // the event's value source
 
 void BSTEventSource_ShowingDialogueSpeechChallengeAnim_UnregisterSink(void* eventSource, void* sink) throw();  // removes the sink from the event source
 
@@ -2727,8 +2727,8 @@ void BSTEventSource_ShowingDialogueSpeechChallengeAnim_UnregisterSink(void* even
 template <>
 inline BSTValueEventSink<ShowingDialogueSpeechChallengeAnim>::~BSTValueEventSink()
 {
-    if (BSTSingletonSDMBase_pinstanceS_211) {
-        BSTEventSource_ShowingDialogueSpeechChallengeAnim_UnregisterSink(BSTSingletonSDMBase_pinstanceS_211->eventSource, this);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim) {
+        BSTEventSource_ShowingDialogueSpeechChallengeAnim_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim->eventSource, this);
     }
     if (hasValue) {
         hasValue = false;
@@ -2737,7 +2737,7 @@ inline BSTValueEventSink<ShowingDialogueSpeechChallengeAnim>::~BSTValueEventSink
 
 // src: RTTI (slot 0 of BSTValueEventSink<ShowingDialogueSpeechChallengeAnim>'s vtable: its scalar deleting destructor, written out).
 // Destroys the sink and returns its memory to the engine heap when bit 0 of flags is set.
-BSTValueEventSink<ShowingDialogueSpeechChallengeAnim>* BSTValueEventSink_scalar_deleting_dtor_HUDPerkVaultBoyModel(BSTValueEventSink<ShowingDialogueSpeechChallengeAnim>* sink, uint32_t flags)
+BSTValueEventSink<ShowingDialogueSpeechChallengeAnim>* BSTValueEventSink_scalar_deleting_dtor_ShowingDialogueSpeechChallengeAnim(BSTValueEventSink<ShowingDialogueSpeechChallengeAnim>* sink, uint32_t flags)
 {
     sink->BSTValueEventSink<ShowingDialogueSpeechChallengeAnim>::~BSTValueEventSink();
     if (flags & 1) {
@@ -2748,7 +2748,7 @@ BSTValueEventSink<ShowingDialogueSpeechChallengeAnim>* BSTValueEventSink_scalar_
     }
     return sink;
 }
-}   // namespace ns_BSTValueEventSink_scalar_deleting_dtor_HUDPerkVaultBoyModel
+}   // namespace ns_BSTValueEventSink_scalar_deleting_dtor_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7dd50
 namespace ns_BSTValueEventSink_ShowingPerkVaultBoyState_scalar_deleting_dtor {
@@ -2793,7 +2793,7 @@ public:
     uint8_t value;
 };
 
-extern BSTValueEventSourceSingleton<ShowingPerkVaultBoyState>* BSTSingletonSDMBase_pinstanceS_207;  // the event's value source
+extern BSTValueEventSourceSingleton<ShowingPerkVaultBoyState>* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState;  // the event's value source
 
 void BSTEventSource_ShowingPerkVaultBoyState_UnregisterSink(void* eventSource, void* sink) throw();  // removes the sink from the event source
 
@@ -2801,8 +2801,8 @@ void BSTEventSource_ShowingPerkVaultBoyState_UnregisterSink(void* eventSource, v
 template <>
 inline BSTValueEventSink<ShowingPerkVaultBoyState>::~BSTValueEventSink()
 {
-    if (BSTSingletonSDMBase_pinstanceS_207) {
-        BSTEventSource_ShowingPerkVaultBoyState_UnregisterSink(BSTSingletonSDMBase_pinstanceS_207->eventSource, this);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState) {
+        BSTEventSource_ShowingPerkVaultBoyState_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState->eventSource, this);
     }
     if (hasValue) {
         hasValue = false;
@@ -2867,7 +2867,7 @@ public:
     uint8_t value;
 };
 
-extern BSTValueEventSourceSingleton<ShowingVATSCritAnim>* BSTSingletonSDMBase_pinstanceS_209;  // the event's value source
+extern BSTValueEventSourceSingleton<ShowingVATSCritAnim>* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim;  // the event's value source
 
 void BSTEventSource_ShowingVATSCritAnim_UnregisterSink(void* eventSource, void* sink) throw();  // removes the sink from the event source
 
@@ -2875,8 +2875,8 @@ void BSTEventSource_ShowingVATSCritAnim_UnregisterSink(void* eventSource, void* 
 template <>
 inline BSTValueEventSink<ShowingVATSCritAnim>::~BSTValueEventSink()
 {
-    if (BSTSingletonSDMBase_pinstanceS_209) {
-        BSTEventSource_ShowingVATSCritAnim_UnregisterSink(BSTSingletonSDMBase_pinstanceS_209->eventSource, this);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim) {
+        BSTEventSource_ShowingVATSCritAnim_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim->eventSource, this);
     }
     if (hasValue) {
         hasValue = false;
@@ -2900,7 +2900,7 @@ BSTValueEventSink<ShowingVATSCritAnim>* BSTValueEventSink_ShowingVATSCritAnim_sc
 
 // @f4 0x140a7df20
 namespace ns_BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_scalar_deleting_dtor {
-extern void* BSTSingletonSDMBase_pinstanceS_208;
+extern void* BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_HUDPerkVaultBoyData_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -2912,7 +2912,7 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 void* DeleteEventSourceOfHUDPerkVaultBoyData(void* object, uint32_t flags) {
     BSTEventSource_HUDPerkVaultBoyData_dtor(static_cast<unsigned char*>(object) + 0x10);
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_208 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2924,10 +2924,10 @@ void* DeleteEventSourceOfHUDPerkVaultBoyData(void* object, uint32_t flags) {
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_scalar_deleting_dtor
 
 // @f4 0x140a7df90
-namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDPerkVaultBoyModel {
-extern void* BSTSingletonSDMBase_pinstanceS_212;
+namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-void BSTEventSource_dtor_HUDPerkVaultBoyModel(void* object);
+void BSTEventSource_dtor_ShowingDialogueSpeechChallengeAnim(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
@@ -2935,9 +2935,9 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSTGlobalEventEventSourceBSTValueRequestEventShowingDialogueSpeechChallengeAnim; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventShowingDialogueSpeechChallengeAnim(void* object, uint32_t flags) {
-    BSTEventSource_dtor_HUDPerkVaultBoyModel(static_cast<unsigned char*>(object) + 0x10);
+    BSTEventSource_dtor_ShowingDialogueSpeechChallengeAnim(static_cast<unsigned char*>(object) + 0x10);
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_212 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2946,11 +2946,11 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventShowingDialogueSpeechCh
     }
     return object;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDPerkVaultBoyModel
+}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7e000
-namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDPerkVaultBoyModel_2 {
-extern void* BSTSingletonSDMBase_pinstanceS_210;
+namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_ShowingVATSCritAnim {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -2962,7 +2962,7 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventShowingVATSCritAnim(void* object, uint32_t flags) {
     BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_dtor(static_cast<unsigned char*>(object) + 0x10);
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_210 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2971,11 +2971,11 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventShowingVATSCritAnim(voi
     }
     return object;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDPerkVaultBoyModel_2
+}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_ShowingVATSCritAnim
 
 // @f4 0x140a7e070
-namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDPerkVaultBoyModel_3 {
-extern void* BSTSingletonSDMBase_pinstanceS_211;
+namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_ShowingDialogueSpeechChallengeAnim {
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_ShowingDialogueSpeechChallengeAnim_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -2987,7 +2987,7 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 void* DeleteEventSourceOfShowingDialogueSpeechChallengeAnim(void* object, uint32_t flags) {
     BSTEventSource_ShowingDialogueSpeechChallengeAnim_dtor(static_cast<unsigned char*>(object) + 0x10);
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_211 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2996,7 +2996,7 @@ void* DeleteEventSourceOfShowingDialogueSpeechChallengeAnim(void* object, uint32
     }
     return object;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDPerkVaultBoyModel_3
+}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7e0e0
 namespace ns_BSTGlobalEvent_EventSource_ShowingVATSCritAnim_scalar_deleting_dtor {
@@ -3010,25 +3010,25 @@ void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // The event source's singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_209;
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim;
 
-struct EventSource140a7e0e0 {
+struct LocalEventSource {
     const void* const* vftable;  // 00
     char pad08[8];
     char source[0x50];           // 10 (BSTEventSource)
 
-    EventSource140a7e0e0* BSTGlobalEvent_EventSource_ShowingVATSCritAnim_scalar_deleting_dtor(uint32_t flags);
+    LocalEventSource* BSTGlobalEvent_EventSource_ShowingVATSCritAnim_scalar_deleting_dtor(uint32_t flags);
 };
 // BSTEventSource destructor.
 void BSTEventSource_ShowingVATSCritAnim_dtor(void* source);
 
 // src: RTTI - BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExperienceMeterDisplayEvent> >, virtual function
 // slot 0: scalar deleting destructor; clears the singleton.
-EventSource140a7e0e0* EventSource140a7e0e0::BSTGlobalEvent_EventSource_ShowingVATSCritAnim_scalar_deleting_dtor(uint32_t flags)
+LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_ShowingVATSCritAnim_scalar_deleting_dtor(uint32_t flags)
 {
     BSTEventSource_ShowingVATSCritAnim_dtor(source);
     vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_209 = NULL;
+    BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim = NULL;
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -3088,17 +3088,17 @@ uint32_t BSTArray_BSTEventSink_HUDPerkVaultBoyData_BSTArrayHeapAllocator_Add(Poi
 }   // namespace ns_BSTArray_BSTEventSink_HUDPerkVaultBoyData_BSTArrayHeapAllocator_Add
 
 // @f4 0x140a7e210
-namespace ns_BSTArray_Add_HUDPerkVaultBoyModel {
+namespace ns_BSTArray_Add_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim {
 struct ArrayItem;
 
 // A BSTArray of 8-byte items on the heap allocator.
 struct ItemPointerArray : BSTArrayHeapAllocator, BSTArrayBase
 {
-    uint32_t BSTArray_Add_HUDPerkVaultBoyModel(ArrayItem* const& item);
+    uint32_t BSTArray_Add_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim(ArrayItem* const& item);
 };
 
 // Appends a copy of item to the end of the array and returns its index (0xFFFFFFFF when it could not grow).
-uint32_t ItemPointerArray::BSTArray_Add_HUDPerkVaultBoyModel(ArrayItem* const& item)
+uint32_t ItemPointerArray::BSTArray_Add_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim(ArrayItem* const& item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     uint32_t index = AddUninitialized(functor, capacity, sizeof(ArrayItem*));
@@ -3108,10 +3108,10 @@ uint32_t ItemPointerArray::BSTArray_Add_HUDPerkVaultBoyModel(ArrayItem* const& i
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_HUDPerkVaultBoyModel
+}   // namespace ns_BSTArray_Add_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7e270
-namespace ns_BSTArray_Add_BSTEventSink_BSTValueRequestEvent_ShowingVATSCritAnim {
+namespace ns_BSTArray_Add_ShowingVATSCritAnim {
 // The array object: the heap block first, then the element count.
 struct BSTArrayObject {
     BSTArrayHeapAllocator allocator;
@@ -3119,7 +3119,7 @@ struct BSTArrayObject {
 };
 
 // Appends one 8-byte element, returning its index or the failure value of AddUninitialized.
-uint32_t BSTArray_Add_BSTEventSink_BSTValueRequestEvent_ShowingVATSCritAnim(BSTArrayObject* self, const uint64_t* item) {
+uint32_t BSTArray_Add_ShowingVATSCritAnim(BSTArrayObject* self, const uint64_t* item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&self->allocator);
     uint32_t index = self->base.AddUninitialized(functor, self->allocator.capacity, 8);
     if (index != 0xFFFFFFFF) {
@@ -3130,7 +3130,7 @@ uint32_t BSTArray_Add_BSTEventSink_BSTValueRequestEvent_ShowingVATSCritAnim(BSTA
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_BSTValueRequestEvent_ShowingVATSCritAnim
+}   // namespace ns_BSTArray_Add_ShowingVATSCritAnim
 
 // @f4 0x140a7e2d0
 namespace ns_BSTArray_Add_BSTEventSink_ShowingDialogueSpeechChallengeAnim {
@@ -3181,7 +3181,7 @@ uint32_t BSTArray_BSTEventSink_ShowingVATSCritAnim_BSTArrayHeapAllocator_Add(Poi
 // @f4 0x140a7e390
 namespace ns_BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_Add {
 extern "C" void* BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_Reserve(void* self);
-extern "C" void BSFixedString_ctor_BSFixedString(void* self, const void* other);
+extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 struct Cls {
     uint8_t unk00[0x30];
@@ -3200,7 +3200,7 @@ extern "C" uint32_t BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_3
 {
     Node* node = static_cast<Node*>(BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_Reserve(self));
     if (node != nullptr) {
-        BSFixedString_ctor_BSFixedString(node, src);
+        BSFixedString_ctor_2(node, src);
         node->unk08 = src->unk08;
         node->unk10 = src->unk10;
         node->unk11 = src->unk11;
@@ -3211,7 +3211,7 @@ extern "C" uint32_t BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_3
 }   // namespace ns_BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_Add
 
 // @f4 0x140a7e400
-namespace ns_BSTArray_AddUninitialized_HUDPerkVaultBoyModel {
+namespace ns_BSTArray_AddUninitialized_HUDPerkVaultBoyData {
 struct BSTEventSinkHUDPerkVaultBoyData;  // BSTEventSink<HUDPerkVaultBoyData>
 
 // BSTArray<BSTEventSink<HUDPerkVaultBoyData>*, BSTArrayHeapAllocator>
@@ -3226,10 +3226,10 @@ uint32_t BSTEventSinkHUDPerkVaultBoyDataPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkHUDPerkVaultBoyData*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDPerkVaultBoyModel
+}   // namespace ns_BSTArray_AddUninitialized_HUDPerkVaultBoyData
 
 // @f4 0x140a7e440
-namespace ns_BSTArray_AddUninitialized_HUDPerkVaultBoyModel_2 {
+namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim {
 struct BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAnim;  // BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>*, BSTArrayHeapAllocator>
@@ -3244,10 +3244,10 @@ uint32_t BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAnimPtrAr
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAnim*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDPerkVaultBoyModel_2
+}   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7e480
-namespace ns_BSTArray_AddUninitialized_HUDPerkVaultBoyModel_3 {
+namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ShowingVATSCritAnim {
 struct BSTEventSinkBSTValueRequestEventShowingVATSCritAnim;  // BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>*, BSTArrayHeapAllocator>
@@ -3262,10 +3262,10 @@ uint32_t BSTEventSinkBSTValueRequestEventShowingVATSCritAnimPtrArray::AddUniniti
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSTValueRequestEventShowingVATSCritAnim*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDPerkVaultBoyModel_3
+}   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ShowingVATSCritAnim
 
 // @f4 0x140a7e4c0
-namespace ns_BSTArray_AddUninitialized_HUDPerkVaultBoyModel_4 {
+namespace ns_BSTArray_AddUninitialized_BSTEventSink_ShowingDialogueSpeechChallengeAnim {
 struct BSTEventSinkShowingDialogueSpeechChallengeAnim;  // BSTEventSink<ShowingDialogueSpeechChallengeAnim>
 
 // BSTArray<BSTEventSink<ShowingDialogueSpeechChallengeAnim>*, BSTArrayHeapAllocator>
@@ -3280,10 +3280,10 @@ uint32_t BSTEventSinkShowingDialogueSpeechChallengeAnimPtrArray::AddUninitialize
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkShowingDialogueSpeechChallengeAnim*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDPerkVaultBoyModel_4
+}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7e500
-namespace ns_BSTArray_AddUninitialized_HUDPerkVaultBoyModel_5 {
+namespace ns_BSTArray_AddUninitialized_BSTEventSink_ShowingVATSCritAnim {
 struct BSTEventSinkShowingVATSCritAnim;  // BSTEventSink<ShowingVATSCritAnim>
 
 // BSTArray<BSTEventSink<ShowingVATSCritAnim>*, BSTArrayHeapAllocator>
@@ -3298,7 +3298,7 @@ uint32_t BSTEventSinkShowingVATSCritAnimPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkShowingVATSCritAnim*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDPerkVaultBoyModel_5
+}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_ShowingVATSCritAnim
 
 // @f4 0x140a7e540
 namespace ns_BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_BroadcastEvent {
@@ -3337,30 +3337,30 @@ struct Obj_a7e540 {
     BSSpinLock lock;
 };
 
-extern Mgr_a7e540* BSTSingletonSDMBase_pinstanceS_205;
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_104;
-extern uint8_t* BSTSingletonSDMBase_pinstanceS_8;
+extern Mgr_a7e540* BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent;
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDPerkVaultBoySwfDisplayEvent;
+extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
-extern "C" void __fastcall BSFixedString_ctor_BSFixedString(uint64_t* dst, uint64_t* src);
+extern "C" void __fastcall BSFixedString_ctor_2(uint64_t* dst, uint64_t* src);
 extern "C" void __fastcall BSFixedString_dtor(uint64_t* s);
 extern "C" Mgr_a7e540* __fastcall BSTGlobalEvent_EventSource_HUDPerkVaultBoySwfDisplayEvent_ctor(void* p1, void* p2);
 extern "C" void __fastcall BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_Notify(void* sub, Opt_a7e540* opt);
 
-void __fastcall target_140a7e540(Obj_a7e540* self) {
+void __fastcall LocalTarget(Obj_a7e540* self) {
     LockGuard guard(&self->lock);
     if (self->has) {
         Opt_a7e540 opt;
         opt.has = 0;
-        BSFixedString_ctor_BSFixedString(&opt.str, &self->str);
+        BSFixedString_ctor_2(&opt.str, &self->str);
         opt.unk08 = self->unk10;
         opt.has = 1;
         opt.b0 = self->b0;
         opt.b1 = self->b1;
         opt.b2 = self->b2;
-        Mgr_a7e540* mgr = BSTSingletonSDMBase_pinstanceS_205;
+        Mgr_a7e540* mgr = BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent;
         if (!mgr) {
-            mgr = BSTGlobalEvent_EventSource_HUDPerkVaultBoySwfDisplayEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_104, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-            BSTSingletonSDMBase_pinstanceS_205 = mgr;
+            mgr = BSTGlobalEvent_EventSource_HUDPerkVaultBoySwfDisplayEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDPerkVaultBoySwfDisplayEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+            BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent = mgr;
         }
         BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_Notify(mgr->sub10, &opt);
         if (opt.has) {
@@ -3369,10 +3369,10 @@ void __fastcall target_140a7e540(Obj_a7e540* self) {
     } else {
         Opt_a7e540 opt2;
         opt2.has = 0;
-        Mgr_a7e540* mgr = BSTSingletonSDMBase_pinstanceS_205;
+        Mgr_a7e540* mgr = BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent;
         if (!mgr) {
-            mgr = BSTGlobalEvent_EventSource_HUDPerkVaultBoySwfDisplayEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_104, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-            BSTSingletonSDMBase_pinstanceS_205 = mgr;
+            mgr = BSTGlobalEvent_EventSource_HUDPerkVaultBoySwfDisplayEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDPerkVaultBoySwfDisplayEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+            BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent = mgr;
         }
         BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_Notify(mgr->sub10, &opt2);
         if (opt2.has) {
@@ -3404,7 +3404,7 @@ void BSTEventSinkHUDPerkVaultBoyDataPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_HUDPerkVaultBoyData_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140a7e6a0
-namespace ns_BSTArray_Clear_HUDPerkVaultBoyModel {
+namespace ns_BSTArray_Clear_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim {
 struct BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAnim;  // BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>*, BSTArrayHeapAllocator>
@@ -3422,10 +3422,10 @@ void BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAnimPtrArray:
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDPerkVaultBoyModel
+}   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7e6d0
-namespace ns_BSTArray_Clear_HUDPerkVaultBoyModel_2 {
+namespace ns_BSTArray_Clear_ShowingVATSCritAnim {
 struct BSTEventSinkBSTValueRequestEventShowingVATSCritAnim;  // BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>*, BSTArrayHeapAllocator>
@@ -3443,10 +3443,10 @@ void BSTEventSinkBSTValueRequestEventShowingVATSCritAnimPtrArray::Clear(bool fre
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDPerkVaultBoyModel_2
+}   // namespace ns_BSTArray_Clear_ShowingVATSCritAnim
 
 // @f4 0x140a7e700
-namespace ns_BSTArray_Clear_HUDPerkVaultBoyModel_3 {
+namespace ns_BSTArray_Clear_BSTEventSink_ShowingDialogueSpeechChallengeAnim {
 struct BSTEventSinkShowingDialogueSpeechChallengeAnim;  // BSTEventSink<ShowingDialogueSpeechChallengeAnim>
 
 // BSTArray<BSTEventSink<ShowingDialogueSpeechChallengeAnim>*, BSTArrayHeapAllocator>
@@ -3464,7 +3464,7 @@ void BSTEventSinkShowingDialogueSpeechChallengeAnimPtrArray::Clear(bool freeMemo
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDPerkVaultBoyModel_3
+}   // namespace ns_BSTArray_Clear_BSTEventSink_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7e730
 namespace ns_BSTArray_BSTEventSink_ShowingVATSCritAnim_BSTArrayHeapAllocator_Clear {
@@ -3587,7 +3587,7 @@ public:
     uint32_t count;                 // 0x30
 };
 
-void BSTObjectArena_RemoveHeadPage_HUDPerkVaultBoyModel(EntryQueue* queue, bool flag);
+void BSTObjectArena_RemoveHeadPage_HUDPerkVaultBoyData(EntryQueue* queue, bool flag);
 
 // Pops the front entry, moving to the next block when this one is used up.
 void EntryQueue::BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_ClearFront(bool flag)
@@ -3595,7 +3595,7 @@ void EntryQueue::BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_C
     BSFixedString_dtor(front);
     ++front;
     if (front >= block + 32)
-        BSTObjectArena_RemoveHeadPage_HUDPerkVaultBoyModel(this, flag);
+        BSTObjectArena_RemoveHeadPage_HUDPerkVaultBoyData(this, flag);
     --count;
 }
 }   // namespace ns_BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_ClearFront
@@ -3898,14 +3898,14 @@ bool BSTValueEventSink_ShowingVATSCritAnim_HasValueAndValueIs(ValueEventSinkFiel
 }   // namespace ns_BSTValueEventSink_ShowingVATSCritAnim_HasValueAndValueIs
 
 // @f4 0x140a7eb90
-namespace ns_BSTSingletonSDM_KillSDM_HUDPerkVaultBoyModel {
+namespace ns_BSTSingletonSDM_KillSDM_HUDPerkVaultBoyData {
 // BSTGlobalEvent::EventSource<HUDPerkVaultBoyData>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceHUDPerkVaultBoyData {
 public:
     virtual ~BSTGlobalEvent_EventSourceHUDPerkVaultBoyData();
 };
 
-extern BSTGlobalEvent_EventSourceHUDPerkVaultBoyData* BSTSingletonSDMBase_pinstanceS_208;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceHUDPerkVaultBoyData* BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<HUDPerkVaultBoyData>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceHUDPerkVaultBoyDataSingleton {
@@ -3916,22 +3916,22 @@ struct BSTGlobalEvent_EventSourceHUDPerkVaultBoyDataSingleton {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceHUDPerkVaultBoyDataSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_208) {
-        BSTSingletonSDMBase_pinstanceS_208->~BSTGlobalEvent_EventSourceHUDPerkVaultBoyData();
-        BSTSingletonSDMBase_pinstanceS_208 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData) {
+        BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData->~BSTGlobalEvent_EventSourceHUDPerkVaultBoyData();
+        BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDPerkVaultBoyModel
+}   // namespace ns_BSTSingletonSDM_KillSDM_HUDPerkVaultBoyData
 
 // @f4 0x140a7ebc0
-namespace ns_BSTSingletonSDM_KillSDM_HUDPerkVaultBoyModel_2 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventShowingDialogueSpeechChallengeAnim {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventShowingDialogueSpeechChallengeAnim();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventShowingDialogueSpeechChallengeAnim* BSTSingletonSDMBase_pinstanceS_212;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventShowingDialogueSpeechChallengeAnim* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventShowingDialogueSpeechChallengeAnimSingleton {
@@ -3942,22 +3942,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventShowingDialogueSpeechChalle
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventShowingDialogueSpeechChallengeAnimSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_212) {
-        BSTSingletonSDMBase_pinstanceS_212->~BSTGlobalEvent_EventSourceBSTValueRequestEventShowingDialogueSpeechChallengeAnim();
-        BSTSingletonSDMBase_pinstanceS_212 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim->~BSTGlobalEvent_EventSourceBSTValueRequestEventShowingDialogueSpeechChallengeAnim();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDPerkVaultBoyModel_2
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7ebf0
-namespace ns_BSTSingletonSDM_KillSDM_HUDPerkVaultBoyModel_3 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_ShowingVATSCritAnim {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingVATSCritAnim>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventShowingVATSCritAnim {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventShowingVATSCritAnim();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventShowingVATSCritAnim* BSTSingletonSDMBase_pinstanceS_210_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventShowingVATSCritAnim* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingVATSCritAnim>>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventShowingVATSCritAnimSingleton {
@@ -3968,22 +3968,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventShowingVATSCritAnimSingleto
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventShowingVATSCritAnimSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_210_global) {
-        BSTSingletonSDMBase_pinstanceS_210_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventShowingVATSCritAnim();
-        BSTSingletonSDMBase_pinstanceS_210_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim_global) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventShowingVATSCritAnim();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDPerkVaultBoyModel_3
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_ShowingVATSCritAnim
 
 // @f4 0x140a7ec20
-namespace ns_BSTSingletonSDM_KillSDM_HUDPerkVaultBoyModel_4 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ShowingDialogueSpeechChallengeAnim {
 // BSTGlobalEvent::EventSource<ShowingDialogueSpeechChallengeAnim>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceShowingDialogueSpeechChallengeAnim {
 public:
     virtual ~BSTGlobalEvent_EventSourceShowingDialogueSpeechChallengeAnim();
 };
 
-extern BSTGlobalEvent_EventSourceShowingDialogueSpeechChallengeAnim* BSTSingletonSDMBase_pinstanceS_211_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceShowingDialogueSpeechChallengeAnim* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<ShowingDialogueSpeechChallengeAnim>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceShowingDialogueSpeechChallengeAnimSingleton {
@@ -3994,22 +3994,22 @@ struct BSTGlobalEvent_EventSourceShowingDialogueSpeechChallengeAnimSingleton {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceShowingDialogueSpeechChallengeAnimSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_211_global) {
-        BSTSingletonSDMBase_pinstanceS_211_global->~BSTGlobalEvent_EventSourceShowingDialogueSpeechChallengeAnim();
-        BSTSingletonSDMBase_pinstanceS_211_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim_global) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim_global->~BSTGlobalEvent_EventSourceShowingDialogueSpeechChallengeAnim();
+        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDPerkVaultBoyModel_4
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7ec50
-namespace ns_BSTSingletonSDM_KillSDM_HUDPerkVaultBoyModel_5 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ShowingVATSCritAnim {
 // BSTGlobalEvent::EventSource<ShowingVATSCritAnim>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceShowingVATSCritAnim {
 public:
     virtual ~BSTGlobalEvent_EventSourceShowingVATSCritAnim();
 };
 
-extern BSTGlobalEvent_EventSourceShowingVATSCritAnim* BSTSingletonSDMBase_pinstanceS_209_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceShowingVATSCritAnim* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<ShowingVATSCritAnim>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceShowingVATSCritAnimSingleton {
@@ -4020,22 +4020,22 @@ struct BSTGlobalEvent_EventSourceShowingVATSCritAnimSingleton {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceShowingVATSCritAnimSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_209_global) {
-        BSTSingletonSDMBase_pinstanceS_209_global->~BSTGlobalEvent_EventSourceShowingVATSCritAnim();
-        BSTSingletonSDMBase_pinstanceS_209_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim_global) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim_global->~BSTGlobalEvent_EventSourceShowingVATSCritAnim();
+        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDPerkVaultBoyModel_5
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ShowingVATSCritAnim
 
 // @f4 0x140a7ec80
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDPerkVaultBoyModel {
+namespace ns_BSTSingletonSDMBase_KillSDM_HUDPerkVaultBoyData {
 // BSTGlobalEvent::EventSource<HUDPerkVaultBoyData>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceHUDPerkVaultBoyData {
 public:
     virtual ~BSTGlobalEvent_EventSourceHUDPerkVaultBoyData();
 };
 
-extern BSTGlobalEvent_EventSourceHUDPerkVaultBoyData* BSTSingletonSDMBase_pinstanceS_208;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceHUDPerkVaultBoyData* BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<HUDPerkVaultBoyData>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<HUDPerkVaultBoyData>>>>
 struct BSTGlobalEvent_EventSourceHUDPerkVaultBoyDataSDMBase {
@@ -4046,22 +4046,22 @@ struct BSTGlobalEvent_EventSourceHUDPerkVaultBoyDataSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceHUDPerkVaultBoyDataSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_208) {
-        BSTSingletonSDMBase_pinstanceS_208->~BSTGlobalEvent_EventSourceHUDPerkVaultBoyData();
-        BSTSingletonSDMBase_pinstanceS_208 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData) {
+        BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData->~BSTGlobalEvent_EventSourceHUDPerkVaultBoyData();
+        BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDPerkVaultBoyModel
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDPerkVaultBoyData
 
 // @f4 0x140a7ecb0
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDPerkVaultBoyModel_2 {
+namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventShowingDialogueSpeechChallengeAnim {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventShowingDialogueSpeechChallengeAnim();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventShowingDialogueSpeechChallengeAnim* BSTSingletonSDMBase_pinstanceS_212;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventShowingDialogueSpeechChallengeAnim* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>>>>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventShowingDialogueSpeechChallengeAnimSDMBase {
@@ -4072,22 +4072,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventShowingDialogueSpeechChalle
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventShowingDialogueSpeechChallengeAnimSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_212) {
-        BSTSingletonSDMBase_pinstanceS_212->~BSTGlobalEvent_EventSourceBSTValueRequestEventShowingDialogueSpeechChallengeAnim();
-        BSTSingletonSDMBase_pinstanceS_212 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim->~BSTGlobalEvent_EventSourceBSTValueRequestEventShowingDialogueSpeechChallengeAnim();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDPerkVaultBoyModel_2
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7ece0
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDPerkVaultBoyModel_3 {
+namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ShowingVATSCritAnim {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingVATSCritAnim>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventShowingVATSCritAnim {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventShowingVATSCritAnim();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventShowingVATSCritAnim* BSTSingletonSDMBase_pinstanceS_210_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventShowingVATSCritAnim* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingVATSCritAnim>>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingVATSCritAnim>>>>>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventShowingVATSCritAnimSDMBase {
@@ -4098,22 +4098,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventShowingVATSCritAnimSDMBase 
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventShowingVATSCritAnimSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_210_global) {
-        BSTSingletonSDMBase_pinstanceS_210_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventShowingVATSCritAnim();
-        BSTSingletonSDMBase_pinstanceS_210_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim_global) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventShowingVATSCritAnim();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDPerkVaultBoyModel_3
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ShowingVATSCritAnim
 
 // @f4 0x140a7ed10
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDPerkVaultBoyModel_4 {
+namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ShowingDialogueSpeechChallengeAnim {
 // BSTGlobalEvent::EventSource<ShowingDialogueSpeechChallengeAnim>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceShowingDialogueSpeechChallengeAnim {
 public:
     virtual ~BSTGlobalEvent_EventSourceShowingDialogueSpeechChallengeAnim();
 };
 
-extern BSTGlobalEvent_EventSourceShowingDialogueSpeechChallengeAnim* BSTSingletonSDMBase_pinstanceS_211_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceShowingDialogueSpeechChallengeAnim* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ShowingDialogueSpeechChallengeAnim>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ShowingDialogueSpeechChallengeAnim>>>>
 struct BSTGlobalEvent_EventSourceShowingDialogueSpeechChallengeAnimSDMBase {
@@ -4124,22 +4124,22 @@ struct BSTGlobalEvent_EventSourceShowingDialogueSpeechChallengeAnimSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceShowingDialogueSpeechChallengeAnimSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_211_global) {
-        BSTSingletonSDMBase_pinstanceS_211_global->~BSTGlobalEvent_EventSourceShowingDialogueSpeechChallengeAnim();
-        BSTSingletonSDMBase_pinstanceS_211_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim_global) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim_global->~BSTGlobalEvent_EventSourceShowingDialogueSpeechChallengeAnim();
+        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDPerkVaultBoyModel_4
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7ed40
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDPerkVaultBoyModel_5 {
+namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ShowingVATSCritAnim {
 // BSTGlobalEvent::EventSource<ShowingVATSCritAnim>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceShowingVATSCritAnim {
 public:
     virtual ~BSTGlobalEvent_EventSourceShowingVATSCritAnim();
 };
 
-extern BSTGlobalEvent_EventSourceShowingVATSCritAnim* BSTSingletonSDMBase_pinstanceS_209_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceShowingVATSCritAnim* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ShowingVATSCritAnim>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ShowingVATSCritAnim>>>>
 struct BSTGlobalEvent_EventSourceShowingVATSCritAnimSDMBase {
@@ -4150,15 +4150,15 @@ struct BSTGlobalEvent_EventSourceShowingVATSCritAnimSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceShowingVATSCritAnimSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_209_global) {
-        BSTSingletonSDMBase_pinstanceS_209_global->~BSTGlobalEvent_EventSourceShowingVATSCritAnim();
-        BSTSingletonSDMBase_pinstanceS_209_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim_global) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim_global->~BSTGlobalEvent_EventSourceShowingVATSCritAnim();
+        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDPerkVaultBoyModel_5
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ShowingVATSCritAnim
 
 // @f4 0x140a7ed70
-namespace ns_BSTArray_MoveItems_HUDPerkVaultBoyModel {
+namespace ns_BSTArray_MoveItems_HUDPerkVaultBoyData {
 struct BSTEventSinkHUDPerkVaultBoyData;  // BSTEventSink<HUDPerkVaultBoyData>
 
 // BSTArray<BSTEventSink<HUDPerkVaultBoyData>*, BSTArrayHeapAllocator>
@@ -4171,10 +4171,10 @@ void BSTEventSinkHUDPerkVaultBoyDataPtrArray::MoveItems(uint32_t destIndex, uint
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkHUDPerkVaultBoyData*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDPerkVaultBoyModel
+}   // namespace ns_BSTArray_MoveItems_HUDPerkVaultBoyData
 
 // @f4 0x140a7eda0
-namespace ns_BSTArray_MoveItems_HUDPerkVaultBoyModel_2 {
+namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim {
 struct BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAnim;  // BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>*, BSTArrayHeapAllocator>
@@ -4187,10 +4187,10 @@ void BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAnimPtrArray:
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAnim*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDPerkVaultBoyModel_2
+}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7edd0
-namespace ns_BSTArray_MoveItems_HUDPerkVaultBoyModel_3 {
+namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ShowingVATSCritAnim {
 struct BSTEventSinkBSTValueRequestEventShowingVATSCritAnim;  // BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>*, BSTArrayHeapAllocator>
@@ -4203,10 +4203,10 @@ void BSTEventSinkBSTValueRequestEventShowingVATSCritAnimPtrArray::MoveItems(uint
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventShowingVATSCritAnim*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDPerkVaultBoyModel_3
+}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ShowingVATSCritAnim
 
 // @f4 0x140a7ee00
-namespace ns_BSTArray_MoveItems_HUDPerkVaultBoyModel_4 {
+namespace ns_BSTArray_MoveItems_BSTEventSink_ShowingDialogueSpeechChallengeAnim {
 struct BSTEventSinkShowingDialogueSpeechChallengeAnim;  // BSTEventSink<ShowingDialogueSpeechChallengeAnim>
 
 // BSTArray<BSTEventSink<ShowingDialogueSpeechChallengeAnim>*, BSTArrayHeapAllocator>
@@ -4219,10 +4219,10 @@ void BSTEventSinkShowingDialogueSpeechChallengeAnimPtrArray::MoveItems(uint32_t 
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkShowingDialogueSpeechChallengeAnim*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDPerkVaultBoyModel_4
+}   // namespace ns_BSTArray_MoveItems_BSTEventSink_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7ee30
-namespace ns_BSTArray_MoveItems_HUDPerkVaultBoyModel_5 {
+namespace ns_BSTArray_MoveItems_BSTEventSink_ShowingVATSCritAnim {
 struct BSTEventSinkShowingVATSCritAnim;  // BSTEventSink<ShowingVATSCritAnim>
 
 // BSTArray<BSTEventSink<ShowingVATSCritAnim>*, BSTArrayHeapAllocator>
@@ -4235,10 +4235,10 @@ void BSTEventSinkShowingVATSCritAnimPtrArray::MoveItems(uint32_t destIndex, uint
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkShowingVATSCritAnim*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDPerkVaultBoyModel_5
+}   // namespace ns_BSTArray_MoveItems_BSTEventSink_ShowingVATSCritAnim
 
 // @f4 0x140a7ee60
-namespace ns_BSTEventSource_Notify_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim {
+namespace ns_BSTEventSource_Notify_ShowingDialogueSpeechChallengeAnim {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -4359,12 +4359,12 @@ public:
     BSTArray<UnknownSink*> pendingUnregisters;
     int8_t notifying;
 
-    void BSTEventSource_Notify_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim(const UnknownEvent* event);
+    void BSTEventSource_Notify_ShowingDialogueSpeechChallengeAnim(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_Notify_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim(const UnknownEvent* event)
+void Unknown::BSTEventSource_Notify_ShowingDialogueSpeechChallengeAnim(const UnknownEvent* event)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -4394,7 +4394,7 @@ void Unknown::BSTEventSource_Notify_BSTValueRequestEvent_ShowingDialogueSpeechCh
     }
     lock.Unlock();
 }
-}   // namespace ns_BSTEventSource_Notify_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
+}   // namespace ns_BSTEventSource_Notify_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7f160
 namespace ns_BSTEventSource_BSTValueRequestEvent_ShowingPerkVaultBoyState_Notify {
@@ -5184,7 +5184,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<HUDPerkVaultBoyData >* BSTSingletonSDMBase_pinstanceS_208;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<HUDPerkVaultBoyData >* BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -5192,16 +5192,16 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDPerkVaultBoyData >::ProcessE
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_208) {
-        BSTSingletonSDMBase_pinstanceS_208->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_208 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData) {
+        BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ProcessEvent
 
 // @f4 0x140a7fdb0
-namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDPerkVaultBoyModel {
+namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
     BSEventNotifyControl_Continue = 0,
@@ -5246,7 +5246,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim > >* BSTSingletonSDMBase_pinstanceS_212;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -5254,16 +5254,16 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingDia
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_212) {
-        BSTSingletonSDMBase_pinstanceS_212->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_212 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDPerkVaultBoyModel
+}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7fdf0
-namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDPerkVaultBoyModel_2 {
+namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ShowingVATSCritAnim {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
     BSEventNotifyControl_Continue = 0,
@@ -5308,7 +5308,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingVATSCritAnim > >* BSTSingletonSDMBase_pinstanceS_210;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingVATSCritAnim > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -5316,16 +5316,16 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingVAT
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_210) {
-        BSTSingletonSDMBase_pinstanceS_210->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_210 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDPerkVaultBoyModel_2
+}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ShowingVATSCritAnim
 
 // @f4 0x140a7fe30
-namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDPerkVaultBoyModel_3 {
+namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ShowingDialogueSpeechChallengeAnim {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
     BSEventNotifyControl_Continue = 0,
@@ -5368,7 +5368,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ShowingDialogueSpeechChallengeAnim >* BSTSingletonSDMBase_pinstanceS_211;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<ShowingDialogueSpeechChallengeAnim >* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -5376,13 +5376,13 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ShowingDialogueSpeechChallengeA
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_211) {
-        BSTSingletonSDMBase_pinstanceS_211->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_211 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDPerkVaultBoyModel_3
+}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7fe70
 namespace ns_BSTGlobalEvent_EventSource_ShowingVATSCritAnim_ProcessEvent {
@@ -5428,7 +5428,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ShowingVATSCritAnim >* BSTSingletonSDMBase_pinstanceS_209;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<ShowingVATSCritAnim >* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -5436,9 +5436,9 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ShowingVATSCritAnim >::ProcessE
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_209) {
-        BSTSingletonSDMBase_pinstanceS_209->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_209 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
@@ -5577,7 +5577,7 @@ void BSTEventSource_HUDPerkVaultBoyData_RegisterSink(EventSinkLists* source, voi
 }   // namespace ns_BSTEventSource_HUDPerkVaultBoyData_RegisterSink
 
 // @f4 0x140a802a0
-namespace ns_BSTEventSource_RegisterSink_HUDPerkVaultBoyModel {
+namespace ns_BSTEventSource_RegisterSink_HUDPerkVaultBoySwfDisplayEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
 // A BSTArray of pointers: heap block, then the count.
@@ -5614,7 +5614,7 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_RegisterSink_HUDPerkVaultBoyModel(EventSinkLists* source, void* sink)
+void BSTEventSource_RegisterSink_HUDPerkVaultBoySwfDisplayEvent(EventSinkLists* source, void* sink)
 {
     if (!sink)
         return;
@@ -5664,7 +5664,7 @@ void BSTEventSource_RegisterSink_HUDPerkVaultBoyModel(EventSinkLists* source, vo
         _InterlockedDecrement((long*)&source->lock.lockCount);
     }
 }
-}   // namespace ns_BSTEventSource_RegisterSink_HUDPerkVaultBoyModel
+}   // namespace ns_BSTEventSource_RegisterSink_HUDPerkVaultBoySwfDisplayEvent
 
 // @f4 0x140a80450
 namespace ns_BSTEventSource_ShowingDialogueSpeechChallengeAnim_RegisterSink {
@@ -5950,8 +5950,8 @@ void BSTEventSource_ShowingVATSCritAnim_RegisterSink(EventSinkLists* source, voi
 }   // namespace ns_BSTEventSource_ShowingVATSCritAnim_RegisterSink
 
 // @f4 0x140a80960
-namespace ns_BSTArray_RemoveFast_HUDPerkVaultBoyModel {
-void BSTArray_RemoveFast_HUDPerkVaultBoyModel(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_HUDPerkVaultBoyData {
+void BSTArray_RemoveFast_HUDPerkVaultBoyData(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -5964,11 +5964,11 @@ void BSTArray_RemoveFast_HUDPerkVaultBoyModel(void* storage, uint32_t first, uin
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDPerkVaultBoyModel
+}   // namespace ns_BSTArray_RemoveFast_HUDPerkVaultBoyData
 
 // @f4 0x140a809c0
-namespace ns_BSTArray_RemoveFast_HUDPerkVaultBoyModel_2 {
-void BSTArray_RemoveFast_HUDPerkVaultBoyModel_2(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim {
+void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -5981,11 +5981,11 @@ void BSTArray_RemoveFast_HUDPerkVaultBoyModel_2(void* storage, uint32_t first, u
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDPerkVaultBoyModel_2
+}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a80a20
-namespace ns_BSTArray_RemoveFast_HUDPerkVaultBoyModel_3 {
-void BSTArray_RemoveFast_HUDPerkVaultBoyModel_3(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ShowingVATSCritAnim {
+void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingVATSCritAnim(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -5998,11 +5998,11 @@ void BSTArray_RemoveFast_HUDPerkVaultBoyModel_3(void* storage, uint32_t first, u
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDPerkVaultBoyModel_3
+}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ShowingVATSCritAnim
 
 // @f4 0x140a80a80
-namespace ns_BSTArray_RemoveFast_HUDPerkVaultBoyModel_4 {
-void BSTArray_RemoveFast_HUDPerkVaultBoyModel_4(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTEventSink_ShowingDialogueSpeechChallengeAnim {
+void BSTArray_RemoveFast_BSTEventSink_ShowingDialogueSpeechChallengeAnim(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -6015,11 +6015,11 @@ void BSTArray_RemoveFast_HUDPerkVaultBoyModel_4(void* storage, uint32_t first, u
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDPerkVaultBoyModel_4
+}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a80ae0
-namespace ns_BSTArray_RemoveFast_HUDPerkVaultBoyModel_5 {
-void BSTArray_RemoveFast_HUDPerkVaultBoyModel_5(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTEventSink_ShowingVATSCritAnim {
+void BSTArray_RemoveFast_BSTEventSink_ShowingVATSCritAnim(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -6032,10 +6032,10 @@ void BSTArray_RemoveFast_HUDPerkVaultBoyModel_5(void* storage, uint32_t first, u
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDPerkVaultBoyModel_5
+}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_ShowingVATSCritAnim
 
 // @f4 0x140a80b40
-namespace ns_BSTObjectArena_RemoveHeadPage_HUDPerkVaultBoyModel {
+namespace ns_BSTObjectArena_RemoveHeadPage_HUDPerkVaultBoyData {
 extern "C" void BSTObjectArenaHeapAlloc_Deallocate(void* q, void* blk);
 struct Block {
     char data[0x300];
@@ -6049,7 +6049,7 @@ struct Queue {
     char* cur;
     char* first;
 };
-void BSTObjectArena_RemoveHeadPage_HUDPerkVaultBoyModel(Queue* q, bool freeBlk) {
+void BSTObjectArena_RemoveHeadPage_HUDPerkVaultBoyData(Queue* q, bool freeBlk) {
     Block* h = q->head;
     Block* next = h->next;
     if (h == q->tail) {
@@ -6069,7 +6069,7 @@ void BSTObjectArena_RemoveHeadPage_HUDPerkVaultBoyModel(Queue* q, bool freeBlk) 
         q->head = next;
     }
 }
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_HUDPerkVaultBoyModel
+}   // namespace ns_BSTObjectArena_RemoveHeadPage_HUDPerkVaultBoyData
 
 // @f4 0x140a80bc0
 namespace ns_BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_Reserve {
@@ -6167,7 +6167,7 @@ void BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_SetValue(LockedValueFiel
 namespace ns_BSTEventSource_HUDPerkVaultBoyData_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDPerkVaultBoyModel(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_HUDPerkVaultBoyData(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -6258,7 +6258,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDPerkVaultBoyModel(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_HUDPerkVaultBoyData(&sinks, sinkIdx, 1);
         }
     }
 
@@ -6272,10 +6272,10 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 }   // namespace ns_BSTEventSource_HUDPerkVaultBoyData_UnregisterSink
 
 // @f4 0x140a80e70
-namespace ns_BSTEventSource_UnregisterSink_HUDPerkVaultBoyModel {
+namespace ns_BSTEventSource_UnregisterSink_HUDPerkVaultBoySwfDisplayEvent {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDPerkVaultBoy(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -6366,7 +6366,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDPerkVaultBoy(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -6377,13 +6377,13 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 
     UnlockSpinLock(lock);
 }
-}   // namespace ns_BSTEventSource_UnregisterSink_HUDPerkVaultBoyModel
+}   // namespace ns_BSTEventSource_UnregisterSink_HUDPerkVaultBoySwfDisplayEvent
 
 // @f4 0x140a81010
 namespace ns_BSTEventSource_ShowingDialogueSpeechChallengeAnim_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDPerkVaultBoyModel_4(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTEventSink_ShowingDialogueSpeechChallengeAnim(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -6467,7 +6467,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDPerkVaultBoyModel_4(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_ShowingDialogueSpeechChallengeAnim(&sinks, sinkIdx, 1);
         }
     }
 
@@ -6484,7 +6484,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 namespace ns_BSTEventSource_ShowingPerkVaultBoyState_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDPerkVaultBoy_4(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTEventSink_ShowingPerkVaultBoyState(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -6568,7 +6568,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDPerkVaultBoy_4(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_ShowingPerkVaultBoyState(&sinks, sinkIdx, 1);
         }
     }
 
@@ -6585,7 +6585,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 namespace ns_BSTEventSource_ShowingVATSCritAnim_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDPerkVaultBoyModel_5(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTEventSink_ShowingVATSCritAnim(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -6669,7 +6669,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDPerkVaultBoyModel_5(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_ShowingVATSCritAnim(&sinks, sinkIdx, 1);
         }
     }
 
@@ -6730,35 +6730,35 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDPerkVaultBoyModel
 
 // @f4 0x142a80550
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDPerkVaultBoyModel {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDPerkVaultBoyModel {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_HUDPerkVaultBoyModel;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDPerkVaultBoyModel;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDPerkVaultBoyModel()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDPerkVaultBoyModel()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_HUDPerkVaultBoyModel);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDPerkVaultBoyModel);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDPerkVaultBoyModel
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDPerkVaultBoyModel
 
 // @f4 0x142a80560
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDPerkVaultBoyModel_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDPerkVaultBoyModel {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_HUDPerkVaultBoyModel_2;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDPerkVaultBoyModel;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDPerkVaultBoyModel_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDPerkVaultBoyModel()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_HUDPerkVaultBoyModel_2);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDPerkVaultBoyModel);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDPerkVaultBoyModel_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDPerkVaultBoyModel
 
 // @f4 0x142a80570
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDPerkVaultBoyModel {
 extern unsigned char EmptyIdentifierSC_HUDPerkVaultBoyModel[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_HUDPerkVaultBoyModel()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_HUDPerkVaultBoyModel, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDPerkVaultBoyModel, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDPerkVaultBoyModel
 
@@ -6775,12 +6775,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -6792,19 +6792,19 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDPerkVaultBoyModel
 
 // @f4 0x142bca860
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDPerkVaultBoyModel {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDPerkVaultBoyModel {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDPerkVaultBoyModel()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDPerkVaultBoyModel()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDPerkVaultBoyModel
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDPerkVaultBoyModel
 
 // @f4 0x142bca870
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDPerkVaultBoyModel_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDPerkVaultBoyModel {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDPerkVaultBoyModel_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDPerkVaultBoyModel()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDPerkVaultBoyModel_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDPerkVaultBoyModel

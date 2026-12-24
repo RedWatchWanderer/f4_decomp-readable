@@ -27,7 +27,7 @@ class BSTriShape;
 class NiObjectNET;
 extern float TESObjectCELL_GetWorldY(TESObjectCELL const *self);
 extern float TESObjectCELL_GetWorldX(TESObjectCELL const *self);
-extern void * ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap *self, unsigned __int64 aSize, unsigned __int64 aAlignment);
+extern void * ScrapHeap_Allocate(ScrapHeap *self, unsigned __int64 aSize, unsigned __int64 aAlignment);
 extern int TESObjectCELL_GetSeenValue(class NiPoint3 const & aCoord);
 extern BSTriShape *BSGraphics_Utility_CreateTriShape(
     unsigned int auiNumTriangles, unsigned short *apIndices, unsigned int auiNumVertices,
@@ -35,7 +35,7 @@ extern BSTriShape *BSGraphics_Utility_CreateTriShape(
     NiPoint3 *apBinormals, NiPoint3 *apTangents, NiColorA *apColors, NiColorA *apSkinBoneWeights,
     unsigned char *apSkinBoneIndices, NiColorA *apLandscapeData1, NiColorA *apLandscapeData2,
     float *apEyeData, bool aGeneratePositionData);
-extern void NiObjectNET_SetName_NiObjectNET_2(NiObjectNET *self, class BSFixedString && amName);
+extern void NiObjectNET_SetName_2(NiObjectNET *self, class BSFixedString && amName);
 extern void ScrapHeap_Deallocate(ScrapHeap *self, void * apMem);
 extern void BSShaderProperty_SetMaterial(BSShaderProperty *self, class BSShaderMaterial * apMaterial, bool abUnique);
 extern float NiColor_BLACK, NiColor_BLACK_g, NiColor_BLACK_b;
@@ -194,9 +194,9 @@ BSContainer::ForEachResult BuildOverlayFunctor::operator()(TESObjectCELL &arCell
 
         ScrapHeap *heap = MemoryManager::Instance().GetThreadScrapHeap();
         unsigned short vertexCount = ussampleDensity * ussampleDensity;
-        NiPoint3 *positions = static_cast<NiPoint3 *>(ScrapHeap_Allocate_u_int64_u_int64(heap, vertexCount * sizeof(NiPoint3), 8));
-        NiColorA *colors = static_cast<NiColorA *>(ScrapHeap_Allocate_u_int64_u_int64(heap, vertexCount * sizeof(NiColorA), 8));
-        NiPoint2 *uvs = static_cast<NiPoint2 *>(ScrapHeap_Allocate_u_int64_u_int64(heap, vertexCount * sizeof(NiPoint2), 8));
+        NiPoint3 *positions = static_cast<NiPoint3 *>(ScrapHeap_Allocate(heap, vertexCount * sizeof(NiPoint3), 8));
+        NiColorA *colors = static_cast<NiColorA *>(ScrapHeap_Allocate(heap, vertexCount * sizeof(NiColorA), 8));
+        NiPoint2 *uvs = static_cast<NiPoint2 *>(ScrapHeap_Allocate(heap, vertexCount * sizeof(NiPoint2), 8));
         unsigned short indexCount = (ussampleDensity - 1) * (ussampleDensity - 1) * 6;
         unsigned short triangleCount = indexCount / 3;
         MemoryManager::AutoScrapBuffer buffer(indexCount * sizeof(unsigned short), 8);
@@ -232,7 +232,7 @@ BSContainer::ForEachResult BuildOverlayFunctor::operator()(TESObjectCELL &arCell
 
         BSTriShape *shape = BSGraphics_Utility_CreateTriShape(triangleCount, indices, vertexCount, positions, uvs, 0,
                                          positions, 0, 0, colors, 0, 0, 0, 0, 0, false);
-        NiObjectNET_SetName_NiObjectNET_2(shape, BSFixedString("FogOfWarOverlay"));
+        NiObjectNET_SetName_2(shape, BSFixedString("FogOfWarOverlay"));
         ScrapHeap_Deallocate(heap, positions);
         ScrapHeap_Deallocate(heap, colors);
         ScrapHeap_Deallocate(heap, uvs);

@@ -20,13 +20,13 @@ extern int64_t TextureUpdateStage_Timer;
 extern int64_t TextureUpdateStage_Timer_iTargetTime;
 extern float BSPrecisionTimer_fFrequencyMS;
 extern TextureUpdateTask* TextureUpdateStage_StageA[];
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 int64_t BSPrecisionTimer_GetTimer();
 
 struct ScopedThreadTag {
     int previous;
-    explicit ScopedThreadTag(int tag) : previous(etMemContextS_2) { etMemContextS_2 = tag; }
-    ~ScopedThreadTag() { etMemContextS_2 = previous; }
+    explicit ScopedThreadTag(int tag) : previous(etMemContextS) { etMemContextS = tag; }
+    ~ScopedThreadTag() { etMemContextS = previous; }
 };
 
 struct TextureUpdateStage {

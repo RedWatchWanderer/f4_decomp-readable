@@ -7,7 +7,7 @@
 #include <stddef.h>
 
 // @f4 0x140723130
-namespace ns_TESEscortPackageData_ctor_void {
+namespace ns_TESEscortPackageData_ctor_PackageDataEscort {
 struct Object
 {
 	void** pVtable;
@@ -16,14 +16,14 @@ struct Object
 };
 extern void* TESEscortPackageData_vftable[];
 
-Object* TESEscortPackageData_ctor_void(Object* apThis)
+Object* TESEscortPackageData_ctor_PackageDataEscort(Object* apThis)
 {
 	apThis->u8 = 0;
 	apThis->u10 = 0xc8;
 	apThis->pVtable = TESEscortPackageData_vftable;
 	return apThis;
 }
-}   // namespace ns_TESEscortPackageData_ctor_void
+}   // namespace ns_TESEscortPackageData_ctor_PackageDataEscort
 
 // @f4 0x140723160
 namespace ns_TESEscortPackageData_ctor_PACK_ESCORT_DATA {
@@ -82,7 +82,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char TESPackageData_RTTI_Type_Descriptor[];
 extern unsigned char TESEscortPackageData_RTTI_Type_Descriptor[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* PackageLocation_ctor_void(void*);
+void* PackageLocation_ctor(void*);
 void* PackageLocation_Copy(void*, void*, int);
 void* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
@@ -110,7 +110,7 @@ void TESEscortPackageData_Copy(Object* apArg1, void* apArg2)
             void* value6 = 0;
             if (result4 != 0)
             {
-                void* result5 = PackageLocation_ctor_void(result4);
+                void* result5 = PackageLocation_ctor(result4);
                 value6 = result5;
             }
             apArg1->m8 = (Object2*)value6;
@@ -286,7 +286,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;       // MemoryManager::Flag
 // sub-object's constructor/loader.
 extern void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buffer, void* data, uint32_t size, uint32_t count);
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* flags);
-extern void* PackageLocation_ctor_void(void* object);
+extern void* PackageLocation_ctor(void* object);
 extern void PackageLocation_LoadGame(void* object, BGSLoadGameBuffer* buffer);
 
 struct TESEscortPackageData
@@ -310,7 +310,7 @@ void TESEscortPackageData_LoadGame(TESEscortPackageData* data, BGSLoadGameBuffer
 
         void* extra = MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false);
         if (extra)
-            extra = PackageLocation_ctor_void(extra);
+            extra = PackageLocation_ctor(extra);
 
         data->extra = extra;
         PackageLocation_LoadGame(extra, buffer);

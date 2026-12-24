@@ -221,15 +221,15 @@ bool NiMorphData::IsEqual(NiObject* pkObject)
 namespace ns_NiMorphData_CreateObject {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -341,12 +341,12 @@ struct Object
 	char pad14[0x4];
 	unsigned __int64 u18;
 };
-void BSFixedString_ctor_void(void* apThis);
+void BSFixedString_ctor(void* apThis);
 
 Object* NiMorphData_MorphTarget_ctor(Object* apThis)
 {
 	apThis->u0 = 0;
-	BSFixedString_ctor_void(&apThis->k8);
+	BSFixedString_ctor(&apThis->k8);
 	apThis->u10 = 0;
 	apThis->u18 = 0;
 	return apThis;

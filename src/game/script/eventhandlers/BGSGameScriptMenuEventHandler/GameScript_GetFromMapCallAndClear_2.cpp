@@ -184,7 +184,7 @@ public:
     };
 
     // src: PDB 1.10.155 (BSTScatterTableKernel<...>::NoOpFunctor for BSScript::Object* set; no map name)
-    static void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler(const KeyType&, const ValueType&);
+    static void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy(const KeyType&, const ValueType&);
     static void NoOpFunctor(const KeyType&, const ValueType&);
 
     unsigned int HashToIndex(unsigned int aHash) const { return aHash & (uiSize - 1); }
@@ -327,7 +327,7 @@ namespace BSScript
     class IVirtualMachine;
 }
 
-// The registration object set's NoOpFunctor has no shared-map name, so this instance's ClearImpl names its placeholder BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler (src: PDB 1.10.155).
+// The registration object set's NoOpFunctor has no shared-map name, so this instance's ClearImpl names its placeholder BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy (src: PDB 1.10.155).
 template <>
 inline void BSTScatterTableBase<BSTScatterTableTraits<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>,
                                                       BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>,
@@ -341,7 +341,7 @@ inline void BSTScatterTableBase<BSTScatterTableTraits<BSTSmartPointer<BSScript::
                                                           BSTSetKeyValuePolicy,
                                                           BSTScatterTableDefaultHashPolicy<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> >,
                                                           BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSetKeyValuePolicy> >,
-                                                          8> >::BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler,
+                                                          8> >::BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy,
               abFreeMemory);
 }
 
@@ -387,7 +387,7 @@ struct MenuEventHandlerVisit
 };
 
 // src: PDB 1.10.155 (GameScript::GetFromMapCallAndClear<BSFixedString, GameScript::Internal::EventRegistrationObjectList, <lambda_b84938bdc5c6f837fb149d39053b3a91> >)
-void GameScript_GetFromMapCallAndClear_BGSGameScriptMenuEventHandler_3(BSTHashMap<BSFixedString, BSTSmartPointer<GameScript::Internal::EventRegistrationObjectList, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable>& arMap,
+void GameScript_GetFromMapCallAndClear_lambda_b84938bd(BSTHashMap<BSFixedString, BSTSmartPointer<GameScript::Internal::EventRegistrationObjectList, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable>& arMap,
                    const BSFixedString& arKeyToFind,
                    const MenuEventHandlerVisit& aFunctor)
 {

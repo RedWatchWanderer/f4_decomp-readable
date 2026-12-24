@@ -19,20 +19,20 @@
 #include <atomic>
 
 // @f4 0x141278360
-namespace ns_lambda_3917b636_operator_call_HUDMenu {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_HUDMenu_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_HUDMenu(unsigned int* apValue, void** appObject)
+bool HUDMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_HUDMenu
+}   // namespace ns_HUDMenu_lambda_3917b636_operator_call
 
 // @f4 0x1412783b0
-namespace ns_lambda_4b841932_operator_call_HUDMenu {
+namespace ns_HUDMenu_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -44,27 +44,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_HUDMenu(void* context, Entry** item)
+bool HUDMenu_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_HUDMenu
+}   // namespace ns_HUDMenu_lambda_4b841932_operator_call
 
 // @f4 0x141278420
-namespace ns_lambda_b4f61d57_operator_call_HUDMenu {
+namespace ns_HUDMenu_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -77,7 +77,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_HUDMenu(FlagHolder14b5* self, void* unused, void* arg)
+int HUDMenu_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -88,11 +88,11 @@ int lambda_b4f61d57_operator_call_HUDMenu(FlagHolder14b5* self, void* unused, vo
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_HUDMenu
+}   // namespace ns_HUDMenu_lambda_b4f61d57_operator_call
 
 // @f4 0x141278480
-namespace ns_lambda_8070c6ed_operator_call_HUDMenu {
-// lambda_8070c6ed_operator_call_HUDMenu: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
+namespace ns_HUDMenu_lambda_8070c6ed_operator_call {
+// HUDMenu_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
 
@@ -111,17 +111,17 @@ struct Callback {
     bool*              result;   // 00
     Checker* checker;  // 08
 
-    uint32_t lambda_8070c6ed_operator_call_HUDMenu(void* a_key, Item* a_item);
+    uint32_t HUDMenu_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::lambda_8070c6ed_operator_call_HUDMenu(void* a_key, Item* a_item)
+uint32_t Callback::HUDMenu_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
         *result &= checker->Unk04(a_item);
     }
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_HUDMenu
+}   // namespace ns_HUDMenu_lambda_8070c6ed_operator_call
 
 // @f4 0x1412784c0
 namespace ns_HUDMenuUtils_GetPlayerSetColor {
@@ -292,7 +292,7 @@ Float3 HUDMenuUtils_GetHUDAltWarningColor() {
 
 // @f4 0x141278790
 namespace ns_HUDMenuUtils_GetPlayerSetBackgroundColor {
-extern SettingT<INIPrefSettingCollection> iHUDColorR_2, iHUDColorG, iHUDColorB_2;
+extern SettingT<INIPrefSettingCollection> iHUDColorR, iHUDColorG, iHUDColorB;
 extern SettingT<INISettingCollection> fShadedBackgroundDimFactor;
 
 class NiColor
@@ -315,9 +315,9 @@ namespace HUDMenuUtils
 {
     inline void GetPlayerColor(NiColor& color) {
         const float scale = 1.0f / 255.0f;
-        color = NiColor(static_cast<unsigned char>(iHUDColorR_2.uValue.i) * scale,
+        color = NiColor(static_cast<unsigned char>(iHUDColorR.uValue.i) * scale,
                       static_cast<unsigned char>(iHUDColorG.uValue.i) * scale,
-                      static_cast<unsigned char>(iHUDColorB_2.uValue.i) * scale);
+                      static_cast<unsigned char>(iHUDColorB.uValue.i) * scale);
     }
     // src: PC_PDB_2019 0x141278790
     NiColor GetPlayerSetBackgroundColor()
@@ -333,7 +333,7 @@ namespace HUDMenuUtils
 // @f4 0x141278820
 namespace ns_HUDMenuUtils_GetPowerArmorBackgroundColor {
 
-extern SettingT<INISettingCollection> fPAEffectColorR_2, fPAEffectColorG, fPAEffectColorB;
+extern SettingT<INISettingCollection> fPAEffectColorR, fPAEffectColorG, fPAEffectColorB;
 extern SettingT<INISettingCollection> fShadedBackgroundDimFactor;
 
 class NiColor
@@ -356,7 +356,7 @@ namespace HUDMenuUtils
 {
     inline void GetPowerArmorColor(NiColor& color) {
         const float scale = 1.0f / 255.0f;
-        color = NiColor(static_cast<unsigned char>(fPAEffectColorR_2.uValue.f * 255.0f) * scale,
+        color = NiColor(static_cast<unsigned char>(fPAEffectColorR.uValue.f * 255.0f) * scale,
                       static_cast<unsigned char>(fPAEffectColorG.uValue.f * 255.0f) * scale,
                       static_cast<unsigned char>(fPAEffectColorB.uValue.f * 255.0f) * scale);
     }
@@ -458,18 +458,18 @@ struct Object4
     int m10; // +0x10
 };
 
-extern Object2* BSTSingletonSDMBase_pinstanceS_305;
-extern Object3* BSTSingletonSDMBase_pinstanceS_127;
+extern Object2* BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent;
+extern Object3* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
 extern unsigned char BSTEventSink_UserEventEnabledEvent_vftable[];
 extern unsigned char BSTEventSink_RequestHUDModesEvent_vftable[];
-extern unsigned char HUDMenu_vftable[];
-extern unsigned char HUDMenu_vftable_2[];
-extern unsigned char HUDMenu_vftable_3[];
-extern unsigned char HUDMenu_vftable_4[];
-extern void* BSTSingletonSDMBase_pinstanceS_20;
+extern unsigned char HUDMenu_vftable_SWFToCodeFunctionHandler[];
+extern unsigned char HUDMenu_vftable_BSInputEventUser[];
+extern unsigned char HUDMenu_vftable_UserEventEnabledEvent[];
+extern unsigned char HUDMenu_vftable_RequestHUDModesEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void* SendHUDMessage_ShowHUD();
 void GameMenuBase_dtor(void*);
-void* BSTArray_dtor_HUDMenu_2(void*);
+void* BSTArray_dtor_HUDComponentBase(void*);
 void* BSTEventSource_RequestHUDModesEvent_UnregisterSink(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(Object4*);
@@ -480,20 +480,20 @@ void* BSFixedString_dtor(void*);
 // src: PC_PDB_2019 0x141278d00
 HUDMenu::~HUDMenu()
 {
-    this->m0 = HUDMenu_vftable;
-    this->m10 = HUDMenu_vftable_2;
-    this->me0 = HUDMenu_vftable_3;
-    this->me8 = HUDMenu_vftable_4;
-    if (BSTSingletonSDMBase_pinstanceS_305 != 0)
+    this->m0 = HUDMenu_vftable_SWFToCodeFunctionHandler;
+    this->m10 = HUDMenu_vftable_BSInputEventUser;
+    this->me0 = HUDMenu_vftable_UserEventEnabledEvent;
+    this->me8 = HUDMenu_vftable_RequestHUDModesEvent;
+    if (BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent != 0)
     {
-        BSTEventSource_RequestHUDModesEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_305->m10, &this->me8);
+        BSTEventSource_RequestHUDModesEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent->m10, &this->me8);
     }
-    if (BSTSingletonSDMBase_pinstanceS_127 != 0)
+    if (BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry != 0)
     {
-        BSTSingletonSDMBase_pinstanceS_127->vf0(0);
-        BSTSingletonSDMBase_pinstanceS_127 = 0;
+        BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->vf0(0);
+        BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry = 0;
     }
-    BSInputEnableManager_UnregisterForUserEventEnabled(BSTSingletonSDMBase_pinstanceS_20, &this->me0);
+    BSInputEnableManager_UnregisterForUserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &this->me0);
     if (this->m218 == 3)
     {
         SendHUDMessage_ShowHUD();
@@ -523,7 +523,7 @@ HUDMenu::~HUDMenu()
     }
     BSTArrayBase_dtor(&sub->m10);
     BSTArrayHeapAllocator_dtor(sub);
-    BSTArray_dtor_HUDMenu_2(&this->mf0);
+    BSTArray_dtor_HUDComponentBase(&this->mf0);
     this->me8 = BSTEventSink_RequestHUDModesEvent_vftable;
     this->me0 = BSTEventSink_UserEventEnabledEvent_vftable;
     GameMenuBase_dtor(this);
@@ -533,7 +533,7 @@ HUDMenu::~HUDMenu()
 // @f4 0x141279010
 namespace ns_HUDMenu_UpdateHUD {
 struct Manager;
-extern Manager* BSTSingletonSDMBase_pinstanceS_127;
+extern Manager* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
 void PowerArmorGeometry_UpdatePowerArmorHUD(Manager*);
 
 struct Listener;
@@ -563,7 +563,7 @@ struct ListenerGroup {
 
 void ListenerGroup::HUDMenu_UpdateHUD()
 {
-    PowerArmorGeometry_UpdatePowerArmorHUD(BSTSingletonSDMBase_pinstanceS_127);
+    PowerArmorGeometry_UpdatePowerArmorHUD(BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry);
     const uint32_t count = listeners.count;
     Listener** current;
     if (!count)
@@ -593,9 +593,9 @@ void ListenerGroup::HUDMenu_UpdateHUD()
 namespace ns_HUDMenu_OnHUDMessage {
 extern void* HUDCRC32_HDT_SET_MODE;
 extern void* HUDCRC32_HDT_UPDATE_HUD_OPACITY;
-extern void* BSTSingletonSDMBase_pinstanceS_176;
-extern void* BSTSingletonSDMBase_pinstanceS_8;
-extern void* BSTSingletonSDMOpStaticBuffer_cBuffer_75;
+extern void* BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent;
+extern void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern void* BSTSingletonSDMOpStaticBuffer_cBuffer_ColorUpdateEvent;
 extern float fHUDOpacity_uValue_str;
 
 struct BSFixedString {
@@ -648,10 +648,10 @@ bool HUDMenu_2790b0::OnHUDMessage(const HUDData& arHUDData)
         const HUDModeType& mode = HUDMode_QPowerArmor();
         if (*(void**)&arHUDData.base.FixedStringData == mode.Name) {
             ColorUpdateEvent event = {};
-            ColorUpdateEventSource* source = (ColorUpdateEventSource*)BSTSingletonSDMBase_pinstanceS_176;
+            ColorUpdateEventSource* source = (ColorUpdateEventSource*)BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent;
             if (!source) {
-                source = BSTGlobalEvent_EventSource_ColorUpdateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_75, (uint8_t*)BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-                BSTSingletonSDMBase_pinstanceS_176 = source;
+                source = BSTGlobalEvent_EventSource_ColorUpdateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_ColorUpdateEvent, (uint8_t*)BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+                BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent = source;
             }
             BSTEventSource_ColorUpdateEvent_Notify((ColorUpdateEventSource*)((uint8_t*)source + 0x10), event);
         }
@@ -670,9 +670,9 @@ bool HUDMenu_2790b0::OnHUDMessage(const HUDData& arHUDData)
 }   // namespace ns_HUDMenu_OnHUDMessage
 
 // @f4 0x141279230
-namespace ns_HUDMenu_ProcessEvent_RequestHUDModesEvent_BSTEventSource_RequestHUDModesEvent {
+namespace ns_HUDMenu_ProcessEvent_RequestHUDModesEvent {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t HUDMenu_ProcessEvent_RequestHUDModesEvent_BSTEventSource_RequestHUDModesEvent(char* p0, char* p1)
+uint32_t HUDMenu_ProcessEvent_RequestHUDModesEvent(char* p0, char* p1)
 {
     char* v1 = *reinterpret_cast<char**>(p1);
     char* v2 = *reinterpret_cast<char**>((v1 + 0xE8));
@@ -680,7 +680,7 @@ uint32_t HUDMenu_ProcessEvent_RequestHUDModesEvent_BSTEventSource_RequestHUDMode
     (*reinterpret_cast<void (***)(char*, char*, char*)>(v2))[5](v2, (p0 + 0x118), p0);
     return 0;
 }
-}   // namespace ns_HUDMenu_ProcessEvent_RequestHUDModesEvent_BSTEventSource_RequestHUDModesEvent
+}   // namespace ns_HUDMenu_ProcessEvent_RequestHUDModesEvent
 
 // @f4 0x1412792f0
 namespace ns_HUDMenu_MapCodeObjectFunctions {
@@ -845,12 +845,12 @@ struct Owner
     Buffer buffer;
 };
 
-extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_127;
-extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_48;
-extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_148;
-extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_8;
-extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_5;
-extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_47;
+extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
+extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_HUDModeEvent;
+extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_HUDModeEvent;
+extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRefStateChangedEvent;
+extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent;
 
 extern "C" void HUDModes_OnHUDModesChanged(void* allocator, void* buffer);
 extern "C" void* BSTGlobalEvent_EventSource_HUDModeEvent_ctor(void* type, void* context);
@@ -862,7 +862,7 @@ extern "C" void BSTEventSource_PickRefStateChangedEvent_Notify(void* sink, uint1
 void HUDMenu_OnHUDModeChanged(Owner* self)
 {
     Buffer* buffer = &self->buffer;
-    HUDModes_OnHUDModesChanged(BSTSingletonSDMBase_pinstanceS_127 + 0x140, buffer);
+    HUDModes_OnHUDModesChanged(BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry + 0x140, buffer);
 
     Node** it = self->array.begin();
     Node** end = self->array.end();
@@ -870,24 +870,24 @@ void HUDMenu_OnHUDModeChanged(Owner* self)
         (*it)->unk28(buffer);
 
     {
-        uint8_t* sink = BSTSingletonSDMBase_pinstanceS_148;
+        uint8_t* sink = BSTSingletonSDMBase_pinstanceS_HUDModeEvent;
         void* local = buffer;
         if (!sink) {
-            sink = (uint8_t *)(BSTGlobalEvent_EventSource_HUDModeEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_48, BSTSingletonSDMBase_pinstanceS_8 + 0x10));
-            BSTSingletonSDMBase_pinstanceS_148 = sink;
+            sink = (uint8_t *)(BSTGlobalEvent_EventSource_HUDModeEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDModeEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10));
+            BSTSingletonSDMBase_pinstanceS_HUDModeEvent = sink;
         }
         BSTEventSource_HUDModeEvent_Notify(sink + 0x10, &local);
     }
 
     {
-        uint8_t* sink = BSTSingletonSDMBase_pinstanceS_47;
+        uint8_t* sink = BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent;
         struct PickRefStateChangedEvent { char type[2]; };
         PickRefStateChangedEvent flags;
         flags.type[0] = 1;
         flags.type[1] = 1;
         if (!sink) {
-            sink = (uint8_t *)(BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_5, BSTSingletonSDMBase_pinstanceS_8 + 0x10));
-            BSTSingletonSDMBase_pinstanceS_47 = sink;
+            sink = (uint8_t *)(BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRefStateChangedEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10));
+            BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent = sink;
         }
         BSTEventSource_PickRefStateChangedEvent_Notify(sink + 0x10, (uint16_t*)&flags);
     }
@@ -994,9 +994,9 @@ public:
 };
 
 extern "C" {
-extern ColorEventSource* BSTSingletonSDMBase_pinstanceS_176;
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_75[];
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_8;
+extern ColorEventSource* BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent;
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ColorUpdateEvent[];
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 ColorEventSource* BSTGlobalEvent_EventSource_ColorUpdateEvent_ctor(void* storage, void* killer);
 void BSTEventSource_ColorUpdateEvent_Notify(void* source, const ColorUpdateEvent* event);
 }
@@ -1008,10 +1008,10 @@ void HUDMenu::SetHUDColor()
     ComponentPtr* begin;
     HUDMenu* menu = this;
     ColorUpdateEvent event = {};
-    ColorEventSource* source = BSTSingletonSDMBase_pinstanceS_176;
+    ColorEventSource* source = BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent;
     if (source == nullptr) {
-        source = BSTGlobalEvent_EventSource_ColorUpdateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_75, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_176 = source;
+        source = BSTGlobalEvent_EventSource_ColorUpdateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_ColorUpdateEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent = source;
     }
     BSTEventSource_ColorUpdateEvent_Notify(&source->eventSource, &event);
 
@@ -1026,7 +1026,7 @@ void HUDMenu::SetHUDColor()
 }   // namespace ns_HUDMenu_SetHUDColor
 
 // @f4 0x141279980
-namespace ns_HUDMenu_ProcessEvent_UserEventEnabledEvent_BSTEventSource_UserEventEnabledEvent {
+namespace ns_HUDMenu_ProcessEvent_UserEventEnabledEvent {
 struct Arg1;
 
 struct Arg1
@@ -1041,7 +1041,7 @@ unsigned __int64 HUDMode_QMovementDisabled();
 void SendHUDMessage_PushHudMode(unsigned __int64);
 void SendHUDMessage_PopHudMode(unsigned __int64);
 
-unsigned int HUDMenu_ProcessEvent_UserEventEnabledEvent_BSTEventSource_UserEventEnabledEvent(void*, Arg1* apArg1)
+unsigned int HUDMenu_ProcessEvent_UserEventEnabledEvent(void*, Arg1* apArg1)
 {
 	if (apArg1->u8 != 2)
 	{
@@ -1062,25 +1062,25 @@ unsigned int HUDMenu_ProcessEvent_UserEventEnabledEvent_BSTEventSource_UserEvent
 	}
 	return 0;
 }
-}   // namespace ns_HUDMenu_ProcessEvent_UserEventEnabledEvent_BSTEventSource_UserEventEnabledEvent
+}   // namespace ns_HUDMenu_ProcessEvent_UserEventEnabledEvent
 
 // @f4 0x141279c60
 namespace ns_PowerArmorHUDMenu_dtor {
 void BSTEventSource_HUDModeEvent_UnregisterSink(char*, char*);
 void GameMenuBase_dtor(char*);
 extern char BSTEventSink_HUDModeEvent_vftable[];
+extern char PowerArmorHUDMenu_vftable_SWFToCodeFunctionHandler[];
+extern char PowerArmorHUDMenu_vftable_BSInputEventUser[];
 extern char PowerArmorHUDMenu_vftable[];
-extern char PowerArmorHUDMenu_vftable_2[];
-extern char PowerArmorHUDMenu_vftable_3[];
-extern char* BSTSingletonSDMBase_pinstanceS_148;
+extern char* BSTSingletonSDMBase_pinstanceS_HUDModeEvent;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void PowerArmorHUDMenu_dtor(char* arg0)
 {
-    *reinterpret_cast<char**>(arg0) = PowerArmorHUDMenu_vftable;
-    *reinterpret_cast<char**>((arg0 + 0x10)) = PowerArmorHUDMenu_vftable_2;
-    *reinterpret_cast<char**>((arg0 + 0xE0)) = PowerArmorHUDMenu_vftable_3;
-    char* value1 = BSTSingletonSDMBase_pinstanceS_148;
+    *reinterpret_cast<char**>(arg0) = PowerArmorHUDMenu_vftable_SWFToCodeFunctionHandler;
+    *reinterpret_cast<char**>((arg0 + 0x10)) = PowerArmorHUDMenu_vftable_BSInputEventUser;
+    *reinterpret_cast<char**>((arg0 + 0xE0)) = PowerArmorHUDMenu_vftable;
+    char* value1 = BSTSingletonSDMBase_pinstanceS_HUDModeEvent;
     if (value1 != 0) {
         BSTEventSource_HUDModeEvent_UnregisterSink((value1 + 0x10), (arg0 + 0xE0));
     }
@@ -1257,23 +1257,23 @@ extern unsigned char BSTEventSink_PipboyLightEvent_vftable[];
 extern unsigned char BSTValueEventSink_PipboyLightEvent_vftable[];
 extern unsigned char BSTEventSink_CurrentRadiationSourceCount_vftable[];
 extern unsigned char BSTValueEventSink_CurrentRadiationSourceCount_vftable[];
-extern unsigned char PowerArmorGeometry_vftable[];
-extern unsigned char PowerArmorGeometry_vftable_2[];
-extern unsigned char PowerArmorGeometry_vftable_3[];
-extern unsigned char string_1028[];
-extern unsigned char string_1029[];
-extern unsigned char BSTSingletonSDMBase_pinstanceS_127[];
-extern unsigned char BSTSingletonSDMBase_pinstanceS_135[];
-extern unsigned char BSTSingletonSDMBase_pinstanceS_137[];
-extern unsigned char BSTSingletonSDMBase_pinstanceS_214[];
-extern unsigned char BSTSingletonSDMBase_pinstanceS_231[];
-extern unsigned char BSTSingletonSDMBase_pinstanceS_233[];
-extern unsigned char BSTSingletonSDMBase_pinstanceS_238[];
-extern unsigned char PowerArmorRendererStr_HUDMenu[];
+extern unsigned char PowerArmorGeometry_vftable_SimpleAnimationGraphManagerHolder[];
+extern unsigned char PowerArmorGeometry_vftable_PreloadPowerArmor[];
+extern unsigned char PowerArmorGeometry_vftable_ExitPowerArmor[];
+extern unsigned char str_PowerArmorRenderer[];
+extern unsigned char str_HUDRainRenderer[];
+extern unsigned char BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry[];
+extern unsigned char BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent[];
+extern unsigned char BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent[];
+extern unsigned char BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal[];
+extern unsigned char BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude[];
+extern unsigned char BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount[];
+extern unsigned char BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent[];
+extern unsigned char PowerArmorRendererStr[];
 extern unsigned char S47_HUDMenu[];
-extern unsigned char HUDRainRendererStr_HUDMenu[];
+extern unsigned char HUDRainRendererStr[];
 extern unsigned char S48_HUDMenu[];
-void BSTArray_Clear_BGSStaticCollection(__int64, unsigned char);
+void BSTArray_Clear_NiNode(__int64, unsigned char);
 void SimpleAnimationGraphManagerHolder_dtor(__int64);
 void BSTEventSource_PlayerAmmoCountEvent_UnregisterSink(__int64, __int64);
 void BSTEventSource_PlayerWeaponReloadEvent_UnregisterSink(__int64, __int64);
@@ -1353,21 +1353,21 @@ void PowerArmorGeometry_dtor(__int64 obj)
     int value44;
     __int64 ptr7;
     int value45;
-    *(__int64*)obj = (__int64)PowerArmorGeometry_vftable;
-    *(__int64*)((char*)obj + 0x18) = (__int64)PowerArmorGeometry_vftable_2;
-    *(__int64*)((char*)obj + 0x20) = (__int64)PowerArmorGeometry_vftable_3;
+    *(__int64*)obj = (__int64)PowerArmorGeometry_vftable_SimpleAnimationGraphManagerHolder;
+    *(__int64*)((char*)obj + 0x18) = (__int64)PowerArmorGeometry_vftable_PreloadPowerArmor;
+    *(__int64*)((char*)obj + 0x20) = (__int64)PowerArmorGeometry_vftable_ExitPowerArmor;
     value = *(int*)S47_HUDMenu;
     flag = (unsigned char)((unsigned char)value & 1);
     if (flag == 0) {
         value2 = value | 1;
         *(int*)S47_HUDMenu = value2;
-        BSFixedString_ctor_char((__int64)PowerArmorRendererStr_HUDMenu, (__int64)string_1028);
+        BSFixedString_ctor_char((__int64)PowerArmorRendererStr, (__int64)str_PowerArmorRenderer);
         atexit_atonexit((__int64)atexit_anonymous_namespace_QPowerArmorRenderer_PowerArmorRendererStr_address);
     }
-    value3 = Interface3D_Renderer_GetByName((__int64)PowerArmorRendererStr_HUDMenu);
+    value3 = Interface3D_Renderer_GetByName((__int64)PowerArmorRendererStr);
     if (value3 == 0) {
         value4 = (unsigned int)value3 + 6;
-        value3 = Interface3D_Renderer_Create((__int64)PowerArmorRendererStr_HUDMenu, value4, (float)0, 0);
+        value3 = Interface3D_Renderer_Create((__int64)PowerArmorRendererStr, value4, (float)0, 0);
         if (value3 == 0) goto done;
     }
     value5 = value3;
@@ -1378,13 +1378,13 @@ void PowerArmorGeometry_dtor(__int64 obj)
     if (flag2 == 0) {
         value7 = value6 | 1;
         *(int*)S48_HUDMenu = value7;
-        BSFixedString_ctor_char((__int64)HUDRainRendererStr_HUDMenu, (__int64)string_1029);
+        BSFixedString_ctor_char((__int64)HUDRainRendererStr, (__int64)str_HUDRainRenderer);
         atexit_atonexit((__int64)atexit_anonymous_namespace_QHUDRainRenderer_HUDRainRendererStr_address);
     }
-    value8 = Interface3D_Renderer_GetByName((__int64)HUDRainRendererStr_HUDMenu);
+    value8 = Interface3D_Renderer_GetByName((__int64)HUDRainRendererStr);
     if (value8 == 0) {
         value9 = (unsigned int)value8 + 6;
-        value8 = Interface3D_Renderer_Create((__int64)HUDRainRendererStr_HUDMenu, value9, (float)0, 0);
+        value8 = Interface3D_Renderer_Create((__int64)HUDRainRendererStr, value9, (float)0, 0);
         if (value8 == 0) goto done2;
     }
     value10 = value8;
@@ -1429,7 +1429,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
     value21 = ptr2;
     BSTArrayHeapAllocator_dtor(value21);
     value22 = obj + 296;
-    BSTArray_Clear_BGSStaticCollection(value22, 1);
+    BSTArray_Clear_NiNode(value22, 1);
     value23 = obj + 312;
     BSTArrayBase_dtor(value23);
     value24 = obj + 296;
@@ -1453,7 +1453,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
         }
     }
     *(__int64*)((char*)obj + 0xc0) = (__int64)BSTValueEventSink_CurrentRadiationSourceCount_vftable;
-    value25 = *(__int64*)BSTSingletonSDMBase_pinstanceS_233;
+    value25 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount;
     if (value25 != 0) {
         value26 = obj + 192;
         value27 = value25 + 16;
@@ -1464,7 +1464,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
     }
     *(__int64*)((char*)obj + 0xc0) = (__int64)BSTEventSink_CurrentRadiationSourceCount_vftable;
     *(__int64*)((char*)obj + 0xa0) = (__int64)BSTValueEventSink_CurrentRadsPercentOfLethal_vftable;
-    value28 = *(__int64*)BSTSingletonSDMBase_pinstanceS_214;
+    value28 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal;
     if (value28 != 0) {
         value29 = obj + 160;
         value30 = value28 + 16;
@@ -1475,7 +1475,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
     }
     *(__int64*)((char*)obj + 0xa0) = (__int64)BSTEventSink_CurrentRadsPercentOfLethal_vftable;
     *(__int64*)((char*)obj + 0x80) = (__int64)BSTValueEventSink_CurrentRadsDisplayMagnitude_vftable;
-    value31 = *(__int64*)BSTSingletonSDMBase_pinstanceS_231;
+    value31 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude;
     if (value31 != 0) {
         value32 = obj + 128;
         value33 = value31 + 16;
@@ -1486,7 +1486,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
     }
     *(__int64*)((char*)obj + 0x80) = (__int64)BSTEventSink_CurrentRadsDisplayMagnitude_vftable;
     *(__int64*)((char*)obj + 0x68) = (__int64)BSTValueEventSink_PlayerWeaponReloadEvent_vftable;
-    value34 = *(__int64*)BSTSingletonSDMBase_pinstanceS_137;
+    value34 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent;
     if (value34 != 0) {
         value35 = obj + 104;
         value36 = value34 + 16;
@@ -1497,7 +1497,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
     }
     *(__int64*)((char*)obj + 0x68) = (__int64)BSTEventSink_PlayerWeaponReloadEvent_vftable;
     *(__int64*)((char*)obj + 0x48) = (__int64)BSTValueEventSink_PlayerAmmoCountEvent_vftable;
-    value37 = *(__int64*)BSTSingletonSDMBase_pinstanceS_135;
+    value37 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent;
     if (value37 != 0) {
         value38 = obj + 72;
         value39 = value37 + 16;
@@ -1508,7 +1508,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
     }
     *(__int64*)((char*)obj + 0x48) = (__int64)BSTEventSink_PlayerAmmoCountEvent_vftable;
     *(__int64*)((char*)obj + 0x30) = (__int64)BSTValueEventSink_PipboyLightEvent_vftable;
-    value40 = *(__int64*)BSTSingletonSDMBase_pinstanceS_238;
+    value40 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent;
     if (value40 != 0) {
         value41 = obj + 48;
         value42 = value40 + 16;
@@ -1520,7 +1520,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
     *(__int64*)((char*)obj + 0x30) = (__int64)BSTEventSink_PipboyLightEvent_vftable;
     *(__int64*)((char*)obj + 0x20) = (__int64)BSTEventSink_ExitPowerArmor_Event_vftable;
     *(__int64*)((char*)obj + 0x18) = (__int64)BSTEventSink_PreloadPowerArmor_Event_vftable;
-    *(__int64*)BSTSingletonSDMBase_pinstanceS_127 = 0;
+    *(__int64*)BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry = 0;
     SimpleAnimationGraphManagerHolder_dtor(obj);
 }
 }   // namespace ns_PowerArmorGeometry_dtor
@@ -1964,7 +1964,7 @@ Obj* PowerArmorGeometry_GetPipboyPAGeometry(Obj* self) { return (Obj*)((char*)se
 }   // namespace ns_PowerArmorGeometry_GetPipboyPAGeometry
 
 // @f4 0x14127ac80
-namespace ns_PowerArmorGeometry_ProcessEvent_HUDMenu {
+namespace ns_PowerArmorGeometry_ProcessEvent_PreloadPowerArmor {
 void PowerArmorGeometry_RequestPowerArmorGeometry(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -1973,10 +1973,10 @@ uint32_t PowerArmorGeometry_ProcessEvent(char* p0)
     PowerArmorGeometry_RequestPowerArmorGeometry((p0 - 0x18));
     return 0;
 }
-}   // namespace ns_PowerArmorGeometry_ProcessEvent_HUDMenu
+}   // namespace ns_PowerArmorGeometry_ProcessEvent_PreloadPowerArmor
 
 // @f4 0x14127aca0
-namespace ns_PowerArmorGeometry_ProcessEvent_ExitPowerArmor_Event_BSTEventSource_ExitPowerArmor_Event {
+namespace ns_PowerArmorGeometry_ProcessEvent_ExitPowerArmor {
 // src: RTTI and modding community
 class NiRefObject {
 public:
@@ -2167,9 +2167,9 @@ private:
 };
 
 // src: PC_PDB_2019 renderer-name statics and their initialization guards
-extern BSFixedString PowerArmorRendererStr_HUDMenu;
+extern BSFixedString PowerArmorRendererStr;
 extern unsigned int S47_HUDMenu;
-extern BSFixedString HUDRainRendererStr_HUDMenu;
+extern BSFixedString HUDRainRendererStr;
 extern unsigned int S48_HUDMenu;
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
 void atexit_anonymous_namespace_QPowerArmorRenderer_PowerArmorRendererStr();
@@ -2181,11 +2181,11 @@ inline const BSFixedString& PowerArmorRendererName()
     const unsigned int initialized = S47_HUDMenu;
     if (!(initialized & 1)) {
         S47_HUDMenu = initialized | 1;
-        BSFixedString_ctor_char(&PowerArmorRendererStr_HUDMenu, "PowerArmorRenderer");
+        BSFixedString_ctor_char(&PowerArmorRendererStr, "PowerArmorRenderer");
         atexit(atexit_anonymous_namespace_QPowerArmorRenderer_PowerArmorRendererStr);
     }
 
-    return PowerArmorRendererStr_HUDMenu;
+    return PowerArmorRendererStr;
 }
 
 // src: renderer name string
@@ -2194,11 +2194,11 @@ inline const BSFixedString& HUDRainRendererName()
     const unsigned int initialized = S48_HUDMenu;
     if (!(initialized & 1)) {
         S48_HUDMenu = initialized | 1;
-        BSFixedString_ctor_char(&HUDRainRendererStr_HUDMenu, "HUDRainRenderer");
+        BSFixedString_ctor_char(&HUDRainRendererStr, "HUDRainRenderer");
         atexit(atexit_anonymous_namespace_QHUDRainRenderer_HUDRainRendererStr);
     }
 
-    return HUDRainRendererStr_HUDMenu;
+    return HUDRainRendererStr;
 }
 
 // src: PC_PDB_2019 0x14127aca0
@@ -2213,7 +2213,7 @@ BSEventNotifyControl PowerArmorGeometry::ProcessEvent(const ExitPowerArmor::Even
     spPipboyPAGlass = nullptr;
     return kContinue;
 }
-}   // namespace ns_PowerArmorGeometry_ProcessEvent_ExitPowerArmor_Event_BSTEventSource_ExitPowerArmor_Event
+}   // namespace ns_PowerArmorGeometry_ProcessEvent_ExitPowerArmor
 
 // @f4 0x14127b480
 namespace ns_PowerArmorGeometry_HidePowerArmorGeometry {
@@ -2273,8 +2273,8 @@ struct Object;
 
 void* TESImageSpaceModifier_GetPowerArmorHudRain();
 void ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(void* p);
-Object* QPowerArmorRenderer_void();
-Object* QHUDRainRenderer_void();
+Object* QPowerArmorRenderer();
+Object* QHUDRainRenderer();
 void* Interface3D_Renderer_GetByName(Object* o);
 void* Interface3D_Renderer_Create(Object* o, uint32_t id, float f, uint32_t flags);
 void Interface3D_Renderer_Disable(void* p);
@@ -2307,12 +2307,12 @@ void Menu::PowerArmorGeometry_HidePowerArmorGeometry()
         if (widget168)
             widget168->SetVisible(true);
         ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(TESImageSpaceModifier_GetPowerArmorHudRain());
-        Object* a = QPowerArmorRenderer_void();
+        Object* a = QPowerArmorRenderer();
         void* r = Interface3D_Renderer_GetByName(a);
         if (!r)
             r = Interface3D_Renderer_Create(a, 6, 0.0f, 0);
         Interface3D_Renderer_Disable(r);
-        Object* b = QHUDRainRenderer_void();
+        Object* b = QHUDRainRenderer();
         r = Interface3D_Renderer_GetByName(b);
         if (!r)
             r = Interface3D_Renderer_Create(b, 6, 0.0f, 0);
@@ -2323,8 +2323,8 @@ void Menu::PowerArmorGeometry_HidePowerArmorGeometry()
 
 // @f4 0x14127b570
 namespace ns_PowerArmorGeometry_BackgroundTaskFinishedLoading {
-// IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject_bool: external helper; called with (object, child, updateChildren).
-void IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject_bool(void* object, void* child, bool updateChildren);
+// IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject: external helper; called with (object, child, updateChildren).
+void IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject(void* object, void* child, bool updateChildren);
 
 // PowerArmorGeometry, virtual function slot 26.  src: RTTI
 // Only the fields this function reads are modelled; the pointer at +0xe8 is
@@ -2341,7 +2341,7 @@ private:
 void PowerArmorGeometry::BackgroundTaskFinishedLoading() {
     void* childObject = child;
     if (childObject)
-        IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject_bool(this, childObject, true);
+        IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject(this, childObject, true);
 }
 }   // namespace ns_PowerArmorGeometry_BackgroundTaskFinishedLoading
 
@@ -2409,9 +2409,9 @@ void PowerArmorGeometry::Update(float aDeltaTime)
 // @f4 0x14127bf80
 namespace ns_PowerArmorGeometry_SetLight {
 extern "C" {
-extern void* BSTSingletonSDMBase_pinstanceS_306;
-extern void* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_181[];
+extern void* BSTSingletonSDMBase_pinstanceS_PowerArmorLightData;
+extern void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_PowerArmorLightData[];
 void* BSTGlobalEvent_EventSource_PowerArmorLightData_ctor(void* object, void* allocator);
 void BSTEventSource_PowerArmorLightData_Notify(void* array, const bool* value);
 }
@@ -2426,11 +2426,11 @@ void PowerArmorGeometry_SetLight(FlagOwner* self, bool value)
     if (self->flag == value)
         return;
     self->flag = value;
-    void* registry = BSTSingletonSDMBase_pinstanceS_306;
+    void* registry = BSTSingletonSDMBase_pinstanceS_PowerArmorLightData;
     bool item = value;
     if (!registry) {
-        registry = BSTGlobalEvent_EventSource_PowerArmorLightData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_181, (char*)BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_306 = registry;
+        registry = BSTGlobalEvent_EventSource_PowerArmorLightData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_PowerArmorLightData, (char*)BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_PowerArmorLightData = registry;
     }
     BSTEventSource_PowerArmorLightData_Notify((char*)registry + 0x10, &item);
 }
@@ -2485,7 +2485,7 @@ extern bool Sky_IsRaining(Sky *self);
 extern float Actor_IsPointDeepUnderWater(Actor const *self, NiPoint3 const &arPoint, TESObjectCELL *apCell, void *aphOutWaterHandle);
 extern bool TESObjectREFR_GetInterior(TESObjectREFR const *self);
 extern TESImageSpaceModifier *TESImageSpaceModifier_GetPowerArmorHudRain();
-extern BSFixedString const &QHUDRainRenderer_void();
+extern BSFixedString const &QHUDRainRenderer();
 extern void *Interface3D_Renderer_GetByName(BSFixedString const &astrName);
 extern void *Interface3D_Renderer_Create(BSFixedString const &astrName, int aeDepth, float aFOV, bool aAlwaysRenderWhenEnabled);
 extern void Interface3D_Renderer_Enable(void *self, bool aUnhideGeometries);
@@ -2498,7 +2498,7 @@ extern Actor *pPlayer_2;
 extern unsigned __int64 appTimer_uiLastTime;
 
 static __forceinline void *GetHUDRainRenderer() {
-  const BSFixedString &name = QHUDRainRenderer_void();
+  const BSFixedString &name = QHUDRainRenderer();
   void *pRenderer = Interface3D_Renderer_GetByName(name);
   if (!pRenderer)
     pRenderer = Interface3D_Renderer_Create(name, 6, 0.0f, false);
@@ -2548,9 +2548,9 @@ void PowerArmorGeometry::UpdateHUDRain() {
 // @f4 0x14127c540
 namespace ns_HUDPowerArmorLowBatterWarningText_dtor {
 struct RuntimeVTable;
+extern const RuntimeVTable HUDPowerArmorLowBatterWarningText_vftable_BSGFxDisplayObject;
+extern const RuntimeVTable HUDPowerArmorLowBatterWarningText_vftable_BSTEventSink;
 extern const RuntimeVTable HUDPowerArmorLowBatterWarningText_vftable;
-extern const RuntimeVTable HUDPowerArmorLowBatterWarningText_vftable_2;
-extern const RuntimeVTable HUDPowerArmorLowBatterWarningText_vftable_3;
 extern const RuntimeVTable BSTEventSink_PowerArmorLightData_vftable;
 
 struct PowerArmorLightSink
@@ -2578,19 +2578,19 @@ struct LowBatteryWarningText
     DisplayObject warningDisplay;
 };
 
-extern PowerArmorHud* BSTSingletonSDMBase_pinstanceS_306;
+extern PowerArmorHud* BSTSingletonSDMBase_pinstanceS_PowerArmorLightData;
 void BSTEventSource_PowerArmorLightData_UnregisterSink(PowerArmorLightEventSource* source, PowerArmorLightSink* sink);
 void BSGFxDisplayObject_dtor(DisplayObject* display);
 void HUDComponentBase_dtor(LowBatteryWarningText* warning);
 
 void HUDPowerArmorLowBatterWarningText_dtor(LowBatteryWarningText* warning)
 {
-    warning->dispatch = &HUDPowerArmorLowBatterWarningText_vftable;
-    warning->navigationDispatch = &HUDPowerArmorLowBatterWarningText_vftable_2;
-    warning->lightSink.dispatch = &HUDPowerArmorLowBatterWarningText_vftable_3;
+    warning->dispatch = &HUDPowerArmorLowBatterWarningText_vftable_BSGFxDisplayObject;
+    warning->navigationDispatch = &HUDPowerArmorLowBatterWarningText_vftable_BSTEventSink;
+    warning->lightSink.dispatch = &HUDPowerArmorLowBatterWarningText_vftable;
 
-    if (BSTSingletonSDMBase_pinstanceS_306)
-        BSTEventSource_PowerArmorLightData_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_306->powerLightEvents, &warning->lightSink);
+    if (BSTSingletonSDMBase_pinstanceS_PowerArmorLightData)
+        BSTEventSource_PowerArmorLightData_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_PowerArmorLightData->powerLightEvents, &warning->lightSink);
 
     BSGFxDisplayObject_dtor(&warning->warningDisplay);
     warning->lightSink.dispatch = &BSTEventSink_PowerArmorLightData_vftable;
@@ -2665,16 +2665,16 @@ struct Object
 	char pad58[0xa0];
 	unsigned int uf8;
 };
-extern void* HUDStealthMeter_vftable[];
+extern void* HUDStealthMeter_vftable_BSGFxDisplayObject[];
 void FlashStealth_ctor(Object* apThis);
-extern void* HUDStealthMeter_vftable_2[];
+extern void* HUDStealthMeter_vftable_BSTEventSink[];
 
 Object* HUDStealthMeter_ctor(Object* apThis)
 {
 	FlashStealth_ctor(apThis);
-	apThis->pVtable = HUDStealthMeter_vftable;
+	apThis->pVtable = HUDStealthMeter_vftable_BSGFxDisplayObject;
 	apThis->uf8 = 0;
-	apThis->pVtable50 = HUDStealthMeter_vftable_2;
+	apThis->pVtable50 = HUDStealthMeter_vftable_BSTEventSink;
 	return apThis;
 }
 }   // namespace ns_HUDStealthMeter_ctor
@@ -2685,7 +2685,7 @@ extern void* HUDCRC32_HDT_SHOW_STEALTH_METER;
 extern void* HUDCRC32_HDT_HIDE_STEALTH_METER;
 
 const char* BSFixedStringCS_QString(const void* value);
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uint32_t* result, const char* text, int mode, uint32_t seed);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* result, const char* text, int mode, uint32_t seed);
 bool HUDComponentBase_IsWidgetDisplayEnabled(void* obj);
 void HUDComponentBase_EnableWidgetDisplay(void* obj);
 void HUDComponentBase_DisableWidgetDisplay();
@@ -2717,7 +2717,7 @@ bool HUDStealthMeter::ProcessHUDMessage(const HUDDataBase& arHUDDataBase)
     if (messageType == HUDCRC32_HDT_SHOW_STEALTH_METER)
     {
         uint32_t crc;
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&crc, BSFixedStringCS_QString((const uint8_t*)&arHUDDataBase + 0x28), 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, BSFixedStringCS_QString((const uint8_t*)&arHUDDataBase + 0x28), 0, 0);
 
         bool enabled = HUDComponentBase_IsWidgetDisplayEnabled(this);
         uint32_t oldCRC = LastTextCRC;
@@ -2744,8 +2744,8 @@ bool HUDStealthMeter::ProcessHUDMessage(const HUDDataBase& arHUDDataBase)
 // @f4 0x14127c770
 namespace ns_HUDLocationText_ctor {
 extern "C" void FlashLocationText_ctor(void* self);
-extern "C" void* HUDLocationText_vftable;
-extern "C" void* HUDLocationText_vftable_2;
+extern "C" void* HUDLocationText_vftable_BSGFxDisplayObject;
+extern "C" void* HUDLocationText_vftable_BSTEventSink;
 
 struct HUDLocationText {
     void* vtable;
@@ -2764,8 +2764,8 @@ struct HUDLocationText {
 extern "C" HUDLocationText* HUDLocationText_ctor(HUDLocationText* self)
 {
     FlashLocationText_ctor(self);
-    self->vtable = &HUDLocationText_vftable;
-    self->vtable50 = &HUDLocationText_vftable_2;
+    self->vtable = &HUDLocationText_vftable_BSGFxDisplayObject;
+    self->vtable50 = &HUDLocationText_vftable_BSTEventSink;
     void** p = &self->unk110;
     p[0] = nullptr;
     p[1] = reinterpret_cast<void*>(p);
@@ -2782,15 +2782,15 @@ extern "C" HUDLocationText* HUDLocationText_ctor(HUDLocationText* self)
 namespace ns_ExplosiveIndicators_ctor {
 extern "C" void FlashExplosiveIndicators_ctor(void* self);
 extern "C" void BSTValueEventSink_ExplosiveIndicatorResultEvent_ctor(void* self);
-extern "C" void* ExplosiveIndicators_vftable;
-extern "C" void* ExplosiveIndicators_vftable_2;
+extern "C" void* ExplosiveIndicators_vftable_BSGFxDisplayObject;
+extern "C" void* ExplosiveIndicators_vftable_BSTEventSink;
 
 extern "C" void* ExplosiveIndicators_ctor(void* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     FlashExplosiveIndicators_ctor(p);
-    *reinterpret_cast<void**>(p) = &ExplosiveIndicators_vftable;
-    *reinterpret_cast<void**>(p + 0x50) = &ExplosiveIndicators_vftable_2;
+    *reinterpret_cast<void**>(p) = &ExplosiveIndicators_vftable_BSGFxDisplayObject;
+    *reinterpret_cast<void**>(p + 0x50) = &ExplosiveIndicators_vftable_BSTEventSink;
     BSTValueEventSink_ExplosiveIndicatorResultEvent_ctor(p + 0x110);
     return self;
 }
@@ -2942,15 +2942,15 @@ struct Object
 	Member110 k110;
 };
 void FlashDirectionalHitIndicators_ctor(Object* apThis);
-extern void* DirectionalHitIndicators_vftable[];
-extern void* DirectionalHitIndicators_vftable_2[];
+extern void* DirectionalHitIndicators_vftable_BSGFxDisplayObject[];
+extern void* DirectionalHitIndicators_vftable_BSTEventSink[];
 void BSTValueEventSink_DirectionalHitIndicatorResultEvent_ctor(void* apThis);
 
 Object* DirectionalHitIndicators_ctor(Object* apThis)
 {
 	FlashDirectionalHitIndicators_ctor(apThis);
-	apThis->pVtable = DirectionalHitIndicators_vftable;
-	apThis->pVtable50 = DirectionalHitIndicators_vftable_2;
+	apThis->pVtable = DirectionalHitIndicators_vftable_BSGFxDisplayObject;
+	apThis->pVtable50 = DirectionalHitIndicators_vftable_BSTEventSink;
 	BSTValueEventSink_DirectionalHitIndicatorResultEvent_ctor(&apThis->k110);
 	return apThis;
 }
@@ -2974,8 +2974,8 @@ struct Object
 	Memberf8_Object kf8;
 };
 
-extern void* HUDFlashLightWidget_vftable[];
-extern void* HUDFlashLightWidget_vftable_2[];
+extern void* HUDFlashLightWidget_vftable_BSGFxDisplayObject[];
+extern void* HUDFlashLightWidget_vftable_BSTEventSink[];
 unsigned __int64 nsHUDModes_QFlashLightWidgetModesA();
 void HUDComponentBase_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64);
 void BSTValueEventSink_PipboyLightEvent_ctor(void*);
@@ -2985,8 +2985,8 @@ Object* HUDFlashLightWidget_ctor(Object* apThis, unsigned __int64 auiArg1, unsig
 	unsigned __int64 r0 = nsHUDModes_QFlashLightWidgetModesA();
 	unsigned __int64 v0 = r0;
 	HUDComponentBase_ctor(apThis, auiArg1, auiArg2, v0);
-	apThis->pVtable = HUDFlashLightWidget_vftable;
-	apThis->pVtable50 = HUDFlashLightWidget_vftable_2;
+	apThis->pVtable = HUDFlashLightWidget_vftable_BSGFxDisplayObject;
+	apThis->pVtable50 = HUDFlashLightWidget_vftable_BSTEventSink;
 	BSTValueEventSink_PipboyLightEvent_ctor(&apThis->kf8);
 	return apThis;
 }
@@ -3090,30 +3090,30 @@ void HUDPerkVaultBoy::HUDFlashLightWidget_UpdateDisplayObject()
 }   // namespace ns_HUDFlashLightWidget_UpdateDisplayObject
 
 // @f4 0x14127ce70
-namespace ns_lambda_f600a51a_operator_call {
+namespace ns_HUDMenu_lambda_f600a51a_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_f600a51a_operator_call(Target** slot)
+int HUDMenu_lambda_f600a51a_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_f600a51a_operator_call
+}   // namespace ns_HUDMenu_lambda_f600a51a_operator_call
 
 // @f4 0x14127cea0
-namespace ns_lambda_e804d537_operator_call {
+namespace ns_HUDMenu_lambda_e804d537_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_e804d537_operator_call(Target** slot)
+int HUDMenu_lambda_e804d537_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_e804d537_operator_call
+}   // namespace ns_HUDMenu_lambda_e804d537_operator_call
 
 // @f4 0x14127cec0
 namespace ns_QfHUD_HPDial {
@@ -3123,7 +3123,7 @@ void BSFixedString_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
 void atexit_anonymous_namespace_QfHUD_HPDial_fHUD_HPDialStr();
 
-void* QfHUD_HPDial_void()
+void* QfHUD_HPDial()
 {
     if ((S20_HUDMenu & 1) == 0)
     {
@@ -3143,7 +3143,7 @@ void BSFixedString_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
 void atexit_anonymous_namespace_QfHUD_PowerDial_fHUD_PowerDialStr();
 
-void* QfHUD_PowerDial_void()
+void* QfHUD_PowerDial()
 {
     if ((S21_HUDMenu & 1) == 0)
     {
@@ -3163,7 +3163,7 @@ void BSFixedString_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
 void atexit_anonymous_namespace_QfHUD_RadioDial_fHUD_RadioDialStr();
 
-void* QfHUD_RadioDial_void()
+void* QfHUD_RadioDial()
 {
     if ((S22_HUDMenu & 1) == 0)
     {
@@ -3178,20 +3178,20 @@ void* QfHUD_RadioDial_void()
 // @f4 0x14127cfe0
 namespace ns_QfHUD_RadsDial {
 extern int S23_HUDMenu;
-extern unsigned char fHUD_RadsDialStr_HUDMenu[];
+extern unsigned char fHUD_RadsDialStr[];
 void BSFixedString_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
 void atexit_anonymous_namespace_QfHUD_RadsDial_fHUD_RadsDialStr();
 
-void* QfHUD_RadsDial_void()
+void* QfHUD_RadsDial()
 {
     if ((S23_HUDMenu & 1) == 0)
     {
         S23_HUDMenu = S23_HUDMenu | 1;
-        BSFixedString_ctor_char(fHUD_RadsDialStr_HUDMenu, "fHUD_RadsDial");
+        BSFixedString_ctor_char(fHUD_RadsDialStr, "fHUD_RadsDial");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_RadsDial_fHUD_RadsDialStr);
     }
-    return fHUD_RadsDialStr_HUDMenu;
+    return fHUD_RadsDialStr;
 }
 }   // namespace ns_QfHUD_RadsDial
 
@@ -3203,7 +3203,7 @@ void BSFixedString_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
 void atexit_anonymous_namespace_QfHUD_CompassDial_fHUD_CompassDialStr();
 
-void* QfHUD_CompassDial_void()
+void* QfHUD_CompassDial()
 {
     if ((S24_HUDMenu & 1) == 0)
     {
@@ -3223,7 +3223,7 @@ void BSFixedString_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
 void atexit_anonymous_namespace_QfHUD_MaxPowerDial_fHUD_MaxPowerDialStr();
 
-void* QfHUD_MaxPowerDial_void()
+void* QfHUD_MaxPowerDial()
 {
     if ((S25_HUDMenu & 1) == 0)
     {
@@ -3243,7 +3243,7 @@ void BSFixedString_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
 void atexit_anonymous_namespace_QfHUD_FatigueDial_fHUD_FatigueDialStr();
 
-void* QfHUD_FatigueDial_void()
+void* QfHUD_FatigueDial()
 {
     if ((S26_HUDMenu & 1) == 0)
     {
@@ -3258,26 +3258,26 @@ void* QfHUD_FatigueDial_void()
 // @f4 0x14127d160
 namespace ns_QfHUD_ClipCounterHunds {
 extern int S27_HUDMenu;
-extern unsigned char fHUD_ClipCounterHundsStr_HUDMenu[];
+extern unsigned char fHUD_ClipCounterHundsStr[];
 void BSFixedString_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
 void atexit_anonymous_namespace_QfHUD_ClipCounterHunds_fHUD_ClipCounterHundsStr();
 
-void* QfHUD_ClipCounterHunds_void()
+void* QfHUD_ClipCounterHunds()
 {
     if ((S27_HUDMenu & 1) == 0)
     {
         S27_HUDMenu = S27_HUDMenu | 1;
-        BSFixedString_ctor_char(fHUD_ClipCounterHundsStr_HUDMenu, "fHUD_ClipCounterHunds");
+        BSFixedString_ctor_char(fHUD_ClipCounterHundsStr, "fHUD_ClipCounterHunds");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_ClipCounterHunds_fHUD_ClipCounterHundsStr);
     }
-    return fHUD_ClipCounterHundsStr_HUDMenu;
+    return fHUD_ClipCounterHundsStr;
 }
 }   // namespace ns_QfHUD_ClipCounterHunds
 
 // @f4 0x14127d1c0
 namespace ns_QfHUD_ClipCounterTens {
-extern const char* fHUD_ClipCounterTensStr_HUDMenu;
+extern const char* fHUD_ClipCounterTensStr;
 extern uint32_t S28_HUDMenu;
 void BSFixedString_ctor_char(const char** string, const char* value);
 void atexit_anonymous_namespace_QfHUD_ClipCounterTens_fHUD_ClipCounterTensStr();
@@ -3288,90 +3288,90 @@ const char** GetHudClipCounterTensName() {
     const uint32_t initialized = S28_HUDMenu;
     if ((initialized & 1) == 0) {
         S28_HUDMenu = initialized | 1;
-        BSFixedString_ctor_char(&fHUD_ClipCounterTensStr_HUDMenu, "fHUD_ClipCounterTens");
+        BSFixedString_ctor_char(&fHUD_ClipCounterTensStr, "fHUD_ClipCounterTens");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_ClipCounterTens_fHUD_ClipCounterTensStr);
     }
-    return &fHUD_ClipCounterTensStr_HUDMenu;
+    return &fHUD_ClipCounterTensStr;
 }
 }   // namespace ns_QfHUD_ClipCounterTens
 
 // @f4 0x14127d220
 namespace ns_QfHUD_ClipCounterOnes {
 extern int S29_HUDMenu;
-extern unsigned char fHUD_ClipCounterOnesStr_HUDMenu[];
+extern unsigned char fHUD_ClipCounterOnesStr[];
 void BSFixedString_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
 void atexit_anonymous_namespace_QfHUD_ClipCounterOnes_fHUD_ClipCounterOnesStr();
 
-void* QfHUD_ClipCounterOnes_void()
+void* QfHUD_ClipCounterOnes()
 {
     if ((S29_HUDMenu & 1) == 0)
     {
         S29_HUDMenu = S29_HUDMenu | 1;
-        BSFixedString_ctor_char(fHUD_ClipCounterOnesStr_HUDMenu, "fHUD_ClipCounterOnes");
+        BSFixedString_ctor_char(fHUD_ClipCounterOnesStr, "fHUD_ClipCounterOnes");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_ClipCounterOnes_fHUD_ClipCounterOnesStr);
     }
-    return fHUD_ClipCounterOnesStr_HUDMenu;
+    return fHUD_ClipCounterOnesStr;
 }
 }   // namespace ns_QfHUD_ClipCounterOnes
 
 // @f4 0x14127d280
 namespace ns_QfHUD_AmmoCounterHunds {
 extern int S30_HUDMenu;
-extern unsigned char fHUD_AmmoCounterHundsStr_HUDMenu[];
+extern unsigned char fHUD_AmmoCounterHundsStr[];
 void BSFixedString_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
 void atexit_anonymous_namespace_QfHUD_AmmoCounterHunds_fHUD_AmmoCounterHundsStr();
 
-void* QfHUD_AmmoCounterHunds_void()
+void* QfHUD_AmmoCounterHunds()
 {
     if ((S30_HUDMenu & 1) == 0)
     {
         S30_HUDMenu = S30_HUDMenu | 1;
-        BSFixedString_ctor_char(fHUD_AmmoCounterHundsStr_HUDMenu, "fHUD_AmmoCounterHunds");
+        BSFixedString_ctor_char(fHUD_AmmoCounterHundsStr, "fHUD_AmmoCounterHunds");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_AmmoCounterHunds_fHUD_AmmoCounterHundsStr);
     }
-    return fHUD_AmmoCounterHundsStr_HUDMenu;
+    return fHUD_AmmoCounterHundsStr;
 }
 }   // namespace ns_QfHUD_AmmoCounterHunds
 
 // @f4 0x14127d2e0
 namespace ns_QfHUD_AmmoCounterTens {
 extern int S31_HUDMenu;
-extern unsigned char fHUD_AmmoCounterTensStr_HUDMenu[];
+extern unsigned char fHUD_AmmoCounterTensStr[];
 void BSFixedString_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
 void atexit_anonymous_namespace_QfHUD_AmmoCounterTens_fHUD_AmmoCounterTensStr();
 
-void* QfHUD_AmmoCounterTens_void()
+void* QfHUD_AmmoCounterTens()
 {
     if ((S31_HUDMenu & 1) == 0)
     {
         S31_HUDMenu = S31_HUDMenu | 1;
-        BSFixedString_ctor_char(fHUD_AmmoCounterTensStr_HUDMenu, "fHUD_AmmoCounterTens");
+        BSFixedString_ctor_char(fHUD_AmmoCounterTensStr, "fHUD_AmmoCounterTens");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_AmmoCounterTens_fHUD_AmmoCounterTensStr);
     }
-    return fHUD_AmmoCounterTensStr_HUDMenu;
+    return fHUD_AmmoCounterTensStr;
 }
 }   // namespace ns_QfHUD_AmmoCounterTens
 
 // @f4 0x14127d340
 namespace ns_QfHUD_AmmoCounterOnes {
 extern int S32_HUDMenu;
-extern unsigned char fHUD_AmmoCounterOnesStr_HUDMenu[];
+extern unsigned char fHUD_AmmoCounterOnesStr[];
 void BSFixedString_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
 void atexit_anonymous_namespace_QfHUD_AmmoCounterOnes_fHUD_AmmoCounterOnesStr();
 
-void* QfHUD_AmmoCounterOnes_void()
+void* QfHUD_AmmoCounterOnes()
 {
     if ((S32_HUDMenu & 1) == 0)
     {
         S32_HUDMenu = S32_HUDMenu | 1;
-        BSFixedString_ctor_char(fHUD_AmmoCounterOnesStr_HUDMenu, "fHUD_AmmoCounterOnes");
+        BSFixedString_ctor_char(fHUD_AmmoCounterOnesStr, "fHUD_AmmoCounterOnes");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_AmmoCounterOnes_fHUD_AmmoCounterOnesStr);
     }
-    return fHUD_AmmoCounterOnesStr_HUDMenu;
+    return fHUD_AmmoCounterOnesStr;
 }
 }   // namespace ns_QfHUD_AmmoCounterOnes
 
@@ -3383,7 +3383,7 @@ void BSFixedString_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
 void atexit_anonymous_namespace_QfHUD_RadsCounterTens_fHUD_RadsCounterTensStr();
 
-void* QfHUD_RadsCounterTens_void()
+void* QfHUD_RadsCounterTens()
 {
     if ((S33_HUDMenu & 1) == 0)
     {
@@ -3403,7 +3403,7 @@ void BSFixedString_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
 void atexit_anonymous_namespace_QfHUD_RadsCounterOnes_fHUD_RadsCounterOnesStr();
 
-void* QfHUD_RadsCounterOnes_void()
+void* QfHUD_RadsCounterOnes()
 {
     if ((S34_HUDMenu & 1) == 0)
     {
@@ -3667,40 +3667,40 @@ const StringHandle* QfHUD_cTorsoLamp()
 // @f4 0x14127d8e0
 namespace ns_QPowerArmorRenderer {
 extern int S47_HUDMenu;
-extern unsigned char PowerArmorRendererStr_HUDMenu[];
+extern unsigned char PowerArmorRendererStr[];
 void BSFixedString_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
 void atexit_anonymous_namespace_QPowerArmorRenderer_PowerArmorRendererStr();
 
-void* QPowerArmorRenderer_void()
+void* QPowerArmorRenderer()
 {
     if ((S47_HUDMenu & 1) == 0)
     {
         S47_HUDMenu = S47_HUDMenu | 1;
-        BSFixedString_ctor_char(PowerArmorRendererStr_HUDMenu, "PowerArmorRenderer");
+        BSFixedString_ctor_char(PowerArmorRendererStr, "PowerArmorRenderer");
         atexit_atonexit(atexit_anonymous_namespace_QPowerArmorRenderer_PowerArmorRendererStr);
     }
-    return PowerArmorRendererStr_HUDMenu;
+    return PowerArmorRendererStr;
 }
 }   // namespace ns_QPowerArmorRenderer
 
 // @f4 0x14127d940
 namespace ns_QHUDRainRenderer {
 extern int S48_HUDMenu;
-extern unsigned char HUDRainRendererStr_HUDMenu[];
+extern unsigned char HUDRainRendererStr[];
 void BSFixedString_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
 void atexit_anonymous_namespace_QHUDRainRenderer_HUDRainRendererStr();
 
-void* QHUDRainRenderer_void()
+void* QHUDRainRenderer()
 {
     if ((S48_HUDMenu & 1) == 0)
     {
         S48_HUDMenu = S48_HUDMenu | 1;
-        BSFixedString_ctor_char(HUDRainRendererStr_HUDMenu, "HUDRainRenderer");
+        BSFixedString_ctor_char(HUDRainRendererStr, "HUDRainRenderer");
         atexit_atonexit(atexit_anonymous_namespace_QHUDRainRenderer_HUDRainRendererStr);
     }
-    return HUDRainRendererStr_HUDMenu;
+    return HUDRainRendererStr;
 }
 }   // namespace ns_QHUDRainRenderer
 
@@ -3782,7 +3782,7 @@ extern ModIndicatorEntry PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[6
 
 extern LampHolder* pPlayer_2;
 
-extern IAnimationGraphManagerHolder* BSTSingletonSDMBase_pinstanceS_127;
+extern IAnimationGraphManagerHolder* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
 
 extern float fPowerArmorCriticalDamagePercent_uValue_str;
 
@@ -3805,11 +3805,11 @@ void PowerArmorHUDUtils::UpdateModStatusIndicator()
             }
         }
 
-        BSTSingletonSDMBase_pinstanceS_127->GetGraphVariable(*PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[i].pNameNew, fcolor);
-        BSTSingletonSDMBase_pinstanceS_127->GetGraphVariable(*PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[i].pNameOld, fcolorOld);
+        BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->GetGraphVariable(*PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[i].pNameNew, fcolor);
+        BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->GetGraphVariable(*PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[i].pNameOld, fcolorOld);
 
-        BSTSingletonSDMBase_pinstanceS_127->SetGraphVariable(*PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[i].pNameNew, flamp);
-        BSTSingletonSDMBase_pinstanceS_127->SetGraphVariable(*PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[i].pNameOld, flampOld);
+        BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->SetGraphVariable(*PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[i].pNameNew, flamp);
+        BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->SetGraphVariable(*PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[i].pNameOld, flampOld);
     }
 }
 }   // namespace ns_PowerArmorHUDUtils_UpdateModStatusIndicator
@@ -3921,33 +3921,33 @@ EventSource* ExitPowerArmor_QEventSource()
 }   // namespace ns_ExitPowerArmor_QEventSource
 
 // @f4 0x14127dda0
-namespace ns_lambda_a7986579_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_HUDMenu_lambda_a7986579_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_a7986579_operator_call(unsigned int* apValue, void** appObject)
+bool HUDMenu_lambda_a7986579_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_a7986579_operator_call
+}   // namespace ns_HUDMenu_lambda_a7986579_operator_call
 
 // @f4 0x14127de20
-namespace ns_lambda_38394bd2_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_HUDMenu_lambda_38394bd2_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_38394bd2_operator_call(unsigned int* apValue, void** appObject)
+bool HUDMenu_lambda_38394bd2_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_38394bd2_operator_call
+}   // namespace ns_HUDMenu_lambda_38394bd2_operator_call
 
 // @f4 0x14127deb0
-namespace ns_lambda_2dd11a3b_operator_call {
+namespace ns_HUDMenu_lambda_2dd11a3b_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3955,26 +3955,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_2dd11a3b_operator_call(void* context, ManagedObject* const& object)
+bool HUDMenu_lambda_2dd11a3b_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_2dd11a3b_operator_call
+}   // namespace ns_HUDMenu_lambda_2dd11a3b_operator_call
 
 // @f4 0x14127df00
-namespace ns_lambda_2dd11a3b_helper_func_cdecl {
+namespace ns_HUDMenu_lambda_2dd11a3b_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3982,59 +3982,59 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_2dd11a3b_helper_func_cdecl(ManagedObject* const& object)
+bool HUDMenu_lambda_2dd11a3b_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_2dd11a3b_helper_func_cdecl
+}   // namespace ns_HUDMenu_lambda_2dd11a3b_helper_func_cdecl
 
 // @f4 0x14127df80
-namespace ns_lambda_859ee5d4_operator_call {
+namespace ns_HUDMenu_lambda_859ee5d4_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_859ee5d4_operator_call(void*, void** handle)
+bool HUDMenu_lambda_859ee5d4_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_859ee5d4_operator_call
+}   // namespace ns_HUDMenu_lambda_859ee5d4_operator_call
 
 // @f4 0x14127dfa0
-namespace ns_lambda_859ee5d4_helper_func_cdecl {
+namespace ns_HUDMenu_lambda_859ee5d4_helper_func_cdecl {
 struct Manager {
     void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* item);
 };
 
-extern Manager* BSTSingletonSDMBase_pinstanceS_2;
+extern Manager* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 // Hands the item to the manager; always returns true.
-bool lambda_859ee5d4_helper_func_cdecl(void* item)
+bool HUDMenu_lambda_859ee5d4_helper_func_cdecl(void* item)
 {
-    BSTSingletonSDMBase_pinstanceS_2->BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(item);
+    BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(item);
     return true;
 }
-}   // namespace ns_lambda_859ee5d4_helper_func_cdecl
+}   // namespace ns_HUDMenu_lambda_859ee5d4_helper_func_cdecl
 
 // @f4 0x14127e010
-namespace ns_lambda_b37a0710_operator_call {
+namespace ns_HUDMenu_lambda_b37a0710_operator_call {
 struct EntryFilter { const uint8_t* acceptedType; void** receiver; };
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
-int lambda_b37a0710_operator_call(const EntryFilter* self, const void* const* entry)
+int HUDMenu_lambda_b37a0710_operator_call(const EntryFilter* self, const void* const* entry)
 {
     const void* incoming = *entry;
     uint8_t expected = *self->acceptedType;
@@ -4044,22 +4044,22 @@ int lambda_b37a0710_operator_call(const EntryFilter* self, const void* const* en
     }
     return 1;
 }
-}   // namespace ns_lambda_b37a0710_operator_call
+}   // namespace ns_HUDMenu_lambda_b37a0710_operator_call
 
 // @f4 0x14127e050
-namespace ns_lambda_481cd4d1_operator_call {
+namespace ns_HUDMenu_lambda_481cd4d1_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_481cd4d1_operator_call(void* apArg1)
+int HUDMenu_lambda_481cd4d1_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_481cd4d1_operator_call
+}   // namespace ns_HUDMenu_lambda_481cd4d1_operator_call
 
 // @f4 0x14127e090
-namespace ns_lambda_55fe4a42_operator_call {
+namespace ns_HUDMenu_lambda_55fe4a42_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -4089,11 +4089,11 @@ struct Functor
     }
 };
 
-uint32_t lambda_55fe4a42_operator_call(Functor* self, Form** form)
+uint32_t HUDMenu_lambda_55fe4a42_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_55fe4a42_operator_call
+}   // namespace ns_HUDMenu_lambda_55fe4a42_operator_call
 
 // @f4 0x14127e0c0
 namespace ns_BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_Add_HUDComponentBase {
@@ -5453,8 +5453,8 @@ void ContainerObj::HUDMenu_AddHUDObject_HUDFatigueWarning(void* arg) {
 namespace ns_HUDMenu_AddHUDObject_HUDFlashLightWidget {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
-extern uint64_t HUDFlashLightWidget_vftable;
-extern uint64_t HUDFlashLightWidget_vftable_2;
+extern uint64_t HUDFlashLightWidget_vftable_BSGFxDisplayObject;
+extern uint64_t HUDFlashLightWidget_vftable_BSTEventSink;
 extern uint64_t BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_vftable;
 extern uint64_t BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 
@@ -5547,8 +5547,8 @@ void HUDMenu::AddHUDObject(char const* apMemberName)
     {
         const InitParams& params = nsHUDModes_QFlashLightWidgetModesA();
         HUDComponentBase_ctor(widget, pValue, objectName, params);
-        widget->vtable = &HUDFlashLightWidget_vftable;
-        widget->colorSinkVtable = &HUDFlashLightWidget_vftable_2;
+        widget->vtable = &HUDFlashLightWidget_vftable_BSGFxDisplayObject;
+        widget->colorSinkVtable = &HUDFlashLightWidget_vftable_BSTEventSink;
         BSTValueEventSink_PipboyLightEvent_ctor(&widget->lightSink);
     }
     else
@@ -7100,13 +7100,13 @@ void BSTArray_HUDModeType_BSTArrayHeapAllocator_ConstructItems_HUDModeType(Fixed
 }   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_ConstructItems_HUDModeType
 
 // @f4 0x141280cb0
-namespace ns_Find_HUDMenu {
+namespace ns_Find_ExitPowerArmor_Event_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_HUDMenu(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_ExitPowerArmor_Event_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -7115,17 +7115,17 @@ int32_t Find_HUDMenu(BSTPointerArray* array, void* const* key, uint32_t startInd
     }
     return index;
 }
-}   // namespace ns_Find_HUDMenu
+}   // namespace ns_Find_ExitPowerArmor_Event_ArrayEqualFunctor
 
 // @f4 0x141280d00
-namespace ns_Find_HUDMenu_2 {
+namespace ns_Find_BSTEventSink_ExitPowerArmor_Event {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_HUDMenu_2(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_ExitPowerArmor_Event(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -7135,16 +7135,16 @@ int32_t Find_HUDMenu_2(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDMenu_2
+}   // namespace ns_Find_BSTEventSink_ExitPowerArmor_Event
 
 // @f4 0x141280d50
-namespace ns_Find_HUDMenu_3 {
+namespace ns_Find_PreloadPowerArmor_Event_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_HUDMenu_3(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_PreloadPowerArmor_Event_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -7153,17 +7153,17 @@ int32_t Find_HUDMenu_3(BSTPointerArray* array, void* const* key, uint32_t startI
     }
     return index;
 }
-}   // namespace ns_Find_HUDMenu_3
+}   // namespace ns_Find_PreloadPowerArmor_Event_ArrayEqualFunctor
 
 // @f4 0x141280da0
-namespace ns_Find_HUDMenu_4 {
+namespace ns_Find_BSTEventSink_PreloadPowerArmor_Event {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_HUDMenu_4(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_PreloadPowerArmor_Event(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -7173,16 +7173,16 @@ int32_t Find_HUDMenu_4(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDMenu_4
+}   // namespace ns_Find_BSTEventSink_PreloadPowerArmor_Event
 
 // @f4 0x141280df0
-namespace ns_Find_HUDMenu_5 {
+namespace ns_Find_PowerArmorLightData_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_HUDMenu_5(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_PowerArmorLightData_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -7191,17 +7191,17 @@ int32_t Find_HUDMenu_5(BSTPointerArray* array, void* const* key, uint32_t startI
     }
     return index;
 }
-}   // namespace ns_Find_HUDMenu_5
+}   // namespace ns_Find_PowerArmorLightData_ArrayEqualFunctor
 
 // @f4 0x141280e40
-namespace ns_Find_HUDMenu_6 {
+namespace ns_Find_BSTEventSink_PowerArmorLightData {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_HUDMenu_6(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_PowerArmorLightData(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -7211,16 +7211,16 @@ int32_t Find_HUDMenu_6(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDMenu_6
+}   // namespace ns_Find_BSTEventSink_PowerArmorLightData
 
 // @f4 0x141280e90
-namespace ns_Find_HUDMenu_7 {
+namespace ns_Find_RequestHUDModesEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_HUDMenu_7(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_RequestHUDModesEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -7229,17 +7229,17 @@ int32_t Find_HUDMenu_7(BSTPointerArray* array, void* const* key, uint32_t startI
     }
     return index;
 }
-}   // namespace ns_Find_HUDMenu_7
+}   // namespace ns_Find_RequestHUDModesEvent_ArrayEqualFunctor
 
 // @f4 0x141280ee0
-namespace ns_Find_HUDMenu_8 {
+namespace ns_Find_BSTEventSink_RequestHUDModesEvent {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_HUDMenu_8(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_RequestHUDModesEvent(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -7249,16 +7249,16 @@ int32_t Find_HUDMenu_8(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDMenu_8
+}   // namespace ns_Find_BSTEventSink_RequestHUDModesEvent
 
 // @f4 0x141280f30
-namespace ns_Find_HUDMenu_9 {
+namespace ns_Find_BSTValueRequestEvent_PipboyLightEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_HUDMenu_9(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_PipboyLightEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -7267,17 +7267,17 @@ int32_t Find_HUDMenu_9(BSTPointerArray* array, void* const* key, uint32_t startI
     }
     return index;
 }
-}   // namespace ns_Find_HUDMenu_9
+}   // namespace ns_Find_BSTValueRequestEvent_PipboyLightEvent_ArrayEqualFunctor
 
 // @f4 0x141280f80
-namespace ns_Find_HUDMenu_10 {
+namespace ns_Find_BSTEventSink_BSTValueRequestEvent_PipboyLightEvent {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_HUDMenu_10(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_PipboyLightEvent(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -7287,7 +7287,7 @@ int32_t Find_HUDMenu_10(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDMenu_10
+}   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_PipboyLightEvent
 
 // @f4 0x141280fd0
 namespace ns_BSTObjectArena_ForEach_lambda_84043e36 {
@@ -7380,97 +7380,97 @@ BSTObjectArena<ThrottleMessageData, BSTObjectArenaHeapAlloc, 8>::ForEach<FindKey
 }   // namespace ns_BSTObjectArena_ForEach_lambda_84043e36
 
 // @f4 0x1412810c0
-namespace ns_BSTSingletonSDM_InitSDM_HUDMenu {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_181[];
-extern void* BSTSingletonSDMBase_pinstanceS_306;
+namespace ns_BSTSingletonSDM_InitSDM_PowerArmorLightData {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_PowerArmorLightData[];
+extern void* BSTSingletonSDMBase_pinstanceS_PowerArmorLightData;
 void* BSTGlobalEvent_EventSource_PowerArmorLightData_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_HUDMenu(void* apArg1)
+void BSTSingletonSDM_InitSDM_PowerArmorLightData(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_306 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_PowerArmorLightData == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_306 = BSTGlobalEvent_EventSource_PowerArmorLightData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_181, apArg1);
+        BSTSingletonSDMBase_pinstanceS_PowerArmorLightData = BSTGlobalEvent_EventSource_PowerArmorLightData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_PowerArmorLightData, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDMenu
+}   // namespace ns_BSTSingletonSDM_InitSDM_PowerArmorLightData
 
 // @f4 0x1412810f0
-namespace ns_BSTSingletonSDM_InitSDM_HUDMenu_2 {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_180[];
-extern void* BSTSingletonSDMBase_pinstanceS_305;
+namespace ns_BSTSingletonSDM_InitSDM_RequestHUDModesEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_RequestHUDModesEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent;
 void* BSTGlobalEvent_EventSource_RequestHUDModesEvent_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_HUDMenu_2(void* apArg1)
+void BSTSingletonSDM_InitSDM_RequestHUDModesEvent(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_305 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_305 = BSTGlobalEvent_EventSource_RequestHUDModesEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_180, apArg1);
+        BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent = BSTGlobalEvent_EventSource_RequestHUDModesEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_RequestHUDModesEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDMenu_2
+}   // namespace ns_BSTSingletonSDM_InitSDM_RequestHUDModesEvent
 
 // @f4 0x141281120
-namespace ns_BSTSingletonSDM_InitSDM_HUDMenu_3 {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_182[];
-extern void* BSTSingletonSDMBase_pinstanceS_307;
+namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PipboyLightEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PipboyLightEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent;
 void* BSTGlobalEvent_EventSource_BSTValueRequestEvent_PipboyLightEvent_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_HUDMenu_3(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PipboyLightEvent(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_307 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_307 = BSTGlobalEvent_EventSource_BSTValueRequestEvent_PipboyLightEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_182, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent = BSTGlobalEvent_EventSource_BSTValueRequestEvent_PipboyLightEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PipboyLightEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDMenu_3
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PipboyLightEvent
 
 // @f4 0x141281150
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDMenu {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_181[];
-extern void* BSTSingletonSDMBase_pinstanceS_306;
+namespace ns_BSTSingletonSDMBase_InitSDM_PowerArmorLightData {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_PowerArmorLightData[];
+extern void* BSTSingletonSDMBase_pinstanceS_PowerArmorLightData;
 void* BSTGlobalEvent_EventSource_PowerArmorLightData_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_HUDMenu(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_PowerArmorLightData(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_306 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_PowerArmorLightData == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_306 = BSTGlobalEvent_EventSource_PowerArmorLightData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_181, apArg1);
+        BSTSingletonSDMBase_pinstanceS_PowerArmorLightData = BSTGlobalEvent_EventSource_PowerArmorLightData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_PowerArmorLightData, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDMenu
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_PowerArmorLightData
 
 // @f4 0x141281180
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDMenu_2 {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_180[];
-extern void* BSTSingletonSDMBase_pinstanceS_305;
+namespace ns_BSTSingletonSDMBase_InitSDM_RequestHUDModesEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_RequestHUDModesEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent;
 void* BSTGlobalEvent_EventSource_RequestHUDModesEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_HUDMenu_2(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_RequestHUDModesEvent(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_305 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_305 = BSTGlobalEvent_EventSource_RequestHUDModesEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_180, apArg1);
+        BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent = BSTGlobalEvent_EventSource_RequestHUDModesEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_RequestHUDModesEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDMenu_2
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_RequestHUDModesEvent
 
 // @f4 0x1412811b0
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDMenu_3 {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_182[];
-extern void* BSTSingletonSDMBase_pinstanceS_307;
+namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PipboyLightEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PipboyLightEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent;
 void* BSTGlobalEvent_EventSource_BSTValueRequestEvent_PipboyLightEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_HUDMenu_3(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PipboyLightEvent(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_307 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_307 = BSTGlobalEvent_EventSource_BSTValueRequestEvent_PipboyLightEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_182, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent = BSTGlobalEvent_EventSource_BSTValueRequestEvent_PipboyLightEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PipboyLightEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDMenu_3
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PipboyLightEvent
 
 // @f4 0x1412811e0
-namespace ns_IsInArray_HUDMenu {
+namespace ns_IsInArray_ExitPowerArmor_Event_ArrayEqualFunctor {
 struct BSTEventSinkExitPowerArmor_Event;  // BSTEventSink<ExitPowerArmor::Event>
 
 // BSTArray<BSTEventSink<ExitPowerArmor::Event>*, BSTArrayHeapAllocator>
@@ -7494,10 +7494,10 @@ bool IsInArray(BSTEventSinkExitPowerArmor_EventPtrArray& array, BSTEventSinkExit
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDMenu
+}   // namespace ns_IsInArray_ExitPowerArmor_Event_ArrayEqualFunctor
 
 // @f4 0x141281240
-namespace ns_IsInArray_HUDMenu_2 {
+namespace ns_IsInArray_BSTEventSink_ExitPowerArmor_Event {
 struct BSTEventSinkExitPowerArmor_Event;  // BSTEventSink<ExitPowerArmor::Event>
 
 // BSTArray<BSTEventSink<ExitPowerArmor::Event>*, BSTArrayHeapAllocator>
@@ -7516,10 +7516,10 @@ bool IsInArray(BSTEventSinkExitPowerArmor_EventPtrArray& array, BSTEventSinkExit
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDMenu_2
+}   // namespace ns_IsInArray_BSTEventSink_ExitPowerArmor_Event
 
 // @f4 0x1412812a0
-namespace ns_IsInArray_HUDMenu_3 {
+namespace ns_IsInArray_PreloadPowerArmor_Event_ArrayEqualFunctor {
 struct BSTEventSinkPreloadPowerArmor_Event;  // BSTEventSink<PreloadPowerArmor::Event>
 
 // BSTArray<BSTEventSink<PreloadPowerArmor::Event>*, BSTArrayHeapAllocator>
@@ -7543,10 +7543,10 @@ bool IsInArray(BSTEventSinkPreloadPowerArmor_EventPtrArray& array, BSTEventSinkP
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDMenu_3
+}   // namespace ns_IsInArray_PreloadPowerArmor_Event_ArrayEqualFunctor
 
 // @f4 0x141281300
-namespace ns_IsInArray_HUDMenu_4 {
+namespace ns_IsInArray_BSTEventSink_PreloadPowerArmor_Event {
 struct BSTEventSinkPreloadPowerArmor_Event;  // BSTEventSink<PreloadPowerArmor::Event>
 
 // BSTArray<BSTEventSink<PreloadPowerArmor::Event>*, BSTArrayHeapAllocator>
@@ -7565,10 +7565,10 @@ bool IsInArray(BSTEventSinkPreloadPowerArmor_EventPtrArray& array, BSTEventSinkP
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDMenu_4
+}   // namespace ns_IsInArray_BSTEventSink_PreloadPowerArmor_Event
 
 // @f4 0x141281360
-namespace ns_IsInArray_HUDMenu_5 {
+namespace ns_IsInArray_PowerArmorLightData_ArrayEqualFunctor {
 struct BSTEventSinkPowerArmorLightData;  // BSTEventSink<PowerArmorLightData>
 
 // BSTArray<BSTEventSink<PowerArmorLightData>*, BSTArrayHeapAllocator>
@@ -7592,10 +7592,10 @@ bool IsInArray(BSTEventSinkPowerArmorLightDataPtrArray& array, BSTEventSinkPower
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDMenu_5
+}   // namespace ns_IsInArray_PowerArmorLightData_ArrayEqualFunctor
 
 // @f4 0x1412813c0
-namespace ns_IsInArray_HUDMenu_6 {
+namespace ns_IsInArray_BSTEventSink_PowerArmorLightData {
 struct BSTEventSinkPowerArmorLightData;  // BSTEventSink<PowerArmorLightData>
 
 // BSTArray<BSTEventSink<PowerArmorLightData>*, BSTArrayHeapAllocator>
@@ -7614,10 +7614,10 @@ bool IsInArray(BSTEventSinkPowerArmorLightDataPtrArray& array, BSTEventSinkPower
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDMenu_6
+}   // namespace ns_IsInArray_BSTEventSink_PowerArmorLightData
 
 // @f4 0x141281420
-namespace ns_IsInArray_HUDMenu_7 {
+namespace ns_IsInArray_RequestHUDModesEvent_ArrayEqualFunctor {
 struct BSTEventSinkRequestHUDModesEvent;  // BSTEventSink<RequestHUDModesEvent>
 
 // BSTArray<BSTEventSink<RequestHUDModesEvent>*, BSTArrayHeapAllocator>
@@ -7641,10 +7641,10 @@ bool IsInArray(BSTEventSinkRequestHUDModesEventPtrArray& array, BSTEventSinkRequ
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDMenu_7
+}   // namespace ns_IsInArray_RequestHUDModesEvent_ArrayEqualFunctor
 
 // @f4 0x141281480
-namespace ns_IsInArray_HUDMenu_8 {
+namespace ns_IsInArray_BSTEventSink_RequestHUDModesEvent {
 struct BSTEventSinkRequestHUDModesEvent;  // BSTEventSink<RequestHUDModesEvent>
 
 // BSTArray<BSTEventSink<RequestHUDModesEvent>*, BSTArrayHeapAllocator>
@@ -7663,10 +7663,10 @@ bool IsInArray(BSTEventSinkRequestHUDModesEventPtrArray& array, BSTEventSinkRequ
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDMenu_8
+}   // namespace ns_IsInArray_BSTEventSink_RequestHUDModesEvent
 
 // @f4 0x1412814e0
-namespace ns_IsInArray_HUDMenu_9 {
+namespace ns_IsInArray_BSTValueRequestEvent_PipboyLightEvent_ArrayEqualFunctor {
 struct BSTEventSinkBSTValueRequestEventPipboyLightEvent;  // BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>*, BSTArrayHeapAllocator>
@@ -7690,10 +7690,10 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventPipboyLightEventPtrArray& array, 
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDMenu_9
+}   // namespace ns_IsInArray_BSTValueRequestEvent_PipboyLightEvent_ArrayEqualFunctor
 
 // @f4 0x141281540
-namespace ns_IsInArray_HUDMenu_10 {
+namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_PipboyLightEvent {
 struct BSTEventSinkBSTValueRequestEventPipboyLightEvent;  // BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>*, BSTArrayHeapAllocator>
@@ -7712,7 +7712,7 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventPipboyLightEventPtrArray& array, 
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDMenu_10
+}   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_PipboyLightEvent
 
 // @f4 0x1412815a0
 namespace ns_BSTGlobalEvent_Notify_HUDModeEvent {
@@ -7729,18 +7729,18 @@ struct Owner {
     Part part;
 };
 
-extern Owner* BSTSingletonSDMBase_pinstanceS_148;
-extern Owner* BSTSingletonSDMBase_pinstanceS_8;
-extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_48;
+extern Owner* BSTSingletonSDMBase_pinstanceS_HUDModeEvent;
+extern Owner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_HUDModeEvent;
 Owner* BSTGlobalEvent_EventSource_HUDModeEvent_ctor(Pool* pool, Part* part);
 void BSTEventSource_HUDModeEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
 void BSTGlobalEvent_Notify_HUDModeEvent(Item* item)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_148)
-        BSTSingletonSDMBase_pinstanceS_148 = BSTGlobalEvent_EventSource_HUDModeEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_48, &BSTSingletonSDMBase_pinstanceS_8->part);
-    BSTEventSource_HUDModeEvent_Notify(&BSTSingletonSDMBase_pinstanceS_148->part, item);
+    if (!BSTSingletonSDMBase_pinstanceS_HUDModeEvent)
+        BSTSingletonSDMBase_pinstanceS_HUDModeEvent = BSTGlobalEvent_EventSource_HUDModeEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDModeEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
+    BSTEventSource_HUDModeEvent_Notify(&BSTSingletonSDMBase_pinstanceS_HUDModeEvent->part, item);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDModeEvent
 
@@ -7759,18 +7759,18 @@ struct Owner {
     Part part;
 };
 
-extern Owner* BSTSingletonSDMBase_pinstanceS_241;
-extern Owner* BSTSingletonSDMBase_pinstanceS_8;
-extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_139;
+extern Owner* BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent;
+extern Owner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDReinitializedEvent;
 Owner* BSTGlobalEvent_EventSource_HUDReinitializedEvent_ctor(Pool* pool, Part* part);
 void BSTEventSource_HUDReinitializedEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
 void BSTGlobalEvent_Notify_HUDReinitializedEvent(Item* item)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_241)
-        BSTSingletonSDMBase_pinstanceS_241 = BSTGlobalEvent_EventSource_HUDReinitializedEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_139, &BSTSingletonSDMBase_pinstanceS_8->part);
-    BSTEventSource_HUDReinitializedEvent_Notify(&BSTSingletonSDMBase_pinstanceS_241->part, item);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent)
+        BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent = BSTGlobalEvent_EventSource_HUDReinitializedEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDReinitializedEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
+    BSTEventSource_HUDReinitializedEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent->part, item);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDReinitializedEvent
 
@@ -7789,18 +7789,18 @@ struct Owner {
     Part part;
 };
 
-extern Owner* BSTSingletonSDMBase_pinstanceS_306;
-extern Owner* BSTSingletonSDMBase_pinstanceS_8;
-extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_181;
+extern Owner* BSTSingletonSDMBase_pinstanceS_PowerArmorLightData;
+extern Owner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_PowerArmorLightData;
 Owner* BSTGlobalEvent_EventSource_PowerArmorLightData_ctor(Pool* pool, Part* part);
 void BSTEventSource_PowerArmorLightData_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
 void BSTGlobalEvent_Notify_PowerArmorLightData(Item* item)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_306)
-        BSTSingletonSDMBase_pinstanceS_306 = BSTGlobalEvent_EventSource_PowerArmorLightData_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_181, &BSTSingletonSDMBase_pinstanceS_8->part);
-    BSTEventSource_PowerArmorLightData_Notify(&BSTSingletonSDMBase_pinstanceS_306->part, item);
+    if (!BSTSingletonSDMBase_pinstanceS_PowerArmorLightData)
+        BSTSingletonSDMBase_pinstanceS_PowerArmorLightData = BSTGlobalEvent_EventSource_PowerArmorLightData_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_PowerArmorLightData, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
+    BSTEventSource_PowerArmorLightData_Notify(&BSTSingletonSDMBase_pinstanceS_PowerArmorLightData->part, item);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_PowerArmorLightData
 
@@ -7817,20 +7817,20 @@ struct Source {
 };
 
 // The lazily created manager, the source it is built from, and the creator.
-extern Manager* BSTSingletonSDMBase_pinstanceS_305;
-extern Source* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_180[];
+extern Manager* BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent;
+extern Source* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_RequestHUDModesEvent[];
 Manager* BSTGlobalEvent_EventSource_RequestHUDModesEvent_ctor(void* storage, void* source);
 void BSTEventSource_RequestHUDModesEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
 void BSTGlobalEvent_Notify_RequestHUDModesEvent(void* item)
 {
-    Manager* manager = BSTSingletonSDMBase_pinstanceS_305;
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent;
     if (manager == NULL)
     {
-        manager = BSTGlobalEvent_EventSource_RequestHUDModesEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_180, BSTSingletonSDMBase_pinstanceS_8->data);
-        BSTSingletonSDMBase_pinstanceS_305 = manager;
+        manager = BSTGlobalEvent_EventSource_RequestHUDModesEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_RequestHUDModesEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
+        BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent = manager;
     }
     BSTEventSource_RequestHUDModesEvent_Notify(manager->items, item);
 }
@@ -7849,45 +7849,45 @@ struct Source {
 };
 
 // The lazily created manager, the source it is built from, and the creator.
-extern Manager* BSTSingletonSDMBase_pinstanceS_232;
-extern Source* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_130[];
-Manager* BSTGlobalEvent_EventSource_ctor_HUDRadiationModel(void* storage, void* source);
+extern Manager* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadiationSourceCount;
+extern Source* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadiationSourceCount[];
+Manager* BSTGlobalEvent_EventSource_ctor_CurrentRadiationSourceCount(void* storage, void* source);
 void BSTEventSource_BSTValueRequestEvent_CurrentRadiationSourceCount_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
 void BSTGlobalEvent_Notify_BSTValueRequestEvent_CurrentRadiationSourceCount(void* item)
 {
-    Manager* manager = BSTSingletonSDMBase_pinstanceS_232;
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadiationSourceCount;
     if (manager == NULL)
     {
-        manager = BSTGlobalEvent_EventSource_ctor_HUDRadiationModel(BSTSingletonSDMOpStaticBuffer_cBuffer_130, BSTSingletonSDMBase_pinstanceS_8->data);
-        BSTSingletonSDMBase_pinstanceS_232 = manager;
+        manager = BSTGlobalEvent_EventSource_ctor_CurrentRadiationSourceCount(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadiationSourceCount, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadiationSourceCount = manager;
     }
     BSTEventSource_BSTValueRequestEvent_CurrentRadiationSourceCount_Notify(manager->items, item);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_CurrentRadiationSourceCount
 
 // @f4 0x141281730
-namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
-extern char* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_49[];
-extern char* BSTSingletonSDMBase_pinstanceS_149;
+namespace ns_BSTGlobalEvent_Notify_HUDMenu {
+extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent[];
+extern char* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent;
 
-char* BSTGlobalEvent_EventSource_ctor_HUDDirectionalHitIndicatorDataModel(char* a, char* b);
-void BSTEventSource_Notify_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(char* obj, void* arg);
+char* BSTGlobalEvent_EventSource_ctor_DirectionalHitIndicatorResultEvent(char* a, char* b);
+void BSTEventSource_Notify_DirectionalHitIndicatorResultEvent(char* obj, void* arg);
 
 // Lazily creates the shared object, then invokes the worker on its data section.
-void BSTGlobalEvent_Notify_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(void* arg)
+void BSTGlobalEvent_Notify_HUDMenu(void* arg)
 {
-    char* object = BSTSingletonSDMBase_pinstanceS_149;
+    char* object = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent;
     if (!object) {
-        object = BSTGlobalEvent_EventSource_ctor_HUDDirectionalHitIndicatorDataModel(BSTSingletonSDMOpStaticBuffer_cBuffer_49, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_149 = object;
+        object = BSTGlobalEvent_EventSource_ctor_DirectionalHitIndicatorResultEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent = object;
     }
-    BSTEventSource_Notify_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(object + 0x10, arg);
+    BSTEventSource_Notify_DirectionalHitIndicatorResultEvent(object + 0x10, arg);
 }
-}   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
+}   // namespace ns_BSTGlobalEvent_Notify_HUDMenu
 
 // @f4 0x141281780
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_ExplosiveIndicatorResultEvent {
@@ -7904,18 +7904,18 @@ struct Owner {
     Part part;
 };
 
-extern Owner* BSTSingletonSDMBase_pinstanceS_155;
-extern Owner* BSTSingletonSDMBase_pinstanceS_8;
-extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_55;
-Owner* BSTGlobalEvent_EventSource_ctor_HUDExplosivesDataModel(Pool* pool, Part* part);
+extern Owner* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent;
+extern Owner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ExplosiveIndicatorResultEvent;
+Owner* BSTGlobalEvent_EventSource_ctor_ExplosiveIndicatorResultEvent(Pool* pool, Part* part);
 void BSTEventSource_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
 void BSTGlobalEvent_Notify_BSTValueRequestEvent_ExplosiveIndicatorResultEvent(Item* item)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_155)
-        BSTSingletonSDMBase_pinstanceS_155 = BSTGlobalEvent_EventSource_ctor_HUDExplosivesDataModel(&BSTSingletonSDMOpStaticBuffer_cBuffer_55, &BSTSingletonSDMBase_pinstanceS_8->part);
-    BSTEventSource_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_Notify(&BSTSingletonSDMBase_pinstanceS_155->part, item);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent)
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent = BSTGlobalEvent_EventSource_ctor_ExplosiveIndicatorResultEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ExplosiveIndicatorResultEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
+    BSTEventSource_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_Notify(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent->part, item);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_ExplosiveIndicatorResultEvent
 
@@ -7934,24 +7934,24 @@ struct Owner {
     Part part;
 };
 
-extern Owner* BSTSingletonSDMBase_pinstanceS_307;
-extern Owner* BSTSingletonSDMBase_pinstanceS_8;
-extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_182;
+extern Owner* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent;
+extern Owner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PipboyLightEvent;
 Owner* BSTGlobalEvent_EventSource_BSTValueRequestEvent_PipboyLightEvent_ctor(Pool* pool, Part* part);
 void BSTEventSource_BSTValueRequestEvent_PipboyLightEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
 void BSTGlobalEvent_Notify_BSTValueRequestEvent_PipboyLightEvent(Item* item)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_307)
-        BSTSingletonSDMBase_pinstanceS_307 = BSTGlobalEvent_EventSource_BSTValueRequestEvent_PipboyLightEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_182, &BSTSingletonSDMBase_pinstanceS_8->part);
-    BSTEventSource_BSTValueRequestEvent_PipboyLightEvent_Notify(&BSTSingletonSDMBase_pinstanceS_307->part, item);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent)
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent = BSTGlobalEvent_EventSource_BSTValueRequestEvent_PipboyLightEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PipboyLightEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
+    BSTEventSource_BSTValueRequestEvent_PipboyLightEvent_Notify(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent->part, item);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_PipboyLightEvent
 
 // @f4 0x141281960
 namespace ns_BSTGlobalEvent_RegisterSink_ExplosiveIndicatorResultEvent {
-// Looks up (once) the entry registered under the name held by BSTSingletonSDMBase_pinstanceS_8 and forwards the argument to its handler.
+// Looks up (once) the entry registered under the name held by BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer and forwards the argument to its handler.
 
 struct NameHolder
 {
@@ -7977,23 +7977,23 @@ struct EntryRegistry
 	RegisteredEntry* BSTGlobalEvent_EventSource_ExplosiveIndicatorResultEvent_ctor(void* const* a_name);  // find by name
 };
 
-extern EntryRegistry BSTSingletonSDMOpStaticBuffer_cBuffer_56;
-extern NameHolder* BSTSingletonSDMBase_pinstanceS_8;
-extern RegisteredEntry* BSTSingletonSDMBase_pinstanceS_156;  // cached entry
+extern EntryRegistry BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ExplosiveIndicatorResultEvent;
+extern NameHolder* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern RegisteredEntry* BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent;  // cached entry
 
 void BSTGlobalEvent_RegisterSink_ExplosiveIndicatorResultEvent(void* a_argument)
 {
-	RegisteredEntry* entry = BSTSingletonSDMBase_pinstanceS_156;
+	RegisteredEntry* entry = BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent;
 	if (!entry) {
-		entry = BSTSingletonSDMOpStaticBuffer_cBuffer_56.BSTGlobalEvent_EventSource_ExplosiveIndicatorResultEvent_ctor(&BSTSingletonSDMBase_pinstanceS_8->name);
-		BSTSingletonSDMBase_pinstanceS_156 = entry;
+		entry = BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ExplosiveIndicatorResultEvent.BSTGlobalEvent_EventSource_ExplosiveIndicatorResultEvent_ctor(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->name);
+		BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent = entry;
 	}
 	entry->handler.BSTEventSource_ExplosiveIndicatorResultEvent_RegisterSink(a_argument);
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_ExplosiveIndicatorResultEvent
 
 // @f4 0x141281a00
-namespace ns_RemoveAllEqual_HUDMenu {
+namespace ns_RemoveAllEqual_HUDModeType {
 class BSFixedString {
 public:
     ~BSFixedString();
@@ -8019,7 +8019,7 @@ typedef BSTArrayT<HUDModeType, BSTArrayHeapAllocator> ModeArray;
 struct Iter { HUDModeType* p; };
 
 // src: PC_PDB_2019 0x141281a00
-int RemoveAllEqual_HUDMenu(ModeArray& arArray, const HUDModeType& arValue, const ArrayEqualFunctor<HUDModeType>& arFunctor)
+int RemoveAllEqual_HUDModeType(ModeArray& arArray, const HUDModeType& arValue, const ArrayEqualFunctor<HUDModeType>& arFunctor)
 {
     const unsigned int oldSize = arArray.size;
     Iter it = { arArray.size == 0 ? nullptr : arArray.GetData() };
@@ -8056,7 +8056,7 @@ int RemoveAllEqual_HUDMenu(ModeArray& arArray, const HUDModeType& arValue, const
     }
     return (int)(oldSize - arArray.size);
 }
-}   // namespace ns_RemoveAllEqual_HUDMenu
+}   // namespace ns_RemoveAllEqual_HUDModeType
 
 // @f4 0x141281c30
 namespace ns_BSTArray_BSTEventSink_ExitPowerArmor_Event_BSTArrayHeapAllocator_ctor {
@@ -8129,32 +8129,32 @@ void* BSTArray_BSTEventSink_RequestHUDModesEvent_BSTArrayHeapAllocator_ctor(void
 }   // namespace ns_BSTArray_BSTEventSink_RequestHUDModesEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141281cb0
-namespace ns_BSTArray_ctor_HUDMenu {
+namespace ns_BSTArray_ctor_PipboyLightEvent {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
 }
 
-// BSTArray_ctor_HUDMenu: construct the array allocator and base, then return it.
-void* BSTArray_ctor_HUDMenu(void* array)
+// BSTArray_ctor_PipboyLightEvent: construct the array allocator and base, then return it.
+void* BSTArray_ctor_PipboyLightEvent(void* array)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ctor_HUDMenu
+}   // namespace ns_BSTArray_ctor_PipboyLightEvent
 
 // @f4 0x141281cd0
-namespace ns_BSTArray_ctor_HUDMenu_2 {
+namespace ns_BSTArray_ctor_HUDComponentBase {
 void BSTArrayBase_ctor(void*);
 
-void* BSTArray_ctor_HUDMenu_2(void* apArg1)
+void* BSTArray_ctor_HUDComponentBase(void* apArg1)
 {
     *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x108);
     return apArg1;
 }
-}   // namespace ns_BSTArray_ctor_HUDMenu_2
+}   // namespace ns_BSTArray_ctor_HUDComponentBase
 
 // @f4 0x141281f20
 namespace ns_BSTEventSource_ExitPowerArmor_Event_ctor {
@@ -8396,7 +8396,7 @@ LockedLists1412820E0::LockedLists1412820E0() : flag(false)
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PipboyLightEvent_ctor
 
 // @f4 0x141282170
-namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_ctor_BSTOptional_HUDDirectionalHitIndicatorDataArray {
+namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_ctor_HUDMenu {
 extern "C" {
     void BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_HUDDirectionalHitIndicatorDataModel(void* self);
 }
@@ -8408,7 +8408,7 @@ struct TargetObject {
     uint8_t flag_18;
 };
 
-void* BSTOptional_HUDDirectionalHitIndicatorDataArray_ctor_BSTOptional_HUDDirectionalHitIndicatorDataArray(TargetObject* self, TargetObject* param) {
+void* BSTOptional_HUDDirectionalHitIndicatorDataArray_ctor_HUDMenu(TargetObject* self, TargetObject* param) {
     self->flag_18 = 0;
     if (param->flag_18 != 0) {
         BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_HUDDirectionalHitIndicatorDataModel(self);
@@ -8416,12 +8416,12 @@ void* BSTOptional_HUDDirectionalHitIndicatorDataArray_ctor_BSTOptional_HUDDirect
     }
     return self;
 }
-}   // namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_ctor_BSTOptional_HUDDirectionalHitIndicatorDataArray
+}   // namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_ctor_HUDMenu
 
 // @f4 0x1412821a0
-namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_ctor_BSTOptional_HUDExplosiveIndicatorDataArray {
+namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_ctor_HUDMenu {
 extern "C" {
-    void BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_ctor_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator(void* self);
+    void BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_ctor_HUDExplosivesDataModel(void* self);
 }
 
 struct TargetObject {
@@ -8431,39 +8431,39 @@ struct TargetObject {
     uint8_t flag_18;
 };
 
-void* BSTOptional_HUDExplosiveIndicatorDataArray_ctor_BSTOptional_HUDExplosiveIndicatorDataArray(TargetObject* self, TargetObject* param) {
+void* BSTOptional_HUDExplosiveIndicatorDataArray_ctor_HUDMenu(TargetObject* self, TargetObject* param) {
     self->flag_18 = 0;
     if (param->flag_18 != 0) {
-        BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_ctor_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator(self);
+        BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_ctor_HUDExplosivesDataModel(self);
         self->flag_18 = 1;
     }
     return self;
 }
-}   // namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_ctor_BSTOptional_HUDExplosiveIndicatorDataArray
+}   // namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_ctor_HUDMenu
 
 // @f4 0x141282390
-namespace ns_BSTSmallArray_ctor_HUDMenu {
+namespace ns_BSTSmallArray_ctor_HUDComponentBase {
 void BSTArrayBase_ctor(void*);
 
-void* BSTSmallArray_ctor_HUDMenu(void* apArg1)
+void* BSTSmallArray_ctor_HUDComponentBase(void* apArg1)
 {
     *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x108);
     return apArg1;
 }
-}   // namespace ns_BSTSmallArray_ctor_HUDMenu
+}   // namespace ns_BSTSmallArray_ctor_HUDComponentBase
 
 // @f4 0x1412823c0
 namespace ns_BSTValueEventSink_CurrentRadiationSourceCount_ctor {
 extern "C" const unsigned char BSTValueEventSink_CurrentRadiationSourceCount_vftable[];
-extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_8;
-extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_232;
-extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_233;
-extern "C" unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_130[];
-extern "C" unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_131[];
+extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadiationSourceCount;
+extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount;
+extern "C" unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadiationSourceCount[];
+extern "C" unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CurrentRadiationSourceCount[];
 
 extern "C" unsigned __int64 BSTGlobalEvent_EventSource_CurrentRadiationSourceCount_ctor(void* buffer, void* killer);
-extern "C" unsigned __int64 BSTGlobalEvent_EventSource_ctor_HUDRadiationModel(void* buffer, void* killer);
+extern "C" unsigned __int64 BSTGlobalEvent_EventSource_ctor_CurrentRadiationSourceCount(void* buffer, void* killer);
 extern "C" void BSTEventSource_CurrentRadiationSourceCount_RegisterSink(void* eventSource, void* sink);
 extern "C" void BSTEventSource_BSTValueRequestEvent_CurrentRadiationSourceCount_Notify(void* eventSource, const void* event);
 
@@ -8497,18 +8497,18 @@ extern "C" RadiationSourceCountSink* RadiationSourceCountSinkConstructor(Radiati
     self->dataLockCount = 0;
     (void)self->dataLockPair;
 
-    unsigned __int64 radiationSource = BSTSingletonSDMBase_pinstanceS_233;
+    unsigned __int64 radiationSource = BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount;
     if (radiationSource == 0) {
-        radiationSource = BSTGlobalEvent_EventSource_CurrentRadiationSourceCount_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_131, (void*)(BSTSingletonSDMBase_pinstanceS_8 + 0x10));
-        BSTSingletonSDMBase_pinstanceS_233 = radiationSource;
+        radiationSource = BSTGlobalEvent_EventSource_CurrentRadiationSourceCount_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CurrentRadiationSourceCount, (void*)(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10));
+        BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount = radiationSource;
     }
     BSTEventSource_CurrentRadiationSourceCount_RegisterSink((void*)(radiationSource + 0x10), self);
 
-    unsigned __int64 requestSource = BSTSingletonSDMBase_pinstanceS_232;
+    unsigned __int64 requestSource = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadiationSourceCount;
     RadiationSourceCountSink* sinkSlot = self;
     if (requestSource == 0) {
-        requestSource = BSTGlobalEvent_EventSource_ctor_HUDRadiationModel(BSTSingletonSDMOpStaticBuffer_cBuffer_130, (void*)(BSTSingletonSDMBase_pinstanceS_8 + 0x10));
-        BSTSingletonSDMBase_pinstanceS_232 = requestSource;
+        requestSource = BSTGlobalEvent_EventSource_ctor_CurrentRadiationSourceCount(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadiationSourceCount, (void*)(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10));
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadiationSourceCount = requestSource;
     }
     BSTEventSource_BSTValueRequestEvent_CurrentRadiationSourceCount_Notify((void*)(requestSource + 0x10), &sinkSlot);
     return self;
@@ -8554,33 +8554,33 @@ public: // members
 };
 
 // the value event source and the value request source this sink registers with, created on first use
-extern char* BSTSingletonSDMBase_pinstanceS_150;
-extern char* BSTSingletonSDMBase_pinstanceS_149;
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_50[];
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_49[];
-extern char* BSTSingletonSDMBase_pinstanceS_8;
+extern char* BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent;
+extern char* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent;
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DirectionalHitIndicatorResultEvent[];
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent[];
+extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 char* BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor(void* storage, void* heap);
-char* BSTGlobalEvent_EventSource_ctor_HUDDirectionalHitIndicatorDataModel(void* storage, void* heap);
+char* BSTGlobalEvent_EventSource_ctor_DirectionalHitIndicatorResultEvent(void* storage, void* heap);
 // register the sink with the event source; queue the sink for the current value
 void BSTEventSource_DirectionalHitIndicatorResultEvent_RegisterSink(void* source, BSTValueEventSink_DirectionalHitIndicatorResultEvent* sink);
-void BSTEventSource_Notify_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(void* source, BSTValueEventSink_DirectionalHitIndicatorResultEvent** sink);
+void BSTEventSource_Notify_DirectionalHitIndicatorResultEvent(void* source, BSTValueEventSink_DirectionalHitIndicatorResultEvent** sink);
 
 // src: RTTI: constructor of BSTValueEventSink<DirectionalHitIndicatorResultEvent> (registers with the value event source)
 BSTValueEventSink_DirectionalHitIndicatorResultEvent::BSTValueEventSink_DirectionalHitIndicatorResultEvent()
 {
-    char* source = BSTSingletonSDMBase_pinstanceS_150;
+    char* source = BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent;
     if (!source) {
-        source = BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_50, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_150 = source;
+        source = BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DirectionalHitIndicatorResultEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent = source;
     }
     BSTEventSource_DirectionalHitIndicatorResultEvent_RegisterSink(source + 0x10, this);
     BSTValueEventSink_DirectionalHitIndicatorResultEvent* self = this;
-    char* requests = BSTSingletonSDMBase_pinstanceS_149;
+    char* requests = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent;
     if (!requests) {
-        requests = BSTGlobalEvent_EventSource_ctor_HUDDirectionalHitIndicatorDataModel(BSTSingletonSDMOpStaticBuffer_cBuffer_49, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_149 = requests;
+        requests = BSTGlobalEvent_EventSource_ctor_DirectionalHitIndicatorResultEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent = requests;
     }
-    BSTEventSource_Notify_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(requests + 0x10, &self);
+    BSTEventSource_Notify_DirectionalHitIndicatorResultEvent(requests + 0x10, &self);
 }
 }   // namespace ns_BSTValueEventSink_DirectionalHitIndicatorResultEvent_ctor
 
@@ -8623,13 +8623,13 @@ public: // members
 };
 
 // the value event source and the value request source this sink registers with, created on first use
-extern char* BSTSingletonSDMBase_pinstanceS_156;
-extern char* BSTSingletonSDMBase_pinstanceS_155;
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_56[];
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_55[];
-extern char* BSTSingletonSDMBase_pinstanceS_8;
+extern char* BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent;
+extern char* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent;
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ExplosiveIndicatorResultEvent[];
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ExplosiveIndicatorResultEvent[];
+extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 char* BSTGlobalEvent_EventSource_ExplosiveIndicatorResultEvent_ctor(void* storage, void* heap);
-char* BSTGlobalEvent_EventSource_ctor_HUDExplosivesDataModel(void* storage, void* heap);
+char* BSTGlobalEvent_EventSource_ctor_ExplosiveIndicatorResultEvent(void* storage, void* heap);
 // register the sink with the event source; queue the sink for the current value
 void BSTEventSource_ExplosiveIndicatorResultEvent_RegisterSink(void* source, BSTValueEventSink_ExplosiveIndicatorResultEvent* sink);
 void BSTEventSource_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_Notify(void* source, BSTValueEventSink_ExplosiveIndicatorResultEvent** sink);
@@ -8637,17 +8637,17 @@ void BSTEventSource_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_Notify(vo
 // src: RTTI: constructor of BSTValueEventSink<ExplosiveIndicatorResultEvent> (registers with the value event source)
 BSTValueEventSink_ExplosiveIndicatorResultEvent::BSTValueEventSink_ExplosiveIndicatorResultEvent()
 {
-    char* source = BSTSingletonSDMBase_pinstanceS_156;
+    char* source = BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent;
     if (!source) {
-        source = BSTGlobalEvent_EventSource_ExplosiveIndicatorResultEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_56, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_156 = source;
+        source = BSTGlobalEvent_EventSource_ExplosiveIndicatorResultEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ExplosiveIndicatorResultEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent = source;
     }
     BSTEventSource_ExplosiveIndicatorResultEvent_RegisterSink(source + 0x10, this);
     BSTValueEventSink_ExplosiveIndicatorResultEvent* self = this;
-    char* requests = BSTSingletonSDMBase_pinstanceS_155;
+    char* requests = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent;
     if (!requests) {
-        requests = BSTGlobalEvent_EventSource_ctor_HUDExplosivesDataModel(BSTSingletonSDMOpStaticBuffer_cBuffer_55, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_155 = requests;
+        requests = BSTGlobalEvent_EventSource_ctor_ExplosiveIndicatorResultEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ExplosiveIndicatorResultEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent = requests;
     }
     BSTEventSource_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_Notify(requests + 0x10, &self);
 }
@@ -8713,11 +8713,11 @@ struct GlobalEventSourceHolder {
     char source[1];
 };
 
-extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_238;
-extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_307;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_136[];
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_182[];
-extern char* BSTSingletonSDMBase_pinstanceS_8;
+extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent;
+extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PipboyLightEvent[];
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PipboyLightEvent[];
+extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 GlobalEventSourceHolder* BSTGlobalEvent_EventSource_PipboyLightEvent_ctor(void* buffer, void* manager);
 GlobalEventSourceHolder* BSTGlobalEvent_EventSource_BSTValueRequestEvent_PipboyLightEvent_ctor(void* buffer, void* manager);
@@ -8727,19 +8727,19 @@ void BSTEventSource_BSTValueRequestEvent_PipboyLightEvent_Notify(void* source, B
 template <>
 BSTValueEventSink<PipboyLightEvent>::BSTValueEventSink()
 {
-    GlobalEventSourceHolder* holder = BSTSingletonSDMBase_pinstanceS_238;
+    GlobalEventSourceHolder* holder = BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent;
     if (!holder) {
-        holder = BSTGlobalEvent_EventSource_PipboyLightEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_136, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_238 = holder;
+        holder = BSTGlobalEvent_EventSource_PipboyLightEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PipboyLightEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent = holder;
     }
     BSTEventSource_PipboyLightEvent_RegisterSink(holder->source, this);
 
     BSTValueRequestEvent<PipboyLightEvent> request;
     request.sink = this;
-    GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_307;
+    GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent;
     if (!requestHolder) {
-        requestHolder = BSTGlobalEvent_EventSource_BSTValueRequestEvent_PipboyLightEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_182, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_307 = requestHolder;
+        requestHolder = BSTGlobalEvent_EventSource_BSTValueRequestEvent_PipboyLightEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PipboyLightEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent = requestHolder;
     }
     BSTEventSource_BSTValueRequestEvent_PipboyLightEvent_Notify(requestHolder->source, &request);
 }
@@ -8753,7 +8753,7 @@ struct Menu;
 struct Registration;
 struct Argument;
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern UIPool BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 UI* UI_ctor(UIPool* pool);
 Menu* TMenuFactory_HUDMenu_g_pHUDMenuNameA_CreateMenu(Argument* argument);
@@ -8762,9 +8762,9 @@ void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argum
 // Registers the HUDMenu creator with the UI, creating the UI on first use.  src: STRING "HUDMenu"
 Registration* TMenuFactory_HUDMenu_g_pHUDMenuNameA_ctor(Registration* registration, Argument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "HUDMenu", TMenuFactory_HUDMenu_g_pHUDMenuNameA_CreateMenu, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "HUDMenu", TMenuFactory_HUDMenu_g_pHUDMenuNameA_CreateMenu, argument);
     return registration;
 }
 }   // namespace ns_TMenuFactory_HUDMenu_g_pHUDMenuNameA_ctor
@@ -8777,7 +8777,7 @@ struct Menu;
 struct Registration;
 struct Argument;
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern UIPool BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 UI* UI_ctor(UIPool* pool);
 Menu* TMenuFactory_PowerArmorHUDMenu_g_pPowerArmorHUDMenuNameA_CreateMenu(Argument* argument);
@@ -8786,15 +8786,15 @@ void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argum
 // Registers the PowerArmorHUDMenu creator with the UI, creating the UI on first use.  src: STRING "PowerArmorHUDMenu"
 Registration* TMenuFactory_PowerArmorHUDMenu_g_pPowerArmorHUDMenuNameA_ctor(Registration* registration, Argument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "PowerArmorHUDMenu", TMenuFactory_PowerArmorHUDMenu_g_pPowerArmorHUDMenuNameA_CreateMenu, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "PowerArmorHUDMenu", TMenuFactory_PowerArmorHUDMenu_g_pPowerArmorHUDMenuNameA_CreateMenu, argument);
     return registration;
 }
 }   // namespace ns_TMenuFactory_PowerArmorHUDMenu_g_pPowerArmorHUDMenuNameA_ctor
 
 // @f4 0x141282a30
-namespace ns_BSTValueEventSink_BSTEventValueData_ctor_HUDMenu {
+namespace ns_BSTValueEventSink_BSTEventValueData_ctor_DirectionalHitIndicatorResultEvent {
 extern "C" void BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_HUDDirectionalHitIndicatorDataModel(void* self, void* other);
 
 struct Obj {
@@ -8804,7 +8804,7 @@ struct Obj {
     uint8_t flag20;
 };
 
-extern "C" Obj* BSTValueEventSink_BSTEventValueData_ctor_HUDMenu(Obj* self, Obj* other)
+extern "C" Obj* BSTValueEventSink_BSTEventValueData_ctor_DirectionalHitIndicatorResultEvent(Obj* self, Obj* other)
 {
     self->flag18 = 0;
     if (other->flag18 != 0) {
@@ -8814,11 +8814,11 @@ extern "C" Obj* BSTValueEventSink_BSTEventValueData_ctor_HUDMenu(Obj* self, Obj*
     self->flag20 = other->flag20;
     return self;
 }
-}   // namespace ns_BSTValueEventSink_BSTEventValueData_ctor_HUDMenu
+}   // namespace ns_BSTValueEventSink_BSTEventValueData_ctor_DirectionalHitIndicatorResultEvent
 
 // @f4 0x141282a80
-namespace ns_BSTValueEventSink_BSTEventValueData_ctor_HUDMenu_2 {
-extern "C" void BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_ctor_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator(void* self, void* other);
+namespace ns_BSTValueEventSink_BSTEventValueData_ctor_ExplosiveIndicatorResultEvent {
+extern "C" void BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_ctor_HUDExplosivesDataModel(void* self, void* other);
 
 struct Obj {
     uint8_t unk00[0x18];
@@ -8827,17 +8827,17 @@ struct Obj {
     uint8_t flag20;
 };
 
-extern "C" Obj* BSTValueEventSink_BSTEventValueData_ctor_HUDMenu_2(Obj* self, Obj* other)
+extern "C" Obj* BSTValueEventSink_BSTEventValueData_ctor_ExplosiveIndicatorResultEvent(Obj* self, Obj* other)
 {
     self->flag18 = 0;
     if (other->flag18 != 0) {
-        BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_ctor_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator(self, other);
+        BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_ctor_HUDExplosivesDataModel(self, other);
         self->flag18 = 1;
     }
     self->flag20 = other->flag20;
     return self;
 }
-}   // namespace ns_BSTValueEventSink_BSTEventValueData_ctor_HUDMenu_2
+}   // namespace ns_BSTValueEventSink_BSTEventValueData_ctor_ExplosiveIndicatorResultEvent
 
 // @f4 0x141282b40
 namespace ns_PowerArmorHUDUtils_MainStatusHandler_ctor {
@@ -8953,7 +8953,7 @@ void BSTEventSinkRequestHUDModesEventPtrArray::BSTArray_BSTEventSink_RequestHUDM
 }   // namespace ns_BSTArray_BSTEventSink_RequestHUDModesEvent_BSTArrayHeapAllocator_dtor
 
 // @f4 0x141282c90
-namespace ns_BSTArray_dtor_HUDMenu {
+namespace ns_BSTArray_dtor_PipboyLightEvent {
 struct BSTEventSinkBSTValueRequestEventPipboyLightEvent;  // BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -8962,11 +8962,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBSTValueRequestEventPipboyLightEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_HUDMenu();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_PipboyLightEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBSTValueRequestEventPipboyLightEventPtrArray::BSTArray_dtor_HUDMenu()
+void BSTEventSinkBSTValueRequestEventPipboyLightEventPtrArray::BSTArray_dtor_PipboyLightEvent()
 {
     if (data) {
         Deallocate();
@@ -8975,10 +8975,10 @@ void BSTEventSinkBSTValueRequestEventPipboyLightEventPtrArray::BSTArray_dtor_HUD
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_HUDMenu
+}   // namespace ns_BSTArray_dtor_PipboyLightEvent
 
 // @f4 0x141282cd0
-namespace ns_BSTArray_dtor_HUDMenu_2 {
+namespace ns_BSTArray_dtor_HUDComponentBase {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
 void BSTArrayBase_dtor(void* base);
 
@@ -8998,7 +8998,7 @@ struct PtrArray {
     Object** Data() { return IsInline() ? (Object**)&data : data; }
 };
 
-void BSTArray_dtor_HUDMenu_2(PtrArray* self)
+void BSTArray_dtor_HUDComponentBase(PtrArray* self)
 {
     if (self->Data()) {
         uint32_t count = self->size;
@@ -9017,7 +9017,7 @@ void BSTArray_dtor_HUDMenu_2(PtrArray* self)
     }
     BSTArrayBase_dtor(&self->size);
 }
-}   // namespace ns_BSTArray_dtor_HUDMenu_2
+}   // namespace ns_BSTArray_dtor_HUDComponentBase
 
 // @f4 0x141282f60
 namespace ns_BSTEventSource_ExitPowerArmor_Event_dtor {
@@ -9276,7 +9276,7 @@ struct BSTValueEventSink_CurrentRadiationSourceCount {
 extern const void* const BSTValueEventSink_CurrentRadiationSourceCount_vftable[];
 extern const void* const BSTEventSink_CurrentRadiationSourceCount_vftable[];
 // the value event source this sink registers with (null once it is gone); its BSTEventSource lives at +0x10
-extern char* BSTSingletonSDMBase_pinstanceS_233;
+extern char* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount;
 // BSTEventSource<CurrentRadiationSourceCount>::UnregisterSink
 void BSTEventSource_CurrentRadiationSourceCount_UnregisterSink(void* source, void* sink);
 
@@ -9284,8 +9284,8 @@ void BSTEventSource_CurrentRadiationSourceCount_UnregisterSink(void* source, voi
 void DestroyBSTValueEventSink_CurrentRadiationSourceCount(BSTValueEventSink_CurrentRadiationSourceCount* sink)
 {
     sink->vtable = BSTValueEventSink_CurrentRadiationSourceCount_vftable;
-    if (BSTSingletonSDMBase_pinstanceS_233) {
-        BSTEventSource_CurrentRadiationSourceCount_UnregisterSink(BSTSingletonSDMBase_pinstanceS_233 + 0x10, sink);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount) {
+        BSTEventSource_CurrentRadiationSourceCount_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount + 0x10, sink);
     }
     bool& has = sink->hasValue;
     if (has) {
@@ -9308,7 +9308,7 @@ struct BSTValueEventSink_PipboyLightEvent {
 extern const void* const BSTValueEventSink_PipboyLightEvent_vftable[];
 extern const void* const BSTEventSink_PipboyLightEvent_vftable[];
 // the value event source this sink registers with (null once it is gone); its BSTEventSource lives at +0x10
-extern char* BSTSingletonSDMBase_pinstanceS_238;
+extern char* BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent;
 // BSTEventSource<PipboyLightEvent>::UnregisterSink
 void BSTEventSource_PipboyLightEvent_UnregisterSink(void* source, void* sink);
 
@@ -9316,8 +9316,8 @@ void BSTEventSource_PipboyLightEvent_UnregisterSink(void* source, void* sink);
 void DestroyBSTValueEventSink_PipboyLightEvent(BSTValueEventSink_PipboyLightEvent* sink)
 {
     sink->vtable = BSTValueEventSink_PipboyLightEvent_vftable;
-    if (BSTSingletonSDMBase_pinstanceS_238) {
-        BSTEventSource_PipboyLightEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_238 + 0x10, sink);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent) {
+        BSTEventSource_PipboyLightEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent + 0x10, sink);
     }
     bool& has = sink->hasValue;
     if (has) {
@@ -9332,9 +9332,9 @@ namespace ns_BSTGlobalEvent_EventSource_PowerArmorLightData_dtor {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 // The event source's singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_306;
+extern void* BSTSingletonSDMBase_pinstanceS_PowerArmorLightData;
 
-struct EventSource1412834f0 {
+struct LocalEventSource {
     const void* const* vftable;  // 00
     char pad08[8];
     char source[0x50];           // 10
@@ -9345,11 +9345,11 @@ struct EventSource1412834f0 {
 void BSTEventSource_PowerArmorLightData_dtor(void* source);
 
 // BSTGlobalEvent::EventSource<...> destructor: destroy the source, become a KillSDMEvent sink, clear the singleton.
-void EventSource1412834f0::BSTGlobalEvent_EventSource_PowerArmorLightData_dtor()
+void LocalEventSource::BSTGlobalEvent_EventSource_PowerArmorLightData_dtor()
 {
     BSTEventSource_PowerArmorLightData_dtor(source);
     vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_306 = NULL;
+    BSTSingletonSDMBase_pinstanceS_PowerArmorLightData = NULL;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PowerArmorLightData_dtor
 
@@ -9372,13 +9372,13 @@ extern "C" char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern "C" void BSTEventSource_RequestHUDModesEvent_dtor(void* arrays);
 
 // The singleton instance pointer maintained by this listener.
-extern "C" void* BSTSingletonSDMBase_pinstanceS_305;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent;
 
 void KillSDMEventListener_DestroyInstance(KillSDMEventListener* listener)
 {
     BSTEventSource_RequestHUDModesEvent_dtor(&listener->unk10);
     listener->vfptr = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_305 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent = nullptr;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_RequestHUDModesEvent_dtor
 
@@ -9387,9 +9387,9 @@ namespace ns_BSTGlobalEvent_EventSource_BSTValueRequestEvent_PipboyLightEvent_dt
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 // The event source's singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_307;
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent;
 
-struct EventSource141283550 {
+struct LocalEventSource {
     const void* const* vftable;  // 00
     char pad08[8];
     char source[0x50];           // 10
@@ -9400,16 +9400,16 @@ struct EventSource141283550 {
 void BSTEventSource_BSTValueRequestEvent_PipboyLightEvent_dtor(void* source);
 
 // BSTGlobalEvent::EventSource<...> destructor: destroy the source, become a KillSDMEvent sink, clear the singleton.
-void EventSource141283550::BSTGlobalEvent_EventSource_BSTValueRequestEvent_PipboyLightEvent_dtor()
+void LocalEventSource::BSTGlobalEvent_EventSource_BSTValueRequestEvent_PipboyLightEvent_dtor()
 {
     BSTEventSource_BSTValueRequestEvent_PipboyLightEvent_dtor(source);
     vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_307 = NULL;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent = NULL;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_BSTValueRequestEvent_PipboyLightEvent_dtor
 
 // @f4 0x1412835b0
-namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDMenu {
+namespace ns_BSTValueEventSink_BSTEventValueData_dtor_DirectionalHitIndicatorResultEvent {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -9435,26 +9435,26 @@ struct OptionalArray
     HeapArray value;
     bool hasValue;
 
-    void BSTValueEventSink_BSTEventValueData_dtor_HUDMenu();
+    void BSTValueEventSink_BSTEventValueData_dtor_DirectionalHitIndicatorResultEvent();
 };
 
-void OptionalArray::BSTValueEventSink_BSTEventValueData_dtor_HUDMenu()
+void OptionalArray::BSTValueEventSink_BSTEventValueData_dtor_DirectionalHitIndicatorResultEvent()
 {
     if (hasValue) {
         value.Destroy();
         hasValue = false;
     }
 }
-}   // namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDMenu
+}   // namespace ns_BSTValueEventSink_BSTEventValueData_dtor_DirectionalHitIndicatorResultEvent
 
 // @f4 0x1412835f0
-namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDMenu_2 {
+namespace ns_BSTValueEventSink_BSTEventValueData_dtor_ExplosiveIndicatorResultEvent {
 void BSTArrayHeapAllocator_Deallocate();
 void BSTArrayBase_dtor(char*);
 void BSTArrayHeapAllocator_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTValueEventSink_BSTEventValueData_dtor_HUDMenu_2(char* arg0)
+void BSTValueEventSink_BSTEventValueData_dtor_ExplosiveIndicatorResultEvent(char* arg0)
 {
     uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x18));
     if (value1 != 0) {
@@ -9468,7 +9468,7 @@ void BSTValueEventSink_BSTEventValueData_dtor_HUDMenu_2(char* arg0)
         *reinterpret_cast<uint8_t*>((arg0 + 0x18)) = 0;
     }
 }
-}   // namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDMenu_2
+}   // namespace ns_BSTValueEventSink_BSTEventValueData_dtor_ExplosiveIndicatorResultEvent
 
 // @f4 0x141283640
 namespace ns_DirectionalHitIndicators_dtor {
@@ -9489,13 +9489,13 @@ struct Object
 	Member110 k110;
 };
 void BSTValueEventSink_DirectionalHitIndicatorResultEvent_dtor(void* apThis);
-void BSTArray_dtor_HUDFlashObjects(void* apThis);
+void BSTArray_dtor_FlashDirectionalHitIndicators(void* apThis);
 void HUDComponentBase_dtor(Object* apThis);
 
 void DirectionalHitIndicators_dtor(Object* apThis)
 {
 	BSTValueEventSink_DirectionalHitIndicatorResultEvent_dtor(&apThis->k110);
-	BSTArray_dtor_HUDFlashObjects(&apThis->kf8);
+	BSTArray_dtor_FlashDirectionalHitIndicators(&apThis->kf8);
 	HUDComponentBase_dtor(apThis);
 }
 }   // namespace ns_DirectionalHitIndicators_dtor
@@ -9519,13 +9519,13 @@ struct Object
 	Member110 k110;
 };
 void BSTValueEventSink_ExplosiveIndicatorResultEvent_dtor(void* apThis);
-void BSTArray_dtor_HUDFlashObjects_2(void* apThis);
+void BSTArray_dtor_FlashExplosiveIndicators(void* apThis);
 void HUDComponentBase_dtor(Object* apThis);
 
 void ExplosiveIndicators_dtor(Object* apThis)
 {
 	BSTValueEventSink_ExplosiveIndicatorResultEvent_dtor(&apThis->k110);
-	BSTArray_dtor_HUDFlashObjects_2(&apThis->kf8);
+	BSTArray_dtor_FlashExplosiveIndicators(&apThis->kf8);
 	HUDComponentBase_dtor(apThis);
 }
 }   // namespace ns_ExplosiveIndicators_dtor
@@ -9533,7 +9533,7 @@ void ExplosiveIndicators_dtor(Object* apThis)
 // @f4 0x1412836a0
 namespace ns_HUDFlashLightWidget_dtor {
 // Destructor of a record holding a value event sink for PipboyLightEvent (+0xf8) after another part (+0, destroyed by
-// HUDComponentBase_dtor). The sink unregisters from the global PipboyLightEvent source (BSTSingletonSDMBase_pinstanceS_238, sink list at +0x10,
+// HUDComponentBase_dtor). The sink unregisters from the global PipboyLightEvent source (BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent, sink list at +0x10,
 // BSTEventSource_PipboyLightEvent_UnregisterSink) and drops its stored value. Record name unknown.
 // src: RTTI (BSTEventSink<PipboyLightEvent>, BSTValueEventSink<PipboyLightEvent>)
 
@@ -9550,7 +9550,7 @@ struct EventSource
     char sinks[8];   // 10
 };
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_238;   // the PipboyLightEvent source
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent;   // the PipboyLightEvent source
 void BSTEventSource_PipboyLightEvent_UnregisterSink(void* sinks, void* sink) throw();   // removes a sink
 
 // src: RTTI (BSTEventSink<T>)
@@ -9583,7 +9583,7 @@ class BSTValueEventSink : public BSTEventSink<T>
 public:
     virtual ~BSTValueEventSink()
     {
-        EventSource* source = BSTSingletonSDMBase_pinstanceS_238;
+        EventSource* source = BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent;
         if (source)
             BSTEventSource_PipboyLightEvent_UnregisterSink(source->sinks, this);
     }
@@ -9600,15 +9600,15 @@ struct FirstPart
     char unk00[0xf8];
 };
 
-struct Record1412836a0
+struct LocalRecord
 {
-    ~Record1412836a0();
+    ~LocalRecord();
 
     FirstPart first;                        // 00
     BSTValueEventSink<PipboyLightEvent> lightSink;   // f8
 };
 
-Record1412836a0::~Record1412836a0()
+LocalRecord::~LocalRecord()
 {
 }
 }   // namespace ns_HUDFlashLightWidget_dtor
@@ -9665,7 +9665,7 @@ void PowerArmorHUDUtils_MainStatusHandler_dtor(void** apThis)
 
 // @f4 0x1412837d0
 namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_operator_assign {
-extern "C" void BSTArray_CopyTo_HUDDirectionalHitIndicatorDataModel(void* self, void* other);
+extern "C" void BSTArray_CopyTo_HUDDirectionalHitIndicatorData(void* self, void* other);
 extern "C" void BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_HUDDirectionalHitIndicatorDataModel(void* self, void* other);
 extern "C" void BSTArrayBase_dtor(void* self);
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);
@@ -9687,7 +9687,7 @@ extern "C" BSTOptional_HUDDirectionalHitIndicatorDataArray_operator_assign_Struc
     }
     if (other->unk18 != 0) {
         if (self->unk18 != 0) {
-            BSTArray_CopyTo_HUDDirectionalHitIndicatorDataModel(other, self);
+            BSTArray_CopyTo_HUDDirectionalHitIndicatorData(other, self);
             return self;
         }
         BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_HUDDirectionalHitIndicatorDataModel(self, other);
@@ -9709,8 +9709,8 @@ extern "C" BSTOptional_HUDDirectionalHitIndicatorDataArray_operator_assign_Struc
 
 // @f4 0x141283850
 namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_operator_assign {
-extern "C" void BSTArray_CopyTo_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator(void* self, void* other);
-extern "C" void BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_ctor_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator(void* self, void* other);
+extern "C" void BSTArray_CopyTo_HUDExplosiveIndicatorData(void* self, void* other);
+extern "C" void BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_ctor_HUDExplosivesDataModel(void* self, void* other);
 extern "C" void BSTArrayBase_dtor(void* self);
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);
 extern "C" void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* self);
@@ -9731,10 +9731,10 @@ extern "C" BSTOptional_HUDDirectionalHitIndicatorDataArray_operator_assign_Struc
     }
     if (other->unk18 != 0) {
         if (self->unk18 != 0) {
-            BSTArray_CopyTo_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator(other, self);
+            BSTArray_CopyTo_HUDExplosiveIndicatorData(other, self);
             return self;
         }
-        BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_ctor_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator(self, other);
+        BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_ctor_HUDExplosivesDataModel(self, other);
         self->unk18 = 1;
         return self;
     }
@@ -9752,23 +9752,23 @@ extern "C" BSTOptional_HUDDirectionalHitIndicatorDataArray_operator_assign_Struc
 }   // namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_operator_assign
 
 // @f4 0x1412838d0
-namespace ns_std_unique_ptr_operator_assign_unique_ptr_HUDComponentBase_default_delete_HUDComponentBase {
-struct _1412838d0_Base {
+namespace ns_std_unique_ptr_operator_assign_HUDComponentBase {
+struct Base {
     virtual void* ScalarDtor(uint32_t flags) = 0;
 };
 
-struct _1412838d0_Ptr {
-    _1412838d0_Base* p;
+struct Ptr {
+    Base* p;
 
     // src: reasoned name
-    _1412838d0_Ptr* __fastcall MoveAssign(_1412838d0_Ptr* rhs);
+    Ptr* __fastcall MoveAssign(Ptr* rhs);
 };
 
-_1412838d0_Ptr* __fastcall _1412838d0_Ptr::MoveAssign(_1412838d0_Ptr* rhs) {
+Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
     if (this != rhs) {
-        _1412838d0_Base* np = rhs->p;
+        Base* np = rhs->p;
         rhs->p = 0;
-        _1412838d0_Base* cur = p;
+        Base* cur = p;
         if (np != cur) {
             if (cur) {
                 cur->ScalarDtor(1);
@@ -9778,7 +9778,7 @@ _1412838d0_Ptr* __fastcall _1412838d0_Ptr::MoveAssign(_1412838d0_Ptr* rhs) {
     }
     return this;
 }
-}   // namespace ns_std_unique_ptr_operator_assign_unique_ptr_HUDComponentBase_default_delete_HUDComponentBase
+}   // namespace ns_std_unique_ptr_operator_assign_HUDComponentBase
 
 // @f4 0x141283cf0
 namespace ns_BSTEventSink_CurrentRadiationSourceCount_scalar_deleting_dtor {
@@ -10057,7 +10057,7 @@ void* BSTEventSink<PipboyLightEvent>::BSTEventSink_PipboyLightEvent_scalar_delet
 // @f4 0x141283f70
 namespace ns_BSTValueEventSink_CurrentRadiationSourceCount_scalar_deleting_dtor {
 extern const void* const BSTValueEventSink_CurrentRadiationSourceCount_vftable[];
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_233;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount;
 void BSTEventSource_CurrentRadiationSourceCount_UnregisterSink(void* source, void* sink);
 extern const void* const BSTEventSink_CurrentRadiationSourceCount_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -10068,8 +10068,8 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 // src: RTTI BSTValueEventSinkOfCurrentRadiationSourceCount; REASONED; destroys the object and conditionally releases its storage.
 void* DeleteBSTValueEventSinkOfCurrentRadiationSourceCount(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTValueEventSink_CurrentRadiationSourceCount_vftable;
-    if (BSTSingletonSDMBase_pinstanceS_233) {
-        BSTEventSource_CurrentRadiationSourceCount_UnregisterSink(BSTSingletonSDMBase_pinstanceS_233 + 0x10, object);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount) {
+        BSTEventSource_CurrentRadiationSourceCount_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount + 0x10, object);
     }
     auto active = static_cast<unsigned char*>(object) + 12;
     if (*active) {
@@ -10087,14 +10087,14 @@ void* DeleteBSTValueEventSinkOfCurrentRadiationSourceCount(void* object, uint32_
 }   // namespace ns_BSTValueEventSink_CurrentRadiationSourceCount_scalar_deleting_dtor
 
 // @f4 0x141284000
-namespace ns_BSTValueEventSink_scalar_deleting_dtor_HUDMenu {
+namespace ns_BSTValueEventSink_scalar_deleting_dtor_DirectionalHitIndicatorResultEvent {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTValueEventSink_DirectionalHitIndicatorResultEvent_dtor(void*, int);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTValueEventSink_scalar_deleting_dtor_HUDMenu(void* apArg1, int apArg2)
+void* BSTValueEventSink_scalar_deleting_dtor_DirectionalHitIndicatorResultEvent(void* apArg1, int apArg2)
 {
     BSTValueEventSink_DirectionalHitIndicatorResultEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -10107,7 +10107,7 @@ void* BSTValueEventSink_scalar_deleting_dtor_HUDMenu(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSTValueEventSink_scalar_deleting_dtor_HUDMenu
+}   // namespace ns_BSTValueEventSink_scalar_deleting_dtor_DirectionalHitIndicatorResultEvent
 
 // @f4 0x141284060
 namespace ns_BSTValueEventSink_ExplosiveIndicatorResultEvent_scalar_deleting_dtor {
@@ -10135,7 +10135,7 @@ void* BSTValueEventSink_ExplosiveIndicatorResultEvent_scalar_deleting_dtor(void*
 // @f4 0x1412840c0
 namespace ns_BSTValueEventSink_PipboyLightEvent_scalar_deleting_dtor {
 extern const void* const BSTValueEventSink_PipboyLightEvent_vftable[];
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_238;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent;
 void BSTEventSource_PipboyLightEvent_UnregisterSink(void* source, void* sink);
 extern const void* const BSTEventSink_PipboyLightEvent_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -10146,8 +10146,8 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 // src: RTTI BSTValueEventSinkOfPipboyLightEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBSTValueEventSinkOfPipboyLightEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTValueEventSink_PipboyLightEvent_vftable;
-    if (BSTSingletonSDMBase_pinstanceS_238) {
-        BSTEventSource_PipboyLightEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_238 + 0x10, object);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent) {
+        BSTEventSource_PipboyLightEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent + 0x10, object);
     }
     auto active = static_cast<unsigned char*>(object) + 9;
     if (*active) {
@@ -10176,25 +10176,25 @@ void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // The event source's singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_306;
+extern void* BSTSingletonSDMBase_pinstanceS_PowerArmorLightData;
 
-struct EventSource141284150 {
+struct LocalEventSource {
     const void* const* vftable;  // 00
     char pad08[8];
     char source[0x50];           // 10 (BSTEventSource)
 
-    EventSource141284150* BSTGlobalEvent_EventSource_PowerArmorLightData_scalar_deleting_dtor(uint32_t flags);
+    LocalEventSource* BSTGlobalEvent_EventSource_PowerArmorLightData_scalar_deleting_dtor(uint32_t flags);
 };
 // BSTEventSource destructor.
 void BSTEventSource_PowerArmorLightData_dtor(void* source);
 
 // src: RTTI - BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExperienceMeterDisplayEvent> >, virtual function
 // slot 0: scalar deleting destructor; clears the singleton.
-EventSource141284150* EventSource141284150::BSTGlobalEvent_EventSource_PowerArmorLightData_scalar_deleting_dtor(uint32_t flags)
+LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_PowerArmorLightData_scalar_deleting_dtor(uint32_t flags)
 {
     BSTEventSource_PowerArmorLightData_dtor(source);
     vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_306 = NULL;
+    BSTSingletonSDMBase_pinstanceS_PowerArmorLightData = NULL;
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -10209,7 +10209,7 @@ EventSource141284150* EventSource141284150::BSTGlobalEvent_EventSource_PowerArmo
 
 // @f4 0x1412841c0
 namespace ns_BSTGlobalEvent_EventSource_RequestHUDModesEvent_scalar_deleting_dtor {
-extern void* BSTSingletonSDMBase_pinstanceS_305;
+extern void* BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_RequestHUDModesEvent_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -10221,7 +10221,7 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 void* DeleteEventSourceOfRequestHUDModesEvent(void* object, uint32_t flags) {
     BSTEventSource_RequestHUDModesEvent_dtor(static_cast<unsigned char*>(object) + 0x10);
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_305 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -10233,8 +10233,8 @@ void* DeleteEventSourceOfRequestHUDModesEvent(void* object, uint32_t flags) {
 }   // namespace ns_BSTGlobalEvent_EventSource_RequestHUDModesEvent_scalar_deleting_dtor
 
 // @f4 0x141284230
-namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDMenu {
-extern void* BSTSingletonSDMBase_pinstanceS_307;
+namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_PipboyLightEvent {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BSTValueRequestEvent_PipboyLightEvent_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -10246,7 +10246,7 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventPipboyLightEvent(void* object, uint32_t flags) {
     BSTEventSource_BSTValueRequestEvent_PipboyLightEvent_dtor(static_cast<unsigned char*>(object) + 0x10);
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_307 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -10255,10 +10255,10 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventPipboyLightEvent(void* 
     }
     return object;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDMenu
+}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_PipboyLightEvent
 
 // @f4 0x1412842a0
-namespace ns_std_unique_ptr_scalar_deleting_dtor_HUDMenu {
+namespace ns_std_unique_ptr_scalar_deleting_dtor_HUDComponentBase {
 struct OwnedObject
 {
     virtual ~OwnedObject();
@@ -10275,7 +10275,7 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-ObjectOwner* std_unique_ptr_scalar_deleting_dtor_HUDMenu(ObjectOwner* owner, uint32_t deletionFlags)
+ObjectOwner* std_unique_ptr_scalar_deleting_dtor_HUDComponentBase(ObjectOwner* owner, uint32_t deletionFlags)
 {
     delete owner->object;
     if (deletionFlags & 1)
@@ -10286,7 +10286,7 @@ ObjectOwner* std_unique_ptr_scalar_deleting_dtor_HUDMenu(ObjectOwner* owner, uin
     }
     return owner;
 }
-}   // namespace ns_std_unique_ptr_scalar_deleting_dtor_HUDMenu
+}   // namespace ns_std_unique_ptr_scalar_deleting_dtor_HUDComponentBase
 
 // @f4 0x141284310
 namespace ns_DirectionalHitIndicators_scalar_deleting_dtor {
@@ -10311,13 +10311,13 @@ struct Object
 	Member110 k110;
 };
 void BSTValueEventSink_DirectionalHitIndicatorResultEvent_dtor(void* apThis);
-void BSTArray_dtor_HUDFlashObjects(void* apThis);
+void BSTArray_dtor_FlashDirectionalHitIndicators(void* apThis);
 void HUDComponentBase_dtor(Object* apThis);
 
 Object* DirectionalHitIndicators_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
 {
 	BSTValueEventSink_DirectionalHitIndicatorResultEvent_dtor(&apThis->k110);
-	BSTArray_dtor_HUDFlashObjects(&apThis->kf8);
+	BSTArray_dtor_FlashDirectionalHitIndicators(&apThis->kf8);
 	HUDComponentBase_dtor(apThis);
 	if (auiFlags & 1)
 	{
@@ -10351,8 +10351,8 @@ inline MemoryManager& MemoryManager::GetSingleton()
 
 struct IndicatorList
 {
-	~IndicatorList() { BSTArray_dtor_HUDFlashObjects_2(); }
-	void BSTArray_dtor_HUDFlashObjects_2() throw();
+	~IndicatorList() { BSTArray_dtor_FlashExplosiveIndicators(); }
+	void BSTArray_dtor_FlashExplosiveIndicators() throw();
 
 	uint8_t storage[0x18];
 };
@@ -10736,7 +10736,7 @@ uint32_t BSTEventSinkRequestHUDModesEventPtrArray::Add(BSTEventSinkRequestHUDMod
 }   // namespace ns_BSTArray_BSTEventSink_RequestHUDModesEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x141284850
-namespace ns_BSTArray_Add_BSTEventSink_BSTValueRequestEvent_PipboyLightEvent {
+namespace ns_BSTArray_Add_PipboyLightEvent {
 struct BSTEventSinkBSTValueRequestEventPipboyLightEvent;  // BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>*, BSTArrayHeapAllocator>
@@ -10754,10 +10754,10 @@ uint32_t BSTEventSinkBSTValueRequestEventPipboyLightEventPtrArray::Add(BSTEventS
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_BSTValueRequestEvent_PipboyLightEvent
+}   // namespace ns_BSTArray_Add_PipboyLightEvent
 
 // @f4 0x1412848b0
-namespace ns_BSTArray_Add_unique_ptr_HUDComponentBase_default_delete_HUDComponentBase {
+namespace ns_BSTArray_Add_HUDComponentBase {
 // BSTSmallArrayHeapAllocator<256> storage: capacity/flag word, then either the
 // inline element buffer or the heap block, then the shared array base.  // src: PDB 1.10.155
 struct HudComponentArray {
@@ -10787,7 +10787,7 @@ struct HudComponentArrayFunctor {
 };
 
 // BSTArray<std::unique_ptr<HUDComponentBase>, BSTSmallArrayHeapAllocator<256>>::Add  // src: PDB 1.10.155
-uint32_t BSTArray_Add_unique_ptr_HUDComponentBase_default_delete_HUDComponentBase(HudComponentArray* array, HudComponentPtr* value)
+uint32_t BSTArray_Add_HUDComponentBase(HudComponentArray* array, HudComponentPtr* value)
 {
     uint32_t core = array->Core;
     HudComponentArrayFunctor functor(array);
@@ -10809,13 +10809,13 @@ uint32_t BSTArray_Add_unique_ptr_HUDComponentBase_default_delete_HUDComponentBas
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_unique_ptr_HUDComponentBase_default_delete_HUDComponentBase
+}   // namespace ns_BSTArray_Add_HUDComponentBase
 
 // @f4 0x141284930
 namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_Add_HUDMenu {
 extern "C" void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern "C" void* BSTArrayBase_IAllocatorFunctor_vftable;
-extern "C" void BSFixedString_ctor_BSFixedString(void* dst, void* src);
+extern "C" void BSFixedString_ctor_2(void* dst, void* src);
 
 struct Cls {
     void* data;
@@ -10835,7 +10835,7 @@ extern "C" uint32_t BSTArray_HUDModeType_BSTArrayHeapAllocator_Add(Cls* self, vo
     if (index != 0xFFFFFFFFU) {
         void* slot = reinterpret_cast<uint8_t*>(self->data) + static_cast<uint64_t>(index) * 8;
         if (slot != nullptr) {
-            BSFixedString_ctor_BSFixedString(slot, item);
+            BSFixedString_ctor_2(slot, item);
         }
     }
     return index;
@@ -10843,7 +10843,7 @@ extern "C" uint32_t BSTArray_HUDModeType_BSTArrayHeapAllocator_Add(Cls* self, vo
 }   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_Add_HUDMenu
 
 // @f4 0x1412849b0
-namespace ns_BSTArray_AddUninitialized_HUDMenu {
+namespace ns_BSTArray_AddUninitialized_ExitPowerArmor {
 struct BSTEventSinkExitPowerArmor_Event;  // BSTEventSink<ExitPowerArmor::Event>
 
 // BSTArray<BSTEventSink<ExitPowerArmor::Event>*, BSTArrayHeapAllocator>
@@ -10858,10 +10858,10 @@ uint32_t BSTEventSinkExitPowerArmor_EventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkExitPowerArmor_Event*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDMenu
+}   // namespace ns_BSTArray_AddUninitialized_ExitPowerArmor
 
 // @f4 0x1412849f0
-namespace ns_BSTArray_AddUninitialized_HUDMenu_2 {
+namespace ns_BSTArray_AddUninitialized_PreloadPowerArmor {
 struct BSTEventSinkPreloadPowerArmor_Event;  // BSTEventSink<PreloadPowerArmor::Event>
 
 // BSTArray<BSTEventSink<PreloadPowerArmor::Event>*, BSTArrayHeapAllocator>
@@ -10876,10 +10876,10 @@ uint32_t BSTEventSinkPreloadPowerArmor_EventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkPreloadPowerArmor_Event*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDMenu_2
+}   // namespace ns_BSTArray_AddUninitialized_PreloadPowerArmor
 
 // @f4 0x141284a30
-namespace ns_BSTArray_AddUninitialized_HUDMenu_3 {
+namespace ns_BSTArray_AddUninitialized_PowerArmorLightData {
 struct BSTEventSinkPowerArmorLightData;  // BSTEventSink<PowerArmorLightData>
 
 // BSTArray<BSTEventSink<PowerArmorLightData>*, BSTArrayHeapAllocator>
@@ -10894,10 +10894,10 @@ uint32_t BSTEventSinkPowerArmorLightDataPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkPowerArmorLightData*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDMenu_3
+}   // namespace ns_BSTArray_AddUninitialized_PowerArmorLightData
 
 // @f4 0x141284a70
-namespace ns_BSTArray_AddUninitialized_HUDMenu_4 {
+namespace ns_BSTArray_AddUninitialized_RequestHUDModesEvent {
 struct BSTEventSinkRequestHUDModesEvent;  // BSTEventSink<RequestHUDModesEvent>
 
 // BSTArray<BSTEventSink<RequestHUDModesEvent>*, BSTArrayHeapAllocator>
@@ -10912,10 +10912,10 @@ uint32_t BSTEventSinkRequestHUDModesEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkRequestHUDModesEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDMenu_4
+}   // namespace ns_BSTArray_AddUninitialized_RequestHUDModesEvent
 
 // @f4 0x141284ab0
-namespace ns_BSTArray_AddUninitialized_HUDMenu_5 {
+namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_PipboyLightEvent {
 struct BSTEventSinkBSTValueRequestEventPipboyLightEvent;  // BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>*, BSTArrayHeapAllocator>
@@ -10930,10 +10930,10 @@ uint32_t BSTEventSinkBSTValueRequestEventPipboyLightEventPtrArray::AddUninitiali
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSTValueRequestEventPipboyLightEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDMenu_5
+}   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_PipboyLightEvent
 
 // @f4 0x141284af0
-namespace ns_BSTArray_AddUninitialized_HUDMenu_6 {
+namespace ns_BSTArray_AddUninitialized_HUDComponentBase {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
 template <uint32_t N>
@@ -10947,17 +10947,17 @@ public:
 // src: modding community (BSTSmallArray layout)
 class Array : public BSTSmallArrayHeapAllocator<0x100>, public BSTArrayBase {
 public:
-    uint32_t BSTArray_AddUninitialized_HUDMenu();
+    uint32_t BSTArray_AddUninitialized_HUDComponentBase();
 };
 
 // Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized_HUDMenu()
+uint32_t Array::BSTArray_AddUninitialized_HUDComponentBase()
 {
     uint32_t oldCapacity = capacity & 0x7fffffff;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x100> > functor(this);
     return AddUninitialized(functor, oldCapacity, 8);
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDMenu_6
+}   // namespace ns_BSTArray_AddUninitialized_HUDComponentBase
 
 // @f4 0x141284b30
 namespace ns_BSTArray_BSTEventSink_ExitPowerArmor_Event_BSTArrayHeapAllocator_Clear {
@@ -10981,7 +10981,7 @@ void BSTEventSinkExitPowerArmor_EventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_ExitPowerArmor_Event_BSTArrayHeapAllocator_Clear
 
 // @f4 0x141284b60
-namespace ns_BSTArray_Clear_HUDMenu {
+namespace ns_BSTArray_Clear_PreloadPowerArmor {
 struct BSTEventSinkPreloadPowerArmor_Event;  // BSTEventSink<PreloadPowerArmor::Event>
 
 // BSTArray<BSTEventSink<PreloadPowerArmor::Event>*, BSTArrayHeapAllocator>
@@ -10999,7 +10999,7 @@ void BSTEventSinkPreloadPowerArmor_EventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDMenu
+}   // namespace ns_BSTArray_Clear_PreloadPowerArmor
 
 // @f4 0x141284b90
 namespace ns_BSTArray_BSTEventSink_PowerArmorLightData_BSTArrayHeapAllocator_Clear {
@@ -11044,7 +11044,7 @@ void BSTEventSinkRequestHUDModesEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_RequestHUDModesEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x141284bf0
-namespace ns_BSTArray_Clear_HUDMenu_2 {
+namespace ns_BSTArray_Clear_PipboyLightEvent {
 struct BSTEventSinkBSTValueRequestEventPipboyLightEvent;  // BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>*, BSTArrayHeapAllocator>
@@ -11062,10 +11062,10 @@ void BSTEventSinkBSTValueRequestEventPipboyLightEventPtrArray::Clear(bool freeMe
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDMenu_2
+}   // namespace ns_BSTArray_Clear_PipboyLightEvent
 
 // @f4 0x141284c20
-namespace ns_BSTArray_Clear_HUDMenu_3 {
+namespace ns_BSTArray_Clear_HUDComponentBase {
 // src: PC_PDB_2019 0x141284c20
 // void BSTArray<std::unique_ptr<HUDComponentBase>, BSTSmallArrayHeapAllocator<256> >::Clear(bool abFreeMemory)
 // (Game/Interface/Menus/HUDMenu.cpp): deletes the owned components and, when asked, frees the storage.
@@ -11121,7 +11121,7 @@ public:
 };
 
 template void BSTArray<std::unique_ptr<HUDComponentBase>, BSTSmallArrayHeapAllocator<256> >::Clear(bool abFreeMemory);
-}   // namespace ns_BSTArray_Clear_HUDMenu_3
+}   // namespace ns_BSTArray_Clear_HUDComponentBase
 
 // @f4 0x141284cb0
 namespace ns_BSTValueEventSink_CurrentRadiationSourceCount_CopyEventData {
@@ -11268,7 +11268,7 @@ BSTEventValueData* BSTValueEventSink::CopyEventData(BSTEventValueData* result, i
 // @f4 0x141285040
 namespace ns_TMenuFactory_PowerArmorHUDMenu_g_pPowerArmorHUDMenuNameA_CreateMenu {
 extern unsigned __int64 Scaleform_Memory_pGlobalHeap;
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 struct UIMessage;
 struct PowerArmorHUDMenu;
@@ -11281,7 +11281,7 @@ void* PowerArmorHUDMenu_ctor(void* pMenu, const UIMessage* pMessage);
 
 struct AllocationTagScope {
     int saved;
-    AllocationTagScope(int tag) : saved(etMemContextS_2) { etMemContextS_2 = tag; }
+    AllocationTagScope(int tag) : saved(etMemContextS) { etMemContextS = tag; }
 };
 
 // TMenuFactory<PowerArmorHUDMenu,&g_pPowerArmorHUDMenuNameA>::CreateMenu  // src: PDB 1.10.155
@@ -11293,56 +11293,56 @@ PowerArmorHUDMenu* TMenuFactory_PowerArmorHUDMenu_g_pPowerArmorHUDMenuNameA_Crea
     if (result != nullptr)
     {
         result = (PowerArmorHUDMenu*)PowerArmorHUDMenu_ctor(result, arMessage);
-        etMemContextS_2 = scope.saved;
+        etMemContextS = scope.saved;
         return result;
     }
-    etMemContextS_2 = scope.saved;
+    etMemContextS = scope.saved;
     return result;
 }
 }   // namespace ns_TMenuFactory_PowerArmorHUDMenu_g_pPowerArmorHUDMenuNameA_CreateMenu
 
 // @f4 0x141285100
-namespace ns_BSTArray_DestructItems_HUDMenu {
+namespace ns_BSTArray_DestructItems_ExitPowerArmor {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_HUDMenu()
+void BSTArray_DestructItems_ExitPowerArmor()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_HUDMenu
+}   // namespace ns_BSTArray_DestructItems_ExitPowerArmor
 
 // @f4 0x141285110
-namespace ns_BSTArray_DestructItems_HUDMenu_2 {
+namespace ns_BSTArray_DestructItems_PreloadPowerArmor {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_HUDMenu_2()
+void BSTArray_DestructItems_PreloadPowerArmor()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_HUDMenu_2
+}   // namespace ns_BSTArray_DestructItems_PreloadPowerArmor
 
 // @f4 0x141285120
-namespace ns_BSTArray_DestructItems_HUDMenu_3 {
+namespace ns_BSTArray_DestructItems_PowerArmorLightData {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_HUDMenu_3()
+void BSTArray_DestructItems_PowerArmorLightData()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_HUDMenu_3
+}   // namespace ns_BSTArray_DestructItems_PowerArmorLightData
 
 // @f4 0x141285130
-namespace ns_BSTArray_DestructItems_HUDMenu_4 {
+namespace ns_BSTArray_DestructItems_RequestHUDModesEvent {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_HUDMenu_4()
+void BSTArray_DestructItems_RequestHUDModesEvent()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_HUDMenu_4
+}   // namespace ns_BSTArray_DestructItems_RequestHUDModesEvent
 
 // @f4 0x141285140
-namespace ns_BSTArray_DestructItems_HUDMenu_5 {
+namespace ns_BSTArray_DestructItems_PipboyLightEvent {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_HUDMenu_5()
+void BSTArray_DestructItems_PipboyLightEvent()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_HUDMenu_5
+}   // namespace ns_BSTArray_DestructItems_PipboyLightEvent
 
 // @f4 0x141285150
-namespace ns_BSTArray_DestructItems_HUDMenu_6 {
+namespace ns_BSTArray_DestructItems_HUDComponentBase {
 struct Element
 {
     virtual ~Element();
@@ -11363,7 +11363,7 @@ struct ElementStorage
     }
 };
 
-void BSTArray_DestructItems_HUDMenu_6(ElementStorage* storage, uint32_t first, uint32_t count)
+void BSTArray_DestructItems_HUDComponentBase(ElementStorage* storage, uint32_t first, uint32_t count)
 {
     Element** cursor = storage->Data() + first;
     if (count)
@@ -11376,49 +11376,49 @@ void BSTArray_DestructItems_HUDMenu_6(ElementStorage* storage, uint32_t first, u
         } while (--remaining);
     }
 }
-}   // namespace ns_BSTArray_DestructItems_HUDMenu_6
+}   // namespace ns_BSTArray_DestructItems_HUDComponentBase
 
 // @f4 0x141285230
 namespace ns_BSTSingletonSDM_PowerArmorGeometry_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
-extern Singleton* BSTSingletonSDMBase_pinstanceS_127;
+extern Singleton* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
 extern SingletonSource BSTSingletonSDMOpStaticBuffer_PowerArmorGeometry_QBuffer_cBuffer;
 Singleton* PowerArmorGeometry_ctor(SingletonSource* source);
 
 // Creates the global object on first use.
 void BSTSingletonSDM_PowerArmorGeometry_BSTSingletonSDMOpStaticBuffer_InitSDM()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_127)
-        BSTSingletonSDMBase_pinstanceS_127 = PowerArmorGeometry_ctor(&BSTSingletonSDMOpStaticBuffer_PowerArmorGeometry_QBuffer_cBuffer);
+    if (!BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry)
+        BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry = PowerArmorGeometry_ctor(&BSTSingletonSDMOpStaticBuffer_PowerArmorGeometry_QBuffer_cBuffer);
 }
 }   // namespace ns_BSTSingletonSDM_PowerArmorGeometry_BSTSingletonSDMOpStaticBuffer_InitSDM
 
 // @f4 0x141285260
-namespace ns_BSTSingletonSDMBase_InitSDM_void_HUDMenu {
+namespace ns_BSTSingletonSDMBase_InitSDM_PowerArmorGeometry {
 struct Singleton;
 struct SingletonSource;
-extern Singleton* BSTSingletonSDMBase_pinstanceS_127;
+extern Singleton* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
 extern SingletonSource BSTSingletonSDMOpStaticBuffer_PowerArmorGeometry_QBuffer_cBuffer;
 Singleton* PowerArmorGeometry_ctor(SingletonSource* source);
 
 // Creates the global object on first use.
-void BSTSingletonSDMBase_InitSDM_void_HUDMenu()
+void BSTSingletonSDMBase_InitSDM_PowerArmorGeometry()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_127)
-        BSTSingletonSDMBase_pinstanceS_127 = PowerArmorGeometry_ctor(&BSTSingletonSDMOpStaticBuffer_PowerArmorGeometry_QBuffer_cBuffer);
+    if (!BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry)
+        BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry = PowerArmorGeometry_ctor(&BSTSingletonSDMOpStaticBuffer_PowerArmorGeometry_QBuffer_cBuffer);
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_void_HUDMenu
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_PowerArmorGeometry
 
 // @f4 0x141285290
-namespace ns_BSTSingletonSDM_KillSDM_HUDMenu {
+namespace ns_BSTSingletonSDM_KillSDM_PowerArmorLightData {
 // BSTGlobalEvent::EventSource<PowerArmorLightData>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePowerArmorLightData {
 public:
     virtual ~BSTGlobalEvent_EventSourcePowerArmorLightData();
 };
 
-extern BSTGlobalEvent_EventSourcePowerArmorLightData* BSTSingletonSDMBase_pinstanceS_306;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourcePowerArmorLightData* BSTSingletonSDMBase_pinstanceS_PowerArmorLightData;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<PowerArmorLightData>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourcePowerArmorLightDataSDM {
@@ -11429,22 +11429,22 @@ struct BSTGlobalEvent_EventSourcePowerArmorLightDataSDM {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourcePowerArmorLightDataSDM::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_306) {
-        BSTSingletonSDMBase_pinstanceS_306->~BSTGlobalEvent_EventSourcePowerArmorLightData();
-        BSTSingletonSDMBase_pinstanceS_306 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_PowerArmorLightData) {
+        BSTSingletonSDMBase_pinstanceS_PowerArmorLightData->~BSTGlobalEvent_EventSourcePowerArmorLightData();
+        BSTSingletonSDMBase_pinstanceS_PowerArmorLightData = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDMenu
+}   // namespace ns_BSTSingletonSDM_KillSDM_PowerArmorLightData
 
 // @f4 0x1412852c0
-namespace ns_BSTSingletonSDM_KillSDM_HUDMenu_2 {
+namespace ns_BSTSingletonSDM_KillSDM_RequestHUDModesEvent {
 // BSTGlobalEvent::EventSource<RequestHUDModesEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceRequestHUDModesEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceRequestHUDModesEvent();
 };
 
-extern BSTGlobalEvent_EventSourceRequestHUDModesEvent* BSTSingletonSDMBase_pinstanceS_305;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceRequestHUDModesEvent* BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<RequestHUDModesEvent>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceRequestHUDModesEventSDM {
@@ -11455,22 +11455,22 @@ struct BSTGlobalEvent_EventSourceRequestHUDModesEventSDM {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceRequestHUDModesEventSDM::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_305) {
-        BSTSingletonSDMBase_pinstanceS_305->~BSTGlobalEvent_EventSourceRequestHUDModesEvent();
-        BSTSingletonSDMBase_pinstanceS_305 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent) {
+        BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent->~BSTGlobalEvent_EventSourceRequestHUDModesEvent();
+        BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDMenu_2
+}   // namespace ns_BSTSingletonSDM_KillSDM_RequestHUDModesEvent
 
 // @f4 0x1412852f0
-namespace ns_BSTSingletonSDM_KillSDM_HUDMenu_3 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_PipboyLightEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventPipboyLightEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventPipboyLightEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventPipboyLightEvent* BSTSingletonSDMBase_pinstanceS_307;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventPipboyLightEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent>>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventPipboyLightEventSDM {
@@ -11481,12 +11481,12 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventPipboyLightEventSDM {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventPipboyLightEventSDM::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_307) {
-        BSTSingletonSDMBase_pinstanceS_307->~BSTGlobalEvent_EventSourceBSTValueRequestEventPipboyLightEvent();
-        BSTSingletonSDMBase_pinstanceS_307 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent->~BSTGlobalEvent_EventSourceBSTValueRequestEventPipboyLightEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDMenu_3
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_PipboyLightEvent
 
 // @f4 0x141285320
 namespace ns_BSTSingletonSDM_PowerArmorGeometry_BSTSingletonSDMOpStaticBuffer_KillSDM {
@@ -11496,7 +11496,7 @@ public:
     virtual ~PowerArmorGeometry();
 };
 
-extern PowerArmorGeometry* BSTSingletonSDMBase_pinstanceS_127_global;  // the singleton, constructed in a static buffer
+extern PowerArmorGeometry* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<PowerArmorGeometry,BSTSingletonSDMOpStaticBuffer>
 struct PowerArmorGeometrySDM {
@@ -11507,22 +11507,22 @@ struct PowerArmorGeometrySDM {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void PowerArmorGeometrySDM::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_127_global) {
-        BSTSingletonSDMBase_pinstanceS_127_global->~PowerArmorGeometry();
-        BSTSingletonSDMBase_pinstanceS_127_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry_global) {
+        BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry_global->~PowerArmorGeometry();
+        BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry_global = nullptr;
     }
 }
 }   // namespace ns_BSTSingletonSDM_PowerArmorGeometry_BSTSingletonSDMOpStaticBuffer_KillSDM
 
 // @f4 0x141285350
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDMenu {
+namespace ns_BSTSingletonSDMBase_KillSDM_PowerArmorLightData {
 // BSTGlobalEvent::EventSource<PowerArmorLightData>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePowerArmorLightData {
 public:
     virtual ~BSTGlobalEvent_EventSourcePowerArmorLightData();
 };
 
-extern BSTGlobalEvent_EventSourcePowerArmorLightData* BSTSingletonSDMBase_pinstanceS_306;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourcePowerArmorLightData* BSTSingletonSDMBase_pinstanceS_PowerArmorLightData;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<PowerArmorLightData>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PowerArmorLightData>>>>
 struct BSTGlobalEvent_EventSourcePowerArmorLightDataSDMBase {
@@ -11533,22 +11533,22 @@ struct BSTGlobalEvent_EventSourcePowerArmorLightDataSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourcePowerArmorLightDataSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_306) {
-        BSTSingletonSDMBase_pinstanceS_306->~BSTGlobalEvent_EventSourcePowerArmorLightData();
-        BSTSingletonSDMBase_pinstanceS_306 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_PowerArmorLightData) {
+        BSTSingletonSDMBase_pinstanceS_PowerArmorLightData->~BSTGlobalEvent_EventSourcePowerArmorLightData();
+        BSTSingletonSDMBase_pinstanceS_PowerArmorLightData = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDMenu
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_PowerArmorLightData
 
 // @f4 0x141285380
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDMenu_2 {
+namespace ns_BSTSingletonSDMBase_KillSDM_RequestHUDModesEvent {
 // BSTGlobalEvent::EventSource<RequestHUDModesEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceRequestHUDModesEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceRequestHUDModesEvent();
 };
 
-extern BSTGlobalEvent_EventSourceRequestHUDModesEvent* BSTSingletonSDMBase_pinstanceS_305;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceRequestHUDModesEvent* BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<RequestHUDModesEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<RequestHUDModesEvent>>>>
 struct BSTGlobalEvent_EventSourceRequestHUDModesEventSDMBase {
@@ -11559,22 +11559,22 @@ struct BSTGlobalEvent_EventSourceRequestHUDModesEventSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceRequestHUDModesEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_305) {
-        BSTSingletonSDMBase_pinstanceS_305->~BSTGlobalEvent_EventSourceRequestHUDModesEvent();
-        BSTSingletonSDMBase_pinstanceS_305 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent) {
+        BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent->~BSTGlobalEvent_EventSourceRequestHUDModesEvent();
+        BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDMenu_2
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_RequestHUDModesEvent
 
 // @f4 0x1412853b0
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDMenu_3 {
+namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PipboyLightEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventPipboyLightEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventPipboyLightEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventPipboyLightEvent* BSTSingletonSDMBase_pinstanceS_307;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventPipboyLightEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent>>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent>>>>>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventPipboyLightEventSDMBase {
@@ -11585,22 +11585,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventPipboyLightEventSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventPipboyLightEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_307) {
-        BSTSingletonSDMBase_pinstanceS_307->~BSTGlobalEvent_EventSourceBSTValueRequestEventPipboyLightEvent();
-        BSTSingletonSDMBase_pinstanceS_307 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent->~BSTGlobalEvent_EventSourceBSTValueRequestEventPipboyLightEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDMenu_3
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PipboyLightEvent
 
 // @f4 0x1412853e0
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDMenu_4 {
+namespace ns_BSTSingletonSDMBase_KillSDM_PowerArmorGeometry {
 // PowerArmorGeometry: the singleton object (destroyed through its virtual destructor).
 class PowerArmorGeometry {
 public:
     virtual ~PowerArmorGeometry();
 };
 
-extern PowerArmorGeometry* BSTSingletonSDMBase_pinstanceS_127_global;  // the singleton, constructed in a static buffer
+extern PowerArmorGeometry* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<PowerArmorGeometry,BSTSingletonSDMOpStaticBuffer<PowerArmorGeometry>>>
 struct PowerArmorGeometrySDMBase {
@@ -11611,15 +11611,15 @@ struct PowerArmorGeometrySDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void PowerArmorGeometrySDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_127_global) {
-        BSTSingletonSDMBase_pinstanceS_127_global->~PowerArmorGeometry();
-        BSTSingletonSDMBase_pinstanceS_127_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry_global) {
+        BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry_global->~PowerArmorGeometry();
+        BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDMenu_4
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_PowerArmorGeometry
 
 // @f4 0x141285420
-namespace ns_BSTArray_MoveItems_HUDMenu {
+namespace ns_BSTArray_MoveItems_ExitPowerArmor {
 struct BSTEventSinkExitPowerArmor_Event;  // BSTEventSink<ExitPowerArmor::Event>
 
 // BSTArray<BSTEventSink<ExitPowerArmor::Event>*, BSTArrayHeapAllocator>
@@ -11632,10 +11632,10 @@ void BSTEventSinkExitPowerArmor_EventPtrArray::MoveItems(uint32_t destIndex, uin
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkExitPowerArmor_Event*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDMenu
+}   // namespace ns_BSTArray_MoveItems_ExitPowerArmor
 
 // @f4 0x141285450
-namespace ns_BSTArray_MoveItems_HUDMenu_2 {
+namespace ns_BSTArray_MoveItems_PreloadPowerArmor {
 struct BSTEventSinkPreloadPowerArmor_Event;  // BSTEventSink<PreloadPowerArmor::Event>
 
 // BSTArray<BSTEventSink<PreloadPowerArmor::Event>*, BSTArrayHeapAllocator>
@@ -11648,10 +11648,10 @@ void BSTEventSinkPreloadPowerArmor_EventPtrArray::MoveItems(uint32_t destIndex, 
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkPreloadPowerArmor_Event*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDMenu_2
+}   // namespace ns_BSTArray_MoveItems_PreloadPowerArmor
 
 // @f4 0x141285480
-namespace ns_BSTArray_MoveItems_HUDMenu_3 {
+namespace ns_BSTArray_MoveItems_PowerArmorLightData {
 struct BSTEventSinkPowerArmorLightData;  // BSTEventSink<PowerArmorLightData>
 
 // BSTArray<BSTEventSink<PowerArmorLightData>*, BSTArrayHeapAllocator>
@@ -11664,10 +11664,10 @@ void BSTEventSinkPowerArmorLightDataPtrArray::MoveItems(uint32_t destIndex, uint
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkPowerArmorLightData*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDMenu_3
+}   // namespace ns_BSTArray_MoveItems_PowerArmorLightData
 
 // @f4 0x1412854b0
-namespace ns_BSTArray_MoveItems_HUDMenu_4 {
+namespace ns_BSTArray_MoveItems_RequestHUDModesEvent {
 struct BSTEventSinkRequestHUDModesEvent;  // BSTEventSink<RequestHUDModesEvent>
 
 // BSTArray<BSTEventSink<RequestHUDModesEvent>*, BSTArrayHeapAllocator>
@@ -11680,10 +11680,10 @@ void BSTEventSinkRequestHUDModesEventPtrArray::MoveItems(uint32_t destIndex, uin
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkRequestHUDModesEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDMenu_4
+}   // namespace ns_BSTArray_MoveItems_RequestHUDModesEvent
 
 // @f4 0x1412854e0
-namespace ns_BSTArray_MoveItems_HUDMenu_5 {
+namespace ns_BSTArray_MoveItems_PipboyLightEvent {
 struct BSTEventSinkBSTValueRequestEventPipboyLightEvent;  // BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>*, BSTArrayHeapAllocator>
@@ -11696,7 +11696,7 @@ void BSTEventSinkBSTValueRequestEventPipboyLightEventPtrArray::MoveItems(uint32_
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventPipboyLightEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDMenu_5
+}   // namespace ns_BSTArray_MoveItems_PipboyLightEvent
 
 // @f4 0x141285510
 namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_MoveItems {
@@ -12828,7 +12828,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_CurrentRadiationSourceCount_No
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_CurrentRadiationSourceCount_Notify
 
 // @f4 0x141286a40
-namespace ns_BSTEventSource_Notify_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
+namespace ns_BSTEventSource_Notify_DirectionalHitIndicatorResultEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -12949,12 +12949,12 @@ public:
     BSTArray<UnknownSink*> pendingUnregisters;
     int8_t notifying;
 
-    void BSTEventSource_Notify_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(const UnknownEvent* event);
+    void BSTEventSource_Notify_DirectionalHitIndicatorResultEvent(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_Notify_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(const UnknownEvent* event)
+void Unknown::BSTEventSource_Notify_DirectionalHitIndicatorResultEvent(const UnknownEvent* event)
 {
     BSSpinLock_Lock(&lock, nullptr);
     if (!notifying && pendingRegisters.size) {
@@ -12984,7 +12984,7 @@ void Unknown::BSTEventSource_Notify_BSTValueRequestEvent_DirectionalHitIndicator
     }
     lock.Unlock();
 }
-}   // namespace ns_BSTEventSource_Notify_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
+}   // namespace ns_BSTEventSource_Notify_DirectionalHitIndicatorResultEvent
 
 // @f4 0x141286d40
 namespace ns_BSTEventSource_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_Notify {
@@ -13514,15 +13514,15 @@ class SharedObjectForShutdown {
 public:
     virtual void Destroy(bool releaseStorage);
 };
-extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_306;
+extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_PowerArmorLightData;
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(void* target, void* source);
 
 // src: REASONED; Runs the callback and releases the static object.
 int BSTGlobalEvent_EventSource_PowerArmorLightData_ProcessEvent(void* source, void*, void* target) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(target, source);
-    if (BSTSingletonSDMBase_pinstanceS_306) {
-        BSTSingletonSDMBase_pinstanceS_306->Destroy(false);
-        BSTSingletonSDMBase_pinstanceS_306 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_PowerArmorLightData) {
+        BSTSingletonSDMBase_pinstanceS_PowerArmorLightData->Destroy(false);
+        BSTSingletonSDMBase_pinstanceS_PowerArmorLightData = nullptr;
     }
     return 0;
 }
@@ -13572,7 +13572,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<RequestHUDModesEvent >* BSTSingletonSDMBase_pinstanceS_305;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<RequestHUDModesEvent >* BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -13580,16 +13580,16 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<RequestHUDModesEvent >::Process
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_305) {
-        BSTSingletonSDMBase_pinstanceS_305->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_305 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent) {
+        BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_RequestHUDModesEvent_ProcessEvent
 
 // @f4 0x141287640
-namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDMenu {
+namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PipboyLightEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
     BSEventNotifyControl_Continue = 0,
@@ -13634,7 +13634,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent > >* BSTSingletonSDMBase_pinstanceS_307;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -13642,13 +13642,13 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLigh
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_307) {
-        BSTSingletonSDMBase_pinstanceS_307->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_307 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDMenu
+}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PipboyLightEvent
 
 // @f4 0x141287680
 namespace ns_PowerArmorHUDUtils_MainStatusHandler_ProcessEvent {
@@ -14446,8 +14446,8 @@ template BSTArrayIterator<HUDModeType> BSTArray<HUDModeType, BSTArrayHeapAllocat
 }   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_RemoveAt
 
 // @f4 0x141288780
-namespace ns_BSTArray_RemoveFast_HUDMenu {
-void BSTArray_RemoveFast_HUDMenu(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_ExitPowerArmor {
+void BSTArray_RemoveFast_ExitPowerArmor(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -14460,11 +14460,11 @@ void BSTArray_RemoveFast_HUDMenu(void* storage, uint32_t first, uint32_t count)
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDMenu
+}   // namespace ns_BSTArray_RemoveFast_ExitPowerArmor
 
 // @f4 0x1412887e0
-namespace ns_BSTArray_RemoveFast_HUDMenu_2 {
-void BSTArray_RemoveFast_HUDMenu_2(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_PreloadPowerArmor {
+void BSTArray_RemoveFast_PreloadPowerArmor(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -14477,11 +14477,11 @@ void BSTArray_RemoveFast_HUDMenu_2(void* storage, uint32_t first, uint32_t count
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDMenu_2
+}   // namespace ns_BSTArray_RemoveFast_PreloadPowerArmor
 
 // @f4 0x141288840
-namespace ns_BSTArray_RemoveFast_HUDMenu_3 {
-void BSTArray_RemoveFast_HUDMenu_3(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_PowerArmorLightData {
+void BSTArray_RemoveFast_PowerArmorLightData(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -14494,11 +14494,11 @@ void BSTArray_RemoveFast_HUDMenu_3(void* storage, uint32_t first, uint32_t count
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDMenu_3
+}   // namespace ns_BSTArray_RemoveFast_PowerArmorLightData
 
 // @f4 0x1412888a0
-namespace ns_BSTArray_RemoveFast_HUDMenu_4 {
-void BSTArray_RemoveFast_HUDMenu_4(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_RequestHUDModesEvent {
+void BSTArray_RemoveFast_RequestHUDModesEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -14511,11 +14511,11 @@ void BSTArray_RemoveFast_HUDMenu_4(void* storage, uint32_t first, uint32_t count
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDMenu_4
+}   // namespace ns_BSTArray_RemoveFast_RequestHUDModesEvent
 
 // @f4 0x141288900
-namespace ns_BSTArray_RemoveFast_HUDMenu_5 {
-void BSTArray_RemoveFast_HUDMenu_5(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_PipboyLightEvent {
+void BSTArray_RemoveFast_PipboyLightEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -14528,7 +14528,7 @@ void BSTArray_RemoveFast_HUDMenu_5(void* storage, uint32_t first, uint32_t count
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDMenu_5
+}   // namespace ns_BSTArray_RemoveFast_PipboyLightEvent
 
 // @f4 0x141288960
 namespace ns_BSTEventSource_CurrentRadiationSourceCount_UnregisterSink {
@@ -14550,7 +14550,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDRadiationModel(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTEventSink_CurrentRadiationSourceCount(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_CurrentRadiationSourceCount_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -14585,7 +14585,7 @@ void BSTEventSource_CurrentRadiationSourceCount_UnregisterSink(ObjectLists* list
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_HUDRadiationModel(&active, index, 1);
+            BSTArray_RemoveFast_BSTEventSink_CurrentRadiationSourceCount(&active, index, 1);
         }
     }
 
@@ -14621,7 +14621,7 @@ void BSTEventSource_CurrentRadiationSourceCount_UnregisterSink(ObjectLists* list
 namespace ns_BSTEventSource_ExitPowerArmor_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDMenu(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_ExitPowerArmor(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -14713,7 +14713,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDMenu(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_ExitPowerArmor(&sinks, sinkIdx, 1);
         }
     }
 
@@ -14730,7 +14730,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 namespace ns_BSTEventSource_PreloadPowerArmor_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDMenu_2(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_PreloadPowerArmor(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -14822,7 +14822,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDMenu_2(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_PreloadPowerArmor(&sinks, sinkIdx, 1);
         }
     }
 
@@ -14839,7 +14839,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 namespace ns_BSTEventSource_PowerArmorLightData_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDMenu_3(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_PowerArmorLightData(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -14931,7 +14931,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDMenu_3(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_PowerArmorLightData(&sinks, sinkIdx, 1);
         }
     }
 
@@ -14948,7 +14948,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 namespace ns_BSTEventSource_RequestHUDModesEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDMenu_4(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_RequestHUDModesEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -15040,7 +15040,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDMenu_4(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_RequestHUDModesEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -15057,7 +15057,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 namespace ns_BSTEventSource_DirectionalHitIndicatorResultEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDDirectionalHitIndicatorDataModel_2(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTEventSink_DirectionalHitIndicatorResultEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -15142,7 +15142,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDDirectionalHitIndicatorDataModel_2(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_DirectionalHitIndicatorResultEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -15159,7 +15159,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 namespace ns_BSTEventSource_ExplosiveIndicatorResultEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDExplosivesDataModel_2(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTEventSink_ExplosiveIndicatorResultEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -15244,7 +15244,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDExplosivesDataModel_2(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_ExplosiveIndicatorResultEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -15397,52 +15397,52 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDMenu
 
 // @f4 0x142ac8d10
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDMenu {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMenu();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMenu {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMenu();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDMenu()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMenu);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDMenu
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMenu
 
 // @f4 0x142ac8d20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDMenu_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMenu_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMenu {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMenu();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDMenu_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMenu_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDMenu_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMenu
 
 // @f4 0x142ac8d30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDMenu_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMenu_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDMenu {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDMenu();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDMenu_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMenu_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDMenu_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDMenu
 
 // @f4 0x142ac8d40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDMenu_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMenu_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMenu {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMenu();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDMenu_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMenu_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDMenu_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMenu
 
 // @f4 0x142ac8d50
 namespace ns_init_DEG_15_HUDMenu {
@@ -15470,11 +15470,11 @@ void init_DEG_1_HUDMenu()
 // @f4 0x142ac8d90
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDMenu {
 extern unsigned char EmptyIdentifierSC_HUDMenu[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_HUDMenu()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_HUDMenu, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDMenu, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDMenu
 
@@ -15646,7 +15646,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_HUDMenu()
 
 // @f4 0x142ac93d0
 namespace ns_init_g_HUDMenuFactory {
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
@@ -15654,18 +15654,18 @@ void TMenuFactory_HUDMenu_g_pHUDMenuNameA_CreateMenu();
 
 uint64_t init_g_HUDMenuFactory()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "HUDMenu", (void*)&TMenuFactory_HUDMenu_g_pHUDMenuNameA_CreateMenu, 0);
+    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "HUDMenu", (void*)&TMenuFactory_HUDMenu_g_pHUDMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_HUDMenuFactory
 
 // @f4 0x142ac9410
 namespace ns_init_g_PowerArmorHUDMenuFactory {
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
@@ -15673,12 +15673,12 @@ void TMenuFactory_PowerArmorHUDMenu_g_pPowerArmorHUDMenuNameA_CreateMenu();
 
 uint64_t init_g_PowerArmorHUDMenuFactory()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "PowerArmorHUDMenu", (void*)&TMenuFactory_PowerArmorHUDMenu_g_pPowerArmorHUDMenuNameA_CreateMenu, 0);
+    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "PowerArmorHUDMenu", (void*)&TMenuFactory_PowerArmorHUDMenu_g_pPowerArmorHUDMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_PowerArmorHUDMenuFactory
 
@@ -15694,22 +15694,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
-extern Setting iHUDColorAltWarningR_2;   // INISetting "iHUDColorAltWarningR:Interface"
+extern Setting iHUDColorAltWarningR;   // INISetting "iHUDColorAltWarningR:Interface"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
 void atexit_iHUDColorAltWarningR();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INISetting "iHUDColorAltWarningR:Interface": registers it with the INISettingCollection.
-// src: STRING "iHUDColorAltWarningR:Interface" (the key of the setting at iHUDColorAltWarningR_2)
+// src: STRING "iHUDColorAltWarningR:Interface" (the key of the setting at iHUDColorAltWarningR)
 void InitINISetting_iHUDColorAltWarningR_Interface()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&iHUDColorAltWarningR_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INISettingCollection_pCollection->Add(&iHUDColorAltWarningR);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_iHUDColorAltWarningR);
 }
 }   // namespace ns_init_iHUDColorAltWarningR
@@ -15717,7 +15717,7 @@ void InitINISetting_iHUDColorAltWarningR_Interface()
 // @f4 0x142ac95d0
 namespace ns_init_iHUDColorB {
 // Per-thread memory context id; 0x63 while static settings are being registered.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 struct Setting;
 // The INIPrefSettingCollection singleton; slot 1 adds a setting.
@@ -15726,7 +15726,7 @@ struct SettingCollection {
     virtual void AddSetting(Setting* setting);
 };
 extern SettingCollection* SettingT_INIPrefSettingCollection_pCollection;
-extern Setting iHUDColorB_2;
+extern Setting iHUDColorB;
 extern uint32_t iHUDColorB_uValue_str;        // the setting's value
 extern const uint32_t DefaultGameMenuColors_FalloutB_SC;  // its default
 // Makes sure the collection singleton exists.
@@ -15734,16 +15734,16 @@ void SettingT_INIPrefSettingCollection_InitCollection();
 void atexit_iHUDColorB();
 int atexit_atonexit(void (*function)());
 
-// Static initializer: give the setting at iHUDColorB_2 its default, register it under memory context 0x63,
+// Static initializer: give the setting at iHUDColorB its default, register it under memory context 0x63,
 // then schedule its destructor.
 void init_iHUDColorB()
 {
     iHUDColorB_uValue_str = DefaultGameMenuColors_FalloutB_SC;
-    int savedContext = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    int savedContext = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection();
-    SettingT_INIPrefSettingCollection_pCollection->AddSetting(&iHUDColorB_2);
-    etMemContextS_2 = savedContext;
+    SettingT_INIPrefSettingCollection_pCollection->AddSetting(&iHUDColorB);
+    etMemContextS = savedContext;
     atexit_atonexit(atexit_iHUDColorB);
 }
 }   // namespace ns_init_iHUDColorB
@@ -15751,7 +15751,7 @@ void init_iHUDColorB()
 // @f4 0x142ac9640
 namespace ns_init_iHUDColorG {
 // Per-thread memory context id; 0x63 while static settings are being registered.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 struct Setting;
 // The INIPrefSettingCollection singleton; slot 1 adds a setting.
@@ -15773,11 +15773,11 @@ int atexit_atonexit(void (*function)());
 void init_iHUDColorG()
 {
     iHUDColorG_uValue_str = DefaultGameMenuColors_FalloutG_SC;
-    int savedContext = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    int savedContext = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection();
     SettingT_INIPrefSettingCollection_pCollection->AddSetting(&iHUDColorG);
-    etMemContextS_2 = savedContext;
+    etMemContextS = savedContext;
     atexit_atonexit(atexit_iHUDColorG);
 }
 }   // namespace ns_init_iHUDColorG
@@ -15785,7 +15785,7 @@ void init_iHUDColorG()
 // @f4 0x142ac96b0
 namespace ns_init_iHUDColorR {
 // Per-thread memory context id; 0x63 while static settings are being registered.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 struct Setting;
 // The INIPrefSettingCollection singleton; slot 1 adds a setting.
@@ -15794,7 +15794,7 @@ struct SettingCollection {
     virtual void AddSetting(Setting* setting);
 };
 extern SettingCollection* SettingT_INIPrefSettingCollection_pCollection;
-extern Setting iHUDColorR_2;
+extern Setting iHUDColorR;
 extern uint32_t iHUDColorR_uValue_str;        // the setting's value
 extern const uint32_t DefaultGameMenuColors_FalloutR_SC;  // its default
 // Makes sure the collection singleton exists.
@@ -15802,16 +15802,16 @@ void SettingT_INIPrefSettingCollection_InitCollection();
 void atexit_iHUDColorR();
 int atexit_atonexit(void (*function)());
 
-// Static initializer: give the setting at iHUDColorR_2 its default, register it under memory context 0x63,
+// Static initializer: give the setting at iHUDColorR its default, register it under memory context 0x63,
 // then schedule its destructor.
 void init_iHUDColorR()
 {
     iHUDColorR_uValue_str = DefaultGameMenuColors_FalloutR_SC;
-    int savedContext = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    int savedContext = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection();
-    SettingT_INIPrefSettingCollection_pCollection->AddSetting(&iHUDColorR_2);
-    etMemContextS_2 = savedContext;
+    SettingT_INIPrefSettingCollection_pCollection->AddSetting(&iHUDColorR);
+    etMemContextS = savedContext;
     atexit_atonexit(atexit_iHUDColorR);
 }
 }   // namespace ns_init_iHUDColorR
@@ -15828,22 +15828,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
-extern Setting iHUDColorWarningR_2;   // INISetting "iHUDColorWarningR:Interface"
+extern Setting iHUDColorWarningR;   // INISetting "iHUDColorWarningR:Interface"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
 void atexit_iHUDColorWarningR();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INISetting "iHUDColorWarningR:Interface": registers it with the INISettingCollection.
-// src: STRING "iHUDColorWarningR:Interface" (the key of the setting at iHUDColorWarningR_2)
+// src: STRING "iHUDColorWarningR:Interface" (the key of the setting at iHUDColorWarningR)
 void InitINISetting_iHUDColorWarningR_Interface()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&iHUDColorWarningR_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INISettingCollection_pCollection->Add(&iHUDColorWarningR);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_iHUDColorWarningR);
 }
 }   // namespace ns_init_iHUDColorWarningR
@@ -15860,22 +15860,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;   // the GameSettingCollection singleton
-extern Setting iHUDElementDisplayTimeShort_2;   // GameSetting "iHUDElementDisplayTimeShort"
+extern Setting iHUDElementDisplayTimeShort;   // GameSetting "iHUDElementDisplayTimeShort"
 void SettingT_GameSettingCollection_InitCollection();   // creates the GameSettingCollection singleton on first use
 void atexit_iHUDElementDisplayTimeShort();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the GameSetting "iHUDElementDisplayTimeShort": registers it with the GameSettingCollection.
-// src: STRING "iHUDElementDisplayTimeShort" (the key of the setting at iHUDElementDisplayTimeShort_2)
+// src: STRING "iHUDElementDisplayTimeShort" (the key of the setting at iHUDElementDisplayTimeShort)
 void InitGameSetting_iHUDElementDisplayTimeShort()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Add(&iHUDElementDisplayTimeShort_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_GameSettingCollection_pCollection->Add(&iHUDElementDisplayTimeShort);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_iHUDElementDisplayTimeShort);
 }
 }   // namespace ns_init_iHUDElementDisplayTimeShort
@@ -16165,49 +16165,49 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMenu
 
 // @f4 0x142bf1ac0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMenu {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMenu()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMenu
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMenu
 
 // @f4 0x142bf1ad0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMenu_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMenu_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMenu_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMenu
 
 // @f4 0x142bf1ae0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMenu_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMenu_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMenu_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDMenu
 
 // @f4 0x142bf1af0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMenu_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMenu_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDMenu_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMenu
 
 // @f4 0x142bf1b00
 namespace ns_atexit_anonymous_namespace_QHUDRainRenderer_HUDRainRendererStr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char HUDRainRendererStr_HUDMenu;
+extern char HUDRainRendererStr;
 void BSFixedString_dtor(void *object);
 
-void atexit_anonymous_namespace_QHUDRainRenderer_HUDRainRendererStr() { BSFixedString_dtor(&HUDRainRendererStr_HUDMenu); }
+void atexit_anonymous_namespace_QHUDRainRenderer_HUDRainRendererStr() { BSFixedString_dtor(&HUDRainRendererStr); }
 }   // namespace ns_atexit_anonymous_namespace_QHUDRainRenderer_HUDRainRendererStr
 
 // @f4 0x142bf1b10
@@ -16244,10 +16244,10 @@ void atexit_MagickaMeterFunc() { BSFixedString_dtor(&MagickaMeterFunc); }
 namespace ns_atexit_anonymous_namespace_QPowerArmorRenderer_PowerArmorRendererStr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char PowerArmorRendererStr_HUDMenu;
+extern char PowerArmorRendererStr;
 void BSFixedString_dtor(void *object);
 
-void atexit_anonymous_namespace_QPowerArmorRenderer_PowerArmorRendererStr() { BSFixedString_dtor(&PowerArmorRendererStr_HUDMenu); }
+void atexit_anonymous_namespace_QPowerArmorRenderer_PowerArmorRendererStr() { BSFixedString_dtor(&PowerArmorRendererStr); }
 }   // namespace ns_atexit_anonymous_namespace_QPowerArmorRenderer_PowerArmorRendererStr
 
 // @f4 0x142bf1b50
@@ -16334,7 +16334,7 @@ struct ElementArray {
     BSTArrayBase base;
 };
 
-void BSTArray_DestructItems_HUDMenu(BSTArrayHeapAllocator* allocator, uint32_t first, uint32_t count);
+void BSTArray_DestructItems_ExitPowerArmor(BSTArrayHeapAllocator* allocator, uint32_t first, uint32_t count);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -16345,7 +16345,7 @@ extern ElementArray evtSource_pSinksA_pBuffer_HUDMenu_2;
 // Releases the elements and storage of an array, then runs its member destructors.
 inline void DestroyArray(ElementArray* array) {
     if (array->allocator.data) {
-        BSTArray_DestructItems_HUDMenu(&array->allocator, 0, array->base.size);
+        BSTArray_DestructItems_ExitPowerArmor(&array->allocator, 0, array->base.size);
         array->allocator.Deallocate();
         array->base.size = 0;
     }
@@ -16368,7 +16368,7 @@ struct ElementArray {
     BSTArrayBase base;
 };
 
-void BSTArray_DestructItems_HUDMenu_2(BSTArrayHeapAllocator* allocator, uint32_t first, uint32_t count);
+void BSTArray_DestructItems_PreloadPowerArmor(BSTArrayHeapAllocator* allocator, uint32_t first, uint32_t count);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -16379,7 +16379,7 @@ extern ElementArray evtSource_pSinksA_pBuffer_HUDMenu;
 // Releases the elements and storage of an array, then runs its member destructors.
 inline void DestroyArray(ElementArray* array) {
     if (array->allocator.data) {
-        BSTArray_DestructItems_HUDMenu_2(&array->allocator, 0, array->base.size);
+        BSTArray_DestructItems_PreloadPowerArmor(&array->allocator, 0, array->base.size);
         array->allocator.Deallocate();
         array->base.size = 0;
     }
@@ -16399,60 +16399,60 @@ void atexit_PreloadPowerArmor_anonymous_namespace_QEventSource_evtSource() {
 namespace ns_atexit_anonymous_namespace_QfHUD_AmmoCounterHunds_fHUD_AmmoCounterHundsStr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char fHUD_AmmoCounterHundsStr_HUDMenu;
+extern char fHUD_AmmoCounterHundsStr;
 void BSFixedString_dtor(void *object);
 
-void atexit_anonymous_namespace_QfHUD_AmmoCounterHunds_fHUD_AmmoCounterHundsStr() { BSFixedString_dtor(&fHUD_AmmoCounterHundsStr_HUDMenu); }
+void atexit_anonymous_namespace_QfHUD_AmmoCounterHunds_fHUD_AmmoCounterHundsStr() { BSFixedString_dtor(&fHUD_AmmoCounterHundsStr); }
 }   // namespace ns_atexit_anonymous_namespace_QfHUD_AmmoCounterHunds_fHUD_AmmoCounterHundsStr
 
 // @f4 0x142bf1df0
 namespace ns_atexit_anonymous_namespace_QfHUD_AmmoCounterOnes_fHUD_AmmoCounterOnesStr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char fHUD_AmmoCounterOnesStr_HUDMenu;
+extern char fHUD_AmmoCounterOnesStr;
 void BSFixedString_dtor(void *object);
 
-void atexit_anonymous_namespace_QfHUD_AmmoCounterOnes_fHUD_AmmoCounterOnesStr() { BSFixedString_dtor(&fHUD_AmmoCounterOnesStr_HUDMenu); }
+void atexit_anonymous_namespace_QfHUD_AmmoCounterOnes_fHUD_AmmoCounterOnesStr() { BSFixedString_dtor(&fHUD_AmmoCounterOnesStr); }
 }   // namespace ns_atexit_anonymous_namespace_QfHUD_AmmoCounterOnes_fHUD_AmmoCounterOnesStr
 
 // @f4 0x142bf1e00
 namespace ns_atexit_anonymous_namespace_QfHUD_AmmoCounterTens_fHUD_AmmoCounterTensStr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char fHUD_AmmoCounterTensStr_HUDMenu;
+extern char fHUD_AmmoCounterTensStr;
 void BSFixedString_dtor(void *object);
 
-void atexit_anonymous_namespace_QfHUD_AmmoCounterTens_fHUD_AmmoCounterTensStr() { BSFixedString_dtor(&fHUD_AmmoCounterTensStr_HUDMenu); }
+void atexit_anonymous_namespace_QfHUD_AmmoCounterTens_fHUD_AmmoCounterTensStr() { BSFixedString_dtor(&fHUD_AmmoCounterTensStr); }
 }   // namespace ns_atexit_anonymous_namespace_QfHUD_AmmoCounterTens_fHUD_AmmoCounterTensStr
 
 // @f4 0x142bf1e10
 namespace ns_atexit_anonymous_namespace_QfHUD_ClipCounterHunds_fHUD_ClipCounterHundsStr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char fHUD_ClipCounterHundsStr_HUDMenu;
+extern char fHUD_ClipCounterHundsStr;
 void BSFixedString_dtor(void *object);
 
-void atexit_anonymous_namespace_QfHUD_ClipCounterHunds_fHUD_ClipCounterHundsStr() { BSFixedString_dtor(&fHUD_ClipCounterHundsStr_HUDMenu); }
+void atexit_anonymous_namespace_QfHUD_ClipCounterHunds_fHUD_ClipCounterHundsStr() { BSFixedString_dtor(&fHUD_ClipCounterHundsStr); }
 }   // namespace ns_atexit_anonymous_namespace_QfHUD_ClipCounterHunds_fHUD_ClipCounterHundsStr
 
 // @f4 0x142bf1e20
 namespace ns_atexit_anonymous_namespace_QfHUD_ClipCounterOnes_fHUD_ClipCounterOnesStr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char fHUD_ClipCounterOnesStr_HUDMenu;
+extern char fHUD_ClipCounterOnesStr;
 void BSFixedString_dtor(void *object);
 
-void atexit_anonymous_namespace_QfHUD_ClipCounterOnes_fHUD_ClipCounterOnesStr() { BSFixedString_dtor(&fHUD_ClipCounterOnesStr_HUDMenu); }
+void atexit_anonymous_namespace_QfHUD_ClipCounterOnes_fHUD_ClipCounterOnesStr() { BSFixedString_dtor(&fHUD_ClipCounterOnesStr); }
 }   // namespace ns_atexit_anonymous_namespace_QfHUD_ClipCounterOnes_fHUD_ClipCounterOnesStr
 
 // @f4 0x142bf1e30
 namespace ns_atexit_anonymous_namespace_QfHUD_ClipCounterTens_fHUD_ClipCounterTensStr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char fHUD_ClipCounterTensStr_HUDMenu;
+extern char fHUD_ClipCounterTensStr;
 void BSFixedString_dtor(void *object);
 
-void atexit_anonymous_namespace_QfHUD_ClipCounterTens_fHUD_ClipCounterTensStr() { BSFixedString_dtor(&fHUD_ClipCounterTensStr_HUDMenu); }
+void atexit_anonymous_namespace_QfHUD_ClipCounterTens_fHUD_ClipCounterTensStr() { BSFixedString_dtor(&fHUD_ClipCounterTensStr); }
 }   // namespace ns_atexit_anonymous_namespace_QfHUD_ClipCounterTens_fHUD_ClipCounterTensStr
 
 // @f4 0x142bf1e40
@@ -16539,10 +16539,10 @@ void atexit_anonymous_namespace_QfHUD_RadsCounterTens_fHUD_RadsCounterTensStr() 
 namespace ns_atexit_anonymous_namespace_QfHUD_RadsDial_fHUD_RadsDialStr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char fHUD_RadsDialStr_HUDMenu;
+extern char fHUD_RadsDialStr;
 void BSFixedString_dtor(void *object);
 
-void atexit_anonymous_namespace_QfHUD_RadsDial_fHUD_RadsDialStr() { BSFixedString_dtor(&fHUD_RadsDialStr_HUDMenu); }
+void atexit_anonymous_namespace_QfHUD_RadsDial_fHUD_RadsDialStr() { BSFixedString_dtor(&fHUD_RadsDialStr); }
 }   // namespace ns_atexit_anonymous_namespace_QfHUD_RadsDial_fHUD_RadsDialStr
 
 // @f4 0x142bf1ed0

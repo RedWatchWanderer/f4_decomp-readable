@@ -9,7 +9,7 @@
 #include <new>
 
 // @f4 0x140fa1060
-namespace ns_lambda_3917b636_operator_call_FootIKUtils {
+namespace ns_FootIKUtils_lambda_3917b636_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -20,24 +20,24 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_4;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_3917b636_operator_call_FootIKUtils(HandleOwner* owner, void** handle)
+bool FootIKUtils_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper((char*)BSTSingletonSDMBase_pinstanceS_4 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_FootIKUtils
+}   // namespace ns_FootIKUtils_lambda_3917b636_operator_call
 
 // @f4 0x140fa10b0
-namespace ns_lambda_4b841932_operator_call_FootIKUtils {
+namespace ns_FootIKUtils_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -49,24 +49,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_FootIKUtils(void* context, Entry** item)
+bool FootIKUtils_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_FootIKUtils
+}   // namespace ns_FootIKUtils_lambda_4b841932_operator_call
 
 // @f4 0x140fa1670
 namespace ns_FootIKUtils_SetPositionUsingCastResults {
@@ -92,7 +92,7 @@ FootIKUtils_SetPositionUsingCastResults_Reference* Actor_GetCharController(FootI
 void BGSFootIkRaycastInterfaceDB_GetCastResults(void* manager, FootIKUtils_SetPositionUsingCastResults_Object* object, bool* result);
 void TESObjectREFR_SetLocationOnReference(FootIKUtils_SetPositionUsingCastResults_Object* object, FootIKUtils_SetPositionUsingCastResults_Point* position);
 
-extern void* BSTSingletonSDMBase_pinstanceS_72;
+extern void* BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB;
 
 // Applies the position, replacing its height with the object's own unless the reference opts out.
 void FootIKUtils_SetPositionUsingCastResults_Object::FootIKUtils_SetPositionUsingCastResults(const FootIKUtils_SetPositionUsingCastResults_Point* position)
@@ -105,7 +105,7 @@ void FootIKUtils_SetPositionUsingCastResults_Object::FootIKUtils_SetPositionUsin
     bool opted = reference ? ((reference->flags >> 0x11) & 1) != 0 : false;
     if (!opted) {
         bool found = false;
-        BGSFootIkRaycastInterfaceDB_GetCastResults(BSTSingletonSDMBase_pinstanceS_72, this, &found);
+        BGSFootIkRaycastInterfaceDB_GetCastResults(BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB, this, &found);
         if (found) {
             point.z = height;
         }
@@ -115,33 +115,33 @@ void FootIKUtils_SetPositionUsingCastResults_Object::FootIKUtils_SetPositionUsin
 }   // namespace ns_FootIKUtils_SetPositionUsingCastResults
 
 // @f4 0x140fa1710
-namespace ns_lambda_00973156_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_FootIKUtils_lambda_00973156_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_00973156_operator_call(unsigned int* apValue, void** appObject)
+bool FootIKUtils_lambda_00973156_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_00973156_operator_call
+}   // namespace ns_FootIKUtils_lambda_00973156_operator_call
 
 // @f4 0x140fa1790
-namespace ns_lambda_0405c539_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_FootIKUtils_lambda_0405c539_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_0405c539_operator_call(unsigned int* apValue, void** appObject)
+bool FootIKUtils_lambda_0405c539_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_0405c539_operator_call
+}   // namespace ns_FootIKUtils_lambda_0405c539_operator_call
 
 // @f4 0x140fa1820
-namespace ns_lambda_b4af1787_operator_call {
+namespace ns_FootIKUtils_lambda_b4af1787_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -149,26 +149,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b4af1787_operator_call(void* context, ManagedObject* const& object)
+bool FootIKUtils_lambda_b4af1787_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_b4af1787_operator_call
+}   // namespace ns_FootIKUtils_lambda_b4af1787_operator_call
 
 // @f4 0x140fa1870
-namespace ns_lambda_b4af1787_helper_func_cdecl {
+namespace ns_FootIKUtils_lambda_b4af1787_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -176,55 +176,55 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b4af1787_helper_func_cdecl(ManagedObject* const& object)
+bool FootIKUtils_lambda_b4af1787_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_b4af1787_helper_func_cdecl
+}   // namespace ns_FootIKUtils_lambda_b4af1787_helper_func_cdecl
 
 // @f4 0x140fa18f0
-namespace ns_lambda_0ef3ee0a_operator_call {
+namespace ns_FootIKUtils_lambda_0ef3ee0a_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_0ef3ee0a_operator_call(void*, void** handle)
+bool FootIKUtils_lambda_0ef3ee0a_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_0ef3ee0a_operator_call
+}   // namespace ns_FootIKUtils_lambda_0ef3ee0a_operator_call
 
 // @f4 0x140fa1910
-namespace ns_lambda_0ef3ee0a_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_FootIKUtils_lambda_0ef3ee0a_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_0ef3ee0a_helper_func_cdecl(void* entry)
+bool FootIKUtils_lambda_0ef3ee0a_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_0ef3ee0a_helper_func_cdecl
+}   // namespace ns_FootIKUtils_lambda_0ef3ee0a_helper_func_cdecl
 
 // @f4 0x140fa1980
 namespace ns_BSAnimationGraphManager_VisitActiveGraph_FootIKUtils {
 // The interlocked intrinsics take a pointer to a volatile long.
 typedef volatile long InterlockedLong;
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount) throw();
 void** BShkbAnimationGraph_GetGraphTypeImpl(void* entry) throw();
@@ -252,8 +252,8 @@ struct BSAutoLock {
 
 // Sets the thread's current context id for the lifetime of the scope.
 struct ScopedThreadContext {
-    ScopedThreadContext(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedThreadContext() { etMemContextS_2 = saved; }
+    ScopedThreadContext(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedThreadContext() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -355,37 +355,37 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_F
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FootIKUtils
 
 // @f4 0x142ab4300
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FootIKUtils {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FootIKUtils {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FootIKUtils();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FootIKUtils();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_FootIKUtils()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FootIKUtils()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_FootIKUtils);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FootIKUtils);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FootIKUtils
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FootIKUtils
 
 // @f4 0x142ab4310
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FootIKUtils_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FootIKUtils {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FootIKUtils_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FootIKUtils();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_FootIKUtils_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FootIKUtils()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_FootIKUtils_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FootIKUtils);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FootIKUtils_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FootIKUtils
 
 // @f4 0x142ab4320
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FootIKUtils_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FootIKUtils {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FootIKUtils_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FootIKUtils();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_FootIKUtils_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FootIKUtils()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_FootIKUtils_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FootIKUtils);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FootIKUtils_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FootIKUtils
 
 // @f4 0x142ab4330
 namespace ns_init_DEG_15_FootIKUtils {
@@ -413,11 +413,11 @@ void init_DEG_1_FootIKUtils()
 // @f4 0x142ab4370
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FootIKUtils {
 extern unsigned char EmptyIdentifierSC_FootIKUtils[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_FootIKUtils()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_FootIKUtils, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_FootIKUtils, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FootIKUtils
 
@@ -467,7 +467,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting FootIKUtils_bFootIKFeedback;   // INISetting "bFootIKFeedback:Animation"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -478,11 +478,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "bFootIKFeedback:Animation" (the key of the setting at FootIKUtils_bFootIKFeedback)
 void InitINISetting_bFootIKFeedback_Animation()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&FootIKUtils_bFootIKFeedback);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_FootIKUtils_bFootIKFeedback);
 }
 }   // namespace ns_init_FootIKUtils_bFootIKFeedback
@@ -628,12 +628,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -645,31 +645,31 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FootIKUtils
 
 // @f4 0x142be81b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FootIKUtils {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FootIKUtils {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FootIKUtils()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FootIKUtils()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FootIKUtils
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FootIKUtils
 
 // @f4 0x142be81c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FootIKUtils_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FootIKUtils {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FootIKUtils_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FootIKUtils()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FootIKUtils_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FootIKUtils
 
 // @f4 0x142be81d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FootIKUtils_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FootIKUtils {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FootIKUtils_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FootIKUtils()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FootIKUtils_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FootIKUtils
 
 // @f4 0x142be81e0
 namespace ns_atexit_FootIKUtils_WorldFromModelFeedbackGainSC {

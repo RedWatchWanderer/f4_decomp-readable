@@ -347,7 +347,7 @@ png_voidp png_malloc_warn(png_structp png_ptr, png_alloc_size_t size);
 void png_free(png_structp png_ptr, png_voidp ptr);
 voidpf png_zalloc(voidpf png_ptr, uInt items, uInt size);
 /* libpng png_zfree and the CRT longjmp callback. */
-void png_zfree_2(voidpf png_ptr, voidpf ptr);
+void png_zfree(voidpf png_ptr, voidpf ptr);
 void longjmp_2(jmp_buf buffer, int value);
 void png_warning(png_structp png_ptr, png_const_charp warning_message);
 void png_destroy_struct_2(png_voidp struct_ptr, png_free_ptr free_fn, png_voidp mem_ptr);
@@ -418,7 +418,7 @@ png_create_read_struct_2(png_const_charp user_png_ver, png_voidp error_ptr,
    }
 
    png_ptr->zstream.zalloc = png_zalloc;
-   png_ptr->zstream.zfree = png_zfree_2;
+   png_ptr->zstream.zfree = png_zfree;
    png_ptr->zstream.opaque = (voidpf)png_ptr;
 
    if (!png_cleanup_needed)

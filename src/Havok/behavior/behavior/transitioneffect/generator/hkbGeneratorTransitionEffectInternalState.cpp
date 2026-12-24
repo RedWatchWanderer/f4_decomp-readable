@@ -80,7 +80,7 @@ void hkbGeneratorTransitionEffect_setInternalState(int64_t argument1,int64_t arg
 }   // namespace ns_hkbGeneratorTransitionEffect_setInternalState
 
 // @f4 0x1419be9f0
-namespace ns_hkbGeneratorTransitionEffectInternalState_ctor_void {
+namespace ns_hkbGeneratorTransitionEffectInternalState_ctor {
 struct Object;
 
 struct Object
@@ -91,13 +91,13 @@ struct Object
 
 extern unsigned char hkbGeneratorTransitionEffectInternalState_vftable[];
 
-Object* hkbGeneratorTransitionEffectInternalState_ctor_void(Object* apArg1)
+Object* hkbGeneratorTransitionEffectInternalState_ctor(Object* apArg1)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hkbGeneratorTransitionEffectInternalState_vftable;
     return apArg1;
 }
-}   // namespace ns_hkbGeneratorTransitionEffectInternalState_ctor_void
+}   // namespace ns_hkbGeneratorTransitionEffectInternalState_ctor
 
 // @f4 0x1419bea10
 namespace ns_hkbGeneratorTransitionEffectInternalState_dtor {
@@ -118,7 +118,7 @@ void* hkbGeneratorTransitionEffectInternalState_dtor(Object* apArg1)
 }   // namespace ns_hkbGeneratorTransitionEffectInternalState_dtor
 
 // @f4 0x1419bea20
-namespace ns_hkbGeneratorTransitionEffectInternalState_operator_new_u_int64 {
+namespace ns_hkbGeneratorTransitionEffectInternalState_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
@@ -145,7 +145,7 @@ void hkbGeneratorTransitionEffectInternalState_operator_new(unsigned long long v
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     data->handler->Handle(static_cast<uint32_t>(value));
 }
-}   // namespace ns_hkbGeneratorTransitionEffectInternalState_operator_new_u_int64
+}   // namespace ns_hkbGeneratorTransitionEffectInternalState_operator_new
 
 // @f4 0x1419bea50
 namespace ns_hkbGeneratorTransitionEffectInternalState_operator_delete {

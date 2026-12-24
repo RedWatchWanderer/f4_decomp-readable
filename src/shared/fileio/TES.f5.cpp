@@ -12,7 +12,7 @@
 
 // @f4 0x140107b20
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_TES_FilterRefsByRadius_operator_call_TES_3 {
+namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences {
 #define BSTARRAY_SPECIAL_MEMBERS
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 public:
@@ -153,5 +153,5 @@ template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::op
     }
     return result;
 }
-}   // namespace ns_TES_FilterRefsByRadius_operator_call_TES_3
+}   // namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

@@ -5,17 +5,17 @@
 // @f4 0x1400751e0
 namespace ns_IngredientItem_dtor {
 // src: original RTTI IngredientItem; FNV form-constructor lifecycle reference.
-extern const unsigned char IngredientItem_vftable[];
-extern const unsigned char IngredientItem_vftable_2[];
-extern const unsigned char IngredientItem_vftable_3[];
-extern const unsigned char IngredientItem_vftable_4[];
-extern const unsigned char IngredientItem_vftable_5[];
-extern const unsigned char IngredientItem_vftable_6[];
-extern const unsigned char IngredientItem_vftable_7[];
-extern const unsigned char IngredientItem_vftable_8[];
-extern const unsigned char IngredientItem_vftable_9[];
-extern const unsigned char IngredientItem_vftable_10[];
-extern const unsigned char IngredientItem_vftable_11[];
+extern const unsigned char IngredientItem_vftable_TESBoundObject[];
+extern const unsigned char IngredientItem_vftable_TESFullName[];
+extern const unsigned char IngredientItem_vftable_BaseFormComponent[];
+extern const unsigned char IngredientItem_vftable_IKeywordFormBase[];
+extern const unsigned char IngredientItem_vftable_BGSModelMaterialSwap[];
+extern const unsigned char IngredientItem_vftable_TESIcon[];
+extern const unsigned char IngredientItem_vftable_TESWeightForm[];
+extern const unsigned char IngredientItem_vftable_BGSEquipType[];
+extern const unsigned char IngredientItem_vftable_BGSDestructibleObjectForm[];
+extern const unsigned char IngredientItem_vftable_BGSPickupPutdownSounds[];
+extern const unsigned char IngredientItem_vftable_TESValueForm[];
 struct Base_MagicItem_dtor {
 const void* vptr0;
 void* field8;
@@ -83,17 +83,17 @@ extern const unsigned char BaseFormComponent_vftable[];
 Base_BGSEquipType_ctor::~Base_BGSEquipType_ctor(){vptr130=BaseFormComponent_vftable;}
 struct IngredientItem:Base_MagicItem_dtor,Base_BGSModelMaterialSwap_dtor,Base_TESTexture_dtor,Base_TESWeightForm_dtor,Base_BGSEquipType_ctor,Base_BGSDestructibleObjectForm_dtor,Base_BGSPickupPutdownSounds_dtor,Base_TESValueForm_dtor {void* field178;void* field180;~IngredientItem();void MagicItem_RemoveAllEffects();void TESForm_ClearData();};
 IngredientItem::~IngredientItem(){
-vptr0=IngredientItem_vftable;
-vptr68=IngredientItem_vftable_2;
-vptr78=IngredientItem_vftable_3;
-vptr80=IngredientItem_vftable_4;
-vptrd0=IngredientItem_vftable_5;
-vptr110=IngredientItem_vftable_6;
-vptr120=IngredientItem_vftable_7;
-vptr130=IngredientItem_vftable_8;
-vptr140=IngredientItem_vftable_9;
-vptr150=IngredientItem_vftable_10;
-vptr168=IngredientItem_vftable_11;
+vptr0=IngredientItem_vftable_TESBoundObject;
+vptr68=IngredientItem_vftable_TESFullName;
+vptr78=IngredientItem_vftable_BaseFormComponent;
+vptr80=IngredientItem_vftable_IKeywordFormBase;
+vptrd0=IngredientItem_vftable_BGSModelMaterialSwap;
+vptr110=IngredientItem_vftable_TESIcon;
+vptr120=IngredientItem_vftable_TESWeightForm;
+vptr130=IngredientItem_vftable_BGSEquipType;
+vptr140=IngredientItem_vftable_BGSDestructibleObjectForm;
+vptr150=IngredientItem_vftable_BGSPickupPutdownSounds;
+vptr168=IngredientItem_vftable_TESValueForm;
 MagicItem_RemoveAllEffects();TESForm_ClearData();}
 }   // namespace ns_IngredientItem_dtor
 

@@ -9,35 +9,35 @@
 #include <string.h>
 
 // @f4 0x1425afd50
-namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor {
+namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job {
 struct Object {
     uint8_t pad0[0x28];
     uintptr_t vtable;
 };
 
-void std_vector_Tidy(Object* obj);
+void std_vector_Tidy_Job(Object* obj);
 void bnet_impl_Mutex_dtor(Object* obj);
 
-void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor(Object* obj)
+void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job(Object* obj)
 {
-    std_vector_Tidy(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(obj) + 0x28));
+    std_vector_Tidy_Job(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(obj) + 0x28));
     bnet_impl_Mutex_dtor(obj);
 }
-}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor
+}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job
 
 // @f4 0x1425f2650
-namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_2 {
+namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_BaseCallback {
 struct Object {
     uint8_t pad0[0x28];
     uintptr_t vtable;
 };
 
-void std_vector_Tidy_4(Object* obj);
+void std_vector_Tidy_BaseCallback(Object* obj);
 void bnet_impl_Mutex_dtor(Object* obj);
 
-void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_2(Object* obj)
+void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_BaseCallback(Object* obj)
 {
-    std_vector_Tidy_4(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(obj) + 0x28));
+    std_vector_Tidy_BaseCallback(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(obj) + 0x28));
     bnet_impl_Mutex_dtor(obj);
 }
-}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_2
+}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_BaseCallback

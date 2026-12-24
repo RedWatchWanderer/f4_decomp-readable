@@ -68,9 +68,9 @@ extern bool PapyrusAliasStringToVar_lambda_cd91c756(const char*, const Script*, 
 extern bool PapyrusFormStringToVar_lambda_cd91c756(const char*, const Script*, const ScriptLocals*, const TypeInfoPtr&, IVirtualMachine&, Variable&, const LogError&);
 extern bool PapyrusBaseObjStringToVar_lambda_cd91c756(const char*, const Script*, const ScriptLocals*, const TypeInfoPtr&, IVirtualMachine&, Variable&, const LogError&);
 // The log call receives the closure address followed by the message.
-extern void lambda_cd91c756_operator_call(const LogError&, const char*);
+extern void TESScriptFunctions_Console_lambda_cd91c756_operator_call(const LogError&, const char*);
 // The constructor returns the address of the type it initializes.
-extern TypeInfo* BSScript_TypeInfo_ctor_BSScriptTypeInfo(TypeInfo* apOut, const TypeInfoPtr& aspTargetType, bool abFlag);   // BSScript::TypeInfo::TypeInfo
+extern TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* apOut, const TypeInfoPtr& aspTargetType, bool abFlag);   // BSScript::TypeInfo::TypeInfo
 extern BSFixedString sBaseObjectNameC_TESScriptFunctions_Console;
 // The function-local static BSFixedString "none", its guard and its atexit stub, written out by address.
 extern unsigned int anonymous_namespace_PapyrusObjectStringToVar_local_static_guard;
@@ -125,13 +125,13 @@ bool PapyrusObjectStringToVar(const BSFixedString& aString, const Script* const 
             break;
         }
         default:
-            lambda_cd91c756_operator_call(aErrorFunctor, "unsupported object type");
+            TESScriptFunctions_Console_lambda_cd91c756_operator_call(aErrorFunctor, "unsupported object type");
             converted = false;
             break;
         }
     } else {
         TypeInfo tmp;
-        TypeInfo* pNew = BSScript_TypeInfo_ctor_BSScriptTypeInfo(&tmp, aspTargetType, false);
+        TypeInfo* pNew = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, aspTargetType, false);
         Variable old;
         unsigned __int64 oldType = arVar.VarType.uData;
         unsigned __int64 newType = pNew->uData;

@@ -3516,7 +3516,7 @@ class BSFixedString {
 public:
     BSFixedString(const char* text) throw();
     ~BSFixedString() throw();
-    BSFixedString& BSFixedString_operator_assign_BSFixedString_2(const BSFixedString& other) throw();
+    BSFixedString& BSFixedString_operator_assign_2(const BSFixedString& other) throw();
     const char* data;
 };
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw();
@@ -3544,7 +3544,7 @@ public:
     const NiPointer<CombatInventoryItem>& QEquippedItem() const;
 };
 
-bool RandomBoolChance_float(float chance);
+bool RandomBoolChance(float chance);
 
 class CombatBehaviorTreeNode_ctor_;
 void CombatBehaviorTreeNode_AddChild(CombatBehaviorTreeNode_ctor_* parent, CombatBehaviorTreeNode_ctor_* child) throw();
@@ -3693,7 +3693,7 @@ inline NodeHolder CreateHeld1(A arg) {
 template <class T, class V, class E>
 inline TreeBuilder CreateValueNode(const char* name, const E& e, TreeNode* child) {
     TreeNode* node = new CombatBehaviorTreeValueNodeT<V, E>(child, e);
-    child->name.BSFixedString_operator_assign_BSFixedString_2(BSFixedString(name));
+    child->name.BSFixedString_operator_assign_2(BSFixedString(name));
     char buffer[260];
     FormatTextBuffer(buffer, sizeof(buffer), "ValueNode - %s", name);
     return TreeBuilder(buffer, node);
@@ -3704,7 +3704,7 @@ inline TreeBuilder CreateRandom(const char* name, const E& e, bool flag, TreeNod
     TreeNode* node = new CombatBehaviorTreeConditionalNode<E>(e, flag);
     char buffer[260];
     FormatTextBuffer(buffer, sizeof(buffer), "RandomNode - %s", name);
-    node->name.BSFixedString_operator_assign_BSFixedString_2(BSFixedString(buffer));
+    node->name.BSFixedString_operator_assign_2(BSFixedString(buffer));
     CombatBehaviorTreeNode_AddChild(node, child);
     return TreeBuilder(name, child);
 }
@@ -3718,7 +3718,7 @@ typedef CombatBehaviorMemberFunc<CombatBehaviorEquipContext, const NiPointer<Com
 typedef CombatBehaviorExpression<EquipItemFunc> EquipItem;
 
 inline MagicChance ChanceTest(float (CombatBehaviorContextMagic::*func)() const) {
-    return CombatBehaviorFunc1<bool (*)(float), MagicFloat>(RandomBoolChance_float, MagicFloatFunc(func));
+    return CombatBehaviorFunc1<bool (*)(float), MagicFloat>(RandomBoolChance, MagicFloatFunc(func));
 }
 
 void CombatBehaviorTreeMagic_Initialize(CombatBehaviorTree* tree) {
@@ -3747,7 +3747,7 @@ void CombatBehaviorTreeMagic_Initialize(CombatBehaviorTree* tree) {
 }   // namespace ns_CombatBehaviorTreeMagic_Initialize
 
 // @f4 0x1411618e0
-namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorMagic {
+namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorContextMagic {
 // BSFixedString: a pooled engine string, one pointer wide. The constructor from text, assignment from text and the
 // destructor are bound by name; the move construction and move assignment are called by their addresses.
 class BSFixedString
@@ -3758,8 +3758,8 @@ public:
 
 	BSFixedString() {}
 	~BSFixedString();
-	BSFixedString* BSFixedString_ctor_BSFixedString_2(BSFixedString* a_other);
-	BSFixedString& BSFixedString_operator_assign_BSFixedString_2(BSFixedString&& a_other);
+	BSFixedString* BSFixedString_ctor_3(BSFixedString* a_other);
+	BSFixedString& BSFixedString_operator_assign_2(BSFixedString&& a_other);
 
 	const char* m_data;
 };
@@ -3773,8 +3773,8 @@ int FormatTextBuffer(char* a_buffer, size_t a_size, const char* a_format, ...);
 
 // src: RTTI (??_7?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorFunc1@P6A_NM@Z
 // V?$CombatBehaviorExpression@V?$CombatBehaviorMemberFunc@VCombatBehaviorContextMagic@@P81@EBAMXZ@@@@@@@@@@6B@ at
-// CombatBehaviorTreeConditionalNode_vftable_23, the vtable installed here).
-extern const void* const CombatBehaviorTreeConditionalNode_vftable_23;
+// CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorContextMagic, the vtable installed here).
+extern const void* const CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorContextMagic;
 
 // The magic context of the combat behaviour (its members are not used here).
 class CombatBehaviorContextMagic
@@ -3794,7 +3794,7 @@ struct RandomCondition
 	ChanceExpression m_argument;  // 08
 };
 
-bool RandomBoolChance_float(float a_chance);
+bool RandomBoolChance(float a_chance);
 
 // A behaviour-tree node: vtable, name, the rest of the base part (built by CombatBehaviorTreeNode_ctor).
 struct CombatBehaviorTreeNode
@@ -3830,10 +3830,10 @@ TreeNodeResult CombatBehaviorTree_AddNode(const char* a_name, TreeBuilder* a_bui
 
 // Creates a random node: a conditional node that passes with the given chance, named "RandomNode - <name>", hands
 // it to the builder and returns the builder's result for the name.
-TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorMagic(const char* a_name, const ChanceExpression* a_chance, TreeBuilder* a_builder)
+TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorContextMagic(const char* a_name, const ChanceExpression* a_chance, TreeBuilder* a_builder)
 {
 	RandomCondition condition;
-	condition.m_function = RandomBoolChance_float;
+	condition.m_function = RandomBoolChance;
 	condition.m_argument = *a_chance;
 
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -3842,7 +3842,7 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorMagic(const char* 
 	if (node)
 	{
 		CombatBehaviorTreeNode_ctor(node);
-		node->m_vtable = &CombatBehaviorTreeConditionalNode_vftable_23;
+		node->m_vtable = &CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorContextMagic;
 		node->m_condition = condition;
 		node->m_flag38 = true;
 	}
@@ -3853,14 +3853,14 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorMagic(const char* 
 
 	char buffer[260];
 	FormatTextBuffer(buffer, 260, "RandomNode - %s", a_name);
-	node->m_name.BSFixedString_operator_assign_BSFixedString_2(BSFixedString(buffer));
+	node->m_name.BSFixedString_operator_assign_2(BSFixedString(buffer));
 	CombatBehaviorTreeNode_AddChild(node, a_builder);
 	return CombatBehaviorTree_AddNode(a_name, a_builder);
 }
-}   // namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorMagic
+}   // namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorContextMagic
 
 // @f4 0x1411620f0
-namespace ns_CombatBehaviorTree_CreateObject_bool {
+namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorCastConcentrationSpell_bool {
 void CombatBehaviorTreeNode_ctor(void* node);
 
 struct __declspec(novtable) CombatBehaviorTreeNode {
@@ -3882,7 +3882,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* guard);
 
-CombatBehaviorTreeNode* CombatBehaviorTree_CreateObject_bool(const bool* param)
+CombatBehaviorTreeNode* CombatBehaviorTree_CreateObject_CombatBehaviorCastConcentrationSpell(const bool* param)
 {
     typedef CombatBehaviorTreeNodeObject1<CombatBehaviorCastConcentrationSpell, bool> Node;
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -3891,7 +3891,7 @@ CombatBehaviorTreeNode* CombatBehaviorTree_CreateObject_bool(const bool* param)
     void* mem = MemoryManager_Instance_cbuffer.Allocate(0x30, 0, false);
     return mem ? new (mem) Node(*param) : 0;
 }
-}   // namespace ns_CombatBehaviorTree_CreateObject_bool
+}   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorCastConcentrationSpell_bool
 
 // @f4 0x1411635c0
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_Enter {
@@ -3933,7 +3933,7 @@ public:
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Descend_u_int(uint32_t child);
+    void CombatBehaviorThread_Descend_uint(uint32_t child);
 
     CombatBehaviorStack stack;
     uint8_t pad010[0x108];
@@ -3978,18 +3978,18 @@ class BSTSingletonImplicit<CombatStaticBlackboardMemberArray<ContextBlackboard> 
 public:
     // BSTSingletonImplicit<CombatStaticBlackboardMemberArray<...CombatBehaviorContextMagic...>>::QInstance(void)  // src: modding
     // community (Buffout 4 PDB)
-    static CombatStaticBlackboardMemberArray<ContextBlackboard>* BSTSingletonImplicit_QInstance_CombatBehaviorMagic();
-    static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorMagic(); }
+    static CombatStaticBlackboardMemberArray<ContextBlackboard>* BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
+    static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic(); }
 };
 
 // The blackboard part of a context.  src: modding community (Buffout 4 PDB)
 template <class Blackboard>
 class CombatStaticBlackboard {
 public:
-    CombatStaticBlackboard() { CombatStaticBlackboard_ctor_CombatBehaviorMagic(); }
+    CombatStaticBlackboard() { CombatStaticBlackboard_ctor_CombatBehaviorContextMagic(); }
 
     // CombatStaticBlackboard<...Magic...>::CombatStaticBlackboard(void)  // src: modding community (Buffout 4 PDB)
-    CombatStaticBlackboard* CombatStaticBlackboard_ctor_CombatBehaviorMagic();
+    CombatStaticBlackboard* CombatStaticBlackboard_ctor_CombatBehaviorContextMagic();
 };
 
 // The context CombatBehaviorContextMagic behaviors run in.  src: RTTI (name); layout src: reasoned (32 bytes)
@@ -4027,7 +4027,7 @@ public:
         if (node == thread->activeNode) {
             context->Update();
             if (thread->state != 1) {
-                thread->CombatBehaviorThread_Descend_u_int(0);
+                thread->CombatBehaviorThread_Descend_uint(0);
             }
         }
     }

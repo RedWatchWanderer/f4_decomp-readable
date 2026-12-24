@@ -11,7 +11,7 @@ extern const char str_ShellExecuteExA[];
 
 extern "C" wchar_t* CreateUnicodeStringFromAscii(const char* text);
 extern "C" BOOL ValidateCreateProcessParameters(const wchar_t* commandLine, const wchar_t* applicationName, uint32_t checkSignature);
-extern "C" HMODULE nvLoadSystemLibraryExW_nvSecureLoadLibrary(const wchar_t* libraryName, void* unused);
+extern "C" HMODULE nvLoadSystemLibraryExW(const wchar_t* libraryName, void* unused);
 
 // src: PC_PDB_2019 0x14296c5f0
 extern "C" BOOL nvShellExecuteExA(SHELLEXECUTEINFOA* pExecInfo, BOOL checkForNvidiaSignature)
@@ -44,7 +44,7 @@ extern "C" BOOL nvShellExecuteExA(SHELLEXECUTEINFOA* pExecInfo, BOOL checkForNvi
 
     if (hModShell32 == 0)
     {
-        hModShell32 = nvLoadSystemLibraryExW_nvSecureLoadLibrary(nvShellExecuteExA_data, 0);
+        hModShell32 = nvLoadSystemLibraryExW(nvShellExecuteExA_data, 0);
         if (hModShell32 == 0)
             return FALSE;
     }

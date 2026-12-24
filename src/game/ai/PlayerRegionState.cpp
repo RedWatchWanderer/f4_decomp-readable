@@ -5,22 +5,24 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
+#include <windows.h>
+#include <new>
 
 // @f4 0x140f01870
-namespace ns_lambda_3917b636_operator_call_PlayerRegionState {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PlayerRegionState_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_PlayerRegionState(unsigned int* apValue, void** appObject)
+bool PlayerRegionState_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_PlayerRegionState
+}   // namespace ns_PlayerRegionState_lambda_3917b636_operator_call
 
 // @f4 0x140f018c0
-namespace ns_lambda_4b841932_operator_call_PlayerRegionState {
+namespace ns_PlayerRegionState_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -32,24 +34,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_PlayerRegionState(void* context, Entry** item)
+bool PlayerRegionState_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_PlayerRegionState
+}   // namespace ns_PlayerRegionState_lambda_4b841932_operator_call
 
 // @f4 0x140f01a00
 namespace ns_PlayerRegionState_dtor {
@@ -57,30 +59,30 @@ uint64_t BSTEventSource_BGSHotloadCompletedEvent_UnregisterSink(uint64_t, uint64
 uint64_t PlayerRegionState_Data_dtor(uint64_t);
 uint64_t BSTEventSource_BGSActorCellEvent_UnregisterSink(uint64_t, uint64_t);
 
-extern unsigned char PlayerRegionState_vftable[];
-extern unsigned char PlayerRegionState_vftable_2[];
-extern uint64_t BSTSingletonSDMBase_pinstanceS_17;
+extern unsigned char PlayerRegionState_vftable_BGSActorCellEvent[];
+extern unsigned char PlayerRegionState_vftable_BGSHotloadCompletedEvent[];
+extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern unsigned char BSTEventSink_BGSHotloadCompletedEvent_vftable[];
-extern uint64_t BSTSingletonSDMBase_pinstanceS_44;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 extern unsigned char BSTEventSink_BGSActorCellEvent_vftable[];
 
 uint64_t PlayerRegionState_dtor(uint64_t arg1)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(PlayerRegionState_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(PlayerRegionState_vftable_2);
-    const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_17;
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(PlayerRegionState_vftable_BGSActorCellEvent);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(PlayerRegionState_vftable_BGSHotloadCompletedEvent);
+    const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     BSTEventSource_BGSHotloadCompletedEvent_UnregisterSink(value3, arg1 + 0x8);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x70);
     if (value5 == 0) {
         const uint64_t callResult2 = PlayerRegionState_Data_dtor(arg1 + 0x18);
-        BSTSingletonSDMBase_pinstanceS_44 = 0;
+        BSTSingletonSDMBase_pinstanceS_PlayerRegionState = 0;
         *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_BGSHotloadCompletedEvent_vftable);
         *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSTEventSink_BGSActorCellEvent_vftable);
         return reinterpret_cast<uintptr_t>(BSTEventSink_BGSActorCellEvent_vftable);
     }
     const uint64_t callResult2 = BSTEventSource_BGSActorCellEvent_UnregisterSink(value5, arg1);
     PlayerRegionState_Data_dtor(arg1 + 0x18);
-    BSTSingletonSDMBase_pinstanceS_44 = 0;
+    BSTSingletonSDMBase_pinstanceS_PlayerRegionState = 0;
     *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_BGSHotloadCompletedEvent_vftable);
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSTEventSink_BGSActorCellEvent_vftable);
     return reinterpret_cast<uintptr_t>(BSTEventSink_BGSActorCellEvent_vftable);
@@ -120,7 +122,7 @@ class TableEntryArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
     // Calls the visitor on each entry until it asks to stop. The game keeps no unwind state across this call,
     // so it is declared as not throwing.
-    void BSTArray_CopyTo_BSTArray_TESRegionSound_BSTArrayHeapAllocator(TableVisitor& visitor) throw();
+    void BSTArray_CopyTo_TESRegionSound(TableVisitor& visitor) throw();
 };
 
 // src: reasoned name. An object that keeps a BSTArray of 16-byte entries at +0x18 behind a reader/writer lock
@@ -139,28 +141,28 @@ public:
 void LockedEntryTable::PlayerRegionState_GetRegionSoundsCopy(TableVisitor& visitor)
 {
     BSAutoReadLock locker(&lock);
-    entries.BSTArray_CopyTo_BSTArray_TESRegionSound_BSTArrayHeapAllocator(visitor);
+    entries.BSTArray_CopyTo_TESRegionSound(visitor);
 }
 }   // namespace ns_PlayerRegionState_GetRegionSoundsCopy
 
 // @f4 0x140f023a0
-namespace ns_lambda_fe015366_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PlayerRegionState_lambda_fe015366_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_fe015366_operator_call(unsigned int* apValue, void** appObject)
+bool PlayerRegionState_lambda_fe015366_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_fe015366_operator_call
+}   // namespace ns_PlayerRegionState_lambda_fe015366_operator_call
 
 // @f4 0x140f02420
-namespace ns_lambda_5475a809_operator_call {
+namespace ns_PlayerRegionState_lambda_5475a809_operator_call {
 extern "C" {
-    extern void* BSTSingletonSDMBase_pinstanceS;
-    void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, void* item, uint32_t id);
+    extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+    void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, void* item, uint32_t id);
 }
 
 struct PendingItem {
@@ -171,43 +173,43 @@ struct Source {
     uint32_t id;
 };
 
-bool lambda_5475a809_operator_call(Source* self, PendingItem* pending)
+bool PlayerRegionState_lambda_5475a809_operator_call(Source* self, PendingItem* pending)
 {
     void* item = pending->item;
     uint32_t id = self->id;
     if (!item) return false;
-    BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&((char*)BSTSingletonSDMBase_pinstanceS)[0x200], item, id);
+    BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB)[0x200], item, id);
     return false;
 }
-}   // namespace ns_lambda_5475a809_operator_call
+}   // namespace ns_PlayerRegionState_lambda_5475a809_operator_call
 
 // @f4 0x140f024b0
-namespace ns_lambda_4afbf95b_operator_call {
+namespace ns_PlayerRegionState_lambda_4afbf95b_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_4afbf95b_operator_call(void*, void** handle)
+bool PlayerRegionState_lambda_4afbf95b_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_4afbf95b_operator_call
+}   // namespace ns_PlayerRegionState_lambda_4afbf95b_operator_call
 
 // @f4 0x140f024d0
-namespace ns_lambda_4afbf95b_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_PlayerRegionState_lambda_4afbf95b_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_4afbf95b_helper_func_cdecl(void* apArg)
+bool PlayerRegionState_lambda_4afbf95b_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_4afbf95b_helper_func_cdecl
+}   // namespace ns_PlayerRegionState_lambda_4afbf95b_helper_func_cdecl
 
 // @f4 0x140f02520
-namespace ns_lambda_917d5d84_operator_call {
+namespace ns_PlayerRegionState_lambda_917d5d84_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -215,26 +217,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_917d5d84_operator_call(void* context, ManagedObject* const& object)
+bool PlayerRegionState_lambda_917d5d84_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_917d5d84_operator_call
+}   // namespace ns_PlayerRegionState_lambda_917d5d84_operator_call
 
 // @f4 0x140f02570
-namespace ns_lambda_917d5d84_helper_func_cdecl {
+namespace ns_PlayerRegionState_lambda_917d5d84_helper_func_cdecl {
 struct Asset
 {
     void* vtable;
@@ -249,28 +251,28 @@ struct AssetManager
     AssetRegistry* registry;
 };
 
-extern AssetManager* BSTSingletonSDMBase_pinstanceS;
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(AssetRegistry** registry, Asset* asset);
+extern AssetManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(AssetRegistry** registry, Asset* asset);
 
 inline void NotifyChangedAsset(Asset* asset, AssetManager* manager)
 {
     const uint32_t kind = asset->flags & 0x70000000u;
     if (kind == 0x10000000u || kind == 0x20000000u)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&manager->registry, asset);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&manager->registry, asset);
         (void)asset->flags;
     }
 }
 
-bool lambda_917d5d84_helper_func_cdecl(Asset* const& entry)
+bool PlayerRegionState_lambda_917d5d84_helper_func_cdecl(Asset* const& entry)
 {
-    NotifyChangedAsset(entry, BSTSingletonSDMBase_pinstanceS);
+    NotifyChangedAsset(entry, BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     return true;
 }
-}   // namespace ns_lambda_917d5d84_helper_func_cdecl
+}   // namespace ns_PlayerRegionState_lambda_917d5d84_helper_func_cdecl
 
 // @f4 0x140f02640
-namespace ns_BSTArray_CopyTo_BSTArray_TESRegionSound_BSTArrayHeapAllocator {
+namespace ns_BSTArray_CopyTo_TESRegionSound {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -356,7 +358,7 @@ public:
 
 // Copies the items of source into target, reusing target's items first and adding the rest; false when target
 // cannot be grown.
-bool BSTArray_CopyTo_BSTArray_TESRegionSound_BSTArrayHeapAllocator(const Unknown_Array* source, Unknown_Array* target)
+bool BSTArray_CopyTo_TESRegionSound(const Unknown_Array* source, Unknown_Array* target)
 {
     bool result = true;
     if (target->size >= source->size) {
@@ -381,10 +383,10 @@ bool BSTArray_CopyTo_BSTArray_TESRegionSound_BSTArrayHeapAllocator(const Unknown
     }
     return result;
 }
-}   // namespace ns_BSTArray_CopyTo_BSTArray_TESRegionSound_BSTArrayHeapAllocator
+}   // namespace ns_BSTArray_CopyTo_TESRegionSound
 
 // @f4 0x140f027d0
-namespace ns_BSTArray_ForEach_RegionSetIntersectTester {
+namespace ns_BSTArray_ForEach_TESRegion {
 namespace BSContainer {
 // src: PDB 1.10.155 (BSVisit::BSVisitControl)
 enum ForEachResult {
@@ -437,7 +439,7 @@ struct RegionSetIntersectTester {
 };
 
 // BSTArray<TESRegion*,BSTArrayHeapAllocator>::ForEach<RegionSetIntersectTester>  // src: PC_PDB_2019 0x140f027d0
-BSContainer::ForEachResult BSTArray_ForEach_RegionSetIntersectTester(RegionArray* array, RegionSetIntersectTester* functor)
+BSContainer::ForEachResult BSTArray_ForEach_TESRegion(RegionArray* array, RegionSetIntersectTester* functor)
 {
     RegionIterator it;
     TESRegion** end;
@@ -479,7 +481,7 @@ BSContainer::ForEachResult BSTArray_ForEach_RegionSetIntersectTester(RegionArray
     }
     return BSContainer::kContinue;
 }
-}   // namespace ns_BSTArray_ForEach_RegionSetIntersectTester
+}   // namespace ns_BSTArray_ForEach_TESRegion
 
 // @f4 0x140f02a40
 namespace ns_PlayerRegionState_scalar_deleting_dtor {
@@ -633,59 +635,59 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PlayerRegionState
 
 // @f4 0x142aacfa0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerRegionState {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerRegionState();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerRegionState()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerRegionState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerRegionState
 
 // @f4 0x142aacfb0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PlayerRegionState {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PlayerRegionState();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PlayerRegionState()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PlayerRegionState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PlayerRegionState
 
 // @f4 0x142aacfc0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerRegionState {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerRegionState();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerRegionState()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerRegionState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerRegionState
 
 // @f4 0x142aacfd0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_4 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerRegionState {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_4();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerRegionState();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerRegionState()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerRegionState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerRegionState
 
 // @f4 0x142aacfe0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_5 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PlayerRegionState {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_5();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PlayerRegionState();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PlayerRegionState()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PlayerRegionState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PlayerRegionState
 
 // @f4 0x142aacff0
 namespace ns_init_DEG_15_PlayerRegionState {
@@ -698,6 +700,103 @@ void init_DEG_15_PlayerRegionState()
 	DEG_15_PlayerRegionState = real_41700000 * DEG_1_PlayerRegionState;
 }
 }   // namespace ns_init_DEG_15_PlayerRegionState
+
+// @f4 0x142aad010
+namespace ns_init_DEG_1_PlayerRegionState {
+extern float DEG_TO_RAD_PlayerRegionState;
+extern float DEG_1_PlayerRegionState;
+
+void init_DEG_1_PlayerRegionState()
+{
+    DEG_1_PlayerRegionState = DEG_TO_RAD_PlayerRegionState;
+}
+}   // namespace ns_init_DEG_1_PlayerRegionState
+
+// @f4 0x142aad030
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PlayerRegionState {
+extern unsigned char EmptyIdentifierSC_PlayerRegionState[];
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_PlayerRegionState()
+{
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PlayerRegionState, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PlayerRegionState
+
+// @f4 0x142aad040
+namespace ns_init_bhkConvert_fBS2HkScaleSC_PlayerRegionState {
+extern float fHk2BSScaleSC_PlayerRegionState;
+extern float fBS2HkScaleSC_PlayerRegionState;
+
+float init_bhkConvert_fBS2HkScaleSC_PlayerRegionState()
+{
+    fBS2HkScaleSC_PlayerRegionState = 1.0f / fHk2BSScaleSC_PlayerRegionState;
+    return 1.0f / fHk2BSScaleSC_PlayerRegionState;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PlayerRegionState
+
+// @f4 0x142aad060
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PlayerRegionState {
+extern float DEG_15_PlayerRegionState;
+extern float fMaxAngleToConsiderForwardC_PlayerRegionState;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_PlayerRegionState()
+{
+    fMaxAngleToConsiderForwardC_PlayerRegionState = DEG_15_PlayerRegionState;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PlayerRegionState
+
+// @f4 0x142aad080
+namespace ns_init_Movement_Constants_fSmallAngleS_PlayerRegionState {
+extern float DEG_1_PlayerRegionState;
+extern float fSmallAngleS_PlayerRegionState;
+
+void init_Movement_Constants_fSmallAngleS_PlayerRegionState()
+{
+    fSmallAngleS_PlayerRegionState = DEG_1_PlayerRegionState;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_PlayerRegionState
+
+// @f4 0x142aad0a0
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PlayerRegionState {
+extern float DEG_1_PlayerRegionState;
+extern float fSmallAngleSpeedS_PlayerRegionState;
+
+void init_Movement_Constants_fSmallAngleSpeedS_PlayerRegionState()
+{
+    fSmallAngleSpeedS_PlayerRegionState = DEG_1_PlayerRegionState;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PlayerRegionState
+
+// @f4 0x142aad0c0
+namespace ns_init_bhkConvert_vBS2HkScaleSC_PlayerRegionState {
+extern float fBS2HkScaleSC_PlayerRegionState;
+extern float vBS2HkScaleSC_PlayerRegionState;
+extern float vBS2HkScaleSC_m128_f32_1_PlayerRegionState;
+extern float vBS2HkScaleSC_m128_f32_2_PlayerRegionState;
+
+void init_bhkConvert_vBS2HkScaleSC_PlayerRegionState()
+{
+	vBS2HkScaleSC_PlayerRegionState = fBS2HkScaleSC_PlayerRegionState;
+	vBS2HkScaleSC_m128_f32_1_PlayerRegionState = fBS2HkScaleSC_PlayerRegionState;
+	vBS2HkScaleSC_m128_f32_2_PlayerRegionState = fBS2HkScaleSC_PlayerRegionState;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_PlayerRegionState
+
+// @f4 0x142aad0f0
+namespace ns_init_bhkConvert_vHk2BSScaleSC_PlayerRegionState {
+extern float fHk2BSScaleSC_PlayerRegionState;
+extern float vHk2BSScaleSC_PlayerRegionState;
+extern float vHk2BSScaleSC_m128_f32_1_PlayerRegionState;
+extern float vHk2BSScaleSC_m128_f32_2_PlayerRegionState;
+
+void init_bhkConvert_vHk2BSScaleSC_PlayerRegionState()
+{
+	vHk2BSScaleSC_PlayerRegionState = fHk2BSScaleSC_PlayerRegionState;
+	vHk2BSScaleSC_m128_f32_1_PlayerRegionState = fHk2BSScaleSC_PlayerRegionState;
+	vHk2BSScaleSC_m128_f32_2_PlayerRegionState = fHk2BSScaleSC_PlayerRegionState;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PlayerRegionState
 
 // @f4 0x142be4400
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerRegionState {
@@ -712,12 +811,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -729,46 +828,46 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerRegionState
 
 // @f4 0x142be4460
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerRegionState {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerRegionState()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerRegionState
 
 // @f4 0x142be4470
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PlayerRegionState {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PlayerRegionState()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PlayerRegionState
 
 // @f4 0x142be4480
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerRegionState {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerRegionState()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerRegionState
 
 // @f4 0x142be4490
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerRegionState {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerRegionState()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerRegionState
 
 // @f4 0x142be44a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PlayerRegionState {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PlayerRegionState()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PlayerRegionState_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PlayerRegionState

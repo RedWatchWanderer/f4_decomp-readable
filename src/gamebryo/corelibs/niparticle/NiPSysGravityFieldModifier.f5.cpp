@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x141c72f70
-namespace ns_NiPSysGravityFieldModifier_ctor_void {
+namespace ns_NiPSysGravityFieldModifier_ctor {
 struct NiPoint3 {
     float x, y, z;
     NiPoint3() {}
@@ -30,7 +30,7 @@ protected:
 };
 
 extern const NiPoint3 NiPoint3_UNIT_Y;
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 class NiPSysGravityFieldModifier : public NiPSysFieldModifier {
 protected:
@@ -47,7 +47,7 @@ NiPSysGravityFieldModifier::NiPSysGravityFieldModifier()
     m_kDirection = kDown;
     m_kUnitDirection = kDown;
     m_kUnitDirection.Unitize();
-    if (m_kUnitDirection == NiPoint3_ZERO_2)
+    if (m_kUnitDirection == NiPoint3_ZERO)
         m_kUnitDirection = -NiPoint3_UNIT_Y;
 }
-}   // namespace ns_NiPSysGravityFieldModifier_ctor_void
+}   // namespace ns_NiPSysGravityFieldModifier_ctor

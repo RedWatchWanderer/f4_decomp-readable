@@ -5,6 +5,7 @@
 #include <new>
 #include <cstddef>
 #include <cstdint>
+#include <xmmintrin.h>
 
 // @f4 0x141bd1350
 namespace ns_NiFloatExtraData_CopyMembers {
@@ -228,10 +229,10 @@ namespace ns_NiFloatExtraData_ctor {
 // this stand-in only forwards to it.
 class __declspec(novtable) Base {
 public:
-    Base() { NiExtraData_ctor_void(); }
+    Base() { NiExtraData_ctor(); }
     virtual ~Base();
 
-    void NiExtraData_ctor_void();  // the base part's constructor body
+    void NiExtraData_ctor();  // the base part's constructor body
 
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -300,3 +301,18 @@ const NiRTTI* NiFloatExtraData::GetRTTI() const
     return &NiFloatExtraData_ms_RTTI;
 }
 }   // namespace ns_NiFloatExtraData_GetRTTI
+
+// @f4 0x142aeff00
+namespace ns_init_NiFloatExtraData_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiFloatExtraData_ms_RTTI;
+extern TypeInfo NiExtraData_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiFloatExtraData type by name.  src: STRING "NiFloatExtraData"
+void init_NiFloatExtraData_ms_RTTI()
+{
+    NiRTTI_ctor(&NiFloatExtraData_ms_RTTI, "NiFloatExtraData", &NiExtraData_ms_RTTI);
+}
+}   // namespace ns_init_NiFloatExtraData_ms_RTTI

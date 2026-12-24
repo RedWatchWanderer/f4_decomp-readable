@@ -263,7 +263,7 @@ public:
 extern "C" hkSimdFloat32 g_vectorfConstants_28_m128_f32_0;
 
 // buildSdfJacobians
-void buildSdfJacobians_hknpSignedDistanceFieldCollisionDetector(const hknpSimulationThreadContext& tl, const hknpInternalCollideSharedData& sharedData,
+void buildSdfJacobians(const hknpSimulationThreadContext& tl, const hknpInternalCollideSharedData& sharedData,
                        const hknpCdBody& cdBodyA, const hknpCdBody& cdBodyB, hkBlockStreamBase::Reader* contactReader,
                        hkBlockStreamBase::Consumer* cvxCachesReader, hknpCollisionCacheWriter* childCdCacheWriter,
                        hknpCsContactJacInjector* jacInjector);
@@ -314,7 +314,7 @@ void hknpSignedDistanceFieldCollisionDetector::collideWithChildren(const hknpSim
         cvxCachesReader.setToRange(tl.m_heapAllocator, childCdCacheStream, childCdCacheStreamPpu,
                                    &cdCache->m_childCacheRange);
 
-        buildSdfJacobians_hknpSignedDistanceFieldCollisionDetector(tl, sharedData, *cdBodyA, *cdBodyB, &contactReader, &cvxCachesReader, childCdCacheWriter,
+        buildSdfJacobians(tl, sharedData, *cdBodyA, *cdBodyB, &contactReader, &cvxCachesReader, childCdCacheWriter,
                           jacInjector);
     }
 

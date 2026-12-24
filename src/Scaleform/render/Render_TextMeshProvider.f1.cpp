@@ -3,7 +3,7 @@
 #include <math.h>
 
 // @f4 0x142468900
-namespace ns_Scaleform_Alg_QuickSortSliced_Render_TextMeshProvider {
+namespace ns_Scaleform_Alg_QuickSortSliced_TmpTextMeshEntry {
 namespace Scaleform {
 namespace Alg {
 
@@ -145,7 +145,7 @@ void QuickSortSliced(
 
 }  // namespace Alg
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_Alg_QuickSortSliced_Render_TextMeshProvider
+}   // namespace ns_Scaleform_Alg_QuickSortSliced_TmpTextMeshEntry
 
 // @f4 0x14246b9c0
 namespace ns_Scaleform_Render_VectorGlyphShape_GetData {

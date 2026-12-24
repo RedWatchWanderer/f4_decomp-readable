@@ -42,11 +42,11 @@ HttpRequest::~HttpRequest() {
 namespace ns_bnet_BeamAuthenticationRequest_ctor {
 namespace bnet {
 
-struct HttpRequestBase_bnet_HttpRequest_ctor_13
+struct HttpRequestBase_bnet_HttpRequest_ctor_BeamAuthResult
 {
-    HttpRequestBase_bnet_HttpRequest_ctor_13(int kind, void* a, void* b, int flag, void* extra, bool c);
+    HttpRequestBase_bnet_HttpRequest_ctor_BeamAuthResult(int kind, void* a, void* b, int flag, void* extra, bool c);
     virtual void v0();
-    virtual ~HttpRequestBase_bnet_HttpRequest_ctor_13();
+    virtual ~HttpRequestBase_bnet_HttpRequest_ctor_BeamAuthResult();
     char pad[0x215d8 - 8];
 };
 
@@ -55,14 +55,14 @@ void bnet_BaseHttpRequest_AddFingerprint(void* r);
 void bnet_BaseHttpRequest_AddContentType(void* r, const char* ct);
 
 // src: PC_PDB_2019 (vtable ??_7BeamAuthenticationRequest@bnet@@6B@)
-struct BeamAuthenticationRequest : HttpRequestBase_bnet_HttpRequest_ctor_13
+struct BeamAuthenticationRequest : HttpRequestBase_bnet_HttpRequest_ctor_BeamAuthResult
 {
     BeamAuthenticationRequest(void* a, void* b, void* extra);
     virtual void v0();
 };
 
 BeamAuthenticationRequest::BeamAuthenticationRequest(void* a, void* b, void* extra)
-    : HttpRequestBase_bnet_HttpRequest_ctor_13(1, a, b, 1, extra, false)
+    : HttpRequestBase_bnet_HttpRequest_ctor_BeamAuthResult(1, a, b, 1, extra, false)
 {
     bnet_BaseHttpRequest_AddBNETorBEAMKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
@@ -74,8 +74,8 @@ BeamAuthenticationRequest::BeamAuthenticationRequest(void* a, void* b, void* ext
 
 // @f4 0x1426de4c0
 namespace ns_bnet_BeamAuthenticationRequest_GetAdditionalInfo {
-extern uint8_t string_3160;
-extern uint8_t string_3159;
+extern uint8_t str_Possible_causes_Invalid_or_missing_X_Cli_4;
+extern uint8_t str_Possible_causes_Empty_or_malformed_JSON_3;
 
 struct GameData
 {
@@ -91,10 +91,10 @@ void* bnet_BeamAuthenticationRequest_GetAdditionalInfo(GameData* gameData, int i
     switch (index)
     {
     case 0x190:
-        return &string_3159;
+        return &str_Possible_causes_Empty_or_malformed_JSON_3;
     case 0x191:
         if (index == index)
-            return &string_3160;
+            return &str_Possible_causes_Invalid_or_missing_X_Cli_4;
         break;
     }
     void* result = gameData->unk22648;

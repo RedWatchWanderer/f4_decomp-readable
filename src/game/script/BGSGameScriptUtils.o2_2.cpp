@@ -183,7 +183,7 @@ void init_GameScript_sStoryInfectionEventNameC()
 
 // @f4 0x142ad5220
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptUtils {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptUtils[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -191,7 +191,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptUtils()
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptUtils()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptUtils, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptUtils, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptUtils);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptUtils
@@ -301,10 +301,10 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptUtils() { BSFixedSt
 namespace ns_atexit_GameScript_sNoneObjNameC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char sNoneObjNameC_BGSGameScriptUtils;
+extern char sNoneObjNameC;
 void BSFixedString_dtor(void *object);
 
-void atexit_GameScript_sNoneObjNameC() { BSFixedString_dtor(&sNoneObjNameC_BGSGameScriptUtils); }
+void atexit_GameScript_sNoneObjNameC() { BSFixedString_dtor(&sNoneObjNameC); }
 }   // namespace ns_atexit_GameScript_sNoneObjNameC
 
 // @f4 0x142bf7bf0

@@ -3,7 +3,7 @@
 #include <new>
 
 // @f4 0x14232c190
-namespace ns_Scaleform_ConstructorMov_Scaleform_Render_Primitive_MeshEntry_Construct_void_Scaleform_Render_Primitive_MeshEntry {
+namespace ns_Scaleform_ConstructorMov_Scaleform_Render_Primitive_MeshEntry_Construct_2 {
 // src: PC_PDB_2019 0x14232c190 (Scaleform::ConstructorMov<Scaleform::Render::Primitive::MeshEntry>::Construct, Scaleform/Render/Render_Primitive.cpp)
 
 namespace Scaleform
@@ -105,7 +105,7 @@ namespace Scaleform
 
     template class ConstructorMov<Render::Primitive::MeshEntry>;
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_Primitive_MeshEntry_Construct_void_Scaleform_Render_Primitive_MeshEntry
+}   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_Primitive_MeshEntry_Construct_2
 
 // @f4 0x14232d2f0
 namespace ns_Scaleform_Render_ComplexMesh_InitFillRecords {
@@ -131,7 +131,7 @@ namespace Scaleform
 }
 
 // Scaleform::Render::FillTypeMergeTable (src: PDB 1.10.155)
-extern Scaleform::Render::FillTypeMergeInfo FillTypeMergeTable_Render_Primitive[11];
+extern Scaleform::Render::FillTypeMergeInfo FillTypeMergeTable[11];
 
 namespace Scaleform
 {
@@ -721,7 +721,7 @@ namespace Scaleform
         // its caller; the compiler inlines it into CreateMergedFill, as in the game.
         PrimitiveFillType GetMergedFillType(FillType ft0, FillType ft1, unsigned int mergeFlags)
         {
-            FillTypeMergeInfo* prow = FillTypeMergeTable_Render_Primitive;
+            FillTypeMergeInfo* prow = FillTypeMergeTable;
             do
             {
                 if ((prow->F0 == ft0) && (mergeFlags == prow->MergeFlags))
@@ -875,7 +875,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_ComplexMesh_InitFillRecords
 
 // @f4 0x14232d960
-namespace ns_Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Render_Primitive_MeshEntry {
+namespace ns_Scaleform_ArrayBase_InsertAt_Primitive {
 // Scaleform is built against the static C runtime: memmove is called directly, not through the import table, so this
 // unit declares it itself instead of including the CRT headers (f4_common.h includes <string.h>, whose dllimport
 // declaration gives the import-table call). Placement new is declared here for the same reason.
@@ -1281,7 +1281,7 @@ public:
 template void ArrayBase<ArrayData<Render::Primitive::MeshEntry, AllocatorLH<Render::Primitive::MeshEntry, 2>, ArrayDefaultPolicy> >::InsertAt(UPInt index, const ValueType& val);
 
 }
-}   // namespace ns_Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Render_Primitive_MeshEntry
+}   // namespace ns_Scaleform_ArrayBase_InsertAt_Primitive
 
 // @f4 0x14232f4d0
 namespace ns_Scaleform_Render_ComplexMesh_updateFills {

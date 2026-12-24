@@ -7,14 +7,14 @@
 
 // @f4 0x141ce50f0
 namespace ns_BSPSysMultiTargetEmitterCtlr_CreateClone {
-extern __declspec(thread) int etMemContextS_2;
-struct Context { int previous;Context(int value):previous(etMemContextS_2){etMemContextS_2=value;}~Context(){etMemContextS_2=previous;} };
+extern __declspec(thread) int etMemContextS;
+struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 
 extern void* BSPSysMultiTargetEmitterCtlr_vftable[];
-struct Base_NiPSysEmitterCtlr_ctor_void{void** vtable;char rest[0x78];Base_NiPSysEmitterCtlr_ctor_void();};
-struct Object_BSPSysMultiTargetEmitterCtlr_CreateClone:Base_NiPSysEmitterCtlr_ctor_void {void* pointer;unsigned short flags;Object_BSPSysMultiTargetEmitterCtlr_CreateClone(){vtable=BSPSysMultiTargetEmitterCtlr_vftable;pointer=0;flags=0;}static void* operator new(size_t size){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(size,0,false);}void NiPSysEmitterCtlr_CopyMembers(Object_BSPSysMultiTargetEmitterCtlr_CreateClone*,void*);Object_BSPSysMultiTargetEmitterCtlr_CreateClone* BSPSysMultiTargetEmitterCtlr_CreateClone(void*);};
+struct Base_NiPSysEmitterCtlr_ctor{void** vtable;char rest[0x78];Base_NiPSysEmitterCtlr_ctor();};
+struct Object_BSPSysMultiTargetEmitterCtlr_CreateClone:Base_NiPSysEmitterCtlr_ctor {void* pointer;unsigned short flags;Object_BSPSysMultiTargetEmitterCtlr_CreateClone(){vtable=BSPSysMultiTargetEmitterCtlr_vftable;pointer=0;flags=0;}static void* operator new(size_t size){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(size,0,false);}void NiPSysEmitterCtlr_CopyMembers(Object_BSPSysMultiTargetEmitterCtlr_CreateClone*,void*);Object_BSPSysMultiTargetEmitterCtlr_CreateClone* BSPSysMultiTargetEmitterCtlr_CreateClone(void*);};
 Object_BSPSysMultiTargetEmitterCtlr_CreateClone* Object_BSPSysMultiTargetEmitterCtlr_CreateClone::BSPSysMultiTargetEmitterCtlr_CreateClone(void* args){Context context(0x3b);Object_BSPSysMultiTargetEmitterCtlr_CreateClone* result=new Object_BSPSysMultiTargetEmitterCtlr_CreateClone;NiPSysEmitterCtlr_CopyMembers(result,args);result->flags=flags;return result;}
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_CreateClone
 
@@ -43,12 +43,12 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

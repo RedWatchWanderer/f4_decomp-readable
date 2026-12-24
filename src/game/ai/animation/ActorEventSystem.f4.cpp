@@ -18,7 +18,7 @@ class DoNothingUnhandledPolicy
 {
 };
 
-extern const char string_2[];   // string_2
+extern const char str_empty[];   // str_empty
 
 bool operator==(const BSFixedString& string, const char* text);
 
@@ -36,7 +36,7 @@ public:
     BSStringT(const char* text) : pString(0), sLen(0), sMaxLen(0) { Set(text, 0); }
     bool Set(const char* text, unsigned __int64 length);
     BSStringT& operator+=(const char* text);
-    operator const char*() const { return pString ? pString : string_2; }
+    operator const char*() const { return pString ? pString : str_empty; }
 
     char* pString;              // 0x108
     unsigned short sLen;        // 0x110
@@ -240,15 +240,15 @@ struct NoOpPreviousValueFunctor
 {
 };
 
-extern HandlerEntry BSTScatterTableKernel_deadbeef_252;   // BSTScatterTableKernel_deadbeef_252
+extern HandlerEntry BSTScatterTableKernel_deadbeef_IHandlerFunctor_Actor;   // BSTScatterTableKernel_deadbeef_IHandlerFunctor_Actor
 
 // Q14: stand-in declarations for same-unit BSTScatterTable bodies; noalias reflects that they only access memory through their arguments.
 __declspec(noalias) bool BSTScatterTableKernel_SetAt_ActorEventSystem(void* table, HandlerEntry* entries, unsigned int hash, const BSFixedString* key, const HandlerFunctorPointer* value, const NoOpPreviousValueFunctor* previousValueFunctor);
-__declspec(noalias) void BSTScatterTableBase_Rehash_ActorEventSystem(void* table);
-void BSTScatterTableBase_ctor_ActorEventSystem(void* table, unsigned int reserve);
-__declspec(noalias) void BSTScatterTableBase_ForEachImpl_ActorEventSystem(void* table, void** destination);
-void BSTScatterTableKernel_NoOpFunctor_ActorEventSystem_2(const BSFixedString& key, const HandlerFunctorPointer& value);
-__declspec(noalias) void BSTScatterTableBase_KillTable_ActorEventSystem_2(void* table, void (*entryDestroy)(const BSFixedString&, const HandlerFunctorPointer&), bool clear);
+__declspec(noalias) void BSTScatterTableBase_Rehash_IHandlerFunctor_Actor(void* table);
+void BSTScatterTableBase_ctor_IHandlerFunctor(void* table, unsigned int reserve);
+__declspec(noalias) void BSTScatterTableBase_ForEachImpl_IHandlerFunctor(void* table, void** destination);
+void BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_Actor(const BSFixedString& key, const HandlerFunctorPointer& value);
+__declspec(noalias) void BSTScatterTableBase_KillTable_IHandlerFunctor_Actor(void* table, void (*entryDestroy)(const BSFixedString&, const HandlerFunctorPointer&), bool clear);
 
 struct HandlerScatterTable
 {
@@ -261,10 +261,10 @@ struct HandlerScatterTable
     HandlerEntry* pTable;
 
     HandlerScatterTable()
-        : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(&BSTScatterTableKernel_deadbeef_252), pTable(0)
+        : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(&BSTScatterTableKernel_deadbeef_IHandlerFunctor_Actor), pTable(0)
     {
     }
-    explicit HandlerScatterTable(unsigned int reserve) { BSTScatterTableBase_ctor_ActorEventSystem(this, reserve); }
+    explicit HandlerScatterTable(unsigned int reserve) { BSTScatterTableBase_ctor_IHandlerFunctor(this, reserve); }
 
     HandlerEntry* FindEntry(const BSFixedString& key) const
     {
@@ -328,7 +328,7 @@ struct HandlerScatterTable
     {
         NoOpPreviousValueFunctor previousValueFunctor;
         while (!BSTScatterTableKernel_SetAt_ActorEventSystem(this, pTable, hash, &key, &value, &previousValueFunctor))
-            BSTScatterTableBase_Rehash_ActorEventSystem(this);
+            BSTScatterTableBase_Rehash_IHandlerFunctor_Actor(this);
     }
 };
 
@@ -345,9 +345,9 @@ public:
     BSTHashMap(const BSTHashMap& src) : table(src.QCount())
     {
         BSTHashMap* p = this;
-        BSTScatterTableBase_ForEachImpl_ActorEventSystem(const_cast<HandlerScatterTable*>(&src.table), reinterpret_cast<void**>(&p));
+        BSTScatterTableBase_ForEachImpl_IHandlerFunctor(const_cast<HandlerScatterTable*>(&src.table), reinterpret_cast<void**>(&p));
     }
-    ~BSTHashMap() { BSTScatterTableBase_KillTable_ActorEventSystem_2(&table, BSTScatterTableKernel_NoOpFunctor_ActorEventSystem_2, true); }
+    ~BSTHashMap() { BSTScatterTableBase_KillTable_IHandlerFunctor_Actor(&table, BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_Actor, true); }
 
     unsigned int QCount() const { return table.uiSize - table.uiFree; }
 
@@ -357,10 +357,10 @@ public:
 
 typedef BSTHashMap<BSFixedString, HandlerFunctorPointer, BSTDefaultScatterTable> HandlerMap;
 
-extern const char string_859[];   // string_859
-extern const char string_35[];   // string_35
-extern const char string_860[];   // string_860
-extern const char string_319[];   // string_319
+extern const char str_empty_40[];   // str_empty_40
+extern const char str_empty_12[];   // str_empty_12
+extern const char str_BackupResponse[];   // str_BackupResponse
+extern const char str_txt[];   // str_txt
 
 struct ResponseRefCount
 {
@@ -432,7 +432,7 @@ struct HandlerFactoryManager
     HandlerFactoryTable table;
 };
 
-HandlerFactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+HandlerFactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 struct HandlerDictionary
 {
@@ -442,20 +442,20 @@ struct HandlerDictionary
 };
 
 extern BSFixedString ResponseDefinitionRootDirSC;          // ResponseDefinitionRootDirSC
-extern HandlerDictionary* BSTSingletonSDMBase_pinstanceS_297;     // BSTSingletonSDMBase_pinstanceS_297
-extern void* BSTSingletonSDMBase_pinstanceS_294;                  // BSTSingletonSDMBase_pinstanceS_294
+extern HandlerDictionary* BSTSingletonSDMBase_pinstanceS_IHandlerFunctor;     // BSTSingletonSDMBase_pinstanceS_IHandlerFunctor
+extern void* BSTSingletonSDMBase_pinstanceS_BSResponse;                  // BSTSingletonSDMBase_pinstanceS_BSResponse
 
 typedef BSResponse<BSFixedString, Actor, BSFixedString, DoNothingUnhandledPolicy> ResponseObject;
 typedef BSTSmartPointer<ResponseObject> ResponsePointer;
 
-bool BSTObjectDictionary_getObjectDefinition_Actor(void* dictionary, const BSFixedString* key, ResponsePointer* returnedObject);
+bool BSTObjectDictionary_getObjectDefinition_BSResponse(void* dictionary, const BSFixedString* key, ResponsePointer* returnedObject);
 
 namespace
 {
 
 struct ActorAnimationResponseDictionaryLookup
 {
-    void operator()(const BSFixedString& key, ResponsePointer& spBackup) const { BSTObjectDictionary_getObjectDefinition_Actor(BSTSingletonSDMBase_pinstanceS_294, &key, &spBackup); }
+    void operator()(const BSFixedString& key, ResponsePointer& spBackup) const { BSTObjectDictionary_getObjectDefinition_BSResponse(BSTSingletonSDMBase_pinstanceS_BSResponse, &key, &spBackup); }
 };
 
 template <class T>
@@ -467,8 +467,8 @@ bool LoadResponseDefinition<ActorAnimationResponseDictionaryLookup>(const BSFixe
 {
     BSStaticStringT<260> smyPath(ResponseDefinitionRootDirSC.QString());
     const char* pIdentifier = arsIdentifier.QString();
-    FilePathUtilities::Join(smyPath.pString ? smyPath.pString : string_2, pIdentifier, smyPath);
-    smyPath += string_319;
+    FilePathUtilities::Join(smyPath.pString ? smyPath.pString : str_empty, pIdentifier, smyPath);
+    smyPath += str_txt;
 
     bool bResult = false;
     BSTSmartPointer<BSResource::Stream> spstream;
@@ -493,26 +493,26 @@ bool LoadResponseDefinition<ActorAnimationResponseDictionaryLookup>(const BSFixe
                 iLen = static_cast<int>(strlen(cmyBufferA));
                 if (iLen != 0 && cmyBufferA[0] != '\r')
                 {
-                    char* pKeyToken = strtok_s(cmyBufferA, string_859, &pcontext);
+                    char* pKeyToken = strtok_s(cmyBufferA, str_empty_40, &pcontext);
                     if (pKeyToken != 0)
                     {
-                        char* pValueToken = strtok_s(0, string_35, &pcontext);
+                        char* pValueToken = strtok_s(0, str_empty_12, &pcontext);
                         BSFixedString skey(pKeyToken);
                         BSFixedString svalue(BSStringUtilities::Rstrip(pValueToken + 2));
-                        if (skey == string_860)
+                        if (skey == str_BackupResponse)
                         {
                             arFunctor(svalue, spbackupResponse);
                         }
                         else
                         {
-                            HandlerDictionary* pDictionary = BSTSingletonSDMBase_pinstanceS_297;
+                            HandlerDictionary* pDictionary = BSTSingletonSDMBase_pinstanceS_IHandlerFunctor;
                             HandlerFunctorPointer sphandlerFunctor;
                             bool bValidHandler = true;
                             {
                                 BSAutoLock<BSSpinLock> autoLock(pDictionary->lock);
                                 if (!pDictionary->table.GetAt(svalue, sphandlerFunctor))
                                 {
-                                    HandlerFactoryManager* pFactoryManager = BSTSingletonImplicit_QInstance_ActorEventSystem();
+                                    HandlerFactoryManager* pFactoryManager = BSTSingletonImplicit_QInstance_IHandlerFunctor();
                                     FactoryEntry* pFactoryEntry = pFactoryManager->table.FindEntry(svalue);
                                     IHandlerFunctor<Actor, BSFixedString>* pNewHandler = 0;
                                     if (pFactoryEntry == 0 || pFactoryEntry->value.pPtr == 0 || (pNewHandler = pFactoryEntry->value.pPtr->Create()) == 0)
@@ -582,7 +582,7 @@ class DoNothingUnhandledPolicy
 {
 };
 
-extern const char string_2[];   // string_2
+extern const char str_empty[];   // str_empty
 
 bool operator==(const BSFixedString& string, const char* text);
 
@@ -600,7 +600,7 @@ public:
     BSStringT(const char* text) : pString(0), sLen(0), sMaxLen(0) { Set(text, 0); }
     bool Set(const char* text, unsigned __int64 length);
     BSStringT& operator+=(const char* text);
-    operator const char*() const { return pString ? pString : string_2; }
+    operator const char*() const { return pString ? pString : str_empty; }
 
     char* pString;              // 0x108
     unsigned short sLen;        // 0x110
@@ -816,15 +816,15 @@ struct NoOpPreviousValueFunctor
 {
 };
 
-extern HandlerEntry BSTScatterTableKernel_deadbeef_252;   // BSTScatterTableKernel_deadbeef_252
+extern HandlerEntry BSTScatterTableKernel_deadbeef_IHandlerFunctor_Actor;   // BSTScatterTableKernel_deadbeef_IHandlerFunctor_Actor
 
 // Q14: stand-in declarations for same-unit BSTScatterTable bodies; noalias reflects that they only access memory through their arguments.
 __declspec(noalias) bool BSTScatterTableKernel_SetAt_ActorEventSystem(void* table, HandlerEntry* entries, unsigned int hash, const BSFixedString* key, const HandlerFunctorPointer* value, const NoOpPreviousValueFunctor* previousValueFunctor);
-__declspec(noalias) void BSTScatterTableBase_Rehash_ActorEventSystem(void* table);
-void BSTScatterTableBase_ctor_ActorEventSystem(void* table, unsigned int reserve);
-__declspec(noalias) void BSTScatterTableBase_ForEachImpl_ActorEventSystem(void* table, void** destination);
-void BSTScatterTableKernel_NoOpFunctor_ActorEventSystem_2(const BSFixedString& key, const HandlerFunctorPointer& value);
-__declspec(noalias) void BSTScatterTableBase_KillTable_ActorEventSystem_2(void* table, void (*entryDestroy)(const BSFixedString&, const HandlerFunctorPointer&), bool clear);
+__declspec(noalias) void BSTScatterTableBase_Rehash_IHandlerFunctor_Actor(void* table);
+void BSTScatterTableBase_ctor_IHandlerFunctor(void* table, unsigned int reserve);
+__declspec(noalias) void BSTScatterTableBase_ForEachImpl_IHandlerFunctor(void* table, void** destination);
+void BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_Actor(const BSFixedString& key, const HandlerFunctorPointer& value);
+__declspec(noalias) void BSTScatterTableBase_KillTable_IHandlerFunctor_Actor(void* table, void (*entryDestroy)(const BSFixedString&, const HandlerFunctorPointer&), bool clear);
 
 struct HandlerScatterTable
 {
@@ -837,10 +837,10 @@ struct HandlerScatterTable
     HandlerEntry* pTable;
 
     HandlerScatterTable()
-        : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(&BSTScatterTableKernel_deadbeef_252), pTable(0)
+        : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(&BSTScatterTableKernel_deadbeef_IHandlerFunctor_Actor), pTable(0)
     {
     }
-    explicit HandlerScatterTable(unsigned int reserve) { BSTScatterTableBase_ctor_ActorEventSystem(this, reserve); }
+    explicit HandlerScatterTable(unsigned int reserve) { BSTScatterTableBase_ctor_IHandlerFunctor(this, reserve); }
 
     HandlerEntry* FindEntry(const BSFixedString& key) const
     {
@@ -904,7 +904,7 @@ struct HandlerScatterTable
     {
         NoOpPreviousValueFunctor previousValueFunctor;
         while (!BSTScatterTableKernel_SetAt_ActorEventSystem(this, pTable, hash, &key, &value, &previousValueFunctor))
-            BSTScatterTableBase_Rehash_ActorEventSystem(this);
+            BSTScatterTableBase_Rehash_IHandlerFunctor_Actor(this);
     }
 };
 
@@ -921,9 +921,9 @@ public:
     BSTHashMap(unsigned int reserve, const BSTHashMap& src) : table(reserve)
     {
         BSTHashMap* p = this;
-        BSTScatterTableBase_ForEachImpl_ActorEventSystem(const_cast<HandlerScatterTable*>(&src.table), reinterpret_cast<void**>(&p));
+        BSTScatterTableBase_ForEachImpl_IHandlerFunctor(const_cast<HandlerScatterTable*>(&src.table), reinterpret_cast<void**>(&p));
     }
-    ~BSTHashMap() { BSTScatterTableBase_KillTable_ActorEventSystem_2(&table, BSTScatterTableKernel_NoOpFunctor_ActorEventSystem_2, true); }
+    ~BSTHashMap() { BSTScatterTableBase_KillTable_IHandlerFunctor_Actor(&table, BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_Actor, true); }
 
     unsigned int QCount() const { return table.uiSize - table.uiFree; }
 
@@ -933,10 +933,10 @@ public:
 
 typedef BSTHashMap<BSFixedString, HandlerFunctorPointer, BSTDefaultScatterTable> HandlerMap;
 
-extern const char string_859[];   // string_859
-extern const char string_35[];   // string_35
-extern const char string_860[];   // string_860
-extern const char string_319[];   // string_319
+extern const char str_empty_40[];   // str_empty_40
+extern const char str_empty_12[];   // str_empty_12
+extern const char str_BackupResponse[];   // str_BackupResponse
+extern const char str_txt[];   // str_txt
 
 struct ResponseRefCount
 {
@@ -1008,7 +1008,7 @@ struct HandlerFactoryManager
     HandlerFactoryTable table;
 };
 
-HandlerFactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+HandlerFactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 struct HandlerDictionary
 {
@@ -1018,7 +1018,7 @@ struct HandlerDictionary
 };
 
 extern BSFixedString ResponseDefinitionRootDirSC;          // ResponseDefinitionRootDirSC
-extern HandlerDictionary* BSTSingletonSDMBase_pinstanceS_297;     // BSTSingletonSDMBase_pinstanceS_297
+extern HandlerDictionary* BSTSingletonSDMBase_pinstanceS_IHandlerFunctor;     // BSTSingletonSDMBase_pinstanceS_IHandlerFunctor
 
 typedef BSResponse<BSFixedString, Actor, BSFixedString, DoNothingUnhandledPolicy> ResponseObject;
 typedef BSTSmartPointer<ResponseObject> ResponsePointer;
@@ -1095,8 +1095,8 @@ bool LoadResponseDefinition<MapResponseLookup>(const BSFixedString& arsIdentifie
 {
     BSStaticStringT<260> smyPath(ResponseDefinitionRootDirSC.QString());
     const char* pIdentifier = arsIdentifier.QString();
-    FilePathUtilities::Join(smyPath.pString ? smyPath.pString : string_2, pIdentifier, smyPath);
-    smyPath += string_319;
+    FilePathUtilities::Join(smyPath.pString ? smyPath.pString : str_empty, pIdentifier, smyPath);
+    smyPath += str_txt;
 
     bool bResult = false;
     BSTSmartPointer<BSResource::Stream> spstream;
@@ -1121,26 +1121,26 @@ bool LoadResponseDefinition<MapResponseLookup>(const BSFixedString& arsIdentifie
                 iLen = static_cast<int>(strlen(cmyBufferA));
                 if (iLen != 0 && cmyBufferA[0] != '\r')
                 {
-                    char* pKeyToken = strtok_s(cmyBufferA, string_859, &pcontext);
+                    char* pKeyToken = strtok_s(cmyBufferA, str_empty_40, &pcontext);
                     if (pKeyToken != 0)
                     {
-                        char* pValueToken = strtok_s(0, string_35, &pcontext);
+                        char* pValueToken = strtok_s(0, str_empty_12, &pcontext);
                         BSFixedString skey(pKeyToken);
                         BSFixedString svalue(BSStringUtilities::Rstrip(pValueToken + 2));
-                        if (skey == string_860)
+                        if (skey == str_BackupResponse)
                         {
                             arFunctor(svalue, spbackupResponse);
                         }
                         else
                         {
-                            HandlerDictionary* pDictionary = BSTSingletonSDMBase_pinstanceS_297;
+                            HandlerDictionary* pDictionary = BSTSingletonSDMBase_pinstanceS_IHandlerFunctor;
                             HandlerFunctorPointer sphandlerFunctor;
                             bool bValidHandler = true;
                             {
                                 BSAutoLock<BSSpinLock> autoLock(pDictionary->lock);
                                 if (!pDictionary->table.GetAt(svalue, sphandlerFunctor))
                                 {
-                                    HandlerFactoryManager* pFactoryManager = BSTSingletonImplicit_QInstance_ActorEventSystem();
+                                    HandlerFactoryManager* pFactoryManager = BSTSingletonImplicit_QInstance_IHandlerFunctor();
                                     FactoryEntry* pFactoryEntry = pFactoryManager->table.FindEntry(svalue);
                                     IHandlerFunctor<Actor, BSFixedString>* pNewHandler = 0;
                                     if (pFactoryEntry == 0 || pFactoryEntry->value.pPtr == 0 || (pNewHandler = pFactoryEntry->value.pPtr->Create()) == 0)

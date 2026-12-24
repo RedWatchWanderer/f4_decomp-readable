@@ -117,17 +117,17 @@ public:
 class BSTEventSource_ControlsRemappedEvent;
 extern void BSTEventSource_ControlsRemappedEvent_Notify(BSTEventSource_ControlsRemappedEvent *self, ControlsRemappedEvent const &arEvent) throw();
 
-extern BSInputDeviceManager *BSTSingletonSDMBase_pinstanceS_116;
-extern ControlMap *BSTSingletonSDMBase_pinstanceS_84;
-extern char *BSTSingletonSDMBase_pinstanceS_8;
-extern char *BSTSingletonSDMBase_pinstanceS_219;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_118[];
+extern BSInputDeviceManager *BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
+extern ControlMap *BSTSingletonSDMBase_pinstanceS_ControlMap;
+extern char *BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char *BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ControlsRemappedEvent[];
 extern char *BSTGlobalEvent_EventSource_ControlsRemappedEvent_ctor(void *self, void *apKillSDMEventSource) throw();
 
 __forceinline BSTEventSource_ControlsRemappedEvent *GetControlsRemappedEventSource() {
-  if (!BSTSingletonSDMBase_pinstanceS_219)
-    BSTSingletonSDMBase_pinstanceS_219 = BSTGlobalEvent_EventSource_ControlsRemappedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_118, BSTSingletonSDMBase_pinstanceS_8 + 16);
-  return (BSTEventSource_ControlsRemappedEvent *)(BSTSingletonSDMBase_pinstanceS_219 + 16);
+  if (!BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent)
+    BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent = BSTGlobalEvent_EventSource_ControlsRemappedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ControlsRemappedEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 16);
+  return (BSTEventSource_ControlsRemappedEvent *)(BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent + 16);
 }
 
 namespace nsStartMenu_InputMapping {
@@ -156,12 +156,12 @@ void RemapHandler::PerformInputProcessing(const InputEvent *apQueueHead) {
   while (spMoviePtr && pEvent) {
     if (pEvent->eEventType == 0) {
       const ButtonEvent *pButton = static_cast<const ButtonEvent *>(pEvent);
-      if (((BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_116) && pButton->eDeviceType == 2) ||
-           (!BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_116) && (unsigned int)pButton->eDeviceType <= 1)) &&
+      if (((BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && pButton->eDeviceType == 2) ||
+           (!BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && (unsigned int)pButton->eDeviceType <= 1)) &&
           pButton->fValue == 0.0f && pButton->fHeldDownSecs >= 0.0f) {
         BSFixedString remapEventName(strRemapEventName);
         bool bRemapped = false;
-        if (ControlMap_RemapButton(BSTSingletonSDMBase_pinstanceS_84, remapEventName, pButton->eDeviceType, pButton->iIDCode)) {
+        if (ControlMap_RemapButton(BSTSingletonSDMBase_pinstanceS_ControlMap, remapEventName, pButton->eDeviceType, pButton->iIDCode)) {
           bRemapped = true;
           EntryList.RemoveElements(0, -1);
           DoSendInputMappings(*spMoviePtr, EntryList);

@@ -46,7 +46,7 @@ namespace ns_NavMeshSearchSLPoint_BuildPathToSafeStraightLine {
 void BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(void* p);                       // avoid-node array DecRefCount
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* p);                       // small-array allocator Deallocate
 void BSTArrayBase_dtor(void* p);                       // BSTArrayBase destructor
-void BSTArray_dtor_NavMeshSearchClosePoint_3(void* p);                       // navmesh smart-pointer array destructor
+void BSTArray_dtor_BSNavmesh_256(void* p);                       // navmesh smart-pointer array destructor
 void BSNavmeshSearchFilters_ctor(void* filters, const void* request, const void* highLevel, const void* badNodes);
 bool BSNavmeshSearch_BuildNodePath(void* self, const void* start, const void* goal, void* nodes, void* links, void* filters, const void* navmesh);
 void INavmeshSearchFilterSet_dtor(void* p);                       // filter-set base destructor
@@ -118,7 +118,7 @@ bool NavMeshSearchSLPoint::BuildPathToSafeStraightLine(BSFastNavmeshTriLocation&
             (reinterpret_cast<ReleaseFn*>(ref->vftable))[0](ref, 1);
         }
     }
-    BSTArray_dtor_NavMeshSearchClosePoint_3(filters.navmeshes);
+    BSTArray_dtor_BSNavmesh_256(filters.navmeshes);
     INavmeshSearchFilterSet_dtor(&filters);
     return result;
 }

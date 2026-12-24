@@ -11,13 +11,15 @@
 #include "NiObject.h"
 #include <stddef.h>
 #include <string.h>
+#include <windows.h>
 #include "BSTArray.h"
+#include "BSSpinLock.h"
 
 // @f4 0x141b9a610
 namespace ns_BSGeometrySegmentFlagData_EnableAll {
 extern unsigned char BSGeometrySegmentFlagData_SegmentBoneDefaultC[];
 extern unsigned char BSGeometrySegmentFlagData_SegmentBoneDisabledC[];
-extern "C" void BSFixedString_operator_assign_BSFixedString(__int64, __int64);
+extern "C" void BSFixedString_operator_assign(__int64, __int64);
 extern "C" __declspec(noalias) void BSTScatterTableBase_ConditionalRemoveImpl_lambda_41e01226(__int64, __int64);
 extern "C" __declspec(noalias) void BSTScatterTableBase_ConditionalRemoveImpl_lambda_9b87c4e2(__int64, __int64);
 
@@ -44,7 +46,7 @@ void BSGeometrySegmentFlagData_EnableAll(__int64 a0)
     __int64 v1020;
     if ((__int64)*(__int64*)((char*)(v1004)) == v1002) {
         v1005 = (__int64)((__int64)BSGeometrySegmentFlagData_SegmentBoneDefaultC);
-        BSFixedString_operator_assign_BSFixedString((__int64)(v1004), (__int64)(v1005));
+        BSFixedString_operator_assign((__int64)(v1004), (__int64)(v1005));
         Help_1(v1019, v1003, v1020, v_lh0);
         BSTScatterTableBase_ConditionalRemoveImpl_lambda_41e01226((__int64)(v1019), (__int64)(v1020));
         return;
@@ -382,13 +384,13 @@ void BSGeometrySegmentFlagData::ApplyTo(BSGeometrySegmentData& arData) const
 
 // @f4 0x141b9a9c0
 namespace ns_BSGeometrySegmentFlagData_operator_assign {
-void BSFixedString_operator_assign_BSFixedString(unsigned __int64, unsigned __int64);
-void BSTHashMapBase_CopyTo_BSGeometrySegmentData(unsigned __int64, unsigned __int64);
+void BSFixedString_operator_assign(unsigned __int64, unsigned __int64);
+void BSTHashMapBase_CopyTo_uint_BSFixedString(unsigned __int64, unsigned __int64);
 
 unsigned __int64 BSGeometrySegmentFlagData_operator_assign(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 {
-	BSFixedString_operator_assign_BSFixedString(auiArg0 + 0x30, auiArg1 + 0x30);
-	BSTHashMapBase_CopyTo_BSGeometrySegmentData(auiArg1, auiArg0);
+	BSFixedString_operator_assign(auiArg0 + 0x30, auiArg1 + 0x30);
+	BSTHashMapBase_CopyTo_uint_BSFixedString(auiArg1, auiArg0);
 	return auiArg0;
 }
 }   // namespace ns_BSGeometrySegmentFlagData_operator_assign
@@ -405,7 +407,7 @@ void BSGeometrySegmentData_CopyFrom(void* obj, void* self);
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char BSGeometrySegmentData_vftable;
-__declspec(thread) extern int etMemContextS_2;
+__declspec(thread) extern int etMemContextS;
 }
 
 struct BSGeometrySegmentData {
@@ -421,8 +423,8 @@ struct BSGeometrySegmentData {
 // Saves the thread-local state slot on entry and restores it on exit.
 struct StateGuard {
     int saved;
-    StateGuard() : saved(etMemContextS_2) { etMemContextS_2 = 0x3b; }
-    ~StateGuard() { etMemContextS_2 = saved; }
+    StateGuard() : saved(etMemContextS) { etMemContextS = 0x3b; }
+    ~StateGuard() { etMemContextS = saved; }
 };
 
 void* BSGeometrySegmentData_CreateClone(void* self, void* arg)
@@ -605,7 +607,7 @@ void BSGeometrySegmentData_IsEqual(void)
 }   // namespace ns_BSGeometrySegmentData_IsEqual
 
 // @f4 0x141b9c4b0
-namespace ns_BSGeometrySegmentData_ctor_void {
+namespace ns_BSGeometrySegmentData_ctor {
 // BSGeometrySegmentData vtable.  src: RTTI (??_7BSGeometrySegmentData@@6B@)
 extern "C" char BSGeometrySegmentData_vftable[];
 
@@ -627,7 +629,7 @@ struct BSGeometrySegmentData {
 };
 
 // Constructs the geometry segment data.  src: RTTI (BSGeometrySegmentData)
-BSGeometrySegmentData* BSGeometrySegmentData_ctor_void(BSGeometrySegmentData* self)
+BSGeometrySegmentData* BSGeometrySegmentData_ctor(BSGeometrySegmentData* self)
 {
     NiObject_ctor(self);
     self->m_pVTable = BSGeometrySegmentData_vftable;
@@ -641,10 +643,10 @@ BSGeometrySegmentData* BSGeometrySegmentData_ctor_void(BSGeometrySegmentData* se
     BSGeometrySegmentData_Init(self, 0, 0);
     return self;
 }
-}   // namespace ns_BSGeometrySegmentData_ctor_void
+}   // namespace ns_BSGeometrySegmentData_ctor
 
 // @f4 0x141b9c500
-namespace ns_BSGeometrySegmentData_ctor_BSGeometrySegmentData {
+namespace ns_BSGeometrySegmentData_ctor_BSTSmartPointer {
 extern "C" void NiObject_ctor(void* self);
 extern "C" void BSGeometrySegmentData_Init(void* self, uint32_t a, uint32_t b);
 extern "C" void BSGeometrySegmentSharedData_dtor(void* self);
@@ -668,7 +670,7 @@ struct Cls {
     uint32_t unk38;
 };
 
-extern "C" Cls* BSGeometrySegmentData_ctor_BSGeometrySegmentData(Cls* self, uint32_t a, uint32_t b, void** src)
+extern "C" Cls* BSGeometrySegmentData_ctor_BSTSmartPointer(Cls* self, uint32_t a, uint32_t b, void** src)
 {
     NiObject_ctor(self);
     self->vftable = &BSGeometrySegmentData_vftable;
@@ -694,10 +696,10 @@ extern "C" Cls* BSGeometrySegmentData_ctor_BSGeometrySegmentData(Cls* self, uint
     }
     return self;
 }
-}   // namespace ns_BSGeometrySegmentData_ctor_BSGeometrySegmentData
+}   // namespace ns_BSGeometrySegmentData_ctor_BSTSmartPointer
 
 // @f4 0x141b9c5c0
-namespace ns_BSGeometrySegmentData_ctor_u_int_u_int {
+namespace ns_BSGeometrySegmentData_ctor_uint {
 extern "C" {
 void NiObject_ctor(void* obj);
 void BSGeometrySegmentData_Init(void* obj, uint32_t a, uint32_t b);
@@ -715,7 +717,7 @@ struct BSGeometrySegmentData {
 };
 
 // Constructs a geometry segment record and registers it with the segment table.
-BSGeometrySegmentData* BSGeometrySegmentData_ctor_u_int_u_int(BSGeometrySegmentData* self, uint32_t a, uint32_t b)
+BSGeometrySegmentData* BSGeometrySegmentData_ctor_uint(BSGeometrySegmentData* self, uint32_t a, uint32_t b)
 {
     NiObject_ctor(self);
     self->vptr = &BSGeometrySegmentData_vftable;
@@ -726,7 +728,7 @@ BSGeometrySegmentData* BSGeometrySegmentData_ctor_u_int_u_int(BSGeometrySegmentD
     BSGeometrySegmentData_Init(self, a, b);
     return self;
 }
-}   // namespace ns_BSGeometrySegmentData_ctor_u_int_u_int
+}   // namespace ns_BSGeometrySegmentData_ctor_uint
 
 // @f4 0x141b9c620
 namespace ns_BSGeometrySegmentData_dtor {
@@ -1152,7 +1154,7 @@ struct NameTable {
 extern "C" const void* BSFixedString_QString(void* argument);
 
 // Hashes the name into the caller's word.  src: reasoned name
-extern "C" uint32_t* BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uint32_t* hash, const void* name, int mode, int seed);
+extern "C" uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* hash, const void* name, int mode, int seed);
 
 // Allocates the record that receives a matched slot.  src: reasoned name
 extern "C" uint32_t* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve(void* context);
@@ -1164,7 +1166,7 @@ void BSGeometrySegmentData_GetSubSegmentIndicesForBone(NameTable* self, uint32_t
 {
     const void* name = BSFixedString_QString(argument);
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&hash, name, 1, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, name, 1, 0);
 
     if (index == self->defaultSlot)
         index = 0;
@@ -1217,7 +1219,7 @@ struct Segments {
   unsigned root;
 };
 struct ScrapHeap;
-void *ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap *, size_t, size_t);
+void *ScrapHeap_Allocate(ScrapHeap *, size_t, size_t);
 struct Block {
   unsigned values[32];
   Block *next;
@@ -1282,7 +1284,7 @@ void CollectMatchingSubsegments(Segments *geometry, unsigned segment,
             out->freeList = block->next;
           else
             block = static_cast<Block *>(
-                ScrapHeap_Allocate_u_int64_u_int64(out->heap, sizeof(Block), 16));
+                ScrapHeap_Allocate(out->heap, sizeof(Block), 16));
           if (block) {
             block->next = 0;
             *out->tailLink = block;
@@ -1458,7 +1460,7 @@ class BSGeometrySegmentData;
 struct ClearSegmentFunctor
 {
     BSGeometrySegmentData* self;
-    void lambda_dbb55ffc_operator_call(unsigned int index) const;
+    void BSGeometrySegmentData_lambda_dbb55ffc_operator_call(unsigned int index) const;
 };
 
 class BSGeometrySegmentData
@@ -1545,7 +1547,7 @@ void BSGeometrySegmentData::SetAllSegmentsEmpty(unsigned int segmentID)
 {
     const ClearSegmentFunctor clear = { this };
     if (segmentID != AllSegments) {
-        clear.lambda_dbb55ffc_operator_call(segmentID);
+        clear.BSGeometrySegmentData_lambda_dbb55ffc_operator_call(segmentID);
         return;
     }
 
@@ -3160,7 +3162,7 @@ void BSGeometrySegmentData::RemoveEmptySubSegments()
 }   // namespace ns_BSGeometrySegmentData_RemoveEmptySubSegments
 
 // @f4 0x141b9e950
-namespace ns_lambda_dbb55ffc_operator_call {
+namespace ns_BSGeometrySegmentData_lambda_dbb55ffc_operator_call {
 struct Segment {
     unsigned int startIndex;
     unsigned int numPrimitives;
@@ -3227,7 +3229,7 @@ struct Closure {
 };
 
 // src: PC_PDB_2019 0x141b9e950
-void lambda_dbb55ffc_operator_call(const Closure* closure, unsigned int aSegment)
+void BSGeometrySegmentData_lambda_dbb55ffc_operator_call(const Closure* closure, unsigned int aSegment)
 {
     const Segment& segment = closure->data->segments[closure->data->GetIndex(aSegment, 0xFF)];
     for (unsigned int i = 0; i < segment.numSubSegments; ++i) {
@@ -3235,10 +3237,10 @@ void lambda_dbb55ffc_operator_call(const Closure* closure, unsigned int aSegment
     }
     closure->data->Disable(aSegment, 0xFF);
 }
-}   // namespace ns_lambda_dbb55ffc_operator_call
+}   // namespace ns_BSGeometrySegmentData_lambda_dbb55ffc_operator_call
 
 // @f4 0x141b9eb60
-namespace ns_lambda_ca1f0a0e_operator_call {
+namespace ns_BSGeometrySegmentData_lambda_ca1f0a0e_operator_call {
 struct ChannelRecord
 {
     uint32_t id;
@@ -3273,7 +3275,7 @@ struct ChannelHandle
 
 void BSGeometrySegmentData_DisableSegment(ChannelRegistry* registry, uint32_t bank, uint32_t channel, uint32_t flags);
 
-uint32_t lambda_ca1f0a0e_operator_call(ChannelHandle* handle, uint32_t packedChannel)
+uint32_t BSGeometrySegmentData_lambda_ca1f0a0e_operator_call(ChannelHandle* handle, uint32_t packedChannel)
 {
     ChannelRegistry* registry = handle->registry;
     uint32_t bank = static_cast<uint8_t>(packedChannel >> 16);
@@ -3302,10 +3304,10 @@ uint32_t lambda_ca1f0a0e_operator_call(ChannelHandle* handle, uint32_t packedCha
     }
     return 1;
 }
-}   // namespace ns_lambda_ca1f0a0e_operator_call
+}   // namespace ns_BSGeometrySegmentData_lambda_ca1f0a0e_operator_call
 
 // @f4 0x141b9ec10
-namespace ns_lambda_19397571_operator_call {
+namespace ns_BSGeometrySegmentData_lambda_19397571_operator_call {
 struct RecordEntry
 {
     uint8_t reserved0[0xc];
@@ -3335,14 +3337,14 @@ struct RecordCursor
 {
     RecordSet* set;
 
-    int32_t lambda_19397571_operator_call(uint32_t packedId);
+    int32_t BSGeometrySegmentData_lambda_19397571_operator_call(uint32_t packedId);
 };
 
 void BSGeometrySegmentData_EnableSegment(RecordSet* set, uint32_t group, uint32_t sub, uint32_t flags);
 
 // Looks up the record named by a packed id (group in bits 16-23, sub-record in bits 8-15) and always returns 1;
 // an unknown or enabled record is handed to the fallback routine.
-int32_t RecordCursor::lambda_19397571_operator_call(uint32_t packedId)
+int32_t RecordCursor::BSGeometrySegmentData_lambda_19397571_operator_call(uint32_t packedId)
 {
     RecordSet* recordSet = set;
     uint32_t group = (packedId >> 16) & 0xff;
@@ -3377,17 +3379,17 @@ int32_t RecordCursor::lambda_19397571_operator_call(uint32_t packedId)
     }
     return 1;
 }
-}   // namespace ns_lambda_19397571_operator_call
+}   // namespace ns_BSGeometrySegmentData_lambda_19397571_operator_call
 
 // @f4 0x141b9ecc0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSGeometrySegmentData {
-extern void* BSFixedString_operator_assign_BSFixedString(void* dst, const void* src);
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_AlwaysMatchExtractValueFunctor {
+extern void* BSFixedString_operator_assign(void* dst, const void* src);
 extern void BSFixedString_dtor(void* str);
 
 struct FixedStr {
     uint64_t data;
     __forceinline FixedStr& operator=(const FixedStr& o) {
-        BSFixedString_operator_assign_BSFixedString(this, &o);
+        BSFixedString_operator_assign(this, &o);
         return *this;
     }
     __forceinline ~FixedStr() {
@@ -3451,14 +3453,14 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, con
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSGeometrySegmentData
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_AlwaysMatchExtractValueFunctor
 
 // @f4 0x141b9edd0
 namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_lambda_41e01226 {
 extern "C" {
-void __fastcall BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+void __fastcall BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 extern const char* BSGeometrySegmentFlagData_SegmentBoneDefaultC;
-void* __fastcall BSFixedString_operator_assign_BSFixedString(void* dst, const void* src);
+void* __fastcall BSFixedString_operator_assign(void* dst, const void* src);
 void __fastcall BSFixedString_dtor(void* obj);
 }
 
@@ -3505,7 +3507,7 @@ void IterScatterTable::PurgeMatchingEntries() {
                 IterEntry* toFree;
                 if (next == sentinel) {
                     uint32_t h;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&h, cur->key, 0);
+                    BSCRC32_GenerateCRC_2(&h, cur->key, 0);
                     IterEntry* bucket = &entries[h & (capacity - 1)];
                     if (bucket != cur) {
                         while (bucket->next != cur) {
@@ -3517,7 +3519,7 @@ void IterScatterTable::PurgeMatchingEntries() {
                     ++cur;
                 } else {
                 cur->key = next->key;
-                BSFixedString_operator_assign_BSFixedString(&cur->val, &next->val);
+                BSFixedString_operator_assign(&cur->val, &next->val);
                 cur->next = next->next;
                     if (next < cur) {
                         ++cur;
@@ -3548,9 +3550,9 @@ void IterScatterTable::PurgeMatchingEntries() {
 // @f4 0x141b9ef40
 namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_lambda_9b87c4e2 {
 extern "C" {
-void __fastcall BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+void __fastcall BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 extern const char* BSGeometrySegmentFlagData_SegmentBoneDisabledC;
-void* __fastcall BSFixedString_operator_assign_BSFixedString(void* dst, const void* src);
+void* __fastcall BSFixedString_operator_assign(void* dst, const void* src);
 void __fastcall BSFixedString_dtor(void* obj);
 }
 
@@ -3597,7 +3599,7 @@ void IterScatterTable::BSTScatterTableBase_ConditionalRemoveImpl_lambda_9b87c4e2
                 IterEntry* toFree;
                 if (next == sentinel) {
                     uint32_t h;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&h, cur->key, 0);
+                    BSCRC32_GenerateCRC_2(&h, cur->key, 0);
                     IterEntry* bucket = &entries[h & (capacity - 1)];
                     if (bucket != cur) {
                         while (bucket->next != cur) {
@@ -3609,7 +3611,7 @@ void IterScatterTable::BSTScatterTableBase_ConditionalRemoveImpl_lambda_9b87c4e2
                     ++cur;
                 } else {
                 cur->key = next->key;
-                BSFixedString_operator_assign_BSFixedString(&cur->val, &next->val);
+                BSFixedString_operator_assign(&cur->val, &next->val);
                 cur->next = next->next;
                     if (next < cur) {
                         ++cur;
@@ -3638,7 +3640,7 @@ void IterScatterTable::BSTScatterTableBase_ConditionalRemoveImpl_lambda_9b87c4e2
 }   // namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_lambda_9b87c4e2
 
 // @f4 0x141b9f0b0
-namespace ns_BSTHashMapBase_CopyTo_BSGeometrySegmentData {
+namespace ns_BSTHashMapBase_CopyTo_uint_BSFixedString {
 // An interned engine string; only its destruction is needed here.
 // src: RTTI (??1BSFixedString@@QEAA@XZ)
 class BSFixedString {
@@ -3673,10 +3675,10 @@ struct MapHolder {
 };
 
 // Releases an entry's value and its key.  src: reasoned name
-extern "C" void BSTScatterTableKernel_NoOpFunctor_u_int_BSFixedString(void* entry, void* key);
+extern "C" void BSTScatterTableKernel_NoOpFunctor_uint_BSFixedString(void* entry, void* key);
 
 // Copies the source map's entries into the holder.  src: reasoned name
-extern "C" void BSTScatterTableBase_ForEachImpl_BSGeometrySegmentData(StringMap* source, MapHolder** target);
+extern "C" void BSTScatterTableBase_ForEachImpl_uint_BSFixedString(StringMap* source, MapHolder** target);
 
 // Empties the target map and then refills it from the source map.
 // src: reasoned name
@@ -3691,7 +3693,7 @@ void AssignMap(MapHolder* source, MapHolder* target)
         while (remaining != 0) {
             --remaining;
             if (entry->value != NULL) {
-                BSTScatterTableKernel_NoOpFunctor_u_int_BSFixedString(entry, &entry->key);
+                BSTScatterTableKernel_NoOpFunctor_uint_BSFixedString(entry, &entry->key);
                 entry->value = NULL;
                 entry->key.~BSFixedString();
             }
@@ -3705,16 +3707,16 @@ void AssignMap(MapHolder* source, MapHolder* target)
     target->map.field0c = target->map.count;
 
     MapHolder* holder = target;
-    BSTScatterTableBase_ForEachImpl_BSGeometrySegmentData(&source->map, &holder);
+    BSTScatterTableBase_ForEachImpl_uint_BSFixedString(&source->map, &holder);
 }
-}   // namespace ns_BSTHashMapBase_CopyTo_BSGeometrySegmentData
+}   // namespace ns_BSTHashMapBase_CopyTo_uint_BSFixedString
 
 // @f4 0x141b9f380
-namespace ns_BSTScatterTableBase_ForEachImpl_BSGeometrySegmentData {
+namespace ns_BSTScatterTableBase_ForEachImpl_uint_BSFixedString {
 extern "C" {
-    void BSCRC32_GenerateCRC_u_int_u_int_u_int(void* outHash, uint32_t key, int seed);
+    void BSCRC32_GenerateCRC_2(void* outHash, uint32_t key, int seed);
     bool BSTScatterTableKernel_SetAt_BGSSaveLoadManager(void* tbl, void* entries, uint32_t hash, const uint32_t* keyPtr, const void* valPtr, void* outCreated);
-    void BSTScatterTableBase_Rehash_BGSSaveLoadManager(void* tbl);
+    void BSTScatterTableBase_Rehash_uint_BSFixedString(void* tbl);
 }
 
 struct Val {
@@ -3738,11 +3740,11 @@ struct Table {
     {
         uint32_t h;
         bool created;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&h, k, 0);
+        BSCRC32_GenerateCRC_2(&h, k, 0);
         uint32_t hh = h;
         if (!BSTScatterTableKernel_SetAt_BGSSaveLoadManager(this, entries, hh, &k, &v, &created)) {
             do {
-                BSTScatterTableBase_Rehash_BGSSaveLoadManager(this);
+                BSTScatterTableBase_Rehash_uint_BSFixedString(this);
             } while (!BSTScatterTableKernel_SetAt_BGSSaveLoadManager(this, entries, hh, &k, &v, &created));
         }
     }
@@ -3792,7 +3794,7 @@ void SrcTable::ForEachImpl(DstWrap* dst)
         } while (cur < end && !cur->next);
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_BSGeometrySegmentData
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_uint_BSFixedString
 
 // @f4 0x141b9f4a0
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_19397571 {
@@ -4303,7 +4305,7 @@ void NiBinaryStreamSave_unsigned_short(CharStream* stream, const unsigned short*
 }   // namespace ns_NiBinaryStreamSave_unsigned_short
 
 // @f4 0x141b9f890
-namespace ns_NiStreamLoadBinary_char_NiStream_char_u_int {
+namespace ns_NiStreamLoadBinary_char_NiStream_uint {
 // A Gamebryo byte stream.  src: RTTI
 class NiBinaryStream {
 public:
@@ -4386,10 +4388,10 @@ void NiStreamLoadBinary<char>(NiStream& stream, char* values, uint32_t count)
 {
     NiBinaryStreamLoad(*stream.input, values, count);
 }
-}   // namespace ns_NiStreamLoadBinary_char_NiStream_char_u_int
+}   // namespace ns_NiStreamLoadBinary_char_NiStream_uint
 
 // @f4 0x141b9f8c0
-namespace ns_NiStreamLoadBinary_unsigned_short_NiStream_u_short {
+namespace ns_NiStreamLoadBinary_unsigned_short_BSGeometrySegmentData {
 struct SubObject
 {
     virtual void unknown000();
@@ -4413,10 +4415,10 @@ void NiStreamLoadBinary_unsigned_short(Object* object, uint64_t value)
     uint64_t result = subObject->unknown028(value, 2);
     subObject->total += result;
 }
-}   // namespace ns_NiStreamLoadBinary_unsigned_short_NiStream_u_short
+}   // namespace ns_NiStreamLoadBinary_unsigned_short_BSGeometrySegmentData
 
 // @f4 0x141b9f8f0
-namespace ns_NiStreamLoadBinary_unsigned_int_NiStream_u_int_u_int {
+namespace ns_NiStreamLoadBinary_unsigned_int_BSGeometrySegmentData {
 // A Gamebryo byte stream.  src: RTTI
 class NiBinaryStream {
 public:
@@ -4499,10 +4501,10 @@ void NiStreamLoadBinary<uint32_t>(NiStream& stream, uint32_t* values, uint32_t c
 {
     NiBinaryStreamLoad(*stream.input, values, count);
 }
-}   // namespace ns_NiStreamLoadBinary_unsigned_int_NiStream_u_int_u_int
+}   // namespace ns_NiStreamLoadBinary_unsigned_int_BSGeometrySegmentData
 
 // @f4 0x141b9f920
-namespace ns_NiStreamLoadBinary_bool_NiStream_bool {
+namespace ns_NiStreamLoadBinary_bool_NiStream {
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -4519,19 +4521,19 @@ struct Reader {
     char unknown000[0x398];
     Stream* stream;
 
-    void NiStreamLoadBinary_bool_NiStream_bool(void* buffer);
+    void NiStreamLoadBinary_bool_NiStream(void* buffer);
 };
 
 // Reads 1 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadBinary_bool_NiStream_bool(void* buffer)
+void Reader::NiStreamLoadBinary_bool_NiStream(void* buffer)
 {
     Stream* s = stream;
     s->position += s->Read(buffer, 1);
 }
-}   // namespace ns_NiStreamLoadBinary_bool_NiStream_bool
+}   // namespace ns_NiStreamLoadBinary_bool_NiStream
 
 // @f4 0x141b9f950
-namespace ns_NiStreamSaveBinary_char_NiStream_char_u_int {
+namespace ns_NiStreamSaveBinary_char_NiStream_uint {
 // A Gamebryo byte stream.  src: RTTI
 class NiBinaryStream {
 public:
@@ -4614,10 +4616,10 @@ void NiStreamSaveBinary<char>(NiStream& stream, char* values, uint32_t count)
 {
     NiBinaryStreamSave(*stream.output, values, count);
 }
-}   // namespace ns_NiStreamSaveBinary_char_NiStream_char_u_int
+}   // namespace ns_NiStreamSaveBinary_char_NiStream_uint
 
 // @f4 0x141b9f980
-namespace ns_NiStreamSaveBinary_unsigned_short_NiStream_u_short {
+namespace ns_NiStreamSaveBinary_unsigned_short_BSGeometrySegmentData {
 struct VirtualObject
 {
     virtual void unknown000();
@@ -4642,10 +4644,10 @@ void NiStreamSaveBinary_unsigned_short(Object* object, void* context)
     uint64_t value = vo->unknown030(context, 2);
     vo->total += value;
 }
-}   // namespace ns_NiStreamSaveBinary_unsigned_short_NiStream_u_short
+}   // namespace ns_NiStreamSaveBinary_unsigned_short_BSGeometrySegmentData
 
 // @f4 0x141b9f9b0
-namespace ns_NiStreamSaveBinary_unsigned_int_NiStream_u_int_u_int {
+namespace ns_NiStreamSaveBinary_unsigned_int_BSGeometrySegmentData {
 // A Gamebryo byte stream.  src: RTTI
 class NiBinaryStream {
 public:
@@ -4728,10 +4730,10 @@ void NiStreamSaveBinary<uint32_t>(NiStream& stream, uint32_t* values, uint32_t c
 {
     NiBinaryStreamSave(*stream.output, values, count);
 }
-}   // namespace ns_NiStreamSaveBinary_unsigned_int_NiStream_u_int_u_int
+}   // namespace ns_NiStreamSaveBinary_unsigned_int_BSGeometrySegmentData
 
 // @f4 0x141b9fc70
-namespace ns_BSTSmartPointer_dtor_BSGeometrySegmentData {
+namespace ns_BSTSmartPointer_dtor_BSGeometrySegmentSharedData {
 // Allocator instance used for the block and the lock word that guards it.
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4748,7 +4750,7 @@ void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Drops the count of the held block; the last owner runs its finaliser and
 // hands the block to the default allocator.
-void BSTSmartPointer_dtor_BSGeometrySegmentData(RefCountedBlock** slot)
+void BSTSmartPointer_dtor_BSGeometrySegmentSharedData(RefCountedBlock** slot)
 {
     RefCountedBlock* object = *slot;
     if (object == nullptr)
@@ -4764,14 +4766,14 @@ void BSTSmartPointer_dtor_BSGeometrySegmentData(RefCountedBlock** slot)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
 }
-}   // namespace ns_BSTSmartPointer_dtor_BSGeometrySegmentData
+}   // namespace ns_BSTSmartPointer_dtor_BSGeometrySegmentSharedData
 
 // @f4 0x141b9fcd0
 namespace ns_BSGeometrySegmentSharedData_dtor {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void BSTScatterTableBase_dtor_VatsEffectControl(void* self);
+extern "C" void BSTScatterTableBase_dtor_uint_BSFixedString(void* self);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
@@ -4800,18 +4802,18 @@ extern "C" void BSGeometrySegmentSharedData_dtor(Cls* self)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p20, false);
 
     BSFixedString_dtor(&self->unk58);
-    BSTScatterTableBase_dtor_VatsEffectControl(&self->unk30);
+    BSTScatterTableBase_dtor_uint_BSFixedString(&self->unk30);
     BSFixedString_dtor(&self->unk08);
 }
 }   // namespace ns_BSGeometrySegmentSharedData_dtor
 
 // @f4 0x141b9fd90
-namespace ns_BSTScatterTableEntry_operator_assign_BSGeometrySegmentData {
-// Stand-in for BSFixedString; its copy constructor is BSFixedString_operator_assign_BSFixedString.
-class BSFixedString_operator_assign_BSFixedString_
+namespace ns_BSTScatterTableEntry_operator_assign_uint_BSFixedString {
+// Stand-in for BSFixedString; its copy constructor is BSFixedString_operator_assign.
+class BSFixedString_operator_assign_
 {
 public:
-    BSFixedString_operator_assign_BSFixedString_(const BSFixedString_operator_assign_BSFixedString_& other) throw();
+    BSFixedString_operator_assign_(const BSFixedString_operator_assign_& other) throw();
 
     const char* data;
 };
@@ -4821,14 +4823,14 @@ struct Entry
     Entry(const Entry& other) throw();
 
     uint32_t id;                            // 0x00
-    BSFixedString_operator_assign_BSFixedString_ name;       // 0x08
+    BSFixedString_operator_assign_ name;       // 0x08
     uint64_t value;                         // 0x10
 };
 
 Entry::Entry(const Entry& other) throw() : id(other.id), name(other.name), value(other.value)
 {
 }
-}   // namespace ns_BSTScatterTableEntry_operator_assign_BSGeometrySegmentData
+}   // namespace ns_BSTScatterTableEntry_operator_assign_uint_BSFixedString
 
 // @f4 0x141b9fdd0
 namespace ns_BSTSmartPointer_operator_assign_BSGeometrySegmentData {
@@ -4867,7 +4869,7 @@ Handle* BSTSmartPointer_operator_assign_BSGeometrySegmentData(Handle* handle, Ha
 }   // namespace ns_BSTSmartPointer_operator_assign_BSGeometrySegmentData
 
 // @f4 0x141b9fe50
-namespace ns_BSTSmartPointer_operator_assign_BSGeometrySegmentSharedData {
+namespace ns_BSTSmartPointer_operator_assign_BSGeometrySegmentData_2 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4883,7 +4885,7 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void** BSTSmartPointer_operator_assign_BSGeometrySegmentSharedData(void** self, long* rhs) {
+void** BSTSmartPointer_operator_assign_BSGeometrySegmentData_2(void** self, long* rhs) {
     long* old = static_cast<long*>(*self);
     if (rhs != old) {
         if (rhs != nullptr) {
@@ -4897,31 +4899,31 @@ void** BSTSmartPointer_operator_assign_BSGeometrySegmentSharedData(void** self, 
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BSGeometrySegmentSharedData
+}   // namespace ns_BSTSmartPointer_operator_assign_BSGeometrySegmentData_2
 
 // @f4 0x141b9ff90
-namespace ns_BSTHashMapBase_CopyKV_operator_call_u_int_BSFixedString {
-void BSTScatterTableBase_SetAtImpl_u_int_BSFixedString(void*);
+namespace ns_BSTHashMapBase_CopyKV_operator_call_uint_BSFixedString {
+void BSTScatterTableBase_SetAtImpl_uint_BSFixedString_BSTScatterTableHeapAllocator(void*);
 
-int BSTHashMapBase_CopyKV_operator_call_u_int_BSFixedString(void* apArg1)
+int BSTHashMapBase_CopyKV_operator_call_uint_BSFixedString(void* apArg1)
 {
     void* v1 = *(void**)apArg1;
     v1 = (void*)((uintptr_t)v1 + 8);
-    BSTScatterTableBase_SetAtImpl_u_int_BSFixedString(v1);
+    BSTScatterTableBase_SetAtImpl_uint_BSFixedString_BSTScatterTableHeapAllocator(v1);
     return 1;
 }
-}   // namespace ns_BSTHashMapBase_CopyKV_operator_call_u_int_BSFixedString
+}   // namespace ns_BSTHashMapBase_CopyKV_operator_call_uint_BSFixedString
 
 // @f4 0x141b9ffb0
-namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_u_int_BSFixedString {
-void BSFixedString_operator_assign_BSFixedString(void*, void*);
+namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_uint_BSFixedString {
+void BSFixedString_operator_assign(void*, void*);
 
-bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_u_int_BSFixedString(void* apArg1, void* apArg2, void* apArg3)
+bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_uint_BSFixedString(void* apArg1, void* apArg2, void* apArg3)
 {
-    BSFixedString_operator_assign_BSFixedString(*(void**)apArg1, apArg3);
+    BSFixedString_operator_assign(*(void**)apArg1, apArg3);
     return true;
 }
-}   // namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_u_int_BSFixedString
+}   // namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_uint_BSFixedString
 
 // @f4 0x141b9ffd0
 namespace ns_BSGeometrySegmentData_scalar_deleting_dtor {
@@ -5007,7 +5009,7 @@ int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Add_BSGeomet
 }   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Add_BSGeometrySegmentData_2
 
 // @f4 0x141ba0100
-namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Begin_void {
+namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Begin {
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
@@ -5033,7 +5035,7 @@ uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* resu
     result[1] = selected[1];
     return result;
 }
-}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Begin_void
+}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Begin
 
 // @f4 0x141ba0330
 namespace ns_BSGeometrySegmentData_GetRTTI {
@@ -5112,11 +5114,11 @@ void ReleaseReferencedResourceStorage(ReferencedResourceStorage* resource)
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSGeometrySegmentSharedData_Release
 
 // @f4 0x141ba03b0
-namespace ns_BSTHashMapBase_RemoveAt_u_int_BSFixedString {
-// BSTHashMapBase_RemoveAt_u_int_BSFixedString: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
+namespace ns_BSTHashMapBase_RemoveAt_uint_BSFixedString {
+// BSTHashMapBase_RemoveAt_uint_BSFixedString: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);
+void BSCRC32_GenerateCRC_2(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);
 
 struct Table
 {
@@ -5126,7 +5128,7 @@ struct Table
 	uint64_t unk18;
 	void*    entries;  // 20
 
-	void BSTScatterTableKernel_ConditionalRemoveAt_BSGeometrySegmentData(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* const& a_value);
+	void BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_AlwaysMatchExtractValueFunctor(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* const& a_value);
 };
 
 struct Owner
@@ -5134,20 +5136,20 @@ struct Owner
 	void*           vtbl;   // 00
 	Table table;  // 08
 
-	void BSTHashMapBase_RemoveAt_u_int_BSFixedString(const uint32_t& a_key, void* a_value);
+	void BSTHashMapBase_RemoveAt_uint_BSFixedString(const uint32_t& a_key, void* a_value);
 };
-void Owner::BSTHashMapBase_RemoveAt_u_int_BSFixedString(const uint32_t& a_key, void* a_value)
+void Owner::BSTHashMapBase_RemoveAt_uint_BSFixedString(const uint32_t& a_key, void* a_value)
 {
 	Table* t = &table;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
 	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_BSGeometrySegmentData(t->entries, hash, a_key, value);
+	t->BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_AlwaysMatchExtractValueFunctor(t->entries, hash, a_key, value);
 }
-}   // namespace ns_BSTHashMapBase_RemoveAt_u_int_BSFixedString
+}   // namespace ns_BSTHashMapBase_RemoveAt_uint_BSFixedString
 
 // @f4 0x141ba0410
-namespace ns_BSTScatterTableKernel_RemoveAt_BSGeometrySegmentData {
+namespace ns_BSTScatterTableKernel_RemoveAt_BSFixedString_BSTScatterTableHeapAllocator {
 struct Arg;
 
 // An 8-byte value passed by copy.  src: reasoned name
@@ -5155,22 +5157,22 @@ struct Value {
     void* data;
 };
 
-void BSTScatterTableKernel_ConditionalRemoveAt_BSGeometrySegmentData(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
+void BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_AlwaysMatchExtractValueFunctor(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_BSGeometrySegmentData(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
+void BSTScatterTableKernel_RemoveAt_BSFixedString_BSTScatterTableHeapAllocator(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
 {
     Value value;
     value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_BSGeometrySegmentData(a, b, c, d, &value);
+    BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_AlwaysMatchExtractValueFunctor(a, b, c, d, &value);
 }
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_BSGeometrySegmentData
+}   // namespace ns_BSTScatterTableKernel_RemoveAt_BSFixedString_BSTScatterTableHeapAllocator
 
 // @f4 0x141ba0440
-namespace ns_BSTScatterTableBase_RemoveAtImpl_BSGeometrySegmentData {
+namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_BSFixedString_Iterator {
 extern "C" {
-    void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, int seed);
-    void BSFixedString_operator_assign_BSFixedString(void* dst, const void* src);
+    void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, int seed);
+    void BSFixedString_operator_assign(void* dst, const void* src);
     void BSFixedString_dtor(void* slot);
 }
 
@@ -5207,7 +5209,7 @@ Iter Table::RemoveAtImpl(Iter pos) {
             Entry* toFree;
             if (next == sentinel) {
                 uint32_t h;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&h, cur->key, 0);
+                BSCRC32_GenerateCRC_2(&h, cur->key, 0);
                 Entry* bucket = &entries[h & (capacity - 1)];
                 if (bucket != cur) {
                     if (bucket->next != cur) {
@@ -5221,7 +5223,7 @@ Iter Table::RemoveAtImpl(Iter pos) {
                 ++cur;
             } else {
                 cur->key = next->key;
-                BSFixedString_operator_assign_BSFixedString(&cur->val, &next->val);
+                BSFixedString_operator_assign(&cur->val, &next->val);
                 cur->next = next->next;
                 if (next < cur) {
                     ++cur;
@@ -5247,26 +5249,26 @@ Iter Table::RemoveAtImpl(Iter pos) {
     ret.end = pos.end;
     return ret;
 }
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSGeometrySegmentData
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_BSFixedString_Iterator
 
 // @f4 0x141ba0540
-namespace ns_BSTScatterTableBase_RemoveAtImpl_u_int_BSFixedString {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
-extern "C" bool BSTScatterTableKernel_ConditionalRemoveAt_BSGeometrySegmentData(void* map, void* table, uint32_t hash, const uint32_t& key, void** pVal);
+namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_BSFixedString_BSTScatterTableHeapAllocator {
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern "C" bool BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_AlwaysMatchExtractValueFunctor(void* map, void* table, uint32_t hash, const uint32_t& key, void** pVal);
 struct Map { uint64_t unk00[4]; void* m_table; };
-bool BSTScatterTableBase_RemoveAtImpl_u_int_BSFixedString(Map* self, const uint32_t& key, void* val) {
+bool BSTScatterTableBase_RemoveAtImpl_uint_BSFixedString(Map* self, const uint32_t& key, void* val) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     void* tmp = val;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSGeometrySegmentData(self, self->m_table, hash, key, &tmp);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_AlwaysMatchExtractValueFunctor(self, self->m_table, hash, key, &tmp);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_u_int_BSFixedString
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_BSFixedString_BSTScatterTableHeapAllocator
 
 // @f4 0x141ba05a0
 namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve {
-extern "C" void* ScrapHeap_Allocate_u_int64_u_int64(void* allocator, uint32_t size, uint32_t align);
+extern "C" void* ScrapHeap_Allocate(void* allocator, uint32_t size, uint32_t align);
 
-struct BSTObjectArena_Reserve_BSDismember_2_Struct
+struct BSTObjectArena_Reserve_BGSBodyPartDefs_Struct
 {
     void* unk00;
     uint64_t unk08;
@@ -5279,7 +5281,7 @@ struct BSTObjectArena_Reserve_BSDismember_2_Struct
     uint32_t unk3c;
 };
 
-extern "C" void* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve(BSTObjectArena_Reserve_BSDismember_2_Struct* self)
+extern "C" void* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve(BSTObjectArena_Reserve_BGSBodyPartDefs_Struct* self)
 {
     void* node = self->unk18;
     if (node != nullptr)
@@ -5299,7 +5301,7 @@ extern "C" void* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32
         }
         else
         {
-            node = ScrapHeap_Allocate_u_int64_u_int64(self->unk00, 0x88, 0x10);
+            node = ScrapHeap_Allocate(self->unk00, 0x88, 0x10);
         }
 
         if (node != nullptr)
@@ -5327,7 +5329,7 @@ have_node:
 }   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve
 
 // @f4 0x141ba0690
-namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_begin_BSGeometrySegmentData {
+namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_begin {
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
@@ -5353,7 +5355,55 @@ uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* resu
     result[1] = selected[1];
     return result;
 }
-}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_begin_BSGeometrySegmentData
+}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_begin
+
+// @f4 0x142aeea80
+namespace ns_init_BSGeometrySegmentFlagData_SegmentBoneDefaultC {
+class BSFixedString;
+
+extern BSFixedString BSGeometrySegmentFlagData_SegmentBoneDefaultC;
+extern BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
+extern int atexit_atonexit(void (*callback)());
+extern void atexit_BSGeometrySegmentFlagData_SegmentBoneDefaultC();
+
+// src: The initializer's string literal supplies the name.
+void InitializeGenericFixedString()
+{
+    BSFixedString_ctor_char(&BSGeometrySegmentFlagData_SegmentBoneDefaultC, "Generic");
+    atexit_atonexit(atexit_BSGeometrySegmentFlagData_SegmentBoneDefaultC);
+}
+}   // namespace ns_init_BSGeometrySegmentFlagData_SegmentBoneDefaultC
+
+// @f4 0x142aeeab0
+namespace ns_init_BSGeometrySegmentFlagData_SegmentBoneDisabledC {
+class BSFixedString;
+
+extern BSFixedString BSGeometrySegmentFlagData_SegmentBoneDisabledC;
+extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
+extern void atexit_BSGeometrySegmentFlagData_SegmentBoneDisabledC();
+extern int atexit_atonexit(void (*cleanup)());
+
+void init_BSGeometrySegmentFlagData_SegmentBoneDisabledC()
+{
+    BSFixedString_ctor_char(&BSGeometrySegmentFlagData_SegmentBoneDisabledC, "Disabled");
+    atexit_atonexit(atexit_BSGeometrySegmentFlagData_SegmentBoneDisabledC);
+}
+}   // namespace ns_init_BSGeometrySegmentFlagData_SegmentBoneDisabledC
+
+// @f4 0x142aeeae0
+namespace ns_init_BSGeometrySegmentData_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration BSGeometrySegmentData_ms_RTTI;
+extern TypeInfo NiObject_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the BSGeometrySegmentData type by name.  src: STRING "BSGeometrySegmentData"
+void init_BSGeometrySegmentData_ms_RTTI()
+{
+    NiRTTI_ctor(&BSGeometrySegmentData_ms_RTTI, "BSGeometrySegmentData", &NiObject_ms_RTTI);
+}
+}   // namespace ns_init_BSGeometrySegmentData_ms_RTTI
 
 // @f4 0x142bfdfd0
 namespace ns_atexit_BSGeometrySegmentFlagData_SegmentBoneDefaultC {

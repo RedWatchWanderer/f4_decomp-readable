@@ -108,9 +108,9 @@ void Owner_141276b50::HelpMessageManager_ClearHelpMessages() throw()
 // @f4 0x141276bf0
 namespace ns_HelpMessageManager_UpdateHelpMessages {
 extern BSFixedString* BSFixedString_ctor_char(BSFixedString*, const char*) throw();
-extern BSFixedString* BSFixedString_ctor_BSFixedString(BSFixedString*, const BSFixedString&) throw();
+extern BSFixedString* BSFixedString_ctor_2(BSFixedString*, const BSFixedString&) throw();
 extern void BSFixedString_dtor(BSFixedString*) throw();
-extern BSFixedString& BSFixedString_operator_assign_BSFixedString(BSFixedString*, const BSFixedString&) throw();
+extern BSFixedString& BSFixedString_operator_assign(BSFixedString*, const BSFixedString&) throw();
 class BGSMessage {
 public:
     unsigned GetConvertedDescription(BSFixedString&) const throw();
@@ -120,7 +120,7 @@ public:
     BSFixedString strEvent;
     const BGSMessage* pMessage;
     TutorialEvent(const BSFixedString& event, const BGSMessage* message) {
-        BSFixedString_ctor_BSFixedString(&strEvent, event);
+        BSFixedString_ctor_2(&strEvent, event);
         pMessage = message;
     }
     ~TutorialEvent() { BSFixedString_dtor(&strEvent); }
@@ -133,16 +133,16 @@ struct EventSources {
     char precedingSources[0x120];
     BSTEventSource<TutorialEvent> tutorial;
 };
-extern EventSources* BSTSingletonSDMBase_pinstanceS_26;
+extern EventSources* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern float appTimer_fRealTimeDelta;
 template<class T> class BSTOptional {
 public:
     T value;
     bool engaged;
     void operator=(const T& text) {
-        if (engaged) BSFixedString_operator_assign_BSFixedString(&value, text);
+        if (engaged) BSFixedString_operator_assign(&value, text);
         else {
-            BSFixedString_ctor_BSFixedString(&value, text);
+            BSFixedString_ctor_2(&value, text);
             engaged = true;
         }
     }
@@ -207,7 +207,7 @@ void HelpMessageManager::UpdateHelpMessages(BSTOptional<BSFixedString>& arOutMes
                 BSFixedString name;
                 {
                     TutorialEvent event(*BSFixedString_ctor_char(&name, "MessageDoneDisplaying"), form);
-                    BSTSingletonSDMBase_pinstanceS_26->tutorial.Notify(event);
+                    BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->tutorial.Notify(event);
                 }
                 BSFixedString_dtor(&name);
             }
@@ -306,7 +306,7 @@ struct SpinLockGuard141276e30 {
 
     BSSpinLock* lock;
 };
-void BGSSaveGameBuffer_SaveVariableSizedValue_u_int(SaveBuffer141276e30* buffer, uint32_t count) throw();
+void BGSSaveGameBuffer_SaveVariableSizedValue(SaveBuffer141276e30* buffer, uint32_t count) throw();
 void HelpMessageManager_Data_SaveGame(Entry141276e30* entry, SaveBuffer141276e30* buffer) throw();
 
 // Writes the entry count, each entry and the two trailing values to the buffer, under the list's lock.
@@ -315,7 +315,7 @@ void HelpMessageManager_SaveGame(EntryList141276e30* list, SaveBuffer141276e30* 
     SpinLockGuard141276e30 guard(&list->lock);
     EntryArray141276e30* entries = &list->entries;
     uint32_t count = entries ? list->entries.size : 0;
-    BGSSaveGameBuffer_SaveVariableSizedValue_u_int(buffer, count);
+    BGSSaveGameBuffer_SaveVariableSizedValue(buffer, count);
     for (uint32_t i = 0; i < count; ++i)
         HelpMessageManager_Data_SaveGame(&((Entry141276e30*)entries->data)[i], buffer);
 
@@ -340,7 +340,7 @@ struct HelpMessageManager {
 void BSSpinLock_Lock(BSSpinLock* apLock, unsigned int aLockCount);
 // BSInputEventQueue::RestartTimeCount  src: PDB 1.10.155
 void BSInputEventQueue_RestartTimeCount(unsigned __int64 aQueue, HelpMessageManager* aManager);
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_120;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 
 // After a load: locks the help message array, restarts the display timer
 // when an active message survives the load, then releases the lock.
@@ -350,7 +350,7 @@ void HelpMessageManager::FinishLoadGame(void* aUnused)
     BSSpinLock_Lock(pHelpMessageArrayLock, 0);
 
     if (activeMessageCount != 0)
-        BSInputEventQueue_RestartTimeCount(BSTSingletonSDMBase_pinstanceS_120, this);
+        BSInputEventQueue_RestartTimeCount(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, this);
 
     if (pHelpMessageArrayLock != nullptr)
     {
@@ -433,7 +433,7 @@ int HelpMessageManager_ProcessEvent(UnkObject* obj)
 }   // namespace ns_HelpMessageManager_ProcessEvent
 
 // @f4 0x141277480
-namespace ns_HelpMessageManager_Data_ctor_BGSMessage_BSFixedString_float_float_int_BSFixedString_int {
+namespace ns_HelpMessageManager_Data_ctor_BGSMessage {
 class BSFixedString {
 public:
     BSFixedString();
@@ -489,7 +489,7 @@ HelpMessageManager::Data::Data(const BGSMessage* apMsg, const BSFixedString& arE
     if (pMessageForm)
         uiMessageConversionFailures = pMessageForm->GetConvertedDescription(strMsg);
 }
-}   // namespace ns_HelpMessageManager_Data_ctor_BGSMessage_BSFixedString_float_float_int_BSFixedString_int
+}   // namespace ns_HelpMessageManager_Data_ctor_BGSMessage
 
 // @f4 0x141277530
 namespace ns_HelpMessageManager_Data_GetConvertedDescriptionFromMessageForm {
@@ -611,7 +611,7 @@ void Object::HelpMessageManager_Data_LoadGame(Buffer*b){b->BGSLoadGameBuffer_Loa
 }   // namespace ns_HelpMessageManager_Data_LoadGame
 
 // @f4 0x1412778c0
-namespace ns_lambda_987a7f71_operator_call {
+namespace ns_HelpMessageManager_lambda_987a7f71_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -624,17 +624,17 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int lambda_987a7f71_operator_call(void* self, Closable21e* target)
+int HelpMessageManager_lambda_987a7f71_operator_call(void* self, Closable21e* target)
 {
     if (target != NULL) {
         target->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_987a7f71_operator_call
+}   // namespace ns_HelpMessageManager_lambda_987a7f71_operator_call
 
 // @f4 0x1412778f0
-namespace ns_lambda_987a7f71_helper_func_cdecl {
+namespace ns_HelpMessageManager_lambda_987a7f71_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -647,21 +647,21 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_987a7f71_helper_func_cdecl(Closable221* self)
+int HelpMessageManager_lambda_987a7f71_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_987a7f71_helper_func_cdecl
+}   // namespace ns_HelpMessageManager_lambda_987a7f71_helper_func_cdecl
 
 // @f4 0x141277930
-namespace ns_lambda_94bd1de9_operator_call {
+namespace ns_HelpMessageManager_lambda_94bd1de9_operator_call {
 uint32_t BGSMessage_GetConvertedDescription(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t lambda_94bd1de9_operator_call(char* arg0, char* arg1)
+uint32_t HelpMessageManager_lambda_94bd1de9_operator_call(char* arg0, char* arg1)
 {
     char* value1 = *reinterpret_cast<char**>(arg1);
     if (value1 != 0) {
@@ -670,10 +670,10 @@ uint32_t lambda_94bd1de9_operator_call(char* arg0, char* arg1)
     }
     return 1;
 }
-}   // namespace ns_lambda_94bd1de9_operator_call
+}   // namespace ns_HelpMessageManager_lambda_94bd1de9_operator_call
 
 // @f4 0x141277a10
-namespace ns_Find_HelpMessageManager {
+namespace ns_Find_BGSMessage {
 struct Entry
 {
     uint64_t value;
@@ -692,7 +692,7 @@ struct SearchValue
     uint64_t value;
 };
 
-int Find_HelpMessageManager(Container* object, SearchValue* target, uint32_t startIndex)
+int Find_BGSMessage(Container* object, SearchValue* target, uint32_t startIndex)
 {
     uint32_t count = object->count;
     int result = -1;
@@ -703,11 +703,11 @@ int Find_HelpMessageManager(Container* object, SearchValue* target, uint32_t sta
     }
     return result;
 }
-}   // namespace ns_Find_HelpMessageManager
+}   // namespace ns_Find_BGSMessage
 
 // @f4 0x141277a60
-namespace ns_Find_HelpMessageManager_2 {
-uint32_t Find_HelpMessageManager_2(uint8_t* arr, const uint64_t* key, uint32_t start)
+namespace ns_Find_HelpMessageManager_Data {
+uint32_t Find_HelpMessageManager_Data(uint8_t* arr, const uint64_t* key, uint32_t start)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 16);
     uint32_t idx = static_cast<uint32_t>(-1);
@@ -719,7 +719,7 @@ uint32_t Find_HelpMessageManager_2(uint8_t* arr, const uint64_t* key, uint32_t s
     }
     return idx;
 }
-}   // namespace ns_Find_HelpMessageManager_2
+}   // namespace ns_Find_HelpMessageManager_Data
 
 // @f4 0x141277ab0
 namespace ns_Find_HelpMessageManager_Data_BSTArrayHeapAllocator_BGSMessage {
@@ -915,7 +915,7 @@ uint32_t HelpMessageManager::FindDataAndPreventCompletionEvent<BSFixedString>(co
 }   // namespace ns_HelpMessageManager_FindDataAndPreventCompletionEvent_BSFixedString
 
 // @f4 0x141277cd0
-namespace ns_BSTArray_ForEach_lambda_94bd1de9 {
+namespace ns_BSTArray_ForEach_HelpMessageManager {
 struct Element
 {
     void* unknown000;
@@ -934,7 +934,7 @@ struct Container
 
 extern "C" uint32_t BGSMessage_GetConvertedDescription(void* object, uint8_t* buffer);
 
-uint32_t BSTArray_ForEach_lambda_94bd1de9(Container* container)
+uint32_t BSTArray_ForEach_HelpMessageManager(Container* container)
 {
     Element* begin = container->count == 0 ? 0 : container->data;
     Element* end = container->count == 0 ? 0 : container->data + container->count;
@@ -945,7 +945,7 @@ uint32_t BSTArray_ForEach_lambda_94bd1de9(Container* container)
     }
     return 1;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_94bd1de9
+}   // namespace ns_BSTArray_ForEach_HelpMessageManager
 
 // @f4 0x141277d30
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSMessage_HelpMessageManager {
@@ -968,17 +968,17 @@ bool BGSLoadGameBuffer_LoadFormID_BGSMessage_HelpMessageManager(Reader* reader, 
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSMessage_HelpMessageManager
 
 // @f4 0x141277db0
-namespace ns_HelpMessageManager_Data_ctor_HelpMessageManager_Data {
-void BSFixedString_ctor_BSFixedString(char*, char*);
+namespace ns_HelpMessageManager_Data_ctor {
+void BSFixedString_ctor_2(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* HelpMessageManager_Data_ctor_HelpMessageManager_Data(char* arg0, char* arg1)
+char* HelpMessageManager_Data_ctor(char* arg0, char* arg1)
 {
     char* value1 = *reinterpret_cast<char**>(arg1);
     *reinterpret_cast<char**>(arg0) = value1;
-    BSFixedString_ctor_BSFixedString((arg0 + 0x8), (arg1 + 0x8));
-    BSFixedString_ctor_BSFixedString((arg0 + 0x10), (arg1 + 0x10));
-    BSFixedString_ctor_BSFixedString((arg0 + 0x18), (arg1 + 0x18));
+    BSFixedString_ctor_2((arg0 + 0x8), (arg1 + 0x8));
+    BSFixedString_ctor_2((arg0 + 0x10), (arg1 + 0x10));
+    BSFixedString_ctor_2((arg0 + 0x18), (arg1 + 0x18));
     uint32_t value5 = *reinterpret_cast<uint32_t*>((arg1 + 0x20));
     *reinterpret_cast<uint32_t*>((arg0 + 0x20)) = value5;
     uint32_t value6 = *reinterpret_cast<uint32_t*>((arg1 + 0x24));
@@ -997,10 +997,10 @@ char* HelpMessageManager_Data_ctor_HelpMessageManager_Data(char* arg0, char* arg
     *reinterpret_cast<uint8_t*>((arg0 + 0x39)) = value12;
     return arg0;
 }
-}   // namespace ns_HelpMessageManager_Data_ctor_HelpMessageManager_Data
+}   // namespace ns_HelpMessageManager_Data_ctor
 
 // @f4 0x141277e30
-namespace ns_HelpMessageManager_Data_ctor_void {
+namespace ns_HelpMessageManager_Data_ctor_2 {
 struct BoundsRecord {
     uint64_t unk00;
     uint64_t unk08;
@@ -1016,14 +1016,14 @@ struct BoundsRecord {
     uint8_t flagB;
 };
 
-void BSFixedString_ctor_void(void* object);
+void BSFixedString_ctor(void* object);
 
-BoundsRecord* HelpMessageManager_Data_ctor_void(BoundsRecord* record)
+BoundsRecord* HelpMessageManager_Data_ctor_2(BoundsRecord* record)
 {
     record->unk00 = 0;
-    BSFixedString_ctor_void(&record->unk08);
-    BSFixedString_ctor_void(&record->unk10);
-    BSFixedString_ctor_void(&record->unk18);
+    BSFixedString_ctor(&record->unk08);
+    BSFixedString_ctor(&record->unk10);
+    BSFixedString_ctor(&record->unk18);
     record->minValue = 3.402823466e+38f;
     record->maxValue = 3.402823466e+38f;
     record->unk28 = 0.0f;
@@ -1033,11 +1033,11 @@ BoundsRecord* HelpMessageManager_Data_ctor_void(BoundsRecord* record)
     record->flagB = 1;
     return record;
 }
-}   // namespace ns_HelpMessageManager_Data_ctor_void
+}   // namespace ns_HelpMessageManager_Data_ctor_2
 
 // @f4 0x141277f40
 namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_Add {
-extern void BSTArray_ConstructItems_u_int_u_int_HelpMessageManager_Data(uint8_t*, uint32_t, uint32_t, const void*);
+extern void BSTArray_ConstructItems_HelpMessageManager(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
 uint32_t InsertHeapArrayValueOfSize40(uint8_t* fields, const void* value) {
@@ -1046,7 +1046,7 @@ uint32_t InsertHeapArrayValueOfSize40(uint8_t* fields, const void* value) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     uint32_t index = entries->AddUninitialized(callback, heap->capacity, 0x40);
     if (index != UINT32_MAX) {
-        BSTArray_ConstructItems_u_int_u_int_HelpMessageManager_Data(fields, index, 1, value);
+        BSTArray_ConstructItems_HelpMessageManager(fields, index, 1, value);
     }
     return index;
 }
@@ -1072,21 +1072,21 @@ uint32_t HelpMessageManager_DataArray::AddUninitialized()
 
 // @f4 0x141277ff0
 namespace ns_BSTArray_ConstructDefaultItems_HelpMessageManager {
-struct BSFixedString_ctor_void_
+struct BSFixedString_ctor_
 {
 	const char* data;
 };
 
-void BSFixedString_ctor_void(BSFixedString_ctor_void_* self) throw();
+void BSFixedString_ctor(BSFixedString_ctor_* self) throw();
 
 struct Element
 {
 	Element() throw()
 		: unk00(0)
 	{
-		BSFixedString_ctor_void(&name1);
-		BSFixedString_ctor_void(&name2);
-		BSFixedString_ctor_void(&name3);
+		BSFixedString_ctor(&name1);
+		BSFixedString_ctor(&name2);
+		BSFixedString_ctor(&name3);
 		unk20 = 3.402823466e+38f;
 		unk24 = 3.402823466e+38f;
 		unk28 = 0.0f;
@@ -1097,9 +1097,9 @@ struct Element
 	}
 
 	void* unk00;                            // 0x00
-	BSFixedString_ctor_void_ name1;      // 0x08
-	BSFixedString_ctor_void_ name2;      // 0x10
-	BSFixedString_ctor_void_ name3;      // 0x18
+	BSFixedString_ctor_ name1;      // 0x08
+	BSFixedString_ctor_ name2;      // 0x10
+	BSFixedString_ctor_ name3;      // 0x18
 	float unk20;                            // 0x20
 	float unk24;                            // 0x24
 	float unk28;                            // 0x28

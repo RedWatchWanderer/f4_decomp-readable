@@ -2,8 +2,10 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include <xmmintrin.h>
 
 // @f4 0x141bc4a40
 namespace ns_NiCullingProcess_dtor {
@@ -25,7 +27,7 @@ void NiCullingProcess::NiCullingProcess_dtor()
 }   // namespace ns_NiCullingProcess_dtor
 
 // @f4 0x141bc4a60
-namespace ns_NiCullingProcess_ctor_NiVisibleArray {
+namespace ns_NiCullingProcess_ctor {
 class NiPlane {
 public:
     NiPoint3 m_kNormal;
@@ -65,16 +67,16 @@ NiCullingProcess::NiCullingProcess(NiVisibleArray* pkVisibleSet)
       m_kFrustum(0,0,0,0,0,0,false),
       m_bCameraRelatedUpdates(true), bUpdateAccumulateFlag(false), bIgnorePreprocess(false), bCustomCullPlanes(false)
 {}
-}   // namespace ns_NiCullingProcess_ctor_NiVisibleArray
+}   // namespace ns_NiCullingProcess_ctor
 
 // @f4 0x141bc4b60
-namespace ns_NiCullingProcess_Process_NiCamera_NiAVObject_NiVisibleArray {
+namespace ns_NiCullingProcess_Process_NiCamera {
 class NiCullingProcess;
 
-void NiCullingProcess_Process_NiCamera_NiAVObject_NiVisibleArray(NiCullingProcess*)
+void NiCullingProcess_Process_NiCamera(NiCullingProcess*)
 {
 }
-}   // namespace ns_NiCullingProcess_Process_NiCamera_NiAVObject_NiVisibleArray
+}   // namespace ns_NiCullingProcess_Process_NiCamera
 
 // @f4 0x141bc4b70
 namespace ns_NiCullingProcess_SetFrustum {
@@ -136,7 +138,7 @@ struct SubObject {
     uint32_t d23;
 };
 
-void NiFrustumPlanes_Set_NiFrustum_NiTransform(void* out, const Block7* block, const uint32_t* transform);
+void NiFrustumPlanes_Set_NiFrustum(void* out, const Block7* block, const uint32_t* transform);
 
 struct Owner {
     void* unk00;
@@ -153,14 +155,14 @@ void NiCullingProcess_SetFrustum(Owner* owner, const Block7& in) {
     HolderBlock* holder = owner->holder;
     if (holder) {
         owner->block = in;
-        NiFrustumPlanes_Set_NiFrustum_NiTransform(&owner->sub, &owner->block, &holder->transform);
+        NiFrustumPlanes_Set_NiFrustum(&owner->sub, &owner->block, &holder->transform);
         owner->state = 0x3f;
     }
 }
 }   // namespace ns_NiCullingProcess_SetFrustum
 
 // @f4 0x141bc4be0
-namespace ns_NiCullingProcess_ctor_NiVisibleArray_bool {
+namespace ns_NiCullingProcess_ctor_bool {
 // src: PC_PDB_2019 0x141bc4be0
 struct NiPlane { float v[4]; NiPlane(); };
 struct NiFrustum {
@@ -201,10 +203,10 @@ NiCullingProcess::NiCullingProcess(NiVisibleArray* pkVisibleSet, bool bUseVirtua
     m_pkVisibleSet = pkVisibleSet;
     m_pkCamera = 0;
 }
-}   // namespace ns_NiCullingProcess_ctor_NiVisibleArray_bool
+}   // namespace ns_NiCullingProcess_ctor_bool
 
 // @f4 0x141bc4e00
-namespace ns_NiCullingProcess_Process_NiAVObject {
+namespace ns_NiCullingProcess_Process {
 struct NiCullingProcess {
     uint8_t unknownPrefix[0x9c];
     int32_t field_9c;
@@ -277,7 +279,7 @@ struct NiAVObject {
 
 void NiCullingProcess_DoCulling(NiCullingProcess* cullingProcess, NiAVObject* object);
 
-void NiCullingProcess_Process_NiAVObject(NiCullingProcess* cullingProcess, NiAVObject* object)
+void NiCullingProcess_Process(NiCullingProcess* cullingProcess, NiAVObject* object)
 {
     uint64_t flags = object->flags;
     const bool hasBit26 = ((flags >> 26) & 1) != 0;
@@ -294,11 +296,10 @@ void NiCullingProcess_Process_NiAVObject(NiCullingProcess* cullingProcess, NiAVO
     }
     object->VirtualSlot57(cullingProcess);
 }
-}   // namespace ns_NiCullingProcess_Process_NiAVObject
+}   // namespace ns_NiCullingProcess_Process
 
 // @f4 0x141bc4e60
 namespace ns_NiCullingProcess_scalar_deleting_dtor {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -485,3 +486,15 @@ void NiCullingProcess_SetAccumulated(FlagSource* source, FlagTarget* target, boo
         target->flags &= 0xfffffbffffffffffULL;
 }
 }   // namespace ns_NiCullingProcess_SetAccumulated
+
+// @f4 0x142aef610
+namespace ns_init_NiCullingProcess_ms_RTTI {
+extern unsigned char NiCullingProcess_ms_RTTI;
+extern void NiRTTI_ctor(void* type, const char* name, void* parent);
+
+// src: STRING "NiCullingProcess".
+void RegisterNiCullingProcessType()
+{
+    NiRTTI_ctor(&NiCullingProcess_ms_RTTI, "NiCullingProcess", 0);
+}
+}   // namespace ns_init_NiCullingProcess_ms_RTTI

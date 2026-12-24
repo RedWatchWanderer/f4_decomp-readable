@@ -45,14 +45,14 @@ public:
     BSTArray<ActorValueInfo*, BSTArrayHeapAllocator> ActorValueInfoA;
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 struct RestoreNegativeModifiers
 {
     float& rfValue;
     Actor* pActor;
 
-    BSContainer::ForEachResult lambda_e91425d5_operator_call(ActorValueInfo* apInfo) const
+    BSContainer::ForEachResult Actor_lambda_e91425d5_operator_call(ActorValueInfo* apInfo) const
     {
         rfValue = pActor->GetModifier(ACTOR_VALUE_MODIFIER(2), *apInfo);
         if (rfValue >= 0.0f)
@@ -78,13 +78,13 @@ void ActorValue_ForEachActorValue_lambda_e91425d5(const RestoreNegativeModifiers
             last = (ActorValueInfo**)values.data + values.size;
         for (ActorValueInfo** it = first; it != last; ++it)
         {
-            if (*it && arFunctor.lambda_e91425d5_operator_call(*it) == BSContainer::STOP)
+            if (*it && arFunctor.Actor_lambda_e91425d5_operator_call(*it) == BSContainer::STOP)
                 return;
         }
     }
     else
     {
-        BSTArray<ActorValueInfo*, BSTArrayHeapAllocator>& values = BSTSingletonSDMBase_pinstanceS_17->ActorValueInfoA;
+        BSTArray<ActorValueInfo*, BSTArrayHeapAllocator>& values = BSTSingletonSDMBase_pinstanceS_TESDataHandler->ActorValueInfoA;
         ActorValueInfo** first = 0;
         if (values.size)
             first = (ActorValueInfo**)values.data;
@@ -98,7 +98,7 @@ void ActorValue_ForEachActorValue_lambda_e91425d5(const RestoreNegativeModifiers
             ActorValueInfo* info = *it;
             if (info && (aeType == ActorValue::AVTYPE_ANY || info->eAVType == aeType) && !((unsigned char)(info->uFlags >> 1) & 1))
             {
-                if (arFunctor.lambda_e91425d5_operator_call(info) == BSContainer::STOP)
+                if (arFunctor.Actor_lambda_e91425d5_operator_call(info) == BSContainer::STOP)
                     return;
             }
         }

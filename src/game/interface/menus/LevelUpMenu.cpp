@@ -15,27 +15,27 @@
 #include "NiPointer.h"
 
 // @f4 0x140b37fc0
-namespace ns_lambda_3917b636_operator_call_LevelUpMenu {
+namespace ns_LevelUpMenu_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_LevelUpMenu(uint32_t* key, uint64_t* value) {
+bool LevelUpMenu_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_LevelUpMenu
+}   // namespace ns_LevelUpMenu_lambda_3917b636_operator_call
 
 // @f4 0x140b38010
-namespace ns_lambda_4b841932_operator_call_LevelUpMenu {
+namespace ns_LevelUpMenu_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -47,24 +47,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_LevelUpMenu(void* context, Entry** item)
+bool LevelUpMenu_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_LevelUpMenu
+}   // namespace ns_LevelUpMenu_lambda_4b841932_operator_call
 
 // @f4 0x140b38350
 namespace ns_LevelUpMenu_dtor {
@@ -128,12 +128,12 @@ struct Object6
     void* m10;
 };
 
-extern Object2* BSTSingletonSDMBase_pinstanceS_76;
+extern Object2* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern unsigned char BSTEventSink_PerkAdded_Event_vftable[];
+extern unsigned char LevelUpMenu_vftable_SWFToCodeFunctionHandler[];
+extern unsigned char LevelUpMenu_vftable_BSInputEventUser[];
 extern unsigned char LevelUpMenu_vftable[];
-extern unsigned char LevelUpMenu_vftable_2[];
-extern unsigned char LevelUpMenu_vftable_3[];
-extern void* pSaveLoadManager_2;
+extern void* pSaveLoadManager;
 extern void* pPlayer_2;
 void* PerkAdded_UnregisterSink(void*);
 void GameMenuBase_dtor(LevelUpMenu*);
@@ -145,9 +145,9 @@ void* BSScaleformExternalTexture_ReleaseTexture(void*);
 
 void LevelUpMenu_dtor(LevelUpMenu* apThis)
 {
-    apThis->m0 = LevelUpMenu_vftable;
-    apThis->m10 = LevelUpMenu_vftable_2;
-    apThis->me0 = LevelUpMenu_vftable_3;
+    apThis->m0 = LevelUpMenu_vftable_SWFToCodeFunctionHandler;
+    apThis->m10 = LevelUpMenu_vftable_BSInputEventUser;
+    apThis->me0 = LevelUpMenu_vftable;
     if (apThis->m18a != 0)
     {
         int result = PlayerCharacter_GetDifficultyLevel(pPlayer_2);
@@ -155,11 +155,11 @@ void LevelUpMenu_dtor(LevelUpMenu* apThis)
         {
             if (apThis->m189 != 0)
             {
-                BSTSingletonSDMBase_pinstanceS_76->m1e1 = 1;
+                BSTSingletonSDMBase_pinstanceS_PipboyManager->m1e1 = 1;
             }
             else
             {
-                BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager_2, 1);
+                BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager, 1);
             }
         }
     }
@@ -262,10 +262,10 @@ class BGSSaveLoadManager {
 public:
   void BufferSceneScreenShot();
 };
-extern BGSSaveLoadManager *pSaveLoadManager_2;
-extern ControlMap *BSTSingletonSDMBase_pinstanceS_84;
-extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_35;
-extern PipboyManager *BSTSingletonSDMBase_pinstanceS_76;
+extern BGSSaveLoadManager *pSaveLoadManager;
+extern ControlMap *BSTSingletonSDMBase_pinstanceS_ControlMap;
+extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+extern PipboyManager *BSTSingletonSDMBase_pinstanceS_PipboyManager;
 namespace Scaleform {
 namespace GFx {
 class Value {
@@ -312,30 +312,30 @@ UI_MESSAGE_RESULTS LevelUpMenu::ProcessMessage(UIMessage &arMessage) {
       menuObj.Invoke("InvalidateGrid");
     break;
   case kShow:
-    BSTSingletonSDMBase_pinstanceS_84->PushInputContext(kBasicMenuNav);
-    BSTSingletonSDMBase_pinstanceS_84->PushInputContext(kThumbNav);
-    BSTSingletonSDMBase_pinstanceS_84->PushInputContext(kLevelupMenu);
-    BSTSingletonSDMBase_pinstanceS_84->PushInputContext(kLevelupMenuPrevNext);
+    BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(kBasicMenuNav);
+    BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(kThumbNav);
+    BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(kLevelupMenu);
+    BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(kLevelupMenuPrevNext);
     SendHUDMessage_PushHudMode(HUDMode::QSpecialMode());
     if (arMessage.QData())
       bFromPipboy = static_cast<BSUIMessageData *>(arMessage.QData())->data.b;
     if (bFromPipboy)
       menuFlags |= kAlwaysOpen;
     else
-      pSaveLoadManager_2->BufferSceneScreenShot();
+      pSaveLoadManager->BufferSceneScreenShot();
     UIUtils::PlayMenuSound("UIPerkMenuEnter");
     break;
   case kHide: {
-    UIMessageQueue *queue = BSTSingletonSDMBase_pinstanceS_35;
+    UIMessageQueue *queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     queue->AddMessage(InterfaceStrings::QVignetteMenu(), kHide);
     BSSoundHandle_Stop(&hPerkSound);
-    BSTSingletonSDMBase_pinstanceS_84->PopInputContext(kBasicMenuNav);
-    BSTSingletonSDMBase_pinstanceS_84->PopInputContext(kThumbNav);
-    BSTSingletonSDMBase_pinstanceS_84->PopInputContext(kLevelupMenu);
-    BSTSingletonSDMBase_pinstanceS_84->PopInputContext(kLevelupMenuPrevNext);
+    BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(kBasicMenuNav);
+    BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(kThumbNav);
+    BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(kLevelupMenu);
+    BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(kLevelupMenuPrevNext);
     SendHUDMessage_PopHudMode(HUDMode::QSpecialMode());
-    if (BSTSingletonSDMBase_pinstanceS_76)
-      BSTSingletonSDMBase_pinstanceS_76->RaisePipboy();
+    if (BSTSingletonSDMBase_pinstanceS_PipboyManager)
+      BSTSingletonSDMBase_pinstanceS_PipboyManager->RaisePipboy();
     if (arMessage.QData() && (static_cast<BSUIMessageData *>(arMessage.QData())->data.b ||
                               static_cast<BSUIMessageData *>(arMessage.QData())->fixedString.pData !=
                                   InterfaceStrings::QClosingAllMenus().pData))
@@ -516,9 +516,9 @@ namespace ns_LevelUpMenu_SelectPerk {
 extern "C" void* pPlayer_2;
 
 // String constants addressed by their image addresses.  src: the executable's literals
-extern "C" char string_678[];
-extern "C" char string_679[];
-extern "C" char string_680[];
+extern "C" char str_perkCount[];
+extern "C" char str_UIPerkMenuChoosePerkFirstRank[];
+extern "C" char str_UIPerkMenuChoosePerk[];
 
 // Per-frame UI bookkeeping.  src: traced callee
 extern "C" void PlayerCharacter_SelectPerk(void* ui);
@@ -572,13 +572,13 @@ void LevelUpMenu_SelectPerk(PerkMenu* self, void* unused, int32_t firstRank)
     value.type = 4;
     value.payload.value32 = count;
 
-    Scaleform_GFx_Value_ObjectInterface_SetMember(self->field20, self->field30, string_678, &value, first);
+    Scaleform_GFx_Value_ObjectInterface_SetMember(self->field20, self->field30, str_perkCount, &value, first);
 
     uint8_t flags = static_cast<uint8_t>(static_cast<uint32_t>(value.type) >> 6);
     if ((flags & 1) != 0)
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.first, &value, value.payload.value64);
 
-    const char* menu = firstRank == 0 ? string_679 : string_680;
+    const char* menu = firstRank == 0 ? str_UIPerkMenuChoosePerkFirstRank : str_UIPerkMenuChoosePerk;
     UIUtils_PlayMenuSound_char(menu);
 
     self->field18a = 1;
@@ -590,7 +590,7 @@ namespace ns_LevelUpMenu_PlayPerkSound {
 // Stops the object's sound handle (+0x180) and, when the form id names a form of type 0x5f, rebuilds the handle from
 // that form's sound data (+0x88 -> +0x20) through the audio manager and plays it. Real names unknown.
 
-struct TESForm140b398d0
+struct LocalTESForm
 {
     char unk00[0x1a];
     uint8_t formType;   // 1a
@@ -604,7 +604,7 @@ struct SoundData
     char descriptor[0x10];   // 20
 };
 
-TESForm140b398d0* TESForm_GetFormByNumericID(uint32_t formID);   // LookupFormByID
+LocalTESForm* TESForm_GetFormByNumericID(uint32_t formID);   // LookupFormByID
 
 struct BSSoundHandle
 {
@@ -629,7 +629,7 @@ struct SoundOwner
 void SoundOwner::LevelUpMenu_PlayPerkSound(uint32_t formID)
 {
     SoundData* sound = 0;
-    TESForm140b398d0* form = TESForm_GetFormByNumericID(formID);
+    LocalTESForm* form = TESForm_GetFormByNumericID(formID);
     if (form && form->formType == 0x5f)
         sound = form->sound;
     handle.BSSoundHandle_Stop();
@@ -941,15 +941,15 @@ struct Perk {
     char perkEntries[0x18];
     Perk* next;
 };
-struct String_140b39f00 {
+struct LocalString {
     char* data;
     uint16_t length, capacity;
-    String_140b39f00() : data(0), length(0), capacity(0) {}
+    LocalString() : data(0), length(0), capacity(0) {}
     uint32_t Size() const { return length == 0xffff ? static_cast<uint32_t>(strlen(data)) : length; }
 };
-bool TESCondition_IsTrue_TESObjectREFR_TESObjectREFR(Conditions*, Player*, void*);
+bool TESCondition_IsTrue_TESObjectREFR(Conditions*, Player*, void*);
 uint16_t Actor_GetLevel(Player*);
-void BGSPerk_BuildDescriptionString(Perk*, String_140b39f00*);
+void BGSPerk_BuildDescriptionString(Perk*, LocalString*);
 void UIUtils_CreateManagedString(Object2*, MovieValue*, const char*);
 
 struct Heap;
@@ -983,13 +983,13 @@ void PerkAccumulatorFunc_PopulateItem(void* menu, Object2* movie, MovieValue* di
     SetProperty(*display, "level", static_cast<uint32_t>(first->level));
     SetProperty(*display, "hasRequirements", shown->conditions.head != 0);
     bool available;
-    if (!TESCondition_IsTrue_TESObjectREFR_TESObjectREFR(&shown->conditions, pPlayer_2, 0)) available = false;
+    if (!TESCondition_IsTrue_TESObjectREFR(&shown->conditions, pPlayer_2, 0)) available = false;
     else {
         int8_t required = shown->level;
         available = required <= Actor_GetLevel(pPlayer_2) && rank < maxRank;
     }
     SetProperty(*display, "available", available);
-    String_140b39f00 description;
+    LocalString description;
     BGSPerk_BuildDescriptionString(shown, &description);
     if (description.Size()) {
         MovieValue text;
@@ -1153,20 +1153,20 @@ extern "C" void UIMessageQueue_AddMessage(void* self, void* arg, uint32_t flag);
 extern "C" void* InterfaceStrings_QLevelUpMenu();
 extern "C" void BSUIMessageData_SendUIBoolMessage(void* self, uint32_t a, uint32_t b);
 extern "C" void UIUtils_PlayMenuSound_char(const char* name);
-extern "C" void* BSTSingletonSDMBase_pinstanceS_26;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_57;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_35;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_VATS;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern "C" uint8_t nsLevelUpMenu_ShouldPlayLevelUpSound;
 extern "C" uint8_t nsLevelUpMenu_LevelUpReminderTimer_IsActive;
 
 extern "C" void nsLevelUpMenu_ShowMenu(uint8_t flag)
 {
     if (flag == 0) {
-        void* rbx = BSTSingletonSDMBase_pinstanceS_26;
+        void* rbx = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         if (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rbx) + 0x1e0) > 0) {
             return;
         }
-        void* rax = BSTSingletonSDMBase_pinstanceS_57;
+        void* rax = BSTSingletonSDMBase_pinstanceS_VATS;
         if (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rax) + 0x40) != 0) {
             return;
         }
@@ -1175,7 +1175,7 @@ extern "C" void nsLevelUpMenu_ShowMenu(uint8_t flag)
             return;
         }
     }
-    void* rbx2 = BSTSingletonSDMBase_pinstanceS_35;
+    void* rbx2 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     void* r2 = InterfaceStrings_QVignetteMenu();
     UIMessageQueue_AddMessage(rbx2, r2, 1);
     void* r3 = InterfaceStrings_QLevelUpMenu();
@@ -1239,8 +1239,8 @@ namespace nsPromptMenu
 
 void* AllocateDefaultAlignedBytes(size_t size) throw();
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
-extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_20;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern uint32_t iLevelUpReminder_uValue_str;
 extern bool nsLevelUpMenu_LevelUpReminderTimer_IsActive;
 extern float nsLevelUpMenu_LevelUpReminderTimer;
@@ -1249,21 +1249,21 @@ extern const float real_3a83126f;
 
 void nsLevelUpMenu_OnLevelUpMessageDisplayed()
 {
-    UI* ui = BSTSingletonSDMBase_pinstanceS_26;
+    UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (ui->modalCount > 0)
         return;
     if (ui->GetMenuOpen(InterfaceStrings::QWorkshopMenu()))
         return;
-    ui = BSTSingletonSDMBase_pinstanceS_26;
+    ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (ui->GetMenuOpen(InterfaceStrings::QExamineMenu()))
         return;
-    ui = BSTSingletonSDMBase_pinstanceS_26;
+    ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (ui->GetMenuOpen(InterfaceStrings::QDialogueMenu()))
         return;
-    ui = BSTSingletonSDMBase_pinstanceS_26;
+    ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (ui->GetMenuOpen(InterfaceStrings::QPowerArmorModMenu()))
         return;
-    if (!BSTSingletonSDMBase_pinstanceS_20->UserEventEnabled(0x100))
+    if (!BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->UserEventEnabled(0x100))
         return;
     void* memory = AllocateDefaultAlignedBytes(0x30);
     nsLevelUpMenu::LevelUpPromptRequest* request = memory ? new (memory) nsLevelUpMenu::LevelUpPromptRequest() : 0;
@@ -1276,72 +1276,72 @@ void nsLevelUpMenu_OnLevelUpMessageDisplayed()
 }   // namespace ns_nsLevelUpMenu_OnLevelUpMessageDisplayed
 
 // @f4 0x140b3a7d0
-namespace ns_lambda_a330234b_operator_call {
+namespace ns_LevelUpMenu_lambda_a330234b_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_a330234b_operator_call(uint32_t* key, uint64_t* value) {
+bool LevelUpMenu_lambda_a330234b_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_a330234b_operator_call
+}   // namespace ns_LevelUpMenu_lambda_a330234b_operator_call
 
 // @f4 0x140b3a850
-namespace ns_lambda_161bd323_operator_call {
+namespace ns_LevelUpMenu_lambda_161bd323_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_161bd323_operator_call(uint32_t* key, uint64_t* value) {
+bool LevelUpMenu_lambda_161bd323_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_161bd323_operator_call
+}   // namespace ns_LevelUpMenu_lambda_161bd323_operator_call
 
 // @f4 0x140b3a8d0
-namespace ns_lambda_fc6a6f84_operator_call {
+namespace ns_LevelUpMenu_lambda_fc6a6f84_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_fc6a6f84_operator_call(uint32_t* key, uint64_t* value) {
+bool LevelUpMenu_lambda_fc6a6f84_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_fc6a6f84_operator_call
+}   // namespace ns_LevelUpMenu_lambda_fc6a6f84_operator_call
 
 // @f4 0x140b3a950
-namespace ns_lambda_285d0edc_operator_call {
+namespace ns_LevelUpMenu_lambda_285d0edc_operator_call {
 // Visitor: passes each non-null object with the stored value to the manager's list at +200; returns false.
 
 struct ObjectList
 {
-	void BSResource_Streamer_RescheduleEntry_TES_2(void* a_object, uint32_t a_value);
+	void BSResource_Streamer_RescheduleEntry_NiTexture(void* a_object, uint32_t a_value);
 };
 
 struct ListManager
@@ -1413,46 +1413,46 @@ struct ListManager
 	ObjectList list;  // 200
 };
 
-extern ListManager* BSTSingletonSDMBase_pinstanceS_23;
+extern ListManager* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 struct ValueVisitor
 {
-	bool lambda_285d0edc_operator_call(void** a_object);
+	bool LevelUpMenu_lambda_285d0edc_operator_call(void** a_object);
 
 	uint32_t value;  // 00
 };
 
-bool ValueVisitor::lambda_285d0edc_operator_call(void** a_object)
+bool ValueVisitor::LevelUpMenu_lambda_285d0edc_operator_call(void** a_object)
 {
 	void* object = *a_object;
 	if (object)
-		BSTSingletonSDMBase_pinstanceS_23->list.BSResource_Streamer_RescheduleEntry_TES_2(object, value);
+		BSTSingletonSDMBase_pinstanceS_BSTextureDB->list.BSResource_Streamer_RescheduleEntry_NiTexture(object, value);
 	return false;
 }
-}   // namespace ns_lambda_285d0edc_operator_call
+}   // namespace ns_LevelUpMenu_lambda_285d0edc_operator_call
 
 // @f4 0x140b3a9d0
-namespace ns_lambda_efbc73cf_operator_call {
+namespace ns_LevelUpMenu_lambda_efbc73cf_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_16;
-void BSResource_Streamer_RescheduleEntry_TES(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_efbc73cf_operator_call(uint32_t* key, uint64_t* value) {
+bool LevelUpMenu_lambda_efbc73cf_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_TES(&BSTSingletonSDMBase_pinstanceS_16->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_efbc73cf_operator_call
+}   // namespace ns_LevelUpMenu_lambda_efbc73cf_operator_call
 
 // @f4 0x140b3aa60
-namespace ns_lambda_dbae1818_operator_call {
+namespace ns_LevelUpMenu_lambda_dbae1818_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1460,26 +1460,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_dbae1818_operator_call(void* context, ManagedObject* const& object)
+bool LevelUpMenu_lambda_dbae1818_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_dbae1818_operator_call
+}   // namespace ns_LevelUpMenu_lambda_dbae1818_operator_call
 
 // @f4 0x140b3aab0
-namespace ns_lambda_dbae1818_helper_func_cdecl {
+namespace ns_LevelUpMenu_lambda_dbae1818_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1487,55 +1487,55 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_dbae1818_helper_func_cdecl(ManagedObject* const& object)
+bool LevelUpMenu_lambda_dbae1818_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_dbae1818_helper_func_cdecl
+}   // namespace ns_LevelUpMenu_lambda_dbae1818_helper_func_cdecl
 
 // @f4 0x140b3ab30
-namespace ns_lambda_52eb583a_operator_call {
+namespace ns_LevelUpMenu_lambda_52eb583a_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_52eb583a_operator_call(void*, void** handle)
+bool LevelUpMenu_lambda_52eb583a_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_52eb583a_operator_call
+}   // namespace ns_LevelUpMenu_lambda_52eb583a_operator_call
 
 // @f4 0x140b3ab50
-namespace ns_lambda_52eb583a_helper_func_cdecl {
+namespace ns_LevelUpMenu_lambda_52eb583a_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_52eb583a_helper_func_cdecl(EventSink* sink)
+bool LevelUpMenu_lambda_52eb583a_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_52eb583a_helper_func_cdecl
+}   // namespace ns_LevelUpMenu_lambda_52eb583a_helper_func_cdecl
 
 // @f4 0x140b3ab80
-namespace ns_lambda_f0d8dbac_operator_call {
+namespace ns_LevelUpMenu_lambda_f0d8dbac_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1543,26 +1543,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f0d8dbac_operator_call(void* context, ManagedObject* const& object)
+bool LevelUpMenu_lambda_f0d8dbac_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_f0d8dbac_operator_call
+}   // namespace ns_LevelUpMenu_lambda_f0d8dbac_operator_call
 
 // @f4 0x140b3abd0
-namespace ns_lambda_f0d8dbac_helper_func_cdecl {
+namespace ns_LevelUpMenu_lambda_f0d8dbac_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1570,84 +1570,84 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f0d8dbac_helper_func_cdecl(ManagedObject* const& object)
+bool LevelUpMenu_lambda_f0d8dbac_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_f0d8dbac_helper_func_cdecl
+}   // namespace ns_LevelUpMenu_lambda_f0d8dbac_helper_func_cdecl
 
 // @f4 0x140b3ac30
-namespace ns_lambda_70654efe_operator_call {
+namespace ns_LevelUpMenu_lambda_70654efe_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_70654efe_operator_call(void*, void** handle)
+bool LevelUpMenu_lambda_70654efe_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_70654efe_operator_call
+}   // namespace ns_LevelUpMenu_lambda_70654efe_operator_call
 
 // @f4 0x140b3ac50
-namespace ns_lambda_70654efe_helper_func_cdecl {
+namespace ns_LevelUpMenu_lambda_70654efe_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_23;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_70654efe_helper_func_cdecl(EventSink* sink)
+bool LevelUpMenu_lambda_70654efe_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, sink);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, sink);
     return true;
 }
-}   // namespace ns_lambda_70654efe_helper_func_cdecl
+}   // namespace ns_LevelUpMenu_lambda_70654efe_helper_func_cdecl
 
 // @f4 0x140b3ac80
-namespace ns_lambda_318ec58a_operator_call {
+namespace ns_LevelUpMenu_lambda_318ec58a_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_318ec58a_operator_call(void*, void** handle)
+bool LevelUpMenu_lambda_318ec58a_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_lambda_318ec58a_operator_call
+}   // namespace ns_LevelUpMenu_lambda_318ec58a_operator_call
 
 // @f4 0x140b3aca0
-namespace ns_lambda_318ec58a_helper_func_cdecl {
+namespace ns_LevelUpMenu_lambda_318ec58a_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_16;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_318ec58a_helper_func_cdecl(EventSink* sink)
+bool LevelUpMenu_lambda_318ec58a_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, sink);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, sink);
     return true;
 }
-}   // namespace ns_lambda_318ec58a_helper_func_cdecl
+}   // namespace ns_LevelUpMenu_lambda_318ec58a_helper_func_cdecl
 
 // @f4 0x140b3ad10
-namespace ns_FindFirstGreaterEqualSorted_LevelUpMenu {
+namespace ns_FindFirstGreaterEqualSorted_BGSPerk {
 // src: modding community (Buffout 4 PDB)
 class BGSPerk;
 
@@ -1706,10 +1706,10 @@ uint32_t FindFirstGreaterEqualSorted<BGSPerk*, ArrayQuickSortFunctor<BGSPerk*>, 
     }
     return found;
 }
-}   // namespace ns_FindFirstGreaterEqualSorted_LevelUpMenu
+}   // namespace ns_FindFirstGreaterEqualSorted_BGSPerk
 
 // @f4 0x140b3ad90
-namespace ns_FindFirstGreaterEqualSorted_LevelUpMenu_2 {
+namespace ns_FindFirstGreaterEqualSorted_BGSPerk_ArrayQuickSortFunctor_bool {
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -1770,7 +1770,7 @@ typedef ArrayQuickSortFunctor<SearchKey> CompareKeys;
 template unsigned int FindFirstGreaterEqualSorted<SearchKey, CompareKeys, BSTArrayHeapAllocator, SearchKey>(
     const BSTArray<SearchKey, BSTArrayHeapAllocator>&, const SearchKey&, const CompareKeys&, bool&);
 
-}   // namespace ns_FindFirstGreaterEqualSorted_LevelUpMenu_2
+}   // namespace ns_FindFirstGreaterEqualSorted_BGSPerk_ArrayQuickSortFunctor_bool
 
 // @f4 0x140b3ae30
 namespace ns_TESDataHandler_ForEachFormOfType_PerkAccumulatorFunc {
@@ -1798,7 +1798,7 @@ void TESDataHandler_ForEachFormOfType_PerkAccumulatorFunc(ListOwner* owner, int 
 }   // namespace ns_TESDataHandler_ForEachFormOfType_PerkAccumulatorFunc
 
 // @f4 0x140b3aea0
-namespace ns_SortedFind_LevelUpMenu {
+namespace ns_SortedFind_BGSPerk {
 // src: PC_PDB_2019 0x140b3aea0
 // SortedFind<BGSPerk const*,ArrayQuickSortFunctor<BGSPerk const*>,BSTArrayHeapAllocator,BGSPerk const*>
 // (Game/Interface/Menus/LevelUpMenu.cpp)
@@ -1859,7 +1859,7 @@ unsigned int SortedFind(const BSTArray<T, Allocator>& arArray, const V& arValue,
 }
 
 template unsigned int SortedFind<const BGSPerk*, ArrayQuickSortFunctor<const BGSPerk*>, BSTArrayHeapAllocator, const BGSPerk*>(const BSTArray<const BGSPerk*, BSTArrayHeapAllocator>&, const BGSPerk* const&, const ArrayQuickSortFunctor<const BGSPerk*>&);
-}   // namespace ns_SortedFind_LevelUpMenu
+}   // namespace ns_SortedFind_BGSPerk
 
 // @f4 0x140b3af40
 namespace ns_SortedFind_BGSPerk_BSTArrayHeapAllocator {
@@ -1930,12 +1930,12 @@ template unsigned int SortedFind<const BGSPerk*, BSTArrayHeapAllocator>(const BS
 namespace ns_SortedInsert_BGSPerk_ArrayQuickSortFunctor_BGSPerk_BSTArrayHeapAllocator {
 class SortedArray;
 
-extern int32_t FindFirstGreaterEqualSorted_LevelUpMenu(const SortedArray* entries, const uint64_t& entry);
+extern int32_t FindFirstGreaterEqualSorted_BGSPerk(const SortedArray* entries, const uint64_t& entry);
 extern void BSTArray_BGSPerk_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, const uint64_t& entry);
 
 int32_t SortedInsert_BGSPerk_ArrayQuickSortFunctor_BGSPerk_BSTArrayHeapAllocator(SortedArray* entries, const uint64_t& entry)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_LevelUpMenu(entries, entry);
+    const int32_t index = FindFirstGreaterEqualSorted_BGSPerk(entries, entry);
     if (index != -1)
         BSTArray_BGSPerk_BSTArrayHeapAllocator_Insert(entries, index, entry);
     return index;
@@ -1987,7 +1987,7 @@ template unsigned SortedInsert(BSTArray<PerkPointer, BSTArrayHeapAllocator>&, co
 }   // namespace ns_SortedInsert_BGSPerk_BSTArrayHeapAllocator
 
 // @f4 0x140b3b0c0
-namespace ns_BSGFxObject_make_unique_ptr_LevelUpMenu {
+namespace ns_BSGFxObject_make_unique_ptr_Movie_26 {
 struct Object {
     virtual void* Destroy(uint32_t flags);
 };
@@ -2016,20 +2016,20 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Scaleform_GFx_Movie_char(void* memory, void* first, void* second);
+Object* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_LevelUpMenu(Holder* target, void* first, void* second)
+void BSGFxObject_make_unique_ptr_Movie_26(Holder* target, void* first, void* second)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Scaleform_GFx_Movie_char(memory, first, second) : 0));
+    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, first, second) : 0));
 }
-}   // namespace ns_BSGFxObject_make_unique_ptr_LevelUpMenu
+}   // namespace ns_BSGFxObject_make_unique_ptr_Movie_26
 
 // @f4 0x140b3b180
-namespace ns_BSGFxObject_make_unique_ptr_LevelUpMenu_2 {
+namespace ns_BSGFxObject_make_unique_ptr_Movie_31 {
 struct Object {
     virtual void* Destroy(uint32_t flags);
 };
@@ -2058,20 +2058,20 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Scaleform_GFx_Movie_char(void* memory, void* first, void* second);
+Object* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_LevelUpMenu_2(Holder* target, void* first, void* second)
+void BSGFxObject_make_unique_ptr_Movie_31(Holder* target, void* first, void* second)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Scaleform_GFx_Movie_char(memory, first, second) : 0));
+    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, first, second) : 0));
 }
-}   // namespace ns_BSGFxObject_make_unique_ptr_LevelUpMenu_2
+}   // namespace ns_BSGFxObject_make_unique_ptr_Movie_31
 
 // @f4 0x140b3b240
-namespace ns_BSGFxObject_make_unique_ptr_LevelUpMenu_3 {
+namespace ns_BSGFxObject_make_unique_ptr_Movie_43 {
 struct Object {
     virtual void* Destroy(uint32_t flags);
 };
@@ -2100,20 +2100,20 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Scaleform_GFx_Movie_char(void* memory, void* first, void* second);
+Object* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_LevelUpMenu_3(Holder* target, void* first, void* second)
+void BSGFxObject_make_unique_ptr_Movie_43(Holder* target, void* first, void* second)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Scaleform_GFx_Movie_char(memory, first, second) : 0));
+    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, first, second) : 0));
 }
-}   // namespace ns_BSGFxObject_make_unique_ptr_LevelUpMenu_3
+}   // namespace ns_BSGFxObject_make_unique_ptr_Movie_43
 
 // @f4 0x140b3b300
-namespace ns_BSGFxObject_make_unique_ptr_LevelUpMenu_4 {
+namespace ns_BSGFxObject_make_unique_ptr_Movie_14 {
 struct Object {
     virtual void* Destroy(uint32_t flags);
 };
@@ -2142,31 +2142,31 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Scaleform_GFx_Movie_char(void* memory, void* first, void* second);
+Object* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_LevelUpMenu_4(Holder* target, void* first, void* second)
+void BSGFxObject_make_unique_ptr_Movie_14(Holder* target, void* first, void* second)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Scaleform_GFx_Movie_char(memory, first, second) : 0));
+    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, first, second) : 0));
 }
-}   // namespace ns_BSGFxObject_make_unique_ptr_LevelUpMenu_4
+}   // namespace ns_BSGFxObject_make_unique_ptr_Movie_14
 
 // @f4 0x140b3b3c0
-namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_void {
+namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_LevelUpMenu {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_void(Obj* self)
+Obj* BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_LevelUpMenu(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_void
+}   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_LevelUpMenu
 
 // @f4 0x140b3b3f0
 namespace ns_TMenuFactory_LevelUpMenu_g_pLevelUpMenuNameA_ctor {
@@ -2176,7 +2176,7 @@ struct Menu;
 struct Registration;
 struct Argument;
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern UIPool BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 UI* UI_ctor(UIPool* pool);
 Menu* TMenuFactory_LevelUpMenu_g_pLevelUpMenuNameA_CreateMenu(Argument* argument);
@@ -2185,9 +2185,9 @@ void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argum
 // Registers the LevelUpMenu creator with the UI, creating the UI on first use.  src: STRING "LevelUpMenu"
 Registration* TMenuFactory_LevelUpMenu_g_pLevelUpMenuNameA_ctor(Registration* registration, Argument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "LevelUpMenu", TMenuFactory_LevelUpMenu_g_pLevelUpMenuNameA_CreateMenu, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "LevelUpMenu", TMenuFactory_LevelUpMenu_g_pLevelUpMenuNameA_CreateMenu, argument);
     return registration;
 }
 }   // namespace ns_TMenuFactory_LevelUpMenu_g_pLevelUpMenuNameA_ctor
@@ -2216,7 +2216,7 @@ struct nsLevelUpMenu_LevelUpPromptRequest_ctor_Object {
 };
 
 void IPromptMenuRequest_ctor(nsLevelUpMenu_LevelUpPromptRequest_ctor_Object* object);
-void BSFixedString_operator_assign_BSFixedString(BSFixedString* destination, BSFixedString* source);
+void BSFixedString_operator_assign(BSFixedString* destination, BSFixedString* source);
 void BSFixedStringCS_operator_shl(void* destination, void* source);
 void BSInputEnableManager_AllocateNewLayer(void* manager, nsLevelUpMenu_LevelUpPromptRequest_ctor_Layer** layer, const char* name);
 void BSInputEnableManager_EnableOtherEvent(void* manager, uint32_t layer, int first, int second, int third);
@@ -2227,7 +2227,7 @@ extern void* nsLevelUpMenu_LevelUpPromptRequest_vftable[];
 extern BSFixedString UserEvents_QPipboy_PipboyStr;
 extern uint32_t UserEvents_QPipboy_local_static_guard;
 extern void* sLevelUpPromptText_uValue_str;
-extern void* BSTSingletonSDMBase_pinstanceS_20;
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 // Constructor of the level-up prompt request: sets the menu name and input layer used while the prompt is shown.
 nsLevelUpMenu_LevelUpPromptRequest_ctor_Object* nsLevelUpMenu_LevelUpPromptRequest_ctor(nsLevelUpMenu_LevelUpPromptRequest_ctor_Object* object)
@@ -2240,11 +2240,11 @@ nsLevelUpMenu_LevelUpPromptRequest_ctor_Object* nsLevelUpMenu_LevelUpPromptReque
         new (&UserEvents_QPipboy_PipboyStr) BSFixedString("Pipboy");
         atexit_atonexit(atexit_UserEvents_QPipboy_PipboyStr);
     }
-    BSFixedString_operator_assign_BSFixedString(&object->menuName, &UserEvents_QPipboy_PipboyStr);
+    BSFixedString_operator_assign(&object->menuName, &UserEvents_QPipboy_PipboyStr);
     BSFixedStringCS_operator_shl(object->value, sLevelUpPromptText_uValue_str);
     object->flag = 1;
-    BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_20, &object->layer, "LevelUp Prompt Input Layer");
-    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_20, object->layer->id, 0x40, 0, 2);
+    BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &object->layer, "LevelUp Prompt Input Layer");
+    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, object->layer->id, 0x40, 0, 2);
     return object;
 }
 }   // namespace ns_nsLevelUpMenu_LevelUpPromptRequest_ctor
@@ -2627,11 +2627,11 @@ void init_DEG_1_LevelUpMenu()
 // @f4 0x142a84870
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LevelUpMenu {
 extern unsigned char EmptyIdentifierSC_LevelUpMenu[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_LevelUpMenu()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_LevelUpMenu, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_LevelUpMenu, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LevelUpMenu
 
@@ -2682,7 +2682,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_LevelUpMenu()
 
 // @f4 0x142a84ab0
 namespace ns_init_g_LevelUpMenuFactory {
-extern "C" void* BSTSingletonSDMBase_pinstanceS_26;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 extern "C" void* UI_ctor(void* p);
 extern "C" void UI_RegisterMenu(void* p, const char* name, void (*fn)(), int flags);
@@ -2690,10 +2690,10 @@ extern "C" void TMenuFactory_LevelUpMenu_g_pLevelUpMenuNameA_CreateMenu();
 
 void init_g_LevelUpMenuFactory()
 {
-    void* p = BSTSingletonSDMBase_pinstanceS_26;
+    void* p = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (!p) {
         p = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-        BSTSingletonSDMBase_pinstanceS_26 = p;
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = p;
     }
     UI_RegisterMenu(p, "LevelUpMenu", TMenuFactory_LevelUpMenu_g_pLevelUpMenuNameA_CreateMenu, 0);
 }

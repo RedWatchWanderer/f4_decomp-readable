@@ -5,6 +5,8 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include <locale.h>
+#include "BSTArray.h"
 
 // @f4 0x141699120
 namespace ns_hkMonitorStream_resize {
@@ -343,3 +345,29 @@ TlsSlot* hkThreadLocalData_hkMonitorStream_ctor(TlsSlot* slot)
     return slot;
 }
 }   // namespace ns_hkThreadLocalData_hkMonitorStream_ctor
+
+// @f4 0x142ae0960
+namespace ns_init_hkMonitorStream_m_instance {
+extern uint32_t hkMonitorStream_m_instance;
+extern uint32_t atexit_hkMonitorStream_m_instance;
+
+void atexit_atonexit(uint32_t* key);
+
+void init_hkMonitorStream_m_instance()
+{
+    uint32_t key = TlsAlloc();
+    hkMonitorStream_m_instance = key;
+    atexit_atonexit(&atexit_hkMonitorStream_m_instance);
+}
+}   // namespace ns_init_hkMonitorStream_m_instance
+
+// @f4 0x142bfc4a0
+namespace ns_atexit_hkMonitorStream_m_instance {
+class hkMonitorStream;
+extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
+
+void atexit_hkMonitorStream_m_instance()
+{
+    hkMonitorStream__m_instance.~hkThreadLocalData();
+}
+}   // namespace ns_atexit_hkMonitorStream_m_instance

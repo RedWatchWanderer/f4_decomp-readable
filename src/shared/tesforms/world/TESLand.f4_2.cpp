@@ -1,394 +1,459 @@
 // Functions of shared/tesforms/world/TESLand in the original source (src: PDB 1.10.155).
-#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "NiPoint3.h"
-#include "NiPoint3A.h"
-#include "NiRefObject.h"
-#include "MemoryManager.h"
-#include "Setting.h"
-#include <xmmintrin.h>
+#include "BSTArray.h"
+#include "BSSimpleList.h"
+#include <intrin.h>
 
-// @f4 0x14039f810
-#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-namespace ns_TESObjectLAND_DrawLandBorder {
-#define NIPOINT3COPY_SPECIAL_MEMBERS
+// @f4 0x1403a2be0
+namespace ns_TESObjectLAND_PreloadGrassData {
+class ScrapHeap;
+class NiNode;
+class BSTriShape;
+class BGSTextureSet;
+class BGSMaterialType;
+class BGSTransform;
+class TESFileArray;
+class TESObjectCELL;
 
-// Restore the active memory context on every return.
-struct AutoMemContext {
-  unsigned int previous;
-  AutoMemContext(unsigned int context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-  ~AutoMemContext() { etMemContextS_2 = previous; }
-};
-
-// The vector operands use aligned loads.
-class __declspec(align(16)) NiPoint3A16 : public NiPoint3A {
+// The engine heap.  src: f4decomp_symbols.json (MemoryManager members)
+class MemoryManager {
 public:
-  NiPoint3A16() {}
-  NiPoint3A16(float fx, float fy, float fz) { x = fx; y = fy; z = fz; }
-  NiPoint3A16 operator+(const NiPoint3A16 &pt) const {
-    NiPoint3A16 r;
-    _mm_store_ps(&r.x, _mm_add_ps(_mm_load_ps(&x), _mm_load_ps(&pt.x)));
-    return r;
-  }
-  NiPoint3A16 operator-(const NiPoint3A16 &pt) const {
-    NiPoint3A16 r;
-    _mm_store_ps(&r.x, _mm_sub_ps(_mm_load_ps(&x), _mm_load_ps(&pt.x)));
-    return r;
-  }
-};
+    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
 
-class NiColorA {
-public:
-  float r, g, b, a;
-  NiColorA() : r(0.0f), g(0.0f), b(0.0f), a(1.0f) {}
-  NiColorA(float fr, float fg, float fb, float fa) : r(fr), g(fg), b(fb), a(fa) {}
-};
-class NiPoint2;
-
-extern SettingT<GameSettingCollection> fBSUnitsPerFoot;
-extern SettingT<INISettingCollection> fLandBorderHeightFt;
-extern SettingT<INISettingCollection> fQuadBorderHeightFt;
-extern SettingT<INISettingCollection> iLandBorder1R;
-extern SettingT<INISettingCollection> iLandBorder1G;
-extern SettingT<INISettingCollection> iLandBorder1B;
-extern SettingT<INISettingCollection> iLandBorder2R;
-extern SettingT<INISettingCollection> iLandBorder2G;
-extern SettingT<INISettingCollection> iLandBorder2B;
-extern SettingT<INISettingCollection> iQuadBorderR;
-extern SettingT<INISettingCollection> iQuadBorderG;
-extern SettingT<INISettingCollection> iQuadBorderB;
-
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer(T *p) : m_pObject(p) { if (m_pObject) m_pObject->IncRefCount(); }
-  ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  NiPointer &operator=(T *p) {
-    T *old = m_pObject;
-    if (old != p) {
-      if (p) p->IncRefCount();
-      m_pObject = p;
-      if (old) old->DecRefCount();
-    }
-    return *this;
-  }
-};
-
-// Stand-in hierarchy: only the virtual slots and fields this function touches are named.
-class NiObject : public NiRefObject {
-public:
-  virtual void unresolved_vfunc_02(); virtual void unresolved_vfunc_03(); virtual void unresolved_vfunc_04();
-  virtual void unresolved_vfunc_05(); virtual void unresolved_vfunc_06(); virtual void unresolved_vfunc_07();
-  virtual void unresolved_vfunc_08(); virtual void unresolved_vfunc_09(); virtual void unresolved_vfunc_10();
-  virtual void unresolved_vfunc_11(); virtual void unresolved_vfunc_12(); virtual void unresolved_vfunc_13();
-  virtual void unresolved_vfunc_14(); virtual void unresolved_vfunc_15(); virtual void unresolved_vfunc_16();
-  virtual void unresolved_vfunc_17(); virtual void unresolved_vfunc_18(); virtual void unresolved_vfunc_19();
-  virtual void unresolved_vfunc_20(); virtual void unresolved_vfunc_21(); virtual void unresolved_vfunc_22();
-  virtual void unresolved_vfunc_23(); virtual void unresolved_vfunc_24(); virtual void unresolved_vfunc_25();
-  virtual void unresolved_vfunc_26(); virtual void unresolved_vfunc_27(); virtual void unresolved_vfunc_28();
-  virtual void unresolved_vfunc_29(); virtual void unresolved_vfunc_30(); virtual void unresolved_vfunc_31();
-  virtual void unresolved_vfunc_32(); virtual void unresolved_vfunc_33(); virtual void unresolved_vfunc_34();
-  virtual void unresolved_vfunc_35(); virtual void unresolved_vfunc_36(); virtual void unresolved_vfunc_37();
-  virtual void unresolved_vfunc_38(); virtual void unresolved_vfunc_39();
-  // NiMemObject's allocation through the engine heap
-  static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-  static void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
-};
-
-class NiObjectNET : public NiObject {
 protected:
-  NiObjectNET();   // 0x141b97f10
+    static void UpdateInitState(char* apManager, uint32_t* apState);
+
 public:
-  void *m_kName;
-  void *m_spControllers;
-  void *m_pExtra;
+    static void* GlobalAllocate(size_t auiSize);
 };
 
-class NiProperty : public NiObjectNET {
-public:
-  virtual int Type() const;
-};
+// The engine heap and its initialization state.
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
 
-template<class T, class Owner> class NiTFlags {
-public:
-  T Flags;
-  NiTFlags(T flags) : Flags(flags) {}
-  void SetBit(bool enable, T mask) {
-    if (enable) Flags |= mask;
-    else Flags &= ~mask;
-  }
-};
-
-class NiAlphaProperty : public NiProperty {
-public:
-  NiAlphaProperty() : m_uFlags(0xec), m_ucAlphaTestRef(0) {}
-  virtual int Type() const;
-  void SetAlphaBlending(bool b) { m_uFlags.SetBit(b, 1); }
-  NiTFlags<unsigned short, NiProperty> m_uFlags;
-  unsigned char m_ucAlphaTestRef;  // 0x2a
-};
-
-class NiUpdateData {
-public:
-  float fTime;
-  void *pCamera;
-  unsigned int uiFlags, uiRenderObjects, uiFadeNodeDepth;
-  NiUpdateData() : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
-};
-
-class BSGeometry;
-class NiAVObject : public NiObject {
-public:
-  virtual void UpdateControllers(NiUpdateData &arData);   // slot 40
-  virtual void PerformOp(void *arOperation);             // slot 41
-  virtual void AttachProperty(NiAlphaProperty *apProp);   // slot 42 (+0x150)
-  void Update(NiUpdateData &arData);   // 0x141ba3be0
-  char pad10[0x60 - 0x10];
-  NiPoint3 m_kLocalTranslate;   // m_kLocal.m_Translate, 0x60
-  char pad6c[0x120 - 0x6c];
-};
-
-class BSShaderProperty : public NiObjectNET {
-public:
-  virtual void unresolved_vfunc_40();
-  virtual void unresolved_vfunc_41();
-  virtual bool SetupGeometry(BSGeometry *apGeometry);   // slot 42 (+0x150)
-  void SetFlag(unsigned int aiFlag, bool abSetFlag);    // 0x1427bc3e0
-};
-class BSEffectShaderProperty : public BSShaderProperty {
-public:
-  BSEffectShaderProperty();   // 0x1427caac0
-  char pad[0x88 - 0x28];
-};
-
-class BSGeometry : public NiAVObject {
-public:
-  char pad120[0x10];
-  NiPointer<NiAlphaProperty> spAlphaProperty;    // 0x130
-  NiPointer<BSShaderProperty> spShaderProperty;  // 0x138
-};
-class BSTriShape : public BSGeometry {};
-
-class NiNode : public NiAVObject {
-public:
-  virtual void unresolved_vfunc_43(); virtual void unresolved_vfunc_44(); virtual void unresolved_vfunc_45();
-  virtual void unresolved_vfunc_46(); virtual void unresolved_vfunc_47(); virtual void unresolved_vfunc_48();
-  virtual void unresolved_vfunc_49(); virtual void unresolved_vfunc_50(); virtual void unresolved_vfunc_51();
-  virtual void unresolved_vfunc_52(); virtual void unresolved_vfunc_53(); virtual void unresolved_vfunc_54();
-  virtual void unresolved_vfunc_55(); virtual void unresolved_vfunc_56(); virtual void unresolved_vfunc_57();
-  virtual void AttachChild(NiAVObject *apChild, bool abFirstAvail);   // slot 58 (+0x1d0)
-  virtual void unresolved_vfunc_59();
-  virtual void unresolved_vfunc_60();
-  virtual void DetachChild(NiAVObject *apChild);   // slot 61 (+0x1e8)
-};
-
-namespace BSGraphics {
-namespace Utility {
-BSTriShape *CreateTriShape(unsigned int auiNumTriangles, unsigned short *apIndices, unsigned int auiNumVertices,
-                           NiPoint3 *apPositions, NiPoint2 *apTexCoords0, NiColorA *apTexCoords1, NiPoint3 *apNormals,
-                           NiPoint3 *apBinormals, NiPoint3 *apTangents, NiColorA *apColors,
-                           NiColorA *apSkinBoneWeights, unsigned char *apSkinBoneIndices, NiColorA *apLandscapeData1,
-                           NiColorA *apLandscapeData2, float *apEyeData, bool aGeneratePositionData);
-}
-}
-
-// Default height for an unloaded world cell.
-extern const float real_c5000000;
-class TESWorldSpace {
-public:
-  float GetDefaultLandHeight();
-};
-class TESObjectCELL {
-public:
-  NiNode *Get3D() const;
-  bool IsInterior() const { return (cCellFlags & 1) != 0; }
-  char pad00[0x40];
-  unsigned char cCellFlags;   // 0x40
-  char pad41[0xc8 - 0x41];
-  TESWorldSpace *pWorldSpace;   // 0xc8
-};
-
-struct COORD_DATA {
-  char cData[0x48];
-};
-
-class TESObjectLAND {
-public:
-  struct LoadedLandData {
-    char pad[0x63b0];
-    NiPointer<BSTriShape> spBorder;   // 0x63b0
-  };
-  float GetWorldCellX() const;
-  float GetWorldCellY() const;
-  bool GetCoordData(COORD_DATA *cdata, const NiPoint3 &coord, unsigned int auiFlags) const;
-  bool GetLandHeight(const COORD_DATA &cdata, float &height);
-  void DrawLandBorder(bool abShow, unsigned int auiColor1);
-
-  char pad00[0x30];
-  TESObjectCELL *pParentCell;      // 0x30
-  void *spQueuedTextures;          // 0x38
-  LoadedLandData *pLoadedData;     // 0x40
-};
-
-struct SetVertFunc {
-  NiPoint3 *&pvertices;
-  NiPoint3A16 &tmppt;
-  NiPoint3A16 &worldshift;
-  unsigned int &uibottomCount;
-  bool &bedge;
-  float &fLandBorderHeight;
-  float &fQuadBorderHeight;
-  NiColorA *&pcolors;
-  NiColorA &color1;
-  NiColorA &color2;
-  NiColorA &quadcolor;
-};
-
-// The closure is the first parameter at each out-of-line call.
-// @f4-second-body 0x1403a93a0
-void lambda_b263f41a_operator_call(const SetVertFunc *self, unsigned int auiLineIdx) {
-  self->pvertices[auiLineIdx] = self->tmppt - self->worldshift;
-  if (auiLineIdx >= self->uibottomCount) {
-    if (self->bedge)
-      self->pvertices[auiLineIdx].z += self->fLandBorderHeight;
-    else
-      self->pvertices[auiLineIdx].z += self->fQuadBorderHeight;
-  }
-  if (self->bedge) {
-    if (auiLineIdx & 1)
-      self->pcolors[auiLineIdx] = self->color1;
-    else
-      self->pcolors[auiLineIdx] = self->color2;
-  } else
-    self->pcolors[auiLineIdx] = self->quadcolor;
-}
-
-// src: PC_PDB_2019 0x14039f810
-void TESObjectLAND::DrawLandBorder(bool abShow, unsigned int auiColor1) {
-  AutoMemContext context(0x69);
-  unsigned int uibottomCount = 194;
-  if (!pLoadedData)
-    return;
-  NiNode *root = pParentCell->Get3D();
-  if (!root)
-    return;
-  if (pLoadedData->spBorder) {
-    root->DetachChild(pLoadedData->spBorder);
-    pLoadedData->spBorder = 0;
-  }
-  if (!abShow)
-    return;
-
-  NiPoint3A16 worldshift(GetWorldCellX(), GetWorldCellY(), 0.0f);
-  MemoryManager::AutoScrapBuffer pvertexBuffer(0x1230, 8);
-  MemoryManager::AutoScrapBuffer pcolorBuffer(0x1840, 8);
-  MemoryManager::AutoScrapBuffer ptriangleBuffer(0x918, 8);
-  NiPoint3 *pvertices = (NiPoint3 *)pvertexBuffer.pPtr;
-  NiColorA *pcolors = (NiColorA *)pcolorBuffer.pPtr;
-  unsigned short *ptriangles = (unsigned short *)ptriangleBuffer.pPtr;
-  float fLandBorderHeight = fLandBorderHeightFt.uValue.f * fBSUnitsPerFoot.uValue.f;
-  float fQuadBorderHeight = fQuadBorderHeightFt.uValue.f * fBSUnitsPerFoot.uValue.f;
-  const float fcolorScale = 1.0f / 255.0f;
-  NiColorA color1;
-  if (auiColor1) {
-    color1.r = (auiColor1 & 0xff) * fcolorScale;
-    color1.g = ((auiColor1 >> 8) & 0xff) * fcolorScale;
-    color1.b = ((auiColor1 >> 16) & 0xff) * fcolorScale;
-    color1.a = (auiColor1 >> 24) * fcolorScale;
-  } else {
-    color1 = NiColorA(iLandBorder1R.uValue.i * fcolorScale, iLandBorder1G.uValue.i * fcolorScale,
-                      iLandBorder1B.uValue.i * fcolorScale, 1.0f);
-  }
-  NiColorA color2;
-  color2 = NiColorA(iLandBorder2R.uValue.i * fcolorScale, iLandBorder2G.uValue.i * fcolorScale,
-                    iLandBorder2B.uValue.i * fcolorScale, 1.0f);
-  NiColorA quadcolor;
-  quadcolor = NiColorA(iQuadBorderR.uValue.i * fcolorScale, iQuadBorderG.uValue.i * fcolorScale,
-                       iQuadBorderB.uValue.i * fcolorScale, 1.0f);
-
-  for (unsigned short x = 0; x < 33; ++x) {
-    for (unsigned short y = 0; y < 33; ++y) {
-      bool bedge = x == 0 || y == 0 || x == 32 || y == 32;
-      bool bquad = x == 16 || y == 16;
-      if (!bedge && !bquad)
-        continue;
-      NiPoint3A16 tmppt = NiPoint3A16(x * 128.0f, y * 128.0f, 0.0f) + worldshift;
-      COORD_DATA cdata;
-      float ftmphgt;
-      if (!GetCoordData(&cdata, tmppt, 0)) {
-        float fHeight = real_c5000000;
-        if (pParentCell && !pParentCell->IsInterior() && pParentCell->pWorldSpace)
-          fHeight = pParentCell->pWorldSpace->GetDefaultLandHeight();
-        ftmphgt = fHeight;
-      } else {
-        GetLandHeight(cdata, ftmphgt);
-      }
-      tmppt.z = ftmphgt + 5.0f;
-      SetVertFunc setvertfunc = {pvertices, tmppt, worldshift, uibottomCount, bedge,
-                                                             fLandBorderHeight, fQuadBorderHeight, pcolors,
-                                                             color1, color2, quadcolor};
-      if (y == 0) {
-        lambda_b263f41a_operator_call(&setvertfunc, x);
-        lambda_b263f41a_operator_call(&setvertfunc, x + 194);
-      } else if (x == 32) {
-        lambda_b263f41a_operator_call(&setvertfunc, y + 32);
-        lambda_b263f41a_operator_call(&setvertfunc, y + 32 + 194);
-      } else if (y == 32) {
-        lambda_b263f41a_operator_call(&setvertfunc, 96 - x);
-        lambda_b263f41a_operator_call(&setvertfunc, 96 - x + 194);
-      } else if (x == 0) {
-        lambda_b263f41a_operator_call(&setvertfunc, 128 - y);
-        lambda_b263f41a_operator_call(&setvertfunc, 128 - y + 194);
-      }
-      bedge = false;
-      if (x == 16) {
-        lambda_b263f41a_operator_call(&setvertfunc, y + 128);
-        lambda_b263f41a_operator_call(&setvertfunc, y + 128 + 194);
-      }
-      if (y == 16) {
-        lambda_b263f41a_operator_call(&setvertfunc, x + 161);
-        lambda_b263f41a_operator_call(&setvertfunc, x + 161 + 194);
-      }
+inline void* MemoryManager::GlobalAllocate(size_t auiSize)
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-  }
-
-  unsigned short uitri = 0;
-  for (unsigned short i = 0; i < 194; ++i) {
-    if (i == 160)
-      continue;
-    ptriangles[uitri] = i;
-    ptriangles[uitri + 1] = i + 195;
-    ptriangles[uitri + 2] = i + 1;
-    ptriangles[uitri + 3] = i;
-    ptriangles[uitri + 4] = i + 194;
-    ptriangles[uitri + 5] = i + 195;
-    if (i == 127) {
-      ptriangles[uitri + 1] = 194;
-      ptriangles[uitri + 2] = 0;
-      ptriangles[uitri + 5] = 194;
-    }
-    uitri += 6;
-  }
-
-  pLoadedData->spBorder = BSGraphics::Utility::CreateTriShape(384, ptriangles, 388, pvertices, 0, 0, 0, 0, 0, pcolors,
-                                                              0, 0, 0, 0, 0, false);
-  NiPointer<NiAlphaProperty> spalpha = new NiAlphaProperty;
-  spalpha->SetAlphaBlending(true);
-  pLoadedData->spBorder->AttachProperty(spalpha);
-  BSShaderProperty *pshader = new BSEffectShaderProperty;
-  pshader->SetFlag(31, true);
-  pshader->SetFlag(32, false);
-  pshader->SetFlag(36, true);
-  BSTriShape *pborder = pLoadedData->spBorder;
-  if (pshader)
-    pshader->SetupGeometry(pborder);
-  pborder->spShaderProperty = pshader;
-  pLoadedData->spBorder->m_kLocalTranslate = worldshift;
-  root->AttachChild(pLoadedData->spBorder, true);
-  NiUpdateData UpdateData;
-  pLoadedData->spBorder->Update(UpdateData);
+    return MemoryManager_Instance_cbuffer.Allocate(auiSize, 0, false);
 }
-}   // namespace ns_TESObjectLAND_DrawLandBorder
-#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+
+// The model load level of this thread.
+extern __declspec(thread) uint32_t ModelLoader_uiTextureLoadLevel;
+
+// The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
+class BSScrapArrayAllocator {
+public:
+    void Deallocate();
+
+    ScrapHeap* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
+};
+
+// BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+
+// A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
+struct Unknown_Functor {
+    const void* const* vtable;
+    BSScrapArrayAllocator* allocator;
+};
+
+// The BSTArrayBase constructor and destructor.  src: f4decomp_symbols.json
+void BSTArrayBase_ctor(BSTArrayBase* base) throw();
+void BSTArrayBase_dtor(BSTArrayBase* base) throw();
+
+// A BSTArray on the scrap heap.  src: PC_PDB_2019 BSScrapArray
+template <class T>
+class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
+public:
+    BSScrapArray()
+    {
+        pScrapHeap = nullptr;
+        pBuffer = nullptr;
+        uiAllocSize = 0;
+        BSTArrayBase_ctor(this);
+    }
+    ~BSScrapArray()
+    {
+        if (pBuffer) {
+            Deallocate();
+            size = 0;
+        }
+        BSTArrayBase_dtor(this);
+    }
+
+    T* GetData() { return static_cast<T*>(pBuffer); }
+
+    uint32_t GetItemIndex(const T& aItem)
+    {
+        uint32_t index = 0xffffffff;
+        for (int32_t i = 0; static_cast<uint32_t>(i) < size && index == 0xffffffff; ++i) {
+            if (GetData()[i] == aItem) {
+                index = i;
+            }
+        }
+        return index;
+    }
+
+    void Add(const T& aItem)
+    {
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+        functor.allocator = this;
+        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), uiAllocSize, sizeof(T));
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (index != 0xffffffff) {
+            T* slot = GetData() + index;
+            if (slot) {
+                *slot = aItem;
+            }
+        }
+    }
+};
+
+// The base of every form component.  src: PC_PDB_2019 BaseFormComponent
+class BaseFormComponent {
+public:
+    virtual ~BaseFormComponent();
+};
+
+// src: PC_PDB_2019 TESFileContainer
+struct TESFileContainer {
+    const TESFileArray* pArray;
+};
+
+// src: PC_PDB_2019 TESForm (layout)
+class TESForm : public BaseFormComponent {
+public:
+    TESFileContainer SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
+};
+
+// src: PC_PDB_2019 TESObject
+class TESObject : public TESForm {
+};
+
+// src: PC_PDB_2019 NiNPShortPoint3
+struct NiNPShortPoint3 {
+    int16_t x;
+    int16_t y;
+    int16_t z;
+};
+
+namespace BGSMod {
+namespace Template {
+class Item;
+
+// src: PC_PDB_2019 BGSMod::Template::Items (layout)
+class Items : public BaseFormComponent {
+public:
+    BSTArrayHeapAllocator ItemAAllocator;
+    BSTArrayBase ItemA;
+};
+}
+}
+
+// src: PC_PDB_2019 BGSPreviewTransform (layout)
+class BGSPreviewTransform : public BaseFormComponent {
+public:
+    BGSTransform* pTransform;
+};
+
+// src: PC_PDB_2019 BGSSoundTagComponent
+class BGSSoundTagComponent : public BaseFormComponent {
+};
+
+// src: PC_PDB_2019 TESBoundObject (layout)
+class TESBoundObject : public TESObject {
+public:
+    // src: PC_PDB_2019 TESBoundObject::BOUND_DATA
+    struct BOUND_DATA {
+        NiNPShortPoint3 BoundMin;
+        NiNPShortPoint3 BoundMax;
+    };
+
+    BOUND_DATA BoundData;
+    BGSMod::Template::Items ObjectTemplate;
+    BGSPreviewTransform PreviewTransform;
+    BGSSoundTagComponent SoundTagComponent;
+};
+
+class QueuedFile;
+
+// src: PC_PDB_2019 TESModel (layout)
+class TESModel : public BaseFormComponent {
+public:
+    void QueueChildData(QueuedFile* apParent, uint32_t auiLoadLevel) const;
+
+    void* cModel;
+    void* pTexturesA;
+    void* pMaterialsA;
+    uint32_t* pAddonsA;
+    uint8_t uiNumTextures;
+    uint8_t uiNumTexturesSRGB;
+    uint8_t uiNumAddons;
+    uint8_t NumMaterials;
+    uint8_t cFlags;
+};
+
+// A grass form.  src: PC_PDB_2019 TESGrass (bases)
+class TESGrass : public TESBoundObject, public TESModel {
+};
+
+static_assert(sizeof(TESBoundObject) == 104, "TESBoundObject");
+
+// A land texture.  src: PC_PDB_2019 TESLandTexture
+class TESLandTexture {
+public:
+    BSSimpleList<TESGrass*>* GetGrassList();
+};
+
+// The priority of an IO task.  src: PC_PDB_2019 IO_TASK_PRIORITY
+enum IO_TASK_PRIORITY {
+    IO_TASK_PRIORITY_CRITICAL = 0
+};
+
+// A task of the IO manager; the top byte of its key is its priority.  src: PC_PDB_2019 IOTask (layout)
+class IOTask {
+public:
+    virtual ~IOTask();
+
+    IO_TASK_PRIORITY GetPriority() const { return static_cast<IO_TASK_PRIORITY>(iKey >> 56); }
+
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&iRefCount)); }
+    void DecRefCount()
+    {
+        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&iRefCount));
+        if (newRefCount == 0) {
+            delete this;
+        }
+    }
+
+    uint64_t iKey;
+    IOTask* pLeft;
+    IOTask* pRight;
+    IOTask** ppRoot;
+    uint64_t uiParentAndBlack;
+    int32_t iRefCount;
+    uint32_t eState;
+    bool bPausable;
+};
+
+// A file queued for loading.  src: PC_PDB_2019 QueuedFile (layout)
+class QueuedFile : public IOTask {
+public:
+    void QueueMe();
+
+    uint32_t eContext;
+    QueuedFile* spParent;
+    void* pChildren;
+    uint32_t uiState;
+};
+
+namespace BSModelDB {
+// src: PC_PDB_2019 BSModelDB::DBTraits
+struct DBTraits {
+    // How a model is loaded.  src: PC_PDB_2019 BSModelDB::DBTraits::ArgsType (layout)
+    struct ArgsType {
+        ArgsType() : eLODFadeMult(1), uiLoadLevel(ModelLoader_uiTextureLoadLevel), bPrepareAfterLoad(false), bFaceGenModel(false), bUseErrorMarker(false), bPerformProcess(false), bCreateFadeNode(false), bLoadTextures(true) {}
+
+        uint32_t eLODFadeMult;
+        uint32_t uiLoadLevel;
+        bool bPrepareAfterLoad : 1;
+        bool bFaceGenModel : 1;
+        bool bUseErrorMarker : 1;
+        bool bPerformProcess : 1;
+        bool bCreateFadeNode : 1;
+        bool bLoadTextures : 1;
+    };
+};
+}
+
+namespace BSResource {
+namespace IEntryDB {
+// src: PC_PDB_2019 BSResource::IEntryDB::PostFlushNotify (layout)
+class PostFlushNotify {
+public:
+    virtual ~PostFlushNotify();
+
+    uint32_t State;
+    PostFlushNotify* pNext;
+};
+}
+}
+
+// The base of the queued resource collections.  src: PC_PDB_2019 BSQueuedResourceCollectionBase (layout)
+class BSQueuedResourceCollectionBase : public QueuedFile, public BSResource::IEntryDB::PostFlushNotify {
+public:
+    uint32_t uiBusyCount;
+    IO_TASK_PRIORITY ePreviousPriority;
+    bool bWarnOnError;
+};
+
+// BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,2>.  src: PC_PDB_2019 (layout)
+class Unknown_Collection : public BSQueuedResourceCollectionBase {
+public:
+    // src: PC_PDB_2019 BSQueuedResourceCollection<...>::HandleEntry (layout)
+    struct HandleEntry {
+        void* Handle;
+        void* Name;
+        uint32_t NextBusy;
+    };
+
+    // BSTSmallArray<HandleEntry,2>.  src: PC_PDB_2019 (layout)
+    struct HandleArray {
+        uint32_t capacityAndFlag;
+        union {
+            HandleEntry* pHeap;
+            HandleEntry local[2];
+        };
+        BSTArrayBase base;
+    };
+
+    HandleArray HandlesA;
+    uint32_t BusyList;
+};
+
+// The model handles of the grass of a land.  src: PC_PDB_2019 BGSQueuedGrassModelHandles
+class BGSQueuedGrassModelHandles : public Unknown_Collection {
+public:
+    void AddRequest(TESGrass* apGrass, const BSModelDB::DBTraits::ArgsType& arArgs);
+};
+
+static_assert(sizeof(BGSQueuedGrassModelHandles) == 208, "BGSQueuedGrassModelHandles");
+
+// A reference-counting pointer.  src: PC_PDB_2019 NiPointer
+template <class T>
+class NiPointer {
+public:
+    NiPointer(T* apObject) : m_pObject(apObject)
+    {
+        if (m_pObject) {
+            m_pObject->IncRefCount();
+        }
+    }
+    ~NiPointer()
+    {
+        if (m_pObject) {
+            m_pObject->DecRefCount();
+        }
+    }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// BGSQueuedGrassModelHandles::BGSQueuedGrassModelHandles(aePriority, apParent).  src: PC_PDB_2019 0x14018f870
+BGSQueuedGrassModelHandles* BGSQueuedGrassModelHandles_ctor(void* apThis, IO_TASK_PRIORITY aePriority, QueuedFile* apParent) throw();
+
+// src: PC_PDB_2019 OBJ_LAND
+struct OBJ_LAND {
+    uint32_t iFlags;
+};
+
+// src: PC_PDB_2019 CHAR_NORM
+struct CHAR_NORM {
+    int8_t x;
+    int8_t y;
+    int8_t z;
+};
+
+// src: PC_PDB_2019 TESChildCell
+class TESChildCell {
+public:
+    virtual ~TESChildCell();
+};
+
+// src: PC_PDB_2019 TESObjectLAND (layout)
+class TESObjectLAND : public TESForm, public TESChildCell {
+public:
+    // src: PC_PDB_2019 TESObjectLAND::LoadedLandData (layout)
+    struct LoadedLandData {
+        NiNode* ppMesh[4];
+        float pfHeights[4][289];
+        uint8_t pPercentArrays[4][289][12];
+        uint8_t pColors[4][289][3];
+        CHAR_NORM pNormals[4][289];
+        BSTArrayHeapAllocator SaveLoadHfDataAAllocator;
+        BSTArrayBase SaveLoadHfDataA;
+        BSTriShape* spGeom[4];
+        BSTriShape* spBorder;
+        float HeightExtents[2];
+        TESLandTexture* pDefQuadTexture[4];
+        TESLandTexture* pQuadTextureArray[4][12];
+        int32_t iCellX;
+        int32_t iCellY;
+        float fBaseHeight;
+        LoadedLandData* pNext;
+    };
+
+    void PreloadGrassData(QueuedFile* apParent);
+
+    OBJ_LAND Data;
+    TESObjectCELL* pParentCell;
+    QueuedFile* spQueuedTextures;
+    LoadedLandData* pLoadedData;
+};
+
+static_assert(offsetof(TESObjectLAND::LoadedLandData, pDefQuadTexture) == 25536, "pDefQuadTexture");
+static_assert(offsetof(TESObjectLAND, pLoadedData) == 64, "pLoadedData");
+
+// Queues the models of all the grass the land's textures use.
+// src: PC_PDB_2019 0x1403a2be0
+void TESObjectLAND::PreloadGrassData(QueuedFile* apParent)
+{
+    if (pLoadedData) {
+        BSScrapArray<TESGrass*> addedgrassA;
+        for (uint32_t i = 0; i < 4; ++i) {
+            TESLandTexture* pTexture = pLoadedData->pDefQuadTexture[i];
+            if (pTexture) {
+                BSSimpleList<TESGrass*>* pNode = pTexture->GetGrassList();
+                while (pNode) {
+                    if (!pNode->m_pkNext && !pNode->m_item) {
+                        break;
+                    }
+                    if (addedgrassA.GetItemIndex(pNode->m_item) == 0xffffffff) {
+                        addedgrassA.Add(pNode->m_item);
+                    }
+                    pNode = pNode->m_pkNext;
+                }
+            }
+        }
+        for (uint32_t i = 0; i < 4; ++i) {
+            for (uint32_t j = 0; j < 12; ++j) {
+                TESLandTexture* pTexture = pLoadedData->pQuadTextureArray[i][j];
+                if (pTexture) {
+                    BSSimpleList<TESGrass*>* pNode = pTexture->GetGrassList();
+                    while (pNode) {
+                        if (!pNode->m_pkNext && !pNode->m_item) {
+                            break;
+                        }
+                        if (addedgrassA.GetItemIndex(pNode->m_item) == 0xffffffff) {
+                            addedgrassA.Add(pNode->m_item);
+                        }
+                        pNode = pNode->m_pkNext;
+                    }
+                }
+            }
+        }
+        if (addedgrassA.size != 0) {
+            BSModelDB::DBTraits::ArgsType args;
+            const uint32_t uiLoadLevel = args.uiLoadLevel;
+            void* pMemory = MemoryManager::GlobalAllocate(sizeof(BGSQueuedGrassModelHandles));
+            NiPointer<BGSQueuedGrassModelHandles> spHandles(pMemory ? BGSQueuedGrassModelHandles_ctor(pMemory, apParent ? apParent->GetPriority() : IO_TASK_PRIORITY_CRITICAL, apParent) : nullptr);
+            for (uint32_t i = 0; i < addedgrassA.size; ++i) {
+                addedgrassA.GetData()[i]->QueueChildData(apParent, uiLoadLevel);
+                spHandles->AddRequest(addedgrassA.GetData()[i], args);
+            }
+            spHandles->QueueMe();
+        }
+    }
+}
+}   // namespace ns_TESObjectLAND_PreloadGrassData

@@ -126,13 +126,13 @@ struct Point3
 {
     float x, y, z;
 };
-extern Point3 NiPoint3_ZERO_2;
+extern Point3 NiPoint3_ZERO;
 
 struct OldPartData
 {
     OldPartData()
         : damageMult(1.0f), unk08(0), unk10(0), scale18(1.0f), unk20(0), unk28(0), scale30(1.0f),
-          translate(NiPoint3_ZERO_2), rotate(NiPoint3_ZERO_2), unk50(0), unk58(0), scale60(1.0f),
+          translate(NiPoint3_ZERO), rotate(NiPoint3_ZERO), unk50(0), unk58(0), scale60(1.0f),
           flags(0), partType(0xff), healthPercent(5), actorValue(0xff), toHitChance(100),
           unk69(0), unk6a(0), unk6b(0), unk6c(0), unk6d(0), unk6e(0)
     {
@@ -174,12 +174,12 @@ public:
 
 int32_t TESFile_GetTESChunk(TESFile* file);
 bool    TESFile_NextChunk(TESFile* file);
-bool    TESFile_GetChunkData_void_u_int(TESFile* file, void* buffer, uint32_t size);
+bool    TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
 void    TESFile_GetChunkData_char(TESFile* file, char* buffer);
 void    BGSLocalizedString_LoadChunk(void* list, TESFile* file);
-void    MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(ScrapBuffer* buffer, size_t size, size_t align);
+void    MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, size_t size, size_t align);
 void    MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
-void    BSFixedString_operator_assign_BSFixedString_2(BSFixedString* dst, const BSFixedString& src);
+void    BSFixedString_operator_assign_2(BSFixedString* dst, const BSFixedString& src);
 const char* BSFixedString_QString(BSFixedString* text);
 int     BSFixedString_QLength(BSFixedString* text);
 void    TESFile_GetChunkDataStructStream_OLD_PART_DATA(TESFile* file, OldPartData* data);
@@ -236,10 +236,10 @@ bool BodyPart::BGSBodyPart_Load(TESFile* file)
 
     {
         ScrapBuffer buffer;
-        MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&buffer, file->chunkSize, 8);
+        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
         char* text = buffer.data;
         TESFile_GetChunkData_char(file, text);
-        BSFixedString_operator_assign_BSFixedString_2(&partNode, BSFixedString(text));
+        BSFixedString_operator_assign_2(&partNode, BSFixedString(text));
         MemoryManager_AutoScrapBuffer_dtor(&buffer);
     }
 
@@ -250,10 +250,10 @@ bool BodyPart::BGSBodyPart_Load(TESFile* file)
 
     {
         ScrapBuffer buffer;
-        MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&buffer, file->chunkSize, 8);
+        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
         char* text = buffer.data;
         TESFile_GetChunkData_char(file, text);
-        BSFixedString_operator_assign_BSFixedString_2(&targetName, BSFixedString(text));
+        BSFixedString_operator_assign_2(&targetName, BSFixedString(text));
         MemoryManager_AutoScrapBuffer_dtor(&buffer);
     }
 
@@ -286,7 +286,7 @@ bool BodyPart::BGSBodyPart_Load(TESFile* file)
     if (file->chunkSize)
     {
         ScrapBuffer buffer;
-        MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&buffer, file->chunkSize, 8);
+        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
         char* text = buffer.data;
         TESFile_GetChunkData_char(file, text);
         model.SetModel(text);
@@ -300,7 +300,7 @@ bool BodyPart::BGSBodyPart_Load(TESFile* file)
         if (file->chunkSize)
         {
             ScrapBuffer buffer;
-            MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&buffer, file->chunkSize, 8);
+            MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
             TESFile_GetChunkData_char(file, buffer.data);
             MemoryManager_AutoScrapBuffer_dtor(&buffer);
         }
@@ -309,7 +309,7 @@ bool BodyPart::BGSBodyPart_Load(TESFile* file)
         if (file->chunkSize)
         {
             ScrapBuffer buffer;
-            MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&buffer, file->chunkSize, 8);
+            MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
             TESFile_GetChunkData_char(file, buffer.data);
             MemoryManager_AutoScrapBuffer_dtor(&buffer);
         }
@@ -321,10 +321,10 @@ bool BodyPart::BGSBodyPart_Load(TESFile* file)
     if (file->chunkSize)
     {
         ScrapBuffer buffer;
-        MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&buffer, file->chunkSize, 8);
+        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
         char* text = buffer.data;
         TESFile_GetChunkData_char(file, text);
-        BSFixedString_operator_assign_BSFixedString_2(&limbName, BSFixedString(text));
+        BSFixedString_operator_assign_2(&limbName, BSFixedString(text));
         MemoryManager_AutoScrapBuffer_dtor(&buffer);
     }
 
@@ -343,47 +343,47 @@ bool BodyPart::BGSBodyPart_Load(TESFile* file)
     if (TESFile_NextChunk(file) && TESFile_GetTESChunk(file) == 0x4d414e45)
     {
         TESFile_GetChunkData_char(file, text);
-        BSFixedString_operator_assign_BSFixedString_2(&unk18, BSFixedString(text));
+        BSFixedString_operator_assign_2(&unk18, BSFixedString(text));
     }
     if (TESFile_NextChunk(file) && TESFile_GetTESChunk(file) == 0x4d414e46)
     {
         TESFile_GetChunkData_char(file, text);
-        BSFixedString_operator_assign_BSFixedString_2(&unk20, BSFixedString(text));
+        BSFixedString_operator_assign_2(&unk20, BSFixedString(text));
     }
     if (TESFile_NextChunk(file))
     {
         if (TESFile_GetTESChunk(file) == 0x4d414e42)
         {
             uint32_t value = 0;
-            TESFile_GetChunkData_void_u_int(file, &value, 4);
+            TESFile_GetChunkData_uint(file, &value, 4);
             unk128 = value;
             TESFile_NextChunk(file);
         }
         if (TESFile_GetTESChunk(file) == 0x4d414e49)
         {
             uint32_t value = 0;
-            TESFile_GetChunkData_void_u_int(file, &value, 4);
+            TESFile_GetChunkData_uint(file, &value, 4);
             unk130 = value;
             TESFile_NextChunk(file);
         }
         if (TESFile_GetTESChunk(file) == 0x4d414e4a)
         {
             uint32_t value = 0;
-            TESFile_GetChunkData_void_u_int(file, &value, 4);
+            TESFile_GetChunkData_uint(file, &value, 4);
             unk138 = value;
             TESFile_NextChunk(file);
         }
         if (TESFile_GetTESChunk(file) == 0x4d414e43)
         {
             uint32_t value = 0;
-            TESFile_GetChunkData_void_u_int(file, &value, 4);
+            TESFile_GetChunkData_uint(file, &value, 4);
             unk140 = value;
             TESFile_NextChunk(file);
         }
         if (TESFile_GetTESChunk(file) == 0x324d414e)
         {
             uint32_t value = 0;
-            TESFile_GetChunkData_void_u_int(file, &value, 4);
+            TESFile_GetChunkData_uint(file, &value, 4);
             unk148 = value;
             TESFile_NextChunk(file);
         }
@@ -393,15 +393,15 @@ bool BodyPart::BGSBodyPart_Load(TESFile* file)
         return true;
 
     TESFile_GetChunkData_char(file, text);
-    BSFixedString_operator_assign_BSFixedString_2(&goreBase, BSFixedString(text));
+    BSFixedString_operator_assign_2(&goreBase, BSFixedString(text));
     if (BSFixedString_QLength(&goreBase) != 0)
     {
         FormatTextBuffer(path, 0x104, "%s%s", BSFixedString_QString(&goreBase), BSFixedString_QString(&FixedStrings_strHitReactionXChainTwist));
-        BSFixedString_operator_assign_BSFixedString_2(&goreName1, BSFixedString(path));
+        BSFixedString_operator_assign_2(&goreName1, BSFixedString(path));
         FormatTextBuffer(path, 0x104, "%s%s", BSFixedString_QString(&goreBase), BSFixedString_QString(&FixedStrings_strHitReactionYChainTwist));
-        BSFixedString_operator_assign_BSFixedString_2(&goreName2, BSFixedString(path));
+        BSFixedString_operator_assign_2(&goreName2, BSFixedString(path));
         FormatTextBuffer(path, 0x104, "%s%s", BSFixedString_QString(&goreBase), BSFixedString_QString(&FixedStrings_strHitReactionZChainTwist));
-        BSFixedString_operator_assign_BSFixedString_2(&goreName3, BSFixedString(path));
+        BSFixedString_operator_assign_2(&goreName3, BSFixedString(path));
     }
     return true;
 }
@@ -533,7 +533,7 @@ struct SaveSource
     uint32_t dataSize;   // 2B8
 };
 
-bool TESFile_GetChunkData_void_u_int(SaveSource* a_source, void* a_data, uint32_t a_size);
+bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
 void OLD_PART_DATA_LoadFrom(void* a_target, VersionedBuffer* a_buffer);
 
 bool TESFile_GetChunkDataStructStream_OLD_PART_DATA(SaveSource* a_source, void* a_target)
@@ -541,7 +541,7 @@ bool TESFile_GetChunkDataStructStream_OLD_PART_DATA(SaveSource* a_source, void* 
     VersionedBuffer buffer(a_source->dataSize);
     buffer.current = buffer.buffer.data;
     buffer.version = a_source->version;
-    const bool result = TESFile_GetChunkData_void_u_int(a_source, buffer.buffer.data, buffer.buffer.size);
+    const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
     if (result) {
         OLD_PART_DATA_LoadFrom(a_target, &buffer);
     }
@@ -675,7 +675,7 @@ struct SaveSource
     uint32_t dataSize;   // 2B8
 };
 
-bool TESFile_GetChunkData_void_u_int(SaveSource* a_source, void* a_data, uint32_t a_size);
+bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
 void PART_DATA_LoadFrom(void* a_target, VersionedBuffer* a_buffer);
 
 bool TESFile_GetChunkDataStructStream_PART_DATA(SaveSource* a_source, void* a_target)
@@ -683,7 +683,7 @@ bool TESFile_GetChunkDataStructStream_PART_DATA(SaveSource* a_source, void* a_ta
     VersionedBuffer buffer(a_source->dataSize);
     buffer.current = buffer.buffer.data;
     buffer.version = a_source->version;
-    const bool result = TESFile_GetChunkData_void_u_int(a_source, buffer.buffer.data, buffer.buffer.size);
+    const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
     if (result) {
         PART_DATA_LoadFrom(a_target, &buffer);
     }

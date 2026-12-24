@@ -1,15 +1,240 @@
 // Functions of bsmenu/UI in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
+#include "BSReadWriteLock.h"
+#include "BSTArray_inst.h"
 #include "BSTArray.h"
+#include "BSSpinLock.h"
+#include <intrin.h>
+#include <new>
+#include "Setting.h"
 #include <stdarg.h>
 #include "MemoryManager.h"
-#include "Setting.h"
 #include <memory>
-#include <new>
 #include <stdlib.h>
-#include "BSSpinLock.h"
-#include "BSFixedString.h"
 #include <string.h>
+
+// @f4 0x142041d60
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+namespace ns_UI_PreShutdown_ForceCloseAllMenus {
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+
+namespace Scaleform {
+class RefCountVImpl {
+  public:
+    virtual ~RefCountVImpl();
+    // Both reference operations call the base implementation directly.
+    void AddRef();
+    void Release();
+};
+
+template <class T> class Ptr {
+  public:
+    T *pObject;
+
+    Ptr(const Ptr &rhs) {
+        if (rhs.pObject)
+            rhs.pObject->AddRef();
+        pObject = rhs.pObject;
+    }
+    ~Ptr() {
+        if (pObject)
+            pObject->Release();
+    }
+    T *operator->() const { return pObject; }
+};
+} // namespace Scaleform
+
+class UIMessage;
+enum MENU_RENDER_CONTEXT { kMenuDelete };
+// The menu dispatch and reference count both use the primary base.
+class IMenu : public Scaleform::RefCountVImpl {
+  public:
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual unsigned ProcessMessage(UIMessage &);
+    virtual void AdvanceMovie(float, uint64_t);
+    virtual void PreDisplay();
+    virtual void PostDisplay();
+    virtual bool PassesRenderConditionText(MENU_RENDER_CONTEXT, const BSFixedString &) const;
+    virtual void SetIsTopButtonBar(bool);
+    virtual void OnMenuStackChanged(const BSFixedString &, bool);
+    virtual void OnMenuDisplayStateChanged();
+    virtual void OnAddedToMenuStack();
+    virtual void OnRemovedFromMenuStack();
+    void SetCaptureThreadID();
+    void ShutdownRendering();
+    void DisplayMenu(bool);
+    void ReleaseMenu();
+};
+
+typedef Scaleform::Ptr<IMenu> MenuPtr;
+struct UIMenuEntry {
+    MenuPtr spMenu;
+    IMenu *(*pfCreate)(const UIMessage &);
+    void (*pfStaticUpdate)();
+};
+
+extern void BSTScatterTableKernel_NoOpFunctor_UIMenuEntry(const BSFixedString &, const UIMenuEntry &);
+
+struct MenuMap {
+    struct Entry {
+        BSFixedString key;
+        UIMenuEntry value;
+        Entry *next;
+        static bool empty(const Entry *current, const Entry *end) {
+            return current < end && !current->next;
+        }
+    };
+    struct Cursor {
+        Entry *item;
+    };
+    uint32_t hashPolicy[3];
+    uint32_t capacity, freeCount, lastFree;
+    Entry *sentinel;
+    void *allocator;
+    Entry *entries;
+
+    Entry *end() const { return entries ? entries + capacity : 0; }
+    __forceinline void clear() {
+        Cursor cursor = {entries};
+        if (cursor.item) {
+            for (unsigned remaining = capacity; remaining; ++cursor.item) {
+                --remaining;
+                if (cursor.item->next) {
+                    BSTScatterTableKernel_NoOpFunctor_UIMenuEntry(cursor.item->key, cursor.item->value);
+                    cursor.item->next = 0;
+                    cursor.item->value.~UIMenuEntry();
+                    cursor.item->key.~BSFixedString();
+                }
+            }
+        } else {
+            capacity = 0;
+        }
+        freeCount = capacity;
+        lastFree = capacity;
+    }
+};
+
+class BSTArrayIteratorBase {
+  public:
+    ~BSTArrayIteratorBase() {}
+};
+
+class MenuArray : public BSTArray<MenuPtr, BSTArrayHeapAllocator> {
+  public:
+    struct iterator : BSTArrayIteratorBase {
+        MenuPtr *pItem;
+        iterator(MenuPtr *item) : pItem(item) {}
+        bool operator!=(const iterator &rhs) const { return pItem != rhs.pItem; }
+    };
+    MenuPtr *items() { return static_cast<MenuPtr *>(data); }
+    __forceinline iterator begin() {
+        if (!size)
+            return iterator(0);
+        return iterator(items());
+    }
+    __forceinline iterator end() {
+        if (!size)
+            return iterator(0);
+        return iterator(items() + size);
+    }
+    __forceinline iterator RemoveFast(iterator it) {
+        unsigned index = static_cast<unsigned>(it.pItem - items());
+        unsigned remaining = size - index - 1;
+        unsigned moved = remaining < 1 ? remaining : 1;
+        items()[index].~MenuPtr();
+        MoveItems(data, index, size - moved, moved, sizeof(MenuPtr));
+        --size;
+        if (!size)
+            return iterator(0);
+        return iterator(items() + index);
+    }
+};
+
+extern BSReadWriteLock MenuStackRWLock, MenuMapRWLock;
+extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *);
+extern void BSReadWriteLock_UnlockWrite(BSReadWriteLock *);
+class BSAutoWriteLock {
+    BSReadWriteLock *pLock;
+
+  public:
+    explicit BSAutoWriteLock(BSReadWriteLock *lock) : pLock(lock) {
+        if (pLock)
+            BSReadWriteLock_LockForWrite(pLock);
+    }
+    ~BSAutoWriteLock() {
+        if (pLock)
+            BSReadWriteLock_UnlockWrite(pLock);
+    }
+    bool owns_lock() const { return pLock != 0; }
+};
+
+namespace BSGraphics {
+class Renderer;
+}
+extern BSGraphics::Renderer BSGraphics_gRenderer;
+extern void BSGraphics_Renderer_Lock(BSGraphics::Renderer *);
+extern void BSGraphics_Renderer_Unlock(BSGraphics::Renderer *);
+extern const char str_empty[];
+inline const BSFixedString &BSShaderDataEmptyPath() {
+    static BSFixedString empty(str_empty);
+    return empty;
+}
+
+class UI {
+  public:
+    char inputAndEventSources[0x178];
+    BSTArray<BSFixedString, BSTArrayHeapAllocator> ReleasedMoviesA;
+    MenuArray MenuStack;
+    struct MenuMap MenuMap;
+    void PreShutdown_ForceCloseAllMenus();
+};
+
+// src: PC_PDB_2019 0x142041d60
+void UI::PreShutdown_ForceCloseAllMenus() {
+    {
+        BSAutoWriteLock stackLock(&MenuStackRWLock);
+        MenuArray::iterator it = MenuStack.begin();
+        while (stackLock.owns_lock() && it != MenuStack.end()) {
+            (*it.pItem)->OnRemovedFromMenuStack();
+            it = MenuStack.RemoveFast(it);
+        }
+    }
+
+    BSAutoWriteLock mapLock(&MenuMapRWLock);
+    MenuMap::Cursor cursor = {0};
+    MenuMap::Entry *last = 0;
+    if (MenuMap.entries) {
+        cursor.item = MenuMap.entries;
+        last = MenuMap.entries + MenuMap.capacity;
+        while (MenuMap::Entry::empty(cursor.item, last))
+            ++cursor.item;
+    }
+    while (cursor.item != MenuMap.end()) {
+        if (cursor.item) {
+            MenuPtr menu = cursor.item->value.spMenu;
+            if (menu.pObject) {
+                menu->SetCaptureThreadID();
+                menu->ShutdownRendering();
+                if (menu->PassesRenderConditionText(kMenuDelete, BSShaderDataEmptyPath())) {
+                    BSGraphics_Renderer_Lock(&BSGraphics_gRenderer);
+                    menu->DisplayMenu(false);
+                    BSGraphics_Renderer_Unlock(&BSGraphics_gRenderer);
+                }
+                menu->ReleaseMenu();
+            }
+        }
+        do {
+            ++cursor.item;
+        } while (cursor.item < last && !cursor.item->next);
+    }
+    MenuMap.clear();
+}
+}   // namespace ns_UI_PreShutdown_ForceCloseAllMenus
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
 // @f4 0x142042340
 namespace ns_UI_GetTopMenu {
@@ -138,7 +363,7 @@ public:
     unsigned char ucDepthPriority;   // 0x64
 };
 
-extern BSReadWriteLock MenuStackRWLock_2;   // UI::menuStackLock
+extern BSReadWriteLock MenuStackRWLock;   // UI::menuStackLock
 
 // src: PC_PDB_2019 (UI: the open menus at 0x190)
 class UI
@@ -154,7 +379,7 @@ public:
 // src: PC_PDB_2019 0x142042340
 void UI::GetTopMenu(Scaleform::Ptr<IMenu>& aspMenu, UI_DEPTH_PRIORITY aeIgnorePriority)
 {
-    BSAutoReadLock kLock(&MenuStackRWLock_2);
+    BSAutoReadLock kLock(&MenuStackRWLock);
     aspMenu = 0;
     for (BSTArrayReverseIterator<Scaleform::Ptr<IMenu> > it = menuStack.rbegin(); !aspMenu.GetPtr() && it != menuStack.rend(); ++it)
     {
@@ -164,14 +389,1111 @@ void UI::GetTopMenu(Scaleform::Ptr<IMenu>& aspMenu, UI_DEPTH_PRIORITY aeIgnorePr
 }
 }   // namespace ns_UI_GetTopMenu
 
+// @f4 0x142042430
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_UI_ProcessMessages {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// ---- strings, locks
+class BSFixedString
+{
+public:
+    BSFixedString(const BSFixedString& aOther);
+    ~BSFixedString();
+    BSFixedString& operator=(const BSFixedString& aOther);
+    bool operator==(const BSFixedString& aOther) const { return pData == aOther.pData; }
+    const char* pData;
+};
+namespace BSCRC32 { void GenerateCRC(unsigned& aiCRC, unsigned __int64 aiValue, unsigned aiSeed); }
+namespace InterfaceStrings { const BSFixedString& QTopMenu(); }
+class BSReadWriteLock
+{
+public:
+    void LockForRead();
+    void LockForWrite();
+    void UnlockRead();
+    void UnlockWrite();
+    unsigned uiWriterThread;
+    unsigned uiLock;
+};
+class BSAutoReadLock
+{
+public:
+    explicit BSAutoReadLock(BSReadWriteLock& aLock) : pLock(&aLock) { pLock->LockForRead(); }
+    ~BSAutoReadLock()
+    {
+        if (pLock)
+            pLock->UnlockRead();
+    }
+private:
+    BSReadWriteLock* pLock;
+};
+class BSAutoWriteLock
+{
+public:
+    explicit BSAutoWriteLock(BSReadWriteLock& aLock) : pLock(&aLock) { pLock->LockForWrite(); }
+    ~BSAutoWriteLock()
+    {
+        if (pLock)
+            pLock->UnlockWrite();
+    }
+private:
+    BSReadWriteLock* pLock;
+};
+extern BSReadWriteLock MenuStackRWLock;     // the menu stack's lock
+extern BSReadWriteLock MenuMapRWLock;     // the menu map's lock
+extern BSSpinLock GFxStateChangeLock;          // held while a menu changes its movie
+extern __declspec(thread) unsigned etMemContextS;
+
+// Tags the allocations of one scope with a memory context.
+class MemoryContextScope
+{
+public:
+    explicit MemoryContextScope(unsigned auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
+private:
+    unsigned uiPrevious;
+};
+
+// ---- menus
+namespace Scaleform
+{
+class RefCountVImpl
+{
+public:
+    virtual ~RefCountVImpl();
+    void AddRef();
+    void Release();
+    long iRefCount;
+};
+template <class T> class Ptr
+{
+public:
+    Ptr() : pObject(nullptr) {}
+    Ptr(const Ptr& aOther) : pObject(aOther.pObject)
+    {
+        if (pObject)
+            pObject->AddRef();
+    }
+    ~Ptr()
+    {
+        if (pObject)
+            pObject->Release();
+    }
+    Ptr& operator=(const Ptr& aOther)
+    {
+        if (aOther.pObject)
+            aOther.pObject->AddRef();
+        if (pObject)
+            pObject->Release();
+        pObject = aOther.pObject;
+        return *this;
+    }
+    // Takes over an object that already counts this reference.
+    void Take(T* apObject)
+    {
+        if (pObject)
+            pObject->Release();
+        pObject = apObject;
+    }
+    operator T*() const { return pObject; }
+    T* operator->() const { return pObject; }
+    T* pObject;
+};
+}
+enum UI_MESSAGE_TYPE { UIM_UPDATE = 0, UIM_SHOW = 1, UIM_RESHOW = 2, UIM_HIDE = 3, UIM_FORCE_HIDE = 4, UIM_SCALEFORM_EVENT = 7, UIM_USER_EVENT = 11 };
+enum UI_MESSAGE_RESULTS { UIR_PASS_ON = 2, UIR_HANDLED = 0, UIR_IGNORE = 1 };
+enum UI_DEPTH_PRIORITY {};
+namespace UserEvents { enum INPUT_CONTEXT_ID { CONTEXT_NONE = 0x22 }; }
+class ControlMap
+{
+public:
+    void PushInputContext(UserEvents::INPUT_CONTEXT_ID aeContext);
+    bool PopInputContext(UserEvents::INPUT_CONTEXT_ID aeContext);
+};
+class UIMessage
+{
+public:
+    UIMessage(const BSFixedString& aMenu, UI_MESSAGE_TYPE aeType);
+    virtual ~UIMessage();
+    void SetMenuAndType(const BSFixedString& aMenu, UI_MESSAGE_TYPE aeType);
+    const BSFixedString& QMenu() const { return Menu; }
+    UI_MESSAGE_TYPE QType() const { return eType; }
+    BSFixedString Menu;
+    UI_MESSAGE_TYPE eType;
+};
+struct MenuFlags
+{
+    bool IsSet(unsigned auiFlag) const { return (uiFlags & auiFlag) > 0; }
+    unsigned uiFlags;
+};
+class IMenu : public Scaleform::RefCountVImpl
+{
+public:
+    virtual ~IMenu();
+    virtual void Unknown1();
+    virtual void Unknown2();
+    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& arMessage);
+    virtual void Unknown4();
+    virtual void Unknown5();
+    virtual void Unknown6();
+    virtual void Unknown7();
+    virtual void Unknown8();
+    virtual void Unknown9();
+    virtual void UnknownA();
+    virtual void OnAddedToMenuStack();
+    virtual void OnRemovedFromMenuStack();
+    void SetCaptureThreadID();
+    unsigned char unknown010[0x40];
+    BSFixedString MenuName;
+    MenuFlags Flags;
+    unsigned unknown05C;
+    unsigned unknown060;
+    unsigned char cDepth;
+    unsigned char unknown065[3];
+    UserEvents::INPUT_CONTEXT_ID eInputContext;
+};
+struct UIMenuEntry
+{
+    UIMenuEntry() : pCreate(nullptr), pStaticUpdate(nullptr) {}
+    Scaleform::Ptr<IMenu> spMenu;
+    IMenu* (*pCreate)(const UIMessage& arMessage);
+    void (*pStaticUpdate)();
+};
+
+// ---- arrays
+class IteratorBase { public: ~IteratorBase() {} };
+template <class T> class BSTArrayIterator : public IteratorBase
+{
+public:
+    BSTArrayIterator() {}
+    BSTArrayIterator(T* apItem) : pItem(apItem) {}
+    BSTArrayIterator(const BSTArrayIterator& aOther) : pItem(aOther.pItem) {}
+    ~BSTArrayIterator() {}
+    T& operator*() const { return *pItem; }
+    T* operator->() const { return pItem; }
+    BSTArrayIterator& operator++() { ++pItem; return *this; }
+    BSTArrayIterator& operator--() { --pItem; return *this; }
+    bool operator!=(const BSTArrayIterator& aOther) const { return pItem != aOther.pItem; }
+    T* pItem;
+};
+template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    typedef BSTArrayIterator<T> iterator;
+    T* QItems() { return static_cast<T*>(this->data); }
+    const T* QItems() const { return static_cast<const T*>(this->data); }
+    bool empty() const { return size == 0; }
+    iterator begin() { return iterator(size == 0 ? nullptr : QItems()); }
+    iterator end() { return iterator(size == 0 ? nullptr : QItems() + size); }
+    iterator rbegin() { return iterator(size == 0 ? nullptr : QItems() + (size - 1)); }
+    iterator rend() { return iterator(size == 0 ? nullptr : QItems() - 1); }
+    unsigned Add(const T& aItem);
+    void Remove(unsigned auiIndex, unsigned auiCount);
+    void RemoveFast(unsigned auiIndex, unsigned auiCount);
+    int Find(const T& aItem) const
+    {
+        int iindex = -1;
+        for (unsigned i = 0; i < size && iindex == -1; ++i)
+            if (QItems()[i] == aItem)
+                iindex = i;
+        return iindex;
+    }
+};
+namespace std
+{
+template <class T> struct default_delete { void operator()(T* ap) const { delete ap; } };
+template <class T, class D = default_delete<T> > class unique_ptr
+{
+public:
+    ~unique_ptr()
+    {
+        if (pObject)
+            D()(pObject);
+    }
+    T& operator*() const { return *pObject; }
+    T* get() const { return pObject; }
+    T* pObject;
+};
+}
+// The block of a small array: its first items are inside the array itself.
+class BSTSmallArrayHeapAllocatorCore
+{
+public:
+    void Deallocate();
+};
+template <int SIZE> class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
+{
+public:
+    struct Header
+    {
+        Header() : uiCapacity(0) {}
+        unsigned uiCapacity : 31;
+        unsigned bLocal : 1;
+    };
+    BSTSmallArrayHeapAllocator() { Block.bLocal = 1; }
+    void* QBuffer() { return Block.bLocal ? static_cast<void*>(cBuffer) : pHeap; }
+    Header Block;
+    union
+    {
+        void* pHeap;
+        unsigned char cBuffer[SIZE];
+    };
+};
+template <class T, int COUNT> class BSTSmallArray : public BSTSmallArrayHeapAllocator<COUNT * sizeof(T)>, public BSTArrayBase
+{
+public:
+    typedef BSTArrayIterator<T> iterator;
+    ~BSTSmallArray()
+    {
+        if (this->Block.bLocal || this->pHeap) {
+            DestroyItems();
+            this->Deallocate();
+            size = 0;
+        }
+    }
+    T* QItems() { return static_cast<T*>(this->QBuffer()); }
+    bool empty() const { return size == 0; }
+    iterator begin() { return iterator(size == 0 ? nullptr : QItems()); }
+    iterator end() { return iterator(size == 0 ? nullptr : QItems() + size); }
+    void DestroyItems()
+    {
+        T* const items = QItems();
+        const unsigned uicount = size;
+        for (unsigned i = 0; i < uicount; ++i)
+            items[i].~T();
+    }
+    void Clear()
+    {
+        if (this->Block.bLocal || this->pHeap) {
+            DestroyItems();
+            size = 0;
+        }
+    }
+};
+typedef BSTSmallArray<std::unique_ptr<UIMessage>, 64> MessageArray;
+class UIMessageQueue { public: void CopyOutCurrentMessages(MessageArray& arMessages); };
+
+// ---- the menu map
+struct NoOpPrevious {};
+struct MenuTableEntry
+{
+    BSFixedString Key;
+    UIMenuEntry Value;
+    MenuTableEntry* pNext;
+};
+class MenuTable
+{
+public:
+    class iterator
+    {
+    public:
+        iterator() : pEntry(nullptr), pLast(nullptr) {}
+        bool IsEmpty() const { return pEntry < pLast && !pEntry->pNext; }
+        void Skip()
+        {
+            for (;;) {
+                if (!IsEmpty())
+                    return;
+                ++pEntry;
+            }
+        }
+        iterator& operator++()
+        {
+            do
+                ++pEntry;
+            while (pEntry < pLast && !pEntry->pNext);
+            return *this;
+        }
+        bool operator!=(const iterator& aOther) const { return pEntry != aOther.pEntry; }
+        MenuTableEntry* pEntry;
+        MenuTableEntry* pLast;
+    };
+    iterator begin()
+    {
+        iterator result;
+        if (pEntries) {
+            result.pEntry = pEntries;
+            result.pLast = pEntries + uiCapacity;
+            result.Skip();
+        }
+        return result;
+    }
+    iterator end()
+    {
+        iterator result;
+        if (pEntries)
+            result.pEntry = result.pLast = pEntries + uiCapacity;
+        return result;
+    }
+    static unsigned Hash(const BSFixedString& aKey)
+    {
+        unsigned ihash;
+        BSCRC32::GenerateCRC(ihash, reinterpret_cast<unsigned __int64>(aKey.pData), 0);
+        return ihash;
+    }
+    MenuTableEntry* Find(const BSFixedString& aKey)
+    {
+        const unsigned ihash = Hash(aKey);
+        MenuTableEntry* presult = nullptr;
+        if (pEntries) {
+            MenuTableEntry* pentry = &pEntries[ihash & (uiCapacity - 1)];
+            if (pentry && pentry->pNext) {
+                do {
+                    if (pentry->Key == aKey) {
+                        presult = pentry;
+                        break;
+                    }
+                    pentry = pentry->pNext;
+                } while (pentry && pentry != pSentinel);
+            }
+        }
+        return presult;
+    }
+    bool BSTScatterTableKernel_SetAt_BSFixedString_UIMenuEntry_NoOpPreviousValueFunctor(MenuTableEntry* apEntries, unsigned aiHash, const BSFixedString& aKey, const UIMenuEntry& aValue, NoOpPrevious& aPrevious);
+    void BSTScatterTableBase_Rehash_UIMenuEntry();
+    void SetAt(const BSFixedString& aKey, const UIMenuEntry& aValue)
+    {
+        NoOpPrevious previous;
+        const unsigned ihash = Hash(aKey);
+        for (;;) {
+            MenuTableEntry* const pentries = pEntries;
+            if (BSTScatterTableKernel_SetAt_BSFixedString_UIMenuEntry_NoOpPreviousValueFunctor(pentries, ihash, aKey, aValue, previous))
+                break;
+            BSTScatterTableBase_Rehash_UIMenuEntry();
+        }
+    }
+    unsigned unknown000;
+    unsigned uiCapacity;
+    unsigned uiFree;
+    unsigned uiLastFree;
+    MenuTableEntry* pSentinel;
+    void* unknown018;
+    MenuTableEntry* pEntries;
+};
+
+// ---- events
+class MenuOpenCloseEvent
+{
+public:
+    MenuOpenCloseEvent(const BSFixedString& aMenu, bool abOpening) : Menu(aMenu), bOpening(abOpening) {}
+    BSFixedString Menu;
+    bool bOpening;
+};
+class MenuModeChangeEvent
+{
+public:
+    MenuModeChangeEvent(const BSFixedString& aMenu, bool abEntering) : Menu(aMenu), bEntering(abEntering) {}
+    BSFixedString Menu;
+    bool bEntering;
+};
+class MenuModeCounterChangedEvent
+{
+public:
+    MenuModeCounterChangedEvent(const BSFixedString& aMenu, bool abIncremented) : Menu(aMenu), bIncremented(abIncremented) {}
+    BSFixedString Menu;
+    bool bIncremented;
+};
+struct BlurEvent { unsigned uiState; };
+template <class T> class BSTEventSource
+{
+public:
+    void Notify(const T& aEvent);
+    unsigned char unknown000[0x58];
+};
+class BSTGlobalEvent
+{
+public:
+    template <class T> class EventSource
+    {
+    public:
+        EventSource(void* apOwner);
+        unsigned char unknown000[0x10];
+        BSTEventSource<T> Source;
+    };
+    unsigned char unknown000[0x10];
+    unsigned char Sources[1];
+};
+extern BSTGlobalEvent::EventSource<BlurEvent>* BSTSingletonSDMBase_pinstanceS_BlurEvent;
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BlurEvent[];
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+class BSSystemUtility
+{
+public:
+    static BSSystemUtility& QInstance();
+    void RequireMinimumProcessorResources(bool abRequire);
+};
+class BSGFxEventBuffer { public: void ClearEventBuffers(); };
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
+extern BSGFxEventBuffer* BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer;
+inline BSTGlobalEvent::EventSource<BlurEvent>* QBlurSource()
+{
+    if (!BSTSingletonSDMBase_pinstanceS_BlurEvent)
+        BSTSingletonSDMBase_pinstanceS_BlurEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_BlurEvent) BSTGlobalEvent::EventSource<BlurEvent>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->Sources);
+    return BSTSingletonSDMBase_pinstanceS_BlurEvent;
+}
+inline void NotifyBlur(unsigned auiState)
+{
+    BlurEvent event = { auiState };
+    QBlurSource()->Source.Notify(event);
+}
+
+// ---- the user interface
+typedef BSTArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator> MenuArray;
+typedef BSTArrayIterator<Scaleform::Ptr<IMenu> > MenuIterator;
+void BubbleSortMenus(MenuArray& arMenus);
+struct AtomicCount
+{
+    void operator++() { _InterlockedIncrement(reinterpret_cast<long*>(&uiValue)); }
+    void operator--() { _InterlockedDecrement(reinterpret_cast<long*>(&uiValue)); }
+    unsigned uiValue;
+};
+class UI
+{
+public:
+    void ProcessMessages();
+    // The top menu below a depth.
+    void GetTopMenu(Scaleform::Ptr<IMenu>& arMenu, UI_DEPTH_PRIORITY aeBelow)
+    {
+        BSAutoReadLock lock(MenuStackRWLock);
+        arMenu.Take(nullptr);
+        for (MenuIterator it = MenuStack.rbegin(); !arMenu && it != MenuStack.rend(); --it) {
+            if ((*it)->cDepth < aeBelow)
+                arMenu = *it;
+        }
+    }
+    void BeginMenuStateChange();
+    void EndMenuStateChange() { GFxStateChangeLock.Unlock(); }
+    void RefreshCursor();
+protected:
+    void AddToMenuStack(UIMenuEntry& arEntry);
+    void OnMenuStackChanged();
+    void RemoveMenuEntry(const BSFixedString& aMenu);
+    bool GetMenuOpen(IMenu* apMenu, MenuIterator& arWhere);
+    __forceinline bool FindOpenMenu(IMenu* apMenu, MenuIterator& arWhere)
+    {
+        BSAutoReadLock lock(MenuStackRWLock);
+        bool bfound = false;
+        for (MenuIterator it = MenuStack.begin(); !bfound && !MenuStack.empty() && it != MenuStack.end(); ++it) {
+            if (*it == apMenu) {
+                arWhere = it;
+                bfound = true;
+            }
+        }
+        return bfound;
+    }
+    __forceinline bool IsMenuOpen(IMenu* apMenu)
+    {
+        BSAutoReadLock lock(MenuStackRWLock);
+        bool bfound = false;
+        for (MenuIterator it = MenuStack.begin(); !bfound && !MenuStack.empty() && it != MenuStack.end(); ++it) {
+            if (*it == apMenu)
+                bfound = true;
+        }
+        return bfound;
+    }
+    __forceinline void GetMenu(const BSFixedString& aMenu, Scaleform::Ptr<IMenu>& arMenu)
+    {
+        UIMenuEntry entry;
+        BSAutoReadLock lock(MenuMapRWLock);
+        if (MenuTableEntry* const pentry = MenuMap.Find(aMenu))
+            entry = pentry->Value;
+        arMenu = entry.spMenu;
+    }
+    __forceinline bool RemoveFromMenuStack(Scaleform::Ptr<IMenu> aspMenu)
+    {
+        MenuIterator where;
+        const bool bopen = GetMenuOpen(aspMenu, where);
+        if (bopen) {
+            {
+                BSAutoWriteLock lock(MenuStackRWLock);
+                MenuStack.Remove(static_cast<unsigned>(where.pItem - MenuStack.QItems()), 1);
+            }
+            aspMenu->OnRemovedFromMenuStack();
+            OnMenuStackChanged();
+        }
+        return bopen;
+    }
+    __forceinline void NotifyMenuMode(const BSFixedString& aMenu, unsigned auiOldMode)
+    {
+        bool bentering;
+        if (auiOldMode == 0) {
+            if (uiMenuMode == 0)
+                return;
+            bentering = true;
+        } else {
+            if (uiMenuMode != 0)
+                return;
+            bentering = false;
+        }
+        MenuModeChangeEvent newMenuModeEvent(aMenu, bentering);
+        ModeChangeSource.Notify(newMenuModeEvent);
+    }
+    unsigned char unknown000[0x18];
+    BSTEventSource<MenuOpenCloseEvent> OpenCloseSource;
+    BSTEventSource<MenuModeChangeEvent> ModeChangeSource;
+    BSTEventSource<MenuModeCounterChangedEvent> ModeCounterSource;
+    unsigned char unknown120[0x58];
+    BSTArray<BSFixedString, BSTArrayHeapAllocator> ReleasedMoviesA;
+    MenuArray MenuStack;
+    unsigned __int64 unknown1A8;
+    MenuTable MenuMap;
+    BSSpinLock ProcessMessagesLock;
+    unsigned uiMenuMode;
+    AtomicCount uiItemMenuMode;
+    AtomicCount PauseMenuDisableCt;
+    unsigned uiFreezeFrameMenuBG;
+    unsigned uiFreezeFramePause;
+    unsigned uiSavingDisabled;
+    unsigned uiDisablesCompanion;
+    unsigned uiLargeCacheRenderModeCount;
+    unsigned MovementToDirectionalCount;
+    unsigned char unknown204[0x44];
+    bool bMenuSystemVisible;
+    bool bClosingAllMenus;
+};
+
+// Works through the queued messages (at most 16 rounds, because menus queue new ones): shows and hides menus and hands
+// the other messages down the menu stack; then updates the menus on top.
+void UI::ProcessMessages() // src: PC_PDB_2019 0x142042430
+{
+    MemoryContextScope context(0x42);
+    {
+        BSAutoWriteLock lock(MenuStackRWLock);
+        BubbleSortMenus(MenuStack);
+    }
+    BSAutoLock<BSSpinLock> processLock(ProcessMessagesLock);
+    {
+        BSAutoReadLock lock(MenuMapRWLock);
+        for (MenuTable::iterator it = MenuMap.begin(), last = MenuMap.end(); it != last; ++it) {
+            if (it.pEntry->Value.pStaticUpdate)
+                it.pEntry->Value.pStaticUpdate();
+        }
+    }
+    MessageArray messagesA;
+    BSTSingletonSDMBase_pinstanceS_UIMessageQueue->CopyOutCurrentMessages(messagesA);
+    for (unsigned uiround = 0; !messagesA.empty() && uiround < 16; ++uiround) {
+        for (MessageArray::iterator iter = messagesA.begin(), last = messagesA.end(); iter != last; ++iter) {
+            UIMessage& message = **iter;
+            const unsigned uioldMenuMode = uiMenuMode;
+            Scaleform::Ptr<IMenu> spcurrMenu;
+            if (message.QMenu() == InterfaceStrings::QTopMenu())
+                GetTopMenu(spcurrMenu, static_cast<UI_DEPTH_PRIORITY>(0x15));
+            else
+                GetMenu(message.QMenu(), spcurrMenu);
+            if (!spcurrMenu && message.QType() != UIM_SHOW)
+                continue;
+            switch (message.QType()) {
+            case UIM_SHOW: {
+                UIMenuEntry menuEntry;
+                {
+                    BSAutoReadLock lock(MenuMapRWLock);
+                    if (MenuTableEntry* const pentry = MenuMap.Find(message.QMenu()))
+                        menuEntry = pentry->Value;
+                }
+                if (!menuEntry.spMenu) {
+                    if (menuEntry.pCreate) {
+                        BeginMenuStateChange();
+                        menuEntry.spMenu.Take(menuEntry.pCreate(message));
+                        menuEntry.spMenu->MenuName = message.QMenu();
+                        EndMenuStateChange();
+                        BSAutoWriteLock lock(MenuMapRWLock);
+                        MenuMap.SetAt(message.QMenu(), menuEntry);
+                    }
+                } else {
+                    menuEntry.spMenu->SetCaptureThreadID();
+                }
+                const bool bopen = IsMenuOpen(menuEntry.spMenu);
+                if (menuEntry.spMenu) {
+                    if (!bopen) {
+                        BeginMenuStateChange();
+                        const UI_MESSAGE_RESULTS eresult = menuEntry.spMenu->ProcessMessage(message);
+                        EndMenuStateChange();
+                        if (eresult != UIR_IGNORE) {
+                            AddToMenuStack(menuEntry);
+                            if (menuEntry.spMenu->Flags.IsSet(1)) {
+                                ++uiMenuMode;
+                                MenuModeCounterChangedEvent event(message.QMenu(), true);
+                                ModeCounterSource.Notify(event);
+                            }
+                            if (menuEntry.spMenu->Flags.IsSet(0x20000))
+                                BSSystemUtility::QInstance().RequireMinimumProcessorResources(true);
+                            if (menuEntry.spMenu->Flags.IsSet(0x4000000))
+                                ++uiLargeCacheRenderModeCount;
+                            if (menuEntry.spMenu->Flags.IsSet(0x2000))
+                                ++uiItemMenuMode;
+                            if (menuEntry.spMenu->Flags.IsSet(0x80))
+                                ++PauseMenuDisableCt;
+                            if (menuEntry.spMenu->Flags.IsSet(0x20))
+                                ++uiFreezeFrameMenuBG;
+                            if (menuEntry.spMenu->Flags.IsSet(0x400000))
+                                NotifyBlur(0);
+                            if (!menuEntry.spMenu->Flags.IsSet(0x800))
+                                ++uiSavingDisabled;
+                            if (menuEntry.spMenu->Flags.IsSet(0x1000000))
+                                ++uiFreezeFramePause;
+                            if (!menuEntry.spMenu->Flags.IsSet(0x800000))
+                                ++uiDisablesCompanion;
+                            if (menuEntry.spMenu->Flags.IsSet(0x8000000))
+                                ++MovementToDirectionalCount;
+                            if (menuEntry.spMenu->Flags.IsSet(8)) {
+                                BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(static_cast<UserEvents::INPUT_CONTEXT_ID>(1));
+                                BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(static_cast<UserEvents::INPUT_CONTEXT_ID>(2));
+                            }
+                            if (menuEntry.spMenu->eInputContext != UserEvents::CONTEXT_NONE)
+                                BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(menuEntry.spMenu->eInputContext);
+                            RefreshCursor();
+                            MenuOpenCloseEvent newOpenCloseEvent(message.QMenu(), true);
+                            OpenCloseSource.Notify(newOpenCloseEvent);
+                            NotifyMenuMode(message.QMenu(), uioldMenuMode);
+                            const int iindex = ReleasedMoviesA.Find(message.QMenu());
+                            if (iindex != -1)
+                                ReleasedMoviesA.RemoveFast(iindex, 1);
+                        } else if (!menuEntry.spMenu->Flags.IsSet(2)) {
+                            RemoveMenuEntry(message.QMenu());
+                            menuEntry.spMenu.Take(nullptr);
+                            spcurrMenu.Take(nullptr);
+                        }
+                    } else {
+                        message.SetMenuAndType(message.QMenu(), UIM_RESHOW);
+                        BeginMenuStateChange();
+                        menuEntry.spMenu->ProcessMessage(message);
+                        EndMenuStateChange();
+                    }
+                }
+                break;
+            }
+            case UIM_HIDE:
+            case UIM_FORCE_HIDE: {
+                BeginMenuStateChange();
+                const UI_MESSAGE_RESULTS eresult = spcurrMenu->ProcessMessage(message);
+                EndMenuStateChange();
+                if (eresult != UIR_IGNORE) {
+                    const bool bremoved = RemoveFromMenuStack(spcurrMenu);
+                    if (bremoved) {
+                        const MenuFlags& flags = spcurrMenu->Flags;
+                        if (flags.IsSet(1)) {
+                            --uiMenuMode;
+                            MenuModeCounterChangedEvent event(message.QMenu(), false);
+                            ModeCounterSource.Notify(event);
+                        }
+                        if (flags.IsSet(0x20000))
+                            BSSystemUtility::QInstance().RequireMinimumProcessorResources(false);
+                        if (flags.IsSet(0x2000))
+                            --uiItemMenuMode;
+                        if (flags.IsSet(0x80) && PauseMenuDisableCt.uiValue > 0)
+                            --PauseMenuDisableCt;
+                        if (flags.IsSet(0x20))
+                            --uiFreezeFrameMenuBG;
+                        if (flags.IsSet(0x400000))
+                            NotifyBlur(1);
+                        if (flags.IsSet(0x4000000) && uiLargeCacheRenderModeCount)
+                            --uiLargeCacheRenderModeCount;
+                        if (!flags.IsSet(0x800))
+                            --uiSavingDisabled;
+                        if (flags.IsSet(0x1000000))
+                            --uiFreezeFramePause;
+                        if (!flags.IsSet(0x800000))
+                            --uiDisablesCompanion;
+                        if (flags.IsSet(0x8000000) && MovementToDirectionalCount)
+                            --MovementToDirectionalCount;
+                        if (spcurrMenu->eInputContext != UserEvents::CONTEXT_NONE)
+                            BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(spcurrMenu->eInputContext);
+                        if (flags.IsSet(8)) {
+                            BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(static_cast<UserEvents::INPUT_CONTEXT_ID>(1));
+                            BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(static_cast<UserEvents::INPUT_CONTEXT_ID>(2));
+                        }
+                    }
+                    if (!spcurrMenu->Flags.IsSet(2) || message.QType() == UIM_FORCE_HIDE) {
+                        if (ReleasedMoviesA.Find(message.QMenu()) == -1)
+                            ReleasedMoviesA.Add(message.QMenu());
+                    }
+                    RefreshCursor();
+                    if (bremoved) {
+                        MenuOpenCloseEvent newOpenCloseEvent(message.QMenu(), false);
+                        OpenCloseSource.Notify(newOpenCloseEvent);
+                        NotifyMenuMode(message.QMenu(), uioldMenuMode);
+                    }
+                }
+                break;
+            }
+            default: {
+                UI_MESSAGE_RESULTS eresult = UIR_PASS_ON;
+                const bool bevent = message.QType() == UIM_SCALEFORM_EVENT || message.QType() == UIM_USER_EVENT;
+                MenuIterator where;
+                if (FindOpenMenu(spcurrMenu, where)) {
+                    BSAutoReadLock lock(MenuStackRWLock);
+                    for (; where != MenuStack.rend() && (eresult == UIR_PASS_ON || bevent); --where) {
+                        BeginMenuStateChange();
+                        eresult = (*where)->ProcessMessage(message);
+                        EndMenuStateChange();
+                        if ((*where)->Flags.IsSet(0x10) && !bevent)
+                            eresult = UIR_IGNORE;
+                    }
+                } else {
+                    BeginMenuStateChange();
+                    spcurrMenu->ProcessMessage(message);
+                    EndMenuStateChange();
+                }
+                break;
+            }
+            }
+        }
+        messagesA.Clear();
+        BSTSingletonSDMBase_pinstanceS_UIMessageQueue->CopyOutCurrentMessages(messagesA);
+    }
+    BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer->ClearEventBuffers();
+    bClosingAllMenus = false;
+    Scaleform::Ptr<IMenu> sptopMenu;
+    UIMessage topMenuUpdateMessage(InterfaceStrings::QTopMenu(), UIM_UPDATE);
+    GetTopMenu(sptopMenu, static_cast<UI_DEPTH_PRIORITY>(15));
+    if (sptopMenu) {
+        MenuIterator where;
+        if (FindOpenMenu(sptopMenu, where)) {
+            UI_MESSAGE_RESULTS eresult = UIR_PASS_ON;
+            for (; where != MenuStack.rend() && eresult == UIR_PASS_ON; --where) {
+                if ((*where)->Flags.IsSet(0x100)) {
+                    BeginMenuStateChange();
+                    eresult = (*where)->ProcessMessage(topMenuUpdateMessage);
+                    EndMenuStateChange();
+                }
+                if ((*where)->Flags.IsSet(0x10))
+                    eresult = UIR_IGNORE;
+            }
+        }
+    }
+}
+}   // namespace ns_UI_ProcessMessages
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x142043530
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_UI_AdvanceMenus {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+class BSFixedString {
+    const void* pData;
+};
+
+namespace InterfaceStrings { const BSFixedString& QPauseMenu(); }
+
+namespace Scaleform {
+class RefCountVImpl {
+public:
+    virtual ~RefCountVImpl();
+    void Release();
+private:
+    long RefCount;
+};
+
+template <class C>
+class Ptr {
+public:
+    ~Ptr() { if (pObject) pObject->Release(); }
+    C* operator->() const { return pObject; }
+private:
+    C* pObject;
+};
+
+namespace GFx {
+class Value {
+    class ObjectInterface;
+    ObjectInterface* pObjectInterface;
+    enum ValueType : int;
+    ValueType Type;
+    union ValueUnion { void* pData; } mValue;
+    uint64_t DataAux;
+};
+class Movie;
+}
+}
+
+class SWFToCodeFunctionHandler : public Scaleform::RefCountVImpl {
+};
+
+class BSInputEventUser {
+public:
+    virtual ~BSInputEventUser();
+private:
+    bool bUnknown08;    // meaning unknown
+};
+
+// Flag name is a guess: menus with it set are advanced each frame.
+enum {
+    kAdvancesMovie = 0x40
+};
+
+class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
+public:
+    // Slots 0x08 to 0x18 are placeholders; this function does not call them.
+    virtual void UnknownVirtual08();
+    virtual void UnknownVirtual10();
+    virtual void UnknownVirtual18();
+    virtual void AdvanceMovie(float afInterval, unsigned __int64 auiCurrentTime);
+    // Slots 0x28 to 0x60 are placeholders; this function does not call them.
+    virtual void UnknownVirtual28();
+    virtual void UnknownVirtual30();
+    virtual void UnknownVirtual38();
+    virtual void UnknownVirtual40();
+    virtual void UnknownVirtual48();
+    virtual void UnknownVirtual50();
+    virtual void UnknownVirtual58();
+    virtual void UnknownVirtual60();
+    virtual bool CanAdvanceMovie(bool abPauseMenuShowing);
+
+    void CacheShaderFXQuadsForRenderer();
+
+    Scaleform::GFx::Value MenuObj;
+    Scaleform::Ptr<Scaleform::GFx::Movie> pUIMovie;
+    BSFixedString CustomRendererName;
+    BSFixedString MenuName;
+    unsigned int uiMenuFlags;
+};
+
+template <class T>
+class BSTArrayIterator {
+public:
+    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
+    BSTArrayIterator& operator=(const BSTArrayIterator& aRhs) { if (this != &aRhs) pEntry = aRhs.pEntry; return *this; }
+    bool operator!=(const BSTArrayIterator& aRhs) const { return pEntry != aRhs.pEntry; }
+    BSTArrayIterator& operator++() { ++pEntry; return *this; }
+    T& operator*() const { return *pEntry; }
+
+    T* pEntry;
+};
+
+// The scrap-heap block of a BSScrapArray.  src: RTTI (BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
+class BSScrapArrayAllocator {
+public:
+    void Deallocate();
+
+    void* pScrapHeap;   // guessed name
+    void* data;
+    uint32_t capacity;
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    typedef BSTArrayIterator<T> iterator;
+
+    template <class U, class OtherAllocator>
+    BSTArray(const BSTArray<U, OtherAllocator>& arOther);
+    ~BSTArray()
+    {
+        if (this->data) {
+            T* pItem = static_cast<T*>(this->data);
+            uint32_t uiCount = size;
+            for (uint32_t i = 0; i < uiCount; ++i)
+                pItem[i].~T();
+            this->Deallocate();
+            size = 0;
+        }
+    }
+
+    iterator begin() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data)); }
+    iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
+};
+
+class BSInputEventReceiver {
+protected:
+    virtual void PerformInputProcessing(const void* apQueueHead) = 0;
+private:
+    unsigned int uiUnknown08;       // meaning unknown
+};
+
+template <class T> struct BSTSingletonSDMOpStaticBuffer {};
+template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
+template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
+template <class T, template <class> class Storage = BSTSingletonSDMOpStaticBuffer>
+struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
+
+template <class Event>
+class BSTEventSink;
+
+template <class Event>
+class BSTEventSource {
+public:
+    void Notify(const Event& arEvent);
+private:
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink<Event>*> pSinksA;
+    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
+    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
+    signed char cNotifying;
+};
+
+template <class Event>
+class BSTEventSink {
+public:
+    virtual ~BSTEventSink();
+};
+
+struct MenuOpenCloseEvent;
+struct MenuModeChangeEvent;
+struct MenuModeCounterChangedEvent;
+struct TutorialEvent;
+struct UIAdvanceMenusFunctionCompleteEvent {
+};
+
+class BSTGlobalEvent : public BSTSingletonSDM<BSTGlobalEvent> {
+public:
+    virtual ~BSTGlobalEvent();
+    struct KillSDMEvent;
+    class KillSDMEventSource : public BSTEventSource<KillSDMEvent> {};
+    KillSDMEventSource killSDMEventSource;
+
+    template <class T>
+    class EventSource : public BSTEventSink<KillSDMEvent>, public BSTSingletonSDM<EventSource<T> > {
+    public:
+        explicit EventSource(void* apKillSDMEventSource);
+        static EventSource* QInstance();   // guess: the BS singleton accessor name
+        BSTEventSource<T> source;
+    };
+};
+
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;   // BSTSingletonSDM<BSTGlobalEvent>::pinstanceS
+// BSTSingletonSDM<BSTGlobalEvent::EventSource<UIAdvanceMenusFunctionCompleteEvent> >::pinstanceS and its cBuffer
+extern BSTGlobalEvent::EventSource<UIAdvanceMenusFunctionCompleteEvent>* BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_UIAdvanceMenusFunctionCompleteEvent[];
+template <>
+inline BSTGlobalEvent::EventSource<UIAdvanceMenusFunctionCompleteEvent>* BSTGlobalEvent::EventSource<UIAdvanceMenusFunctionCompleteEvent>::QInstance()
+{
+    if (!BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent)
+        BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_UIAdvanceMenusFunctionCompleteEvent) BSTGlobalEvent::EventSource<UIAdvanceMenusFunctionCompleteEvent>(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMEventSource);
+    return BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent;
+}
+extern BSSpinLock GFxStateChangeLock;        // GFxStateChangeLock
+extern unsigned __int64 BSTimer_uiFrequency;  // the performance counter frequency
+
+// Field names are guesses from BSTimer::Init and BSTimer::Update; the offsets are the real ones.
+// UI reads the protected clock directly.
+class BSTimer {
+public:
+    void Update(unsigned int auiTime);
+    friend class UI;
+
+    __int64 iStartTime;             // performance counter at BSTimer::Init
+    float fUnknown08;               // meaning unknown
+    float fUnknown0C;               // meaning unknown
+    float fUnknown10;               // meaning unknown
+    float fUnscaledDelta;           // frame delta before the time multiplier
+    unsigned __int64 uiCurrentTime; // milliseconds, advanced by BSTimer::Update
+    uint64_t uiUnknown20;   // meaning unknown
+    uint64_t uiUnknown28;   // meaning unknown
+    uint64_t uiUnknown30;   // meaning unknown
+    unsigned int uiUnknown38;   // meaning unknown
+    bool bUnknown3C;        // meaning unknown
+
+protected:
+    __int64 GetHighPrecisionTime() const;
+};
+
+// Unused here; the six words keep the later fields at their real offsets.
+struct BSTDefaultScatterTable;
+struct UIMenuEntry;
+template <class Key, class Value, class Table>
+class BSTHashMap {
+    uint64_t uiUnknown00;   // meaning unknown
+    uint64_t uiUnknown08;   // meaning unknown
+    uint64_t uiUnknown10;   // meaning unknown
+    uint64_t uiUnknown18;   // meaning unknown
+    uint64_t uiUnknown20;   // meaning unknown
+    uint64_t uiUnknown28;   // meaning unknown
+};
+
+template <class T>
+struct BSTAtomicValue {
+    T value;
+};
+
+enum MEM_CONTEXT {
+};
+
+// Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
+class AutoMemContext {
+public:
+    AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
+    {
+        etMemContextS = eContext;
+    }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
+
+    MEM_CONTEXT eOldContext;
+};
+
+class UI : public BSInputEventReceiver,
+           public BSTSingletonSDM<UI, BSTSingletonSDMOpStaticBuffer>,
+           public BSTEventSource<MenuOpenCloseEvent>,
+           public BSTEventSource<MenuModeChangeEvent>,
+           public BSTEventSource<MenuModeCounterChangedEvent>,
+           public BSTEventSource<TutorialEvent> {
+public:
+    void AdvanceMenus();
+    bool GetMenuOpen(const BSFixedString& arMenuName);
+    void BeginMenuStateChange();
+protected:
+    virtual void PerformInputProcessing(const void* apQueueHead);
+
+    BSTArray<BSFixedString> ReleasedMoviesA;
+    BSTArray<Scaleform::Ptr<IMenu> > MenuStack;
+    BSTHashMap<BSFixedString, UIMenuEntry, BSTDefaultScatterTable> MenuMap;
+    BSSpinLock ProcessMessagesLock;
+    unsigned int uiMenuMode;
+    BSTAtomicValue<unsigned int> uiItemMenuMode;
+    BSTAtomicValue<unsigned int> _PauseMenuDisableCt;
+    unsigned int uiFreezeFrameMenuBG;
+    unsigned int uiFreezeFramePause;
+    unsigned int uiSavingDisabled;
+    unsigned int uiDisablesCompanion;
+    unsigned int uiLargeCacheRenderModeCount;
+    unsigned int MovementToDirectionalCount;
+    BSTimer UITimer;
+    bool bMenuSystemVisible;
+    bool bClosingAllMenus;
+    bool bFreezeFrameScreenshotReady;
+};
+
+// src: PC_PDB_2019 0x142043530
+void UI::AdvanceMenus()
+{
+    AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(0x42), false, 0, 0);
+    UITimer.Update((unsigned int)((UITimer.GetHighPrecisionTime() - UITimer.iStartTime) * 1000 / BSTimer_uiFrequency));
+    bool bPauseMenuShowing = GetMenuOpen(InterfaceStrings::QPauseMenu());
+
+    BSTArray<Scaleform::Ptr<IMenu>, BSScrapArrayAllocator> menuStack(MenuStack);
+    BSTArray<Scaleform::Ptr<IMenu>, BSScrapArrayAllocator>::iterator iter(0), iterEnd(0);
+    for (iter = menuStack.begin(), iterEnd = menuStack.end(); iter != iterEnd; ++iter) {
+        if (((*iter)->uiMenuFlags & kAdvancesMovie) > 0 && (*iter)->CanAdvanceMovie(bPauseMenuShowing)) {
+            BeginMenuStateChange();
+            (*iter)->AdvanceMovie(UITimer.fUnscaledDelta, UITimer.uiCurrentTime);
+            GFxStateChangeLock.Unlock();
+        }
+    }
+    BSTArray<Scaleform::Ptr<IMenu>, BSScrapArrayAllocator>::iterator iter2(0), iterEnd2(0);
+    for (iter2 = menuStack.begin(), iterEnd2 = menuStack.end(); iter2 != iterEnd2; ++iter2) {
+        if (((*iter2)->uiMenuFlags & kAdvancesMovie) > 0) {
+            BeginMenuStateChange();
+            (*iter2)->CacheShaderFXQuadsForRenderer();
+            GFxStateChangeLock.Unlock();
+        }
+    }
+
+    BSTGlobalEvent::EventSource<UIAdvanceMenusFunctionCompleteEvent>::QInstance()->source.Notify(UIAdvanceMenusFunctionCompleteEvent());
+}
+}   // namespace ns_UI_AdvanceMenus
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x142043cf0
 namespace ns_UI_RegisterMenu {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContext {
 public:
-    explicit MemoryContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    explicit MemoryContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContext() { etMemContextS = previous; }
 
 private:
     uint32_t previous;
@@ -187,7 +1509,7 @@ private:
     unsigned int lockState;
 };
 
-extern BSReadWriteLock MenuMapRWLock_2;
+extern BSReadWriteLock MenuMapRWLock;
 
 class BSFixedString {
 public:
@@ -328,9 +1650,9 @@ void UI::RegisterMenu(const char* name, CreateMenu create, UpdateMenu update)
     enum { kUIMemoryContext = 0x42 };
     MemoryContext context(kUIMemoryContext);
     UIMenuEntry entry = {Scaleform::Ptr<IMenu>(), create, update};
-    MenuMapRWLock_2.LockForWrite();
+    MenuMapRWLock.LockForWrite();
     menuTable.SetAt(BSFixedString(name), entry);
-    MenuMapRWLock_2.UnlockWrite();
+    MenuMapRWLock.UnlockWrite();
 }
 }   // namespace ns_UI_RegisterMenu
 
@@ -403,10 +1725,10 @@ public:
     void AddMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeType, std::unique_ptr<T>& apData);
 };
 
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;   // the queue singleton
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;   // the queue singleton
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 int PrintFormattedV(void* apBuffer, char* apFormat, char* apArgs);
@@ -430,7 +1752,7 @@ void UI::DisplayLoadingText(const char* apFormat, ...)
     va_start(kArgs, apFormat);
     PrintFormattedV(pMessage->pString, const_cast<char*>(apFormat), kArgs);
     va_end(kArgs);
-    UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_35;
+    UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     pQueue->AddMessage(InterfaceStrings::QLoadingMenu(), (UI_MESSAGE_TYPE)0, pdata);
 }
 }   // namespace ns_UI_DisplayLoadingText
@@ -592,7 +1914,7 @@ public:
 
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;   // the first-use flags of the empty string below
 extern BSFixedString BSFixedString_QEmptyString_empty;  // "empty"; src: PC_PDB_2019 data names
-extern const char string_2[];   // ""
+extern const char str_empty[];   // ""
 void __cdecl atexit_BSFixedString_QEmptyString_empty();        // destroys it at exit
 
 // The shared empty string, made on first use.
@@ -601,7 +1923,7 @@ inline const BSFixedString& QEmptyString()
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -634,7 +1956,7 @@ public:
     unsigned char ucDepthPriority;    // 0x64
 };
 
-extern BSReadWriteLock MenuStackRWLock_2;   // UI::menuStackLock
+extern BSReadWriteLock MenuStackRWLock;   // UI::menuStackLock
 
 // src: PC_PDB_2019 (UI: MenuStack at 0x190)
 class UI
@@ -652,7 +1974,7 @@ void UI::OnMenuStackChanged()
 {
     Scaleform::Ptr<IMenu> spCursorMenu;
     {
-        BSAutoReadLock kLock(&MenuStackRWLock_2);
+        BSAutoReadLock kLock(&MenuStackRWLock);
         bool bTopFound = false;
         for (BSTArrayReverseIterator<Scaleform::Ptr<IMenu> > it = MenuStack.rbegin(); it != MenuStack.rend(); ++it)
         {
@@ -674,7 +1996,7 @@ void UI::OnMenuStackChanged()
     bool bPassed = !spCursorMenu.GetPtr();
     const BSFixedString& sTopMenuName = spCursorMenu.GetPtr() ? spCursorMenu->sMenuName : QEmptyString();
     {
-        BSAutoReadLock kLock(&MenuStackRWLock_2);
+        BSAutoReadLock kLock(&MenuStackRWLock);
         for (BSTArray<Scaleform::Ptr<IMenu> >::const_iterator it = MenuStack.begin(), itEnd = MenuStack.end(); it != itEnd; ++it)
         {
             Scaleform::Ptr<IMenu> spMenu = *it;
@@ -787,8 +2109,8 @@ public:
     void UnlockRead();
 };
 
-extern BSReadWriteLock MenuStackRWLock_2;   // MenuStackRWLock
-extern BSSpinLock GFxStateChangeLock_2;        // GFxStateChangeLock
+extern BSReadWriteLock MenuStackRWLock;   // MenuStackRWLock
+extern BSSpinLock GFxStateChangeLock;        // GFxStateChangeLock
 
 // Its vtable has one slot, the pure PerformInputProcessing.  src: RTTI (vtable)
 class BSInputEventReceiver {
@@ -840,17 +2162,17 @@ protected:
 void UI::PerformInputProcessing(const InputEvent* apQueueHead)
 {
     BSTArray<Scaleform::Ptr<IMenu> >::iterator iter(0);
-    MenuStackRWLock_2.LockForRead();
+    MenuStackRWLock.LockForRead();
     for (; apQueueHead; apQueueHead = apQueueHead->pNext) {
         for (iter = MenuStack.rbegin(); apQueueHead->eHandled != InputEvent::kHandledStop && iter != MenuStack.rend(); --iter) {
             BeginMenuStateChange();
             (*iter)->HandleInputEvent(apQueueHead);
-            GFxStateChangeLock_2.Unlock();
+            GFxStateChangeLock.Unlock();
             if (((*iter)->uiMenuFlags & kBlocksFurtherInput) > 0)
                 apQueueHead->eHandled = InputEvent::kHandledStop;
         }
     }
-    MenuStackRWLock_2.UnlockRead();
+    MenuStackRWLock.UnlockRead();
 }
 }   // namespace ns_UI_PerformInputProcessing
 
@@ -866,7 +2188,7 @@ public:
 };
 
 // the empty string literal "" the static below is built from (the terminator of another literal in the image)
-extern const char string_2[];
+extern const char str_empty[];
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
 void atexit_BSFixedString_QEmptyString_empty();
@@ -877,7 +2199,7 @@ inline const BSFixedString& EmptyString()
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -904,8 +2226,8 @@ public:
     BSReadWriteLock* pLock;
 };
 
-extern BSReadWriteLock MenuMapRWLock_2;
-extern BSSpinLock GFxStateChangeLock_2;
+extern BSReadWriteLock MenuMapRWLock;
+extern BSSpinLock GFxStateChangeLock;
 
 namespace Scaleform {
 class RefCountVImpl {
@@ -1104,7 +2426,7 @@ class UI {
 public:
     void RemoveMoviesQueuedForRemoval();
     void BeginMenuStateChange();
-    void EndMenuStateChange() { GFxStateChangeLock_2.Unlock(); }
+    void EndMenuStateChange() { GFxStateChangeLock.Unlock(); }
     void RemoveMenuEntry(const BSFixedString& arName);
     // Q14: the loop of RemoveMoviesQueuedForRemoval. Its original name and exact form are not known; the code only
     // comes out the same when the loop's iterator is a by-value parameter of an inline function like this one
@@ -1114,7 +2436,7 @@ public:
             Scaleform::Ptr<IMenu> spMenu;
             UIMenuEntry menuEntry;
             {
-                BSAutoReadLock lock(MenuMapRWLock_2);
+                BSAutoReadLock lock(MenuMapRWLock);
                 MenuMap.GetAt(*aIter, menuEntry);
             }
             if (menuEntry.spMenu) {
@@ -1163,7 +2485,7 @@ void UI::RemoveMoviesQueuedForRemoval()
 }   // namespace ns_UI_RemoveMoviesQueuedForRemoval
 
 // @f4 0x142045010
-namespace ns_UI_GetMenuOpen_IMenu_BSTArrayIterator_Scaleform_Ptr_IMenu {
+namespace ns_UI_GetMenuOpen_BSTArrayIterator {
 // src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
 class BSReadWriteLock
 {
@@ -1232,7 +2554,7 @@ namespace Scaleform
     };
 }
 
-extern BSReadWriteLock MenuStackRWLock_2;   // UI::menuStackLock
+extern BSReadWriteLock MenuStackRWLock;   // UI::menuStackLock
 
 // src: PC_PDB_2019 (UI: the open menus at 0x190)
 class UI
@@ -1249,7 +2571,7 @@ public:
 // src: PC_PDB_2019 0x142045010
 bool UI::GetMenuOpen(IMenu* apMenu, BSTArrayIterator<Scaleform::Ptr<IMenu> >& arIter)
 {
-    BSAutoReadLock kLock(&MenuStackRWLock_2);
+    BSAutoReadLock kLock(&MenuStackRWLock);
     bool bFound = false;
     for (BSTArrayIterator<Scaleform::Ptr<IMenu> > it = menuStack.begin(); !bFound && !menuStack.empty() && it != menuStack.end(); ++it)
     {
@@ -1261,7 +2583,7 @@ bool UI::GetMenuOpen(IMenu* apMenu, BSTArrayIterator<Scaleform::Ptr<IMenu> >& ar
     }
     return bFound;
 }
-}   // namespace ns_UI_GetMenuOpen_IMenu_BSTArrayIterator_Scaleform_Ptr_IMenu
+}   // namespace ns_UI_GetMenuOpen_BSTArrayIterator
 
 // @f4 0x1420458d0
 namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_ctor {
@@ -1398,7 +2720,7 @@ Unknown_ScrapArray* Unknown_ScrapArray::BSTArray_Scaleform_Ptr_IMenu_BSScrapArra
 }   // namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_ctor
 
 // @f4 0x142045a10
-namespace ns_BSTArray_ConditionalRemove_lambda_9442a515_bool {
+namespace ns_BSTArray_ConditionalRemove_Scaleform {
 namespace BSContainer
 {
     enum ForEachResult
@@ -1550,10 +2872,10 @@ void BSTArray<T, Allocator>::ConditionalRemove(F& aFunctor, bool abRemoveFast)
 
 template void BSTArray<Scaleform::Ptr<IMenu> >::ConditionalRemove<lambda_9442a515b248f98a0933759081dda7a4>(
     lambda_9442a515b248f98a0933759081dda7a4& aFunctor, bool abRemoveFast);
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_9442a515_bool
+}   // namespace ns_BSTArray_ConditionalRemove_Scaleform
 
 // @f4 0x142045ba0
-namespace ns_BSTArray_ConstructItems_UI_2 {
+namespace ns_BSTArray_ConstructItems_Scaleform {
 namespace Scaleform
 {
 	class RefCountVImpl
@@ -1609,7 +2931,7 @@ void BSTArray<T, Allocator>::ConstructItems(unsigned int aiStartIndex, unsigned 
 }
 
 template void BSTArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator>::ConstructItems<const Scaleform::Ptr<IMenu>&>(unsigned int aiStartIndex, unsigned int aiCount, const Scaleform::Ptr<IMenu>& aP0);
-}   // namespace ns_BSTArray_ConstructItems_UI_2
+}   // namespace ns_BSTArray_ConstructItems_Scaleform
 
 // @f4 0x142045cc0
 namespace ns_UI_EnumerateMenuStack_lambda_608bdc14 {
@@ -1636,7 +2958,7 @@ public:
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern "C" void atexit_BSFixedString_QEmptyString_empty();
-extern const char string_2[];
+extern const char str_empty[];
 void BSFixedString_ctor_char(BSFixedString* apString, const char* apText);   // BSFixedString::BSFixedString(const char*)
 
 static inline const BSFixedString& QEmptyString()
@@ -1644,7 +2966,7 @@ static inline const BSFixedString& QEmptyString()
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -1721,7 +3043,7 @@ public:
     BSTArray<Scaleform::Ptr<IMenu> >       MenuStack;   // 190
 };
 
-extern BSReadWriteLock MenuStackRWLock_2;   // UI menu stack lock
+extern BSReadWriteLock MenuStackRWLock;   // UI menu stack lock
 
 struct RenderFunc
 {
@@ -1736,7 +3058,7 @@ struct RenderFunc
 // UI::EnumerateMenuStack<<lambda_608bdc143fd963e60def85fc296b0e34> >
 void UI::EnumerateMenuStack(const RenderFunc& apfRenderFunc)
 {
-    BSAutoReadLock kLock(&MenuStackRWLock_2);
+    BSAutoReadLock kLock(&MenuStackRWLock);
     for (Scaleform::Ptr<IMenu> spMenu : MenuStack)
         apfRenderFunc(spMenu);
 }
@@ -1862,7 +3184,7 @@ public:
 };
 
 // the menu stack's lock (a static of the UI, no name in the map)
-extern BSReadWriteLock MenuStackRWLock_2;
+extern BSReadWriteLock MenuStackRWLock;
 
 // The UI's bases (PC_PDB_2019 offsets), not used here.
 class BSInputEventReceiver
@@ -1910,7 +3232,7 @@ public:
     template <class F>
     void EnumerateMenuStack(const F& apfRenderFunc)
     {
-        BSAutoReadLock kLock(&MenuStackRWLock_2);
+        BSAutoReadLock kLock(&MenuStackRWLock);
         for (BSTArray<Scaleform::Ptr<IMenu> >::iterator it = MenuStack.begin(), itEnd = MenuStack.end(); it != itEnd; ++it)
         {
             Scaleform::Ptr<IMenu> spMenu(*it);
@@ -1943,7 +3265,7 @@ template void UI::EnumerateMenuStack<lambda_714bde5306120dbcdb8cf2ecc49cc075>(co
 }   // namespace ns_UI_EnumerateMenuStack_lambda_714bde53
 
 // @f4 0x142046a80
-namespace ns_BSTScatterTableKernel_SetAt_UI {
+namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_UIMenuEntry_NoOpPreviousValueFunctor {
 struct FixedStr { const void* pData; };
 extern "C" {
 void Scaleform_RefCountImpl_AddRef(void* obj);
@@ -1965,10 +3287,10 @@ struct ScatterEntry;
 struct ScatterTable;
 
 extern "C" {
-void BSTScatterTableKernel_ConstructEntry_UI(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const MenuEntry* value);
+void BSTScatterTableKernel_ConstructEntry_UIMenuEntry(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const MenuEntry* value);
 }
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_UI(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, const void* key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_UIMenuEntry(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const void* key, uint32_t seed);
 
 struct ScatterEntry {
     FixedStr key;
@@ -1976,7 +3298,7 @@ struct ScatterEntry {
     ScatterEntry* next;
 
     __forceinline ScatterEntry(ScatterEntry* nextEntry, const FixedStr& newKey, const MenuEntry& newValue) {
-        BSTScatterTableKernel_ConstructEntry_UI(this, nextEntry, &newKey, &newValue);
+        BSTScatterTableKernel_ConstructEntry_UIMenuEntry(this, nextEntry, &newKey, &newValue);
     }
 };
 
@@ -2010,13 +3332,13 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
                 cur = cur->next;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_UI(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_UIMenuEntry(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key.pData, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.pData, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_UI(freeEntry, entry->next, key, value);
+                        BSTScatterTableKernel_ConstructEntry_UIMenuEntry(freeEntry, entry->next, key, value);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -2024,7 +3346,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry_UI(entry, sentinel, key, value);
+                        BSTScatterTableKernel_ConstructEntry_UIMenuEntry(entry, sentinel, key, value);
                     }
                     result = true;
                 }
@@ -2033,10 +3355,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_UI
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_UIMenuEntry_NoOpPreviousValueFunctor
 
 // @f4 0x1420486b0
-namespace ns_BSTScatterTableKernel_ConstructEntry_UI {
+namespace ns_BSTScatterTableKernel_ConstructEntry_UIMenuEntry {
 class BSFixedString
 {
 public:
@@ -2086,8 +3408,8 @@ struct NamedValueEntry
 };
 
 // Constructs a scatter-table entry in place from its key, value and chain link.
-void BSTScatterTableKernel_ConstructEntry_UI(NamedValueEntry* entry, NamedValueEntry* next, const BSFixedString& key, const ValueEntry& value)
+void BSTScatterTableKernel_ConstructEntry_UIMenuEntry(NamedValueEntry* entry, NamedValueEntry* next, const BSFixedString& key, const ValueEntry& value)
 {
     new (entry) NamedValueEntry(next, key, value);
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_UI
+}   // namespace ns_BSTScatterTableKernel_ConstructEntry_UIMenuEntry

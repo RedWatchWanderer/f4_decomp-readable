@@ -89,16 +89,16 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 BSTGlobalEvent::EventSource<ControlsRemappedEvent >* BSTGlobalEvent_EventSource_ControlsRemappedEvent_ctor(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<ControlsRemappedEvent >* BSTSingletonSDMBase_pinstanceS_219;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_118[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<ControlsRemappedEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ControlsRemappedEvent[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<ControlsRemappedEvent >(BSTEventSink<ControlsRemappedEvent >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_219) {
-        BSTSingletonSDMBase_pinstanceS_219 = BSTGlobalEvent_EventSource_ControlsRemappedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_118, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent = BSTGlobalEvent_EventSource_ControlsRemappedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ControlsRemappedEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_219->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent->RegisterSink(sink);
 }

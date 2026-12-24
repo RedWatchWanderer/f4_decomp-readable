@@ -21,24 +21,24 @@ struct ExpressionTokenArray
 };
 
 struct ScratchBuffer;
-void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(ScratchBuffer* buffer, size_t size, size_t alignment);
+void MemoryManager_AutoScrapBuffer_ctor_uint64(ScratchBuffer* buffer, size_t size, size_t alignment);
 void MemoryManager_AutoScrapBuffer_dtor(ScratchBuffer* buffer);
 
 struct ScratchBuffer
 {
     void* data;
-    ScratchBuffer(size_t size, size_t alignment) { MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(this, size, alignment); }
+    ScratchBuffer(size_t size, size_t alignment) { MemoryManager_AutoScrapBuffer_ctor_uint64(this, size, alignment); }
     ~ScratchBuffer() { MemoryManager_AutoScrapBuffer_dtor(this); }
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 bool BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_SetSize(ExpressionTokenArray* array, int32_t newSize);
 
 struct AllocationContextScope
 {
     int32_t previous;
-    AllocationContextScope(int32_t value) { previous = etMemContextS_2; etMemContextS_2 = value; }
-    ~AllocationContextScope() { etMemContextS_2 = previous; }
+    AllocationContextScope(int32_t value) { previous = etMemContextS; etMemContextS = value; }
+    ~AllocationContextScope() { etMemContextS = previous; }
 };
 
 struct BooleanExpression

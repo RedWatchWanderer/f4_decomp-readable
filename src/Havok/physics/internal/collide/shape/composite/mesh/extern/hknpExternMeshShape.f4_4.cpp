@@ -1,302 +1,98 @@
 // Functions of Havok/physics/internal/collide/shape/composite/mesh/extern/hknpExternMeshShape in the original source (src: PDB 1.10.155).
-#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include <string.h>
 
-// @f4 0x14165d860
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hknpExternMeshShape_rebuild {
-#define HK_DISABLE_MATH_CONSTRUCTORS
+// @f4 0x14167bbc0
+#pragma push_macro("g_vectorfConstants")
+namespace ns_hkcdStaticTree_Tree_convertFromDynamicTree_DynamicStorage32 {
+#define g_vectorfConstants g_vectorfConstants_2
 
-extern const char string_1408[];
-extern const char string_1409[];
-
-class hkMonitorStream;
-extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
-
-class hkMonitorStream
-{
+namespace hkcdDynamicTree {
+struct CodecRawUint {
+  hkAabb m_aabb;
+  unsigned m_parent, m_children[2];
+};
+struct DynamicStorage32 {
+  hkArray<CodecRawUint> m_nodes;
+  unsigned m_firstFree;
+  DynamicStorage32() : m_firstFree(0) {}
+};
+template <class Storage> struct Tree : Storage {
+  unsigned m_numLeaves, m_path, m_root;
+  Tree() {
+    m_nodes.clearAndDeallocate();
+    m_firstFree = 0;
+    m_root = 0;
+    m_path = 0;
+    m_numLeaves = 0;
+  }
+  template <class Other> void copyTo(Other &output) const;
+};
+} // namespace hkcdDynamicTree
+namespace hkcdStaticTree {
+struct Codec3Axis {
+  unsigned char m_xyz[3];
+  static void pack(const hkAabb &, const hkAabb &, Codec3Axis &);
+  static void unpack(const hkAabb &, const Codec3Axis &, hkAabb &);
+};
+struct Codec3Axis6 : Codec3Axis {
+  unsigned char m_hiData;
+  unsigned short m_loData;
+  void setData(int data) {
+    m_hiData = static_cast<unsigned char>((data >> 16) & 0x7f);
+    m_loData = static_cast<unsigned short>(data);
+  }
+  void setDelta(int delta) {
+    int data = delta >> 1;
+    m_hiData = static_cast<unsigned char>((data >> 16) | 0x80);
+    m_loData = static_cast<unsigned short>(data);
+  }
+};
+class DynamicStorage6 {
 public:
-    struct Command
-    {
-        const char* m_commandAndMonitor;
-    };
-
-    struct TimerCommand : public Command
-    {
-        hkUint32 m_time0;
-
-        __forceinline void setTime()
-        {
-            hkUint64 ticks = __rdtsc();
-            m_time0 = hkUint32(ticks);
-        }
-    };
-
-    static __forceinline hkMonitorStream* getInstancePtr() { return hkMonitorStream__m_instance.getData(); }
-    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinusReserve; }
-    __forceinline char* getEnd() { return m_end; }
-    __forceinline void setEnd(char* ptr) { m_end = ptr; }
-
-    __forceinline void addTimer(const char* name)
-    {
-        if (memoryAvailable())
-        {
-            TimerCommand* h = reinterpret_cast<TimerCommand*>(getEnd());
-            h->m_commandAndMonitor = name;
-            h->setTime();
-            setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-
-    char* m_start;
-    char* m_end;
-    char* m_capacity;
-    char* m_capacityMinusReserve;
-    hkBool m_isBufferAllocatedOnTheHeap;
+  hkArray<Codec3Axis6> m_nodes;
+};
+template <class Storage> struct Tree : Storage {
+  hkAabb m_domain;
+  template <class DynamicTree>
+  void convertFromDynamicTree(const DynamicTree &dTree);
 };
 
-class hkTimeBlock
-{
-public:
-    __forceinline hkTimeBlock(hkMonitorStream*& stream) : m_stream(stream) {}
-    __forceinline ~hkTimeBlock() { m_stream->addTimer("Et"); }
-
-    hkMonitorStream*& m_stream;
-};
-
-// Q14: the Prepare block keeps its own copy of the stream pointer (taken by const reference)
-class hkTimeBlockCopy
-{
-public:
-    __forceinline hkTimeBlockCopy(hkMonitorStream* const& stream) : m_stream(stream) {}
-    __forceinline ~hkTimeBlockCopy() { m_stream->addTimer("Et"); }
-
-    hkMonitorStream* m_stream;
-};
-
-template <typename T>
-class hkSignal1
-{
-public:
-    void fire(T value);
-
-    void* m_slots;
-};
-
-class hkcdSimdTree
-{
-public:
-    struct Node
-    {
-        hkVector4 m_lx;
-        hkVector4 m_hx;
-        hkVector4 m_ly;
-        hkVector4 m_hy;
-        hkVector4 m_lz;
-        hkVector4 m_hz;
-        hkUint32 m_data[4];
-    };
-
-    struct BuildContext
-    {
-        hkUint64 m_unk00;
-        hkUint64 m_unk08;
-        hkUint64 m_unk10;
-        hkUint32 m_unk18;
-        hkBool m_fitOnly;
-        hkArray<hkVector4> m_points;
-    };
-
-    void clear();
-    void buildFromAabbs(BuildContext& context, const hkAabb* aabbs);
-
-    hkUint64 m_unk00;
-    hkArray<Node> m_nodes;
-};
-
-namespace hkcdTriangleUtil
-{
-    hkBool32 __cdecl isDegenerate(const hkVector4f& a, const hkVector4f& b, const hkVector4f& c, const hkSimdFloat32& tolerance);
+typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32> DynamicTree;
+template <>
+template <>
+// src: PC_PDB_2019 0x14167bbc0
+void Tree<DynamicStorage6>::convertFromDynamicTree<DynamicTree>(
+    const DynamicTree &dTree) {
+  m_nodes.clear();
+  m_domain.setEmpty();
+  if (!dTree.m_numLeaves)
+    return;
+  DynamicTree tree;
+  dTree.copyTo(tree);
+  const int count = tree.m_numLeaves * 2 - 1;
+  hkArray<hkAabb> bounds(count + 1);
+  bounds[0] = tree.m_nodes[1].m_aabb;
+  m_nodes.setSize(count);
+  m_domain = bounds[0];
+  Codec3Axis6 *nodes = m_nodes.begin();
+  const hkcdDynamicTree::CodecRawUint *next = tree.m_nodes.begin();
+  for (int i = 0; i < count; ++i) {
+    const hkcdDynamicTree::CodecRawUint &node = next[i + 1];
+    hkAabb child = node.m_aabb;
+    const hkAabb &parent = bounds[node.m_parent];
+    int data = node.m_children[1];
+    Codec3Axis6 &out = nodes[i];
+    Codec3Axis::pack(parent, child, out);
+    Codec3Axis::unpack(parent, out, bounds[i + 1]);
+    if (node.m_children[0])
+      nodes[i].setDelta(data - i - 1);
+    else
+      nodes[i].setData(data);
+  }
 }
-
-struct hknpExternMeshShapeBuildContext : public hkcdSimdTree::BuildContext
-{
-    hkcdSimdTree m_tree;
-    hkSignal1<hkUint8> m_treeChangedSignal;
-};
-
-struct hknpExternMeshShapeData : public hkReferencedObject
-{
-    hkUint64 m_unk10;
-    hkUint64 m_unk18;
-    hkUint64 m_unk20;
-    hkUint64 m_unk28;
-    hkUint64 m_unk30;
-    hkUint64 m_unk38;
-    hkcdSimdTree m_simdTree;
-    hknpExternMeshShapeBuildContext* m_buildContext;
-};
-
-class hknpExternMeshShapeGeometry : public hkReferencedObject
-{
-public:
-    virtual int getNumTriangles() const = 0;
-    virtual void getTriangleVertices(int index, hkVector4* verticesOut) const = 0;
-};
-
-class hknpShape : public hkReferencedObject
-{
-public:
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    hkReal m_convexRadius;
-    hkUint64 m_userData;
-    const void* m_properties;
-};
-
-class hknpCompositeShape : public hknpShape
-{
-public:
-    hkUint64 m_unk28;
-    hkUint64 m_unk30;
-    hkUint64 m_unk38;
-    hkUint64 m_unk40;
-    hkUint64 m_unk48;
-    hkUint64 m_unk50;
-    hkUint64 m_unk58;
-};
-
-class hknpExternMeshShape : public hknpCompositeShape
-{
-public:
-    enum RebuildFlagsEnum
-    {
-        REBUILD_TREE_INCREMENTAL = 1,
-        REBUILD_KEEP_POINTS = 2,
-    };
-
-    hkResult rebuild(hkFlags<RebuildFlagsEnum, hkUint32> flags, hkReal degenerateTriangleTolerance);
-
-    const hknpExternMeshShapeGeometry* m_geometry;
-    const hknpExternMeshShapeData* m_boundingVolumeData;
-};
-
-// src: PC_PDB_2019 0x14165d860
-hkResult hknpExternMeshShape::rebuild(hkFlags<RebuildFlagsEnum, hkUint32> flags, hkReal degenerateTriangleTolerance)
-{
-    // Q14: restrict-qualified timer stream pointers, as the library's timer macro declares them
-    hkMonitorStream* __restrict _timerStreamPtr76 = hkMonitorStream::getInstancePtr();
-    _timerStreamPtr76->addTimer("TthknpExternMeshShape::rebuild");
-    hkTimeBlock timer76(_timerStreamPtr76);
-
-    hknpExternMeshShapeData* data = const_cast<hknpExternMeshShapeData*>(m_boundingVolumeData);
-    hknpExternMeshShapeBuildContext& buildContext = *data->m_buildContext;
-    buildContext.m_fitOnly = flags.anyIsSet(REBUILD_KEEP_POINTS) != 0;
-
-    const int numTriangles = m_geometry->getNumTriangles();
-    const int shapeKeyMask = (1 << m_numShapeKeyBits) - 1;
-    const int maxTriangleIndex = numTriangles - 1;
-    if (!(maxTriangleIndex <= shapeKeyMask))
-    {
-        char assertBuf[512];
-        hkErrStream ostr(assertBuf, sizeof(assertBuf));
-        ostr << string_1408;
-        if (hkError::messageError(0xcccbf76d, assertBuf, string_1409, 94))
-        {
-            __debugbreak();
-        }
-    }
-
-    if (numTriangles != buildContext.m_points.getSize())
-    {
-        buildContext.m_points.setSize(numTriangles);
-        for (int i = 0; i < numTriangles; i++)
-        {
-            buildContext.m_points[i].setInt24W(i);
-        }
-        buildContext.m_fitOnly = false;
-    }
-
-    hkArray<hkAabb, hkContainerTempAllocator> tempAabbs(numTriangles);
-
-    {
-        hkMonitorStream* __restrict _timerStreamPtr110 = hkMonitorStream::getInstancePtr();
-        _timerStreamPtr110->addTimer("TtGather AABBs");
-        hkTimeBlock timer110(_timerStreamPtr110);
-
-        const bool checkAndInvalidateDegeneratedTriangles = degenerateTriangleTolerance > 0.0f;
-        const hkSimdReal tolerance = hkSimdReal::fromFloat(degenerateTriangleTolerance);
-        const hkSimdReal invalidTriangleMargin = hkSimdReal::getConstant<HK_QUADREAL_EPS>() * hkSimdReal::getConstant<HK_QUADREAL_2>();
-
-        for (int triangleIndex = 0; triangleIndex < numTriangles; triangleIndex++)
-        {
-            hkVector4 vertices[3];
-            m_geometry->getTriangleVertices(triangleIndex, vertices);
-
-            // Q14: restrict-qualified AABB pointer: the max corner is stored before the min corner
-            hkAabb* __restrict aabb = &tempAabbs[triangleIndex];
-            aabb->setFromTriangle(vertices[0], vertices[1], vertices[2]);
-
-            if (vertices[0].equal(vertices[1]).allAreSet<hkVector4ComparisonMask::MASK_XYZ>() ||
-                (checkAndInvalidateDegeneratedTriangles &&
-                 hkcdTriangleUtil::isDegenerate(vertices[0], vertices[1], vertices[2], tolerance)))
-            {
-                hkVector4 centroid;
-                centroid.setInterpolate(aabb->m_min, aabb->m_max, hkSimdReal::getConstant<HK_QUADREAL_INV_2>());
-                aabb->m_min.setAdd(centroid, invalidTriangleMargin);
-                aabb->m_max.setSub(centroid, invalidTriangleMargin);
-            }
-        }
-    }
-
-    if (!buildContext.m_fitOnly)
-    {
-        hkMonitorStream* __restrict _timerStreamPtr132 = hkMonitorStream::getInstancePtr();
-        // Q14: the command pointer is read before the space check in this block
-        hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(_timerStreamPtr132->getEnd());
-        if (_timerStreamPtr132->memoryAvailable())
-        {
-            h->m_commandAndMonitor = "TtPrepare";
-            h->setTime();
-            _timerStreamPtr132->setEnd(reinterpret_cast<char*>(h + 1));
-        }
-        hkTimeBlockCopy timer132(_timerStreamPtr132);
-
-        // Q14: restrict-qualified point pointer lets the half constant and the stream limit stay in registers
-        hkVector4* __restrict points = buildContext.m_points.begin();
-        for (int i = 0; i < numTriangles; i++)
-        {
-            hkVector4 centroid;
-            tempAabbs[points[i].getInt24W()].getCenter(centroid);
-            points[i].setXYZ(centroid);
-        }
-    }
-
-    {
-        hkMonitorStream* __restrict _timerStreamPtr144 = hkMonitorStream::getInstancePtr();
-        _timerStreamPtr144->addTimer("TtRebuild");
-        hkTimeBlock timer144(_timerStreamPtr144);
-
-        if (flags.anyIsSet(REBUILD_TREE_INCREMENTAL))
-        {
-            if (buildContext.m_fitOnly)
-            {
-                buildContext.m_tree.m_nodes.clear();
-                buildContext.m_tree.m_nodes.append(data->m_simdTree.m_nodes);
-            }
-            buildContext.m_tree.buildFromAabbs(buildContext, tempAabbs.begin());
-        }
-        else
-        {
-            buildContext.m_tree.clear();
-            data->m_simdTree.buildFromAabbs(buildContext, tempAabbs.begin());
-            buildContext.m_treeChangedSignal.fire(3);
-        }
-    }
-
-    return HK_SUCCESS;
-}
-}   // namespace ns_hknpExternMeshShape_rebuild
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+} // namespace hkcdStaticTree
+}   // namespace ns_hkcdStaticTree_Tree_convertFromDynamicTree_DynamicStorage32
+#pragma pop_macro("g_vectorfConstants")

@@ -4,16 +4,16 @@
 #include <string.h>
 
 // @f4 0x14012e4a0
-namespace ns_TESFile_OpenTES_char_char_NiFile_OpenMode_bool {
-extern __declspec(thread) unsigned etMemContextS_2;
-extern char const string_47[];
+namespace ns_TESFile_OpenTES_char {
+extern __declspec(thread) unsigned etMemContextS;
+extern char const str_empty_13[];
 extern bool bEnableFileStreamerForESM_uValue_str;
 extern unsigned iESMFileStreamerPriority_uValue_str;
 
 struct MemoryContext {
   unsigned previous;
-  MemoryContext(unsigned id) : previous(etMemContextS_2) { etMemContextS_2 = id; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 template <unsigned N> class BSStaticStringT {
   char storage[N];
@@ -140,7 +140,7 @@ bool TESFile::OpenTES(char const *apPath, char const *apFilename,
     FilePathUtilities_Join(apPath, apFilename, &szFilename);
     FilePathUtilities_NormPath(szFilename.c_str(), &szFilename, false);
     char const *path = szFilename.c_str();
-    if (*path != '/' && !BSstristr_BGSModelMaterialSwap(path, string_47)) {
+    if (*path != '/' && !BSstristr_BGSModelMaterialSwap(path, str_empty_13)) {
       BSResource::Location *ploc = 0;
       BSResource::Info info;
       int error = BSResource_GetInfoAndLocation(szFilename.c_str(), &info, &ploc, 0);
@@ -197,4 +197,4 @@ bool TESFile::OpenTES(char const *apPath, char const *apFilename,
   }
   return result;
 }
-}   // namespace ns_TESFile_OpenTES_char_char_NiFile_OpenMode_bool
+}   // namespace ns_TESFile_OpenTES_char

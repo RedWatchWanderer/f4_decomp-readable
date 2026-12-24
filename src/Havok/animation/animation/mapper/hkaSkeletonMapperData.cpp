@@ -7,7 +7,7 @@
 #include <cstdint>
 
 // @f4 0x141988850
-namespace ns_hkaSkeletonMapperData_ctor_void {
+namespace ns_hkaSkeletonMapperData_ctor {
 // src: PC_PDB_2019 0x141988850
 extern const __m128 g_vectorfConstants_32_m128_f32_0, g_vectorfConstants_3_m128_f32_0;
 template<class T> struct hkRefPtr { T* ptr; hkRefPtr() : ptr(0) {} };
@@ -36,7 +36,7 @@ public:
 hkaSkeletonMapperData::hkaSkeletonMapperData() : keepUnmappedLocal(true) {
     extractedMotionMapping.setIdentity();
 }
-}   // namespace ns_hkaSkeletonMapperData_ctor_void
+}   // namespace ns_hkaSkeletonMapperData_ctor
 
 // @f4 0x1419888f0
 namespace ns_hkaSkeletonMapperData_ctor_hkFinishLoadedObjectFlag {
@@ -90,7 +90,7 @@ void hkArray_hkaSkeletonMapperData_ChainMapping_hkContainerHeapAllocator_dtor(Bu
 }   // namespace ns_hkArray_hkaSkeletonMapperData_ChainMapping_hkContainerHeapAllocator_dtor
 
 // @f4 0x141988cb0
-namespace ns_hkArray_dtor_hkaSkeletonMapperData {
+namespace ns_hkArray_dtor_PartitionMappingRange {
 // src: PC_PDB_2019 0x140060630 (twin 0x141988cb0)
 
 struct hkMemoryAllocator {
@@ -125,10 +125,10 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_dtor_hkaSkeletonMapperData
+}   // namespace ns_hkArray_dtor_PartitionMappingRange
 
 // @f4 0x141988d10
-namespace ns_hkArray_dtor_hkaSkeletonMapperData_2 {
+namespace ns_hkArray_dtor_SimpleMapping {
 // src: PC_PDB_2019 0x140060630 (twin 0x141988d10)
 
 struct hkMemoryAllocator {
@@ -163,7 +163,7 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_dtor_hkaSkeletonMapperData_2
+}   // namespace ns_hkArray_dtor_SimpleMapping
 
 // @f4 0x141988da0
 namespace ns_hkArrayBase_hkaSkeletonMapperData_ChainMapping_clearAndDeallocate {
@@ -334,7 +334,7 @@ template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_clearAndDeallocate
 
 // @f4 0x141988ef0
-namespace ns_hkArray_clearAndDeallocate_hkaSkeletonMapperData {
+namespace ns_hkArray_clearAndDeallocate_ChainMapping {
 // addr: 0x1400603a0
 // src: reasoned name
 
@@ -369,10 +369,10 @@ void hkArray_clearAndDeallocate_hkaSkeletonMapperData(Buffer* buffer)
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hkaSkeletonMapperData
+}   // namespace ns_hkArray_clearAndDeallocate_ChainMapping
 
 // @f4 0x141988f50
-namespace ns_hkArray_clearAndDeallocate_hkaSkeletonMapperData_2 {
+namespace ns_hkArray_clearAndDeallocate_PartitionMappingRange {
 // src: PC_PDB_2019 0x140060630 (twin 0x141988f50)
 
 struct hkMemoryAllocator {
@@ -407,10 +407,10 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hkaSkeletonMapperData_2
+}   // namespace ns_hkArray_clearAndDeallocate_PartitionMappingRange
 
 // @f4 0x141988fb0
-namespace ns_hkArray_clearAndDeallocate_hkaSkeletonMapperData_3 {
+namespace ns_hkArray_clearAndDeallocate_SimpleMapping {
 // src: PC_PDB_2019 0x140060630 (twin 0x141988fb0)
 
 struct hkMemoryAllocator {
@@ -445,4 +445,4 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hkaSkeletonMapperData_3
+}   // namespace ns_hkArray_clearAndDeallocate_SimpleMapping

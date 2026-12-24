@@ -125,7 +125,7 @@ public:
 extern "C" PlayerCharacter* pPlayer_2;
 extern "C" TESGlobal* HardcoreAllowFastTravelGlobal_DO_pForm;
 extern "C" BGSListForm* HardcoreAllowFastTravelList_DO_pForm;
-extern "C" const PipboyDataManager* BSTSingletonSDMBase_pinstanceS_40;
+extern "C" const PipboyDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 
 namespace nsPipboyMenu {
 
@@ -141,7 +141,7 @@ bool CheckHardcoreFastTravel(unsigned int locationIndex)
             allowedLocation = 0.0f == restriction->value;
         if (!allowedLocation && travelLocations) {
             NiPointer<TESObjectREFR> location;
-            location = BSTSingletonSDMBase_pinstanceS_40->mapData.GetTravelLocationRefr(locationIndex).get();
+            location = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->mapData.GetTravelLocationRefr(locationIndex).get();
             allowedLocation = travelLocations->GetItemIndex(location.get()) >= 0;
         }
         if (!pPlayer_2->IsOnMount() && !allowedLocation)

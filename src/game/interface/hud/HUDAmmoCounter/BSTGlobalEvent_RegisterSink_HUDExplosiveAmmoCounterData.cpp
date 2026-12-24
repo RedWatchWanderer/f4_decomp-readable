@@ -89,16 +89,16 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 BSTGlobalEvent::EventSource<HUDExplosiveAmmoCounterData >* BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ctor(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<HUDExplosiveAmmoCounterData >* BSTSingletonSDMBase_pinstanceS_134;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_35[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<HUDExplosiveAmmoCounterData >* BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_HUDExplosiveAmmoCounterData[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<HUDExplosiveAmmoCounterData >(BSTEventSink<HUDExplosiveAmmoCounterData >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_134) {
-        BSTSingletonSDMBase_pinstanceS_134 = BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_35, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData) {
+        BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData = BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_HUDExplosiveAmmoCounterData, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_134->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData->RegisterSink(sink);
 }

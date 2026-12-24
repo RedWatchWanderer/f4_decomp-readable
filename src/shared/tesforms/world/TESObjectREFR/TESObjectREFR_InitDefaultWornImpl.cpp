@@ -583,7 +583,7 @@ struct ScratchItemScoring
     InventoryScoringFunctor* pFunctor;
 };
 
-void* TESForm_GetFormComponent_TESForm_2(TESForm* apForm, unsigned int auiType);           // the form's container component
+void* TESForm_GetFormComponent_2(TESForm* apForm, unsigned int auiType);           // the form's container component
 void TESContainer_ForEachContainerObject_lambda_9b7a32b3(void* apContainer, ScratchItemScoring& arScoring);  // scores the container's entries
 
 // GetBestWeapon (0x1403ff8a0, its own unit matched elsewhere), carried here in reduced form: the game compiled it in this
@@ -612,7 +612,7 @@ BGSObjectInstanceT<TESObjectWEAP> TESObjectREFR::GetBestWeapon(COMBAT_WEAPON_TYP
                 break;
         }
     }
-    else if (void* pContainer = TESForm_GetFormComponent_TESForm_2(data.pObjectReference, 'CCNT'))
+    else if (void* pContainer = TESForm_GetFormComponent_2(data.pObjectReference, 'CCNT'))
     {
         ScratchItemScoring kScoring = { &BGSInventoryItem::GetScratchItem(), &kFunctor };
         TESContainer_ForEachContainerObject_lambda_9b7a32b3(pContainer, kScoring);

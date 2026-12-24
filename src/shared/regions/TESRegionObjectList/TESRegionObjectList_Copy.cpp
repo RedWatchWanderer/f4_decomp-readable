@@ -4,22 +4,22 @@
 // src: public symbol name, PC_PDB_2019 0x140295fc0
 
 // TESRegionObject
-class TESRegionObject_140295fc0
+class LocalTESRegionObject
 {
 public:
-    virtual ~TESRegionObject_140295fc0();
+    virtual ~LocalTESRegionObject();
 
     // Copy
-    TESRegionObject_140295fc0* TESRegionObject_Copy(bool abCopyChildren, TESRegionObject_140295fc0* apParent) const;
+    LocalTESRegionObject* TESRegionObject_Copy(bool abCopyChildren, LocalTESRegionObject* apParent) const;
 };
 
 // BSSimpleList<TESRegionObject*>
-struct BSSimpleList_140295fc0
+struct LocalBSSimpleList
 {
-    TESRegionObject_140295fc0* m_item;
-    BSSimpleList_140295fc0* m_pkNext;
+    LocalTESRegionObject* m_item;
+    LocalBSSimpleList* m_pkNext;
 
-    BSSimpleList_140295fc0()
+    LocalBSSimpleList()
     {
         m_item = 0;
         m_pkNext = 0;
@@ -42,7 +42,7 @@ inline void* operator new(size_t size)
 }
 
 // TESRegionObjectList
-class TESRegionObjectList : public BSSimpleList_140295fc0
+class TESRegionObjectList : public LocalBSSimpleList
 {
 public:
     TESRegionObjectList(bool abOwns)
@@ -56,7 +56,7 @@ public:
     // Copy
     TESRegionObjectList* Copy(TESRegionObjectList* apCopyInto);
     // Add
-    bool Add(TESRegionObject_140295fc0* apObject);
+    bool Add(LocalTESRegionObject* apObject);
 
     bool bOwnsTESRegionObjectMemory;  // 0x18
     unsigned int iCount;              // 0x1C
@@ -64,16 +64,16 @@ public:
 
 TESRegionObjectList* TESRegionObjectList::Copy(TESRegionObjectList* apCopyInto)
 {
-    BSSimpleList_140295fc0* pNode = this ? static_cast<BSSimpleList_140295fc0*>(this) : 0;
+    LocalBSSimpleList* pNode = this ? static_cast<LocalBSSimpleList*>(this) : 0;
     TESRegionObjectList* pList = apCopyInto;
     if (!pList)
         pList = new TESRegionObjectList(bOwnsTESRegionObjectMemory);
     for (; pNode && pNode->m_item; pNode = pNode->m_pkNext)
     {
-        TESRegionObject_140295fc0* pObject = pNode->m_item;
+        LocalTESRegionObject* pObject = pNode->m_item;
         if (pList->bOwnsTESRegionObjectMemory)
         {
-            TESRegionObject_140295fc0* pCopy = pObject->TESRegionObject_Copy(true, 0);
+            LocalTESRegionObject* pCopy = pObject->TESRegionObject_Copy(true, 0);
             if (!pList->Add(pCopy) && pCopy)
                 delete pCopy;
         }

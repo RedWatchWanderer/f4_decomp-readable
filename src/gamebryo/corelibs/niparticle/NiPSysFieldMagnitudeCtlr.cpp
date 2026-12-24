@@ -10,11 +10,11 @@ namespace ns_NiPSysFieldMagnitudeCtlr_CreateClone {
 // NiPSysFieldMagnitudeCtlr::CreateClone (vtable slot 26): makes a new controller on the game
 // heap (memory context 0x3E) and copies the float-controller members into it.
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-void NiPSysModifierFloatCtlr_ctor_void(void* self);
+void NiPSysModifierFloatCtlr_ctor(void* self);
 void NiPSysModifierFloatCtlr_CopyMembers(void* self, void* clone, void* cloning);
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -26,8 +26,8 @@ struct NiCloningProcess;
 
 struct ContextSave_NiPSysFieldMagnitudeCtlr_CreateClone
 {
-	explicit ContextSave_NiPSysFieldMagnitudeCtlr_CreateClone(uint32_t a_context) : old(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = old; }
+	explicit ContextSave_NiPSysFieldMagnitudeCtlr_CreateClone(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = old; }
 	uint32_t old;
 };
 
@@ -45,7 +45,7 @@ NiObject* NiPSysFieldMagnitudeCtlr_CreateClone(NiPSysFieldMagnitudeCtlr* self, N
 	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysFieldMagnitudeCtlr), 0, false);
 	NiPSysFieldMagnitudeCtlr* clone;
 	if (memory) {
-		NiPSysModifierFloatCtlr_ctor_void(memory);
+		NiPSysModifierFloatCtlr_ctor(memory);
 		clone = (NiPSysFieldMagnitudeCtlr*)memory;
 		clone->vtbl = &NiPSysFieldMagnitudeCtlr_vftable;
 	} else
@@ -134,18 +134,18 @@ CombatInventoryItem* CombatInventoryItem::NiPSysFieldMagnitudeCtlr_ctor_char()
 }   // namespace ns_NiPSysFieldMagnitudeCtlr_ctor_char
 
 // @f4 0x141c72200
-namespace ns_NiPSysFieldMagnitudeCtlr_ctor_void {
+namespace ns_NiPSysFieldMagnitudeCtlr_ctor {
 struct DispatchObject { const void* dispatch; };
 extern const char NiPSysFieldMagnitudeCtlr_vftable[];
-void NiPSysModifierFloatCtlr_ctor_void(DispatchObject* self);
+void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 
-DispatchObject* NiPSysFieldMagnitudeCtlr_ctor_void(DispatchObject* self)
+DispatchObject* NiPSysFieldMagnitudeCtlr_ctor(DispatchObject* self)
 {
-    NiPSysModifierFloatCtlr_ctor_void(self);
+    NiPSysModifierFloatCtlr_ctor(self);
     self->dispatch = NiPSysFieldMagnitudeCtlr_vftable;
     return self;
 }
-}   // namespace ns_NiPSysFieldMagnitudeCtlr_ctor_void
+}   // namespace ns_NiPSysFieldMagnitudeCtlr_ctor
 
 // @f4 0x141c72230
 namespace ns_NiPSysFieldMagnitudeCtlr_InterpTargetIsCorrectType {

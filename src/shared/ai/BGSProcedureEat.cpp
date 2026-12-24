@@ -8,27 +8,27 @@
 #include "NiPointer.h"
 
 // @f4 0x1406cbb70
-namespace ns_lambda_3917b636_operator_call_BGSProcedureEat {
+namespace ns_BGSProcedureEat_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_BGSProcedureEat(uint32_t* key, uint64_t* value) {
+bool BGSProcedureEat_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSProcedureEat
+}   // namespace ns_BGSProcedureEat_lambda_3917b636_operator_call
 
 // @f4 0x1406cbbc0
-namespace ns_lambda_4b841932_operator_call_BGSProcedureEat {
+namespace ns_BGSProcedureEat_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -48,21 +48,21 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_BGSProcedureEat(void* unused, Record** recordSlot) {
+bool BGSProcedureEat_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSProcedureEat
+}   // namespace ns_BGSProcedureEat_lambda_4b841932_operator_call
 
 // @f4 0x1406cbc10
 namespace ns_BGSProcedureEat_GetNumParamsExpected {
@@ -100,23 +100,23 @@ struct BSTDerivedCreator {}; // src: RTTI
 struct ProcedureFactoryTable; // src: reasoned
 
 extern "C" BSFixedString* BSFixedString_ctor_char( BSFixedString* outStr, const char* text );
-extern "C" void           BSFixedString_operator_assign_BSFixedString_2( BSFixedString* dst, const BSFixedString* src );
+extern "C" void           BSFixedString_operator_assign_2( BSFixedString* dst, const BSFixedString* src );
 extern "C" void           BSFixedString_dtor( BSFixedString* str );
-extern "C" void           BSCRC32_GenerateCRC_u_int_u_int64_u_int( uint32_t* outHash, uint64_t key, uint32_t seed );
-extern "C" bool           BSTScatterTableKernel_SetAt_BGSProcedureHeadtrack(
+extern "C" void           BSCRC32_GenerateCRC_uint64( uint32_t* outHash, uint64_t key, uint32_t seed );
+extern "C" bool           BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(
     ProcedureFactoryTable* table,
     void*                  entries,
     uint32_t               hash,
     const BSFixedString*   key,
     void* const*           value,
     bool*                  existingOut );
-extern "C" void BSTScatterTableBase_Rehash_BGSProcedureHeadtrack( ProcedureFactoryTable* table );
+extern "C" void BSTScatterTableBase_Rehash_IProcedure( ProcedureFactoryTable* table );
 extern "C" int  atexit_atonexit( void ( *func )() );
 
 inline void BSFixedString::Assign( const char* text )
 {
     BSFixedString temp;
-    BSFixedString_operator_assign_BSFixedString_2( this, BSFixedString_ctor_char( &temp, text ) );
+    BSFixedString_operator_assign_2( this, BSFixedString_ctor_char( &temp, text ) );
     BSFixedString_dtor( &temp );
 }
 
@@ -137,10 +137,10 @@ public:
 typedef BSTCreateFactoryManager<BSFixedString, IProcedure, 256> ProcedureFactoryManager;
 typedef BSTDerivedCreator<BGSProcedureEat, IProcedure>          ProcedureEatCreator;
 
-extern "C" ProcedureFactoryManager* BSTSingletonImplicit_QInstance_BGSProcedureHeadtrack();
+extern "C" ProcedureFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 
-extern "C" const char    string_473[];
-extern "C" BSFixedString BGSProcedureTyped_ProcedureTypeName_12;
+extern "C" const char    str_Eat[];
+extern "C" BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes;
 extern "C" uint64_t      autoRegBGSProcedureEat;
 extern "C" uint32_t      S14_BGSProcedureEat;
 extern "C" void          atexit_BGSProcedureEat_InitSDM_autoRegBGSProcedureEat();
@@ -163,21 +163,21 @@ public:
 
 void RegisterProcedureEatFactory() // src: RTTI
 {
-    BGSProcedureTyped_ProcedureTypeName_12.Assign( string_473 );
+    BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes.Assign( str_Eat );
 
     if ( ( S14_BGSProcedureEat & 1 ) == 0 )
     {
         S14_BGSProcedureEat |= 1;
         void* self = new ( &autoRegBGSProcedureEat )
             AutoRegisterFactory<ProcedureEatCreator, ProcedureFactoryManager>();
-        ProcedureFactoryTable* table = &BSTSingletonImplicit_QInstance_BGSProcedureHeadtrack()->table;
+        ProcedureFactoryTable* table = &BSTSingletonImplicit_QInstance_IProcedure()->table;
         uint32_t               crc;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int( &crc, BGSProcedureTyped_ProcedureTypeName_12.data, 0 );
+        BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes.data, 0 );
         uint32_t hash = crc;
         bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_12, &self, &existing ) )
+        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes, &self, &existing ) )
         {
-            BSTScatterTableBase_Rehash_BGSProcedureHeadtrack( table );
+            BSTScatterTableBase_Rehash_IProcedure( table );
         }
         new ( &autoRegBGSProcedureEat ) AutoRegisterCreator<BGSProcedureEat, ProcedureFactoryManager>();
         atexit_atonexit( &atexit_BGSProcedureEat_InitSDM_autoRegBGSProcedureEat );
@@ -281,7 +281,7 @@ void BGSProcedureEatExecState_Process(void *object, void *input) {
 
 // @f4 0x1406cc010
 namespace ns_BGSProcedureEatExecState_SaveGame {
-extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(void* self, void* data, uint32_t a);
+extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(void* self, void* data, uint32_t a);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
 struct Cls {
@@ -301,7 +301,7 @@ struct Buf {
 
 extern "C" void BGSProcedureEatExecState_SaveGame(Cls* self, Buf* buf)
 {
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(buf, self->unk08, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buf, self->unk08, 0);
 
     uint32_t edi = buf->unk14 + 4;
     uint32_t ebp = self->unk10;
@@ -384,33 +384,33 @@ void BGSProcedureEatExecState::InitLoadGame()
 }   // namespace ns_BGSProcedureEatExecState_InitLoadGame
 
 // @f4 0x1406cc4e0
-namespace ns_lambda_a9777aed_operator_call {
+namespace ns_BGSProcedureEat_lambda_a9777aed_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_a9777aed_operator_call(Target** slot)
+int BGSProcedureEat_lambda_a9777aed_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_a9777aed_operator_call
+}   // namespace ns_BGSProcedureEat_lambda_a9777aed_operator_call
 
 // @f4 0x1406cc510
-namespace ns_lambda_1472332c_operator_call {
+namespace ns_BGSProcedureEat_lambda_1472332c_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_1472332c_operator_call(Target** slot)
+int BGSProcedureEat_lambda_1472332c_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_1472332c_operator_call
+}   // namespace ns_BGSProcedureEat_lambda_1472332c_operator_call
 
 // @f4 0x1406cc530
-namespace ns_lambda_ab951320_operator_call {
+namespace ns_BGSProcedureEat_lambda_ab951320_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -423,17 +423,17 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int lambda_ab951320_operator_call(void* self, Closable21e* target)
+int BGSProcedureEat_lambda_ab951320_operator_call(void* self, Closable21e* target)
 {
     if (target != NULL) {
         target->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_ab951320_operator_call
+}   // namespace ns_BGSProcedureEat_lambda_ab951320_operator_call
 
 // @f4 0x1406cc560
-namespace ns_lambda_ab951320_helper_func_cdecl {
+namespace ns_BGSProcedureEat_lambda_ab951320_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -446,17 +446,17 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_ab951320_helper_func_cdecl(Closable221* self)
+int BGSProcedureEat_lambda_ab951320_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_ab951320_helper_func_cdecl
+}   // namespace ns_BGSProcedureEat_lambda_ab951320_helper_func_cdecl
 
 // @f4 0x1406cc5b0
-namespace ns_lambda_1f523da6_operator_call {
+namespace ns_BGSProcedureEat_lambda_1f523da6_operator_call {
 struct Inner {
     void* unk00;
     uint64_t key;
@@ -469,14 +469,14 @@ struct Outer {
 
 uint8_t TESPackage_FormMatchesPackageObjectType(uint64_t value, int kind);
 
-bool lambda_1f523da6_operator_call(Outer* obj, uint64_t* other)
+bool BGSProcedureEat_lambda_1f523da6_operator_call(Outer* obj, uint64_t* other)
 {
     Inner* inner = obj->inner;
     if (inner->key && *other == inner->key || !inner->key && TESPackage_FormMatchesPackageObjectType(*other, *(int*)((uint8_t*)inner + 0x10)))
         *obj->flag = 1;
     return *obj->flag == 0;
 }
-}   // namespace ns_lambda_1f523da6_operator_call
+}   // namespace ns_BGSProcedureEat_lambda_1f523da6_operator_call
 
 // @f4 0x1406cc600
 namespace ns_UnitTestBGSProcedureEat {
@@ -484,7 +484,7 @@ struct BSFixedString {
     const char* data;
 };
 
-struct _Obj_1406cc600 {
+struct Obj {
     void** vtbl;
     void Destroy() {
         typedef void (__fastcall *Fn)(void*, int);
@@ -492,38 +492,38 @@ struct _Obj_1406cc600 {
     }
 };
 
-struct _Val_1406cc600 {
+struct Val {
     void** vtbl;
-    _Obj_1406cc600* GetObj() {
-        typedef _Obj_1406cc600* (__fastcall *Fn)(void*);
+    Obj* GetObj() {
+        typedef Obj* (__fastcall *Fn)(void*);
         return ((Fn)vtbl[1])(this);
     }
 };
 
-struct _Entry_1406cc600 {
+struct Entry {
     const char* key;
-    _Val_1406cc600* val;
-    _Entry_1406cc600* next;
+    Val* val;
+    Entry* next;
 };
 
 extern "C" {
-    extern BSFixedString BGSProcedureTyped_ProcedureTypeName_12;
-    void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, const char* key, uint32_t seed);
+    extern BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes;
+    void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const char* key, uint32_t seed);
 }
 
-struct _Table_1406cc600 {
+struct Table {
     uint8_t unk00[0x0c];
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t sentinelIdx;
-    _Entry_1406cc600* sentinel;
+    Entry* sentinel;
     uint8_t unk20[0x1820 - 0x20];
-    _Entry_1406cc600* entries;
+    Entry* entries;
 
-    _Entry_1406cc600* Find(uint32_t h, const BSFixedString& key) {
-        _Entry_1406cc600* res = 0;
+    Entry* Find(uint32_t h, const BSFixedString& key) {
+        Entry* res = 0;
         if (entries) {
-            _Entry_1406cc600* cur = &entries[h & (capacity - 1)];
+            Entry* cur = &entries[h & (capacity - 1)];
             if (cur && cur->next) {
                 do {
                     if (cur->key == key.data) {
@@ -538,18 +538,18 @@ struct _Table_1406cc600 {
     }
 };
 
-extern "C" _Table_1406cc600* BSTSingletonImplicit_QInstance_BGSProcedureHeadtrack();
+extern "C" Table* BSTSingletonImplicit_QInstance_IProcedure();
 
 // Looks up a named entry in the scatter table and destroys its bound object.
 // src: reasoned name
 void DestroyNamedEntry() {
-    _Table_1406cc600* tbl = BSTSingletonImplicit_QInstance_BGSProcedureHeadtrack();
-    const BSFixedString& k = BGSProcedureTyped_ProcedureTypeName_12;
+    Table* tbl = BSTSingletonImplicit_QInstance_IProcedure();
+    const BSFixedString& k = BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes;
     uint32_t h;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&h, k.data, 0);
-    _Entry_1406cc600* found = tbl->Find(h, k);
+    BSCRC32_GenerateCRC_uint64(&h, k.data, 0);
+    Entry* found = tbl->Find(h, k);
     if (found && found->val) {
-        _Obj_1406cc600* obj = found->val->GetObj();
+        Obj* obj = found->val->GetObj();
         if (obj) {
             obj->Destroy();
         }
@@ -558,94 +558,94 @@ void DestroyNamedEntry() {
 }   // namespace ns_UnitTestBGSProcedureEat
 
 // @f4 0x1406cc6c0
-namespace ns_lambda_7a471d4e_operator_call {
+namespace ns_BGSProcedureEat_lambda_7a471d4e_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_7a471d4e_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSProcedureEat_lambda_7a471d4e_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_7a471d4e_operator_call
+}   // namespace ns_BGSProcedureEat_lambda_7a471d4e_operator_call
 
 // @f4 0x1406cc740
-namespace ns_lambda_fc9b0d25_operator_call {
+namespace ns_BGSProcedureEat_lambda_fc9b0d25_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_fc9b0d25_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSProcedureEat_lambda_fc9b0d25_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_fc9b0d25_operator_call
+}   // namespace ns_BGSProcedureEat_lambda_fc9b0d25_operator_call
 
 // @f4 0x1406cc7c0
-namespace ns_lambda_7cc675f7_operator_call {
+namespace ns_BGSProcedureEat_lambda_7cc675f7_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_7cc675f7_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSProcedureEat_lambda_7cc675f7_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_7cc675f7_operator_call
+}   // namespace ns_BGSProcedureEat_lambda_7cc675f7_operator_call
 
 // @f4 0x1406cc870
-namespace ns_lambda_850d2132_operator_call {
+namespace ns_BGSProcedureEat_lambda_850d2132_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_850d2132_operator_call(void*, void** handle)
+bool BGSProcedureEat_lambda_850d2132_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_850d2132_operator_call
+}   // namespace ns_BGSProcedureEat_lambda_850d2132_operator_call
 
 // @f4 0x1406cc890
-namespace ns_lambda_850d2132_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSProcedureEat_lambda_850d2132_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_850d2132_helper_func_cdecl(void* const& item)
+bool BGSProcedureEat_lambda_850d2132_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_850d2132_helper_func_cdecl
+}   // namespace ns_BGSProcedureEat_lambda_850d2132_helper_func_cdecl
 
 // @f4 0x1406cc8e0
-namespace ns_lambda_a4078916_operator_call {
+namespace ns_BGSProcedureEat_lambda_a4078916_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -665,24 +665,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_a4078916_operator_call(void* unused, Record** recordSlot) {
+bool BGSProcedureEat_lambda_a4078916_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_a4078916_operator_call
+}   // namespace ns_BGSProcedureEat_lambda_a4078916_operator_call
 
 // @f4 0x1406cc930
-namespace ns_lambda_a4078916_helper_func_cdecl {
+namespace ns_BGSProcedureEat_lambda_a4078916_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -690,26 +690,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a4078916_helper_func_cdecl(ManagedObject* const& object)
+bool BGSProcedureEat_lambda_a4078916_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_a4078916_helper_func_cdecl
+}   // namespace ns_BGSProcedureEat_lambda_a4078916_helper_func_cdecl
 
 // @f4 0x1406cc990
-namespace ns_lambda_150bdeea_operator_call {
+namespace ns_BGSProcedureEat_lambda_150bdeea_operator_call {
 // A record whose top flag bits give its kind.
 struct Record {
     uint32_t unk00;
@@ -760,26 +760,26 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
 // Passes a record of kind 0x10000000 or 0x20000000 to the dispatcher's sink; always reports success.
-bool lambda_150bdeea_operator_call(void* unused, Record** recordSlot)
+bool BGSProcedureEat_lambda_150bdeea_operator_call(void* unused, Record** recordSlot)
 {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_150bdeea_operator_call
+}   // namespace ns_BGSProcedureEat_lambda_150bdeea_operator_call
 
 // @f4 0x1406cc9e0
-namespace ns_lambda_150bdeea_helper_func_cdecl {
+namespace ns_BGSProcedureEat_lambda_150bdeea_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -787,26 +787,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_150bdeea_helper_func_cdecl(ManagedObject* const& object)
+bool BGSProcedureEat_lambda_150bdeea_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_150bdeea_helper_func_cdecl
+}   // namespace ns_BGSProcedureEat_lambda_150bdeea_helper_func_cdecl
 
 // @f4 0x1406cca60
-namespace ns_lambda_cedc862b_operator_call {
+namespace ns_BGSProcedureEat_lambda_cedc862b_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -824,28 +824,28 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_cedc862b_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSProcedureEat_lambda_cedc862b_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_cedc862b_operator_call
+}   // namespace ns_BGSProcedureEat_lambda_cedc862b_operator_call
 
 // @f4 0x1406ccaa0
-namespace ns_lambda_e5bbe01a_operator_call {
+namespace ns_BGSProcedureEat_lambda_e5bbe01a_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_e5bbe01a_operator_call(void* apArg1)
+int BGSProcedureEat_lambda_e5bbe01a_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_e5bbe01a_operator_call
+}   // namespace ns_BGSProcedureEat_lambda_e5bbe01a_operator_call
 
 // @f4 0x1406ccae0
-namespace ns_lambda_c57f90ee_operator_call {
+namespace ns_BGSProcedureEat_lambda_c57f90ee_operator_call {
 // addr: 0x1406ccae0
 // src: public symbols, PC_PDB_2019 0x1406ccae0
 
@@ -895,7 +895,7 @@ struct EatContainerFunctor
     EatMatchFunctor* pMatch;
 };
 
-unsigned int lambda_c57f90ee_operator_call(EatContainerFunctor* apThis, EatContainerObject* apContObj)
+unsigned int BGSProcedureEat_lambda_c57f90ee_operator_call(EatContainerFunctor* apThis, EatContainerObject* apContObj)
 {
     unsigned int uiResult = 1;
     if (apContObj) {
@@ -913,10 +913,10 @@ unsigned int lambda_c57f90ee_operator_call(EatContainerFunctor* apThis, EatConta
     }
     return uiResult;
 }
-}   // namespace ns_lambda_c57f90ee_operator_call
+}   // namespace ns_BGSProcedureEat_lambda_c57f90ee_operator_call
 
 // @f4 0x1406ccb90
-namespace ns_lambda_75fb3ff4_operator_call {
+namespace ns_BGSProcedureEat_lambda_75fb3ff4_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -934,13 +934,13 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_75fb3ff4_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSProcedureEat_lambda_75fb3ff4_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_75fb3ff4_operator_call
+}   // namespace ns_BGSProcedureEat_lambda_75fb3ff4_operator_call
 
 // @f4 0x1406ccbc0
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1f523da6 {
@@ -1151,8 +1151,8 @@ template BSContainer::ForEachResult TESContainer::ForEachContainerObject<EatCont
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureEat {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_77[];
-extern const void* const AutoRegisterCreator_vftable_71[];
+extern const void* const AutoRegisterFactory_vftable_BGSProcedureEat[];
+extern const void* const AutoRegisterCreator_vftable_BGSProcedureEat[];
 
 struct FixedString {
     const char* data;
@@ -1163,24 +1163,24 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_BGSProcedureHeadtrack();
+FactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IProcedure(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator1406cce20 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator1406cce20* AutoRegisterCreator_ctor_BGSProcedureEat(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_BGSProcedureEat(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator1406cce20* AutoRegisterCreator1406cce20::AutoRegisterCreator_ctor_BGSProcedureEat(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BGSProcedureEat(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_77;
+    vftable = AutoRegisterFactory_vftable_BGSProcedureEat;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IProcedure(BSTSingletonImplicit_QInstance_BGSProcedureHeadtrack()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_71;
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(BSTSingletonImplicit_QInstance_IProcedure()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_BGSProcedureEat;
     return this;
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureEat
@@ -1191,7 +1191,7 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureEat {
 // initialiser, then registers the object's subobject with the manager passed in.
 // Returns the object.
 
-extern void* AutoRegisterFactory_vftable_77;
+extern void* AutoRegisterFactory_vftable_BGSProcedureEat;
 
 struct FactoryBase {
     void* field_00;
@@ -1202,14 +1202,14 @@ struct AutoRegisterFactory {
     void* vtable;
 };
 
-FactoryBase* BSTSingletonImplicit_QInstance_BGSProcedureHeadtrack(AutoRegisterFactory* object);
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IProcedure(void* subobject, void* manager, AutoRegisterFactory** owner);
+FactoryBase* BSTSingletonImplicit_QInstance_IProcedure(AutoRegisterFactory* object);
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* subobject, void* manager, AutoRegisterFactory** owner);
 
 AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureEat(AutoRegisterFactory* object, void* manager) {
-    object->vtable = &AutoRegisterFactory_vftable_77;
+    object->vtable = &AutoRegisterFactory_vftable_BGSProcedureEat;
     AutoRegisterFactory* self = object;
-    FactoryBase* base = BSTSingletonImplicit_QInstance_BGSProcedureHeadtrack(object);
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IProcedure(&base->field_08, manager, &self);
+    FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedure(object);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, manager, &self);
     return object;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureEat
@@ -1395,14 +1395,14 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureEat(PolymorphicObject
 }   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureEat
 
 // @f4 0x1406cd060
-namespace ns_BGSProcedureTyped_scalar_deleting_dtor_BGSProcedureEat {
+namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureEatParamTypes {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSProcedureBase_dtor(void*, int);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BGSProcedureTyped_scalar_deleting_dtor_BGSProcedureEat(void* apArg1, int apArg2)
+void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureEatParamTypes(void* apArg1, int apArg2)
 {
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -1415,7 +1415,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_BGSProcedureEat(void* apArg1, int a
     }
     return apArg1;
 }
-}   // namespace ns_BGSProcedureTyped_scalar_deleting_dtor_BGSProcedureEat
+}   // namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureEatParamTypes
 
 // @f4 0x1406cd0c0
 namespace ns_BSTDerivedCreator_BGSProcedureEat_IProcedure_scalar_deleting_dtor {
@@ -1532,7 +1532,7 @@ void* AIProcess_GetItemBeingUsed(Obj* self) { return self->m_value; }
 }   // namespace ns_AIProcess_GetItemBeingUsed
 
 // @f4 0x1406cd250
-namespace ns_BGSProcedureTyped_GetParamRequired_BGSProcedureEat {
+namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureEatParamTypes {
 // src: RTTI identifies the procedure parameter table element type.
 struct BGSProcedureParamInfo {
     const char* name;
@@ -1542,14 +1542,14 @@ struct BGSProcedureParamInfo {
 
 extern const BGSProcedureParamInfo kProcedureEatParamTypes_2[];
 
-uint8_t BGSProcedureTyped_GetParamRequired_BGSProcedureEat(const void*, uint32_t index)
+uint8_t BGSProcedureTyped_GetParamRequired_kProcedureEatParamTypes(const void*, uint32_t index)
 {
     return kProcedureEatParamTypes_2[index].type;
 }
-}   // namespace ns_BGSProcedureTyped_GetParamRequired_BGSProcedureEat
+}   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureEatParamTypes
 
 // @f4 0x1406cd270
-namespace ns_BGSProcedureTyped_QExpectedParamName_BGSProcedureEat {
+namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureEatParamTypes {
 // src: RTTI identifies the procedure parameter table element type.
 struct BGSProcedureParamInfo {
     const char* name;
@@ -1559,27 +1559,27 @@ struct BGSProcedureParamInfo {
 
 extern const BGSProcedureParamInfo kProcedureEatParamTypes_2[];
 
-const char* BGSProcedureTyped_QExpectedParamName_BGSProcedureEat(const void*, uint32_t index)
+const char* BGSProcedureTyped_QExpectedParamName_kProcedureEatParamTypes(const void*, uint32_t index)
 {
     return kProcedureEatParamTypes_2[index].name;
 }
-}   // namespace ns_BGSProcedureTyped_QExpectedParamName_BGSProcedureEat
+}   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureEatParamTypes
 
 // @f4 0x1406cd290
-namespace ns_BGSProcedureTyped_QExpectedParamType_BGSProcedureEat {
+namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureEatParamTypes {
 extern "C" {
     extern void* kProcedureEatParamTypes_0_pTypeCheck[];
 }
 
-extern "C" void* BGSProcedureTyped_QExpectedParamType_BGSProcedureEat(void* unused_rcx, uint32_t edx) {
+extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureEatParamTypes(void* unused_rcx, uint32_t edx) {
     uint64_t index = (uint64_t)edx * 3;
     return kProcedureEatParamTypes_0_pTypeCheck[index];
 }
-}   // namespace ns_BGSProcedureTyped_QExpectedParamType_BGSProcedureEat
+}   // namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureEatParamTypes
 
 // @f4 0x1406cd2b0
-namespace ns_BGSProcedureTyped_QExpectedParamTypeName_BGSProcedureEat {
-// BGSProcedureTyped_QExpectedParamTypeName_BGSProcedureEat: calls virtual function 1 of the object in entry a_index of the table kProcedureEatParamTypes_0_pTypeCheck.
+namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureEatParamTypes {
+// BGSProcedureTyped_QExpectedParamTypeName_kProcedureEatParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureEatParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
 class Inner {
 public:
@@ -1598,19 +1598,19 @@ extern Entry kProcedureEatParamTypes_0_pTypeCheck[];
 struct Object {
     uint64_t unk00;  // 00
 
-    void BGSProcedureTyped_QExpectedParamTypeName_BGSProcedureEat(uint32_t a_index);
+    void BGSProcedureTyped_QExpectedParamTypeName_kProcedureEatParamTypes(uint32_t a_index);
 };
 
-void Object::BGSProcedureTyped_QExpectedParamTypeName_BGSProcedureEat(uint32_t a_index)
+void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureEatParamTypes(uint32_t a_index)
 {
     kProcedureEatParamTypes_0_pTypeCheck[a_index].object->Unk01();
 }
-}   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_BGSProcedureEat
+}   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureEatParamTypes
 
 // @f4 0x1406cd2d0
 namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureEatParamTypes_QType {
 class BSFixedString;
-extern BSFixedString BGSProcedureTyped_ProcedureTypeName_12;
+extern BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes;
 
 class BGSProcedureBase;
 struct BGSProcedureParamInfo;
@@ -1627,7 +1627,7 @@ public:
 
 const BSFixedString& BGSProcedureTyped<BGSProcedureBase, kProcedureEatParamTypes>::QType() const
 {
-    return BGSProcedureTyped_ProcedureTypeName_12;
+    return BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes;
 }
 }   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureEatParamTypes_QType
 
@@ -1635,11 +1635,11 @@ const BSFixedString& BGSProcedureTyped<BGSProcedureBase, kProcedureEatParamTypes
 namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureEatParamTypes_QTypeS {
 // src: reasoned name
 
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_12[];
+extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes[];
 
 void* BGSProcedureTyped_BGSProcedureBase_kProcedureEatParamTypes_QTypeS()
 {
-    return BGSProcedureTyped_ProcedureTypeName_12;
+    return BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes;
 }
 }   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureEatParamTypes_QTypeS
 
@@ -1674,93 +1674,93 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureEat
 
 // @f4 0x142a590a0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureEat {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureEat;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureEat(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureEat);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureEat
 
 // @f4 0x142a590b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureEat {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureEat;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureEat(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureEat);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureEat
 
 // @f4 0x142a590c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureEat {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureEat;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureEat(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureEat);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureEat
 
 // @f4 0x142a590d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat_4 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat_4;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureEat {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureEat;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat_4(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat_4);
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureEat(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureEat);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureEat
 
 // @f4 0x142a590e0
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureEat {
-void BSFixedString_ctor_void(void* object);
+namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureActivateParamTypes_BGSProcedureEat {
+void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureEat();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_9;
+void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureActivateParamTypes_BGSProcedureEat();
+extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureActivateParamTypes;
 
 // Runs the setup routine on the static object, then hands the completion
 // callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureEat() {
-    BSFixedString_ctor_void(&BGSProcedureTyped_ProcedureTypeName_9);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureEat);
+void init_BGSProcedureTyped_ProcedureTypeName_kProcedureActivateParamTypes_BGSProcedureEat() {
+    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureActivateParamTypes);
+    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureActivateParamTypes_BGSProcedureEat);
 }
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureEat
+}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureActivateParamTypes_BGSProcedureEat
 
 // @f4 0x142a59100
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureEat_2 {
-void BSFixedString_ctor_void(void* object);
+namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureEat {
+void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureEat_2();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName;
+void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureEat();
+extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
 
 // Runs the setup routine on the static object, then hands the completion
 // callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureEat_2() {
-    BSFixedString_ctor_void(&BGSProcedureTyped_ProcedureTypeName);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureEat_2);
+void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureEat() {
+    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
+    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureEat);
 }
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureEat_2
+}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureEat
 
 // @f4 0x142a59120
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureEat_3 {
-void BSFixedString_ctor_void(void* object);
+namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes_BGSProcedureEat {
+void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureEat_3();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_12;
+void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes_BGSProcedureEat();
+extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes;
 
 // Runs the setup routine on the static object, then hands the completion
 // callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureEat_3() {
-    BSFixedString_ctor_void(&BGSProcedureTyped_ProcedureTypeName_12);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureEat_3);
+void init_BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes_BGSProcedureEat() {
+    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes);
+    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes_BGSProcedureEat);
 }
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureEat_3
+}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes_BGSProcedureEat
 
 // @f4 0x142a59140
 namespace ns_init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSProcedureEat {
-void BSFixedString_ctor_void(void* object);
+void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
 void atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSProcedureEat();
 extern uint64_t BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName;
@@ -1768,29 +1768,29 @@ extern uint64_t BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_Type
 // Runs the setup routine on the static object, then hands the completion
 // callback to the registrar.
 void init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSProcedureEat() {
-    BSFixedString_ctor_void(&BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName);
+    BSFixedString_ctor(&BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName);
     atexit_atonexit(atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSProcedureEat);
 }
 }   // namespace ns_init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSProcedureEat
 
 // @f4 0x142a59160
-namespace ns_init_BGSTypedItem_TypeName_BGSProcedureEat {
-void BSFixedString_ctor_void(void* object);
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureActivateExecState_BGSProcedureEat {
+void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
-void atexit_BGSTypedItem_TypeName_BGSProcedureEat();
-extern uint64_t BGSTypedItem_TypeName_13;
+void atexit_BGSTypedItem_TypeName_BGSProcedureActivateExecState_BGSProcedureEat();
+extern uint64_t BGSTypedItem_TypeName_BGSProcedureActivateExecState;
 
 // Runs the setup routine on the static object, then hands the completion
 // callback to the registrar.
-void init_BGSTypedItem_TypeName_BGSProcedureEat() {
-    BSFixedString_ctor_void(&BGSTypedItem_TypeName_13);
-    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureEat);
+void init_BGSTypedItem_TypeName_BGSProcedureActivateExecState_BGSProcedureEat() {
+    BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureActivateExecState);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureActivateExecState_BGSProcedureEat);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureEat
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureActivateExecState_BGSProcedureEat
 
 // @f4 0x142a59180
 namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureEat {
-void BSFixedString_ctor_void(void* object);
+void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
 void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureEat();
 extern uint64_t BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName;
@@ -1798,152 +1798,152 @@ extern uint64_t BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_T
 // Runs the setup routine on the static object, then hands the completion
 // callback to the registrar.
 void init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureEat() {
-    BSFixedString_ctor_void(&BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName);
+    BSFixedString_ctor(&BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName);
     atexit_atonexit(atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureEat);
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureEat
 
 // @f4 0x142a591a0
-namespace ns_init_BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName_BGSProcedureEat {
-void BSFixedString_ctor_void(void* object);
+namespace ns_init_BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName {
+void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
-void atexit_BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName_BGSProcedureEat();
+void atexit_BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName();
 extern uint64_t BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName;
 
 // Runs the setup routine on the static object, then hands the completion
 // callback to the registrar.
-void init_BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName_BGSProcedureEat() {
-    BSFixedString_ctor_void(&BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName);
-    atexit_atonexit(atexit_BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName_BGSProcedureEat);
+void init_BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName() {
+    BSFixedString_ctor(&BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName);
+    atexit_atonexit(atexit_BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName);
 }
-}   // namespace ns_init_BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName_BGSProcedureEat
+}   // namespace ns_init_BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName
 
 // @f4 0x142a591c0
-namespace ns_init_BGSTypedItem_TypeName_BGSProcedureEat_2 {
-void BSFixedString_ctor_void(void* object);
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureEat {
+void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
-void atexit_BGSTypedItem_TypeName_BGSProcedureEat_2();
-extern uint64_t BGSTypedItem_TypeName;
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureEat();
+extern uint64_t BGSTypedItem_TypeName_BGSProcedureTreeProcedure;
 
 // Runs the setup routine on the static object, then hands the completion
 // callback to the registrar.
-void init_BGSTypedItem_TypeName_BGSProcedureEat_2() {
-    BSFixedString_ctor_void(&BGSTypedItem_TypeName);
-    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureEat_2);
+void init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureEat() {
+    BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeProcedure);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureEat);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureEat_2
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureEat
 
 // @f4 0x142a591e0
 namespace ns_init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureEat {
 extern unsigned char BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName[];
-void BSFixedString_ctor_void(void*);
+void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
 void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureEat();
 
 void init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureEat()
 {
-    BSFixedString_ctor_void(BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName);
+    BSFixedString_ctor(BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName);
     atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureEat);
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureEat
 
 // @f4 0x142a59200
-namespace ns_init_BGSTypedItem_TypeName_BGSProcedureEat_3 {
-extern unsigned char BGSTypedItem_TypeName_6[];
-void BSFixedString_ctor_void(void*);
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureEat {
+extern unsigned char BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState[];
+void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
-void atexit_BGSTypedItem_TypeName_BGSProcedureEat_3();
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureEat();
 
-void init_BGSTypedItem_TypeName_BGSProcedureEat_3()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureEat()
 {
-    BSFixedString_ctor_void(BGSTypedItem_TypeName_6);
-    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureEat_3);
+    BSFixedString_ctor(BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureEat);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureEat_3
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureEat
 
 // @f4 0x142a59220
 namespace ns_init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureEat {
 extern unsigned char BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName[];
-void BSFixedString_ctor_void(void*);
+void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
 void atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureEat();
 
 void init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureEat()
 {
-    BSFixedString_ctor_void(BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName);
+    BSFixedString_ctor(BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName);
     atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureEat);
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureEat
 
 // @f4 0x142a59240
-namespace ns_init_BGSTypedItem_TypeName_BGSProcedureEat_4 {
-extern unsigned char BGSTypedItem_TypeName_2[];
-void BSFixedString_ctor_void(void*);
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureEat {
+extern unsigned char BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState[];
+void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
-void atexit_BGSTypedItem_TypeName_BGSProcedureEat_4();
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureEat();
 
-void init_BGSTypedItem_TypeName_BGSProcedureEat_4()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureEat()
 {
-    BSFixedString_ctor_void(BGSTypedItem_TypeName_2);
-    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureEat_4);
+    BSFixedString_ctor(BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureEat);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureEat_4
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureEat
 
 // @f4 0x142a59260
-namespace ns_init_BGSTypedItem_TypeName_BGSProcedureEat_5 {
-extern unsigned char BGSTypedItem_TypeName_4[];
-void BSFixedString_ctor_void(void*);
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureEat {
+extern unsigned char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous[];
+void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
-void atexit_BGSTypedItem_TypeName_BGSProcedureEat_5();
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureEat();
 
-void init_BGSTypedItem_TypeName_BGSProcedureEat_5()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureEat()
 {
-    BSFixedString_ctor_void(BGSTypedItem_TypeName_4);
-    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureEat_5);
+    BSFixedString_ctor(BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureEat);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureEat_5
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureEat
 
 // @f4 0x142a59280
-namespace ns_init_BGSTypedItem_TypeName_BGSProcedureEat_6 {
-extern unsigned char BGSTypedItem_TypeName_5[];
-void BSFixedString_ctor_void(void*);
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureEat {
+extern unsigned char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState[];
+void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
-void atexit_BGSTypedItem_TypeName_BGSProcedureEat_6();
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureEat();
 
-void init_BGSTypedItem_TypeName_BGSProcedureEat_6()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureEat()
 {
-    BSFixedString_ctor_void(BGSTypedItem_TypeName_5);
-    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureEat_6);
+    BSFixedString_ctor(BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureEat);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureEat_6
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureEat
 
 // @f4 0x142a592a0
 namespace ns_init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureEat {
 extern unsigned char BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName[];
-void BSFixedString_ctor_void(void*);
+void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
 void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureEat();
 
 void init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureEat()
 {
-    BSFixedString_ctor_void(BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName);
+    BSFixedString_ctor(BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName);
     atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureEat);
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureEat
 
 // @f4 0x142a592c0
-namespace ns_init_BGSTypedItem_TypeName_BGSProcedureEat_7 {
-extern unsigned char BGSTypedItem_TypeName_3[];
-void BSFixedString_ctor_void(void*);
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureEat {
+extern unsigned char BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState[];
+void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
-void atexit_BGSTypedItem_TypeName_BGSProcedureEat_7();
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureEat();
 
-void init_BGSTypedItem_TypeName_BGSProcedureEat_7()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureEat()
 {
-    BSFixedString_ctor_void(BGSTypedItem_TypeName_3);
-    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureEat_7);
+    BSFixedString_ctor(BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureEat);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureEat_7
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureEat
 
 // @f4 0x142a592e0
 namespace ns_init_DEG_15_BGSProcedureEat {
@@ -1971,11 +1971,11 @@ void init_DEG_1_BGSProcedureEat()
 // @f4 0x142a59320
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureEat {
 extern unsigned char EmptyIdentifierSC_BGSProcedureEat[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureEat()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSProcedureEat, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProcedureEat, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureEat
 
@@ -2038,40 +2038,40 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSProcedureEat()
 // @f4 0x142a593d0
 namespace ns_init_kProcedureEatParamTypes {
 extern const char* kProcedureEatParamTypes_1_pParamName;
-extern int BGSPackageDataTypeCheck_local_static_guard_2;
-extern int BGSPackageDataTypeCheck_local_static_guard_4;
+extern int BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool;
+extern int BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataTargetSelector;
 extern unsigned char BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable[];
-extern unsigned char BGSPackageDataTypeCheck_vftable[];
+extern unsigned char BGSPackageDataTypeCheck_vftable_BGSPackageDataTargetSelector[];
 extern unsigned char kProcedureEatParamTypes_0_bRequired;
 extern unsigned char kProcedureEatParamTypes_1_bRequired;
 extern void* kProcedureEatParamTypes_0_pTypeCheck;
 extern void* kProcedureEatParamTypes_1_pTypeCheck;
-extern void* BGSPackageDataTypeCheck_Instance;
-extern void* BGSPackageDataTypeCheck_Instance_3;
+extern void* BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
+extern void* BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector;
 void* atexit_atonexit(void (*)());
-void atexit_BGSPackageDataTypeCheck_Instance_BGSProcedureHeadtrack();
-void atexit_BGSPackageDataTypeCheck_Instance_BGSProcedurePlayIdle();
+void atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool();
+void atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector();
 
 void* init_kProcedureEatParamTypes()
 {
-    if ((BGSPackageDataTypeCheck_local_static_guard_4 & 1) == 0)
+    if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataTargetSelector & 1) == 0)
     {
-        BGSPackageDataTypeCheck_local_static_guard_4 = BGSPackageDataTypeCheck_local_static_guard_4 | 1;
-        BGSPackageDataTypeCheck_Instance_3 = BGSPackageDataTypeCheck_vftable;
-        atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSProcedurePlayIdle);
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataTargetSelector = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataTargetSelector | 1;
+        BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector = BGSPackageDataTypeCheck_vftable_BGSPackageDataTargetSelector;
+        atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector);
     }
     kProcedureEatParamTypes_0_bRequired = 0;
-    kProcedureEatParamTypes_0_pTypeCheck = &BGSPackageDataTypeCheck_Instance_3;
+    kProcedureEatParamTypes_0_pTypeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector;
     kProcedureEatParamTypes_1_pParamName = "CreateFakeFood";
-    if ((BGSPackageDataTypeCheck_local_static_guard_2 & 1) == 0)
+    if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1) == 0)
     {
-        BGSPackageDataTypeCheck_local_static_guard_2 = BGSPackageDataTypeCheck_local_static_guard_2 | 1;
-        BGSPackageDataTypeCheck_Instance = BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
-        atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSProcedureHeadtrack);
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool | 1;
+        BGSPackageDataTypeCheck_Instance_BGSPackageDataBool = BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
+        atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
     kProcedureEatParamTypes_1_bRequired = 0;
-    kProcedureEatParamTypes_1_pTypeCheck = &BGSPackageDataTypeCheck_Instance;
-    return &BGSPackageDataTypeCheck_Instance;
+    kProcedureEatParamTypes_1_pTypeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
+    return &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
 }
 }   // namespace ns_init_kProcedureEatParamTypes
 
@@ -2118,12 +2118,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -2135,70 +2135,70 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureEat
 
 // @f4 0x142bb98f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureEat {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureEat()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureEat
 
 // @f4 0x142bb9900
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureEat {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureEat()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureEat
 
 // @f4 0x142bb9910
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureEat {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureEat()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureEat
 
 // @f4 0x142bb9920
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureEat {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureEat()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureEat_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureEat
 
 // @f4 0x142bb9930
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureEat {
+namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureActivateParamTypes_BGSProcedureEat {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BGSProcedureTyped_ProcedureTypeName_9;
+extern char BGSProcedureTyped_ProcedureTypeName_kProcedureActivateParamTypes;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureEat() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_9); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureEat
+void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureActivateParamTypes_BGSProcedureEat() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureActivateParamTypes); }
+}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureActivateParamTypes_BGSProcedureEat
 
 // @f4 0x142bb9940
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureEat_2 {
+namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureEat {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BGSProcedureTyped_ProcedureTypeName;
+extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureEat_2() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureEat_2
+void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureEat() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes); }
+}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureEat
 
 // @f4 0x142bb9950
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureEat_3 {
+namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes_BGSProcedureEat {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BGSProcedureTyped_ProcedureTypeName_12;
+extern char BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureEat_3() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_12); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureEat_3
+void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes_BGSProcedureEat() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes); }
+}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes_BGSProcedureEat
 
 // @f4 0x142bb9960
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSProcedureEat {
@@ -2211,14 +2211,14 @@ void atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName
 }   // namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSProcedureEat
 
 // @f4 0x142bb9970
-namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureEat {
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureActivateExecState_BGSProcedureEat {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BGSTypedItem_TypeName_13;
+extern char BGSTypedItem_TypeName_BGSProcedureActivateExecState;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSTypedItem_TypeName_BGSProcedureEat() { BSFixedString_dtor(&BGSTypedItem_TypeName_13); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureEat
+void atexit_BGSTypedItem_TypeName_BGSProcedureActivateExecState_BGSProcedureEat() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureActivateExecState); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureActivateExecState_BGSProcedureEat
 
 // @f4 0x142bb9980
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureEat {
@@ -2231,24 +2231,24 @@ void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeN
 }   // namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureEat
 
 // @f4 0x142bb9990
-namespace ns_atexit_BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName_BGSProcedureEat {
+namespace ns_atexit_BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName_BGSProcedureEat() { BSFixedString_dtor(&BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName); }
-}   // namespace ns_atexit_BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName_BGSProcedureEat
+void atexit_BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName() { BSFixedString_dtor(&BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName); }
+}   // namespace ns_atexit_BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName
 
 // @f4 0x142bb99a0
-namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureEat_2 {
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureEat {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BGSTypedItem_TypeName;
+extern char BGSTypedItem_TypeName_BGSProcedureTreeProcedure;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSTypedItem_TypeName_BGSProcedureEat_2() { BSFixedString_dtor(&BGSTypedItem_TypeName); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureEat_2
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureEat() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeProcedure); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureEat
 
 // @f4 0x142bb99b0
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureEat {
@@ -2261,14 +2261,14 @@ void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_
 }   // namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureEat
 
 // @f4 0x142bb99c0
-namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureEat_3 {
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureEat {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BGSTypedItem_TypeName_6;
+extern char BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSTypedItem_TypeName_BGSProcedureEat_3() { BSFixedString_dtor(&BGSTypedItem_TypeName_6); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureEat_3
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureEat() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureEat
 
 // @f4 0x142bb99d0
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureEat {
@@ -2281,34 +2281,34 @@ void atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeNam
 }   // namespace ns_atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureEat
 
 // @f4 0x142bb99e0
-namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureEat_4 {
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureEat {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BGSTypedItem_TypeName_2;
+extern char BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSTypedItem_TypeName_BGSProcedureEat_4() { BSFixedString_dtor(&BGSTypedItem_TypeName_2); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureEat_4
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureEat() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureEat
 
 // @f4 0x142bb99f0
-namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureEat_5 {
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureEat {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BGSTypedItem_TypeName_4;
+extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSTypedItem_TypeName_BGSProcedureEat_5() { BSFixedString_dtor(&BGSTypedItem_TypeName_4); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureEat_5
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureEat() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureEat
 
 // @f4 0x142bb9a00
-namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureEat_6 {
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureEat {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BGSTypedItem_TypeName_5;
+extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSTypedItem_TypeName_BGSProcedureEat_6() { BSFixedString_dtor(&BGSTypedItem_TypeName_5); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureEat_6
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureEat() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureEat
 
 // @f4 0x142bb9a10
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureEat {
@@ -2321,14 +2321,14 @@ void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName
 }   // namespace ns_atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureEat
 
 // @f4 0x142bb9a20
-namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureEat_7 {
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureEat {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BGSTypedItem_TypeName_3;
+extern char BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSTypedItem_TypeName_BGSProcedureEat_7() { BSFixedString_dtor(&BGSTypedItem_TypeName_3); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureEat_7
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureEat() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureEat
 
 // @f4 0x142bb9a30
 namespace ns_atexit_BGSProcedureEat_InitSDM_autoRegBGSProcedureEat {

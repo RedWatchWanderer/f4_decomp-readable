@@ -58,7 +58,7 @@ struct Outline {
                         : storage.heap;
   }
   void VelocityObstacle_ObstaclePolygon_Invariant();
-  unsigned VelocityObstacle_Polygon_CheckRay_VelocityObstacle(const PathPoint &, const PathPoint &, bool,
+  unsigned VelocityObstacle_Polygon_CheckRay_bool(const PathPoint &, const PathPoint &, bool,
                          PathProjection &);
 };
 extern void BSNavmeshMath_ProjectPointOntoLine(const PathPoint &, const PathPoint &,
@@ -88,7 +88,7 @@ bool PathBoundary::MovementPlannerAgentNavmeshBounds_CheckVelocity(const PathPoi
       at(i).VelocityObstacle_ObstaclePolygon_Invariant();
       PathProjection hit;
       PathPoint end = origin + direction;
-      at(i).VelocityObstacle_Polygon_CheckRay_VelocityObstacle(origin, end, true, hit);
+      at(i).VelocityObstacle_Polygon_CheckRay_bool(origin, end, true, hit);
       clear = hit.distance > reach;
       if (!clear) {
         const PathPoint &a = at(i).points()[hit.index];

@@ -11,7 +11,7 @@
 #include <stdexcept>
 
 // @f4 0x1425f1af0
-namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_ctor {
+namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_ctor_BaseCallback {
 extern "C" {
     void bnet_impl_Mutex_ctor(void* self);
 }
@@ -27,7 +27,7 @@ struct TargetObject {
     uint64_t field_0x38;
 };
 
-void* bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_ctor(void* self) {
+void* bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_ctor_BaseCallback(void* self) {
     TargetObject* obj = (TargetObject*)self;
     bnet_impl_Mutex_ctor(self);
     obj->field_0x28 = 0;
@@ -35,10 +35,10 @@ void* bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_ctor(void* self) {
     obj->field_0x38 = 0;
     return self;
 }
-}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_ctor
+}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_ctor_BaseCallback
 
 // @f4 0x1425f1b20
-namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_ctor_2 {
+namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_ctor_Job {
 extern "C" {
     void bnet_impl_Mutex_ctor(void* self);
 }
@@ -54,7 +54,7 @@ struct TargetObject {
     uint64_t field_0x38;
 };
 
-void* bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_ctor_2(void* self) {
+void* bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_ctor_Job(void* self) {
     TargetObject* obj = (TargetObject*)self;
     bnet_impl_Mutex_ctor(self);
     obj->field_0x28 = 0;
@@ -62,13 +62,13 @@ void* bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_ctor_2(void* self) {
     obj->field_0x38 = 0;
     return self;
 }
-}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_ctor_2
+}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_ctor_Job
 
 // @f4 0x1425f4010
-namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Enqueue_bnet_UniquePtr_bnet_BaseCallback {
+namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Enqueue_BaseCallback {
 extern void bnet_impl_Mutex_lock(void* apMutex);
 extern void bnet_impl_Mutex_unlock(void* apMutex);
-extern void std_vector_Reserve_6(void* apVector, size_t auiCount);
+extern void std_vector_Reserve_BaseCallback(void* apVector, size_t auiCount);
 
 struct SharedPtr
 {
@@ -95,7 +95,7 @@ struct Vector
     {
         if (pLast == pEnd)
         {
-            std_vector_Reserve_6(this, auiCount);
+            std_vector_Reserve_BaseCallback(this, auiCount);
         }
     }
 
@@ -128,7 +128,7 @@ struct Vector
 
 struct Queue
 {
-    void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Enqueue_bnet_UniquePtr_bnet_BaseCallback(SharedPtr&& arVal);
+    void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Enqueue_BaseCallback(SharedPtr&& arVal);
 
     void* pVtbl;
     uint64_t unk08;
@@ -138,19 +138,19 @@ struct Queue
     Vector kItems;
 };
 
-void Queue::bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Enqueue_bnet_UniquePtr_bnet_BaseCallback(SharedPtr&& arVal)
+void Queue::bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Enqueue_BaseCallback(SharedPtr&& arVal)
 {
     bnet_impl_Mutex_lock(this);
     kItems.PushBack(std::move(arVal));
     bnet_impl_Mutex_unlock(this);
 }
-}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Enqueue_bnet_UniquePtr_bnet_BaseCallback
+}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Enqueue_BaseCallback
 
 // @f4 0x1425f40b0
-namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Enqueue_bnet_UniquePtr_bnet_Job {
+namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Enqueue_Job {
 extern void bnet_impl_Mutex_lock(void* apMutex);
 extern void bnet_impl_Mutex_unlock(void* apMutex);
-extern void std_vector_Reserve_3(void* apVector, size_t auiCount);
+extern void std_vector_Reserve_Job(void* apVector, size_t auiCount);
 
 struct SharedPtr
 {
@@ -177,7 +177,7 @@ struct Vector
     {
         if (pLast == pEnd)
         {
-            std_vector_Reserve_3(this, auiCount);
+            std_vector_Reserve_Job(this, auiCount);
         }
     }
 
@@ -210,7 +210,7 @@ struct Vector
 
 struct Queue
 {
-    void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Enqueue_bnet_UniquePtr_bnet_Job(SharedPtr&& arVal);
+    void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Enqueue_Job(SharedPtr&& arVal);
 
     void* pVtbl;
     uint64_t unk08;
@@ -220,20 +220,20 @@ struct Queue
     Vector kItems;
 };
 
-void Queue::bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Enqueue_bnet_UniquePtr_bnet_Job(SharedPtr&& arVal)
+void Queue::bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Enqueue_Job(SharedPtr&& arVal)
 {
     bnet_impl_Mutex_lock(this);
     kItems.PushBack(std::move(arVal));
     bnet_impl_Mutex_unlock(this);
 }
-}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Enqueue_bnet_UniquePtr_bnet_Job
+}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Enqueue_Job
 
 // @f4 0x1425f4960
-namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_IsEmpty {
+namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_IsEmpty_BaseCallback {
 extern "C" void bnet_impl_Mutex_lock(void* self);
 extern "C" void bnet_impl_Mutex_unlock(void* self);
 
-extern "C" bool bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_IsEmpty(void* self)
+extern "C" bool bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_IsEmpty_BaseCallback(void* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     bnet_impl_Mutex_lock(self);
@@ -241,14 +241,14 @@ extern "C" bool bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_IsEmpty(void
     bnet_impl_Mutex_unlock(self);
     return result;
 }
-}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_IsEmpty
+}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_IsEmpty_BaseCallback
 
 // @f4 0x1425f49a0
-namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_IsEmpty_2 {
+namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_IsEmpty_Job {
 extern "C" void bnet_impl_Mutex_lock(void* self);
 extern "C" void bnet_impl_Mutex_unlock(void* self);
 
-extern "C" bool bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_IsEmpty_2(void* self)
+extern "C" bool bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_IsEmpty_Job(void* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     bnet_impl_Mutex_lock(self);
@@ -256,10 +256,10 @@ extern "C" bool bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_IsEmpty_2(vo
     bnet_impl_Mutex_unlock(self);
     return result;
 }
-}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_IsEmpty_2
+}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_IsEmpty_Job
 
 // @f4 0x1425f5cb0
-namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size {
+namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size_BaseCallback {
 struct Object;
 
 struct Object
@@ -272,59 +272,59 @@ struct Object
 void bnet_impl_Mutex_lock();
 void bnet_impl_Mutex_unlock(Object*);
 
-unsigned __int64 bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size(Object* apThis)
+unsigned __int64 bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size_BaseCallback(Object* apThis)
 {
 	bnet_impl_Mutex_lock();
 	unsigned __int64 v0 = (__int64)(apThis->u30 - apThis->u28) >> 4;
 	bnet_impl_Mutex_unlock(apThis);
 	return v0;
 }
-}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size
+}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size_BaseCallback
 
 // @f4 0x1425f5cf0
-namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size_2 {
-struct bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size_2_Element {
+namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size_Job {
+struct bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size_Job_Element {
     uint64_t first;
     uint64_t second;
 };
 
-struct bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size_2_Container {
+struct bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size_Job_Container {
     uint8_t base[0x28];
-    bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size_2_Element* begin;
-    bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size_2_Element* end;
+    bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size_Job_Element* begin;
+    bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size_Job_Element* end;
 };
 
-void bnet_impl_Mutex_lock(bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size_2_Container* container);
-void bnet_impl_Mutex_unlock(bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size_2_Container* container);
+void bnet_impl_Mutex_lock(bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size_Job_Container* container);
+void bnet_impl_Mutex_unlock(bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size_Job_Container* container);
 
 // Returns the element count while holding the container's lock.
-int64_t bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size_2(bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size_2_Container* container)
+int64_t bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size_Job(bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size_Job_Container* container)
 {
     bnet_impl_Mutex_lock(container);
     int64_t count = container->end - container->begin;
     bnet_impl_Mutex_unlock(container);
     return count;
 }
-}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size_2
+}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size_Job
 
 // @f4 0x1425f5f90
-namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Unlock {
+namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Unlock_BaseCallback {
 void bnet_impl_Mutex_unlock();
 
-void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Unlock(void)
+void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Unlock_BaseCallback(void)
 {
     bnet_impl_Mutex_unlock();
     return;
 }
-}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Unlock
+}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Unlock_BaseCallback
 
 // @f4 0x1425f5fa0
-namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Unlock_2 {
+namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Unlock_Job {
 void bnet_impl_Mutex_unlock();
 
-void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Unlock_2(void)
+void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Unlock_Job(void)
 {
     bnet_impl_Mutex_unlock();
     return;
 }
-}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Unlock_2
+}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Unlock_Job

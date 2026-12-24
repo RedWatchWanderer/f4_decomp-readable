@@ -1578,7 +1578,7 @@ int RuntimeTomeGenerator::getCluster(int index, int cell)
 
 } // namespace Umbra
 
-inline static void MergeLinkedRectangles_2(
+inline static void MergeLinkedRectangles(
     Umbra::Array<Umbra::RuntimeTomeGenerator::ExternalPortal>& portals,
     int& firstHead,
     int lastHead,
@@ -1713,7 +1713,7 @@ void RuntimeTomeGenerator::combineClusterPortals(int input, int leafIndex)
             UINT32 link  = BUILD_PORTAL_LINK(portals[p].getFace(), 0, 0, 0, targetCluster);
             UINT32 idx_z = (m_extTiles[targetSlot].m_tomeIdx << 16) | (portals[p].idx_z & 0xffff);
 
-            MergeLinkedRectangles_2(m_extPortals, m_cellPortalHeads[currentCluster], 0,
+            MergeLinkedRectangles(m_extPortals, m_cellPortalHeads[currentCluster], 0,
                           link, idx_z, rectMn, rectMx);
         }
     }
@@ -1802,7 +1802,7 @@ struct TileBuild {
 extern int Umbra_RuntimeTomeGenerator_getParentCell(TileBuild *, int, int, int);
 // The merger receives pointers to two writable vectors. The caller copies
 // the lower corner into argument storage and binds the upper temporary directly.
-extern void MergeLinkedRectangles_2(RectList *, int &, int, int, int,
+extern void MergeLinkedRectangles(RectList *, int &, int, int, int,
                           __m128i, __m128i &&);
 
 // src: child tile traversal and merging of projected portal rectangles
@@ -1836,7 +1836,7 @@ void Umbra_RuntimeTomeGenerator_combineHierarchyPortals(TileBuild *build, int ti
                 Umbra_RuntimeTomeGenerator_getParentCell(build, source, tag.layer >> 16, step);
             unsigned target = (face << 29) | (1u << 26) | build->target(dest);
 
-            MergeLinkedRectangles_2(&build->links, head, first, target,
+            MergeLinkedRectangles(&build->links, head, first, target,
                           (layer << 16) | tag.parts[2],
                           build->links.entries[offset].low.vector(),
                           build->links.entries[offset].high.vector());
@@ -6185,7 +6185,7 @@ struct TileBuilder {
     int error;
 };
 struct TreeSource;
-extern bool Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_serialize(TreeSource *, PortalWriter *, TreeHeader *, CellList *, unsigned **, unsigned **,
+extern bool Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_serialize_RuntimeStructBuilder(TreeSource *, PortalWriter *, TreeHeader *, CellList *, unsigned **, unsigned **,
                           const Bounds &);
 extern int Umbra_KDTree_getMaxDepth(TreeView *);
 extern void Umbra_KDTree_getPaths(TreeView *, void *, int);
@@ -6196,7 +6196,7 @@ bool Umbra_RuntimeTomeGenerator_serializeTopLevel(TileBuilder *builder, TreeSour
         bounds.low.set(builder->bounds.low);
         unsigned *nodes = 0, *planeData = 0;
         bounds.high.set(builder->bounds.high);
-        if (!Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_serialize(source, &builder->writer, &out->treeHeader, &builder->selected, &nodes, &planeData,
+        if (!Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_serialize_RuntimeStructBuilder(source, &builder->writer, &out->treeHeader, &builder->selected, &nodes, &planeData,
                            bounds)) {
             builder->error = 1;
             return false;

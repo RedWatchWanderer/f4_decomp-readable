@@ -171,7 +171,7 @@ namespace BShkbAnimationGraphHelpers
 {
 BShkbAnimationGraph* GetGraphFromContext(const hkbContext& arContext);
 }
-extern unsigned GetIndexForLoadedAnimGraph_u_int64_char(uint64_t auiAnimationGraph, const char* apFilename);
+extern unsigned GetIndexForLoadedAnimGraph(uint64_t auiAnimationGraph, const char* apFilename);
 namespace BShkbUtils
 {
 unsigned RetrieveBindingFromContainer(hkRootLevelContainer& arContainer, hkaAnimationBinding*& arpAnimBinding,
@@ -182,48 +182,48 @@ extern void BShkbUtils_ConvertAnimationAnnotations(const EventIdMap& arAnnotatio
                           hkbAnimationBindingWithTriggers& arBindingWithTriggers,
                           const char* apAnimationNameToWarnForC, const char* apBehaviorGraphToWarnForC);
 extern void atexit_anonymous_namespace_GetHandleAndNameAtIndex_nullHandle();
-extern const char string_2[];
-extern __declspec(thread) unsigned etMemContextS_2;
-extern BSReadWriteLock LoadedIdleLock_2;
-extern BSTArray<LoadedIdleAnimData, BSTArrayHeapAllocator> LoadedHandleAndBindingA_2;
-extern IdleHandle nullHandle_AnimationFileManagerSingleton;
+extern const char str_empty[];
+extern __declspec(thread) unsigned etMemContextS;
+extern BSReadWriteLock LoadedIdleLock;
+extern BSTArray<LoadedIdleAnimData, BSTArrayHeapAllocator> LoadedHandleAndBindingA;
+extern IdleHandle nullHandle;
 extern unsigned S5_AnimationFileManagerSingleton;
 
 struct ReadGuard
 {
-    ReadGuard() { LoadedIdleLock_2.LockForRead(); }
-    ~ReadGuard() { LoadedIdleLock_2.UnlockRead(); }
+    ReadGuard() { LoadedIdleLock.LockForRead(); }
+    ~ReadGuard() { LoadedIdleLock.UnlockRead(); }
 };
 
 struct MemoryContext
 {
     unsigned previous;
-    MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 0x73; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    MemoryContext() : previous(etMemContextS) { etMemContextS = 0x73; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 
 // @f4-second-body 0x1416a7f00
-void GetBindingWithTriggersAtIndex_u_int_hkRefPtr_hkbAnimationBindingWithTriggers(unsigned auiIndex, hkRefPtr<hkbAnimationBindingWithTriggers>& arOutBindingWithTrigger)
+void GetBindingWithTriggersAtIndex(unsigned auiIndex, hkRefPtr<hkbAnimationBindingWithTriggers>& arOutBindingWithTrigger)
 {
     ReadGuard lock;
     arOutBindingWithTrigger =
-        auiIndex < LoadedHandleAndBindingA_2.size
-            ? static_cast<LoadedIdleAnimData*>(LoadedHandleAndBindingA_2.data)[auiIndex].spBindingWithTriggers
+        auiIndex < LoadedHandleAndBindingA.size
+            ? static_cast<LoadedIdleAnimData*>(LoadedHandleAndBindingA.data)[auiIndex].spBindingWithTriggers
             : hkRefPtr<hkbAnimationBindingWithTriggers>();
 }
 
 // @f4-second-body 0x1416a7df0
-bool AttachBindingAndTemplate_u_int_hkRefPtr_hkbAnimationBindingWithTriggers_hkbNode(unsigned auiIndex,
+bool AttachBindingAndTemplate(unsigned auiIndex,
                    const hkRefPtr<hkbAnimationBindingWithTriggers>& arspBindingWithTriggers,
                    const hkbNode& arTemplate)
 {
     bool attached = false;
     ReadGuard lock;
-    if (auiIndex < LoadedHandleAndBindingA_2.size)
+    if (auiIndex < LoadedHandleAndBindingA.size)
     {
-        static_cast<LoadedIdleAnimData*>(LoadedHandleAndBindingA_2.data)[auiIndex].spBindingWithTriggers =
+        static_cast<LoadedIdleAnimData*>(LoadedHandleAndBindingA.data)[auiIndex].spBindingWithTriggers =
             arspBindingWithTriggers;
-        static_cast<LoadedIdleAnimData*>(LoadedHandleAndBindingA_2.data)[auiIndex].uiTemplate =
+        static_cast<LoadedIdleAnimData*>(LoadedHandleAndBindingA.data)[auiIndex].uiTemplate =
             reinterpret_cast<uint64_t>(&arTemplate);
         attached = true;
     }
@@ -235,14 +235,14 @@ static __forceinline const IdleHandle& GetIdleHandle(unsigned index, BSFixedStri
     if (!(S5_AnimationFileManagerSingleton & 1))
     {
         S5_AnimationFileManagerSingleton |= 1;
-        nullHandle_AnimationFileManagerSingleton.pEntry = 0;
+        nullHandle.pEntry = 0;
         atexit(atexit_anonymous_namespace_GetHandleAndNameAtIndex_nullHandle);
     }
     ReadGuard lock;
-    const bool valid = index < LoadedHandleAndBindingA_2.size;
+    const bool valid = index < LoadedHandleAndBindingA.size;
     if (valid)
-        animationFilename = static_cast<LoadedIdleAnimData*>(LoadedHandleAndBindingA_2.data)[index].AnimationFilename;
-    return valid ? static_cast<LoadedIdleAnimData*>(LoadedHandleAndBindingA_2.data)[index].IdleHandle : nullHandle_AnimationFileManagerSingleton;
+        animationFilename = static_cast<LoadedIdleAnimData*>(LoadedHandleAndBindingA.data)[index].AnimationFilename;
+    return valid ? static_cast<LoadedIdleAnimData*>(LoadedHandleAndBindingA.data)[index].IdleHandle : nullHandle;
 }
 
 class AnimationFileManagerSingleton
@@ -259,14 +259,14 @@ hkbAnimationBindingWithTriggers* AnimationFileManagerSingleton::GetBindingForDyn
     MemoryContext memory;
     BShkbAnimationGraph* graph = BShkbAnimationGraphHelpers::GetGraphFromContext(arContext);
     const unsigned index =
-        graph ? GetIndexForLoadedAnimGraph_u_int64_char(reinterpret_cast<uint64_t>(graph),
+        graph ? GetIndexForLoadedAnimGraph(reinterpret_cast<uint64_t>(graph),
                               graph->bIsInLoad ? arClipGen.m_animationName.cString() : nullptr)
               : ~0u;
 
     hkRefPtr<hkbAnimationBindingWithTriggers> spbindingWithTrigger;
     if (index != ~0u)
     {
-        GetBindingWithTriggersAtIndex_u_int_hkRefPtr_hkbAnimationBindingWithTriggers(index, spbindingWithTrigger);
+        GetBindingWithTriggersAtIndex(index, spbindingWithTrigger);
         BSFixedString animationFilename;
         const IdleHandle& handle = GetIdleHandle(index, animationFilename);
         if (!spbindingWithTrigger && graph && graph->GetEventMap())
@@ -282,7 +282,7 @@ hkbAnimationBindingWithTriggers* AnimationFileManagerSingleton::GetBindingForDyn
                     spbindingWithTrigger.setAndDontIncrementRefCount(new hkbAnimationBindingWithTriggers());
                     spbindingWithTrigger->m_binding = pbinding;
                     hkbBehaviorGraph* behavior = graph->CharacterInstance.m_behaviorGraph;
-                    const char* graphName = behavior ? behavior->m_name.cString() : string_2;
+                    const char* graphName = behavior ? behavior->m_name.cString() : str_empty;
                     const char* filename = animationFilename.QString();
                     BShkbUtils_ConvertAnimationAnnotations(*graph->GetEventMap(), *spbindingWithTrigger, filename, graphName);
                 }
@@ -296,7 +296,7 @@ hkbAnimationBindingWithTriggers* AnimationFileManagerSingleton::GetBindingForDyn
             if (node)
             {
                 arClipGen.m_animationName = animationFilename.QString();
-                AttachBindingAndTemplate_u_int_hkRefPtr_hkbAnimationBindingWithTriggers_hkbNode(index, spbindingWithTrigger, *node);
+                AttachBindingAndTemplate(index, spbindingWithTrigger, *node);
             }
         }
     }

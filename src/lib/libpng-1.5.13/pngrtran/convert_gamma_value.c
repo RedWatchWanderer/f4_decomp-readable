@@ -22,14 +22,14 @@ typedef png_struct FAR * png_structp;
 // src: libpng 1.5.13 pngpriv.h
 #  define PNG_EXTERN extern
 
-// png_fixed_error (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_fixed_error_2: the shared symbol map names it only with a C++ decoration, which a C call cannot bind
-PNG_EXTERN PNG_FUNCTION(void, png_fixed_error_2, (png_structp png_ptr,
+// png_fixed_error (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_fixed_error: the shared symbol map names it only with a C++ decoration, which a C call cannot bind
+PNG_EXTERN PNG_FUNCTION(void, png_fixed_error, (png_structp png_ptr,
    png_const_charp name),PNG_NORETURN);
 
-// convert_gamma_value (src: libpng 1.5.13 pngrtran.c): the shared symbol map does not name this function, so it is written under its placeholder convert_gamma_value_2
+// convert_gamma_value (src: libpng 1.5.13 pngrtran.c): the shared symbol map does not name this function, so it is written under its placeholder convert_gamma_value
 /* libpng declares this function static (file-local); it is written here with external linkage, because the checker cannot see a static function that nothing in this file calls. */
 png_fixed_point
-convert_gamma_value_2(png_structp png_ptr, double output_gamma)
+convert_gamma_value(png_structp png_ptr, double output_gamma)
 {
    /* The following silently ignores cases where fixed point (times 100,000)
     * gamma values are passed to the floating point API.  This is safe and it
@@ -45,7 +45,7 @@ convert_gamma_value_2(png_structp png_ptr, double output_gamma)
    output_gamma = floor(output_gamma + .5);
 
    if (output_gamma > PNG_FP_MAX || output_gamma < PNG_FP_MIN)
-      png_fixed_error_2(png_ptr, "gamma value");
+      png_fixed_error(png_ptr, "gamma value");
 
    return (png_fixed_point)output_gamma;
 }

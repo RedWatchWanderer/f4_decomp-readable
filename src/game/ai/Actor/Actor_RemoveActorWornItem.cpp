@@ -501,7 +501,7 @@ public:
 void AIProcess_SetUpdateEditorDeadActorModel(AIProcess* process, bool active);
 BSExtraData* GetDismemberedLimbsExtraData(const ExtraDataList* list);
 
-extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;
+extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern __declspec(thread) Actor* TESObjectREFR_pBackgroundLoadingRef;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern Actor* TESObjectREFR_pPlayerRefr;
@@ -514,7 +514,7 @@ extern unsigned int InventoryUserUIUtils_ItemChangeComparator_iRightHandValue;
 void Actor::RemoveActorWornItem(const InventoryInterface::Handle& arhItem, int auiNumber,
                                 unsigned int auiStackID, BGSEquipIndex aEquipIndex, bool abForceEquip)
 {
-    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(arhItem.uiID);
+    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arhItem.uiID);
     if (!item || !item->object)
         return;
 
@@ -606,7 +606,7 @@ void Actor::RemoveActorWornItem(const InventoryInterface::Handle& arhItem, int a
                 }
             }
 
-            BGSInventoryInterface* inventoryInterface = BSTSingletonSDMBase_pinstanceS_49;
+            BGSInventoryInterface* inventoryInterface = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
             const BGSEquipSlot* equipSlot = GetEquipSlot(aEquipIndex);
             inventoryInterface->EquipItem(arhItem.uiID, static_cast<unsigned int>(auiNumber), extraData,
                                           false, equipSlot, abForceEquip);

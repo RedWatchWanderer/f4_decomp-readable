@@ -187,8 +187,8 @@ typedef char hkl_off0_m_mass[offsetof(hkl_t0, m_mass) == 4 ? 1 : -1];
 typedef char hkl_off0_m_centerOfMass[offsetof(hkl_t0, m_centerOfMass) == 16 ? 1 : -1];
 typedef char hkl_off0_m_inertiaTensor[offsetof(hkl_t0, m_inertiaTensor) == 32 ? 1 : -1];
 
-extern "C" const int InternalInertiaTensorComputer_mod3table_hkInertiaTensorComputer[3];
-extern "C" const hkVector4f InternalInertiaTensorComputer_scaleConst_hkInertiaTensorComputer;
+extern "C" const int InternalInertiaTensorComputer_mod3table[3];
+extern "C" const hkVector4f InternalInertiaTensorComputer_scaleConst;
 
 // @f4-second-body 0x141768230
 void InternalInertiaTensorComputer::compProjectionIntegrals(const hkVector4f* v)
@@ -213,7 +213,7 @@ void InternalInertiaTensorComputer::compProjectionIntegrals(const hkVector4f* v)
         const hkSimdFloat32 a0 = v_perm.getComponent<0>();
         const hkSimdFloat32 b0 = v_perm.getComponent<1>();
 
-        const int next = InternalInertiaTensorComputer_mod3table_hkInertiaTensorComputer[i];
+        const int next = InternalInertiaTensorComputer_mod3table[i];
         const hkVector4f v1_perm = forwardSubstitute(m_C, v[next]);
         const hkSimdFloat32 a1 = v1_perm.getComponent<0>();
         const hkSimdFloat32 b1 = v1_perm.getComponent<1>();
@@ -264,7 +264,7 @@ void InternalInertiaTensorComputer::compProjectionIntegrals(const hkVector4f* v)
     const hkSimdFloat32 invTwentyFour = hkSimdFloat32::fromFloat(1.0f / 24.0f);
     const hkSimdFloat32 invSixty = hkSimdFloat32::fromFloat(1.0f / 60.0f);
 
-    hkVector4f scaleA = InternalInertiaTensorComputer_scaleConst_hkInertiaTensorComputer;
+    hkVector4f scaleA = InternalInertiaTensorComputer_scaleConst;
     hkVector4f scaleB; scaleB.setNeg<4>(scaleA);
 
     m_P1.mul(hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>());

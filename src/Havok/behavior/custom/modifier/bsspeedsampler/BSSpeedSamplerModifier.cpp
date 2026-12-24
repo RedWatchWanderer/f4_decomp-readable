@@ -4,7 +4,7 @@
 #include <intrin.h>
 
 // @f4 0x141f75b40
-namespace ns_BSSpeedSamplerModifier_ctor_void {
+namespace ns_BSSpeedSamplerModifier_ctor {
 enum hkbNodeType { HKB_NODE_TYPE_BS_SPEED_SAMPLER = 0x7a };
 
 struct hkBool
@@ -51,7 +51,7 @@ BSSpeedSamplerModifier::BSSpeedSamplerModifier()
 {
     m_flags |= 2;
 }
-}   // namespace ns_BSSpeedSamplerModifier_ctor_void
+}   // namespace ns_BSSpeedSamplerModifier_ctor
 
 // @f4 0x141f75b90
 namespace ns_BSSpeedSamplerModifier_ctor_hkFinishLoadedObjectFlag {
@@ -94,7 +94,7 @@ Self* BSSpeedSamplerModifier_ctor_hkFinishLoadedObjectFlag(Self* self, IntRef a2
 namespace ns_BSSpeedSamplerModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSSpeedSamplerModifier_ctor_BSSpeedSamplerModifier(void* mem, void* arg);
+extern "C" void* BSSpeedSamplerModifier_ctor(void* mem, void* arg);
 
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
@@ -111,7 +111,7 @@ struct hkMemoryRouter {
 void* AllocAndConstruct(void* arg) {
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* mem = router->m_heap->blockAlloc(0x68);
-    return mem ? BSSpeedSamplerModifier_ctor_BSSpeedSamplerModifier(mem, arg) : 0;
+    return mem ? BSSpeedSamplerModifier_ctor(mem, arg) : 0;
 }
 }   // namespace ns_BSSpeedSamplerModifier_cloneNode
 
@@ -218,7 +218,7 @@ void BSSpeedSamplerModifier::update(const hkbContext& arContext, float afTimeste
 }   // namespace ns_BSSpeedSamplerModifier_update
 
 // @f4 0x141f75ce0
-namespace ns_BSSpeedSamplerModifier_ctor_BSSpeedSamplerModifier {
+namespace ns_BSSpeedSamplerModifier_ctor_2 {
 struct Object;
 struct Arg1;
 
@@ -249,11 +249,11 @@ struct Arg1
 
 extern void* hkbModifier_vftable[];
 extern void* BSSpeedSamplerModifier_vftable[];
-void hkbNode_ctor_hkbNode();
+void hkbNode_ctor();
 
-Object* BSSpeedSamplerModifier_ctor_BSSpeedSamplerModifier(Object* apThis, Arg1* apArg1)
+Object* BSSpeedSamplerModifier_ctor(Object* apThis, Arg1* apArg1)
 {
-	hkbNode_ctor_hkbNode();
+	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
 	apThis->u50 = (unsigned char)apArg1->u50;
 	apThis->pVtable = BSSpeedSamplerModifier_vftable;
@@ -265,7 +265,7 @@ Object* BSSpeedSamplerModifier_ctor_BSSpeedSamplerModifier(Object* apThis, Arg1*
 	apThis->u64 = v0;
 	return apThis;
 }
-}   // namespace ns_BSSpeedSamplerModifier_ctor_BSSpeedSamplerModifier
+}   // namespace ns_BSSpeedSamplerModifier_ctor_2
 
 // @f4 0x141f75d50
 namespace ns_BSSpeedSamplerModifier_operator_new {
